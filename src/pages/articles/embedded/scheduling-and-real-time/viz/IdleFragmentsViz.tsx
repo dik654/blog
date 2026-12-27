@@ -17,19 +17,19 @@ const NAME: Record<string, string> = { C: "제", S: "센", L: "로" };
 const SHOW = [["C"], ["C", "S"], ["C", "S", "L"], ["C", "S", "L"], ["C", "S", "L"]] as const;
 
 const SCENES = [
-  { label: "제어 10회", summary: "10회 × 1 ms = 10 ms", note: "제어는 5 ms마다 1 ms를 씁니다. 50칸에 10칸이 찹니다." },
-  { label: "센서 5회", summary: "5회 × 2 ms = 10 ms", note: "센서는 10 ms마다 2 ms를 씁니다. 제어 바로 뒤에 들어가 10칸이 더 찹니다." },
-  { label: "로그 1회", summary: "1회 × 3 ms = 3 ms", note: "로그는 3–5 ms와 6–7 ms에 나뉘어 3칸을 씁니다. 합계 23칸, 23/50 = 46%입니다." },
-  { label: "남은 27칸", summary: "27 ms가 9조각으로", note: "빈칸을 세면 27 ms이지만 한곳에 모여 있지 않습니다. 이 시간표에서 가장 긴 조각은 4 ms입니다." },
-  { label: "센서의 4 ms 창", summary: "창 안의 빈칸 0+1+1+1+1 = 4 ms", note: "테두리는 센서가 준비된 뒤 4 ms입니다. 27 ms 중 이 안에 있는 빈칸은 4 ms뿐이고, 첫 창에는 없습니다. 총량 23/50 ms와 센서 한 번의 마감은 다른 계산이며, 시작 위상이나 자원 대기가 달라지면 이 시간표도 달라집니다." },
+  { label: "제어 10회", summary: "10회 × 1 ms = 10 ms", note: "제어는 5 ms마다 1 ms를 쓴다. 50칸 가운데 10칸이 찬다." },
+  { label: "센서 5회", summary: "5회 × 2 ms = 10 ms", note: "센서는 10 ms마다 2 ms를 쓴다. 제어 바로 뒤에 들어가 10칸이 더 찬다." },
+  { label: "로그 1회", summary: "1회 × 3 ms = 3 ms", note: "로그는 3–5 ms와 6–7 ms로 나뉘어 3칸을 쓴다. 합계는 23칸, 23/50 = 46%다." },
+  { label: "남은 27칸", summary: "27 ms가 9조각으로", note: "빈칸을 세면 27 ms지만 한곳에 모여 있지 않다. 이 시간표에서 가장 긴 조각은 4 ms다." },
+  { label: "센서의 4 ms 창", summary: "창 안의 빈칸 0+1+1+1+1 = 4 ms", note: "테두리는 센서가 준비된 뒤의 4 ms다. 27 ms 가운데 이 안에 있는 빈칸은 4 ms뿐이고 첫 창에는 아예 없다. 총량 23/50 ms와 센서 한 번의 마감은 다른 계산이며, 시작 위상이나 자원 대기가 달라지면 이 시간표도 달라진다." },
 ] as const;
 
 export default function IdleFragmentsViz() {
   return (
     <SceneShell
       eyebrow="공통 50 ms"
-      title="46%를 칸으로 세면 남은 27 ms는 조각나 있습니다"
-      description="칸 하나가 1 ms, 줄 하나가 10 ms입니다. 제=제어, 센=센서, 로=로그, 빈칸은 CPU가 쉬는 시간입니다. 0 ms에 함께 준비되고 대기와 오버헤드가 없다는 8절의 가정으로 그린 시간표이며 실측이 아닙니다."
+      title="46%를 칸으로 세면 남은 27 ms는 조각나 있다"
+      description="칸 하나가 1 ms, 줄 하나가 10 ms다. 제=제어, 센=센서, 로=로그이고 빈칸은 CPU가 쉬는 시간이다. 0 ms에 함께 준비되고 대기와 오버헤드가 없다는 8절의 가정으로 그린 시간표이며 실측이 아니다."
       ariaLabel="공통 50 ms의 칸별 CPU 사용과 빈칸"
       scenes={SCENES}
       render={(active) => {

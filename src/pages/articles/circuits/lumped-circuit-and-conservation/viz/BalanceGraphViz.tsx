@@ -13,18 +13,18 @@ const sx = (volt: number) => X0 + (volt / 12) * (X1 - X0);
 const sy = (milli: number) => Y0 - (milli / 12) * (Y0 - Y1);
 
 const CASES = [
-  { slope: 1, volt: 3, label: "V를 3으로 넣어 보면", summary: "들어옴 9 ≠ 나감 3", note: "3 V는 시험으로 넣은 값입니다(가정). 들어오는 양이 나가는 양보다 커서 갈림길의 양이 맞지 않으므로 답이 아닙니다." },
-  { slope: 1, volt: 9, label: "V를 9로 넣어 보면", summary: "들어옴 3 ≠ 나감 9", note: "9 V도 시험값입니다(가정). 이번에는 나가는 양이 더 큽니다. V가 커질수록 첫 저항에 걸리는 12−V는 줄고 두 갈래의 V는 늘어납니다." },
-  { slope: 1, volt: 6, label: "두 선이 만나는 곳", summary: "V = 6 → 6 mA = 6 mA", note: "들어오는 양과 나가는 양이 같아지는 값은 하나, 6 V입니다. 아래의 식은 이 만나는 점을 계산으로 찾습니다." },
-  { slope: 1.5, volt: 4.8, label: "오른쪽만 1 kΩ으로", summary: "V = 4.8 → 7.2 mA = 7.2 mA", note: "나가는 전류의 선만 가팔라지고 들어오는 전류의 선은 그대로입니다. 만나는 점이 옮겨 가 V가 4.8이 되고, 왼쪽 2 kΩ에는 2.4 mA가 흐릅니다." },
+  { slope: 1, volt: 3, label: "V를 3으로 넣어 보면", summary: "들어옴 9 ≠ 나감 3", note: "3 V는 시험으로 넣은 값이다(가정). 들어오는 양이 나가는 양보다 커서 갈림길의 양이 맞지 않으니 답이 아니다." },
+  { slope: 1, volt: 9, label: "V를 9로 넣어 보면", summary: "들어옴 3 ≠ 나감 9", note: "9 V도 시험값이다(가정). 이번에는 나가는 양이 더 크다. V가 커질수록 첫 저항에 걸리는 12−V는 줄고 두 갈래의 V는 늘어나기 때문이다." },
+  { slope: 1, volt: 6, label: "두 선이 만나는 곳", summary: "V = 6 → 6 mA = 6 mA", note: "들어오는 양과 나가는 양이 같아지는 값은 6 V 하나다. 아래의 식은 이 만나는 점을 계산으로 찾는다." },
+  { slope: 1.5, volt: 4.8, label: "오른쪽만 1 kΩ으로", summary: "V = 4.8 → 7.2 mA = 7.2 mA", note: "나가는 전류의 선만 가팔라지고 들어오는 전류의 선은 그대로다. 만나는 점이 옮겨 가 V는 4.8이 되고, 왼쪽 2 kΩ에는 2.4 mA가 흐른다." },
 ];
 
 export default function BalanceGraphViz() {
   return (
     <SceneShell
       eyebrow="모르는 값 구하기"
-      title="갈림길 전압은 들어오는 양과 나가는 양이 같아지는 곳에 정해집니다"
-      description="가로축에 V 값을 넣어 볼 때 전류가 얼마가 되는지 그린 선입니다. 12 V와 저항값은 설명을 위한 가정입니다."
+      title="갈림길 전압은 들어오는 양과 나가는 양이 같은 곳에 정해진다"
+      description="가로축에 V 값을 넣어 볼 때 전류가 얼마가 되는지 그린 선이다. 12 V와 저항값은 설명을 위한 가정이다."
       ariaLabel="갈림길 전압에 따른 들어오는 전류와 나가는 전류의 두 직선과 만나는 점"
       scenes={CASES}
       render={(active) => {

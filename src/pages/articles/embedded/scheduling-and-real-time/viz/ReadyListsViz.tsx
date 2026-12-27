@@ -7,18 +7,18 @@ import SceneShell from "./SceneShell";
 type Chip = { name: string; picked?: boolean; moved?: boolean };
 
 const SCENES: readonly { label: string; summary: string; note: string; lists: readonly (readonly Chip[])[]; out: string }[] = [
-  { label: "0 ms", summary: "목록 3 → 제어", out: "없음", lists: [[{ name: "제어", picked: true }], [{ name: "센서" }], [{ name: "로그" }]], note: "셋이 모두 준비됐습니다. 위에서부터 보면 첫 목록 3이 비어 있지 않으므로 제어를 고릅니다." },
-  { label: "제어가 기다림", summary: "목록 3 빔 → 목록 2의 센서", out: "제어(다음 시각까지)", lists: [[], [{ name: "센서", picked: true }], [{ name: "로그" }]], note: "제어가 일을 끝내고 다음 시각까지 기다리면 준비 목록에서 빠집니다. 목록 3이 비었으니 다음 목록 2에서 센서를 고릅니다." },
-  { label: "10절: 센서가 뮤텍스 요청", summary: "로그 우선순위 1 → 2", out: "제어(다음 시각까지)", lists: [[], [{ name: "센서" }, { name: "로그", moved: true }], []], note: "여기부터 10절의 경우입니다. 보유자 로그의 우선순위 1이 요청자 센서의 2보다 작아 로그를 2로 올리고 목록 2로 옮깁니다(13절)." },
-  { label: "10절: 센서가 잠듦", summary: "목록 2의 로그", out: "제어, 센서(뮤텍스 대기)", lists: [[], [{ name: "로그", picked: true }], []], note: "잠든 센서는 준비 목록에 없습니다. 로그가 남은 2 ms를 일해 자원을 돌려줘야 센서가 다시 후보가 됩니다." },
+  { label: "0 ms", summary: "목록 3 → 제어", out: "없음", lists: [[{ name: "제어", picked: true }], [{ name: "센서" }], [{ name: "로그" }]], note: "셋이 모두 준비됐다. 위에서부터 보면 첫 목록 3이 비어 있지 않으니 제어를 고른다." },
+  { label: "제어가 기다림", summary: "목록 3 빔 → 목록 2의 센서", out: "제어(다음 시각까지)", lists: [[], [{ name: "센서", picked: true }], [{ name: "로그" }]], note: "제어가 일을 마치고 다음 시각까지 기다리면 준비 목록에서 빠진다. 목록 3이 비었으므로 다음 목록 2에서 센서를 고른다." },
+  { label: "10절: 센서가 뮤텍스 요청", summary: "로그 우선순위 1 → 2", out: "제어(다음 시각까지)", lists: [[], [{ name: "센서" }, { name: "로그", moved: true }], []], note: "여기부터는 10절의 경우다. 보유자 로그의 우선순위 1이 요청자 센서의 2보다 작아서 로그를 2로 올리고 목록 2로 옮긴다(13절)." },
+  { label: "10절: 센서가 잠듦", summary: "목록 2의 로그", out: "제어, 센서(뮤텍스 대기)", lists: [[], [{ name: "로그", picked: true }], []], note: "잠든 센서는 준비 목록에 없다. 로그가 남은 2 ms를 일해 자원을 돌려줘야 센서가 다시 후보가 된다." },
 ];
 
 export default function ReadyListsViz() {
   return (
     <SceneShell
       eyebrow="준비 목록"
-      title="위에서부터 보다가 비어 있지 않은 첫 목록에서 고릅니다"
-      description="칸 하나가 우선순위 하나의 준비 목록이고 숫자가 클수록 먼저입니다. 본문의 3·2·1을 한 코어의 일반 선택 경로에 넣은 그림이며 실제 보드의 측정이 아닙니다."
+      title="위에서부터 보다가 비어 있지 않은 첫 목록에서 고른다"
+      description="칸 하나가 우선순위 하나의 준비 목록이고 숫자가 클수록 먼저다. 본문의 3·2·1을 한 코어의 일반 선택 경로에 넣은 그림이며 실제 보드를 측정한 것이 아니다."
       ariaLabel="우선순위별 준비 목록과 커널이 고르는 작업"
       scenes={SCENES}
       render={(active) => {

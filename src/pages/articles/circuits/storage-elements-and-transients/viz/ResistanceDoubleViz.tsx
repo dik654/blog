@@ -22,9 +22,9 @@ const path = (final: number, tau: number) =>
     .join(" ");
 
 const SCENES = [
-  { label: "둘 다 1 kΩ", summary: "RC τ 1 ms · RL τ 1 ms", rc2: false, rl2: false, note: "실선이 1 kΩ일 때입니다. 두 회로 모두 1 ms에 최종값의 63.2%(3.16 V, 3.16 mA)에 닿도록 고른 가정입니다." },
-  { label: "RC만 2 kΩ", summary: "RC τ 1 ms → 2 ms", rc2: true, rl2: false, note: "점선이 2 kΩ입니다. 축전기 전압은 같은 5 V를 향하지만 3.16 V에 닿는 데 2 ms가 걸립니다. 전하가 들어오는 길이 더 막히기 때문입니다." },
-  { label: "RL도 2 kΩ", summary: "RL τ 1 ms → 0.5 ms", rc2: true, rl2: true, note: "인덕터 전류는 최종값이 5 V/2 kΩ=2.5 mA로 작아지고, 그 63.2%인 약 1.58 mA에 0.5 ms 만에 닿습니다. 같은 저항 증가인데 시간 상수는 RC에서 길어지고 RL에서 짧아집니다." },
+  { label: "둘 다 1 kΩ", summary: "RC τ 1 ms · RL τ 1 ms", rc2: false, rl2: false, note: "실선이 1 kΩ일 때다. 두 회로 모두 1 ms에 최종값의 63.2%(3.16 V, 3.16 mA)에 닿도록 값을 골랐다(가정)." },
+  { label: "RC만 2 kΩ", summary: "RC τ 1 ms → 2 ms", rc2: true, rl2: false, note: "점선이 2 kΩ이다. 축전기 전압은 여전히 5 V를 향하지만 3.16 V에 닿는 데 2 ms가 걸리는데, 전하가 들어오는 길이 더 막히기 때문이다." },
+  { label: "RL도 2 kΩ", summary: "RL τ 1 ms → 0.5 ms", rc2: true, rl2: true, note: "인덕터 전류는 최종값이 5 V/2 kΩ=2.5 mA로 작아지고, 그 63.2%인 약 1.58 mA에 0.5 ms 만에 닿는다. 저항을 똑같이 늘렸는데 시간 상수가 RC에서는 길어지고 RL에서는 짧아진다." },
 ] as const;
 
 function Panel({
@@ -73,9 +73,9 @@ export default function ResistanceDoubleViz() {
   return (
     <SceneShell
       eyebrow="저항만 두 배로"
-      title="같은 저항 증가가 두 시간 상수를 반대로 움직입니다"
-      description="왼쪽은 1 µF 축전기 전압, 오른쪽은 1 H 인덕터 전류입니다(가정). 실선은 1 kΩ, 점선은 2 kΩ이며, 점은 최종값의 63.2%에 닿는 시각 τ입니다."
-      note="두 회로의 1 ms는 일부러 같게 고른 가정입니다. 이상적인 부품과 5 V 계단 전원을 둡니다."
+      title="같은 저항 증가, 반대로 움직이는 두 시간 상수"
+      description="왼쪽은 1 µF 축전기 전압, 오른쪽은 1 H 인덕터 전류다(가정). 실선은 1 kΩ, 점선은 2 kΩ이고, 점은 최종값의 63.2%에 닿는 시각 τ를 가리킨다."
+      note="두 회로의 1 ms는 일부러 같게 고른 가정이며, 이상적인 부품과 5 V 계단 전원을 둔다."
       ariaLabel="저항을 1킬로옴에서 2킬로옴으로 늘렸을 때 RC 전압과 RL 전류의 시간 변화 비교"
       scenes={SCENES}
       render={(active) => {

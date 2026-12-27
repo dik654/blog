@@ -12,9 +12,9 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "GPIO_OUT 읽기", summary: "래치 값을 확인", read: "out", note: "GPIO_OUT을 읽으면 마지막에 설정한 출력 래치 값이 돌아옵니다. 핀까지 내려가서 본 값이 아니라 칩이 저장해 둔 값입니다." },
-  { label: "GPIO_IN 읽기", summary: "핀 입력을 샘플링", read: "in", note: "핀의 실제 입력을 표본으로 읽는 GPIO_IN은 별도 레지스터입니다. 읽는 자리가 경로의 반대쪽 끝입니다." },
-  { label: "둘을 같다고 보면 안 됩니다", summary: "래치 1 · 핀 전압은 보장 없음", read: "both", note: "외부 회로, 패드 설정, 핀 기능이 다르면 출력 래치가 1이어도 핀에서 예상한 전압을 보지 못할 수 있습니다. 주소에 쓰기만 성공했다고 장치가 실제로 반응했다고 결론 내리지 않습니다." },
+  { label: "GPIO_OUT 읽기", summary: "래치 값을 확인", read: "out", note: "GPIO_OUT을 읽으면 마지막에 설정한 출력 래치 값이 돌아온다. 핀까지 내려가 본 값이 아니라 칩이 저장해 둔 값이다." },
+  { label: "GPIO_IN 읽기", summary: "핀 입력을 샘플링", read: "in", note: "핀의 실제 입력을 표본으로 읽는 GPIO_IN은 별도 레지스터다. 읽는 자리가 경로의 반대쪽 끝에 있다." },
+  { label: "둘을 같다고 보면 안 된다", summary: "래치 1 · 핀 전압은 보장 없음", read: "both", note: "외부 회로, 패드 설정, 핀 기능이 다르면 출력 래치가 1이어도 핀에서 예상한 전압을 보지 못할 수 있다. 주소에 쓰기가 성공했다고 장치가 실제로 반응했다고 결론 내리지 않는다." },
 ];
 
 function Stop({ title, detail, on }: { title: string; detail: string; on: boolean }) {
@@ -30,8 +30,8 @@ export default function ReadbackViz() {
   return (
     <SceneShell
       eyebrow="쓴 값을 다시 읽기"
-      title="두 레지스터는 경로의 서로 다른 끝을 읽습니다"
-      description="왼쪽이 칩이 저장한 값, 오른쪽이 바깥과 맞닿은 연결점입니다."
+      title="두 레지스터는 경로의 서로 다른 끝을 읽는다"
+      description="왼쪽은 칩이 저장한 값이고 오른쪽은 바깥과 맞닿은 연결점이다."
       ariaLabel="GPIO_OUT과 GPIO_IN이 읽는 위치 비교"
       scenes={SCENES}
       render={(active) => {

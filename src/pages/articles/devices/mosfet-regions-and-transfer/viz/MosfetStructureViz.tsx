@@ -9,11 +9,11 @@ export default function MosfetStructureViz() {
     <VizFrame
       documentFlow
       eyebrow="소자 단면"
-      title="네 단자는 단면의 어디에 붙고 전자는 어느 쪽으로 갈까요"
-      description="소자를 옆에서 자른 개념도입니다. 전압은 3절의 가정값이고 크기는 실제 치수 비율이 아닙니다."
-      note="절연층이 사이에 있으므로 게이트는 전자를 직접 통과시키는 공급 단자가 아닙니다. 드레인 전류를 양수로 세는 방향은 전자 이동의 반대입니다."
+      title="네 단자는 단면의 어디에 붙고 전자는 어느 쪽으로 갈까?"
+      description="소자를 옆에서 자른 개념도다. 전압은 3절의 가정값이고, 크기는 실제 치수 비율이 아니다."
+      note="게이트는 절연층을 사이에 두고 있어 전자를 직접 통과시키는 공급 단자가 아니다. 드레인 전류를 양수로 세는 방향은 전자가 움직이는 방향의 반대다."
     >
-      <svg viewBox="0 0 360 234" className="mx-auto h-auto w-full max-w-[600px]" role="img" aria-label="MOSFET 단면. 위에 게이트와 절연층, 양쪽에 n형 영역과 소스 드레인, 아래에 p형 바디와 바디 단자. 전자는 소스에서 드레인으로, 양의 관습 전류는 드레인에서 소스로 향합니다.">
+      <svg viewBox="0 0 360 234" className="mx-auto h-auto w-full max-w-[600px]" role="img" aria-label="MOSFET 단면. 위에 게이트와 절연층, 양쪽에 n형 영역과 소스 드레인, 아래에 p형 바디와 바디 단자. 전자는 소스에서 드레인으로, 양의 관습 전류는 드레인에서 소스로 향한다.">
         <defs>
           <marker id="mosfet-arrow-blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#2563eb" /></marker>
           <marker id="mosfet-arrow-amber" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#d97706" /></marker>

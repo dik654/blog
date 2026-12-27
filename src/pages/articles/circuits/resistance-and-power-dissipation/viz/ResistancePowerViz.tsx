@@ -12,9 +12,9 @@ export default function ResistancePowerViz() {
   return (
     <VizFrame
       eyebrow="앞 글의 12 V 가상 저항망"
-      title="한쪽을 쉽게 만들면 다른 길의 전류는 왜 줄까요?"
-      description="오른쪽 저항을 바꿔 갈림길 전압, 각 전류와 열을 함께 비교하세요."
-      note="12 V 전원·첫 1 kΩ·왼쪽 2 kΩ은 고정한 가상 회로입니다. 실제 부품 정격 비교는 본문의 별도 데이터시트 조건을 따릅니다."
+      title="한쪽을 쉽게 만들면 다른 길의 전류는 왜 줄까?"
+      description="오른쪽 저항을 바꿔 갈림길 전압, 각 전류와 열을 함께 비교해 보자."
+      note="12 V 전원·첫 1 kΩ·왼쪽 2 kΩ은 고정한 가상 회로다. 실제 부품 정격 비교는 본문의 별도 데이터시트 조건을 따른다."
     >
       <div className="flex flex-wrap gap-2" role="group" aria-label="오른쪽 갈래의 저항 선택">
         {CASES.map((item, index) => (
@@ -37,12 +37,12 @@ export default function ResistancePowerViz() {
         <div className="rounded-lg border border-border bg-background p-4 text-sm leading-6">
           <p className="font-semibold">값을 바꿀 때 따라갈 순서</p>
           <ol className="mt-3 list-decimal space-y-2 pl-5">
-            <li>두 갈래를 병렬 등가로 줄입니다.</li>
-            <li>첫 1 kΩ을 더해 전원 전류를 구합니다.</li>
-            <li>첫 부품의 낙차를 빼 갈림길 전압을 구합니다.</li>
-            <li>갈림길 전압으로 각 전류와 열을 다시 계산합니다.</li>
+            <li>두 갈래를 병렬 등가로 줄인다.</li>
+            <li>첫 1 kΩ을 더해 전원 전류를 구한다.</li>
+            <li>첫 부품의 낙차를 빼 갈림길 전압을 구한다.</li>
+            <li>갈림길 전압으로 각 전류와 열을 다시 계산한다.</li>
           </ol>
-          <p className="mt-3 text-muted-foreground">오른쪽을 1 kΩ으로 바꾸면 왼쪽 전류는 3→2.4 mA, 첫 부품의 열은 36→51.84 mW입니다.</p>
+          <p className="mt-3 text-muted-foreground">오른쪽을 1 kΩ으로 바꾸면 왼쪽 전류는 3→2.4 mA, 첫 부품의 열은 36→51.84 mW가 된다.</p>
         </div>
       </div>
     </VizFrame>

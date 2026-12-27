@@ -25,10 +25,10 @@ const STATES: readonly BalanceState[] = [
 ];
 
 const SCENES = [
-  { label: "도너만 있을 때", summary: "n = p + Nd ≈ 10¹⁶", note: "p 10⁴는 칸 하나의 10¹¹분의 1이라 보이지 않을 만큼 작습니다. 그래서 n을 Nd로 근사합니다." },
-  { label: "억셉터 2칸을 함께 넣으면", summary: "음전하 쪽에 Na 2칸", note: "억셉터 이온 2×10¹⁵ cm⁻³(가정)는 음전하 쪽에 섭니다. 두 줄의 합이 같도록 전자 칸을 다시 셉니다." },
-  { label: "남은 8칸이 전자입니다", summary: "10 − 2 = 8칸 (12칸이 아님)", note: "개수를 더하지 않고 양·음 전하가 서로 보상하는 양을 빼면 n ≈ 8×10¹⁵ cm⁻³입니다." },
-  { label: "적은 쪽 정공을 다시 구합니다", summary: "10²⁰ ÷ (8×10¹⁵) = 1.25×10⁴", note: "n이 줄어 p는 10⁴에서 1.25×10⁴ cm⁻³로 늘어납니다. 그래도 칸으로 그리기엔 너무 작습니다." },
+  { label: "도너만 있을 때", summary: "n = p + Nd ≈ 10¹⁶", note: "p 10⁴는 칸 하나의 10¹¹분의 1이라 보이지 않을 만큼 작다. 그래서 n을 Nd로 근사한다." },
+  { label: "억셉터 2칸을 함께 넣으면", summary: "음전하 쪽에 Na 2칸", note: "억셉터 이온 2×10¹⁵ cm⁻³(가정)는 음전하 쪽에 서므로, 두 줄의 합이 같아지도록 전자 칸을 다시 센다." },
+  { label: "남은 8칸이 전자", summary: "10 − 2 = 8칸 (12칸이 아님)", note: "개수를 더하는 대신 양·음 전하가 서로 보상하는 만큼을 빼면 n ≈ 8×10¹⁵ cm⁻³다." },
+  { label: "적은 쪽 정공 다시 구하기", summary: "10²⁰ ÷ (8×10¹⁵) = 1.25×10⁴", note: "n이 줄면서 p는 10⁴에서 1.25×10⁴ cm⁻³로 늘어난다. 그래도 칸으로 그리기에는 너무 작다." },
 ] as const;
 
 const CELL_STYLE: Record<CellKind, { bg: string; border: string; text: string; glyph: string; dashed?: boolean }> = {
@@ -65,9 +65,9 @@ export default function ChargeBalanceViz() {
   return (
     <SceneShell
       eyebrow="전하 장부"
-      title="도너와 억셉터는 더하지 않고 서로 뺍니다"
-      description="칸 하나가 10¹⁵ cm⁻³입니다. Nd(+)는 고정된 도너 이온, Na(−)는 고정된 억셉터 이온, e는 전자 n, p는 정공입니다. 두 줄의 합이 같아야 중성입니다."
-      note="완전 이온화한 균일 벌크의 열평형, 10¹⁶, 2×10¹⁵은 가정입니다."
+      title="도너와 억셉터는 더하지 않고 서로 뺀다"
+      description="칸 하나가 10¹⁵ cm⁻³다. Nd(+)는 고정된 도너 이온, Na(−)는 고정된 억셉터 이온, e는 전자 n, p는 정공을 뜻한다. 두 줄의 합이 같아야 중성이다."
+      note="완전 이온화한 균일 벌크의 열평형, 10¹⁶, 2×10¹⁵은 가정이다."
       ariaLabel="중성 조건에서 도너, 억셉터, 전자 수를 칸으로 맞추는 과정"
       scenes={SCENES}
       render={(active) => {

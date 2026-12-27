@@ -36,12 +36,12 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "기준 주소", summary: "SIO = 0xD0000000", ticks: SIO_TICKS, focus: 0x000, action: "SIO 블록의 시작", value: "아직 쓰지 않음", note: "RP2040 공식 표에서 프로그램의 빠른 제어 블록 SIO는 이 주소에서 시작합니다." },
-  { label: "출력 세우기", summary: "0xD0000000 + 0x014 = 0xD0000014", ticks: SIO_TICKS, focus: 0x014, action: "출력 비트 세우기", value: "0x20", note: "여기에 쓴 1비트는 출력 래치의 해당 자리만 세우라는 명령입니다. RAM의 일반 변수와 의미가 다릅니다." },
-  { label: "출력 내리기", summary: "0xD0000000 + 0x018 = 0xD0000018", ticks: SIO_TICKS, focus: 0x018, action: "출력 비트 내리기", value: "0x20", note: "오프셋이 4만큼 다를 뿐인데 동작은 반대입니다. 어느 주소인지에 따라 하드웨어 동작이 달라집니다." },
-  { label: "출력 허용", summary: "0xD0000000 + 0x024 = 0xD0000024", ticks: SIO_TICKS, focus: 0x024, action: "출력 방향 켜기", value: "0x20", note: "출력 방향을 켜는 주소도 같은 기준에서 찾습니다. 쓰는 값은 역시 5번 자리를 고르는 0x20입니다." },
-  { label: "다른 장치의 주소", summary: "0x40014000 + 0x02C = 0x4001402C", ticks: BANK_TICKS, focus: 0x02c, action: "GPIO5의 기능 선택", value: "기능 선택 값", note: "기능 선택은 IO_BANK0에 있어 기준 주소부터 다르고 더하는 방법은 같습니다. 이 주소들은 다른 MCU에 그대로 옮기면 맞지 않습니다." },
-  { label: "SIO 주소에 5를 더하지 않습니다", summary: "SIO: 주소 = 동작, 값의 비트 = 핀", ticks: SIO_TICKS, focus: 0x014, action: "어느 장치의 어느 동작", value: "0x20 = 5번 자리", note: "번호 5는 주소에 더해지지 않습니다. 주소는 그대로 0xD0000014이고, 5는 쓰는 값의 비트 위치가 됩니다. 앞 장면의 GPIO5_CTRL은 GPIO5 전용 주소라 이 구분은 SIO 쓰기에 적용합니다." },
+  { label: "기준 주소", summary: "SIO = 0xD0000000", ticks: SIO_TICKS, focus: 0x000, action: "SIO 블록의 시작", value: "아직 쓰지 않음", note: "RP2040 공식 표에서 프로그램의 빠른 제어 블록 SIO가 시작하는 주소다." },
+  { label: "출력 세우기", summary: "0xD0000000 + 0x014 = 0xD0000014", ticks: SIO_TICKS, focus: 0x014, action: "출력 비트 세우기", value: "0x20", note: "여기에 쓴 1비트는 출력 래치의 해당 자리만 세우라는 명령이다. RAM의 일반 변수와는 뜻이 다르다." },
+  { label: "출력 내리기", summary: "0xD0000000 + 0x018 = 0xD0000018", ticks: SIO_TICKS, focus: 0x018, action: "출력 비트 내리기", value: "0x20", note: "오프셋은 4만큼 다를 뿐인데 동작은 반대다. 어느 주소냐에 따라 하드웨어가 하는 일이 달라진다." },
+  { label: "출력 허용", summary: "0xD0000000 + 0x024 = 0xD0000024", ticks: SIO_TICKS, focus: 0x024, action: "출력 방향 켜기", value: "0x20", note: "출력 방향을 켜는 주소도 같은 기준에서 찾으며, 쓰는 값은 역시 5번 자리를 고르는 0x20이다." },
+  { label: "다른 장치의 주소", summary: "0x40014000 + 0x02C = 0x4001402C", ticks: BANK_TICKS, focus: 0x02c, action: "GPIO5의 기능 선택", value: "기능 선택 값", note: "기능 선택은 IO_BANK0에 있어 기준 주소부터 다르지만 더하는 방법은 같다. 이 주소들은 다른 MCU에 그대로 옮기면 맞지 않는다." },
+  { label: "SIO 주소에 5를 더하지 않는다", summary: "SIO: 주소 = 동작, 값의 비트 = 핀", ticks: SIO_TICKS, focus: 0x014, action: "어느 장치의 어느 동작", value: "0x20 = 5번 자리", note: "번호 5는 주소에 더해지지 않는다. 주소는 0xD0000014 그대로이고 5는 쓰는 값의 비트 위치가 된다. 앞 장면의 GPIO5_CTRL은 GPIO5 전용 주소라서 이 구분은 SIO 쓰기에 적용한다." },
 ];
 
 const RULER_HEIGHT = 0x02c * PX_PER_OFFSET + 20;
@@ -51,7 +51,7 @@ export default function AddressOffsetViz() {
     <SceneShell
       eyebrow="RP2040 메모리 맵의 일부"
       title="기준 주소 + 오프셋 = 동작 주소"
-      description="아래로 갈수록 주소가 커지고 눈금 간격은 오프셋에 비례합니다. 이 글에서 쓰는 주소만 표시했습니다."
+      description="아래로 갈수록 주소가 커지고 눈금 간격은 오프셋에 비례한다. 이 글에서 쓰는 주소만 표시했다."
       ariaLabel="SIO와 IO_BANK0의 기준 주소에서 오프셋만큼 떨어진 레지스터 위치"
       scenes={SCENES}
       render={(active) => {

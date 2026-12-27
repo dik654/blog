@@ -21,11 +21,11 @@ const SLATE = "#64748b";
 type Fill = "none" | "supply" | "stored" | "upperHeat" | "lowerHeat";
 
 const SCENES = [
-  { label: "충전: 공급원이 낸 에너지", summary: "3.3 V × 33 pC = 108.9 pJ", upper: "supply", lower: "supply", note: "공급선은 충전 내내 3.3 V이므로, 33 pC를 옮기는 동안 공급원이 낸 에너지는 3.3 V 높이의 직사각형 전체입니다." },
-  { label: "충전: 용량에 남는 몫", summary: "½ × 3.3 V × 33 pC = 54.45 pJ", upper: "none", lower: "stored", note: "출력 전압은 0 V에서 시작해 전하가 쌓일수록 3.3 V까지 올라갑니다. 그래서 용량에 남는 에너지는 대각선 아래 삼각형, 직사각형의 절반입니다." },
-  { label: "충전: 위쪽 소자의 열", summary: "108.9 − 54.45 = 54.45 pJ", upper: "upperHeat", lower: "stored", note: "직사각형에서 삼각형을 뺀 나머지 절반은 위쪽 소자의 저항성 경로에서 열이 됩니다. 충전 직후 저장량만 보면 이 몫을 빠뜨립니다." },
-  { label: "방전: 공급원은 0", summary: "저장된 54.45 pJ → 아래쪽 소자의 열", upper: "upperHeat", lower: "lowerHeat", note: "출력이 내려갈 때 이 이상 모형의 공급원은 새 에너지를 내지 않습니다. 같은 33 pC가 아래쪽 길로 빠지며 저장했던 삼각형이 아래쪽 소자에서 열이 됩니다." },
-  { label: "한 왕복의 합계", summary: "54.45 + 54.45 = 108.9 pJ", upper: "upperHeat", lower: "lowerHeat", note: "왕복의 시작과 끝에서 저장량은 0입니다. 공급원이 낸 108.9 pJ와 두 소자의 열을 더한 값이 같고, 이것이 CV²입니다." },
+  { label: "충전: 공급원이 낸 에너지", summary: "3.3 V × 33 pC = 108.9 pJ", upper: "supply", lower: "supply", note: "공급선은 충전 내내 3.3 V이므로, 33 pC를 옮기는 동안 공급원이 낸 에너지는 3.3 V 높이의 직사각형 전체다." },
+  { label: "충전: 용량에 남는 몫", summary: "½ × 3.3 V × 33 pC = 54.45 pJ", upper: "none", lower: "stored", note: "출력 전압은 0 V에서 시작해 전하가 쌓일수록 3.3 V까지 올라간다. 그래서 용량에 남는 에너지는 대각선 아래 삼각형, 곧 직사각형의 절반이다." },
+  { label: "충전: 위쪽 소자의 열", summary: "108.9 − 54.45 = 54.45 pJ", upper: "upperHeat", lower: "stored", note: "직사각형에서 삼각형을 뺀 나머지 절반은 위쪽 소자의 저항성 경로에서 열이 된다. 충전 직후의 저장량만 보면 이 몫을 빠뜨린다." },
+  { label: "방전: 공급원은 0", summary: "저장된 54.45 pJ → 아래쪽 소자의 열", upper: "upperHeat", lower: "lowerHeat", note: "출력이 내려갈 때 이 이상 모형의 공급원은 새 에너지를 내지 않는다. 같은 33 pC가 아래쪽 길로 빠지면서, 저장했던 삼각형만큼이 아래쪽 소자에서 열이 된다." },
+  { label: "한 왕복의 합계", summary: "54.45 + 54.45 = 108.9 pJ", upper: "upperHeat", lower: "lowerHeat", note: "왕복의 시작과 끝에서 저장량은 0이다. 그래서 공급원이 낸 108.9 pJ는 두 소자의 열을 더한 값과 같고, 이 값이 CV²다." },
 ] as const satisfies readonly { label: string; summary: string; upper: Fill; lower: Fill; note: string }[];
 
 const FILL_COLOR: Record<Fill, string> = { none: "transparent", supply: BLUE, stored: BLUE, upperHeat: AMBER, lowerHeat: RED };
@@ -37,9 +37,9 @@ export default function ChargeAreaViz() {
   return (
     <SceneShell
       eyebrow="넓이로 보는 에너지 장부"
-      title="공급한 108.9 pJ 중 절반만 용량에 남습니다"
-      description="가로는 옮긴 전하, 세로는 그 순간의 전압입니다. 전압×전하가 에너지이므로 칠한 넓이가 에너지입니다. 10 pF·3.3 V는 본문의 가정값입니다."
-      note="일정한 3.3 V 공급원에서 저항성 경로로 0 V와 3.3 V 사이를 완전히 충전·방전하는 이상 모형입니다. 전환 중 두 소자가 함께 켜지는 단락 전류와 내부 노드 손실은 뺐습니다."
+      title="공급한 108.9 pJ 중 절반만 용량에 남는다"
+      description="가로는 옮긴 전하, 세로는 그 순간의 전압이다. 전압×전하가 에너지라서 칠한 넓이가 곧 에너지다. 10 pF·3.3 V는 본문의 가정값이다."
+      note="일정한 3.3 V 공급원에서 저항성 경로를 거쳐 0 V와 3.3 V 사이를 완전히 충전·방전하는 이상 모형이다. 전환 중 두 소자가 함께 켜지는 단락 전류와 내부 노드 손실은 뺐다."
       ariaLabel="전하-전압 평면에서 공급 에너지 직사각형, 저장 에너지 삼각형, 위쪽과 아래쪽 소자의 열을 차례로 보여 주는 그림"
       scenes={SCENES}
       render={(active) => {

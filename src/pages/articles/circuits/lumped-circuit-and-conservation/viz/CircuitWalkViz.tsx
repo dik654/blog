@@ -34,9 +34,9 @@ export default function CircuitWalkViz() {
   return (
     <VizFrame
       eyebrow="한 회로를 끝까지 따라가기"
-      title="한 갈래를 바꾸면 세 전류와 갈림길 전압이 함께 바뀝니다"
-      description="12 V 전원에서 1 kΩ 저항을 지난 뒤 두 갈래로 나뉩니다. 오른쪽 저항을 바꿔 보세요."
-      note="모든 숫자는 설명을 위한 가정입니다. 도선·전원은 이상적이고 저항은 일정하다고 둡니다."
+      title="한 갈래를 바꾸면 세 전류와 갈림길 전압이 함께 바뀐다"
+      description="12 V 전원에서 1 kΩ 저항을 지난 뒤 두 갈래로 나뉜다. 오른쪽 저항을 바꿔 보자."
+      note="모든 숫자는 설명을 위한 가정이다. 도선·전원은 이상적이고 저항은 일정하다고 둔다."
     >
       <div className="flex flex-wrap gap-2" role="group" aria-label="오른쪽 갈래 저항 선택">
         {(["equal", "changed"] as const).map((key) => (
@@ -76,7 +76,7 @@ export default function CircuitWalkViz() {
         </svg>
       </div>
 
-      <div className="mt-5 space-y-3 sm:hidden" role="img" aria-label={`12볼트 전원에서 1킬로옴 저항을 지난 ${values.source}가 두 갈래로 나뉩니다. 갈림길은 ${values.node}입니다.`}>
+      <div className="mt-5 space-y-3 sm:hidden" role="img" aria-label={`12볼트 전원에서 1킬로옴 저항을 지난 ${values.source}가 두 갈래로 나뉜다. 갈림길은 ${values.node}다.`}>
         <div className="flex items-center justify-center gap-2 text-sm font-semibold">
           <span className="rounded-md border border-amber-600 bg-amber-50 px-2 py-3 text-foreground">전원 12 V</span>
           <span aria-hidden="true">→</span>
@@ -87,7 +87,7 @@ export default function CircuitWalkViz() {
           <span className="rounded-md border border-green-600 bg-green-50 px-2 py-3 text-foreground">왼쪽 2 kΩ<br />{values.first}</span>
           <span className="rounded-md border border-green-600 bg-green-50 px-2 py-3 text-foreground">오른쪽 {values.secondResistance}<br />{values.second}</span>
         </div>
-        <p className="text-center text-xs text-muted-foreground">두 갈래 모두 아래 기준점 0 V로 돌아갑니다.</p>
+        <p className="text-center text-xs text-muted-foreground">두 갈래 모두 아래 기준점 0 V로 돌아간다.</p>
       </div>
 
       <div className="mt-4 grid gap-3 text-sm sm:grid-cols-2" aria-live="polite">

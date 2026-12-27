@@ -19,20 +19,20 @@ const DONE = "#16a34a";
 const MUTED = "#64748b";
 
 const SCENES = [
-  { label: "변환 전", summary: "READY = 1", until: WAVE_START + 60, cells: 0, note: "ADC 입력 0을 고른 상태입니다. READY(변환 완료 표시 비트)는 1입니다." },
-  { label: "시작 비트를 세움", summary: "CS.START_ONCE → READY = 0", until: FALL + 8, cells: 0, note: "adc_read가 CS.START_ONCE(한 번 변환 시작 비트)를 세웁니다. READY가 낮아지고 함수는 다시 1이 될 때까지 기다립니다." },
-  { label: "클록을 세는 동안", summary: "96 ÷ 48,000,000 s = 2 µs", until: RISE, cells: 8, note: "칸 하나가 12주기, 8칸이 96주기입니다. ADC 클록을 48 MHz로 맞춘 조건에서 이 구간이 2 µs입니다." },
-  { label: "READY가 다시 1", summary: "RESULT를 반환", until: WAVE_END, cells: 8, note: "READY가 높아지면 함수가 RESULT(결과 레지스터)의 값을 읽어 돌려줍니다." },
-  { label: "2 µs에 들어가지 않는 것", summary: "앞뒤 시간은 별도", until: WAVE_END, cells: 8, note: "알람 대기와 함수 호출, 결과 저장은 이 나눗셈 밖입니다. 소프트웨어 시각이 실제 입력을 잡은 순간과 같다고 자동으로 가정할 수도 없습니다." },
+  { label: "변환 전", summary: "READY = 1", until: WAVE_START + 60, cells: 0, note: "ADC 입력 0을 골라 둔 상태다. READY(변환 완료 표시 비트)는 1이다." },
+  { label: "시작 비트를 세움", summary: "CS.START_ONCE → READY = 0", until: FALL + 8, cells: 0, note: "adc_read가 CS.START_ONCE(한 번 변환 시작 비트)를 세우면 READY가 낮아지고, 함수는 다시 1이 될 때까지 기다린다." },
+  { label: "클록을 세는 동안", summary: "96 ÷ 48,000,000 s = 2 µs", until: RISE, cells: 8, note: "칸 하나가 12주기, 8칸이 96주기다. ADC 클록을 48 MHz로 맞춘 조건에서 이 구간이 2 µs다." },
+  { label: "READY가 다시 1", summary: "RESULT를 반환", until: WAVE_END, cells: 8, note: "READY가 높아지면 함수가 RESULT(결과 레지스터)의 값을 읽어 돌려준다." },
+  { label: "2 µs에 들어가지 않는 것", summary: "앞뒤 시간은 별도", until: WAVE_END, cells: 8, note: "알람 대기와 함수 호출, 결과 저장은 이 나눗셈 밖이다. 소프트웨어 시각을 실제 입력을 잡은 순간과 같다고 그냥 가정할 수도 없다." },
 ] as const;
 
 export default function AdcReadyTimingViz() {
   return (
     <SceneShell
       eyebrow="adc_read 한 번"
-      title="READY가 내려갔다 올라오는 사이가 변환 2 µs입니다"
-      description="가운데 선이 READY 비트의 높낮이입니다. 시간은 왼쪽에서 오른쪽으로 흐릅니다."
-      note="96주기와 2 µs는 48 MHz ADC 클록에서의 값입니다. 보드에서 잰 결과가 아닙니다."
+      title="READY가 내려갔다 올라오는 사이가 변환 2 µs"
+      description="가운데 선이 READY 비트의 높낮이이고, 시간은 왼쪽에서 오른쪽으로 흐른다."
+      note="96주기와 2 µs는 48 MHz ADC 클록에서의 값이며, 보드에서 잰 결과가 아니다."
       ariaLabel="START_ONCE 이후 READY가 96주기 동안 낮아졌다가 높아지는 타이밍 그림"
       scenes={SCENES}
       render={(active) => {

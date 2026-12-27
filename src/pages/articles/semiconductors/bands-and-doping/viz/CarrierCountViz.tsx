@@ -10,7 +10,7 @@ const CASES = {
     electron: "10¹⁰",
     hole: "10¹⁰",
     fixed: "고정 이온 없음",
-    relation: "전자와 빈자리가 짝으로 생깁니다.",
+    relation: "전자와 빈자리가 짝으로 생긴다.",
     check: "10¹⁰ × 10¹⁰ = 10²⁰",
   },
   donor: {
@@ -19,7 +19,7 @@ const CASES = {
     electron: "10¹⁶",
     hole: "10⁴",
     fixed: "고정된 양전하 도너 이온 약 10¹⁶ cm⁻³",
-    relation: "풀린 전자와 고정 이온이 전하를 맞춥니다.",
+    relation: "풀린 전자와 고정 이온이 전하를 맞춘다.",
     check: "10¹⁶ × 10⁴ = 10²⁰",
   },
   acceptor: {
@@ -28,7 +28,7 @@ const CASES = {
     electron: "10⁴",
     hole: "10¹⁶",
     fixed: "고정된 음전하 억셉터 이온 약 10¹⁶ cm⁻³",
-    relation: "풀린 빈자리와 고정 이온이 전하를 맞춥니다.",
+    relation: "풀린 빈자리와 고정 이온이 전하를 맞춘다.",
     check: "10⁴ × 10¹⁶ = 10²⁰",
   },
 } as const;
@@ -40,9 +40,9 @@ export default function CarrierCountViz() {
   return (
     <VizFrame
       eyebrow="1 cm³를 세기"
-      title="한쪽이 늘어도 두 농도의 곱은 같습니다"
-      description="300 K의 열평형 실리콘을 가정합니다. 각 버튼을 눌러 움직이는 전자와 정공의 수를 비교하세요."
-      note="순수 실리콘의 약 10¹⁰ cm⁻³는 MIT 6.012 Lecture 2의 300 K 기준값입니다. 도너·억셉터 10¹⁶ cm⁻³는 이 글의 가정이며 거의 전부 이온화한다고 둡니다."
+      title="한쪽이 늘어도 두 농도의 곱은 그대로다"
+      description="300 K의 열평형 실리콘을 가정한다. 버튼을 눌러 가며 움직이는 전자와 정공의 수를 비교해 보자."
+      note="순수 실리콘의 약 10¹⁰ cm⁻³는 MIT 6.012 Lecture 2의 300 K 기준값이다. 도너·억셉터 10¹⁶ cm⁻³는 이 글의 가정이며 거의 전부 이온화한다고 둔다."
     >
       <div className="flex flex-wrap gap-2" role="group" aria-label="실리콘의 도핑 상태 선택">
         {(["pure", "donor", "acceptor"] as const).map((key) => (

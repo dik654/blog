@@ -16,11 +16,11 @@ interface Call {
 }
 
 const CALLS: readonly Call[] = [
-  { label: "출력 끄기", fn: "gpio_set_dir(5, GPIO_IN)", direction: "입력", pin: "구동 안 함", summary: "방향 → 입력", note: "첫 줄은 출력 방향을 입력으로 바꿉니다. 리셋 뒤 다른 기능이 이 핀을 구동하지 않는 초기 설정을 가정하므로 칩이 직접 구동하지 않습니다. 물음표는 이 그림이 정하지 않은 시작값입니다." },
-  { label: "낮은 값 준비", fn: "gpio_put(5, 0)", latch: "0", pin: "구동 안 함", summary: "래치 → 0", note: "출력 래치를 낮춥니다. 방향이 입력이므로 아직 내보내지 않습니다." },
-  { label: "SIO 선택", fn: "gpio_set_function(5, GPIO_FUNC_SIO)", func: "SIO", pin: "구동 안 함", summary: "기능 → SIO · gpio_init 끝", note: "기능을 SIO로 고르면 gpio_init(5)가 끝납니다. 출력 방향은 아직 입력입니다." },
-  { label: "출력 허용", fn: "gpio_set_dir(5, true)", direction: "출력", pin: "낮게 구동", summary: "0xD0000024 ← 0x20", note: "mask=1<<5=0x20을 출력 허용 주소에 씁니다. 이제 래치의 낮은 값이 출력으로 연결됩니다." },
-  { label: "높게 저장", fn: "gpio_put(5, true)", latch: "1", pin: "높게 구동", summary: "0xD0000014 ← 0x20", note: "같은 0x20을 GPIO_OUT_SET에 써서 래치가 1이 됩니다. 원문을 따라간 결과이며 보드에서 측정한 값은 아닙니다." },
+  { label: "출력 끄기", fn: "gpio_set_dir(5, GPIO_IN)", direction: "입력", pin: "구동 안 함", summary: "방향 → 입력", note: "첫 줄은 출력 방향을 입력으로 바꾼다. 리셋 뒤 다른 기능이 이 핀을 구동하지 않는 초기 설정을 가정하므로 칩은 직접 구동하지 않는다. 물음표는 이 그림이 정하지 않은 시작값이다." },
+  { label: "낮은 값 준비", fn: "gpio_put(5, 0)", latch: "0", pin: "구동 안 함", summary: "래치 → 0", note: "출력 래치를 낮춘다. 방향이 입력이라 아직 내보내지 않는다." },
+  { label: "SIO 선택", fn: "gpio_set_function(5, GPIO_FUNC_SIO)", func: "SIO", pin: "구동 안 함", summary: "기능 → SIO · gpio_init 끝", note: "기능을 SIO로 고르면 gpio_init(5)가 끝나는데 출력 방향은 아직 입력이다." },
+  { label: "출력 허용", fn: "gpio_set_dir(5, true)", direction: "출력", pin: "낮게 구동", summary: "0xD0000024 ← 0x20", note: "mask=1<<5=0x20을 출력 허용 주소에 쓴다. 이때부터 래치의 낮은 값이 출력으로 이어진다." },
+  { label: "높게 저장", fn: "gpio_put(5, true)", latch: "1", pin: "높게 구동", summary: "0xD0000014 ← 0x20", note: "같은 0x20을 GPIO_OUT_SET에 써서 래치가 1이 된다. 원문을 따라간 결과이며 보드에서 측정한 값은 아니다." },
 ];
 
 function latest(row: number, key: "direction" | "latch" | "func") {
@@ -40,8 +40,8 @@ export default function SdkCallStateViz() {
   return (
     <SceneShell
       eyebrow="Pico SDK 호출 순서 · GPIO5"
-      title="gpio_init(5)가 끝나도 출력은 꺼져 있습니다"
-      description="위에서 아래로 실행합니다. 점선 위 세 줄이 gpio_init(5)이고, 점선 아래는 따로 부르는 호출입니다."
+      title="gpio_init(5)가 끝나도 출력은 꺼져 있다"
+      description="위에서 아래로 실행한다. 점선 위 세 줄이 gpio_init(5)이고 점선 아래는 따로 부르는 호출이다."
       ariaLabel="SDK 함수 다섯 호출이 방향, 래치, 기능과 핀 상태를 바꾸는 순서"
       scenes={CALLS}
       render={(active) => (

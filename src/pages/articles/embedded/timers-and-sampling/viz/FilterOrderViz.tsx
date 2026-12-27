@@ -23,10 +23,10 @@ const LANES = [
 ] as const;
 
 const SCENES = [
-  { label: "두 성분이 함께 들어온다면", summary: "입력: 30 Hz + 70 Hz", shown: [1, 1], note: "아래 두 경로는 입력이 같습니다. 다른 것은 필터가 ADC의 앞에 있느냐 뒤에 있느냐입니다." },
-  { label: "먼저 ADC를 거치면", summary: "70 Hz → 30 Hz 샘플과 겹침", shown: [2, 1], note: "100 Hz 눈금을 지나는 순간 70 Hz 성분은 30 Hz와 같은 값을 남깁니다. 이제 둘 다 30 Hz 모양입니다." },
-  { label: "그 뒤에 디지털 필터를 걸면", summary: "두 원인을 나눌 수 없음", shown: [4, 1], note: "디지털 필터가 받는 것은 이미 겹친 샘플입니다. 숫자 안에서 출처를 가를 정보가 없어 두 원인을 분리할 수 없습니다." },
-  { label: "ADC에 들어오기 전에 줄이면", summary: "70 Hz 성분을 먼저 충분히 줄임", shown: [4, 4], note: "낮은 주파수만 통과시키는 아날로그 필터가 ADC 앞에서 70 Hz 성분을 줄입니다. 충분히 줄어들면 겹칠 재료가 적어집니다." },
+  { label: "두 성분이 함께 들어온다면", summary: "입력: 30 Hz + 70 Hz", shown: [1, 1], note: "아래 두 경로는 입력이 같다. 다른 것은 필터가 ADC 앞에 있느냐 뒤에 있느냐다." },
+  { label: "먼저 ADC를 거치면", summary: "70 Hz → 30 Hz 샘플과 겹침", shown: [2, 1], note: "100 Hz 눈금을 지나는 순간 70 Hz 성분은 30 Hz와 같은 값을 남긴다. 이제 둘 다 30 Hz 모양이다." },
+  { label: "그 뒤에 디지털 필터를 걸면", summary: "두 원인을 나눌 수 없음", shown: [4, 1], note: "디지털 필터가 받는 것은 이미 겹친 샘플이다. 숫자 안에 출처를 가를 정보가 없으니 두 원인을 분리할 수 없다." },
+  { label: "ADC에 들어오기 전에 줄이면", summary: "70 Hz 성분을 먼저 충분히 줄임", shown: [4, 4], note: "낮은 주파수만 통과시키는 아날로그 필터가 ADC 앞에서 70 Hz 성분을 줄인다. 충분히 줄면 겹칠 재료가 적어진다." },
 ] as const;
 
 function ChipMark({ chip, x, y }: { chip: Chip; x: number; y: number }) {
@@ -44,9 +44,9 @@ export default function FilterOrderViz() {
   return (
     <SceneShell
       eyebrow="필터의 자리"
-      title="겹치기 전에 줄여야 하고, 겹친 뒤에는 나눌 수 없습니다"
-      description="칸 안 숫자는 그 단계의 빈도(Hz), 색은 출처입니다(파랑 입력 30 Hz, 주황 입력 70 Hz). 점선은 줄어든 성분이며 양은 그리지 않았습니다."
-      note="연속 입력이 코사인이고 정확히 100 Hz로 샘플된다는 본문의 가정에 따른 사례입니다."
+      title="겹치기 전에 줄여야 하고, 겹치면 나눌 수 없다"
+      description="칸 안 숫자는 그 단계의 빈도(Hz)이고 색은 출처다(파랑 입력 30 Hz, 주황 입력 70 Hz). 점선은 줄어든 성분이며 양은 그리지 않았다."
+      note="연속 입력이 코사인이고 정확히 100 Hz로 샘플된다는 본문의 가정에 따른 사례다."
       ariaLabel="아날로그 필터를 ADC 앞에 둔 경로와 디지털 필터를 ADC 뒤에 둔 경로의 비교"
       scenes={SCENES}
       render={(active) => {

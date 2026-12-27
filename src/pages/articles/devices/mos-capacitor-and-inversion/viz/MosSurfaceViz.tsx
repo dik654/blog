@@ -16,9 +16,9 @@ export default function MosSurfaceViz() {
   return (
     <VizFrame
       eyebrow="절연층 너머에서"
-      title="전극 전압이 표면의 전하를 바꿉니다"
-      description="p형 실리콘 위 전극 전압을 선택하고 정공·고정 이온·전자의 상태를 비교하세요."
-      note="평탄띠 0 V와 문턱 0.5 V, 10 nm·100 µm²는 교육용 가정입니다. −1 V·+0.2 V의 상태 구분은 이상 모델의 개념도이며 실제 소자 값이 아닙니다."
+      title="전극 전압이 바꾸는 표면의 전하"
+      description="p형 실리콘 위 전극 전압을 선택하고 정공·고정 이온·전자의 상태를 비교해 보자."
+      note="평탄띠 0 V와 문턱 0.5 V, 10 nm·100 µm²는 교육용 가정이다. −1 V·+0.2 V의 상태 구분은 이상 모델의 개념도이며 실제 소자 값이 아니다."
     >
       <div className="flex flex-wrap gap-2" role="group" aria-label="MOS 전극 전압 선택">
         {(Object.keys(CASES) as CaseKey[]).map((key) => (

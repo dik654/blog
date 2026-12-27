@@ -16,7 +16,7 @@ export default function EdgeTrace({
   bitColor = "#2563eb",
 }: {
   edges: readonly TraceEdge[];
-  /** 비트가 바뀌는 x 위치. 짝수 번째는 0→1, 홀수 번째는 1→0 입니다. */
+  /** 비트가 바뀌는 x 위치. 짝수 번째는 0→1, 홀수 번째는 1→0 이다. */
   bit: readonly number[];
   end: number;
   marks: readonly TraceMark[];

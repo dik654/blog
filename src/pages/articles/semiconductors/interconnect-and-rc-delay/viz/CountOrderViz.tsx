@@ -23,17 +23,17 @@ const TEXT = "#64748b";
 const value = (row: number, col: number) => (row === 1 && col === 0 ? null : (ROWS[row].ohm * COLS[col].ff) / 1000);
 
 const SCENES = [
-  { label: "칸 하나가 저항 × 용량", summary: "25 · 25 · 10 · 10 · 4 ps", note: "행 높이는 저항, 열 너비는 용량에 비례합니다. 칸의 넓이가 곧 시간이고, 1 Ω·1 fF = 1 fs입니다. 선 저항과 시작 쪽 용량이 만나는 칸은 비어 있습니다." },
-  { label: "행으로 묶기 · 8절", summary: "60 + 14 = 74 ps", note: "저항마다 그 뒤에서 충전되는 용량을 모읍니다. 출력 저항 행은 120 fF 전체로 60 ps, 선 저항 행은 70 fF로 14 ps입니다." },
-  { label: "열로 묶기 · 원문 식", summary: "25 + 49 = 74 ps", note: "용량의 위치마다 거치는 저항을 모읍니다. 시작 쪽은 500 Ω만 거쳐 25 ps, 끝 쪽과 입력 70 fF는 700 Ω을 거쳐 49 ps입니다. 같은 다섯 칸이므로 합이 같습니다." },
+  { label: "칸 하나가 저항 × 용량", summary: "25 · 25 · 10 · 10 · 4 ps", note: "행 높이는 저항에, 열 너비는 용량에 비례하므로 칸의 넓이가 곧 시간이다(1 Ω·1 fF = 1 fs). 선 저항과 시작 쪽 용량이 만나는 칸은 비어 있다." },
+  { label: "행으로 묶기 · 8절", summary: "60 + 14 = 74 ps", note: "저항마다 그 뒤에서 충전되는 용량을 모은다. 출력 저항 행은 120 fF 전체를 맡아 60 ps, 선 저항 행은 70 fF를 맡아 14 ps." },
+  { label: "열로 묶기 · 원문 식", summary: "25 + 49 = 74 ps", note: "이번에는 용량의 위치마다 거치는 저항을 모은다. 시작 쪽은 500 Ω만 거쳐 25 ps이고 끝 쪽과 입력의 70 fF는 700 Ω을 거쳐 49 ps인데, 같은 다섯 칸이라 합이 같다." },
 ] as const;
 
 export default function CountOrderViz() {
   return (
     <SceneShell
       eyebrow="같은 회로, 두 가지 세는 순서"
-      title="60 + 14와 25 + 49는 같은 다섯 칸을 다르게 묶은 것입니다"
-      description="3절의 가정 수치(출력 500 Ω, 선 200 Ω·100 fF, 입력 20 fF)를 그대로 씁니다."
+      title="60 + 14와 25 + 49는 같은 다섯 칸을 다르게 묶은 것"
+      description="3절의 가정 수치(출력 500 Ω, 선 200 Ω·100 fF, 입력 20 fF)를 그대로 쓴다."
       ariaLabel="저항과 용량의 칸 그림을 행과 열로 묶어 74 피코초를 두 방법으로 세기"
       scenes={SCENES}
       render={(active) => {

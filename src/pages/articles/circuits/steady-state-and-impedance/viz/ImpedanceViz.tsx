@@ -19,9 +19,9 @@ export default function ImpedanceViz() {
   return (
     <VizFrame
       eyebrow="같은 1 kΩ·1 µF 회로"
-      title="빨리 흔들수록 얼마나 작고 늦어질까요?"
-      description="각주파수를 바꾸고 축전기 출력의 최대 진폭과 위상 지연을 함께 보세요."
-      note="입력 5 V는 최대 진폭입니다. 표시한 파형은 선택마다 같은 주기 눈금을 적용해 비교한 그림이며, 실제 시간축 길이는 서로 다릅니다. 가정한 이상 회로입니다."
+      title="빨리 흔들수록 얼마나 작고 늦어질까?"
+      description="각주파수를 바꿔 가며 축전기 출력의 최대 진폭과 위상 지연을 함께 보자."
+      note="입력 5 V는 최대 진폭이다. 표시한 파형은 선택마다 같은 주기 눈금을 적용해 비교한 그림이며 실제 시간축 길이는 서로 다르다. 회로는 가정한 이상 회로다."
     >
       <div className="flex flex-wrap gap-2" role="group" aria-label="각주파수 선택">
         {CASES.map((item, index) => (
@@ -35,7 +35,7 @@ export default function ImpedanceViz() {
           <p className="font-semibold">입력 최대 진폭 5 V</p>
           <div className="mt-3 rounded-md bg-blue-500/10 p-3">축전기 출력 <strong>{state.amplitude}</strong></div>
           <div className="mt-2 rounded-md bg-amber-500/10 p-3">입력보다 늦는 각도 <strong>{state.phase}</strong></div>
-          <p className="mt-3 text-muted-foreground">ωRC={state.omega / 1000}입니다. 한 번의 스위치 응답과 달리 계속 흔들리는 부분을 봅니다.</p>
+          <p className="mt-3 text-muted-foreground">ωRC={state.omega / 1000}이다. 한 번의 스위치 응답과 달리 계속 흔들리는 부분을 본다.</p>
         </div>
         <div className="rounded-lg border border-border bg-background p-3">
           <p className="text-xs font-semibold">같은 주기 눈금으로 놓고 비교</p>

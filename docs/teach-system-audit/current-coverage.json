@@ -11231,7 +11231,7 @@
     {
       "route": "circuits/storage-elements-and-transients",
       "publicPath": "electronics/circuits/storage-elements-and-transients",
-      "title": "전하와 자기장을 담으면 변화에 시간이 걸립니다",
+      "title": "전하와 자기장을 담으면 변화에 시간이 걸린다",
       "catalogIndex": 1120,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -11241,7 +11241,7 @@
     {
       "route": "circuits/steady-state-and-impedance",
       "publicPath": "electronics/circuits/steady-state-and-impedance",
-      "title": "반복 신호에서는 크기와 늦는 각도를 함께 셉니다",
+      "title": "반복 신호에서는 크기와 늦는 각도를 함께 센다",
       "catalogIndex": 1121,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -11261,7 +11261,7 @@
     {
       "route": "circuits/feedback-gain-and-stability",
       "publicPath": "electronics/circuits/feedback-gain-and-stability",
-      "title": "되먹임은 이득을 고치면서 흔들림도 바꿉니다",
+      "title": "되먹임은 이득을 고치면서 흔들림도 바꾼다",
       "catalogIndex": 1123,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -11291,7 +11291,7 @@
     {
       "route": "semiconductors/lithography-and-resolution",
       "publicPath": "electronics/semiconductors/lithography-and-resolution",
-      "title": "작게 찍는 해상도와 제자리에 맞추는 정렬은 다릅니다",
+      "title": "작게 찍는 해상도와 제자리에 맞추는 정렬은 다르다",
       "catalogIndex": 1126,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -11441,7 +11441,7 @@
     {
       "route": "devices/mos-capacitor-and-inversion",
       "publicPath": "electronics/devices/mos-capacitor-and-inversion",
-      "title": "전극을 닿지 않게 놓아도 실리콘 표면이 바뀝니다",
+      "title": "전극을 닿지 않게 놓아도 실리콘 표면은 바뀐다",
       "catalogIndex": 1141,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -11451,7 +11451,7 @@
     {
       "route": "devices/mosfet-regions-and-transfer",
       "publicPath": "electronics/devices/mosfet-regions-and-transfer",
-      "title": "문 하나로 두 단자 사이의 전류를 조절합니다",
+      "title": "문 하나로 두 단자 사이의 전류를 조절한다",
       "catalogIndex": 1142,
       "status": "reviewed",
       "provenance": "checkpoint",

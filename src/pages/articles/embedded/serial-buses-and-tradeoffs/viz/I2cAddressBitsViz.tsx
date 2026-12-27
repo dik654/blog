@@ -8,10 +8,10 @@ const NUMBER: readonly string[] = ["1", "0", "0", "1", "0", "0", "0"];
 const SLOTS = [0, 1, 2, 3, 4, 5, 6, 7];
 
 const SCENES = [
-  { label: "프로그램이 아는 번호", summary: "0x48 = 1001000", wire: null, hex: "", note: "7비트 번호입니다. 한 바이트 8칸 중 일곱 칸만 차지합니다. 프로그램 API에 넘기는 값은 끝까지 이 0x48입니다." },
-  { label: "한 자리 왼쪽으로", summary: "0x48 × 2 = 0x90", wire: "?", hex: "", note: "선 위로 보내는 첫 바이트는 번호를 한 자리 왼쪽으로 옮겨 맨 오른쪽 칸을 비웁니다. 이 칸이 방향 비트 자리입니다." },
-  { label: "쓰기 비트 0", summary: "10010000 = 0x90", wire: "0", hex: "0x90", note: "쓰기 비트 0을 붙여도 값은 그대로 0x90입니다. 아래 표의 첫 묶음 장치+쓰기가 이 바이트입니다." },
-  { label: "읽기 비트 1", summary: "10010001 = 0x91", wire: "1", hex: "0x91", note: "읽기 비트 1을 붙이면 0x91입니다. 아래 표의 세 번째 묶음 장치+읽기가 이 바이트입니다. 번호 부분은 같습니다." },
+  { label: "프로그램이 아는 번호", summary: "0x48 = 1001000", wire: null, hex: "", note: "7비트 번호라서 한 바이트 8칸 가운데 일곱 칸만 차지한다. 프로그램 API에 넘기는 값은 끝까지 이 0x48이다." },
+  { label: "한 자리 왼쪽으로", summary: "0x48 × 2 = 0x90", wire: "?", hex: "", note: "선으로 보내는 첫 바이트는 번호를 한 자리 왼쪽으로 옮겨 맨 오른쪽 칸을 비운다. 그 칸이 방향 비트 자리다." },
+  { label: "쓰기 비트 0", summary: "10010000 = 0x90", wire: "0", hex: "0x90", note: "쓰기 비트 0을 붙여도 값은 그대로 0x90이다. 아래 표의 첫 묶음인 장치+쓰기가 이 바이트다." },
+  { label: "읽기 비트 1", summary: "10010001 = 0x91", wire: "1", hex: "0x91", note: "읽기 비트 1을 붙이면 0x91이 된다. 아래 표의 세 번째 묶음인 장치+읽기가 이 바이트이며 번호 부분은 같다." },
 ] as const;
 
 function Cell({ text, tone }: { text: string; tone: string | null }) {
@@ -30,7 +30,7 @@ export default function I2cAddressBitsViz() {
     <SceneShell
       eyebrow="번호와 선 위의 바이트"
       title="0x48이 어떻게 0x90과 0x91이 되는가"
-      description="칸 하나가 1비트입니다. 위 줄은 프로그램에 넘기는 번호, 아래 줄은 선 위로 나가는 첫 바이트입니다. 번호 0x48은 설명용 가정입니다."
+      description="칸 하나가 1비트다. 위 줄은 프로그램에 넘기는 번호, 아래 줄은 선으로 나가는 첫 바이트다. 번호 0x48은 설명용 가정이다."
       ariaLabel="7비트 번호 0x48에 방향 비트를 붙여 0x90과 0x91을 만드는 과정"
       scenes={SCENES}
       render={(active) => {

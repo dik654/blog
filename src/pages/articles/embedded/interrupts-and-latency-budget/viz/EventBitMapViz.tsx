@@ -5,10 +5,10 @@ import SceneShell from "./SceneShell";
  * 비트 위치 = 4×(gpio%8) + 3, 마스크 = 8<<(4×2) = 8<<8 = 0x800.
  */
 const SCENES = [
-  { label: "한 핀에 네 칸", summary: "4×2 = 8 → 8번 비트부터", note: "GPIO 사건 표는 핀마다 네 비트씩 배정합니다. 앞의 GPIO0·GPIO1이 네 칸씩 차지하므로 GPIO2의 네 칸은 8번 비트에서 시작합니다." },
-  { label: "상승 에지는 네 칸 중 어디", summary: "값 8 = 1000₂ → +3 자리", note: "상승 에지 값 8을 이진수로 쓰면 1000입니다. 네 칸 가운데 가장 위쪽 칸(+3)이 1입니다." },
-  { label: "마스크로 찍습니다", summary: "4×2+3 = 11 · 8<<8 = 0x800", note: "마스크는 고를 비트만 1로 둔 값입니다. 8을 8칸 왼쪽으로 밀면 11번 비트만 1인 0x800이 됩니다. SDK가 INTR[0]에 쓰는 값도 이것입니다." },
-  { label: "세 번호를 나눕니다", summary: "핀 2 · 비트 11 · IRQ 13", note: "IRQ 번호는 NVIC로 가는 요청의 번호이고 핀 번호와 사건 비트 번호와는 다른 표에 있습니다. 숫자 11이 IRQ 표에도 있지만 GPIO2의 사건 비트와는 다른 위치입니다." },
+  { label: "한 핀에 네 칸", summary: "4×2 = 8 → 8번 비트부터", note: "GPIO 사건 표는 핀마다 네 비트씩 배정한다. 앞의 GPIO0·GPIO1이 네 칸씩 차지하니 GPIO2의 네 칸은 8번 비트에서 시작한다." },
+  { label: "상승 에지는 네 칸 중 어디", summary: "값 8 = 1000₂ → +3 자리", note: "상승 에지 값 8은 이진수로 1000이라, 네 칸 가운데 가장 위쪽 칸(+3)이 1이다." },
+  { label: "마스크로 찍기", summary: "4×2+3 = 11 · 8<<8 = 0x800", note: "마스크는 고를 비트만 1로 둔 값이다. 8을 8칸 왼쪽으로 밀면 11번 비트만 1인 0x800이 되는데, SDK가 INTR[0]에 쓰는 값도 이것이다." },
+  { label: "서로 다른 세 번호", summary: "핀 2 · 비트 11 · IRQ 13", note: "IRQ 번호는 NVIC로 가는 요청의 번호라서 핀 번호·사건 비트 번호와는 다른 표에 있다. 숫자 11이 IRQ 표에도 있지만 GPIO2의 사건 비트와는 다른 위치다." },
 ] as const;
 
 const ACCENT = "#2563eb";
@@ -34,7 +34,7 @@ export default function EventBitMapViz() {
     <SceneShell
       eyebrow="GPIO2 상승 에지의 자리"
       title="핀 2의 상승 에지가 왜 11번 비트이고 왜 IRQ 13이 아닐까"
-      description="가로 칸은 GPIO 사건 표의 첫 레지스터 INTR[0]의 비트이며 오른쪽이 0번입니다. GPIO4~7이 쓰는 16번 비트 위쪽은 생략했습니다."
+      description="가로 칸은 GPIO 사건 표의 첫 레지스터 INTR[0]의 비트이며 오른쪽이 0번이다. GPIO4~7이 쓰는 16번 비트 위쪽은 생략했다."
       ariaLabel="INTR 레지스터의 비트 배치와 GPIO2 상승 에지 위치, IRQ 번호의 구분"
       scenes={SCENES}
       render={(active) => (

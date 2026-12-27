@@ -10242,7 +10242,7 @@
     {
       "route": "circuits/feedback-gain-and-stability",
       "publicPath": "electronics/circuits/feedback-gain-and-stability",
-      "title": "되먹임은 이득을 고치면서 흔들림도 바꿉니다",
+      "title": "되먹임은 이득을 고치면서 흔들림도 바꾼다",
       "sourcePath": "src/pages/articles/circuits/feedback-gain-and-stability.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -10306,7 +10306,7 @@
     {
       "route": "circuits/steady-state-and-impedance",
       "publicPath": "electronics/circuits/steady-state-and-impedance",
-      "title": "반복 신호에서는 크기와 늦는 각도를 함께 셉니다",
+      "title": "반복 신호에서는 크기와 늦는 각도를 함께 센다",
       "sourcePath": "src/pages/articles/circuits/steady-state-and-impedance.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -10322,7 +10322,7 @@
     {
       "route": "circuits/storage-elements-and-transients",
       "publicPath": "electronics/circuits/storage-elements-and-transients",
-      "title": "전하와 자기장을 담으면 변화에 시간이 걸립니다",
+      "title": "전하와 자기장을 담으면 변화에 시간이 걸린다",
       "sourcePath": "src/pages/articles/circuits/storage-elements-and-transients.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -12130,7 +12130,7 @@
     {
       "route": "devices/mos-capacitor-and-inversion",
       "publicPath": "electronics/devices/mos-capacitor-and-inversion",
-      "title": "전극을 닿지 않게 놓아도 실리콘 표면이 바뀝니다",
+      "title": "전극을 닿지 않게 놓아도 실리콘 표면은 바뀐다",
       "sourcePath": "src/pages/articles/devices/mos-capacitor-and-inversion.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -12146,7 +12146,7 @@
     {
       "route": "devices/mosfet-regions-and-transfer",
       "publicPath": "electronics/devices/mosfet-regions-and-transfer",
-      "title": "문 하나로 두 단자 사이의 전류를 조절합니다",
+      "title": "문 하나로 두 단자 사이의 전류를 조절한다",
       "sourcePath": "src/pages/articles/devices/mosfet-regions-and-transfer.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -18082,7 +18082,7 @@
     {
       "route": "semiconductors/lithography-and-resolution",
       "publicPath": "electronics/semiconductors/lithography-and-resolution",
-      "title": "작게 찍는 해상도와 제자리에 맞추는 정렬은 다릅니다",
+      "title": "작게 찍는 해상도와 제자리에 맞추는 정렬은 다르다",
       "sourcePath": "src/pages/articles/semiconductors/lithography-and-resolution.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,

@@ -86,7 +86,7 @@ export function ProductPermutationViz() {
 
 export function CapacitorGeometryViz() {
   return (
-    <VizFrame eyebrow="면적당 용량에서 전체 용량으로" title="10nm 간격의 두 판이 마주 보는 100µm²만큼 전하를 모읍니다" description="판 사이 간격은 면적당 용량을 정하고, 마주 보는 면적은 전체 용량을 정합니다." note="평행판과 균일한 SiO₂를 가정한 작은 신호 용량입니다. 가장자리 전기장, 양자 효과와 실제 배선 기생 성분은 포함하지 않습니다.">
+    <VizFrame eyebrow="면적당 용량에서 전체 용량으로" title="10nm 간격으로 100µm²가 마주 보는 두 판의 전하 저장" description="면적당 용량은 판 사이 간격이 정하고, 전체 용량은 마주 보는 면적이 정한다." note="평행판과 균일한 SiO₂를 가정한 작은 신호 용량이다. 가장자리 전기장, 양자 효과와 실제 배선 기생 성분은 포함하지 않는다.">
       <div data-viz-canvas className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_13rem] sm:items-center">
         <div className="min-w-0">
           <div className="border border-primary/60 bg-primary/15 p-3 text-center text-sm font-bold">위 전극 · 면적 100µm²</div>

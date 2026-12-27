@@ -13,9 +13,9 @@ export default function SwitchingEnergyViz() {
   return (
     <VizFrame
       eyebrow="출력 하나의 에너지 장부"
-      title="가만히 있을 때도 얼마가 남을까요?"
-      description="같은 10 pF·3.3 V·1 MHz 가정에서 완전 출력 주기 비율만 바꾸세요."
-      note="10 pF, 3.3 V, 1 MHz와 1 µA는 가상 사례입니다. 활동률은 기준 주기당 완전한 출력 0→1→0 주기의 비율입니다. 단락 전류·내부 노드는 제외합니다."
+      title="가만히 있을 때도 얼마가 남을까?"
+      description="같은 10 pF·3.3 V·1 MHz 가정에서 완전 출력 주기 비율만 바꿔 보자."
+      note="10 pF, 3.3 V, 1 MHz와 1 µA는 가상 사례다. 활동률은 기준 주기당 완전한 출력 0→1→0 주기의 비율이며, 단락 전류·내부 노드는 제외한다."
     >
       <div className="flex flex-wrap gap-2" role="group" aria-label="완전 출력 주기 활동률 선택">
         {CASES.map((item, index) => (
@@ -36,11 +36,11 @@ export default function SwitchingEnergyViz() {
         <div className="rounded-lg border border-border bg-background p-4 text-sm leading-6">
           <p className="font-semibold">완전한 한 번의 행방</p>
           <ol className="mt-3 list-decimal space-y-2 pl-5">
-            <li>공급원이 충전 때 108.9 pJ를 냅니다.</li>
-            <li>54.45 pJ는 위쪽 소자에서 열이 되고 54.45 pJ는 잠시 저장됩니다.</li>
-            <li>방전 때 저장된 54.45 pJ도 아래쪽 소자에서 열이 됩니다.</li>
+            <li>공급원이 충전 때 108.9 pJ를 낸다.</li>
+            <li>54.45 pJ는 위쪽 소자에서 열이 되고 54.45 pJ는 잠시 저장된다.</li>
+            <li>방전 때 저장된 54.45 pJ도 아래쪽 소자에서 열이 된다.</li>
           </ol>
-          <p className="mt-3 text-muted-foreground">활동률은 이 한 쌍이 1초에 몇 번인지 바꿉니다.</p>
+          <p className="mt-3 text-muted-foreground">활동률이 바꾸는 것은 이 한 쌍이 1초에 몇 번 일어나느냐다.</p>
         </div>
       </div>
     </VizFrame>

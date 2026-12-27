@@ -23,7 +23,7 @@ const SCENES: readonly {
     highlight: "branches",
     merge: "branches",
     labels: { ...BASE, merged: "두 갈래 → 2/3 kΩ" },
-    note: "두 갈래는 같은 전압을 받고 전류가 더해지므로, 입구에서 보면 2/3 kΩ 하나와 같습니다.",
+    note: "두 갈래는 같은 전압을 받고 전류가 더해지므로, 입구에서 보면 2/3 kΩ 하나와 같다.",
   },
   {
     label: "2. 첫 1 kΩ을 더하기",
@@ -31,7 +31,7 @@ const SCENES: readonly {
     highlight: "common",
     merge: "all",
     labels: { ...BASE, merged: "전체 → 5/3 kΩ", i1: "7.2 mA" },
-    note: "첫 1 kΩ과 두 갈래 묶음은 차례로 놓였으므로 더해 5/3 kΩ입니다. 전원에서는 12 V ÷ 5/3 kΩ = 7.2 mA가 흐릅니다.",
+    note: "첫 1 kΩ과 두 갈래 묶음은 차례로 놓였으니 더해서 5/3 kΩ. 전원에서는 12 V ÷ 5/3 kΩ = 7.2 mA가 흐른다.",
   },
   {
     label: "3. 첫 부품의 낙차를 빼기",
@@ -39,7 +39,7 @@ const SCENES: readonly {
     highlight: "common",
     merge: "none",
     labels: { ...BASE, i1: "7.2 mA · 7.2 V", node: "갈림길 4.8 V" },
-    note: "7.2 mA가 첫 1 kΩ을 지나며 7.2 V를 씁니다. 남은 4.8 V가 갈림길 위쪽 점의 전압입니다. 원래 회로에서는 6 V였습니다.",
+    note: "7.2 mA가 첫 1 kΩ을 지나며 7.2 V를 쓴다. 갈림길 위쪽 점에 남는 전압은 4.8 V인데, 원래 회로에서는 6 V였다.",
   },
   {
     label: "4. 두 갈래로 다시 펼치기",
@@ -47,7 +47,7 @@ const SCENES: readonly {
     highlight: "branches",
     merge: "none",
     labels: { ...BASE, i1: "7.2 mA", node: "갈림길 4.8 V", i2: "4.8÷2 = 2.4 mA", i3: "4.8÷1 = 4.8 mA" },
-    note: "두 갈래는 같은 4.8 V를 받으므로 왼쪽 2.4 mA, 오른쪽 4.8 mA입니다. 합은 첫 길의 7.2 mA와 같습니다. 왼쪽은 원래 3 mA에서 줄었습니다.",
+    note: "두 갈래는 같은 4.8 V를 받으므로 왼쪽 2.4 mA, 오른쪽 4.8 mA다. 합은 첫 길의 7.2 mA와 같고, 왼쪽은 원래 3 mA에서 줄었다.",
   },
 ];
 
@@ -56,7 +56,7 @@ export default function CircuitReduceViz() {
     <SceneShell
       eyebrow="줄였다가 다시 펼치기"
       title="7.2·2.4·4.8 mA가 나오는 네 걸음"
-      description="오른쪽만 1 kΩ으로 바꾼 가정 회로입니다. 초록 점선은 입구에서 하나로 본 범위입니다."
+      description="오른쪽만 1 kΩ으로 바꾼 가정 회로다. 초록 점선은 입구에서 하나로 본 범위를 가리킨다."
       ariaLabel="두 갈래 합성, 첫 저항 더하기, 낙차 빼기, 다시 펼치기의 네 단계"
       scenes={SCENES}
       render={(active) => {

@@ -15,19 +15,19 @@ const POS = "#d97706";
 const MUTED = "#64748b";
 
 const SCENES = [
-  { label: "두 경우에 공통인 사건", summary: "목표 10000 → 시작 10400 → 끝 10420", neg: false, pos: false, note: "10400 µs에 시작해 20 µs를 쓰고 10420 µs에 콜백을 마칩니다." },
-  { label: "delta가 음수이면", summary: "10000 − (−10000) = 20000", neg: true, pos: false, note: "이전 목표에서 잽니다. 늦은 시간이 계산에 들어가지 않습니다." },
-  { label: "delta가 양수이면", summary: "10420 + 10000 = 20420", neg: false, pos: true, note: "콜백이 끝난 뒤의 현재 시각에서 잽니다. 늦은 400 µs와 처리 20 µs가 들어갑니다." },
-  { label: "같은 크기, 다른 기준", summary: "20420 − 20000 = 420 µs", neg: true, pos: true, note: "지연의 크기는 둘 다 10000인데 기준 시각이 달라 420 µs 벌어집니다." },
+  { label: "두 경우에 공통인 사건", summary: "목표 10000 → 시작 10400 → 끝 10420", neg: false, pos: false, note: "10400 µs에 시작해 20 µs를 쓰고 10420 µs에 콜백을 마친다." },
+  { label: "delta가 음수이면", summary: "10000 − (−10000) = 20000", neg: true, pos: false, note: "이전 목표에서 재므로 늦은 시간이 계산에 들어가지 않는다." },
+  { label: "delta가 양수이면", summary: "10420 + 10000 = 20420", neg: false, pos: true, note: "콜백이 끝난 뒤의 현재 시각에서 재기 때문에 늦은 400 µs와 처리 20 µs가 들어간다." },
+  { label: "같은 크기, 다른 기준", summary: "20420 − 20000 = 420 µs", neg: true, pos: true, note: "지연 크기는 둘 다 10000인데 기준 시각이 달라 420 µs가 벌어진다." },
 ] as const;
 
 export default function RescheduleBranchViz() {
   return (
     <SceneShell
       eyebrow="SDK의 다음 목표 계산"
-      title="delta 부호가 다음 목표의 출발점을 고릅니다"
-      description="earliest_target은 이전 목표 시각, delta는 부호 있는 지연입니다. 가로축은 µs이며 가운데 시간은 생략했습니다."
-      note="콜백이 true를 반환해 저장된 지연을 쓰는 경우입니다. 10400 µs 시작과 20 µs 처리는 본문의 가정이며 보드에서 잰 값이 아닙니다."
+      title="delta 부호가 다음 목표의 출발점을 고른다"
+      description="earliest_target은 이전 목표 시각, delta는 부호 있는 지연이다. 가로축은 µs이며 가운데 시간은 생략했다."
+      note="콜백이 true를 반환해 저장된 지연을 쓰는 경우다. 10400 µs 시작과 20 µs 처리는 본문의 가정이며 보드에서 잰 값이 아니다."
       ariaLabel="delta 부호에 따라 다음 목표가 20000과 20420으로 갈리는 시간축"
       scenes={SCENES}
       render={(active) => {

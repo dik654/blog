@@ -14,11 +14,11 @@ const GATES = [
 ] as const;
 
 const SCENES: readonly { label: string; summary: string; note: string; marks: readonly [Mark, Mark, Mark, Mark]; result: string }[] = [
-  { label: "받다가 전원이 끊김", summary: "1번에서 멈춤", marks: ["fail", "wait", "wait", "wait"], result: "시험 표시 안 함 → v1 계속 실행", note: "후보가 불완전하면 시험 부팅 상태로 표시하지 않습니다." },
-  { label: "파일이 손상됨", summary: "2번에서 멈춤", marks: ["pass", "fail", "wait", "wait"], result: "시험 표시 안 함 → v1 유지", note: "신뢰한 기대 해시와 비교하면 손상을 찾을 수 있습니다." },
-  { label: "파일과 기대 해시를 함께 바꿈", summary: "2번 통과 · 3번에서 멈춤", marks: ["pass", "pass", "fail", "wait"], result: "후보 사용 안 함 → v1 유지", note: "이럴 수 있다면 해시 일치만으로 출처가 확인되지 않습니다. 공개 키는 그대로라고 둡니다(14절의 단서)." },
-  { label: "정상 서명된 고장 프로그램", summary: "3번까지 통과 · 4번에서 멈춤", marks: ["pass", "pass", "pass", "fail"], result: "미확정 재시작 → 시험 모드면 v1 복귀", note: "기능 확인 전에 영구 사용을 결정했다면 이 프로그램도 계속 실행할 수 있습니다." },
-  { label: "모두 통과", summary: "네 검사 통과", marks: ["pass", "pass", "pass", "pass"], result: "앱이 이미지 OK 기록 → v2 확정", note: "앞의 세 검사를 통과해야 시험 대상이 되고, 네 번째까지 통과해야 확정합니다." },
+  { label: "받다가 전원이 끊김", summary: "1번에서 멈춤", marks: ["fail", "wait", "wait", "wait"], result: "시험 표시 안 함 → v1 계속 실행", note: "후보가 불완전하면 시험 부팅 상태로 표시하지 않는다." },
+  { label: "파일이 손상됨", summary: "2번에서 멈춤", marks: ["pass", "fail", "wait", "wait"], result: "시험 표시 안 함 → v1 유지", note: "신뢰한 기대 해시와 비교하면 손상을 찾을 수 있다." },
+  { label: "파일과 기대 해시를 함께 바꿈", summary: "2번 통과 · 3번에서 멈춤", marks: ["pass", "pass", "fail", "wait"], result: "후보 사용 안 함 → v1 유지", note: "이럴 수 있다면 해시 일치만으로는 출처가 확인되지 않는다. 공개 키는 그대로라고 둔다(14절의 단서)." },
+  { label: "정상 서명된 고장 프로그램", summary: "3번까지 통과 · 4번에서 멈춤", marks: ["pass", "pass", "pass", "fail"], result: "미확정 재시작 → 시험 모드면 v1 복귀", note: "기능 확인 전에 영구 사용을 결정했다면 이 프로그램도 계속 실행될 수 있다." },
+  { label: "모두 통과", summary: "네 검사 통과", marks: ["pass", "pass", "pass", "pass"], result: "앱이 이미지 OK 기록 → v2 확정", note: "앞의 세 검사를 통과해야 시험 대상이 되고, 네 번째까지 통과해야 확정한다." },
 ];
 
 const MARK_TEXT: Record<Mark, string> = { pass: "통과", fail: "멈춤", wait: "도달 안 함" };
@@ -32,8 +32,8 @@ export default function VerifyGatesViz() {
   return (
     <SceneShell
       eyebrow="후보가 멈추는 자리"
-      title="검사마다 답하는 질문이 달라 걸리는 후보도 다릅니다"
-      description="해시는 파일 내용으로 계산한 짧은 지문이고, 서명은 비밀 키 보유자가 만들어 공개 키로 확인하는 표시입니다."
+      title="검사마다 답하는 질문이 다르니 걸리는 후보도 다르다"
+      description="해시는 파일 내용으로 계산한 짧은 지문이고, 서명은 비밀 키 보유자가 만들어 공개 키로 확인하는 표시다."
       ariaLabel="다운로드 완료, 길이와 해시, 서명, 제품 자가 검사의 네 단계에서 다섯 후보가 멈추는 위치"
       scenes={SCENES}
       render={(active) => {

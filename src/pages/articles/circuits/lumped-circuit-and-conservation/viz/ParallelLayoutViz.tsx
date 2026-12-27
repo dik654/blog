@@ -9,18 +9,18 @@ const TOP = 44;
 const BOTTOM = 160;
 
 const SCENES = [
-  { label: "이 모양이 아닙니다", summary: "두 부품을 차례로 ✕", note: "칸을 옆으로 이어 그린 앞 그림을 이렇게 읽으면 안 됩니다. 이 모양이면 흐름이 두 부품을 차례로 지나는 한 길이 됩니다." },
-  { label: "실제 모양", summary: "같은 위·아래 점에 나란히", note: "어느 갈래를 택하든 출발점과 도착점이 같습니다. 주황 선이 두 갈래이고, 위쪽 점 하나와 아래쪽 도선 하나를 함께 씁니다." },
-  { label: "아래쪽을 0이라 부릅니다", summary: "아래 0 · 위 12 · 갈림길 ?", note: "아래쪽을 비교 기준 0으로 골랐습니다. 아직 모르는 숫자는 갈림길의 값 하나뿐입니다." },
-  { label: "모두에 10을 더해도", summary: "22 − 10 = 12", note: "10은 그림용으로 고른 수입니다(가정). 모든 점의 숫자는 바뀌어도 두 점 사이의 차이는 그대로 12입니다." },
+  { label: "이 모양이 아니다", summary: "두 부품을 차례로 ✕", note: "칸을 옆으로 이어 그린 앞 그림을 이렇게 읽으면 안 된다. 이 모양이라면 흐름이 두 부품을 차례로 지나는 한 길이 되어 버린다." },
+  { label: "실제 모양", summary: "같은 위·아래 점에 나란히", note: "어느 갈래를 택하든 출발점과 도착점이 같다. 주황 선이 두 갈래이며, 위쪽 점 하나와 아래쪽 도선 하나를 함께 쓴다." },
+  { label: "아래쪽을 0이라 부르기", summary: "아래 0 · 위 12 · 갈림길 ?", note: "아래쪽을 비교 기준 0으로 골랐으니, 아직 모르는 숫자는 갈림길의 값 하나뿐이다." },
+  { label: "모두에 10을 더해도", summary: "22 − 10 = 12", note: "10은 그림용으로 고른 수다(가정). 모든 점의 숫자가 바뀌어도 두 점 사이의 차이는 그대로 12다." },
 ];
 
 export default function ParallelLayoutViz() {
   return (
     <SceneShell
       eyebrow="연결 모양"
-      title="앞 그림의 세 번째 칸을 실제 배선으로 펼칩니다"
-      description="원 안의 12는 공급 장치 양끝의 차이입니다. 숫자와 저항값은 모두 설명을 위한 가정입니다."
+      title="앞 그림의 세 번째 칸을 실제 배선으로 펼치면"
+      description="원 안의 12는 공급 장치 양끝의 차이다. 숫자와 저항값은 모두 설명을 위한 가정이다."
       ariaLabel="한 길로 잇지 않고 두 갈래를 같은 두 점에 나란히 붙인 회로와 기준점 이동"
       scenes={SCENES}
       render={(active) => {
@@ -38,7 +38,7 @@ export default function ParallelLayoutViz() {
                     <text x={box.x + 30} y={TOP + 4} textAnchor="middle" fontSize={11} fontWeight={700} fill={box.ink}>{box.text}</text>
                   </g>
                 ))}
-                <text x={190} y={100} textAnchor="middle" fontSize={13} fontWeight={700} fill="#dc2626">✕ 이 회로가 아닙니다</text>
+                <text x={190} y={100} textAnchor="middle" fontSize={13} fontWeight={700} fill="#dc2626">✕ 이 회로가 아니다</text>
               </g>
             ) : (
               <CircuitSketch top={TOP} bottom={BOTTOM} highlight={active === 1 ? ["left", "right"] : []} />

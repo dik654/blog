@@ -26,19 +26,19 @@ const FAST_COLOR = "#d97706";
 const MUTED = "#64748b";
 
 const SCENES = [
-  { label: "1초에 30번 반복하는 신호", summary: "0·10·20 ms → 2.65·1.341·0.841 V", showSlow: true, showFast: false, note: "세로 점선이 10 ms마다 읽는 시각입니다. 곡선이 그 선을 지나는 높이만 점으로 남습니다." },
-  { label: "1초에 70번 반복하는 신호", summary: "같은 시각 → 같은 2.65·1.341·0.841 V", showSlow: false, showFast: true, note: "훨씬 빠르게 오르내리지만 읽는 시각에서는 앞 장면과 같은 높이를 지납니다. 점이 움직이지 않습니다." },
-  { label: "두 곡선을 겹치면", summary: "길은 달라도 만나는 점은 같음", showSlow: true, showFast: true, note: "점과 점 사이에서는 두 곡선이 크게 어긋납니다. 하지만 장치는 그 사이를 읽지 않습니다." },
-  { label: "기록에 남는 것", summary: "점 6개 → 원인은 30번? 70번?", showSlow: false, showFast: false, note: "곡선이 지워지면 시각과 숫자의 목록만 남습니다. 이 점들만으로는 어느 신호에서 왔는지 고를 수 없습니다." },
+  { label: "1초에 30번 반복하는 신호", summary: "0·10·20 ms → 2.65·1.341·0.841 V", showSlow: true, showFast: false, note: "세로 점선이 10 ms마다 읽는 시각이다. 곡선이 그 선을 지나는 높이만 점으로 남는다." },
+  { label: "1초에 70번 반복하는 신호", summary: "같은 시각 → 같은 2.65·1.341·0.841 V", showSlow: false, showFast: true, note: "훨씬 빠르게 오르내려도 읽는 시각에는 앞 장면과 같은 높이를 지난다. 점은 꿈쩍하지 않는다." },
+  { label: "두 곡선을 겹치면", summary: "길은 달라도 만나는 점은 같음", showSlow: true, showFast: true, note: "점과 점 사이에서는 두 곡선이 크게 어긋난다. 하지만 장치는 그 사이를 읽지 않는다." },
+  { label: "기록에 남는 것", summary: "점 6개 → 원인은 30번? 70번?", showSlow: false, showFast: false, note: "곡선을 지우면 남는 것은 시각과 숫자의 목록뿐이다. 이 점들만 보고는 어느 신호에서 왔는지 고를 수 없다." },
 ] as const;
 
 export default function WaveOverlapViz() {
   return (
     <SceneShell
       eyebrow="10 ms마다 이상적으로 읽기 (가정)"
-      title="서로 다른 두 신호가 같은 점을 지납니다"
-      description="가로축은 시간, 세로축은 입력 전압입니다. 파란 실선은 1초에 30번, 주황 파선은 1초에 70번 반복하는 신호입니다. 둘 다 가장 높은 값에서 시작합니다."
-      note="전압과 반복 횟수는 설명용 가정이고, 실제 읽기 시각이 정확히 10 ms 간격인 이상적 조건입니다. 보드 실측값이 아닙니다."
+      title="서로 다른 두 신호가 지나는 같은 점"
+      description="가로축은 시간, 세로축은 입력 전압이다. 파란 실선은 1초에 30번, 주황 파선은 1초에 70번 반복하는 신호이며 둘 다 가장 높은 값에서 출발한다."
+      note="전압과 반복 횟수는 설명용 가정이고, 읽는 시각이 정확히 10 ms 간격인 이상적 조건이다. 보드 실측값이 아니다."
       ariaLabel="30번 반복과 70번 반복 신호가 10 밀리초마다 같은 전압을 지나는 그림"
       scenes={SCENES}
       render={(active) => {

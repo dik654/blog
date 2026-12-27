@@ -11,11 +11,11 @@ const USED = LOW + HIGH;
 const SPARE = PERIOD - USED;
 
 const SCENES = [
-  { label: "한 주기의 크기", summary: "1 ÷ 400 kHz = 2.5 µs", stage: 0, note: "400 kHz라면 SCL이 한 번 오르내리는 한 주기가 2.5 µs입니다. 규격의 최소 시간이 모두 이 안에 들어가야 합니다." },
-  { label: "LOW 최소값", summary: "1.3 µs", stage: 1, note: "UM10204 표 11의 Fast-mode에서 SCL이 낮게 머물러야 하는 최소 시간입니다." },
-  { label: "HIGH 최소값", summary: "1.3 + 0.6 = 1.9 µs", stage: 2, note: "SCL이 높게 머물러야 하는 최소 0.6 µs를 더하면 2.5 µs 가운데 1.9 µs를 씁니다." },
-  { label: "남는 몫", summary: "2.5 − 1.9 = 0.6 µs", stage: 3, note: "최소값만 넣었을 때 남는 시간입니다. 선이 오르내리는 상승·하강 시간과 부하는 이 여유 안에서 감당해야 합니다." },
-  { label: "여유를 넘기면", summary: "400 kHz 주기 유지 안 됨", stage: 4, note: "상승·하강 시간과 부하가 0.6 µs를 넘기면 설정값이 400 kHz여도 그 주기가 유지되지 않습니다. 넘치는 양은 글에서 정하지 않았으므로 화살표 길이는 크기가 아닙니다." },
+  { label: "한 주기의 크기", summary: "1 ÷ 400 kHz = 2.5 µs", stage: 0, note: "400 kHz라면 SCL이 한 번 오르내리는 한 주기가 2.5 µs다. 규격의 최소 시간이 모두 이 안에 들어가야 한다." },
+  { label: "LOW 최소값", summary: "1.3 µs", stage: 1, note: "UM10204 표 11의 Fast-mode에서 SCL이 낮게 머물러야 하는 최소 시간이다." },
+  { label: "HIGH 최소값", summary: "1.3 + 0.6 = 1.9 µs", stage: 2, note: "SCL이 높게 머물러야 하는 최소 0.6 µs까지 더하면 2.5 µs 가운데 1.9 µs를 쓰게 된다." },
+  { label: "남는 몫", summary: "2.5 − 1.9 = 0.6 µs", stage: 3, note: "최소값만 넣었을 때 남는 시간이다. 선이 오르내리는 상승·하강 시간과 부하는 이 여유 안에서 감당해야 한다." },
+  { label: "여유를 넘기면", summary: "400 kHz 주기 유지 안 됨", stage: 4, note: "상승·하강 시간과 부하가 0.6 µs를 넘기면 설정값이 400 kHz여도 그 주기는 유지되지 않는다. 넘치는 양은 글에서 정하지 않았으니 화살표 길이를 크기로 읽지 않는다." },
 ] as const;
 
 const W = 360;
@@ -41,7 +41,7 @@ export default function I2cClockBudgetViz() {
     <SceneShell
       eyebrow="400 kHz 한 주기의 예산"
       title="2.5 µs 한 주기 안에 무엇이 들어가야 하는가"
-      description="SCL은 박자를 정하는 선입니다. LOW는 그 선이 낮게, HIGH는 높게 머무는 시간입니다. 막대는 시간을 더한 순서이며 실제 파형의 순서가 아닙니다."
+      description="SCL은 박자를 정하는 선이다. LOW는 그 선이 낮게, HIGH는 높게 머무는 시간을 말한다. 막대는 시간을 더한 순서일 뿐 실제 파형의 순서가 아니다."
       ariaLabel="클록 한 주기 2.5 마이크로초를 LOW 1.3, HIGH 0.6, 여유 0.6으로 나눈 막대"
       scenes={SCENES}
       render={(active) => {

@@ -13,7 +13,7 @@ const SCENES = [
     series: "R" as Part,
     shunt: "C" as Part,
     ratios: [0.995, 0.707, 0.0995],
-    note: "앞에서 본 회로입니다. 느린 반복에서는 축전기 전압이 입력을 거의 따라가 0.995가 남고, 빠른 반복에서는 0.0995로 줄어듭니다.",
+    note: "앞에서 본 회로다. 느린 반복에서는 축전기 전압이 입력을 거의 따라가 0.995가 남고, 빠른 반복에서는 0.0995로 줄어든다.",
   },
   {
     label: "C 먼저, R 양끝 읽기",
@@ -21,7 +21,7 @@ const SCENES = [
     series: "C" as Part,
     shunt: "R" as Part,
     ratios: [0.0995, 0.707, 0.995],
-    note: "아주 천천히 바뀌면 축전기 임피던스의 크기가 커서 저항에 전압이 거의 남지 않습니다(0.0995). 빨라지면 저항 출력이 입력에 가까워집니다(0.995). 저역 통과와 반대로 빠른 변화를 남기므로 고역 통과 필터라 부릅니다. 경계 fc의 0.707은 그대로입니다.",
+    note: "아주 천천히 바뀌면 축전기 임피던스의 크기가 커서 저항에 전압이 거의 남지 않는다(0.0995). 빨라지면 저항 출력이 입력에 가까워진다(0.995). 저역 통과와 반대로 빠른 변화를 남겨서 고역 통과 필터라 부른다. 경계 fc의 0.707은 그대로다.",
   },
 ] as const;
 
@@ -70,9 +70,9 @@ export default function OutputSwapViz() {
   return (
     <SceneShell
       eyebrow="출력 부품 바꾸기"
-      title="어느 부품의 전압을 읽느냐가 통과 방향을 정합니다"
-      description="부품값은 두 장면 모두 1 kΩ·1 µF입니다. 파랑으로 그린 접지 쪽 부품의 양끝이 출력이고, 오른쪽 막대는 세 속도에서 출력÷입력 진폭 비(0~1)입니다."
-      note="무부하 이상 부품의 가정 계산입니다. 실제 측정에서는 부하와 신호원의 저항이 이 수치를 바꿀 수 있습니다."
+      title="통과 방향은 어느 부품을 읽느냐에 달렸다"
+      description="부품값은 두 장면 모두 1 kΩ·1 µF다. 파랑으로 그린 접지 쪽 부품의 양끝이 출력이고, 오른쪽 막대는 세 속도에서의 출력÷입력 진폭 비(0~1)다."
+      note="무부하 이상 부품을 가정한 계산이다. 실제로 재면 부하와 신호원의 저항이 이 수치를 바꿀 수 있다."
       ariaLabel="저역 통과와 고역 통과 연결의 출력 위치와 세 속도에서의 진폭 비"
       scenes={SCENES}
       render={(active) => {
@@ -92,7 +92,7 @@ export default function OutputSwapViz() {
                   <span className="text-right font-mono font-bold">{s.ratios[i]}</span>
                 </div>
               ))}
-              <p className="pt-1 text-xs text-muted-foreground">fc ≈ 159 Hz는 두 연결에서 같습니다.</p>
+              <p className="pt-1 text-xs text-muted-foreground">fc ≈ 159 Hz는 두 연결에서 같다.</p>
             </div>
           </div>
         );

@@ -2,10 +2,10 @@ import { useState } from "react";
 import VizFrame from "@/components/viz/VizFrame";
 
 const CASES = {
-  cutoff: { label: "게이트 0.4 V", gate: "0.4 V", drain: "1.0 V", current: "이상값 0 mA", region: "차단", channel: "강한 전자 길이 없습니다", dotX: 190, dotY: 125 },
-  linear: { label: "양끝 0.2 V", gate: "1.5 V", drain: "0.2 V", current: "0.18 mA", region: "선형 영역", channel: "드레인 끝에도 전자 길이 남습니다", dotX: 62, dotY: 89 },
-  edge: { label: "양끝 1.0 V", gate: "1.5 V", drain: "1.0 V", current: "0.5 mA", region: "핀치오프 경계", channel: "드레인 끝의 전자 길이가 잘록합니다", dotX: 190, dotY: 25 },
-  saturation: { label: "양끝 1.5 V", gate: "1.5 V", drain: "1.5 V", current: "이상값 0.5 mA", region: "포화 영역", channel: "1.0 V를 넘는 0.5 V는 잘록한 끝에 주로 걸립니다", dotX: 270, dotY: 25 },
+  cutoff: { label: "게이트 0.4 V", gate: "0.4 V", drain: "1.0 V", current: "이상값 0 mA", region: "차단", channel: "강한 전자 길이 없다", dotX: 190, dotY: 125 },
+  linear: { label: "양끝 0.2 V", gate: "1.5 V", drain: "0.2 V", current: "0.18 mA", region: "선형 영역", channel: "드레인 끝에도 전자 길이 남는다", dotX: 62, dotY: 89 },
+  edge: { label: "양끝 1.0 V", gate: "1.5 V", drain: "1.0 V", current: "0.5 mA", region: "핀치오프 경계", channel: "드레인 끝의 전자 길이 잘록하다", dotX: 190, dotY: 25 },
+  saturation: { label: "양끝 1.5 V", gate: "1.5 V", drain: "1.5 V", current: "이상값 0.5 mA", region: "포화 영역", channel: "1.0 V를 넘는 0.5 V는 주로 잘록한 끝에 걸린다", dotX: 270, dotY: 25 },
 } as const;
 
 type CaseKey = keyof typeof CASES;
@@ -16,9 +16,9 @@ export default function MosfetRegionsViz() {
   return (
     <VizFrame
       eyebrow="한 긴 채널 소자"
-      title="양끝 전압을 올리면 전류는 어느 지점에서 둔화될까요?"
-      description="전압 사례를 눌러 채널 끝의 상태와 이상 전류 곡선의 위치를 비교하세요."
-      note="문턱 0.5 V와 k=1 mA/V²는 가정입니다. 0.4 V의 0 mA도 강한 반전만 남긴 이상값이며 실제 약한 반전 전류는 0이 아닙니다. 곡선은 게이트 1.5 V 기준입니다."
+      title="양끝 전압을 올리면 전류는 어디서 둔해질까?"
+      description="전압 사례를 누르면 채널 끝의 상태와 이상 전류 곡선 위의 자리를 비교할 수 있다."
+      note="문턱 0.5 V와 k=1 mA/V²는 가정이다. 0.4 V의 0 mA도 강한 반전만 남긴 이상값이라, 실제 약한 반전 전류는 0이 아니다. 곡선은 게이트 1.5 V 기준이다."
     >
       <div className="flex flex-wrap gap-2" role="group" aria-label="MOSFET 전압 사례 선택">
         {(Object.keys(CASES) as CaseKey[]).map((key) => (
@@ -51,7 +51,7 @@ export default function MosfetRegionsViz() {
             <text x="248" y="142" fontSize="10" fill="currentColor">1.5 V</text>
             <text x="214" y="18" fontSize="10" fill="currentColor">0.5 mA</text>
           </svg>
-          <p className="text-xs leading-5 text-muted-foreground">점선 1.0 V는 여분 전압과 같은 포화 시작점입니다. 게이트 0.4 V의 주황 점은 별도의 차단 사례입니다.</p>
+          <p className="text-xs leading-5 text-muted-foreground">점선 1.0 V는 여분 전압과 같은 포화 시작점이다. 게이트 0.4 V의 주황 점은 별도의 차단 사례다.</p>
         </div>
       </div>
     </VizFrame>

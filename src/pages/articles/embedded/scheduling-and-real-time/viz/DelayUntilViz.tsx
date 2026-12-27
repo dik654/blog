@@ -11,18 +11,18 @@ const xOf = (t: number) => X0 + t * UNIT;
 const AXIS_Y = 118;
 
 const SCENES = [
-  { label: "완료 시각에 10을 더한다면", summary: "3 + 10 = 13", formula: "다음 시작 = 완료 3 + 10 = 13", run: [1, 3], now: 3, wait: [3, 13], waitLabel: "10 tick 쉼", mark: 13, markLabel: "13", missed: false, note: "이 함수의 계산이 아니라 비교용입니다. 일을 끝낸 뒤 일정 시간 쉬면 처리 시간이 다음 시작에 더해져 원래 눈금 10에서 벗어납니다." },
-  { label: "제때 호출", summary: "0 + 10 = 10, 7 tick 대기", formula: "지난 목표 0 + 주기 10 = 10", run: [1, 3], now: 3, wait: [3, 10], waitLabel: "7 tick 대기", mark: 10, markLabel: "", missed: false, note: "현재가 3 tick이면 목표 10까지 7 tick을 기다리고 지난 목표를 10으로 바꿉니다. 깨어나면 준비 상태가 될 뿐이어서, 더 높은 우선순위 일이 있으면 실제 실행은 늦을 수 있습니다." },
-  { label: "늦은 호출 (다른 경우)", summary: "0 + 10 = 10, 이미 지남", formula: "지난 목표 0 + 주기 10 = 10", run: null, now: 12, wait: null, waitLabel: "", mark: 10, markLabel: "", missed: true, note: "호출 때 현재가 12 tick이면 목표 10은 이미 지났습니다. 함수는 기다리지 않고 지난 목표를 10으로 둡니다. 놓친 10 tick의 측정을 과거로 되돌려 실행할 수는 없습니다." },
-  { label: "늦은 뒤 다음 호출", summary: "10 + 10 = 20, 6 tick 대기", formula: "지난 목표 10 + 주기 10 = 20", run: [12, 14], now: 14, wait: [14, 20], waitLabel: "6 tick 대기", mark: 20, markLabel: "", missed: true, note: "늦은 작업이 12–14 tick에 2 tick을 쓰고 14에 다시 부르는 가정입니다. 기준이 현재 14가 아니라 지난 목표 10이므로 눈금 20으로 돌아옵니다." },
+  { label: "완료 시각에 10을 더한다면", summary: "3 + 10 = 13", formula: "다음 시작 = 완료 3 + 10 = 13", run: [1, 3], now: 3, wait: [3, 13], waitLabel: "10 tick 쉼", mark: 13, markLabel: "13", missed: false, note: "이 함수의 계산이 아니라 비교용이다. 일을 끝낸 뒤 일정 시간을 쉬면 처리 시간이 다음 시작에 더해져 원래 눈금 10에서 벗어난다." },
+  { label: "제때 호출", summary: "0 + 10 = 10, 7 tick 대기", formula: "지난 목표 0 + 주기 10 = 10", run: [1, 3], now: 3, wait: [3, 10], waitLabel: "7 tick 대기", mark: 10, markLabel: "", missed: false, note: "현재가 3 tick이면 목표 10까지 7 tick을 기다리고 지난 목표를 10으로 바꾼다. 깨어나도 준비 상태가 될 뿐이어서, 우선순위가 더 높은 일이 있으면 실제 실행은 늦을 수 있다." },
+  { label: "늦은 호출 (다른 경우)", summary: "0 + 10 = 10, 이미 지남", formula: "지난 목표 0 + 주기 10 = 10", run: null, now: 12, wait: null, waitLabel: "", mark: 10, markLabel: "", missed: true, note: "호출할 때 현재가 12 tick이면 목표 10은 이미 지난 뒤다. 함수는 기다리지 않고 지난 목표를 10으로 둔다. 놓친 10 tick의 측정을 과거로 돌아가 실행할 수는 없다." },
+  { label: "늦은 뒤 다음 호출", summary: "10 + 10 = 20, 6 tick 대기", formula: "지난 목표 10 + 주기 10 = 20", run: [12, 14], now: 14, wait: [14, 20], waitLabel: "6 tick 대기", mark: 20, markLabel: "", missed: true, note: "늦은 작업이 12–14 tick에 2 tick을 쓰고 14에 다시 부른다는 가정이다. 기준이 현재 14가 아니라 지난 목표 10이라서 눈금 20으로 돌아온다." },
 ] as const;
 
 export default function DelayUntilViz() {
   return (
     <SceneShell
       eyebrow="다음 목표 시각"
-      title="현재 시각이 아니라 지난 목표에서 다음 목표를 만듭니다"
-      description="가로축은 tick이고 tick 하나를 1 ms, 카운터 넘침은 없다고 둡니다(가정). 세로 눈금 0·10·20은 센서의 원래 주기입니다."
+      title="현재 시각이 아니라 지난 목표에서 다음 목표를 만든다"
+      description="가로축은 tick이고 tick 하나를 1 ms, 카운터 넘침은 없다고 둔다(가정). 세로 눈금 0·10·20은 센서의 원래 주기다."
       ariaLabel="xTaskDelayUntil의 목표 계산과 대기 구간"
       scenes={SCENES}
       render={(active) => {

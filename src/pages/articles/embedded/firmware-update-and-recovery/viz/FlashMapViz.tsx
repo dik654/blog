@@ -6,9 +6,9 @@ import SceneShell from "./SceneShell";
  * 슬롯 안쪽과 기타 영역 안쪽은 본문이 크기를 정하지 않았으므로 비례하지 않는 점선 칸으로 그린다.
  */
 const SCENES = [
-  { label: "네 구획의 합", summary: "256+1536+1536+768=4096 KiB", note: "막대 길이가 실제 비율입니다. 두 앱 슬롯이 전체의 75%를 차지합니다. 네 구획의 크기와 순서는 교육용 가정입니다." },
-  { label: "슬롯 하나의 안쪽", summary: "앱 파일 < 1536 KiB", note: "머리말·서명·꼬리말과 플래시 지우기 단위도 자리에서 빠집니다. 그래서 실제 앱 파일의 최대 크기는 1536 KiB보다 작습니다." },
-  { label: "기타 768 KiB의 안쪽", summary: "전부 자유 공간은 아님", note: "scratch 방식에서는 이 안에 교체용 임시 공간을 따로 할당합니다. 임시 공간은 교체할 가장 큰 지우기 구간을 담을 만큼 커야 합니다." },
+  { label: "네 구획의 합", summary: "256+1536+1536+768=4096 KiB", note: "막대 길이가 실제 비율이며 두 앱 슬롯이 전체의 75%를 차지한다. 네 구획의 크기와 순서는 교육용 가정이다." },
+  { label: "슬롯 하나의 안쪽", summary: "앱 파일 < 1536 KiB", note: "머리말·서명·꼬리말과 플래시 지우기 단위도 자리에서 빠지기 때문에, 실제 앱 파일의 최대 크기는 1536 KiB보다 작다." },
+  { label: "기타 768 KiB의 안쪽", summary: "전부 자유 공간은 아님", note: "scratch 방식에서는 이 안에 교체용 임시 공간을 따로 할당한다. 그 공간은 교체할 가장 큰 지우기 구간을 담을 만큼 커야 한다." },
 ] as const;
 
 const TOTAL = 4096;
@@ -57,7 +57,7 @@ function Zoom({ part, cells, color }: { part: number; cells: readonly { name: st
           <text x={starts[index] + cell.width / 2} y={ZOOM_Y + 27} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={cell.solid ? "#ffffff" : GRAY}>{cell.name}</text>
         </g>
       ))}
-      <text x={LEFT} y={ZOOM_Y + ZOOM_H + 18} fontSize={11} fill={GRAY}>안쪽 칸의 크기는 정하지 않았습니다 · 칸 너비는 비례 아님</text>
+      <text x={LEFT} y={ZOOM_Y + ZOOM_H + 18} fontSize={11} fill={GRAY}>안쪽 칸의 크기는 정하지 않았다 · 칸 너비는 비례 아님</text>
     </g>
   );
 }
@@ -66,8 +66,8 @@ export default function FlashMapViz() {
   return (
     <SceneShell
       eyebrow="가상 4 MiB 플래시 지도"
-      title="4096 KiB를 실제 비율로 나눠 봅니다"
-      description="위 막대 전체가 가상 외부 플래시입니다. 칸 크기와 순서는 교육용 가정이고, 아래 칸은 위 막대의 한 구획을 확대한 것입니다."
+      title="4096 KiB를 실제 비율로 나눠 보기"
+      description="위 막대 전체가 가상 외부 플래시다. 칸 크기와 순서는 교육용 가정이며, 아래 칸은 위 막대의 한 구획을 확대한 것이다."
       ariaLabel="부트 복구 256, 주 슬롯 1536, 보조 슬롯 1536, 기타 768 KiB 비율 막대와 슬롯, 기타 영역의 안쪽"
       scenes={SCENES}
       render={(active) => (

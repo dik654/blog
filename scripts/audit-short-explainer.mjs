@@ -70,7 +70,7 @@ for (const file of specFiles) {
       errors += 1;
     }
     // 글 머리 큰 그림과 부 흐름 spec(경로 규칙)만 장면 수 상한이 절·장 수까지(24) 열려 있다. 일반 쇼츠는 그대로 9장면이다.
-    const articleHead = /[\\/]book-toc[\\/]flow[\\/]\w+[\\/](?:articles[\\/][^\\/]+|part-[^\\/]+)\.shorts\.ts$/.test(file);
+    const articleHead = /[\\/]book-toc[\\/]flow[\\/][\w-]+[\\/](?:articles[\\/][^\\/]+|part-[^\\/]+)\.shorts\.ts$/.test(file);
     for (const issue of checkShortExplainer(value, articleHead ? { maxScenes: ARTICLE_HEAD_SCENE_MAX } : {})) {
       const line = `${issue.level.toUpperCase()}  ${where} 장면 ${issue.scene}: ${issue.message}`;
       if (issue.level === "error") {

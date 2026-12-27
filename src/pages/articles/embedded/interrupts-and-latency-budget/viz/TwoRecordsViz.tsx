@@ -5,11 +5,11 @@ import SceneShell from "./SceneShell";
  * 처리 함수에 들어와도 핀 쪽 기록은 남고, 소거 여부에 따라 요청이 다시 생길 수 있다.
  */
 const SCENES = [
-  { label: "변화가 기록됩니다", summary: "핀 쪽 1 · 요청 있음", input: "높음", bit: 1, request: "요청 있음", fn: "기다림", toRequest: true, toFn: false, clear: false, again: false, note: "입력이 낮음에서 높음으로 바뀌면 핀 쪽에 비트 1이 남고 처리 순서를 고르는 쪽에 요청이 생깁니다. 허용·우선순위를 보고 실행 차례를 고릅니다." },
-  { label: "입력이 다시 낮아집니다", summary: "입력 낮음 · 핀 쪽은 1", input: "낮음", bit: 1, request: "요청 있음", fn: "기다림", toRequest: false, toFn: false, clear: false, again: false, note: "입력이 다시 낮아져도 사건 기록은 남을 수 있습니다. 비트는 지금 전압이 아니라 변화가 있었다는 표시입니다." },
-  { label: "접수 함수에 들어갑니다", summary: "함수 실행 · 핀 쪽은 여전히 1", input: "낮음", bit: 1, request: "차례가 옴", fn: "실행 중", toRequest: false, toFn: true, clear: false, again: false, note: "차례가 와서 함수가 실행돼도 핀 쪽 비트는 그대로입니다. 두 기록은 다른 위치에 있기 때문입니다." },
-  { label: "갈래 A: 원인을 소거", summary: "핀 쪽 0 · 읽을 일 남김", input: "낮음", bit: 0, request: "이 원인 없음", fn: "읽을 일 남김", toRequest: false, toFn: false, clear: true, again: false, note: "함수가 원인을 확인해 핀 쪽 사건 상태를 소거하고 일반 작업에 읽을 일을 남깁니다. 실제 읽기와 계산은 그 뒤입니다." },
-  { label: "갈래 B: 원인을 남김", summary: "핀 쪽 1 · 요청이 다시 생길 수 있음", input: "낮음", bit: 1, request: "다시 생길 수 있음", fn: "다시 들어올 수 있음", toRequest: true, toFn: true, clear: false, again: true, note: "함수가 끝나도 핀 쪽 원인이 계속 남으면 처리할 요청이 다시 생길 수 있습니다. 같은 사건에 함수가 또 들어올 수 있는 경로입니다." },
+  { label: "변화의 기록", summary: "핀 쪽 1 · 요청 있음", input: "높음", bit: 1, request: "요청 있음", fn: "기다림", toRequest: true, toFn: false, clear: false, again: false, note: "입력이 낮음에서 높음으로 바뀌면 핀 쪽에 비트 1이 남고 처리 순서를 고르는 쪽에 요청이 생긴다. 실행 차례는 허용·우선순위를 보고 고른다." },
+  { label: "다시 낮아진 입력", summary: "입력 낮음 · 핀 쪽은 1", input: "낮음", bit: 1, request: "요청 있음", fn: "기다림", toRequest: false, toFn: false, clear: false, again: false, note: "입력이 다시 낮아져도 사건 기록은 남을 수 있다. 비트는 지금 전압이 아니라 변화가 있었다는 표시이기 때문이다." },
+  { label: "접수 함수 진입", summary: "함수 실행 · 핀 쪽은 여전히 1", input: "낮음", bit: 1, request: "차례가 옴", fn: "실행 중", toRequest: false, toFn: true, clear: false, again: false, note: "차례가 와서 함수가 실행돼도 핀 쪽 비트는 그대로다. 두 기록이 다른 위치에 있는 탓이다." },
+  { label: "갈래 A: 원인을 소거", summary: "핀 쪽 0 · 읽을 일 남김", input: "낮음", bit: 0, request: "이 원인 없음", fn: "읽을 일 남김", toRequest: false, toFn: false, clear: true, again: false, note: "함수가 원인을 확인해 핀 쪽 사건 상태를 소거하고 일반 작업에 읽을 일을 남긴다. 실제 읽기와 계산은 그 뒤의 일이다." },
+  { label: "갈래 B: 원인을 남김", summary: "핀 쪽 1 · 요청이 다시 생길 수 있음", input: "낮음", bit: 1, request: "다시 생길 수 있음", fn: "다시 들어올 수 있음", toRequest: true, toFn: true, clear: false, again: true, note: "함수가 끝나도 핀 쪽 원인이 계속 남으면 처리할 요청이 다시 생길 수 있다. 같은 사건에 함수가 또 들어올 수 있는 경로다." },
 ] as const;
 
 const ACCENT = "#2563eb";
@@ -20,8 +20,8 @@ export default function TwoRecordsViz() {
   return (
     <SceneShell
       eyebrow="서로 다른 두 기록"
-      title="함수에 들어와도 핀 쪽 기록은 저절로 지워지지 않습니다"
-      description="왼쪽 칸은 핀 쪽의 사건 비트입니다. 1이면 변화 기록이 남아 있다는 뜻입니다. 오른쪽 칸은 처리 순서를 고르는 쪽의 대기 기록이고, 아래는 짧은 접수 함수입니다."
+      title="함수에 들어와도 핀 쪽 기록은 저절로 지워지지 않는다"
+      description="왼쪽 칸은 핀 쪽의 사건 비트로, 1이면 변화 기록이 남아 있다는 뜻이다. 오른쪽 칸은 처리 순서를 고르는 쪽의 대기 기록이고 아래는 짧은 접수 함수다."
       ariaLabel="입력 변화 뒤 핀 쪽 기록, 처리 대기 기록, 접수 함수의 상태 변화"
       scenes={SCENES}
       render={(active) => {
