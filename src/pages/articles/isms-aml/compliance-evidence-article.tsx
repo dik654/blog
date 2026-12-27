@@ -5,7 +5,6 @@ import { Fragment, type ReactNode } from "react";
 
 type ArticleKey =
   | "aml-fds-deep"
-  | "isms-audit-checklist"
   | "isms-privacy-lifecycle"
   | "isms-privacy-policy";
 
@@ -113,45 +112,6 @@ const CONFIG: Record<ArticleKey, Config> = {
     citations: [
       { id: "paper-fatf-vasp-monitoring", title: "FATF · Updated Guidance for VA and VASPs", href: FATF_VASP, problem: "대량 가상자산 거래를 고객 위험과 관계 목적에 맞춰 지속적으로 모니터링해야 합니다.", contribution: "자동 monitoring 뒤 flagged transaction을 사람·전문가가 분석하고 rule integrity를 정기 검증하는 위험기반 경계를 설명합니다.", assumptions: "국내 법령·기관 위험평가·customer profile과 적용 시점의 FATF 문서를 함께 확인합니다.", scope: "VASP의 ongoing CDD와 transaction monitoring 원칙에 한정합니다.", notClaim: "특정 rule, vendor tag, model score나 cutoff가 합리적 의심을 자동 증명한다는 뜻은 아닙니다." },
       { id: "paper-kofiu-str-fds", title: "KoFIU · 의심거래보고제도", href: KOFIU_STR, problem: "내부 탐지 결과와 법률상 의심거래보고 판단을 구분해야 합니다.", contribution: "합리적 의심 근거와 보고 내용·절차의 국내 공식 경계를 제공합니다.", assumptions: "2026-11-02 현행 법령·감독규정과 기관별 승인 권한을 다시 확인합니다.", scope: "대한민국 STR의 공식 제도 설명입니다.", notClaim: "Alert·case·STR가 거래 동결, 고객 유죄나 수사 착수를 자동 의미하지 않습니다." },
-    ],
-  },
-  "isms-audit-checklist": {
-    key: "isms-audit-checklist",
-    eyebrow: "ISMS 현장심사 · 문서에서 운영 증거까지",
-    title: "현장심사는 체크 표시를 모으는 일이 아니라 같은 기간의 모집단·표본·통제 결과를 다시 연결하는 검증이다",
-    lead: "급여 API의 2026년 7월 운영을 심사한다고 가정합니다. 먼저 서비스·서버·계정·방화벽·배포·로그·백업의 범위와 owner를 고정하고, 전체 모집단에서 표본을 뽑아 정책·설정·승인·실행 log·업무 결과가 같은 사건을 가리키는지 추적합니다. 한 표본의 결함은 그 한 건으로 끝내지 않고 영향을 받을 모집단을 다시 계산합니다.",
-    boundary: "인증 심사는 법률 자문이나 침투테스트 하나가 아닙니다. Design effectiveness는 통제가 위험을 다루도록 설계됐는지, operating effectiveness는 정한 기간과 모집단에서 실제로 작동했는지를 묻습니다. 정책 파일의 존재는 운영 효과의 증거가 아닙니다.",
-    firstId: "scope-population-sample",
-    firstTitle: "서비스 의존성으로 범위를 정하고 완전한 모집단에서 추적 가능한 표본을 고른다",
-    firstBody: [
-      "Scope는 급여 API URL만이 아니라 identity provider, CI/CD, database, KMS, logging, backup, operator와 외부 processor까지 데이터·권한·복구 의존성으로 정합니다. 제외한 asset도 왜 위험과 통제에서 독립적인지 근거를 남깁니다. 최신 network·data-flow diagram과 실제 discovery 결과가 다르면 inventory부터 수정합니다.",
-      "Population은 심사기간의 모든 계정 변경, 배포, firewall rule, privileged DB session, backup job처럼 경계와 건수를 재현할 수 있어야 합니다. Query·export time·source digest·누락 조건을 보존합니다. 심사자가 고른 10건만 별도 폴더에 모으면 cherry-picking 여부와 전체성을 검증할 수 없습니다.",
-      "표본은 random, risk-based, exceptional case를 목적에 따라 섞습니다. 각 표본에서 request→approval→enforcement→log→business outcome을 stable ID로 연결합니다. 표본 20건이 모두 정상이더라도 모집단 전체가 정상이라고 단정하지 않고, 설계된 sampling risk와 발견 결함의 확장 절차를 명시합니다.",
-    ],
-    secondId: "trace-findings-remediation",
-    secondTitle: "발견사항의 원인·영향 모집단을 정하고 수정 뒤 새 증거로 재검증한다",
-    secondBody: [
-      "퇴직자 계정 하나가 살아 있다면 그 계정만 삭제하지 않습니다. HR termination feed, IAM disable job, exception queue, 관리자 override와 전체 퇴직자 population을 확인합니다. Finding에는 condition, violated criterion, cause, risk/effect, affected population, owner와 due date를 구분합니다.",
-      "서버·network는 asset baseline, vulnerability, patch exception, firewall request·expiry·hit log를 봅니다. Account는 joiner/mover/leaver와 privileged session을, log·backup은 source coverage·clock·immutability·restore oracle을, privacy·web은 data flow·notice·consent·access control과 change receipt를 같은 기간에서 대조합니다.",
-      "Remediation은 문구 수정이 아니라 원인을 제거하고 과거 영향범위를 닫은 뒤 새 population에서 retest하는 일입니다. Base와 fixed generation을 같은 fixture로 비교하고 negative case, bypass, restore, rollback까지 확인합니다. 발견을 닫은 reviewer는 구현 owner와 분리하고 residual risk 승인자를 기록합니다.",
-    ],
-    releaseId: "audit-release",
-    stages: [["SCOPE", "서비스와 의존성", "Data·identity·network·key·backup·processor까지 경계를 그립니다."], ["POPULATION", "전체성과 기간", "Source query·count·digest·누락 조건으로 모집단을 재현합니다."], ["TRACE", "표본의 end-to-end 증거", "Request·approval·enforcement·log·outcome을 같은 ID로 잇습니다."], ["RETEST", "원인 제거와 재검증", "영향 모집단·새 증거·negative test·residual risk를 닫습니다."]],
-    controls: [["DESIGN", "통제가 위험을 다루는가", "Policy·owner·trigger·exception·evidence·failure response를 봅니다."], ["OPERATE", "기간 내 실제로 작동했는가", "완전한 population과 대표·고위험 표본의 source receipt를 확인합니다."], ["FINDING", "무엇이 왜 실패했는가", "Condition·criterion·cause·effect·affected population을 분리합니다."], ["RETEST", "수정이 지속 가능한가", "새 generation과 population에서 bypass·negative·rollback을 재검증합니다."]],
-    failures: [["심사용 표본만 수동 생성", "원 source population query와 digest가 없어 completeness 실패로 판정합니다.", "population fail"], ["퇴직자 한 명만 삭제", "동일 cause의 전체 영향 모집단과 feed/job failure를 확장 조사합니다.", "scope expansion"], ["Policy 문구만 수정", "Enforcement와 운영 evidence가 바뀌지 않아 remediation을 닫지 않습니다.", "design only"], ["Backup 성공 log만 제시", "복구 fixture·업무 oracle·key dependency가 없어 effectiveness를 통과시키지 않습니다.", "restore gap"]],
-    question: "모집단 중 end-to-end trace가 완성된 비율은 어떻게 계산하고 해석하는가?",
-    idea: "같은 기간의 population에서 request부터 outcome까지 요구 증거가 모두 연결된 항목 수를 나눠 coverage gap을 드러냅니다.",
-    formula: String.raw`C=\frac{N_{\mathrm{traceable}}}{N_{\mathrm{population}}}`,
-    annotatedFormula: String.raw`C=\frac{\underbrace{N_{\mathrm{traceable}}}_{\text{증거 사슬 완결 건}}}{\underbrace{N_{\mathrm{population}}}_{\text{같은 기간 전체 건}}}`,
-    operations: [
-      { expression: String.raw`\frac{N_{\mathrm{traceable}}}{N_{\mathrm{population}}}`, annotation: ["request→approval→enforcement→log→outcome이","모두 연결된 건의 비율","배포 200건 중 184건 → C=0.92"] },
-    ],
-    terms: [{ symbol: "N_{\\mathrm{traceable}}", name: "Traceable records", description: "필수 단계·ID·source receipt가 모두 연결된 항목 수입니다." }, { symbol: "N_{\\mathrm{population}}", name: "Population size", description: "명시 기간·source·query로 재현한 전체 항목 수입니다." }, { symbol: "C", name: "Trace coverage", description: "0~1 범위의 증거 연결 비율입니다." }],
-    assumptions: ["분자와 분모가 같은 기간·scope·dedupe rule을 씁니다.", "Traceable은 통제 결과가 합격했다는 뜻이 아니라 검증 가능한 상태라는 뜻입니다.", "C=1도 sampling과 evidence 진실성·통제 설계 적정성을 대신하지 않습니다."],
-    interpretation: "배포 200건 중 184건만 request·approval·enforcement·log·outcome이 연결되면 C=0.92입니다. 나머지 16건의 공통 source와 영향범위를 조사한 뒤 표본 결과를 해석합니다.",
-    citations: [
-      { id: "paper-kisa-isms-audit", title: "KISA · ISMS-P 인증기준 안내서 2023.11", href: KISA_ISMS, problem: "인증기준을 실제 운영 증거·결함사례와 연결해야 합니다.", contribution: "관리체계·보호대책·개인정보 단계별 기준에 확인사항, 증거자료와 결함사례를 제시합니다.", assumptions: "2024-01-02 이후 적용 세부점검항목과 2026-11-02 현행 법령·조직 scope를 함께 확인합니다.", scope: "국내 ISMS-P 심사의 공식 해설과 증거 예시에 한정합니다.", notClaim: "예시 문서 목록을 모두 모으면 인증되거나 한 표본이 모집단 전체를 증명한다는 뜻은 아닙니다." },
-      { id: "paper-kisa-isms-site", title: "KISA · ISMS-P 인증 제도·자료실", href: "https://pims.kisa.or.kr/", problem: "안내서·세부점검항목·적용일의 최신 게시본을 확인해야 합니다.", contribution: "KISA의 인증제도와 최신 공지·자료의 공식 진입점을 제공합니다.", assumptions: "심사 신청일과 적용 공지, 인증기관 요구를 release마다 확인합니다.", scope: "ISMS-P 현행 자료 탐색의 공식 출발점입니다.", notClaim: "이 글의 checklist가 실제 심사 범위·표본·판정을 고정한다는 뜻은 아닙니다." },
     ],
   },
   "isms-privacy-lifecycle": {

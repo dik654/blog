@@ -8699,21 +8699,21 @@ export const ARTICLE_EVIDENCE: Readonly<
   "isms-aml/isms-overview": [
     {
       kind: "공식 규격",
-      label: "정보통신망법 제47조 · 2026-07-07 시행",
+      label: "정보통신망법 제47조 · 2026-10-02 시행",
       href: "https://law.go.kr/LSW/lsLawLinkInfo.do?chrClsCd=010202&lsJoLnkSeq=900628579",
-      note: "대한민국 ISMS 의무·3년 유효기간·연 1회 이상 사후관리의 현재 법적 틀(2026-08-14 확인)",
+      note: "대한민국 ISMS 인증 의무와 3년의 유효기간, 연 1회 이상 사후관리의 법적 근거를 확인한다. 2026-12-28 확인.",
     },
     {
       kind: "공식 문서",
       label: "KISA ISMS-P 인증대상 안내",
       href: "https://www.isms-p.or.kr/cert/aply/selectCertTrgtDetail.do",
-      note: "ISP·IDC·매출·이용자 기준과 자율신청을 구분하는 현재 제도 안내(개별 법률판단 아님)",
+      note: "ISP와 IDC, 매출과 이용자 수에 따른 의무대상과 자율 신청을 구분한다. 개별 법인의 의무는 관련 법령으로 다시 판단한다.",
     },
     {
       kind: "공식 가이드",
       label: "KISA ISMS-P 인증기준 안내서 2023.11",
       href: "https://www.isms-p.or.kr/ntcn/rcsrm/selectGnrlRcsrmList.do",
-      note: "관리체계·보호대책·개인정보 기준의 확인사항·결함·증적 해설이며 현행 법령과 함께 적용",
+      note: "관리체계와 보호대책, 개인정보 처리 단계별 확인사항과 결함, 운영 기록의 예를 현행 법령과 함께 읽는다.",
     },
   ],
   "isms-aml/isms-practical-guide": [
@@ -8721,19 +8721,19 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 규격",
       label: "특정금융정보법 시행령 제10조의11 · VASP 신고",
       href: "https://law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lspttninfSeq=167095",
-      note: "VASP 신고 첨부서류에 정보보호 관리체계 인증 자료를 두는 대한민국 현행 조문(2026-08-14 확인)",
+      note: "대한민국 가상자산사업자의 신고 서류에 정보보호 관리체계 인증 자료를 포함하도록 정한 조문(2026년 12월 28일 확인)",
     },
     {
       kind: "공식 가이드",
       label: "KISA ISMS-P 인증기준 안내서 2023.11",
       href: "https://www.isms-p.or.kr/ntcn/rcsrm/selectGnrlRcsrmList.do",
-      note: "Control gap·결함·운영 증적을 해석하는 출발점이며 제품·주기의 유일한 구현 기준은 아님",
+      note: "KISA가 제시한 결함과 운영 기록의 예를 실제 업무와 비교하는 데 쓴다. 제품과 점검 주기는 조직의 상황에 맞게 정한다.",
     },
     {
       kind: "공식 규격",
       label: "개인정보의 안전성 확보조치 기준 제2026-9호",
       href: "https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000281400&chrClsCd=010201",
-      note: "최소 권한·변경말소·권한 기록·개인별 계정·인증수단의 현재 법정 최소선(2026-08-14 확인)",
+      note: "최소 권한과 권한 변경·말소, 관련 기록, 개인별 계정과 인증 수단에 적용하는 법정 요건(2026년 12월 28일 확인)",
     },
   ],
   "isms-aml/isms-access-control": [
@@ -10736,14 +10736,14 @@ export const ARTICLE_EVIDENCE: Readonly<
     {
       kind: "공식 가이드",
       label: "KISA ISMS-P 인증기준 안내서 2023.11",
-      href: "https://pims.kisa.or.kr/board/file/bbs_0000000000000014/21/FILE_000000000001002/202311231554317701147901071.pdf",
-      note: "확인사항·증거자료·결함사례의 공식 해설이며 한 표본·문서 목록이 인증을 보장하지 않음",
+      href: "https://www.isms-p.or.kr/ntcn/rcsrm/selectGnrlRcsrmList.do",
+      note: "기준별로 확인할 사항과 운영 기록, 결함 사례를 제시한다. 표본 한 건이나 문서 목록만으로는 인증을 보장할 수 없다.",
     },
     {
       kind: "공식 문서",
       label: "KISA ISMS-P 공식 자료실",
-      href: "https://pims.kisa.or.kr/",
-      note: "최신 세부점검항목·적용 공지의 공식 진입점이며 신청·심사일의 적용본 재확인 필요",
+      href: "https://www.isms-p.or.kr/",
+      note: "신청일과 심사일에 적용하는 세부점검항목과 공지를 공식 누리집에서 다시 확인한다.",
     },
   ],
   "isms-aml/isms-privacy-lifecycle": [

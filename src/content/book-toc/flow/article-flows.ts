@@ -16,6 +16,7 @@ import { INFERENCE_FROM_SOURCES_ARTICLE_FLOW } from "./inference-from-sources-ar
 import { GLOBAL_HISTORY_ARTICLE_FLOW } from "./global-history-articles.ts";
 import { ECONOMIC_HISTORY_ARTICLE_FLOW } from "./economic-history-articles.ts";
 import { AI_ARTICLE_FLOW, type ArticleFlowEntry } from "./ai-articles.ts";
+import { ISMS_AML_ARTICLE_FLOW } from "./isms-aml-articles.ts";
 import { CLOUD_ARTICLE_FLOW } from "./cloud-articles.ts";
 import { GPU_ARTICLE_FLOW } from "./gpu-articles.ts";
 import { CIRCUITS_ARTICLE_FLOW } from "./circuits-articles.ts";
@@ -44,6 +45,7 @@ import { PRIVATE_LAW_ARTICLE_FLOW } from "./private-law-articles.ts";
 export const ARTICLE_FLOWS: Readonly<Record<string, Readonly<Record<string, ArticleFlowEntry>>>> = {
   ai: AI_ARTICLE_FLOW,
   gpu: GPU_ARTICLE_FLOW,
+  "isms-aml": ISMS_AML_ARTICLE_FLOW,
   cloud: CLOUD_ARTICLE_FLOW,
   circuits: CIRCUITS_ARTICLE_FLOW,
   semiconductors: SEMICONDUCTORS_ARTICLE_FLOW,

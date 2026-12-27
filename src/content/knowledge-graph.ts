@@ -13825,7 +13825,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "ISMS scope · dependency boundary",
     definition:
-      "인증 대상 서비스와 이를 운영하는 조직·사람·정보자산·물리 위치·외부자를 한 경계로 고정하고 범위 밖 의존성과 제외 근거까지 추적하는 관리체계의 시작점입니다.",
+      "인증을 받을 서비스와 운영 조직, 사람, 정보자산, 물리적 위치, 외부 업체를 한 그림에 놓는다. 범위 밖에 둔 시스템에 무엇을 맡겼으며 왜 제외했는지도 적는다.",
     canonicalHref: "/cs/isms-aml/isms-overview#overview",
   },
   "isms-risk-scenario-register": {
@@ -13834,7 +13834,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "ISMS risk-scenario register",
     definition:
-      "자산 이름만 나열하지 않고 위협·취약점·업무 영향을 하나의 시나리오로 묶어 발생가능성·영향 근거와 owner를 versioning하는 위험 장부입니다.",
+      "위험등록부에는 자산의 어떤 약점을 누가 이용하면 업무에 어떤 피해가 생길지 쓴다. 가능성과 영향을 평가한 근거, 담당자, 바뀐 이력을 함께 남긴다.",
     canonicalHref: "/cs/isms-aml/isms-overview#asset-risk",
   },
   "isms-residual-risk-treatment": {
@@ -13843,7 +13843,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Residual-risk treatment decision",
     definition:
-      "위험을 회피·감소·전가·수용한 뒤 남은 위험을 운영 증거로 다시 평가하고 승인자·만료·재평가 trigger를 기록하는 결정 절차입니다.",
+      "위험을 회피하거나 줄이고, 다른 주체에게 넘기거나 수용한 뒤 남은 위험을 운영 기록으로 다시 평가한다. 승인자와 만료일, 재평가 조건을 적는다.",
     canonicalHref: "/cs/isms-aml/isms-overview#asset-risk",
   },
   "isms-control-evidence-chain": {
@@ -13852,7 +13852,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "ISMS control · evidence chain",
     definition:
-      "위험과 요구사항을 정책·실행 지점·운영 record·효과 검증으로 연결해 문서의 존재와 통제의 실제 작동을 구분하는 증거 계보입니다.",
+      "위험과 요구사항에 따른 규정을 실제로 어디에 구현했는지 살핀다. 운영 기록과 효과를 시험한 결과를 대조하면 규정이 현장에서 작동했는지 알 수 있다.",
     canonicalHref: "/cs/isms-aml/isms-overview#protection-measures",
   },
   "isms-audit-remediation-loop": {
@@ -13861,7 +13861,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "ISMS audit · remediation loop",
     definition:
-      "심사 표본의 차이를 증상 수정으로 끝내지 않고 근본 원인·영향 모집단·보상통제·재검증·잔여위험까지 추적해 다음 관리 주기로 되돌리는 절차입니다.",
+      "표본에서 드러난 문제의 원인과 영향을 받은 전체 대상을 찾는다. 임시 대책을 세우고 보완 결과를 다시 검사한 뒤 남은 위험을 다음 평가에 반영한다.",
     canonicalHref: "/cs/isms-aml/isms-overview#audit-remediation",
   },
   "vasp-service-control-trace": {
@@ -13870,7 +13870,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "VASP service · control trace",
     definition:
-      "고객 요청에서 인증·원장 DB·wallet 승인·chain 반영까지 service data flow와 control owner를 연결해 인증범위와 통제 누락을 찾는 추적법입니다.",
+      "고객의 출금 요청에서 인증과 원장 조회, 지갑 승인, 블록체인 반영까지의 데이터 흐름과 담당자를 표시해 인증범위를 정한다.",
     canonicalHref: "/cs/isms-aml/isms-practical-guide#overview",
   },
   "cryptographic-control-lifecycle": {
@@ -13879,7 +13879,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Cryptographic control lifecycle",
     definition:
-      "암호 알고리즘 이름뿐 아니라 key·salt·cost parameter의 생성·보관·사용·rotation·migration·폐기와 owner·receipt를 함께 관리하는 운영 계약입니다.",
+      "키를 생성해 보관하고 사용한 뒤 교체하고 폐기한 내역을 남긴다. 비밀번호 저장에 쓰는 소금값과 비용 설정, 설정 이전을 맡은 담당자와 그 결과도 기록한다.",
     canonicalHref: "/cs/isms-aml/isms-practical-guide#crypto-auth",
   },
   "secure-sdlc-release-evidence": {
@@ -13888,7 +13888,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Secure-SDLC release evidence",
     definition:
-      "보안 요구·review·scanner finding·exception·retest·배포 version·rollback target을 연결해 수정이 실제 production artifact에 반영됐는지 검증하는 release record입니다.",
+      "보안 요구사항과 코드 검토, 발견한 문제와 예외 판단, 재시험 결과를 배포한 버전과 연결한다. 되돌릴 버전도 정한다.",
     canonicalHref: "/cs/isms-aml/isms-practical-guide#webapp-security",
   },
   "wallet-signing-approval-trace": {
@@ -13897,7 +13897,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Wallet signing · approval trace",
     definition:
-      "출금 요청·위험 판정·승인자·unsigned digest·signer attestation·broadcast hash·chain confirmation·원장 반영을 같은 transaction identity로 연결하는 통제 trace입니다.",
+      "출금 번호로 위험 판단과 승인자, 서명 전 거래의 요약값과 서명 결과, 전송한 거래의 식별자와 확정 내역, 회계 원장 반영을 확인한다.",
     canonicalHref: "/cs/isms-aml/isms-practical-guide#wallet-ops",
   },
   "audit-evidence-population-coverage": {
@@ -13906,7 +13906,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "Audit-evidence population coverage",
     definition:
-      "고정한 기간·scope의 전체 모집단 중 정책·실행·검증 증거 chain이 완전한 항목의 비율과 미매칭·예외 건수를 함께 보고하는 감사 coverage입니다.",
+      "같은 기간과 범위의 전체 대상에서 정책에 맞게 실행하고 검증한 기록이 모두 있는 비율을 계산한다. 짝이 맞지 않거나 예외로 남은 건수도 보고한다.",
     canonicalHref: "/cs/isms-aml/isms-practical-guide#audit-evidence",
   },
   "access-decision-enforcement-chain": {
@@ -18109,7 +18109,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "ISMS audit scope · population",
     definition:
-      "서비스의 identity·network·data·key·deployment·backup·processor 의존성으로 심사 경계를 정하고 기간·source·query·count·digest로 전체 모집단을 재현하는 감사 경계입니다.",
+      "인증, 네트워크, 데이터, 키 관리, 배포와 백업, 수탁자까지 서비스가 의존하는 범위를 정한다. 기간과 원본, 조회 조건과 건수, 요약값을 기록해 전체 목록을 다시 만든다.",
     canonicalHref: "/cs/isms-aml/isms-audit-checklist#scope-population-sample",
   },
   "isms-audit-sampling-evidence": {
@@ -18118,7 +18118,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "ISMS audit sampling · trace evidence",
     definition:
-      "Random·risk-based·exception 표본을 request·approval·enforcement·log·business outcome의 stable ID로 연결하고 sampling risk를 명시하는 심사 방법입니다.",
+      "무작위 표본과 위험이 큰 건, 예외 처리 건마다 요청, 승인, 실제 실행, 로그, 업무 결과를 같은 식별자로 연결한다. 표본에서 빠진 건에 관한 불확실성도 남긴다.",
     canonicalHref: "/cs/isms-aml/isms-audit-checklist#scope-population-sample",
   },
   "isms-audit-finding-root-cause": {
@@ -18127,7 +18127,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "ISMS finding · root cause · affected population",
     definition:
-      "관측 condition, 위반 criterion, 발생 cause, 위험·effect와 같은 원인에 노출된 전체 population을 분리해 기록하는 발견사항 경계입니다.",
+      "관찰한 사실과 지켜야 했던 기준, 원인, 예상 위험과 실제 영향, 같은 원인에 노출된 전체 대상을 나누어 기록한다.",
     canonicalHref:
       "/cs/isms-aml/isms-audit-checklist#trace-findings-remediation",
   },
@@ -18137,7 +18137,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "ISMS remediation · independent retest",
     definition:
-      "원인을 제거한 새 generation을 영향 모집단·negative bypass·rollback fixture에서 독립 reviewer가 재검증해 finding과 residual risk를 닫는 방법입니다.",
+      "원인을 제거한 뒤 구현에 참여하지 않은 사람이 영향 범위와 새 기록, 거절해야 할 요청과 예외 처리, 복구 결과를 검증하고 남은 위험을 승인할 사람을 확인한다.",
     canonicalHref: "/cs/isms-aml/isms-audit-checklist#audit-release",
   },
   "personal-data-purpose-lineage": {
@@ -68640,84 +68640,84 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "isms-risk-scenario-register",
     relation: "prerequisite",
     reason:
-      "대상 서비스와 의존성 경계가 고정돼야 누락 없이 위험 시나리오의 자산과 영향을 식별할 수 있습니다.",
+      "서비스를 어디까지 살피고 외부에 무엇을 맡겼는지 알아야 위험에 놓인 자산과 예상 피해를 빠짐없이 찾을 수 있다.",
   },
   {
     from: "isms-risk-scenario-register",
     to: "isms-control-evidence-chain",
     relation: "produces",
     reason:
-      "위협·취약점·영향 시나리오가 어떤 통제를 왜 설계하고 어떤 증거로 검증할지 결정합니다.",
+      "누가 어떤 약점으로 피해를 줄 수 있는지에 따라 보호대책과 그 효과를 확인할 기록이 달라진다.",
   },
   {
     from: "isms-control-evidence-chain",
     to: "isms-residual-risk-treatment",
     relation: "produces",
     reason:
-      "통제의 구현·운영·검증 결과가 처리 후 발생가능성과 영향, 잔여위험 승인 판단의 근거가 됩니다.",
+      "대책을 구현하고 운영한 기록과 시험 결과로 발생 가능성과 영향을 다시 평가하고 남은 위험을 받아들일지 정한다.",
   },
   {
     from: "isms-residual-risk-treatment",
     to: "isms-audit-remediation-loop",
     relation: "constrains",
     reason:
-      "수용 기준과 재평가 trigger가 심사 차이의 우선순위와 보완 후 종결 조건을 제한합니다.",
+      "위험을 수용하는 기준과 다시 평가할 조건에 따라 어떤 문제를 먼저 고치고 언제 보완을 마칠지 정한다.",
   },
   {
     from: "isms-audit-remediation-loop",
     to: "isms-risk-scenario-register",
     relation: "evaluates",
     reason:
-      "표본 결함의 근본 원인과 영향 모집단을 다음 위험평가에 반영해 동일한 누락의 재발을 검사합니다.",
+      "표본에서 발견한 결함의 원인과 영향을 받은 전체 대상을 다음 위험평가에 반영해 같은 누락이 재발하는지 살핀다.",
   },
   {
     from: "isms-scope-dependency-boundary",
     to: "vasp-service-control-trace",
     relation: "extends",
     reason:
-      "일반 인증범위 경계를 VASP 고객 요청·원장·wallet·chain까지 이어지는 구체적인 service trace로 확장합니다.",
+      "가상자산사업자(VASP)의 서비스에서는 고객 요청부터 원장과 지갑, 블록체인에 남은 기록까지 따라가며 인증범위를 정한다.",
   },
   {
     from: "isms-control-evidence-chain",
     to: "vasp-service-control-trace",
     relation: "constrains",
     reason:
-      "VASP trace의 각 단계가 정책·구현·운영·검증 evidence와 control owner를 가져야 합니다.",
+      "가상자산사업자의 업무 단계마다 누가 대책을 맡았는지 확인하고 규정과 구현, 운영 기록, 시험 결과를 연결한다.",
   },
   {
     from: "vasp-service-control-trace",
     to: "cryptographic-control-lifecycle",
     relation: "produces",
     reason:
-      "인증·데이터·wallet key 경로가 algorithm과 key·parameter lifecycle을 통제할 지점을 드러냅니다.",
+      "본인 확인과 데이터 처리, 지갑 키 사용 경로에서 누가 키와 설정을 관리하고 언제 바꾸는지 찾는다.",
   },
   {
     from: "vasp-service-control-trace",
     to: "secure-sdlc-release-evidence",
     relation: "produces",
     reason:
-      "서비스 trace의 변경 지점이 보안 finding에서 production artifact까지 연결할 release evidence를 정합니다.",
+      "출금 과정의 어느 부분을 바꿨는지에 따라 발견한 문제와 배포 파일을 연결할 기록이 달라진다.",
   },
   {
     from: "vasp-service-control-trace",
     to: "wallet-signing-approval-trace",
     relation: "extends",
     reason:
-      "일반 서비스 흐름을 출금 요청에서 승인·서명·broadcast·원장 반영까지의 transaction trace로 구체화합니다.",
+      "출금 요청에서 승인과 서명, 네트워크 전송, 원장 반영까지 한 거래를 따라간다.",
   },
   {
     from: "isms-control-evidence-chain",
     to: "audit-evidence-population-coverage",
     relation: "evaluates",
     reason:
-      "정책부터 효과 검증까지 완전한 evidence chain이 같은 기간의 전체 모집단에서 얼마나 갖춰졌는지 측정합니다.",
+      "같은 기간에 처리한 전체 건수 가운데 규정부터 효과 검증까지 기록을 모두 갖춘 건수가 얼마나 되는지 센다.",
   },
   {
     from: "secure-sdlc-release-evidence",
     to: "audit-evidence-population-coverage",
     relation: "produces",
     reason:
-      "Finding·retest·배포 version이 연결된 항목만 검증 완료 분자에 포함될 수 있습니다.",
+      "수정 여부를 확인할 때는 발견한 문제와 재시험 결과를 배포 버전에 연결한 건만 검증을 마친 것으로 센다.",
   },
   {
     from: "authentication-authorization-boundary",
@@ -74101,35 +74101,35 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "isms-audit-scope-population",
     relation: "extends",
     reason:
-      "Generic 인증 scope를 특정 심사기간의 source query·count·digest가 있는 population으로 확장합니다.",
+      "심사 범위와 기간을 정한 뒤 원본을 조회한 조건과 건수, 결과의 요약값을 남겨 표본을 뽑을 전체 대상을 정한다.",
   },
   {
     from: "isms-audit-scope-population",
     to: "isms-audit-sampling-evidence",
     relation: "prerequisite",
     reason:
-      "완전성과 경계가 확인된 모집단에서만 sampling strategy와 selection risk를 설명할 수 있습니다.",
+      "모집단의 범위를 정하고 누락이 없는지 확인해야 표본을 고른 이유와 그 선택에서 놓칠 수 있는 사례를 설명할 수 있다.",
   },
   {
     from: "isms-control-evidence-chain",
     to: "isms-audit-sampling-evidence",
     relation: "extends",
     reason:
-      "Control evidence chain을 표본의 request→approval→enforcement→outcome trace로 구체화합니다.",
+      "표본 한 건에서 요청과 승인 기록을 찾고 그 결정대로 권한이 바뀌었는지, 접속 결과가 어땠는지 확인한다.",
   },
   {
     from: "isms-audit-sampling-evidence",
     to: "isms-audit-finding-root-cause",
     relation: "produces",
     reason:
-      "표본에서 발견한 condition을 criterion·cause·effect와 영향 모집단으로 확장합니다.",
+      "표본에서 발견한 문제를 지켜야 했던 기준과 대조하고 원인과 영향, 그 영향을 받은 전체 대상을 찾는다.",
   },
   {
     from: "isms-audit-finding-root-cause",
     to: "isms-audit-remediation-retest",
     relation: "prerequisite",
     reason:
-      "원인과 영향범위를 알아야 수정·retest population·residual risk owner를 정할 수 있습니다.",
+      "문제의 원인과 범위를 알아야 무엇을 고치고 누구를 다시 검사할지, 누가 남은 위험을 맡을지 정할 수 있다.",
   },
   {
     from: "personal-data-purpose-lineage",
@@ -74220,7 +74220,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "aml-risk-scenario-factor-model",
     relation: "extends",
     reason:
-      "일반 위험 시나리오를 고객·상품·지역·채널의 AML 관측과 불확실성으로 구체화합니다.",
+      "자금세탁 위험을 평가할 때는 고객과 상품, 지역, 거래 경로에서 관찰한 사실과 불확실한 부분을 나누어 적는다.",
   },
   {
     from: "aml-risk-scenario-factor-model",
@@ -74248,7 +74248,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "aml-rba-release-gate",
     relation: "extends",
     reason:
-      "일반 잔여위험 수용을 AML 법적 floor·customer friction·analyst queue와 rollback이 있는 release 판단으로 구체화합니다.",
+      "자금세탁방지 조치를 바꿀 때는 법정 최소 요건과 고객 불편, 분석 대기 건수, 변경을 되돌릴 조건을 따져 남은 위험을 감수할지 결정한다.",
   },
   {
     from: "cdd-purpose-source-risk-profile",
@@ -75403,7 +75403,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "vasp-custody-release-gate",
     relation: "extends",
     reason:
-      "일반 출금 trace를 PoR·custodian·reorg·liability failure까지 확장합니다.",
+      "출금 기록에서 출발해 준비금 증명과 수탁자, 블록체인 재구성, 고객에게 갚을 부채가 누락됐을 때의 영향까지 살핀다.",
   },
   {
     from: "proof-of-reserves-liability-boundary",
@@ -75417,7 +75417,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "wallet-key-authority-tier",
     relation: "prerequisite",
     reason:
-      "Key generation·backup·rotation 정본이 hot/warm/cold authority tier의 lifecycle을 제공합니다.",
+      "키 생성과 백업, 교체 과정을 바탕으로 핫 월렛과 웜 월렛, 콜드 월렛의 권한을 나눠 관리한다.",
   },
   {
     from: "wallet-key-authority-tier",
@@ -76513,7 +76513,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cryptographic-domain-parameter-artifact",
     relation: "extends",
     reason:
-      "Generic key lifecycle을 encoding·nonce·domain·library generation까지 확장합니다.",
+      "키 관리 범위를 데이터 표현 방식과 일회용 값, 서명에 쓰는 도메인과 라이브러리의 키 생성 기능까지 넓힌다.",
   },
   {
     from: "cryptographic-domain-parameter-artifact",

@@ -1,19 +1,15 @@
 import SceneShell from "./SceneShell";
 
-/**
- * 본문 대응: #wallet-ops — 출금 trace는 request ID 하나로 아홉 단계를 잇고,
- * 단계 사이에서 hash·amount·network가 달라지면 그 자리에서 처리를 멈춘다.
- * 불일치가 생기는 단계(서명자 attestation)는 멈춤을 보이려고 고른 가정이다.
- */
+/** #wallet-ops · 승인한 거래와 서명할 내용을 확인하고 차이가 있으면 전송 전에 멈춘다. */
 const STAGES = [
-  "출금 요청 · request ID 발급",
+  "출금 번호 발급",
   "고객 인증",
-  "risk/FDS 판단",
-  "승인자",
-  "unsigned tx digest",
-  "signer attestation",
-  "broadcast hash",
-  "chain confirmation",
+  "위험과 이상거래 판단",
+  "출금 승인",
+  "서명 전 거래의 요약값",
+  "서명할 내용 확인",
+  "전송한 거래의 식별자",
+  "블록체인 확인",
   "회계 원장 반영",
 ] as const;
 
@@ -30,25 +26,25 @@ interface Scene {
 
 const SCENES: readonly Scene[] = [
   {
-    label: "한 요청을 끝까지 잇습니다",
-    summary: "request ID → … → 회계 원장",
-    note: "출금 요청에서 request ID가 붙은 뒤 고객 인증부터 회계 원장 반영까지, 아홉 단계가 모두 같은 request ID로 묶여야 합니다. 그래야 원장의 한 줄에서 거꾸로 누가 승인하고 어떤 digest에 서명했는지까지 따라갈 수 있습니다.",
+    label: "출금 번호로 기록을 잇는다",
+    summary: "출금 요청에서 회계 원장까지",
+    note: "출금 번호를 단서로 아홉 단계를 따라간다. 중간에 식별자가 바뀌면 이전 번호와 새 번호가 연결되는 기록도 찾는다.",
     states: STAGES.map(() => "done" as const),
-    check: "모든 단계가 같은 request ID를 가집니다",
+    check: "출금 번호로 각 단계의 기록을 찾는다",
   },
   {
-    label: "단계 사이마다 값을 대조합니다",
-    summary: "hash · amount · network 일치?",
-    note: "앞 단계가 넘긴 값과 다음 단계가 받은 값을 비교합니다. hash, amount, network 세 가지가 같아야 다음 칸으로 넘어갑니다.",
+    label: "단계마다 받은 값을 대조한다",
+    summary: "거래 내용과 금액, 네트워크",
+    note: "각 단계가 넘긴 거래 내용과 다음 단계가 받은 값을 같은 형식끼리 비교한다. 서명할 내용의 요약값과 전송이 끝난 뒤의 거래 식별자는 따로 기록한다.",
     states: STAGES.map(() => "done" as const),
-    check: "칸 사이의 = 표시가 그 대조 지점입니다",
+    check: "등호가 있는 곳에서 두 기록을 대조했다",
   },
   {
-    label: "하나라도 다르면 그 자리에서 멈춥니다",
-    summary: "signer attestation에서 불일치 → 중단",
-    note: "예를 들어 서명자가 attest한 값이 승인된 digest와 다르면(가정) 그 단계에서 처리를 멈춥니다. 뒤의 broadcast와 원장 반영은 실행되지 않으므로 잘못된 거래가 체인에 나가지 않습니다.",
+    label: "승인과 서명이 다르면 중단",
+    summary: "서명할 내용에서 차이를 발견",
+    note: "열 개를 승인했는데 서명할 거래에 열두 개가 적혀 있다면 처리를 멈춘다. 전송, 블록체인 확인, 원장 반영 단계로 넘어가지 않는다.",
     states: STAGES.map((_, index) => (index < HALT_AT ? ("done" as const) : index === HALT_AT ? ("halt" as const) : ("skip" as const))),
-    check: "멈춘 칸 뒤의 단계는 실행되지 않습니다",
+    check: "멈춘 뒤에는 다음 단계를 진행하지 않는다",
   },
 ];
 
@@ -62,11 +58,11 @@ const STYLE = {
 export default function WithdrawalTraceViz() {
   return (
     <SceneShell
-      eyebrow="출금 trace"
-      title="출금 한 건은 같은 request ID로 아홉 단계를 지나고, 값이 어긋나면 멈춥니다"
-      description="칸 하나가 trace의 한 단계이며 위에서 아래로 진행합니다. 칸 사이의 = 는 hash·amount·network 대조 지점입니다."
-      note="어느 단계에서 불일치가 나는지는 멈춤을 보이려고 고른 가정입니다."
-      ariaLabel="출금 요청이 request ID로 이어지는 아홉 단계와 불일치 시 중단"
+      eyebrow="출금 기록 대조"
+      title="승인한 내용과 다른 거래는 어느 단계에서 멈출까?"
+      description="칸 하나가 한 단계다. 등호는 두 단계가 주고받은 값이 일치했다는 표시다."
+      note="서명 직전에 차이를 발견한 상황을 예로 들었다."
+      ariaLabel="한 건의 출금을 아홉 단계로 추적하다 서명을 앞두고 값이 달라 중단하는 과정"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];

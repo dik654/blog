@@ -11320,71 +11320,71 @@ export const EDITORIAL_BOUNDARIES = {
     ],
   },
   "isms-overview": {
-    title: "ISMS-P 관리체계 개요 글이 소유하는 범위",
+    title: "퇴직자 권한으로 살펴보는 ISMS와 ISMS-P",
     owns: [
-      "인증범위·서비스 의존성에서 위험 시나리오·잔여위험까지의 관리체계 입구",
-      "정책·구현·운영·효과검증을 잇는 control-evidence chain",
-      "표본심사·근본원인·영향 모집단·재검증·사후관리의 개선 loop",
+      "인증범위와 서비스 간의 의존 관계를 파악하고, 발생할 수 있는 피해와 조치 뒤에 남는 위험을 평가한다.",
+      "권한 회수 규정이 실제로 작동했는지 처리 내역과 접속 결과를 대조한다.",
+      "표본에서 발견한 문제의 원인과 범위를 찾고 보완한 뒤 다시 검사한다.",
     ],
     reuses: [
       {
-        label: "VASP control·evidence 실전",
+        label: "가상자산사업자의 통제와 운영 기록",
         href: "/cs/isms-aml/isms-practical-guide",
       },
       {
-        label: "Access decision과 DB audit",
+        label: "접근 결정과 데이터베이스 감사",
         href: "/cs/isms-aml/isms-access-control",
       },
       {
-        label: "MFA·password·계정 lifecycle",
+        label: "다중 인증과 비밀번호, 계정 관리",
         href: "/cs/isms-aml/isms-auth-management",
       },
     ],
     evidence: [
       {
         kind: "standard",
-        rule: "의무대상·유효기간·사후관리는 2026-08-14 현재 시행 중인 대한민국 법령과 KISA 안내를 구분해 표시한다.",
+        rule: "2026-12-28에 확인한 대한민국 법령에서 의무대상과 유효기간, 사후관리 근거를 찾는다. 한국인터넷진흥원(KISA) 안내는 신청 방법을 확인할 때 참고한다.",
       },
       {
         kind: "primary-source",
-        rule: "인증기준 해설은 KISA 2023.11 안내서에 귀속하고 이후 법령·고시 개정과 충돌하면 현행 규정을 우선한다.",
+        rule: "인증기준을 풀이한 KISA 2023.11 안내서와 이후 개정된 법령이나 고시가 다르면 현행 규정을 따른다.",
       },
       {
         kind: "project-claim",
-        rule: "인증·점수·표본 적합을 침해 방지·범위 밖 안전·향후 변경의 보장으로 확대하지 않는다.",
+        rule: "인증을 받았거나 표본이 적합하더라도 사고 예방, 범위 밖의 안전, 이후의 변경까지 보장할 수는 없다.",
       },
     ],
   },
   "isms-practical-guide": {
-    title: "VASP ISMS 실전 글이 소유하는 범위",
+    title: "출금 한 건에서 확인할 운영 기록",
     owns: [
-      "고객 요청·원장·wallet·chain을 잇는 VASP service-control trace",
-      "Crypto parameter lifecycle·secure-SDLC release evidence·wallet signing receipt",
-      "모집단·표본·source provenance를 가진 재현 가능한 audit evidence",
+      "출금 요청부터 지갑에서 처리한 거래와 회계 원장 반영까지 이어지는 기록",
+      "계정과 키의 변경 이력, 시험한 버전과 배포한 파일, 지갑에서 서명한 내역",
+      "전체 대상과 표본, 원본을 찾는 방법을 남겨 다시 확인할 수 있는 심사 자료",
     ],
     reuses: [
-      { label: "ISMS 범위·위험·심사 loop", href: "/cs/isms-aml/isms-overview" },
+      { label: "ISMS의 인증범위와 위험 평가, 심사 과정", href: "/cs/isms-aml/isms-overview" },
       {
-        label: "DB JIT session·entitlement review",
+        label: "DB에 접속할 때만 권한을 주고 검토하는 절차",
         href: "/cs/isms-aml/isms-access-control#db-access-control",
       },
       {
-        label: "Password hash·MFA·credential lifecycle",
+        label: "비밀번호 저장과 다중 인증, 인증 수단 관리",
         href: "/cs/isms-aml/isms-auth-management",
       },
     ],
     evidence: [
       {
         kind: "standard",
-        rule: "VASP 신고와 개인정보 안전조치는 2026-08-14 현재 시행 조문·관할·대상 범위를 함께 표시한다.",
+        rule: "가상자산사업자의 신고와 개인정보 안전조치에 적용하는 대한민국 법령, 적용 대상과 확인일을 표시한다.",
       },
       {
         kind: "primary-source",
-        rule: "ISMS 결함·증적 해설은 KISA 안내서에 귀속하고 익명 경험담을 보편 심사 규칙으로 만들지 않는다.",
+        rule: "결함 사례와 증거자료의 예는 KISA 안내서에서 확인한다. 개별 심사 경험을 모든 조직에 적용하지 않는다.",
       },
       {
         kind: "project-claim",
-        rule: "제품 도입·scanner pass·wallet 이름·캡처 한 장을 통제 효과나 신고 수리 보장으로 확대하지 않는다.",
+        rule: "제품 도입이나 검사 통과 기록, 지갑의 이름이나 화면 한 장만으로 실제 통제 효과나 신고 수리를 보장할 수 없다.",
       },
     ],
   },
@@ -14839,30 +14839,30 @@ export const EDITORIAL_BOUNDARIES = {
     ],
   },
   "isms-audit-checklist": {
-    title: "ISMS scope·population·sample·finding·retest 글이 소유하는 범위",
+    title: "배포 200건으로 따라가는 ISMS 심사 과정",
     owns: [
-      "Service-dependency scope와 재현 가능한 population·sampling evidence",
-      "Finding root cause·affected population과 independent remediation retest",
+      "서비스가 의존하는 기능에서 심사 범위를 정하고 같은 모집단과 표본을 다시 찾는 법",
+      "결함의 원인과 영향 범위를 찾고 수정에 참여하지 않은 사람이 조치 결과를 다시 확인하는 법",
     ],
     reuses: [
-      { label: "ISMS scope·risk", href: "/cs/isms-aml/isms-overview" },
+      { label: "인증범위와 위험 평가", href: "/cs/isms-aml/isms-overview" },
       {
-        label: "운영 evidence",
+        label: "운영 내역과 원본 대조",
         href: "/cs/isms-aml/isms-practical-guide#audit-evidence",
       },
     ],
     evidence: [
       {
         kind: "primary-source",
-        rule: "국내 심사 확인사항은 KISA 안내서·적용 공지와 현행 법령에 귀속한다.",
+        rule: "국내 심사에 적용할 사항은 한국인터넷진흥원(KISA)의 안내서와 공지, 현행 법령에서 확인한다.",
       },
       {
         kind: "project-measurement",
-        rule: "Population query·sample trace·negative retest와 rollback을 같은 기간에 재현한다.",
+        rule: "같은 기간의 목록을 다시 뽑아 표본을 추적한다. 거절해야 하는 요청을 다시 시험하고 변경을 되돌린 결과도 남긴다.",
       },
       {
         kind: "project-claim",
-        rule: "정책 문서·정상 표본·backup success log 하나를 operating effectiveness 전체로 확대하지 않는다.",
+        rule: "정책 문서 한 장이나 정상 표본, 백업 성공 기록만으로 모든 통제가 효과를 냈다고 단정할 수 없다.",
       },
     ],
   },

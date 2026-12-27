@@ -1,16 +1,11 @@
 import SceneShell from "./SceneShell";
 
-/**
- * 본문 대응: #audit-evidence — 퇴직자 모집단 52명을 IAM·VPN·cloud·DB 계정 목록과 같은 identifier·cutoff로 join하고,
- * 맞지 않는 항목을 예외로 뽑아 coverage를 보고한다.
- * 50명은 모든 하위 시스템 회수 확인, 2명은 cloud API key 잔존 → 50 ÷ 52 = 96.2%.
- * 예외 두 명이 격자의 어느 칸인지는 그림을 위한 임의 배치다.
- */
+/** #audit-evidence · 전체 52명 중 50명을 확인했고 두 명의 클라우드 접근 키가 남은 예다. */
 const POPULATION = 52;
 const EXCEPTIONS = [17, 38] as const;
 const VERIFIED = POPULATION - EXCEPTIONS.length;
 const COVERAGE = ((VERIFIED / POPULATION) * 100).toFixed(1);
-const SYSTEMS = ["IAM", "VPN", "cloud", "DB"] as const;
+const SYSTEMS = ["IAM", "VPN", "클라우드", "DB"] as const;
 const CLOUD = 2;
 
 interface Scene {
@@ -24,33 +19,33 @@ interface Scene {
 
 const SCENES: readonly Scene[] = [
   {
-    label: "모집단부터 고정합니다",
-    summary: `HR 퇴직자 ${POPULATION}명`,
-    note: "심사기간 HR 퇴직자 원장에서 cutoff time을 정해 모집단을 고정합니다. 칸 하나가 퇴직자 한 명입니다. 발견하기 쉬운 계정만 골라 분모에 넣지 않는 것이 출발점입니다.",
+    label: "전체 퇴직자부터 확인한다",
+    summary: `인사팀 명단 ${POPULATION}명`,
+    note: "정해 둔 기간에 퇴직한 사람을 인사팀 명단에서 찾는다. 퇴직자 한 명당 한 칸이다. 계정을 쉽게 찾을 수 있는 사람만 고르면 빠진 권한을 놓칠 수 있다.",
     joined: false,
     flagged: false,
     report: false,
   },
   {
-    label: "네 시스템 계정 목록과 join합니다",
-    summary: "같은 identifier · 같은 cutoff",
-    note: "각 퇴직자를 IAM, VPN, cloud, DB 계정 목록과 같은 identifier와 같은 cutoff time으로 맞춥니다. 칸 안의 작은 네 점이 이 네 시스템이며, 시스템마다 회수가 확인됐는지를 따로 봅니다.",
+    label: "네 곳의 계정을 대조한다",
+    summary: "같은 직원 번호와 기준 시각",
+    note: "직원 번호로 계정 관리 시스템(IAM)과 가상 사설망(VPN), 클라우드와 DB의 기록을 찾아 같은 시각에 비교한다. 칸에 있는 점 하나가 한 시스템을 나타낸다.",
     joined: true,
     flagged: false,
     report: false,
   },
   {
-    label: "맞지 않는 항목이 예외 목록이 됩니다",
-    summary: `예외 ${EXCEPTIONS.length}명 · cloud API key 잔존`,
-    note: `맞지 않는 항목과 SLA 초과 건이 예외 목록에 오릅니다. 본문 예시에서는 ${EXCEPTIONS.length}명에게 cloud API key가 남아 있고, 나머지 ${VERIFIED}명은 모든 하위 시스템 회수가 확인됐습니다.`,
+    label: "예외를 따로 모은다",
+    summary: `접근 키가 남은 ${EXCEPTIONS.length}명`,
+    note: `명단과 맞지 않거나 회수 기한을 넘긴 사람을 표시한다. 이 사례에서는 ${EXCEPTIONS.length}명의 클라우드 API 키가 남았다.`,
     joined: true,
     flagged: true,
     report: false,
   },
   {
-    label: "전체 coverage와 남은 예외를 함께 보고합니다",
-    summary: `${VERIFIED} ÷ ${POPULATION} = ${COVERAGE}%`,
-    note: `coverage는 ${COVERAGE}%이며 100%로 반올림하지 않습니다. 남은 ${EXCEPTIONS.length}명은 차단, 원인, 전수 재검증까지 따로 추적합니다.`,
+    label: "확인 비율과 예외를 보고한다",
+    summary: `${VERIFIED} ÷ ${POPULATION} × 100 ≈ ${COVERAGE}%`,
+    note: `모두 회수한 것으로 확인한 비율은 약 ${COVERAGE}%다. 남은 ${EXCEPTIONS.length}명의 키 사용을 막고 원인을 고친 뒤 전체 명단을 다시 확인한다.`,
     joined: true,
     flagged: true,
     report: true,
@@ -66,11 +61,11 @@ export default function LeaverCoverageViz() {
   const exceptionSet = new Set<number>(EXCEPTIONS);
   return (
     <SceneShell
-      eyebrow="모집단 join"
-      title="퇴직자 52명을 네 시스템과 맞춰 보면 남은 예외가 드러납니다"
-      description="칸 하나가 퇴직자 한 명이고, 칸 안의 네 점이 IAM·VPN(위), cloud·DB(아래) 회수 여부입니다. 회색은 대조 중, 파랑은 회수 확인, 빨강은 남아 있음입니다."
-      note="52명·50명·cloud API key 2건은 본문 예시의 숫자입니다. 예외 두 명의 칸 위치는 임의입니다."
-      ariaLabel="퇴직자 모집단 52명을 IAM, VPN, cloud, DB 계정과 join해 예외 2명을 찾고 coverage 96.2퍼센트를 보고하는 과정"
+      eyebrow="퇴직자 명단 대조"
+      title="퇴직자 52명의 권한을 어디까지 회수했을까?"
+      description="한 칸에 퇴직자 한 명을 표시했다. 위쪽 두 점은 IAM과 VPN, 아래쪽은 클라우드와 DB다. 회색은 대조 중, 파란색은 회수 완료, 빨간색은 미회수다."
+      note="인원수와 두 예외의 위치는 설명을 위한 예시다."
+      ariaLabel="퇴직자 52명의 계정을 네 곳에서 대조해 예외 2명을 찾고 확인 비율 96.2퍼센트를 계산하는 과정"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];

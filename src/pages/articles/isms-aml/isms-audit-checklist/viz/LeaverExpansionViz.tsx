@@ -1,47 +1,52 @@
 import SceneShell from "./SceneShell";
 
-/**
- * 본문 대응: #trace-findings-remediation 첫 문단 — 살아 있는 퇴직자 계정 하나에서
- * HR termination feed·IAM disable job·exception queue·관리자 override와 전체 퇴직자 population으로 넓힌다.
- * Finding 칸: condition, violated criterion, cause, risk/effect, affected population, owner, due date.
- * 원인이 어느 단계인지, 영향 모집단이 몇 명인지는 본문에 없으므로 값을 정하지 않습니다.
- */
+/** #trace-findings-remediation · 예외를 포함해 처리 기록을 대조한다. 인원수와 원인은 가정하지 않는다. */
 const PATH = [
-  { id: "feed", label: "HR termination feed", sub: "퇴직 사실 전달" },
-  { id: "job", label: "IAM disable job", sub: "계정 비활성화" },
+  { id: "feed", label: "인사팀 통보", sub: "퇴직 사실 전달" },
+  { id: "job", label: "계정 정지 작업", sub: "계정 비활성화" },
 ] as const;
 const SIDE = [
-  { id: "queue", label: "exception queue", sub: "처리 못 한 건" },
-  { id: "override", label: "관리자 override", sub: "수동 예외" },
+  { id: "queue", label: "예외 대기 목록", sub: "처리 못 한 건" },
+  { id: "override", label: "관리자 예외 처리", sub: "수동 예외" },
 ] as const;
 
 const FIELDS = ["condition", "criterion", "cause", "risk/effect", "affected population", "owner", "due date"] as const;
+
+const FIELD_LABELS: Record<(typeof FIELDS)[number], string> = {
+  condition: "관찰한 사실",
+  criterion: "적용 기준",
+  cause: "발생 원인",
+  "risk/effect": "위험과 영향",
+  "affected population": "영향 범위",
+  owner: "조치 담당자",
+  "due date": "조치 기한",
+};
 
 const SCENES = [
   {
     label: "발견",
     summary: "퇴직자 계정 1개가 살아 있음",
-    note: "표본을 추적하다 이미 퇴직한 사람의 계정이 활성 상태인 것을 찾았습니다. 이것이 finding의 condition(관찰된 사실)입니다.",
+    note: "표본을 조사하다 퇴직한 직원의 계정 하나가 아직 활성 상태인 것을 발견했다. 우선 관찰한 사실을 그대로 적는다.",
   },
   {
     label: "그 계정만 지우면",
-    summary: "사실 하나는 닫혀도 경로는 그대로",
-    note: "계정 하나를 삭제하면 눈앞의 사실은 사라집니다. 하지만 그 계정이 왜 남았는지는 모르는 채이고, 같은 경로를 거친 다른 퇴직자 계정도 남아 있을 수 있습니다.",
+    summary: "같은 원인으로 다른 계정도 남을 수 있다",
+    note: "계정 하나를 지워도 권한이 왜 남았는지는 알 수 없다. 같은 처리 과정을 거친 다른 사람의 계정도 열려 있을 수 있다.",
   },
   {
     label: "경로 거슬러 확인",
-    summary: "feed · job · queue · override",
-    note: "퇴직 사실이 계정 비활성화까지 이어지는 길을 거슬러 갑니다. HR feed와 IAM disable job, 그리고 옆길인 exception queue와 관리자 override를 모두 확인합니다. 어느 칸이 원인인지는 확인 결과로 정하며 이 그림은 미리 정하지 않습니다.",
+    summary: "통보와 정지, 대기와 예외 확인",
+    note: "인사팀의 통보에서 계정 정지까지 각 단계의 기록을 대조한다. 대기 중인 예외와 관리자가 직접 허용한 내역도 확인한 뒤 어느 단계에서 처리가 빠졌는지 찾는다.",
   },
   {
-    label: "영향 모집단",
-    summary: "같은 원인을 거친 퇴직자 전체",
-    note: "기간 안의 퇴직자 population 전체를 query로 확인하고, 그중 원인이 된 칸을 지난 퇴직자가 affected population입니다. ? 원 모두가 영향 대상이라는 뜻은 아니며, 몇 명인지 본문에 없으므로 그림은 사람 수를 적지 않습니다.",
+    label: "영향 범위",
+    summary: "같은 원인에 노출된 퇴직자 전체",
+    note: "그 기간에 퇴직한 사람을 모두 조회한다. 그중 같은 원인에 노출된 사람이 조사 대상이다. 물음표는 더 확인해야 할 사람을 뜻한다. 원의 수는 예시다.",
   },
   {
-    label: "finding 일곱 칸",
-    summary: "앞 장면이 채운 칸",
-    note: "Finding은 condition, 어긴 기준(criterion), cause, risk/effect, affected population, owner, due date를 따로 적습니다. 앞 장면들이 condition·cause·affected population을 채웠고, criterion·risk/effect·owner·due date도 같은 finding에 구분해 적습니다.",
+    label: "결함 기록의 일곱 항목",
+    summary: "사실과 원인, 대상부터 기록",
+    note: "앞에서 살핀 사실과 원인, 영향 범위에 지켜야 했던 기준과 위험, 조치 담당자와 기한을 더한다. 일곱 항목을 같은 기록에 나눠 적어야 누가 언제까지 무엇을 고칠지 분명해진다.",
   },
 ] as const;
 
@@ -71,9 +76,9 @@ function Node({ label, sub, on, side = false }: { label: string; sub: string; on
 export default function LeaverExpansionViz() {
   return (
     <SceneShell
-      eyebrow="finding 넓히기"
-      title="퇴직자 계정 하나에서 영향 모집단까지"
-      description="위 줄은 퇴직 사실이 계정 비활성화까지 가는 길, 점선 칸은 그 옆길입니다. 아래 칸이 finding에 적을 일곱 항목입니다."
+      eyebrow="조사 범위 넓히기"
+      title="퇴직자 계정 하나에서 영향 범위까지"
+      description="윗줄은 퇴직 통보부터 계정 정지까지의 절차다. 점선은 예외 처리 경로다. 아래 일곱 칸에 결함의 원인과 영향을 기록한다."
       ariaLabel="살아 있는 퇴직자 계정 하나에서 처리 경로를 거슬러 원인을 찾고 같은 원인의 퇴직자 전체로 조사를 넓히는 과정"
       scenes={SCENES}
       render={(active) => {
@@ -105,7 +110,7 @@ export default function LeaverExpansionViz() {
             </div>
 
             <div className={`mt-3 rounded-lg border px-3 py-2 ${active === 3 ? "border-amber-600" : "border-border"}`}>
-              <p className="text-[11px] font-semibold text-muted-foreground sm:text-xs">같은 기간의 퇴직자 population</p>
+              <p className="text-[11px] font-semibold text-muted-foreground sm:text-xs">같은 기간의 퇴직자 전체</p>
               <div className="mt-1.5 flex flex-wrap items-center gap-1" aria-hidden>
                 {Array.from({ length: 9 }, (_, index) => (
                   <span
@@ -124,7 +129,7 @@ export default function LeaverExpansionViz() {
                 <span className="text-xs text-muted-foreground">…</span>
               </div>
               <p className="mt-1.5 text-[11px] leading-4 text-muted-foreground sm:text-xs">
-                {active === 3 ? "기간 내 퇴직자 전체를 query로 확인 → 그중 원인 칸을 지난 사람이 영향 모집단 (인원수는 본문에 없음)" : active === 1 ? "나머지 퇴직자는 아직 보지 않음" : "발견된 계정은 이 중 하나"}
+                {active === 3 ? "전체 명단에서 같은 원인에 노출된 사람을 찾는다. 인원수는 예시다." : active === 1 ? "나머지 퇴직자는 아직 보지 않음" : "발견된 계정은 이 중 하나"}
               </p>
             </div>
 
@@ -140,7 +145,7 @@ export default function LeaverExpansionViz() {
                       filled ? "border-primary bg-primary/[0.06] font-semibold" : shown ? "border-border" : "border-dashed border-border/50 text-muted-foreground/60"
                     }`}
                   >
-                    {field}
+                    {FIELD_LABELS[field]}
                   </div>
                 );
               })}

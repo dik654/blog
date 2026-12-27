@@ -122545,30 +122545,30 @@ export const ARTICLE_LEARNING: Readonly<
   "isms-aml/isms-overview": {
     entryLevel: true,
     entryNote:
-      "법령 번호나 보안제품을 안다고 가정하지 않고 한 서비스의 범위·위험·통제·증거를 연결하는 데서 시작합니다.",
+      "법령이나 보안 제품에 익숙하지 않아도 한 서비스에서 누가 무엇을 보호하고 어떤 기록으로 확인하는지 따라갈 수 있다.",
     coreIdea:
-      "ISMS-P는 정해진 인증범위의 위험을 식별하고 통제를 설계·운영하며 증거와 심사 결과를 다음 개선 주기로 되돌리는 관리체계를 평가합니다.",
+      "ISMS-P 심사에서는 인증범위 안의 위험을 어떻게 찾았는지, 보호대책이 실제로 작동했는지, 운영 기록과 심사 결과로 다음 조치를 어떻게 정했는지 살핀다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "isms-scope-dependency-boundary",
-        role: "서비스와 조직·자산·외부자, 범위 밖 의존성을 고정합니다.",
+        role: "서비스와 조직, 정보자산, 외부 업체를 표시하고 범위 밖에서 어떤 시스템에 의존하는지 적는다.",
       },
       {
         id: "isms-risk-scenario-register",
-        role: "자산·위협·취약점·영향을 평가 가능한 시나리오로 만듭니다.",
+        role: "자산에 어떤 약점이 있는지, 누가 그 약점을 이용하면 어떤 피해가 생기는지 한 사례로 묶는다.",
       },
       {
         id: "isms-residual-risk-treatment",
-        role: "통제 후 잔여위험과 수용·재평가 결정을 기록합니다.",
+        role: "조치를 마친 뒤에도 남는 위험을 누가 받아들였고 언제 다시 평가할지 기록한다.",
       },
       {
         id: "isms-control-evidence-chain",
-        role: "정책·구현·운영·효과 검증을 한 통제로 연결합니다.",
+        role: "하나의 보호대책을 골라 규정부터 구현, 실제 운영, 효과를 확인한 기록까지 잇는다.",
       },
       {
         id: "isms-audit-remediation-loop",
-        role: "심사 차이를 원인·영향범위·재검증까지 보완합니다.",
+        role: "심사에서 발견한 문제의 원인과 영향을 받은 범위를 찾고 보완한 뒤 다시 검사한다.",
       },
     ],
     conceptExplanations: [
@@ -122576,62 +122576,62 @@ export const ARTICLE_LEARNING: Readonly<
         id: "isms-scope-dependency-boundary",
         sectionId: "overview",
         intuition:
-          "보호할 집의 담장을 그리되 담장 밖 전기·수도 연결까지 표시하는 일과 같습니다.",
+          "집을 지키려고 담장을 그린다면 담장 밖에서 전기와 수도가 들어오는 길도 표시해야 한다.",
         workedExample:
-          "로그인 서비스에 인증 API·계정 DB·cloud IAM·운영자·수탁자·사무실과 범위 밖 IdP 의존성을 함께 기록합니다.",
+          "로그인 서비스라면 인증 API와 계정 DB, 클라우드 권한 관리(IAM), 운영자와 수탁자, 사무실을 적는다. 범위 밖의 인증 제공자(IdP)에 맡긴 일도 표시한다.",
         boundary:
-          "회사 전체나 서버 목록을 자동으로 인증범위라고 부르지 않고 제외 근거와 data flow를 확인합니다.",
+          "회사 전체나 서버 목록을 곧바로 인증범위로 삼지 않는다. 데이터가 오가는 곳과 각 항목을 제외한 근거를 확인한다.",
       },
       {
         id: "isms-risk-scenario-register",
         sectionId: "asset-risk",
         intuition:
-          "위험한 물건 이름이 아니라 누가 어떤 약점을 이용해 어떤 피해를 만드는지 한 문장으로 씁니다.",
+          "누가 어떤 약점을 이용해 어떤 피해를 입힐 수 있는지 한 문장으로 쓰면 자산 이름만으로는 알 수 없던 위험이 드러난다.",
         workedExample:
-          "퇴직자 VPN 계정 미회수로 외부에서 고객 DB를 조회해 개인정보 기밀성이 훼손되는 시나리오에 L=3, I=4를 부여합니다.",
+          "회수하지 않은 퇴직자의 VPN 계정으로 외부에서 고객 DB를 조회하면 개인정보가 노출될 수 있다. 이 사례의 발생 가능성을 L=3, 영향을 I=4로 평가한다.",
         boundary:
-          "1~5 등급 곱을 물리적 확률·손실액이나 모든 위험의 자동 우선순위로 확대하지 않습니다.",
+          "1~5등급을 곱한 값은 실제 확률이나 손실액을 나타내지 않는다. 점수만으로 모든 위험의 처리 순서를 정할 수도 없다.",
       },
       {
         id: "isms-residual-risk-treatment",
         sectionId: "asset-risk",
         intuition:
-          "자물쇠를 단 뒤에도 남은 침입 가능성을 다시 보고 받아들일지 더 줄일지 결정합니다.",
+          "자물쇠를 단 뒤에도 침입할 수 있는지 살피고 그 위험을 받아들일지 더 줄일지 정한다.",
         workedExample:
-          "계정 회수 SLA와 login deny test 뒤 L을 3에서 1로 낮추되 owner·근거·수용자·만료와 재평가 trigger를 남깁니다.",
+          "권한 회수 기한(SLA)을 정하고 로그인이 거절되는지 시험한 뒤 L을 3에서 1로 낮췄다. 담당자와 판단 근거, 위험을 수용한 사람, 승인 만료일과 재평가 조건을 남긴다.",
         boundary:
-          "점수만 낮추거나 아무 조치가 없는 상태를 위험수용이라고 부르지 않습니다.",
+          "점수만 낮추거나 아무 조치도 하지 않은 상태를 위험 수용으로 보지 않는다.",
       },
       {
         id: "isms-control-evidence-chain",
         sectionId: "protection-measures",
         intuition:
-          "규칙을 적는 데서 멈추지 않고 문을 실제로 잠그고 매일 확인한 기록까지 이어 붙입니다.",
+          "문을 잠그라는 규정과 실제로 잠그는 장치, 매일 잠겼는지 점검한 기록을 함께 살핀다.",
         workedExample:
-          "퇴직자 회수 통제를 HR–IAM workflow, revocation ticket, token 폐기, 전체 모집단 대조와 login deny 결과로 연결합니다.",
+          "인사팀의 퇴사 통보가 권한 관리 시스템까지 갔는지, 회수 요청에 따라 토큰을 폐기했는지 확인한다. 퇴직자 전원과 처리 명단을 대조하고 로그인 거절 기록까지 찾는다.",
         boundary:
-          "문서·제품·화면 캡처 하나의 존재를 통제 효과나 전체 기간 이행으로 일반화하지 않습니다.",
+          "문서나 제품, 화면 캡처 하나만으로는 기간 내내 보호대책을 지켰는지, 그 대책이 효과가 있었는지 알 수 없다.",
       },
       {
         id: "isms-audit-remediation-loop",
         sectionId: "audit-remediation",
         intuition:
-          "한 곳의 누수를 막고 끝내지 않고 같은 배관의 다른 누수와 원인을 전수 확인하는 과정입니다.",
+          "한 곳에서 물이 새면 그 부분을 막은 뒤 원인을 찾고 같은 배관의 다른 곳도 모두 확인한다.",
         workedExample:
-          "퇴직자 한 명의 계정 결함에서 HR event connector 원인을 고치고 전체 퇴직자와 API key·VPN certificate를 재검증합니다.",
+          "한 퇴직자의 계정에 권한이 남았다. 인사 시스템에서 퇴사 통보를 넘기는 기능을 고친 뒤 전체 퇴직자의 계정과 API 키, VPN 인증서를 다시 확인한다.",
         boundary:
-          "표본 한 건 수정이나 심사원 확인을 앞으로의 안전·모든 모집단 적합으로 확대하지 않습니다.",
+          "한 건을 고치고 심사원이 확인했더라도 다른 모든 사례와 앞으로의 운영까지 안전하다고 단정할 수 없다.",
       },
     ],
     conceptStages: [
       {
         label: "01 scope",
-        relation: "서비스와 의존성 경계를 고정합니다.",
+        relation: "어떤 서비스와 외부 시스템까지 살필지 정한다.",
         concepts: ["isms-scope-dependency-boundary"],
       },
       {
         label: "02 risk",
-        relation: "시나리오와 잔여위험을 판단합니다.",
+        relation: "위험이 생길 상황을 쓰고 조치 뒤에 남을 위험을 평가한다.",
         concepts: [
           "isms-risk-scenario-register",
           "isms-residual-risk-treatment",
@@ -122639,12 +122639,12 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 control",
-        relation: "정책을 운영·검증 증거로 연결합니다.",
+        relation: "규정대로 조치하고 효과를 확인한 기록을 찾는다.",
         concepts: ["isms-control-evidence-chain"],
       },
       {
         label: "04 improve",
-        relation: "표본 차이를 다음 위험평가로 돌립니다.",
+        relation: "표본에서 발견한 문제를 다음 위험평가에 반영한다.",
         concepts: ["isms-audit-remediation-loop"],
       },
     ],
@@ -122652,15 +122652,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "고객 로그인 서비스의 ISMS 인증범위를 여섯 구성요소와 외부 의존성으로 정의하세요.",
+          "고객 로그인 서비스의 인증범위를 여섯 가지 구성요소로 나눈다면 각각 무엇이 들어갈까? 범위 밖에 있는 시스템에 의존하는 부분도 표시해 보자.",
         answerChecklist: [
           "대상 서비스",
-          "운영 조직·사람",
-          "application·server·network",
-          "data·key",
-          "물리 위치",
-          "외부자·수탁자",
-          "범위 밖 IdP 의존성",
+          "운영하는 조직과 담당자",
+          "응용 프로그램과 서버, 네트워크",
+          "데이터와 암호키",
+          "사무실과 전산센터 위치",
+          "외부 업체와 수탁자",
+          "범위 밖 인증 제공자(IdP)에 맡긴 일",
           "제외 근거",
         ],
         requiredConcepts: ["isms-scope-dependency-boundary"],
@@ -122669,16 +122669,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "2026-08-14 기준 ISMS 의무대상 판단에 필요한 법령·수치·예외 확인 절차를 설명하세요.",
+          "2026-12-28에 ISMS 인증 의무가 있는지 검토할 때 어떤 법령과 수치, 적용 예외를 확인해야 할까?",
         answerChecklist: [
-          "대한민국 관할",
+          "대한민국에서 적용되는 법령",
           "정보통신망법 제47조",
           "시행령 제49조",
           "ISP·IDC",
-          "매출 1500억 범주",
-          "정보통신서비스 매출 100억",
-          "일평균 이용자 100만",
-          "금융회사 예외·개별 판단",
+          "전년도 매출액이나 세입 1,500억 원 이상인 상급종합병원과 요건을 충족한 학교",
+          "전년도 정보통신서비스 부문 매출액 100억 원 이상",
+          "전년도 하루 평균 이용자 100만 명 이상",
+          "매출 100억 원과 이용자 100만 명 기준의 금융회사 예외, 법인별 적용 여부",
         ],
         requiredConcepts: ["isms-scope-dependency-boundary"],
         sectionId: "overview",
@@ -122686,15 +122686,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "퇴직자 VPN 계정 미회수를 자산·위협·취약점·영향이 있는 위험 시나리오로 작성하세요.",
+          "퇴직자의 VPN 계정을 회수하지 않았다면 어떤 위험이 생길까? 자산과 위협, 취약점, 피해를 한 사례에 담아 보자.",
         answerChecklist: [
-          "퇴직자 위협 주체",
-          "VPN 계정 자산",
-          "미회수 취약점",
+          "계정을 다시 쓸 수 있는 퇴직자",
+          "보호할 VPN 계정과 고객 정보",
+          "계정 권한을 제때 거두지 않은 점",
           "외부 접속",
           "고객 DB 조회",
-          "기밀성 영향",
-          "owner",
+          "개인정보의 기밀성 훼손",
+          "위험을 맡은 담당자",
           "근거",
         ],
         requiredConcepts: ["isms-risk-scenario-register"],
@@ -122703,16 +122703,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "발생가능성 3과 영향 4인 위험의 점수를 계산하고 숫자가 보장하지 않는 것을 말하세요.",
+          "발생 가능성 3과 영향 4를 곱하면 위험점수는 얼마일까? 이 점수만으로 알 수 없는 것은 무엇일까?",
         answerChecklist: [
           "R=L×I",
           "R=12",
-          "ordinal 등급",
-          "실제 확률 아님",
-          "실제 손실액 아님",
-          "동점 별도 판단",
-          "치명적 저빈도 예외",
-          "평가표 version",
+          "크기의 순서만 나타내는 등급",
+          "실제 발생 확률과 다름",
+          "실제 손실액과 다름",
+          "동점이면 피해와 발생 조건을 별도로 비교",
+          "드물어도 피해가 치명적인 위험의 처리",
+          "어떤 판의 평가표를 썼는지 확인",
         ],
         requiredConcepts: ["isms-risk-scenario-register"],
         sectionId: "asset-risk",
@@ -122720,14 +122720,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "퇴직자 계정 회수 통제의 정책·구현·운영·효과 검증 증거를 순서대로 연결하세요.",
+          "퇴직자의 권한을 제때 회수했는지 확인하려면 규정과 구현, 운영, 효과 검증 단계마다 어떤 기록이 필요할까?",
         answerChecklist: [
-          "회수 SLA·책임",
-          "HR–IAM workflow",
-          "revocation ticket",
-          "token 폐기",
-          "퇴직자 모집단",
-          "login deny",
+          "권한 회수 기한(SLA)과 책임자",
+          "인사팀에서 계정 관리 시스템으로 퇴사를 통보하는 절차",
+          "권한 회수 요청 내역",
+          "인증 토큰 폐기 기록",
+          "해당 기간 전체 퇴직자 명단",
+          "실제 로그인 거절 결과",
           "검토자",
           "예외",
         ],
@@ -122737,16 +122737,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "인증 유효기간과 사후관리의 의미, 인증서가 보장하지 않는 범위를 구분하세요.",
+          "인증 유효기간과 사후관리는 각각 무엇을 뜻할까? 인증서를 보고도 판단할 수 없는 부분은 무엇일까?",
         answerChecklist: [
-          "유효기간 3년",
-          "연 1회 이상 사후관리",
-          "정해진 scope",
+          "인증 유효기간 3년",
+          "연 1회 이상 현장심사와 서면심사를 병행하는 사후관리",
+          "심사에서 정한 인증범위",
           "심사 시점",
-          "표본 evidence",
-          "범위 밖 제외",
-          "이후 변경 별도",
-          "침해 방지 보장 아님",
+          "표본에서 확인한 기록",
+          "범위 밖에 둔 시스템",
+          "심사 뒤에 생긴 변경 사항",
+          "침해사고 예방을 보장하지 않음",
         ],
         requiredConcepts: ["isms-audit-remediation-loop"],
         sectionId: "audit-remediation",
@@ -122754,17 +122754,17 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "신규 cloud IdP가 범위 밖이지만 인증 서비스가 의존할 때 scope와 위험을 재설계하세요.",
+          "인증범위 밖에 있는 새 클라우드 인증 제공자(IdP)에 로그인을 맡겼다면 범위와 위험평가를 어떻게 바꿔야 할까?",
         answerChecklist: [
-          "data flow",
-          "identity dependency",
-          "수탁·계약 owner",
-          "shared responsibility",
-          "failure scenario",
-          "access/log evidence",
+          "데이터가 이동하는 경로",
+          "로그인할 때 외부에 맡기는 기능",
+          "위탁 업무와 계약을 책임지는 사람",
+          "고객사와 제공자가 나누어 맡은 책임",
+          "인증이 중단될 때의 영향",
+          "접근 이력과 원본 로그",
           "포함 또는 제외 근거",
-          "변경 trigger",
-          "잔여위험 승인",
+          "변경 뒤 재검토할 조건",
+          "남은 위험을 받아들인 사람과 승인 기록",
         ],
         requiredConcepts: [
           "isms-scope-dependency-boundary",
@@ -122775,17 +122775,17 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "위험점수 12를 MFA와 회수 SLA로 4까지 낮췄다는 주장을 검증하고 수용 결정을 작성하세요.",
+          "다중 인증(MFA)과 계정 회수 기한(SLA)을 적용해 위험점수를 12에서 4로 낮췄다고 한다. 무엇을 대조하고 누가 남은 위험을 받아들일 수 있을까?",
         answerChecklist: [
-          "고유위험 12",
-          "통제 design",
-          "운영 표본",
-          "MFA bypass",
-          "회수 SLA 모집단",
-          "잔여 L·I 근거",
-          "수용 권한자",
+          "조치 전 고유위험 점수 12",
+          "어떤 위험을 줄이도록 설계한 대책인지 확인",
+          "조치를 적용한 표본",
+          "다중 인증 예외의 적용 여부",
+          "회수 기한을 지켰는지 확인할 전체 퇴직자",
+          "조치 후 발생 가능성 L과 영향 I의 평가 근거",
+          "위험을 받아들일 권한이 있는 사람",
           "만료",
-          "재평가 trigger",
+          "위험을 다시 평가할 조건",
         ],
         requiredConcepts: [
           "isms-residual-risk-treatment",
@@ -122796,17 +122796,17 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "문서는 있지만 workflow가 작동하지 않은 결함의 근본원인·영향범위·재검증 계획을 설계하세요.",
+          "처리 절차가 문서에 있는데 퇴사 소식이 전달되지 않았다. 원인과 영향 범위를 찾고 보완 결과를 다시 검사하려면 어떻게 해야 할까?",
         answerChecklist: [
           "요구사항",
-          "증상과 근본원인 분리",
-          "connector·owner",
-          "영향 기간",
-          "전체 모집단",
-          "즉시 보상통제",
-          "workflow 수정",
-          "동일·확장 표본",
-          "종결 receipt",
+          "드러난 증상과 근본 원인 구분",
+          "통보를 주고받는 연동 기능과 담당자",
+          "영향을 받은 기간",
+          "해당 기간에 처리했어야 할 전체 건수",
+          "원인을 고칠 때까지 즉시 적용할 대책",
+          "퇴사 통보와 권한 회수 절차 수정",
+          "처음 확인한 표본과 추가로 뽑은 표본",
+          "보완을 마쳤다고 판단한 근거와 확인 기록",
         ],
         requiredConcepts: [
           "isms-audit-remediation-loop",
@@ -122817,17 +122817,17 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "관리·기술·물리 통제가 같은 DB 반출 위험을 방어하는 defense-in-depth와 남는 한계를 설명하세요.",
+          "고객 DB의 자료를 밖으로 가져가는 위험에 관리적·기술적·물리적 보호대책을 어떻게 겹쳐 놓을까? 세 대책을 모두 쓴 뒤에도 어떤 위험이 남을까?",
         answerChecklist: [
-          "승인·책임 절차",
-          "DB role·gateway",
-          "시설·매체 통제",
+          "반출 승인 절차와 책임자",
+          "데이터베이스 역할과 접속을 중계하는 장치",
+          "시설 출입과 저장매체 관리",
           "예방",
-          "탐지 log",
+          "반출을 탐지한 로그",
           "대응",
-          "backup·export 우회",
-          "통제 상호보완",
-          "효과 test",
+          "백업과 내보내기 경로에 남은 위험",
+          "보호대책이 서로의 빈틈을 메우는 방식",
+          "실제로 반출이 차단되는지 확인한 시험",
         ],
         requiredConcepts: [
           "isms-control-evidence-chain",
@@ -122840,39 +122840,39 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "정보통신망 이용촉진 및 정보보호 등에 관한 법률 제47조",
         href: "https://law.go.kr/LSW/lsLawLinkInfo.do?chrClsCd=010202&lsJoLnkSeq=900628579",
-        problem: "ISMS 인증 의무·유효기간·사후관리의 법적 틀을 정해야 합니다.",
+        problem: "어떤 사업자에게 ISMS 인증 의무가 있고 인증이 언제까지 유효하며 사후관리를 어떻게 하는지 확인한다.",
         contribution:
-          "관리적·기술적·물리적 관리체계와 의무대상·3년 유효기간·연 1회 이상 사후관리를 규정합니다.",
+          "관리적·기술적·물리적 보호조치와 인증 의무대상, 3년의 인증 유효기간, 연 1회 이상 사후관리를 규정한다.",
         assumptions:
-          "대한민국에서 2026-07-07 시행 법령의 적용 대상 서비스에 해당해야 합니다.",
-        evidenceScope: "법정 ISMS 제도와 의무의 현재 기준에만 사용합니다.",
+          "대한민국에서 2026-10-02 시행 법령을 적용할 때 해당 서비스가 어느 요건에 드는지 따진다.",
+        evidenceScope: "법률이 정한 ISMS 인증 제도와 의무를 확인할 때 이 조항을 읽는다.",
         notClaim:
-          "인증이 침해사고 방지·개별 통제 효과·범위 밖 안전을 보장한다고 확대하지 않습니다.",
+          "인증만으로 침해사고를 막을 수 있거나 개별 대책이 효과를 냈거나 범위 밖까지 안전하다고 단정할 수 없다.",
         sectionId: "paper-isms-legal-basis",
       },
       {
         title: "KISA ISMS-P 인증대상 안내",
         href: "https://www.isms-p.or.kr/cert/aply/selectCertTrgtDetail.do",
-        problem: "조직이 의무대상과 자율신청을 실무적으로 구분해야 합니다.",
+        problem: "의무적으로 인증을 받아야 하는 경우와 자율적으로 신청할 수 있는 경우를 구분한다.",
         contribution:
-          "ISP·IDC·매출·이용자 조건과 최초 의무대상 취득 시점을 안내합니다.",
+          "ISP와 IDC, 매출과 이용자 수에 따른 요건과 처음 의무대상이 된 사업자의 인증 취득 시점을 안내한다.",
         assumptions:
-          "2026-08-14 확인 화면이며 법인별 산정·예외는 원 법령과 대조합니다.",
-        evidenceScope: "현재 KISA 제도 안내와 신청 방향에 사용합니다.",
-        notClaim: "일반 표가 개별 사업자의 최종 법률 판단을 대신하지 않습니다.",
+          "2026-12-28에 확인한 안내다. 법인별 매출액과 이용자 수를 산정하는 방법, 예외는 법령과 대조한다.",
+        evidenceScope: "인증 제도를 이해하고 신청 방법을 살필 때 참고한다.",
+        notClaim: "안내표만으로는 개별 사업자에게 법적으로 어떤 의무가 있는지 확정할 수 없다.",
         sectionId: "paper-isms-target",
       },
       {
         title: "KISA ISMS-P 인증기준 안내서 2023.11",
         href: "https://www.isms-p.or.kr/ntcn/rcsrm/selectGnrlRcsrmList.do",
-        problem: "추상 기준을 확인사항·결함·증적으로 해석해야 합니다.",
+        problem: "심사 기준마다 무엇을 확인하는지, 어떤 결함이 생기며 어떤 기록이 필요한지 알아본다.",
         contribution:
-          "관리체계·보호대책·개인정보 기준의 심사 해설과 증적 예를 제공합니다.",
+          "관리체계와 보호대책, 개인정보 처리 단계에 관한 심사 기준을 풀이하고 운영 기록의 예를 든다.",
         assumptions:
-          "2023.11 해설을 2026-08-14 시행 법령과 조직 위험에 맞춰 읽습니다.",
-        evidenceScope: "인증기준의 준비와 심사 해설에만 사용합니다.",
+          "2023.11 안내서가 제시한 예를 2026-12-28에 확인한 법령과 조직에서 실제로 마주치는 위험에 비추어 읽는다.",
+        evidenceScope: "인증을 준비하고 각 심사 기준을 해석할 때 참고한다.",
         notClaim:
-          "예시 문서·제품·주기를 복제하면 자동 적합하다는 체크리스트가 아닙니다.",
+          "안내서에 나온 문서와 제품, 점검 주기를 똑같이 따라도 기준을 충족했다고 단정할 수 없다.",
         sectionId: "paper-isms-guide",
       },
     ],
@@ -122880,30 +122880,30 @@ export const ARTICLE_LEARNING: Readonly<
   "isms-aml/isms-practical-guide": {
     entryLevel: true,
     entryNote:
-      "VASP·wallet·증적을 안다고 가정하지 않고 고객 출금 한 건의 service trace에서 시작합니다.",
+      "가상자산사업자와 지갑에 익숙하지 않아도 고객의 출금 요청 한 건을 따라가며 운영 기록을 읽을 수 있다.",
     coreIdea:
-      "VASP ISMS 실무는 요구사항을 서비스 trace의 통제 owner·구현·운영·검토 record로 연결하고 모집단 누락과 결함 원인을 재현 가능하게 보완하는 작업입니다.",
+      "출금 과정에서 누가 무엇을 승인하고 실행했는지 확인한다. 전체 목록에서 빠진 기록을 찾고 원인을 고친 뒤 같은 조건으로 다시 확인한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "vasp-service-control-trace",
-        role: "고객 요청부터 wallet·chain·원장까지 통제와 owner를 연결합니다.",
+        role: "고객 요청부터 지갑과 블록체인, 회계 원장까지 단계별 담당자와 확인할 내용을 정한다.",
       },
       {
         id: "cryptographic-control-lifecycle",
-        role: "Key·hash parameter의 생성부터 migration·폐기까지 관리합니다.",
+        role: "암호키를 만들고 교체하고 없애는 과정과 비밀번호 저장 설정을 바꾸는 과정을 추적한다.",
       },
       {
         id: "secure-sdlc-release-evidence",
-        role: "Finding과 retest·배포 artifact를 같은 release로 묶습니다.",
+        role: "결함을 발견한 기록과 재시험 결과를 실제로 배포한 파일에 연결한다.",
       },
       {
         id: "wallet-signing-approval-trace",
-        role: "출금 승인·서명·broadcast·원장 결과를 한 identity로 추적합니다.",
+        role: "출금 승인과 서명, 네트워크 전송과 원장 반영을 같은 출금 번호로 추적한다.",
       },
       {
         id: "audit-evidence-population-coverage",
-        role: "전체 모집단과 완전한 증거 chain의 coverage를 계산합니다.",
+        role: "필요한 기록을 모두 갖춘 대상이 전체에서 차지하는 비율을 계산한다.",
       },
     ],
     conceptExplanations: [
@@ -122911,62 +122911,62 @@ export const ARTICLE_LEARNING: Readonly<
         id: "vasp-service-control-trace",
         sectionId: "overview",
         intuition:
-          "택배 하나가 접수·분류·운송·인도되는 동안 책임자와 영수증을 이어 보는 것과 같습니다.",
+          "택배 한 건의 운송장 번호로 접수처와 분류장, 배송 담당자와 인수증을 차례로 찾는 과정과 같다.",
         workedExample:
-          "출금 request ID에서 고객 MFA·FDS·승인·unsigned digest·signature·tx hash·confirmation·원장 반영을 연결합니다.",
+          "출금 번호로 고객의 다중 인증과 이상거래 판단, 승인자, 서명 전 거래의 요약값과 서명 결과, 전송한 거래의 식별자와 블록체인의 확인 결과, 원장 내역을 대조한다.",
         boundary:
-          "한 보안제품의 log나 ISMS 인증을 AML·자산 보호·서비스 전체 적합으로 확대하지 않습니다.",
+          "보안 제품 하나의 로그나 ISMS 인증만으로 자금세탁 방지와 자산 보호를 포함한 전체 서비스가 적합하다고 단정할 수 없다.",
       },
       {
         id: "cryptographic-control-lifecycle",
         sectionId: "crypto-auth",
         intuition:
-          "좋은 자물쇠를 고르는 것뿐 아니라 열쇠를 누가 만들고 보관·교체·폐기하는지 관리합니다.",
+          "자물쇠를 고른 뒤에도 열쇠를 누가 만들고 보관하며 언제 바꾸고 없애는지 알아야 한다.",
         workedExample:
-          "Password record에 Argon2id parameter·salt·version을 남기고 legacy hash는 login 시 rehash 상태로 추적합니다.",
+          "비밀번호를 저장할 때 Argon2id의 설정값과 소금값, 버전을 남긴다. 정상 로그인 때 새 설정으로 갱신한 계정과 이전 방식이 남은 계정을 나눠 센다.",
         boundary:
-          "알고리즘 이름이나 암호화된 환경변수 하나를 key management·migration 완료로 보지 않습니다.",
+          "알고리즘 이름이나 암호화한 환경변수만으로 키 관리와 설정 이전을 마쳤다고 판단할 수 없다.",
       },
       {
         id: "secure-sdlc-release-evidence",
         sectionId: "webapp-security",
         intuition:
-          "고친 코드가 실제 고객이 쓰는 버전에 들어갔다는 배달 영수증까지 확인합니다.",
+          "수정한 코드로 만든 파일을 고객이 쓰는 서버에 배포했는지 확인한다.",
         workedExample:
-          "SQL injection finding을 parameterized query commit·review·retest·artifact digest·production deploy와 rollback target에 연결합니다.",
+          "SQL 삽입 위험을 발견했다면 매개변수로 값을 전달하도록 고친 코드와 검토 기록, 재시험 결과, 배포 파일의 요약값을 실제 서버의 버전과 대조한다.",
         boundary:
-          "Scanner pass나 WAF rule 하나를 authorization·input handling·production 반영 전체의 안전으로 확대하지 않습니다.",
+          "검사 도구를 통과하거나 웹 방화벽에 규칙을 추가해도 권한 검사와 입력 처리, 실제 배포까지 모두 올바른지는 따로 확인해야 한다.",
       },
       {
         id: "wallet-signing-approval-trace",
         sectionId: "wallet-ops",
         intuition:
-          "결재 문서의 금액·수취인과 실제 서명·송금 결과가 한 글자도 바뀌지 않았는지 끝까지 대조합니다.",
+          "결재 문서의 금액과 수취인이 서명할 거래와 실제 전송 결과에서도 같은지 대조한다.",
         workedExample:
-          "100 USDC 출금의 request digest와 signer attestation·broadcast tx hash·chain confirmation·ledger entry를 같은 network에서 검증합니다.",
+          "100 USDC를 출금한 요청에서 승인한 거래의 요약값과 서명 장치가 확인한 값을 비교한다. 전송한 거래의 식별자로 블록체인의 확인 내역과 원장 반영 결과도 찾는다.",
         boundary:
-          "Hot·cold 이름, signature success나 broadcast acknowledgement를 올바른 승인·finality·회계 반영으로 확대하지 않습니다.",
+          "지갑의 이름이나 서명 성공, 네트워크의 접수 응답만으로 승인 적합성이나 거래 확정, 원장 반영까지 판단할 수 없다.",
       },
       {
         id: "audit-evidence-population-coverage",
         sectionId: "audit-evidence",
         intuition:
-          "정답을 확인한 표본 수만 말하지 않고 전체 대상 중 확인이 끝난 비율과 빈칸을 함께 셉니다.",
+          "전체 대상에서 확인을 마친 비율과 아직 확인하지 못한 인원수를 함께 센다.",
         workedExample:
-          "퇴직자 52명 중 50명의 모든 credential 회수가 확인되면 coverage는 96.2%이고 cloud key가 남은 2명을 예외로 공개합니다.",
+          "퇴직자 52명 중 50명의 모든 권한을 회수했다면 확인 비율은 약 96.2%다. 클라우드 접근 키가 남은 2명을 예외로 보고한다.",
         boundary:
-          "Coverage 100%나 캡처 표본 하나를 통제 효과·전체 기간·오류 없음으로 확대하지 않습니다.",
+          "확인 비율이 100%이거나 한 시점에 찍은 화면이 정상이어도 전체 기간에 통제가 늘 작동했는지는 알 수 없다.",
       },
     ],
     conceptStages: [
       {
         label: "01 trace",
-        relation: "서비스 경로와 control owner를 고정합니다.",
+        relation: "출금 처리 경로와 단계별 담당자를 정한다.",
         concepts: ["vasp-service-control-trace"],
       },
       {
         label: "02 protect",
-        relation: "암호·개발·wallet 통제를 lifecycle로 운영합니다.",
+        relation: "인증과 키 관리, 프로그램 배포, 지갑 운영에서 변경 전후의 내역을 남긴다.",
         concepts: [
           "cryptographic-control-lifecycle",
           "secure-sdlc-release-evidence",
@@ -122975,7 +122975,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 evidence",
-        relation: "모집단과 증거 chain의 빈칸을 측정합니다.",
+        relation: "전체 목록과 대조해 어떤 기록이 얼마나 빠졌는지 센다.",
         concepts: ["audit-evidence-population-coverage"],
       },
     ],
@@ -122983,17 +122983,17 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "VASP 출금 한 건을 인증·FDS·승인·서명·chain·원장까지 service trace로 작성하세요.",
+          "고객의 출금 요청 한 건이 본인 확인과 이상거래 판단, 승인과 서명, 블록체인 전송과 회계 원장 반영으로 이어지는 과정을 써 보자.",
         answerChecklist: [
-          "request ID",
-          "customer authentication",
-          "FDS decision",
-          "approver",
-          "unsigned digest",
-          "signer attestation",
-          "transaction hash",
-          "chain confirmation",
-          "ledger entry",
+          "출금 요청 번호",
+          "고객 본인 확인",
+          "이상거래탐지시스템의 판단",
+          "승인자",
+          "서명 전 거래의 요약값",
+          "서명 장치의 확인 내역",
+          "전송한 거래의 식별자",
+          "블록체인에서 확인한 결과",
+          "원장 반영 내역",
         ],
         requiredConcepts: [
           "vasp-service-control-trace",
@@ -123004,16 +123004,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Password hashing 통제에서 algorithm 이름 외에 운영해야 할 lifecycle field를 설명하세요.",
+          "비밀번호 해시 함수를 고른 뒤 어떤 설정과 전환 내역을 관리해야 할까?",
         answerChecklist: [
-          "salt",
-          "cost·memory parameter",
-          "algorithm version",
-          "hardware benchmark",
-          "login latency",
-          "legacy migration",
-          "plaintext log 금지",
-          "rehash state",
+          "계정마다 다른 소금값",
+          "계산 비용과 메모리 설정",
+          "알고리즘 버전",
+          "운영 환경의 성능 측정",
+          "로그인 지연",
+          "예전 방식에서 옮길 절차",
+          "원문을 로그에 남기지 않음",
+          "새 설정으로 갱신한 상태",
         ],
         requiredConcepts: ["cryptographic-control-lifecycle"],
         sectionId: "crypto-auth",
@@ -123021,17 +123021,17 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "사람의 DB 접근을 개인 identity에서 query 결과까지 추적하는 최소 record를 작성하세요.",
+          "운영자가 개인 계정으로 DB에 접속해 질의한 결과까지 추적하려면 어떤 기록이 필요할까?",
         answerChecklist: [
-          "개인 identity",
-          "MFA",
-          "ticket·purpose",
-          "target DB·role",
-          "time window",
-          "session ID",
-          "query category",
-          "result",
-          "policy revision",
+          "접속한 사람의 개인 계정",
+          "다중 인증",
+          "접속 신청 번호와 목적",
+          "대상 DB와 권한",
+          "허용 시간",
+          "세션 번호",
+          "질의 유형",
+          "처리 결과",
+          "적용한 정책 버전",
         ],
         requiredConcepts: ["vasp-service-control-trace"],
         sectionId: "access-db",
@@ -123039,17 +123039,17 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "SQL injection finding이 production 수정으로 끝났음을 증명하는 release evidence를 연결하세요.",
+          "SQL 삽입 위험을 고친 코드가 실제 서버에 적용됐는지 확인하려면 어떤 기록을 서로 연결해야 할까?",
         answerChecklist: [
-          "finding asset/version",
-          "severity basis",
-          "parameterized query change",
-          "code review",
-          "retest",
-          "artifact digest",
-          "production instance",
-          "change ticket",
-          "rollback target",
+          "문제를 발견한 대상과 버전",
+          "심각도 판단 근거",
+          "매개변수를 분리하도록 고친 질의",
+          "코드 검토",
+          "재시험",
+          "배포 파일의 요약값",
+          "실제 운영 서버",
+          "변경 요청서",
+          "되돌릴 버전",
         ],
         requiredConcepts: ["secure-sdlc-release-evidence"],
         sectionId: "webapp-security",
@@ -123057,16 +123057,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Wallet 이름 대신 key 사용과 출금 승인 통제를 평가할 여덟 항목을 설명하세요.",
+          "지갑의 키 사용과 출금 승인을 점검할 항목 여덟 가지를 설명해 보자.",
         answerChecklist: [
-          "network reachability",
-          "key exportability",
-          "signer quorum",
-          "transaction policy",
-          "limit",
-          "allowlist",
-          "emergency halt",
-          "backup·rotation·폐기",
+          "연결 가능한 네트워크",
+          "키 반출 가능 여부",
+          "서명에 필요한 인원",
+          "거래 승인 규칙",
+          "출금 한도",
+          "허용 주소 목록",
+          "긴급 중단 절차",
+          "키 백업과 교체, 폐기",
         ],
         requiredConcepts: [
           "wallet-signing-approval-trace",
@@ -123077,16 +123077,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "퇴직자 52명 중 50명의 증거 chain이 완전할 때 coverage와 예외 보고를 계산하세요.",
+          "퇴직자 52명 중 50명의 권한 회수 기록을 모두 확인했다. 확인 비율은 얼마이고 나머지 사람은 어떻게 보고할까?",
         answerChecklist: [
-          "population 52",
-          "verified 50",
+          "전체 퇴직자 52명",
+          "회수를 확인한 50명",
           "C=50/52×100",
           "96.2%",
           "미확인 2명",
-          "cloud key 예외",
-          "반올림 금지",
-          "원인·재검증",
+          "클라우드 접근 키가 남은 예외",
+          "100%로 올려 보고하지 않음",
+          "원인 조사와 재검사",
         ],
         requiredConcepts: ["audit-evidence-population-coverage"],
         sectionId: "audit-evidence",
@@ -123094,17 +123094,17 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "VASP가 외부 custody signer를 쓸 때 인증범위·shared responsibility·증거 chain을 재설계하세요.",
+          "외부 수탁사에 서명을 맡겼다. 인증범위와 각자의 책임을 어떻게 나누고 같은 출금 거래의 기록을 어떻게 연결할까?",
         answerChecklist: [
-          "service data flow",
-          "key custody boundary",
-          "provider contract",
-          "identity·approver",
-          "transaction digest",
-          "availability/failure",
-          "audit access",
-          "incident notification",
-          "잔여위험 owner",
+          "업무에서 데이터가 흐르는 경로",
+          "키를 보관하는 주체와 책임 범위",
+          "수탁사와 맺은 계약",
+          "요청자와 승인자",
+          "거래의 요약값",
+          "서비스 중단과 장애 대책",
+          "감사 기록에 접근할 권한",
+          "사고 통지 절차",
+          "남은 위험을 관리할 담당자",
         ],
         requiredConcepts: [
           "vasp-service-control-trace",
@@ -123115,17 +123115,17 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Legacy SHA 계정과 Argon2id 계정이 공존할 때 무중단 migration과 완료 증거를 설계하세요.",
+          "예전 SHA 방식과 Argon2id로 저장한 계정이 섞여 있다. 로그인 서비스를 중단하지 않고 저장 방식을 바꾸고 완료 여부를 확인할 방법을 설계해 보자.",
         answerChecklist: [
-          "record version",
-          "login-time verify",
-          "successful rehash",
-          "forced reset",
-          "no plaintext",
-          "parameter benchmark",
-          "legacy count trend",
-          "rollback/failure",
-          "completion criterion",
+          "저장 형식의 버전",
+          "로그인할 때의 본인 확인",
+          "정상 인증 후 새로 계산해 저장",
+          "기한이 지나면 재설정 요구",
+          "원문을 남기지 않는 절차",
+          "설정별 성능 측정",
+          "예전 방식이 남은 계정 수의 변화",
+          "실패할 때의 복구 절차",
+          "전환 완료 기준",
         ],
         requiredConcepts: ["cryptographic-control-lifecycle"],
         sectionId: "crypto-auth",
@@ -123133,17 +123133,17 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Scanner false-positive 예외가 release마다 무기한 복제되는 문제를 evidence lineage로 해결하세요.",
+          "검사 도구가 낸 잘못된 경보를 예외로 허용한 뒤 매번 검토 없이 다음 버전에 복사한다. 어떤 기록을 남겨 언제 다시 심사할까?",
         answerChecklist: [
-          "finding identity",
-          "repro input",
-          "reviewer",
-          "risk rationale",
-          "exception expiry",
-          "affected versions",
-          "retest trigger",
-          "new artifact",
-          "owner escalation",
+          "발견한 문제의 식별자",
+          "같은 결과를 확인할 입력 조건",
+          "검토자",
+          "위험을 판단한 근거",
+          "예외 만료일",
+          "영향을 받는 버전",
+          "재시험 조건",
+          "새 배포 파일",
+          "담당자와 상위 책임자에게 알릴 조건",
         ],
         requiredConcepts: ["secure-sdlc-release-evidence"],
         sectionId: "webapp-security",
@@ -123151,18 +123151,18 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "IDC 촬영 금지 환경에서 원본 정책을 우회하지 않고 심사 evidence를 재현하는 절차를 설계하세요.",
+          "화면 촬영이 금지된 데이터센터(IDC)에서 규정을 지키면서 심사원이 같은 결과를 확인하려면 어떻게 해야 할까?",
         answerChecklist: [
-          "read-only 현장 조회",
-          "승인된 export",
-          "query·filter",
-          "timestamp",
-          "tool version",
-          "checksum",
+          "현장에서 읽기 전용으로 조회",
+          "승인을 받은 자료만 반출",
+          "조회문과 필터",
+          "추출 시각",
+          "도구 버전",
+          "파일 요약값",
           "심사원 동석",
-          "redaction 이유",
-          "owner·reviewer",
-          "보관기간",
+          "일부 내용을 가린 이유",
+          "작성자와 검토자",
+          "보관 기간",
         ],
         requiredConcepts: ["audit-evidence-population-coverage"],
         sectionId: "audit-evidence",
@@ -123172,39 +123172,39 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "특정금융정보법 시행령 제10조의11",
         href: "https://law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lspttninfSeq=167095",
-        problem: "VASP 신고 시 요구되는 첨부자료를 정해야 합니다.",
+        problem: "가상자산사업자가 신고할 때 첨부해야 할 자료를 확인한다.",
         contribution:
-          "정보보호 관리체계 인증 자료를 신고 첨부서류로 규정합니다.",
+          "신고 서류에 정보보호 관리체계 인증에 관한 자료를 포함하도록 정한다.",
         assumptions:
-          "대한민국에서 2026-01-02 시행 조문의 VASP 신고 대상에 해당합니다.",
-        evidenceScope: "VASP 신고 서류의 법적 요구에만 사용합니다.",
+          "대한민국에서 특정금융정보법에 따라 신고하는 가상자산사업자에게 적용한다. 2026년 12월 28일에 조문을 확인했다.",
+        evidenceScope: "신고할 때 제출하는 서류의 법적 근거를 확인하는 데 쓴다.",
         notClaim:
-          "ISMS 인증 하나가 AML·고객자산 보호·신고 수리 전체를 보장하지 않습니다.",
+          "ISMS 인증만으로 자금세탁 방지 의무 이행과 고객 자산 보호, 신고 수리를 보장하지 않는다.",
         sectionId: "paper-vasp-reporting",
       },
       {
         title: "KISA ISMS-P 인증기준 안내서 2023.11",
         href: "https://www.isms-p.or.kr/ntcn/rcsrm/selectGnrlRcsrmList.do",
-        problem: "기준을 운영 record와 심사 evidence로 전환해야 합니다.",
+        problem: "인증기준을 실제 업무 절차에 적용하고 심사에서 확인할 자료를 정한다.",
         contribution:
-          "확인사항·결함사례·증적 예를 gap analysis 출발점으로 제공합니다.",
-        assumptions: "2026-08-14 시행 법령과 실제 위험평가를 함께 적용합니다.",
-        evidenceScope: "ISMS-P 준비와 심사 해설에만 사용합니다.",
+          "확인사항과 결함 사례, 증거자료의 예를 실제 업무와 비교해 빠진 부분을 찾는다.",
+        assumptions: "2026년 12월 28일에 확인한 국내 법령과 조직이 실제로 평가한 위험을 함께 살핀다.",
+        evidenceScope: "ISMS-P를 준비하고 심사하는 방법을 이해하는 데 쓴다.",
         notClaim:
-          "예시 제품·문서·주기를 그대로 쓰면 적합하다는 보장은 아닙니다.",
+          "예시에 나온 제품과 문서 형식, 점검 주기를 똑같이 적용해도 적합성을 보장할 수 없다.",
         sectionId: "paper-isms-practice-guide",
       },
       {
         title: "개인정보의 안전성 확보조치 기준 제2026-9호",
         href: "https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000281400&chrClsCd=010201",
-        problem: "개인정보 권한·인증·기록의 법정 최소선을 정해야 합니다.",
+        problem: "개인정보처리시스템의 접근 권한과 인증, 기록에 필요한 법정 요건을 확인한다.",
         contribution:
-          "최소 권한·변경말소·3년 기록·개인별 계정·안전한 인증수단을 규정합니다.",
+          "필요한 만큼만 권한을 부여하고 업무가 바뀌면 바꾸거나 없애야 한다. 권한을 부여하고 변경하고 말소한 내역의 최소 보관 기간은 3년이다. 개인별 계정과 안전한 인증 수단에 관한 요건도 정한다.",
         assumptions:
-          "대한민국 개인정보처리자와 해당 시스템에 적용하며 조문별 조건을 확인합니다.",
-        evidenceScope: "개인정보 안전조치의 법정 최소선에만 사용합니다.",
+          "대한민국의 개인정보처리자와 개인정보처리시스템에 적용한다. 조문별 적용 조건도 살핀다.",
+        evidenceScope: "개인정보의 안전을 위해 법으로 정한 최소 조치를 확인하는 데 쓴다.",
         notClaim:
-          "모든 ISMS evidence의 보관기간이나 특정 제품을 일률적으로 정하지 않습니다.",
+          "모든 ISMS 자료의 보관 기간을 같게 정하거나 특정 제품만 쓰도록 지정하지 않는다.",
         sectionId: "paper-personal-data-safeguards",
       },
     ],
@@ -146432,26 +146432,26 @@ export const ARTICLE_LEARNING: Readonly<
   "isms-aml/isms-audit-checklist": {
     entryLevel: true,
     entryNote:
-      "2026년 7월 급여 API의 전체 배포·계정·방화벽·backup population에서 표본 하나를 끝까지 추적합니다.",
+      "2026년 7월 급여 API의 배포와 계정 변경, 방화벽 설정, 백업 기록을 정리하고 그중 한 건을 골라 처리 결과까지 따라간다.",
     coreIdea:
-      "현장심사는 service dependency로 scope를 정하고 재현 가능한 population에서 표본을 추적한 뒤 finding의 원인·영향범위·retest를 닫는 검증입니다.",
+      "현장심사에서는 서비스가 의존하는 시스템과 사람의 범위를 정하고, 같은 조건으로 다시 만들 수 있는 전체 목록에서 표본을 뽑는다. 문제가 발견되면 원인과 영향 범위를 조사하고 보완한 결과를 독립적으로 확인한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "isms-audit-scope-population",
-        role: "Scope와 모집단 경계를 source query로 고정합니다.",
+        role: "원본을 조회한 조건으로 심사 범위와 전체 대상 목록을 다시 만든다.",
       },
       {
         id: "isms-audit-sampling-evidence",
-        role: "Random·risk·exception 표본을 end-to-end evidence로 연결합니다.",
+        role: "무작위 표본과 위험이 큰 건, 예외 처리 건을 골라 요청부터 결과까지 기록을 연결한다.",
       },
       {
         id: "isms-audit-finding-root-cause",
-        role: "Condition·criterion·cause·effect·영향 모집단을 분리합니다.",
+        role: "관찰한 사실과 어긴 기준, 원인과 영향, 같은 원인이 닿은 전체 대상을 구분한다.",
       },
       {
         id: "isms-audit-remediation-retest",
-        role: "원인 제거 뒤 새 population·negative test로 닫습니다.",
+        role: "원인을 제거한 뒤 새로운 사례에서 같은 문제가 다시 생기는지, 거절해야 할 요청을 거절하는지 확인한다.",
       },
     ],
     conceptExplanations: [
@@ -146459,42 +146459,42 @@ export const ARTICLE_LEARNING: Readonly<
         id: "isms-audit-scope-population",
         sectionId: "scope-population-sample",
         intuition:
-          "심사 대상은 URL 목록이 아니라 서비스가 의존하는 사람·시스템·데이터의 경계입니다.",
+          "급여 서비스의 주소에서 출발해 어떤 사람과 시스템, 데이터에 의존하는지 따라가며 심사 범위를 정한다.",
         workedExample:
-          "급여 API와 IdP·CI/CD·DB·KMS·log·backup·processor를 같은 기간 population으로 묶습니다.",
-        boundary: "제출용 폴더의 표본을 population으로 보지 않습니다.",
+          "급여 API가 쓰는 인증 제공자, 빌드와 배포 시스템(CI/CD), DB, 키 관리 시스템(KMS), 로그와 백업, 수탁자의 기록을 같은 기간으로 맞춘다.",
+        boundary: "심사용으로 제출한 폴더에 든 표본을 모집단 전체로 간주하지 않는다.",
       },
       {
         id: "isms-audit-sampling-evidence",
         sectionId: "scope-population-sample",
-        intuition: "표본은 request부터 실제 결과까지 한 실을 따라갑니다.",
+        intuition: "같은 식별자로 표본 한 건을 요청부터 실제 업무 결과까지 따라간다.",
         workedExample:
-          "배포 request·approval·artifact·production receipt를 stable ID로 연결합니다.",
-        boundary: "정상 표본이 전체 population의 무결함을 증명하지 않습니다.",
+          "배포 요청과 승인, 배포할 파일, 운영 환경에 적용한 결과를 공통 식별자로 연결한다.",
+        boundary: "표본이 모두 정상이어도 모집단의 다른 건에 결함이 없다고 단정할 수 없다.",
       },
       {
         id: "isms-audit-finding-root-cause",
         sectionId: "trace-findings-remediation",
         intuition:
-          "퇴직자 한 명을 지우기보다 왜 disable chain이 실패했는지 찾습니다.",
+          "한 퇴직자의 접근을 막은 뒤 퇴사 통보에서 계정 정지까지 어느 단계에서 처리가 누락됐는지 찾는다.",
         workedExample:
-          "HR feed·IAM job·exception queue와 전체 퇴직자 population을 조사합니다.",
-        boundary: "정책 문구와 실제 operating failure를 섞지 않습니다.",
+          "인사팀의 퇴사 통보와 권한 관리 작업, 예외 대기 목록을 확인하고 해당 기간 퇴직자 전원과 대조한다.",
+        boundary: "규정 자체에 빠진 내용과 실제 운영 중 지키지 못한 내용을 구분한다.",
       },
       {
         id: "isms-audit-remediation-retest",
         sectionId: "audit-release",
         intuition:
-          "수정했다고 말하는 대신 같은 실패가 새 evidence에서 사라졌는지 봅니다.",
+          "원인을 고친 뒤 새로 쌓인 기록에서 같은 문제가 재발했는지 살핀다.",
         workedExample:
-          "Fixed generation의 전체 영향범위와 negative bypass, rollback을 독립 reviewer가 검사합니다.",
-        boundary: "구현 owner가 자기 수정만 확인하고 finding을 닫지 않습니다.",
+          "수정을 맡지 않은 검증자가 영향을 받은 전체 대상, 거절해야 할 요청과 예외 경로, 이전 상태로 복구한 결과를 확인한다.",
+        boundary: "구현자가 자신이 고친 곳만 확인하고 결함 처리를 끝내지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "00 scope",
-        relation: "기존 ISMS scope·evidence 정본을 재사용합니다.",
+        relation: "앞 글에서 정한 인증범위와 운영 기록을 가져온다.",
         concepts: [
           "isms-scope-dependency-boundary",
           "isms-control-evidence-chain",
@@ -146502,7 +146502,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "01 population",
-        relation: "전체성과 표본을 고정합니다.",
+        relation: "전체 목록이 빠짐없는지 확인하고 표본을 뽑는다.",
         concepts: [
           "isms-audit-scope-population",
           "isms-audit-sampling-evidence",
@@ -146510,26 +146510,26 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 finding",
-        relation: "원인과 영향범위를 확장합니다.",
+        relation: "원인과 그 영향을 받은 사람을 찾는다.",
         concepts: ["isms-audit-finding-root-cause"],
       },
       {
         label: "03 retest",
-        relation: "새 evidence와 rollback으로 닫습니다.",
+        relation: "새 기록과 복구 시험 결과로 조치를 마칠 수 있는지 판단한다.",
         concepts: ["isms-audit-remediation-retest"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "급여 API 심사의 scope에 넣을 여섯 의존성을 쓰세요.",
+        question: "급여 API가 의존하는 여섯 가지 기능과 각 기능을 담당하는 사람 또는 시스템은 무엇일까?",
         answerChecklist: [
-          "identity",
-          "CI/CD",
-          "database",
-          "KMS",
-          "logging",
-          "backup/processor",
+          "본인 확인",
+          "빌드와 배포(CI/CD)",
+          "데이터베이스",
+          "키 관리 시스템(KMS)",
+          "로그 수집",
+          "백업과 수탁자",
         ],
         requiredConcepts: ["isms-audit-scope-population"],
         sectionId: "scope-population-sample",
@@ -146537,94 +146537,94 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Population에 필요한 source·period·query·digest를 설명하세요.",
+          "다른 심사자가 같은 모집단을 다시 만들려면 원본과 기간, 조회 조건, 결과 요약값을 어떻게 기록해야 할까?",
         answerChecklist: [
-          "source",
-          "period",
-          "query",
-          "count",
-          "digest",
-          "missing rule",
+          "기록 원본",
+          "심사 기간",
+          "조회 조건",
+          "전체 건수",
+          "원본 요약값",
+          "누락과 제외 조건",
         ],
         requiredConcepts: ["isms-audit-scope-population"],
         sectionId: "scope-population-sample",
       },
       {
         level: "basic",
-        question: "Random·risk-based·exception sample의 목적을 구분하세요.",
+        question: "무작위로 고른 건과 위험이 큰 건, 예외 처리를 거친 건을 함께 보는 이유는 무엇일까?",
         answerChecklist: [
-          "representative",
-          "high risk",
-          "known exception",
-          "selection rationale",
-          "sampling risk",
+          "전체의 특성을 살필 무작위 표본",
+          "위험이 큰 사례",
+          "알려진 예외 처리",
+          "표본을 고른 이유",
+          "표본에서 놓칠 수 있는 문제",
         ],
         requiredConcepts: ["isms-audit-sampling-evidence"],
         sectionId: "scope-population-sample",
       },
       {
         level: "basic",
-        question: "Request→approval→enforcement→log→outcome trace를 쓰세요.",
+        question: "배포 한 건의 요청에서 승인, 실제 적용, 로그, 업무 결과까지 어떤 번호로 기록을 이을 수 있을까?",
         answerChecklist: [
-          "request ID",
-          "approver",
-          "actual setting",
-          "source log",
-          "business outcome",
+          "요청 번호",
+          "승인자",
+          "실제로 적용한 설정",
+          "원본 로그",
+          "업무 결과",
         ],
         requiredConcepts: ["isms-audit-sampling-evidence"],
         sectionId: "scope-population-sample",
       },
       {
         level: "basic",
-        question: "184/200의 trace coverage C를 계산하고 한계를 설명하세요.",
+        question: "200건 중 184건의 기록이 연결됐다. 비율 C는 얼마이며 그 값만으로 무엇을 판단할 수 없을까?",
         answerChecklist: [
-          "0.92",
-          "16 gaps",
-          "same scope",
-          "traceable not pass",
-          "not full assurance",
+          "184 ÷ 200 = 0.92",
+          "기록이 끊긴 16건",
+          "같은 범위와 기간",
+          "기록을 추적할 수 있어도 적합성은 별도 확인",
+          "전체에 대한 보장 불가",
         ],
         requiredConcepts: ["isms-audit-scope-population"],
         sectionId: "trace-findings-remediation",
       },
       {
         level: "basic",
-        question: "Finding의 condition·criterion·cause·effect를 구분하세요.",
+        question: "한 계정에서 발견한 사실과 지켜야 했던 기준, 문제의 원인과 영향을 어떻게 구분할까?",
         answerChecklist: [
-          "observed state",
-          "requirement",
-          "why",
-          "risk/impact",
-          "population",
+          "관찰한 상태",
+          "지켜야 했던 요구사항",
+          "발생 원인",
+          "위험과 영향",
+          "같은 원인에 노출된 전체 대상",
         ],
         requiredConcepts: ["isms-audit-finding-root-cause"],
         sectionId: "trace-findings-remediation",
       },
       {
         level: "advanced",
-        question: "퇴직자 계정 한 건에서 전체 영향범위를 확장 조사하세요.",
+        question: "퇴직자 한 명의 권한이 남은 이유를 찾고 같은 원인이 다른 사람에게도 영향을 줬는지 어떻게 확인할까?",
         answerChecklist: [
-          "HR feed",
-          "IAM job",
-          "override",
-          "exception queue",
-          "all leavers",
-          "owner",
+          "인사팀의 퇴사 통보",
+          "계정 관리 시스템의 정지 작업",
+          "관리자의 수동 예외",
+          "처리를 기다리는 예외 목록",
+          "퇴직자 전체 명단",
+          "조치 담당자",
         ],
         requiredConcepts: ["isms-audit-finding-root-cause"],
         sectionId: "audit-release",
       },
       {
         level: "advanced",
-        question: "심사용 표본만 수동 생성한 반례를 검출하세요.",
+        question: "담당자가 심사용 폴더만 골라 만들었다면 전체 목록에서 누락된 건을 어떻게 찾을까?",
         answerChecklist: [
-          "source query",
-          "population count",
-          "digest",
-          "selection log",
-          "completeness",
-          "reject",
+          "원본 조회 조건",
+          "모집단 건수",
+          "요약값",
+          "선택 기록",
+          "전체 목록의 누락 확인",
+          "빠진 근거가 있으면 판정 보류",
         ],
         requiredConcepts: [
           "isms-audit-scope-population",
@@ -146635,14 +146635,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Backup success log가 effectiveness를 증명하지 못하는 이유와 test를 쓰세요.",
+          "백업 성공 기록이 있어도 복구하지 못할 수 있다. 실제 복구 여부를 확인하려면 무엇을 시험해야 할까?",
         answerChecklist: [
-          "restore",
-          "data oracle",
-          "key dependency",
-          "application check",
-          "negative fault",
-          "receipt",
+          "복원 시험",
+          "복원 데이터와 기대값 대조",
+          "키를 사용할 수 있는지 확인",
+          "업무 프로그램으로 결과 확인",
+          "오류가 생겼을 때의 결과",
+          "검증 기록",
         ],
         requiredConcepts: ["isms-audit-remediation-retest"],
         sectionId: "audit-release",
@@ -146650,15 +146650,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Remediation independent retest와 rollback receipt를 설계하세요.",
+          "보완 결과를 다른 담당자가 다시 검사하고 이전 상태로 되돌릴 수 있는지 확인하려면 어떤 기록이 필요할까?",
         answerChecklist: [
-          "root cause",
-          "affected population",
-          "new generation",
-          "negative test",
-          "independent reviewer",
-          "residual risk",
-          "rollback",
+          "근본 원인",
+          "영향을 받은 전체 대상",
+          "수정본과 이후의 기록",
+          "거절해야 할 요청 시험",
+          "구현에 참여하지 않은 검증자",
+          "남은 위험",
+          "되돌린 버전과 복구 결과",
         ],
         requiredConcepts: ["isms-audit-remediation-retest"],
         sectionId: "audit-release",
@@ -146667,24 +146667,24 @@ export const ARTICLE_LEARNING: Readonly<
     papers: [
       {
         title: "KISA ISMS-P 인증기준 안내서 2023.11",
-        href: "https://pims.kisa.or.kr/board/file/bbs_0000000000000014/21/FILE_000000000001002/202311231554317701147901071.pdf",
-        problem: "인증기준을 운영 증거와 결함사례로 검증합니다.",
-        contribution: "확인사항·증거자료·결함사례를 제공합니다.",
+        href: "https://www.isms-p.or.kr/ntcn/rcsrm/selectGnrlRcsrmList.do",
+        problem: "인증기준에 맞게 운영했는지 어떤 기록과 결함 사례를 대조할지 정한다.",
+        contribution: "각 기준의 확인사항과 그에 필요한 증거자료, 결함 사례를 보여 준다.",
         assumptions:
-          "2024 적용 세부항목과 2026-08-14 현행 법령·scope를 확인합니다.",
+          "2024년에 적용한 세부점검항목과 2026-12-28에 확인한 법령, 조직의 인증범위를 함께 살핀다.",
         evidenceScope:
-          "대한민국 ISMS-P 관리체계·보호대책·개인정보 처리단계 인증기준을 심사 증거와 결함사례로 해석하는 공식 안내 범위입니다.",
-        notClaim: "예시 문서 목록이나 한 표본이 인증을 보장하지 않습니다.",
+          "대한민국 ISMS-P의 관리체계, 보호대책, 개인정보 처리 단계에 관한 심사 기준을 해석하고 운영 기록과 결함 사례를 찾을 때 참고한다.",
+        notClaim: "예시 문서가 모두 있거나 표본 한 건이 적합해도 인증을 보장하지 않는다.",
         sectionId: "paper-kisa-isms-audit",
       },
       {
         title: "KISA ISMS-P 공식 자료실",
-        href: "https://pims.kisa.or.kr/",
-        problem: "최신 적용 공지·세부점검항목을 확인합니다.",
-        contribution: "인증제도와 현행 자료의 공식 진입점을 제공합니다.",
-        assumptions: "신청·심사 시점의 적용 공지를 확인합니다.",
-        evidenceScope: "ISMS-P 공식 자료 탐색 범위입니다.",
-        notClaim: "이 글의 checklist가 실제 심사 판정을 고정하지 않습니다.",
+        href: "https://www.isms-p.or.kr/",
+        problem: "심사 시점에 어느 세부점검항목과 적용 공지를 따라야 할지 확인한다.",
+        contribution: "인증제도를 설명하고 공지와 자료를 내려받을 수 있는 공식 경로를 제공한다.",
+        assumptions: "인증을 신청할 때와 심사받을 때 각각 적용하는 공지를 확인한다.",
+        evidenceScope: "한국인터넷진흥원이 공개한 ISMS-P 자료를 찾을 때 이용한다.",
+        notClaim: "이 글의 확인 목록만으로 실제 심사 범위와 판정을 미리 정할 수 없다.",
         sectionId: "paper-kisa-isms-site",
       },
     ],
