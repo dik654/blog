@@ -9986,7 +9986,7 @@
     {
       "route": "business/b2b-contract-to-cash",
       "publicPath": "economics/business/b2b-contract-to-cash",
-      "title": "검수가 늦으면 현금이 한 달 밀린다",
+      "title": "검수가 보름 늦어지면 입금은 왜 한 달 밀릴까?",
       "sourcePath": "src/pages/articles/business/b2b-contract-to-cash.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -10018,7 +10018,7 @@
     {
       "route": "business/corporate-governance-filings",
       "publicPath": "economics/business/corporate-governance-filings",
-      "title": "투자 한 번에 움직이는 서류 사슬: 정관에서 등기까지",
+      "title": "투자받은 회사가 정관을 고치고 새 주식을 등기하기까지",
       "sourcePath": "src/pages/articles/business/corporate-governance-filings.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -10034,7 +10034,7 @@
     {
       "route": "business/corporate-tax-calendar-credits",
       "publicPath": "economics/business/corporate-tax-calendar-credits",
-      "title": "법인 1년 세금 달력과 연구소 하나가 여는 것들",
+      "title": "법인의 1년 세금 달력과 연구소 인정에 따른 공제·감면",
       "sourcePath": "src/pages/articles/business/corporate-tax-calendar-credits.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -10050,7 +10050,7 @@
     {
       "route": "business/equity-round-dilution",
       "publicPath": "economics/business/equity-round-dilution",
-      "title": "투자 20억 원을 받으면 지분표는 어떻게 바뀌는가",
+      "title": "투자금 20억 원을 받으면 지분표가 어떻게 바뀔까?",
       "sourcePath": "src/pages/articles/business/equity-round-dilution.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -10066,7 +10066,7 @@
     {
       "route": "business/franchise-incentives",
       "publicPath": "economics/business/franchise-incentives",
-      "title": "프랜차이즈는 브랜드를 빌려 주는 계약이면서 비용을 나누는 시스템이다",
+      "title": "프랜차이즈에서 본부와 점주는 매출과 비용을 어떻게 나눌까?",
       "sourcePath": "src/pages/articles/business/franchise-incentives.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -10082,7 +10082,7 @@
     {
       "route": "business/government-rnd-consortium-vouchers",
       "publicPath": "economics/business/government-rnd-consortium-vouchers",
-      "title": "국책과제 돈은 언제 돌려줘야 하나",
+      "title": "국책과제 연구비는 언제 얼마나 돌려줄까?",
       "sourcePath": "src/pages/articles/business/government-rnd-consortium-vouchers.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -10098,7 +10098,7 @@
     {
       "route": "business/investment-terms-stock-options",
       "publicPath": "economics/business/investment-terms-stock-options",
-      "title": "투자계약서의 무서운 조항들과 스톡옵션 한 장의 일생",
+      "title": "투자 계약의 동의권과 직원의 스톡옵션",
       "sourcePath": "src/pages/articles/business/investment-terms-stock-options.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -10114,7 +10114,7 @@
     {
       "route": "business/policy-finance-runway",
       "publicPath": "economics/business/policy-finance-runway",
-      "title": "투자사 펀드와 정책자금이 회사의 런웨이를 바꾸는 방식",
+      "title": "회사 통장의 돈과 펀드 만기로 따져 본 런웨이",
       "sourcePath": "src/pages/articles/business/policy-finance-runway.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -10130,7 +10130,7 @@
     {
       "route": "business/public-procurement-flow",
       "publicPath": "economics/business/public-procurement-flow",
-      "title": "공공에 경쟁 없이 파는 길과 법이 정해 둔 규칙",
+      "title": "공공기관에 파는 방법과 납품이 늦어질 때의 비용",
       "sourcePath": "src/pages/articles/business/public-procurement-flow.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -10146,7 +10146,7 @@
     {
       "route": "business/shop-daily-operations",
       "publicPath": "economics/business/shop-daily-operations",
-      "title": "가게의 하루는 주문·재고·직원·입금을 맞추어 끝난다",
+      "title": "하루 주문 20건으로 재고와 급여, 입금 내역을 맞춘다",
       "sourcePath": "src/pages/articles/business/shop-daily-operations.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -10162,7 +10162,7 @@
     {
       "route": "business/shop-fitout-and-opening",
       "publicPath": "economics/business/shop-fitout-and-opening",
-      "title": "가게 인테리어는 도면보다 사용 동의와 설비 검사가 먼저다",
+      "title": "음식점 개업에 공사비 외에 어떤 돈과 준비가 필요할까?",
       "sourcePath": "src/pages/articles/business/shop-fitout-and-opening.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -10210,7 +10210,7 @@
     {
       "route": "business/supply-chain-bargaining",
       "publicPath": "economics/business/supply-chain-bargaining",
-      "title": "공급망의 힘은 공장 소유보다 규격·주문·판매처를 쥔 곳에 생긴다",
+      "title": "공급망에서 누가 제품 규격과 주문, 판매처를 정할까?",
       "sourcePath": "src/pages/articles/business/supply-chain-bargaining.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -10226,7 +10226,7 @@
     {
       "route": "business/tips-program-flow",
       "publicPath": "economics/business/tips-program-flow",
-      "title": "TIPS 8억을 받으면 회사에 실제로 생기는 일",
+      "title": "TIPS 투자금 2억 원과 연구비 8억 원은 어떻게 다를까?",
       "sourcePath": "src/pages/articles/business/tips-program-flow.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -13138,7 +13138,7 @@
     {
       "route": "gpu/ai-accelerator-vendor-comparison",
       "publicPath": "cs/gpu/ai-accelerator-vendor-comparison",
-      "title": "AI 가속기는 같은 요청을 다섯 관문에 통과시켜 고릅니다",
+      "title": "같은 70B 모델을 맡겨 AI 가속기를 고르는 다섯 조건",
       "sourcePath": "src/pages/articles/hw/ai-accelerator-vendor-comparison.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -13234,7 +13234,7 @@
     {
       "route": "gpu/amd-gpu-execution-and-hip",
       "publicPath": "cs/gpu/amd-gpu-execution-and-hip",
-      "title": "AMD GPU 실행 구조와 CUDA에서 HIP으로 옮기는 경로",
+      "title": "CUDA 덧셈 코드를 AMD GPU의 HIP으로 옮기기",
       "sourcePath": "src/pages/articles/gpu/amd-gpu-execution-and-hip.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -13314,7 +13314,7 @@
     {
       "route": "gpu/cuda-basics",
       "publicPath": "cs/gpu/cuda-basics",
-      "title": "CUDA 실행 기초: Host·Kernel·Memory·Workload Fit",
+      "title": "CUDA 실행 기초 · 배열 64칸을 더하고 시간을 재는 법",
       "sourcePath": "src/pages/articles/blockchain/cuda-basics.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -13378,7 +13378,7 @@
     {
       "route": "gpu/cuda-perf-analysis",
       "publicPath": "cs/gpu/cuda-perf-analysis",
-      "title": "CUDA 성능 분석: timing, Roofline, profiler",
+      "title": "CUDA 성능 분석 · 100 ms가 70 ms가 된 이유",
       "sourcePath": "src/pages/articles/gpu/cuda-perf-analysis.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -13426,7 +13426,7 @@
     {
       "route": "gpu/cuda-shared-memory",
       "publicPath": "cs/gpu/cuda-shared-memory",
-      "title": "CUDA 공유 메모리: 뱅크 충돌, Coalescing",
+      "title": "CUDA 공유 메모리 · 64 × 64 표에서 행과 열을 바꾸는 법",
       "sourcePath": "src/pages/articles/gpu/cuda-shared-memory.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -13458,7 +13458,7 @@
     {
       "route": "gpu/cuda-thread-hierarchy",
       "publicPath": "cs/gpu/cuda-thread-hierarchy",
-      "title": "CUDA 스레드 계층: 그리드, 블록, 워프, 인덱싱",
+      "title": "CUDA 스레드 계층 · 열 칸을 블록 세 개로 나누는 법",
       "sourcePath": "src/pages/articles/gpu/cuda-thread-hierarchy.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -13938,7 +13938,7 @@
     {
       "route": "gpu/gpu-architecture",
       "publicPath": "cs/gpu/gpu-architecture",
-      "title": "GPU 아키텍처 기초 (SIMT, 메모리 계층, 워프)",
+      "title": "GPU 구조와 실행 원리",
       "sourcePath": "src/pages/articles/blockchain/gpu-architecture.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -14114,7 +14114,7 @@
     {
       "route": "gpu/hw-gpu-comparison",
       "publicPath": "cs/gpu/hw-gpu-comparison",
-      "title": "GPU 비교: RTX 4090 vs 5090 vs A100 vs H100",
+      "title": "RTX 4090과 5090, A100과 H100에 같은 작업을 맡겨 비교하는 방법",
       "sourcePath": "src/pages/articles/hw/gpu-comparison.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -14130,7 +14130,7 @@
     {
       "route": "gpu/hw-memory",
       "publicPath": "cs/gpu/hw-memory",
-      "title": "메모리: DDR4 vs DDR5, ECC, RDIMM",
+      "title": "서버 메모리의 용량과 속도, 오류 정정 기능을 확인하는 법",
       "sourcePath": "src/pages/articles/hw/memory.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -14162,7 +14162,7 @@
     {
       "route": "gpu/hw-nvme-storage",
       "publicPath": "cs/gpu/hw-nvme-storage",
-      "title": "NVMe 스토리지: M.2 vs U.2 vs E1.S",
+      "title": "M.2와 U.2, E1.S 중 어느 NVMe 저장 장치가 맞을까?",
       "sourcePath": "src/pages/articles/hw/nvme-storage.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -14194,7 +14194,7 @@
     {
       "route": "gpu/hw-server-vs-desktop",
       "publicPath": "cs/gpu/hw-server-vs-desktop",
-      "title": "서버 vs 데스크톱: 부품 차이 완전 정리",
+      "title": "서버와 데스크톱은 어떻게 고를까?",
       "sourcePath": "src/pages/articles/hw/server-vs-desktop.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -14210,7 +14210,7 @@
     {
       "route": "gpu/hw-storage-comparison",
       "publicPath": "cs/gpu/hw-storage-comparison",
-      "title": "스토리지 비교: SATA vs NVMe vs SAS",
+      "title": "SATA와 SAS, NVMe를 어떤 작업에 쓸까?",
       "sourcePath": "src/pages/articles/hw/storage-comparison.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -14546,7 +14546,7 @@
     {
       "route": "gpu/server-cpu-lineup-comparison",
       "publicPath": "cs/gpu/server-cpu-lineup-comparison",
-      "title": "GPU 서버의 CPU는 레인과 채널로 고릅니다",
+      "title": "GPU 서버의 CPU를 고를 때 레인과 메모리 채널부터 세는 이유",
       "sourcePath": "src/pages/articles/hw/server-cpu-lineup-comparison.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -15010,10 +15010,10 @@
     {
       "route": "isms-aml/isms-access-control",
       "publicPath": "cs/isms-aml/isms-access-control",
-      "title": "접근통제 — 권한결정·망분리·DB audit",
+      "title": "접근 통제와 데이터베이스 조회 기록",
       "sourcePath": "src/pages/articles/isms-aml/isms-access-control.tsx",
       "locationMap": "global:ArticleOnboarding",
-      "architectureCandidate": false,
+      "architectureCandidate": true,
       "hasDedicatedVisual": true,
       "hasInlineVisual": true,
       "hasCustomVisual": true,
@@ -15026,7 +15026,7 @@
     {
       "route": "isms-aml/isms-audit-checklist",
       "publicPath": "cs/isms-aml/isms-audit-checklist",
-      "title": "ISMS 현장심사 — 모집단·표본·발견사항·재검증",
+      "title": "ISMS 현장심사에서 배포 200건 중 20건을 고르는 법",
       "sourcePath": "src/pages/articles/isms-aml/isms-audit-checklist.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -15042,10 +15042,10 @@
     {
       "route": "isms-aml/isms-auth-management",
       "publicPath": "cs/isms-aml/isms-auth-management",
-      "title": "인증·계정관리 — MFA·비밀번호·identity lifecycle",
+      "title": "로그인한 사람과 일을 맡은 사람",
       "sourcePath": "src/pages/articles/isms-aml/isms-auth-management.tsx",
       "locationMap": "global:ArticleOnboarding",
-      "architectureCandidate": true,
+      "architectureCandidate": false,
       "hasDedicatedVisual": true,
       "hasInlineVisual": false,
       "hasCustomVisual": true,
@@ -15122,7 +15122,7 @@
     {
       "route": "isms-aml/isms-overview",
       "publicPath": "cs/isms-aml/isms-overview",
-      "title": "ISMS-P 관리체계 — 범위·위험·통제·심사",
+      "title": "ISMS와 ISMS-P 심사에서 퇴직자의 권한을 확인하는 법",
       "sourcePath": "src/pages/articles/isms-aml/isms-overview.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -15138,7 +15138,7 @@
     {
       "route": "isms-aml/isms-practical-guide",
       "publicPath": "cs/isms-aml/isms-practical-guide",
-      "title": "VASP ISMS 실전 — 통제에서 재현 가능한 증적까지",
+      "title": "출금 한 건으로 확인하는 가상자산사업자의 ISMS",
       "sourcePath": "src/pages/articles/isms-aml/isms-practical-guide.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -15202,7 +15202,7 @@
     {
       "route": "isms-aml/sender-bound-tokens-dpop-mtls",
       "publicPath": "cs/isms-aml/sender-bound-tokens-dpop-mtls",
-      "title": "훔친 토큰이 다시 통하지 않게: 소지자 토큰의 약점과 보낸 사람에 묶는 토큰",
+      "title": "토큰을 받은 앱이 보낸 요청일까? DPoP와 상호 TLS",
       "sourcePath": "src/pages/articles/isms-aml/sender-bound-tokens-dpop-mtls.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -15506,7 +15506,7 @@
     {
       "route": "markets/bank-irrbb-alm-and-derivatives-hedging",
       "publicPath": "finance/markets/bank-irrbb-alm-and-derivatives-hedging",
-      "title": "은행의 금리 위험은 EVE·NII와 ALM 헤지를 함께 봐야 한다",
+      "title": "예금금리가 오르면 은행의 이자이익과 경제가치는 어떻게 바뀔까?",
       "sourcePath": "src/pages/articles/markets/derivatives/bank-irrbb-alm-and-derivatives-hedging.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -15538,7 +15538,7 @@
     {
       "route": "markets/black-scholes-pde-finite-difference-and-numerical-error",
       "publicPath": "finance/markets/black-scholes-pde-finite-difference-and-numerical-error",
-      "title": "만기 지급을 격자로 거슬러 가격을 구한다: 블랙숄즈 방정식과 유한차분",
+      "title": "블랙숄즈 방정식으로 만기 지급에서 오늘 가격까지 거슬러 가기",
       "sourcePath": "src/pages/articles/markets/derivatives/black-scholes-pde-finite-difference-and-numerical-error.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -15570,7 +15570,7 @@
     {
       "route": "markets/brownian-motion-ito-and-risk-neutral-pricing",
       "publicPath": "finance/markets/brownian-motion-ito-and-risk-neutral-pricing",
-      "title": "짧은 가격 흔들림의 제곱이 옵션값을 만든다: 브라운 운동·이토·위험중립",
+      "title": "주가 변화의 제곱이 옵션 가격에 남는 이유",
       "sourcePath": "src/pages/articles/markets/derivatives/brownian-motion-ito-and-risk-neutral-pricing.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -15586,7 +15586,7 @@
     {
       "route": "markets/canada-hong-kong-switzerland-retail-derivatives-and-market-rules",
       "publicPath": "finance/markets/canada-hong-kong-switzerland-retail-derivatives-and-market-rules",
-      "title": "같은 5배 상품도 질문이 다르다: 캐나다·홍콩·스위스 파생상품 규칙",
+      "title": "예치금의 5배에 노출된 거래를 캐나다·홍콩·스위스에서 비교한다",
       "sourcePath": "src/pages/articles/markets/derivatives/canada-hong-kong-switzerland-retail-derivatives-and-market-rules.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -15602,7 +15602,7 @@
     {
       "route": "markets/ccp-default-management-hedging-auction-and-porting",
       "publicPath": "finance/markets/ccp-default-management-hedging-auction-and-porting",
-      "title": "회원 부도 뒤 +80을 누가 떠안는가: CCP 헤지·경매·포지션 이전",
+      "title": "회원이 부도나면 청산소는 민감도 +80을 어떻게 줄일까?",
       "sourcePath": "src/pages/articles/markets/derivatives/ccp-default-management-hedging-auction-and-porting.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -15634,7 +15634,7 @@
     {
       "route": "markets/collateral-operations-margin-calls-disputes-and-substitution",
       "publicPath": "finance/markets/collateral-operations-margin-calls-disputes-and-substitution",
-      "title": "호출액 5가 실제 담보가 되기까지: 대사·분쟁·교체·결제",
+      "title": "담보 5를 요구한 뒤 실제 결제와 교체까지 확인한다",
       "sourcePath": "src/pages/articles/markets/derivatives/collateral-operations-margin-calls-disputes-and-substitution.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -15650,7 +15650,7 @@
     {
       "route": "markets/collateral-optimization-eligibility-haircuts-and-liquidity",
       "publicPath": "finance/markets/collateral-optimization-eligibility-haircuts-and-liquidity",
-      "title": "담보 10을 가장 싸게 채우는 법: 적격성·할인율·유동성",
+      "title": "담보 10을 채울 때 비용과 현금 여유를 함께 따진다",
       "sourcePath": "src/pages/articles/markets/derivatives/collateral-optimization-eligibility-haircuts-and-liquidity.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -15682,7 +15682,7 @@
     {
       "route": "markets/commodity-grades-location-basis-and-physical-delivery",
       "publicPath": "finance/markets/commodity-grades-location-basis-and-physical-delivery",
-      "title": "옥수수 5,000부셸이 실제로 움직이는 법: 품질·지역 베이시스·실물인도",
+      "title": "옥수수 5,000부셸을 인도할 때 품질과 장소가 가격에 미치는 영향",
       "sourcePath": "src/pages/articles/markets/derivatives/commodity-grades-location-basis-and-physical-delivery.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -15746,7 +15746,7 @@
     {
       "route": "markets/credit-tranche-base-correlation-and-default-auction",
       "publicPath": "finance/markets/credit-tranche-base-correlation-and-default-auction",
-      "title": "손실 7이 어느 구간을 지우는가: 신용 트랜치·베이스 상관·부도 경매",
+      "title": "손실 7을 나눠 맡는 신용 트랜치와 부도 뒤 경매 결제",
       "sourcePath": "src/pages/articles/markets/derivatives/credit-tranche-base-correlation-and-default-auction.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -15762,7 +15762,7 @@
     {
       "route": "markets/cross-border-netting-enforceability-and-regulatory-recognition",
       "publicPath": "finance/markets/cross-border-netting-enforceability-and-regulatory-recognition",
-      "title": "계약상 순액 3이 파산 때도 3인지 묻는다: 국경 간 상계와 법률의견",
+      "title": "세 계약의 순액이 3이면 파산한 상대에게도 3을 청구할 수 있을까?",
       "sourcePath": "src/pages/articles/markets/derivatives/cross-border-netting-enforceability-and-regulatory-recognition.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -15794,7 +15794,7 @@
     {
       "route": "markets/derivatives-aml-kyc-and-suspicious-transaction-monitoring",
       "publicPath": "finance/markets/derivatives-aml-kyc-and-suspicious-transaction-monitoring",
-      "title": "자금 1,000의 경로를 잇는다: 파생상품 KYC·거래감시·STR",
+      "title": "자금 1,000의 경로를 추적해 고객확인과 의심거래보고를 연결한다",
       "sourcePath": "src/pages/articles/markets/derivatives/derivatives-aml-kyc-and-suspicious-transaction-monitoring.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -15810,7 +15810,7 @@
     {
       "route": "markets/derivatives-complaints-dispute-resolution-and-evidence",
       "publicPath": "finance/markets/derivatives-complaints-dispute-resolution-and-evidence",
-      "title": "손실 30의 책임은 시간줄로 가린다: 파생상품 민원과 증거",
+      "title": "손실 30의 책임을 가리려면 판매부터 청산까지 기록을 살핀다",
       "sourcePath": "src/pages/articles/markets/derivatives/derivatives-complaints-dispute-resolution-and-evidence.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -15826,7 +15826,7 @@
     {
       "route": "markets/derivatives-investigation-audit-trail-and-legal-hold",
       "publicPath": "finance/markets/derivatives-investigation-audit-trail-and-legal-hold",
-      "title": "0.5초 주문을 다시 재생한다: 파생상품 조사·감사기록·법적 보류",
+      "title": "0.5초 안에 바뀐 주문을 감사 기록에서 다시 읽는 법",
       "sourcePath": "src/pages/articles/markets/derivatives/derivatives-investigation-audit-trail-and-legal-hold.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -15842,7 +15842,7 @@
     {
       "route": "markets/derivatives-market-abuse-position-limits-and-surveillance",
       "publicPath": "finance/markets/derivatives-market-abuse-position-limits-and-surveillance",
-      "title": "관련 계좌 600계약을 함께 본다: 한도·헤지 예외·시장감시",
+      "title": "관련 계좌 600계약을 합산해 한도와 헤지 예외를 따진다",
       "sourcePath": "src/pages/articles/markets/derivatives/derivatives-market-abuse-position-limits-and-surveillance.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -15858,7 +15858,7 @@
     {
       "route": "markets/derivatives-product-approval-target-market-and-post-sale-monitoring",
       "publicPath": "finance/markets/derivatives-product-approval-target-market-and-post-sale-monitoring",
-      "title": "수익 8보다 손실 40을 먼저 본다: 상품 승인·목표시장·사후 점검",
+      "title": "상품을 승인하기 전에 이익 8과 손실 40을 비교한다",
       "sourcePath": "src/pages/articles/markets/derivatives/derivatives-product-approval-target-market-and-post-sale-monitoring.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -15874,7 +15874,7 @@
     {
       "route": "markets/derivatives-sales-records-access-retention-and-deletion",
       "publicPath": "finance/markets/derivatives-sales-records-access-retention-and-deletion",
-      "title": "18분 녹취만으로는 부족하다: 판매 기록·열람·보존·파기",
+      "title": "18분 녹취로 판매 과정을 어디까지 확인할 수 있을까?",
       "sourcePath": "src/pages/articles/markets/derivatives/derivatives-sales-records-access-retention-and-deletion.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -15906,7 +15906,7 @@
     {
       "route": "markets/derivatives-tax-character-timing-and-jurisdiction",
       "publicPath": "finance/markets/derivatives-tax-character-timing-and-jurisdiction",
-      "title": "파생상품 세금은 계약 성격·인식 시점·거주지에서 갈린다",
+      "title": "파생상품 손익에 어느 나라가 언제 과세할까?",
       "sourcePath": "src/pages/articles/markets/derivatives/derivatives-tax-character-timing-and-jurisdiction.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -15922,7 +15922,7 @@
     {
       "route": "markets/derivatives-trade-lifecycle-confirmation-settlement-and-reconciliation",
       "publicPath": "finance/markets/derivatives-trade-lifecycle-confirmation-settlement-and-reconciliation",
-      "title": "체결 뒤가 더 길다: 파생상품 확인·결제·대사와 예외 처리",
+      "title": "스왑 체결 뒤 두 장부의 금리와 실제 지급액을 맞춘다",
       "sourcePath": "src/pages/articles/markets/derivatives/derivatives-trade-lifecycle-confirmation-settlement-and-reconciliation.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -15954,7 +15954,7 @@
     {
       "route": "markets/equity-dispersion-implied-correlation-and-variance",
       "publicPath": "finance/markets/equity-dispersion-implied-correlation-and-variance",
-      "title": "20% 두 개가 지수 17.32%가 되는 이유: 디스퍼전·내재상관·분산",
+      "title": "변동성 20%인 두 종목을 섞으면 왜 지수 변동성은 17.32%가 될까?",
       "sourcePath": "src/pages/articles/markets/derivatives/equity-dispersion-implied-correlation-and-variance.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -15986,7 +15986,7 @@
     {
       "route": "markets/eu-uk-cfd-appropriateness-leverage-and-negative-balance",
       "publicPath": "finance/markets/eu-uk-cfd-appropriateness-leverage-and-negative-balance",
-      "title": "현금 100이 노출 3,000이 될 때: EU·영국 CFD 고객 보호",
+      "title": "현금 100으로 3,000에 노출될 때 EU와 영국은 CFD 고객을 어떻게 보호할까?",
       "sourcePath": "src/pages/articles/markets/derivatives/eu-uk-cfd-appropriateness-leverage-and-negative-balance.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -16034,7 +16034,7 @@
     {
       "route": "markets/fractional-investment-trust-beneficiary-certificates",
       "publicPath": "finance/markets/fractional-investment-trust-beneficiary-certificates",
-      "title": "건물 10억보다 좌당 8만5천 원을 먼저 본다: 조각투자·신탁 수익증권",
+      "title": "감정가 10억 원인 건물의 임대료가 좌당 8만 5천 원이 되기까지",
       "sourcePath": "src/pages/articles/markets/derivatives/fractional-investment-trust-beneficiary-certificates.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -16066,7 +16066,7 @@
     {
       "route": "markets/hazard-rate-curve-recovery-and-credit-correlation",
       "publicPath": "finance/markets/hazard-rate-curve-recovery-and-credit-correlation",
-      "title": "신용 스프레드를 생존과 동시손실로 푼다: 위험강도·회수율·부도상관",
+      "title": "신용 스프레드로 생존확률과 동시부도 위험을 읽는다",
       "sourcePath": "src/pages/articles/markets/derivatives/hazard-rate-curve-recovery-and-credit-correlation.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -16082,7 +16082,7 @@
     {
       "route": "markets/hedge-accounting-designation-effectiveness-and-rebalancing",
       "publicPath": "finance/markets/hedge-accounting-designation-effectiveness-and-rebalancing",
-      "title": "경제적 헤지를 재무제표에 잇는다: 지정·효과·재조정",
+      "title": "스왑으로 이자 부담을 줄인 기업은 헤지회계를 어떻게 적용할까?",
       "sourcePath": "src/pages/articles/markets/derivatives/hedge-accounting-designation-effectiveness-and-rebalancing.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -16130,7 +16130,7 @@
     {
       "route": "markets/japan-australia-retail-leverage-and-product-governance",
       "publicPath": "finance/markets/japan-australia-retail-leverage-and-product-governance",
-      "title": "같은 현금의 손실 속도가 달라진다: 일본·호주 레버리지와 상품 유통",
+      "title": "일본과 호주에서 같은 현금으로 거래해도 손실이 달라지는 이유",
       "sourcePath": "src/pages/articles/markets/derivatives/japan-australia-retail-leverage-and-product-governance.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -16146,7 +16146,7 @@
     {
       "route": "markets/korea-singapore-retail-derivatives-entry-and-knowledge-tests",
       "publicPath": "finance/markets/korea-singapore-retail-derivatives-entry-and-knowledge-tests",
-      "title": "첫 파생상품 주문 앞의 문이 다르다: 한국·싱가포르 진입과 지식 심사",
+      "title": "한국과 싱가포르에서 첫 파생상품 주문 전에 무엇을 확인할까?",
       "sourcePath": "src/pages/articles/markets/derivatives/korea-singapore-retail-derivatives-entry-and-knowledge-tests.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -16162,7 +16162,7 @@
     {
       "route": "markets/krx-derivatives-contract-orders-and-daily-settlement",
       "publicPath": "finance/markets/krx-derivatives-contract-orders-and-daily-settlement",
-      "title": "지수 2포인트가 50만 원이 되는 길: KRX 계약·주문·일일정산",
+      "title": "코스피 지수선물 2포인트 하락이 손실 50만 원이 되는 과정",
       "sourcePath": "src/pages/articles/markets/derivatives/krx-derivatives-contract-orders-and-daily-settlement.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -16210,7 +16210,7 @@
     {
       "route": "markets/local-stochastic-volatility-jumps-and-calibration",
       "publicPath": "finance/markets/local-stochastic-volatility-jumps-and-calibration",
-      "title": "옵션 표면과 큰 가격 이동을 설명한다: 지역·확률변동성·점프",
+      "title": "옵션 가격을 설명하는 지역변동성과 확률변동성, 점프확산",
       "sourcePath": "src/pages/articles/markets/derivatives/local-stochastic-volatility-jumps-and-calibration.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -16258,7 +16258,7 @@
     {
       "route": "markets/monte-carlo-path-dependent-pricing-and-variance-reduction",
       "publicPath": "finance/markets/monte-carlo-path-dependent-pricing-and-variance-reduction",
-      "title": "경로를 반복해 가격을 구하고 계산 잡음을 줄인다: 몬테카를로 평가",
+      "title": "몬테카를로로 옵션 가격을 구하고 표본오차를 줄이는 방법",
       "sourcePath": "src/pages/articles/markets/derivatives/monte-carlo-path-dependent-pricing-and-variance-reduction.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -16274,7 +16274,7 @@
     {
       "route": "markets/multi-asset-options-correlation-and-rare-event-simulation",
       "publicPath": "finance/markets/multi-asset-options-correlation-and-rare-event-simulation",
-      "title": "함께 떨어질 때 가격이 바뀐다: 다중자산 옵션과 희귀사건 시뮬레이션",
+      "title": "다중자산 옵션에서 상관과 희귀사건이 가격에 미치는 영향을 구한다",
       "sourcePath": "src/pages/articles/markets/derivatives/multi-asset-options-correlation-and-rare-event-simulation.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -16370,7 +16370,7 @@
     {
       "route": "markets/otc-clearing-reporting-and-bilateral-risk-mitigation",
       "publicPath": "finance/markets/otc-clearing-reporting-and-bilateral-risk-mitigation",
-      "title": "청산 60건과 보고 100건은 함께 성립한다: 장외파생 기반시설",
+      "title": "장외파생상품 60건을 청산하고 100건을 보고하는 이유",
       "sourcePath": "src/pages/articles/markets/derivatives/otc-clearing-reporting-and-bilateral-risk-mitigation.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -16402,7 +16402,7 @@
     {
       "route": "markets/portfolio-compression-risk-tolerances-and-records",
       "publicPath": "finance/markets/portfolio-compression-risk-tolerances-and-records",
-      "title": "총 명목 200을 0으로 줄여도 위험은 따로 잰다: 거래 압축",
+      "title": "스왑의 총 명목원금을 200에서 0으로 줄여도 위험은 따로 계산한다",
       "sourcePath": "src/pages/articles/markets/derivatives/portfolio-compression-risk-tolerances-and-records.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -16434,7 +16434,7 @@
     {
       "route": "markets/short-rate-hjm-and-interest-rate-model-risk",
       "publicPath": "finance/markets/short-rate-hjm-and-interest-rate-model-risk",
-      "title": "한 금리와 곡선 전체의 미래를 그린다: 단기금리·HJM·모형위험",
+      "title": "단기금리 모형과 HJM으로 살펴보는 금리곡선의 변화",
       "sourcePath": "src/pages/articles/markets/derivatives/short-rate-hjm-and-interest-rate-model-risk.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -16482,7 +16482,7 @@
     {
       "route": "markets/swaption-annuity-volatility-quotes-and-cube",
       "publicPath": "finance/markets/swaption-annuity-volatility-quotes-and-cube",
-      "title": "3개월×10년×+10bp를 찾는다: 스왑션 연금계수·호가형·큐브",
+      "title": "3개월×10년×+10bp에서 스왑션 호가를 읽는 법",
       "sourcePath": "src/pages/articles/markets/derivatives/swaption-annuity-volatility-quotes-and-cube.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -16498,7 +16498,7 @@
     {
       "route": "markets/uncleared-initial-margin-simm-and-model-governance",
       "publicPath": "finance/markets/uncleared-initial-margin-simm-and-model-governance",
-      "title": "비청산 개시증거금은 부도 뒤의 빈 시간을 막는다: SIMM과 모형 통제",
+      "title": "비청산 개시증거금으로 부도 후의 추가 손실에 대비한다",
       "sourcePath": "src/pages/articles/markets/derivatives/uncleared-initial-margin-simm-and-model-governance.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -16514,7 +16514,7 @@
     {
       "route": "markets/us-derivatives-regulatory-map-and-customer-segregation",
       "publicPath": "finance/markets/us-derivatives-regulatory-map-and-customer-segregation",
-      "title": "계약마다 감독 문과 돈 보관함이 다르다: 미국 파생상품 규제 지도",
+      "title": "미국에서 누가 스왑을 감독하고 선물 고객의 돈을 보관할까?",
       "sourcePath": "src/pages/articles/markets/derivatives/us-derivatives-regulatory-map-and-customer-segregation.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -16530,7 +16530,7 @@
     {
       "route": "markets/us-uk-derivatives-tax-mark-to-market-and-accounting-link",
       "publicPath": "finance/markets/us-uk-derivatives-tax-mark-to-market-and-accounting-link",
-      "title": "같은 이익 10을 두 장부로 읽기: 미국 연말평가와 영국 법인 회계 연결",
+      "title": "이익 10을 미국 개인과 영국 법인의 세무 장부에 적는 법",
       "sourcePath": "src/pages/articles/markets/derivatives/us-uk-derivatives-tax-mark-to-market-and-accounting-link.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
