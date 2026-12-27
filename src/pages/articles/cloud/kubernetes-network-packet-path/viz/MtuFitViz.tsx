@@ -2,9 +2,9 @@ import SceneShell from "./SceneShell";
 
 /**
  * 본문 대응: #mtu-egress — 1500 B 한도(가정) 안에 바깥 header와 안쪽 packet이 들어가는지.
- * 축: 0~54 B와 1465~1555 B를 같은 축척(2.3 단위/B)으로 그리고 가운데를 생략합니다.
+ * 축: 0~54 B와 1465~1555 B를 같은 축척(2.3 단위/B)으로 그리고 가운데를 생략한다.
  * 계산: 20 + 8 + 8 + 14 = 50, 1500 − 50 = 1450, 1500 − 20 = 1480, 1500 + 50 = 1550.
- * "작은 packet"의 크기는 글이 정하지 않아 생략 구간 안에서 끝나게 그립니다.
+ * "작은 packet"의 크기는 글이 정하지 않아 생략 구간 안에서 끝나게 그린다.
  */
 const UNIT = 2.3;
 const LEFT = 8;
@@ -51,7 +51,7 @@ const SCENES: readonly Scene[] = [
     order: "바깥 header 없음",
     verdict: "한도에 딱 맞음",
     over: false,
-    note: "MTU는 한 번에 운반하는 최대 packet 크기입니다. 이 사례의 물리망은 1500 B로 가정했고, 바깥 header가 없으니 Pod가 그 전부를 쓸 수 있습니다.",
+    note: "MTU는 한 번에 운반하는 최대 packet 크기다. 이 사례의 물리망은 1500 B로 가정했고, 바깥 header가 없으니 Pod가 그 전부를 쓸 수 있다.",
   },
   {
     label: "IP-in-IP",
@@ -62,7 +62,7 @@ const SCENES: readonly Scene[] = [
     order: "왼쪽부터 바깥 IPv4 20",
     verdict: "한도에 딱 맞음",
     over: false,
-    note: "바깥 IPv4 header 20 B를 앞에 붙이므로 안쪽 packet은 1480 B까지 쓸 수 있습니다.",
+    note: "바깥 IPv4 header 20 B를 앞에 붙이므로 안쪽 packet은 1480 B까지 쓸 수 있다.",
   },
   {
     label: "VXLAN · 안쪽을 줄이지 않으면",
@@ -73,7 +73,7 @@ const SCENES: readonly Scene[] = [
     order: "왼쪽부터 바깥 IPv4 20 · UDP 8 · VXLAN 8 · 안쪽 Ethernet 14",
     verdict: "50 B 초과",
     over: true,
-    note: "안쪽 packet도 1500 B라면 바깥 header를 붙일 자리가 없습니다. 이 50 B를 미리 빼지 않으면 fragmentation(쪼개기)이나 drop(버림) 없이 운반할 수 없습니다.",
+    note: "안쪽 packet도 1500 B라면 바깥 header를 붙일 자리가 없다. 이 50 B를 미리 빼지 않으면 fragmentation(쪼개기)이나 drop(버림) 없이 운반할 수 없다.",
   },
   {
     label: "같은 설정의 작은 packet",
@@ -81,10 +81,10 @@ const SCENES: readonly Scene[] = [
     headers: VXLAN_HEADERS,
     inner: null,
     innerLabel: "",
-    order: "작은 packet의 크기는 설명용 가정이라 생략 구간에서 끝나게 그렸습니다",
+    order: "작은 packet의 크기는 설명용 가정이라 생략 구간에서 끝나게 그렸다",
     verdict: "한도 아래",
     over: false,
-    note: "같은 설정에서도 작은 packet은 header를 더해도 한도 아래에 남습니다. 그래서 작은 ping은 되는데 큰 응답만 timeout이면 route가 아니라 이 한도와 ICMP(오류를 알리는 제어 message) 차단을 먼저 의심합니다.",
+    note: "같은 설정에서도 작은 packet은 header를 더해도 한도 아래에 남는다. 그래서 작은 ping은 되는데 큰 응답만 timeout이면 route가 아니라 이 한도와 ICMP(오류를 알리는 제어 message) 차단을 먼저 의심한다.",
   },
   {
     label: "VXLAN · 안쪽을 줄이면",
@@ -95,7 +95,7 @@ const SCENES: readonly Scene[] = [
     order: "왼쪽부터 바깥 IPv4 20 · UDP 8 · VXLAN 8 · 안쪽 Ethernet 14",
     verdict: "한도에 딱 맞음",
     over: false,
-    note: "이 사례의 workload interface가 1450 B인 이유입니다. 1450은 외울 상수가 아니라 이 경로의 뺄셈 결과이며, VLAN tag나 WireGuard처럼 header를 더 붙이는 층이 있으면 그 몫도 같은 자리에서 뺍니다.",
+    note: "이 사례의 workload interface가 1450 B인 이유다. 1450은 외울 상수가 아니라 이 경로의 뺄셈 결과이며, VLAN tag나 WireGuard처럼 header를 더 붙이는 층이 있으면 그 몫도 같은 자리에서 뺀다.",
   },
 ];
 
@@ -159,8 +159,8 @@ export default function MtuFitViz() {
   return (
     <SceneShell
       eyebrow="크기 회계"
-      title="바깥 header를 붙일 자리는 안쪽 packet에서 나옵니다"
-      description="막대 왼쪽 끝이 packet의 시작입니다. 주황 칸은 바깥에 더한 header(숫자는 byte), 파란 칸은 Pod가 보낸 안쪽 packet입니다. 가운데 생략 구간을 빼면 양쪽은 같은 축척입니다."
+      title="바깥 header를 붙일 자리는 안쪽 packet에서 나온다"
+      description="막대 왼쪽 끝이 packet의 시작이다. 주황 칸은 바깥에 더한 header(숫자는 byte), 파란 칸은 Pod가 보낸 안쪽 packet이다. 가운데 생략 구간을 빼면 양쪽은 같은 축척이다."
       ariaLabel="직접 라우팅, IP-in-IP, VXLAN에서 header와 안쪽 packet이 1500 바이트 한도 안에 들어가는지 비교"
       scenes={SCENES}
       render={(scene) => {

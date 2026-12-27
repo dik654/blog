@@ -18,7 +18,7 @@ export const WATCH_CARDS: readonly MapCard[] = [
     aliases: ["모니터링 항목은 무엇을 정해?", "임계값은 어떻게 정해?", "경보가 너무 많아", "평소 점검 목록은?"],
     prereq: [],
     deeper: [
-      { label: "장비 감시: SNMP·syslog: 점검은 숫자를 적는 일이고, 판단은 지난 값과의 차이에서 나옵니다", href: "/cs/cloud/network-device-monitoring-snmp-syslog#baseline" },
+      { label: "장비 감시: 적어 둔 숫자는 지난 값과 견줘야 읽힌다", href: "/cs/cloud/network-device-monitoring-snmp-syslog#baseline" },
       { label: "관측과 온콜: 감시가 장애와 함께 꺼지지 않게", href: "/cs/cloud/observability-oncall" },
       { label: "SRE로 서버 보기: 증상 지표와 원인 지표", href: "/cs/cloud/linux-sre-metrics-slo-safe-change#symptom-cause" },
     ],
@@ -60,7 +60,7 @@ export const WATCH_CARDS: readonly MapCard[] = [
     aliases: ["syslog 심각도는 무엇이야?", "로그를 중앙에 모으는 이유는?", "UDP 514 syslog는 잃어버려?", "로그 시간이 안 맞아"],
     prereq: ["what-to-watch", "ntp-sync"],
     deeper: [
-      { label: "장비 감시: SNMP·syslog: syslog: 사건의 글을 장비 밖 한곳에 모읍니다", href: "/cs/cloud/network-device-monitoring-snmp-syslog#syslog" },
+      { label: "장비 감시: syslog: 사건의 글은 장비 밖 한곳으로", href: "/cs/cloud/network-device-monitoring-snmp-syslog#syslog" },
       { label: "관측과 온콜", href: "/cs/cloud/observability-oncall" },
       { label: "보안 인프라: 탐지·차단·관찰", href: "/cs/isms-aml/isms-security-infra#detect-enforce-observe" },
     ],
@@ -104,7 +104,7 @@ export const WATCH_CARDS: readonly MapCard[] = [
     question: "대역폭, 처리량, 지연, 지터는 각각 무엇을 재는 숫자일까?",
     aliases: ["bandwidth와 throughput 차이는?", "지터는 무엇이야?", "회선이 1G인데 왜 1G가 안 나와?", "지연과 대역은 다른 거야?"],
     prereq: ["tcp-vs-udp"],
-    deeper: [{ label: "장비 감시: SNMP·syslog: 대역폭·처리량·지연·지터는 서로 다른 것을 잽니다", href: "/cs/cloud/network-device-monitoring-snmp-syslog#four-numbers" }, { label: "서버 네트워크 기초: 선 속도와 실제 데이터", href: "/cs/gpu/hw-network#goodput-boundary" }],
+    deeper: [{ label: "장비 감시: 대역폭·처리량·지연·지터, 서로 다른 네 숫자", href: "/cs/cloud/network-device-monitoring-snmp-syslog#four-numbers" }, { label: "서버 네트워크 기초: 선 속도와 실제 데이터", href: "/cs/gpu/hw-network#goodput-boundary" }],
     tiers: {
       basic: {
         text: "대역폭은 선이 낼 수 있는 최대 속도, 처리량은 실제로 옮긴 데이터의 속도(헤더·재전송·혼잡으로 더 낮음)입니다. 지연은 한 패킷이 도착하기까지(또는 왕복) 걸린 시간이고, 지터는 그 지연이 패킷마다 얼마나 흔들리는지입니다. 대역이 넉넉해도 지연·지터가 크면 음성·화상 통화가 끊깁니다.",

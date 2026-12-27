@@ -10722,7 +10722,7 @@
     {
       "route": "cloud/kubernetes-controllers-reconcile-deployment-job",
       "publicPath": "cs/cloud/kubernetes-controllers-reconcile-deployment-job",
-      "title": "Kubernetes 컨트롤러: Deployment는 Pod를 만들지 않고, ReplicaSet은 차이만 메웁니다",
+      "title": "Kubernetes 컨트롤러: Deployment는 Pod를 만들지 않고, ReplicaSet은 차이만 메운다",
       "sourcePath": "src/pages/articles/cloud/kubernetes-controllers-reconcile-deployment-job.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -10770,7 +10770,7 @@
     {
       "route": "cloud/kubernetes-pod-to-node-scheduler-kubelet-notready",
       "publicPath": "cs/cloud/kubernetes-pod-to-node-scheduler-kubelet-notready",
-      "title": "Pod가 Node에 가는 길: scheduler가 이름을 적고, kubelet이 읽고, 50초 + 300초 뒤에 떠납니다",
+      "title": "Pod가 Node에 가는 길: scheduler와 kubelet",
       "sourcePath": "src/pages/articles/cloud/kubernetes-pod-to-node-scheduler-kubelet-notready.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -10818,7 +10818,7 @@
     {
       "route": "cloud/kubernetes-requests-limits-allocatable-qos",
       "publicPath": "cs/cloud/kubernetes-requests-limits-allocatable-qos",
-      "title": "requests는 scheduler의 숫자, limits는 커널의 숫자: Allocatable·throttling·OOM·eviction",
+      "title": "requests는 scheduler의 숫자, limits는 커널의 숫자",
       "sourcePath": "src/pages/articles/cloud/kubernetes-requests-limits-allocatable-qos.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,

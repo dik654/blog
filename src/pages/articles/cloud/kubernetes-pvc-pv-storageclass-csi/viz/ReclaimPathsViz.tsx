@@ -28,7 +28,7 @@ const SCENES: readonly Scene[] = [
       { title: "PVC 삭제", lines: ["PV Released", "reclaimPolicy 비움 → Retain", "디스크 남음"], tone: "keep" },
       { title: "그 뒤", lines: ["이전 데이터가 남아", "다른 PVC가 이 PV를", "받을 수 없음"], tone: "wait" },
     ],
-    note: "관리자가 직접 만든 PV는 reclaimPolicy를 비우면 Retain입니다(core/v1 defaults.go 328~330행). PVC를 지우면 PV가 Released로 남고 디스크도 그대로입니다.",
+    note: "관리자가 직접 만든 PV는 reclaimPolicy를 비우면 Retain이다(core/v1 defaults.go 328~330행). PVC를 지워도 PV는 Released로 남고 디스크도 그대로다.",
   },
   {
     label: "Released 정리",
@@ -38,7 +38,7 @@ const SCENES: readonly Scene[] = [
       { title: "데이터 정리", lines: ["디스크 위 데이터를", "운영자가 정리"], tone: "plain" },
       { title: "마무리", lines: ["디스크 삭제", "또는 같은 디스크로", "새 PV 생성"], tone: "plain" },
     ],
-    note: "Released PV는 저절로 재사용되지 않습니다. 문서가 적는 절차는 PV 객체 삭제 → 데이터 정리 → 디스크 삭제이거나, 같은 디스크를 가리키는 새 PV를 만드는 것입니다.",
+    note: "Released PV는 저절로 재사용되지 않는다. 문서의 절차는 PV 객체 삭제 → 데이터 정리 → 디스크 삭제이거나, 같은 디스크를 가리키는 새 PV를 만드는 것이다.",
   },
   {
     label: "동적 PV",
@@ -48,7 +48,7 @@ const SCENES: readonly Scene[] = [
       { title: "PVC 삭제", lines: ["PV Released", "클래스에 적지 않음 → Delete", "reclaimVolume 호출"], tone: "plain" },
       { title: "deleteVolumeOperation", lines: ["CSI DeleteVolume", "디스크 삭제됨"], tone: "gone" },
     ],
-    note: "동적으로 만든 PV는 클래스의 reclaimPolicy를 따르고, 클래스에 적지 않으면 Delete입니다. 그래서 동적 프로비저닝 환경에서 PVC를 지우면 대개 디스크도 사라집니다.",
+    note: "동적으로 만든 PV는 클래스의 reclaimPolicy를 따르고, 클래스에 적지 않았으면 Delete다. 그래서 동적 프로비저닝 환경에서 PVC를 지우면 대개 디스크도 사라진다.",
   },
   {
     label: "사용 중 PVC",
@@ -58,7 +58,7 @@ const SCENES: readonly Scene[] = [
       { title: "마지막 Pod 사라짐", lines: ["finalizer가 풀림"], tone: "plain" },
       { title: "PVC 실제 삭제", lines: ["그 뒤 PV는", "reclaimPolicy를 따름"], tone: "plain" },
     ],
-    note: "Pod가 쓰고 있는 PVC는 지워도 kubernetes.io/pvc-protection 때문에 Terminating에 머물다 마지막 Pod가 사라져야 실제로 지워집니다. PVC가 묶인 PV도 pv-protection으로 같은 보호를 받습니다.",
+    note: "Pod가 쓰고 있는 PVC는 지워도 kubernetes.io/pvc-protection 때문에 Terminating에 머물다가 마지막 Pod가 사라져야 실제로 지워진다. PVC가 묶인 PV도 pv-protection으로 같은 보호를 받는다.",
   },
   {
     label: "StatefulSet",
@@ -68,7 +68,7 @@ const SCENES: readonly Scene[] = [
       { title: "다시 늘림", lines: ["같은 이름의 PVC가", "같은 데이터로 붙음"], tone: "plain" },
       { title: "지우고 싶다면", lines: ["whenDeleted: Delete", "를 명시"], tone: "plain" },
     ],
-    note: "volumeClaimTemplates로 만든 PVC는 persistentVolumeClaimRetentionPolicy 기본값이 whenDeleted: Retain, whenScaled: Retain이라 StatefulSet을 지우거나 줄여도 남습니다. 이 기능은 v1.32에서 stable이 됐습니다.",
+    note: "volumeClaimTemplates로 만든 PVC는 persistentVolumeClaimRetentionPolicy 기본값이 whenDeleted: Retain, whenScaled: Retain이라 StatefulSet을 지우거나 줄여도 남는다. 이 기능은 v1.32에서 stable이 됐다.",
   },
 ];
 
@@ -79,8 +79,8 @@ export default function ReclaimPathsViz() {
   return (
     <SceneShell
       eyebrow="PVC를 지운 뒤"
-      title="PVC를 지운 뒤 디스크가 남는지는 PV를 만든 쪽과 보호 장치가 정합니다"
-      description="칸 번호가 시간 순서입니다. 파란 테두리(남음)는 데이터가 남는 칸, 빨간 테두리(지워짐)는 디스크가 지워지는 칸, 주황 테두리(막힘)는 막혀 기다리는 칸, 회색 테두리는 그 사이의 보통 단계입니다."
+      title="PVC를 지운 뒤 디스크의 운명을 정하는 것: PV를 만든 쪽과 보호 장치"
+      description="칸 번호가 시간 순서다. 파란 테두리(남음)는 데이터가 남는 칸, 빨간 테두리(지워짐)는 디스크가 지워지는 칸, 주황 테두리(막힘)는 막혀 기다리는 칸이고, 회색 테두리는 그 사이의 보통 단계다."
       ariaLabel="정적 PV와 동적 PV의 reclaimPolicy 기본값, pvc-protection, StatefulSet retention에 따른 PVC 삭제 이후 경로"
       scenes={SCENES}
       render={(active) => {

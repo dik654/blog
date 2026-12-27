@@ -7,19 +7,19 @@ import SceneShell from "./SceneShell";
 const CELLS = ["노드 기다림", "kubelet 준비", "컨테이너 실행", "컨테이너 끝남"] as const;
 
 const SCENES: readonly { label: string; summary: string; words: readonly string[]; source: string; note: string }[] = [
-  { label: "1칸 · 노드를 기다립니다", summary: "phase Pending", words: ["Pending"], source: "아직 컨테이너가 없어 phase가 그대로 보입니다", note: "API 서버에 만들어졌지만 노드가 정해지지 않았습니다. 아직 컨테이너가 없어 phase와 STATUS가 같은 단어입니다." },
-  { label: "2칸 · kubelet이 준비합니다", summary: "phase Pending", words: ["ContainerCreating", "ImagePullBackOff"], source: "컨테이너 Waiting의 reason", note: "노드가 정해지면 kubelet이 볼륨·네트워크·이미지를 준비합니다. phase는 여전히 Pending인데 STATUS에는 컨테이너가 기다리는 이유인 reason이 대신 나옵니다." },
-  { label: "3칸 · 컨테이너가 돕니다", summary: "phase Running", words: ["Running", "CrashLoopBackOff"], source: "Waiting이면 그 reason이 대신 나옵니다", note: "컨테이너가 돌면 STATUS도 Running입니다. 죽어서 다음 재시작을 기다리는 동안에는 컨테이너가 Waiting이라 phase가 Running이어도 STATUS에는 CrashLoopBackOff가 나옵니다." },
-  { label: "4칸 · 컨테이너가 끝납니다", summary: "restartPolicy가 갈림", words: ["OOMKilled", "Error", "Completed"], source: "컨테이너 Terminated의 reason · 다시 띄우면 Running, Pod를 끝내면 Succeeded·Failed", note: "끝나면 STATUS에 종료 이유가 나오고, restartPolicy(재시작 규칙)에 따라 3칸으로 돌아가 다시 띄우거나 Pod를 끝냅니다. Pod를 끝낼 때 phase가 Succeeded나 Failed가 됩니다." },
+  { label: "1칸 · 노드를 기다린다", summary: "phase Pending", words: ["Pending"], source: "아직 컨테이너가 없어 phase가 그대로 보인다", note: "API 서버에 만들어졌지만 노드가 정해지지 않았다. 아직 컨테이너가 없어 phase와 STATUS가 같은 단어다." },
+  { label: "2칸 · kubelet이 준비한다", summary: "phase Pending", words: ["ContainerCreating", "ImagePullBackOff"], source: "컨테이너 Waiting의 reason", note: "노드가 정해지면 kubelet이 볼륨·네트워크·이미지를 준비한다. phase는 여전히 Pending인데 STATUS에는 컨테이너가 기다리는 이유인 reason이 대신 나온다." },
+  { label: "3칸 · 컨테이너가 돈다", summary: "phase Running", words: ["Running", "CrashLoopBackOff"], source: "Waiting이면 그 reason이 대신 나온다", note: "컨테이너가 돌면 STATUS도 Running이다. 다만 죽어서 다음 재시작을 기다리는 동안에는 컨테이너가 Waiting이라, phase가 Running이어도 STATUS에는 CrashLoopBackOff가 나온다." },
+  { label: "4칸 · 컨테이너가 끝난다", summary: "restartPolicy가 갈림", words: ["OOMKilled", "Error", "Completed"], source: "컨테이너 Terminated의 reason · 다시 띄우면 Running, Pod를 끝내면 Succeeded·Failed", note: "끝나면 STATUS에 종료 이유가 나오고, restartPolicy(재시작 규칙)에 따라 3칸으로 돌아가 다시 띄우거나 Pod를 끝낸다. Pod를 끝낼 때 phase가 Succeeded나 Failed가 된다." },
 ];
 
 export default function PhaseVsStatusViz() {
   return (
     <SceneShell
       eyebrow="네 칸과 두 줄"
-      title="phase는 칸을 넓게 묶고 STATUS는 칸 안의 단어를 보여 줍니다"
-      description="위 칸이 Pod의 네 단계, 가운데 띠가 Pod API의 phase, 아래가 kubectl get pods의 STATUS 열입니다."
-      note="phase 다섯 값 중 Unknown은 네 칸에 대응시키지 않아 그리지 않았습니다. Pod를 삭제하는 중이면 STATUS는 Terminating입니다."
+      title="phase는 칸을 넓게 묶고 STATUS는 칸 안의 단어를 보여 준다"
+      description="위 칸이 Pod의 네 단계, 가운데 띠가 Pod API의 phase, 아래가 kubectl get pods의 STATUS 열이다."
+      note="phase 다섯 값 가운데 Unknown은 네 칸에 대응시키지 않아 그리지 않았다. Pod를 삭제하는 중이면 STATUS는 Terminating이다."
       ariaLabel="Pod의 네 단계에서 phase와 STATUS 열의 단어 비교"
       scenes={SCENES}
       render={(active) => {

@@ -26,11 +26,11 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "Capacity → Allocatable", showPlaced: false, showUsed: false, newRequest: null, verdict: "Allocatable 14,500m", verdictOk: null, note: "노드는 16 CPU이지만 kubeReserved 1000m과 systemReserved 500m을 빼면 Pod에 내줄 수 있는 Allocatable은 14.5 CPU입니다. CPU에는 eviction 하한이 없습니다." },
-  { label: "requests 합 14,000m", showPlaced: true, showUsed: false, newRequest: null, verdict: "남은 몫 500m", verdictOk: null, note: "(가정) 2 CPU를 요청한 Pod 7개가 이미 배치되어 requests 합이 14,000m입니다. scheduler의 장부에 남은 것은 14,500 − 14,000 = 500m입니다." },
-  { label: "실제 사용 2,900m", showPlaced: true, showUsed: true, newRequest: null, verdict: "사용률 18%", verdictOk: null, note: "같은 노드의 실제 CPU 사용은 2.9 CPU, 사용률로는 18%입니다. 그러나 이 숫자는 scheduler의 장부 어디에도 들어가지 않습니다." },
-  { label: "새 Pod requests 1,000m", showPlaced: true, showUsed: true, newRequest: 1000, verdict: "Insufficient cpu", verdictOk: false, note: "fit.go는 1,000 > 14,500 − 14,000 = 500을 보고 'Insufficient cpu'를 남깁니다. 노드가 82% 놀고 있어도 Pod는 Pending입니다." },
-  { label: "requests 500m으로 다시", showPlaced: true, showUsed: true, newRequest: 500, verdict: "배치됨 · 남은 몫 0", verdictOk: true, note: "요청을 500m으로 낮추면 500 > 500이 아니라 통과합니다. requests를 실제 사용에 가깝게 적는 일이 곧 노드를 채우는 일입니다." },
+  { label: "Capacity → Allocatable", showPlaced: false, showUsed: false, newRequest: null, verdict: "Allocatable 14,500m", verdictOk: null, note: "노드는 16 CPU지만 kubeReserved 1000m과 systemReserved 500m을 빼고 나면 Pod에 내줄 수 있는 Allocatable은 14.5 CPU다. CPU에는 eviction 하한이 없다." },
+  { label: "requests 합 14,000m", showPlaced: true, showUsed: false, newRequest: null, verdict: "남은 몫 500m", verdictOk: null, note: "(가정) 2 CPU를 요청한 Pod 7개가 이미 배치되어 requests 합이 14,000m이다. scheduler의 장부에 남은 것은 14,500 − 14,000 = 500m." },
+  { label: "실제 사용 2,900m", showPlaced: true, showUsed: true, newRequest: null, verdict: "사용률 18%", verdictOk: null, note: "같은 노드의 실제 CPU 사용은 2.9 CPU, 사용률로는 18%다. 그러나 이 숫자는 scheduler의 장부 어디에도 들어가지 않는다." },
+  { label: "새 Pod requests 1,000m", showPlaced: true, showUsed: true, newRequest: 1000, verdict: "Insufficient cpu", verdictOk: false, note: "fit.go는 1,000 > 14,500 − 14,000 = 500을 보고 'Insufficient cpu'를 남긴다. 노드가 82% 놀고 있어도 Pod는 Pending이다." },
+  { label: "requests 500m으로 다시", showPlaced: true, showUsed: true, newRequest: 500, verdict: "배치됨 · 남은 몫 0", verdictOk: true, note: "요청을 500m으로 낮추면 500 > 500이 거짓이라 통과한다. requests를 실제 사용에 가깝게 적는 일이 곧 노드를 채우는 일이다." },
 ];
 
 const W = 480;
@@ -48,9 +48,9 @@ export function AllocatableFormulaViz() {
   return (
     <VizFrame
       eyebrow="Allocatable equation"
-      title="Capacity에서 시스템 몫과 축출 하한을 빼면 Pod 몫이 남습니다"
-      description="먼저 뺄셈의 구조를 보고, 아래 글에서 각 항의 소유자와 기본값을 확인합니다."
-      note="[O] 공식 문서의 예시 설정입니다. 측정값이 아니며 실제 노드에서는 kubectl describe node의 Capacity·Allocatable을 확인해야 합니다."
+      title="Capacity에서 시스템 몫과 축출 하한을 뺀 나머지가 Pod 몫"
+      description="먼저 뺄셈의 구조를 보고, 아래 글에서 각 항의 소유자와 기본값을 확인한다."
+      note="[O] 공식 문서의 예시 설정이다. 측정값이 아니므로 실제 노드에서는 kubectl describe node의 Capacity·Allocatable을 확인해야 한다."
     >
       <div data-viz-canvas className="grid gap-3">
         <div className="flex flex-wrap items-center justify-center gap-2 rounded-xl border border-border bg-muted/20 px-3 py-4 text-center font-mono text-sm font-semibold sm:text-base">
@@ -82,9 +82,9 @@ export default function AllocatableLedgerViz() {
   return (
     <VizFrame
       eyebrow="Allocatable ledger"
-      title="scheduler는 사용량이 아니라 requests 합을 Allocatable과 비교합니다"
-      description="가로 한 줄이 노드의 16 CPU입니다. 윗줄은 scheduler의 장부(requests), 아랫줄은 kubelet이 재는 실제 사용량입니다."
-      note="Allocatable 수치는 공식 문서의 예(16 CPU, kubeReserved 1000m, systemReserved 500m)이고, Pod 7개의 requests와 2.9 CPU 사용량은 가정입니다."
+      title="scheduler가 Allocatable과 비교하는 것은 사용량이 아니라 requests 합"
+      description="가로 한 줄이 노드의 16 CPU다. 윗줄은 scheduler의 장부(requests), 아랫줄은 kubelet이 재는 실제 사용량이다."
+      note="Allocatable 수치는 공식 문서의 예(16 CPU, kubeReserved 1000m, systemReserved 500m)를 따랐고, Pod 7개의 requests와 2.9 CPU 사용량은 가정이다."
     >
       <div
         id={scenes.playbackId}

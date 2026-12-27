@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { MAGLEV_FILL_SHORT } from "./viz/fill.shorts";
+import { LB_FORWARD_SHORT } from "./viz/sections.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -25,6 +26,7 @@ export default function Table() {
     <>
       <section id="maglev-table" data-teach-level="2" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">4. 서버마다 선호하는 칸의 순서를 만들고 돌아가며 한 칸씩 차지한다</h2>
+        <ShortExplainer spec={MAGLEV_FILL_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             Maglev의 해시 표는 크기가 소수 M인 배열이다. 서버마다 이름을 두 해시 함수에 넣어 시작 위치(offset)와 건너뛰는 폭(skip)을 얻고, j번째로 선호하는 칸을 (offset + j × skip) mod M으로 정한다. M이 소수라서 skip이 M과 서로소이므로 이 순서는 칸 M개를 하나도 빠짐없이 한 번씩 지난다.
@@ -39,7 +41,6 @@ export default function Table() {
             돌아가며 한 칸씩 가져가니 서버마다 칸 수가 최대 하나 차이로 거의 같다. 같은 서버 목록과 같은 해시 함수만 있으면 어느 분산기에서 만들어도 표가 똑같으므로 분산기끼리 상태를 나눌 필요가 없다.
           </p>
         </div>
-        <ShortExplainer spec={MAGLEV_FILL_SHORT} />
         <CalculationWalkthrough
           title="계산 장부 · 표 7칸을 채우고 서버 B를 빼기"
           question="서버 A·B·C의 선호 순서로 7칸을 채우면 표는 어떻게 되고, B를 빼면 몇 칸이 바뀔까?"
@@ -74,6 +75,7 @@ export default function Table() {
 
       <section id="forwarding" data-teach-level="3" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">5. 서버를 고른 뒤에는 패킷을 감싸 보내고 응답은 직접 받는다</h2>
+        <ShortExplainer spec={LB_FORWARD_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             Maglev는 고른 서버로 패킷을 보낼 때 GRE(Generic Routing Encapsulation)로 감싼다. 원래 패킷은 그대로 두고 바깥에 서버를 목적지로 하는 IP 머리를 붙여 보내면 서버가 벗겨 내 처리하고, 응답은 출발지를 VIP로 적어 라우터로 직접 내보낸다. 이것이 DSR(Direct Server Return)이다.

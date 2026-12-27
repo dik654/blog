@@ -28,29 +28,29 @@ const STEPS: readonly Step[] = [
 
 const SCENES = [
   {
-    label: "사건은 key만 넣습니다",
+    label: "사건은 key만 넣는다",
     summary: "사건 → workqueue에 key",
-    note: "Pod 삭제 사건은 '하나 만들어라'라는 명령이 아니라 ReplicaSet web-5c6d를 다시 보라는 신호입니다. workqueue에는 객체의 key만 들어갑니다.",
+    note: "Pod 삭제 사건은 '하나 만들어라'라는 명령이 아니라 ReplicaSet web-5c6d를 다시 보라는 신호다. workqueue에는 객체의 key만 들어간다.",
   },
   {
-    label: "꺼낸 뒤 통째로 다시 셉니다",
+    label: "꺼낸 뒤 통째로 다시 센다",
     summary: "2 − 3 = −1 → 1개 생성",
-    note: "꺼낸 컨트롤러는 informer 캐시(API server의 객체를 지켜보며 컨트롤러 곁에 복사해 둔 저장소)에서 소유한 Pod를 다시 세어 목표와 비교합니다. 만들라고 요청한 수는 expectations에 적어 둡니다.",
+    note: "컨트롤러는 key를 꺼낸 뒤 informer 캐시(API server의 객체를 지켜보며 컨트롤러 곁에 복사해 둔 저장소)에서 소유한 Pod를 다시 세어 목표와 견준다. 만들라고 요청한 수는 expectations에 적어 둔다.",
   },
   {
     label: "캐시가 아직 못 봤을 때",
     summary: "또 −1? → 세지 않음",
-    note: "요청 직후 캐시에는 새 Pod가 아직 없어서 다시 세면 또 −1이 나옵니다. 그래서 informer가 기대한 수를 볼 때까지 이 ReplicaSet을 다시 세지 않습니다. 끝내 못 보면 5분 뒤 기대값을 버립니다.",
+    note: "요청 직후 캐시에는 새 Pod가 아직 없어서 다시 세면 또 −1이 나온다. 그래서 informer가 기대한 수를 볼 때까지 이 ReplicaSet을 다시 세지 않는다. 끝내 못 보면 5분 뒤 기대값을 버린다.",
   },
   {
     label: "캐시가 따라잡음",
     summary: "3 − 3 = 0 → 끝",
-    note: "새 Pod가 캐시에 보이면 기대가 채워지고, 다시 센 값이 목표와 같아 이번 reconcile은 아무 요청도 보내지 않습니다.",
+    note: "새 Pod가 캐시에 보이면 기대가 채워진다. 다시 센 값이 목표와 같으니 이번 reconcile은 아무 요청도 보내지 않는다.",
   },
   {
     label: "꺼졌다 돌아와도 같은 결과",
     summary: "현재 상태만 보면 됨",
-    note: "컨트롤러가 꺼진 사이 사건 둘을 놓쳤어도, 돌아와 현재 상태를 다시 세면 차이 −2를 보고 같은 3에 도달합니다. 커뮤니티 지침이 'Level driven, not edge driven'을 요구하며 드는 이유가 이것입니다.",
+    note: "컨트롤러가 꺼진 사이 사건 둘을 놓쳤어도, 돌아와 현재 상태를 다시 세면 차이 −2를 보고 같은 3에 도달한다. 커뮤니티 지침이 'Level driven, not edge driven'을 요구하며 드는 이유가 이것이다.",
   },
 ] as const;
 
@@ -67,9 +67,9 @@ export default function LevelTriggeredViz() {
   return (
     <SceneShell
       eyebrow="Level-triggered"
-      title="사건은 다시 보라는 신호일 뿐, 판단은 현재 상태를 다시 세서 합니다"
-      description="replicas 3인 ReplicaSet web-5c6d 하나를 따라갑니다. 칸 네 개는 왼쪽부터 들어온 사건, workqueue, 캐시에 보이는 Pod, expectations(만들라고 요청했지만 아직 캐시에 안 보인 수)입니다."
-      note="장면 3의 '같은 key가 다시 들어옴'과 장면 5의 '꺼진 사이 Pod 둘 삭제'는 설명을 위한 가정입니다."
+      title="사건은 다시 보라는 신호일 뿐, 판단은 현재 상태를 다시 세서 한다"
+      description="replicas 3인 ReplicaSet web-5c6d 하나를 따라간다. 칸 네 개는 왼쪽부터 들어온 사건, workqueue, 캐시에 보이는 Pod, expectations(만들라고 요청했지만 아직 캐시에 안 보인 수)다."
+      note="장면 3의 '같은 key가 다시 들어옴'과 장면 5의 '꺼진 사이 Pod 둘 삭제'는 설명을 위한 가정이다."
       ariaLabel="사건이 workqueue에 key만 넣고 컨트롤러가 캐시를 다시 세는 순서"
       scenes={SCENES}
       render={(active) => {

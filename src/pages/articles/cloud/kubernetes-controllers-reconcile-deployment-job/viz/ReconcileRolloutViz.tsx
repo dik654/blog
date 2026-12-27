@@ -33,56 +33,56 @@ const SCENES: readonly Scene[] = [
     old: { spec: 3, cells: ["ready", "ready", "ready", "empty"] },
     neu: null,
     diffLine: "diff = 3 − 3 = 0 → 아무 일도 안 함",
-    note: "ReplicaSet web-5c6d는 selector에 맞고 자기가 소유한 활성 Pod를 세어 3을 얻습니다. spec.replicas 3과 같으니 이번 reconcile은 아무 요청도 보내지 않고 끝납니다.",
+    note: "ReplicaSet web-5c6d는 selector에 맞고 자기가 소유한 활성 Pod를 세어 3을 얻는다. spec.replicas 3과 같으니 이번 reconcile은 아무 요청도 보내지 않고 끝난다.",
   },
   {
     label: "Pod 하나 삭제",
     old: { spec: 3, cells: ["ready", "ready", "creating", "empty"] },
     neu: null,
     diffLine: "diff = 2 − 3 = −1 → Pod 1개 생성",
-    note: "운영자가 Pod 하나를 지우자 삭제 event가 ReplicaSet key를 workqueue에 넣습니다. 다시 센 값은 2, 차이 −1이므로 template으로 새 Pod를 만듭니다. 이름과 UID가 새것이라 지운 Pod가 돌아온 것이 아닙니다.",
+    note: "운영자가 Pod 하나를 지우자 삭제 event가 ReplicaSet key를 workqueue에 넣는다. 다시 센 값은 2, 차이 −1이므로 template으로 새 Pod를 만든다. 이름과 UID가 새것이라 지운 Pod가 돌아온 것이 아니다.",
   },
   {
     label: "v2 롤아웃 시작",
     old: { spec: 3, cells: ["ready", "ready", "ready", "empty"] },
     neu: { spec: 1, cells: ["creating", "empty", "empty", "empty"] },
     diffLine: "전체 3 < 상한 4 → 새 RS 0 → 1",
-    note: "image를 v2로 바꾸면 template 해시가 달라져 새 ReplicaSet web-7d4f가 생깁니다. maxSurge 25%는 올림이라 1, 전체 Pod 상한은 4이므로 새 ReplicaSet을 1로 올립니다. 옛 Pod는 아직 건드리지 않습니다.",
+    note: "image를 v2로 바꾸면 template 해시가 달라져 새 ReplicaSet web-7d4f가 생긴다. maxSurge 25%는 올림이라 1, 전체 Pod 상한은 4이므로 새 ReplicaSet을 1로 올린다. 옛 Pod는 아직 건드리지 않는다.",
   },
   {
     label: "새 Pod Ready → 옛 3 → 2",
     old: { spec: 2, cells: ["ready", "ready", "terminating", "empty"] },
     neu: { spec: 1, cells: ["ready", "empty", "empty", "empty"] },
     diffLine: "maxScaledDown = 4 − 3 − 0 = 1 → 옛 RS 3 → 2",
-    note: "새 Pod가 Ready가 되기 전에는 4 − 3 − 1 = 0이라 옛 Pod를 하나도 못 줄였습니다. Ready가 되자 미가용 수가 0이 되어 1개를 줄일 수 있습니다. maxUnavailable 25%는 내림이라 0, 가용 Pod는 3 아래로 내려가지 않습니다.",
+    note: "새 Pod가 Ready가 되기 전에는 4 − 3 − 1 = 0이라 옛 Pod를 하나도 못 줄였다. Ready가 되자 미가용 수가 0이 되어 1개를 줄일 수 있다. maxUnavailable 25%는 내림이라 0, 가용 Pod는 3 아래로 내려가지 않는다.",
   },
   {
     label: "새 1 → 2",
     old: { spec: 2, cells: ["ready", "ready", "empty", "empty"] },
     neu: { spec: 2, cells: ["ready", "creating", "empty", "empty"] },
     diffLine: "전체 3 < 상한 4 → 새 RS 1 → 2",
-    note: "옛 Pod가 하나 사라져 전체가 3이 되자 다시 상한 4까지 여유가 생겼습니다. 한 reconcile은 한 방향만 움직입니다. 늘릴 수 있으면 늘리고 끝, 못 늘리면 줄일 수 있는지 봅니다.",
+    note: "옛 Pod가 하나 사라져 전체가 3이 되자 상한 4까지 다시 여유가 생겼다. 한 reconcile은 한 방향만 움직인다. 늘릴 수 있으면 늘리고 끝, 못 늘리면 줄일 수 있는지 본다.",
   },
   {
     label: "옛 2 → 1",
     old: { spec: 1, cells: ["ready", "terminating", "empty", "empty"] },
     neu: { spec: 2, cells: ["ready", "ready", "empty", "empty"] },
     diffLine: "maxScaledDown = 4 − 3 − 0 = 1 → 옛 RS 2 → 1",
-    note: "두 번째 새 Pod가 Ready가 되어 가용 Pod가 4가 되었으니 옛 Pod를 하나 더 줄입니다. 지울 Pod는 미배치 → Pending → NotReady 순으로 고르고, 모두 Ready면 pod-deletion-cost와 노드 분포로 정합니다.",
+    note: "두 번째 새 Pod가 Ready가 되어 가용 Pod가 4가 되었으니 옛 Pod를 하나 더 줄인다. 지울 Pod는 미배치 → Pending → NotReady 순으로 고르고, 모두 Ready면 pod-deletion-cost와 노드 분포로 정한다.",
   },
   {
     label: "새 2 → 3",
     old: { spec: 1, cells: ["ready", "empty", "empty", "empty"] },
     neu: { spec: 3, cells: ["ready", "ready", "creating", "empty"] },
     diffLine: "전체 3 < 상한 4 → 새 RS 2 → 3",
-    note: "새 ReplicaSet이 목표 3에 도달합니다. Deployment의 spec.replicas는 롤아웃 내내 3이었고, 바뀐 것은 두 ReplicaSet 사이의 배분뿐입니다.",
+    note: "새 ReplicaSet이 목표 3에 도달한다. Deployment의 spec.replicas는 롤아웃 내내 3이었고, 바뀐 것은 두 ReplicaSet 사이의 배분뿐이다.",
   },
   {
     label: "옛 1 → 0 완료",
     old: { spec: 0, cells: ["terminating", "empty", "empty", "empty"] },
     neu: { spec: 3, cells: ["ready", "ready", "ready", "empty"] },
     diffLine: "새 RS 3 = 3, 옛 RS 0 → Progressing=True · NewReplicaSetAvailable",
-    note: "마지막 옛 Pod가 사라지면 롤아웃이 끝납니다. 옛 ReplicaSet은 replicas 0으로 남아 롤백 대상이 되고, revisionHistoryLimit 10을 넘는 것부터 cleanupDeployment가 지웁니다.",
+    note: "마지막 옛 Pod가 사라지면 롤아웃이 끝난다. 옛 ReplicaSet은 replicas 0으로 남아 롤백 대상이 되고, revisionHistoryLimit 10을 넘는 것부터 cleanupDeployment가 지운다.",
   },
 ];
 
@@ -174,9 +174,9 @@ export default function ReconcileRolloutViz() {
   return (
     <VizFrame
       eyebrow="Reconcile · Deployment web, replicas 3"
-      title="컨트롤러는 현재 수와 목표 수의 차이 하나만 보고 한 걸음씩 움직입니다"
-      description="두 줄은 Deployment가 거느린 ReplicaSet 두 개, 칸은 Pod입니다. 파랑은 v1 ReplicaSet의 Ready Pod, 초록은 v2, 점선은 만드는 중, 흐린 칸은 지우는 중입니다. 상한 4(3 + surge 1)와 하한 3(3 − unavailable 0)이 매 장면 유지됩니다."
-      note="maxSurge·maxUnavailable 기본 25%를 replicas 3에 적용해 올림 1·내림 0으로 계산했습니다. 한 장면이 reconcile 한 번과 그 뒤 Pod 상태 변화 한 번입니다. 실제 클러스터를 돌려 잰 것이 아닙니다."
+      title="컨트롤러는 현재 수와 목표 수의 차이 하나만 보고 한 걸음씩 움직인다"
+      description="두 줄은 Deployment가 거느린 ReplicaSet 두 개, 칸은 Pod다. 파랑은 v1 ReplicaSet의 Ready Pod, 초록은 v2, 점선은 만드는 중, 흐린 칸은 지우는 중을 뜻한다. 상한 4(3 + surge 1)와 하한 3(3 − unavailable 0)이 매 장면 유지된다."
+      note="maxSurge·maxUnavailable 기본 25%를 replicas 3에 적용해 올림 1·내림 0으로 계산했다. 한 장면이 reconcile 한 번과 그 뒤 Pod 상태 변화 한 번이다. 실제 클러스터를 돌려 잰 것이 아니다."
     >
       <div
         id={scenes.playbackId}

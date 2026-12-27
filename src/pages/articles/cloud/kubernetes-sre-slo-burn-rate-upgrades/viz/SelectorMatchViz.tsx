@@ -7,10 +7,10 @@ import { Arrow, Box } from "./svgParts";
  * 노드 3개는 그림용이다.
  */
 const SCENES = [
-  { label: "1.23 까지", summary: "selector → label 있는 노드", note: "Calico route reflector(노드들에 Pod 경로를 전해 주는 중계)의 nodeSelector와 peerSelector가 master label을 가리킵니다. label을 가진 노드가 있어 잘 찾아집니다." },
-  { label: "1.24 로 올리면", summary: "매칭 노드 0개", note: "master라는 이름이 1.20대에 control-plane으로 바뀌었고, 1.24에서는 실행 중인 cluster에서도 master label이 제거됐습니다. 노드는 그대로인데 selector에 맞는 노드가 0개가 됩니다." },
-  { label: "경로 전파가 멈춤", summary: "route reflector 사라짐", note: "selector로 찾던 route reflector가 사라지자 Pod 간 경로 전파가 멈췄습니다. 보고서는 이 label 제거를 근인으로, cluster마다 다른 맞춤 구성(Inconsistency)을 진짜 원인으로 적습니다." },
-  { label: "되돌리는 길", summary: "백업 복원을 택함 · 중단 314분", note: "control plane을 껐다 켜도, webhook을 지워도 소용없자 몇 시간 뒤 백업에서 복원하는 쪽을 택했습니다. 중단은 314분이었습니다." },
+  { label: "1.23 까지", summary: "selector → label 있는 노드", note: "Calico route reflector(노드들에 Pod 경로를 전해 주는 중계)의 nodeSelector와 peerSelector가 master label을 가리킨다. label을 가진 노드가 있어 잘 찾아진다." },
+  { label: "1.24 로 올리면", summary: "매칭 노드 0개", note: "master라는 이름은 1.20대에 control-plane으로 바뀌었고, 1.24에서는 실행 중인 cluster에서도 master label이 제거됐다. 노드는 그대로인데 selector에 맞는 노드가 0개가 된다." },
+  { label: "경로 전파가 멈춤", summary: "route reflector 사라짐", note: "selector로 찾던 route reflector가 사라지자 Pod 간 경로 전파가 멈췄다. 보고서는 이 label 제거를 근인으로, cluster마다 다른 맞춤 구성(Inconsistency)을 진짜 원인으로 적는다." },
+  { label: "되돌리는 길", summary: "백업 복원을 택함 · 중단 314분", note: "control plane을 껐다 켜도, webhook을 지워도 소용이 없자 몇 시간 뒤 백업에서 복원하는 쪽을 택했다. 중단은 314분이었다." },
 ] as const;
 
 const RED = "#dc2626";
@@ -21,8 +21,8 @@ export default function SelectorMatchViz() {
   return (
     <SceneShell
       eyebrow="Reddit 2023-03-14"
-      title="label 이름 하나가 사라지자 selector 가 노드 0개를 가리켰습니다"
-      description="selector는 label로 대상을 고르는 조건이므로 label이 없어지면 고를 대상도 없어집니다. 노드 세 개는 그림을 위해 임의로 고른 수입니다."
+      title="label 이름 하나가 사라지자 selector 가 노드 0개를 가리켰다"
+      description="selector는 label로 대상을 고르는 조건이라 label이 없어지면 고를 대상도 없어진다. 노드 세 개는 그림을 위해 임의로 고른 수다."
       ariaLabel="master label 제거로 selector 매칭이 0개가 되어 경로 전파가 멈추는 순서"
       scenes={SCENES}
       render={(active) => {

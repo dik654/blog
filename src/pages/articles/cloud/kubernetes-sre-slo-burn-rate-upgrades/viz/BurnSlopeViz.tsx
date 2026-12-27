@@ -5,11 +5,11 @@ import SceneShell from "./SceneShell";
  * 1 → 30일, 6 → 5일, 14.4 → 50시간(약 2일), 25 → 1.2일, 150 → 4.8시간.
  */
 const SCENES = [
-  { label: "burn rate 1", summary: "30일에 바닥 · Ticket", burn: 1, end: "30일", color: "#475569", note: "실패율이 꾸준히 0.1%면 30일째에 budget이 0이 됩니다. 정확히 한 달을 쓰는 속도라 다음 근무일에 볼 일감인 Ticket입니다." },
-  { label: "burn rate 6", summary: "5일에 바닥 · Page", burn: 6, end: "5일", color: "#dc2626", note: "기울기가 6배이므로 720시간 ÷ 6 = 120시간, 닷새 만에 끝납니다. 당직자를 호출하는 Page 대상입니다." },
-  { label: "burn rate 14.4", summary: "50시간에 바닥 · Page", burn: 14.4, end: "50시간", color: "#dc2626", note: "720시간 ÷ 14.4 = 50시간, 약 2일입니다. 1시간 창의 Page 문턱이 이 속도입니다." },
-  { label: "burn rate 25 · 우리 장애의 1시간 창", summary: "1.2일에 바닥 · 문턱 초과", burn: 25, end: "1.2일", color: "#dc2626", note: "지난 1시간 평균 2.5%가 이어진다면 30일 ÷ 25 = 1.2일입니다. 14.4보다 가파르므로 Page 대상입니다." },
-  { label: "burn rate 150 · 같은 장애의 5분 창", summary: "4.8시간에 바닥", burn: 150, end: "4.8시간", color: "#2563eb", note: "같은 장애를 5분 창으로 재면 15% ÷ 0.1% = 150, 3절의 약 4.8시간입니다. 실제로는 10분에 끝나 3.47%만 썼습니다. 5분 창 하나로는 Page를 정하지 않습니다(6절)." },
+  { label: "burn rate 1", summary: "30일에 바닥 · Ticket", burn: 1, end: "30일", color: "#475569", note: "실패율이 꾸준히 0.1%면 30일째에 budget이 0이 된다. 정확히 한 달을 쓰는 속도라 다음 근무일에 볼 일감인 Ticket이다." },
+  { label: "burn rate 6", summary: "5일에 바닥 · Page", burn: 6, end: "5일", color: "#dc2626", note: "기울기가 6배라 720시간 ÷ 6 = 120시간, 닷새 만에 끝나므로 당직자를 호출하는 Page 대상이다." },
+  { label: "burn rate 14.4", summary: "50시간에 바닥 · Page", burn: 14.4, end: "50시간", color: "#dc2626", note: "720시간 ÷ 14.4 = 50시간, 약 2일. 1시간 창의 Page 문턱이 바로 이 속도다." },
+  { label: "burn rate 25 · 우리 장애의 1시간 창", summary: "1.2일에 바닥 · 문턱 초과", burn: 25, end: "1.2일", color: "#dc2626", note: "지난 1시간 평균 2.5%가 이어진다면 30일 ÷ 25 = 1.2일이다. 14.4보다 가파르니 Page 대상이다." },
+  { label: "burn rate 150 · 같은 장애의 5분 창", summary: "4.8시간에 바닥", burn: 150, end: "4.8시간", color: "#2563eb", note: "같은 장애를 5분 창으로 재면 15% ÷ 0.1% = 150, 3절의 약 4.8시간과 맞는다. 실제로는 10분에 끝나 3.47%만 썼고, 5분 창 하나로는 Page를 정하지 않는다(6절)." },
 ] as const;
 
 const X0 = 38;
@@ -23,9 +23,9 @@ export default function BurnSlopeViz() {
   return (
     <SceneShell
       eyebrow="budget이 줄어드는 기울기"
-      title="burn rate 는 한 달 budget 이 줄어드는 기울기입니다"
-      description="가로는 30일, 세로는 남은 budget입니다. Page는 사람을 곧바로 호출하는 경보이고 Ticket은 다음 근무일에 볼 일감입니다. 빨간 선이 Page, 회색 선이 Ticket, 파란 선은 5분 창 값입니다."
-      note="각 선은 그 속도가 계속된다고 가정한 연장선입니다."
+      title="burn rate 는 한 달 budget 이 줄어드는 기울기"
+      description="가로는 30일, 세로는 남은 budget이다. Page는 사람을 곧바로 호출하는 경보, Ticket은 다음 근무일에 볼 일감이다. 빨간 선이 Page, 회색 선이 Ticket, 파란 선은 5분 창 값이다."
+      note="각 선은 그 속도가 계속된다고 가정한 연장선이다."
       ariaLabel="burn rate별 남은 budget의 감소 속도"
       scenes={SCENES}
       render={(active) => {

@@ -48,17 +48,17 @@ const SCENES = [
   {
     label: "네 갈래로 나눔",
     summary: "소유 3 = replicas 3",
-    note: "ReplicaSet은 Pod마다 '내가 ownerReferences에 적혀 있나'와 'selector에 맞나'를 봅니다. 둘 다 맞는 Pod만 셉니다. spec이 template과 같은지는 보지 않습니다.",
+    note: "ReplicaSet은 Pod마다 '내가 ownerReferences에 적혀 있나'와 'selector에 맞나'를 보고, 둘 다 맞는 Pod만 센다. spec이 template과 같은지는 보지 않는다.",
   },
   {
     label: "라벨을 바꾸면",
     summary: "release → 소유 2 → 하나 더 생성 → 전체 4",
-    note: "Pod C의 라벨을 app=web-debug로 바꾸면 '소유하지만 selector 불일치'가 되어 ownerReferences가 지워집니다. 소유 Pod가 2이니 차이 −1로 D를 만들어, 클러스터의 Pod는 넷이 됩니다.",
+    note: "Pod C의 라벨을 app=web-debug로 바꾸면 '소유하지만 selector 불일치'가 되어 ownerReferences가 지워진다. 소유 Pod가 2이니 차이 −1로 D를 만들고, 클러스터의 Pod는 넷이 된다.",
   },
   {
     label: "bare Pod를 만들면",
     summary: "adopt → 소유 4 → 1개 삭제",
-    note: "selector에 맞는 라벨로 직접 만든 Pod M은 '고아이고 selector 일치'라 입양됩니다. 소유 4, 차이 +1이므로 하나를 지우는데, 미배치 → Pending → NotReady 순으로 고르므로 Pending인 M이 먼저 지워집니다(M만 Pending이고 A·B·C는 Ready라고 가정).",
+    note: "selector에 맞는 라벨로 직접 만든 Pod M은 '고아이고 selector 일치'라 입양된다. 소유 4, 차이 +1이라 하나를 지우는데, 미배치 → Pending → NotReady 순으로 고르니 Pending인 M이 먼저 지워진다(M만 Pending이고 A·B·C는 Ready라고 가정).",
   },
 ] as const;
 
@@ -99,9 +99,9 @@ export default function ClaimPodsViz() {
   return (
     <SceneShell
       eyebrow="ClaimPods"
-      title="ReplicaSet은 소유와 selector 두 질문으로 Pod를 나누고 개수만 맞춥니다"
-      description="replicas 3, selector app=web인 ReplicaSet 하나입니다. 네 칸은 '이 ReplicaSet이 ownerReferences에 적혀 있나' × 'selector에 맞나'이고, 칩은 Pod입니다. 파랑은 소유된 Pod, 주황은 라벨을 바꾼 Pod, 점선 테두리는 이번 reconcile이 만들거나(파랑) 지우는(빨강, 직접 만든 bare Pod M) Pod입니다. 청록 테두리 칸이 이번 장면에서 Pod가 지나간 갈래입니다."
-      note="장면 2와 3은 따로 일어나는 두 사례입니다. 장면 2의 C는 release 직후 위치이며, 그 뒤 새 Pod D가 소유 칸에 들어옵니다."
+      title="ReplicaSet은 소유와 selector 두 질문으로 Pod를 나누고 개수만 맞춘다"
+      description="replicas 3, selector app=web인 ReplicaSet 하나다. 네 칸은 '이 ReplicaSet이 ownerReferences에 적혀 있나' × 'selector에 맞나'이고, 칩은 Pod다. 파랑은 소유된 Pod, 주황은 라벨을 바꾼 Pod, 점선 테두리는 이번 reconcile이 만들거나(파랑) 지우는(빨강, 직접 만든 bare Pod M) Pod다. 청록 테두리 칸이 이번 장면에서 Pod가 지나간 갈래다."
+      note="장면 2와 3은 따로 일어나는 두 사례다. 장면 2의 C는 release 직후 위치이고, 그 뒤에 새 Pod D가 소유 칸에 들어온다."
       ariaLabel="소유 여부와 selector 일치로 Pod를 나누는 네 갈래와 라벨 변경, bare Pod 입양 사례"
       scenes={SCENES}
       render={(active) => {

@@ -30,7 +30,7 @@ const SCENES: readonly Scene[] = [
     line2: "1.6 > 1.1 → tolerance 밖",
     result: "ceil(1.6 × 4 ready) = 7",
     resultColor: "#dc2626",
-    note: "네 Pod 모두 Ready이고 지표가 있습니다. request 500m 대비 평균 400m(80%)이라 ratio는 1.6이고, 0.9~1.1 밖이므로 ceil(1.6 × 4) = 7로 늘립니다. behavior 기본값은 15초에 max(4개, 100%)까지 허용하므로 한 번에 7이 됩니다.",
+    note: "네 Pod 모두 Ready이고 지표가 있다. request 500m 대비 평균 400m(80%)이라 ratio는 1.6, 0.9~1.1 밖이니 ceil(1.6 × 4) = 7로 늘린다. behavior 기본값이 15초에 max(4개, 100%)까지 허용해서 한 번에 7이 된다.",
   },
   {
     label: "tolerance 안: 유지",
@@ -39,7 +39,7 @@ const SCENES: readonly Scene[] = [
     line2: "0.9 ≤ 1.08 ≤ 1.1 → tolerance 안",
     result: "현재 4 유지",
     resultColor: "#2563eb",
-    note: "목표보다 8% 높지만 ratio 1.08은 0.1 안입니다. 컨트롤러는 아무것도 하지 않습니다. 이 띠가 없으면 지표가 흔들릴 때마다 4 ↔ 5를 오가는 flapping이 생깁니다.",
+    note: "목표보다 8% 높아도 ratio 1.08은 0.1 안이라 컨트롤러는 아무것도 하지 않는다. 이 띠가 없으면 지표가 흔들릴 때마다 4 ↔ 5를 오가는 flapping이 생긴다.",
   },
   {
     label: "unready 보정: 유지",
@@ -48,7 +48,7 @@ const SCENES: readonly Scene[] = [
     line2: "unready를 0%로 넣어 재계산: 270 ÷ 5 = 54% → ratio 1.08",
     result: "tolerance 안 → 5 유지",
     resultColor: "#2563eb",
-    note: "방금 3 → 5로 늘려 d·e가 아직 Ready가 아닙니다. ready 셋만 보면 ratio 1.8이라 또 늘려야 할 것 같지만, 확대 방향일 때 unready Pod를 0%로 넣어 다시 계산하면 54%, ratio 1.08로 tolerance 안입니다. 새 Pod가 뜨기도 전에 더 늘리는 일을 이 보정이 막습니다.",
+    note: "방금 3 → 5로 늘려 d·e는 아직 Ready가 아니다. ready 셋만 보면 ratio 1.8이라 또 늘려야 할 듯하지만, 확대 방향에서 unready Pod를 0%로 넣어 다시 계산하면 54%, ratio 1.08로 tolerance 안이다. 새 Pod가 뜨기도 전에 더 늘리는 일을 이 보정이 막는다.",
   },
   {
     label: "지표 없는 Pod: 축소 완화",
@@ -57,7 +57,7 @@ const SCENES: readonly Scene[] = [
     line2: "missing을 100%로 넣어 재계산: 160 ÷ 4 = 40% → ratio 0.8",
     result: "ceil(0.8 × 4) = 4 → 유지",
     resultColor: "#2563eb",
-    note: "d의 지표가 metrics-server에서 빠졌습니다. 셋만 보면 ratio 0.4라 2개로 줄여야 하지만, 축소 방향에서 지표 없는 Pod는 100%를 쓴다고 가정해 다시 계산하면 ratio 0.8, ceil(0.8 × 4) = 4로 현재와 같습니다. 모르는 Pod 때문에 과감히 줄이지 않습니다.",
+    note: "d의 지표가 metrics-server에서 빠졌다. 셋만 보면 ratio 0.4라 2개로 줄여야 하지만, 축소 방향에서는 지표 없는 Pod가 100%를 쓴다고 가정해 다시 계산한다. 그러면 ratio 0.8, ceil(0.8 × 4) = 4로 현재와 같다. 모르는 Pod 때문에 과감히 줄이지는 않는 것이다.",
   },
   {
     label: "축소 안정화 5분",
@@ -66,7 +66,7 @@ const SCENES: readonly Scene[] = [
     line2: "최근 5분 권고 {7, 7, 6, 3} 의 최댓값 = 7",
     result: "7 유지 (창이 지나야 내려감)",
     resultColor: "#f59e0b",
-    note: "부하가 빠져 이번 계산은 3이지만 stabilizeRecommendation은 최근 5분 권고 가운데 최댓값을 돌려줍니다. 2분 전 권고가 7이었으면 7에 머뭅니다. 부하가 다시 올 때 Pod를 새로 띄우는 비용보다 5분 더 쓰는 비용이 싸다는 선택입니다.",
+    note: "부하가 빠져 이번 계산은 3인데, stabilizeRecommendation은 최근 5분 권고 가운데 최댓값을 돌려준다. 2분 전 권고가 7이었으면 7에 머문다. 부하가 다시 올 때 Pod를 새로 띄우는 비용보다 5분 더 쓰는 비용이 싸다고 본 선택이다.",
   },
   {
     label: "request 없음: 계산 불가",
@@ -75,7 +75,7 @@ const SCENES: readonly Scene[] = [
     line2: "ratio를 만들 분모가 없음",
     result: "스케일 안 함 · FailedGetResourceMetric",
     resultColor: "#94a3b8",
-    note: "Utilization 목표는 requests 대비 비율이라 컨테이너에 CPU request가 없으면 분모가 없습니다. HPA는 ScalingActive=False 조건과 FailedGetResourceMetric 이유를 남기고 아무것도 하지 않습니다. 'HPA가 안 움직인다'의 가장 흔한 원인입니다.",
+    note: "Utilization 목표는 requests 대비 비율이라 컨테이너에 CPU request가 없으면 분모가 없다. HPA는 ScalingActive=False 조건과 FailedGetResourceMetric 이유를 남기고 아무것도 하지 않는다. 'HPA가 안 움직인다'는 말의 가장 흔한 원인이다.",
   },
 ];
 
@@ -89,9 +89,9 @@ export default function HpaCalculatorViz() {
   return (
     <VizFrame
       eyebrow="HPA replica 계산"
-      title="HPA는 ready Pod의 평균 ÷ 목표를 구해 0.9~1.1이면 멈추고, 아니면 올림한 뒤 5분 창으로 축소를 늦춥니다"
-      description="위 칸은 Pod 하나씩의 CPU 사용률(request 500m 대비)입니다. 회색 칸은 아직 Ready가 아니거나 지표가 없는 Pod이고, 아래 세 줄이 그 순간의 계산입니다."
-      note="목표 50%, request 500m, 사용률 값은 가정입니다. 계산 규칙은 Kubernetes v1.37.1 pkg/controller/podautoscaler/replica_calculator.go와 horizontal.go의 기본값을 따릅니다."
+      title="HPA는 ready Pod의 평균 ÷ 목표를 구해 0.9~1.1이면 멈추고, 아니면 올림한 뒤 5분 창으로 축소를 늦춘다"
+      description="위 칸은 Pod 하나씩의 CPU 사용률(request 500m 대비)이다. 회색 칸은 아직 Ready가 아니거나 지표가 없는 Pod이고, 아래 세 줄은 그 순간의 계산."
+      note="목표 50%, request 500m, 사용률 값은 가정이다. 계산 규칙은 Kubernetes v1.37.1 pkg/controller/podautoscaler/replica_calculator.go와 horizontal.go의 기본값을 따른다."
     >
       <div
         id={scenes.playbackId}

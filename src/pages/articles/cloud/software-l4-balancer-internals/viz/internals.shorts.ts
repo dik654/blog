@@ -23,8 +23,8 @@ const CLIENT = (role: string, tone?: ShortTone) => N("client", "클라이언트"
 
 export const SOFT_LB_SHORT: ShortExplainerSpec = {
   id: "software-l4-balancer-internals",
-  tag: "소프트웨어 L4 분산기",
-  question: "분산기가 여러 대일 때 같은 연결은 어떻게 같은 서버로 갈까?",
+  tag: "L4 분산기",
+  question: "어떻게 같은 서버로 가나?",
   scenes: [
     {
       label: "첫 패킷",

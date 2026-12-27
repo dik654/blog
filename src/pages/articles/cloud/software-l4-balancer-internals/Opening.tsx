@@ -3,6 +3,7 @@ import CalculationWalkthrough from "@/components/articles/calculation-walkthroug
 import ContentBoundary from "@/components/articles/content-boundary";
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { SOFT_LB_SHORT } from "./viz/internals.shorts";
+import { LB_ECMP_SHORT, LB_LAYERS_SHORT } from "./viz/sections.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -13,6 +14,7 @@ export default function Opening() {
     <>
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">1. 분산기 한 대를 점검하러 뺐더니 연결이 끊겼다</h2>
+        <ShortExplainer spec={SOFT_LB_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
             VIP 하나 앞에 분산기가 한 대 있다고 하자(설명용 가정이다). 이 한 대는 처리량의 한계이자 고장 나면 서비스가 멈추는 지점이라서 분산기도 여러 대로 늘리고 싶어진다. 그러면 새 질문이 생긴다.
@@ -26,9 +28,6 @@ export default function Opening() {
           <p className="leading-7">
             <Link to="/cs/cloud/l4-l7-load-balancing#l4-vs-l7">L4 분산기가 연결을 넘기는 방식</Link>과 <Link to="/cs/cloud/l4-l7-load-balancing#algorithms">해시로 서버를 고르는 규칙</Link>을 본 독자를 가정한다. 그 둘을 먼저 읽어 두어야 한다.
           </p>
-        </div>
-        <ShortExplainer spec={SOFT_LB_SHORT} />
-        <div className={PROSE}>
           <p className="leading-7">
             그림의 핵심은 두 겹이다. 분산기마다 연결표를 두어 이미 시작한 연결을 지키고, 표에 없는 패킷은 모든 분산기가 똑같이 계산하는 해시 표로 같은 서버를 찾는다.
           </p>
@@ -41,6 +40,7 @@ export default function Opening() {
 
       <section id="ecmp-split" data-teach-level="B" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">2. 분산기 앞의 라우터는 연결을 기억하지 않는다</h2>
+        <ShortExplainer spec={LB_ECMP_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             분산기 여러 대는 같은 VIP를 같은 비용으로 광고하고, 라우터는 ECMP(Equal-Cost Multi-Path, 같은 비용의 경로들에 해시로 나누는 방식)로 패킷을 보낸다. 같은 5-튜플(출발지 주소·포트, 목적지 주소·포트, 프로토콜)의 패킷은 같은 분산기로 간다. 다만 분산기 목록이 그대로일 때만 성립한다.
@@ -74,6 +74,7 @@ export default function Opening() {
 
       <section id="two-layers" data-teach-level="1" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">3. 연결표는 이미 시작한 연결을, 해시 표는 처음 보는 패킷을 맡는다</h2>
+        <ShortExplainer spec={LB_LAYERS_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             분산기는 패킷마다 5-튜플 해시를 계산해 먼저 연결표를 본다. 표에 있으면 기록한 서버로 보내고, 없으면 해시 표에서 서버를 고른 뒤 그 선택을 연결표에 적는다. 연결표는 고정 크기의 해시 표이고 분산기마다 따로 있다.

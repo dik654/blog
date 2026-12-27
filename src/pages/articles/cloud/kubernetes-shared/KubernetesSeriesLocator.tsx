@@ -129,7 +129,7 @@ export function KubernetesMapReturn({ current }: { current: Exclude<KubernetesLe
       <p className="text-[10px] font-bold text-primary">부모 지도에 되돌려 놓기</p>
       <p className="mt-2 break-keep text-base font-bold leading-7 text-foreground">{node.closure}</p>
       <p className="mt-2 text-xs leading-6 text-muted-foreground">
-        이 사실은 <strong className="text-foreground">{group.name}</strong> 영역에서 확인한 결과입니다. 다른 메커니즘이나 실제 장애 진단은 부모 지도에서 갈라집니다.
+        이 사실은 <strong className="text-foreground">{group.name}</strong> 영역에서 확인한 결과다. 다른 메커니즘이나 실제 장애 진단은 부모 지도에서 갈라진다.
       </p>
       <Link to={group.parentHref} className="mt-3 inline-flex min-h-11 items-center border-b border-border text-xs font-semibold hover:border-primary hover:text-primary">
         {group.parentLabel}로 돌아가기 <span className="ml-1" aria-hidden="true">↗</span>

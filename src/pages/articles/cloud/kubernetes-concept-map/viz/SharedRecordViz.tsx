@@ -3,7 +3,7 @@ import SceneShell from "./SceneShell";
 /**
  * 본문 대응: #overview 둘째 문단 — 프로그램들은 서로 명령을 보내지 않고 API 리소스를 읽고 결과를 다시 기록한다.
  * 왼쪽 = API에 저장된 기록 다섯 줄, 오른쪽 = 그 기록을 읽고 쓰는 주체.
- * 장면 i에서 주체 i는 기록 i−1을 읽고(점선) 기록 i를 씁니다(실선). 주체끼리 잇는 선은 없습니다.
+ * 장면 i에서 주체 i는 기록 i−1을 읽고(점선) 기록 i를 쓴다(실선). 주체끼리 잇는 선은 없다.
  */
 const RECORDS = [
   "Deployment · replicas 3",
@@ -25,27 +25,27 @@ const SCENES = [
   {
     label: "원하는 상태 저장",
     summary: "쓰기: replicas 3",
-    note: "Pod 2개가 돌던 Deployment에 대해 사용자는 replicas: 3이라는 원하는 상태를 API에 저장할 뿐입니다. 이 시점에는 세 번째 Pod 객체도, 실행할 Node도, 요청 주소도 아직 기록되어 있지 않습니다.",
+    note: "Pod 2개가 돌던 Deployment에 대해 사용자가 하는 일은 replicas: 3이라는 원하는 상태를 API에 저장하는 것뿐이다. 이 시점에는 세 번째 Pod 객체도, 실행할 Node도, 요청 주소도 아직 기록되어 있지 않다.",
   },
   {
     label: "controller가 Pod 객체를 기록",
     summary: "읽기 replicas 3 → 쓰기 세 번째 Pod",
-    note: "controller는 원하는 상태와 현재 상태의 차이를 반복해서 줄이는 프로그램입니다. 목표 3개와 존재하는 Pod 2개의 차이를 읽고 세 번째 Pod 객체를 기록합니다. 어느 Node에서 돌지는 아직 비어 있습니다.",
+    note: "controller는 원하는 상태와 현재 상태의 차이를 반복해서 줄이는 프로그램이다. 목표 3개와 존재하는 Pod 2개의 차이를 읽고 세 번째 Pod 객체를 기록하는데, 어느 Node에서 돌지는 아직 비어 있다.",
   },
   {
     label: "scheduler가 Node 이름을 기록",
     summary: "읽기 세 번째 Pod → 쓰기 nodeName",
-    note: "scheduler는 Pod를 실행할 Node를 고르는 프로그램입니다. Node가 비어 있는 세 번째 Pod를 읽고 고른 Node 이름을 그 Pod에 적습니다. controller에게 명령을 받은 것이 아니라 기록을 보고 움직였습니다.",
+    note: "scheduler는 Pod를 실행할 Node를 고르는 프로그램이다. Node가 비어 있는 세 번째 Pod를 읽고 고른 Node 이름을 그 Pod에 적는다. controller에게 명령을 받은 것이 아니라 기록을 보고 움직인 셈이다.",
   },
   {
     label: "kubelet이 실행 결과를 기록",
     summary: "읽기 nodeName → 쓰기 Ready",
-    note: "kubelet은 각 Node에서 컨테이너·네트워크·볼륨을 준비하는 프로그램입니다. 자기 Node 이름이 적힌 세 번째 Pod를 읽고 실행을 준비한 뒤, 준비 검사 결과를 Pod 상태로 기록합니다.",
+    note: "kubelet은 각 Node에서 컨테이너·네트워크·볼륨을 준비하는 프로그램이다. 자기 Node 이름이 적힌 세 번째 Pod를 읽고 실행을 준비한 뒤, 준비 검사 결과를 Pod 상태로 기록한다.",
   },
   {
     label: "요청 후보에 주소를 기록",
     summary: "읽기 Ready → 쓰기 주소",
-    note: "EndpointSlice controller는 준비 검사를 통과한 세 번째 Pod의 주소를 요청 후보 기록에 넣습니다. 실제 요청은 Node의 데이터 경로가 전달합니다. 네 프로그램 모두 서로에게 직접 명령하지 않고 같은 기록을 읽고 썼습니다.",
+    note: "EndpointSlice controller는 준비 검사를 통과한 세 번째 Pod의 주소를 요청 후보 기록에 넣고, 실제 요청은 Node의 데이터 경로가 전달한다. 네 프로그램 모두 서로에게 직접 명령하지 않고 같은 기록을 읽고 썼다.",
   },
 ] as const;
 
@@ -61,8 +61,8 @@ export default function SharedRecordViz() {
   return (
     <SceneShell
       eyebrow="공용 기록"
-      title="프로그램끼리 명령을 주고받지 않고 같은 기록을 읽고 씁니다"
-      description="왼쪽은 API server에 저장된 기록, 오른쪽은 그 기록을 바꾸는 주체입니다. 점선은 읽기, 실선은 쓰기입니다. 오른쪽 주체끼리 직접 잇는 선은 없습니다."
+      title="프로그램끼리 명령을 주고받지 않고 같은 기록을 읽고 쓴다"
+      description="왼쪽은 API server에 저장된 기록, 오른쪽은 그 기록을 바꾸는 주체다. 점선은 읽기, 실선은 쓰기이며, 오른쪽 주체끼리 직접 잇는 선은 없다."
       ariaLabel="사용자, controller, scheduler, kubelet, EndpointSlice controller가 API 기록을 차례로 읽고 쓰는 과정"
       scenes={SCENES}
       render={(active) => (

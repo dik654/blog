@@ -8,11 +8,11 @@ import SceneShell from "./SceneShell";
  * 막대 길이는 크기를 정하지 않은 모양용 가정이며 눈금이 없습니다.
  */
 const SCENES = [
-  { label: "limit이 memory.max가 됨", summary: "kubelet이 그대로 씀", app: 0.5, cache: 0.28, killed: false, restarted: false, node: false, note: "kubelet은 memory limit 값을 컨테이너 cgroup의 memory.max에 그대로 씁니다. 그 뒤로 이 선을 지키는 것은 Kubernetes가 아니라 커널입니다. 막대에는 프로세스가 쓰는 메모리와 그 cgroup에 잡힌 page cache(파일을 읽고 쓰며 커널이 메모리에 남겨 둔 사본)가 함께 들어 있습니다." },
-  { label: "선에 닿음", summary: "먼저 page cache 회수", app: 0.82, cache: 0.18, killed: false, restarted: false, node: false, note: "사용량이 memory.max에 닿으면 커널은 먼저 이 cgroup의 page cache를 회수합니다. 공식 문서는 이 집행을 reactively라고 적습니다. 커널이 메모리 압력을 감지했을 때만 죽이므로 닿는 순간 바로 죽지 않을 수 있습니다." },
-  { label: "회수할 것이 없음", summary: "cgroup 안 OOM killer → SIGKILL", app: 1, cache: 0, killed: true, restarted: false, node: false, note: "회수할 page cache가 없으면 커널은 이 cgroup 안에서 OOM killer를 불러 프로세스 하나에 SIGKILL을 보냅니다. oom.group이 켜져 있으면 cgroup 안의 프로세스 전부가 대상입니다. 그림은 OOM killer가 주 프로세스를 골랐다고 가정했습니다. CPU limit처럼 다음 주기까지 멈췄다 이어 가는 일은 없습니다." },
-  { label: "exit 137 · OOMKilled", summary: "restartPolicy에 따라 다시 뜸", app: 0.22, cache: 0.08, killed: true, restarted: true, node: false, note: "주 프로세스가 죽으면 컨테이너는 exit code 137, reason OOMKilled로 끝나고 restartPolicy에 따라 같은 Pod 안에서 다시 뜹니다. 확인할 곳은 lastState.terminated.reason, memory.events의 oom_kill, dmesg의 'Memory cgroup out of memory' 줄입니다." },
-  { label: "노드 전체가 모자람", summary: "limit 안이어도 전역 OOM 후보", app: 0.6, cache: 0.12, killed: false, restarted: false, node: true, note: "자기 memory.max 아래에 있어도 노드 전체 메모리가 모자라면 이 컨테이너는 전역 OOM의 후보가 됩니다. 그 전에 노드의 memory.available이 eviction 하한 아래로 내려가면 8절의 kubelet eviction 경로가 먼저 열립니다." },
+  { label: "limit이 memory.max가 됨", summary: "kubelet이 그대로 씀", app: 0.5, cache: 0.28, killed: false, restarted: false, node: false, note: "kubelet은 memory limit 값을 컨테이너 cgroup의 memory.max에 그대로 쓰고, 그 뒤로 이 선을 지키는 것은 Kubernetes가 아니라 커널이다. 막대에는 프로세스가 쓰는 메모리와 그 cgroup에 잡힌 page cache(파일을 읽고 쓰며 커널이 메모리에 남겨 둔 사본)가 함께 들어 있다." },
+  { label: "선에 닿음", summary: "먼저 page cache 회수", app: 0.82, cache: 0.18, killed: false, restarted: false, node: false, note: "사용량이 memory.max에 닿으면 커널은 먼저 이 cgroup의 page cache를 회수한다. 공식 문서는 이 집행을 reactively라고 적는다. 커널이 메모리 압력을 감지했을 때만 죽이니, 닿는 순간 바로 죽지는 않을 수 있다." },
+  { label: "회수할 것이 없음", summary: "cgroup 안 OOM killer → SIGKILL", app: 1, cache: 0, killed: true, restarted: false, node: false, note: "회수할 page cache가 없으면 커널은 이 cgroup 안에서 OOM killer를 불러 프로세스 하나에 SIGKILL을 보낸다. oom.group이 켜져 있으면 cgroup 안의 프로세스 전부가 대상이다. 그림은 OOM killer가 주 프로세스를 골랐다고 가정했다. CPU limit처럼 다음 주기까지 멈췄다 이어 가는 일은 없다." },
+  { label: "exit 137 · OOMKilled", summary: "restartPolicy에 따라 다시 뜸", app: 0.22, cache: 0.08, killed: true, restarted: true, node: false, note: "주 프로세스가 죽으면 컨테이너는 exit code 137, reason OOMKilled로 끝나고 restartPolicy에 따라 같은 Pod 안에서 다시 뜬다. 확인할 곳은 lastState.terminated.reason, memory.events의 oom_kill, dmesg의 'Memory cgroup out of memory' 줄." },
+  { label: "노드 전체가 모자람", summary: "limit 안이어도 전역 OOM 후보", app: 0.6, cache: 0.12, killed: false, restarted: false, node: true, note: "자기 memory.max 아래에 있어도 노드 전체 메모리가 모자라면 이 컨테이너는 전역 OOM의 후보가 된다. 그 전에 노드의 memory.available이 eviction 하한 아래로 내려가면 8절의 kubelet eviction 경로가 먼저 열린다." },
 ] as const;
 
 const W = 360;
@@ -27,9 +27,9 @@ export default function MemoryLimitPathViz() {
   return (
     <SceneShell
       eyebrow="memory limit 집행"
-      title="memory.max에 닿으면 회수부터 하고, 회수할 것이 없으면 죽입니다"
-      description="막대 하나가 컨테이너 하나의 cgroup 메모리이고 세로 실선이 memory.max입니다. 막대 길이는 순서를 보이려는 모양일 뿐 실제 크기가 아닙니다(가정)."
-      note="5번 장면의 노드 막대도 크기가 아니라 관계만 그렸습니다. 점수 계산과 희생자 선택은 리눅스 메모리 글이 맡습니다."
+      title="memory.max에 닿으면 회수가 먼저, 회수할 것이 없으면 종료"
+      description="막대 하나가 컨테이너 하나의 cgroup 메모리이고 세로 실선이 memory.max다. 막대 길이는 순서를 보이려는 모양일 뿐 실제 크기가 아니다(가정)."
+      note="5번 장면의 노드 막대도 크기가 아니라 관계만 그렸다. 점수 계산과 희생자 선택은 리눅스 메모리 글에서 다룬다."
       ariaLabel="memory limit에 닿은 컨테이너가 회수, OOM kill, 재시작으로 가는 순서"
       scenes={SCENES}
       render={(active) => {

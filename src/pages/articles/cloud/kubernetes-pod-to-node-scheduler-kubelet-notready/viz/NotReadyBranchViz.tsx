@@ -29,17 +29,17 @@ const CASES = [
 ] as const;
 
 const SCENES = [
-  { label: "같은 NotReady", summary: "Ready가 True가 아님", note: "kubectl get nodes의 NotReady는 Ready 조건이 True가 아니라는 뜻 하나입니다. 이 단어만으로는 어느 쪽 경우인지 알 수 없습니다." },
-  { label: "False 쪽", summary: "kubelet이 스스로 보고", note: "kubelet이 살아서 False를 보고한 경우입니다. 이때는 노드에 들어가 kubelet 로그와 런타임 상태를 봅니다." },
-  { label: "Unknown 쪽", summary: "컨트롤러가 대신 적음", note: "보고가 끊겨 컨트롤러가 Unknown을 적은 경우입니다. message는 'Kubelet stopped posting node status.'입니다. 노드 자체 또는 네트워크를 의심합니다." },
+  { label: "같은 NotReady", summary: "Ready가 True가 아님", note: "kubectl get nodes의 NotReady는 Ready 조건이 True가 아니라는 뜻 하나라서, 이 단어만 보고는 어느 쪽인지 알 수 없다." },
+  { label: "False 쪽", summary: "kubelet이 스스로 보고", note: "kubelet이 살아서 False를 보고한 경우다. 이때는 노드에 들어가 kubelet 로그와 런타임 상태를 본다." },
+  { label: "Unknown 쪽", summary: "컨트롤러가 대신 적음", note: "보고가 끊겨 컨트롤러가 Unknown을 적은 경우로, message는 'Kubelet stopped posting node status.'다. 노드 자체나 네트워크를 의심한다." },
 ] as const;
 
 export default function NotReadyBranchViz() {
   return (
     <SceneShell
       eyebrow="NotReady가 묶는 두 경우"
-      title="NotReady 한 단어 아래에 진단이 다른 두 갈래가 있습니다"
-      description="위 칸이 kubectl이 보여 주는 값이고, 아래 두 갈래가 그 값이 만들어진 경로입니다. 어느 쪽이든 taint 이름까지 달라집니다."
+      title="NotReady 한 단어 아래에 진단이 다른 두 갈래"
+      description="위 칸이 kubectl이 보여 주는 값이고, 아래 두 갈래가 그 값이 만들어진 경로다. 어느 쪽이냐에 따라 taint 이름까지 달라진다."
       ariaLabel="NotReady가 Ready False와 Ready Unknown 두 경우로 갈리는 분기"
       scenes={SCENES}
       render={(active) => (

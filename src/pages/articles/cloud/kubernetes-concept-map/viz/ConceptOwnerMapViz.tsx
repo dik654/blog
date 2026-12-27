@@ -23,7 +23,7 @@ const STAGES: readonly JourneyStage[] = [
     title: "요청 저장",
     compact: "API server",
     component: "API server · etcd",
-    change: "replicas: 3을 검증한 뒤 Deployment의 원하는 상태로 저장합니다.",
+    change: "replicas: 3을 검증한 뒤 Deployment의 원하는 상태로 저장한다.",
     evidence: "저장된 spec · generation · resourceVersion",
     failure: "Forbidden · Invalid · admission 거부",
     href: "/cs/cloud/kubernetes-request-path-and-cka#overview",
@@ -34,7 +34,7 @@ const STAGES: readonly JourneyStage[] = [
     title: "Pod 객체 생성",
     compact: "Controller",
     component: "Deployment · ReplicaSet controller",
-    change: "replicas를 2에서 3으로 늘린 뒤, 존재하는 Pod 두 개와 목표 세 개의 차이를 보고 새 Pod 객체를 만듭니다.",
+    change: "replicas를 2에서 3으로 늘린 뒤, 존재하는 Pod 두 개와 목표 세 개의 차이를 보고 새 Pod 객체를 만든다.",
     evidence: "ownerReferences · observedGeneration · replicas",
     failure: "FailedCreate · quota · 잘못된 Pod template",
     href: "/cs/cloud/kubernetes-controllers-reconcile-deployment-job#overview",
@@ -45,7 +45,7 @@ const STAGES: readonly JourneyStage[] = [
     title: "Node 선택",
     compact: "Scheduler",
     component: "Scheduler",
-    change: "requests, taint, affinity, volume 조건을 통과한 Node에 Pod를 binding합니다.",
+    change: "requests, taint, affinity, volume 조건을 통과한 Node에 Pod를 binding한다.",
     evidence: "PodScheduled=True · spec.nodeName",
     failure: "FailedScheduling · Insufficient cpu",
     href: "/cs/cloud/kubernetes-pod-to-node-scheduler-kubelet-notready#overview",
@@ -56,7 +56,7 @@ const STAGES: readonly JourneyStage[] = [
     title: "실행 준비",
     compact: "kubelet",
     component: "kubelet · CRI · CNI · CSI",
-    change: "컨테이너를 시작하고 Pod IP와 볼륨을 붙인 뒤 readiness를 반복합니다.",
+    change: "컨테이너를 시작하고 Pod IP와 볼륨을 붙인 뒤 readiness를 반복한다.",
     evidence: "Pod IP · mount · containerStatuses · Ready",
     failure: "ImagePullBackOff · FailedMount · CrashLoopBackOff",
     href: "/cs/cloud/kubernetes-pod-states-crashloop-probes-events#overview",
@@ -67,7 +67,7 @@ const STAGES: readonly JourneyStage[] = [
     title: "사용자 요청 전달",
     compact: "데이터 경로",
     component: "EndpointSlice controller · kube-proxy 또는 대체 데이터 경로",
-    change: "Ready가 된 Pod 주소를 요청 대상에 넣고 checkout 요청을 전달합니다.",
+    change: "Ready가 된 Pod 주소를 요청 대상에 넣고 checkout 요청을 전달한다.",
     evidence: "ready endpoint · 실제 성공률 · p95 지연",
     failure: "endpoint 누락 · DNS · route · policy 오류",
     href: "/cs/cloud/kubernetes-network-packet-path#overview",
@@ -79,7 +79,7 @@ const SCENE_TEXT = [
   {
     title: "checkout Pod 세 개가 사용자 요청을 받을 때까지",
     component: "API server부터 Node 데이터 경로까지",
-    body: "원하는 상태를 저장하는 일, Pod 객체를 만드는 일, Node를 고르는 일, 실제로 실행하는 일, 사용자 요청을 전달하는 일이 서로 다른 프로그램에 나뉘어 있습니다. 모두 API 리소스를 읽고 자신의 결과를 다시 기록합니다.",
+    body: "원하는 상태를 저장하는 일, Pod 객체를 만드는 일, Node를 고르는 일, 실제로 실행하는 일, 사용자 요청을 전달하는 일이 서로 다른 프로그램에 나뉘어 있다. 모두 API 리소스를 읽고 자신의 결과를 다시 기록하는 식이다.",
     evidence: "목표 3개 · Ready 2개 · Pod당 35 req/s",
     failure: "계획 105 req/s → 실제 70 req/s → 20 req/s 부족",
     href: "/cs/cloud/kubernetes-request-path-and-cka#overview",
@@ -196,8 +196,8 @@ export default function ConceptOwnerMapViz() {
     <VizFrame
       eyebrow="Pod journey"
       title="세 번째 checkout Pod가 사용자 요청을 받을 때까지"
-      description="장면마다 바뀌는 것은 담당 프로그램, API에 남는 성공 증거, 그 자리에서 보이는 대표 실패입니다. 박스 위치는 움직이지 않습니다."
-      note="수치는 동작을 설명하기 위한 가정입니다. 각 단계의 기본값과 소스 근거는 연결된 글에서 확인합니다."
+      description="장면마다 바뀌는 것은 담당 프로그램, API에 남는 성공 증거, 그 자리에서 보이는 대표 실패다. 박스 위치는 움직이지 않는다."
+      note="수치는 동작을 설명하기 위한 가정이다. 각 단계의 기본값과 소스 근거는 연결된 글에서 확인한다."
     >
       <div
         id={scenes.playbackId}

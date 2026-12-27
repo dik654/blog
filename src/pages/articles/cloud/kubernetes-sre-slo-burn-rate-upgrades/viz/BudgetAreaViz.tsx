@@ -5,10 +5,10 @@ import SceneShell from "./SceneShell";
  * 14.4 × 1 ÷ 720 = 2%, 6 × 6 ÷ 720 = 5%, 1 × 72 ÷ 720 = 10%, 25 × 1 ÷ 720 = 3.47%.
  */
 const SCENES = [
-  { label: "1시간 창 · budget 2%", summary: "0.02 × 720 ÷ 1 = 14.4배", burn: 14.4, hours: 1, used: 2, color: "#dc2626", note: "좁은 창에서 같은 넓이를 만들려면 높이가 커야 합니다. 1시간에 2%를 쓰려면 허용 속도의 14.4배로 태워야 합니다." },
-  { label: "6시간 창 · budget 5%", summary: "0.05 × 720 ÷ 6 = 6배", burn: 6, hours: 6, used: 5, color: "#dc2626", note: "창이 여섯 배 넓어졌으므로 높이는 6배로 낮아도 넓이가 5%까지 커집니다." },
-  { label: "3일 창 · budget 10%", summary: "0.10 × 720 ÷ 72 = 1배", burn: 1, hours: 72, used: 10, color: "#475569", note: "72시간은 720시간의 10분의 1이므로 허용 속도 그대로 태워도 budget 10%가 됩니다." },
-  { label: "우리 장애의 1시간 창", summary: "25 × 1 ÷ 720 = 3.47%", burn: 25, hours: 1, used: 3.47, color: "#2563eb", note: "1시간 창의 burn rate 25는 당직자를 호출하는 Page의 문턱, 점선 14.4보다 높습니다. 넓이도 2%를 넘는 3.47%로, 3절에서 요청 수로 센 값과 같습니다." },
+  { label: "1시간 창 · budget 2%", summary: "0.02 × 720 ÷ 1 = 14.4배", burn: 14.4, hours: 1, used: 2, color: "#dc2626", note: "좁은 창에서 같은 넓이를 만들려면 높이가 커야 해서, 1시간에 2%를 쓰려면 허용 속도의 14.4배로 태워야 한다." },
+  { label: "6시간 창 · budget 5%", summary: "0.05 × 720 ÷ 6 = 6배", burn: 6, hours: 6, used: 5, color: "#dc2626", note: "창이 여섯 배 넓어졌으니 높이는 6배로 낮아도 넓이가 5%까지 커진다." },
+  { label: "3일 창 · budget 10%", summary: "0.10 × 720 ÷ 72 = 1배", burn: 1, hours: 72, used: 10, color: "#475569", note: "72시간은 720시간의 10분의 1이라 허용 속도 그대로 태워도 budget 10%가 된다." },
+  { label: "우리 장애의 1시간 창", summary: "25 × 1 ÷ 720 = 3.47%", burn: 25, hours: 1, used: 3.47, color: "#2563eb", note: "1시간 창의 burn rate 25는 당직자를 호출하는 Page의 문턱, 점선 14.4보다 높다. 넓이도 2%를 넘는 3.47%로, 3절에서 요청 수로 센 값과 같다." },
 ] as const;
 
 const X0 = 34;
@@ -23,8 +23,8 @@ export default function BudgetAreaViz() {
   return (
     <SceneShell
       eyebrow="넓이로 읽는 소비량"
-      title="높이 곱하기 폭이 창 안에서 쓴 budget 입니다"
-      description="가로는 경보 창(평균을 내는 시간) 길이, 세로는 burn rate입니다. 직사각형 넓이가 그 창에서 쓴 budget이고, burn rate 1로 720시간을 채운 넓이가 budget 100%입니다. 쓸 비율을 먼저 정하면 높이가 정해집니다."
+      title="높이 곱하기 폭이 창 안에서 쓴 budget"
+      description="가로는 경보 창(평균을 내는 시간) 길이, 세로는 burn rate다. 직사각형 넓이가 그 창에서 쓴 budget이고, burn rate 1로 720시간을 채운 넓이가 budget 100%다. 쓸 비율을 먼저 정하면 높이가 따라 정해진다."
       ariaLabel="burn rate와 창 길이의 곱으로 계산한 budget 소비"
       scenes={SCENES}
       render={(active) => {

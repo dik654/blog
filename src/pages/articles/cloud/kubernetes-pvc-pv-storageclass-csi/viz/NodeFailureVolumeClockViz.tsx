@@ -5,7 +5,7 @@ import VizFrame from "@/components/viz/VizFrame";
 
 /**
  * 노드가 죽은 뒤 RWO 볼륨이 새 노드의 Pod를 따라가기까지의 시계를 그린다.
- * 한 mechanism: 노드 판정(50s) → toleration(300s) → Pod 재생성 → Multi-Attach 대기 → 6분 뒤 forceDetach(노드가 unhealthy일 때만) → attach·stage·publish.
+ * 한 mechanism: 노드 판정(50s) → toleration(300s) → Pod Terminating → 운영자 강제 삭제(가정) → Pod 재생성 → Multi-Attach 대기 → 6분 뒤 forceDetach(노드가 unhealthy일 때만) → attach·stage·publish.
  * 수치는 v1.37.1 기본값(NodeMonitorGracePeriod 50s, DefaultTolerationSeconds 300s, ReconcilerMaxWaitForUnmountDuration 6m)의 합이며 실측이 아니다.
  */
 interface Scene {
@@ -20,12 +20,12 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "kubelet 멈춤", t: "t = 0", pos: 0, volumeOn: "a", mountedByNode: true, healthy: true, podB: "—", note: "(가정) worker-a의 kubelet이 멈췄습니다. 10초마다 오던 Lease 갱신이 끊기지만 노드는 아직 Ready로 보이고, 볼륨은 worker-a에 attach·mount된 채입니다." },
-  { label: "Ready=Unknown", t: "t ≈ 50 s", pos: 7, volumeOn: "a", mountedByNode: true, healthy: false, podB: "—", note: "NodeMonitorGracePeriod 50초가 지나 node lifecycle 컨트롤러가 Ready를 Unknown으로 바꾸고 unreachable taint를 답니다. 모든 Pod가 기본으로 가진 toleration 300초가 흐르기 시작합니다." },
-  { label: "새 Pod · Multi-Attach", t: "t ≈ 350 s", pos: 49, volumeOn: "a", mountedByNode: true, healthy: false, podB: "ContainerCreating", note: "toleration이 끝나 Pod가 삭제되고 컨트롤러가 worker-b에 새 Pod를 만듭니다. A/D 컨트롤러의 desired state는 b인데 actual state는 'a에 attach, 아직 mount 중'이라 detach를 건너뛰고, 새 Pod에는 Multi-Attach 경고가 남습니다. 이 순간 detach 요청 시각이 기록됩니다." },
-  { label: "6분 뒤 forceDetach", t: "t ≈ 710 s", pos: 100, volumeOn: "a→b", mountedByNode: true, healthy: false, podB: "ContainerCreating", note: "detach 요청 뒤 6분이 지났고 노드가 unhealthy이므로 forceDetach가 참이 됩니다. '아직 mount 중'이라는 보고를 무시하고 안전 확인 없이 worker-a에서 떼어 냅니다. 노드가 건강했다면 6분이 지나도 이 줄은 실행되지 않습니다." },
-  { label: "attach·stage·publish", t: "t ≈ 710 s + α", pos: 100, volumeOn: "b", mountedByNode: true, healthy: false, podB: "Running", note: "worker-b에 VolumeAttachment가 만들어지고 external-attacher가 붙인 뒤 kubelet이 NodeStage·NodePublish를 마치면 Pod가 Running입니다. 노드 장애부터 여기까지 기본값만으로 약 12분이며 드라이버의 attach 시간 α가 더해집니다." },
-  { label: "out-of-service 지름길", t: "운영자 개입", pos: 49, volumeOn: "b", mountedByNode: true, healthy: false, podB: "Running", note: "노드가 확실히 꺼졌다고 아는 운영자가 node.kubernetes.io/out-of-service=nodeshutdown:NoExecute taint를 달면 mount 보고를 무시하고 바로 detach합니다. 6분을 기다리지 않는 대신 노드가 살아 있다면 두 노드가 같은 디스크에 쓸 위험을 운영자가 집니다." },
+  { label: "kubelet 멈춤", t: "t = 0", pos: 0, volumeOn: "a", mountedByNode: true, healthy: true, podB: "—", note: "(가정) worker-a의 kubelet이 멈춘다. 10초마다 오던 Lease 갱신이 끊겨도 노드는 아직 Ready로 보이고, 볼륨은 worker-a에 attach·mount된 채다." },
+  { label: "Ready=Unknown", t: "t ≈ 50 s", pos: 7, volumeOn: "a", mountedByNode: true, healthy: false, podB: "—", note: "NodeMonitorGracePeriod 50초가 지나면 node lifecycle 컨트롤러가 Ready를 Unknown으로 바꾸고 unreachable taint를 단다. 이때부터 모든 Pod가 기본으로 가진 toleration 300초가 흐른다." },
+  { label: "강제 삭제 · Multi-Attach", t: "t ≈ 350 s", pos: 49, volumeOn: "a", mountedByNode: true, healthy: false, podB: "ContainerCreating", note: "toleration이 끝나도 StatefulSet Pod는 Terminating에 남고 새 Pod는 생기지 않는다. (가정) 운영자가 이때 강제 삭제하면 새 Pod가 worker-b에 간다. A/D 컨트롤러는 'a에 attach, 아직 mount 중'이라 detach를 건너뛰어 Multi-Attach 경고가 남고, detach 요청 시각을 기록한다." },
+  { label: "6분 뒤 forceDetach", t: "t ≈ 710 s", pos: 100, volumeOn: "a→b", mountedByNode: true, healthy: false, podB: "ContainerCreating", note: "detach 요청 뒤 6분이 지났고 노드가 unhealthy라 forceDetach가 참이 된다. '아직 mount 중'이라는 보고를 무시하고 안전 확인 없이 worker-a에서 떼어 낸다. 건강한 노드였다면 6분이 지나도 이 줄은 실행되지 않는다." },
+  { label: "attach·stage·publish", t: "t ≈ 710 s + α", pos: 100, volumeOn: "b", mountedByNode: true, healthy: false, podB: "Running", note: "worker-b에 VolumeAttachment가 생겨 external-attacher가 붙이고 kubelet이 NodeStage·NodePublish를 마치면 Pod는 Running이 된다. 350초에 강제 삭제했다면 노드 장애부터 여기까지 약 12분이고, 드라이버의 attach 시간 α가 더 붙는다." },
+  { label: "out-of-service 지름길", t: "운영자 개입", pos: 49, volumeOn: "b", mountedByNode: true, healthy: false, podB: "Running", note: "노드가 확실히 꺼졌다고 아는 운영자가 node.kubernetes.io/out-of-service=nodeshutdown:NoExecute taint를 달면 Pod가 강제 삭제되고, mount 보고를 무시한 채 곧장 detach한다. 6분을 기다리지 않는 대신, 노드가 살아 있었다면 두 노드가 같은 디스크에 쓸 위험은 운영자 몫이다." },
 ];
 
 const MARKS = [
@@ -66,9 +66,9 @@ export default function NodeFailureVolumeClockViz() {
   return (
     <VizFrame
       eyebrow="노드 장애와 RWO 볼륨의 시계"
-      title="볼륨은 Pod를 바로 따라가지 못하고, 노드가 unhealthy일 때만 6분 뒤 강제로 떼어집니다"
-      description="위 막대는 노드 장애 뒤 흐른 시간, 아래 두 상자는 attach-detach 컨트롤러가 보는 두 노드의 상태입니다. MountedByNode는 죽은 노드가 마지막으로 보고한 값이 그대로 남습니다."
-      note="50 s·300 s·6 min은 kube-controller-manager·kube-apiserver admission·attach-detach 컨트롤러의 기본값입니다. 합산 시각은 가정이고 실측이 아닙니다."
+      title="Pod를 바로 따라가지 못하는 볼륨, 강제 분리는 unhealthy 노드에서 6분 뒤"
+      description="위 막대는 노드 장애 뒤 흐른 시간, 아래 두 상자는 attach-detach 컨트롤러가 보는 두 노드의 상태다. MountedByNode에는 죽은 노드가 마지막으로 보고한 값이 그대로 남는다."
+      note="50 s·300 s·6 min은 kube-controller-manager·kube-apiserver admission·attach-detach 컨트롤러의 기본값이다. 350초의 Pod 강제 삭제와 합산 시각은 가정이며 실측이 아니다."
     >
       <div
         id={scenes.playbackId}

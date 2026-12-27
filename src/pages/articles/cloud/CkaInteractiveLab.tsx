@@ -30,13 +30,13 @@ const scenarios: readonly Scenario[] = [
   {
     id: "scheduling",
     domain: "Workloads & Scheduling",
-    title: "Pending Pod의 첫 실패 전환을 복구하세요",
+    title: "Pending Pod의 첫 실패 전환 복구하기",
     timeboxMinutes: 8,
-    task: "shop namespace의 checkout Deployment는 replica 3개를 원하지만 2개만 Ready입니다. 원인을 증거로 확인하고, CPU request를 250m·memory request를 256Mi로 고쳐 3개가 모두 Ready가 되게 하세요.",
-    acceptance: ["올바른 context를 확인했습니다.", "PodScheduled=False의 원인을 확인했습니다.", "Deployment request를 수정했습니다.", "rollout이 완료됐음을 검증했습니다."],
+    task: "shop namespace의 checkout Deployment는 replica 3개를 원하지만 2개만 Ready다. 원인을 증거로 확인하고, CPU request를 250m·memory request를 256Mi로 고쳐 3개가 모두 Ready가 되게 해 보자.",
+    acceptance: ["올바른 context를 확인했다.", "PodScheduled=False의 원인을 확인했다.", "Deployment request를 수정했다.", "rollout이 완료됐음을 검증했다."],
     hints: [
-      "아직 nodeName이 없는 Pod라면 container log보다 scheduling condition과 event를 먼저 봅니다.",
-      "get pods로 Pending Pod 이름을 찾고 describe로 Unschedulable message를 읽습니다.",
+      "아직 nodeName이 없는 Pod라면 container log보다 scheduling condition과 event가 먼저다.",
+      "get pods로 Pending Pod 이름을 찾고 describe로 Unschedulable message를 읽어 보자.",
       "진단 예: kubectl -n shop describe pod checkout-7d8f-pending",
     ],
     requiredEvidence: ["context", "diagnosis", "fix", "verify"],
@@ -44,13 +44,13 @@ const scenarios: readonly Scenario[] = [
   {
     id: "service",
     domain: "Services & Networking",
-    title: "Ready Pod가 있는데 Service가 503인 원인을 찾으세요",
+    title: "Ready Pod가 있는데 왜 Service는 503일까?",
     timeboxMinutes: 8,
-    task: "shop namespace의 checkout Pod 세 개는 Ready지만 Service 요청은 503입니다. Service selector와 Pod label을 대조해 endpoint를 복구하고 health request가 성공하게 하세요.",
-    acceptance: ["현재 context를 확인했습니다.", "Service selector와 Pod label의 불일치를 증명했습니다.", "selector를 app=checkout으로 수정했습니다.", "EndpointSlice에 주소 세 개가 생겼음을 확인했습니다.", "실제 health request를 검증했습니다."],
+    task: "shop namespace의 checkout Pod 세 개는 Ready지만 Service 요청은 503이다. Service selector와 Pod label을 대조해 endpoint를 복구하고 health request가 성공하게 해 보자.",
+    acceptance: ["현재 context를 확인했다.", "Service selector와 Pod label의 불일치를 증명했다.", "selector를 app=checkout으로 수정했다.", "EndpointSlice에 주소 세 개가 생겼음을 확인했다.", "실제 health request를 검증했다."],
     hints: [
-      "Running·Ready는 Pod 상태입니다. Service가 그 Pod를 선택했다는 뜻은 아닙니다.",
-      "Service YAML, Pod label, EndpointSlice를 같은 namespace에서 대조합니다.",
+      "Running·Ready는 Pod 상태일 뿐이고, Service가 그 Pod를 선택했다는 뜻은 아니다.",
+      "Service YAML, Pod label, EndpointSlice를 같은 namespace에서 대조해 보자.",
       "진단 예: kubectl -n shop get endpointslice -l kubernetes.io/service-name=checkout",
     ],
     requiredEvidence: ["context", "diagnosis", "fix", "endpoint", "verify"],
@@ -58,13 +58,13 @@ const scenarios: readonly Scenario[] = [
   {
     id: "runtime",
     domain: "Troubleshooting",
-    title: "NotReady node의 runtime 경계를 복구하세요",
+    title: "NotReady node의 runtime 경계 복구하기",
     timeboxMinutes: 10,
-    task: "worker-2가 NotReady이고 새 Pod의 sandbox 생성이 실패합니다. API object에서 host service까지 원인을 좁히고 containerd를 복구한 뒤 node가 Ready가 되는지 확인하세요.",
-    acceptance: ["현재 context를 확인했습니다.", "Node condition과 kubelet message를 읽었습니다.", "worker-2에서 containerd 상태를 확인했습니다.", "containerd를 복구했습니다.", "API에서 Ready condition을 검증했습니다."],
+    task: "worker-2가 NotReady이고 새 Pod의 sandbox 생성이 실패한다. API object에서 host service까지 원인을 좁히고 containerd를 복구한 뒤 node가 Ready가 되는지 확인해 보자.",
+    acceptance: ["현재 context를 확인했다.", "Node condition과 kubelet message를 읽었다.", "worker-2에서 containerd 상태를 확인했다.", "containerd를 복구했다.", "API에서 Ready condition을 검증했다."],
     hints: [
-      "kubelet process가 살아 있어도 container runtime socket이 응답하지 않을 수 있습니다.",
-      "describe node의 condition을 본 뒤 worker-2 host로 내려가 service 상태를 확인합니다.",
+      "kubelet process가 살아 있어도 container runtime socket이 응답하지 않을 수 있다.",
+      "describe node의 condition을 본 뒤 worker-2 host로 내려가 service 상태를 확인하는 순서다.",
       "진단 예: ssh worker-2 다음 sudo systemctl status containerd",
     ],
     requiredEvidence: ["context", "nodeCondition", "diagnosis", "fix", "verify"],
@@ -137,7 +137,7 @@ function runScheduling(command: string, current: SimulatorState): { state: Simul
     state = mark(state, "verify");
     return { state, output: "deployment \"checkout\" successfully rolled out" };
   }
-  return { state, output: "이 simulator가 인식하지 못한 명령입니다. help를 입력해 범위를 확인하세요.", error: true };
+  return { state, output: "이 simulator가 인식하지 못한 명령이다. help를 입력해 범위를 확인해 보자.", error: true };
 }
 
 function runService(command: string, current: SimulatorState): { state: SimulatorState; output: string; error?: boolean } {
@@ -172,7 +172,7 @@ function runService(command: string, current: SimulatorState): { state: Simulato
     state = mark(state, "verify");
     return { state, output: "HTTP/1.1 200 OK\n{\"status\":\"ok\"}" };
   }
-  return { state, output: "이 simulator가 인식하지 못한 명령입니다. help를 입력해 범위를 확인하세요.", error: true };
+  return { state, output: "이 simulator가 인식하지 못한 명령이다. help를 입력해 범위를 확인해 보자.", error: true };
 }
 
 function runRuntime(command: string, current: SimulatorState): { state: SimulatorState; output: string; error?: boolean } {
@@ -195,32 +195,32 @@ function runRuntime(command: string, current: SimulatorState): { state: Simulato
     return { state: { ...state, onWorker: false }, output: "logout\nConnection to worker-2 closed." };
   }
   if (command === "sudo systemctl status containerd") {
-    if (!state.onWorker) return { state, output: "이 명령은 worker-2에 SSH로 접속한 뒤 실행하세요.", error: true };
+    if (!state.onWorker) return { state, output: "이 명령은 worker-2에 SSH로 접속한 뒤 실행해야 한다.", error: true };
     state = mark(state, "diagnosis");
     return { state, output: state.fixed ? "● containerd.service - containerd\n   Active: active (running)" : "● containerd.service - containerd\n   Active: failed (Result: exit-code)\n   Main PID exited unexpectedly" };
   }
   if (command === "sudo systemctl restart containerd") {
-    if (!state.onWorker) return { state, output: "이 명령은 worker-2에 SSH로 접속한 뒤 실행하세요.", error: true };
+    if (!state.onWorker) return { state, output: "이 명령은 worker-2에 SSH로 접속한 뒤 실행해야 한다.", error: true };
     state = mark({ ...state, fixed: true }, "fix");
     return { state, output: "containerd.service restarted" };
   }
   if (command === "sudo systemctl restart kubelet") {
-    if (!state.onWorker) return { state, output: "이 명령은 worker-2에 SSH로 접속한 뒤 실행하세요.", error: true };
+    if (!state.onWorker) return { state, output: "이 명령은 worker-2에 SSH로 접속한 뒤 실행해야 한다.", error: true };
     return { state, output: "kubelet.service restarted" };
   }
   if (command.startsWith("kubectl wait") && command.includes("condition=Ready") && command.includes("worker-2")) {
-    if (state.onWorker) return { state, output: "control-plane kubeconfig가 있는 prompt로 돌아간 뒤 실행하세요.", error: true };
+    if (state.onWorker) return { state, output: "control-plane kubeconfig가 있는 prompt로 돌아간 뒤에 실행해야 한다.", error: true };
     if (!state.fixed) return { state, output: "error: timed out waiting for the condition on nodes/worker-2" };
     state = mark(state, "verify");
     return { state, output: "node/worker-2 condition met" };
   }
-  return { state, output: "이 simulator가 인식하지 못한 명령입니다. help를 입력해 범위를 확인하세요.", error: true };
+  return { state, output: "이 simulator가 인식하지 못한 명령이다. help를 입력해 범위를 확인해 보자.", error: true };
 }
 
 function runCommand(scenario: ScenarioId, raw: string, state: SimulatorState) {
   const command = normalizeCommand(raw);
   if (command === "help") {
-    return { state, output: "지원 범위: kubectl config/get/describe/set resources/patch/rollout/wait, ssh, systemctl, curl, clear. 실제 shell이 아니라 이 문제에 필요한 상태 전이만 재현합니다." };
+    return { state, output: "지원 범위: kubectl config/get/describe/set resources/patch/rollout/wait, ssh, systemctl, curl, clear. 실제 shell이 아니라 이 문제에 필요한 상태 전이만 재현한다." };
   }
   if (scenario === "scheduling") return runScheduling(command, state);
   if (scenario === "service") return runService(command, state);
@@ -238,7 +238,7 @@ export default function CkaInteractiveLab() {
   const [simulator, setSimulator] = useState<SimulatorState>(freshState);
   const [command, setCommand] = useState("");
   const [lines, setLines] = useState<TerminalLine[]>([
-    { id: 0, kind: "system", text: "CKA browser lab simulator · help를 입력하면 지원 범위를 볼 수 있습니다." },
+    { id: 0, kind: "system", text: "CKA browser lab simulator · help를 입력하면 지원 범위를 볼 수 있다." },
   ]);
   const [hintLevel, setHintLevel] = useState(0);
   const [elapsed, setElapsed] = useState(0);
@@ -269,7 +269,7 @@ export default function CkaInteractiveLab() {
     setElapsed(0);
     setGradeMessage("");
     nextLineId.current = 1;
-    setLines([{ id: 0, kind: "system", text: "새 scenario가 준비되었습니다. context부터 확인하세요." }]);
+    setLines([{ id: 0, kind: "system", text: "새 scenario를 준비했다. context부터 확인해 보자." }]);
   }
 
   function append(kind: TerminalLine["kind"], text: string) {
@@ -297,8 +297,8 @@ export default function CkaInteractiveLab() {
     const missing = scenario.requiredEvidence.filter((item) => !simulator.evidence.includes(item));
     setGradeMessage(
       missing.length === 0
-        ? `통과 · ${formatTime(elapsed)}에 원인 기록, 최소 변경, 완료 확인을 모두 남겼습니다.`
-        : `아직 미완료 · ${missing.map((item) => evidenceLabels[item]).join(", ")} 단계가 필요합니다.`,
+        ? `통과 · ${formatTime(elapsed)}에 원인 기록, 최소 변경, 완료 확인을 모두 남겼다.`
+        : `아직 미완료 · ${missing.map((item) => evidenceLabels[item]).join(", ")} 단계가 필요하다.`,
     );
   }
 
@@ -308,9 +308,9 @@ export default function CkaInteractiveLab() {
         <p className="text-xs font-bold text-primary">브라우저 실습 · 결과 상태 채점</p>
         <div className="mt-2 flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
           <div className="min-w-0">
-            <h3 id="cka-lab-title" className="text-xl font-bold text-foreground">문제를 읽고 CLI에서 직접 복구하세요</h3>
+            <h3 id="cka-lab-title" className="text-xl font-bold text-foreground">문제를 읽고 CLI에서 직접 복구해 보기</h3>
             <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
-              이 창은 실제 cluster나 shell을 실행하지 않는 모의 실습입니다. 같은 명령에는 정해진 결과를 보여 줍니다. 여기서 상태·event·수정·검증 순서를 익힌 뒤, 실제 실습은 kind 또는 kubeadm cluster에서 별도로 실행합니다.
+              이 창은 실제 cluster나 shell을 실행하지 않는 모의 실습이라, 같은 명령에는 정해진 결과를 보여 준다. 여기서 상태·event·수정·검증 순서를 익힌 뒤, 실제 실습은 kind 또는 kubeadm cluster에서 별도로 실행한다.
             </p>
           </div>
           <div className="flex shrink-0 items-center gap-2 text-xs font-semibold">
@@ -412,7 +412,7 @@ export default function CkaInteractiveLab() {
 
         <details className="mt-6 rounded-xl border border-border bg-background p-4">
           <summary className="cursor-pointer font-semibold text-foreground">참고한 공개 CKA lab 설계와 원본 링크</summary>
-          <p className="mt-3 text-sm leading-6 text-muted-foreground">문제 문장은 그대로 복사하지 않았습니다. 각 저장소에서 self-contained task, 시간 제한, terminal, 결과 상태 채점, verifier 구조를 비교한 뒤 이 글의 3개 사건으로 새로 구성했습니다.</p>
+          <p className="mt-3 text-sm leading-6 text-muted-foreground">문제 문장은 그대로 복사하지 않았다. 각 저장소에서 self-contained task, 시간 제한, terminal, 결과 상태 채점, verifier 구조를 비교한 뒤 여기의 3개 사건으로 새로 구성한 것이다.</p>
           <ul className="mt-4 grid gap-3 md:grid-cols-2">
             {references.map((reference) => (
               <li key={reference.href} className="rounded-lg border border-border p-3">

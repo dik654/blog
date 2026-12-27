@@ -12,10 +12,10 @@ const CHAIN = [
 ] as const;
 
 const SCENES = [
-  { label: "backoff 창 안", summary: "STATUS CrashLoopBackOff", state: "Waiting", reason: "CrashLoopBackOff", last: "Terminated", lastDetail: "Exit Code 1", restarts: "n", status: "CrashLoopBackOff", oom: false, note: "kubelet이 아직 대기 중이라 컨테이너를 띄우지 않습니다. 현재 state는 Waiting이고 STATUS 열은 그 reason을 꺼내 보여 줍니다. 직전에 죽은 기록은 lastState에 있습니다. (가정: 3절의 exit 1 컨테이너, 지금까지 재시작 n번)" },
-  { label: "대기가 끝나 다시 띄움", summary: "STATUS Running", state: "Running", reason: "reason 없음", last: "Terminated", lastDetail: "Exit Code 1", restarts: "n + 1", status: "Running", oom: false, note: "컨테이너를 띄우면 state는 Running이 되고 CrashLoopBackOff라는 단어는 사라집니다. 재시작은 같은 Pod 안에서 컨테이너를 새로 만드는 일이라 restartCount만 하나 늘고, Pod가 다른 노드로 옮겨 가지는 않습니다." },
-  { label: "다시 죽음", summary: "STATUS CrashLoopBackOff", state: "Waiting", reason: "CrashLoopBackOff", last: "Terminated", lastDetail: "Exit Code 1", restarts: "n + 1", status: "CrashLoopBackOff", oom: false, note: "또 죽으면 다음 대기 창이 열려 CrashLoopBackOff가 돌아옵니다. 그래서 공식 문서는 이 단어를 상태라기보다 backoff 지연 메커니즘이 작동 중이라는 표시라고 설명합니다." },
-  { label: "OOMKilled는 다른 경로로 적힘", summary: "lastState에 137", state: "Waiting", reason: "CrashLoopBackOff", last: "Terminated", lastDetail: "OOMKilled · 137", restarts: "n + 1", status: "CrashLoopBackOff", oom: true, note: "이 reason만은 kubelet이 아니라 커널의 SIGKILL에서 시작합니다. 런타임이 기록한 값을 kubelet이 옮겨 적고, 그 뒤의 재시작과 backoff는 다른 크래시와 같은 시계를 탑니다." },
+  { label: "backoff 창 안", summary: "STATUS CrashLoopBackOff", state: "Waiting", reason: "CrashLoopBackOff", last: "Terminated", lastDetail: "Exit Code 1", restarts: "n", status: "CrashLoopBackOff", oom: false, note: "kubelet이 아직 대기 중이라 컨테이너를 띄우지 않는다. 현재 state는 Waiting이고 STATUS 열은 그 reason을 꺼내 보여 주며, 직전에 죽은 기록은 lastState에 있다. (가정: 3절의 exit 1 컨테이너, 지금까지 재시작 n번)" },
+  { label: "대기가 끝나 다시 띄움", summary: "STATUS Running", state: "Running", reason: "reason 없음", last: "Terminated", lastDetail: "Exit Code 1", restarts: "n + 1", status: "Running", oom: false, note: "컨테이너를 띄우면 state는 Running이 되고 CrashLoopBackOff라는 단어는 사라진다. 재시작은 같은 Pod 안에서 컨테이너를 새로 만드는 일이라 restartCount만 하나 늘 뿐, Pod가 다른 노드로 옮겨 가지는 않는다." },
+  { label: "다시 죽음", summary: "STATUS CrashLoopBackOff", state: "Waiting", reason: "CrashLoopBackOff", last: "Terminated", lastDetail: "Exit Code 1", restarts: "n + 1", status: "CrashLoopBackOff", oom: false, note: "또 죽으면 다음 대기 창이 열려 CrashLoopBackOff가 돌아온다. 그래서 공식 문서는 이 단어를 상태라기보다 backoff 지연 메커니즘이 작동 중이라는 표시로 설명한다." },
+  { label: "OOMKilled는 다른 경로로 적힘", summary: "lastState에 137", state: "Waiting", reason: "CrashLoopBackOff", last: "Terminated", lastDetail: "OOMKilled · 137", restarts: "n + 1", status: "CrashLoopBackOff", oom: true, note: "이 reason만은 kubelet이 아니라 커널의 SIGKILL에서 시작한다. 런타임이 기록한 값을 kubelet이 옮겨 적고, 그 뒤의 재시작과 backoff는 다른 크래시와 같은 시계를 탄다." },
 ] as const;
 
 function Field({ name, value, detail }: { name: string; value: string; detail: string }) {
@@ -32,8 +32,8 @@ export default function ContainerStateViz() {
   return (
     <SceneShell
       eyebrow="한 컨테이너의 기록"
-      title="STATUS 열은 state 안의 reason을 꺼내 보여 줍니다"
-      description="바깥 칸이 Pod의 status.containerStatuses[] 한 항목입니다. state는 현재, lastState는 직전 상태이고 아래 칸이 kubectl이 표시하는 값입니다. 컨테이너 하나로 그렸습니다(가정)."
+      title="STATUS 열은 state 안의 reason을 꺼내 보여 준다"
+      description="바깥 칸이 Pod의 status.containerStatuses[] 한 항목이다. state는 현재, lastState는 직전 상태이고 아래 칸이 kubectl이 표시하는 값이다. 컨테이너 하나로 그렸다(가정)."
       ariaLabel="대기, 실행, 다시 대기와 OOM 경로에서 state, lastState, STATUS 값의 변화"
       scenes={SCENES}
       render={(active) => {

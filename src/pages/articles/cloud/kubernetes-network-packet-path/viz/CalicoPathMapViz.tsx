@@ -2,7 +2,7 @@ import SceneShell from "./SceneShell";
 
 /**
  * 본문 대응: #calico-path — 같은 node, 직접 라우팅, IP-in-IP, VXLAN, CrossSubnet의 갈림.
- * 주소는 3절 사례입니다. CrossSubnet 장면의 subnet 구분은 설명용 가정이라 node 주소를 적지 않습니다.
+ * 주소는 3절 사례다. CrossSubnet 장면의 subnet 구분은 설명용 가정이라 node 주소를 적지 않는다.
  */
 type Kind = "same" | "direct" | "ipip" | "vxlan";
 
@@ -26,7 +26,7 @@ const SCENES: ReadonlyArray<{
     q2Answer: "묻지 않음",
     subnet: "",
     addresses: true,
-    note: "같은 node의 두 Pod는 host route와 두 veth를 지나므로 물리 NIC나 tunnel이 필요하지 않습니다. 다른 Pod 주소는 설명용 가정입니다.",
+    note: "같은 node의 두 Pod는 host route와 두 veth를 지나므로 물리 NIC나 tunnel이 필요하지 않다. 다른 Pod 주소는 설명용 가정이다.",
   },
   {
     label: "직접 라우팅",
@@ -37,7 +37,7 @@ const SCENES: ReadonlyArray<{
     q2Answer: "알 수 있음",
     subnet: "",
     addresses: true,
-    note: "물리망(underlay)이 Pod CIDR(Pod 주소 대역, 이 사례의 10.244.2.0/24) route를 알 수 있으면 원래 packet을 직접 보낼 수 있습니다.",
+    note: "물리망(underlay)이 Pod CIDR(Pod 주소 대역, 이 사례의 10.244.2.0/24) route를 알 수 있으면 원래 packet을 직접 보낼 수 있다.",
   },
   {
     label: "IP-in-IP",
@@ -48,7 +48,7 @@ const SCENES: ReadonlyArray<{
     q2Answer: "알 수 없음",
     subnet: "",
     addresses: true,
-    note: "물리망이 Pod 주소를 모르면 node 주소 사이의 바깥 packet으로 감쌉니다. IP-in-IP는 원래 IPv4 packet 앞에 IPv4 header를 하나 더 붙입니다. 감싸기는 암호화와 같은 뜻이 아닙니다.",
+    note: "물리망이 Pod 주소를 모르면 node 주소 사이의 바깥 packet으로 감싼다. IP-in-IP는 원래 IPv4 packet 앞에 IPv4 header를 하나 더 붙이는 방식이고, 감싸기는 암호화와 같은 뜻이 아니다.",
   },
   {
     label: "VXLAN",
@@ -59,7 +59,7 @@ const SCENES: ReadonlyArray<{
     q2Answer: "알 수 없음",
     subnet: "",
     addresses: true,
-    note: "VXLAN은 Ethernet frame을 VXLAN·UDP·IP header로 감싸며 기본 UDP port 4789를 씁니다. 물리망은 바깥의 node 주소만 보고 운반합니다.",
+    note: "VXLAN은 Ethernet frame을 VXLAN·UDP·IP header로 감싸며 기본 UDP port 4789를 쓴다. 물리망은 바깥의 node 주소만 보고 운반한다.",
   },
   {
     label: "CrossSubnet · 같은 subnet",
@@ -70,7 +70,7 @@ const SCENES: ReadonlyArray<{
     q2Answer: "예(가정)",
     subnet: "같은 subnet(가정)",
     addresses: false,
-    note: "CrossSubnet은 같은 subnet의 node끼리는 직접 보냅니다. 감싸지 않으니 그만큼 overhead(덧붙는 비용)가 줄어듭니다.",
+    note: "CrossSubnet은 같은 subnet의 node끼리는 직접 보낸다. 감싸지 않으니 그만큼 overhead(덧붙는 비용)가 줄어든다.",
   },
   {
     label: "CrossSubnet · 다른 subnet",
@@ -81,7 +81,7 @@ const SCENES: ReadonlyArray<{
     q2Answer: "아니오(가정)",
     subnet: "다른 subnet(가정)",
     addresses: false,
-    note: "다른 subnet일 때만 감쌉니다. 그림은 이 글의 설치 예시인 VXLANCrossSubnet을 따랐습니다. 실제 mode는 cluster 선언과 route·interface를 대조해 확인합니다.",
+    note: "다른 subnet일 때만 감싼다. 그림은 이 글의 설치 예시인 VXLANCrossSubnet을 따랐는데, 실제 mode는 cluster 선언과 route·interface를 대조해 확인한다.",
   },
 ];
 
@@ -187,8 +187,8 @@ export default function CalicoPathMapViz() {
   return (
     <SceneShell
       eyebrow="경로의 갈림"
-      title="목적지 Pod가 어디 있고 물리망이 무엇을 아는지가 길을 가릅니다"
-      description="위는 길을 가르는 질문, 그림은 packet이 지나는 칸, 아래는 packet의 모양입니다. 주황 점선 구간에서 물리망은 바깥 주소만 봅니다."
+      title="목적지 Pod가 어디 있고 물리망이 무엇을 아는지가 길을 가른다"
+      description="위는 길을 가르는 질문, 그림은 packet이 지나는 칸, 아래는 packet의 모양이다. 주황 점선 구간에서 물리망은 바깥 주소만 본다."
       ariaLabel="같은 node, 직접 라우팅, IP-in-IP, VXLAN, CrossSubnet 경로 비교"
       scenes={SCENES}
       render={(scene) => {

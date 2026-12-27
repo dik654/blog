@@ -20,28 +20,28 @@ const SCENES = [
     summary: "첫 빨간불 · 2번 전환",
     red: 1,
     look: "배치 condition과 event",
-    note: "아직 실행할 자리를 고르지 못했으므로 container log를 볼 때가 아닙니다. 뒤의 Pending Pod 추적 실습 예시 출력(실측 아님)에서 세 번째 checkout Pod는 PodScheduled=False와 Insufficient cpu로 이 전환에서 멈춥니다.",
+    note: "아직 실행할 자리를 고르지 못했으니 container log를 볼 때가 아니다. 뒤의 Pending Pod 추적 실습 예시 출력(실측 아님)에서 세 번째 checkout Pod는 PodScheduled=False와 Insufficient cpu로 이 전환에서 멈춘다.",
   },
   {
     label: "node는 정해졌지만 실행 공간이 없음",
     summary: "첫 빨간불 · 3번 전환",
     red: 2,
     look: "node 안의 실행 담당자",
-    note: "배치까지는 성공했습니다. sandbox는 container가 돌 실행 공간이며, 이것이 없으면 node 안의 실행 담당자와 runtime을 봅니다.",
+    note: "배치까지는 성공했다. sandbox는 container가 돌 실행 공간인데, 이것이 없으면 node 안의 실행 담당자와 runtime을 본다.",
   },
   {
     label: "container는 돌지만 준비 확인 실패",
     summary: "첫 빨간불 · 5번 전환",
     red: 4,
     look: "애플리케이션과 그 의존 서비스",
-    note: "process가 실행됐다는 사실과 요청을 받을 준비가 됐다는 사실은 다릅니다. 준비 확인을 통과하지 못한 Pod 주소는 요청 대상 목록에 들어가지 않습니다.",
+    note: "process가 실행됐다는 것과 요청을 받을 준비가 됐다는 것은 다른 일이다. 준비 확인을 통과하지 못한 Pod 주소는 요청 대상 목록에 들어가지 않는다.",
   },
   {
     label: "Pod는 Ready인데 사용자 요청만 실패",
     summary: "첫 빨간불 · 6번 전환",
     red: 5,
     look: "요청 대상 목록 → 이름 해석 → Service 경로 → 통신 허용 규칙",
-    note: "Pod 쪽 전환은 모두 초록불입니다. 이제는 요청 대상 목록, 이름 해석, Service 경로, 통신 허용 규칙을 이 순서대로 봅니다.",
+    note: "Pod 쪽 전환은 모두 초록불이다. 이제 볼 차례는 요청 대상 목록, 이름 해석, Service 경로, 통신 허용 규칙이다.",
   },
 ] as const;
 
@@ -57,8 +57,8 @@ export default function FirstRedLightViz() {
   return (
     <SceneShell
       eyebrow="첫 빨간불 찾기"
-      title="증상마다 마지막 초록불이 다른 자리에 섭니다"
-      description="Pod 하나가 요청을 받기까지의 여섯 전환을 위에서 아래로 놓고, 이 절이 드는 네 증상에서 어디까지 통과했는지 표시했습니다. 모든 장애의 정답표가 아니라 조사 범위를 먼저 줄이는 지도입니다."
+      title="증상마다 마지막 초록불이 서는 자리가 다르다"
+      description="Pod 하나가 요청을 받기까지의 여섯 전환을 위에서 아래로 놓고, 네 증상에서 어디까지 통과했는지 표시했다. 모든 장애의 정답표가 아니라 조사 범위를 먼저 줄이는 지도다."
       ariaLabel="네 가지 증상별로 여섯 전환 가운데 통과한 전환과 첫 실패 전환"
       scenes={SCENES}
       render={(active) => {
@@ -105,7 +105,7 @@ export default function FirstRedLightViz() {
               ))}
             />
             <p className="sr-only">
-              현재 장면의 첫 실패 전환은 {red + 1}번 {failed.step}입니다.
+              현재 장면의 첫 실패 전환은 {red + 1}번 {failed.step} 전환이다.
             </p>
           </div>
         );

@@ -24,7 +24,7 @@ const SCENES: readonly Scene[] = [
     staged: false,
     pods: [false, false],
     calls: "ControllerPublishVolume (이전 계단)",
-    note: "ControllerPublishVolume으로 디스크가 이 노드에 붙은 상태(NODE_READY)입니다. 아직 포맷도 마운트도 되지 않아 어떤 Pod도 파일을 쓸 수 없습니다.",
+    note: "ControllerPublishVolume으로 디스크가 이 노드에 붙은 상태(NODE_READY)다. 아직 포맷도 마운트도 안 돼서 어떤 Pod도 파일을 쓸 수 없다.",
   },
   {
     label: "NodeStage",
@@ -33,7 +33,7 @@ const SCENES: readonly Scene[] = [
     staged: true,
     pods: [false, false],
     calls: "MountDevice → NodeStageVolume",
-    note: "kubelet의 MountDevice가 NodeStageVolume을 불러 디스크를 포맷하고 노드 전역 staging 경로에 한 번 마운트합니다(VOL_READY). 이 마운트는 Pod가 아니라 노드에 속합니다.",
+    note: "kubelet의 MountDevice가 NodeStageVolume을 불러 디스크를 포맷하고 노드 전역 staging 경로에 한 번 마운트한다(VOL_READY). 이 마운트의 주인은 Pod가 아니라 노드다.",
   },
   {
     label: "Pod 1 publish",
@@ -42,7 +42,7 @@ const SCENES: readonly Scene[] = [
     staged: true,
     pods: [true, false],
     calls: "SetUpAt → NodePublishVolume (Pod 1)",
-    note: "SetUpAt이 NodePublishVolume을 불러 staging 경로를 Pod 1의 volumes 디렉터리에 bind mount합니다(PUBLISHED). 컨테이너가 파일을 쓰는 곳이 이 디렉터리입니다.",
+    note: "SetUpAt이 NodePublishVolume을 불러 staging 경로를 Pod 1의 volumes 디렉터리에 bind mount한다(PUBLISHED). 컨테이너가 파일을 쓰는 곳이 바로 이 디렉터리다.",
   },
   {
     label: "Pod 2 publish",
@@ -51,7 +51,7 @@ const SCENES: readonly Scene[] = [
     staged: true,
     pods: [true, true],
     calls: "SetUpAt → NodePublishVolume (Pod 2)",
-    note: "(가정) 같은 PV를 쓰는 두 번째 Pod가 같은 노드에 왔습니다. staging은 이미 있으니 publish만 한 번 더 합니다. 붙는 단위가 노드라서 RWO는 같은 노드의 Pod 둘을 막지 않습니다.",
+    note: "(가정) 같은 PV를 쓰는 두 번째 Pod가 같은 노드에 왔다. staging은 이미 있으니 publish만 한 번 더 하면 된다. 붙는 단위가 노드라서 RWO는 같은 노드의 Pod 둘을 막지 않는다.",
   },
   {
     label: "Pod 1 종료",
@@ -60,7 +60,7 @@ const SCENES: readonly Scene[] = [
     staged: true,
     pods: [false, true],
     calls: "NodeUnpublish (Pod 1)",
-    note: "해제는 역순입니다. Pod 1이 사라지면 그 Pod의 bind mount만 NodeUnpublish로 풉니다. Pod 2가 아직 쓰므로 staging 마운트와 attach는 그대로입니다.",
+    note: "해제는 역순이다. Pod 1이 사라지면 NodeUnpublish로 그 Pod의 bind mount만 푼다. Pod 2가 아직 쓰고 있어 staging 마운트와 attach는 그대로다.",
   },
   {
     label: "마지막 Pod",
@@ -69,7 +69,7 @@ const SCENES: readonly Scene[] = [
     staged: false,
     pods: [false, false],
     calls: "NodeUnpublish → NodeUnstage → ControllerUnpublish",
-    note: "이 노드의 마지막 Pod가 사라지면 NodeUnpublish 뒤에 NodeUnstage로 staging 마운트를 풀고, ControllerUnpublish로 디스크를 노드에서 뗍니다. PVC까지 지워지고 reclaimPolicy가 Delete면 그다음이 DeleteVolume입니다.",
+    note: "이 노드의 마지막 Pod가 사라지면 NodeUnpublish 뒤에 NodeUnstage로 staging 마운트를 풀고, ControllerUnpublish로 디스크를 노드에서 뗀다. PVC까지 지워지고 reclaimPolicy가 Delete라면 그다음은 DeleteVolume이다.",
   },
 ];
 
@@ -97,8 +97,8 @@ export default function StagePublishViz() {
   return (
     <SceneShell
       eyebrow="노드 안의 두 겹 마운트"
-      title="디스크는 노드에 한 번 마운트되고, Pod마다 그 자리를 다시 묶습니다"
-      description="한 노드 안을 위에서 아래로 그렸습니다. staging 경로는 노드 전역에 한 번 마운트하는 자리이고, bind mount는 이미 마운트된 디렉터리를 다른 경로에서도 그대로 보이게 하는 마운트입니다. 실선은 연결된 상태, 점선은 비어 있는 상태입니다."
+      title="노드에 한 번 마운트한 디스크를 Pod마다 다시 묶는 구조"
+      description="한 노드 안을 위에서 아래로 그렸다. staging 경로는 노드 전역에 한 번 마운트하는 자리이고, bind mount는 이미 마운트된 디렉터리를 다른 경로에서도 그대로 보이게 하는 마운트다. 실선은 연결된 상태, 점선은 비어 있는 상태다."
       ariaLabel="같은 노드의 Pod 두 개가 한 PV를 쓸 때 stage와 publish 횟수, 그리고 역순 해제"
       scenes={SCENES}
       render={(active) => {

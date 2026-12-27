@@ -26,7 +26,7 @@ const SCENES: readonly {
   {
     label: "전부 request = limit",
     summary: "→ Guaranteed",
-    note: "8절의 Pod C처럼 memory를 request = limit 4Gi로 두고, cpu도 같은 값으로 둔 경우입니다(cpu 1은 가정). 모든 컨테이너가 cpu와 memory 둘 다 0보다 크게 같은 값을 적었으니 첫 질문에서 바로 Guaranteed입니다.",
+    note: "8절의 Pod C처럼 memory를 request = limit 4Gi로 두고 cpu도 같은 값으로 둔 경우다(cpu 1은 가정). 모든 컨테이너가 cpu와 memory 둘 다 0보다 큰 같은 값을 적었으니 첫 질문에서 바로 Guaranteed가 된다.",
     containers: [{ name: "app", cpu: ["1", "1"], mem: ["4Gi", "4Gi"] }],
     q1: true,
     q2: null,
@@ -35,7 +35,7 @@ const SCENES: readonly {
   {
     label: "컨테이너 하나가 빈칸",
     summary: "→ Burstable",
-    note: "(가정) 같은 app 옆에 아무것도 적지 않은 컨테이너가 하나 더 있습니다. 조건은 '모든 컨테이너'라서 첫 질문에서 떨어지고, app에 값이 있으니 두 번째 질문에서 Burstable이 됩니다.",
+    note: "(가정) 같은 app 옆에 아무것도 적지 않은 컨테이너가 하나 더 있다. 조건이 '모든 컨테이너'라서 첫 질문에서 떨어지고, app에 값이 있으니 두 번째 질문에서 Burstable이 된다.",
     containers: [
       { name: "app", cpu: ["1", "1"], mem: ["4Gi", "4Gi"] },
       { name: "보조", cpu: [null, null], mem: [null, null] },
@@ -47,7 +47,7 @@ const SCENES: readonly {
   {
     label: "requests만 적음",
     summary: "→ Burstable",
-    note: "4절에서 cpu 1,000m만 요청한 Pod입니다. limit이 없으니 request = limit이 아니고, request가 하나 있으니 Burstable입니다.",
+    note: "4절에서 cpu 1,000m만 요청한 Pod다. limit이 없으니 request = limit이 아니고, request가 하나 있으므로 Burstable.",
     containers: [{ name: "새 Pod", cpu: ["1000m", null], mem: [null, null] }],
     q1: false,
     q2: true,
@@ -56,7 +56,7 @@ const SCENES: readonly {
   {
     label: "request ≠ limit",
     summary: "→ Burstable",
-    note: "(가정) memory는 같게 두고 cpu만 request 500m · limit 1000m으로 적었습니다. 한 칸이라도 다르면 첫 질문에서 떨어지고 Burstable입니다.",
+    note: "(가정) memory는 같게 두고 cpu만 request 500m · limit 1000m으로 적었다. 한 칸이라도 다르면 첫 질문에서 떨어져 Burstable이다.",
     containers: [{ name: "app", cpu: ["500m", "1000m"], mem: ["1Gi", "1Gi"] }],
     q1: false,
     q2: true,
@@ -65,7 +65,7 @@ const SCENES: readonly {
   {
     label: "아무것도 없음",
     summary: "→ BestEffort",
-    note: "8절의 Pod B처럼 request도 limit도 없으면 두 질문 모두 '아니오'라 BestEffort입니다. kubelet은 이 컨테이너의 oom_score_adj를 1000으로 둡니다.",
+    note: "8절의 Pod B처럼 request도 limit도 없으면 두 질문 모두 '아니오'라서 BestEffort다. kubelet은 이 컨테이너의 oom_score_adj를 1000으로 둔다.",
     containers: [{ name: "Pod B", cpu: [null, null], mem: [null, null] }],
     q1: false,
     q2: false,
@@ -106,8 +106,8 @@ export default function QosClassViz() {
   return (
     <SceneShell
       eyebrow="QoS class 판정"
-      title="두 질문에 차례로 답하면 QoS class가 정해집니다"
-      description="QoS class는 requests·limits 조합으로 정해지는 Pod의 등급입니다. 왼쪽은 Pod spec의 컨테이너별 값(—은 적지 않음, 노란 칸은 첫 질문을 떨어뜨린 칸), 오른쪽은 판정 순서입니다. 아래 칸은 정해진 class에 따라 kubelet이 매기는 oom_score_adj(커널이 OOM 때 죽일 프로세스를 고르는 점수의 보정값)입니다."
+      title="두 질문에 차례로 답하면 정해지는 QoS class"
+      description="QoS class는 requests·limits 조합으로 정해지는 Pod의 등급이다. 왼쪽은 Pod spec의 컨테이너별 값(—은 적지 않음, 노란 칸은 첫 질문을 떨어뜨린 칸), 오른쪽은 판정 순서를 보인다. 아래 칸은 정해진 class에 따라 kubelet이 매기는 oom_score_adj(커널이 OOM 때 죽일 프로세스를 고르는 점수의 보정값)다."
       ariaLabel="컨테이너의 request와 limit 조합에 따른 QoS class 판정"
       scenes={SCENES}
       render={(active) => {

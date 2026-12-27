@@ -25,12 +25,12 @@ const STEPS: readonly Step[] = [
 ];
 
 const NOTES: readonly string[] = [
-  "(가정) StorageClass fast(WaitForFirstConsumer)로 20Gi PVC를 만들었습니다. 맞는 PV가 없고 아직 쓰는 Pod도 없으므로 PV 컨트롤러는 Normal 이벤트 WaitForFirstConsumer만 남깁니다. 이 Pending은 오류가 아닙니다.",
-  "PVC를 쓰는 Pod가 생기자 스케줄러가 메모리·affinity를 보고 존 c의 worker-c를 고르고, 묶이지 않은 PVC에 선택한 노드를 주석으로 적습니다. spec.nodeName으로 스케줄러를 건너뛰면 이 주석이 생기지 않아 PVC가 영원히 Pending입니다.",
-  "external-provisioner가 주석을 보고 존 c에 디스크를 만들라고 CSI CreateVolume을 호출한 뒤 PV 객체를 만듭니다. PV 컨트롤러가 PV.spec.claimRef와 PVC.spec.volumeName을 차례로 저장하면 둘 다 Bound입니다.",
-  "Pod가 worker-c에 묶이자 attach-detach 컨트롤러가 VolumeAttachment 객체를 만들고 external-attacher가 ControllerPublishVolume으로 디스크를 그 노드에 붙입니다. 아직 파일시스템은 없습니다.",
-  "worker-c의 kubelet이 노드 플러그인에 NodeStageVolume을 요청합니다. 디스크를 포맷하고 노드 전역 staging 경로에 한 번 마운트합니다. 같은 노드의 다른 Pod가 같은 PV를 써도 이 계단은 다시 밟지 않습니다.",
-  "kubelet이 Pod마다 NodePublishVolume을 요청해 staging 경로를 Pod의 volumes 디렉터리에 bind mount합니다. 컨테이너가 파일을 쓰기 시작하는 순간이고, 여기서 실패하면 FailedMount 이벤트가 남습니다.",
+  "(가정) StorageClass fast(WaitForFirstConsumer)로 20Gi PVC를 만든다. 맞는 PV도, 이를 쓰는 Pod도 아직 없어 PV 컨트롤러는 Normal 이벤트 WaitForFirstConsumer만 남긴다. 이 Pending은 오류가 아니다.",
+  "PVC를 쓰는 Pod가 생기자 스케줄러가 메모리·affinity를 보고 존 c의 worker-c를 고르고, 묶이지 않은 PVC에 고른 노드를 주석으로 적는다. spec.nodeName으로 스케줄러를 건너뛰면 이 주석이 생기지 않아 PVC는 영원히 Pending이다.",
+  "external-provisioner가 주석을 보고 존 c에 디스크를 만들라고 CSI CreateVolume을 호출한 뒤 PV 객체를 만든다. PV 컨트롤러가 PV.spec.claimRef와 PVC.spec.volumeName을 차례로 저장하면 둘 다 Bound가 된다.",
+  "Pod가 worker-c에 묶이자 attach-detach 컨트롤러가 VolumeAttachment 객체를 만들고 external-attacher가 ControllerPublishVolume으로 디스크를 그 노드에 붙인다. 파일시스템은 아직 없다.",
+  "worker-c의 kubelet이 노드 플러그인에 NodeStageVolume을 요청한다. 디스크를 포맷해 노드 전역 staging 경로에 한 번 마운트하며, 같은 노드의 다른 Pod가 같은 PV를 써도 이 계단은 다시 밟지 않는다.",
+  "kubelet이 Pod마다 NodePublishVolume을 요청해 staging 경로를 Pod의 volumes 디렉터리에 bind mount한다. 컨테이너가 파일을 쓰기 시작하는 순간이며, 여기서 실패하면 FailedMount 이벤트가 남는다.",
 ];
 
 export default function VolumeStaircaseViz() {
@@ -41,9 +41,9 @@ export default function VolumeStaircaseViz() {
   return (
     <VizFrame
       eyebrow="PVC → 컨테이너 디렉터리"
-      title="PVC는 여섯 계단을 거쳐 Pod의 디렉터리가 되고, 계단마다 담당자가 다릅니다"
-      description="왼쪽 번호는 계단, 가운데는 그 계단이 끝났을 때의 상태, 오른쪽은 담당 컨트롤러입니다. 파란 계단이 지금 진행 중인 단계이고, 그 아래 signal 줄이 이 계단이 API에 남기는 신호입니다."
-      note="(가정) 존 세 개 클러스터, 20Gi RWO PVC, WaitForFirstConsumer StorageClass. 경로 문자열은 kubelet 기본 루트 /var/lib/kubelet 아래의 형태를 줄여 적었습니다."
+      title="PVC가 Pod의 디렉터리가 되기까지의 여섯 계단과 계단별 담당자"
+      description="왼쪽 번호는 계단, 가운데는 그 계단이 끝났을 때의 상태, 오른쪽은 담당 컨트롤러다. 파란 계단이 지금 진행 중인 단계이고, 그 아래 signal 줄은 이 계단이 API에 남기는 신호다."
+      note="(가정) 존 세 개 클러스터, 20Gi RWO PVC, WaitForFirstConsumer StorageClass. 경로 문자열은 kubelet 기본 루트 /var/lib/kubelet 아래의 형태를 줄여 적었다."
     >
       <div
         id={scenes.playbackId}

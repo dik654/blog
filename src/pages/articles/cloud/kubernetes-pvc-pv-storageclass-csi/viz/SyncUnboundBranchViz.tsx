@@ -22,7 +22,7 @@ const SCENES: readonly Scene[] = [
     path: ["read", "find", "bind"],
     find: "있음",
     empty: "—",
-    note: "344행이 용량·접근 모드·클래스가 맞는 Available PV를 찾으면 아래 갈래는 보지 않고 bind로 갑니다. bind가 어떻게 저장하는지는 바로 다음 그림입니다.",
+    note: "344행이 용량·접근 모드·클래스가 맞는 Available PV를 찾으면 아래 갈래는 보지 않고 bind로 간다. bind가 어떻게 저장하는지는 바로 다음 그림에 있다.",
   },
   {
     label: "빈 클래스",
@@ -30,7 +30,7 @@ const SCENES: readonly Scene[] = [
     path: ["read", "find", "empty", "fill"],
     find: "없음",
     empty: "비었음 · 기본 클래스 있음",
-    note: "PV를 못 찾았고 PVC에 storageClassName이 없으면 354~363행이 기본 클래스를 채우고 sync를 처음부터 다시 시작합니다. 다시 돌 때는 클래스가 있으므로 다음 두 장면 중 하나로 갑니다.",
+    note: "PV를 못 찾았고 PVC에 storageClassName이 없으면 354~363행이 기본 클래스를 채우고 sync를 처음부터 다시 시작한다. 다시 돌 때는 클래스가 있으니 다음 두 장면 가운데 하나로 간다.",
   },
   {
     label: "노드 대기",
@@ -38,7 +38,7 @@ const SCENES: readonly Scene[] = [
     path: ["read", "find", "empty", "wffc"],
     find: "없음",
     empty: "이름 있음",
-    note: "338행에서 읽어 둔 모드가 WaitForFirstConsumer이고 PVC에 노드 주석이 아직 없으면 WaitForFirstConsumer 이벤트만 남기고 끝납니다. 5절의 설계된 대기입니다.",
+    note: "338행에서 읽어 둔 모드가 WaitForFirstConsumer이고 PVC에 노드 주석이 아직 없으면 WaitForFirstConsumer 이벤트만 남기고 끝난다. 5절에서 보는 설계된 대기다.",
   },
   {
     label: "Immediate",
@@ -46,7 +46,7 @@ const SCENES: readonly Scene[] = [
     path: ["read", "find", "empty", "prov"],
     find: "없음",
     empty: "이름 있음",
-    note: "3절의 Immediate 사례가 이 갈래입니다. 클래스가 있으니 provisionClaim으로 비동기 프로비저닝을 시작하고, Pod 정보 없이 디스크가 먼저 만들어집니다.",
+    note: "3절의 Immediate 사례가 이 갈래다. 클래스가 있으니 provisionClaim이 비동기 프로비저닝을 시작해, Pod 정보도 없이 디스크가 먼저 만들어진다.",
   },
   {
     label: "클래스 없음",
@@ -54,7 +54,7 @@ const SCENES: readonly Scene[] = [
     path: ["read", "find", "empty", "fail"],
     find: "없음",
     empty: "비었음 · 기본 클래스 없음",
-    note: "채울 기본 클래스가 없으면 앞의 두 갈래 어디에도 맞지 않아 FailedBinding \"no persistent volumes available for this claim and no storage class is set\"을 남기고 Pending에 머뭅니다.",
+    note: "채울 기본 클래스가 없으면 앞의 두 갈래 어디에도 맞지 않아 FailedBinding \"no persistent volumes available for this claim and no storage class is set\"을 남기고 Pending에 머문다.",
   },
 ];
 
@@ -84,8 +84,8 @@ export default function SyncUnboundBranchViz() {
   return (
     <SceneShell
       eyebrow="syncUnboundClaim의 갈래"
-      title="묶이지 않은 PVC는 다섯 출구 중 하나로 나갑니다"
-      description="위에서 아래로 읽는 Kubernetes v1.37.1 pv_controller.go의 순서입니다. 실선이 이번 경우가 지나간 칸이고, 굵은 테두리가 이번 sync가 끝나는 출구입니다."
+      title="묶이지 않은 PVC가 빠져나가는 다섯 출구"
+      description="위에서 아래로 읽는 Kubernetes v1.37.1 pv_controller.go의 순서다. 실선은 이번 경우가 지나간 칸, 굵은 테두리는 이번 sync가 끝나는 출구다."
       ariaLabel="syncUnboundClaim이 PV를 찾거나, 기본 클래스를 채우거나, 기다리거나, 만들거나, FailedBinding을 남기는 갈래"
       scenes={SCENES}
       render={(active) => {

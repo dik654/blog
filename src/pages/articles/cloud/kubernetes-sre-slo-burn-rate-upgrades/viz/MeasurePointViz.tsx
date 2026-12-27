@@ -6,9 +6,9 @@ import { Arrow, Box } from "./svgParts";
  * 그래서 SLI는 사용자 쪽에서 가장 가까운 앞단에서 잰다. Pod 2개는 그림용이다.
  */
 const SCENES = [
-  { label: "평상시", summary: "두 지점 모두 요청을 셈", pod: "자기 요청을 셈", note: "요청은 앞단을 지나 Service 뒤의 Pod로 갑니다. 지표는 앞단에서도, Pod 안에서도 잴 수 있습니다." },
-  { label: "Pod 가 죽으면", summary: "Pod 안 지표도 사라짐", pod: "죽은 Pod의 지표는 Pod와 함께 사라짐", note: "숫자를 들고 있던 곳이 함께 없어집니다. 사용자 쪽에 더 가까운 앞단은 Pod 밖에 있어 계속 잴 수 있습니다." },
-  { label: "Pod 가 Service 에서 빠지면", summary: "빠진 동안의 실패를 못 셈", pod: "빠진 동안의 실패를 세지 못함", note: "Pod는 살아 있어도 요청이 오지 않으니 그동안의 실패는 그 Pod의 숫자에 없습니다. 그래서 SLI는 Ingress·Gateway나 Service 앞단에서 잽니다." },
+  { label: "평상시", summary: "두 지점 모두 요청을 셈", pod: "자기 요청을 셈", note: "요청은 앞단을 지나 Service 뒤의 Pod로 간다. 지표는 앞단에서도, Pod 안에서도 잴 수 있다." },
+  { label: "Pod 가 죽으면", summary: "Pod 안 지표도 사라짐", pod: "죽은 Pod의 지표는 Pod와 함께 사라짐", note: "숫자를 들고 있던 곳이 함께 사라진다. 사용자에게 더 가까운 앞단은 Pod 밖에 있어 계속 잴 수 있다." },
+  { label: "Pod 가 Service 에서 빠지면", summary: "빠진 동안의 실패를 못 셈", pod: "빠진 동안의 실패를 세지 못함", note: "Pod는 살아 있어도 요청이 오지 않으니 그동안의 실패는 그 Pod의 숫자에 없다. 그래서 SLI는 Ingress·Gateway나 Service 앞단에서 잰다." },
 ] as const;
 
 const RED = "#dc2626";
@@ -18,8 +18,8 @@ export default function MeasurePointViz() {
   return (
     <SceneShell
       eyebrow="SLI를 재는 지점"
-      title="Pod 안에서 재면 Pod 가 사라진 동안의 실패를 놓칩니다"
-      description="왼쪽이 사용자, 오른쪽이 Pod입니다. 파란 상자가 SLI를 재는 앞단이고, Pod 두 개는 그림을 위해 임의로 고른 수입니다."
+      title="Pod 안에서 재면 Pod 가 사라진 동안의 실패를 놓친다"
+      description="왼쪽이 사용자, 오른쪽이 Pod다. 파란 상자가 SLI를 재는 앞단이고, Pod 두 개는 그림을 위해 임의로 고른 수다."
       ariaLabel="요청 경로에서 앞단 지표와 Pod 안 지표가 실패를 세는지 비교"
       scenes={SCENES}
       render={(active) => {

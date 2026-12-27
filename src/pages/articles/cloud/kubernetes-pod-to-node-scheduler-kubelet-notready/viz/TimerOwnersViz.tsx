@@ -17,10 +17,10 @@ const OWNERS = [
 ] as const;
 
 const SCENES = [
-  { label: "kubelet의 40과 10", summary: "40 × 0.25 = 10", note: "Lease에 적히는 유효 기간이 40초이고 갱신 간격은 여기에 0.25를 곱한 10초입니다. 10·20·30초의 갱신을 세 번 놓쳐도 Lease는 아직 유효합니다.", owner: [0], end: 60 },
-  { label: "컨트롤러의 5와 50", summary: "30 + 15 = 45 < 50", note: "컨트롤러는 5초마다 노드를 훑고 마지막으로 심장박동을 본 시각 뒤 50초가 지나면 Ready를 Unknown으로 바꿉니다. 소스 주석은 HTTP/2 ping timeout 30초 + read idle 15초를 넘어야 느린 연결을 죽은 노드로 오판하지 않는다고 적습니다. 막 등록된 노드는 60초를 봐줍니다.", owner: [1], end: 60 },
-  { label: "API server의 300", summary: "50 + 300 = 350", note: "300초는 kube-apiserver의 admission 플러그인 DefaultTolerationSeconds가 Pod를 만들 때 넣습니다. taint가 붙은 뒤 300초가 지나면 taint eviction 컨트롤러가 Pod 삭제를 요청합니다. 앞의 50초에 이어 붙으면 약 350초입니다.", owner: [2], end: 350 },
-  { label: "쓰이지 않는 5분", summary: "podEvictionTimeout ✕", note: "kube-controller-manager 설정에 남은 podEvictionTimeout 5분은 v1.37.1 node lifecycle controller 코드 어디에서도 읽지 않습니다. 5분을 바꾸려면 --default-unreachable-toleration-seconds나 Pod 자신의 toleration을 바꿔야 합니다.", owner: [1, 2], end: 350 },
+  { label: "kubelet의 40과 10", summary: "40 × 0.25 = 10", note: "Lease에 적히는 유효 기간은 40초이고, 갱신 간격은 여기에 0.25를 곱한 10초다. 10·20·30초의 갱신을 세 번 놓쳐도 Lease는 아직 유효하다.", owner: [0], end: 60 },
+  { label: "컨트롤러의 5와 50", summary: "30 + 15 = 45 < 50", note: "컨트롤러는 5초마다 노드를 훑다가, 마지막으로 심장박동을 본 뒤 50초가 지나면 Ready를 Unknown으로 바꾼다. 소스 주석에 따르면 HTTP/2 ping timeout 30초 + read idle 15초를 넘겨야 느린 연결을 죽은 노드로 오판하지 않는다. 막 등록된 노드에는 60초를 준다.", owner: [1], end: 60 },
+  { label: "API server의 300", summary: "50 + 300 = 350", note: "300초는 kube-apiserver의 admission 플러그인 DefaultTolerationSeconds가 Pod를 만들 때 넣는 값이다. taint가 붙고 300초가 지나면 taint eviction 컨트롤러가 Pod 삭제를 요청하니, 앞의 50초에 이어 붙이면 약 350초다.", owner: [2], end: 350 },
+  { label: "쓰이지 않는 5분", summary: "podEvictionTimeout ✕", note: "kube-controller-manager 설정에 podEvictionTimeout 5분이 남아 있지만 v1.37.1 node lifecycle controller 코드는 어디에서도 읽지 않는다. 5분을 바꾸려면 --default-unreachable-toleration-seconds나 Pod 자신의 toleration을 고쳐야 한다.", owner: [1, 2], end: 350 },
 ] as const;
 
 const X0 = 14;
@@ -108,8 +108,8 @@ export default function TimerOwnersViz() {
   return (
     <SceneShell
       eyebrow="v1.37.1 기본값"
-      title="숫자마다 주인이 달라서 바꾸는 곳도 다릅니다"
-      description="위 칸은 숫자를 정하는 곳, 아래 축은 그 숫자가 차지하는 시간입니다. 축의 단위는 초이고 앞 두 장면과 뒤 두 장면의 축 길이가 다릅니다."
+      title="숫자마다 주인이 달라 바꾸는 곳도 다르다"
+      description="위 칸은 숫자를 정하는 곳이고 아래 축은 그 숫자가 차지하는 시간이다. 단위는 초이며, 앞 두 장면과 뒤 두 장면은 축 길이가 다르다."
       ariaLabel="kubelet, controller-manager, kube-apiserver가 각각 정한 시간 값"
       scenes={SCENES}
       render={(active) => (

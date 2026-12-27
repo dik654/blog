@@ -135,6 +135,11 @@ try {
       let sections = mainSectionIds(articleFile);
       // 절을 data.sections로 그리는 글은 글 파일에 <section id>가 없어 데이터에서 읽는다.
       if (!sections.length) sections = await dataSectionIds(server, articleFile);
+      // 공용 템플릿의 데이터 절 뒤에 글 파일이 절을 덧붙이는 글은 둘을 이어 읽는다.
+      else if (/<CloudCertificationArticle\b/.test(fs.readFileSync(articleFile, "utf8"))) {
+        const fromData = await dataSectionIds(server, articleFile);
+        if (!sections.some((id) => fromData.includes(id))) sections = [...fromData, ...sections];
+      }
       if (targets.length !== sections.length) {
         fail(`${where}: 장면(target 있는 것) ${targets.length}개와 본문 절 ${sections.length}개(${sections.join(", ")})가 다르다`);
       }

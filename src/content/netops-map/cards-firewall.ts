@@ -84,7 +84,7 @@ export const FIREWALL_CARDS: readonly MapCard[] = [
     question: "방화벽이나 서버의 세션 표가 가득 차면 어떤 증상이 나고 무엇을 볼까?",
     aliases: ["conntrack table full은 무엇이야?", "nf_conntrack_max는 무엇이야?", "새 연결만 랜덤하게 실패해"],
     prereq: ["stateful-return"],
-    deeper: [{ label: "방화벽 정책·NAT·이중화: 세션 표의 줄은 시간이 지우고, 가득 차면 새 연결만 버립니다", href: "/cs/cloud/firewall-policy-nat-ha#session-table" }, { label: "패킷이 프로세스에 닿기까지: conntrack 표", href: "/cs/cloud/linux-network-interface-route-netfilter-dns#conntrack" }],
+    deeper: [{ label: "방화벽 정책·NAT·이중화: 세션 표의 줄을 지우는 시간, 가득 찼을 때 버려지는 새 연결", href: "/cs/cloud/firewall-policy-nat-ha#session-table" }, { label: "패킷이 프로세스에 닿기까지: conntrack 표", href: "/cs/cloud/linux-network-interface-route-netfilter-dns#conntrack" }],
     tiers: {
       basic: {
         text: "이미 열린 연결은 계속 되는데 새 연결이 무작위로 실패하거나 SYN이 버려집니다. Linux에서는 커널 로그의 'table full, dropping packet'과 현재 항목 수·상한(nf_conntrack_count·max)을 보고, 방화벽 장비는 세션 수·생성 속도 지표를 봅니다. 상한을 올리기 전에 무엇이 세션을 쏟아 내는지(스캔, 짧은 연결 폭주, 긴 유휴 시간)를 먼저 찾습니다.",
@@ -100,7 +100,7 @@ export const FIREWALL_CARDS: readonly MapCard[] = [
     question: "가는 길과 오는 길이 서로 다른 방화벽을 지나면 왜 연결이 끊길까?",
     aliases: ["asymmetric routing은 무엇이야?", "방화벽 두 대를 나눠 지나가면?", "SYN-ACK만 보이고 연결이 안 돼"],
     prereq: ["stateful-return", "ecmp"],
-    deeper: [{ label: "방화벽 정책·NAT·이중화: 가는 길과 오는 길이 다르면 끊깁니다", href: "/cs/cloud/firewall-policy-nat-ha#asymmetric" }, { label: "패킷이 프로세스에 닿기까지: conntrack", href: "/cs/cloud/linux-network-interface-route-netfilter-dns#conntrack" }],
+    deeper: [{ label: "방화벽 정책·NAT·이중화: 가는 길과 오는 길이 다를 때의 끊김", href: "/cs/cloud/firewall-policy-nat-ha#asymmetric" }, { label: "패킷이 프로세스에 닿기까지: conntrack", href: "/cs/cloud/linux-network-interface-route-netfilter-dns#conntrack" }],
     tiers: {
       basic: {
         text: "상태 기반 방화벽은 SYN을 본 연결만 세션 표에 올립니다. SYN은 방화벽 A로 나가고 SYN-ACK가 방화벽 B로 돌아오면, B는 처음 보는 연결의 중간 패킷이라 버립니다. 경로 이중화·ECMP·두 회선이 섞인 곳에서 생기며, 오가는 길을 같은 방화벽으로 묶거나 두 방화벽이 세션을 나눠 갖게 합니다.",
@@ -119,7 +119,7 @@ export const FIREWALL_CARDS: readonly MapCard[] = [
     question: "연결이 없는 UDP를 방화벽·NAT는 어떻게 '세션'으로 기억하고, 언제 잊을까?",
     aliases: ["UDP도 stateful 방화벽을 지나?", "UDP 응답이 한참 뒤에 오면 버려져?", "UDP 세션 타임아웃은?"],
     prereq: ["stateful-return", "tcp-vs-udp"],
-    deeper: [{ label: "방화벽 정책·NAT·이중화: 세션 표의 줄은 시간이 지우고, 가득 차면 새 연결만 버립니다", href: "/cs/cloud/firewall-policy-nat-ha#session-table" }, { label: "NAT 통과: 매핑과 필터링", href: "/cs/p2p/nat-traversal#overview" }],
+    deeper: [{ label: "방화벽 정책·NAT·이중화: 세션 표의 줄을 지우는 시간, 가득 찼을 때 버려지는 새 연결", href: "/cs/cloud/firewall-policy-nat-ha#session-table" }, { label: "NAT 통과: 매핑과 필터링", href: "/cs/p2p/nat-traversal#overview" }],
     owners: ["nat-mapping-filtering-separation"],
     tiers: {
       basic: {

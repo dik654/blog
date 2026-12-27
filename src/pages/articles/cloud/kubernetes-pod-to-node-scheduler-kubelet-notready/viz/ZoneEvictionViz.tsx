@@ -25,11 +25,11 @@ function evaluate(total: number, down: number): Verdict {
 }
 
 const NOTES = [
-  "NotReady가 2개라 3개 미만입니다. 66.7%여도 정상 zone으로 보아 10초에 하나씩 지워집니다.",
-  "(가정) NotReady가 3개 이상이지만 40%로 55%에 못 미칩니다. 정상 zone입니다.",
-  "(가정) 3개 이상이고 60%라 비정상 zone입니다. 클러스터가 50개보다 크므로 100초에 하나로 낮춥니다.",
-  "(가정) 62.5%로 비정상 zone이지만 노드 50개 이하 클러스터이므로 축출을 멈춥니다.",
-  "zone의 모든 노드가 NotReady면 control plane 쪽 문제로 보고 taint를 떼고 축출을 전부 멈춥니다.",
+  "NotReady가 2개라 3개 미만이다. 66.7%여도 정상 zone으로 보아 10초에 하나씩 지운다.",
+  "(가정) NotReady가 3개 이상이지만 40%로 55%에 못 미치니 정상 zone이다.",
+  "(가정) 3개 이상이고 60%라 비정상 zone이다. 클러스터가 50개보다 크므로 100초에 하나로 낮춘다.",
+  "(가정) 62.5%로 비정상 zone인데 노드 50개 이하 클러스터라서 축출을 멈춘다.",
+  "zone의 모든 노드가 NotReady면 control plane 쪽 문제로 보고, taint를 뗀 뒤 축출을 전부 멈춘다.",
 ];
 
 const SCENES = CASES.map((item, index) => ({
@@ -51,8 +51,8 @@ export default function ZoneEvictionViz() {
   return (
     <SceneShell
       eyebrow="여러 노드가 함께 죽을 때"
-      title="NotReady 비율과 클러스터 크기가 축출 속도를 가릅니다"
-      description="칸 하나가 노드 하나이고 ×가 표시된 칸이 NotReady입니다. 축출은 그 노드의 Pod를 지우는 일입니다. zone은 함께 장애를 겪기 쉬운 노드 묶음이며, 여기서는 클러스터 전체를 zone 하나로 둡니다(가정). 위에서 아래로 조건을 봅니다."
+      title="NotReady 비율과 클러스터 크기가 축출 속도를 가른다"
+      description="칸 하나가 노드 하나이고 ×가 표시된 칸이 NotReady다. 축출은 그 노드의 Pod를 지우는 일을 말한다. zone은 함께 장애를 겪기 쉬운 노드 묶음인데, 여기서는 클러스터 전체를 zone 하나로 둔다(가정). 조건은 위에서 아래로 본다."
       ariaLabel="NotReady 노드 수와 비율, 클러스터 크기에 따른 축출 속도 분기"
       scenes={SCENES}
       render={(active) => {

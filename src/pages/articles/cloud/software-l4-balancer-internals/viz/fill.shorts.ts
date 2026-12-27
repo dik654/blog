@@ -12,8 +12,8 @@ const row = (id: string, label: string, role: string, i: number, tone?: ShortTon
  */
 export const MAGLEV_FILL_SHORT: ShortExplainerSpec = {
   id: "maglev-table-fill",
-  tag: "소프트웨어 L4 분산기 · 해시 표",
-  question: "서버 셋이 돌아가며 7칸을 채우면 표는 어떻게 되고, B를 빼면 몇 칸이 바뀔까?",
+  tag: "해시 표",
+  question: "B를 빼면 몇 칸 바뀌나?",
   scenes: [
     {
       label: "선호",

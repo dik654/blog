@@ -44,8 +44,8 @@ export default function KubernetesBranchMapViz() {
   return (
     <VizFrame
       eyebrow="학습 지도"
-      title="전체 경로를 한 번 이은 뒤, 멈춘 곳의 갈래로 내려갑니다"
-      description="아래 네 갈래는 읽을 글의 단순한 일렬번호가 아닙니다. 같은 Pod 요청에서 어느 경계까지 성공했는지에 따라 선택하는 하위 지도입니다."
+      title="전체 경로를 한 번 이은 뒤, 멈춘 곳의 갈래로 내려간다"
+      description="아래 네 갈래는 읽을 글에 차례로 매긴 번호가 아니다. 같은 Pod 요청이 어느 경계까지 성공했는지를 보고 고르는 하위 지도다."
       canvasClassName="p-3 sm:p-6"
     >
       <div className="mx-auto max-w-3xl">
@@ -53,7 +53,7 @@ export default function KubernetesBranchMapViz() {
           <div className="border border-primary/45 bg-primary/[0.045] p-3">
             <span className="text-[10px] font-bold text-primary">전체 지도</span>
             <strong className="mt-1 block text-sm text-foreground">API 저장 → Pod 준비 → 사용자 요청</strong>
-            <span className="mt-1 block text-xs leading-5 text-muted-foreground">현재 글에서 주요 경계의 위치를 먼저 익힙니다.</span>
+            <span className="mt-1 block text-xs leading-5 text-muted-foreground">현재 글에서 주요 경계의 위치를 먼저 익힌다.</span>
           </div>
           <Link
             to="/cs/cloud/kubernetes-request-path-and-cka#overview"
@@ -61,7 +61,7 @@ export default function KubernetesBranchMapViz() {
           >
             <span className="text-[10px] font-bold text-muted-foreground">한 요청 추적</span>
             <strong className="mt-1 block text-sm text-foreground">checkout Pod 하나를 끝까지 확인</strong>
-            <span className="mt-1 block text-xs leading-5 text-muted-foreground">Condition·Event·실제 응답을 같은 식별자로 연결합니다.</span>
+            <span className="mt-1 block text-xs leading-5 text-muted-foreground">Condition·Event·실제 응답을 같은 식별자로 연결한다.</span>
           </Link>
         </div>
 

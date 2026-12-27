@@ -26,9 +26,9 @@ export function RolloutBoundsViz({ replicas = 3 }: { replicas?: number }) {
   return (
     <VizFrame
       eyebrow="가정과 계산"
-      title={`replicas ${replicas}에 25%를 적용하면 상한은 ${maxPods}, 하한은 ${minReady}입니다`}
-      description={`가정값은 replicas ${replicas}와 기본 RollingUpdate 25%입니다. surge는 올림하고 unavailable은 내립니다.`}
-      note="[A] Kubernetes v1.37.1 기본값과 ResolveFenceposts 식을 손으로 계산한 값이며, 클러스터 실측값이 아닙니다."
+      title={`replicas ${replicas}에 25%를 적용하면 상한은 ${maxPods}, 하한은 ${minReady}`}
+      description={`가정값은 replicas ${replicas}와 기본 RollingUpdate 25%다. surge는 올림하고 unavailable은 내린다.`}
+      note="[A] Kubernetes v1.37.1 기본값과 ResolveFenceposts 식을 손으로 계산한 값이며, 클러스터 실측값이 아니다."
     >
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_2rem_minmax(0,1fr)] lg:items-center">
         <div className="min-w-0">
@@ -72,9 +72,9 @@ export function JobBackoffTimelineViz() {
   return (
     <VizFrame
       eyebrow="가정과 시간축"
-      title="실패 여섯 번 뒤까지 기다리고, 일곱 번째 실패에서 멈춥니다"
-      description="가정값은 completions 1, parallelism 1, backoffLimit 6입니다. 각 막대는 다음 Pod를 만들기 전 대기입니다."
-      note="[A] 막대 너비는 지수 증가를 읽기 쉽게 로그 눈금으로 그렸습니다. 합계 630초는 Pod 실행 시간을 포함하지 않은 계산값입니다."
+      title="실패 여섯 번 뒤까지는 기다리고, 일곱 번째 실패에서 멈춘다"
+      description="가정값은 completions 1, parallelism 1, backoffLimit 6이다. 각 막대는 다음 Pod를 만들기 전의 대기를 뜻한다."
+      note="[A] 막대 너비는 지수 증가를 읽기 쉽게 로그 눈금으로 그렸다. 합계 630초는 Pod 실행 시간을 포함하지 않은 계산값이다."
     >
       <div className="space-y-3" aria-label="Job 실패 횟수에 따른 재시도 대기 시간">
         {DELAYS.map((delay, index) => (

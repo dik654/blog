@@ -25,12 +25,12 @@ const w3out: NodeState = { state: "out", reason: "탈락: Insufficient cpu 0.2 <
 const w2pass: NodeState = { state: "pass", reason: "통과: 1.5 ≥ 0.5" };
 
 const SCENES: readonly Scene[] = [
-  { label: "입력", summary: "노드 3개, Pod 1개", note: "Pod는 nodeName이 비어 있습니다. taint는 노드에 붙인 표식, toleration은 Pod가 그 표식을 견딘다는 선언입니다. requests는 Pod가 미리 잡아 달라는 자원량이며 500m는 0.5 CPU입니다.", stage: 0, nodeName: "(비어 있음)", nodes: [idle, idle, idle] },
-  { label: "Filter: taint", summary: "worker-1 탈락", note: "Filter 플러그인은 노드마다 '이 Pod가 갈 수 있나'를 예·아니오로 답합니다. web-x에는 toleration이 없으므로 TaintToleration 플러그인이 worker-1을 떨어뜨립니다.", stage: 0, nodeName: "(비어 있음)", nodes: [w1out, idle, idle] },
-  { label: "Filter: CPU", summary: "worker-3 탈락", note: "NodeResourcesFit 플러그인이 여유와 요청을 비교합니다. worker-3은 Allocatable 2 가운데 1.8이 잡혀 0.2만 남아 0.5를 받지 못합니다. worker-2는 여유 1.5로 통과합니다.", stage: 0, nodeName: "(비어 있음)", nodes: [w1out, w2pass, w3out] },
-  { label: "Score 생략", summary: "통과 1개면 바로 선택", note: "점수는 통과한 노드가 여럿일 때만 매깁니다. 하나뿐이면 점수 단계를 건너뛰고 worker-2를 고릅니다.", stage: 1, nodeName: "(비어 있음)", nodes: [w1out, { state: "pass", reason: "선택됨" }, w3out] },
-  { label: "Binding", summary: "spec.nodeName = worker-2", note: "Pod의 binding 하위 자원에 Target: Node worker-2를 POST하면 API server가 nodeName을 채웁니다. scheduler는 worker-2의 kubelet에 아무것도 보내지 않습니다.", stage: 2, nodeName: "worker-2", nodes: [w1out, { state: "pass", reason: "이름이 적힘" }, w3out] },
-  { label: "통과가 0이었다면", summary: "Pending + FailedScheduling", note: "(가정) worker-2도 탈락했다면 Pod는 Pending으로 남고 '0/3 nodes are available: 1 node(s) had untolerated taint, 1 Insufficient cpu, …' 같은 Event가 붙습니다. 뒤의 Score와 Binding은 없습니다.", stage: 0, nodeName: "(비어 있음)", nodes: [w1out, { state: "out", reason: "(가정) 다른 이유로 탈락" }, w3out] },
+  { label: "입력", summary: "노드 3개, Pod 1개", note: "Pod의 nodeName은 비어 있다. taint는 노드에 붙인 표식이고 toleration은 Pod가 그 표식을 견디겠다는 선언이다. requests는 Pod가 미리 잡아 달라고 하는 자원량인데, 500m는 0.5 CPU다.", stage: 0, nodeName: "(비어 있음)", nodes: [idle, idle, idle] },
+  { label: "Filter: taint", summary: "worker-1 탈락", note: "Filter 플러그인은 노드마다 '이 Pod가 갈 수 있나'를 예·아니오로 답한다. web-x에는 toleration이 없으니 TaintToleration 플러그인이 worker-1을 떨어뜨린다.", stage: 0, nodeName: "(비어 있음)", nodes: [w1out, idle, idle] },
+  { label: "Filter: CPU", summary: "worker-3 탈락", note: "NodeResourcesFit 플러그인은 여유와 요청을 비교한다. worker-3은 Allocatable 2 가운데 1.8이 잡혀 0.2만 남았으니 0.5를 받지 못하고, 여유 1.5인 worker-2는 통과한다.", stage: 0, nodeName: "(비어 있음)", nodes: [w1out, w2pass, w3out] },
+  { label: "Score 생략", summary: "통과 1개면 바로 선택", note: "점수는 통과한 노드가 여럿일 때만 매긴다. 하나뿐이라 점수 단계를 건너뛰고 worker-2를 고른다.", stage: 1, nodeName: "(비어 있음)", nodes: [w1out, { state: "pass", reason: "선택됨" }, w3out] },
+  { label: "Binding", summary: "spec.nodeName = worker-2", note: "Pod의 binding 하위 자원에 Target: Node worker-2를 POST하면 API server가 nodeName을 채운다. worker-2의 kubelet에는 scheduler가 아무것도 보내지 않는다.", stage: 2, nodeName: "worker-2", nodes: [w1out, { state: "pass", reason: "이름이 적힘" }, w3out] },
+  { label: "통과가 0이었다면", summary: "Pending + FailedScheduling", note: "(가정) worker-2까지 탈락했다면 Pod는 Pending으로 남고 '0/3 nodes are available: 1 node(s) had untolerated taint, 1 Insufficient cpu, …' 같은 Event가 붙는다. 뒤따르는 Score와 Binding은 없다.", stage: 0, nodeName: "(비어 있음)", nodes: [w1out, { state: "out", reason: "(가정) 다른 이유로 탈락" }, w3out] },
 ];
 
 const NODES = [
@@ -65,8 +65,8 @@ export default function SchedulerFilterViz() {
   return (
     <SceneShell
       eyebrow="(가정) 노드 3개, Pod web-x"
-      title="두 노드가 걸러지면 점수 없이 남은 하나에 이름을 적습니다"
-      description="노드 칸의 막대는 남은 CPU(칸 전체 = 2 CPU), 세로선은 web-x의 요청 0.5 CPU입니다. 맨 아래 줄이 scheduler의 현재 단계입니다."
+      title="두 노드가 걸러지면 점수 없이 남은 하나에 이름을 적는다"
+      description="노드 칸의 막대는 남은 CPU(칸 전체 = 2 CPU)이고 세로선은 web-x의 요청 0.5 CPU다. 맨 아래 줄에서 scheduler가 지금 어느 단계인지 본다."
       ariaLabel="taint와 CPU 여유로 세 노드를 거른 뒤 worker-2에 Pod 이름을 적는 과정"
       scenes={SCENES}
       render={(active) => {

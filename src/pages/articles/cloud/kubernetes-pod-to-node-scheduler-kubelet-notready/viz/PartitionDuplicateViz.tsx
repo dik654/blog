@@ -5,11 +5,11 @@ import SceneShell from "./SceneShell";
  * 왼쪽 값은 API server가 아는 것, 아래 두 칸은 노드 안 실제입니다. web-y는 6절의 대체 Pod 이름입니다.
  */
 const SCENES = [
-  { label: "연결이 끊깁니다", summary: "전원은 켜져 있습니다", note: "(가정) web-x가 있는 worker-2가 전원은 켜진 채 API server와의 네트워크만 끊겼습니다. 노드 안 컨테이너는 계속 돕니다.", ready: "Ready=True(아직 판정 전)", x: "Running", y: "없음", w1: false, w1Text: "비어 있음" },
-  { label: "Unknown", summary: "API server는 보고 두절만 압니다", note: "컨트롤러가 Unknown과 unreachable taint를 적습니다. 전원이 꺼졌는지 네트워크만 갈라졌는지는 이 값에서 구별되지 않습니다.", ready: "Unknown · unreachable taint", x: "Running(마지막 보고)", y: "없음", w1: false, w1Text: "비어 있음" },
-  { label: "300초 뒤 삭제 요청", summary: "API 쪽만 Terminating", note: "300초 뒤 API server 쪽에서 삭제가 요청됩니다. 노드 안 컨테이너가 실제로 멈췄다는 보장은 없습니다. 삭제를 요청하는 일과 프로세스가 멈추는 일은 다릅니다.", ready: "Unknown · unreachable taint", x: "Terminating", y: "없음", w1: false, w1Text: "비어 있음" },
-  { label: "대체 Pod", summary: "같은 일이 두 곳에서", note: "ReplicaSet이 대체 Pod web-y를 만들면 같은 Pod가 두 노드에서 동시에 도는 구간이 생깁니다. tolerationSeconds를 줄이면 대체 Pod를 더 일찍 만들 수 있지만 기존 컨테이너가 멈췄다는 보장은 생기지 않습니다.", ready: "Unknown · unreachable taint", x: "Terminating", y: "Running on worker-1", w1: true, w1Text: "web-y 실행 중" },
-  { label: "StatefulSet이라면", summary: "대체 Pod를 만들지 않음", note: "StatefulSet은 옛 Pod가 Terminating인 동안 같은 이름의 대체 Pod를 만들지 않습니다. 노드가 확실히 꺼졌다는 외부 증거 없이 강제 삭제하면 같은 이름(identity)의 프로세스가 두 곳에서 동작할 수 있습니다.", ready: "Unknown · unreachable taint", x: "Terminating", y: "만들지 않음", w1: false, w1Text: "대체 Pod 없음" },
+  { label: "연결이 끊긴다", summary: "전원은 켜져 있다", note: "(가정) web-x가 있는 worker-2가 전원은 켜진 채 API server와의 네트워크만 끊겼다. 노드 안 컨테이너는 계속 돈다.", ready: "Ready=True(아직 판정 전)", x: "Running", y: "없음", w1: false, w1Text: "비어 있음" },
+  { label: "Unknown", summary: "API server는 보고 두절만 안다", note: "컨트롤러가 Unknown과 unreachable taint를 적는다. 전원이 꺼진 것인지 네트워크만 갈라진 것인지는 이 값으로 구별할 수 없다.", ready: "Unknown · unreachable taint", x: "Running(마지막 보고)", y: "없음", w1: false, w1Text: "비어 있음" },
+  { label: "300초 뒤 삭제 요청", summary: "API 쪽만 Terminating", note: "300초 뒤 API server 쪽에서 삭제가 요청되지만, 노드 안 컨테이너가 실제로 멈췄다는 보장은 없다. 삭제를 요청하는 일과 프로세스가 멈추는 일은 다르다.", ready: "Unknown · unreachable taint", x: "Terminating", y: "없음", w1: false, w1Text: "비어 있음" },
+  { label: "대체 Pod", summary: "같은 일이 두 곳에서", note: "ReplicaSet이 대체 Pod web-y를 만들면 같은 Pod가 두 노드에서 동시에 도는 구간이 생긴다. tolerationSeconds를 줄이면 대체 Pod를 더 일찍 만들 수 있지만, 기존 컨테이너가 멈췄다는 보장까지 생기지는 않는다.", ready: "Unknown · unreachable taint", x: "Terminating", y: "Running on worker-1", w1: true, w1Text: "web-y 실행 중" },
+  { label: "StatefulSet이라면", summary: "대체 Pod를 만들지 않음", note: "StatefulSet은 옛 Pod가 Terminating인 동안 같은 이름의 대체 Pod를 만들지 않는다. 노드가 확실히 꺼졌다는 외부 증거 없이 강제 삭제하면 같은 이름(identity)의 프로세스가 두 곳에서 동작할 수 있다.", ready: "Unknown · unreachable taint", x: "Terminating", y: "만들지 않음", w1: false, w1Text: "대체 Pod 없음" },
 ] as const;
 
 function Row({ name, value }: { name: string; value: string }) {
@@ -35,8 +35,8 @@ export default function PartitionDuplicateViz() {
   return (
     <SceneShell
       eyebrow="(가정) 분단된 worker-2"
-      title="API server가 삭제를 요청해도 끊긴 노드의 컨테이너는 계속 돌 수 있습니다"
-      description="위 칸은 API server가 아는 값, 아래 두 칸은 노드 안의 실제입니다. 빨간 점선이 끊긴 연결입니다."
+      title="API server가 삭제를 요청해도 끊긴 노드의 컨테이너는 계속 돌 수 있다"
+      description="위 칸은 API server가 아는 값이고 아래 두 칸은 노드 안의 실제다. 빨간 점선이 끊긴 연결이다."
       ariaLabel="네트워크가 끊긴 노드에서 컨테이너가 계속 도는 동안 다른 노드에 대체 Pod가 뜨는 과정"
       scenes={SCENES}
       render={(active) => {

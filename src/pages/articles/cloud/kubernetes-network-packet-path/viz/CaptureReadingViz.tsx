@@ -2,7 +2,7 @@ import SceneShell from "./SceneShell";
 
 /**
  * 본문 대응: #evidence — VXLAN 캡처에서 inner와 outer가 어디에 보이는지로 다음 조사 대상을 정한다.
- * 글은 "outer만 있고 remote inner가 없으면"까지만 말하므로 node B eth0은 그 장면에서 미확인으로 둡니다.
+ * 글은 "outer만 있고 remote inner가 없으면"까지만 말하므로 node B eth0은 그 장면에서 미확인으로 둔다.
  */
 type State = "seen" | "missing" | "unknown";
 
@@ -19,21 +19,21 @@ const SCENES: ReadonlyArray<{ label: string; summary: string; states: readonly S
     summary: "outer와 inner 모두 보임",
     states: ["seen", "seen", "seen", "seen"],
     next: "이 구간은 정상",
-    note: "VXLAN이면 eth0에서 UDP 4789의 outer packet(node 주소로 감싼 바깥 packet)이, tunnel 뒤에서 Pod IP의 inner packet(원래 packet)이 보입니다.",
+    note: "VXLAN이면 eth0에서 UDP 4789의 outer packet(node 주소로 감싼 바깥 packet)이, tunnel 뒤에서 Pod IP의 inner packet(원래 packet)이 보인다.",
   },
   {
     label: "inner만 있음",
     summary: "감싸는 단계와 길을 조사",
     states: ["seen", "missing", "missing", "missing"],
     next: "encapsulation·route",
-    note: "inner만 있고 outer가 없으면 encapsulation(바깥 packet으로 감싸기)과 route를 조사합니다.",
+    note: "inner만 있고 outer가 없으면 encapsulation(바깥 packet으로 감싸기)과 route를 조사한다.",
   },
   {
     label: "상대 쪽 inner가 없음",
     summary: "물리망과 벗기는 지점을 조사",
     states: ["seen", "seen", "unknown", "missing"],
     next: "underlay ACL·MTU·decap",
-    note: "outer는 있는데 상대 쪽 inner가 없으면 물리망의 ACL(통과 규칙), MTU, decap(바깥 packet을 벗기는 단계)을 조사합니다. node B eth0에 outer가 도착했는지는 이 판독만으로 정해지지 않아 “확인 필요”로 두었습니다.",
+    note: "outer는 있는데 상대 쪽 inner가 없으면 물리망의 ACL(통과 규칙), MTU, decap(바깥 packet을 벗기는 단계)을 조사한다. node B eth0에 outer가 도착했는지는 이 판독만으로 정해지지 않아 “확인 필요”로 두었다.",
   },
 ];
 
@@ -43,8 +43,8 @@ export default function CaptureReadingViz() {
   return (
     <SceneShell
       eyebrow="캡처 판독"
-      title="어느 지점에서 어떤 packet이 보이는지가 다음 조사 대상을 정합니다"
-      description="아래 3번 점검의 캡처를 지도로 옮겼습니다. 위에서 아래로 packet이 지나는 네 지점이며, VXLAN 경로를 가정합니다."
+      title="어느 지점에서 어떤 packet이 보이는지가 다음 조사 대상을 정한다"
+      description="아래 3번 점검의 캡처를 지도로 옮겼다. 위에서 아래로 packet이 지나는 네 지점이며, VXLAN 경로를 가정한다."
       ariaLabel="VXLAN 경로의 네 지점에서 inner와 outer packet이 보이는 패턴과 다음 조사 대상"
       scenes={SCENES}
       render={(scene) => {

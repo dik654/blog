@@ -22828,20 +22828,20 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "보충 읽기",
       label: "bregman-arie/devops-exercises · topics/kubernetes/README.md",
       href: "https://github.com/bregman-arie/devops-exercises/blob/master/topics/kubernetes/README.md",
-      note: "2026-10-16 확인. 커뮤니티 공개 질문지. 7절 표의 질문은 원문 그대로이며 출제 빈도 통계는 없음.",
+      note: "2026-10-16 확인. 커뮤니티 공개 질문지. 7절 표의 질문은 원문 그대로이며 출제 빈도 통계는 없다.",
     },
     {
       kind: "보충 읽기",
       label: "Henning Jacobs · Kubernetes Failure Stories (k8s.af)",
       href: "https://k8s.af/",
-      note: "6절 여섯 사례의 출발 목록. 개별 원문은 Kubernetes 운영 글의 근거 목록에 따로 적음.",
+      note: "6절 여섯 사례의 출발 목록. 개별 원문은 Kubernetes 운영 글의 근거 목록에 따로 적었다.",
     },
     {
       kind: "공식 코드",
       label:
         "Kubernetes v1.37.1 (2026-09-23 릴리스) · kubernetes/website main (2026-10-16 취득)",
       href: "https://github.com/kubernetes/kubernetes/tree/v1.37.1",
-      note: "시리즈 전체가 기준으로 삼는 소스·문서 판. 실행 경로의 기본값(Lease 40초·grace 50초·toleration 300초·backoff 10→300초·Event TTL 1시간)은 각 담당 글이 원문으로 고정함.",
+      note: "시리즈 전체가 기준으로 삼는 소스·문서 판. 실행 경로의 기본값(Lease 40초·grace 50초·toleration 300초·backoff 10→300초·Event TTL 1시간)은 각 담당 글이 원문으로 고정한다.",
     },
   ],
   "cloud/kubernetes-controllers-reconcile-deployment-job": [
@@ -22861,7 +22861,7 @@ export const ARTICLE_EVIDENCE: Readonly<
     { kind: "공식 코드", label: "Kubernetes v1.37.1 pkg/controller/nodelifecycle/node_lifecycle_controller.go · config/v1alpha1/defaults.go", href: "https://raw.githubusercontent.com/kubernetes/kubernetes/v1.37.1/pkg/controller/nodelifecycle/node_lifecycle_controller.go", note: "taint 표(74–95행), doNoScheduleTaintingPass(539–566행), doNoExecuteTaintingPass(594행 이하), Lease로 probe 갱신·probe + grace 비교·Unknown 기록(950–1024행), NodeMonitorGracePeriod 50s 주석·NodeStartupGracePeriod 60s·NodeMonitorPeriod 5s·미사용 PodEvictionTimeout(defaults.go 36–52행)." },
     { kind: "공식 코드", label: "Kubernetes v1.37.1 plugin/pkg/admission/defaulttolerationseconds/admission.go", href: "https://raw.githubusercontent.com/kubernetes/kubernetes/v1.37.1/plugin/pkg/admission/defaulttolerationseconds/admission.go", note: "not-ready·unreachable 기본 300초(44–45행), API server 플래그(53–58행), Pod에 넣는 toleration(96–110행)." },
     { kind: "공식 코드", label: "Kubernetes v1.37.1 cmd/kube-controller-manager/app/options/nodelifecyclecontroller.go", href: "https://raw.githubusercontent.com/kubernetes/kubernetes/v1.37.1/cmd/kube-controller-manager/app/options/nodelifecyclecontroller.go", note: "--node-eviction-rate 0.1, --secondary-node-eviction-rate 0.01, --large-cluster-size-threshold 50, --unhealthy-zone-threshold 0.55(48–51행)." },
-    { kind: "공식 문서", label: "Kubernetes docs · Nodes(heartbeats), kube-scheduler, Taints and Tolerations, Force Delete StatefulSet Pods (website main)", href: "https://kubernetes.io/docs/concepts/architecture/nodes/#node-heartbeats", note: "2026-10-16 확인. 두 종류 심장박동, filtering·scoring·binding, 자동 toleration 300초와 5분, DaemonSet의 tolerationSeconds 없는 toleration, unreachable 노드의 Pod는 자동 삭제되지 않음과 at-most-one 경고." },
+    { kind: "공식 문서", label: "Kubernetes docs · Nodes(heartbeats), kube-scheduler, Taints and Tolerations, Force Delete StatefulSet Pods (website main)", href: "https://kubernetes.io/docs/concepts/architecture/nodes/#node-heartbeats", note: "2026-10-16 확인. 두 종류 심장박동, filtering·scoring·binding, 자동 toleration 300초와 5분, DaemonSet의 tolerationSeconds 없는 toleration, unreachable 노드의 Pod는 자동 삭제되지 않는다는 점과 at-most-one 경고." },
     { kind: "공식 코드", label: "Kubernetes v1.32.0 · v1.31.x nodelifecycle defaults.go 대조(커밋 f8bf6b97b8, 2024-07-23)", href: "https://github.com/kubernetes/kubernetes/commit/f8bf6b97b8", note: "NodeMonitorGracePeriod 40s → 50s 변경. 조사 원장 02에서 두 태그 파일을 직접 대조." },
   ],
   "cloud/kubernetes-requests-limits-allocatable-qos": [
@@ -22901,7 +22901,7 @@ export const ARTICLE_EVIDENCE: Readonly<
     { kind: "공식 규격", label: "Container Storage Interface spec (master 25b3f102, 2026-10-17 확인) · Figure 6, NodeStageVolume, NodePublishVolume", href: "https://github.com/container-storage-interface/spec/blob/master/spec.md", note: "CREATED → NODE_READY → VOL_READY → PUBLISHED 생명주기(186–212행), STAGE_UNSTAGE_VOLUME 능력과 staging_target_path·target_path 의미." },
     { kind: "공식 문서", label: "Kubernetes docs · Persistent Volumes (website main, 2026-10-17 확인)", href: "https://kubernetes.io/docs/concepts/storage/persistent-volumes/", note: "정적·동적 프로비저닝, 바인딩 1:1, phase 네 가지, Retain 뒤 Released 절차, pvc-protection·pv-protection, 접근 모드(RWO 노드 단위, RWOP v1.29 stable)." },
     { kind: "공식 문서", label: "Kubernetes docs · Storage Classes · Volume binding mode / reclaimPolicy (website main, 2026-10-17 확인)", href: "https://kubernetes.io/docs/concepts/storage/storage-classes/#volume-binding-mode", note: "Immediate 기본, 토폴로지 스토리지의 unschedulable 경고, WaitForFirstConsumer와 nodeName 함정, 클래스 reclaimPolicy 미지정 시 Delete." },
-    { kind: "공식 문서", label: "kubernetes-csi docs · external-provisioner, external-attacher, skip-attach (master, 2026-10-16 확인)", href: "https://kubernetes-csi.github.io/docs/external-attacher.html", note: "external-provisioner가 StorageClass parameters를 CreateVolumeRequest에 담음, external-attacher가 VolumeAttachment를 보고 ControllerPublishVolume 호출, CSIDriver attachRequired: false." },
+    { kind: "공식 문서", label: "kubernetes-csi docs · external-provisioner, external-attacher, skip-attach (master, 2026-10-16 확인)", href: "https://kubernetes-csi.github.io/docs/external-attacher.html", note: "external-provisioner가 StorageClass parameters를 CreateVolumeRequest에 담고, external-attacher가 VolumeAttachment를 보고 ControllerPublishVolume을 호출한다. CSIDriver attachRequired: false." },
     { kind: "공식 코드", label: "Kubernetes v1.37.1 pkg/apis/apps/v1/defaults.go · StatefulSet", href: "https://raw.githubusercontent.com/kubernetes/kubernetes/v1.37.1/pkg/apis/apps/v1/defaults.go", note: "persistentVolumeClaimRetentionPolicy 기본 whenDeleted·whenScaled Retain(127–134행), podManagementPolicy OrderedReady(101–102행)." },
   ],
   "cloud/kubernetes-rollout-termination-pdb-drain-hpa": [

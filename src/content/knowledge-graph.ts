@@ -4390,7 +4390,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Kubernetes packet boundary ledger",
     definition:
-      "한 연결의 network namespace, Service backend 선택, node route, encapsulation, policy hook과 server socket마다 입력 tuple·변환·출력 tuple·관측 증거를 기록해 첫 실패 경계를 찾는 방법입니다.",
+      "한 연결의 network namespace, Service backend 선택, node route, encapsulation, policy hook과 server socket마다 입력 tuple·변환·출력 tuple·관측 증거를 기록해 첫 실패 경계를 찾는 방법이다.",
     canonicalHref: "/cs/cloud/kubernetes-network-packet-path#map",
   },
   "kubernetes-service-backend-translation": {
@@ -4399,7 +4399,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Kubernetes Service backend translation",
     definition:
-      "Service virtual IP와 port로 시작한 새 연결을 Ready EndpointSlice의 실제 Pod IP와 port로 바꾸고 연결 상태에 그 선택을 유지하는 데이터 경로입니다.",
+      "Service virtual IP와 port로 시작한 새 연결을 Ready EndpointSlice의 실제 Pod IP와 port로 바꾸고, 연결 상태에 그 선택을 유지하는 데이터 경로다.",
     canonicalHref: "/cs/cloud/kubernetes-network-packet-path#service-path",
   },
   "calico-routing-encapsulation-decision": {
@@ -4408,7 +4408,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Calico routing and encapsulation decision",
     definition:
-      "목적지 Pod가 같은 node인지, underlay가 Pod CIDR을 아는지, 다른 subnet인지에 따라 host route·direct route·IP-in-IP·VXLAN 운반 방식을 고르고 route와 outer packet으로 검증하는 판단입니다.",
+      "목적지 Pod가 같은 node인지, underlay가 Pod CIDR을 아는지, 다른 subnet인지에 따라 host route·direct route·IP-in-IP·VXLAN 운반 방식을 고르고 route와 outer packet으로 검증하는 판단이다.",
     canonicalHref: "/cs/cloud/kubernetes-network-packet-path#calico-path",
   },
   "kubernetes-policy-dataplane-separation": {
@@ -4417,7 +4417,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Kubernetes policy and dataplane separation",
     definition:
-      "NetworkPolicy의 desired allow·deny 조건과 CNI가 iptables·nftables·eBPF hook에 만든 실제 집행 상태를 나눠 읽고 새 연결 결과로 일치 여부를 검증하는 방법입니다.",
+      "NetworkPolicy의 desired allow·deny 조건과 CNI가 iptables·nftables·eBPF hook에 만든 실제 집행 상태를 나눠 읽고, 새 연결 결과로 일치 여부를 검증하는 방법이다.",
     canonicalHref: "/cs/cloud/kubernetes-network-packet-path#policy-dataplane",
   },
   "kubernetes-reconciliation-request-path": {
@@ -4426,7 +4426,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Kubernetes reconciliation request path",
     definition:
-      "사용자가 제출한 desired state가 API object로 저장된 뒤 scheduler binding, kubelet·runtime·network·storage 준비, readiness와 endpoint 게시를 거쳐 client-visible 결과로 수렴하는 전체 경로입니다.",
+      "사용자가 제출한 desired state가 API object로 저장된 뒤 scheduler binding, kubelet·runtime·network·storage 준비, readiness와 endpoint 게시를 거쳐 client-visible 결과로 수렴하는 전체 경로다.",
     canonicalHref: "/cs/cloud/kubernetes-request-path-and-cka#names",
   },
   "kubernetes-first-failed-transition-diagnosis": {
@@ -4435,7 +4435,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Kubernetes first-failed-transition diagnosis",
     definition:
-      "저장·배치·sandbox·network·volume·readiness·endpoint 전환의 condition, event와 component log를 순서대로 대조해 마지막 성공 다음의 첫 실패 owner부터 조사하는 진단 방법입니다.",
+      "저장·배치·sandbox·network·volume·readiness·endpoint 전환의 condition, event와 component log를 순서대로 대조해 마지막 성공 다음의 첫 실패 owner부터 조사하는 진단 방법이다.",
     canonicalHref: "/cs/cloud/kubernetes-request-path-and-cka#mechanism",
   },
   "cka-lab-evidence-loop": {
@@ -4444,7 +4444,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "CKA lab evidence loop",
     definition:
-      "CKA curriculum의 작업을 context 확인, 장애 재현, 수정 전 증거, 최소 변경, 수정 후 acceptance와 rollback 기록으로 반복해 명령 암기를 복구 능력으로 바꾸는 학습 방법입니다.",
+      "CKA curriculum의 작업을 context 확인, 장애 재현, 수정 전 증거, 최소 변경, 수정 후 acceptance와 rollback 기록으로 반복해 명령 암기를 복구 능력으로 바꾸는 학습 방법이다.",
     canonicalHref: "/cs/cloud/kubernetes-request-path-and-cka#comparison",
   },
   "linux-namespace-resource-view": {
@@ -42198,7 +42198,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Kubernetes 개념 지도",
     ],
     definition:
-      "사용자가 API server에 적는 리소스, 그 리소스를 읽고 결과를 기록하는 controller·scheduler·kubelet, 실제 프로세스·cgroup·netfilter·mount를 집행하는 Node의 Linux를 한 실행 경로에서 구분하는 틀입니다. 상태와 Event는 각 프로그램이 목표를 맞추지 못한 위치를 찾는 증거입니다.",
+      "사용자가 API server에 적는 리소스, 그 리소스를 읽고 결과를 기록하는 controller·scheduler·kubelet, 실제 프로세스·cgroup·netfilter·mount를 집행하는 Node의 Linux를 한 실행 경로에서 구분하는 틀이다. 상태와 Event는 각 프로그램이 목표를 맞추지 못한 위치를 찾는 증거다.",
     canonicalHref: "/cs/cloud/kubernetes-concept-map#overview",
   },
   "kubernetes-operations-question-map": {
@@ -42214,7 +42214,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "첫 실패 경계",
     ],
     definition:
-      "checkout Pod가 API 저장 → Pod 객체 생성 → Node 선택 → kubelet 실행 준비 → Ready·사용자 요청의 다섯 단계를 지나는 경로입니다. 각 단계의 성공 증거와 대표 실패를 먼저 본 뒤 배치·자원·상태·스토리지·패킷·변경·운영 가운데 질문이 남은 영역만 확대합니다. Linux는 선수 과목이 아니라 실제 집행을 더 내려가 볼 때 연결합니다.",
+      "checkout Pod가 API 저장 → Pod 객체 생성 → Node 선택 → kubelet 실행 준비 → Ready·사용자 요청의 다섯 단계를 지나는 경로다. 각 단계의 성공 증거와 대표 실패를 먼저 본 뒤 배치·자원·상태·스토리지·패킷·변경·운영 가운데 질문이 남은 영역만 확대한다. Linux는 선수 과목이 아니라 실제 집행을 더 내려가 볼 때 연결한다.",
     canonicalHref: "/cs/cloud/kubernetes-concept-map#map",
   },
   "kubernetes-failure-story-index": {
@@ -42232,7 +42232,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "loveholidays IP",
     ],
     definition:
-      "Reddit Pi-Day(업그레이드·label·webhook), Zalando DNS(limit·ndots·monitoring), kubernetes#67577(CFS quota), NRE Labs(liveness probe), Blue Matador(requests/limits 없는 DaemonSet), loveholidays(Pod CIDR 노드 상한) 여섯 공개 postmortem을 '증상은 비슷하나 비어 있던 개념이 다르다'는 기준으로 담당 글에 매핑한 색인입니다. 각 숫자는 원문 보고서가 적은 그대로이며 빈도는 주장하지 않습니다.",
+      "Reddit Pi-Day(업그레이드·label·webhook), Zalando DNS(limit·ndots·monitoring), kubernetes#67577(CFS quota), NRE Labs(liveness probe), Blue Matador(requests/limits 없는 DaemonSet), loveholidays(Pod CIDR 노드 상한) 여섯 공개 postmortem을 '증상은 비슷하나 비어 있던 개념이 다르다'는 기준으로 담당 글에 매핑한 색인이다. 각 숫자는 원문 보고서가 적은 그대로이며 빈도는 주장하지 않는다.",
     canonicalHref: "/cs/cloud/kubernetes-concept-map#failure-index",
   },
   "kubernetes-deployment-replicaset-pod-layers": {
@@ -42242,7 +42242,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Deployment → ReplicaSet → Pod 세 층",
     aliases: ["ReplicaSet", "ownerReferences", "pod-template-hash", "Deployment가 Pod를 만드는 방식"],
     definition:
-      "Deployment는 Pod를 직접 만들지 않고 Pod template 한 벌마다 ReplicaSet 하나를 두어 두 ReplicaSet의 replicas 숫자만 조절합니다. ReplicaSet은 selector에 맞고 자기가 ownerReferences의 controller로 적힌 활성 Pod 수에서 spec.replicas를 뺀 차이 하나로 Pod를 만들거나 지웁니다. 새 Pod는 새 이름·새 UID를 받습니다.",
+      "Deployment는 Pod를 직접 만들지 않고 Pod template 한 벌마다 ReplicaSet 하나를 두어 두 ReplicaSet의 replicas 숫자만 조절한다. ReplicaSet은 selector에 맞고 자기가 ownerReferences의 controller로 적힌 활성 Pod 수에서 spec.replicas를 뺀 차이 하나로 Pod를 만들거나 지운다. 새 Pod는 새 이름·새 UID를 받는다.",
     canonicalHref: "/cs/cloud/kubernetes-controllers-reconcile-deployment-job#black-box",
   },
   "kubernetes-rolling-update-fenceposts": {
@@ -42252,7 +42252,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "RollingUpdate maxSurge·maxUnavailable 반올림과 사다리",
     aliases: ["maxSurge", "maxUnavailable", "ResolveFenceposts", "maxScaledDown", "rolling update"],
     definition:
-      "기본 25%를 Pod 수로 바꿀 때 surge는 올림, unavailable은 내림이라 replicas 3에서 상한 4·하한 3이 됩니다. 한 reconcile은 새 ReplicaSet을 늘리거나 옛 ReplicaSet을 줄이거나 둘 중 한 방향만 움직이고, 줄일 수 있는 수는 전체 Pod − 최소 가용 − 새 ReplicaSet의 미가용 Pod입니다. 그래서 롤아웃은 3/0 → 3/1 → 2/1 → … → 0/3 사다리가 됩니다.",
+      "기본 25%를 Pod 수로 바꿀 때 surge는 올림, unavailable은 내림이라 replicas 3에서 상한 4·하한 3이 된다. 한 reconcile은 새 ReplicaSet을 늘리거나 옛 ReplicaSet을 줄이거나 둘 중 한 방향만 움직이고, 줄일 수 있는 수는 전체 Pod − 최소 가용 − 새 ReplicaSet의 미가용 Pod다. 그래서 롤아웃은 3/0 → 3/1 → 2/1 → … → 0/3 사다리가 된다.",
     canonicalHref: "/cs/cloud/kubernetes-controllers-reconcile-deployment-job#small-case",
   },
   "kubernetes-controller-reconcile-level-triggered": {
@@ -42262,7 +42262,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "reconcile · level-triggered · expectations",
     aliases: ["reconcile", "control loop", "level driven", "expectations", "workqueue rate limiter", "Controller가 목표 상태를 복구"],
     definition:
-      "컨트롤러는 사건에 반응하지 않고 workqueue에서 꺼낸 key의 현재 상태를 통째로 다시 읽어 spec의 목표와 비교한 뒤 차이를 한 걸음 줄입니다. 방금 요청한 생성·삭제는 expectations에 적어 informer가 볼 때까지(최대 5분) 다시 세지 않고, 실패한 key는 5ms부터 두 배씩 늦춰 다시 꺼냅니다.",
+      "컨트롤러는 사건에 반응하지 않고 workqueue에서 꺼낸 key의 현재 상태를 통째로 다시 읽어 spec의 목표와 비교한 뒤 차이를 한 걸음 줄인다. 방금 요청한 생성·삭제는 expectations에 적어 informer가 볼 때까지(최대 5분) 다시 세지 않고, 실패한 key는 5ms부터 두 배씩 늦춰 다시 꺼낸다.",
     canonicalHref: "/cs/cloud/kubernetes-controllers-reconcile-deployment-job#names",
   },
   "kubernetes-replicaset-owner-adopt-release": {
@@ -42272,7 +42272,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "소유 Pod의 adopt·release와 kubectl edit 오해",
     aliases: ["adopt", "release", "ClaimPods", "orphan Pod", "Pod 라벨 격리 디버깅", "pod-deletion-cost"],
     definition:
-      "ReplicaSet은 개수만 맞추므로 소유 Pod의 image를 직접 고쳐도 되돌리지 않습니다. 라벨을 바꿔 selector에서 빼면 release하고 새 Pod를 하나 더 만들며, selector에 맞는 고아 Pod는 adopt해 개수에 넣고 남는 만큼 미배치 → Pending → NotReady → pod-deletion-cost 낮음 순으로 지웁니다.",
+      "ReplicaSet은 개수만 맞추므로 소유 Pod의 image를 직접 고쳐도 되돌리지 않는다. 라벨을 바꿔 selector에서 빼면 release하고 새 Pod를 하나 더 만든다. selector에 맞는 고아 Pod는 adopt해 개수에 넣고, 남는 만큼 미배치 → Pending → NotReady → pod-deletion-cost 낮음 순으로 지운다.",
     canonicalHref: "/cs/cloud/kubernetes-controllers-reconcile-deployment-job#edit-pod",
   },
   "kubernetes-job-backoff-limit": {
@@ -42282,7 +42282,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Job backoffLimit과 10초 → 10분 재생성 지연",
     aliases: ["Job", "backoffLimit", "podReplacementPolicy", "ttlSecondsAfterFinished", "Job이 Pod를 만드는 방식", "BackoffLimitExceeded"],
     definition:
-      "Job 컨트롤러는 Pod가 실패할 때마다 마지막 성공 이후 연속 실패 수를 세어 10초 × 2^(실패 수 − 1)만큼(상한 10분) 기다린 뒤 다음 Pod를 만들고, 실패 수가 backoffLimit(기본 6)보다 커지면 Job에 Failed 조건을 붙입니다. 기본값에서는 10·20·40·80·160·320초를 기다리고 7번째 실패에 끝나 10분 상한에 닿지 않습니다.",
+      "Job 컨트롤러는 Pod가 실패할 때마다 마지막 성공 이후 연속 실패 수를 세어 10초 × 2^(실패 수 − 1)만큼(상한 10분) 기다린 뒤 다음 Pod를 만들고, 실패 수가 backoffLimit(기본 6)보다 커지면 Job에 Failed 조건을 붙인다. 기본값에서는 10·20·40·80·160·320초를 기다리고 7번째 실패에 끝나 10분 상한에 닿지 않는다.",
     canonicalHref: "/cs/cloud/kubernetes-controllers-reconcile-deployment-job#job-backoff",
   },
   "kubernetes-progress-deadline-condition": {
@@ -42292,7 +42292,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "progressDeadlineSeconds · revisionHistoryLimit · 조건만 적는 Deployment",
     aliases: ["ProgressDeadlineExceeded", "progressDeadlineSeconds", "revisionHistoryLimit", "rollout undo", "cascading deletion"],
     definition:
-      "Deployment가 600초 동안 진전이 없으면 Progressing=False·ProgressDeadlineExceeded 조건을 적을 뿐 롤백은 하지 않습니다. 롤아웃이 끝나면 옛 ReplicaSet을 revisionHistoryLimit 10개만 남기고, replicas만 바꾸는 것은 새 revision을 만들지 않습니다. 삭제는 기본 background cascading입니다.",
+      "Deployment가 600초 동안 진전이 없으면 Progressing=False·ProgressDeadlineExceeded 조건을 적을 뿐 롤백은 하지 않는다. 롤아웃이 끝나면 옛 ReplicaSet을 revisionHistoryLimit 10개만 남기고, replicas만 바꾸는 것은 새 revision을 만들지 않는다. 삭제는 기본 background cascading이다.",
     canonicalHref: "/cs/cloud/kubernetes-controllers-reconcile-deployment-job#source-deployment",
   },
   "kubernetes-scheduler-filter-score-bind": {
@@ -42302,7 +42302,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "scheduler Filter → Score → Bind",
     aliases: ["kube-scheduler", "Filter plugin", "Score plugin", "Binding", "spec.nodeName", "FailedScheduling", "0/3 nodes are available"],
     definition:
-      "scheduler는 Filter 플러그인으로 Pod가 갈 수 있는 노드를 예·아니오로 거르고, 통과 노드가 여럿일 때만 Score로 점수를 매겨 하나를 고른 뒤, Pod의 binding 하위 자원에 Target Node를 POST해 spec.nodeName을 채웁니다. 통과 노드가 0이면 노드별 탈락 이유를 담은 FailedScheduling Event와 함께 Pending으로 남습니다.",
+      "scheduler는 Filter 플러그인으로 Pod가 갈 수 있는 노드를 예·아니오로 거르고, 통과 노드가 여럿일 때만 Score로 점수를 매겨 하나를 고른 다음 Pod의 binding 하위 자원에 Target Node를 POST해 spec.nodeName을 채운다. 통과 노드가 0이면 노드별 탈락 이유를 담은 FailedScheduling Event와 함께 Pending으로 남는다.",
     canonicalHref: "/cs/cloud/kubernetes-pod-to-node-scheduler-kubelet-notready#small-case",
   },
   "kubelet-pod-watch-node-name": {
@@ -42312,7 +42312,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "kubelet의 spec.nodeName watch와 Node↔Pod 관계",
     aliases: ["kubelet", "field selector", "Pod가 노드에 있다", "spec.nodeName 감시", "CRI sandbox"],
     definition:
-      "kubelet은 모든 namespace의 Pod를 spec.nodeName이 자기 노드 이름인 것만 list/watch하고, Binding이 그 필드를 채우는 순간 Pod를 읽어 런타임에 sandbox·컨테이너를 만든 뒤 status를 다시 씁니다. 'Pod가 노드에 있다'는 API server 쪽의 nodeName과 노드 쪽의 실제 컨테이너 두 사실이며, 노드가 죽으면 둘이 어긋납니다.",
+      "kubelet은 모든 namespace의 Pod 가운데 spec.nodeName이 자기 노드 이름인 것만 list/watch하다가, Binding이 그 필드를 채우는 순간 Pod를 읽어 런타임에 sandbox·컨테이너를 만든 뒤 status를 다시 쓴다. 'Pod가 노드에 있다'는 말은 API server 쪽의 nodeName과 노드 쪽의 실제 컨테이너라는 두 사실을 가리키며, 노드가 죽으면 둘이 어긋난다.",
     canonicalHref: "/cs/cloud/kubernetes-pod-to-node-scheduler-kubelet-notready#kubelet-watch",
   },
   "kubernetes-node-heartbeat-lease-status": {
@@ -42322,7 +42322,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Node 심장박동: Lease 40초/10초와 status 10초/5분",
     aliases: ["kube-node-lease", "Lease", "nodeLeaseDurationSeconds", "nodeStatusUpdateFrequency", "nodeStatusReportFrequency", "node heartbeat"],
     definition:
-      "kubelet은 kube-node-lease namespace의 자기 이름 Lease(유효 40초)를 10초마다 갱신하고, Node.status는 10초마다 계산하되 바뀐 것이 없으면 5분에 한 번만 씁니다. Lease가 가벼운 심장박동, status가 무거운 보고서이며 노드 생사를 가장 빨리 보는 곳은 Lease의 renewTime입니다.",
+      "kubelet은 kube-node-lease namespace의 자기 이름 Lease(유효 40초)를 10초마다 갱신하고, Node.status는 10초마다 계산하되 바뀐 것이 없으면 5분에 한 번만 쓴다. Lease가 가벼운 심장박동이고 status가 무거운 보고서라, 노드의 생사를 가장 빨리 보는 곳은 Lease의 renewTime이다.",
     canonicalHref: "/cs/cloud/kubernetes-pod-to-node-scheduler-kubelet-notready#names",
   },
   "kubernetes-node-monitor-grace-unknown": {
@@ -42332,7 +42332,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "NodeMonitorGracePeriod 50초와 Ready=Unknown",
     aliases: ["NotReady", "Ready Unknown", "NodeStatusUnknown", "node-monitor-grace-period", "node lifecycle controller", "NotReady의 의미"],
     definition:
-      "node lifecycle controller는 5초마다 노드마다 마지막 심장박동 시각(probe)을 기억하고, probe + 50초(v1.32부터, 이전 40초)가 지나면 Ready·MemoryPressure·DiskPressure·PIDPressure를 Unknown으로 적고 unreachable taint를 붙입니다. NotReady는 kubelet이 보고한 False와 컨트롤러가 적은 Unknown 두 경우를 묶은 표시이며 진단 방향이 다릅니다.",
+      "node lifecycle controller는 5초마다 훑으며 노드별 마지막 심장박동 시각(probe)을 기억하고, probe + 50초(v1.32부터, 이전 40초)가 지나면 Ready·MemoryPressure·DiskPressure·PIDPressure를 Unknown으로 적고 unreachable taint를 붙인다. NotReady는 kubelet이 보고한 False와 컨트롤러가 적은 Unknown 두 경우를 묶은 표시이며 진단 방향이 다르다.",
     canonicalHref: "/cs/cloud/kubernetes-pod-to-node-scheduler-kubelet-notready#notready-clock",
   },
   "kubernetes-taint-based-eviction-toleration-seconds": {
@@ -42342,7 +42342,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "taint 기반 축출과 기본 tolerationSeconds 300",
     aliases: ["DefaultTolerationSeconds", "node.kubernetes.io/unreachable", "node.kubernetes.io/not-ready", "NoExecute", "tolerationSeconds", "pod-eviction-timeout"],
     definition:
-      "API server의 DefaultTolerationSeconds admission 플러그인이 모든 Pod에 not-ready·unreachable NoExecute taint를 300초 참는 toleration을 넣습니다. taint가 붙고 300초 뒤 taint eviction 컨트롤러가 Pod 삭제를 요청하므로 노드 장애 뒤 삭제 시작까지 약 50 + 300초가 걸리고, 이 값은 kube-controller-manager의 pod-eviction-timeout이 아니라 Pod의 toleration이나 API server 플래그로 바꿉니다.",
+      "API server의 DefaultTolerationSeconds admission 플러그인은 모든 Pod에 not-ready·unreachable NoExecute taint를 300초 참는 toleration을 넣는다. taint가 붙고 300초 뒤 taint eviction 컨트롤러가 Pod 삭제를 요청하므로 노드 장애 뒤 삭제 시작까지 약 50 + 300초가 걸린다. 이 값은 kube-controller-manager의 pod-eviction-timeout이 아니라 Pod의 toleration이나 API server 플래그로 바꾼다.",
     canonicalHref: "/cs/cloud/kubernetes-pod-to-node-scheduler-kubelet-notready#taints-eviction",
   },
   "kubernetes-node-eviction-rate-limits": {
@@ -42352,7 +42352,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "노드 축출 속도 제한 0.1 · 0.01 · 50노드 · 0.55",
     aliases: ["node-eviction-rate", "secondary-node-eviction-rate", "unhealthy-zone-threshold", "large-cluster-size-threshold", "zone unhealthy"],
     definition:
-      "여러 노드가 함께 죽으면 건강한 zone에서는 10초에 노드 하나(0.1/s), NotReady 노드가 3개 이상이고 zone의 55% 이상이면 100초에 하나(0.01/s)만 Pod를 지우고, 노드 50개 이하 클러스터에서는 축출을 아예 멈춥니다. zone의 모든 노드가 NotReady면 taint를 떼고 축출을 전부 멈춥니다. 네트워크 분단에서 전체 Pod를 한꺼번에 지우지 않으려는 장치입니다.",
+      "여러 노드가 함께 죽으면 건강한 zone에서는 10초에 노드 하나(0.1/s), NotReady 노드가 3개 이상이고 zone의 55% 이상이면 100초에 하나(0.01/s)만 Pod를 지우며, 노드 50개 이하 클러스터에서는 축출을 아예 멈춘다. zone의 모든 노드가 NotReady면 taint를 떼고 축출을 전부 멈춘다. 네트워크 분단에서 전체 Pod를 한꺼번에 지우지 않으려는 장치다.",
     canonicalHref: "/cs/cloud/kubernetes-pod-to-node-scheduler-kubelet-notready#notready-clock",
   },
   "kubernetes-node-allocatable": {
@@ -42362,7 +42362,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Kubernetes Node Allocatable",
     aliases: ["Allocatable", "kubeReserved", "systemReserved", "evictionHard", "Node Capacity vs Allocatable"],
     definition:
-      "노드가 Pod 전체에 내줄 수 있는 자원으로, Capacity에서 kubeReserved·systemReserved와 eviction 하한(memory.available 기본 100Mi 등)을 뺀 값입니다. 32Gi·16 CPU 노드의 문서 예에서 28.5Gi·14.5 CPU이며, scheduler는 requests 합의 상한으로, kubelet은 사용량 eviction 기준으로 같은 숫자를 읽습니다.",
+      "노드가 Pod 전체에 내줄 수 있는 자원으로, Capacity에서 kubeReserved·systemReserved와 eviction 하한(memory.available 기본 100Mi 등)을 뺀 값이다. 32Gi·16 CPU 노드의 문서 예에서 28.5Gi·14.5 CPU이며, scheduler는 requests 합의 상한으로, kubelet은 사용량 eviction 기준으로 같은 숫자를 읽는다.",
     canonicalHref: "/cs/cloud/kubernetes-requests-limits-allocatable-qos#allocatable",
   },
   "scheduler-requests-sum-fit": {
@@ -42372,7 +42372,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Scheduler fit · requests 합 vs Allocatable",
     aliases: ["NodeResourcesFit", "Insufficient cpu", "Insufficient memory", "0/N nodes are available"],
     definition:
-      "scheduler의 NodeResourcesFit 플러그인이 Pod의 requests를 Allocatable − 배치된 Pod requests 합과 비교해 노드를 거르는 판정입니다. 실제 사용량은 입력이 아니므로 노드가 18%만 써도 requests 합이 차면 '0/3 nodes are available: 3 Insufficient cpu.'로 Pending이 됩니다.",
+      "scheduler의 NodeResourcesFit 플러그인이 Pod의 requests를 Allocatable − 배치된 Pod requests 합과 비교해 노드를 거르는 판정이다. 실제 사용량은 입력이 아니므로 노드가 18%만 써도 requests 합이 차면 '0/3 nodes are available: 3 Insufficient cpu.'로 Pending이 된다.",
     canonicalHref: "/cs/cloud/kubernetes-requests-limits-allocatable-qos#scheduling-sum",
   },
   "kubernetes-qos-class-rules": {
@@ -42382,7 +42382,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Kubernetes QoS class 판정 규칙",
     aliases: ["Guaranteed", "Burstable", "BestEffort", "QoS class"],
     definition:
-      "모든 컨테이너가 cpu·memory 모두 request = limit(>0)이면 Guaranteed, 하나라도 request나 limit이 있으면 Burstable, 아무것도 없으면 BestEffort로 정하는 규칙입니다. oom_score_adj, CPU manager 자격, eviction 순서 '추정'에 쓰이지만 eviction 순서의 직접 기준은 아닙니다.",
+      "모든 컨테이너가 cpu·memory 모두 request = limit(>0)이면 Guaranteed, 하나라도 request나 limit이 있으면 Burstable, 아무것도 없으면 BestEffort로 정하는 규칙이다. oom_score_adj, CPU manager 자격, eviction 순서 '추정'에 쓰이지만 eviction 순서의 직접 기준은 아니다.",
     canonicalHref: "/cs/cloud/kubernetes-requests-limits-allocatable-qos#names",
   },
   "cpu-limit-cfs-quota-throttling": {
@@ -42392,7 +42392,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "CPU limit → CFS quota throttling",
     aliases: ["CFS quota", "cpuCFSQuotaPeriod", "throttling"],
     definition:
-      "kubelet이 CPU limit을 quota = milliCPU × 100,000μs ÷ 1000으로 바꿔 cgroup cpu.max에 쓰고, 커널이 100ms 주기마다 그 CPU 시간이 끝나면 cgroup의 모든 스레드를 멈추는 집행입니다. limit 500m은 50ms라 스레드 4개면 12.5ms 만에 소진되어 87.5ms를 멈추지만 평균 사용량은 0.5 CPU로 같습니다. request는 shares 512 → cpu.weight 20이 되어 비율만 정합니다.",
+      "kubelet이 CPU limit을 quota = milliCPU × 100,000μs ÷ 1000으로 바꿔 cgroup cpu.max에 쓰고, 커널이 100ms 주기마다 그 CPU 시간이 끝나면 cgroup의 모든 스레드를 멈추는 집행이다. limit 500m은 50ms라 스레드 4개면 12.5ms 만에 소진되어 87.5ms를 멈추지만 평균 사용량은 0.5 CPU로 같다. request는 shares 512 → cpu.weight 20이 되어 비율만 정한다.",
     canonicalHref: "/cs/cloud/kubernetes-requests-limits-allocatable-qos#cpu-throttle",
   },
   "memory-limit-reactive-oom": {
@@ -42402,7 +42402,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "memory limit → memory.max → OOMKilled 137",
     aliases: ["reactive enforcement"],
     definition:
-      "kubelet이 memory limit을 cgroup memory.max에 그대로 쓰고, 컨테이너가 닿으면 커널이 회수 뒤 cgroup OOM killer로 SIGKILL을 보내 exit 137·reason OOMKilled로 끝내는 집행입니다. 공식 문서가 'enforced reactively'라고 적듯 압력을 감지했을 때만 죽이며, CPU limit의 throttling과 달리 멈추지 않고 끝냅니다.",
+      "kubelet이 memory limit을 cgroup memory.max에 그대로 쓰고, 컨테이너가 닿으면 커널이 회수 뒤 cgroup OOM killer로 SIGKILL을 보내 exit 137·reason OOMKilled로 끝내는 집행이다. 공식 문서가 'enforced reactively'라고 적듯 압력을 감지했을 때만 죽이며, CPU limit의 throttling과 달리 멈추지 않고 끝낸다.",
     canonicalHref: "/cs/cloud/kubernetes-requests-limits-allocatable-qos#memory-limit",
   },
   "node-pressure-eviction-order": {
@@ -42412,7 +42412,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Node-pressure eviction 순서",
     aliases: ["Evicted", "node-pressure eviction", "MemoryPressure", "DiskPressure", "eviction manager"],
     definition:
-      "노드 자원이 eviction 하한 아래로 내려가면 kubelet이 ① 사용량이 requests를 넘었는가 ② Pod Priority ③ 초과량 순으로 Pod를 골라 Failed(Evicted)로 만드는 경로입니다. 문서가 명시하듯 QoS class는 직접 기준이 아니며, 커널 OOM kill(컨테이너 재시작·137)과는 다른 경로입니다.",
+      "노드 자원이 eviction 하한 아래로 내려가면 kubelet이 ① 사용량이 requests를 넘었는가 ② Pod Priority ③ 초과량 순으로 Pod를 골라 Failed(Evicted)로 만드는 경로다. 문서가 명시하듯 QoS class는 직접 기준이 아니며, 커널 OOM kill(컨테이너 재시작·137)과는 다른 경로다.",
     canonicalHref: "/cs/cloud/kubernetes-requests-limits-allocatable-qos#eviction-order",
   },
   "limitrange-resourcequota-admission": {
@@ -42422,7 +42422,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "LimitRange · ResourceQuota admission",
     aliases: ["LimitRange", "ResourceQuota", "403 Forbidden", "FailedCreate", "exceeded quota"],
     definition:
-      "Pod가 API 서버에 들어올 때 LimitRange가 기본 request·limit을 채우거나 범위 위반을, ResourceQuota가 namespace 합계 초과를 403 Forbidden으로 거절하는 단계입니다. 검사는 admission 때만 하고, 거절은 Pod가 아니라 ReplicaSet의 FailedCreate event에 남습니다.",
+      "Pod가 API 서버에 들어올 때 LimitRange가 기본 request·limit을 채우거나 범위 위반을, ResourceQuota가 namespace 합계 초과를 403 Forbidden으로 거절하는 단계다. 검사는 admission 때만 하고, 거절은 Pod가 아니라 ReplicaSet의 FailedCreate event에 남는다.",
     canonicalHref: "/cs/cloud/kubernetes-requests-limits-allocatable-qos#admission",
   },
   "pod-status-reason-vs-phase": {
@@ -42432,7 +42432,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Pod STATUS 열 · container state reason vs phase",
     aliases: ["Pod phase", "containerStatuses", "Waiting reason", "Terminated reason", "kubectl STATUS"],
     definition:
-      "Pod phase는 Pending·Running·Succeeded·Failed·Unknown 다섯 값뿐이고, kubectl STATUS 열의 ContainerCreating·ImagePullBackOff·CrashLoopBackOff·OOMKilled는 containerStatuses[].state의 Waiting·Terminated reason을 꺼내 보여 주는 표시입니다. 공식 문서는 둘을 혼동하지 말라고 note로 적습니다.",
+      "Pod phase는 Pending·Running·Succeeded·Failed·Unknown 다섯 값뿐이고, kubectl STATUS 열의 ContainerCreating·ImagePullBackOff·CrashLoopBackOff·OOMKilled는 containerStatuses[].state의 Waiting·Terminated reason을 꺼내 보여 주는 표시다. 공식 문서는 둘을 혼동하지 말라고 note로 적는다.",
     canonicalHref: "/cs/cloud/kubernetes-pod-states-crashloop-probes-events#names",
   },
   "pod-pending-unscheduled-vs-container-creating": {
@@ -42442,7 +42442,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Pending 두 종류 · 미배치 vs ContainerCreating",
     aliases: ["ContainerCreating", "FailedCreatePodSandBox", "ErrImagePull", "ImagePullBackOff"],
     definition:
-      "spec.nodeName이 비어 있는 Pending은 scheduler 쪽(FailedScheduling·requests·affinity·taint·PVC)이고, 채워진 Pending은 노드 kubelet 쪽(sandbox·볼륨·이미지, STATUS ContainerCreating·ImagePullBackOff)입니다. NODE 열 하나로 고칠 곳이 갈리며, 이미지 backoff도 10→300초 장부를 씁니다.",
+      "spec.nodeName이 비어 있는 Pending은 scheduler 쪽(FailedScheduling·requests·affinity·taint·PVC)이고, 채워진 Pending은 노드 kubelet 쪽(sandbox·볼륨·이미지, STATUS ContainerCreating·ImagePullBackOff)이다. NODE 열 하나로 고칠 곳이 갈리며, 이미지 backoff도 10→300초 장부를 쓴다.",
     canonicalHref: "/cs/cloud/kubernetes-pod-states-crashloop-probes-events#pending-two-kinds",
   },
   "crashloopbackoff-exponential-clock": {
@@ -42452,7 +42452,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "CrashLoopBackOff 시계 · 10→300초 · 600초 만료",
     aliases: ["CrashLoopBackOff", "Back-off restarting failed container", "doBackOff", "flowcontrol.Backoff", "maxContainerRestartPeriod", "KubeletCrashLoopBackOffMax"],
     definition:
-      "kubelet이 컨테이너를 다시 띄우기 직전에 대기를 10·20·40·80·160·300초로 두 배씩 늘려 적어 두고 FinishedAt부터 세며, 10분(600초) 넘게 살아남으면 10초로 되돌리는 재시작 지연입니다. 일곱 번 죽은 컨테이너는 14초를 돌고 610초를 기다리므로 CrashLoopBackOff는 '재시작 중'이 아니라 '대기 중'의 표시이며, 1.35부터 kubelet 설정으로 노드별 상한을 바꿀 수 있습니다.",
+      "kubelet이 컨테이너를 다시 띄우기 직전에 대기를 10·20·40·80·160·300초로 두 배씩 늘려 적어 두고 FinishedAt부터 세며, 10분(600초) 넘게 살아남으면 10초로 되돌리는 재시작 지연이다. 일곱 번 죽은 컨테이너는 14초를 돌고 610초를 기다리므로 CrashLoopBackOff는 '재시작 중'이 아니라 '대기 중'의 표시이며, 1.35부터 kubelet 설정으로 노드별 상한을 바꿀 수 있다.",
     canonicalHref: "/cs/cloud/kubernetes-pod-states-crashloop-probes-events#backoff-clock",
   },
   "kubelet-probe-defaults-restart-window": {
@@ -42462,7 +42462,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "probe 기본값 1·10·1·3과 재시작 창",
     aliases: ["livenessProbe", "readinessProbe", "startupProbe", "timeoutSeconds", "periodSeconds", "failureThreshold", "SetDefaults_Probe"],
     definition:
-      "probe 기본값은 timeoutSeconds 1, periodSeconds 10, successThreshold 1, failureThreshold 3이라 아무 숫자도 적지 않은 liveness는 최대 약 30초 안에 세 번 1초를 넘기면 컨테이너를 죽이고, readiness는 같은 창에 endpoint에서 뺍니다. startupProbe 30 × 10 = 300초가 느린 시작 동안 liveness를 막으며, 두 probe는 서로 의존하지 않습니다.",
+      "probe 기본값은 timeoutSeconds 1, periodSeconds 10, successThreshold 1, failureThreshold 3이라, 아무 숫자도 적지 않은 liveness는 최대 약 30초 안에 세 번 1초를 넘기면 컨테이너를 죽이고 readiness는 같은 창에 endpoint에서 뺀다. startupProbe 30 × 10 = 300초가 느린 시작 동안 liveness를 막으며, 두 probe는 서로 의존하지 않는다.",
     canonicalHref: "/cs/cloud/kubernetes-pod-states-crashloop-probes-events#probes",
   },
   "liveness-dependency-restart-storm": {
@@ -42472,7 +42472,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "liveness 의존성 확인 → 전 replica 재시작 폭풍",
     aliases: ["restart storm", "probe storm", "liveness checks DB", "readiness vs liveness placement"],
     definition:
-      "liveness probe가 DB 같은 공용 의존성을 확인하면 의존성 30초 장애가 모든 replica의 동시 재시작이 되고, 재시작 중 readiness false로 ready endpoint가 0개가 되어 서비스 전체 5xx가 되며, 복구 뒤에도 backoff가 회복을 늦추는 증폭 경로입니다. 같은 확인을 readiness에만 두면 ready=false로 기본 요청 대상에서 제외되고 복구는 다음 probe 한 번입니다.",
+      "liveness probe가 DB 같은 공용 의존성을 확인하면 의존성 30초 장애가 모든 replica의 동시 재시작이 되고, 재시작 중 readiness false로 ready endpoint가 0개가 되어 서비스 전체 5xx가 되며, 복구 뒤에도 backoff가 회복을 늦추는 증폭 경로다. 같은 확인을 readiness에만 두면 ready=false로 기본 요청 대상에서 제외되고 복구는 다음 probe 한 번이다.",
     canonicalHref: "/cs/cloud/kubernetes-pod-states-crashloop-probes-events#restart-storm",
   },
   "kubernetes-event-ttl-aggregation": {
@@ -42482,7 +42482,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Kubernetes Event · TTL 1h · 집계 · spam filter",
     aliases: ["EventTTL", "--event-ttl", "combined from similar events", "x15 over 3m", "EventSourceObjectSpamFilter", "involvedObject.name"],
     definition:
-      "Event는 kube-apiserver EventTTL 기본 1시간 뒤 사라지고, 보내는 쪽이 같은 종류를 10분 안 10개 넘으면 '(combined from similar events)'로 묶으며, 한 객체당 25개 뒤에는 300초에 1개만 통과시킵니다. 그래서 장애 직후 수집하고, 소유자 사슬(Deployment→ReplicaSet→Pod→Node)마다 따로 시간순으로 읽어야 합니다.",
+      "Event는 kube-apiserver EventTTL 기본 1시간 뒤 사라지고, 보내는 쪽은 같은 종류가 10분 안에 10개를 넘으면 '(combined from similar events)'로 묶으며, 한 객체당 25개 뒤에는 300초에 1개만 통과시킨다. 그래서 장애 직후 수집하고, 소유자 사슬(Deployment→ReplicaSet→Pod→Node)마다 따로 시간순으로 읽어야 한다.",
     canonicalHref: "/cs/cloud/kubernetes-pod-states-crashloop-probes-events#events",
   },
   "kubernetes-pvc-pv-binding": {
@@ -42492,7 +42492,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "PVC ↔ PV 바인딩 · 두 포인터 · phase",
     aliases: ["PersistentVolumeClaim", "PersistentVolume", "claimRef", "volumeName", "Available/Bound/Released/Failed", "accessModes", "ReadWriteOnce", "ReadWriteOncePod"],
     definition:
-      "PVC는 용량·접근 모드·클래스를 적은 청구서이고 PV는 실제 디스크를 가리키는 클러스터 자원입니다. PV 컨트롤러가 PV.spec.claimRef와 PVC.spec.volumeName 두 포인터를 두 번에 나눠 저장해 1:1로 묶고, PV는 Available→Bound→Released(→Failed) phase를 가집니다. RWO는 노드 단위 제약이고 Pod 단위는 RWOP입니다.",
+      "PVC는 용량·접근 모드·클래스를 적은 청구서이고 PV는 실제 디스크를 가리키는 클러스터 자원이다. PV 컨트롤러가 PV.spec.claimRef와 PVC.spec.volumeName 두 포인터를 두 번에 나눠 저장해 1:1로 묶으며, PV는 Available→Bound→Released(→Failed) phase를 가진다. RWO는 노드 단위 제약이고 Pod 단위는 RWOP다.",
     canonicalHref: "/cs/cloud/kubernetes-pvc-pv-storageclass-csi#names",
   },
   "kubernetes-wait-for-first-consumer": {
@@ -42502,7 +42502,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "StorageClass volumeBindingMode · WaitForFirstConsumer · selected-node",
     aliases: ["WaitForFirstConsumer", "Immediate", "volumeBindingMode", "volume.kubernetes.io/selected-node", "dynamic provisioning", "default StorageClass", "FailedBinding"],
     definition:
-      "StorageClass의 volumeBindingMode가 Immediate(기본)면 PVC 생성 즉시 디스크가 만들어져 Pod의 배치 조건을 모른 채 존이 정해지고, WaitForFirstConsumer면 스케줄러의 volumebinding 플러그인이 노드를 고른 뒤 PVC에 selected-node 주석을 써야 external-provisioner가 그 존에 디스크를 만듭니다. spec.nodeName은 스케줄러를 건너뛰어 이 주석이 생기지 않습니다.",
+      "StorageClass의 volumeBindingMode가 Immediate(기본)면 PVC 생성 즉시 디스크가 만들어져 Pod의 배치 조건을 모른 채 존이 정해진다. WaitForFirstConsumer면 스케줄러의 volumebinding 플러그인이 노드를 고른 뒤 PVC에 selected-node 주석을 써야 external-provisioner가 그 존에 디스크를 만든다. spec.nodeName은 스케줄러를 건너뛰어 이 주석이 생기지 않는다.",
     canonicalHref: "/cs/cloud/kubernetes-pvc-pv-storageclass-csi#wffc",
   },
   "kubernetes-csi-attach-stage-publish": {
@@ -42512,7 +42512,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "CSI 경로 · CreateVolume → ControllerPublish → NodeStage → NodePublish",
     aliases: ["CSI", "Container Storage Interface", "VolumeAttachment", "external-provisioner", "external-attacher", "NodeStageVolume", "NodePublishVolume", "attachRequired", "FailedMount", "FailedAttachVolume"],
     definition:
-      "PVC가 묶인 뒤 디스크는 CSI 명세의 네 상태를 지납니다. external-provisioner가 CreateVolume(CREATED), attach-detach 컨트롤러가 만든 VolumeAttachment를 보고 external-attacher가 ControllerPublishVolume(NODE_READY), kubelet이 노드당 한 번 NodeStageVolume(VOL_READY), Pod마다 NodePublishVolume으로 bind mount(PUBLISHED)합니다. 두 겹 마운트 구조가 RWO를 노드 단위로 만듭니다.",
+      "PVC가 묶인 뒤 디스크는 CSI 명세의 네 상태를 지난다. external-provisioner가 CreateVolume(CREATED)을 부르고, attach-detach 컨트롤러가 만든 VolumeAttachment를 본 external-attacher가 ControllerPublishVolume(NODE_READY)을 부른다. kubelet은 노드당 한 번 NodeStageVolume(VOL_READY)을 하고 Pod마다 NodePublishVolume으로 bind mount(PUBLISHED)한다. 두 겹 마운트 구조가 RWO를 노드 단위로 만든다.",
     canonicalHref: "/cs/cloud/kubernetes-pvc-pv-storageclass-csi#csi-path",
   },
   "kubernetes-rwo-multi-attach-force-detach": {
@@ -42522,7 +42522,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Multi-Attach · 6분 forceDetach · out-of-service taint",
     aliases: ["Multi-Attach error", "ReconcilerMaxWaitForUnmountDuration", "forceDetach", "MountedByNode", "out-of-service taint", "attach-detach controller"],
     definition:
-      "노드가 죽으면 RWO 볼륨은 새 노드의 Pod를 바로 따라가지 못합니다. attach-detach 컨트롤러는 죽은 노드가 마지막으로 보고한 '마운트 중'을 믿어 detach를 건너뛰고 새 Pod에 Multi-Attach 경고를 남기며, forceDetach = !isHealthy && 6분 경과 && 플래그 미차단이 참일 때만 강제로 뗍니다. 건강한 노드의 unmount 지연은 6분이 지나도 기다리고, out-of-service taint만 즉시 뗍니다.",
+      "노드가 죽으면 RWO 볼륨은 새 노드의 Pod를 바로 따라가지 못한다. attach-detach 컨트롤러는 죽은 노드가 마지막으로 보고한 '마운트 중'을 믿어 detach를 건너뛰고 새 Pod에 Multi-Attach 경고를 남기며, forceDetach = !isHealthy && 6분 경과 && 플래그 미차단이 참일 때만 강제로 뗀다. 건강한 노드의 unmount 지연은 6분이 지나도 기다리고, out-of-service taint만 즉시 뗀다.",
     canonicalHref: "/cs/cloud/kubernetes-pvc-pv-storageclass-csi#node-failure",
   },
   "kubernetes-pv-reclaim-policy-released": {
@@ -42532,7 +42532,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "reclaimPolicy · Released · pvc-protection · StatefulSet PVC retention",
     aliases: ["reclaimPolicy", "Retain", "Delete", "Released", "kubernetes.io/pvc-protection", "kubernetes.io/pv-protection", "persistentVolumeClaimRetentionPolicy", "StatefulSetAutoDeletePVC"],
     definition:
-      "직접 만든 PV는 reclaimPolicy 기본값이 Retain, StorageClass가 만든 PV는 클래스 값(미지정 시 Delete)을 따릅니다. Retain이면 PVC 삭제 뒤 PV가 Released로 남아 재사용할 수 없고, Pod가 쓰는 PVC는 pvc-protection finalizer로 Terminating에 머뭅니다. StatefulSet은 지우거나 줄여도 PVC를 남기는 Retain·Retain이 기본입니다(v1.32 stable).",
+      "직접 만든 PV는 reclaimPolicy 기본값이 Retain이고, StorageClass가 만든 PV는 클래스 값(미지정 시 Delete)을 따른다. Retain이면 PVC 삭제 뒤 PV가 Released로 남아 재사용할 수 없으며, Pod가 쓰는 PVC는 pvc-protection finalizer로 Terminating에 머문다. StatefulSet은 지우거나 줄여도 PVC를 남기는 Retain·Retain이 기본이다(v1.32 stable).",
     canonicalHref: "/cs/cloud/kubernetes-pvc-pv-storageclass-csi#reclaim-protection",
   },
   "kubernetes-deployment-rollout-fenceposts": {
@@ -42542,7 +42542,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Deployment rollout · maxSurge 올림 · maxUnavailable 내림 · ProgressDeadlineExceeded",
     aliases: ["Deployment rollout", "rollout status", "RollingUpdate 사다리", "rollout 진행 조건"],
     definition:
-      "Deployment 기본값 maxSurge·maxUnavailable 25%는 ResolveFenceposts에서 surge는 올림, unavailable은 내림으로 정수가 되고 둘 다 0이면 unavailable을 1로 둡니다. replicas 4면 최대 5개·최소 3개 Ready, 3이면 최대 4개·3개 늘 Ready입니다. 600초 동안 진전이 없으면 Progressing=False·ProgressDeadlineExceeded 조건만 달고 자동 롤백은 하지 않으며, 새 revision은 .spec.template이 바뀔 때만 생깁니다.",
+      "Deployment 기본값 maxSurge·maxUnavailable 25%는 ResolveFenceposts에서 surge는 올림, unavailable은 내림으로 정수가 되고 둘 다 0이면 unavailable을 1로 둔다. replicas 4면 최대 5개·최소 3개 Ready, 3이면 최대 4개·3개 늘 Ready다. 600초 동안 진전이 없으면 Progressing=False·ProgressDeadlineExceeded 조건만 달고 자동 롤백은 하지 않으며, 새 revision은 .spec.template이 바뀔 때만 생긴다.",
     canonicalHref: "/cs/cloud/kubernetes-rollout-termination-pdb-drain-hpa#small-case",
   },
   "kubernetes-pod-graceful-termination-race": {
@@ -42552,7 +42552,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Pod 종료의 두 시계 · preStop · SIGTERM · EndpointSlice terminating",
     aliases: ["terminationGracePeriodSeconds", "preStop", "graceful shutdown", "EndpointSlice ready/serving/terminating", "connection draining", "minimumGracePeriodInSeconds"],
     definition:
-      "Pod 삭제는 노드 kubelet의 종료 시계(preStop → SIGTERM → 예산 만료 시 SIGKILL, 기본 30초)와 컨트롤 플레인의 배수 시계(EndpointSlice ready=false·terminating=true를 각 노드 kube-proxy와 LB로 전파)를 같은 순간 출발시킵니다. 두 시계의 틈에 도착한 새 연결이 5xx가 되고, preStop sleep으로 SIGTERM을 늦추는 대신 그만큼 SIGTERM 뒤 예산이 줄어들며 최소 2초는 보장됩니다.",
+      "Pod 삭제는 노드 kubelet의 종료 시계(preStop → SIGTERM → 예산 만료 시 SIGKILL, 기본 30초)와 컨트롤 플레인의 배수 시계(EndpointSlice ready=false·terminating=true를 각 노드 kube-proxy와 LB로 전파)를 같은 순간 출발시킨다. 두 시계의 틈에 도착한 새 연결이 5xx가 되고, preStop sleep으로 SIGTERM을 늦추는 대신 그만큼 SIGTERM 뒤 예산이 줄어들며 최소 2초는 보장된다.",
     canonicalHref: "/cs/cloud/kubernetes-rollout-termination-pdb-drain-hpa#termination-flow",
   },
   "kubernetes-pdb-eviction-429": {
@@ -42562,7 +42562,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "PodDisruptionBudget · Eviction API 429 · kubectl drain 재시도",
     aliases: ["PodDisruptionBudget", "PDB", "minAvailable", "PDB maxUnavailable", "DisruptionsAllowed", "Eviction API", "429 Too Many Requests", "kubectl drain", "voluntary disruption"],
     definition:
-      "PDB 컨트롤러는 Ready이고 삭제 중이 아닌 Pod를 세어 DisruptionsAllowed = currentHealthy − desiredHealthy를 status에 적고, Eviction API는 그 값이 0이면 429 Too Many Requests로 거절합니다. kubectl drain은 429를 받으면 5초 뒤 다시 시도하며 기본 timeout이 무한이라 새 Pod가 Ready가 못 되면 멈춥니다. PDB는 Eviction 경로만 막고 Deployment·Pod 직접 삭제, 노드 장애, 롤링 업데이트는 막지 못합니다.",
+      "PDB 컨트롤러는 Ready이고 삭제 중이 아닌 Pod를 세어 DisruptionsAllowed = currentHealthy − desiredHealthy를 status에 적고, Eviction API는 그 값이 0이면 429 Too Many Requests로 거절한다. kubectl drain은 429를 받으면 5초 뒤 다시 시도하며 기본 timeout이 무한이라 새 Pod가 Ready가 못 되면 멈춘다. PDB는 Eviction 경로만 막고 Deployment·Pod 직접 삭제, 노드 장애, 롤링 업데이트는 막지 못한다.",
     canonicalHref: "/cs/cloud/kubernetes-rollout-termination-pdb-drain-hpa#pdb-drain",
   },
   "kubernetes-hpa-replica-calculator": {
@@ -42572,7 +42572,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "HPA replica 계산 · ready Pod 기준 · tolerance 0.1 · 축소 안정화 5분",
     aliases: ["HorizontalPodAutoscaler", "usageRatio", "tolerance", "downscale stabilization", "stabilizeRecommendation", "averageUtilization", "replica_calculator", "FailedGetResourceMetric", "behavior"],
     definition:
-      "HPA 컨트롤러는 15초마다 Ready이고 지표가 있는 Pod의 CPU 사용률(request 대비) 평균을 목표로 나눈 usageRatio를 구해 0.9~1.1 안이면 유지, 아니면 ceil(ratio × readyPodCount)로 정합니다. 아직 Ready가 아닌 Pod는 확대 때 0%, 지표 없는 Pod는 축소 때 100%·확대 때 0%로 채워 다시 계산하고 방향이 뒤집히면 멈춥니다. 축소는 최근 5분 권고의 최댓값을 써 늦추고, request가 없으면 계산 자체가 실패합니다.",
+      "HPA 컨트롤러는 15초마다 Ready이고 지표가 있는 Pod의 CPU 사용률(request 대비) 평균을 목표로 나눈 usageRatio를 구해 0.9~1.1 안이면 유지, 아니면 ceil(ratio × readyPodCount)로 정한다. 아직 Ready가 아닌 Pod는 확대 때 0%, 지표 없는 Pod는 축소 때 100%·확대 때 0%로 채워 다시 계산하고 방향이 뒤집히면 멈춘다. 축소는 최근 5분 권고의 최댓값을 써 늦추고, request가 없으면 계산 자체가 실패한다.",
     canonicalHref: "/cs/cloud/kubernetes-rollout-termination-pdb-drain-hpa#hpa",
   },
   "slo-sli-error-budget": {
@@ -42582,7 +42582,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "SLI · SLO · SLA · error budget",
     aliases: ["SLI", "SLA", "Error Budget", "service level indicator", "service level objective", "허용 실패량"],
     definition:
-      "SLI는 서비스 수준의 한 측면을 정의해 잰 양, SLO는 그 SLI의 목표값, SLA는 SLO를 어겼을 때의 결과까지 적은 계약입니다. 1 − SLO만큼의 실패를 허용하는 총량이 error budget이고, 30일 99.9%면 43.2분 또는 전체 요청의 0.1%입니다.",
+      "SLI는 서비스 수준의 한 측면을 정의해 잰 양, SLO는 그 SLI의 목표값, SLA는 SLO를 어겼을 때의 결과까지 적은 계약이다. 1 − SLO만큼의 실패를 허용하는 총량이 error budget이며, 30일 99.9%면 43.2분 또는 전체 요청의 0.1%다.",
     canonicalHref: "/cs/cloud/kubernetes-sre-slo-burn-rate-upgrades#small-case",
   },
   "burn-rate-multiwindow-alert": {
@@ -42592,7 +42592,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Multiwindow multi-burn-rate alert",
     aliases: ["Burn Rate Alert", "14.4x burn rate", "Table 5-8", "짧은 창 1/12", "다중 창 경보"],
     definition:
-      "어떤 창의 실패율을 1 − SLO로 나눈 배수(burn rate)가 임계값을 넘을 때 깨우되, 긴 창(1h·6h·3d)으로 소진이 충분히 큰지, 그 1/12인 짧은 창(5m·30m·6h)으로 아직 진행 중인지를 둘 다 확인하는 SRE Workbook의 경보 방식입니다. 99.9% SLO에서 Page 14.4·6배, Ticket 1배가 출발점입니다.",
+      "어떤 창의 실패율을 1 − SLO로 나눈 배수(burn rate)가 임계값을 넘을 때 깨우되, 긴 창(1h·6h·3d)으로 소진이 충분히 큰지, 그 1/12인 짧은 창(5m·30m·6h)으로 아직 진행 중인지를 둘 다 확인하는 SRE Workbook의 경보 방식이다. 99.9% SLO에서 Page 14.4·6배, Ticket 1배가 출발점이다.",
     canonicalHref: "/cs/cloud/kubernetes-sre-slo-burn-rate-upgrades#multiwindow",
   },
   "golden-signals-symptom-cause": {
@@ -42602,7 +42602,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Four golden signals · 증상 vs 원인 경보",
     aliases: ["symptom-based alerting", "증상 경보", "원인 지표"],
     definition:
-      "monitoring이 답할 두 질문 '무엇이 고장 났나(증상)'와 '왜(원인)'를 구분해 Page는 사용자가 보는 증상(지연·오류 SLI)에 걸고 포화·재시작 수·throttling 같은 원인 지표는 대시보드·Ticket에 두는 원칙입니다. 네 신호는 latency·traffic·errors·saturation이며 성공한 요청과 실패한 요청의 지연은 분리해 잽니다.",
+      "monitoring이 답할 두 질문 '무엇이 고장 났나(증상)'와 '왜(원인)'를 구분해 Page는 사용자가 보는 증상(지연·오류 SLI)에 걸고 포화·재시작 수·throttling 같은 원인 지표는 대시보드·Ticket에 두는 원칙이다. 네 신호는 latency·traffic·errors·saturation이며 성공한 요청과 실패한 요청의 지연은 분리해 잰다.",
     canonicalHref: "/cs/cloud/kubernetes-sre-slo-burn-rate-upgrades#symptom-cause",
   },
   "kubernetes-version-skew-upgrade": {
@@ -42612,7 +42612,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Kubernetes version skew policy · 업그레이드 순서",
     aliases: ["Version Skew", "kubeadm upgrade", "MaximumAllowedMinorVersionKubeletSkew", "업그레이드 순서", "minor 한 단계"],
     definition:
-      "kube-apiserver끼리 minor 1단계, kubelet·kube-proxy는 apiserver보다 최대 3단계 오래됨, controller-manager·scheduler는 1단계, kubectl은 ±1단계를 허용하는 규칙과 그에서 나오는 순서(apiserver → controller-manager·scheduler → drain 뒤 kubelet → kube-proxy)입니다. kubeadm v1.37.1은 상수 1·1·3과 EnforceVersionPolicies·detectTooOldKubelets로 집행합니다.",
+      "kube-apiserver끼리 minor 1단계, kubelet·kube-proxy는 apiserver보다 최대 3단계 오래됨, controller-manager·scheduler는 1단계, kubectl은 ±1단계를 허용하는 규칙과 그에서 나오는 순서(apiserver → controller-manager·scheduler → drain 뒤 kubelet → kube-proxy)다. kubeadm v1.37.1은 상수 1·1·3과 EnforceVersionPolicies·detectTooOldKubelets로 집행한다.",
     canonicalHref: "/cs/cloud/kubernetes-sre-slo-burn-rate-upgrades#upgrade-skew",
   },
   "admission-webhook-failure-policy": {
@@ -42622,7 +42622,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Admission webhook failurePolicy · timeoutSeconds",
     aliases: ["failurePolicy Fail", "failurePolicy Ignore", "webhook timeout", "ValidatingWebhookConfiguration", "OPA webhook"],
     definition:
-      "admission webhook 호출이 실패하거나 제한 시간(기본 10초, 최대 30초)을 넘겼을 때 요청을 통과시킬지(Ignore) 거부할지(Fail) 정하는 설정으로, 비워 두면 Fail입니다. 모든 리소스를 보는 webhook이 Fail이면 그 webhook의 장애가 cluster 전체의 쓰기 장애로 보입니다.",
+      "admission webhook 호출이 실패하거나 제한 시간(기본 10초, 최대 30초)을 넘겼을 때 요청을 통과시킬지(Ignore) 거부할지(Fail) 정하는 설정으로, 비워 두면 Fail이다. 모든 리소스를 보는 webhook이 Fail이면 그 webhook의 장애가 cluster 전체의 쓰기 장애로 보인다.",
     canonicalHref: "/cs/cloud/kubernetes-sre-slo-burn-rate-upgrades#symptom-cause",
   },
   "sre-toil-kubernetes": {
@@ -42632,7 +42632,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Toil · controller로 옮기기",
     aliases: ["50% toil", "수동 운영 작업", "rollout restart 반복"],
     definition:
-      "손으로 하고 반복되며 자동화할 수 있고 사건에 끌려 다니며 끝나도 서비스가 나아지지 않고 서비스 크기에 비례해 늘어나는 운영 작업입니다. Google SRE는 각 SRE 시간의 50% 미만을 목표로 두고, Kubernetes에서는 그 자동화를 controller·autoscaler·drain 도구로 옮깁니다.",
+      "손으로 하고 반복되며 자동화할 수 있고 사건에 끌려 다니며 끝나도 서비스가 나아지지 않고 서비스 크기에 비례해 늘어나는 운영 작업이다. Google SRE는 각 SRE 시간의 50% 미만을 목표로 두고, Kubernetes에서는 그 자동화를 controller·autoscaler·drain 도구로 옮긴다.",
     canonicalHref: "/cs/cloud/kubernetes-sre-slo-burn-rate-upgrades#toil",
   },
   "blameless-postmortem": {
@@ -42642,7 +42642,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Blameless postmortem · 작성 기준",
     aliases: ["Postmortem", "Blameless", "사후 분석", "근인 vs 시스템적 원인", "monitoring failure"],
     definition:
-      "개인·팀을 탓하지 않고 당시 정보로 최선을 다했다고 가정한 채 기여 원인과 시스템적 원인을 적는 사고 보고서입니다. 작성 기준(사용자 가시 중단, 데이터 손실, 당직자 개입, 긴 해결 시간, monitoring 실패)은 사고 전에 정하고, 영향은 error budget 단위로 적습니다.",
+      "개인·팀을 탓하지 않고 당시 정보로 최선을 다했다고 가정한 채 기여 원인과 시스템적 원인을 적는 사고 보고서다. 작성 기준(사용자 가시 중단, 데이터 손실, 당직자 개입, 긴 해결 시간, monitoring 실패)은 사고 전에 정하고, 영향은 error budget 단위로 적는다.",
     canonicalHref: "/cs/cloud/kubernetes-sre-slo-burn-rate-upgrades#postmortem",
   },
   "accelerator-deployment-boundary": {
@@ -44466,7 +44466,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "출발지 MAC 학습과 모르는 목적지 flooding",
     aliases: ["Source MAC learning and unknown-unicast flooding"],
     definition:
-      "스위치는 들어온 프레임의 출발지 MAC과 포트를 VLAN별 표에 적고, 목적지 MAC이 표에 있으면 그 포트 하나로, 없으면 같은 VLAN의 들어온 포트를 뺀 모든 포트로 복사해 보낸다는 전달 규칙입니다.",
+      "스위치는 들어온 프레임의 출발지 MAC과 포트를 VLAN별 표에 적고, 목적지 MAC이 표에 있으면 그 포트 하나로, 없으면 같은 VLAN의 들어온 포트를 뺀 모든 포트로 복사해 보낸다는 전달 규칙이다.",
     canonicalHref: "/cs/cloud/l2-switching-vlan-stp-lacp#mac-learning",
   },
   "vlan-access-trunk-dot1q-tag": {
@@ -44476,7 +44476,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "access·trunk 포트와 802.1Q 태그",
     aliases: ["Access and trunk ports with 802.1Q tag"],
     definition:
-      "access 포트는 VLAN 하나에 속해 태그 없는 프레임을 주고받고, trunk 포트는 출발지 MAC 뒤에 4바이트 802.1Q 태그(12비트 VLAN 번호, 1~4094)를 붙여 여러 VLAN을 한 선으로 나르며, 태그 없이 오가는 프레임은 native VLAN에 속한다는 구분입니다.",
+      "access 포트는 VLAN 하나에 속해 태그 없는 프레임을 주고받고, trunk 포트는 출발지 MAC 뒤에 4바이트 802.1Q 태그(12비트 VLAN 번호, 1~4094)를 붙여 여러 VLAN을 한 선으로 나르며, 태그 없이 오가는 프레임은 native VLAN에 속한다는 구분이다.",
     canonicalHref: "/cs/cloud/l2-switching-vlan-stp-lacp#vlan-tag",
   },
   "vlan-port-verify-save-sequence": {
@@ -44486,7 +44486,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "VLAN 할당 뒤 세 곳 확인과 저장 순서",
     aliases: ["VLAN assignment verify-then-save sequence"],
     definition:
-      "포트를 VLAN에 넣은 뒤 포트의 VLAN 소속, 위쪽 trunk의 허용 목록, 서버 MAC의 학습을 차례로 확인하고, 그다음에 running 설정을 startup 설정으로 저장하는 작업 순서입니다.",
+      "포트를 VLAN에 넣은 뒤 포트의 VLAN 소속, 위쪽 trunk의 허용 목록, 서버 MAC의 학습을 차례로 확인하고, 그다음에 running 설정을 startup 설정으로 저장하는 작업 순서다.",
     canonicalHref: "/cs/cloud/l2-switching-vlan-stp-lacp#vlan-config",
   },
   "trunk-allowed-native-mismatch": {
@@ -44496,7 +44496,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "trunk 허용 목록·native VLAN 불일치",
     aliases: ["Trunk allowed-list and native VLAN mismatch"],
     definition:
-      "trunk 양쪽의 허용 VLAN 목록이 다르면 한쪽에만 허용된 VLAN이 건너편에서 버려지고, native VLAN 번호가 다르면 태그 없는 프레임이 다른 VLAN으로 들어가 섞이는데 링크와 다른 VLAN은 정상으로 보이는 고장입니다.",
+      "trunk 양쪽의 허용 VLAN 목록이 다르면 한쪽에만 허용된 VLAN이 건너편에서 버려지고, native VLAN 번호가 다르면 태그 없는 프레임이 다른 VLAN으로 들어가 섞이는데 링크와 다른 VLAN은 정상으로 보이는 고장이다.",
     canonicalHref: "/cs/cloud/l2-switching-vlan-stp-lacp#trunk-mismatch",
   },
   "svi-inter-vlan-gateway": {
@@ -44506,7 +44506,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "SVI를 게이트웨이로 쓰는 VLAN 간 라우팅",
     aliases: ["SVI inter-VLAN routing gateway"],
     definition:
-      "L3 스위치가 VLAN마다 만드는 가상 인터페이스 SVI에 게이트웨이 주소를 두고, 한 VLAN에서 들어온 패킷을 경로표로 다른 VLAN의 SVI에 넘기며 프레임의 MAC을 새로 쓰는 방식입니다.",
+      "L3 스위치가 VLAN마다 만드는 가상 인터페이스 SVI에 게이트웨이 주소를 두고, 한 VLAN에서 들어온 패킷을 경로표로 다른 VLAN의 SVI에 넘기며 프레임의 MAC을 새로 쓰는 방식이다.",
     canonicalHref: "/cs/cloud/l2-switching-vlan-stp-lacp#svi",
   },
   "stp-root-election-port-blocking": {
@@ -44516,7 +44516,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "STP 루트 선정과 포트 차단",
     aliases: ["STP root election and port blocking"],
     definition:
-      "스위치들이 BPDU로 브리지 ID(우선순위 + MAC)를 주고받아 가장 작은 스위치를 루트로 뽑고, 루트까지 가장 싼 길만 남긴 채 남는 포트를 막아 L2 고리와 브로드캐스트 스톰을 없애는 방법입니다.",
+      "스위치들이 BPDU로 브리지 ID(우선순위 + MAC)를 주고받아 가장 작은 스위치를 루트로 뽑고, 루트까지 가장 싼 길만 남긴 채 남는 포트를 막아 L2 고리와 브로드캐스트 스톰을 없애는 방법이다.",
     canonicalHref: "/cs/cloud/l2-switching-vlan-stp-lacp#stp",
   },
   "link-aggregation-per-flow-hash": {
@@ -44526,7 +44526,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "링크 묶음의 흐름별 해시와 단일 흐름 상한",
     aliases: ["Link aggregation per-flow hash limit"],
     definition:
-      "묶은 링크는 주소·포트로 만든 해시를 선 수로 나눈 나머지로 흐름마다 선 하나를 골라 순서를 지키므로, 묶음의 합계 대역과 달리 흐름 하나의 상한은 선 하나의 속도라는 성질입니다.",
+      "묶은 링크는 주소·포트로 만든 해시를 선 수로 나눈 나머지로 흐름마다 선 하나를 골라 순서를 지키므로, 묶음의 합계 대역과 달리 흐름 하나의 상한은 선 하나의 속도라는 성질이다.",
     canonicalHref: "/cs/cloud/l2-switching-vlan-stp-lacp#lacp",
   },
   "port-security-versus-dot1x": {
@@ -44536,7 +44536,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "포트 보안의 MAC 수 제한과 802.1X 인증",
     aliases: ["Port security MAC limit versus 802.1X authentication"],
     definition:
-      "포트 보안은 한 포트에서 배우는 MAC 주소 수를 제한해 몇 대인지를 막고, 802.1X는 신청자의 자격 증명을 인증자가 인증 서버에 물어 누구인지를 확인한 뒤 포트를 연다는 두 접근 제어의 구분입니다.",
+      "포트 보안은 한 포트에서 배우는 MAC 주소 수를 제한해 몇 대인지를 막고, 802.1X는 신청자의 자격 증명을 인증자가 인증 서버에 물어 누구인지를 확인한 뒤 포트를 연다는 두 접근 제어의 구분이다.",
     canonicalHref: "/cs/cloud/l2-switching-vlan-stp-lacp#port-access",
   },
   "arp-resolution-gateway-mac": {
@@ -44546,7 +44546,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "게이트웨이 MAC을 묻는 ARP 해석",
     aliases: ["ARP resolution and gateway MAC for off-link destinations"],
     definition:
-      "호스트가 IP 주소의 MAC을 브로드캐스트 요청으로 묻고 주인이 유니캐스트로 답하며, 목적지가 다른 망이면 상대가 아니라 게이트웨이의 MAC을 물어 프레임 목적지는 게이트웨이, IP 목적지는 원래 상대로 쓴다는 규칙입니다.",
+      "호스트가 IP 주소의 MAC을 브로드캐스트 요청으로 묻고 주인이 유니캐스트로 답하며, 목적지가 다른 망이면 상대가 아니라 게이트웨이의 MAC을 물어 프레임 목적지는 게이트웨이, IP 목적지는 원래 상대로 쓴다는 규칙이다.",
     canonicalHref: "/cs/cloud/ip-addressing-arp-routing-basics#arp-resolve",
   },
   "prefix-length-subnet-sizing": {
@@ -44556,7 +44556,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "접두 길이와 서브넷 크기 계산",
     aliases: ["Prefix length subnet sizing"],
     definition:
-      "IPv4 접두 길이 n에서 망 하나의 주소 수를 2^(32−n)으로, 쓸 수 있는 수를 거기서 망 주소와 브로드캐스트 둘을 뺀 값으로 구하고, 점대점 선의 /31만 둘을 모두 쓴다는 계산법입니다.",
+      "IPv4 접두 길이 n에서 망 하나의 주소 수를 2^(32−n)으로, 쓸 수 있는 수를 거기서 망 주소와 브로드캐스트 둘을 뺀 값으로 구하고, 점대점 선의 /31만 둘을 모두 쓴다는 계산법이다.",
     canonicalHref: "/cs/cloud/ip-addressing-arp-routing-basics#subnet-calc",
   },
   "mask-gateway-misconfig-symptoms": {
@@ -44566,7 +44566,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "마스크·게이트웨이 오설정 증상",
     aliases: ["Subnet mask and default gateway misconfiguration symptoms"],
     definition:
-      "마스크가 실제보다 넓으면 남의 망을 직접 ARP로 찾다 실패하고, 좁으면 이웃에게 갈 패킷을 게이트웨이로 돌리며, 게이트웨이가 틀리면 같은 망만 되고 망 밖이 모두 안 된다는, 일부만 실패하는 세 가지 무늬입니다.",
+      "마스크가 실제보다 넓으면 남의 망을 직접 ARP로 찾다 실패하고, 좁으면 이웃에게 갈 패킷을 게이트웨이로 돌리며, 게이트웨이가 틀리면 같은 망만 되고 망 밖이 모두 안 된다는, 일부만 실패하는 세 가지 무늬다.",
     canonicalHref: "/cs/cloud/ip-addressing-arp-routing-basics#mask-gateway",
   },
   "arp-spoofing-address-conflict": {
@@ -44576,7 +44576,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "ARP 스푸핑과 주소 충돌",
     aliases: ["ARP spoofing and duplicate address conflict"],
     definition:
-      "ARP에 응답을 검증하는 장치가 없어 같은 망의 장비가 가짜 응답으로 이웃의 ARP 테이블을 바꿀 수 있고, 같은 IP를 두 장비가 쓰면 표의 MAC이 번갈아 바뀌어 연결이 끊겼다 이어지는 현상입니다.",
+      "ARP에 응답을 검증하는 장치가 없어 같은 망의 장비가 가짜 응답으로 이웃의 ARP 테이블을 바꿀 수 있고, 같은 IP를 두 장비가 쓰면 표의 MAC이 번갈아 바뀌어 연결이 끊겼다 이어지는 현상이다.",
     canonicalHref: "/cs/cloud/ip-addressing-arp-routing-basics#arp-spoofing",
   },
   "ipv6-ndp-solicited-node": {
@@ -44586,7 +44586,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "IPv6 NDP 이웃 찾기",
     aliases: ["IPv6 Neighbor Discovery with solicited-node multicast"],
     definition:
-      "IPv6에서 ICMPv6 메시지인 NS를 대상 주소의 끝 24비트로 만든 멀티캐스트 그룹에 보내 MAC을 묻고 NA로 답받으며, 라우터가 RA로 접두와 기본 경로를 알리고 인터페이스에는 fe80::/10 링크 로컬 주소가 늘 붙는 방식입니다.",
+      "IPv6에서 ICMPv6 메시지인 NS를 대상 주소의 끝 24비트로 만든 멀티캐스트 그룹에 보내 MAC을 묻고 NA로 답받으며, 라우터가 RA로 접두와 기본 경로를 알리고 인터페이스에는 fe80::/10 링크 로컬 주소가 늘 붙는 방식이다.",
     canonicalHref: "/cs/cloud/ip-addressing-arp-routing-basics#ndp",
   },
   "static-dynamic-default-route": {
@@ -44596,7 +44596,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "정적·동적 경로와 기본 경로",
     aliases: ["Static, dynamic and default routes"],
     definition:
-      "경로표의 줄이 인터페이스 주소에서 저절로 생기거나, 사람이 적어 다음 장비가 죽어도 바뀌지 않거나, 라우팅 프로토콜이 이웃에게 받아 고장 때 바뀌며, 접두 길이 0인 기본 경로는 더 구체적인 경로가 없을 때만 쓰인다는 구분입니다.",
+      "경로표의 줄이 인터페이스 주소에서 저절로 생기거나, 사람이 적어 다음 장비가 죽어도 바뀌지 않거나, 라우팅 프로토콜이 이웃에게 받아 고장 때 바뀌며, 접두 길이 0인 기본 경로는 더 구체적인 경로가 없을 때만 쓰인다는 구분이다.",
     canonicalHref: "/cs/cloud/ip-addressing-arp-routing-basics#route-sources",
   },
   "ospf-link-state-bgp-path-vector": {
@@ -44606,7 +44606,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "OSPF 링크 상태와 BGP 경로 벡터 구분",
     aliases: ["OSPF link-state versus BGP path-vector"],
     definition:
-      "OSPF는 한 조직 망 안에서 모든 라우터가 같은 링크 지도를 갖고 비용이 가장 싼 길을 각자 계산하고, BGP는 조직(AS) 사이에서 TCP 179 세션으로 지나온 AS 목록이 붙은 경로를 주고받아 정책으로 고른다는 구분입니다.",
+      "OSPF는 한 조직 망 안에서 모든 라우터가 같은 링크 지도를 갖고 비용이 가장 싼 길을 각자 계산하고, BGP는 조직(AS) 사이에서 TCP 179 세션으로 지나온 AS 목록이 붙은 경로를 주고받아 정책으로 고른다는 구분이다.",
     canonicalHref: "/cs/cloud/ip-addressing-arp-routing-basics#ospf-bgp",
   },
   "route-selection-prefix-distance-metric": {
@@ -44616,7 +44616,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "접두 길이·관리 거리·메트릭 비교 순서",
     aliases: ["Route selection order: prefix length, administrative distance, metric, ECMP"],
     definition:
-      "한 목적지에 맞는 경로가 여럿일 때 접두가 가장 긴 것을 먼저 고르고, 길이가 같으면 출처 사이를 관리 거리로, 출처가 같으면 메트릭으로 가리며, 끝까지 같으면 ECMP로 흐름마다 해시해 함께 쓰는 순서입니다.",
+      "한 목적지에 맞는 경로가 여럿일 때 접두가 가장 긴 것을 먼저 고르고, 길이가 같으면 출처 사이를 관리 거리로, 출처가 같으면 메트릭으로 가리며, 끝까지 같으면 ECMP로 흐름마다 해시해 함께 쓰는 순서다.",
     canonicalHref: "/cs/cloud/ip-addressing-arp-routing-basics#route-choice",
   },
   "firewall-first-match-shadowed-rule": {
@@ -44626,7 +44626,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "처음 맞은 줄 판정과 가려진 방화벽 규칙",
     aliases: ["First-match firewall rule shadowing"],
     definition:
-      "방화벽이 규칙표를 위에서부터 맞춰 보다 처음 맞은 줄에서 멈추므로, 넓은 허용이 위에 있으면 아래의 좁은 거부가 한 번도 쓰이지 않는다는 성질입니다. 맞은 횟수 0인 줄과 any-any 허용을 찾는 점검의 근거입니다.",
+      "방화벽이 규칙표를 위에서부터 맞춰 보다 처음 맞은 줄에서 멈추므로, 넓은 허용이 위에 있으면 아래의 좁은 거부가 한 번도 쓰이지 않는다는 성질이다. 맞은 횟수 0인 줄과 any-any 허용을 찾는 점검의 근거다.",
     canonicalHref: "/cs/cloud/firewall-policy-nat-ha#rule-order",
   },
   "stateful-session-return-pass": {
@@ -44636,7 +44636,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "세션 표로 통과하는 응답과 비상태 규칙의 반대 방향",
     aliases: ["Stateful return traffic via session table"],
     definition:
-      "상태 기반 방화벽은 허용한 연결을 세션 표에 적어 그 연결의 응답을 규칙 없이 통과시키고, 비상태 규칙은 패킷마다 규칙과만 맞추므로 응답이 향하는 임시 포트 범위를 반대 방향 규칙으로 따로 열어야 한다는 구분입니다.",
+      "상태 기반 방화벽은 허용한 연결을 세션 표에 적어 그 연결의 응답을 규칙 없이 통과시키고, 비상태 규칙은 패킷마다 규칙과만 맞추므로 응답이 향하는 임시 포트 범위를 반대 방향 규칙으로 따로 열어야 한다는 구분이다.",
     canonicalHref: "/cs/cloud/firewall-policy-nat-ha#stateful",
   },
   "udp-session-idle-expiry": {
@@ -44646,7 +44646,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "끝 표시 없는 UDP 세션의 시간 만료",
     aliases: ["UDP session idle expiry on firewalls"],
     definition:
-      "UDP에는 시작·끝 표시가 없어 방화벽이 첫 패킷으로 주소·포트 짝을 만들고 마지막 패킷 뒤 정해진 시간이 지나면 지우며, 그 시간보다 오래 조용한 흐름의 응답은 버려진다는 동작입니다. Linux 기본값은 30초와 120초입니다.",
+      "UDP에는 시작·끝 표시가 없어 방화벽이 첫 패킷으로 주소·포트 짝을 만들고 마지막 패킷 뒤 정해진 시간이 지나면 지우며, 그 시간보다 오래 조용한 흐름의 응답은 버려진다는 동작이다. Linux 기본값은 30초와 120초다.",
     canonicalHref: "/cs/cloud/firewall-policy-nat-ha#session-table",
   },
   "asymmetric-path-session-miss": {
@@ -44656,7 +44656,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "비대칭 경로에서 세션 없는 방화벽의 폐기",
     aliases: ["Asymmetric path session miss"],
     definition:
-      "가는 패킷과 오는 패킷이 서로 다른 상태 기반 방화벽을 지나면, 첫 패킷을 보지 못한 쪽이 세션 표에 줄이 없는 중간 패킷을 버려 연결이 맺어지지 않는 고장입니다. 경로를 묶거나 세션을 나눠 가져야 풀립니다.",
+      "가는 패킷과 오는 패킷이 서로 다른 상태 기반 방화벽을 지나면, 첫 패킷을 보지 못한 쪽이 세션 표에 줄이 없는 중간 패킷을 버려 연결이 맺어지지 않는 고장이다. 경로를 묶거나 세션을 나눠 가져야 풀린다.",
     canonicalHref: "/cs/cloud/firewall-policy-nat-ha#asymmetric",
   },
   "nat-rewrite-separate-from-permit": {
@@ -44666,7 +44666,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "주소 변환 규칙과 허용 정책의 분리",
     aliases: ["NAT rewrite separate from permit policy"],
     definition:
-      "목적지나 출발지를 바꾸는 변환 규칙은 통과를 허락하지 않으며, 그 연결을 통과시키는 허용 정책이 따로 있어야 한다는 구분입니다. 정책에 변환 전 주소를 적는지 변환 뒤 주소를 적는지는 장비의 처리 순서가 정합니다.",
+      "목적지나 출발지를 바꾸는 변환 규칙은 통과를 허락하지 않으며, 그 연결을 통과시키는 허용 정책이 따로 있어야 한다는 구분이다. 정책에 변환 전 주소를 적는지 변환 뒤 주소를 적는지는 장비의 처리 순서가 정한다.",
     canonicalHref: "/cs/cloud/firewall-policy-nat-ha#nat",
   },
   "pat-port-budget-per-destination": {
@@ -44676,7 +44676,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "PAT의 목적지별 포트 한도",
     aliases: ["PAT per-destination port budget"],
     definition:
-      "출발지 포트까지 바꿔 공인 주소 하나를 나눠 쓸 때, 같은 목적지 주소·포트로 가는 동시 연결 수가 바꿔 쓸 수 있는 포트 수(예: 65,536 − 1,024 = 64,512)를 넘지 못한다는 상한입니다.",
+      "출발지 포트까지 바꿔 공인 주소 하나를 나눠 쓸 때, 같은 목적지 주소·포트로 가는 동시 연결 수가 바꿔 쓸 수 있는 포트 수(예: 65,536 − 1,024 = 64,512)를 넘지 못한다는 상한이다.",
     canonicalHref: "/cs/cloud/firewall-policy-nat-ha#nat",
   },
   "allowed-but-failing-five-checks": {
@@ -44686,7 +44686,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "허용했는데 안 될 때의 다섯 칸 좁히기",
     aliases: ["Allowed-but-failing five-step triage"],
     definition:
-      "허용 규칙이 있는데 연결이 안 될 때 방화벽 기록, 주소 변환, 돌아오는 길, 서버의 listen, TLS를 패킷이 지나는 순서대로 확인하고, 앞 칸이 통과한 뒤에만 다음 칸으로 넘어가는 진단 순서입니다.",
+      "허용 규칙이 있는데 연결이 안 될 때 방화벽 기록, 주소 변환, 돌아오는 길, 서버의 listen, TLS를 패킷이 지나는 순서대로 확인하고, 앞 칸이 통과한 뒤에만 다음 칸으로 넘어가는 진단 순서다.",
     canonicalHref: "/cs/cloud/firewall-policy-nat-ha#triage",
   },
   "firewall-failover-session-continuity": {
@@ -44696,7 +44696,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "방화벽 이중화의 전환 시간과 세션 연속성",
     aliases: ["Firewall failover time and session continuity"],
     definition:
-      "active-standby 구성에서 하트비트를 연달아 놓친 뒤 standby가 공유 주소를 넘겨받기까지의 시간과, 세션 표를 미리 복사했는지에 따라 열린 연결이 이어지거나 끊긴다는 구분입니다. 하트비트만 끊겨 둘 다 active가 되는 split brain을 함께 다룹니다.",
+      "active-standby 구성에서 하트비트를 연달아 놓친 뒤 standby가 공유 주소를 넘겨받기까지의 시간과, 세션 표를 미리 복사했는지에 따라 열린 연결이 이어지거나 끊긴다는 구분이다. 하트비트만 끊겨 둘 다 active가 되는 split brain을 함께 다룬다.",
     canonicalHref: "/cs/cloud/firewall-policy-nat-ha#ha",
   },
   "virtual-ip-backend-indirection": {
@@ -44706,7 +44706,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "VIP와 서버 실제 주소의 분리",
     aliases: ["Virtual IP backend indirection"],
     definition:
-      "사용자에게 알리는 주소(VIP)를 서버가 아니라 그 앞의 부하 분산기가 갖고, 서버의 실제 주소는 분산기 설정에만 두어 서버를 늘리거나 빼거나 바꿔도 바깥 주소가 그대로이게 하는 구조입니다.",
+      "사용자에게 알리는 주소(VIP)를 서버가 아니라 그 앞의 부하 분산기가 갖고, 서버의 실제 주소는 분산기 설정에만 두어 서버를 늘리거나 빼거나 바꿔도 바깥 주소가 그대로이게 하는 구조다.",
     canonicalHref: "/cs/cloud/l4-l7-load-balancing#vip",
   },
   "health-check-window-and-draining": {
@@ -44716,7 +44716,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "상태 검사의 감지 구간과 연결 비우기",
     aliases: ["Health-check detection window and drain period"],
     definition:
-      "검사 간격에 실패 판정 횟수를 곱한 시간만큼은 죽은 서버로 요청이 계속 간다는 감지 구간과, 계획해서 뺄 서버에는 검사 실패를 기다리지 않고 새 연결만 끊은 뒤 열린 연결이 끝나기를 상한까지 기다리는 연결 비우기를 함께 가리킵니다.",
+      "검사 간격에 실패 판정 횟수를 곱한 시간만큼은 죽은 서버로 요청이 계속 간다는 감지 구간과, 계획해서 뺄 서버에는 검사 실패를 기다리지 않고 새 연결만 끊은 뒤 열린 연결이 끝나기를 상한까지 기다리는 연결 비우기를 함께 가리킨다.",
     canonicalHref: "/cs/cloud/l4-l7-load-balancing#health-drain",
   },
   "l4-connection-vs-l7-request-balancing": {
@@ -44726,7 +44726,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "L4 연결 단위 분산과 L7 요청 단위 분산",
     aliases: ["L4 connection balancing versus L7 request proxying"],
     definition:
-      "L4 부하 분산은 주소와 포트만 보고 연결 하나를 서버 한 대에 통째로 맡기고, L7 프록시는 연결을 직접 받아 HTTP 경로와 헤더를 읽고 요청마다 서버를 고른다는 구분입니다. 연결이 하나인지 둘인지가 가능한 기능과 드는 자원을 가릅니다.",
+      "L4 부하 분산은 주소와 포트만 보고 연결 하나를 서버 한 대에 통째로 맡기고, L7 프록시는 연결을 직접 받아 HTTP 경로와 헤더를 읽고 요청마다 서버를 고른다는 구분이다. 연결이 하나인지 둘인지가 가능한 기능과 드는 자원을 가른다.",
     canonicalHref: "/cs/cloud/l4-l7-load-balancing#l4-vs-l7",
   },
   "tls-termination-client-address-forwarding": {
@@ -44736,7 +44736,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "TLS 종료와 원래 클라이언트 주소 전달",
     aliases: ["TLS termination with X-Forwarded-For or PROXY protocol"],
     definition:
-      "앞단 프록시에서 TLS를 풀면 서버가 받는 연결의 출발지가 프록시 주소가 되므로, 원래 주소를 HTTP 헤더(X-Forwarded-For·Forwarded)나 연결 맨 앞의 PROXY protocol 한 줄로 넘기고 서버는 믿는 프록시가 붙인 값만 쓰는 방법입니다.",
+      "앞단 프록시에서 TLS를 풀면 서버가 받는 연결의 출발지가 프록시 주소가 되므로, 원래 주소를 HTTP 헤더(X-Forwarded-For·Forwarded)나 연결 맨 앞의 PROXY protocol 한 줄로 넘기고 서버는 믿는 프록시가 붙인 값만 쓰는 방법이다.",
     canonicalHref: "/cs/cloud/l4-l7-load-balancing#tls-client-address",
   },
   "modulo-versus-consistent-hash-remap": {
@@ -44746,7 +44746,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "나머지 해시와 일관 해시의 재배치 수",
     aliases: ["Modulo versus consistent hashing remap count"],
     definition:
-      "해시를 서버 수로 나눈 나머지로 서버를 고르면 서버 한 대가 빠질 때 대부분의 키가 다른 서버로 옮겨 가고, 일관 해시는 빠진 서버의 몫만 옮긴다는 비교입니다. 키 여섯 개와 서버 세 대에서 4개 대 2개입니다.",
+      "해시를 서버 수로 나눈 나머지로 서버를 고르면 서버 한 대가 빠질 때 대부분의 키가 다른 서버로 옮겨 가고, 일관 해시는 빠진 서버의 몫만 옮긴다는 비교다. 키 여섯 개와 서버 세 대에서 4개 대 2개다.",
     canonicalHref: "/cs/cloud/l4-l7-load-balancing#algorithms",
   },
   "session-affinity-tradeoff": {
@@ -44756,7 +44756,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "연결 유지(고정)가 미루는 것과 잃는 것",
     aliases: ["Session affinity trade-off"],
     definition:
-      "쿠키나 출발지 주소로 같은 사용자를 같은 서버에 보내면 서버 메모리의 세션이 유지되지만, 그 서버가 죽으면 세션이 사라지고 주소 하나 뒤의 사용자가 한 서버에 몰리며 서버를 늘려도 기존 사용자가 옮겨 가지 않는다는 맞바꿈입니다.",
+      "쿠키나 출발지 주소로 같은 사용자를 같은 서버에 보내면 서버 메모리의 세션이 유지되지만, 그 서버가 죽으면 세션이 사라지고 주소 하나 뒤의 사용자가 한 서버에 몰리며 서버를 늘려도 기존 사용자가 옮겨 가지 않는다는 맞바꿈이다.",
     canonicalHref: "/cs/cloud/l4-l7-load-balancing#sticky",
   },
   "direct-server-return-arp-suppression": {
@@ -44766,7 +44766,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "DSR과 서버의 VIP ARP 감춤",
     aliases: ["Direct server return with ARP suppression"],
     definition:
-      "분산기가 목적지 IP를 VIP 그대로 두고 MAC만 바꿔 서버에 넘기면 서버가 VIP를 출발지로 클라이언트에게 직접 답하는 방식이며, 서버는 VIP를 루프백에 붙이되 그 주소를 묻는 ARP에는 답하지 않게 설정해야 합니다.",
+      "분산기가 목적지 IP를 VIP 그대로 두고 MAC만 바꿔 서버에 넘기면 서버가 VIP를 출발지로 클라이언트에게 직접 답하는 방식이며, 서버는 VIP를 루프백에 붙이되 그 주소를 묻는 ARP에는 답하지 않게 설정해야 한다.",
     canonicalHref: "/cs/cloud/l4-l7-load-balancing#dsr",
   },
   "healthy-but-failing-bypass-split": {
@@ -44776,7 +44776,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "검사는 통과인데 실패할 때의 직접 요청 가르기",
     aliases: ["Healthy-but-failing bypass split"],
     definition:
-      "상태 검사는 통과하는데 사용자가 실패할 때, 검사가 무엇을 확인하는지 본 뒤 분산기를 건너뛰어 서버 한 대씩 같은 요청을 보내 문제를 서버 안쪽과 분산기 구간으로 가르는 진단 순서입니다.",
+      "상태 검사는 통과하는데 사용자가 실패할 때, 검사가 무엇을 확인하는지 본 뒤 분산기를 건너뛰어 서버 한 대씩 같은 요청을 보내 문제를 서버 안쪽과 분산기 구간으로 가르는 진단 순서다.",
     canonicalHref: "/cs/cloud/l4-l7-load-balancing#healthy-but-failing",
   },
   "server-bringup-dependency-order": {
@@ -44786,7 +44786,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "서버 올리기의 단계 의존 순서",
     aliases: ["Server bring-up dependency order"],
     definition:
-      "새 서버를 하드웨어 확인, 원격 관리 장치, 펌웨어 설정, 디스크 묶음, OS와 파티션, 첫 보안 설정, 감시 등록 순서로 올리는 방법이며, 앞 단계가 뒤 단계의 전제라서 건너뛴 단계는 뒤에서 다시 하게 된다는 규칙입니다.",
+      "새 서버를 하드웨어 확인, 원격 관리 장치, 펌웨어 설정, 디스크 묶음, OS와 파티션, 첫 보안 설정, 감시 등록 순서로 올리는 방법이며, 앞 단계가 뒤 단계의 전제라서 건너뛴 단계는 뒤에서 다시 하게 된다는 규칙이다.",
     canonicalHref: "/cs/cloud/server-bringup-raid-lvm#overview",
   },
   "bmc-out-of-band-management-path": {
@@ -44796,7 +44796,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "BMC 대역 외 관리 경로",
     aliases: ["BMC out-of-band management path"],
     definition:
-      "메인보드에 따로 붙은 관리용 컴퓨터가 대기 전원과 별도 포트로 동작해, OS가 멈추거나 없어도 전원 제어, 원격 화면과 키보드, 센서와 이벤트 기록, 가상 미디어를 관리망으로 내주는 경로입니다.",
+      "메인보드에 따로 붙은 관리용 컴퓨터가 대기 전원과 별도 포트로 동작해, OS가 멈추거나 없어도 전원 제어, 원격 화면과 키보드, 센서와 이벤트 기록, 가상 미디어를 관리망으로 내주는 경로다.",
     canonicalHref: "/cs/cloud/server-bringup-raid-lvm#bmc",
   },
   "firmware-boot-setting-baseline": {
@@ -44806,7 +44806,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "설치 전 펌웨어 설정 기준선",
     aliases: ["Pre-install firmware setting baseline"],
     definition:
-      "OS를 깔기 전에 펌웨어 버전, 부팅 방식, 부팅 순서, 가상화 기능, 전원 정책, 보드 시계를 같은 모델의 서버끼리 같은 값으로 맞추고 기록해 비교하는 방법입니다.",
+      "OS를 깔기 전에 펌웨어 버전, 부팅 방식, 부팅 순서, 가상화 기능, 전원 정책, 보드 시계를 같은 모델의 서버끼리 같은 값으로 맞추고 기록해 비교하는 방법이다.",
     canonicalHref: "/cs/cloud/server-bringup-raid-lvm#firmware-bios",
   },
   "raid-level-capacity-fault-tradeoff": {
@@ -44816,7 +44816,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "RAID 수준별 용량과 견디는 고장 수",
     aliases: ["RAID level capacity versus fault tolerance"],
     definition:
-      "같은 디스크 묶음에서 RAID 0은 전부를 쓰고 고장을 못 견디며, RAID 1과 10은 절반을 사본에, RAID 5와 6은 한두 개 분량을 패리티에 써서 그만큼의 고장을 견딘다는 용량과 안전의 맞교환입니다.",
+      "같은 디스크 묶음에서 RAID 0은 전부를 쓰고 고장을 못 견디며, RAID 1과 10은 절반을 사본에, RAID 5와 6은 한두 개 분량을 패리티에 써서 그만큼의 고장을 견딘다는 용량과 안전의 맞교환이다.",
     canonicalHref: "/cs/cloud/server-bringup-raid-lvm#raid-levels",
   },
   "raid-rebuild-exposure-window": {
@@ -44826,7 +44826,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "RAID 재구성 중 무여유 구간",
     aliases: ["RAID rebuild exposure window"],
     definition:
-      "디스크 하나가 빠진 뒤 새 디스크에 내용을 다시 채울 때까지 남은 디스크 전체를 읽어야 하고 그동안 여유가 0개인 구간이며, RAID가 삭제나 잘못된 쓰기까지 막지는 못해 백업이 따로 필요하다는 경계를 포함합니다.",
+      "디스크 하나가 빠진 뒤 새 디스크에 내용을 다시 채울 때까지 남은 디스크 전체를 읽어야 하고 그동안 여유가 0개인 구간이며, RAID가 삭제나 잘못된 쓰기까지 막지는 못해 백업이 따로 필요하다는 경계를 포함한다.",
     canonicalHref: "/cs/cloud/server-bringup-raid-lvm#raid-rebuild",
   },
   "hardware-vs-md-raid-visibility": {
@@ -44836,7 +44836,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "하드웨어 RAID와 md의 디스크 가시성",
     aliases: ["Hardware RAID versus md disk visibility"],
     definition:
-      "컨트롤러 카드가 묶으면 OS에는 묶인 장치 하나만 보이고 디스크 상태는 카드 도구로 읽으며, Linux md가 묶으면 디스크가 그대로 보이고 /proc/mdstat에서 상태를 읽는다는 구분입니다.",
+      "컨트롤러 카드가 묶으면 OS에는 묶인 장치 하나만 보이고 디스크 상태는 카드 도구로 읽으며, Linux md가 묶으면 디스크가 그대로 보이고 /proc/mdstat에서 상태를 읽는다는 구분이다.",
     canonicalHref: "/cs/cloud/server-bringup-raid-lvm#hw-sw-raid",
   },
   "lvm-pool-headroom-extension": {
@@ -44846,7 +44846,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "LVM 풀 여유와 온라인 확장",
     aliases: ["LVM pool headroom and online extension"],
     definition:
-      "디스크를 PV로 만들어 VG 풀에 모으고 LV를 작게 잘라 쓰되 풀에 여유를 남겨, 가득 찬 쪽에 서버를 세우지 않고 LV와 파일 시스템을 함께 늘리는 방법입니다.",
+      "디스크를 PV로 만들어 VG 풀에 모으고 LV를 작게 잘라 쓰되 풀에 여유를 남겨, 가득 찬 쪽에 서버를 세우지 않고 LV와 파일 시스템을 함께 늘리는 방법이다.",
     canonicalHref: "/cs/cloud/server-bringup-raid-lvm#partition-lvm",
   },
   "post-install-hardening-baseline": {
@@ -44856,7 +44856,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "설치 직후 보안 기준선",
     aliases: ["Post-install hardening baseline"],
     definition:
-      "막 설치한 서버를 서비스 망에 붙이기 전에 SSH 키 로그인과 root 직접 로그인 차단, 서버 자체 방화벽, 개인 계정과 그룹 권한, 시간 동기, 패치와 로그 전송을 먼저 맞추는 방법입니다.",
+      "막 설치한 서버를 서비스 망에 붙이기 전에 SSH 키 로그인과 root 직접 로그인 차단, 서버 자체 방화벽, 개인 계정과 그룹 권한, 시간 동기, 패치와 로그 전송을 먼저 맞추는 방법이다.",
     canonicalHref: "/cs/cloud/server-bringup-raid-lvm#hardening",
   },
   "batch-per-target-state-record": {
@@ -44866,7 +44866,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "일괄 작업의 대상별 상태 기록",
     aliases: ["Per-target state record for batch operations"],
     definition:
-      "여러 대상에 같은 작업을 할 때 전체의 성공·실패가 아니라 대상 하나가 끝날 때마다 이름, 결과, 이유, 시각을 한 줄씩 디스크에 남겨, 어디서 멈췄든 그 앞까지의 결과를 읽을 수 있게 하는 방법입니다.",
+      "여러 대상에 같은 작업을 할 때 전체의 성공·실패가 아니라 대상 하나가 끝날 때마다 이름, 결과, 이유, 시각을 한 줄씩 디스크에 남겨, 어디서 멈췄든 그 앞까지의 결과를 읽을 수 있게 하는 방법이다.",
     canonicalHref: "/cs/cloud/ops-automation-partial-failure#target-state",
   },
   "subprocess-argv-exit-code-timeout": {
@@ -44876,7 +44876,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "명령 실행의 인자 리스트와 종료 코드, 시간 제한",
     aliases: ["Subprocess argument list, exit code and timeout"],
     definition:
-      "스크립트가 다른 프로그램을 실행할 때 값을 셸 문자열이 아니라 인자 리스트로 넘겨 명령 주입을 막고, 0이 아닌 종료 코드와 정해진 시간을 넘긴 실행을 예외로 올려 실패를 지나치지 않게 하는 방법입니다.",
+      "스크립트가 다른 프로그램을 실행할 때 값을 셸 문자열이 아니라 인자 리스트로 넘겨 명령 주입을 막고, 0이 아닌 종료 코드와 정해진 시간을 넘긴 실행을 예외로 올려 실패를 지나치지 않게 하는 방법이다.",
     canonicalHref: "/cs/cloud/ops-automation-partial-failure#run-command",
   },
   "transient-permanent-bounded-retry": {
@@ -44886,7 +44886,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "일시 오류와 영구 오류를 가른 제한된 재시도",
     aliases: ["Bounded retry split by transient and permanent errors"],
     definition:
-      "시간 초과나 끊김처럼 다시 하면 풀리는 실패만 횟수와 간격에 끝을 두고 다시 시도하고, 인증 거부나 문법 오류처럼 몇 번을 해도 같은 실패와 횟수를 다 쓴 실패는 이유와 함께 사람에게 넘기는 방법입니다.",
+      "시간 초과나 끊김처럼 다시 하면 풀리는 실패만 횟수와 간격에 끝을 두고 다시 시도하고, 인증 거부나 문법 오류처럼 몇 번을 해도 같은 실패와 횟수를 다 쓴 실패는 이유와 함께 사람에게 넘기는 방법이다.",
     canonicalHref: "/cs/cloud/ops-automation-partial-failure#target-state",
   },
   "read-compare-idempotent-rerun": {
@@ -44896,7 +44896,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "읽고 비교해 다시 돌리는 멱등 재실행",
     aliases: ["Read-compare idempotent rerun"],
     definition:
-      "대상을 바꾼 것과 바꿨다고 기록한 것 사이의 틈에서 죽어 둘이 어긋나더라도, 다시 돌릴 때 기록 대신 대상의 실제 값을 읽어 원하는 값과 같으면 아무것도 하지 않게 짜서 몇 번을 돌려도 결과가 같게 하는 방법입니다.",
+      "대상을 바꾼 것과 바꿨다고 기록한 것 사이의 틈에서 죽어 둘이 어긋나더라도, 다시 돌릴 때 기록 대신 대상의 실제 값을 읽어 원하는 값과 같으면 아무것도 하지 않게 짜서 몇 번을 돌려도 결과가 같게 하는 방법이다.",
     canonicalHref: "/cs/cloud/ops-automation-partial-failure#idempotent-rerun",
   },
   "intent-first-secret-rotation-order": {
@@ -44906,7 +44906,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "의도를 먼저 적는 비밀 교체 순서",
     aliases: ["Intent-first secret rotation order"],
     definition:
-      "다시 읽어 볼 수 없는 비밀을 바꿀 때 새 값을 대기 칸에 먼저 저장하고, 대상을 바꾸고, 새 값으로 접속해 확인한 뒤에야 대기를 현재로 올리는 순서이며, 어느 단계에서 죽어도 새 값과 옛 값이 모두 남아 다시 이어 갈 수 있습니다.",
+      "다시 읽어 볼 수 없는 비밀을 바꿀 때 새 값을 대기 칸에 먼저 저장하고, 대상을 바꾸고, 새 값으로 접속해 확인한 뒤에야 대기를 현재로 올리는 순서이며, 어느 단계에서 죽어도 새 값과 옛 값이 모두 남아 다시 이어 갈 수 있다.",
     canonicalHref: "/cs/cloud/ops-automation-partial-failure#rotation-order",
   },
   "batch-concurrency-failure-budget": {
@@ -44916,7 +44916,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "일괄 작업의 동시 실행 수와 실패 한도",
     aliases: ["Batch concurrency limit and failure budget"],
     definition:
-      "한 번에 손대는 대상 수를 한꺼번에 잘못돼도 서비스가 버티는 수와 공용 장치의 여유 안으로 묶고, 처음 몇 대로 먼저 확인하며, 실패가 정한 수를 넘으면 새 대상에 손대기를 멈추는 한도입니다.",
+      "한 번에 손대는 대상 수를 한꺼번에 잘못돼도 서비스가 버티는 수와 공용 장치의 여유 안으로 묶고, 처음 몇 대로 먼저 확인하며, 실패가 정한 수를 넘으면 새 대상에 손대기를 멈추는 한도다.",
     canonicalHref: "/cs/cloud/ops-automation-partial-failure#concurrency",
   },
   "automation-secret-leak-paths": {
@@ -44926,7 +44926,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "자동화 스크립트에서 비밀이 새는 네 길",
     aliases: ["Secret leak paths in automation scripts"],
     definition:
-      "명령 인자는 프로세스 목록으로, 디버그 출력은 로그 수집기로, 손으로 친 명령은 셸 기록 파일로, 코드에 적은 값은 저장소 기록으로 비밀이 흘러나가는 경로이며, 표준 입력·권한을 좁힌 파일·실행 시점 읽기·가려 찍기로 막고 샌 값은 교체합니다.",
+      "명령 인자는 프로세스 목록으로, 디버그 출력은 로그 수집기로, 손으로 친 명령은 셸 기록 파일로, 코드에 적은 값은 저장소 기록으로 비밀이 흘러나가는 경로이며, 표준 입력·권한을 좁힌 파일·실행 시점 읽기·가려 찍기로 막고 샌 값은 교체한다.",
     canonicalHref: "/cs/cloud/ops-automation-partial-failure#secret-leak",
   },
   "os-random-source-for-secrets": {
@@ -44936,7 +44936,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "비밀 생성에 쓰는 운영체제 난수원",
     aliases: ["OS random source for secret generation"],
     definition:
-      "내부 상태에서 다음 값을 계산하는 시뮬레이션용 난수 생성기는 출력을 모으면 다음 값이 예측되므로, 비밀번호와 토큰은 운영체제 난수원에서 받는 보안용 난수로 만든다는 구분입니다.",
+      "내부 상태에서 다음 값을 계산하는 시뮬레이션용 난수 생성기는 출력을 모으면 다음 값이 예측되므로, 비밀번호와 토큰은 운영체제 난수원에서 받는 보안용 난수로 만든다는 구분이다.",
     canonicalHref: "/cs/cloud/ops-automation-partial-failure#secure-random",
   },
   "scheduled-job-overlap-lock": {
@@ -44946,7 +44946,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "예약 실행의 겹침과 커널 잠금",
     aliases: ["Scheduled job overlap and kernel lock"],
     definition:
-      "주기보다 오래 걸린 예약 작업이 다음 실행과 겹치는 문제이며, cron은 앞의 실행을 보지 않으므로 죽으면 저절로 풀리는 커널 잠금으로 감싸고, systemd timer는 이미 도는 유닛을 다시 켜지 않아 같은 유닛끼리 겹치지 않습니다.",
+      "주기보다 오래 걸린 예약 작업이 다음 실행과 겹치는 문제이며, cron은 앞의 실행을 보지 않으므로 죽으면 저절로 풀리는 커널 잠금으로 감싸고, systemd timer는 이미 도는 유닛을 다시 켜지 않아 같은 유닛끼리 겹치지 않는다.",
     canonicalHref: "/cs/cloud/ops-automation-partial-failure#schedule-lock",
   },
   "declared-state-changed-report": {
@@ -44956,7 +44956,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "구성 관리 도구의 선언과 바뀜 보고",
     aliases: ["Declared state and changed report in configuration tools"],
     definition:
-      "명령의 순서 대신 원하는 상태를 적으면 도구가 대상의 실제 상태를 읽어 다른 것만 바꾸고 대상별로 바뀜과 그대로를 보고하는 방식이며, 다시 돌렸을 때 바뀜이 0이 아니면 멱등이 아닌 단계나 손으로 바뀐 대상이 있다는 신호입니다.",
+      "명령의 순서 대신 원하는 상태를 적으면 도구가 대상의 실제 상태를 읽어 다른 것만 바꾸고 대상별로 바뀜과 그대로를 보고하는 방식이며, 다시 돌렸을 때 바뀜이 0이 아니면 멱등이 아닌 단계나 손으로 바뀐 대상이 있다는 신호다.",
     canonicalHref: "/cs/cloud/ops-automation-partial-failure#config-tool",
   },
   "device-check-previous-value-delta": {
@@ -44966,7 +44966,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "장비 점검 값의 지난 점검 대비 차이",
     aliases: ["Device check delta against previous value"],
     definition:
-      "CPU·메모리·온도·전원·팬·인터페이스 오류·로그·설정 백업을 정해진 주기로 적고, 판단은 값 자체가 아니라 지난 점검 값과의 차이와 그 변화 속도로 내리는 점검 방식입니다.",
+      "CPU·메모리·온도·전원·팬·인터페이스 오류·로그·설정 백업을 정해진 주기로 적고, 판단은 값 자체가 아니라 지난 점검 값과의 차이와 그 변화 속도로 내리는 점검 방식이다.",
     canonicalHref: "/cs/cloud/network-device-monitoring-snmp-syslog#baseline",
   },
   "cumulative-counter-delta-rate": {
@@ -44976,7 +44976,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "누적 카운터 두 표본의 차이로 구하는 속도",
     aliases: ["Cumulative counter delta rate"],
     definition:
-      "장비가 켜진 뒤로 쌓기만 하는 바이트·오류 카운터를 두 번 읽어 뒤 값에서 앞 값을 빼고, 비트로 바꿔 실제로 지난 시간으로 나눠 그 구간의 평균 속도와 사용률을 얻는 계산입니다.",
+      "장비가 켜진 뒤로 쌓기만 하는 바이트·오류 카운터를 두 번 읽어 뒤 값에서 앞 값을 빼고, 비트로 바꿔 실제로 지난 시간으로 나눠 그 구간의 평균 속도와 사용률을 얻는 계산이다.",
     canonicalHref: "/cs/cloud/network-device-monitoring-snmp-syslog#counter-rate",
   },
   "counter32-wrap-high-capacity-counter": {
@@ -44986,7 +44986,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "32비트 카운터의 한 바퀴와 64비트 카운터",
     aliases: ["Counter32 wrap and 64-bit HC counter"],
     definition:
-      "32비트 바이트 카운터는 약 42.9억에서 0으로 돌아가 1 Gbps에서 34초마다 한 바퀴를 돌므로 긴 주기로 읽으면 놓친 바퀴만큼 속도가 낮게 계산되며, 빠른 선은 같은 값을 64비트로 세는 항목을 읽어야 한다는 구분입니다.",
+      "32비트 바이트 카운터는 약 42.9억에서 0으로 돌아가 1 Gbps에서 34초마다 한 바퀴를 돌므로 긴 주기로 읽으면 놓친 바퀴만큼 속도가 낮게 계산되며, 빠른 선은 같은 값을 64비트로 세는 항목을 읽어야 한다는 구분이다.",
     canonicalHref: "/cs/cloud/network-device-monitoring-snmp-syslog#counter-wrap",
   },
   "snmp-polling-trap-inform-direction": {
@@ -44996,7 +44996,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "SNMP polling·trap·inform의 방향과 확인",
     aliases: ["SNMP polling, trap and inform direction"],
     definition:
-      "polling은 감시 서버가 장비의 UDP 161로 묻고 답을 받는 길이고, trap은 장비가 감시 서버의 UDP 162로 확인 없이 먼저 알리는 길이며, inform은 같은 알림에 받았다는 응답을 더한 것이라는 구분입니다.",
+      "polling은 감시 서버가 장비의 UDP 161로 묻고 답을 받는 길이고, trap은 장비가 감시 서버의 UDP 162로 확인 없이 먼저 알리는 길이며, inform은 같은 알림에 받았다는 응답을 더한 것이라는 구분이다.",
     canonicalHref: "/cs/cloud/network-device-monitoring-snmp-syslog#snmp",
   },
   "snmp-v2c-community-v3-usm-level": {
@@ -45006,7 +45006,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "SNMP v2c community와 v3 보안 수준",
     aliases: ["SNMPv2c community versus SNMPv3 security level"],
     definition:
-      "v2c는 평문으로 실려 가는 community 문자열 하나로 요청을 받아들이고, v3는 사용자별로 noAuthNoPriv·authNoPriv·authPriv 가운데 한 수준으로 인증과 암호화를 적용한다는 차이입니다.",
+      "v2c는 평문으로 실려 가는 community 문자열 하나로 요청을 받아들이고, v3는 사용자별로 noAuthNoPriv·authNoPriv·authPriv 가운데 한 수준으로 인증과 암호화를 적용한다는 차이다.",
     canonicalHref: "/cs/cloud/network-device-monitoring-snmp-syslog#snmp-versions",
   },
   "syslog-priority-severity-central-collection": {
@@ -45016,7 +45016,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "syslog 우선순위 값과 중앙 수집",
     aliases: ["Syslog PRI severity and central collection"],
     definition:
-      "syslog 메시지 맨 앞의 값은 종류 번호 × 8 + 심각도(0 Emergency ~ 7 Debug)이며, 장비 밖 한곳에 모으고 시계를 맞춰야 장비가 죽어도 남고 여러 장비의 순서를 믿을 수 있다는 운영 원칙입니다.",
+      "syslog 메시지 맨 앞의 값은 종류 번호 × 8 + 심각도(0 Emergency ~ 7 Debug)이며, 장비 밖 한곳에 모으고 시계를 맞춰야 장비가 죽어도 남고 여러 장비의 순서를 믿을 수 있다는 운영 원칙이다.",
     canonicalHref: "/cs/cloud/network-device-monitoring-snmp-syslog#syslog",
   },
   "microburst-drop-under-low-average": {
@@ -45026,7 +45026,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "낮은 평균 사용률 아래의 짧은 몰림과 드롭",
     aliases: ["Microburst drop under low average utilization"],
     definition:
-      "밀리초 단위로 나가는 속도보다 많이 들어온 양이 버퍼를 넘으면 버려지지만 분 단위 평균에는 드러나지 않으므로, 버려졌는지는 사용률이 아니라 나가는 쪽 드롭 카운터의 증가로 판단해야 한다는 관점입니다.",
+      "밀리초 단위로 나가는 속도보다 많이 들어온 양이 버퍼를 넘으면 버려지지만 분 단위 평균에는 드러나지 않으므로, 버려졌는지는 사용률이 아니라 나가는 쪽 드롭 카운터의 증가로 판단해야 한다는 관점이다.",
     canonicalHref: "/cs/cloud/network-device-monitoring-snmp-syslog#microburst",
   },
   "bandwidth-throughput-delay-variation": {
@@ -45036,7 +45036,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "대역폭·처리량·지연·지터의 구분",
     aliases: ["Bandwidth, throughput, latency and delay variation"],
     definition:
-      "대역폭은 선의 상한, 처리량은 실제로 옮긴 양을 시간으로 나눈 값, 지연은 패킷 하나가 걸린 시간, 지터는 이웃한 패킷 사이 지연의 차이로, 서로 다른 신고에 답하는 네 숫자라는 구분입니다.",
+      "대역폭은 선의 상한, 처리량은 실제로 옮긴 양을 시간으로 나눈 값, 지연은 패킷 하나가 걸린 시간, 지터는 이웃한 패킷 사이 지연의 차이로, 서로 다른 신고에 답하는 네 숫자라는 구분이다.",
     canonicalHref: "/cs/cloud/network-device-monitoring-snmp-syslog#four-numbers",
   },
   "network-fault-bottom-up-ladder": {
@@ -45046,7 +45046,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "범위를 정하고 아래 칸부터 올라가는 망 고장 좁히기",
     aliases: ["Bottom-up network fault isolation ladder"],
     definition:
-      "누가·무엇이·언제부터 안 되는지로 범위를 정한 뒤 물리 → 주소·이웃 → 게이트웨이·경로 → 방화벽·NAT → DNS·앱 순서로 칸마다 명령 하나로 확인하고, 처음 실패한 칸에서 멈추는 진단 순서입니다.",
+      "누가·무엇이·언제부터 안 되는지로 범위를 정한 뒤 물리 → 주소·이웃 → 게이트웨이·경로 → 방화벽·NAT → DNS·앱 순서로 칸마다 명령 하나로 확인하고, 처음 실패한 칸에서 멈추는 진단 순서다.",
     canonicalHref: "/cs/cloud/network-fault-isolation#small-case",
   },
   "reachability-boundary-remaining-candidates": {
@@ -45056,7 +45056,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "되는 곳과 안 되는 곳의 경계로 남기는 후보",
     aliases: ["Reachability boundary and remaining candidates"],
     definition:
-      "게이트웨이까지 되고 외부 주소가 안 되면 그 너머의 경로·주소 변환·정책이, 숫자 주소는 되고 이름이 안 되면 해석 단계가 남는다는 식으로, 닿는 지점의 경계에서 후보를 추리는 방법입니다.",
+      "게이트웨이까지 되고 외부 주소가 안 되면 그 너머의 경로·주소 변환·정책이, 숫자 주소는 되고 이름이 안 되면 해석 단계가 남는다는 식으로, 닿는 지점의 경계에서 후보를 추리는 방법이다.",
     canonicalHref: "/cs/cloud/network-fault-isolation#reach-split",
   },
   "icmp-echo-success-coverage-limit": {
@@ -45066,7 +45066,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "ping 성공이 확인해 주는 범위의 한계",
     aliases: ["ICMP echo success coverage limit"],
     definition:
-      "ping 성공은 작은 ICMP가 IP로 한 번 오갔다는 사실만 뜻하며, 서비스 포트·큰 패킷·일부 흐름만 타는 고장 난 선·낮은 비율의 손실은 확인하지 못하고 장비 자신의 응답 지연은 통과 트래픽의 지연과 다르다는 한계입니다.",
+      "ping 성공은 작은 ICMP가 IP로 한 번 오갔다는 사실만 뜻하며, 서비스 포트·큰 패킷·일부 흐름만 타는 고장 난 선·낮은 비율의 손실은 확인하지 못하고 장비 자신의 응답 지연은 통과 트래픽의 지연과 다르다는 한계다.",
     canonicalHref: "/cs/cloud/network-fault-isolation#ping-limits",
   },
   "link-up-forwarding-precondition-checks": {
@@ -45076,7 +45076,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "링크 Up 뒤 프레임 전달의 일곱 가지 점검",
     aliases: ["Link-up forwarding precondition checks"],
     definition:
-      "링크가 올라와도 통신이 안 될 때 VLAN, MAC 테이블, ARP, STP 상태, 포트 필터, 포트 보안, CRC·duplex 오류를 앞의 것이 뒤의 전제가 되는 순서로 확인하는 점검 목록입니다.",
+      "링크가 올라와도 통신이 안 될 때 VLAN, MAC 테이블, ARP, STP 상태, 포트 필터, 포트 보안, CRC·duplex 오류를 앞의 것이 뒤의 전제가 되는 순서로 확인하는 점검 목록이다.",
     canonicalHref: "/cs/cloud/network-fault-isolation#port-up",
   },
   "tcp-refused-versus-syn-timeout": {
@@ -45086,7 +45086,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "connection refused와 timed out이 말하는 SYN의 운명",
     aliases: ["TCP refused versus SYN timeout"],
     definition:
-      "refused는 SYN이 상대에 닿아 RST라는 답을 받은 즉시 실패이고, timed out은 SYN이나 그 답이 버려져 재전송을 되풀이하다 포기한 것이라, 실패하는 모양과 걸린 시간이 볼 곳을 가른다는 구분입니다.",
+      "refused는 SYN이 상대에 닿아 RST라는 답을 받은 즉시 실패이고, timed out은 SYN이나 그 답이 버려져 재전송을 되풀이하다 포기한 것이라, 실패하는 모양과 걸린 시간이 볼 곳을 가른다는 구분이다.",
     canonicalHref: "/cs/cloud/network-fault-isolation#syn-rst",
   },
   "pmtud-black-hole-mss-clamp": {
@@ -45096,7 +45096,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "PMTUD 블랙홀과 MSS 고쳐 쓰기",
     aliases: ["PMTUD black hole and MSS clamping"],
     definition:
-      "길 중간의 MTU가 양 끝보다 작은데 그 사실을 알리는 ICMP가 막히면 연결과 작은 패킷은 지나가고 꽉 찬 패킷만 사라지며, ICMP를 허용하거나 SYN의 MSS를 좁은 구간에 맞게 고쳐 써서 푼다는 원리입니다.",
+      "길 중간의 MTU가 양 끝보다 작은데 그 사실을 알리는 ICMP가 막히면 연결과 작은 패킷은 지나가고 꽉 찬 패킷만 사라지며, ICMP를 허용하거나 SYN의 MSS를 좁은 구간에 맞게 고쳐 써서 푼다는 원리다.",
     canonicalHref: "/cs/cloud/network-fault-isolation#mtu",
   },
   "packet-capture-point-bisection": {
@@ -45106,7 +45106,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "캡처 위치를 반씩 갈라 사라진 구간 찾기",
     aliases: ["Packet capture point bisection"],
     definition:
-      "양 끝에서 같은 패킷을 동시에 잡아 보냄과 받음을 맞추고, 안 맞으면 중간 장비의 앞과 뒤에서 다시 잡아 패킷이 사라진 장비 하나로 좁히는 캡처 배치 방법입니다.",
+      "양 끝에서 같은 패킷을 동시에 잡아 보냄과 받음을 맞추고, 안 맞으면 중간 장비의 앞과 뒤에서 다시 잡아 패킷이 사라진 장비 하나로 좁히는 캡처 배치 방법이다.",
     canonicalHref: "/cs/cloud/network-fault-isolation#capture",
   },
   "traceroute-ttl-hop-loss-reading": {
@@ -45116,7 +45116,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "TTL 경로 추적과 줄별 손실 읽는 법",
     aliases: ["Traceroute TTL probing and per-hop loss reading"],
     definition:
-      "TTL을 하나씩 늘려 시간 초과 ICMP의 보낸 주소로 경로를 그리고, 줄별 손실은 마지막 줄부터 읽어 끝까지 이어지는 손실만 실제 손실로 보는 판독 규칙입니다.",
+      "TTL을 하나씩 늘려 시간 초과 ICMP의 보낸 주소로 경로를 그리고, 줄별 손실은 마지막 줄부터 읽어 끝까지 이어지는 손실만 실제 손실로 보는 판독 규칙이다.",
     canonicalHref: "/cs/cloud/network-fault-isolation#traceroute",
   },
   "tool-description-as-prompt": {
@@ -47952,7 +47952,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "놓이는 자리가 정하는 스위치 포트 구성",
     aliases: ["Switch role decides port profile"],
     definition:
-      "데이터센터 스위치는 거의 전부 L3까지 처리하므로 스위치인지 라우터인지보다 관리망, 리프, 스파인, AI 백엔드, 경계 중 어느 자리에 놓이는지가 포트 모양, 속도, 버퍼, 표의 크기를 거의 정한다는 구분입니다. 통계의 많이 팔리는 급과 내 랙에 맞는 급은 다를 수 있습니다.",
+      "데이터센터 스위치는 거의 전부 L3까지 처리하므로 스위치인지 라우터인지보다 관리망, 리프, 스파인, AI 백엔드, 경계 중 어느 자리에 놓이는지가 포트 모양, 속도, 버퍼, 표의 크기를 거의 정한다는 구분이다. 통계의 많이 팔리는 급과 내 랙에 맞는 급은 다를 수 있다.",
     canonicalHref: "/cs/cloud/dc-network-equipment-field-guide#slots",
   },
   "dceq-datasheet-six-lines": {
@@ -47962,7 +47962,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "스위치 데이터시트 여섯 줄 읽기와 라이선스 등급",
     aliases: ["Reading six datasheet lines of a switch"],
     definition:
-      "처리 용량, 패킷 버퍼, 경로·MAC 표, 전력(표준과 최대), 냉각 방향, 포트 구성의 여섯 줄을 먼저 읽고, 같은 하드웨어의 기능을 여는 라이선스 등급을 따로 확인하는 방법입니다. 냉각 방향은 본체가 아닌 주문 번호 끝 글자에서 정해져 가장 싸게 틀립니다.",
+      "처리 용량, 패킷 버퍼, 경로·MAC 표, 전력(표준과 최대), 냉각 방향, 포트 구성의 여섯 줄을 먼저 읽고, 같은 하드웨어의 기능을 여는 라이선스 등급을 따로 확인하는 방법이다. 냉각 방향은 본체가 아닌 주문 번호 끝 글자에서 정해져 가장 싸게 틀린다.",
     canonicalHref: "/cs/cloud/dc-network-equipment-field-guide#switch-specs",
   },
   "dceq-merchant-silicon-same-chip-price-gap": {
@@ -47972,7 +47972,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "머천트 실리콘과 같은 칩 다른 상표의 값 차이",
     aliases: ["Merchant silicon and same-chip price gap"],
     definition:
-      "스위치 칩을 여러 장비 회사가 사서 쓰므로 같은 포트 구성의 장비는 같은 급 칩을 쓰고, 값 차이는 하드웨어가 아니라 NOS, 지원, 보증, 유통에 붙는다는 관점입니다. 화이트박스는 본체가 싼 대신 그 차액이 NOS와 운영 인력으로 옮겨 가며, 같은 칩이어도 버퍼와 부하 분산 기능은 NOS가 열어 동작이 같다는 보장은 없습니다.",
+      "스위치 칩을 여러 장비 회사가 사서 쓰므로 같은 포트 구성의 장비는 같은 급 칩을 쓰고, 값 차이는 하드웨어가 아니라 NOS, 지원, 보증, 유통에 붙는다는 관점이다. 화이트박스는 본체가 싼 대신 그 차액이 NOS와 운영 인력으로 옮겨 가며, 같은 칩이어도 버퍼와 부하 분산 기능은 NOS가 열어 동작이 같다는 보장은 없다.",
     canonicalHref: "/cs/cloud/dc-network-equipment-field-guide#silicon",
   },
   "dceq-model-name-port-letters": {
@@ -47982,7 +47982,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "주문 번호의 포트 글자와 냉각 방향 읽기",
     aliases: ["Decoding switch part numbers"],
     definition:
-      "주문 번호를 계열·세대·포트 구성·냉각 방향 조각으로 나눠, Y는 25G, C는 100G, D는 400G처럼 공급자가 달라도 겹치는 포트 글자로 48×25G + 8×100G 같은 구성을 읽는 방법입니다. 방향 이름(F·R, PI·PE, AFO·AFI, FB·BF)은 공급자마다 달라 찬 통로 기준으로 다시 맞춥니다.",
+      "주문 번호를 계열·세대·포트 구성·냉각 방향 조각으로 나눠, Y는 25G, C는 100G, D는 400G처럼 공급자가 달라도 겹치는 포트 글자로 48×25G + 8×100G 같은 구성을 읽는 방법이다. 방향 이름(F·R, PI·PE, AFO·AFI, FB·BF)은 공급자마다 달라 찬 통로 기준으로 다시 맞춘다.",
     canonicalHref: "/cs/cloud/dc-network-equipment-field-guide#model-names",
   },
   "dceq-route-capacity-hardware-vs-license": {
@@ -47992,7 +47992,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "인터넷 전체 경로표 수용량의 하드웨어 상한과 라이선스 상한",
     aliases: ["Full-table route capacity: hardware vs license cap"],
     definition:
-      "전체 인터넷 경로표를 받는 경계 장비는 하드웨어가 담는 경로 수와 라이선스가 허락하는 경로 수 중 작은 쪽이 실제 상한이고, 2026-12-25 한 관측점의 IPv4 활성 경로 약 110만 대비 여유는 (상한 − 110만) ÷ 상한으로 계산한다는 기준입니다.",
+      "전체 인터넷 경로표를 받는 경계 장비는 하드웨어가 담는 경로 수와 라이선스가 허락하는 경로 수 중 작은 쪽이 실제 상한이고, 2026-12-25 한 관측점의 IPv4 활성 경로 약 110만 대비 여유는 (상한 − 110만) ÷ 상한으로 계산한다는 기준이다.",
     canonicalHref: "/cs/cloud/dc-network-equipment-field-guide#edge-router",
   },
   "dceq-firewall-threat-line-and-subscription": {
@@ -48002,7 +48002,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "방화벽 데이터시트의 위협 방어 줄과 구독 비중",
     aliases: ["Firewall threat-protection line and subscription share"],
     definition:
-      "방화벽 맨 윗줄 처리량은 검사를 거의 안 한 값이라 IPS, 앱 제어, 악성코드 검사를 켠 위협 방어 줄(예: 39에서 6 Gbps)로 용량을 잡고 같은 줄끼리만 공급자를 비교하며, 본체 값 외에 해마다 청구되는 구독이 5년 묶음에서 본체의 약 4배까지 커진다는 점을 함께 보는 기준입니다.",
+      "방화벽 맨 윗줄 처리량은 검사를 거의 안 한 값이라 IPS, 앱 제어, 악성코드 검사를 켠 위협 방어 줄(예: 39에서 6 Gbps)로 용량을 잡고 같은 줄끼리만 공급자를 비교하며, 본체 값 외에 해마다 청구되는 구독이 5년 묶음에서 본체의 약 4배까지 커진다는 점을 함께 보는 기준이다.",
     canonicalHref: "/cs/cloud/dc-network-equipment-field-guide#firewall-numbers",
   },
   "dceq-optics-cost-scales-with-links": {
@@ -48012,7 +48012,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "선 수에 비례하는 광 모듈 비용과 정품·호환·구리 배수",
     aliases: ["Optics cost scales with link count"],
     definition:
-      "광 모듈은 선 하나에 양끝 둘이 들어 800G 64포트 스위치 한 대를 광으로 채우면 64 + 128 = 192개가 필요하고, 같은 값 비교에서 상표 광은 스위치의 약 4.9배, 호환 광은 약 0.9배, 구리 분기는 0.1~0.6배라서 케이블 예산이 랙 배치로 정해진다는 계산입니다. 일반 25G 랙에서는 본체가 합의 약 60%입니다.",
+      "광 모듈은 선 하나에 양끝 둘이 들어 800G 64포트 스위치 한 대를 광으로 채우면 64 + 128 = 192개가 필요하고, 같은 값 비교에서 상표 광은 스위치의 약 4.9배, 호환 광은 약 0.9배, 구리 분기는 0.1~0.6배라서 케이블 예산이 랙 배치로 정해진다는 계산이다. 일반 25G 랙에서는 본체가 합의 약 60%다.",
     canonicalHref: "/cs/cloud/dc-network-equipment-field-guide#rack-math",
   },
   "dceq-price-kinds-and-public-minimum-discount": {
@@ -48022,7 +48022,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "가격의 네 종류와 공개된 최소 할인",
     aliases: ["Four price kinds and public minimum discount"],
     definition:
-      "같은 장비를 정가, 판매점 표시가, 호환 제품, 중고·리퍼 네 가지 값으로 부르며, 공개 근거가 있는 할인은 한 공공 협동 계약의 최소 35%처럼 하한뿐이어서 실제 견적 폭은 확정할 수 없다는 구분입니다. 모든 값은 확인일이 지나면 메모리와 광 부품 요인으로 움직입니다.",
+      "같은 장비를 정가, 판매점 표시가, 호환 제품, 중고·리퍼 네 가지 값으로 부르며, 공개 근거가 있는 할인은 한 공공 협동 계약의 최소 35%처럼 하한뿐이어서 실제 견적 폭은 확정할 수 없다는 구분이다. 모든 값은 확인일이 지나면 메모리와 광 부품 요인으로 움직인다.",
     canonicalHref: "/cs/cloud/dc-network-equipment-field-guide#price-kinds",
   },
   "device-three-address-views": {
@@ -51562,7 +51562,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "광 모듈 거리 코드와 커넥터·연마 읽기",
     aliases: ["Reading optical reach codes and connectors"],
     definition:
-      "QDD-400G-DR4-S 같은 모듈 이름에서 거리 글자(SR, DR, FR, LR)와 레인 수로 도달 거리와 광섬유 종류를 읽고, 병렬형은 MPO, 파장 다중형은 LC 2심, APC를 요구하는 모듈에는 APC 패치 코드를 맞추는 방법입니다. 거리 숫자는 허용 손실을 넘지 않을 때만 닿는 조건부 값입니다.",
+      "QDD-400G-DR4-S 같은 모듈 이름에서 거리 글자(SR, DR, FR, LR)와 레인 수로 도달 거리와 광섬유 종류를 읽고, 병렬형은 MPO, 파장 다중형은 LC 2심, APC를 요구하는 모듈에는 APC 패치 코드를 맞추는 방법이다. 거리 숫자는 허용 손실을 넘지 않을 때만 닿는 조건부 값이다.",
     canonicalHref: "/cs/cloud/optics-cabling-field-guide#reach-code",
   },
   "occ-link-loss-budget": {
@@ -51572,7 +51572,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "광 링크 손실 예산과 연결점 한계",
     aliases: ["Optical link loss budget"],
     definition:
-      "송신 최소 세기에서 수신 최소 세기를 빼 허용 손실을 얻고(DR4 -2.9 - (-5.9) = 3 dB), 거기서 광섬유 손실과 연결점 손실을 뺀 남는 값으로 패치 패널을 몇 번 거칠 수 있는지 판정하는 계산입니다. 광섬유 0.4 dB/km와 연결점 0.5 dB는 설명용 가정입니다.",
+      "송신 최소 세기에서 수신 최소 세기를 빼 허용 손실을 얻고(DR4 -2.9 - (-5.9) = 3 dB), 거기서 광섬유 손실과 연결점 손실을 뺀 남는 값으로 패치 패널을 몇 번 거칠 수 있는지 판정하는 계산이다. 광섬유 0.4 dB/km와 연결점 0.5 dB는 설명용 가정이다.",
     canonicalHref: "/cs/cloud/optics-cabling-field-guide#link-budget",
   },
   "occ-cable-class-by-length": {
@@ -51582,7 +51582,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "경로 길이로 고르는 DAC·AEC·AOC·모듈",
     aliases: ["Choosing DAC, AEC, AOC by run length"],
     definition:
-      "선 길이를 수직·가로·여유 구간의 합으로 재고 규격 길이로 올린 뒤, 수동 구리 DAC는 3m까지, AEC는 5m 안팎(판매 목록), AOC는 30m까지, 그 위는 모듈과 광섬유로 고르며 링크당 전력(DAC 3W, AOC 24W)을 열 전체로 더해 비교하는 방법입니다.",
+      "선 길이를 수직·가로·여유 구간의 합으로 재고 규격 길이로 올린 뒤, 수동 구리 DAC는 3m까지, AEC는 5m 안팎(판매 목록), AOC는 30m까지, 그 위는 모듈과 광섬유로 고르며 링크당 전력(DAC 3W, AOC 24W)을 열 전체로 더해 비교하는 방법이다.",
     canonicalHref: "/cs/cloud/optics-cabling-field-guide#copper-ladder",
   },
   "occ-breakout-lane-split": {
@@ -51592,7 +51592,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "분기 케이블과 레인 나누기",
     aliases: ["Breakout cable and lane split"],
     definition:
-      "QSFP-DD 400G 포트의 50G 레인 여덟 개를 100G 넷(레인 둘씩)이나 200G 둘(레인 넷씩)로 가르거나 800G를 400G 둘로 쪼개 스위치 포트 수를 서버 포트 수로 바꾸는 방법입니다. 파장을 섞는 FR4·LR4는 가닥이 갈라져 있지 않아 이 방식으로 못 가르며 분기 모드 설정 조건은 NOS 문서로 확인합니다.",
+      "QSFP-DD 400G 포트의 50G 레인 여덟 개를 100G 넷(레인 둘씩)이나 200G 둘(레인 넷씩)로 가르거나 800G를 400G 둘로 쪼개 스위치 포트 수를 서버 포트 수로 바꾸는 방법이다. 파장을 섞는 FR4·LR4는 가닥이 갈라져 있지 않아 이 방식으로 못 가르며, 분기 모드 설정 조건은 NOS 문서로 확인한다.",
     canonicalHref: "/cs/cloud/optics-cabling-field-guide#breakout",
   },
   "occ-third-party-optics-two-questions": {
@@ -51602,7 +51602,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "호환 광의 동작 질문과 지원 질문",
     aliases: ["Third-party optics: works vs supported"],
     definition:
-      "호환 모듈이 싸다는 사실 위에서 스위치가 받아 링크를 올리는지와 문제가 났을 때 공급자가 지원하는지를 따로 묻는 구분입니다. 한 공급자의 문서는 서드파티 모듈을 지원하지 않고 장비 손상 책임을 사용자에게 둔다고 적었으며, 동작은 모델·버전 조합과 한 대 시험으로 확인합니다.",
+      "호환 모듈이 싸다는 사실 위에서 스위치가 받아 링크를 올리는지와 문제가 났을 때 공급자가 지원하는지를 따로 묻는 구분이다. 한 공급자의 문서는 서드파티 모듈을 지원하지 않고 장비 손상 책임을 사용자에게 둔다고 적었으며, 동작은 모델·버전 조합과 한 대 시험으로 확인한다.",
     canonicalHref: "/cs/cloud/optics-cabling-field-guide#compat",
   },
   "occ-optics-price-axes": {
@@ -51612,7 +51612,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "속도·거리·구리 축으로 보는 광 값의 배수",
     aliases: ["Optics price multiples by speed, reach and copper"],
     definition:
-      "같은 규격의 상표 표시가 대 호환 표시가 배수가 속도가 오르면 줄고(25G SR 50~90배에서 800G SR8 약 4배), 상표 안에서 거리를 늘리면 1.4~1.9배에 그치며, 구리 DAC는 호환 배수가 9~15배라서 랙 안은 구리, 랙 밖은 광이 기본이 된다는 판독입니다. 값은 2026-12-25 하루의 표시가 배수입니다.",
+      "같은 규격의 상표 표시가 대 호환 표시가 배수가 속도가 오르면 줄고(25G SR 50~90배에서 800G SR8 약 4배), 상표 안에서 거리를 늘리면 1.4~1.9배에 그치며, 구리 DAC는 호환 배수가 9~15배라서 랙 안은 구리, 랙 밖은 광이 기본이 된다는 판독이다. 값은 2026-12-25 하루의 표시가 배수다.",
     canonicalHref: "/cs/cloud/optics-cabling-field-guide#price-distance",
   },
   "occ-console-oob-path": {
@@ -51622,7 +51622,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "콘솔 서버와 대역 외 관리 길",
     aliases: ["Console server and out-of-band path"],
     definition:
-      "운영 망이 죽어도 직렬 콘솔 포트를 모아 별도 관리망으로 여는 콘솔 서버와 서버 BMC를 받는 1G 관리 스위치, 선택 사양의 LTE를 한 줄로 잇는 길입니다. 직렬 포트 수요는 랙당 장비 수로, 대수는 직렬 24개 단위로 올림해 정합니다.",
+      "운영 망이 죽어도 직렬 콘솔 포트를 모아 별도 관리망으로 여는 콘솔 서버와 서버 BMC를 받는 1G 관리 스위치, 선택 사양의 LTE를 한 줄로 잇는 길이다. 직렬 포트 수요는 랙당 장비 수로, 대수는 직렬 24개 단위로 올림해 정한다.",
     canonicalHref: "/cs/cloud/optics-cabling-field-guide#console-oob",
   },
   "lora-rank-scale-coupling": {
@@ -96099,49 +96099,49 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "kubernetes-packet-boundary-ledger",
     relation: "extends",
     reason:
-      "Desired state에서 Ready endpoint까지의 control-plane 전환을 이해한 뒤 실제 client 연결의 주소·route·policy·socket 증거까지 진단 범위를 확장합니다.",
+      "Desired state에서 Ready endpoint까지의 control-plane 전환을 이해한 뒤 실제 client 연결의 주소·route·policy·socket 증거까지 진단 범위를 확장한다.",
   },
   {
     from: "kubernetes-packet-boundary-ledger",
     to: "kubernetes-service-backend-translation",
     relation: "prerequisite",
     reason:
-      "한 연결의 입력·출력 tuple을 경계별로 기록해야 Service VIP가 실제 backend Pod IP로 바뀌는 순간과 구현 mode를 분리할 수 있습니다.",
+      "한 연결의 입력·출력 tuple을 경계별로 기록해야 Service VIP가 실제 backend Pod IP로 바뀌는 순간과 구현 mode를 분리할 수 있다.",
   },
   {
     from: "kubernetes-service-backend-translation",
     to: "calico-routing-encapsulation-decision",
     relation: "prerequisite",
     reason:
-      "Service가 선택한 실제 Pod IP가 정해져야 같은 node route, direct route, IP-in-IP 또는 VXLAN 가운데 목적지 node로 가는 경로를 고를 수 있습니다.",
+      "Service가 선택한 실제 Pod IP가 정해져야 같은 node route, direct route, IP-in-IP 또는 VXLAN 가운데 목적지 node로 가는 경로를 고를 수 있다.",
   },
   {
     from: "calico-routing-encapsulation-decision",
     to: "kubernetes-policy-dataplane-separation",
     relation: "prerequisite",
     reason:
-      "Packet이 지나는 interface·route·tunnel을 알아야 NetworkPolicy 선언이 실제 어느 host hook과 dataplane state에서 집행되는지 검증할 수 있습니다.",
+      "Packet이 지나는 interface·route·tunnel을 알아야 NetworkPolicy 선언이 실제 어느 host hook과 dataplane state에서 집행되는지 검증할 수 있다.",
   },
   {
     from: "kubernetes-policy-dataplane-separation",
     to: "kubernetes-first-failed-transition-diagnosis",
     relation: "extends",
     reason:
-      "Object condition 중심의 first-failure 진단을 새 연결의 allow·deny 결과와 kernel dataplane evidence까지 확장합니다.",
+      "Object condition 중심의 first-failure 진단을 새 연결의 allow·deny 결과와 kernel dataplane evidence까지 확장한다.",
   },
   {
     from: "kubernetes-reconciliation-request-path",
     to: "kubernetes-first-failed-transition-diagnosis",
     relation: "prerequisite",
     reason:
-      "Desired state에서 Ready endpoint까지의 정상 전환을 알아야 condition·event가 가리키는 첫 실패 owner를 고를 수 있습니다.",
+      "Desired state에서 Ready endpoint까지의 정상 전환을 알아야 condition·event가 가리키는 첫 실패 owner를 고를 수 있다.",
   },
   {
     from: "kubernetes-first-failed-transition-diagnosis",
     to: "cka-lab-evidence-loop",
     relation: "prerequisite",
     reason:
-      "증상에서 첫 실패 전환과 acceptance까지 좁히는 절차가 있어야 CKA 영역을 명령 목록이 아닌 반복 가능한 장애 lab으로 바꿀 수 있습니다.",
+      "증상에서 첫 실패 전환과 acceptance까지 좁히는 절차가 있어야 CKA 영역을 명령 목록이 아닌 반복 가능한 장애 lab으로 바꿀 수 있다.",
   },
   {
     from: "lora-trainable-scope-contract",
@@ -97012,28 +97012,28 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "kubernetes-reconciliation-request-path",
     relation: "extends",
     reason:
-      "부모 지도의 다섯 단계를 checkout Pod 하나의 condition·Event·log와 사용자 요청까지 구체적으로 추적합니다.",
+      "부모 지도의 다섯 단계를 checkout Pod 하나의 condition·Event·log와 사용자 요청까지 구체적으로 추적한다.",
   },
   {
     from: "kubernetes-three-layer-model",
     to: "kubernetes-operations-question-map",
     relation: "produces",
     reason:
-      "API 리소스와 실행 프로그램의 경계를 실제 Pod 여정의 다섯 단계와 단계별 확대 글로 바꿉니다.",
+      "API 리소스와 실행 프로그램의 경계를 실제 Pod 여정의 다섯 단계와 단계별 확대 글로 바꾼다.",
   },
   {
     from: "kubernetes-operations-question-map",
     to: "kubernetes-failure-story-index",
     relation: "extends",
     reason:
-      "공개 장애 여섯 건을 같은 실행 경로에 놓아 어느 단계의 개념이 비어 있었는지 확인합니다.",
+      "공개 장애 여섯 건을 같은 실행 경로에 놓아 어느 단계의 개념이 비어 있었는지 확인한다.",
   },
   {
     from: "kubernetes-failure-story-index",
     to: "golden-signals-symptom-cause",
     relation: "produces",
     reason:
-      "증상이 같아도 원인 개념이 다르다는 색인의 결론이 증상 경보·원인 지표 분리의 근거가 됩니다.",
+      "증상이 같아도 원인 개념이 다르다는 색인의 결론이 증상 경보·원인 지표 분리의 근거가 된다.",
   },
   {
     from: "kubernetes-three-layer-model",
@@ -97042,58 +97042,58 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     reason:
       "부모 지도에서 kubelet 실행 단계까지 이해한 뒤, requests·limits가 Node의 cgroup 값으로 바뀌는 내부를 확대한다.",
   },
-  { from: "kubernetes-reconciliation-request-path", to: "kubernetes-deployment-replicaset-pod-layers", relation: "prerequisite", reason: "요청 경로 글이 보여 준 '목표와 차이를 줄인다' 한 문단을 세 층과 ownerReferences로 펼칩니다." },
-  { from: "kubernetes-deployment-replicaset-pod-layers", to: "kubernetes-rolling-update-fenceposts", relation: "prerequisite", reason: "두 ReplicaSet 사이 배분을 움직이는 상한·하한이 롤아웃 사다리를 만듭니다." },
-  { from: "kubernetes-controller-reconcile-level-triggered", to: "kubernetes-deployment-replicaset-pod-layers", relation: "extends", reason: "ReplicaSet의 diff 계산이 level-triggered reconcile의 가장 작은 예입니다." },
-  { from: "kubernetes-deployment-replicaset-pod-layers", to: "kubernetes-replicaset-owner-adopt-release", relation: "extends", reason: "ownerReferences와 selector의 조합이 adopt·release 네 갈래를 정합니다." },
-  { from: "kubernetes-controller-reconcile-level-triggered", to: "kubernetes-job-backoff-limit", relation: "extends", reason: "Job은 같은 reconcile 모양에 실패 수와 지수 지연을 더한 두 층 컨트롤러입니다." },
-  { from: "kubernetes-rolling-update-fenceposts", to: "kubernetes-progress-deadline-condition", relation: "produces", reason: "사다리가 10분 동안 멈추면 조건만 적히고 되돌리는 것은 운영자 몫입니다." },
-  { from: "kubernetes-reconciliation-request-path", to: "kubernetes-scheduler-filter-score-bind", relation: "prerequisite", reason: "요청 경로 글의 'scheduler가 binding을 기록한다' 책임 경계를 Filter·Score·Bind 세 단계와 원문으로 펼칩니다." },
-  { from: "kubernetes-scheduler-filter-score-bind", to: "kubelet-pod-watch-node-name", relation: "produces", reason: "Bind가 채운 spec.nodeName이 kubelet의 field selector에 걸려 Pod가 노드에 나타납니다." },
-  { from: "kubelet-pod-watch-node-name", to: "kubernetes-node-heartbeat-lease-status", relation: "extends", reason: "kubelet은 Pod 상태뿐 아니라 자기 노드의 Lease와 status도 씁니다." },
-  { from: "kubernetes-node-heartbeat-lease-status", to: "kubernetes-node-monitor-grace-unknown", relation: "prerequisite", reason: "Lease 갱신이 멈춘 뒤 probe + 50초가 Unknown 판정의 기준입니다." },
-  { from: "kubernetes-node-monitor-grace-unknown", to: "kubernetes-taint-based-eviction-toleration-seconds", relation: "produces", reason: "Unknown이 unreachable NoExecute taint가 되고 기본 toleration 300초가 흐르기 시작합니다." },
-  { from: "kubernetes-taint-based-eviction-toleration-seconds", to: "kubernetes-node-eviction-rate-limits", relation: "extends", reason: "노드가 여럿 죽으면 toleration이 끝나도 축출 속도 제한이 걸리거나 멈춥니다." },
-  { from: "kubernetes-taint-based-eviction-toleration-seconds", to: "kubernetes-deployment-replicaset-pod-layers", relation: "produces", reason: "삭제된 Pod는 ReplicaSet의 diff −1이 되어 새 Pod가 다른 노드에 생깁니다. 옮긴 것이 아니라 새 Pod입니다." },
-  { from: "kubernetes-reconciliation-request-path", to: "scheduler-requests-sum-fit", relation: "prerequisite", reason: "Pod spec의 requests가 API 서버를 거쳐 scheduler에 닿는 경로를 알아야 fit 판정의 입력이 보입니다." },
-  { from: "kubernetes-node-allocatable", to: "scheduler-requests-sum-fit", relation: "prerequisite", reason: "fit 판정의 상한이 Allocatable이므로 Capacity − 예약 − eviction 하한을 먼저 계산해야 합니다." },
+  { from: "kubernetes-reconciliation-request-path", to: "kubernetes-deployment-replicaset-pod-layers", relation: "prerequisite", reason: "요청 경로 글이 보여 준 '목표와 차이를 줄인다' 한 문단을 세 층과 ownerReferences로 펼친다." },
+  { from: "kubernetes-deployment-replicaset-pod-layers", to: "kubernetes-rolling-update-fenceposts", relation: "prerequisite", reason: "두 ReplicaSet 사이 배분을 움직이는 상한·하한이 롤아웃 사다리를 만든다." },
+  { from: "kubernetes-controller-reconcile-level-triggered", to: "kubernetes-deployment-replicaset-pod-layers", relation: "extends", reason: "ReplicaSet의 diff 계산은 level-triggered reconcile의 가장 작은 예다." },
+  { from: "kubernetes-deployment-replicaset-pod-layers", to: "kubernetes-replicaset-owner-adopt-release", relation: "extends", reason: "ownerReferences와 selector의 조합이 adopt·release 네 갈래를 정한다." },
+  { from: "kubernetes-controller-reconcile-level-triggered", to: "kubernetes-job-backoff-limit", relation: "extends", reason: "Job은 같은 reconcile 모양에 실패 수와 지수 지연을 더한 두 층 컨트롤러다." },
+  { from: "kubernetes-rolling-update-fenceposts", to: "kubernetes-progress-deadline-condition", relation: "produces", reason: "사다리가 10분 동안 멈추면 조건만 적히고, 되돌리는 것은 운영자 몫이다." },
+  { from: "kubernetes-reconciliation-request-path", to: "kubernetes-scheduler-filter-score-bind", relation: "prerequisite", reason: "요청 경로 글의 'scheduler가 binding을 기록한다'는 책임 경계를 Filter·Score·Bind 세 단계와 원문으로 펼친다." },
+  { from: "kubernetes-scheduler-filter-score-bind", to: "kubelet-pod-watch-node-name", relation: "produces", reason: "Bind가 채운 spec.nodeName이 kubelet의 field selector에 걸려 Pod가 노드에 나타난다." },
+  { from: "kubelet-pod-watch-node-name", to: "kubernetes-node-heartbeat-lease-status", relation: "extends", reason: "kubelet은 Pod 상태뿐 아니라 자기 노드의 Lease와 status도 쓴다." },
+  { from: "kubernetes-node-heartbeat-lease-status", to: "kubernetes-node-monitor-grace-unknown", relation: "prerequisite", reason: "Lease 갱신이 멈춘 뒤 probe + 50초가 Unknown 판정의 기준이다." },
+  { from: "kubernetes-node-monitor-grace-unknown", to: "kubernetes-taint-based-eviction-toleration-seconds", relation: "produces", reason: "Unknown이 unreachable NoExecute taint가 되고 기본 toleration 300초가 흐르기 시작한다." },
+  { from: "kubernetes-taint-based-eviction-toleration-seconds", to: "kubernetes-node-eviction-rate-limits", relation: "extends", reason: "노드가 여럿 죽으면 toleration이 끝나도 축출 속도 제한이 걸리거나 축출이 멈춘다." },
+  { from: "kubernetes-taint-based-eviction-toleration-seconds", to: "kubernetes-deployment-replicaset-pod-layers", relation: "produces", reason: "삭제된 Pod는 ReplicaSet의 diff −1이 되어 새 Pod가 다른 노드에 생긴다. 옮긴 것이 아니라 새 Pod다." },
+  { from: "kubernetes-reconciliation-request-path", to: "scheduler-requests-sum-fit", relation: "prerequisite", reason: "Pod spec의 requests가 API 서버를 거쳐 scheduler에 닿는 경로를 알아야 fit 판정의 입력이 보인다." },
+  { from: "kubernetes-node-allocatable", to: "scheduler-requests-sum-fit", relation: "prerequisite", reason: "fit 판정의 상한이 Allocatable이므로 Capacity − 예약 − eviction 하한을 먼저 계산해야 한다." },
   { from: "linux-cgroup-resource-budget", to: "cpu-limit-cfs-quota-throttling", relation: "prerequisite", reason: "cgroup이 프로세스 집합의 CPU·메모리를 세고 제한한다는 바닥 위에서 kubelet이 cpu.max·memory.max를 쓴다." },
   { from: "kubernetes-qos-class-rules", to: "kubelet-qos-oom-score-adj", relation: "produces", reason: "QoS class가 kubelet이 쓰는 oom_score_adj(−997·Burstable 식·1000)의 입력이다." },
   { from: "memory-limit-reactive-oom", to: "memcg-memory-max-oom", relation: "extends", reason: "limit이 memory.max가 된 뒤의 청구·회수·16회 재시도·cgroup OOM은 리눅스 메모리 글이 끝까지 계산한다." },
   { from: "memory-limit-reactive-oom", to: "oom-kill-exit-137-evidence", relation: "produces", reason: "OOMKilled·137의 뜻과 증거 세 곳은 같은 SIGKILL 종료의 기록이다." },
-  { from: "node-pressure-eviction-order", to: "kubernetes-node-allocatable", relation: "extends", reason: "eviction 하한이 Allocatable에서 빠지는 몫이자 eviction을 시작하는 기준입니다." },
-  { from: "cpu-limit-cfs-quota-throttling", to: "kubelet-probe-defaults-restart-window", relation: "produces", reason: "100ms 주기의 87.5ms 멈춤이 겹치면 probe timeoutSeconds 1초를 넘겨 재시작으로 이어집니다." },
-  { from: "limitrange-resourcequota-admission", to: "kubernetes-event-ttl-aggregation", relation: "produces", reason: "quota 거절은 Pod가 아니라 ReplicaSet의 FailedCreate event에 남으므로 소유자 사슬별 event 읽기가 필요합니다." },
-  { from: "kubernetes-first-failed-transition-diagnosis", to: "pod-pending-unscheduled-vs-container-creating", relation: "extends", reason: "전환 순서대로 첫 실패를 찾는 방법을 Pending의 두 갈래(NODE 열 유무)로 구체화합니다." },
-  { from: "scheduler-requests-sum-fit", to: "pod-pending-unscheduled-vs-container-creating", relation: "produces", reason: "requests 합이 Allocatable을 넘으면 미배치 Pending과 FailedScheduling event가 됩니다." },
-  { from: "pod-status-reason-vs-phase", to: "crashloopbackoff-exponential-clock", relation: "prerequisite", reason: "CrashLoopBackOff가 Waiting reason이라는 자리를 알아야 그 단어가 '대기 중' 표시임이 보입니다." },
+  { from: "node-pressure-eviction-order", to: "kubernetes-node-allocatable", relation: "extends", reason: "eviction 하한이 Allocatable에서 빠지는 몫이자 eviction을 시작하는 기준이다." },
+  { from: "cpu-limit-cfs-quota-throttling", to: "kubelet-probe-defaults-restart-window", relation: "produces", reason: "100ms 주기의 87.5ms 멈춤이 겹치면 probe timeoutSeconds 1초를 넘겨 재시작으로 이어진다." },
+  { from: "limitrange-resourcequota-admission", to: "kubernetes-event-ttl-aggregation", relation: "produces", reason: "quota 거절은 Pod가 아니라 ReplicaSet의 FailedCreate event에 남으므로 소유자 사슬별 event 읽기가 필요하다." },
+  { from: "kubernetes-first-failed-transition-diagnosis", to: "pod-pending-unscheduled-vs-container-creating", relation: "extends", reason: "전환 순서대로 첫 실패를 찾는 방법을 Pending의 두 갈래(NODE 열 유무)로 구체화한다." },
+  { from: "scheduler-requests-sum-fit", to: "pod-pending-unscheduled-vs-container-creating", relation: "produces", reason: "requests 합이 Allocatable을 넘으면 미배치 Pending과 FailedScheduling event가 된다." },
+  { from: "pod-status-reason-vs-phase", to: "crashloopbackoff-exponential-clock", relation: "prerequisite", reason: "CrashLoopBackOff가 Waiting reason이라는 자리를 알아야 그 단어가 '대기 중' 표시임이 보인다." },
   { from: "kubernetes-probe-semantics", to: "kubelet-probe-defaults-restart-window", relation: "prerequisite", reason: "세 probe의 질문과 action 구분 위에 기본값 1·10·1·3이 만드는 시간 창을 얹는다." },
-  { from: "kubelet-probe-defaults-restart-window", to: "liveness-dependency-restart-storm", relation: "produces", reason: "10초 × 3회 창이 공용 의존성 장애를 전 replica 동시 재시작으로 바꿉니다." },
-  { from: "crashloopbackoff-exponential-clock", to: "liveness-dependency-restart-storm", relation: "constrains", reason: "재시작마다 적용되는 backoff가 의존성 복구 뒤의 회복 속도를 정합니다." },
+  { from: "kubelet-probe-defaults-restart-window", to: "liveness-dependency-restart-storm", relation: "produces", reason: "10초 × 3회 창이 공용 의존성 장애를 전 replica 동시 재시작으로 바꾼다." },
+  { from: "crashloopbackoff-exponential-clock", to: "liveness-dependency-restart-storm", relation: "constrains", reason: "재시작마다 적용되는 backoff가 의존성 복구 뒤의 회복 속도를 정한다." },
   { from: "oom-kill-exit-137-evidence", to: "pod-status-reason-vs-phase", relation: "produces", reason: "커널 OOM의 137이 Terminated reason OOMKilled로 옮겨 적혀 STATUS 열에 나타난다." },
-  { from: "kubernetes-event-ttl-aggregation", to: "kubernetes-first-failed-transition-diagnosis", relation: "constrains", reason: "1시간 TTL·집계·spam filter가 event로 첫 실패를 찾을 수 있는 시간과 해상도를 제한합니다." },
-  { from: "kubernetes-pvc-pv-binding", to: "kubernetes-wait-for-first-consumer", relation: "prerequisite", reason: "두 포인터로 묶는다는 정의가 있어야 '언제 묶는가'를 정하는 바인딩 모드가 의미를 가집니다." },
-  { from: "kubernetes-pvc-pv-binding", to: "kubernetes-csi-attach-stage-publish", relation: "prerequisite", reason: "PVC가 PV에 묶인 뒤에야 attach·stage·publish 계단이 시작됩니다." },
-  { from: "kubernetes-csi-attach-stage-publish", to: "kubernetes-rwo-multi-attach-force-detach", relation: "produces", reason: "attach 계단의 역순(ControllerUnpublish)이 끝나지 않는 상태가 Multi-Attach이고, 6분 forceDetach가 그것을 풉니다." },
-  { from: "kubernetes-pvc-pv-binding", to: "kubernetes-pv-reclaim-policy-released", relation: "produces", reason: "PVC가 사라지면 PV의 claimRef가 가리킬 대상이 없어져 Released가 되고 reclaimPolicy가 실행됩니다." },
-  { from: "kubernetes-reconciliation-request-path", to: "kubernetes-pvc-pv-binding", relation: "prerequisite", reason: "PV 컨트롤러도 desired(PVC) vs actual(PV)을 비교해 묶는 reconcile 루프입니다." },
-  { from: "kubernetes-reconciliation-request-path", to: "kubernetes-rwo-multi-attach-force-detach", relation: "prerequisite", reason: "attach-detach 컨트롤러가 desired state(새 노드)와 actual state(옛 노드 attach)를 비교하는 것이 같은 reconcile 틀입니다." },
-  { from: "kubernetes-deployment-rollout-fenceposts", to: "kubernetes-pod-graceful-termination-race", relation: "produces", reason: "롤아웃이 옛 Pod를 삭제하는 순간마다 종료의 두 시계가 출발합니다. maxUnavailable은 동시에 죽는 개수만 줄입니다." },
-  { from: "kubernetes-pod-graceful-termination-race", to: "kubernetes-pdb-eviction-429", relation: "extends", reason: "Eviction이 허용한 삭제도 같은 종료 흐름을 밟고, 삭제 중인 Pod는 PDB의 건강 수에서 빠집니다." },
+  { from: "kubernetes-event-ttl-aggregation", to: "kubernetes-first-failed-transition-diagnosis", relation: "constrains", reason: "1시간 TTL·집계·spam filter가 event로 첫 실패를 찾을 수 있는 시간과 해상도를 제한한다." },
+  { from: "kubernetes-pvc-pv-binding", to: "kubernetes-wait-for-first-consumer", relation: "prerequisite", reason: "두 포인터로 묶는다는 정의가 있어야 '언제 묶는가'를 정하는 바인딩 모드가 의미를 가진다." },
+  { from: "kubernetes-pvc-pv-binding", to: "kubernetes-csi-attach-stage-publish", relation: "prerequisite", reason: "PVC가 PV에 묶인 뒤에야 attach·stage·publish 계단이 시작된다." },
+  { from: "kubernetes-csi-attach-stage-publish", to: "kubernetes-rwo-multi-attach-force-detach", relation: "produces", reason: "attach 계단의 역순(ControllerUnpublish)이 끝나지 않는 상태가 Multi-Attach이고, 6분 forceDetach가 그것을 푼다." },
+  { from: "kubernetes-pvc-pv-binding", to: "kubernetes-pv-reclaim-policy-released", relation: "produces", reason: "PVC가 사라지면 PV의 claimRef가 가리킬 대상이 없어져 Released가 되고 reclaimPolicy가 실행된다." },
+  { from: "kubernetes-reconciliation-request-path", to: "kubernetes-pvc-pv-binding", relation: "prerequisite", reason: "PV 컨트롤러도 desired(PVC) vs actual(PV)을 비교해 묶는 reconcile 루프다." },
+  { from: "kubernetes-reconciliation-request-path", to: "kubernetes-rwo-multi-attach-force-detach", relation: "prerequisite", reason: "attach-detach 컨트롤러가 desired state(새 노드)와 actual state(옛 노드 attach)를 비교하는 것도 같은 reconcile 틀이다." },
+  { from: "kubernetes-deployment-rollout-fenceposts", to: "kubernetes-pod-graceful-termination-race", relation: "produces", reason: "롤아웃이 옛 Pod를 삭제하는 순간마다 종료의 두 시계가 출발한다. maxUnavailable은 동시에 죽는 개수만 줄인다." },
+  { from: "kubernetes-pod-graceful-termination-race", to: "kubernetes-pdb-eviction-429", relation: "extends", reason: "Eviction이 허용한 삭제도 같은 종료 흐름을 밟고, 삭제 중인 Pod는 PDB의 건강 수에서 빠진다." },
   { from: "kubernetes-probe-semantics", to: "kubernetes-pdb-eviction-429", relation: "prerequisite", reason: "PDB의 currentHealthy는 Pod Ready 조건만 세므로 readiness probe가 가용성 판정의 입력이다." },
   { from: "kubernetes-probe-semantics", to: "kubernetes-hpa-replica-calculator", relation: "prerequisite", reason: "HPA는 Ready인 Pod의 지표만 평균에 넣고 unready Pod는 0%로 보정한다." },
   { from: "hpa-intermittent-control-loop", to: "kubernetes-hpa-replica-calculator", relation: "extends", reason: "HPA가 주기적 제어 루프라는 틀 위에 실제 계산식·tolerance·안정화 창을 채운다." },
-  { from: "kubernetes-service-backend-translation", to: "kubernetes-pod-graceful-termination-race", relation: "prerequisite", reason: "EndpointSlice가 kube-proxy 규칙으로 번역되어 각 노드에 퍼지는 경로가 있어야 전파 지연이 경쟁 조건이 되는 이유를 설명할 수 있습니다." },
-  { from: "kubernetes-reconciliation-request-path", to: "kubernetes-deployment-rollout-fenceposts", relation: "prerequisite", reason: "Deployment 컨트롤러가 새 ReplicaSet을 키우고 옛 것을 줄이는 것은 같은 reconcile 루프의 한 형태입니다." },
+  { from: "kubernetes-service-backend-translation", to: "kubernetes-pod-graceful-termination-race", relation: "prerequisite", reason: "EndpointSlice가 kube-proxy 규칙으로 번역되어 각 노드에 퍼지는 경로가 있어야, 전파 지연이 경쟁 조건이 되는 이유를 설명할 수 있다." },
+  { from: "kubernetes-reconciliation-request-path", to: "kubernetes-deployment-rollout-fenceposts", relation: "prerequisite", reason: "Deployment 컨트롤러가 새 ReplicaSet을 키우고 옛 것을 줄이는 것은 같은 reconcile 루프의 한 형태다." },
   { from: "slo-error-budget-burn-rate", to: "slo-sli-error-budget", relation: "prerequisite", reason: "LLM 서빙 글이 정의한 burn rate 비율을 이 글은 Kubernetes Service의 30일 budget 43.2분으로 다시 센다." },
-  { from: "slo-sli-error-budget", to: "burn-rate-multiwindow-alert", relation: "prerequisite", reason: "허용 실패 비율 1 − SLO가 있어야 burn rate 임계값 14.4 × 0.001을 계산할 수 있습니다." },
-  { from: "burn-rate-multiwindow-alert", to: "golden-signals-symptom-cause", relation: "extends", reason: "burn rate 경보는 증상(오류 SLI)에 거는 경보의 구체적 형태이고, 원인 지표는 Ticket·대시보드로 분리합니다." },
-  { from: "admission-webhook-failure-policy", to: "golden-signals-symptom-cause", relation: "produces", reason: "Fail 정책 webhook의 타임아웃이 'API server 쓰기 느림'이라는 증상을 만들어 증상과 원인이 두 층 떨어진 사례가 됩니다." },
-  { from: "kubernetes-version-skew-upgrade", to: "admission-webhook-failure-policy", relation: "prerequisite", reason: "업그레이드 전 확인 항목에 webhook이 새 API server의 데이터를 처리할 수 있는지가 들어 있습니다." },
-  { from: "slo-sli-error-budget", to: "kubernetes-version-skew-upgrade", relation: "prerequisite", reason: "업그레이드 같은 큰 변경은 budget이 남아 있을 때 집행한다는 error budget 정책이 순서의 전제입니다." },
-  { from: "sre-toil-kubernetes", to: "kubernetes-reconciliation-request-path", relation: "extends", reason: "반복 운영 작업을 controller 루프로 옮기는 것이 Kubernetes식 toil 제거입니다." },
-  { from: "golden-signals-symptom-cause", to: "blameless-postmortem", relation: "produces", reason: "monitoring 실패(사람이 발견)는 postmortem 작성 기준의 하나이고, 증상·원인 구분은 보고서의 근인·시스템적 원인 구분으로 이어집니다." },
-  { from: "slo-sli-error-budget", to: "blameless-postmortem", relation: "produces", reason: "postmortem의 영향 칸은 소비한 budget 비율로 적어 경보 설계와 같은 단위를 씁니다." },
+  { from: "slo-sli-error-budget", to: "burn-rate-multiwindow-alert", relation: "prerequisite", reason: "허용 실패 비율 1 − SLO가 있어야 burn rate 임계값 14.4 × 0.001을 계산할 수 있다." },
+  { from: "burn-rate-multiwindow-alert", to: "golden-signals-symptom-cause", relation: "extends", reason: "burn rate 경보는 증상(오류 SLI)에 거는 경보의 구체적 형태이고, 원인 지표는 Ticket·대시보드로 분리한다." },
+  { from: "admission-webhook-failure-policy", to: "golden-signals-symptom-cause", relation: "produces", reason: "Fail 정책 webhook의 타임아웃이 'API server 쓰기 느림'이라는 증상을 만들어 증상과 원인이 두 층 떨어진 사례가 된다." },
+  { from: "kubernetes-version-skew-upgrade", to: "admission-webhook-failure-policy", relation: "prerequisite", reason: "업그레이드 전 확인 항목에 webhook이 새 API server의 데이터를 처리할 수 있는지가 들어 있다." },
+  { from: "slo-sli-error-budget", to: "kubernetes-version-skew-upgrade", relation: "prerequisite", reason: "업그레이드 같은 큰 변경은 budget이 남아 있을 때 집행한다는 error budget 정책이 순서의 전제다." },
+  { from: "sre-toil-kubernetes", to: "kubernetes-reconciliation-request-path", relation: "extends", reason: "반복 운영 작업을 controller 루프로 옮기는 것이 Kubernetes식 toil 제거다." },
+  { from: "golden-signals-symptom-cause", to: "blameless-postmortem", relation: "produces", reason: "monitoring 실패(사람이 발견)는 postmortem 작성 기준의 하나이고, 증상·원인 구분은 보고서의 근인·시스템적 원인 구분으로 이어진다." },
+  { from: "slo-sli-error-budget", to: "blameless-postmortem", relation: "produces", reason: "postmortem의 영향 칸은 소비한 budget 비율로 적어 경보 설계와 같은 단위를 쓴다." },
   {
     from: "probe-protocol-comparability",
     to: "vision-architecture-paired-selection",
@@ -97685,13 +97685,13 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "golden-signals-symptom-cause",
     to: "oncall-page-actionability-rule",
     relation: "extends",
-    reason: "증상에 경보를 건다는 원칙에 즉시 조치 가능성을 더해 밤에 깨울 알림과 기다려도 될 알림의 경로를 나눕니다.",
+    reason: "증상에 경보를 건다는 원칙에 즉시 조치 가능성을 더해 밤에 깨울 알림과 기다려도 될 알림의 경로를 나눈다.",
   },
   {
     from: "burn-rate-multiwindow-alert",
     to: "oncall-page-actionability-rule",
     relation: "prerequisite",
-    reason: "소진율로 호출과 티켓을 나누는 경보 설계를 알아야 추세로 급한 것과 덜 급한 것을 나누는 규칙을 다른 지표에도 옮길 수 있습니다.",
+    reason: "소진율로 호출과 티켓을 나누는 경보 설계를 알아야 추세로 급한 것과 덜 급한 것을 나누는 규칙을 다른 지표에도 옮길 수 있다.",
   },
   {
     from: "oncall-page-actionability-rule",
@@ -97721,13 +97721,13 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "slo-sli-error-budget",
     to: "oncall-alert-duration-metric",
     relation: "extends",
-    reason: "겹친 경보 시간을 뺀 합을 기준 시간의 예산처럼 쓰는 설계가 허용 실패량의 생각을 경보 시간에 옮깁니다.",
+    reason: "겹친 경보 시간을 뺀 합을 기준 시간의 예산처럼 쓰는 설계가 허용 실패량의 생각을 경보 시간에 옮긴다.",
   },
   {
     from: "blameless-postmortem",
     to: "oncall-incident-command-roles",
     relation: "contrasts",
-    reason: "회고는 장애 뒤의 학습을, 역할 분리는 장애 중의 지휘를 다루므로 같은 기록을 쓰되 시점과 목적이 다릅니다.",
+    reason: "회고는 장애 뒤의 학습을, 역할 분리는 장애 중의 지휘를 다루므로 같은 기록을 쓰되 시점과 목적이 다르다.",
   },
   {
     from: "oncall-page-actionability-rule",
@@ -97805,7 +97805,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "golden-signals-symptom-cause",
     to: "aiops-role-split-analysis-agent",
     relation: "prerequisite",
-    reason: "로그와 경보가 증상 쪽에 찍힌다는 구분이 있어야 서비스 지도로 상류 원인을 거슬러 가는 조사 구조가 필요한 이유가 보입니다.",
+    reason: "로그와 경보가 증상 쪽에 찍힌다는 구분이 있어야 서비스 지도로 상류 원인을 거슬러 가는 조사 구조가 필요한 이유가 보인다.",
   },
   {
     from: "aiops-role-split-analysis-agent",
@@ -98353,90 +98353,90 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "conditional-expert-ffn", to: "moe-batch-expert-overlap", relation: "extends", reason: "토큰마다 전문가를 고르는 FFN을 배치 단위로 보면 전문가 선택의 겹침이 가중치 읽기를 바꾼다." },
   { from: "moe-total-active-parameter-ledger", to: "moe-batch-expert-overlap", relation: "contrasts", reason: "저장·활성 매개변수 장부는 토큰 하나 기준이고, 배치 안 겹침은 같은 활성 수에서도 읽는 양이 다르다는 점을 더한다." },
   { from: "mac-learning-unknown-flooding", to: "linux-veth-bridge-fdb", relation: "enables", reason: "물리 스위치의 학습·flooding 규칙을 알면, Linux bridge의 FDB가 서버 안에서 같은 규칙을 쓰는 모습을 읽을 수 있다." },
-  { from: "mac-learning-unknown-flooding", to: "vlan-access-trunk-dot1q-tag", relation: "prerequisite", reason: "flooding이 VLAN 전체에 퍼진다는 점을 알아야 VLAN이 그 퍼짐의 경계라는 설명이 성립합니다." },
-  { from: "vlan-access-trunk-dot1q-tag", to: "vlan-port-verify-save-sequence", relation: "enables", reason: "access와 trunk의 역할을 구분해야 포트의 VLAN, trunk 허용 목록, MAC 학습을 차례로 확인할 수 있습니다." },
-  { from: "vlan-access-trunk-dot1q-tag", to: "trunk-allowed-native-mismatch", relation: "prerequisite", reason: "허용 목록과 native VLAN이 무엇인지 알아야 양쪽이 어긋났을 때 버려짐과 섞임을 구분합니다." },
-  { from: "vlan-access-trunk-dot1q-tag", to: "svi-inter-vlan-gateway", relation: "constrains", reason: "VLAN이 프레임 전달을 가르므로 다른 VLAN과 통신하려면 IP를 보고 넘기는 SVI가 필요해집니다." },
-  { from: "mac-learning-unknown-flooding", to: "stp-root-election-port-blocking", relation: "constrains", reason: "flooding에 본 프레임을 거르는 단계가 없어 고리에서 복사본이 끝없이 돌고, 그래서 포트를 막는 장치가 필요합니다." },
-  { from: "stp-root-election-port-blocking", to: "link-aggregation-per-flow-hash", relation: "contrasts", reason: "STP는 남는 선을 막아 쉬게 하고 링크 묶음은 두 선을 하나로 만들어 모두 쓴다는 점에서 같은 문제의 다른 답입니다." },
-  { from: "link-aggregation-per-flow-hash", to: "fabric-oversubscription-failure-state", relation: "enables", reason: "흐름별 해시와 단일 흐름 상한을 알아야 패브릭에서 경로 여러 개에 트래픽이 어떻게 나뉘는지 읽을 수 있습니다." },
-  { from: "stp-root-election-port-blocking", to: "port-security-versus-dot1x", relation: "enables", reason: "BPDU Guard가 포트를 끄는 err-disabled 상태를 알아야 포트 보안 위반으로 꺼진 포트도 같은 방식으로 다룹니다." },
-  { from: "prefix-length-subnet-sizing", to: "arp-resolution-gateway-mac", relation: "enables", reason: "접두 길이로 같은 망의 범위를 정할 수 있어야 ARP가 상대를 물을지 게이트웨이를 물을지가 갈립니다." },
-  { from: "arp-resolution-gateway-mac", to: "mask-gateway-misconfig-symptoms", relation: "prerequisite", reason: "같은 망이면 직접, 다른 망이면 게이트웨이의 MAC을 묻는다는 규칙을 알아야 마스크와 게이트웨이 실수의 세 무늬가 설명됩니다." },
-  { from: "arp-resolution-gateway-mac", to: "arp-spoofing-address-conflict", relation: "prerequisite", reason: "응답이 ARP 테이블에 그대로 저장된다는 점을 알아야 가짜 응답과 주소 충돌이 표를 바꾸는 과정을 읽습니다." },
-  { from: "arp-resolution-gateway-mac", to: "ipv6-ndp-solicited-node", relation: "contrasts", reason: "ARP는 브로드캐스트로 모두에게 묻고 NDP는 대상 주소로 계산한 멀티캐스트 그룹에만 묻습니다." },
-  { from: "static-dynamic-default-route", to: "ospf-link-state-bgp-path-vector", relation: "enables", reason: "경로가 사람이나 이웃 장비에게서 온다는 구분이 서야 두 동적 프로토콜의 자리와 방식을 견줄 수 있습니다." },
-  { from: "static-dynamic-default-route", to: "route-selection-prefix-distance-metric", relation: "prerequisite", reason: "출처가 여럿이라는 점과 기본 경로가 접두 길이 0이라는 점을 알아야 비교 순서가 성립합니다." },
+  { from: "mac-learning-unknown-flooding", to: "vlan-access-trunk-dot1q-tag", relation: "prerequisite", reason: "flooding이 VLAN 전체에 퍼진다는 점을 알아야 VLAN이 그 퍼짐의 경계라는 설명이 성립한다." },
+  { from: "vlan-access-trunk-dot1q-tag", to: "vlan-port-verify-save-sequence", relation: "enables", reason: "access와 trunk의 역할을 구분해야 포트의 VLAN, trunk 허용 목록, MAC 학습을 차례로 확인할 수 있다." },
+  { from: "vlan-access-trunk-dot1q-tag", to: "trunk-allowed-native-mismatch", relation: "prerequisite", reason: "허용 목록과 native VLAN이 무엇인지 알아야 양쪽이 어긋났을 때 버려짐과 섞임을 구분한다." },
+  { from: "vlan-access-trunk-dot1q-tag", to: "svi-inter-vlan-gateway", relation: "constrains", reason: "VLAN이 프레임 전달을 가르므로 다른 VLAN과 통신하려면 IP를 보고 넘기는 SVI가 필요해진다." },
+  { from: "mac-learning-unknown-flooding", to: "stp-root-election-port-blocking", relation: "constrains", reason: "flooding에 본 프레임을 거르는 단계가 없어 고리에서 복사본이 끝없이 돌고, 그래서 포트를 막는 장치가 필요하다." },
+  { from: "stp-root-election-port-blocking", to: "link-aggregation-per-flow-hash", relation: "contrasts", reason: "STP는 남는 선을 막아 쉬게 하고 링크 묶음은 두 선을 하나로 만들어 모두 쓴다는 점에서 같은 문제의 다른 답이다." },
+  { from: "link-aggregation-per-flow-hash", to: "fabric-oversubscription-failure-state", relation: "enables", reason: "흐름별 해시와 단일 흐름 상한을 알아야 패브릭에서 경로 여러 개에 트래픽이 어떻게 나뉘는지 읽을 수 있다." },
+  { from: "stp-root-election-port-blocking", to: "port-security-versus-dot1x", relation: "enables", reason: "BPDU Guard가 포트를 끄는 err-disabled 상태를 알아야 포트 보안 위반으로 꺼진 포트도 같은 방식으로 다룬다." },
+  { from: "prefix-length-subnet-sizing", to: "arp-resolution-gateway-mac", relation: "enables", reason: "접두 길이로 같은 망의 범위를 정할 수 있어야 ARP가 상대를 물을지 게이트웨이를 물을지가 갈린다." },
+  { from: "arp-resolution-gateway-mac", to: "mask-gateway-misconfig-symptoms", relation: "prerequisite", reason: "같은 망이면 직접, 다른 망이면 게이트웨이의 MAC을 묻는다는 규칙을 알아야 마스크와 게이트웨이 실수의 세 무늬가 설명된다." },
+  { from: "arp-resolution-gateway-mac", to: "arp-spoofing-address-conflict", relation: "prerequisite", reason: "응답이 ARP 테이블에 그대로 저장된다는 점을 알아야 가짜 응답과 주소 충돌이 표를 바꾸는 과정을 읽는다." },
+  { from: "arp-resolution-gateway-mac", to: "ipv6-ndp-solicited-node", relation: "contrasts", reason: "ARP는 브로드캐스트로 모두에게 묻고 NDP는 대상 주소로 계산한 멀티캐스트 그룹에만 묻는다." },
+  { from: "static-dynamic-default-route", to: "ospf-link-state-bgp-path-vector", relation: "enables", reason: "경로가 사람이나 이웃 장비에게서 온다는 구분이 서야 두 동적 프로토콜의 자리와 방식을 견줄 수 있다." },
+  { from: "static-dynamic-default-route", to: "route-selection-prefix-distance-metric", relation: "prerequisite", reason: "출처가 여럿이라는 점과 기본 경로가 접두 길이 0이라는 점을 알아야 비교 순서가 성립한다." },
   { from: "route-selection-prefix-distance-metric", to: "linux-routing-rules-lpm-trie", relation: "enables", reason: "가장 긴 접두 일치의 숫자 예를 알면, Linux 커널이 같은 선택을 트라이로 찾는 구조를 읽을 수 있다." },
-  { from: "route-selection-prefix-distance-metric", to: "fabric-oversubscription-failure-state", relation: "enables", reason: "비용이 같은 경로를 흐름별 해시로 나누는 ECMP를 알아야 패브릭의 경로 수와 고장 뒤 용량 계산을 읽습니다." },
-  { from: "svi-inter-vlan-gateway", to: "arp-resolution-gateway-mac", relation: "enables", reason: "서버가 ARP로 묻는 게이트웨이 주소가 흔히 L3 스위치의 SVI라는 점이 두 글을 잇습니다." },
-  { from: "link-aggregation-per-flow-hash", to: "route-selection-prefix-distance-metric", relation: "contrasts", reason: "링크 묶음은 해시로 선을, ECMP는 해시로 다음 장비를 골라 같은 원리를 다른 층에서 씁니다." },
-  { from: "firewall-first-match-shadowed-rule", to: "stateful-session-return-pass", relation: "prerequisite", reason: "규칙표를 읽는 순서를 알아야 세션 표가 규칙표보다 먼저 맞춰진다는 차이를 읽을 수 있습니다." },
+  { from: "route-selection-prefix-distance-metric", to: "fabric-oversubscription-failure-state", relation: "enables", reason: "비용이 같은 경로를 흐름별 해시로 나누는 ECMP를 알아야 패브릭의 경로 수와 고장 뒤 용량 계산을 읽는다." },
+  { from: "svi-inter-vlan-gateway", to: "arp-resolution-gateway-mac", relation: "enables", reason: "서버가 ARP로 묻는 게이트웨이 주소가 흔히 L3 스위치의 SVI라는 점이 두 글을 잇는다." },
+  { from: "link-aggregation-per-flow-hash", to: "route-selection-prefix-distance-metric", relation: "contrasts", reason: "링크 묶음은 해시로 선을, ECMP는 해시로 다음 장비를 골라 같은 원리를 다른 층에서 쓴다." },
+  { from: "firewall-first-match-shadowed-rule", to: "stateful-session-return-pass", relation: "prerequisite", reason: "규칙표를 읽는 순서를 알아야 세션 표가 규칙표보다 먼저 맞춰진다는 차이를 읽을 수 있다." },
   { from: "linux-conntrack-table-full", to: "stateful-session-return-pass", relation: "enables", reason: "conntrack 표에 연결마다 항목이 생긴다는 사실이 응답을 규칙 없이 통과시키는 동작의 바탕이다." },
-  { from: "stateful-session-return-pass", to: "udp-session-idle-expiry", relation: "extends", reason: "연결 기억을 끝 표시가 없는 UDP로 넓히면 시간으로만 지우는 규칙이 필요해집니다." },
-  { from: "nat-mapping-filtering-separation", to: "udp-session-idle-expiry", relation: "contrasts", reason: "NAT 통과는 매핑과 필터링이 어떻게 만들어지는지를 보고, 여기서는 그 항목이 언제 지워지는지를 봅니다." },
-  { from: "stateful-session-return-pass", to: "asymmetric-path-session-miss", relation: "constrains", reason: "세션 표의 줄은 첫 패킷을 본 장비에만 있으므로 오가는 길이 같은 장비를 지나야 한다는 제약이 생깁니다." },
+  { from: "stateful-session-return-pass", to: "udp-session-idle-expiry", relation: "extends", reason: "연결 기억을 끝 표시가 없는 UDP로 넓히면 시간으로만 지우는 규칙이 필요해진다." },
+  { from: "nat-mapping-filtering-separation", to: "udp-session-idle-expiry", relation: "contrasts", reason: "NAT 통과는 매핑과 필터링이 어떻게 만들어지는지를 보고, 여기서는 그 항목이 언제 지워지는지를 본다." },
+  { from: "stateful-session-return-pass", to: "asymmetric-path-session-miss", relation: "constrains", reason: "세션 표의 줄은 첫 패킷을 본 장비에만 있으므로 오가는 길이 같은 장비를 지나야 한다는 제약이 생긴다." },
   { from: "linux-netfilter-five-hooks", to: "nat-rewrite-separate-from-permit", relation: "enables", reason: "변환과 필터가 서로 다른 훅에 걸린다는 사실이 두 규칙을 따로 만들어야 하는 까닭을 설명한다." },
-  { from: "nat-rewrite-separate-from-permit", to: "pat-port-budget-per-destination", relation: "extends", reason: "출발지 변환이 포트까지 바꿀 때 생기는 수량 한도를 변환 규칙의 구분 위에 더합니다." },
+  { from: "nat-rewrite-separate-from-permit", to: "pat-port-budget-per-destination", relation: "extends", reason: "출발지 변환이 포트까지 바꿀 때 생기는 수량 한도를 변환 규칙의 구분 위에 더한다." },
   { from: "ephemeral-port-exhaustion", to: "pat-port-budget-per-destination", relation: "contrasts", reason: "서버 한 대의 임시 포트 고갈과 변환 장비의 공인 주소 포트 고갈은 같은 구조지만 막히는 장비가 다르다." },
-  { from: "asymmetric-path-session-miss", to: "allowed-but-failing-five-checks", relation: "enables", reason: "돌아오는 길을 따로 확인해야 하는 이유가 비대칭 경로의 세션 없음 폐기에서 나옵니다." },
-  { from: "nat-rewrite-separate-from-permit", to: "allowed-but-failing-five-checks", relation: "enables", reason: "허용 기록 다음에 변환을 따로 확인하는 순서는 두 규칙이 별개라는 구분에서 나옵니다." },
-  { from: "asymmetric-path-session-miss", to: "firewall-failover-session-continuity", relation: "extends", reason: "전환 뒤 새 장비가 모르는 연결을 버리는 것은 비대칭 경로와 같은 원리이고 세션 복사가 그 해법입니다." },
-  { from: "virtual-ip-backend-indirection", to: "health-check-window-and-draining", relation: "enables", reason: "주소를 서버에서 떼어 놓았기 때문에 서버를 목록에서 빼고 넣는 일이 사용자에게 보이지 않습니다." },
+  { from: "asymmetric-path-session-miss", to: "allowed-but-failing-five-checks", relation: "enables", reason: "돌아오는 길을 따로 확인해야 하는 이유가 비대칭 경로의 세션 없음 폐기에서 나온다." },
+  { from: "nat-rewrite-separate-from-permit", to: "allowed-but-failing-five-checks", relation: "enables", reason: "허용 기록 다음에 변환을 따로 확인하는 순서는 두 규칙이 별개라는 구분에서 나온다." },
+  { from: "asymmetric-path-session-miss", to: "firewall-failover-session-continuity", relation: "extends", reason: "전환 뒤 새 장비가 모르는 연결을 버리는 것은 비대칭 경로와 같은 원리이고 세션 복사가 그 해법이다." },
+  { from: "virtual-ip-backend-indirection", to: "health-check-window-and-draining", relation: "enables", reason: "주소를 서버에서 떼어 놓았기 때문에 서버를 목록에서 빼고 넣는 일이 사용자에게 보이지 않는다." },
   { from: "circuit-breaker-and-health-check", to: "health-check-window-and-draining", relation: "extends", reason: "상태 검사의 기본 동작에 간격과 판정 횟수로 정해지는 감지 구간과 계획된 비우기를 더한다." },
-  { from: "kubernetes-pod-graceful-termination-race", to: "health-check-window-and-draining", relation: "contrasts", reason: "분산기 쪽의 비우기와 서버(Pod) 쪽의 종료 시계는 같은 사건의 양쪽이라 두 시간이 맞아야 요청이 실패하지 않습니다." },
-  { from: "virtual-ip-backend-indirection", to: "l4-connection-vs-l7-request-balancing", relation: "prerequisite", reason: "VIP로 온 것을 누가 받는지 알아야 그 장비가 연결을 넘기는지 요청을 읽는지를 구분할 수 있습니다." },
-  { from: "kubernetes-service-backend-translation", to: "l4-connection-vs-l7-request-balancing", relation: "contrasts", reason: "Service의 주소 변환은 L4 연결 단위 분산의 한 구현이고, 요청 단위 분기는 그 앞의 L7이 맡습니다." },
-  { from: "l4-connection-vs-l7-request-balancing", to: "tls-termination-client-address-forwarding", relation: "enables", reason: "L7이 연결을 직접 받아 새 연결을 연다는 사실이 서버가 원래 주소를 잃는 이유입니다." },
-  { from: "tls13-secure-channel", to: "tls-termination-client-address-forwarding", relation: "prerequisite", reason: "TLS가 두 끝 사이의 보안 채널이라는 점을 알아야 어디서 끝내는지가 왜 문제인지 읽을 수 있습니다." },
-  { from: "l4-connection-vs-l7-request-balancing", to: "modulo-versus-consistent-hash-remap", relation: "enables", reason: "분산기가 볼 수 있는 값(주소·포트 또는 경로·쿠키)이 해시의 키로 쓸 수 있는 것을 정합니다." },
+  { from: "kubernetes-pod-graceful-termination-race", to: "health-check-window-and-draining", relation: "contrasts", reason: "분산기 쪽의 비우기와 서버(Pod) 쪽의 종료 시계는 같은 사건의 양쪽이라 두 시간이 맞아야 요청이 실패하지 않는다." },
+  { from: "virtual-ip-backend-indirection", to: "l4-connection-vs-l7-request-balancing", relation: "prerequisite", reason: "VIP로 온 것을 누가 받는지 알아야 그 장비가 연결을 넘기는지 요청을 읽는지를 구분할 수 있다." },
+  { from: "kubernetes-service-backend-translation", to: "l4-connection-vs-l7-request-balancing", relation: "contrasts", reason: "Service의 주소 변환은 L4 연결 단위 분산의 한 구현이고, 요청 단위 분기는 그 앞의 L7이 맡는다." },
+  { from: "l4-connection-vs-l7-request-balancing", to: "tls-termination-client-address-forwarding", relation: "enables", reason: "L7이 연결을 직접 받아 새 연결을 연다는 사실이 서버가 원래 주소를 잃는 이유다." },
+  { from: "tls13-secure-channel", to: "tls-termination-client-address-forwarding", relation: "prerequisite", reason: "TLS가 두 끝 사이의 보안 채널이라는 점을 알아야 어디서 끝내는지가 왜 문제인지 읽을 수 있다." },
+  { from: "l4-connection-vs-l7-request-balancing", to: "modulo-versus-consistent-hash-remap", relation: "enables", reason: "분산기가 볼 수 있는 값(주소·포트 또는 경로·쿠키)이 해시의 키로 쓸 수 있는 것을 정한다." },
   { from: "cache-aware-load-balancing", to: "modulo-versus-consistent-hash-remap", relation: "contrasts", reason: "캐시를 고려한 추론 라우팅은 서버 상태를 보고 고르고, 일관 해시는 상태 없이 키만으로 같은 서버를 고른다." },
-  { from: "modulo-versus-consistent-hash-remap", to: "session-affinity-tradeoff", relation: "enables", reason: "출발지 주소 해시로 고정하는 방식과 서버 수가 바뀔 때 고정이 깨지는 범위가 해시 방식에서 나옵니다." },
-  { from: "l4-connection-vs-l7-request-balancing", to: "direct-server-return-arp-suppression", relation: "extends", reason: "L4 분산에서 응답까지 분산기를 건너뛰게 한 변형이고, 그 대가로 L7 기능을 쓸 수 없습니다." },
-  { from: "health-check-window-and-draining", to: "healthy-but-failing-bypass-split", relation: "constrains", reason: "검사가 확인하는 범위가 좁으면 통과와 실제 성공이 어긋나므로 검사 밖의 확인 순서가 필요합니다." },
-  { from: "server-bringup-dependency-order", to: "bmc-out-of-band-management-path", relation: "prerequisite", reason: "순서의 둘째 칸이 원격 관리 입구라서, 왜 그 자리가 뒤 단계 전체의 전제인지 알아야 경로를 읽습니다." },
-  { from: "bmc-out-of-band-management-path", to: "firmware-boot-setting-baseline", relation: "enables", reason: "펌웨어 설정 화면을 멀리서 보고 값을 읽어 비교하는 일이 원격 화면과 관리 규격으로 가능해집니다." },
-  { from: "firmware-boot-setting-baseline", to: "raid-level-capacity-fault-tradeoff", relation: "prerequisite", reason: "부팅 방식과 순서가 정해진 뒤에야 OS가 깔릴 디스크 묶음의 모양을 고르는 단계로 넘어갑니다." },
-  { from: "raid-level-capacity-fault-tradeoff", to: "raid-rebuild-exposure-window", relation: "extends", reason: "수준별로 견디는 고장 수에 시간 축을 더해, 다시 채워질 때까지 여유가 0개인 구간을 계산합니다." },
-  { from: "raid-level-capacity-fault-tradeoff", to: "hardware-vs-md-raid-visibility", relation: "extends", reason: "같은 수준을 카드가 묶는지 커널이 묶는지에 따라 디스크가 보이는 모양과 고장을 읽는 창이 달라집니다." },
-  { from: "raid-rebuild-exposure-window", to: "expiry-restore-proven-backup", relation: "contrasts", reason: "RAID는 디스크 고장만 받아 내고, 삭제와 잘못된 쓰기는 복구로 검증한 백업만 되돌린다는 점을 나눕니다." },
-  { from: "hardware-vs-md-raid-visibility", to: "lvm-pool-headroom-extension", relation: "prerequisite", reason: "묶인 장치 하나가 OS에 보여야 그것을 PV로 삼아 풀을 만들고 LV를 자를 수 있습니다." },
+  { from: "modulo-versus-consistent-hash-remap", to: "session-affinity-tradeoff", relation: "enables", reason: "출발지 주소 해시로 고정하는 방식과 서버 수가 바뀔 때 고정이 깨지는 범위가 해시 방식에서 나온다." },
+  { from: "l4-connection-vs-l7-request-balancing", to: "direct-server-return-arp-suppression", relation: "extends", reason: "L4 분산에서 응답까지 분산기를 건너뛰게 한 변형이고, 그 대가로 L7 기능을 쓸 수 없다." },
+  { from: "health-check-window-and-draining", to: "healthy-but-failing-bypass-split", relation: "constrains", reason: "검사가 확인하는 범위가 좁으면 통과와 실제 성공이 어긋나므로 검사 밖의 확인 순서가 필요하다." },
+  { from: "server-bringup-dependency-order", to: "bmc-out-of-band-management-path", relation: "prerequisite", reason: "순서의 둘째 칸이 원격 관리 입구라서, 왜 그 자리가 뒤 단계 전체의 전제인지 알아야 경로를 읽는다." },
+  { from: "bmc-out-of-band-management-path", to: "firmware-boot-setting-baseline", relation: "enables", reason: "펌웨어 설정 화면을 멀리서 보고 값을 읽어 비교하는 일이 원격 화면과 관리 규격으로 가능해진다." },
+  { from: "firmware-boot-setting-baseline", to: "raid-level-capacity-fault-tradeoff", relation: "prerequisite", reason: "부팅 방식과 순서가 정해진 뒤에야 OS가 깔릴 디스크 묶음의 모양을 고르는 단계로 넘어간다." },
+  { from: "raid-level-capacity-fault-tradeoff", to: "raid-rebuild-exposure-window", relation: "extends", reason: "수준별로 견디는 고장 수에 시간 축을 더해, 다시 채워질 때까지 여유가 0개인 구간을 계산한다." },
+  { from: "raid-level-capacity-fault-tradeoff", to: "hardware-vs-md-raid-visibility", relation: "extends", reason: "같은 수준을 카드가 묶는지 커널이 묶는지에 따라 디스크가 보이는 모양과 고장을 읽는 창이 달라진다." },
+  { from: "raid-rebuild-exposure-window", to: "expiry-restore-proven-backup", relation: "contrasts", reason: "RAID는 디스크 고장만 받아 내고, 삭제와 잘못된 쓰기는 복구로 검증한 백업만 되돌린다는 점을 나눈다." },
+  { from: "hardware-vs-md-raid-visibility", to: "lvm-pool-headroom-extension", relation: "prerequisite", reason: "묶인 장치 하나가 OS에 보여야 그것을 PV로 삼아 풀을 만들고 LV를 자를 수 있다." },
   { from: "linux-mount-table-bind-propagation", to: "lvm-pool-headroom-extension", relation: "prerequisite", reason: "LV 위 파일 시스템을 마운트 지점에 붙인다는 말을 읽으려면 마운트가 무엇인지 먼저 알아야 한다." },
   { from: "post-install-hardening-baseline", to: "configuration-drift-detection", relation: "enables", reason: "기준선을 원하는 상태로 적어 두어야 나중에 손으로 바뀐 서버를 실제 상태와 비교해 찾을 수 있다." },
-  { from: "server-bringup-dependency-order", to: "post-install-hardening-baseline", relation: "constrains", reason: "보안 설정과 감시 등록이 끝나기 전에는 서비스 망에 붙이지 않는다는 순서가 기준선의 적용 시점을 정합니다." },
-  { from: "subprocess-argv-exit-code-timeout", to: "batch-per-target-state-record", relation: "prerequisite", reason: "명령 하나가 성공, 실패, 시간 초과 가운데 무엇으로 끝났는지 알아야 대상별 한 줄에 적을 결과가 생깁니다." },
-  { from: "batch-per-target-state-record", to: "transient-permanent-bounded-retry", relation: "enables", reason: "대상마다 실패 이유가 남아야 다시 할 실패와 사람에게 넘길 실패를 가를 수 있습니다." },
-  { from: "batch-per-target-state-record", to: "read-compare-idempotent-rerun", relation: "contrasts", reason: "기록은 어디까지 했는지의 힌트이고 사실은 대상에 있으므로, 재실행은 기록이 아니라 대상을 읽어 판단한다는 점을 나눕니다." },
-  { from: "read-compare-idempotent-rerun", to: "transient-permanent-bounded-retry", relation: "constrains", reason: "같은 작업을 두 번 해도 안전할 때만 모르는 실패와 시간 초과를 다시 시도할 수 있습니다." },
-  { from: "read-compare-idempotent-rerun", to: "intent-first-secret-rotation-order", relation: "extends", reason: "읽어서 비교할 수 없는 상태에서는 의도를 먼저 적고 접속 시험으로 상태를 읽어 내는 순서로 같은 성질을 얻습니다." },
-  { from: "read-compare-idempotent-rerun", to: "batch-concurrency-failure-budget", relation: "enables", reason: "실패 한도에서 멈춘 뒤 원인을 고치고 처음부터 다시 돌릴 수 있는 것은 이미 맞는 대상이 변경 없음으로 지나가기 때문입니다." },
+  { from: "server-bringup-dependency-order", to: "post-install-hardening-baseline", relation: "constrains", reason: "보안 설정과 감시 등록이 끝나기 전에는 서비스 망에 붙이지 않는다는 순서가 기준선의 적용 시점을 정한다." },
+  { from: "subprocess-argv-exit-code-timeout", to: "batch-per-target-state-record", relation: "prerequisite", reason: "명령 하나가 성공, 실패, 시간 초과 가운데 무엇으로 끝났는지 알아야 대상별 한 줄에 적을 결과가 생긴다." },
+  { from: "batch-per-target-state-record", to: "transient-permanent-bounded-retry", relation: "enables", reason: "대상마다 실패 이유가 남아야 다시 할 실패와 사람에게 넘길 실패를 가를 수 있다." },
+  { from: "batch-per-target-state-record", to: "read-compare-idempotent-rerun", relation: "contrasts", reason: "기록은 어디까지 했는지의 힌트이고 사실은 대상에 있으므로, 재실행은 기록이 아니라 대상을 읽어 판단한다는 점을 나눈다." },
+  { from: "read-compare-idempotent-rerun", to: "transient-permanent-bounded-retry", relation: "constrains", reason: "같은 작업을 두 번 해도 안전할 때만 모르는 실패와 시간 초과를 다시 시도할 수 있다." },
+  { from: "read-compare-idempotent-rerun", to: "intent-first-secret-rotation-order", relation: "extends", reason: "읽어서 비교할 수 없는 상태에서는 의도를 먼저 적고 접속 시험으로 상태를 읽어 내는 순서로 같은 성질을 얻는다." },
+  { from: "read-compare-idempotent-rerun", to: "batch-concurrency-failure-budget", relation: "enables", reason: "실패 한도에서 멈춘 뒤 원인을 고치고 처음부터 다시 돌릴 수 있는 것은 이미 맞는 대상이 변경 없음으로 지나가기 때문이다." },
   { from: "staged-rollout-canary-gate", to: "batch-concurrency-failure-budget", relation: "prerequisite", reason: "먼저 소수에 적용해 확인한 뒤 넓힌다는 생각을 알아야 먼저 3대와 실패 한도를 스크립트의 숫자로 옮긴다." },
-  { from: "automation-secret-leak-paths", to: "intent-first-secret-rotation-order", relation: "enables", reason: "샌 비밀은 지우지 않고 교체해야 하고, 그 교체가 죽어도 이어지려면 순서가 필요합니다." },
-  { from: "cicd-secret-exposure-paths", to: "automation-secret-leak-paths", relation: "extends", reason: "빌드 과정의 비밀 노출 경로에 서버에서 도는 스크립트의 프로세스 목록, 셸 기록, 디버그 로그를 더합니다." },
-  { from: "os-random-source-for-secrets", to: "intent-first-secret-rotation-order", relation: "prerequisite", reason: "교체 순서의 첫 단계가 새 비밀을 만드는 일이고, 그 값은 예측할 수 없는 난수원에서 와야 합니다." },
-  { from: "read-compare-idempotent-rerun", to: "scheduled-job-overlap-lock", relation: "contrasts", reason: "멱등은 차례로 다시 도는 것을 안전하게 만들 뿐, 두 실행이 같은 때에 같은 대상을 만지는 겹침은 잠금이 따로 막습니다." },
-  { from: "read-compare-idempotent-rerun", to: "declared-state-changed-report", relation: "enables", reason: "도구의 바뀜과 그대로 보고는 읽고 비교해 다른 것만 바꾸는 동작의 결과입니다." },
+  { from: "automation-secret-leak-paths", to: "intent-first-secret-rotation-order", relation: "enables", reason: "샌 비밀은 지우지 않고 교체해야 하고, 그 교체가 죽어도 이어지려면 순서가 필요하다." },
+  { from: "cicd-secret-exposure-paths", to: "automation-secret-leak-paths", relation: "extends", reason: "빌드 과정의 비밀 노출 경로에 서버에서 도는 스크립트의 프로세스 목록, 셸 기록, 디버그 로그를 더한다." },
+  { from: "os-random-source-for-secrets", to: "intent-first-secret-rotation-order", relation: "prerequisite", reason: "교체 순서의 첫 단계가 새 비밀을 만드는 일이고, 그 값은 예측할 수 없는 난수원에서 와야 한다." },
+  { from: "read-compare-idempotent-rerun", to: "scheduled-job-overlap-lock", relation: "contrasts", reason: "멱등은 차례로 다시 도는 것을 안전하게 만들 뿐, 두 실행이 같은 때에 같은 대상을 만지는 겹침은 잠금이 따로 막는다." },
+  { from: "read-compare-idempotent-rerun", to: "declared-state-changed-report", relation: "enables", reason: "도구의 바뀜과 그대로 보고는 읽고 비교해 다른 것만 바꾸는 동작의 결과다." },
   { from: "declared-state-changed-report", to: "configuration-drift-detection", relation: "enables", reason: "다시 돌렸을 때 0이어야 할 바뀜이 0이 아니라는 사실이 손으로 바뀐 대상을 찾는 신호가 된다." },
-  { from: "device-check-previous-value-delta", to: "cumulative-counter-delta-rate", relation: "extends", reason: "사람이 주 단위로 하던 지난 값 비교를 5분마다 같은 카운터를 읽어 빼는 계산으로 바꿉니다." },
-  { from: "cumulative-counter-delta-rate", to: "counter32-wrap-high-capacity-counter", relation: "constrains", reason: "두 표본의 차이는 그 사이에 카운터가 한 바퀴 넘게 돌지 않았을 때만 실제 양과 같습니다." },
-  { from: "snmp-polling-trap-inform-direction", to: "cumulative-counter-delta-rate", relation: "produces", reason: "polling이 주기마다 가져온 카운터 표본이 속도 계산의 입력이 됩니다." },
-  { from: "snmp-polling-trap-inform-direction", to: "snmp-v2c-community-v3-usm-level", relation: "prerequisite", reason: "누가 누구에게 보내는지를 알아야 그 요청을 무엇으로 믿는지의 차이를 읽을 수 있습니다." },
-  { from: "snmp-polling-trap-inform-direction", to: "syslog-priority-severity-central-collection", relation: "contrasts", reason: "숫자를 가져오는 길과 사건의 글을 내보내는 길은 방향·내용·잃었을 때의 처리가 서로 다릅니다." },
-  { from: "cumulative-counter-delta-rate", to: "microburst-drop-under-low-average", relation: "prerequisite", reason: "5분 평균 30%가 어떻게 만들어지는지 알아야 그 평균이 짧은 몰림을 숨긴다는 점이 보입니다." },
-  { from: "oncall-page-actionability-rule", to: "microburst-drop-under-low-average", relation: "enables", reason: "지금 조치할 수 있는 것만 호출한다는 기준이 사용률 대신 드롭 증가율에 경보를 두는 결정을 뒷받침합니다." },
-  { from: "line-rate-goodput-boundary", to: "bandwidth-throughput-delay-variation", relation: "extends", reason: "선 속도와 실제 데이터 속도의 경계에 지연과 지연 변동을 더해 신고별로 볼 숫자를 넷으로 나눕니다." },
+  { from: "device-check-previous-value-delta", to: "cumulative-counter-delta-rate", relation: "extends", reason: "사람이 주 단위로 하던 지난 값 비교를 5분마다 같은 카운터를 읽어 빼는 계산으로 바꾼다." },
+  { from: "cumulative-counter-delta-rate", to: "counter32-wrap-high-capacity-counter", relation: "constrains", reason: "두 표본의 차이는 그 사이에 카운터가 한 바퀴 넘게 돌지 않았을 때만 실제 양과 같다." },
+  { from: "snmp-polling-trap-inform-direction", to: "cumulative-counter-delta-rate", relation: "produces", reason: "polling이 주기마다 가져온 카운터 표본이 속도 계산의 입력이 된다." },
+  { from: "snmp-polling-trap-inform-direction", to: "snmp-v2c-community-v3-usm-level", relation: "prerequisite", reason: "누가 누구에게 보내는지를 알아야 그 요청을 무엇으로 믿는지의 차이를 읽을 수 있다." },
+  { from: "snmp-polling-trap-inform-direction", to: "syslog-priority-severity-central-collection", relation: "contrasts", reason: "숫자를 가져오는 길과 사건의 글을 내보내는 길은 방향·내용·잃었을 때의 처리가 서로 다르다." },
+  { from: "cumulative-counter-delta-rate", to: "microburst-drop-under-low-average", relation: "prerequisite", reason: "5분 평균 30%가 어떻게 만들어지는지 알아야 그 평균이 짧은 몰림을 숨긴다는 점이 보인다." },
+  { from: "oncall-page-actionability-rule", to: "microburst-drop-under-low-average", relation: "enables", reason: "지금 조치할 수 있는 것만 호출한다는 기준이 사용률 대신 드롭 증가율에 경보를 두는 결정을 뒷받침한다." },
+  { from: "line-rate-goodput-boundary", to: "bandwidth-throughput-delay-variation", relation: "extends", reason: "선 속도와 실제 데이터 속도의 경계에 지연과 지연 변동을 더해 신고별로 볼 숫자를 넷으로 나눈다." },
   { from: "use-method-resource-grid", to: "device-check-previous-value-delta", relation: "extends", reason: "자원마다 사용률·포화·오류를 보는 격자를 망 장비의 점검 항목과 지난 값 비교로 옮긴다." },
-  { from: "network-fault-bottom-up-ladder", to: "reachability-boundary-remaining-candidates", relation: "enables", reason: "아래 칸부터 통과를 확인해 두어야 닿는 지점의 경계 위쪽만 후보로 남길 수 있습니다." },
+  { from: "network-fault-bottom-up-ladder", to: "reachability-boundary-remaining-candidates", relation: "enables", reason: "아래 칸부터 통과를 확인해 두어야 닿는 지점의 경계 위쪽만 후보로 남길 수 있다." },
   { from: "linux-routing-rules-lpm-trie", to: "network-fault-bottom-up-ladder", relation: "prerequisite", reason: "게이트웨이·경로 칸에서 ip route get의 출력을 읽으려면 경로표가 목적지를 고르는 규칙을 알아야 한다." },
   { from: "linux-netfilter-five-hooks", to: "reachability-boundary-remaining-candidates", relation: "prerequisite", reason: "게이트웨이 너머에서 주소 변환과 정책이 패킷의 어느 지점에 걸리는지 알아야 남은 후보를 가를 수 있다." },
   { from: "linux-resolv-search-ndots", to: "reachability-boundary-remaining-candidates", relation: "prerequisite", reason: "숫자 주소는 되고 이름만 안 될 때는, 서버가 해석기에 무엇을 어떤 순서로 묻는지 알아야 판독할 수 있다." },
-  { from: "network-fault-bottom-up-ladder", to: "icmp-echo-success-coverage-limit", relation: "constrains", reason: "칸의 통과를 ping으로 판정하는 범위를 IP 도달까지로 묶어 위 칸의 오진을 막습니다." },
-  { from: "network-fault-bottom-up-ladder", to: "link-up-forwarding-precondition-checks", relation: "extends", reason: "물리 칸은 통과했는데 주소·이웃 칸이 실패할 때 그 사이를 일곱 점검으로 펼칩니다." },
+  { from: "network-fault-bottom-up-ladder", to: "icmp-echo-success-coverage-limit", relation: "constrains", reason: "칸의 통과를 ping으로 판정하는 범위를 IP 도달까지로 묶어 위 칸의 오진을 막는다." },
+  { from: "network-fault-bottom-up-ladder", to: "link-up-forwarding-precondition-checks", relation: "extends", reason: "물리 칸은 통과했는데 주소·이웃 칸이 실패할 때 그 사이를 일곱 점검으로 펼친다." },
   { from: "tcp-listen-backlog-queues", to: "tcp-refused-versus-syn-timeout", relation: "prerequisite", reason: "서버가 SYN을 받고도 답하지 못하는 경우를 읽으려면 listen 대기열이 차는 조건을 알아야 한다." },
-  { from: "icmp-echo-success-coverage-limit", to: "pmtud-black-hole-mss-clamp", relation: "extends", reason: "작은 ping이 통과해도 큰 패킷은 모른다는 한계를 경로 MTU와 막힌 ICMP로 구체화합니다." },
-  { from: "tcp-refused-versus-syn-timeout", to: "packet-capture-point-bisection", relation: "enables", reason: "SYN과 RST·SYN-ACK의 모양을 알아야 캡처에서 어디까지 갔는지를 판독할 수 있습니다." },
-  { from: "packet-capture-point-bisection", to: "traceroute-ttl-hop-loss-reading", relation: "contrasts", reason: "캡처는 들어갈 수 있는 장비에서 직접 보고, 경로 추적은 들어갈 수 없는 구간을 밖에서 더듬습니다." },
-  { from: "blameless-postmortem", to: "network-fault-bottom-up-ladder", relation: "evaluates", reason: "사후 검토의 분석 칸이 어느 칸을 언제 확인하고 무엇을 배제했는지를 근거와 함께 되짚습니다." },
+  { from: "icmp-echo-success-coverage-limit", to: "pmtud-black-hole-mss-clamp", relation: "extends", reason: "작은 ping이 통과해도 큰 패킷은 모른다는 한계를 경로 MTU와 막힌 ICMP로 구체화한다." },
+  { from: "tcp-refused-versus-syn-timeout", to: "packet-capture-point-bisection", relation: "enables", reason: "SYN과 RST·SYN-ACK의 모양을 알아야 캡처에서 어디까지 갔는지를 판독할 수 있다." },
+  { from: "packet-capture-point-bisection", to: "traceroute-ttl-hop-loss-reading", relation: "contrasts", reason: "캡처는 들어갈 수 있는 장비에서 직접 보고, 경로 추적은 들어갈 수 없는 구간을 밖에서 더듬는다." },
+  { from: "blameless-postmortem", to: "network-fault-bottom-up-ladder", relation: "evaluates", reason: "사후 검토의 분석 칸이 어느 칸을 언제 확인하고 무엇을 배제했는지를 근거와 함께 되짚는다." },
   { from: "tool-calling-lifecycle", to: "tool-description-as-prompt", relation: "extends", reason: "정의의 설명이 모델이 도구를 고르는 근거라는 점에서, 설명 쓰기를 프롬프트 설계로 이어서 다룬다." },
   { from: "tool-description-as-prompt", to: "tool-context-cost", relation: "constrains", reason: "설명과 응답이 길어질수록 요청마다 입력 token이 늘어나므로, 설계가 비용 한도 안에서 이뤄져야 한다." },
   { from: "context-curation-lifecycle", to: "tool-result-clearing", relation: "extends", reason: "덜어 내기의 가장 가벼운 수단으로 오래된 도구 결과 지우기를 세부로 이어서 다룬다." },
@@ -98906,16 +98906,16 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "dc-floor-allowance-area-per-rack", to: "dc-liquid-contract-boundary", relation: "extends", reason: "랙 밀도를 올리는 두 제약 가운데 바닥 다음으로 수냉과 그 계약 조건이 나온다." },
   { from: "dc-tier-certified-vs-claimed", to: "dc-due-diligence-written-answers", relation: "extends", reason: "등급 판정도 문서로 받는 질문 가운데 하나로 점검표에 들어간다." },
   { from: "dc-liquid-contract-boundary", to: "dc-due-diligence-written-answers", relation: "extends", reason: "책임 경계는 소개서가 아니라 계약서 별첨에 있어서 문서로 받는 질문이 된다." },
-  { from: "dceq-slot-decides-spec", to: "dceq-datasheet-six-lines", relation: "prerequisite", reason: "어느 자리의 장비인지 정해져야 여섯 줄 가운데 어느 값이 얕고 깊은 쪽인지 읽힙니다." },
-  { from: "microburst-drop-under-low-average", to: "dceq-datasheet-six-lines", relation: "enables", reason: "순간 폭주가 평균에 가려진다는 원리가 버퍼 크기 줄을 자리별로 달리 읽게 하는 바탕입니다." },
-  { from: "dceq-datasheet-six-lines", to: "dceq-merchant-silicon-same-chip-price-gap", relation: "prerequisite", reason: "처리 용량 줄이 칩 세대를 알려 주므로 같은 칩 판정에 앞서 여섯 줄을 읽습니다." },
-  { from: "dceq-merchant-silicon-same-chip-price-gap", to: "dceq-model-name-port-letters", relation: "enables", reason: "같은 칩이면 포트 구성이 같다는 이해가 공급자를 넘나드는 포트 글자를 겹쳐 읽게 합니다." },
-  { from: "ospf-link-state-bgp-path-vector", to: "dceq-route-capacity-hardware-vs-license", relation: "prerequisite", reason: "BGP로 경로를 받는다는 원리를 알아야 전체 경로표 수용량이 사양 줄이 되는 이유를 읽을 수 있습니다." },
-  { from: "dceq-datasheet-six-lines", to: "dceq-route-capacity-hardware-vs-license", relation: "extends", reason: "경로표 줄을 하드웨어 수치 하나에서 라이선스 상한까지 겹쳐 읽는 방식으로 넓힙니다." },
-  { from: "stateful-session-return-pass", to: "dceq-firewall-threat-line-and-subscription", relation: "prerequisite", reason: "세션 표와 상태 추적을 알아야 처리량과 동시 세션이 따로 적히는 이유를 읽습니다." },
-  { from: "dceq-datasheet-six-lines", to: "dceq-optics-cost-scales-with-links", relation: "extends", reason: "포트 구성 줄이 정한 포트 수에 선마다 양끝 모듈이라는 곱을 더해 총비용으로 넓힙니다." },
-  { from: "dceq-optics-cost-scales-with-links", to: "dceq-price-kinds-and-public-minimum-discount", relation: "prerequisite", reason: "정품과 호환의 배수를 본 뒤에야 가격 종류를 구분하는 이유가 구체적으로 와 닿습니다." },
-  { from: "dceq-merchant-silicon-same-chip-price-gap", to: "dceq-price-kinds-and-public-minimum-discount", relation: "constrains", reason: "같은 칩의 값 차이는 가격 종류와 지원 범위를 맞춘 비교에서만 의미가 있다는 제약을 줍니다." },
+  { from: "dceq-slot-decides-spec", to: "dceq-datasheet-six-lines", relation: "prerequisite", reason: "어느 자리의 장비인지 정해져야 여섯 줄 가운데 어느 값이 얕고 깊은 쪽인지 읽힌다." },
+  { from: "microburst-drop-under-low-average", to: "dceq-datasheet-six-lines", relation: "enables", reason: "순간 폭주가 평균에 가려진다는 원리가 버퍼 크기 줄을 자리별로 달리 읽게 하는 바탕이다." },
+  { from: "dceq-datasheet-six-lines", to: "dceq-merchant-silicon-same-chip-price-gap", relation: "prerequisite", reason: "처리 용량 줄이 칩 세대를 알려 주므로 같은 칩 판정에 앞서 여섯 줄을 읽는다." },
+  { from: "dceq-merchant-silicon-same-chip-price-gap", to: "dceq-model-name-port-letters", relation: "enables", reason: "같은 칩이면 포트 구성이 같다는 이해가 공급자를 넘나드는 포트 글자를 겹쳐 읽게 한다." },
+  { from: "ospf-link-state-bgp-path-vector", to: "dceq-route-capacity-hardware-vs-license", relation: "prerequisite", reason: "BGP로 경로를 받는다는 원리를 알아야 전체 경로표 수용량이 사양 줄이 되는 이유를 읽을 수 있다." },
+  { from: "dceq-datasheet-six-lines", to: "dceq-route-capacity-hardware-vs-license", relation: "extends", reason: "경로표 줄을 하드웨어 수치 하나에서 라이선스 상한까지 겹쳐 읽는 방식으로 넓힌다." },
+  { from: "stateful-session-return-pass", to: "dceq-firewall-threat-line-and-subscription", relation: "prerequisite", reason: "세션 표와 상태 추적을 알아야 처리량과 동시 세션이 따로 적히는 이유를 읽는다." },
+  { from: "dceq-datasheet-six-lines", to: "dceq-optics-cost-scales-with-links", relation: "extends", reason: "포트 구성 줄이 정한 포트 수에 선마다 양끝 모듈이라는 곱을 더해 총비용으로 넓힌다." },
+  { from: "dceq-optics-cost-scales-with-links", to: "dceq-price-kinds-and-public-minimum-discount", relation: "prerequisite", reason: "정품과 호환의 배수를 본 뒤에야 가격 종류를 구분하는 이유가 구체적으로 와 닿는다." },
+  { from: "dceq-merchant-silicon-same-chip-price-gap", to: "dceq-price-kinds-and-public-minimum-discount", relation: "constrains", reason: "같은 칩의 값 차이는 가격 종류와 지원 범위를 맞춘 비교에서만 의미가 있다는 제약을 준다." },
   { from: "device-three-address-views", to: "device-bus-address-not-physical", relation: "prerequisite", reason: "세 주소를 구분해야 장치가 쓰는 주소가 왜 따로 필요한지 읽힌다." },
   { from: "device-bus-address-not-physical", to: "device-stale-translation-after-page-move", relation: "enables", reason: "장치가 별도 주소를 받아 두고 쓰기 때문에 물리 페이지가 바뀌면 사고가 난다." },
   { from: "device-stale-translation-after-page-move", to: "device-dma-page-pinning", relation: "enables", reason: "옮겨진 페이지를 장치가 따라가지 못하는 문제를 옮기지 못하게 묶어서 푸는 것이 고정이다." },
@@ -99267,15 +99267,15 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "dcbuild-five-stage-sequence", to: "dcbuild-cost-scope-mismatch", relation: "extends", reason: "공사의 어느 칸까지가 비용에 들어가는지에 따라 보고서의 범위가 갈린다는 점으로 이어진다." },
   { from: "fat-sat-operational-handover", to: "dcbuild-building-vs-it-acceptance", relation: "extends", reason: "IT 쪽 공장·현장·운영 인수 구분을 건물 시운전과 맞대어 경계를 긋는다." },
   { from: "dcbuild-commissioning-five-levels", to: "dcbuild-building-vs-it-acceptance", relation: "prerequisite", reason: "건물 시운전의 5단계가 무엇을 증명하는지 알아야 IT 인수와 어디서 갈리는지 짚을 수 있다." },
-  { from: "dceq-optics-cost-scales-with-links", to: "occ-reach-code-connector-polish", relation: "prerequisite", reason: "선 수에 비례해 광이 늘어난다는 계산을 알아야 선 하나의 거리 코드와 커넥터를 읽는 일이 값과 이어집니다." },
-  { from: "occ-reach-code-connector-polish", to: "occ-link-loss-budget", relation: "prerequisite", reason: "거리 코드가 조건부 숫자임을 읽어야 허용 손실로 그 조건을 손으로 따지는 이유가 생깁니다." },
-  { from: "occ-link-loss-budget", to: "occ-cable-class-by-length", relation: "enables", reason: "예산 계산으로 광을 고르는 선이 어디부터인지 알면 구리와 능동 케이블이 어디까지인지 같은 잣대로 자릅니다." },
-  { from: "occ-cable-class-by-length", to: "occ-breakout-lane-split", relation: "extends", reason: "선 한 줄의 종류를 고른 뒤 그 선이 포트 하나를 몇 줄로 가르는지로 넓힙니다." },
-  { from: "occ-breakout-lane-split", to: "occ-optics-price-axes", relation: "enables", reason: "분기로 모듈과 케이블 수가 정해져야 속도·거리·구리 축의 배수가 총액으로 합쳐집니다." },
-  { from: "dceq-price-kinds-and-public-minimum-discount", to: "occ-optics-price-axes", relation: "prerequisite", reason: "가격의 네 종류를 구분해야 상표 대 호환 배수가 어떤 값끼리의 비율인지 읽습니다." },
-  { from: "occ-third-party-optics-two-questions", to: "occ-optics-price-axes", relation: "constrains", reason: "호환 값이 싸도 지원 질문이 비어 있으면 그 배수만큼의 이득을 확정하지 못하게 제한합니다." },
-  { from: "occ-link-loss-budget", to: "occ-third-party-optics-two-questions", relation: "prerequisite", reason: "허용 손실을 직접 따질 수 있어야 호환 모듈의 사양이 같은 코드여도 같은 예산을 약속하는지 묻게 됩니다." },
-  { from: "link-up-forwarding-precondition-checks", to: "occ-console-oob-path", relation: "enables", reason: "링크가 올라오는 조건을 점검하는 순서를 알아야 망이 죽었을 때 콘솔로 무엇을 먼저 볼지가 정해집니다." },
+  { from: "dceq-optics-cost-scales-with-links", to: "occ-reach-code-connector-polish", relation: "prerequisite", reason: "선 수에 비례해 광이 늘어난다는 계산을 알아야 선 하나의 거리 코드와 커넥터를 읽는 일이 값과 이어진다." },
+  { from: "occ-reach-code-connector-polish", to: "occ-link-loss-budget", relation: "prerequisite", reason: "거리 코드가 조건부 숫자임을 읽어야 허용 손실로 그 조건을 손으로 따지는 이유가 생긴다." },
+  { from: "occ-link-loss-budget", to: "occ-cable-class-by-length", relation: "enables", reason: "예산 계산으로 광을 고르는 선이 어디부터인지 알면 구리와 능동 케이블이 어디까지인지 같은 잣대로 자른다." },
+  { from: "occ-cable-class-by-length", to: "occ-breakout-lane-split", relation: "extends", reason: "선 한 줄의 종류를 고른 뒤 그 선이 포트 하나를 몇 줄로 가르는지로 넓힌다." },
+  { from: "occ-breakout-lane-split", to: "occ-optics-price-axes", relation: "enables", reason: "분기로 모듈과 케이블 수가 정해져야 속도·거리·구리 축의 배수가 총액으로 합쳐진다." },
+  { from: "dceq-price-kinds-and-public-minimum-discount", to: "occ-optics-price-axes", relation: "prerequisite", reason: "가격의 네 종류를 구분해야 상표 대 호환 배수가 어떤 값끼리의 비율인지 읽힌다." },
+  { from: "occ-third-party-optics-two-questions", to: "occ-optics-price-axes", relation: "constrains", reason: "호환 값이 싸도 지원 질문이 비어 있으면 그 배수만큼의 이득을 확정하지 못하게 제한한다." },
+  { from: "occ-link-loss-budget", to: "occ-third-party-optics-two-questions", relation: "prerequisite", reason: "허용 손실을 직접 따질 수 있어야 호환 모듈의 사양이 같은 코드여도 같은 예산을 약속하는지 묻게 된다." },
+  { from: "link-up-forwarding-precondition-checks", to: "occ-console-oob-path", relation: "enables", reason: "링크가 올라오는 조건을 점검하는 순서를 알아야 망이 죽었을 때 콘솔로 무엇을 먼저 볼지가 정해진다." },
   { from: "lora-adapter-hyperparameters", to: "lora-rank-scale-coupling", relation: "extends", reason: "알파와 배율의 정의 위에서 랭크를 바꾸면 배율까지 함께 바뀐다는 실무 함정을 보인다." },
   { from: "lora-rank-scale-coupling", to: "rank-stabilized-scaling", relation: "prerequisite", reason: "알파 ÷ 랭크가 랭크와 함께 줄어든다는 계산을 알아야 나누는 값을 √랭크로 바꾸는 이유가 읽힌다." },
   { from: "rank-stabilized-scaling", to: "loraplus-b-learning-rate-ratio", relation: "contrasts", reason: "둘 다 B가 얼마나 빨리 자라는지를 만지는 손잡이라 배율로 키우는 쪽과 학습률로 키우는 쪽을 맞세운다." },

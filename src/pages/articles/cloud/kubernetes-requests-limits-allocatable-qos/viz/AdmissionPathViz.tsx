@@ -19,12 +19,12 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "Pod 생성 요청", summary: "ReplicaSet → API 서버", request: "requests·limits 일부만 적힘", limitRange: "idle", quota: "idle", pod: "pending", rsEvent: false, note: "Deployment가 만든 ReplicaSet이 Pod 객체를 만들어 달라고 API 서버에 요청합니다. 저장되기 전에 admission controller(요청을 받아들이기 전 검사·수정하는 단계)가 requests·limits를 봅니다." },
-  { label: "LimitRange · 빈칸 채움", summary: "빠진 값에 기본값", request: "빈칸 → 기본값", limitRange: "fill", quota: "idle", pod: "pending", rsEvent: false, note: "namespace에 LimitRange가 있으면 빠진 request·limit에 기본값을 채웁니다. cpu·memory quota가 걸린 namespace에서 값이 없는 Pod는 거부될 수 있어 이 기본값을 미리 두는 것이 보통입니다." },
-  { label: "LimitRange · 범위 밖", summary: "403 Forbidden", request: "범위를 벗어난 값", limitRange: "reject", quota: "skip", pod: "none", rsEvent: true, note: "값이 LimitRange의 범위를 벗어나면 admission이 403 Forbidden으로 거절합니다. Pod 객체는 만들어지지 않습니다." },
-  { label: "quota 합계 초과", summary: "403 · exceeded quota", request: "범위 안의 값", limitRange: "pass", quota: "reject", pod: "none", rsEvent: true, note: "LimitRange를 통과해도 ResourceQuota가 namespace 합계를 봅니다. 이미 있는 Pod들의 requests에 새 Pod의 requests를 더해 quota를 넘으면 역시 403으로 거절되고 Pod 객체가 생기지 않습니다." },
-  { label: "event는 ReplicaSet에", summary: "Pod 0개 · FailedCreate", request: "앞 두 장면 중 하나로 거절됨", limitRange: "either", quota: "either", pod: "none", rsEvent: true, note: "거절은 Pod가 아니라 Pod를 만들려던 ReplicaSet에 남습니다. Deployment와 ReplicaSet은 정상인데 Pod가 0개라면 ReplicaSet의 event에서 FailedCreate와 'exceeded quota' 또는 'forbidden'을 찾습니다." },
-  { label: "통과하면 생성", summary: "그 뒤 LimitRange를 바꿔도 그대로", request: "범위 안 · quota 안", limitRange: "pass", quota: "pass", pod: "old", rsEvent: false, note: "두 검사를 통과하면 Pod 객체가 생기고 scheduler의 4절 장부로 넘어갑니다. 검사는 admission 때만 하므로 나중에 LimitRange를 바꿔도 이미 도는 Pod는 그대로입니다." },
+  { label: "Pod 생성 요청", summary: "ReplicaSet → API 서버", request: "requests·limits 일부만 적힘", limitRange: "idle", quota: "idle", pod: "pending", rsEvent: false, note: "Deployment가 만든 ReplicaSet이 API 서버에 Pod 객체를 만들어 달라고 요청한다. 저장되기 전에 admission controller(요청을 받아들이기 전 검사·수정하는 단계)가 requests·limits를 본다." },
+  { label: "LimitRange · 빈칸 채움", summary: "빠진 값에 기본값", request: "빈칸 → 기본값", limitRange: "fill", quota: "idle", pod: "pending", rsEvent: false, note: "namespace에 LimitRange가 있으면 빠진 request·limit을 기본값으로 채운다. cpu·memory quota가 걸린 namespace에서는 값이 없는 Pod가 거부될 수 있어 이 기본값을 미리 두는 것이 보통이다." },
+  { label: "LimitRange · 범위 밖", summary: "403 Forbidden", request: "범위를 벗어난 값", limitRange: "reject", quota: "skip", pod: "none", rsEvent: true, note: "값이 LimitRange의 범위를 벗어나면 admission이 403 Forbidden으로 거절하고, Pod 객체는 만들어지지 않는다." },
+  { label: "quota 합계 초과", summary: "403 · exceeded quota", request: "범위 안의 값", limitRange: "pass", quota: "reject", pod: "none", rsEvent: true, note: "LimitRange를 통과해도 ResourceQuota가 namespace 합계를 본다. 이미 있는 Pod들의 requests에 새 Pod의 requests를 더해 quota를 넘으면 역시 403으로 거절되어 Pod 객체가 생기지 않는다." },
+  { label: "event는 ReplicaSet에", summary: "Pod 0개 · FailedCreate", request: "앞 두 장면 중 하나로 거절됨", limitRange: "either", quota: "either", pod: "none", rsEvent: true, note: "거절의 흔적은 Pod가 아니라 Pod를 만들려던 ReplicaSet에 남는다. Deployment와 ReplicaSet은 정상인데 Pod가 0개라면 ReplicaSet의 event에서 FailedCreate와 'exceeded quota' 또는 'forbidden'을 찾으면 된다." },
+  { label: "통과하면 생성", summary: "그 뒤 LimitRange를 바꿔도 그대로", request: "범위 안 · quota 안", limitRange: "pass", quota: "pass", pod: "old", rsEvent: false, note: "두 검사를 통과하면 Pod 객체가 생겨 scheduler의 4절 장부로 넘어간다. 검사는 admission 때만 하므로 나중에 LimitRange를 바꿔도 이미 도는 Pod는 그대로다." },
 ];
 
 const MARK_TEXT: Record<Mark, string> = { idle: "대기", pass: "통과", fill: "기본값 채움", reject: "403 거절", skip: "도달 안 함", either: "둘 중 하나가 거절" };
@@ -45,8 +45,8 @@ export default function AdmissionPathViz() {
   return (
     <SceneShell
       eyebrow="admission 단계"
-      title="Pod가 생기기 전에 두 검사가 막을 수 있고, 그 흔적은 ReplicaSet에 남습니다"
-      description="왼쪽부터 Pod를 만드는 소유자 사슬, API 서버의 두 검사(LimitRange는 값의 기본값과 범위, ResourceQuota는 namespace 합계), 결과 Pod입니다. 거절되면 Pod 칸이 비고 event 표시가 ReplicaSet 칸에 붙습니다."
+      title="Pod가 생기기 전의 두 검사와 ReplicaSet에 남는 흔적"
+      description="왼쪽부터 Pod를 만드는 소유자 사슬, API 서버의 두 검사(LimitRange는 값의 기본값과 범위, ResourceQuota는 namespace 합계), 결과 Pod 순이다. 거절되면 Pod 칸이 비고 event 표시가 ReplicaSet 칸에 붙는다."
       ariaLabel="LimitRange와 ResourceQuota admission을 지나 Pod가 생성되거나 거절되는 경로"
       scenes={SCENES}
       render={(active) => {

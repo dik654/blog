@@ -26,37 +26,37 @@ const SCENES: readonly Scene[] = [
     label: "묶기 전",
     summary: "PV Available · PVC Pending",
     marks: ["todo", "todo", "todo", "todo"],
-    note: "(가정) 344행이 맞는 Available PV를 찾았습니다. 두 객체는 아직 서로를 가리키지 않습니다. 트랜잭션이 없는 API라 이 네 칸을 한 번에 바꿀 수 없습니다.",
+    note: "(가정) 344행이 맞는 Available PV를 찾은 순간이다. 두 객체는 아직 서로를 가리키지 않고, 트랜잭션이 없는 API라 이 네 칸을 한 번에 바꿀 수도 없다.",
   },
   {
     label: "① claimRef",
     summary: "PV Available · PVC Pending",
     marks: ["done", "todo", "todo", "todo"],
-    note: "첫 저장은 PV.spec.claimRef입니다. 4절의 두 포인터 중 하나가 생겼지만 phase는 아직 둘 다 그대로입니다.",
+    note: "첫 저장은 PV.spec.claimRef다. 4절의 두 포인터 가운데 하나가 생겼어도 phase는 양쪽 다 그대로다.",
   },
   {
     label: "② PV Bound",
     summary: "PV Bound · PVC Pending",
     marks: ["done", "done", "todo", "todo"],
-    note: "PV의 phase가 Bound가 됐습니다. 이 순간 kubectl get pv는 Bound, kubectl get pvc는 Pending을 보입니다. 두 STATUS가 몇 초 어긋나 보이는 구간입니다.",
+    note: "PV의 phase가 Bound로 바뀌었다. 이 순간 kubectl get pv는 Bound인데 kubectl get pvc는 Pending이니, 두 STATUS가 몇 초 어긋나 보이는 구간이다.",
   },
   {
     label: "③ volumeName",
     summary: "PV Bound · PVC Pending",
     marks: ["done", "done", "done", "todo"],
-    note: "PVC.spec.volumeName과 bind-completed 주석을 저장해 두 번째 포인터가 생겼습니다. PVC의 phase는 아직 Pending입니다.",
+    note: "PVC.spec.volumeName과 bind-completed 주석을 저장하면 두 번째 포인터가 생긴다. PVC의 phase는 아직 Pending이다.",
   },
   {
     label: "④ PVC Bound",
     summary: "PV Bound · PVC Bound",
     marks: ["done", "done", "done", "done"],
-    note: "네 번째 저장으로 PVC도 Bound가 됩니다. 1절의 \"PVC Bound\"는 이 칸까지 끝났다는 뜻일 뿐, attach나 mount는 아직입니다.",
+    note: "네 번째 저장으로 PVC도 Bound가 된다. 1절의 \"PVC Bound\"는 이 칸까지 끝났다는 표시일 뿐이고 attach나 mount는 아직이다.",
   },
   {
     label: "③ 실패",
     summary: "다음 syncClaim이 ③부터",
     marks: ["done", "done", "fail", "todo"],
-    note: "(가정) ③ 저장이 실패했습니다. 함수는 그대로 돌아가고 PV는 Bound, PVC는 Pending인 채 남습니다. 다음 syncClaim이 남은 ③·④를 이어서 합니다.",
+    note: "(가정) ③ 저장이 실패하면 함수는 그대로 돌아가고 PV는 Bound, PVC는 Pending인 채 남는다. 남은 ③·④는 다음 syncClaim이 잇는다.",
   },
 ];
 
@@ -67,8 +67,8 @@ export default function BindWritesViz() {
   return (
     <SceneShell
       eyebrow="bind의 네 번 저장"
-      title="두 포인터는 네 번의 API 쓰기로 나뉘어 저장됩니다"
-      description="위 네 줄이 저장 순서, 아래 두 칸이 그 순간 kubectl get pv와 kubectl get pvc가 보일 STATUS입니다. 행 번호는 Kubernetes v1.37.1 pv_controller.go입니다."
+      title="네 번의 API 쓰기에 나뉘어 저장되는 두 포인터"
+      description="위 네 줄이 저장 순서, 아래 두 칸이 그 순간 kubectl get pv와 kubectl get pvc에 보일 STATUS다. 행 번호의 기준은 Kubernetes v1.37.1 pv_controller.go다."
       ariaLabel="PV claimRef, PV phase, PVC volumeName, PVC phase 순으로 저장되며 중간에 두 STATUS가 어긋나는 과정"
       scenes={SCENES}
       render={(active) => {

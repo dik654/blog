@@ -19,7 +19,7 @@ export const SERVER_CARDS: readonly MapCard[] = [
     aliases: ["서버 설치 절차는?", "OS 깔기 전에 무엇을 봐?", "BIOS 설정은 무엇을 바꿔?", "서버 입고 점검은?"],
     prereq: [],
     deeper: [
-      { label: "서버 입고·RAID·LVM: 전원을 넣기 전에 네 가지를 맞춰 봅니다", href: "/cs/cloud/server-bringup-raid-lvm#hardware-check" },
+      { label: "서버 입고·RAID·LVM: 전원을 넣기 전에 맞춰 볼 네 가지", href: "/cs/cloud/server-bringup-raid-lvm#hardware-check" },
       { label: "서버와 데스크톱: 서버 기능 확인", href: "/cs/gpu/hw-server-vs-desktop#serviceability" },
       { label: "랙 앞 현장 실무", href: "/cs/gpu/dc-rack-floor-practice" },
     ],
@@ -107,7 +107,7 @@ export const SERVER_CARDS: readonly MapCard[] = [
     aliases: ["RAID 재구성(rebuild)은 무엇이야?", "RAID는 백업이야?", "RAID 6은 왜 써?", "핫 스페어는 무엇이야?"],
     prereq: ["raid-levels"],
     deeper: [
-      { label: "서버 입고·RAID·LVM: 재구성이 끝날 때까지는 여유가 0개입니다", href: "/cs/cloud/server-bringup-raid-lvm#raid-rebuild" },
+      { label: "서버 입고·RAID·LVM: 재구성이 끝나기 전까지 여유는 0개", href: "/cs/cloud/server-bringup-raid-lvm#raid-rebuild" },
       { label: "날짜가 되면 터지는 것: 백업", href: "/cs/cloud/expiry-certs-secrets-backup" },
       { label: "백업 및 재해복구", href: "/cs/isms-aml/isms-backup-recovery" },
     ],

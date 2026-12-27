@@ -63,17 +63,17 @@ const SCENES = [
   {
     label: "Deployment는 세 층",
     summary: "Deployment → ReplicaSet → Pod",
-    note: "맨 위는 목표만 들고, 가운데 ReplicaSet이 template 한 벌과 개수 하나를 들고 Pod 수를 맞춥니다. 아래 층은 ownerReferences에 위 층을 적고, 위 층은 label selector로 아래 층을 찾습니다.",
+    note: "맨 위는 목표만 들고, 가운데 ReplicaSet이 template 한 벌과 개수 하나를 받아 Pod 수를 맞춘다. 아래 층은 ownerReferences에 위 층을 적고, 위 층은 label selector로 아래 층을 찾는다.",
   },
   {
     label: "template이 바뀌면 ReplicaSet이 둘",
     summary: "template 한 벌마다 ReplicaSet 하나",
-    note: "Deployment 컨트롤러는 Pod를 만들지 않고 두 ReplicaSet의 replicas 숫자만 바꿉니다. 여기 2와 1은 롤아웃 도중 한 순간을 고른 예입니다(가정).",
+    note: "Deployment 컨트롤러는 Pod를 만들지 않고 두 ReplicaSet의 replicas 숫자만 바꾼다. 여기의 2와 1은 롤아웃 도중 한 순간을 고른 예다(가정).",
   },
   {
     label: "Job은 두 층",
     summary: "Job → Pod",
-    note: "Job 컨트롤러는 중간 층 없이 Pod를 직접 만듭니다. 목표 상태는 성공 수가 completions에 닿는 것이고, 실패한 Pod는 10초부터 두 배씩 늦춰 다시 만들다가, 실패 수가 backoffLimit(기본 6)을 넘으면 Job을 실패로 적고 멈춥니다.",
+    note: "Job 컨트롤러는 중간 층 없이 Pod를 직접 만들고, 목표 상태는 성공 수가 completions에 닿는 것이다. 실패한 Pod는 10초부터 두 배씩 늦춰 다시 만들다가, 실패 수가 backoffLimit(기본 6)을 넘으면 Job을 실패로 적고 멈춘다.",
   },
 ] as const;
 
@@ -101,8 +101,8 @@ export default function ControllerLayersViz() {
   return (
     <SceneShell
       eyebrow="세 층과 두 층"
-      title="층마다 숫자 하나만 맞추고, 아래 층이 위 층을 적어 둡니다"
-      description="상자는 API 객체, 작은 칸은 Pod입니다. 파랑은 v1 template, 초록은 v2 template, 보라는 Job입니다. 글의 replicas 3 사례를 씁니다."
+      title="층마다 숫자 하나만 맞추고, 아래 층이 위 층을 적어 둔다"
+      description="상자는 API 객체, 작은 칸은 Pod다. 파랑은 v1 template, 초록은 v2 template, 보라는 Job을 나타낸다. 글의 replicas 3 사례를 쓴다."
       ariaLabel="Deployment, ReplicaSet, Pod 세 층과 Job, Pod 두 층의 관계"
       scenes={SCENES}
       render={(active) => {

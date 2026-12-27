@@ -18,7 +18,7 @@ export const BALANCING_CARDS: readonly MapCard[] = [
     aliases: ["health check는 무엇을 봐?", "서버를 무중단으로 빼려면?", "connection draining은 무엇이야?", "상태 검사가 통과하는데 요청이 실패해"],
     prereq: ["tcp-handshake"],
     deeper: [
-      { label: "L4·L7 부하 분산: 고장은 15초 뒤에 빠지고, 점검은 비우고 뺍니다", href: "/cs/cloud/l4-l7-load-balancing#health-drain" },
+      { label: "L4·L7 부하 분산: 고장은 15초 뒤에 빠지고, 점검은 비우고 뺀다", href: "/cs/cloud/l4-l7-load-balancing#health-drain" },
       { label: "DNS에서 사설 데이터까지 요청 경로", href: "/cs/cloud/cloud-networking-request-path" },
       { label: "Kubernetes 운영: Pod 종료와 drain", href: "/cs/cloud/kubernetes-rollout-termination-pdb-drain-hpa" },
       { label: "회로 차단기와 상태 검사", href: "/cs/ai/rate-limiting-and-reliability-patterns#circuit-breaker-health-check" },
@@ -42,7 +42,7 @@ export const BALANCING_CARDS: readonly MapCard[] = [
     aliases: ["L4와 L7 로드밸런서 차이는?", "경로별로 다른 서버로 보내려면?", "VIP는 무엇이야?", "리버스 프록시는 무엇이야?"],
     prereq: ["lb-health-check", "snat-dnat-pat"],
     deeper: [
-      { label: "L4·L7 부하 분산: L4는 연결을 넘기고 L7은 요청을 읽습니다", href: "/cs/cloud/l4-l7-load-balancing#l4-vs-l7" },
+      { label: "L4·L7 부하 분산: L4는 연결을 넘기고 L7은 요청을 읽는다", href: "/cs/cloud/l4-l7-load-balancing#l4-vs-l7" },
       { label: "DNS에서 사설 데이터까지 요청 경로", href: "/cs/cloud/cloud-networking-request-path" },
       { label: "Kubernetes 패킷 경로: Service와 Gateway", href: "/cs/cloud/kubernetes-network-packet-path#service-path" },
     ],
@@ -73,7 +73,7 @@ export const BALANCING_CARDS: readonly MapCard[] = [
     aliases: ["TLS termination은 무엇이야?", "X-Forwarded-For는 무엇이야?", "서버 로그에 프록시 IP만 찍혀", "PROXY protocol은 무엇이야?"],
     prereq: ["l4-vs-l7", "tls-chain"],
     deeper: [
-      { label: "L4·L7 부하 분산: TLS를 앞에서 풀면 서버는 클라이언트 주소를 잃습니다", href: "/cs/cloud/l4-l7-load-balancing#tls-client-address" },
+      { label: "L4·L7 부하 분산: TLS를 앞에서 풀면 서버는 클라이언트 주소를 잃는다", href: "/cs/cloud/l4-l7-load-balancing#tls-client-address" },
       { label: "TLS 1.3 기초", href: "/cs/p2p/tls-fundamentals#overview" },
       { label: "날짜가 되면 터지는 것: 인증서", href: "/cs/cloud/expiry-certs-secrets-backup" },
     ],

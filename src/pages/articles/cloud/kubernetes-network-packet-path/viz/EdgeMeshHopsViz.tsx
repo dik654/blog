@@ -2,7 +2,7 @@ import SceneShell from "./SceneShell";
 
 /**
  * 본문 대응: #edge-mesh — 기본 경로에 외부 문, L7 proxy, mesh proxy가 어디에 더해지는가.
- * "추가" 표시가 그 장면에서 새로 생긴 칸입니다. 한 장면에 층을 누적하지 않고 하나씩 비교합니다.
+ * "추가" 표시가 그 장면에서 새로 생긴 칸이다. 한 장면에 층을 누적하지 않고 하나씩 비교한다.
  */
 type Hop = { name: string; where: string; added?: boolean; optional?: boolean };
 
@@ -16,7 +16,7 @@ const SCENES: ReadonlyArray<{ label: string; summary: string; hops: readonly Hop
       { name: "Pod route", where: "CNI가 만든 경로" },
       { name: "server Pod", where: "node B" },
     ],
-    note: "비교의 기준입니다. 앞 절까지 따라온 cluster 안의 경로이며, 이후 장면의 주황 칸이 이 위에 더해지는 부분입니다.",
+    note: "비교의 기준으로, 앞 절까지 따라온 cluster 안의 경로다. 이후 장면의 주황 칸이 이 위에 더해지는 부분이다.",
   },
   {
     label: "NodePort",
@@ -28,7 +28,7 @@ const SCENES: ReadonlyArray<{ label: string; summary: string; hops: readonly Hop
       { name: "Pod route", where: "CNI가 만든 경로" },
       { name: "server Pod", where: "node B" },
     ],
-    note: "NodePort는 node IP의 정해진 port에서 Service backend 선택으로 들어가는 문입니다.",
+    note: "NodePort는 node IP의 정해진 port에서 Service backend 선택으로 들어가는 문이다.",
   },
   {
     label: "LoadBalancer",
@@ -39,7 +39,7 @@ const SCENES: ReadonlyArray<{ label: string; summary: string; hops: readonly Hop
       { name: "node 또는 Pod 경로", where: "구현이 잇는 곳 · Service backend 선택 전체를 대신하지 않음" },
       { name: "server Pod", where: "node B" },
     ],
-    note: "cloud load balancer나 MetalLB 같은 구현이 외부 주소를 node 또는 Pod 경로와 잇습니다. MetalLB의 layer 2 mode와 BGP mode는 외부에서 그 주소까지 오는 방법이며, cluster 안의 Service backend 선택 전체를 대신하지 않습니다.",
+    note: "cloud load balancer나 MetalLB 같은 구현이 외부 주소를 node 또는 Pod 경로와 잇는다. MetalLB의 layer 2 mode와 BGP mode는 외부에서 그 주소까지 오는 방법이며, cluster 안의 Service backend 선택 전체를 대신하지 않는다.",
   },
   {
     label: "L7 proxy",
@@ -50,7 +50,7 @@ const SCENES: ReadonlyArray<{ label: string; summary: string; hops: readonly Hop
       { name: "선택된 backend까지의 Pod 경로", where: "CNI가 만든 경로" },
       { name: "server Pod", where: "node B" },
     ],
-    note: "HTTP 내용으로 분기하려면 그 내용을 읽는 L7 proxy가 필요하고, 요청은 그 listener(요청을 받는 입구)로 들어옵니다. Ingress API는 제거 예정은 아니지만 동결됐고 새 기능에는 Gateway API가 권장되며, Gateway API는 GatewayClass(구현 종류), Gateway(listener와 infrastructure), HTTPRoute(application route)로 나눕니다.",
+    note: "HTTP 내용으로 분기하려면 그 내용을 읽는 L7 proxy가 필요하고, 요청은 그 listener(요청을 받는 입구)로 들어온다. Ingress API는 제거 예정은 아니지만 동결됐고 새 기능에는 Gateway API가 권장되는데, 이 API는 GatewayClass(구현 종류), Gateway(listener와 infrastructure), HTTPRoute(application route)로 나뉜다.",
   },
   {
     label: "Sidecar mesh",
@@ -62,7 +62,7 @@ const SCENES: ReadonlyArray<{ label: string; summary: string; hops: readonly Hop
       { name: "proxy", where: "server Pod 안", added: true },
       { name: "server application", where: "server Pod 안" },
     ],
-    note: "Service mesh는 workload identity, mTLS(양쪽 신원을 확인하는 암호화 연결), retry·timeout, L7 policy와 telemetry를 더합니다. Sidecar 방식은 Pod마다 proxy를 둡니다.",
+    note: "Service mesh는 workload identity, mTLS(양쪽 신원을 확인하는 암호화 연결), retry·timeout, L7 policy와 telemetry를 더한다. Sidecar 방식은 Pod마다 proxy를 둔다.",
   },
   {
     label: "Ambient mesh",
@@ -75,7 +75,7 @@ const SCENES: ReadonlyArray<{ label: string; summary: string; hops: readonly Hop
       { name: "L4 proxy", where: "node B", added: true },
       { name: "server Pod", where: "node B" },
     ],
-    note: "현재 Istio ambient 방식은 node별 L4 proxy(주소·port까지 다룸)와 필요할 때만 쓰는 L7 waypoint(HTTP 내용까지 다룸)를 둡니다. 칸의 순서는 설명용 예시(가정)입니다. 어느 방식이든 기본 경로를 먼저 알아야 새 hop의 실패를 구분합니다.",
+    note: "현재 Istio ambient 방식은 node별 L4 proxy(주소·port까지 다룸)와 필요할 때만 쓰는 L7 waypoint(HTTP 내용까지 다룸)를 둔다. 칸의 순서는 설명용 예시(가정)다. 어느 방식이든 기본 경로를 먼저 알아야 새 hop의 실패를 구분한다.",
   },
 ];
 
@@ -107,7 +107,7 @@ export default function EdgeMeshHopsViz() {
     <SceneShell
       eyebrow="덧붙는 경계"
       title="외부 진입과 mesh가 기본 경로의 어디에 칸을 더하는가"
-      description="위에서 아래로 요청이 지나는 칸입니다. 주황 칸이 그 장면에서 새로 생기는 hop이고, 칸 안 작은 글자는 그 칸이 있는 곳입니다. 장면은 서로 따로 보는 비교이며 함께 쓰는 경우의 순서를 뜻하지 않습니다."
+      description="위에서 아래로 요청이 지나는 칸이다. 주황 칸이 그 장면에서 새로 생기는 hop이고, 칸 안 작은 글자는 그 칸이 있는 곳이다. 장면은 서로 따로 보는 비교이며 함께 쓰는 경우의 순서를 뜻하지 않는다."
       ariaLabel="기본 경로와 NodePort, LoadBalancer, L7 proxy, sidecar, ambient에서 더해지는 hop 비교"
       scenes={SCENES}
       render={(scene) => {

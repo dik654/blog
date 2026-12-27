@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import ProgressiveDetail from "@/components/articles/progressive-detail";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { LB_FAST_SHORT, LB_LIMITS_SHORT } from "./viz/sections.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -34,6 +36,7 @@ export default function Limits() {
     <>
       <section id="fast-path" data-teach-level="4" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">6. 커널의 일반 경로를 거치지 않아야 작은 패킷을 선로 속도로 처리한다</h2>
+        <ShortExplainer spec={LB_FAST_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             분산기가 하는 일은 패킷마다 해시를 계산하고 표를 읽고 머리를 붙여 내보내는 것이 전부이고, 커널이 주는 연결 관리나 방화벽 같은 기능은 필요하지 않다. 그렇다면 커널의 일반 수신 경로는 오히려 비용이다. 얼마나 빨라야 하는지부터 계산해 보자.
@@ -79,6 +82,7 @@ export default function Limits() {
 
       <section id="limits" data-teach-level="5" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">7. 칸 수와 연결표 크기는 정할 값이고, 긴 연결은 따로 비워야 한다</h2>
+        <ShortExplainer spec={LB_LIMITS_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             이 구조에서 운영자가 정하는 값은 해시 표 크기와 연결표 크기, 이 둘이다. 표가 작으면 칸 수가 서버 수로 나누어떨어지지 않는 오차가 커지고, 표가 크면 VIP마다 메모리가 든다. 연결표는 가득 차도 해시 표가 받쳐 주지만, 그때부터는 서버 목록이 바뀔 때 보호받는 연결이 줄어든다.

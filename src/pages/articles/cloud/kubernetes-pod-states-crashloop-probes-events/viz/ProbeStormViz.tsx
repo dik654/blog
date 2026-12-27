@@ -22,11 +22,11 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "평소 · DB 정상", pods: ["ready", "ready", "ready"], endpoints: 3, db: "up", kind: "liveness", tick: "t = 0s", note: "replica 세 개가 모두 Ready이고 EndpointSlice에 세 주소가 있습니다. liveness probe는 /healthz에서 DB 연결까지 확인합니다. (가정)" },
-  { label: "DB 30초 멈춤 · 실패 3회", pods: ["probing", "probing", "probing"], endpoints: 3, db: "down", kind: "liveness", tick: "t = 0~30s", note: "DB가 멈추자 세 Pod의 /healthz가 모두 1초 timeout을 넘깁니다. 10초마다 한 번씩 세 번 연속 실패하면 failureThreshold 3에 닿습니다. 아직은 endpoint에 남아 있어 요청은 DB 오류로 실패합니다." },
-  { label: "세 Pod 동시 재시작", pods: ["restarting", "restarting", "restarting"], endpoints: 0, db: "down", kind: "liveness", tick: "t ≈ 30s", note: "kubelet이 세 컨테이너를 모두 죽이고 다시 띄웁니다. 재시작 중에는 readiness가 성공할 수 없어 세 주소가 EndpointSlice에서 빠지고 Service는 보낼 곳이 없어 전부 5xx가 됩니다. DB 장애가 서비스 전체 장애로 바뀐 순간입니다." },
-  { label: "DB 복구 · backoff가 남음", pods: ["backoff", "backoff", "ready"], endpoints: 1, db: "up", kind: "liveness", tick: "t ≈ 60s", note: "DB가 돌아왔지만 재시작 뒤에도 DB가 없던 동안 다시 죽은 컨테이너는 10초, 20초 backoff를 기다립니다. 복구는 DB가 돌아온 순간이 아니라 backoff가 끝난 순간부터 replica 하나씩 돌아옵니다." },
-  { label: "비교 · readiness에만 두면", pods: ["notready", "notready", "notready"], endpoints: 0, db: "down", kind: "readiness", tick: "DB 멈춤 중", note: "같은 확인을 readiness에만 두면 DB가 멈춘 동안 세 Pod가 endpoint에서 빠질 뿐 재시작은 없습니다. DB가 돌아오면 다음 probe 한 번(최대 10초)에 세 주소가 모두 돌아옵니다. liveness는 프로세스 자체의 교착만 보게 둡니다." },
+  { label: "평소 · DB 정상", pods: ["ready", "ready", "ready"], endpoints: 3, db: "up", kind: "liveness", tick: "t = 0s", note: "replica 세 개가 모두 Ready이고 EndpointSlice에 세 주소가 있다. liveness probe는 /healthz에서 DB 연결까지 확인한다. (가정)" },
+  { label: "DB 30초 멈춤 · 실패 3회", pods: ["probing", "probing", "probing"], endpoints: 3, db: "down", kind: "liveness", tick: "t = 0~30s", note: "DB가 멈추자 세 Pod의 /healthz가 모두 1초 timeout을 넘긴다. 10초마다 한 번씩 세 번 연속 실패하면 failureThreshold 3에 닿는다. 아직은 endpoint에 남아 있어 요청은 DB 오류로 실패한다." },
+  { label: "세 Pod 동시 재시작", pods: ["restarting", "restarting", "restarting"], endpoints: 0, db: "down", kind: "liveness", tick: "t ≈ 30s", note: "kubelet이 세 컨테이너를 모두 죽이고 다시 띄운다. 재시작 중에는 readiness가 성공할 수 없어 세 주소가 EndpointSlice에서 빠지고, Service는 보낼 곳이 없어 전부 5xx가 된다. DB 장애가 서비스 전체 장애로 바뀐 순간이다." },
+  { label: "DB 복구 · backoff가 남음", pods: ["backoff", "backoff", "ready"], endpoints: 1, db: "up", kind: "liveness", tick: "t ≈ 60s", note: "DB가 돌아왔지만 재시작 뒤 DB가 없던 동안 다시 죽은 컨테이너는 10초, 20초 backoff를 기다린다. 복구는 DB가 돌아온 순간이 아니라 backoff가 끝난 순간부터 replica 하나씩 돌아온다." },
+  { label: "비교 · readiness에만 두면", pods: ["notready", "notready", "notready"], endpoints: 0, db: "down", kind: "readiness", tick: "DB 멈춤 중", note: "같은 확인을 readiness에만 두면 DB가 멈춘 동안 세 Pod가 endpoint에서 빠질 뿐 재시작은 없다. DB가 돌아오면 다음 probe 한 번(최대 10초)에 세 주소가 모두 돌아온다. liveness는 프로세스 자체의 교착만 보게 둔다." },
 ];
 
 const STATE_LABEL: Record<PodState, string> = {
@@ -53,9 +53,9 @@ export default function ProbeStormViz() {
   return (
     <VizFrame
       eyebrow="Probe storm"
-      title="liveness가 공용 의존성을 보면 의존성 장애가 전 replica 재시작으로 증폭됩니다"
-      description="왼쪽은 DB, 가운데는 replica 세 개, 오른쪽은 Service가 보낼 수 있는 EndpointSlice 주소 수입니다."
-      note="replica 3개·DB 30초 장애는 가정이고, 10초 주기·실패 3회·timeout 1초는 probe 기본값, 10·20초는 CrashLoopBackOff 시작 대기입니다."
+      title="liveness가 공용 의존성을 보면 의존성 장애가 전 replica 재시작으로 커진다"
+      description="왼쪽은 DB, 가운데는 replica 세 개, 오른쪽은 Service가 보낼 수 있는 EndpointSlice 주소 수다."
+      note="replica 3개·DB 30초 장애는 가정이고, 10초 주기·실패 3회·timeout 1초는 probe 기본값, 10·20초는 CrashLoopBackOff 시작 대기다."
     >
       <div
         id={scenes.playbackId}

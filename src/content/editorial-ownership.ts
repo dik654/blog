@@ -28745,18 +28745,18 @@ export const EDITORIAL_BOUNDARIES = {
   "cloud-certification-roadmap-2026": {
     title: "취업용 AWS·Azure 자격증 로드맵 글이 소유하는 범위",
     owns: [
-      "클라우드 자격증은 쉬운 시험 순서가 아니라 목표 직무가 내리는 결정을 먼저 정하고, 그 결정을 묻는 현행 시험 하나와 실습 두 개를 고를 때 취업 증거로 이어집니다.",
-      "공고 20개와 4주 40시간을 공통 원리 10시간, 시험 범위 14시간, 실습 10시간, 오답 6시간으로 나눕니다. 글 전체가 이 사례 하나를 같은 숫자로 끝까지 따라갑니다.",
+      "클라우드 자격증은 쉬운 시험 순서가 아니라 목표 직무가 내리는 결정을 먼저 정하고, 그 결정을 묻는 현행 시험 하나와 실습 두 개를 고를 때 취업 증거로 이어진다.",
+      "공고 20개와 4주 40시간을 공통 원리 10시간, 시험 범위 14시간, 실습 10시간, 오답 6시간으로 나눈다. 글 전체가 이 사례 하나를 같은 숫자로 끝까지 따라간다.",
     ],
     reuses: [],
     evidence: [
       {
         kind: "primary-source",
-        rule: "시험 코드·명칭·영역 비중·폐지일과 서비스 역할은 공급자 공식 가이드의 확인일에 귀속합니다.",
+        rule: "시험 코드·명칭·영역 비중·폐지일과 서비스 역할은 공급자 공식 가이드의 확인일에 귀속한다.",
       },
       {
         kind: "project-measurement",
-        rule: "합격·취업 효과나 성능·비용 우위는 실제 응시 결과와 같은 실습 조건의 측정 없이 보장하지 않습니다.",
+        rule: "합격·취업 효과나 성능·비용 우위는 실제 응시 결과와 같은 실습 조건의 측정 없이 보장하지 않는다.",
       },
     ],
   },
@@ -28781,11 +28781,11 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "primary-source",
-        rule: "Kubernetes·Calico·Cilium·Gateway API·Istio의 현재 mode와 lifecycle은 2026-10-08 공식 문서와 실제 cluster version에 귀속합니다.",
+        rule: "Kubernetes·Calico·Cilium·Gateway API·Istio의 현재 mode와 lifecycle은 2026-10-08 공식 문서와 실제 cluster version에 귀속한다.",
       },
       {
         kind: "project-measurement",
-        rule: "IP·port·MTU·packet path는 설명용 가정이며 production 성능·호환성은 같은 배포판과 underlay에서 route·capture·load test로 다시 측정합니다.",
+        rule: "IP·port·MTU·packet path는 설명용 가정이며 production 성능·호환성은 같은 배포판과 underlay에서 route·capture·load test로 다시 측정한다.",
       },
     ],
   },
@@ -28810,37 +28810,37 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "primary-source",
-        rule: "Component·API·kubeadm·시험 버전과 영역 비중은 확인일의 Kubernetes·Linux Foundation·CNCF 공식 문서 범위로 제한합니다.",
+        rule: "Component·API·kubeadm·시험 버전과 영역 비중은 확인일의 Kubernetes·Linux Foundation·CNCF 공식 문서 범위로 제한한다.",
       },
       {
         kind: "project-measurement",
-        rule: "Pod 수·처리량·명령 출력은 진단 순서를 설명하기 위한 가상 사례이며 실제 cluster 성능 측정값이 아닙니다.",
+        rule: "Pod 수·처리량·명령 출력은 진단 순서를 설명하기 위한 가상 사례이며 실제 cluster 성능 측정값이 아니다.",
       },
     ],
   },
   "cloud-foundations-responsibility-regions": {
     title: "클라우드 책임·위치·용량 글이 소유하는 범위",
     owns: [
-      "클라우드는 하드웨어부터 데이터까지의 운영 책임을 서비스 유형에 따라 공급자와 고객이 나누고, 장애 범위와 수요에 맞춰 위치와 용량을 조절하는 방식입니다.",
-      "대당 초당 50건인 서버가 평소 80건에는 2대, 점심 260건에는 6대 필요합니다. 글 전체가 이 사례 하나를 같은 숫자로 끝까지 따라갑니다.",
+      "클라우드는 하드웨어부터 데이터까지의 운영 책임을 서비스 유형에 따라 공급자와 고객이 나누고, 장애 범위와 수요에 맞춰 위치와 용량을 조절하는 방식이다.",
+      "대당 초당 50건인 서버가 평소 80건에는 2대, 점심 260건에는 6대 필요하다. 글 전체가 이 사례 하나를 같은 숫자로 끝까지 따라간다.",
     ],
     reuses: [],
     evidence: [
       {
         kind: "primary-source",
-        rule: "시험 코드·명칭·영역 비중·폐지일과 서비스 역할은 공급자 공식 가이드의 확인일에 귀속합니다.",
+        rule: "시험 코드·명칭·영역 비중·폐지일과 서비스 역할은 공급자 공식 가이드의 확인일에 귀속한다.",
       },
       {
         kind: "project-measurement",
-        rule: "합격·취업 효과나 성능·비용 우위는 실제 응시 결과와 같은 실습 조건의 측정 없이 보장하지 않습니다.",
+        rule: "합격·취업 효과나 성능·비용 우위는 실제 응시 결과와 같은 실습 조건의 측정 없이 보장하지 않는다.",
       },
     ],
   },
   "cloud-identity-access-hierarchy": {
     title: "클라우드 신원·권한·자원 계층 글이 소유하는 범위",
     owns: [
-      "클라우드 권한은 확인된 주체가 특정 조건에서 특정 자원에 특정 행동을 해도 되는지를 상하위 정책과 실제 범위로 판정하고 감사 기록을 남기는 구조입니다.",
-      "3명에게 12개 행동을 따로 붙이는 36개 결정을 읽기·배포·감사 역할 3개로 묶습니다. 글 전체가 이 사례 하나를 같은 숫자로 끝까지 따라갑니다.",
+      "클라우드 권한은 확인된 주체가 특정 조건에서 특정 자원에 특정 행동을 해도 되는지를 상하위 정책과 실제 범위로 판정하고 감사 기록을 남기는 구조다.",
+      "3명에게 12개 행동을 따로 붙이는 36개 결정을 읽기·배포·감사 역할 3개로 묶는다. 글 전체가 이 사례 하나를 같은 숫자로 끝까지 따라간다.",
     ],
     reuses: [
       {
@@ -28852,19 +28852,19 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "primary-source",
-        rule: "시험 코드·명칭·영역 비중·폐지일과 서비스 역할은 공급자 공식 가이드의 확인일에 귀속합니다.",
+        rule: "시험 코드·명칭·영역 비중·폐지일과 서비스 역할은 공급자 공식 가이드의 확인일에 귀속한다.",
       },
       {
         kind: "project-measurement",
-        rule: "합격·취업 효과나 성능·비용 우위는 실제 응시 결과와 같은 실습 조건의 측정 없이 보장하지 않습니다.",
+        rule: "합격·취업 효과나 성능·비용 우위는 실제 응시 결과와 같은 실습 조건의 측정 없이 보장하지 않는다.",
       },
     ],
   },
   "cloud-networking-request-path": {
     title: "클라우드 네트워크 요청 경로 글이 소유하는 범위",
     owns: [
-      "클라우드 네트워크는 DNS가 찾은 주소의 패킷이 목적지별 경로와 보안 규칙, 상태 검사와 사설 연결을 차례로 지나 응답이 돌아오는 규칙의 묶음입니다.",
-      "10.0.0.0/24의 256개 주소를 공개 앞 구역 128개와 사설 뒤 구역 128개로 나눕니다. 글 전체가 이 사례 하나를 같은 숫자로 끝까지 따라갑니다.",
+      "클라우드 네트워크는 DNS가 찾은 주소의 패킷이 목적지별 경로와 보안 규칙, 상태 검사와 사설 연결을 차례로 지나 응답이 돌아오는 규칙의 묶음이다.",
+      "10.0.0.0/24의 256개 주소를 공개 앞 구역 128개와 사설 뒤 구역 128개로 나눈다. 글 전체가 이 사례 하나를 같은 숫자로 끝까지 따라간다.",
     ],
     reuses: [
       {
@@ -28875,19 +28875,19 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "primary-source",
-        rule: "시험 코드·명칭·영역 비중·폐지일과 서비스 역할은 공급자 공식 가이드의 확인일에 귀속합니다.",
+        rule: "시험 코드·명칭·영역 비중·폐지일과 서비스 역할은 공급자 공식 가이드의 확인일에 귀속한다.",
       },
       {
         kind: "project-measurement",
-        rule: "합격·취업 효과나 성능·비용 우위는 실제 응시 결과와 같은 실습 조건의 측정 없이 보장하지 않습니다.",
+        rule: "합격·취업 효과나 성능·비용 우위는 실제 응시 결과와 같은 실습 조건의 측정 없이 보장하지 않는다.",
       },
     ],
   },
   "cloud-compute-selection": {
     title: "클라우드 컴퓨팅 선택 글이 소유하는 범위",
     owns: [
-      "VM·컨테이너·PaaS·함수는 실행 수명, 상태, 피크, 시작 지연, 필요한 제어권과 팀이 맡을 운영 부담을 맞춰 고릅니다.",
-      "하루 8만6400건을 건당 0.2초 처리하면 총 실행 4.8시간이지만 피크는 초당 100건입니다. 글 전체가 이 사례 하나를 같은 숫자로 끝까지 따라갑니다.",
+      "VM·컨테이너·PaaS·함수는 실행 수명, 상태, 피크, 시작 지연, 필요한 제어권과 팀이 맡을 운영 부담을 맞춰 고른다.",
+      "하루 8만6400건을 건당 0.2초 처리하면 총 실행 4.8시간이지만 피크는 초당 100건이다. 글 전체가 이 사례 하나를 같은 숫자로 끝까지 따라간다.",
     ],
     reuses: [
       {
@@ -28898,19 +28898,19 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "primary-source",
-        rule: "시험 코드·명칭·영역 비중·폐지일과 서비스 역할은 공급자 공식 가이드의 확인일에 귀속합니다.",
+        rule: "시험 코드·명칭·영역 비중·폐지일과 서비스 역할은 공급자 공식 가이드의 확인일에 귀속한다.",
       },
       {
         kind: "project-measurement",
-        rule: "합격·취업 효과나 성능·비용 우위는 실제 응시 결과와 같은 실습 조건의 측정 없이 보장하지 않습니다.",
+        rule: "합격·취업 효과나 성능·비용 우위는 실제 응시 결과와 같은 실습 조건의 측정 없이 보장하지 않는다.",
       },
     ],
   },
   "cloud-storage-database-selection": {
     title: "클라우드 저장소·데이터베이스 선택 글이 소유하는 범위",
     owns: [
-      "저장소는 읽고 쓰는 단위, 질의와 관계, 일관성, 지연·내구성·복구와 비용 약속을 데이터 종류마다 따로 맞춰 고릅니다.",
-      "주문 100건은 200KB이고 사진 1천 장은 2GB이므로 거래 데이터와 객체를 분리합니다. 글 전체가 이 사례 하나를 같은 숫자로 끝까지 따라갑니다.",
+      "저장소는 읽고 쓰는 단위, 질의와 관계, 일관성, 지연·내구성·복구와 비용 약속을 데이터 종류마다 따로 맞춰 고른다.",
+      "주문 100건은 200KB이고 사진 1천 장은 2GB이므로 거래 데이터와 객체를 분리한다. 글 전체가 이 사례 하나를 같은 숫자로 끝까지 따라간다.",
     ],
     reuses: [
       {
@@ -28921,19 +28921,19 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "primary-source",
-        rule: "시험 코드·명칭·영역 비중·폐지일과 서비스 역할은 공급자 공식 가이드의 확인일에 귀속합니다.",
+        rule: "시험 코드·명칭·영역 비중·폐지일과 서비스 역할은 공급자 공식 가이드의 확인일에 귀속한다.",
       },
       {
         kind: "project-measurement",
-        rule: "합격·취업 효과나 성능·비용 우위는 실제 응시 결과와 같은 실습 조건의 측정 없이 보장하지 않습니다.",
+        rule: "합격·취업 효과나 성능·비용 우위는 실제 응시 결과와 같은 실습 조건의 측정 없이 보장하지 않는다.",
       },
     ],
   },
   "cloud-reliability-observability-iac": {
     title: "클라우드 신뢰성·관측·IaC 글이 소유하는 범위",
     owns: [
-      "허용할 중단과 데이터 손실을 숫자로 정하고 관측·반복 배포·백업·전환과 비용 경보를 연결한 뒤 실제 고장으로 검증해야 운영 목표가 됩니다.",
-      "12시 장애에서 RPO 15분, RTO 60분을 정해 11시45분 이후 손실과 13시 복구 마감을 검증합니다. 글 전체가 이 사례 하나를 같은 숫자로 끝까지 따라갑니다.",
+      "허용할 중단과 데이터 손실을 숫자로 정하고 관측·반복 배포·백업·전환과 비용 경보를 연결한 뒤 실제 고장으로 검증해야 운영 목표가 된다.",
+      "12시 장애에서 RPO 15분, RTO 60분을 정해 11시45분 이후 손실과 13시 복구 마감을 검증한다. 글 전체가 이 사례 하나를 같은 숫자로 끝까지 따라간다.",
     ],
     reuses: [
       {
@@ -28944,11 +28944,11 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "primary-source",
-        rule: "시험 코드·명칭·영역 비중·폐지일과 서비스 역할은 공급자 공식 가이드의 확인일에 귀속합니다.",
+        rule: "시험 코드·명칭·영역 비중·폐지일과 서비스 역할은 공급자 공식 가이드의 확인일에 귀속한다.",
       },
       {
         kind: "project-measurement",
-        rule: "합격·취업 효과나 성능·비용 우위는 실제 응시 결과와 같은 실습 조건의 측정 없이 보장하지 않습니다.",
+        rule: "합격·취업 효과나 성능·비용 우위는 실제 응시 결과와 같은 실습 조건의 측정 없이 보장하지 않는다.",
       },
     ],
   },
@@ -30846,9 +30846,9 @@ export const EDITORIAL_BOUNDARIES = {
       { label: "구역과 흐름 정책", href: "/cs/isms-aml/isms-security-infra#zone-flow-policy" },
     ],
     evidence: [
-      { kind: "standard", rule: "표준 번호와 계보는 IEEE 802.1 위원회 안내 페이지와 RFC로 확인되는 범위만 쓰고, 원문을 대조하지 못한 사실은 limits 절에 밝힙니다." },
-      { kind: "primary-source", rule: "Linux 쪽 동작과 해시 식은 커널 문서와 설명서의 문구만 인용합니다." },
-      { kind: "model-boundary", rule: "벤더 명령은 Cisco IOS 계열 예시로만 쓰고 출력에는 (예시 출력)을 붙이며, MAC·포트·주소·해시 값은 가정으로 표시합니다." },
+      { kind: "standard", rule: "표준 번호와 계보는 IEEE 802.1 위원회 안내 페이지와 RFC로 확인되는 범위만 쓰고, 원문을 대조하지 못한 사실은 limits 절에 밝힌다." },
+      { kind: "primary-source", rule: "Linux 쪽 동작과 해시 식은 커널 문서와 설명서의 문구만 인용한다." },
+      { kind: "model-boundary", rule: "벤더 명령은 Cisco IOS 계열 예시로만 쓰고 출력에는 (예시 출력)을 붙이며, MAC·포트·주소·해시 값은 가정으로 표시한다." },
     ],
   },
   "ip-addressing-arp-routing-basics": {
@@ -30868,9 +30868,9 @@ export const EDITORIAL_BOUNDARIES = {
       { label: "점대점 /31 주소 배치 예", href: "/cs/gpu/b300-switchless-network#addressing" },
     ],
     evidence: [
-      { kind: "standard", rule: "프로토콜 동작은 RFC로 확인되는 범위만 쓰고, 절 번호를 적은 인용은 원문에서 위치를 확인합니다." },
-      { kind: "primary-source", rule: "Linux 쪽 기본값과 출력 칸은 커널 문서와 설명서의 설명을 따릅니다." },
-      { kind: "model-boundary", rule: "관리 거리 값은 Cisco IOS 계열 기본값 예시로만 쓰고, 출력에는 (예시 출력)을 붙이며, 주소·MAC·비용·해시 결과는 가정으로 표시합니다." },
+      { kind: "standard", rule: "프로토콜 동작은 RFC로 확인되는 범위만 쓰고, 절 번호를 적은 인용은 원문에서 위치를 확인한다." },
+      { kind: "primary-source", rule: "Linux 쪽 기본값과 출력 칸은 커널 문서와 설명서의 설명을 따른다." },
+      { kind: "model-boundary", rule: "관리 거리 값은 Cisco IOS 계열 기본값 예시로만 쓰고, 출력에는 (예시 출력)을 붙이며, 주소·MAC·비용·해시 결과는 가정으로 표시한다." },
     ],
   },
   "firewall-policy-nat-ha": {
@@ -30890,9 +30890,9 @@ export const EDITORIAL_BOUNDARIES = {
       { label: "구역과 흐름 정책", href: "/cs/isms-aml/isms-security-infra#zone-flow-policy" },
     ],
     evidence: [
-      { kind: "standard", rule: "NAT·NAPT의 이름, UDP 타이머 요구, 전환 시간 계산식은 RFC 3022·4787·9568의 정의만 씁니다." },
-      { kind: "primary-source", rule: "시간 기본값과 설정 이름은 현재 Linux 커널 문서의 값을 쓰고, 다른 장비에 그대로 옮기지 말라는 한계를 limits 절에 적습니다." },
-      { kind: "model-boundary", rule: "주소 198.51.100.7·203.0.113.10·10.0.0.5·192.0.2.1과 포트, 초당 1,000개·60초, 규칙표의 맞은 횟수는 설명용 가정으로 표시합니다." },
+      { kind: "standard", rule: "NAT·NAPT의 이름, UDP 타이머 요구, 전환 시간 계산식은 RFC 3022·4787·9568의 정의만 쓴다." },
+      { kind: "primary-source", rule: "시간 기본값과 설정 이름은 현재 Linux 커널 문서의 값을 쓰고, 다른 장비에 그대로 옮기지 말라는 한계를 limits 절에 적는다." },
+      { kind: "model-boundary", rule: "주소 198.51.100.7·203.0.113.10·10.0.0.5·192.0.2.1과 포트, 초당 1,000개·60초, 규칙표의 맞은 횟수는 설명용 가정으로 표시한다." },
     ],
   },
   "l4-l7-load-balancing": {
@@ -30913,9 +30913,9 @@ export const EDITORIAL_BOUNDARIES = {
       { label: "방화벽의 주소 변환과 이중화", href: "/cs/cloud/firewall-policy-nat-ha#nat" },
     ],
     evidence: [
-      { kind: "standard", rule: "원래 주소 전달은 RFC 7239와 PROXY protocol 명세의 형식만 쓰고, 제품별 헤더 동작은 limits 절에 다르다고 밝힙니다." },
-      { kind: "primary-source", rule: "DSR 서버 설정은 Linux 커널 문서의 arp_ignore·arp_announce 정의를 근거로 씁니다." },
-      { kind: "model-boundary", rule: "검사 5초·3회·2회, 비우기 30초, 초당 300건, 응답이 요청의 100배, 해시 0~5는 설명용 가정으로 표시하고 제품 기본값처럼 쓰지 않습니다." },
+      { kind: "standard", rule: "원래 주소 전달은 RFC 7239와 PROXY protocol 명세의 형식만 쓰고, 제품별 헤더 동작은 limits 절에 다르다고 밝힌다." },
+      { kind: "primary-source", rule: "DSR 서버 설정은 Linux 커널 문서의 arp_ignore·arp_announce 정의를 근거로 쓴다." },
+      { kind: "model-boundary", rule: "검사 5초·3회·2회, 비우기 30초, 초당 300건, 응답이 요청의 100배, 해시 0~5는 설명용 가정으로 표시하고 제품 기본값처럼 쓰지 않는다." },
     ],
   },
   "server-bringup-raid-lvm": {
@@ -30935,9 +30935,9 @@ export const EDITORIAL_BOUNDARIES = {
       { label: "원하는 상태와 설정 표류", href: "/cs/cloud/linux-sre-metrics-slo-safe-change#config-drift" },
     ],
     evidence: [
-      { kind: "primary-source", rule: "RAID 수준과 재구성 동작은 md(4)·mdadm(8), LVM은 lvm(8)·lvextend(8), SSH는 sshd_config(5)·sshd(8) 원문의 문장만 근거로 씁니다." },
-      { kind: "model-boundary", rule: "4TB 디스크 4개, 초당 150MB, 8,000G 어림, 관리망 10.0.10.0/24는 설명용 가정으로 표시하고 실측처럼 쓰지 않습니다." },
-      { kind: "selection-boundary", rule: "서버 회사의 관리 화면·도구 이름과 장비 모델은 쓰지 않고 BMC, IPMI, Redfish 같은 일반 이름과 규격으로만 적습니다." },
+      { kind: "primary-source", rule: "RAID 수준과 재구성 동작은 md(4)·mdadm(8), LVM은 lvm(8)·lvextend(8), SSH는 sshd_config(5)·sshd(8) 원문의 문장만 근거로 쓴다." },
+      { kind: "model-boundary", rule: "4TB 디스크 4개, 초당 150MB, 8,000G 어림, 관리망 10.0.10.0/24는 설명용 가정으로 표시하고 실측처럼 쓰지 않는다." },
+      { kind: "selection-boundary", rule: "서버 회사의 관리 화면·도구 이름과 장비 모델은 쓰지 않고 BMC, IPMI, Redfish 같은 일반 이름과 규격으로만 적는다." },
     ],
   },
   "ops-automation-partial-failure": {
@@ -30958,9 +30958,9 @@ export const EDITORIAL_BOUNDARIES = {
       { label: "systemd 유닛", href: "/cs/cloud/linux-systemd-boot-change-incidents" },
     ],
     evidence: [
-      { kind: "primary-source", rule: "명령 실행과 난수는 Python 표준 라이브러리 문서, 잠금과 예약은 flock(1)·flock(2)·crontab(5)·systemd.timer(5), 도구 동작은 Ansible 공식 문서의 문장만 근거로 씁니다." },
-      { kind: "model-boundary", rule: "장비 100대, 37번째, 재시도 3회와 2초·4초·8초, 한 대 30초, 먼저 3대, 실패 5대, 5분 주기와 7분 실행, 바뀜 3은 설명용 가정으로 표시하고 실측처럼 쓰지 않습니다." },
-      { kind: "selection-boundary", rule: "예시 작업은 설정 파일 배포와 계정 비밀번호 교체 같은 일반 작업으로만 쓰고, 특정 조직·제품·장비 이름과 그 운영 맥락은 적지 않습니다." },
+      { kind: "primary-source", rule: "명령 실행과 난수는 Python 표준 라이브러리 문서, 잠금과 예약은 flock(1)·flock(2)·crontab(5)·systemd.timer(5), 도구 동작은 Ansible 공식 문서의 문장만 근거로 쓴다." },
+      { kind: "model-boundary", rule: "장비 100대, 37번째, 재시도 3회와 2초·4초·8초, 한 대 30초, 먼저 3대, 실패 5대, 5분 주기와 7분 실행, 바뀜 3은 설명용 가정으로 표시하고 실측처럼 쓰지 않는다." },
+      { kind: "selection-boundary", rule: "예시 작업은 설정 파일 배포와 계정 비밀번호 교체 같은 일반 작업으로만 쓰고, 특정 조직·제품·장비 이름과 그 운영 맥락은 적지 않는다." },
     ],
   },
   "network-device-monitoring-snmp-syslog": {
@@ -30979,9 +30979,9 @@ export const EDITORIAL_BOUNDARIES = {
       { label: "트래픽 모양과 큐", href: "/cs/gpu/hw-network#workload-contract" },
     ],
     evidence: [
-      { kind: "standard", rule: "SNMP 동작·포트·보안 수준, 카운터 크기, syslog 우선순위와 전송, 지연 변동의 정의는 RFC 본문에 있는 내용만 씁니다." },
-      { kind: "model-boundary", rule: "표본 값 20억·132.5억, 버퍼 1 MB, CRC 120·4,620, 지연 네 값, 평소 범위와 경보 선은 설명용 가정으로 표시합니다." },
-      { kind: "selection-boundary", rule: "장비 명령과 출력은 Cisco IOS 계열 형식과 net-snmp를 예시로만 쓰고 제조사·버전 차이를 밝힙니다." },
+      { kind: "standard", rule: "SNMP 동작·포트·보안 수준, 카운터 크기, syslog 우선순위와 전송, 지연 변동의 정의는 RFC 본문에 있는 내용만 쓴다." },
+      { kind: "model-boundary", rule: "표본 값 20억·132.5억, 버퍼 1 MB, CRC 120·4,620, 지연 네 값, 평소 범위와 경보 선은 설명용 가정으로 표시한다." },
+      { kind: "selection-boundary", rule: "장비 명령과 출력은 Cisco IOS 계열 형식과 net-snmp를 예시로만 쓰고 제조사·버전 차이를 밝힌다." },
     ],
   },
   "network-fault-isolation": {
@@ -31001,10 +31001,10 @@ export const EDITORIAL_BOUNDARIES = {
       { label: "장애 대응 절차", href: "/cs/gpu/dc-incident-response" },
     ],
     evidence: [
-      { kind: "standard", rule: "TCP reset, Path MTU Discovery, ICMP 메시지의 동작은 RFC 본문에 있는 내용만 씁니다." },
-      { kind: "primary-source", rule: "명령 옵션과 기본값(tcp_syn_retries, tcp_mtu_probing, traceroute 기본 방식)은 Linux 설명서와 커널 문서로 확인한 것만 씁니다." },
-      { kind: "model-boundary", rule: "주소 10.0.10.25·203.0.113.10, 구간 MTU 1400, 인원과 시각, 명령 출력은 예시·가정으로 표시합니다." },
-      { kind: "selection-boundary", rule: "스위치 명령은 Cisco IOS 계열 형식을 예시로만 쓰고 제조사·버전 차이를 밝힙니다." },
+      { kind: "standard", rule: "TCP reset, Path MTU Discovery, ICMP 메시지의 동작은 RFC 본문에 있는 내용만 쓴다." },
+      { kind: "primary-source", rule: "명령 옵션과 기본값(tcp_syn_retries, tcp_mtu_probing, traceroute 기본 방식)은 Linux 설명서와 커널 문서로 확인한 것만 쓴다." },
+      { kind: "model-boundary", rule: "주소 10.0.10.25·203.0.113.10, 구간 MTU 1400, 인원과 시각, 명령 출력은 예시·가정으로 표시한다." },
+      { kind: "selection-boundary", rule: "스위치 명령은 Cisco IOS 계열 형식을 예시로만 쓰고 제조사·버전 차이를 밝힌다." },
     ],
   },
   "agent-prompt-cache-and-cost": {
@@ -31957,9 +31957,9 @@ export const EDITORIAL_BOUNDARIES = {
       { label: "랙 앞 실무", href: "/cs/gpu/dc-rack-floor-practice" },
     ],
     evidence: [
-      { kind: "primary-source", rule: "포트 수, 버퍼, 경로 수, 전력, 처리량 같은 사양은 공급자 데이터시트의 값만 쓰고, 공급자의 지연·전력 효율 표현은 모두 공급자 주장으로 적습니다." },
-      { kind: "secondary-source", rule: "가격은 판매점 공개 표시가와 직판 호환사 표시가를 자릿수·배수·비율로만 쓰고 종류와 확인일 2026-12-25를 밝히며, 검색 결과로만 본 값은 그렇게 표시하고 한국 내 가격은 찾지 못함으로 적습니다." },
-      { kind: "model-boundary", rule: "서버 20대 랙, 링크 40개, 상향 8개, 800G 64포트의 모듈 64 + 128은 설명용 가정이고 규모별 구성은 공급자 참조 설계 한 건을 빼면 가정입니다." },
+      { kind: "primary-source", rule: "포트 수, 버퍼, 경로 수, 전력, 처리량 같은 사양은 공급자 데이터시트의 값만 쓰고, 공급자의 지연·전력 효율 표현은 모두 공급자 주장으로 적는다." },
+      { kind: "secondary-source", rule: "가격은 판매점 공개 표시가와 직판 호환사 표시가를 자릿수·배수·비율로만 쓰고 종류와 확인일 2026-12-25를 밝히며, 검색 결과로만 본 값은 그렇게 표시하고 한국 내 가격은 찾지 못함으로 적는다." },
+      { kind: "model-boundary", rule: "서버 20대 랙, 링크 40개, 상향 8개, 800G 64포트의 모듈 64 + 128은 설명용 가정이고 규모별 구성은 공급자 참조 설계 한 건을 빼면 가정이다." },
     ],
   },
   "device-addresses-and-pinning": {
@@ -33115,9 +33115,9 @@ export const EDITORIAL_BOUNDARIES = {
       { label: "랙 앞 실무", href: "/cs/gpu/dc-rack-floor-practice" },
     ],
     evidence: [
-      { kind: "primary-source", rule: "도달 거리, 커넥터, 허용 손실, 송수신 세기, 케이블 길이와 전력은 공급자 데이터시트에서 직접 연 값만 쓰고 열지 못한 800G와 규격 원문은 확인하지 못했다고 적습니다." },
-      { kind: "secondary-source", rule: "가격은 판매점과 직판 호환사 표시가에서 계산한 배수와 비율만 쓰고 종류와 확인일 2026-12-25를 밝히며, 판매 목록 설명(AEC 길이, 분기 케이블)은 그렇게 표시하고 한국 내 가격은 찾지 못함으로 적습니다." },
-      { kind: "model-boundary", rule: "광섬유 0.4 dB/km, 연결점 0.5 dB, 경로 구간, 랙당 콘솔 장비 3대와 25% 여유는 설명용 가정이고 모듈 이름에서 읽는 값만 공급자 값입니다." },
+      { kind: "primary-source", rule: "도달 거리, 커넥터, 허용 손실, 송수신 세기, 케이블 길이와 전력은 공급자 데이터시트에서 직접 연 값만 쓰고 열지 못한 800G와 규격 원문은 확인하지 못했다고 적는다." },
+      { kind: "secondary-source", rule: "가격은 판매점과 직판 호환사 표시가에서 계산한 배수와 비율만 쓰고 종류와 확인일 2026-12-25를 밝히며, 판매 목록 설명(AEC 길이, 분기 케이블)은 그렇게 표시하고 한국 내 가격은 찾지 못함으로 적는다." },
+      { kind: "model-boundary", rule: "광섬유 0.4 dB/km, 연결점 0.5 dB, 경로 구간, 랙당 콘솔 장비 3대와 25% 여유는 설명용 가정이고 모듈 이름에서 읽는 값만 공급자 값이다." },
     ],
   },
   "lora-variants-and-settings": {

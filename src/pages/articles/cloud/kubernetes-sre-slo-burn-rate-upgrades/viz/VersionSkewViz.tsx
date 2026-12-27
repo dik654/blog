@@ -20,13 +20,13 @@ interface SkewScene {
 }
 
 const SCENES: readonly SkewScene[] = [
-  { label: "허용 범위는 apiserver 를 따라갑니다", summary: "apiserver N 기준", api: 0, target: null, rejected: false, cm: 0, kubelet: -3, proxy: -2, bad: false, note: "kubelet 은 N−3까지 뒤처져도 되지만 N보다 새로울 수는 없습니다. 점의 시작 위치는 규칙을 보이려는 가정입니다." },
-  { label: "두 단계를 한 번에 뛰면", summary: "N → N+2 · 거부", api: 0, target: 2, rejected: true, cm: 0, kubelet: -3, proxy: -2, bad: false, note: "kubeadm(이 규칙을 집행하는 도구)은 한 번에 minor 1단계만 올립니다. 정식 릴리스면 Mandatory 오류, CI 버전이면 강제 실행(-f)으로 넘길 수 있는 Skippable 오류입니다." },
-  { label: "N+1 도 아직 막힙니다", summary: "N+1 > (N−3) + 3 · 오류", api: 0, target: 1, rejected: true, cm: 0, kubelet: -3, proxy: -2, bad: true, note: "점선이 N+1일 때의 허용 범위입니다. N−3 kubelet 은 그 밖이라 kubeadm 의 kubelet 검사(detectTooOldKubelets)가 오류를 돌려줍니다." },
-  { label: "그 노드부터 올립니다", summary: "kubelet N−3 → N−2", api: 0, target: 1, rejected: false, cm: 0, kubelet: -2, proxy: -2, bad: false, note: "노드를 drain(Pod 를 비움)한 뒤 kubelet 을 올립니다. 이제 N+1 > (N−2) + 3이 거짓이라 점선 범위 안에 듭니다." },
-  { label: "1. kube-apiserver", summary: "N → N+1", api: 1, target: null, rejected: false, cm: 0, kubelet: -2, proxy: -2, bad: false, note: "허용 범위가 한 칸 오른쪽으로 옮겨 갑니다. HA cluster 의 apiserver 들은 서로 minor 1단계 안에 있어야 합니다." },
-  { label: "2. controller-manager·scheduler", summary: "N → N+1", api: 1, target: null, rejected: false, cm: 1, kubelet: -2, proxy: -2, bad: false, note: "apiserver 가 먼저 올라갔기 때문에 이들은 apiserver 보다 새롭지 않습니다." },
-  { label: "3. drain 뒤 kubelet, 4. kube-proxy", summary: "각각 N−2 → N−1", api: 1, target: null, rejected: false, cm: 1, kubelet: -1, proxy: -1, bad: false, note: "kubelet 은 제자리에서 minor 를 올릴 수 없어 노드를 비운 뒤 올리고, kube-proxy 가 마지막입니다. 이렇게 한 단계씩 되풀이합니다." },
+  { label: "허용 범위는 apiserver 를 따라간다", summary: "apiserver N 기준", api: 0, target: null, rejected: false, cm: 0, kubelet: -3, proxy: -2, bad: false, note: "kubelet 은 N−3까지 뒤처져도 되지만 N보다 새로울 수는 없다. 점의 시작 위치는 규칙을 보이려는 가정이다." },
+  { label: "두 단계를 한 번에 뛰면", summary: "N → N+2 · 거부", api: 0, target: 2, rejected: true, cm: 0, kubelet: -3, proxy: -2, bad: false, note: "kubeadm(이 규칙을 집행하는 도구)은 한 번에 minor 1단계만 올린다. 정식 릴리스면 Mandatory 오류, CI 버전이면 강제 실행(-f)으로 넘길 수 있는 Skippable 오류가 난다." },
+  { label: "N+1 도 아직 막힌다", summary: "N+1 > (N−3) + 3 · 오류", api: 0, target: 1, rejected: true, cm: 0, kubelet: -3, proxy: -2, bad: true, note: "점선이 N+1일 때의 허용 범위다. N−3 kubelet 은 그 밖이라 kubeadm 의 kubelet 검사(detectTooOldKubelets)가 오류를 돌려준다." },
+  { label: "그 노드부터 올린다", summary: "kubelet N−3 → N−2", api: 0, target: 1, rejected: false, cm: 0, kubelet: -2, proxy: -2, bad: false, note: "노드를 drain(Pod 를 비움)한 뒤 kubelet 을 올린다. 이제 N+1 > (N−2) + 3이 거짓이라 점선 범위 안에 든다." },
+  { label: "1. kube-apiserver", summary: "N → N+1", api: 1, target: null, rejected: false, cm: 0, kubelet: -2, proxy: -2, bad: false, note: "허용 범위가 한 칸 오른쪽으로 옮겨 간다. HA cluster 의 apiserver 들은 서로 minor 1단계 안에 있어야 한다." },
+  { label: "2. controller-manager·scheduler", summary: "N → N+1", api: 1, target: null, rejected: false, cm: 1, kubelet: -2, proxy: -2, bad: false, note: "apiserver 가 먼저 올라갔으니 이들은 apiserver 보다 새롭지 않다." },
+  { label: "3. drain 뒤 kubelet, 4. kube-proxy", summary: "각각 N−2 → N−1", api: 1, target: null, rejected: false, cm: 1, kubelet: -1, proxy: -1, bad: false, note: "kubelet 은 제자리에서 minor 를 올릴 수 없어 노드를 비운 뒤 올리고, kube-proxy 가 마지막이다. 이렇게 한 단계씩 되풀이한다." },
 ];
 
 const ROWS = [
@@ -51,8 +51,8 @@ export default function VersionSkewViz() {
   return (
     <SceneShell
       eyebrow="version skew"
-      title="허용 범위는 kube-apiserver 를 따라 움직입니다"
-      description="가로는 minor 버전(1.36·1.37의 가운데 숫자)이고 N은 업그레이드를 시작할 때의 kube-apiserver입니다. 칠한 칸이 지금의 허용 범위, 점이 현재 버전, 점선 원이 올리려는 목표이고 ✕는 거부입니다."
+      title="허용 범위는 kube-apiserver 를 따라 움직인다"
+      description="가로는 minor 버전(1.36·1.37의 가운데 숫자)이고 N은 업그레이드를 시작할 때의 kube-apiserver다. 칠한 칸이 지금의 허용 범위, 점이 현재 버전, 점선 원이 올리려는 목표이고 ✕는 거부다."
       ariaLabel="구성 요소별 허용 버전 범위와 업그레이드 순서"
       scenes={SCENES}
       render={(active) => {

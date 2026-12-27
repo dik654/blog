@@ -2,29 +2,29 @@ import SceneShell from "./SceneShell";
 
 /**
  * 본문 대응: #pod-boundary — network namespace, pause container, veth pair.
- * 10.244.1.12는 3절의 client, 10.244.1.21은 같은 node의 다른 Pod 예시(가정)입니다.
- * container 수는 가정이며, 장면이 바뀌어도 칸 위치는 그대로입니다.
+ * 10.244.1.12는 3절의 client, 10.244.1.21은 같은 node의 다른 Pod 예시(가정)다.
+ * container 수는 가정이며, 장면이 바뀌어도 칸 위치는 그대로다.
  */
 const SCENES = [
   {
     label: "같은 이름, 다른 view",
     summary: "eth0 두 개 · 충돌 없음",
-    note: "network namespace는 interface·route·neighbor table을 process 묶음마다 따로 두는 Linux 기능입니다. 그래서 같은 host의 두 Pod가 모두 eth0이라는 이름을 써도 충돌하지 않습니다.",
+    note: "network namespace는 interface·route·neighbor table을 process 묶음마다 따로 두는 Linux 기능이다. 그래서 같은 host의 두 Pod가 모두 eth0이라는 이름을 써도 충돌하지 않는다.",
   },
   {
-    label: "Pod 안에서는 함께 씁니다",
+    label: "Pod 안에서는 함께 쓴다",
     summary: "container 2개 · IP 1개",
-    note: "한 Pod 안의 여러 container는 이 view를 함께 씁니다. 그래서 같은 IP와 loopback(자기 자신을 가리키는 주소)을 공유합니다. container 2개는 설명용 가정입니다.",
+    note: "한 Pod 안의 여러 container는 이 view를 함께 쓴다. 그래서 같은 IP와 loopback(자기 자신을 가리키는 주소)을 공유한다. container 2개는 설명용 가정이다.",
   },
   {
     label: "view를 붙잡는 container",
     summary: "container 재시작 · 주소 유지",
-    note: "container가 재시작할 때마다 view가 사라지면 나머지 container의 주소도 흔들립니다. 그래서 sandbox 역할의 작은 container(흔히 pause container)가 namespace를 잡고 있고, runtime이 업무 container를 그 안에 넣습니다.",
+    note: "container가 재시작할 때마다 view가 사라지면 나머지 container의 주소도 흔들린다. 그래서 sandbox 역할의 작은 container(흔히 pause container)가 namespace를 잡고 있고, runtime이 업무 container를 그 안에 넣는다.",
   },
   {
     label: "host와 잇는 가상 선",
     summary: "Pod eth0 ↔ host cali…",
-    note: "veth pair는 양끝짜리 가상 선입니다. 한쪽은 Pod 안에서 eth0으로, 반대쪽은 host에서 cali… 같은 이름으로 보입니다. CNI plugin이 Pod 생성 때 이 interface·IP·route를 설정하지만, Service backend 선택이나 HTTP routing까지 한 구성요소가 모두 맡는다는 뜻은 아닙니다.",
+    note: "veth pair는 양끝짜리 가상 선이다. 한쪽은 Pod 안에서 eth0으로, 반대쪽은 host에서 cali… 같은 이름으로 보인다. CNI plugin이 Pod 생성 때 이 interface·IP·route를 설정하지만, Service backend 선택이나 HTTP routing까지 한 구성요소가 모두 맡는다는 뜻은 아니다.",
   },
 ] as const;
 
@@ -73,7 +73,7 @@ export default function PodNamespaceVethViz() {
     <SceneShell
       eyebrow="Pod의 안과 밖"
       title="한 host 안에 eth0이 여럿 있어도 괜찮은 구조"
-      description="바깥 칸이 node의 host이고, 파란 테두리 칸 하나가 Pod의 network namespace(별도 network view)입니다. 주소는 이 글의 사례이며 두 번째 Pod는 설명용 가정입니다."
+      description="바깥 칸이 node의 host이고, 파란 테두리 칸 하나가 Pod의 network namespace(별도 network view)다. 주소는 이 글의 사례이며 두 번째 Pod는 설명용 가정이다."
       ariaLabel="host 안의 두 Pod가 network namespace, pause container, veth pair로 나뉘고 이어지는 구조"
       scenes={SCENES}
       render={(scene) => (

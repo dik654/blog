@@ -21,7 +21,7 @@ const SCENES: readonly DrainScene[] = [
   {
     label: "drain 전",
     summary: "4 Ready − 3 = 1 허용",
-    note: "worker-a에 checkout Pod 둘, 다른 노드에 둘이 Ready입니다. PDB 컨트롤러는 Ready이고 삭제 중이 아닌 Pod를 세어 DisruptionsAllowed를 1로 적어 둡니다.",
+    note: "worker-a에 checkout Pod 둘, 다른 노드에 둘이 Ready다. PDB 컨트롤러는 Ready이고 삭제 중이 아닌 Pod를 세어 DisruptionsAllowed를 1로 적어 둔다.",
     pods: ["ready", "ready", "ready", "ready", "none"],
     healthy: 4,
     log: [],
@@ -29,7 +29,7 @@ const SCENES: readonly DrainScene[] = [
   {
     label: "Pod 1 축출 → 허용",
     summary: "삭제 중 → 3 Ready − 3 = 0",
-    note: "drain이 Pod 1에 Eviction을 보내면 Allowed가 1이라 통과합니다. Pod 1은 삭제되는 동안 건강 수에서 빠지므로 currentHealthy가 3, Allowed가 0이 됩니다.",
+    note: "drain이 Pod 1에 Eviction을 보내면 Allowed가 1이라 통과한다. Pod 1은 삭제되는 동안 건강 수에서 빠지니 currentHealthy는 3, Allowed는 0이 된다.",
     pods: ["deleting", "ready", "ready", "ready", "none"],
     healthy: 3,
     log: ["Pod 1 · 허용"],
@@ -37,7 +37,7 @@ const SCENES: readonly DrainScene[] = [
   {
     label: "Pod 2 축출 → 429",
     summary: "Allowed 0 → 429 · 5초 뒤 다시",
-    note: "같은 노드의 Pod 2에 대한 Eviction은 Allowed가 0이라 429로 거절됩니다. drain은 'will retry after 5s'를 찍고 5초 잔 뒤 다시 묻습니다.",
+    note: "같은 노드의 Pod 2를 내보내려는 Eviction은 Allowed가 0이라 429로 거절된다. drain은 'will retry after 5s'를 찍고 5초 잔 뒤 다시 묻는다.",
     pods: ["deleting", "ready", "ready", "ready", "none"],
     healthy: 3,
     log: ["Pod 1 · 허용", "Pod 2 · 429"],
@@ -45,7 +45,7 @@ const SCENES: readonly DrainScene[] = [
   {
     label: "새 Pod가 Ready가 되면",
     summary: "4 Ready − 3 = 1 → Pod 2 허용",
-    note: "ReplicaSet이 다른 노드에 새 Pod를 만들고 그것이 Ready가 되면 currentHealthy가 4로 돌아옵니다. 그다음 재시도에서 Pod 2의 축출이 허용됩니다. 재시도가 몇 번 걸리는지는 새 Pod가 Ready가 되는 시간에 달렸습니다.",
+    note: "ReplicaSet이 다른 노드에 만든 새 Pod가 Ready가 되면 currentHealthy가 4로 돌아오고, 그다음 재시도에서 Pod 2의 축출이 허용된다. 재시도가 몇 번 걸릴지는 새 Pod가 Ready가 되는 시간에 달렸다.",
     pods: ["gone", "ready", "ready", "ready", "new-ready"],
     healthy: 4,
     log: ["Pod 1 · 허용", "Pod 2 · 429", "…", "Pod 2 · 허용"],
@@ -53,7 +53,7 @@ const SCENES: readonly DrainScene[] = [
   {
     label: "새 Pod가 Ready가 못 되면",
     summary: "20분 ÷ 5초 = 약 240번의 429",
-    note: "이미지 pull 실패든 readiness probe 실패든 새 Pod가 Ready가 못 되면 currentHealthy는 3에 머물고 429만 반복됩니다. drain의 기본 timeout은 무한이라 1절처럼 20분째 멈춰 있습니다.",
+    note: "이미지 pull 실패든 readiness probe 실패든 새 Pod가 Ready가 못 되면 currentHealthy는 3에 머물고 429만 반복된다. drain의 기본 timeout이 무한이라 1절처럼 20분째 멈춰 있게 된다.",
     pods: ["gone", "ready", "ready", "ready", "new-notready"],
     healthy: 3,
     log: ["Pod 1 · 허용", "Pod 2 · 429", "…", "Pod 2 · 429 (20분째)"],
@@ -86,9 +86,9 @@ export default function DrainRetryViz() {
   return (
     <SceneShell
       eyebrow="drain과 PDB"
-      title="drain은 Ready 수가 돌아와야 다음 Pod를 내보냅니다"
-      description="worker-a 칸이 비우려는 노드이고, 다른 노드 칸이 나머지입니다. 아래 식이 그 순간 PDB가 허용하는 축출 수(DisruptionsAllowed)이고, 맨 아래 줄이 drain이 받은 응답입니다."
-      note="replicas 4와 minAvailable 3은 글의 가정이고, Pod 3·4를 worker-a 밖에 둔 배치는 그림을 위한 가정입니다. 240번은 20분을 재시도 간격 5초로 나눈 산술값입니다."
+      title="drain은 Ready 수가 돌아와야 다음 Pod를 내보낸다"
+      description="worker-a 칸이 비우려는 노드이고 다른 노드 칸이 나머지다. 아래 식은 그 순간 PDB가 허용하는 축출 수(DisruptionsAllowed), 맨 아래 줄은 drain이 받은 응답이다."
+      note="replicas 4와 minAvailable 3은 글의 가정이고, Pod 3·4를 worker-a 밖에 둔 배치는 그림을 위한 가정이다. 240번은 20분을 재시도 간격 5초로 나눈 산술값이다."
       ariaLabel="kubectl drain이 PDB 예산 때문에 두 번째 Pod 축출에서 429를 받고 재시도하는 과정"
       scenes={SCENES}
       render={(active) => {

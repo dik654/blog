@@ -10,9 +10,9 @@ export default function CapacityGapViz() {
   return (
     <VizFrame
       eyebrow="용량 계산"
-      title="Pod 객체가 세 개여도 Ready가 둘이면 처리 용량은 둘 분만 나옵니다"
-      description="replicas는 만들 Pod 수를 적지만, 사용자 요청은 준비 검사를 통과한 Pod에만 전달됩니다."
-      note="Pod당 35 req/s와 입력 90 req/s는 경로를 설명하기 위한 가정입니다."
+      title="Pod 객체가 세 개여도 Ready가 둘이면 처리 용량은 둘 분만 나온다"
+      description="replicas는 만들 Pod 수를 적지만, 사용자 요청은 준비 검사를 통과한 Pod에만 전달된다."
+      note="Pod당 35 req/s와 입력 90 req/s는 경로를 설명하기 위한 가정이다."
       canvasClassName="p-3 sm:p-6"
     >
       <div className="grid min-w-0 gap-3 md:grid-cols-[minmax(0,0.8fr)_2rem_minmax(0,1.35fr)_2rem_minmax(0,0.9fr)] md:items-center">
@@ -72,7 +72,7 @@ export default function CapacityGapViz() {
       </div>
 
       <p className="mt-4 border-t border-border pt-4 text-sm leading-6 text-muted-foreground">
-        Controller가 맞추는 값은 <strong className="text-foreground">존재하는 Pod 수</strong>이고, 사용자 용량을 만드는 값은 <strong className="text-foreground">Ready endpoint 수</strong>입니다. 두 숫자 사이를 다섯 단계로 쪼개 어디서 멈춰 있는지 찾아야 합니다.
+        Controller가 맞추는 값은 <strong className="text-foreground">존재하는 Pod 수</strong>이고, 사용자 용량을 만드는 값은 <strong className="text-foreground">Ready endpoint 수</strong>다. 두 숫자 사이를 다섯 단계로 쪼개야 어디서 멈춰 있는지 찾을 수 있다.
       </p>
     </VizFrame>
   );
