@@ -3,6 +3,8 @@ import { CLOUD_BOOK } from "./cloud";
 import { ELECTRONICS_BOOK } from "./electronics";
 import { HISTORY_BOOK } from "./history";
 import { PHILOSOPHY_BOOK } from "./philosophy";
+import { POLITICS_BOOK } from "./politics";
+import { LAW_BOOK } from "./law";
 import type { CategoryBook } from "./types";
 
 /** 책 목차로 첫 화면을 여는 카테고리. 원장은 이 폴더 한 곳입니다. */
@@ -12,6 +14,8 @@ export const CATEGORY_BOOKS: Readonly<Partial<Record<string, CategoryBook>>> = {
   circuits: ELECTRONICS_BOOK,
   testimony: HISTORY_BOOK,
   reasoning: PHILOSOPHY_BOOK,
+  polity: POLITICS_BOOK,
+  "legal-system": LAW_BOOK,
 };
 
 export function getCategoryBook(category: string): CategoryBook | undefined {

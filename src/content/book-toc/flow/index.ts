@@ -3,6 +3,8 @@ import { CLOUD_BOOK_FLOW } from "./cloud.ts";
 import { ELECTRONICS_BOOK_FLOW } from "./electronics.ts";
 import { HISTORY_BOOK_FLOW } from "./history.ts";
 import { PHILOSOPHY_BOOK_FLOW } from "./philosophy.ts";
+import { POLITICS_BOOK_FLOW } from "./politics.ts";
+import { LAW_BOOK_FLOW } from "./law.ts";
 import { flowKey, type BookFlowEntry, type FlowLayer } from "./types.ts";
 
 export * from "./types.ts";
@@ -13,6 +15,8 @@ export const BOOK_FLOWS: Readonly<Record<string, Readonly<Record<string, BookFlo
   circuits: ELECTRONICS_BOOK_FLOW,
   testimony: HISTORY_BOOK_FLOW,
   reasoning: PHILOSOPHY_BOOK_FLOW,
+  polity: POLITICS_BOOK_FLOW,
+  "legal-system": LAW_BOOK_FLOW,
 };
 
 export function getBookFlow(category: string, layer: FlowLayer, id: string): BookFlowEntry | undefined {
