@@ -63,6 +63,12 @@ export function mainSectionIds(articleFile) {
       text: source.slice(m.index, starts[i + 1]?.index ?? source.length),
     }));
     const defaultName = source.match(/^export\s+default\s+(\w+)\s*;/m)?.[1];
+    // import Body from "./Body"; export default Body; 도 실제 본문을 따라간다.
+    if (!name && defaultName && imports.has(defaultName)) {
+      const next = resolveFile(file, imports.get(defaultName));
+      if (next) visit(next);
+      return;
+    }
     const block = name
       ? blocks.find((b) => b.name === name)
       : blocks.find((b) => b.isDefault || b.name === defaultName);

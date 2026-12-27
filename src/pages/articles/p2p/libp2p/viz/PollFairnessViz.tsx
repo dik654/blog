@@ -32,14 +32,14 @@ const SCENES = [
     summary: "3곳 모두 Pending → waker 등록",
     passes: [["pending", "pending", "pending"]] as Cell[][],
     result: "Poll::Pending 반환 · 다음 I/O 준비 때 다시 깨움",
-    note: "세 곳을 순서대로 poll했는데 진행할 일이 없으면 waker(다음 I/O가 준비되면 다시 깨워 달라는 등록)를 남기고 Pending을 반환합니다. Pending은 실패가 아니라 CPU를 양보한 상태입니다.",
+    note: "세 곳을 차례로 poll해도 할 일이 없다면 다음 입출력이 준비될 때 깨워 줄 waker를 등록한 뒤 Pending을 반환한다. 그동안 다른 작업이 CPU를 쓸 수 있다.",
   },
   {
     label: "Behaviour가 Ready",
     summary: "action 처리 → loop 처음으로",
     passes: [["ready", "skipped", "skipped"]] as Cell[][],
     result: "Dial·NotifyHandler 처리 후 Behaviour부터 다시",
-    note: "Behaviour가 Ready를 내면 Swarm은 그 action을 처리하고 loop를 계속합니다. 그 pass에서는 connection pool과 listener까지 차례가 내려가지 않습니다.",
+    note: "Behaviour가 Ready를 내면 Swarm은 그 동작을 처리하고 처음으로 돌아간다. 이번에는 연결 풀과 리스너를 건너뛴다.",
   },
   {
     label: "Ready가 계속되면",
@@ -50,7 +50,7 @@ const SCENES = [
       ["ready", "waiting", "waiting"],
     ] as Cell[][],
     result: "다른 component의 event delay가 쌓일 수 있음",
-    note: "Behaviour나 Handler가 계속 Ready를 내는 workload에서는 순서가 고정돼 있어도 다른 component의 event가 늦어질 수 있습니다. 그래서 실제 binary에서 그 delay를 측정해야 합니다.",
+    note: "Behaviour나 Handler가 계속 Ready를 내면 처리 순서가 고정되어 있어도 다른 부품의 이벤트가 늦어질 수 있다. 실제 실행 파일에서 그 지연을 측정해야 한다.",
   },
   {
     label: "한 번에 조금만",
@@ -60,7 +60,7 @@ const SCENES = [
       ["pending", "served", "pending"],
     ] as Cell[][],
     result: "Behaviour가 양보하면 pool·listener 차례가 옴",
-    note: "사용자 protocol이 한 poll에서 무한 작업하지 않고 bounded queue와 cooperative yielding을 두면, Behaviour가 Pending을 내는 pass에서 pool과 listener가 poll됩니다. 효과는 queue depth와 p95 event delay로 확인합니다.",
+    note: "프로토콜마다 대기열과 한 번에 처리할 일을 제한하고 다른 작업에 차례를 넘긴다. Behaviour가 Pending을 내면 연결 풀과 리스너도 poll할 기회를 얻는다. 대기열 길이와 이벤트 지연의 p95로 효과를 확인한다.",
   },
 ] as const;
 
@@ -70,8 +70,8 @@ export default function PollFairnessViz() {
   return (
     <StepSceneShell
       eyebrow="poll 순서와 공정성"
-      title="앞 순서가 계속 Ready면 뒤 순서는 기다립니다"
-      description="가로줄 하나가 Swarm loop의 한 pass이고, 칸은 v0.57.1의 poll 순서(Behaviour → connection pool → listener)입니다. pass 개수는 설명용 가정입니다."
+      title="앞 순서가 계속 Ready면 뒤 순서는 기다린다"
+      description="한 줄은 Swarm이 한 차례 반복한 결과다. v0.57.1에서는 Behaviour, 연결 풀, 리스너 순으로 poll한다. 반복 횟수는 설명을 위해 정했다."
       ariaLabel="Swarm poll loop에서 Behaviour가 계속 Ready일 때 pool과 listener의 차례가 밀리는 과정"
       scenes={SCENES}
       render={(active) => {

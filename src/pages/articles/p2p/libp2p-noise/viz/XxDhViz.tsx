@@ -21,11 +21,11 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "메시지 1 · → e", summary: "DH 0개 · 인증 없음", msg: 1, aliceE: "plain", aliceS: "hidden", bobE: "hidden", bobS: "hidden", dh: [], split: false, note: "Alice(initiator)는 이번 연결만 쓰는 ephemeral public key e만 보냅니다. 아직 누구의 static key도 오가지 않아 상대를 인증하지 않습니다." },
-  { label: "메시지 2 · ← e, ee", summary: "첫 DH ee", msg: 2, aliceE: "plain", aliceS: "hidden", bobE: "plain", bobS: "hidden", dh: ["ee"], split: false, note: "Bob(responder)이 자기 ephemeral key를 보내면 두 쪽이 ee를 계산합니다. DH는 자기 private key와 상대 public key로 양쪽이 같은 비밀값을 얻는 계산입니다. 이 결과가 handshake state에 섞인 뒤부터 보내는 값은 암호화됩니다." },
-  { label: "메시지 2 · ← s, es + payload", summary: "Bob static이 암호화되어 도착", msg: 2, aliceE: "plain", aliceS: "hidden", bobE: "plain", bobS: "enc", dh: ["ee", "es"], split: false, note: "Bob의 static key와 identity payload가 암호화되어 오고, Alice의 e와 Bob의 s로 es를 계산합니다. Alice는 이제 Bob의 binding을 검사할 수 있습니다. Alice의 static key는 아직 오지 않아 Bob 쪽에서는 Alice를 인증하기 전입니다." },
-  { label: "메시지 3 · → s, se + payload", summary: "Alice static이 암호화되어 도착", msg: 3, aliceE: "plain", aliceS: "enc", bobE: "plain", bobS: "enc", dh: ["ee", "es", "se"], split: false, note: "Alice의 static key와 identity payload가 보호된 상태로 가고, Alice의 s와 Bob의 e로 se를 계산합니다. Bob도 Alice의 binding을 검사할 수 있습니다." },
-  { label: "두 방향 CipherState", summary: "ee → es → se 순서로 섞인 결과", msg: 0, aliceE: "plain", aliceS: "enc", bobE: "plain", bobS: "enc", dh: ["ee", "es", "se"], split: true, note: "양쪽이 모든 token과 payload를 처리하면 handshake hash와 chaining key에서 두 방향 CipherState를 나눕니다. DH 결과는 순서대로 섞였으므로 메시지 순서나 token을 바꾸면 같은 key가 나오지 않습니다." },
+  { label: "메시지 1 · → e", summary: "DH 0개 · 인증 없음", msg: 1, aliceE: "plain", aliceS: "hidden", bobE: "hidden", bobS: "hidden", dh: [], split: false, note: "연결을 요청한 앨리스는 이번에만 쓸 임시 공개 키 e를 보낸다. 어느 쪽도 아직 고정 공개 키를 보내지 않았고 상대를 인증하지 않았다." },
+  { label: "메시지 2 · ← e, ee", summary: "첫 DH ee", msg: 2, aliceE: "plain", aliceS: "hidden", bobE: "plain", bobS: "hidden", dh: ["ee"], split: false, note: "밥이 자신의 임시 공개 키를 보내면 양쪽은 ee를 계산한다. DH는 각자 자기 개인 키와 상대 공개 키로 같은 비밀값을 얻는 계산이다. 이 결과를 핸드셰이크 상태에 반영한 뒤부터 보내는 값은 암호화된다." },
+  { label: "메시지 2 · ← s, es + payload", summary: "Bob static이 암호화되어 도착", msg: 2, aliceE: "plain", aliceS: "hidden", bobE: "plain", bobS: "enc", dh: ["ee", "es"], split: false, note: "밥의 고정 공개 키와 신원 정보를 암호화해 보낸다. 앨리스의 e와 밥의 s로 es를 계산한다. 앨리스는 밥의 서명을 확인할 수 있다. 밥은 앨리스의 고정 키를 아직 받지 못해 앨리스를 인증하기 전이다." },
+  { label: "메시지 3 · → s, se + payload", summary: "Alice static이 암호화되어 도착", msg: 3, aliceE: "plain", aliceS: "enc", bobE: "plain", bobS: "enc", dh: ["ee", "es", "se"], split: false, note: "앨리스가 자신의 고정 공개 키와 신원 정보를 보호해 보낸다. 앨리스의 s와 밥의 e로 se를 계산한다. 밥도 앨리스의 서명을 확인할 수 있다." },
+  { label: "두 방향 CipherState", summary: "ee → es → se 순서로 섞인 결과", msg: 0, aliceE: "plain", aliceS: "enc", bobE: "plain", bobS: "enc", dh: ["ee", "es", "se"], split: true, note: "모든 토큰과 메시지를 처리하면 핸드셰이크 기록의 해시가 정해진다. 누적 키에서 두 방향의 CipherState를 나눈다. 순서대로 DH 결과를 반영하므로 메시지 순서나 토큰이 달라지면 같은 키를 얻을 수 없다." },
 ];
 
 const AX = 64;
@@ -61,8 +61,8 @@ export default function XxDhViz() {
   return (
     <SceneShell
       eyebrow="Noise XX"
-      title="세 메시지가 key 네 개 사이에 DH 선 세 개를 긋습니다"
-      description="Alice가 initiator, Bob이 responder입니다. e는 ephemeral, s는 static public key이고 선 하나가 두 key로 계산한 DH입니다. key 옆 글자가 그 key가 상대에게 평문으로 갔는지, 암호화되어 갔는지, 아직 안 갔는지를 적습니다(파랑 평문 · 보라 암호화)."
+      title="메시지 세 개를 주고받으며 키 네 개를 세 번 짝짓는다"
+      description="앨리스가 연결을 요청하고 밥이 응답한다. e는 임시 공개 키, s는 고정 공개 키다. 선 하나가 DH 한 번이다. 키 옆에는 공개해서 보냈는지(파랑), 암호화했는지(보라), 아직 보내지 않았는지를 표시한다."
       ariaLabel="Noise XX 세 메시지의 key 전송과 ee, es, se DH 계산"
       scenes={SCENES}
       render={(active) => {

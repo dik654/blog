@@ -8,17 +8,17 @@ const SCENES = [
   {
     label: "TCP 경로",
     summary: "TcpStream → + Noise → + Yamux",
-    note: "Base TCP는 peer identity가 없는 TcpStream만 냅니다. 그 위에 Noise(암호 채널과 상대 PeerId 인증)와 Yamux(한 연결 위에 여러 substream을 여는 multiplexer)를 바깥에서 차례로 덧붙입니다.",
+    note: "TCP만 연결하면 상대의 신원을 모르는 TcpStream이 생긴다. 여기에 Noise로 채널을 보호하고 상대의 PeerId를 확인한 뒤, Yamux로 한 연결에서 여러 하위 스트림을 열 수 있게 한다.",
   },
   {
     label: "QUIC 경로",
     summary: "QUIC 안에 TLS 인증 + stream 다중화",
-    note: "QUIC은 TLS 기반 인증과 stream multiplexing을 transport 안에서 제공합니다. 그래서 바깥에 덧붙이는 upgrade 칸이 없고, 조립 위치만 다릅니다.",
+    note: "QUIC은 전송 계층 안에서 TLS로 상대를 인증하고 스트림을 여러 개 연다. 바깥에서 따로 덧붙일 단계가 없는 이유다.",
   },
   {
     label: "Swarm 위에서는 같은 모양",
     summary: "인증된 peer connection + substream",
-    note: "두 경로 모두 Swarm 위에서는 인증된 peer connection과 substream이라는 공통 형태로 정규화됩니다. Ping 같은 application protocol은 TCP socket option이나 QUIC packet number를 직접 다루지 않습니다.",
+    note: "Swarm 위에서는 두 경로 모두 인증한 상대와의 연결과 하위 스트림으로 보인다. 핑 같은 응용 프로토콜은 TCP 소켓 설정이나 QUIC 패킷 번호를 직접 다루지 않는다.",
   },
 ] as const;
 
@@ -43,8 +43,8 @@ export default function TransportPathsViz() {
   return (
     <StepSceneShell
       eyebrow="두 transport 경로"
-      title="TCP는 바깥에서 쌓고, QUIC은 안에 갖고 옵니다"
-      description="왼쪽은 이 글의 고정 사례인 TCP+Noise+Yamux, 오른쪽은 QUIC입니다. 칸 하나가 책임 하나이며, 아래 칸은 두 경로가 Swarm에 넘기는 공통 형태입니다."
+      title="TCP와 QUIC에서 인증과 다중화를 맡는 곳"
+      description="왼쪽은 예시의 TCP, Noise, Yamux 조합이고 오른쪽은 QUIC이다. 각 칸은 한 단계가 맡은 일이다. 맨 아래에는 두 경로가 Swarm에 넘기는 공통 결과가 있다."
       ariaLabel="TCP와 QUIC이 인증과 다중화를 붙이는 위치 비교"
       scenes={SCENES}
       render={(active) => {

@@ -52,27 +52,27 @@ const SCENES = [
   {
     label: "보유를 알린 peer에게 나눠 요청",
     summary: "block 16개 → A·B·C (가정)",
-    note: "Bitfield와 HAVE는 상대가 어느 piece를 보유하는지 알리는 메시지입니다. A·B·C가 이 메시지로 piece 0 보유를 알렸고, 내가 받고 싶다는 interested 상태이며 세 peer가 모두 요청을 받아 주는 unchoke 상태라고 가정합니다. scheduler가 비어 있는 offset을 나눠 요청합니다. 광고는 후보 조건일 뿐 byte가 맞다는 증거가 아닙니다.",
+    note: "상대는 비트필드와 HAVE로 어떤 조각을 가졌는지 알린다. A와 B, C가 모두 첫 조각을 가졌다고 하자. 내가 받겠다는 뜻을 보였고(interested) 세 피어가 모두 요청을 허용한(unchoke) 상태다.",
   },
   {
     label: "B의 요청 3개가 timeout",
     summary: `다시 맡길 구간 ${TIMED_OUT.length} block = ${RETRY_KIB} KiB`,
-    note: "B에게 맡긴 block 9–11이 시간 안에 오지 않았다고 가정합니다. Timeout은 byte가 틀렸다는 뜻이 아니라 전송 실패입니다. 미완료 offset 세 개만 풀고, 이미 받은 다른 block은 그대로 둡니다.",
+    note: "B에게 맡긴 9~11번 블록이 제때 오지 않았다. 전송이 늦었다고 해서 내용까지 틀린 것은 아니다. 아직 받지 못한 세 구간만 다른 피어에게 맡기고 먼저 받은 블록은 남긴다.",
   },
   {
     label: "풀린 offset을 다른 peer에게",
     summary: "block 9–11 → A (가정)",
-    note: "풀린 offset을 다른 peer에게 다시 요청해 16개가 모두 piece buffer에 찼습니다. 아직은 받은 byte일 뿐 승인된 조각이 아닙니다. v1 metainfo에는 block별 hash가 없기 때문입니다.",
+    note: "세 구간을 다른 피어에게 요청해 버퍼에 16개를 모두 채웠다. v1 메타정보는 블록별 해시를 주지 않으므로 이제 조각 전체를 검증해야 한다.",
   },
   {
     label: "조립한 piece의 hash가 다르면",
     summary: `hash 실패로 버린 byte ${PIECE_KIB} KiB`,
-    note: "전체 256 KiB의 SHA-1이 metainfo의 기대 hash와 다르면 piece 0을 보유한 것으로 인정할 수 없습니다. 어느 block이 틀렸는지 hash 하나만으로 알 수 없으므로 16개 전부를 버리고 piece를 다시 구성합니다.",
+    note: "256 KiB 전체의 SHA-1 값이 메타정보와 다르면 첫 조각을 받아들일 수 없다. 어느 블록이 틀렸는지 해시 하나로는 알 수 없으므로 16개를 모두 버리고 다시 조립한다.",
   },
   {
     label: "다시 구성한 piece의 hash가 같으면",
     summary: "piece 0 완료 · 저장 · HAVE",
-    note: "다시 받은 16개를 조립한 SHA-1이 기대 hash와 같으면 그때부터 piece 0을 완료로 표시하고 저장한 뒤 HAVE로 알립니다. 다시 받을 때 어느 peer를 고르는지는 이 그림에서 가정하지 않습니다.",
+    note: "다시 받은 16개를 조립한 뒤 SHA-1 값이 맞으면 첫 조각을 완료로 표시한다. 이를 저장한 뒤 HAVE로 알린다. 다시 받을 때 어느 피어를 고를지는 정해 두지 않았다.",
   },
 ] as const;
 
@@ -89,8 +89,8 @@ export default function PieceRetryViz() {
   return (
     <SceneShell
       eyebrow="재시도 경계"
-      title="Timeout은 block 몇 개를 다시 맡기고, hash 불일치는 piece 전체를 버립니다"
-      description="칸 하나가 piece 0의 16 KiB block입니다. 칸 아래 글자는 그 block을 맡은 peer입니다. 배분과 실패 위치는 설명용 가정입니다."
+      title="시간 초과 때는 빈 블록만, 해시가 다를 때는 한 조각을 다시 받는다"
+      description="한 칸은 첫 조각의 16 KiB 블록이다. 칸 아래 글자가 담당 피어다. 누가 어느 블록을 맡고 어디서 실패하는지는 예로 든 값이다."
       ariaLabel="piece 0의 block 요청, timeout 재요청, hash 불일치와 재구성 과정"
       scenes={SCENES}
       render={(active) => {

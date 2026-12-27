@@ -13,7 +13,7 @@ const SCENES = [
     command: "ToSwarm::Dial(Bob)",
     conns: [] as string[],
     target: -1,
-    note: "Behaviour는 'Bob에게 nonce 7 Ping이 pending'이라는 요청 상태를 갖습니다. Bob과 연결이 없으므로 Swarm에 Dial을 요청합니다. 연결 전 callback은 후보 주소를 더하거나 policy상 연결을 거부할 수 있습니다.",
+    note: "Behaviour가 밥에게 보낼 핑의 논스 7을 대기 목록에 넣는다. 아직 연결되지 않아 Swarm에 Dial을 요청한다. 연결 전 콜백은 주소 후보를 더하거나 정책에 따라 연결을 거절할 수 있다.",
   },
   {
     label: "connection 42 성립",
@@ -21,7 +21,7 @@ const SCENES = [
     command: "connection established",
     conns: ["connection 42"],
     target: -1,
-    note: "연결이 성립하면 established callback이 그 connection 전용 Handler를 만듭니다. socket과 substream negotiation은 이 Handler 쪽 일이고, Behaviour가 직접 poll하지 않습니다.",
+    note: "연결이 성립하면 콜백이 전용 Handler를 만든다. 소켓과 하위 스트림 협상은 연결과 Handler가 맡는다. Behaviour가 직접 poll하지 않는다.",
   },
   {
     label: "연결이 있으면",
@@ -29,7 +29,7 @@ const SCENES = [
     command: "NotifyHandler(42, SendPing 7)",
     conns: ["connection 42"],
     target: 0,
-    note: "connection 42가 있으니 Behaviour는 Dial 대신 NotifyHandler를 냅니다. connection 42의 Handler가 nonce 7과 Ping upgrade를 함께 보관합니다.",
+    note: "연결 42가 있으므로 Behaviour가 NotifyHandler를 내놓는다. 연결 42의 Handler가 논스 7과 핑 협상 정보를 함께 보관한다.",
   },
   {
     label: "같은 peer, 연결 둘",
@@ -37,7 +37,7 @@ const SCENES = [
     command: "Behaviour는 그대로 하나",
     conns: ["connection 42", "두 번째 연결"],
     target: 0,
-    note: "같은 peer와 연결이 두 개라면 Handler도 두 개입니다. 반면 Kademlia routing table이나 GossipSub mesh처럼 여러 peer를 함께 봐야 하는 상태는 위의 Behaviour 하나에 남습니다.",
+    note: "같은 상대와 연결이 두 개면 Handler도 두 개다. Kademlia 라우팅 표와 GossipSub 메시처럼 여러 상대에 걸친 정보는 위쪽의 Behaviour 하나에 남는다.",
   },
 ] as const;
 
@@ -46,7 +46,7 @@ export default function OwnershipViz() {
     <StepSceneShell
       eyebrow="상태의 주인"
       title="Behaviour는 하나, Handler는 연결마다 하나"
-      description="바깥 칸이 Swarm입니다. 위는 peer 전체를 보는 Behaviour, 아래는 connection pool이며 연결 칸 안에 그 연결 전용 Handler가 있습니다."
+      description="가장 바깥 칸은 Swarm이다. 위쪽은 여러 상대를 관리하는 Behaviour, 아래쪽은 연결 풀이다. 연결마다 전용 Handler가 있다."
       ariaLabel="Swarm 안에서 Behaviour와 connection별 Handler가 상태를 나눠 갖는 구조"
       scenes={SCENES}
       render={(active) => {

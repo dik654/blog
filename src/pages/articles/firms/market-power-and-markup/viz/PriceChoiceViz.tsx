@@ -4,17 +4,17 @@ import VizFrame from "@/components/viz/VizFrame";
 import { sale } from "../model";
 const SCENES = ["두 계획", "매출", "+9 −3", "이익"] as const;
 const NOTES = [
-  "같은 기간 가격 10에는 3개, 가격 9에는 4개가 팔린다는 가정입니다. 과거 판매분의 가격을 바꾸는 일이 아닙니다.",
-  "매출은 각각 10×3=30과 9×4=36입니다. 값을 내린 계획에서 매출은 6 늘었습니다.",
-  "새로 팔리는 한 개에서 9를 더 받지만 다른 세 개는 하나당 1씩 덜 받습니다. 두 변화의 합은 9−3=6입니다.",
-  "하나 더 만드는 비용은 7입니다. 매출 증가 6에서 7을 빼면 이익이 1 줄어듭니다. 두 계획의 이익은 9와 8입니다.",
+  "같은 기간에 가격 10이면 3개, 가격 9면 4개가 팔린다고 가정한다. 이미 팔린 물건의 가격을 고치는 일이 아니다.",
+  "매출은 각각 10×3=30과 9×4=36이다. 값을 내린 계획에서 6이 더 들어온다.",
+  "한 개를 더 팔아 9를 받아도 다른 세 개에서는 하나당 1씩 덜 받는다. 두 변화를 합치면 9−3=6이다.",
+  "하나 더 만드는 데 7이 든다. 매출 증가 6에서 7을 빼면 이익은 1 줄어든다. 두 계획에 남는 돈은 각각 9와 8이다.",
 ] as const;
 export default function PriceChoiceViz() {
   const scenes = useAnimatedScenes(SCENES.length, 5400), s = scenes.active;
   const a = sale(3), b = sale(4);
   return <VizFrame eyebrow="같은 판매 기간" title="가격을 낮춘 계획에서 전체 이익까지 비교한다"
-    description="새 판매 한 개의 가격뿐 아니라 앞의 세 개에 해당하는 수량의 가격 차이도 셉니다."
-    note="(가정) 같은 물건·동일 가격·단위 비용 7이며 생산할 여력이 충분합니다.">
+    description="새로 한 개를 팔아 받을 돈과 다른 세 개에서 덜 받을 돈을 함께 센다."
+    note="(가정) 같은 물건에 같은 가격을 받는다. 한 개에 7이 들며 필요한 만큼 만들 수 있다.">
     <div id={scenes.playbackId} data-viz-canvas tabIndex={0} role="group" aria-label="가격 10과 9의 판매 계획 비교" onKeyDown={scenes.onKeyDown}
       className="flex h-[37rem] min-w-0 flex-col gap-4 outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
       <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto pr-1">

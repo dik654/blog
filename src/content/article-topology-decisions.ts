@@ -1603,23 +1603,23 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "firms/why-firms-exist": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-09",
-    "rationale": "같은 여섯 작업의 전체 비용 비교에서 계약의 범위·원문·한계비용 증명·설립비 반례와 거래 특유 투자(Williamson 1979)까지 이어지는 14절의 단일 설명입니다.",
-    "sharedGate": "본문·두 Viz·6+4 문제에서 최저 동률3/4개=18,등식 없는3개=16.5,설립비5의23 및 조건이 일치해야 합니다. 원문 해석과 설명용 숫자를 구분합니다."
+    "reviewedAt": "2026-12-27",
+    "rationale": "회사에서 직접 처리할 일의 수는 외부에 맡길 때와 회사 안에서 조정할 때의 비용을 함께 놓아야 정할 수 있다.",
+    "sharedGate": "여섯 가지 일을 나누어 맡긴 모든 경우를 비교한다. 3개와 4개의 총비용이 모두 18일 때 큰 쪽을 택하는 가정을 바꾸면 어떻게 달라지는지 살핀다."
   },
   "firms/scale-and-cost-structure": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-05",
-    "rationale": "같은 부품의 세 방법으로 고정비 배분·동률·모든 대안·주문 합산·시장 조건까지 이어지는13절입니다.5개념과조건부증명·6+4가 한 사례를 공유합니다.",
-    "sharedGate": "A10N/B60+4N/C300+N의10/80동률,11/81정수절약,같은B평균7/4.6,Cprime75+N건너뛰기,3×30합계540→90의390및추가60/180을본문·2Viz·6+4에서대조합니다. 비용과가격/시장결과를구분합니다."
+    "reviewedAt": "2026-12-27",
+    "rationale": "같은 부품 주문을 어떤 설비에 맡길지 결정하려면 준비 비용과 개당 비용을 합쳐 수량별로 비교해야 한다.",
+    "sharedGate": "주문 10개와 80개에서 두 방식의 비용이 같은지 확인하고 11개와 81개에서 더 싼 쪽이 바뀌는지 다시 계산한다."
   },
   "firms/market-power-and-markup": {
     "action": "keep",
     "status": "implemented",
-    "reviewedAt": "2026-10-05",
-    "rationale": "하나의판매사례를15절로이어가고5개념의증명·반례와6+4를보존합니다. 미분·정수·경계·최대·마크업·잉여의구분은같은수요와비용으로연결됩니다.",
-    "sharedGate": "p13−q/MC7의q3p10R30C21π9,q4p9R36C28π8,ΔR6vsMR7/5,π9−(q−3)^2,MC9/두번째수요/한도2/진입F10/CS18→4.5 PS0→9 DWL4.5를본문·2Viz·6+4에서대조합니다."
+    "reviewedAt": "2026-12-27",
+    "rationale": "값을 내렸을 때 이익이 늘어나는지 알려면 추가 주문으로 생긴 매출과 비용을 같은 수량에서 비교해야 한다.",
+    "sharedGate": "3개를 10에 팔 때 이익 9와 4개를 9에 팔 때 이익 8을 검산한다. 추가 매출 6이 추가 비용 7에 못 미치는 이유를 기존 세 개의 가격 변화로 설명한다."
   },
   "devices/pn-junction-and-rectification": {
     "action": "keep",
@@ -1807,11 +1807,11 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "macro/what-ricardo-assumed": {
     action: "keep" as const,
     status: "reviewed" as const,
-    reviewedAt: "2026-10-03",
+    reviewedAt: "2026-12-27",
     rationale:
-      "안과 밖의 구분·전제·반사실·전제의 근거까지가 이 논증이 무엇 위에 서 있는가라는 하나의 질문을 푸는 한 묶음이다. 반사실을 떼면 전제의 위치가 드러나지 않고, 전제를 떼면 안과 밖의 구분이 설명되지 않는다.",
+      "네 가지 노동량으로 교역 방향을 설명하려면 물건은 이동해도 자본은 쉽게 움직일 수 없다는 가정이 어디에 쓰이는지 확인해야 한다.",
     sharedGate:
-      "Ricardo 7장의 같은 네 숫자(영국 100·120, 포르투갈 90·80)에서 두 나라 안의 맞바꿈 비율과 자본이 움직일 때의 절대 비교가 본문·식·Viz·연습문제에서 일치하는지로 판정한다.",
+      "영국 100·120과 포르투갈 90·80의 단위를 통일해 상대 비용을 비교한다. 자본도 옮길 수 있다고 가정하면 어떤 결론을 다시 따져야 하는지 찾는다.",
   },
   "testimony/speeches-were-reconstructed": {
     action: "keep" as const,
@@ -1972,24 +1972,24 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     "action": "keep"
   },
   "markets/forwards-and-futures": {
-    "rationale": "하나의 수치 사례에서 선물은 미래 가격을 고정하면서 반대편에 같은 크기의 위험을 건넨다의 지급·조건·한계를 순서대로 추적합니다.",
-    "reviewedAt": "2026-10-04",
+    "rationale": "밀값을 미리 정한 빵집의 자금 계획은 같은 거래를 선도와 선물로 나눠 가격을 언제 정산하는지 비교해야 세울 수 있다.",
+    "reviewedAt": "2026-12-27",
     "status": "implemented",
-    "sharedGate": "층위0의 숫자를 층위4와 원문 적용5·6 및 연습문제에서 같은 단위로 계산하고, 손익·현금시점·국가별 범위를 일치시킵니다.",
+    "sharedGate": "톤당 30만 원으로 100톤을 정해 놓고 현물 가격이 35만 원과 25만 원일 때 차액의 방향을 확인한다. 현물 구입비와 중간 정산액을 분리한다.",
     "action": "keep"
   },
   "markets/options-and-asymmetric-payoffs": {
-    "rationale": "하나의 수치 사례에서 옵션은 손해를 피할 선택권을 사고 그 값으로 프리미엄을 낸다의 지급·조건·한계를 순서대로 추적합니다.",
-    "reviewedAt": "2026-10-04",
+    "rationale": "행사하는 편이 유리한 옵션에서 손실을 볼 수 있는지는 행사로 받는 금액과 이미 지불한 구입비를 같은 단위로 맞춰야 판단할 수 있다.",
+    "reviewedAt": "2026-12-27",
     "status": "implemented",
-    "sharedGate": "층위0의 숫자를 층위4와 원문 적용5·6 및 연습문제에서 같은 단위로 계산하고, 손익·현금시점·국가별 범위를 일치시킵니다.",
+    "sharedGate": "행사가 100과 구입비 8을 놓고 만기 주가 108에서 손익이 0인지 확인한다. 주가 120에서 행사 가치 20과 순이익 12를 구분한 뒤 100주로 환산한다.",
     "action": "keep"
   },
   "markets/swaps-and-credit-risk": {
-    "rationale": "하나의 수치 사례에서 스왑은 서로 다른 조건의 현금흐름을 교환한다의 지급·조건·한계를 순서대로 추적합니다.",
-    "reviewedAt": "2026-10-04",
+    "rationale": "변동금리 대출의 이자를 고정할 수 있는지는 대출과 스왑에서 같은 기준으로 오가는 이자를 맞춰 봐야 알 수 있다.",
+    "reviewedAt": "2026-12-27",
     "status": "implemented",
-    "sharedGate": "층위0의 숫자를 층위4와 원문 적용5·6 및 연습문제에서 같은 단위로 계산하고, 손익·현금시점·국가별 범위를 일치시킵니다.",
+    "sharedGate": "원금 10억 원을 기준으로 6000만 원과 4000만 원의 차이를 구한다. 기준금리가 어긋날 때 가산 금리 1%가 남는 경우를 대조한다.",
     "action": "keep"
   },
   "risk/margin-collateral-and-leverage": {
@@ -2000,17 +2000,17 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     "action": "keep"
   },
   "macro/global-capital-and-policy": {
-    "rationale": "하나의 수치 사례에서 국가 정책은 국제 자금의 제약을 지나 환율·금리·자산값에 닿는다의 지급·조건·한계를 순서대로 추적합니다.",
-    "reviewedAt": "2026-10-04",
+    "rationale": "원화로 벌어 달러로 갚는 회사의 상환 부담이 어디서 왔는지 밝히려면 원금과 이자, 환율을 같은 장부에서 대조해야 한다.",
+    "reviewedAt": "2026-12-27",
     "status": "implemented",
-    "sharedGate": "층위0의 숫자를 층위4와 원문 적용5·6 및 연습문제에서 같은 단위로 계산하고, 손익·현금시점·국가별 범위를 일치시킵니다.",
+    "sharedGate": "1억 달러를 원화로 환산한 차이 200억 원과 연 이자 72억 원의 증가분 32억 원을 나눠 적는다. 새 차입으로 잘못 읽은 금액은 환산 전 장부에 맞춰 고친다.",
     "action": "keep"
   },
   "macro/narratives-and-market-regimes": {
-    "rationale": "하나의 수치 사례에서 대세는 사람들이 믿는 이야기와 실제 자금 제약이 서로를 바꿀 때 생긴다의 지급·조건·한계를 순서대로 추적합니다.",
-    "reviewedAt": "2026-10-04",
+    "rationale": "연간 전망을 근거로 주가가 올랐을 때 실제로 회사가 얼마를 벌었는지 보려면 자금 유입과 첫해 현금을 구별해야 한다.",
+    "reviewedAt": "2026-12-27",
     "status": "implemented",
-    "sharedGate": "층위0의 숫자를 층위4와 원문 적용5·6 및 연습문제에서 같은 단위로 계산하고, 손익·현금시점·국가별 범위를 일치시킵니다.",
+    "sharedGate": "전망 150과 첫해 현금 105를 대조하고, 회사 가치가 1000에서 1875로 올라간 경우에도 지분율이 변하면 한 주의 가치가 달라지는지 계산한다.",
     "action": "keep"
   },
   "institutions/insurance-risk-pooling": {
@@ -2145,10 +2145,10 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     "action": "keep"
   },
   "markets/covered-calls-and-income-funds": {
-    "rationale": "100주 보유와 콜 매도의 같은 현금흐름에서 손익 상한·분배 재원·매도 비율을 연속해서 검증하는 한 수업입니다.",
-    "reviewedAt": "2026-10-04",
+    "rationale": "분배금을 받은 투자자가 실제로 번 금액을 확인하려면 보유 주식과 매도한 콜의 손익을 합쳐 분배 전후 순자산과 비교해야 한다.",
+    "reviewedAt": "2026-12-27",
     "status": "implemented",
-    "sharedGate": "100주 손익과 주당 그래프가 일치하고 NAV 및 분배금을 더한 총수익, 실제 옵션결제와 19a의 잠정 분류가 같은 계산에 대응해야 합니다.",
+    "sharedGate": "한 주와 100주 기준의 지급액을 맞춘다. 처음 100이 분배금 12와 순자산 88로 나뉘면 재투자 전 수익이 0인지 확인한다.",
     "action": "keep"
   },
   "blockchain/hyperliquid": {
@@ -3416,294 +3416,294 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "markets/no-arbitrage-cost-of-carry-and-basis": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
-    "rationale": "선물의 상대 가격은 미래 전망 하나가 아니라 현물을 만기까지 보유하는 자금·보관 비용과 수입을 복제해 무차익 경계를 만들며, 결제일에는 인도 가능한 현물과 선물의 베이시스가 수렴합니다.",
-    "sharedGate": "100+5−2=103의 복제비용과 108 선물 매도 뒤 5의 차이를 검산하고 차입·공매도·세금·인도 제약을 함께 밝힙니다."
+    "reviewedAt": "2026-12-27",
+    "rationale": "선물 호가에 거래 기회가 있는지 판단하려면 미래 가격을 예측하기에 앞서 현물로 같은 결과를 만드는 비용부터 따져야 한다.",
+    "sharedGate": "100에 자금 비용 5를 더하고 배당 2를 빼서 103을 구한다. 선물 매도 가격 108에서 남는 차이 5가 실제 거래 비용을 견디는지 확인한다."
   },
   "markets/clearing-margin-and-default-waterfall": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
-    "rationale": "중앙청산은 계약 상대와 위험 관리 경로를 바꾸고, 개시증거금은 잠재 미래 손실을, 변동증거금은 이미 생긴 시가 손익을 다루며, 회원 부도 뒤 손실은 규정된 재원 순서로 분담됩니다.",
-    "sharedGate": "잔액 12→4→추가 납부 8을 계산하고 계약가치·변동증거금·개시증거금·명목금액을 서로 다른 장부로 유지합니다."
+    "reviewedAt": "2026-12-27",
+    "rationale": "가격 위험을 줄인 회사가 왜 오늘 현금을 마련해야 하는지 알아보려면 하루 손익과 증거금 잔액을 시간순으로 이어야 한다.",
+    "sharedGate": "잔액 12에서 손실을 반영해 4가 남았을 때 다시 12로 채우는 데 필요한 8을 계산한다. 이 금액과 계약 원금, 부도 뒤의 손실 분담을 구별한다."
   },
   "markets/option-replication-and-put-call-parity": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
-    "rationale": "옵션 가격은 모든 관련 상태에서 같은 지급을 만드는 기초자산과 현금 조합의 비용으로 묶이며, 위험중립 가중치는 이 무차익 가격의 계산 도구이고 풋콜 등식은 같은 조건의 네 계약을 연결합니다.",
-    "sharedGate": "0.5×120−40=20과 0.5×80−40=0, 오늘 0.5×100−40=10을 검산하고 위험중립 0.5를 실제 예측과 구분합니다."
+    "reviewedAt": "2026-12-27",
+    "rationale": "콜과 똑같이 지급하는 주식과 차입의 조합을 찾으면 두 경우의 만기 금액에서 오늘의 비용까지 거슬러 갈 수 있다.",
+    "sharedGate": "반 주를 보유하고 40을 빌린 경우 주가가 120이면 20이 남고 80이면 0이 남는지 계산한다. 두 경우를 모두 맞춘 뒤 오늘의 조달 비용을 확인한다."
   },
   "markets/option-greeks-volatility-and-dynamic-hedging": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
-    "rationale": "그릭스는 기초자산·곡률·시간·변동성 변화에 대한 옵션 가격의 국소 민감도이며, 델타가 계속 바뀌므로 헤지는 반복 조정해야 하고 거래비용·가격 도약·모형 가정의 어긋남이 실제 손익을 만듭니다.",
-    "sharedGate": "주가 +2의 델타 +1·감마 +0.08, 변동성 +5%p의 베가 +0.45, 하루 세타 −0.08을 단위와 국소 근사 조건 아래 검산합니다."
+    "reviewedAt": "2026-12-27",
+    "rationale": "주가와 변동성이 함께 움직인 날에 옵션값이 얼마나 달라지는지 설명하려면 각 변화의 기여와 시간 경과를 같은 하루 손익에 모아야 한다.",
+    "sharedGate": "주가 변화의 델타와 감마 기여 1과 0.08, 변동성의 기여 0.45를 시간 효과와 합친다. 근삿값과 실제 가격 차이가 커지면 민감도를 다시 구한다."
   },
   "markets/interest-rate-derivatives-from-fra-to-swaptions": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
-    "rationale": "금리파생은 명목금액·기준금리·일수·지급 방향으로 한 기간 차액을 만들고, 이를 여러 기간의 스왑이나 비대칭 보호인 캡·플로어·스왑션으로 조립하며 곡선·담보·베이시스에 따라 가치를 평가합니다.",
-    "sharedGate": "10억×0.02×0.25=500만 원의 기간 말 근사를 계산하고 FRA의 선지급 할인과 명목금액·현재가치의 차이를 밝힙니다."
+    "reviewedAt": "2026-12-27",
+    "rationale": "변동금리 대출의 이자 부담이 얼마나 줄었는지 판단하려면 차액이 생기는 기간과 현금 정산일을 맞춰야 한다.",
+    "sharedGate": "10억 원의 연 2%포인트 차이를 90일과 360일 기준으로 환산해 기간 말 500만 원을 구한다. 앞당겨 정산할 때 계약별 할인 조건을 적용해 두 결과를 대조한다."
   },
   "markets/derivatives-suitability-disclosure-and-sales-practice": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
-    "rationale": "파생상품 권유는 고객의 목적·재산·경험과 실제 노출을 파악하고 상품의 유리·불리한 지급과 대안을 설명해 이해를 확인하며, 권유·승인·주문·사후 변경의 증거를 남기는 연속된 책임입니다.",
-    "sharedGate": "초과 1억 달러×환율 차이 200원=200억 원을 검산하고 자격·서명·수익 결과가 개별 판매 적합성을 자동 증명하지 않음을 밝힙니다."
+    "reviewedAt": "2026-12-27",
+    "rationale": "수출대금을 보호하려고 선택한 계약이 언제 더 큰 위험을 만드는지 보려면 계약의 지급 조건과 고객이 실제로 받을 금액을 대조해야 한다.",
+    "sharedGate": "받을 돈보다 1억 달러를 더 팔 때 환율 차이 200원으로 생기는 부담 200억 원을 계산한다. 고객의 서명과 계약 당시 확인한 사실을 구별한다."
   },
   "markets/currency-hedging-forward-points-and-cross-currency-basis": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
-    "rationale": "환헤지는 총매출이 아니라 통화·날짜별 순노출을 찾고, 두 통화 금리가 만드는 선도포인트와 실제 조달 마찰인 교차통화 베이시스를 구분해 수량·만기·담보 위험을 함께 관리하는 일입니다.",
-    "sharedGate": "1,350×1.0075÷1.0125≈1,343원과 80만 달러의 약 10억7,467만 원을 검산하고 선도환율을 예측값과 구분합니다."
+    "reviewedAt": "2026-12-27",
+    "rationale": "석 달 뒤 받을 수출대금 중 지금 얼마를 미리 팔지 정하려면 결제일과 통화별 금리, 예상 수금액을 같은 계약에 맞춰야 한다.",
+    "sharedGate": "환율 1350에 1.0075를 곱하고 1.0125로 나눈 뒤 80만 달러를 환산한다. 실제 수금액이 줄었을 때 미리 팔기로 한 금액이 남는지 계산한다."
   },
   "markets/commodity-carry-convenience-yield-and-roll": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
-    "rationale": "원자재 선물곡선은 자금·보관비와 실물을 지금 보유하는 편의수익, 품질·장소·인도 조건이 만들며, 투자 결과는 현물 변화와 계약을 바꾸는 롤수익을 나누어 봐야 합니다.",
-    "sharedGate": "75+0.75+1−2=74.75를 검산하고 편의수익·롤수익·현물 수익과 실물 인도를 서로 다른 장부로 유지합니다."
+    "reviewedAt": "2026-12-27",
+    "rationale": "지금 쓸 수 있는 원유가 선물 가격에 어떤 영향을 주는지 보려면 저장 비용과 재고를 갖고 있는 이점을 같은 기간에 맞춰야 한다.",
+    "sharedGate": "75에 0.75와 1을 더하고 2를 빼서 74.75를 구한다. 75와 78의 차이를 만기 교체 당일 현금 지출로 기록하면 어디서 오차가 생기는지 확인한다."
   },
   "markets/option-strategies-and-structured-notes": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
-    "rationale": "옵션 전략과 구조화채권은 콜·풋의 매수·매도를 합쳐 지급 모양을 만들며, 높은 쿠폰과 원금보호 문구를 보려면 내재 옵션·장벽 경로·발행자 신용·중도 유동성을 함께 풀어야 합니다.",
-    "sharedGate": "만기 90·110·130의 100/120 콜스프레드 지급과 장벽 접촉 뒤 만기 60의 원금손실을 따로 검산합니다."
+    "reviewedAt": "2026-12-27",
+    "rationale": "구조화채권의 추가 수익이 어디에서 멈추는지 알려면 지수 구간별로 두 옵션의 지급액을 합쳐 봐야 한다.",
+    "sharedGate": "지수 90·110·130에서 행사가 100과 120인 두 콜의 차이를 계산한다. 장벽 접촉 여부로 결과가 달라지는 계약은 같은 만기 지수에서도 따로 비교한다."
   },
   "markets/credit-derivatives-default-risk-and-tranches": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "CDS는 정의된 신용사건과 결제 절차에 따라 회수율 손실을 옮기며, 지수 트랜치는 여러 기업의 누적손실 구간을 나눠 평균 부도뿐 아니라 공동부도와 상대방 위험을 가격에 담습니다.",
     "sharedGate": "연 프리미엄 200만 원·보호 지급 6,000만 원·단순 부도강도 약 3.33%를 검산하고 계약 사건과 경제적 부실을 구분합니다."
   },
   "markets/otc-master-agreement-collateral-netting-and-cva": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "장외파생의 상대방 위험은 기본계약과 확인서가 정한 상계집합, CSA 담보와 운영 절차를 거쳐 줄어들며, 남은 미래 양의 노출과 상대 신용을 CVA로 가격에 반영합니다.",
     "sharedGate": "+9−7=2와 담보 뒤 0.5, 10×2%×60%=0.12를 검산하고 법률상계·담보·가격조정을 다른 층으로 유지합니다."
   },
   "markets/var-expected-shortfall-stress-and-model-risk": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "VaR는 정한 기간과 신뢰수준의 손실 문턱을, 예상손실은 그 바깥 꼬리의 평균을 보여 주며, 자료에 없던 복합 충격과 모형·유동성 한계는 별도 스트레스 시험과 사후검증으로 관리합니다.",
     "sharedGate": "열 손실의 80% VaR 4·ES 8과 별도 스트레스 18을 검산하고 본문 80% 예를 규제 97.5% 기준과 구분합니다."
   },
   "markets/minimum-variance-hedge-ratio-and-basis-risk": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "최소분산 헤지는 현물·선물 변화의 회귀 기울기를 노출가치와 계약가치에 적용해 수량을 정하고, 베이시스 변화·표본 오차·증거금과 재조정 비용을 함께 관리합니다.",
     "sharedGate": "1억÷250만=40, 40×0.8=32계약을 검산하고 한 번의 손익과 전체 표본의 분산을 구분합니다."
   },
   "markets/binomial-black-scholes-and-early-exercise": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "이항모형은 실제 예측확률이 아닌 복제용 위험중립 가중치로 만기 지급을 역진하고, 미국형 옵션은 각 노드에서 계속 보유가치와 즉시 행사가치를 비교합니다.",
     "sharedGate": "q=0.625, 하락 노드 보유 15.24·행사 20, 미국형 약 7.99·유럽형 약 6.29를 독립 검산합니다."
   },
   "markets/implied-volatility-surface-skew-and-smile": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "내재변동성 표면은 옵션 호가를 가격모형으로 역산해 행사가와 만기에 놓은 지도이며, 스큐·미소와 빈 구간 보간을 실제 포트폴리오 민감도와 모형 검증에 연결해야 합니다.",
     "sharedGate": "30%·20%·24%와 위험반전 −6%포인트를 검산하고 역산값을 미래 변동성 예측과 구분합니다."
   },
   "markets/yield-curve-bootstrapping-multicurve-and-key-rate-hedging": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "금리곡선은 짧은 만기 할인계수부터 부트스트랩해 시장 지급을 재현하고, 담보 할인과 기준금리 예상 곡선을 분리한 뒤 핵심만기 민감도로 비평행 위험을 헤지합니다.",
     "sharedGate": "DF₂=0.9067, 2년 무이표 약 5.02%, 1년 뒤 선도 약 5.88%를 검산하고 스왑금리 5%와 구분합니다."
   },
   "markets/xva-funding-margin-and-wrong-way-risk": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "xVA는 상대방·자기 신용, 무담보 자금과 개시증거금 비용을 구분해 거래 가치에 반영하고, 노출과 부도확률이 함께 나빠지는 잘못된 방향의 위험과 항 사이 중복을 관리합니다.",
     "sharedGate": "조정가치 9.2, MVA 0.1, 독립 근사 0.12와 동시 악화 0.54를 검산하고 항 사이 중복을 확인합니다."
   },
   "markets/market-risk-backtesting-pnl-attribution-and-model-governance": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "시장위험 모형은 가상·실제 손익의 백테스트, 위험이론 손익과 가상 손익의 P&L 귀속 검사, 독립 검증과 지속 감시를 연결해 예외 원인을 실제 모형·한도·사용 변경으로 바꿉니다.",
     "sharedGate": "열흘 설명용 예외 3개와 250일 규제 예외 7개·amber·1.83을 구분하고 가상·실제·모형 손익을 따로 검산합니다."
   },
   "markets/brownian-motion-ito-and-risk-neutral-pricing": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "연속시간 가격모형은 짧은 구간의 평균과 제곱근 크기 흔들림을 나누고, 이토 보정으로 굽은 지급의 제곱항을 살린 뒤 복제와 위험중립 장부로 무차익 가격을 만듭니다.",
     "sharedGate": "20%×100÷√252≈1.26, 1.26²≈1.59, 100e^(5%/252)≈100.0198을 검산하고 실제 확률과 가격 가중치를 구분합니다."
   },
   "markets/monte-carlo-path-dependent-pricing-and-variance-reduction": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "경로의존 파생상품은 무작위 경로별 지급을 할인 평균하고, 대칭표본과 통제변수로 계산 잡음을 줄이되 통계오차·시간격자·모형·계약 구현 오류를 따로 검증합니다.",
     "sharedGate": "(5+0+10+0)/4=3.75와 표준오차 약 2.39·1.25를 검산하고 계산오차와 모형오차를 구분합니다."
   },
   "markets/black-scholes-pde-finite-difference-and-numerical-error": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "블랙숄즈 방정식은 시간·기울기·굽음·금리를 무차익 관계로 묶고, 유한차분은 이를 격자 차이로 바꾸며 수렴·안정성·경계와 독립 가격 비교로 수치오차를 통제합니다.",
     "sharedGate": "(10−0+0)/100=0.1과 0.5×0.2²×100²×0.1×0.01=0.2를 검산하고 수치수렴과 모형정확성을 구분합니다."
   },
   "markets/local-stochastic-volatility-jumps-and-calibration": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "옵션 모형은 현재 위치별 흔들림, 흔들림 자체의 미래 경로와 드문 큰 이동을 서로 다른 부품으로 설명하고, 가격 적합도·매개변수 안정성·헤지 손익·스트레스를 따로 검증합니다.",
     "sharedGate": "|30−20|+|20−20|+|24−20|=14%포인트와 10%/(20%/√252)≈7.9를 검산합니다."
   },
   "markets/short-rate-hjm-and-interest-rate-model-risk": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "금리 파생상품은 한 개의 짧은 금리 또는 만기별 선도곡선의 미래 움직임을 모형화하고, 무차익 평균 제약·시장 보정·후보 모형 가격과 헤지 차이로 모형위험을 관리합니다.",
     "sharedGate": "0.5×(4%−3%)÷252≈0.2bp, 1%÷√252≈6.3bp, 1%×(1%×2)=2bp/년을 검산합니다."
   },
   "markets/hazard-rate-curve-recovery-and-credit-correlation": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "신용 가격은 만기별 생존과 부도 도착 세기, 회수 뒤 손실과 동시부도를 따로 계산하며 시장가격용 확률과 실제 부도 추정을 분리해 단일기업·포트폴리오 꼬리위험을 관리합니다.",
     "sharedGate": "1.2%/(1−40%)=2%, 1−e^(−0.02)≈1.98%, 두 회사 기대손실 12와 동시부도 1%·10%를 검산합니다."
   },
   "markets/korea-singapore-retail-derivatives-entry-and-knowledge-tests": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "파생상품 계좌의 시장 진입 조건, 지식·경험 심사와 투자 권유의 적합성은 서로 다른 질문이며 국가와 상품에 맞춰 각각 확인해야 합니다.",
     "sharedGate": "한국 1·3·1,000·10·2,000과 싱가포르 3년·6회의 대상·단위를 구분하고 거래 가능과 적합성을 분리합니다."
   },
   "markets/eu-uk-cfd-appropriateness-leverage-and-negative-balance": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "소매 CFD 보호는 거래 전 적정성, 기초자산별 레버리지, 계좌 강제청산과 음수 잔액 보호가 서로 다른 시점에 작동하는 구조입니다.",
     "sharedGate": "100×30=3,000과 3,000×1%=30을 검산하고 50% 청산선과 음수 잔액 보호를 원금 보장으로 읽지 않습니다."
   },
   "markets/japan-australia-retail-leverage-and-product-governance": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "레버리지 한도는 고객 유형과 기초자산에 붙여 읽어야 하며, 상품 조건 통제와 목표시장·유통 관리는 함께 확인해야 합니다.",
     "sharedGate": "4%의 역수 25와 현금 100의 1% 손실 25·30·2를 검산하고 배수를 국가 전체의 안전 순위로 쓰지 않습니다."
   },
   "markets/us-derivatives-regulatory-map-and-customer-segregation": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "미국 파생상품에서는 상품 관할, 거래상대 영업행위와 고객 돈 보관을 각각 분류해야 실제 감독·파산·분쟁 경로를 찾을 수 있습니다.",
     "sharedGate": "고객 현금 100에서 증거금 20과 잔액 80을 모두 분리 표시하고 등록·분리를 손실 보장으로 읽지 않습니다."
   },
   "markets/otc-clearing-reporting-and-bilateral-risk-mitigation": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "장외파생의 중앙청산, 거래보고와 비청산 위험 완화는 적용 범위와 기능이 다른 세 의무이며 계약별 상태표에서 함께 추적해야 합니다.",
     "sharedGate": "60÷100=60%를 검산하고 청산 건수·보고 건수·비청산 담보 건수의 분모를 분리합니다."
   },
   "markets/cross-border-netting-enforceability-and-regulatory-recognition": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "종료 일괄상계의 위험 감소는 관련 관할의 도산법에서 집행될 때 성립하며, 관할별 법률의견과 감독 규칙의 상호인정을 별도로 관리해야 합니다.",
     "sharedGate": "+12−7−2=3과 담보 4 뒤 0 대 8을 검산하고 규제 상호인정을 사법상 집행가능성으로 읽지 않습니다."
   },
   "markets/bank-irrbb-alm-and-derivatives-hedging": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "은행 장부의 금리 위험은 EVE와 NII를 함께 측정하고 갭·베이시스·옵션 위험을 찾아 ALCO가 조달과 파생상품 헤지를 함께 조정해야 합니다.",
     "sharedGate": "대출 100·예금 80에서 NII 감소 0.8을 계산하고 EVE와 NII, 고객 FP와 은행 ALM을 구분합니다."
   },
   "markets/hedge-accounting-designation-effectiveness-and-rebalancing": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "헤지회계는 경제적 헤지를 자동 반영하는 장치가 아니라 시작 시 지정·문서화하고 효과를 계속 평가하며 위험관리 목적이 유지될 때 비율을 재조정하는 절차입니다.",
     "sharedGate": "100억 차입·80억 스왑의 80% 지정과 차입 50억 뒤 160% 불일치를 계산하고 경제적 헤지와 회계 표시를 구분합니다."
   },
   "markets/derivatives-tax-character-timing-and-jurisdiction": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "파생상품 세금은 세율보다 먼저 납세자와 계약의 소득 성격, 실현·연말평가 시점, 손익 통산 범위와 거주지 관할을 차례로 확인해야 합니다.",
     "sharedGate": "12−5=7과 Section 1256의 10→6+4를 계산하고 계약 범위·연도·거주지 확인 전에는 실제 세액으로 쓰지 않습니다."
   },
   "markets/derivatives-market-abuse-position-limits-and-surveillance": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "파생상품 시장질서는 관련 계좌의 포지션을 합산하고 선의의 헤지 예외를 문서로 확인하며 주문·포지션·현물 자료를 조사해 경보와 위반 판정을 구분해야 합니다.",
     "sharedGate": "400+200=600과 한도 500의 초과 100을 계산하고 헤지 예외, 감시 경보와 법적 위반을 각각 구분합니다."
   },
   "markets/derivatives-aml-kyc-and-suspicious-transaction-monitoring": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "파생상품 AML은 고객·실소유자와 예상 거래를 확인한 뒤 입출금·주문·손익을 한 사건으로 연결하고 경보·조사·STR 결정을 서로 다른 책임 단계로 남겨야 합니다.",
     "sharedGate": "100·1,000·20·980의 자금 경로를 잇고 큰 금액 경보, 조사 사건, 합리적 의심과 STR 제출을 구분합니다."
   },
   "markets/derivatives-complaints-dispute-resolution-and-evidence": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "파생상품 분쟁은 손실 결과나 서명 하나로 판단하지 않고 판매·체결·가격·증거금·통지 기록을 시간순으로 묶어 책임과 손해를 가린 뒤 계약 관할의 구제 경로로 이어야 합니다.",
     "sharedGate": "100−30=70과 필요액 80의 부족 10을 계산하고 손실 결과, 고객 서명, 절차 준수와 인과관계를 따로 판단합니다."
   },
   "markets/uncleared-initial-margin-simm-and-model-governance": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "비청산 개시증거금은 현재 평가손실이 아니라 상대방 부도 뒤 계약을 닫고 바꾸는 동안의 잠재 미래 노출을 막으며, 공통 SIMM을 써도 범위·민감도·버전·보정·승인과 분리 보관을 계속 통제해야 합니다.",
     "sharedGate": "가중 민감도 6과 4, 상관 0.25에서 √(6²+4²+2×0.25×6×4)=8을 구하고 현재 노출 2.5와 나눕니다."
   },
   "markets/derivatives-trade-lifecycle-confirmation-settlement-and-reconciliation": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "파생상품 거래는 체결 뒤 경제·법률조건을 확인하고 평가·담보·지급을 처리하며 상대방 장부와 주기적으로 대사해 수정·결제·보고 예외를 만기까지 해결해야 완전한 운영 기록이 됩니다.",
     "sharedGate": "명목 100에서 3.00%와 3.05%를 각각 계산해 연 지급액 3.00과 3.05, 차이 0.05를 찾습니다."
   },
   "markets/collateral-operations-margin-calls-disputes-and-substitution": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "담보 운영은 계약식으로 호출액을 구한 뒤 양쪽 자료를 맞추고 적격 자산의 할인 가치를 확인해 실제 결제하며, 분쟁 합의분과 교체 자산을 무담보 틈 없이 처리해야 신용보호가 됩니다.",
     "sharedGate": "노출 12−문턱 2−기존 담보 5=호출액 5를 구하고, 시장가 6 채권의 10% 할인 가치 5.4를 계산합니다."
   },
   "markets/derivatives-product-approval-target-market-and-post-sale-monitoring": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "파생상품 지배구조는 지급식과 나쁜 고객 결과를 출시 전에 시험해 목표·반대시장과 유통 채널을 정하고, 실제 판매·손실·민원 자료가 가정을 벗어나면 설명·채널·판매 여부를 다시 결정하는 생애주기 통제입니다.",
     "sharedGate": "원금 100이 조건 충족 때 108로 늘어 이익 8, 지수 60의 나쁜 경로에서 손실 40이 되는 비대칭을 비교합니다."
   },
   "markets/multi-asset-options-correlation-and-rare-event-simulation": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "다중자산 옵션은 개별 변동성 외에 자산들의 상관과 극단 구간의 꼬리 의존에 민감하며, 희귀 지급은 적중 횟수·표준오차와 중요도 표본추출의 가중치까지 검증해야 가격의 계산 오차와 모형 오차를 구분할 수 있습니다.",
     "sharedGate": "절반 가중·각 20% 변동성에서 상관 0이면 14.14%, 상관 1이면 20%를 구하고 10/100,000 희귀사건의 상대표준오차 약 31.6%를 계산합니다."
   },
   "markets/canada-hong-kong-switzerland-retail-derivatives-and-market-rules": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "캐나다·홍콩·스위스의 파생상품 고객 보호는 고객 지위, 복잡상품 여부와 제공 서비스라는 서로 다른 출발점에서 적용되므로 같은 손실 사례도 계약 법인·권유 여부·장내외 상품과 현재 관할 원문을 나눠 판단해야 합니다.",
     "sharedGate": "예치금 20×5배=노출 100에서 12% 하락 손실 12를 계산해 고객이 밝힌 손실 한도 10보다 2 큰지 확인합니다."
   },
@@ -3794,126 +3794,126 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "markets/krx-derivatives-contract-orders-and-daily-settlement": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "장내파생 거래는 계약명세의 승수·호가·만기에서 출발해 주문조건과 가격·시간 우선 체결을 거친 뒤 일일정산·반대거래·최종결제로 이어지며, 각 상태와 현금 영수증을 구분해야 합니다.",
     "sharedGate": "330−328의 2포인트에 계약승수 25만 원을 곱해 50만 원 손실을 계산합니다."
   },
   "markets/portfolio-compression-risk-tolerances-and-records": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "포트폴리오 압축은 거래를 대사하고 참여자의 위험 허용오차 안에서 상쇄 거래를 종료·대체해 계약 수와 총 명목을 줄인 뒤 법률·평가·담보·보고 장부를 다시 맞추며, 명목 감소와 위험 감소를 따로 측정합니다.",
     "sharedGate": "+100−60−40=0을 확인하고 완전 일치 사례의 총 명목 200을 0으로 줄입니다."
   },
   "markets/collateral-optimization-eligibility-haircuts-and-liquidity": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "담보 최적화는 적격성·집중·통화·결제 제약을 먼저 적용하고 할인 후 가치당 조달·기회·운영 비용을 비교해 자산을 배정하되, 다음 증거금 충격을 견딜 현금과 고유동성자산 완충을 남기는 문제입니다.",
     "sharedGate": "10÷95%=10.53과 10÷85%=11.77을 계산하고 B의 인정가치 한도 5 때문에 B 5와 A 5를 섞습니다."
   },
   "markets/ccp-default-management-hedging-auction-and-porting": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "CCP 부도관리는 고객계정 이전 가능성을 가른 뒤 부도 포트폴리오의 급한 위험을 헤지하고 이해 가능한 묶음으로 경매해 균형 장부를 회복하며, 남은 손실은 규정된 재원 순서와 보충 절차로 처리합니다.",
     "sharedGate": "+80에 −60을 더해 +20을 남기고 5bp 충격의 단순 잔여 손익 100을 계산합니다."
   },
   "markets/swaption-annuity-volatility-quotes-and-cube": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "스왑션 평가는 곡선에서 선도스왑금리와 연금계수를 만든 뒤 옵션 만기·기초 스왑 만기·행사가의 큐브 좌표에서 단위와 모형이 명시된 변동성을 찾아 보정·보간하고 가격과 민감도를 시장 호가에 검증하는 과정입니다.",
     "sharedGate": "10bp=0.001에 명목 1억과 연금계수 8.5를 곱해 기초 스왑 금리 차이 가치 85만 원을 계산합니다."
   },
   "markets/derivatives-sales-records-access-retention-and-deletion": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "파생상품 판매 기록은 고객자료·설명서 버전·녹취·이해 확인·주문·체결·알림을 같은 시각과 사건번호로 이어 변조를 막고 열람에 응할 수 있어야 하며, 자료별 법적 근거·기간·접근권한·법적 보류와 파기를 함께 관리해야 합니다.",
     "sharedGate": "14시10분부터 14시32분까지 22분의 고객자료·18분 녹취·설명서 3판·주문을 한 사건으로 연결합니다."
   },
   "markets/equity-dispersion-implied-correlation-and-variance": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "옵션 디스퍼전은 구성 종목과 지수의 분산 차이를 거래하되 비중·변동성·내재상관·베가와 헤지비용을 같은 만기 장부에서 맞춰야 하며, 평균상관을 모든 종목 쌍과 위기 꼬리의 직접 관측값으로 읽지 않습니다.",
     "sharedGate": "20%인 두 종목의 비중을 0.5씩 두고 상관 0에서 14.14%, 상관 0.5에서 17.32%, 분산 차이 0.01을 계산합니다."
   },
   "markets/credit-tranche-base-correlation-and-default-auction": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "신용 트랜치는 포트폴리오 손실을 시작점과 끝점 사이에 배분하고 베이스 상관으로 구간 호가를 맞추며, 신용사건 뒤에는 계약상 경매 최종가격을 현금결제에 적용하되 모형 상관과 실제 공동부도 확률을 구분합니다.",
     "sharedGate": "포트폴리오 손실 7을 3·4·0으로 배분하고 명목 1,000만 달러에 경매 최종가격 35를 적용해 단순 보호 지급 650만 달러를 계산합니다."
   },
   "markets/commodity-grades-location-basis-and-physical-delivery": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "실물인도 원자재 선물은 기준가격에 품질과 인도 장소의 계약상 차등을 적용하고 선적증서·공식 등급·무게·출고 절차를 거쳐 결제되며, 지역 현물 베이시스와 거래소 인도 가산을 구분해야 합니다.",
     "sharedGate": "5달러−0.04달러+0.0625달러=5.0225달러를 구하고 5,000부셸에서 기준가격 대비 112.50달러 차이를 계산합니다."
   },
   "markets/derivatives-investigation-audit-trail-and-legal-hold": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "파생상품 조사는 주문·수정·취소·체결과 통신·신원 자료를 같은 시각표에 놓고 원본 형식과 메타데이터, 수집·열람 이력을 보존하며, 범위가 정해진 법적 보류로 삭제를 멈춰 다른 검토자가 재현할 수 있게 해야 합니다.",
     "sharedGate": ".100초 주문에서 .350초 수정과 .600초 취소까지 0.5초를 계산하고 09시59분50초 대화와 10시05분 경보를 같은 시각표에 놓습니다."
   },
   "markets/us-uk-derivatives-tax-mark-to-market-and-accounting-link": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "미국 Section 1256 사례는 계약 범위·연말 시가평가·60대40 성격과 적시 헤지 식별을 확인하고, 영국 법인 사례는 회계상 파생 손익에서 세법 조정을 시작하므로 같은 이익과 상품 이름만으로 국가별 세금 결과를 옮길 수 없습니다.",
     "sharedGate": "미국 적격 계약 순이익 10을 일반적으로 장기 6과 단기 4로 나누고 영국 법인의 회계이익 10은 세법 조정 전 출발점으로 둡니다."
   },
   "markets/fractional-investment-trust-beneficiary-certificates": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-07",
+    "reviewedAt": "2026-12-27",
     "rationale": "조각투자는 원자산 감정가와 투자자가 가진 법적 청구권을 구분하고 수입·비용·신탁 장부·기준일 좌수로 배분액을 추적해야 하며, 증권성 실질판단과 발행·유통 분리, 비금전신탁 수익증권 시장의 허용 범위를 확인해야 합니다.",
     "sharedGate": "임대수입 1억 원에서 비용 1,500만 원을 빼 배분 가능 현금 8,500만 원을 구하고 1,000좌로 나눠 좌당 8만5천 원을 계산합니다."
   },
   "markets/equity-dispersion-pnl-attribution-and-rebalancing-costs": {
     action: "keep",
     status: "reviewed",
-    reviewedAt: "2026-10-07",
+    reviewedAt: "2026-12-27",
     rationale: "디스퍼전 운용 손익은 구성 종목과 지수의 변동성 변화, 실제 가격 움직임과 델타 재조정, 시간가치, 스프레드·수수료를 같은 날짜와 통화의 계약별 장부로 나눠 합계와 맞춰야 전망·모형·집행 중 어느 원인이 결과를 만들었는지 판단할 수 있습니다.",
     sharedGate: "+13,000+7,000−4,000−3,000=+13,000달러를 계산하고 변동성·실제 움직임·시간·집행의 네 줄로 대사합니다.",
   },
   "markets/credit-event-auction-orders-and-base-correlation-history": {
     action: "keep",
     status: "reviewed",
-    reviewedAt: "2026-10-07",
+    reviewedAt: "2026-12-27",
     rationale: "신용사건 경매는 상계 뒤 남은 순잔량을 가격순 공개 주문으로 채워 마지막 사용 가격을 공통 결제가로 만들며, 단일 사건의 회수 결과와 여러 기업의 트랜치 호가에서 맞춘 베이스 상관의 날짜별 곡선을 다른 장부로 관리해야 합니다.",
     sharedGate: "92.125부터 91.625까지 60을 채우고 91.5에서 42를 더해 102를 만든 뒤 1천만×8.5%=85만 달러를 계산합니다.",
   },
   "markets/wti-crude-oil-cushing-storage-pipeline-and-delivery": {
     action: "keep",
     status: "reviewed",
-    reviewedAt: "2026-10-07",
+    reviewedAt: "2026-12-27",
     rationale: "WTI 만기 인도는 1천 배럴의 계약가치만 계산하는 일이 아니라 쿠싱 승인 시설과 연결망, 인도 통지, 펌프오버·배관·장부상 상계 방식, 대금과 소유권 이전을 같은 일정에 맞추고 실제 가용 저장공간과 이동비를 따로 확인하는 과정입니다.",
     sharedGate: "1,000×70=70,000달러와 1,000×0.12=120달러를 계산해 설명용 총 필요액 70,120달러를 만듭니다.",
   },
   "markets/lme-metals-warrants-quality-storage-and-load-out": {
     action: "keep",
     status: "reviewed",
-    reviewedAt: "2026-10-07",
+    reviewedAt: "2026-12-27",
     rationale: "LME 금속 선물의 인도는 승인 브랜드·순도·로트와 창고를 충족한 전자 워런트의 이전으로 끝낼 수 있지만, 실제 금속을 꺼내려면 워런트를 취소하고 출고 순번·운송·보관료와 FOT 비용을 별도 장부로 관리해야 합니다.",
     sharedGate: "25톤의 ±2%인 24.5~25.5톤 안에 25.3톤이 드는지 확인하고 보관료 1,000+FOT 500=1,500달러를 계산합니다.",
   },
   "markets/livestock-futures-live-delivery-and-cash-settlement": {
     action: "keep",
     status: "reviewed",
-    reviewedAt: "2026-10-07",
+    reviewedAt: "2026-12-27",
     rationale: "축산 선물은 살아 있는 동물의 무게·등급·수율·승인 시설을 맞추는 생우 실물인도와 적격 현물거래 지수로 끝내는 비육우·돈육 현금정산을 구분하고, 두 경로 뒤에도 농가의 지역·무게·판매 방식 베이시스를 남겨야 합니다.",
     sharedGate: "(62÷63−1)×2.20×40,000=약 −1,396.83달러와 (2.25−2.20)×50,000=2,500달러를 비교합니다.",
   },
   "markets/singapore-derivatives-records-complaints-and-tax-ledger": {
     action: "keep",
     status: "reviewed",
-    reviewedAt: "2026-10-07",
+    reviewedAt: "2026-12-27",
     rationale: "싱가포르 파생상품 한 건은 종료 뒤에도 적용 거래의 규제 기록, 회사 민원과 FIDReC 외부 구제, GST 면세 공급가액에 다른 날짜와 금액으로 남으므로 같은 거래 ID로 연결하되 고객 청구와 회사 세무 손익을 합치지 않아야 합니다.",
     sharedGate: "2026-01-15에서 6개월 뒤와 2026-01-31에서 5년 뒤를 각각 2026-07-15·2031-01-31로 두고 S$24,000 청구와 S$30,000 GST 장부를 분리합니다.",
   },
@@ -5982,12 +5982,12 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "philosophy-history/medieval-translation-reason-and-revelation": "565232c6b181ee9a",
   "philosophy-history/modern-methods-pragmatism-analysis-and-phenomenology": "a95c13ec2c5dd2d8",
   "philosophy-history/song-ming-confucianism-pattern-heartmind-and-action": "fd2f979e14f072c4",
-  "markets/cross-border-netting-enforceability-and-regulatory-recognition": "c16a5ef12ea3312c",
-  "markets/eu-uk-cfd-appropriateness-leverage-and-negative-balance": "4339ce530fef401b",
-  "markets/japan-australia-retail-leverage-and-product-governance": "c03557ac2c55e04f",
-  "markets/korea-singapore-retail-derivatives-entry-and-knowledge-tests": "7cb47313424a6351",
-  "markets/otc-clearing-reporting-and-bilateral-risk-mitigation": "b146f365df59009a",
-  "markets/us-derivatives-regulatory-map-and-customer-segregation": "338ada37ca2f06ed",
+  "markets/cross-border-netting-enforceability-and-regulatory-recognition": "f73e93853320e58b",
+  "markets/eu-uk-cfd-appropriateness-leverage-and-negative-balance": "3f8cf5822a419cbf",
+  "markets/japan-australia-retail-leverage-and-product-governance": "26f9f2bfef09edb1",
+  "markets/korea-singapore-retail-derivatives-entry-and-knowledge-tests": "cbb7244a666b9a0f",
+  "markets/otc-clearing-reporting-and-bilateral-risk-mitigation": "56a6a5b8b6d8b8fa",
+  "markets/us-derivatives-regulatory-map-and-customer-segregation": "022e2d9a526bfc87",
   "ai/agent-extension-boundaries": "a231ee21c8664951",
   "ai/launch-overhead-and-cpu-gpu-synchronization": "f3e1e38970232fb7",
   "ai/inference-optimization-layers": "2839a6034c409441",
@@ -6139,18 +6139,18 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "institutions/healthcare-payment-systems": "d183056646d3796a",
   "institutions/how-to-read-a-country": "229cc31657351a1d",
   "institutions/insurance-risk-pooling": "1681897b484fcdbe",
-  "macro/global-capital-and-policy": "3e09f68f9b86936d",
-  "macro/narratives-and-market-regimes": "9f44abcadca6f364",
-  "markets/forwards-and-futures": "e4627b0680a11fa8",
+  "macro/global-capital-and-policy": "f30f824cd37dd4ef",
+  "macro/narratives-and-market-regimes": "cfa1188dd2c8df5a",
+  "markets/forwards-and-futures": "693118521bd17f10",
   "markets/funds-etfs-and-etns": "7c876b9644933873",
-  "markets/options-and-asymmetric-payoffs": "f2b728373a3f4e50",
-  "markets/swaps-and-credit-risk": "7ba35af430b78b55",
+  "markets/options-and-asymmetric-payoffs": "8496a8b7ba914b27",
+  "markets/swaps-and-credit-risk": "54f8c5361e6a8e27",
   "property/commercial-lease-and-rent": "7f8082d915544a1d",
   "property/land-development-residual": "4aede54e2de1eaf9",
   "property/shop-closure-and-restoration": "2affc3f9844c086e",
   "property/shop-transfer-and-goodwill": "d240aad064e785e2",
   "risk/margin-collateral-and-leverage": "c0dd5ad58657788a",
-  "macro/what-ricardo-assumed": "78450c8633f9fa39",
+  "macro/what-ricardo-assumed": "560065204b7c4a3c",
   "macro/who-counts-as-unemployed": "b6b5e0c895e36049",
   "macro/what-the-price-level-hides": "2e7c2cd757d3392a",
   "macro/why-per-head-stalls": "a6afdaa6103a0e4c",
@@ -6338,9 +6338,9 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "saas/anycast-delivery-continuity": "7b42710acde815ed",
   "saas/private-access-inbound-closure": "5aedb020e57c75bb",
   "ai/onprem-k8s-inference-platform": "bf941b3968ac3646",
-  "firms/why-firms-exist": "74307b7506a7aab2",
-  "firms/scale-and-cost-structure": "5910a5740b342225",
-  "firms/market-power-and-markup": "7fc84906681b05a1",
+  "firms/why-firms-exist": "104103f2a559a767",
+  "firms/scale-and-cost-structure": "d52451e2357208db",
+  "firms/market-power-and-markup": "80315ef31274e237",
   "circuits/lumped-circuit-and-conservation": "f4f8bb54a69219ee",
   "testimony/speeches-were-reconstructed": "c37da3b875b2665b",
   "testimony/told-but-not-believed": "7aae80092ee11b58",
@@ -6410,7 +6410,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
 "institutions/culture-norms-and-coordination":"2ad48e04575b67f7",
 "institutions/evidence-measurement-and-causality":"a5086ef79da68cfb",
 "institutions/population-migration-and-care":"26a92c7e070d653a",
-"markets/covered-calls-and-income-funds":"d28cb027150c9f24",
+"markets/covered-calls-and-income-funds":"2dd9fbd568f33a5b",
 "markets/financial-products-and-claims":"08628848329b380a",
 "markets/securitization-and-tranches":"67e6b1a1440da6e9",
 "reasoning/argument-and-counterexample":"27fcbb922d11f242",
@@ -6455,54 +6455,54 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
 "philosophy-topics/identity-through-change":"3fa083a86ab7b184",
 "philosophy-topics/meaning-in-life-attraction-worth-and-commitment":"a3bd496e75dcc428",
 "philosophy-topics/reference-context-and-speech-acts":"cb69d3039471055b",
-"markets/clearing-margin-and-default-waterfall":"a9620d6413266351",
-"markets/derivatives-suitability-disclosure-and-sales-practice":"f2c98df71487129c",
-"markets/interest-rate-derivatives-from-fra-to-swaptions":"63259d7b07fc1297",
-"markets/no-arbitrage-cost-of-carry-and-basis":"5d42b0c62d48a70f",
-"markets/option-greeks-volatility-and-dynamic-hedging":"38e7eccb2fbba217",
-"markets/option-replication-and-put-call-parity":"1ae35c0445965fa4",
-"markets/commodity-carry-convenience-yield-and-roll":"fcaf66ea314c4ba4",
-"markets/credit-derivatives-default-risk-and-tranches":"14645e27bf44b071",
-"markets/currency-hedging-forward-points-and-cross-currency-basis":"f14543759fab641e",
-"markets/option-strategies-and-structured-notes":"fde984eb36bb7f72",
-"markets/otc-master-agreement-collateral-netting-and-cva":"b8e0c3ab59f2a10c",
-"markets/var-expected-shortfall-stress-and-model-risk":"27d1cf44a2c2ec5b",
-"markets/minimum-variance-hedge-ratio-and-basis-risk":"3304fb71a7f7aee3",
-"markets/binomial-black-scholes-and-early-exercise":"e2594d66f778345f",
-"markets/implied-volatility-surface-skew-and-smile":"ae3ff6a2e9bc875f",
-"markets/yield-curve-bootstrapping-multicurve-and-key-rate-hedging":"7d0b6d47f1388746",
-"markets/xva-funding-margin-and-wrong-way-risk":"29100383156094e9",
-"markets/market-risk-backtesting-pnl-attribution-and-model-governance":"121b6887345bec13",
-"markets/black-scholes-pde-finite-difference-and-numerical-error":"9193ff8cc78c84d2",
-"markets/brownian-motion-ito-and-risk-neutral-pricing":"584063d3da95d387",
-"markets/hazard-rate-curve-recovery-and-credit-correlation":"b234ef34633b0acf",
-"markets/local-stochastic-volatility-jumps-and-calibration":"f15cc1a2e9962800",
-"markets/monte-carlo-path-dependent-pricing-and-variance-reduction":"3d0dee2ad91d8268",
-"markets/short-rate-hjm-and-interest-rate-model-risk":"46154c0b5d285c38",
-"markets/bank-irrbb-alm-and-derivatives-hedging":"c31a5dd7f9679832",
-"markets/hedge-accounting-designation-effectiveness-and-rebalancing":"3a93c2edef4b695d",
-"markets/derivatives-tax-character-timing-and-jurisdiction":"d9e4e684bf967597",
-"markets/derivatives-market-abuse-position-limits-and-surveillance":"21dce159eadf1485",
-"markets/derivatives-aml-kyc-and-suspicious-transaction-monitoring":"f65a674e54035e55",
-"markets/derivatives-complaints-dispute-resolution-and-evidence":"d8c46eb948da4651",
-"markets/uncleared-initial-margin-simm-and-model-governance":"c21495d691238ef2",
-"markets/derivatives-trade-lifecycle-confirmation-settlement-and-reconciliation":"b477205921a93f80",
-"markets/collateral-operations-margin-calls-disputes-and-substitution":"d21bcc625b0fe083",
-"markets/derivatives-product-approval-target-market-and-post-sale-monitoring":"20cfd7a8986ab778",
-"markets/multi-asset-options-correlation-and-rare-event-simulation":"e53083d49e3f5135",
-"markets/canada-hong-kong-switzerland-retail-derivatives-and-market-rules":"9935837d25bc6eba",
-"markets/krx-derivatives-contract-orders-and-daily-settlement":"9e8a783ae978b859",
-"markets/portfolio-compression-risk-tolerances-and-records":"f8251625bdb92c8d",
-"markets/collateral-optimization-eligibility-haircuts-and-liquidity":"3517693a54a77776",
-"markets/ccp-default-management-hedging-auction-and-porting":"342f498c27858302",
-"markets/swaption-annuity-volatility-quotes-and-cube":"1779fc0a7b1fe9b3",
-"markets/derivatives-sales-records-access-retention-and-deletion":"f962cb9a8a214cff",
-"markets/equity-dispersion-implied-correlation-and-variance":"0fde908f3f08733f",
-"markets/credit-tranche-base-correlation-and-default-auction":"86c6a1985c87027b",
-"markets/commodity-grades-location-basis-and-physical-delivery":"5de4d6269e1224e4",
-"markets/derivatives-investigation-audit-trail-and-legal-hold":"5639dc8bb56161fd",
-"markets/us-uk-derivatives-tax-mark-to-market-and-accounting-link":"bd6643fc884fe133",
-"markets/fractional-investment-trust-beneficiary-certificates":"6eafedc32a2b894c",
+"markets/clearing-margin-and-default-waterfall":"025923cd885b9298",
+"markets/derivatives-suitability-disclosure-and-sales-practice":"e6a63756458646d6",
+"markets/interest-rate-derivatives-from-fra-to-swaptions":"37e3a2e196ff39a1",
+"markets/no-arbitrage-cost-of-carry-and-basis":"6647357b9d5d9165",
+"markets/option-greeks-volatility-and-dynamic-hedging":"8b408fc0c31a62fb",
+"markets/option-replication-and-put-call-parity":"03a360dda05d8d2c",
+"markets/commodity-carry-convenience-yield-and-roll":"e90808348332d20a",
+"markets/credit-derivatives-default-risk-and-tranches":"b5fd52cc0a944edf",
+"markets/currency-hedging-forward-points-and-cross-currency-basis":"c68489c9545938f4",
+"markets/option-strategies-and-structured-notes":"92f9b5631f13975e",
+"markets/otc-master-agreement-collateral-netting-and-cva":"93b36675a08f10a5",
+"markets/var-expected-shortfall-stress-and-model-risk":"448f70bf5a65a14c",
+"markets/minimum-variance-hedge-ratio-and-basis-risk":"a0cf3a4475bbcca5",
+"markets/binomial-black-scholes-and-early-exercise":"6dba6d517103f9bb",
+"markets/implied-volatility-surface-skew-and-smile":"0d102dfe5203ee82",
+"markets/yield-curve-bootstrapping-multicurve-and-key-rate-hedging":"7ed0a4f7ba558319",
+"markets/xva-funding-margin-and-wrong-way-risk":"95cef56efcf0251e",
+"markets/market-risk-backtesting-pnl-attribution-and-model-governance":"9f4cac9bc4330ad2",
+"markets/black-scholes-pde-finite-difference-and-numerical-error":"c2e402fdf78041cf",
+"markets/brownian-motion-ito-and-risk-neutral-pricing":"ee17aeef63ea7ccd",
+"markets/hazard-rate-curve-recovery-and-credit-correlation":"d362e3ae6ac32c1a",
+"markets/local-stochastic-volatility-jumps-and-calibration":"1becd2b811cf380c",
+"markets/monte-carlo-path-dependent-pricing-and-variance-reduction":"bf39c3f31751224a",
+"markets/short-rate-hjm-and-interest-rate-model-risk":"964f699799291440",
+"markets/bank-irrbb-alm-and-derivatives-hedging":"8d1c105df23b656d",
+"markets/hedge-accounting-designation-effectiveness-and-rebalancing":"df06bd587a361041",
+"markets/derivatives-tax-character-timing-and-jurisdiction":"c9a3d2a1e1be27bb",
+"markets/derivatives-market-abuse-position-limits-and-surveillance":"6356fe11928210dc",
+"markets/derivatives-aml-kyc-and-suspicious-transaction-monitoring":"8790fb0e723d53c9",
+"markets/derivatives-complaints-dispute-resolution-and-evidence":"f51171cf0eb26bf1",
+"markets/uncleared-initial-margin-simm-and-model-governance":"f144bbbf8140d800",
+"markets/derivatives-trade-lifecycle-confirmation-settlement-and-reconciliation":"5858d04536152b15",
+"markets/collateral-operations-margin-calls-disputes-and-substitution":"01fccf50ec1644d8",
+"markets/derivatives-product-approval-target-market-and-post-sale-monitoring":"a8111e82a50a1ad6",
+"markets/multi-asset-options-correlation-and-rare-event-simulation":"db711aef393a2083",
+"markets/canada-hong-kong-switzerland-retail-derivatives-and-market-rules":"48f4177c48679a32",
+"markets/krx-derivatives-contract-orders-and-daily-settlement":"49abc8a7a5119fc0",
+"markets/portfolio-compression-risk-tolerances-and-records":"a3e68c6e3c7384a6",
+"markets/collateral-optimization-eligibility-haircuts-and-liquidity":"d9a9fd2346c38638",
+"markets/ccp-default-management-hedging-auction-and-porting":"a1b2408b92cd00c6",
+"markets/swaption-annuity-volatility-quotes-and-cube":"3faf9ddd9ad639a1",
+"markets/derivatives-sales-records-access-retention-and-deletion":"be276940a12f0efd",
+"markets/equity-dispersion-implied-correlation-and-variance":"8927b7de167c3ac4",
+"markets/credit-tranche-base-correlation-and-default-auction":"456d5467f94b0f65",
+"markets/commodity-grades-location-basis-and-physical-delivery":"b667a3c0be64bedf",
+"markets/derivatives-investigation-audit-trail-and-legal-hold":"024a7a94f3be5856",
+"markets/us-uk-derivatives-tax-mark-to-market-and-accounting-link":"ffe71c59634ea39c",
+"markets/fractional-investment-trust-beneficiary-certificates":"deadc14584ae273f",
 "philosophy-history/ancient-mediterranean-inquiry-virtue-and-control":"809c9acb4f53131f",
 "philosophy-history/classical-india-pramana-self-and-liberation":"85ec28c75b026c2c",
 "philosophy-history/colonial-modernity-race-and-decolonization":"283d55e4ff7605d5",
@@ -6527,12 +6527,12 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
 "economic-history/gross-exports-domestic-value-added-and-supply-chain-rewiring":"97a978bcf476ba92",
 "economic-history/pay-as-you-go-pensions-demography-and-fiscal-balance":"ece496b500cf8f55",
 "economic-history/regional-gdp-household-income-and-within-country-inequality":"683127cfafa5525d",
-"markets/equity-dispersion-pnl-attribution-and-rebalancing-costs":"9b71a3ed23b828a2",
-"markets/credit-event-auction-orders-and-base-correlation-history":"c6731b65f9c6f1ef",
-"markets/wti-crude-oil-cushing-storage-pipeline-and-delivery":"cc050c726fecd4c1",
-"markets/lme-metals-warrants-quality-storage-and-load-out":"677311846d12e8b7",
-"markets/livestock-futures-live-delivery-and-cash-settlement":"46988f61c44a7b62",
-"markets/singapore-derivatives-records-complaints-and-tax-ledger":"aa7750d7eced519b",
+"markets/equity-dispersion-pnl-attribution-and-rebalancing-costs":"009a9beeba6b3822",
+"markets/credit-event-auction-orders-and-base-correlation-history":"859a03198515b249",
+"markets/wti-crude-oil-cushing-storage-pipeline-and-delivery":"4117a603c88d3943",
+"markets/lme-metals-warrants-quality-storage-and-load-out":"915e5a5f0d948ffb",
+"markets/livestock-futures-live-delivery-and-cash-settlement":"cfb1c33342189dc2",
+"markets/singapore-derivatives-records-complaints-and-tax-ledger":"59b7155fe45c5efb",
   "cloud/firewall-policy-nat-ha": "2bebf9806cf43e9b",
   "cloud/ip-addressing-arp-routing-basics": "caef3da7b6375b9a",
   "cloud/l2-switching-vlan-stp-lacp": "ef0cba9a4c95ac06",

@@ -30,9 +30,9 @@ interface StealScene {
 
 const SCENES: readonly StealScene[] = [
   {
-    label: "B의 평균이 문턱 두 개를 정합니다",
+    label: "B의 평균으로 두 기준을 정한다",
     summary: "4×10 = 40초 · 4×3 = 12초",
-    note: "기준은 기존 owner A가 아니라 일을 가져오려는 B의 평균 piece 시간 4초입니다. 10배와 3배는 v9.0.1 source의 현재 threshold이며 보편적인 BitTorrent 규칙은 아닙니다.",
+    note: "일을 넘겨받으려는 B가 한 조각에 들인 평균 시간은 4초다. 평균의 10배와 3배를 쓰는 방식은 rqbit v9.0.1의 선택이다. 다른 비트토렌트 클라이언트는 다른 기준을 쓸 수 있다.",
     elapsed: null,
     rows: [
       { state: "idle", text: "40초 이상 붙잡힌 piece?" },
@@ -44,7 +44,7 @@ const SCENES: readonly StealScene[] = [
   {
     label: "A가 44초째 붙잡고 있으면",
     summary: "44 ≥ 40 → 첫 칸에서 결정",
-    note: "첫 10× 문턱을 넘었으므로 새 일을 찾기 전에 B가 piece 1을 가져옵니다. Owner는 A에서 B로 바뀌고 시작 시각을 다시 잽니다. A의 같은 piece request는 cancel합니다.",
+    note: "첫 기준인 10배를 넘었다. 새 일을 찾기 전에 B가 1번 조각을 넘겨받는다. 담당을 A에서 B로 바꾸고 시작 시각을 다시 잰다. A에게 보낸 같은 조각의 요청은 취소한다.",
     elapsed: 44,
     rows: [
       { state: "decide", text: "44 ≥ 40 → steal" },
@@ -56,7 +56,7 @@ const SCENES: readonly StealScene[] = [
   {
     label: "39초이고 B가 받을 새 일이 있으면",
     summary: "39 < 40 → 새 일 예약",
-    note: "39초는 10× 문턱에 못 미칩니다. 그래서 active stream이 곧 읽을 priority piece, 그다음 일반 queue에서 B가 가진 piece를 찾고, 찾으면 그 piece를 예약합니다. A의 piece 1은 그대로 A가 맡습니다.",
+    note: "39초는 평균의 10배에 못 미친다. 스트림이 곧 읽을 조각과 일반 대기열에서 차례로 B가 가진 조각을 찾아 예약한다. 1번 조각은 여전히 A가 맡는다.",
     elapsed: 39,
     rows: [
       { state: "pass", text: "39 < 40 → 다음 칸" },
@@ -68,7 +68,7 @@ const SCENES: readonly StealScene[] = [
   {
     label: "39초이고 새 일이 없으면",
     summary: "39 ≥ 12 → 마지막 칸에서 steal",
-    note: "priority piece와 queued piece가 모두 없으면 마지막 3× branch에서 덜 극단적으로 느린 owner까지 다시 봅니다. 39초는 12초를 넘으므로 B가 piece 1을 가져옵니다.",
+    note: "새 조각이 하나도 없으면 마지막으로 3배 기준을 적용한다. 39초는 12초보다 길어 B가 1번 조각을 넘겨받는다.",
     elapsed: 39,
     rows: [
       { state: "pass", text: "39 < 40 → 다음 칸" },
@@ -80,7 +80,7 @@ const SCENES: readonly StealScene[] = [
   {
     label: "10초이고 새 일이 없으면 (가정)",
     summary: "10 < 12 → 줄 일이 없음",
-    note: "10초는 두 문턱 모두에 못 미치는 경계를 보이려고 고른 가정입니다. 새 일도 없고 steal할 piece도 없으므로 B는 이번에 piece를 얻지 못합니다.",
+    note: "10초는 두 기준 모두에 못 미치는 예다. 새 일도 없고 넘겨받을 조각도 없어 B는 이번에 조각을 배정받지 못한다.",
     elapsed: 10,
     rows: [
       { state: "pass", text: "10 < 40 → 다음 칸" },
@@ -104,8 +104,8 @@ export default function PieceStealOrderViz() {
   return (
     <SceneShell
       eyebrow="piece 선택 순서"
-      title="Peer B는 세 칸을 위에서부터 보고 처음 걸린 칸에서 멈춥니다"
-      description="Steal은 다른 peer가 오래 붙잡은 in-flight piece의 담당을 B로 옮기는 일입니다. 축은 A가 piece 1을 붙잡은 시간(초)이고, 번호 붙은 세 칸은 rqbit 9.0.1의 확인 순서입니다. B는 unchoke 상태이며 piece 1을 가졌고 lock을 얻을 수 있다고 둡니다."
+      title="B는 위에서부터 세 조건을 살펴보고 처음 맞는 곳에서 멈춘다"
+      description="담당 변경(steal)은 한 피어가 오래 맡은 조각을 B에게 넘기는 일이다. 축은 A가 1번 조각을 맡은 시간이고 단위는 초다. 세 칸의 번호는 rqbit 9.0.1이 확인하는 순서다. B가 전송을 허용받았고 1번 조각을 가졌으며 잠금을 얻을 수 있다고 가정한다."
       ariaLabel="평균 4초인 peer B가 10배 문턱 40초, 새 일 예약, 3배 문턱 12초 순서로 piece를 고르는 과정"
       scenes={SCENES}
       render={(active) => {

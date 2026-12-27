@@ -23,42 +23,42 @@ const SCENES = [
     summary: `총 ${TOTAL}ms`,
     upTo: 0,
     reuse: false,
-    note: "사용자에게는 100ms 하나로 보입니다. 이 덩어리만으로는 어느 owner가 시간을 썼는지 알 수 없습니다.",
+    note: "사용자가 기다린 시간은 모두 100ms다. 전체 시간만 보면 어느 단계가 길었는지는 알 수 없다.",
   },
   {
     label: "peer 인증까지",
     summary: "28 + 17 = 45ms",
     upTo: 2,
     reuse: false,
-    note: "TCP connect 성공(28ms)과 expected Bob PeerId 인증 완료(Noise 17ms)를 따로 기록합니다. Socket이 붙었다는 것과 상대가 Bob이라는 것은 다른 timestamp입니다.",
+    note: "TCP 연결 성공(28ms)과 밥의 PeerId 인증(Noise 17ms)을 따로 기록한다. 소켓이 연결된 시각과 상대가 밥이라고 확인한 시각이 다르다.",
   },
   {
     label: "connection 42 준비",
     summary: "45 + 4 = 49ms",
     upTo: 3,
     reuse: false,
-    note: "Yamux 협상 4ms가 끝나야 connection 42를 Swarm에 등록할 공통 output이 준비됩니다.",
+    note: "Yamux 협상 4ms가 지나면 연결 42를 Swarm에 등록할 수 있다.",
   },
   {
     label: "Handler가 Ping stream을 얻음",
     summary: "49 + 6 + 3 = 58ms",
     upTo: 5,
     reuse: false,
-    note: "NotifyHandler enqueue 뒤 Handler가 받기까지의 queue 6ms와 /ipfs/ping/1.0.0 합의 3ms를 나눠 둡니다.",
+    note: "NotifyHandler를 대기열에 넣고 Handler가 받을 때까지 6ms가 걸렸다. /ipfs/ping/1.0.0에 합의하는 데는 3ms가 더 들었다.",
   },
   {
     label: "Pong이 돌아옴",
     summary: "58 + 42 = 100ms",
     upTo: 6,
     reuse: false,
-    note: "Bob과의 Ping round trip 42ms가 끝나야 nonce 7 요청의 완료 event가 납니다. 100ms 가운데 49ms는 연결을 만드는 데 쓰였습니다.",
+    note: "밥에게 핑을 보낸 뒤 42ms 만에 응답이 돌아와야 논스 7의 완료 이벤트가 나온다. 전체 100ms 중 49ms는 연결을 준비하는 데 썼다.",
   },
   {
     label: "연결을 재사용하면",
     summary: `6 + 3 + 42 = ${REUSED_TOTAL}ms`,
     upTo: 6,
     reuse: true,
-    note: "connection을 재사용하면 TCP·Noise·Yamux 단계가 빠지고 queue·substream·Ping만 남을 수 있습니다. 같은 고정 수치라면 51ms입니다. 주소 후보를 병렬로 경주하면 단순 합보다 겹침이 생깁니다.",
+    note: "연결을 다시 쓰면 TCP, Noise, Yamux 단계를 생략하고 대기와 하위 스트림 협상, 핑만 남을 수 있다. 같은 수치라면 51ms다. 여러 주소로 동시에 연결하면 겹치는 시간이 생긴다.",
   },
 ] as const;
 
@@ -66,8 +66,8 @@ export default function PingTimelineViz() {
   return (
     <StepSceneShell
       eyebrow="100ms 나누기"
-      title="한 Ping의 100ms는 여섯 단계의 시간을 이어 붙인 것입니다"
-      description="막대 길이가 시간(ms)입니다. TCP 28·Noise 17·Yamux 4·queue 6·협상 3·Ping RTT 42는 글의 설명용 고정 trace이며 실제 benchmark 수치가 아닙니다."
+      title="핑 한 번에 걸린 100ms를 여섯 단계로 나눈다"
+      description="막대 길이는 걸린 시간(ms)이다. TCP 28, Noise 17, Yamux 4, 대기 6, 협상 3, 핑 왕복 42는 설명을 위해 정한 값이다. 실제 성능 측정값은 아니다."
       ariaLabel="한 Ping trace 100ms를 단계별로 나눈 막대와 연결 재사용 시 51ms"
       scenes={SCENES}
       render={(active) => {

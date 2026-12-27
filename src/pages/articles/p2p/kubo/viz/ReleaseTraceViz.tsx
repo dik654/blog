@@ -20,12 +20,12 @@ const EVENTS: readonly { text: string; boundary: Boundary }[] = [
 ];
 
 const SCENES = [
-  { label: "한 trace ID", summary: "9개 사건 · 같은 trace ID", hits: [] as number[], verdict: "모든 사건을 같은 trace ID로 연결", action: "실패하면 어느 경계에서 끊겼는지 찾음", tone: "info", note: "같은 trace ID에 사건을 시간순으로 남기면 “provide API가 성공했는데 왜 fetch가 실패했나”를 queue, routing, retrieval, validation 중 어느 경계의 문제인지로 좁힐 수 있습니다." },
-  { label: "Timeout · stale", summary: "다음 후보로 재시도", hits: [2, 3], verdict: "응답 없음 · 오래된 광고", action: "같은 CID로 다음 후보에 재시도할 수 있음", tone: "retry", note: "Timeout과 stale provider는 다음 후보로 재시도할 수 있습니다. 같은 CID를 다음 후보에 요청하며, timeout을 CID 오류로 바꾸지 않습니다." },
-  { label: "Hash mismatch", summary: "손상·악성 응답으로 분리", hits: [5], verdict: "받은 bytes의 hash ≠ 요청 CID", action: "재시도 queue와 섞지 않고 따로 분리", tone: "stop", note: "Hash mismatch는 손상되었거나 악성인 응답입니다. Timeout과 같은 queue에 넣지 않고 분리하며, 불일치 bytes는 검증된 결과로 공개하지 않습니다." },
-  { label: "Partial DAG", summary: "누락 CID 기록", hits: [6], verdict: "A는 받았지만 child 일부가 없음", action: "빠진 CID를 기록 · 완성 전 공개 안 함", tone: "record", note: "Root A 검증에 성공해도 B나 C가 빠지면 완성된 DAG가 아닙니다. 어떤 CID가 빠졌는지 기록합니다." },
-  { label: "Authorization 실패", summary: "provider를 바꿔도 안 풀림", hits: [6], verdict: "정책 단계에서 거부", action: "다른 provider를 찾는 것으로 해결되지 않음", tone: "stop", note: "Authorization은 release gate의 둘째 층에서 확인하는 정책입니다. 이 단계의 실패는 다른 provider를 찾는다고 해결되지 않습니다." },
-  { label: "취소", summary: "열린 자원 닫기", hits: [] as number[], verdict: "요청이 중간에 취소됨", action: "stream·iterator를 닫고 검증 전 임시 결과 삭제", tone: "record", note: "취소되면 열린 stream과 iterator를 닫고, 검증을 통과하기 전의 임시 결과를 삭제합니다." },
+  { label: "한 trace ID", summary: "9개 사건 · 같은 trace ID", hits: [] as number[], verdict: "모든 사건을 같은 trace ID로 연결", action: "실패하면 어느 경계에서 끊겼는지 찾음", tone: "info", note: "같은 추적 ID에 사건을 시간순으로 남긴다. 제공 API가 성공하고도 수신하지 못했다면 대기열과 경로 탐색, 수신, 검증 중 어디서 멈췄는지 찾는다." },
+  { label: "Timeout · stale", summary: "다음 후보로 재시도", hits: [2, 3], verdict: "응답 없음 · 오래된 광고", action: "같은 CID로 다음 후보에 재시도할 수 있음", tone: "retry", note: "제한 시간이 지났거나 제공 기록이 오래됐다면 다음 후보에 같은 CID를 요청한다. 시간 초과는 CID 오류와 구분한다." },
+  { label: "Hash mismatch", summary: "손상·악성 응답으로 분리", hits: [5], verdict: "받은 bytes의 hash ≠ 요청 CID", action: "재시도 queue와 섞지 않고 따로 분리", tone: "stop", note: "해시가 다르면 손상됐거나 악의적인 응답일 수 있다. 시간 초과와 구별하고 검증된 결과로 공개하지 않는다." },
+  { label: "Partial DAG", summary: "누락 CID 기록", hits: [6], verdict: "A는 받았지만 child 일부가 없음", action: "빠진 CID를 기록 · 완성 전 공개 안 함", tone: "record", note: "루트 A를 검증해도 B나 C가 없으면 DAG가 불완전하다. 빠진 CID를 기록한다." },
+  { label: "Authorization 실패", summary: "provider를 바꿔도 안 풀림", hits: [6], verdict: "정책 단계에서 거부", action: "다른 provider를 찾는 것으로 해결되지 않음", tone: "stop", note: "두 번째 확인 단계에서 권한을 검사한다. 권한이 없으면 제공자를 바꿔도 해결되지 않는다." },
+  { label: "취소", summary: "열린 자원 닫기", hits: [] as number[], verdict: "요청이 중간에 취소됨", action: "stream·iterator를 닫고 검증 전 임시 결과 삭제", tone: "record", note: "취소하면 열어 둔 스트림과 반복자를 닫고 검증 전의 임시 결과를 지운다." },
 ] as const;
 
 const TONE: Record<string, { border: string; text: string }> = {
@@ -39,8 +39,8 @@ export default function ReleaseTraceViz() {
   return (
     <SceneShell
       eyebrow="Release trace"
-      title="실패는 trace의 어느 칸에서 났는지에 따라 처리가 갈립니다"
-      description="한 줄이 trace에 남기는 사건 하나이고, 오른쪽은 그 사건이 속한 경계입니다. 첫 장면은 정상 흐름, 이후 장면은 실패 종류마다 걸리는 칸과 처리를 보여 줍니다."
+      title="어느 단계에서 실패했는지에 따라 대처가 달라진다"
+      description="한 줄은 추적 기록에 남길 사건 하나다. 오른쪽에 그 사건이 속한 단계가 있다. 첫 장면은 정상 흐름이고 뒤에서는 실패 유형과 대처 방법을 살펴본다."
       ariaLabel="release test trace의 사건 순서와 실패 종류별 처리"
       scenes={SCENES}
       render={(active) => {

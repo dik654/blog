@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import ContentBoundary from "@/components/articles/content-boundary";
 import { CitationBlock } from "@/components/ui/citation";
 import ExplainedFormula from "@/components/ui/explained-formula";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { PART_ORDER, UNIT_TOTAL, THREE_METHODS, FIXED_TERMS, TIE_POINT, DEMAND, SPLIT, COMPARE_OUT } from "./scale-and-cost-structure/viz/sectionHeads.shorts";
 import FlowRail from "../world-systems/FlowRail";
 import ReviewPrompts from "../world-systems/ReviewPrompts";
 import SourceApplication from "../world-systems/SourceApplication";
@@ -14,199 +16,201 @@ import { methodCosts } from "./scale-and-cost-structure/model";
 
 function MethodTable({ quantities }: { quantities: number[] }) {
   return <div className="my-6 overflow-x-auto"><table className="w-full text-left text-sm">
-    <caption className="mb-3 text-left leading-6">(가정) 같은 부품의 전체 비용 · 가장 작은 값을 모두 표시합니다.</caption>
+    <caption className="mb-3 text-left leading-6">(가정) 같은 부품의 전체 비용이다. 가장 작은 값은 모두 표시했다.</caption>
     <thead><tr><th scope="col" className="p-2">주문</th>{["A", "B", "C"].map(x => <th scope="col" className="p-2" key={x}>{x}</th>)}</tr></thead>
     <tbody>{quantities.map(n => { const c = methodCosts(n); return <tr key={n} className="border-t border-border"><th scope="row" className="p-2">{n}개</th>{c.rows.map(m => <td className="p-2" key={m.id}>{m.total}{m.total === c.minimum ? " (최저)" : ""}</td>)}</tr>; })}</tbody>
   </table></div>;
 }
 
-/** 같은 규격·기간·생산 여력의 가정 모형이며 실제 기업의 가격표가 아닙니다. */
+/** 같은 규격·기간·생산 여력의 가정 모형이며 실제 기업의 가격표는 아니다. */
 export default function ScaleAndCostStructureArticle() {
   return (
     <div className="space-y-16">
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">1. 부품 20개와 100개에 같은 설비를 골라도 될까</h2>
+        <h2 className="mb-6 text-2xl font-bold">1. 부품 20개와 100개에 같은 설비를 고를까?</h2>
+        <ShortExplainer spec={PART_ORDER} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <p className="leading-7">같은 규격의 부품을 만드는 업체가 주문을 받았습니다. 간단한 도구로 바로 만들 수도 있고 설비를 먼저 갖춰 이후 작업을 줄일 수도 있습니다. 설비가 부품 하나를 빨리 만든다는 사실만으로 어떤 주문에서도 싼 방법이 되지는 않습니다.</p>
-          <p className="leading-7">이 글은 부품 20개와 100개를 놓고 세 가지 방법의 전체 비용을 비교합니다. 같은 설비에 더 많은 물량을 넣는 효과와 다른 설비로 바꾸는 효과를 나눕니다. 여러 업체의 주문을 모으는 경우에도 같은 숫자를 사용해 무엇이 절약되고 어떤 비용이 새로 생기는지 보겠습니다.</p>
+          <p className="leading-7">같은 규격의 부품을 만드는 업체에 주문이 들어왔다. 간단한 도구로 바로 만들까, 설비를 먼저 갖춰서 나중에 할 일을 줄일까? 부품 하나를 빨리 만드는 장비라도 어떤 주문에서나 가장 싸지는 않다.</p>
+          <p className="leading-7">부품 20개와 100개를 세 가지 방법으로 만들 때 각각 얼마가 드는지 계산해 보자. 같은 설비로 더 많이 만들 때와 설비 자체를 바꿀 때를 구분한다. 여러 업체의 주문을 모을 때도 같은 숫자로 무엇을 아끼고 무엇을 더 내는지 살핀다.</p>
         </div>
 
-        <p data-stage-bridge="overview" className="mt-5 text-sm leading-7 text-muted-foreground">먼저 주문 수량에서 방법 선택과 비용 계산으로 이어지는 순서를 잡습니다.</p>
+        <p data-stage-bridge="overview" className="mt-5 text-sm leading-7 text-muted-foreground">주문량을 알면 각 방법에 드는 비용을 어떻게 비교할까?</p>
       </section>
       <section id="black-box" data-teach-level="B" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">2. 같은 물건과 기간을 맞춘 뒤 전체 비용을 비교한다</h2>
+        <h2 className="mb-6 text-2xl font-bold">2. 같은 기간에 같은 부품을 만들 때 드는 돈</h2>
+        <ShortExplainer spec={UNIT_TOTAL} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="leading-7">
-            비교할 것은 같은 기간에 같은 품질의 부품을 주문 수량만큼 만드는 일입니다. 각 방법을 쓰려면 처음에 드는 준비 비용과 부품 하나를 더 만들 때 드는 비용을 알아야 합니다.
-            준비 비용에 개수만큼의 추가 비용을 더하면 전체가 나옵니다.
+            같은 기간에 같은 품질의 부품을 주문받은 수량만큼 만든다고 하자. 각 방법에 처음 얼마가 들고 부품을 하나 더 만들 때마다 얼마가 들까? 하나에 더 드는 돈을 개수만큼 곱한 뒤 준비 비용을 더하면 전체 비용이다.
           </p>
           <p className="leading-7">
-            숫자는 모두 설명을 위한 (가정)입니다. 세 방법 모두 제때 생산할 여력이 있고 필요한 수량을 미리 안다고 둡니다. 비교에서 생략한 재료비 등은 세 방법에서 같다고 둡니다.
-            주문을 다 만들 수 없는 설비나 불량률이 다른 공정은 이 비용표만으로 비교할 수 없습니다.
+            숫자는 모두 설명을 위해 정했다(가정). 세 방법 모두 제때 납품할 여력이 있고 주문량을 미리 안다고 본다. 계산에서 뺀 재료비 등은 어느 방법이나 같다. 주문량을 채우지 못하는 설비나 불량률이 다른 공정은 이 표로만 비교하기 어렵다.
           </p>
         </div>
-        <FlowRail title="주문에서 비용 비교까지" steps={[
-          { actor: "같은 규격의 주문", movement: "수량·품질·납기와 생산할 여력을 맞춥니다.", receives: "비교 가능한 작업" },
-          { actor: "세 방법을 각각 계산", movement: "처음 비용 + 하나당 추가 비용 × 수량을 구합니다.", receives: "방법별 전체 비용" },
-          { actor: "가장 작은 비용을 선택", movement: "동률인 방법도 남기고 예상 수량이 바뀌면 다시 비교합니다.", receives: "조건에 맞는 생산 방법" },
+        <FlowRail title="주문 수량에서 전체 비용까지" steps={[
+          { actor: "같은 규격의 주문", movement: "수량과 품질, 납기와 생산 여력을 맞춘다.", receives: "비교 가능한 작업" },
+          { actor: "세 방법의 비용", movement: "하나 더 만들 때 드는 돈에 수량을 곱하고 처음 비용을 더한다.", receives: "방법별 전체 비용" },
+          { actor: "가장 싼 방법", movement: "같은 값이면 둘 다 남긴다. 예상 수량이 달라지면 다시 계산한다.", receives: "조건에 맞는 생산 방법" },
         ]} />
-        <p data-stage-bridge="black-box" className="mt-5 text-sm leading-7 text-muted-foreground">같은 작업에 세 가지 비용표를 붙입니다.</p>
+        <p data-stage-bridge="black-box" className="mt-5 text-sm leading-7 text-muted-foreground">같은 부품을 세 가지 방법으로 만든다고 해 보자.</p>
       </section>
       <section id="case" data-teach-level="0" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">3. 20개라면 200, 140, 320 중에서 고른다</h2>
+        <h2 className="mb-6 text-2xl font-bold">3. 20개에 200, 140, 320이 드는 세 가지 방법</h2>
+        <ShortExplainer spec={THREE_METHODS} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <p className="leading-7">A는 준비 비용 없이 부품마다 10이 듭니다. B는 처음 60을 쓰고 이후 하나마다 4를 씁니다. C는 처음 300을 쓰고 하나마다 1을 씁니다. 같은 화폐 단위의 (가정)이며 B와 C의 준비 비용은 서로 다른 대안의 전체 금액입니다. C를 고른다고 60과 300을 모두 내는 것은 아닙니다.</p>
-          <p className="leading-7">20개를 만들면 A는 10 × 20 = 200입니다. B는 60 + 4 × 20 = 140이고 C는 300 + 1 × 20 = 320입니다. 이 주문에는 B가 가장 쌉니다. 하나당 평균은 140 ÷ 20 = 7입니다. 부품을 하나 더 만들 때의 4와 전체 비용을 나눈 7은 다른 값입니다.</p>
-          <p className="leading-7">100개라면 A는 1,000, B는 460, C는 400입니다. 이번에는 C가 가장 쌉니다. C의 하나당 추가 비용 1이 가장 낮다는 사실은 두 주문에서 같았지만 처음에 쓰는 300을 나눌 수량이 달라졌습니다. 장비의 이름만 보고 고를 수 없는 이유입니다.</p>
+          <p className="leading-7">A는 준비 비용이 없고 부품 하나마다 10이 든다. B는 먼저 60을 쓰고 하나마다 4를 쓴다. C는 처음에 300, 하나마다 1이 필요하다. 같은 화폐 단위로 비교한 예다(가정). B와 C의 준비 비용은 각 방법에 필요한 전액이다. C를 고른다고 60과 300을 둘 다 내지는 않는다.</p>
+          <p className="leading-7">20개를 만들 때 A는 10 × 20 = 200이다. B는 60 + 4 × 20 = 140, C는 300 + 1 × 20 = 320이 든다. 이 주문에는 B가 가장 싸다. 한 개당 평균은 140 ÷ 20 = 7이다. 한 개를 더 만들 때 드는 4와 전체 비용을 나눈 7을 구분하자.</p>
+          <p className="leading-7">100개를 만들면 A는 1,000, B는 460, C는 400이다. 이번에는 C가 가장 싸다. 두 주문 모두 부품을 하나 더 만들 때 C가 1로 가장 적게 든다는 점은 같다. 처음에 쓴 300을 몇 개로 나누는지가 다르다. 장비 이름만 보고 고를 수 없는 이유다.</p>
         </div>
         <MethodTable quantities={[20, 100]} />
-        <p data-stage-bridge="case" className="mt-5 text-sm leading-7 text-muted-foreground">수량을 바꿔도 부품과 비용표는 그대로 둡니다. 동률인 주문도 그림에서 확인합니다.</p>
+        <p data-stage-bridge="case" className="mt-5 text-sm leading-7 text-muted-foreground">부품과 비용표는 그대로 두고 주문량만 바꾼다. 두 방법에 드는 돈이 같은 경우도 있을까?</p>
       </section>
       <section id="picture" data-teach-level="1" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">4. 5개·10개·20개·80개·100개를 같은 표로 비교한다</h2>
-        <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <p className="leading-7">아래 그림은 세 방법의 준비 비용과 하나당 추가 비용을 보여 줍니다. 선택한 주문 수량을 곱해 전체 비용을 구하고 가장 작은 방법을 모두 표시합니다. 20개에서 출발해 작은 주문과 큰 주문을 비교할 수 있습니다.</p>
-          <p className="leading-7">10개에서는 A와 B가 모두 100입니다. 80개에서는 B와 C가 모두 380입니다. 비용만 놓고 보면 같은 값인 방법은 둘 다 선택할 수 있습니다. 이후 글에서 더 싸진다고 말할 때는 동률을 포함하는지 구분하겠습니다.</p>
-        </div>
+        <h2 className="mb-6 text-2xl font-bold">4. 5개와 10개, 20개와 80개, 100개를 한 표에서 본다</h2>
         <DetourViz />
-        <p data-stage-bridge="picture" className="mt-5 text-sm leading-7 text-muted-foreground">서로 다른 방법을 비교했습니다. 이번에는 B 하나를 그대로 두고 수량만 바꿉니다.</p>
+        <div className="prose prose-neutral max-w-none dark:prose-invert">
+          <p className="leading-7">그림은 세 방법에 처음 드는 비용과 부품을 하나 더 만들 때 드는 비용을 보여 준다. 수량을 고르면 각 방법의 전체 비용을 구해 가장 싼 방법을 모두 표시한다. 20개에서 출발해 더 작거나 더 큰 주문과 비교해 보자.</p>
+          <p className="leading-7">10개에서는 A와 B가 모두 100이고 80개에서는 B와 C가 모두 380이다. 비용만 따지면 같은 값인 두 방법 모두 고를 수 있다. 한쪽이 더 싸다고 할 때 두 값이 같은 경우도 포함하는지 구별할 필요가 있다.</p>
+        </div>
+        <p data-stage-bridge="picture" className="mt-5 text-sm leading-7 text-muted-foreground">이번에는 B를 그대로 쓰면서 주문량만 늘려 보자.</p>
       </section>
       <section id="need" data-teach-level="2" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">5. 방법을 바꾸지 않아도 평균은 내려갈 수 있다</h2>
+        <h2 className="mb-6 text-2xl font-bold">5. B를 계속 써도 평균은 내려간다</h2>
         <AverageSplitViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <p className="leading-7">B를 그대로 사용할 때 20개의 전체 비용은 140, 평균은 7입니다. 100개의 전체 비용은 460, 평균은 4.6입니다. 설비도 부품마다 쓰는 4도 바꾸지 않았지만 처음의 60을 나누는 개수가 늘어 평균이 낮아졌습니다.</p>
-          <p className="leading-7">따라서 평균비용이 내려간 것을 모두 방법 변경의 결과로 설명할 수는 없습니다. 같은 B 안에서 준비 비용을 더 많은 물량에 나누는 변화와 100개 주문에서 B의 460 대신 C의 400을 선택하는 변화가 함께 있을 수 있습니다.</p>
-          <p className="leading-7">물론 실제로 수량만 늘리면 계속 같은 비용이 유지되는 것은 아닙니다. 설비 한도를 넘으면 새 장비나 교대 인력이 필요할 수 있고 불량·대기·재고가 늘 수도 있습니다. 여기서는 정한 범위 안에서 여력이 충분하다는 가정으로 두 효과를 구분했습니다.</p>
+          <p className="leading-7">B로 20개를 만들면 전체 비용이 140이고 평균은 7이다. 100개를 만들면 전체 비용은 460, 평균은 4.6이다. 설비는 그대로고 부품마다 드는 돈도 4로 같다. 처음 쓴 60을 더 많은 부품에 나눠서 평균이 낮아졌다.</p>
+          <p className="leading-7">평균비용이 내려갔다고 해서 꼭 생산 방법을 바꾼 것은 아니다. 같은 B에 든 준비 비용을 더 많은 물량에 나눌 수도 있고 100개를 만들 때 B로 460을 쓰는 대신 C로 400을 쓸 수도 있다. 두 변화가 함께 일어나기도 한다.</p>
+          <p className="leading-7">실제로 물량을 늘리면 같은 비용으로 계속 만들기 어려울 수 있다. 설비 한도를 넘으면 새 장비를 사거나 교대 인력을 더 써야 할 수도 있다. 불량과 대기, 재고가 늘기도 한다. 여기서는 정한 범위 안에 생산 여력이 충분하다고 가정해 두 효과를 구분했다.</p>
         </div>
 
-        <p data-stage-bridge="need" className="mt-5 text-sm leading-7 text-muted-foreground">준비 비용과 추가 비용, 평균의 차이를 확인했으니 용어를 붙입니다.</p>
+        <p data-stage-bridge="need" className="mt-5 text-sm leading-7 text-muted-foreground">준비할 때 쓰는 돈과 부품마다 더 쓰는 돈은 어떻게 구별해 부를까?</p>
       </section>
       <section id="names" data-teach-level="3" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">6. 고정비·변동비·평균비용과 방법 선택을 구분한다</h2>
+        <h2 className="mb-6 text-2xl font-bold">6. 고정비와 변동비, 평균비용은 어떻게 다를까?</h2>
+        <ShortExplainer spec={FIXED_TERMS} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="leading-7">
-            정한 기간과 생산 범위에서 수량에 따라 바뀌지 않는 비용을 고정비라고 부릅니다. B에서 처음에 쓰는 60이 여기에 해당합니다. 수량에 따라 더해지는 변동비는 이 사례에서 4 ×
-            수량입니다. 전체 비용을 수량으로 나눈 것이 평균비용입니다. 생산량이 0일 때 이 나눗셈은 정의되지 않습니다.
+            정해 둔 기간과 생산 범위 안에서 수량이 바뀌어도 같은 비용을 고정비라고 한다. B에서 처음 쓰는 60이 고정비다. 수량에 따라 더해지는 변동비는 여기서 4 × 수량이다. 전체 비용을 수량으로 나누면 평균비용이 나온다. 생산량이 0일 때는 이 나눗셈을 정의할 수 없다.
           </p>
-          <p className="leading-7">설비를 만드는 일을 먼저 하고 이후 직접 작업을 줄이는 방식을 우회 생산이라고 부릅니다. Young의 논문은 이 방식과 산업 사이의 분업을 설명합니다. 이 글의 준비 비용과 하나당 비용은 그 생각을 계산해 보기 위한 모형입니다.</p>
-          <p className="leading-7">방법 둘의 비용이 같아지는 수량을 여기서는 비용 동률 수량이라고 부르겠습니다. A와 B는 10개에서 같습니다. 이 수량을 넘어서야 B가 더 싸집니다. 수량이 정수라면 첫 개수는 11입니다. 이름만 보고 동률 수량과 엄격히 더 싼 최소 수량을 섞지 않도록 합니다.</p>
-          <p className="leading-7">한 기업이 생산량을 늘리거나 방법을 바꿔 얻는 비용 절약은 내부 경제의 사례입니다. 산업의 전문화처럼 기업 밖의 변화가 그 기업의 비용 조건을 개선하면 외부 경제로 살펴볼 수 있습니다. 누구의 비용을 보는지 정해야 두 범위를 구분할 수 있습니다. 고정비를 나누는 사례 하나로 모든 투입을 늘렸을 때의 생산 법칙까지 증명하지는 않습니다.</p>
+          <p className="leading-7">설비를 먼저 만들어 이후에 직접 할 작업을 줄이는 방식을 우회 생산이라고 한다. 영(Young)의 논문은 우회 생산과 산업 사이의 분업을 설명한다. 여기서 가정한 준비 비용과 부품 하나당 비용은 그 생각을 계산으로 살펴보기 위한 모형이다.</p>
+          <p className="leading-7">두 방법의 전체 비용이 같아지는 수량을 여기서는 비용 동률 수량이라고 하자. A와 B는 10개에서 비용이 같다. 10개를 넘어야 B가 더 싸다. 정수로만 주문할 수 있다면 11개가 처음이다. 두 비용이 같은 수량과 한쪽이 확실히 더 싸지는 첫 수량은 다르다.</p>
+          <p className="leading-7">한 기업이 생산량을 늘리거나 방법을 바꿔 비용을 아끼면 내부 경제의 예다. 산업의 전문화처럼 기업 밖의 변화 덕분에 그 기업의 비용 조건이 나아지면 외부 경제로 볼 수 있다. 어느 기업의 비용을 보는지부터 정해야 한다. 고정비를 나누는 예 하나로 모든 투입을 늘렸을 때의 생산 법칙까지 증명할 수는 없다.</p>
         </div>
 
-        <p data-stage-bridge="names" className="mt-5 text-sm leading-7 text-muted-foreground">같은 20개 주문을 준비 비용을 내기 전과 낸 뒤로 나눠 따라갑니다.</p>
+        <p data-stage-bridge="names" className="mt-5 text-sm leading-7 text-muted-foreground">같은 20개 주문이라도 준비 비용을 내기 전과 낸 뒤의 선택은 어떻게 다를까?</p>
       </section>
       <section id="roundabout" data-teach-level="4" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">7. 60을 내기 전의 선택과 이미 낸 뒤의 선택은 다르다</h2>
+        <h2 className="mb-6 text-2xl font-bold">7. 60을 낼지 고를 때와 이미 냈을 때</h2>
         <SunkCostViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <p className="leading-7">아직 어느 설비도 갖추지 않았다면 20개 주문에 B를 선택해 먼저 60을 쓰고 가공하면서 80을 더 씁니다. 합계 140을 회수할 수 있는지는 판매가격과 대금 지급일을 따로 알아야 합니다. 가장 싼 생산 방법이라는 말은 주문 자체가 이익을 낸다는 말과 다릅니다.</p>
-          <p className="leading-7">이제 B의 60을 이미 지출했고 돌려받을 수 없으며 새 주문 5개를 처리할 여력이 남았다고 가정합니다. 그 주문 때문에 추가로 쓰는 돈은 4 × 5 = 20입니다. A를 새로 선택해 50을 쓰는 것보다 작습니다. 이미 쓴 60을 이 주문의 추가 비용에 다시 넣어 80과 50을 비교하면 이후 선택이 달라집니다.</p>
-          <p className="leading-7">이 계산은 과거의 투자가 성공했다는 판정이 아닙니다. 되팔 수 있는 설비의 가치, 다른 주문에 쓸 기회, 정비나 가동 재개 비용이 있으면 앞으로 달라지는 비용에 넣어야 합니다. 같은 60이라도 투자 전의 비교와 지출 후의 비교에서 역할이 달라집니다.</p>
+          <p className="leading-7">아직 설비가 없을 때 20개 주문에 B를 고르면 먼저 60을 쓰고 가공에 80을 더 쓴다. 합계 140을 회수할 수 있을까? 판매가격과 대금을 받을 날짜를 따로 알아야 한다. 가장 싸게 만든다고 주문 자체에서 이익이 보장되지는 않는다.</p>
+          <p className="leading-7">이번에는 B에 이미 60을 썼고 그 돈을 돌려받을 수 없다고 하자. 새 주문 5개를 처리할 여력도 있다. 앞으로 더 드는 돈은 4 × 5 = 20이다. 새로 A를 선택해 50을 쓰는 것보다 싸다. 이미 지출한 60을 다시 더해 80과 50을 비교하면 앞으로의 선택이 달라진다.</p>
+          <p className="leading-7">그렇다고 과거의 투자가 성공했다는 뜻은 아니다. 설비를 되팔 수 있다면 그 가치도 보고 다른 주문에 쓸 기회, 정비나 가동 재개처럼 앞으로 선택에 따라 달라지는 비용도 넣어야 한다. 같은 60이 투자 전후의 비교에서 다르게 쓰이는 이유다.</p>
         </div>
 
-        <p data-stage-bridge="roundabout" className="mt-5 text-sm leading-7 text-muted-foreground">비교 시점을 고정한 뒤 두 방법의 비용이 같아지는 수량을 계산합니다.</p>
+        <p data-stage-bridge="roundabout" className="mt-5 text-sm leading-7 text-muted-foreground">비교할 시점을 정했으니 이제 두 방법에 같은 비용이 드는 수량을 구해 보자.</p>
       </section>
       <section id="minimum-market" data-teach-level="5" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">8. 준비 비용 차이를 하나당 절약액으로 나눈다</h2>
+        <h2 className="mb-6 text-2xl font-bold">8. 처음에 더 쓴 돈을 한 개당 절약액으로 나눈다</h2>
+        <ShortExplainer spec={TIE_POINT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="leading-7">
-            A와 B를 새로 선택하는 경우 전체 비용은 각각 10N과 60 + 4N입니다. B에서 A를 빼면 60 − 6N입니다. 부품마다 여섯 단위씩 아끼므로 60을 회수하는 동률 수량은
-            10개입니다. 10개에서는 동률이고 그보다 많으면 B가 더 쌉니다.
+            설비를 새로 고를 때 A의 비용은 10N, B의 비용은 60 + 4N이다. B에서 A를 빼면 60 − 6N이 남는다. 부품 하나마다 여섯 단위씩 아끼니 60을 만회하는 수량은 10개다. 10개에서 두 비용이 같고 그보다 많이 만들어야 B가 더 싸다.
           </p>
-          <p className="leading-7">B와 C도 비교해야 합니다. C의 준비 비용은 B보다 300 − 60 = 240 크고 하나당 비용은 4 − 1 = 3 작습니다. 동률 수량은 240 ÷ 3 = 80입니다. 양의 정수 주문에서는 81개부터 C가 B보다 쌉니다. 두 번째 계산에 C의 300만 넣으면 비교하는 대안이 달라집니다.</p>
+          <p className="leading-7">B와 C를 견주면 C에 처음 드는 돈이 300 − 60 = 240만큼 크고 한 개당 비용은 4 − 1 = 3만큼 작다. 두 비용이 같아지는 수량은 240 ÷ 3 = 80이다. 양의 정수로 주문하면 81개부터 C가 B보다 싸다. 여기에 C의 준비 비용 300만 넣으면 비교 상대가 달라진다.</p>
         </div>
-        <ExplainedFormula question="두 방법의 전체 비용이 같은 수량은 어떻게 구하나요?"
-          idea="새 방법이 먼저 더 쓰는 돈을 이후 부품마다 아끼는 돈으로 나눕니다. 비교하는 두 대안의 차이를 사용합니다."
+        <ExplainedFormula question="두 방법의 전체 비용이 같은 수량은 어떻게 구할까?"
+          idea="새 방법에 처음 더 쓰는 돈을 한 개당 아끼는 돈으로 나눈다. 두 값 모두 비교하는 두 방법의 차이다."
           formula={String.raw`N^*=\frac{F_2-F_1}{c_1-c_2}`}
           annotatedFormula={String.raw`\begin{gathered}N^*=\frac{F_2-F_1}{c_1-c_2}\\A,B:\quad60/6=10\\B,C:\quad240/3=80\end{gathered}`}
+          mobileFormula={String.raw`\begin{gathered}N^*=\frac{F_2-F_1}{c_1-c_2}\\A,B:\;60/6=10\\B,C:\;240/3=80\end{gathered}`}
           operations={[
-            { expression: String.raw`\Delta F=F_2-F_1`, annotation: "처음에 더 쓰는 금액입니다. B와 C에서는 240입니다." },
-            { expression: String.raw`\Delta c=c_1-c_2`, annotation: "하나마다 아끼는 금액입니다. B와 C에서는 3입니다." },
-            { expression: String.raw`\Delta F-\Delta cN`, annotation: "새 방법에서 기존 방법을 뺀 전체 비용 차이입니다." },
-            { expression: String.raw`N> N^*`, annotation: "차이가 음수가 되어 새 방법이 엄격히 더 쌉니다. 같으면 동률입니다." },
+            { expression: String.raw`\Delta F=F_2-F_1`, annotation: "준비할 때 더 쓰는 돈이다. B에서 C로 바꾸면 240이다." },
+            { expression: String.raw`\Delta c=c_1-c_2`, annotation: "한 개마다 아낄 금액이다. B에서 C로 바꾸면 3이다." },
+            { expression: String.raw`\Delta F-\Delta cN`, annotation: "새 방법의 전체 비용에서 기존 방법의 전체 비용을 뺀 값이다." },
+            { expression: String.raw`N> N^*`, annotation: "차이가 음수면 새 방법이 더 싸다. 두 값이 같으면 동률이다." },
           ]}
           terms={[
-            { symbol: "N", name: "같은 주문의 수량", description: "양의 수량을 같은 기간·품질 조건에서 비교합니다." },
-            { symbol: String.raw`F_1,F_2`, name: "각 대안의 준비 비용", description: "정해 둔 생산 범위에서 수량과 무관합니다. 서로 더하는 누적 단계가 아닙니다." },
-            { symbol: String.raw`c_1,c_2`, name: "각 대안의 하나당 추가 비용", description: "이 모형에서는 수량과 무관하게 일정합니다." },
-            { symbol: String.raw`N^*`, name: "비용 동률 수량", description: "정수 주문에서 엄격히 더 싼 첫 개수는 이 값의 내림에 1을 더합니다." },
+            { symbol: "N", name: "같은 주문의 수량", description: "같은 기간과 품질 조건에서 양의 수량끼리 비교한다." },
+            { symbol: String.raw`F_1,F_2`, name: "각 대안의 준비 비용", description: "정해 둔 생산 범위 안에서는 수량이 바뀌어도 같다. 두 방법을 차례로 거쳐 비용을 더하는 구조는 아니다." },
+            { symbol: String.raw`c_1,c_2`, name: "각 대안의 하나당 추가 비용", description: "이 모형에서는 물량에 관계없이 일정하다." },
+            { symbol: String.raw`N^*`, name: "비용 동률 수량", description: "정수로 주문할 때는 이 값을 내림한 뒤 1을 더해야 새 방법이 처음으로 더 싸진다." },
           ]}
-          assumptions={["새 방법의 준비 비용이 더 크고 하나당 비용은 더 낮아 두 차이가 양수입니다.", "수량·품질·납기·생산 여력을 같게 두며 준비 비용은 아직 지출하지 않았습니다."]}
-          interpretation="준비 비용 차이가 일정할 때 하나당 절약액이 커지면 동률 수량은 작아집니다. 준비 비용 하나만 보고 필요한 수량의 순서를 정할 수는 없습니다." />
-        <SourceApplication source="Young (1928) · 인쇄 530쪽" excerpt="It would be wasteful to make a hammer to drive a single nail" application="못 하나와 망치라는 원문의 예는 먼저 준비하는 수고를 나눌 수량의 중요성을 보여 줍니다. 이 글은 같은 관계를 부품과 A·B·C의 가정 비용으로 계산합니다. 60·300과 위 식은 논문에 실린 수치나 식이 아닙니다." />
-        <CitationBlock source="Allyn A. Young · Increasing Returns and Economic Progress (1928), Economic Journal 38(152), pp.527–542" citeKey={1} href="https://gwern.net/doc/economics/automation/1928-young.pdf">공개 원문 스캔의 527~534쪽과 536~539쪽을 읽고 530·539쪽은 이미지로 대조했습니다. 논문은 우회 생산과 산업 사이의 분업을 논의합니다. 서지는 출판사 목록의 DOI 10.2307/2224097과 대조했습니다.</CitationBlock>
-        <p data-stage-bridge="minimum-market" className="mt-5 text-sm leading-7 text-muted-foreground">둘씩의 비교를 알았더라도 모든 대안 중 가장 작은 것을 골라야 합니다.</p>
+          assumptions={["새 방법은 준비 비용이 더 크고 한 개당 비용은 더 낮으므로 위의 두 차이가 양수다.", "수량과 품질, 납기, 생산 여력은 같고 아직 준비 비용은 내지 않았다."]}
+          interpretation="준비 비용 차이가 같아도 한 개당 아끼는 돈이 커지면 동률 수량은 작아진다. 준비 비용만으로는 어느 방법이 더 적은 주문부터 유리할지 알 수 없다." />
+        <SourceApplication source="Young (1928) · 인쇄 530쪽" excerpt="It would be wasteful to make a hammer to drive a single nail" application="원문에 나오는 못 하나와 망치의 예는 준비하는 수고를 몇 개에 나눌 수 있는지가 중요하다는 점을 보여 준다. 같은 관계를 부품과 A·B·C의 가정 비용으로 바꿔 계산했다. 60·300과 위 식은 논문에 실리지 않았다." />
+        <CitationBlock source="Allyn A. Young · Increasing Returns and Economic Progress (1928), Economic Journal 38(152), pp.527–542" citeKey={1} href="https://gwern.net/doc/economics/automation/1928-young.pdf">공개 원문 스캔의 527~534쪽과 536~539쪽을 읽고 530·539쪽은 이미지로 대조했다. 논문은 우회 생산과 산업 사이의 분업을 다룬다. 서지 정보는 출판사 목록의 DOI 10.2307/2224097과 대조했다.</CitationBlock>
+        <p data-stage-bridge="minimum-market" className="mt-5 text-sm leading-7 text-muted-foreground">두 방법씩 겨뤄 봤다면 이제 모든 후보 중에서 가장 싼 방법을 찾아야 한다.</p>
       </section>
       <section id="all-methods" data-teach-level="6" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">9. 더 비싼 설비라는 이름만으로 차례대로 넘어가지 않는다</h2>
+        <h2 className="mb-6 text-2xl font-bold">9. 준비 비용이 큰 순서대로 설비를 바꿀까?</h2>
         <CostLinesViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="leading-7">
-            기본 사례의 최저 방법은 10개 미만에서 A, 10개 초과 80개 미만에서 B, 80개 초과에서 C입니다. 10개와 80개에서는 각각 두 방법이 동률입니다. 이는 이 세
-            비용표를 모두 비교한 결과입니다. 어느 방법을 먼저 고르는지는 각 방법의 비용에 달려 있습니다.
+            처음 비용표에서 가장 싼 방법은 10개 미만이면 A, 10개 초과 80개 미만이면 B, 80개 초과면 C다. 10개와 80개에서는 각각 두 방법이 동률이다. 세 방법의 비용을 모두 견준 결과다. 한 가지 비용만 달라져도 선택하는 순서는 바뀔 수 있다.
           </p>
-          <p className="leading-7">C의 준비 비용만 75로 낮춘 별도 대안 C′를 넣어 봅니다. 하나당 비용은 1 그대로입니다. 준비 비용 75는 B의 60보다 크지만 A와의 동률은 75 ÷ 9 = 약 8.33개입니다. 9개에서 A는 90, B는 96, C′는 84이므로 C′를 고릅니다.</p>
+          <p className="leading-7">C의 준비 비용만 75로 낮춘 별도 대안 C′를 보자. 하나를 더 만들 때 드는 돈은 여전히 1이다. 준비 비용 75는 B의 60보다 크지만 A와 비용이 같아지는 수량은 75 ÷ 9 = 약 8.33개다. 9개를 만들면 A는 90, B는 96, C′는 84이므로 C′를 고른다.</p>
           <p className="leading-7">
-            이때 B가 A보다 비싸지 않으려면 수량이 10개 이상이어야 하고 C′보다 비싸지 않으려면 5개 이하여야 합니다. 두 조건을 함께 만족하는 수량이 없으므로 B의 비용은 가장 낮을
-            수 없습니다. A에서 B로 넘어갈 수 있는지만 보고 10개 전에는 멈춘다는 규칙은 9개의 더 싼 C′를 놓칩니다.
+            B가 A보다 비싸지 않으려면 수량이 10개 이상이어야 한다. C′보다 비싸지 않으려면 5개 이하여야 한다. 두 조건을 모두 만족하는 수량이 없으니 B가 가장 싸질 수 없다. A에서 B로 바꾸기에는 아직 10개가 안 된다고 멈추면 9개에서 더 싼 C′를 놓친다.
           </p>
         </div>
 
         <div className="prose prose-neutral mt-5 max-w-none dark:prose-invert">
-          <p className="leading-7">새 방법의 준비 비용이 더 큰데 하나당 절약액이 0이거나 음수이면 수량을 늘려도 그 차이를 회수하지 못합니다. 반대로 준비 비용이 같고 하나당 비용만 낮다면 모든 양의 수량에서 새 방법이 더 쌉니다. 식의 분모와 분자를 확인하고 7절처럼 이미 지출한 비용의 역할도 구분해야 합니다.</p>
+          <p className="leading-7">새 방법의 준비 비용이 더 큰데 한 개당 절약액이 0이거나 음수라면 아무리 많이 만들어도 처음 차이를 메우지 못한다. 반대로 준비 비용이 같고 한 개당 비용만 낮다면 양의 수량에서는 언제나 새 방법이 더 싸다. 식의 분자와 분모를 살피고 7절처럼 이미 쓴 돈도 구분해야 한다.</p>
         </div>
-        <p data-stage-bridge="all-methods" className="mt-5 text-sm leading-7 text-muted-foreground">방법을 모두 비교하는 원칙을 유지한 채 세 고객의 주문을 한데 모읍니다.</p>
+        <p data-stage-bridge="all-methods" className="mt-5 text-sm leading-7 text-muted-foreground">모든 방법을 비교하는 원칙은 그대로 두고 세 고객의 주문을 모아 보자.</p>
       </section>
       <section id="differentiation" data-teach-level="6" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">10. 30개씩 세 주문을 모으면 90개용 방법을 고를 수 있다</h2>
-        <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <p className="leading-7">세 업체가 같은 부품을 각각 30개씩 만든다고 가정합니다. 각자 고른 B의 비용은 60 + 4 × 30 = 180이고 세 곳 합계는 540입니다. 한 전문 업체가 주문을 모아 90개를 만들면 C의 300 + 90 = 390을 선택할 수 있습니다. 생산량은 같은 90개이며 생산 비용 차이는 150입니다.</p>
-          <p className="leading-7">다만 공동 생산에 운송·검사·계약 비용이 60 더 필요하면 전체 비용은 450으로 절약액은 90입니다. 추가 비용이 180이면 전체 570으로 각자 만들 때보다 30 더 듭니다. 주문이 같은 규격과 일정으로 모이고 제때 공급될 수 있어야 원래 계산도 유효합니다.</p>
-          <p className="leading-7">완제품 업체 세 곳은 그대로 남고 중간 부품을 전문 생산자에게 맡길 수 있습니다. 생산 비용의 절약분이 공급자의 이익, 고객 가격, 임금 등에 어떻게 나뉘는지는 별도 문제입니다. 150을 계산했다고 고객 세 곳이 모두 그만큼 가격을 할인받는 것은 아닙니다.</p>
-          <p className="leading-7">전문 생산자가 자기 공장의 주문을 모아 설비를 바꾸는 것은 그 기업의 내부 경제로 볼 수 있습니다. 그 전문화 덕분에 고객 기업도 부품을 더 싸게 구할 수 있게 된다면 고객 쪽에서는 외부 경제가 됩니다. 이 사례의 생산비 계산만으로 고객의 실제 구입가격까지 확정할 수는 없습니다.</p>
-        </div>
+        <h2 className="mb-6 text-2xl font-bold">10. 세 곳의 주문 30개씩을 모아 90개를 만든다</h2>
         <DifferentiationViz />
-        <SourceApplication source="Young (1928) · 인쇄 539쪽" excerpt="specialised undertakings" application="전문 업체가 여러 고객의 수요를 모으면 한 고객만으로는 경제적이지 않던 방법을 쓸 수 있다는 논의와 연결합니다. 세 고객의 30개와 생산 비용 540→390은 이를 설명하기 위한 가정입니다. 기업 분리가 언제나 유리하다는 법칙으로 읽지 않습니다." />
-        <p data-stage-bridge="differentiation" className="mt-5 text-sm leading-7 text-muted-foreground">전문 업체가 보는 수량이 어디서 생기는지도 조건에 넣어야 합니다.</p>
+        <div className="prose prose-neutral max-w-none dark:prose-invert">
+          <p className="leading-7">세 업체가 같은 부품을 30개씩 만든다고 하자. 각자 B를 고르면 한 곳에 60 + 4 × 30 = 180이 들어 세 곳 합계는 540이다. 전문 업체 한 곳이 90개를 모아 만들면 C로 300 + 90 = 390에 만들 수 있다. 양쪽 모두 90개를 만들지만 생산비는 150만큼 차이가 난다.</p>
+          <p className="leading-7">함께 만들 때 운송과 검사, 계약에 60이 더 들면 전체 비용은 450이고 절약액은 90이다. 180이 더 들면 전체가 570으로 각자 만들 때보다 30 더 비싸다. 애초에 같은 규격과 일정으로 주문을 모을 수 있고 제때 공급할 수 있어야 이 계산이 성립한다.</p>
+          <p className="leading-7">완제품 업체 세 곳은 그대로 두고 중간 부품만 전문 업체에 맡길 수도 있다. 아낀 생산비가 공급자 이익과 고객이 낼 가격, 임금 등에 어떻게 나뉘는지는 별도 문제다. 150을 아꼈다고 해서 고객 세 곳이 모두 그만큼 할인받지는 않는다.</p>
+          <p className="leading-7">전문 생산자가 공장에 들어온 주문을 모아 설비를 바꾸고 돈을 아꼈다면 그 기업의 내부 경제로 볼 수 있다. 그 전문화 덕분에 고객 기업도 부품을 더 싸게 구할 수 있다면 고객 쪽에서는 외부 경제다. 생산비 계산만으로 고객이 실제로 얼마에 사는지는 알 수 없다.</p>
+        </div>
+        <SourceApplication source="Young (1928) · 인쇄 539쪽" excerpt="specialised undertakings" application="전문 업체가 여러 고객의 주문을 모으면 한 고객의 수요만으로는 비쌌던 방법을 쓸 수 있다. 세 고객의 30개와 생산비 540→390은 이 생각을 설명하려고 가정한 값이다. 기업을 분리하면 언제나 이익이라는 법칙은 아니다." />
+        <p data-stage-bridge="differentiation" className="mt-5 text-sm leading-7 text-muted-foreground">그런데 같은 부품을 살 주문 90개는 어디서 생겨날까?</p>
       </section>
       <section id="market-is-produced" data-teach-level="6" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">11. 생산 능력과 구매력이 서로의 조건을 바꾼다</h2>
+        <h2 className="mb-6 text-2xl font-bold">11. 만들 수 있는 양과 살 수 있는 양은 서로 영향을 준다</h2>
+        <ShortExplainer spec={DEMAND} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="leading-7">
-            Young은 533쪽에서 시장의 크기를 인구나 면적뿐 아니라 생산물을 살 수 있는 구매력과 연결합니다. 한 산업의 생산성 변화가 다른 산업의 가격·소득·주문에 영향을 주면
-            새로운 전문화가 가능해질 수 있습니다. 인구가 같아도 산업 사이의 관계는 달라질 수 있습니다.
+            영(Young)은 533쪽에서 시장의 크기를 인구와 면적뿐 아니라 생산물을 살 구매력과 연결한다. 한 산업의 생산성이 바뀌어 다른 산업의 가격과 소득, 주문에 영향을 주면 새로운 전문화가 가능해질 수 있다. 인구가 그대로여도 산업 사이의 관계는 바뀔 수 있다.
           </p>
-          <p className="leading-7">같은 90개 계획도 세 고객에게 실제 주문과 지급 능력이 있어야 성립합니다. 물건을 만들었다는 사실만으로 팔리는 것은 아닙니다. 논문의 533~534쪽은 생산 활동 사이의 비례와 수요·공급의 반응이라는 조건을 논의하고 자본 축적과 기술 습득, 이동과 조정에 시간이 든다는 점도 설명합니다.</p>
-          <p className="leading-7">537~539쪽의 인쇄업 사례는 인쇄소뿐 아니라 종이·잉크·활자·관련 기계 산업의 전문화를 함께 보도록 합니다. 이 사례를 옛 인쇄소가 모든 투입물을 반드시 혼자 만들었다는 역사적 사실로 바꿔 쓰지는 않습니다. 539쪽의 개별 기업 규모 한계도 해당 논의의 가정이며 모든 기업의 규모를 측정한 값은 아닙니다.</p>
+          <p className="leading-7">90개를 만들 계획도 세 고객이 실제로 주문하고 돈을 낼 수 있어야 성립한다. 만들었다고 저절로 팔리지는 않는다. 논문 533~534쪽에서는 생산 활동 사이의 비례와 수요·공급의 반응을 조건으로 다룬다. 자본을 모으고 기술을 배우고 이동하고 조정하는 데 시간도 든다고 설명한다.</p>
+          <p className="leading-7">537~539쪽의 인쇄업 사례는 인쇄소와 함께 종이, 잉크, 활자, 관련 기계 산업의 전문화를 보게 한다. 옛 인쇄소가 모든 투입물을 반드시 혼자 만들었다는 역사적 사실로 읽을 수는 없다. 539쪽에서 개별 기업의 규모에 한계가 있다고 둔 것도 논의를 위한 가정이다. 모든 기업의 규모를 측정한 결과는 아니다.</p>
         </div>
 
-        <p data-stage-bridge="market-is-produced" className="mt-5 text-sm leading-7 text-muted-foreground">수량이 커지면 비용이 줄 수 있다는 설명에서 기업 수의 결론을 따로 검토합니다.</p>
+        <p data-stage-bridge="market-is-produced" className="mt-5 text-sm leading-7 text-muted-foreground">많이 만들어 비용이 내려간다면 판매자도 한 곳만 남을까?</p>
       </section>
       <section id="not-monopoly" data-teach-level="7" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">12. 비용이 줄어든다는 사실만으로 판매자가 하나가 되지는 않는다</h2>
+        <h2 className="mb-6 text-2xl font-bold">12. 생산비 계산으로 판매자가 몇 곳 남을지 알 수 있을까?</h2>
+        <ShortExplainer spec={SPLIT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <p className="leading-7">기본 비용표에서 시장 전체가 8개라면 A로 모두 만드는 비용은 80입니다. 두 업체가 4개씩 A로 만들어도 40 + 40 = 80입니다. B와의 동률 수량 10개가 시장보다 크다는 이유만으로 한 업체가 더 싸다고 결론 내릴 수 없습니다.</p>
-          <p className="leading-7">100개에서는 한 곳이 C로 만드는 비용 400이 두 곳이 50개씩 B로 만드는 비용 260 + 260 = 520보다 작습니다. 이 계산은 제시한 분할보다 한 곳의 생산 비용이 작다는 뜻입니다. 가능한 모든 분할이나 여러 품목의 조건을 검사한 것도, 실제 시장에서 한 업체만 살아남는 것을 증명한 것도 아닙니다.</p>
-          <p className="leading-7">자연독점의 비용 조건을 검토하려면 해당 수요량에서 한 업체의 비용을 여러 업체가 나눠 생산하는 비용과 비교해야 합니다. 실제 기업 수와 가격에는 진입, 서비스 차이, 운송, 계약, 규제와 경쟁 행동도 영향을 줍니다. Young의 527쪽도 수확 체증에서 독점 경향을 무조건 끌어내는 추론을 경계합니다.</p>
-          <p className="leading-7">큰 기업의 판매가격이 낮다는 관찰에는 같은 설비의 비용 배분, 다른 설비 선택, 전문 공급자의 절약, 구매 협상과 이윤 정책이 함께 섞일 수 있습니다. 생산비와 판매가격을 나누고 실제 물량·설비·거래 조건을 확인해야 원인을 구분할 수 있습니다.</p>
+          <p className="leading-7">처음 비용표에서 시장 전체의 주문이 8개라면 A로 모두 만들 때 80이 든다. 두 업체가 4개씩 A로 만들어도 40 + 40 = 80이다. B와 비용이 같아지는 수량 10개가 시장보다 크다는 이유로 한 업체에서 만드는 편이 더 싸다고 할 수 없다.</p>
+          <p className="leading-7">100개에서는 한 곳이 C로 만들면 400이 든다. 두 곳이 50개씩 B로 만들면 260 + 260 = 520이다. 여기서 한 곳의 생산비가 더 적다는 결론은 이렇게 나눈 경우와 비교한 결과다. 가능한 모든 분할이나 여러 품목의 조건까지 검사하지 않았다. 실제 시장에서 한 업체만 살아남는다고 증명한 것도 아니다.</p>
+          <p className="leading-7">자연독점의 비용 조건을 보려면 해당 수요량을 한 업체가 생산할 때와 여러 업체가 나눠 생산할 때의 비용을 견줘야 한다. 실제 기업 수와 가격에는 진입, 서비스 차이, 운송, 계약, 규제와 경쟁 행동도 영향을 준다. 영(Young)도 527쪽에서 수확 체증을 근거로 독점 경향을 무조건 끌어내는 추론을 경계했다.</p>
+          <p className="leading-7">큰 기업이 더 싸게 팔더라도 이유는 여럿일 수 있다. 같은 설비의 비용을 나눴는지, 다른 설비를 골랐는지, 전문 공급자가 비용을 아꼈는지부터 살핀다. 구매 협상과 이윤 정책도 영향을 줄 수 있다. 생산비와 판매가격을 구분하고 실제 물량과 설비, 거래 조건을 확인해야 이유를 가릴 수 있다.</p>
         </div>
 
-        <p data-stage-bridge="not-monopoly" className="mt-5 text-sm leading-7 text-muted-foreground">마지막으로 같은 숫자의 동률과 주문 합산 조건을 직접 예측해 봅니다.</p>
+        <p data-stage-bridge="not-monopoly" className="mt-5 text-sm leading-7 text-muted-foreground">이제 어떤 수량에서 두 방법의 비용이 같은지, 주문을 모으는 조건에 따라 결과가 어떻게 달라질지 짚어 보자.</p>
       </section>
       <section id="handoff" data-teach-level="7" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">13. 같은 방법의 절약과 방법을 바꾸는 절약을 각각 계산한다</h2>
+        <h2 className="mb-6 text-2xl font-bold">13. 같은 설비로 아낀 돈과 설비를 바꿔 아낀 돈</h2>
+        <ShortExplainer spec={COMPARE_OUT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <p className="leading-7">수량을 정하고 세 방법의 전체 비용을 비교했습니다. B의 평균이 7에서 4.6으로 내려가는 변화와 B에서 C로 바꿔 460 대신 400을 쓰는 변화는 서로 구분할 수 있습니다. 세 고객의 주문을 모을 때에도 생산 비용 뒤에 추가 거래 비용을 더해야 합니다.</p>
-          <p className="leading-7">안에서 만들지 외부에 맡길지의 계약과 조정 비용은 <Link to="/economics/firms/why-firms-exist">기업의 경계</Link>에서 이어집니다. 생산 비용이 같아도 판매가격을 고르는 힘이 다르면 결과가 달라집니다. 그 관계는 <Link to="/economics/firms/market-power-and-markup">시장 지배력과 가격</Link>에서 살펴봅니다.</p>
+          <p className="leading-7">주문량을 정하면 세 방법에 드는 돈을 모두 견준다. B를 그대로 쓸 때는 평균비용이 7에서 4.6으로 내려갔다. B에서 C로 바꿀 때는 460 대신 400을 썼다. 세 고객의 주문을 모을 때에는 생산비에 따로 들어간 거래비용까지 더해야 한다.</p>
+          <p className="leading-7">직접 만들지 밖에 맡길지 정하는 계약과 조정 비용은 <Link to="/economics/firms/why-firms-exist">기업의 경계</Link>에서 살폈다. 생산비가 같아도 판매가격을 정할 힘이 다르면 결과가 바뀐다. 다음 글은 <Link to="/economics/firms/market-power-and-markup">시장 지배력과 가격</Link>을 다룬다.</p>
         </div>
         <ReviewPrompts questions={[
-          "B의 방법과 하나당 추가 비용 4를 그대로 유지해도 주문이 20개에서 100개로 늘면 평균은 어떻게 바뀌나요? (답: 5절)",
-          "A와 B가 10개에서 동률이라면 B가 엄격히 더 싼 첫 정수 주문 수량은 얼마인가요? (답: 8절)",
-          "세 고객의 30개 주문을 모아 생산 비용을 540에서 390으로 줄였지만 추가 운송·계약 비용이 180이면 전체 비용은 어떻게 되나요? (답: 10절)",
+          "B를 쓰고 한 개당 추가 비용은 4로 같은데 주문량이 20개에서 100개로 늘면 평균은 어떻게 바뀔까? (5절 참고)",
+          "A와 B의 비용이 10개에서 같다면 B가 처음으로 더 싸지는 정수 주문량은 몇 개일까? (8절 참고)",
+          "세 고객의 주문 30개씩을 모아 생산비를 540에서 390으로 줄여도 운송과 계약에 180이 추가로 들면 전체 비용은 얼마일까? (10절 참고)",
         ]} />
         <ContentBoundary article="scale-and-cost-structure" />
-        <p data-stage-bridge="handoff" className="mt-5 text-sm leading-7 text-muted-foreground">동일 방법의 평균, 대안 사이의 선택, 실제 판매 조건을 나눠 설명할 수 있으면 계산의 적용 범위를 이해한 것입니다.</p>
+        <p data-stage-bridge="handoff" className="mt-5 text-sm leading-7 text-muted-foreground">같은 설비의 평균비용, 다른 방법을 고를 때의 비교, 실제로 팔기 위한 조건을 나눠 설명해 보자.</p>
       </section>
     </div>
   );

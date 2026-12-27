@@ -16,28 +16,28 @@ const SCENES = [
   {
     label: "bind 뒤에 주소가 정해짐",
     summary: "/tcp/0 요청 → NewAddress",
-    note: "port 0을 요청하면 OS가 실제 port를 고르므로, 알릴 수 있는 port는 bind가 끝난 뒤에야 압니다. Listener는 그 실제 address를 NewAddress로 알립니다.",
+    note: "포트 0을 요청하면 운영체제가 실제 포트를 고른다. 바인딩 뒤에야 알 수 있는 이 주소를 리스너가 NewAddress로 알린다.",
     at: 0,
     counted: false,
   },
   {
     label: "accept를 기다리는 줄",
     summary: "backlog 1024는 요청값",
-    note: "backlog는 연결은 들어왔지만 application이 아직 accept하지 않은 연결이 서는 OS 줄입니다. 1024는 요청값이고 실제 길이는 OS가 제한할 수 있습니다. application의 established connection limit가 아닙니다.",
+    note: "backlog는 운영체제에 들어왔지만 아직 애플리케이션이 accept하지 않은 연결의 대기열이다. 1024는 요청한 크기이고 운영체제가 제한할 수 있다. 애플리케이션이 유지할 연결 수는 따로 제한한다.",
     at: 1,
     counted: false,
   },
   {
     label: "accept는 peer가 아님",
     summary: "PeerId 모르는 candidate",
-    note: "accept된 stream은 아직 상대 PeerId를 모르는 inbound candidate입니다. 이 단계에서 admission limit와 handshake timeout이 적용되며, 큰 backlog가 이 slot과 memory 관리를 대신하지 못합니다.",
+    note: "accept로 받은 스트림은 아직 PeerId를 모르는 연결 후보다. 이때 수락 한도와 핸드셰이크 제한 시간이 적용된다. 대기열이 커도 동시 처리 수와 메모리를 따로 관리해야 한다.",
     at: 2,
     counted: false,
   },
   {
     label: "handshake를 통과해야 셈",
     summary: "established peer 수에 포함",
-    note: "admission limit와 handshake timeout을 거쳐 handshake가 끝난 뒤에야 established peer로 셉니다. 과부하 때는 pending inbound와 established connection 수를 각각 따로 관측합니다.",
+    note: "수락 한도와 제한 시간을 지키고 핸드셰이크를 마쳐야 연결된 상대로 센다. 과부하 때는 대기 중인 연결 수와 성립한 연결 수를 나눠 본다.",
     at: 3,
     counted: true,
   },
@@ -47,8 +47,8 @@ export default function InboundAdmissionViz() {
   return (
     <TcpSceneShell
       eyebrow="inbound 연결의 단계"
-      title="accept된 연결과 established peer는 다른 칸에서 셉니다"
-      description="1칸은 listener가 연결을 받기 전에 한 번 하는 준비이고, 2~4칸은 inbound 연결 하나가 왼쪽에서 오른쪽으로 지나는 칸입니다. 굵은 테두리가 지금 보는 칸이며, 칸마다 적용되는 한도가 다릅니다."
+      title="수락한 연결과 확인한 상대를 따로 센다"
+      description="1번은 연결을 받기 전에 한 번 거치는 준비다. 2~4번은 들어오는 연결 하나가 지나는 단계다. 굵은 테두리가 현재 단계다. 단계마다 다른 한도가 적용된다."
       ariaLabel="bind, OS backlog, inbound candidate, established peer 네 단계를 지나는 inbound 연결"
       scenes={SCENES}
       render={(active) => {

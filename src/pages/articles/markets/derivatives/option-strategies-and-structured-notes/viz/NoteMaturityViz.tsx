@@ -5,7 +5,7 @@ import type { ShellScene } from "./SceneShell";
  * 본문 대응: #case — 투자금 100 = 할인채 92 + 옵션 예산 8, 8로 100·120 콜스프레드.
  * 만기 지급 = 채권 100 + min(max(지수−100, 0), 20): 지수 90 → 100, 110 → 110, 130 → 120.
  * 90은 본문 복습 질문의 숫자. 수수료는 본문 사례처럼 넣지 않음.
- * 발행자가 못 갚는 경우의 금액은 본문에 없어 칸 크기를 정하지 않습니다.
+ * 발행자가 못 갚는 경우의 금액은 본문에 없어 칸 크기를 정하지 않는다.
  */
 interface NoteScene extends ShellScene {
   index: number | null;
@@ -15,11 +15,11 @@ interface NoteScene extends ShellScene {
 }
 
 const SCENES: readonly NoteScene[] = [
-  { label: "오늘: 100을 둘로 나눕니다", summary: "100 = 채권 92 + 옵션 8", index: null, bond: 92, option: 8, today: true, note: "발행자는 1년 뒤 100이 되는 할인채(지금 싸게 사서 만기에 액면 100을 받는 채권)에 92를 대응시키고, 남은 8로 지수 옵션을 삽니다. 원금 100이 금고에 따로 있는 것이 아니라 발행자의 지급 약속입니다." },
-  { label: "만기 지수 90", summary: "100 + 0 = 100", index: 90, bond: 100, option: 0, today: false, note: "지수가 출발점 100 아래에서 끝나면 콜스프레드는 0입니다. 발행자가 약속대로 갚으면 채권 부품이 만든 100만 돌아옵니다." },
-  { label: "만기 지수 110", summary: "100 + 10 = 110", index: 110, bond: 100, option: 10, today: false, note: "100과 120 사이에서는 지수 상승분을 그대로 받습니다. 110이면 옵션 부품이 10을 더합니다." },
-  { label: "만기 지수 130", summary: "100 + 20 = 120", index: 130, bond: 100, option: 20, today: false, note: "지수는 30 올랐지만 상단 120 때문에 옵션 지급은 20에서 멈춥니다. 120 위의 10은 받지 못합니다." },
-  { label: "발행자가 갚지 못하면", summary: "원금보호도 발행자 신용까지만", index: null, bond: null, option: 0, today: false, note: "채권 부품은 발행자의 무담보 지급 약속입니다. 발행자가 부도나면 원금보호 문구가 있어도 100을 받는다고 말할 수 없습니다. 점선은 약속한 100일 뿐이고, 얼마를 회수할지는 본문에 없어 채운 막대로 그리지 않았습니다." },
+  { label: "오늘: 100을 둘로 나눈다", summary: "100 = 채권 92 + 옵션 8", index: null, bond: 92, option: 8, today: true, note: "발행자는 1년 뒤 100이 되는 할인채(지금 싸게 사서 만기에 액면 100을 받는 채권)에 92를 대응시키고, 남은 8로 지수 옵션을 산다. 원금 100이 금고에 따로 있는 것이 아니라 발행자의 지급 약속이다." },
+  { label: "만기 지수 90", summary: "100 + 0 = 100", index: 90, bond: 100, option: 0, today: false, note: "지수가 출발점 100 아래에서 끝나면 콜스프레드는 0이다. 발행자가 약속대로 갚으면 채권 부품이 만든 100만 돌아온다." },
+  { label: "만기 지수 110", summary: "100 + 10 = 110", index: 110, bond: 100, option: 10, today: false, note: "100과 120 사이에서는 지수 상승분을 그대로 받는다. 110이면 옵션 부품이 10을 더한다." },
+  { label: "만기 지수 130", summary: "100 + 20 = 120", index: 130, bond: 100, option: 20, today: false, note: "지수는 30 올랐지만 상단 120 때문에 옵션 지급은 20에서 멈춘다. 120 위의 10은 받지 못한다." },
+  { label: "발행자가 갚지 못하면", summary: "원금보호도 발행자 신용까지만", index: null, bond: null, option: 0, today: false, note: "채권은 발행자의 무담보 지급 약속이다. 발행자가 부도나면 원금보호 문구가 있어도 100을 받는다고 말할 수 없다. 점선은 약속한 100일 뿐이고, 얼마를 회수할지는 본문에 없어 채운 막대로 그리지 않았다." },
 ];
 
 const W = 360;
@@ -99,8 +99,8 @@ export default function NoteMaturityViz() {
   return (
     <SceneShell
       eyebrow="원금 100의 분해"
-      title="채권 92가 원금을, 옵션 8이 상승분을 만듭니다"
-      description="왼쪽 눈금은 1년 뒤 지수, 오른쪽 막대는 투자자가 받는 돈입니다. 콜스프레드는 지수 100에 사는 콜을 사고 120에 사는 콜을 팔아 100~120 사이 상승분만 받는 조합입니다. 수수료는 본문 사례처럼 빼고, 발행자가 갚는다는 전제입니다(마지막 장면 제외)."
+      title="채권 92와 옵션 8로 나눠 본 만기 지급"
+      description="왼쪽 눈금은 1년 뒤 지수, 오른쪽 막대는 투자자가 받는 돈이다. 콜스프레드는 지수 100에 사는 콜을 사고 120에 사는 콜을 팔아 100~120 사이 상승분만 받는 조합이다. 수수료는 본문 사례처럼 빼고, 발행자가 갚는다는 전제이다(마지막 장면 제외)."
       ariaLabel="채권 92와 옵션 예산 8이 만기 지수 90, 110, 130에서 만드는 지급"
       scenes={SCENES}
       render={(index) => <NoteChart scene={index} />}

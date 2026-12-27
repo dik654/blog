@@ -13,10 +13,10 @@ const SCENES = Array.from({ length: BUCKETS + 1 }, (_, k) => {
   const gossiped = bucket <= GOSSIP;
   const kept = bucket <= BUCKETS;
   const note = gossiped
-    ? `M이 bucket ${bucket}에 있습니다. 최근 ${GOSSIP} bucket 안이라 heartbeat의 IHAVE에 M의 ID가 실리고, IWANT가 오면 cache의 full message로 답할 수 있습니다.`
+    ? `M이 ${bucket}번째 칸에 있다. 최근 ${GOSSIP}개 칸에 속하므로 IHAVE로 M의 ID를 알리고 IWANT가 오면 본문을 돌려줄 수 있다.`
     : kept
-      ? `M이 bucket ${bucket}로 밀렸습니다. 최근 ${GOSSIP} bucket 밖이라 IHAVE로는 더 알리지 않지만, 원문은 아직 ${BUCKETS} bucket 안에 남아 있습니다.`
-      : `다섯 번째 bucket까지 밀린 뒤 한 번 더 shift돼 원문이 사라졌습니다. IHAVE를 기억하는 peer가 IWANT를 보내도 full message를 되살릴 수 없습니다. 기본 1초 간격이면 약 5초 뒤라 60초짜리 duplicate cache는 여전히 이 ID를 기억합니다.`;
+      ? `M이 ${bucket}번째 칸에 있다. 최근 ${GOSSIP}개 칸을 벗어나 IHAVE로 알리지 않지만 본문은 아직 ${BUCKETS}개 칸 안에 있다.`
+      : `다섯 번째 칸에서 한 번 더 밀려나 본문이 사라졌다. ID를 기억하는 이웃이 IWANT를 보내도 본문을 돌려줄 수 없다. 점검 주기 1초라면 약 5초 뒤라 60초짜리 중복 캐시는 여전히 ID를 기억한다.`;
   return {
     label: k === 0 ? "publish 직후" : `heartbeat ${k}번 뒤`,
     summary: gossiped ? `bucket ${bucket} · IHAVE 대상` : kept ? `bucket ${bucket} · 원문만 보관` : "원문 삭제 · ID는 duplicate cache에",
@@ -42,8 +42,8 @@ export default function McacheViz() {
   return (
     <SceneShell
       eyebrow="cache 두 개의 수명"
-      title="message ID는 세 bucket 동안 알리고, 원문은 다섯 bucket 동안만 남습니다"
-      description="칸 하나가 heartbeat 한 번 동안의 message cache bucket입니다. heartbeat마다 칸이 한 칸씩 밀려 Alice가 publish한 message M도 오른쪽으로 이동합니다. 파란 테두리 범위가 IHAVE로 ID를 알리는 최근 3 bucket입니다."
+      title="세 칸까지는 ID를 알리고 다섯 칸까지는 본문을 보관한다"
+      description="한 칸은 점검 한 번 사이에 모은 공지다. 점검할 때마다 앨리스의 공지 M이 오른쪽으로 한 칸 밀린다. 파란 테두리 안에서는 IHAVE로 ID를 알린다."
       ariaLabel="heartbeat마다 message cache bucket이 밀리며 IHAVE 대상과 원문 보관이 끝나는 시점"
       scenes={SCENES}
       render={(active) => {

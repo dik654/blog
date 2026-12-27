@@ -17,7 +17,7 @@ const SCENES = [
       { name: "다른 substream", proto: "(가정)", state: "ok" },
       { name: "새 substream", proto: "protocol 미정 · bytes 해석 불가", state: "new" },
     ] as Lane[],
-    note: "Handler가 OutboundSubstreamRequest를 내면 Muxer가 connection 42 안에 ordered substream을 하나 더 엽니다. 이 단계에서는 줄이 생겼을 뿐, 그 줄의 bytes를 어떤 protocol로 읽을지는 아직 정해지지 않았습니다.",
+    note: "Handler가 OutboundSubstreamRequest를 내면 Muxer가 연결 42에서 순서를 보장하는 하위 스트림을 하나 더 연다. 바이트를 어떤 프로토콜로 읽을지는 아직 정해지지 않았다.",
   },
   {
     label: "협상: protocol 합의",
@@ -28,7 +28,7 @@ const SCENES = [
       { name: "다른 substream", proto: "(가정)", state: "ok" },
       { name: "Ping substream", proto: "/ipfs/ping/1.0.0", state: "agreed" },
     ] as Lane[],
-    note: "multistream-select가 /ipfs/ping/1.0.0을 합의하면 negotiated stream이 FullyNegotiatedOutbound로 같은 Handler에 돌아옵니다. 줄을 여는 일과 줄의 뜻을 정하는 일은 함께 나타나지만 같은 작업이 아닙니다.",
+    note: "multistream-select가 /ipfs/ping/1.0.0에 합의하면 FullyNegotiatedOutbound를 통해 같은 Handler가 스트림을 돌려받는다. 스트림을 연 다음에야 그 위에서 쓸 프로토콜을 고른다.",
   },
   {
     label: "stream 하나의 실패",
@@ -39,7 +39,7 @@ const SCENES = [
       { name: "다른 substream", proto: "(가정)", state: "ok" },
       { name: "Ping substream", proto: "협상 timeout · protocol 불일치 · reset", state: "failed" },
     ] as Lane[],
-    note: "Negotiation timeout, unsupported protocol, stream reset은 이 substream 하나의 실패입니다. connection 42와 다른 substream은 남아 있으므로 재시도 범위도 이 stream으로 좁힐 수 있습니다.",
+    note: "협상 시간 초과와 프로토콜 미지원, 스트림 초기화는 이 하위 스트림 하나의 실패다. 연결 42와 다른 하위 스트림이 남아 있으면 이 스트림만 다시 시도할 수 있다.",
   },
   {
     label: "connection close",
@@ -50,7 +50,7 @@ const SCENES = [
       { name: "다른 substream", proto: "(가정)", state: "closed" },
       { name: "Ping substream", proto: "/ipfs/ping/1.0.0", state: "closed" },
     ] as Lane[],
-    note: "connection close는 그 위의 모든 substream을 함께 끝냅니다. stream 실패와 다른 실패로 application에 알려야 재시도 범위를 올바르게 정할 수 있습니다.",
+    note: "연결을 닫으면 그 위의 모든 하위 스트림이 끝난다. 다시 시도할 범위를 정하려면 애플리케이션에 스트림 실패와 구분해 알려야 한다.",
   },
 ] as const;
 
@@ -67,7 +67,7 @@ export default function SubstreamScopeViz() {
     <StepSceneShell
       eyebrow="다중화와 협상"
       title="줄을 여는 일, 줄의 뜻을 정하는 일, 실패가 닿는 범위"
-      description="바깥 칸이 Noise로 인증된 connection 42이고, 안쪽 줄 하나가 substream입니다. 위 두 줄은 범위를 보이려고 둔 다른 substream(가정)입니다."
+      description="바깥 칸이 Noise로 인증한 연결 42다. 안쪽 줄 하나가 하위 스트림이다. 위 두 줄은 실패의 범위를 설명하기 위해 가정한 다른 하위 스트림이다."
       ariaLabel="connection 42 안의 substream 다중화, protocol 협상, stream 실패와 connection 종료 범위"
       scenes={SCENES}
       render={(active) => {

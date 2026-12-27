@@ -91,7 +91,7 @@ export const noiseCodeRefs: Record<string, CodeRef> = {
         note: "Initiator: send_empty → recv_identity → send_identity",
       },
     ],
-    desc: `Noise XX 3-way 핸드셰이크입니다. Inbound는 Responder, Outbound는 Initiator로 3단계 메시지 교환 후 finish()에서 서명 검증 + 암호화 스트림을 반환합니다.`,
+    desc: `Noise XX에서는 메시지를 세 번 주고받는다. 연결을 받는 쪽이 응답자이고 요청하는 쪽이 시작자다. finish()가 서명을 검증하고 확인한 신원 공개 키와 보호된 스트림을 반환한다.`,
   },
   "noise-handshake": {
     path: "transports/noise/src/io/handshake.rs — finish()",
@@ -110,6 +110,6 @@ export const noiseCodeRefs: Record<string, CodeRef> = {
         note: "WebTransport certhash — TLS 인증서 해시 교차 검증",
       },
     ],
-    desc: `핸드셰이크 최종 검증입니다. STATIC_KEY_DOMAIN + DH 공개키 메시지에 대해 상대 ID 키로 서명을 검증하고, WebTransport에서는 TLS 인증서 해시가 기대값의 부분집합인지 추가 확인합니다.`,
+    desc: `상대의 신원 공개 키로 STATIC_KEY_DOMAIN과 DH 공개 키를 이어 붙인 값의 서명을 확인한다. WebTransport에서 기대한 인증서 해시를 설정했다면 그 값이 모두 수신한 해시 집합에 들어 있는지도 확인한다.`,
   },
 };

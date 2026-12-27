@@ -81844,35 +81844,35 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "p2p/libp2p": {
     entryNote:
-      "Alice가 Bob에게 nonce 7 Ping 하나를 보내는 사례에서 시작해 multiaddr→TCP→Noise→Yamux→connection 42→/ipfs/ping/1.0.0 event를 끝까지 따라갑니다.",
+      "앨리스가 밥에게 보낸 핑에 7이라는 번호를 붙였다. 밥의 주소(multiaddr)에서 출발해 TCP, Noise, Yamux를 거쳐 연결 42를 만들고 /ipfs/ping/1.0.0의 응답을 이벤트로 받기까지 따라간다.",
     coreIdea:
-      "libp2p는 transport·peer authentication·stream multiplexing·Swarm·protocol state의 owner를 분리하고, 한 connection의 typed output과 command/event 왕복으로 서로 다른 구현을 같은 application contract에 조립합니다.",
+      "libp2p에서는 전송과 상대 인증, 다중화, Swarm과 프로토콜 상태를 나누어 관리한다. 서로 다른 구현도 연결이 넘기는 값의 형식과 명령·이벤트를 주고받는 절차를 맞추면 같은 애플리케이션에 쓸 수 있다.",
     assumedKnowledge: [
       {
         id: "tls13-secure-channel",
-        role: "Raw network connection과 authenticated secure channel이 다른 상태라는 기준을 제공합니다.",
+        role: "네트워크 연결이 맺어진 상태와 상대를 인증하고 채널을 보호하는 상태를 구분한다.",
       },
       {
         id: "quic-transport-state",
-        role: "Security·multiplexing을 내장한 transport와 TCP external upgrade 경로를 비교합니다.",
+        role: "인증과 다중화가 내장된 전송 방식과 TCP 위에 두 기능을 더하는 방식을 비교한다.",
       },
       {
         id: "content-address-integrity",
-        role: "연결 전달과 수신 bytes 검증이 서로 다른 책임임을 구분합니다.",
+        role: "연결로 데이터를 전달하는 일과 받은 바이트를 검증하는 일을 구분한다.",
       },
     ],
     introducedHere: [
       {
         id: "libp2p-connection-upgrade-pipeline",
-        role: "Multiaddr에서 authenticated multiplexed connection까지 output type을 추적합니다.",
+        role: "주소(multiaddr)를 받아 상대 인증과 다중화를 마칠 때까지 결과의 형식이 어떻게 바뀌는지 살펴본다.",
       },
       {
         id: "rust-libp2p-event-ownership",
-        role: "Swarm·Behaviour·Handler가 소유하는 state와 event 방향을 나눕니다.",
+        role: "Swarm과 Behaviour, Handler가 맡은 상태와 이벤트가 오가는 방향을 구분한다.",
       },
       {
         id: "libp2p-substream-protocol-negotiation",
-        role: "Stream multiplexing과 application protocol 선택을 구분합니다.",
+        role: "여러 스트림을 여는 일과 각 스트림에서 쓸 프로토콜을 고르는 일을 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -81880,38 +81880,38 @@ export const ARTICLE_LEARNING: Readonly<
         id: "libp2p-connection-upgrade-pipeline",
         sectionId: "overview",
         intuition:
-          "빈 운송관에 신분 확인과 여러 대화방을 순서대로 붙여 application이 쓸 연결로 만드는 조립선입니다.",
+          "전화를 연결한 뒤 상대의 신원을 확인하고 대화방을 여러 개 열어 둔다고 생각해 보자. 이제 애플리케이션은 각 방에서 따로 대화할 수 있다.",
         workedExample:
-          "Bob의 TCP 주소를 TcpStream → Noise의 (PeerId, secure I/O) → Yamux StreamMuxer → Swarm connection 42로 바꾸는 trace를 따릅니다.",
+          "밥의 TCP 주소로 TcpStream을 만든다. Noise에서 PeerId와 보호된 입출력 통로를 얻고 Yamux의 StreamMuxer를 더해 Swarm에 연결 42를 등록한다.",
         boundary:
-          "QUIC처럼 기능을 내장한 transport는 조립 위치가 다르며 layer 수만으로 latency 우위를 결론낼 수 없습니다.",
+          "QUIC은 전송 계층 내부에 이 기능들이 있다. 계층 수만 보고 어느 쪽이 더 빠를지 판단할 수 없다.",
       },
       {
         id: "rust-libp2p-event-ownership",
         sectionId: "swarm-loop",
         intuition:
-          "본사 정책인 Behaviour, 지점 한 곳인 Handler와 이 둘을 잇는 배차실 Swarm으로 상태를 나눕니다.",
+          "본사가 운영 정책을 정하고 지점이 개별 업무를 처리하듯 Behaviour는 여러 상대에 걸친 정책을, Handler는 한 연결을 관리한다. Swarm은 둘 사이의 연락을 맡는다.",
         workedExample:
-          "Behaviour의 SendPing(Bob,7)이 connection 42 Handler로 가고 Pong(7)이 SwarmEvent로 돌아옵니다.",
+          "Behaviour의 SendPing(Bob,7)이 연결 42의 Handler로 전달되고 Pong(7)의 결과가 SwarmEvent로 돌아온다.",
         boundary:
-          "Command enqueue는 remote 처리 완료가 아니며 Swarm stream을 poll하지 않으면 progress가 멈춥니다.",
+          "명령을 대기열에 넣어도 상대가 처리했는지는 알 수 없다. Swarm 스트림을 계속 poll해야 처리가 진행된다.",
       },
       {
         id: "libp2p-substream-protocol-negotiation",
         sectionId: "handler-trait",
         intuition:
-          "여러 대화방을 여는 기능과 새 방에서 어느 언어를 쓸지 합의하는 기능은 별도입니다.",
+          "여러 대화방을 연 뒤 방마다 어떤 언어로 대화할지 따로 정하는 셈이다.",
         workedExample:
-          "Connection 42 Handler가 substream을 요청하고 muxer가 열면 multistream-select로 /ipfs/ping/1.0.0을 합의합니다.",
+          "연결 42의 Handler가 하위 스트림을 요청한다. Muxer가 스트림을 열면 multistream-select로 /ipfs/ping/1.0.0에 합의한다.",
         boundary:
-          "Unsupported protocol·negotiation timeout·stream reset·connection close는 서로 다른 실패입니다.",
+          "지원하지 않는 프로토콜, 협상 시간 초과, 스트림 초기화, 연결 종료를 서로 다른 실패로 다룬다.",
       },
     ],
     conceptStages: [
       {
         label: "00 재사용",
         relation:
-          "Secure channel·QUIC·content integrity의 정본 경계를 준비합니다.",
+          "보안 채널과 QUIC, 콘텐츠 무결성 검사가 각각 맡은 일을 살펴본다.",
         concepts: [
           "tls13-secure-channel",
           "quic-transport-state",
@@ -81920,18 +81920,18 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "01 connection",
-        relation: "Transport output에 security와 multiplexer를 결합합니다.",
+        relation: "전송 연결에 보안과 다중화 기능을 더한다.",
         concepts: ["libp2p-connection-upgrade-pipeline"],
       },
       {
         label: "02 ownership",
         relation:
-          "Global protocol state와 connection-local state를 event로 연결합니다.",
+          "여러 상대에 걸친 상태와 개별 연결 상태를 이벤트로 잇는다.",
         concepts: ["rust-libp2p-event-ownership"],
       },
       {
         label: "03 stream",
-        relation: "Substream 생성과 application protocol 합의를 분리합니다.",
+        relation: "하위 스트림 생성과 응용 프로토콜 협상을 구분한다.",
         concepts: ["libp2p-substream-protocol-negotiation"],
       },
     ],
@@ -81939,7 +81939,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "TCP multiaddr로 시작한 outbound connection의 output이 SwarmEvent까지 바뀌는 순서를 설명하세요.",
+          "TCP 주소인 multiaddr로 연결을 요청하면 SwarmEvent를 받기까지 단계마다 무엇을 돌려받는가?",
         answerChecklist: [
           "multiaddr dial",
           "raw connection",
@@ -81954,7 +81954,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Transport::dial 호출과 실제 connection 시작이 같은 순간이 아닌 이유와 future를 poll하지 않을 때의 결과를 설명하세요.",
+          "Transport::dial이 돌려준 작업은 언제 실제 연결을 시작하는가? 호출자가 이 작업을 poll하지 않으면 어떻게 되는가?",
         answerChecklist: [
           "lazy future",
           "first poll",
@@ -81968,7 +81968,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Kademlia routing table, peer 한 명의 substream negotiation, socket dial을 Behaviour·Handler·Swarm/Transport에 배치하세요.",
+          "Kademlia 라우팅 표, 특정 상대와의 하위 스트림 협상, 소켓 연결은 Behaviour와 Handler, Swarm과 Transport 중 어디에서 맡는가?",
         answerChecklist: [
           "Behaviour global protocol state",
           "Handler connection-local",
@@ -81982,7 +81982,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Stream multiplexing과 multistream-select protocol negotiation이 같은 기능이 아닌 이유를 ping substream 예로 설명하세요.",
+          "핑을 보낼 하위 스트림을 열 때 다중화와 multistream-select 협상은 각각 무엇을 하는가?",
         answerChecklist: [
           "one connection",
           "multiple substreams",
@@ -81996,7 +81996,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "ToSwarm::NotifyHandler를 반환했다는 사실이 remote application 처리 완료를 뜻하지 않는 이유를 설명하세요.",
+          "ToSwarm::NotifyHandler가 반환된 뒤 상대 애플리케이션이 처리를 마치기까지 어떤 단계가 남아 있는가?",
         answerChecklist: [
           "enqueue/action",
           "connection can close",
@@ -82010,7 +82010,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "TCP+Noise+Yamux와 QUIC이 Swarm에 같은 형태로 들어오지만 조립 위치가 다른 이유를 설명하세요.",
+          "TCP에 Noise와 Yamux를 더한 경로와 QUIC은 어떻게 같은 형식의 연결을 Swarm에 넘기는가? 두 경로는 어디에서 기능을 조합하는가?",
         answerChecklist: [
           "TCP raw stream",
           "external security",
@@ -82028,7 +82028,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Hot Behaviour가 계속 Ready를 반환하는 workload에서 starvation·busy loop를 검출하고 완화하는 release gate를 설계하세요.",
+          "Behaviour가 계속 Ready를 내놓을 때 다른 작업이 진행되지 않거나 빈 반복이 이어지는지 어떻게 확인할까? 배포 전에 어떤 완화책과 통과 조건을 둘까?",
         answerChecklist: [
           "waker/Pending contract",
           "per-poll budget",
@@ -82045,7 +82045,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Dial timeout 한 건을 address·transport·identity·muxer·substream 단계로 분해하는 trace schema와 failure injection을 설계하세요.",
+          "연결 시간 초과 한 건을 주소와 전송, 신원, 다중화, 하위 스트림 단계로 나누려면 무엇을 기록해야 하는가? 단계별 실패를 어떻게 시험할까?",
         answerChecklist: [
           "correlation ID",
           "address candidates",
@@ -82065,7 +82065,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "한 peer의 여러 주소를 concurrent dial할 때 winner 선택과 loser cancellation이 안전한 상태 기계를 설계하세요.",
+          "한 상대의 여러 주소로 동시에 연결을 시도할 때 어느 연결을 선택하고 나머지 작업은 어떤 순서로 안전하게 취소할까?",
         answerChecklist: [
           "lazy dial futures",
           "bounded concurrency",
@@ -82084,7 +82084,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "새 request-response protocol을 Behaviour와 Handler로 나누고 backpressure·retry·completion semantics를 설계하세요.",
+          "새 요청·응답 프로토콜에서 Behaviour와 Handler가 맡을 상태를 어떻게 나눌까? 수신이 밀릴 때의 처리와 재시도, 완료 기준은 어떻게 정할까?",
         answerChecklist: [
           "global peer/request state",
           "per-connection handler",
@@ -82107,87 +82107,87 @@ export const ARTICLE_LEARNING: Readonly<
         title: "libp2p Connection Establishment Specification",
         href: "https://github.com/libp2p/specs/tree/c750236de43cd8b246a824b377dfdb26bae686db/connections",
         problem:
-          "서로 다른 transport·security·multiplexer 구현이 interoperable connection을 만드는 문제",
+          "전송과 보안, 다중화 구현이 다른 두 기기는 어떻게 호환되는 연결을 만드는가?",
         contribution:
-          "Connection-level upgrade와 stream-level protocol negotiation의 wire 경계를 정의",
+          "연결에 기능을 더하는 단계와 스트림에서 프로토콜을 협상하는 단계가 실제로 주고받는 메시지를 구분한다.",
         assumptions:
-          "양쪽 구현이 공통 protocol ID와 framing·negotiation 규칙을 지원",
+          "양쪽이 공통된 프로토콜 ID와 메시지 경계, 협상 규칙을 지원해야 한다.",
         evidenceScope: "libp2p connection bootstrap specification",
         notClaim:
-          "모든 language implementation의 내부 poll 구조나 고정 latency를 규정하지 않음",
+          "모든 언어의 구현에서 poll하는 방식이나 일정한 지연 시간을 규정하지 않는다.",
         sectionId: "paper-libp2p-connections",
       },
       {
         title: "rust-libp2p v0.57.1 Transport trait",
         href: "https://github.com/libp2p/rust-libp2p/blob/v0.57.1/core/src/transport.rs",
         problem:
-          "Dial·listen과 connection upgrade를 조합 가능한 Rust interface로 표현하는 문제",
+          "연결 시도와 수신 대기, 연결 기능 확장을 Rust에서 어떻게 조합할 수 있을까?",
         contribution:
-          "Associated future/output/error와 lazy dial contract를 문서화",
-        assumptions: "v0.57.1 crate와 enabled feature·runtime provider",
+          "연관 타입으로 비동기 작업과 결과, 오류를 정의하고 연결을 나중에 시작하는 규칙을 설명한다.",
+        assumptions: "v0.57.1 크레이트와 활성화한 기능, 실행 환경 제공자를 전제로 한다.",
         evidenceScope: "rust-libp2p v0.57.1 public Transport API",
         notClaim:
-          "모든 transport가 TCP와 동일한 reliability·timing을 보장하지 않음",
+          "모든 전송 방식이 TCP와 같은 신뢰성이나 처리 시점을 보장하지는 않는다.",
         sectionId: "paper-rust-libp2p-transport",
       },
       {
         title: "rust-libp2p v0.57.1 Swarm and NetworkBehaviour",
         href: "https://github.com/libp2p/rust-libp2p/blob/v0.57.1/swarm/src/lib.rs",
         problem:
-          "Transport connection과 protocol behaviours를 하나의 asynchronous event stream으로 조율하는 문제",
+          "전송 연결과 프로토콜 동작을 하나의 비동기 이벤트 스트림에서 어떻게 조율할까?",
         contribution:
-          "Swarm progress·event·close와 Behaviour ownership API를 문서화",
+          "Swarm의 진행과 이벤트, 종료 방식과 Behaviour를 관리하는 API를 설명한다.",
         assumptions:
-          "Swarm stream이 runtime에서 계속 poll되고 bounded resources가 설정됨",
+          "실행 환경이 Swarm 스트림을 계속 poll하고 자원 한도를 설정했다고 가정한다.",
         evidenceScope: "rust-libp2p v0.57.1 Swarm poll·buffer API semantics",
         notClaim:
-          "특정 poll fairness·throughput이나 remote 처리 완료를 자동 보장하지 않음",
+          "처리 기회의 균등한 배분이나 특정 처리량, 상대의 처리 완료를 자동으로 보장하지 않는다.",
         sectionId: "paper-rust-libp2p-swarm",
       },
       {
         title: "rust-libp2p v0.57.1 ConnectionHandler and Connection poll",
         href: "https://github.com/libp2p/rust-libp2p/blob/v0.57.1/swarm/src/connection.rs",
         problem:
-          "Connection 하나에서 Handler command를 substream negotiation과 I/O event로 전환하는 문제",
+          "한 연결의 Handler 명령을 하위 스트림 협상과 입출력 이벤트로 어떻게 바꿀까?",
         contribution:
-          "OutboundSubstreamRequest, negotiation success·failure, muxer poll과 NotifyBehaviour 반환 순서를 구현",
+          "OutboundSubstreamRequest와 협상의 성공·실패, 다중화 계층의 poll, NotifyBehaviour의 반환 순서를 구현한다.",
         assumptions:
-          "v0.57.1 Handler가 poll·waker 계약과 bounded protocol timeout을 지킴",
+          "v0.57.1의 Handler가 poll과 waker의 규칙을 지키고 프로토콜의 제한 시간을 설정해야 한다.",
         evidenceScope:
-          "한 established multiplexed connection의 local poll state machine",
+          "이미 성립한 다중화 연결 하나에서 poll에 따라 상태가 어떻게 바뀌는지 다룬다.",
         notClaim:
-          "Remote application 처리 완료나 transport 전체의 fairness를 자동 보장하지 않음",
+          "상대 애플리케이션의 처리 완료나 전송 계층 전체의 공정한 실행까지 보장하지 않는다.",
         sectionId: "paper-rust-libp2p-handler",
       },
     ],
   },
   "p2p/libp2p-noise": {
     entryNote:
-      "Alice가 Bob의 TCP stream에서 XX 세 message를 교환하고 observed PeerId를 얻은 뒤 상위 dial이 target Bob과 비교하는 한 trace를 사용합니다. Frame은 65,535와 64,511 bytes가 왜 다른지도 계산합니다.",
+      "앨리스가 밥과 TCP 연결에서 XX 메시지 세 개를 주고받는다. Noise가 확인한 PeerId를 상위 계층이 밥의 ID와 대조한다. 프레임 길이의 두 한도인 65,535바이트와 64,511바이트가 다른 이유도 계산한다.",
     coreIdea:
-      "noise-libp2p v0.47.0은 Noise XX의 DH state와 libp2p identity signature를 검증해 Noise static key를 observed PeerId에 묶고, target PeerId 비교는 상위 dial owner에 맡긴 채 성공한 CipherState만 framed secure I/O로 인계합니다.",
+      "libp2p-noise 0.47.0은 Noise XX의 DH 키 교환과 신원 서명을 검증해 Noise 고정 키와 실제 상대의 PeerId를 연결한다. 검증한 CipherState를 프레임 입출력에 넘기고 요청한 ID와 맞는지는 상위 계층이 확인한다.",
     assumedKnowledge: [
       {
         id: "bit-byte",
-        role: "Handshake payload·signature input과 2-byte frame length가 정확한 byte sequence라는 출발점입니다.",
+        role: "핸드셰이크 메시지에 담을 값과 서명 입력, 2바이트 프레임 길이는 정해진 바이트 순서대로 표현한다.",
       },
       {
         id: "tls13-secure-channel",
-        role: "Key agreement만이 아니라 peer authentication과 protected application I/O가 함께 필요하다는 비교 기준입니다.",
+        role: "통신에 쓸 키를 합의하고 상대를 인증한 뒤 애플리케이션 입출력까지 보호하는 두 방식을 비교한다.",
       },
     ],
     introducedHere: [
       {
         id: "noise-xx-handshake-state",
-        role: "XX 세 message의 token과 key-state 변화를 추적합니다.",
+        role: "XX 메시지 세 개의 토큰과 키 상태 변화를 따라간다.",
       },
       {
         id: "libp2p-noise-identity-binding",
-        role: "Noise static key와 long-term PeerId를 signature로 연결합니다.",
+        role: "서명으로 Noise 고정 키와 장기 PeerId를 연결한다.",
       },
       {
         id: "noise-framed-transport-lifecycle",
-        role: "Handshake에서 framed AEAD transport와 fail-closed 종료까지 수명을 정의합니다.",
+        role: "핸드셰이크에서 AEAD 프레임 전송을 거쳐 검증 실패 시 연결을 닫기까지 살펴본다.",
       },
     ],
     conceptExplanations: [
@@ -82195,54 +82195,54 @@ export const ARTICLE_LEARNING: Readonly<
         id: "noise-xx-handshake-state",
         sectionId: "handshake-flow",
         intuition:
-          "서로 신분증을 미리 모르는 두 사람이 일회용 열쇠로 봉투를 만든 뒤 장기 열쇠 정보를 그 안에서 교환합니다.",
+          "서로 신분증을 미리 보지 못한 두 사람이 일회용 열쇠로 봉투를 잠근 뒤 그 안에 오래 쓰는 열쇠의 정보를 넣어 주고받는 셈이다.",
         workedExample:
-          "→e, ←e·ee·s·es, →s·se를 처리하며 DH output과 transcript를 순서대로 state에 섞습니다.",
+          "→e, ←e·ee·s·es, →s·se 순서로 DH 결과와 주고받은 기록을 상태에 반영한다.",
         boundary:
-          "XX가 static DH key를 만들었다고 identity binding까지 끝난 것은 아니며 profile payload signature 검증이 필요합니다.",
+          "XX에서 고정 DH 키를 확인한 뒤에도 신원 정보를 담은 메시지의 서명을 검증해야 한다.",
       },
       {
         id: "libp2p-noise-identity-binding",
         sectionId: "keypair-signing",
         intuition:
-          "장기 identity key가 이번 Noise static public key를 승인한 서명 영수증입니다.",
+          "장기 신원 키로 이번 연결의 Noise 고정 공개 키에 서명해 두 키의 관계를 확인한다.",
         workedExample:
-          "prefix||noise_static을 identity key로 서명하고 receiver가 signature를 검사해 observed PeerId를 반환한 뒤 상위 dial이 target Bob과 비교합니다.",
+          "접두어와 Noise 고정 공개 키를 이어 붙인 값에 신원 키로 서명한다. 받는 쪽이 서명을 확인해 실제 PeerId를 구한 뒤 상위 계층이 이를 밥의 ID와 비교한다.",
         boundary:
-          "PeerId 인증은 application authorization·평판·IP privacy를 자동 보장하지 않습니다.",
+          "PeerId를 확인해도 서비스 권한과 평판을 알 수는 없다. IP 주소도 여전히 보인다.",
       },
       {
         id: "noise-framed-transport-lifecycle",
         sectionId: "finish-verify",
         intuition:
-          "길이표가 붙은 암호 봉투를 순서대로 열되 하나라도 훼손되면 연결 전체를 종료합니다.",
+          "길이를 적은 봉투를 차례로 확인하다가 하나라도 손상됐으면 전체 연결을 닫는다.",
         workedExample:
-          "2-byte big-endian ciphertext length 상한 65,535에서 encryption 여유 1,024를 빼 application frame 64,511 bytes를 만들고 tag 실패나 truncation에서 plaintext를 반환하지 않습니다.",
+          "암호문 길이를 2바이트 빅엔디언으로 적는다. 상한 65,535바이트에서 암호화에 남길 1,024바이트를 빼면 한 프레임의 평문은 최대 64,511바이트다. 태그가 맞지 않거나 프레임이 잘리면 평문을 넘기지 않는다.",
         boundary:
-          "Ciphertext는 content를 숨겨도 IP, timing과 frame length 관측까지 숨기지 않습니다.",
+          "내용을 암호화해도 IP 주소와 전송 시각, 프레임 길이는 밖에서 보인다.",
       },
     ],
     conceptStages: [
       {
         label: "00 byte·channel",
         relation:
-          "정확한 serialization과 authenticated-channel 목표를 준비합니다.",
+          "정해진 바이트 순서와 상대를 인증한 채널의 역할을 확인한다.",
         concepts: ["bit-byte", "tls13-secure-channel"],
       },
       {
         label: "01 XX state",
-        relation: "세 message에서 DH·transcript state를 누적합니다.",
+        relation: "메시지 세 개를 주고받으며 키 교환 결과와 협상 기록을 상태에 반영한다.",
         concepts: ["noise-xx-handshake-state"],
       },
       {
         label: "02 identity",
-        relation: "Noise static key를 observed PeerId에 묶고 target 비교 owner를 분리합니다.",
+        relation: "서명으로 Noise 고정 키와 상대의 PeerId를 연결한다. 요청한 ID와 일치하는지는 상위 계층에서 확인한다.",
         concepts: ["libp2p-noise-identity-binding"],
       },
       {
         label: "03 transport",
         relation:
-          "검증된 두 방향 CipherState를 bounded frame I/O로 전환합니다.",
+          "검증된 양방향 CipherState로 크기 제한이 있는 프레임을 주고받는다.",
         concepts: ["noise-framed-transport-lifecycle"],
       },
     ],
@@ -82250,7 +82250,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Noise static DH key와 libp2p identity key가 각각 맡는 역할을 구분하세요.",
+          "Noise 고정 DH 키와 libp2p 신원 키는 각각 무엇을 맡는가?",
         answerChecklist: [
           "Noise DH/key agreement",
           "identity long-term key",
@@ -82264,7 +82264,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "XX의 →e, ←e·ee·s·es, →s·se 세 message에서 언제 static key와 payload가 보호되는지 설명하세요.",
+          "XX의 →e, ←e·ee·s·es, →s·se 메시지에서 고정 키와 신원 정보는 언제부터 보호되는가?",
         answerChecklist: [
           "message 1 ephemeral clear",
           "ee mixed",
@@ -82279,7 +82279,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Noise가 반환한 observed PeerId와 상위 dial의 target PeerId를 따로 비교해야 하는 이유를 설명하세요.",
+          "Noise가 돌려준 PeerId를 요청할 때의 PeerId와 따로 대조해야 하는 이유는 무엇인가?",
         answerChecklist: [
           "signature proves another key",
           "derive observed PeerId",
@@ -82293,7 +82293,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Identity-binding 식에서 m, Noise static key, identity key와 signature가 맡는 역할을 설명하세요.",
+          "신원 확인 식에서 메시지 m과 Noise 고정 키, 신원 키와 서명은 각각 어떤 역할을 하는가?",
         answerChecklist: [
           "domain prefix",
           "exact static bytes",
@@ -82307,7 +82307,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "noise-libp2p transport frame의 length, ciphertext와 authentication tag가 손상될 때 처리 경로를 설명하세요.",
+          "noise-libp2p에서 프레임의 길이, 암호문, 인증 태그가 각각 손상되었다면 어떤 순서로 처리하는가?",
         answerChecklist: [
           "2-byte big-endian length",
           "bounded message",
@@ -82322,7 +82322,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "TLS 1.3과 noise-libp2p가 모두 secure channel을 만들지만 identity와 negotiation 경로가 다른 점을 설명하세요.",
+          "TLS 1.3과 noise-libp2p는 상대의 신원을 확인하고 보안 채널을 협상하는 절차에 어떤 차이가 있는가?",
         answerChecklist: [
           "TLS certificate/PSK",
           "TLS transcript",
@@ -82341,7 +82341,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Noise static key 한 byte, identity signature 한 byte, expected PeerId를 차례로 변조하는 negative-test matrix를 설계하세요.",
+          "고정 키 한 바이트가 다른 경우와 신원 서명 한 바이트가 다른 경우, 기대한 PeerId가 다른 경우를 각각 거부하는지 확인하려면 어떤 시험표를 만들까?",
         answerChecklist: [
           "separate mutations",
           "handshake/decrypt outcome",
@@ -82361,7 +82361,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Responder message 2 payload를 application early data처럼 사용할 때의 authentication boundary와 안전한 정책을 설계하세요.",
+          "응답자가 두 번째 메시지에 애플리케이션 데이터를 미리 실을 때 누구를 인증한 상태인가? 어떤 데이터를 허용해야 안전할까?",
         answerChecklist: [
           "payload encrypted",
           "forward secrecy",
@@ -82418,76 +82418,76 @@ export const ARTICLE_LEARNING: Readonly<
         title: "noise-libp2p Secure Channel Handshake",
         href: "https://github.com/libp2p/specs/blob/c750236de43cd8b246a824b377dfdb26bae686db/noise/README.md",
         problem:
-          "CA 없이 libp2p PeerId를 authenticated encrypted transport에 묶는 문제",
+          "인증 기관 없이 libp2p PeerId와 인증된 암호화 연결을 어떻게 이어 줄까?",
         contribution:
-          "XX profile·identity payload·fixed cipher suite·wire framing을 정의",
-        assumptions: "25519·ChaChaPoly·SHA256과 libp2p identity signature 구현",
+          "XX에 적용할 규칙과 신원 정보, 암호 조합, 프레임 형식을 정한다.",
+        assumptions: "25519와 ChaChaPoly, SHA256, libp2p 신원 서명을 구현한 환경을 전제로 한다.",
         evidenceScope: "noise-libp2p revision 5 specification",
         notClaim:
-          "Noise Framework의 모든 pattern이나 application authorization을 정의하지 않음",
+          "Noise Framework의 모든 패턴이나 애플리케이션 권한을 정하지는 않는다.",
         sectionId: "paper-libp2p-noise-spec",
       },
       {
         title: "The Noise Protocol Framework",
         href: "https://noiseprotocol.org/noise.html",
         problem:
-          "DH handshake를 작은 token language와 state machine으로 구성·분석하는 문제",
+          "DH 핸드셰이크를 몇 가지 토큰과 상태 변화로 어떻게 나타내고 해석할까?",
         contribution:
-          "Handshake pattern·SymmetricState·CipherState 처리 규칙을 정의",
-        assumptions: "선택한 primitive의 보안성과 pattern 규칙·nonce 수명 준수",
+          "핸드셰이크 패턴과 SymmetricState, CipherState를 처리하는 규칙을 정한다.",
+        assumptions: "선택한 암호 연산이 안전하고 패턴 규칙과 논스 사용 조건을 지켜야 한다.",
         evidenceScope: "Noise Framework revision 34",
         notClaim:
-          "libp2p PeerId payload나 protocol negotiation을 자체 정의하지 않음",
+          "libp2p의 PeerId를 싣는 방식이나 프로토콜 협상은 별도 명세에서 정한다.",
         sectionId: "paper-noise-framework",
       },
       {
         title: "rust-libp2p v0.57.1 — libp2p-noise 0.47.0 implementation",
         href: "https://github.com/libp2p/rust-libp2p/tree/2fed78f/transports/noise/src",
         problem:
-          "Noise profile을 Rust upgrade output과 bounded framed I/O로 구현하는 문제",
+          "Rust 구현은 Noise의 검증 결과를 어떻게 반환하고 프레임 크기를 어떻게 제한할까?",
         contribution:
-          "Static-key signature, observed PeerId output, transport-state 전환과 65,535/64,511 frame 경계를 구현",
+          "고정 키의 서명 검증과 PeerId 반환, 전송 상태 전환, 프레임의 두 한도인 65,535바이트와 64,511바이트를 구현한다.",
         assumptions:
-          "rust-libp2p commit 2fed78f, libp2p-noise 0.47.0과 XX/25519/ChaChaPoly/SHA256 profile",
+          "rust-libp2p 커밋 2fed78f, libp2p-noise 0.47.0과 XX/25519/ChaChaPoly/SHA256 조합을 기준으로 한다.",
         evidenceScope:
-          "protocol.rs·io/handshake.rs·io/framed.rs·lib.rs의 local implementation",
+          "protocol.rs, io/handshake.rs, io/framed.rs, lib.rs의 구현을 살펴본다.",
         notClaim:
-          "Target PeerId 승인·application authorization·traffic-analysis 저항을 자동 제공하지 않음",
+          "요청한 PeerId인지 확인하고 애플리케이션 권한을 판단하는 일은 따로 남는다. 트래픽 분석도 자동으로 막아 주지는 않는다.",
         sectionId: "paper-rust-libp2p-noise-0571",
       },
     ],
   },
   "p2p/libp2p-tcp": {
     entryNote:
-      "Alice가 Bob의 /ip4/203.0.113.7/tcp/4001로 dial하는 한 사례에서 주소 parse→lazy connect→TcpStream→Noise→Yamux를 따라가며 28.4ms TCP 완료와 49.4ms Swarm-ready 완료를 구별합니다.",
+      "앨리스가 밥의 주소 /ip4/203.0.113.7/tcp/4001을 읽어 첫 poll에서 연결을 시작한다. TcpStream에 Noise와 Yamux를 더하는 과정에서 TCP가 연결된 28.4ms와 Swarm이 쓸 준비가 끝난 49.4ms를 구분한다.",
     coreIdea:
-      "libp2p TCP Transport는 multiaddr를 lazy nonblocking dial/listen state로 바꾸고 socket option·backpressure·timeout·cancellation을 관리해 raw ordered byte stream을 만들며, security·PeerId·multiplexing은 후속 upgrade에 맡깁니다.",
+      "libp2p의 TCP 전송 계층은 multiaddr를 비차단 방식의 연결 요청이나 수신 대기 작업으로 바꾼다. 소켓 설정과 처리량 조절, 시간 초과와 취소를 관리하며 순서대로 바이트를 전한다. 보안과 PeerId 확인, 다중화는 이후 단계가 맡는다.",
     assumedKnowledge: [
       {
         id: "bit-byte",
-        role: "TCP가 message가 아닌 ordered byte stream을 제공한다는 출발점입니다.",
+        role: "TCP는 바이트를 순서대로 전한다. 메시지를 구분하는 일은 그 위에서 맡는다.",
       },
       {
         id: "libp2p-connection-upgrade-pipeline",
-        role: "Raw TcpStream 뒤 security·muxer가 붙는 전체 connection 조립 위치를 제공합니다.",
+        role: "TcpStream에 보안과 다중화 기능을 더하는 위치를 확인한다.",
       },
       {
         id: "libp2p-noise-identity-binding",
-        role: "TCP remote address와 authenticated PeerId가 다른 identity 경계임을 제공합니다.",
+        role: "TCP 상대 주소와 인증된 PeerId는 서로 다른 정보다.",
       },
       {
         id: "quic-transport-state",
-        role: "Security·stream을 transport에 내장한 QUIC과 같은 조건에서 비교합니다.",
+        role: "보안과 스트림을 전송 계층에 내장한 QUIC과 같은 조건에서 비교한다.",
       },
     ],
     introducedHere: [
       {
         id: "libp2p-tcp-multiaddr-dial",
-        role: "Layered address를 lazy dial future와 listener events로 변환합니다.",
+        role: "여러 요소가 들어 있는 주소를 연결 작업과 수신 이벤트로 바꾼다.",
       },
       {
         id: "libp2p-tcp-socket-lifecycle",
-        role: "Socket option·backlog·port reuse·timeout·close의 자원 수명을 추적합니다.",
+        role: "소켓 설정과 대기열, 포트 재사용, 시간 초과와 종료에 따라 자원이 어떻게 달라지는지 살핀다.",
       },
     ],
     conceptExplanations: [
@@ -82495,28 +82495,28 @@ export const ARTICLE_LEARNING: Readonly<
         id: "libp2p-tcp-multiaddr-dial",
         sectionId: "dial-listen",
         intuition:
-          "사람이 읽는 layered route를 OS가 연결할 IP·port와 기다릴 future로 바꾸는 접수대입니다.",
+          "사람이 읽는 주소를 받아 운영체제가 쓸 IP와 포트, 실행을 기다릴 연결 작업으로 바꾸는 접수대와 같다.",
         workedExample:
-          "/ip4/203.0.113.7/tcp/4001을 SocketAddr로 바꾸고 first poll에서 nonblocking connect를 시작합니다.",
+          "/ip4/203.0.113.7/tcp/4001을 SocketAddr로 바꾸고 첫 poll에서 비차단 연결을 시작한다.",
         boundary:
-          "TCP connect 성공은 remote PeerId 인증이나 libp2p protocol negotiation 성공이 아닙니다.",
+          "TCP가 연결되어도 PeerId 인증과 libp2p 프로토콜 협상이 남는다.",
       },
       {
         id: "libp2p-tcp-socket-lifecycle",
         sectionId: "socket-creation",
         intuition:
-          "Socket의 성능 option과 queue를 workload에 맞게 고르고 생성부터 취소·종료까지 자원 영수증을 남깁니다.",
+          "부하에 맞춰 소켓 설정과 대기열을 정하고 소켓 생성부터 취소와 종료까지 사용한 자원을 기록한다.",
         workedExample:
-          "NODELAY·backlog를 고정하고 PortUse::Reuse dial의 실제 local port와 fallback을 trace합니다.",
+          "NODELAY와 backlog를 고정한 뒤 PortUse::Reuse를 요청한 연결이 실제로 쓴 로컬 포트와 새 포트로 재시도했는지를 살핀다.",
         boundary:
-          "Option 이름만으로 latency·throughput·NAT 성공을 보장하지 않으며 OS와 workload에서 측정해야 합니다.",
+          "지연 시간과 처리량, NAT를 거친 연결 성공 여부는 설정만으로 알 수 없다. 사용할 운영체제와 부하에서 측정한다.",
       },
     ],
     conceptStages: [
       {
         label: "00 경계",
         relation:
-          "Byte stream, libp2p upgrade, identity와 QUIC 비교를 준비합니다.",
+          "바이트 전송과 libp2p의 연결 확장, 상대 확인을 살펴보고 QUIC과 비교한다.",
         concepts: [
           "bit-byte",
           "libp2p-connection-upgrade-pipeline",
@@ -82526,17 +82526,17 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "01 address",
-        relation: "Multiaddr를 dial future와 listener event로 바꿉니다.",
+        relation: "multiaddr를 연결 작업과 리스너 이벤트로 바꾼다.",
         concepts: ["libp2p-tcp-multiaddr-dial"],
       },
       {
         label: "02 socket",
-        relation: "Option·queue·timeout·cancellation 수명을 관리합니다.",
+        relation: "설정과 대기열을 관리하고 시간 초과와 취소에 맞춰 자원을 정리한다.",
         concepts: ["libp2p-tcp-socket-lifecycle"],
       },
       {
         label: "03 upgrade",
-        relation: "Raw stream을 security·muxer 뒤 Swarm output으로 인계합니다.",
+        relation: "바이트 스트림에 보안과 다중화 기능을 더한 뒤 Swarm에 넘긴다.",
         concepts: ["libp2p-connection-upgrade-pipeline"],
       },
     ],
@@ -82544,7 +82544,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "/ip4/203.0.113.7/tcp/4001 multiaddr가 Swarm-ready connection이 되기까지 각 output을 순서대로 적으세요.",
+          "/ip4/203.0.113.7/tcp/4001에서 출발해 Swarm이 쓸 연결을 만들기까지 각 단계의 결과는 무엇인가?",
         answerChecklist: [
           "SocketAddr",
           "lazy connect",
@@ -82562,7 +82562,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Nonblocking connect의 in-progress 결과가 즉시 실패가 아닌 이유와 성공 확인 절차를 설명하세요.",
+          "비차단 연결이 진행 중이라는 응답을 받으면 왜 더 기다려야 하는가? 성공 여부는 어떻게 확인하는가?",
         answerChecklist: [
           "async readiness",
           "future poll",
@@ -82579,7 +82579,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "TCP_NODELAY를 켤 때 줄이려는 지연과 늘 수 있는 비용을 설명하세요.",
+          "TCP_NODELAY를 켜면 어떤 지연이 줄고 어떤 비용이 늘 수 있는가?",
         answerChecklist: [
           "Nagle coalescing disabled",
           "small-write latency",
@@ -82594,7 +82594,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Listen backlog, established connection limit와 substream limit가 서로 다른 이유를 설명하세요.",
+          "수신 대기열, 성립한 연결 수, 하위 스트림 수를 따로 제한하는 이유는 무엇인가?",
         answerChecklist: [
           "OS pending accept queue",
           "application established connections",
@@ -82608,7 +82608,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "PortUse::Reuse가 NAT traversal에 도움을 줄 수 있지만 best-effort인 이유와 관측할 값을 적으세요.",
+          "PortUse::Reuse는 NAT를 거칠 때 어떤 도움이 되는가? 실제로 포트를 다시 썼는지 확인하려면 무엇을 봐야 하는가?",
         answerChecklist: [
           "listener local port",
           "NAT mapping",
@@ -82623,7 +82623,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "TCP connect 성공과 Noise·muxer·Swarm 성공을 별도 상태로 기록해야 하는 이유를 설명하세요.",
+          "TCP 연결과 Noise 인증, 다중화, Swarm 등록을 따로 기록해야 하는 이유는 무엇인가?",
         answerChecklist: [
           "reachability only",
           "no encryption",
@@ -82641,7 +82641,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "DNS multiaddr가 네 IP로 풀릴 때 bounded concurrent dial과 winner·loser cleanup을 설계하세요.",
+          "DNS 이름 하나에서 IP 네 개가 나왔다. 동시에 시도할 연결 수를 어떻게 제한하고 하나를 고른 뒤 나머지 자원을 어떻게 정리할까?",
         answerChecklist: [
           "address expansion",
           "concurrency cap",
@@ -82679,7 +82679,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "TCP+Noise+Yamux와 QUIC을 공정하게 비교하는 benchmark matrix를 설계하세요.",
+          "TCP에 Noise와 Yamux를 더한 구성과 QUIC의 성능을 공정하게 비교하려면 어떤 조건을 고정하고 무엇을 측정할까?",
         answerChecklist: [
           "same peer/workload",
           "same RTT/loss",
@@ -82699,7 +82699,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Accept burst와 slow consumer가 동시에 올 때 memory·latency·cleanup release gate를 설계하세요.",
+          "수락할 연결이 몰리고 데이터를 읽는 쪽도 느릴 때, 배포 전에 메모리와 지연 시간, 자원 정리에 어떤 기준을 둘까?",
         answerChecklist: [
           "backlog",
           "pending handshake cap",
@@ -82722,13 +82722,13 @@ export const ARTICLE_LEARNING: Readonly<
         title: "rust-libp2p v0.57.1 — TCP Transport source",
         href: "https://github.com/libp2p/rust-libp2p/blob/2fed78f/transports/tcp/src/lib.rs",
         problem:
-          "Runtime-independent TCP socket setup을 libp2p Transport contract에 넣는 문제",
+          "실행 환경에 종속되지 않는 TCP 소켓 설정을 libp2p의 Transport 규칙에 어떻게 맞출까?",
         contribution:
-          "Socket 기본값·lazy dial·per-dial port reuse fallback·listener event 경계를 구현",
+          "소켓 기본값, 실제 연결 시작 시점, 요청별 포트 재사용과 새 포트로 재시도하는 조건, 수신 이벤트를 구현한다.",
         assumptions:
-          "rust-libp2p v0.57.1, libp2p-tcp 0.45.0, target OS·Tokio runtime과 enabled tcp feature",
-        evidenceScope: "commit 2fed78f의 transports/tcp/src/lib.rs",
-        notClaim: "고정 latency·throughput·NAT 성공률을 보장하지 않음",
+          "rust-libp2p v0.57.1과 libp2p-tcp 0.45.0, 대상 운영체제, Tokio 실행 환경에서 tcp 기능을 켠 경우다.",
+        evidenceScope: "커밋 2fed78f의 transports/tcp/src/lib.rs를 기준으로 한다.",
+        notClaim: "고정된 지연 시간이나 처리량, NAT 연결 성공률을 보장하지 않는다.",
         sectionId: "paper-rust-libp2p-tcp",
       },
     ],
@@ -125112,26 +125112,26 @@ export const ARTICLE_LEARNING: Readonly<
   "p2p/bittorrent": {
     entryLevel: true,
     entryNote:
-      "Torrent·tracker·piece·DHT를 안다고 가정하지 않고 700 KiB 묶음을 256 KiB piece와 16 KiB block으로 나눠 받는 한 사례에서 시작합니다.",
+      "700 KiB짜리 파일 묶음을 256 KiB 조각과 16 KiB 블록으로 나눠 받는 예에서 시작한다. 토렌트와 트래커, 조각과 DHT가 각각 무엇을 하는지 차례로 살펴본다.",
     coreIdea:
-      "BitTorrent는 작은 block을 여러 peer에게 나눠 받되, metainfo의 기대 hash와 일치한 완성 piece만 승인합니다. Tracker·DHT의 주소 후보, info-hash handshake, byte 검증은 서로 다른 단계입니다.",
+      "비트토렌트는 여러 피어에게 작은 블록을 나눠 요청한다. 모은 조각의 해시가 메타정보와 같아야 그 조각을 받아들인다. 트래커와 DHT에서 후보를 찾고 핸드셰이크에서 info_hash를 대조한 뒤 실제 바이트를 검증한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "torrent-metainfo-integrity",
-        role: "v1 metainfo의 piece 경계와 hash가 답하는 무결성 질문을 설명합니다.",
+        role: "v1 메타정보에 적힌 각 조각의 범위와 해시로 무결성을 어떻게 확인하는지 설명한다.",
       },
       {
         id: "bittorrent-peer-discovery-boundary",
-        role: "Tracker·DHT의 endpoint 후보와 실제 연결·전송 보장을 분리합니다.",
+        role: "트래커와 DHT에서 접속 후보를 찾은 뒤 실제로 연결하고 전송하는 과정을 구분한다.",
       },
       {
         id: "bittorrent-peer-wire-transfer",
-        role: "Info-hash handshake에서 block request·piece 조립까지 추적합니다.",
+        role: "핸드셰이크에서 info_hash를 확인하고 블록을 요청해 조각 하나를 완성하는 과정을 추적한다.",
       },
       {
         id: "bittorrent-piece-retry",
-        role: "Timeout·choke·transport error·hash mismatch를 구분해 재요청합니다.",
+        role: "시간 초과와 전송 중단(choke), 전송 오류와 해시 불일치를 구분해 다시 요청한다.",
       },
     ],
     conceptExplanations: [
@@ -125139,62 +125139,62 @@ export const ARTICLE_LEARNING: Readonly<
         id: "torrent-metainfo-integrity",
         sectionId: "overview",
         intuition:
-          "택배 상자 전체를 한 번만 보지 않고 번호가 붙은 여러 묶음으로 나눠 묶음마다 봉인값을 대조합니다.",
+          "택배를 번호가 붙은 여러 묶음으로 나누고 각 묶음을 다 받았을 때 봉인이 맞는지 확인하는 것과 같다.",
         workedExample:
-          "700 KiB payload와 256 KiB piece length는 256+256+188 KiB 세 piece를 만들고 각 완성 piece를 v1 metainfo의 SHA-1 hash와 비교합니다.",
+          "700 KiB를 256 KiB씩 나누면 각 조각의 크기는 256 + 256 + 188 KiB다. 조각 하나를 채울 때마다 v1 메타정보의 SHA-1 값과 대조한다.",
         boundary:
-          "Piece hash는 받은 byte가 metainfo와 같은지 확인할 뿐 누가 만들었는지·악성 내용인지·BEP 52 v2 구조인지를 보장하지 않습니다.",
+          "조각별 해시로 받은 바이트와 메타정보가 일치하는지 확인한다. 만든 사람이 누구인지, 악성 내용이 있는지, BEP 52 v2 구조를 쓰는지는 따로 확인한다.",
       },
       {
         id: "bittorrent-peer-discovery-boundary",
         sectionId: "peer-discovery",
         intuition:
-          "물건을 가진 사람의 전화번호 후보를 얻는 것과 실제 통화·배송 성공은 다른 단계입니다.",
+          "물건이 있다는 사람의 전화번호를 알아도 실제로 통화가 되고 물건이 도착하는지는 따로 확인해야 한다.",
         workedExample:
-          "Tracker와 BEP 5 get_peers 결과를 합쳐 endpoint를 찾고 TCP dial·info-hash handshake는 그 뒤에 별도로 수행합니다.",
+          "트래커와 BEP 5의 get_peers 결과에서 주소를 모은다. 그 뒤 TCP로 연결하고 핸드셰이크로 info_hash를 확인한다.",
         boundary:
-          "여러 endpoint나 DHT token은 seeder 존재·reachability·payload integrity·독립 operator를 증명하지 않습니다.",
+          "접속 후보가 여럿이고 DHT 토큰이 있어도 완성본을 가진 사람이 있는지, 접속할 수 있는지, 내용이 온전한지, 운영자가 서로 다른지는 알 수 없다.",
       },
       {
         id: "bittorrent-peer-wire-transfer",
         sectionId: "piece-verify",
         intuition:
-          "상대가 가진 상자 목록을 본 뒤 허용된 동안 상자 번호와 내부 offset으로 작은 block을 주문합니다.",
+          "상대가 가진 상자 목록을 보고 요청할 수 있을 때 상자 번호와 그 안의 시작 위치로 블록을 주문한다.",
         workedExample:
-          "Bitfield로 piece 0 보유를 확인하고 16 KiB request 16개를 여러 peer에게 보내 256 KiB buffer의 같은 offset에 조립합니다.",
+          "비트필드에서 상대가 첫 조각을 가졌다는 표시를 찾는다. 여러 피어에게 16 KiB씩 16번 요청해 256 KiB 버퍼의 해당 위치에 채운다.",
         boundary:
-          "Peer ID는 강한 실세계 identity가 아니며 모든 구현의 block size·scheduler·transport가 하나로 고정되는 것도 아닙니다.",
+          "피어 ID로 실제 신원을 확인할 수 없다. 구현에 따라 블록 크기와 스케줄러, 전송 방식도 달라질 수 있다.",
       },
       {
         id: "bittorrent-piece-retry",
         sectionId: "release",
         intuition:
-          "배달 지연과 봉인이 틀린 물건은 원인이 다르므로 같은 실패 하나로 합치지 않습니다.",
+          "배달이 늦은 경우와 물건의 봉인이 맞지 않는 경우는 원인이 달라 따로 기록한다.",
         workedExample:
-          "Request timeout이면 in-flight block을 다른 peer에 재배치하고 완성 piece hash mismatch면 그 piece를 인정하지 않은 채 block provenance를 남깁니다.",
+          "요청 시간이 지나면 아직 받지 못한 블록을 다른 피어에게 맡긴다. 완성한 조각의 해시가 다르면 그 조각을 받아들이지 않고 블록마다 보낸 피어를 기록한다.",
         boundary:
-          "Rare-first·optimistic unchoke 같은 흔한 정책도 모든 workload의 completion time 최적이나 악성 peer 제거를 보장하지 않습니다.",
+          "희소한 조각을 먼저 받거나 새 상대에게 가끔 전송을 허용해도 모든 상황에서 완료 시간이 가장 짧아지거나 악의적인 피어가 사라진다고 볼 수는 없다.",
       },
     ],
     conceptStages: [
       {
         label: "01 identify",
-        relation: "Metainfo로 payload와 piece 검증 단위를 고정합니다.",
+        relation: "메타정보에서 받을 파일 묶음과 조각별 검증 범위를 확인한다.",
         concepts: ["torrent-metainfo-integrity"],
       },
       {
         label: "02 discover",
-        relation: "Tracker·DHT에서 endpoint 후보를 찾습니다.",
+        relation: "트래커와 DHT에서 주소 후보를 찾는다.",
         concepts: ["bittorrent-peer-discovery-boundary"],
       },
       {
         label: "03 transfer",
-        relation: "Handshake 뒤 block을 요청하고 piece를 조립합니다.",
+        relation: "핸드셰이크를 마친 뒤 블록을 요청해 조각을 조립한다.",
         concepts: ["bittorrent-peer-wire-transfer"],
       },
       {
         label: "04 recover",
-        relation: "Typed failure를 기록하고 다른 peer로 재배치합니다.",
+        relation: "실패 원인을 기록하고 요청을 다른 피어에게 맡긴다.",
         concepts: ["bittorrent-piece-retry"],
       },
     ],
@@ -125202,7 +125202,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "700 KiB torrent 예에서 metainfo·discovery·handshake·block 조립·piece 검증·retry의 순서를 설명하세요.",
+          "700 KiB 토렌트의 메타정보를 읽은 뒤 피어 탐색과 핸드셰이크, 블록 조립과 조각 검증, 재시도는 어떻게 이어질까?",
         answerChecklist: [
           "metainfo",
           "tracker/DHT endpoint",
@@ -125223,7 +125223,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "L=700 KiB, P=256 KiB에서 piece 수와 마지막 piece 길이를 계산하고 첫·마지막 piece의 16 KiB request 수를 쓰세요.",
+          "L=700 KiB, P=256 KiB이면 조각 수와 마지막 조각의 길이는 얼마일까? 첫 조각과 마지막 조각에는 최대 16 KiB씩 몇 번을 요청할까?",
         answerChecklist: [
           "ceiling division",
           "3 pieces",
@@ -125241,7 +125241,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Tracker와 BEP 5 DHT가 반환하는 결과와 각각 보장하지 않는 항목을 구분하세요.",
+          "트래커와 BEP 5의 DHT에서 각각 어떤 정보를 얻고 무엇은 알 수 없을까?",
         answerChecklist: [
           "swarm endpoint candidates",
           "get_peers",
@@ -125257,7 +125257,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "BitTorrent 기본 handshake의 확인 필드와 peer ID의 identity 경계를 설명하세요.",
+          "비트토렌트의 기본 핸드셰이크에서 무엇을 대조할까? 피어 ID는 상대의 신원을 어디까지 알려 줄까?",
         answerChecklist: [
           "68 bytes",
           "protocol string",
@@ -125273,7 +125273,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Bitfield·interested·choke·request·piece가 block 전송 상태를 어떻게 연결하는지 설명하세요.",
+          "비트필드와 interested, choke 상태에 따라 request와 piece 메시지는 어떤 순서로 오갈까?",
         answerChecklist: [
           "bitfield/have",
           "availability",
@@ -125290,7 +125290,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Choke·request timeout·transport error·piece hash mismatch의 처리 차이를 작성하세요.",
+          "전송 중단(choke)과 요청 시간 초과, 전송 오류와 조각의 해시 불일치는 각각 어떻게 처리할까?",
         answerChecklist: [
           "typed outcome",
           "in-flight block",
@@ -125306,7 +125306,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "BEP 3 v1과 BEP 52 v2를 섞지 않는 version-pinned torrent session receipt를 설계하세요.",
+          "BEP 3 v1과 BEP 52 v2를 섞지 않으려면 토렌트 세션 기록에 버전과 검증 결과를 어떻게 남겨야 할까?",
         answerChecklist: [
           "BEP/profile",
           "metainfo bytes",
@@ -125326,7 +125326,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Slow peer·choke·timeout·corrupt block이 섞인 swarm에서 scheduler와 retry를 paired 평가하세요.",
+          "피어의 응답 지연과 전송 중단, 시간 초과와 손상된 블록이 섞인 조건을 같게 두고 스케줄러와 재시도 정책을 어떻게 비교할까?",
         answerChecklist: [
           "same torrent",
           "same peer fixture",
@@ -125344,7 +125344,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Tracker outage·DHT partition·duplicate endpoint·stale seeder를 포함한 discovery fallback을 설계하세요.",
+          "트래커 중단과 DHT 단절, 중복 주소와 오래된 완성본 보유 기록을 고려해 다른 피어를 찾는 절차를 어떻게 구성할까?",
         answerChecklist: [
           "independent sources",
           "dedup endpoint",
@@ -125361,7 +125361,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Discovery부터 검증까지 BitTorrent release gate의 correctness·resource·failure 지표를 설계하세요.",
+          "피어 탐색에서 조각 검증까지 거쳐 파일을 공개할 때 정확성과 자원 사용량, 실패를 어떤 지표로 판단할까?",
         answerChecklist: [
           "version pin",
           "candidate count",
@@ -125386,30 +125386,30 @@ export const ARTICLE_LEARNING: Readonly<
         title: "BEP 3 — The BitTorrent Protocol Specification",
         href: "https://www.bittorrent.org/beps/bep_0003.html",
         problem:
-          "큰 파일을 여러 downloader가 서로 upload하며 일관된 wire로 배포해야 합니다.",
+          "여러 사람이 큰 파일을 내려받으면서 서로 보내기도 하려면 같은 통신 규칙을 써야 한다.",
         contribution:
-          "v1 metainfo, tracker, peer handshake, piece hash와 choking message를 정의합니다.",
+          "v1 메타정보와 트래커, 피어 간 핸드셰이크, 조각별 해시와 전송 중단 메시지를 정의한다.",
         assumptions:
-          "BEP 3 Final의 v1 bencoding·wire profile과 선택한 extension을 명시합니다.",
+          "BEP 3 최종 규격의 v1 bencoding과 통신 규칙, 선택한 확장 기능을 명시한다.",
         evidenceScope:
-          "Metainfo, 기본 peer-wire와 piece verification semantics에만 사용합니다.",
+          "메타정보와 기본 피어 통신, 조각 검증의 의미를 설명하는 데 쓴다.",
         notClaim:
-          "BEP 52 v2, 모든 scheduler·transport·성능과 peer honesty를 보장하지 않습니다.",
+          "BEP 52 v2와 모든 스케줄러·전송 방식의 동작과 성능, 피어의 정직성은 이 규격으로 보장할 수 없다.",
         sectionId: "paper-bep3",
       },
       {
         title: "BEP 5 — DHT Protocol",
         href: "https://www.bittorrent.org/beps/bep_0005.html",
         problem:
-          "Tracker가 없는 torrent에서도 peer contact location을 찾아야 합니다.",
+          "트래커가 없는 토렌트에서도 피어의 연락처를 찾아야 한다.",
         contribution:
-          "UDP KRPC의 get_peers·announce_peer와 token·routing table 경계를 정의합니다.",
+          "UDP 기반 KRPC의 get_peers와 announce_peer를 정의하고 토큰과 라우팅 표의 용도를 설명한다.",
         assumptions:
-          "Accepted 상태 문서와 배포 구현·bootstrap revision을 함께 고정합니다.",
+          "승인된 문서와 배포한 구현, 초기 접속에 쓰는 자료의 버전을 함께 정한다.",
         evidenceScope:
-          "DHT node가 peer endpoint 후보를 찾는 discovery 역할에 한정합니다.",
+          "DHT 노드가 접속할 피어의 주소 후보를 찾아 주는 과정만 다룬다.",
         notClaim:
-          "DHT response가 actual seeder·reachability·payload integrity를 증명하지 않습니다.",
+          "DHT 응답으로는 완성본 보유자의 존재나 접속 가능성, 내용의 무결성을 알 수 없다.",
         sectionId: "paper-bep5",
       },
     ],
@@ -143108,26 +143108,26 @@ export const ARTICLE_LEARNING: Readonly<
   "p2p/iroh": {
     entryLevel: true,
     entryNote:
-      "CID, QUIC, relay를 안다고 가정하지 않고 payroll-report-v1의 content ID부터 endpoint 연결과 검증까지 한 trace로 시작합니다.",
+      "payroll-report-v1의 내용을 식별하는 CID에서 출발해 상대와 QUIC으로 연결하고 내용을 검증한다. 직접 연결과 중계의 차이도 같은 예에서 살펴본다.",
     coreIdea:
-      "Iroh v1.4.1은 애플리케이션이 준비한 EndpointAddr를 authenticated QUIC connection으로 바꾸고 ALPN handler로 넘기며, payload 검증과 분리된 direct/relay path를 tier와 biased RTT로 관리합니다.",
+      "Iroh v1.4.1은 응용 프로그램이 준비한 EndpointAddr로 상대를 인증하고 QUIC으로 연결해 ALPN에 맞는 처리기에 넘긴다. 직접 연결과 중계 중 무엇을 쓸지는 우선순위와 보정한 왕복 시간으로 정한다. 내용 검사는 따로 진행한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "iroh-endpoint-address-identity-boundary",
-        role: "Endpoint identity와 candidate addresses를 묶되 CID provider lookup과 분리합니다.",
+        role: "상대 ID와 주소 후보를 묶고 CID로 제공자를 찾는 과정과 구분한다.",
       },
       {
         id: "iroh-alpn-application-dispatch",
-        role: "Authenticated connection을 versioned application handler로 보냅니다.",
+        role: "인증을 마친 연결을 해당 버전의 응용 프로토콜 처리기로 보낸다.",
       },
       {
         id: "iroh-direct-relay-path-selection",
-        role: "Direct·relay tier와 biased RTT hysteresis로 active path를 고릅니다.",
+        role: "직접 연결과 중계의 우선순위, 보정한 왕복 시간 차이를 기준으로 경로를 고른다.",
       },
       {
         id: "iroh-path-failure-retry-gate",
-        role: "Path failure·fallback·cleanup과 content verification release를 나눕니다.",
+        role: "경로 실패와 대체 경로 선택, 정리 과정을 내용 검증과 공개 절차에서 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -143135,59 +143135,59 @@ export const ARTICLE_LEARNING: Readonly<
         id: "iroh-endpoint-address-identity-boundary",
         sectionId: "overview",
         intuition:
-          "사람 이름과 연락 가능한 주소 후보를 한 연락처에 묶되 물건 재고 검색과는 구분합니다.",
+          "사람 이름과 연락할 주소를 한 곳에 적어도 물건의 재고는 따로 물어봐야 한다.",
         workedExample:
-          "Bob EndpointId와 direct·relay 주소를 얻은 뒤 payroll CID 요청 connection을 시작합니다.",
+          "밥의 EndpointId와 직접 연결 및 중계 주소를 구한 뒤 급여 보고서의 CID로 요청할 연결을 시작한다.",
         boundary:
-          "EndpointAddr는 Bob이 CID block을 보유한다는 proof가 아닙니다.",
+          "EndpointAddr만으로는 밥이 그 CID의 블록을 가졌는지 알 수 없다.",
         counterexample:
-          "CID만 Iroh에 주면 자동으로 provider를 찾는다고 가정하면 lookup 단계가 비어 있습니다.",
+          "CID만 Iroh에 건네고 제공자가 자동으로 정해질 거라고 생각하면 제공자를 찾는 단계를 건너뛰게 된다.",
       },
       {
         id: "iroh-alpn-application-dispatch",
         sectionId: "endpoint-alpn",
         intuition:
-          "같은 전화 연결에서 어느 업무 창구와 말할지 protocol 이름으로 고릅니다.",
+          "같은 전화번호로 연결해도 업무에 맞는 창구를 선택하듯 프로토콜 이름으로 처리기를 고른다.",
         workedExample:
-          "/payroll/cid-fetch/1 ALPN을 합의한 handler가 CID allowlist와 응답 크기를 확인합니다.",
+          "/payroll/cid-fetch/1을 ALPN으로 합의하면 해당 처리기가 허용된 CID 목록과 응답 크기를 확인한다.",
         boundary:
-          "ALPN 합의는 application authorization이나 durable delivery가 아닙니다.",
+          "ALPN이 일치해도 응용 프로그램에서 권한과 영구 저장 여부를 따로 확인한다.",
         counterexample:
-          "Unknown ALPN을 fallback handler에 넘기면 protocol confusion이 생길 수 있습니다.",
+          "모르는 ALPN을 다른 처리기에 넘기면 잘못된 프로토콜로 해석할 수 있다.",
       },
       {
         id: "iroh-direct-relay-path-selection",
         sectionId: "path-selection",
         intuition:
-          "직통로를 우선하되 작은 시간 흔들림만으로 길을 계속 바꾸지 않습니다.",
+          "직접 연결을 우선하고 왕복 시간이 조금씩 달라질 때는 현재 경로를 유지한다.",
         workedExample:
-          "IPv6 21ms는 bias 후 18ms로 IPv4 20ms보다 2ms만 좋아 5ms threshold를 못 넘습니다.",
-        boundary: "3ms bias와 5ms threshold는 v1.4.1 기본 selector 값입니다.",
+          "IPv6의 21 ms는 보정 뒤 18 ms다. IPv4의 20 ms보다 2 ms만 짧아 전환 기준인 5 ms에 못 미친다.",
+        boundary: "IPv6에 주는 이점 3 ms와 전환 기준 5 ms는 v1.4.1 기본 선택기의 값이다.",
         counterexample:
-          "Relay RTT 12ms만 보고 direct 20ms를 버리면 primary/backup tier를 무시합니다.",
+          "중계의 왕복 시간이 12 ms라고 20 ms 걸리는 직접 연결을 버리면 우선 경로와 예비 경로를 나눈 의미가 없어진다.",
       },
       {
         id: "iroh-path-failure-retry-gate",
         sectionId: "release",
         intuition:
-          "연결 길을 다시 찾는 일과 받은 파일을 검증하는 일을 서로 다른 재시도로 관리합니다.",
+          "연결 경로를 다시 찾는 일과 받은 파일을 재검증하는 일을 별도 절차로 관리한다.",
         workedExample:
-          "Direct timeout은 relay fallback하지만 EndpointId mismatch는 fail-closed하고 partial file을 지웁니다.",
+          "직접 연결에 시간이 너무 걸리면 중계로 바꾼다. EndpointId가 다르면 요청을 거절하고 받다 만 파일을 지운다.",
         boundary:
-          "Transport recovery는 content existence와 semantics를 복구하지 않습니다.",
+          "전송을 복구한 뒤에도 상대가 실제로 내용을 가졌는지, 그 내용이 무엇을 뜻하는지는 따로 확인한다.",
         counterexample:
-          "Identity mismatch를 다른 relay로 무한 retry하면 보안 실패를 reachability 실패로 오분류합니다.",
+          "신원 불일치가 났을 때 다른 중계로 계속 다시 시도하면 신원 확인 문제를 접속 문제로 잘못 판단하게 된다.",
       },
     ],
     conceptStages: [
       {
         label: "00 content",
-        relation: "정본의 CID와 provider lookup을 선행합니다.",
+        relation: "먼저 원래 절차에 따라 CID를 확인하고 제공자를 찾는다.",
         concepts: ["content-address-integrity", "kademlia-xor-distance"],
       },
       {
         label: "01 endpoint",
-        relation: "Identity·addresses와 ALPN을 연결합니다.",
+        relation: "상대 ID와 주소, ALPN을 연결한다.",
         concepts: [
           "iroh-endpoint-address-identity-boundary",
           "iroh-alpn-application-dispatch",
@@ -143195,7 +143195,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 path",
-        relation: "Direct/relay selection과 retry를 운영합니다.",
+        relation: "직접 연결이나 중계를 선택하고 필요하면 다시 시도한다.",
         concepts: [
           "iroh-direct-relay-path-selection",
           "iroh-path-failure-retry-gate",
@@ -143206,7 +143206,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "CID provider lookup과 Iroh EndpointAddr의 책임을 구분하세요.",
+          "CID로 제공자를 찾는 일과 Iroh의 EndpointAddr를 준비하는 일은 어떻게 다를까?",
         answerChecklist: [
           "CID",
           "provider candidate",
@@ -143220,7 +143220,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "EndpointAddr의 identity와 direct·relay address가 각각 무엇을 뜻하는지 설명하세요.",
+          "EndpointAddr에서 상대 ID와 직접 연결 주소, 중계 주소는 각각 무엇을 뜻할까?",
         answerChecklist: [
           "identity",
           "direct candidate",
@@ -143232,7 +143232,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "ALPN 합의와 payroll authorization을 구분하세요.",
+        question: "ALPN을 합의한 뒤에도 왜 급여 보고서에 접근할 권한을 확인해야 할까?",
         answerChecklist: [
           "protocol selector",
           "version",
@@ -143245,7 +143245,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "IPv6 21ms, bias −3ms, IPv4 20ms에서 path를 유지하는 이유를 계산하세요.",
+          "IPv6의 21 ms에 −3 ms를 적용했을 때 IPv4의 20 ms 경로를 유지하는 이유는 무엇일까?",
         answerChecklist: ["18ms", "2ms advantage", "below 5ms", "keep current"],
         requiredConcepts: ["iroh-direct-relay-path-selection"],
         sectionId: "path-selection",
@@ -143253,7 +143253,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Relay 12ms가 direct 20ms를 항상 이기지 않는 이유를 설명하세요.",
+          "왕복 시간이 12 ms인 중계보다 20 ms인 직접 연결이 우선할 수 있는 이유는 무엇일까?",
         answerChecklist: [
           "tier first",
           "direct primary",
@@ -143266,7 +143266,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Connection 성공 뒤 content release 전에 필요한 검사를 쓰세요.",
+          "연결에 성공한 뒤 내용을 공개하기 전까지 무엇을 확인해야 할까?",
         answerChecklist: [
           "CID recompute",
           "size",
@@ -143280,7 +143280,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Direct 실패·relay fallback·새 direct 후보를 포함한 bounded retry state machine을 설계하세요.",
+          "직접 연결 실패와 중계 전환, 새 직접 연결 후보를 포함해 재시도 횟수에 한도가 있는 상태 전이를 어떻게 설계할까?",
         answerChecklist: [
           "path states",
           "attempt cap",
@@ -143295,7 +143295,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "RTT noise로 path flapping이 생기는 반례와 hysteresis 검사를 설계하세요.",
+          "왕복 시간의 작은 변동만으로 경로가 자꾸 바뀌는 예를 들고 전환 기준이 이를 막는지 어떻게 검사할까?",
         answerChecklist: [
           "same tier",
           "samples",
@@ -143309,7 +143309,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "EndpointId mismatch와 unknown ALPN을 fail-closed하는 test를 설계하세요.",
+          "EndpointId가 다르거나 ALPN을 모르는 경우 요청을 거절하는지 어떻게 시험할까?",
         answerChecklist: [
           "expected identity",
           "observed identity",
@@ -143326,7 +143326,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "payroll artifact의 discovery→connection→CID verify release receipt를 작성하세요.",
+          "급여 보고서의 제공자를 찾고 연결한 뒤 CID를 검증해 공개하기까지 어떤 기록을 남길까?",
         answerChecklist: [
           "CID",
           "provider source",
@@ -143345,45 +143345,45 @@ export const ARTICLE_LEARNING: Readonly<
         title: "iroh v1.4.1 Endpoint",
         href: "https://github.com/n0-computer/iroh/tree/v1.4.1/iroh/src",
         problem:
-          "Endpoint identity·addresses·application protocol을 authenticated connection으로 결합하는 구현 경계를 정의합니다.",
+          "상대 ID와 주소, 응용 프로토콜을 사용해 상대를 인증하고 연결하는 과정을 설명한다.",
         contribution:
-          "EndpointAddr, AddressLookup, Connecting/Connection, TLS identity와 ALPN dispatch의 pinned source를 제공합니다.",
+          "해당 버전의 EndpointAddr와 AddressLookup, 연결 중과 완료 상태, TLS 인증과 ALPN에 따른 처리기 선택 코드를 제공한다.",
         assumptions:
-          "iroh v1.4.1 API와 해당 QUIC/TLS configuration, caller가 확보하거나 AddressLookup이 찾은 destination addresses를 사용합니다.",
+          "Iroh v1.4.1 API와 해당 QUIC·TLS 설정을 쓰고 호출자가 준비하거나 AddressLookup이 찾은 상대 주소를 사용한다.",
         evidenceScope:
-          "Endpoint lookup 이후 local connection setup과 protocol handler 선택 동작에 한정합니다.",
+          "상대를 찾은 뒤 내 노드에서 연결을 설정하고 프로토콜 처리기를 고르는 동작만 다룬다.",
         notClaim:
-          "CID provider discovery, application authorization, durable file delivery를 증명하지 않습니다.",
+          "CID에 해당하는 제공자를 찾았는지, 응용 프로그램의 권한이 있는지, 파일을 영구 저장했는지는 알 수 없다.",
         sectionId: "paper-iroh-endpoint-v141",
       },
       {
         title: "iroh v1.4.1 Biased RTT path selector",
         href: "https://github.com/n0-computer/iroh/blob/v1.4.1/iroh/src/socket/biased_rtt_path_selector.rs",
         problem:
-          "Direct·custom·relay 후보가 흔들릴 때 stable active path를 선택합니다.",
+          "직접 연결과 사용자 정의 전송, 중계 후보가 바뀔 때 안정적인 경로를 고른다.",
         contribution:
-          "Transport tier, IPv6 bias, same-tier switch threshold의 정확한 pinned 구현을 보여 줍니다.",
+          "해당 버전의 전송 우선순위와 IPv6 보정값, 같은 순위의 경로로 바꾸는 기준을 코드로 확인한다.",
         assumptions:
-          "v1.4.1 기본 selector와 읽을 수 있는 usable path RTT stats를 사용합니다.",
+          "v1.4.1 기본 선택기를 사용하고 쓸 수 있는 경로의 왕복 시간 통계를 읽을 수 있다고 가정한다.",
         evidenceScope:
-          "한 remote endpoint에 대한 node-local path ordering과 transition decision에 한정합니다.",
+          "내 노드에서 상대 한 곳으로 가는 경로의 순서를 정하고 전환 여부를 판단하는 과정만 다룬다.",
         notClaim:
-          "모든 network와 NAT에서 최저 application latency나 optimal constants를 보장하지 않습니다.",
+          "모든 네트워크와 NAT 환경에서 응용 프로그램의 지연 시간이 가장 짧아지거나 이 상수가 최적이라고 보장할 수 없다.",
         sectionId: "paper-iroh-path-v141",
       },
       {
         title: "iroh v1.4.1 PathState",
         href: "https://github.com/n0-computer/iroh/blob/v1.4.1/iroh/src/socket/remote_map/remote_state/path_state.rs",
         problem:
-          "변하는 path observation과 failure를 bounded lifecycle로 유지합니다.",
+          "계속 바뀌는 경로와 실패 기록이 무한히 늘어나지 않도록 오래된 항목을 정리한다.",
         contribution:
-          "Open·Inactive·Unusable·Unknown state와 pruning input의 implementation evidence를 제공합니다.",
+          "Open, Inactive, Unusable, Unknown의 네 상태와 정리 대상을 고르는 조건을 코드로 확인한다.",
         assumptions:
-          "Endpoint runtime이 observations와 connection lifecycle을 계속 poll합니다.",
+          "실행 환경이 관측한 경로와 연결 상태의 변화를 계속 확인한다고 가정한다.",
         evidenceScope:
-          "Local path state transition, failure cleanup과 candidate maintenance입니다.",
+          "내 노드에서 경로 상태를 바꾸고 실패한 항목을 정리하며 후보를 관리하는 과정까지 다룬다.",
         notClaim:
-          "Remote content availability, content semantics, global network liveness를 증명하지 않습니다.",
+          "상대가 내용을 보낼 수 있는지, 그 내용이 무엇을 뜻하는지, 네트워크 전체가 계속 동작하는지는 알 수 없다.",
         sectionId: "paper-iroh-path-state-v141",
       },
     ],
@@ -143391,26 +143391,26 @@ export const ARTICLE_LEARNING: Readonly<
   "p2p/kubo": {
     entryLevel: true,
     entryNote:
-      "CID나 DHT를 안다고 가정하지 않고 payroll-report-v1이 provider 후보, Bitswap block, pin과 GC를 통과하는 순서로 설명합니다.",
+      "밥이 보고서 이름표인 CID만 가지고 어디서 블록을 찾을까? payroll-report-v1을 예로 들어 제공자 검색부터 Bitswap 수신, 고정과 저장소 정리까지 따라간다.",
     coreIdea:
-      "Kubo v0.43.1은 local miss, provider candidate, block receipt, DAG completeness와 local pin retention을 서로 다른 증거로 유지하며 검증 가능한 block·CAR만 content release에 사용합니다.",
+      "Kubo v0.43.1에서 내 저장소에 무엇이 없는지, 제공 후보와 수신한 블록은 무엇인지, DAG가 완성됐는지, 어떤 블록을 고정했는지 따로 기록한다. 원시 블록이나 CAR를 검증한 뒤에야 내용을 공개한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "kubo-provider-candidate-boundary",
-        role: "Provider record를 block possession이 아닌 query candidate로 해석합니다.",
+        role: "제공자 기록을 보고 블록을 요청할 후보를 고른다.",
       },
       {
         id: "kubo-bitswap-block-receipt",
-        role: "Bitswap response와 CID verification으로 block 수신을 확정합니다.",
+        role: "Bitswap 응답의 바이트가 요청한 CID와 일치하면 해당 블록을 받았다고 기록한다.",
       },
       {
         id: "kubo-pin-gc-retention-boundary",
-        role: "Pin roots와 reachable blocks를 local GC protection으로 해석합니다.",
+        role: "고정한 루트와 거기서 도달할 수 있는 블록이 내 저장소의 정리 대상에서 빠지는 이유를 설명한다.",
       },
       {
         id: "kubo-gateway-content-verification",
-        role: "Gateway/HTTP 성공과 content integrity release를 분리합니다.",
+        role: "게이트웨이의 HTTP 응답이 성공해도 내용을 공개하기 전에 무결성을 확인한다.",
       },
     ],
     conceptExplanations: [
@@ -143418,59 +143418,59 @@ export const ARTICLE_LEARNING: Readonly<
         id: "kubo-provider-candidate-boundary",
         sectionId: "routing-bitswap",
         intuition:
-          "재고가 있다고 광고한 가게 목록은 실제 상품 수령증이 아닙니다.",
+          "재고가 있다고 광고한 가게를 찾고도 물건은 아직 받지 못한 상태다.",
         workedExample:
-          "첫 provider timeout 뒤 다음 후보에 같은 CID를 요청합니다.",
+          "첫 제공자가 제한 시간 안에 응답하지 않으면 다음 후보에게 같은 CID를 요청한다.",
         boundary:
-          "Provider record는 current possession·latency·honesty를 증명하지 않습니다.",
+          "제공자 기록만으로는 현재 블록을 가지고 있는지, 얼마나 빨리 답할지, 믿을 수 있는지 알 수 없다.",
         counterexample:
-          "첫 후보가 offline이라고 CID 자체를 invalid 처리하면 routing 실패와 identity를 섞습니다.",
+          "첫 후보가 오프라인일 때는 경로에 문제가 있을 수 있다. 이때 CID 자체를 무효로 처리하면 원인을 잘못 짚게 된다.",
       },
       {
         id: "kubo-bitswap-block-receipt",
         sectionId: "routing-bitswap",
         intuition:
-          "택배 상자를 받았어도 송장 번호와 내용 hash를 다시 맞춥니다.",
+          "택배를 받은 뒤 송장 번호와 내용물까지 대조하는 과정과 같다.",
         workedExample:
-          "Bitswap block bytes의 CID를 재계산해 requested CID와 같은 경우만 blockstore에 release합니다.",
+          "Bitswap으로 받은 블록에서 다시 계산한 CID가 요청한 CID와 일치할 때만 블록을 저장한다.",
         boundary:
-          "한 block receipt는 전체 DAG completeness나 업무 의미가 아닙니다.",
+          "블록 하나를 받아도 DAG 전체가 완성됐는지, 업무상 어떤 뜻인지까지 알 수는 없다.",
         counterexample:
-          "Secure peer가 보낸 bytes라는 이유만으로 hash mismatch를 저장하면 content addressing이 깨집니다.",
+          "보안 연결에서 받은 바이트라도 해시가 맞지 않으면 저장하지 않는다. 그대로 저장하면 주소가 가리키는 내용과 실제 내용이 달라진다.",
       },
       {
         id: "kubo-pin-gc-retention-boundary",
         sectionId: "pinning-gc",
         intuition:
-          "보관 표시는 이 창고의 청소 목록에서 빼라는 뜻이지 다른 창고 복제를 뜻하지 않습니다.",
+          "보관 표시가 붙은 물건은 이 창고를 정리할 때 남긴다. 다른 창고로 복사하는 일은 별도다.",
         workedExample:
-          "B={A,B,C,D,E}, protected={A,B,C,E}이면 D만 sweep 후보입니다.",
+          "전체 블록 B={A,B,C,D,E}에서 보호 대상 {A,B,C,E}를 빼면 삭제 후보는 D뿐이다.",
         boundary:
-          "Pin은 local retention이며 remote replication과 disk durability가 아닙니다.",
+          "고정한 블록은 내 저장소에서 보존한다. 다른 노드에 복제하거나 디스크 장애에 대비하려면 별도 작업이 필요하다.",
         counterexample:
-          "Root pin을 풀자마자 shared child를 지우면 다른 root의 DAG가 손상됩니다.",
+          "한 루트의 고정을 풀자마자 공통 자식을 지우면 같은 자식을 쓰는 다른 루트의 DAG가 손상된다.",
       },
       {
         id: "kubo-gateway-content-verification",
         sectionId: "release",
-        intuition: "웹 응답 성공과 받은 물건의 지문 일치를 따로 확인합니다.",
+        intuition: "웹 요청이 성공했는지와 물건의 지문이 맞는지 따로 확인한다.",
         workedExample:
-          "Raw block은 body의 multihash를 요청 CID와 직접 비교하고, UnixFS path는 CAR의 각 block과 DAG traversal을 검증한 뒤 publish합니다.",
+          "원시 블록은 본문의 멀티해시를 요청 CID와 직접 대조한다. UnixFS 경로가 필요하면 CAR의 블록별 CID를 확인하고 DAG의 경로를 따라간 뒤 공개한다.",
         boundary:
-          "일반 gateway가 재구성한 파일 body는 보통 root DAG block과 같은 bytes가 아니며, Gateway는 authorization service도 아닙니다.",
+          "일반 게이트웨이가 복원한 파일 본문은 보통 루트 블록과 바이트가 다르다. 응용 프로그램에서 권한도 따로 확인한다.",
         counterexample:
-          "Deserialized UnixFS file body를 root CID로 바로 hash 비교하거나 Status 200만 보고 payroll system에 저장하면 검증 경계를 잘못 잡습니다.",
+          "복원한 UnixFS 파일 전체의 해시를 루트 CID와 직접 비교하면 대상이 달라진다. HTTP 200만 보고 급여 시스템에 저장해도 무결성 검증을 건너뛰게 된다.",
       },
     ],
     conceptStages: [
       {
         label: "00 identity",
-        relation: "CID 정본에서 bytes identity를 가져옵니다.",
+        relation: "CID를 설명한 글에서 배운 대로 바이트를 식별한다.",
         concepts: ["content-address-integrity"],
       },
       {
         label: "01 locate/fetch",
-        relation: "Provider 후보를 실제 block receipt로 바꿉니다.",
+        relation: "제공 후보에게 요청해 블록을 실제로 받았는지 확인한다.",
         concepts: [
           "kubo-provider-candidate-boundary",
           "kubo-bitswap-block-receipt",
@@ -143478,7 +143478,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 retain/release",
-        relation: "Local retention과 external access를 검증합니다.",
+        relation: "내 저장소에서 보존할 블록을 확인하고 외부 접근이 가능한지 검증한다.",
         concepts: [
           "kubo-pin-gc-retention-boundary",
           "kubo-gateway-content-verification",
@@ -143489,7 +143489,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "CID, provider record, Bitswap receipt의 성공 의미를 구분하세요.",
+          "CID와 제공자 기록, Bitswap 수신 기록으로 각각 무엇을 알 수 있을까?",
         answerChecklist: [
           "identity",
           "candidate",
@@ -143504,7 +143504,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "첫 provider timeout 뒤 올바른 retry를 설명하세요.",
+        question: "첫 제공자에게서 제한 시간 안에 답이 오지 않으면 어떻게 다시 요청할까?",
         answerChecklist: [
           "next candidate",
           "bounded timeout",
@@ -143516,7 +143516,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Bitswap block을 blockstore에 release하기 전 검사를 쓰세요.",
+        question: "Bitswap 블록을 저장하기 전에 무엇을 검사해야 할까?",
         answerChecklist: [
           "complete bytes",
           "CID recompute",
@@ -143530,21 +143530,21 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Recursive pin이 root와 child block을 보호하는 방식을 설명하세요.",
+          "재귀 고정은 어떻게 루트와 자식 블록을 보호할까?",
         answerChecklist: ["root", "DAG reachability", "protected set", "local"],
         requiredConcepts: ["kubo-pin-gc-retention-boundary"],
         sectionId: "pinning-gc",
       },
       {
         level: "basic",
-        question: "B={A,B,C,D,E}, R={A,B,C,E}에서 GC delete set을 계산하세요.",
+        question: "전체 블록 B={A,B,C,D,E}, 보호 집합 R={A,B,C,E}라면 GC로 지울 수 있는 블록은 무엇일까?",
         answerChecklist: ["B minus R", "D", "one candidate", "snapshot"],
         requiredConcepts: ["kubo-pin-gc-retention-boundary"],
         sectionId: "pinning-gc",
       },
       {
         level: "basic",
-        question: "Gateway HTTP 200과 CID integrity가 다른 이유를 설명하세요.",
+        question: "게이트웨이에서 HTTP 200을 받았는데도 왜 CID로 무결성을 확인해야 할까?",
         answerChecklist: [
           "transport status",
           "bytes",
@@ -143558,7 +143558,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Stale·offline·malicious provider를 포함한 bounded fetch retry를 설계하세요.",
+          "제공 정보가 오래됐거나 상대가 오프라인이거나 악의적인 응답을 보낸 경우에 재시도 횟수와 시간을 어떻게 제한할까?",
         answerChecklist: [
           "candidate stream",
           "timeout",
@@ -143576,7 +143576,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Shared child DAG에서 unpin 뒤에도 block이 남는 GC test를 설계하세요.",
+          "여러 루트가 자식을 공유하는 DAG에서 한 루트의 고정을 푼 뒤에도 GC가 자식 블록을 남기는지 어떻게 시험할까?",
         answerChecklist: [
           "two roots",
           "shared child",
@@ -143591,7 +143591,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Oversized gateway response와 hash mismatch를 fail-closed하는 gate를 설계하세요.",
+          "게이트웨이 응답이 너무 크거나 해시가 일치하지 않을 때 공개를 막으려면 무엇을 검사할까?",
         answerChecklist: [
           "stream limit",
           "temporary file",
@@ -143606,7 +143606,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Add→provide→fetch→verify→pin→GC survival end-to-end test를 작성하세요.",
+          "추가와 제공 공지, 수신과 검증, 고정과 GC를 차례로 거친 뒤 블록이 남는지 어떻게 시험할까?",
         answerChecklist: [
           "two nodes",
           "root CID",
@@ -143629,60 +143629,60 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Kubo v0.43.1 Bitswap wiring",
         href: "https://github.com/ipfs/kubo/blob/v0.43.1/core/node/bitswap.go",
         problem:
-          "Provider discovery와 content exchange의 성공 의미를 분리하면서 Kubo node에 조합합니다.",
+          "Kubo 노드에서 제공자를 찾는 일과 실제로 내용을 주고받는 일을 연결하고 각 단계의 성공 조건을 구분한다.",
         contribution:
-          "Provider search delay·최대 후보 수, Kubo 전용 query manager와 libp2p·HTTP Retrieval network 조합의 pinned implementation을 제공합니다.",
+          "해당 버전에서 검색 전 대기 시간과 후보 수 상한, Kubo 전용 검색 관리자와 libp2p·HTTP 수신 경로를 연결하는 코드를 확인한다.",
         assumptions:
-          "Kubo v0.43.1 node, Boxo v0.43.0과 configured routing backend를 사용합니다.",
+          "Kubo v0.43.1 노드와 Boxo v0.43.0, 설정한 라우팅 백엔드를 쓴다.",
         evidenceScope:
-          "Provider query와 retrieval network setup 경계에 한정합니다.",
+          "제공자 검색과 수신 경로 설정을 다룬다.",
         notClaim:
-          "Provider의 current possession, latency, application payload meaning을 증명하지 않습니다.",
+          "제공자가 지금 블록을 가지고 있는지, 얼마나 빨리 답할지, 응용 데이터의 의미가 무엇일지는 알 수 없다.",
         sectionId: "paper-kubo-routing-v0431",
       },
       {
         title: "Kubo v0.43.1 Provider subsystem",
         href: "https://github.com/ipfs/kubo/blob/v0.43.1/core/node/provider.go",
         problem:
-          "Local CID의 첫 provide와 reprovide 작업을 network publication lifecycle에 넣습니다.",
+          "내 노드의 CID를 처음 알리고 다시 알리는 작업이 네트워크에 어떻게 반영되는지 살펴본다.",
         contribution:
-          "StartProviding·ProvideOnce의 asynchronous queue 경계와 offline·closed 오류를 보여 줍니다.",
+          "StartProviding과 ProvideOnce가 비동기 대기열에 작업을 등록하는 과정과 오프라인이거나 기능이 닫혔을 때의 오류를 확인한다.",
         assumptions:
-          "Provider strategy와 repository, routing backend가 v0.43.1 configuration으로 동작합니다.",
+          "제공 전략과 저장소, 라우팅 백엔드는 v0.43.1 설정을 따른다.",
         evidenceScope:
-          "이 node의 provide queue 등록과 reprovide lifecycle에 한정합니다.",
+          "이 노드에서 제공 작업을 등록하고 다시 알리는 과정을 다룬다.",
         notClaim:
-          "Remote routing table의 즉시 반영이나 영구 network availability를 보장하지 않습니다.",
+          "원격 라우팅 표에 즉시 반영되거나 네트워크에서 계속 받을 수 있다는 보장은 없다.",
         sectionId: "paper-kubo-provider-v0431",
       },
       {
         title: "Kubo v0.43.1 Garbage Collection",
         href: "https://github.com/ipfs/kubo/blob/v0.43.1/gc/gc.go",
         problem:
-          "Bounded repository에서 protected DAG blocks를 보존하며 공간을 회수합니다.",
+          "공간이 한정된 저장소에서 보호하는 DAG 블록을 남기고 다른 블록을 지워 공간을 회수한다.",
         contribution:
-          "GC lock, protected key marking, raw key 비교, mark 실패 중단과 delete 실패 후 계속하는 algorithm을 제공합니다.",
+          "GC가 잠금을 걸고 보호할 키를 표시한 다음 원시 키를 비교한다. 필수 표시가 실패하면 멈추고 개별 삭제가 실패하면 다음 후보로 넘어간다.",
         assumptions:
-          "Repository lock과 pin/MFS/internal roots가 일관된 snapshot을 이룹니다.",
+          "저장소에 잠금을 걸어 고정 항목과 MFS, 내부 루트의 상태를 일관되게 읽는다고 가정한다.",
         evidenceScope:
-          "한 Kubo node의 blockstore reachability와 garbage collection에 한정합니다.",
+          "한 Kubo 노드의 블록 저장소에서 보존 루트로부터 도달할 수 있는 블록을 찾고 나머지를 정리한다.",
         notClaim:
-          "Remote replica, backup durability, regulatory retention을 보장하지 않습니다.",
+          "다른 노드의 복제본이나 백업의 내구성, 규정에 따른 보존은 따로 확인해야 한다.",
         sectionId: "paper-kubo-gc-v0431",
       },
       {
         title: "IPFS Trustless Gateway Specification (2026-03-05)",
         href: "https://specs.ipfs.tech/http-gateways/trustless-gateway/",
         problem:
-          "HTTP gateway 응답을 신뢰하지 않고 CID 뒤의 content integrity를 검증합니다.",
+          "HTTP 게이트웨이에서 받은 내용이 CID와 맞는지 직접 검증한다.",
         contribution:
-          "검증 가능한 raw block·CAR response, raw 단일-CID path와 multihash 검증 규칙을 정의합니다.",
+          "검증할 수 있는 원시 블록과 CAR 응답, 원시 블록의 단일 CID 경로와 멀티해시 검증 규칙을 정의한다.",
         assumptions:
-          "Client가 response size를 제한하고 raw block 또는 CAR를 실제로 검증합니다.",
+          "클라이언트가 응답 크기를 제한하고 원시 블록이나 CAR를 직접 검증한다고 가정한다.",
         evidenceScope:
-          "Gateway response representation의 end-to-end integrity에 한정합니다.",
+          "게이트웨이가 보낸 응답의 무결성을 최종 수신자가 확인하는 과정까지 다룬다.",
         notClaim:
-          "Content availability, application authorization, malware safety를 보장하지 않습니다.",
+          "내용을 받을 수 있는지, 응용 프로그램에서 권한이 있는지, 악성 코드가 없는지는 따로 확인한다.",
         sectionId: "paper-kubo-trustless-gateway-20260305",
       },
     ],
@@ -143690,26 +143690,26 @@ export const ARTICLE_LEARNING: Readonly<
   "p2p/libp2p-gossipsub": {
     entryLevel: true,
     entryNote:
-      "Gossip이나 mesh를 안다고 가정하지 않고 payroll-report-v1의 CID announcement 하나가 full-message와 IHAVE/IWANT 경로로 퍼지는 순서로 시작합니다.",
+      "payroll-report-v1의 CID를 담은 공지 한 건을 따라간다. 처음부터 본문을 받는 경우와 IHAVE로 ID를 듣고 IWANT로 본문을 요청하는 경우를 비교한다.",
     coreIdea:
-      "rust-libp2p v0.57.1 GossipSub은 publish admission, heartbeat mesh, lazy gossip, local peer score와 application validation을 조합하지만 file transfer·durable delivery·global reputation은 제공하지 않습니다.",
+      "rust-libp2p v0.57.1의 GossipSub은 발행 여부를 결정하고 메시를 점검하며 빠진 공지를 보완한다. 이웃 점수와 애플리케이션 검증 결과도 쓴다. 파일 전송과 영구 전달, 전체 평판 관리는 따로 필요하다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "rust-gossipsub-publish-cache-receipt",
-        role: "Publish admission·message ID·cache와 remote receipt를 구분합니다.",
+        role: "발행 수락, 메시지 ID와 캐시, 상대의 수신 확인을 구분한다.",
       },
       {
         id: "rust-gossipsub-heartbeat-mesh-maintenance",
-        role: "Heartbeat가 mesh·fanout·gossip promises를 유지하는 state transition을 설명합니다.",
+        role: "정기 점검으로 메시와 팬아웃, 공지를 보내기로 한 약속을 관리하는 과정을 살핀다.",
       },
       {
         id: "rust-gossipsub-score-threshold-action",
-        role: "Local weighted score와 configured forwarding thresholds를 연결합니다.",
+        role: "내 쪽에서 가중치를 적용한 점수와 전달 여부를 정하는 기준점을 연결한다.",
       },
       {
         id: "rust-gossipsub-validation-retry-gate",
-        role: "Accept/Reject/Ignore, bounded retry와 global rollback 한계를 분리합니다.",
+        role: "Accept와 Reject, Ignore의 차이와 재시도 한도, 이미 전달한 공지를 회수할 수 있는 범위를 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -143717,59 +143717,59 @@ export const ARTICLE_LEARNING: Readonly<
         id: "rust-gossipsub-publish-cache-receipt",
         sectionId: "publish-heartbeat",
         intuition:
-          "공지 게시함에 넣은 영수증은 모든 사람이 읽었다는 서명이 아닙니다.",
+          "공지를 게시함에 넣었다고 모두가 읽었다는 확인까지 받은 것은 아니다.",
         workedExample:
-          "기본 flood publish는 CID announcement를 eligible subscribers의 queue에 넣고 하나 이상 enqueue되면 local MessageId를 반환합니다.",
+          "기본 설정에서는 공지를 받을 자격이 있는 구독자의 대기열에 CID 공지를 넣는다. 하나 이상에 들어가면 내 쪽에서 MessageId를 돌려준다.",
         boundary:
-          "Publish success는 remote receive·durable delivery·CID integrity가 아니며 기본 message ID도 content hash가 아닙니다.",
+          "발행에 성공해도 상대가 공지를 받거나 보관했는지, CID가 맞는지는 알 수 없다. 기본 메시지 ID는 내용의 해시와 다르다.",
         counterexample:
-          "Message ID 중복 제거를 file content hash 검증으로 사용하면 서로 다른 책임이 섞입니다.",
+          "메시지 ID로 중복을 거른 뒤에도 파일 내용은 해시로 따로 확인한다.",
       },
       {
         id: "rust-gossipsub-heartbeat-mesh-maintenance",
         sectionId: "publish-heartbeat",
         intuition:
-          "정기 점검 때 이웃을 보충·정리하고 빠진 공지를 다시 요청합니다.",
+          "정기 점검 때 이웃을 보충하거나 정리하고 빠진 공지를 다시 요청한다.",
         workedExample:
-          "기본 1초 heartbeat가 mesh 3명을 목표 6명으로 보충하고 IHAVE/IWANT promise와 cache shift를 처리합니다.",
+          "기본 1초마다 이웃이 3명이면 6명까지 보충하려 한다. IHAVE와 IWANT로 한 약속을 확인하고 캐시를 한 칸씩 옮긴다.",
         boundary:
-          "Heartbeat는 consensus round나 durable queue poll이 아닙니다.",
+          "정기 점검은 합의를 위한 투표를 하거나 영구 보관 대기열을 살펴보는 절차와 다르다.",
         counterexample:
-          "Cache가 만료된 뒤 IWANT만 반복하면 원 message를 복구할 수 없습니다.",
+          "캐시에서 원문이 사라진 뒤에는 그 이웃에게 IWANT만 반복해도 원문을 다시 받을 수 없다.",
       },
       {
         id: "rust-gossipsub-score-threshold-action",
         sectionId: "peer-scoring",
         intuition:
-          "여러 행동 기록을 local 점수로 합치되 출입 기준은 운영 설정이 정합니다.",
+          "내 쪽에서 관찰한 여러 행동을 점수로 합친다. 어떤 행동을 허용할지는 운영 설정이 정한다.",
         workedExample:
-          "Topic 12→cap10, app+2, IP−3, behavior−1, slow−1이면 score 7입니다.",
-        boundary: "Score는 local observation이며 global reputation이 아닙니다.",
+          "주제 점수 12에 상한 10을 적용한다. 앱 점수 +2, IP −3, 행동 −1, 지연 −1을 더하면 7점이다.",
+        boundary: "점수는 각 노드가 관찰한 값이다. 모든 노드에서 같은 평판이 나오지는 않는다.",
         counterexample:
-          "Score 7을 보편 good threshold로 쓰면 deployment의 publish·gossip·graylist 설정을 무시합니다.",
+          "7점만 보고 평가하면 현재 발행과 전파, 제한 목록에 각각 적용한 기준을 놓친다.",
       },
       {
         id: "rust-gossipsub-validation-retry-gate",
         sectionId: "release",
         intuition:
-          "받은 공지를 검사한 뒤 전달 여부를 고르지만 이미 퍼진 공지를 전 세계에서 지울 수는 없습니다.",
+          "공지를 검사한 뒤 전달 여부를 정한다. 이미 퍼진 공지를 모든 곳에서 지울 수는 없다.",
         workedExample:
-          "Invalid signature는 Reject하고 application state에 반영하지 않으며 missing gossip promise만 bounded retry합니다.",
+          "서명이 잘못된 공지는 거부하고 업무에 반영하지 않는다. 보내기로 약속한 공지가 빠진 경우에만 제한된 횟수로 다시 요청한다.",
         boundary:
-          "Reject는 global rollback이나 exactly-once delivery가 아닙니다.",
+          "Reject로 거부해도 이미 처리한 일을 모두 되돌리거나 정확히 한 번의 전달을 보장할 수 없다.",
         counterexample:
-          "검증 전에 업무 state를 갱신한 뒤 reject해도 자동 되돌아간다고 보면 side effect가 남습니다.",
+          "검증 전에 업무 기록을 바꾸면 나중에 공지를 거부해도 먼저 바꾼 내용이 남는다.",
       },
     ],
     conceptStages: [
       {
         label: "00 announce",
-        relation: "CID integrity와 generic dual path를 재사용합니다.",
+        relation: "CID로 무결성을 확인하는 법과 공지가 퍼지는 두 경로를 살펴본다.",
         concepts: ["content-address-integrity", "gossipsub-dual-path"],
       },
       {
         label: "01 maintain",
-        relation: "Publish cache와 heartbeat state를 연결합니다.",
+        relation: "발행 캐시의 상태와 정기 점검을 연결한다.",
         concepts: [
           "rust-gossipsub-publish-cache-receipt",
           "rust-gossipsub-heartbeat-mesh-maintenance",
@@ -143777,7 +143777,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 gate",
-        relation: "Score와 validation action으로 release합니다.",
+        relation: "이웃의 점수와 검증 결과에 따라 전달 여부를 정한다.",
         concepts: [
           "rust-gossipsub-score-threshold-action",
           "rust-gossipsub-validation-retry-gate",
@@ -143788,7 +143788,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Payroll file bytes 대신 CID announcement를 gossip하는 이유를 설명하세요.",
+          "급여 보고서 바이트를 직접 퍼뜨리지 않고 CID가 든 공지를 보내는 이유는 무엇인가?",
         answerChecklist: [
           "small metadata",
           "CID",
@@ -143800,7 +143800,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Mesh full-message와 IHAVE/IWANT 경로를 구분하세요.",
+        question: "메시에서 본문을 전달하는 경로와 IHAVE, IWANT로 주고받는 경로는 어떻게 다른가?",
         answerChecklist: [
           "mesh",
           "full message",
@@ -143814,7 +143814,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Publish success가 모든 subscriber receipt가 아닌 이유를 설명하세요.",
+          "발행에 성공해도 모든 구독자의 수신을 확인할 수 없는 이유는 무엇인가?",
         answerChecklist: [
           "local admission",
           "cache",
@@ -143826,7 +143826,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Heartbeat가 관리하는 mesh·fanout·cache state를 쓰세요.",
+        question: "정기 점검은 메시와 팬아웃, 캐시의 어떤 상태를 관리하는가?",
         answerChecklist: [
           "GRAFT",
           "PRUNE",
@@ -143840,7 +143840,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Topic 12 cap10, app+2, IP−3, behavior−1, slow−1의 score를 계산하세요.",
+          "주제 점수 12, 상한 10, 앱 +2, IP −3, 행동 −1, 지연 −1일 때 최종 점수는 얼마인가?",
         answerChecklist: ["cap 10", "10+2-3-1-1", "7", "threshold separate"],
         requiredConcepts: ["rust-gossipsub-score-threshold-action"],
         sectionId: "peer-scoring",
@@ -143848,7 +143848,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Strict wire validation과 manual Accept·Reject·Ignore의 forwarding·penalty 차이를 설명하세요.",
+          "Strict와 수동 검증에서 Accept, Reject, Ignore에 따라 전달과 감점이 어떻게 달라지는가?",
         answerChecklist: [
           "strict signature identity",
           "accept forward",
@@ -143862,7 +143862,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "IHAVE 뒤 IWANT response가 없는 promise failure test를 설계하세요.",
+          "IHAVE를 보고 IWANT를 보냈는데 답이 없을 때 약속을 지키지 못한 것으로 처리하는지 어떻게 시험할까?",
         answerChecklist: [
           "promise",
           "deadline",
@@ -143877,7 +143877,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Peer score false positive가 mesh partition을 만드는 반례와 tuning test를 설계하세요.",
+          "정상 이웃도 점수 때문에 잘못 배제돼 메시가 갈라지는 경우를 어떻게 확인하고 설정을 조정할까?",
         answerChecklist: [
           "topology",
           "honest slow peers",
@@ -143892,7 +143892,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Delayed validation과 이미 forwarded된 message의 rollback 한계를 설명하세요.",
+          "검증이 늦어질 때 이미 전달된 공지를 어디까지 되돌릴 수 있는가?",
         answerChecklist: [
           "strict validation",
           "deadline",
@@ -143906,7 +143906,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Duplicate·invalid signature·cache expiry·mesh churn release suite를 설계하세요.",
+          "중복과 잘못된 서명, 캐시 만료와 이웃 교체를 배포 전에 각각 어떻게 확인할까?",
         answerChecklist: [
           "message IDs",
           "validation",
@@ -143928,45 +143928,45 @@ export const ARTICLE_LEARNING: Readonly<
         title: "rust-libp2p v0.57.1 GossipSub Behaviour · commit 2fed78f",
         href: "https://github.com/libp2p/rust-libp2p/blob/2fed78f/protocols/gossipsub/src/behaviour.rs",
         problem:
-          "Bounded local state로 publish와 mesh/gossip dissemination을 수행합니다.",
+          "내 쪽에서 보관할 상태에 한도를 두고 메시와 다른 이웃에게 공지를 전한다.",
         contribution:
-          "Message transform·ID·cache, flood/mesh/fanout recipient selection과 heartbeat maintenance의 pinned source를 제공합니다.",
+          "전송 변환, ID와 캐시, 전체 발행과 메시 및 팬아웃에서의 대상 선택, 정기 점검을 구현한다.",
         assumptions:
-          "rust-libp2p v0.57.1·libp2p-gossipsub 0.50.0 Behaviour와 configured parameters를 사용합니다.",
+          "rust-libp2p v0.57.1과 libp2p-gossipsub 0.50.0의 Behaviour 및 설정값을 전제로 한다.",
         evidenceScope:
-          "한 node의 publish admission, duplicate cache와 control-message generation에 한정합니다.",
+          "한 노드의 발행 수락과 중복 캐시, 제어 메시지 생성까지 다룬다.",
         notClaim:
-          "모든 subscriber 수신, durable delivery, payload availability를 보장하지 않습니다.",
+          "모든 구독자의 수신, 지속적인 전달과 파일 제공 여부를 보장하지 않는다.",
         sectionId: "paper-rust-gossipsub-behaviour-0571",
       },
       {
         title: "libp2p-gossipsub 0.50.0 Peer Score · commit 2fed78f",
         href: "https://github.com/libp2p/rust-libp2p/blob/2fed78f/protocols/gossipsub/src/peer_score.rs",
         problem:
-          "Spam과 under-delivery peer 영향을 줄이며 useful mesh를 유지합니다.",
+          "원치 않는 공지와 전달 부족의 영향을 줄여 유용한 이웃 관계를 유지한다.",
         contribution:
-          "Topic cap, application/IP/behavior/slow-peer terms와 decay state의 implementation을 제공합니다.",
+          "주제 점수 상한과 앱, IP, 행동, 처리 지연에 따른 항목 및 감쇠를 구현한다.",
         assumptions:
-          "Topology와 threat model에 맞춘 weights, caps와 action thresholds를 운영자가 검증합니다.",
+          "운영자가 네트워크 구조와 위험에 맞춰 가중치와 상한, 동작별 기준점을 검증한다.",
         evidenceScope:
-          "Node-local peer observations의 weighted score transition에 한정합니다.",
+          "한 노드에서 관찰한 값으로 이웃의 점수가 바뀌는 과정이다.",
         notClaim:
-          "보편적인 safe parameters, global reputation, Byzantine consensus를 제공하지 않습니다.",
+          "어디서나 안전한 설정값이나 전체 평판, 비잔틴 합의를 제공하지 않는다.",
         sectionId: "paper-rust-gossipsub-score-0571",
       },
       {
         title: "libp2p-gossipsub 0.50.0 Config · commit 2fed78f",
         href: "https://github.com/libp2p/rust-libp2p/blob/2fed78f/protocols/gossipsub/src/config.rs",
         problem:
-          "Validation, heartbeat, cache와 retry의 시간·용량 경계를 구성합니다.",
+          "검증과 정기 점검, 캐시와 재시도의 시간 및 용량을 정한다.",
         contribution:
-          "Mesh 6/5/12, heartbeat·cache·IWANT·queue·validation의 versioned configuration surface를 제공합니다.",
+          "메시 인원 6, 5, 12와 점검, 캐시, IWANT, 대기열, 검증에 쓰는 버전별 설정을 제공한다.",
         assumptions:
-          "Application이 deadline 안에 validation result를 Behaviour에 보고합니다.",
+          "애플리케이션이 제한 시간 안에 검증 결과를 Behaviour에 알려야 한다.",
         evidenceScope:
-          "Local forwarding gate, retry bookkeeping과 configuration validation에 한정합니다.",
+          "내 쪽의 전달 여부 판단과 재시도 기록, 설정 검증을 다룬다.",
         notClaim:
-          "Global rollback, exactly-once processing, permanent message retention을 보장하지 않습니다.",
+          "모든 노드에서 처리 결과를 되돌리거나 정확히 한 번 처리하거나 영구 보관하는 기능을 보장하지 않는다.",
         sectionId: "paper-rust-gossipsub-config-0571",
       },
     ],
@@ -143974,26 +143974,26 @@ export const ARTICLE_LEARNING: Readonly<
   "p2p/libp2p-quic": {
     entryLevel: true,
     entryNote:
-      "UDP, TLS, stream을 안다고 가정하지 않고 provider multiaddr에서 PeerId 인증, stream 요청과 CID 검증으로 이어지는 한 trace로 설명합니다.",
+      "제공자 주소를 읽고 PeerId를 인증한 뒤 스트림으로 데이터를 요청해 CID로 검증한다. UDP와 TLS, 스트림의 역할을 이 과정에서 살펴본다.",
     coreIdea:
-      "rust-libp2p v0.57.1 QUIC transport는 TLS certificate의 실제 PeerId와 native bidirectional streams를 제공하며 socket reuse hole punch를 시도하지만 target-peer 확인·protocol authorization·content verification은 상위 계층에 남깁니다.",
+      "rust-libp2p v0.57.1의 QUIC은 TLS 인증서로 확인한 실제 PeerId와 자체 양방향 스트림을 제공한다. 소켓을 재사용해 직접 연결도 시도한다. 요청한 상대인지 대조하고 권한과 내용을 확인하는 일은 상위 계층이 맡는다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "rust-libp2p-quic-peerid-tls-binding",
-        role: "TLS certificate의 observed PeerId와 주소의 target PeerId를 서로 다른 값으로 추적합니다.",
+        role: "TLS 인증서에서 확인한 실제 PeerId와 주소에서 기대한 PeerId를 따로 기록한다.",
       },
       {
         id: "rust-libp2p-quic-native-stream-mux",
-        role: "Noise/Yamux 없이 QUIC connection과 bidirectional streams를 사용합니다.",
+        role: "QUIC 연결에서 양방향 스트림을 열 때 Noise와 Yamux를 덧붙이지 않는다.",
       },
       {
         id: "rust-libp2p-quic-socket-reuse-holepunch",
-        role: "Listening UDP socket reuse와 bounded hole-punch attempt를 설명합니다.",
+        role: "수신 중인 UDP 소켓을 재사용해 정해진 시간 안에 직접 연결을 시도하는 방법을 살펴본다.",
       },
       {
         id: "rust-libp2p-quic-stream-release-gate",
-        role: "Flow-control stall, stream reset, connection close와 CID release를 분리합니다.",
+        role: "전송 허용량 소진과 스트림 초기화, 연결 종료, CID 검증 뒤 내용 공개를 각각 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -144001,60 +144001,60 @@ export const ARTICLE_LEARNING: Readonly<
         id: "rust-libp2p-quic-peerid-tls-binding",
         sectionId: "identity-stream",
         intuition:
-          "주소록의 상대 이름과 실제 보안 신분증이 같은지 통화 전에 확인합니다.",
+          "주소록에 적힌 이름과 실제로 제시한 신분증이 같은지 대조하는 셈이다.",
         workedExample:
-          "Transport가 certificate에서 observed PeerId를 반환하면 Swarm·dial owner가 multiaddr target Bob과 비교해 mismatch를 release하지 않습니다.",
+          "전송 계층이 인증서에서 얻은 실제 PeerId를 돌려주면 연결을 관리하는 Swarm이 밥의 ID와 비교한다. 다르면 요청한 연결로 넘기지 않는다.",
         boundary:
-          "Peer identity authentication은 payload authorization이나 possession proof가 아닙니다.",
+          "신원을 확인해도 상대가 데이터를 가졌는지, 그 데이터를 이용할 권한이 있는지는 알 수 없다.",
         counterexample:
-          "일반 dial branch가 expected suffix를 내부에서 hard-fail한다고 가정하거나 IP·port만 맞다는 이유로 다른 PeerId connection을 release하면 owner 경계가 사라집니다.",
+          "일반 연결 단계에서 주소의 ID를 이미 확인했다고 가정하지 않는다. IP와 포트가 맞아도 PeerId가 다르면 요청한 연결로 넘길 수 없다.",
       },
       {
         id: "rust-libp2p-quic-native-stream-mux",
         sectionId: "identity-stream",
         intuition:
-          "QUIC은 잠금 봉투와 여러 대화 줄을 한 transport 안에 함께 제공합니다.",
+          "QUIC은 통신 내용을 보호하고 여러 대화가 동시에 오갈 통로를 제공한다.",
         workedExample:
-          "한 connection에서 payroll request와 metadata request를 서로 다른 bidirectional stream으로 엽니다.",
+          "한 연결에서 급여 보고서 요청과 부가 정보 요청에 양방향 스트림을 따로 연다.",
         boundary:
-          "QUIC path에 Noise와 Yamux를 다시 겹치지 않지만 상위 protocol negotiation은 남습니다.",
+          "QUIC에 Noise와 Yamux를 다시 올리지 않아도 스트림의 응용 프로토콜은 따로 정해야 한다.",
         counterexample:
-          "Stream open을 remote handler success로 보면 reset·timeout과 application reject를 놓칩니다.",
+          "스트림을 연 뒤에도 초기화되거나 시간이 초과되거나 상대가 요청을 거부할 수 있다.",
       },
       {
         id: "rust-libp2p-quic-socket-reuse-holepunch",
         sectionId: "hole-punching",
         intuition:
-          "이미 열린 현관 번호를 양쪽이 동시에 두드려 NAT mapping을 재사용합니다.",
+          "이미 열어 둔 포트로 양쪽이 동시에 연락해 NAT의 주소 대응을 재사용한다.",
         workedExample:
-          "Listener UDP socket과 expected PeerId로 한 in-progress attempt를 만들고 timeout 뒤 fallback합니다.",
+          "수신 중인 UDP 소켓과 기대한 PeerId로 한 번에 한 건만 시도하고 시간이 초과되면 다른 경로로 바꾼다.",
         boundary:
-          "Socket reuse는 symmetric NAT까지 direct 연결을 보장하지 않습니다.",
+          "소켓을 다시 써도 대칭형 NAT에서 직접 연결할 수 있다는 보장은 없다.",
         counterexample:
-          "주소마다 무한 concurrent attempt를 만들면 port/state exhaustion이 발생합니다.",
+          "주소마다 동시에 진행할 시도 수를 제한해 포트와 상태를 관리할 자원을 남겨 둔다.",
       },
       {
         id: "rust-libp2p-quic-stream-release-gate",
         sectionId: "release",
         intuition:
-          "한 줄의 여유, 건물 전체 여유, 도로 혼잡 중 가장 좁은 곳이 현재 전송량을 제한합니다.",
+          "스트림과 연결, 네트워크에 남은 여유 중 가장 작은 값이 지금 더 보낼 수 있는 양을 정한다.",
         workedExample:
-          "64/256/96KiB의 effective window는 64KiB이며 CID 검증 뒤에만 file을 publish합니다.",
+          "세 한도가 각각 64, 256, 96 KiB라면 지금은 64 KiB까지 더 보낼 수 있다. 받은 파일은 CID를 검증한 뒤에만 공개한다.",
         boundary:
-          "Flow-control 가능 byte는 durable application receipt가 아닙니다.",
+          "더 보낼 수 있는 양만 보고 상대 애플리케이션이 저장을 마쳤는지 판단할 수 없다.",
         counterexample:
-          "Connection close를 한 stream reset처럼 retry하면 sibling requests의 partial state를 놓칩니다.",
+          "연결 종료를 스트림 하나의 초기화처럼 처리하고 재시도하면 다른 요청의 미완료 상태를 놓친다.",
       },
     ],
     conceptStages: [
       {
         label: "00 locate",
-        relation: "Provider routing이 peer multiaddr를 제공합니다.",
+        relation: "제공자를 찾으면 해당 상대의 주소인 multiaddr를 얻는다.",
         concepts: ["kademlia-xor-distance"],
       },
       {
         label: "01 secure/mux",
-        relation: "Peer identity와 native streams를 연결합니다.",
+        relation: "상대를 인증한 뒤 QUIC 자체 스트림을 연다.",
         concepts: [
           "rust-libp2p-quic-peerid-tls-binding",
           "rust-libp2p-quic-native-stream-mux",
@@ -144062,7 +144062,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 recover/release",
-        relation: "Hole punch와 stream failure 뒤 CID를 검증합니다.",
+        relation: "직접 연결과 스트림 처리의 결과를 구분하고 마지막에 CID를 검증한다.",
         concepts: [
           "rust-libp2p-quic-socket-reuse-holepunch",
           "rust-libp2p-quic-stream-release-gate",
@@ -144072,7 +144072,7 @@ export const ARTICLE_LEARNING: Readonly<
     exercises: [
       {
         level: "basic",
-        question: "TCP+Noise+Yamux와 QUIC stack의 책임 배치를 비교하세요.",
+        question: "TCP에 Noise와 Yamux를 더한 구성과 QUIC에서는 각각 어느 계층이 인증과 다중화를 맡는가?",
         answerChecklist: [
           "TCP bytes",
           "Noise identity",
@@ -144086,7 +144086,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "QUIC multiaddr의 target PeerId와 TLS certificate의 observed PeerId를 어디서 비교해야 하는지 설명하세요.",
+          "QUIC 주소에서 기대한 PeerId와 TLS 인증서로 확인한 실제 PeerId는 어디서 비교해야 하는가?",
         answerChecklist: [
           "address",
           "expected identity",
@@ -144099,7 +144099,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Stream open과 application request 성공을 구분하세요.",
+        question: "스트림이 열린 뒤 애플리케이션 요청이 성공하기까지 무엇이 더 필요한가?",
         answerChecklist: [
           "bidirectional stream",
           "protocol negotiation",
@@ -144113,14 +144113,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Hole punch에 listener socket과 expected PeerId가 필요한 이유를 설명하세요.",
+          "직접 연결을 시도할 때 수신 소켓과 기대한 PeerId가 필요한 이유는 무엇인가?",
         answerChecklist: ["NAT mapping", "reuse", "identity", "coordination"],
         requiredConcepts: ["rust-libp2p-quic-socket-reuse-holepunch"],
         sectionId: "hole-punching",
       },
       {
         level: "basic",
-        question: "64/256/96KiB window의 effective limit를 계산하세요.",
+        question: "세 한도가 각각 64, 256, 96 KiB라면 지금 더 보낼 수 있는 양은 얼마인가?",
         answerChecklist: [
           "minimum",
           "64KiB",
@@ -144133,7 +144133,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "QUIC authentication 뒤 payroll block에 CID 검증이 남는 이유를 설명하세요.",
+          "QUIC이 상대를 인증한 뒤에도 급여 보고서 블록의 CID를 확인해야 하는 이유는 무엇인가?",
         answerChecklist: [
           "peer identity",
           "bytes identity",
@@ -144150,7 +144150,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "PeerId mismatch를 fail-closed하고 fallback하지 않는 test를 설계하세요.",
+          "PeerId가 다르면 연결을 거부하고 다른 경로로도 그 연결을 받아들이지 않는지 어떻게 시험할까?",
         answerChecklist: [
           "expected",
           "observed",
@@ -144165,7 +144165,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Hole-punch timeout·attempt dedup·relay fallback state machine을 설계하세요.",
+          "직접 연결을 시도할 때 중복을 막고 시간 초과 뒤 중계로 넘어가는 과정을 어떤 상태로 나눌까?",
         answerChecklist: [
           "socket",
           "attempt key",
@@ -144181,7 +144181,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Stream reset과 connection close가 sibling requests에 미치는 차이를 시험하세요.",
+          "스트림 초기화와 연결 종료가 다른 요청에 미치는 영향을 어떻게 구분해 시험할까?",
         answerChecklist: [
           "one stream",
           "siblings survive",
@@ -144195,7 +144195,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Provider multiaddr→QUIC→protocol→CID verify release receipt를 설계하세요.",
+          "제공자 주소를 얻어 QUIC 연결과 프로토콜 협상을 거친 뒤 CID까지 확인했다는 기록에는 무엇이 들어가야 할까?",
         answerChecklist: [
           "provider source",
           "multiaddr",
@@ -144217,45 +144217,45 @@ export const ARTICLE_LEARNING: Readonly<
         title: "rust-libp2p v0.57.1 QUIC Transport",
         href: "https://github.com/libp2p/rust-libp2p/tree/2fed78f/transports/quic/src",
         problem:
-          "QUIC multiaddr를 authenticated libp2p peer connection으로 바꿉니다.",
+          "QUIC 주소에서 상대를 인증한 libp2p 연결을 만든다.",
         contribution:
-          "Address parsing, endpoint 선택, TLS certificate PeerId 추출과 transport output의 pinned source를 제공합니다.",
+          "주소를 해석하고 통신 지점을 고른 뒤 TLS 인증서에서 PeerId를 얻어 연결과 함께 넘기는 구현이다.",
         assumptions:
-          "rust-libp2p v0.57.1·libp2p-quic 0.14.0 config와 compatible remote certificate identity를 사용합니다.",
+          "rust-libp2p v0.57.1과 libp2p-quic 0.14.0 설정, 호환되는 상대 인증서를 전제로 한다.",
         evidenceScope:
-          "Dial/listen setup, remote PeerId binding과 connection establishment에 한정합니다.",
+          "연결 요청과 수신 준비, 실제 상대의 신원 확인과 연결 성립을 다룬다.",
         notClaim:
-          "Application authorization, content availability, payload integrity를 보장하지 않습니다.",
+          "애플리케이션 권한과 내용 제공 가능 여부, 받은 데이터의 무결성은 따로 검증한다.",
         sectionId: "paper-rust-libp2p-quic-transport-0571",
       },
       {
         title: "rust-libp2p v0.57.1 QUIC Stream",
         href: "https://github.com/libp2p/rust-libp2p/tree/2fed78f/transports/quic/src/connection",
         problem:
-          "한 QUIC connection에서 독립적인 libp2p byte streams를 제공합니다.",
+          "QUIC 연결 하나에서 독립적인 libp2p 바이트 스트림을 제공한다.",
         contribution:
-          "Bidirectional stream open, read/write, reset와 close mapping의 adapter를 구현합니다.",
+          "양방향 스트림을 열고 읽고 쓰는 동작, 초기화와 종료를 연결하는 어댑터를 구현한다.",
         assumptions:
-          "Handshake 완료 connection과 available stream/connection flow-control credit가 있습니다.",
+          "핸드셰이크를 마쳤고 스트림과 연결에 보낼 여유가 남아 있어야 한다.",
         evidenceScope:
-          "Local stream API와 QUIC stream lifecycle mapping에 한정합니다.",
+          "내 쪽의 스트림 API와 QUIC 스트림 상태를 대응시키는 절차를 다룬다.",
         notClaim:
-          "Remote handler 처리, exactly-once request, durable acknowledgement를 제공하지 않습니다.",
+          "상대의 처리 성공과 정확히 한 번의 실행, 영구 저장 확인을 보장하지 않는다.",
         sectionId: "paper-rust-libp2p-quic-stream-0571",
       },
       {
         title: "rust-libp2p v0.57.1 QUIC Hole Punching",
         href: "https://github.com/libp2p/rust-libp2p/tree/2fed78f/transports/quic/src",
         problem:
-          "NAT 뒤 peers가 기존 UDP mapping으로 direct QUIC handshake를 시도합니다.",
+          "NAT 뒤에 있는 두 기기가 기존 UDP 주소 대응으로 직접 QUIC 연결을 시도한다.",
         contribution:
-          "Eligible socket reuse, in-progress attempt dedup, 64-byte randomized UDP punch와 timeout race를 제공합니다.",
+          "조건에 맞는 소켓을 재사용하고 진행 중인 시도의 중복을 막는다. 임의의 64바이트를 UDP로 보내는 동안 제한 시간을 적용한다.",
         assumptions:
-          "양쪽 address coordination, expected PeerId와 reusable listening endpoint가 있습니다.",
+          "양쪽이 주소를 맞췄고 기대한 PeerId와 재사용할 수신 지점이 있어야 한다.",
         evidenceScope:
-          "한 node의 simultaneous direct dial orchestration과 failure cleanup에 한정합니다.",
+          "한 노드에서 동시 연결 시도를 관리하고 실패 뒤 정리하는 과정까지 다룬다.",
         notClaim:
-          "모든 NAT에서 direct reachability나 relay 없는 liveness를 보장하지 않습니다.",
+          "모든 NAT에서 직접 닿거나 중계 없이 연결을 유지한다는 보장은 없다.",
         sectionId: "paper-rust-libp2p-quic-holepunch-0571",
       },
     ],
@@ -149682,26 +149682,26 @@ export const ARTICLE_LEARNING: Readonly<
   "p2p/libp2p-yamux": {
     entryLevel: true,
     entryNote:
-      "TCP와 Noise가 만든 한 connection에서 느린 payroll stream과 작은 receipt stream이 갈라지는 장면부터 시작합니다.",
+      "TCP와 Noise로 보호한 연결 하나에서 보고서를 천천히 보내는 스트림과 작은 확인 응답을 주고받는 스트림이 나뉜다.",
     coreIdea:
-      "rust-libp2p Yamux는 한 connection의 stream별 credit를 격리하지만 poll loop와 TCP socket은 공유하며, bounded inbound queue·failure scope·application receipt를 별도 경계로 관리합니다.",
+      "rust-libp2p의 Yamux는 전송 허용량을 스트림별로 관리한다. 스트림들은 처리 루프와 TCP 소켓을 공유한다. 수신 대기열의 한도와 실패 범위, 애플리케이션의 확인 응답은 각각 따로 관리한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "rust-libp2p-yamux-upgrade-version-boundary",
-        role: "고정 wire protocol ID와 현재 단일 rust-yamux 0.14 adapter의 구현 설정을 구분합니다.",
+        role: "전송할 때 합의하는 프로토콜 ID와 이 구현이 쓰는 rust-yamux 0.14 어댑터 하나의 설정을 구분한다.",
       },
       {
         id: "rust-libp2p-yamux-inbound-buffer-backpressure",
-        role: "Slow handler 앞에서 inbound stream 수를 제한하는 local 경계를 설명합니다.",
+        role: "처리하는 쪽이 느릴 때 수신 스트림 수를 어떻게 제한하는지 알아본다.",
       },
       {
         id: "rust-libp2p-yamux-stream-credit-lifecycle",
-        role: "DATA와 WINDOW_UPDATE가 stream별 전송 가능량을 바꾸는 과정을 계산합니다.",
+        role: "DATA와 WINDOW_UPDATE에 따라 스트림마다 더 보낼 수 있는 양이 어떻게 달라지는지 계산한다.",
       },
       {
         id: "rust-libp2p-yamux-stream-connection-failure-scope",
-        role: "Stream reset과 connection close의 cleanup·retry 범위를 분리합니다.",
+        role: "스트림 초기화와 연결 종료 때 정리하거나 다시 시도할 범위를 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -149709,55 +149709,55 @@ export const ARTICLE_LEARNING: Readonly<
         id: "rust-libp2p-yamux-upgrade-version-boundary",
         sectionId: "stream-open",
         intuition:
-          "문에 적힌 /yamux/1.0.0과 그 문을 처리하는 library release는 서로 다른 표지입니다.",
+          "두 기기가 합의하는 규칙의 이름인 /yamux/1.0.0과 그 규칙을 처리하는 라이브러리 버전은 다르다.",
         workedExample:
-          "libp2p-yamux 0.48.0은 /yamux/1.0.0 하나를 협상하고 rust-yamux 0.14.0 adapter 하나를 사용합니다.",
+          "libp2p-yamux 0.48.0은 /yamux/1.0.0 하나를 협상하고 rust-yamux 0.14.0 어댑터 하나를 쓴다.",
         boundary:
-          "이 사실은 rust-libp2p v0.57.1·libp2p-yamux 0.48.0 source에 귀속하며 future release의 영구 정책이 아닙니다.",
+          "rust-libp2p v0.57.1과 libp2p-yamux 0.48.0의 동작이다. 이후 버전에서는 달라질 수 있다.",
         counterexample:
-          "Crate version 0.48.0이나 0.14.0을 remote와 협상하는 wire protocol ID로 읽으면 틀립니다.",
+          "크레이트 버전 0.48.0과 0.14.0을 상대와 협상하는 프로토콜 ID로 쓰지 않는다.",
       },
       {
         id: "rust-libp2p-yamux-inbound-buffer-backpressure",
         sectionId: "connection-poll",
         intuition:
-          "Application이 늦게 받아 가더라도 발견된 inbound streams를 무한히 쌓지 않는 대기실입니다.",
+          "애플리케이션이 늦게 받아 가도 새로 발견한 수신 스트림을 한없이 쌓아 두지 않도록 대기열에 한도를 둔다.",
         workedExample:
-          "Pinned wrapper는 256개가 이미 buffered된 때 새 inbound stream을 drop/reset해 connection memory 증가를 제한합니다.",
+          "이 버전의 어댑터는 이미 256개를 보관 중이면 새 수신 스트림을 버리거나 초기화해 연결의 메모리 사용량을 제한한다.",
         boundary:
-          "256은 current source constant일 뿐 처리량 SLA나 remote delivery 보장 수치가 아닙니다.",
+          "256개는 이 구현이 정한 수다. 처리량이나 상대에게 전달된 수를 보장하지 않는다.",
         counterexample:
-          "Queue에 들어간 stream 수를 remote application이 처리 완료한 stream 수로 세면 local admission과 end-to-end receipt가 섞입니다.",
+          "내 대기열에 들어온 수와 상대 애플리케이션이 처리를 마친 수를 따로 센다.",
       },
       {
         id: "rust-libp2p-yamux-stream-credit-lifecycle",
         sectionId: "stream-credit",
         intuition:
-          "각 stream은 독립된 byte 쿠폰을 쓰며 receiver가 읽어야 쿠폰이 다시 돌아옵니다.",
+          "스트림마다 따로 정한 허용량을 쓰고 받는 쪽에서 읽어야 다시 보낼 여유가 생긴다.",
         workedExample:
-          "256 KiB 창에 200 KiB가 도착하고 application이 136 KiB를 읽으면 half-window 문턱을 넘어 136 KiB update를 보냅니다.",
+          "256 KiB 창에 200 KiB가 도착한 뒤 애플리케이션이 136 KiB를 읽으면 최대 창의 절반을 넘는다. 136 KiB를 더 허용하는 갱신을 보낸다.",
         boundary:
-          "Credit는 해당 stream의 sender admission이며 shared TCP socket·connection poll·durable storage와 별도입니다.",
+          "스트림의 허용량은 보내도 되는 양이다. 공유 TCP 소켓과 연결 처리, 영구 저장은 따로 확인해야 한다.",
         counterexample:
-          "한 stream의 credit가 0이라고 sibling도 반드시 멈춘다고 결론 내리면 stream별 창과 shared socket 정체가 섞입니다.",
+          "한 스트림의 허용량이 0이어도 공유 소켓이 정상이고 다른 스트림에 여유가 있으면 그 스트림은 진행할 수 있다.",
       },
       {
         id: "rust-libp2p-yamux-stream-connection-failure-scope",
         sectionId: "release",
         intuition:
-          "한 객실의 문을 닫는 reset과 건물 전체를 닫는 connection failure의 영향을 나눕니다.",
+          "방 하나의 문이 닫히는 경우와 건물 전체가 닫히는 경우처럼 스트림 초기화와 연결 실패의 영향을 구분한다.",
         workedExample:
-          "Piece stream reset은 해당 partial range만 지우지만 GO_AWAY나 I/O failure는 sibling in-flight streams도 재분류합니다.",
+          "조각을 받던 스트림이 초기화되면 그 구간의 불완전한 데이터만 지운다. GO_AWAY나 입출력 오류가 나면 같은 연결의 다른 요청도 다시 분류한다.",
         boundary:
-          "재시도 가능성은 application request의 idempotency·deadline·content digest 정책까지 함께 확인해야 합니다.",
+          "다시 시도하기 전에 요청을 반복해도 결과가 같은지, 기한이 남았는지, 내용 요약값을 어떻게 확인할지 살핀다.",
         counterexample:
-          "Stream flush 성공을 Bob의 저장 완료 receipt로 간주하면 reset 직후 사라진 payload를 성공으로 기록하게 됩니다.",
+          "내 쪽의 flush 성공을 밥의 저장 확인으로 간주하면 초기화 직후 사라진 데이터까지 성공으로 기록하게 된다.",
       },
     ],
     conceptStages: [
       {
         label: "00 connection",
-        relation: "TCP·Noise upgrade와 substream protocol 정본을 재사용합니다.",
+        relation: "TCP 연결 위에 Noise를 더하고 하위 스트림의 프로토콜을 고르는 절차를 다시 쓴다.",
         concepts: [
           "libp2p-connection-upgrade-pipeline",
           "libp2p-noise-identity-binding",
@@ -149766,7 +149766,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "01 mux",
-        relation: "Wire ID·현재 adapter와 inbound admission 경계를 고정합니다.",
+        relation: "협상할 ID와 어댑터 버전, 수신 스트림을 받아들일 한도를 구분한다.",
         concepts: [
           "rust-libp2p-yamux-upgrade-version-boundary",
           "rust-libp2p-yamux-inbound-buffer-backpressure",
@@ -149774,13 +149774,13 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 flow",
-        relation: "Stream별 credit와 shared connection 병목을 함께 구분합니다.",
+        relation: "스트림별 여유와 공유 연결의 병목을 따로 살핀다.",
         concepts: ["rust-libp2p-yamux-stream-credit-lifecycle"],
       },
       {
         label: "03 release",
         relation:
-          "Reset·close의 failure scope 뒤 artifact receipt를 검사합니다.",
+          "초기화와 종료가 미친 범위를 확인한 뒤 파일의 수신 결과를 점검한다.",
         concepts: ["rust-libp2p-yamux-stream-connection-failure-scope"],
       },
     ],
@@ -149788,7 +149788,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "payroll artifact 전송에서 TCP·Noise·Yamux가 각각 맡는 책임을 구분해 설명하세요.",
+          "보고서를 보낼 때 TCP와 Noise, Yamux는 각각 무엇을 맡는가?",
         answerChecklist: [
           "TCP byte connection",
           "Noise PeerId/session",
@@ -149804,7 +149804,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Yamux stream ID와 application protocol 협상이 왜 별도 단계인지 설명하세요.",
+          "Yamux 스트림에 번호를 붙인 뒤에도 응용 프로토콜을 따로 협상하는 이유는 무엇인가?",
         answerChecklist: [
           "stream identity",
           "protocol negotiation",
@@ -149820,7 +149820,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "256 KiB window에서 200 KiB를 받고 72 KiB만 읽었을 때 update 후보와 전송 여부를 계산하세요.",
+          "256 KiB 창으로 200 KiB를 받고 72 KiB만 읽었다. 갱신 후보는 얼마이고 지금 갱신을 보내는가?",
         answerChecklist: [
           "56 KiB remaining",
           "128 KiB buffer",
@@ -149834,7 +149834,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "OnRead window update가 slow reader를 해당 stream의 sender backpressure로 바꾸면서 sibling stream은 진행할 수 있는 이유를 설명하세요.",
+          "읽은 양을 기준으로 창을 갱신하면 느리게 읽는 스트림의 송신은 줄고 다른 스트림은 계속 진행할 수 있다. 왜 그런가?",
         answerChecklist: [
           "application read",
           "window update",
@@ -149847,7 +149847,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "rust-yamux 0.14.0 crate version과 /yamux/1.0.0 wire protocol ID의 차이를 설명하세요.",
+          "크레이트 버전 rust-yamux 0.14.0과 전송 프로토콜 ID /yamux/1.0.0은 어떻게 다른가?",
         answerChecklist: [
           "single wire ID",
           "single current adapter",
@@ -149860,7 +149860,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Inbound stream buffer가 가득 찼을 때 local outcome과 보장하지 않는 결과를 쓰세요.",
+          "수신 스트림 버퍼가 가득 차면 내 쪽에서 어떻게 처리하는가? 이 결과만으로는 무엇을 알 수 없는가?",
         answerChecklist: [
           "bounded queue",
           "drop/reset",
@@ -149873,7 +149873,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Slow stream과 healthy sibling, shared socket 정체를 분리 재현하는 test를 설계하세요.",
+          "한 스트림만 느리고 다른 스트림은 정상인 경우와 공유 소켓이 막힌 경우를 어떻게 따로 재현할까?",
         answerChecklist: [
           "stream 1 no read",
           "stream 3 own credit",
@@ -149887,7 +149887,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "256개를 넘는 inbound open에서 memory와 reset receipt를 확인하는 부하 test를 설계하세요.",
+          "수신 스트림을 256개 넘게 여는 부하 시험에서 메모리와 스트림 초기화 통지를 어떻게 확인할까?",
         answerChecklist: [
           "pinned constant",
           "slow handler",
@@ -149901,7 +149901,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Stream reset과 connection close에 서로 다른 cleanup·retry 정책을 작성하세요.",
+          "스트림 초기화와 연결 종료에 따라 자원 정리와 재시도 범위를 어떻게 달리 정할까?",
         answerChecklist: [
           "single partial buffer",
           "sibling streams",
@@ -149915,7 +149915,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "0.48.0 wrapper·0.14.0 flow control과 payload digest까지 포함하는 end-to-end release suite를 설계하세요.",
+          "0.48.0 어댑터와 0.14.0의 흐름 제어, 데이터 요약값까지 배포 전에 어떻게 함께 시험할까?",
         answerChecklist: [
           "exact versions",
           "protocol ID",
@@ -149937,60 +149937,60 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Yamux specification — commit 98ba9c9",
         href: "https://github.com/hashicorp/yamux/blob/98ba9c9ac60f4c45b2331377b50305798b41f611/spec.md",
         problem:
-          "한 reliable byte connection에서 여러 독립 stream의 data와 flow control을 함께 운반해야 합니다.",
+          "신뢰할 수 있는 한 바이트 통로에서 여러 스트림의 데이터와 흐름 제어 정보를 함께 전해야 한다.",
         contribution:
-          "Stream ID와 DATA·WINDOW_UPDATE·PING·GO_AWAY frame 및 lifecycle semantics를 정의합니다.",
+          "스트림 ID와 DATA, WINDOW_UPDATE, PING, GO_AWAY 프레임, 연결과 종료의 의미를 정한다.",
         assumptions:
-          "Ordered reliable underlying transport와 양쪽의 동일한 Yamux protocol negotiation을 전제로 합니다.",
+          "아래 전송 계층이 순서와 신뢰성을 보장하고 양쪽이 같은 Yamux 프로토콜에 합의해야 한다.",
         evidenceScope:
-          "Yamux wire frame, per-stream flow-control credit와 stream·connection control state에 한정합니다.",
+          "Yamux 프레임과 스트림별 전송 허용량, 스트림과 연결의 제어 상태를 다룬다.",
         notClaim:
-          "Peer authentication, application authorization, payload integrity나 durable receipt를 제공한다는 뜻은 아닙니다.",
+          "상대 인증, 애플리케이션 권한, 데이터 무결성, 영구 저장 확인은 별도 절차다.",
         sectionId: "paper-yamux-spec",
       },
       {
         title: "rust-yamux 0.14.0 — flow_control.rs · commit 4a53e4a",
         href: "https://github.com/libp2p/rust-yamux/blob/4a53e4af660e422a4852d24ceb8f512afeab9140/yamux/src/connection/stream/flow_control.rs",
         problem:
-          "Slow reader에는 backpressure를 걸면서 높은 BDP connection에서는 stream window를 조절해야 합니다.",
+          "느리게 읽는 스트림은 전송량을 줄이고 대역폭과 지연의 곱이 큰 연결에서는 스트림의 창을 조절해야 한다.",
         contribution:
-          "OnRead update, half-window threshold, RTT 기반 auto-tuning과 connection-wide maximum accounting을 구현합니다.",
+          "읽을 때 갱신하는 방식과 최대 창의 절반이라는 기준, RTT에 따른 자동 조절과 연결 단위의 합계 계산을 구현한다.",
         assumptions:
-          "rust-yamux 0.14.0 default config와 지속적인 connection polling을 전제로 합니다.",
+          "rust-yamux 0.14.0 기본 설정에서 연결을 계속 poll한다고 가정한다.",
         evidenceScope:
-          "Local stream credit 계산과 receive-window memory accounting에 한정합니다.",
+          "스트림의 허용량과 수신 창을 위한 메모리를 계산하는 방식이다.",
         notClaim:
-          "고정 처리량, fair scheduling, remote application receipt를 보장하지 않습니다.",
+          "처리량이나 공정한 실행, 상대 애플리케이션의 수신 결과는 보장하지 않는다.",
         sectionId: "paper-rust-yamux-014-flow",
       },
       {
         title: "libp2p-yamux 0.48.0 — commit 2fed78f",
         href: "https://github.com/libp2p/rust-libp2p/blob/2fed78f/muxers/yamux/src/lib.rs",
         problem:
-          "Yamux를 poll 기반 StreamMuxer에 맞추면서 slow inbound consumer의 memory 증가를 제한해야 합니다.",
+          "Yamux를 poll 기반 StreamMuxer에 맞추고 스트림을 늦게 가져가는 쪽의 메모리 사용량을 제한해야 한다.",
         contribution:
-          "Bounded inbound buffer, stream adapter와 rust-yamux 0.14 configuration 연결을 구현합니다.",
+          "크기에 한도가 있는 수신 버퍼와 스트림 어댑터를 구현하고 rust-yamux 0.14 설정을 연결한다.",
         assumptions:
-          "rust-libp2p v0.57.1·libp2p-yamux 0.48.0의 exact source revision을 고정합니다.",
+          "rust-libp2p v0.57.1과 libp2p-yamux 0.48.0의 코드를 기준으로 한다.",
         evidenceScope:
-          "Wrapper의 local polling·buffering·close와 config 노출 구현에 한정합니다.",
+          "어댑터의 poll과 버퍼, 종료 및 설정을 다룬다.",
         notClaim:
-          "256개 end-to-end 수신 보장이나 future release의 영구적인 version policy를 뜻하지 않습니다.",
+          "상대가 256개를 수신한다거나 이후 버전에서도 같은 정책이 유지된다는 보장은 없다.",
         sectionId: "paper-rust-libp2p-yamux-048",
       },
       {
         title: "rust-libp2p v0.57.1 — StreamMuxer contract · commit 2fed78f",
         href: "https://github.com/libp2p/rust-libp2p/blob/2fed78f/core/src/muxing.rs",
         problem:
-          "서로 다른 multiplexer의 inbound·outbound stream과 connection event를 공통 API로 노출해야 합니다.",
+          "여러 다중화 방식의 수신 및 송신 스트림, 연결 이벤트를 한 API로 제공해야 한다.",
         contribution:
-          "Poll-based stream open, connection progress, close와 error ownership interface를 제공합니다.",
+          "poll로 스트림을 열고 연결을 진행하거나 닫는 방법과 오류를 누가 처리할지 정한다.",
         assumptions:
-          "Caller가 connection을 계속 poll하고 열린 stream에서 application protocol을 별도 협상합니다.",
+          "호출자가 연결을 계속 poll하고 열린 스트림에서 응용 프로토콜에 따로 합의해야 한다.",
         evidenceScope:
-          "rust-libp2p connection-local substream lifecycle과 caller·muxer ownership 경계에 한정합니다.",
+          "rust-libp2p의 연결 하나에서 스트림을 관리할 때 호출자와 다중화 계층이 맡는 범위를 다룬다.",
         notClaim:
-          "Remote handler의 성공, exactly-once delivery 또는 file content correctness를 보장하지 않습니다.",
+          "상대의 처리 성공, 정확히 한 번의 전달, 파일 내용이 맞는지까지 보장하지 않는다.",
         sectionId: "paper-libp2p-streammuxer",
       },
     ],
@@ -149998,26 +149998,26 @@ export const ARTICLE_LEARNING: Readonly<
   "p2p/rqbit": {
     entryLevel: true,
     entryNote:
-      "700 KiB torrent의 작은 chunk들이 검증된 piece가 되고 한 file의 byte range로 나가는 경로부터 시작합니다.",
+      "700 KiB 토렌트에서 작은 블록을 모아 조각을 검증한 뒤 한 파일의 특정 구간을 읽는 과정을 따른다.",
     coreIdea:
-      "rqbit 9.0.1은 endpoint 후보·live peer·in-flight piece owner·BTv1 hash admission·FileStream readiness를 나눕니다. 새 download는 hash가 맞은 piece만 깨우며 fast resume은 sampled validation이라는 별도 경계를 가집니다.",
+      "rqbit 9.0.1은 주소 후보와 연결한 피어, 조각 담당자, 비트토렌트 v1의 해시 검증과 FileStream이 읽을 수 있는 상태를 구별한다. 새 조각은 해시가 맞아야 스트림을 깨운다. 빠른 재개에서는 일부 조각을 표본으로 검사한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "rqbit-peer-candidate-session-boundary",
-        role: "DHT·tracker 후보와 실제 connected peer session을 분리합니다.",
+        role: "DHT와 트래커에서 얻은 후보를 실제로 연결한 피어 세션과 구분한다.",
       },
       {
         id: "rqbit-inflight-piece-owner",
-        role: "한 piece를 어느 peer에게 기대하는지와 steal/cancel lifecycle을 추적합니다.",
+        role: "어느 피어에게 한 조각을 맡기는지, 담당자를 바꾸면 이전 요청은 어떻게 취소하는지 추적한다.",
       },
       {
         id: "rqbit-piece-hash-admission",
-        role: "조립된 piece를 expected metainfo hash로 checked state에 admit합니다.",
+        role: "조립한 조각의 해시가 메타정보와 맞아야 검증을 마쳤다고 표시한다.",
       },
       {
         id: "rqbit-range-stream-readiness",
-        role: "FileStream의 현재 byte가 속한 piece가 verified인지 확인하고 없으면 waker를 등록해 Pending으로 기다립니다.",
+        role: "FileStream에서 현재 읽을 바이트가 속한 조각을 확인한다. 아직 검증한 조각이 없으면 깨울 대상을 등록한 뒤 Pending 상태로 기다린다.",
       },
     ],
     conceptExplanations: [
@@ -150025,55 +150025,55 @@ export const ARTICLE_LEARNING: Readonly<
         id: "rqbit-peer-candidate-session-boundary",
         sectionId: "peer-piece",
         intuition:
-          "전화번호 후보를 얻은 것과 실제로 연결해 요청을 보낼 수 있는 상대가 된 것은 다릅니다.",
+          "전화번호를 얻은 다음 실제로 통화가 연결돼야 상대에게 부탁할 수 있다.",
         workedExample:
-          "DHT에서 얻은 endpoint도 handshake·unchoke 전에는 candidate이며 실패 시 bounded backoff queue로 돌아갑니다.",
+          "DHT에서 얻은 주소는 핸드셰이크를 마치고 전송을 허용받기 전까지 기다려야 한다. 실패하면 한도 내에서 대기 시간을 늘려 가며 다시 시도한다.",
         boundary:
-          "후보 record는 peer honesty·현재 possession·고정 throughput을 증명하지 않습니다.",
+          "후보 기록만으로는 상대가 믿을 만한지, 지금 조각이 있는지, 일정한 처리량을 낼지 알 수 없다.",
         counterexample:
-          "Tracker가 주소를 반환했다는 이유로 해당 peer가 payroll piece를 보유한다고 표시하면 availability를 과대평가합니다.",
+          "트래커에 주소가 나왔다는 이유만으로 그 피어에게 급여 보고서의 조각이 있다고 보면 받을 수 있는 양을 실제보다 크게 잡게 된다.",
       },
       {
         id: "rqbit-inflight-piece-owner",
         sectionId: "peer-piece",
         intuition:
-          "한 piece의 현재 담당 peer를 적어 늦은 응답과 재배치가 충돌하지 않게 합니다.",
+          "조각마다 현재 담당 피어를 적어 늦은 응답이 새 담당자의 작업과 섞이지 않게 한다.",
         workedExample:
-          "평균 4초인 peer B가 44초째 piece 1을 가진 A에게서 10× threshold로 작업을 steal하고 A의 request를 cancel합니다.",
+          "한 조각에 평균 4초가 걸리는 B가 A에게서 1번 조각을 넘겨받는다. A가 44초째 맡고 있어 평균의 10배를 넘었다. A에게 보낸 요청은 취소한다.",
         boundary:
-          "Owner 등록은 완성·hash 검증·disk durability가 아니라 현재 기대하는 download assignment입니다.",
+          "담당 기록은 어느 피어가 맡았는지를 뜻한다. 조각 완성과 해시 검증, 디스크 내구성은 따로 확인한다.",
         counterexample:
-          "Cancel 뒤 A의 늦은 chunk를 현재 owner 확인 없이 쓰면 B가 받는 새 piece와 섞일 수 있습니다. v9.0.1은 bounded late-cancel tolerance 뒤 owner를 다시 확인합니다.",
+          "취소한 뒤 A가 늦게 보낸 블록을 그대로 쓰면 B가 받는 새 조각에 섞일 수 있다. v9.0.1은 취소 뒤 늦은 응답의 허용 횟수를 제한하고 현재 담당자를 다시 확인한다.",
       },
       {
         id: "rqbit-piece-hash-admission",
         sectionId: "piece-verify",
         intuition:
-          "모든 조각을 모은 뒤 metainfo의 정답 지문과 같을 때만 완성 도장을 찍습니다.",
+          "블록을 다 모은 뒤 메타정보에 적힌 지문과 일치할 때만 한 조각에 완료 도장을 찍는다.",
         workedExample:
-          "Storage에서 읽은 piece SHA-1이 expected digest와 같으면 checked/have로, 다르면 broken으로 되돌립니다.",
+          "저장소에서 읽은 조각의 SHA-1 값이 기대값과 같으면 검증을 마쳤다고 표시한다. 다르면 손상된 조각으로 처리한다.",
         boundary:
-          "BTv1 compatibility integrity gate이며 publisher identity·malware safety·새 설계용 SHA-1 security를 보장하지 않습니다.",
+          "비트토렌트 v1 호환을 위한 무결성 검사다. 배포자 신원과 악성 코드 유무, 새 설계에 SHA-1을 써도 되는지까지 판단할 수는 없다.",
         counterexample:
-          "Block count만 채웠다고 waiting stream을 깨우면 손상된 byte가 HTTP response로 노출될 수 있습니다.",
+          "블록 수만 채우고 대기 중인 스트림을 깨우면 손상된 바이트가 HTTP 응답으로 나갈 수 있다.",
       },
       {
         id: "rqbit-range-stream-readiness",
         sectionId: "range-release",
         intuition:
-          "현재 읽을 byte가 든 piece에 검증 도장이 있으면 그 구간을 내보내고, 다음 piece가 없으면 거기서 잠시 멈춥니다.",
+          "지금 읽을 바이트가 든 조각을 검증했다면 그 구간을 돌려준다. 다음 조각이 없으면 그 자리에서 기다린다.",
         workedExample:
-          "L=256 KiB, offset 400 KiB, length 200 KiB이면 piece 1의 112 KiB를 먼저 읽을 수 있고 piece 2가 없으면 Pending 뒤 나머지 88 KiB를 이어 읽습니다.",
+          "조각 길이가 256 KiB일 때 400 KiB부터 200 KiB를 읽는다면 1번에서 112 KiB를 먼저 읽는다. 2번이 없으면 Pending으로 기다리다가 나머지 88 KiB를 읽는다.",
         boundary:
-          "FileStream은 file 하나를 읽으므로 file 내부 offset에 torrent absolute file offset을 더하고 file length bounds를 검사해야 합니다.",
+          "FileStream 하나로 한 파일을 읽는다. 파일 안의 위치에 토렌트에서 파일이 시작하는 위치를 더하고 읽을 구간이 파일 길이를 넘지 않는지 확인한다.",
         counterexample:
-          "End-exclusive o+n을 그대로 piece index로 나누면 경계에서 불필요한 piece를 계산하며, 앞 piece가 준비됐는데도 전체 range를 한꺼번에 막는 구현은 streaming을 불필요하게 늦춥니다.",
+          "읽는 구간에 들지 않는 끝 위치 o+n을 그대로 쓰면 조각 경계에서 하나를 더 셀 수 있다. 앞 조각을 읽을 수 있는데도 전체 구간을 기다리면 스트리밍이 늦어진다.",
       },
     ],
     conceptStages: [
       {
         label: "00 identity",
-        relation: "BitTorrent metainfo·discovery·wire 정본을 재사용합니다.",
+        relation: "비트토렌트의 메타정보와 피어 탐색, 전송 규칙을 그대로 쓴다.",
         concepts: [
           "torrent-metainfo-integrity",
           "bittorrent-peer-discovery-boundary",
@@ -150082,7 +150082,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "01 schedule",
-        relation: "Candidate와 current piece owner를 분리합니다.",
+        relation: "후보와 현재 조각 담당자를 나눠 기록한다.",
         concepts: [
           "rqbit-peer-candidate-session-boundary",
           "rqbit-inflight-piece-owner",
@@ -150090,12 +150090,12 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 verify",
-        relation: "Expected piece digest로 local admission을 결정합니다.",
+        relation: "조각의 해시가 기대값과 일치하는지 보고 내 저장소에서 검증 완료로 표시할지 정한다.",
         concepts: ["rqbit-piece-hash-admission", "bittorrent-piece-retry"],
       },
       {
         label: "03 release",
-        relation: "현재 verified piece의 byte만 내보내고 다음 piece가 없으면 Pending으로 기다립니다.",
+        relation: "검증한 현재 조각의 바이트를 내보낸 뒤 다음 조각이 없으면 Pending 상태로 기다린다.",
         concepts: ["rqbit-range-stream-readiness"],
       },
     ],
@@ -150103,7 +150103,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Metainfo info-hash와 개별 piece hash가 각각 어떤 identity를 고정하는지 설명하세요.",
+          "메타정보의 info_hash와 개별 조각의 해시로 각각 무엇을 식별할까?",
         answerChecklist: [
           "torrent identity",
           "piece bytes",
@@ -150119,7 +150119,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "DHT·tracker peer candidate와 connected·unchoked session의 차이를 설명하세요.",
+          "DHT나 트래커에서 얻은 후보와 연결해 전송을 허용받은 피어는 무엇이 다를까?",
         answerChecklist: [
           "candidate endpoint",
           "handshake",
@@ -150132,7 +150132,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "In-flight piece owner가 block bookkeeping과 retry에 필요한 이유를 설명하세요.",
+          "블록을 기록하고 다시 요청할 때 왜 진행 중인 조각의 담당자를 알아야 할까?",
         answerChecklist: [
           "one expected peer",
           "cancel",
@@ -150145,7 +150145,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Block completion에서 downloaded-and-checked state까지의 조건을 순서대로 쓰세요.",
+          "블록을 모두 받은 뒤 검증을 마쳤다고 표시하려면 어떤 조건을 차례로 충족해야 할까?",
         answerChecklist: [
           "all blocks",
           "storage read",
@@ -150158,7 +150158,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Piece hash mismatch가 났을 때 peer·piece·waiting reader 상태를 설명하세요.",
+          "조각의 해시가 다르면 피어와 조각, 대기 중인 읽기 작업의 상태는 각각 어떻게 될까?",
         answerChecklist: [
           "broken piece",
           "disconnect attribution",
@@ -150174,7 +150174,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Offset 400 KiB·length 200 KiB·piece 256 KiB의 필요한 indices를 계산하세요.",
+          "한 조각이 256 KiB일 때 400 KiB부터 200 KiB를 읽으려면 몇 번 조각이 필요할까?",
         answerChecklist: ["last byte 599", "first 1", "last 2", "two pieces"],
         requiredConcepts: ["rqbit-range-stream-readiness"],
         sectionId: "range-release",
@@ -150182,7 +150182,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Piece steal 뒤 이전 peer의 late block이 오는 race와 안전한 처리 test를 설계하세요.",
+          "담당을 바꾼 뒤 이전 피어의 블록이 뒤늦게 와도 새 작업에 섞이지 않는지 어떻게 시험할까?",
         answerChecklist: [
           "owner change",
           "cancel",
@@ -150199,7 +150199,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Hash mismatch를 특정 peer에 귀속하면서 다른 peer로 복구하는 test를 설계하세요.",
+          "해시가 달랐을 때 담당 피어를 기록하고 다른 피어에게 다시 받아 복구하는 동작은 어떻게 시험할까?",
         answerChecklist: [
           "expected digest",
           "actual digest",
@@ -150217,7 +150217,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Process restart와 partial storage에서 resume bitfield를 검증하는 절차를 설계하세요.",
+          "일부 데이터만 저장된 상태에서 프로세스를 다시 시작할 때 저장해 둔 비트필드를 어떻게 확인할까?",
         answerChecklist: [
           "configured policy",
           "disk state",
@@ -150234,7 +150234,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Multi-file 경계·cancel·invalid piece를 포함한 range release suite를 설계하세요.",
+          "여러 파일이 만나는 경계와 요청 취소, 유효하지 않은 조각까지 고려해 구간 읽기를 어떻게 시험할까?",
         answerChecklist: [
           "inclusive last byte",
           "piece set",
@@ -150252,45 +150252,45 @@ export const ARTICLE_LEARNING: Readonly<
         title: "rqbit v9.0.1 — piece_tracker.rs and torrent_state/live/mod.rs",
         href: "https://github.com/ikatson/rqbit/blob/v9.0.1/crates/librqbit/src/piece_tracker.rs",
         problem:
-          "여러 peer tasks가 같은 torrent pieces를 중복하거나 충돌하지 않고 실패 뒤 재배치해야 합니다.",
+          "여러 피어의 작업이 같은 조각을 중복해서 맡거나 충돌하는 일을 막고, 실패하면 다시 배정해야 한다.",
         contribution:
-          "Four-state piece invariant, 10×→stream priority→queue→3× acquisition, owner steal·late-cancel tolerance와 reconnect lifecycle을 구현합니다.",
+          "조각마다 네 상태 중 하나를 정한다. 평균의 10배 기준, 스트림 우선순위와 일반 대기열, 3배 기준 순으로 살핀다. 담당 이전과 취소 뒤 늦은 응답의 허용 범위, 재연결도 구현한다.",
         assumptions:
-          "rqbit v9.0.1 tag commit a499d2f의 BTv1 live torrent path와 pinned session options를 사용합니다.",
+          "rqbit v9.0.1의 태그가 가리키는 커밋 a499d2f에서 비트토렌트 v1 다운로드 경로와 정해 둔 세션 설정을 쓴다.",
         evidenceScope:
-          "한 process의 peer scheduling, block request bookkeeping과 piece completion transition에 한정합니다.",
+          "한 프로세스에서 피어별 일정을 정하고 블록 요청을 기록하며 조각을 완성한 뒤 상태를 바꾸는 과정까지 다룬다.",
         notClaim:
-          "Candidate peer honesty, fixed throughput, permanent swarm availability나 durable storage를 보장하지 않습니다.",
+          "후보가 믿을 만한지, 처리량이 일정한지, 자료를 언제든 받을 수 있을지, 디스크에 계속 보관할 수 있을지는 보장하지 않는다.",
         sectionId: "paper-rqbit-live-v901",
       },
       {
         title: "rqbit v9.0.1 — file_ops.rs and piece completion",
         href: "https://github.com/ikatson/rqbit/blob/v9.0.1/crates/librqbit/src/file_ops.rs",
         problem:
-          "여러 blocks로 조립한 piece가 metainfo가 지시한 exact bytes인지 확인해야 합니다.",
+          "여러 블록으로 만든 조각의 바이트가 메타정보와 정확히 일치하는지 검사해야 한다.",
         contribution:
-          "Storage range hashing, expected piece hash comparison과 valid·broken typed outcome을 구현합니다.",
+          "저장소의 해당 구간에서 계산한 해시를 기대값과 대조하고 조각의 정상 여부를 구분해 돌려준다.",
         assumptions:
-          "BTv1 metainfo piece hashes와 rqbit storage mapping이 같은 torrent revision에 속합니다.",
+          "비트토렌트 v1 메타정보의 조각별 해시와 rqbit 저장소의 위치 정보는 같은 버전의 토렌트에 속한다.",
         evidenceScope:
-          "Local completed-piece integrity admission과 hash mismatch retry input에 한정합니다.",
+          "내 저장소에 모은 조각의 무결성 확인과 해시가 다를 때 재시도에 쓸 정보까지 다룬다.",
         notClaim:
-          "Publisher identity, malware safety 또는 SHA-1의 신규 cryptographic security를 보장하지 않습니다.",
+          "배포자 신원이나 악성 코드 유무를 확인하지 않는다. 새 설계에서 SHA-1을 써도 된다는 근거도 되지 않는다.",
         sectionId: "paper-rqbit-file-ops-v901",
       },
       {
         title: "rqbit v9.0.1 — streaming.rs and initializing.rs",
         href: "https://github.com/ikatson/rqbit/blob/v9.0.1/crates/librqbit/src/torrent_state/streaming.rs",
         problem:
-          "Downloading 중인 torrent에서 verified byte range만 기다렸다가 stream으로 제공해야 합니다.",
+          "다운로드가 끝나기 전에는 필요한 구간이 검증될 때까지 기다렸다가 스트림으로 제공해야 한다.",
         contribution:
-          "FileStream piece-aware Pending·waker, stream priority interleave와 sampled fast-resume validation을 제공합니다.",
+          "FileStream은 조각의 상태에 따라 기다리거나 깨어난다. 여러 스트림의 요청을 번갈아 처리하고 빠른 재개에서는 표본을 검사한다.",
         assumptions:
-          "rqbit v9.0.1 storage, metainfo lengths와 saved bitfield가 같은 session directory에 속한다고 전제합니다.",
+          "rqbit v9.0.1의 저장소와 메타정보 길이, 저장한 비트필드가 같은 세션 디렉터리에 속한다고 가정한다.",
         evidenceScope:
-          "Local range readiness, cancellation과 initialization-time have-state recovery에 한정합니다.",
+          "내 저장소에서 읽을 구간의 준비 여부와 취소, 초기화할 때 보유 상태를 복구하는 과정까지 다룬다.",
         notClaim:
-          "HTTP authorization, disk durability 또는 unverified partial bytes correctness를 보장하지 않습니다.",
+          "HTTP 권한이나 디스크 내구성, 검증을 거치지 않은 일부 바이트의 정확성은 보장하지 않는다.",
         sectionId: "paper-rqbit-streaming-v901",
       },
     ],
@@ -214712,39 +214712,39 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "firms/why-firms-exist": {
     entryNote:
-      "같은 여섯 일을 밖에 맡기거나 안에서 처리하는 비용부터 비교합니다. 24·21·18의 계산을 계약의 범위와 원문에 연결하고 동률·설립비·비용 변화의 조건을 확인합니다.",
+      "여섯 가지 일을 전부 외부에 맡기면 24, 직접 하면 21, 나눠 맡으면 18이 든다. 계약에서 정한 범위와 원문을 확인하고 언제 두 방식의 비용이 같아지는지, 설립비와 조정 비용이 달라지면 무엇이 바뀌는지 살핀다.",
     coreIdea:
-      "상대 탐색·협상·이행 확인과 내부 배정·감독 모두 비용이 듭니다. 같은 일을 끝내는 전체 비용을 비교해 기업의 경계를 고르며 정수 작업에서는 동률이나 정확한 등식 없는 최저도 생깁니다. 계약 수만으로 기업 존재를 증명할 수 없습니다.",
+      "상대를 찾아 협상하고 약속을 확인하는 데에도, 안에서 일을 배정하고 감독하는 데에도 돈이 든다. 같은 일을 마칠 때까지 드는 비용을 비교해 기업의 경계를 고른다. 일을 쪼갤 수 없으면 동률일 수도 있고 두 비용이 같아지지 않아도 최저를 찾을 수 있다. 계약 수만으로 기업이 왜 존재하는지 증명하기는 어렵다.",
     assumedKnowledge: [
       {
         id: "transaction-cost",
-        role: "교환 상대를 찾고 계약을 이행하는 비용을 같은 작업의 방식 선택에 적용합니다.",
+        role: "같은 작업을 누가 맡을지 고를 때도 교환 상대를 찾고 계약을 지키는 비용을 센다.",
       },
       {
         id: "price-as-sufficient-signal",
-        role: "가격이 정보를 전달해도 그 가격을 알아보고 거래하는 활동은 비용이 든다는 점을 연결합니다.",
+        role: "가격이 정보를 전달해도 그 가격을 알아보고 거래를 맺는 데는 비용이 든다.",
       },
       {
         id: "marginal-decision-rule",
-        role: "추가 변화의 부호를 비교하되 정수 선택의 동률과 설립비의 예외를 구분합니다.",
+        role: "한 가지 더 맡을 때 비용이 늘어나는지 줄어드는지 본다. 정수 단위로 고를 때의 동률과 설립비가 있는 예외를 구분한다.",
       },
     ],
     introducedHere: [
       {
         id: "cost-of-using-the-market",
-        role: "상대와 가격을 알아보고 조건을 협상하며 계약 이행을 확인하는 데 자원이 듭니다.",
+        role: "상대와 가격을 알아보고 조건을 협상하고 약속을 확인하는 데도 자원이 든다.",
       },
       {
         id: "contracts-collapsed-into-one",
-        role: "보수·업무 범위 등을 미리 정하고 허용된 범위의 세부 작업을 나중에 배정하면 반복 협상의 일부를 줄일 수 있습니다.",
+        role: "보수와 업무 범위를 미리 정하고 그 안의 세부 작업을 나중에 배정하면 반복 협상을 일부 줄일 수 있다.",
       },
       {
         id: "diminishing-returns-to-organising",
-        role: "다루는 일이 늘거나 장소·작업 종류가 달라지면 내부 배정과 감독의 추가 부담이 커질 수 있습니다.",
+        role: "일의 수가 늘거나 장소와 작업 종류가 달라지면 안에서 배정하고 감독할 때 추가 부담이 커질 수 있다.",
       },
       {
         id: "firm-boundary-at-equal-margin",
-        role: "같은 여섯 일을 끝낼 때 안의 합계와 남은 밖의 비용을 더해 전체 비용을 최소화합니다.",
+        role: "직접 하는 일과 밖에 맡기는 일의 비용을 더해 여섯 작업의 합계가 가장 낮은 조합을 찾는다.",
       },
     ],
     conceptExplanations: [
@@ -214752,64 +214752,64 @@ export const ARTICLE_LEARNING: Readonly<
         id: "cost-of-using-the-market",
         sectionId: "cost-of-market",
         intuition:
-          "상대와 가격을 알아보고 조건을 협상하며 계약 이행을 확인하는 데 자원이 듭니다.",
+          "상대와 가격을 알아보고 조건을 협상하고 약속을 확인하는 데도 자원이 든다.",
         workedExample:
-          "밖의 4를 탐색 1·협상 1·검사와 이행 확인 2로 둡니다. 넷째 일을 들이면 밖의 4가 빠지고 안의 4가 추가되어 합계 18이 유지됩니다.",
+          "밖의 비용 4는 탐색 1, 협상 1, 검사와 이행 확인 2로 나눈다. 넷째 일을 직접 맡으면 밖의 4가 빠지고 안의 4가 들어가 합계는 여전히 18이다.",
         boundary:
-          "생산비·품질·수량이 같다는 가정 아래 조정 비용을 비교합니다. 실제로 다르면 두 경로의 전체 비용을 같은 범위로 맞춥니다.",
+          "생산비와 품질, 수량이 같다고 가정해 조정 비용만 비교했다. 실제로 다르다면 양쪽 비용의 범위를 맞춰 다시 합산한다.",
       },
       {
         id: "contracts-collapsed-into-one",
         sectionId: "one-contract",
         intuition:
-          "보수·업무 범위 등을 미리 정하고 허용된 범위의 세부 작업을 나중에 배정하면 반복 협상의 일부를 줄일 수 있습니다.",
+          "보수와 업무 범위를 미리 정하고 그 안의 세부 작업을 나중에 배정하면 반복 협상을 일부 줄일 수 있다.",
         workedExample:
-          "여섯 작업을 매번 협상하는 가정과 기본 약정 뒤에 여섯 작업을 배정하는 가정을 비교합니다. 감독과 이행 확인은 남습니다.",
+          "여섯 작업마다 다시 협상할 때와 기본 약정 뒤 여섯 작업을 배정할 때를 비교한다. 감독과 약속 확인은 여전히 필요하다.",
         boundary:
-          "고용 계약은 내용이 완전히 비어 있지 않으며 지시 권한에는 약정과 법의 제한이 있습니다. 장기 외주 계약도 가능하므로 계약서 수만으로 기업 내부를 판정하지 않습니다.",
+          "고용 계약은 빈 문서가 아니다. 약정과 법이 지시 권한을 제한한다. 장기 외주 계약도 가능하므로 계약서 수만으로 기업 내부인지 가릴 수 없다.",
       },
       {
         id: "diminishing-returns-to-organising",
         sectionId: "what-moves",
         intuition:
-          "다루는 일이 늘거나 장소·작업 종류가 달라지면 내부 배정과 감독의 추가 부담이 커질 수 있습니다.",
+          "일의 수가 늘거나 장소와 작업 종류가 달라지면 안에서 배정하고 감독할 때 추가 부담이 커질 수 있다.",
         workedExample:
-          "안쪽 비용 1·2·3·4·5·6을 고정하고 밖의 비용을 5로 바꾸면 최저가 4·5개, 2로 바꾸면 1·2개입니다. 동률이면 더 들이는 약속을 명시합니다.",
+          "안쪽 비용을 1·2·3·4·5·6으로 두고 바깥 비용만 5로 올리면 4·5개에서, 2로 낮추면 1·2개에서 합계가 가장 작다. 동률이면 하나 더 맡는다고 정했다.",
         boundary:
-          "비용 상승은 상황에 대한 가정이지 모든 기업의 법칙이 아닙니다. 안이 항상 5이고 밖이 4이면 내부 비용이 증가하지 않아도 전부 밖에 둡니다. 기술은 양쪽 비용을 바꿀 수 있습니다.",
+          "비용 상승은 가정이다. 모든 기업에 적용되는 법칙은 아니다. 안이 늘 5, 밖이 4라면 내부 비용이 더 오르지 않아도 모두 밖에 둔다. 기술은 양쪽 비용을 바꿀 수 있다.",
       },
       {
         id: "firm-boundary-at-equal-margin",
         sectionId: "boundary",
         intuition:
-          "같은 여섯 일을 끝낼 때 안의 합계와 남은 밖의 비용을 더해 전체 비용을 최소화합니다.",
+          "직접 하는 일과 밖에 맡기는 일의 비용을 더해 여섯 작업의 합계가 가장 낮은 조합을 찾는다.",
         workedExample:
-          "안이 1·2·3·4·5·6이고 밖이 4이면 세 개와 네 개가 모두 18로 최저입니다. 밖이 3.5이면 세 개에서 16.5가 유일한 최저이며 정확한 비용 등식은 없습니다.",
+          "안에서 차례로 1·2·3·4·5·6, 밖에서 건당 4가 들면 세 개와 네 개 모두 18로 최저다. 밖이 3.5라면 세 개에서만 16.5로 가장 싸다. 안팎의 비용이 정확히 같은 일은 없다.",
         boundary:
-          "순서대로 들이고 다른 작업에 영향이 없으며 생산비·품질·수량이 같고 설립·전환 비용이 0인 모형입니다. 추가 비용이 감소하지 않는 조건에서 부호 비교가 전체 최저로 이어집니다.",
+          "앞에서부터 맡고 다른 작업에는 영향이 없다. 생산비와 품질, 수량은 같고 설립비와 전환 비용은 0이다. 추가 비용이 줄어들지 않으면 차이의 부호로 전체 최저를 찾을 수 있다.",
         proofIdea:
-          "C(n)=안쪽 n개 비용의 합+(6−n)b에서 C(n+1)−C(n)=aₙ₊₁−b입니다. a가 감소하지 않으면 변화가 음수인 동안 비용이 줄고 0인 구간에서는 동률이며 양수 이후에는 늘어납니다. 경계의 동률 개수를 모두 포함해 최저를 고릅니다. 음수나 양수만 있는 경우에는 6개 또는 0개의 끝점도 허용합니다.",
+          "C(n)=안쪽 n개 비용의 합+(6−n)b에서 C(n+1)−C(n)=aₙ₊₁−b다. a가 줄지 않으면 차이가 음수인 동안 비용이 줄고 0에서 동률이며 양수로 바뀐 뒤 늘어난다. 동률인 선택을 빠짐없이 센다. 차이가 모두 음수라면 6개, 모두 양수라면 0개인 끝점도 고를 수 있다.",
         counterexample:
-          "하나라도 들일 때 설립비 5를 내면 밖이 4인 합계는 24·26·24·23·23·24·26입니다. 첫 변화가 +2라도 세 개나 네 개를 함께 들이면 최저 23입니다. 설립비가 없는 경우의 단순 부호 규칙을 그대로 쓸 수 없습니다.",
+          "하나라도 직접 할 때 설립비 5를 더 내고 밖에서 4가 들면 합계는 24·26·24·23·23·24·26이다. 첫 변화는 +2여도 세 개나 네 개를 함께 들이면 23으로 가장 싸다. 설립비가 없을 때처럼 부호만 볼 수 없다.",
       },
     ],
     conceptStages: [
       {
         label: "00 같은 작업의 비용",
         relation:
-          "밖의 4를 탐색 1·협상 1·검사와 이행 확인 2로 둡니다. 넷째 일을 들이면 밖의 4가 빠지고 안의 4가 추가되어 합계 18이 유지됩니다.",
+          "밖의 비용 4는 탐색 1, 협상 1, 검사와 이행 확인 2로 나눈다. 넷째 일을 직접 맡으면 밖의 4가 빠지고 안의 4가 들어가 합계는 여전히 18이다.",
         concepts: ["cost-of-using-the-market"],
       },
       {
         label: "01 계약과 지시의 범위",
         relation:
-          "여섯 작업을 매번 협상하는 가정과 기본 약정 뒤에 여섯 작업을 배정하는 가정을 비교합니다. 감독과 이행 확인은 남습니다.",
+          "여섯 작업마다 다시 협상할 때와 기본 약정 뒤 여섯 작업을 배정할 때를 비교한다. 감독과 약속 확인은 여전히 필요하다.",
         concepts: ["contracts-collapsed-into-one"],
       },
       {
         label: "02 최저와 조건 변화",
         relation:
-          "동률·등식 없는 최저·고정 설립비를 구분한 뒤 양쪽 비용의 변화를 비교합니다.",
+          "두 선택이 비길 때와 두 비용이 같아지지 않아도 최저가 있을 때, 설립비가 있을 때를 구분하고 안팎의 비용 변화를 비교한다.",
         concepts: [
           "diminishing-returns-to-organising",
           "firm-boundary-at-equal-margin",
@@ -214820,30 +214820,30 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "같은 여섯 일을 전부 밖에 둘 때, 전부 안에 둘 때, 앞의 세 개만 들일 때의 합계를 비교하세요.",
+          "여섯 가지를 전부 맡길 때, 전부 직접 할 때, 처음 세 개만 직접 할 때에는 각각 얼마가 들까?",
         answerChecklist: [
-          "밖은 4×6=24, 안은 1+2+3+4+5+6=21입니다.",
-          "세 개만 들이면 1+2+3+4+4+4=18입니다. 생산비·품질·수량은 같고 설립·전환 비용은 0이라는 가정입니다.",
+          "밖에 맡기면 4×6=24, 직접 하면 1+2+3+4+5+6=21이다.",
+          "세 개만 직접 하면 1+2+3+4+4+4=18이다. 생산비와 품질, 수량은 같고 설립비와 전환 비용은 0이라고 가정한다.",
         ],
         sectionId: "case",
         requiredConcepts: ["firm-boundary-at-equal-margin"],
       },
       {
         level: "basic",
-        question: "밖의 비용이 4일 때 네 개만이 정답이라고 하면 왜 틀리나요?",
+        question: "밖에서 4가 들 때 네 개만 정답이라고 하면 왜 틀릴까?",
         answerChecklist: [
-          "세 개와 네 개의 합계가 모두 18입니다. 넷째의 안과 밖 비용이 모두 4이므로 바꿔도 전체 변화는 0입니다.",
-          "그림은 동률이면 더 들이는 약속으로 네 개를 골랐습니다. 유일한 최저라는 뜻은 아닙니다.",
+          "세 개를 직접 해도 네 개를 해도 합계는 18이다. 넷째 일은 안팎에서 똑같이 4가 들어 전체 변화가 0이다.",
+          "동률이면 하나 더 직접 한다는 약속에 따라 그림에서 네 개를 골랐다. 유일한 최저는 아니다.",
         ],
         sectionId: "case",
         requiredConcepts: ["firm-boundary-at-equal-margin"],
       },
       {
         level: "basic",
-        question: "밖의 비용 4와 생산비를 어떻게 구분했나요?",
+        question: "밖에서 드는 4를 생산비와 어떻게 구분했을까?",
         answerChecklist: [
-          "탐색 1·협상 1·검사와 이행 확인 2의 합계 4는 가정한 조정 비용입니다.",
-          "생산비·품질·수량은 두 방식에서 같다고 생략했습니다. 실제 생산비 등이 다르면 두 경로의 비용 범위를 맞춰 다시 비교합니다.",
+          "상대 탐색 1, 협상 1, 검사와 이행 확인 2를 더한 4는 가정한 조정 비용이다.",
+          "생산비와 품질, 수량은 두 방식에서 같다고 봐서 뺐다. 실제로 생산비 등이 다르면 비용의 범위를 맞춰 다시 비교한다.",
         ],
         sectionId: "cost-of-market",
         requiredConcepts: ["cost-of-using-the-market"],
@@ -214851,10 +214851,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "기본 약정 후 세부 작업을 배정하면 무엇이 줄고 무엇이 남나요?",
+          "기본 약정 뒤에 세부 작업을 배정하면 무엇이 줄고 무엇이 남을까?",
         answerChecklist: [
-          "반복 협상의 일부를 줄일 수 있지만 여섯 작업 지시와 감독·이행 확인은 남습니다.",
-          "보수·업무 범위 등을 미리 정하며 지시 권한은 약정과 법의 제한을 받습니다. 계약 내용이 전부 비어 있다는 뜻이 아닙니다.",
+          "협상을 되풀이하는 일은 일부 줄어도 여섯 작업에 대한 지시와 감독, 이행 확인은 남는다.",
+          "보수와 업무 범위 등을 미리 정해야 하고 약정과 법이 지시 권한을 제한한다. 계약 내용이 모두 비어 있다는 뜻은 아니다.",
         ],
         sectionId: "one-contract",
         requiredConcepts: ["contracts-collapsed-into-one"],
@@ -214862,10 +214862,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "밖의 비용이 3.5이면 정확히 같은 안쪽 비용이 없어도 선택할 수 있나요?",
+          "밖에서 3.5가 들면 안에서 정확히 같은 비용이 드는 일이 없어도 선택할 수 있을까?",
         answerChecklist: [
-          "0~6개의 합계는 21·18.5·17·16.5·17·18.5·21로 세 개가 유일한 최저입니다.",
-          "넷째를 들이면 4−3.5=0.5만큼 전체 비용이 늘어납니다. 정확한 등식은 정수 작업 선택의 필수조건이 아닙니다.",
+          "0~6개의 합계는 21·18.5·17·16.5·17·18.5·21이다. 세 개일 때만 가장 싸다.",
+          "넷째 일까지 맡으면 전체 비용이 4−3.5=0.5만큼 늘어난다. 작업 수를 정수로 고를 때는 정확한 등식이 필요하지 않다.",
         ],
         sectionId: "boundary",
         requiredConcepts: ["firm-boundary-at-equal-margin"],
@@ -214873,10 +214873,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "계약서 여섯 개를 하나로 줄인다는 사실만으로 기업 내부라고 판정할 수 있나요?",
+          "계약서 여섯 장을 한 장으로 줄였다는 사실만으로 기업 안에서 하는 일인지 알 수 있을까?",
         answerChecklist: [
-          "외부 공급자와도 기본 계약 하나 아래 여러 주문을 넣을 수 있습니다.",
-          "실제 권한·업무 범위·이행 책임을 확인해야 합니다. 모든 사람 쌍이 계약한다는 가정의 15개와 관리자를 더 둔 6개 비교도 기업 존재의 증명이 아닙니다.",
+          "외부 공급자와도 기본 계약 하나를 맺고 여러 차례 주문할 수 있다.",
+          "실제 권한과 업무 범위, 이행 책임을 살펴야 한다. 모든 사람이 서로 계약하면 15개이고 관리자를 한 명 더 두면 6개라는 예만으로도 기업이 왜 존재하는지 증명할 수 없다.",
         ],
         sectionId: "source",
         requiredConcepts: ["contracts-collapsed-into-one"],
@@ -214884,11 +214884,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "한 일을 더 들일 때의 비용 차이를 유도하고 전체 최저로 이어지는 조건을 쓰세요.",
+          "한 가지 더 직접 할 때 비용 차이는 어떻게 구할까? 이 차이로 전체 최저를 찾으려면 어떤 조건이 필요할까?",
         answerChecklist: [
-          "C(n)은 안쪽 n개 비용의 합과 (6−n)b의 합입니다. C(n+1)−C(n)=aₙ₊₁−b입니다.",
-          "순서대로 들이고 다른 작업에 영향이 없으며 생산비·품질·수량이 같고 설립·전환 비용은 0입니다.",
-          "a가 감소하지 않으면 음수 구간에서 비용이 줄고 0에서 동률이며 양수 이후 늘어납니다. 동률과 0개·6개 끝점도 포함합니다.",
+          "C(n)은 안에서 드는 n개 비용의 합에 (6−n)b를 더한 값이다. 한 가지를 더 맡으면 C(n+1)−C(n)=aₙ₊₁−b다.",
+          "정해진 순서대로 맡고 다른 일에는 영향이 없다. 생산비와 품질, 수량은 같고 설립비와 전환 비용은 0이다.",
+          "a가 줄지 않으면 차이가 음수일 때 비용이 줄고 0에서 동률이며 양수로 바뀐 뒤 늘어난다. 동률과 끝점인 0개, 6개도 포함한다.",
         ],
         sectionId: "boundary",
         requiredConcepts: ["firm-boundary-at-equal-margin"],
@@ -214896,11 +214896,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "하나라도 들일 때 설립비 5를 내면 첫 변화만 보는 선택이 왜 실패하나요?",
+          "하나라도 직접 할 때 설립비 5가 든다면 왜 첫 변화만 봐서는 안 될까?",
         answerChecklist: [
-          "밖이 4일 때 0~6개의 합계는 24·26·24·23·23·24·26입니다.",
-          "첫 하나는 +2로 비싸지만 세 개나 네 개를 함께 들이면 23으로 전부 밖의 24보다 쌉니다.",
-          "고정 설립비가 있으면 비용 차이가 감소하지 않는 조건이 깨질 수 있으므로 전체 선택을 다시 비교합니다.",
+          "밖에서 4가 들 때 0~6개의 합계는 24·26·24·23·23·24·26이다.",
+          "첫 작업만 옮기면 +2로 비싸진다. 세 개나 네 개를 함께 옮기면 23이어서 전부 밖에 맡길 때 드는 24보다 싸다.",
+          "고정 설립비가 있으면 비용 차이가 줄어들지 않는다는 조건이 깨질 수 있다. 모든 조합을 다시 비교한다.",
         ],
         sectionId: "limits",
         requiredConcepts: ["firm-boundary-at-equal-margin"],
@@ -214908,11 +214908,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "안쪽 비용은 고정하고 밖의 비용만 5 또는 2로 바꾸면 무엇이 달라지나요?",
+          "안의 비용은 그대로 두고 밖의 비용만 5 또는 2로 바꾸면 무엇이 달라질까?",
         answerChecklist: [
-          "밖이 5이면 네 개와 다섯 개가 20으로 최저이고 밖이 2이면 한 개와 두 개가 11로 최저입니다.",
-          "동률이면 더 들이는 약속에서는 각각 다섯 개와 두 개를 고릅니다. 내부 능력 개선 없이도 경계가 바뀝니다.",
-          "통신 같은 기술이 양쪽 비용을 함께 바꾸면 상대적 변화를 확인해야 합니다.",
+          "밖에서 5가 들면 네 개와 다섯 개가 20으로 가장 싸다. 2가 들면 한 개와 두 개가 11로 최저다.",
+          "동률이면 하나 더 직접 한다는 약속을 쓰면 각각 다섯 개와 두 개를 고른다. 회사 안의 업무 능력이 나아지지 않아도 경계가 달라진다.",
+          "통신 같은 기술이 양쪽 비용을 바꾼다면 어느 쪽이 상대적으로 더 바뀌는지 살핀다.",
         ],
         sectionId: "what-moves",
         requiredConcepts: [
@@ -214923,11 +214923,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "내부 추가 비용이 증가하지 않으면 기업이 무한히 커진다는 주장을 반례로 검토하세요.",
+          "내부 추가 비용이 늘지 않으면 회사가 무한히 커진다는 주장에 어떤 반례가 있을까?",
         answerChecklist: [
-          "안이 항상 5이고 밖이 항상 4이면 전부 밖에 두는 0개가 최저입니다.",
-          "안이 항상 3이면 이 가정의 여섯 일은 전부 안에 두지만 세상의 모든 거래를 검증한 것은 아닙니다.",
-          "실제 생산비·권한·작업 연결·변경 비용과 자료가 필요하며 내부 이전가격의 존재나 수준도 이 식 하나로 확정할 수 없습니다.",
+          "안에서 늘 5, 밖에서 늘 4가 들면 직접 맡는 일이 0개일 때 가장 싸다.",
+          "안에서 늘 3이 들면 여섯 작업은 모두 직접 한다. 세상 모든 거래를 검증한 결과는 아니다.",
+          "실제 생산비와 권한, 작업 간 연결과 변경 비용을 조사한 자료가 필요하다. 내부 이전가격의 존재나 수준도 이 식 하나로 정할 수 없다.",
         ],
         sectionId: "limits",
         requiredConcepts: [
@@ -214942,75 +214942,75 @@ export const ARTICLE_LEARNING: Readonly<
         href: "https://msuweb.montclair.edu/~lebelp/coasenatfirmec1937.pdf",
         sectionId: "source",
         problem:
-          "가격만으로 조정된다고 가정할 때 기업 내부의 배정과 그 범위를 설명하기 어렵습니다.",
+          "가격만으로 모든 일이 조정된다고 가정하면 기업 안에서 일을 어떻게 어디까지 배정하는지 설명하기 어렵다.",
         contribution:
-          "시장을 이용하는 비용과 내부 조직 비용을 비교하고 제한된 지시 권한의 계약 및 기업 확장의 조건을 설명합니다.",
+          "시장 이용 비용과 내부 조직 비용을 견주고 계약으로 제한한 지시 권한과 기업이 커지는 조건을 설명한다.",
         assumptions:
-          "여섯 일의 수치는 본문의 가정입니다. 순서·생산비·고정비·단조 조건을 명시한 이산 모형과 원문의 논의를 구분합니다.",
+          "여섯 가지 일의 수치는 본문의 가정이다. 순서와 생산비, 고정비, 추가 비용이 줄어들지 않는 조건을 붙인 이산 모형과 원문의 논의를 구분한다.",
         evidenceScope:
-          "대학이 공개한 21쪽 스캔의 인쇄390~397쪽을 실제 이미지와 OCR로 확인했습니다.390쪽과395쪽의 짧은 인용을 이미지로 대조했습니다.",
+          "대학이 공개한 21쪽짜리 스캔 사본에서 인쇄 390~397쪽을 실제 이미지와 OCR로 확인했다. 390쪽과 395쪽의 짧은 인용문은 이미지와 대조했다.",
         notClaim:
-          "1·2·3·4·5·6/4가 실측값이거나 모든 기업이 계약 개수 때문에 존재하거나 모든 최적점에서 정확한 등식이 성립한다고 주장하지 않습니다.",
+          "1·2·3·4·5·6/4는 실측값이 아니다. 모든 기업이 계약 개수 때문에 존재한다거나 모든 최적점에서 두 비용이 정확히 같다고 주장하지 않는다.",
       },
       {
         title: "R. H. Coase · Nobel lecture (1991)",
         href: "https://www.nobelprize.org/prizes/economic-sciences/1991/coase/lecture/",
         sectionId: "limits",
         problem:
-          "방식별 비용의 개념만으로 실제 기업의 경계를 정량 판정하기 어렵습니다.",
-        contribution: "계약 활동과 실제 기업 자료를 조사할 필요를 연결합니다.",
+          "방식마다 비용이 든다는 개념만으로는 실제 기업의 경계를 수치로 판정하기 어렵다.",
+        contribution: "계약 활동과 실제 기업의 자료를 더 조사해야 하는 이유를 살핀다.",
         assumptions:
-          "공식 강연의 검색으로 반환된 공개 본문을 읽었습니다. 직접 페이지 열기는 차단되었습니다.",
+          "공식 강연을 검색해 나온 공개 본문을 읽었다. 페이지를 직접 여는 작업은 차단됐다.",
         evidenceScope:
-          "거래 활동의 비용 및 실제 자료가 더 필요하다는 단락을 공식 검색 본문에서 확인했습니다.",
+          "공식 강연의 검색 결과 본문에서 거래 활동의 비용과 실제 자료가 더 필요하다는 단락을 확인했다.",
         notClaim:
-          "전체 문서를 직접 내려받았거나 본문의 수치가 강연의 실증 결과라고 주장하지 않습니다.",
+          "문서 전체를 직접 내려받았거나 본문 수치가 강연의 실증 결과라고 주장하지 않는다.",
       },
     ],
   },
   "firms/scale-and-cost-structure": {
     entryNote:
-      "같은 부품 20개와 100개를 세 방법으로 만드는 비용부터 비교합니다. 같은 설비의 비용 배분, 설비 변경, 세 고객의 주문 합산을 나누고 동률·지출 시점·판매 조건을 확인합니다.",
+      "같은 부품 20개와 100개를 세 방법으로 만들 때 드는 돈을 견준다. 같은 설비의 비용을 나눌 때, 설비를 바꿀 때, 세 고객의 주문을 모을 때를 구분한다. 동률과 지출 시점, 실제 판매 조건도 확인한다.",
     coreIdea:
-      "고정비를 더 많은 물량에 나누면 같은 방법에서도 평균비용이 낮아질 수 있습니다. 다른 방법으로 바꿀 때는 준비 비용과 하나당 비용의 차이를 함께 비교합니다. 전문화의 이득에는 운송·계약 비용과 실제 수요 조건을 더하며 비용 하락만으로 독점 결과를 단정하지 않습니다.",
+      "고정비를 더 많은 부품에 나누면 같은 방법에서도 평균비용이 낮아질 수 있다. 다른 방법을 고를 때는 준비 비용과 한 개당 비용이 얼마나 다른지 함께 본다. 전문화로 돈을 아끼려면 운송과 계약 비용, 실제 수요도 따져야 한다. 비용이 내려간다고 독점이 된다고 단정할 수 없다.",
     assumedKnowledge: [
       {
         id: "firm-boundary-at-equal-margin",
-        role: "조직이 어디까지 안으로 들이는지를 세운 자리에서, 그 안의 만드는 방법을 묻습니다.",
+        role: "기업이 어디까지 직접 하는지 봤다면 이번에는 그 일을 어떻게 할지 정한다.",
       },
       {
         id: "diminishing-returns-to-organising",
-        role: "내부 조정 비용이 커질 수 있다는 가능성을 재사용하되 모든 기업의 규모 한계가 증명됐다고 가정하지 않습니다.",
+        role: "내부 조정 비용이 커질 수 있다는 점을 다시 살핀다. 모든 기업의 규모에 한계가 있다고 증명했다고 보지는 않는다.",
       },
       {
         id: "marginal-decision-rule",
-        role: "한 걸음 더 갈 때의 값과 그 걸음이 주는 것을 견주는 셈을 방법 선택에 씁니다.",
+        role: "하나 더 할 때 드는 비용과 얻는 이득을 견주듯 설비를 고른다.",
       },
       {
         id: "absolute-vs-comparative-advantage",
-        role: "누가 무엇을 맡을지를 가르는 1단계의 분업 설명을 비교 대상으로 둡니다.",
+        role: "1권에서 본 분업처럼 누가 무엇을 맡을지 정하는 경우와 비교한다.",
       },
     ],
     introducedHere: [
       {
         id: "roundabout-production-economies",
-        role: "설비를 먼저 갖춰 이후 직접 작업을 줄일 수 있습니다. 고정비를 나누는 효과와 방법 자체를 바꾸는 효과를 구분합니다.",
+        role: "설비를 먼저 갖추면 이후에 직접 하는 일을 줄일 수 있다. 고정비를 나눠 아끼는 돈과 방법 자체를 바꿔 아끼는 돈을 구분한다.",
       },
       {
         id: "minimum-market-for-a-detour",
-        role: "새 방법에 먼저 더 쓰는 돈을 하나마다 아끼는 돈으로 나누면 두 비용이 같은 수량을 구할 수 있습니다.",
+        role: "처음에 더 드는 돈을 한 개마다 아끼는 돈으로 나누면 두 비용이 같은 수량을 구할 수 있다.",
       },
       {
         id: "market-extent-is-produced",
-        role: "생산성 변화가 다른 산업의 가격·소득·주문을 바꾸면 전문화의 조건도 달라질 수 있습니다.",
+        role: "생산성이 달라져 다른 산업의 가격과 소득, 주문이 변하면 전문화가 가능한 조건도 달라질 수 있다.",
       },
       {
         id: "industrial-differentiation",
-        role: "한 업체만으로 부족한 수량을 전문 생산자가 여러 고객에게서 모으면 다른 생산 방법을 선택할 수 있습니다.",
+        role: "고객 한 곳으로는 물량이 모자라도 전문 생산자가 여러 고객의 주문을 모으면 다른 방법으로 만들 수 있다.",
       },
       {
         id: "increasing-returns-not-monopoly",
-        role: "생산 비용이 낮아질 가능성과 실제 판매자가 하나로 남는 결과는 따로 검토합니다.",
+        role: "생산비가 내려갈 가능성과 실제로 판매자가 한 곳만 남는 결과는 따로 검토한다.",
       },
     ],
     conceptExplanations: [
@@ -215018,80 +215018,80 @@ export const ARTICLE_LEARNING: Readonly<
         id: "roundabout-production-economies",
         sectionId: "roundabout",
         intuition:
-          "설비를 먼저 갖춰 이후 직접 작업을 줄일 수 있습니다. 고정비를 나누는 효과와 방법 자체를 바꾸는 효과를 구분합니다.",
+          "설비를 먼저 갖추면 이후에 직접 하는 일을 줄일 수 있다. 고정비를 나눠 아끼는 돈과 방법 자체를 바꿔 아끼는 돈을 구분한다.",
         workedExample:
-          "B=60+4N에서 20개의 평균은 7, 100개의 평균은 4. 6입니다. 같은 방법에서도 평균이 낮아집니다. 100개에서는 C=300+N의 400이 B 460보다 작습니다.",
+          "B=60+4N에서 20개의 평균은 7, 100개의 평균은 4.6이다. 같은 방법으로도 평균이 낮아진다. 100개에서는 C=300+N의 400이 B의 460보다 작다.",
         boundary:
-          "같은 품질·기간·생산 여력과 아직 지출하지 않은 준비 비용을 비교합니다. 이미 돌려받을 수 없이 쓴 60은 새 5개 주문의 추가 비용에 다시 더하지 않으며 기회비용·재가동 비용 등은 따로 확인합니다.",
+          "품질과 기간, 생산 여력이 같고 준비 비용을 내기 전의 비교다. 이미 낸 60을 돌려받지 못하면 새 주문 5개의 추가 비용에 다시 더하지 않는다. 기회비용과 재가동 비용 등은 따로 본다.",
       },
       {
         id: "minimum-market-for-a-detour",
         sectionId: "minimum-market",
         intuition:
-          "새 방법에 먼저 더 쓰는 돈을 하나마다 아끼는 돈으로 나누면 두 비용이 같은 수량을 구할 수 있습니다.",
+          "처음에 더 드는 돈을 한 개마다 아끼는 돈으로 나누면 두 비용이 같은 수량을 구할 수 있다.",
         workedExample:
-          "A/B는 60÷6=10에서 동률, 정수 11개부터B가 더 쌉니다.B/C는(300−60)÷(4−1)=80에서 동률, 81개부터C가 더 쌉니다.",
+          "A와 B는 60÷6=10에서 동률이고 정수 11개부터 B가 싸다. B와 C는 (300−60)÷(4−1)=80에서 비용이 같고 81개부터 C가 싸다.",
         boundary:
-          "준비 비용 차이와 하나당 절약액이 양수이며 같은 수량·품질·납기·가동 여력을 전제합니다. 준비 비용만 크다고 필요한 수량이 반드시 커지지는 않으며 모든 대안을 비교합니다.",
+          "준비 비용 차이와 한 개당 절약액이 양수이고 수량과 품질, 납기, 가동 여력이 같다. 준비 비용이 크다고 필요한 수량도 반드시 크지는 않으므로 모든 대안을 비교한다.",
         proofIdea:
-          "두 전체 비용의 차이는 (F₂−F₁)−(c₁−c₂)N입니다. 두 차이가 양수이면 N이 커질수록 차이가 줄어 N*=(F₂−F₁)/(c₁−c₂)에서 0, 그보다 크면 음수입니다. 정수 수량의 엄격한 절약은 floor(N*)+1부터이며 동률에서는 두 방법을 모두 허용합니다.",
+          "전체 비용 차이는 (F₂−F₁)−(c₁−c₂)N이다. 두 차이가 양수면 N이 클수록 전체 차이는 줄고 N*=(F₂−F₁)/(c₁−c₂)에서 0이 된다. 그보다 크면 음수다. 정수 개로 주문하면 floor(N*)+1부터 새 방법이 더 싸다. 비용이 같으면 둘 다 고를 수 있다.",
         counterexample:
-          "C′=75+N이면 B의 준비 비용 60보다 크지만 B가 A보다 비싸지 않으려면 N≥10, C′보다 비싸지 않으려면 N≤5여야 합니다. B는 최저가 되지 않습니다. 9개에서A 90, B 96, C′ 84이므로 A→B만 순서대로 비교하면 더 싼 방법을 놓칩니다.",
+          "C′=75+N이라면 준비 비용은 B의 60보다 크다. 그래도 B가 A보다 비싸지 않으려면 N≥10, C′보다 비싸지 않으려면 N≤5여야 하니 B는 최저가 될 수 없다. 9개일 때 A는 90, B는 96, C′는 84다. A→B만 견주면 더 싼 방법을 놓친다.",
       },
       {
         id: "market-extent-is-produced",
         sectionId: "market-is-produced",
         intuition:
-          "생산성 변화가 다른 산업의 가격·소득·주문을 바꾸면 전문화의 조건도 달라질 수 있습니다.",
+          "생산성이 달라져 다른 산업의 가격과 소득, 주문이 변하면 전문화가 가능한 조건도 달라질 수 있다.",
         workedExample:
-          "세 고객의 30개 주문을 모은 90개 계획은 실제 주문과 지급 능력이 있을 때 성립합니다. 인구가 그대로여도 구매력과 산업 사이의 거래는 달라질 수 있습니다.",
+          "세 고객의 30개씩을 모아 90개를 만들려면 실제 주문과 지급 능력이 있어야 한다. 인구가 같아도 구매력과 산업 간 거래는 바뀔 수 있다.",
         boundary:
-          "Young 533~534쪽은 생산 활동 사이의 비례와 수요·공급 반응, 자본 축적·기술 습득·이동의 시간 조건을 논의합니다. 생산이 늘면 반드시 팔리거나 무한 성장한다는 뜻은 아닙니다.",
+          "Young의 533~534쪽은 생산 활동의 비례, 수요와 공급의 반응, 자본을 모으고 기술을 익히고 이동하는 데 드는 시간을 다룬다. 더 만들면 꼭 팔리거나 무한히 성장한다는 뜻은 아니다.",
       },
       {
         id: "industrial-differentiation",
         sectionId: "differentiation",
         intuition:
-          "한 업체만으로 부족한 수량을 전문 생산자가 여러 고객에게서 모으면 다른 생산 방법을 선택할 수 있습니다.",
+          "고객 한 곳으로는 물량이 모자라도 전문 생산자가 여러 고객의 주문을 모으면 다른 방법으로 만들 수 있다.",
         workedExample:
-          "각자 30개를 B로 만들면 180×3=540입니다. 90개를 모아 C로 만들면 390이며 추가 비용 60을 더하면 450, 180을 더하면 570입니다.",
+          "각자 30개를 B로 만들면 180×3=540이다. 90개를 모아 C로 만들면 390이다. 추가 비용이 60이면 450, 180이면 570이 된다.",
         boundary:
-          "부품 규격·일정·공급 능력을 맞추고 운송·검사·계약 비용을 더합니다. 생산 절약분이 고객 가격으로 전부 이전되거나 산업이 반드시 분리된다는 뜻은 아닙니다.",
+          "부품 규격과 일정, 공급 능력을 맞추고 운송과 검사, 계약 비용도 더한다. 아낀 생산비가 모두 고객에게 돌아가거나 반드시 산업이 분리된다고 볼 수 없다.",
       },
       {
         id: "increasing-returns-not-monopoly",
         sectionId: "not-monopoly",
         intuition:
-          "생산 비용이 낮아질 가능성과 실제 판매자가 하나로 남는 결과는 따로 검토합니다.",
+          "생산비가 내려갈 가능성과 실제로 판매자가 한 곳만 남는 결과는 따로 검토한다.",
         workedExample:
-          "시장 8개에서는A 80과두 업체가 4개씩 만드는 40+40이같습니다. 100개에서는C 400이두 업체가 50개씩 만드는 B의 260+260=520보다작습니다.",
+          "시장이 8개면 A의 80과 두 업체가 4개씩 만드는 40+40이 같다. 100개면 C의 400이 두 업체가 50개씩 B로 만드는 260+260=520보다 작다.",
         boundary:
-          "한 분할의 비용 비교로 모든 분할의 비용 조건이나 실제 독점 결과를 증명하지 않습니다. 진입·품질·운송·계약·규제·경쟁 행동과 판매가격도 확인합니다.",
+          "한 가지 분할의 비용만으로 모든 분할의 비용 조건이나 실제 독점을 입증할 수 없다. 진입과 품질, 운송, 계약, 규제와 경쟁 행동, 판매가격도 확인한다.",
       },
     ],
     conceptStages: [
       {
         label: "00 같은 부품의 세 방법",
         relation:
-          "B=60+4N에서 20개의 평균은 7, 100개의 평균은 4. 6입니다. 같은 방법에서도 평균이 낮아집니다. 100개에서는 C=300+N의 400이 B 460보다 작습니다.",
+          "B=60+4N에서 20개의 평균은 7, 100개의 평균은 4.6이다. 같은 방법으로도 평균이 낮아진다. 100개에서는 C=300+N의 400이 B의 460보다 작다.",
         concepts: ["roundabout-production-economies"],
       },
       {
         label: "01 동률과 모든 대안",
         relation:
-          "A/B는 60÷6=10에서 동률, 정수 11개부터B가 더 쌉니다.B/C는(300−60)÷(4−1)=80에서 동률, 81개부터C가 더 쌉니다.",
+          "A와 B는 60÷6=10에서 동률이고 정수 11개부터 B가 싸다. B와 C는 (300−60)÷(4−1)=80에서 비용이 같고 81개부터 C가 싸다.",
         concepts: ["minimum-market-for-a-detour"],
       },
       {
         label: "02 실제 주문과 전문화",
         relation:
-          "각자 30개를 B로 만들면 180×3=540입니다. 90개를 모아 C로 만들면 390이며 추가 비용 60을 더하면 450, 180을 더하면 570입니다.",
+          "각자 30개를 B로 만들면 180×3=540이다. 90개를 모아 C로 만들면 390이다. 추가 비용이 60이면 450, 180이면 570이 된다.",
         concepts: ["industrial-differentiation", "market-extent-is-produced"],
       },
       {
         label: "03 비용과 시장 결과",
         relation:
-          "시장 8개에서는A 80과두 업체가 4개씩 만드는 40+40이같습니다. 100개에서는C 400이두 업체가 50개씩 만드는 B의 260+260=520보다작습니다.",
+          "시장이 8개면 A의 80과 두 업체가 4개씩 만드는 40+40이 같다. 100개면 C의 400이 두 업체가 50개씩 B로 만드는 260+260=520보다 작다.",
         concepts: ["increasing-returns-not-monopoly"],
       },
     ],
@@ -215099,20 +215099,20 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "20개와 100개 주문에서 세 방법의 전체 비용과 최저를 비교하세요.",
+          "20개와 100개 주문에 세 방법을 쓰면 각각 얼마가 들고 어느 쪽이 가장 쌀까?",
         answerChecklist: [
-          "20개에서 A 200·B 140·C 320이므로 B가 최저이며 평균은 7입니다. 하나당 추가 비용 4와 구분합니다.",
-          "100개에서는 A 1000·B 460·C 400이므로 C가 최저입니다. C의 300은 B의 60에 더하는 누적 금액이 아닙니다.",
+          "20개는 A 200, B 140, C 320이다. 가장 싼 B의 평균비용은 7이고 하나 더 만들 때 드는 돈은 4다.",
+          "100개는 A 1000, B 460, C 400이므로 C가 최저다. C의 300은 B의 60에 더하는 금액이 아니다.",
         ],
         sectionId: "case",
         requiredConcepts: ["roundabout-production-economies"],
       },
       {
         level: "basic",
-        question: "10개와 80개는 왜 엄격히 더 싼 첫 정수 수량이 아닌가요?",
+        question: "10개와 80개를 왜 한쪽이 처음 더 싸지는 정수 수량으로 볼 수 없을까?",
         answerChecklist: [
-          "10개에서 A와 B가 100으로 동률이며 B가 더 싼 첫 정수는 11입니다.",
-          "80개에서 B와 C가 380으로 동률이며 C가 더 싼 첫 정수는 81입니다.",
+          "10개에서 A와 B는 모두 100이므로 B가 더 싼 첫 정수는 11이다.",
+          "80개에서 B와 C는 모두 380이므로 C가 더 싼 첫 정수는 81이다.",
         ],
         sectionId: "minimum-market",
         requiredConcepts: ["minimum-market-for-a-detour"],
@@ -215120,10 +215120,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "B를 그대로 써도 평균이 7에서 4. 6으로 바뀌는 이유를 계산하세요.",
+          "B를 계속 써도 평균이 7에서 4.6으로 바뀌는 이유는 무엇일까?",
         answerChecklist: [
-          "20개는 (60+4×20)/20=7, 100개는 (60+4×100)/100=4. 6입니다.",
-          "같은 준비 비용 60을 더 많은 수량에 나누므로 같은 방법에서도 평균은 낮아질 수 있습니다. 가동 여력과 품질을 같게 둔 가정입니다.",
+          "20개는 (60+4×20)/20=7이고 100개는 (60+4×100)/100=4.6이다.",
+          "준비 비용 60을 더 많은 부품에 나누면 같은 방법에서도 평균이 낮아진다. 가동 여력과 품질이 같다는 가정이다.",
         ],
         sectionId: "need",
         requiredConcepts: ["roundabout-production-economies"],
@@ -215131,10 +215131,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "이미 B의 60을 지출한 뒤 새 5개 주문을 추가하면 어떤 비용을 비교하나요?",
+          "B에 이미 60을 내고 나서 5개를 더 주문받았다면 어떤 비용을 견줄까?",
         answerChecklist: [
-          "돌려받을 수 없는 지출이고 가동 여력이 남는 가정에서는 앞으로 쓰는 4×5=20과 A의 10×5=50을 비교합니다.",
-          "과거 60을 새 주문에 다시 더하지 않습니다. 되팔 가치·다른 주문의 기회·정비와 재가동 비용이 있으면 앞으로 달라지는 비용에 포함합니다.",
+          "이미 낸 돈을 돌려받을 수 없고 가동 여력이 남았다면 앞으로 들 B의 4×5=20과 A의 10×5=50을 비교한다.",
+          "과거 지출 60을 새 주문에 다시 더하지 않는다. 되팔 가치와 다른 주문에 쓸 기회, 정비와 재가동 비용이 있다면 앞으로 달라지는 비용에 넣는다.",
         ],
         sectionId: "roundabout",
         requiredConcepts: ["roundabout-production-economies"],
@@ -215142,10 +215142,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "세 업체가 30개씩 만드는 경우와 90개를 모아 만드는 경우를 비교하세요.",
+          "세 업체가 30개씩 만들 때와 90개를 모아 만들 때 비용은 얼마나 다를까?",
         answerChecklist: [
-          "각자B로 180씩 만들어 합계 540, 모아서C로 만들면 390입니다. 생산 비용 차이는 150입니다.",
-          "추가 비용 60이면 450으로 90 절약, 추가 비용 180이면 570으로 30 증가입니다. 생산 절약이 고객 가격으로 전부 이전된다는 뜻은 아닙니다.",
+          "각자 B를 쓰면 180씩 들어 합계가 540이다. 모아서 C로 만들 때의 390과 생산비 차이는 150이다.",
+          "추가 비용이 60이면 450으로 90을 아낀다. 180이면 570으로 30 더 쓴다. 생산비를 아낀 만큼 고객이 내는 가격이 꼭 내려가지는 않는다.",
         ],
         sectionId: "differentiation",
         requiredConcepts: ["industrial-differentiation"],
@@ -215153,21 +215153,21 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "구매력과 생산 능력의 관계에서 왜 인구나 생산량 하나만 보면 부족한가요?",
+          "구매력과 생산 능력의 관계를 살필 때 인구나 생산량만으로는 무엇을 알기 어려울까?",
         answerChecklist: [
-          "같은 인구에서도 가격·소득·산업 간 주문이 바뀔 수 있습니다. 90개 계획에도 고객의 실제 주문과 지급 능력이 필요합니다.",
-          "Young의 설명에는 생산 활동의 비례, 수요·공급 반응, 자본 축적·기술 습득·이동의 시간이 포함됩니다. 만든 물건이 자동으로 팔린다는 뜻은 아닙니다.",
+          "인구가 같아도 가격과 소득, 산업 사이의 주문이 달라질 수 있다. 90개 생산 계획에도 고객의 실제 주문과 지급 능력이 필요하다.",
+          "Young은 생산 활동의 비례, 수요와 공급의 반응, 자본을 모으고 기술을 배우고 이동하는 시간을 짚었다. 만든 물건이 자동으로 팔린다는 뜻은 아니다.",
         ],
         sectionId: "market-is-produced",
         requiredConcepts: ["market-extent-is-produced"],
       },
       {
         level: "advanced",
-        question: "비용 동률 수량의 일반식을 유도하고 적용 조건을 설명하세요.",
+        question: "비용 동률 수량의 식은 어떻게 나오고 어떤 조건에서 쓸 수 있을까?",
         answerChecklist: [
-          "새 방법에서 기존 방법을 뺀 전체 비용은 ΔF−ΔcN입니다. ΔF=F₂−F₁>0,Δc=c₁−c₂>0이면 N*=ΔF/Δc에서 0이고 N>N*에서 새 방법이 더 쌉니다.",
-          "정수의 엄격한 절약은 floor(N*)+1부터입니다. 같은 품질·기간·수량·가동 여력과 아직 지출하지 않은 준비 비용을 비교합니다.",
-          "ΔF>0인데 Δc≤0이면 수량으로 차이를 회수하지 못합니다. 준비 비용이 같고 하나당 비용만 낮으면 모든 양의 수량에서 새 방법이 더 쌉니다.",
+          "새 방법의 전체 비용에서 기존 방법의 비용을 빼면 ΔF−ΔcN이다. ΔF=F₂−F₁>0, Δc=c₁−c₂>0이면 N*=ΔF/Δc에서 0이고 N>N*에서 새 방법이 더 싸다.",
+          "정수로 주문할 때는 floor(N*)+1부터 아낀다. 품질과 기간, 수량, 가동 여력이 같고 준비 비용은 아직 내지 않았다고 본다.",
+          "ΔF>0인데 Δc≤0이면 수량을 늘려도 차이를 메우지 못한다. 준비 비용이 같고 한 개당 비용만 낮다면 모든 양의 수량에서 새 방법이 더 싸다.",
         ],
         sectionId: "all-methods",
         requiredConcepts: ["minimum-market-for-a-detour"],
@@ -215175,11 +215175,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "C′=75+N일 때 B를 거치지 않는 이유와 순차 비교의 실패를 보이세요.",
+          "C′=75+N이면 왜 B를 거치지 않을까? 두 방법씩 순서대로 보면 어떤 선택을 놓칠까?",
         answerChecklist: [
-          "B가 A보다 비싸지 않으려면 N≥10, C′보다 비싸지 않으려면 N≤5여야 하므로 함께 만족할 수 없습니다.",
-          "9개에서 A 90·B 96·C′ 84이므로 C′가 최저입니다. A→B의 동률 10만 보고 멈추면 이 선택을 놓칩니다.",
-          "C′의 준비 비용 75가 B의 60보다 커도 전체 동률 수량이 반드시 더 크지는 않습니다. 절약액과 모든 대안을 함께 비교합니다.",
+          "B가 A보다 비싸지 않으려면 N≥10이고 C′보다 비싸지 않으려면 N≤5다. 둘을 동시에 만족할 수 없다.",
+          "9개일 때 A는 90, B는 96, C′는 84로 C′가 최저다. A→B가 비기는 10만 보고 멈추면 이 선택을 놓친다.",
+          "C′의 준비 비용 75가 B의 60보다 커도 두 비용이 같아지는 수량은 더 작을 수 있다. 절약액과 모든 대안을 함께 비교한다.",
         ],
         sectionId: "all-methods",
         requiredConcepts: ["minimum-market-for-a-detour"],
@@ -215187,10 +215187,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "비용 동률 수량이 시장보다 크면 한 업체가 더 싸다는 주장을 검토하세요.",
+          "두 방법의 비용이 같은 수량이 시장보다 크면 한 업체가 만드는 편이 더 쌀까?",
         answerChecklist: [
-          "시장 8개에서 A 80과 두 업체 4개씩의 40+40은 같습니다. 동률 수량 10이 8보다 커도 한 업체의 엄격한 비용 우위는 없습니다.",
-          "100개에서는 한 곳의C 400이 두 곳 50개씩의 260+260=520보다 쌉니다. 제시한 분할의 비교이며 모든 분할의 비용 조건이나 실제 독점 결과를 증명하지 않습니다.",
+          "시장이 8개면 A의 80과 두 업체가 4개씩 만드는 40+40은 같다. 동률 수량 10이 8보다 커도 한 업체가 더 싸지 않다.",
+          "100개는 한 곳이 C로 만드는 400이 두 곳에서 50개씩 만드는 260+260=520보다 싸다. 이렇게 나눴을 때의 비교다. 모든 분할의 비용이나 실제 독점을 증명하지 않는다.",
         ],
         sectionId: "not-monopoly",
         requiredConcepts: [
@@ -215201,11 +215201,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "큰 업체가 더 싸게 판다는 관찰에서 비용·가격·거래 조건을 어떻게 나누나요?",
+          "큰 업체가 더 싸게 판다면 생산비와 판매가격, 거래 조건을 어떻게 구별할까?",
         answerChecklist: [
-          "같은 설비의 고정비 배분, 다른 설비 선택, 전문 공급자의 비용 절약과 구매 협상·이윤 정책을 구분합니다.",
-          "수량·품질·납기·설비 여력·운송·계약·기회비용을 맞추고 판매가격과 생산비를 따로 확인합니다.",
-          "주문 자체가 이익인지에는 판매액·대금 지급일·수요의 불확실성도 필요합니다. 싸게 생산할 수 있다는 것만으로 투자 성공이나 가격 인하를 단정하지 않습니다.",
+          "같은 설비의 고정비를 나눈 효과, 설비를 바꾼 효과, 전문 공급자가 아낀 돈, 구매 협상과 이윤 정책을 구분한다.",
+          "수량과 품질, 납기, 설비 여력, 운송과 계약, 기회비용을 맞추고 판매가격과 생산비는 따로 조사한다.",
+          "주문에서 이익을 내는지는 판매액과 지급일, 수요의 불확실성을 함께 봐야 한다. 싸게 만든다고 투자에 성공했거나 판매가격이 내려간다고 단정할 수 없다.",
         ],
         sectionId: "not-monopoly",
         requiredConcepts: [
@@ -215222,61 +215222,61 @@ export const ARTICLE_LEARNING: Readonly<
         href: "https://gwern.net/doc/economics/automation/1928-young.pdf",
         sectionId: "minimum-market",
         problem:
-          "개별 기업 크기만으로 비용 절약과 산업 사이의 전문화·시장 확대를 설명하기 어렵습니다.",
+          "개별 기업의 크기만으로는 비용 절약과 산업 사이의 전문화, 시장 확대를 설명하기 어렵다.",
         contribution:
-          "우회 생산과 산업 사이 분업을 시장 크기와 연결하고, 생산과 구매력의 상호 영향 및 수확 체증을 독점과 동일시하는 추론의 한계를 논의합니다.",
+          "우회 생산과 산업 사이 분업을 시장 크기와 연결한다. 생산과 구매력이 서로 주는 영향, 수확 체증을 독점과 같다고 보는 추론의 한계도 다룬다.",
         assumptions:
-          "본문은 A10N·B60+4N·C300+N의 가정 모형입니다. 논문의 533~534쪽 수요·공급 반응 및 조정 시간과 539쪽 기업 규모 한계 가정을 보존합니다.",
+          "본문은 A 10N, B 60+4N, C 300+N으로 가정해 만든 모형이다. 논문 533~534쪽의 수요와 공급 반응, 조정 시간과 539쪽의 기업 규모 한계에 관한 가정을 남겼다.",
         evidenceScope:
-          "실제 공개 PDF의 527~534쪽·536~539쪽에서 관련 단락을 읽고 530·539쪽 이미지를 대조했습니다. 출판사 Vol38 issue152의 DOI10. 2307/2224097을 확인했습니다. 이전 JSTOR2224835는 다른 논문이어서 교체했습니다.",
+          "공개 PDF의 527~534쪽과 536~539쪽에서 관련 단락을 읽고 530·539쪽은 이미지로 대조했다. 출판사 Vol. 38, issue 152에서 DOI 10.2307/2224097을 확인했다. 종전 JSTOR 2224835는 다른 논문이어서 교체했다.",
         notClaim:
-          "전체 논문의 모든 내용을 검증했거나 숫자와 동률 식이 원문에 있거나 같은 방법에서 평균비용이 절대 내려가지 않는다고 주장하지 않습니다. 주문 합산과 비용 비교는 시장 독점의 실증 결과가 아닙니다.",
+          "논문 전체의 모든 내용을 검증하지 않았다. 예시 수치나 동률 식이 원문에 실렸다거나 같은 방법에서 평균비용이 절대 내려가지 않는다는 뜻도 아니다. 주문을 모아 비용을 비교한 예는 시장 독점을 실증한 결과가 아니다.",
       },
     ],
   },
   "firms/market-power-and-markup": {
     entryNote:
-      "같은 기간 가격 10에 3개를 파는 계획과 가격 9에 4개를 파는 계획의 매출·비용·이익을 비교합니다. 수량의 미분 조건과 실제 정수 주문, 생산 한도와 진입 비용을 구분합니다.",
+      "10을 받고 3개를 팔 때와 9를 받고 4개를 팔 때 같은 기간의 매출과 비용, 이익을 견준다. 수량을 미분하는 조건과 실제 정수 주문, 생산 한도와 진입 비용을 구분한다.",
     coreIdea:
-      "같은 가격으로 더 팔 때는 새 판매 수입과 다른 수량의 가격 차이를 함께 셉니다. 전체 이익을 최대화하는 선택은 수요·비용·허용 범위에 달려 있습니다. 내부 최적점의 마크업 관계와 잉여 계산을 생산 한도나 실제 시장 결과에 그대로 적용하지 않습니다.",
+      "모두 같은 가격을 받을 때는 한 개 더 판 수입과 앞의 수량에서 덜 받은 돈을 함께 센다. 가장 큰 이익을 남길 선택은 수요와 비용, 허용 범위에 따라 달라진다. 내부 최적점의 마크업 관계와 잉여 계산을 생산 한도에 막힌 경우나 실제 시장 결과에 그대로 적용하지 않는다.",
     assumedKnowledge: [
       {
         id: "minimum-market-for-a-detour",
-        role: "앞 글의 비용 동률 수량만으로 단일 판매자의 존재가 증명되지 않는다는 경계를 재사용합니다.",
+        role: "앞 글에서 두 생산 방식의 비용이 같아지는 수량만으로 단일 판매자의 존재를 증명할 수 없다는 점을 다시 짚는다.",
       },
       {
         id: "marginal-decision-rule",
-        role: "추가 매출과 추가 비용을 비교하되 정수·경계·전체 최대 여부를 확인합니다.",
+        role: "추가 매출과 추가 비용을 비교하고 정수 주문과 경계까지 포함해 전체 최댓값인지 확인한다.",
       },
       {
         id: "consumer-and-producer-surplus",
-        role: "고정비 0과 동일 비용 아래에서 소비자·생산자 잉여를 계산합니다.",
+        role: "고정비는 0, 비용은 같다고 두고 소비자와 생산자의 잉여를 구한다.",
       },
       {
         id: "deadweight-loss",
-        role: "일어나지 않은 가치 있는 거래의 잉여를 같은 수요·비용 아래에서 비교합니다.",
+        role: "양쪽 모두 이익을 볼 거래가 성사되지 않아 얻지 못한 잉여를 같은 수요와 비용에서 견준다.",
       },
     ],
     introducedHere: [
       {
         id: "price-setter-faces-whole-demand",
-        role: "같은 기간 가격을 바꾸면 해당 업체의 주문량도 달라질 수 있습니다.",
+        role: "같은 기간에 업체가 가격을 바꾸면 주문량도 달라질 수 있다.",
       },
       {
         id: "marginal-revenue-below-price",
-        role: "가격을 내린 대안에서는 새 판매 수입과 앞의 수량에 해당하는 가격 차이가 함께 생깁니다.",
+        role: "값을 낮출 때는 한 개 더 팔아 받은 돈과 앞의 수량에서 덜 받은 돈이 함께 생긴다.",
       },
       {
         id: "monopoly-stopping-condition",
-        role: "매끄러운 내부 최대점에서는 한계수입과 한계비용이 같습니다. 전체 최대와 허용 범위도 확인합니다.",
+        role: "매끄러운 내부 최대점에서는 한계수입과 한계비용이 같다. 허용 범위와 전체 최댓값도 확인한다.",
       },
       {
         id: "markup-set-by-elasticity",
-        role: "가격 기준의 이익 최적조건을 나누어 쓰면 마크업이 그 점의 가격탄력성 절댓값의 역수와 같습니다.",
+        role: "가격을 기준으로 쓴 이익 최대 조건을 정리하면 마크업이 그 점의 가격탄력성 절댓값의 역수와 같다.",
       },
       {
         id: "monopoly-output-restriction",
-        role: "같은 생산 비용에서 가격과 수량이 함께 바뀌면 이전된 몫과 거래 감소로 생기지 않은 잉여를 나눌 수 있습니다.",
+        role: "생산비가 같은 상태에서 가격과 수량이 함께 바뀌면 한쪽으로 넘어간 몫과 거래가 줄어 얻지 못한 잉여를 나눠 볼 수 있다.",
       },
     ],
     conceptExplanations: [
@@ -215284,65 +215284,65 @@ export const ARTICLE_LEARNING: Readonly<
         id: "price-setter-faces-whole-demand",
         sectionId: "facing-demand",
         intuition:
-          "같은 기간 가격을 바꾸면 해당 업체의 주문량도 달라질 수 있습니다.",
+          "같은 기간에 업체가 가격을 바꾸면 주문량도 달라질 수 있다.",
         workedExample:
-          "가격 10에는 3개, 9에는 4개가 팔리는 관계에서 가격 10과 수량 4를 함께 고를 수는 없습니다.",
+          "10을 받으면 3개, 9를 받으면 4개가 팔리는 수요라면 가격 10과 수량 4를 동시에 고를 수 없다.",
         boundary:
-          "가격수용은 자기 판매량이 가격에 거의 영향을 주지 않는다는 모형의 가정입니다. 판매자 수만으로 정하지 않으며 차별화·대체 상품·진입과 시장 경계를 확인합니다.",
+          "가격수용은 자기 판매량이 가격에 거의 영향을 주지 않는다고 보는 가정이다. 판매자 수만 보지 않고 상품 차이와 대체 상품, 진입과 시장 경계도 살핀다.",
       },
       {
         id: "marginal-revenue-below-price",
         sectionId: "marginal-revenue",
         intuition:
-          "가격을 내린 대안에서는 새 판매 수입과 앞의 수량에 해당하는 가격 차이가 함께 생깁니다.",
+          "값을 낮출 때는 한 개 더 팔아 받은 돈과 앞의 수량에서 덜 받은 돈이 함께 생긴다.",
         workedExample:
-          "3개에 10을 받는 매출 30과 4개에 9를 받는 매출 36의 차이는 9−3=6입니다. 미분값 R′(3)=7, R′(4)=5와 한 구간의 차이를 구분합니다.",
+          "3개를 10씩 팔면 매출이 30, 4개를 9씩 팔면 36이다. 차이는 9−3=6이다. 이 구간의 차이와 두 미분값 R′(3)=7, R′(4)=5를 구분한다.",
         boundary:
-          "과거 판매분 환불이 아니라 같은 기간의 대안 비교입니다. 내려가는 미분 가능한 수요와 양의 수량에서 MR=p+qp′<p이며 가격차별은 매출식을 바꿉니다.",
+          "같은 기간의 두 계획을 견준다. 예전 판매분을 환불한다는 뜻은 아니다. 미분할 수 있고 기울기가 음수인 수요와 양의 수량에서 MR=p+qp′<p다. 가격차별이 있으면 매출식이 달라진다.",
       },
       {
         id: "monopoly-stopping-condition",
         sectionId: "stopping-point",
         intuition:
-          "매끄러운 내부 최대점에서는 한계수입과 한계비용이 같습니다. 전체 최대와 허용 범위도 확인합니다.",
+          "매끄러운 내부 최대점에서는 한계수입과 한계비용이 같다. 허용 범위와 전체 최댓값도 확인한다.",
         workedExample:
-          "p=13−q, C=7q이면 π=6q−q²=9−(q−3)²입니다. 수량 3에서 이익 9가 최대이고 가격은 10입니다.",
+          "p=13−q, C=7q이면 π=6q−q²=9−(q−3)²이다. 수량 3에서 이익 9가 가장 크다. 가격은 10이다.",
         boundary:
-          "MR=MC는 일반적으로 필요조건이며 정수·생산 한도·진입 여부와 다른 후보도 비교합니다. 생산 한도 2에서는 MR9>MC7이지만 q2가 최대입니다.",
+          "MR=MC는 보통 내부 해의 필요조건이다. 정수 주문과 생산 한도, 진입 여부와 다른 후보도 살핀다. 한도가 2면 MR 9>MC 7이어도 q=2에서 최대다.",
         proofIdea:
-          "π′=MR−MC이므로 매끄러운 내부 최대점에서는 MR=MC입니다. 이 사례는 π=9−(q−3)²로 모든 허용 q에서 최대가 9임을 보이고 π″=−2로도 확인합니다. 단일 가격의 양의 수량과 p′<0에서 MR=p+qp′<p이므로 해당 내부 해에서는 p>MC입니다.",
+          "π′=MR−MC이므로 매끄러운 내부 최대점에서 MR=MC다. 여기서는 π=9−(q−3)²로 모든 허용 q에서 최댓값이 9임을 보이고 π″=−2로도 확인한다. 단일 가격에 수량이 양수이고 p′<0이면 MR=p+qp′<p이므로 이 내부 해에서 p>MC다.",
         counterexample:
-          "생산 한도 2이면 q3은 불가능합니다. 0≤q≤2에서 이익이 증가하므로 q2/p11/이익 8이 최대지만 MR9와 MC7은 같지 않습니다. 피할 수 있는 진입 고정비 10을 더하면 가장 큰 운영 이익 9보다 커서 미진입 0이 낫습니다.",
+          "생산 한도가 2이면 q=3을 고르지 못한다. 0≤q≤2에서 이익이 늘어 q=2, p=11에 이익 8이 가장 크지만 MR 9와 MC 7은 다르다. 피할 수 있는 진입 고정비 10이 따로 들면 가장 큰 운영 이익 9보다 커서 진입하지 않을 때의 0이 낫다.",
       },
       {
         id: "markup-set-by-elasticity",
         sectionId: "markup-size",
         intuition:
-          "가격 기준의 이익 최적조건을 나누어 쓰면 마크업이 그 점의 가격탄력성 절댓값의 역수와 같습니다.",
+          "가격을 기준으로 쓴 이익 최대 조건을 정리하면 마크업이 그 점의 가격탄력성 절댓값의 역수와 같다.",
         workedExample:
-          "기본 최적점 p10/q3에서 ε=−10/3이고 (10−7)/10=30%입니다. 같은 수요에서 MC9이면 p11/q2, ε=−11/2, 마크업 2/11≈18.18%입니다.",
+          "기본 최적점 p=10, q=3에서 ε=−10/3이고 (10−7)/10=30%다. 같은 수요에서도 MC가 9라면 p=11, q=2, ε=−11/2이고 마크업은 2/11≈18.18%다.",
         boundary:
-          "양의 가격·수량, 유한한 음의 수요 미분, 동일 가격·단일 상품의 매끄러운 내부 이익 최대점이 필요합니다. 비용이 최적점과 탄력성을 바꾸므로 비용과 무관한 관계가 아닙니다.",
+          "가격과 수량이 양수이고 수요의 미분값은 유한한 음수다. 같은 가격으로 한 상품을 팔며 매끄러운 내부 이익 최대점이 있어야 한다. 비용이 최적점과 탄력성도 바꾸므로 비용과 무관하지 않다.",
         proofIdea:
-          "가격 기준 내부 조건은 q+q′(p)(p−MC)=0입니다. 양의 q로 나누고 ε=q′(p)p/q를 대입하면 1+ε(p−MC)/p=0, 따라서 (p−MC)/p=−1/ε=1/|ε|입니다. MC>0이면 |ε|>1이며 MC=0인 내부 해에서는 |ε|=1일 수 있습니다.",
+          "가격 기준 내부 조건은 q+q′(p)(p−MC)=0이다. 양의 q로 나누고 ε=q′(p)p/q를 넣으면 1+ε(p−MC)/p=0이다. 따라서 (p−MC)/p=−1/ε=1/|ε|다. MC>0이면 |ε|>1이고 MC=0인 내부 해라면 |ε|=1일 수 있다.",
         counterexample:
-          "생산 한도 2의 p11/q2/MC7에서는 실제 마크업 4/11과 탄력성 절댓값 11/2의 역수 2/11이 다릅니다. 내부 최적점이 아니므로 등식을 적용하지 않습니다. 또 같은 수요에서도 MC7→9는 선택점과 마크업 30%→18.18%를 바꿉니다.",
+          "생산 한도 2, p=11, q=2, MC=7에서는 마크업 4/11이 탄력성 절댓값 11/2의 역수 2/11과 다르다. 내부 최적점이 아니어서 등식을 적용하지 않는다. 같은 수요에서도 MC가 7에서 9로 오르면 선택점이 달라지고 마크업이 30%에서 약 18.18%로 바뀐다.",
       },
       {
         id: "monopoly-output-restriction",
         sectionId: "what-is-lost",
         intuition:
-          "같은 생산 비용에서 가격과 수량이 함께 바뀌면 이전된 몫과 거래 감소로 생기지 않은 잉여를 나눌 수 있습니다.",
+          "생산비가 같은 상태에서 가격과 수량이 함께 바뀌면 한쪽으로 넘어간 몫과 거래가 줄어 얻지 못한 잉여를 나눠 볼 수 있다.",
         workedExample:
-          "p7/q6의 소비자 잉여 18·생산자 0이 p10/q3에서 소비자 4.5·생산자 9가 됩니다. 소비자 감소 13.5는 이전 9와 손실 4.5로 나뉩니다.",
+          "p=7, q=6에서 소비자 잉여는 18, 생산자 잉여는 0이다. p=10, q=3에서는 각각 4.5와 9다. 소비자 잉여가 줄어든 13.5 가운데 9는 이전, 4.5는 손실이다.",
         boundary:
-          "고정비 0·외부 효과 없음·같은 수요와 비용을 유지한 정적 비교입니다. 고정비가 있으면 생산자 잉여와 이익을 구분하며 실제 분할이나 정책의 모든 결과를 설명하지 않습니다.",
+          "고정비 0에 외부 효과가 없고 수요와 비용을 유지한 한 시점의 비교다. 고정비가 있으면 생산자 잉여와 이익을 구분한다. 실제 분할과 정책의 모든 결과를 설명하지는 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "00 같은 기간의 판매 계획",
-        relation: "가격별 수량과 전체 매출·비용·이익을 먼저 비교합니다.",
+        relation: "가격별 판매량과 전체 매출, 비용, 이익을 먼저 비교한다.",
         concepts: [
           "price-setter-faces-whole-demand",
           "marginal-revenue-below-price",
@@ -215350,18 +215350,18 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "01 미분과 실제 선택",
-        relation: "연속적인 내부 조건과 정수·생산 한도·진입 결정을 구분합니다.",
+        relation: "연속적인 수량에서 쓰는 내부 조건과 정수 주문, 생산 한도와 진입 결정을 구분한다.",
         concepts: ["monopoly-stopping-condition"],
       },
       {
         label: "02 최적점의 비율",
         relation:
-          "해당 점의 탄력성과 마크업을 계산하고 비용 변화로 위치가 바뀌는지 봅니다.",
+          "한 점의 탄력성과 마크업을 구하고 비용이 바뀌면 그 위치가 달라지는지 살핀다.",
         concepts: ["markup-set-by-elasticity"],
       },
       {
         label: "03 잉여와 적용 범위",
-        relation: "같은 비용의 정적 비교에서 이전과 손실을 나눕니다.",
+        relation: "비용을 유지한 한 시점의 비교에서 이전과 손실을 구분한다.",
         concepts: ["monopoly-output-restriction"],
       },
     ],
@@ -215369,10 +215369,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "가격 10에 3개를 파는 계획과 가격 9에 4개를 파는 계획의 매출·비용·이익을 계산하세요.",
+          "10을 받고 3개를 팔 때와 9를 받고 4개를 팔 때 각각 매출과 비용, 이익은 얼마일까?",
         answerChecklist: [
-          "각각 매출 30·비용 21·이익 9와 매출 36·비용 28·이익 8입니다.",
-          "매출이 6 늘지만 비용은 7 늘어 이익은 1 줄어듭니다. 단위 비용 7과 고정비 0을 둔 같은 기간의 비교입니다.",
+          "첫 계획은 매출 30에 비용 21로 이익은 9다. 둘째 계획은 매출 36에 비용 28로 이익이 8이다.",
+          "매출이 6 늘어도 비용이 7 늘어 이익은 1 준다. 같은 기간에 단위 비용 7, 고정비 0을 가정했다.",
         ],
         sectionId: "case",
         requiredConcepts: ["marginal-revenue-below-price"],
@@ -215380,20 +215380,20 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "새 판매의 수입 9에서 왜 3을 빼며 과거 거래의 환불과 어떻게 다른가요?",
+          "한 개 더 팔아 받은 9에서 왜 3을 뺄까? 지난 거래의 환불과는 어떻게 다를까?",
         answerChecklist: [
-          "가격 10의 계획에서 팔던 세 개에 해당하는 수량은 가격 9의 계획에서 하나당 1씩 덜 받아 합계 3이 줄어듭니다.",
-          "새 한 개의 9와 다른 수량의−3을 합치면 매출 증가 6입니다. 같은 기간의 동일 가격 대안을 비교하며 과거 거래를 환불한다는 가정이 아닙니다.",
+          "가격 10에 팔 수 있던 세 개도 가격 9를 적용하면 한 개마다 1씩 덜 받으므로 모두 3이 줄어든다.",
+          "새로 받은 9에 다른 수량의 −3을 합치면 매출 증가는 6이다. 같은 기간에 모두에게 같은 가격을 받는 두 대안을 비교한다. 과거 거래를 환불한다고 가정하지 않았다.",
         ],
         sectionId: "marginal-revenue",
         requiredConcepts: ["marginal-revenue-below-price"],
       },
       {
         level: "basic",
-        question: "판매자가 여럿이면 모두 가격수용자인가요?",
+        question: "판매자가 여럿이면 누구나 주어진 가격을 받아들여야 할까?",
         answerChecklist: [
-          "아닙니다. 상품이나 서비스 차이로 개별 업체의 가격에 따라 주문이 달라질 수 있습니다.",
-          "가격수용은 자기 판매량이 시장가격에 거의 영향을 주지 않는다는 모형의 가정입니다. 수요와 대체 상품·시장 경계·진입을 따로 확인합니다.",
+          "그렇지 않다. 상품이나 서비스에 차이가 있으면 개별 업체의 가격에 따라 주문량이 달라질 수 있다.",
+          "가격수용은 자기 판매량이 시장가격에 거의 영향을 주지 않는다는 가정이다. 수요와 대체 상품, 시장 경계와 진입을 따로 조사한다.",
         ],
         sectionId: "facing-demand",
         requiredConcepts: ["price-setter-faces-whole-demand"],
@@ -215401,10 +215401,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "연속 수량의 이익 최대점과 3개에서 4개로 가는 정수 주문의 매출 차이를 구분하세요.",
+          "연속 수량에서 이익이 가장 큰 점과 정수로 3개에서 4개로 늘릴 때의 매출 차이는 어떻게 구할까?",
         answerChecklist: [
-          "π=6q−q²=9−(q−3)²이므로 q3에서 최대 9이며 가격은 10입니다.",
-          "MR(3)=7, MR(4)=5는 각 점의 미분값입니다. 유한한 차이 R(4)−R(3)=36−30=6과 구분하며 비용 증가 7을 빼면 이익이 1 줄어듭니다.",
+          "π=6q−q²=9−(q−3)²이므로 q=3에서 이익 9가 가장 크고 가격은 10이다.",
+          "MR(3)=7, MR(4)=5는 각 점의 미분값이다. 한 개를 더 팔 때의 유한한 차이는 R(4)−R(3)=36−30=6이다. 비용 증가 7을 빼면 이익은 1 줄어든다.",
         ],
         sectionId: "stopping-point",
         requiredConcepts: [
@@ -215414,10 +215414,10 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "기본 최적점의 가격탄력성과 가격 기준 마크업을 계산하세요.",
+        question: "기본 최적점에서 가격탄력성과 가격 기준 마크업은 얼마일까?",
         answerChecklist: [
-          "q′(p)=−1이고 p10/q3이므로 ε=−10/3입니다. 절댓값의 역수는 3/10입니다.",
-          "(10−7)/10=30%이며 비용을 분모로 한 원가 가산율 3/7과 구분합니다. 해당 점의 미분 반응이며 유한한 1% 변화와 항상 같지는 않습니다.",
+          "q′(p)=−1, p=10, q=3에서 ε=−10/3이다. 절댓값을 구해 뒤집으면 3/10이 나온다.",
+          "가격 기준은 (10−7)/10=30%다. 비용이 분모인 원가 가산율 3/7과 다르다. 탄력성은 그 점의 미분 반응이어서 유한한 1% 변화와 매번 같지는 않다.",
         ],
         sectionId: "markup-size",
         requiredConcepts: ["markup-set-by-elasticity"],
@@ -215425,10 +215425,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "수량 6·가격 7의 기준과 수량 3·가격 10의 소비자·생산자 잉여를 비교하세요.",
+          "수량 6, 가격 7일 때와 수량 3, 가격 10일 때 소비자와 생산자 잉여는 각각 얼마일까?",
         answerChecklist: [
-          "기준은 소비자 18·생산자 0·합계 18이고 다른 경우는 소비자 4.5·생산자 9·합계 13.5입니다.",
-          "소비자 감소 13.5는 이전 9와 전체 잉여 손실 4.5로 나뉩니다. 고정비 0과 외부 효과 없음, 같은 수요·비용의 정적 비교라는 가정을 보존합니다.",
+          "기준은 소비자 18과 생산자 0으로 합계 18이다. 다른 경우는 소비자 4.5에 생산자 9를 더해 13.5가 남는다.",
+          "소비자 잉여 감소분 13.5는 이전 9와 전체 잉여 손실 4.5로 나뉜다. 고정비가 0이고 외부 효과가 없으며 같은 수요와 비용을 유지한 한 시점의 비교다.",
         ],
         sectionId: "what-is-lost",
         requiredConcepts: ["monopoly-output-restriction"],
@@ -215436,11 +215436,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "내부 최적조건을 유도하고 정수·생산 한도·진입 고정비를 검토하세요.",
+          "내부 최적 조건은 왜 성립할까? 정수와 생산 한도, 진입 고정비도 고려하면 어떻게 될까?",
         answerChecklist: [
-          "π′=MR−MC이므로 매끄러운 내부 최대점의 필요조건은 MR=MC입니다. 이번 π=9−(q−3)²와 π″=−2는 전체 최대를 확인합니다.",
-          "정수에서는 실제 허용 수량들의 전체 이익을 비교합니다. 생산 한도 2이면 q2/p11/이익 8이 최대지만 MR9>MC7입니다.",
-          "피할 수 있는 진입 고정비 10을 더하면 최선의 운영 이익 9−10=−1보다 미진입 0이 낫습니다. 이미 회수 불가능하게 지출한 10은 이후 달라지는 비용과 구분합니다.",
+          "π′=MR−MC이므로 매끄러운 내부 최대점에서는 MR=MC여야 한다. 이 예는 π=9−(q−3)²와 π″=−2로 전체 최대를 확인했다.",
+          "정수로 주문하면 허용 수량마다 전체 이익을 비교한다. 한도가 2라면 q=2, p=11에 이익 8이 가장 크지만 MR 9>MC 7이다.",
+          "진입하지 않으면 피할 수 있는 고정비 10을 내면 최대 운영 이익에서도 9−10=−1이다. 미진입 0이 낫다. 이미 썼고 회수할 수 없는 10은 앞으로 바뀌는 비용과 구별한다.",
         ],
         sectionId: "limits",
         requiredConcepts: ["monopoly-stopping-condition"],
@@ -215448,11 +215448,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Cournot의 가격 기준 조건에서 마크업 식을 유도하고 적용 조건을 설명하세요.",
+          "쿠르노(Cournot)의 가격 기준 조건에서 어떻게 마크업 식을 구할까? 언제 쓸 수 있을까?",
         answerChecklist: [
-          "q+q′(p)(p−MC)=0을 양의q로 나누면 1+ε(p−MC)/p=0입니다. 따라서 (p−MC)/p=−1/ε=1/|ε|입니다.",
-          "양의p·q, 유한한 음의q′, 단일 상품·동일 가격·미분 가능한 내부 이익 최대가 필요합니다. 경계와 정수 선택에는 그대로 대입하지 않습니다.",
-          "MC>0인 해당 내부 해는 |ε|>1이며 MC=0이면 |ε|=1일 수 있습니다. 한계비용이 알려져 있다는 가정과 실제 비용 추정의 어려움을 구분합니다.",
+          "q+q′(p)(p−MC)=0을 양의 q로 나누면 1+ε(p−MC)/p=0이다. 따라서 (p−MC)/p=−1/ε=1/|ε|다.",
+          "p와 q가 양수이고 q′가 유한한 음수여야 한다. 한 상품을 같은 가격으로 팔 때 미분 가능한 내부 이익 최대점에서 쓴다. 경계나 정수 선택에는 그대로 넣지 않는다.",
+          "MC>0이면 이 내부 해는 |ε|>1이고 MC=0이면 |ε|=1일 수 있다. 한계비용을 안다고 가정한 경우와 실제 비용 추정의 어려움을 구분한다.",
         ],
         sectionId: "markup-size",
         requiredConcepts: [
@@ -215463,11 +215463,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "같은 비용의 두 수요와 같은 수요의 비용 변경을 비교해 비용이 무관하다는 주장을 검토하세요.",
+          "같은 비용의 두 수요와 같은 수요에서 비용만 바꾼 경우를 비교하면 비용이 무관하다고 볼 수 있을까?",
         answerChecklist: [
-          "MC7에서 p=13−q와 p=19−2q는 최적 수량 3, 가격 10과 13입니다. 탄력성 절댓값은 10/3과 13/6, 마크업은 30%와약 46.15%입니다.",
-          "기본 수요에서 MC9이면 최적 q2/p11, 탄력성 절댓값 11/2, 마크업 2/11≈18.18%입니다. 비용이 읽는 최적점과 마크업을 바꿉니다.",
-          "선택한 두 수요의 가정 비교이며 기울기만으로 모든 점의 탄력성을 정하거나 실제 대체 상품의 효과를 측정한 것은 아닙니다.",
+          "MC가 7일 때 p=13−q와 p=19−2q의 최적 수량은 모두 3이고 가격은 10과 13이다. 탄력성의 절댓값은 10/3과 13/6, 마크업은 30%와 약 46.15%다.",
+          "기본 수요에서 MC가 9면 최적점은 q=2, p=11이다. 탄력성의 절댓값은 11/2, 마크업은 2/11≈18.18%다. 비용이 바뀌어 최적점과 마크업이 달라졌다.",
+          "두 수요를 골라 가정한 비교다. 기울기만으로 모든 점의 탄력성을 정했거나 실제 대체 상품의 효과를 측정한 것은 아니다.",
         ],
         sectionId: "elasticity-comparison",
         requiredConcepts: ["markup-set-by-elasticity"],
@@ -215475,11 +215475,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "잉여 손실이 생긴다는 사실에서 기업을 분할하는 편이 항상 낫다는 결론이 나오나요?",
+          "잉여 손실이 있으면 기업을 나누는 편이 늘 나을까?",
         answerChecklist: [
-          "아닙니다. 4.5는 같은 수요·생산 비용을 유지한 정적 비교입니다. 실제 분할은 생산비·운송·계약·품질·투자 조건을 바꿀 수 있습니다.",
-          "비용 동률 수량이 시장보다 크다는 사실만으로 단일 기업의 비용 우위가 증명되지 않습니다. 바뀐 조건의 전체 비용과 거래를 확인해야 합니다.",
-          "고정비 회수·미래 투자·분배·외부 효과를 모두 포함한 정책 판단과 해당 잉여 계산을 구분합니다.",
+          "그렇지 않다. 4.5는 수요와 생산비를 고정한 한 시점의 비교에서 나왔다. 실제 분할은 생산비와 운송, 계약, 품질, 투자 조건도 바꿀 수 있다.",
+          "두 방법의 비용이 같은 수량이 시장보다 커도 한 기업의 비용 우위가 입증되지는 않는다. 조건이 달라지면 전체 비용과 거래를 다시 살핀다.",
+          "고정비 회수와 미래 투자, 분배와 외부 효과까지 반영한 정책 판단과 이 잉여 계산을 구분한다.",
         ],
         sectionId: "limits",
         requiredConcepts: [
@@ -215495,15 +215495,15 @@ export const ARTICLE_LEARNING: Readonly<
         href: "https://archive.org/details/researchesintom00fishgoog",
         sectionId: "cournot-source",
         problem:
-          "판매자가 가격별 판매량을 마주할 때 매출과 생산 비용을 함께 고려한 선택 조건이 필요합니다.",
+          "가격별로 다른 판매량을 마주하는 판매자라면 매출과 생산비를 함께 고려해 고를 기준이 필요하다.",
         contribution:
-          "비용을 뺀 수입의 가격 기준 조건을 제시하고 생산 한도로 내부 해를 택할 수 없는 경우를 별도로 논의합니다. 이 글은 그 조건에서 마크업 관계를 유도합니다.",
+          "비용을 뺀 수입이 가장 커지는 조건을 가격으로 쓰고 생산 한도 때문에 내부 해를 고를 수 없는 경우도 다룬다. 이 글에서는 그 조건으로 마크업 관계를 유도한다.",
         assumptions:
-          "단일 가격·가격에 따른 판매량·수량에 따른 생산 비용을 둡니다. 원문의 생산 한도와 정지점의 최대·최소 구분을 보존합니다.",
+          "단일 가격에서 판매량은 가격에 따라 달라지고 생산비는 수량에 따라 달라진다. 원문에 나온 생산 한도와 정지점의 최대·최소 구분을 유지했다.",
         evidenceScope:
-          "실제 공개 1897년 영어 번역 스캔과 관련 OCR의 54~59쪽을 읽고 56·57·58·59쪽 이미지를 대조했습니다. 프랑스어 초판 전체를 검증한 것은 아닙니다.",
+          "공개된 1897년 영어 번역 스캔과 관련 OCR의 54~59쪽을 읽고 56·57·58·59쪽은 이미지로 대조했다. 프랑스어 초판 전체를 검증한 것은 아니다.",
         notClaim:
-          "13−q·비용 7·잉여 4.5는 글의 가정 계산이며 원문 관측 자료가 아닙니다. 마크업의 탄력성 형태와 현대적인 잉여 분해는 이 글의 유도와 적용이며 같은 식이 원문에 그 형태로 실렸다는 뜻이 아닙니다.",
+          "13−q와 비용 7, 잉여 4.5는 가정한 수치로 계산했다. 원문의 관측 자료는 아니다. 탄력성으로 쓴 마크업 식과 현대적인 잉여 분해도 이 글에서 유도해 적용했다. 원문에 같은 모양의 식이 실렸다고 보지 않는다.",
       },
     ],
   },
@@ -223769,43 +223769,43 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "macro/what-ricardo-assumed": {
     entryNote:
-      "1단계가 교역의 이득이 왜 생기는지를 소유합니다. 이 글은 그 메커니즘을 다시 설명하지 않고, 그 논증이 서 있는 전제와 전제가 풀렸을 때의 결론만 읽습니다.",
+      "교역의 이득이 생기는 이유는 1장에서 봤다. 이번에는 그 과정의 설명을 되풀이하지 않고 어떤 전제가 필요하고 전제를 풀면 결과가 어떻게 바뀌는지 읽는다.",
     coreIdea:
-      "한쪽 100명분을 다른 쪽 80명분과 바꾸는 교환이 나라 사이에서는 지속되는데 같은 나라 안에서는 지속되지 않으며, 저자는 그 차이를 자본이 국경을 넘기 어렵다는 것으로 설명합니다. 그 전제가 풀리면 두 물건이 절대적으로 더 싼 한 곳에서 만들어지고 이윤율 차이가 사라진다는 것까지 저자 자신이 적어 두었으므로, 이 장의 결론은 조건부 명제입니다. 그리고 그 조건을 떠받친 것은 기술이 아니라 사람의 마음과 제도였습니다.",
+      "100명분을 80명분과 바꾸는 교환은 나라 사이에서 이어지지만 같은 나라 안에서는 이어지지 않는다. 리카도는 자본이 국경을 넘기 어렵다는 점으로 그 차이를 설명했다. 자본이 자유롭게 움직이면 두 물건 모두 더 싸게 만들 수 있는 한 곳으로 생산이 모이고 이윤율 차이가 사라진다고도 적었다. 이 결론에는 조건이 붙는다. 사람들의 마음과 제도가 그 조건을 뒷받침했다.",
     assumedKnowledge: [
       {
         id: "absolute-vs-comparative-advantage",
-        role: "왜 그런 교환이 양쪽에 이득인지는 1단계가 소유하므로 결과만 가져다 씁니다.",
+        role: "교환이 양쪽에 왜 이로운지는 1장에서 설명했으므로 그 결과만 가져온다.",
       },
       {
         id: "terms-of-trade-range",
-        role: "양쪽 모두 이득인 교환 비율의 구간을 전제로 두고 그 구간이 어디서 유지되는지를 묻습니다.",
+        role: "양쪽이 모두 이득을 볼 교환 비율의 범위가 어디에서 유지되는지 묻는다.",
       },
       {
         id: "transaction-cost",
-        role: "자본이 국경을 넘기 어렵다는 말을 오늘의 용어로 옮기는 데 씁니다.",
+        role: "자본이 국경을 넘기 어렵다는 말을 오늘의 용어로 설명한다.",
       },
       {
         id: "broken-assumption-diagnosis",
-        role: "가정을 짚는 방법을 빗나간 예측이 아니라 아직 서 있는 결론에 적용합니다.",
+        role: "빗나간 예측에서 살펴본 가정을 확인하는 방법을 아직 성립하는 결론에도 적용한다.",
       },
     ],
     introducedHere: [
       {
         id: "exchange-ratio-only-across-borders",
-        role: "안과 밖이 갈린다는 사실을 정의합니다.",
+        role: "국내와 국외 교환에서 무엇이 다른지 찾는다.",
       },
       {
         id: "capital-immobility-premise",
-        role: "그 차이를 만드는 전제를 적습니다.",
+        role: "무엇이 그 차이를 만드는지 전제를 적는다.",
       },
       {
         id: "counterfactual-under-mobility",
-        role: "전제가 풀렸을 때 저자가 적은 결론을 세웁니다.",
+        role: "전제를 바꿔 저자가 내린 결론을 읽는다.",
       },
       {
         id: "premise-grounded-in-sentiment",
-        role: "그 전제가 무엇에 기대고 있었는지를 가릅니다.",
+        role: "저자가 무엇을 근거로 전제를 뒀는지 확인한다.",
       },
     ],
     conceptExplanations: [
@@ -223813,66 +223813,66 @@ export const ARTICLE_LEARNING: Readonly<
         id: "exchange-ratio-only-across-borders",
         sectionId: "inside-vs-outside",
         intuition:
-          "영국이 100명분을 주고 포르투갈 80명분을 받는 일은 계속되는데, 요크셔 100명분을 런던 80명분과 바꾸는 일은 계속되지 않습니다.",
+          "영국 100명분과 포르투갈 80명분은 계속 교환할 수 있다. 요크셔 100명분과 런던 80명분은 계속 교환하기 어렵다.",
         workedExample:
-          "안에서는 런던 쪽이 더 남으면 요크셔 자본이 런던으로 옮겨 가 차이를 지웁니다. 차이가 지워지면 그런 비율도 남지 않습니다.",
+          "국내에서는 런던의 수익이 더 크면 요크셔의 자본이 런던으로 간다. 그 결과 수익 차이가 사라지면 같은 비율도 남지 않는다.",
         boundary:
-          "교환이 한 번도 일어나지 않는다는 뜻이 아니라 그 비율이 지속되지 않는다는 뜻입니다.",
+          "국내에서 한 번도 교환이 일어날 수 없다는 뜻은 아니다. 그 비율이 계속되기 어렵다는 뜻이다.",
       },
       {
         id: "capital-immobility-premise",
         sectionId: "the-assumption",
         intuition:
-          "같은 나라 안에서는 자본이 더 남는 곳으로 활발히 옮겨 가고, 나라를 넘어가기는 어렵습니다.",
+          "한 나라 안에서는 자본이 수익이 큰 곳으로 활발히 옮겨 가지만 국경을 넘기는 어렵다.",
         workedExample:
-          "포르투갈이 옷감을 90명이면 만드는데도 영국 자본이 그리로 가지 않습니다. 그래서 두 나라의 수익 차이가 남은 채로 지속됩니다.",
+          "포르투갈에서 옷감을 90명이 만들 수 있지만 영국 자본은 그곳으로 가지 않는다. 그래서 두 나라의 수익 차이가 남는다.",
         boundary:
-          "비판자가 뒤에 찾아낸 약점이 아니라 저자가 같은 장에 적어 둔 조건입니다. 이 글은 그 자리를 다시 읽을 뿐입니다.",
+          "리카도가 같은 장에 직접 적은 조건이다. 훗날 비판자가 찾아내야 했던 약점은 아니다. 이 글은 저자가 적은 조건을 다시 읽는다.",
       },
       {
         id: "counterfactual-under-mobility",
         sectionId: "if-it-moves",
         intuition:
-          "자본이 넘어갈 수 있으면 두 물건을 다 더 싸게 만드는 곳으로 모입니다.",
+          "자본이 국경을 자유롭게 넘을 수 있으면 두 물건을 모두 더 싸게 만드는 곳에 생산이 모인다.",
         workedExample:
-          "포르투갈은 옷감 90명, 포도주 80명으로 둘 다 적습니다. 자본이 자유로우면 둘 다 거기서 만들어지고 영국의 옷감 자본과 노동이 옮겨 갑니다.",
+          "포르투갈은 옷감에 90명, 포도주에 80명이 필요해 둘 다 영국보다 적다. 자본이 자유롭게 움직이면 포르투갈에서 둘 다 만들고 영국의 옷감 생산에 쓰던 자본과 노동이 그쪽으로 간다.",
         proofIdea:
-          "자본이 머무를 때 각 나라가 고르는 기준은 자기 안의 맞바꿈 비율입니다. 영국은 100/120, 포르투갈은 90/80으로 두 비율이 다르므로 서로 다른 쪽을 맡습니다. 자본이 움직일 수 있으면 비교 대상이 같은 나라 안의 두 물건이 아니라 두 나라의 같은 물건이 되어 90과 100, 80과 120을 직접 견주게 되고, 둘 다 작은 쪽이 둘 다 가져갑니다.",
+          "자본이 국내에 머물면 각 나라 안에서 옷감과 포도주의 교환 비율을 본다. 영국은 100/120, 포르투갈은 90/80이다. 두 비율이 달라서 각자 다른 물건을 맡는다. 자본이 자유롭게 움직이면 두 나라에서 같은 물건을 만들 때 드는 노동을 견준다. 옷감은 90과 100, 포도주는 80과 120이다. 두 물건에 모두 사람이 덜 드는 곳에서 둘 다 만든다.",
         counterexample:
-          "한 나라가 한쪽만 싸고 다른 쪽은 비싸면 자본이 자유로워도 생산이 한 곳으로 모이지 않습니다. 모이는 결론은 한쪽이 둘 다 절대적으로 쌀 때의 것입니다.",
+          "한 나라가 한 물건만 싸고 다른 물건은 비싸면 자본이 자유롭게 움직여도 생산이 한곳에 모이지 않는다. 한 나라가 두 물건을 모두 더 싸게 만들 때의 결과다.",
         boundary:
-          "이 반사실은 저자가 적은 것이고, 오늘날 자본이 실제로 얼마나 움직이는지는 이 글이 다루지 않습니다.",
+          "전제를 바꾼 경우도 저자가 직접 썼다. 오늘날 자본이 실제로 얼마나 움직이는지는 여기서 다루지 않는다.",
       },
       {
         id: "premise-grounded-in-sentiment",
         sectionId: "what-he-leaned-on",
         intuition:
-          "전제가 기술에 기대고 있으면 기술이 바뀔 때, 마음에 기대고 있으면 마음이 바뀔 때 결론이 흔들립니다.",
+          "기술을 근거로 두면 기술이 변할 때, 사람의 마음을 근거로 두면 마음이 변할 때 결론이 흔들린다.",
         workedExample:
-          "저자가 든 근거는 손이 닿지 않는 곳에 재산을 두는 불안과 고향을 떠나기 싫은 마음이었고, 그 마음이 약해지는 것을 보고 싶지 않다고 덧붙입니다.",
+          "저자는 직접 관리하기 어려운 곳에 재산을 두는 불안과 고향을 떠나기 싫은 마음을 들었다. 그런 마음이 약해지는 걸 보고 싶지 않다고도 했다.",
         boundary:
-          "근거의 종류를 가르는 것과 전제가 지금 성립하는지 판정하는 것은 다릅니다. 이 글은 앞쪽만 합니다.",
+          "근거의 종류를 가리는 일과 전제가 오늘날에도 맞는지 살피는 일은 다르다. 여기서는 근거의 종류까지만 가린다.",
       },
     ],
     conceptStages: [
       {
         label: "00 안과 밖",
-        relation: "같은 비율이 한쪽에서만 지속됩니다.",
+        relation: "같은 교환 비율이 나라 사이에서만 지속된다.",
         concepts: ["exchange-ratio-only-across-borders"],
       },
       {
         label: "01 전제",
-        relation: "그 차이를 만드는 조건이 적혀 있습니다.",
+        relation: "그 차이를 만드는 조건을 읽는다.",
         concepts: ["capital-immobility-premise"],
       },
       {
         label: "02 전제가 풀리면",
-        relation: "저자 자신이 다른 결론을 적어 두었습니다.",
+        relation: "저자가 직접 다른 경우의 결론도 적었다.",
         concepts: ["counterfactual-under-mobility"],
       },
       {
         label: "03 무엇에 기댔는가",
-        relation: "전제를 떠받친 근거의 종류를 가릅니다.",
+        relation: "전제를 뒷받침한 근거의 성격을 살핀다.",
         concepts: ["premise-grounded-in-sentiment"],
       },
     ],
@@ -223880,7 +223880,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "이 장의 네 숫자를 적고, 어느 나라가 어느 물건에서 유리한지 쓰세요.",
+          "네 수를 적어 보면 어느 나라가 어떤 물건을 만들 때 유리할까?",
         answerChecklist: [
           "영국 옷감 100명·포도주 120명",
           "포르투갈 옷감 90명·포도주 80명",
@@ -223893,7 +223893,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "요크셔 100명분을 런던 80명분과 바꾸는 일이 계속되지 않는 이유를 쓰세요.",
+          "요크셔 100명분과 런던 80명분의 교환이 계속되지 않는 까닭은 무엇일까?",
         answerChecklist: [
           "안에서는 자본이 더 남는 쪽으로 옮겨 감",
           "그 움직임이 수익 차이를 지움",
@@ -223906,7 +223906,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "저자가 안과 밖의 차이를 설명하기 위해 든 조건을 쓰고, 그것이 어디에 적혀 있는지 쓰세요.",
+          "저자는 국내와 국외의 차이를 설명하기 위해 어떤 조건을 어디에 적었을까?",
         answerChecklist: [
           "자본이 나라 사이를 옮겨 가기는 어려움",
           "같은 나라의 지방 사이는 활발함",
@@ -223919,7 +223919,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "자본이 자유롭게 움직인다면 옷감과 포도주가 어디서 만들어지는지와, 그 결론을 누가 적었는지 쓰세요.",
+          "자본이 자유롭게 움직이면 옷감과 포도주는 어디에서 만들까? 누가 이 결론을 적었을까?",
         answerChecklist: [
           "둘 다 포르투갈에서 만들어짐",
           "영국의 옷감 자본과 노동이 옮겨 감",
@@ -223932,7 +223932,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "자본이 자유롭게 흐를 때 이윤율과 물건 값의 차이가 어떻게 되는지 쓰세요.",
+          "자본이 자유롭게 흐르면 이윤율과 물건값의 차이는 어떻게 될까?",
         answerChecklist: [
           "이윤율에 차이가 없어짐",
           "값에 남는 차이는 옮기는 데 더 드는 품뿐",
@@ -223945,7 +223945,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "저자가 자본이 국경을 넘지 않는 이유로 든 두 가지를 쓰고, 그 뒤에 덧붙인 말을 쓰세요.",
+          "저자는 자본이 국경을 쉽게 넘지 않는 이유로 두 가지를 들었다. 어떤 이유일까? 그 뒤에 무엇을 덧붙였을까?",
         answerChecklist: [
           "손이 닿지 않는 곳에 재산을 두는 불안",
           "고향과 익힌 습관을 떠나기 꺼리는 마음",
@@ -223958,7 +223958,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "자본이 머무를 때와 움직일 때 고르는 기준이 어떻게 달라지는지 네 숫자로 유도하세요.",
+          "자본이 머물 때와 옮겨 갈 때 생산지를 고르는 기준이 어떻게 달라질까? 네 수로 설명해 보자.",
         answerChecklist: [
           "머무를 때는 나라 안의 맞바꿈 비율을 봄",
           "영국 100/120과 포르투갈 90/80이 다름",
@@ -223971,7 +223971,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "자본이 자유로워도 생산이 한 곳으로 모이지 않는 경우를 들고, 모인다는 결론이 어떤 조건의 것인지 쓰세요.",
+          "자본이 자유롭게 움직여도 두 물건의 생산이 한곳에 모이지 않는 예는 무엇일까? 모인다는 결론에는 어떤 조건이 필요할까?",
         answerChecklist: [
           "한 나라가 한쪽만 싸고 다른 쪽은 비싼 경우",
           "그때는 자본이 자유로워도 나뉨",
@@ -223984,7 +223984,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "자본이 국경을 넘기 어렵다는 전제를 거래에 드는 값으로 바꿔 적고, 그 값이 작아지면 어떻게 되는지 쓰세요.",
+          "자본이 국경을 넘기 어려운 이유를 거래 비용으로 설명하면 어떨까? 그 비용이 작아지면 어떻게 될까?",
         answerChecklist: [
           "상대를 찾고 조건을 따지고 약속을 강제하는 값",
           "국경을 넘으면 그 값이 커짐",
@@ -223997,7 +223997,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "전제를 떠받친 근거가 기술이 아니라 마음과 제도라는 사실이 결론을 어떻게 읽게 만드는지 쓰세요.",
+          "리카도가 기술보다 사람의 마음과 제도로 전제를 설명한 점은 결론을 읽는 데 어떤 차이를 만들까?",
         answerChecklist: [
           "결론의 수명이 그 조건에 묶임",
           "마음과 제도는 바뀔 수 있음",
@@ -224014,15 +224014,15 @@ export const ARTICLE_LEARNING: Readonly<
           "David Ricardo, 『On the Principles of Political Economy, and Taxation』 (1817) 초판, 6장(3판 기준 7장)",
         href: "https://www.gutenberg.org/ebooks/33310",
         problem:
-          "한 나라가 모든 물건을 더 적은 품으로 만들 수 있을 때에도 교역이 양쪽에 이득인지, 그리고 같은 논리가 왜 한 나라 안에서는 다르게 작동하는지를 함께 설명해야 했습니다.",
+          "한 나라에서 모든 물건을 더 적은 노동으로 만들 수 있어도 교역으로 양쪽 모두 이득을 보는지, 왜 같은 논리가 한 나라 안에서는 다르게 작용하는지 함께 설명할 필요가 있었다.",
         contribution:
-          "네 숫자로 교역의 이득을 보인 뒤, 같은 교환이 한 나라 안에서는 성립할 수 없다고 적고 그 차이를 자본이 나라 사이를 옮겨 가기 어렵다는 것으로 설명했습니다. 이어서 그 조건이 성립하지 않는 경우를 직접 따져, 자본이 자유롭게 흐르면 두 물건이 한 곳에서 만들어지고 이윤율 차이가 사라진다는 결론까지 적었습니다. 결론과 조건을 같은 장에 나란히 둔 것이 이 장의 형식입니다.",
+          "저자는 네 수로 교역의 이득을 보여 준 뒤 국내에서는 같은 비율의 교환이 성립하기 어렵다고 썼다. 그 차이를 자본이 나라 사이를 옮겨 가기 어렵다는 점으로 설명했다. 이어서 자본이 자유롭게 움직이는 경우도 따졌다. 두 물건이 한곳에서 만들어지고 이윤율 차이가 사라진다고 썼다. 같은 장에 결론과 조건을 함께 적었다.",
         assumptions:
-          "자본이 국경을 넘기 어렵다는 것이 가장 큰 전제이며, 그 근거로 재산을 멀리 두는 불안과 고향을 떠나기 꺼리는 마음을 듭니다. 값을 노동으로 재는 설정도 전제이고, 두 나라의 한 몫이 같은 양을 뜻한다고 둡니다.",
+          "자본이 국경을 넘기 어렵다는 전제가 가장 크다. 재산을 멀리 두는 불안과 고향을 떠나기 꺼리는 마음을 근거로 삼았다. 가치를 노동으로 재고 두 나라에서 한 몫이 같은 양이라는 가정도 필요하다.",
         evidenceScope:
-          "Project Gutenberg의 1817년 초판 전사본(eBook 33310)으로 6장 「On Foreign Trade」 전체를 읽었습니다(초판은 V*장 중복 번호 때문에 외국무역이 VI장이고, 3판부터 7장입니다). 이 글의 다른 원자료와 달리 facsimile이 아니라 전사본이므로 쪽 이미지로 대조하지 못했고, 그래서 쪽수를 적지 않고 장 번호까지만 적습니다.",
+          "Project Gutenberg의 1817년 초판 전사본(eBook 33310)에서 6장 「On Foreign Trade」 전체를 읽었다. 초판은 V*장과 번호가 겹쳐 외국무역이 VI장이고 3판부터 7장이다. 쪽을 그대로 옮긴 복제본(facsimile)이 아닌 전사본이라 다른 원자료와 달리 쪽 이미지로 대조하지 못했다. 그래서 쪽수 없이 장 번호까지만 적었다.",
         notClaim:
-          "이 글은 오늘날 자본이 얼마나 움직이는지, 그래서 어떤 결론이 성립하는지를 판정하지 않습니다. 그 판정에는 이 글이 읽지 않은 자료가 필요합니다. 또 본문의 비율 표기와 '결론이 아니라 전제를 읽는 절차'는 이 글이 정리한 것이고 원문에 그 꼴로 있지 않습니다. 교역의 이득이 왜 생기는지의 메커니즘은 1단계의 글이 소유하므로 여기서 다시 세우지 않았습니다.",
+          "자본이 오늘날 얼마나 움직이고 어느 결론이 맞는지는 여기서 판단하지 않는다. 그 판단에는 이 글에서 살펴보지 않은 자료가 필요하다. 비율을 나타내는 식과 결론에 붙은 조건을 읽는 순서는 이 글에서 정리했다. 원문에 그 꼴로 나오지 않는다. 교역으로 이득을 보는 원리는 1장에서 다뤄 여기서 되풀이하지 않았다.",
         sectionId: "the-assumption",
       },
     ],
@@ -229358,8 +229358,8 @@ export const ARTICLE_LEARNING: Readonly<
     ]
   },
   "markets/forwards-and-futures": {
-    "coreIdea": "선도·선물은 미래에 정한 가격으로 거래할 의무를 양쪽에 만들어 가격 변동 손익을 재배분하며, 선물은 거래소·청산과 일별 정산으로 중간 현금흐름이 생깁니다.",
-    "entryNote": "본문의 금액·수량은 (가정)이며, 원문 제도는 2026-10-04 확인했습니다. 1~10절에서 사례·계약·정산·국가 차이를 순서대로 설명합니다.",
+    "coreIdea": "선도와 선물은 두 당사자에게 미리 정한 가격에 거래할 의무를 지워 가격 변동에 따른 손익을 나눈다. 거래소에서 거래하는 선물은 청산기관이 매일 정산하므로 만기 전에도 현금이 오간다.",
+    "entryNote": "본문의 금액과 수량은 (가정)이다. 제도의 근거는 2026-10-04에 확인했다. 1~10절에서 사례와 계약, 정산 방식, 국가별 차이를 차례로 살펴본다.",
     "assumedKnowledge": [
       {
         "id": "bond-cashflow-pricing",
@@ -229369,76 +229369,76 @@ export const ARTICLE_LEARNING: Readonly<
     "introducedHere": [
       {
         "id": "forward-futures-symmetric-payoff",
-        "role": "정해진 미래 가격과 실제 정산 가격의 차이가 계약 양쪽에 반대 부호로 귀속되는 구조입니다."
+        "role": "약정한 가격과 실제 정산 가격의 차액만큼 한쪽이 벌고 상대는 잃는다."
       },
       {
         "id": "futures-daily-settlement",
-        "role": "표준화된 거래소 계약에서 청산기관이 평가손익을 매일 현금으로 반영하고 증거금을 요구하는 방식입니다."
+        "role": "거래소의 표준 계약에서 청산기관이 매일 평가 손익만큼 현금을 주고받게 하고 증거금을 요구한다."
       },
       {
         "id": "basis-risk-in-hedging",
-        "role": "현지에서 실제 거래할 물건의 가격과 헤지 계약이 참조하는 표준 가격이 다르게 움직일 위험입니다."
+        "role": "실제 거래할 물건의 현지 가격과 헤지 계약이 기준으로 삼는 표준 가격이 서로 다르게 움직일 위험이다."
       },
       {
         "id": "futures-roll-convergence",
-        "role": "만기를 이어 가기 위해 계약을 교체할 때 새 계약 가격의 수렴 경로가 현물과 다른 손익을 만드는 구조입니다."
+        "role": "만기를 연장하려고 계약을 교체하면 새 계약 가격이 현물 가격에 가까워지는 과정에서 현물과 다른 손익이 생긴다."
       }
     ],
     "conceptExplanations": [
       {
         "id": "forward-futures-symmetric-payoff",
         "sectionId": "mechanism",
-        "intuition": "한쪽이 500만 원 유리하면 상대방은 같은 가격 기회를 포기합니다.",
-        "workedExample": "100톤 × 톤당 5만 원 차이는 500만 원입니다.",
-        "boundary": "현물 사업의 전체 손익과 계약 손익은 별도로 더해야 합니다."
+        "intuition": "한쪽이 500만 원 유리하면 상대방은 같은 가격 기회를 포기한다.",
+        "workedExample": "100톤 × 톤당 5만 원 차이는 500만 원이다.",
+        "boundary": "현물 사업의 전체 손익과 계약 손익은 별도로 더해야 한다."
       },
       {
         "id": "futures-daily-settlement",
         "sectionId": "source",
-        "intuition": "만기 전에도 가격 변동에 따른 현금이 청산기관을 거쳐 매일 오갑니다.",
-        "workedExample": "농가의 매도 선물 가격이 오르면 만기 판매 전 추가 현금이 필요할 수 있습니다.",
-        "boundary": "거래소·계약별 증거금과 정산 주기는 다릅니다."
+        "intuition": "만기 전에도 가격 변동에 따른 현금이 청산기관을 거쳐 매일 오간다.",
+        "workedExample": "농가의 매도 선물 가격이 오르면 만기 판매 전 추가 현금이 필요할 수 있다.",
+        "boundary": "거래소·계약별 증거금과 정산 주기는 다르다."
       },
       {
         "id": "basis-risk-in-hedging",
         "sectionId": "mechanism",
-        "intuition": "선물로 막은 가격과 실제 매장 원가가 정확히 같지는 않습니다.",
-        "workedExample": "현물36만·정산35만·약정30만·100톤이면 순지출3600−500=3100만으로100만 위험이 남습니다.",
-        "boundary": "완전 일치 계약이라도 운영·생산량 위험은 남습니다."
+        "intuition": "선물로 막은 가격과 실제 매장 원가가 정확히 같지는 않는다.",
+        "workedExample": "현물 36만 원, 정산가 35만 원, 약정가 30만 원인 밀 100톤에 대한 순지출은 3600−500=3100만 원이다. 계획보다 100만 원 더 든다.",
+        "boundary": "완전 일치 계약이라도 운영·생산량 위험은 남는다."
       },
       {
         "id": "futures-roll-convergence",
         "sectionId": "mechanism",
-        "intuition": "만기를 이어 가기 위해 계약을 교체할 때 새 계약 가격의 수렴 경로가 현물과 다른 손익을 만드는 구조입니다.",
-        "workedExample": "밀100톤의 새 만기 가격31만5000원이 현물30만 원으로 수렴하면 매수 손익은−150만 원입니다.",
-        "boundary": "교체 순간 두 가격의 차이가 자동 확정 손실은 아니며 이후 곡선 변화·담보 이자·비용과 실제 보유 규칙이 필요합니다."
+        "intuition": "만기를 연장하려고 계약을 교체하면 새 계약 가격이 현물 가격에 가까워지는 과정에서 현물과 다른 손익이 생긴다.",
+        "workedExample": "밀 100톤의 새 만기 가격 31만5000원이 현물 가격 30만 원에 수렴하면 매수자의 손익은 −150만 원이다.",
+        "boundary": "교체할 때 벌어진 가격 차이가 즉시 손실로 확정되지는 않는다. 이후 가격 곡선의 변화와 담보 이자, 비용, 실제 보유 규칙을 살펴야 한다."
       }
     ],
     "conceptStages": [
       {
         "label": "01 · 선도·선물의 대칭 손익",
-        "relation": "작은 사례의 지급·손실 계산 뒤 공식 원문과 적용 경계를 대조합니다.",
+        "relation": "간단한 예로 지급액과 손실을 계산하고 공식 자료에서 그 조건이 어디까지 적용되는지 확인한다.",
         "concepts": [
           "forward-futures-symmetric-payoff"
         ]
       },
       {
         "label": "02 · 선물의 일별 정산",
-        "relation": "작은 사례의 지급·손실 계산 뒤 공식 원문과 적용 경계를 대조합니다.",
+        "relation": "간단한 예로 지급액과 손실을 계산하고 공식 자료에서 그 조건이 어디까지 적용되는지 확인한다.",
         "concepts": [
           "futures-daily-settlement"
         ]
       },
       {
         "label": "03 · 헤지의 베이시스 위험",
-        "relation": "작은 사례의 지급·손실 계산 뒤 공식 원문과 적용 경계를 대조합니다.",
+        "relation": "간단한 예로 지급액과 손실을 계산하고 공식 자료에서 그 조건이 어디까지 적용되는지 확인한다.",
         "concepts": [
           "basis-risk-in-hedging"
         ]
       },
       {
         "label": "04 · 선물 만기 교체와 가격 수렴",
-        "relation": "밀100톤의 새 만기 가격31만5000원이 현물30만 원으로 수렴하면 매수 손익은−150만 원입니다.",
+        "relation": "밀 100톤의 새 만기 가격 31만5000원이 현물 가격 30만 원에 수렴하면 매수자의 손익은 −150만 원이다.",
         "concepts": [
           "futures-roll-convergence"
         ]
@@ -229447,10 +229447,10 @@ export const ARTICLE_LEARNING: Readonly<
     "exercises": [
       {
         "level": "basic",
-        "question": "100톤·톤당30만 원의 약정 대금을 계산하세요.",
+        "question": "밀 100톤을 톤당 30만 원에 거래할 때 약정 대금은 얼마일까?",
         "answerChecklist": [
-          "약정 단가30만 원/톤에100톤을 곱합니다.",
-          "대금은3000만 원이며 증거금이나 당일 손익과 구별합니다."
+          "톤당 30만 원에 100톤을 곱한다.",
+          "약정 대금은 3000만 원이다. 증거금이나 당일 손익과는 다르다."
         ],
         "sectionId": "case",
         "requiredConcepts": [
@@ -229459,10 +229459,10 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "만기35만 원에서 구매자와 판매자 차액을 계산하세요.",
+        "question": "만기 가격이 톤당 35만 원이면 구매자와 판매자의 차액은 각각 얼마일까?",
         "answerChecklist": [
-          "구매자+500만",
-          "판매자−500만"
+          "구매자 +500만 원",
+          "판매자 −500만 원"
         ],
         "sectionId": "case",
         "requiredConcepts": [
@@ -229471,7 +229471,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "선도와 선물의 계약·정산 차이를 설명하세요.",
+        "question": "선도와 선물의 계약·정산 차이를 설명해 보자.",
         "answerChecklist": [
           "맞춤 약속",
           "표준 거래소",
@@ -229484,7 +229484,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "30만→31만 원 때100톤 선물 정산액을 구하세요.",
+        "question": "밀값이 30만 원에서 31만 원으로 올랐다. 100톤의 선물 정산액은 얼마일까?",
         "answerChecklist": [
           "100만 원",
           "매수자 수취",
@@ -229497,11 +229497,11 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "만기25만 원에서 현물과 계약을 합산하세요.",
+        "question": "만기 가격이 톤당 25만 원이라면 현물 대금과 계약 손익을 합쳐 보자.",
         "answerChecklist": [
-          "현물2500만",
-          "계약손실500만",
-          "합계3000만"
+          "현물 대금 2500만 원",
+          "계약 손실 500만 원",
+          "합계 3000만 원"
         ],
         "sectionId": "mechanism",
         "requiredConcepts": [
@@ -229510,10 +229510,10 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "헤지와 투기를 같은 매도 계약에서 구분하세요.",
+        "question": "헤지와 투기를 같은 매도 계약에서 구분해 보자.",
         "answerChecklist": [
-          "농가 현물매출 존재",
-          "무보유자는 상쇄할 현물 없음"
+          "농가에는 현물 매출이 있다.",
+          "밀이 없으면 손실을 상쇄할 매출도 없다."
         ],
         "sectionId": "comparison",
         "requiredConcepts": [
@@ -229522,10 +229522,10 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "현물36만·정산35만이면 구매자의 순지출은 얼마인가요?",
+        "question": "현물 36만 원, 정산가 35만 원이라면 구매자의 순지출은 얼마일까?",
         "answerChecklist": [
-          "3600−500=3100만",
-          "100만 잔여",
+          "3600−500=3100만 원",
+          "추가 지출 100만 원",
           "품질·지역 차이"
         ],
         "sectionId": "mechanism",
@@ -229535,11 +229535,11 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "수확60톤으로 줄었는데100톤 매도면 어떤 위험이 있나요?",
+        "question": "수확량이 60톤으로 줄었는데 100톤을 매도했다면 어떤 위험이 남을까?",
         "answerChecklist": [
           "40톤 초과",
           "현물수입 감소",
-          "가격상승 시 계약손실"
+          "가격이 오르면 계약에서 손실을 본다."
         ],
         "sectionId": "limits",
         "requiredConcepts": [
@@ -229548,12 +229548,12 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "밀100톤을 다음 만기31만5000원에 새로 매수하고30만 원으로 수렴하면 손익은? 교체 직후 손실과 구별하세요.",
+        "question": "밀 100톤을 다음 만기 가격 31만5000원에 새로 매수하고 가격이 30만 원으로 수렴한다고 하자. 손익을 계산하고 교체 직후의 손실과 구별해 보자.",
         "answerChecklist": [
           "−150만 원",
           "가격 수렴 가정",
-          "교체 즉시 확정손실 아님",
-          "담보이자·비용 별도"
+          "계약 교체 직후 손실로 확정되지는 않는다.",
+          "담보 이자와 비용은 따로 계산한다."
         ],
         "sectionId": "mechanism",
         "requiredConcepts": [
@@ -229562,11 +229562,11 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "만기 헤지가 맞아도 중간에 닫아야 하는 조건을 제시하세요.",
+        "question": "만기의 헤지 효과를 기대하면서도 중간에 계약을 끝내야 할 때는 언제일까?",
         "answerChecklist": [
-          "선물손실 현금 오늘",
-          "현물대금 나중",
-          "증거금 납부실패"
+          "오늘 선물 손실을 현금으로 낸다.",
+          "현물 대금은 나중에 받는다.",
+          "증거금을 제때 내지 못한다."
         ],
         "sectionId": "limits",
         "requiredConcepts": [
@@ -229576,8 +229576,8 @@ export const ARTICLE_LEARNING: Readonly<
     ]
   },
   "markets/options-and-asymmetric-payoffs": {
-    "coreIdea": "콜·풋 옵션의 매수자는 행사 여부를 선택할 권리를 얻고 프리미엄을 내며, 매도자는 프리미엄을 받는 대신 불리할 때 계약 이행 의무를 집니다.",
-    "entryNote": "본문의 금액·수량은 (가정)이며, 원문 제도는 2026-10-04 확인했습니다. 1~10절에서 사례·계약·정산·국가 차이를 순서대로 설명합니다.",
+    "coreIdea": "콜과 풋의 매수자는 프리미엄을 내고 행사 여부를 결정할 권리를 얻는다. 매도자는 프리미엄을 받고 자기에게 불리해도 계약을 이행할 의무를 진다.",
+    "entryNote": "본문의 금액과 수량은 (가정)이다. 제도의 근거는 2026-10-04에 확인했다. 1~10절에서 사례와 계약, 정산 방식, 국가별 차이를 차례로 살펴본다.",
     "assumedKnowledge": [
       {
         "id": "forward-futures-symmetric-payoff",
@@ -229587,58 +229587,58 @@ export const ARTICLE_LEARNING: Readonly<
     "introducedHere": [
       {
         "id": "option-right-obligation",
-        "role": "매수자는 불리하면 행사하지 않을 수 있는 권리를 얻고 매도자는 요청받으면 계약을 이행해야 하는 비대칭입니다."
+        "role": "매수자는 불리할 때 행사하지 않아도 된다. 반면 매도자는 매수자가 요구하면 약속을 지켜야 한다."
       },
       {
         "id": "option-premium-time-value",
-        "role": "만기 전 옵션가격은 즉시 행사 가치 외에 남은 기간에 유리하게 바뀔 가능성의 값을 포함합니다."
+        "role": "만기 전 옵션 가격에는 당장 행사할 때의 가치와 남은 기간에 상황이 유리해질 가능성의 값이 함께 들어 있다."
       },
       {
         "id": "uncovered-option-tail",
-        "role": "받는 프리미엄은 제한되어도 기초가격의 큰 이동 때 계약 이행 손실이 훨씬 클 수 있는 비대칭입니다."
+        "role": "받는 프리미엄은 정해져 있지만 기초자산 가격이 크게 움직이면 거래를 이행할 때 훨씬 큰 손실을 볼 수 있다."
       }
     ],
     "conceptExplanations": [
       {
         "id": "option-right-obligation",
         "sectionId": "mechanism",
-        "intuition": "매수자는 8을 잃고 끝낼 수 있지만 매도자의 손실은 더 클 수 있습니다.",
-        "workedExample": "주가 120일 때 콜 행사 가치 20에서 프리미엄 8을 빼 순손익 12입니다.",
-        "boundary": "실제 계약 승수와 결제 방식이 있으면 한 주 계산을 확장해야 합니다."
+        "intuition": "매수자는 8을 잃고 끝낼 수 있지만 매도자의 손실은 더 클 수 있다.",
+        "workedExample": "주가 120일 때 콜 행사 가치 20에서 프리미엄 8을 빼 순손익 12이다.",
+        "boundary": "실제 계약 승수와 결제 방식이 있으면 한 주 계산을 확장해야 한다."
       },
       {
         "id": "option-premium-time-value",
         "sectionId": "comparison",
-        "intuition": "지금 행사 가치가 0이어도 옵션 가격이 0은 아닐 수 있습니다.",
-        "workedExample": "주가 90의 콜이 만기 전에는 남은 시간 때문에 거래될 수 있습니다.",
-        "boundary": "변동성과 금리 변화가 프리미엄에 영향을 주므로 단일 숫자 예로 가격을 일반화할 수 없습니다."
+        "intuition": "지금 행사 가치가 0이어도 옵션 가격이 0은 아닐 수 있다.",
+        "workedExample": "주가 90의 콜이 만기 전에는 남은 시간 때문에 거래될 수 있다.",
+        "boundary": "변동성과 금리 변화가 프리미엄에 영향을 주므로 단일 숫자 예로 가격을 일반화할 수 없다."
       },
       {
         "id": "uncovered-option-tail",
         "sectionId": "limits",
-        "intuition": "자주 작은 돈을 벌어도 한 번 큰 손실이 날 수 있습니다.",
-        "workedExample": "행사가 100 콜을 팔고 주가가 200이 되면 받은 8보다 이행 손실 100이 훨씬 큽니다.",
-        "boundary": "담보·헤지·포지션 제한과 결제 규칙을 함께 봐야 합니다."
+        "intuition": "자주 작은 돈을 벌어도 한 번 큰 손실이 날 수 있다.",
+        "workedExample": "행사가 100 콜을 팔고 주가가 200이 되면 받은 8보다 이행 손실 100이 훨씬 크다.",
+        "boundary": "담보·헤지·포지션 제한과 결제 규칙을 함께 봐야 한다."
       }
     ],
     "conceptStages": [
       {
         "label": "01 · 옵션의 권리와 의무",
-        "relation": "작은 사례의 지급·손실 계산 뒤 공식 원문과 적용 경계를 대조합니다.",
+        "relation": "간단한 예로 지급액과 손실을 계산하고 공식 자료에서 그 조건이 어디까지 적용되는지 확인한다.",
         "concepts": [
           "option-right-obligation"
         ]
       },
       {
         "label": "02 · 옵션 프리미엄과 남은 시간",
-        "relation": "작은 사례의 지급·손실 계산 뒤 공식 원문과 적용 경계를 대조합니다.",
+        "relation": "간단한 예로 지급액과 손실을 계산하고 공식 자료에서 그 조건이 어디까지 적용되는지 확인한다.",
         "concepts": [
           "option-premium-time-value"
         ]
       },
       {
         "label": "03 · 무담보 옵션 매도의 꼬리 위험",
-        "relation": "작은 사례의 지급·손실 계산 뒤 공식 원문과 적용 경계를 대조합니다.",
+        "relation": "간단한 예로 지급액과 손실을 계산하고 공식 자료에서 그 조건이 어디까지 적용되는지 확인한다.",
         "concepts": [
           "uncovered-option-tail"
         ]
@@ -229647,7 +229647,7 @@ export const ARTICLE_LEARNING: Readonly<
     "exercises": [
       {
         "level": "basic",
-        "question": "행사가100·프리미엄8·만기120의 행사 가치와 순손익은?",
+        "question": "행사가격 100, 프리미엄 8, 만기 주가 120에서 행사 가치와 순손익은 얼마일까?",
         "answerChecklist": [
           "20",
           "12"
@@ -229659,10 +229659,10 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "주가90에서 매수자가100에 살 의무가 있나요?",
+        "question": "주가가 90이라면 콜 매수자는 100에 살 의무가 있을까?",
         "answerChecklist": [
-          "행사 거절",
-          "프리미엄8 손실"
+          "행사하지 않아도 된다.",
+          "프리미엄 8을 잃는다."
         ],
         "sectionId": "source",
         "requiredConcepts": [
@@ -229671,10 +229671,10 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "행사가100과 매수 프리미엄8인 콜에서 만기 순손익이0이 되는 주가를 계산하고 이유를 설명하세요.",
+        "question": "행사가격 100에 프리미엄 8을 낸 콜 매수자의 만기 순손익이 0인 주가를 구하고 이유를 설명해 보자.",
         "answerChecklist": [
-          "행사 이익이 구입비8을 회수하려면 만기 주가는100+8=108입니다.",
-          "108에서는 행사 가치8−프리미엄8=0이며 비용과 세금은 제외합니다."
+          "행사 이익으로 구입비 8을 회수하려면 만기 주가는 100+8=108이어야 한다.",
+          "108에서는 행사 가치 8−프리미엄 8=0이다. 거래비용과 세금은 뺐다."
         ],
         "sectionId": "mechanism",
         "requiredConcepts": [
@@ -229683,11 +229683,11 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "콜 매수자와 매도자의120일 때 손익을 비교하세요.",
+        "question": "만기 주가가 120일 때 콜 매수자와 매도자의 손익을 비교해 보자.",
         "answerChecklist": [
           "+12",
           "−12",
-          "비용 전 반대"
+          "비용을 빼기 전 두 사람의 손익은 크기가 같고 부호가 반대다."
         ],
         "sectionId": "mechanism",
         "requiredConcepts": [
@@ -229696,7 +229696,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "만기 전 가격이 행사 가치와 다른 이유를 설명하세요.",
+        "question": "만기 전 가격이 행사 가치와 다른 이유를 설명해 보자.",
         "answerChecklist": [
           "시간",
           "변동성",
@@ -229709,10 +229709,10 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "주가90·행사가100·풋구입비8의 순손익은?",
+        "question": "주가 90, 행사가격 100, 풋 구입비 8이라면 순손익은 얼마일까?",
         "answerChecklist": [
-          "100에 팔 권리를 사용하므로 행사 가치는100−90=10입니다.",
-          "구입비8을 빼면 순이익2이며 주식 자체를 보유한 손익과 별개입니다."
+          "100에 팔 권리를 쓰므로 행사 가치는 100−90=10이다.",
+          "구입비 8을 빼면 순이익은 2다. 주식 자체의 보유 손익은 따로 계산한다."
         ],
         "sectionId": "mechanism",
         "requiredConcepts": [
@@ -229721,10 +229721,10 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "미국100주 계약과 KRX25만원 승수에 차액20·비용8을 넣으세요.",
+        "question": "미국의 100주 계약과 KRX의 25만 원 승수에 차액 20과 비용 8을 적용해 보자.",
         "answerChecklist": [
-          "미국1200달러",
-          "KRX300만원",
+          "미국 1200달러",
+          "KRX 300만 원",
           "단위 가정"
         ],
         "sectionId": "comparison",
@@ -229734,11 +229734,11 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "주식100과 풋8을 결합한 만기 손실 바닥을 구하세요.",
+        "question": "가격 100인 주식과 가격 8인 풋을 함께 보유하면 만기 순손익은 어디까지 내려갈까?",
         "answerChecklist": [
-          "투입108",
-          "만기최소100",
-          "손실바닥−8"
+          "투입액 108",
+          "만기 가치 최소 100",
+          "순손익 하한 −8"
         ],
         "sectionId": "mechanism",
         "requiredConcepts": [
@@ -229747,10 +229747,10 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "8을10번 받고 한번92를 잃는 전략의 결과를 계산하세요.",
+        "question": "8을 10번 받고 한 번에 92를 잃으면 얼마가 남을까?",
         "answerChecklist": [
           "80−92=−12",
-          "빈도와 손실규모 동시 검토"
+          "손실이 날 빈도와 규모를 함께 살핀다."
         ],
         "sectionId": "limits",
         "requiredConcepts": [
@@ -229762,8 +229762,8 @@ export const ARTICLE_LEARNING: Readonly<
         "question": "주가가 올라도 만기 전 콜 가격이 내릴 수 있는 조건은?",
         "answerChecklist": [
           "변동성 하락",
-          "남은시간 감소",
-          "만기손익과 시가 구별"
+          "남은 시간 감소",
+          "만기 손익과 현재 가격을 구별한다."
         ],
         "sectionId": "comparison",
         "requiredConcepts": [
@@ -229773,8 +229773,8 @@ export const ARTICLE_LEARNING: Readonly<
     ]
   },
   "markets/swaps-and-credit-risk": {
-    "coreIdea": "금리·통화 스왑은 정해진 명목원금을 기준으로 서로 다른 지급 흐름을 교환하고 CDS는 채무불이행 위험의 보상 의무를 넘기며, 명목원금이 곧 현재 손실은 아닙니다.",
-    "entryNote": "본문의 금액·수량은 (가정)이며, 원문 제도는 2026-10-04 확인했습니다. 1~10절에서 사례·계약·정산·국가 차이를 순서대로 설명합니다.",
+    "coreIdea": "금리 스왑과 통화스왑은 명목원금을 기준으로 서로 다른 지급 흐름을 교환한다. CDS는 채무불이행 손실을 보상할 의무를 넘기는 계약이다. 명목원금과 현재 손실은 다르다.",
+    "entryNote": "본문의 금액과 수량은 (가정)이다. 제도의 근거는 2026-10-04에 확인했다. 1~10절에서 사례와 계약, 정산 방식, 국가별 차이를 차례로 살펴본다.",
     "assumedKnowledge": [
       {
         "id": "forward-futures-symmetric-payoff",
@@ -229784,58 +229784,58 @@ export const ARTICLE_LEARNING: Readonly<
     "introducedHere": [
       {
         "id": "swap-cashflow-exchange",
-        "role": "명목원금을 기준으로 계산한 서로 다른 금리·통화 지급 흐름을 계약 기간 동안 맞바꾸는 구조입니다."
+        "role": "계약 기간에 명목원금을 기준으로 서로 다른 금리나 통화로 계산한 지급액을 맞바꾼다."
       },
       {
         "id": "cds-credit-protection",
-        "role": "보호 매수자가 정기 지급을 하고 정해진 신용 사건 때 보호 매도자가 보상하는 계약입니다."
+        "role": "보호 매수자가 정기적으로 대가를 내면 보호 매도자가 계약에서 정한 신용 사건이 생겼을 때 보상한다."
       },
       {
         "id": "derivatives-notional-vs-exposure",
-        "role": "계약 지급을 계산하는 기준 금액과 오늘 대체 비용·미래 손실 가능성을 서로 다른 지표로 읽는 원칙입니다."
+        "role": "계약 지급액을 계산하는 기준과 오늘 같은 계약을 다시 맺을 때 드는 비용, 앞으로 볼 수 있는 손실을 나눠 살핀다."
       }
     ],
     "conceptExplanations": [
       {
         "id": "swap-cashflow-exchange",
         "sectionId": "mechanism",
-        "intuition": "원금 10억 원 자체를 매 지급일에 주고받는 것은 아닙니다.",
-        "workedExample": "4천만 원 고정 지급과 6천만 원 변동 지급을 상계하면 차액 2천만 원이 이동합니다.",
-        "boundary": "통화 스왑은 계약에 따라 원금 교환이 있을 수 있습니다."
+        "intuition": "원금 10억 원 자체를 매 지급일에 주고받는 것은 아니다.",
+        "workedExample": "4천만 원 고정 지급과 6천만 원 변동 지급을 상계하면 차액 2천만 원이 이동한다.",
+        "boundary": "통화 스왑은 계약에 따라 원금 교환이 있을 수 있다."
       },
       {
         "id": "cds-credit-protection",
         "sectionId": "comparison",
-        "intuition": "대출이나 채권의 부도 위험을 다른 상대에게 옮길 수 있습니다.",
-        "workedExample": "채권 보유자가 CDS를 사면 채무불이행 손실 일부를 계약 상대가 부담합니다.",
-        "boundary": "보호 범위와 정산은 신용 사건 정의·상대방 이행에 달립니다."
+        "intuition": "대출이나 채권의 부도 위험을 다른 상대에게 옮길 수 있다.",
+        "workedExample": "채권 보유자가 CDS를 사면 채무불이행 손실 일부를 계약 상대가 부담한다.",
+        "boundary": "보호 범위와 정산은 신용 사건 정의·상대방 이행에 달린다."
       },
       {
         "id": "derivatives-notional-vs-exposure",
         "sectionId": "limits",
-        "intuition": "10억 원 명목 계약이 오늘 10억 원 손실이라는 말은 아닙니다.",
-        "workedExample": "10억 원 기준 4%와 6%의 차액은 연 2천만 원입니다.",
-        "boundary": "스트레스 손실은 시장 변동과 계약·담보 구조에 따라 훨씬 달라질 수 있습니다."
+        "intuition": "10억 원 명목 계약이 오늘 10억 원 손실이라는 말은 아니다.",
+        "workedExample": "10억 원 기준 4%와 6%의 차액은 연 2천만 원이다.",
+        "boundary": "스트레스 손실은 시장 변동과 계약·담보 구조에 따라 훨씬 달라질 수 있다."
       }
     ],
     "conceptStages": [
       {
         "label": "01 · 스왑 현금흐름 교환",
-        "relation": "작은 사례의 지급·손실 계산 뒤 공식 원문과 적용 경계를 대조합니다.",
+        "relation": "간단한 예로 지급액과 손실을 계산하고 공식 자료에서 그 조건이 어디까지 적용되는지 확인한다.",
         "concepts": [
           "swap-cashflow-exchange"
         ]
       },
       {
         "label": "02 · CDS 신용 보호",
-        "relation": "작은 사례의 지급·손실 계산 뒤 공식 원문과 적용 경계를 대조합니다.",
+        "relation": "간단한 예로 지급액과 손실을 계산하고 공식 자료에서 그 조건이 어디까지 적용되는지 확인한다.",
         "concepts": [
           "cds-credit-protection"
         ]
       },
       {
         "label": "03 · 명목원금과 실제 노출의 구분",
-        "relation": "작은 사례의 지급·손실 계산 뒤 공식 원문과 적용 경계를 대조합니다.",
+        "relation": "간단한 예로 지급액과 손실을 계산하고 공식 자료에서 그 조건이 어디까지 적용되는지 확인한다.",
         "concepts": [
           "derivatives-notional-vs-exposure"
         ]
@@ -229844,10 +229844,10 @@ export const ARTICLE_LEARNING: Readonly<
     "exercises": [
       {
         "level": "basic",
-        "question": "10억 원의4%와6% 연 지급액을 구하세요.",
+        "question": "10억 원의 이율이 연 4%와 6%일 때 각각 얼마를 낼까?",
         "answerChecklist": [
-          "4000만",
-          "6000만"
+          "4000만 원",
+          "6000만 원"
         ],
         "sectionId": "case",
         "requiredConcepts": [
@@ -229856,10 +229856,10 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "고정지급·변동수취 회사의 순수취액은?",
+        "question": "고정 이자를 내고 변동 이자를 받는 회사의 순수취액은 얼마일까?",
         "answerChecklist": [
-          "10억 원에 대해 변동6%인6000만 원을 받고 고정4%인4000만 원을 지급합니다.",
-          "같은1년·원금·결제일 가정에서 순수취액은2000만 원입니다."
+          "10억 원에 변동금리 6%를 적용한 6000만 원을 받고 고정금리 4%를 적용한 4000만 원을 낸다.",
+          "같은 1년 동안 원금과 결제일이 같다는 가정에서 순수취액은 2000만 원이다."
         ],
         "sectionId": "mechanism",
         "requiredConcepts": [
@@ -229868,11 +229868,11 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "10억 원의 변동6% 은행 대출과 고정4% 지급·변동6% 수취 스왑을 합치면 연 순지출은 얼마인가요?",
+        "question": "10억 원의 은행 대출에 변동금리 6%를 낸다. 고정 4%를 내고 변동 6%를 받는 스왑을 합치면 매년 얼마가 나갈까?",
         "answerChecklist": [
-          "은행6000만 지급",
-          "스왑2000만 수취",
-          "순4000만"
+          "은행에 6000만 원을 낸다.",
+          "스왑에서 2000만 원을 받는다.",
+          "순지출 4000만 원"
         ],
         "sectionId": "mechanism",
         "requiredConcepts": [
@@ -229881,11 +229881,11 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "같은10억 원 계약에서 변동 기준금리가2%로 내려가면 대출 이자·스왑 차액·합계는 각각 얼마인가요?",
+        "question": "같은 10억 원 계약에서 기준금리가 2%로 내리면 대출 이자와 스왑 차액, 합계는 각각 얼마일까?",
         "answerChecklist": [
-          "은행2000만",
-          "스왑2000만 지급",
-          "합계4000만"
+          "은행에 2000만 원을 낸다.",
+          "스왑에서 2000만 원을 낸다.",
+          "합계 4000만 원"
         ],
         "sectionId": "mechanism",
         "requiredConcepts": [
@@ -229894,11 +229894,11 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "명목원금·시가·당기차액을 구별하세요.",
+        "question": "명목원금과 시가, 이번에 주고받는 차액을 구별해 보자.",
         "answerChecklist": [
-          "계산기준10억",
-          "당기차액2000만",
-          "남은현금 현재가치"
+          "계산 기준 10억 원",
+          "당기 차액 2000만 원",
+          "남은 현금흐름의 현재가치"
         ],
         "sectionId": "limits",
         "requiredConcepts": [
@@ -229907,11 +229907,11 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "CDS에서 지급을 시작하는 조건은 무엇인가요?",
+        "question": "CDS에서 지급을 시작하는 조건은 무엇일까?",
         "answerChecklist": [
-          "계약상 신용사건",
-          "결제조건",
-          "상대방 지급능력"
+          "계약에서 정한 신용 사건",
+          "결제 조건",
+          "상대방의 지급 능력"
         ],
         "sectionId": "comparison",
         "requiredConcepts": [
@@ -229920,11 +229920,11 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "대출 가산금리1%가 남으면 순지출은 얼마인가요?",
+        "question": "대출 가산금리 1%가 남으면 순지출은 얼마일까?",
         "answerChecklist": [
-          "은행7000만",
-          "스왑2000만 수취",
-          "5000만"
+          "은행에 7000만 원을 낸다.",
+          "스왑에서 2000만 원을 받는다.",
+          "5000만 원"
         ],
         "sectionId": "mechanism",
         "requiredConcepts": [
@@ -229933,12 +229933,12 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "10억 채권 회수율40%에서 CDS 포함 회수액을 계산하세요.",
+        "question": "채권 10억 원의 회수율이 40%일 때 CDS를 포함해 얼마를 회수하는지 계산해 보자.",
         "answerChecklist": [
-          "채권4억",
-          "CDS6억",
-          "정기지급 제외",
-          "보호매도자 이행조건"
+          "채권에서 4억 원",
+          "CDS에서 6억 원",
+          "정기 지급액은 제외한다.",
+          "보호 매도자가 약속대로 지급해야 한다."
         ],
         "sectionId": "comparison",
         "requiredConcepts": [
@@ -229949,7 +229949,7 @@ export const ARTICLE_LEARNING: Readonly<
         "level": "advanced",
         "question": "금리 스왑 설명을 통화 스왑에 그대로 적용할 수 없는 이유는?",
         "answerChecklist": [
-          "통화별 원금교환 가능",
+          "통화별로 원금을 교환할 수 있다.",
           "시작·만기 조건 확인"
         ],
         "sectionId": "comparison",
@@ -229959,11 +229959,11 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "보호매도자와 채권발행자가 함께 부도나면 무엇이 틀어지나요?",
+        "question": "보호 매도자와 채권 발행자가 함께 부도나면 어떤 문제가 생길까?",
         "answerChecklist": [
-          "6억 지급 미실현",
+          "약속한 6억 원을 받지 못할 수 있다.",
           "동시 부도",
-          "담보처분·상계 확인"
+          "담보 처분과 상계의 효력을 살핀다."
         ],
         "sectionId": "limits",
         "requiredConcepts": [
@@ -230176,8 +230176,8 @@ export const ARTICLE_LEARNING: Readonly<
     ]
   },
   "macro/global-capital-and-policy": {
-    "coreIdea": "정부·중앙은행의 결정권은 환율, 해외 차입, 은행 담보와 투자자 포트폴리오를 거쳐 가격에 전달되며 같은 글로벌 충격도 국가의 부채 통화·제도에 따라 다른 결과를 냅니다.",
-    "entryNote": "본문의 금액·수량은 (가정)이며, 원문 제도는 2026-10-04 확인했습니다. 1~10절에서 사례·계약·정산·국가 차이를 순서대로 설명합니다.",
+    "coreIdea": "정부와 중앙은행의 결정은 환율과 해외 차입, 은행이 요구하는 담보와 투자자의 자산 구성을 거쳐 가격에 영향을 준다. 같은 국제적 충격도 어떤 통화로 빚을 졌고 어떤 제도를 두었느냐에 따라 나라마다 결과가 달라진다.",
+    "entryNote": "본문의 금액과 수량은 설명을 위한 값이다(가정). 제도는 2026-10-04에 원문으로 확인했다. 1~10절에서는 회사의 사례로 계약과 정산, 국가별 차이를 차례로 살핀다.",
     "assumedKnowledge": [
       {
         "id": "central-bank-balance-sheet",
@@ -230187,58 +230187,58 @@ export const ARTICLE_LEARNING: Readonly<
     "introducedHere": [
       {
         "id": "currency-mismatch-balance-sheet",
-        "role": "수입은 현지통화이고 부채는 외화일 때 환율 변동이 현지통화 상환액을 바꾸는 노출입니다."
+        "role": "회사가 현지 통화로 벌고 외화로 빌리면 환율에 따라 현지 통화로 갚을 금액이 달라진다."
       },
       {
         "id": "global-funding-transmission",
-        "role": "주요 통화의 금리·조달 환경 변화가 은행·채권·환율을 거쳐 다른 나라의 신용과 자산가격에 전달되는 경로입니다."
+        "role": "주요 통화의 금리와 자금 조달 여건이 바뀌면 은행과 채권, 환율을 거쳐 다른 나라의 신용과 자산가격까지 영향을 받는다."
       },
       {
         "id": "policy-price-causality-boundary",
-        "role": "발표 뒤 가격 변화가 정책 자체 때문인지 이미 예상된 정보·동시 실적·포지션 청산 때문인지 구별해야 한다는 기준입니다."
+        "role": "발표 뒤 가격이 변한 이유가 정책 자체인지, 이미 예상한 정보나 같은 시점의 실적 발표, 보유한 자산이나 계약의 정리 때문인지 구별해야 한다."
       }
     ],
     "conceptExplanations": [
       {
         "id": "currency-mismatch-balance-sheet",
         "sectionId": "mechanism",
-        "intuition": "사업이 그대로여도 환율이 오르면 빚이 커 보이고 실제 상환 부담도 늘 수 있습니다.",
-        "workedExample": "1억 달러·환율1000→1200에서 원금1000→1200억; 이자4→6%까지 바뀌면 연40→72억입니다.",
-        "boundary": "외화 수출 수입이나 헤지가 있으면 순노출은 줄어듭니다."
+        "intuition": "사업에 변화가 없어도 환율이 오르면 원화로 계산한 빚이 커지고 실제 상환 부담도 늘 수 있다.",
+        "workedExample": "1억 달러는 달러당 1000원일 때 1000억 원, 1200원일 때 1200억 원이다. 이자율도 연 4%에서 6%가 되면 연 이자는 40억 원에서 72억 원으로 늘어난다.",
+        "boundary": "외화로 수출대금을 받거나 헤지로 환율 위험에 대비하면 실제로 남는 위험이 줄어든다."
       },
       {
         "id": "global-funding-transmission",
         "sectionId": "comparison",
-        "intuition": "주요 통화의 조달 비용과 투자자의 선택은 국경을 넘어 다른 나라의 대출 조건을 바꿉니다.",
-        "workedExample": "달러 조달 비용이 오르면 달러 부채 기업의 만기 연장 비용이 늘어날 수 있습니다.",
-        "boundary": "국가별 외채 구조와 규제·완충자산에 따라 반응은 다릅니다."
+        "intuition": "주요 통화로 돈을 빌리는 비용과 투자자의 선택은 국경을 넘어 다른 나라의 대출 조건을 바꾼다.",
+        "workedExample": "달러를 구하는 비용이 오르면 달러로 빌린 회사의 만기 연장 비용이 커질 수 있다.",
+        "boundary": "나라마다 외채의 구조와 규제, 충격을 줄여 줄 자산이 달라 반응도 다르다."
       },
       {
         "id": "policy-price-causality-boundary",
         "sectionId": "limits",
-        "intuition": "시간상 먼저 일어났다는 이유만으로 원인이라 할 수 없습니다.",
-        "workedExample": "금리 발표와 원자재 급등이 같은 날 일어나면 주가 하락의 몫을 분리해야 합니다.",
-        "boundary": "단일 사건의 가격 반응만으로 장기 정책 효과를 확정하지 않습니다."
+        "intuition": "먼저 일어났다는 이유만으로 원인이라고 할 수 없다.",
+        "workedExample": "금리 발표일에 원자재 가격도 급등했다면 주가 하락에서 각각의 영향을 구별해야 한다.",
+        "boundary": "한 번의 사건에 가격이 반응한 것만 보고 장기 정책 효과를 단정하지 않는다."
       }
     ],
     "conceptStages": [
       {
         "label": "01 · 통화 불일치의 재무 압박",
-        "relation": "작은 사례의 지급·손실 계산 뒤 공식 원문과 적용 경계를 대조합니다.",
+        "relation": "간단한 사례에서 지급액과 손실을 구하고 공식 원문이 어디까지 적용되는지 대조한다.",
         "concepts": [
           "currency-mismatch-balance-sheet"
         ]
       },
       {
         "label": "02 · 국제 자금의 정책 전달",
-        "relation": "작은 사례의 지급·손실 계산 뒤 공식 원문과 적용 경계를 대조합니다.",
+        "relation": "간단한 사례에서 지급액과 손실을 구하고 공식 원문이 어디까지 적용되는지 대조한다.",
         "concepts": [
           "global-funding-transmission"
         ]
       },
       {
         "label": "03 · 정책과 가격의 인과 경계",
-        "relation": "작은 사례의 지급·손실 계산 뒤 공식 원문과 적용 경계를 대조합니다.",
+        "relation": "간단한 사례에서 지급액과 손실을 구하고 공식 원문이 어디까지 적용되는지 대조한다.",
         "concepts": [
           "policy-price-causality-boundary"
         ]
@@ -230247,7 +230247,7 @@ export const ARTICLE_LEARNING: Readonly<
     "exercises": [
       {
         "level": "basic",
-        "question": "1억 달러를 환율1000·1200원으로 환산하세요.",
+        "question": "1억 달러를 달러당 1000원과 1200원에 바꾸면 각각 얼마일까?",
         "answerChecklist": [
           "1000억",
           "1200억",
@@ -230260,7 +230260,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "이자4%·환율1000과6%·1200을 비교하세요.",
+        "question": "연 4%에 환율 1000원일 때와 연 6%에 환율 1200원일 때의 이자는 어떻게 다를까?",
         "answerChecklist": [
           "40억",
           "72억",
@@ -230273,7 +230273,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "원금 만기와 금리 재설정이 왜 다른가요?",
+        "question": "원금 만기와 금리를 다시 정하는 날은 어떻게 다를까?",
         "answerChecklist": [
           "원금갚는 날",
           "이자율 바뀌는 날",
@@ -230286,7 +230286,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "같은 날 달러 수출수입이 있으면 무엇이 줄어드나요?",
+        "question": "같은 날 달러로 수출대금을 받으면 무엇이 줄어들까?",
         "answerChecklist": [
           "추가로 사야 할 달러",
           "통화·시점·확실성 조건"
@@ -230298,7 +230298,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "경상거래와 금융거래 및 평가차이를 구별하세요.",
+        "question": "경상거래와 금융거래, 평가 차이는 어떻게 구별할까?",
         "answerChecklist": [
           "상품·서비스·소득",
           "금융자산·부채 거래",
@@ -230311,7 +230311,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "BIS GLI로 개별기업 순노출을 알 수 있나요?",
+        "question": "BIS GLI로 개별 기업에 남는 위험을 알 수 있을까?",
         "answerChecklist": [
           "총 외화신용 범위",
           "수출수입·헤지 별도"
@@ -230323,7 +230323,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "8000만 달러만 차환되면 원금 조달액은?",
+        "question": "8000만 달러만 차환하면 원금 상환에 얼마가 필요할까?",
         "answerChecklist": [
           "2000만 달러",
           "환율1200",
@@ -230336,7 +230336,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "현금200억인 회사의 원금 부족액과 완충 사례를 제시하세요.",
+        "question": "현금이 200억 원인 회사는 원금에서 얼마가 모자랄까? 어떤 경우에 이를 메울 수 있을까?",
         "answerChecklist": [
           "40억 부족",
           "동일일 수출2000만달러로 상쇄 가능"
@@ -230348,7 +230348,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "유로지역 공동통화정책과 홍콩의 제도 차이를 설명하세요.",
+        "question": "유로 지역의 공동 통화정책과 홍콩의 제도는 어떻게 다를까?",
         "answerChecklist": [
           "회원국 독립금리 가정 불가",
           "환율연계는 자금·금리 조정"
@@ -230360,7 +230360,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "정책 발표 이후 가격 변화를 인과로 확인할 관측값은?",
+        "question": "정책 발표 뒤 가격이 변한 원인을 확인하려면 무엇을 관측할까?",
         "answerChecklist": [
           "예상과 실제 차이",
           "정확한 시각",
@@ -230375,8 +230375,8 @@ export const ARTICLE_LEARNING: Readonly<
     ]
   },
   "macro/narratives-and-market-regimes": {
-    "coreIdea": "새로운 기술·정책·국가 서사는 미래 현금흐름에 대한 기대를 바꾸고 매수 주문과 자금조달을 거쳐 가격을 움직이지만, 가격 상승 자체가 다시 서사의 증거처럼 쓰일 때 취약한 순환이 생깁니다.",
-    "entryNote": "본문의 금액·수량은 (가정)이며, 원문 제도는 2026-10-04 확인했습니다. 1~10절에서 사례·계약·정산·국가 차이를 순서대로 설명합니다.",
+    "coreIdea": "기술과 정책, 국가의 미래를 둘러싼 이야기는 사람들이 예상하는 현금을 바꾼다. 매수 주문과 자금조달 조건이 달라지면서 가격도 움직일 수 있다. 가격이 오른 사실을 다시 이야기의 증거로 삼으면 어떤 위험이 생길까?",
+    "entryNote": "본문의 금액과 수량은 설명을 위한 값이다(가정). 제도는 2026-10-04에 원문으로 확인했다. 1~10절에서는 회사의 사례로 계약과 정산, 국가별 차이를 차례로 살핀다.",
     "assumedKnowledge": [
       {
         "id": "global-funding-transmission",
@@ -230386,58 +230386,58 @@ export const ARTICLE_LEARNING: Readonly<
     "introducedHere": [
       {
         "id": "narrative-order-channel",
-        "role": "미래에 관한 이야기가 투자자의 현금흐름·위험 기대를 바꾸고 실제 매수·매도 주문으로 이어져 가격에 닿는 경로입니다."
+        "role": "미래를 설명하는 이야기가 투자자가 예상하는 현금과 위험을 바꾼다. 그 결과 실제 매수·매도 주문이 달라지면 가격도 움직일 수 있다."
       },
       {
         "id": "reflexive-financing-loop",
-        "role": "가격 상승이 담보 가치와 증자 조건을 높여 실제 투자·생산을 돕고 그것이 다시 기대를 바꿀 수 있는 순환입니다."
+        "role": "가격이 오르면 담보 가치와 증자 조건이 좋아져 설비를 갖추고 생산을 늘리기 쉬워질 수 있다. 그 결과를 보고 투자자는 기대를 다시 고친다."
       },
       {
         "id": "narrative-falsification-metrics",
-        "role": "가격 자체와 별도로 매출·현금 회수·예산 집행·고객 채택 등 이야기가 예고한 관측값을 미리 정하는 방법입니다."
+        "role": "가격과 별도로 확인할 기록을 미리 정한다. 이야기가 맞으려면 매출과 실제 회수한 돈, 예산 집행액, 제품을 쓰기 시작한 고객 수가 어떻게 달라져야 할까?"
       }
     ],
     "conceptExplanations": [
       {
         "id": "narrative-order-channel",
         "sectionId": "mechanism",
-        "intuition": "사람들이 믿는 것 자체보다 그 믿음으로 돈을 움직이는지가 가격을 바꿉니다.",
-        "workedExample": "영구현금100/10%=1000에서150/8%=1875, 첫해105 뒤150이면1833.33, 영구105이면1312.5입니다.",
-        "boundary": "실제 실적과 할인율은 별개로 검증해야 합니다."
+        "intuition": "사람들의 믿음이 실제로 돈을 움직일 때 가격도 달라질 수 있다.",
+        "workedExample": "매년 같은 돈이 계속 남으면 100÷10%=1000, 150÷8%=1875다. 첫해 105 뒤 매년 150이 남으면 오늘 가치는 약 1833.33이다. 계속 105가 남으면 1312.5다.",
+        "boundary": "실제 실적과 할인율을 따로 확인한다."
       },
       {
         "id": "reflexive-financing-loop",
         "sectionId": "comparison",
-        "intuition": "주가가 오르면 기업이 자금을 더 싸게 모을 수 있습니다.",
-        "workedExample": "같은200 조달시 새 투자자 몫은200/1200=16.67%와200/2075=9.64%이며 담보평가1875→1312.5는30% 감소입니다.",
-        "boundary": "증자·차입이 막히거나 수요가 없으면 이 경로는 작동하지 않습니다."
+        "intuition": "주가가 오르면 기업이 자금을 마련하는 데 드는 비용이 낮아질 수 있다.",
+        "workedExample": "같은 200을 마련할 때 새 투자자의 몫은 200÷1200≈16.67%와 200÷2075≈9.64%다. 담보 평가액이 1875에서 1312.5로 떨어지면 30% 줄어든 셈이다.",
+        "boundary": "지분을 새로 발행하거나 돈을 빌릴 수 없거나 제품을 살 사람이 없으면 이 과정이 이어지지 않는다."
       },
       {
         "id": "narrative-falsification-metrics",
         "sectionId": "limits",
-        "intuition": "오른 가격을 오른 가격의 근거로 다시 쓰지 않습니다.",
-        "workedExample": "매년 현금 150이라는 기대를 첫해 실제 현금 105와 수주·원가로 점검합니다.",
-        "boundary": "한 기간의 미달만으로 장기 가능성을 완전히 기각하지 않습니다."
+        "intuition": "가격이 올랐다는 사실만으로 전망이 맞았다고 판단하지 않는다.",
+        "workedExample": "매년 150이 남으리라는 전망을 첫해 실적 105와 수주 내역, 원가로 점검한다.",
+        "boundary": "한 기간에 기대에 못 미쳤다는 이유만으로 장기 전망까지 틀렸다고 단정하지 않는다."
       }
     ],
     "conceptStages": [
       {
         "label": "01 · 서사의 주문 전달",
-        "relation": "작은 사례의 지급·손실 계산 뒤 공식 원문과 적용 경계를 대조합니다.",
+        "relation": "간단한 사례에서 지급액과 손실을 구하고 공식 원문이 어디까지 적용되는지 대조한다.",
         "concepts": [
           "narrative-order-channel"
         ]
       },
       {
         "label": "02 · 가격과 자금조달의 되먹임",
-        "relation": "작은 사례의 지급·손실 계산 뒤 공식 원문과 적용 경계를 대조합니다.",
+        "relation": "간단한 사례에서 지급액과 손실을 구하고 공식 원문이 어디까지 적용되는지 대조한다.",
         "concepts": [
           "reflexive-financing-loop"
         ]
       },
       {
         "label": "03 · 시장 서사의 반증 지표",
-        "relation": "작은 사례의 지급·손실 계산 뒤 공식 원문과 적용 경계를 대조합니다.",
+        "relation": "간단한 사례에서 지급액과 손실을 구하고 공식 원문이 어디까지 적용되는지 대조한다.",
         "concepts": [
           "narrative-falsification-metrics"
         ]
@@ -230446,7 +230446,7 @@ export const ARTICLE_LEARNING: Readonly<
     "exercises": [
       {
         "level": "basic",
-        "question": "매년100·10%와150·8%의 단순 영구가치를 계산하세요.",
+        "question": "매년 100을 받고 할인율이 10%일 때와 매년 150을 받고 할인율이 8%일 때 영구히 받을 돈의 오늘 가치는 각각 얼마일까?",
         "answerChecklist": [
           "1000",
           "1875",
@@ -230459,7 +230459,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "C/r식을 한 기간 관계에서 유도하세요.",
+        "question": "첫해 현금을 받고 난 뒤의 가치를 써서 오늘 가치가 C/r이 되는 과정을 어떻게 보일까?",
         "answerChecklist": [
           "V=(C+V)/(1+r)",
           "rV=C",
@@ -230473,7 +230473,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "기대150과 실제 첫해105를 구분하세요.",
+        "question": "150을 기대했는데 첫해에 105만 남았다고 하자. 어느 값이 전망이고 어느 값이 실적일까?",
         "answerChecklist": [
           "전망",
           "관측가정",
@@ -230486,7 +230486,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "가격과 회사 자금조달은 어떤 경로로 연결되나요?",
+        "question": "가격이 오르면 회사가 사업비를 마련하는 조건은 어떻게 달라질까?",
         "answerChecklist": [
           "증자",
           "같은돈에 줄 지분",
@@ -230499,7 +230499,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "조달현금200과 실적현금105가 다른 이유를 설명하세요.",
+        "question": "새로 조달한 200과 실적으로 본 105를 왜 따로 셀까?",
         "answerChecklist": [
           "재무활동",
           "반복성과 구분",
@@ -230512,7 +230512,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "서사를 검증할 가격 외 지표를 제시하세요.",
+        "question": "가격을 보지 않고도 시장에 퍼진 이야기를 확인하려면 어떤 자료가 필요할까?",
         "answerChecklist": [
           "고객회수",
           "원가",
@@ -230526,7 +230526,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "가치1000과1875에서200 조달시 새 투자자 몫은?",
+        "question": "가치가 1000인 회사와 1875인 회사가 각각 200을 조달하면 새 투자자 몫은 얼마일까?",
         "answerChecklist": [
           "200/1200=16.67%",
           "200/2075=9.64%"
@@ -230538,7 +230538,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "첫해105 후150과 영구105의 가치를 비교하세요.",
+        "question": "첫해에 105, 그다음부터 매년 150이 남을 때와 매년 105가 남을 때 오늘 가치는 각각 얼마일까?",
         "answerChecklist": [
           "1833.33",
           "1312.5",
@@ -230551,7 +230551,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "1875가1312.5로 변하면 담보한도에 어떤 일이 생길 수 있나요?",
+        "question": "담보 평가액이 1875에서 1312.5로 낮아지면 대출 한도는 어떻게 달라질 수 있을까?",
         "answerChecklist": [
           "30% 하락",
           "동일인정비율",
@@ -230565,7 +230565,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "영구현금105의 할인율이8%에서10%가 되면?",
+        "question": "매년 105가 영원히 남을 때 할인율이 8%에서 10%로 오르면 오늘 가치는 얼마가 될까?",
         "answerChecklist": [
           "1312.5→1050",
           "실적과 돈값 분리"
@@ -234890,31 +234890,31 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "markets/covered-calls-and-income-funds": {
     coreIdea:
-      "주식 보유와 콜 매도로 받은 프리미엄은 일부 하락을 메우는 대가이며 상승을 제한합니다. 분배금과 NAV를 합쳐 총수익을 계산해야 합니다.",
+      "주식을 보유하면서 콜을 팔면 먼저 받은 프리미엄만큼 하락 손실을 메우되 상승 이익은 제한된다. 펀드의 총수익은 받은 분배금과 남은 NAV를 합쳐 계산한다.",
     entryNote:
-      "100주·매수가100·행사가105·프리미엄3은 (가정)입니다. 2026-10-04 확인한 OIC 설명과 실제 QYLD 설명서·19a 공시를 같은 장부에 적용합니다.",
+      "100주와 매수가 100, 행사가 105, 프리미엄 3은 (가정)이다. 2026-10-04에 확인한 OIC 설명과 실제 QYLD 설명서, 당시 19a 공시 기록을 같은 장부에서 비교한다.",
     assumedKnowledge: [
       {
         id: "option-right-obligation",
-        role: "콜 매수자의 선택권과 매도자의 이행 의무를 이어받습니다.",
+        role: "콜 매수자의 선택권과 매도자의 이행 의무를 이어받는다.",
       },
       {
         id: "fund-share-vs-note",
-        role: "펀드 재산 지분과 발행자 채무의 차이를 실제 ETF의 내부 계약에 적용합니다.",
+        role: "펀드 재산 지분과 발행자 채무의 차이를 실제 ETF의 내부 계약에 적용한다.",
       },
     ],
     introducedHere: [
       {
         id: "covered-call-payoff",
-        role: "보유 주식에 대응하는 콜을 팔아 받은 대가만큼 일부 하락을 메우고 행사가격 위의 상승분을 넘기는 손익 구조입니다.",
+        role: "보유한 주식 수에 맞춰 콜을 판다. 받은 프리미엄만큼 하락 손실을 메우고 행사가격을 넘는 상승분은 상대에게 넘긴다.",
       },
       {
         id: "income-distribution-total-return",
-        role: "투자자가 받은 현금과 남은 자산 가치를 더해 투자 성과를 계산하고 분배율·자본환급 분류와 구분하는 방법입니다.",
+        role: "투자자가 받은 현금과 남은 자산 가치를 합쳐 실제 성과를 구한다. 분배율이나 자본환급 분류만으로 성과를 판단할 수 없다.",
       },
       {
         id: "covered-call-coverage-choice",
-        role: "보유 수량 중 얼마나 어떤 가격과 만기로 팔 의무를 걸었는지가 프리미엄과 상승 참여를 바꾸는 계약 선택입니다.",
+        role: "보유 주식 가운데 얼마를 어떤 가격에 언제 팔기로 했느냐에 따라 프리미엄과 주가 상승 때 투자자가 가질 몫이 달라진다.",
       },
     ],
     conceptExplanations: [
@@ -234922,113 +234922,113 @@ export const ARTICLE_LEARNING: Readonly<
         id: "covered-call-payoff",
         sectionId: "mechanism",
         intuition:
-          "보유 주식에 대응하는 콜을 팔아 받은 대가만큼 일부 하락을 메우고 행사가격 위의 상승분을 넘기는 손익 구조입니다.",
+          "보유한 주식 수에 맞춰 콜을 판다. 받은 프리미엄만큼 하락 손실을 메우고 행사가격을 넘는 상승분은 상대에게 넘긴다.",
         workedExample:
-          "100주·매수가100·행사가105·수취3에서 주가90/103/120의 손익은 −700/+600/+800달러입니다.",
+          "100주를 주당 100에 사고 행사가 105인 콜을 팔아 3을 받는다. 주가가 90, 103, 120이면 손익은 각각 −700, +600, +800달러다.",
         boundary:
-          "만기까지 대응 수량을 유지한 비용 전 계산이며 조기 배정·재매도·주가 급락이 남습니다.",
+          "만기까지 대응 수량을 유지한 비용 전 계산이며 조기 배정·재매도·주가 급락이 남는다.",
       },
       {
         id: "income-distribution-total-return",
         sectionId: "mechanism",
         intuition:
-          "투자자가 받은 현금과 남은 자산 가치를 더해 투자 성과를 계산하고 분배율·자본환급 분류와 구분하는 방법입니다.",
+          "투자자가 받은 현금과 남은 자산 가치를 합쳐 실제 성과를 구한다. 분배율이나 자본환급 분류만으로 성과를 판단할 수 없다.",
         workedExample:
-          "NAV100→88·분배12이면 재투자 없는 총수익은0%입니다. 19a의0.0022+0.1745=0.1767은 분배 원천의 추정입니다.",
+          "NAV가 100에서 88이 되고 12를 받으면 재투자하지 않은 총수익률은 0%다. 당시 19a 기록의 0.0022+0.1745=0.1767은 분배 재원을 추정한 값이다.",
         boundary:
-          "자본환급 세무 분류만으로 경제적 손실을 확정할 수 없고 재투자·보수·환율·세금 조건을 맞춰야 합니다.",
+          "자본환급 세무 분류만으로 경제적 손실을 확정할 수 없고 재투자·보수·환율·세금 조건을 맞춰야 한다.",
       },
       {
         id: "covered-call-coverage-choice",
         sectionId: "comparison",
         intuition:
-          "보유 수량 중 얼마나 어떤 가격과 만기로 팔 의무를 걸었는지가 프리미엄과 상승 참여를 바꾸는 계약 선택입니다.",
+          "보유 주식 가운데 얼마를 어떤 가격에 언제 팔기로 했느냐에 따라 프리미엄과 주가 상승 때 투자자가 가질 몫이 달라진다.",
         workedExample:
-          "200주에100주 콜 하나를 팔면50%이고 주가120에서 주당손익20−7.5+1.5=14달러로100%매도의8과 다릅니다.",
+          "200주 중 100주에 해당하는 콜을 하나 팔면 매도 비율은 50%다. 주가가 120이면 주당 손익은 20−7.5+1.5=14달러로, 100% 매도 때의 8달러와 다르다.",
         boundary:
-          "0DTE의 재매도 경로와 거래비용·초과매도·기초자산 불일치·합성계약 상대방 위험을 확인해야 합니다.",
+          "0DTE의 재매도 경로와 거래비용·초과매도·기초자산 불일치·합성계약 상대방 위험을 확인해야 한다.",
       },
     ],
     conceptStages: [
       {
         label: "01 · 커버드콜의 제한된 상승과 남는 하락",
         relation:
-          "100주·매수가100·행사가105·수취3에서 주가90/103/120의 손익은 −700/+600/+800달러입니다.",
+          "100주를 주당 100에 사고 행사가 105인 콜을 팔아 3을 받는다. 주가가 90, 103, 120이면 손익은 각각 −700, +600, +800달러다.",
         concepts: ["covered-call-payoff"],
       },
       {
         label: "02 · 분배금과 총수익의 구분",
         relation:
-          "NAV100→88·분배12이면 재투자 없는 총수익은0%입니다. 19a의0.0022+0.1745=0.1767은 분배 원천의 추정입니다.",
+          "NAV가 100에서 88이 되고 12를 받으면 재투자하지 않은 총수익률은 0%다. 당시 19a 기록의 0.0022+0.1745=0.1767은 분배 재원을 추정한 값이다.",
         concepts: ["income-distribution-total-return"],
       },
       {
         label: "03 · 커버드콜의 매도 비율·행사가·만기",
         relation:
-          "200주에100주 콜 하나를 팔면50%이고 주가120에서 주당손익20−7.5+1.5=14달러로100%매도의8과 다릅니다.",
+          "200주 중 100주에 해당하는 콜을 하나 팔면 매도 비율은 50%다. 주가가 120이면 주당 손익은 20−7.5+1.5=14달러로, 100% 매도 때의 8달러와 다르다.",
         concepts: ["covered-call-coverage-choice"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "주가90에서100주 커버드콜의 손익을 구하세요.",
-        answerChecklist: ["주식−1000", "프리미엄+300", "합계−700"],
+        question: "주가가 90일 때 100주 커버드콜의 손익은 얼마일까?",
+        answerChecklist: ["주식 −1000달러", "프리미엄 +300달러", "합계 −700달러"],
         sectionId: "mechanism",
         requiredConcepts: ["covered-call-payoff"],
       },
       {
         level: "basic",
-        question: "주가103에서 행사 여부와 전체 손익을 구하세요.",
+        question: "주가가 103이면 상대가 행사할지 판단하고 전체 손익을 구해 보자.",
         answerChecklist: [
-          "만기 행사가105미달",
-          "주식+300",
-          "수취+300",
-          "전체+600",
+          "만기 주가가 행사가격 105에 못 미친다.",
+          "주식 +300달러",
+          "받은 돈 +300달러",
+          "전체 +600달러",
         ],
         sectionId: "mechanism",
         requiredConcepts: ["covered-call-payoff"],
       },
       {
         level: "basic",
-        question: "주가120에서 주식만 보유와 커버드콜을 비교하세요.",
-        answerChecklist: ["주식만+2000", "커버드콜+800", "차이−1200"],
+        question: "주가가 120일 때 주식만 보유한 경우와 커버드콜의 손익을 비교해 보자.",
+        answerChecklist: ["주식만 보유하면 +2000달러", "커버드콜은 +800달러", "차이는 −1200달러"],
         sectionId: "mechanism",
         requiredConcepts: ["covered-call-payoff"],
       },
       {
         level: "basic",
-        question: "손익분기 주가와 주가0의 손실을 계산하세요.",
-        answerChecklist: ["97", "10000−300=9700 손실", "전액 하락 보호 아님"],
+        question: "손익분기 주가와 주가가 0일 때의 손실을 구해 보자.",
+        answerChecklist: ["97", "10000−300=9700달러 손실", "하락 손실을 전부 막을 수는 없다."],
         sectionId: "mechanism",
         requiredConcepts: ["covered-call-payoff"],
       },
       {
         level: "basic",
-        question: "NAV100→88·분배12의 재투자 없는 총수익을 구하세요.",
+        question: "NAV가 100에서 88로 줄어들고 분배금 12를 받았다면 재투자하지 않은 총수익은 얼마일까?",
         answerChecklist: ["(88+12−100)/100=0%", "분배율과 구별"],
         sectionId: "mechanism",
         requiredConcepts: ["income-distribution-total-return"],
       },
       {
         level: "basic",
-        question: "19a 공시의0.0022와0.1745는 무엇을 더한 값인가요?",
+        question: "당시 19a 공시 기록의 0.0022와 0.1745는 각각 어떤 재원이며 합계는 얼마일까?",
         answerChecklist: [
           "순투자소득",
           "자본환급 추정",
-          "합계0.1767",
-          "최종 세무 신고자료 아님",
+          "합계 0.1767달러",
+          "최종 세무 신고 자료로 쓸 수 없다.",
         ],
         sectionId: "comparison",
         requiredConcepts: ["income-distribution-total-return"],
       },
       {
         level: "advanced",
-        question: "200주에100주분 콜 하나의120일 때 주당손익을 계산하세요.",
+        question: "200주를 보유하고 100주분 콜 하나를 판 경우 주가 120에서 주당 손익은 얼마일까?",
         answerChecklist: [
-          "50%매도",
-          "주당프리미엄1.5",
-          "넘긴상승7.5",
+          "매도 비율 50%",
+          "주당 프리미엄 1.5달러",
+          "넘겨준 주당 상승분 7.5달러",
           "20−7.5+1.5=14",
         ],
         sectionId: "comparison",
@@ -235036,12 +235036,12 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "QYLD 지수 콜과 예시 개별주식 콜의 결제를 비교하세요.",
+        question: "QYLD 지수 콜과 예시 개별주식 콜의 결제를 비교해 보자.",
         answerChecklist: [
-          "설명서의현금결제",
-          "만기일행사",
-          "개별주식조기배정 가능",
-          "실제만기전청산규칙",
+          "설명서에 따른 현금결제",
+          "만기일에만 행사",
+          "개별주식 옵션에서는 조기 배정 가능",
+          "실제 만기 전 청산 규칙",
         ],
         sectionId: "comparison",
         requiredConcepts: ["covered-call-coverage-choice"],
@@ -235049,10 +235049,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "달러 총수익8%·달러당 원화−10%의 원화수익을 구하고 비용 중복을 피하세요.",
+          "달러 총수익률 8%와 달러당 원화 가치 변화 −10%를 넣어 원화 수익률을 구해 보자. 같은 비용을 두 번 빼지 않도록 주의한다.",
         answerChecklist: [
           "1.08×.9−1=−2.8%",
-          "NAV에 반영된 보수 재차감 금지",
+          "NAV에 반영한 보수를 다시 빼지 않는다.",
           "투자자 세금 별도",
         ],
         sectionId: "limits",
@@ -235061,13 +235061,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "100%·50%·0DTE·ELN의 현금 지급을 같은 수익으로 비교하면 왜 틀리나요?",
+          "100%와 50% 매도, 0DTE와 ELN에서 받은 현금을 모두 같은 수익으로 보면 왜 틀릴까?",
         answerChecklist: [
-          "매도수량",
-          "만기별경로",
-          "상승포기",
-          "발행상대위험",
-          "같은기간총수익 필요",
+          "매도 수량",
+          "만기별 가격 경로",
+          "포기하는 상승분",
+          "발행자와 계약 상대의 신용 위험",
+          "같은 기간의 총수익으로 비교한다.",
         ],
         sectionId: "comparison",
         requiredConcepts: [
@@ -243998,101 +243998,101 @@ export const ARTICLE_LEARNING: Readonly<
   "markets/no-arbitrage-cost-of-carry-and-basis": {
     entryLevel: true,
     entryNote:
-      "현물 100을 빌려 사고 배당 2를 받은 뒤 선물 108에 넘기는 거래에서 시작합니다.",
+      "100을 빌려 현물을 사고 배당 2를 받은 뒤 선물 계약에 따라 108에 넘기는 예를 살펴본다.",
     coreIdea:
-      "선물의 상대 가격은 미래 전망 하나가 아니라 현물을 만기까지 보유하는 자금·보관 비용과 수입을 복제해 무차익 경계를 만들며, 결제일에는 인도 가능한 현물과 선물의 베이시스가 수렴합니다.",
+      "선물 가격은 미래 전망만으로 설명할 수 없다. 현물을 만기까지 보유하는 데 든 자금과 보관 비용에서 수입을 빼면 같은 지급을 만드는 비용이 나온다. 이 비용이 무차익 가격의 범위를 정한다. 인도할 자산과 결제 조건이 같으면 결제일에 베이시스가 줄어든다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "no-arbitrage-pricing",
-        role: "무차익 가격이 핵심 사례의 현금흐름과 판단을 어떻게 나누는지 설명합니다.",
+        role: "같은 현금흐름을 만드는 거래를 비교해 무차익 가격을 구한다.",
       },
       {
         id: "cost-of-carry",
-        role: "보유비용이 핵심 사례의 현금흐름과 판단을 어떻게 나누는지 설명합니다.",
+        role: "자금과 보관에 드는 비용에서 보유 중 생긴 수입을 뺀다.",
       },
       {
         id: "futures-basis-convergence",
-        role: "선물 베이시스 수렴이 핵심 사례의 현금흐름과 판단을 어떻게 나누는지 설명합니다.",
+        role: "인도할 자산과 결제 조건이 맞을 때 선물과 현물의 가격 차이가 어떻게 줄어드는지 살핀다.",
       },
     ],
     conceptExplanations: [
       {
         id: "no-arbitrage-pricing",
         sectionId: "names",
-        intuition: "무차익 가격을 생활 속 숫자와 지급 순서로 먼저 구분합니다.",
-        workedExample: "현물 100+이자 5−배당 2와 선물 103을 비교합니다.",
-        boundary: "미래 현물 가격을 정확히 예측하는 값은 아닙니다.",
+        intuition: "같은 미래 지급을 만드는 두 거래의 가격이 어느 수준에서 맞춰지는지 금액과 지급 순서로 비교한다.",
+        workedExample: "현물 100+이자 5−배당 2와 선물 103을 비교한다.",
+        boundary: "미래 현물 가격을 정확히 예측하는 값은 아니다.",
       },
       {
         id: "cost-of-carry",
         sectionId: "names",
-        intuition: "보유비용을 생활 속 숫자와 지급 순서로 먼저 구분합니다.",
-        workedExample: "주가지수의 자금비용 5에서 배당 2를 뺍니다.",
-        boundary: "자산과 투자자마다 비용·수입 항목이 다릅니다.",
+        intuition: "자산을 보유하는 동안 필요한 돈과 그때 받는 돈을 구분한다.",
+        workedExample: "주가지수의 자금비용 5에서 배당 2를 뺀다.",
+        boundary: "자산과 투자자마다 비용·수입 항목이 다르다.",
       },
       {
         id: "futures-basis-convergence",
         sectionId: "names",
         intuition:
-          "선물 베이시스 수렴을 생활 속 숫자와 지급 순서로 먼저 구분합니다.",
-        workedExample: "남은 기간이 짧아지며 이자·배당 조정도 작아집니다.",
-        boundary: "인도 품질·장소·결제가 다르면 먼저 조정해야 합니다.",
+          "만기가 가까워질수록 현물과 선물 가격이 어떻게 움직이는지 금액과 지급 순서로 비교한다.",
+        workedExample: "남은 기간이 짧아지며 이자·배당 조정도 작아진다.",
+        boundary: "인도 품질·장소·결제가 다르면 먼저 조정해야 한다.",
       },
     ],
     conceptStages: [
       {
         label: "1단계 · 무차익 가격",
-        relation: "사례의 첫 가격·지급 구분을 만듭니다.",
+        relation: "사례의 첫 거래에서 표시한 가격과 실제로 오간 돈을 구분한다.",
         concepts: ["no-arbitrage-pricing"],
       },
       {
         label: "2단계 · 보유비용",
-        relation: "첫 구분을 다음 현금흐름과 연결합니다.",
+        relation: "다음 거래가 일어날 때 장부에 어떻게 반영할지 살핀다.",
         concepts: ["cost-of-carry"],
       },
       {
         label: "3단계 · 선물 베이시스 수렴",
-        relation: "전체 판단의 적용 범위와 한계를 검사합니다.",
+        relation: "결론을 어디까지 적용할 수 있고 어떤 한계가 있는지 확인한다.",
         concepts: ["futures-basis-convergence"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "핵심 수치 사례의 각 금액과 지급 방향을 순서대로 설명하세요.",
+        question: "핵심 수치 사례의 각 금액과 지급 방향을 순서대로 설명해 보자.",
         answerChecklist: ["case", "단위", "지급 방향"],
         requiredConcepts: ["no-arbitrage-pricing"],
         sectionId: "case",
       },
       {
         level: "basic",
-        question: "무차익 가격의 뜻과 사례를 설명하세요.",
+        question: "무차익 가격의 뜻과 사례를 설명해 보자.",
         answerChecklist: [
           "무차익 가격",
-          "현물 100+이자 5−배당 2와 선물 103을 비교합니다.",
-          "미래 현물 가격을 정확히 예측하는 값은 아닙니다.",
+          "현물 100+이자 5−배당 2와 선물 103을 비교한다.",
+          "미래 현물 가격을 정확히 예측하는 값은 아니다.",
         ],
         requiredConcepts: ["no-arbitrage-pricing"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "보유비용이 첫 개념과 다른 역할을 설명하세요.",
+        question: "무차익 가격을 구할 때 보유비용을 어떻게 반영할까?",
         answerChecklist: [
           "보유비용",
           "차이",
-          "주가지수의 자금비용 5에서 배당 2를 뺍니다.",
+          "주가지수의 자금비용 5에서 배당 2를 뺀다.",
         ],
         requiredConcepts: ["cost-of-carry"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "선물 베이시스 수렴이 실제 판단을 바꾸는 지점을 설명하세요.",
+        question: "베이시스가 줄어드는 원리를 실제로 적용할 때 어떤 조건을 확인할까?",
         answerChecklist: [
           "선물 베이시스 수렴",
-          "남은 기간이 짧아지며 이자·배당 조정도 작아집니다.",
+          "남은 기간이 짧아지며 이자·배당 조정도 작아진다.",
           "적용 범위",
         ],
         requiredConcepts: ["futures-basis-convergence"],
@@ -244100,7 +244100,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "두 출처가 각각 어떤 근거를 주는지 구분하세요.",
+        question: "두 출처가 각각 어떤 근거를 주는지 구분해 보자.",
         answerChecklist: [
           "CME Group · Equity Index Fair Value",
           "MIT Sloan · 15.401 Finance Theory I",
@@ -244112,7 +244112,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "설명용 숫자를 실제 거래의 확정 결과로 쓰면 안 되는 이유를 설명하세요.",
+          "예시의 수치만 보고 실제 거래에서도 같은 결과가 나온다고 단정할 수 없는 이유는 무엇일까?",
         answerChecklist: ["설명용 가정", "단위와 계약 조건", "경계"],
         requiredConcepts: ["futures-basis-convergence"],
         sectionId: "limits",
@@ -244120,7 +244120,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "핵심 사례의 조건 하나를 바꿔 세 개념으로 결과를 다시 계산하고 판단하세요.",
+          "사례의 조건을 하나 바꾼 뒤 세 개념을 적용해 결과를 다시 계산하고 해석해 보자.",
         answerChecklist: [
           "조건 변경",
           "no-arbitrage-pricing",
@@ -244137,7 +244137,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "첫 출처의 주장을 사례에 적용할 때 남는 한계를 반례와 함께 쓰세요.",
+          "첫 자료의 주장을 이 사례에 적용할 때 어떤 한계가 있는지 반례를 들어 보자.",
         answerChecklist: ["원문 범위", "사례 적용", "반례"],
         requiredConcepts: [
           "no-arbitrage-pricing",
@@ -244149,7 +244149,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 번째 출처의 구조가 결론을 자동으로 정하지 않는 이유를 설명하세요.",
+          "두 번째 자료에서 설명한 구조만으로 결론을 정할 수 없는 이유는 무엇일까?",
         answerChecklist: ["계약 조건", "추가 전제", "시장 또는 고객 차이"],
         requiredConcepts: [
           "no-arbitrage-pricing",
@@ -244161,7 +244161,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 글과 연결한 기존 글의 질문이 어디서 갈리는지 현금흐름으로 설명하세요.",
+          "이 글과 함께 읽는 글에서 각각 무엇을 묻는지 돈이 오가는 순서로 비교해 보자.",
         answerChecklist: ["소유 범위", "재사용", "개념 경계"],
         requiredConcepts: [
           "no-arbitrage-pricing",
@@ -244176,30 +244176,30 @@ export const ARTICLE_LEARNING: Readonly<
         title: "CME Group · Equity Index Fair Value",
         href: "https://www.cmegroup.com/trading/equity-index/fairvalue.html",
         problem:
-          "본문 사례의 가격·위험·판매 절차 가운데 원문이 직접 뒷받침하는 범위를 확인합니다.",
+          "본문 사례의 가격·위험·판매 절차 가운데 원문이 직접 뒷받침하는 범위를 확인한다.",
         contribution:
-          "주가지수 선물의 공정가치를 현금지수·자금조달비용·배당으로 연결합니다.",
+          "주가지수 선물의 공정가치를 현금지수·자금조달비용·배당으로 연결한다.",
         assumptions:
-          "설명용 수치, 관할, 계약 조건과 자료의 적용 시점을 구분합니다.",
+          "설명용 수치, 관할, 계약 조건과 자료의 적용 시점을 구분한다.",
         evidenceScope:
-          "공식 시장·감독·교육 자료 또는 대학 공개 강의가 설명하는 범위입니다.",
+          "공식 시장·감독·교육 자료 또는 대학 공개 강의가 설명하는 범위이다.",
         notClaim:
-          "이 자료 하나가 모든 시장과 고객의 실제 가격·위험·법적 결론을 자동으로 정하지 않습니다.",
+          "이 자료만으로 모든 시장과 고객의 실제 가격이나 위험, 법적 결론을 미리 정할 수는 없다.",
         sectionId: "source",
       },
       {
         title: "MIT Sloan · 15.401 Finance Theory I",
         href: "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/fc2d55329f1bf7e5af23b4724ee594c2_MIT15_401F08_courseOutline.pdf",
         problem:
-          "본문 사례의 가격·위험·판매 절차 가운데 원문이 직접 뒷받침하는 범위를 확인합니다.",
+          "본문 사례의 가격·위험·판매 절차 가운데 원문이 직접 뒷받침하는 범위를 확인한다.",
         contribution:
-          "선도·선물의 무차익 가격과 헤지를 옵션 가격보다 먼저 두는 대학 금융론 과정입니다.",
+          "선도·선물의 무차익 가격과 헤지를 옵션 가격보다 먼저 두는 대학 금융론 과정이다.",
         assumptions:
-          "설명용 수치, 관할, 계약 조건과 자료의 적용 시점을 구분합니다.",
+          "설명용 수치, 관할, 계약 조건과 자료의 적용 시점을 구분한다.",
         evidenceScope:
-          "공식 시장·감독·교육 자료 또는 대학 공개 강의가 설명하는 범위입니다.",
+          "공식 시장·감독·교육 자료 또는 대학 공개 강의가 설명하는 범위이다.",
         notClaim:
-          "이 자료 하나가 모든 시장과 고객의 실제 가격·위험·법적 결론을 자동으로 정하지 않습니다.",
+          "이 자료만으로 모든 시장과 고객의 실제 가격이나 위험, 법적 결론을 미리 정할 수는 없다.",
         sectionId: "comparison",
       },
     ],
@@ -244207,70 +244207,70 @@ export const ARTICLE_LEARNING: Readonly<
   "markets/clearing-margin-and-default-waterfall": {
     entryLevel: true,
     entryNote:
-      "개시증거금 12에서 첫날 손실 8이 빠져 추가 납부가 필요한 장부에서 시작합니다.",
+      "개시증거금 12에서 첫날 손실 8을 정산한 뒤 얼마를 더 내야 할지 계산한다.",
     coreIdea:
-      "중앙청산은 계약 상대와 위험 관리 경로를 바꾸고, 개시증거금은 잠재 미래 손실을, 변동증거금은 이미 생긴 시가 손익을 다루며, 회원 부도 뒤 손실은 규정된 재원 순서로 분담됩니다.",
+      "중앙청산을 하면 거래 상대와 위험을 관리하는 방식이 달라진다. 개시증거금은 미래 손실에 대비한 담보로 맡긴다. 이미 생긴 시가 손익은 변동증거금으로 주고받는다. 회원이 부도를 내면 규정에 따라 순서대로 손실을 나눠 진다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "central-counterparty-clearing",
-        role: "중앙청산이 핵심 사례의 현금흐름과 판단을 어떻게 나누는지 설명합니다.",
+        role: "중앙청산소가 누구의 돈을 받아 누구에게 주는지 살핀다.",
       },
       {
         id: "initial-variation-margin",
-        role: "개시·변동증거금이 핵심 사례의 현금흐름과 판단을 어떻게 나누는지 설명합니다.",
+        role: "개시증거금과 변동증거금은 언제, 무슨 이유로 주고받는지 따져 본다.",
       },
       {
         id: "default-waterfall",
-        role: "손실 분담 순서이 핵심 사례의 현금흐름과 판단을 어떻게 나누는지 설명합니다.",
+        role: "청산회원이 부도를 냈을 때 누가 먼저 손실을 부담하는지 확인한다.",
       },
     ],
     conceptExplanations: [
       {
         id: "central-counterparty-clearing",
         sectionId: "names",
-        intuition: "중앙청산을 생활 속 숫자와 지급 순서로 먼저 구분합니다.",
-        workedExample: "청산소가 매수자의 매도자이자 매도자의 매수자가 됩니다.",
-        boundary: "시장위험이나 청산소 실패 가능성이 사라지지는 않습니다.",
+        intuition: "중앙청산의 예에서 당사자가 주고받는 금액과 지급 순서를 살펴본다.",
+        workedExample: "청산소가 매수자의 매도자이자 매도자의 매수자가 된다.",
+        boundary: "시장위험이나 청산소 실패 가능성이 사라지지는 않는다.",
       },
       {
         id: "initial-variation-margin",
         sectionId: "names",
         intuition:
-          "개시·변동증거금을 생활 속 숫자와 지급 순서로 먼저 구분합니다.",
-        workedExample: "처음 12를 맡기고 첫날 손실 8이 현금으로 빠집니다.",
-        boundary: "증거금은 명목원금이나 최대손실이 아닙니다.",
+          "처음에 맡긴 담보와 매일 정산할 금액을 장부에서 구분한다.",
+        workedExample: "처음 12를 맡기고 첫날 손실 8이 현금으로 빠진다.",
+        boundary: "증거금은 명목원금이나 최대손실이 아니다.",
       },
       {
         id: "default-waterfall",
         sectionId: "names",
         intuition:
-          "손실 분담 순서을 생활 속 숫자와 지급 순서로 먼저 구분합니다.",
-        workedExample: "부도 회원의 증거금과 공동기금 부담분을 먼저 씁니다.",
-        boundary: "청산소와 상품마다 세부 순서와 한도가 다릅니다.",
+          "청산회원이 부도났을 때 손실을 메우는 순서대로 금액을 적는다.",
+        workedExample: "부도 회원의 증거금과 공동기금 부담분을 먼저 쓴다.",
+        boundary: "청산소와 상품마다 세부 순서와 한도가 다르다.",
       },
     ],
     conceptStages: [
       {
         label: "1단계 · 중앙청산",
-        relation: "사례의 첫 가격·지급 구분을 만듭니다.",
+        relation: "사례의 첫 거래에서 표시한 가격과 실제로 오간 돈을 구분한다.",
         concepts: ["central-counterparty-clearing"],
       },
       {
         label: "2단계 · 개시·변동증거금",
-        relation: "첫 구분을 다음 현금흐름과 연결합니다.",
+        relation: "다음 거래가 일어날 때 장부에 어떻게 반영할지 살핀다.",
         concepts: ["initial-variation-margin"],
       },
       {
         label: "3단계 · 손실 분담 순서",
-        relation: "전체 판단의 적용 범위와 한계를 검사합니다.",
+        relation: "결론을 어디까지 적용할 수 있고 어떤 한계가 있는지 확인한다.",
         concepts: ["default-waterfall"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "핵심 수치 사례의 각 금액과 지급 방향을 순서대로 설명하세요.",
+        question: "핵심 수치 사례의 각 금액과 지급 방향을 순서대로 설명해 보자.",
         answerChecklist: ["case", "단위", "지급 방향"],
         requiredConcepts: ["central-counterparty-clearing"],
         sectionId: "case",
@@ -244278,32 +244278,32 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "중앙청산이 거래 양쪽 사이에서 맡는 역할과 사례를 설명하세요.",
+          "예를 들어 중앙청산소가 매수자와 매도자 사이에서 무슨 역할을 하는지 설명해 보자.",
         answerChecklist: [
           "중앙청산",
-          "청산소가 매수자의 매도자이자 매도자의 매수자가 됩니다.",
-          "시장위험이나 청산소 실패 가능성이 사라지지는 않습니다.",
+          "청산소가 매수자의 매도자이자 매도자의 매수자가 된다.",
+          "시장위험이나 청산소 실패 가능성이 사라지지는 않는다.",
         ],
         requiredConcepts: ["central-counterparty-clearing"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "개시·변동증거금이 첫 개념과 다른 역할을 설명하세요.",
+        question: "중앙청산소가 하는 일과 개시증거금 및 변동증거금의 역할을 비교해 보자.",
         answerChecklist: [
           "개시·변동증거금",
           "차이",
-          "처음 12를 맡기고 첫날 손실 8이 현금으로 빠집니다.",
+          "처음 12를 맡기고 첫날 손실 8이 현금으로 빠진다.",
         ],
         requiredConcepts: ["initial-variation-margin"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "손실 분담 순서이 실제 판단을 바꾸는 지점을 설명하세요.",
+        question: "손실을 나눠 지는 순서에 따라 누가 부담할 금액이 달라질까?",
         answerChecklist: [
           "손실 분담 순서",
-          "부도 회원의 증거금과 공동기금 부담분을 먼저 씁니다.",
+          "부도 회원의 증거금과 공동기금 부담분을 먼저 쓴다.",
           "적용 범위",
         ],
         requiredConcepts: ["default-waterfall"],
@@ -244311,7 +244311,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "두 출처가 각각 어떤 근거를 주는지 구분하세요.",
+        question: "두 출처가 각각 어떤 근거를 주는지 구분해 보자.",
         answerChecklist: [
           "CFTC · Supervisory Stress Test of CCPs",
           "CFTC · DCO default resources rule",
@@ -244323,7 +244323,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "설명용 숫자를 실제 거래의 확정 결과로 쓰면 안 되는 이유를 설명하세요.",
+          "예시의 수치만 보고 실제 거래에서도 같은 결과가 나온다고 단정할 수 없는 이유는 무엇일까?",
         answerChecklist: ["설명용 가정", "단위와 계약 조건", "경계"],
         requiredConcepts: ["default-waterfall"],
         sectionId: "limits",
@@ -244331,7 +244331,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "핵심 사례의 조건 하나를 바꿔 세 개념으로 결과를 다시 계산하고 판단하세요.",
+          "사례의 조건을 하나 바꾼 뒤 세 개념을 적용해 결과를 다시 계산하고 해석해 보자.",
         answerChecklist: [
           "조건 변경",
           "central-counterparty-clearing",
@@ -244348,7 +244348,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "첫 출처의 주장을 사례에 적용할 때 남는 한계를 반례와 함께 쓰세요.",
+          "첫 자료의 주장을 이 사례에 적용할 때 어떤 한계가 있는지 반례를 들어 보자.",
         answerChecklist: ["원문 범위", "사례 적용", "반례"],
         requiredConcepts: [
           "central-counterparty-clearing",
@@ -244360,7 +244360,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 번째 출처의 구조가 결론을 자동으로 정하지 않는 이유를 설명하세요.",
+          "두 번째 자료에서 설명한 구조만으로 결론을 정할 수 없는 이유는 무엇일까?",
         answerChecklist: ["계약 조건", "추가 전제", "시장 또는 고객 차이"],
         requiredConcepts: [
           "central-counterparty-clearing",
@@ -244372,7 +244372,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 글과 연결한 기존 글의 질문이 어디서 갈리는지 현금흐름으로 설명하세요.",
+          "이 글과 함께 읽는 글에서 각각 무엇을 묻는지 돈이 오가는 순서로 비교해 보자.",
         answerChecklist: ["소유 범위", "재사용", "개념 경계"],
         requiredConcepts: [
           "central-counterparty-clearing",
@@ -244387,30 +244387,30 @@ export const ARTICLE_LEARNING: Readonly<
         title: "CFTC · Supervisory Stress Test of CCPs",
         href: "https://www.cftc.gov/sites/default/files/idc/groups/public/%40newsroom/documents/file/cftcstresstest111516.pdf",
         problem:
-          "본문 사례의 가격·위험·판매 절차 가운데 원문이 직접 뒷받침하는 범위를 확인합니다.",
+          "본문 사례의 가격·위험·판매 절차 가운데 원문이 직접 뒷받침하는 범위를 확인한다.",
         contribution:
-          "개시증거금과 변동증거금의 다른 역할과 스트레스 손실 흡수를 설명합니다.",
+          "개시증거금과 변동증거금의 역할을 구분하고 극단적인 상황에서 손실을 감당할 수 있는지 살핀다.",
         assumptions:
-          "설명용 수치, 관할, 계약 조건과 자료의 적용 시점을 구분합니다.",
+          "설명용 수치, 관할, 계약 조건과 자료의 적용 시점을 구분한다.",
         evidenceScope:
-          "공식 시장·감독·교육 자료 또는 대학 공개 강의가 설명하는 범위입니다.",
+          "공식 시장·감독·교육 자료 또는 대학 공개 강의가 설명하는 범위이다.",
         notClaim:
-          "이 자료 하나가 모든 시장과 고객의 실제 가격·위험·법적 결론을 자동으로 정하지 않습니다.",
+          "이 자료만으로 모든 시장과 고객의 실제 가격이나 위험, 법적 결론을 미리 정할 수는 없다.",
         sectionId: "source",
       },
       {
         title: "CFTC · DCO 국제기준 최종 규칙(2013-27849)",
         href: "https://www.cftc.gov/LawRegulation/FederalRegister/FinalRules/2013-27849.html",
         problem:
-          "본문 사례의 가격·위험·판매 절차 가운데 원문이 직접 뒷받침하는 범위를 확인합니다.",
+          "본문 사례의 가격·위험·판매 절차 가운데 원문이 직접 뒷받침하는 범위를 확인한다.",
         contribution:
-          "가장 큰 노출을 만드는 회원의 부도를 덮을 재원 규모와 평가분담금 제외를 정합니다. 사용 순서는 스트레스 시험 보고서 §6이 설명합니다.",
+          "가장 큰 노출을 일으키는 회원이 부도날 때에 대비해 확보할 재원의 규모를 정한다. 이 계산에서 평가분담금은 뺀다. 재원을 쓰는 순서는 스트레스 시험 보고서 §6에서 확인할 수 있다.",
         assumptions:
-          "설명용 수치, 관할, 계약 조건과 자료의 적용 시점을 구분합니다.",
+          "설명용 수치, 관할, 계약 조건과 자료의 적용 시점을 구분한다.",
         evidenceScope:
-          "공식 시장·감독·교육 자료 또는 대학 공개 강의가 설명하는 범위입니다.",
+          "공식 시장·감독·교육 자료 또는 대학 공개 강의가 설명하는 범위이다.",
         notClaim:
-          "이 자료 하나가 모든 시장과 고객의 실제 가격·위험·법적 결론을 자동으로 정하지 않습니다.",
+          "이 자료만으로 모든 시장과 고객의 실제 가격이나 위험, 법적 결론을 미리 정할 수는 없다.",
         sectionId: "comparison",
       },
     ],
@@ -244418,22 +244418,22 @@ export const ARTICLE_LEARNING: Readonly<
   "markets/option-replication-and-put-call-parity": {
     entryLevel: true,
     entryNote:
-      "주가가 120 또는 80이 될 때 20 또는 0을 주는 콜을 주식 반 주와 차입 40으로 복제합니다.",
+      "주가가 120 또는 80이 될 때 20 또는 0을 주는 콜을 주식 반 주와 차입 40으로 복제한다.",
     coreIdea:
-      "옵션 가격은 모든 관련 상태에서 같은 지급을 만드는 기초자산과 현금 조합의 비용으로 묶이며, 위험중립 가중치는 이 무차익 가격의 계산 도구이고 풋콜 등식은 같은 조건의 네 계약을 연결합니다.",
+      "모든 경우에 옵션과 같은 금액을 주는 주식과 현금의 조합을 만들면 그 비용으로 옵션 가격을 구할 수 있다. 위험중립 가중치로도 이 무차익 가격을 계산한다. 풋콜 등식은 같은 조건의 네 계약을 연결한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "replicating-portfolio",
-        role: "복제 포트폴리오이 핵심 사례의 현금흐름과 판단을 어떻게 나누는지 설명합니다.",
+        role: "옵션과 같은 금액을 받으려면 주식과 현금을 얼마나 보유해야 할지 계산한다.",
       },
       {
         id: "risk-neutral-pricing",
-        role: "위험중립 가격이 핵심 사례의 현금흐름과 판단을 어떻게 나누는지 설명합니다.",
+        role: "미래 지급액에 위험중립 가중치를 적용해 오늘 가격을 구한다.",
       },
       {
         id: "put-call-parity",
-        role: "풋콜 등식이 핵심 사례의 현금흐름과 판단을 어떻게 나누는지 설명합니다.",
+        role: "풋콜 등식으로 두 조합의 만기 지급액과 오늘 가격이 맞는지 확인한다.",
       },
     ],
     conceptExplanations: [
@@ -244441,80 +244441,80 @@ export const ARTICLE_LEARNING: Readonly<
         id: "replicating-portfolio",
         sectionId: "names",
         intuition:
-          "복제 포트폴리오을 생활 속 숫자와 지급 순서로 먼저 구분합니다.",
-        workedExample: "주식 0.5주와 차입 40이 콜의 20·0을 만듭니다.",
+          "주식과 현금으로 콜을 복제했을 때 만기에 받을 금액을 비교한다.",
+        workedExample: "주식 0.5주와 차입 40이 콜의 20·0을 만든다.",
         boundary:
-          "현실의 모든 상태와 비용을 완전히 복제할 수 있다는 뜻은 아닙니다.",
+          "현실의 모든 상태와 비용을 완전히 복제할 수 있다는 뜻은 아니다.",
       },
       {
         id: "risk-neutral-pricing",
         sectionId: "names",
         intuition:
-          "위험중립 가격을 생활 속 숫자와 지급 순서로 먼저 구분합니다.",
-        workedExample: "20과 0을 각각 0.5로 가중해 10을 얻습니다.",
-        boundary: "계산 가중치를 실제 상승 확률로 해석하지 않습니다.",
+          "두 경우에 받을 돈을 위험중립 확률로 가중평균한 뒤 할인한다.",
+        workedExample: "20과 0을 각각 0.5로 가중해 10을 얻는다.",
+        boundary: "계산 가중치를 실제 상승 확률로 해석하지 않는다.",
       },
       {
         id: "put-call-parity",
         sectionId: "names",
-        intuition: "풋콜 등식을 생활 속 숫자와 지급 순서로 먼저 구분합니다.",
-        workedExample: "금리 0에서 C+100=S+P를 맞춥니다.",
-        boundary: "미국형 행사·배당·거래비용을 확인해야 합니다.",
+        intuition: "같은 날 지급할 금액으로 콜과 현금, 주식과 풋을 비교한다.",
+        workedExample: "금리 0에서 C+100=S+P를 맞춘다.",
+        boundary: "미국형 행사·배당·거래비용을 확인해야 한다.",
       },
     ],
     conceptStages: [
       {
         label: "1단계 · 복제 포트폴리오",
-        relation: "사례의 첫 가격·지급 구분을 만듭니다.",
+        relation: "사례의 첫 거래에서 표시한 가격과 실제로 오간 돈을 구분한다.",
         concepts: ["replicating-portfolio"],
       },
       {
         label: "2단계 · 위험중립 가격",
-        relation: "첫 구분을 다음 현금흐름과 연결합니다.",
+        relation: "다음 거래가 일어날 때 장부에 어떻게 반영할지 살핀다.",
         concepts: ["risk-neutral-pricing"],
       },
       {
         label: "3단계 · 풋콜 등식",
-        relation: "전체 판단의 적용 범위와 한계를 검사합니다.",
+        relation: "결론을 어디까지 적용할 수 있고 어떤 한계가 있는지 확인한다.",
         concepts: ["put-call-parity"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "핵심 수치 사례의 각 금액과 지급 방향을 순서대로 설명하세요.",
+        question: "핵심 수치 사례의 각 금액과 지급 방향을 순서대로 설명해 보자.",
         answerChecklist: ["case", "단위", "지급 방향"],
         requiredConcepts: ["replicating-portfolio"],
         sectionId: "case",
       },
       {
         level: "basic",
-        question: "복제 포트폴리오의 뜻과 사례를 설명하세요.",
+        question: "복제 포트폴리오의 뜻과 사례를 설명해 보자.",
         answerChecklist: [
           "복제 포트폴리오",
-          "주식 0.5주와 차입 40이 콜의 20·0을 만듭니다.",
-          "현실의 모든 상태와 비용을 완전히 복제할 수 있다는 뜻은 아닙니다.",
+          "주식 0.5주와 차입 40이 콜의 20·0을 만든다.",
+          "현실의 모든 상태와 비용을 완전히 복제할 수 있다는 뜻은 아니다.",
         ],
         requiredConcepts: ["replicating-portfolio"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "위험중립 가격이 첫 개념과 다른 역할을 설명하세요.",
+        question: "복제 포트폴리오를 구성하는 일과 위험중립 가격을 구하는 일은 어떻게 다를까?",
         answerChecklist: [
           "위험중립 가격",
           "차이",
-          "20과 0을 각각 0.5로 가중해 10을 얻습니다.",
+          "20과 0을 각각 0.5로 가중해 10을 얻는다.",
         ],
         requiredConcepts: ["risk-neutral-pricing"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "풋콜 등식이 실제 판단을 바꾸는 지점을 설명하세요.",
+        question: "풋콜 등식에 따르면 콜 가격을 알 때 풋 가격은 어떻게 정할 수 있을까?",
         answerChecklist: [
           "풋콜 등식",
-          "금리 0에서 C+100=S+P를 맞춥니다.",
+          "금리 0에서 C+100=S+P를 맞춘다.",
           "적용 범위",
         ],
         requiredConcepts: ["put-call-parity"],
@@ -244522,7 +244522,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "두 출처가 각각 어떤 근거를 주는지 구분하세요.",
+        question: "두 출처가 각각 어떤 근거를 주는지 구분해 보자.",
         answerChecklist: [
           "MIT Sloan · 15.401 Finance Theory I",
           "Options Industry Council · Put-Call Parity",
@@ -244534,7 +244534,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "설명용 숫자를 실제 거래의 확정 결과로 쓰면 안 되는 이유를 설명하세요.",
+          "예시의 수치만 보고 실제 거래에서도 같은 결과가 나온다고 단정할 수 없는 이유는 무엇일까?",
         answerChecklist: ["설명용 가정", "단위와 계약 조건", "경계"],
         requiredConcepts: ["put-call-parity"],
         sectionId: "limits",
@@ -244542,7 +244542,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "핵심 사례의 조건 하나를 바꿔 세 개념으로 결과를 다시 계산하고 판단하세요.",
+          "사례의 조건을 하나 바꾼 뒤 세 개념을 적용해 결과를 다시 계산하고 해석해 보자.",
         answerChecklist: [
           "조건 변경",
           "replicating-portfolio",
@@ -244559,7 +244559,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "첫 출처의 주장을 사례에 적용할 때 남는 한계를 반례와 함께 쓰세요.",
+          "첫 자료의 주장을 이 사례에 적용할 때 어떤 한계가 있는지 반례를 들어 보자.",
         answerChecklist: ["원문 범위", "사례 적용", "반례"],
         requiredConcepts: [
           "replicating-portfolio",
@@ -244571,7 +244571,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 번째 출처의 구조가 결론을 자동으로 정하지 않는 이유를 설명하세요.",
+          "두 번째 자료에서 설명한 구조만으로 결론을 정할 수 없는 이유는 무엇일까?",
         answerChecklist: ["계약 조건", "추가 전제", "시장 또는 고객 차이"],
         requiredConcepts: [
           "replicating-portfolio",
@@ -244583,7 +244583,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 글과 연결한 기존 글의 질문이 어디서 갈리는지 현금흐름으로 설명하세요.",
+          "이 글과 함께 읽는 글에서 각각 무엇을 묻는지 돈이 오가는 순서로 비교해 보자.",
         answerChecklist: ["소유 범위", "재사용", "개념 경계"],
         requiredConcepts: [
           "replicating-portfolio",
@@ -244598,30 +244598,30 @@ export const ARTICLE_LEARNING: Readonly<
         title: "MIT Sloan · 15.401 Finance Theory I",
         href: "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/fc2d55329f1bf7e5af23b4724ee594c2_MIT15_401F08_courseOutline.pdf",
         problem:
-          "본문 사례의 가격·위험·판매 절차 가운데 원문이 직접 뒷받침하는 범위를 확인합니다.",
+          "본문 사례의 가격·위험·판매 절차 가운데 원문이 직접 뒷받침하는 범위를 확인한다.",
         contribution:
-          "옵션 성질에서 이항모형과 블랙숄즈로 이어지는 학습 순서를 보여 줍니다.",
+          "옵션 성질에서 이항모형과 블랙숄즈로 이어지는 학습 순서를 보여 준다.",
         assumptions:
-          "설명용 수치, 관할, 계약 조건과 자료의 적용 시점을 구분합니다.",
+          "설명용 수치, 관할, 계약 조건과 자료의 적용 시점을 구분한다.",
         evidenceScope:
-          "공식 시장·감독·교육 자료 또는 대학 공개 강의가 설명하는 범위입니다.",
+          "공식 시장·감독·교육 자료 또는 대학 공개 강의가 설명하는 범위이다.",
         notClaim:
-          "이 자료 하나가 모든 시장과 고객의 실제 가격·위험·법적 결론을 자동으로 정하지 않습니다.",
+          "이 자료만으로 모든 시장과 고객의 실제 가격이나 위험, 법적 결론을 미리 정할 수는 없다.",
         sectionId: "source",
       },
       {
         title: "Options Industry Council · Put-Call Parity",
         href: "https://www.optionseducation.org/advancedconcepts/put-call-parity",
         problem:
-          "본문 사례의 가격·위험·판매 절차 가운데 원문이 직접 뒷받침하는 범위를 확인합니다.",
+          "본문 사례의 가격·위험·판매 절차 가운데 원문이 직접 뒷받침하는 범위를 확인한다.",
         contribution:
-          "동일 조건 유럽형 콜·풋과 현물·현금의 무차익 관계를 설명합니다.",
+          "콜과 풋, 현물과 현금의 무차익 관계를 설명한다. 본문은 같은 조건의 유럽형 옵션에 이 관계를 적용한다.",
         assumptions:
-          "설명용 수치, 관할, 계약 조건과 자료의 적용 시점을 구분합니다.",
+          "설명용 수치, 관할, 계약 조건과 자료의 적용 시점을 구분한다.",
         evidenceScope:
-          "공식 시장·감독·교육 자료 또는 대학 공개 강의가 설명하는 범위입니다.",
+          "공식 시장·감독·교육 자료 또는 대학 공개 강의가 설명하는 범위이다.",
         notClaim:
-          "이 자료 하나가 모든 시장과 고객의 실제 가격·위험·법적 결론을 자동으로 정하지 않습니다.",
+          "이 자료만으로 모든 시장과 고객의 실제 가격이나 위험, 법적 결론을 미리 정할 수는 없다.",
         sectionId: "comparison",
       },
     ],
@@ -244629,22 +244629,22 @@ export const ARTICLE_LEARNING: Readonly<
   "markets/option-greeks-volatility-and-dynamic-hedging": {
     entryLevel: true,
     entryNote:
-      "옵션 가격 5와 델타 0.50·감마 0.04·베가 0.09·하루 세타 −0.08의 손익 근사에서 시작합니다.",
+      "옵션 가격 5와 델타 0.50·감마 0.04·베가 0.09·하루 세타 −0.08의 손익 근사에서 시작한다.",
     coreIdea:
-      "그릭스는 기초자산·곡률·시간·변동성 변화에 대한 옵션 가격의 국소 민감도이며, 델타가 계속 바뀌므로 헤지는 반복 조정해야 하고 거래비용·가격 도약·모형 가정의 어긋남이 실제 손익을 만듭니다.",
+      "그릭스는 현재 가격 부근에서 주가와 곡률, 시간과 변동성이 옵션 가격에 주는 영향을 나타낸다. 델타가 바뀔 때마다 헤지를 조정하는 비용과 가격 급등락, 모형 가정과 실제의 차이도 손익에 영향을 준다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "option-delta-gamma",
-        role: "옵션 델타·감마이 핵심 사례의 현금흐름과 판단을 어떻게 나누는지 설명합니다.",
+        role: "델타와 감마로 주가 변화가 옵션 가격에 주는 영향을 계산한다.",
       },
       {
         id: "implied-volatility",
-        role: "내재변동성이 핵심 사례의 현금흐름과 판단을 어떻게 나누는지 설명합니다.",
+        role: "옵션 가격에 반영된 내재변동성이 달라지면 손익이 어떻게 변하는지 살핀다.",
       },
       {
         id: "dynamic-hedging-model-risk",
-        role: "동적 헤지와 모형 위험이 핵심 사례의 현금흐름과 판단을 어떻게 나누는지 설명합니다.",
+        role: "주식 수량을 조정하는 동적 헤지에도 모형 위험이 남는 이유를 설명한다.",
       },
     ],
     conceptExplanations: [
@@ -244652,70 +244652,70 @@ export const ARTICLE_LEARNING: Readonly<
         id: "option-delta-gamma",
         sectionId: "names",
         intuition:
-          "옵션 델타·감마을 생활 속 숫자와 지급 순서로 먼저 구분합니다.",
-        workedExample: "주가 +2 뒤 델타가 0.50에서 약 0.58로 변합니다.",
-        boundary: "큰 이동에도 처음 민감도가 고정된다는 뜻은 아닙니다.",
+          "주가를 바꿔 가며 델타와 감마의 효과를 구분한다.",
+        workedExample: "주가 +2 뒤 델타가 0.50에서 약 0.58로 변한다.",
+        boundary: "큰 이동에도 처음 민감도가 고정된다는 뜻은 아니다.",
       },
       {
         id: "implied-volatility",
         sectionId: "names",
-        intuition: "내재변동성을 생활 속 숫자와 지급 순서로 먼저 구분합니다.",
-        workedExample: "베가 0.09로 5%포인트 변화의 효과를 약 0.45로 봅니다.",
+        intuition: "내재변동성을 바꾼 뒤 베가를 적용해 옵션 한 단위의 가격 변화를 가늠한다.",
+        workedExample: "베가 0.09로 5%포인트 변화의 효과를 약 0.45로 본다.",
         boundary:
-          "미래 실현변동성의 확정 예측이나 모형과 무관한 값은 아닙니다.",
+          "미래 실현변동성의 확정 예측이나 모형과 무관한 값은 아니다.",
       },
       {
         id: "dynamic-hedging-model-risk",
         sectionId: "names",
         intuition:
-          "동적 헤지와 모형 위험을 생활 속 숫자와 지급 순서로 먼저 구분합니다.",
-        workedExample: "델타 0.58에 맞춰 주식 0.08주를 더 삽니다.",
-        boundary: "자주 조정하면 모든 위험과 비용이 사라지지는 않습니다.",
+          "헤지를 조정하는 비용과 모형의 가정이 틀릴 때 남는 위험을 따진다.",
+        workedExample: "델타 0.58에 맞춰 주식 0.08주를 더 산다.",
+        boundary: "자주 조정하면 모든 위험과 비용이 사라지지는 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "1단계 · 옵션 델타·감마",
-        relation: "사례의 첫 가격·지급 구분을 만듭니다.",
+        relation: "사례의 첫 거래에서 표시한 가격과 실제로 오간 돈을 구분한다.",
         concepts: ["option-delta-gamma"],
       },
       {
         label: "2단계 · 내재변동성",
-        relation: "첫 구분을 다음 현금흐름과 연결합니다.",
+        relation: "다음 거래가 일어날 때 장부에 어떻게 반영할지 살핀다.",
         concepts: ["implied-volatility"],
       },
       {
         label: "3단계 · 동적 헤지와 모형 위험",
-        relation: "전체 판단의 적용 범위와 한계를 검사합니다.",
+        relation: "결론을 어디까지 적용할 수 있고 어떤 한계가 있는지 확인한다.",
         concepts: ["dynamic-hedging-model-risk"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "핵심 수치 사례의 각 금액과 지급 방향을 순서대로 설명하세요.",
+        question: "핵심 수치 사례의 각 금액과 지급 방향을 순서대로 설명해 보자.",
         answerChecklist: ["case", "단위", "지급 방향"],
         requiredConcepts: ["option-delta-gamma"],
         sectionId: "case",
       },
       {
         level: "basic",
-        question: "옵션 델타·감마의 뜻과 사례를 설명하세요.",
+        question: "옵션 델타·감마의 뜻과 사례를 설명해 보자.",
         answerChecklist: [
           "옵션 델타·감마",
-          "주가 +2 뒤 델타가 0.50에서 약 0.58로 변합니다.",
-          "큰 이동에도 처음 민감도가 고정된다는 뜻은 아닙니다.",
+          "주가 +2 뒤 델타가 0.50에서 약 0.58로 변한다.",
+          "큰 이동에도 처음 민감도가 고정된다는 뜻은 아니다.",
         ],
         requiredConcepts: ["option-delta-gamma"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "내재변동성이 첫 개념과 다른 역할을 설명하세요.",
+        question: "내재변동성은 델타나 감마와 어떤 점에서 다를까?",
         answerChecklist: [
           "내재변동성",
           "차이",
-          "베가 0.09로 5%포인트 변화의 효과를 약 0.45로 봅니다.",
+          "베가 0.09로 5%포인트 변화의 효과를 약 0.45로 본다.",
         ],
         requiredConcepts: ["implied-volatility"],
         sectionId: "names",
@@ -244723,10 +244723,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "동적 헤지와 모형 위험이 실제 판단을 바꾸는 지점을 설명하세요.",
+          "동적 헤지로 주식 수량을 바꿔도 모형 위험이 남는 이유를 설명해 보자.",
         answerChecklist: [
           "동적 헤지와 모형 위험",
-          "델타 0.58에 맞춰 주식 0.08주를 더 삽니다.",
+          "델타 0.58에 맞춰 주식 0.08주를 더 산다.",
           "적용 범위",
         ],
         requiredConcepts: ["dynamic-hedging-model-risk"],
@@ -244734,7 +244734,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "두 출처가 각각 어떤 근거를 주는지 구분하세요.",
+        question: "두 출처가 각각 어떤 근거를 주는지 구분해 보자.",
         answerChecklist: [
           "Options Industry Council · Volatility & the Greeks",
           "OCC · Characteristics and Risks of Standardized Options",
@@ -244746,7 +244746,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "설명용 숫자를 실제 거래의 확정 결과로 쓰면 안 되는 이유를 설명하세요.",
+          "예시의 수치만 보고 실제 거래에서도 같은 결과가 나온다고 단정할 수 없는 이유는 무엇일까?",
         answerChecklist: ["설명용 가정", "단위와 계약 조건", "경계"],
         requiredConcepts: ["dynamic-hedging-model-risk"],
         sectionId: "limits",
@@ -244754,7 +244754,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "핵심 사례의 조건 하나를 바꿔 세 개념으로 결과를 다시 계산하고 판단하세요.",
+          "사례의 조건을 하나 바꾼 뒤 세 개념을 적용해 결과를 다시 계산하고 해석해 보자.",
         answerChecklist: [
           "조건 변경",
           "option-delta-gamma",
@@ -244771,7 +244771,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "첫 출처의 주장을 사례에 적용할 때 남는 한계를 반례와 함께 쓰세요.",
+          "첫 자료의 주장을 이 사례에 적용할 때 어떤 한계가 있는지 반례를 들어 보자.",
         answerChecklist: ["원문 범위", "사례 적용", "반례"],
         requiredConcepts: [
           "option-delta-gamma",
@@ -244783,7 +244783,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 번째 출처의 구조가 결론을 자동으로 정하지 않는 이유를 설명하세요.",
+          "두 번째 자료에서 설명한 구조만으로 결론을 정할 수 없는 이유는 무엇일까?",
         answerChecklist: ["계약 조건", "추가 전제", "시장 또는 고객 차이"],
         requiredConcepts: [
           "option-delta-gamma",
@@ -244795,7 +244795,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 글과 연결한 기존 글의 질문이 어디서 갈리는지 현금흐름으로 설명하세요.",
+          "이 글과 함께 읽는 글에서 각각 무엇을 묻는지 돈이 오가는 순서로 비교해 보자.",
         answerChecklist: ["소유 범위", "재사용", "개념 경계"],
         requiredConcepts: [
           "option-delta-gamma",
@@ -244810,30 +244810,30 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Options Industry Council · Volatility & the Greeks",
         href: "https://www.optionseducation.org/advancedconcepts/volatility-the-greeks",
         problem:
-          "본문 사례의 가격·위험·판매 절차 가운데 원문이 직접 뒷받침하는 범위를 확인합니다.",
+          "본문 사례의 가격·위험·판매 절차 가운데 원문이 직접 뒷받침하는 범위를 확인한다.",
         contribution:
-          "역사적·내재변동성과 주요 그릭스의 역할 및 예측 한계를 설명합니다.",
+          "역사적·내재변동성과 주요 그릭스의 역할 및 예측 한계를 설명한다.",
         assumptions:
-          "설명용 수치, 관할, 계약 조건과 자료의 적용 시점을 구분합니다.",
+          "설명용 수치, 관할, 계약 조건과 자료의 적용 시점을 구분한다.",
         evidenceScope:
-          "공식 시장·감독·교육 자료 또는 대학 공개 강의가 설명하는 범위입니다.",
+          "공식 시장·감독·교육 자료 또는 대학 공개 강의가 설명하는 범위이다.",
         notClaim:
-          "이 자료 하나가 모든 시장과 고객의 실제 가격·위험·법적 결론을 자동으로 정하지 않습니다.",
+          "이 자료만으로 모든 시장과 고객의 실제 가격이나 위험, 법적 결론을 미리 정할 수는 없다.",
         sectionId: "source",
       },
       {
         title: "OCC · Characteristics and Risks of Standardized Options",
         href: "https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document",
         problem:
-          "본문 사례의 가격·위험·판매 절차 가운데 원문이 직접 뒷받침하는 범위를 확인합니다.",
+          "본문 사례의 가격·위험·판매 절차 가운데 원문이 직접 뒷받침하는 범위를 확인한다.",
         contribution:
-          "상장 옵션의 권리·의무와 실제 거래 위험을 다루는 공시문서입니다.",
+          "상장 옵션의 권리·의무와 실제 거래 위험을 다루는 공시문서이다.",
         assumptions:
-          "설명용 수치, 관할, 계약 조건과 자료의 적용 시점을 구분합니다.",
+          "설명용 수치, 관할, 계약 조건과 자료의 적용 시점을 구분한다.",
         evidenceScope:
-          "공식 시장·감독·교육 자료 또는 대학 공개 강의가 설명하는 범위입니다.",
+          "공식 시장·감독·교육 자료 또는 대학 공개 강의가 설명하는 범위이다.",
         notClaim:
-          "이 자료 하나가 모든 시장과 고객의 실제 가격·위험·법적 결론을 자동으로 정하지 않습니다.",
+          "이 자료만으로 모든 시장과 고객의 실제 가격이나 위험, 법적 결론을 미리 정할 수는 없다.",
         sectionId: "comparison",
       },
     ],
@@ -244841,105 +244841,105 @@ export const ARTICLE_LEARNING: Readonly<
   "markets/interest-rate-derivatives-from-fra-to-swaptions": {
     entryLevel: true,
     entryNote:
-      "3개월 뒤 시작하는 10억 원 대출의 4%와 6% 차이를 3개월만큼 계산합니다.",
+      "3개월 뒤 시작하는 10억 원 대출의 4%와 6% 차이를 3개월만큼 계산한다.",
     coreIdea:
-      "금리파생은 명목금액·기준금리·일수·지급 방향으로 한 기간 차액을 만들고, 이를 여러 기간의 스왑이나 비대칭 보호인 캡·플로어·스왑션으로 조립하며 곡선·담보·베이시스에 따라 가치를 평가합니다.",
+      "금리 파생상품의 차액은 명목금액과 기준금리, 일수, 지급 방향에 따라 달라진다. 스왑은 여러 기간의 금리 차액을 정산한다. 캡과 플로어, 스왑션은 불리한 금리 변화에 대비해 선택권을 준다. 계약의 가치를 구할 때는 금리 곡선과 담보, 베이시스도 반영한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "forward-rate-agreement",
-        role: "선도금리계약이 핵심 사례의 현금흐름과 판단을 어떻게 나누는지 설명합니다.",
+        role: "선도금리계약의 기간 말 이자 차액과 기간 초 결제금을 구분한다.",
       },
       {
         id: "interest-rate-cap-floor",
-        role: "금리 캡·플로어이 핵심 사례의 현금흐름과 판단을 어떻게 나누는지 설명합니다.",
+        role: "기준금리가 어느 범위를 벗어날 때 캡과 플로어에서 돈을 주는지 살핀다.",
       },
       {
         id: "swaption-and-swap-curve",
-        role: "스왑션과 스왑곡선이 핵심 사례의 현금흐름과 판단을 어떻게 나누는지 설명합니다.",
+        role: "스왑션의 행사 조건과 스왑곡선에 따른 지급액의 현재가치를 비교한다.",
       },
     ],
     conceptExplanations: [
       {
         id: "forward-rate-agreement",
         sectionId: "names",
-        intuition: "선도금리계약을 생활 속 숫자와 지급 순서로 먼저 구분합니다.",
+        intuition: "선도금리계약에서 금리 차이를 어느 기간에 얼마씩 정산할지 계산한다.",
         workedExample:
-          "10억에서 4%와 6%의 3개월 차이 약 500만 원을 계산합니다.",
-        boundary: "명목원금 자체를 반드시 교환하는 것은 아닙니다.",
+          "10억 원에 연 4%와 6%를 각각 적용하면 3개월 이자의 차이는 기간 말 기준 약 500만 원이다.",
+        boundary: "명목원금 자체를 반드시 교환하는 것은 아니다.",
       },
       {
         id: "interest-rate-cap-floor",
         sectionId: "names",
         intuition:
-          "금리 캡·플로어을 생활 속 숫자와 지급 순서로 먼저 구분합니다.",
-        workedExample: "변동금리 대출자가 상승 위험을 막으려고 캡을 삽니다.",
+          "금리 캡과 플로어의 상한과 하한을 기준으로 지급액을 구분한다.",
+        workedExample: "변동금리 대출자가 상승 위험을 막으려고 캡을 산다.",
         boundary:
-          "기준금리·관측일·프리미엄이 다른 계약을 이름만으로 같게 보지 않습니다.",
+          "기준금리·관측일·프리미엄이 다른 계약을 이름만으로 같게 보지 않는다.",
       },
       {
         id: "swaption-and-swap-curve",
         sectionId: "names",
         intuition:
-          "스왑션과 스왑곡선을 생활 속 숫자와 지급 순서로 먼저 구분합니다.",
+          "스왑션으로 미래에 시작할 스왑을 선택할 때 스왑곡선을 어떻게 쓸지 살핀다.",
         workedExample:
-          "미래 차입 여부가 불확실하면 스왑 대신 스왑션을 살 수 있습니다.",
-        boundary: "정책금리 하나가 모든 지급일의 가치를 정하지 않습니다.",
+          "미래 차입 여부가 불확실하면 스왑 대신 스왑션을 살 수 있다.",
+        boundary: "정책금리 하나가 모든 지급일의 가치를 정하지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "1단계 · 선도금리계약",
-        relation: "사례의 첫 가격·지급 구분을 만듭니다.",
+        relation: "사례의 첫 거래에서 표시한 가격과 실제로 오간 돈을 구분한다.",
         concepts: ["forward-rate-agreement"],
       },
       {
         label: "2단계 · 금리 캡·플로어",
-        relation: "첫 구분을 다음 현금흐름과 연결합니다.",
+        relation: "다음 거래가 일어날 때 장부에 어떻게 반영할지 살핀다.",
         concepts: ["interest-rate-cap-floor"],
       },
       {
         label: "3단계 · 스왑션과 스왑곡선",
-        relation: "전체 판단의 적용 범위와 한계를 검사합니다.",
+        relation: "결론을 어디까지 적용할 수 있고 어떤 한계가 있는지 확인한다.",
         concepts: ["swaption-and-swap-curve"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "핵심 수치 사례의 각 금액과 지급 방향을 순서대로 설명하세요.",
+        question: "핵심 수치 사례의 각 금액과 지급 방향을 순서대로 설명해 보자.",
         answerChecklist: ["case", "단위", "지급 방향"],
         requiredConcepts: ["forward-rate-agreement"],
         sectionId: "case",
       },
       {
         level: "basic",
-        question: "선도금리계약의 뜻과 사례를 설명하세요.",
+        question: "선도금리계약의 뜻과 사례를 설명해 보자.",
         answerChecklist: [
           "선도금리계약",
-          "10억에서 4%와 6%의 3개월 차이 약 500만 원을 계산합니다.",
-          "명목원금 자체를 반드시 교환하는 것은 아닙니다.",
+          "10억 원에 연 4%와 6%를 각각 적용하면 3개월 이자의 차이는 기간 말 기준 약 500만 원이다.",
+          "명목원금 자체를 반드시 교환하는 것은 아니다.",
         ],
         requiredConcepts: ["forward-rate-agreement"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "금리 캡·플로어이 첫 개념과 다른 역할을 설명하세요.",
+        question: "금리 캡과 플로어의 지급 조건은 선도금리계약과 어떻게 다를까?",
         answerChecklist: [
           "금리 캡·플로어",
           "차이",
-          "변동금리 대출자가 상승 위험을 막으려고 캡을 삽니다.",
+          "변동금리 대출자가 상승 위험을 막으려고 캡을 산다.",
         ],
         requiredConcepts: ["interest-rate-cap-floor"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "스왑션과 스왑곡선이 실제 판단을 바꾸는 지점을 설명하세요.",
+        question: "스왑션의 행사 여부를 판단할 때 스왑곡선은 어떻게 쓰일까?",
         answerChecklist: [
           "스왑션과 스왑곡선",
-          "미래 차입 여부가 불확실하면 스왑 대신 스왑션을 살 수 있습니다.",
+          "미래 차입 여부가 불확실하면 스왑 대신 스왑션을 살 수 있다.",
           "적용 범위",
         ],
         requiredConcepts: ["swaption-and-swap-curve"],
@@ -244947,7 +244947,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "두 출처가 각각 어떤 근거를 주는지 구분하세요.",
+        question: "두 출처가 각각 어떤 근거를 주는지 구분해 보자.",
         answerChecklist: [
           "MIT Sloan · 15.433 Investments",
           "CME Group · Introduction to Interest Rate Products",
@@ -244959,7 +244959,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "설명용 숫자를 실제 거래의 확정 결과로 쓰면 안 되는 이유를 설명하세요.",
+          "예시의 수치만 보고 실제 거래에서도 같은 결과가 나온다고 단정할 수 없는 이유는 무엇일까?",
         answerChecklist: ["설명용 가정", "단위와 계약 조건", "경계"],
         requiredConcepts: ["swaption-and-swap-curve"],
         sectionId: "limits",
@@ -244967,7 +244967,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "핵심 사례의 조건 하나를 바꿔 세 개념으로 결과를 다시 계산하고 판단하세요.",
+          "사례의 조건을 하나 바꾼 뒤 세 개념을 적용해 결과를 다시 계산하고 해석해 보자.",
         answerChecklist: [
           "조건 변경",
           "forward-rate-agreement",
@@ -244984,7 +244984,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "첫 출처의 주장을 사례에 적용할 때 남는 한계를 반례와 함께 쓰세요.",
+          "첫 자료의 주장을 이 사례에 적용할 때 어떤 한계가 있는지 반례를 들어 보자.",
         answerChecklist: ["원문 범위", "사례 적용", "반례"],
         requiredConcepts: [
           "forward-rate-agreement",
@@ -244996,7 +244996,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 번째 출처의 구조가 결론을 자동으로 정하지 않는 이유를 설명하세요.",
+          "두 번째 자료에서 설명한 구조만으로 결론을 정할 수 없는 이유는 무엇일까?",
         answerChecklist: ["계약 조건", "추가 전제", "시장 또는 고객 차이"],
         requiredConcepts: [
           "forward-rate-agreement",
@@ -245008,7 +245008,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 글과 연결한 기존 글의 질문이 어디서 갈리는지 현금흐름으로 설명하세요.",
+          "이 글과 함께 읽는 글에서 각각 무엇을 묻는지 돈이 오가는 순서로 비교해 보자.",
         answerChecklist: ["소유 범위", "재사용", "개념 경계"],
         requiredConcepts: [
           "forward-rate-agreement",
@@ -245023,30 +245023,30 @@ export const ARTICLE_LEARNING: Readonly<
         title: "MIT Sloan · 15.433 Investments",
         href: "https://ocw.mit.edu/courses/15-433-investments-spring-2003/pages/calendar/",
         problem:
-          "본문 사례의 가격·위험·판매 절차 가운데 원문이 직접 뒷받침하는 범위를 확인합니다.",
+          "본문 사례의 가격·위험·판매 절차 가운데 원문이 직접 뒷받침하는 범위를 확인한다.",
         contribution:
-          "채권과 수익률곡선에서 스왑·캡·플로어·스왑션으로 이어지는 선수 순서를 보여 줍니다.",
+          "채권과 수익률곡선을 살펴본 뒤 스왑과 캡, 플로어, 스왑션을 차례로 배우는 과정이다.",
         assumptions:
-          "설명용 수치, 관할, 계약 조건과 자료의 적용 시점을 구분합니다.",
+          "설명용 수치, 관할, 계약 조건과 자료의 적용 시점을 구분한다.",
         evidenceScope:
-          "공식 시장·감독·교육 자료 또는 대학 공개 강의가 설명하는 범위입니다.",
+          "공식 시장·감독·교육 자료 또는 대학 공개 강의가 설명하는 범위이다.",
         notClaim:
-          "이 자료 하나가 모든 시장과 고객의 실제 가격·위험·법적 결론을 자동으로 정하지 않습니다.",
+          "이 자료만으로 모든 시장과 고객의 실제 가격이나 위험, 법적 결론을 미리 정할 수는 없다.",
         sectionId: "source",
       },
       {
         title: "CME Group · Introduction to Interest Rate Products",
         href: "https://www.cmegroup.com/articles/2026/introduction-to-interest-rates-products.html",
         problem:
-          "본문 사례의 가격·위험·판매 절차 가운데 원문이 직접 뒷받침하는 범위를 확인합니다.",
+          "본문 사례의 가격·위험·판매 절차 가운데 원문이 직접 뒷받침하는 범위를 확인한다.",
         contribution:
-          "SOFR 선물·옵션으로 OIS와 캡·플로어 노출을 구성하는 현재 사례를 설명합니다.",
+          "SOFR 선물과 옵션으로 OIS와 캡, 플로어의 금리 노출을 만드는 사례를 보여 준다.",
         assumptions:
-          "설명용 수치, 관할, 계약 조건과 자료의 적용 시점을 구분합니다.",
+          "설명용 수치, 관할, 계약 조건과 자료의 적용 시점을 구분한다.",
         evidenceScope:
-          "공식 시장·감독·교육 자료 또는 대학 공개 강의가 설명하는 범위입니다.",
+          "공식 시장·감독·교육 자료 또는 대학 공개 강의가 설명하는 범위이다.",
         notClaim:
-          "이 자료 하나가 모든 시장과 고객의 실제 가격·위험·법적 결론을 자동으로 정하지 않습니다.",
+          "이 자료만으로 모든 시장과 고객의 실제 가격이나 위험, 법적 결론을 미리 정할 수는 없다.",
         sectionId: "comparison",
       },
     ],
@@ -245054,22 +245054,22 @@ export const ARTICLE_LEARNING: Readonly<
   "markets/derivatives-suitability-disclosure-and-sales-practice": {
     entryLevel: true,
     entryNote:
-      "월 1억 달러 수출 노출에 환율 상승 시 2억 달러 매도 의무를 붙인 상담에서 시작합니다.",
+      "매달 1억 달러를 받는 수출기업이 환율 상승 때 2억 달러를 팔아야 하는 계약을 제안받았다고 하자.",
     coreIdea:
-      "파생상품 권유는 고객의 목적·재산·경험과 실제 노출을 파악하고 상품의 유리·불리한 지급과 대안을 설명해 이해를 확인하며, 권유·승인·주문·사후 변경의 증거를 남기는 연속된 책임입니다.",
+      "판매자는 파생상품을 권할 때 고객의 목적과 재산, 경험, 실제 노출을 살핀다. 유리할 때와 불리할 때 오갈 금액과 대안을 설명하고 고객이 이해했는지 확인해야 한다. 권유부터 승인, 주문, 사후 변경까지 기록으로 남긴다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "derivatives-suitability",
-        role: "파생상품 적합성이 핵심 사례의 현금흐름과 판단을 어떻게 나누는지 설명합니다.",
+        role: "고객의 수출대금과 계약에서 정한 의무를 비교해 권유할 계약이 적합한지 살핀다.",
       },
       {
         id: "key-risk-disclosure",
-        role: "핵심 위험 설명이 핵심 사례의 현금흐름과 판단을 어떻게 나누는지 설명합니다.",
+        role: "불리한 환율에서 언제 얼마를 내야 하는지 고객에게 설명한다.",
       },
       {
         id: "sales-practice-evidence",
-        role: "판매 과정의 증거이 핵심 사례의 현금흐름과 판단을 어떻게 나누는지 설명합니다.",
+        role: "실제로 무엇을 설명했고 고객이 어떻게 이해했는지 기록을 따라 확인한다.",
       },
     ],
     conceptExplanations: [
@@ -245077,84 +245077,84 @@ export const ARTICLE_LEARNING: Readonly<
         id: "derivatives-suitability",
         sectionId: "names",
         intuition:
-          "파생상품 적합성을 생활 속 숫자와 지급 순서로 먼저 구분합니다.",
-        workedExample: "월 1억 달러 노출에 2억 달러 의무가 맞는지 봅니다.",
-        boundary: "위험 선호 설문이나 서명 하나로 충족되지는 않습니다.",
+          "파생상품을 권할 때 고객의 목적과 매월 감당할 의무가 맞는지 확인한다.",
+        workedExample: "월 1억 달러 노출에 2억 달러 의무가 맞는지 본다.",
+        boundary: "위험 선호 설문이나 서명 하나로 충족되지는 않는다.",
       },
       {
         id: "key-risk-disclosure",
         sectionId: "names",
         intuition:
-          "핵심 위험 설명을 생활 속 숫자와 지급 순서로 먼저 구분합니다.",
+          "손실이 생길 때 지급할 금액을 계산해 핵심 위험을 설명한다.",
         workedExample:
-          "환율 200원 상승 때 초과 의무의 200억 원 차액을 보여 줍니다.",
+          "환율 200원 상승 때 초과 의무의 200억 원 차액을 보여 준다.",
         boundary:
-          "유리한 경우만 강조하거나 수식만 건네는 일은 충분하지 않습니다.",
+          "유리한 경우만 강조하거나 수식만 건네는 일은 충분하지 않는다.",
       },
       {
         id: "sales-practice-evidence",
         sectionId: "names",
         intuition:
-          "판매 과정의 증거을 생활 속 숫자와 지급 순서로 먼저 구분합니다.",
+          "판매 절차를 되짚을 때 어떤 기록이 필요한지 확인한다.",
         workedExample:
-          "고객이 배수 의무를 되짚은 내용과 제공 자료를 보관합니다.",
+          "고객이 배수 의무를 되짚은 내용과 제공 자료를 보관한다.",
         boundary:
-          "형식적 서명이 실제 이해와 올바른 권유를 자동 증명하지 않습니다.",
+          "형식적 서명이 실제 이해와 올바른 권유를 자동 증명하지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "1단계 · 파생상품 적합성",
-        relation: "사례의 첫 가격·지급 구분을 만듭니다.",
+        relation: "사례의 첫 거래에서 표시한 가격과 실제로 오간 돈을 구분한다.",
         concepts: ["derivatives-suitability"],
       },
       {
         label: "2단계 · 핵심 위험 설명",
-        relation: "첫 구분을 다음 현금흐름과 연결합니다.",
+        relation: "다음 거래가 일어날 때 장부에 어떻게 반영할지 살핀다.",
         concepts: ["key-risk-disclosure"],
       },
       {
         label: "3단계 · 판매 과정의 증거",
-        relation: "전체 판단의 적용 범위와 한계를 검사합니다.",
+        relation: "결론을 어디까지 적용할 수 있고 어떤 한계가 있는지 확인한다.",
         concepts: ["sales-practice-evidence"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "핵심 수치 사례의 각 금액과 지급 방향을 순서대로 설명하세요.",
+        question: "핵심 수치 사례의 각 금액과 지급 방향을 순서대로 설명해 보자.",
         answerChecklist: ["case", "단위", "지급 방향"],
         requiredConcepts: ["derivatives-suitability"],
         sectionId: "case",
       },
       {
         level: "basic",
-        question: "파생상품 적합성의 뜻과 사례를 설명하세요.",
+        question: "파생상품 적합성의 뜻과 사례를 설명해 보자.",
         answerChecklist: [
           "파생상품 적합성",
-          "월 1억 달러 노출에 2억 달러 의무가 맞는지 봅니다.",
-          "위험 선호 설문이나 서명 하나로 충족되지는 않습니다.",
+          "월 1억 달러 노출에 2억 달러 의무가 맞는지 본다.",
+          "위험 선호 설문이나 서명 하나로 충족되지는 않는다.",
         ],
         requiredConcepts: ["derivatives-suitability"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "핵심 위험 설명이 첫 개념과 다른 역할을 설명하세요.",
+        question: "상품이 적합한지 살피는 일과 핵심 위험을 설명하는 일은 어떻게 다를까?",
         answerChecklist: [
           "핵심 위험 설명",
           "차이",
-          "환율 200원 상승 때 초과 의무의 200억 원 차액을 보여 줍니다.",
+          "환율 200원 상승 때 초과 의무의 200억 원 차액을 보여 준다.",
         ],
         requiredConcepts: ["key-risk-disclosure"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "판매 과정의 증거이 실제 판단을 바꾸는 지점을 설명하세요.",
+        question: "판매 과정을 판단할 때 어떤 기록이 중요한지 설명해 보자.",
         answerChecklist: [
           "판매 과정의 증거",
-          "고객이 배수 의무를 되짚은 내용과 제공 자료를 보관합니다.",
+          "고객이 배수 의무를 되짚은 내용과 제공 자료를 보관한다.",
           "적용 범위",
         ],
         requiredConcepts: ["sales-practice-evidence"],
@@ -245162,7 +245162,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "두 출처가 각각 어떤 근거를 주는지 구분하세요.",
+        question: "두 출처가 각각 어떤 근거를 주는지 구분해 보자.",
         answerChecklist: [
           "국가법령정보센터 · 금융소비자보호법 제17·19조",
           "금융투자교육원 · 파생상품투자권유자문인력 사전 의무과정",
@@ -245174,7 +245174,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "설명용 숫자를 실제 거래의 확정 결과로 쓰면 안 되는 이유를 설명하세요.",
+          "예시의 수치만 보고 실제 거래에서도 같은 결과가 나온다고 단정할 수 없는 이유는 무엇일까?",
         answerChecklist: ["설명용 가정", "단위와 계약 조건", "경계"],
         requiredConcepts: ["sales-practice-evidence"],
         sectionId: "limits",
@@ -245182,7 +245182,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "핵심 사례의 조건 하나를 바꿔 세 개념으로 결과를 다시 계산하고 판단하세요.",
+          "사례의 조건을 하나 바꾼 뒤 세 개념을 적용해 결과를 다시 계산하고 해석해 보자.",
         answerChecklist: [
           "조건 변경",
           "derivatives-suitability",
@@ -245199,7 +245199,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "첫 출처의 주장을 사례에 적용할 때 남는 한계를 반례와 함께 쓰세요.",
+          "첫 자료의 주장을 이 사례에 적용할 때 어떤 한계가 있는지 반례를 들어 보자.",
         answerChecklist: ["원문 범위", "사례 적용", "반례"],
         requiredConcepts: [
           "derivatives-suitability",
@@ -245211,7 +245211,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 번째 출처의 구조가 결론을 자동으로 정하지 않는 이유를 설명하세요.",
+          "두 번째 자료에서 설명한 구조만으로 결론을 정할 수 없는 이유는 무엇일까?",
         answerChecklist: ["계약 조건", "추가 전제", "시장 또는 고객 차이"],
         requiredConcepts: [
           "derivatives-suitability",
@@ -245223,7 +245223,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 글과 연결한 기존 글의 질문이 어디서 갈리는지 현금흐름으로 설명하세요.",
+          "이 글과 함께 읽는 글에서 각각 무엇을 묻는지 돈이 오가는 순서로 비교해 보자.",
         answerChecklist: ["소유 범위", "재사용", "개념 경계"],
         requiredConcepts: [
           "derivatives-suitability",
@@ -245238,30 +245238,30 @@ export const ARTICLE_LEARNING: Readonly<
         title: "국가법령정보센터 · 금융소비자보호법 제17·19조",
         href: "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1033001899",
         problem:
-          "본문 사례의 가격·위험·판매 절차 가운데 원문이 직접 뒷받침하는 범위를 확인합니다.",
+          "본문 사례의 가격·위험·판매 절차 가운데 원문이 직접 뒷받침하는 범위를 확인한다.",
         contribution:
-          "2026년 시행 법문에서 적합성 원칙과 일반금융소비자 설명의무를 확인합니다.",
+          "2026년 시행 법문에서 적합성 원칙과 일반금융소비자 설명의무를 확인한다.",
         assumptions:
-          "설명용 수치, 관할, 계약 조건과 자료의 적용 시점을 구분합니다.",
+          "설명용 수치, 관할, 계약 조건과 자료의 적용 시점을 구분한다.",
         evidenceScope:
-          "공식 시장·감독·교육 자료 또는 대학 공개 강의가 설명하는 범위입니다.",
+          "공식 시장·감독·교육 자료 또는 대학 공개 강의가 설명하는 범위이다.",
         notClaim:
-          "이 자료 하나가 모든 시장과 고객의 실제 가격·위험·법적 결론을 자동으로 정하지 않습니다.",
+          "이 자료만으로 모든 시장과 고객의 실제 가격이나 위험, 법적 결론을 미리 정할 수는 없다.",
         sectionId: "source",
       },
       {
         title: "금융투자교육원 · 파생상품투자권유자문인력 사전 의무과정",
         href: "https://www.kifin.or.kr/course/active/detail.do?courseActiveSeq=27178&courseMasterSeq=1853",
         problem:
-          "본문 사례의 가격·위험·판매 절차 가운데 원문이 직접 뒷받침하는 범위를 확인합니다.",
+          "본문 사례의 가격·위험·판매 절차 가운데 원문이 직접 뒷받침하는 범위를 확인한다.",
         contribution:
-          "상품 지식과 권유 실무·윤리·법규·분쟁조정을 함께 둔 공식 교육과정입니다.",
+          "상품 지식과 권유 실무·윤리·법규·분쟁조정을 함께 둔 공식 교육과정이다.",
         assumptions:
-          "설명용 수치, 관할, 계약 조건과 자료의 적용 시점을 구분합니다.",
+          "설명용 수치, 관할, 계약 조건과 자료의 적용 시점을 구분한다.",
         evidenceScope:
-          "공식 시장·감독·교육 자료 또는 대학 공개 강의가 설명하는 범위입니다.",
+          "공식 시장·감독·교육 자료 또는 대학 공개 강의가 설명하는 범위이다.",
         notClaim:
-          "이 자료 하나가 모든 시장과 고객의 실제 가격·위험·법적 결론을 자동으로 정하지 않습니다.",
+          "이 자료만으로 모든 시장과 고객의 실제 가격이나 위험, 법적 결론을 미리 정할 수는 없다.",
         sectionId: "comparison",
       },
     ],
@@ -245269,22 +245269,22 @@ export const ARTICLE_LEARNING: Readonly<
   "markets/currency-hedging-forward-points-and-cross-currency-basis": {
     entryLevel: true,
     entryNote:
-      "석 달 뒤 받을 100만 달러와 같은 날 지급할 원가 20만 달러를 한 장부에 놓는 데서 시작합니다.",
+      "석 달 뒤 받을 100만 달러와 같은 날 지급할 원가 20만 달러를 한 장부에 놓는 데서 시작한다.",
     coreIdea:
-      "환헤지는 총매출이 아니라 통화·날짜별 순노출을 찾고, 두 통화 금리가 만드는 선도포인트와 실제 조달 마찰인 교차통화 베이시스를 구분해 수량·만기·담보 위험을 함께 관리하는 일입니다.",
+      "환헤지 금액을 정하려면 통화와 날짜별로 받을 돈에서 낼 돈을 뺀다. 두 통화의 금리 차이에 따른 선도포인트와 실제 조달 여건을 반영한 교차통화 베이시스를 구분하고 수량과 만기, 담보에서 생기는 위험도 살핀다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "net-currency-exposure",
-        role: "순통화노출이 핵심 사례의 현금흐름과 판단을 어떻게 나누는지 설명합니다.",
+        role: "같은 날 달러로 받을 돈과 낼 돈을 비교해 순통화노출을 구한다.",
       },
       {
         id: "forward-points-covered-interest",
-        role: "선도포인트와 금리평가이 핵심 사례의 현금흐름과 판단을 어떻게 나누는지 설명합니다.",
+        role: "두 통화의 금리 차이가 선도포인트에 어떻게 반영되는지 계산한다.",
       },
       {
         id: "cross-currency-basis",
-        role: "교차통화 베이시스이 핵심 사례의 현금흐름과 판단을 어떻게 나누는지 설명합니다.",
+        role: "스왑을 거쳐 달러를 빌리는 비용과 직접 빌리는 비용의 차이를 살핀다.",
       },
     ],
     conceptExplanations: [
@@ -245292,86 +245292,86 @@ export const ARTICLE_LEARNING: Readonly<
         id: "net-currency-exposure",
         sectionId: "names",
         intuition:
-          "순통화노출을 생활 장부의 숫자와 지급 순서로 먼저 구분합니다.",
+          "원재료 대금을 뺀 수출대금이 환율에 얼마나 노출되는지 계산한다.",
         workedExample:
-          "100만 달러 매출에서 20만 달러 원가를 빼 80만 달러를 헤지합니다.",
+          "100만 달러 매출에서 20만 달러 원가를 빼 80만 달러를 헤지한다.",
         boundary:
-          "예상 거래의 취소와 날짜 차이를 자동으로 반영하지는 않습니다.",
+          "예상 거래의 취소와 날짜 차이를 자동으로 반영하지는 않는다.",
       },
       {
         id: "forward-points-covered-interest",
         sectionId: "names",
         intuition:
-          "선도포인트와 금리평가을 생활 장부의 숫자와 지급 순서로 먼저 구분합니다.",
+          "현물환율과 두 통화의 금리로 선도환율과 선도포인트를 구한다.",
         workedExample:
-          "현물 1,350원과 원화 3%·달러 5%에서 석 달 선도를 약 1,343원으로 계산합니다.",
-        boundary: "미래 현물환율을 맞히는 예측식은 아닙니다.",
+          "현물 1,350원과 원화 3%·달러 5%에서 석 달 선도를 약 1,343원으로 계산한다.",
+        boundary: "미래 현물환율을 맞히는 예측식은 아니다.",
       },
       {
         id: "cross-currency-basis",
         sectionId: "names",
         intuition:
-          "교차통화 베이시스을 생활 장부의 숫자와 지급 순서로 먼저 구분합니다.",
+          "달러를 조달하는 경로에 따라 달라지는 비용을 비교한다.",
         workedExample:
-          "기관의 달러 헤지 수요와 딜러 장부 제약이 실제 선도 호가를 움직입니다.",
+          "기관의 달러 헤지 수요와 딜러 장부 제약이 실제 선도 호가를 움직인다.",
         boundary:
-          "모든 만기와 거래 상대에게 같은 고정 가산금리가 적용되지는 않습니다.",
+          "모든 만기와 거래 상대에게 같은 고정 가산금리가 적용되지는 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "1단계 · 순통화노출",
-        relation: "사례의 첫 지급과 위험을 구분합니다.",
+        relation: "처음에 주고받을 돈과 그때 부담할 위험을 구분한다.",
         concepts: ["net-currency-exposure"],
       },
       {
         label: "2단계 · 선도포인트와 금리평가",
-        relation: "첫 구분을 가격과 현금흐름으로 연결합니다.",
+        relation: "어떤 위험을 지는지 확인한 뒤 가격과 실제 오갈 금액을 계산한다.",
         concepts: ["forward-points-covered-interest"],
       },
       {
         label: "3단계 · 교차통화 베이시스",
-        relation: "전체 판단의 적용 범위와 남는 위험을 검사합니다.",
+        relation: "앞에서 내린 결론을 어디까지 적용할 수 있고 어떤 위험이 남는지 검토한다.",
         concepts: ["cross-currency-basis"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "핵심 수치 사례의 각 금액과 지급 방향을 순서대로 설명하세요.",
+        question: "핵심 수치 사례의 각 금액과 지급 방향을 순서대로 설명해 보자.",
         answerChecklist: ["사례 숫자", "단위", "지급 방향"],
         requiredConcepts: ["net-currency-exposure"],
         sectionId: "case",
       },
       {
         level: "basic",
-        question: "순통화노출의 뜻과 사례에서 맡는 역할을 설명하세요.",
+        question: "순통화노출의 뜻과 사례에서 맡는 역할을 설명해 보자.",
         answerChecklist: [
           "순통화노출",
-          "100만 달러 매출에서 20만 달러 원가를 빼 80만 달러를 헤지합니다.",
-          "예상 거래의 취소와 날짜 차이를 자동으로 반영하지는 않습니다.",
+          "100만 달러 매출에서 20만 달러 원가를 빼 80만 달러를 헤지한다.",
+          "예상 거래의 취소와 날짜 차이를 자동으로 반영하지는 않는다.",
         ],
         requiredConcepts: ["net-currency-exposure"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "선도포인트와 금리평가이 첫 개념과 다른 역할을 설명하세요.",
+        question: "순통화노출을 구하는 일과 선도포인트를 금리로 설명하는 일은 어떻게 다를까?",
         answerChecklist: [
           "선도포인트와 금리평가",
           "첫 개념과의 차이",
-          "현물 1,350원과 원화 3%·달러 5%에서 석 달 선도를 약 1,343원으로 계산합니다.",
+          "현물 1,350원과 원화 3%·달러 5%에서 석 달 선도를 약 1,343원으로 계산한다.",
         ],
         requiredConcepts: ["forward-points-covered-interest"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "교차통화 베이시스이 실제 판단을 바꾸는 지점을 설명하세요.",
+        question: "교차통화 베이시스가 달라지면 실제 조달비용은 어떻게 바뀔까?",
         answerChecklist: [
           "교차통화 베이시스",
-          "기관의 달러 헤지 수요와 딜러 장부 제약이 실제 선도 호가를 움직입니다.",
-          "모든 만기와 거래 상대에게 같은 고정 가산금리가 적용되지는 않습니다.",
+          "기관의 달러 헤지 수요와 딜러 장부 제약이 실제 선도 호가를 움직인다.",
+          "모든 만기와 거래 상대에게 같은 고정 가산금리가 적용되지는 않는다.",
         ],
         requiredConcepts: ["cross-currency-basis"],
         sectionId: "names",
@@ -245379,7 +245379,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "두 공식 출처가 각각 어떤 사실과 경계를 뒷받침하는지 구분하세요.",
+          "두 공식 자료가 각각 어떤 사실을 뒷받침하는지, 어디까지 적용할 수 있는지 확인해 보자.",
         answerChecklist: [
           "CME Group · Reconciling FX Spot Futures Prices",
           "BIS · Derivatives Markets through BIS Statistics",
@@ -245391,7 +245391,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "설명용 숫자를 실제 거래의 확정 결과로 사용하면 안 되는 이유를 설명하세요.",
+          "예시의 수치만 보고 실제 거래에서도 같은 결과가 나온다고 단정할 수 없는 이유는 무엇일까?",
         answerChecklist: ["설명용 가정", "계약 조건", "적용 경계"],
         requiredConcepts: ["cross-currency-basis"],
         sectionId: "limits",
@@ -245399,7 +245399,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "핵심 사례의 조건 하나를 바꿔 세 개념으로 결과를 다시 계산하고 판단하세요.",
+          "사례의 조건을 하나 바꾼 뒤 세 개념을 적용해 결과를 다시 계산하고 해석해 보자.",
         answerChecklist: [
           "조건 변경",
           "net-currency-exposure",
@@ -245416,7 +245416,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "첫 번째 출처의 주장을 사례에 적용할 때 남는 한계를 반례와 함께 설명하세요.",
+          "첫 자료의 주장을 이 사례에 적용할 때 어떤 한계가 있는지 반례를 들어 보자.",
         answerChecklist: ["원문 범위", "사례 적용", "반례"],
         requiredConcepts: [
           "net-currency-exposure",
@@ -245428,7 +245428,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 번째 출처의 구조가 실제 결론을 자동으로 정하지 않는 이유를 설명하세요.",
+          "두 번째 자료에서 설명한 구조만으로 실제 결론을 정할 수 없는 이유는 무엇일까?",
         answerChecklist: ["계약 조건", "추가 전제", "시장 또는 고객 차이"],
         requiredConcepts: [
           "net-currency-exposure",
@@ -245440,7 +245440,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 글과 연결한 기존 글의 질문이 갈리는 지점을 현금흐름과 위험으로 설명하세요.",
+          "함께 읽는 글과 이 글은 각각 무엇을 묻는지 현금흐름과 위험을 기준으로 비교해 보자.",
         answerChecklist: ["정본 범위", "재사용", "개념 경계"],
         requiredConcepts: [
           "net-currency-exposure",
@@ -245455,30 +245455,30 @@ export const ARTICLE_LEARNING: Readonly<
         title: "CME Group · Reconciling FX Spot Futures Prices",
         href: "https://www.cmegroup.com/education/whitepapers/reconciling-fx-spot-futures-prices",
         problem:
-          "본문의 가격·계약·위험 가운데 공식 자료가 직접 뒷받침하는 범위를 확인합니다.",
+          "본문의 가격·계약·위험 가운데 공식 자료가 직접 뒷받침하는 범위를 확인한다.",
         contribution:
-          "현물·선물환의 호가와 두 통화 금리가 만드는 보유비용 관계를 설명합니다.",
+          "현물과 외환 선물의 호가 방식, 두 통화의 금리 차이에 따른 보유비용을 설명한다. 본문은 이를 선물환에 적용한다.",
         assumptions:
-          "설명용 숫자, 상품·관할·계약 조건과 자료의 적용 시점을 구분합니다.",
+          "설명용 숫자, 상품·관할·계약 조건과 자료의 적용 시점을 구분한다.",
         evidenceScope:
-          "공식 시장·감독·산업 기준 자료가 직접 설명하는 범위입니다.",
+          "공식 시장·감독·산업 기준 자료가 직접 설명하는 범위다.",
         notClaim:
-          "이 자료 하나가 모든 시장과 고객의 실제 가격·위험·법적 결론을 자동으로 정하지 않습니다.",
+          "이 자료만으로 모든 시장과 고객의 실제 가격이나 위험, 법적 결론을 미리 정할 수는 없다.",
         sectionId: "source",
       },
       {
         title: "BIS · Derivatives Markets through BIS Statistics",
         href: "https://www.bis.org/publications/qr-202512/international-finance-through-lens-bis-statistics-derivatives-markets",
         problem:
-          "본문의 가격·계약·위험 가운데 공식 자료가 직접 뒷받침하는 범위를 확인합니다.",
+          "본문의 가격·계약·위험 가운데 공식 자료가 직접 뒷받침하는 범위를 확인한다.",
         contribution:
-          "FX 스왑·선도, 교차통화 베이시스와 국제 자금 흐름을 연결합니다.",
+          "FX 스왑·선도, 교차통화 베이시스와 국제 자금 흐름을 연결한다.",
         assumptions:
-          "설명용 숫자, 상품·관할·계약 조건과 자료의 적용 시점을 구분합니다.",
+          "설명용 숫자, 상품·관할·계약 조건과 자료의 적용 시점을 구분한다.",
         evidenceScope:
-          "공식 시장·감독·산업 기준 자료가 직접 설명하는 범위입니다.",
+          "공식 시장·감독·산업 기준 자료가 직접 설명하는 범위다.",
         notClaim:
-          "이 자료 하나가 모든 시장과 고객의 실제 가격·위험·법적 결론을 자동으로 정하지 않습니다.",
+          "이 자료만으로 모든 시장과 고객의 실제 가격이나 위험, 법적 결론을 미리 정할 수는 없다.",
         sectionId: "comparison",
       },
     ],
@@ -245486,22 +245486,22 @@ export const ARTICLE_LEARNING: Readonly<
   "markets/commodity-carry-convenience-yield-and-roll": {
     entryLevel: true,
     entryNote:
-      "현물 원유 75달러를 석 달 동안 창고에 두는 비용과 지금 쓸 수 있는 편익에서 시작합니다.",
+      "현물 원유 75달러를 석 달 동안 창고에 두는 비용과 지금 쓸 수 있는 편익에서 시작한다.",
     coreIdea:
-      "원자재 선물곡선은 자금·보관비와 실물을 지금 보유하는 편의수익, 품질·장소·인도 조건이 만들며, 투자 결과는 현물 변화와 계약을 바꾸는 롤수익을 나누어 봐야 합니다.",
+      "자금과 보관에 드는 비용, 지금 실물을 쓸 때 얻는 편의수익, 원자재의 품질과 장소, 인도 조건이 만기별 선물 가격에 영향을 준다. 총손익을 계산할 때는 현물 가격 변화와 만기를 바꾸며 생기는 롤수익을 나눈다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "commodity-convenience-yield",
-        role: "원자재 편의수익이 핵심 사례의 현금흐름과 판단을 어떻게 나누는지 설명합니다.",
+        role: "재고를 지금 쓸 수 있어 얻는 이익을 배럴당 비용과 비교한다.",
       },
       {
         id: "commodity-forward-curve",
-        role: "원자재 선물곡선이 핵심 사례의 현금흐름과 판단을 어떻게 나누는지 설명합니다.",
+        role: "원자재 선물 가격이 인도월에 따라 어떻게 다른지 확인한다.",
       },
       {
         id: "commodity-roll-yield",
-        role: "원자재 롤수익이 핵심 사례의 현금흐름과 판단을 어떻게 나누는지 설명합니다.",
+        role: "가까운 계약을 닫고 다음 만기로 바꿀 때 롤수익이 어떻게 생기는지 계산한다.",
       },
     ],
     conceptExplanations: [
@@ -245509,84 +245509,84 @@ export const ARTICLE_LEARNING: Readonly<
         id: "commodity-convenience-yield",
         sectionId: "names",
         intuition:
-          "원자재 편의수익을 생활 장부의 숫자와 지급 순서로 먼저 구분합니다.",
-        workedExample: "편의수익 2달러가 자금·보관비 1.75달러보다 조금 큽니다.",
+          "원자재를 창고에 두는 비용과 당장 쓸 수 있는 편익을 비교한다.",
+        workedExample: "편의수익 2달러가 자금·보관비 1.75달러보다 조금 크다.",
         boundary:
-          "별도 현금으로 지급되는 확정 이자가 아니며 직접 관측하기 어렵습니다.",
+          "별도 현금으로 지급되는 확정 이자가 아니며 직접 관측하기 어렵다.",
       },
       {
         id: "commodity-forward-curve",
         sectionId: "names",
         intuition:
-          "원자재 선물곡선을 생활 장부의 숫자와 지급 순서로 먼저 구분합니다.",
+          "같은 원유의 만기별 가격을 선물곡선에 표시한다.",
         workedExample:
-          "현물 75와 설명용 석 달 선물 74.75가 가까운 재고 가치를 드러냅니다.",
-        boundary: "곡선 모양만으로 미래 현물가격의 방향이 확정되지는 않습니다.",
+          "현물 75와 석 달 선물 74.75의 차이에 지금 쓸 수 있는 재고의 편익이 반영됐다고 가정한다.",
+        boundary: "곡선 모양만으로 미래 현물가격의 방향이 확정되지는 않는다.",
       },
       {
         id: "commodity-roll-yield",
         sectionId: "names",
         intuition:
-          "원자재 롤수익을 생활 장부의 숫자와 지급 순서로 먼저 구분합니다.",
+          "계약을 바꾼 뒤 새 선물 가격이 현물 가격에 가까워질 때의 손익을 살핀다.",
         workedExample:
-          "75를 팔고 78을 사면 같은 수량을 유지하는 데 3이 더 듭니다.",
-        boundary: "현물 가격 변화와 담보 이자를 합친 전체 수익은 아닙니다.",
+          "가까운 계약을 75에 팔고 78에 산 다음 계약이 같은 현물 가격까지 내리면 매수자는 3을 잃는다.",
+        boundary: "현물 가격 변화와 담보 이자를 합친 전체 수익은 아니다.",
       },
     ],
     conceptStages: [
       {
         label: "1단계 · 원자재 편의수익",
-        relation: "사례의 첫 지급과 위험을 구분합니다.",
+        relation: "처음에 주고받을 돈과 그때 부담할 위험을 구분한다.",
         concepts: ["commodity-convenience-yield"],
       },
       {
         label: "2단계 · 원자재 선물곡선",
-        relation: "첫 구분을 가격과 현금흐름으로 연결합니다.",
+        relation: "어떤 위험을 지는지 확인한 뒤 가격과 실제 오갈 금액을 계산한다.",
         concepts: ["commodity-forward-curve"],
       },
       {
         label: "3단계 · 원자재 롤수익",
-        relation: "전체 판단의 적용 범위와 남는 위험을 검사합니다.",
+        relation: "앞에서 내린 결론을 어디까지 적용할 수 있고 어떤 위험이 남는지 검토한다.",
         concepts: ["commodity-roll-yield"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "핵심 수치 사례의 각 금액과 지급 방향을 순서대로 설명하세요.",
+        question: "핵심 수치 사례의 각 금액과 지급 방향을 순서대로 설명해 보자.",
         answerChecklist: ["사례 숫자", "단위", "지급 방향"],
         requiredConcepts: ["commodity-convenience-yield"],
         sectionId: "case",
       },
       {
         level: "basic",
-        question: "원자재 편의수익의 뜻과 사례에서 맡는 역할을 설명하세요.",
+        question: "원자재 편의수익의 뜻과 사례에서 맡는 역할을 설명해 보자.",
         answerChecklist: [
           "원자재 편의수익",
-          "편의수익 2달러가 자금·보관비 1.75달러보다 조금 큽니다.",
-          "별도 현금으로 지급되는 확정 이자가 아니며 직접 관측하기 어렵습니다.",
+          "편의수익 2달러가 자금·보관비 1.75달러보다 조금 크다.",
+          "별도 현금으로 지급되는 확정 이자가 아니며 직접 관측하기 어렵다.",
         ],
         requiredConcepts: ["commodity-convenience-yield"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "원자재 선물곡선이 첫 개념과 다른 역할을 설명하세요.",
+        question: "실물을 보유할 때 얻는 편의수익과 선물곡선은 어떤 점에서 다를까?",
         answerChecklist: [
           "원자재 선물곡선",
           "첫 개념과의 차이",
-          "현물 75와 설명용 석 달 선물 74.75가 가까운 재고 가치를 드러냅니다.",
+          "현물 75와 석 달 선물 74.75의 차이에 지금 쓸 수 있는 재고의 편익이 반영됐다고 가정한다.",
         ],
         requiredConcepts: ["commodity-forward-curve"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "원자재 롤수익이 실제 판단을 바꾸는 지점을 설명하세요.",
+        question: "만기가 다른 계약으로 바꾸면 롤수익이 전체 손익에 어떻게 영향을 미칠까?",
         answerChecklist: [
           "원자재 롤수익",
-          "75를 팔고 78을 사면 같은 수량을 유지하는 데 3이 더 듭니다.",
-          "현물 가격 변화와 담보 이자를 합친 전체 수익은 아닙니다.",
+          "가까운 계약을 75에 팔고 78에 산 다음 계약이 같은 현물 가격까지 내리면 매수자는 3을 잃는다.",
+          "현물 가격 변화와 담보 이자를 합친 전체 수익은 아니다.",
         ],
         requiredConcepts: ["commodity-roll-yield"],
         sectionId: "names",
@@ -245594,7 +245594,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "두 공식 출처가 각각 어떤 사실과 경계를 뒷받침하는지 구분하세요.",
+          "두 공식 자료가 각각 어떤 사실을 뒷받침하는지, 어디까지 적용할 수 있는지 확인해 보자.",
         answerChecklist: [
           "CME Group · Contango and Backwardation",
           "CME Group · Delivery of WTI Futures",
@@ -245606,7 +245606,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "설명용 숫자를 실제 거래의 확정 결과로 사용하면 안 되는 이유를 설명하세요.",
+          "예시의 수치만 보고 실제 거래에서도 같은 결과가 나온다고 단정할 수 없는 이유는 무엇일까?",
         answerChecklist: ["설명용 가정", "계약 조건", "적용 경계"],
         requiredConcepts: ["commodity-roll-yield"],
         sectionId: "limits",
@@ -245614,7 +245614,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "핵심 사례의 조건 하나를 바꿔 세 개념으로 결과를 다시 계산하고 판단하세요.",
+          "사례의 조건을 하나 바꾼 뒤 세 개념을 적용해 결과를 다시 계산하고 해석해 보자.",
         answerChecklist: [
           "조건 변경",
           "commodity-convenience-yield",
@@ -245631,7 +245631,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "첫 번째 출처의 주장을 사례에 적용할 때 남는 한계를 반례와 함께 설명하세요.",
+          "첫 자료의 주장을 이 사례에 적용할 때 어떤 한계가 있는지 반례를 들어 보자.",
         answerChecklist: ["원문 범위", "사례 적용", "반례"],
         requiredConcepts: [
           "commodity-convenience-yield",
@@ -245643,7 +245643,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 번째 출처의 구조가 실제 결론을 자동으로 정하지 않는 이유를 설명하세요.",
+          "두 번째 자료에서 설명한 구조만으로 실제 결론을 정할 수 없는 이유는 무엇일까?",
         answerChecklist: ["계약 조건", "추가 전제", "시장 또는 고객 차이"],
         requiredConcepts: [
           "commodity-convenience-yield",
@@ -245655,7 +245655,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 글과 연결한 기존 글의 질문이 갈리는 지점을 현금흐름과 위험으로 설명하세요.",
+          "함께 읽는 글과 이 글은 각각 무엇을 묻는지 현금흐름과 위험을 기준으로 비교해 보자.",
         answerChecklist: ["정본 범위", "재사용", "개념 경계"],
         requiredConcepts: [
           "commodity-convenience-yield",
@@ -245670,28 +245670,28 @@ export const ARTICLE_LEARNING: Readonly<
         title: "CME Group · Contango and Backwardation",
         href: "https://www.cmegroup.com/education/courses/introduction-to-base-metals/what-is-contango-and-backwardation",
         problem:
-          "본문의 가격·계약·위험 가운데 공식 자료가 직접 뒷받침하는 범위를 확인합니다.",
-        contribution: "보유비용·편의수익, 선물곡선과 만기 수렴을 설명합니다.",
+          "본문의 가격·계약·위험 가운데 공식 자료가 직접 뒷받침하는 범위를 확인한다.",
+        contribution: "보유비용·편의수익, 선물곡선과 만기 수렴을 설명한다.",
         assumptions:
-          "설명용 숫자, 상품·관할·계약 조건과 자료의 적용 시점을 구분합니다.",
+          "설명용 숫자, 상품·관할·계약 조건과 자료의 적용 시점을 구분한다.",
         evidenceScope:
-          "공식 시장·감독·산업 기준 자료가 직접 설명하는 범위입니다.",
+          "공식 시장·감독·산업 기준 자료가 직접 설명하는 범위다.",
         notClaim:
-          "이 자료 하나가 모든 시장과 고객의 실제 가격·위험·법적 결론을 자동으로 정하지 않습니다.",
+          "이 자료만으로 모든 시장과 고객의 실제 가격이나 위험, 법적 결론을 미리 정할 수는 없다.",
         sectionId: "source",
       },
       {
         title: "CME Group · Delivery of WTI Futures",
         href: "https://www.cmegroup.com/education/courses/introduction-to-crude-oil/crude-oil-fundamentals/delivery-of-wti-futures",
         problem:
-          "본문의 가격·계약·위험 가운데 공식 자료가 직접 뒷받침하는 범위를 확인합니다.",
-        contribution: "WTI 선물의 실물 인도 장소와 현물시장 연결을 설명합니다.",
+          "본문의 가격·계약·위험 가운데 공식 자료가 직접 뒷받침하는 범위를 확인한다.",
+        contribution: "WTI 선물의 실물 인도 장소와 현물시장 연결을 설명한다.",
         assumptions:
-          "설명용 숫자, 상품·관할·계약 조건과 자료의 적용 시점을 구분합니다.",
+          "설명용 숫자, 상품·관할·계약 조건과 자료의 적용 시점을 구분한다.",
         evidenceScope:
-          "공식 시장·감독·산업 기준 자료가 직접 설명하는 범위입니다.",
+          "공식 시장·감독·산업 기준 자료가 직접 설명하는 범위다.",
         notClaim:
-          "이 자료 하나가 모든 시장과 고객의 실제 가격·위험·법적 결론을 자동으로 정하지 않습니다.",
+          "이 자료만으로 모든 시장과 고객의 실제 가격이나 위험, 법적 결론을 미리 정할 수는 없다.",
         sectionId: "comparison",
       },
     ],
@@ -245699,22 +245699,22 @@ export const ARTICLE_LEARNING: Readonly<
   "markets/option-strategies-and-structured-notes": {
     entryLevel: true,
     entryNote:
-      "투자금 100을 만기 원금을 만드는 채권 92와 수익 조건을 만드는 옵션 예산 8로 나누는 데서 시작합니다.",
+      "투자금 100을 만기 원금에 해당하는 채권 92와 추가 지급에 쓸 옵션 예산 8로 나눈다.",
     coreIdea:
-      "옵션 전략과 구조화채권은 콜·풋의 매수·매도를 합쳐 지급 모양을 만들며, 높은 쿠폰과 원금보호 문구를 보려면 내재 옵션·장벽 경로·발행자 신용·중도 유동성을 함께 풀어야 합니다.",
+      "콜과 풋을 어떻게 사고파느냐에 따라 구조화채권의 지급액이 달라진다. 높은 쿠폰과 원금보호 조건을 검토할 때는 내재 옵션과 장벽까지의 가격 경로, 발행자 신용과 중도매각 가능성도 살핀다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "option-strategy-composition",
-        role: "옵션 조합이 핵심 사례의 현금흐름과 판단을 어떻게 나누는지 설명합니다.",
+        role: "콜을 사고파는 조합에 따라 만기 지급액이 어떻게 바뀌는지 계산한다.",
       },
       {
         id: "embedded-derivative",
-        role: "내재 파생상품이 핵심 사례의 현금흐름과 판단을 어떻게 나누는지 설명합니다.",
+        role: "채권에 들어 있는 파생상품이 수익과 손실을 어떻게 바꾸는지 살핀다.",
       },
       {
         id: "barrier-path-dependence",
-        role: "장벽과 경로 의존성이 핵심 사례의 현금흐름과 판단을 어떻게 나누는지 설명합니다.",
+        role: "만기 전 가격이 장벽을 건드렸을 때 지급 조건이 어떻게 달라지는지 비교한다.",
       },
     ],
     conceptExplanations: [
@@ -245722,87 +245722,87 @@ export const ARTICLE_LEARNING: Readonly<
         id: "option-strategy-composition",
         sectionId: "names",
         intuition:
-          "옵션 조합을 생활 장부의 숫자와 지급 순서로 먼저 구분합니다.",
+          "행사가가 다른 두 옵션을 결합한 뒤 만기별 지급액을 계산한다.",
         workedExample:
-          "100 콜을 사고 120 콜을 팔아 상승 지급을 20에서 막습니다.",
+          "100 콜을 사고 120 콜을 팔아 상승 지급을 20에서 막는다.",
         boundary:
-          "합성한 지급이 거래비용과 행사 조건까지 자동으로 같게 만들지는 않습니다.",
+          "합성한 지급이 거래비용과 행사 조건까지 자동으로 같게 만들지는 않는다.",
       },
       {
         id: "embedded-derivative",
         sectionId: "names",
         intuition:
-          "내재 파생상품을 생활 장부의 숫자와 지급 순서로 먼저 구분합니다.",
+          "채권에서 나오는 돈과 내재 옵션이 결정하는 금액을 구분한다.",
         workedExample:
-          "높은 쿠폰의 반대편에 투자자가 판 하락 풋이 들어갈 수 있습니다.",
+          "높은 쿠폰의 반대편에 투자자가 판 하락 풋이 들어갈 수 있다.",
         boundary:
-          "표면 상품명이나 쿠폰율만으로 정확한 옵션 방향을 알 수 없습니다.",
+          "표면 상품명이나 쿠폰율만으로 정확한 옵션 방향을 알 수 없다.",
       },
       {
         id: "barrier-path-dependence",
         sectionId: "names",
         intuition:
-          "장벽과 경로 의존성을 생활 장부의 숫자와 지급 순서로 먼저 구분합니다.",
+          "장벽을 건드린 경우와 그렇지 않은 경우의 지급액을 비교한다.",
         workedExample:
-          "70 장벽을 접촉한 뒤 만기 60이면 원금이 60으로 줄 수 있습니다.",
+          "70 장벽을 접촉한 뒤 만기 60이면 원금이 60으로 줄 수 있다.",
         boundary:
-          "만기 가격만 같으면 언제나 같은 지급이 나온다는 구조가 아닙니다.",
+          "만기 가격만 같으면 언제나 같은 지급이 나온다는 구조가 아니다.",
       },
     ],
     conceptStages: [
       {
         label: "1단계 · 옵션 조합",
-        relation: "사례의 첫 지급과 위험을 구분합니다.",
+        relation: "처음에 주고받을 돈과 그때 부담할 위험을 구분한다.",
         concepts: ["option-strategy-composition"],
       },
       {
         label: "2단계 · 내재 파생상품",
-        relation: "첫 구분을 가격과 현금흐름으로 연결합니다.",
+        relation: "어떤 위험을 지는지 확인한 뒤 가격과 실제 오갈 금액을 계산한다.",
         concepts: ["embedded-derivative"],
       },
       {
         label: "3단계 · 장벽과 경로 의존성",
-        relation: "전체 판단의 적용 범위와 남는 위험을 검사합니다.",
+        relation: "앞에서 내린 결론을 어디까지 적용할 수 있고 어떤 위험이 남는지 검토한다.",
         concepts: ["barrier-path-dependence"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "핵심 수치 사례의 각 금액과 지급 방향을 순서대로 설명하세요.",
+        question: "핵심 수치 사례의 각 금액과 지급 방향을 순서대로 설명해 보자.",
         answerChecklist: ["사례 숫자", "단위", "지급 방향"],
         requiredConcepts: ["option-strategy-composition"],
         sectionId: "case",
       },
       {
         level: "basic",
-        question: "옵션 조합의 뜻과 사례에서 맡는 역할을 설명하세요.",
+        question: "옵션 조합의 뜻과 사례에서 맡는 역할을 설명해 보자.",
         answerChecklist: [
           "옵션 조합",
-          "100 콜을 사고 120 콜을 팔아 상승 지급을 20에서 막습니다.",
-          "합성한 지급이 거래비용과 행사 조건까지 자동으로 같게 만들지는 않습니다.",
+          "100 콜을 사고 120 콜을 팔아 상승 지급을 20에서 막는다.",
+          "합성한 지급이 거래비용과 행사 조건까지 자동으로 같게 만들지는 않는다.",
         ],
         requiredConcepts: ["option-strategy-composition"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "내재 파생상품이 첫 개념과 다른 역할을 설명하세요.",
+        question: "옵션을 직접 조합하는 경우와 채권에 내재 파생상품을 넣는 경우를 비교해 보자.",
         answerChecklist: [
           "내재 파생상품",
           "첫 개념과의 차이",
-          "높은 쿠폰의 반대편에 투자자가 판 하락 풋이 들어갈 수 있습니다.",
+          "높은 쿠폰의 반대편에 투자자가 판 하락 풋이 들어갈 수 있다.",
         ],
         requiredConcepts: ["embedded-derivative"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "장벽과 경로 의존성이 실제 판단을 바꾸는 지점을 설명하세요.",
+        question: "만기 가격이 같아도 장벽의 접촉 여부에 따라 어떤 차이가 생기는지 설명해 보자.",
         answerChecklist: [
           "장벽과 경로 의존성",
-          "70 장벽을 접촉한 뒤 만기 60이면 원금이 60으로 줄 수 있습니다.",
-          "만기 가격만 같으면 언제나 같은 지급이 나온다는 구조가 아닙니다.",
+          "70 장벽을 접촉한 뒤 만기 60이면 원금이 60으로 줄 수 있다.",
+          "만기 가격만 같으면 언제나 같은 지급이 나온다는 구조가 아니다.",
         ],
         requiredConcepts: ["barrier-path-dependence"],
         sectionId: "names",
@@ -245810,7 +245810,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "두 공식 출처가 각각 어떤 사실과 경계를 뒷받침하는지 구분하세요.",
+          "두 공식 자료가 각각 어떤 사실을 뒷받침하는지, 어디까지 적용할 수 있는지 확인해 보자.",
         answerChecklist: [
           "Options Industry Council · Options Strategies Quick Guide",
           "SEC Investor.gov · Structured Notes",
@@ -245822,7 +245822,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "설명용 숫자를 실제 거래의 확정 결과로 사용하면 안 되는 이유를 설명하세요.",
+          "예시의 수치만 보고 실제 거래에서도 같은 결과가 나온다고 단정할 수 없는 이유는 무엇일까?",
         answerChecklist: ["설명용 가정", "계약 조건", "적용 경계"],
         requiredConcepts: ["barrier-path-dependence"],
         sectionId: "limits",
@@ -245830,7 +245830,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "핵심 사례의 조건 하나를 바꿔 세 개념으로 결과를 다시 계산하고 판단하세요.",
+          "사례의 조건을 하나 바꾼 뒤 세 개념을 적용해 결과를 다시 계산하고 해석해 보자.",
         answerChecklist: [
           "조건 변경",
           "option-strategy-composition",
@@ -245847,7 +245847,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "첫 번째 출처의 주장을 사례에 적용할 때 남는 한계를 반례와 함께 설명하세요.",
+          "첫 자료의 주장을 이 사례에 적용할 때 어떤 한계가 있는지 반례를 들어 보자.",
         answerChecklist: ["원문 범위", "사례 적용", "반례"],
         requiredConcepts: [
           "option-strategy-composition",
@@ -245859,7 +245859,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 번째 출처의 구조가 실제 결론을 자동으로 정하지 않는 이유를 설명하세요.",
+          "두 번째 자료에서 설명한 구조만으로 실제 결론을 정할 수 없는 이유는 무엇일까?",
         answerChecklist: ["계약 조건", "추가 전제", "시장 또는 고객 차이"],
         requiredConcepts: [
           "option-strategy-composition",
@@ -245871,7 +245871,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 글과 연결한 기존 글의 질문이 갈리는 지점을 현금흐름과 위험으로 설명하세요.",
+          "함께 읽는 글과 이 글은 각각 무엇을 묻는지 현금흐름과 위험을 기준으로 비교해 보자.",
         answerChecklist: ["정본 범위", "재사용", "개념 경계"],
         requiredConcepts: [
           "option-strategy-composition",
@@ -245886,30 +245886,30 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Options Industry Council · Options Strategies Quick Guide",
         href: "https://www.optionseducation.org/getattachment/007fe864-029a-490d-8dc1-3b58bd558f64/options-strategies-quick-guide.pdf?lang=en-US",
         problem:
-          "본문의 가격·계약·위험 가운데 공식 자료가 직접 뒷받침하는 범위를 확인합니다.",
+          "본문의 가격·계약·위험 가운데 공식 자료가 직접 뒷받침하는 범위를 확인한다.",
         contribution:
-          "콜스프레드 등 옵션 조합의 위험과 보상 구조를 정리합니다.",
+          "콜스프레드 등 옵션 조합의 위험과 보상 구조를 정리한다.",
         assumptions:
-          "설명용 숫자, 상품·관할·계약 조건과 자료의 적용 시점을 구분합니다.",
+          "설명용 숫자, 상품·관할·계약 조건과 자료의 적용 시점을 구분한다.",
         evidenceScope:
-          "공식 시장·감독·산업 기준 자료가 직접 설명하는 범위입니다.",
+          "공식 시장·감독·산업 기준 자료가 직접 설명하는 범위다.",
         notClaim:
-          "이 자료 하나가 모든 시장과 고객의 실제 가격·위험·법적 결론을 자동으로 정하지 않습니다.",
+          "이 자료만으로 모든 시장과 고객의 실제 가격이나 위험, 법적 결론을 미리 정할 수는 없다.",
         sectionId: "source",
       },
       {
         title: "SEC Investor.gov · Structured Notes",
         href: "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-76",
         problem:
-          "본문의 가격·계약·위험 가운데 공식 자료가 직접 뒷받침하는 범위를 확인합니다.",
+          "본문의 가격·계약·위험 가운데 공식 자료가 직접 뒷받침하는 범위를 확인한다.",
         contribution:
-          "채권·내재 파생상품, 장벽·발행자 신용·유동성 위험을 설명합니다.",
+          "채권·내재 파생상품, 장벽·발행자 신용·유동성 위험을 설명한다.",
         assumptions:
-          "설명용 숫자, 상품·관할·계약 조건과 자료의 적용 시점을 구분합니다.",
+          "설명용 숫자, 상품·관할·계약 조건과 자료의 적용 시점을 구분한다.",
         evidenceScope:
-          "공식 시장·감독·산업 기준 자료가 직접 설명하는 범위입니다.",
+          "공식 시장·감독·산업 기준 자료가 직접 설명하는 범위다.",
         notClaim:
-          "이 자료 하나가 모든 시장과 고객의 실제 가격·위험·법적 결론을 자동으로 정하지 않습니다.",
+          "이 자료만으로 모든 시장과 고객의 실제 가격이나 위험, 법적 결론을 미리 정할 수는 없다.",
         sectionId: "comparison",
       },
     ],

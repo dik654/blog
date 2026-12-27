@@ -1,0 +1,58 @@
+import type { ArticleFlowEntry } from "./ai-articles.ts";
+
+export const FIRMS_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>> = {
+  "why-firms-exist": {
+    scenes: [
+      { target: "overview" },
+      { target: "black-box" },
+      { target: "case" },
+      { target: "picture" },
+      { target: "need" },
+      { target: "names" },
+      { target: "cost-of-market" },
+      { target: "one-contract" },
+      { target: "source" },
+      { target: "boundary" },
+      { target: "what-moves" },
+      { target: "limits" },
+      { target: "specific-assets" },
+      { target: "handoff" },
+    ],
+  },
+  "scale-and-cost-structure": {
+    scenes: [
+      { target: "overview" },
+      { target: "black-box" },
+      { target: "case" },
+      { target: "picture" },
+      { target: "need" },
+      { target: "names" },
+      { target: "roundabout" },
+      { target: "minimum-market" },
+      { target: "all-methods" },
+      { target: "differentiation" },
+      { target: "market-is-produced" },
+      { target: "not-monopoly" },
+      { target: "handoff" },
+    ],
+  },
+  "market-power-and-markup": {
+    scenes: [
+      { target: "overview" },
+      { target: "black-box" },
+      { target: "case" },
+      { target: "picture" },
+      { target: "why" },
+      { target: "names" },
+      { target: "facing-demand" },
+      { target: "marginal-revenue" },
+      { target: "stopping-point" },
+      { target: "cournot-source" },
+      { target: "markup-size" },
+      { target: "elasticity-comparison" },
+      { target: "what-is-lost" },
+      { target: "limits" },
+      { target: "handoff" },
+    ],
+  },
+};

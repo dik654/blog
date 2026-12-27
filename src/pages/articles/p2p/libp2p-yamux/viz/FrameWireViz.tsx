@@ -9,9 +9,9 @@ const PARTS = [16, 16, 8] as const;
 const WRITE = PARTS.reduce<number>((sum, part) => sum + part, 0);
 
 const SCENES = [
-  { label: "40 KiB write 하나", summary: "16 + 16 + 8 KiB", note: "현재 구현은 DATA frame 하나의 payload를 기본 최대 16 KiB로 자릅니다. 그래서 stream 1의 40 KiB write는 frame 세 개가 되고 여러 poll에 나뉘어 나갑니다." },
-  { label: "한 줄의 wire로 직렬화", summary: "frame 사이에 stream 3이 낄 수 있음", note: "두 stream의 frame은 결국 같은 ordered TCP byte stream에 한 줄로 실립니다. 큰 write가 거대한 frame 하나로 socket을 독점하지 않으므로 stream 3의 receipt frame이 사이에 들어갈 수 있습니다." },
-  { label: "공유 연결이 막힘", summary: "stream 1 · stream 3 모두 대기", note: "TCP send buffer가 막히거나, connection의 poll()을 호출하지 않거나, connection I/O error가 나면 줄 전체가 멈춥니다. stream 3에 credit가 있어도 진행하지 못합니다." },
+  { label: "40 KiB write 하나", summary: "16 + 16 + 8 KiB", note: "이 구현은 DATA 프레임 하나에 기본 최대 16 KiB를 담는다. 스트림 1에 한 번에 쓴 40 KiB는 프레임 세 개로 나뉘어 여러 차례 poll하는 동안 전송된다." },
+  { label: "한 줄의 wire로 직렬화", summary: "frame 사이에 stream 3이 낄 수 있음", note: "두 스트림의 프레임은 같은 TCP 연결에 순서대로 실린다. 큰 쓰기를 한 프레임에 담지 않으므로 그 사이에 스트림 3의 확인 응답을 넣을 수 있다." },
+  { label: "공유 연결이 막힘", summary: "stream 1 · stream 3 모두 대기", note: "TCP 송신 버퍼가 막히거나 연결의 poll()을 호출하지 않거나 입출력 오류가 나면 전송이 멈춘다. 스트림 3에 허용량이 남아도 진행할 수 없다." },
 ] as const;
 
 const S1 = "#2563eb";
@@ -75,7 +75,7 @@ function Wire({ blocked }: { blocked: boolean }) {
         })}
       </div>
       <p className="mt-2 text-xs leading-5 text-muted-foreground">
-        칸 너비는 크기와 무관합니다. receipt의 크기와 끼어드는 자리는 설명용 가정입니다.
+        칸 너비는 크기와 무관하다. 확인 응답의 크기와 끼어드는 위치는 예시다.
       </p>
       <p className="mt-2 text-xs font-bold" style={{ color: blocked ? "#dc2626" : "#16a34a" }}>
         {blocked ? "socket 막힘 · poll 없음 · I/O error → 모든 칸이 대기" : "credit가 있는 stream은 자기 frame을 제출"}
@@ -88,8 +88,8 @@ export default function FrameWireViz() {
   return (
     <SceneShell
       eyebrow="frame과 공유 wire"
-      title="큰 write는 16 KiB 조각으로 나뉘지만 결국 한 줄의 연결을 탑니다"
-      description="파란 칸은 stream 1(payroll), 청록 칸은 stream 3(receipt)의 DATA frame입니다. 숫자 단위는 KiB입니다."
+      title="최대 16 KiB씩 나눈 프레임이 같은 연결로 간다"
+      description="파란 칸은 보고서를 보내는 스트림 1, 청록 칸은 확인 응답을 보내는 스트림 3의 DATA 프레임이다. 숫자는 KiB 단위다."
       ariaLabel="40 KiB write가 16 KiB frame으로 나뉘어 공유 연결에 직렬화되는 과정"
       scenes={SCENES}
       render={(active) => (active === 0 ? <Split /> : <Wire blocked={active === 2} />)}

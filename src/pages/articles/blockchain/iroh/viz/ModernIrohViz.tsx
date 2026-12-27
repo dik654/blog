@@ -4,27 +4,27 @@ import StepViz from "@/components/ui/step-viz";
 const REQUEST_STEPS = [
   {
     label: "애플리케이션이 받을 byte를 고정",
-    body: "Alice는 보고서의 기대 hash와 Bob의 EndpointId를 압니다. Iroh가 이 정보를 대신 찾아 주는 것은 아닙니다.",
+    body: "앨리스는 보고서의 예상 해시와 밥의 EndpointId를 미리 확보해 둔다.",
   },
   {
     label: "EndpointAddr에 경로 후보를 모음",
-    body: "직접 IP나 relay 주소가 있으면 넣고, 주소가 없거나 실패하면 설정된 AddressLookup이 후보를 보탤 수 있습니다.",
+    body: "직접 접속할 IP 주소나 중계 주소를 넣는다. 주소가 없거나 연결에 실패하면 설정한 AddressLookup이 후보를 더 찾을 수 있다.",
   },
   {
     label: "Iroh가 QUIC 연결 시도를 시작",
-    body: "경로 selector가 쓸 수 있는 direct·custom·relay 후보를 고르고 endpoint ID를 TLS 이름으로 사용합니다.",
+    body: "직접 연결과 사용자 정의 전송 방식, 중계 중 쓸 수 있는 경로를 고른다. 상대의 ID는 TLS 서버 이름으로 쓴다.",
   },
   {
     label: "상대 신원과 ALPN을 합의",
-    body: "handshake가 끝나면 Bob의 endpoint key와 통신 중임을 확인하고 /payroll/cid-fetch/1 처리기로 보냅니다.",
+    body: "핸드셰이크에서 밥의 키를 확인한 뒤 /payroll/cid-fetch/1 처리기로 넘긴다.",
   },
   {
     label: "애플리케이션이 요청 권한을 검사",
-    body: "ALPN 일치만으로 파일을 내주지 않습니다. 요청자·허용 hash·크기 제한을 handler에서 다시 확인합니다.",
+    body: "ALPN이 일치해도 처리기가 요청자와 허용한 해시, 응답 크기 제한을 다시 검사한다.",
   },
   {
     label: "받은 byte의 hash를 다시 계산",
-    body: "기대 hash와 같을 때만 보고서를 공개합니다. 연결 성공과 payload 승인은 서로 다른 영수증입니다.",
+    body: "예상 해시와 같을 때만 보고서를 공개한다. 연결 결과와 내용 검사를 따로 기록한다.",
   },
 ] as const;
 
@@ -45,7 +45,7 @@ export function IrohBoundaryViz() {
             </marker>
           </defs>
           <text x="290" y="22" textAnchor="middle" fontSize="12" fontWeight="700" fill="currentColor">
-            연결은 Iroh가, 받을 내용과 권한 검사는 애플리케이션이 맡습니다
+            Iroh가 연결하면 응용 프로그램이 권한과 내용을 확인한다
           </text>
           {REQUEST_X.slice(0, -1).map((x, index) => (
             <motion.line
@@ -92,7 +92,7 @@ export function IrohBoundaryViz() {
             ][step]}
           </text>
           <text x="40" y="211" fontSize="9.5" fill="currentColor" opacity="0.62">
-            앞 단계의 성공이 뒤 단계의 승인까지 대신하지 않습니다.
+            한 단계가 끝나면 다음 단계의 조건을 확인한다.
           </text>
         </svg>
       )}
@@ -103,19 +103,19 @@ export function IrohBoundaryViz() {
 const PATH_STEPS = [
   {
     label: "direct가 없으므로 relay를 사용",
-    body: "relay 12 ms는 backup tier지만 지금은 유일한 usable path입니다. 연결은 멈추지 않고 relay로 시작합니다.",
+    body: "지금은 왕복 시간이 12 ms인 중계만 쓸 수 있다. 예비 경로를 써서 통신을 시작한다.",
   },
   {
     label: "IPv4 direct 20 ms가 열림",
-    body: "primary와 backup처럼 tier가 다르면 5 ms 문턱을 보지 않습니다. 더 느려 보여도 primary인 IPv4로 즉시 바꿉니다.",
+    body: "순위가 다르면 5 ms 기준을 적용하지 않는다. 시간이 더 걸려도 우선 경로인 IPv4로 바로 바꾼다.",
   },
   {
     label: "IPv6 21 ms는 아직 부족",
-    body: "IPv6의 −3 ms bias를 적용하면 18 ms입니다. 현재 IPv4 20 ms보다 2 ms만 좋아 5 ms 문턱을 못 넘습니다.",
+    body: "IPv6의 측정값에서 3 ms를 빼면 18 ms다. 현재 IPv4의 20 ms보다 2 ms만 줄어 5 ms 기준에 못 미친다.",
   },
   {
     label: "IPv6 14 ms가 되면 전환",
-    body: "보정 RTT는 11 ms이고 현재 20 ms보다 9 ms 좋습니다. 같은 primary tier의 5 ms 문턱을 넘어 IPv6로 바꿉니다.",
+    body: "보정한 왕복 시간은 11 ms로 20 ms보다 9 ms 짧다. 같은 순위에서 적용하는 5 ms 기준을 충족해 IPv6로 바꾼다.",
   },
 ] as const;
 

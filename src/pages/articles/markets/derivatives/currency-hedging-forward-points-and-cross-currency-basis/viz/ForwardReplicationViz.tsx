@@ -18,10 +18,10 @@ const POINTS = FORWARD - SPOT;
 const fmt = (value: number, digits: number) => value.toLocaleString("ko-KR", { minimumFractionDigits: digits, maximumFractionDigits: digits });
 
 const SCENES = [
-  { label: "같은 출발점", summary: "오늘 1,350원 = 1달러", step: 0, note: "오늘 현물환율로는 1,350원과 1달러가 같은 값입니다. 이 같은 값을 원화로 석 달 두는 길과 달러로 바꿔 석 달 두는 길을 나란히 놓습니다." },
-  { label: "원화로 석 달", summary: `1,350 × ${fmt(KRW_GROWTH, 4)} = ${fmt(KRW_LATER, 3)}원`, step: 1, note: "원화 금리 3%를 석 달(0.25년) 단리로 붙이면 3% × 0.25 = 0.75%가 붙어 1,350원은 1,360.125원이 됩니다." },
-  { label: "달러로 석 달", summary: `1 × ${fmt(USD_GROWTH, 4)} = ${fmt(USD_GROWTH, 4)}달러`, step: 2, note: "같은 돈을 오늘 1달러로 바꿔 달러 금리 5%로 석 달 두면 5% × 0.25 = 1.25%가 붙어 1.0125달러가 됩니다." },
-  { label: "석 달 뒤를 맞춤", summary: `${fmt(KRW_LATER, 3)} ÷ ${fmt(USD_GROWTH, 4)} ≈ ${fmt(FORWARD, 1)}원`, step: 3, note: `두 길의 끝 금액은 같은 출발점에서 나왔으므로 1.0125달러 = 1,360.125원으로 맞춥니다. 1달러로 나누면 약 ${fmt(FORWARD, 1)}원이고, 현물 1,350원보다 약 ${fmt(Math.abs(POINTS), 1)}원 낮습니다. 이 차이(선도환율 − 현물환율)를 6절에서 선도포인트라고 부릅니다. 설명용 단리 계산이며 실제 은행 호가는 매수·매도 차이, 신용 한도, 결제일과 통화 베이시스 때문에 다를 수 있습니다.` },
+  { label: "같은 출발점", summary: "오늘 1,350원 = 1달러", step: 0, note: "오늘 현물환율로는 1,350원과 1달러가 같은 값이다. 이 같은 값을 원화로 석 달 두는 길과 달러로 바꿔 석 달 두는 길을 나란히 놓는다." },
+  { label: "원화로 석 달", summary: `1,350 × ${fmt(KRW_GROWTH, 4)} = ${fmt(KRW_LATER, 3)}원`, step: 1, note: "원화 금리 3%를 석 달(0.25년) 단리로 붙이면 3% × 0.25 = 0.75%가 붙어 1,350원은 1,360.125원이 된다." },
+  { label: "달러로 석 달", summary: `1 × ${fmt(USD_GROWTH, 4)} = ${fmt(USD_GROWTH, 4)}달러`, step: 2, note: "같은 돈을 오늘 1달러로 바꿔 달러 금리 5%로 석 달 두면 5% × 0.25 = 1.25%가 붙어 1.0125달러가 된다." },
+  { label: "석 달 뒤를 맞춤", summary: `${fmt(KRW_LATER, 3)} ÷ ${fmt(USD_GROWTH, 4)} ≈ ${fmt(FORWARD, 1)}원`, step: 3, note: `두 길의 끝 금액은 같은 출발점에서 나왔으므로 1.0125달러 = 1,360.125원으로 맞춘다. 1달러로 나누면 약 ${fmt(FORWARD, 1)}원이고, 현물 1,350원보다 약 ${fmt(Math.abs(POINTS), 1)}원 낮다. 이 차이(선도환율 − 현물환율)를 6절에서 선도포인트라고 부른다. 설명용 단리 계산이며 실제 은행 호가는 매수·매도 차이, 신용 한도, 결제일과 통화 베이시스 때문에 다를 수 있다.` },
 ] as const;
 
 function Lane({ title, start, rate, end, show, color }: { title: string; start: string; rate: string; end: string; show: boolean; color: string }) {
@@ -52,8 +52,8 @@ export default function ForwardReplicationViz() {
   return (
     <SceneShell
       eyebrow="선도환율의 두 길"
-      title="같은 돈을 원화로 두느냐 달러로 두느냐가 석 달 선도를 만듭니다"
-      description="위는 원화로 석 달, 아래는 오늘 달러로 바꿔 석 달 두는 길입니다. 왼쪽 칸이 오늘, 오른쪽 칸이 석 달 뒤 금액이며 3절의 현물 1,350원·원화 3%·달러 5%를 단리로 씁니다."
+      title="원화와 달러를 석 달간 굴려 선도환율을 구한다"
+      description="위는 원화로 석 달, 아래는 오늘 달러로 바꿔 석 달 두는 길이다. 왼쪽 칸이 오늘, 오른쪽 칸이 석 달 뒤 금액이며 3절의 현물 1,350원·원화 3%·달러 5%를 단리로 쓴다."
       ariaLabel="원화와 달러 두 길의 석 달 뒤 금액을 맞춰 선도환율 약 1,343원을 구하는 과정"
       scenes={SCENES}
       render={(index) => {
@@ -76,7 +76,7 @@ export default function ForwardReplicationViz() {
               ) : (
                 <>
                   <span className="block">두 길의 끝 금액을 맞추면</span>
-                  <span className="block">석 달 뒤 1달러의 원화 가격이 나옵니다</span>
+                  <span className="block">석 달 뒤 1달러의 원화 가격이 나온다</span>
                 </>
               )}
             </div>

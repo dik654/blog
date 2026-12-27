@@ -5,10 +5,10 @@ import SceneShell from "./SceneShell";
  * Bob의 두 층 release gate. 고정 사례 DAG는 root A → child B·C.
  */
 const SCENES = [
-  { label: "일반 path gateway", summary: "HTTP 200 · 파일 bytes", note: "Gateway가 A·B·C를 풀어 만든 파일 bytes를 body로 줍니다. 그런데 root CID A는 보통 UnixFS root DAG block을 가리키므로, 이 파일 전체를 hash해 A와 비교하는 것은 서로 다른 대상을 비교하는 일입니다. HTTP 200은 요청에 응답했다는 뜻일 뿐입니다." },
-  { label: "Raw block", summary: "/ipfs/{cid} 한 block", note: "Raw 응답은 block 하나만 돌려줍니다. Body의 multihash를 요청 CID와 직접 비교할 수 있지만, path를 따라가거나 DAG 전체를 받는 데는 쓰지 않습니다." },
-  { label: "CAR stream", summary: "block마다 CID 확인 + traversal", note: "Path나 전체 UnixFS DAG가 필요하면 CAR stream을 받습니다. 들어온 block마다 CID를 확인한 뒤, 요청한 root A에서 link를 따라 B·C까지 원하는 결과가 만들어졌는지 다시 확인합니다." },
-  { label: "Bob의 release gate", summary: "두 층을 모두 통과해야 공개", note: "첫 층은 block별 CID 확인, 둘째 층은 A→B,C traversal 완성과 size·codec·authorization 정책입니다. 둘을 통과하기 전의 임시 파일이나 CAR는 payroll 시스템에 공개하지 않습니다." },
+  { label: "일반 path gateway", summary: "HTTP 200 · 파일 bytes", note: "게이트웨이가 A와 B, C로 파일을 복원해 본문으로 보낸다. 루트 CID A는 보통 UnixFS의 루트 블록을 가리킨다. 복원한 파일 전체의 해시와 바로 비교하면 대상이 다르다. HTTP 200은 성공 응답이 왔다는 뜻이다." },
+  { label: "Raw block", summary: "/ipfs/{cid} 한 block", note: "원시 응답은 블록 하나만 돌려준다. 본문의 멀티해시를 요청 CID와 대조할 수 있다. 여러 링크를 따라가거나 DAG 전체를 받을 때는 다른 형식이 필요하다." },
+  { label: "CAR stream", summary: "block마다 CID 확인 + traversal", note: "경로나 UnixFS DAG 전체가 필요하면 CAR 스트림을 받는다. 블록마다 CID를 확인하고 루트 A의 링크를 따라 B와 C까지 요청한 결과가 완성됐는지 확인한다." },
+  { label: "Bob의 release gate", summary: "두 층을 모두 통과해야 공개", note: "먼저 블록별 CID를 확인한다. 다음으로 A에서 B와 C까지 모두 받았는지, 크기와 코덱, 권한 정책에 맞는지 검사한다. 모두 통과할 때까지 임시 파일과 CAR를 급여 시스템에 공개하지 않는다." },
 ] as const;
 
 const GREEN = "#059669";
@@ -123,8 +123,8 @@ export default function GatewayVerifyViz() {
   return (
     <SceneShell
       eyebrow="Gateway 응답 검증"
-      title="HTTP body를 CID와 비교할 수 있는지는 응답 표현이 정합니다"
-      description="고정 사례의 root block A는 child block B·C를 가리킵니다. Raw block과 CAR는 Trustless Gateway 규격이 정한 검증 가능한 응답 표현입니다. CAR는 여러 block을 한 stream에 담아 보내는 형식입니다."
+      title="HTTP 응답의 어떤 바이트를 CID와 대조할까?"
+      description="예시의 루트 A는 자식 B와 C를 가리킨다. 검증 가능한 게이트웨이 응답에는 원시 블록과 CAR가 있다. CAR는 여러 블록을 한 스트림에 담는 형식이다."
       ariaLabel="일반 gateway 응답, raw block, CAR stream, 두 층 release gate의 검증 방식 비교"
       scenes={SCENES}
       render={(active) => (

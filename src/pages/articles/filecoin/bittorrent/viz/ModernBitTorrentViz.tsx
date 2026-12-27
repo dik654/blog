@@ -4,19 +4,19 @@ import StepViz from "@/components/ui/step-viz";
 const FLOW_STEPS = [
   {
     label: "메타정보로 받을 대상을 고정",
-    body: "info dictionary의 hash는 swarm을 고르고, piece hash 목록은 완성한 조각을 검사하는 기준이 됩니다.",
+    body: "info 사전의 해시로 같은 자료를 주고받는 집단을 찾는다. 조각별 해시 목록은 완성한 조각을 검사할 때 쓴다.",
   },
   {
     label: "Tracker·DHT에서 주소 후보를 발견",
-    body: "여기서 얻는 것은 IP:port 후보뿐입니다. 연결 성공이나 올바른 byte는 아직 증명되지 않았습니다.",
+    body: "IP 주소와 포트 번호를 얻었다. 연결할 수 있는지와 바이트가 맞는지는 아직 모른다.",
   },
   {
     label: "Handshake로 같은 swarm인지 확인",
-    body: "연결한 peer가 보낸 info_hash가 다르면 block을 요청하지 않습니다. Peer ID는 사람의 신원 증명이 아닙니다.",
+    body: "연결한 피어의 info_hash가 다르면 블록을 요청하지 않는다. 피어 ID로 사람의 신원을 증명할 수는 없다.",
   },
   {
     label: "Block을 모아 piece hash로 승인",
-    body: "작은 block을 여러 peer에게 받아 piece를 완성하고, 기대한 SHA-1과 같을 때만 보유 조각으로 공개합니다.",
+    body: "여러 피어에게 받은 블록으로 조각을 채운 뒤 SHA-1 값이 메타정보와 같을 때만 보유 사실을 알린다.",
   },
 ] as const;
 
@@ -37,7 +37,7 @@ export function BitTorrentTrustFlowViz() {
             </marker>
           </defs>
           <text x="290" y="22" textAnchor="middle" fontSize="12" fontWeight="700" fill="currentColor">
-            주소를 찾는 경로와 byte를 믿는 경로는 다릅니다
+            주소를 찾은 뒤 받은 내용을 확인한다
           </text>
           {X.slice(0, -1).map((x, index) => (
             <motion.line
@@ -90,19 +90,19 @@ export function BitTorrentTrustFlowViz() {
 const PIECE_STEPS = [
   {
     label: "700 KiB를 세 piece로 나눔",
-    body: "piece length가 256 KiB이므로 256 + 256 + 188 KiB가 됩니다. 마지막 조각만 짧습니다.",
+    body: "조각 길이를 256 KiB로 정해 256 + 256 + 188 KiB로 나눴다. 마지막 조각만 짧다.",
   },
   {
     label: "첫 piece를 16 KiB block 16개로 요청",
-    body: "piece는 hash 검증 단위이고 block은 wire request 단위입니다. 두 단위를 구별해야 여러 peer에 일을 나눌 수 있습니다.",
+    body: "블록 단위로 여러 피어에게 나눠 요청하고 조각 단위로 해시를 확인한다.",
   },
   {
     label: "16개 block을 piece buffer에 조립",
-    body: "어느 peer에게서 왔는지 provenance를 남기되, block 하나만으로는 v1 piece hash를 승인할 수 없습니다.",
+    body: "블록마다 보낸 피어를 기록한다. v1은 블록 하나만으로는 조각 전체의 해시를 확인할 수 없다.",
   },
   {
     label: "전체 256 KiB의 SHA-1을 비교",
-    body: "일치하면 HAVE로 공개할 수 있고, 불일치하면 piece 전체를 인정하지 않고 다른 peer에게 다시 요청합니다.",
+    body: "해시가 같으면 HAVE로 알린다. 다르면 그 조각 전체를 다른 피어에게 다시 요청한다.",
   },
 ] as const;
 

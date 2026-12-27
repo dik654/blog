@@ -25,20 +25,20 @@ const SPLIT = "#7c3aed";
 const ALL = "#2563eb";
 
 const SCENES = [
-  { label: "path가 사라지거나 못 씀", summary: "Inactive · Unusable", col: 0, color: RETRY, lines: ["열렸던 path가 사라짐 → Inactive", "hole punching 했지만 한 번도 못 씀 → Unusable"], verdict: "남은 usable 후보로 다시 고를 수 있음", note: "열렸던 path가 사라지면 Inactive, hole punching을 시도했지만 한 번도 못 썼다면 Unusable입니다. selector는 남은 usable 후보로 다시 고를 수 있고(2절), 오래된 inactive와 unusable non-relay path는 pruning 대상이 될 수 있습니다." },
-  { label: "endpoint ID 불일치", summary: "다른 IP로 재시도하지 않음", col: 1, color: CLOSE, lines: ["상대의 endpoint key가 기대한 Bob이 아님", "주소를 바꿔도 신원은 그대로 틀림"], verdict: "fail closed", note: "상대 신원이 틀렸다면 다른 IP로 재시도하면 될 일이 아닙니다. 연결을 닫고 remote endpoint ID 칸에 남깁니다." },
-  { label: "지원하지 않는 ALPN", summary: "fail closed", col: 2, color: CLOSE, lines: ["등록된 ProtocolHandler가 없는 ALPN", "프로토콜 계약이 맞지 않음"], verdict: "fail closed", note: "ALPN은 연결이 도착한 뒤 처리기를 고르는 이름입니다. 지원하지 않는 ALPN도 프로토콜 계약이 틀린 것이라 fail closed 하고, negotiated ALPN 칸으로 추적합니다." },
-  { label: "stream reset", summary: "경계를 나눠 재시도 결정", col: 3, color: SPLIT, lines: ["연결 경계의 reset인가", "애플리케이션 경계의 reset인가"], verdict: "어느 경계인지 나눈 뒤 재시도 여부 결정", note: "stream reset은 한 가지 처리로 묶지 않습니다. 연결 경계와 애플리케이션 경계를 나눠 재시도할지 정하고, 마지막 오류 칸에 남깁니다." },
-  { label: "hash 불일치", summary: "publish 하지 않음", col: 4, color: CLOSE, lines: ["hash(received) ≠ H", "연결과 프로토콜은 정상이었어도"], verdict: "그 보고서를 공개하지 않는 payload 실패", note: "받은 byte의 hash가 기대 hash H와 다르면 연결이 성공했어도 보고서를 publish하지 않습니다. 연결 실패가 아니라 payload 실패로 남깁니다." },
-  { label: "receipt 다섯 칸", summary: "어느 경계가 무너졌는지 추적", col: -1, color: ALL, lines: ["selected path와 tier · remote endpoint ID", "negotiated ALPN · 마지막 오류 · payload hash 판정"], verdict: "하나의 “다운로드 실패”로 뭉치지 않음", note: "release test는 direct 성공, relay fallback, same-tier flapping, address lookup 실패, endpoint ID mismatch, unknown ALPN, stream reset, hash mismatch를 따로 재현합니다. 다섯 칸이 각각 남아 있어야 어느 경계가 무너졌는지 가려집니다." },
+  { label: "path가 사라지거나 못 씀", summary: "Inactive · Unusable", col: 0, color: RETRY, lines: ["열렸던 path가 사라짐 → Inactive", "hole punching 했지만 한 번도 못 씀 → Unusable"], verdict: "남은 usable 후보로 다시 고를 수 있음", note: "열렸던 경로가 사라지면 Inactive, 홀 펀칭을 시도했지만 한 번도 쓰지 못했다면 Unusable이다. 남은 후보에서 다시 고를 수 있다. 중계가 아닌 경로가 이 상태로 오래 남으면 정리할 수 있다." },
+  { label: "endpoint ID 불일치", summary: "다른 IP로 재시도하지 않음", col: 1, color: CLOSE, lines: ["상대의 endpoint key가 기대한 Bob이 아님", "주소를 바꿔도 신원은 그대로 틀림"], verdict: "fail closed", note: "상대 ID가 기대한 값과 다르면 연결을 닫고 기록에 상대 ID를 남긴다. 다른 IP로 다시 시도하지 않는다." },
+  { label: "지원하지 않는 ALPN", summary: "fail closed", col: 2, color: CLOSE, lines: ["등록된 ProtocolHandler가 없는 ALPN", "프로토콜 계약이 맞지 않음"], verdict: "fail closed", note: "ALPN으로 처리기를 고른다. 지원하지 않는 프로토콜이면 요청을 거절하고 합의한 ALPN 항목으로 원인을 추적한다." },
+  { label: "stream reset", summary: "경계를 나눠 재시도 결정", col: 3, color: SPLIT, lines: ["연결 경계의 reset인가", "애플리케이션 경계의 reset인가"], verdict: "어느 경계인지 나눈 뒤 재시도 여부 결정", note: "스트림이 재설정되면 연결과 응용 프로그램 중 어디에서 일어났는지에 따라 다시 시도할지 정한다. 결과는 마지막 오류 항목에 남긴다." },
+  { label: "hash 불일치", summary: "publish 하지 않음", col: 4, color: CLOSE, lines: ["hash(received) ≠ H", "연결과 프로토콜은 정상이었어도"], verdict: "그 보고서를 공개하지 않는 payload 실패", note: "받은 바이트의 해시가 H와 다르면 연결에 성공했어도 보고서를 공개하지 않는다. 기록에는 내용 검사 실패로 남긴다." },
+  { label: "receipt 다섯 칸", summary: "어느 경계가 무너졌는지 추적", col: -1, color: ALL, lines: ["selected path와 tier · remote endpoint ID", "negotiated ALPN · 마지막 오류 · payload hash 판정"], verdict: "하나의 “다운로드 실패”로 뭉치지 않음", note: "직접 연결 성공과 중계 전환, 같은 순위에서 잦은 전환, 주소 조회 실패를 나눠 시험한다. 상대 ID 불일치, 미등록 ALPN, 스트림 재설정, 해시 불일치도 따로 시험한다. 다섯 항목을 남겨야 실패한 단계를 찾을 수 있다." },
 ] as const;
 
 export default function FailureBoundaryViz() {
   return (
     <SceneShell
       eyebrow="경계별 실패"
-      title="어느 칸에서 실패했는지에 따라 처리가 갈립니다"
-      description="위 다섯 칸은 급여 보고서 요청이 지나는 경계이고, 칸 아래 작은 글씨는 그 경계를 기록하는 receipt 항목입니다. 색과 함께 처리 문구를 적었습니다."
+      title="어느 단계에서 실패했는지에 따라 처리 방법이 달라진다"
+      description="위 다섯 칸은 급여 보고서 요청이 거치는 단계다. 칸 아래 작은 글씨는 그 단계에서 남기는 기록이다. 색과 함께 처리 방법을 적었다."
       ariaLabel="경로, 신원, ALPN, stream, payload 경계마다 실패했을 때의 처리와 receipt 항목"
       scenes={SCENES}
       render={(active) => {

@@ -11,10 +11,10 @@ const HIGH = 12;
 const SLOTS = 16;
 
 const SCENES = [
-  { label: "3명: 부족", summary: "3 < 5 → GRAFT 최대 3명 → 6", before: 3, after: 6, note: "3은 low 5보다 작아 보충 branch로 들어갑니다. 목표 6까지 최대 3명을 GRAFT하며, 그림은 조건을 통과한 후보가 충분한 경우입니다. 후보는 연결·topic·score·backoff 조건을 통과한 peer 중에서 고릅니다." },
-  { label: "8명: 그대로", summary: "5 ≤ 8 < 12 → 변화 없음", before: 8, after: 8, note: "8명(가정)은 low 5 이상, high 12 미만입니다. 목표 6과 다르더라도 이 구간에서는 크기를 맞추려고 더하거나 빼지 않습니다." },
-  { label: "14명: 과잉", summary: "14 ≥ 12 → PRUNE 최대 8명 → 6", before: 14, after: 6, note: "14는 high 12 이상이라 목표 6까지 줄이는 branch로 들어갑니다. 최대 8명을 PRUNE하되 좋은 score 일부와 최소 outbound peer는 보존합니다. 그림은 8명을 모두 뺀 경우입니다." },
-  { label: "3명, 후보 1명뿐", summary: "3 → 4 · 아직 5 미만", before: 3, after: 4, note: "조건을 통과한 후보가 1명뿐이라면(가정) 이번 heartbeat는 4명에서 끝납니다. 한 heartbeat만으로 목표에 도달하지 못하는 경우입니다." },
+  { label: "3명: 부족", summary: "3 < 5 → GRAFT 최대 3명 → 6", before: 3, after: 6, note: "3명은 5명 미만이므로 GRAFT로 최대 3명을 보충한다. 연결, 주제, 점수, 재시도 대기 조건을 모두 통과한 후보가 충분하면 그림처럼 6명이 된다." },
+  { label: "8명: 그대로", summary: "5 ≤ 8 < 12 → 변화 없음", before: 8, after: 8, note: "8명이라고 하자. 5명 이상 12명 미만이면 목표 6명과 달라도 수를 맞추려고 이웃을 넣거나 빼지는 않는다." },
+  { label: "14명: 과잉", summary: "14 ≥ 12 → PRUNE 최대 8명 → 6", before: 14, after: 6, note: "14명은 12명 이상이므로 PRUNE으로 최대 8명을 줄인다. 점수가 높은 이웃 일부와 내가 먼저 연결한 이웃의 최소 인원은 남긴다. 이 그림에서는 8명을 모두 뺐다." },
+  { label: "3명, 후보 1명뿐", summary: "3 → 4 · 아직 5 미만", before: 3, after: 4, note: "조건을 통과한 후보가 1명뿐이라면 이번에는 4명으로 끝난다. 한 번에 목표까지 채우지 못한 경우다." },
 ] as const;
 
 const W = 400;
@@ -37,8 +37,8 @@ export default function MeshBandViz() {
   return (
     <SceneShell
       eyebrow="heartbeat 한 번의 mesh 수선"
-      title="low 5와 high 12 사이에서는 손대지 않고, 밖으로 나가면 목표 6으로 되돌립니다"
-      description="한 칸이 topic mesh의 peer 한 명입니다. 위 줄은 heartbeat 전, 아래 줄은 heartbeat 뒤입니다. 초록 칸은 GRAFT로 더한 peer, 빨간 점선 칸은 PRUNE으로 뺀 peer입니다. 기본값 기준이며 topic별 override는 다루지 않습니다."
+      title="5명 미만이거나 12명 이상이면 6명을 목표로 조절한다"
+      description="한 칸은 주제별 메시의 이웃 한 명이다. 위는 점검 전, 아래는 점검 후다. 초록 칸은 GRAFT로 더하고 빨간 점선 칸은 PRUNE으로 뺀 이웃이다. 주제별 설정이 있으면 기본 인원과 다를 수 있다."
       ariaLabel="mesh 크기가 low 5 미만, 5 이상 12 미만, 12 이상일 때 heartbeat의 GRAFT와 PRUNE"
       scenes={SCENES}
       render={(active) => {
@@ -68,7 +68,7 @@ export default function MeshBandViz() {
                 </text>
               </g>
             ))}
-            <text x={W / 2} y={192} textAnchor="middle" fontSize={13} fill="#64748b">세로선 왼쪽의 칸 수가 그 기준값입니다</text>
+            <text x={W / 2} y={192} textAnchor="middle" fontSize={13} fill="#64748b">세로선 왼쪽의 칸 수가 기준 인원이다</text>
           </svg>
         );
       }}

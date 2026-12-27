@@ -6,18 +6,18 @@ import { methodCosts } from "../model";
 const SCENES = ["각자 30개", "모아서 90개", "추가 비용 60", "추가 비용 180"] as const;
 const EXTRA = [0, 0, 60, 180] as const;
 const NOTES = [
-  "(가정) 세 업체가 같은 규격 부품을 각각 30개 만듭니다. 각자 B를 고르면 60+4×30=180이고 세 업체 합계는 540입니다.",
-  "(가정) 한 전문 생산자가 세 주문을 모아 90개를 만들면 C의 300+1×90=390이 최저입니다. 생산 비용만 보면 150을 줄입니다. 완제품 업체 세 곳이 하나로 합병했다는 뜻은 아닙니다.",
-  "운송·검사·계약 등 추가 비용 합계를 60으로 두면 전체는 390+60=450입니다. 각자 만들 때의 540보다 90 작습니다. 이 차이가 고객의 가격 인하로 모두 돌아간다는 보장은 없습니다.",
-  "추가 비용이 180이면 390+180=570으로 각자 만들 때보다 30 비쌉니다. 주문을 모을 수 있다는 사실만으로 분업이 언제나 유리해지지는 않습니다.",
+  "(가정) 세 업체가 같은 규격 부품을 30개씩 만든다. 각자 B를 고르면 한 곳에 60+4×30=180이 든다. 세 곳이 쓰는 돈은 모두 540이다.",
+  "(가정) 전문 생산자 한 곳에 주문 90개를 모으면 C로 300+1×90=390에 만드는 편이 가장 싸다. 생산비만 150을 아낀다. 완제품 업체 세 곳이 한 회사로 합병했다는 뜻은 아니다.",
+  "운송과 검사, 계약 등에 60이 더 들면 전체는 390+60=450이다. 각자 만들 때의 540보다 90 작다. 이 차이가 전부 고객 가격 인하로 이어진다는 보장은 없다.",
+  "추가 비용이 180이면 390+180=570이다. 각자 만들 때보다 30 비싸다. 주문을 모을 수 있어도 언제나 분업이 유리하지는 않다.",
 ] as const;
 export default function DifferentiationViz() {
   const scenes = useAnimatedScenes(SCENES.length, 5400), s = scenes.active;
   const separate = methodCosts(30).minimum * 3, pooled = methodCosts(90).minimum;
   const total = s === 0 ? separate : pooled + EXTRA[s];
   return <VizFrame eyebrow="같은 부품 90개" title="세 곳의 주문을 모으면 설비 비용을 나눌 수 있다"
-    description="세 고객의 30개씩을 한 생산자가 처리하는 경우를 비교합니다. 생산량과 부품 규격을 바꾸지 않습니다."
-    note="(가정) 세 곳의 일정이 맞고 함께 생산할 여력이 있습니다. 운송·검사·계약 비용은 뒤 장면에서 별도로 더합니다.">
+    description="고객 세 곳의 주문 30개씩을 생산자 한 곳에 모아 봤다. 생산량과 부품 규격은 그대로다."
+    note="(가정) 세 곳의 일정이 맞고 모아서 생산할 여력이 있다. 뒤에서 운송과 검사, 계약 비용을 따로 더한다.">
     <div id={scenes.playbackId} data-viz-canvas tabIndex={0} role="group" aria-label="세 업체의 개별 생산과 주문 합산 비교" onKeyDown={scenes.onKeyDown}
       className="flex h-[37rem] min-w-0 flex-col gap-4 outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
       <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto pr-1">

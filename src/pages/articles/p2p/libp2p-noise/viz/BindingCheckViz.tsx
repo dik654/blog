@@ -23,11 +23,11 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "Bob이 서명", summary: "σ = Sign(sk_id, prefix ‖ s_noise)", sender: "Bob", staticKey: "s_noise(Bob)", sig: "σ(Bob)", idKey: "pk_id(Bob)", noise: "idle", observed: "—", target: "idle", tamper: null, note: "Bob에게는 key가 둘 있습니다. Noise static key는 이번 채널의 DH에 쓰이고, libp2p identity key는 PeerId를 맡습니다. Bob은 spec이 정한 prefix 뒤에 Noise static public key bytes를 붙여 identity private key로 서명하고, identity public key와 signature를 handshake payload에 싣습니다." },
-  { label: "Alice가 검증", summary: "v = 참 · PeerId(pk_id) = Bob", sender: "Bob", staticKey: "s_noise(Bob)", sig: "σ(Bob)", idKey: "pk_id(Bob)", noise: "ok", observed: "Bob", target: "ok", tamper: null, note: "Alice는 handshake에서 관측한 static key로 같은 입력을 만들고 payload의 identity public key로 signature를 검사합니다. 통과하면 그 key에서 PeerId를 계산해 secure I/O와 함께 반환하고, 상위 dial owner가 그 값을 요청한 Bob과 대조합니다." },
-  { label: "static key 한 byte 변경", summary: "Verify 실패 → 연결 종료", sender: "Bob · 값 변조(가정)", staticKey: "s_noise′ (1 byte 다름)", sig: "σ(Bob)", idKey: "pk_id(Bob)", noise: "fail", observed: "—", target: "skip", tamper: "static", note: "관측한 static key가 한 byte라도 다르면 서명 입력이 달라져 Bob의 signature가 맞지 않습니다. Noise가 여기서 connection을 끝내므로 PeerId는 만들어지지 않습니다." },
-  { label: "signature 한 byte 변경", summary: "Verify 실패 → 연결 종료", sender: "Bob · 값 변조(가정)", staticKey: "s_noise(Bob)", sig: "σ′ (1 byte 다름)", idKey: "pk_id(Bob)", noise: "fail", observed: "—", target: "skip", tamper: "sig", note: "signature가 바뀌어도 같은 이유로 검증에 실패합니다. 두 경우 모두 실패를 낸 owner는 Noise입니다." },
-  { label: "다른 peer의 정상 binding", summary: "Verify 통과 · PeerId ≠ Bob", sender: "다른 peer", staticKey: "s_noise(다른 peer)", sig: "σ(다른 peer)", idKey: "pk_id(다른 peer)", noise: "ok", observed: "다른 peer", target: "fail", tamper: null, note: "(가정) Bob의 주소에서 다른 peer가 응답했습니다. 자기 key들로 만든 binding이라 Noise 검증은 통과하고 observed PeerId도 정상적으로 나옵니다. 막는 것은 상위 dial owner입니다. 관측 PeerId가 target Bob과 다르니 요청한 connection으로 release하지 않습니다." },
+  { label: "Bob이 서명", summary: "σ = Sign(sk_id, prefix ‖ s_noise)", sender: "Bob", staticKey: "s_noise(Bob)", sig: "σ(Bob)", idKey: "pk_id(Bob)", noise: "idle", observed: "—", target: "idle", tamper: null, note: "밥은 채널을 맺을 때 Noise 고정 키로 DH 키 교환을 하고, 장기 신원 키로는 PeerId를 유지한다. 정해진 접두어에 Noise 고정 공개 키의 바이트를 붙인 뒤 신원 개인 키로 서명한다. 신원 공개 키와 서명을 핸드셰이크 메시지에 담는다." },
+  { label: "Alice가 검증", summary: "v = 참 · PeerId(pk_id) = Bob", sender: "Bob", staticKey: "s_noise(Bob)", sig: "σ(Bob)", idKey: "pk_id(Bob)", noise: "ok", observed: "Bob", target: "ok", tamper: null, note: "앨리스가 받은 고정 키로 같은 입력을 만들고 신원 공개 키로 서명을 확인한다. Noise는 그 키에서 구한 PeerId와 보호된 입출력 통로를 돌려준다. 상위 계층은 이 값을 밥의 ID와 대조한다." },
+  { label: "static key 한 byte 변경", summary: "Verify 실패 → 연결 종료", sender: "Bob · 값 변조(가정)", staticKey: "s_noise′ (1 byte 다름)", sig: "σ(Bob)", idKey: "pk_id(Bob)", noise: "fail", observed: "—", target: "skip", tamper: "static", note: "고정 키가 한 바이트만 달라도 서명에 들어갈 값이 달라진다. 밥의 서명이 맞지 않으면 Noise가 연결을 닫고 PeerId를 돌려주지 않는다." },
+  { label: "signature 한 byte 변경", summary: "Verify 실패 → 연결 종료", sender: "Bob · 값 변조(가정)", staticKey: "s_noise(Bob)", sig: "σ′ (1 byte 다름)", idKey: "pk_id(Bob)", noise: "fail", observed: "—", target: "skip", tamper: "sig", note: "서명이 한 바이트 달라도 검증에 실패한다. 고정 키가 달랐을 때와 마찬가지로 Noise가 연결을 종료한다." },
+  { label: "다른 peer의 정상 binding", summary: "Verify 통과 · PeerId ≠ Bob", sender: "다른 peer", staticKey: "s_noise(다른 peer)", sig: "σ(다른 peer)", idKey: "pk_id(다른 peer)", noise: "ok", observed: "다른 peer", target: "fail", tamper: null, note: "밥의 주소에서 다른 상대가 응답했다고 가정한다. 자신의 신원 키로 서명했으므로 Noise 검증에 성공하고 그 상대의 PeerId가 나온다. 상위 계층은 이 ID가 밥의 ID와 달라서 요청한 연결로 넘기지 않는다." },
 ];
 
 function Chip({ label, value, warn }: { label: string; value: string; warn?: boolean }) {
@@ -59,8 +59,8 @@ export default function BindingCheckViz() {
   return (
     <SceneShell
       eyebrow="identity binding"
-      title="signature 검증과 target 비교는 서로 다른 실패를 막습니다"
-      description="왼쪽은 Alice가 handshake에서 받은 값, 오른쪽은 두 검사입니다. sk_id·pk_id는 libp2p identity keypair, s_noise는 Noise static public key, σ는 binding signature입니다. Alice가 Bob의 주소로 dial한 사례입니다."
+      title="서명 확인과 상대 ID 대조에서 각각 무엇을 걸러 낼까?"
+      description="앨리스가 밥에게 연결을 시도했다. 왼쪽은 받은 값이고 오른쪽은 두 가지 검사다. sk_id와 pk_id는 신원 키 쌍, s_noise는 Noise 고정 공개 키, σ는 두 키의 관계를 증명하는 서명이다."
       ariaLabel="Noise static key와 PeerId binding을 검사하는 두 단계와 실패 사례"
       scenes={SCENES}
       render={(active) => {

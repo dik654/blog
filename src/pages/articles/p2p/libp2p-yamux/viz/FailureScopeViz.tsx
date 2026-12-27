@@ -6,11 +6,11 @@ import SceneShell from "./SceneShell";
  * FIN은 한 방향만 닫는 half-close, 양쪽 FIN이 모여야 완전히 닫힌다. poll_flush 성공 ≠ Bob handler 저장 영수증.
  */
 const SCENES = [
-  { label: "stream 1에 RST", summary: "그 한 줄만 실패", note: "RST는 stream 1의 request와 partial payroll buffer만 실패시킵니다. Stream 3은 connection이 건강하고 자기 credit가 남아 있으면 계속 진행할 수 있습니다." },
-  { label: "GO_AWAY 또는 I/O error", summary: "연결의 모든 stream이 깨어남", note: "GO_AWAY나 TCP·Noise I/O error는 connection 전체의 일입니다. 모든 sibling stream이 깨어나고, 같은 PeerId로 보낸 in-flight request 전체를 다시 분류해야 합니다." },
-  { label: "한쪽 FIN", summary: "half-close", note: "FIN은 보내는 쪽 한 방향만 닫습니다. 여기서는 Alice가 먼저 FIN을 보냈다고 둡니다(가정). Bob→Alice 방향은 아직 열려 있습니다." },
-  { label: "양쪽 FIN", summary: "stream 완전히 닫힘", note: "Bob도 FIN을 보내 두 방향의 FIN이 모이면 stream 1이 완전히 닫힙니다." },
-  { label: "flush 성공의 범위", summary: "local queue까지만", note: "poll_flush 성공은 Alice 쪽 local command queue를 밀었다는 뜻입니다. Bob의 handler가 payroll을 저장했다는 영수증이 아닙니다. 그 확인은 application receipt와 CID·digest 검증이 따로 맡습니다." },
+  { label: "stream 1에 RST", summary: "그 한 줄만 실패", note: "RST로 스트림 1의 요청이 실패해 받다 만 보고서 버퍼를 정리한다. 연결이 정상이고 스트림 3에 여유가 있다면 계속 쓸 수 있다." },
+  { label: "GO_AWAY 또는 I/O error", summary: "연결의 모든 stream이 깨어남", note: "GO_AWAY나 TCP 또는 Noise 입출력 오류는 연결 전체에 영향을 준다. 모든 스트림을 깨우고 그 연결로 같은 PeerId에 보낸 요청을 전부 다시 분류해야 한다." },
+  { label: "한쪽 FIN", summary: "half-close", note: "앨리스가 먼저 FIN을 보냈다고 하자. 앨리스가 보내는 방향만 닫히고 밥은 여전히 앨리스에게 보낼 수 있다." },
+  { label: "양쪽 FIN", summary: "stream 완전히 닫힘", note: "밥도 FIN을 보내 두 방향이 모두 닫히면 스트림 1이 끝난다." },
+  { label: "flush 성공의 범위", summary: "local queue까지만", note: "poll_flush에 성공해도 앨리스의 대기열에서 명령을 밀어낸 것까지만 확인할 수 있다. 밥의 저장 여부와 내용은 애플리케이션 확인 응답과 CID, 요약값으로 검증한다." },
 ] as const;
 
 const RED = "#dc2626";
@@ -93,8 +93,8 @@ export default function FailureScopeViz() {
   return (
     <SceneShell
       eyebrow="실패 범위와 닫기"
-      title="RST는 한 줄을, GO_AWAY·I/O error는 연결 전체를 끊습니다"
-      description="빨간 테두리가 실패가 닿는 범위입니다. 뒤의 장면은 FIN의 한 방향 닫기와 flush 성공이 말해 주는 범위를 따로 보입니다."
+      title="RST는 한 스트림, GO_AWAY와 입출력 오류는 연결 전체에 영향을 준다"
+      description="빨간 테두리는 실패한 범위다. 뒤에서는 FIN으로 한 방향씩 닫는 과정과 flush가 확인해 주는 범위를 살펴본다."
       ariaLabel="RST와 GO_AWAY의 실패 범위, FIN half-close, flush와 receipt의 차이"
       scenes={SCENES}
       render={(active) => {

@@ -1,12 +1,12 @@
 import { useState } from "react";
 
 const pathStages = [
-  { title: "announcement", note: "CID·version·서명만 담고 file bytes는 넣지 않습니다." },
-  { title: "message ID", note: "기본 source+sequence ID로 local duplicate를 막습니다." },
-  { title: "initial publish", note: "기본 flood publish는 eligible subscriber에 full message를 enqueue합니다." },
-  { title: "IHAVE", note: "Heartbeat가 mesh 밖 peer에 최근 message ID를 알립니다." },
-  { title: "IWANT", note: "Bob은 없는 ID만 요청하고 cache가 남아 있으면 full message를 받습니다." },
-  { title: "fetch + verify", note: "별도 protocol로 file을 받고 CID를 다시 계산합니다." },
+  { title: "공지", note: "CID와 버전, 시각, 서명을 담는다. 파일의 바이트는 따로 전송한다." },
+  { title: "메시지 ID", note: "기본값은 발신자와 일련번호를 합친 값이다. 같은 ID를 중복 처리하지 않는다." },
+  { title: "첫 발행", note: "기본 설정에서는 조건에 맞는 구독자들의 대기열에 공지 본문을 넣는다." },
+  { title: "IHAVE", note: "정기 점검에서 메시 밖의 이웃에게 최근 공지의 ID를 알린다." },
+  { title: "IWANT", note: "밥이 모르는 ID만 요청한다. 캐시에 남아 있으면 공지 본문을 받는다." },
+  { title: "검증", note: "별도 프로토콜로 파일을 받은 뒤 CID를 다시 계산한다." },
 ] as const;
 
 export function GossipPathViz() {
@@ -16,7 +16,7 @@ export function GossipPathViz() {
     <figure data-viz="gossipsub-dual-path" className="not-prose my-8 min-w-0 overflow-hidden rounded-xl border border-border/70 bg-muted/15 p-3 sm:p-6">
       <figcaption>
         <p className="text-sm font-bold">Announcement 한 건이 Bob의 검증된 file로 이어지는 길</p>
-        <p className="mt-1 text-xs leading-5 text-muted-foreground">Message 전파와 content fetch를 한 성공으로 합치지 않고 여섯 단계로 나눕니다.</p>
+        <p className="mt-1 text-xs leading-5 text-muted-foreground">공지가 퍼지고 파일을 받아 확인하기까지 여섯 단계가 있다.</p>
       </figcaption>
       <div role="group" aria-label="GossipSub announcement 단계" className="mt-4 grid min-w-0 grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-6">
         {pathStages.map((stage, index) => (
@@ -54,18 +54,18 @@ export function GossipPathViz() {
         <rect x="90" y="272" width="600" height="24" rx="8" className="fill-background stroke-border" />
         <text x="390" y="288" textAnchor="middle" className="fill-foreground text-[10px]">{pathStages[active].note}</text>
       </svg>
-      <p className="mt-2 text-xs leading-5 text-muted-foreground">1~5는 announcement 전파입니다. 6번만 실제 payroll bytes와 content integrity를 다룹니다.</p>
+      <p className="mt-2 text-xs leading-5 text-muted-foreground">1~5는 공지를 전하는 과정이다. 6번에서 실제 보고서의 바이트를 받아 내용이 맞는지 확인한다.</p>
     </figure>
   );
 }
 
 const scoreStages = [
-  { label: "topic", value: "12 → 10", note: "cap 적용" },
-  { label: "app", value: "+2", note: "업무 정책" },
+  { label: "주제", value: "12 → 10", note: "상한 적용" },
+  { label: "앱", value: "+2", note: "업무 정책" },
   { label: "IP", value: "−3", note: "주소 밀집" },
-  { label: "behavior", value: "−1", note: "행동 감점" },
-  { label: "slow", value: "−1", note: "소비 지연" },
-  { label: "total", value: "7", note: "threshold 비교" },
+  { label: "행동", value: "−1", note: "행동 감점" },
+  { label: "지연", value: "−1", note: "처리 지연" },
+  { label: "합계", value: "7", note: "기준점 비교" },
 ] as const;
 
 export function ScoreViz() {
@@ -74,8 +74,8 @@ export function ScoreViz() {
   return (
     <figure data-viz="gossipsub-score" className="not-prose my-8 min-w-0 overflow-hidden rounded-xl border border-border/70 bg-muted/15 p-3 sm:p-6">
       <figcaption>
-        <p className="text-sm font-bold">Local score 장부: 항을 더한 뒤 threshold가 행동을 정합니다</p>
-        <p className="mt-1 text-xs leading-5 text-muted-foreground">아래 숫자는 계산 설명용입니다. Library default score가 아닙니다.</p>
+        <p className="text-sm font-bold">이웃의 점수를 계산한 뒤 동작마다 기준점과 비교한다</p>
+        <p className="mt-1 text-xs leading-5 text-muted-foreground">숫자는 계산 예시로 정한 값이다. 라이브러리의 기본 점수는 아니다.</p>
       </figcaption>
       <div role="group" aria-label="Peer score 계산 단계" className="mt-4 grid min-w-0 grid-cols-3 gap-1.5 sm:grid-cols-6">
         {scoreStages.map((stage, index) => (

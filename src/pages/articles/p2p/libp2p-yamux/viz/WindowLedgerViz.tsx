@@ -17,11 +17,11 @@ const STATES = [
 ] as const;
 
 const SCENES = [
-  { label: "처음", summary: "남은 창 256 KiB", note: "각 stream은 처음 256 KiB의 receive window(상대가 더 보내도 되는 byte 한도)를 갖습니다. 아직 아무것도 오지 않았습니다." },
-  { label: "200 KiB 도착", summary: "남은 창 56 · 후보 0", note: "200 KiB가 도착하면 남은 창은 56 KiB입니다. 200 KiB가 모두 application buffer에 남아 있으므로 소비된 양은 0이고 돌려줄 credit도 0입니다." },
-  { label: "72 KiB 읽음", summary: "후보 72 < 문턱 128", note: "Application이 72 KiB를 읽어 buffer에 128 KiB가 남습니다. 후보 (256 − 56) − 128 = 72 KiB가 최대 창의 절반 128 KiB보다 작아 아직 WINDOW_UPDATE를 보내지 않습니다." },
-  { label: "64 KiB 더 읽음", summary: "후보 136 ≥ 128 → UPDATE", note: "누적 136 KiB를 읽어 buffer에 64 KiB가 남습니다. 후보 (256 − 56) − 64 = 136 KiB가 문턱을 넘어 Bob은 WINDOW_UPDATE 136 KiB를 보냅니다." },
-  { label: "update 뒤", summary: "56 + 136 = 192 KiB", note: "Alice가 보낼 수 있는 한도는 56 + 136 = 192 KiB로 늘어납니다. 아직 읽지 않은 64 KiB는 읽기 전까지 credit로 돌아오지 않습니다." },
+  { label: "처음", summary: "남은 창 256 KiB", note: "처음에는 스트림마다 256 KiB의 수신 창이 있다. 상대가 그만큼 보낼 수 있다는 뜻이다. 아직 도착한 데이터는 없다." },
+  { label: "200 KiB 도착", summary: "남은 창 56 · 후보 0", note: "200 KiB가 도착하면 창은 56 KiB 남는다. 200 KiB가 전부 버퍼에 있으므로 읽은 양도 돌려줄 양도 0이다." },
+  { label: "72 KiB 읽음", summary: "후보 72 < 문턱 128", note: "72 KiB를 읽으면 버퍼에 128 KiB가 남는다. 후보 (256 − 56) − 128 = 72 KiB가 최대 창의 절반인 128 KiB보다 작아 아직 WINDOW_UPDATE를 보내지 않는다." },
+  { label: "64 KiB 더 읽음", summary: "후보 136 ≥ 128 → UPDATE", note: "밥이 모두 136 KiB를 읽어 버퍼에 64 KiB가 남았다. 후보 (256 − 56) − 64 = 136 KiB가 기준을 넘어 WINDOW_UPDATE로 136 KiB를 알린다." },
+  { label: "update 뒤", summary: "56 + 136 = 192 KiB", note: "앨리스가 더 보낼 수 있는 양이 56 + 136 = 192 KiB로 늘어난다. 버퍼의 64 KiB는 밥이 읽을 때까지 한도에 더하지 않는다." },
 ] as const;
 
 const COLORS = { read: "#16a34a", buffered: "#d97706", remain: "#2563eb" };
@@ -69,7 +69,7 @@ function Ledger({ active }: { active: number }) {
         <span className="absolute right-0">256</span>
       </div>
       <p className="mt-2 font-mono text-xs">
-        {active === 4 ? "UPDATE를 보낸 뒤 장부를 새로 셉니다" : `U = (256 − ${state.remain}) − ${state.buffered} = ${candidate} KiB → ${sends ? "WINDOW_UPDATE 보냄" : "보내지 않음"}`}
+        {active === 4 ? "UPDATE를 보낸 뒤 남은 창을 다시 센다" : `U = (256 − ${state.remain}) − ${state.buffered} = ${candidate} KiB → ${sends ? "WINDOW_UPDATE 보냄" : "보내지 않음"}`}
       </p>
     </div>
   );
@@ -79,8 +79,8 @@ export default function WindowLedgerViz() {
   return (
     <SceneShell
       eyebrow="stream 1 credit 장부"
-      title="도착한 양이 아니라 읽은 양이 문턱을 넘어야 credit가 돌아갑니다"
-      description="위 막대는 stream 1의 256 KiB 최대 창, 아래 막대는 지금 돌려줄 수 있는 credit 후보입니다. 숫자 단위는 KiB이고 RTT 기반 자동 확대는 제외했습니다."
+      title="최대 창의 절반 이상을 읽어야 한도를 늘린다"
+      description="위 막대는 스트림 1의 최대 창 256 KiB이고, 아래는 갱신으로 돌려줄 양이다. 단위는 KiB다. 왕복 시간에 따른 자동 확대는 제외했다."
       ariaLabel="stream 1 receive window의 읽음, buffer, 남은 창과 WINDOW_UPDATE 문턱"
       scenes={SCENES}
       render={(active) => <Ledger active={active} />}

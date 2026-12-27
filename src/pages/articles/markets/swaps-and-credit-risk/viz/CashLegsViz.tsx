@@ -10,10 +10,10 @@ const GREEN = "#16a34a";
 const GRAY = "#64748b";
 
 const SCENES = [
-  { label: "은행에 내는 이자", summary: "10억 원 × 6% = 6000만 원", arrows: "loan", bank: "6000만 냄", swap: "—", net: "—", note: "대출 원금 10억 원, 해당 1년의 대출 이자율 6%입니다. 대출 가산금리는 없다고 봅니다." },
-  { label: "교환 계약의 두 지급", summary: "4000만 원 내고 6000만 원 받음", arrows: "gross", bank: "6000만 냄", swap: "4000만 냄 · 6000만 받음", net: "—", note: "같은 10억 원에 대해 회사는 4%를 지급하고 6%를 받습니다. 날짜와 계산 기간이 같다는 가정입니다." },
-  { label: "차액만 남깁니다", summary: "6000만 − 4000만 = 2000만 원", arrows: "net", bank: "6000만 냄", swap: "2000만 순수취", net: "—", note: "같은 날 오가는 두 금액을 합치면 교환 상대가 회사에 2000만 원을 주는 셈입니다. 순수취는 받을 돈에서 낼 돈을 뺀 금액입니다." },
-  { label: "회사에 남는 부담", summary: "6000만 − 2000만 = 4000만 원", arrows: "net", bank: "6000만 냄", swap: "2000만 순수취", net: "4000만 순지출", note: "합친 순지출은 4000만 원입니다. 10억 원은 이자를 계산하는 기준이라, 10억 원을 다시 받지 않아도 이 계산은 성립합니다." },
+  { label: "은행에 내는 이자", summary: "10억 원 × 6% = 6000만 원", arrows: "loan", bank: "6000만 냄", swap: "—", net: "—", note: "대출 원금 10억 원, 해당 1년의 대출 이자율 6%이다. 대출 가산금리는 없다고 본다." },
+  { label: "교환 계약의 두 지급", summary: "4000만 원 내고 6000만 원 받음", arrows: "gross", bank: "6000만 냄", swap: "4000만 냄 · 6000만 받음", net: "—", note: "같은 10억 원에 대해 회사는 4%를 지급하고 6%를 받는다. 날짜와 계산 기간이 같다는 가정이다." },
+  { label: "차액만 남긴다", summary: "6000만 − 4000만 = 2000만 원", arrows: "net", bank: "6000만 냄", swap: "2000만 순수취", net: "—", note: "같은 날 오가는 두 금액을 합치면 교환 상대가 회사에 2000만 원을 주는 셈이다. 순수취는 받을 돈에서 낼 돈을 뺀 금액이다." },
+  { label: "회사에 남는 부담", summary: "6000만 − 2000만 = 4000만 원", arrows: "net", bank: "6000만 냄", swap: "2000만 순수취", net: "4000만 순지출", note: "합친 순지출은 4000만 원이다. 10억 원은 이자를 계산하는 기준이라, 10억 원을 다시 받지 않아도 이 계산은 성립한다." },
 ] as const;
 
 function Actor({ x, name, sub }: { x: number; name: string; sub: string }) {
@@ -56,8 +56,8 @@ export default function CashLegsViz() {
   return (
     <SceneShell
       eyebrow="현금 경로"
-      title="회사는 은행에 내고, 교환 상대와는 차액을 주고받습니다"
-      description="(가정) 화살표는 돈이 가는 방향이고, 금액은 1년 치 설명용 숫자입니다."
+      title="은행 이자를 낸 뒤 회사는 스왑에서 얼마를 받을까?"
+      description="(가정) 화살표는 돈이 가는 방향이고, 금액은 1년 치 설명용 숫자이다."
       ariaLabel="회사, 은행, 교환 상대 사이의 이자 지급과 순지출 계산"
       scenes={SCENES}
       render={(active) => {
@@ -77,7 +77,7 @@ export default function CashLegsViz() {
               )}
               {s.arrows === "net" && <Arrow x1={282} x2={218} y={60} color={GREEN} label="2000만" />}
               <text x={180} y={116} textAnchor="middle" fontSize={11} fill={GRAY}>
-                화살표는 이자뿐입니다. 10억 원은 이자 계산의 기준입니다
+                화살표는 이자뿐이다. 10억 원은 이자 계산의 기준이다
               </text>
             </svg>
             <dl className="mt-3 grid grid-cols-3 gap-2">

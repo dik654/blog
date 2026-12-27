@@ -9,11 +9,11 @@ import SceneShell from "./SceneShell";
 type NodeId = "recv" | "strict" | "auto" | "wait" | "app" | "accept" | "reject" | "ignore" | "late";
 
 const SCENES = [
-  { label: "validate_messages = false (기본)", summary: "Strict 통과 → 자동 forward", path: ["recv", "strict", "auto"] as readonly NodeId[], note: "별도로 켜지 않으면 author·sequence number·signature 같은 wire 조건만 통과해도 local event로 전달되고 mesh로 자동 forward됩니다. 이미 forward된 message는 뒤에서 회수할 수 없습니다." },
-  { label: "manual · Accept", summary: "대기 → 검사 통과 → forward", path: ["recv", "strict", "wait", "app", "accept"] as readonly NodeId[], note: "Manual application validation을 켜면 message는 memcache에서 기다립니다. Payroll schema, publisher authorization, timestamp, application signature, CID 형식을 검사한 뒤 Accept하면 forward합니다." },
-  { label: "manual · Reject", summary: "cache 삭제 + invalid delivery penalty", path: ["recv", "strict", "wait", "app", "reject"] as readonly NodeId[], note: "Reject는 cache에서 지우고 invalid delivery penalty를 적용합니다. forward하지 않습니다." },
-  { label: "manual · Ignore", summary: "cache 삭제 · penalty 없음", path: ["recv", "strict", "wait", "app", "ignore"] as readonly NodeId[], note: "Ignore도 cache에서 지우고 forward하지 않지만 invalid delivery penalty는 적용하지 않습니다." },
-  { label: "manual · 너무 늦은 보고", summary: "cache에 없음 → false · forward 못함", path: ["recv", "strict", "wait", "app", "late"] as readonly NodeId[], note: "결과를 너무 늦게 보고해 message가 이미 cache에 없으면 함수는 false를 반환하고 forward하지 못합니다." },
+  { label: "validate_messages = false (기본)", summary: "Strict 통과 → 자동 forward", path: ["recv", "strict", "auto"] as readonly NodeId[], note: "기본 설정에서는 작성자, 일련번호, 서명 등 전송 조건을 통과하면 애플리케이션에 알리고 메시로 자동 전달한다. 이미 전달된 공지는 회수할 수 없다." },
+  { label: "manual · Accept", summary: "대기 → 검사 통과 → forward", path: ["recv", "strict", "wait", "app", "accept"] as readonly NodeId[], note: "수동 검증을 켜면 공지가 캐시에서 기다린다. 보고서 형식과 발행 권한, 시각, 애플리케이션 서명과 CID 형식을 확인하고 Accept를 보내야 전달한다." },
+  { label: "manual · Reject", summary: "cache 삭제 + invalid delivery penalty", path: ["recv", "strict", "wait", "app", "reject"] as readonly NodeId[], note: "Reject는 공지를 캐시에서 지우고 전달하지 않는다. 유효하지 않은 전달로 감점한다." },
+  { label: "manual · Ignore", summary: "cache 삭제 · penalty 없음", path: ["recv", "strict", "wait", "app", "ignore"] as readonly NodeId[], note: "Ignore는 캐시에서 지우고 전달하지 않되 유효하지 않은 전달로 감점하지는 않는다." },
+  { label: "manual · 너무 늦은 보고", summary: "cache에 없음 → false · forward 못함", path: ["recv", "strict", "wait", "app", "late"] as readonly NodeId[], note: "결과를 늦게 알려 공지가 캐시에서 사라지면 함수가 false를 돌려주고 전달하지 못한다." },
 ] as const;
 
 function Node({ id, path, title, sub, tone = "neutral" }: { id: NodeId; path: readonly NodeId[]; title: string; sub?: string; tone?: "neutral" | "good" | "bad" | "soft" }) {
@@ -39,7 +39,7 @@ export default function ValidationBranchViz() {
     <SceneShell
       eyebrow="두 개의 검사 문"
       title="Strict 검사를 통과한 message가 forward되기까지의 갈림길"
-      description="위에서 아래로 message가 지나는 순서입니다. 진한 테두리가 이번 장면의 경로이고 점선은 지나지 않는 칸입니다. validate_messages는 application 검사를 기다릴지 정하는 설정입니다."
+      description="공지는 위에서 아래로 진행한다. 진한 테두리는 이번 경로이고 점선은 지나지 않은 칸이다. validate_messages로 애플리케이션 검사를 기다릴지 정한다."
       ariaLabel="validate_messages 설정과 Accept·Reject·Ignore·늦은 보고에 따른 forward 여부"
       scenes={SCENES}
       render={(active) => {

@@ -4,23 +4,23 @@ import StepViz from "@/components/ui/step-viz";
 const PIPELINE_STEPS = [
   {
     label: "후보 주소는 peer queue에만 넣음",
-    body: "Tracker·DHT의 IP:port는 아직 연결도, 올바른 byte도 아닙니다.",
+    body: "트래커와 DHT에서 얻은 주소로 연결해 보고 받은 바이트도 확인해야 한다.",
   },
   {
     label: "Handshake·bitfield·unchoke를 통과",
-    body: "같은 info_hash이고 필요한 piece를 가졌으며 request를 받을 수 있는 live peer가 됩니다.",
+    body: "info_hash가 같고 필요한 조각을 가진 피어에게서 전송을 허용받으면 요청할 수 있다.",
   },
   {
     label: "PieceTracker가 piece 1의 owner를 정함",
-    body: "아주 느린 owner의 10× steal, Streaming 우선 piece, 일반 queue, 느린 owner의 3× steal 순으로 한 peer에게 piece를 예약합니다.",
+    body: "평균의 10배 이상 지난 조각을 먼저 살핀다. 다음으로 스트림이 곧 읽을 조각과 일반 대기열을 보고 그래도 없으면 3배 기준을 적용한다.",
   },
   {
     label: "16 KiB chunk를 disk에 쓰고 piece를 완성",
-    body: "Chunk가 모두 와도 아직 HAVE가 아닙니다. In-flight에서 빼고 storage의 piece byte를 hash합니다.",
+    body: "블록을 다 받아도 바로 보유 상태가 되지는 않는다. 진행 목록에서 뺀 뒤 저장소에서 읽은 한 조각의 해시를 구한다.",
   },
   {
     label: "Hash가 맞으면 stream을 깨우고 HAVE 전송",
-    body: "Mismatch면 piece를 queue로 되돌리고 현재 peer를 끊습니다. 검증된 byte만 다음 경계로 갑니다.",
+    body: "해시가 다르면 조각을 대기열로 돌리고 현재 피어와 연결을 끊는다. 확인한 바이트만 읽을 수 있다.",
   },
 ] as const;
 
@@ -44,7 +44,7 @@ export function RqbitPipelineViz() {
             </marker>
           </defs>
           <text x="285" y="23" textAnchor="middle" fontSize="12" fontWeight="700" fill="currentColor">
-            rqbit 9.0.1 · 700 KiB torrent의 piece 1을 따라갑니다
+            rqbit 9.0.1 · 700 KiB 토렌트의 1번 조각
           </text>
           {NODES.slice(0, -1).map((node, index) => (
             <motion.line
@@ -97,15 +97,15 @@ export function RqbitPipelineViz() {
 const RANGE_STEPS = [
   {
     label: "400 KiB에서 200 KiB를 읽고 싶음",
-    body: "마지막 포함 byte는 599 KiB입니다. End-exclusive 600을 그대로 나누면 경계 오류가 생깁니다.",
+    body: "600 KiB 직전의 바이트는 위치 614,399에 있다. 끝 위치를 그대로 나누면 조각 경계에서 하나를 더 셀 수 있다.",
   },
   {
     label: "Piece 1은 준비됐지만 piece 2는 없음",
-    body: "FileStream은 piece 1의 요청 범위만 읽고, 다음 poll에서는 waker를 등록한 뒤 Pending을 반환합니다.",
+    body: "FileStream은 1번 조각에서 요청한 112 KiB를 먼저 읽는다. 다음 읽기 때 깨울 대상을 등록하고 Pending을 돌려준다.",
   },
   {
     label: "Piece 2 hash 성공이 stream을 깨움",
-    body: "on_piece_completed가 waker를 깨우면 다시 poll하고, storage에서 나머지 byte를 읽어 200 KiB를 완성합니다.",
+    body: "on_piece_completed가 스트림을 깨운다. 다시 읽기를 요청해 남은 88 KiB를 받으면 총 200 KiB를 채운다.",
   },
 ] as const;
 
@@ -117,9 +117,9 @@ export function RqbitRangeViz() {
         <svg viewBox="0 0 570 235" role="img" aria-label="rqbit range stream이 검증된 piece를 기다리는 과정">
           <text x="28" y="25" fontSize="12" fontWeight="700" fill="currentColor">파일 byte 좌표 · 요청 [400, 600) KiB</text>
           {[
-            { x: 28, w: 170, label: "piece 0", range: "0–255", need: false },
-            { x: 202, w: 170, label: "piece 1", range: "256–511", need: true },
-            { x: 376, w: 166, label: "piece 2", range: "512–699", need: true },
+            { x: 28, w: 184, label: "piece 0", range: "[0, 256)", need: false },
+            { x: 216, w: 184, label: "piece 1", range: "[256, 512)", need: true },
+            { x: 404, w: 138, label: "piece 2", range: "[512, 700)", need: true },
           ].map((piece, index) => {
             const ready = index === 1 || (index === 2 && step === 2);
             const color = !piece.need ? "#64748b" : ready ? "#059669" : "#d97706";
@@ -132,18 +132,18 @@ export function RqbitRangeViz() {
             );
           })}
           <motion.rect
-            x="298"
+            x="322"
             y="119"
-            width="166"
+            width="146"
             height="12"
             rx="6"
             fill="#4f46e5"
             initial={false}
             animate={{ opacity: step === 0 ? 0.4 : 0.9, scaleX: step === 1 ? 0.56 : 1 }}
             transition={{ duration: reduced ? 0 : 0.25 }}
-            style={{ transformOrigin: "298px 125px" }}
+            style={{ transformOrigin: "322px 125px" }}
           />
-          <text x="381" y="148" textAnchor="middle" fontSize="10" fill="#4f46e5">요청 byte 400–599 KiB</text>
+          <text x="395" y="148" textAnchor="middle" fontSize="10" fill="#4f46e5">요청 구간 [400, 600) KiB</text>
           <rect x="28" y="169" width="514" height="42" rx="10" fill="var(--muted)" opacity="0.58" />
           <text x="44" y="187" fontSize="10" fontWeight="700" fill={step === 1 ? "#d97706" : "#059669"}>{step === 1 ? "Poll::Pending" : step === 2 ? "Wake → Poll::Ready" : "필요 pieces 계산"}</text>
           <text x="44" y="202" fontSize="10.5" fill="currentColor">

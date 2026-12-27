@@ -19,9 +19,9 @@ const RIGHT = ring(RIGHT_X);
 const PAIRS = LEFT.flatMap((_, a) => LEFT.flatMap((__, b) => (a < b ? [[a, b] as const] : [])));
 
 const SCENES = [
-  { label: "모두가 서로 계약", summary: "6 × 5 ÷ 2 = 15개", focus: "left", note: "한 사람에게서 다른 다섯 사람으로 선이 5개 나갑니다. 6 × 5 = 30이지만 선 하나를 양쪽 끝의 두 사람이 함께 세었으므로 2로 나눠 15개입니다." },
-  { label: "가운데 한 사람을 더 둠", summary: "6명 + 관리자 1명 → 6개", focus: "right", note: "일곱째 사람인 관리자를 가운데 두고 여섯 사람이 그 사람과만 계약하면 선은 6개입니다. 사람은 한 명 늘었습니다." },
-  { label: "두 숫자에 들어 있는 가정", summary: "증명이 아니라 가정의 계산", focus: "both", note: "15에는 모든 사람 쌍이 계약한다는 가정이, 6에는 관리자를 한 명 더 둔다는 가정이 들어 있습니다. 그래서 15와 6의 차이만으로 회사의 존재를 증명할 수는 없습니다." },
+  { label: "모두가 서로 계약", summary: "6 × 5 ÷ 2 = 15개", focus: "left", note: "한 사람과 다른 다섯 사람을 잇는 선은 5개다. 여섯 명이면 6 × 5 = 30이다. 선 하나를 양쪽 끝에서 두 번 셌으므로 2로 나누면 15개가 남는다." },
+  { label: "가운데 한 사람을 더 둠", summary: "6명 + 관리자 1명 → 6개", focus: "right", note: "일곱째 사람인 관리자를 가운데 두고 여섯 사람이 관리자와만 계약하면 선이 6개다. 대신 사람이 한 명 늘었다." },
+  { label: "두 숫자에 들어 있는 가정", summary: "증명이 아니라 가정의 계산", focus: "both", note: "15는 모든 사람이 서로 계약한다고 가정한 수다. 6은 관리자를 한 명 더 둔 예다. 두 가정이 다르므로 15와 6의 차이만으로 회사가 왜 존재하는지 증명할 수 없다." },
 ] as const;
 
 function Node({ x, y, label }: { x: number; y: number; label: string }) {
@@ -38,7 +38,7 @@ export default function ContractCountViz() {
     <SceneShell
       eyebrow="계약 수 세기"
       title="모두가 서로 계약하면 15개, 가운데 한 사람을 더 두면 6개"
-      description="선 하나가 계약 하나입니다. 본문이 말하는 그림을 그대로 그린 것이며 회사의 존재를 증명하는 그림은 아닙니다."
+      description="선 하나는 계약 하나다. 본문의 가정을 그려 본 예다. 회사가 존재하는 이유를 증명하는 그림은 아니다."
       ariaLabel="여섯 사람의 쌍별 계약 15개와 관리자를 둔 계약 6개 비교"
       scenes={SCENES}
       render={(active) => {

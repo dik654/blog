@@ -9,27 +9,27 @@ const SCENES = [
   {
     label: "번호표 정하기",
     summary: "Alice 홀수 · Bob 짝수",
-    note: "Client인 Alice는 홀수 stream ID, server인 Bob은 짝수 ID를 씁니다. 이 글의 payroll 요청은 stream 1, 작은 receipt는 stream 3입니다.",
+    note: "클라이언트인 앨리스는 홀수, 서버인 밥은 짝수 번호로 스트림을 연다. 앨리스가 연 스트림 1에는 보고서 요청을, 스트림 3에는 작은 확인 응답을 싣는다.",
   },
   {
     label: "SYN을 첫 frame에 붙임",
     summary: "ACK 전에 request 출발",
-    note: "SYN은 '이 번호로 새 stream을 연다'는 표시입니다. Alice는 stream 1의 첫 DATA(또는 WINDOW_UPDATE)에 SYN을 붙이고, ACK를 기다리지 않고 request bytes를 함께 보낼 수 있습니다.",
+    note: "SYN은 이 번호로 새 스트림을 연다는 표시다. 앨리스는 스트림 1의 첫 DATA 또는 WINDOW_UPDATE에 SYN을 붙인다. DATA라면 ACK를 기다리지 않고 요청도 함께 보낼 수 있다.",
   },
   {
     label: "갈래 A · Bob이 ACK",
     summary: "stream 1 열림",
-    note: "ACK는 Bob이 stream 1을 보았다는 답입니다. Alice의 request는 이 ACK보다 먼저 출발해 있었습니다.",
+    note: "밥은 스트림 1을 확인했다는 뜻으로 ACK를 보낸다. 앨리스의 요청은 이 응답보다 먼저 출발했다.",
   },
   {
     label: "갈래 B · Bob이 RST",
     summary: "이미 보낸 request 거절",
-    note: "RST는 그 stream을 거절하거나 끊는 표시입니다. request가 이미 떠난 뒤 RST가 돌아올 수 있으므로, 빠른 대신 이 경우를 application이 처리해야 합니다.",
+    note: "RST는 해당 스트림을 거절하거나 끊는 표시다. 바로 보내면 빠르지만 이미 요청을 보낸 뒤에도 RST를 받을 수 있다. 애플리케이션은 이 경우를 처리해야 한다.",
   },
   {
     label: "ACK 없는 open이 256개",
     summary: "다음 open → Pending",
-    note: "현재 rust-yamux는 ACK를 아직 못 받은 outbound stream이 256개에 이르면 새 open을 Pending(바로 열지 않고 대기)으로 둡니다. 전체 동시 stream 기본 상한 512개는 이와 다른 장부입니다.",
+    note: "ACK를 기다리는 송신 스트림이 256개면 이 버전의 rust-yamux는 새 요청을 대기(Pending) 상태로 둔다. 동시에 유지할 전체 스트림 수는 기본 512개까지다.",
   },
 ] as const;
 
@@ -127,8 +127,8 @@ export default function StreamOpenViz() {
   return (
     <SceneShell
       eyebrow="stream open"
-      title="SYN과 request가 함께 떠나고, 답은 ACK나 RST로 돌아옵니다"
-      description="왼쪽 세로선이 Alice, 오른쪽이 Bob입니다. 화살표 하나가 같은 연결 위로 가는 frame 하나입니다."
+      title="SYN과 요청을 함께 보내고 ACK나 RST로 답을 받는다"
+      description="왼쪽 세로선이 앨리스, 오른쪽이 밥이다. 화살표 하나는 같은 연결을 지나는 프레임 하나다."
       ariaLabel="Yamux stream ID 규칙, SYN과 ACK·RST 교환, 256개 ACK 대기 제한"
       scenes={SCENES}
       render={(active) => {

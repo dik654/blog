@@ -1,3 +1,4 @@
+import { FIRMS_ARTICLE_FLOW } from "./firms-articles.ts";
 import { MARKETS_ARTICLE_FLOW } from "./markets-articles.ts";
 import { MACRO_ARTICLE_FLOW } from "./macro-articles.ts";
 import { P2P_ARTICLE_FLOW } from "./p2p-articles.ts";
@@ -43,4 +44,5 @@ export const ARTICLE_FLOWS: Readonly<Record<string, Readonly<Record<string, Arti
   "economic-history": ECONOMIC_HISTORY_ARTICLE_FLOW,
   macro: MACRO_ARTICLE_FLOW,
   markets: MARKETS_ARTICLE_FLOW,
+  firms: FIRMS_ARTICLE_FLOW,
 };

@@ -31,7 +31,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "기준이 같을 때",
     summary: "6 − 6 + 4 = 4%",
-    note: "3절의 가정입니다. 대출 6%가 전부 교환에서 받는 기준과 같으면 받은 6%가 낸 6%를 지우고 고정 4%만 남습니다.",
+    note: "3절의 가정이다. 대출 6%가 전부 교환에서 받는 기준과 같으면 받은 6%가 낸 6%를 지우고 고정 4%만 남는다.",
     columns: [
       { title: "은행에 냄", sub: "대출", parts: [{ value: 6, color: BLUE, label: "기준 6%", faded: true }] },
       { title: "교환에서 받음", sub: "변동", parts: [{ value: 6, color: GREEN, label: "기준 6%", faded: true }] },
@@ -42,7 +42,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "6% 안에 신용 1%가 있을 때",
     summary: "기준 5% + 신용 1%",
-    note: "대출 6% 안에 회사의 신용 때문에 추가된 1%가 있다고 합시다. 교환 계약에서는 기준 5%만 받습니다. 받는 칸이 낸 칸보다 1%만큼 낮습니다.",
+    note: "대출 6% 안에 회사의 신용 때문에 추가된 1%가 있다고 하자. 교환 계약에서는 기준 5%만 받는다. 받는 칸이 낸 칸보다 1%만큼 낮다.",
     columns: [
       { title: "은행에 냄", sub: "대출", parts: [{ value: 5, color: BLUE, label: "기준 5%" }, { value: 1, color: RED, label: "신용 1%" }] },
       { title: "교환에서 받음", sub: "변동", parts: [{ value: 5, color: GREEN, label: "기준 5%" }] },
@@ -53,7 +53,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "지워지는 것과 남는 것",
     summary: "4% + 1% = 5%",
-    note: "기준 5%끼리만 지워집니다. 고정 4% 외에 1%가 남아 10억 원이면 5000만 원입니다. 똑같이 변하는 이자라고 부르는 것만으로 상쇄가 성립하지 않습니다.",
+    note: "기준 5%끼리만 지워진다. 고정 4% 외에 1%가 남아 10억 원이면 5000만 원이다. 똑같이 변하는 이자라고 부르는 것만으로 상쇄가 성립하지 않는다.",
     columns: [
       { title: "은행에 냄", sub: "대출", parts: [{ value: 5, color: BLUE, label: "기준 5%", faded: true }, { value: 1, color: RED, label: "신용 1%" }] },
       { title: "교환에서 받음", sub: "변동", parts: [{ value: 5, color: GREEN, label: "기준 5%", faded: true }] },
@@ -71,8 +71,8 @@ export default function BasisResidualViz() {
   return (
     <SceneShell
       eyebrow="상쇄되는 부분"
-      title="같은 기준끼리만 지워지고, 신용 때문에 붙은 1%는 남습니다"
-      description="(가정) 막대의 높이가 이자율입니다. 옅게 칠하고 점선으로 두른 칸이 서로 지워지는 부분입니다."
+      title="스왑으로 상쇄해도 가산금리 1%가 남는 이유"
+      description="(가정) 막대의 높이가 이자율이다. 옅게 칠하고 점선으로 두른 칸이 서로 지워지는 부분이다."
       ariaLabel="대출 이자, 교환 수취, 고정 지급을 쌓아 남는 부담을 비교"
       scenes={SCENES}
       render={(active) => {

@@ -13,11 +13,11 @@ const REST = WRITE - FRAME_MAX; // 35,489
 const fmt = (n: number) => n.toLocaleString("en-US");
 
 const SCENES = [
-  { label: "frame 하나의 모양", summary: "2 bytes 길이 + ciphertext", note: "transport 단계의 message 하나는 앞 2 bytes에 뒤따르는 ciphertext 길이를 big-endian(큰 자리 byte 먼저)으로 적고, 그 뒤에 ciphertext를 붙입니다. 받는 쪽은 2 bytes를 먼저 읽어 몇 bytes를 더 읽을지 압니다." },
-  { label: "2 bytes가 셀 수 있는 최대", summary: `2^16 − 1 = ${fmt(WIRE_MAX)}`, note: `2 bytes는 16 bit라 부호 없는 정수로 0부터 ${fmt(WIRE_MAX)}까지 적을 수 있습니다. 그래서 ciphertext 한 덩어리의 wire 상한이 ${fmt(WIRE_MAX)} bytes입니다.` },
-  { label: "cleartext 상한은 더 작음", summary: `${fmt(WIRE_MAX)} − ${fmt(EXTRA)} = ${fmt(FRAME_MAX)}`, note: `rust-libp2p v0.57.1은 암호화 결과가 늘어날 몫으로 ${fmt(EXTRA)} bytes를 남겨 두고 한 frame의 cleartext를 ${fmt(FRAME_MAX)} bytes로 묶습니다. 이 여유는 이 source revision의 구현 선택이며 Noise spec의 보편 상수가 아닙니다.` },
-  { label: "큰 write는 나뉨", summary: `${fmt(WRITE)} → ${fmt(FRAME_MAX)} + ${fmt(REST)}`, note: `(가정) application이 ${fmt(WRITE)} bytes를 한 번에 쓰면 첫 frame에 ${fmt(FRAME_MAX)} bytes가 들어가고 남은 ${fmt(REST)} bytes는 다음 frame으로 갑니다. 각 frame은 다시 2 bytes 길이를 앞에 붙입니다.` },
-  { label: "검사에 걸리면", summary: "plaintext 없이 연결 종료", note: "길이가 상한을 넘거나, AEAD tag(암호문이 바뀌지 않았는지 확인하는 인증값) 검증에 실패하거나, 읽는 중에 예상하지 못한 EOF가 오면 fail-closed로 connection을 끝내고 plaintext를 상위로 넘기지 않습니다. 길이가 맞아도 tag가 틀리면 마찬가지입니다." },
+  { label: "frame 하나의 모양", summary: "2 bytes 길이 + ciphertext", note: "전송 단계에서는 암호문 앞에 2바이트 길이를 붙인다. 큰 자리 바이트부터 적는 빅엔디언 방식이다. 수신자는 이 두 바이트를 먼저 읽어 몇 바이트가 더 올지 확인한다." },
+  { label: "2 bytes가 셀 수 있는 최대", summary: `2^16 − 1 = ${fmt(WIRE_MAX)}`, note: `2바이트는 16비트다. 부호 없는 정수로 0부터 ${fmt(WIRE_MAX)}까지 적을 수 있다. 전송할 암호문 하나의 상한은 ${fmt(WIRE_MAX)}바이트다.` },
+  { label: "cleartext 상한은 더 작음", summary: `${fmt(WIRE_MAX)} − ${fmt(EXTRA)} = ${fmt(FRAME_MAX)}`, note: `rust-libp2p v0.57.1은 암호화로 길어질 몫으로 ${fmt(EXTRA)}바이트를 남겨 한 프레임에 평문을 최대 ${fmt(FRAME_MAX)}바이트까지 담는다. 이 구현이 정한 여유 공간이다. Noise의 모든 구현에 같은 수치를 적용하지는 않는다.` },
+  { label: "큰 write는 나뉨", summary: `${fmt(WRITE)} → ${fmt(FRAME_MAX)} + ${fmt(REST)}`, note: `애플리케이션이 ${fmt(WRITE)}바이트를 한 번에 쓴다고 하자. 첫 프레임에 ${fmt(FRAME_MAX)}바이트, 다음 프레임에 ${fmt(REST)}바이트가 들어간다. 프레임마다 앞에 2바이트로 길이를 적는다.` },
+  { label: "검사에 걸리면", summary: "plaintext 없이 연결 종료", note: "길이가 한도를 넘거나, 암호문의 변경 여부를 알려 주는 AEAD 태그 검증이 실패하거나, 읽는 중에 예상 밖의 EOF가 오면 연결을 닫고 평문을 넘기지 않는다. 길이가 맞더라도 태그가 틀리면 거부한다." },
 ] as const;
 
 const X0 = 16;
@@ -43,8 +43,8 @@ export default function FrameSplitViz() {
   return (
     <SceneShell
       eyebrow="transport framing"
-      title="2-byte 길이가 frame 크기를 묶고, 큰 write는 여러 frame으로 나뉩니다"
-      description="주황 칸이 2-byte 길이, 파란 막대가 ciphertext입니다. 막대 길이는 65,535 bytes를 전체 폭으로 둔 비율입니다(길이 칸만 읽기 쉽게 키웠습니다)."
+      title="2바이트 길이 한도를 넘는 데이터는 프레임을 나눠 보낸다"
+      description="주황 칸은 2바이트 길이, 파란 막대는 암호문이다. 막대의 전체 폭은 65,535바이트이고 길이 칸만 읽기 쉽게 키웠다."
       ariaLabel="Noise transport frame의 길이 prefix와 65,535, 64,511 상한, 큰 write의 분할"
       scenes={SCENES}
       render={(active) => (

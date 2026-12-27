@@ -11,21 +11,21 @@ const SCENES = [
   {
     label: "PortUse::New",
     summary: "새 local port로 connect",
-    note: "이 dial의 DialOpts::port_use가 New라면 listener port와 상관없는 새 local port로 Bob에게 connect합니다.",
+    note: "이번 연결에서 DialOpts::port_use가 New이면 수신 포트와 별개인 새 로컬 포트로 밥에게 연결한다.",
     steps: { reuse: "off", error: "off", retry: "off", fresh: "on" } as Record<string, StepState>,
     trace: { asked: "New", local: "새 port", fallback: "아니오" },
   },
   {
     label: "PortUse::Reuse · 재사용 성공",
     summary: "listener port로 connect",
-    note: "Reuse는 listener의 local port를 이 outbound dial에도 써 보라는 요청입니다. 이번에는 그 local address에 bind할 수 있어 같은 port로 connect합니다.",
+    note: "Reuse는 연결을 받을 때 쓰는 로컬 포트를 나가는 연결에도 써 보라는 요청이다. 이번에는 그 주소에 소켓을 묶고 같은 포트로 연결하는 데 성공했다.",
     steps: { reuse: "on", error: "off", retry: "off", fresh: "off" } as Record<string, StepState>,
     trace: { asked: "Reuse", local: "listener port", fallback: "아니오" },
   },
   {
     label: "PortUse::Reuse · 주소가 사라짐",
     summary: "AddrNotAvailable → 새 port로 한 번 재시도",
-    note: "재사용하려던 local address가 사라져 AddrNotAvailable이 나면 그 socket을 버리고 PortUse::New로 한 번 다시 dial합니다. 요청은 Reuse였지만 실제로는 새 port를 썼습니다.",
+    note: "재사용할 주소에 소켓을 묶은 뒤 connect에서 AddrNotAvailable이 나면 그 소켓을 버린다. PortUse::New로 한 번 더 시도한다. Reuse를 요청했지만 실제로는 새 포트를 썼다.",
     steps: { reuse: "on", error: "fail", retry: "on", fresh: "on" } as Record<string, StepState>,
     trace: { asked: "Reuse", local: "새 port", fallback: "예" },
   },
@@ -57,8 +57,8 @@ export default function PortReuseFallbackViz() {
   return (
     <TcpSceneShell
       eyebrow="요청과 실제"
-      title="Reuse를 요청해도 실제로는 새 port를 쓸 수 있습니다"
-      description="Alice가 Bob(203.0.113.7:4001)에게 거는 한 번의 dial입니다. 파란 칸이 실제로 지난 단계, 빨간 칸이 실패한 단계, 점선은 이번에 지나지 않은 단계입니다. 아래 줄은 trace에 남길 값입니다."
+      title="포트 재사용을 요청해도 새 포트를 쓸 수 있다"
+      description="앨리스가 밥(203.0.113.7:4001)에게 한 번 연결하는 과정이다. 파란 칸은 거친 단계, 빨간 칸은 실패한 단계, 점선은 거치지 않은 단계다. 아래 줄에는 연결을 추적할 때 기록할 값이 있다."
       ariaLabel="PortUse New, Reuse 성공, Reuse 실패 후 새 port 재시도 세 경우의 단계와 trace 값"
       scenes={SCENES}
       render={(active) => {

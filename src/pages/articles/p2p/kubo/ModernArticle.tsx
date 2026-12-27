@@ -1,3 +1,5 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { KUBO_ROUTE } from "./viz/sectionHeads.shorts";
 import { Link } from "react-router-dom";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import AlgorithmBlock from "@/components/ui/algorithm-block";
@@ -21,117 +23,85 @@ export default function ModernKuboArticle() {
     <article>
       <section id="overview" className="mb-16 scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          CID는 파일의 위치가 아니라, 받아야 할 bytes의 검증 기준입니다
+          밥이 CID A만 알고도 보고서를 받을 수 있을까?
         </h2>
+        <KuboReceiptViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
             <strong>
-              Kubo가 하는 일은 CID를 보고 곧바로 파일을 꺼내는 것이 아니라,
-              물어볼 peer를 찾고 block을 받은 뒤 CID로 확인하고 local 보존 여부를
-              정하는 것입니다.
+              Kubo는 블록을 요청할 상대를 찾고 받은 바이트가 CID와 맞는지 확인한 뒤 내 저장소에 계속 보관할지 정한다.
             </strong>
           </p>
           <p>
-            이 글에서는 한 사례만 끝까지 따라갑니다. Alice의 저장소에는
-            <code>payroll-report-v1</code>의 UnixFS DAG가 있습니다. Root block
-            <code>A</code>는 child block <code>B</code>와 <code>C</code>를
-            가리킵니다. Bob은 root CID <code>A</code>만 알고 있고 자신의 local
-            blockstore에는 세 block이 모두 없습니다.
+            앨리스(Alice)의 저장소에는 <code>payroll-report-v1</code>의 UnixFS 블록들이 연결된 구조(DAG)가 있다. 루트 블록 <code>A</code>가 자식 블록 <code>B</code>와 <code>C</code>를 가리킨다. 밥(Bob)은 루트 CID <code>A</code>만 알고 있다. 밥의 블록 저장소에는 세 블록이 하나도 없다.
           </p>
           <p>
-            Provider 탐색은 Bob에게 후보 <code>P1</code>과 <code>P2</code>를
-            돌려줍니다. <code>P1</code>의 광고는 오래되어 응답하지 않고,
-            <code>P2</code>가 Alice입니다. Bob은 같은 CID를 <code>P2</code>에
-            요청해 <code>A</code>를 받고, 그 안의 link를 읽은 뒤 <code>B</code>와
-            <code>C</code>도 반복해서 가져옵니다. 마지막으로 recursive pin을
-            걸어 local GC가 세 block을 지우지 않게 합니다.
+            밥이 제공자를 찾자 후보 <code>P1</code>과 <code>P2</code>가 나왔다. <code>P1</code>은 오래된 제공 기록만 남아 있고 답하지 않는다. <code>P2</code>는 앨리스다. 밥은 같은 CID를 P2에 요청해 <code>A</code>를 받는다. 그 안의 링크를 따라 <code>B</code>와 <code>C</code>도 같은 방법으로 가져온다. 마지막으로 A에 재귀 고정(recursive pin)을 걸어 밥의 저장소를 정리할 때 세 블록을 모두 남긴다.
           </p>
           <p>
-            이 경로에는 서로 바꿔 쓸 수 없는 네 가지 증거가 있습니다. CID는
-            bytes의 정체를, provider record는 물어볼 후보를, block receipt는
-            실제 수신을, pin은 이 저장소 안에서의 보존을 말합니다. 앞 단계가
-            성공했다고 뒤 단계까지 성공한 것으로 간주하면 stale 광고, partial
-            DAG, hash mismatch, GC 삭제를 구별할 수 없습니다.
+            이때 네 가지 기록을 구분해야 한다. CID는 원하는 바이트를, 제공자 기록은 물어볼 후보를 알려 준다. 수신 기록은 블록이 실제로 왔는지, 고정 표시는 이 저장소에서 계속 보존할지를 나타낸다. 구분해야 오래된 제공 정보와 누락된 블록, 해시 불일치, 저장소 정리(GC)로 인한 삭제를 가려낼 수 있다.
           </p>
           <p>
-            CID와 Merkle DAG 자체는
-            <Link to="/cs/p2p/content-addressing#overview"> content addressing</Link>
-            에서, 후보를 반복해 좁히는 원리는
-            <Link to="/cs/p2p/kademlia#overview"> Kademlia</Link>에서 다룹니다.
-            여기서는 Kubo v0.43.1이 그 사이를 어떻게 연결하는지만 봅니다.
+            CID와 머클 DAG는 <Link to="/cs/p2p/content-addressing#overview">내용 주소 지정</Link>에서, 후보를 반복해 좁히는 방법은 <Link to="/cs/p2p/kademlia#overview">Kademlia</Link>에서 다룬다. 여기서는 Kubo v0.43.1이 이 두 과정을 어떻게 잇는지 살펴본다.
           </p>
         </div>
 
-        <KuboReceiptViz />
       </section>
 
       <section id="routing-bitswap" className="mb-16 scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Provider 탐색은 후보를 만들고, retrieval은 검증할 block을 가져옵니다
+          첫 후보가 답하지 않으면 같은 CID로 다시 요청한다
         </h2>
+          <ShortExplainer spec={KUBO_ROUTE} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            Alice가 block을 local blockstore에 넣으면 provider subsystem에 해당
-            multihash의 제공 작업이 들어갈 수 있습니다. 하지만 v0.43.1의
-            <code>StartProviding</code>과 <code>ProvideOnce</code>는 작업을 provide
-            queue에 넣은 뒤 돌아오는 비동기 경로입니다.
+            앨리스가 저장소에 블록을 넣으면 해당 멀티해시의 제공 사실을 알리는 작업을 등록할 수 있다. v0.43.1에서 <code>StartProviding</code>과 <code>ProvideOnce</code>는 비동기 제공 경로를 쓸 때 작업을 대기열에 넣은 뒤 반환한다.
           </p>
           <p>
-            따라서 호출 성공은 “remote DHT 모두가 지금 광고를 받았다”는
-            영수증이 아닙니다. Provider가 닫혔거나 충분히 오래 offline이면 queue
-            등록 자체가 실패할 수도 있습니다.
+            호출이 성공해도 분산 해시 테이블(DHT)의 모든 노드가 소식을 받았는지는 알 수 없다. 제공 기능이 닫혔거나 오랫동안 오프라인이라면 대기열 등록부터 실패할 수 있다.
           </p>
           <p>
-            Bob 쪽에서 Kubo는 자체 provider query manager를 Bitswap client에
-            연결합니다. v0.43.1의 기본값은 provider search delay 1초, 최대
-            provider 결과 10개입니다. 이 숫자는 검색을 조절하는 설정값이지,
-            정확히 1초 안에 10명을 발견한다는 SLA가 아닙니다. 후보가 0명일 수도
-            있고, 첫 후보가 stale일 수도 있습니다.
+            밥의 Kubo는 자체 제공자 검색 관리자를 Bitswap 클라이언트에 연결한다. v0.43.1에서 제공자 검색 전 대기는 기본 1초이고 결과는 최대 10개다. 1초 안에 10명을 찾는다는 보장은 없다. 후보가 한 명도 없거나 첫 후보의 정보가 오래됐을 수 있다.
           </p>
           <p>
-            Block을 가져오는 길도 하나로 고정되지 않습니다. 설정에 따라 libp2p
-            Bitswap network와 HTTP Retrieval을 함께 구성할 수 있고, 둘 다 끄면
-            Kubo는 Bitswap을 초기화하지 않습니다. Transport가 무엇이든 release
-            기준은 같습니다. 요청한 CID와 받은 block bytes가 맞아야 하고, root
-            안의 link가 가리키는 child까지 모두 가져와야 완성된 DAG라고 말할 수
-            있습니다.
+            설정에 따라 libp2p의 Bitswap 네트워크와 HTTP로 블록을 받는 경로를 함께 쓸 수 있다. 두 경로를 모두 끄면 Kubo는 Bitswap을 초기화하지 못한다. 어떤 경로로 받아도 요청한 CID가 블록의 바이트와 일치해야 한다. 루트의 링크를 따라 자식 블록도 모두 받아야 DAG가 완성된다.
           </p>
         </div>
 
         <AlgorithmBlock
-          title="CID A 하나에서 검증된 A·B·C DAG를 만드는 요청 절차"
+          title="CID A에서 출발해 A와 B, C를 모두 검증하는 순서"
           input={[
-            "root=A, pending={A}, verified={}, provider 후보=P1(stale), P2(Alice)",
-            "local blockstore에는 A·B·C가 없음",
+            "루트는 A, 대기는 {A}, 검증 완료는 빈 집합, 제공 후보는 P1(오래된 기록)과 P2(앨리스)",
+            "내 블록 저장소에 A와 B, C가 없음",
           ]}
           steps={[
             {
               code: "cid = pending.pop(); local = blockstore.get(cid)",
-              note: "Local hit이면 network를 쓰지 않습니다. Miss는 CID invalid가 아니라 외부 retrieval의 시작 조건입니다.",
+              note: "내 저장소에 블록이 있으면 네트워크를 쓰지 않는다. 없으면 같은 CID를 다른 곳에 요청한다.",
             },
             {
               code: "if local is missing: candidates = findProviders(cid, boundedLimit)",
-              note: "Provider record는 질의 후보입니다. 현재 possession·응답 속도·정직성을 증명하지 않습니다.",
+              note: "제공자 기록은 물어볼 후보를 가리킨다. 현재 보유 여부와 응답 속도, 신뢰도는 알 수 없다.",
             },
             {
               code: "for peer in candidates: block = request(peer, cid, deadline)",
-              note: "P1 timeout은 이유를 기록하고 P2로 넘어갑니다. 같은 CID를 요청하며 timeout을 CID 오류로 바꾸지 않습니다.",
+              note: "P1의 시간 초과를 기록하고 P2에 같은 CID를 요청한다. 시간 초과와 CID 오류는 구별한다.",
             },
             {
               code: "if hash(block.bytes) != cid.multihash: reject(peer, mismatch)",
-              note: "Secure connection이나 HTTP 200은 content identity를 대신하지 않습니다. 불일치 bytes는 검증된 결과로 공개하지 않습니다.",
+              note: "보안 연결이 성공하거나 HTTP 200을 받아도 내용은 따로 확인한다. 일치하지 않는 바이트는 공개하지 않는다.",
             },
             {
               code: "blockstore.put(block); verified.add(cid); pending.add(block.links - verified)",
-              note: "A를 저장한 뒤 A가 가리키는 B·C를 새 pending으로 넣습니다. Root 한 개 수신과 전체 DAG 완성을 구분합니다.",
+              note: "A를 저장한 뒤 A가 가리키는 B와 C를 대기 목록에 더한다. 루트만 받아서는 DAG가 완성되지 않는다.",
             },
             {
               code: "when pending is empty: pinRecursive(A)",
-              note: "Pin은 local GC 보호입니다. Remote replica나 backup을 만들지는 않습니다.",
+              note: "고정한 블록은 내 저장소를 정리할 때 남긴다. 다른 노드에 복제하거나 백업하려면 별도 작업이 필요하다.",
             },
           ]}
-          repeatUntil="pending이 비거나, 모든 후보가 소진되거나, 취소·크기 제한·deadline에 도달할 때까지 CID별로 반복합니다."
-          output="verified={A,B,C}, complete DAG receipt, local recursive pin receipt"
+          repeatUntil="대기 목록이 비거나 후보를 모두 쓸 때까지 CID별로 반복한다. 취소되거나 크기 한도나 기한에 이르면 멈춘다."
+          output="검증한 {A,B,C}와 DAG 완성 기록, 내 저장소의 재귀 고정 결과"
         />
 
         <CitationBlock
@@ -142,14 +112,10 @@ export default function ModernKuboArticle() {
         >
           <div id="paper-kubo-routing-v0431" className="space-y-2 text-sm leading-6">
             <p>
-              <strong>확인한 구현:</strong> provider search delay 1초, 최대 provider
-              10개의 기본값, Kubo 전용 provider query manager, libp2p와 HTTP
-              Retrieval network 조합을 확인합니다.
+              <strong>확인한 구현</strong> 제공자 검색 대기 1초와 최대 10개라는 기본값, Kubo의 제공자 검색 관리자, libp2p와 HTTP를 함께 쓰는 방법을 확인한다.
             </p>
             <p>
-              <strong>근거 범위:</strong> Kubo가 retrieval 후보와 network를 어떻게
-              조립하는지에 한정합니다. 후보 수·검색 시간·download 성공률의 SLA는
-              아닙니다.
+              <strong>근거 범위</strong> Kubo에서 검색 후보와 통신 경로를 구성하는 방식이다. 후보의 수나 찾는 시간, 내려받기 성공률을 보장하지 않는다.
             </p>
           </div>
         </CitationBlock>
@@ -162,15 +128,10 @@ export default function ModernKuboArticle() {
         >
           <div id="paper-kubo-provider-v0431" className="space-y-2 text-sm leading-6">
             <p>
-              <strong>확인한 구현:</strong> <code>StartProviding</code>과
-              <code>ProvideOnce</code>가 key를 queue에 추가한 뒤 비동기로 실제
-              provide를 수행하며, closed·offline 상태에서 등록이 실패할 수 있음을
-              확인합니다.
+              <strong>확인한 구현</strong> <code>StartProviding</code>과 <code>ProvideOnce</code>는 키를 대기열에 넣고 비동기로 제공 사실을 알린다. 기능을 닫았거나 오프라인이면 등록부터 실패할 수 있다.
             </p>
             <p>
-              <strong>근거 범위:</strong> Local provide lifecycle입니다. Remote
-              routing table 반영 시각이나 영구적인 content availability를
-              보장하지 않습니다.
+              <strong>근거 범위</strong> 내 노드의 제공 작업을 다룬다. 다른 노드의 라우팅 표에 반영될 시점이나 파일의 영구적인 가용성은 보장하지 않는다.
             </p>
           </div>
         </CitationBlock>
@@ -178,90 +139,91 @@ export default function ModernKuboArticle() {
 
       <section id="pinning-gc" className="mb-16 scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Pin은 복제 명령이 아니라, local GC가 따라갈 보존 root입니다
+          재귀 고정을 풀면 블록을 바로 지울까?
         </h2>
+        <KuboGcViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            고정 사례의 blockstore를 <code>B={"{A,B,C,D,E}"}</code>라고
-            하겠습니다. Recursive pin <code>A</code>에서 <code>A→B,C</code>를
-            따라가고, MFS 또는 internal root가 <code>E</code>를 가리킵니다.
-            그러면 보호 집합은 <code>R={"{A,B,C,E}"}</code>이고 어떤 root에서도
-            닿지 않는 <code>D</code>만 sweep 후보입니다.
+            밥이 가진 블록 키의 전체 집합을 <code>B={"{A,B,C,D,E}"}</code>라고 하자. 집합 B와 그 안의 블록 B는 문맥으로 구별한다. 재귀 고정한 <code>A</code>에서 <code>A→B,C</code>를 따라간다. 변경 가능한 파일 시스템(MFS)이나 내부 루트가 <code>E</code>를 가리킨다. 보호 집합은 <code>R={"{A,B,C,E}"}</code>이고, 어느 루트에서도 닿지 않는 <code>D</code>만 삭제 후보다.
           </p>
           <p>
-            Root <code>A</code>의 pin을 풀었다고 <code>B</code>와 <code>C</code>를
-            즉시 지우면 안 됩니다. 다른 pin이나 MFS가 같은 child를 공유할 수
-            있기 때문입니다. GC는 먼저 모든 보존 root에서 reachability를 다시
-            계산하고 그 결과를 전체 block key 집합에서 뺍니다.
+            루트 <code>A</code>의 고정을 풀어도 <code>B</code>와 <code>C</code>를 바로 지우면 안 된다. 다른 고정 항목이나 MFS에서도 같은 블록을 쓸 수 있다. GC는 모든 보존 루트에서 어떤 블록에 닿을 수 있는지 다시 계산한 뒤 전체 블록 키에서 그 집합을 뺀다.
           </p>
         </div>
 
-        <KuboGcViz />
 
         <CalculationWalkthrough
-          title="작은 blockstore의 GC 장부"
-          question="왜 A·B·C·E는 남고 D만 삭제 후보가 될까요?"
-          scope="Kubo v0.43.1 GC의 mark-and-sweep 경계만 단순화합니다. 실제 disk bytes, datastore overhead와 concurrent write 비용은 포함하지 않습니다."
+          title="블록 다섯 개 중 지울 수 있는 블록 고르기"
+          question="A와 B, C, E는 왜 남고 D만 삭제 후보가 될까?"
+          scope="Kubo v0.43.1의 표시와 삭제 단계만 단순화했다. 실제 디스크 용량과 저장소 자체가 쓰는 공간, 동시 쓰기 비용은 제외했다."
           steps={[
             {
-              label: "GC 시작 시 가진 block key를 적습니다",
+              label: "GC가 시작할 때 가진 블록 키를 적는다",
               expression: "B = {A, B, C, D, E}",
               result: "전체 5개",
-              reason: "이 집합은 저장 용량이 아니라 비교할 local block key의 snapshot입니다.",
+              reason: "이 집합은 그 시점에 비교할 블록 키를 모은 것이다. 저장 용량을 뜻하지 않는다.",
             },
             {
-              label: "Recursive pin A에서 link를 따라갑니다",
+              label: "재귀 고정한 A에서 링크를 따라간다",
               expression: "reach(A) = {A, B, C}",
               result: "3개 보호",
-              reason: "Root A만 표시하지 않고 A가 가리키는 B와 C까지 표시합니다.",
+              reason: "루트 A와 A가 가리키는 B, C를 모두 표시한다.",
             },
             {
-              label: "다른 보존 root가 가리키는 E를 합칩니다",
+              label: "다른 보존 루트에서 닿는 E를 더한다",
               expression: "R = {A, B, C} ∪ {E}",
               result: "R = {A, B, C, E}",
-              reason: "Pin·MFS·internal root 중 하나라도 block에 닿으면 보호됩니다.",
+              reason: "고정한 블록과 MFS, 내부 루트 중 한 곳에서라도 닿으면 보호한다.",
             },
             {
-              label: "전체에서 보호 집합을 뺍니다",
+              label: "전체 집합에서 보호 집합을 뺀다",
               expression: "D_delete = B ∖ R",
               result: "D_delete = {D}",
-              reason: "D만 어떤 보존 root에서도 닿지 않으므로 sweep 후보가 됩니다.",
+              reason: "D에만 어떤 보존 루트에서도 닿지 않아 삭제 후보가 된다.",
             },
           ]}
-          conclusion="다섯 block 중 지울 수 있는 후보는 D 하나입니다. Unpin은 삭제 영수증이 아니라 다음 GC에서 보호 집합을 다시 계산하게 하는 상태 변경입니다."
+          conclusion="다섯 블록 중 삭제 후보는 D 하나다. 고정을 풀면 다음 GC에서 보호 대상을 다시 계산한다. 그 시점에 삭제가 끝났다는 뜻은 아니다."
           caveats={[
-            "Mark 도중 child link를 못 읽으면 v0.43.1은 ErrCannotFetchAllLinks로 sweep 전에 중단합니다.",
-            "개별 delete가 실패하면 다른 후보 삭제는 계속하고 마지막에 ErrCannotDeleteSomeBlocks를 냅니다.",
-            "Pin은 local repository 보존이며 remote 복제·backup·disk failure 복구와 다릅니다.",
+            "v0.43.1에서 재귀 고정한 블록의 필수 링크를 읽지 못하면 ErrCannotFetchAllLinks로 삭제 전에 멈춘다. MFS처럼 가능한 범위에서만 확인하는 루트의 블록을 찾지 못한 경우는 예외다.",
+            "개별 삭제가 실패해도 다른 후보는 계속 처리한다. 마지막에 ErrCannotDeleteSomeBlocks를 반환한다.",
+            "고정은 내 저장소의 보존 규칙이다. 다른 노드에 복제하거나 백업하거나 디스크 장애에서 복구하는 일은 따로 필요하다.",
           ]}
         />
 
         <ExplainedFormula
-          question="GC 식에서 각 기호는 실제로 무엇을 뜻할까요?"
-          idea="모든 local block key에서 보존 root를 따라 도달한 key를 뺍니다. 차집합에 남은 key만 삭제 후보입니다."
+          question="보호 집합과 삭제 후보는 어떻게 계산할까?"
+          idea="저장소의 모든 블록 키에서 보존 루트를 따라 도달한 키를 뺀다. 남은 키가 삭제 후보다."
           formula={String.raw`R=R_{\mathrm{pin}}\cup R_{\mathrm{MFS}}\cup R_{\mathrm{internal}},\qquad D_{\mathrm{delete}}=B\setminus R`}
-          annotatedFormula={String.raw`\underbrace{R}_{\text{보호 집합}}=\underbrace{R_{\mathrm{pin}}\cup R_{\mathrm{MFS}}\cup R_{\mathrm{internal}}}_{\text{각 root에서 닿은 block}},\qquad \underbrace{D_{\mathrm{delete}}}_{\text{삭제 후보}}=\underbrace{B}_{\text{local 전체}}\setminus\underbrace{R}_{\text{보호됨}}`}
+          mobileFormula={String.raw`\begin{aligned}
+R&=R_{\mathrm{pin}}\cup R_{\mathrm{MFS}}\\
+ &\quad\cup R_{\mathrm{internal}}\\
+D_{\mathrm{delete}} &= B\setminus R
+\end{aligned}`}
+          annotatedFormula={String.raw`\begin{gathered}
+\underbrace{R}_{\text{보호 집합}}=\underbrace{R_{\mathrm{pin}}\cup R_{\mathrm{MFS}}\cup R_{\mathrm{internal}}}_{\text{각 root에서 닿은 block}}\\
+\underbrace{D_{\mathrm{delete}}}_{\text{삭제 후보}}=\underbrace{B}_{\text{local 전체}}\setminus\underbrace{R}_{\text{보호됨}}
+\end{gathered}`}
           operations={[
             {
               expression: String.raw`R_{\mathrm{pin}}\cup R_{\mathrm{MFS}}\cup R_{\mathrm{internal}}`,
-              annotation: ["모든 보존 root에서", "DAG link를 따라간 key의 합집합"],
+              annotation: ["각 보존 루트에서", "링크로 도달한 키의 합집합"],
             },
             {
               expression: String.raw`B\setminus R`,
-              annotation: ["local 전체에서 보호 key를 제외", "남은 key만 sweep 후보"],
+              annotation: ["전체 키에서 보호하는 키를 제외", "남은 키만 삭제 후보"],
             },
           ]}
           terms={[
-            { symbol: "B", name: "Blockstore keys", description: "GC가 확인하는 local block key 전체입니다." },
-            { symbol: "R", name: "Protected keys", description: "Pin·MFS·internal root에서 도달한 block key입니다." },
-            { symbol: "D_delete", name: "Delete candidates", description: "어떤 보존 root에서도 닿지 않은 sweep 후보입니다." },
+            { symbol: "B", name: "Blockstore keys", description: "GC가 살펴보는 저장소의 모든 블록 키다." },
+            { symbol: "R", name: "Protected keys", description: "고정 항목과 MFS, 내부 루트에서 도달한 블록 키다." },
+            { symbol: "D_delete", name: "Delete candidates", description: "어느 보존 루트에서도 닿지 않은 삭제 후보다." },
           ]}
           assumptions={[
-            "GC lock 안에서 best-effort root snapshot과 mark·sweep 경계를 유지합니다.",
-            "Reachability 탐색이 모두 성공해야 sweep을 시작합니다.",
-            "같은 multihash의 block은 codec이 달라도 같은 저장 block으로 보호합니다.",
+            "GC 잠금을 유지하며 가능한 범위에서 확인할 루트의 상태를 기록하고 표시와 삭제를 진행한다.",
+            "필수 링크를 모두 확인한 뒤에야 삭제를 시작한다.",
+            "코덱이 달라도 멀티해시가 같으면 같은 저장 블록으로 보호한다.",
           ]}
-          interpretation="고정 사례에서는 B={A,B,C,D,E}, R={A,B,C,E}이므로 D_delete={D}입니다. 이 식은 지워도 되는 key를 고르며 실제 회수 bytes를 바로 계산하지는 않습니다."
+          interpretation="예시에서 B={A,B,C,D,E}, R={A,B,C,E}이므로 D_delete={D}다. 이 식으로 정하는 것은 지울 수 있는 키다. 실제로 확보할 수 있는 바이트 수는 따로 계산해야 한다."
         />
 
         <CitationBlock
@@ -272,14 +234,10 @@ export default function ModernKuboArticle() {
         >
           <div id="paper-kubo-gc-v0431" className="space-y-2 text-sm leading-6">
             <p>
-              <strong>확인한 구현:</strong> GC lock, recursive·direct pin과
-              best-effort root의 mark, raw CID key 변환, unmarked block sweep,
-              mark 실패 시 중단과 delete 실패 후 계속하는 오류 경계를 확인합니다.
+              <strong>확인한 구현</strong> GC 잠금과 재귀·직접 고정, 가능한 범위에서 확인하는 루트의 표시, raw CID 키 변환과 미표시 블록 삭제를 대조한다. 필수 표시가 실패하면 멈추고 개별 삭제 실패 뒤에는 다른 후보를 계속 처리한다.
             </p>
             <p>
-              <strong>근거 범위:</strong> 한 Kubo repository의 local
-              reachability와 삭제입니다. Remote replica 수나 backup 복구 가능성은
-              말하지 않습니다.
+              <strong>근거 범위</strong> 한 Kubo 저장소에서 도달할 수 있는 블록과 삭제할 블록을 가린다. 다른 노드의 복제본 수나 백업에서 복구할 수 있는지는 알 수 없다.
             </p>
           </div>
         </CitationBlock>
@@ -287,29 +245,18 @@ export default function ModernKuboArticle() {
 
       <section id="release" className="mb-16 scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Gateway의 HTTP 200과 end-to-end content 검증은 같은 영수증이 아닙니다
+          HTTP 200을 받은 뒤 어떤 내용을 확인해야 할까?
         </h2>
         <GatewayVerifyViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            일반 path gateway가 UnixFS 파일을 풀어 HTTP body로 돌려주면, 그
-            재구성된 파일 bytes를 root CID와 바로 hash 비교해서는 안 됩니다.
-            Root CID는 보통 UnixFS root DAG block을 가리키며, 사용자에게 보이는
-            파일 전체 bytes의 단순 hash가 아니기 때문입니다. HTTP 200은 요청에
-            응답했다는 transport/access 결과일 뿐입니다.
+            일반 게이트웨이가 UnixFS 파일을 복원해 HTTP 응답 본문으로 돌려줬다고 하자. 보통 루트 CID는 UnixFS의 루트 블록을 가리킨다. 복원한 파일 전체와 루트 블록은 서로 다른 바이트열이므로 파일 전체의 해시를 루트 CID와 바로 비교할 수 없다. HTTP 200은 요청에 성공 응답이 왔다는 뜻이다.
           </p>
           <p>
-            Trustless Gateway는 검증 가능한 표현을 따로 정의합니다. Raw block
-            응답은 <code>/ipfs/{"{cid}"}</code> 한 block에만 쓰며 body의 multihash를
-            요청 CID와 직접 비교할 수 있습니다. Path traversal이나 전체 UnixFS
-            DAG가 필요하면 CAR stream을 받아 각 block의 CID를 확인하고, 요청한
-            root와 path를 따라 원하는 결과가 만들어졌는지 검증해야 합니다.
+            직접 내용을 검증할 수 있는 게이트웨이(Trustless Gateway)는 두 가지 응답 형식을 정한다. 원시 블록(raw) 응답은 <code>/ipfs/{"{cid}"}</code> 한 블록에 한해 응답 본문에서 계산한 멀티해시를 요청 CID와 대조할 수 있다. 경로를 따라가거나 UnixFS DAG 전체가 필요할 때는 여러 블록을 담은 CAR 스트림을 받는다. 블록마다 CID를 확인하고 요청한 루트와 경로를 따라 원하는 결과가 나오는지 검사한다.
           </p>
           <p>
-            따라서 Bob의 release gate는 두 층입니다. 먼저 block마다 CID를
-            확인합니다. 그다음 <code>A→B,C</code> traversal이 완성됐는지, size와
-            codec·authorization 정책을 통과했는지 확인합니다. 둘을 통과하기 전의
-            임시 파일이나 CAR는 payroll 시스템에 공개하지 않습니다.
+            밥은 두 차례에 걸쳐 확인한다. 먼저 블록별 CID를 확인한다. 그다음 <code>A→B,C</code>의 모든 링크를 따라갔는지, 크기와 코덱, 권한 정책에 맞는지 본다. 모두 통과할 때까지 임시 파일이나 CAR를 급여 처리 시스템에 공개하지 않는다.
           </p>
         </div>
 
@@ -321,65 +268,46 @@ export default function ModernKuboArticle() {
         >
           <div id="paper-kubo-trustless-gateway-20260305" className="space-y-2 text-sm leading-6">
             <p>
-              <strong>확인한 규격:</strong> 검증 가능한 응답을 raw block 또는 CAR
-              stream으로 제한하고, raw는 단일 CID path만 허용하며, raw body의
-              hash가 요청 CID의 multihash와 같아야 한다고 정합니다.
+              <strong>확인한 규격</strong> 검증할 수 있는 응답은 원시 블록이나 CAR 스트림이다. 원시 블록은 단일 CID 경로로만 받으며 본문 해시가 요청 CID의 멀티해시와 같아야 한다.
             </p>
             <p>
-              <strong>근거 범위:</strong> HTTP gateway에서 end-to-end integrity를
-              확인하는 표현 규칙입니다. Content availability, application
-              authorization, malware 안전성을 보장하지 않습니다.
+              <strong>근거 범위</strong> HTTP 게이트웨이에서 최종 수신자가 무결성을 확인하는 형식이다. 내용을 받을 수 있는지, 애플리케이션 권한이 있는지, 악성 코드가 없는지는 따로 확인한다.
             </p>
           </div>
         </CitationBlock>
 
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <h3>한 trace로 묶어야 하는 release test</h3>
+          <h3>요청 한 건을 끝까지 추적하려면</h3>
         </div>
 
         <ReleaseTraceViz />
 
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            먼저 Alice가 <code>A·B·C</code>를 add하고 provide queue에 넣은 시각을
-            기록합니다. 이어서 Bob이 후보를 발견하고 <code>P1</code>에서 timeout이
-            난 시각, <code>P2</code>에서 block을 받은 시각을 같은 trace ID에
-            연결합니다.
+            앨리스가 <code>A·B·C</code>를 추가하고 제공 대기열에 넣은 시각을 기록한다. 밥이 후보를 발견한 시각, <code>P1</code>에서 제한 시간이 지난 시각, <code>P2</code>에서 블록을 받은 시각도 같은 추적 ID로 묶는다.
           </p>
           <p>
-            그다음에는 block별 CID 검증과 DAG 완성 여부를 남깁니다. 마지막으로
-            recursive pin을 건 뒤 GC를 실행하고 <code>A·B·C</code>가 남았는지
-            확인합니다.
+            블록별 CID 검증과 DAG 완성 여부를 남긴다. 마지막으로 재귀 고정한 뒤 GC를 거쳐 <code>A·B·C</code>가 남는지 확인한다.
           </p>
           <p>
-            이 기록이 있어야 “provide API가 성공했는데 왜 fetch가 실패했나”를
-            queue, routing, retrieval, validation 중 어느 경계에서 깨졌는지
-            설명할 수 있습니다.
+            제공 API 호출은 성공했는데 블록을 받지 못했다면 이 기록을 보고 대기열과 경로 탐색, 블록 수신, 내용 검증 중 어디서 멈췄는지 좁힐 수 있다.
           </p>
           <p>
-            실패도 한 queue에 섞지 않습니다. Timeout과 stale provider는 다음
-            후보로 재시도할 수 있지만, hash mismatch는 손상·악성 응답으로
-            분리합니다. Partial DAG는 누락 CID를 기록하고, authorization 실패는
-            다른 provider를 찾는다고 해결되지 않습니다. 취소되면 열린 stream과
-            iterator를 닫고 검증 전 임시 결과를 삭제합니다.
+            시간 초과와 오래된 제공 정보는 다음 후보에게 같은 CID를 요청하는 방법으로 대처할 수 있다. 해시 불일치는 손상됐거나 악의적인 응답일 수 있으므로 구분한다. DAG가 불완전하면 빠진 CID를 기록한다. 권한이 없을 때는 다른 제공자를 찾는다고 해결되지 않는다. 취소하면 열린 스트림과 반복자를 닫고 검증 전의 임시 결과를 삭제한다.
           </p>
-          <h3>이제 스스로 예측해 볼 질문</h3>
+          <h3>밥이 보고서를 받는 과정을 다시 살펴보자</h3>
           <ul>
             <li>
-              Provider 후보가 10개여도 모두 stale이면 Bob은 어떤 영수증까지 얻고
-              어디서 멈출까요?
+              후보가 10명이지만 제공 기록이 모두 오래됐다면 밥은 무엇까지 확인하고 어디서 멈출까?
             </li>
             <li>
-              A는 받았지만 C가 누락되면 CID A 검증 성공과 파일 공개 가능 여부는
-              어떻게 달라질까요?
+              A는 받았지만 C가 빠졌다면 CID A 검증과 파일 공개 여부는 각각 어떻게 될까?
             </li>
             <li>
-              A의 pin을 풀어도 MFS가 B를 가리키면 다음 GC에서 B가 남는 이유는
-              무엇일까요?
+              A의 고정을 해제해도 MFS가 B를 가리키면 다음 GC 때 왜 B가 남을까?
             </li>
             <li>
-              일반 gateway의 deserialized file body와 trustless CAR를 같은 방식으로
-              hash 검증하면 왜 틀릴까요?
+              일반 게이트웨이가 복원한 파일과 검증용 CAR에 같은 방식으로 해시를 적용하면 왜 틀릴까?
             </li>
           </ul>
         </div>

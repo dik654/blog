@@ -294,7 +294,7 @@ const entries: readonly BookFlowEntry[] = [
       { target: null },
       { target: "option-replication-and-put-call-parity", position: { input: "주식 반 주와 빚 40", label: "옵션 복제", output: "콜과 같은 지급 20 또는 0" } },
       { target: "option-greeks-volatility-and-dynamic-hedging", position: { input: "주가·변동성·시간 변화", label: "옵션 민감도", output: "옵션값 약 1.45 상승" } },
-      { target: "interest-rate-derivatives-from-fra-to-swaptions", position: { input: "10억 원에 2%p 차이", label: "금리 고정", output: "석 달 뒤 차액 500만 원" } },
+      { target: "interest-rate-derivatives-from-fra-to-swaptions", position: { input: "10억 원에 2%p 차이", label: "금리 고정", output: "기간 말 차액 500만 원" } },
       { target: "derivatives-suitability-disclosure-and-sales-practice", position: { input: "월 매출 1억 달러", label: "판매 점검", output: "의무 2억 달러와의 차이" } },
     ],
   },

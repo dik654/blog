@@ -96,7 +96,7 @@ export const transportCodeRefs2: Record<string, CodeRef> = {
         note: "포트 재사용 — NAT 홀펀칭 시 리스닝 포트로 바인드",
       },
     ],
-    desc: `TCP Transport 구현입니다. listen_on은 Multiaddr→SocketAddr 변환 후 OS 리스너 생성, dial은 포트 재사용을 시도하되 실패 시 새 포트로 폴백합니다. EINPROGRESS는 비동기 connect의 정상 응답입니다.`,
+    desc: `listen_on은 Multiaddr를 SocketAddr로 바꾸고 운영체제의 리스너를 만든다. dial에서 재사용할 주소에 소켓을 묶은 뒤 connect가 AddrNotAvailable을 반환하면 새 포트로 한 번 더 시도한다. EINPROGRESS는 비동기 연결이 진행 중이라는 정상 응답이다.`,
   },
   "tcp-socket": {
     path: "transports/tcp/src/lib.rs — create_socket()",
@@ -115,6 +115,6 @@ export const transportCodeRefs2: Record<string, CodeRef> = {
         note: "TCP_NODELAY — P2P 메시지의 지연 최소화",
       },
     ],
-    desc: `소켓 생성 옵션입니다. TCP_NODELAY로 Nagle을 끄고, SO_REUSEADDR로 재시작 시 즉시 바인드, SO_REUSEPORT(Unix)로 NAT 홀펀칭용 포트 공유를 허용합니다.`,
+    desc: `TCP_NODELAY로 네이글 알고리즘을 끄고 SO_REUSEADDR로 재시작 뒤 같은 주소를 다시 쓸 수 있게 한다. 유닉스에서 포트 재사용을 요청한다면 SO_REUSEPORT로 NAT를 거치는 연결의 포트 공유를 허용한다.`,
   },
 };

@@ -19,10 +19,10 @@ const FX = [
 ] as const;
 
 const SCENES = [
-  { label: "같은 통화 금리 스왑", summary: "원금은 계산 기준으로만", lane: 0, phase: -1, note: "같은 통화 금리 스왑에서는 보통 명목원금 자체를 주고받지 않습니다. 기간 중의 이자 차액만 오갑니다." },
-  { label: "통화스왑의 시작", summary: "원금을 맞바꿉니다", lane: 1, phase: 0, note: "통화스왑에서는 10억 원과 약정 외화를 시작에 교환하는 구조가 있을 수 있습니다." },
-  { label: "통화스왑의 기간 중", summary: "이자도 서로 다른 통화로", lane: 1, phase: 1, note: "통화스왑은 서로 다른 통화의 원금과 이자를 바꾸는 계약입니다. 금액은 약정에 따르므로 숫자를 적지 않았습니다." },
-  { label: "통화스왑의 만기", summary: "원금을 되돌립니다", lane: 1, phase: 2, note: "그 구조라면 만기에 원금을 되돌립니다. 금리 스왑에서 원금이 움직이지 않는다는 설명을 통화스왑에 그대로 옮길 수 없습니다." },
+  { label: "같은 통화 금리 스왑", summary: "원금은 계산 기준으로만", lane: 0, phase: -1, note: "같은 통화 금리 스왑에서는 보통 명목원금 자체를 주고받지 않는다. 기간 중의 이자 차액만 오간다." },
+  { label: "통화스왑의 시작", summary: "원금을 맞바꾼다", lane: 1, phase: 0, note: "통화스왑에서는 10억 원과 약정 외화를 시작에 교환하는 구조가 있을 수 있다." },
+  { label: "통화스왑의 기간 중", summary: "이자도 서로 다른 통화로", lane: 1, phase: 1, note: "통화스왑은 서로 다른 통화의 원금과 이자를 바꾸는 계약이다. 금액은 약정에 따르므로 숫자를 적지 않았다." },
+  { label: "통화스왑의 만기", summary: "원금을 되돌린다", lane: 1, phase: 2, note: "그 구조라면 만기에 원금을 되돌린다. 금리 스왑에서 원금이 움직이지 않는다는 설명을 통화스왑에 그대로 옮길 수 없다." },
 ] as const;
 
 function Lane({ title, items, lit, phase }: { title: string; items: readonly { text: string; moves: boolean }[]; lit: boolean; phase: number }) {
@@ -52,8 +52,8 @@ export default function PrincipalTimelineViz() {
   return (
     <SceneShell
       eyebrow="원금은 언제 움직이나"
-      title="금리 스왑은 원금을 보통 두고, 통화스왑은 시작과 만기에 바꿀 수 있습니다"
-      description="(가정) 10억 원 사례입니다. 왼쪽에서 오른쪽으로 시간이 흐르고, 파란 칸이 원금이 오가는 시점, 주황 테두리가 지금 보는 칸입니다."
+      title="금리 스왑과 통화스왑에서 원금도 오갈까?"
+      description="(가정) 10억 원 사례이다. 왼쪽에서 오른쪽으로 시간이 흐르고, 파란 칸이 원금이 오가는 시점, 주황 테두리가 지금 보는 칸이다."
       ariaLabel="금리 스왑과 통화스왑에서 시작, 기간 중, 만기에 오가는 것 비교"
       scenes={SCENES}
       render={(active) => {

@@ -15,24 +15,24 @@ interface Row {
 
 const SCENES: readonly { label: string; summary: string; note: string; rows: readonly Row[] }[] = [
   {
-    label: "복제 조합을 10에 삽니다",
+    label: "복제 조합을 10에 산다",
     summary: "오늘 −10 · 만기 +20 / 0",
-    note: "주식 반 주를 사고 40을 빌리는 데 내 돈 10이 듭니다. 만기에는 2·3절대로 상승 20, 하락 0이 들어옵니다.",
+    note: "주식 반 주를 사고 40을 빌리는 데 내 돈 10이 든다. 만기에는 2·3절대로 상승 20, 하락 0이 들어온다.",
     rows: [{ name: "복제 조합 매수", today: -10, up: 20, down: 0 }],
   },
   {
-    label: "콜을 시장가 14에 팝니다",
+    label: "콜을 시장가 14에 판다",
     summary: "오늘 +14 · 만기 −20 / 0",
-    note: "콜을 팔면 오늘 14를 받는 대신, 만기에 주가가 120이면 산 사람에게 20을 내줄 의무가 생깁니다. 주가가 80이면 행사되지 않아 내줄 돈이 없습니다.",
+    note: "콜을 팔면 오늘 14를 받는 대신, 만기에 주가가 120이면 산 사람에게 20을 내줄 의무가 생긴다. 주가가 80이면 행사되지 않아 내줄 돈이 없다.",
     rows: [
       { name: "복제 조합 매수", today: -10, up: 20, down: 0 },
       { name: "콜 매도", today: 14, up: -20, down: 0 },
     ],
   },
   {
-    label: "합치면 오늘 4가 남습니다",
+    label: "합치면 오늘 4가 남는다",
     summary: "오늘 +4 · 만기 0 / 0",
-    note: "만기에는 복제 조합이 준 돈으로 판 콜의 의무를 정확히 갚아 두 상태 모두 0입니다. 미래 위험 없이 오늘 4가 남으므로, 이런 주문이 몰리면 콜 14와 복제 10의 차이가 유지되기 어렵습니다.",
+    note: "만기에는 복제 조합이 준 돈으로 판 콜의 의무를 정확히 갚아 두 상태 모두 0이다. 미래 위험 없이 오늘 4가 남으므로, 이런 주문이 몰리면 콜 14와 복제 10의 차이가 유지되기 어렵다.",
     rows: [
       { name: "복제 조합 매수", today: -10, up: 20, down: 0 },
       { name: "콜 매도", today: 14, up: -20, down: 0 },
@@ -40,9 +40,9 @@ const SCENES: readonly { label: string; summary: string; note: string; rows: rea
     ],
   },
   {
-    label: "콜이 7이면 방향이 뒤집힙니다",
+    label: "콜이 7이면 방향이 뒤집힌다",
     summary: "콜 매수 · 복제 매도",
-    note: "본문은 이때 콜을 사고 비싼 복제 조합을 파는 방향을 생각할 수 있다고만 말합니다. 복제 조합을 실제로 10에 팔 수 있다고 두면(가정) 오늘 10−7=3이 남고, 만기에는 콜로 받은 돈을 복제 매도분에 넘겨 0이 됩니다.",
+    note: "이때는 콜을 사고 비싼 복제 조합을 파는 경우를 따져 본다. 복제 조합을 실제로 10에 팔 수 있다고 두면(가정) 오늘 10−7=3이 남고, 만기에는 콜로 받은 돈을 복제 매도분에 넘겨 0이 된다.",
     rows: [
       { name: "콜 매수", today: -7, up: 20, down: 0 },
       { name: "복제 조합 매도 (가정)", today: 10, up: -20, down: 0 },
@@ -91,7 +91,7 @@ function CashGrid({ scene }: { scene: number }) {
           </div>
         );
       })}
-      <p className="mt-2 text-xs text-muted-foreground">+는 내 손에 들어오는 돈, −는 나가는 돈입니다. 금리 0이라 오늘과 만기 금액을 그대로 더합니다.</p>
+      <p className="mt-2 text-xs text-muted-foreground">+는 내 손에 들어오는 돈, −는 나가는 돈이다. 금리 0이라 오늘과 만기 금액을 그대로 더한다.</p>
     </div>
   );
 }
@@ -100,8 +100,8 @@ export default function ArbitrageCashflowViz() {
   return (
     <SceneShell
       eyebrow="가격이 어긋날 때"
-      title="콜이 14면 미래 위험 없이 오늘 4가 남습니다"
-      description="열은 돈이 오가는 시점과 상태, 줄은 거래 하나입니다. 콜을 14에 판다는 것은 오늘 14를 받고 만기에 주가가 행사가격 100을 넘은 만큼 내줄 의무를 지는 것입니다."
+      title="콜이 14라면 오늘 4가 남는 조건"
+      description="열은 돈이 오가는 시점과 상태, 줄은 거래 하나이다. 콜을 14에 판다는 것은 오늘 14를 받고 만기에 주가가 행사가격 100을 넘은 만큼 내줄 의무를 지는 것이다."
       ariaLabel="콜이 복제 비용보다 비쌀 때와 쌀 때 오늘과 만기의 현금 흐름"
       scenes={SCENES}
       render={(index) => <CashGrid scene={index} />}

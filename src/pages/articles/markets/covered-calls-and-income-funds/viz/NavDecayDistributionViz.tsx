@@ -20,17 +20,17 @@ const GAP = (W - 2 * LEFT - MONTHS * BAR_W) / (MONTHS - 1);
 const bx = (month: number) => LEFT + month * (BAR_W + GAP);
 
 const SCENES = [
-  { label: "NAV가 내려갑니다", summary: "10,000원 → 12월 5,688원", note: "매달 5%씩 내리면 12월의 NAV는 5,688원입니다. 값이 일정하게 빠지는 것이 아니라 줄어든 값에서 다시 5%가 빠집니다." },
-  { label: "분배금도 같이 줄어듭니다", summary: "100원 → 95원 → … → 57원", note: "분배금은 처음 1만 원이 아니라 그달 NAV의 1%입니다. NAV가 줄어든 만큼 1월 100원, 2월 95원, 12월 57원으로 함께 줄어듭니다." },
-  { label: "열두 달 합계", summary: `${TOTAL}원 · 1,200원 아님`, note: "종목명의 연 12%를 보고 기대한 1,200원이 아니라 919원입니다. 점선까지 채우지 못한 칸이 그 차이입니다." },
+  { label: "NAV가 내려간다", summary: "10,000원 → 12월 5,688원", note: "매달 5%씩 내리면 12월의 NAV는 5,688원이다. 값이 일정하게 빠지는 것이 아니라 줄어든 값에서 다시 5%가 빠진다." },
+  { label: "분배금도 같이 줄어든다", summary: "100원 → 95원 → … → 57원", note: "분배금은 처음 1만 원이 아니라 그달 NAV의 1%이다. NAV가 줄어든 만큼 1월 100원, 2월 95원, 12월 57원으로 함께 줄어든다." },
+  { label: "열두 달 합계", summary: `${TOTAL}원 · 1,200원 아님`, note: "종목명의 연 12%를 보고 기대한 1,200원이 아니라 919원이다. 점선까지 채우지 못한 칸이 그 차이이다." },
 ] as const;
 
 export default function NavDecayDistributionViz() {
   return (
     <SceneShell
       eyebrow="연 12%라는 이름"
-      title="매달 1%를 받아도 열두 달 합은 12%가 되지 않습니다"
-      description="막대 하나가 한 달입니다. 금융감독원 소비자경보(2024-26호)의 사례이며 특정 상품의 실적이 아닙니다."
+      title="매달 1%를 받을 때 일 년 합계가 12%에 못 미치는 이유"
+      description="막대 하나가 한 달이다. 금융감독원 소비자경보(2024-26호)의 사례이며 특정 상품의 실적이 아니다."
       ariaLabel="NAV 하락과 함께 줄어드는 월 분배금과 열두 달 합계"
       scenes={SCENES}
       render={(active) => {

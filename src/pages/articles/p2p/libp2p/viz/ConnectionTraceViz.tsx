@@ -24,64 +24,64 @@ const TRACES: Record<
 > = {
   stack: {
     eyebrow: "연결 한 건의 전체 경로",
-    title: "Bob의 주소가 Ping protocol stream이 되기까지",
+    title: "밥의 주소에서 핑을 보낼 스트림까지",
     description:
-      "각 단계는 앞 단계의 output을 받아 책임을 하나씩 더합니다. 고정 사례는 TCP→Noise→Yamux→Swarm→Ping Behaviour입니다.",
+      "TCP가 만든 연결에 Noise, Yamux를 차례로 더한다. 이어서 Swarm에 등록하면 Ping Behaviour가 이 연결을 쓸 수 있다.",
     steps: [
-      { label: "Transport가 multiaddr를 연결 future로 바꿉니다.", short: "Transport", detail: "Bob의 /ip4/…/tcp/4001 주소로 dial", input: "Multiaddr", output: "TcpStream" },
-      { label: "Noise가 연결 상대의 PeerId를 인증합니다.", short: "Security", detail: "expected PeerId와 identity binding 확인", input: "TcpStream", output: "PeerId + secure I/O" },
-      { label: "Yamux가 한 연결 위에 substream을 열 수 있게 합니다.", short: "Muxer", detail: "secure byte stream을 다중화", input: "secure I/O", output: "StreamMuxer" },
-      { label: "Swarm이 인증된 연결을 connection ID 42로 등록합니다.", short: "Swarm", detail: "PeerId와 muxer의 소유권을 connection pool로 이동", input: "PeerId + muxer", output: "Connection 42" },
-      { label: "Ping Behaviour와 Handler가 /ipfs/ping/1.0.0 stream을 씁니다.", short: "Behaviour", detail: "nonce 7 요청과 pong 결과를 application event로 전환", input: "Connection 42", output: "Ping event" },
+      { label: "Transport가 주소로 연결 작업을 만든다.", short: "Transport", detail: "밥의 /ip4/…/tcp/4001 주소에 연결을 시도한다.", input: "Multiaddr", output: "TcpStream" },
+      { label: "Noise가 상대의 PeerId를 인증한다.", short: "Security", detail: "서명으로 확인한 상대의 PeerId를 얻는다.", input: "TcpStream", output: "PeerId + secure I/O" },
+      { label: "Yamux가 하위 스트림을 연다.", short: "Muxer", detail: "보호된 바이트 통로 하나에 여러 스트림을 만든다.", input: "secure I/O", output: "StreamMuxer" },
+      { label: "Swarm이 연결 42를 등록한다.", short: "Swarm", detail: "연결 풀이 기대한 PeerId를 대조한 뒤 다중화 통로를 관리한다.", input: "PeerId + muxer", output: "Connection 42" },
+      { label: "핑을 보낸 뒤 응답을 확인한다.", short: "Behaviour", detail: "Behaviour와 Handler가 /ipfs/ping/1.0.0으로 논스 7의 핑을 보내고 응답을 애플리케이션에 알린다.", input: "Connection 42", output: "Ping event" },
     ],
     note:
-      "CID 검증은 이 연결로 받은 content bytes의 책임입니다. Connection 성공·PeerId 인증·application 처리 완료를 하나의 성공으로 합치지 않습니다.",
+      "상대에게서 받은 데이터는 그 내용이 CID와 맞는지 따로 확인한다. 연결과 PeerId 인증, 애플리케이션의 처리 완료는 서로 다른 단계다.",
   },
   swarm: {
-    eyebrow: "command와 event의 왕복",
-    title: "SendPing 의도가 Handler I/O를 거쳐 다시 Behaviour로 돌아오는 길",
+    eyebrow: "명령과 응답",
+    title: "핑 명령이 Handler를 거쳐 응답으로 돌아오는 길",
     description:
-      "Swarm은 global protocol state와 connection-local state 사이를 조율합니다. 아래 마지막 화살표는 event가 다음 정책 판단의 입력으로 돌아감을 뜻합니다.",
+      "Swarm이 전체 프로토콜 상태와 개별 연결 상태 사이에서 명령과 이벤트를 전달한다. 마지막 화살표는 결과가 다음 판단의 근거로 돌아오는 길이다.",
     steps: [
-      { label: "Behaviour가 Bob에게 Ping을 보내겠다고 결정합니다.", short: "Behaviour", detail: "peer-global 요청 상태에 nonce 7 등록", input: "send_ping(Bob, 7)", output: "ToSwarm" },
-      { label: "Swarm이 Bob의 connection ID 42를 찾습니다.", short: "Swarm", detail: "NotifyHandler를 대상 connection queue에 전달", input: "ToSwarm", output: "handler command" },
-      { label: "ConnectionHandler가 outbound substream을 요청합니다.", short: "Handler", detail: "Ping protocol upgrade와 timeout을 함께 제출", input: "SendPing(7)", output: "open request" },
-      { label: "Muxer와 multistream-select가 stream과 protocol을 확정합니다.", short: "Muxer", detail: "새 stream에서 /ipfs/ping/1.0.0 합의", input: "open request", output: "negotiated stream" },
-      { label: "Pong I/O 결과가 Handler→Swarm→Behaviour event로 돌아옵니다.", short: "Return", detail: "nonce 7과 RTT를 global 요청 상태에 연결", input: "Pong(7)", output: "Ping event" },
+      { label: "Behaviour가 밥에게 핑을 보내기로 한다.", short: "Behaviour", detail: "논스 7을 응답을 기다리는 요청으로 기록한다.", input: "send_ping(Bob, 7)", output: "ToSwarm" },
+      { label: "Swarm이 밥과의 연결 42를 찾는다.", short: "Swarm", detail: "해당 연결의 대기열로 NotifyHandler를 보낸다.", input: "ToSwarm", output: "handler command" },
+      { label: "ConnectionHandler가 하위 스트림을 요청한다.", short: "Handler", detail: "핑 협상 정보와 제한 시간을 함께 제출한다.", input: "SendPing(7)", output: "open request" },
+      { label: "스트림을 열고 프로토콜을 고른다.", short: "Muxer", detail: "Muxer가 연 스트림에서 multistream-select로 /ipfs/ping/1.0.0에 합의한다.", input: "open request", output: "negotiated stream" },
+      { label: "퐁이 Handler와 Swarm을 거쳐 Behaviour에 돌아온다.", short: "Return", detail: "논스 7과 왕복 시간을 대기 중인 요청에 연결한다.", input: "Pong(7)", output: "Ping event" },
     ],
     note:
-      "NotifyHandler는 connection이 이미 사라졌으면 조용히 버려질 수 있습니다. Enqueue와 remote 처리 완료 사이에는 substream I/O와 application acknowledgment가 남아 있습니다.",
+      "연결이 사라지면 별도 통지 없이 NotifyHandler를 버릴 수 있다. 대기열에 넣은 뒤 하위 스트림 입출력과 애플리케이션의 확인 응답까지 받아야 상대의 처리 결과를 알 수 있다.",
     loop: true,
   },
   noise: {
-    eyebrow: "Noise XX 실제 trace",
-    title: "익명 ephemeral key에서 target Bob을 확인하기까지",
+    eyebrow: "Noise XX의 메시지",
+    title: "임시 공개 키 교환부터 밥의 신원 확인까지",
     description:
-      "Noise XX의 DH state와 libp2p identity binding은 별도 검사입니다. 세 번째 메시지를 보냈다는 사실만으로 상대 PeerId가 검증되는 것은 아닙니다.",
+      "Noise XX의 키 교환 상태와 libp2p 신원은 따로 검증한다. 세 번째 메시지를 보냈어도 상대의 PeerId가 일치하는지 확인하는 과정이 남아 있다.",
     steps: [
-      { label: "Dialer가 ephemeral public key e를 보냅니다.", short: "→ e", detail: "아직 상대 identity를 모름", input: "local e", output: "remote에 e" },
-      { label: "Listener가 e·encrypted s와 identity payload를 보냅니다.", short: "← e,s", detail: "ee·es DH 뒤 payload 복호화", input: "remote msg 2", output: "binding 후보" },
-      { label: "Dialer도 encrypted static key와 payload를 보냅니다.", short: "→ s", detail: "se DH로 양방향 handshake state 완성", input: "local s", output: "DH state" },
-      { label: "Identity signature를 검증해 observed PeerId와 secure I/O를 만듭니다.", short: "Verify", detail: "Noise static key를 libp2p identity에 묶음", input: "identity payload", output: "PeerId + secure I/O" },
-      { label: "상위 dial이 observed PeerId가 target Bob인지 확인합니다.", short: "Target", detail: "채널 인증과 요청한 peer 승인을 분리", input: "observed / target", output: "accepted connection" },
+      { label: "연결을 요청한 쪽이 임시 공개 키 e를 보낸다.", short: "→ e", detail: "아직 상대의 신원을 알 수 없다.", input: "local e", output: "remote에 e" },
+      { label: "받는 쪽이 e와 보호된 s, 신원 정보를 보낸다.", short: "← e,s", detail: "ee와 es 키 교환 뒤 받은 정보를 확인한다.", input: "remote msg 2", output: "binding 후보" },
+      { label: "요청한 쪽도 보호된 고정 키와 신원 정보를 보낸다.", short: "→ s", detail: "se 교환으로 양쪽이 핸드셰이크를 마친다.", input: "local s", output: "DH state" },
+      { label: "서명으로 상대의 신원을 확인한다.", short: "Verify", detail: "Noise 고정 키와 libp2p 신원의 관계를 검증해 PeerId와 보호된 입출력 통로를 얻는다.", input: "identity payload", output: "PeerId + secure I/O" },
+      { label: "상위 단계에서 확인한 PeerId를 밥의 ID와 대조한다.", short: "Target", detail: "채널을 인증한 뒤 요청했던 상대인지도 확인한다.", input: "observed / target", output: "accepted connection" },
     ],
     note:
-      "Signature·payload decode 실패는 Noise가 connection을 종료합니다. Target PeerId mismatch는 상위 dial owner가 이 channel을 요청한 Bob의 connection으로 release하지 않아야 합니다.",
+      "서명 검증이나 데이터 해석에 실패하면 Noise가 연결을 끝낸다. 확인한 PeerId가 다르면 상위 연결 관리자는 그 채널을 요청한 밥의 연결로 넘기지 않는다.",
   },
   tcp: {
-    eyebrow: "TCP connection trace",
-    title: "multiaddr에서 Swarm-ready connection까지",
+    eyebrow: "TCP 연결 과정",
+    title: "주소에서 Swarm에 넘길 연결까지",
     description:
-      "TCP는 ordered byte stream까지만 제공합니다. libp2p connection이 되려면 address 변환, connect, security와 multiplexer upgrade가 모두 성공해야 합니다.",
+      "TCP는 바이트를 순서대로 전달한다. libp2p가 이 연결을 쓰려면 주소 변환과 연결, 보안과 다중화 협상을 모두 마쳐야 한다.",
     steps: [
-      { label: "TCP multiaddr를 SocketAddr로 바꿉니다.", short: "Parse", detail: "/ip4/…/tcp/…를 dial target으로 변환", input: "Multiaddr", output: "SocketAddr" },
-      { label: "Runtime이 nonblocking connect future를 poll합니다.", short: "Connect", detail: "첫 poll 뒤 실제 연결 작업 진행", input: "SocketAddr", output: "TcpStream" },
-      { label: "Noise로 PeerId와 secure channel을 확정합니다.", short: "Secure", detail: "expected PeerId와 identity signature 확인", input: "TcpStream", output: "secure I/O" },
-      { label: "Yamux 같은 공통 multiplexer를 협상합니다.", short: "Mux", detail: "한 connection 위의 substream capability", input: "secure I/O", output: "StreamMuxer" },
-      { label: "Swarm connection pool에 등록합니다.", short: "Register", detail: "connection ID와 lifecycle event 생성", input: "PeerId + muxer", output: "SwarmEvent" },
+      { label: "TCP 주소를 SocketAddr로 바꾼다.", short: "Parse", detail: "/ip4/…/tcp/…를 연결할 소켓 주소로 옮긴다.", input: "Multiaddr", output: "SocketAddr" },
+      { label: "실행 환경이 비동기 연결 작업을 poll한다.", short: "Connect", detail: "첫 poll부터 실제 연결이 진행된다.", input: "SocketAddr", output: "TcpStream" },
+      { label: "Noise로 PeerId와 보안 채널을 확인한다.", short: "Secure", detail: "신원 서명을 확인해 실제 PeerId를 얻는다.", input: "TcpStream", output: "secure I/O" },
+      { label: "양쪽이 지원하는 다중화 방식을 고른다.", short: "Mux", detail: "Yamux 등으로 연결 하나에서 여러 하위 스트림을 쓸 수 있다.", input: "secure I/O", output: "StreamMuxer" },
+      { label: "Swarm의 연결 풀에 등록한다.", short: "Register", detail: "기대한 PeerId와 대조한 뒤 연결 번호와 상태를 알린다.", input: "PeerId + muxer", output: "SwarmEvent" },
     ],
     note:
-      "QUIC은 TLS와 stream multiplexing을 transport 안에 포함해 조립 위치가 다릅니다. Layer 수만으로 어느 쪽이 항상 빠르다고 결론내지 않습니다.",
+      "QUIC은 전송 계층에 TLS와 스트림 다중화가 들어 있다. 계층 수만으로 어느 쪽이 늘 더 빠를지 알 수는 없다.",
   },
 };
 
@@ -171,7 +171,7 @@ export default function ConnectionTraceViz({ kind }: { kind: TraceKind }) {
   const trace = TRACES[kind];
   const steps = trace.steps.map((step) => ({
     label: step.label,
-    body: `${step.input}을 받아 ${step.output}으로 바꿉니다. ${step.detail}`,
+    body: `입력은 ${step.input}, 결과는 ${step.output}. ${step.detail}`,
   }));
 
   return (

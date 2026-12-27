@@ -90,7 +90,7 @@ export const transportCodeRefs: Record<string, CodeRef> = {
         note: "poll — 비동기 이벤트 루프 진입점",
       },
     ],
-    desc: `Transport 트레이트는 물리적 연결을 추상화합니다. TCP, QUIC, WebSocket 등이 구현하고, Noise + Yamux 업그레이드 후 Swarm에 전달됩니다. Output은 보통 (PeerId, StreamMuxerBox)입니다.`,
+    desc: `Transport는 TCP, QUIC, WebSocket 등 서로 다른 전송 방식을 공통 인터페이스로 다루는 트레이트다. TCP에 Noise와 Yamux를 함께 쓰면 Swarm에 넘길 값은 (PeerId, StreamMuxerBox)다.`,
   },
   "transport-event": {
     path: "core/src/transport.rs — TransportEvent",

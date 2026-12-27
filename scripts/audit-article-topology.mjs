@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { derivativeArticleSource } from "./lib/derivative-article-source.mjs";
 import { createHash } from "node:crypto";
 import { ARTICLE_LEARNING } from "../src/content/article-learning.ts";
 import {
@@ -16,12 +17,19 @@ const catalog = await loadPublicArticleCatalog();
 
 function sourceMetrics(sourcePath) {
   const files = collectArticleSourceClosure(sourcePath);
-  const source = files.map((file) => fs.readFileSync(file, "utf8")).join("\n");
+  const sources = new Map(files.map((file) => [file, fs.readFileSync(file, "utf8")]));
+  const data = derivativeArticleSource(sourcePath, sources);
+  if (data) sources.set(data.filename, data.body);
+  const source = [...sources.values()].join("\n");
+  const countTags = (pattern) => (source.match(pattern) ?? []).length;
+  // 공용 렌더러의 수식 자리 하나를 해당 글의 실제 수식 개수로 바꾼다.
+  const repeatedFormula = data?.shared ? 1 : 0;
   return {
     files: files.length,
     lines: source.split("\n").length,
-    sections: (source.match(/<section\b/g) ?? []).length,
-    formulas: (source.match(/<ExplainedFormula\b/g) ?? []).length,
+    // 그림 안에서 두 나라를 나누는 section은 독자가 이동할 수 있는 본문 절이 아니다.
+    sections: data ? data.sections + countTags(/<section\b[^>]*\bid=/g) : countTags(/<section\b/g),
+    formulas: countTags(/<ExplainedFormula\b/g) - repeatedFormula + (data?.formulas ?? 0),
     // ShortExplainer(쇼츠형 설명)도 장면형 Viz로 센다.
     visualizations: (source.match(/<[^>]*(?:Viz|Diagram|Chart|ShortExplainer)\b/g) ?? []).length,
   };

@@ -145,48 +145,48 @@ export const macroArticles: Article[] = [
   },
   {
     slug: "what-ricardo-assumed",
-    title: "리카도의 논증은 자본이 국경을 넘지 않는다는 전제 위에 있습니다",
+    title: "리카도는 자본이 국경을 넘기 어렵다고 봤다",
     subcategory: "macro-numbers",
     sections: [
       {
         id: "overview",
-        title: "포르투갈이 둘 다 더 잘 만드는데도 교역이 일어납니다",
+        title: "포르투갈은 두 물건을 다 잘 만드는데 왜 교역할까?",
       },
       {
         id: "inside-vs-outside",
-        title: "부품 1. 같은 교환이 한 나라 안에서는 일어나지 않습니다",
+        title: "1. 국내에서 100명분과 80명분을 계속 바꿀 수 있을까?",
       },
       {
         id: "the-assumption",
-        title: "부품 2. 차이를 만드는 것은 자본이 국경을 넘기 어렵다는 것입니다",
+        title: "2. 자본이 국경을 넘기는 어렵다는 전제",
       },
       {
         id: "if-it-moves",
-        title: "부품 3. 전제가 풀리면 저자 자신이 다른 결론을 적습니다",
+        title: "3. 자본이 자유롭게 옮겨 간다면",
       },
       {
         id: "what-he-leaned-on",
-        title: "부품 4. 전제를 떠받친 것은 사람의 마음과 제도였습니다",
+        title: "4. 재산을 멀리 두는 불안과 낯선 제도",
       },
       {
         id: "handoff",
-        title: "2단계를 여기서 닫습니다",
+        title: "상품에 이어 자금도 국경을 넘는다면",
       },
     ],
     component: () => import("@/pages/articles/macro/what-ricardo-assumed"),
   },
   {
     slug: "global-capital-and-policy",
-    title: "국가 정책은 국제 자금의 제약을 지나 환율·금리·자산값에 닿는다",
+    title: "달러 빚을 갚을 때 원화가 더 필요한 이유",
     subcategory: "macro-global",
-    sections: [{"id": "overview", "title": "1. 다른 나라의 돈값이 내 사업의 지출을 바꿉니다"}, {"id": "black-box", "title": "2. 결정권과 돈의 경로를 함께 그립니다"}, {"id": "case", "title": "3. 1억 달러가 1000억 원에서 1200억 원으로 바뀝니다"}, {"id": "picture", "title": "4. 통화·만기·다시 정하는 날짜가 민감도를 만듭니다"}, {"id": "need", "title": "5. 환율을 붙잡으면 다른 곳에서 조정이 일어납니다"}, {"id": "names", "title": "6. 통화 불일치와 만기 연장은 다른 노출입니다"}, {"id": "mechanism", "title": "7. 은행의 조건 변화가 회사의 투자 예산에 닿습니다"}, {"id": "source", "title": "8. 국제 신용 통계는 개별 회사의 순위험을 보여 주지 않습니다"}, {"id": "comparison", "title": "9. 같은 달러 빚도 통화 제도에 따라 조정 경로가 다릅니다"}, {"id": "limits", "title": "10. 발표 뒤 움직인 가격이 모두 발표 때문에 움직인 것은 아닙니다"}],
+    sections: [{"id": "overview", "title": "1. 같은 달러 빚인데 원화로 얼마를 더 내야 할까?"}, {"id": "black-box", "title": "2. 누가 조건을 정하고 누가 돈을 갚을까?"}, {"id": "case", "title": "3. 원금 1억 달러가 1000억 원에서 1200억 원이 된다"}, {"id": "picture", "title": "4. 빌린 통화와 만기, 이자율을 다시 정하는 날"}, {"id": "need", "title": "5. 환율을 유지하려면 무엇을 조정해야 할까?"}, {"id": "names", "title": "6. 버는 통화가 다른 경우와 빚을 연장하지 못하는 경우"}, {"id": "mechanism", "title": "7. 은행이 8000만 달러만 연장하면 투자 예산은 어떻게 될까?"}, {"id": "source", "title": "8. 국제 신용 통계로는 회사에 남은 위험을 다 알 수 없다"}, {"id": "comparison", "title": "9. 달러 빚은 같아도 통화 제도가 다르면"}, {"id": "limits", "title": "10. 발표 뒤 가격이 움직였다면 발표가 원인일까?"}],
     component: () => import("@/pages/articles/macro/global-capital-and-policy"),
   },
   {
     slug: "narratives-and-market-regimes",
-    title: "대세는 사람들이 믿는 이야기와 실제 자금 제약이 서로를 바꿀 때 생긴다",
+    title: "가격이 오르면 전망대로 돈을 벌었다고 봐도 될까?",
     subcategory: "macro-global",
-    sections: [{"id": "overview", "title": "1. 좋은 미래 이야기가 주문과 사업비로 바뀌는 길을 봅니다"}, {"id": "black-box", "title": "2. 발표·주문·투자가 서로를 바꿉니다"}, {"id": "case", "title": "3. 매년 100을 받던 기대가 150으로 높아집니다"}, {"id": "picture", "title": "4. 미래 현금·기다림의 값·새 지분 수를 따로 적습니다"}, {"id": "need", "title": "5. 미래를 기다리는 동안 자금이 있어야 계획을 실행합니다"}, {"id": "names", "title": "6. 서사·할인율·희석을 서로 다른 숫자에 붙입니다"}, {"id": "mechanism", "title": "7. 높아진 가격은 같은 투자비로 넘길 지분을 줄일 수 있습니다"}, {"id": "source", "title": "8. 현금이 늘어난 이유를 영업·투자·조달로 나눕니다"}, {"id": "comparison", "title": "9. 믿음의 변화가 가격 하락을 키우려면 자금의 통로가 있어야 합니다"}, {"id": "limits", "title": "10. 가격 밖에서 틀렸다고 말할 기준을 정합니다"}],
+    sections: [{"id": "overview", "title": "1. 새 기술에 대한 기대가 언제 사업비로 이어질까?"}, {"id": "black-box", "title": "2. 발표는 주문을 바꾸고 사업 결과는 기대를 바꾼다"}, {"id": "case", "title": "3. 매년 남길 현금을 100에서 150으로 고쳐 본다"}, {"id": "picture", "title": "4. 미래의 현금, 오늘 가치, 한 주의 몫"}, {"id": "need", "title": "5. 공장이 돈을 벌기 전에 건설비를 내려면"}, {"id": "names", "title": "6. 시장 서사와 할인율, 지분 희석을 구별한다"}, {"id": "mechanism", "title": "7. 같은 200을 마련하는 데 지분을 얼마나 넘길까?"}, {"id": "source", "title": "8. 들어온 현금을 영업과 투자, 자금조달로 나눈다"}, {"id": "comparison", "title": "9. 담보를 다시 평가할 때 가격 하락이 더 커질 수 있다"}, {"id": "limits", "title": "10. 가격을 보지 않고도 전망이 틀렸는지 확인하려면"}],
     component: () => import("@/pages/articles/macro/narratives-and-market-regimes"),
   },
 ];

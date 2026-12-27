@@ -9792,7 +9792,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "libp2p connection upgrade pipeline",
     definition:
-      "Multiaddr로 만든 transport connection에 peer-authenticated security와 stream multiplexer를 순서대로 결합해 Swarm이 소유할 (PeerId, StreamMuxer) output으로 바꾸는 연결 조립 계약입니다.",
+      "주소(multiaddr)로 만든 전송 연결에 상대 인증과 통신 보호, 스트림 다중화 기능을 차례로 결합한다. Swarm은 이 결과를 (PeerId, StreamMuxer)로 받아 관리한다.",
     canonicalHref: "/cs/p2p/libp2p#overview",
   },
   "rust-libp2p-event-ownership": {
@@ -9801,7 +9801,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "rust-libp2p Swarm·Behaviour·Handler event ownership",
     definition:
-      "rust-libp2p v0.57.1에서 NetworkBehaviour의 peer-global protocol state, ConnectionHandler의 connection-local substream state와 Swarm의 transport·pool 조율을 command/event 방향으로 분리하고 지속적인 poll로 진행시키는 ownership 구조입니다.",
+      "rust-libp2p v0.57.1에서 NetworkBehaviour는 여러 상대의 프로토콜 상태를, ConnectionHandler는 개별 연결의 하위 스트림을 관리한다. Swarm은 전송 계층과 연결 풀을 조율한다. 계속 poll하면 이들 사이에서 명령과 이벤트가 오간다.",
     canonicalHref: "/cs/p2p/libp2p#swarm-loop",
   },
   "libp2p-substream-protocol-negotiation": {
@@ -9810,7 +9810,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "libp2p substream protocol negotiation",
     definition:
-      "Secure multiplexed connection에서 새 substream을 열고 양쪽이 지원하는 protocol ID 하나를 합의한 뒤 negotiated stream을 connection-local handler에 인계하는 절차입니다.",
+      "보호된 다중화 연결에서 하위 스트림을 하나 연다. 양쪽이 지원하는 프로토콜 ID 하나에 합의한 뒤 스트림을 그 연결의 Handler에 넘긴다.",
     canonicalHref: "/cs/p2p/libp2p#handler-trait",
   },
   "noise-xx-handshake-state": {
@@ -9819,7 +9819,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Noise XX handshake state",
     definition:
-      "서로의 static key를 미리 모르는 initiator와 responder가 →e, ←e·ee·s·es, →s·se token 순서로 DH output과 transcript를 symmetric state에 섞고 양방향 CipherState로 전환하는 authenticated key-exchange pattern입니다.",
+      "서로의 고정 키를 미리 모르는 요청자와 응답자가 →e, ←e·ee·s·es, →s·se 순서로 DH 결과와 협상 기록을 상태에 반영한다. 상대를 인증하고 양방향 CipherState로 넘어가는 키 교환 패턴이다.",
     canonicalHref: "/cs/p2p/libp2p-noise#handshake-flow",
   },
   "libp2p-noise-identity-binding": {
@@ -9828,7 +9828,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "libp2p Noise identity binding",
     definition:
-      "Noise static DH public key에 domain-separated prefix를 붙여 libp2p identity key로 서명하고 observed PeerId를 유도해 channel key를 실제 peer identity에 묶은 뒤, 상위 dial owner가 target PeerId와 비교하는 방법입니다.",
+      "용도를 구분하는 접두어 뒤에 Noise 고정 DH 공개 키를 붙여 libp2p 신원 키로 서명한다. 서명을 확인하고 실제 PeerId를 구해 채널 키와 신원을 연결한다. 상위 계층은 이 값을 요청한 PeerId와 비교한다.",
     canonicalHref: "/cs/p2p/libp2p-noise#keypair-signing",
   },
   "noise-framed-transport-lifecycle": {
@@ -9837,7 +9837,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "noise-libp2p framed transport lifecycle",
     definition:
-      "2-byte big-endian ciphertext length 65,535와 application frame 64,511의 경계를 지키며 Noise message를 handshake·transport phase에 따라 처리하고 AEAD failure·truncation에서 plaintext fallback 없이 connection을 종료하는 I/O 수명 계약입니다.",
+      "핸드셰이크와 전송 단계에 맞춰 Noise 메시지를 처리한다. 암호문은 2바이트 빅엔디언 길이로 최대 65,535바이트, 평문은 한 프레임에 최대 64,511바이트다. AEAD 검증이 실패하거나 프레임이 잘리면 평문을 넘기지 않고 연결을 끝낸다.",
     canonicalHref: "/cs/p2p/libp2p-noise#finish-verify",
   },
   "libp2p-tcp-multiaddr-dial": {
@@ -9846,7 +9846,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "libp2p TCP multiaddr dial·listen",
     definition:
-      "IP·TCP multiaddr를 socket address로 해석하고 lazy nonblocking dial future 또는 listener event로 바꾸며 address·connect·accept 실패를 구분하는 transport 경계입니다. DNS 이름 해석과 여러 주소 경주는 상위 wrapper·dial orchestration의 책임입니다.",
+      "IP와 TCP 포트가 담긴 multiaddr를 소켓 주소로 바꾼 뒤 비차단 연결 작업 또는 수신 이벤트로 넘긴다. 주소 해석과 연결 시도, 수락 단계의 실패를 구분한다. DNS 이름 해석과 여러 주소의 동시 시도는 상위 계층이 맡는다.",
     canonicalHref: "/cs/p2p/libp2p-tcp#dial-listen",
   },
   "libp2p-tcp-socket-lifecycle": {
@@ -9855,7 +9855,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "libp2p TCP socket option·backpressure lifecycle",
     definition:
-      "Nonblocking socket의 NODELAY·backlog·TTL·dial별 best-effort port reuse를 workload trade-off로 선택하고 connect·accept·timeout·cancellation부터 close까지 buffer와 자원 소유권을 추적하는 계약입니다.",
+      "부하에 맞춰 비차단 소켓의 NODELAY와 backlog, TTL, 요청별 포트 재사용 여부를 고른다. 연결 시도와 수락, 시간 초과와 취소, 종료 때까지 버퍼와 자원을 누가 관리하는지 확인한다.",
     canonicalHref: "/cs/p2p/libp2p-tcp#socket-creation",
   },
   "algebraic-field-contract": {
@@ -14132,7 +14132,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "BitTorrent metainfo and piece integrity",
     definition:
-      "v1 metainfo의 info dictionary와 piece length·piece hash를 사용해 같은 torrent를 식별하고 완성한 piece의 byte 무결성을 검증하는 경계입니다.",
+      "v1 메타정보의 info 사전으로 같은 토렌트인지 확인한다. 조각 길이와 조각별 해시로 완성한 조각의 무결성을 검증한다.",
     canonicalHref: "/cs/p2p/bittorrent#overview",
   },
   "bittorrent-peer-discovery-boundary": {
@@ -14140,7 +14140,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "BitTorrent peer discovery boundary",
     definition:
-      "Tracker 또는 BEP 5 DHT가 swarm 후보 endpoint를 찾는 역할과 peer handshake·payload 전송·정직성 검증을 분리하는 경계입니다.",
+      "트래커나 BEP 5의 DHT에서 같은 자료를 주고받을 피어의 주소 후보를 찾는다. 핸드셰이크와 데이터 전송, 상대의 신뢰도 확인은 별도 과정이다.",
     canonicalHref: "/cs/p2p/bittorrent#peer-discovery",
   },
   "bittorrent-peer-wire-transfer": {
@@ -14148,7 +14148,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "BitTorrent peer-wire piece transfer",
     definition:
-      "Info-hash handshake 뒤 bitfield·choke 상태를 확인하고 index·offset·length로 block을 요청해 piece를 조립하는 전송 절차입니다.",
+      "핸드셰이크에서 info_hash를 맞춘 뒤 비트필드와 전송 중단 상태를 확인한다. 조각 번호와 시작 위치, 길이로 블록을 요청해 조각을 조립한다.",
     canonicalHref: "/cs/p2p/bittorrent#piece-verify",
   },
   "bittorrent-piece-retry": {
@@ -14156,7 +14156,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "BitTorrent piece validation and retry",
     definition:
-      "Block timeout·choke·transport failure와 완성 piece hash mismatch를 구분해 provenance를 남기고 다른 peer에 bounded request를 재배치하는 복구 절차입니다.",
+      "블록 수신 시간 초과와 전송 중단, 통신 오류와 완성한 조각의 해시 불일치를 구분한다. 각 블록의 출처를 기록하고 한도 안에서 다른 피어에게 다시 요청한다.",
     canonicalHref: "/cs/p2p/bittorrent#release",
   },
   "discv4-signed-datagram-envelope": {
@@ -18733,7 +18733,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Iroh EndpointAddr identity boundary",
     definition:
-      "Iroh v1.4.1에서 endpoint identity와 direct·relay·custom candidate addresses를 묶고 필요하면 AddressLookup으로 경로를 보태되 provider discovery와 content possession evidence를 별도 단계로 유지하는 연결 경계입니다.",
+      "Iroh v1.4.1은 상대 ID와 직접 연결, 중계, 사용자 정의 전송 주소 후보를 묶는다. 필요하면 AddressLookup으로 경로를 보탠다. 제공자를 찾고 내용을 실제로 보유했는지 확인하는 절차는 따로 둔다.",
     canonicalHref: "/cs/p2p/iroh#overview",
   },
   "iroh-alpn-application-dispatch": {
@@ -18742,7 +18742,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Iroh ALPN application dispatch",
     definition:
-      "Authenticated endpoint connection에서 non-empty ALPN으로 versioned application handler를 선택하고 authorization·payload validation은 handler에 남기는 v1.4.1 dispatch 방법입니다.",
+      "v1.4.1에서는 인증을 마친 연결에서 비어 있지 않은 ALPN으로 버전에 맞는 응용 처리기를 고른다. 요청 권한과 내용 검사는 처리기에서 맡는다.",
     canonicalHref: "/cs/p2p/iroh#endpoint-alpn",
   },
   "iroh-direct-relay-path-selection": {
@@ -18751,7 +18751,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Iroh direct · relay path selection",
     definition:
-      "Direct/custom을 primary, relay를 backup으로 나누고 같은 tier에서 biased RTT와 switching threshold를 사용해 active path flapping을 줄이는 v1.4.1 선택 방법입니다.",
+      "v1.4.1에서 직접 연결과 사용자 정의 전송은 우선 경로, 중계는 예비 경로다. 같은 순위에서는 보정한 왕복 시간에 전환 기준을 적용해 잦은 경로 전환을 줄인다.",
     canonicalHref: "/cs/p2p/iroh#path-selection",
   },
   "iroh-path-failure-retry-gate": {
@@ -18760,7 +18760,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Iroh path failure · retry gate",
     definition:
-      "Path state·identity/ALPN failure·direct-to-relay fallback을 분류하고 bounded retry·stream cleanup·CID verification 뒤에만 application artifact를 release하는 경계입니다.",
+      "경로 상태와 신원 또는 ALPN 확인 실패, 직접 연결에서 중계로 바꾼 상황을 구분한다. 필요한 재시도를 한도 내에서 마치고 스트림을 정리한 뒤 CID를 검증해야 결과를 공개한다.",
     canonicalHref: "/cs/p2p/iroh#release",
   },
   "kubo-provider-candidate-boundary": {
@@ -18769,7 +18769,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Kubo provider candidate boundary",
     definition:
-      "Kubo v0.43.1 provider query 결과를 질의할 peer 후보로 해석하고 현재 block possession·latency·integrity evidence와 분리하는 routing 경계입니다.",
+      "Kubo v0.43.1에서 제공자 검색으로 얻는 것은 물어볼 피어의 목록이다. 실제 보유 여부와 응답 시간, 블록 무결성은 따로 확인한다.",
     canonicalHref: "/cs/p2p/kubo#routing-bitswap",
   },
   "kubo-bitswap-block-receipt": {
@@ -18778,7 +18778,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Kubo Bitswap block receipt",
     definition:
-      "Candidate peer에서 받은 block bytes를 requested CID로 다시 검증해 local blockstore에 admit하고 provider advertisement와 실제 content receipt를 구분하는 경계입니다.",
+      "후보에게서 받은 블록의 바이트가 요청한 CID와 일치해야 내 저장소에 넣는다. 제공 공지와 블록 수신을 구분한다.",
     canonicalHref: "/cs/p2p/kubo#routing-bitswap",
   },
   "kubo-pin-gc-retention-boundary": {
@@ -18787,7 +18787,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Kubo pin · GC retention boundary",
     definition:
-      "Pin·MFS·internal roots에서 reachable blocks를 local protected set으로 표시하고 나머지만 sweep하되 mark failure·replication·backup과 구분하는 v0.43.1 repository 경계입니다.",
+      "Kubo v0.43.1에서 고정 항목과 MFS, 내부 루트로부터 닿는 블록은 보호하고 나머지만 정리한다. 필수 표시가 실패하면 멈춘다. 복제와 백업은 별도 작업이다.",
     canonicalHref: "/cs/p2p/kubo#pinning-gc",
   },
   "kubo-gateway-content-verification": {
@@ -18796,7 +18796,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Kubo gateway content verification",
     definition:
-      "일반 gateway의 HTTP status·deserialized file body를 root CID receipt로 오인하지 않고 raw block 또는 CAR의 CID·DAG traversal을 검증한 뒤 release하는 방법입니다.",
+      "일반 게이트웨이의 응답 상태와 복원한 파일만으로는 루트 CID를 확인할 수 없다. 원시 블록이나 CAR의 CID와 필요한 DAG 경로를 검증한 뒤 공개한다.",
     canonicalHref: "/cs/p2p/kubo#release",
   },
   "rust-gossipsub-publish-cache-receipt": {
@@ -18805,7 +18805,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "rust-libp2p GossipSub publish cache receipt",
     definition:
-      "rust-libp2p v0.57.1 publish가 transform·source+sequence message ID·duplicate cache·recipient queue를 통과했다는 local receipt와 remote durable processing·CID integrity를 구분하는 경계입니다.",
+      "rust-libp2p v0.57.1에서 발행 성공은 전송 변환과 발신자·일련번호 ID 계산, 중복 확인을 거쳐 수신 대상의 대기열에 들어갔다는 뜻이다. 상대의 처리나 보관 여부와 CID 무결성은 따로 확인한다.",
     canonicalHref: "/cs/p2p/libp2p-gossipsub#publish-heartbeat",
   },
   "rust-gossipsub-heartbeat-mesh-maintenance": {
@@ -18814,7 +18814,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "rust-libp2p GossipSub heartbeat maintenance",
     definition:
-      "기본 1초 heartbeat마다 mesh 6/5/12 GRAFT·PRUNE, fanout expiry, message-cache shift와 IHAVE/IWANT promises를 bounded state로 갱신하는 v0.57.1 maintenance 방법입니다.",
+      "v0.57.1은 기본 1초마다 이웃 수 6, 5, 12를 기준으로 GRAFT와 PRUNE을 처리한다. 팬아웃 만료와 메시지 캐시 이동, IHAVE와 IWANT 약속도 정해진 한도 안에서 관리한다.",
     canonicalHref: "/cs/p2p/libp2p-gossipsub#publish-heartbeat",
   },
   "rust-gossipsub-score-threshold-action": {
@@ -18823,7 +18823,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "rust-libp2p GossipSub score · threshold action",
     definition:
-      "Topic cap, application·IP·behavior·slow-peer terms와 decay를 local peer score로 합치고 configured publish·gossip·graylist thresholds로 node-local action을 고르는 방법입니다.",
+      "주제별 상한과 앱, IP, 행동, 지연, 감쇠를 반영해 각 노드에서 점수를 구한다. 발행과 전파, 제한 목록의 기준점과 비교해 동작을 결정한다.",
     canonicalHref: "/cs/p2p/libp2p-gossipsub#peer-scoring",
   },
   "rust-gossipsub-validation-retry-gate": {
@@ -18832,7 +18832,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "rust-libp2p GossipSub validation · retry gate",
     definition:
-      "Strict wire validation과 optional application Accept·Reject·Ignore decision을 구분하고 cache·promise retry와 이미 전달된 message의 global rollback 한계를 명시하는 release 경계입니다.",
+      "Strict가 확인할 전송 조건과 수동 검증의 Accept, Reject, Ignore를 구분한다. 캐시 수명과 재시도 한도를 지키고 전달한 메시지를 전부 회수할 수 없음을 고려한다.",
     canonicalHref: "/cs/p2p/libp2p-gossipsub#release",
   },
   "rust-libp2p-quic-peerid-tls-binding": {
@@ -18841,7 +18841,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "rust-libp2p QUIC PeerId · TLS binding",
     definition:
-      "TLS handshake certificate에서 authenticated observed PeerId를 추출하고 multiaddr의 target PeerId와 상위 dial owner가 비교해 mismatch connection을 release하지 않는 v0.57.1 경계입니다.",
+      "v0.57.1은 TLS 핸드셰이크의 인증서로 실제 상대의 PeerId를 얻는다. 상위 연결 관리자는 이를 주소에서 기대한 ID와 대조하고 다르면 요청한 연결로 넘기지 않는다.",
     canonicalHref: "/cs/p2p/libp2p-quic#identity-stream",
   },
   "rust-libp2p-quic-native-stream-mux": {
@@ -18850,7 +18850,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "rust-libp2p native QUIC stream mux",
     definition:
-      "UDP·TLS 1.3 기반 QUIC connection의 bidirectional streams를 native multiplexing으로 사용해 별도 Noise·Yamux upgrade를 겹치지 않는 v0.57.1 transport 구조입니다.",
+      "v0.57.1은 UDP와 TLS 1.3 기반의 QUIC 연결에서 자체 양방향 스트림으로 다중화를 제공한다. Noise와 Yamux를 따로 더하지 않는다.",
     canonicalHref: "/cs/p2p/libp2p-quic#identity-stream",
   },
   "rust-libp2p-quic-socket-reuse-holepunch": {
@@ -18859,7 +18859,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "rust-libp2p QUIC socket-reuse hole punch",
     definition:
-      "Listening UDP endpoint의 NAT mapping을 재사용하며 target PeerId, remote-address별 attempt dedup, randomized 64-byte punch와 handshake timeout으로 direct dial을 제한하는 v0.57.1 방법입니다.",
+      "v0.57.1은 수신 중인 UDP 통신 지점의 NAT 주소 대응을 재사용한다. 기대한 PeerId를 지정하고 상대 주소별 중복을 막으며 임의의 64바이트로 직접 연결을 시도할 때 핸드셰이크 제한 시간을 적용한다.",
     canonicalHref: "/cs/p2p/libp2p-quic#hole-punching",
   },
   "rust-libp2p-quic-stream-release-gate": {
@@ -18868,7 +18868,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "rust-libp2p QUIC stream release gate",
     definition:
-      "Stream·connection·congestion window, stream reset과 connection close의 scope를 구분하고 protocol response와 CID 검증 뒤에만 content를 release하는 경계입니다.",
+      "스트림과 연결, 혼잡 제어의 한도를 구분하고 스트림 초기화와 연결 종료의 범위를 나눈다. 응용 프로토콜의 응답과 CID를 확인한 뒤에만 내용을 공개한다.",
     canonicalHref: "/cs/p2p/libp2p-quic#release",
   },
   "gpu-witness-dataflow-dag": {
@@ -19021,7 +19021,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "rust-libp2p Yamux upgrade · version boundary",
     definition:
-      "rust-libp2p v0.57.1에서 /yamux/1.0.0 wire protocol negotiation과 libp2p-yamux 0.48.0·rust-yamux 0.14.0 implementation release를 서로 다른 version 경계로 구분합니다.",
+      "rust-libp2p v0.57.1에서 협상하는 ID는 /yamux/1.0.0이다. 구현에 쓰는 버전은 libp2p-yamux 0.48.0과 rust-yamux 0.14.0이다.",
     canonicalHref: "/cs/p2p/libp2p-yamux#stream-open",
   },
   "rust-libp2p-yamux-inbound-buffer-backpressure": {
@@ -19030,7 +19030,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "rust-libp2p Yamux inbound buffer backpressure",
     definition:
-      "Slow application consumer 앞에서 새 inbound streams를 pinned bounded queue까지만 보관하고 overflow stream을 drop/reset해 connection-local memory를 제한하는 wrapper admission 경계입니다.",
+      "애플리케이션이 느리면 어댑터가 새 수신 스트림을 정해진 수만큼 보관한다. 넘치는 스트림을 버리거나 초기화해 해당 연결이 쓰는 메모리를 제한한다.",
     canonicalHref: "/cs/p2p/libp2p-yamux#connection-poll",
   },
   "rust-libp2p-yamux-stream-credit-lifecycle": {
@@ -19039,7 +19039,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Yamux stream credit lifecycle",
     definition:
-      "각 stream의 256 KiB initial receive window에서 DATA를 차감하고 application read가 half-window 문턱을 넘을 때 WINDOW_UPDATE를 돌려주며, shared socket bottleneck과 구분하는 flow-control lifecycle입니다.",
+      "스트림마다 256 KiB로 시작하는 창에서 받은 DATA를 뺀다. 읽은 양이 최대 창의 절반 이상이면 WINDOW_UPDATE를 보낸다. 공유 소켓이 막힌 경우와 구분한다.",
     canonicalHref: "/cs/p2p/libp2p-yamux#stream-credit",
   },
   "rust-libp2p-yamux-stream-connection-failure-scope": {
@@ -19048,7 +19048,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Yamux stream · connection failure scope",
     definition:
-      "한 substream reset의 partial request cleanup과 GO_AWAY·underlying I/O failure가 sibling streams 전체에 미치는 영향을 분리해 retry·release 범위를 정하는 경계입니다.",
+      "스트림 하나를 초기화할 때는 그 요청의 미완료 부분을 정리한다. GO_AWAY나 기본 연결의 입출력 오류는 다른 스트림까지 영향을 주므로 재시도와 완료 범위를 다시 정한다.",
     canonicalHref: "/cs/p2p/libp2p-yamux#release",
   },
   "rqbit-peer-candidate-session-boundary": {
@@ -19057,7 +19057,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "rqbit peer candidate · session boundary",
     definition:
-      "rqbit v9.0.1에서 DHT·tracker·PEX가 공급한 endpoint 후보를 실제 연결·handshake·unchoke를 통과한 peer session과 구분하고 failure/backoff lifecycle을 추적하는 경계입니다.",
+      "rqbit v9.0.1은 DHT와 트래커, PEX에서 얻은 후보와 실제로 연결해 핸드셰이크와 전송 허용을 마친 세션을 구분한다. 실패하면 대기 시간을 두고 다시 시도한다.",
     canonicalHref: "/cs/p2p/rqbit#peer-piece",
   },
   "rqbit-inflight-piece-owner": {
@@ -19066,7 +19066,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "rqbit in-flight piece owner",
     definition:
-      "HAVE·QUEUED·IN_FLIGHT·NOT_NEEDED invariant에서 현재 owner를 기록하고 10×/3× steal·cancel·bounded late response·owner recheck를 처리하는 rqbit v9.0.1 scheduling state입니다.",
+      "rqbit v9.0.1에서 조각 하나는 HAVE, QUEUED, IN_FLIGHT, NOT_NEEDED 중 한 상태다. 현재 담당자를 기록하고 10배·3배 기준을 적용한다. 담당을 바꾸면 이전 요청을 취소하고 늦은 응답을 한도 안에서 처리하며 담당자를 다시 확인한다.",
     canonicalHref: "/cs/p2p/rqbit#peer-piece",
   },
   "rqbit-piece-hash-admission": {
@@ -19075,7 +19075,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "rqbit piece hash admission",
     definition:
-      "완성된 BTv1 piece bytes를 storage에서 읽어 metainfo expected SHA-1과 비교한 뒤 일치할 때만 downloaded-and-checked·have·reader readiness로 이동시키는 admission gate입니다.",
+      "저장소에서 비트토렌트 v1 조각을 읽어 메타정보의 SHA-1 값과 대조한다. 값이 같을 때만 검증과 수신을 마쳤다고 표시하고 읽을 수 있게 한다.",
     canonicalHref: "/cs/p2p/rqbit#piece-verify",
   },
   "rqbit-range-stream-readiness": {
@@ -19084,7 +19084,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "rqbit range stream readiness",
     definition:
-      "한 file의 현재 read position을 torrent piece로 옮겨 checked piece의 byte만 반환하고, 다음 piece가 없으면 waker를 등록해 Pending으로 멈췄다가 completion 뒤 이어 읽는 rqbit v9.0.1 경계입니다.",
+      "rqbit v9.0.1은 파일 안의 현재 위치를 토렌트 조각 번호로 바꾸고 검증한 조각의 바이트만 돌려준다. 다음 조각이 없으면 깨울 대상을 등록하고 Pending으로 기다리다가 조각이 준비되면 이어서 읽는다.",
     canonicalHref: "/cs/p2p/rqbit#range-release",
   },
   "commonware-authenticated-handshake-transcript": {
@@ -32739,7 +32739,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "시장을 이용하는 거래비용",
     aliases: ["시장 이용 비용", "가격 탐색 비용"],
     definition:
-      "상대와 가격을 알아보고 조건을 협상하며 계약 이행을 확인하는 데 자원이 듭니다. 밖의 4를 탐색 1·협상 1·검사와 이행 확인 2로 둡니다. 넷째 일을 들이면 밖의 4가 빠지고 안의 4가 추가되어 합계 18이 유지됩니다. 생산비·품질·수량이 같다는 가정 아래 조정 비용을 비교합니다. 실제로 다르면 두 경로의 전체 비용을 같은 범위로 맞춥니다.",
+      "상대와 가격을 알아보고 조건을 협상하고 약속을 확인하는 데도 자원이 든다. 밖의 비용 4는 탐색 1, 협상 1, 검사와 이행 확인 2로 나눈다. 넷째 일을 직접 맡으면 밖의 4가 빠지고 안의 4가 들어가 합계는 여전히 18이다. 생산비와 품질, 수량이 같다고 가정해 조정 비용만 비교했다. 실제로 다르다면 양쪽 비용의 범위를 맞춰 다시 합산한다.",
     canonicalHref: "/economics/firms/why-firms-exist#cost-of-market",
   },
   "contracts-collapsed-into-one": {
@@ -32749,7 +32749,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "반복 계약과 제한된 지시 권한",
     aliases: ["반복 협상과 계약", "지시 권한의 범위"],
     definition:
-      "보수·업무 범위 등을 미리 정하고 허용된 범위의 세부 작업을 나중에 배정하면 반복 협상의 일부를 줄일 수 있습니다. 여섯 작업을 매번 협상하는 가정과 기본 약정 뒤에 여섯 작업을 배정하는 가정을 비교합니다. 감독과 이행 확인은 남습니다. 고용 계약은 내용이 완전히 비어 있지 않으며 지시 권한에는 약정과 법의 제한이 있습니다. 장기 외주 계약도 가능하므로 계약서 수만으로 기업 내부를 판정하지 않습니다.",
+      "보수와 업무 범위를 미리 정하고 그 안의 세부 작업을 나중에 배정하면 반복 협상을 일부 줄일 수 있다. 여섯 작업마다 다시 협상할 때와 기본 약정 뒤 여섯 작업을 배정할 때를 비교한다. 감독과 약속 확인은 여전히 필요하다. 고용 계약은 빈 문서가 아니다. 약정과 법이 지시 권한을 제한한다. 장기 외주 계약도 가능하므로 계약서 수만으로 기업 내부인지 가릴 수 없다.",
     canonicalHref: "/economics/firms/why-firms-exist#one-contract",
   },
   "firm-boundary-at-equal-margin": {
@@ -32759,7 +32759,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "기업 경계와 한계비용 비교",
     aliases: ["조직의 경계", "내부화 한계", "정수 작업의 비용 최소화"],
     definition:
-      "같은 여섯 일을 끝낼 때 안의 합계와 남은 밖의 비용을 더해 전체 비용을 최소화합니다. 안이 1·2·3·4·5·6이고 밖이 4이면 세 개와 네 개가 모두 18로 최저입니다. 밖이 3.5이면 세 개에서 16.5가 유일한 최저이며 정확한 비용 등식은 없습니다. 순서대로 들이고 다른 작업에 영향이 없으며 생산비·품질·수량이 같고 설립·전환 비용이 0인 모형입니다. 추가 비용이 감소하지 않는 조건에서 부호 비교가 전체 최저로 이어집니다.",
+      "직접 하는 일과 밖에 맡기는 일의 비용을 더해 여섯 작업의 합계가 가장 낮은 조합을 찾는다. 안에서 차례로 1·2·3·4·5·6, 밖에서 건당 4가 들면 세 개와 네 개 모두 18로 최저다. 밖이 3.5라면 세 개에서만 16.5로 가장 싸다. 안팎의 비용이 정확히 같은 일은 없다. 앞에서부터 맡고 다른 작업에는 영향이 없다. 생산비와 품질, 수량은 같고 설립비와 전환 비용은 0이다. 추가 비용이 줄어들지 않으면 차이의 부호로 전체 최저를 찾을 수 있다.",
     canonicalHref: "/economics/firms/why-firms-exist#boundary",
   },
   "diminishing-returns-to-organising": {
@@ -32769,7 +32769,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "내부 조정의 추가 부담과 변화",
     aliases: ["관리의 수확 체감", "내부 조정 비용"],
     definition:
-      "다루는 일이 늘거나 장소·작업 종류가 달라지면 내부 배정과 감독의 추가 부담이 커질 수 있습니다. 안쪽 비용 1·2·3·4·5·6을 고정하고 밖의 비용을 5로 바꾸면 최저가 4·5개, 2로 바꾸면 1·2개입니다. 동률이면 더 들이는 약속을 명시합니다. 비용 상승은 상황에 대한 가정이지 모든 기업의 법칙이 아닙니다. 안이 항상 5이고 밖이 4이면 내부 비용이 증가하지 않아도 전부 밖에 둡니다. 기술은 양쪽 비용을 바꿀 수 있습니다.",
+      "일의 수가 늘거나 장소와 작업 종류가 달라지면 안에서 배정하고 감독할 때 추가 부담이 커질 수 있다. 안쪽 비용을 1·2·3·4·5·6으로 두고 바깥 비용만 5로 올리면 4·5개에서, 2로 낮추면 1·2개에서 합계가 가장 작다. 동률이면 하나 더 맡는다고 정했다. 비용 상승은 가정이다. 모든 기업에 적용되는 법칙은 아니다. 안이 늘 5, 밖이 4라면 내부 비용이 더 오르지 않아도 모두 밖에 둔다. 기술은 양쪽 비용을 바꿀 수 있다.",
     canonicalHref: "/economics/firms/why-firms-exist#what-moves",
   },
   "roundabout-production-economies": {
@@ -32779,7 +32779,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "준비 비용과 생산 방법의 선택",
     aliases: ["우회 생산", "돌아가는 방법", "간접적 생산 방법"],
     definition:
-      "설비를 먼저 갖춰 이후 직접 작업을 줄일 수 있습니다. 고정비를 나누는 효과와 방법 자체를 바꾸는 효과를 구분합니다. B=60+4N에서 20개의 평균은 7, 100개의 평균은 4. 6입니다. 같은 방법에서도 평균이 낮아집니다. 100개에서는 C=300+N의 400이 B 460보다 작습니다. 같은 품질·기간·생산 여력과 아직 지출하지 않은 준비 비용을 비교합니다. 이미 돌려받을 수 없이 쓴 60은 새 5개 주문의 추가 비용에 다시 더하지 않으며 기회비용·재가동 비용 등은 따로 확인합니다.",
+      "설비를 먼저 갖추면 이후에 직접 하는 일을 줄일 수 있다. 고정비를 나눠 아끼는 돈과 방법 자체를 바꿔 아끼는 돈을 구분한다. B=60+4N에서 20개의 평균은 7, 100개의 평균은 4.6이다. 같은 방법으로도 평균이 낮아진다. 100개에서는 C=300+N의 400이 B의 460보다 작다. 품질과 기간, 생산 여력이 같고 준비 비용을 내기 전의 비교다. 이미 낸 60을 돌려받지 못하면 새 주문 5개의 추가 비용에 다시 더하지 않는다. 기회비용과 재가동 비용 등은 따로 본다.",
     canonicalHref: "/economics/firms/scale-and-cost-structure#roundabout",
   },
   "minimum-market-for-a-detour": {
@@ -32789,7 +32789,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "생산 방법의 비용 동률 수량",
     aliases: ["최소 수량", "분업은 시장의 크기가 제한한다", "N*"],
     definition:
-      "새 방법에 먼저 더 쓰는 돈을 하나마다 아끼는 돈으로 나누면 두 비용이 같은 수량을 구할 수 있습니다. A/B는 60÷6=10에서 동률, 정수 11개부터B가 더 쌉니다.B/C는(300−60)÷(4−1)=80에서 동률, 81개부터C가 더 쌉니다. 준비 비용 차이와 하나당 절약액이 양수이며 같은 수량·품질·납기·가동 여력을 전제합니다. 준비 비용만 크다고 필요한 수량이 반드시 커지지는 않으며 모든 대안을 비교합니다.",
+      "처음에 더 드는 돈을 한 개마다 아끼는 돈으로 나누면 두 비용이 같은 수량을 구할 수 있다. A와 B는 60÷6=10에서 동률이고 정수 11개부터 B가 싸다. B와 C는 (300−60)÷(4−1)=80에서 비용이 같고 81개부터 C가 싸다. 준비 비용 차이와 한 개당 절약액이 양수이고 수량과 품질, 납기, 가동 여력이 같다. 준비 비용이 크다고 필요한 수량도 반드시 크지는 않으므로 모든 대안을 비교한다.",
     canonicalHref: "/economics/firms/scale-and-cost-structure#minimum-market",
   },
   "market-extent-is-produced": {
@@ -32799,7 +32799,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "생산 능력과 구매력의 상호 영향",
     aliases: ["시장 크기의 내생성", "사들일 힘", "분업이 분업을 부른다"],
     definition:
-      "생산성 변화가 다른 산업의 가격·소득·주문을 바꾸면 전문화의 조건도 달라질 수 있습니다. 세 고객의 30개 주문을 모은 90개 계획은 실제 주문과 지급 능력이 있을 때 성립합니다. 인구가 그대로여도 구매력과 산업 사이의 거래는 달라질 수 있습니다. Young 533~534쪽은 생산 활동 사이의 비례와 수요·공급 반응, 자본 축적·기술 습득·이동의 시간 조건을 논의합니다. 생산이 늘면 반드시 팔리거나 무한 성장한다는 뜻은 아닙니다.",
+      "생산성이 달라져 다른 산업의 가격과 소득, 주문이 변하면 전문화가 가능한 조건도 달라질 수 있다. 세 고객의 30개씩을 모아 90개를 만들려면 실제 주문과 지급 능력이 있어야 한다. 인구가 같아도 구매력과 산업 간 거래는 바뀔 수 있다. Young의 533~534쪽은 생산 활동의 비례, 수요와 공급의 반응, 자본을 모으고 기술을 익히고 이동하는 데 드는 시간을 다룬다. 더 만들면 꼭 팔리거나 무한히 성장한다는 뜻은 아니다.",
     canonicalHref:
       "/economics/firms/scale-and-cost-structure#market-is-produced",
   },
@@ -32810,7 +32810,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "전문 업체가 여러 고객의 물량을 모으는 효과",
     aliases: ["산업의 분화", "중간 단계의 독립", "회사 크기의 한계"],
     definition:
-      "한 업체만으로 부족한 수량을 전문 생산자가 여러 고객에게서 모으면 다른 생산 방법을 선택할 수 있습니다. 각자 30개를 B로 만들면 180×3=540입니다. 90개를 모아 C로 만들면 390이며 추가 비용 60을 더하면 450, 180을 더하면 570입니다. 부품 규격·일정·공급 능력을 맞추고 운송·검사·계약 비용을 더합니다. 생산 절약분이 고객 가격으로 전부 이전되거나 산업이 반드시 분리된다는 뜻은 아닙니다.",
+      "고객 한 곳으로는 물량이 모자라도 전문 생산자가 여러 고객의 주문을 모으면 다른 방법으로 만들 수 있다. 각자 30개를 B로 만들면 180×3=540이다. 90개를 모아 C로 만들면 390이다. 추가 비용이 60이면 450, 180이면 570이 된다. 부품 규격과 일정, 공급 능력을 맞추고 운송과 검사, 계약 비용도 더한다. 아낀 생산비가 모두 고객에게 돌아가거나 반드시 산업이 분리된다고 볼 수 없다.",
     canonicalHref: "/economics/firms/scale-and-cost-structure#differentiation",
   },
   "increasing-returns-not-monopoly": {
@@ -32820,7 +32820,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "비용 절약과 독점 결과의 구분",
     aliases: ["수확 체증과 독점의 분리", "흔한 오류"],
     definition:
-      "생산 비용이 낮아질 가능성과 실제 판매자가 하나로 남는 결과는 따로 검토합니다. 시장 8개에서는A 80과두 업체가 4개씩 만드는 40+40이같습니다. 100개에서는C 400이두 업체가 50개씩 만드는 B의 260+260=520보다작습니다. 한 분할의 비용 비교로 모든 분할의 비용 조건이나 실제 독점 결과를 증명하지 않습니다. 진입·품질·운송·계약·규제·경쟁 행동과 판매가격도 확인합니다.",
+      "생산비가 내려갈 가능성과 실제로 판매자가 한 곳만 남는 결과는 따로 검토한다. 시장이 8개면 A의 80과 두 업체가 4개씩 만드는 40+40이 같다. 100개면 C의 400이 두 업체가 50개씩 B로 만드는 260+260=520보다 작다. 한 가지 분할의 비용만으로 모든 분할의 비용 조건이나 실제 독점을 입증할 수 없다. 진입과 품질, 운송, 계약, 규제와 경쟁 행동, 판매가격도 확인한다.",
     canonicalHref: "/economics/firms/scale-and-cost-structure#not-monopoly",
   },
   "price-setter-faces-whole-demand": {
@@ -32830,7 +32830,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "가격과 판매량의 관계를 마주하는 업체",
     aliases: ["값을 고르는 쪽", "값 수용자와 값 설정자"],
     definition:
-      "같은 기간 가격을 바꾸면 해당 업체의 주문량도 달라질 수 있습니다. 가격 10에는 3개, 9에는 4개가 팔리는 관계에서 가격 10과 수량 4를 함께 고를 수는 없습니다. 가격수용은 자기 판매량이 가격에 거의 영향을 주지 않는다는 모형의 가정입니다. 판매자 수만으로 정하지 않으며 차별화·대체 상품·진입과 시장 경계를 확인합니다.",
+      "같은 기간에 업체가 가격을 바꾸면 주문량도 달라질 수 있다. 10을 받으면 3개, 9를 받으면 4개가 팔리는 수요라면 가격 10과 수량 4를 동시에 고를 수 없다. 가격수용은 자기 판매량이 가격에 거의 영향을 주지 않는다고 보는 가정이다. 판매자 수만 보지 않고 상품 차이와 대체 상품, 진입과 시장 경계도 살핀다.",
     canonicalHref: "/economics/firms/market-power-and-markup#facing-demand",
   },
   "marginal-revenue-below-price": {
@@ -32840,7 +32840,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "같은 가격을 받는 판매의 추가 수입",
     aliases: ["한계수입", "깎이는 몫"],
     definition:
-      "가격을 내린 대안에서는 새 판매 수입과 앞의 수량에 해당하는 가격 차이가 함께 생깁니다. 3개에 10을 받는 매출 30과 4개에 9를 받는 매출 36의 차이는 9−3=6입니다. 미분값 R′(3)=7, R′(4)=5와 한 구간의 차이를 구분합니다. 과거 판매분 환불이 아니라 같은 기간의 대안 비교입니다. 내려가는 미분 가능한 수요와 양의 수량에서 MR=p+qp′<p이며 가격차별은 매출식을 바꿉니다.",
+      "값을 낮출 때는 한 개 더 팔아 받은 돈과 앞의 수량에서 덜 받은 돈이 함께 생긴다. 3개를 10씩 팔면 매출이 30, 4개를 9씩 팔면 36이다. 차이는 9−3=6이다. 이 구간의 차이와 두 미분값 R′(3)=7, R′(4)=5를 구분한다. 같은 기간의 두 계획을 견준다. 예전 판매분을 환불한다는 뜻은 아니다. 미분할 수 있고 기울기가 음수인 수요와 양의 수량에서 MR=p+qp′<p다. 가격차별이 있으면 매출식이 달라진다.",
     canonicalHref: "/economics/firms/market-power-and-markup#marginal-revenue",
   },
   "monopoly-stopping-condition": {
@@ -32850,7 +32850,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "이익의 내부 최적조건과 전체 비교",
     aliases: ["Cournot의 조건", "독점의 멈추는 자리"],
     definition:
-      "매끄러운 내부 최대점에서는 한계수입과 한계비용이 같습니다. 전체 최대와 허용 범위도 확인합니다. p=13−q, C=7q이면 π=6q−q²=9−(q−3)²입니다. 수량 3에서 이익 9가 최대이고 가격은 10입니다. MR=MC는 일반적으로 필요조건이며 정수·생산 한도·진입 여부와 다른 후보도 비교합니다. 생산 한도 2에서는 MR9>MC7이지만 q2가 최대입니다.",
+      "매끄러운 내부 최대점에서는 한계수입과 한계비용이 같다. 허용 범위와 전체 최댓값도 확인한다. p=13−q, C=7q이면 π=6q−q²=9−(q−3)²이다. 수량 3에서 이익 9가 가장 크다. 가격은 10이다. MR=MC는 보통 내부 해의 필요조건이다. 정수 주문과 생산 한도, 진입 여부와 다른 후보도 살핀다. 한도가 2면 MR 9>MC 7이어도 q=2에서 최대다.",
     canonicalHref: "/economics/firms/market-power-and-markup#stopping-point",
   },
   "markup-set-by-elasticity": {
@@ -32860,7 +32860,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "내부 최적점의 마크업과 수요 탄력성",
     aliases: ["마크업", "값과 한계비용의 틈"],
     definition:
-      "가격 기준의 이익 최적조건을 나누어 쓰면 마크업이 그 점의 가격탄력성 절댓값의 역수와 같습니다. 기본 최적점 p10/q3에서 ε=−10/3이고 (10−7)/10=30%입니다. 같은 수요에서 MC9이면 p11/q2, ε=−11/2, 마크업2/11≈18.18%입니다. 양의 가격·수량, 유한한 음의 수요 미분, 동일 가격·단일 상품의 매끄러운 내부 이익 최대점이 필요합니다. 비용이 최적점과 탄력성을 바꾸므로 비용과 무관한 관계가 아닙니다.",
+      "가격을 기준으로 쓴 이익 최대 조건을 정리하면 마크업이 그 점의 가격탄력성 절댓값의 역수와 같다. 기본 최적점 p=10, q=3에서 ε=−10/3이고 (10−7)/10=30%다. 같은 수요에서도 MC가 9라면 p=11, q=2, ε=−11/2이고 마크업은 2/11≈18.18%다. 가격과 수량이 양수이고 수요의 미분값은 유한한 음수다. 같은 가격으로 한 상품을 팔며 매끄러운 내부 이익 최대점이 있어야 한다. 비용이 최적점과 탄력성도 바꾸므로 비용과 무관하지 않다.",
     canonicalHref: "/economics/firms/market-power-and-markup#markup-size",
   },
   "monopoly-output-restriction": {
@@ -32870,7 +32870,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "이전된 잉여와 일어나지 않은 거래의 잉여",
     aliases: ["옮겨 간 몫과 사라진 몫", "수량 제한"],
     definition:
-      "같은 생산 비용에서 가격과 수량이 함께 바뀌면 이전된 몫과 거래 감소로 생기지 않은 잉여를 나눌 수 있습니다. p7/q6의 소비자 잉여18·생산자0이 p10/q3에서 소비자4.5·생산자9가 됩니다. 소비자 감소13.5는 이전9와 손실4.5로 나뉩니다. 고정비 0·외부 효과 없음·같은 수요와 비용을 유지한 정적 비교입니다. 고정비가 있으면 생산자 잉여와 이익을 구분하며 실제 분할이나 정책의 모든 결과를 설명하지 않습니다.",
+      "생산비가 같은 상태에서 가격과 수량이 함께 바뀌면 한쪽으로 넘어간 몫과 거래가 줄어 얻지 못한 잉여를 나눠 볼 수 있다. p=7, q=6에서 소비자 잉여는 18, 생산자 잉여는 0이다. p=10, q=3에서는 각각 4.5와 9다. 소비자 잉여가 줄어든 13.5 가운데 9는 이전, 4.5는 손실이다. 고정비 0에 외부 효과가 없고 수요와 비용을 유지한 한 시점의 비교다. 고정비가 있으면 생산자 잉여와 이익을 구분한다. 실제 분할과 정책의 모든 결과를 설명하지는 않는다.",
     canonicalHref: "/economics/firms/market-power-and-markup#what-is-lost",
   },
   "electric-current": {
@@ -34415,7 +34415,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "같은 교환 비율이 나라 안에서는 남지 않는다",
     aliases: ["안과 밖의 구분"],
     definition:
-      "한 쪽 100명이 한 해 일한 몫을 다른 쪽 80명이 한 해 일한 몫과 바꾸는 일은 나라와 나라 사이에서는 지속되지만 같은 나라의 두 사람 사이에서는 지속되지 않습니다. 안에서는 더 벌리는 쪽으로 자본이 옮겨 가 수익 차이가 지워지고, 차이가 지워지면 그런 비율도 남지 않기 때문입니다. 같은 비율이 한쪽에서만 성립한다는 사실 자체가 무엇이 둘을 가르는지를 묻게 만듭니다.",
+      "한 나라의 100명이 한 해 일해 만든 물건과 다른 나라의 80명이 한 해 일해 만든 물건은 계속 바꿀 수 있다. 국내에서는 자본이 수익이 더 큰 쪽으로 옮겨 가 차이가 사라진다. 그래서 같은 비율이 남지 않는다. 왜 국경을 사이에 둔 경우에만 그 비율이 지속되는지 묻게 된다.",
     canonicalHref: "/economics/macro/what-ricardo-assumed#inside-vs-outside",
   },
   "capital-immobility-premise": {
@@ -34425,7 +34425,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "자본이 국경을 넘기 어렵다는 전제",
     aliases: ["자본 비이동성", "리카도의 전제"],
     definition:
-      "자본이 더 이익이 되는 곳을 찾아 나라 사이를 옮겨 가기는 어렵고 같은 나라의 지방 사이를 옮겨 가기는 활발하다는 것이, 교역의 비율이 나라 사이에서만 지속되는 이유로 제시된 전제입니다. 비판자가 뒤에 찾아낸 약점이 아니라 저자가 같은 장에 직접 적어 둔 조건이며, 국경을 넘을 때 상대를 찾고 조건을 따지고 약속을 강제하는 데 드는 값이 커진다는 말로 바꿔 읽을 수 있습니다.",
+      "리카도는 자본이 수익을 찾아 국경을 넘기는 어렵고 한 나라 안에서 지방 사이를 활발히 오간다고 봤다. 그래서 교환 비율이 나라 사이에서만 이어진다고 설명했다. 나중에 발견된 약점이 아니라 같은 장에 직접 적은 조건이다. 오늘의 말로는 국경을 넘을 때 거래 상대를 찾고 조건을 따지고 약속을 지키게 하는 비용이 커진다고 읽을 수 있다.",
     canonicalHref: "/economics/macro/what-ricardo-assumed#the-assumption",
   },
   "counterfactual-under-mobility": {
@@ -34435,7 +34435,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "자본이 자유롭게 흐르면 두 나라의 구분이 사라진다",
     aliases: ["이동성 아래의 반사실"],
     definition:
-      "자본이 가장 이익이 되는 곳으로 자유롭게 흐를 수 있으면 두 물건이 모두 절대적으로 더 싼 한 곳에서 만들어지고, 이윤율에 차이가 없어지며, 물건 값에 남는 차이는 시장까지 옮기는 데 더 드는 품뿐입니다. 고르는 기준이 나라 안의 맞바꿈 비율에서 나라 사이의 절대 비교로 바뀌기 때문이며, 이 반사실은 저자 자신이 같은 장에서 따져 적은 것입니다.",
+      "자본이 수익이 가장 큰 곳으로 자유롭게 움직이면 두 물건 모두 더 싼 한 곳에서 만든다. 이윤율 차이는 사라지고 물건값은 각 시장까지 운반하는 데 더 드는 노동만큼만 달라진다. 생산지를 고르는 기준이 국내의 교환 비율에서 같은 물건을 만드는 두 나라의 노동량 비교로 바뀌기 때문이다. 저자가 같은 장에서 직접 조건을 바꿔 따진 경우다.",
     canonicalHref: "/economics/macro/what-ricardo-assumed#if-it-moves",
   },
   "premise-grounded-in-sentiment": {
@@ -34445,7 +34445,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "전제를 떠받친 것이 측정되는 것인지 바뀔 수 있는 것인지",
     aliases: ["전제의 근거 종류", "조건의 수명"],
     definition:
-      "자본이 국경을 넘지 않는 이유로 제시된 것은 기술이나 비용표가 아니라, 손이 닿지 않는 곳에 재산을 두는 불안과 태어난 곳을 떠나기를 꺼리는 마음이었습니다. 전제를 떠받치는 근거가 측정되는 것인지 마음과 제도처럼 바뀔 수 있는 것인지를 가르면 결론의 수명이 무엇에 묶여 있는지가 드러나며, 저자가 그 마음이 약해지는 것을 보고 싶지 않다고 덧붙인 대목은 이 전제가 관찰이 아니라 바라는 상태로 제시되었음을 보입니다.",
+      "저자는 직접 관리하기 어려운 곳에 재산을 두는 불안과 고향을 떠나기 꺼리는 마음을 근거로 들었다. 기술이나 비용처럼 측정한 것인지, 사람의 마음과 제도처럼 달라질 수 있는지 구별하면 결론이 언제까지 유효한지 알 수 있다. 그런 마음이 약해지는 걸 보고 싶지 않다고 덧붙인 데서 드러나듯 저자는 그 조건이 계속되길 바랐다. 관측값으로 입증한 전제와 다르다.",
     canonicalHref: "/economics/macro/what-ricardo-assumed#what-he-leaned-on",
   },
   "source-is-a-record-not-the-past": {
@@ -35167,7 +35167,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     "kind": "concept",
     "domain": "economics",
     "label": "선도·선물의 대칭 손익",
-    "definition": "정해진 미래 가격과 실제 정산 가격의 차이가 계약 양쪽에 반대 부호로 귀속되는 구조입니다.",
+    "definition": "약정한 가격과 실제 정산 가격의 차액만큼 한쪽이 벌고 상대는 잃는다.",
     "canonicalHref": "/finance/markets/forwards-and-futures#mechanism"
   },
   "futures-daily-settlement": {
@@ -35175,7 +35175,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     "kind": "concept",
     "domain": "economics",
     "label": "선물의 일별 정산",
-    "definition": "표준화된 거래소 계약에서 청산기관이 평가손익을 매일 현금으로 반영하고 증거금을 요구하는 방식입니다.",
+    "definition": "거래소의 표준 계약에서 청산기관이 매일 평가 손익만큼 현금을 주고받게 하고 증거금을 요구한다.",
     "canonicalHref": "/finance/markets/forwards-and-futures#source"
   },
   "basis-risk-in-hedging": {
@@ -35183,7 +35183,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     "kind": "concept",
     "domain": "economics",
     "label": "헤지의 베이시스 위험",
-    "definition": "현지에서 실제 거래할 물건의 가격과 헤지 계약이 참조하는 표준 가격이 다르게 움직일 위험입니다.",
+    "definition": "실제 거래할 물건의 현지 가격과 헤지 계약이 기준으로 삼는 표준 가격이 서로 다르게 움직일 위험이다.",
     "canonicalHref": "/finance/markets/forwards-and-futures#mechanism"
   },
   "option-right-obligation": {
@@ -35191,7 +35191,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     "kind": "concept",
     "domain": "economics",
     "label": "옵션의 권리와 의무",
-    "definition": "매수자는 불리하면 행사하지 않을 수 있는 권리를 얻고 매도자는 요청받으면 계약을 이행해야 하는 비대칭입니다.",
+    "definition": "매수자는 불리할 때 행사하지 않아도 된다. 반면 매도자는 매수자가 요구하면 약속을 지켜야 한다.",
     "canonicalHref": "/finance/markets/options-and-asymmetric-payoffs#mechanism"
   },
   "option-premium-time-value": {
@@ -35199,7 +35199,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     "kind": "concept",
     "domain": "economics",
     "label": "옵션 프리미엄과 남은 시간",
-    "definition": "만기 전 옵션가격은 즉시 행사 가치 외에 남은 기간에 유리하게 바뀔 가능성의 값을 포함합니다.",
+    "definition": "만기 전 옵션 가격에는 당장 행사할 때의 가치와 남은 기간에 상황이 유리해질 가능성의 값이 함께 들어 있다.",
     "canonicalHref": "/finance/markets/options-and-asymmetric-payoffs#comparison"
   },
   "uncovered-option-tail": {
@@ -35207,7 +35207,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     "kind": "concept",
     "domain": "economics",
     "label": "무담보 옵션 매도의 꼬리 위험",
-    "definition": "받는 프리미엄은 제한되어도 기초가격의 큰 이동 때 계약 이행 손실이 훨씬 클 수 있는 비대칭입니다.",
+    "definition": "받는 프리미엄은 정해져 있지만 기초자산 가격이 크게 움직이면 거래를 이행할 때 훨씬 큰 손실을 볼 수 있다.",
     "canonicalHref": "/finance/markets/options-and-asymmetric-payoffs#limits"
   },
   "swap-cashflow-exchange": {
@@ -35215,7 +35215,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     "kind": "concept",
     "domain": "economics",
     "label": "스왑 현금흐름 교환",
-    "definition": "명목원금을 기준으로 계산한 서로 다른 금리·통화 지급 흐름을 계약 기간 동안 맞바꾸는 구조입니다.",
+    "definition": "계약 기간에 명목원금을 기준으로 서로 다른 금리나 통화로 계산한 지급액을 맞바꾼다.",
     "canonicalHref": "/finance/markets/swaps-and-credit-risk#mechanism"
   },
   "cds-credit-protection": {
@@ -35223,7 +35223,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     "kind": "concept",
     "domain": "economics",
     "label": "CDS 신용 보호",
-    "definition": "보호 매수자가 정기 지급을 하고 정해진 신용 사건 때 보호 매도자가 보상하는 계약입니다.",
+    "definition": "보호 매수자가 정기적으로 대가를 내면 보호 매도자가 계약에서 정한 신용 사건이 생겼을 때 보상한다.",
     "canonicalHref": "/finance/markets/swaps-and-credit-risk#comparison"
   },
   "derivatives-notional-vs-exposure": {
@@ -35231,7 +35231,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     "kind": "concept",
     "domain": "economics",
     "label": "명목원금과 실제 노출의 구분",
-    "definition": "계약 지급을 계산하는 기준 금액과 오늘 대체 비용·미래 손실 가능성을 서로 다른 지표로 읽는 원칙입니다.",
+    "definition": "계약 지급액을 계산하는 기준과 오늘 같은 계약을 다시 맺을 때 드는 비용, 앞으로 볼 수 있는 손실을 나눠 살핀다.",
     "canonicalHref": "/finance/markets/swaps-and-credit-risk#limits"
   },
   "margin-liquidity-timing": {
@@ -35255,7 +35255,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     "kind": "concept",
     "domain": "economics",
     "label": "통화 불일치의 재무 압박",
-    "definition": "수입은 현지통화이고 부채는 외화일 때 환율 변동이 현지통화 상환액을 바꾸는 노출입니다.",
+    "definition": "회사가 현지 통화로 벌고 외화로 빌리면 환율에 따라 현지 통화로 갚을 금액이 달라진다.",
     "canonicalHref": "/finance/macro/global-capital-and-policy#mechanism"
   },
   "global-funding-transmission": {
@@ -35263,7 +35263,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     "kind": "concept",
     "domain": "economics",
     "label": "국제 자금의 정책 전달",
-    "definition": "주요 통화의 금리·조달 환경 변화가 은행·채권·환율을 거쳐 다른 나라의 신용과 자산가격에 전달되는 경로입니다.",
+    "definition": "주요 통화의 금리와 자금 조달 여건이 바뀌면 은행과 채권, 환율을 거쳐 다른 나라의 신용과 자산가격까지 영향을 받는다.",
     "canonicalHref": "/finance/macro/global-capital-and-policy#comparison"
   },
   "policy-price-causality-boundary": {
@@ -35271,7 +35271,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     "kind": "concept",
     "domain": "economics",
     "label": "정책과 가격의 인과 경계",
-    "definition": "발표 뒤 가격 변화가 정책 자체 때문인지 이미 예상된 정보·동시 실적·포지션 청산 때문인지 구별해야 한다는 기준입니다.",
+    "definition": "발표 뒤 가격이 변한 이유가 정책 자체인지, 이미 예상한 정보나 같은 시점의 실적 발표, 보유한 자산이나 계약의 정리 때문인지 구별해야 한다.",
     "canonicalHref": "/finance/macro/global-capital-and-policy#limits"
   },
   "narrative-order-channel": {
@@ -35279,7 +35279,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     "kind": "concept",
     "domain": "economics",
     "label": "서사의 주문 전달",
-    "definition": "미래에 관한 이야기가 투자자의 현금흐름·위험 기대를 바꾸고 실제 매수·매도 주문으로 이어져 가격에 닿는 경로입니다.",
+    "definition": "미래를 설명하는 이야기가 투자자가 예상하는 현금과 위험을 바꾼다. 그 결과 실제 매수·매도 주문이 달라지면 가격도 움직일 수 있다.",
     "canonicalHref": "/finance/macro/narratives-and-market-regimes#mechanism"
   },
   "reflexive-financing-loop": {
@@ -35287,7 +35287,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     "kind": "concept",
     "domain": "economics",
     "label": "가격과 자금조달의 되먹임",
-    "definition": "가격 상승이 담보 가치와 증자 조건을 높여 실제 투자·생산을 돕고 그것이 다시 기대를 바꿀 수 있는 순환입니다.",
+    "definition": "가격이 오르면 담보 가치와 증자 조건이 좋아져 설비를 갖추고 생산을 늘리기 쉬워질 수 있다. 그 결과를 보고 투자자는 기대를 다시 고친다.",
     "canonicalHref": "/finance/macro/narratives-and-market-regimes#comparison"
   },
   "narrative-falsification-metrics": {
@@ -35295,7 +35295,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     "kind": "concept",
     "domain": "economics",
     "label": "시장 서사의 반증 지표",
-    "definition": "가격 자체와 별도로 매출·현금 회수·예산 집행·고객 채택 등 이야기가 예고한 관측값을 미리 정하는 방법입니다.",
+    "definition": "가격과 별도로 확인할 기록을 미리 정한다. 이야기가 맞으려면 매출과 실제 회수한 돈, 예산 집행액, 제품을 쓰기 시작한 고객 수가 어떻게 달라져야 할까?",
     "canonicalHref": "/finance/macro/narratives-and-market-regimes#limits"
   },
   "insurance-risk-pool": {"id": "insurance-risk-pool", "kind": "concept", "domain": "economics", "label": "보험 위험 풀", "definition": "다수의 보험료를 모아 약정한 사고가 생긴 일부 가입자에게 지급하는 공동 장부입니다.", "canonicalHref": "/economics/institutions/insurance-risk-pooling#mechanism"},
@@ -35639,7 +35639,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "커버드콜의 제한된 상승과 남는 하락",
     definition:
-      "보유 주식에 대응하는 콜을 팔아 받은 대가만큼 일부 하락을 메우고 행사가격 위의 상승분을 넘기는 손익 구조입니다.",
+      "보유한 주식 수에 맞춰 콜을 판다. 받은 프리미엄만큼 하락 손실을 메우고 행사가격을 넘는 상승분은 상대에게 넘긴다.",
     canonicalHref: "/finance/markets/covered-calls-and-income-funds#mechanism",
   },
   "income-distribution-total-return": {
@@ -35648,7 +35648,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "분배금과 총수익의 구분",
     definition:
-      "투자자가 받은 현금과 남은 자산 가치를 더해 투자 성과를 계산하고 분배율·자본환급 분류와 구분하는 방법입니다.",
+      "투자자가 받은 현금과 남은 자산 가치를 합쳐 실제 성과를 구한다. 분배율이나 자본환급 분류만으로 성과를 판단할 수 없다.",
     canonicalHref: "/finance/markets/covered-calls-and-income-funds#mechanism",
   },
   "covered-call-coverage-choice": {
@@ -35657,7 +35657,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "커버드콜의 매도 비율·행사가·만기",
     definition:
-      "보유 수량 중 얼마나 어떤 가격과 만기로 팔 의무를 걸었는지가 프리미엄과 상승 참여를 바꾸는 계약 선택입니다.",
+      "보유 주식 가운데 얼마를 어떤 가격에 언제 팔기로 했느냐에 따라 프리미엄과 주가 상승 때 투자자가 가질 몫이 달라진다.",
     canonicalHref: "/finance/markets/covered-calls-and-income-funds#comparison",
   },
   "futures-roll-convergence": {
@@ -35666,7 +35666,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "선물 만기 교체와 가격 수렴",
     definition:
-      "만기를 이어 가기 위해 계약을 교체할 때 새 계약 가격의 수렴 경로가 현물과 다른 손익을 만드는 구조입니다.",
+      "만기를 연장하려고 계약을 교체하면 새 계약 가격이 현물 가격에 가까워지는 과정에서 현물과 다른 손익이 생긴다.",
     canonicalHref: "/finance/markets/forwards-and-futures#mechanism",
   },
   "synthetic-etf-counterparty": {
@@ -37797,7 +37797,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "무차익 가격",
     aliases: ["no-arbitrage pricing"],
     definition:
-      "같은 미래 지급을 만드는 거래 사이에 비용 없는 확정 이익이 남지 않도록 맞춰지는 상대 가격입니다.",
+      "같은 미래 지급을 만드는 거래 사이에 비용 없는 확정 이익이 남지 않도록 맞춰지는 상대 가격이다.",
     canonicalHref:
       "/finance/markets/no-arbitrage-cost-of-carry-and-basis#names",
   },
@@ -37808,7 +37808,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "보유비용",
     aliases: ["cost of carry"],
     definition:
-      "자산을 만기까지 들고 가는 자금·보관·보험 비용에서 배당과 편의수익을 뺀 값입니다.",
+      "자산을 만기까지 들고 가는 자금·보관·보험 비용에서 배당과 편의수익을 뺀 값이다.",
     canonicalHref:
       "/finance/markets/no-arbitrage-cost-of-carry-and-basis#names",
   },
@@ -37819,7 +37819,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "선물 베이시스 수렴",
     aliases: ["futures basis convergence"],
     definition:
-      "선물과 현물의 조정된 가격 차이가 결제일에 같은 인도 대상을 향해 줄어드는 현상입니다.",
+      "선물과 현물의 조정된 가격 차이가 결제일에 같은 인도 대상을 향해 줄어드는 현상이다.",
     canonicalHref:
       "/finance/markets/no-arbitrage-cost-of-carry-and-basis#names",
   },
@@ -37830,7 +37830,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "중앙청산",
     aliases: ["central counterparty clearing"],
     definition:
-      "청산소가 거래 양쪽 사이에 들어가 각 참여자의 계약 상대가 되고 이행을 관리하는 구조입니다.",
+      "청산소가 거래 양쪽 사이에 들어가 각 참여자의 계약 상대가 되고 이행을 관리하는 구조이다.",
     canonicalHref:
       "/finance/markets/clearing-margin-and-default-waterfall#names",
   },
@@ -37841,7 +37841,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "개시·변동증거금",
     aliases: ["initial and variation margin"],
     definition:
-      "개시증거금은 청산기간의 잠재 손실을 위한 담보이고 변동증거금은 이미 생긴 시가 손익의 지급입니다.",
+      "개시증거금은 계약을 정리하는 동안 생길 수 있는 손실에 대비한 담보다. 이미 발생한 시가 손익은 변동증거금으로 주고받는다.",
     canonicalHref:
       "/finance/markets/clearing-margin-and-default-waterfall#names",
   },
@@ -37852,7 +37852,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "손실 분담 순서",
     aliases: ["CCP default waterfall"],
     definition:
-      "회원 부도 때 부도 회원 재원부터 청산소와 공동 재원까지 사용하는 규정된 차례입니다.",
+      "회원이 부도를 냈을 때 부도 회원의 재원과 청산소 자본, 공동 재원 등을 쓰는 순서를 규정으로 정한다.",
     canonicalHref:
       "/finance/markets/clearing-margin-and-default-waterfall#names",
   },
@@ -37863,7 +37863,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "복제 포트폴리오",
     aliases: ["replicating portfolio"],
     definition:
-      "목표 계약과 관련 미래 상태마다 같은 지급을 내도록 만든 기초자산과 현금의 묶음입니다.",
+      "목표 계약과 관련 미래 상태마다 같은 지급을 내도록 만든 기초자산과 현금의 묶음이다.",
     canonicalHref:
       "/finance/markets/option-replication-and-put-call-parity#names",
   },
@@ -37874,7 +37874,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "위험중립 가격",
     aliases: ["risk-neutral pricing"],
     definition:
-      "무차익 가격을 미래 지급의 할인된 계산 가중평균으로 표현하는 가격결정 방법입니다.",
+      "위험중립 확률로 미래 지급액의 가중평균을 구한 뒤 할인해 무차익 가격을 구하는 방법이다.",
     canonicalHref:
       "/finance/markets/option-replication-and-put-call-parity#names",
   },
@@ -37885,7 +37885,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "풋콜 등식",
     aliases: ["put-call parity"],
     definition:
-      "같은 기초자산·행사가격·만기의 유럽형 콜과 풋을 현물과 안전자산에 연결하는 무차익 관계입니다.",
+      "같은 기초자산·행사가격·만기의 유럽형 콜과 풋을 현물과 안전자산에 연결하는 무차익 관계다.",
     canonicalHref:
       "/finance/markets/option-replication-and-put-call-parity#names",
   },
@@ -37896,7 +37896,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "옵션 델타·감마",
     aliases: ["option delta and gamma"],
     definition:
-      "델타는 기초자산 가격에 대한 옵션 가격의 일차 민감도이고 감마는 델타의 변화율입니다.",
+      "델타는 기초자산 가격에 대한 옵션 가격의 일차 민감도이고 감마는 델타의 변화율이다.",
     canonicalHref:
       "/finance/markets/option-greeks-volatility-and-dynamic-hedging#names",
   },
@@ -37907,7 +37907,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "내재변동성",
     aliases: ["implied volatility"],
     definition:
-      "현재 옵션 가격을 선택한 가격 모형에 거꾸로 넣어 얻는 변동성 입력값입니다.",
+      "현재 옵션 가격을 선택한 가격 모형에 거꾸로 넣어 얻는 변동성 입력값이다.",
     canonicalHref:
       "/finance/markets/option-greeks-volatility-and-dynamic-hedging#names",
   },
@@ -37918,7 +37918,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "동적 헤지와 모형 위험",
     aliases: ["dynamic hedging and model risk"],
     definition:
-      "변하는 민감도에 맞춰 거래를 고치며 가격과 헤지 가정이 현실과 달라 생기는 손실을 관리하는 과정입니다.",
+      "변하는 민감도에 맞춰 거래를 고치며 가격과 헤지 가정이 현실과 달라 생기는 손실을 관리하는 과정이다.",
     canonicalHref:
       "/finance/markets/option-greeks-volatility-and-dynamic-hedging#names",
   },
@@ -37929,7 +37929,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "선도금리계약",
     aliases: ["forward rate agreement"],
     definition:
-      "미래 한 기간의 기준금리를 미리 정하고 실제 금리와의 차액을 정산하는 계약입니다.",
+      "미래 한 기간의 기준금리를 미리 정하고 실제 금리와의 차액을 정산하는 계약이다.",
     canonicalHref:
       "/finance/markets/interest-rate-derivatives-from-fra-to-swaptions#names",
   },
@@ -37940,7 +37940,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "금리 캡·플로어",
     aliases: ["interest rate cap and floor"],
     definition:
-      "기간별 기준금리가 상한 위 또는 하한 아래일 때 지급하는 금리 옵션의 묶음입니다.",
+      "기간별 기준금리가 상한 위 또는 하한 아래일 때 지급하는 금리 옵션의 묶음이다.",
     canonicalHref:
       "/finance/markets/interest-rate-derivatives-from-fra-to-swaptions#names",
   },
@@ -37951,7 +37951,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "스왑션과 스왑곡선",
     aliases: ["swaption and swap curve"],
     definition:
-      "스왑션은 미래 스왑을 시작할 권리이고 스왑곡선은 만기별 교환 금리와 할인 관계를 보여 줍니다.",
+      "스왑션은 미래 스왑을 시작할 권리이고 스왑곡선은 만기별 교환 금리와 할인 관계를 보여 준다.",
     canonicalHref:
       "/finance/markets/interest-rate-derivatives-from-fra-to-swaptions#names",
   },
@@ -37962,7 +37962,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "파생상품 적합성",
     aliases: ["derivatives suitability"],
     definition:
-      "권유할 때 고객의 목적·재산·경험과 상품 위험을 맞춰 부적합한 계약을 권하지 않는 원칙입니다.",
+      "권유할 때 고객의 목적·재산·경험과 상품 위험을 맞춰 부적합한 계약을 권하지 않는 원칙이다.",
     canonicalHref:
       "/finance/markets/derivatives-suitability-disclosure-and-sales-practice#names",
   },
@@ -37973,7 +37973,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "핵심 위험 설명",
     aliases: ["key risk disclosure"],
     definition:
-      "손실 조건·규모·비용·대안 차이를 고객이 이해할 수 있는 시나리오로 전달하는 일입니다.",
+      "손실 조건·규모·비용·대안 차이를 고객이 이해할 수 있는 시나리오로 전달하는 일이다.",
     canonicalHref:
       "/finance/markets/derivatives-suitability-disclosure-and-sales-practice#names",
   },
@@ -37984,7 +37984,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "판매 과정의 증거",
     aliases: ["sales practice evidence"],
     definition:
-      "고객 정보·제공 문서·설명·이해 확인·주문과 사후 검토를 재구성할 수 있게 남긴 기록입니다.",
+      "고객 정보·제공 문서·설명·이해 확인·주문과 사후 검토를 재구성할 수 있게 남긴 기록이다.",
     canonicalHref:
       "/finance/markets/derivatives-suitability-disclosure-and-sales-practice#names",
   },
@@ -37995,7 +37995,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "순통화노출",
     aliases: ["net currency exposure"],
     definition:
-      "같은 시점과 통화로 받을 돈에서 낼 돈을 빼 환율 변화에 실제로 민감한 금액입니다.",
+      "같은 날 같은 통화로 받을 돈에서 낼 돈을 뺀 금액이다. 이 금액이 환율 변화에 노출된다.",
     canonicalHref:
       "/finance/markets/currency-hedging-forward-points-and-cross-currency-basis#names",
   },
@@ -38006,7 +38006,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "선도포인트와 금리평가",
     aliases: ["forward points and covered interest parity"],
     definition:
-      "현물환율을 같은 기간의 두 통화 금리로 옮겨 선도환율과의 차이를 설명하는 무차익 관계입니다.",
+      "두 통화의 금리를 같은 기간에 적용해 현물환율과 선도환율의 차이를 설명하는 무차익 관계다.",
     canonicalHref:
       "/finance/markets/currency-hedging-forward-points-and-cross-currency-basis#names",
   },
@@ -38017,7 +38017,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "교차통화 베이시스",
     aliases: ["cross-currency basis"],
     definition:
-      "스왑을 통한 한 통화의 조달비용이 단순한 두 통화 금리 차이에서 벗어나는 정도입니다.",
+      "스왑을 통한 한 통화의 조달비용이 단순한 두 통화 금리 차이에서 벗어나는 정도다.",
     canonicalHref:
       "/finance/markets/currency-hedging-forward-points-and-cross-currency-basis#names",
   },
@@ -38028,7 +38028,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "원자재 편의수익",
     aliases: ["commodity convenience yield"],
     definition:
-      "실물을 지금 보유해 생산 중단을 막고 예상 밖 수요에 대응할 수 있는 운영상 편익입니다.",
+      "실물을 지금 보유해 생산 중단을 막고 예상 밖 수요에 대응할 수 있는 운영상 편익이다.",
     canonicalHref:
       "/finance/markets/commodity-carry-convenience-yield-and-roll#names",
   },
@@ -38039,7 +38039,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "원자재 선물곡선",
     aliases: ["commodity forward curve"],
     definition:
-      "같은 원자재의 서로 다른 인도월 가격을 나란히 놓아 콘탱고와 백워데이션을 보여 주는 구조입니다.",
+      "같은 원자재의 서로 다른 인도월 가격을 나란히 놓아 콘탱고와 백워데이션을 보여 주는 구조다.",
     canonicalHref:
       "/finance/markets/commodity-carry-convenience-yield-and-roll#names",
   },
@@ -38050,7 +38050,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "원자재 롤수익",
     aliases: ["commodity roll yield"],
     definition:
-      "가까운 선물계약을 닫고 다음 만기 계약으로 옮길 때 두 가격 차이가 만드는 손익 효과입니다.",
+      "가까운 선물계약을 닫고 다음 만기 계약으로 옮길 때 두 가격 차이가 만드는 손익 효과이다.",
     canonicalHref:
       "/finance/markets/commodity-carry-convenience-yield-and-roll#names",
   },
@@ -38061,7 +38061,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "옵션 조합",
     aliases: ["option strategy composition"],
     definition:
-      "여러 콜과 풋의 행사가격·만기·매수매도 방향을 합쳐 원하는 지급 모양을 만드는 방식입니다.",
+      "여러 콜과 풋의 행사가격·만기·매수매도 방향을 합쳐 원하는 지급 모양을 만드는 방식이다.",
     canonicalHref:
       "/finance/markets/option-strategies-and-structured-notes#names",
   },
@@ -38072,7 +38072,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "내재 파생상품",
     aliases: ["embedded derivative"],
     definition:
-      "채권이나 예금 형태의 계약 안에 들어가 기준자산에 따라 수익과 손실을 바꾸는 파생 조건입니다.",
+      "채권이나 예금 형태의 계약 안에 들어가 기준자산에 따라 수익과 손실을 바꾸는 파생 조건이다.",
     canonicalHref:
       "/finance/markets/option-strategies-and-structured-notes#names",
   },
@@ -38083,7 +38083,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "장벽과 경로 의존성",
     aliases: ["barrier and path dependence"],
     definition:
-      "기준자산이 기간 중 정한 선을 건드렸는지에 따라 만기 지급식이 달라지는 성질입니다.",
+      "기준자산이 기간 중 정한 선을 건드렸는지에 따라 만기 지급식이 달라지는 성질이다.",
     canonicalHref:
       "/finance/markets/option-strategies-and-structured-notes#names",
   },
@@ -52819,14 +52819,14 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "prysm-peer-candidate-active-lifecycle",
     relation: "prerequisite",
     reason:
-      "ENR endpoint를 실제 transport dial 대상으로 해석한 뒤에만 connection upgrade를 시작합니다.",
+      "ENR에 담긴 주소를 실제로 연결할 대상으로 해석한 뒤에야 전송 연결에 다른 기능을 더한다.",
   },
   {
     from: "libp2p-noise-identity-binding",
     to: "prysm-peer-candidate-active-lifecycle",
     relation: "prerequisite",
     reason:
-      "Noise가 인증한 PeerId와 discovery identity를 연결해야 active peer 권한을 열 수 있습니다.",
+      "Noise로 인증한 PeerId와 발견 단계의 신원을 대조한 뒤에야 활성 상대의 권한을 열 수 있다.",
   },
   {
     from: "prysm-enr-fork-subnet-admission",
@@ -65569,21 +65569,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "rust-libp2p-event-ownership",
     relation: "produces",
     reason:
-      "인증된 PeerId와 StreamMuxer output을 Swarm에 인계해야 Behaviour·Handler event 왕복이 시작됩니다.",
+      "인증한 상대의 PeerId와 StreamMuxer를 Swarm에 넘겨야 Behaviour와 Handler 사이에 이벤트가 오갈 수 있다.",
   },
   {
     from: "rust-libp2p-event-ownership",
     to: "libp2p-substream-protocol-negotiation",
     relation: "produces",
     reason:
-      "ConnectionHandler의 outbound request를 Swarm과 muxer가 처리해 protocol이 합의된 substream을 돌려줍니다.",
+      "Swarm과 다중화 계층이 ConnectionHandler의 요청을 처리하고 프로토콜을 합의한 하위 스트림을 돌려준다.",
   },
   {
     from: "content-address-integrity",
     to: "rust-libp2p-event-ownership",
     relation: "contrasts",
     reason:
-      "Content addressing은 전달받은 bytes의 digest를 검증하지만 peer connection과 event delivery를 만들지는 않습니다.",
+      "내용 주소 지정은 받은 바이트의 요약값을 확인한다. 상대와 연결하거나 이벤트를 전달하는 기능은 별도로 필요하다.",
   },
   {
     from: "tls13-secure-channel",
@@ -65597,42 +65597,42 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "libp2p-noise-identity-binding",
     relation: "constrains",
     reason:
-      "XX가 만든 static DH binding 후보를 libp2p identity signature와 expected PeerId가 실제 peer identity로 제한합니다.",
+      "XX에서 확인한 고정 DH 키가 원하는 상대의 것인지 신원 서명과 기대한 PeerId로 확인한다.",
   },
   {
     from: "libp2p-noise-identity-binding",
     to: "noise-framed-transport-lifecycle",
     relation: "produces",
     reason:
-      "Handshake state와 identity 검증이 모두 성공한 뒤에만 framed transport CipherState를 상위 connection으로 인계합니다.",
+      "핸드셰이크와 신원 검증이 모두 성공한 뒤에만 프레임 전송용 CipherState를 상위 연결에 넘긴다.",
   },
   {
     from: "noise-framed-transport-lifecycle",
     to: "libp2p-connection-upgrade-pipeline",
     relation: "produces",
     reason:
-      "Noise transport output이 TCP upgrade chain의 authenticated I/O와 PeerId를 제공합니다.",
+      "TCP 연결에 Noise를 더하면 상대를 인증하고 입출력을 보호할 수 있고 PeerId도 얻는다.",
   },
   {
     from: "bit-byte",
     to: "libp2p-tcp-multiaddr-dial",
     relation: "prerequisite",
     reason:
-      "Multiaddr component와 IP·port를 wire와 OS가 해석할 byte·integer 경계로 변환한다.",
+      "multiaddr의 요소와 IP, 포트를 전송 규칙과 운영체제에 맞는 바이트와 정수로 바꾼다.",
   },
   {
     from: "libp2p-tcp-multiaddr-dial",
     to: "libp2p-tcp-socket-lifecycle",
     relation: "produces",
     reason:
-      "해석한 socket address로 nonblocking dial 또는 listener를 만들고 option·timeout·close 수명을 추적합니다.",
+      "소켓 주소로 비차단 연결 작업이나 리스너를 만들고 설정과 시간 초과, 종료 과정을 살핀다.",
   },
   {
     from: "libp2p-tcp-socket-lifecycle",
     to: "libp2p-connection-upgrade-pipeline",
     relation: "produces",
     reason:
-      "TCP socket이 만든 ordered byte stream은 security와 muxer upgrade가 올라갈 raw connection 입력입니다.",
+      "TCP 소켓이 순서대로 전하는 바이트 스트림에 보안과 다중화 기능을 더한다.",
   },
   {
     from: "algebraic-field-contract",
@@ -69333,7 +69333,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "bittorrent-peer-discovery-boundary",
     relation: "constrains",
     reason:
-      "Info-hash가 같은 swarm의 discovery key를 정하지만 반환된 endpoint의 reachability나 payload 보전은 별도 검증해야 합니다.",
+      "같은 자료를 주고받는 집단을 info_hash로 찾는다. 얻은 주소로 연결할 수 있는지, 내용이 온전한지는 따로 확인한다.",
   },
   {
     from: "kademlia-xor-distance",
@@ -69347,14 +69347,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "bittorrent-peer-wire-transfer",
     relation: "produces",
     reason:
-      "Tracker·DHT에서 검증한 후보 endpoint가 info-hash handshake와 block request를 시도할 transport 입력이 됩니다.",
+      "트래커와 DHT에서 얻어 확인한 주소로 연결해 핸드셰이크에서 info_hash를 대조하고 블록을 요청한다.",
   },
   {
     from: "bittorrent-peer-wire-transfer",
     to: "bittorrent-piece-retry",
     relation: "produces",
     reason:
-      "각 peer의 request·piece·timeout과 block provenance를 모아 완성 piece hash 판정과 재배치 결정을 만듭니다.",
+      "피어별 request와 piece 메시지, 시간 초과와 블록 출처를 기록한다. 조각을 채운 뒤 해시를 대조하고 다른 피어에게 다시 맡길지 정한다.",
   },
   {
     from: "discv4-signed-datagram-envelope",
@@ -73745,14 +73745,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "iroh-endpoint-address-identity-boundary",
     relation: "prerequisite",
     reason:
-      "Application은 CID와 provider 정보를 먼저 얻은 뒤 Iroh endpoint connection 단계로 들어갑니다.",
+      "응용 프로그램은 먼저 CID와 제공자 정보를 구하고 나서 Iroh로 상대에게 연결한다.",
   },
   {
     from: "iroh-endpoint-address-identity-boundary",
     to: "iroh-alpn-application-dispatch",
     relation: "produces",
     reason:
-      "Authenticated endpoint connection이 negotiated ALPN의 application handler로 전달됩니다.",
+      "상대를 인증한 연결은 합의한 ALPN에 맞는 응용 처리기로 넘어간다.",
   },
   {
     from: "quic-transport-state",
@@ -73766,14 +73766,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "iroh-path-failure-retry-gate",
     relation: "constrains",
     reason:
-      "선택 path의 state와 failure class가 fallback·retry·cleanup scope를 정합니다.",
+      "선택한 경로의 상태와 실패 원인에 따라 대체 경로, 재시도와 정리 범위를 정한다.",
   },
   {
     from: "content-address-integrity",
     to: "kubo-provider-candidate-boundary",
     relation: "prerequisite",
     reason:
-      "Provider lookup은 정확한 requested CID에서 시작하지만 record 자체는 content receipt가 아닙니다.",
+      "원하는 CID로 제공자를 찾아도 블록을 실제로 받았는지는 따로 확인한다.",
   },
   {
     from: "kad-lookup-terminal-receipt",
@@ -73787,21 +73787,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "kubo-bitswap-block-receipt",
     relation: "produces",
     reason:
-      "Provider candidates 중 실제 응답한 peer의 block bytes를 CID로 검증해 receipt를 만듭니다.",
+      "제공 후보 중 실제로 응답한 피어가 보낸 블록을 CID로 검증하고 수신 사실을 기록한다.",
   },
   {
     from: "kubo-bitswap-block-receipt",
     to: "kubo-pin-gc-retention-boundary",
     relation: "produces",
     reason:
-      "Verified local blocks만 pin roots와 GC protected set의 대상이 됩니다.",
+      "내 저장소에서 검증한 블록을 고정하고 GC 보호 대상에 넣는다.",
   },
   {
     from: "kubo-bitswap-block-receipt",
     to: "kubo-gateway-content-verification",
     relation: "constrains",
     reason:
-      "Gateway representation도 requested CID와 policy를 통과해야 external release할 수 있습니다.",
+      "게이트웨이에서 받은 내용도 요청한 CID와 정책 조건에 맞아야 외부에 공개한다.",
   },
   {
     from: "gossipsub-dual-path",
@@ -73815,7 +73815,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "rust-gossipsub-heartbeat-mesh-maintenance",
     relation: "produces",
     reason:
-      "Cached message IDs와 fanout state가 heartbeat gossip과 promise 관리의 입력이 됩니다.",
+      "캐시의 메시지 ID와 팬아웃 상태를 이용해 점검 때 소식을 전하고 약속을 관리한다.",
   },
   {
     from: "gossipsub-validation-score",
@@ -73829,7 +73829,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "rust-gossipsub-validation-retry-gate",
     relation: "constrains",
     reason:
-      "Cache retention과 gossip promise deadline이 missing-message retry 가능 범위를 제한합니다.",
+      "캐시의 보관 기간과 공지를 보내기로 약속한 기한에 따라 누락된 메시지를 다시 요청할 수 있는 범위가 달라진다.",
   },
   {
     from: "quic-transport-state",
@@ -73843,14 +73843,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "rust-libp2p-quic-peerid-tls-binding",
     relation: "contrasts",
     reason:
-      "TCP path의 Noise identity와 QUIC path의 TLS identity가 같은 목적을 다른 stack 위치에서 수행합니다.",
+      "TCP 위의 Noise와 QUIC 안의 TLS는 서로 다른 위치에서 상대의 신원을 확인한다.",
   },
   {
     from: "libp2p-substream-protocol-negotiation",
     to: "rust-libp2p-quic-native-stream-mux",
     relation: "prerequisite",
     reason:
-      "QUIC이 native streams를 열어도 그 위 application protocol selection은 별도로 남습니다.",
+      "QUIC이 자체 스트림을 열어도 그 위에서 쓸 응용 프로토콜은 따로 정해야 한다.",
   },
   {
     from: "libp2p-dcutr-hole-punch",
@@ -73871,7 +73871,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "rust-libp2p-quic-stream-release-gate",
     relation: "produces",
     reason:
-      "Opened bidirectional streams는 reset·close·content verification을 거쳐야 application artifact가 됩니다.",
+      "양방향 스트림을 열고 초기화와 종료를 처리한 뒤 받은 내용을 검증해야 애플리케이션이 쓸 수 있다.",
   },
   {
     from: "business-impact-recovery-objective",
@@ -74430,77 +74430,77 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "rust-libp2p-yamux-upgrade-version-boundary",
     relation: "extends",
     reason:
-      "Generic secure transport upgrade 뒤 negotiated Yamux wire ID와 pinned current adapter release를 구체화합니다.",
+      "전송 연결을 보호한 뒤 양쪽이 합의한 Yamux 프로토콜 ID와 현재 쓰는 어댑터의 고정 버전을 확인한다.",
   },
   {
     from: "rust-libp2p-yamux-upgrade-version-boundary",
     to: "rust-libp2p-yamux-inbound-buffer-backpressure",
     relation: "produces",
     reason:
-      "Pinned wrapper가 poll 중 발견한 inbound streams를 bounded local queue로 전달합니다.",
+      "이 버전의 어댑터는 poll 도중 발견한 수신 스트림을 한도가 있는 내부 대기열로 넘긴다.",
   },
   {
     from: "libp2p-substream-protocol-negotiation",
     to: "rust-libp2p-yamux-stream-credit-lifecycle",
     relation: "prerequisite",
     reason:
-      "열린 Yamux stream에서 application protocol을 선택한 뒤 handler read가 WINDOW_UPDATE 진행을 만듭니다.",
+      "열린 Yamux 스트림에서 응용 프로토콜을 고른 뒤 Handler가 데이터를 읽으면 WINDOW_UPDATE를 진행할 수 있다.",
   },
   {
     from: "rust-libp2p-yamux-stream-credit-lifecycle",
     to: "rust-libp2p-yamux-stream-connection-failure-scope",
     relation: "constrains",
     reason:
-      "Stream별 credit progress와 stalled state가 reset 또는 connection cleanup 시 보존할 partial request를 정합니다.",
+      "초기화나 연결 정리 때는 스트림마다 허용량이 얼마나 남았고 어디서 멈췄는지 살펴 보존할 요청을 정한다.",
   },
   {
     from: "rust-libp2p-yamux-inbound-buffer-backpressure",
     to: "rust-libp2p-yamux-stream-connection-failure-scope",
     relation: "constrains",
     reason:
-      "Overflow에서 reset된 단일 stream과 underlying connection failure의 affected set을 서로 다르게 처리합니다.",
+      "대기열이 넘쳐 스트림 하나가 초기화된 경우와 연결 전체가 실패한 경우를 구분한다.",
   },
   {
     from: "bittorrent-peer-discovery-boundary",
     to: "rqbit-peer-candidate-session-boundary",
     relation: "extends",
     reason:
-      "Generic DHT·tracker discovery result를 rqbit의 candidate queue와 connected peer session으로 구체화합니다.",
+      "DHT와 트래커의 탐색 결과가 rqbit의 후보 대기열을 거쳐 연결된 피어 세션으로 이어진다.",
   },
   {
     from: "rqbit-peer-candidate-session-boundary",
     to: "rqbit-inflight-piece-owner",
     relation: "produces",
     reason:
-      "Handshake·unchoke를 통과한 peer만 requested piece의 current expected owner가 될 수 있습니다.",
+      "핸드셰이크를 마치고 전송을 허용한 피어에게만 요청할 조각을 맡길 수 있다.",
   },
   {
     from: "bittorrent-peer-wire-transfer",
     to: "rqbit-inflight-piece-owner",
     relation: "extends",
     reason:
-      "Generic block request/response를 rqbit의 per-piece owner·steal·cancel bookkeeping에 연결합니다.",
+      "블록을 요청하고 받는 과정에서 rqbit가 조각별 담당자와 담당 이전, 취소를 어떻게 기록하는지 살핀다.",
   },
   {
     from: "rqbit-inflight-piece-owner",
     to: "rqbit-piece-hash-admission",
     relation: "produces",
     reason:
-      "한 attempt owner에게서 모인 completed piece bytes가 expected metainfo digest 검사 입력이 됩니다.",
+      "한 시도에서 담당자에게 받아 조립한 조각의 바이트로 메타정보의 해시와 일치하는지 검사한다.",
   },
   {
     from: "bittorrent-piece-retry",
     to: "rqbit-piece-hash-admission",
     relation: "constrains",
     reason:
-      "Hash mismatch의 broken transition과 fresh peer retry가 checked state의 실패 경로를 제한합니다.",
+      "해시가 다르면 손상된 상태로 되돌리고 새 피어에게 다시 요청한다. 검증에 실패한 조각을 완료로 처리하지 않는다.",
   },
   {
     from: "rqbit-piece-hash-admission",
     to: "rqbit-range-stream-readiness",
     relation: "produces",
     reason:
-      "Expected digest를 통과한 pieces만 waiting HTTP range reader의 readiness를 충족합니다.",
+      "받은 조각의 해시가 기대값과 같아야 대기 중이던 HTTP 구간 읽기를 이어 갈 수 있다.",
   },
   {
     from: "authenticated-dh-transcript",
@@ -76933,14 +76933,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "ipfs-filecoin-retrieval-policy-router",
     relation: "prerequisite",
     reason:
-      "Provider lookup 결과를 possession이 아닌 retrieval 시도 후보로 입력합니다.",
+      "제공자를 찾으면 그 피어에게 블록을 요청해 실제로 가지고 있는지 확인한다.",
   },
   {
     from: "kubo-bitswap-block-receipt",
     to: "ipfs-filecoin-retrieval-policy-router",
     relation: "extends",
     reason:
-      "Verified Bitswap block receipt를 local·gateway·Filecoin path를 포함한 route policy로 확장합니다.",
+      "Bitswap 블록의 수신과 검증에서 더 나아가 내 저장소와 게이트웨이, Filecoin 중 어느 경로를 쓸지 정한다.",
   },
   {
     from: "ipfs-filecoin-identity-map-artifact",
@@ -90126,21 +90126,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "contracts-collapsed-into-one",
     relation: "produces",
     reason:
-      "반복 협상의 비용은 일부 조건을 미리 정하고 세부 작업을 나중에 배정하는 방식을 고려하게 합니다. 계약 수만으로 기업 존재를 증명하지 않습니다.",
+      "협상을 되풀이하는 데 드는 비용을 줄이려면 일부 조건을 미리 정하고 세부 작업은 나중에 배정할 수 있다. 계약 수만으로 기업의 존재를 증명할 수는 없다.",
   },
   {
     from: "contracts-collapsed-into-one",
     to: "firm-boundary-at-equal-margin",
     relation: "constrains",
     reason:
-      "반복 협상에서 아끼는 비용과 내부 배정·감독 비용을 같은 작업의 전체 비용에 포함합니다. 지시 권한의 범위도 확인합니다.",
+      "협상을 줄여 아낀 돈과 내부 배정과 감독에 든 돈을 같은 작업의 전체 비용에 반영한다. 지시 권한의 범위도 확인한다.",
   },
   {
     from: "diminishing-returns-to-organising",
     to: "firm-boundary-at-equal-margin",
     relation: "constrains",
     reason:
-      "추가 비용이 감소하지 않고 고정비가 없는 조건에서 부호 비교로 동률을 포함한 최저를 찾습니다. 비용이 증가하지 않아도 전부 밖에 두는 최저가 가능하므로 경계의 보편적 필요조건은 아닙니다.",
+      "추가 비용이 줄지 않고 고정비가 없을 때 차이의 부호로 동률을 포함한 최저를 찾는다. 추가 비용이 늘지 않아도 모두 밖에 두는 편이 가장 쌀 수 있다. 비용 상승이 기업의 경계를 결정하는 데 늘 필요한 조건은 아니다.",
   },
   {
     from: "price-as-sufficient-signal",
@@ -90168,49 +90168,49 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "roundabout-production-economies",
     relation: "prerequisite",
     reason:
-      "기업 안팎의 전체 비용을 비교하는 원칙을 재사용해 같은 부품을 만드는 대안별 준비 비용과 추가 비용을 비교합니다. 기업 경계가 항상 한계비용의 정확한 동률에 있다는 가정은 필요하지 않습니다.",
+      "기업 안팎의 전체 비용을 견주듯 같은 부품을 만드는 방식별로 준비 비용과 추가 비용을 비교한다. 기업의 경계에서 한계비용이 정확히 같다고 가정할 필요는 없다.",
   },
   {
     from: "roundabout-production-economies",
     to: "minimum-market-for-a-detour",
     relation: "produces",
     reason:
-      "준비 비용 차이와 하나당 절약액이 모두 양수이면 두 전체 비용이 같은 수량은 두 차이의 비율입니다. 동률 수량과 엄격히 더 싼 첫 정수 수량은 구분합니다.",
+      "준비 비용 차이와 한 개당 절약액이 모두 양수면 둘을 나눠 전체 비용이 같은 수량을 구한다. 동률 수량과 한쪽이 처음으로 더 싼 정수 수량은 다르다.",
   },
   {
     from: "minimum-market-for-a-detour",
     to: "market-extent-is-produced",
     relation: "constrains",
     reason:
-      "비용 비교에 넣는 수량은 실제 주문과 지급 능력을 확인해야 합니다. 생산성 변화가 다른 산업의 수요를 바꿀 수 있지만 생산 증가만으로 판매나 무한 성장을 보장하지 않습니다.",
+      "비용을 따질 수량에는 실제 주문과 지급 능력이 뒷받침돼야 한다. 생산성 변화가 다른 산업의 수요를 바꿀 수 있어도 생산 증가만으로 판매나 무한 성장을 보장하지 않는다.",
   },
   {
     from: "minimum-market-for-a-detour",
     to: "industrial-differentiation",
     relation: "produces",
     reason:
-      "전문 생산자가 여러 고객의 같은 주문을 모으면 다른 생산 방법을 쓸 수 있습니다. 운송·검사·계약 비용까지 더한 전체가 작을 때 분업이 비용을 줄입니다.",
+      "전문 생산자가 여러 고객의 같은 주문을 모으면 다른 방법으로 만들 수 있다. 운송과 검사, 계약 비용을 포함한 전체가 더 작아야 분업으로 비용을 줄일 수 있다.",
   },
   {
     from: "industrial-differentiation",
     to: "increasing-returns-not-monopoly",
     relation: "constrains",
     reason:
-      "완제품 업체들이 남은 채 전문 공급자에게 주문을 모을 수 있습니다. 이 생산비 절약은 공급자나 고객 시장의 실제 기업 수와 가격을 확정하지 않습니다.",
+      "완제품 업체를 그대로 두고 전문 공급자에게 주문을 모을 수 있다. 생산비를 줄여도 공급자나 고객 시장에서 실제 기업 수와 가격까지 정해지지는 않는다.",
   },
   {
     from: "minimum-market-for-a-detour",
     to: "increasing-returns-not-monopoly",
     relation: "constrains",
     reason:
-      "동률 수량이 시장 전체보다 크다는 조건만으로 한 업체의 비용 우위를 증명할 수 없습니다. 시장8개에서 A80과 두 업체의40+40은 같으며 모든 관련 분할의 비용 조건을 별도로 검토해야 합니다.",
+      "비용이 같은 수량이 시장보다 크다는 사실만으로 한 업체가 더 싸다고 할 수 없다. 시장이 8개일 때 A의 80은 두 업체의 40+40과 같다. 관련된 모든 분할의 비용 조건을 별도로 살핀다.",
   },
   {
     from: "diminishing-returns-to-organising",
     to: "industrial-differentiation",
     relation: "produces",
     reason:
-      "내부 조정 비용이 늘면 전문 업체와 거래할 유인이 생길 수 있습니다. 외부 생산비와 계약비까지 비교해야 하며 모든 기업이 같은 규모 한계를 갖거나 반드시 분리된다고 단정하지 않습니다.",
+      "내부 조정 비용이 늘면 전문 업체에 맡기는 편이 나을 수 있다. 외부 생산비와 계약비도 함께 비교한다. 모든 회사의 규모에 같은 한계가 있거나 반드시 분리된다고 단정할 수 없다.",
   },
   {
     from: "absolute-vs-comparative-advantage",
@@ -90224,21 +90224,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "price-setter-faces-whole-demand",
     relation: "prerequisite",
     reason:
-      "비용 동률 수량과 기업 수의 관계를 구분한 다음 판매자가 가격을 선택하는 별도 가정을 살펴봅니다. 동률 수량이 시장보다 크다는 사실에서 단일 판매자를 도출하지 않습니다.",
+      "비용이 같아지는 수량과 기업 수를 구분하고 판매자가 가격을 고르는 별도 가정을 본다. 동률 수량이 시장보다 크다는 사실이 판매자는 하나라는 결론으로 이어지지는 않는다.",
   },
   {
     from: "price-setter-faces-whole-demand",
     to: "marginal-revenue-below-price",
     relation: "produces",
     reason:
-      "같은 기간 모든 판매에 같은 가격을 적용하고 수요가 내려가면, 더 판매하는 대안에서 새 판매 수입과 다른 수량의 가격 차이가 함께 생깁니다. 과거 거래의 환불을 뜻하지 않습니다.",
+      "같은 기간에 모두에게 같은 가격을 받고 수요가 내려가면 추가로 더 판 수입과 다른 수량의 가격 차이가 함께 생긴다. 과거 거래를 환불한다는 뜻은 아니다.",
   },
   {
     from: "marginal-revenue-below-price",
     to: "monopoly-stopping-condition",
     relation: "produces",
     reason:
-      "연속 수량의 매출 미분에서 비용 미분을 빼면 내부 이익 최적조건을 얻습니다. 유한한 한 개의 매출 차이와 미분값은 구분하고 경계와 전체 최대도 확인합니다.",
+      "연속적인 수량에서 매출을 미분한 뒤 비용의 미분값을 빼면 내부 이익 최적 조건이 나온다. 한 개의 매출 차이와 미분값을 구별하고 경계와 전체 최대도 확인한다.",
   },
   {
     from: "marginal-decision-rule",
@@ -90252,14 +90252,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "markup-set-by-elasticity",
     relation: "produces",
     reason:
-      "양의 가격·수량과 내려가는 미분 가능한 수요 아래의 동일 가격 내부 조건을 나누면 가격 기준 마크업이 그 점의 탄력성 절댓값 역수와 같습니다.",
+      "가격과 수량이 양수이고 수요가 내려가며 미분할 수 있다고 보자. 모두에게 같은 가격을 받는 내부 조건을 정리하면 가격 기준 마크업이 그 점의 탄력성 절댓값의 역수와 같다.",
   },
   {
     from: "monopoly-stopping-condition",
     to: "monopoly-output-restriction",
     relation: "produces",
     reason:
-      "같은 수요와 생산 비용의 기본 사례에서 이익 최대 수량3은 가격이 한계비용과 같은 기준수량6보다 작습니다. 그때 이전된 잉여9와 거래 감소의 손실4.5를 나눕니다.",
+      "수요와 생산비가 같은 기본 예에서 이익이 가장 큰 수량 3은 가격과 한계비용이 같은 기준 수량 6보다 작다. 이전된 잉여 9와 거래 감소의 손실 4.5를 구분한다.",
   },
   {
     from: "deadweight-loss",
@@ -91261,14 +91261,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "monopsony-wage-gap",
     relation: "contrasts",
     reason:
-      "동일 기간의 전체 수입·지출 비교에서 다른 단위의 가격·임금도 달라질 수 있다는 구조를 대조합니다. 과거 거래를 소급 정산한다는 뜻은 아닙니다.",
+      "같은 기간의 전체 수입과 지출을 견줄 때 다른 수량의 가격이나 임금도 달라질 수 있다. 과거 거래를 소급 정산한다는 뜻은 아니다.",
   },
   {
     from: "markup-set-by-elasticity",
     to: "monopsony-wage-gap",
     relation: "contrasts",
     reason:
-      "판매의 마크업과 노동 구매의 임금 차이는 해당 점의 수요·공급 탄력성과 내부 조건에서 연결됩니다. 가격·생산성과 비용의 영향을 분리해 없애지 않습니다.",
+      "판매할 때의 마크업과 노동을 살 때의 임금 차이는 내부 조건에서 각각 그 점의 수요와 공급 탄력성으로 설명할 수 있다. 가격과 생산성, 비용의 영향도 남는다.",
   },
   {
     from: "wage-at-marginal-product",
@@ -91303,7 +91303,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "increasing-returns-not-monopoly",
     relation: "extends",
     reason:
-      "단순 모형의 해석 범위를 확인하는 원칙을 생산비 절약과 시장 기업 수의 관계에도 적용합니다.",
+      "단순한 모형으로 설명할 수 있는 범위를 확인하듯 생산비 절약으로 시장의 기업 수를 어디까지 설명할 수 있는지 따진다.",
   },
   {
     from: "class-table-ambiguity",
@@ -91540,21 +91540,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "capital-immobility-premise",
     relation: "produces",
     reason:
-      "안과 밖이 갈린다는 관찰에서 무엇이 둘을 가르는지를 묻게 되고, 저자가 그 자리에 적어 둔 답이 전제입니다.",
+      "국내와 국외에서 다른 결과가 나오는 까닭을 묻고 저자가 그 답으로 쓴 전제를 찾는다.",
   },
   {
     from: "capital-immobility-premise",
     to: "counterfactual-under-mobility",
     relation: "constrains",
     reason:
-      "전제가 성립하지 않는 경우를 저자가 직접 따져 적었으므로, 전제의 위치가 그 반사실로 드러납니다.",
+      "저자가 직접 전제를 바꿔 따져 본 경우를 읽으면 처음에 둔 전제가 드러난다.",
   },
   {
     from: "counterfactual-under-mobility",
     to: "premise-grounded-in-sentiment",
     relation: "produces",
     reason:
-      "결론이 전제에 묶여 있음을 보고 나면 그 전제가 무엇에 기대고 있는지를 묻게 됩니다.",
+      "결론이 전제에 달렸음을 알면 무엇을 근거로 그 전제를 뒀는지 묻게 된다.",
   },
   {
     from: "transaction-cost",
@@ -92001,7 +92001,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "gross-net-revenue",
     relation: "extends",
     reason:
-      "기업이 내부에서 하거나 시장에서 사는 선택을 이 글의 총액과 순액 매출 사례로 확장해 장부를 연결합니다.",
+      "직접 할지 시장에서 살지 고른 기업의 사례에서 매출을 총액과 순액으로 기록하는 사례로 넘어간다.",
     from: "firm-boundary-at-equal-margin",
   },
   {
@@ -92217,21 +92217,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
       "NAV와 체결가의 차이, 날마다 조정하는 노출 규모는 ETF 수익에 각각 영향을 준다. 하나가 다른 하나의 원인은 아니다.",
   },
   {"to": "forward-futures-symmetric-payoff", "relation": "extends", "reason": "미래에 오갈 돈과 오늘 가격의 관계를 선도와 선물에서 한쪽의 이익이 상대편의 손실이 되는 사례에 적용한다.", "from": "bond-cashflow-pricing"},
-  {"to": "futures-daily-settlement", "relation": "produces", "reason": "선도·선물의 대칭 손익의 결과를 확인해야 선물의 일별 정산이 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "forward-futures-symmetric-payoff"},
-  {"to": "basis-risk-in-hedging", "relation": "produces", "reason": "선물의 일별 정산의 결과를 확인해야 헤지의 베이시스 위험이 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "futures-daily-settlement"},
-  {"to": "option-right-obligation", "relation": "extends", "reason": "선도·선물의 대칭 손익을 이 글의 옵션의 권리와 의무 사례로 확장해 장부를 연결합니다.", "from": "forward-futures-symmetric-payoff"},
-  {"to": "option-premium-time-value", "relation": "produces", "reason": "옵션의 권리와 의무의 결과를 확인해야 옵션 프리미엄과 남은 시간이 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "option-right-obligation"},
-  {"to": "uncovered-option-tail", "relation": "produces", "reason": "옵션 프리미엄과 남은 시간의 결과를 확인해야 무담보 옵션 매도의 꼬리 위험이 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "option-premium-time-value"},
-  {"to": "swap-cashflow-exchange", "relation": "extends", "reason": "선도 계약의 양쪽 지급을 이 글의 스왑 현금흐름 교환 사례로 확장해 장부를 연결합니다.", "from": "forward-futures-symmetric-payoff"},
-  {"to": "cds-credit-protection", "relation": "produces", "reason": "스왑 현금흐름 교환의 결과를 확인해야 CDS 신용 보호가 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "swap-cashflow-exchange"},
-  {"to": "derivatives-notional-vs-exposure", "relation": "produces", "reason": "CDS 신용 보호의 결과를 확인해야 명목원금과 실제 노출의 구분이 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "cds-credit-protection"},
+  {"to": "futures-daily-settlement", "relation": "produces", "reason": "같은 계약에서 두 사람의 손익이 크기는 같고 부호가 반대인 이유를 알면 매일 정산할 금액을 찾을 수 있다.", "from": "forward-futures-symmetric-payoff"},
+  {"to": "basis-risk-in-hedging", "relation": "produces", "reason": "선물의 일일 정산액과 실제 현물 대금을 비교하면 베이시스 위험이 얼마나 남는지 알 수 있다.", "from": "futures-daily-settlement"},
+  {"to": "option-right-obligation", "relation": "extends", "reason": "선도와 선물에서는 한쪽의 이익이 상대의 손실이 된다. 옵션을 사고팔 때 권리와 의무가 어떻게 나뉘는지도 비교한다.", "from": "forward-futures-symmetric-payoff"},
+  {"to": "option-premium-time-value", "relation": "produces", "reason": "행사 여부를 누가 정하고 누가 이행하는지 확인하면 매수자가 왜 프리미엄을 내며 남은 기간이 왜 중요한지 알 수 있다.", "from": "option-right-obligation"},
+  {"to": "uncovered-option-tail", "relation": "produces", "reason": "프리미엄은 정해졌지만 남은 기간에 가격이 크게 바뀌면 무담보 옵션 매도자가 감당할 손실은 훨씬 커질 수 있다.", "from": "option-premium-time-value"},
+  {"to": "swap-cashflow-exchange", "relation": "extends", "reason": "선도 계약에서 두 당사자가 주고받는 금액을 먼저 계산한 다음 스왑에서 여러 차례 현금이 오가는 경우로 넓힌다.", "from": "forward-futures-symmetric-payoff"},
+  {"to": "cds-credit-protection", "relation": "produces", "reason": "스왑에서 주고받는 현금의 조건을 살펴보면 CDS에서 신용 사건이 왜 보상 지급의 기준인지 알 수 있다.", "from": "swap-cashflow-exchange"},
+  {"to": "derivatives-notional-vs-exposure", "relation": "produces", "reason": "CDS에서 보상받을 금액을 구하면 명목원금과 실제 위험에 노출된 금액을 구분할 수 있다.", "from": "cds-credit-protection"},
   {"to": "funding-market-liquidity-loop", "relation": "produces", "reason": "증거금의 현금 시점의 결과를 확인해야 자금·시장 유동성의 되먹임이 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "margin-liquidity-timing"},
-  {"to": "currency-mismatch-balance-sheet", "relation": "extends", "reason": "중앙은행의 대차대조표를 이 글의 통화 불일치의 재무 압박 사례로 확장해 장부를 연결한다.", "from": "central-bank-balance-sheet"},
-  {"to": "global-funding-transmission", "relation": "produces", "reason": "통화 불일치의 재무 압박의 결과를 확인해야 국제 자금의 정책 전달이 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "currency-mismatch-balance-sheet"},
-  {"to": "policy-price-causality-boundary", "relation": "produces", "reason": "국제 자금의 정책 전달의 결과를 확인해야 정책과 가격의 인과 경계가 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "global-funding-transmission"},
-  {"to": "narrative-order-channel", "relation": "extends", "reason": "국제 자금의 정책 전달을 이 글의 서사의 주문 전달 사례로 확장해 장부를 연결합니다.", "from": "global-funding-transmission"},
-  {"to": "reflexive-financing-loop", "relation": "produces", "reason": "서사의 주문 전달의 결과를 확인해야 가격과 자금조달의 되먹임이 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "narrative-order-channel"},
-  {"to": "narrative-falsification-metrics", "relation": "produces", "reason": "가격과 자금조달의 되먹임의 결과를 확인해야 시장 서사의 반증 지표가 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "reflexive-financing-loop"},
+  {"to": "currency-mismatch-balance-sheet", "relation": "extends", "reason": "중앙은행의 대차대조표를 살핀 뒤 수입과 지출의 통화가 달라진 회사의 장부에 어떤 부담이 생기는지 본다.", "from": "central-bank-balance-sheet"},
+  {"to": "global-funding-transmission", "relation": "produces", "reason": "통화가 달라 생긴 부담을 확인하면 국제 자금을 통해 정책이 회사에 어떤 영향을 줬는지 같은 사례에서 추적할 수 있다.", "from": "currency-mismatch-balance-sheet"},
+  {"to": "policy-price-causality-boundary", "relation": "produces", "reason": "해외의 정책이 회사에 어떻게 전달되는지 추적한 뒤 가격 변화 중 어디까지 정책으로 설명할 수 있는지 살핀다.", "from": "global-funding-transmission"},
+  {"to": "narrative-order-channel", "relation": "extends", "reason": "국제 자금을 통해 정책이 전달되는 사례에 이어 미래에 관한 이야기가 매매 주문으로 바뀌는 과정을 살핀다.", "from": "global-funding-transmission"},
+  {"to": "reflexive-financing-loop", "relation": "produces", "reason": "투자자의 주문으로 가격이 달라지면 기업이 새 지분을 발행해 사업비를 모으는 조건도 달라질 수 있다.", "from": "narrative-order-channel"},
+  {"to": "narrative-falsification-metrics", "relation": "produces", "reason": "모은 돈으로 사업을 벌인 뒤 실제로 들어온 현금을 조사하면 가격 밖에서 처음 전망을 점검할 수 있다.", "from": "reflexive-financing-loop"},
   {"to": "insurance-risk-pool", "relation": "extends", "reason": "여러 위험의 합에서 분산을 보는 기준을 이 글의 보험 위험 풀 사례로 확장해 장부를 연결합니다.", "from": "portfolio-variance"},
   {"to": "insurance-exclusion-limit", "relation": "produces", "reason": "보험 위험 풀의 결과를 확인해야 보험의 면책과 한도가 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "insurance-risk-pool"},
   {"to": "insurance-risk-pool", "relation": "extends", "reason": "보험 위험을 함께 지는 집단에 위험이 큰 사람이 더 많이 가입하면 20명으로 예상한 사고 인원이 왜 늘어나는지 본다.", "from": "adverse-selection-unravelling"},
@@ -92240,7 +92240,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   {"to": "health-financing-three-functions", "relation": "extends", "reason": "보험료를 모으는 위험 풀을 이 글의 의료 재정의 세 기능 사례로 확장해 장부를 연결합니다.", "from": "insurance-risk-pool"},
   {"to": "provider-payment-incentive", "relation": "produces", "reason": "의료 재정의 세 기능의 결과를 확인해야 의료기관 지급 방식의 유인이 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "health-financing-three-functions"},
   {"to": "patient-price-vs-system-cost", "relation": "produces", "reason": "의료기관 지급 방식의 유인의 결과를 확인해야 환자 부담과 전체 의료비가 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "provider-payment-incentive"},
-  {"to": "country-seven-ledgers", "relation": "extends", "reason": "국가의 외화 조달 경로를 이 글의 국가의 일곱 장부 사례로 확장해 장부를 연결합니다.", "from": "global-funding-transmission"},
+  {"to": "country-seven-ledgers", "relation": "extends", "reason": "나라가 외화를 구하는 과정을 보고 국가의 일곱 장부에서 그 돈이 어디에 기록되는지 찾는다.", "from": "global-funding-transmission"},
   {"to": "country-data-comparability", "relation": "produces", "reason": "국가의 일곱 장부의 결과를 확인해야 국가 통계의 비교 가능성이 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "country-seven-ledgers"},
   {"to": "country-hypothesis-test", "relation": "produces", "reason": "국가 통계의 비교 가능성의 결과를 확인해야 국가 이야기의 검증 질문이 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "country-data-comparability"},
   {"to": "collateral-headroom", "relation": "extends", "reason": "빌린 돈이 자기자본의 손익을 키우는 원리로 담보 여력이 바뀌는 과정을 설명한다.", "from": "financial-leverage"},
@@ -92358,7 +92358,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "policy-price-causality-boundary",
     relation: "prerequisite",
     reason:
-      "정책 발표와 시장가격의 동시 변화를 원인으로 해석하기 전에 비교의 전제를 알아야 합니다.",
+      "정책 발표와 시장가격 변화가 동시에 나타나도 원인을 따지기 전에 비교에 필요한 조건부터 알아야 한다.",
   },
   {
     from: "collection-recovery-yield",
@@ -92495,28 +92495,28 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "covered-call-payoff",
     relation: "extends",
     reason:
-      "100주·매수가100·행사가105·수취3에서 주가90/103/120의 손익은 −700/+600/+800달러입니다.",
+      "100주를 주당 100에 사고 행사가 105인 콜을 팔아 3을 받는다. 주가가 90, 103, 120이면 손익은 각각 −700, +600, +800달러다.",
   },
   {
     from: "covered-call-payoff",
     to: "income-distribution-total-return",
     relation: "extends",
     reason:
-      "NAV100→88·분배12이면 재투자 없는 총수익은0%입니다. 19a의0.0022+0.1745=0.1767은 분배 원천의 추정입니다.",
+      "NAV가 100에서 88이 되고 12를 받으면 재투자하지 않은 총수익률은 0%다. 당시 19a 기록의 0.0022+0.1745=0.1767은 분배 재원을 추정한 값이다.",
   },
   {
     from: "covered-call-payoff",
     to: "covered-call-coverage-choice",
     relation: "extends",
     reason:
-      "200주에100주 콜 하나를 팔면50%이고 주가120에서 주당손익20−7.5+1.5=14달러로100%매도의8과 다릅니다.",
+      "200주 중 100주에 해당하는 콜을 하나 팔면 매도 비율은 50%다. 주가가 120이면 주당 손익은 20−7.5+1.5=14달러로, 100% 매도 때의 8달러와 다르다.",
   },
   {
     from: "forward-futures-symmetric-payoff",
     to: "futures-roll-convergence",
     relation: "extends",
     reason:
-      "밀100톤의 새 만기 가격31만5000원이 현물30만 원으로 수렴하면 매수 손익은−150만 원입니다.",
+      "밀 100톤의 새 만기 가격 31만5000원이 현물 가격 30만 원에 수렴하면 매수자의 손익은 −150만 원이다.",
   },
   {
     from: "fund-share-vs-note",
@@ -93718,188 +93718,188 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cost-of-carry",
     relation: "prerequisite",
     reason:
-      "무차익 가격을 구분해야 보유비용이 사례에서 맡는 역할을 볼 수 있습니다.",
+      "무차익 가격을 구할 때 필요한 보유비용에는 어떤 돈이 들어가는지 살핀다.",
   },
   {
     from: "cost-of-carry",
     to: "futures-basis-convergence",
     relation: "extends",
     reason:
-      "보유비용을 실제 판단과 위험 관리의 선물 베이시스 수렴으로 확장합니다.",
+      "만기까지 남은 보유비용이 줄면 선물과 현물의 가격 차이도 좁아진다. 이 원리를 위험 관리에 적용한다.",
   },
   {
     from: "futures-basis-convergence",
     to: "no-arbitrage-pricing",
     relation: "constrains",
     reason:
-      "선물 베이시스 수렴은 무차익 가격을 현실에 적용할 때의 범위와 한계를 정합니다.",
+      "현물과 선물의 가격이 만기에 가까워지려면 어떤 조건에서 무차익 가격을 적용할 수 있는지 확인한다.",
   },
   {
     from: "central-counterparty-clearing",
     to: "initial-variation-margin",
     relation: "prerequisite",
     reason:
-      "중앙청산을 구분해야 개시·변동증거금이 사례에서 맡는 역할을 볼 수 있습니다.",
+      "중앙청산에서 누가 지급을 책임지는지 따진 뒤 개시증거금과 변동증거금의 역할을 구분한다.",
   },
   {
     from: "initial-variation-margin",
     to: "default-waterfall",
     relation: "extends",
     reason:
-      "개시·변동증거금을 실제 판단과 위험 관리의 손실 분담 순서으로 확장합니다.",
+      "개시증거금과 변동증거금으로도 손실을 감당할 수 없을 때 남은 손실을 누가 나눠 지는지 살핀다.",
   },
   {
     from: "default-waterfall",
     to: "central-counterparty-clearing",
     relation: "constrains",
     reason:
-      "손실 분담 순서은 중앙청산을 현실에 적용할 때의 범위와 한계를 정합니다.",
+      "중앙청산으로 어디까지 위험을 줄일 수 있는지 손실 분담 순서를 따라가며 확인한다.",
   },
   {
     from: "replicating-portfolio",
     to: "risk-neutral-pricing",
     relation: "prerequisite",
     reason:
-      "복제 포트폴리오을 구분해야 위험중립 가격이 사례에서 맡는 역할을 볼 수 있습니다.",
+      "복제 포트폴리오를 구성하는 비용을 구하고 위험중립 가중치로 계산한 가격과 비교한다.",
   },
   {
     from: "risk-neutral-pricing",
     to: "put-call-parity",
     relation: "extends",
-    reason: "위험중립 가격을 실제 판단과 위험 관리의 풋콜 등식으로 확장합니다.",
+    reason: "콜과 풋의 위험중립 가격을 구한 뒤 풋콜 등식의 양변이 맞는지 확인한다.",
   },
   {
     from: "put-call-parity",
     to: "replicating-portfolio",
     relation: "constrains",
     reason:
-      "풋콜 등식은 복제 포트폴리오을 현실에 적용할 때의 범위와 한계를 정합니다.",
+      "풋콜 등식에 필요한 조건을 확인하면 실제로 두 포트폴리오가 같은 지급을 하는지 판단할 수 있다.",
   },
   {
     from: "option-delta-gamma",
     to: "implied-volatility",
     relation: "prerequisite",
     reason:
-      "옵션 델타·감마을 구분해야 내재변동성이 사례에서 맡는 역할을 볼 수 있습니다.",
+      "델타와 감마로 주가 변동의 영향을 구한 뒤 내재변동성이 달라질 때의 효과와 구분한다.",
   },
   {
     from: "implied-volatility",
     to: "dynamic-hedging-model-risk",
     relation: "extends",
     reason:
-      "내재변동성을 실제 판단과 위험 관리의 동적 헤지와 모형 위험으로 확장합니다.",
+      "내재변동성이 달라질 때 헤지를 어떻게 조정하는지, 어떤 모형 위험이 남는지 살핀다.",
   },
   {
     from: "dynamic-hedging-model-risk",
     to: "option-delta-gamma",
     relation: "constrains",
     reason:
-      "동적 헤지와 모형 위험은 옵션 델타·감마을 현실에 적용할 때의 범위와 한계를 정합니다.",
+      "동적 헤지의 비용과 모형 위험을 고려해 처음의 델타와 감마를 언제까지 적용할 수 있는지 살핀다.",
   },
   {
     from: "forward-rate-agreement",
     to: "interest-rate-cap-floor",
     relation: "prerequisite",
     reason:
-      "선도금리계약을 구분해야 금리 캡·플로어이 사례에서 맡는 역할을 볼 수 있습니다.",
+      "한 기간의 금리 차액을 정산하는 선도금리계약과 상한이나 하한을 벗어날 때 지급하는 금리 옵션을 비교한다.",
   },
   {
     from: "interest-rate-cap-floor",
     to: "swaption-and-swap-curve",
     relation: "extends",
     reason:
-      "금리 캡·플로어을 실제 판단과 위험 관리의 스왑션과 스왑곡선으로 확장합니다.",
+      "캡과 플로어로 금리 범위를 정하는 경우와 스왑션을 행사해 스왑을 시작하는 경우를 스왑곡선에 따라 비교한다.",
   },
   {
     from: "swaption-and-swap-curve",
     to: "forward-rate-agreement",
     relation: "constrains",
     reason:
-      "스왑션과 스왑곡선은 선도금리계약을 현실에 적용할 때의 범위와 한계를 정합니다.",
+      "한 기간의 금리를 고정하는 선도금리계약만으로 어떤 위험이 남는지 스왑곡선과 스왑션을 이용해 살핀다.",
   },
   {
     from: "derivatives-suitability",
     to: "key-risk-disclosure",
     relation: "prerequisite",
     reason:
-      "파생상품 적합성을 구분해야 핵심 위험 설명이 사례에서 맡는 역할을 볼 수 있습니다.",
+      "고객에게 맞는 상품인지 확인한 뒤 그 고객이 감당할 위험을 어떻게 설명할지 정한다.",
   },
   {
     from: "key-risk-disclosure",
     to: "sales-practice-evidence",
     relation: "extends",
     reason:
-      "핵심 위험 설명을 실제 판단과 위험 관리의 판매 과정의 증거으로 확장합니다.",
+      "중요한 위험을 어떻게 설명했고 고객이 이해했는지 보여 줄 자료를 남긴다.",
   },
   {
     from: "sales-practice-evidence",
     to: "derivatives-suitability",
     relation: "constrains",
     reason:
-      "판매 과정의 증거은 파생상품 적합성을 현실에 적용할 때의 범위와 한계를 정합니다.",
+      "판매 기록을 다시 살피면 권유 당시 적합성을 판단할 근거가 충분했는지 확인할 수 있다.",
   },
   {
     from: "net-currency-exposure",
     to: "forward-points-covered-interest",
     relation: "prerequisite",
     reason:
-      "순통화노출을 먼저 구분해야 선도포인트와 금리평가이 사례에서 맡는 가격 역할을 이해할 수 있습니다.",
+      "순통화노출을 구하면 얼마를 헤지할지 알 수 있다. 그다음 금리 차이로 선도포인트를 계산해 가격을 구한다.",
   },
   {
     from: "forward-points-covered-interest",
     to: "cross-currency-basis",
     relation: "extends",
     reason:
-      "선도포인트와 금리평가의 계산을 실제 판단과 남는 위험인 교차통화 베이시스으로 확장합니다.",
+      "금리 차이로 구한 선도포인트와 실제 호가가 다를 때 교차통화 베이시스가 비용에 미치는 영향을 살핀다.",
   },
   {
     from: "cross-currency-basis",
     to: "net-currency-exposure",
     relation: "constrains",
     reason:
-      "교차통화 베이시스은 순통화노출을 현실에 적용할 때의 범위와 한계를 정합니다.",
+      "순통화노출을 줄여도 교차통화 베이시스에 따라 실제 환헤지 비용이 달라질 수 있다.",
   },
   {
     from: "commodity-convenience-yield",
     to: "commodity-forward-curve",
     relation: "prerequisite",
     reason:
-      "원자재 편의수익을 먼저 구분해야 원자재 선물곡선이 사례에서 맡는 가격 역할을 이해할 수 있습니다.",
+      "원자재를 지금 쓸 때 얻는 편의수익이 커지면 만기별 선물 가격이 어떻게 달라질지 살핀다.",
   },
   {
     from: "commodity-forward-curve",
     to: "commodity-roll-yield",
     relation: "extends",
     reason:
-      "원자재 선물곡선의 계산을 실제 판단과 남는 위험인 원자재 롤수익으로 확장합니다.",
+      "선물곡선에서 두 만기의 가격을 비교한 뒤 다음 계약으로 옮길 때의 롤수익을 계산한다.",
   },
   {
     from: "commodity-roll-yield",
     to: "commodity-convenience-yield",
     relation: "constrains",
     reason:
-      "원자재 롤수익은 원자재 편의수익을 현실에 적용할 때의 범위와 한계를 정합니다.",
+      "편의수익은 재고를 보유한 쪽이 얻는다. 선물 계약을 옮기는 쪽의 롤수익과는 구분한다.",
   },
   {
     from: "option-strategy-composition",
     to: "embedded-derivative",
     relation: "prerequisite",
     reason:
-      "옵션 조합을 먼저 구분해야 내재 파생상품이 사례에서 맡는 가격 역할을 이해할 수 있습니다.",
+      "옵션을 직접 사고팔 때와 채권에 같은 옵션을 넣을 때의 지급액을 비교한다.",
   },
   {
     from: "embedded-derivative",
     to: "barrier-path-dependence",
     relation: "extends",
     reason:
-      "내재 파생상품의 계산을 실제 판단과 남는 위험인 장벽과 경로 의존성으로 확장합니다.",
+      "내재 옵션의 가치를 구할 때는 장벽을 건드린 시점과 그 뒤의 가격 경로도 고려한다.",
   },
   {
     from: "barrier-path-dependence",
     to: "option-strategy-composition",
     relation: "constrains",
     reason:
-      "장벽과 경로 의존성은 옵션 조합을 현실에 적용할 때의 범위와 한계를 정합니다.",
+      "장벽 조건이 있는 계약에서 만기 지급액만으로 옵션 조합을 평가하기 어려운 이유를 확인한다.",
   },
   {
     from: "cds-spread-protection",
@@ -93969,14 +93969,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "basis-risk-in-hedging",
     relation: "prerequisite",
     reason:
-      "최소분산 헤지비율 개념을 먼저 구분해야 헤지의 베이시스 위험 개념의 계산과 검증을 이해할 수 있습니다.",
+      "손익의 분산을 최소화하는 헤지 비율을 먼저 구하면 헤지한 뒤 남는 베이시스 위험을 계산하고 검증할 수 있다.",
   },
   {
     from: "basis-risk-in-hedging",
     to: "dynamic-hedge-rebalancing",
     relation: "extends",
     reason:
-      "헤지의 베이시스 위험 개념을 실제 적용과 남는 위험인 동적 헤지 재조정 개념으로 확장합니다.",
+      "헤지 비율을 계속 조정하는 경우에도 남는 베이시스 위험을 살펴본다.",
   },
   {
     from: "dynamic-hedge-rebalancing",
@@ -94095,7 +94095,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "brownian-price-process",
     relation: "prerequisite",
     reason:
-      "risk-neutral-pricing에서 brownian-price-process로 계산과 위험 판단을 확장합니다.",
+      "브라운 운동으로 주가의 움직임을 모형화할 때도 위험중립 가격과 실제 확률을 구분해 위험을 살핀다.",
   },
   {
     from: "brownian-price-process",
@@ -94109,7 +94109,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "monte-carlo-derivative-pricing",
     relation: "prerequisite",
     reason:
-      "barrier-path-dependence에서 monte-carlo-derivative-pricing로 계산과 위험 판단을 확장합니다.",
+      "장벽을 건드리는 경로를 몬테카를로 방식으로 모의해 파생상품의 가격과 손실 위험을 계산한다.",
   },
   {
     from: "monte-carlo-derivative-pricing",
@@ -94130,7 +94130,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "black-scholes-pde",
     relation: "prerequisite",
     reason:
-      "option-delta-gamma에서 black-scholes-pde로 계산과 위험 판단을 확장합니다.",
+      "블랙숄즈 편미분방정식에서 델타와 감마가 옵션 가격과 헤지 위험을 계산할 때 하는 역할을 확인한다.",
   },
   {
     from: "black-scholes-pde",
@@ -94214,7 +94214,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "retail-derivatives-entry-gate",
     relation: "prerequisite",
     reason:
-      "derivatives-suitability에서 retail-derivatives-entry-gate로 실제 국가·계약 판단을 확장합니다.",
+      "개인 고객이 파생상품을 거래하려면 어떤 요건을 갖춰야 하는지 국가별로 확인하고 권유 단계의 적합성 판단과 구분한다.",
   },
   {
     from: "retail-derivatives-entry-gate",
@@ -94228,7 +94228,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "derivatives-appropriateness-assessment",
     relation: "prerequisite",
     reason:
-      "derivatives-suitability에서 derivatives-appropriateness-assessment로 실제 국가·계약 판단을 확장합니다.",
+      "권유가 있을 때의 적합성 판단과 권유가 없는 파생상품 거래에서의 적정성 판단을 비교한다.",
   },
   {
     from: "derivatives-appropriateness-assessment",
@@ -94249,7 +94249,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "retail-derivatives-leverage-cap",
     relation: "prerequisite",
     reason:
-      "initial-variation-margin에서 retail-derivatives-leverage-cap로 실제 국가·계약 판단을 확장합니다.",
+      "국가와 계약에 따라 증거금이 어떻게 달라지는지 살피고 개인 고객의 파생상품 레버리지 한도와 비교한다.",
   },
   {
     from: "retail-derivatives-leverage-cap",
@@ -94263,7 +94263,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "us-derivatives-jurisdiction-split",
     relation: "prerequisite",
     reason:
-      "derivatives-suitability에서 us-derivatives-jurisdiction-split로 실제 국가·계약 판단을 확장합니다.",
+      "파생상품을 권할 때 적합성 원칙을 적용하려면 미국에서 어느 기관이 어떤 상품을 관할하는지 먼저 확인한다.",
   },
   {
     from: "us-derivatives-jurisdiction-split",
@@ -94277,7 +94277,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "derivatives-trade-reporting",
     relation: "prerequisite",
     reason:
-      "central-counterparty-clearing에서 derivatives-trade-reporting로 실제 국가·계약 판단을 확장합니다.",
+      "국가와 계약에 따라 중앙청산과 파생상품 거래 보고의 요건이 어떻게 다른지 확인한다.",
   },
   {
     from: "derivatives-trade-reporting",
@@ -94312,7 +94312,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "irrbb-economic-value-earnings",
     relation: "prerequisite",
     reason:
-      "swap-cashflow-exchange에서 irrbb-economic-value-earnings로 파생상품의 실제 업무 판단을 확장합니다.",
+      "스왑에서 주고받는 현금을 은행의 금리 위험이 경제적 가치와 이익에 미치는 영향과 연결한다.",
   },
   {
     from: "irrbb-economic-value-earnings",
@@ -94417,7 +94417,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "derivatives-complaint-evidence-pack",
     relation: "prerequisite",
     reason:
-      "sales-practice-evidence에서 derivatives-complaint-evidence-pack로 파생상품의 실제 업무 판단을 확장합니다.",
+      "고객이 이의를 제기했을 때 판매 당시의 정보와 문서를 어떤 순서로 모아야 할지 살핀다.",
   },
   {
     from: "derivatives-complaint-evidence-pack",
@@ -94802,7 +94802,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "exchange-derivative-contract-spec",
     relation: "extends",
     reason:
-      "futures-daily-settlement의 기존 구분을 장내파생 계약명세의 수치·계약·운영 판단으로 확장합니다.",
+      "선물의 일일 정산을 바탕으로 장내파생상품 계약명세에 적힌 수치와 계약 및 운영 조건을 해석한다.",
   },
   {
     from: "exchange-derivative-contract-spec",
@@ -94865,7 +94865,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "ccp-default-portfolio-hedging",
     relation: "extends",
     reason:
-      "default-waterfall의 기존 구분을 CCP 부도 포트폴리오 임시 헤지의 수치·계약·운영 판단으로 확장합니다.",
+      "손실 분담 순서를 중앙청산소가 부도 회원의 포트폴리오를 임시로 헤지할 때의 금액과 계약, 처리 절차에 적용한다.",
   },
   {
     from: "ccp-default-portfolio-hedging",
@@ -94886,7 +94886,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "swap-annuity-present-value",
     relation: "extends",
     reason:
-      "swaption-and-swap-curve의 기존 구분을 스왑 연금계수의 수치·계약·운영 판단으로 확장합니다.",
+      "스왑션과 스왑곡선을 평가할 때 스왑 연금계수를 어떻게 계산하고 계약 처리에 쓰는지 확인한다.",
   },
   {
     from: "swap-annuity-present-value",
@@ -94907,7 +94907,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "derivatives-sales-record-lineage",
     relation: "extends",
     reason:
-      "sales-practice-evidence의 기존 구분을 파생상품 판매기록 계보의 수치·계약·운영 판단으로 확장합니다.",
+      "파생상품 판매 과정에서 남긴 금액과 계약 조건, 승인 기록을 어떤 순서로 연결해 관리할지 확인한다.",
   },
   {
     from: "derivatives-sales-record-lineage",
@@ -94970,7 +94970,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "commodity-delivery-grade-differential",
     relation: "extends",
     reason:
-      "선물 베이시스 수렴의 기존 구분을 원자재 인도 품질 차등의 수치·계약·운영 판단으로 확장합니다.",
+      "선물과 현물의 가격이 가까워지는 조건을 원자재 인도 때 품질에 따른 가격 차이와 계약, 실무 절차에 적용한다.",
   },
   {
     from: "commodity-delivery-grade-differential",
@@ -95517,7 +95517,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "livestock-par-delivery-unit",
     relation: "extends",
     reason:
-      "futures-basis-convergence의 기존 구분을 축산물 기준 인도 단위의 실제 장부와 절차로 확장합니다.",
+      "베이시스가 줄어드는 조건을 축산물의 기준 인도 단위와 장부, 실제 처리 절차에 적용한다.",
   },
   {
     from: "livestock-par-delivery-unit",

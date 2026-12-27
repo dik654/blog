@@ -21,10 +21,10 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "실제 노출", summary: `한 달 뒤 수취 ${EXPORT_USD}억 달러`, mode: "exposure", note: "기업은 한 달 뒤 수출대금 1억 달러를 받을 예정이고, 원화 강세(환율 하락)를 걱정합니다." },
-  { label: "환율이 내려가면", summary: "보호받는 쪽", mode: "down", note: "제안된 구조는 환율이 내려갈 때 기업을 보호합니다. 보호 금액과 조건은 이 설명용 사례에 적혀 있지 않아 칸으로 그리지 않았습니다." },
-  { label: "환율이 오르면", summary: `매도 의무 ${OBLIGATION_USD}억 달러`, mode: "up", note: "환율이 오르면 2억 달러를 약정 환율로 팔아야 합니다. 수출대금으로 1억 달러를 덮고, 나머지 1억 달러는 시장에서 새로 사서 넘겨야 할 수 있습니다." },
-  { label: "200원 차이", summary: `${EXCESS_USD}억 달러 × ${GAP_KRW}원 = ${EXCESS_LOSS}억 원`, mode: "gap", note: "달러당 시장가격이 약정가격보다 200원 높으면 초과 1억 달러에서 단순 차액은 200억 원입니다. 실제 금액은 관측일·배수·상한·중도 종료가격에 따라 달라집니다." },
+  { label: "실제 노출", summary: `한 달 뒤 수취 ${EXPORT_USD}억 달러`, mode: "exposure", note: "기업은 한 달 뒤 수출대금 1억 달러를 받을 예정이고, 원화 강세(환율 하락)를 걱정한다." },
+  { label: "환율이 내려가면", summary: "보호받는 쪽", mode: "down", note: "제안된 구조는 환율이 내려갈 때 기업을 보호한다. 보호 금액과 조건은 이 설명용 사례에 적혀 있지 않아 칸으로 그리지 않았다." },
+  { label: "환율이 오르면", summary: `매도 의무 ${OBLIGATION_USD}억 달러`, mode: "up", note: "환율이 오르면 2억 달러를 약정 환율로 팔아야 한다. 수출대금으로 1억 달러를 덮고, 나머지 1억 달러는 시장에서 새로 사서 넘겨야 할 수 있다." },
+  { label: "200원 차이", summary: `${EXCESS_USD}억 달러 × ${GAP_KRW}원 = ${EXCESS_LOSS}억 원`, mode: "gap", note: "달러당 시장가격이 약정가격보다 200원 높으면 초과 1억 달러에서 단순 차액은 200억 원이다. 실제 금액은 관측일·배수·상한·중도 종료가격에 따라 달라진다." },
 ];
 
 function Block({ label, sub, tone }: { label: string; sub: string; tone: "export" | "covered" | "excess" | "empty" }) {
@@ -46,8 +46,8 @@ export default function ObligationSplitViz() {
   return (
     <SceneShell
       eyebrow="과다 헤지"
-      title="받을 달러보다 팔 의무가 크면 남는 1억 달러는 시장에서 구해야 합니다"
-      description="칸 하나가 1억 달러입니다. 실제 상품 조건이 아니라 3절의 설명용 월별 장부입니다(가정)."
+      title="달러 매도 의무를 채우려면 1억 달러가 더 필요하다"
+      description="칸 하나가 1억 달러이다. 실제 상품 조건이 아니라 3절의 설명용 월별 장부이다(가정)."
       ariaLabel="수출대금 1억 달러와 환율 상승 시 매도 의무 2억 달러, 초과 1억 달러의 200원 차액"
       scenes={SCENES}
       render={(index) => {

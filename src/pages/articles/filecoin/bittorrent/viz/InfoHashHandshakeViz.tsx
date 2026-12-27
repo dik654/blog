@@ -19,27 +19,27 @@ const SCENES = [
   {
     label: "info 안의 항목",
     summary: "이름·길이·piece length·piece hash",
-    note: "info dictionary에는 파일 이름·길이·piece length·piece hash 목록 같은 정보가 들어 있습니다. 이 글의 예시라면 piece 세 개의 기대 hash가 이 목록에 있습니다.",
+    note: "info 사전에는 파일 이름과 길이, 조각 길이와 조각별 해시 목록이 들어 있다. 여기서는 목록에 해시가 세 개 들어간다.",
   },
   {
     label: "info 전체를 SHA-1",
     summary: "SHA-1(info) = info_hash 20 byte",
-    note: "bencode는 metainfo를 byte로 적는 BitTorrent의 encoding입니다. info_hash는 파일 내용만이 아니라 bencode된 info byte 전체의 SHA-1이고, tracker·DHT는 이 값으로 swarm의 peer를 찾습니다.",
+    note: "비트토렌트는 bencode라는 방식으로 메타정보를 바이트로 표현한다. info_hash는 이 방식으로 적은 info 전체의 SHA-1 값이다. 트래커와 DHT는 이 값으로 같은 자료를 주고받을 피어를 찾는다.",
   },
   {
     label: "handshake 68 byte",
     summary: `${PREFIX} + ${HASH} + ${PEER} = ${TOTAL} byte`,
-    note: "Tracker·DHT가 준 IP:port에 연결하면 handshake를 읽습니다. protocol string과 reserved bits(합쳐 68 − 20 − 20 = 28 byte) 뒤에 20-byte info_hash와 20-byte peer ID가 옵니다.",
+    note: "트래커와 DHT에서 얻은 주소로 연결해 핸드셰이크를 읽는다. 처음 28바이트(68 − 20 − 20)는 길이와 프로토콜 이름, 예약 비트다. 이어서 info_hash와 피어 ID가 20바이트씩 온다.",
   },
   {
     label: "info_hash가 같으면",
     summary: "같은 swarm → block 요청 단계로",
-    note: "같은 torrent를 말하는 연결이므로 block 요청 단계로 갑니다. byte가 맞다는 증거는 아니며, 받은 byte는 나중에 piece hash로 따로 검사합니다.",
+    note: "같은 토렌트를 주고받을 연결이다. 이제 블록을 요청하고 실제로 받은 바이트는 나중에 조각별 해시로 검사한다.",
   },
   {
     label: "info_hash가 다르면",
     summary: "그 연결에 block을 요청하지 않음",
-    note: "info_hash가 다르면 그 연결에 block을 요청하지 않습니다. 옆의 peer ID는 로그인 계정이나 법적 신원이 아니라 protocol 수준의 식별 표식입니다.",
+    note: "info_hash가 다르면 이 연결로는 블록을 요청하지 않는다. 피어 ID는 프로토콜에서 쓰는 표식이다. 로그인 계정이나 법적 신원을 증명하지 않는다.",
   },
 ] as const;
 
@@ -49,9 +49,9 @@ export default function InfoHashHandshakeViz() {
   return (
     <SceneShell
       eyebrow="info_hash"
-      title="info_hash는 info 전체의 hash이고, handshake에서 swarm을 확인하는 칸입니다"
-      description="위는 .torrent 안의 중첩 구조, 가운데는 거기서 나온 20-byte 값, 아래는 연결 직후 오가는 68-byte handshake입니다. handshake 칸 폭은 byte 수에 비례합니다."
-      note="piece 세 개와 256 KiB는 이 글의 700 KiB 예시를 그대로 씁니다."
+      title="핸드셰이크에서 info 사전 전체의 해시를 맞춘다"
+      description="위쪽에 .torrent의 구조가 보인다. 그 아래는 info로 구한 20바이트 해시와 연결 직후에 받는 68바이트 핸드셰이크다. 맨 아래 칸의 너비는 바이트 수에 비례한다."
+      note="700 KiB를 256 KiB씩 나눈 세 조각을 예로 들었다."
       ariaLabel="info dictionary에서 info_hash를 만들고 handshake에서 비교하는 과정"
       scenes={SCENES}
       render={(active) => {

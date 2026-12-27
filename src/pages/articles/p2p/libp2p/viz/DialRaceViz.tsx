@@ -41,28 +41,28 @@ const SCENES = [
     summary: "future 3개 · network I/O 0",
     states: ["made", "made", "made"] as State[],
     output: "아직 없음",
-    note: "dial은 연결을 바로 시작하지 않고 future를 돌려줄 뿐입니다. v0.57.1 trait 계약상 future는 처음 poll될 때부터 일을 하므로, 지금은 socket도 열리지 않았습니다.",
+    note: "dial은 연결 작업(future)을 돌려준다. v0.57.1에서는 작업이 첫 poll부터 진행되므로 이 단계에서는 소켓도 열리지 않았다.",
   },
   {
     label: "일부만 poll",
     summary: "주소 1·2 경주 · 주소 3 멈춤",
     states: ["running", "running", "idle"] as State[],
     output: "아직 없음",
-    note: "상위 caller가 future 일부를 동시에 poll해 경주시킵니다. poll하지 않은 주소 3의 future는 만들어졌어도 network I/O가 진행되지 않습니다.",
+    note: "호출자가 작업 몇 개를 동시에 poll한다. 주소 3은 작업을 만들어 두었어도 poll하지 않아 네트워크 입출력이 진행되지 않는다.",
   },
   {
     label: "첫 valid output",
     summary: "인증까지 끝난 주소 1 선택",
     states: ["won", "running", "idle"] as State[],
     output: "(PeerId, StreamMuxerBox)",
-    note: "TCP 연결만 된 것이 아니라 인증까지 끝난 첫 output을 고릅니다. Noise와 Yamux를 조합한 boxed transport의 output은 (PeerId, StreamMuxerBox)입니다.",
+    note: "TCP 연결과 인증까지 마친 첫 결과를 고른다. Noise와 Yamux를 결합한 boxed transport의 결과는 (PeerId, StreamMuxerBox)다.",
   },
   {
     label: "진 쪽 정리",
     summary: "주소 2 취소 → socket·timer 해제",
     states: ["won", "cancelled", "unused"] as State[],
     output: "(PeerId, StreamMuxerBox)",
-    note: "진 future를 취소했다면 그 future가 연 socket과 timer도 정리돼야 합니다. 이 정리가 빠지면 연결은 성공해도 자원이 남습니다.",
+    note: "선택하지 않은 작업을 취소할 때 그 작업이 연 소켓과 타이머도 정리한다. 빠뜨리면 연결에 성공해도 자원이 남는다.",
   },
 ] as const;
 
@@ -70,8 +70,8 @@ export default function DialRaceViz() {
   return (
     <StepSceneShell
       eyebrow="dial future 경주"
-      title="dial은 future를 만들 뿐이고, poll이 연결을 움직입니다"
-      description="줄 하나가 Bob의 주소 하나로 만든 dial future입니다. 주소를 3개로 두고 주소 1이 이긴다고 둔 것은 설명용 가정입니다."
+      title="dial은 작업을 만들고 첫 poll이 연결을 시작한다"
+      description="한 줄은 밥의 주소 하나로 만든 연결 작업이다. 주소 세 개 중 첫 번째 주소에 먼저 연결된다고 가정한다."
       ariaLabel="Bob의 여러 주소에서 만든 dial future가 poll되고 경주하고 정리되는 순서"
       scenes={SCENES}
       render={(active) => {

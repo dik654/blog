@@ -7,9 +7,9 @@ import SceneShell from "./SceneShell";
 type Focus = "advice" | "self" | "common";
 
 const SCENES: readonly { label: string; summary: string; note: string; focus: Focus }[] = [
-  { label: "판매자가 권하면", summary: "적합성 원칙", focus: "advice", note: "판매자가 계약을 권하는 경우 고객 정보를 파악하고, 그 고객에게 적합하지 않은 계약은 권하지 않는 적합성 원칙이 중심이 됩니다." },
-  { label: "고객이 스스로 찾으면", summary: "법이 정한 상품 → 적정성 절차", focus: "self", note: "권유 없이 고객이 특정 위험 상품을 사려 해도, 법이 정한 상품이면 정보를 파악해 적정하지 않음을 알리고 확인받는 절차가 적용될 수 있습니다." },
-  { label: "두 길 모두 맞춰 볼 것", summary: "고객 네 항목 ↔ 손실 구조", focus: "common", note: "어느 쪽도 설문 점수 하나로 끝나지 않습니다. 어떤 규칙이 적용되는지는 국가·고객 유형·상품·판매 경로에 따라 달라지므로 현행 법령과 내부 기준을 확인해야 합니다." },
+  { label: "판매자가 권하면", summary: "적합성 원칙", focus: "advice", note: "판매자가 계약을 권하는 경우 고객 정보를 파악하고, 그 고객에게 적합하지 않은 계약은 권하지 않는 적합성 원칙이 중심이 된다." },
+  { label: "고객이 스스로 찾으면", summary: "법이 정한 상품 → 적정성 절차", focus: "self", note: "권유 없이 고객이 특정 위험 상품을 사려 해도, 법이 정한 상품이면 정보를 파악해 적정하지 않음을 알리고 확인받는 절차가 적용될 수 있다." },
+  { label: "두 길 모두 맞춰 볼 것", summary: "고객 네 항목 ↔ 손실 구조", focus: "common", note: "어느 쪽도 설문 점수 하나로 끝나지 않는다. 어떤 규칙이 적용되는지는 국가·고객 유형·상품·판매 경로에 따라 달라지므로 현행 법령과 내부 기준을 확인해야 한다." },
 ];
 
 const FACTORS = ["투자 목적", "투자 기간", "손실 감내 능력", "거래 경험"] as const;
@@ -28,8 +28,8 @@ export default function SuitabilityBranchViz() {
   return (
     <SceneShell
       eyebrow="적합성과 적정성"
-      title="권유가 있었는지가 어느 규칙을 먼저 볼지 가릅니다"
-      description="위쪽은 거래가 시작된 방식에 따른 갈림길이고, 아래쪽은 두 길이 함께 확인하는 항목입니다. 한국 법 기준의 큰 원칙이며 관할마다 다릅니다."
+      title="계약을 권했을까, 고객이 먼저 요청했을까?"
+      description="위쪽은 거래가 시작된 방식에 따른 갈림길이고, 아래쪽은 두 길이 함께 확인하는 항목이다. 한국 법 기준의 큰 원칙이며 관할마다 다르다."
       ariaLabel="판매자 권유가 있으면 적합성, 고객이 스스로 찾은 거래에는 적정성 절차가 적용될 수 있음을 보이는 갈림길"
       scenes={SCENES}
       render={(index) => {

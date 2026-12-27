@@ -24,18 +24,18 @@ const BAR_H = 26;
 const x = (ms: number) => LEFT + (ms / TOTAL) * (W - LEFT - RIGHT);
 
 const SCENES = [
-  { label: "Socket 준비", summary: "0.4ms", note: "주소 parse와 option 적용입니다. 아직 SYN을 보내 연결을 확정하지 않았습니다.", upto: 0 },
-  { label: "Raw TCP", summary: "0.4 + 28 = 28.4ms", note: "Ordered byte stream이 생겼고 TCP 지표는 여기서 끝납니다. 하지만 Bob의 PeerId는 아직 인증되지 않았습니다.", upto: 1 },
-  { label: "Noise 인증", summary: "28.4 + 17 = 45.4ms", note: "Noise가 expected Bob PeerId와 identity binding을 검증한 시점입니다. 아직 substream을 열 multiplexer는 없습니다.", upto: 2 },
-  { label: "Swarm-ready", summary: "45.4 + 4 = 49.4ms", note: "Yamux까지 끝나야 PeerId와 StreamMuxer를 connection pool로 넘길 수 있습니다. 28.4ms와 49.4ms를 같은 'connect latency'로 부르면 병목이 어느 단계인지 찾을 수 없습니다.", upto: 3 },
+  { label: "Socket 준비", summary: "0.4ms", note: "주소를 읽고 설정을 적용했다. 아직 SYN을 보내 연결을 확정하기 전이다.", upto: 0 },
+  { label: "Raw TCP", summary: "0.4 + 28 = 28.4ms", note: "순서대로 바이트를 전달하는 통로가 생겨 TCP 측정은 여기서 끝난다. 밥의 PeerId는 아직 확인하지 못했다.", upto: 1 },
+  { label: "Noise 인증", summary: "28.4 + 17 = 45.4ms", note: "Noise가 키와 신원의 관계를 검증해 상대의 실제 PeerId를 얻었다. 하위 스트림을 열 다중화 계층은 아직 없다.", upto: 2 },
+  { label: "Swarm-ready", summary: "45.4 + 4 = 49.4ms", note: "Yamux까지 끝나면 PeerId와 StreamMuxer를 연결 풀에 넘긴다. 여기서 밥의 ID와 맞는지 확인한다. 병목을 찾으려면 28.4ms와 49.4ms에 각각 무엇이 끝났는지 구분해야 한다.", upto: 3 },
 ] as const;
 
 export default function ReadyTimelineViz() {
   return (
     <TcpSceneShell
       eyebrow="두 개의 완료 시점"
-      title="TCP가 끝난 시각과 connection을 쓸 수 있는 시각은 다릅니다"
-      description="가로축은 dial 시작부터의 시간입니다. 0.4·28·17·4ms는 순차 실행을 가정한 설명용 숫자이며 실제 benchmark가 아닙니다(가정). 점선 칸은 아직 지나지 않은 단계입니다."
+      title="TCP 연결이 끝나면 무엇이 남을까?"
+      description="가로축은 연결 시도부터 흐른 시간이다. 0.4, 28, 17, 4ms는 순서대로 실행한다고 가정한 예시다. 실제 측정값은 아니다. 점선 칸은 아직 지나지 않은 단계다."
       ariaLabel="socket 준비, TCP connect, Noise, Yamux가 이어져 28.4ms와 49.4ms에 각각 완료되는 시간 막대"
       scenes={SCENES}
       render={(active) => {

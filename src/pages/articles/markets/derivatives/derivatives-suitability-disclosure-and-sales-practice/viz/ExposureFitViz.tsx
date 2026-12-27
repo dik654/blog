@@ -2,7 +2,7 @@ import SceneShell from "./SceneShell";
 
 /**
  * 본문 대응: #need (5절) — 같은 2억 달러 매도 의무를
- * 월 10억 달러 확정 수출대금 기업과 월 1억 달러 불확실 주문 기업에 붙입니다.
+ * 월 10억 달러 확정 수출대금 기업과 월 1억 달러 불확실 주문 기업에 붙인다.
  * 2억 ÷ 10억 = 20%, 2억 ÷ 1억 = 200% → 초과 1억 달러.
  * 가로축 끝 = 10억 달러.
  */
@@ -15,9 +15,9 @@ const FIRMS = [
 ] as const;
 
 const SCENES: readonly { label: string; summary: string; show: readonly boolean[]; note: string }[] = [
-  { label: "확정 수출대금 10억 달러", summary: "2억 ÷ 10억 = 20%", show: [true, false], note: "확정된 수출대금 10억 달러 안에 2억 달러 의무가 들어갑니다. 환율이 올라도 팔 달러를 받을 돈에서 낼 수 있습니다." },
-  { label: "불확실한 주문 1억 달러", summary: "2억 ÷ 1억 = 200% · 초과 1억", show: [false, true], note: "같은 2억 달러 의무가 받을 돈의 두 배입니다. 1억 달러는 처음부터 받을 돈 밖에 있고, 주문이 불확실하니 1억 달러 칸 자체도 확정이 아닙니다(점선)." },
-  { label: "같은 계약, 다른 감당", summary: "20% vs 200%", show: [true, true], note: "상품은 같아도 고객의 실제 노출이 달라 감당 능력이 다릅니다. 위험등급만 보고 적합한 고객을 자동 판정할 수 없는 이유입니다." },
+  { label: "확정 수출대금 10억 달러", summary: "2억 ÷ 10억 = 20%", show: [true, false], note: "확정된 수출대금 10억 달러 안에 2억 달러 의무가 들어간다. 환율이 올라도 팔 달러를 받을 돈에서 낼 수 있다." },
+  { label: "불확실한 주문 1억 달러", summary: "2억 ÷ 1억 = 200% · 초과 1억", show: [false, true], note: "같은 2억 달러 의무가 받을 돈의 두 배이다. 1억 달러는 처음부터 받을 돈 밖에 있고, 주문이 불확실하니 1억 달러 칸 자체도 확정이 아니다(점선)." },
+  { label: "같은 계약, 다른 감당", summary: "20% vs 200%", show: [true, true], note: "상품은 같아도 고객의 실제 노출이 달라 감당 능력이 다르다. 위험등급만 보고 적합한 고객을 자동 판정할 수 없는 이유다." },
 ];
 
 const pct = (v: number) => `${(v / AXIS_MAX) * 100}%`;
@@ -58,8 +58,8 @@ export default function ExposureFitViz() {
   return (
     <SceneShell
       eyebrow="같은 2억 달러 계약"
-      title="같은 계약도 받을 돈이 얼마냐에 따라 무게가 달라집니다"
-      description="두 막대 모두 가로축 끝이 10억 달러입니다. 팔 의무는 환율이 오를 때의 2억 달러(3절의 설명용 조건)이고, 빨간 점선은 받을 돈을 넘는 부분입니다."
+      title="같은 의무라도 받을 돈에 따라 부담이 달라진다"
+      description="두 막대 모두 가로축 끝이 10억 달러이다. 팔 의무는 환율이 오를 때의 2억 달러(3절의 설명용 조건)이고, 빨간 점선은 받을 돈을 넘는 부분이다."
       ariaLabel="월 10억 달러 확정 수출 기업과 월 1억 달러 불확실 주문 기업에 같은 2억 달러 매도 의무를 붙인 비교"
       scenes={SCENES}
       render={(index) => (
@@ -67,7 +67,7 @@ export default function ExposureFitViz() {
           {FIRMS.map((firm, i) => (
             <FirmRow key={firm.name} firm={firm} visible={SCENES[index].show[i]} />
           ))}
-          {/* 눈금은 막대와 같은 열에 둬 0이 막대 시작점 바로 아래에 오게 합니다. */}
+          {/* 눈금은 막대와 같은 열에 둬 0이 막대 시작점 바로 아래에 오게 한다. */}
           <div className="grid grid-cols-[3.5rem_minmax(0,1fr)] gap-2 font-mono text-[11px] text-muted-foreground">
             <span />
             <div className="flex justify-between border-t border-border pt-0.5">

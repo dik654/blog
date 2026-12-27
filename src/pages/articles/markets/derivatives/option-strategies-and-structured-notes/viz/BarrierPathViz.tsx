@@ -4,7 +4,7 @@ import type { ShellScene } from "./SceneShell";
 /**
  * 본문 대응: #case — 연 8 쿠폰 장벽형 채권, 장벽 70, 접촉 뒤 만기 60이면 원금 60 가능.
  * #picture·#names — 만기 가격만 보는 손익표는 장중 장벽 접촉을 놓칠 수 있고, 만기 종가가 같아도 접촉 여부가 다르면 지급이 달라질 수 있음.
- * 경로 모양과 종가 85는 설명용 가정. 접촉 뒤 종가 85일 때의 금액은 본문에 없어 적지 않습니다.
+ * 경로 모양과 종가 85는 설명용 가정. 접촉 뒤 종가 85일 때의 금액은 본문에 없어 적지 않는다.
  */
 const W = 360;
 const H = 220;
@@ -30,10 +30,10 @@ interface PathScene extends ShellScene {
 }
 
 const SCENES: readonly PathScene[] = [
-  { label: "경로 A: 장벽을 건드리지 않음", summary: "종가 85 · 70 접촉 없음", show: ["A"], endsOnly: false, note: "지수가 내려가도 기간 내내 70 위에 머물렀습니다. 이 사례의 장벽 조건은 70 아래로 내려간 적이 있을 때 붙으므로 여기서는 발동하지 않습니다." },
-  { label: "경로 B: 같은 종가, 다른 경로", summary: "종가 85 · 70 접촉 있음", show: ["A", "B"], endsOnly: false, note: "경로 B는 중간에 70 아래로 내려갔다가 A와 같은 85에서 끝났습니다. 만기 종가가 같아도 접촉 여부가 다르면 두 경로의 지급이 달라질 수 있습니다. 이때 금액은 상품 조건마다 달라 본문에 없습니다." },
-  { label: "경로 C: 접촉 뒤 60에서 끝남", summary: "원금 100 → 60 가능", show: ["C"], endsOnly: false, note: "70 아래로 내려간 적이 있고 만기 60에서 끝나면 원금이 60으로 줄 수 있습니다. 연 8의 쿠폰은 공짜 이자가 아니라 투자자가 판 하락 옵션의 대가일 수 있습니다." },
-  { label: "만기 가격만 본 손익표", summary: "A와 B가 같은 점으로 보임", show: ["A", "B"], endsOnly: true, note: "끝 점만 남기면 A와 B는 둘 다 85라서 구분되지 않습니다. 만기 가격만 보는 손익표로는 장중 장벽 접촉 조건을 놓칠 수 있는 이유입니다." },
+  { label: "경로 A: 장벽을 건드리지 않음", summary: "종가 85 · 70 접촉 없음", show: ["A"], endsOnly: false, note: "지수가 내려가도 기간 내내 70 위에 머물렀다. 이 사례의 장벽 조건은 70 아래로 내려간 적이 있을 때 붙으므로 여기서는 발동하지 않는다." },
+  { label: "경로 B: 같은 종가, 다른 경로", summary: "종가 85 · 70 접촉 있음", show: ["A", "B"], endsOnly: false, note: "경로 B는 중간에 70 아래로 내려갔다가 A와 같은 85에서 끝났다. 만기 종가가 같아도 접촉 여부가 다르면 두 경로의 지급이 달라질 수 있다. 이때 금액은 상품 조건마다 달라 본문에 없다." },
+  { label: "경로 C: 접촉 뒤 60에서 끝남", summary: "원금 100 → 60 가능", show: ["C"], endsOnly: false, note: "70 아래로 내려간 적이 있고 만기 60에서 끝나면 원금이 60으로 줄 수 있다. 연 8의 쿠폰은 공짜 이자가 아니라 투자자가 판 하락 옵션의 대가일 수 있다." },
+  { label: "만기 가격만 본 손익표", summary: "A와 B가 같은 점으로 보임", show: ["A", "B"], endsOnly: true, note: "끝 점만 남기면 A와 B는 둘 다 85라서 구분되지 않는다. 만기 가격만 보는 손익표로는 장중 장벽 접촉 조건을 놓칠 수 있는 이유다." },
 ];
 
 const STYLE = {
@@ -82,7 +82,7 @@ function BarrierChart({ scene }: { scene: number }) {
           </g>
         );
       })}
-      {s.endsOnly && <text x={(LEFT + RIGHT) / 2} y={py(100) + 26} textAnchor="middle" fontSize={11} fill="#64748b">경로를 지우면 접촉 기록도 사라집니다</text>}
+      {s.endsOnly && <text x={(LEFT + RIGHT) / 2} y={py(100) + 26} textAnchor="middle" fontSize={11} fill="#64748b">경로를 지우면 접촉 기록도 사라진다</text>}
     </svg>
   );
 }
@@ -91,8 +91,8 @@ export default function BarrierPathViz() {
   return (
     <SceneShell
       eyebrow="장벽 조건"
-      title="만기 종가가 같아도 중간에 70을 건드렸는지가 갈립니다"
-      description="장벽은 기간 중 지수가 한 번이라도 건드렸는지를 보는 선입니다. 장벽 70과 만기 60은 본문 사례, 경로 모양과 종가 85는 설명용 가정입니다."
+      title="만기 종가가 같아도 중간에 70을 건드렸다면"
+      description="장벽은 기간 중 지수가 한 번이라도 건드렸는지를 보는 선이다. 장벽 70과 만기 60은 본문 사례, 경로 모양과 종가 85는 설명용 가정이다."
       ariaLabel="장벽 70을 건드린 경로와 건드리지 않은 경로의 비교"
       scenes={SCENES}
       render={(index) => <BarrierChart scene={index} />}

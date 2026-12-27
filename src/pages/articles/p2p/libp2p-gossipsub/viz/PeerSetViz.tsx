@@ -24,10 +24,10 @@ const at = (r: number, i: number, n: number, offset = 0) => {
 };
 
 const SCENES = [
-  { label: "최초 publish · flood 기본", summary: "38명 모두 full message", note: "기본 flood_publish=true에서는 topic을 구독하고 publish score threshold를 통과한 연결 peer 38명(가정)이 모두 최초 publish 대상입니다. mesh 여섯 곳에만 보내는 것이 아닙니다." },
-  { label: "최초 publish · flood 끔", summary: "mesh 6명", note: "옵션을 끄면 topic을 구독한 Alice는 mesh를 중심으로 대상을 채웁니다. 이 그림에서는 안쪽 mesh 6명입니다. 구독하지 않은 publisher라면 fanout을 씁니다." },
-  { label: "heartbeat IHAVE", summary: "max(6, 32 × 25% = 8) = 8명에게 ID만", note: "heartbeat는 mesh 밖 eligible peer 32명 중 최소 6명과 25% 중 큰 쪽을 골라 message ID만 알립니다. 32 × 25% = 8이라 8명입니다. mesh 밖이 12명뿐이라면 25%는 3이라 최소 6명이 적용됩니다. 어느 8명인지는 설명용 배치입니다(가정)." },
-  { label: "Bob의 IWANT", summary: "IWANT → full message · 기본 3초", note: "IHAVE를 받은 Bob이 그 ID를 모르면 IWANT로 요청하고 Alice는 cache에 남은 full message를 보냅니다. 기본 3초 안에 오지 않으면 broken promise가 local peer score penalty가 될 수 있습니다." },
+  { label: "최초 publish · flood 기본", summary: "38명 모두 full message", note: "주제를 구독하고 발행 점수 기준을 통과한 연결 상대가 38명이라고 하자. 기본값인 flood_publish=true에서는 메시 안의 6명을 포함한 38명 모두에게 공지 본문을 보내려 한다." },
+  { label: "최초 publish · flood 끔", summary: "mesh 6명", note: "옵션을 끄면 해당 주제를 구독한 앨리스는 메시를 중심으로 대상을 고른다. 이 예시에서는 안쪽 6명이다. 구독하지 않은 발행자는 팬아웃을 쓴다." },
+  { label: "heartbeat IHAVE", summary: "max(6, 32 × 25% = 8) = 8명에게 ID만", note: "점검 때 메시 밖 후보 32명 중 25%는 8명이다. 기본 최소 인원 6명보다 많아 8명에게 ID만 알린다. 후보가 12명이면 25%가 3명이므로 6명을 고른다. 그림에서 고른 8명은 예시다." },
+  { label: "Bob의 IWANT", summary: "IWANT → full message · 기본 3초", note: "IHAVE를 받은 밥이 처음 보는 ID를 IWANT로 요청하면 앨리스가 캐시의 공지 본문을 보낸다. 기본 3초 안에 도착하지 않으면 밥이 앨리스의 점수를 깎을 수 있다." },
 ] as const;
 
 const BLUE = "#2563eb";
@@ -38,8 +38,8 @@ export default function PeerSetViz() {
   return (
     <SceneShell
       eyebrow="peer 집합 두 개"
-      title="최초 publish는 full message를, heartbeat는 mesh 밖 일부에 ID만 보냅니다"
-      description="가운데가 Alice, 안쪽 원 6개가 topic mesh, 바깥 원 32개가 mesh 밖 peer입니다(인원은 가정). 파란 칠은 full message를 받는 peer, 주황 테두리는 IHAVE로 ID만 받는 peer입니다."
+      title="처음엔 공지 본문을 보내고 점검 때는 일부 이웃에게 ID만 알린다"
+      description="가운데가 앨리스다. 안쪽 원 6개는 메시 안의 이웃, 바깥 원 32개는 메시 밖의 이웃이라고 가정한다. 파란색은 본문을 받을 대상, 주황 테두리는 IHAVE로 ID만 받을 대상이다."
       ariaLabel="flood publish, mesh publish, heartbeat IHAVE, IWANT 응답의 대상 peer 비교"
       scenes={SCENES}
       render={(active) => {

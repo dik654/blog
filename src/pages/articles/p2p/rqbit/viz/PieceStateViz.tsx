@@ -21,7 +21,7 @@ const SCENES: readonly StateScene[] = [
   {
     label: "예약",
     summary: "QUEUED → IN_FLIGHT",
-    note: "Peer A가 queue의 piece 1을 예약했다고 둡니다. IN_FLIGHT에는 owner peer와 시작 시각이 함께 적힙니다. 한 piece는 네 상태 가운데 정확히 하나에만 있습니다.",
+    note: "피어 A가 대기 중인 1번 조각을 맡았다. 진행 중(IN_FLIGHT)이라는 표시 옆에 담당 피어와 시작 시각을 적는다. 한 조각에는 네 상태 중 하나만 부여한다.",
     piece: "inflight",
     owner: "owner A · 시작 시각",
     edges: ["reserve"],
@@ -29,7 +29,7 @@ const SCENES: readonly StateScene[] = [
   {
     label: "Steal",
     summary: "상태 그대로 · owner A → B",
-    note: "A가 piece 1을 붙잡은 시간이 앞 그림의 문턱을 넘어 B가 가져가도 상태는 IN_FLIGHT 그대로이고 owner와 시작 시각만 바뀝니다. A의 request는 cancel하며, disk에 쓰기 직전 owner가 sender인지 다시 확인해 A의 늦은 byte가 섞이지 않게 합니다.",
+    note: "시간이 오래 걸려 B가 넘겨받아도 상태는 진행 중이다. 담당 피어와 시작 시각만 바꾼다. A에게 보낸 요청을 취소하고 디스크에 쓰기 직전 담당 피어가 맞는지 확인해 A의 늦은 응답을 거른다.",
     piece: "inflight",
     owner: "owner B · 시작 = now",
     edges: ["steal"],
@@ -37,7 +37,7 @@ const SCENES: readonly StateScene[] = [
   {
     label: "Pause",
     summary: "IN_FLIGHT → QUEUED",
-    note: "Pause할 때 in-flight piece를 queue로 되돌립니다. 그래서 사라진 task가 piece를 영원히 점유하지 않습니다.",
+    note: "일시 정지하면 진행 중인 조각을 대기열로 돌린다. 이미 사라진 작업이 계속 조각을 차지하지 않도록 한다.",
     piece: "queued",
     owner: "owner · 시작 시각",
     edges: ["pause"],
@@ -45,7 +45,7 @@ const SCENES: readonly StateScene[] = [
   {
     label: "Hash가 맞을 때",
     summary: "Completed → check_piece → HAVE",
-    note: "마지막 chunk를 써서 Completed가 되면 in-flight entry를 먼저 빼고, check_piece가 piece byte의 SHA-1을 metainfo와 비교합니다. 같으면 HAVE가 되고 checked counter, stream waker, peer HAVE를 갱신합니다.",
+    note: "마지막 블록을 쓰고 Completed가 되면 진행 목록에서 뺀다. check_piece가 조각의 SHA-1 값을 메타정보와 대조한다. 같으면 HAVE로 표시하고 검증 집계를 갱신한 뒤 스트림과 다른 피어에게 알린다.",
     piece: "have",
     owner: "owner · 시작 시각",
     edges: ["complete", "match"],
@@ -53,7 +53,7 @@ const SCENES: readonly StateScene[] = [
   {
     label: "Hash가 다를 때",
     summary: "Completed → check_piece → QUEUED",
-    note: "다르면 mark_piece_hash_failed가 piece를 queue로 되돌리고 현재 peer task를 오류로 끝냅니다. Hash로는 어느 byte가 틀렸는지 모르므로 piece 전체를 다시 받습니다.",
+    note: "다르면 mark_piece_hash_failed가 조각을 대기열로 돌리고 현재 피어 작업을 오류로 끝낸다. 어느 바이트가 틀렸는지 해시만으로 알 수 없어 조각 전체를 다시 받는다.",
     piece: "queued",
     owner: "owner · 시작 시각",
     edges: ["complete", "mismatch"],
@@ -88,8 +88,8 @@ export default function PieceStateViz() {
   return (
     <SceneShell
       eyebrow="piece 상태"
-      title="Piece 1은 사건마다 네 상태 가운데 하나로 옮겨 갑니다"
-      description="파란 점이 piece 1의 현재 상태입니다. 예약 뒤의 네 장면은 각각 IN_FLIGHT에서 출발하는 따로 된 사건이며, 마지막 chunk를 쓴 뒤에는 hash 검사(check_piece)를 거쳐야 HAVE가 됩니다."
+      title="1번 조각의 상태는 언제 바뀔까?"
+      description="파란 점이 1번 조각의 상태다. 예약 뒤 네 장면은 각각 진행 중(IN_FLIGHT)에 생길 수 있는 일이다. 마지막 블록을 쓴 뒤에는 해시 검사(check_piece)를 통과해야 HAVE로 바뀐다."
       ariaLabel="QUEUED, IN_FLIGHT, HAVE 상태와 check_piece 검사를 사이에 둔 piece 1의 상태 이동"
       scenes={SCENES}
       render={(active) => {

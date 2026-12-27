@@ -4,41 +4,31 @@ import XxDhViz from "./viz/XxDhViz";
 export default function HandshakeFlow() {
   return (
     <section id="handshake-flow" className="mb-16 scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">XX의 세 메시지는 key secrecy와 authentication을 단계적으로 늘립니다</h2>
+      <h2 className="mb-6 text-2xl font-bold">XX에서 메시지 세 개로 양쪽 신원을 확인하는 순서</h2>
       <XxDhViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p>
-          첫 메시지 <code>→ e</code>는 initiator의 ephemeral public key만 보내므로 아직
-          상대를 인증하지 않습니다. 두 번째 <code>← e, ee, s, es</code>에서 responder는
-          자신의 ephemeral key를 보내고, ephemeral–ephemeral DH 결과를 섞은 뒤 static
-          key와 identity payload를 암호화해 보냅니다. Initiator는 이를 복호화하고
-          responder의 binding을 검사할 수 있습니다.
+          첫 메시지 <code>→ e</code>에는 요청자인 앨리스의 임시 공개 키만 들어 있다. 이때는 아직 상대를 인증하지 않았다. 두 번째 메시지 <code>← e, ee, s, es</code>에서 응답자인 밥은 자신의 임시 공개 키를 보낸다. 양쪽 임시 키로 얻은 DH 결과를 반영한 뒤 고정 공개 키와 신원 정보를 보호해 보낸다. 앨리스는 이 정보를 받아 밥의 서명을 확인할 수 있다.
         </p>
         <p>
-          세 번째 <code>→ s, se</code>에서는 initiator static key와 identity payload가
-          보호된 상태로 전달됩니다. 양쪽이 모든 token과 payload를 처리하면 handshake
-          hash와 chaining key에서 두 방향 CipherState를 나눕니다.
+          세 번째 메시지 <code>→ s, se</code>에서는 앨리스의 고정 공개 키와 신원 정보를 보호해 보낸다. 양쪽이 모든 토큰과 메시지 내용을 처리하면 핸드셰이크 기록의 해시가 정해진다. 이어서 Split이 누적 키(chaining key)에서 두 방향의 전송 상태(CipherState)를 만든다.
         </p>
         <p>
-          메시지 2 payload에는 forward secrecy가 있어도 sender가 아직 initiator를
-          인증하기 전이라는 spec의 경계가 있습니다. 따라서 민감한 application early
-          data를 임의로 싣지 않습니다.
+          명세에 따르면 두 번째 메시지의 내용은 순방향 비밀성을 갖더라도, 보내는 밥이 앨리스를 인증하기 전이다. 이 단계에 민감한 애플리케이션 데이터를 미리 싣지 않는다.
         </p>
-        <h3>Token을 읽는 최소 규칙</h3>
+        <h3>메시지에 적힌 기호를 읽는 법</h3>
         <ul>
-          <li><code>e</code>와 <code>s</code>는 각각 ephemeral·static public key 전송입니다.</li>
-          <li><code>ee</code>, <code>es</code>, <code>se</code>는 어느 private/public key 쌍으로 DH를 계산할지 나타냅니다.</li>
-          <li>각 DH output은 handshake state에 순서대로 섞이므로 message 순서나 token을 바꾸면 같은 key가 나오지 않습니다.</li>
+          <li><code>e</code>는 임시 공개 키, <code>s</code>는 고정 공개 키를 보낸다는 뜻이다.</li>
+          <li><code>ee</code>, <code>es</code>, <code>se</code>는 DH에 어느 개인 키와 공개 키를 짝지어 쓸지 가리킨다.</li>
+          <li>핸드셰이크 상태에 DH 결과를 순서대로 반영한다. 메시지 순서나 토큰이 달라지면 같은 키를 얻을 수 없다.</li>
         </ul>
         <div id="paper-noise-framework" className="scroll-mt-24 border-l border-primary/50 pl-4">
           <p className="text-xs font-bold text-primary">원 명세 읽기 · Noise Protocol Framework</p>
           <p>
-            Noise Framework는 token language, SymmetricState와 HandshakeState의 처리
-            규칙을 정의합니다. libp2p의 identity payload와 protocol ID는 Framework가
-            아니라 noise-libp2p profile이 추가한 계약입니다.
+            Noise Framework는 토큰을 읽는 방법과 SymmetricState, HandshakeState를 처리하는 규칙을 정한다. 여기에 noise-libp2p가 신원 정보를 담는 방법과 프로토콜 ID를 추가한다.
           </p>
           <CitationBlock source="Trevor Perrin — The Noise Protocol Framework, Revision 34" citeKey={2} href="https://noiseprotocol.org/noise.html">
-            XX token sequence와 DH result를 handshake state에 섞어 transport CipherState로 전환하는 일반 규칙을 확인합니다.
+            XX의 토큰 순서대로 DH 결과를 핸드셰이크 상태에 반영하고 전송용 CipherState로 넘어가는 공통 규칙을 확인한다.
           </CitationBlock>
         </div>
       </div>

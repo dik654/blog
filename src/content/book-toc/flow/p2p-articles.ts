@@ -81,4 +81,87 @@ export const P2P_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>> = {
       { target: "reliability" },
     ],
   },
+  "libp2p": {
+    scenes: [
+      { target: "overview" },
+      { target: "transport-trait" },
+      { target: "swarm-loop" },
+      { target: "behaviour-trait" },
+      { target: "handler-trait" },
+      { target: "connection-poll" },
+    ],
+  },
+  "libp2p-noise": {
+    scenes: [
+      { target: "overview" },
+      { target: "keypair-signing" },
+      { target: "handshake-flow" },
+      { target: "finish-verify" },
+    ],
+  },
+  "libp2p-tcp": {
+    scenes: [
+      { target: "overview" },
+      { target: "socket-creation" },
+      { target: "dial-listen" },
+      { target: "upgrade-chain" },
+    ],
+  },
+  "libp2p-yamux": {
+    scenes: [
+      { target: "overview" },
+      { target: "stream-open" },
+      { target: "stream-credit" },
+      { target: "connection-poll" },
+      { target: "release" },
+    ],
+  },
+  "libp2p-quic": {
+    scenes: [
+      { target: "overview" },
+      { target: "identity-stream" },
+      { target: "hole-punching" },
+      { target: "release" },
+    ],
+  },
+  "libp2p-gossipsub": {
+    scenes: [
+      { target: "overview" },
+      { target: "publish-heartbeat" },
+      { target: "peer-scoring" },
+      { target: "release" },
+    ],
+  },
+  "kubo": {
+    scenes: [
+      { target: "overview" },
+      { target: "routing-bitswap" },
+      { target: "pinning-gc" },
+      { target: "release" },
+    ],
+  },
+  "bittorrent": {
+    scenes: [
+      { target: "overview" },
+      { target: "peer-discovery" },
+      { target: "piece-verify" },
+      { target: "release" },
+    ],
+  },
+  "rqbit": {
+    scenes: [
+      { target: "overview" },
+      { target: "peer-piece" },
+      { target: "piece-verify" },
+      { target: "range-release" },
+    ],
+  },
+  "iroh": {
+    scenes: [
+      { target: "overview" },
+      { target: "endpoint-alpn" },
+      { target: "path-selection" },
+      { target: "release" },
+    ],
+  },
 };

@@ -4,10 +4,10 @@ import VizFrame from "@/components/viz/VizFrame";
 
 /** 본문 대응: overview·both-better·inside-vs-outside 절. 네 숫자는 Ricardo(1817) 초판 6장(3판 기준 7장) */
 const SCENES = [
-  "네 숫자가 전부입니다",
-  "포르투갈이 둘 다 적게 듭니다",
-  "그래도 교역이 일어납니다",
-  "같은 나라 안이라면 일어나지 않습니다",
+  "두 나라에서 각각 몇 명이 필요할까?",
+  "포르투갈은 두 물건 모두 사람이 덜 든다",
+  "그래도 두 나라는 교역한다",
+  "국내에서는 같은 비율이 이어지지 않는다",
 ] as const;
 
 /** 한 해 동안 그 물건을 만드는 데 드는 사람 수 */
@@ -27,10 +27,10 @@ export default function FourNumbersViz() {
   const s = scenes.active;
 
   const NOTES = [
-    `한 해 동안 그 물건을 만드는 데 드는 사람 수입니다. 영국은 옷감 ${COST.england.cloth}명, 포도주 ${COST.england.wine}명이 듭니다. 포르투갈은 옷감 ${COST.portugal.cloth}명, 포도주 ${COST.portugal.wine}명이 듭니다.`,
-    `포르투갈이 둘 다 적게 듭니다. 옷감도 ${COST.portugal.cloth} 대 ${COST.england.cloth}으로 적고 포도주도 ${COST.portugal.wine} 대 ${COST.england.wine}으로 적습니다. 영국은 두 가지 모두에서 뒤집니다.`,
-    `그런데도 포르투갈은 포도주를 보내고 옷감을 받아 옵니다. 영국은 ${COST.england.cloth}명이 한 해 일한 몫을 주고 포르투갈 ${COST.portugal.wine}명이 한 해 일한 몫을 받습니다. 왜 이런 교환이 성립하는지를 1단계에서 이미 봤습니다.`,
-    `Ricardo가 바로 다음 문장에서 못 박는 것이 이 지점입니다. 같은 나라 안의 두 사람 사이에서는 ${COST.england.cloth}명분을 ${COST.portugal.wine}명분과 바꾸는 일이 일어나지 않습니다. 나라와 나라 사이에서만 일어납니다. 무엇이 둘을 가릅니까.`,
+    `한 해 일해서 각 물건 한 몫을 만드는 데 필요한 인원이다. 영국은 옷감 ${COST.england.cloth}명과 포도주 ${COST.england.wine}명이다. 포르투갈은 옷감 ${COST.portugal.cloth}명과 포도주 ${COST.portugal.wine}명이다.`,
+    `포르투갈과 영국을 견주면 옷감은 ${COST.portugal.cloth} 대 ${COST.england.cloth}, 포도주는 ${COST.portugal.wine} 대 ${COST.england.wine}이다. 두 물건 모두 포르투갈에서 사람이 덜 든다.`,
+    `포르투갈은 그래도 포도주를 보내고 영국에서 옷감을 받아 온다. 영국은 ${COST.england.cloth}명이 한 해 일한 몫을 주고 포르투갈의 ${COST.portugal.wine}명이 한 해 일한 몫을 받는다. 왜 이 거래로 이득을 보는지는 1장에서 봤다.`,
+    `리카도(Ricardo)는 바로 다음 문장에서 같은 나라 안에서는 ${COST.england.cloth}명분을 ${COST.portugal.wine}명분과 바꾸는 비율이 이어지지 않는다고 했다. 이 예에서 나라 사이에만 가능한 이유는 무엇일까?`,
   ] as const;
 
   const rows = [
@@ -41,9 +41,9 @@ export default function FourNumbersViz() {
   return (
     <VizFrame
       eyebrow="네 숫자"
-      title="한쪽이 둘 다 적게 드는데도 교역이 일어나고, 같은 나라 안에서는 일어나지 않습니다"
-      description="같은 비율의 교환이 나라 사이에서는 성립하고 한 나라 안에서는 성립하지 않는다는 것이 이 장의 출발점입니다."
-      note="네 숫자는 Ricardo 『On the Principles of Political Economy, and Taxation』(1817) 초판 6장(3판 기준 7장) 「On Foreign Trade」의 예시 그대로입니다."
+      title="나라 사이에서 가능한 이 교환이 국내에서는 이어지지 않는다"
+      description="한 나라가 두 물건을 모두 적은 노동으로 만들어도 교역이 일어난다. 리카도는 국내에서는 같은 비율의 교환이 이어지지 않는다고 봤다."
+      note="네 수는 Ricardo 『On the Principles of Political Economy, and Taxation』(1817) 초판 6장(3판 기준 7장) 「On Foreign Trade」의 예시에서 그대로 가져왔다."
     >
       <div
         id={scenes.playbackId}
@@ -126,22 +126,22 @@ export default function FourNumbersViz() {
                     같은 나라 안의 두 사람 사이
                   </text>
                   <text x={378} y={155} fontSize={8} fontWeight={700} fill={MARK} textAnchor="middle">
-                    이 교환은 일어나지 않습니다
+                    이 비율은 이어지지 않는다
                   </text>
                 </g>
               )}
 
               <text x={20} y={186} fontSize={8.5} fontWeight={700} fill={INK}>
                 {s === 0
-                  ? "네 숫자가 이 장의 전부입니다"
+                  ? "필요한 인원을 네 수로 적는다"
                   : s === 1
-                    ? "포르투갈이 옷감도 포도주도 적게 듭니다"
+                    ? "옷감과 포도주 모두 포르투갈에서 사람이 덜 든다"
                     : s === 2
-                      ? `영국은 ${COST.england.cloth}명분을 주고 ${COST.portugal.wine}명분을 받습니다`
-                      : "같은 비율이 안에서는 성립하지 않습니다"}
+                      ? `영국은 ${COST.england.cloth}명분을 주고 ${COST.portugal.wine}명분을 받는다`
+                      : "국내에서는 같은 비율이 이어지지 않는다"}
               </text>
               <text x={20} y={196} fontSize={7.5} fill={MUTED}>
-                숫자는 한 해 동안 그 물건을 만드는 데 드는 사람 수입니다
+                숫자는 한 해 일해서 한 몫을 만드는 데 필요한 인원이다
               </text>
             </svg>
           </div>

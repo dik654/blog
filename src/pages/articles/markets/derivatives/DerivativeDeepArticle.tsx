@@ -51,6 +51,7 @@ export default function DerivativeDeepArticle({ data, vizBefore }: { data: Deriv
                 question={formula.content.question}
                 idea={formula.content.idea}
                 formula={formula.content.formula}
+                mobileFormula={formula.content.mobileFormula}
                 annotatedFormula={formula.content.annotatedFormula}
                 operations={formula.content.operations}
                 terms={formula.content.terms}

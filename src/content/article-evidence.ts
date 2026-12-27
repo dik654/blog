@@ -7994,25 +7994,25 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 규격",
       label: "libp2p Specifications commit c750236 — Connection Establishment",
       href: "https://github.com/libp2p/specs/tree/c750236de43cd8b246a824b377dfdb26bae686db/connections",
-      note: "Transport upgrade·secure channel·stream multiplexer와 protocol negotiation의 interoperable 경계",
+      note: "전송 기능 확장과 보안 채널, 스트림 다중화, 프로토콜 협상에서 두 구현이 맞춰야 하는 규칙을 확인한다.",
     },
     {
       kind: "공식 문서",
       label: "rust-libp2p v0.57.1 — Transport trait",
       href: "https://github.com/libp2p/rust-libp2p/blob/v0.57.1/core/src/transport.rs",
-      note: "Dial·listen·poll associated future/output과 lazy dial semantics의 current API",
+      note: "연결 시도와 수신 대기, poll에 쓰이는 비동기 작업과 반환값, 실제 연결 시작 시점을 확인한다.",
     },
     {
       kind: "공식 코드",
       label: "rust-libp2p v0.57.1 — Swarm and NetworkBehaviour",
       href: "https://github.com/libp2p/rust-libp2p/blob/v0.57.1/swarm/src/lib.rs",
-      note: "Swarm poll progress·event buffer·command ownership의 pinned implementation",
+      note: "지정한 버전에서 Swarm을 poll하는 과정과 이벤트 버퍼, 명령을 맡는 부품을 확인한다.",
     },
     {
       kind: "공식 코드",
       label: "rust-libp2p v0.57.1 — ConnectionHandler and Connection poll",
       href: "https://github.com/libp2p/rust-libp2p/blob/v0.57.1/swarm/src/connection.rs",
-      note: "Handler→substream negotiation→muxer→Behaviour event의 connection-local state machine",
+      note: "한 연결에서 Handler의 요청이 하위 스트림 협상과 다중화 계층을 거쳐 Behaviour의 이벤트로 돌아오는 과정을 확인한다.",
     },
   ],
   "p2p/libp2p-noise": [
@@ -8020,19 +8020,19 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 규격",
       label: "libp2p Specifications — noise-libp2p",
       href: "https://github.com/libp2p/specs/blob/c750236de43cd8b246a824b377dfdb26bae686db/noise/README.md",
-      note: "XX profile·identity payload·고정 cipher suite·framing·fail-closed 검증 정본",
+      note: "XX에 적용할 규칙과 신원 정보, 고정한 암호 조합, 프레임 형식과 검증 실패 시 종료 규칙을 확인한다.",
     },
     {
       kind: "공식 규격",
       label: "Trevor Perrin — The Noise Protocol Framework, Revision 34",
       href: "https://noiseprotocol.org/noise.html",
-      note: "Handshake pattern token·SymmetricState·CipherState 처리의 원 명세",
+      note: "핸드셰이크 토큰과 SymmetricState, CipherState 처리 규칙을 정의한 명세다.",
     },
     {
       kind: "공식 코드",
       label: "rust-libp2p v0.57.1 — libp2p-noise 0.47.0",
       href: "https://github.com/libp2p/rust-libp2p/tree/2fed78f/transports/noise/src",
-      note: "Static-key signature·observed PeerId output·transport state·65,535/64,511 frame 경계의 pinned source",
+      note: "지정한 버전의 소스에서 고정 키 서명 검증과 PeerId 반환, 전송 상태와 65,535바이트 및 64,511바이트의 한도를 확인한다.",
     },
   ],
   "p2p/libp2p-tcp": [
@@ -8040,13 +8040,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 소스",
       label: "rust-libp2p v0.57.1 — TCP Transport implementation",
       href: "https://github.com/libp2p/rust-libp2p/blob/2fed78f/transports/tcp/src/lib.rs",
-      note: "TCP_NODELAY·backlog·TTL·lazy connect·per-dial port reuse fallback·listener event의 고정 구현",
+      note: "이 버전의 TCP_NODELAY, backlog, TTL, 연결 시작 시점, 요청별 포트 재사용과 재시도, 수신 이벤트를 살펴본다.",
     },
     {
       kind: "공식 소스",
       label: "rust-libp2p v0.57.1 — Transport trait",
       href: "https://github.com/libp2p/rust-libp2p/blob/2fed78f/core/src/transport.rs",
-      note: "첫 poll 뒤에만 동작해야 하는 dial future, address race와 raw connection output의 상위 contract",
+      note: "첫 poll에서 연결을 시작하는 규칙과 여러 주소의 동시 시도, 기본 연결의 반환값을 확인한다.",
     },
   ],
   "p2p/tls-fundamentals": [
@@ -8873,13 +8873,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 규격",
       label: "BEP 3 — The BitTorrent Protocol Specification · 0e08ddf",
       href: "https://www.bittorrent.org/beps/bep_0003.html",
-      note: "2017-02-04 Final revision의 v1 metainfo·tracker·68-byte handshake·piece hash·request/piece wire 정본이며 BEP 52 v2와 구분",
+      note: "BEP 3의 2017-02-04 최종본에서 v1 메타정보와 트래커, 68바이트 핸드셰이크, 조각별 해시와 request·piece 메시지를 확인한다. BEP 52 v2와 구별한다.",
     },
     {
       kind: "공식 규격",
       label: "BEP 5 — DHT Protocol · aa944d9",
       href: "https://www.bittorrent.org/beps/bep_0005.html",
-      note: "2020-01-21 Accepted revision의 trackerless peer discovery KRPC·get_peers·announce_peer·IP-bound token 경계",
+      note: "2020-01-21에 개정한 승인 문서에서 트래커 없이 피어를 찾는 KRPC와 get_peers, announce_peer, IP 주소에 묶인 토큰을 확인한다.",
     },
   ],
   "p2p/discv4": [
@@ -10507,19 +10507,19 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 코드",
       label: "iroh v1.4.1 Endpoint",
       href: "https://github.com/n0-computer/iroh/tree/v1.4.1/iroh/src",
-      note: "EndpointAddr·AddressLookup·Connecting/Connection·TLS identity·ALPN connection의 d6c6963 pinned source이며 provider discovery나 payload authorization 근거는 아님",
+      note: "커밋 d6c6963에서 EndpointAddr와 AddressLookup, 연결 중과 완료, TLS 신원 확인과 ALPN 합의를 확인한다. 제공자 탐색과 내용 요청 권한은 범위 밖이다.",
     },
     {
       kind: "공식 코드",
       label: "iroh v1.4.1 Biased RTT path selector",
       href: "https://github.com/n0-computer/iroh/blob/v1.4.1/iroh/src/socket/biased_rtt_path_selector.rs",
-      note: "Direct/relay tier·IPv6 bias·switch threshold의 exact 구현이며 모든 network의 optimal constants는 아님",
+      note: "직접 연결과 중계의 우선순위, IPv6 보정값과 전환 기준 구현을 살핀다. 모든 네트워크에 가장 좋은 상수라고 볼 수는 없다.",
     },
     {
       kind: "공식 코드",
       label: "iroh v1.4.1 PathState",
       href: "https://github.com/n0-computer/iroh/blob/v1.4.1/iroh/src/socket/remote_map/remote_state/path_state.rs",
-      note: "Open·Inactive·Unusable·Unknown path state와 pruning의 pinned implementation이며 content availability를 증명하지 않음",
+      note: "해당 버전에서 Open, Inactive, Unusable, Unknown의 경로 상태와 정리 과정을 확인한다. 이 기록으로 내용을 받을 수 있을지 알 수 없다.",
     },
   ],
   "p2p/kubo": [
@@ -10527,25 +10527,25 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 코드",
       label: "Kubo v0.43.1 Bitswap wiring",
       href: "https://github.com/ipfs/kubo/blob/v0.43.1/core/node/bitswap.go",
-      note: "Provider query manager·기본 후보/지연 설정과 libp2p·HTTP Retrieval wiring의 pinned source이며 retrieval SLA는 아님",
+      note: "해당 버전의 검색 관리자와 기본 후보 수·대기 시간, libp2p와 HTTP 수신 경로 연결 코드를 확인한다. 수신 소요 시간은 보장하지 않는다.",
     },
     {
       kind: "공식 코드",
       label: "Kubo v0.43.1 Provider subsystem",
       href: "https://github.com/ipfs/kubo/blob/v0.43.1/core/node/provider.go",
-      note: "Provide queue의 비동기 등록·offline/closed 오류와 reprovide lifecycle이며 remote DHT 반영 영수증은 아님",
+      note: "비동기 제공 대기열 등록과 오프라인·종료 오류, 재공지 과정을 다룬다. 원격 DHT 반영 여부는 따로 확인해야 한다.",
     },
     {
       kind: "공식 코드",
       label: "Kubo v0.43.1 Garbage Collection",
       href: "https://github.com/ipfs/kubo/blob/v0.43.1/gc/gc.go",
-      note: "GC lock·protected key marking·raw key 비교·sweep 오류 경계이며 replication·backup contract는 아님",
+      note: "GC 잠금과 보호할 키 표시, 원시 키 비교, 삭제 중 오류 처리를 살핀다. 복제와 백업을 보장하지 않는다.",
     },
     {
       kind: "공식 규격",
       label: "IPFS Trustless Gateway Specification (2026-03-05)",
       href: "https://specs.ipfs.tech/http-gateways/trustless-gateway/",
-      note: "검증 가능한 raw block·CAR response와 raw multihash 규칙이며 availability·authorization 보장은 아님",
+      note: "원시 블록과 CAR 응답, 원시 블록의 멀티해시 검증 규칙을 다룬다. 가용성과 권한은 따로 확인한다.",
     },
   ],
   "p2p/libp2p-gossipsub": [
@@ -10553,19 +10553,19 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 코드",
       label: "rust-libp2p v0.57.1 GossipSub Behaviour · commit 2fed78f",
       href: "https://github.com/libp2p/rust-libp2p/blob/2fed78f/protocols/gossipsub/src/behaviour.rs",
-      note: "Publish admission·flood/mesh/fanout target·heartbeat·promise implementation이며 durable dissemination 보장은 아님",
+      note: "발행 수락과 전체 발행, 메시, 팬아웃, 점검과 약속 관리의 구현이다. 공지가 영구히 전달된다는 보장은 없다.",
     },
     {
       kind: "공식 코드",
       label: "libp2p-gossipsub 0.50.0 Peer Score · commit 2fed78f",
       href: "https://github.com/libp2p/rust-libp2p/blob/2fed78f/protocols/gossipsub/src/peer_score.rs",
-      note: "Local weighted score state이며 global identity/reputation이나 보편 threshold는 아님",
+      note: "관측값에 가중치를 반영한 점수다. 전체 신원이나 평판을 결정하거나 공통 기준점을 제공하지 않는다.",
     },
     {
       kind: "공식 코드",
       label: "libp2p-gossipsub 0.50.0 Config · commit 2fed78f",
       href: "https://github.com/libp2p/rust-libp2p/blob/2fed78f/protocols/gossipsub/src/config.rs",
-      note: "Validation·heartbeat·cache configuration surface이며 global rollback·exactly-once delivery를 제공하지 않음",
+      note: "검증과 정기 점검, 캐시의 설정을 다룬다. 전역 회수나 정확히 한 번의 전달을 보장하지 않는다.",
     },
   ],
   "p2p/libp2p-quic": [
@@ -10573,19 +10573,19 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 코드",
       label: "rust-libp2p v0.57.1 QUIC Transport",
       href: "https://github.com/libp2p/rust-libp2p/tree/2fed78f/transports/quic/src",
-      note: "Multiaddr·endpoint·TLS observed PeerId·connection lifecycle의 pinned source이며 target authorization 근거는 아님",
+      note: "주소와 통신 지점, TLS로 확인한 PeerId와 연결 상태를 다루는 구현이다. 요청한 상대의 승인 여부는 별개다.",
     },
     {
       kind: "공식 코드",
       label: "rust-libp2p v0.57.1 QUIC Streams",
       href: "https://github.com/libp2p/rust-libp2p/tree/2fed78f/transports/quic/src/connection",
-      note: "Bidirectional stream adapter와 reset/close mapping이며 remote durable processing을 보장하지 않음",
+      note: "양방향 스트림 어댑터가 초기화와 종료를 처리하는 방법이다. 상대가 영구 저장을 마쳤는지는 알 수 없다.",
     },
     {
       kind: "공식 코드",
       label: "rust-libp2p v0.57.1 QUIC Hole Punching",
       href: "https://github.com/libp2p/rust-libp2p/tree/2fed78f/transports/quic/src",
-      note: "UDP socket reuse·attempt dedup·randomized punch·timeout 구현이며 모든 NAT의 direct reachability 보장은 아님",
+      note: "UDP 소켓 재사용, 중복 시도 제한, 임의 간격의 직접 연결 시도와 시간 초과를 구현한다. 모든 NAT에서 성공하지는 않는다.",
     },
   ],
   "isms-aml/isms-backup-recovery": [
@@ -10952,25 +10952,25 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 규격",
       label: "Yamux specification · commit 98ba9c9",
       href: "https://github.com/hashicorp/yamux/blob/98ba9c9ac60f4c45b2331377b50305798b41f611/spec.md",
-      note: "DATA·WINDOW_UPDATE·PING·GO_AWAY와 stream credit semantics의 primary wire specification이며 peer authentication·payload receipt는 별도",
+      note: "DATA, WINDOW_UPDATE, PING, GO_AWAY와 스트림 허용량을 정한 명세다. 상대 인증과 데이터 수신 확인은 따로 한다.",
     },
     {
       kind: "공식 코드",
       label: "rust-yamux 0.14.0 flow control · commit 4a53e4a",
       href: "https://github.com/libp2p/rust-yamux/blob/4a53e4af660e422a4852d24ceb8f512afeab9140/yamux/src/connection/stream/flow_control.rs",
-      note: "OnRead credit·half-window threshold·RTT auto-tuning·connection receive-window cap의 pinned implementation이며 처리량 SLA는 아님",
+      note: "읽은 양과 최대 창의 절반, RTT 기반 자동 조절과 수신 창 합계를 다루는 구현이다. 처리량을 보장하지 않는다.",
     },
     {
       kind: "공식 코드",
       label: "libp2p-yamux 0.48.0 · rust-libp2p v0.57.1",
       href: "https://github.com/libp2p/rust-libp2p/blob/2fed78f/muxers/yamux/src/lib.rs",
-      note: "rust-yamux 0.14 adapter와 bounded inbound buffer의 pinned implementation이며 current constants를 SLA로 일반화하지 않음",
+      note: "rust-yamux 0.14 어댑터와 한도가 있는 수신 버퍼의 구현이다. 이 버전의 상수를 서비스 보장 수치로 해석할 수 없다.",
     },
     {
       kind: "공식 코드",
       label: "rust-libp2p v0.57.1 StreamMuxer · commit 2fed78f",
       href: "https://github.com/libp2p/rust-libp2p/blob/2fed78f/core/src/muxing.rs",
-      note: "Poll 기반 substream·connection lifecycle contract이며 remote handler 성공이나 exactly-once delivery 근거는 아님",
+      note: "poll로 하위 스트림과 연결을 관리하는 규칙이다. 상대의 처리 성공이나 정확히 한 번의 전송까지 보장하지 않는다.",
     },
   ],
   "p2p/rqbit": [
@@ -10978,19 +10978,19 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 코드",
       label: "rqbit v9.0.1 PieceTracker and live torrent state · a499d2f",
       href: "https://github.com/ikatson/rqbit/blob/v9.0.1/crates/librqbit/src/piece_tracker.rs",
-      note: "Four-state piece invariant·10×/3× steal·stream priority·bounded late-cancel과 reconnect의 pinned stable implementation이며 swarm availability 보장은 아님",
+      note: "해당 버전에서 조각의 네 상태와 담당을 바꾸는 10배·3배 기준, 스트림 우선순위와 취소 뒤 늦은 응답의 한도, 재연결을 확인한다. 같은 자료를 언제든 받을 수 있다는 보장은 없다.",
     },
     {
       kind: "공식 코드",
       label: "rqbit v9.0.1 piece file operations · a499d2f",
       href: "https://github.com/ikatson/rqbit/blob/v9.0.1/crates/librqbit/src/file_ops.rs",
-      note: "Storage range hashing과 valid/broken piece outcome의 pinned code이며 publisher identity나 SHA-1 신규 security 근거는 아님",
+      note: "해당 버전에서 저장 범위별 해시와 조각의 정상 여부 판정을 확인한다. 배포자 신원이나 새 설계에 SHA-1을 쓸 근거까지 제시하지 않는다.",
     },
     {
       kind: "공식 코드",
       label: "rqbit v9.0.1 streaming and initialization · a499d2f",
       href: "https://github.com/ikatson/rqbit/blob/v9.0.1/crates/librqbit/src/torrent_state/streaming.rs",
-      note: "FileStream Pending·waker·priority interleave와 sampled fast-resume path의 pinned implementation이며 HTTP authorization·disk durability는 별도",
+      note: "FileStream에서 대기하고 깨우는 동작과 번갈아 적용하는 우선순위, 빠른 재개의 표본 검사를 확인한다. HTTP 권한과 디스크 내구성은 별도로 확인한다.",
     },
   ],
   "blockchain/commonware-crypto-p2p": [
@@ -16163,20 +16163,20 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "핵심 논문",
       label: "R. H. Coase · The Nature of the Firm (1937)",
       href: "https://msuweb.montclair.edu/~lebelp/coasenatfirmec1937.pdf",
-      note: "대학이 공개한 21쪽 스캔의 인쇄390~397쪽을 실제 이미지와 OCR로 확인했습니다.390쪽과395쪽의 짧은 인용을 이미지로 대조했습니다. 1·2·3·4·5·6/4가 실측값이거나 모든 기업이 계약 개수 때문에 존재하거나 모든 최적점에서 정확한 등식이 성립한다고 주장하지 않습니다.",
+      note: "대학이 공개한 21쪽짜리 스캔 사본에서 인쇄 390~397쪽을 실제 이미지와 OCR로 확인했다. 390쪽과 395쪽의 짧은 인용문은 이미지와 대조했다. 1·2·3·4·5·6/4는 실측값이 아니다. 모든 기업이 계약 개수 때문에 존재한다거나 모든 최적점에서 두 비용이 정확히 같다고 주장하지 않는다.",
     },
     {
       kind: "공식 문서",
       label: "R. H. Coase · Nobel lecture (1991)",
       href: "https://www.nobelprize.org/prizes/economic-sciences/1991/coase/lecture/",
-      note: "거래 활동의 비용 및 실제 자료가 더 필요하다는 단락을 공식 검색 본문에서 확인했습니다. 전체 문서를 직접 내려받았거나 본문의 수치가 강연의 실증 결과라고 주장하지 않습니다.",
+      note: "공식 강연의 검색 결과 본문에서 거래 활동의 비용과 실제 자료가 더 필요하다는 단락을 확인했다. 문서 전체를 직접 내려받았거나 본문 수치가 강연의 실증 결과라고 주장하지 않는다.",
     },
     {
       kind: "핵심 논문",
       label:
         "O. E. Williamson · Transaction-Cost Economics: The Governance of Contractual Relations (1979)",
       href: "https://doi.org/10.1086/466942",
-      note: "The Journal of Law and Economics 22(2), 233–261. 공개 JSTOR 사본의 239·240·242·246·250·254쪽을 이미지와 텍스트로 대조했습니다(2026-10-09). 13절의 전용 설비·재협상 확률 1/2·흥정 비용 2·b=5는 원문의 측정값이 아니라 본문 가정이며, '홀드업'이라는 단어는 이 논문에 없습니다.",
+      note: "The Journal of Law and Economics 22(2), 233–261. 공개 JSTOR 사본의 239·240·242·246·250·254쪽을 이미지와 텍스트로 대조했다(2026-10-09). 13절의 전용 설비와 재협상 확률 1/2, 흥정 비용 2, b=5는 본문에서 가정했다. 원문에서 측정한 값은 아니다. ‘홀드업’이라는 단어도 이 논문에는 없다.",
     },
   ],
   "firms/scale-and-cost-structure": [
@@ -16184,13 +16184,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "핵심 논문",
       label: "Allyn A. Young · Increasing Returns and Economic Progress (1928)",
       href: "https://gwern.net/doc/economics/automation/1928-young.pdf",
-      note: "실제 공개 PDF의 527~534쪽·536~539쪽에서 관련 단락을 읽고 530·539쪽 이미지를 대조했습니다. 출판사 Vol38 issue152의 DOI10.2307/2224097을 확인했습니다. 이전 JSTOR2224835는 다른 논문이어서 교체했습니다. 전체 논문의 모든 내용을 검증했거나 숫자와 동률 식이 원문에 있거나 같은 방법에서 평균비용이 절대 내려가지 않는다고 주장하지 않습니다. 주문 합산과 비용 비교는 시장 독점의 실증 결과가 아닙니다.",
+      note: "공개 PDF의 527~534쪽과 536~539쪽에서 관련 단락을 읽고 530·539쪽은 이미지로 대조했다. 출판사 Vol. 38, issue 152에서 DOI 10.2307/2224097을 확인했다. 종전 JSTOR 2224835는 다른 논문이어서 교체했다. 논문 전체의 모든 내용을 검증하지 않았다. 예시 수치나 동률 식이 원문에 실렸다거나 같은 방법에서 평균비용이 절대 내려가지 않는다는 뜻도 아니다. 주문을 모아 비용을 비교한 예는 시장 독점을 실증한 결과가 아니다.",
     },
     {
       kind: "공식 문서",
       label: "The Economic Journal · Volume38 Issue152 출판사 서지",
       href: "https://academic.oup.com/ej/issue/38/152",
-      note: "원문 제목·저자·527~542쪽·DOI10.2307/2224097을 출판사 목록에서 확인했습니다. 다른 논문으로 연결되는 기존 식별자를 교체했습니다.",
+      note: "출판사 목록에서 원문 제목과 저자, 527~542쪽과 DOI 10.2307/2224097을 확인했다. 다른 논문으로 연결되던 식별자를 바꿨다.",
     },
   ],
   "firms/market-power-and-markup": [
@@ -16199,7 +16199,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       label:
         "A. Cournot · Researches into the Mathematical Principles of the Theory of Wealth, Bacon 영어 번역(1897), 54~59쪽",
       href: "https://archive.org/details/researchesintom00fishgoog",
-      note: "실제 공개 1897년 영어 번역 스캔과 관련 OCR의 54~59쪽을 읽고 56·57·58·59쪽 이미지를 대조했습니다. 프랑스어 초판 전체를 검증한 것은 아닙니다. 13−q·비용 7·잉여 4.5는 글의 가정 계산이며 원문 관측 자료가 아닙니다. 마크업의 탄력성 형태와 현대적인 잉여 분해는 이 글의 유도와 적용이며 같은 식이 원문에 그 형태로 실렸다는 뜻이 아닙니다.",
+      note: "공개된 1897년 영어 번역 스캔과 관련 OCR의 54~59쪽을 읽고 56·57·58·59쪽은 이미지로 대조했다. 프랑스어 초판 전체를 검증한 것은 아니다. 13−q와 비용 7, 잉여 4.5는 가정한 수치로 계산했다. 원문의 관측 자료는 아니다. 탄력성으로 쓴 마크업 식과 현대적인 잉여 분해도 이 글에서 유도해 적용했다. 원문에 같은 모양의 식이 실렸다고 보지 않는다.",
     },
   ],
   "circuits/lumped-circuit-and-conservation": [
@@ -17228,13 +17228,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       "kind": "공식 문서",
       "label": "CME · Performance Bonds/Margins FAQ",
       "href": "https://www.cmegroup.com/solutions/risk-management/performance-bonds-margins/faq-performance-bonds-margins.html",
-      "note": "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했습니다."
+      "note": "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했다."
     },
     {
       "kind": "공식 문서",
       "label": "BIS · Covered interest parity lost",
       "href": "https://www.bis.org/publ/qtrpdf/r_qt1609e.htm",
-      "note": "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했습니다."
+      "note": "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했다."
     }
   ],
   "markets/options-and-asymmetric-payoffs": [
@@ -17242,13 +17242,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       "kind": "공식 문서",
       "label": "OIC · Options Basics, Describing Equity Options",
       "href": "https://www.optionseducation.org/optionsoverview/options-basics",
-      "note": "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했습니다."
+      "note": "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했다."
     },
     {
       "kind": "공식 문서",
       "label": "KRX · KOSPI 200 Options, Final Settlement / Exercise Style",
       "href": "https://global.krx.co.kr/contents/GLB/02/0201/0201040202/GLB0201040202.jsp",
-      "note": "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했습니다."
+      "note": "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했다."
     }
   ],
   "markets/swaps-and-credit-risk": [
@@ -17256,19 +17256,19 @@ export const ARTICLE_EVIDENCE: Readonly<
       "kind": "공식 문서",
       "label": "CFTC · Swaps Report Data Dictionary, Fixed-Float",
       "href": "https://www.cftc.gov/MarketReports/SwapsReports/DataDictionary/index.htm",
-      "note": "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했습니다."
+      "note": "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했다."
     },
     {
       "kind": "공식 문서",
       "label": "ESMA · Clearing obligation and risk mitigation techniques under EMIR",
       "href": "https://www.esma.europa.eu/post-trading/clearing-obligation-and-risk-mitigation-techniques-under-emir",
-      "note": "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했습니다."
+      "note": "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했다."
     },
     {
       "kind": "공식 문서",
       "label": "BIS · OTC derivatives statistics",
       "href": "https://data.bis.org/topics/OTC_DER",
-      "note": "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했습니다."
+      "note": "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했다."
     }
   ],
   "risk/margin-collateral-and-leverage": [
@@ -17302,19 +17302,19 @@ export const ARTICLE_EVIDENCE: Readonly<
       "kind": "공식 문서",
       "label": "BIS GLI · About",
       "href": "https://data.bis.org/topics/GLI",
-      "note": "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했습니다."
+      "note": "2026-10-04에 원문을 확인했다. 제도가 실제로 적용되는 범위와 본문의 가정에 따른 계산을 구분했다."
     },
     {
       "kind": "공식 문서",
       "label": "ECB · ECB, ESCB and the Eurosystem",
       "href": "https://www.ecb.europa.eu/ecb/orga/escb/html/index.en.html",
-      "note": "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했습니다."
+      "note": "2026-10-04에 원문을 확인했다. 제도가 실제로 적용되는 범위와 본문의 가정에 따른 계산을 구분했다."
     },
     {
       "kind": "공식 문서",
       "label": "HKMA · Linked Exchange Rate System",
       "href": "https://www.hkma.gov.hk/eng/key-functions/money/linked-exchange-rate-system/",
-      "note": "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했습니다."
+      "note": "2026-10-04에 원문을 확인했다. 제도가 실제로 적용되는 범위와 본문의 가정에 따른 계산을 구분했다."
     }
   ],
   "macro/narratives-and-market-regimes": [
@@ -17322,13 +17322,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       "kind": "공식 문서",
       "label": "IFRS · IAS 7, About",
       "href": "https://www.ifrs.org/issued-standards/list-of-standards/ias-7-statement-of-cash-flows/",
-      "note": "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했습니다."
+      "note": "2026-10-04에 원문을 확인했다. 제도가 실제로 적용되는 범위와 본문의 가정에 따른 계산을 구분했다."
     },
     {
       "kind": "공식 문서",
       "label": "BIS · Market and funding liquidity, overview",
       "href": "https://www.bis.org/speeches/20160502-market-and-funding-liquidity-overview",
-      "note": "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했습니다."
+      "note": "2026-10-04에 원문을 확인했다. 제도가 실제로 적용되는 범위와 본문의 가정에 따른 계산을 구분했다."
     }
   ],
   "institutions/insurance-risk-pooling": [
@@ -17892,83 +17892,83 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 문서",
       label: "OIC · Covered Call, Maximum Gain",
       href: "https://www.optionseducation.org/strategies/all-strategies/covered-call-buy-write",
-      note: "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했습니다.",
+      note: "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했다.",
     },
     {
       kind: "공개 강의",
       label: "Fidelity/OIC · Exercise and Assignment, transcript pp.6–7, 17",
       href: "https://www.fidelity.com/bin-public/060_www_fidelity_com/documents/learning-center/Exercise_an_%20assignment_TRANSCRIPT.pdf",
-      note: "공식 강의록의 조기 행사와 계약 교체 부분을 직접 확인했습니다.",
+      note: "공식 강의록의 조기 행사와 계약 교체 부분을 직접 확인했다.",
     },
     {
       kind: "공개 강의",
       label: "OIC · The Covered Call Options Strategy, YouTube",
       href: "https://www.youtube.com/watch?v=5fRa78w8f0k",
-      note: "영상 설명의 장 구분·발행 주체를 확인했습니다. 전체 자막을 확보하거나 영상을 전부 시청했다는 의미는 아닙니다. 관련 주장과 계산은 OIC 정본·공개 강의록으로 대조했습니다.",
+      note: "영상 설명의 장 구분·발행 주체를 확인했다. 전체 자막을 확보하거나 영상을 전부 시청했다는 의미는 아니다. 관련 주장과 계산은 OIC 정본·공개 강의록으로 대조했다.",
     },
     {
       kind: "공식 문서",
       label: "QYLD · 2026 Summary Prospectus, Principal Investment Strategies",
       href: "https://www.sec.gov/Archives/edgar/data/1432353/000143235326000239/a497knasdaq100coveredcall.htm",
-      note: "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했습니다.",
+      note: "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했다.",
     },
     {
       kind: "공식 문서",
       label: "QYLD · 19a Notice, 2026-09-24",
       href: "https://assets.globalxetfs.com/funds/tax_supplements/QYLD_Form-19a_09242026.docx",
-      note: "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했습니다.",
+      note: "2026-10-04에 확인한 당시 공시 기록이다. 현재 같은 주소에서 받는 파일에는 다른 달의 지급분이 실려 있어 본문의 당시 금액을 재확인할 수 없다. 공시의 잠정 분류와 예시의 가정 계산을 구별했다.",
     },
     {
       kind: "공식 문서",
       label:
         "J.P. Morgan · JPMorgan Equity Premium Income ETF (JEPI) Fact Sheet, 2026-08-31, Risk Summary",
       href: "https://am.jpmorgan.com/content/dam/jpm-am-aem/americas/us/en/literature/fact-sheet/etfs/FS-JEPI.PDF",
-      note: "2026-10-09 원문 확인(ELN 유동성·신용·상대방 위험 문장). 이전 링크 fs-epi-c.pdf는 같은 전략의 뮤추얼펀드(JEPAX 등) 팩트시트라 ETF 팩트시트로 교체했습니다.",
+      note: "2026-10-09 원문 확인(ELN 유동성·신용·상대방 위험 문장). 이전 링크 fs-epi-c.pdf는 같은 전략의 뮤추얼펀드(JEPAX 등) 팩트시트라 ETF 팩트시트로 교체했다.",
     },
     {
       kind: "공식 문서",
       label: "Global X Europe · QYLD UCITS, synthetic strategy",
       href: "https://globalxetfs.eu/funds/qyld",
-      note: "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했습니다.",
+      note: "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했다.",
     },
     {
       kind: "공식 문서",
       label: "Global X · QYLD 펀드 페이지(미국 상장)",
       href: "https://www.globalxetfs.com/funds/qyld",
-      note: "2026-10-09 확인. 분배율·30일 SEC 수익률 수치만 있고 정의 문구는 없습니다. 팩트시트 PDF는 자동 조회 불가(403).",
+      note: "2026-10-09 확인. 분배율·30일 SEC 수익률 수치만 있고 정의 문구는 없다. 팩트시트 PDF는 자동 조회 불가(403).",
     },
     {
       kind: "공식 문서",
       label: "IRS · Publication 515 (2026), Withholding on Specific Income",
       href: "https://www.irs.gov/publications/p515",
-      note: "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했습니다.",
+      note: "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했다.",
     },
     {
       kind: "공식 문서",
       label: "국세청 · 2026 펀드 외국납부세액공제 안내",
       href: "https://s.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=2201&nttSn=1350542",
-      note: "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했습니다.",
+      note: "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했다.",
     },
     {
       kind: "공식 문서",
       label:
         "금융감독원 · 커버드콜 ETF 명칭 및 수익구조에 대한 소비자 경보(주의) 발령 (소비자경보 2024-26호, 2024-07-26 배포·07-29 조간)",
       href: "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=137396&menuNo=200218",
-      note: "2026-10-12 원문 확인(금감원 보도자료 게시물 nttId=137396과 첨부 HWP 본문 대조). 보도 2024-07-29(월) 조간, 배포 2024-07-26(금), 자산운용감독국 펀드심사1팀. 종목명 분배율은 운용사가 제시하는 목표 분배율일 뿐 확정분배율이 아니고, 분배율은 분배기준일 NAV 대비라 투자원금과 무관하며, 종목명의 “프리미엄”은 옵션 프리미엄을 뜻한다는 문구(‘3. 투자자 유의사항’ ①·②)와 919원 표(① 사례, 매월 NAV 5% 하락·매월 NAV 1% 분배 가정)의 출처. 한국 관할. 2026-10-09에는 금감원 누리집 점검 중이라 삼성화재가 게시한 같은 보도자료 PDF(3쪽)로 먼저 대조했고, 원 게시물 문구와 일치합니다.",
+      note: "2026-10-12 원문 확인(금감원 보도자료 게시물 nttId=137396과 첨부 HWP 본문 대조). 보도 2024-07-29(월) 조간, 배포 2024-07-26(금), 자산운용감독국 펀드심사1팀. 종목명 분배율은 운용사가 제시하는 목표 분배율일 뿐 확정분배율이 아니고, 분배율은 분배기준일 NAV 대비라 투자원금과 무관하며, 종목명의 “프리미엄”은 옵션 프리미엄을 뜻한다는 문구(‘3. 투자자 유의사항’ ①·②)와 919원 표(① 사례, 매월 NAV 5% 하락·매월 NAV 1% 분배 가정)의 출처. 한국 관할. 2026-10-09에는 금감원 누리집 점검 중이라 삼성화재가 게시한 같은 보도자료 PDF(3쪽)로 먼저 대조했고, 원 게시물 문구와 일치한다.",
     },
     {
       kind: "공식 문서",
       label:
         "미래에셋자산운용 · 커버드콜 월배당 ETF 9종 명칭 변경 사전 안내의 건 (TIGER ETF 공지사항, 2024-09-19)",
       href: "https://investments.miraeasset.com/tigeretf/ko/customer/notice/view.do?detailsKey=557",
-      note: "2026-10-10 원문 확인. 미래에셋자산운용 TIGER ETF 공지사항(2024-09-19). “2. 효력 발생일 : 2024년 9월 25일”, “3. 변경 사유 : 커버드콜 ETF 목표분배수익률, 수익구조 등 투자에 있어 투자자 오인발생 가능성을 고려, 상장명 명칭 변경을 통해 투자자 보호를 강화하고자 함”, “기존의 ETF 운용 전략 및 타겟 분배율은 변함이 없는 점 참고 부탁 드리며”. 변경 전·후 9종 표(TIGER 미국배당+3%프리미엄다우존스 → TIGER 미국배당다우존스타겟커버드콜1호 등). 한국 관할. 운용사 공지이며 감독당국이 운용사에 보낸 요구 문서 자체는 확인하지 못했습니다.",
+      note: "2026-10-10 원문 확인. 미래에셋자산운용 TIGER ETF 공지사항(2024-09-19). “2. 효력 발생일 : 2024년 9월 25일”, “3. 변경 사유 : 커버드콜 ETF 목표분배수익률, 수익구조 등 투자에 있어 투자자 오인발생 가능성을 고려, 상장명 명칭 변경을 통해 투자자 보호를 강화하고자 함”, “기존의 ETF 운용 전략 및 타겟 분배율은 변함이 없는 점 참고 부탁 드리며”. 변경 전·후 9종 표(TIGER 미국배당+3%프리미엄다우존스 → TIGER 미국배당다우존스타겟커버드콜1호 등). 한국 관할. 운용사 공지이며 감독당국이 운용사에 보낸 요구 문서 자체는 확인하지 못했다.",
     },
     {
       kind: "공식 문서",
       label:
         "삼성자산운용 · Kodex ETF 5종 명칭 변경 안내 (Kodex 공지사항, 2024-09-23)",
       href: "https://www.samsungfund.com/etf/lounge/notice-view.do?no=62474",
-      note: "2026-10-10 원문 확인. 삼성자산운용 Kodex 공지사항(2024-09-23). “2024년 9월 25일부로 Kodex ETF 5종의 펀드명 변경 사항이 있어 아래와 같이 공지드립니다.”, 사유 “투자전략 인지 제고를 위한 종목명 변경”, 표 5종(481060 Kodex 미국30년국채+12%프리미엄(합성 H) → Kodex 미국30년국채타겟커버드콜(합성 H) 등). 같은 운용사의 규약 변경 공시(https://www.samsungfund.com/fund/lounge/announcement/fund-view.do?no=227331, 2024-09-25, 효력발생일 2024-09-25)도 같은 명칭 변경을 적습니다. 한국 관할.",
+      note: "2026-10-10 원문 확인. 삼성자산운용 Kodex 공지사항(2024-09-23). “2024년 9월 25일부로 Kodex ETF 5종의 펀드명 변경 사항이 있어 아래와 같이 공지드립니다.”, 사유 “투자전략 인지 제고를 위한 종목명 변경”, 표 5종(481060 Kodex 미국30년국채+12%프리미엄(합성 H) → Kodex 미국30년국채타겟커버드콜(합성 H) 등). 같은 운용사의 규약 변경 공시(https://www.samsungfund.com/fund/lounge/announcement/fund-view.do?no=227331, 2024-09-25, 효력발생일 2024-09-25)도 같은 명칭 변경을 적는다. 한국 관할.",
     },
   ],
   "blockchain/robinhood-chain-settlement": [
@@ -19465,13 +19465,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 가이드",
       label: "CME Group · Equity Index Fair Value",
       href: "https://www.cmegroup.com/trading/equity-index/fairvalue.html",
-      note: "주가지수 선물의 공정가치를 현금지수·자금조달비용·배당으로 연결합니다.",
+      note: "주가지수 선물의 공정가치를 현금지수·자금조달비용·배당으로 연결한다.",
     },
     {
       kind: "공개 강의",
       label: "MIT Sloan · 15.401 Finance Theory I",
       href: "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/fc2d55329f1bf7e5af23b4724ee594c2_MIT15_401F08_courseOutline.pdf",
-      note: "선도·선물의 무차익 가격과 헤지를 옵션 가격보다 먼저 두는 대학 금융론 과정입니다.",
+      note: "선도·선물의 무차익 가격과 헤지를 옵션 가격보다 먼저 두는 대학 금융론 과정이다.",
     },
   ],
   "markets/clearing-margin-and-default-waterfall": [
@@ -19479,13 +19479,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 연구",
       label: "CFTC · Supervisory Stress Test of CCPs",
       href: "https://www.cftc.gov/sites/default/files/idc/groups/public/%40newsroom/documents/file/cftcstresstest111516.pdf",
-      note: "개시증거금과 변동증거금의 다른 역할과 스트레스 손실 흡수를 설명합니다.",
+      note: "개시증거금과 변동증거금의 역할을 구분하고 극단적인 상황에서 손실을 감당할 수 있는지 살핀다.",
     },
     {
       kind: "공식 문서",
       label: "CFTC · DCO 국제기준 최종 규칙(2013-27849)",
       href: "https://www.cftc.gov/LawRegulation/FederalRegister/FinalRules/2013-27849.html",
-      note: "가장 큰 노출을 만드는 회원(일부는 두 회원)의 부도를 덮을 재원과 평가분담금 제외를 정합니다. 손실 재원 사용 순서는 CFTC 스트레스 시험 보고서 §6에 있습니다.",
+      note: "가장 큰 노출을 일으키는 회원(일부는 두 회원)이 부도날 때에 대비해 재원을 확보해야 한다. 이 계산에서 평가분담금은 뺀다. 재원을 쓰는 순서는 CFTC 스트레스 시험 보고서 §6에 나온다.",
     },
   ],
   "markets/option-replication-and-put-call-parity": [
@@ -19493,13 +19493,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공개 강의",
       label: "MIT Sloan · 15.401 Finance Theory I",
       href: "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/fc2d55329f1bf7e5af23b4724ee594c2_MIT15_401F08_courseOutline.pdf",
-      note: "옵션 성질에서 이항모형과 블랙숄즈로 이어지는 학습 순서를 보여 줍니다.",
+      note: "옵션 성질에서 이항모형과 블랙숄즈로 이어지는 학습 순서를 보여 준다.",
     },
     {
       kind: "공식 가이드",
       label: "Options Industry Council · Put-Call Parity",
       href: "https://www.optionseducation.org/advancedconcepts/put-call-parity",
-      note: "동일 조건 유럽형 콜·풋과 현물·현금의 무차익 관계를 설명합니다.",
+      note: "콜과 풋, 현물과 현금의 무차익 관계를 설명한다. 본문은 같은 조건의 유럽형 옵션에 이 관계를 적용한다.",
     },
   ],
   "markets/option-greeks-volatility-and-dynamic-hedging": [
@@ -19507,13 +19507,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 가이드",
       label: "Options Industry Council · Volatility & the Greeks",
       href: "https://www.optionseducation.org/advancedconcepts/volatility-the-greeks",
-      note: "역사적·내재변동성과 주요 그릭스의 역할 및 예측 한계를 설명합니다.",
+      note: "역사적·내재변동성과 주요 그릭스의 역할 및 예측 한계를 설명한다.",
     },
     {
       kind: "공식 문서",
       label: "OCC · Characteristics and Risks of Standardized Options",
       href: "https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document",
-      note: "상장 옵션의 권리·의무와 실제 거래 위험을 다루는 공시문서입니다.",
+      note: "상장 옵션의 권리·의무와 실제 거래 위험을 다루는 공시문서이다.",
     },
   ],
   "markets/interest-rate-derivatives-from-fra-to-swaptions": [
@@ -19521,20 +19521,20 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공개 강의",
       label: "MIT Sloan · 15.433 Investments",
       href: "https://ocw.mit.edu/courses/15-433-investments-spring-2003/pages/calendar/",
-      note: "채권과 수익률곡선에서 스왑·캡·플로어·스왑션으로 이어지는 선수 순서를 보여 줍니다.",
+      note: "채권과 수익률곡선을 살펴본 뒤 스왑과 캡, 플로어, 스왑션을 차례로 배우는 과정이다.",
     },
     {
       kind: "공식 가이드",
       label: "CME Group · Introduction to Interest Rate Products",
       href: "https://www.cmegroup.com/articles/2026/introduction-to-interest-rates-products.html",
-      note: "SOFR 선물·옵션으로 OIS와 캡·플로어 노출을 구성하는 현재 사례를 설명합니다.",
+      note: "SOFR 선물과 옵션으로 OIS와 캡, 플로어의 금리 노출을 만드는 사례를 보여 준다.",
     },
     {
       kind: "공식 문서",
       label:
         "Federal Reserve Board · Trading and Capital-Markets Activities Manual §4315.1 Forward Rate Agreements",
       href: "https://www.federalreserve.gov/boarddocs/supmanual/trading/trading.pdf",
-      note: "FRA 결제금을 이자 차액을 만기일에서 결제일까지 시장금리로 할인한 금액으로 정의하고 V=(s−f)P(t/360)[1−s(t/360)] 식과 actual/360(파운드는 actual/365) 기준을 적습니다. 1998년 2월 절, 전체 PDF 2026-10-10 확인.",
+      note: "FRA 결제금을 이자 차액을 만기일에서 결제일까지 시장금리로 할인한 금액으로 정의하고 V=(s−f)P(t/360)[1−s(t/360)] 식과 actual/360(파운드는 actual/365) 기준을 적는다. 1998년 2월 절, 전체 PDF 2026-10-10 확인.",
     },
   ],
   "markets/derivatives-suitability-disclosure-and-sales-practice": [
@@ -19542,13 +19542,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 문서",
       label: "국가법령정보센터 · 금융소비자보호법 제17·19조",
       href: "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1033001899",
-      note: "2026년 시행 법문에서 적합성 원칙과 일반금융소비자 설명의무를 확인합니다.",
+      note: "2026년 시행 법문에서 적합성 원칙과 일반금융소비자 설명의무를 확인한다.",
     },
     {
       kind: "공식 문서",
       label: "금융투자교육원 · 파생상품투자권유자문인력 사전 의무과정",
       href: "https://www.kifin.or.kr/course/active/detail.do?courseActiveSeq=27178&courseMasterSeq=1853",
-      note: "상품 지식과 권유 실무·윤리·법규·분쟁조정을 함께 둔 공식 교육과정입니다.",
+      note: "상품 지식과 권유 실무·윤리·법규·분쟁조정을 함께 둔 공식 교육과정이다.",
     },
   ],
   "markets/currency-hedging-forward-points-and-cross-currency-basis": [
@@ -19556,13 +19556,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 가이드",
       label: "CME Group · Reconciling FX Spot Futures Prices",
       href: "https://www.cmegroup.com/education/whitepapers/reconciling-fx-spot-futures-prices",
-      note: "현물·선물환의 호가와 두 통화 금리가 만드는 보유비용 관계를 설명합니다.",
+      note: "현물과 외환 선물의 호가 방식, 두 통화의 금리 차이에 따른 보유비용을 설명한다. 본문은 이를 선물환에 적용한다.",
     },
     {
       kind: "공식 연구",
       label: "BIS · Derivatives Markets through BIS Statistics",
       href: "https://www.bis.org/publications/qr-202512/international-finance-through-lens-bis-statistics-derivatives-markets",
-      note: "FX 스왑·선도, 교차통화 베이시스와 국제 자금 흐름을 연결합니다.",
+      note: "FX 스왑·선도, 교차통화 베이시스와 국제 자금 흐름을 연결한다.",
     },
   ],
   "markets/commodity-carry-convenience-yield-and-roll": [
@@ -19570,13 +19570,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 가이드",
       label: "CME Group · Contango and Backwardation",
       href: "https://www.cmegroup.com/education/courses/introduction-to-base-metals/what-is-contango-and-backwardation",
-      note: "보유비용·편의수익, 선물곡선과 만기 수렴을 설명합니다.",
+      note: "보유비용·편의수익, 선물곡선과 만기 수렴을 설명한다.",
     },
     {
       kind: "공식 가이드",
       label: "CME Group · Delivery of WTI Futures",
       href: "https://www.cmegroup.com/education/courses/introduction-to-crude-oil/crude-oil-fundamentals/delivery-of-wti-futures",
-      note: "WTI 선물의 실물 인도 장소와 현물시장 연결을 설명합니다.",
+      note: "WTI 선물의 실물 인도 장소와 현물시장 연결을 설명한다.",
     },
   ],
   "markets/option-strategies-and-structured-notes": [
@@ -19584,13 +19584,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 가이드",
       label: "Options Industry Council · Options Strategies Quick Guide",
       href: "https://www.optionseducation.org/getattachment/007fe864-029a-490d-8dc1-3b58bd558f64/options-strategies-quick-guide.pdf?lang=en-US",
-      note: "콜스프레드 등 옵션 조합의 위험과 보상 구조를 정리합니다.",
+      note: "콜스프레드 등 옵션 조합의 위험과 보상 구조를 정리한다.",
     },
     {
       kind: "공식 문서",
       label: "SEC Investor.gov · Structured Notes",
       href: "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-76",
-      note: "채권·내재 파생상품, 장벽·발행자 신용·유동성 위험을 설명합니다.",
+      note: "채권·내재 파생상품, 장벽·발행자 신용·유동성 위험을 설명한다.",
     },
   ],
   "markets/credit-derivatives-default-risk-and-tranches": [

@@ -17,52 +17,37 @@ export default function ModernGossipsubArticle() {
             rust-libp2p v0.57.1 · libp2p-gossipsub 0.50.0
           </p>
           <h2 className="text-3xl font-bold tracking-tight">
-            GossipSub은 모두에게 보내지 않고도 소식이 퍼질 길을 유지합니다
+            급여 보고서를 받을 수 있다는 소식은 어떻게 퍼질까?
           </h2>
+          <GossipPathViz />
         </header>
         <p className="text-lg leading-8">
-          한 문장으로 답하면, GossipSub은 topic마다 자주 full message를 주고받을 mesh를
-          유지하고, mesh 밖 peer에는 “내가 이 message ID를 갖고 있다”는 IHAVE를 알려
-          빠진 message만 IWANT로 가져오게 합니다. 하지만 local publish 성공은 모든
-          subscriber가 받았다는 영수증이 아닙니다.
+          GossipSub에서는 주제마다 공지 본문을 자주 주고받는 이웃을 모아 둔다. 이 연결망을 메시(mesh)라고 한다. 메시 밖의 이웃에게는 IHAVE로 내가 가진 공지의 ID를 알린다. 이웃은 빠진 공지만 IWANT로 요청한다. 작성자가 발행에 성공해도 모든 구독자가 받았는지는 아직 알 수 없다.
         </p>
         <p>
-          Alice가 <code>payroll-report-v1</code>의 CID, version, timestamp와 서명을 작은
-          announcement로 publish한다고 하겠습니다. Bob은 announcement를 검증한 뒤 실제
-          payroll block은 Bitswap이나 별도 stream으로 받고 CID를 다시 계산합니다. GossipSub은
-          이 파일 자체보다 “어떤 CID가 준비됐다”는 소식을 퍼뜨리는 데 씁니다.
+          앨리스(Alice)가 <code>payroll-report-v1</code>의 내용 식별자(CID)와 버전, 시각, 서명을 담은 작은 공지를 발행한다. 밥(Bob)은 공지를 검증한 뒤 실제 급여 보고서 블록을 Bitswap이나 별도 스트림으로 받아 CID를 다시 계산한다. GossipSub이 퍼뜨리는 것은 어느 CID의 파일이 준비됐다는 소식이다.
         </p>
         <p>
-          이 글은 Alice의 publish 한 번을 message ID→local cache→publish recipients→heartbeat
-          IHAVE→Bob의 IWANT→application validation→별도 content fetch까지 추적합니다. 일반
-          GossipSub 구조는 <a className="text-primary hover:underline" href="/cs/p2p/gossip-fundamentals#gossipsub">전파 정본</a>,
-          CID 검증은 <a className="text-primary hover:underline" href="/cs/p2p/content-addressing#overview">content addressing 정본</a>을 재사용합니다.
+          공지 ID가 생겨서 캐시에 들어가고, 처음 받을 이웃이 정해지는 과정을 따라가 보자. 정기 점검 때 앨리스가 IHAVE를 알리면 밥은 IWANT로 공지를 요청할 수 있다. 공지를 확인한 뒤에야 파일을 따로 받는다. 두 경로의 원리는 <a className="text-primary hover:underline" href="/cs/p2p/gossip-fundamentals#gossipsub">가십 전파</a>, CID 검증은 <a className="text-primary hover:underline" href="/cs/p2p/content-addressing#overview">내용 주소 지정</a>에서 다룬다.
         </p>
-        <GossipPathViz />
       </section>
 
       <section id="publish-heartbeat" className="space-y-6">
         <header>
-          <p className="text-sm font-semibold text-primary">01 · publish가 실제로 끝나는 곳</p>
+          <p className="text-sm font-semibold text-primary">01 · 첫 발행과 정기 점검</p>
           <h2 className="mt-2 text-2xl font-bold">
-            성공한 publish는 local admission과 queue 삽입까지를 증명합니다
+            발행된 공지는 누구의 대기열에 들어갈까?
           </h2>
+          <PeerSetViz />
         </header>
         <p>
-          현재 구현은 outbound transform 뒤 topic의 최대 전송 크기를 검사합니다. 기본 RPC
-          상한은 65,536 bytes입니다. 그다음 원래 data로 message ID를 계산합니다. 기본 ID는
-          source PeerId와 sequence number 조합이지 payload의 content hash가 아닙니다. 따라서
-          duplicate cache hit는 “같은 ID를 이미 봤다”는 뜻일 뿐 CID 무결성 검사가 아닙니다.
+          이 버전은 내보낼 형태로 변환한 뒤 주제별 최대 전송 크기와 비교한다. 기본 RPC 상한은 65,536바이트다. 그다음 원래 데이터로 메시지 ID를 구한다. 기본 ID는 발신자의 PeerId와 일련번호를 합친 값이다. 중복 캐시에서 같은 ID를 찾았다면 이미 본 공지라는 뜻이다. 파일 내용은 CID로 따로 확인한다.
         </p>
         <p>
-          현재 기본 <code>flood_publish=true</code>에서는 topic을 구독하고 publish score
-          threshold를 통과한 연결 peer 모두가 최초 publish 후보입니다. 이 옵션을 끄면
-          subscribed node는 mesh, unsubscribed publisher는 fanout을 중심으로 target 수를
-          채웁니다. “GossipSub은 언제나 최초 메시지를 mesh 여섯 곳에만 보낸다”는 설명이
-          현재 기본 설정에는 맞지 않는 이유입니다.
+          기본 설정인 <code>flood_publish=true</code>에서는 연결된 이웃 가운데 주제를 구독하고 발행 점수 기준을 통과한 모든 이웃이 첫 발행 후보다. 이 옵션을 끄면 주제를 구독한 발행자는 메시를 중심으로, 구독하지 않은 발행자는 별도 전송 대상인 팬아웃(fanout)을 중심으로 인원을 채운다. 기본 설정에서는 메시 안의 여섯 곳보다 더 많은 곳에 공지를 보낼 수 있다.
         </p>
         <AlgorithmBlock
-          title="Alice가 announcement를 publish하는 실제 admission 순서"
+          title="앨리스가 공지를 발행하는 순서"
           input={[
             "topic = payroll/announcements",
             "data = CID + version + timestamp + signature",
@@ -71,98 +56,85 @@ export default function ModernGossipsubArticle() {
           steps={[
             {
               code: "transformed = outbound_transform(topic, data)",
-              note: "전송 표현을 만들되 message ID는 아래에서 원래 data를 기준으로 계산합니다.",
+              note: "전송할 형태로 변환한다. 메시지 ID를 계산할 때는 원래 데이터를 쓴다.",
             },
             {
               code: "require transformed.len ≤ max_transmit_size(topic)",
-              note: "현재 global 기본값은 65,536 bytes이며 topic별 override가 가능합니다.",
+              note: "기본 상한은 65,536바이트다. 주제마다 다르게 정할 수 있다.",
             },
             {
               code: "raw = build_raw_message(...); id = message_id(original data)",
-              note: "기본 ID는 source+sequence입니다. Content hash나 application signature 검증이 아닙니다.",
+              note: "기본 ID는 발신자와 일련번호를 합친 값이다. 내용의 해시와 애플리케이션 서명은 따로 검증한다.",
             },
             {
               code: "reject if duplicate_cache contains id",
-              note: "같은 local ID를 다시 publish하지 않습니다.",
+              note: "내 쪽에서 이미 본 ID라면 다시 발행하지 않는다.",
             },
             {
               code: "recipients = subscribed peers above publish threshold",
-              note: "기본 flood publish는 전부, 옵션을 끄면 mesh·fanout·explicit policy로 줄입니다.",
+              note: "기본 설정에서는 조건을 통과한 모두에게 보낸다. 옵션을 끄면 메시와 팬아웃, 명시한 정책에 맞춰 대상을 좁힌다.",
             },
             {
               code: "cache id+message; enqueue Publish to recipients",
-              note: "모든 queue가 가득 차면 오류입니다. 하나 이상 enqueue돼야 MessageId를 반환합니다.",
+              note: "모든 대기열이 가득 차면 오류가 난다. 적어도 하나에 들어가야 MessageId를 돌려준다.",
             },
           ]}
-          output="local MessageId 또는 TooLarge·Duplicate·NoPeers·AllQueuesFull 오류"
+          output="내 쪽에서 발급한 MessageId 또는 TooLarge, Duplicate, NoPeers, AllQueuesFull 오류"
         />
         <p>
-          MessageId가 반환되어도 remote socket write, Bob의 receive, application validation,
-          payroll block fetch는 아직 남았습니다. Queue에서 publish message가 기다릴 수 있는
-          기본 시간도 5초로 제한됩니다. Durable delivery가 필요하면 application이 별도
-          outbox, subscriber receipt와 retry 정책을 가져야 합니다.
+          MessageId를 받았어도 소켓 전송과 밥의 수신, 애플리케이션 검증과 보고서 블록 받기가 남는다. 발행한 공지가 대기열에서 기다리는 시간도 기본 5초로 제한한다. 전달 결과를 확실히 남기려면 앱에서 발송함과 구독자의 확인 응답, 재시도 정책을 따로 관리한다.
         </p>
 
         <header className="pt-4">
-          <p className="text-sm font-semibold text-primary">02 · heartbeat가 유지하는 전파 길</p>
-          <h2 className="mt-2 text-2xl font-bold">
-            1초마다 mesh를 고치고 최근 message ID만 mesh 밖에 알립니다
-          </h2>
+          <p className="text-sm font-semibold text-primary">정기 점검과 최근 공지</p>
+          <h3 className="mt-2 text-2xl font-bold">1초마다 연결망을 점검하고 최근 ID를 알린다</h3>
         </header>
         <MeshBandViz />
         <p>
-          기본 heartbeat는 첫 5초 뒤 시작해 1초 간격으로 실행됩니다. Topic별 mesh 목표는
-          6, 부족 기준은 5, 과잉 기준은 12입니다. Peer가 5명보다 적으면 목표 6까지 GRAFT하고,
-          12명 이상이면 점수·outbound 제약을 보면서 목표 6까지 PRUNE합니다.
+          정기 점검(heartbeat)은 기본 5초 뒤 처음 실행하고 이후 1초마다 반복한다. 주제별 메시의 목표는 6명이다. 5명 미만이면 GRAFT로 이웃을 보충한다. 12명 이상이면 점수와 내가 먼저 연결한 이웃 수를 고려해 PRUNE으로 줄인다. 두 경우 모두 목표는 6명이다.
         </p>
         <CalculationWalkthrough
-          title="한 heartbeat의 mesh 수선 장부"
-          question="현재 peer 수가 3명일 때와 14명일 때 몇 명을 더하거나 뺄까요?"
-          scope="현재 libp2p-gossipsub 0.50.0의 기본 target=6, low=5, high=12를 사용합니다. 실제 후보 부족과 outbound 보존은 별도입니다."
+          title="한 번의 정기 점검에서 바뀌는 이웃 수"
+          question="이웃이 3명일 때와 14명일 때 각각 몇 명을 더하거나 뺄까?"
+          scope="libp2p-gossipsub 0.50.0의 기본 목표 6명과 보충 기준 5명, 축소 기준 12명을 쓴다. 후보가 부족하거나 내가 먼저 연결한 이웃을 남겨야 할 때는 결과가 달라질 수 있다."
           steps={[
             {
-              label: "3명 mesh가 부족한지 봅니다",
+              label: "현재 3명이 보충 대상인지 확인한다",
               expression: "3 < low 5",
               result: "부족",
-              reason: "Low 아래에서만 보충 branch로 들어갑니다.",
+              reason: "하한보다 적을 때만 보충한다.",
             },
             {
-              label: "목표까지 필요한 peer를 셉니다",
+              label: "목표에 모자라는 인원을 구한다",
               expression: "target 6 - current 3",
               result: "GRAFT 후보 3명",
-              reason: "연결·topic·score·backoff 조건을 통과한 후보 중에서 고릅니다.",
+              reason: "연결과 주제, 점수, 재시도 대기 조건을 통과한 이웃 중에서 고른다.",
             },
             {
-              label: "14명 mesh가 과한지 봅니다",
+              label: "현재 14명이 축소 대상인지 확인한다",
               expression: "14 ≥ high 12",
               result: "과잉",
-              reason: "High 이상이면 목표 크기로 줄이는 branch로 들어갑니다.",
+              reason: "상한 이상이면 목표 인원까지 줄이려 한다.",
             },
             {
-              label: "목표보다 많은 수를 셉니다",
+              label: "목표보다 많은 인원을 센다",
               expression: "current 14 - target 6",
               result: "PRUNE 후보 8명",
-              reason: "좋은 score 일부와 최소 outbound peer를 보존하면서 제거합니다.",
+              reason: "점수가 높은 이웃 일부와 내가 먼저 연결한 이웃의 최소 인원을 남긴다.",
             },
           ]}
-          conclusion="기본값에서 3명 mesh는 최대 3명을 보충하고, 14명 mesh는 최대 8명을 줄여 목표 6으로 향합니다."
+          conclusion="이웃이 3명이면 최대 3명을 보충하고 14명이면 최대 8명을 줄여 6명에 맞추려 한다."
           caveats={[
-            "조건을 통과한 후보가 부족하면 한 heartbeat만으로 목표에 도달하지 못합니다.",
-            "Topic별 override와 peer score 설정이 있으면 숫자와 선택 대상이 달라집니다.",
+            "조건에 맞는 후보가 부족하면 한 번의 점검으로 목표에 이르지 못한다.",
+            "주제별 설정과 이웃 점수에 따라 인원과 선택 대상이 달라진다.",
           ]}
         />
-        <PeerSetViz />
         <p>
-          Heartbeat는 mesh 밖 eligible peer에도 IHAVE를 보냅니다. 기본으로 최소 6명 또는
-          non-mesh peer의 25% 중 큰 쪽을 고릅니다. Bob이 모르는 ID를 IWANT로 요청하면 Alice는
-          cache에 남은 full message를 보냅니다. IWANT 뒤 기본 3초 안에 message가 오지 않으면
-          broken promise가 local peer score penalty가 될 수 있습니다.
+          정기 점검에서는 메시 밖의 이웃 중 조건에 맞는 사람에게 IHAVE를 보낸다. 기본으로 6명과 대상의 25% 중 더 큰 수만큼 고른다. 밥이 모르는 ID를 IWANT로 요청하면 앨리스는 캐시에 남은 공지 본문을 보낸다. 요청 뒤 기본 3초 안에 공지가 오지 않으면 약속을 지키지 못한 것으로 보고 밥이 매기는 이웃 점수에서 감점할 수 있다.
         </p>
         <McacheViz />
         <p>
-          Message cache는 기본 5 heartbeat bucket을 보관하고 최근 3 bucket의 ID를 gossip합니다.
-          Duplicate cache는 기본 60초입니다. 두 cache는 목적과 수명이 다릅니다. Message cache가
-          이미 shift돼 원문이 사라지면 IHAVE를 기억해도 full message를 되살릴 수 없습니다.
+          메시지 캐시는 기본 다섯 번의 점검 구간에 해당하는 공지를 보관하고 최근 세 구간의 ID만 알린다. 중복 확인용 캐시는 기본 60초 동안 ID를 기억한다. 메시지 캐시에서 본문이 사라지면 IHAVE로 알렸던 ID를 기억해도 그 본문을 돌려줄 수 없다.
         </p>
         <div id="paper-rust-gossipsub-behaviour-0571">
           <CitationBlock
@@ -171,11 +143,11 @@ export default function ModernGossipsubArticle() {
             type="code"
             href="https://github.com/libp2p/rust-libp2p/blob/2fed78f/protocols/gossipsub/src/behaviour.rs"
           >
-            <p><strong>문제:</strong> Bounded local state로 publish admission, mesh repair와 lazy gossip을 수행합니다.</p>
-            <p><strong>기여:</strong> Transform·ID·duplicate/memcache, recipient filtering, heartbeat GRAFT/PRUNE·IHAVE와 promise penalty를 구현합니다.</p>
-            <p><strong>전제:</strong> v0.57.1 Behaviour와 같은 release의 validated config를 사용합니다.</p>
-            <p><strong>근거 범위:</strong> 한 node의 publish·receive·heartbeat state transition입니다.</p>
-            <p><strong>말하지 않는 것:</strong> 모든 subscriber 수신, durable delivery, file availability를 보장하지 않습니다.</p>
+            <p><strong>문제</strong> 내 쪽에 보관할 상태에 한도를 두고 발행과 이웃 관리, 빠진 공지 요청을 처리한다.</p>
+            <p><strong>기여</strong> 전송 변환과 ID, 중복 및 메시지 캐시, 수신 대상 선택, GRAFT와 PRUNE, IHAVE와 미응답 감점을 구현한다.</p>
+            <p><strong>전제</strong> v0.57.1의 Behaviour와 같은 버전의 검증된 설정을 사용한다.</p>
+            <p><strong>근거 범위</strong> 한 노드에서 발행과 수신, 정기 점검으로 상태가 바뀌는 과정을 다룬다.</p>
+            <p><strong>말하지 않는 것</strong> 모든 구독자의 수신, 지속적인 전달이나 파일을 실제로 받을 수 있는지까지 보장하지 않는다.</p>
           </CitationBlock>
         </div>
         <div id="paper-rust-gossipsub-config-0571">
@@ -185,66 +157,68 @@ export default function ModernGossipsubArticle() {
             type="code"
             href="https://github.com/libp2p/rust-libp2p/blob/2fed78f/protocols/gossipsub/src/config.rs"
           >
-            <p><strong>문제:</strong> Mesh·heartbeat·cache·queue·validation의 시간과 용량 경계를 구성합니다.</p>
-            <p><strong>기여:</strong> Default mesh 6/5/12, 1초 heartbeat, cache histories, 3초 IWANT follow-up와 65,536-byte RPC limit를 제공합니다.</p>
-            <p><strong>전제:</strong> Defaults를 그대로 쓰는지 topic별 override가 있는지 운영 receipt에 남깁니다.</p>
-            <p><strong>근거 범위:</strong> Versioned local configuration surface와 build-time constraint입니다.</p>
-            <p><strong>말하지 않는 것:</strong> 이 기본값이 모든 topology·threat model에 안전하거나 최적이라는 뜻은 아닙니다.</p>
+            <p><strong>문제</strong> 메시와 정기 점검, 캐시, 대기열, 검증에 쓸 시간과 용량을 정한다.</p>
+            <p><strong>기여</strong> 메시 기본 인원 6, 5, 12와 점검 주기 1초, 캐시 보관 기간, IWANT 확인 3초와 RPC 한도 65,536바이트를 정한다.</p>
+            <p><strong>전제</strong> 기본값과 주제별로 바꾼 값을 구분해 기록해야 한다.</p>
+            <p><strong>근거 범위</strong> 버전별 설정과 빌드할 때 적용되는 제약을 다룬다.</p>
+            <p><strong>말하지 않는 것</strong> 네트워크 구조와 위험 요인이 달라지면 같은 기본값이 언제나 안전하거나 최적이라고 할 수 없다.</p>
           </CitationBlock>
         </div>
       </section>
 
       <section id="peer-scoring" className="space-y-6">
         <header>
-          <p className="text-sm font-semibold text-primary">03 · local peer score</p>
+          <p className="text-sm font-semibold text-primary">02 · 이웃별 점수</p>
           <h2 className="mt-2 text-2xl font-bold">
-            Score는 관측을 행동으로 바꾸는 local 장부이지 세계 공통 평판이 아닙니다
+            같은 밥에게도 앨리스와 캐럴이 매기는 점수가 다르다
           </h2>
+          <ScoreViz />
         </header>
         <p>
-          각 node는 topic별 mesh time, first delivery, delivery deficit, mesh failure와 invalid
-          delivery를 계산합니다. Topic 기여에는 cap을 적용한 뒤 application score, IP
-          colocation, behavior와 slow-peer penalty를 더합니다. Weight와 threshold가 다르면
-          같은 Bob도 Alice와 Carol에게 다른 점수를 받습니다.
+          노드마다 주제별로 메시에 머문 시간과 첫 전달, 전달 부족, 메시 유지 실패와 유효하지 않은 메시지 전달을 기록한다. 주제별 기여를 더해 상한을 적용한 뒤 애플리케이션 점수와 같은 IP 사용, 행동, 느린 처리에 따른 감점을 반영한다. 가중치와 기준점이 다르면 앨리스와 캐럴(Carol)이 같은 밥을 다르게 평가한다.
         </p>
-        <ScoreViz />
         <ExplainedFormula
-          question="여러 관측을 한 peer score로 어떻게 합칠까요?"
-          idea={<>Topic별 기여를 먼저 합쳐 cap을 적용하고, application 항과 IP·behavior·slow-peer 항을 더합니다. 마지막 숫자는 publish·gossip·graylist threshold와 비교할 때만 행동 의미가 생깁니다.</>}
+          question="여러 관측값을 이웃 한 명의 점수로 어떻게 합칠까?"
+          idea={<>주제별 기여를 더해 상한을 적용한 뒤 애플리케이션 점수와 IP, 행동, 처리 지연 항목을 더한다. 발행, 소식 전파, 제한 목록(graylist)의 기준점과 비교해야 어떤 동작을 할지 정할 수 있다.</>}
           formula={String.raw`S=\min(\sum_t w_tP_t,C)+w_aP_a+w_iP_i+w_bP_b+w_sP_s`}
-          annotatedFormula={String.raw`S=\underbrace{\min(\sum_t w_tP_t,C)}_{\text{topic 합과 cap}}+\underbrace{w_aP_a}_{\text{application}}+\underbrace{w_iP_i+w_bP_b+w_sP_s}_{\text{IP·behavior·slow 감점}}`}
+          mobileFormula={String.raw`\begin{aligned}
+S&=\min\left(\sum_t w_tP_t,C\right)\\
+ &\quad + w_aP_a+w_iP_i\\
+ &\quad + w_bP_b+w_sP_s
+\end{aligned}`}
+          annotatedFormula={String.raw`\begin{gathered}
+S=\underbrace{\min(\sum_t w_tP_t,C)}_{\text{topic 합과 cap}}+\underbrace{w_aP_a}_{\text{application}}\\
++\underbrace{w_iP_i+w_bP_b+w_sP_s}_{\text{IP·behavior·slow 감점}}
+\end{gathered}`}
           operations={[
             {
               expression: String.raw`\min(12,10)=10`,
-              annotation: ["topic 기여 12를 cap 10으로 제한"],
+              annotation: ["주제별 기여 합계 12에 상한 10을 적용"],
             },
             {
               expression: String.raw`10+2-3-1-1=7`,
-              annotation: ["application +2와 세 감점 합산", "설명용 숫자이며 default가 아님"],
+              annotation: ["애플리케이션 점수 +2와 세 감점을 합산", "계산 예시로 정한 수치"],
             },
             {
               expression: String.raw`7\ \text{vs configured thresholds}`,
-              annotation: ["숫자만으로 good/bad를 정하지 않고", "publish·gossip·graylist action을 각각 결정"],
+              annotation: ["발행과 전파, 제한 목록에 대해", "각각의 기준점과 비교"],
             },
           ]}
           terms={[
-            { symbol: "P_t", name: "topic evidence", description: "P1~P4의 time·delivery·failure·invalid 관측을 topic weight와 합친 값입니다." },
-            { symbol: "C", name: "topic score cap", description: "양수 topic contribution 전체가 score를 독점하지 못하게 하는 상한입니다." },
-            { symbol: "P_a", name: "application score", description: "Application이 별도 정책으로 공급하는 local 값입니다." },
-            { symbol: "P_i,P_b,P_s", name: "penalties", description: "IP colocation, behavior와 slow consumer에 대한 local 항입니다." },
+            { symbol: "P_t", name: "topic evidence", description: "P1~P4의 시간과 전달, 실패, 유효하지 않은 전달 기록을 주제별로 합친 값이다." },
+            { symbol: "C", name: "topic score cap", description: "주제 기여의 양수 합계가 점수 전체를 좌우하지 못하게 두는 상한이다." },
+            { symbol: "P_a", name: "application score", description: "애플리케이션이 자체 정책에 따라 주는 값이다." },
+            { symbol: "P_i,P_b,P_s", name: "penalties", description: "같은 IP 사용, 행동과 처리 지연에 따라 각 노드가 정하는 감점 항목이다." },
           ]}
           assumptions={[
-            "모든 weight, cap, decay와 thresholds는 같은 deployment config에서 가져옵니다.",
-            "12·10·+2·−3·−1·−1은 계산 설명용이며 library default가 아닙니다.",
-            "Score는 identity proof나 Byzantine consensus가 아닙니다.",
+            "가중치와 상한, 감쇠 규칙과 기준점은 모두 같은 운영 설정에서 가져온다.",
+            "12, 10, +2, −3, −1, −1은 계산용 예시다. 실제 기본값은 아니다.",
+            "점수로 신원을 증명하거나 비잔틴 합의를 이루지는 않는다.",
           ]}
-          interpretation="예시 score는 7입니다. 그러나 publish threshold가 0인지 10인지에 따라 같은 7의 행동이 달라집니다. 숫자와 함께 threshold·config revision을 기록해야 합니다."
+          interpretation="예시의 결과는 7점이다. 발행 기준이 0점이면 통과하고 10점이면 통과하지 못한다. 점수와 함께 기준점과 설정 버전도 기록해야 한다."
         />
         <p>
-          Heartbeat는 negative score peer를 mesh에서 PRUNE하고, mesh가 너무 클 때 일부
-          high-score peer와 outbound 최소 수를 보존합니다. 낮은 점수를 곧 악성 identity로
-          확정하면 안 됩니다. 느린 network, 잘못 튜닝한 delivery threshold와 같은 benign
-          원인도 score를 낮출 수 있으므로 partition·false-positive를 함께 측정해야 합니다.
+          정기 점검 때는 음수 점수를 받은 이웃을 메시에서 뺀다. 메시가 너무 크면 점수가 높은 이웃 일부와 내가 먼저 연결한 이웃의 최소 수를 남긴다. 통신 지연이나 부적절한 전달 기준 때문에 점수가 낮아질 수도 있다. 낮은 점수만으로 악의가 있다고 단정하지 않고 정상 이웃을 잘못 배제했는지, 연결망이 갈라졌는지도 확인한다.
         </p>
         <div id="paper-rust-gossipsub-score-0571">
           <CitationBlock
@@ -253,53 +227,38 @@ export default function ModernGossipsubArticle() {
             type="code"
             href="https://github.com/libp2p/rust-libp2p/blob/2fed78f/protocols/gossipsub/src/peer_score.rs"
           >
-            <p><strong>문제:</strong> Spam·under-delivery·slow peer 영향을 줄이면서 useful mesh를 유지합니다.</p>
-            <p><strong>기여:</strong> P1~P7, application·IP·behavior·slow-peer 항, cap·decay와 threshold report를 구현합니다.</p>
-            <p><strong>전제:</strong> 운영자가 topology와 threat model에 맞는 params·thresholds를 검증합니다.</p>
-            <p><strong>근거 범위:</strong> Node-local observations를 score report로 바꾸는 state transition입니다.</p>
-            <p><strong>말하지 않는 것:</strong> 보편적인 안전 weight, peer의 실제 신원, global reputation을 제공하지 않습니다.</p>
+            <p><strong>문제</strong> 원치 않는 공지나 전달 부족, 처리 지연의 영향을 줄이면서 유용한 이웃 관계를 유지한다.</p>
+            <p><strong>기여</strong> P1~P7과 애플리케이션, IP, 행동, 처리 지연 항목과 상한, 감쇠 및 기준점 보고를 구현한다.</p>
+            <p><strong>전제</strong> 운영자가 네트워크 구조와 위험에 맞춰 매개변수와 기준점을 검증해야 한다.</p>
+            <p><strong>근거 범위</strong> 한 노드에서 관찰한 내용으로 점수 보고서를 만드는 과정을 다룬다.</p>
+            <p><strong>말하지 않는 것</strong> 어디서나 안전한 가중치를 정하거나 실제 신원과 전체 평판을 알려 주지는 않는다.</p>
           </CitationBlock>
         </div>
       </section>
 
       <section id="release" className="space-y-6">
         <header>
-          <p className="text-sm font-semibold text-primary">04 · validation과 release</p>
+          <p className="text-sm font-semibold text-primary">03 · 공지 검증과 전달</p>
           <h2 className="mt-2 text-2xl font-bold">
-            Strict wire validation과 application validation은 서로 다른 문입니다
+            형식과 서명이 맞으면 바로 전달해도 될까?
           </h2>
+          <ValidationBranchViz />
         </header>
         <p>
-          기본 <code>ValidationMode::Strict</code>는 author, sequence number와 signature 같은
-          GossipSub wire 조건을 검사합니다. 반면 <code>validate_messages</code>의 기본값은
-          false입니다. 즉 별도로 켜지 않으면 protocol 검사를 통과한 received message는 local
-          event로 전달되고 mesh로 자동 forward됩니다.
-        </p>
-        <ValidationBranchViz />
-        <p>
-          Manual application validation을 켜면 message는 memcache에서 기다립니다. Payroll
-          schema, publisher authorization, timestamp, application signature와 CID 형식을 검사한
-          뒤 <code>Accept</code>하면 forward합니다. <code>Reject</code>는 cache에서 지우고 invalid
-          delivery penalty를 적용하며, <code>Ignore</code>는 지우되 그 penalty는 적용하지 않습니다.
+          기본 <code>ValidationMode::Strict</code>는 작성자와 일련번호, 서명처럼 GossipSub이 정한 전송 조건을 검사한다. 별도 설정인 <code>validate_messages</code>의 기본값은 <code>false</code>다. 이를 켜지 않으면 프로토콜 검사를 통과한 공지를 내 애플리케이션에 알리고 메시에도 자동으로 전달한다.
         </p>
         <p>
-          Validation 결과를 너무 늦게 보고해 message가 cache에 없으면 함수는 false를 반환하고
-          forward하지 못합니다. 반대로 이미 auto-forward된 message는 뒤에서 전 세계적으로
-          회수할 수 없습니다. 그래서 업무 state는 application validation과 CID fetch 검증을
-          모두 통과한 뒤 갱신해야 합니다.
+          애플리케이션의 수동 검증을 켜면 공지가 메시지 캐시에서 기다린다. 급여 보고서의 형식과 발행 권한, 시각, 애플리케이션 서명, CID 형식을 확인하고 Accept로 승인하면 전달한다. Reject로 거부하면 캐시에서 지우고 유효하지 않은 전달로 감점한다. Ignore로 무시하면 캐시에서 지우되 그 감점은 적용하지 않는다.
         </p>
         <p>
-          Release test는 duplicate ID, oversized message, no peer, all queues full, delayed
-          validation, invalid signature, cache shift, missing IWANT reply, score decay와 mesh
-          churn을 각각 재현합니다. Receipt에는 config revision, message ID와 CID, selected·queued
-          peer 수, validation result, cache age, score report와 threshold action을 남깁니다.
+          검증 결과를 너무 늦게 알려 캐시에 공지가 없으면 함수가 false를 반환하고 전달하지 못한다. 이미 자동으로 전달한 공지를 모든 곳에서 회수할 수도 없다. 따라서 공지를 확인하고 실제 블록을 받아 CID까지 검증한 뒤에 업무 기록을 바꿔야 한다.
         </p>
-        <h3 className="text-xl font-semibold">읽고 나면 답해야 할 질문</h3>
         <p>
-          “왜 publish 성공이 subscriber receipt가 아닌가?”, “왜 message ID가 CID 검증을
-          대신하지 못하는가?”, “최초 local publish와 heartbeat gossip은 어떤 peer 집합을
-          쓰는가?”, “Strict와 manual validation은 무엇이 다른가?”, “score 7만 보고 Bob을
-          차단할 수 없는 이유는 무엇인가?”를 같은 announcement 사례로 설명할 수 있어야 합니다.
+          배포 전에는 ID 중복과 크기 초과, 수신 대상이 없거나 모든 대기열이 찬 경우를 확인한다. 검증 지연과 잘못된 서명, 캐시 이동과 IWANT 미응답, 점수 감쇠와 이웃 교체도 따로 시험한다. 설정 버전과 메시지 ID, CID, 고른 이웃 수와 실제로 대기열에 넣은 수, 검증 결과, 캐시 보관 시간, 점수 보고서와 기준에 따른 조치를 기록한다.
+        </p>
+        <h3 className="text-xl font-semibold">급여 보고서 공지를 다시 살펴보자</h3>
+        <p>
+          발행에 성공한 뒤에도 구독자 수신을 확인해야 하는 이유는 무엇일까? 메시지 ID만으로 CID를 검증할 수 있을까? 첫 발행과 정기 점검에서 선택한 이웃은 어떻게 다를까? Strict와 수동 검증은 각각 무엇을 확인할까? 밥의 점수가 7이라는 이유만으로 차단을 결정할 수 있을까?
         </p>
       </section>
     </article>

@@ -1,11 +1,11 @@
 import { useState } from "react";
 
 const stages = [
-  { short: "TCP", title: "연결 하나", detail: "Alice↔Bob ordered bytes" },
-  { short: "Noise", title: "인증·암호화", detail: "실제 PeerId + secure I/O" },
-  { short: "Yamux", title: "번호표 부여", detail: "stream 1 · stream 3" },
-  { short: "Protocol", title: "용도 합의", detail: "payroll · receipt" },
-  { short: "Verify", title: "내용 검증", detail: "range · bytes · CID" },
+  { short: "TCP", title: "연결 하나", detail: "바이트 순서 보장" },
+  { short: "Noise", title: "인증·암호화", detail: "상대 ID와 보안 통로" },
+  { short: "Yamux", title: "번호 부여", detail: "스트림 1과 3" },
+  { short: "프로토콜", title: "용도 합의", detail: "보고서와 확인 응답" },
+  { short: "검증", title: "내용 확인", detail: "구간·바이트 수·CID" },
 ] as const;
 
 export function YamuxStackViz() {
@@ -13,8 +13,8 @@ export function YamuxStackViz() {
   return (
     <figure data-viz="yamux-stack" className="not-prose my-8 min-w-0 overflow-hidden rounded-xl border border-border/70 bg-muted/15 p-3 sm:p-6">
       <figcaption>
-        <p className="text-sm font-bold">한 payroll 요청이 연결 안에서 자기 줄을 얻는 과정</p>
-        <p className="mt-1 text-xs leading-5 text-muted-foreground">각 단계를 누르면 그 계층이 새로 보장하는 것만 강조됩니다.</p>
+        <p className="text-sm font-bold">연결 하나에서 보고서를 전송할 스트림을 여는 과정</p>
+        <p className="mt-1 text-xs leading-5 text-muted-foreground">단계를 누르면 그 단계에서 새로 보장하는 일이 강조된다.</p>
       </figcaption>
       <div role="group" aria-label="Yamux 계층 단계" className="mt-4 grid grid-cols-5 gap-1.5">
         {stages.map((stage, index) => (
@@ -48,17 +48,17 @@ export function YamuxStackViz() {
         <text x="380" y="200" textAnchor="middle" className="fill-primary text-[12px] font-bold">현재 단계가 새로 보장하는 것</text>
         <text x="380" y="219" textAnchor="middle" className="fill-foreground text-[11px]">{stages[active].title} · {stages[active].detail}</text>
       </svg>
-      <p className="mt-2 text-xs leading-5 text-muted-foreground">Yamux가 소유하는 구간은 3번입니다. 앞의 인증과 뒤의 protocol·content 검증을 대신하지 않습니다.</p>
+      <p className="mt-2 text-xs leading-5 text-muted-foreground">Yamux가 맡는 곳은 3번이다. 앞에서 상대를 인증하고 뒤에서 프로토콜과 내용을 확인하는 절차도 필요하다.</p>
     </figure>
   );
 }
 
 const flowStages = [
-  { title: "200 KiB 도착", note: "stream 1의 창은 56 KiB만 남습니다." },
-  { title: "72 KiB 읽음", note: "update 후보 72 KiB는 절반 문턱보다 작습니다." },
-  { title: "64 KiB 더 읽음", note: "누적 136 KiB를 소비해 update를 보냅니다." },
-  { title: "stream 3 진행", note: "자기 credit가 있어 작은 receipt는 계속 갑니다." },
-  { title: "socket 정체", note: "공유 TCP가 막히면 두 stream 모두 기다립니다." },
+  { title: "200 KiB 도착", note: "스트림 1에서 보낼 수 있는 양이 56 KiB 남았다." },
+  { title: "72 KiB 읽음", note: "읽은 72 KiB는 최대 창의 절반에 못 미친다." },
+  { title: "64 KiB 더 읽음", note: "총 136 KiB를 읽어 한도를 늘렸다고 알린다." },
+  { title: "stream 3 진행", note: "스트림 3에는 여유가 있어 작은 확인 응답은 계속 보낼 수 있다." },
+  { title: "socket 정체", note: "공유 TCP 소켓이 막히면 두 스트림 모두 기다린다." },
 ] as const;
 
 export function YamuxBackpressureViz() {
@@ -68,8 +68,8 @@ export function YamuxBackpressureViz() {
   return (
     <figure data-viz="yamux-backpressure" className="not-prose my-8 min-w-0 overflow-hidden rounded-xl border border-border/70 bg-muted/15 p-3 sm:p-6">
       <figcaption>
-        <p className="text-sm font-bold">한 stream의 backpressure와 연결 전체 정체는 다릅니다</p>
-        <p className="mt-1 text-xs leading-5 text-muted-foreground">stream 1이 느려도 stream 3은 갈 수 있습니다. 마지막 단계에서만 shared socket이 둘을 함께 멈춥니다.</p>
+        <p className="text-sm font-bold">스트림 하나가 느릴 때와 연결 전체가 막힐 때</p>
+        <p className="mt-1 text-xs leading-5 text-muted-foreground">스트림 1이 느려도 스트림 3은 진행할 수 있다. 마지막 단계에서만 공유 소켓이 막혀 둘 다 멈춘다.</p>
       </figcaption>
       <div role="group" aria-label="Yamux backpressure 단계" className="mt-4 grid min-w-0 grid-cols-2 gap-1.5 sm:grid-cols-5">
         {flowStages.map((stage, index) => (

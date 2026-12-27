@@ -10,10 +10,10 @@ const COUNTS = [0, 1, 2, 3, 4, 5, 6] as const;
 const NO_SETUP = choices(4).totals;
 
 const SCENES = [
-  { label: "설립비 0", summary: "24 → 21 → … 최저 18", totals: NO_SETUP, ghost: false, note: "밖 4에서 첫 작업을 들이면 합계가 3 줄고, 세 개와 네 개에서 18로 가장 낮습니다." },
-  { label: "설립비 5", summary: "24 → 26 → … 최저 23", totals: choices(4, 5).totals, ghost: true, note: "점선은 설립비 0일 때입니다. 하나라도 들이면 5가 더해져 첫 작업에서 24가 26으로 오르지만, 세 개나 네 개면 23으로 전부 밖의 24보다 낮습니다." },
-  { label: "안이 항상 5", summary: "24 → 25 → … → 30", totals: COUNTS.map((n) => 24 + n), ghost: false, note: "안 5, 밖 4이면 하나 들일 때마다 1씩 늘어 전부 밖이 가장 쌉니다. 내부 비용이 올라가지 않아도 그렇습니다. 설립비 없이 그렸고(가정), 설립비 5를 더해도 최저는 전부 밖입니다." },
-  { label: "안이 항상 3", summary: "24 → 23 → … → 18", totals: COUNTS.map((n) => 24 - n), ghost: false, note: "안 3, 밖 4이면 이 사례의 여섯 일은 모두 안으로 들어옵니다. 여섯 일 안의 계산일 뿐 세상의 모든 거래가 한 기업에 들어간다는 결론은 아닙니다. 설립비 5를 더해도 23으로 전부 안이 최저입니다." },
+  { label: "설립비 0", summary: "24 → 21 → … 최저 18", totals: NO_SETUP, ghost: false, note: "밖에서 4가 들 때 첫 작업을 옮기면 합계는 3 줄어든다. 세 개와 네 개에서 18로 가장 낮다." },
+  { label: "설립비 5", summary: "24 → 26 → … 최저 23", totals: choices(4, 5).totals, ghost: true, note: "점선은 설립비가 0일 때다. 하나라도 직접 하면 5를 더 내야 할 때는 첫 작업에서 합계가 24에서 26으로 오른다. 그래도 세 개나 네 개면 23이어서 전부 밖에 맡긴 24보다 싸다." },
+  { label: "안이 항상 5", summary: "24 → 25 → … → 30", totals: COUNTS.map((n) => 24 + n), ghost: false, note: "안에서 5, 밖에서 4가 들면 직접 하나씩 맡을 때마다 1씩 늘어 모두 밖에 두는 편이 가장 싸다. 내부 비용이 늘 오를 필요는 없다. 그림에선 설립비를 뺐지만(가정) 5를 더해도 전부 밖에 맡길 때 가장 싸다." },
+  { label: "안이 항상 3", summary: "24 → 23 → … → 18", totals: COUNTS.map((n) => 24 - n), ghost: false, note: "안에서 3, 밖에서 4가 들면 여섯 가지 모두 직접 한다. 여섯 작업에 한정한 계산이다. 세상 모든 거래가 한 회사 안으로 모인다는 뜻은 아니다. 설립비 5를 더해도 여섯 가지를 직접 할 때 23으로 가장 싸다." },
 ] as const;
 
 const xOf = (n: number) => 36 + n * 50;
@@ -24,8 +24,8 @@ export default function SetupCurveViz() {
   return (
     <SceneShell
       eyebrow="합계의 모양"
-      title="첫 작업에서 오른다고 그 뒤까지 오르는 것은 아닙니다"
-      description="가로는 안에 들인 일의 수, 세로는 여섯 일 전체의 합계입니다. 세로축은 16부터 그렸습니다. 모든 수는 본문의 (가정)입니다."
+      title="첫 작업에서 합계가 올라도 다음엔 줄어들 수 있다"
+      description="가로축은 직접 맡은 작업 수, 세로축은 여섯 작업의 전체 비용이다. 세로축은 16부터 그렸다. 수치는 모두 설명을 위해 정했다(가정)."
       ariaLabel="안에 들인 개수별 합계를 설립비와 안쪽 비용 조건별로 비교한 선 그래프"
       scenes={SCENES}
       render={(active) => {

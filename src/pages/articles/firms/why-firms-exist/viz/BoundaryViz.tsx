@@ -5,11 +5,11 @@ import { INSIDE, choices, coordinationTotal } from "../model";
 
 const SCENES = ["전부 밖에", "전부 안에", "세 개 또는 네 개", "밖의 비용 5", "밖의 비용 3.5"] as const;
 const CONDITIONS = [
-  { n: 0, outside: 4, note: "여섯 일마다 상대를 찾고 조건을 맞추는 데 4가 듭니다. 4를 여섯 번 더하면 24입니다." },
-  { n: 6, outside: 4, note: "전부 안에서 처리하면 1+2+3+4+5+6=21입니다. 전부 밖에 맡길 때보다 싸지만 이것이 최저는 아닙니다." },
-  { n: 4, outside: 4, note: "앞의 세 개를 안에서 처리해도 18, 네 개를 처리해도 18입니다. 그림은 동률일 때 하나 더 들이는 약속으로 네 개를 선택했습니다." },
-  { n: 5, outside: 5, note: "안쪽 비용은 그대로인데 밖의 비용만 5로 올랐습니다. 네 개와 다섯 개가 모두 20으로 최저입니다. 그림은 다섯 개를 선택합니다." },
-  { n: 3, outside: 3.5, note: "밖의 비용이 3.5이면 세 개에서만 최저 16.5입니다. 안쪽 비용 1·2·3·4·5·6 중 3.5와 같은 수는 없어도 선택할 수 있습니다." },
+  { n: 0, outside: 4, note: "여섯 가지 일마다 상대를 찾아 조건을 맞추는 데 4가 든다. 4를 여섯 번 더한 합계는 24다." },
+  { n: 6, outside: 4, note: "모두 직접 하면 1+2+3+4+5+6=21이다. 전부 밖에 맡기는 것보다는 싸다. 더 줄일 수 있을까?" },
+  { n: 4, outside: 4, note: "처음 세 개를 직접 하면 18, 네 개를 해도 18이다. 두 값이 같으면 한 가지 더 직접 한다는 약속에 따라 그림에서는 네 개를 골랐다." },
+  { n: 5, outside: 5, note: "안의 비용은 그대로 두고 밖의 비용만 5로 올렸다. 네 개와 다섯 개에서 합계가 20으로 가장 낮다. 그림에서는 다섯 개를 고른다." },
+  { n: 3, outside: 3.5, note: "밖에서 3.5가 들면 세 개에서만 합계가 16.5로 가장 낮다. 내부 비용 1·2·3·4·5·6 가운데 3.5가 없어도 몇 개를 맡을지 고를 수 있다." },
 ] as const;
 
 export default function BoundaryViz() {
@@ -17,8 +17,8 @@ export default function BoundaryViz() {
   const c = CONDITIONS[scenes.active], options = choices(c.outside);
   return (
     <VizFrame eyebrow="같은 여섯 일" title="안에서 처리할 일을 바꾸며 합계를 비교한다"
-      description="숫자는 만드는 비용을 뺀 조정 비용입니다. 두 방식의 생산비·품질·수량은 같다고 가정합니다."
-      note="(가정) 정해진 순서대로 앞에서부터 들입니다. 설립·전환 비용은 0이며 수치는 실측값이 아닙니다.">
+      description="어느 쪽이든 생산비와 수량, 품질은 같다고 가정한다. 숫자는 생산비를 뺀 조정 비용이다."
+      note="(가정) 정해진 순서대로 앞에서부터 직접 맡는다. 설립비와 전환 비용은 0이다. 실제로 잰 값은 아니다.">
       <div id={scenes.playbackId} data-viz-canvas tabIndex={0} role="group" aria-label="여섯 일의 안과 밖 비용 비교" onKeyDown={scenes.onKeyDown}
         className="flex h-[37rem] min-h-[32rem] min-w-0 flex-col gap-5 outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
         <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto pr-1">
