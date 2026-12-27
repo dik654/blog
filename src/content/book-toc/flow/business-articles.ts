@@ -190,4 +190,30 @@ export const BUSINESS_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>> =
       { target: "limits" },
     ],
   },
+  "corporate-governance-filings": {
+    scenes: [
+      { target: "overview" },
+      { target: "black-box" },
+      { target: "small-case" },
+      { target: "why-two" },
+      { target: "names" },
+      { target: "trace" },
+      { target: "source" },
+      { target: "operations" },
+      { target: "limits" },
+    ],
+  },
+  "corporate-tax-calendar-credits": {
+    scenes: [
+      { target: "overview" },
+      { target: "black-box" },
+      { target: "small-case" },
+      { target: "why-two" },
+      { target: "names" },
+      { target: "trace" },
+      { target: "source" },
+      { target: "operations" },
+      { target: "limits" },
+    ],
+  },
 };

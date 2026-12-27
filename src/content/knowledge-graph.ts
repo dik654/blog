@@ -39603,7 +39603,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "스왑 연금계수",
     aliases: ["swap-annuity-present-value"],
     definition:
-      "기초 금리스왑의 고정 지급 1단위가 여러 지급일에 만드는 할인 현재가치의 합입니다.",
+      "기초 금리스왑에서 고정금리 1단위가 지급일마다 만들어 내는 현금흐름의 현재가치를 합한 값이다.",
     canonicalHref:
       "/finance/markets/swaption-annuity-volatility-quotes-and-cube#names",
   },
@@ -39614,7 +39614,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "스왑션 변동성 호가형",
     aliases: ["swaption-volatility-quote-type"],
     definition:
-      "스왑션 변동성 숫자가 normal bp·lognormal %·shifted lognormal 가운데 어느 모형·단위·이동값을 쓰는지 나타내는 규약입니다.",
+      "스왑션 변동성을 정규(bp), 로그정규(%), 이동 로그정규 중 어느 모형으로 표시하고 어떤 단위와 이동값을 쓰는지 정한 규약이다.",
     canonicalHref:
       "/finance/markets/swaption-annuity-volatility-quotes-and-cube#names",
   },
@@ -39625,7 +39625,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "스왑션 변동성 큐브",
     aliases: ["swaption-volatility-cube"],
     definition:
-      "옵션 만기·기초 스왑 만기·행사가 또는 moneyness별 내재변동성을 놓고 보간·보정 상태를 붙인 세 축 자료입니다.",
+      "옵션 만기와 기초 스왑 기간, 행사가나 등가격과의 차이에 따라 내재변동성을 표시하고 보간과 보정 상태를 기록한 자료다.",
     canonicalHref:
       "/finance/markets/swaption-annuity-volatility-quotes-and-cube#names",
   },
@@ -39636,7 +39636,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "파생상품 판매기록 계보",
     aliases: ["derivatives-sales-record-lineage"],
     definition:
-      "고객 입력·적합성 판단·문서 버전·녹취·주문·체결·알림을 시각과 사건 식별자로 연결한 재구성 가능한 기록입니다.",
+      "고객 정보와 적합성 판단, 문서 판본, 녹취, 주문과 체결, 알림을 시각과 사건번호에 따라 연결해 판매 경위를 재구성할 수 있는 기록이다.",
     canonicalHref:
       "/finance/markets/derivatives-sales-records-access-retention-and-deletion#names",
   },
@@ -39647,7 +39647,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "금융 판매기록 열람 통제",
     aliases: ["financial-record-access-control"],
     definition:
-      "고객 본인과 내부 담당자의 권한, 제3자 정보 마스킹, 사본·청취 제공과 접근 이력을 관리하는 절차입니다.",
+      "고객 본인과 내부 담당자의 권한을 확인하고 제3자 정보를 가린 뒤 사본 제공과 녹취 청취, 접근 이력을 관리하는 절차다.",
     canonicalHref:
       "/finance/markets/derivatives-sales-records-access-retention-and-deletion#names",
   },
@@ -39658,7 +39658,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "금융 기록 보존·파기 경계",
     aliases: ["financial-record-retention-deletion-boundary"],
     definition:
-      "자료 종류별 법적 근거·보존 시작일·기간·법적 보류와 원본·파생 사본의 삭제 완료를 정하는 기준입니다.",
+      "자료별 법적 근거와 보존 시작일, 기간과 파기 보류 요건을 정하고 원본과 파생 사본의 삭제 완료를 확인하는 기준이다.",
     canonicalHref:
       "/finance/markets/derivatives-sales-records-access-retention-and-deletion#names",
   },
@@ -39669,7 +39669,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "주가지수 내재 평균상관",
     aliases: ["equity-index-implied-average-correlation"],
     definition:
-      "지수와 구성 종목 옵션의 변동성·비중에서 거꾸로 푼 평균적인 함께 움직임입니다.",
+      "지수와 개별 종목 옵션의 내재변동성, 종목별 비중을 이용해 거꾸로 구한 평균상관이다.",
     canonicalHref:
       "/finance/markets/equity-dispersion-implied-correlation-and-variance#names",
   },
@@ -39680,7 +39680,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "옵션 디스퍼전 분산 차이",
     aliases: ["option-dispersion-variance-spread"],
     definition:
-      "개별 종목 옵션 묶음과 지수 옵션을 반대 방향으로 거래할 때 노출되는 구성 종목 분산과 포트폴리오 분산의 차이입니다.",
+      "개별 종목 옵션 묶음과 지수 옵션을 반대 방향으로 거래할 때 손익에 영향을 주는 구성 종목 평균 분산과 포트폴리오 분산의 차이다.",
     canonicalHref:
       "/finance/markets/equity-dispersion-implied-correlation-and-variance#names",
   },
@@ -39691,7 +39691,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "상관 만기·행사가 표면",
     aliases: ["correlation-surface-term-strike"],
     definition:
-      "만기와 행사가에 따라 달라지는 내재 평균상관을 좌표별로 모은 구조입니다.",
+      "만기와 행사가에 따라 달라지는 내재 평균상관을 각 좌표에 표시한 표다.",
     canonicalHref:
       "/finance/markets/equity-dispersion-implied-correlation-and-variance#names",
   },
@@ -39702,7 +39702,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "신용지수 트랜치 손실 배분",
     aliases: ["credit-index-tranche-loss-allocation"],
     definition:
-      "포트폴리오 손실을 계약의 시작점과 끝점 사이에만 배분하는 계산입니다.",
+      "계약에서 정한 시작점과 끝점 사이에 들어오는 포트폴리오 손실만 해당 구간에 배분하는 계산이다.",
     canonicalHref:
       "/finance/markets/credit-tranche-base-correlation-and-default-auction#names",
   },
@@ -39713,7 +39713,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "신용 베이스 상관 호가",
     aliases: ["credit-base-correlation-quote"],
     definition:
-      "0부터 특정 끝점까지의 가상 첫손실 구간 가격을 시장가에 맞추는 상관 입력입니다.",
+      "손실 0부터 특정 끝점까지를 맡은 가상의 구간 가격을 시장가치에 맞추기 위해 모형에 넣는 상관이다.",
     canonicalHref:
       "/finance/markets/credit-tranche-base-correlation-and-default-auction#names",
   },
@@ -39724,7 +39724,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "CDS 경매 최종가격 결제",
     aliases: ["cds-auction-final-price-settlement"],
     definition:
-      "신용사건 뒤 경매로 정한 기준채무 가격을 사용해 보호 지급을 계산하는 절차입니다.",
+      "신용사건 뒤 경매에서 정한 기준채무 가격으로 보호 지급액을 계산하는 절차다.",
     canonicalHref:
       "/finance/markets/credit-tranche-base-correlation-and-default-auction#names",
   },
@@ -39735,7 +39735,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "원자재 인도 품질 차등",
     aliases: ["commodity-delivery-grade-differential"],
     definition:
-      "인도물의 등급과 상태가 계약 기준과 다를 때 기준가격에 더하거나 빼는 금액입니다.",
+      "인도물의 등급과 상태가 계약 기준과 다를 때 기준가격에 더하거나 빼는 금액이다.",
     canonicalHref:
       "/finance/markets/commodity-grades-location-basis-and-physical-delivery#names",
   },
@@ -39745,7 +39745,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "원자재 지역 베이시스",
     aliases: ["commodity-location-basis"],
-    definition: "특정 장소의 현금가격에서 대응하는 선물가격을 뺀 값입니다.",
+    definition: "특정 장소의 현금가격에서 대응하는 선물가격을 뺀 값이다.",
     canonicalHref:
       "/finance/markets/commodity-grades-location-basis-and-physical-delivery#names",
   },
@@ -39756,7 +39756,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "원자재 선적증서 인도",
     aliases: ["commodity-shipping-certificate-delivery"],
     definition:
-      "승인 시설의 인도 의무를 나타내는 증서를 넘기고 보유자의 출고 요청으로 실물을 움직이는 절차입니다.",
+      "승인 시설의 인도 의무를 나타내는 증서를 넘기고 보유자의 출고 요청으로 실물을 움직이는 절차이다.",
     canonicalHref:
       "/finance/markets/commodity-grades-location-basis-and-physical-delivery#names",
   },
@@ -39767,7 +39767,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "파생상품 순서 감사기록",
     aliases: ["derivatives-sequenced-audit-trail"],
     definition:
-      "주문 값의 변경 전후와 행위자·시각을 이어 거래 사건을 다시 재생할 수 있는 기록입니다.",
+      "주문을 변경한 사람과 시각, 변경 전후의 값을 대조해 사건 순서를 복원하는 기록이다.",
     canonicalHref:
       "/finance/markets/derivatives-investigation-audit-trail-and-legal-hold#names",
   },
@@ -39778,7 +39778,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "금융 원본 메타데이터 보존",
     aliases: ["native-record-metadata-preservation"],
     definition:
-      "전자 자료의 내용과 원래 형식·시각·작성자·수정 속성을 함께 지키는 절차입니다.",
+      "전자 자료의 내용과 원래 파일 형식, 작성 시각과 작성자, 수정 속성을 함께 보존하는 절차다.",
     canonicalHref:
       "/finance/markets/derivatives-investigation-audit-trail-and-legal-hold#names",
   },
@@ -39789,7 +39789,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "규제조사 법적 보류",
     aliases: ["regulatory-legal-hold"],
     definition:
-      "분쟁·조사와 관련된 특정 사람·기간·자료원의 예정된 삭제를 멈추는 지시입니다.",
+      "분쟁이나 조사에 관련된 사람과 기간, 자료의 범위를 정해 예정된 삭제를 잠시 멈추는 지시다.",
     canonicalHref:
       "/finance/markets/derivatives-investigation-audit-trail-and-legal-hold#names",
   },
@@ -39800,7 +39800,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Section 1256 연말 시가평가 장부",
     aliases: ["section-1256-year-end-mark-ledger"],
     definition:
-      "적용 계약의 연말 미결제분을 공정가치로 처분한 것처럼 보고 손익의 성격을 나누는 미국 세금 장부입니다.",
+      "적용 대상인 미결제 계약을 연말 공정시장가치로 처분한 것으로 보고 손익의 성격을 구분하는 미국 세무 장부다.",
     canonicalHref:
       "/finance/markets/us-uk-derivatives-tax-mark-to-market-and-accounting-link#names",
   },
@@ -39811,7 +39811,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "영국 법인 파생손익 회계 연결",
     aliases: ["uk-corporate-derivative-accounting-link"],
     definition:
-      "영국 법인의 회계상 파생계약 차변·대변을 법인세 계산의 출발점으로 삼는 구조입니다.",
+      "영국 법인의 회계 장부에 기록한 파생계약 차변과 대변에서 법인세 계산을 시작하는 방식이다.",
     canonicalHref:
       "/finance/markets/us-uk-derivatives-tax-mark-to-market-and-accounting-link#names",
   },
@@ -39822,7 +39822,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "세법상 헤지 식별 경계",
     aliases: ["tax-hedge-identification-boundary"],
     definition:
-      "막으려는 위험과 파생계약을 세법이 요구하는 방식과 시점에 연결해야 예외를 검토할 수 있다는 경계입니다.",
+      "줄이려는 위험과 파생계약을 세법이 요구하는 방식과 시점에 연결했는지를 확인해 헤지 예외를 검토하는 기준이다.",
     canonicalHref:
       "/finance/markets/us-uk-derivatives-tax-mark-to-market-and-accounting-link#names",
   },
@@ -39833,7 +39833,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "조각투자 증권성 실질판단",
     aliases: ["fractional-security-substance-test"],
     definition:
-      "상품 이름보다 투자자가 가진 권리와 타인의 사업 운영에 따른 손익 구조로 증권 여부를 검토하는 절차입니다.",
+      "상품 이름보다 투자자의 실제 권리와 타인의 사업 운영에 따른 손익 구조를 근거로 증권인지 검토하는 절차다.",
     canonicalHref:
       "/finance/markets/fractional-investment-trust-beneficiary-certificates#names",
   },
@@ -39844,7 +39844,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "비금전신탁 수익증권",
     aliases: ["nonmonetary-trust-beneficiary-certificate"],
     definition:
-      "돈이 아닌 자산을 신탁하고 그 수익권을 증권으로 표시한 권리입니다.",
+      "돈이 아닌 자산을 신탁해 얻은 수익권을 증권으로 표시한 것이다.",
     canonicalHref:
       "/finance/markets/fractional-investment-trust-beneficiary-certificates#names",
   },
@@ -39855,7 +39855,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "조각투자 발행·유통 분리",
     aliases: ["fractional-investment-issuance-distribution-separation"],
     definition:
-      "상품을 만들고 투자금을 받는 일과 발행 뒤 거래시장을 운영하는 일을 다른 책임과 통제에 두는 원칙입니다.",
+      "상품을 만들고 투자금을 받는 발행 업무와 이미 발행한 증권의 거래시장을 운영하는 업무를 구분해 책임과 통제를 달리하는 원칙이다.",
     canonicalHref:
       "/finance/markets/fractional-investment-trust-beneficiary-certificates#names",
   },
@@ -44246,7 +44246,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "주주총회 보통결의와 특별결의의 문턱",
     aliases: ["Ordinary and special shareholder resolution thresholds"],
     definition:
-      "주주총회 결의가 출석 의결권 기준과 발행주식총수 기준을 함께 넘어야 한다는 규칙입니다. 보통결의는 출석 과반수와 전체 4분의 1 이상, 정관 변경 같은 특별결의는 출석 3분의 2 이상과 전체 3분의 1 이상입니다.",
+      "주주총회에서 결의하려면 출석 의결권과 발행주식총수 두 기준을 모두 충족해야 한다. 보통결의는 출석 과반수와 전체 4분의 1 이상, 정관 변경 같은 특별결의는 출석 3분의 2 이상과 전체 3분의 1 이상의 찬성이 필요하다.",
     canonicalHref: "/economics/business/corporate-governance-filings#small-case",
   },
   "biz-gov-par-capital-vs-cash": {
@@ -44256,7 +44256,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "자본금과 투자 받은 현금의 차이",
     aliases: ["Par-value stated capital versus cash raised"],
     definition:
-      "자본금은 액면가에 발행주식 수를 곱한 값이라 액면보다 비싸게 발행하면 받은 돈 대부분이 주식발행초과금이 됩니다. 그래서 큰 투자를 받아도 자본금 기준의 법적 구분은 바뀌지 않을 수 있습니다.",
+      "자본금은 액면가에 발행주식 수를 곱한 값이다. 액면가보다 훨씬 비싸게 발행하면 받은 돈의 대부분이 주식발행초과금이 된다. 큰 투자를 받아도 자본금을 기준으로 정한 법적 구분은 그대로일 수 있다.",
     canonicalHref: "/economics/business/corporate-governance-filings#small-case",
   },
   "biz-gov-small-company-exemptions": {
@@ -44266,7 +44266,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "자본금 10억 원 미만 회사의 특례",
     aliases: ["Small-company exemptions below one billion won capital"],
     definition:
-      "자본금 10억 원 미만 주식회사는 이사를 1~2명만 두고, 그때 이사회 권한 일부를 주주총회가 행사하며, 소집 통지를 10일 전으로 줄이고 주주 전원 동의로 서면결의를 하고, 감사를 두지 않을 수 있다는 상법의 특례 묶음입니다.",
+      "상법은 자본금 10억 원 미만인 주식회사에 특례를 둔다. 이사를 1~2명만 두면 주주총회가 이사회 권한 일부를 행사한다. 주주총회 소집 통지를 10일 전으로 줄이거나 주주 전원의 동의로 서면결의를 할 수도 있다. 감사를 두지 않아도 된다.",
     canonicalHref: "/economics/business/corporate-governance-filings#why-two",
   },
   "biz-gov-minutes-authority-chain": {
@@ -44276,7 +44276,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "결의서와 의사록으로 서명 권한 증명",
     aliases: ["Resolution minutes as proof of signing authority"],
     definition:
-      "정관 근거 확인, 맞는 기관의 결의, 대표이사 서명과 법인 인감 날인을 문서로 이어 두어 바깥의 등기소, 은행, 투자자가 그 서명이 회사의 결정이었는지 확인하게 하는 서류 사슬입니다.",
+      "정관에 근거가 있는지 확인한 뒤 권한을 가진 기관이 결의한다. 대표이사가 서명하고 법인 인감을 찍는다. 이 과정을 기록해 등기소와 은행, 투자자가 회사의 결정을 확인하게 한다.",
     canonicalHref: "/economics/business/corporate-governance-filings#why-two",
   },
   "biz-gov-change-registration-deadline": {
@@ -44286,7 +44286,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "변경등기 2주 기한과 과태료",
     aliases: ["Two-week change registration deadline"],
     definition:
-      "자본금, 발행주식총수, 임원처럼 등기된 사항이 바뀌면 본점 소재지에서 2주 안에 변경등기를 해야 하고, 게을리하면 회사가 아니라 이사 등에게 500만 원 이하 과태료가 부과된다는 규칙입니다.",
+      "자본금과 발행주식총수, 임원처럼 등기한 사항이 바뀌면 본점 소재지에서 2주 안에 변경등기를 해야 한다. 등기를 게을리하면 이사 등에게 500만 원 이하의 과태료를 부과한다.",
     canonicalHref: "/economics/business/corporate-governance-filings#why-two",
   },
   "biz-gov-corporate-seal-control": {
@@ -44296,7 +44296,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "법인 인감과 사용인감의 분리 통제",
     aliases: ["Corporate seal custody and delegated seal control"],
     definition:
-      "등기소가 증명하는 법인 인감은 큰 거래에, 대표가 위임한 사용인감은 일상 계약에 쓰고, 도장과 인증 수단의 보관자와 사용 승인자를 나눠 날인 대장을 남기는 통제 방식입니다.",
+      "큰 거래에는 등기소가 증명하는 법인 인감을 쓴다. 일상 계약에는 대표가 위임한 사용인감을 쓴다. 도장과 인증 수단을 보관하는 사람과 사용을 승인하는 사람을 나누고 날인 대장에 기록을 남긴다.",
     canonicalHref: "/economics/business/corporate-governance-filings#operations",
   },
   "biz-gov-annual-close-approval": {
@@ -44306,7 +44306,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "결산에서 정기주총 승인과 법인세 신고까지",
     aliases: ["Year-end close to shareholder approval and tax filing"],
     definition:
-      "매달 닫은 장부를 연말에 모아 감가상각과 개발비 판단을 반영한 재무제표를 만들고, 이사가 정기주주총회에 내 승인받은 뒤 사업연도 종료 달 말일부터 3개월 안에 법인세를 신고하는 연간 순서입니다.",
+      "매달 마감한 장부를 연말에 모아 감가상각과 개발비 처리 결과를 재무제표에 반영한다. 이사가 정기주주총회에서 승인을 받은 뒤 사업연도가 끝난 달의 말일부터 3개월 안에 법인세를 신고한다.",
     canonicalHref: "/economics/business/corporate-governance-filings#trace",
   },
   "biz-gov-external-audit-trigger": {
@@ -44316,7 +44316,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "외부감사 대상 4개 중 2개 판정",
     aliases: ["External audit trigger two of four"],
     definition:
-      "주식회사가 직전 사업연도 말 자산 120억 원, 부채 70억 원, 매출 100억 원, 종업원 100명 가운데 두 개 이상을 넘거나 자산 또는 매출이 500억 원 이상이면 다음 해 외부감사 대상이 되는 판정입니다. 투자로 늘어난 현금도 자산에 들어갑니다.",
+      "주식회사의 직전 사업연도 말 자산 120억 원, 부채 70억 원, 매출 100억 원, 종업원 100명 기준 중 두 개 이상을 충족하면 다음 해 외부감사 대상이다. 자산이나 매출 중 하나라도 500억 원 이상이면 역시 대상이다. 투자로 받은 현금도 자산에 들어간다.",
     canonicalHref: "/economics/business/corporate-governance-filings#trace",
   },
   "biz-tax-filing-calendar": {
@@ -44326,7 +44326,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "법인 세금 달력",
     aliases: ["Corporate tax filing calendar"],
     definition:
-      "12월 결산 법인이 매달 10일 원천세, 분기마다 25일 부가가치세, 3월 31일 법인세, 4월 30일 법인지방소득세, 8월 31일 중간예납을 내는 한 해 일정입니다. 날짜마다 맡아 둔 돈인지 자기 세금인지가 다릅니다.",
+      "12월 결산 법인은 매달 10일에 원천세를, 분기마다 25일에 부가가치세를 낸다. 3월 31일은 법인세, 4월 30일은 법인지방소득세, 8월 31일은 중간예납 기한이다. 날짜에 따라 잠시 맡아 둔 돈과 회사 몫의 세금을 구분한다.",
     canonicalHref: "/economics/business/corporate-tax-calendar-credits#small-case",
   },
   "biz-tax-withholding-held-money": {
@@ -44336,7 +44336,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "직원 대신 떼어 맡아 둔 원천세",
     aliases: ["Withholding tax held for employees"],
     definition:
-      "회사가 직원 급여에서 근로소득세를 떼어 다음 달 10일에 내는 돈입니다. 회사 돈이 아니라 맡아 둔 돈이라 보관 기간을 짧게 두고, 직전 연도 상시고용 20명 이하만 승인을 받아 반기마다 모아 낼 수 있습니다.",
+      "회사는 직원 급여에서 근로소득세를 떼어 다음 달 10일에 낸다. 직원 대신 보관하는 돈이라 기간이 짧다. 직전 연도 상시고용이 20명 이하인 회사만 승인을 받아 반기마다 모아서 낼 수 있다.",
     canonicalHref: "/economics/business/corporate-tax-calendar-credits#why-two",
   },
   "biz-tax-interim-prepayment": {
@@ -44346,7 +44346,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "8월 법인세 중간예납",
     aliases: ["Corporate tax interim prepayment"],
     definition:
-      "사업연도 첫 6개월이 지난 날부터 2개월 안에 그해 법인세 일부를 미리 내는 제도입니다. 작년 세액 기준과 상반기 가결산 기준 가운데 고르며, 신설 법인 첫 해와 50만 원 미만 중소기업은 면제입니다.",
+      "사업연도 첫 6개월이 지난 날부터 2개월 안에 그해 법인세 일부를 미리 낸다. 작년 세액과 상반기 가결산 중에서 기준을 고른다. 신설 법인의 첫해와 직전 연도 기준 계산액이 50만 원 미만인 중소기업은 면제다.",
     canonicalHref: "/economics/business/corporate-tax-calendar-credits#why-two",
   },
   "biz-tax-research-lab-gateway": {
@@ -44356,7 +44356,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "연구소 인정이 여는 혜택 연쇄",
     aliases: ["Corporate research lab recognition chain"],
     definition:
-      "기업부설연구소 인정이 연구·인력개발비 세액공제, 벤처 확인 연구개발 유형, 전문연구요원 복무 연구기관 선정의 공통 조건이 되는 구조입니다. 인원·공간·겸직 금지 요건이 깨지면 뒤의 혜택이 함께 흔들립니다.",
+      "이 사례에서 연구·인력개발비 세액공제와 연구개발 유형 벤처 확인, 전문연구요원 복무 연구기관 선정에는 공통으로 기업부설연구소 인정이 필요하다. 인원이나 공간, 겸직 금지 요건을 지키지 못하면 관련 혜택도 잃을 수 있다.",
     canonicalHref: "/economics/business/corporate-tax-calendar-credits#why-two",
   },
   "biz-tax-rnd-credit-carryforward": {
@@ -44366,7 +44366,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "연구·인력개발비 세액공제와 이월",
     aliases: ["R&D tax credit and carryforward"],
     definition:
-      "연구전담요원 인건비 같은 연구비의 일정 비율(중소기업 일반 당기분 25%)을 법인세에서 빼고, 낼 세금보다 크면 남는 공제를 다음 해로 넘기는 계산입니다. 적자 해에는 당장 현금 효과가 없습니다.",
+      "연구전담요원 인건비 같은 연구비의 일정 비율을 법인세에서 뺀다. 중소기업의 일반 연구비를 당기분 방식으로 계산하면 25%다. 낼 세금보다 큰 부분은 다음 해로 넘긴다. 적자를 본 해에는 당장 현금이 늘지 않는다.",
     canonicalHref: "/economics/business/corporate-tax-calendar-credits#trace",
   },
   "biz-tax-startup-region-reduction": {
@@ -44376,7 +44376,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "창업중소기업 세액감면의 지역 구분",
     aliases: ["Startup tax reduction by region"],
     definition:
-      "대상 업종으로 창업한 중소기업이 처음 소득이 난 해부터 5년간 법인세를 줄이는 비율이 본점 지역과 청년 여부로 정해지는 규칙입니다. 2026년 이후 창업은 100%, 75%, 50%, 25%로 나뉘고 서울 과밀억제권역 일반 창업은 0%입니다.",
+      "대상 업종으로 창업한 중소기업은 처음 소득이 난 해부터 5년간 본점 지역과 청년 여부에 따라 법인세를 감면받는다. 2026년 이후 창업은 100%, 75%, 50%, 25%로 나뉜다. 서울 과밀억제권역에서 일반 창업을 하면 0%다.",
     canonicalHref: "/economics/business/corporate-tax-calendar-credits#trace",
   },
   "biz-tax-venture-confirmation-expiry": {
@@ -44386,7 +44386,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "벤처 확인 유형과 3년 유효기간",
     aliases: ["Venture confirmation types and expiry"],
     definition:
-      "투자, 연구개발, 혁신성장 유형 가운데 하나로 받는 벤처기업 확인이 3년간만 유효하다는 규칙입니다. 만료 뒤 재확인을 놓치면 창업벤처 감면 50%와 연구소 2명 인원 기준 같은 연결된 혜택이 함께 끊깁니다.",
+      "투자와 연구개발, 혁신성장 중 한 유형으로 받은 벤처기업 확인은 3년간 유효하다. 만료 뒤 재확인을 놓치면 창업벤처 감면 50%와 연구소 인원 기준 2명 등 관련 혜택도 끊긴다.",
     canonicalHref: "/economics/business/corporate-tax-calendar-credits#operations",
   },
   "first-token-wait-composition": {
@@ -94893,14 +94893,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "swaption-volatility-quote-type",
     relation: "produces",
     reason:
-      "스왑 연금계수을 적용한 결과가 스왑션 변동성 호가형의 다음 판단과 기록을 만듭니다.",
+      "스왑 연금계수로 금리 차이를 금액으로 바꾼 뒤 옵션 가격에 쓸 변동성의 단위와 모형을 확인한다.",
   },
   {
     from: "swaption-volatility-quote-type",
     to: "swaption-volatility-cube",
     relation: "constrains",
     reason:
-      "스왑션 변동성 호가형의 조건이 스왑션 변동성 큐브을 적용할 수 있는 범위와 한계를 정합니다.",
+      "호가 방식이 정한 단위와 모형에 맞춰 스왑션 변동성 큐브의 값을 읽고 빈칸을 보간한다.",
   },
   {
     from: "sales-practice-evidence",
@@ -94914,14 +94914,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "financial-record-access-control",
     relation: "produces",
     reason:
-      "파생상품 판매기록 계보을 적용한 결과가 금융 판매기록 열람 통제의 다음 판단과 기록을 만듭니다.",
+      "주문과 함께 묶어 둔 판매 자료에서 고객이 열람할 부분과 별도로 가릴 정보를 가려낸다.",
   },
   {
     from: "financial-record-access-control",
     to: "financial-record-retention-deletion-boundary",
     relation: "constrains",
     reason:
-      "금융 판매기록 열람 통제의 조건이 금융 기록 보존·파기 경계을 적용할 수 있는 범위와 한계를 정합니다.",
+      "열람 때 제공한 사본과 처리 이력에도 각각 보존 근거와 파기 기준을 적용한다.",
   },
   {
     from: "multi-asset-correlation-risk",
@@ -94935,14 +94935,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "option-dispersion-variance-spread",
     relation: "produces",
     reason:
-      "주가지수 내재 평균상관을 적용한 결과가 옵션 디스퍼전 분산 차이의 다음 판단과 기록을 만듭니다.",
+      "내재 평균상관을 이용해 종목별 분산을 평균한 값과 지수 분산 사이에 얼마나 차이가 나는지 계산한다.",
   },
   {
     from: "option-dispersion-variance-spread",
     to: "correlation-surface-term-strike",
     relation: "constrains",
     reason:
-      "옵션 디스퍼전 분산 차이의 조건이 상관 만기·행사가 표면을 적용할 수 있는 범위와 한계를 정합니다.",
+      "만기나 행사가가 바뀌면 내재 상관도 달라지므로 상관 표면에서 디스퍼전 거래에 쓴 옵션과 같은 조건을 찾는다.",
   },
   {
     from: "default-correlation",
@@ -94956,14 +94956,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "credit-base-correlation-quote",
     relation: "produces",
     reason:
-      "신용지수 트랜치 손실 배분을 적용한 결과가 신용 베이스 상관 호가의 다음 판단과 기록을 만듭니다.",
+      "트랜치가 맡은 손실 구간을 첫 손실부터 끝점까지 합쳐 각 구간의 시장가치에 맞는 베이스 상관을 찾는다.",
   },
   {
     from: "credit-base-correlation-quote",
     to: "cds-auction-final-price-settlement",
     relation: "constrains",
     reason:
-      "신용 베이스 상관 호가의 조건이 CDS 경매 최종가격 결제을 적용할 수 있는 범위와 한계를 정합니다.",
+      "베이스 상관은 구간별 가격을 평가할 때 쓰고 개별 CDS를 결제할 때는 경매 최종가격을 쓴다.",
   },
   {
     from: "futures-basis-convergence",
@@ -94977,35 +94977,35 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "commodity-location-basis",
     relation: "produces",
     reason:
-      "원자재 인도 품질 차등을 적용한 결과가 원자재 지역 베이시스의 다음 판단과 기록을 만듭니다.",
+      "계약에서 정한 품질별 조정액을 계산한 뒤 지역의 현금가격과 선물가격 차이를 별도로 구한다.",
   },
   {
     from: "commodity-location-basis",
     to: "commodity-shipping-certificate-delivery",
     relation: "constrains",
     reason:
-      "원자재 지역 베이시스의 조건이 원자재 선적증서 인도을 적용할 수 있는 범위와 한계를 정합니다.",
+      "지역의 가격 차이를 확인한 다음 실제 물품을 내줄 시설과 선적증서의 출고 조건을 대조한다.",
   },
   {
     from: "derivatives-sales-record-lineage",
     to: "derivatives-sequenced-audit-trail",
     relation: "extends",
     reason:
-      "파생상품 판매기록 계보의 기존 구분을 파생상품 순서 감사기록의 수치·계약·운영 판단으로 확장합니다.",
+      "판매 당시의 자료와 주문을 묶은 기록을 체결 시각과 대조해 사건이 벌어진 순서를 확인한다.",
   },
   {
     from: "derivatives-sequenced-audit-trail",
     to: "native-record-metadata-preservation",
     relation: "produces",
     reason:
-      "파생상품 순서 감사기록을 적용한 결과가 금융 원본 메타데이터 보존의 다음 판단과 기록을 만듭니다.",
+      "주문 순서를 재구성하려면 감사 기록의 시각을 원본 파일의 작성과 수정 시각에 대조해야 한다.",
   },
   {
     from: "native-record-metadata-preservation",
     to: "regulatory-legal-hold",
     relation: "constrains",
     reason:
-      "금융 원본 메타데이터 보존의 조건이 규제조사 법적 보류을 적용할 수 있는 범위와 한계를 정합니다.",
+      "원본 파일의 속성을 확인한 뒤 조사할 사람과 기간, 자료를 정해 해당 범위의 자동 삭제를 중지한다.",
   },
   {
     from: "derivatives-tax-timing",
@@ -95019,14 +95019,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "uk-corporate-derivative-accounting-link",
     relation: "produces",
     reason:
-      "Section 1256 연말 시가평가 장부을 적용한 결과가 영국 법인 파생손익 회계 연결의 다음 판단과 기록을 만듭니다.",
+      "미국 Section 1256 적격 계약의 연말 평가와 영국 법인의 회계 손익을 비교할 때는 먼저 계약의 범위와 납세자의 지위를 구분한다.",
   },
   {
     from: "uk-corporate-derivative-accounting-link",
     to: "tax-hedge-identification-boundary",
     relation: "constrains",
     reason:
-      "영국 법인 파생손익 회계 연결의 조건이 세법상 헤지 식별 경계을 적용할 수 있는 범위와 한계를 정합니다.",
+      "회계 장부에서 헤지로 지정한 거래라도 세법상 식별 시점과 요건은 관할에 따라 따로 확인한다.",
   },
   {
     from: "financial-product-claim-map",
@@ -95040,14 +95040,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "nonmonetary-trust-beneficiary-certificate",
     relation: "produces",
     reason:
-      "조각투자 증권성 실질판단을 적용한 결과가 비금전신탁 수익증권의 다음 판단과 기록을 만듭니다.",
+      "조각투자자의 실제 권리를 살펴 신탁 자산에서 생기는 현금을 배분받을 권리가 수익증권으로 표시됐는지 확인한다.",
   },
   {
     from: "nonmonetary-trust-beneficiary-certificate",
     to: "fractional-investment-issuance-distribution-separation",
     relation: "constrains",
     reason:
-      "비금전신탁 수익증권의 조건이 조각투자 발행·유통 분리을 적용할 수 있는 범위와 한계를 정합니다.",
+      "비금전신탁 수익증권을 발행하는 회사와 유통시장을 운영하는 회사의 역할을 구분한다.",
   },
   {
     from: "commons-self-governance",
@@ -95433,7 +95433,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "dispersion-vega-pnl-attribution",
     relation: "extends",
     reason:
-      "option-dispersion-variance-spread의 기존 구분을 디스퍼전 베가 손익귀속의 실제 장부와 절차로 확장합니다.",
+      "옵션 디스퍼전의 분산 차이가 실제 손익에 얼마나 반영됐는지 종목별 베가와 변동성 변화로 분석한다.",
   },
   {
     from: "dispersion-vega-pnl-attribution",
@@ -95454,7 +95454,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "credit-auction-net-open-interest",
     relation: "extends",
     reason:
-      "cds-auction-final-price-settlement의 기존 구분을 신용사건 경매 순잔량의 실제 장부와 절차로 확장합니다.",
+      "CDS 결제액을 정하는 최종가격이 신용사건 경매에서 순잔량을 처리하는 과정과 어떻게 이어지는지 확인한다.",
   },
   {
     from: "credit-auction-net-open-interest",
@@ -95475,7 +95475,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "wti-cushing-delivery-hub",
     relation: "extends",
     reason:
-      "commodity-delivery-grade-differential의 기존 구분을 WTI 쿠싱 인도 허브의 실제 장부와 절차로 확장합니다.",
+      "옥수수의 품질별 가격 조정을 확인한 뒤 서부텍사스산 원유의 인도 장소인 쿠싱에서 품질과 시설 요건을 살핀다.",
   },
   {
     from: "wti-cushing-delivery-hub",
@@ -95496,7 +95496,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "lme-metal-warrant",
     relation: "extends",
     reason:
-      "commodity-shipping-certificate-delivery의 기존 구분을 LME 금속 워런트의 실제 장부와 절차로 확장합니다.",
+      "곡물 선적증서와 런던금속거래소의 금속 워런트가 각각 어느 물품에 대한 어떤 권리를 나타내는지 비교한다.",
   },
   {
     from: "lme-metal-warrant",
@@ -98255,37 +98255,37 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "biz-gov-par-capital-vs-cash",
     to: "biz-gov-small-company-exemptions",
     relation: "constrains",
-    reason: "특례의 기준이 받은 투자 총액이 아니라 액면 기준 자본금이라서 큰 투자 뒤에도 특례가 유지될 수 있습니다.",
+    reason: "소규모 특례는 액면가로 계산한 자본금에 따라 적용한다. 그래서 투자금을 많이 받아도 특례가 유지될 수 있다.",
   },
   {
     from: "biz-gov-small-company-exemptions",
     to: "biz-gov-minutes-authority-chain",
     relation: "constrains",
-    reason: "이사가 1~2명이면 이사회 의사록이 아니라 주주총회 결의서가 사슬의 고리가 되므로 어떤 서류를 낼지가 바뀝니다.",
+    reason: "이사가 1~2명인 회사가 신주를 발행할 때는 이사회 의사록 대신 주주총회 결의서를 낸다.",
   },
   {
     from: "biz-gov-resolution-thresholds",
     to: "biz-gov-minutes-authority-chain",
     relation: "prerequisite",
-    reason: "결의서가 유효하려면 먼저 출석 기준과 전체 기준을 모두 넘었는지 세어야 합니다.",
+    reason: "결의서가 유효하려면 먼저 찬성표가 출석 기준과 전체 기준을 모두 충족하는지 세어야 한다.",
   },
   {
     from: "biz-gov-minutes-authority-chain",
     to: "biz-gov-change-registration-deadline",
     relation: "produces",
-    reason: "등기소는 말을 등기하지 않으므로 결의서와 납입 증명이 있어야 2주 안의 변경등기를 신청할 수 있습니다.",
+    reason: "등기소에 결의서와 납입 증명을 내야 2주 안에 변경등기를 신청할 수 있다.",
   },
   {
     from: "biz-gov-minutes-authority-chain",
     to: "biz-gov-corporate-seal-control",
     relation: "extends",
-    reason: "결의 뒤 대표이사가 서명할 때 찍는 도장과 그 증명서가 사슬의 마지막 확인 수단이라 보관과 승인을 나눕니다.",
+    reason: "대표이사가 결의 뒤 서명할 때 쓰는 도장과 그 증명서가 마지막 확인 수단이다. 그래서 보관과 승인을 나눈다.",
   },
   {
     from: "biz-gov-annual-close-approval",
     to: "biz-gov-external-audit-trigger",
     relation: "produces",
-    reason: "주주가 승인한 직전 사업연도 재무제표의 자산, 부채, 매출과 연말 직원 수가 다음 해 외부감사 판정의 입력이 됩니다.",
+    reason: "주주가 승인한 직전 사업연도 재무제표의 자산과 부채, 매출에 연말 직원 수를 더해 살펴보면 다음 해에 외부감사를 받아야 할지 알 수 있다.",
   },
   {
     from: "working-capital-gap",
@@ -98303,37 +98303,37 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "biz-tax-filing-calendar",
     to: "biz-tax-withholding-held-money",
     relation: "prerequisite",
-    reason: "달력의 매달 10일이 왜 그렇게 촘촘한지 보려면 먼저 어느 날짜에 무엇이 나가는지 알아야 합니다.",
+    reason: "왜 매달 10일마다 세금을 내는지 이해하려면 먼저 어떤 날에 무엇을 내는지 알아야 한다.",
   },
   {
     from: "biz-tax-filing-calendar",
     to: "biz-tax-interim-prepayment",
     relation: "prerequisite",
-    reason: "8월 선납은 3월 31일의 1년치 정산을 둘로 나눈 것이라 달력의 봄 정산이 먼저 서야 합니다.",
+    reason: "8월에 미리 내는 돈은 다음 해 3월 31일에 정산할 1년치 법인세의 일부다. 그래서 봄에 정산할 금액부터 파악한다.",
   },
   {
     from: "biz-tax-withholding-held-money",
     to: "biz-tax-interim-prepayment",
     relation: "contrasts",
-    reason: "원천세는 남의 돈을 맡았다 넘기는 일이고 중간예납은 회사 자신의 세금을 나눠 내는 일이라 늦을 때의 무게가 다릅니다.",
+    reason: "원천세는 남의 돈을 맡았다가 넘기는 일이고 중간예납은 회사 몫을 나눠 내는 일이다. 그래서 늦을 때의 책임이 다르다.",
   },
   {
     from: "biz-tax-research-lab-gateway",
     to: "biz-tax-rnd-credit-carryforward",
     relation: "prerequisite",
-    reason: "중소기업의 연구 인건비 공제는 인정된 연구 조직의 연구전담요원 비용에서 출발하므로 인정이 먼저입니다.",
+    reason: "중소기업의 연구 인건비 공제를 계산할 때는 인정받은 연구 조직의 연구전담요원 비용을 살핀다. 그러려면 연구 조직부터 인정받아야 한다.",
   },
   {
     from: "biz-tax-research-lab-gateway",
     to: "biz-tax-venture-confirmation-expiry",
     relation: "produces",
-    reason: "연구 조직 보유가 벤처 확인 연구개발 유형의 조건이라 연구소 인정이 확인의 길을 엽니다.",
+    reason: "연구개발 유형으로 벤처 확인을 받으려면 연구 조직이 필요하다. 연구소를 인정받으면 이 조건을 갖춘다.",
   },
   {
     from: "biz-tax-venture-confirmation-expiry",
     to: "biz-tax-startup-region-reduction",
     relation: "constrains",
-    reason: "지역 감면이 0%인 회사도 창업 3년 안 벤처 확인이면 50%를 받지만, 확인이 만료되면 그 과세연도부터 끊깁니다.",
+    reason: "지역 감면율이 0%인 회사도 창업 3년 안에 벤처 확인을 받으면 50%를 감면받는다. 확인이 만료돼 재확인을 놓치면 그 과세연도부터 감면이 끊긴다.",
   },
   {
     from: "biz-tips-matching-share-budget",

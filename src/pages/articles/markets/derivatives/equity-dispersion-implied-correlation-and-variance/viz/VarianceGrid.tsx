@@ -1,7 +1,7 @@
 /**
  * 두 종목 지수 분산을 2×2 칸으로 펼친 그림. 칸 (i, j) = 비중i × 비중j × 변동성i × 변동성j × 상관.
- * 대각선 두 칸은 각 종목 자신의 몫, 엇갈린 두 칸은 함께 움직임의 몫(교차항의 절반씩)입니다.
- * 칸을 채운 높이는 0.01을 가득으로 둔 같은 축입니다. 값을 모르는 칸(null)은 채우지 않고 점선으로 둡니다.
+ * 대각선 두 칸은 각 종목 자신의 몫, 엇갈린 두 칸은 함께 움직임의 몫(교차항의 절반씩)이다.
+ * 각 칸의 높이는 0.01일 때 가득 차도록 기준을 통일했다. 값을 모르는 칸(null)은 채우지 않고 점선으로 둔다.
  */
 export function VarianceGrid({
   diag,
@@ -59,7 +59,7 @@ export interface TotalSegment {
   color: string | null;
 }
 
-/** 분산 합계를 0~0.04 축 위의 쌓인 막대로 보여 줍니다. */
+/** 분산 합계를 0~0.04 축 위의 쌓인 막대로 보여 준다. */
 export function VarianceTotalBar({ segments }: { segments: readonly TotalSegment[] }) {
   const axis = 0.04;
   return (

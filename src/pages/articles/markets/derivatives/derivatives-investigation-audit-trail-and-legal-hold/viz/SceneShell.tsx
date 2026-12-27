@@ -10,7 +10,7 @@ export interface ShellScene {
   note: string;
 }
 
-/** 이 글의 장면형 Viz가 함께 쓰는 틀입니다. 그림도 모든 장면을 겹쳐 두어 장면마다 높이가 바뀌지 않습니다. */
+/** 이 글의 장면형 Viz가 함께 쓰는 틀이다. 그림도 모든 장면을 겹쳐 두어 장면마다 높이가 바뀌지 않는다. */
 export default function SceneShell({
   eyebrow,
   title,

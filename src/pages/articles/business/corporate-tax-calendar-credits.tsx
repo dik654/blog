@@ -4,7 +4,7 @@ import Field from "./corporate-tax-calendar-credits/Field";
 import Limits from "./corporate-tax-calendar-credits/Limits";
 
 /**
- * 법인 1년 세금 달력과 연구소 하나가 여는 것들
+ * 법인의 1년 세금 달력과 연구소 인정에 따른 공제·감면
  *
  * 근거: docs/company-operations-research-2026-12-12/03-corporate-tax-people.md 3절(세금 달력)·4절(세액공제·감면)·
  *       5절(인사·노무)·6절(인증)·7절(비용 통제)과 노트 끝 "확인 결과" 절. 2026년 법인세율은 같은 노트 2-3의 국세청 안내.

@@ -866,384 +866,384 @@ export const marketsArticles: Article[] = [
     },
   {
       slug: "swaption-annuity-volatility-quotes-and-cube",
-      title: "3개월×10년×+10bp를 찾는다: 스왑션 연금계수·호가형·큐브",
+      title: "3개월×10년×+10bp에서 스왑션 호가를 읽는 법",
       subcategory: "markets-derivatives",
       sections: [
     {
       "id": "overview",
-      "title": "1. 3개월 뒤 10년 스왑을 고르는 권리는 세 좌표로 가격을 찾습니다"
+      "title": "1. 3개월 뒤 시작할 10년 스왑의 선택권은 얼마일까?"
     },
     {
       "id": "black-box",
-      "title": "2. 곡선·연금계수·변동성 호가·보정의 네 칸을 엽니다"
+      "title": "2. 금리곡선과 연금계수, 변동성 호가를 모아 모형을 보정한다"
     },
     {
       "id": "case",
-      "title": "3. 10bp 차이는 명목 1억과 연금계수 8.5에서 85만 원입니다"
+      "title": "3. 금리 차이 10bp에 명목원금 1억 원과 연금계수 8.5를 곱하면 85만 원이다"
     },
     {
       "id": "picture",
-      "title": "4. 한 호가를 큐브 좌표에서 가격과 위험으로 바꿉니다"
+      "title": "4. 호가 하나에서 스왑션 가격과 민감도를 구한다"
     },
     {
       "id": "need",
-      "title": "5. normal 70bp와 lognormal 20%는 같은 숫자표에 넣을 수 없습니다"
+      "title": "5. 정규 변동성 70bp와 로그정규 변동성 20%는 어떻게 다를까?"
     },
     {
       "id": "names",
-      "title": "6. 스왑 연금계수·변동성 호가형·스왑션 큐브에 이름을 붙입니다"
+      "title": "6. 연금계수는 금액을, 호가 방식과 큐브는 변동성을 정하는 데 쓴다"
     },
     {
       "id": "mechanism",
-      "title": "7. 3개월×10년×+10bp 한 점을 평가 엔진에 넣습니다"
+      "title": "7. 3개월×10년×+10bp에서 찾은 변동성으로 프리미엄을 구한다"
     },
     {
       "id": "source",
-      "title": "8. CME 자료는 만기·테너·moneyness 호가에서 전체 표면을 만듭니다"
+      "title": "8. CME는 만기와 스왑 기간, 행사가별 호가로 빈칸을 채운다"
     },
     {
       "id": "comparison",
-      "title": "9. LSEG 큐브는 만기·스왑기간·행사가와 두 호가형을 함께 제공합니다"
+      "title": "9. LSEG는 세 축의 값과 변동성을 표시하는 두 방식을 제공한다"
     },
     {
       "id": "limits",
-      "title": "10. 매끈한 큐브가 거래 가능한 가격을 보장하지 않습니다"
+      "title": "10. 매끄러운 변동성 곡면에서도 실제 거래 가격은 달라질 수 있다"
     }
   ],
       component: () => import("@/pages/articles/markets/derivatives/swaption-annuity-volatility-quotes-and-cube"),
     },
   {
       slug: "derivatives-sales-records-access-retention-and-deletion",
-      title: "18분 녹취만으로는 부족하다: 판매 기록·열람·보존·파기",
+      title: "18분 녹취로 판매 과정을 어디까지 확인할 수 있을까?",
       subcategory: "markets-derivatives",
       sections: [
     {
       "id": "overview",
-      "title": "1. 18분 녹취가 있어도 누가 어떤 자료로 판단했는지는 비어 있을 수 있습니다"
+      "title": "1. 18분 녹취만 들으면 누가 어떤 자료로 판단했는지 놓칠 수 있다"
     },
     {
       "id": "black-box",
-      "title": "2. 판단 자료·통신·거래·보존 근거의 네 장부를 엽니다"
+      "title": "2. 판매 판단과 상담, 거래와 보존 근거를 나눠 기록한다"
     },
     {
       "id": "case",
-      "title": "3. 14시10분 자료와 14시32분 주문 사이의 22분을 잇습니다"
+      "title": "3. 14시 10분에 정보를 확인하고 14시 32분에 주문을 받기까지 22분"
     },
     {
       "id": "picture",
-      "title": "4. 고객 입력에서 열람과 파기까지 한 줄로 추적합니다"
+      "title": "4. 고객 정보를 받을 때부터 기록을 파기할 때까지"
     },
     {
       "id": "need",
-      "title": "5. 오래 보관할수록 증거는 늘지만 개인정보 피해도 커집니다"
+      "title": "5. 자료를 오래 보관할수록 유출 피해도 커질 수 있다"
     },
     {
       "id": "names",
-      "title": "6. 판매기록 계보·열람 통제·보존과 파기 경계에 이름을 붙입니다"
+      "title": "6. 판매 기록을 어떻게 연결하고 누가 열람하며 언제 파기할까?"
     },
     {
       "id": "mechanism",
-      "title": "7. 18분 녹취를 주문과 묶고 열람 요청에 답합니다"
+      "title": "7. 18분 녹취와 주문을 함께 찾아 열람 요청에 답한다"
     },
     {
       "id": "source",
-      "title": "8. 금융소비자보호법은 기록·변조 방지·열람을 한 조문에 둡니다"
+      "title": "8. 금융소비자보호법은 기록과 변조 방지, 열람을 어떻게 규정할까?"
     },
     {
       "id": "comparison",
-      "title": "9. 금융위원회 안내는 고난도 상품의 녹취와 숙려를 판매 흐름에 넣습니다"
+      "title": "9. 고난도 상품은 녹취 뒤 숙려기간을 거쳐 청약 의사를 재확인한다"
     },
     {
       "id": "limits",
-      "title": "10. 완전한 기록도 올바른 권유와 고객 이해를 자동 증명하지 않습니다"
+      "title": "10. 설명을 녹음해도 고객이 이해했는지는 따로 살펴야 한다"
     }
   ],
       component: () => import("@/pages/articles/markets/derivatives/derivatives-sales-records-access-retention-and-deletion"),
     },
   {
       slug: "equity-dispersion-implied-correlation-and-variance",
-      title: "20% 두 개가 지수 17.32%가 되는 이유: 디스퍼전·내재상관·분산",
+      title: "변동성 20%인 두 종목을 섞으면 왜 지수 변동성은 17.32%가 될까?",
       subcategory: "markets-derivatives",
       sections: [
     {
       "id": "overview",
-      "title": "1. 두 종목이 함께 움직일수록 지수의 흔들림도 커집니다"
+      "title": "1. 두 종목이 같은 방향으로 움직일수록 지수 변동성이 커진다"
     },
     {
       "id": "black-box",
-      "title": "2. 종목의 흔들림·함께 움직임·지수 가중치·옵션 장부를 나눕니다"
+      "title": "2. 지수 변동성을 구할 때 비중과 변동성, 상관이 필요한 이유"
     },
     {
       "id": "case",
-      "title": "3. 상관 0이면 14.14%, 0.5이면 17.32%입니다"
+      "title": "3. 상관이 0이면 약 14.14%, 0.5면 약 17.32%가 된다"
     },
     {
       "id": "picture",
-      "title": "4. 두 종목의 화살표가 지수 한 칸으로 모이는 모습을 그립니다"
+      "title": "4. 두 화살표 사이의 각이 좁아지면 지수 화살표가 길어진다"
     },
     {
       "id": "need",
-      "title": "5. 0.04와 0.03의 차이가 그대로 수익이 되지는 않습니다"
+      "title": "5. 분산 0.04와 0.03의 차이를 그대로 수익으로 볼 수 있을까?"
     },
     {
       "id": "names",
-      "title": "6. 내재 평균상관·분산 디스퍼전·상관 표면에 이름을 붙입니다"
+      "title": "6. 옵션 가격에서 내재 평균상관을 구하고 분산 차이를 읽는다"
     },
     {
       "id": "mechanism",
-      "title": "7. 20% 두 개와 지수 17.32%를 실제 거래 장부로 옮깁니다"
+      "title": "7. 종목 변동성 20%와 지수 변동성 17.32%에서 상관을 거꾸로 구한다"
     },
     {
       "id": "source",
-      "title": "8. Cboe 식은 지수 분산에서 개별 분산을 빼 상관을 거꾸로 풉니다"
+      "title": "8. Cboe는 지수 분산에서 어떤 값을 빼고 무엇으로 나눌까?"
     },
     {
       "id": "comparison",
-      "title": "9. Cboe는 디스퍼전을 구성 종목 분산과 포트폴리오 분산의 차이로 설명합니다"
+      "title": "9. Cboe가 설명하는 분산 차이와 실제 거래 손익은 어떻게 다를까?"
     },
     {
       "id": "limits",
-      "title": "10. 하나의 평균상관은 위기 때의 꼬리 동조화를 숨길 수 있습니다"
+      "title": "10. 시장이 급락할 때는 평균보다 더 강하게 함께 움직일 수 있다"
     }
   ],
       component: () => import("@/pages/articles/markets/derivatives/equity-dispersion-implied-correlation-and-variance"),
     },
   {
       slug: "credit-tranche-base-correlation-and-default-auction",
-      title: "손실 7이 어느 구간을 지우는가: 신용 트랜치·베이스 상관·부도 경매",
+      title: "손실 7을 나눠 맡는 신용 트랜치와 부도 뒤 경매 결제",
       subcategory: "markets-derivatives",
       sections: [
     {
       "id": "overview",
-      "title": "1. 포트폴리오 손실 7은 앞의 두 구간을 모두 지웁니다"
+      "title": "1. 손실 7이 나면 앞의 두 구간이 전액을 부담한다"
     },
     {
       "id": "black-box",
-      "title": "2. 회사별 부도·포트폴리오 손실·계약 구간·결제 가격을 나눕니다"
+      "title": "2. 부도 뒤 손실 배분과 경매 결제는 어떻게 다를까?"
     },
     {
       "id": "case",
-      "title": "3. 손실 7이면 0~3은 3, 3~7은 4, 7~10은 0을 냅니다"
+      "title": "3. 손실 7을 나누면 0~3은 3, 3~7은 4, 7~10은 0을 부담한다"
     },
     {
       "id": "picture",
-      "title": "4. 손실 물이 낮은 구간부터 차오르고 경매 가격으로 현금이 됩니다"
+      "title": "4. 포트폴리오는 구간별로 손실을 나누고 개별 계약은 경매 가격으로 결제한다"
     },
     {
       "id": "need",
-      "title": "5. 평균 부도확률만으로 위 구간의 위험을 계산할 수 없습니다"
+      "title": "5. 상위 구간에서는 여러 회사가 동시에 부도날 가능성이 중요하다"
     },
     {
       "id": "names",
-      "title": "6. 손실 트랜치·베이스 상관·CDS 경매 최종가격에 이름을 붙입니다"
+      "title": "6. 트랜치와 베이스 상관, 경매 최종가격은 어디에 쓸까?"
     },
     {
       "id": "mechanism",
-      "title": "7. 손실 7과 최종가격 35를 계약 장부 끝까지 따라갑니다"
+      "title": "7. 손실 7과 최종가격 35를 각각 어느 계약에 기록할까?"
     },
     {
       "id": "source",
-      "title": "8. BIS는 베이스 상관을 0부터 각 끝점까지의 가격 맞춤값으로 설명합니다"
+      "title": "8. BIS는 손실 0부터 끝점까지의 가격을 맞추는 베이스 상관을 설명한다"
     },
     {
       "id": "comparison",
-      "title": "9. ISDA 절차는 신용사건 판단과 경매 결제를 표준 흐름으로 묶습니다"
+      "title": "9. ISDA는 신용사건 판단과 경매 결제를 표준 계약에 어떻게 반영했을까?"
     },
     {
       "id": "limits",
-      "title": "10. 베이스 상관 곡선은 일관된 공동부도 확률표가 아닙니다"
+      "title": "10. 베이스 상관이 알려 주지 않는 공동부도 확률"
     }
   ],
       component: () => import("@/pages/articles/markets/derivatives/credit-tranche-base-correlation-and-default-auction"),
     },
   {
       slug: "commodity-grades-location-basis-and-physical-delivery",
-      title: "옥수수 5,000부셸이 실제로 움직이는 법: 품질·지역 베이시스·실물인도",
+      title: "옥수수 5,000부셸을 인도할 때 품질과 장소가 가격에 미치는 영향",
       subcategory: "markets-derivatives",
       sections: [
     {
       "id": "overview",
-      "title": "1. 같은 옥수수도 품질과 장소가 다르면 인도 가격이 달라집니다"
+      "title": "1. 같은 옥수수도 품질과 인도 장소에 따라 가격이 달라진다"
     },
     {
       "id": "black-box",
-      "title": "2. 현물 장소·품질 검사·인도 증서·선물 장부를 나눕니다"
+      "title": "2. 곡물의 품질과 보관 장소, 선적증서와 대금을 확인한다"
     },
     {
       "id": "case",
-      "title": "3. 5달러−4센트+6.25센트는 5.0225달러입니다"
+      "title": "3. 부셸당 5달러에서 4센트를 빼고 6.25센트를 더하면 5.0225달러다"
     },
     {
       "id": "picture",
-      "title": "4. 밭의 곡물이 검사와 증서를 거쳐 계약 인도가 됩니다"
+      "title": "4. 곡물을 검사하고 증서를 넘긴 뒤 출고를 요청한다"
     },
     {
       "id": "need",
-      "title": "5. 지역 현금가격 4.70달러와 선물 5달러의 차이도 따로 봅니다"
+      "title": "5. 지역 현금가격 4.70달러와 선물가격 5달러의 차이는 무엇일까?"
     },
     {
       "id": "names",
-      "title": "6. 품질 차등·지역 베이시스·선적증서에 이름을 붙입니다"
+      "title": "6. 품질 차등과 지역 베이시스, 선적증서는 어디에 쓸까?"
     },
     {
       "id": "mechanism",
-      "title": "7. 5,000부셸의 검사에서 112.50달러 조정까지 따라갑니다"
+      "title": "7. 5,000부셸 계약의 조정액 112.50달러를 어떻게 확인할까?"
     },
     {
       "id": "source",
-      "title": "8. CBOT 옥수수 규칙은 등급·지역·인도 장소를 따로 적습니다"
+      "title": "8. CBOT 규정에서 등급과 월물, 인도 지역을 확인한다"
     },
     {
       "id": "comparison",
-      "title": "9. CME는 선적증서를 승인 시설의 인도 약속으로 설명합니다"
+      "title": "9. CME가 설명하는 선적증서는 승인 시설의 인도 약속이다"
     },
     {
       "id": "limits",
-      "title": "10. 선물 인도가 지역 현물 위험과 물류 차질을 모두 없애지는 않습니다"
+      "title": "10. 선물로 헤지해도 지역 가격 변동과 물류 차질은 남는다"
     }
   ],
       component: () => import("@/pages/articles/markets/derivatives/commodity-grades-location-basis-and-physical-delivery"),
     },
   {
       slug: "derivatives-investigation-audit-trail-and-legal-hold",
-      title: "0.5초 주문을 다시 재생한다: 파생상품 조사·감사기록·법적 보류",
+      title: "0.5초 안에 바뀐 주문을 감사 기록에서 다시 읽는 법",
       subcategory: "markets-derivatives",
       sections: [
     {
       "id": "overview",
-      "title": "1. 0.5초 동안 바뀐 주문은 한 줄의 체결 기록만으로 설명할 수 없습니다"
+      "title": "1. 0.5초 사이에 바뀐 주문을 마지막 상태만 보고 알 수 있을까?"
     },
     {
       "id": "black-box",
-      "title": "2. 거래소 사건·사내 통신·신원 연결·보존 명령을 나눕니다"
+      "title": "2. 주문 기록과 대화, 계정 정보를 대조하고 보존 범위를 정한다"
     },
     {
       "id": "case",
-      "title": "3. .100→.350→.600의 0.5초와 10초 전 대화를 한 사건으로 묶습니다"
+      "title": "3. .100→.350→.600으로 이어진 0.5초와 약 10초 전 대화"
     },
     {
       "id": "picture",
-      "title": "4. 흩어진 기록을 시간순 사건표와 원본 꾸러미로 모읍니다"
+      "title": "4. 원본 자료를 보존하고 시간순으로 사건을 정리한다"
     },
     {
       "id": "need",
-      "title": "5. 화면 캡처는 원본의 검색값과 수정 이력을 잃을 수 있습니다"
+      "title": "5. 화면을 캡처하면 어떤 정보가 빠질까?"
     },
     {
       "id": "names",
-      "title": "6. 순서가 보장된 감사기록·원본 메타데이터 보존·법적 보류에 이름을 붙입니다"
+      "title": "6. 감사 기록과 원본 메타데이터를 남기고 필요한 자료의 파기를 보류한다"
     },
     {
       "id": "mechanism",
-      "title": "7. 0.5초 주문과 10초 전 대화를 재현 가능한 조사 꾸러미로 만듭니다"
+      "title": "7. 주문이 바뀐 0.5초와 약 10초 전 대화를 어떻게 대조할까?"
     },
     {
       "id": "source",
-      "title": "8. CFTC 집행 매뉴얼은 원본 형식과 통신·오디오 자료를 조사 입력으로 봅니다"
+      "title": "8. CFTC는 조사할 때 어떤 전자 자료를 요구할까?"
     },
     {
       "id": "comparison",
-      "title": "9. EU MiFIR는 주문 특성과 그 결과 거래의 연결을 보존하도록 합니다"
+      "title": "9. EU 금융상품시장규정(MiFIR)은 주문과 체결 기록을 어떻게 연결할까?"
     },
     {
       "id": "limits",
-      "title": "10. 완전한 시간표도 거래 의도를 자동으로 증명하지 않습니다"
+      "title": "10. 사건 순서를 알아도 주문 의도는 따로 확인해야 한다"
     }
   ],
       component: () => import("@/pages/articles/markets/derivatives/derivatives-investigation-audit-trail-and-legal-hold"),
     },
   {
       slug: "us-uk-derivatives-tax-mark-to-market-and-accounting-link",
-      title: "같은 이익 10을 두 장부로 읽기: 미국 연말평가와 영국 법인 회계 연결",
+      title: "이익 10을 미국 개인과 영국 법인의 세무 장부에 적는 법",
       subcategory: "markets-derivatives",
       sections: [
     {
       "id": "overview",
-      "title": "1. 같은 이익 10도 미국 개인과 영국 법인의 세금 장부에 다르게 들어갑니다"
+      "title": "1. 같은 이익 10도 미국 개인과 영국 법인은 다르게 기록한다"
     },
     {
       "id": "black-box",
-      "title": "2. 계약 분류·연말 평가·헤지 식별·회계 연결을 나눕니다"
+      "title": "2. 계약의 범위와 손익을 인식하는 시점부터 확인한다"
     },
     {
       "id": "case",
-      "title": "3. 미국의 10은 6과 4로 갈리지만 영국의 10은 회계 장부에서 출발합니다"
+      "title": "3. 미국 사례는 이익 10을 6과 4로 나누고 영국 사례는 회계이익 10에서 시작한다"
     },
     {
       "id": "picture",
-      "title": "4. 거래 한 건이 두 나라의 서로 다른 장부 칸으로 들어갑니다"
+      "title": "4. 한 거래가 두 나라의 신고 자료에 어떻게 반영될까?"
     },
     {
       "id": "need",
-      "title": "5. 경제적으로 헤지됐다는 사실만으로 세금 시점이 맞춰지지 않습니다"
+      "title": "5. 위험을 헤지해도 손익을 인식하는 해가 다를 수 있다"
     },
     {
       "id": "names",
-      "title": "6. 연말 시가평가 장부·회계 손익 연결·세법상 헤지 식별에 이름을 붙입니다"
+      "title": "6. 연말 시가평가와 회계 손익, 세법상 헤지 식별을 구분한다"
     },
     {
       "id": "mechanism",
-      "title": "7. 이익 10을 계약 식별자에서 신고 근거까지 따라갑니다"
+      "title": "7. 이익 10을 어떤 계약에서 얻었는지 신고 자료에서 확인한다"
     },
     {
       "id": "source",
-      "title": "8. IRS Form 6781은 연말 평가와 60·40 분류, 헤지 예외를 한 양식에 둡니다"
+      "title": "8. 미국 IRS의 Form 6781은 연말 평가와 60·40 분류, 헤지 예외를 다룬다"
     },
     {
       "id": "comparison",
-      "title": "9. HMRC는 영국 법인의 파생 손익을 회계 처리와 연결합니다"
+      "title": "9. 영국 HMRC는 법인의 파생계약 손익을 회계 처리와 연결한다"
     },
     {
       "id": "limits",
-      "title": "10. 국가별 표 한 장은 조약·법인 구조·연도 변경을 담지 못합니다"
+      "title": "10. 납세자와 조세조약, 거래연도에 따라 달라지는 조건"
     }
   ],
       component: () => import("@/pages/articles/markets/derivatives/us-uk-derivatives-tax-mark-to-market-and-accounting-link"),
     },
   {
       slug: "fractional-investment-trust-beneficiary-certificates",
-      title: "건물 10억보다 좌당 8만5천 원을 먼저 본다: 조각투자·신탁 수익증권",
+      title: "감정가 10억 원인 건물의 임대료가 좌당 8만 5천 원이 되기까지",
       subcategory: "markets-derivatives",
       sections: [
     {
       "id": "overview",
-      "title": "1. 건물값 10억 원보다 투자자에게 돌아오는 8,500만 원의 길이 먼저입니다"
+      "title": "1. 감정가 10억 원인 건물에서 나눌 현금 8,500만 원은 어떻게 구할까?"
     },
     {
       "id": "black-box",
-      "title": "2. 원자산·신탁 장부·발행회사·유통시장을 나눕니다"
+      "title": "2. 원자산과 신탁 장부, 발행회사와 유통시장은 어떤 관계일까?"
     },
     {
       "id": "case",
-      "title": "3. 1억 원에서 1,500만 원을 빼면 좌당 8만5천 원입니다"
+      "title": "3. 수입 1억 원에서 비용 1,500만 원을 빼고 나누면 좌당 8만 5천 원이다"
     },
     {
       "id": "picture",
-      "title": "4. 임차인의 월세가 신탁 계좌와 비용을 거쳐 투자자에게 옵니다"
+      "title": "4. 임차인이 낸 월세가 신탁 계좌를 거쳐 수익자에게 가는 과정"
     },
     {
       "id": "need",
-      "title": "5. ‘부동산 한 조각’이라는 말은 투자자가 가진 법적 권리를 충분히 말하지 못합니다"
+      "title": "5. ‘부동산 한 조각’을 사면 어떤 권리를 얻을까?"
     },
     {
       "id": "names",
-      "title": "6. 증권성 실질판단·비금전신탁 수익증권·발행과 유통 분리에 이름을 붙입니다"
+      "title": "6. 증권 여부를 판단하고 발행과 유통을 나누는 이유"
     },
     {
       "id": "mechanism",
-      "title": "7. 좌당 8만5천 원을 임대차계약에서 투자자 통장까지 따라갑니다"
+      "title": "7. 좌당 8만 5천 원을 임대차계약과 신탁 장부에서 확인한다"
     },
     {
       "id": "source",
-      "title": "8. 금융위원회 지침은 조각투자의 이름보다 실제 권리와 운영 구조를 봅니다"
+      "title": "8. 금융위원회는 조각투자의 실제 권리와 운영 구조를 살핀다"
     },
     {
       "id": "comparison",
-      "title": "9. 2026년 예비인가는 신탁 수익증권 유통시장과 투자계약증권을 구분합니다"
+      "title": "9. 2026년 예비인가에서 신탁 수익증권과 투자계약증권은 어떻게 달랐을까?"
     },
     {
       "id": "limits",
-      "title": "10. 신탁과 거래소가 있어도 공실·평가·매도 위험은 남습니다"
+      "title": "10. 공실이 생기거나 매수자가 없으면 신탁과 거래소가 있어도 손실을 볼 수 있다"
     }
   ],
       component: () => import("@/pages/articles/markets/derivatives/fractional-investment-trust-beneficiary-certificates"),

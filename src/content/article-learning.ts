@@ -256805,31 +256805,31 @@ export const ARTICLE_LEARNING: Readonly<
   "markets/swaption-annuity-volatility-quotes-and-cube": {
     entryLevel: false,
     entryNote:
-      "3개월 뒤 시작하는 10년 스왑에서 선도금리 4.00%, 행사가 4.10%, 명목 1억, 연금계수 8.5를 쓰는 사례에서 시작합니다.",
+      "3개월 뒤 시작하는 10년 스왑의 선도금리와 행사가를 각각 4.00%, 4.10%로 놓고 명목원금 1억 원과 연금계수 8.5를 적용한다.",
     coreIdea:
-      "스왑션 평가는 곡선에서 선도스왑금리와 연금계수를 만든 뒤 옵션 만기·기초 스왑 만기·행사가의 큐브 좌표에서 단위와 모형이 명시된 변동성을 찾아 보정·보간하고 가격과 민감도를 시장 호가에 검증하는 과정입니다.",
+      "금리곡선에서 선도금리와 연금계수를 구한 뒤 옵션 만기, 스왑 기간, 행사가에 맞는 변동성을 큐브에서 찾는다. 호가의 단위와 모형을 확인하고 보정과 보간을 거친 뒤 계산한 가격과 민감도를 시장 호가와 비교한다.",
     assumedKnowledge: [
       {
         id: "swaption-and-swap-curve",
-        role: "이번 글의 수치·계약·운영 판단에 필요한 선수 개념입니다.",
+        role: "계산과 계약 조건, 거래 후 절차를 이해하는 데 필요한 개념을 먼저 확인한다.",
       },
       {
         id: "implied-volatility-surface",
-        role: "이번 글의 수치·계약·운영 판단에 필요한 선수 개념입니다.",
+        role: "계산과 계약 조건, 거래 후 절차를 이해하는 데 필요한 개념을 먼저 확인한다.",
       },
     ],
     introducedHere: [
       {
         id: "swap-annuity-present-value",
-        role: "스왑 연금계수을 본문의 숫자 사례와 공식 자료에 연결합니다.",
+        role: "금리 차이를 돈으로 바꿀 때 쓰는 스왑 연금계수를 계산 사례와 시장 자료에서 확인한다.",
       },
       {
         id: "swaption-volatility-quote-type",
-        role: "스왑션 변동성 호가형을 본문의 숫자 사례와 공식 자료에 연결합니다.",
+        role: "가격식에 넣을 변동성이 어느 모형과 단위에 따른 호가인지 가린다.",
       },
       {
         id: "swaption-volatility-cube",
-        role: "스왑션 변동성 큐브을 본문의 숫자 사례와 공식 자료에 연결합니다.",
+        role: "스왑션 변동성 큐브의 세 좌표를 찾고 실제 호가가 없는 지점을 채우는 과정을 설명한다.",
       },
     ],
     conceptExplanations: [
@@ -256837,59 +256837,59 @@ export const ARTICLE_LEARNING: Readonly<
         id: "swap-annuity-present-value",
         sectionId: "names",
         intuition:
-          "스왑 연금계수이 사례에서 맡는 일을 숫자와 실제 행동으로 구분합니다.",
+          "고정 지급액의 현재가치를 합한 연금계수를 이용해 금리 차이를 스왑 가치로 바꾼다.",
         workedExample:
-          "10bp×1억×8.5=85만 원으로 금리 차이를 가치 단위로 바꿉니다.",
-        boundary: "스왑션의 시간가치나 옵션 프리미엄 자체가 아닙니다.",
+          "10bp×1억×8.5=85만 원은 금리 차이로 생기는 스왑 가치의 차이다.",
+        boundary: "스왑션의 시간가치나 옵션 프리미엄 자체가 아니다.",
       },
       {
         id: "swaption-volatility-quote-type",
         sectionId: "names",
         intuition:
-          "스왑션 변동성 호가형이 사례에서 맡는 일을 숫자와 실제 행동으로 구분합니다.",
+          "정규 변동성은 금리 변화 폭으로, 로그정규 변동성은 금리의 비율 변화로 표시한다.",
         workedExample:
-          "normal 70bp와 lognormal 20%를 서로 다른 입력으로 기록합니다.",
-        boundary: "숫자만 떼어 다른 가격식에 넣을 수 없습니다.",
+          "normal 70bp와 lognormal 20%를 서로 다른 입력으로 기록한다.",
+        boundary: "숫자만 떼어 다른 가격식에 넣을 수 없다.",
       },
       {
         id: "swaption-volatility-cube",
         sectionId: "names",
         intuition:
-          "스왑션 변동성 큐브이 사례에서 맡는 일을 숫자와 실제 행동으로 구분합니다.",
-        workedExample: "3개월×10년×+10bp 좌표의 변동성을 찾습니다.",
+          "옵션 만기와 스왑 기간, 행사가가 만나는 지점에서 내재변동성을 찾는다.",
+        workedExample: "3개월×10년×+10bp 좌표의 변동성을 찾는다.",
         boundary:
-          "호가가 없는 좌표는 직접 관측값이 아니라 모형 결과일 수 있습니다.",
+          "호가가 없는 좌표는 직접 관측값이 아니라 모형 결과일 수 있다.",
       },
     ],
     conceptStages: [
       {
         label: "1단계 · 선수 개념",
         relation:
-          "기존 정본의 가격·계약·운영 구분을 이번 판단의 출발점으로 씁니다.",
+          "앞서 구분한 가격과 계약 조건, 처리 절차를 이번 사례에 적용한다.",
         concepts: ["swaption-and-swap-curve", "implied-volatility-surface"],
       },
       {
         label: "2단계 · 스왑 연금계수",
-        relation: "사례의 숫자를 첫 업무 판단으로 바꿉니다.",
+        relation: "사례에 주어진 숫자로 첫 단계에서 필요한 조치를 판단한다.",
         concepts: ["swap-annuity-present-value"],
       },
       {
         label: "3단계 · 스왑션 변동성 호가형",
-        relation: "첫 판단의 결과를 다음 계약·운영 통제로 잇습니다.",
+        relation: "앞서 확인한 결과를 토대로 다음 계약 조건과 처리 절차를 살핀다.",
         concepts: ["swaption-volatility-quote-type"],
       },
       {
         label: "4단계 · 스왑션 변동성 큐브",
-        relation: "전체 판단의 적용 범위와 남는 위험을 검사합니다.",
+        relation: "앞에서 내린 결론을 어디까지 적용할 수 있고 어떤 위험이 남는지 검토한다.",
         concepts: ["swaption-volatility-cube"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "핵심 숫자 사례의 입력·단위·계산 순서를 설명하세요.",
+        question: "핵심 예시에서 어떤 숫자와 단위를 쓰고 어떤 순서로 계산할까?",
         answerChecklist: [
-          "10bp=0.001에 명목 1억과 연금계수 8.5를 곱해 기초 스왑 금리 차이 가치 85만 원을 계산합니다.",
+          "10bp=0.001에 명목원금 1억 원과 연금계수 8.5를 곱하면 기초 스왑의 가치 차이는 85만 원이다.",
           "입력과 단위",
           "계산 뒤 행동",
         ],
@@ -256898,11 +256898,11 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "스왑 연금계수의 뜻과 사례에서 맡는 역할을 설명하세요.",
+        question: "스왑 연금계수로 금리 차이를 금액으로 바꾸려면 어떻게 계산할까?",
         answerChecklist: [
           "스왑 연금계수",
-          "10bp×1억×8.5=85만 원으로 금리 차이를 가치 단위로 바꿉니다.",
-          "스왑션의 시간가치나 옵션 프리미엄 자체가 아닙니다.",
+          "10bp×1억×8.5=85만 원은 금리 차이로 생기는 스왑 가치의 차이다.",
+          "스왑션의 시간가치나 옵션 프리미엄 자체가 아니다.",
         ],
         requiredConcepts: ["swap-annuity-present-value"],
         sectionId: "names",
@@ -256910,32 +256910,32 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "스왑션 변동성 호가형의 뜻과 사례에서 맡는 역할을 설명하세요.",
+          "스왑션 변동성의 호가 방식에 따라 가격식이 달라지는 이유는 무엇일까?",
         answerChecklist: [
           "스왑션 변동성 호가형",
-          "normal 70bp와 lognormal 20%를 서로 다른 입력으로 기록합니다.",
-          "숫자만 떼어 다른 가격식에 넣을 수 없습니다.",
+          "normal 70bp와 lognormal 20%를 서로 다른 입력으로 기록한다.",
+          "숫자만 떼어 다른 가격식에 넣을 수 없다.",
         ],
         requiredConcepts: ["swaption-volatility-quote-type"],
         sectionId: "mechanism",
       },
       {
         level: "basic",
-        question: "스왑션 변동성 큐브의 뜻과 사례에서 맡는 역할을 설명하세요.",
+        question: "스왑션 변동성 큐브는 어떤 자료이며 사례에서는 어디를 읽어야 할까?",
         answerChecklist: [
           "스왑션 변동성 큐브",
-          "3개월×10년×+10bp 좌표의 변동성을 찾습니다.",
-          "호가가 없는 좌표는 직접 관측값이 아니라 모형 결과일 수 있습니다.",
+          "3개월×10년×+10bp 좌표의 변동성을 찾는다.",
+          "호가가 없는 좌표는 직접 관측값이 아니라 모형 결과일 수 있다.",
         ],
         requiredConcepts: ["swaption-volatility-cube"],
         sectionId: "mechanism",
       },
       {
         level: "basic",
-        question: "첫 공식 자료가 직접 정하거나 설명하는 범위를 말하세요.",
+        question: "첫 공식 자료가 직접 정하거나 설명하는 범위는 어디까지일까?",
         answerChecklist: [
           "CME Group 스왑션 평가 방법",
-          "만기·tenor·moneyness 호가와 곡선·보정의 평가 순서를 확인합니다.",
+          "옵션 만기와 스왑 기간, 행사가별 호가와 금리곡선을 이용해 모형을 보정하고 가격을 구하는 순서를 다룬다.",
           "적용 범위와 확인 시점",
         ],
         requiredConcepts: ["swap-annuity-present-value"],
@@ -256944,10 +256944,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "두 번째 공식 자료가 첫 자료와 다른 업무를 맡는 이유를 설명하세요.",
+          "두 번째 공식 자료는 첫 자료와 달리 어떤 업무에 쓰일까?",
         answerChecklist: [
           "LSEG 스왑션 변동성 큐브",
-          "큐브의 세 축과 normal Bachelier·Black 호가형을 확인합니다.",
+          "큐브의 세 축과 정규 바슐리에 방식, 블랙 방식의 호가를 구분한다.",
           "두 자료의 목적 차이",
         ],
         requiredConcepts: ["swaption-volatility-cube"],
@@ -256955,7 +256955,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "사례의 입력 하나를 바꿔 결과와 통제 행동을 다시 판단하세요.",
+        question: "사례의 조건 하나를 바꾸면 결과와 필요한 조치가 어떻게 달라질까?",
         answerChecklist: ["바꾼 입력", "재계산", "행동 변화"],
         requiredConcepts: [
           "swap-annuity-present-value",
@@ -256967,7 +256967,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "첫 공식 자료를 다른 상품·고객·계약에 적용할 때 남는 반례를 설명하세요.",
+          "첫 자료를 다른 상품이나 고객, 계약에 그대로 적용하기 어려운 사례는 무엇일까?",
         answerChecklist: ["원문 범위", "다른 사실관계", "반례"],
         requiredConcepts: [
           "swap-annuity-present-value",
@@ -256979,7 +256979,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 공식 자료를 하나의 기준으로 합치면 놓치는 조건을 설명하세요.",
+          "두 공식 자료를 한 기준으로 합치면 어떤 조건을 놓칠까?",
         answerChecklist: ["기관 목적", "계약 또는 관할 범위", "확인 시점"],
         requiredConcepts: [
           "swap-annuity-present-value",
@@ -256991,8 +256991,8 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "기존 정본과 이 글의 책임이 갈리는 지점을 숫자·계약·운영으로 설명하세요.",
-        answerChecklist: ["기존 정본", "새 글 범위", "책임 경계"],
+          "앞 글과 이 글은 숫자와 계약 조건, 처리 절차 중 어디까지 다룰까?",
+        answerChecklist: ["앞 글에서 확인한 내용", "이 글에서 다루는 범위", "책임 경계"],
         requiredConcepts: [
           "swap-annuity-present-value",
           "swaption-volatility-quote-type",
@@ -257006,30 +257006,30 @@ export const ARTICLE_LEARNING: Readonly<
         title: "CME Group 스왑션 평가 방법",
         href: "https://www.cmegroup.com/trading/interest-rates/files/cme-sofr-discounting-and-pa-transition-whitepaper.pdf",
         problem:
-          "본문의 계산·계약·운영 판단 가운데 공식 자료가 직접 정하거나 설명한 범위를 확인합니다.",
+          "계산 방법과 계약 조건, 처리 절차 중 공식 자료가 직접 정하거나 설명한 범위를 확인한다.",
         contribution:
-          "만기·tenor·moneyness 호가와 곡선·보정의 평가 순서를 확인합니다.",
+          "옵션 만기와 스왑 기간, 행사가별 호가와 금리곡선을 이용해 모형을 보정하고 가격을 구하는 순서를 다룬다.",
         assumptions:
-          "본문의 숫자는 설명용이며 자료의 상품·회사·관할·시행시점과 구분합니다.",
+          "예시로 정한 수치와 공식 자료가 적용되는 상품, 회사, 관할과 시행 시점을 구분한다.",
         evidenceScope:
-          "인용한 거래소·감독기관·국제기준 문서가 직접 다룬 범위입니다.",
+          "인용한 거래소와 감독기관의 문서, 국제 기준에서 직접 다룬 범위다.",
         notClaim:
-          "이 자료 하나가 다른 국가·계약과 개별 거래의 가격·승인·분쟁 결론을 자동으로 정하지 않습니다.",
+          "이 자료 하나로 다른 나라의 계약 조건이나 개별 거래의 가격, 승인 여부와 분쟁 결과를 판단할 수 없다.",
         sectionId: "source",
       },
       {
         title: "LSEG 스왑션 변동성 큐브",
         href: "https://www.lseg.com/en/data-catalogue/fixed-income/derived/ird-swaps-swaption-volatility-cubes",
         problem:
-          "본문의 계산·계약·운영 판단 가운데 공식 자료가 직접 정하거나 설명한 범위를 확인합니다.",
+          "계산 방법과 계약 조건, 처리 절차 중 공식 자료가 직접 정하거나 설명한 범위를 확인한다.",
         contribution:
-          "큐브의 세 축과 normal Bachelier·Black 호가형을 확인합니다.",
+          "큐브의 세 축과 정규 바슐리에 방식, 블랙 방식의 호가를 구분한다.",
         assumptions:
-          "본문의 숫자는 설명용이며 자료의 상품·회사·관할·시행시점과 구분합니다.",
+          "예시로 정한 수치와 공식 자료가 적용되는 상품, 회사, 관할과 시행 시점을 구분한다.",
         evidenceScope:
-          "인용한 거래소·감독기관·국제기준 문서가 직접 다룬 범위입니다.",
+          "인용한 거래소와 감독기관의 문서, 국제 기준에서 직접 다룬 범위다.",
         notClaim:
-          "이 자료 하나가 다른 국가·계약과 개별 거래의 가격·승인·분쟁 결론을 자동으로 정하지 않습니다.",
+          "이 자료 하나로 다른 나라의 계약 조건이나 개별 거래의 가격, 승인 여부와 분쟁 결과를 판단할 수 없다.",
         sectionId: "comparison",
       },
     ],
@@ -257037,27 +257037,27 @@ export const ARTICLE_LEARNING: Readonly<
   "markets/derivatives-sales-records-access-retention-and-deletion": {
     entryLevel: false,
     entryNote:
-      "14시10분 고객정보 확정, 14시12~30분 녹취, 14시32분 주문을 한 판매 사건으로 잇는 사례에서 시작합니다.",
+      "14시 10분에 확정한 고객 정보와 14시 12~30분 녹취, 14시 32분 주문을 같은 사건번호로 연결한다.",
     coreIdea:
-      "파생상품 판매 기록은 고객자료·설명서 버전·녹취·이해 확인·주문·체결·알림을 같은 시각과 사건번호로 이어 변조를 막고 열람에 응할 수 있어야 하며, 자료별 법적 근거·기간·접근권한·법적 보류와 파기를 함께 관리해야 합니다.",
+      "고객 자료와 설명서 판본, 녹취, 이해 여부 확인, 주문과 체결, 알림을 시각과 사건번호로 연결한다. 변조를 막고 열람 요청에 응할 수 있도록 자료별 보존 근거와 기간, 접근 권한, 법적 사유에 따른 파기 보류와 파기 이력도 관리한다.",
     assumedKnowledge: [
       {
         id: "sales-practice-evidence",
-        role: "이번 글의 수치·계약·운영 판단에 필요한 선수 개념입니다.",
+        role: "계산과 계약 조건, 거래 후 절차를 이해하는 데 필요한 개념을 먼저 확인한다.",
       },
     ],
     introducedHere: [
       {
         id: "derivatives-sales-record-lineage",
-        role: "파생상품 판매기록 계보을 본문의 숫자 사례와 공식 자료에 연결합니다.",
+        role: "고객 정보부터 주문까지 각 자료를 어떤 시각과 문서 판본으로 연결하는지 설명한다.",
       },
       {
         id: "financial-record-access-control",
-        role: "금융 판매기록 열람 통제을 본문의 숫자 사례와 공식 자료에 연결합니다.",
+        role: "판매 기록을 열람하려면 누구의 어떤 권한을 확인해야 하는지 법 조문과 사례에서 찾는다.",
       },
       {
         id: "financial-record-retention-deletion-boundary",
-        role: "금융 기록 보존·파기 경계을 본문의 숫자 사례와 공식 자료에 연결합니다.",
+        role: "보존 기간이 끝났을 때 원본과 사본을 파기하기 전에 확인할 조건을 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -257065,60 +257065,60 @@ export const ARTICLE_LEARNING: Readonly<
         id: "derivatives-sales-record-lineage",
         sectionId: "names",
         intuition:
-          "파생상품 판매기록 계보이 사례에서 맡는 일을 숫자와 실제 행동으로 구분합니다.",
+          "고객이 제공한 정보와 설명서 판본, 녹취, 주문 기록을 시간순으로 묶어 판매 경위를 확인한다.",
         workedExample:
-          "설명서 3판과 14시12~30분 녹취, 14시32분 주문을 묶습니다.",
-        boundary: "녹취 파일 하나나 최종 서명 한 장과 같지 않습니다.",
+          "설명서 3판과 14시12~30분 녹취, 14시32분 주문을 묶는다.",
+        boundary: "녹취 파일 하나나 최종 서명 한 장과 같지 않는다.",
       },
       {
         id: "financial-record-access-control",
         sectionId: "names",
         intuition:
-          "금융 판매기록 열람 통제이 사례에서 맡는 일을 숫자와 실제 행동으로 구분합니다.",
+          "열람을 요청한 사람의 신원과 권한을 확인한 뒤 제공 범위와 방식을 정한다.",
         workedExample:
-          "분쟁 목적 열람 요청에 관련 자료를 찾아 제공하고 이력을 남깁니다.",
-        boundary: "판매 자료를 모든 직원이 자유롭게 보는 권한이 아닙니다.",
+          "분쟁 목적 열람 요청에 관련 자료를 찾아 제공하고 이력을 남긴다.",
+        boundary: "판매 자료를 모든 직원이 자유롭게 보는 권한이 아니다.",
       },
       {
         id: "financial-record-retention-deletion-boundary",
         sectionId: "names",
         intuition:
-          "금융 기록 보존·파기 경계이 사례에서 맡는 일을 숫자와 실제 행동으로 구분합니다.",
+          "자료별 보존 근거와 기간, 법적 사유로 파기를 미뤄야 하는지를 확인해 파기 시점을 정한다.",
         workedExample:
-          "보존 근거가 끝나면 원본·검색색인·내보낸 사본의 파기를 추적합니다.",
+          "보존 근거가 끝나면 원본·검색색인·내보낸 사본의 파기를 추적한다.",
         boundary:
-          "모든 자료에 같은 기간을 붙이거나 판매 기록을 다른 목적으로 계속 쓰지 않습니다.",
+          "모든 자료에 같은 기간을 붙이거나 판매 기록을 다른 목적으로 계속 쓰지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "1단계 · 선수 개념",
         relation:
-          "기존 정본의 가격·계약·운영 구분을 이번 판단의 출발점으로 씁니다.",
+          "앞서 구분한 가격과 계약 조건, 처리 절차를 이번 사례에 적용한다.",
         concepts: ["sales-practice-evidence"],
       },
       {
         label: "2단계 · 파생상품 판매기록 계보",
-        relation: "사례의 숫자를 첫 업무 판단으로 바꿉니다.",
+        relation: "사례에 주어진 숫자로 첫 단계에서 필요한 조치를 판단한다.",
         concepts: ["derivatives-sales-record-lineage"],
       },
       {
         label: "3단계 · 금융 판매기록 열람 통제",
-        relation: "첫 판단의 결과를 다음 계약·운영 통제로 잇습니다.",
+        relation: "앞서 확인한 결과를 토대로 다음 계약 조건과 처리 절차를 살핀다.",
         concepts: ["financial-record-access-control"],
       },
       {
         label: "4단계 · 금융 기록 보존·파기 경계",
-        relation: "전체 판단의 적용 범위와 남는 위험을 검사합니다.",
+        relation: "앞에서 내린 결론을 어디까지 적용할 수 있고 어떤 위험이 남는지 검토한다.",
         concepts: ["financial-record-retention-deletion-boundary"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "핵심 숫자 사례의 입력·단위·계산 순서를 설명하세요.",
+        question: "핵심 예시에서 어떤 숫자와 단위를 쓰고 어떤 순서로 계산할까?",
         answerChecklist: [
-          "14시10분부터 14시32분까지 22분의 고객자료·18분 녹취·설명서 3판·주문을 한 사건으로 연결합니다.",
+          "14시 10분부터 14시 32분까지 22분 사이에 남은 고객 자료와 18분 녹취, 설명서 3판과 주문을 한 사건으로 묶는다.",
           "입력과 단위",
           "계산 뒤 행동",
         ],
@@ -257128,11 +257128,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "파생상품 판매기록 계보의 뜻과 사례에서 맡는 역할을 설명하세요.",
+          "고객 정보와 판매 자료를 어떤 기준으로 묶어야 판매 경위를 재구성할 수 있을까?",
         answerChecklist: [
           "파생상품 판매기록 계보",
-          "설명서 3판과 14시12~30분 녹취, 14시32분 주문을 묶습니다.",
-          "녹취 파일 하나나 최종 서명 한 장과 같지 않습니다.",
+          "설명서 3판과 14시12~30분 녹취, 14시32분 주문을 묶는다.",
+          "녹취 파일 하나나 최종 서명 한 장과 같지 않는다.",
         ],
         requiredConcepts: ["derivatives-sales-record-lineage"],
         sectionId: "names",
@@ -257140,11 +257140,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "금융 판매기록 열람 통제의 뜻과 사례에서 맡는 역할을 설명하세요.",
+          "금융상품 판매 자료를 누가 어떤 절차로 열람할 수 있을까?",
         answerChecklist: [
           "금융 판매기록 열람 통제",
-          "분쟁 목적 열람 요청에 관련 자료를 찾아 제공하고 이력을 남깁니다.",
-          "판매 자료를 모든 직원이 자유롭게 보는 권한이 아닙니다.",
+          "분쟁 목적 열람 요청에 관련 자료를 찾아 제공하고 이력을 남긴다.",
+          "판매 자료를 모든 직원이 자유롭게 보는 권한이 아니다.",
         ],
         requiredConcepts: ["financial-record-access-control"],
         sectionId: "mechanism",
@@ -257152,21 +257152,21 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "금융 기록 보존·파기 경계의 뜻과 사례에서 맡는 역할을 설명하세요.",
+          "금융 기록을 더 보존할지 파기할지 정하는 기준은 무엇일까?",
         answerChecklist: [
           "금융 기록 보존·파기 경계",
-          "보존 근거가 끝나면 원본·검색색인·내보낸 사본의 파기를 추적합니다.",
-          "모든 자료에 같은 기간을 붙이거나 판매 기록을 다른 목적으로 계속 쓰지 않습니다.",
+          "보존 근거가 끝나면 원본·검색색인·내보낸 사본의 파기를 추적한다.",
+          "모든 자료에 같은 기간을 붙이거나 판매 기록을 다른 목적으로 계속 쓰지 않는다.",
         ],
         requiredConcepts: ["financial-record-retention-deletion-boundary"],
         sectionId: "mechanism",
       },
       {
         level: "basic",
-        question: "첫 공식 자료가 직접 정하거나 설명하는 범위를 말하세요.",
+        question: "첫 공식 자료가 직접 정하거나 설명하는 범위는 어디까지일까?",
         answerChecklist: [
           "금융소비자보호법 제28조",
-          "기록·유지관리·변조 방지와 분쟁 목적 열람의 법률 구조를 확인합니다.",
+          "판매 자료의 기록과 유지, 변조 방지 의무와 분쟁 목적의 열람 절차를 확인한다.",
           "적용 범위와 확인 시점",
         ],
         requiredConcepts: ["derivatives-sales-record-lineage"],
@@ -257175,10 +257175,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "두 번째 공식 자료가 첫 자료와 다른 업무를 맡는 이유를 설명하세요.",
+          "두 번째 공식 자료는 첫 자료와 달리 어떤 업무에 쓰일까?",
         answerChecklist: [
           "금융위원회 고난도 금융상품 보호장치",
-          "고난도 상품의 녹취·숙려와 청약 의사 재확인 흐름을 확인합니다.",
+          "고난도 상품을 판매할 때 녹취와 숙려기간을 거쳐 청약 의사를 다시 확인하는 절차를 설명한다.",
           "두 자료의 목적 차이",
         ],
         requiredConcepts: ["financial-record-retention-deletion-boundary"],
@@ -257186,7 +257186,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "사례의 입력 하나를 바꿔 결과와 통제 행동을 다시 판단하세요.",
+        question: "사례의 조건 하나를 바꾸면 결과와 필요한 조치가 어떻게 달라질까?",
         answerChecklist: ["바꾼 입력", "재계산", "행동 변화"],
         requiredConcepts: [
           "derivatives-sales-record-lineage",
@@ -257198,7 +257198,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "첫 공식 자료를 다른 상품·고객·계약에 적용할 때 남는 반례를 설명하세요.",
+          "첫 자료를 다른 상품이나 고객, 계약에 그대로 적용하기 어려운 사례는 무엇일까?",
         answerChecklist: ["원문 범위", "다른 사실관계", "반례"],
         requiredConcepts: [
           "derivatives-sales-record-lineage",
@@ -257210,7 +257210,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 공식 자료를 하나의 기준으로 합치면 놓치는 조건을 설명하세요.",
+          "두 공식 자료를 한 기준으로 합치면 어떤 조건을 놓칠까?",
         answerChecklist: ["기관 목적", "계약 또는 관할 범위", "확인 시점"],
         requiredConcepts: [
           "derivatives-sales-record-lineage",
@@ -257222,8 +257222,8 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "기존 정본과 이 글의 책임이 갈리는 지점을 숫자·계약·운영으로 설명하세요.",
-        answerChecklist: ["기존 정본", "새 글 범위", "책임 경계"],
+          "앞 글과 이 글은 숫자와 계약 조건, 처리 절차 중 어디까지 다룰까?",
+        answerChecklist: ["앞 글에서 확인한 내용", "이 글에서 다루는 범위", "책임 경계"],
         requiredConcepts: [
           "derivatives-sales-record-lineage",
           "financial-record-access-control",
@@ -257237,30 +257237,30 @@ export const ARTICLE_LEARNING: Readonly<
         title: "금융소비자보호법 제28조",
         href: "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1033002357",
         problem:
-          "본문의 계산·계약·운영 판단 가운데 공식 자료가 직접 정하거나 설명한 범위를 확인합니다.",
+          "계산 방법과 계약 조건, 처리 절차 중 공식 자료가 직접 정하거나 설명한 범위를 확인한다.",
         contribution:
-          "기록·유지관리·변조 방지와 분쟁 목적 열람의 법률 구조를 확인합니다.",
+          "판매 자료의 기록과 유지, 변조 방지 의무와 분쟁 목적의 열람 절차를 확인한다.",
         assumptions:
-          "본문의 숫자는 설명용이며 자료의 상품·회사·관할·시행시점과 구분합니다.",
+          "예시로 정한 수치와 공식 자료가 적용되는 상품, 회사, 관할과 시행 시점을 구분한다.",
         evidenceScope:
-          "인용한 거래소·감독기관·국제기준 문서가 직접 다룬 범위입니다.",
+          "인용한 거래소와 감독기관의 문서, 국제 기준에서 직접 다룬 범위다.",
         notClaim:
-          "이 자료 하나가 다른 국가·계약과 개별 거래의 가격·승인·분쟁 결론을 자동으로 정하지 않습니다.",
+          "이 자료 하나로 다른 나라의 계약 조건이나 개별 거래의 가격, 승인 여부와 분쟁 결과를 판단할 수 없다.",
         sectionId: "source",
       },
       {
         title: "금융위원회 고난도 금융상품 보호장치",
         href: "https://fsc.go.kr/no010101/75872",
         problem:
-          "본문의 계산·계약·운영 판단 가운데 공식 자료가 직접 정하거나 설명한 범위를 확인합니다.",
+          "계산 방법과 계약 조건, 처리 절차 중 공식 자료가 직접 정하거나 설명한 범위를 확인한다.",
         contribution:
-          "고난도 상품의 녹취·숙려와 청약 의사 재확인 흐름을 확인합니다.",
+          "고난도 상품을 판매할 때 녹취와 숙려기간을 거쳐 청약 의사를 다시 확인하는 절차를 설명한다.",
         assumptions:
-          "본문의 숫자는 설명용이며 자료의 상품·회사·관할·시행시점과 구분합니다.",
+          "예시로 정한 수치와 공식 자료가 적용되는 상품, 회사, 관할과 시행 시점을 구분한다.",
         evidenceScope:
-          "인용한 거래소·감독기관·국제기준 문서가 직접 다룬 범위입니다.",
+          "인용한 거래소와 감독기관의 문서, 국제 기준에서 직접 다룬 범위다.",
         notClaim:
-          "이 자료 하나가 다른 국가·계약과 개별 거래의 가격·승인·분쟁 결론을 자동으로 정하지 않습니다.",
+          "이 자료 하나로 다른 나라의 계약 조건이나 개별 거래의 가격, 승인 여부와 분쟁 결과를 판단할 수 없다.",
         sectionId: "comparison",
       },
     ],
@@ -257268,27 +257268,27 @@ export const ARTICLE_LEARNING: Readonly<
   "markets/equity-dispersion-implied-correlation-and-variance": {
     entryLevel: false,
     entryNote:
-      "변동성 20%인 두 종목을 절반씩 담아 상관 0과 0.5에서 지수 변동성이 14.14%와 17.32%로 달라지는 사례에서 시작합니다.",
+      "변동성 20%인 두 종목을 반씩 담으면 상관이 0에서 0.5로 오를 때 지수 변동성은 약 14.14%에서 17.32%로 오른다.",
     coreIdea:
-      "옵션 디스퍼전은 구성 종목과 지수의 분산 차이를 거래하되 비중·변동성·내재상관·베가와 헤지비용을 같은 만기 장부에서 맞춰야 하며, 평균상관을 모든 종목 쌍과 위기 꼬리의 직접 관측값으로 읽지 않습니다.",
+      "옵션 디스퍼전은 구성 종목과 지수의 분산 차이를 거래한다. 만기를 맞추고 비중, 변동성, 내재상관, 베가와 헤지 비용을 고려한다. 평균상관으로 모든 종목 쌍의 관계나 시장 급락 때의 동반 하락을 알 수는 없다.",
     assumedKnowledge: [
       {
         id: "multi-asset-correlation-risk",
-        role: "이번 글의 수치·계약·운영 판단에 필요한 선수 개념입니다.",
+        role: "계산과 계약 조건, 거래 후 절차를 이해하는 데 필요한 개념을 먼저 확인한다.",
       },
     ],
     introducedHere: [
       {
         id: "equity-index-implied-average-correlation",
-        role: "주가지수 내재 평균상관을 본문의 숫자 사례와 공식 자료에 연결합니다.",
+        role: "지수와 구성 종목의 옵션 자료에서 내재 평균상관을 역산하고 거래소 산식과 대조한다.",
       },
       {
         id: "option-dispersion-variance-spread",
-        role: "옵션 디스퍼전 분산 차이을 본문의 숫자 사례와 공식 자료에 연결합니다.",
+        role: "디스퍼전에 쓰이는 분산 차이와 실제 옵션 거래 손익을 구분한다.",
       },
       {
         id: "correlation-surface-term-strike",
-        role: "상관 만기·행사가 표면을 본문의 숫자 사례와 공식 자료에 연결합니다.",
+        role: "행사가와 만기에 따라 내재 상관이 어떻게 다른지 상관 표면에서 찾는다.",
       },
     ],
     conceptExplanations: [
@@ -257296,56 +257296,56 @@ export const ARTICLE_LEARNING: Readonly<
         id: "equity-index-implied-average-correlation",
         sectionId: "names",
         intuition:
-          "주가지수 내재 평균상관이 사례에서 맡는 일을 숫자와 실제 행동으로 구분합니다.",
-        workedExample: "분자 0.01을 분모 0.02로 나눠 0.5를 얻습니다.",
-        boundary: "직접 관측한 모든 종목 쌍의 상관과 같지 않습니다.",
+          "개별 종목과 지수의 내재변동성을 이용해 시장이 종목들의 동반 움직임을 어떻게 예상하는지 추정한다.",
+        workedExample: "분자 0.01을 분모 0.02로 나눠 0.5를 얻는다.",
+        boundary: "직접 관측한 모든 종목 쌍의 상관과 같지 않는다.",
       },
       {
         id: "option-dispersion-variance-spread",
         sectionId: "names",
         intuition:
-          "옵션 디스퍼전 분산 차이이 사례에서 맡는 일을 숫자와 실제 행동으로 구분합니다.",
-        workedExample: "개별 분산 0.04와 지수 분산 0.03을 비교합니다.",
-        boundary: "차이 0.01을 확정 수익으로 읽지 않습니다.",
+          "개별 종목의 분산을 평균한 값과 지수 분산의 차이를 구한다.",
+        workedExample: "개별 분산 0.04와 지수 분산 0.03을 비교한다.",
+        boundary: "차이 0.01을 확정 수익으로 읽지 않는다.",
       },
       {
         id: "correlation-surface-term-strike",
         sectionId: "names",
         intuition:
-          "상관 만기·행사가 표면이 사례에서 맡는 일을 숫자와 실제 행동으로 구분합니다.",
-        workedExample: "1개월 등가격과 1년 하락 구간을 다른 점으로 둡니다.",
-        boundary: "한 점을 모든 만기와 하락 구간에 적용하지 않습니다.",
+          "만기와 행사가에 따라 달라지는 내재 상관을 한 표에 나타낸다.",
+        workedExample: "1개월 등가격과 1년 하락 구간을 다른 점으로 둔다.",
+        boundary: "한 점을 모든 만기와 하락 구간에 적용하지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "1단계 · 선수 개념",
         relation:
-          "기존 정본의 가격·계약·운영 구분을 이번 판단의 출발점으로 씁니다.",
+          "앞서 구분한 가격과 계약 조건, 처리 절차를 이번 사례에 적용한다.",
         concepts: ["multi-asset-correlation-risk"],
       },
       {
         label: "2단계 · 주가지수 내재 평균상관",
-        relation: "사례의 숫자를 첫 업무 판단으로 바꿉니다.",
+        relation: "사례에 주어진 숫자로 첫 단계에서 필요한 조치를 판단한다.",
         concepts: ["equity-index-implied-average-correlation"],
       },
       {
         label: "3단계 · 옵션 디스퍼전 분산 차이",
-        relation: "첫 판단의 결과를 다음 계약·운영 통제로 잇습니다.",
+        relation: "앞서 확인한 결과를 토대로 다음 계약 조건과 처리 절차를 살핀다.",
         concepts: ["option-dispersion-variance-spread"],
       },
       {
         label: "4단계 · 상관 만기·행사가 표면",
-        relation: "전체 판단의 적용 범위와 남는 위험을 검사합니다.",
+        relation: "앞에서 내린 결론을 어디까지 적용할 수 있고 어떤 위험이 남는지 검토한다.",
         concepts: ["correlation-surface-term-strike"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "핵심 숫자 사례의 입력·단위·계산 순서를 설명하세요.",
+        question: "핵심 예시에서 어떤 숫자와 단위를 쓰고 어떤 순서로 계산할까?",
         answerChecklist: [
-          "20%인 두 종목의 비중을 0.5씩 두고 상관 0에서 14.14%, 상관 0.5에서 17.32%, 분산 차이 0.01을 계산합니다.",
+          "변동성이 20%인 두 종목의 비중을 0.5씩 둔다. 상관이 0이면 지수 변동성은 약 14.14%, 상관이 0.5면 약 17.32%다. 후자의 분산 차이는 0.01이다.",
           "입력과 단위",
           "계산 뒤 행동",
         ],
@@ -257355,11 +257355,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "주가지수 내재 평균상관의 뜻과 사례에서 맡는 역할을 설명하세요.",
+          "옵션 가격에서 주가지수의 내재 평균상관을 어떻게 구할까?",
         answerChecklist: [
           "주가지수 내재 평균상관",
-          "분자 0.01을 분모 0.02로 나눠 0.5를 얻습니다.",
-          "직접 관측한 모든 종목 쌍의 상관과 같지 않습니다.",
+          "분자 0.01을 분모 0.02로 나눠 0.5를 얻는다.",
+          "직접 관측한 모든 종목 쌍의 상관과 같지 않는다.",
         ],
         requiredConcepts: ["equity-index-implied-average-correlation"],
         sectionId: "names",
@@ -257367,11 +257367,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "옵션 디스퍼전 분산 차이의 뜻과 사례에서 맡는 역할을 설명하세요.",
+          "디스퍼전에서 어느 두 분산의 차이를 비교하며 이는 무엇을 뜻할까?",
         answerChecklist: [
           "옵션 디스퍼전 분산 차이",
-          "개별 분산 0.04와 지수 분산 0.03을 비교합니다.",
-          "차이 0.01을 확정 수익으로 읽지 않습니다.",
+          "개별 분산 0.04와 지수 분산 0.03을 비교한다.",
+          "차이 0.01을 확정 수익으로 읽지 않는다.",
         ],
         requiredConcepts: ["option-dispersion-variance-spread"],
         sectionId: "mechanism",
@@ -257379,21 +257379,21 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "상관 만기·행사가 표면의 뜻과 사례에서 맡는 역할을 설명하세요.",
+          "내재 상관을 만기와 행사가별로 나타내면 무엇을 알 수 있을까?",
         answerChecklist: [
           "상관 만기·행사가 표면",
-          "1개월 등가격과 1년 하락 구간을 다른 점으로 둡니다.",
-          "한 점을 모든 만기와 하락 구간에 적용하지 않습니다.",
+          "1개월 등가격과 1년 하락 구간을 다른 점으로 둔다.",
+          "한 점을 모든 만기와 하락 구간에 적용하지 않는다.",
         ],
         requiredConcepts: ["correlation-surface-term-strike"],
         sectionId: "mechanism",
       },
       {
         level: "basic",
-        question: "첫 공식 자료가 직접 정하거나 설명하는 범위를 말하세요.",
+        question: "첫 공식 자료가 직접 정하거나 설명하는 범위는 어디까지일까?",
         answerChecklist: [
           "Cboe · Implied Correlation Index 백서",
-          "지수 분산 0.03과 개별 기여 0.02에서 평균상관 0.5를 역산하는 식을 확인합니다.",
+          "지수 분산 0.03에서 각 종목이 기여한 몫의 합 0.02를 빼고 평균상관 0.5를 역산한다.",
           "적용 범위와 확인 시점",
         ],
         requiredConcepts: ["equity-index-implied-average-correlation"],
@@ -257402,10 +257402,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "두 번째 공식 자료가 첫 자료와 다른 업무를 맡는 이유를 설명하세요.",
+          "두 번째 공식 자료는 첫 자료와 달리 어떤 업무에 쓰일까?",
         answerChecklist: [
           "Cboe · Implied Correlation Indices",
-          "디스퍼전을 평균 구성 종목 분산과 포트폴리오 분산의 차이로 설명한 공식 범위를 확인합니다.",
+          "디스퍼전을 구성 종목의 평균 분산과 포트폴리오 분산의 차이로 설명한다.",
           "두 자료의 목적 차이",
         ],
         requiredConcepts: ["correlation-surface-term-strike"],
@@ -257413,7 +257413,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "사례의 입력 하나를 바꿔 결과와 통제 행동을 다시 판단하세요.",
+        question: "사례의 조건 하나를 바꾸면 결과와 필요한 조치가 어떻게 달라질까?",
         answerChecklist: ["바꾼 입력", "재계산", "행동 변화"],
         requiredConcepts: [
           "equity-index-implied-average-correlation",
@@ -257425,7 +257425,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "첫 공식 자료를 다른 상품·고객·계약에 적용할 때 남는 반례를 설명하세요.",
+          "첫 자료를 다른 상품이나 고객, 계약에 그대로 적용하기 어려운 사례는 무엇일까?",
         answerChecklist: ["원문 범위", "다른 사실관계", "반례"],
         requiredConcepts: [
           "equity-index-implied-average-correlation",
@@ -257437,7 +257437,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 공식 자료를 하나의 기준으로 합치면 놓치는 조건을 설명하세요.",
+          "두 공식 자료를 한 기준으로 합치면 어떤 조건을 놓칠까?",
         answerChecklist: ["기관 목적", "계약 또는 관할 범위", "확인 시점"],
         requiredConcepts: [
           "equity-index-implied-average-correlation",
@@ -257449,8 +257449,8 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "기존 정본과 이 글의 책임이 갈리는 지점을 숫자·계약·운영으로 설명하세요.",
-        answerChecklist: ["기존 정본", "새 글 범위", "책임 경계"],
+          "앞 글과 이 글은 숫자와 계약 조건, 처리 절차 중 어디까지 다룰까?",
+        answerChecklist: ["앞 글에서 확인한 내용", "이 글에서 다루는 범위", "책임 경계"],
         requiredConcepts: [
           "equity-index-implied-average-correlation",
           "option-dispersion-variance-spread",
@@ -257464,30 +257464,30 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Cboe · Implied Correlation Index 백서",
         href: "https://cdn.cboe.com/resources/indices/documents/Implied_Correlation-WhitePaper-v1.0.5.pdf",
         problem:
-          "본문의 계산·계약·운영 판단 가운데 공식 자료가 직접 정하거나 설명한 범위를 확인합니다.",
+          "계산 방법과 계약 조건, 처리 절차 중 공식 자료가 직접 정하거나 설명한 범위를 확인한다.",
         contribution:
-          "지수 분산 0.03과 개별 기여 0.02에서 평균상관 0.5를 역산하는 식을 확인합니다.",
+          "지수 분산 0.03에서 각 종목이 기여한 몫의 합 0.02를 빼고 평균상관 0.5를 역산한다.",
         assumptions:
-          "본문의 숫자는 설명용이며 자료의 상품·회사·관할·시행시점과 구분합니다.",
+          "예시로 정한 수치와 공식 자료가 적용되는 상품, 회사, 관할과 시행 시점을 구분한다.",
         evidenceScope:
-          "인용한 거래소·감독기관·국제기준 문서가 직접 다룬 범위입니다.",
+          "인용한 거래소와 감독기관의 문서, 국제 기준에서 직접 다룬 범위다.",
         notClaim:
-          "이 자료 하나가 다른 국가·계약과 개별 거래의 가격·승인·분쟁 결론을 자동으로 정하지 않습니다.",
+          "이 자료 하나로 다른 나라의 계약 조건이나 개별 거래의 가격, 승인 여부와 분쟁 결과를 판단할 수 없다.",
         sectionId: "source",
       },
       {
         title: "Cboe · Implied Correlation Indices",
         href: "https://www.cboe.com/us/indices/implied/",
         problem:
-          "본문의 계산·계약·운영 판단 가운데 공식 자료가 직접 정하거나 설명한 범위를 확인합니다.",
+          "계산 방법과 계약 조건, 처리 절차 중 공식 자료가 직접 정하거나 설명한 범위를 확인한다.",
         contribution:
-          "디스퍼전을 평균 구성 종목 분산과 포트폴리오 분산의 차이로 설명한 공식 범위를 확인합니다.",
+          "디스퍼전을 구성 종목의 평균 분산과 포트폴리오 분산의 차이로 설명한다.",
         assumptions:
-          "본문의 숫자는 설명용이며 자료의 상품·회사·관할·시행시점과 구분합니다.",
+          "예시로 정한 수치와 공식 자료가 적용되는 상품, 회사, 관할과 시행 시점을 구분한다.",
         evidenceScope:
-          "인용한 거래소·감독기관·국제기준 문서가 직접 다룬 범위입니다.",
+          "인용한 거래소와 감독기관의 문서, 국제 기준에서 직접 다룬 범위다.",
         notClaim:
-          "이 자료 하나가 다른 국가·계약과 개별 거래의 가격·승인·분쟁 결론을 자동으로 정하지 않습니다.",
+          "이 자료 하나로 다른 나라의 계약 조건이나 개별 거래의 가격, 승인 여부와 분쟁 결과를 판단할 수 없다.",
         sectionId: "comparison",
       },
     ],
@@ -257495,27 +257495,27 @@ export const ARTICLE_LEARNING: Readonly<
   "markets/credit-tranche-base-correlation-and-default-auction": {
     entryLevel: false,
     entryNote:
-      "명목 100의 포트폴리오 손실 7을 0~3·3~7·7~10 구간에 나누고 최종가격 35의 CDS 지급을 계산합니다.",
+      "명목 100인 포트폴리오의 손실 7을 0~3·3~7·7~10 구간에 나눈다. 별도 CDS에서는 경매 최종가격 35로 지급액을 계산한다.",
     coreIdea:
-      "신용 트랜치는 포트폴리오 손실을 시작점과 끝점 사이에 배분하고 베이스 상관으로 구간 호가를 맞추며, 신용사건 뒤에는 계약상 경매 최종가격을 현금결제에 적용하되 모형 상관과 실제 공동부도 확률을 구분합니다.",
+      "트랜치는 정해진 시작점과 끝점 사이의 손실만 부담한다. 구간별 호가에 맞춰 역산한 베이스 상관은 실제 공동부도 확률과 다르다. 신용사건 뒤 현금결제에는 계약에서 정한 경매 최종가격을 쓴다.",
     assumedKnowledge: [
       {
         id: "default-correlation",
-        role: "이번 글의 수치·계약·운영 판단에 필요한 선수 개념입니다.",
+        role: "계산과 계약 조건, 거래 후 절차를 이해하는 데 필요한 개념을 먼저 확인한다.",
       },
     ],
     introducedHere: [
       {
         id: "credit-index-tranche-loss-allocation",
-        role: "신용지수 트랜치 손실 배분을 본문의 숫자 사례와 공식 자료에 연결합니다.",
+        role: "신용지수 트랜치마다 포트폴리오 손실을 얼마씩 부담하는지 계산하고 공식 자료의 구간과 비교한다.",
       },
       {
         id: "credit-base-correlation-quote",
-        role: "신용 베이스 상관 호가을 본문의 숫자 사례와 공식 자료에 연결합니다.",
+        role: "구간을 합친 시장가치에 맞춰 베이스 상관을 구하는 방법을 설명한다.",
       },
       {
         id: "cds-auction-final-price-settlement",
-        role: "CDS 경매 최종가격 결제을 본문의 숫자 사례와 공식 자료에 연결합니다.",
+        role: "개별 CDS에서 경매 최종가격으로 손실률과 보호 지급액을 계산한다.",
       },
     ],
     conceptExplanations: [
@@ -257523,57 +257523,57 @@ export const ARTICLE_LEARNING: Readonly<
         id: "credit-index-tranche-loss-allocation",
         sectionId: "names",
         intuition:
-          "신용지수 트랜치 손실 배분이 사례에서 맡는 일을 숫자와 실제 행동으로 구분합니다.",
-        workedExample: "손실 7에서 0~3은 3, 3~7은 4, 7~10은 0을 부담합니다.",
-        boundary: "명목 비중만으로 각 구간의 위험을 비교하지 않습니다.",
+          "포트폴리오에서 손실이 나면 아래 구간부터 각 구간의 폭만큼 손실을 부담한다.",
+        workedExample: "손실 7에서 0~3은 3, 3~7은 4, 7~10은 0을 부담한다.",
+        boundary: "명목 비중만으로 각 구간의 위험을 비교하지 않는다.",
       },
       {
         id: "credit-base-correlation-quote",
         sectionId: "names",
         intuition:
-          "신용 베이스 상관 호가이 사례에서 맡는 일을 숫자와 실제 행동으로 구분합니다.",
-        workedExample: "0~10 가격을 아래 세 구간의 합에 맞춥니다.",
-        boundary: "실제 회사 쌍의 공동부도 확률이 아닙니다.",
+          "첫 손실부터 각 끝점까지 가상 구간을 만들고 모형의 가격을 시장가치에 맞춘다.",
+        workedExample: "0~10 가격을 아래 세 구간의 합에 맞춘다.",
+        boundary: "실제 회사 쌍의 공동부도 확률이 아니다.",
       },
       {
         id: "cds-auction-final-price-settlement",
         sectionId: "names",
         intuition:
-          "CDS 경매 최종가격 결제이 사례에서 맡는 일을 숫자와 실제 행동으로 구분합니다.",
+          "신용사건 뒤 계약을 현금으로 결제할 때 경매 최종가격을 회수 기준으로 쓴다.",
         workedExample:
-          "명목 1,000만 달러와 가격 35에서 단순 지급 650만 달러를 구합니다.",
-        boundary: "미지급 프리미엄과 사건별 조건을 생략하지 않습니다.",
+          "명목 1,000만 달러와 가격 35에서 단순 지급 650만 달러를 구한다.",
+        boundary: "미지급 프리미엄과 사건별 조건을 생략하지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "1단계 · 선수 개념",
         relation:
-          "기존 정본의 가격·계약·운영 구분을 이번 판단의 출발점으로 씁니다.",
+          "앞서 구분한 가격과 계약 조건, 처리 절차를 이번 사례에 적용한다.",
         concepts: ["default-correlation"],
       },
       {
         label: "2단계 · 신용지수 트랜치 손실 배분",
-        relation: "사례의 숫자를 첫 업무 판단으로 바꿉니다.",
+        relation: "사례에 주어진 숫자로 첫 단계에서 필요한 조치를 판단한다.",
         concepts: ["credit-index-tranche-loss-allocation"],
       },
       {
         label: "3단계 · 신용 베이스 상관 호가",
-        relation: "첫 판단의 결과를 다음 계약·운영 통제로 잇습니다.",
+        relation: "앞서 확인한 결과를 토대로 다음 계약 조건과 처리 절차를 살핀다.",
         concepts: ["credit-base-correlation-quote"],
       },
       {
         label: "4단계 · CDS 경매 최종가격 결제",
-        relation: "전체 판단의 적용 범위와 남는 위험을 검사합니다.",
+        relation: "앞에서 내린 결론을 어디까지 적용할 수 있고 어떤 위험이 남는지 검토한다.",
         concepts: ["cds-auction-final-price-settlement"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "핵심 숫자 사례의 입력·단위·계산 순서를 설명하세요.",
+        question: "핵심 예시에서 어떤 숫자와 단위를 쓰고 어떤 순서로 계산할까?",
         answerChecklist: [
-          "포트폴리오 손실 7을 3·4·0으로 배분하고 명목 1,000만 달러에 경매 최종가격 35를 적용해 단순 보호 지급 650만 달러를 계산합니다.",
+          "포트폴리오 손실 7을 3·4·0으로 나눈다. 별도 계약에서 명목원금 1,000만 달러에 경매 최종가격 35를 적용한 단순 보호 지급액은 650만 달러다.",
           "입력과 단위",
           "계산 뒤 행동",
         ],
@@ -257583,11 +257583,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "신용지수 트랜치 손실 배분의 뜻과 사례에서 맡는 역할을 설명하세요.",
+          "신용지수 트랜치는 각각 포트폴리오 손실의 어느 부분을 부담할까?",
         answerChecklist: [
           "신용지수 트랜치 손실 배분",
-          "손실 7에서 0~3은 3, 3~7은 4, 7~10은 0을 부담합니다.",
-          "명목 비중만으로 각 구간의 위험을 비교하지 않습니다.",
+          "손실 7에서 0~3은 3, 3~7은 4, 7~10은 0을 부담한다.",
+          "명목 비중만으로 각 구간의 위험을 비교하지 않는다.",
         ],
         requiredConcepts: ["credit-index-tranche-loss-allocation"],
         sectionId: "names",
@@ -257595,11 +257595,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "신용 베이스 상관 호가의 뜻과 사례에서 맡는 역할을 설명하세요.",
+          "시장의 구간별 호가에 맞춰 베이스 상관을 어떻게 구할까?",
         answerChecklist: [
           "신용 베이스 상관 호가",
-          "0~10 가격을 아래 세 구간의 합에 맞춥니다.",
-          "실제 회사 쌍의 공동부도 확률이 아닙니다.",
+          "0~10 가격을 아래 세 구간의 합에 맞춘다.",
+          "실제 회사 쌍의 공동부도 확률이 아니다.",
         ],
         requiredConcepts: ["credit-base-correlation-quote"],
         sectionId: "mechanism",
@@ -257607,21 +257607,21 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "CDS 경매 최종가격 결제의 뜻과 사례에서 맡는 역할을 설명하세요.",
+          "경매 최종가격으로 CDS의 현금결제액을 어떻게 계산할까?",
         answerChecklist: [
           "CDS 경매 최종가격 결제",
-          "명목 1,000만 달러와 가격 35에서 단순 지급 650만 달러를 구합니다.",
-          "미지급 프리미엄과 사건별 조건을 생략하지 않습니다.",
+          "명목 1,000만 달러와 가격 35에서 단순 지급 650만 달러를 구한다.",
+          "미지급 프리미엄과 사건별 조건을 생략하지 않는다.",
         ],
         requiredConcepts: ["cds-auction-final-price-settlement"],
         sectionId: "mechanism",
       },
       {
         level: "basic",
-        question: "첫 공식 자료가 직접 정하거나 설명하는 범위를 말하세요.",
+        question: "첫 공식 자료가 직접 정하거나 설명하는 범위는 어디까지일까?",
         answerChecklist: [
           "BIS · CDS index tranches",
-          "0부터 각 끝점까지의 가격을 맞추는 베이스 상관 정의와 구간별 상관 차이를 확인합니다.",
+          "손실 0부터 각 끝점까지의 가격을 맞추는 베이스 상관의 정의와 구간별 차이를 설명한다.",
           "적용 범위와 확인 시점",
         ],
         requiredConcepts: ["credit-index-tranche-loss-allocation"],
@@ -257630,10 +257630,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "두 번째 공식 자료가 첫 자료와 다른 업무를 맡는 이유를 설명하세요.",
+          "두 번째 공식 자료는 첫 자료와 달리 어떤 업무에 쓰일까?",
         answerChecklist: [
           "ISDA · Big Bang Protocol",
-          "결정위원회 판단과 경매 결제를 표준 계약 흐름에 넣은 범위를 확인합니다.",
+          "신용사건 결정위원회의 판단과 경매 결제가 표준 계약에 어떻게 반영됐는지 설명한다.",
           "두 자료의 목적 차이",
         ],
         requiredConcepts: ["cds-auction-final-price-settlement"],
@@ -257641,7 +257641,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "사례의 입력 하나를 바꿔 결과와 통제 행동을 다시 판단하세요.",
+        question: "사례의 조건 하나를 바꾸면 결과와 필요한 조치가 어떻게 달라질까?",
         answerChecklist: ["바꾼 입력", "재계산", "행동 변화"],
         requiredConcepts: [
           "credit-index-tranche-loss-allocation",
@@ -257653,7 +257653,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "첫 공식 자료를 다른 상품·고객·계약에 적용할 때 남는 반례를 설명하세요.",
+          "첫 자료를 다른 상품이나 고객, 계약에 그대로 적용하기 어려운 사례는 무엇일까?",
         answerChecklist: ["원문 범위", "다른 사실관계", "반례"],
         requiredConcepts: [
           "credit-index-tranche-loss-allocation",
@@ -257665,7 +257665,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 공식 자료를 하나의 기준으로 합치면 놓치는 조건을 설명하세요.",
+          "두 공식 자료를 한 기준으로 합치면 어떤 조건을 놓칠까?",
         answerChecklist: ["기관 목적", "계약 또는 관할 범위", "확인 시점"],
         requiredConcepts: [
           "credit-index-tranche-loss-allocation",
@@ -257677,8 +257677,8 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "기존 정본과 이 글의 책임이 갈리는 지점을 숫자·계약·운영으로 설명하세요.",
-        answerChecklist: ["기존 정본", "새 글 범위", "책임 경계"],
+          "앞 글과 이 글은 숫자와 계약 조건, 처리 절차 중 어디까지 다룰까?",
+        answerChecklist: ["앞 글에서 확인한 내용", "이 글에서 다루는 범위", "책임 경계"],
         requiredConcepts: [
           "credit-index-tranche-loss-allocation",
           "credit-base-correlation-quote",
@@ -257692,30 +257692,30 @@ export const ARTICLE_LEARNING: Readonly<
         title: "BIS · CDS index tranches",
         href: "https://www.bis.org/publ/qtrpdf/r_qt0503g.pdf",
         problem:
-          "본문의 계산·계약·운영 판단 가운데 공식 자료가 직접 정하거나 설명한 범위를 확인합니다.",
+          "계산 방법과 계약 조건, 처리 절차 중 공식 자료가 직접 정하거나 설명한 범위를 확인한다.",
         contribution:
-          "0부터 각 끝점까지의 가격을 맞추는 베이스 상관 정의와 구간별 상관 차이를 확인합니다.",
+          "손실 0부터 각 끝점까지의 가격을 맞추는 베이스 상관의 정의와 구간별 차이를 설명한다.",
         assumptions:
-          "본문의 숫자는 설명용이며 자료의 상품·회사·관할·시행시점과 구분합니다.",
+          "예시로 정한 수치와 공식 자료가 적용되는 상품, 회사, 관할과 시행 시점을 구분한다.",
         evidenceScope:
-          "인용한 거래소·감독기관·국제기준 문서가 직접 다룬 범위입니다.",
+          "인용한 거래소와 감독기관의 문서, 국제 기준에서 직접 다룬 범위다.",
         notClaim:
-          "이 자료 하나가 다른 국가·계약과 개별 거래의 가격·승인·분쟁 결론을 자동으로 정하지 않습니다.",
+          "이 자료 하나로 다른 나라의 계약 조건이나 개별 거래의 가격, 승인 여부와 분쟁 결과를 판단할 수 없다.",
         sectionId: "source",
       },
       {
         title: "ISDA · Big Bang Protocol",
         href: "https://www.isda.org/traditional-protocol/big-bang-protocol/",
         problem:
-          "본문의 계산·계약·운영 판단 가운데 공식 자료가 직접 정하거나 설명한 범위를 확인합니다.",
+          "계산 방법과 계약 조건, 처리 절차 중 공식 자료가 직접 정하거나 설명한 범위를 확인한다.",
         contribution:
-          "결정위원회 판단과 경매 결제를 표준 계약 흐름에 넣은 범위를 확인합니다.",
+          "신용사건 결정위원회의 판단과 경매 결제가 표준 계약에 어떻게 반영됐는지 설명한다.",
         assumptions:
-          "본문의 숫자는 설명용이며 자료의 상품·회사·관할·시행시점과 구분합니다.",
+          "예시로 정한 수치와 공식 자료가 적용되는 상품, 회사, 관할과 시행 시점을 구분한다.",
         evidenceScope:
-          "인용한 거래소·감독기관·국제기준 문서가 직접 다룬 범위입니다.",
+          "인용한 거래소와 감독기관의 문서, 국제 기준에서 직접 다룬 범위다.",
         notClaim:
-          "이 자료 하나가 다른 국가·계약과 개별 거래의 가격·승인·분쟁 결론을 자동으로 정하지 않습니다.",
+          "이 자료 하나로 다른 나라의 계약 조건이나 개별 거래의 가격, 승인 여부와 분쟁 결과를 판단할 수 없다.",
         sectionId: "comparison",
       },
     ],
@@ -257723,27 +257723,27 @@ export const ARTICLE_LEARNING: Readonly<
   "markets/commodity-grades-location-basis-and-physical-delivery": {
     entryLevel: false,
     entryNote:
-      "부셸당 5달러에서 품질 4센트를 빼고 지역 6.25센트를 더해 5,000부셸의 조정액 112.50달러를 계산합니다.",
+      "부셸당 5달러에서 품질에 따라 4센트를 빼고 인도 지역에 따라 6.25센트를 더하면 5,000부셸의 조정액은 112.50달러다.",
     coreIdea:
-      "실물인도 원자재 선물은 기준가격에 품질과 인도 장소의 계약상 차등을 적용하고 선적증서·공식 등급·무게·출고 절차를 거쳐 결제되며, 지역 현물 베이시스와 거래소 인도 가산을 구분해야 합니다.",
+      "옥수수 선물을 실물로 인도할 때는 등급과 지역에 따라 가격을 조정하고 선적증서와 대금을 주고받는다. 출고 단계에서는 공식 등급과 무게를 확인한다. 지역의 현금가격과 선물가격 차이는 거래소의 지역 가산액과 구분한다.",
     assumedKnowledge: [
       {
         id: "futures-basis-convergence",
-        role: "이번 글의 수치·계약·운영 판단에 필요한 선수 개념입니다.",
+        role: "계산과 계약 조건, 거래 후 절차를 이해하는 데 필요한 개념을 먼저 확인한다.",
       },
     ],
     introducedHere: [
       {
         id: "commodity-delivery-grade-differential",
-        role: "원자재 인도 품질 차등을 본문의 숫자 사례와 공식 자료에 연결합니다.",
+        role: "인도할 옥수수의 등급이 달라지면 얼마를 더하거나 빼는지 공식 규정과 사례에서 확인한다.",
       },
       {
         id: "commodity-location-basis",
-        role: "원자재 지역 베이시스을 본문의 숫자 사례와 공식 자료에 연결합니다.",
+        role: "현물가격과 선물가격에서 지역 베이시스를 계산하고 거래소의 지역 가산액과 비교한다.",
       },
       {
         id: "commodity-shipping-certificate-delivery",
-        role: "원자재 선적증서 인도을 본문의 숫자 사례와 공식 자료에 연결합니다.",
+        role: "선적증서를 받은 뒤 발행 시설에 출고를 요청하는 절차를 살핀다.",
       },
     ],
     conceptExplanations: [
@@ -257751,56 +257751,56 @@ export const ARTICLE_LEARNING: Readonly<
         id: "commodity-delivery-grade-differential",
         sectionId: "names",
         intuition:
-          "원자재 인도 품질 차등이 사례에서 맡는 일을 숫자와 실제 행동으로 구분합니다.",
-        workedExample: "옥수수 가격에서 부셸당 4센트를 뺍니다.",
-        boundary: "모든 등급과 손상 조건에 같은 수를 쓰지 않습니다.",
+          "기준 등급과 인도물의 등급 차이를 계약의 부셸당 가격에 반영한다.",
+        workedExample: "옥수수 가격에서 부셸당 4센트를 뺀다.",
+        boundary: "모든 등급과 손상 조건에 같은 수를 쓰지 않는다.",
       },
       {
         id: "commodity-location-basis",
         sectionId: "names",
         intuition:
-          "원자재 지역 베이시스이 사례에서 맡는 일을 숫자와 실제 행동으로 구분합니다.",
-        workedExample: "4.70달러−5달러=−0.30달러입니다.",
-        boundary: "거래소가 정한 인도 지역 가산과 같은 표가 아닙니다.",
+          "지역 현금가격에서 해당 선물가격을 빼서 인도 가산액과 별도로 관리한다.",
+        workedExample: "4.70달러−5달러=−0.30달러이다.",
+        boundary: "거래소가 정한 인도 지역 가산과 같은 표가 아니다.",
       },
       {
         id: "commodity-shipping-certificate-delivery",
         sectionId: "names",
         intuition:
-          "원자재 선적증서 인도이 사례에서 맡는 일을 숫자와 실제 행동으로 구분합니다.",
-        workedExample: "증서 인수 뒤 발행 시설에 5,000부셸 출고를 요청합니다.",
-        boundary: "증서 취득과 실제 적재 완료를 같은 시점으로 보지 않습니다.",
+          "선적증서를 보유하면 이를 발행한 승인 시설에 계약 물품의 출고를 요구할 수 있다.",
+        workedExample: "증서 인수 뒤 발행 시설에 5,000부셸 출고를 요청한다.",
+        boundary: "증서 취득과 실제 적재 완료를 같은 시점으로 보지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "1단계 · 선수 개념",
         relation:
-          "기존 정본의 가격·계약·운영 구분을 이번 판단의 출발점으로 씁니다.",
+          "앞서 구분한 가격과 계약 조건, 처리 절차를 이번 사례에 적용한다.",
         concepts: ["futures-basis-convergence"],
       },
       {
         label: "2단계 · 원자재 인도 품질 차등",
-        relation: "사례의 숫자를 첫 업무 판단으로 바꿉니다.",
+        relation: "사례에 주어진 숫자로 첫 단계에서 필요한 조치를 판단한다.",
         concepts: ["commodity-delivery-grade-differential"],
       },
       {
         label: "3단계 · 원자재 지역 베이시스",
-        relation: "첫 판단의 결과를 다음 계약·운영 통제로 잇습니다.",
+        relation: "앞서 확인한 결과를 토대로 다음 계약 조건과 처리 절차를 살핀다.",
         concepts: ["commodity-location-basis"],
       },
       {
         label: "4단계 · 원자재 선적증서 인도",
-        relation: "전체 판단의 적용 범위와 남는 위험을 검사합니다.",
+        relation: "앞에서 내린 결론을 어디까지 적용할 수 있고 어떤 위험이 남는지 검토한다.",
         concepts: ["commodity-shipping-certificate-delivery"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "핵심 숫자 사례의 입력·단위·계산 순서를 설명하세요.",
+        question: "핵심 예시에서 어떤 숫자와 단위를 쓰고 어떤 순서로 계산할까?",
         answerChecklist: [
-          "5달러−0.04달러+0.0625달러=5.0225달러를 구하고 5,000부셸에서 기준가격 대비 112.50달러 차이를 계산합니다.",
+          "부셸당 5달러−0.04달러+0.0625달러=5.0225달러다. 계약 단위인 5,000부셸에서는 기준가격으로 계산한 대금보다 112.50달러가 많다.",
           "입력과 단위",
           "계산 뒤 행동",
         ],
@@ -257810,11 +257810,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "원자재 인도 품질 차등의 뜻과 사례에서 맡는 역할을 설명하세요.",
+          "계약상 품질 차등을 적용하면 옥수수 인도 가격은 어떻게 바뀔까?",
         answerChecklist: [
           "원자재 인도 품질 차등",
-          "옥수수 가격에서 부셸당 4센트를 뺍니다.",
-          "모든 등급과 손상 조건에 같은 수를 쓰지 않습니다.",
+          "옥수수 가격에서 부셸당 4센트를 뺀다.",
+          "모든 등급과 손상 조건에 같은 수를 쓰지 않는다.",
         ],
         requiredConcepts: ["commodity-delivery-grade-differential"],
         sectionId: "names",
@@ -257822,11 +257822,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "원자재 지역 베이시스의 뜻과 사례에서 맡는 역할을 설명하세요.",
+          "이 지역의 베이시스는 어떤 두 가격으로 계산할까?",
         answerChecklist: [
           "원자재 지역 베이시스",
-          "4.70달러−5달러=−0.30달러입니다.",
-          "거래소가 정한 인도 지역 가산과 같은 표가 아닙니다.",
+          "4.70달러−5달러=−0.30달러이다.",
+          "거래소가 정한 인도 지역 가산과 같은 표가 아니다.",
         ],
         requiredConcepts: ["commodity-location-basis"],
         sectionId: "mechanism",
@@ -257834,21 +257834,21 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "원자재 선적증서 인도의 뜻과 사례에서 맡는 역할을 설명하세요.",
+          "선적증서를 받았을 때 얻는 권리와 출고까지 남은 절차는 무엇일까?",
         answerChecklist: [
           "원자재 선적증서 인도",
-          "증서 인수 뒤 발행 시설에 5,000부셸 출고를 요청합니다.",
-          "증서 취득과 실제 적재 완료를 같은 시점으로 보지 않습니다.",
+          "증서 인수 뒤 발행 시설에 5,000부셸 출고를 요청한다.",
+          "증서 취득과 실제 적재 완료를 같은 시점으로 보지 않는다.",
         ],
         requiredConcepts: ["commodity-shipping-certificate-delivery"],
         sectionId: "mechanism",
       },
       {
         level: "basic",
-        question: "첫 공식 자료가 직접 정하거나 설명하는 범위를 말하세요.",
+        question: "첫 공식 자료가 직접 정하거나 설명하는 범위는 어디까지일까?",
         answerChecklist: [
           "CBOT · Corn Futures Chapter 10",
-          "등급 할인·지역 가산·인도 장소와 2027년·2028년 월물 경계를 확인합니다.",
+          "등급 할인·지역 가산·인도 장소와 2027년·2028년 월물 경계를 확인한다.",
           "적용 범위와 확인 시점",
         ],
         requiredConcepts: ["commodity-delivery-grade-differential"],
@@ -257857,10 +257857,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "두 번째 공식 자료가 첫 자료와 다른 업무를 맡는 이유를 설명하세요.",
+          "두 번째 공식 자료는 첫 자료와 달리 어떤 업무에 쓰일까?",
         answerChecklist: [
           "CME Group · Warehouse Receipts vs. Shipping Certificates",
-          "선적증서를 승인 시설의 인도 약속으로 설명한 공식 범위를 확인합니다.",
+          "선적증서가 발행 시설의 인도 의무를 나타내며 출고를 어디에 요청하는지 설명한다.",
           "두 자료의 목적 차이",
         ],
         requiredConcepts: ["commodity-shipping-certificate-delivery"],
@@ -257868,7 +257868,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "사례의 입력 하나를 바꿔 결과와 통제 행동을 다시 판단하세요.",
+        question: "사례의 조건 하나를 바꾸면 결과와 필요한 조치가 어떻게 달라질까?",
         answerChecklist: ["바꾼 입력", "재계산", "행동 변화"],
         requiredConcepts: [
           "commodity-delivery-grade-differential",
@@ -257880,7 +257880,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "첫 공식 자료를 다른 상품·고객·계약에 적용할 때 남는 반례를 설명하세요.",
+          "첫 자료를 다른 상품이나 고객, 계약에 그대로 적용하기 어려운 사례는 무엇일까?",
         answerChecklist: ["원문 범위", "다른 사실관계", "반례"],
         requiredConcepts: [
           "commodity-delivery-grade-differential",
@@ -257892,7 +257892,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 공식 자료를 하나의 기준으로 합치면 놓치는 조건을 설명하세요.",
+          "두 공식 자료를 한 기준으로 합치면 어떤 조건을 놓칠까?",
         answerChecklist: ["기관 목적", "계약 또는 관할 범위", "확인 시점"],
         requiredConcepts: [
           "commodity-delivery-grade-differential",
@@ -257904,8 +257904,8 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "기존 정본과 이 글의 책임이 갈리는 지점을 숫자·계약·운영으로 설명하세요.",
-        answerChecklist: ["기존 정본", "새 글 범위", "책임 경계"],
+          "앞 글과 이 글은 숫자와 계약 조건, 처리 절차 중 어디까지 다룰까?",
+        answerChecklist: ["앞 글에서 확인한 내용", "이 글에서 다루는 범위", "책임 경계"],
         requiredConcepts: [
           "commodity-delivery-grade-differential",
           "commodity-location-basis",
@@ -257919,30 +257919,30 @@ export const ARTICLE_LEARNING: Readonly<
         title: "CBOT · Corn Futures Chapter 10",
         href: "https://www.cmegroup.com/rulebook/CBOT/I/10.pdf",
         problem:
-          "본문의 계산·계약·운영 판단 가운데 공식 자료가 직접 정하거나 설명한 범위를 확인합니다.",
+          "계산 방법과 계약 조건, 처리 절차 중 공식 자료가 직접 정하거나 설명한 범위를 확인한다.",
         contribution:
-          "3등급 할인(한 조건 2센트·두 조건 4센트), 2027년 12월물까지와 2028년 3월물부터의 두 지역 가산표, 인도 장소를 확인합니다.",
+          "3등급 할인은 한 조건에 해당하면 2센트, 두 조건에 해당하면 4센트다. 인도 지역별 가산표는 2027년 12월물까지와 2028년 3월물부터로 구분한다.",
         assumptions:
-          "본문의 숫자는 설명용이며 자료의 상품·회사·관할·시행시점과 구분합니다.",
+          "예시로 정한 수치와 공식 자료가 적용되는 상품, 회사, 관할과 시행 시점을 구분한다.",
         evidenceScope:
-          "인용한 거래소·감독기관·국제기준 문서가 직접 다룬 범위입니다.",
+          "인용한 거래소와 감독기관의 문서, 국제 기준에서 직접 다룬 범위다.",
         notClaim:
-          "이 자료 하나가 다른 국가·계약과 개별 거래의 가격·승인·분쟁 결론을 자동으로 정하지 않습니다.",
+          "이 자료 하나로 다른 나라의 계약 조건이나 개별 거래의 가격, 승인 여부와 분쟁 결과를 판단할 수 없다.",
         sectionId: "source",
       },
       {
         title: "CME Group · Warehouse Receipts vs. Shipping Certificates",
         href: "https://www.cmegroup.com/education/articles-and-reports/warehouse-receipts-vs-shipping-certificates-frequently-asked-questions",
         problem:
-          "본문의 계산·계약·운영 판단 가운데 공식 자료가 직접 정하거나 설명한 범위를 확인합니다.",
+          "계산 방법과 계약 조건, 처리 절차 중 공식 자료가 직접 정하거나 설명한 범위를 확인한다.",
         contribution:
-          "선적증서를 승인 시설의 인도 약속으로 설명한 공식 범위를 확인합니다.",
+          "선적증서가 발행 시설의 인도 의무를 나타내며 출고를 어디에 요청하는지 설명한다.",
         assumptions:
-          "본문의 숫자는 설명용이며 자료의 상품·회사·관할·시행시점과 구분합니다.",
+          "예시로 정한 수치와 공식 자료가 적용되는 상품, 회사, 관할과 시행 시점을 구분한다.",
         evidenceScope:
-          "인용한 거래소·감독기관·국제기준 문서가 직접 다룬 범위입니다.",
+          "인용한 거래소와 감독기관의 문서, 국제 기준에서 직접 다룬 범위다.",
         notClaim:
-          "이 자료 하나가 다른 국가·계약과 개별 거래의 가격·승인·분쟁 결론을 자동으로 정하지 않습니다.",
+          "이 자료 하나로 다른 나라의 계약 조건이나 개별 거래의 가격, 승인 여부와 분쟁 결과를 판단할 수 없다.",
         sectionId: "comparison",
       },
     ],
@@ -257950,27 +257950,27 @@ export const ARTICLE_LEARNING: Readonly<
   "markets/derivatives-investigation-audit-trail-and-legal-hold": {
     entryLevel: false,
     entryNote:
-      "10시00분00.100초 주문, .350초 수정, .600초 취소와 10초 전 대화를 한 조사 사건으로 묶습니다.",
+      "10시 00분 00.100초 주문과 .350초 수정, .600초 취소를 약 10초 전 대화와 대조한다.",
     coreIdea:
-      "파생상품 조사는 주문·수정·취소·체결과 통신·신원 자료를 같은 시각표에 놓고 원본 형식과 메타데이터, 수집·열람 이력을 보존하며, 범위가 정해진 법적 보류로 삭제를 멈춰 다른 검토자가 재현할 수 있게 해야 합니다.",
+      "주문과 수정, 취소와 체결 기록을 통신 및 신원 자료와 시간순으로 연결한다. 원본 형식과 메타데이터, 수집과 열람 이력을 보존하고 법적 보류 범위에서 삭제를 중지해 다른 검토자도 조사 과정을 재현할 수 있게 한다.",
     assumedKnowledge: [
       {
         id: "derivatives-sales-record-lineage",
-        role: "이번 글의 수치·계약·운영 판단에 필요한 선수 개념입니다.",
+        role: "계산과 계약 조건, 거래 후 절차를 이해하는 데 필요한 개념을 먼저 확인한다.",
       },
     ],
     introducedHere: [
       {
         id: "derivatives-sequenced-audit-trail",
-        role: "파생상품 순서 감사기록을 본문의 숫자 사례와 공식 자료에 연결합니다.",
+        role: "주문을 변경한 사람과 시각, 변경 전후의 값으로 사건 순서를 복원한다.",
       },
       {
         id: "native-record-metadata-preservation",
-        role: "금융 원본 메타데이터 보존을 본문의 숫자 사례와 공식 자료에 연결합니다.",
+        role: "전자 자료의 원본 형식과 메타데이터를 함께 남겨야 하는 이유를 공식 지침에 비춰 설명한다.",
       },
       {
         id: "regulatory-legal-hold",
-        role: "규제조사 법적 보류을 본문의 숫자 사례와 공식 자료에 연결합니다.",
+        role: "규제기관 조사에 필요한 자료의 범위와 자동 삭제를 보류하는 절차를 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -257978,56 +257978,56 @@ export const ARTICLE_LEARNING: Readonly<
         id: "derivatives-sequenced-audit-trail",
         sectionId: "names",
         intuition:
-          "파생상품 순서 감사기록이 사례에서 맡는 일을 숫자와 실제 행동으로 구분합니다.",
-        workedExample: ".100 주문에서 .600 취소까지 0.5초를 복원합니다.",
-        boundary: "최종 주문 상태 한 줄과 같지 않습니다.",
+          "누가 언제 주문을 내고 수정하고 취소했는지 원래 순서대로 확인할 수 있다.",
+        workedExample: ".100 주문에서 .600 취소까지 0.5초를 복원한다.",
+        boundary: "최종 주문 상태 한 줄과 같지 않는다.",
       },
       {
         id: "native-record-metadata-preservation",
         sectionId: "names",
         intuition:
-          "금융 원본 메타데이터 보존이 사례에서 맡는 일을 숫자와 실제 행동으로 구분합니다.",
-        workedExample: "메신저 원본과 내보낸 PDF를 별도 파일로 둡니다.",
-        boundary: "화면에 같은 문장이 보인다고 속성이 보존된 것은 아닙니다.",
+          "전자 자료의 원래 형식과 작성자, 시각, 수정 이력을 보존해 나중에 내용을 검증할 수 있게 한다.",
+        workedExample: "메신저 원본과 내보낸 PDF를 별도 파일로 둔다.",
+        boundary: "화면에 같은 문장이 보인다고 속성이 보존된 것은 아니다.",
       },
       {
         id: "regulatory-legal-hold",
         sectionId: "names",
         intuition:
-          "규제조사 법적 보류이 사례에서 맡는 일을 숫자와 실제 행동으로 구분합니다.",
-        workedExample: "주문 계정과 관련 대화의 자동 삭제를 중지합니다.",
-        boundary: "회사 자료 전체를 영구 보관하는 명령이 아닙니다.",
+          "조사가 진행되는 동안 사건과 관련된 자료에 한해 정해진 삭제 일정을 잠시 멈춘다.",
+        workedExample: "주문 계정과 관련 대화의 자동 삭제를 중지한다.",
+        boundary: "회사 자료 전체를 영구 보관하는 명령이 아니다.",
       },
     ],
     conceptStages: [
       {
         label: "1단계 · 선수 개념",
         relation:
-          "기존 정본의 가격·계약·운영 구분을 이번 판단의 출발점으로 씁니다.",
+          "앞서 구분한 가격과 계약 조건, 처리 절차를 이번 사례에 적용한다.",
         concepts: ["derivatives-sales-record-lineage"],
       },
       {
         label: "2단계 · 파생상품 순서 감사기록",
-        relation: "사례의 숫자를 첫 업무 판단으로 바꿉니다.",
+        relation: "사례에 주어진 숫자로 첫 단계에서 필요한 조치를 판단한다.",
         concepts: ["derivatives-sequenced-audit-trail"],
       },
       {
         label: "3단계 · 금융 원본 메타데이터 보존",
-        relation: "첫 판단의 결과를 다음 계약·운영 통제로 잇습니다.",
+        relation: "앞서 확인한 결과를 토대로 다음 계약 조건과 처리 절차를 살핀다.",
         concepts: ["native-record-metadata-preservation"],
       },
       {
         label: "4단계 · 규제조사 법적 보류",
-        relation: "전체 판단의 적용 범위와 남는 위험을 검사합니다.",
+        relation: "앞에서 내린 결론을 어디까지 적용할 수 있고 어떤 위험이 남는지 검토한다.",
         concepts: ["regulatory-legal-hold"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "핵심 숫자 사례의 입력·단위·계산 순서를 설명하세요.",
+        question: "핵심 예시에서 어떤 숫자와 단위를 쓰고 어떤 순서로 계산할까?",
         answerChecklist: [
-          ".100초 주문에서 .350초 수정과 .600초 취소까지 0.5초를 계산하고 09시59분50초 대화와 10시05분 경보를 같은 시각표에 놓습니다.",
+          ".100초 주문부터 .350초 수정과 .600초 취소까지 0.5초가 걸린다. 09시 59분 50초의 대화와 10시 05분 경보도 같은 시간 기준으로 정리한다.",
           "입력과 단위",
           "계산 뒤 행동",
         ],
@@ -258037,11 +258037,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "파생상품 순서 감사기록의 뜻과 사례에서 맡는 역할을 설명하세요.",
+          "감사 기록에서 주문과 수정, 취소 순서를 복원하려면 어떤 정보가 필요할까?",
         answerChecklist: [
           "파생상품 순서 감사기록",
-          ".100 주문에서 .600 취소까지 0.5초를 복원합니다.",
-          "최종 주문 상태 한 줄과 같지 않습니다.",
+          ".100 주문에서 .600 취소까지 0.5초를 복원한다.",
+          "최종 주문 상태 한 줄과 같지 않는다.",
         ],
         requiredConcepts: ["derivatives-sequenced-audit-trail"],
         sectionId: "names",
@@ -258049,32 +258049,32 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "금융 원본 메타데이터 보존의 뜻과 사례에서 맡는 역할을 설명하세요.",
+          "조사 자료를 보존할 때 원래 파일 형식과 메타데이터를 함께 남겨야 하는 이유는 무엇일까?",
         answerChecklist: [
           "금융 원본 메타데이터 보존",
-          "메신저 원본과 내보낸 PDF를 별도 파일로 둡니다.",
-          "화면에 같은 문장이 보인다고 속성이 보존된 것은 아닙니다.",
+          "메신저 원본과 내보낸 PDF를 별도 파일로 둔다.",
+          "화면에 같은 문장이 보인다고 속성이 보존된 것은 아니다.",
         ],
         requiredConcepts: ["native-record-metadata-preservation"],
         sectionId: "mechanism",
       },
       {
         level: "basic",
-        question: "규제조사 법적 보류의 뜻과 사례에서 맡는 역할을 설명하세요.",
+        question: "규제기관 조사로 삭제를 보류할 때 어떤 기준으로 대상과 범위를 정할까?",
         answerChecklist: [
           "규제조사 법적 보류",
-          "주문 계정과 관련 대화의 자동 삭제를 중지합니다.",
-          "회사 자료 전체를 영구 보관하는 명령이 아닙니다.",
+          "주문 계정과 관련 대화의 자동 삭제를 중지한다.",
+          "회사 자료 전체를 영구 보관하는 명령이 아니다.",
         ],
         requiredConcepts: ["regulatory-legal-hold"],
         sectionId: "mechanism",
       },
       {
         level: "basic",
-        question: "첫 공식 자료가 직접 정하거나 설명하는 범위를 말하세요.",
+        question: "첫 공식 자료가 직접 정하거나 설명하는 범위는 어디까지일까?",
         answerChecklist: [
           "CFTC · Enforcement Manual",
-          "이메일·즉시 메시지·계좌·오디오와 원본 형식 자료를 조사 입력으로 다루는 범위를 확인합니다.",
+          "이메일과 메신저 대화, 계좌 명세서와 녹음 파일을 원래 형식으로 제출하는 지침을 설명한다.",
           "적용 범위와 확인 시점",
         ],
         requiredConcepts: ["derivatives-sequenced-audit-trail"],
@@ -258083,10 +258083,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "두 번째 공식 자료가 첫 자료와 다른 업무를 맡는 이유를 설명하세요.",
+          "두 번째 공식 자료는 첫 자료와 달리 어떤 업무에 쓰일까?",
         answerChecklist: [
           "ESMA · MiFIR Article 25",
-          "주문 특성과 그 결과 거래를 연결해 보관하는 EU 의무를 확인합니다.",
+          "거래시설 운영자가 주문 특성과 그 결과로 체결한 거래를 연결해 기록하도록 한 EU 규정이다.",
           "두 자료의 목적 차이",
         ],
         requiredConcepts: ["regulatory-legal-hold"],
@@ -258094,7 +258094,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "사례의 입력 하나를 바꿔 결과와 통제 행동을 다시 판단하세요.",
+        question: "사례의 조건 하나를 바꾸면 결과와 필요한 조치가 어떻게 달라질까?",
         answerChecklist: ["바꾼 입력", "재계산", "행동 변화"],
         requiredConcepts: [
           "derivatives-sequenced-audit-trail",
@@ -258106,7 +258106,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "첫 공식 자료를 다른 상품·고객·계약에 적용할 때 남는 반례를 설명하세요.",
+          "첫 자료를 다른 상품이나 고객, 계약에 그대로 적용하기 어려운 사례는 무엇일까?",
         answerChecklist: ["원문 범위", "다른 사실관계", "반례"],
         requiredConcepts: [
           "derivatives-sequenced-audit-trail",
@@ -258118,7 +258118,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 공식 자료를 하나의 기준으로 합치면 놓치는 조건을 설명하세요.",
+          "두 공식 자료를 한 기준으로 합치면 어떤 조건을 놓칠까?",
         answerChecklist: ["기관 목적", "계약 또는 관할 범위", "확인 시점"],
         requiredConcepts: [
           "derivatives-sequenced-audit-trail",
@@ -258130,8 +258130,8 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "기존 정본과 이 글의 책임이 갈리는 지점을 숫자·계약·운영으로 설명하세요.",
-        answerChecklist: ["기존 정본", "새 글 범위", "책임 경계"],
+          "앞 글과 이 글은 숫자와 계약 조건, 처리 절차 중 어디까지 다룰까?",
+        answerChecklist: ["앞 글에서 확인한 내용", "이 글에서 다루는 범위", "책임 경계"],
         requiredConcepts: [
           "derivatives-sequenced-audit-trail",
           "native-record-metadata-preservation",
@@ -258145,30 +258145,30 @@ export const ARTICLE_LEARNING: Readonly<
         title: "CFTC · Enforcement Manual",
         href: "https://www.cftc.gov/LawRegulation/EnforcementManual.pdf",
         problem:
-          "본문의 계산·계약·운영 판단 가운데 공식 자료가 직접 정하거나 설명한 범위를 확인합니다.",
+          "계산 방법과 계약 조건, 처리 절차 중 공식 자료가 직접 정하거나 설명한 범위를 확인한다.",
         contribution:
-          "이메일·즉시 메시지·계좌·오디오와 원본 형식 자료를 조사 입력으로 다루는 범위를 확인합니다.",
+          "이메일과 메신저 대화, 계좌 명세서와 녹음 파일을 원래 형식으로 제출하는 지침을 설명한다.",
         assumptions:
-          "본문의 숫자는 설명용이며 자료의 상품·회사·관할·시행시점과 구분합니다.",
+          "예시로 정한 수치와 공식 자료가 적용되는 상품, 회사, 관할과 시행 시점을 구분한다.",
         evidenceScope:
-          "인용한 거래소·감독기관·국제기준 문서가 직접 다룬 범위입니다.",
+          "인용한 거래소와 감독기관의 문서, 국제 기준에서 직접 다룬 범위다.",
         notClaim:
-          "이 자료 하나가 다른 국가·계약과 개별 거래의 가격·승인·분쟁 결론을 자동으로 정하지 않습니다.",
+          "이 자료 하나로 다른 나라의 계약 조건이나 개별 거래의 가격, 승인 여부와 분쟁 결과를 판단할 수 없다.",
         sectionId: "source",
       },
       {
         title: "ESMA · MiFIR Article 25",
         href: "https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mifir/article-25-obligation-maintain-records",
         problem:
-          "본문의 계산·계약·운영 판단 가운데 공식 자료가 직접 정하거나 설명한 범위를 확인합니다.",
+          "계산 방법과 계약 조건, 처리 절차 중 공식 자료가 직접 정하거나 설명한 범위를 확인한다.",
         contribution:
-          "주문 특성과 그 결과 거래를 연결해 보관하는 EU 의무를 확인합니다.",
+          "거래시설 운영자가 주문 특성과 그 결과로 체결한 거래를 연결해 기록하도록 한 EU 규정이다.",
         assumptions:
-          "본문의 숫자는 설명용이며 자료의 상품·회사·관할·시행시점과 구분합니다.",
+          "예시로 정한 수치와 공식 자료가 적용되는 상품, 회사, 관할과 시행 시점을 구분한다.",
         evidenceScope:
-          "인용한 거래소·감독기관·국제기준 문서가 직접 다룬 범위입니다.",
+          "인용한 거래소와 감독기관의 문서, 국제 기준에서 직접 다룬 범위다.",
         notClaim:
-          "이 자료 하나가 다른 국가·계약과 개별 거래의 가격·승인·분쟁 결론을 자동으로 정하지 않습니다.",
+          "이 자료 하나로 다른 나라의 계약 조건이나 개별 거래의 가격, 승인 여부와 분쟁 결과를 판단할 수 없다.",
         sectionId: "comparison",
       },
     ],
@@ -258176,27 +258176,27 @@ export const ARTICLE_LEARNING: Readonly<
   "markets/us-uk-derivatives-tax-mark-to-market-and-accounting-link": {
     entryLevel: false,
     entryNote:
-      "같은 파생상품 이익 10을 미국 적격 계약의 장기 6·단기 4와 영국 법인의 회계 손익 출발점으로 나눠 봅니다.",
+      "같은 이익 10을 미국 개인의 적격 계약에서는 장기 6과 단기 4로 나누고 영국 법인에서는 회계 장부로 돌아가 세법 조정을 검토한다.",
     coreIdea:
-      "미국 Section 1256 사례는 계약 범위·연말 시가평가·60대40 성격과 적시 헤지 식별을 확인하고, 영국 법인 사례는 회계상 파생 손익에서 세법 조정을 시작하므로 같은 이익과 상품 이름만으로 국가별 세금 결과를 옮길 수 없습니다.",
+      "미국의 Section 1256 사례에서는 계약 범위와 연말 시가평가, 장기와 단기 60대40 분류, 헤지로 식별한 시점을 확인한다. 영국 법인은 회계상 파생계약 손익에서 시작해 세법상 조정을 검토한다. 상품 이름과 이익이 같아도 과세 결과가 같다고 볼 수 없다.",
     assumedKnowledge: [
       {
         id: "derivatives-tax-timing",
-        role: "이번 글의 수치·계약·운영 판단에 필요한 선수 개념입니다.",
+        role: "계산과 계약 조건, 거래 후 절차를 이해하는 데 필요한 개념을 먼저 확인한다.",
       },
     ],
     introducedHere: [
       {
         id: "section-1256-year-end-mark-ledger",
-        role: "Section 1256 연말 시가평가 장부을 본문의 숫자 사례와 공식 자료에 연결합니다.",
+        role: "미국 Section 1256의 연말 시가평가와 손익 분류를 공식 양식에 비춰 설명한다.",
       },
       {
         id: "uk-corporate-derivative-accounting-link",
-        role: "영국 법인 파생손익 회계 연결을 본문의 숫자 사례와 공식 자료에 연결합니다.",
+        role: "영국 법인의 회계 장부에서 파생계약 손익을 찾아 세법상 검토할 사항을 구분한다.",
       },
       {
         id: "tax-hedge-identification-boundary",
-        role: "세법상 헤지 식별 경계을 본문의 숫자 사례와 공식 자료에 연결합니다.",
+        role: "경제적 헤지 효과와 세법에 따라 거래를 헤지로 식별하는 절차가 왜 다른지 설명한다.",
       },
     ],
     conceptExplanations: [
@@ -258204,56 +258204,56 @@ export const ARTICLE_LEARNING: Readonly<
         id: "section-1256-year-end-mark-ledger",
         sectionId: "names",
         intuition:
-          "Section 1256 연말 시가평가 장부이 사례에서 맡는 일을 숫자와 실제 행동으로 구분합니다.",
-        workedExample: "순이익 10을 일반적으로 장기 6과 단기 4로 나눕니다.",
-        boundary: "모든 선물·옵션과 납세자에 적용하지 않습니다.",
+          "Section 1256에 해당하는 계약의 연말 미결제분을 공정시장가치로 처분한 것으로 보고 손익을 분류한다.",
+        workedExample: "순이익 10을 일반적으로 장기 6과 단기 4로 나눈다.",
+        boundary: "모든 선물·옵션과 납세자에 적용하지 않는다.",
       },
       {
         id: "uk-corporate-derivative-accounting-link",
         sectionId: "names",
         intuition:
-          "영국 법인 파생손익 회계 연결이 사례에서 맡는 일을 숫자와 실제 행동으로 구분합니다.",
-        workedExample: "회계이익 10에서 적용되는 세법 조정을 검토합니다.",
-        boundary: "회계이익을 최종 납부세액으로 읽지 않습니다.",
+          "영국 법인은 회계 장부에 기록한 파생계약 수익과 비용에서 세법상 조정을 시작한다.",
+        workedExample: "회계이익 10에서 적용되는 세법 조정을 검토한다.",
+        boundary: "회계이익을 최종 납부세액으로 읽지 않는다.",
       },
       {
         id: "tax-hedge-identification-boundary",
         sectionId: "names",
         intuition:
-          "세법상 헤지 식별 경계이 사례에서 맡는 일을 숫자와 실제 행동으로 구분합니다.",
-        workedExample: "재고 위험과 선물을 거래 때 식별합니다.",
-        boundary: "경제적 상쇄나 회계 지정만으로 자동 충족되지 않습니다.",
+          "어떤 위험을 어떤 거래로 줄이는지 법에서 정한 시점과 방법에 따라 식별한다.",
+        workedExample: "재고 위험과 선물을 거래 때 식별한다.",
+        boundary: "경제적 상쇄나 회계 지정만으로 자동 충족되지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "1단계 · 선수 개념",
         relation:
-          "기존 정본의 가격·계약·운영 구분을 이번 판단의 출발점으로 씁니다.",
+          "앞서 구분한 가격과 계약 조건, 처리 절차를 이번 사례에 적용한다.",
         concepts: ["derivatives-tax-timing"],
       },
       {
         label: "2단계 · Section 1256 연말 시가평가 장부",
-        relation: "사례의 숫자를 첫 업무 판단으로 바꿉니다.",
+        relation: "사례에 주어진 숫자로 첫 단계에서 필요한 조치를 판단한다.",
         concepts: ["section-1256-year-end-mark-ledger"],
       },
       {
         label: "3단계 · 영국 법인 파생손익 회계 연결",
-        relation: "첫 판단의 결과를 다음 계약·운영 통제로 잇습니다.",
+        relation: "앞서 확인한 결과를 토대로 다음 계약 조건과 처리 절차를 살핀다.",
         concepts: ["uk-corporate-derivative-accounting-link"],
       },
       {
         label: "4단계 · 세법상 헤지 식별 경계",
-        relation: "전체 판단의 적용 범위와 남는 위험을 검사합니다.",
+        relation: "앞에서 내린 결론을 어디까지 적용할 수 있고 어떤 위험이 남는지 검토한다.",
         concepts: ["tax-hedge-identification-boundary"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "핵심 숫자 사례의 입력·단위·계산 순서를 설명하세요.",
+        question: "핵심 예시에서 어떤 숫자와 단위를 쓰고 어떤 순서로 계산할까?",
         answerChecklist: [
-          "미국 적격 계약 순이익 10을 일반적으로 장기 6과 단기 4로 나누고 영국 법인의 회계이익 10은 세법 조정 전 출발점으로 둡니다.",
+          "미국 개인의 적격 계약 순이익 10은 일반적으로 장기 6과 단기 4로 나뉜다. 영국 법인의 회계이익 10은 세법 조정 전 금액이다.",
           "입력과 단위",
           "계산 뒤 행동",
         ],
@@ -258263,11 +258263,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Section 1256 연말 시가평가 장부의 뜻과 사례에서 맡는 역할을 설명하세요.",
+          "미국 Section 1256의 연말 시가평가는 미결제 계약의 손익을 어떻게 처리할까?",
         answerChecklist: [
           "Section 1256 연말 시가평가 장부",
-          "순이익 10을 일반적으로 장기 6과 단기 4로 나눕니다.",
-          "모든 선물·옵션과 납세자에 적용하지 않습니다.",
+          "순이익 10을 일반적으로 장기 6과 단기 4로 나눈다.",
+          "모든 선물·옵션과 납세자에 적용하지 않는다.",
         ],
         requiredConcepts: ["section-1256-year-end-mark-ledger"],
         sectionId: "names",
@@ -258275,11 +258275,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "영국 법인 파생손익 회계 연결의 뜻과 사례에서 맡는 역할을 설명하세요.",
+          "영국 법인은 회계 장부의 파생계약 이익을 세무 계산에 어떻게 반영할까?",
         answerChecklist: [
           "영국 법인 파생손익 회계 연결",
-          "회계이익 10에서 적용되는 세법 조정을 검토합니다.",
-          "회계이익을 최종 납부세액으로 읽지 않습니다.",
+          "회계이익 10에서 적용되는 세법 조정을 검토한다.",
+          "회계이익을 최종 납부세액으로 읽지 않는다.",
         ],
         requiredConcepts: ["uk-corporate-derivative-accounting-link"],
         sectionId: "mechanism",
@@ -258287,21 +258287,21 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "세법상 헤지 식별 경계의 뜻과 사례에서 맡는 역할을 설명하세요.",
+          "세법상 헤지로 식별하려면 거래와 위험을 언제 어떻게 연결해야 할까?",
         answerChecklist: [
           "세법상 헤지 식별 경계",
-          "재고 위험과 선물을 거래 때 식별합니다.",
-          "경제적 상쇄나 회계 지정만으로 자동 충족되지 않습니다.",
+          "재고 위험과 선물을 거래 때 식별한다.",
+          "경제적 상쇄나 회계 지정만으로 자동 충족되지 않는다.",
         ],
         requiredConcepts: ["tax-hedge-identification-boundary"],
         sectionId: "mechanism",
       },
       {
         level: "basic",
-        question: "첫 공식 자료가 직접 정하거나 설명하는 범위를 말하세요.",
+        question: "첫 공식 자료가 직접 정하거나 설명하는 범위는 어디까지일까?",
         answerChecklist: [
           "IRS · Form 6781 (2025)",
-          "Section 1256의 연말 시가평가·60대40 분류와 적시 식별 헤지 예외를 확인합니다.",
+          "Section 1256의 연말 시가평가와 장단기 60대40 분류, 제때 식별한 헤지 거래의 예외를 설명한다.",
           "적용 범위와 확인 시점",
         ],
         requiredConcepts: ["section-1256-year-end-mark-ledger"],
@@ -258310,10 +258310,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "두 번째 공식 자료가 첫 자료와 다른 업무를 맡는 이유를 설명하세요.",
+          "두 번째 공식 자료는 첫 자료와 달리 어떤 업무에 쓰일까?",
         answerChecklist: [
           "HMRC · Corporate Finance Manual CFM50020",
-          "영국 법인 파생계약 손익이 회계 처리와 연결되는 제도의 출발점을 확인합니다.",
+          "영국 법인세 계산에서 파생계약의 회계 처리를 출발점으로 삼는 이유를 설명한다.",
           "두 자료의 목적 차이",
         ],
         requiredConcepts: ["tax-hedge-identification-boundary"],
@@ -258321,7 +258321,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "사례의 입력 하나를 바꿔 결과와 통제 행동을 다시 판단하세요.",
+        question: "사례의 조건 하나를 바꾸면 결과와 필요한 조치가 어떻게 달라질까?",
         answerChecklist: ["바꾼 입력", "재계산", "행동 변화"],
         requiredConcepts: [
           "section-1256-year-end-mark-ledger",
@@ -258333,7 +258333,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "첫 공식 자료를 다른 상품·고객·계약에 적용할 때 남는 반례를 설명하세요.",
+          "첫 자료를 다른 상품이나 고객, 계약에 그대로 적용하기 어려운 사례는 무엇일까?",
         answerChecklist: ["원문 범위", "다른 사실관계", "반례"],
         requiredConcepts: [
           "section-1256-year-end-mark-ledger",
@@ -258345,7 +258345,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 공식 자료를 하나의 기준으로 합치면 놓치는 조건을 설명하세요.",
+          "두 공식 자료를 한 기준으로 합치면 어떤 조건을 놓칠까?",
         answerChecklist: ["기관 목적", "계약 또는 관할 범위", "확인 시점"],
         requiredConcepts: [
           "section-1256-year-end-mark-ledger",
@@ -258357,8 +258357,8 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "기존 정본과 이 글의 책임이 갈리는 지점을 숫자·계약·운영으로 설명하세요.",
-        answerChecklist: ["기존 정본", "새 글 범위", "책임 경계"],
+          "앞 글과 이 글은 숫자와 계약 조건, 처리 절차 중 어디까지 다룰까?",
+        answerChecklist: ["앞 글에서 확인한 내용", "이 글에서 다루는 범위", "책임 경계"],
         requiredConcepts: [
           "section-1256-year-end-mark-ledger",
           "uk-corporate-derivative-accounting-link",
@@ -258370,32 +258370,32 @@ export const ARTICLE_LEARNING: Readonly<
     papers: [
       {
         title: "IRS · Form 6781 (2025)",
-        href: "https://www.irs.gov/pub/irs-access/f6781_accessible.pdf",
+        href: "https://www.irs.gov/pub/irs-prior/f6781--2025.pdf",
         problem:
-          "본문의 계산·계약·운영 판단 가운데 공식 자료가 직접 정하거나 설명한 범위를 확인합니다.",
+          "계산 방법과 계약 조건, 처리 절차 중 공식 자료가 직접 정하거나 설명한 범위를 확인한다.",
         contribution:
-          "Section 1256의 연말 시가평가·60대40 분류와 적시 식별 헤지 예외를 확인합니다.",
+          "Section 1256의 연말 시가평가와 장단기 60대40 분류, 제때 식별한 헤지 거래의 예외를 설명한다.",
         assumptions:
-          "본문의 숫자는 설명용이며 자료의 상품·회사·관할·시행시점과 구분합니다.",
+          "예시로 정한 수치와 공식 자료가 적용되는 상품, 회사, 관할과 시행 시점을 구분한다.",
         evidenceScope:
-          "인용한 거래소·감독기관·국제기준 문서가 직접 다룬 범위입니다.",
+          "인용한 거래소와 감독기관의 문서, 국제 기준에서 직접 다룬 범위다.",
         notClaim:
-          "이 자료 하나가 다른 국가·계약과 개별 거래의 가격·승인·분쟁 결론을 자동으로 정하지 않습니다.",
+          "이 자료 하나로 다른 나라의 계약 조건이나 개별 거래의 가격, 승인 여부와 분쟁 결과를 판단할 수 없다.",
         sectionId: "source",
       },
       {
         title: "HMRC · Corporate Finance Manual CFM50020",
         href: "https://www.gov.uk/hmrc-internal-manuals/corporate-finance-manual/cfm50020",
         problem:
-          "본문의 계산·계약·운영 판단 가운데 공식 자료가 직접 정하거나 설명한 범위를 확인합니다.",
+          "계산 방법과 계약 조건, 처리 절차 중 공식 자료가 직접 정하거나 설명한 범위를 확인한다.",
         contribution:
-          "영국 법인 파생계약 손익이 회계 처리와 연결되는 제도의 출발점을 확인합니다.",
+          "영국 법인세 계산에서 파생계약의 회계 처리를 출발점으로 삼는 이유를 설명한다.",
         assumptions:
-          "본문의 숫자는 설명용이며 자료의 상품·회사·관할·시행시점과 구분합니다.",
+          "예시로 정한 수치와 공식 자료가 적용되는 상품, 회사, 관할과 시행 시점을 구분한다.",
         evidenceScope:
-          "인용한 거래소·감독기관·국제기준 문서가 직접 다룬 범위입니다.",
+          "인용한 거래소와 감독기관의 문서, 국제 기준에서 직접 다룬 범위다.",
         notClaim:
-          "이 자료 하나가 다른 국가·계약과 개별 거래의 가격·승인·분쟁 결론을 자동으로 정하지 않습니다.",
+          "이 자료 하나로 다른 나라의 계약 조건이나 개별 거래의 가격, 승인 여부와 분쟁 결과를 판단할 수 없다.",
         sectionId: "comparison",
       },
     ],
@@ -258403,27 +258403,27 @@ export const ARTICLE_LEARNING: Readonly<
   "markets/fractional-investment-trust-beneficiary-certificates": {
     entryLevel: false,
     entryNote:
-      "임대수입 1억 원에서 비용 1,500만 원을 빼고 1,000좌에 나눠 좌당 8만5천 원이 오는 길을 추적합니다.",
+      "임대수입 1억 원에서 비용 1,500만 원을 빼고 남은 현금을 1,000좌에 나누면 좌당 8만 5천 원이다.",
     coreIdea:
-      "조각투자는 원자산 감정가와 투자자가 가진 법적 청구권을 구분하고 수입·비용·신탁 장부·기준일 좌수로 배분액을 추적해야 하며, 증권성 실질판단과 발행·유통 분리, 비금전신탁 수익증권 시장의 허용 범위를 확인해야 합니다.",
+      "원자산의 감정가와 조각투자자가 가진 법적 청구권을 구분한다. 수입과 비용, 신탁 장부와 기준일 좌수를 대조해 배분액을 계산한다. 권리의 실질에 따른 증권 여부와 발행과 유통을 분리하는 원칙, 비금전신탁 수익증권의 유통 범위도 확인한다.",
     assumedKnowledge: [
       {
         id: "financial-product-claim-map",
-        role: "이번 글의 수치·계약·운영 판단에 필요한 선수 개념입니다.",
+        role: "계산과 계약 조건, 거래 후 절차를 이해하는 데 필요한 개념을 먼저 확인한다.",
       },
     ],
     introducedHere: [
       {
         id: "fractional-security-substance-test",
-        role: "조각투자 증권성 실질판단을 본문의 숫자 사례와 공식 자료에 연결합니다.",
+        role: "조각투자자의 실제 권리와 손익 구조를 바탕으로 증권 여부를 판단하는 원칙을 설명한다.",
       },
       {
         id: "nonmonetary-trust-beneficiary-certificate",
-        role: "비금전신탁 수익증권을 본문의 숫자 사례와 공식 자료에 연결합니다.",
+        role: "비금전신탁 수익증권으로 임대수입의 배분을 받을 권리를 어떻게 나타내는지 계산한다.",
       },
       {
         id: "fractional-investment-issuance-distribution-separation",
-        role: "조각투자 발행·유통 분리을 본문의 숫자 사례와 공식 자료에 연결합니다.",
+        role: "조각투자 상품을 발행하는 업무와 발행 뒤 유통시장을 운영하는 업무를 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -258431,56 +258431,56 @@ export const ARTICLE_LEARNING: Readonly<
         id: "fractional-security-substance-test",
         sectionId: "names",
         intuition:
-          "조각투자 증권성 실질판단이 사례에서 맡는 일을 숫자와 실제 행동으로 구분합니다.",
-        workedExample: "부동산 조각의 배분·처분·운영 의존 권리를 확인합니다.",
-        boundary: "모든 공동구매를 같은 증권으로 분류하지 않습니다.",
+          "부동산 조각이라는 이름보다 투자자가 가진 실제 청구권과 손익 구조를 확인한다.",
+        workedExample: "부동산 조각의 배분·처분·운영 의존 권리를 확인한다.",
+        boundary: "모든 공동구매를 같은 증권으로 분류하지 않는다.",
       },
       {
         id: "nonmonetary-trust-beneficiary-certificate",
         sectionId: "names",
         intuition:
-          "비금전신탁 수익증권이 사례에서 맡는 일을 숫자와 실제 행동으로 구분합니다.",
-        workedExample: "임대 순현금 8,500만 원의 권리를 1,000좌로 나타냅니다.",
-        boundary: "원자산 등기 지분이나 원금보장 예금과 같지 않습니다.",
+          "돈이 아닌 자산을 신탁하고 현금을 배분받을 권리를 증권으로 표시한다.",
+        workedExample: "임대료에서 비용을 뺀 8,500만 원을 배분받을 권리를 1,000좌로 나타낸다.",
+        boundary: "원자산 등기 지분이나 원금보장 예금과 같지 않는다.",
       },
       {
         id: "fractional-investment-issuance-distribution-separation",
         sectionId: "names",
         intuition:
-          "조각투자 발행·유통 분리이 사례에서 맡는 일을 숫자와 실제 행동으로 구분합니다.",
-        workedExample: "발행 설명서와 장외거래소 체결 장부를 나눕니다.",
-        boundary: "시장 개설이 개별 상품의 수익성과 안전을 보증하지 않습니다.",
+          "권리를 발행한 회사와 발행 뒤 거래시장을 운영할 회사가 맡는 일과 책임을 구분한다.",
+        workedExample: "발행 설명서와 장외거래소 체결 장부를 나눈다.",
+        boundary: "시장 개설이 개별 상품의 수익성과 안전을 보증하지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "1단계 · 선수 개념",
         relation:
-          "기존 정본의 가격·계약·운영 구분을 이번 판단의 출발점으로 씁니다.",
+          "앞서 구분한 가격과 계약 조건, 처리 절차를 이번 사례에 적용한다.",
         concepts: ["financial-product-claim-map"],
       },
       {
         label: "2단계 · 조각투자 증권성 실질판단",
-        relation: "사례의 숫자를 첫 업무 판단으로 바꿉니다.",
+        relation: "사례에 주어진 숫자로 첫 단계에서 필요한 조치를 판단한다.",
         concepts: ["fractional-security-substance-test"],
       },
       {
         label: "3단계 · 비금전신탁 수익증권",
-        relation: "첫 판단의 결과를 다음 계약·운영 통제로 잇습니다.",
+        relation: "앞서 확인한 결과를 토대로 다음 계약 조건과 처리 절차를 살핀다.",
         concepts: ["nonmonetary-trust-beneficiary-certificate"],
       },
       {
         label: "4단계 · 조각투자 발행·유통 분리",
-        relation: "전체 판단의 적용 범위와 남는 위험을 검사합니다.",
+        relation: "앞에서 내린 결론을 어디까지 적용할 수 있고 어떤 위험이 남는지 검토한다.",
         concepts: ["fractional-investment-issuance-distribution-separation"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "핵심 숫자 사례의 입력·단위·계산 순서를 설명하세요.",
+        question: "핵심 예시에서 어떤 숫자와 단위를 쓰고 어떤 순서로 계산할까?",
         answerChecklist: [
-          "임대수입 1억 원에서 비용 1,500만 원을 빼 배분 가능 현금 8,500만 원을 구하고 1,000좌로 나눠 좌당 8만5천 원을 계산합니다.",
+          "임대수입 1억 원에서 비용 1,500만 원을 빼고 남은 현금 8,500만 원을 1,000좌로 나누면 좌당 8만 5천 원이다.",
           "입력과 단위",
           "계산 뒤 행동",
         ],
@@ -258490,22 +258490,22 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "조각투자 증권성 실질판단의 뜻과 사례에서 맡는 역할을 설명하세요.",
+          "조각투자 상품이 증권인지 판단하려면 어떤 권리와 운영 구조를 살펴야 할까?",
         answerChecklist: [
           "조각투자 증권성 실질판단",
-          "부동산 조각의 배분·처분·운영 의존 권리를 확인합니다.",
-          "모든 공동구매를 같은 증권으로 분류하지 않습니다.",
+          "부동산 조각의 배분·처분·운영 의존 권리를 확인한다.",
+          "모든 공동구매를 같은 증권으로 분류하지 않는다.",
         ],
         requiredConcepts: ["fractional-security-substance-test"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "비금전신탁 수익증권의 뜻과 사례에서 맡는 역할을 설명하세요.",
+        question: "비금전신탁 수익증권은 이 사례에서 어떤 권리를 나타낼까?",
         answerChecklist: [
           "비금전신탁 수익증권",
-          "임대 순현금 8,500만 원의 권리를 1,000좌로 나타냅니다.",
-          "원자산 등기 지분이나 원금보장 예금과 같지 않습니다.",
+          "임대료에서 비용을 뺀 8,500만 원을 배분받을 권리를 1,000좌로 나타낸다.",
+          "원자산 등기 지분이나 원금보장 예금과 같지 않는다.",
         ],
         requiredConcepts: ["nonmonetary-trust-beneficiary-certificate"],
         sectionId: "mechanism",
@@ -258513,11 +258513,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "조각투자 발행·유통 분리의 뜻과 사례에서 맡는 역할을 설명하세요.",
+          "조각투자에서 발행과 유통을 분리한다는 말은 무엇을 뜻할까?",
         answerChecklist: [
           "조각투자 발행·유통 분리",
-          "발행 설명서와 장외거래소 체결 장부를 나눕니다.",
-          "시장 개설이 개별 상품의 수익성과 안전을 보증하지 않습니다.",
+          "발행 설명서와 장외거래소 체결 장부를 나눈다.",
+          "시장 개설이 개별 상품의 수익성과 안전을 보증하지 않는다.",
         ],
         requiredConcepts: [
           "fractional-investment-issuance-distribution-separation",
@@ -258526,10 +258526,10 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "첫 공식 자료가 직접 정하거나 설명하는 범위를 말하세요.",
+        question: "첫 공식 자료가 직접 정하거나 설명하는 범위는 어디까지일까?",
         answerChecklist: [
           "금융위원회 · 조각투자 가이드라인",
-          "상품 이름보다 권리의 실질로 증권성을 판단하고 발행·유통 규율을 검토하는 원칙을 확인합니다.",
+          "권리의 실질에 따라 증권 여부를 판단하고 발행과 유통에 적용되는 규율을 검토한다.",
           "적용 범위와 확인 시점",
         ],
         requiredConcepts: ["fractional-security-substance-test"],
@@ -258538,10 +258538,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "두 번째 공식 자료가 첫 자료와 다른 업무를 맡는 이유를 설명하세요.",
+          "두 번째 공식 자료는 첫 자료와 달리 어떤 업무에 쓰일까?",
         answerChecklist: [
           "금융위원회 · 비금전신탁 수익증권 장외거래소 예비인가",
-          "2026년 예비인가가 신탁 수익증권에 한정되고 투자계약증권을 포함하지 않는 범위를 확인합니다.",
+          "2026년의 해당 예비인가 범위는 신탁 수익증권으로 한정됐고 투자계약증권은 제외됐다.",
           "두 자료의 목적 차이",
         ],
         requiredConcepts: [
@@ -258551,7 +258551,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "사례의 입력 하나를 바꿔 결과와 통제 행동을 다시 판단하세요.",
+        question: "사례의 조건 하나를 바꾸면 결과와 필요한 조치가 어떻게 달라질까?",
         answerChecklist: ["바꾼 입력", "재계산", "행동 변화"],
         requiredConcepts: [
           "fractional-security-substance-test",
@@ -258563,7 +258563,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "첫 공식 자료를 다른 상품·고객·계약에 적용할 때 남는 반례를 설명하세요.",
+          "첫 자료를 다른 상품이나 고객, 계약에 그대로 적용하기 어려운 사례는 무엇일까?",
         answerChecklist: ["원문 범위", "다른 사실관계", "반례"],
         requiredConcepts: [
           "fractional-security-substance-test",
@@ -258575,7 +258575,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 공식 자료를 하나의 기준으로 합치면 놓치는 조건을 설명하세요.",
+          "두 공식 자료를 한 기준으로 합치면 어떤 조건을 놓칠까?",
         answerChecklist: ["기관 목적", "계약 또는 관할 범위", "확인 시점"],
         requiredConcepts: [
           "fractional-security-substance-test",
@@ -258587,8 +258587,8 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "기존 정본과 이 글의 책임이 갈리는 지점을 숫자·계약·운영으로 설명하세요.",
-        answerChecklist: ["기존 정본", "새 글 범위", "책임 경계"],
+          "앞 글과 이 글은 숫자와 계약 조건, 처리 절차 중 어디까지 다룰까?",
+        answerChecklist: ["앞 글에서 확인한 내용", "이 글에서 다루는 범위", "책임 경계"],
         requiredConcepts: [
           "fractional-security-substance-test",
           "nonmonetary-trust-beneficiary-certificate",
@@ -258602,30 +258602,30 @@ export const ARTICLE_LEARNING: Readonly<
         title: "금융위원회 · 조각투자 가이드라인",
         href: "https://www.fsc.go.kr/po010102/77728",
         problem:
-          "본문의 계산·계약·운영 판단 가운데 공식 자료가 직접 정하거나 설명한 범위를 확인합니다.",
+          "계산 방법과 계약 조건, 처리 절차 중 공식 자료가 직접 정하거나 설명한 범위를 확인한다.",
         contribution:
-          "상품 이름보다 권리의 실질로 증권성을 판단하고 발행·유통 규율을 검토하는 원칙을 확인합니다.",
+          "권리의 실질에 따라 증권 여부를 판단하고 발행과 유통에 적용되는 규율을 검토한다.",
         assumptions:
-          "본문의 숫자는 설명용이며 자료의 상품·회사·관할·시행시점과 구분합니다.",
+          "예시로 정한 수치와 공식 자료가 적용되는 상품, 회사, 관할과 시행 시점을 구분한다.",
         evidenceScope:
-          "인용한 거래소·감독기관·국제기준 문서가 직접 다룬 범위입니다.",
+          "인용한 거래소와 감독기관의 문서, 국제 기준에서 직접 다룬 범위다.",
         notClaim:
-          "이 자료 하나가 다른 국가·계약과 개별 거래의 가격·승인·분쟁 결론을 자동으로 정하지 않습니다.",
+          "이 자료 하나로 다른 나라의 계약 조건이나 개별 거래의 가격, 승인 여부와 분쟁 결과를 판단할 수 없다.",
         sectionId: "source",
       },
       {
         title: "금융위원회 · 비금전신탁 수익증권 장외거래소 예비인가",
         href: "https://www.fsc.go.kr/no010101/86295",
         problem:
-          "본문의 계산·계약·운영 판단 가운데 공식 자료가 직접 정하거나 설명한 범위를 확인합니다.",
+          "계산 방법과 계약 조건, 처리 절차 중 공식 자료가 직접 정하거나 설명한 범위를 확인한다.",
         contribution:
-          "2026년 예비인가가 신탁 수익증권에 한정되고 투자계약증권을 포함하지 않는 범위를 확인합니다.",
+          "2026년의 해당 예비인가 범위는 신탁 수익증권으로 한정됐고 투자계약증권은 제외됐다.",
         assumptions:
-          "본문의 숫자는 설명용이며 자료의 상품·회사·관할·시행시점과 구분합니다.",
+          "예시로 정한 수치와 공식 자료가 적용되는 상품, 회사, 관할과 시행 시점을 구분한다.",
         evidenceScope:
-          "인용한 거래소·감독기관·국제기준 문서가 직접 다룬 범위입니다.",
+          "인용한 거래소와 감독기관의 문서, 국제 기준에서 직접 다룬 범위다.",
         notClaim:
-          "이 자료 하나가 다른 국가·계약과 개별 거래의 가격·승인·분쟁 결론을 자동으로 정하지 않습니다.",
+          "이 자료 하나로 다른 나라의 계약 조건이나 개별 거래의 가격, 승인 여부와 분쟁 결과를 판단할 수 없다.",
         sectionId: "comparison",
       },
     ],
@@ -275045,186 +275045,186 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "business/corporate-governance-filings": {
     entryNote:
-      "창업자 두 사람이 액면 500원 주식 200,000주를 가진 회사가 20억 원을 받고 새 주식 100,000주를 내주는 사례로, 정관에서 결의, 서명, 등기까지 서류 사슬과 그해 결산, 다음 해 외부감사 판정을 따라갑니다.",
+      "창업자 두 사람이 액면 500원인 주식 200,000주를 가진 회사가 20억 원을 받고 새로 100,000주를 발행한다. 정관을 확인하고 결의와 서명, 등기를 거쳐 그해에 결산한 뒤 다음 해 말 수치로 외부감사 대상인지 따져 본다.",
     coreIdea:
-      "회사는 스스로 서명할 수 없어서 맞는 기관이 맞는 문턱으로 정하고, 대표가 등록된 도장으로 서명하고, 2주 안에 등기부에 올리는 사슬이 결정을 바깥의 사실로 만듭니다. 소규모 특례는 자본금 기준이라 큰 투자 뒤에도 남고, 투자로 커진 자산은 외부감사 의무를 부릅니다.",
+      "회사는 스스로 서명할 수 없다. 권한이 있는 기관이 결의 요건을 갖춰 결정하면 대표가 등록한 도장을 찍고 변경 사항을 2주 안에 등기해 외부에 알린다. 큰 투자를 받아도 자본금이 작으면 소규모 특례가 유지된다. 한편 투자로 자산이 늘면 외부감사를 받아야 할 수도 있다.",
     assumedKnowledge: [
-      { id: "biz-tips-grant-without-dilution", role: "투자가 새 주식을 발행해 지분을 나누는 대가로 돈을 받는 일이라는 구분을 출발점으로 씁니다." },
-      { id: "working-capital-gap", role: "개발비 자산화로 결산 손실이 줄어도 현금은 그대로라는 점을 장부 이익과 현금의 차이로 설명합니다." },
+      { id: "biz-tips-grant-without-dilution", role: "투자를 받을 때는 회사가 새 주식을 발행해 지분을 나눠 주고 그 대가로 돈을 받는다." },
+      { id: "working-capital-gap", role: "개발비를 자산으로 올려 결산 손실이 줄어도 통장 잔액은 그대로다. 장부의 이익과 현금은 이렇게 달라진다." },
     ],
     introducedHere: [
-      { id: "biz-gov-resolution-thresholds", role: "전체 300,000주에서 보통결의 75,000주, 특별결의 100,000주와 전원 출석 200,000주 문턱을 셉니다." },
-      { id: "biz-gov-par-capital-vs-cash", role: "20억 원을 받아도 자본금은 5,000만 원만 늘어 1.5억 원이 되는 이유를 계산합니다." },
-      { id: "biz-gov-small-company-exemptions", role: "이사 1명 회사에서 신주 발행을 주주총회가 정하고 서면결의로 갈음하는 흐름을 설명합니다." },
-      { id: "biz-gov-minutes-authority-chain", role: "정관, 결의, 서명, 납입, 등기, 명부의 여섯 고리가 각각 무엇을 증명하는지 따라갑니다." },
-      { id: "biz-gov-change-registration-deadline", role: "변경등기 2주 기한과 이사 개인 과태료, 중임 등기 누락 사례를 다룹니다." },
-      { id: "biz-gov-corporate-seal-control", role: "법인 인감과 사용인감의 쓰임과 보관자, 승인자 분리를 점검표로 정리합니다." },
-      { id: "biz-gov-annual-close-approval", role: "월 마감에서 결산, 정기주주총회 승인, 3월 31일 신고까지의 순서와 감가상각, 개발비 판단을 계산합니다." },
-      { id: "biz-gov-external-audit-trigger", role: "다음 해 말 자산 135억 원과 직원 105명으로 4개 중 2개를 채우는 판정을 셉니다." },
+      { id: "biz-gov-resolution-thresholds", role: "전체 300,000주 중 보통결의에 75,000주, 특별결의에 100,000주가 필요한 이유를 알아본다. 전원 출석 때 특별결의에 필요한 200,000주도 계산한다." },
+      { id: "biz-gov-par-capital-vs-cash", role: "20억 원을 받아도 자본금은 5,000만 원만 늘어 1.5억 원이 되는 이유를 계산으로 확인한다." },
+      { id: "biz-gov-small-company-exemptions", role: "이사가 1명인 회사가 주주총회에서 신주 발행을 결정할 때 서면결의로 회의를 대신하는 절차를 살펴본다." },
+      { id: "biz-gov-minutes-authority-chain", role: "정관과 결의, 서명과 납입, 등기와 주주명부가 각각 무엇을 증명하는지 살펴본다." },
+      { id: "biz-gov-change-registration-deadline", role: "중임 등기를 빠뜨린 사례로 변경등기 기한 2주와 이사 개인에게 부과하는 과태료를 알아본다." },
+      { id: "biz-gov-corporate-seal-control", role: "법인 인감과 사용인감의 용도를 구분한다. 보관자와 승인자를 왜 따로 두는지도 점검한다." },
+      { id: "biz-gov-annual-close-approval", role: "매달 장부를 마감하고 연말에 결산해 정기주주총회의 승인을 받아 3월 31일까지 신고한다. 감가상각과 개발비 처리에 따른 손실도 계산한다." },
+      { id: "biz-gov-external-audit-trigger", role: "다음 해 말 자산 135억 원과 직원 105명이면 외부감사 기준 4개 중 2개를 충족하는지 따져 본다." },
     ],
     conceptExplanations: [
       {
         id: "biz-gov-resolution-thresholds",
         sectionId: "small-case",
-        intuition: "몇 사람만 나온 회의가 회사 전체의 일을 정하지 못하도록, 출석한 표와 전체 주식 두 곳에 문턱을 겁니다.",
-        workedExample: "전체 300,000주에서 세 주주가 모두 출석하면 정관 변경에는 200,000주가 필요해 창업자 두 사람이 함께일 때만 넘습니다. B가 빠지고 A만 찬성하면 출석 200,000주의 정확히 절반이라 일반 안건도 부결입니다.",
-        boundary: "정관이 결의 요건을 다르게 정하거나 의결권이 다른 종류주식이 있으면 문턱이 바뀝니다.",
+        intuition: "몇 사람만 나온 회의에서 회사 전체의 일을 정하기 어렵게 하려고 출석한 표와 전체 주식 양쪽에 기준을 둔다.",
+        workedExample: "전체 300,000주를 가진 세 주주가 모두 출석하면 정관 변경에는 200,000주가 필요하다. 창업자 표만으로 통과시키려면 두 사람이 뜻을 모아야 한다. B가 빠지고 A만 찬성하면 출석한 200,000주의 정확히 절반이라 일반 안건도 부결된다.",
+        boundary: "정관이 결의 요건을 다르게 정하거나 의결권이 다른 종류주식이 있으면 필요한 표가 달라진다.",
       },
       {
         id: "biz-gov-par-capital-vs-cash",
         sectionId: "small-case",
-        intuition: "자본금은 받은 돈이 아니라 주식에 적힌 액면 금액의 합계라서, 비싸게 발행할수록 받은 돈과의 차이가 커집니다.",
-        workedExample: "액면 500원 200,000주는 자본금 1억 원이고, 20억 원을 받고 100,000주를 내주면 자본금은 1.5억 원, 나머지 19.5억 원은 주식발행초과금입니다. 10억 원 선까지는 2,000,000주가 필요합니다.",
-        boundary: "주식 수와 액면가는 가정이며, 투자자가 몇 주를 받는지 정하는 계산은 이 글에서 다루지 않습니다.",
+        intuition: "자본금은 주식에 적힌 액면 금액의 합계다. 액면가보다 비싸게 발행할수록 받은 돈과의 차이가 커진다.",
+        workedExample: "액면 500원인 주식 200,000주의 자본금은 1억 원이다. 20억 원을 받고 100,000주를 더 발행하면 자본금은 1.5억 원이 되고 나머지 19.5억 원은 주식발행초과금으로 적는다. 자본금이 10억 원이 되려면 2,000,000주가 필요하다.",
+        boundary: "주식 수와 액면가는 가정이다. 투자자에게 줄 주식 수를 정하는 계산은 다루지 않는다.",
       },
       {
         id: "biz-gov-small-company-exemptions",
         sectionId: "why-two",
-        intuition: "작은 회사가 형식 때문에 멈추지 않게 회의를 줄여 주는 대신, 결정을 주인인 주주에게 돌려보냅니다.",
-        workedExample: "이사가 A 한 명이라 신주 발행을 주주총회가 정하고, 주주 A와 B가 모두 동의해 모이지 않고 서면결의서에 날인합니다.",
-        boundary: "투자자가 이사를 보내 이사가 셋이 되면 자본금과 상관없이 이사회를 실제로 열어야 합니다.",
+        intuition: "작은 회사가 형식에 얽매이지 않도록 회의 절차를 줄이고 회사 주인인 주주가 직접 결정하게 한다.",
+        workedExample: "이사가 A뿐이라 주주총회가 신주 발행을 결정한다. 주주 A와 B가 모두 동의해 모이지 않고 서면결의서에 도장을 찍는다.",
+        boundary: "투자자가 이사를 보내 이사가 셋이 되면 자본금과 관계없이 이사회를 열어야 한다.",
       },
       {
         id: "biz-gov-minutes-authority-chain",
         sectionId: "why-two",
-        intuition: "회사 안의 회의를 볼 수 없는 바깥 사람이 서명을 믿을 수 있도록, 결정의 근거와 결정 기관과 서명을 문서로 잇습니다.",
-        workedExample: "정관 변경 특별결의, 신주 발행 서면결의, 대표이사의 법인 인감 날인, 20억 원 납입 증명이 차례로 이어지고, 이 서류가 변경등기 신청서에 붙습니다.",
-        boundary: "의사록 공증 요건과 결의 없는 서명의 효력은 2차 해설로만 확인했습니다.",
+        intuition: "외부에서는 회사 내부 회의를 볼 수 없다. 누가 무슨 근거로 결정하고 서명했는지 서류를 보고 믿을 수 있게 한다.",
+        workedExample: "정관 변경을 특별결의로 정한 뒤 신주 발행을 서면으로 결의한다. 대표이사가 법인 인감을 찍고 20억 원 납입을 증명한다. 변경등기 신청서에 이 서류를 붙인다.",
+        boundary: "의사록 공증 요건과 결의 없이 한 서명의 효력은 2차 해설로만 확인했다.",
       },
       {
         id: "biz-gov-change-registration-deadline",
         sectionId: "why-two",
-        intuition: "바깥은 등기부만 보므로 결정이 장부에 늦게 오르면 옛 사실을 믿고 거래하게 됩니다. 그래서 기한과 개인 과태료를 둡니다.",
-        workedExample: "자본금 1.5억 원과 300,000주를 2주 안에 올립니다. 3월 28일 중임 결의를 4월 11일까지 등기하지 않고 41일이 지나면 대표이사 개인이 500만 원 이하 과태료 대상이 됩니다.",
-        boundary: "기한의 기산일은 등기 사항마다 다를 수 있어 법무사와 확인합니다.",
+        intuition: "등기부를 뒤늦게 고치면 외부인은 예전 내용이 맞다고 믿고 거래하게 된다. 그래서 기한을 정하고 개인에게 과태료를 부과한다.",
+        workedExample: "자본금 1.5억 원과 300,000주를 2주 안에 등기한다. 3월 28일에 중임을 결의하고 4월 11일 기한을 41일 넘긴 사례에서 대표이사 개인은 500만 원 이하의 과태료 대상이다.",
+        boundary: "언제부터 기한을 세는지는 등기 사항마다 다를 수 있어 법무사와 확인한다.",
       },
       {
         id: "biz-gov-corporate-seal-control",
         sectionId: "operations",
-        intuition: "도장은 회사의 서명이라, 한 사람이 도장과 인증 수단을 모두 쥐면 누가 무엇에 찍었는지 확인할 길이 사라집니다.",
-        workedExample: "투자 계약과 대출에는 법인 인감과 인감증명서를, 일상 계약에는 사용인감과 사용인감계를 쓰고, 보관자와 승인자가 매달 날인 대장을 함께 봅니다.",
-        boundary: "사용인감계와 분리 보관은 2차 해설과 관행에 근거한 실무입니다.",
+        intuition: "도장은 회사의 서명이다. 한 사람이 도장과 인증 수단을 모두 쥐면 누가 무엇에 도장을 찍었는지 확인할 길이 없다.",
+        workedExample: "투자 계약과 대출에는 법인 인감과 인감증명서를, 일상 계약에는 사용인감과 사용인감계를 쓴다. 보관자와 승인자가 매달 날인 대장을 함께 본다.",
+        boundary: "사용인감계를 쓰고 보관자를 나누는 실무는 2차 해설과 관행에 근거했다.",
       },
       {
         id: "biz-gov-annual-close-approval",
         sectionId: "trace",
-        intuition: "결산은 매달 닫은 장부를 모으는 일이고, 주주가 승인해야 확정되며, 신고 기한이 그 순서를 거꾸로 정합니다.",
-        workedExample: "GPU 서버 1억 원은 5년 정액으로 연 2,000만 원이고, 개발 인건비 6억 원을 모두 비용으로 두면 손실 8.2억 원, 4억 원을 자산으로 올리면 4.2억 원입니다. 재무제표는 3월 정기주주총회 승인을 거쳐 3월 31일 신고에 붙습니다.",
-        boundary: "개발비 자산화 요건과 감가상각의 세법 처리는 원문을 대조하지 못했고, 세율과 나머지 세금 날짜는 다루지 않습니다.",
+        intuition: "매달 마감한 장부를 모아 결산하고 주주의 승인을 받아 확정한다. 신고 기한에서 거꾸로 세어 일정을 정한다.",
+        workedExample: "GPU 서버 1억 원은 5년 정액법으로 연 2,000만 원씩 비용으로 잡는다. 개발 인건비 6억 원을 모두 비용으로 처리하면 손실은 8.2억 원, 그중 4억 원을 자산으로 올리면 손실은 4.2억 원이다. 3월 정기주주총회에서 승인한 재무제표를 3월 31일 신고서에 붙인다.",
+        boundary: "개발비를 자산으로 올리는 요건과 감가상각의 세법상 처리는 원문과 대조하지 못했다. 세율과 나머지 신고 날짜는 다루지 않는다.",
       },
       {
         id: "biz-gov-external-audit-trigger",
         sectionId: "trace",
-        intuition: "올해 감사인을 미리 골라야 하므로 이미 확정된 작년 말 숫자로, 회사의 무게를 네 가지 저울에 답니다.",
-        workedExample: "다음 해 말 자산 135억 원, 부채 20억 원, 매출 30억 원, 직원 105명이면 자산과 직원 두 개가 넘어 그다음 해 외부감사 대상입니다.",
-        boundary: "상장회사와 상장 예정 회사는 규모와 별개로 대상이고, 유한회사는 네 기준 중 세 개 이상입니다.",
+        intuition: "올해 감사인을 미리 고르려면 작년 말에 확정한 수치로 외부감사 기준 네 가지를 확인해야 한다.",
+        workedExample: "다음 해 말 자산 135억 원과 부채 20억 원, 매출 30억 원, 직원 105명이면 자산과 직원 수 두 기준을 충족한다. 그다음 해 외부감사 대상이다.",
+        boundary: "상장회사와 상장 예정 회사는 규모와 상관없이 대상이다. 유한회사는 네 기준 중 세 개 이상을 충족해야 한다.",
       },
     ],
     conceptStages: [
-      { label: "01 누가 몇 표로 정하나", relation: "자본금이 받은 돈과 다르다는 점과 결의의 두 문턱을 한 회사의 주식 수로 셉니다.", concepts: ["biz-gov-par-capital-vs-cash", "biz-gov-resolution-thresholds"] },
-      { label: "02 결정이 서류가 되는 길", relation: "소규모 특례 아래에서 결정 기관을 고르고, 결의서와 도장으로 서명 권한을 증명합니다.", concepts: ["biz-gov-small-company-exemptions", "biz-gov-minutes-authority-chain", "biz-gov-corporate-seal-control"] },
-      { label: "03 공개 장부에 올리기", relation: "바뀐 사항을 2주 안에 등기부에 올리고 놓쳤을 때의 결과를 봅니다.", concepts: ["biz-gov-change-registration-deadline"] },
-      { label: "04 한 해를 닫고 감사를 맞기", relation: "결산과 주주 승인, 신고 순서를 따라가고 다음 해 외부감사 판정을 셉니다.", concepts: ["biz-gov-annual-close-approval", "biz-gov-external-audit-trigger"] },
+      { label: "01 누가 몇 표로 정하나", relation: "한 회사가 발행한 주식 수로 자본금과 투자금의 차이, 결의에 필요한 두 가지 기준을 계산한다.", concepts: ["biz-gov-par-capital-vs-cash", "biz-gov-resolution-thresholds"] },
+      { label: "02 결정이 서류가 되는 길", relation: "소규모 회사 특례에 따라 결정할 기관을 고르고 결의서와 도장으로 서명 권한을 증명한다.", concepts: ["biz-gov-small-company-exemptions", "biz-gov-minutes-authority-chain", "biz-gov-corporate-seal-control"] },
+      { label: "03 공개 장부에 올리기", relation: "바뀐 사항은 2주 안에 등기한다. 그 기한을 놓치면 어떤 일이 생길지 살펴본다.", concepts: ["biz-gov-change-registration-deadline"] },
+      { label: "04 한 해를 닫고 감사를 맞기", relation: "결산과 주주 승인, 신고 절차를 따라가며 다음 해 외부감사 대상이 될지 따져 본다.", concepts: ["biz-gov-annual-close-approval", "biz-gov-external-audit-trigger"] },
     ],
     exercises: [
-      { level: "basic", question: "액면 500원 200,000주 회사가 20억 원을 받고 새 주식 100,000주를 내주면 자본금은 얼마가 되고, 나머지 돈은 무엇으로 적나요?", answerChecklist: ["투자 전 자본금 1억 원", "투자 뒤 자본금 1.5억 원", "나머지 19.5억 원은 주식발행초과금", "10억 원 선 아래라 소규모 특례 유지"], sectionId: "small-case", requiredConcepts: ["biz-gov-par-capital-vs-cash"] },
-      { level: "basic", question: "전체 300,000주 회사에서 보통결의와 특별결의의 전체 주식 기준은 각각 몇 주이고, 왜 출석 기준과 함께 두나요?", answerChecklist: ["보통결의 75,000주(4분의 1)", "특별결의 100,000주(3분의 1)", "몇 사람만 나온 회의가 전체의 일을 정하지 못하게 함"], sectionId: "small-case", requiredConcepts: ["biz-gov-resolution-thresholds"] },
-      { level: "basic", question: "이사가 한 명뿐인 회사가 신주 발행을 이사회 의사록으로 등기 신청하면 어떻게 되고, 왜 그런가요?", answerChecklist: ["자본금 10억 원 미만이면 이사 1~2명 가능", "이사회 권한을 주주총회가 행사", "이사회 의사록은 반려, 주주총회 결의서가 필요"], sectionId: "why-two", requiredConcepts: ["biz-gov-small-company-exemptions"] },
-      { level: "basic", question: "은행이 대출 계약 때 등기부와 의사록을 함께 요구하는 이유는 무엇인가요?", answerChecklist: ["회사 안의 회의를 바깥에서 볼 수 없음", "등기부로 지금의 대표를 확인", "의사록으로 대규모 차입 결의가 있었는지 확인"], sectionId: "why-two", requiredConcepts: ["biz-gov-minutes-authority-chain"] },
-      { level: "basic", question: "자본금이 바뀐 뒤 변경등기는 언제까지 해야 하고, 늦으면 누가 어떤 불이익을 받나요?", answerChecklist: ["본점 소재지에서 2주 안", "이사 등 개인에게 과태료", "500만 원 이하"], sectionId: "why-two", requiredConcepts: ["biz-gov-change-registration-deadline"] },
-      { level: "basic", question: "12월 결산 회사가 정기주주총회를 3월에 여는 이유를 신고 기한과 함께 설명하세요.", answerChecklist: ["이사가 재무제표를 정기총회에 내고 승인 요구", "법인세 신고는 사업연도 끝난 달 말일부터 3개월, 3월 31일", "결산과 승인이 신고 앞에 와야 함"], sectionId: "trace", requiredConcepts: ["biz-gov-annual-close-approval"] },
-      { level: "advanced", question: "세 주주가 모두 출석한 정관 변경 안건에서 창업자 B가 반대하면 결과는 어떻게 되고, 투자 계약에 투자자 동의 조항이 붙는 이유와 어떻게 연결되나요?", answerChecklist: ["찬성 100,000주로 출석 300,000주의 3분의 2(200,000주)에 못 미쳐 부결", "창업자 두 사람이 함께일 때만 문턱을 넘음", "문턱 계산만으로는 투자자 의사가 반영되지 않을 수 있어 계약으로 동의권을 둠"], sectionId: "small-case", requiredConcepts: ["biz-gov-resolution-thresholds"] },
-      { level: "advanced", question: "3월 28일 정기주주총회에서 대표이사 중임을 결의하고 등기하지 않았습니다. 기한, 경과일 41일의 결과, 복구와 재발 방지를 쓰세요.", answerChecklist: ["등기 기한 4월 11일", "등기부상 임기 만료로 은행 서류 반려", "대표이사 개인 과태료 500만 원 이하 대상", "의사록을 붙여 지금이라도 신청", "임기 만료 달력과 결의서 양식에 등기 담당·기한 칸"], sectionId: "operations", requiredConcepts: ["biz-gov-change-registration-deadline", "biz-gov-minutes-authority-chain"] },
-      { level: "advanced", question: "매출 3억 원, 그 밖의 비용 5억 원, 서버 감가상각 2,000만 원, 개발 인건비 6억 원인 해에 4억 원을 자산화하면 손실과 현금은 각각 어떻게 달라지나요?", answerChecklist: ["모두 비용이면 손실 8.2억 원", "4억 원 자산화하면 손실 4.2억 원", "통장의 현금은 같음", "나중에 상각과 손상 위험, 감사인이 되돌릴 수 있음"], sectionId: "trace", requiredConcepts: ["biz-gov-annual-close-approval"] },
-      { level: "advanced", question: "다음 해 말 자산 135억 원, 부채 20억 원, 매출 30억 원, 직원 105명인 회사와 직원만 95명으로 바꾼 회사의 외부감사 판정을 비교하세요.", answerChecklist: ["첫 회사는 자산과 직원 두 개로 대상", "직원 95명이면 자산 하나뿐이라 대상 아님", "판정은 직전 사업연도 숫자로 함", "투자로 받은 현금도 자산에 들어감"], sectionId: "source", requiredConcepts: ["biz-gov-external-audit-trigger"] },
+      { level: "basic", question: "액면 500원짜리 주식 200,000주를 발행한 회사가 20억 원을 받고 새로 100,000주를 발행한다. 자본금은 얼마가 되고 나머지 돈은 어떤 항목에 적을까?", answerChecklist: ["투자 전 자본금 1억 원", "투자 뒤 자본금 1.5억 원", "나머지 19.5억 원은 주식발행초과금", "10억 원 선 아래라 소규모 특례 유지"], sectionId: "small-case", requiredConcepts: ["biz-gov-par-capital-vs-cash"] },
+      { level: "basic", question: "전체 300,000주 중 보통결의와 특별결의에 필요한 찬성표는 각각 몇 주일까? 왜 출석 기준도 함께 둘까?", answerChecklist: ["보통결의 75,000주(4분의 1)", "특별결의 100,000주(3분의 1)", "몇 사람만 나온 회의가 전체의 일을 정하지 못하게 함"], sectionId: "small-case", requiredConcepts: ["biz-gov-resolution-thresholds"] },
+      { level: "basic", question: "이사가 한 명뿐인 회사에서 신주 발행 등기를 신청할 때 이사회 의사록을 내면 어떻게 될까? 그 이유는 무엇일까?", answerChecklist: ["자본금 10억 원 미만이면 이사 1~2명 가능", "이사회 권한을 주주총회가 행사", "이사회 의사록은 반려, 주주총회 결의서가 필요"], sectionId: "why-two", requiredConcepts: ["biz-gov-small-company-exemptions"] },
+      { level: "basic", question: "은행은 왜 대출 계약을 맺을 때 등기부와 의사록을 함께 요구할까?", answerChecklist: ["회사 안의 회의를 바깥에서 볼 수 없음", "등기부로 지금의 대표를 확인", "의사록으로 대규모 차입 결의가 있었는지 확인"], sectionId: "why-two", requiredConcepts: ["biz-gov-minutes-authority-chain"] },
+      { level: "basic", question: "자본금이 바뀌면 언제까지 변경등기를 해야 할까? 늦으면 누가 어떤 불이익을 받을까?", answerChecklist: ["본점 소재지에서 2주 안", "이사 등 개인에게 과태료", "500만 원 이하"], sectionId: "why-two", requiredConcepts: ["biz-gov-change-registration-deadline"] },
+      { level: "basic", question: "12월 결산 회사가 3월에 정기주주총회를 여는 이유는 법인세 신고 기한과 어떤 관계가 있을까?", answerChecklist: ["이사가 재무제표를 정기총회에 내고 승인 요구", "법인세 신고는 사업연도 끝난 달 말일부터 3개월, 3월 31일", "결산과 승인이 신고 앞에 와야 함"], sectionId: "trace", requiredConcepts: ["biz-gov-annual-close-approval"] },
+      { level: "advanced", question: "세 주주가 모두 출석하고 투자자가 정관 변경에 찬성하지 않는다고 하자. 창업자 B도 반대하면 결과는 어떻게 될까? 투자 계약에 투자자 동의 조항이 붙는 이유와 어떻게 연결될까?", answerChecklist: ["찬성 100,000주로 출석 300,000주의 3분의 2(200,000주)에 못 미쳐 부결", "창업자 표만으로 통과시키려면 둘 다 찬성해야 함", "문턱 계산만으로는 투자자 의사가 반영되지 않을 수 있어 계약으로 동의권을 둠"], sectionId: "small-case", requiredConcepts: ["biz-gov-resolution-thresholds"] },
+      { level: "advanced", question: "3월 28일 정기주주총회에서 대표이사 중임을 결의하고 등기를 빠뜨렸다. 기한을 41일 넘기면 어떤 일이 생길까? 원래 기한과 뒤늦게 처리할 일, 재발을 막을 방법은 무엇일까?", answerChecklist: ["등기 기한 4월 11일", "등기부상 임기 만료로 은행 서류 반려", "대표이사 개인 과태료 500만 원 이하 대상", "의사록을 붙여 지금이라도 신청", "임기 만료 달력과 결의서 양식에 등기 담당·기한 칸"], sectionId: "operations", requiredConcepts: ["biz-gov-change-registration-deadline", "biz-gov-minutes-authority-chain"] },
+      { level: "advanced", question: "매출 3억 원과 그 밖의 비용 5억 원, 서버 감가상각비 2,000만 원과 개발 인건비 6억 원이 있다. 인건비 중 4억 원을 자산으로 올리면 손실과 현금은 각각 어떻게 달라질까?", answerChecklist: ["모두 비용이면 손실 8.2억 원", "4억 원 자산화하면 손실 4.2억 원", "통장의 현금은 같음", "나중에 상각과 손상 위험, 감사인이 되돌릴 수 있음"], sectionId: "trace", requiredConcepts: ["biz-gov-annual-close-approval"] },
+      { level: "advanced", question: "다음 해 말 자산 135억 원, 부채 20억 원, 매출 30억 원, 직원 105명인 회사가 있다. 직원 수만 95명으로 바꾸면 외부감사 판정이 어떻게 달라질까?", answerChecklist: ["첫 회사는 자산과 직원 두 개로 대상", "직원 95명이면 자산 하나뿐이라 대상 아님", "판정은 직전 사업연도 숫자로 함", "투자로 받은 현금도 자산에 들어감"], sectionId: "source", requiredConcepts: ["biz-gov-external-audit-trigger"] },
     ],
   },
   "business/corporate-tax-calendar-credits": {
     entryNote:
-      "직원 10명, 연구전담요원 3명, 3년 차 이익 5억 원인 소프트웨어 법인 하나로 한 해 세금 달력과 연구소에서 시작하는 공제·감면 연쇄를 셉니다.",
+      "직원 10명 중 연구전담요원이 3명이고 3년 차 이익이 5억 원인 소프트웨어 법인이 있다. 이 회사의 한 해 납부 일정을 살펴보고 연구소 인정을 받아 세금을 얼마나 줄일 수 있는지 계산한다.",
     coreIdea:
-      "회사가 내는 세금은 맡아 둔 돈은 매달, 자기 세금은 봄과 여름에 나눠 나갑니다. 그 자기 세금을 줄이는 길은 연구소 인정에서 시작해 세액공제, 벤처 확인, 병역 대체 연구 인력으로 이어지고, 첫 요건이 깨지면 뒤가 함께 흔들립니다.",
+      "회사는 잠시 맡은 세금을 매달 내고 자기 세금은 봄과 여름에 나눠 낸다. 연구소를 인정받으면 세액공제와 벤처 확인, 병역을 대신하는 연구 인력 채용을 검토할 수 있다. 인정 요건을 지키지 못하면 나머지 자격에도 영향이 간다.",
     assumedKnowledge: [
-      { id: "working-capital-gap", role: "세금이 몰려 나가는 달에 현금을 미리 떼어 두는 이유를 운전자금 간격으로 설명합니다." },
-      { id: "biz-tips-matching-share-budget", role: "정부 연구비의 정부 몫·회사 몫 계산과 세액공제를 다른 돈으로 구분하는 기준이 됩니다." },
+      { id: "working-capital-gap", role: "세금이 몰리는 달에 쓸 현금을 미리 떼어 두는 이유를 운전자금이 묶이는 기간으로 설명한다." },
+      { id: "biz-tips-matching-share-budget", role: "정부 연구비에서 정부와 회사가 각각 부담하는 몫을 계산하고 그 돈을 세액공제와 구분한다." },
     ],
     introducedHere: [
-      { id: "biz-tax-filing-calendar", role: "매달 440만 원, 3월 8,000만 원, 4월 약 800만 원, 8월 약 4,000만 원을 한 해 달력에 놓습니다." },
-      { id: "biz-tax-withholding-held-money", role: "원천세가 다음 달 10일인 이유와 20명 이하 반기납부의 7월 2,640만 원을 설명합니다." },
-      { id: "biz-tax-interim-prepayment", role: "1년치 법인세를 봄 정산과 여름 선납으로 나누는 이유와 두 계산 방식을 구분합니다." },
-      { id: "biz-tax-research-lab-gateway", role: "연구소 인정이 공제, 벤처 확인, 전문연구요원의 공통 조건이 되는 순서를 보입니다." },
-      { id: "biz-tax-rnd-credit-carryforward", role: "연구 인건비 3억 원의 25%인 7,500만 원 공제와 적자 해 이월을 계산합니다." },
-      { id: "biz-tax-startup-region-reduction", role: "같은 회사가 경기 비과밀 청년 창업이면 75%, 서울 과밀 일반 창업이면 0%가 되는 차이를 셉니다." },
-      { id: "biz-tax-venture-confirmation-expiry", role: "연구개발 유형 7.5% 판정과 3년 만료가 감면·인원 기준을 함께 끊는 위험을 점검표로 봅니다." },
+      { id: "biz-tax-filing-calendar", role: "매달 나가는 440만 원과 3월의 8,000만 원, 4월의 약 800만 원과 8월의 약 4,000만 원을 한 해 달력에 표시한다." },
+      { id: "biz-tax-withholding-held-money", role: "원천세를 다음 달 10일까지 내는 이유와 직원 20명 이하인 회사가 반기납부를 승인받으면 7월에 2,640만 원을 내는 이유를 살펴본다." },
+      { id: "biz-tax-interim-prepayment", role: "1년치 법인세를 봄에 정산할 몫과 여름에 미리 낼 몫으로 나누는 이유를 알아보고 두 계산 방식을 비교한다." },
+      { id: "biz-tax-research-lab-gateway", role: "연구소 인정이 세액공제와 연구개발 유형 벤처 확인, 전문연구요원 복무 연구기관 선정에 왜 필요한지 살펴본다." },
+      { id: "biz-tax-rnd-credit-carryforward", role: "연구 인건비 3억 원의 25%인 7,500만 원을 공제할 때와 적자가 나서 공제를 이월할 때를 비교한다." },
+      { id: "biz-tax-startup-region-reduction", role: "같은 회사라도 경기 비과밀 지역에서 청년이 창업하면 75%, 서울 과밀억제권역에서 일반 창업을 하면 0%가 적용되는 사례를 비교한다." },
+      { id: "biz-tax-venture-confirmation-expiry", role: "연구비 비율 7.5%로 연구개발 유형 요건을 충족하는지 본다. 3년 뒤 확인이 만료되면 감면과 인원 기준이 어떻게 달라지는지 표로 점검한다." },
     ],
     conceptExplanations: [
       {
         id: "biz-tax-filing-calendar",
         sectionId: "small-case",
-        intuition: "세금은 봄에 한 번이 아니라 매달 10일과 분기마다 25일에 깔리고, 봄과 여름에 큰 돈이 한 번씩 나갑니다.",
-        workedExample: "원천세 400만 원과 지방소득세 40만 원으로 매달 440만 원, 과세표준 5억 원이면 3월 31일 8,000만 원, 4월 30일 약 800만 원, 다음 해 8월 31일 약 4,000만 원(단순화)입니다.",
-        boundary: "12월 결산 일반과세 법인 기준이며, 원천세·부가세·과세표준 금액은 가정입니다. 결산·주총 절차는 다루지 않습니다.",
+        intuition: "매달 10일과 분기마다 25일에 세금을 낸다. 여기에 봄과 여름에 한 번씩 큰돈이 나간다.",
+        workedExample: "원천세 400만 원과 지방소득세 40만 원을 합쳐 매달 440만 원을 낸다. 과세표준이 5억 원이면 3월 31일에 8,000만 원, 4월 30일에 약 800만 원, 다음 해 8월 31일에 약 4,000만 원을 낸다(단순화).",
+        boundary: "12월 결산 일반과세 법인을 예로 든다. 원천세와 부가세, 과세표준 금액은 가정이다. 결산과 주주총회 절차는 다루지 않는다.",
       },
       {
         id: "biz-tax-withholding-held-money",
         sectionId: "why-two",
-        intuition: "직원 세금은 회사 돈이 아니라 잠시 맡은 돈이라 국가가 보관 기간을 한 달로 짧게 둡니다.",
-        workedExample: "직원 10명 회사가 반기납부 승인을 받으면 1월과 7월 10일에 모아 내고, 7월 10일 하루에 440만 원의 6개월치인 2,640만 원이 나갑니다.",
-        boundary: "반기납부는 직전 연도 상시고용 20명 이하이고 세무서 승인이 있어야 합니다. 직원 없이 임원 급여만 있어도 신고 대상입니다.",
+        intuition: "회사는 직원의 세금을 잠시 맡았다가 낸다. 그래서 국가는 보관 기간을 한 달로 짧게 둔다.",
+        workedExample: "직원 10명인 회사가 반기납부를 승인받으면 1월과 7월 10일에 모아서 낸다. 7월 10일 하루에 월 440만 원의 6개월치인 2,640만 원이 나간다.",
+        boundary: "직전 연도 상시고용이 20명 이하면서 세무서 승인을 받아야 반기납부를 할 수 있다. 직원 없이 임원 급여만 있어도 신고 대상이다.",
       },
       {
         id: "biz-tax-interim-prepayment",
         sectionId: "why-two",
-        intuition: "1년치를 3월에 한꺼번에 받으면 세수가 몰리고 회사도 버거우니 상반기 몫을 8월에 미리 받습니다.",
-        workedExample: "작년 산출세액 8,000만 원을 기준으로 고르면 약 4,000만 원입니다. 상반기 실적이 크게 줄었다면 가결산 기준이 덜 낼 수 있습니다.",
-        boundary: "실제 계산은 공제·감면과 이미 낸 세금을 반영합니다. 신설 법인 첫 해와 50만 원 미만 중소기업은 면제이고 1천만 원을 넘으면 분납할 수 있습니다.",
+        intuition: "1년치를 3월에 한꺼번에 걷으면 세수가 한 달에 몰리고 회사도 부담스럽다. 그래서 상반기 몫을 8월에 미리 걷는다.",
+        workedExample: "작년 산출세액 8,000만 원을 기준으로 삼으면 약 4,000만 원을 낸다. 상반기 실적이 크게 줄었다면 가결산을 하는 쪽이 적게 낼 수 있다.",
+        boundary: "실제로는 공제와 감면, 이미 낸 세금을 반영한다. 신설 법인의 첫해와 직전 연도 기준 계산액이 50만 원 미만인 중소기업은 면제다. 1천만 원을 넘으면 나눠 낼 수 있다.",
       },
       {
         id: "biz-tax-research-lab-gateway",
         sectionId: "why-two",
-        intuition: "연구만 하는 사람과 공간을 정부에 인정받는 일이 세금, 확인, 인력이라는 세 개의 문을 차례로 엽니다.",
-        workedExample: "연구전담요원 3명인 소기업은 인정을 받아 연구 인건비 공제를 받고, 같은 연구비로 벤처 연구개발 유형을 확인받고, 석사 연구원 1명으로 전문연구요원 연구기관 선정을 신청할 수 있습니다.",
-        boundary: "소기업 3명(창업 3년까지 2명, 벤처 2명) 기준은 2026년 2월 1일 시행 시행령 기준입니다. 겸직이나 인원 미달은 인정 취소 사유입니다.",
+        intuition: "연구만 하는 사람과 연구 공간을 갖춰 정부의 인정을 받으면 세액공제와 벤처 확인, 인력 채용을 검토할 수 있다.",
+        workedExample: "연구전담요원 3명이 있는 소기업이 연구소를 인정받으면 연구 인건비를 공제받고 같은 연구비로 연구개발 유형 벤처 확인을 받을 수 있다. 이 사례의 창업기업은 자연계 석사 이상 연구원 1명으로 전문연구요원 복무 연구기관 선정을 신청할 수 있다.",
+        boundary: "2026년 2월 1일 시행한 시행령에 따르면 소기업은 3명이 필요하다. 창업 3년까지는 2명, 벤처도 2명이다. 겸직과 인원 미달은 인정 취소 사유다.",
       },
       {
         id: "biz-tax-rnd-credit-carryforward",
         sectionId: "trace",
-        intuition: "연구에 쓴 돈의 4분의 1을 법인세에서 빼 주되, 낼 세금이 없으면 다음 해로 넘깁니다.",
-        workedExample: "연구 인건비 3억 원의 25%는 7,500만 원이라 산출세액 8,000만 원에서 빼면 500만 원이 남습니다. 적자였던 해의 공제는 이익이 나는 해에 씁니다.",
-        boundary: "이월 기간과 다른 감면과의 중복 제한, 최소한 내야 하는 세액 규정은 이 글에서 원문 대조를 하지 못했습니다.",
+        intuition: "이 사례는 연구에 쓴 돈의 4분의 1을 법인세에서 뺀다. 낼 세금이 없으면 공제를 다음 해로 넘긴다.",
+        workedExample: "연구 인건비 3억 원의 25%인 7,500만 원을 산출세액 8,000만 원에서 빼면 500만 원이 남는다. 적자를 본 해의 공제는 이익이 난 해에 쓴다.",
+        boundary: "공제의 이월 기간과 다른 감면과의 중복 제한, 최소한 내야 하는 세액 규정은 원문과 대조하지 못했다.",
       },
       {
         id: "biz-tax-startup-region-reduction",
         sectionId: "trace",
-        intuition: "국가가 지방 창업을 바라므로 본점 위치와 대표 나이에 따라 감면율이 통째로 바뀝니다.",
-        workedExample: "경기 수도권 비과밀 지역 34세 대표의 2026년 창업이면 75%로 6,000만 원이 줄고, 서울 과밀억제권역 40세 대표면 0%입니다.",
-        boundary: "2025년 이전 창업은 예전 구분을 쓰고, 2027년 말 창업분까지가 기한입니다. 사업 승계나 법인 전환은 창업으로 보지 않는다는 해설이 있습니다.",
+        intuition: "지방 창업을 장려하려는 취지로 본점 위치와 대표 나이에 따라 감면율을 다르게 정한다.",
+        workedExample: "2026년에 34세 대표가 경기 비과밀 지역에서 창업한 사례는 75% 감면으로 6,000만 원이 줄어든다. 서울 과밀억제권역에서 40세 대표가 창업한 사례는 0%다.",
+        boundary: "2025년까지 창업한 회사에는 예전 구분을 쓴다. 적용 기한은 2027년 말 창업분까지다. 사업 승계나 법인 전환은 창업으로 보지 않는다는 해설이 있다.",
       },
       {
         id: "biz-tax-venture-confirmation-expiry",
         sectionId: "operations",
-        intuition: "벤처 확인은 한 번 받고 끝이 아니라 3년마다 다시 받아야 하는 도장이라, 만료일이 여러 혜택의 마감일이 됩니다.",
-        workedExample: "연구개발비 3억 원을 매출 40억 원으로 나눈 7.5%가 5% 기준을 넘어 연구개발 유형을 채웁니다. 만료 뒤에는 2명이던 연구소 인원 기준이 소기업 3명으로 돌아갑니다.",
-        boundary: "과세연도 말까지 재확인하면 창업벤처 감면이 유지됩니다. 투자 유형은 5천만 원과 자본금 대비 10%가 기준입니다.",
+        intuition: "벤처 확인은 3년마다 다시 받아야 한다. 확인서가 만료되면 그에 따른 혜택도 끊길 수 있다.",
+        workedExample: "연구개발비 3억 원을 매출 40억 원으로 나누면 7.5%다. 연구개발 유형의 5% 기준을 넘는다. 확인이 만료되면 2명이던 연구소 인원 기준이 소기업의 3명으로 돌아간다.",
+        boundary: "과세연도 말까지 재확인하면 창업벤처 감면이 유지된다. 투자 유형은 5천만 원과 자본금 대비 10%를 기준으로 삼는다.",
       },
     ],
     conceptStages: [
-      { label: "01 한 해 달력", relation: "직원 10명 회사가 어느 날 얼마를 내는지 달력에 놓습니다.", concepts: ["biz-tax-filing-calendar"] },
-      { label: "02 날짜의 이유", relation: "맡아 둔 돈은 빨리, 자기 세금은 나눠서 내는 이유를 봅니다.", concepts: ["biz-tax-withholding-held-money", "biz-tax-interim-prepayment"] },
-      { label: "03 연구소 연쇄", relation: "연구소 인정이 공제와 감면을 여는 순서를 세금 계산서로 셉니다.", concepts: ["biz-tax-research-lab-gateway", "biz-tax-rnd-credit-carryforward", "biz-tax-startup-region-reduction"] },
-      { label: "04 확인을 유지하기", relation: "3년 만료와 겸직이 연쇄를 끊는 자리를 점검표로 지킵니다.", concepts: ["biz-tax-venture-confirmation-expiry"] },
+      { label: "01 한 해 달력", relation: "직원 10명인 회사가 세금을 언제 얼마씩 내는지 달력에 표시한다.", concepts: ["biz-tax-filing-calendar"] },
+      { label: "02 날짜의 이유", relation: "맡아 둔 돈은 빨리 내고 회사 몫의 세금은 나눠 내는 이유를 살펴본다.", concepts: ["biz-tax-withholding-held-money", "biz-tax-interim-prepayment"] },
+      { label: "03 연구소 연쇄", relation: "연구소를 인정받은 회사의 세금에서 공제와 감면을 각각 빼 본다.", concepts: ["biz-tax-research-lab-gateway", "biz-tax-rnd-credit-carryforward", "biz-tax-startup-region-reduction"] },
+      { label: "04 확인을 유지하기", relation: "3년 뒤 벤처 확인이 만료되거나 연구원이 다른 일을 겸하면 어떤 자격이 달라지는지 점검한다.", concepts: ["biz-tax-venture-confirmation-expiry"] },
     ],
     exercises: [
-      { level: "basic", question: "한 달 원천세가 400만 원인 회사는 매달 10일에 얼마를 내고, 반기납부 승인을 받으면 7월 10일에 얼마가 나가나요?", answerChecklist: ["지방소득세 10%인 40만 원을 더해 440만 원", "반기납부면 6개월치 2,640만 원", "반기납부는 직전 연도 상시고용 20명 이하와 승인이 조건"], sectionId: "small-case", requiredConcepts: ["biz-tax-filing-calendar", "biz-tax-withholding-held-money"] },
-      { level: "basic", question: "과세표준 5억 원인 법인의 2026년 이후 법인세 산출세액과 법인지방소득세, 각각의 기한은 무엇인가요?", answerChecklist: ["2억 원의 10%와 3억 원의 20%로 8,000만 원", "3월 31일까지 신고·납부", "약 800만 원을 4월 30일까지 따로 신고"], sectionId: "small-case", requiredConcepts: ["biz-tax-filing-calendar"] },
-      { level: "basic", question: "원천세는 다음 달 10일, 법인세는 3개월 뒤로 기한이 크게 다른 이유는 무엇인가요?", answerChecklist: ["원천세는 직원 대신 맡아 둔 돈이라 보관 기간을 짧게 둠", "법인세는 결산, 주총 승인, 세무조정 시간이 필요", "늦으면 가산세를 넘어 더 무거운 문제로 번질 수 있다는 해설"], sectionId: "why-two", requiredConcepts: ["biz-tax-withholding-held-money"] },
-      { level: "basic", question: "8월 31일 중간예납을 두는 이유와 회사가 고를 수 있는 두 계산 방식은 무엇인가요?", answerChecklist: ["1년치를 3월에 몰아 받으면 세수와 회사 현금이 한꺼번에 충격", "작년 세액 기준", "상반기 실적 가결산 기준", "신설 법인 첫 해는 면제"], sectionId: "why-two", requiredConcepts: ["biz-tax-interim-prepayment"] },
-      { level: "basic", question: "연구소 인정이 없으면 열리지 않는 문 세 가지를 순서대로 쓰세요.", answerChecklist: ["연구·인력개발비 세액공제", "벤처 확인 연구개발 유형", "전문연구요원 복무 연구기관 선정"], sectionId: "why-two", requiredConcepts: ["biz-tax-research-lab-gateway"] },
-      { level: "basic", question: "연구전담요원 인건비 3억 원인 중소기업이 산출세액 8,000만 원에서 공제만 쓰면 얼마를 내고, 적자였다면 어떻게 되나요?", answerChecklist: ["3억 원의 25%인 7,500만 원 공제", "남는 세금 500만 원", "적자면 당장 현금 효과 없이 다음 해로 이월"], sectionId: "trace", requiredConcepts: ["biz-tax-rnd-credit-carryforward"] },
-      { level: "advanced", question: "같은 회사가 경기 수도권 비과밀 지역 34세 대표 창업일 때와 서울 과밀억제권역 40세 대표 창업일 때 창업 감면을 비교하세요. 서울 회사가 감면을 받을 길도 쓰세요.", answerChecklist: ["경기 비과밀 청년 75%로 6,000만 원 감면", "서울 과밀 일반 창업은 0%", "창업 3년 안 벤처 확인이면 50%로 4,000만 원", "확인 만료 시 그 과세연도부터 끊김"], sectionId: "trace", requiredConcepts: ["biz-tax-startup-region-reduction", "biz-tax-venture-confirmation-expiry"] },
-      { level: "advanced", question: "연구개발비 3억 원, 매출 40억 원인 회사가 벤처 연구개발 유형을 채우는지 판정하고, 창업 2년 차라면 무엇이 달라지는지 쓰세요.", answerChecklist: ["연구 조직 보유가 전제", "5천만 원 이상 충족", "7.5%로 5% 기준 충족", "창업 3년 미만이면 비율 기준 미적용"], sectionId: "trace", requiredConcepts: ["biz-tax-venture-confirmation-expiry", "biz-tax-research-lab-gateway"] },
-      { level: "advanced", question: "창업 4년 차 소기업에서 연구원 한 명이 고객 응대를 맡기 시작했고 벤처 확인은 8개월 뒤 만료됩니다. 무엇이 위험하고 어떻게 복구하나요?", answerChecklist: ["겸직은 연구소 인정 취소 사유", "겸직 시작 뒤 그 사람 인건비는 공제에서 빠질 위험", "30일 안 변경신고 위반", "만료 뒤 인원 기준이 2명에서 3명으로 돌아가 미달", "인건비 분리·수정신고 검토와 재확인 일정 수립"], sectionId: "operations", requiredConcepts: ["biz-tax-research-lab-gateway", "biz-tax-venture-confirmation-expiry", "biz-tax-rnd-credit-carryforward"] },
-      { level: "advanced", question: "정부 연구비를 받는 회사가 같은 해에 연구·인력개발비 세액공제를 현금 계획에 그대로 더하면 안 되는 이유를 쓰세요.", answerChecklist: ["정부 연구비는 계획대로 쓰고 정산하는 돈", "세액공제는 낼 법인세가 있을 때만 현금 효과", "적자면 이월되어 그해 현금이 아님", "같은 인건비를 어디에 넣을지는 세무 검토로 확인"], sectionId: "limits", requiredConcepts: ["biz-tax-rnd-credit-carryforward"] },
+      { level: "basic", question: "한 달 원천세가 400만 원인 회사는 매달 10일에 얼마를 낼까? 반기납부 승인을 받으면 7월 10일에는 얼마가 나갈까?", answerChecklist: ["지방소득세 10%인 40만 원을 더해 440만 원", "반기납부면 6개월치 2,640만 원", "반기납부는 직전 연도 상시고용 20명 이하와 승인이 조건"], sectionId: "small-case", requiredConcepts: ["biz-tax-filing-calendar", "biz-tax-withholding-held-money"] },
+      { level: "basic", question: "과세표준이 5억 원인 12월 결산 법인은 2026년 이후 법인세 산출세액과 법인지방소득세가 각각 얼마일까? 기한은 언제까지일까?", answerChecklist: ["2억 원의 10%와 3억 원의 20%로 8,000만 원", "3월 31일까지 신고·납부", "약 800만 원을 4월 30일까지 따로 신고"], sectionId: "small-case", requiredConcepts: ["biz-tax-filing-calendar"] },
+      { level: "basic", question: "원천세는 다음 달 10일까지, 법인세는 3개월 안에 내는 이유가 무엇일까?", answerChecklist: ["원천세는 직원 대신 맡아 둔 돈이라 보관 기간을 짧게 둠", "법인세는 결산, 주총 승인, 세무조정 시간이 필요", "늦으면 가산세를 넘어 더 무거운 문제로 번질 수 있다는 해설"], sectionId: "why-two", requiredConcepts: ["biz-tax-withholding-held-money"] },
+      { level: "basic", question: "8월 31일에 법인세를 일부 미리 내는 이유는 무엇일까? 회사가 고를 수 있는 두 계산 방식은 어떻게 다를까?", answerChecklist: ["1년치를 3월에 몰아 걷으면 세수가 집중되고 회사도 큰돈을 한꺼번에 내는 부담이 생김", "작년 세액 기준", "상반기 실적 가결산 기준", "신설 법인 첫 해는 면제"], sectionId: "why-two", requiredConcepts: ["biz-tax-interim-prepayment"] },
+      { level: "basic", question: "사례의 회사가 연구소 인정을 받아야 검토할 수 있는 세 가지는 무엇일까?", answerChecklist: ["연구·인력개발비 세액공제", "벤처 확인 연구개발 유형", "전문연구요원 복무 연구기관 선정"], sectionId: "why-two", requiredConcepts: ["biz-tax-research-lab-gateway"] },
+      { level: "basic", question: "연구전담요원 인건비가 3억 원인 중소기업이 산출세액 8,000만 원에서 공제만 빼면 얼마를 낼까? 적자가 난 해라면 어떻게 될까?", answerChecklist: ["3억 원의 25%인 7,500만 원 공제", "남는 세금 500만 원", "적자면 당장 현금 효과 없이 다음 해로 이월"], sectionId: "trace", requiredConcepts: ["biz-tax-rnd-credit-carryforward"] },
+      { level: "advanced", question: "사례의 회사를 34세 대표가 경기 비과밀 지역에서 창업했을 때와 40세 대표가 서울 과밀억제권역에서 창업했을 때 감면은 어떻게 다를까? 서울 회사가 감면받으려면 어떤 방법이 있을까?", answerChecklist: ["경기 비과밀 청년 75%로 6,000만 원 감면", "서울 과밀 일반 창업은 0%", "창업 3년 안 벤처 확인이면 50%로 4,000만 원", "확인 만료 시 그 과세연도부터 끊김"], sectionId: "trace", requiredConcepts: ["biz-tax-startup-region-reduction", "biz-tax-venture-confirmation-expiry"] },
+      { level: "advanced", question: "연구개발비 3억 원과 매출 40억 원인 회사는 연구개발 유형으로 벤처 확인을 받을 기준에 들까? 창업 2년 차라면 무엇이 달라질까?", answerChecklist: ["연구 조직 보유가 전제", "5천만 원 이상 충족", "7.5%로 5% 기준 충족", "창업 3년 미만이면 비율 기준 미적용"], sectionId: "trace", requiredConcepts: ["biz-tax-venture-confirmation-expiry", "biz-tax-research-lab-gateway"] },
+      { level: "advanced", question: "창업 4년 차 소기업의 연구원 한 명이 고객 응대를 겸한 지 41일이 됐고 아직 변경신고를 하지 않았다. 벤처 확인도 8개월 뒤 만료된다. 어떤 자격을 잃을 위험이 있고 어떻게 수습할까?", answerChecklist: ["겸직은 연구소 인정 취소 사유", "겸직 시작 뒤 그 사람 인건비는 공제에서 빠질 위험", "30일 안 변경신고 위반", "만료 뒤 인원 기준이 2명에서 3명으로 돌아가 미달", "인건비 분리·수정신고 검토와 재확인 일정 수립"], sectionId: "operations", requiredConcepts: ["biz-tax-research-lab-gateway", "biz-tax-venture-confirmation-expiry", "biz-tax-rnd-credit-carryforward"] },
+      { level: "advanced", question: "정부 연구비를 받는 회사가 같은 해 현금 계획에 연구·인력개발비 세액공제를 그대로 더하면 안 되는 이유는 무엇일까?", answerChecklist: ["정부 연구비는 계획대로 쓰고 정산하는 돈", "세액공제는 낼 법인세가 있을 때만 현금 효과", "적자면 이월되어 그해 현금이 아님", "같은 인건비를 어디에 넣을지는 세무 검토로 확인"], sectionId: "limits", requiredConcepts: ["biz-tax-rnd-credit-carryforward"] },
     ],
   },
   "ai/llm-token-big-picture": {

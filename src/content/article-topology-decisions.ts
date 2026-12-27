@@ -3833,58 +3833,58 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "markets/swaption-annuity-volatility-quotes-and-cube": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "스왑션 평가는 곡선에서 선도스왑금리와 연금계수를 만든 뒤 옵션 만기·기초 스왑 만기·행사가의 큐브 좌표에서 단위와 모형이 명시된 변동성을 찾아 보정·보간하고 가격과 민감도를 시장 호가에 검증하는 과정입니다.",
-    "sharedGate": "10bp=0.001에 명목 1억과 연금계수 8.5를 곱해 기초 스왑 금리 차이 가치 85만 원을 계산합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "만기와 기초 스왑의 기간, 행사가격을 정해 변동성을 찾는다. 연금 현가를 반영해 지급 스왑션의 값을 구하고 같은 조건으로 다시 계산한다.",
+    "sharedGate": "세 가지 좌표와 호가 단위가 일치하는지 확인하고 계산한 값과 실제 거래할 수 있는 가격을 구분한다."
   },
   "markets/derivatives-sales-records-access-retention-and-deletion": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "파생상품 판매 기록은 고객자료·설명서 버전·녹취·이해 확인·주문·체결·알림을 같은 시각과 사건번호로 이어 변조를 막고 열람에 응할 수 있어야 하며, 자료별 법적 근거·기간·접근권한·법적 보류와 파기를 함께 관리해야 합니다.",
-    "sharedGate": "14시10분부터 14시32분까지 22분의 고객자료·18분 녹취·설명서 3판·주문을 한 사건으로 연결합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "판매 상담 한 건의 녹취와 설명 자료를 대조하고 보관과 열람, 사본 교부까지 책임이 누구에게 있는지 확인한다. 녹취로 확인하기 어려운 내용을 별도로 찾는다.",
+    "sharedGate": "설명할 항목과 실제로 남은 자료를 맞추고 열람할 때 개인정보 보호와 교부 기록을 어떻게 함께 남기는지 설명한다."
   },
   "markets/equity-dispersion-implied-correlation-and-variance": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "옵션 디스퍼전은 구성 종목과 지수의 분산 차이를 거래하되 비중·변동성·내재상관·베가와 헤지비용을 같은 만기 장부에서 맞춰야 하며, 평균상관을 모든 종목 쌍과 위기 꼬리의 직접 관측값으로 읽지 않습니다.",
-    "sharedGate": "20%인 두 종목의 비중을 0.5씩 두고 상관 0에서 14.14%, 상관 0.5에서 17.32%, 분산 차이 0.01을 계산합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "두 종목을 같은 비중으로 담은 사례에서 개별 변동성과 함께 움직이는 정도가 지수 변동성에 미치는 영향을 살핀다. 같은 식을 거꾸로 풀어 시장 가격에 담긴 상관을 추정한다.",
+    "sharedGate": "종목별 분산과 두 종목 사이의 공분산으로 전체 분산을 검산하고 평균 상관에서 사라지는 정보를 구분한다."
   },
   "markets/credit-tranche-base-correlation-and-default-auction": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "신용 트랜치는 포트폴리오 손실을 시작점과 끝점 사이에 배분하고 베이스 상관으로 구간 호가를 맞추며, 신용사건 뒤에는 계약상 경매 최종가격을 현금결제에 적용하되 모형 상관과 실제 공동부도 확률을 구분합니다.",
-    "sharedGate": "포트폴리오 손실 7을 3·4·0으로 배분하고 명목 1,000만 달러에 경매 최종가격 35를 적용해 단순 보호 지급 650만 달러를 계산합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "신용 손실이 어느 구간까지 번지는지 계산하고 신용사건 경매에서 나온 가격을 정산에 적용한다. 손실이 배분되는 구간과 경매로 확정하는 가격의 역할을 구분한다.",
+    "sharedGate": "같은 손실을 구간별로 배분한 값과 경매 최종가격으로 계산한 결제액을 각각 대조하고 상관 가정의 의미를 설명한다."
   },
   "markets/commodity-grades-location-basis-and-physical-delivery": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "실물인도 원자재 선물은 기준가격에 품질과 인도 장소의 계약상 차등을 적용하고 선적증서·공식 등급·무게·출고 절차를 거쳐 결제되며, 지역 현물 베이시스와 거래소 인도 가산을 구분해야 합니다.",
-    "sharedGate": "5달러−0.04달러+0.0625달러=5.0225달러를 구하고 5,000부셸에서 기준가격 대비 112.50달러 차이를 계산합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "곡물 한 계약에서 표준 등급과 실제 인도할 등급의 차이를 금액으로 바꾼다. 인도 시점에 따라 달라지는 가산액과 증서의 이전을 송장에 연결한다.",
+    "sharedGate": "계약 월물에 맞는 조건으로 단위당 금액과 송장 총액을 대조하고 인도가 끝난 뒤에도 부담할 비용을 구분한다."
   },
   "markets/derivatives-investigation-audit-trail-and-legal-hold": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "파생상품 조사는 주문·수정·취소·체결과 통신·신원 자료를 같은 시각표에 놓고 원본 형식과 메타데이터, 수집·열람 이력을 보존하며, 범위가 정해진 법적 보류로 삭제를 멈춰 다른 검토자가 재현할 수 있게 해야 합니다.",
-    "sharedGate": ".100초 주문에서 .350초 수정과 .600초 취소까지 0.5초를 계산하고 09시59분50초 대화와 10시05분 경보를 같은 시각표에 놓습니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "주문 수량이 바뀐 시점부터 취소 기록까지 여러 시스템에 남은 자료를 맞춘다. 변경 전 원본을 보관하고 보존 지시가 내려진 뒤에도 같은 순서를 재현할 수 있는지 본다.",
+    "sharedGate": "각 기록에서 확인한 시간과 당사자의 의도에 관한 해석을 구분하고 원본에서 사건 순서를 다시 구성한다."
   },
   "markets/us-uk-derivatives-tax-mark-to-market-and-accounting-link": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "미국 Section 1256 사례는 계약 범위·연말 시가평가·60대40 성격과 적시 헤지 식별을 확인하고, 영국 법인 사례는 회계상 파생 손익에서 세법 조정을 시작하므로 같은 이익과 상품 이름만으로 국가별 세금 결과를 옮길 수 없습니다.",
-    "sharedGate": "미국 적격 계약 순이익 10을 일반적으로 장기 6과 단기 4로 나누고 영국 법인의 회계이익 10은 세법 조정 전 출발점으로 둡니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "미국과 영국의 서로 다른 사례에서 각 계약의 평가 시점과 이익이 장부에 반영되는 시기를 대조한다. 같은 이익을 기록한 장부에서 연도별 신고 자료까지 따라간다.",
+    "sharedGate": "관할과 계약, 납세자의 조건을 먼저 정하고 장부와 세무 기록에서 시점 차이가 생기는 이유를 설명한다."
   },
   "markets/fractional-investment-trust-beneficiary-certificates": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "조각투자는 원자산 감정가와 투자자가 가진 법적 청구권을 구분하고 수입·비용·신탁 장부·기준일 좌수로 배분액을 추적해야 하며, 증권성 실질판단과 발행·유통 분리, 비금전신탁 수익증권 시장의 허용 범위를 확인해야 합니다.",
-    "sharedGate": "임대수입 1억 원에서 비용 1,500만 원을 빼 배분 가능 현금 8,500만 원을 구하고 1,000좌로 나눠 좌당 8만5천 원을 계산합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "한 자산의 평가액과 수익증권 보유자에게 나눠 줄 현금을 구분한다. 발행과 매매, 비용 차감, 배분까지 따라가며 돈을 내고 받는 주체가 언제 바뀌는지 살핀다.",
+    "sharedGate": "보유 지분을 적용할 기준 금액과 실제 지급 내역을 대조하고 평가액이나 거래 가격에서 바로 알 수 없는 금액을 밝힌다."
   },
   "markets/equity-dispersion-pnl-attribution-and-rebalancing-costs": {
     action: "keep",
@@ -4756,20 +4756,20 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "business/corporate-governance-filings": {
     action: "keep",
     status: "reviewed",
-    reviewedAt: "2026-12-12",
+    reviewedAt: "2026-12-28",
     rationale:
-      "투자 한 번이 회사 서류를 어떻게 움직이고 그 회사가 한 해를 어떻게 닫는가라는 질문 하나를 결의 문턱, 서류 사슬, 등기, 결산, 외부감사 판정 순서로 따라가는 글이다. 같은 회사의 주식 수와 자본금이 투자 날과 결산, 감사 판정까지 이어지므로 나누면 사례를 다시 세워야 한다.",
+      "새 주식을 발행한 한 회사가 누구에게 승인을 받고 무엇을 등기해야 하는지 살핀다. 주주별 의결권과 회사 규모를 대조해 실제 필요한 결의와 감사 절차를 따라간다.",
     sharedGate:
-      "본문·Viz·연습문제가 액면 500원·200,000주 → 자본금 1억 원, 신주 100,000주 → 1.5억 원·19.5억 원, 2,000,000주, 75,000주·100,000주·200,000주, 50% 부결, 연 2,000만 원, 손실 8.2억·4.2억 원, 135억·20억·30억 원·105명 → 2개, 3월 28일·4월 11일·41일을 같은 값으로 쓰는지로 판정한다.",
+      "발행 주식 수와 자본금을 나눠 계산하고 투자자의 찬성 여부에 따라 안건의 결과가 달라지는지 정관과 대조한다.",
   },
   "business/corporate-tax-calendar-credits": {
     action: "keep",
     status: "reviewed",
-    reviewedAt: "2026-12-12",
+    reviewedAt: "2026-12-28",
     rationale:
-      "직원 10명 법인이 한 해에 언제 무엇을 내고, 그중 법인세를 연구소 하나로 얼마나 줄이는가라는 질문 하나를 달력과 연쇄로 따라가는 글이다. 3절의 8,000만 원이 6절의 공제·감면 계산과 8절의 점검표로 이어지므로 나누면 같은 회사를 다시 세워야 한다.",
+      "회사가 매달 떼어 두는 금액을 달력에 적고 반기 납부 승인을 받은 경우에 납부일이 어떻게 달라지는지 확인한다. 연구소 인정 요건과 세액공제, 결산 자료를 같은 회사의 일정에 옮긴다.",
     sharedGate:
-      "본문·Viz·연습문제가 440만 원·2,640만 원, 과세표준 5억 원 → 8,000만 원·약 800만 원·약 4,000만 원, 3억 원 → 7,500만 원·500만 원, 75% → 6,000만 원, 서울 0%·벤처 50% → 4,000만 원, 7.5%를 같은 값으로 쓰는지로 판정한다.",
+      "원천징수액이 쌓이는 기간과 실제 납부 기한을 구분하고 세액공제에 필요한 인력과 증빙 조건을 확인한다.",
   },
   "ai/llm-token-big-picture": {
     action: "keep",
@@ -5862,8 +5862,8 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/qwen-korean-reasoning-posttraining": "b9ed948e96294f07",
   "ai/llm-token-big-picture": "cb93d53a150f09f3",
   "business/b2b-contract-to-cash": "6e3b8a89b8e74907",
-  "business/corporate-governance-filings": "e5b3ba67be253b2c",
-  "business/corporate-tax-calendar-credits": "715b7472c9a7eb71",
+  "business/corporate-governance-filings": "29bf87d0ab27985d",
+  "business/corporate-tax-calendar-credits": "037c4d30452e847c",
   "business/equity-round-dilution": "9b882aacfb858edd",
   "business/government-rnd-consortium-vouchers": "11a6620bf9cb29f9",
   "business/investment-terms-stock-options": "f23ca12987bad71e",
@@ -6518,14 +6518,14 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
 "markets/portfolio-compression-risk-tolerances-and-records":"7922f5125abfd917",
 "markets/collateral-optimization-eligibility-haircuts-and-liquidity":"082e3b377ef8b135",
 "markets/ccp-default-management-hedging-auction-and-porting":"ee00ea180b5675b2",
-"markets/swaption-annuity-volatility-quotes-and-cube":"3faf9ddd9ad639a1",
-"markets/derivatives-sales-records-access-retention-and-deletion":"be276940a12f0efd",
-"markets/equity-dispersion-implied-correlation-and-variance":"8927b7de167c3ac4",
-"markets/credit-tranche-base-correlation-and-default-auction":"456d5467f94b0f65",
-"markets/commodity-grades-location-basis-and-physical-delivery":"b667a3c0be64bedf",
-"markets/derivatives-investigation-audit-trail-and-legal-hold":"024a7a94f3be5856",
-"markets/us-uk-derivatives-tax-mark-to-market-and-accounting-link":"ffe71c59634ea39c",
-"markets/fractional-investment-trust-beneficiary-certificates":"deadc14584ae273f",
+"markets/swaption-annuity-volatility-quotes-and-cube":"e24782cb93c7d630",
+"markets/derivatives-sales-records-access-retention-and-deletion":"1943321b3b83f4c7",
+"markets/equity-dispersion-implied-correlation-and-variance":"e1c6d44d3b023348",
+"markets/credit-tranche-base-correlation-and-default-auction":"080f86eccee7bde2",
+"markets/commodity-grades-location-basis-and-physical-delivery":"16ff56f05933c7ae",
+"markets/derivatives-investigation-audit-trail-and-legal-hold":"f7362c156ad557fc",
+"markets/us-uk-derivatives-tax-mark-to-market-and-accounting-link":"0c681ae4ae616777",
+"markets/fractional-investment-trust-beneficiary-certificates":"b4bdc6ae43fbf94f",
 "philosophy-history/ancient-mediterranean-inquiry-virtue-and-control":"eb2e316d9064e95b",
 "philosophy-history/classical-india-pramana-self-and-liberation":"45aba6c2475ae3e0",
 "philosophy-history/colonial-modernity-race-and-decolonization":"862122666a8a4d81",

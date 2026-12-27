@@ -27,18 +27,18 @@ const LINE = "#94a3b8";
 const AMBER = "#d97706";
 
 const SCENES = [
-  { label: "회원 호가 섞기", summary: "지점마다 매일 · 외가격 · normal 변동성", step: 0, note: "미리 정한 만기·tenor(스왑 기간)·moneyness 지점마다 청산회원의 외가격 스왑션 가격과 normal 내재변동성을 매일 받아 회원 사이에서 섞습니다." },
-  { label: "ATM 선도로 가격 만들기", summary: "섞은 변동성 + 장 마감 곡선", step: 1, note: "섞은 변동성과 CME 장 마감 곡선의 ATM 선도금리로 각 지점의 스왑션 가격을 만듭니다. 가운데 세로선이 ATM입니다." },
-  { label: "MSABR로 빈 곳 채우기", summary: "−10bp 지점도 표면에서 읽음", step: 2, note: "그 가격에 MSABR(CME 수정 SABR) 매개변수를 보정해 모든 지점을 채웁니다. 4.00% − 4.10% = −10bp이고, 미리 정한 지점인지는 글에 없어 사이에 그렸습니다(가정)." },
-  { label: "할인곡선으로 평가", summary: "EFFR → 2020-10-16 → SOFR", step: 3, note: "MSABR 매개변수와 할인곡선으로 청산된 스왑션을 평가합니다. 할인곡선은 전환 전 EFFR, 2020-10-16 뒤 SOFR입니다(2020년 문서 기준)." },
+  { label: "회원 호가 섞기", summary: "지점마다 매일 · 외가격 · normal 변동성", step: 0, note: "미리 정한 만기·tenor(스왑 기간)·moneyness 지점마다 청산회원의 외가격 스왑션 가격과 normal 내재변동성을 매일 받아 여러 회원의 변동성을 종합한다." },
+  { label: "ATM 선도로 가격 만들기", summary: "섞은 변동성 + 장 마감 곡선", step: 1, note: "종합한 변동성과 CME 장 마감 곡선의 ATM 선도금리로 각 지점의 스왑션 가격을 만든다. 가운데 세로선이 ATM이다." },
+  { label: "MSABR로 빈 곳 채우기", summary: "−10bp 지점도 표면에서 읽음", step: 2, note: "그 가격에 MSABR(CME 수정 SABR) 매개변수를 보정해 모든 지점을 채운다. 4.00% − 4.10% = −10bp이고, 미리 정한 지점인지는 글에서 확인할 수 없어 두 점 사이에 표시했다(가정)." },
+  { label: "할인곡선으로 평가", summary: "EFFR → 2020-10-16 → SOFR", step: 3, note: "MSABR 매개변수와 할인곡선으로 청산된 스왑션을 평가한다. 할인곡선은 전환 전 EFFR, 2020-10-16 뒤 SOFR이다(2020년 문서 기준)." },
 ] as const;
 
 export default function CmeSurfaceViz() {
   return (
     <SceneShell
       eyebrow="청산 평가 순서"
-      title="띄엄띄엄 받은 호가가 전체 표면이 되기까지"
-      description="줄 하나가 옵션 만기×기초 스왑 tenor 한 쌍이고, 가로축은 CME 표기의 moneyness(ATM 선도 − 행사가)입니다. 점의 개수와 간격, 다른 줄은 그림용(가정)입니다."
+      title="CME는 실제 호가 사이의 빈칸을 어떻게 채울까?"
+      description="줄 하나가 옵션 만기×기초 스왑 tenor 한 쌍이고, 가로축은 CME 표기의 moneyness(ATM 선도 − 행사가)이다. 점의 개수와 간격, 다른 줄은 그림용(가정)이다."
       ariaLabel="회원 호가 섞기, ATM 선도로 가격 만들기, MSABR 보정으로 표면 채우기, 할인곡선으로 평가하는 네 단계"
       scenes={SCENES}
       render={(active) => {

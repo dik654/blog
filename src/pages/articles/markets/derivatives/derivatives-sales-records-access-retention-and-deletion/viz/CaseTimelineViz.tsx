@@ -1,8 +1,8 @@
 import SceneShell from "./SceneShell";
 
 /**
- * 본문 대응: #case (1·3절) — 14:10 고객정보, 14:12~14:30 녹취 18분, 14:32 주문.
- * 가로축은 14:10부터 14:32까지 22분을 같은 간격으로 놓습니다.
+ * 본문 대응: #case (1·3절) — 14:10 고객 정보, 14:12~14:30 녹취 18분, 14:32 주문.
+ * 가로축은 14:10부터 14:32까지 22분을 같은 간격으로 놓는다.
  * 14:12 = 2/22, 14:30 = 20/22, 14:32 = 22/22.
  */
 const TOTAL_MIN = 22;
@@ -23,11 +23,11 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "22분 시간줄", summary: "14:10 → 14:32 = 22분", info: true, rec: true, order: true, gap: "none", doc: "ok", bound: false, note: "14시10분 고객정보 확정, 14시12분부터 18분 설명 녹취, 14시32분 주문입니다. 같은 사건의 자료가 22분 사이에 흩어져 생깁니다." },
-  { label: "녹취만 남으면", summary: "18분 녹취 · 나머지는 빈칸", info: false, rec: true, order: false, gap: "empty", doc: "missing", bound: false, note: "음성 파일 하나만 남고 당시 고객정보·설명서 버전·손실 계산·주문 화면이 없으면, 왜 그 주문을 받았는지 재구성하기 어렵습니다(1절)." },
-  { label: "2분의 빈칸", summary: "14:30 녹취 끝 → 14:32 주문", info: true, rec: true, order: true, gap: "focus", doc: "ok", bound: false, note: "18분 녹취는 14시30분에 끝납니다. 주문까지 남은 2분 동안의 질문·변경·확인도 따로 기록해야 시간줄이 끊기지 않습니다." },
-  { label: "4판만 남으면", summary: "설명에 쓴 판 = 3판 · 저장소 = 4판", info: true, rec: true, order: true, gap: "none", doc: "wrong", bound: false, note: "설명할 때 쓴 설명서는 3판인데 저장소에 최신 4판만 남았다면, 당시 무엇을 설명했는지 증명할 수 없습니다." },
-  { label: "버전으로 묶기", summary: "사건번호 ← 3판 해시·버전 식별자", info: true, rec: true, order: true, gap: "none", doc: "bound", bound: true, note: "파일 해시(내용이 한 글자만 바뀌어도 달라지는 지문 값)나 버전 식별자로 주문 시점의 3판을 사건에 묶습니다. 이후 4판이 나와도 이 사건은 3판을 가리킵니다." },
+  { label: "22분의 기록", summary: "14:10 → 14:32 = 22분", info: true, rec: true, order: true, gap: "none", doc: "ok", bound: false, note: "14시10분 고객 정보 확정, 14시12분부터 18분 설명 녹취, 14시32분 주문이다. 같은 사건의 자료가 22분 사이에 흩어져 생긴다." },
+  { label: "녹취만 남으면", summary: "18분 녹취 · 나머지는 빈칸", info: false, rec: true, order: false, gap: "empty", doc: "missing", bound: false, note: "음성 파일 하나만 남고 당시 고객 정보·설명서 버전·손실 계산·주문 화면이 없으면, 왜 그 주문을 받았는지 재구성하기 어렵다(1절)." },
+  { label: "2분의 빈칸", summary: "14:30 녹취 끝 → 14:32 주문", info: true, rec: true, order: true, gap: "focus", doc: "ok", bound: false, note: "18분 녹취는 14시30분에 끝난다. 주문까지 남은 2분 동안의 질문·변경·확인도 따로 기록해야 과정을 빠짐없이 알 수 있다." },
+  { label: "4판만 남으면", summary: "설명에 쓴 판 = 3판 · 저장소 = 4판", info: true, rec: true, order: true, gap: "none", doc: "wrong", bound: false, note: "설명할 때 쓴 설명서는 3판인데 저장소에 최신 4판만 남았다면, 당시 무엇을 설명했는지 증명할 수 없다." },
+  { label: "버전으로 묶기", summary: "사건번호 ← 3판 해시·버전 식별자", info: true, rec: true, order: true, gap: "none", doc: "bound", bound: true, note: "파일 해시(파일 내용이 바뀌었는지 비교할 때 쓰는 값)나 버전 식별자로 주문 시점의 3판을 사건에 묶는다. 이후 4판이 나와도 이 사건은 3판을 가리킨다." },
 ];
 
 const SLOT_STYLE: Record<SlotState, string> = {
@@ -57,7 +57,7 @@ function Timeline({ scene }: { scene: Scene }) {
           style={{ left: pct(20), width: pct(2) }}
         />
       ) : null}
-      {/* 고객정보 점 */}
+      {/* 고객 정보 점 */}
       <div className={`absolute top-8 h-3 w-3 -translate-x-1/2 rounded-full bg-slate-500 ${scene.info ? "" : dim}`} style={{ left: pct(0) }} />
       {/* 녹취 막대 */}
       <div className={`absolute top-[2.85rem] h-3 rounded-sm bg-sky-600 ${scene.rec ? "" : dim}`} style={{ left: pct(2), width: pct(18) }} />
@@ -79,7 +79,7 @@ function Timeline({ scene }: { scene: Scene }) {
           {tick.t}
         </span>
       ))}
-      <span className={`absolute top-0 whitespace-nowrap ${scene.info ? "" : dim}`} style={{ left: pct(0) }}>고객정보</span>
+      <span className={`absolute top-0 whitespace-nowrap ${scene.info ? "" : dim}`} style={{ left: pct(0) }}>고객 정보</span>
       <span className={`absolute top-0 -translate-x-full whitespace-nowrap ${scene.order ? "" : dim}`} style={{ left: pct(22) }}>주문</span>
       {scene.gap === "focus" ? (
         <span className="absolute top-[1.15rem] -translate-x-full whitespace-nowrap font-semibold text-amber-700 dark:text-amber-400" style={{ left: pct(19.6) }}>
@@ -94,9 +94,9 @@ export default function CaseTimelineViz() {
   return (
     <SceneShell
       eyebrow="22분 판매 사건"
-      title="녹취 하나로는 22분이 이어지지 않습니다"
-      description="가로축은 14시10분부터 14시32분까지 22분을 같은 간격으로 놓았습니다. 아래 칸은 한 사건번호에 묶을 자료입니다."
-      ariaLabel="14시10분 고객정보부터 14시32분 주문까지의 시간줄과 설명서 버전 연결"
+      title="녹취가 빠뜨린 시간을 포함해 22분의 판매 경위를 확인한다"
+      description="가로축은 14시10분부터 14시32분까지 22분을 같은 간격으로 놓았다. 아래 칸은 한 사건번호에 묶을 자료다."
+      ariaLabel="14시10분 고객 정보부터 14시32분 주문까지의 시간줄과 설명서 버전 연결"
       scenes={SCENES}
       render={(index) => {
         const scene = SCENES[index];
@@ -106,7 +106,7 @@ export default function CaseTimelineViz() {
             <div>
               <p className="mb-2 text-xs font-semibold text-muted-foreground">{scene.bound ? "사건번호 하나에 묶인 자료" : "남아 있는 자료"}</p>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                <Slot title="고객정보" value="14:10" state={scene.info ? (scene.bound ? "bound" : "ok") : "missing"} />
+                <Slot title="고객 정보" value="14:10" state={scene.info ? (scene.bound ? "bound" : "ok") : "missing"} />
                 <Slot title="설명서" value={scene.doc === "wrong" ? "4판만 있음" : "3판"} state={scene.doc} />
                 <Slot title="녹취" value="14:12~14:30" state={scene.bound ? "bound" : "ok"} />
                 <Slot title="주문" value="14:32" state={scene.order ? (scene.bound ? "bound" : "ok") : "missing"} />

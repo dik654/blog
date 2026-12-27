@@ -3,7 +3,7 @@ import SceneShell from "./SceneShell";
 /**
  * 본문 대응: #picture (4절), 백업 복구 시험은 #limits (10절).
  * 수집 → 판단 → 사건번호 연결 → 열람 → 보존 근거 종료 → 법적 보류 분기 → 파기 추적.
- * 기간·일수는 본문이 자료별로 다르다고만 하므로 그리지 않습니다.
+ * 기간·일수는 본문이 자료별로 다르다고만 하므로 그리지 않는다.
  */
 const STAGES = ["수집", "판단", "연결", "열람", "보존 종료", "파기"] as const;
 
@@ -17,12 +17,12 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "받을 때 목적을 정합니다", summary: "목적 + 항목", stage: 0, panel: "items", items: ["받는 목적", "받는 항목"], note: "고객 정보를 받기 전에 어떤 목적으로 어떤 항목을 받는지 정합니다. 뒤에서 보존 근거를 따질 때 이 목적이 기준이 됩니다." },
-  { label: "판단에 씁니다", summary: "적합성·적정성 판단", stage: 1, panel: "items", items: ["적합성 판단", "적정성 판단"], note: "받은 고객 정보는 이 상품을 권해도 되는지(적합성), 고객이 스스로 고른 거래가 맞는지(적정성)를 판단하는 데 씁니다." },
-  { label: "한 사건으로 묶습니다", summary: "같은 사건번호 + 변조 방지", stage: 2, panel: "items", items: ["설명서", "손실표", "녹취", "주문"], note: "설명서·손실표·녹취·주문을 같은 사건번호로 연결하고, 나중에 바뀌지 않도록 변조를 막는 통제를 둡니다." },
-  { label: "열람 요청에 답합니다", summary: "본인 자료 → 사본 또는 청취 경로", stage: 3, panel: "items", items: ["본인 자료 찾기", "사본 제공", "청취 경로 제공"], note: "민원이나 소송을 위해 고객이 열람을 요청하면 묶어 둔 사건에서 본인 자료를 찾아 사본이나 청취 경로를 제공합니다." },
-  { label: "보존 근거가 끝나면 갈립니다", summary: "법적 보류 있음 / 없음", stage: 4, panel: "branch", note: "법적 보류는 소송·조사 등 때문에 자료를 지우지 말고 남겨 두라는 조치입니다. 보존 근거가 끝나도 이것부터 확인한 뒤 파기로 넘어갑니다." },
-  { label: "파기는 사본까지 추적합니다", summary: "원본 · 검색색인 · 내보낸 사본", stage: 5, panel: "copies", note: "원본 하나만 지우면 끝나지 않습니다. 검색색인과 밖으로 내보낸 사본까지 파기를 추적하고, 10절처럼 복구한 백업에서 지운 자료가 되살아나는지도 시험합니다." },
+  { label: "받을 때 목적을 정한다", summary: "목적 + 항목", stage: 0, panel: "items", items: ["받는 목적", "받는 항목"], note: "고객 정보를 받기 전에 어떤 목적으로 어떤 항목을 받는지 정한다. 뒤에서 보존 근거를 따질 때 이 목적이 기준이 된다." },
+  { label: "판단에 쓴다", summary: "적합성·적정성 판단", stage: 1, panel: "items", items: ["적합성 판단", "적정성 판단"], note: "받은 고객 정보는 이 상품을 권해도 되는지(적합성), 권유 없이 계약할 때 대상 상품이 고객에게 맞는지(적정성)를 판단하는 데 쓴다." },
+  { label: "한 사건으로 묶는다", summary: "같은 사건번호 + 변조 방지", stage: 2, panel: "items", items: ["설명서", "손실표", "녹취", "주문"], note: "설명서·손실표·녹취·주문을 같은 사건번호로 연결하고, 나중에 바뀌지 않도록 변조를 막는 통제를 둔다." },
+  { label: "열람 요청에 답한다", summary: "본인 자료 → 사본 또는 청취 경로", stage: 3, panel: "items", items: ["본인 자료 찾기", "사본 제공", "청취 경로 제공"], note: "민원이나 소송을 위해 고객이 열람을 요청하면 묶어 둔 사건에서 본인 자료를 찾아 사본이나 청취 경로를 제공한다." },
+  { label: "보존 근거가 끝나면 갈린다", summary: "법적 보류 있음 / 없음", stage: 4, panel: "branch", note: "법적 보류는 소송·조사 등 때문에 자료를 지우지 말고 남겨 두라는 조치이다. 보존 근거가 끝나도 이것부터 확인한 뒤 파기로 넘어간다." },
+  { label: "파기는 사본까지 추적한다", summary: "원본 · 검색 색인 · 내보낸 사본", stage: 5, panel: "copies", note: "원본 하나만 지우면 끝나지 않는다. 검색 색인과 밖으로 내보낸 사본까지 파기를 추적하고, 10절처럼 복구한 백업에서 지운 자료가 되살아나는지도 시험한다." },
 ];
 
 function Rail({ stage }: { stage: number }) {
@@ -58,7 +58,7 @@ function Panel({ scene }: { scene: Scene }) {
   if (scene.panel === "copies") {
     return (
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-        {["원본", "검색색인", "내보낸 사본"].map((name) => (
+        {["원본", "검색 색인", "내보낸 사본"].map((name) => (
           <div key={name} className="rounded-lg border border-emerald-600 px-2 py-2 text-center text-xs leading-5">
             <span className="block font-semibold">{name}</span>
             <span className="block text-emerald-700 dark:text-emerald-400">파기 완료 증거</span>
@@ -87,8 +87,8 @@ export default function RecordLifecycleViz() {
   return (
     <SceneShell
       eyebrow="기록의 생애"
-      title="판매가 끝난 뒤에도 기록은 열람과 파기까지 이어집니다"
-      description="위 띠는 4절의 순서이고, 아래 칸은 그 단계에서 다루는 자료입니다. 보존 기간은 자료별로 달라 길이로 그리지 않았습니다."
+      title="판매 뒤 기록을 열람하고 파기하는 절차"
+      description="위 띠는 4절의 순서이고, 아래 칸은 그 단계에서 다루는 자료다. 보존 기간은 자료별로 달라 길이로 그리지 않았다."
       ariaLabel="고객 정보 수집부터 판단, 사건번호 연결, 열람, 보존 종료 뒤 법적 보류 분기와 파기 추적까지"
       scenes={SCENES}
       render={(index) => {

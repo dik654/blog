@@ -4,7 +4,7 @@ import Field from "./corporate-governance-filings/Field";
 import Limits from "./corporate-governance-filings/Limits";
 
 /**
- * 투자 한 번에 움직이는 서류 사슬: 정관에서 등기까지
+ * 투자받은 회사가 정관을 고치고 새 주식을 등기하기까지
  *
  * 근거: docs/company-operations-research-2026-12-12/03-corporate-tax-people.md 1절(거버넌스)과 2절(회계 연간 흐름),
  *       노트 끝 "확인 결과" 절. 상법·외부감사법 시행령·법인세법 문구는 .ops-logs/aside/pages/corp_*.txt 저장본에서 확인.

@@ -15,11 +15,11 @@ const ALL: readonly Cell[] = SOURCES.flatMap((_, row) => PEOPLE.map((_person, co
 const CHAT: Cell = [1, 0];
 
 const SCENES = [
-  { label: "평소 삭제 일정", summary: "보존 기간이 지나면 삭제", held: [] as readonly Cell[], lost: false, released: false, note: "보류가 없을 때는 회사의 평소 보존 일정에 따라 기한이 지난 자료가 자동으로 지워집니다. 대화 기록도 예외가 아닙니다." },
-  { label: "범위를 정해 보류", summary: "4칸 멈춤 · 8칸 평소대로", held: ALL.filter(([row, col]) => row <= 1 && col <= 1), lost: false, released: false, note: "기간·사람·계정·자료원을 적은 보류 범위를 승인받으면 그 칸의 자동 삭제만 멈춥니다. 범위 밖 칸은 평소 일정대로 지워지므로 회사 자료 전체를 영구 보관하라는 뜻이 아닙니다." },
-  { label: "너무 넓히면", summary: "12칸 전부 멈춤", held: ALL, lost: false, released: false, note: "범위를 지나치게 넓혀 모든 칸의 삭제를 멈추면 개인정보와 비용 위험이 커집니다." },
-  { label: "너무 좁히면", summary: "1칸만 멈춤 → 대화는 삭제 대상", held: ALL.filter(([row, col]) => row === 0 && col === 0), lost: true, released: false, note: "주문 기록만 묶으면 메신저의 10초 전 대화는 평소 일정대로 지워질 수 있습니다. 너무 좁히면 자료를 잃습니다." },
-  { label: "변경과 해제도 기록", summary: "승인 → 변경 → 해제", held: [] as readonly Cell[], lost: false, released: true, note: "보류는 예정된 삭제를 잠시 멈추는 지시입니다. 범위를 바꾼 시점과 해제한 시점도 누가 승인했는지와 함께 기록으로 남겨야 합니다." },
+  { label: "평소 삭제 일정", summary: "보존 기간이 지나면 삭제", held: [] as readonly Cell[], lost: false, released: false, note: "보류가 없을 때는 회사의 평소 보존 일정에 따라 기한이 지난 자료가 자동으로 지워진다. 대화 기록도 예외가 아니다." },
+  { label: "범위를 정해 보류", summary: "4칸 멈춤 · 8칸 평소대로", held: ALL.filter(([row, col]) => row <= 1 && col <= 1), lost: false, released: false, note: "기간·사람·계정·자료원을 적은 보류 범위를 승인받으면 그 칸의 자동 삭제만 멈춘다. 범위 밖 칸은 평소 일정대로 지워지므로 회사 자료 전체를 영구 보관하라는 뜻이 아니다." },
+  { label: "너무 넓히면", summary: "12칸 전부 멈춤", held: ALL, lost: false, released: false, note: "범위를 지나치게 넓혀 모든 칸의 삭제를 멈추면 개인정보와 비용 위험이 커진다." },
+  { label: "너무 좁히면", summary: "1칸만 멈춤 → 대화는 삭제 대상", held: ALL.filter(([row, col]) => row === 0 && col === 0), lost: true, released: false, note: "주문 기록만 묶으면 메신저의 약 10초 전 대화는 평소 일정대로 지워질 수 있다. 너무 좁히면 자료를 잃는다." },
+  { label: "변경과 해제도 기록", summary: "승인 → 변경 → 해제", held: [] as readonly Cell[], lost: false, released: true, note: "보류는 예정된 삭제를 잠시 멈추는 지시이다. 범위를 바꾼 시점과 해제한 시점도 누가 승인했는지와 함께 기록으로 남겨야 한다." },
 ] as const;
 
 const has = (cells: readonly Cell[], [row, col]: Cell) => cells.some(([r, c]) => r === row && c === col);
@@ -75,8 +75,8 @@ export default function LegalHoldScopeViz() {
   return (
     <SceneShell
       eyebrow="법적 보류의 범위"
-      title="보류는 정한 칸의 삭제만 멈춥니다"
-      description="법적 보류는 조사·소송과 관련해 정한 범위의 예정된 삭제를 멈추는 지시입니다. 칸 하나가 한 사람의 한 자료원이며, 사람 셋과 보류 범위의 모양은 설명을 위한 가정입니다."
+      title="법적 보류는 승인된 범위의 자동 삭제를 멈춘다"
+      description="법적 보류는 조사·소송과 관련해 정한 범위의 예정된 삭제를 멈추는 지시이다. 칸 하나가 한 사람의 한 자료원이며, 사람 셋과 보류 범위의 모양은 설명을 위한 가정이다."
       ariaLabel="자료원과 사람 칸 가운데 보류 범위 안만 삭제가 멈추고, 범위가 넓거나 좁을 때의 결과와 해제 기록을 보이는 장면"
       scenes={SCENES}
       render={(active) => <Grid index={active} />}
