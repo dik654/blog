@@ -10,8 +10,8 @@ const A = [{ from: 0, to: 2, label: "H", tone: "send" }, { from: 2, to: 7, label
 const SCENES: readonly { label: string; summary: string; note: string; lanes: readonly LaneRow[]; ticks: readonly number[] }[] = [
   {
     label: "모두 제출한 뒤 한 번",
-    summary: "A·B 겹침 → 14ms",
-    note: "A와 B를 모두 제출한 뒤 호출하면 앞서 요청한 작업의 완료를 기다릴 뿐입니다. 이미 제출된 독립 작업의 겹침을 소급해서 없애지 않습니다.",
+    summary: "A와 B를 겹치면 14 ms",
+    note: "A와 B를 모두 제출한 뒤 호출하면 앞서 맡긴 일의 완료를 기다린다. 이미 제출한 독립 작업들이 겹쳐 실행된 사실은 바뀌지 않는다.",
     lanes: [
       { name: "A", segs: A },
       { name: "B", segs: [{ from: 2, to: 4, label: "H", tone: "send" }, { from: 4, to: 7, label: "대기", tone: "wait" }, { from: 7, to: 12, label: "B 계산", tone: "run" }, { from: 12, to: 14, label: "D", tone: "fetch" }] },
@@ -21,8 +21,8 @@ const SCENES: readonly { label: string; summary: string; note: string; lanes: re
   },
   {
     label: "A마다 호출",
-    summary: "B 제출이 9ms로 → 18ms",
-    note: "A마다 호출하고 나서 B를 제출하면 B의 제출 자체가 9ms로 늦어져 앞의 18ms 순차 모양이 될 수 있습니다. 전체 완료 확인과 중간마다 세우는 대기는 위치를 구별해서 봅니다.",
+    summary: "B를 9 ms에 제출하면 18 ms",
+    note: "A마다 호출한 뒤 B를 맡기면 B의 제출이 9 ms로 늦어진다. 순차 모형처럼 18 ms가 걸릴 수 있다. 전체를 마치고 기다리는 경우와 작업 사이마다 기다리는 경우를 구별한다.",
     lanes: [
       { name: "A", segs: A },
       { name: "B", segs: [{ from: 9, to: 11, label: "H", tone: "send" }, { from: 11, to: 16, label: "B 계산", tone: "run" }, { from: 16, to: 18, label: "D", tone: "fetch" }] },
@@ -36,9 +36,9 @@ export default function DeviceSyncPlacementViz() {
   return (
     <SceneShell
       eyebrow="대기의 위치"
-      title="같은 호출을 어디에 두느냐로 14ms가 18ms가 될 수 있습니다"
-      description="두 장면 모두 0–18ms 축이고 2·5·2ms는 글의 모형입니다. H는 H2D, D는 D2H입니다."
-      ariaLabel="cudaDeviceSynchronize를 끝에 한 번 둘 때와 작업마다 둘 때의 시간표 비교"
+      title="기다리는 위치를 바꾸면 14 ms가 18 ms로 늘 수 있다"
+      description="두 장면 모두 0~18 ms를 보여 준다. 2·5·2 ms를 가정했다. H는 H2D, D는 D2H다."
+      ariaLabel="cudaDeviceSynchronize를 끝에 한 번 호출할 때와 작업마다 호출할 때의 시간표 비교"
       scenes={SCENES}
       render={(index) => <TimeLanes lanes={SCENES[index].lanes} max={18} ticks={SCENES[index].ticks} unit="ms" />}
     />

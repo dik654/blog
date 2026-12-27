@@ -23,10 +23,10 @@ const PLANS: readonly Plan[] = [
 ];
 
 const SCENES = [
-  { label: "warp 4개 · warp당 일 1개", summary: "빈 clock 없음", note: "네 warp가 돌아가며 발행해 A가 다시 준비될 때까지 자리를 메웁니다. Clock 4부터 eligible은 1이지만 매 clock 발행합니다. 채우기가 끝난 뒤 진행 중인 일은 L×r = 4×1 = 4입니다." },
-  { label: "warp 3개 · warp당 일 1개", summary: "clock 4와 8이 빔", note: "같은 지연과 목표 발행률에서 warp를 하나 뺀 비교입니다(가정). 진행 중인 일이 3에 머물러 네 번째 자리마다 빕니다. Warp당 일이 하나일 때 하한이 ⌈4/1⌉ = 4인 이유입니다." },
-  { label: "warp 2개 · warp당 일 2개", summary: "4/2 = warp 2개", note: "Warp 두 개가 독립된 일 두 개씩을 갖는 ILP 쪽 방법입니다. 줄은 그대로 넷이고 진행 중인 일도 4입니다. Eligible은 warp 단위로 세므로 네 줄이 모두 시작 전이어도 clock 1은 2입니다. 번갈아 고르는 순서는 가정이며 실제 명령 배치와 자원이 이 겹침을 허용해야 합니다." },
-  { label: "warp 4개 · B 첫 대기 8", summary: "하한을 채워도 clock 6이 빔", note: "본문의 B처럼 지연이 달라지면 같은 네 warp가 있어도 빈자리가 생깁니다. 진행 중인 일은 4로 같지만 B의 일이 더 오래 자리를 차지합니다. 충분한 배치 수만으로 발행 성공을 보장하지 않습니다." },
+  { label: "워프 4개 · 일 1개씩", summary: "빈 클록 없음", note: "워프 네 개가 돌아가며 발행해 A가 다시 준비될 때까지 자리를 메운다. 클록 4부터 후보는 하나여도 매 클록 발행한다. 처음 네 자리가 차고 나면 진행 중인 일은 L × r = 4 × 1 = 4개다." },
+  { label: "워프 3개 · 일 1개씩", summary: "클록 4와 8이 빈다", note: "같은 지연과 목표 발행률에서 워프 하나를 뺐다고 가정한다. 일 세 개만 동시에 진행할 수 있어 네 번째마다 빈자리가 생긴다. 워프당 일을 하나씩 맡기면 적어도 ⌈4/1⌉ = 4개가 필요하다." },
+  { label: "워프 2개 · 일 2개씩", summary: "4 ÷ 2 = 워프 2개", note: "워프 두 개가 독립된 일 두 개씩을 맡는 ILP의 예다. 네 줄에서 일 네 개를 진행한다. 후보는 워프 단위로 세므로 클록 1에 후보는 두 개다. 선택 순서는 가정이다. 실제 명령 배치와 자원이 이런 겹침을 허용해야 한다." },
+  { label: "워프 4개 · B의 첫 대기 8", summary: "클록 6이 빈다", note: "B의 지연이 길어지면 같은 워프 네 개를 배치해도 빈자리가 생긴다. 일 네 개가 진행 중인데도 B가 더 오래 자리를 차지한다. 배치한 수만으로 발행을 보장할 수 없다." },
 ] as const;
 
 const CLOCKS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
@@ -55,9 +55,9 @@ export default function LatencyCoverViz() {
   return (
     <SceneShell
       eyebrow="지연을 가리는 독립된 일"
-      title="Warp 수의 하한을 채워도 eligible은 1일 수 있고 빈자리가 남을 수 있습니다"
-      description="가로 한 칸이 clock 하나, 세로 한 줄이 독립된 일 하나입니다. 지연 4와 scheduler 하나의 clock당 발행 하나를 가정한 시간표이며 실제 명령 지연이 아닙니다. 본문 사례는 clock 6까지이고 clock 7~10은 같은 규칙을 이어 계산했습니다."
-      ariaLabel="warp 수와 warp당 독립 일에 따른 열 clock의 발행 시간표 비교"
+      title="독립적인 일 네 개를 워프 몇 개가 맡을까?"
+      description="가로 한 칸은 클록 하나, 세로 한 줄은 독립적인 일 하나다. 지연 4클록과 스케줄러 하나의 클록당 발행 한 번을 가정했다. 본문의 여섯 클록에 이어 7~10도 같은 규칙으로 계산했다."
+      ariaLabel="워프 수와 워프마다 독립적인 일의 수를 바꿔 가며 열 클록을 비교하는 시간표"
       scenes={SCENES}
       render={(index) => {
         const plan = PLANS[index];
@@ -92,10 +92,10 @@ export default function LatencyCoverViz() {
             ))}
             <div className="mt-3">
               <NumberRow label="발행" values={issued} strong />
-              <NumberRow label="eligible" values={plan.eligible} />
+              <NumberRow label="후보" values={plan.eligible} />
               <NumberRow label="진행 중" values={flight} />
             </div>
-            <p className="mt-2 text-xs leading-5 text-muted-foreground">발 = 명령 발행 · 점 칸 = 결과 대기 · 진행 중 = 그 clock에 결과가 아직 준비되지 않은 일</p>
+            <p className="mt-2 text-xs leading-5 text-muted-foreground">발은 명령 발행, 점은 결과 대기를 나타낸다. 진행 중인 일은 해당 클록에 아직 결과가 나오지 않은 일이다.</p>
           </div>
         );
       }}

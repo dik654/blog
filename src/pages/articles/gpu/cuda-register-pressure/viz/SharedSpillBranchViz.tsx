@@ -9,10 +9,10 @@ import SceneShell from "./SceneShell";
 const SPILLED = 6;
 
 const SCENES = [
-  { label: "기본 경로", summary: "넘친 값 → local", shared: 0, sharedDetail: "지시문이 없어 spill에 쓰지 않음", gate: "지시문 없음 · 기본 local-memory 경로. 앞의 CC 7.0 사례는 이쪽입니다.", note: "register에 계속 둘 수 없는 값은 thread별 주소로 저장되고, 실제 저장 공간은 device memory입니다." },
-  { label: "지시문을 켜고 shared가 충분할 때", summary: "local spill 보고 0", shared: 6, sharedDetail: "spill에 쓸 칸 6개(가정)", gate: '.pragma "enable_smem_spilling"; · 이 버전 대상은 sm_75 이상', note: "넘친 값이 모두 shared memory로 갑니다. local spill 보고가 0이어도 모든 값이 register에 있다는 뜻은 아닙니다." },
-  { label: "지시문을 켰지만 shared가 부족할 때", summary: "shared 4 · local 2 (가정)", shared: 4, sharedDetail: "spill에 쓸 칸이 4개뿐(가정)", gate: '.pragma "enable_smem_spilling"; · 이 버전 대상은 sm_75 이상', note: "shared 공간이 부족하면 남은 spill은 local 경로로 갑니다. 그림의 4와 2는 설명용 값입니다(가정)." },
-  { label: "그 대가", summary: "occupancy 다시 계산", shared: 6, sharedDetail: "spill에 쓸 칸 6개(가정)", gate: '.pragma "enable_smem_spilling"; · 이 버전 대상은 sm_75 이상', note: "block당 shared 사용량이 늘면 다른 block의 입장을 막을 수 있습니다. 줄어든 local 전송과 줄어든 동시 배치를 실제 실행 시간으로 비교합니다." },
+  { label: "기본 경로", summary: "넘친 값은 로컬로", shared: 0, sharedDetail: "지시문이 없어 스필에 쓰지 않음", gate: "지시문이 없으면 기본 로컬 메모리 경로를 쓴다. 앞의 등급 7.0 사례가 여기에 해당한다.", note: "레지스터에 계속 둘 수 없는 값은 스레드별 주소로 저장한다. 실제 저장 공간은 장치 메모리에 있다." },
+  { label: "공유 공간이 충분할 때", summary: "로컬 스필 보고 0", shared: 6, sharedDetail: "스필에 쓸 여섯 칸(가정)", gate: '.pragma "enable_smem_spilling"; · 이 버전 대상은 sm_75 이상', note: "지시문을 켜고 공유 공간이 충분하면 넘친 값이 모두 공유 메모리로 간다. 로컬 스필이 0이라고 보고돼도 모든 값이 레지스터에 있는 것은 아니다." },
+  { label: "공유 공간이 부족할 때", summary: "공유 4개, 로컬 2개(가정)", shared: 4, sharedDetail: "스필에 쓸 네 칸(가정)", gate: '.pragma "enable_smem_spilling"; · 이 버전 대상은 sm_75 이상', note: "지시문을 켜도 공유 공간이 부족하면 나머지는 로컬 메모리로 간다. 그림의 네 개와 두 개는 설명을 위해 정한 수다." },
+  { label: "달라진 배치", summary: "점유율 다시 계산", shared: 6, sharedDetail: "스필에 쓸 여섯 칸(가정)", gate: '.pragma "enable_smem_spilling"; · 이 버전 대상은 sm_75 이상', note: "블록당 공유 메모리 사용량이 늘면 다른 블록을 함께 배치하지 못할 수 있다. 로컬 전송량과 동시 배치 수가 함께 줄어든 효과를 실제 실행 시간으로 비교한다." },
 ] as const;
 
 function Chip({ on, tone }: { on: boolean; tone: "primary" | "amber" }) {
@@ -38,10 +38,10 @@ export default function SharedSpillBranchViz() {
   return (
     <SceneShell
       eyebrow="값이 내려가는 갈래"
-      title="지시문을 켜면 넘친 값을 shared에 먼저 놓습니다"
-      description="register에 둘 수 없는 값을 6개라고 놓고(가정) 어디로 가는지 셉니다. 칸 하나가 값 하나입니다. shared memory는 block이 함께 쓰는 가까운 공간입니다."
-      note="함수별 분리 컴파일, device debug, 재귀가 있는 해당 모드, 동적 shared memory, setmaxnreg 사용에는 제한이 있습니다."
-      ariaLabel="spill 값이 shared와 local로 나뉘는 분기"
+      title="지시문을 켜면 넘친 값을 공유 메모리에 먼저 둔다"
+      description="레지스터에 둘 수 없는 값이 여섯 개라 가정한다. 한 칸이 값 하나다. 공유 메모리는 같은 블록에서 함께 쓰는 가까운 공간이다."
+      note="함수별 컴파일과 장치 디버그, 재귀가 있는 해당 컴파일 모드, 동적 공유 메모리와 setmaxnreg 사용에는 제약이 있다."
+      ariaLabel="레지스터에 둘 수 없는 값이 공유 메모리와 로컬 메모리로 나뉘는 경우"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
@@ -60,14 +60,14 @@ export default function SharedSpillBranchViz() {
                   slot < scene.shared ? <Chip key={slot} on tone="primary" /> : <span key={slot} aria-hidden className="h-6" />,
                 )}
               </Store>
-              <Store name="local 경로" detail="실제 저장 공간은 device memory" lit={local > 0}>
+              <Store name="로컬 경로" detail="저장 공간은 장치 메모리" lit={local > 0}>
                 {Array.from({ length: SPILLED }, (_, slot) => (
                   <Chip key={slot} on={slot < local} tone="amber" />
                 ))}
               </Store>
             </div>
             <p className={`mt-3 border-l border-primary pl-3 text-sm font-semibold ${active === 3 ? "" : "invisible"}`}>
-              block당 shared 사용량 ↑ → 들어갈 block 수를 다시 계산
+              블록당 공유 메모리가 늘면 배치할 블록 수를 다시 계산
             </p>
           </div>
         );

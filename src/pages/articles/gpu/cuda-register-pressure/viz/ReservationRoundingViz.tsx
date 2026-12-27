@@ -19,9 +19,9 @@ export default function ReservationRoundingViz() {
   return (
     <VizFrame
       eyebrow="배정 단위"
-      title="1,184칸이 필요해도 256칸 단위로 받으면 1,280칸을 잡습니다"
-      description="한 사람당 37칸을 쓰는 일을 32명분 예약합니다. 막대 길이는 칸 수에 비례하고, 칸막이로 나눈 한 토막이 공간을 내어 주는 단위 256칸입니다."
-      note="1,184÷256=4.625라 단위 5개로 올립니다. 공식 문서의 계산 사례이며 속도 측정값이 아닙니다."
+      title="1,184칸이 필요해도 256칸씩 배정받으면 1,280칸을 예약한다"
+      description="한 사람이 37칸을 쓰는 일을 32명분 예약한다. 막대 길이는 칸 수에 비례하고 막대 한 토막은 배정 단위인 256칸이다."
+      note="1,184 ÷ 256 = 4.625이므로 다섯 묶음으로 올린다. 공식 문서의 계산 예다. 속도를 측정하지 않았다."
     >
       <svg viewBox="0 0 360 132" className="mx-auto h-auto w-full max-w-[560px]" role="img" aria-label="필요한 1,184칸과 예약한 1,280칸, 남는 96칸">
         <text x={LEFT} y={20} fontSize={12} fontWeight={700} fill="#2563eb">37×32 = 1,184칸 필요</text>

@@ -8,10 +8,10 @@ import VizFrame from "@/components/viz/VizFrame";
  * 자리 0: A 0–9, C 9–19. 자리 1: B 2–14, D 14–24. 대기는 계산 자리가 비기를 기다리는 구간입니다.
  */
 const SCENES = [
-  { label: "A의 마지막 사용", summary: "자리 0의 사용자 = A, 9ms까지", note: "A의 계산은 7ms에 끝나지만 결과 8을 가져오는 일이 9ms까지 이어집니다. 마지막 읽기가 끝날 때까지 이 자리는 A의 것입니다." },
-  { label: "7ms에 C를 주면", summary: "7–9ms 겹침", note: "계산이 끝난 7ms만 보고 결과 공간을 C에 주면 7–9ms에 가져가던 8을 덮을 수 있습니다. 이 시간표는 쓸 수 없습니다." },
-  { label: "9ms에 C를 주면", summary: "겹침 0ms", note: "자리 한 벌 전체를 9ms까지 보관한 뒤 C에 줍니다. 입력과 출력을 따로 관리하면 더 일찍 넘길 수 있는 부분도 있지만, 어느 사용이 끝났는지 각각 증명해야 합니다." },
-  { label: "두 자리 돌려 쓰기", summary: "9 · 14 · 19 · 24ms", note: "A 뒤 9ms에 C가, B 뒤 14ms에 D가 들어갑니다. 대기 칸은 계산 자리 하나를 기다리는 시간이고, 줄을 늘려도 이 가정은 그대로입니다." },
+  { label: "A의 마지막 사용", summary: "9 ms까지 A가 0번 사용", note: "A의 계산은 7 ms에 끝나지만 결과 8을 가져오는 데 9 ms까지 걸린다. 마지막 읽기가 끝날 때까지 A가 이 자리를 쓴다." },
+  { label: "7 ms에 C로 넘기면", summary: "7~9 ms에 겹침", note: "계산이 끝난 7 ms에 C에 넘기면 9 ms까지 옮기던 결과 8을 덮어쓸 수 있다. 이 시간표로는 결과를 보장할 수 없다." },
+  { label: "9 ms에 C로 넘기면", summary: "겹치는 시간 0 ms", note: "한 벌을 9 ms까지 보관한 뒤 C에 넘긴다. 입력과 출력을 따로 관리하면 일부를 먼저 쓸 수도 있지만 각각의 마지막 사용이 끝났는지 확인해야 한다." },
+  { label: "두 자리 돌려 쓰기", summary: "9 · 14 · 19 · 24ms", note: "A가 끝난 9 ms에 C가, B가 끝난 14 ms에 D가 들어간다. 대기 칸은 계산할 자리가 나기를 기다리는 시간이다. 스트림이 늘어도 계산 자리는 하나라고 가정했다." },
 ] as const;
 
 type Kind = "send" | "wait" | "run" | "fetch";
@@ -86,8 +86,8 @@ export default function BufferSlotReuseViz() {
   return (
     <VizFrame
       eyebrow="저장 자리 시간표"
-      title="저장 자리를 언제 다음 작업에 넘겨도 될까요"
-      description="입력과 출력을 둘 자리 한 벌을 한 줄로 그렸습니다. 2·5·2ms와 계산 자리 하나는 글에서 놓은 가정이며 측정값이 아닙니다."
+      title="언제 저장 자리를 넘겨도 될까?"
+      description="입출력 공간 한 벌이 한 줄이다. 2·5·2 ms와 계산 자리 하나는 원리를 보여 주기 위한 가정이다."
     >
       <div
         id={scenes.playbackId}
@@ -124,7 +124,7 @@ export default function BufferSlotReuseViz() {
           {active >= 2 && <Job name="C" y={SLOT_Y[0]} />}
           {active === 3 && <Job name="B" y={SLOT_Y[1]} />}
           {active === 3 && <Job name="D" y={SLOT_Y[1]} />}
-          {active === 0 && <text x={px(9) + 5} y={SLOT_Y[0] + 18} fontSize={13} fontWeight={700} fill={AMBER}>8 도착 = 9ms</text>}
+          {active === 0 && <text x={px(9) + 5} y={SLOT_Y[0] + 18} fontSize={13} fontWeight={700} fill={AMBER}>8 도착 = 9 ms</text>}
           {active === 1 && (
             <g>
               <rect x={px(7)} y={SLOT_Y[0] + BAR_H + 4} width={px(9) - px(7)} height={BAR_H} fill="none" stroke={RED} strokeWidth={1.25} strokeDasharray="3 2" />

@@ -78676,42 +78676,42 @@ export const ARTICLE_LEARNING: Readonly<
   "gpu/cuda-sync-streams": {
     entryLevel: true,
     entryNote:
-      "독립된 두 작업의 보내기2ms·계산 5ms·가져오기2ms에서 출발해 값의 준비와 저장 공간의 재사용을 설명합니다.",
+      "독립된 두 묶음을 각각 2 ms 동안 보내고 5 ms 동안 계산한 뒤 2 ms 동안 가져온다. 이 조건에서 값이 언제 준비되고 같은 저장 공간을 언제 다시 쓸 수 있는지 살핀다.",
     coreIdea:
-      "같은 buffer의 생산·소비·재사용에 필요한 순서를 정하고, stream과 event가 표현한 순서를 실제 자원과 메모리 조건에서 겹칠 수 있는지 확인합니다.",
+      "같은 버퍼에 값을 쓰고 읽고 다시 쓰는 순서를 정한다. 스트림과 이벤트로 이 순서를 나타낸 뒤 실제 자원과 메모리 조건에서 어떤 작업이 겹칠 수 있는지 확인한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "cuda-synchronization-scope",
-        role: "같은 값을 주고받는 참여자들이 쓰기 뒤에 읽도록 범위를 정합니다.",
+        role: "같은 값을 주고받는 스레드가 쓰기 뒤에 읽도록 동기화 범위를 정한다.",
       },
       {
         id: "cuda-stream-ordering",
-        role: "한 줄 안의 순서를 지키면서 서로 독립된 줄의 작업을 겹칠 기회를 만듭니다.",
+        role: "같은 스트림 안에서 순서를 지키면서 서로 독립된 스트림의 작업은 겹칠 수 있게 한다.",
       },
       {
         id: "cuda-event-dependency",
-        role: "특정 지점까지 제출한 작업을 표식에 기록해 소비자가 그 생산만 기다리게 합니다.",
+        role: "특정 시점까지 제출한 작업을 이벤트에 기록해 값을 읽는 쪽에서 필요한 작업만 기다리게 한다.",
       },
       {
         id: "cuda-multigpu-resource-ownership",
-        role: "자원이 속한 장치를 기록하고 API별로 허용되는 연결을 확인합니다.",
+        role: "자원마다 어느 장치에 속하는지 기록하고 API별로 허용하는 연결을 확인한다.",
       },
       {
         id: "cuda-warp-level-synchronization",
-        role: "같은 warp의 값 교환과 공유 메모리를 주고받는 순서를 따로 정합니다.",
+        role: "같은 워프 안에서도 값을 직접 주고받는 방법과 공유 메모리를 거칠 때의 접근 순서를 구별한다.",
       },
       {
         id: "cuda-named-and-async-barrier",
-        role: "도착만 알린 뒤 독립된 일을 하다가 공유값이 필요할 때 기다립니다.",
+        role: "도착을 알린 뒤 독립된 일을 하다가 상대가 쓴 값이 필요할 때 기다린다.",
       },
       {
         id: "cuda-memory-fence-vs-barrier",
-        role: "호출 thread의 메모리 접근 순서와 상대방의 도착을 구별합니다.",
+        role: "호출한 스레드의 메모리 접근 순서를 정하는 일과 다른 스레드의 도착을 기다리는 일을 구별한다.",
       },
       {
         id: "cuda-sync-overhead-and-divergence",
-        role: "정상 참여자의 도착 시간 차이와 필요한 참여자가 오지 않는 오류를 구분합니다.",
+        role: "참여하는 스레드마다 도착 시간이 다른 경우와 참여할 스레드가 오지 않는 오류를 구별한다.",
       },
     ],
     conceptExplanations: [
@@ -78719,99 +78719,99 @@ export const ARTICLE_LEARNING: Readonly<
         id: "cuda-synchronization-scope",
         sectionId: "block-sync",
         intuition:
-          "같은 값을 주고받는 참여자들이 쓰기 뒤에 읽도록 범위를 정합니다.",
+          "같은 값을 주고받는 스레드가 쓰기 뒤에 읽도록 동기화 범위를 정한다.",
         workedExample:
-          "한 block의 thread 0이 7을 쓰고 barrier 뒤 thread 1이 읽어 8을 만듭니다.",
+          "같은 블록에서 0번 스레드가 7을 쓰고 둘 다 배리어를 지난 뒤 1번 스레드가 7을 읽어 8을 만든다.",
         boundary:
-          "Block barrier는 다른 block이나 x++의 원자성을 보장하지 않으며 참여·분기 조건을 지켜야 합니다.",
+          "블록 배리어는 다른 블록을 기다리지 않고 x++도 원자적으로 만들지 않는다. 참여와 분기 조건을 지켜야 한다.",
       },
       {
         id: "cuda-stream-ordering",
         sectionId: "streams",
         intuition:
-          "한 줄 안의 순서를 지키면서 서로 독립된 줄의 작업을 겹칠 기회를 만듭니다.",
+          "같은 스트림 안에서 순서를 지키면서 서로 독립된 스트림의 작업은 겹칠 수 있게 한다.",
         workedExample:
-          "2·5·2ms인 A와 B는 별도 buffer에서 18ms 순차 또는 가정한 자원에서 14ms로 처리됩니다.",
+          "A와 B에 별도 버퍼를 쓰고 각 단계에 2·5·2 ms가 걸린다고 하자. 두 묶음을 차례로 처리하면 18 ms, 가정한 자원으로 복사와 계산을 겹치면 14 ms가 걸린다.",
         boundary:
-          "Stream 수와 실제 동시 실행 자원은 다릅니다. Pageable host memory, 기본 줄 모드, 복사 통로와 경합을 확인합니다.",
+          "스트림 수로 실제 동시 실행 능력을 알 수 없다. 일반 호스트 메모리의 복사 준비와 기본 스트림 모드, 복사 통로와 자원 경합을 확인한다.",
       },
       {
         id: "cuda-event-dependency",
         sectionId: "events",
         intuition:
-          "특정 지점까지 제출한 작업을 표식에 기록해 소비자가 그 생산만 기다리게 합니다.",
+          "특정 시점까지 제출한 작업을 이벤트에 기록해 값을 읽는 쪽에서 필요한 작업만 기다리게 한다.",
         workedExample:
-          "세대1 record→B wait→세대2 record의 기존 wait는 세대1을 기다립니다.",
+          "1회차를 기록하고 B가 대기를 제출한 뒤 2회차를 기록하면 이미 제출한 대기는 여전히 1회차를 기다린다.",
         boundary:
-          "미기록 event는 빈 작업이며 미래 생산을 예약하지 않습니다. Host 제출 순서와 buffer 세대도 맞춰야 합니다.",
+          "기록하지 않은 이벤트에 대기를 걸어도 나중에 제출할 작업을 기다리지 않는다. 호스트에서 제출하는 순서와 버퍼의 회차도 맞춰야 한다.",
       },
       {
         id: "cuda-multigpu-resource-ownership",
         sectionId: "multi-gpu",
         intuition:
-          "자원이 속한 장치를 기록하고 API별로 허용되는 연결을 확인합니다.",
+          "자원마다 어느 장치에 속하는지 기록하고 API별로 허용하는 연결을 확인한다.",
         workedExample:
-          "GPU1은 GPU0의 event를 기다릴 수 있지만 GPU0 stream에 GPU1 kernel을 launch할 수는 없습니다.",
+          "GPU 1은 GPU 0의 이벤트를 기다릴 수 있다. 하지만 GPU 1을 선택하고 GPU 0의 스트림에 커널을 제출하면 실패한다.",
         boundary:
-          "Record·elapsedTime의 같은 장치 조건과 cross-device wait·query의 허용을 구별합니다. P2P 접근도 방향별 조건입니다.",
+          "기록과 시간 계산에는 장치 일치 조건이 있다. 다른 장치의 이벤트도 기다리거나 조회할 수 있다. P2P 접근은 방향별 지원을 확인한다.",
       },
       {
         id: "cuda-warp-level-synchronization",
         sectionId: "warp-sync",
         intuition:
-          "같은 warp의 값 교환과 공유 메모리를 주고받는 순서를 따로 정합니다.",
+          "같은 워프 안에서도 값을 직접 주고받는 방법과 공유 메모리를 거칠 때의 접근 순서를 구별한다.",
         workedExample:
-          "lane0의7을 lane1이 읽도록 두 lane이 mask 0x3의 syncwarp를 지난 뒤 읽습니다.",
+          "0번 레인이 공유 메모리에 7을 쓴다. 0번과 1번이 모두 __syncwarp(0x3)를 지난 뒤 1번이 그 값을 읽는다.",
         boundary:
-          "Shuffle·vote는 memory ordering을 보장하지 않습니다. 지정된 non-exited lanes의 참여와 대상별 제약을 확인합니다.",
+          "셔플과 투표만으로는 메모리 접근 순서를 보장할 수 없다. 지정된 레인 중 아직 종료하지 않은 레인의 참여 여부와 대상 장치의 제약을 확인한다.",
       },
       {
         id: "cuda-named-and-async-barrier",
         sectionId: "named-async-barrier",
         intuition:
-          "도착만 알린 뒤 독립된 일을 하다가 공유값이 필요할 때 기다립니다.",
+          "도착을 알린 뒤 독립된 일을 하다가 상대가 쓴 값이 필요할 때 기다린다.",
         workedExample:
-          "C++ barrier의 기대 도착 수 2는 2→1→0이고 PTX 예제의 64명은 같은 barrier 0에 도착합니다.",
+          "C++ 배리어에서 둘이 한 번씩 도착하면 남은 수가 2, 1, 0으로 줄어든다. PTX 예에서는 스레드 64개가 같은 0번 배리어에 도착한다.",
         boundary:
-          "PTX named id 0–15와 C++ phase/token은 같은 표현이 아닙니다. 명시한 PTX thread 수는 warp 크기의 배수입니다.",
+          "PTX에서 배리어를 구별하는 0~15번과 C++에서 회차를 나타내는 토큰은 역할이 다르다. PTX에서 스레드 수를 명시할 때는 워프 크기의 배수여야 한다.",
       },
       {
         id: "cuda-memory-fence-vs-barrier",
         sectionId: "memory-fence",
         intuition:
-          "호출 thread의 메모리 접근 순서와 상대방의 도착을 구별합니다.",
+          "호출한 스레드의 메모리 접근 순서를 정하는 일과 다른 스레드의 도착을 기다리는 일을 구별한다.",
         workedExample:
-          "data=7 뒤 fence만으로 consumer를 도착시키지 못합니다. 같은 범위의 release/acquire flag로 한 번의 publication을 구성할 수 있습니다.",
+          "data=7을 쓰고 펜스를 실행해도 상대의 도착을 알 수 없다. 같은 범위의 원자적 플래그에 release로 쓰고 acquire로 읽어 한 번의 전달을 구성할 수 있다.",
         boundary:
-          "Fence만으로 visibility·atomicity·재사용을 모두 보장하지 않으며 일반 flag의 data race를 해결하지 못합니다.",
+          "펜스 하나로 다른 스레드에 쓰기가 보이는지, 갱신이 원자적인지, 재사용이 가능한지 모두 보장할 수 없다. 일반 플래그의 데이터 경쟁도 해결되지 않는다.",
       },
       {
         id: "cuda-sync-overhead-and-divergence",
         sectionId: "sync-overhead-divergence",
         intuition:
-          "정상 참여자의 도착 시간 차이와 필요한 참여자가 오지 않는 오류를 구분합니다.",
+          "참여하는 스레드마다 도착 시간이 다른 경우와 참여할 스레드가 오지 않는 오류를 구별한다.",
         workedExample:
-          "3μs와 8μs에 도착하면 먼저 온 쪽은 적어도 5μs 기다립니다.",
+          "두 스레드가 각각 3 μs와 8 μs에 도착하면 먼저 온 쪽은 적어도 5 μs를 기다린다.",
         boundary:
-          "불균형 대기와 명령 자체 비용은 다르며 non-exited 참여자의 분기·회차·도착 수가 틀리면 undefined behavior입니다.",
+          "작업량이 달라 생기는 대기와 명령 자체의 비용은 다르다. 아직 종료하지 않은 참여 스레드가 분기나 회차, 도착 수에 관한 조건을 어기면 동작이 정의되지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "01 작업의 순서",
         relation:
-          "같은7이8로 돌아오는 경로와 독립된 두 작업의 시간표를 그립니다.",
+          "7을 보내고 8을 받는 과정과 독립된 두 묶음의 시간표를 그린다.",
         concepts: ["cuda-stream-ordering"],
       },
       {
         label: "02 표식과 수명",
         relation:
-          "생산 기록과 소비 대기를 연결하고 buffer 재사용·계측 지점을 확인합니다.",
+          "값을 만든 뒤의 기록과 읽기 전의 대기를 연결해 버퍼를 다시 쓸 시점과 시간을 잴 위치를 확인한다.",
         concepts: ["cuda-event-dependency"],
       },
       {
         label: "03 계산 안의 참여자",
-        relation: "같은 원리를 block·warp·fence와 도착/대기 분리에 적용합니다.",
+        relation: "같은 순서 원리를 블록과 워프, 펜스, 도착과 대기를 나누는 배리어에 적용한다.",
         concepts: [
           "cuda-synchronization-scope",
           "cuda-warp-level-synchronization",
@@ -78823,7 +78823,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "04 장치 사이 전달",
         relation:
-          "자원의 장치와 허용 방향을 추적해 다른GPU에 같은8을 전달합니다.",
+          "자원이 속한 장치와 접근을 허용한 방향을 확인하며 결과 8을 다른 GPU로 전달한다.",
         concepts: ["cuda-multigpu-resource-ownership"],
       },
     ],
@@ -78832,12 +78832,12 @@ export const ARTICLE_LEARNING: Readonly<
         level: "basic",
         sectionId: "block-sync",
         question:
-          "같은 block의 두 작업자가 7을 쓰고 읽을 때 barrier가 보장하는 것과 ++의 원자성을 구별하세요.",
+          "같은 블록에서 두 스레드가 7을 쓰고 읽을 때 배리어가 맞추는 순서와 ++에 필요한 원자성은 어떻게 다를까?",
         answerChecklist: [
-          "같은 block의 참여 thread들이 도착합니다.",
-          "barrier 앞 쓰기를 뒤의 읽기에서 볼 수 있습니다.",
-          "uniform 분기와 아직 종료하지 않은 참여자의 조건을 확인합니다.",
-          "read-modify-write의 원자성은 별도입니다.",
+          "같은 블록 안에서 참여 스레드들이 모두 도착할 때까지 기다린다.",
+          "배리어 앞에서 쓴 값을 배리어 뒤에서 읽을 수 있다.",
+          "블록 전체가 같은 분기를 타는지와 아직 종료하지 않은 참여 스레드가 모두 도착하는지 확인한다.",
+          "읽고 고쳐 쓰는 동작을 하나로 묶으려면 원자성을 따로 보장해야 한다.",
         ],
         requiredConcepts: ["cuda-synchronization-scope"],
       },
@@ -78845,13 +78845,13 @@ export const ARTICLE_LEARNING: Readonly<
         level: "basic",
         sectionId: "streams",
         question:
-          "입력 이동 2ms·계산 5ms·출력 이동 2ms인 두 묶음의 순차 18ms와 겹침 14ms 시간표를 그리세요.",
+          "입력 전송 2 ms, 계산 5 ms, 출력 전송 2 ms인 두 묶음은 순서대로 처리하면 왜 18 ms가 걸리고 겹치면 어떻게 14 ms에 끝날까?",
         answerChecklist: [
-          "같은 묶음은 H2D→kernel→D2H 순서입니다.",
-          "두 묶음의 buffer와 stream은 독립입니다.",
-          "가정한 compute 자원은 하나입니다.",
-          "A는 0–9ms, B는 2–14ms입니다.",
-          "5ms는 결과 간격이며 첫 결과 지연 9ms와 다릅니다.",
+          "한 묶음은 H2D, 커널, D2H 순서로 처리한다. 차례로 처리하면 9 + 9 = 18 ms다.",
+          "두 묶음에 서로 독립된 버퍼와 스트림을 쓴다.",
+          "계산 자리는 하나이고 보내기와 가져오기는 독립된 통로를 쓴다고 가정한다.",
+          "A는 0~9 ms, B는 2~14 ms에 처리한다. B는 4 ms에 도착해 7 ms까지 기다린다.",
+          "첫 결과까지 9 ms가 걸린 뒤 결과가 5 ms 간격으로 나온다.",
         ],
         requiredConcepts: ["cuda-stream-ordering"],
       },
@@ -78859,14 +78859,14 @@ export const ARTICLE_LEARNING: Readonly<
         level: "basic",
         sectionId: "warp-sync",
         question:
-          "lane0이 쓴 7을 lane1이 읽을 때 shuffle·ballot·syncwarp의 보장을 비교하세요.",
+          "0번 레인이 쓴 7을 1번이 읽을 때 셔플과 투표, __syncwarp는 각각 무엇을 보장할까?",
         answerChecklist: [
-          "mask는 참여 lane을 지정합니다.",
-          "지정된 non-exited lane들이 같은 mask의 호출을 수행합니다.",
-          "shuffle은 register 값을 교환합니다.",
-          "ballot은 조건의 bit 집합을 만듭니다.",
-          "syncwarp는 참여자 사이의 memory ordering을 보장합니다.",
-          "shuffle·vote는 memory fence가 아닙니다.",
+          "마스크로 참여할 레인을 지정하고 호출자의 비트도 포함한다.",
+          "지정된 레인 중 아직 종료하지 않은 레인이 모두 같은 마스크로 해당 호출을 실행한다.",
+          "셔플은 참여한 레인의 레지스터 값을 직접 주고받는다.",
+          "투표 함수인 __ballot_sync는 각 레인의 조건을 비트 집합으로 모은다.",
+          "두 레인이 __syncwarp(0x3)를 지나면 그 사이에서 메모리 접근 순서를 보장한다.",
+          "셔플이나 투표를 메모리 펜스로 쓸 수 없다.",
         ],
         requiredConcepts: ["cuda-warp-level-synchronization"],
       },
@@ -78874,14 +78874,14 @@ export const ARTICLE_LEARNING: Readonly<
         level: "basic",
         sectionId: "named-async-barrier",
         question:
-          "기대 도착 수 2인 barrier에서 arrive와 wait를 나누면 무엇을 먼저 할 수 있나요?",
+          "예상 도착 수가 2인 배리어에서 도착과 대기를 나누면 어떤 일을 먼저 할 수 있을까?",
         answerChecklist: [
-          "init과 초기 동기화가 참여보다 앞서야 합니다.",
-          "도착 수가 2→1→0으로 줄어 회차가 끝납니다.",
-          "arrive 이전 쓰기를 성공한 wait 이후에 읽습니다.",
-          "그 사이에는 상대 값과 독립된 일만 가능합니다.",
-          "token이 나타내는 phase를 확인합니다.",
-          "PTX의 id 0–15와 C++ barrier는 같은 표현이 아닙니다.",
+          "초기화와 첫 동기화를 마친 뒤 모두 참여해야 한다.",
+          "둘이 도착할 때마다 남은 수가 2에서 1, 0으로 줄며 회차가 끝난다.",
+          "arrive 전에 쓴 값은 해당 wait가 성공한 뒤 읽는다.",
+          "그사이에는 상대가 쓴 값에 의존하지 않는 일만 할 수 있다.",
+          "토큰이 현재 또는 바로 전 회차를 가리키는지 확인한다.",
+          "PTX의 0~15번은 배리어 자체를 구별한다. C++의 회차와 구분해야 한다.",
         ],
         requiredConcepts: ["cuda-named-and-async-barrier"],
       },
@@ -78889,14 +78889,14 @@ export const ARTICLE_LEARNING: Readonly<
         level: "basic",
         sectionId: "events",
         question:
-          "event를 첫 기록 전에 기다린 경우와 기록 후 기다린 경우를 buffer 세대1·2로 설명하세요.",
+          "버퍼의 1·2회차 기록을 예로 들면 이벤트를 첫 기록 전과 후에 기다릴 때 무엇이 달라질까?",
         answerChecklist: [
-          "producer 뒤에 record합니다.",
-          "consumer 앞에 wait를 제출합니다.",
-          "미기록 event가 담은 작업은 비어 있습니다.",
-          "wait 호출 당시 가장 최근 기록을 사용합니다.",
-          "뒤의 re-record는 기존 wait를 바꾸지 않습니다.",
-          "host 대기와 device 의존 관계를 구분합니다.",
+          "값을 만드는 작업 뒤에 이벤트를 기록한다.",
+          "그 값을 읽을 작업 앞에 대기를 제출한다.",
+          "첫 기록 전의 이벤트에는 기다릴 작업이 없다.",
+          "대기 호출 당시 가장 최근 기록을 사용한다. 2회차를 먼저 기록했다면 2회차를 기다린다.",
+          "1회차에 대한 대기를 제출한 뒤 2회차를 기록해도 기존 대기는 1회차를 기다린다.",
+          "호스트가 기다리는 경우와 장치에서 작업 사이의 순서를 정하는 경우를 구별한다.",
         ],
         requiredConcepts: ["cuda-event-dependency"],
       },
@@ -78904,13 +78904,13 @@ export const ARTICLE_LEARNING: Readonly<
         level: "basic",
         sectionId: "multi-gpu",
         question:
-          "GPU0·1의 stream과 event를 섞었을 때 허용되는 API와 실패하는 API를 나누세요.",
+          "GPU 0과 1의 스트림과 이벤트를 함께 쓸 때 어떤 호출이 허용되고 어떤 호출이 실패할까?",
         answerChecklist: [
-          "kernel의 current device와 stream 장치가 같아야 합니다.",
-          "eventRecord의 event와 stream은 같은 장치에 속해야 합니다.",
-          "cross-device streamWaitEvent는 허용됩니다.",
-          "eventQuery·Synchronize는 current device가 달라도 허용됩니다.",
-          "elapsedTime의 두 event는 같은 장치에 속해야 합니다.",
+          "커널을 제출할 때 현재 장치와 스트림이 속한 장치가 같아야 한다.",
+          "cudaEventRecord의 이벤트와 스트림은 같은 장치의 같은 컨텍스트에 속해야 한다.",
+          "cudaStreamWaitEvent는 다른 장치의 이벤트를 기다릴 수 있다.",
+          "이벤트가 현재 장치 소속이 아니어도 cudaEventQuery와 cudaEventSynchronize를 쓸 수 있다.",
+          "cudaEventElapsedTime에 넣는 두 이벤트는 같은 장치에 속해야 한다.",
         ],
         requiredConcepts: ["cuda-multigpu-resource-ownership"],
       },
@@ -78918,14 +78918,14 @@ export const ARTICLE_LEARNING: Readonly<
         level: "advanced",
         sectionId: "sync-overhead-divergence",
         question:
-          "15–17절을 사용해 fence만 있는 publication과 참여자가 빠진 barrier를 각각 고치세요.",
+          "15~17절에서 펜스로만 값을 넘긴 경우와 배리어에 참여자가 빠진 경우를 어떻게 고칠 수 있을까?",
         answerChecklist: [
-          "fence는 rendezvous나 atomicity를 대신하지 않습니다.",
-          "같은 scope의 release/acquire flag로 publication을 구성합니다.",
-          "data race의 동작은 정의되지 않습니다.",
-          "non-exited 참여자와 분기·phase·도착 수를 확인합니다.",
-          "불균형 대기와 명령 자체 비용을 분리합니다.",
-          "순서 변경이 buffer 재사용 조건을 침범하지 않아야 합니다.",
+          "펜스는 상대의 도착을 기다리지 않으며 갱신의 원자성도 보장하지 않는다.",
+          "같은 범위의 원자적 플래그를 release로 저장하고 acquire로 읽어 쓰기 완료를 알린다.",
+          "데이터 경쟁이 생기면 동작이 정의되지 않는다.",
+          "아직 종료하지 않은 참여자와 분기, 회차, 도착 수를 확인한다.",
+          "작업량이 달라 생긴 대기와 명령 자체의 비용을 구별한다.",
+          "순서를 바꿔도 마지막 사용이 끝나기 전에 버퍼를 다시 쓰면 안 된다.",
         ],
         requiredConcepts: [
           "cuda-memory-fence-vs-barrier",
@@ -78936,16 +78936,16 @@ export const ARTICLE_LEARNING: Readonly<
         level: "advanced",
         sectionId: "source-pipeline",
         question:
-          "8–12·20절을 함께 읽고 실제 simpleMultiCopy의 cycleDone과 고정 7→8을 추적하세요. 두 stream의 겹침이 사라질 원인도 진단하세요.",
+          "8~12절과 20절에서 simpleMultiCopy의 cycleDone과 입력 7의 결과 8은 어떻게 연결될까? 두 스트림의 작업이 겹치지 않는 원인은 무엇일까?",
         answerChecklist: [
-          "전체 원문의 배열 slot을 추적합니다.",
-          "inner_reps=5여도 입력+1을 다시 써 결과는 8입니다.",
-          "cycleDone[next] 완료 뒤 slot을 재사용합니다.",
-          "pinned host buffer 조건을 확인합니다.",
-          "default stream 모드를 확인합니다.",
-          "복사 통로와 계산 자원·경합을 확인합니다.",
-          "legacy 계측과 SIMULATE_IO의 host 접근 위치를 검토합니다.",
-          "가정 시간과 GPU 실측을 구분합니다.",
+          "원문의 입출력 배열에서 현재 슬롯과 다음 슬롯을 추적한다.",
+          "inner_reps=5여도 매번 입력 7에 1을 더해 8을 쓴다.",
+          "다음 슬롯은 cycleDone[next]의 완료를 확인한 뒤 다시 쓴다.",
+          "호스트 버퍼가 고정 메모리인지 확인한다.",
+          "기본 스트림이 어느 모드인지 확인한다.",
+          "복사 통로와 계산 자원, 경합 여부를 확인한다.",
+          "기존 기본 스트림으로 시간을 재는 방식과 SIMULATE_IO가 호스트에서 접근하는 위치를 살핀다.",
+          "가정한 시간과 실제 GPU에서 측정한 결과를 구별한다.",
         ],
         requiredConcepts: ["cuda-stream-ordering", "cuda-event-dependency"],
       },
@@ -78953,16 +78953,16 @@ export const ARTICLE_LEARNING: Readonly<
         level: "advanced",
         sectionId: "event-time",
         question:
-          "11–12절에서 device 전체 대기를 event 연결로 바꾸고 여러 stream 종료를 재는 방법을 설계하세요.",
+          "11~12절에서 장치 전체 대기를 이벤트 연결로 바꾸고 여러 스트림이 모두 끝난 시간을 재려면 어떻게 해야 할까?",
         answerChecklist: [
-          "기록 세대별로 생산과 소비를 연결합니다.",
-          "미래 re-record는 기존 wait를 고치지 않습니다.",
-          "worker가 시작 event를 기다리게 합니다.",
-          "join stream이 각 worker의 종료 event를 기다립니다.",
-          "join 뒤 stop을 기록합니다.",
-          "순환하는 데이터 의존을 검사합니다.",
-          "계측 event는 timing을 활성화합니다.",
-          "오류 반환과 buffer 수명을 확인합니다.",
+          "기록한 회차마다 값을 쓰는 작업과 읽는 작업을 연결한다.",
+          "나중에 다시 기록해도 이미 제출한 대기가 참조하는 기록은 그대로다.",
+          "각 작업 스트림이 시작 이벤트를 기다리게 한다.",
+          "한 스트림에서 작업별 마지막 이벤트를 모두 기다린다.",
+          "모든 대기가 끝난 뒤 그 스트림에 종료 이벤트를 기록한다.",
+          "작업이 서로의 미래 결과를 기다리는 순환이 없는지 확인한다.",
+          "같은 장치에 있는 측정용 이벤트의 시간 기록을 켠다.",
+          "오류 반환과 버퍼의 마지막 사용 시점을 확인한다.",
         ],
         requiredConcepts: ["cuda-event-dependency", "cuda-stream-ordering"],
       },
@@ -78970,15 +78970,15 @@ export const ARTICLE_LEARNING: Readonly<
         level: "advanced",
         sectionId: "peer-copy",
         question:
-          "같은 일을 GPU 1개로 20ms에서 2개로 나눠 계산 10ms·통신 12ms가 됐습니다. 종료시간과 접근 방향을 판정하세요.",
+          "GPU 하나로 20 ms에 끝나던 일을 둘로 나눠 계산에 10 ms, 통신에 12 ms가 든다. 전체 시간과 접근 방향은 어떻게 판단할까?",
         answerChecklist: [
-          "계산과 통신의 겹침 가정을 명시합니다.",
-          "순차 합 22ms는 원래 20ms보다 느립니다.",
-          "방향별 P2P 가능성을 조회합니다.",
-          "GPU1이 GPU0을 읽으면 1→0 접근을 허용합니다.",
-          "copy 0→1의 데이터 이동과 원격 접근 방향을 구별합니다.",
-          "생산→복사→소비→재사용 순서를 연결합니다.",
-          "peer 경로가 불가능하면 host staging을 고려합니다.",
+          "계산과 통신을 겹칠 수 있는지 가정을 명시한다.",
+          "차례로 하면 10 + 12 = 22 ms로 원래의 20 ms보다 느리다.",
+          "두 방향 각각에 대해 P2P 지원 여부를 조회한다.",
+          "GPU 1이 GPU 0을 읽는다면 1에서 0으로 가는 접근을 허용한다.",
+          "데이터를 복사할 때 0에서 1로 이동하는 방향과 원격 접근 방향을 구별한다.",
+          "값을 만들고 복사하고 읽은 뒤 저장 공간을 다시 쓰도록 순서를 잇는다.",
+          "장치끼리 직접 연결할 수 없다면 호스트 메모리를 거치는 방법을 검토한다.",
         ],
         requiredConcepts: [
           "cuda-multigpu-resource-ownership",
@@ -78992,101 +78992,101 @@ export const ARTICLE_LEARNING: Readonly<
         href: "https://docs.nvidia.com/cuda/archive/13.0.2/cuda-runtime-api/api-sync-behavior.html",
         sectionId: "paper-cuda-streams",
         problem:
-          "Async라는 이름과 실제 host 대기 및 독립 실행의 조건을 구분하는 문제",
+          "비동기 호출에서 호스트가 기다리는 조건과 작업이 독립적으로 실행될 조건을 구별한다.",
         contribution:
-          "Pageable staging 예외와 별도 stream 동기화 문서의 기본 모드를 설명합니다.",
+          "일반 호스트 메모리를 고정 영역에 먼저 복사하는 예외와 기본 스트림의 동기화 모드를 확인한다.",
         assumptions:
-          "CUDA13.0.2의 API 인자·메모리 종류·default stream 설정을 고정합니다.",
+          "CUDA 13.0.2에서 API 인자와 메모리 종류, 기본 스트림 설정을 고정한다.",
         evidenceScope:
-          "공식 API 의미를2·5·2ms의 가정한 시간표와 구별해 적용합니다.",
+          "공식 API의 규칙과 단계마다 2·5·2 ms를 가정한 시간표를 따로 다룬다.",
         notClaim:
-          "Stream 수나 Async 접미사만으로 특정 겹침·14ms를 보장하지 않습니다.",
+          "스트림 수나 Async라는 이름만으로 작업이 겹치거나 14 ms에 끝난다고 보장할 수 없다.",
       },
       {
         title: "CUDA Runtime13.0.2 · Event Management",
         href: "https://docs.nvidia.com/cuda/archive/13.0.2/cuda-runtime-api/group__CUDART__EVENT.html",
         sectionId: "paper-cuda-events",
         problem:
-          "같은 handle을 다시 기록할 때 소비자가 어느 생산을 기다리는지 판단하는 문제",
+          "한 이벤트 핸들에 여러 번 기록할 때 읽는 쪽이 어떤 작업을 기다릴지 판단한다.",
         contribution:
-          "기록 당시 작업과 wait호출 당시 가장 최근 기록의 관계를 정의합니다.",
+          "특정 시점까지의 작업을 기록하고 대기를 제출할 때 가장 최근 기록을 참조하는 규칙을 설명한다.",
         assumptions:
-          "기록·대기 제출 순서와 timing 설정 및 같은 장치 조건을 확인합니다.",
-        evidenceScope: "빈 event와 세대1·2의 순서를 공식 규칙에 대입합니다.",
+          "기록과 대기를 제출하는 순서, 시간 기록 설정과 같은 장치 조건을 확인한다.",
+        evidenceScope: "첫 기록 전의 빈 이벤트와 1·2회차에 대기를 넣는 순서에 규칙을 적용한다.",
         notClaim:
-          "미기록 event가 미래 생산을 예약하거나 뒤의 기록이 기존 wait를 바꾸지 않습니다.",
+          "미기록 이벤트에 대기를 걸어도 미래 작업을 기다리지 않는다. 나중에 기록해도 기존 대기는 바뀌지 않는다.",
       },
       {
         title: "NVIDIA cuda-samples v13.0 · simpleMultiCopy",
         href: "https://github.com/NVIDIA/cuda-samples/blob/3f1c50965017932fc81e6d94a3fc9e04c105b312/Samples/0_Introduction/simpleMultiCopy/simpleMultiCopy.cu",
         sectionId: "paper-cuda-source",
-        problem: "복사와 계산을 겹치면서 같은 slot을 안전하게 다시 쓰는 문제",
+        problem: "복사와 계산을 겹치면서 같은 슬롯을 안전하게 다시 쓸 시점을 찾는다.",
         contribution:
-          "입력·출력 배열과 cycleDone 완료를 이용한 실제 반복문을 제공합니다.",
+          "실제 반복문에서 입출력 배열과 cycleDone을 써서 슬롯을 교대하는 방법을 보인다.",
         assumptions:
-          "고정 원문3f1c5096·SIMULATE_IO기본꺼짐·legacy기본줄 계측 조건입니다.",
+          "커밋 3f1c5096의 원문대로 SIMULATE_IO를 끄고 기존 기본 스트림으로 시간을 잰다고 가정한다.",
         evidenceScope:
-          "실제 전체 원문에 입력 7과 streams_used=2를 대입한 추적입니다.",
+          "원문에 입력 7과 streams_used=2를 대입해 두 슬롯을 따라간다.",
         notClaim:
-          "공식 sample 전체의 GPU 실행이나2·5·2ms의 실제 측정을 주장하지 않습니다.",
+          "예제 전체를 GPU에서 실행하거나 각 단계에 2·5·2 ms가 걸리는지 측정하지 않았다.",
       },
       {
         title: "CUDA Guide13.0.2 · Synchronization/Warp Functions",
         href: "https://docs.nvidia.com/cuda/archive/13.0.2/cuda-c-programming-guide/index.html#synchronization-functions",
         sectionId: "paper-cuda-warp-sync",
-        problem: "Block 또는 warp 안에서 메모리를 안전하게 전달하는 문제",
+        problem: "블록이나 워프 안에서 다른 스레드가 쓴 값을 안전하게 읽을 조건을 찾는다.",
         contribution:
-          "도착과 memory ordering 및 shuffle/vote의 서로 다른 보장을 규정합니다.",
+          "도착 대기와 메모리 접근 순서, 셔플과 투표가 각각 무엇을 보장하는지 확인한다.",
         assumptions:
-          "참여 mask·non-exited lanes·uniform조건과 대상세대 제약을 확인합니다.",
+          "참여 마스크, 아직 종료하지 않은 레인과 블록 전체의 분기 조건, 장치 세대별 제약을 확인한다.",
         evidenceScope:
-          "thread 0이 7을 쓰고thread1이8을 만드는 경로에 적용합니다.",
+          "0번 스레드가 7을 쓰고 1번 스레드가 그 값으로 8을 만드는 과정에 적용한다.",
         notClaim:
-          "Shuffle/vote의 sync 접미사를 임의의 메모리 barrier로 취급하지 않습니다.",
+          "셔플과 투표에 _sync가 붙어도 임의의 메모리 쓰기를 전달하는 배리어로 볼 수 없다.",
       },
       {
         title: "CUDA Guide13.0.2 · Memory Fence Functions",
         href: "https://docs.nvidia.com/cuda/archive/13.0.2/cuda-c-programming-guide/index.html#memory-fence-functions",
         sectionId: "paper-cuda-memory-fence",
         problem:
-          "접근 순서를 정한 것과 상대가 안전하게 읽는 것을 구분하는 문제",
+          "접근 순서를 정하는 일과 상대가 안전하게 읽을 조건을 구별한다.",
         contribution:
-          "Fence의 scope와 ordering을 visibility·rendezvous와 구별합니다.",
+          "펜스가 정하는 순서와 적용 범위를 다른 스레드에 값이 보이는 조건과 도착 대기에서 구별한다.",
         assumptions:
-          "올바른 memory scope와 atomic publication 및 buffer 수명이 필요합니다.",
+          "원자적 연산의 범위가 두 쪽을 모두 포함하고 버퍼를 마지막 사용까지 유지해야 한다.",
         evidenceScope:
-          "data 7과 flag의 release/acquire를 조건부 전달 원리로 설명합니다.",
+          "7을 저장하고 원자적 플래그에 release로 쓴 값을 acquire로 읽은 뒤 7을 받는 조건을 설명한다.",
         notClaim:
-          "Fence 하나로 일반 flag의 data race와 모든 재사용 문제가 해결되지 않습니다.",
+          "펜스만으로 일반 플래그의 데이터 경쟁과 버퍼의 모든 재사용 문제를 해결할 수 없다.",
       },
       {
         title: "CUDA Guide13.0.2 · Asynchronous Barrier / PTX9.0",
         href: "https://docs.nvidia.com/cuda/archive/13.0.2/cuda-c-programming-guide/index.html#asynchronous-barrier",
         sectionId: "paper-cuda-async-barrier",
         problem:
-          "도착과 대기 사이에 독립 작업을 넣고 여러 대기점을 표현하는 문제",
+          "도착과 대기 사이에 독립적인 일을 넣고 다른 대기 지점도 함께 표현한다.",
         contribution:
-          "기대 도착 수와 phase/token 및 named barrier의 참여 규칙을 설명합니다.",
+          "예상 도착 수와 회차별 토큰, 번호를 붙인 배리어의 참여 규칙을 확인한다.",
         assumptions:
-          "초기화 선행·같은 회차 참여·PTX thread수의 warp배수 조건을 지킵니다.",
+          "초기화를 먼저 끝내고 같은 회차에 참여한다. PTX에서 스레드 수를 명시할 때는 워프 크기의 배수를 쓴다.",
         evidenceScope:
-          "C++의2명 카운트와 PTX 원문의 64명 생산자/소비자를 구별합니다.",
+          "C++에서 둘이 도착하는 경우와 PTX 원문에서 64개 스레드가 값을 주고받는 예를 구별한다.",
         notClaim:
-          "분리 barrier가 모든 동기화에서 더 빠르다는 결론을 내리지 않습니다.",
+          "도착과 대기를 나누는 방식이 모든 경우에 더 빠르다고 보장할 수 없다.",
       },
       {
         title: "CUDA Guide13.0.2 · Multi-Device System",
         href: "https://docs.nvidia.com/cuda/archive/13.0.2/cuda-c-programming-guide/index.html#multi-device-system",
         sectionId: "paper-cuda-multi-gpu",
-        problem: "여러 장치의 자원과 데이터 의존을 올바르게 연결하는 문제",
+        problem: "여러 장치의 자원과 데이터를 주고받는 순서를 올바르게 연결한다.",
         contribution:
-          "API별 장치 일치 조건과 cross-device event 대기 예외를 규정합니다.",
+          "장치가 같아야 하는 API와 다른 장치의 이벤트를 기다릴 수 있는 호출을 구별한다.",
         assumptions:
-          "장치 2개 이상·방향별 P2P 지원·실제 topology를 확인합니다.",
+          "장치가 두 개 이상인지, 양방향의 P2P 지원 여부와 실제 연결 구조가 어떤지 확인한다.",
         evidenceScope:
-          "GPU0에서 GPU1로 가는 8의 생산·복사·소비 경로에 적용합니다.",
+          "GPU 0이 8을 만든 뒤 GPU 1로 복사해 읽는 순서에 적용한다.",
         notClaim:
-          "장치 수나NVLink 명칭으로 접근 가능성·대역폭·속도배수를 보장하지 않습니다.",
+          "장치가 여러 개이거나 NVLink를 쓴다는 정보만으로는 접근 가능 여부나 대역폭, 속도 향상 폭을 알 수 없다.",
       },
     ],
   },
@@ -135921,42 +135921,42 @@ export const ARTICLE_LEARNING: Readonly<
   "gpu/cuda-register-pressure": {
     entryLevel: true,
     entryNote:
-      "한 사람당37칸을 쓰는 일을128명과320명씩 묶는 사례에서 시작해 저장량·배치 상한·실제 시간을 구별합니다.",
+      "한 사람이 37칸씩 쓰는 일을 128명과 320명씩 묶어 본다. 필요한 저장량부터 구하고 동시에 배치할 수 있는 작업 수와 실제 걸리는 시간을 따로 살핀다.",
     coreIdea:
-      "동시에 보존하는 값은 한thread의 register 수요와 다른warp의 입장 수를 함께 바꿉니다. 대상별 배정 단위와block 한도를 적용한 theoretical occupancy, 실행중active/eligible 상태, spill이 실제로 통과하는 메모리 계층과 경과시간을 각각 확인합니다.",
+      "한 스레드가 동시에 보관할 값이 늘어나면 레지스터를 더 써서 다른 워프가 들어올 자리가 줄 수 있다. 장치의 배정 단위와 블록 한도로 이론 점유율을 구한다. 실행 중 활성 워프와 명령을 낼 수 있는 워프, 스필한 값이 거치는 메모리 계층과 실제 경과 시간을 확인한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "gpu-sm-register-file",
-        role: "여러 작업자의 값을 함께 두는 공간에는 전체 용량과 개인별 제한이 따로 있습니다.",
+        role: "여러 스레드가 값을 보관하는 공간에는 전체 용량과 스레드별 한도가 따로 있다.",
       },
       {
         id: "gpu-register-allocation-granularity",
-        role: "필요한 칸을 정해진 묶음으로 예약하고, 통째로 들어가는 작업만 놓습니다.",
+        role: "정해진 단위로 저장 칸을 예약하고 블록을 통째로 놓을 수 있는 만큼만 배치한다.",
       },
       {
         id: "gpu-register-reuse-rematerialization",
-        role: "다 읽은 값의 자리를 다음 값에 주거나, 값을 보관하는 대신 사용할 때 다시 계산합니다.",
+        role: "읽기를 마친 값의 자리에 새 값을 두거나, 보관할 값을 쓸 때 다시 계산한다.",
       },
       {
         id: "gpu-theoretical-achieved-occupancy",
-        role: "입장 가능한 상한과 실행 중 일이 남은 비율을 구별합니다.",
+        role: "동시에 배치할 수 있는 비율과 실행 중 실제로 작업이 남아 있는 비율을 구별한다.",
       },
       {
         id: "gpu-register-live-range-pressure",
-        role: "값을 마지막으로 쓸 때까지 보존하므로 구간이 겹치면 같이 둘 자리가 필요합니다.",
+        role: "마지막으로 쓸 때까지 값을 보관해야 하므로 생존 구간이 겹치면 값을 함께 둘 자리가 필요하다.",
       },
       {
         id: "gpu-register-residency-budget",
-        role: "한 묶음의 저장량이 늘면 같은 공간에 놓을 수 있는 묶음 수가 줄 수 있습니다.",
+        role: "한 묶음이 저장 공간을 많이 쓸수록 같은 공간에 놓을 수 있는 묶음 수가 줄어들 수 있다.",
       },
       {
         id: "gpu-register-spill-memory-path",
-        role: "보존할 값을 register 밖에 놓으면 그곳을 읽고 쓰는 일이 생깁니다.",
+        role: "레지스터 밖에 값을 보관하면 그 저장 공간에 쓰고 나중에 다시 읽어야 한다.",
       },
       {
         id: "gpu-register-resource-release-gate",
-        role: "저장 위치를 바꾼 이유가 실제 시간 개선으로 이어지는지 확인합니다.",
+        role: "저장 위치를 바꾼 뒤 실제로 경과 시간이 줄었는지 확인한다.",
       },
     ],
     conceptExplanations: [
@@ -135964,86 +135964,86 @@ export const ARTICLE_LEARNING: Readonly<
         id: "gpu-sm-register-file",
         sectionId: "register-file",
         intuition:
-          "여러 작업자의 값을 함께 두는 공간에는 전체 용량과 개인별 제한이 따로 있습니다.",
+          "여러 스레드가 값을 보관하는 공간에는 전체 용량과 스레드별 한도가 따로 있다.",
         workedExample:
-          "CC 7.0은 65,536개의 32-bit 칸으로 256 KiB이고 thread당 최대 255개입니다. 64개/thread는 2,048개/warp로 32 warps의 단순 상한입니다.",
+          "등급 7.0의 32비트 칸 65,536개는 256 KiB다. 스레드 하나의 상한은 255개다. 스레드당 64개라면 워프당 2,048개이므로 레지스터만 고려하면 최대 32워프가 들어간다.",
         boundary:
-          "상수와 최대 warp 수를 모든 세대에 고정하지 않고 실제 GPU와 함수의 속성을 조회합니다.",
+          "용량과 최대 워프 수는 세대마다 다를 수 있다. 대상 GPU와 컴파일된 함수의 속성을 확인한다.",
       },
       {
         id: "gpu-register-allocation-granularity",
         sectionId: "trace",
         intuition:
-          "필요한 칸을 정해진 묶음으로 예약하고, 통째로 들어가는 작업만 놓습니다.",
+          "정해진 단위로 저장 칸을 예약하고 블록을 통째로 놓을 수 있는 만큼만 배치한다.",
         workedExample:
-          "37×32=1,184→1,280개이고 네 구역을 합하면 48 warps입니다. 128명 block 12개는 75%, 320명 block 4개는 62.5%입니다.",
+          "37 × 32 = 1,184개를 1,280개로 올려 예약한다. 네 구역에 48워프가 들어간다. 128스레드 블록 12개를 놓으면 75%, 320스레드 블록 4개를 놓으면 62.5%다.",
         boundary:
-          "CC 7.0 사례의 모형이며 실제 API의 전체 launch 조건과 다른 자원 제약을 대체하지 않습니다.",
+          "연산 능력 등급 7.0의 모형이다. 실제 API가 검사하는 실행 조건과 다른 자원의 한도를 별도로 확인한다.",
       },
       {
         id: "gpu-register-reuse-rematerialization",
         sectionId: "live-range",
         intuition:
-          "다 읽은 값의 자리를 다음 값에 주거나, 값을 보관하는 대신 사용할 때 다시 계산합니다.",
+          "읽기를 마친 값의 자리에 새 값을 두거나, 보관할 값을 쓸 때 다시 계산한다.",
         workedExample:
-          "x=7, a=x+1=8, y=2a=16에서 x를 다시 쓰지 않는 가정은 자리를 재사용할 기회를 만듭니다. 마지막에 a+x를 계산하면 x도 남겨야 합니다.",
+          "x=7, a=x+1=8, y=2a=16에서 x를 더 쓰지 않으면 그 칸을 다시 쓸 수 있다. 끝에 a+x를 구하려면 x도 남겨야 한다.",
         boundary:
-          "실제 배정은 compiler가 정합니다. 재계산은 입력·명령·의존·수치 의미를 확인하며 정해진 cycle 이득은 없습니다.",
+          "실제 배정은 컴파일러가 정한다. 재계산에 필요한 입력, 추가 명령과 의존 관계, 수치의 의미를 확인한다. 일정한 실행 주기를 아낀다고 보장할 수는 없다.",
       },
       {
         id: "gpu-theoretical-achieved-occupancy",
         sectionId: "residency",
-        intuition: "입장 가능한 상한과 실행 중 일이 남은 비율을 구별합니다.",
+        intuition: "동시에 배치할 수 있는 비율과 실행 중 실제로 작업이 남아 있는 비율을 구별한다.",
         workedExample:
-          "96개/thread·256-thread block은 CC 7.0에서 16/64=25%입니다. 4 SM의 첫 8 blocks는 25%, 다음 2 blocks는 6.25%입니다.",
+          "등급 7.0에서 스레드당 96개를 쓰는 256스레드 블록은 16 ÷ 64 = 25%다. SM 네 개에 첫 회차 여덟 블록을 놓으면 25%, 다음 두 블록은 6.25%다.",
         boundary:
-          "실제 achieved 값은 metric의 cycle 분모와 관측 범위를 따릅니다. Active warp가 eligible이라는 뜻은 아닙니다.",
+          "실측 점유율은 지표가 분모로 삼는 주기와 관측 범위에 따라 다르다. 모든 활성 워프가 명령을 낼 준비를 마친 것은 아니다.",
       },
       {
         id: "gpu-register-live-range-pressure",
         sectionId: "live-range",
         intuition:
-          "값을 마지막으로 쓸 때까지 보존하므로 구간이 겹치면 같이 둘 자리가 필요합니다.",
+          "마지막으로 쓸 때까지 값을 보관해야 하므로 생존 구간이 겹치면 값을 함께 둘 자리가 필요하다.",
         workedExample:
-          "x=7을 a=8 계산 뒤 다시 쓰면 두 값의 생존 구간이 겹칩니다.",
+          "x=7로 a=8을 구한 뒤 x를 다시 쓰면 두 값의 생존 구간이 겹친다.",
         boundary:
-          "변수 선언 수나 여러 kernel의 register 수를 더해 실제 물리 배정 수를 정할 수 없습니다.",
+          "변수 선언 수나 여러 커널의 레지스터 수를 더한 값으로 실제 배정량을 정할 수 없다.",
       },
       {
         id: "gpu-register-residency-budget",
         sectionId: "register-file",
         intuition:
-          "한 묶음의 저장량이 늘면 같은 공간에 놓을 수 있는 묶음 수가 줄 수 있습니다.",
+          "한 묶음이 저장 공간을 많이 쓸수록 같은 공간에 놓을 수 있는 묶음 수가 줄어들 수 있다.",
         workedExample:
-          "96개/thread는 3,072개/warp이고 CC 7.0의 네 구역에서 20 warp 용량입니다. 8 warps/block을 놓으면 2 blocks, 16 warps입니다.",
+          "한 스레드에 96개를 쓰면 워프당 3,072개가 필요하다. 등급 7.0인 장치의 네 구역에 모두 20워프가 들어가도 블록당 8워프씩 묶으면 2블록, 16워프만 배치한다.",
         boundary:
-          "Register뿐 아니라 shared·thread·block 등 모든 제약을 같은 단위로 비교합니다. Spill이 0이어도 입장 수는 줄 수 있습니다.",
+          "레지스터와 공유 메모리, 스레드, 블록 등 모든 자원의 한도를 같은 단위로 비교한다. 스필이 없어도 배치 수는 줄어들 수 있다.",
       },
       {
         id: "gpu-register-spill-memory-path",
         sectionId: "spill-path",
         intuition:
-          "보존할 값을 register 밖에 놓으면 그곳을 읽고 쓰는 일이 생깁니다.",
+          "레지스터 밖에 값을 보관하면 그 저장 공간에 쓰고 나중에 다시 읽어야 한다.",
         workedExample:
-          "2^20 threads×1,000반복×4 bytes를 매번 양방향 요청하면 8,388,608,000 bytes=8.388608 GB입니다.",
+          "2²⁰개 스레드가 1,000번 반복하며 4바이트씩 매번 읽고 쓰면 총 8,388,608,000바이트, 곧 8.388608 GB를 요청한다.",
         boundary:
-          "Local 논리 byte와 DRAM 전송량·추가 시간은 다릅니다. PTX 9.0 sm75+의 opt-in shared spill은 공유 공간을 먼저 쓰며 남은 양은 local로 갑니다.",
+          "로컬 요청량은 DRAM 전송량과 다르며 추가 시간도 별도로 확인한다. PTX 9.0에서 sm_75 이상을 대상으로 스필 옵션을 켜면 공유 메모리를 먼저 쓰고 나머지는 로컬 메모리로 보낸다.",
       },
       {
         id: "gpu-register-resource-release-gate",
         sectionId: "release-gate",
         intuition:
-          "저장 위치를 바꾼 이유가 실제 시간 개선으로 이어지는지 확인합니다.",
+          "저장 위치를 바꾼 뒤 실제로 경과 시간이 줄었는지 확인한다.",
         workedExample:
-          "Register cap으로 배치가 늘어도 반복마다 spill과 재계산이 늘면 시간이 더 걸릴 수 있습니다.",
+          "레지스터를 제한해 블록이 더 많이 들어가도 반복마다 스필과 재계산이 늘면 시간이 더 걸릴 수 있다.",
         boundary:
-          "같은 GPU·compiler·입력에서 결과 일치와 자원, 계층별 전송량, 시간 분포를 확인합니다. 최고 occupancy가 최저 시간을 보장하지 않습니다.",
+          "같은 GPU와 컴파일러, 입력에서 결과가 같은지 확인하고 자원과 계층별 전송량, 시간 분포를 비교한다. 최고 점유율이 최단 시간을 보장하지는 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "01 저장과 이름",
-        relation: "필요한 값을 세고 자리 예약을 구별합니다.",
+        relation: "보관해야 할 값을 세고 실제 예약하는 칸과 비교한다.",
         concepts: [
           "gpu-sm-register-file",
           "gpu-register-allocation-granularity",
@@ -136052,7 +136052,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 배치",
-        relation: "동시 배치 상한을 계산하고 실제 활동과 비교합니다.",
+        relation: "동시 배치 상한을 구하고 실행 중 실제로 남은 워프 수와 비교한다.",
         concepts: [
           "gpu-register-residency-budget",
           "gpu-theoretical-achieved-occupancy",
@@ -136061,7 +136061,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 값의 행방",
-        relation: "재사용·재계산과 다른 저장 경로의 비용을 연결합니다.",
+        relation: "칸을 다시 쓰는 경우와 재계산하는 경우, 다른 공간에 저장하는 경우의 비용을 비교한다.",
         concepts: [
           "gpu-register-reuse-rematerialization",
           "gpu-register-spill-memory-path",
@@ -136069,7 +136069,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "04 측정",
-        relation: "원문 함수의 조건부 계산과 실제 성능 측정을 구별합니다.",
+        relation: "원문 함수에 조건을 대입한 계산과 실제 장치에서 시간을 측정하는 작업을 구별한다.",
         concepts: [
           "gpu-register-resource-release-gate",
           "cuda-kernel-timing-protocol",
@@ -136079,13 +136079,13 @@ export const ARTICLE_LEARNING: Readonly<
     exercises: [
       {
         level: "basic",
-        question: "Thread register와 live range를 구분하세요.",
+        question: "스레드의 레지스터와 값의 생존 구간은 어떻게 다를까?",
         answerChecklist: [
-          "32-bit slot",
-          "thread-local",
-          "creation",
-          "last use",
-          "overlap",
+          "레지스터 하나는 32비트 저장 칸이다.",
+          "각 스레드가 자기 계산값을 보관한다.",
+          "생존 구간은 값을 만들 때 시작한다.",
+          "마지막으로 쓸 때 끝난다.",
+          "여러 값의 구간이 겹치면 동시에 저장할 칸이 필요하다.",
         ],
         requiredConcepts: ["gpu-register-live-range-pressure"],
         sectionId: "live-range",
@@ -136093,14 +136093,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "CC 7.0 사례의 65,536개 저장칸에서 64·128 registers/thread가 허용하는 단순 warp 상한을 계산하고 255개 한도와 구분하세요.",
+          "등급 7.0에서 저장 칸 65,536개를 스레드당 64개 또는 128개씩 쓰면 몇 워프가 들어갈까? 최대 255개는 어디에 적용할까?",
         answerChecklist: [
-          "32 threads/warp",
-          "2048→32warps",
-          "4096→16warps",
-          "32-bit slots",
-          "255 per-thread limit",
-          "다른 launch 자원 검사 별도",
+          "워프 하나에는 스레드 32개가 있다.",
+          "스레드당 64개면 워프당 2,048개이므로 32워프가 들어간다.",
+          "스레드당 128개면 워프당 4,096개이므로 16워프가 들어간다.",
+          "전체 65,536개를 셀 때의 단위는 32비트 칸이다.",
+          "255개는 한 스레드에 적용하는 최대치다.",
+          "실행에 필요한 다른 자원의 한도는 따로 검사한다.",
         ],
         requiredConcepts: [
           "gpu-sm-register-file",
@@ -136111,15 +136111,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "CC 7.0의 37 registers/thread 사례에서 warp 예약량과 128·320-thread block의 배치 수·occupancy를 계산하세요.",
+          "등급 7.0에서 스레드당 37개를 쓸 때 워프마다 몇 개를 예약할까? 128·320스레드 블록은 각각 몇 개가 들어가고 점유율은 얼마일까?",
         answerChecklist: [
-          "warp당 요구량 1184개",
-          "예약량 1280개",
-          "남는 96개",
-          "4×floor(16384/1280)=48 warp 용량",
-          "12×4=48; 75%",
-          "4×10=40; 62.5%",
-          "남은 8자리에 10-warp block 입장 불가",
+          "워프 하나에 37 × 32 = 1,184개가 필요하다.",
+          "256개씩 다섯 묶음인 1,280개를 예약한다.",
+          "이 중 96개가 남는다.",
+          "한 구역에 16,384 ÷ 1,280을 내림한 12워프가 들어간다. 네 구역에 총 48워프다.",
+          "128스레드 블록은 12 × 4 = 48워프라 75%다.",
+          "320스레드 블록은 4 × 10 = 40워프라 62.5%다.",
+          "남은 여덟 자리에는 10워프인 다음 블록이 들어가지 못한다.",
         ],
         requiredConcepts: ["gpu-register-allocation-granularity"],
         sectionId: "trace",
@@ -136127,13 +136127,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Register reuse와 rematerialization을 구분하고 재계산이 spill보다 싼 조건을 쓰세요.",
+          "레지스터 재사용과 재계산은 어떻게 다르고 어떤 조건에서 재계산이 스필보다 저렴할까?",
         answerChecklist: [
-          "마지막 사용 뒤 register 재사용",
-          "재계산은 값 보관 대신 원래 연산 반복",
-          "입력이 남아 있어야 함",
-          "명령·의존·부동소수점 의미 확인",
-          "정해진 cycle 이득 보장 없음",
+          "마지막 사용 뒤에는 다른 값이 같은 레지스터를 다시 쓸 수 있다.",
+          "재계산은 결과를 보관하는 대신 원래 연산을 다시 하는 방법이다.",
+          "재계산에 쓸 입력은 남아 있어야 한다.",
+          "추가 명령과 의존 관계의 비용이 스필로 읽고 쓰는 비용보다 작아야 한다. 부동소수점 계산의 의미도 지켜야 한다.",
+          "일정한 수의 실행 주기가 절약된다고 보장할 수 없다.",
         ],
         requiredConcepts: ["gpu-register-reuse-rematerialization"],
         sectionId: "live-range",
@@ -136141,14 +136141,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "8·10절을 함께 보고, CC 7.0의 96 registers/thread·256-thread block에서 자원 상한을 구한 뒤 theoretical·achieved occupancy와 eligible warp를 구분하세요.",
+          "8절과 10절에서 등급 7.0 장치에 스레드당 레지스터 96개를 쓰는 256스레드 블록을 몇 개 배치할 수 있을까? 이론 점유율과 실측 점유율, 준비된 워프 수는 어떻게 다를까?",
         answerChecklist: [
-          "3072개/warp",
-          "4×5=20 warp 용량",
-          "2 blocks×8=16 warps",
-          "16/64=25%",
-          "실행 중 active 평균과 metric 분모",
-          "active와 eligible의 차이",
+          "한 워프에 레지스터 96 × 32 = 3,072개가 필요하다.",
+          "네 구역에 5워프씩 총 20워프가 들어간다.",
+          "한 블록이 8워프라 두 블록에 16워프를 배치한다.",
+          "이론 점유율은 16 ÷ 64 = 25%다.",
+          "실측 점유율은 실행 중 활성 워프의 평균과 지표가 분모로 쓰는 주기를 확인한다.",
+          "활성 워프 중 입력과 자원이 준비된 워프가 지금 명령을 낼 수 있다.",
         ],
         requiredConcepts: ["gpu-theoretical-achieved-occupancy"],
         sectionId: "residency",
@@ -136156,15 +136156,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "2^20 threads가 1000번 반복하며 매번4-byte 값을 한 번 저장하고 읽는 가정의 byte를 계산하세요. 그 값을 DRAM 시간으로 옮기려면 무엇이 더 필요할까요?",
+          "2²⁰개 스레드가 1,000번 반복하며 매번 4바이트 값을 한 번씩 저장하고 읽으면 요청량은 몇 바이트일까? DRAM 전송 시간을 구하려면 어떤 값이 더 필요할까?",
         answerChecklist: [
-          "한 방향 4194304000 bytes",
-          "합계 8388608000 bytes",
-          "8.388608 GB=7.8125 GiB",
-          "동적 실행 횟수 가정",
-          "cache 경계별 실제 전송량",
-          "3 TB/s를 가정한 2.7962 ms의 전송만 본 시간",
-          "추가 경과 시간 보장 아님",
+          "한 방향의 요청량은 1,048,576 × 1,000 × 4 = 4,194,304,000바이트다.",
+          "저장과 읽기의 합은 8,388,608,000바이트다.",
+          "8.388608 GB는 7.8125 GiB다.",
+          "각 스레드가 반복마다 한 번씩 저장하고 읽는다고 가정한다.",
+          "캐시 경계마다 실제 전송량을 확인해야 한다.",
+          "모두 DRAM을 지나고 유효 대역폭이 3 TB/s라면 전송 자체에 약 2.7962 ms가 든다.",
+          "다른 계산과 겹칠 수 있어 그만큼 경과 시간이 늘어난다고 보장할 수 없다.",
         ],
         requiredConcepts: ["gpu-register-spill-memory-path"],
         sectionId: "spill-path",
@@ -136172,14 +136172,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Register cap이나 shared-memory spilling으로 local spill이 줄어도 느려질 수 있는 반례를 설계하세요.",
+          "레지스터 수를 제한하거나 공유 메모리에 스필해 로컬 스필을 줄여도 왜 더 느려질 수 있을까?",
         answerChecklist: [
-          "재계산과 추가 명령",
-          "shared 사용량 증가로 배치 감소 가능",
-          "local 0과 register-only의 차이",
-          "PTX 9.0은 sm75+",
-          "CC 7.0 주사례에는 지원 불가",
-          "결과 일치와 실제 시간 비교",
+          "레지스터 수를 제한하면 재계산과 추가 명령이 늘어 더 느려질 수 있다.",
+          "공유 메모리를 많이 쓰면 동시에 배치할 수 있는 블록 수가 줄어들 수 있다.",
+          "로컬 스필이 0이어도 공유 메모리에 값을 옮겼을 수 있다.",
+          "PTX 9.0에서 이 옵션을 쓰려면 sm_75 이상이어야 한다.",
+          "앞의 연산 능력 등급 7.0에서는 지원하지 않는다.",
+          "먼저 결과가 같은지 확인한 뒤 실제 시간을 비교한다.",
         ],
         requiredConcepts: [
           "gpu-register-spill-memory-path",
@@ -136190,16 +136190,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "4 SM·SM당2blocks·block당8warps·최대64warps에서 일감10개를 같은 시간의두회차로 처리합니다. 각 회차와 동일한 전체시간 분모의 평균을 구하고, 원래132 SM·300blocks 사례도 계산하세요.",
+          "SM마다 블록 두 개, 최대 64워프이고 블록마다 8워프다. SM 네 개에서 블록 열 개를 같은 길이의 두 회차에 처리하면 회차별 점유율과 전체 시간 평균은 얼마일까? SM 132개에 블록 300개라면 몇 자리가 남을까?",
         answerChecklist: [
-          "8개 block 자리",
-          "theoretical 16/64=25%",
-          "두 번째 2/8×25%=6.25%",
-          "동일한 전체 시간 분모의 15.625%",
-          "Nsight active-cycle 분모와 구별",
-          "132×2=264; 남은 36개",
-          "36/264=13.636%는 block 자리 이용률",
-          "warp 먼저 종료와 부분 일감의 구별",
+          "SM 네 개에 두 블록씩 모두 여덟 자리가 있다.",
+          "첫 회차에는 이론 점유율과 같은 16 ÷ 64 = 25%다.",
+          "둘째 회차에는 두 자리만 써서 2 ÷ 8 × 25% = 6.25%다.",
+          "같은 시간 동안 모든 SM을 분모에 넣으면 평균은 15.625%다.",
+          "Nsight가 활동 주기만 분모로 쓰는 지표와 구별한다.",
+          "SM 132개에 블록 두 개씩이면 264자리라 300블록 중 36개가 남는다.",
+          "36 ÷ 264 ≈ 13.636%는 블록 자리를 사용한 비율이다.",
+          "아직 블록이 남아 있어도 일부 워프가 먼저 끝날 수 있다. 처음부터 일감이 적은 경우와 구별한다.",
         ],
         requiredConcepts: [
           "gpu-theoretical-achieved-occupancy",
@@ -136210,15 +136210,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "6·8·9절을 함께 보고, 64-bit 임시값의 저장칸 수와 37개 사례의 반올림을 계산하세요. 실제 register 배정이 변수 개수와 다른 이유도 설명하세요.",
+          "6·8·9절에서 64비트 임시값과 스레드당 37개를 쓰는 워프에는 몇 칸을 배정할까? 배정한 레지스터 수가 변수 개수와 다른 이유는 무엇일까?",
         answerChecklist: [
-          "64-bit 값에 최소 두 32-bit 칸",
-          "겹치는 생존 구간",
-          "주소와 임시값",
-          "재사용과 재계산",
-          "CC 7.0의 warp당 256개 배정 단위",
-          "37→1184→1280",
-          "실제 target의 ptxas 보고와 대조",
+          "64비트 임시값에는 32비트 칸이 최소 두 개 필요하다.",
+          "값의 생존 구간이 겹치면 함께 보관해야 한다.",
+          "주소 계산과 임시값도 레지스터를 쓴다.",
+          "수명이 끝난 칸을 재사용하거나 값을 다시 계산할 수 있다.",
+          "등급 7.0의 이 사례에서는 워프당 256개 단위로 배정한다.",
+          "37 × 32 = 1,184개를 256의 배수로 올리면 1,280개다.",
+          "대상 장치에 맞춰 컴파일한 뒤 ptxas가 보고한 값과 대조한다.",
         ],
         requiredConcepts: [
           "gpu-register-live-range-pressure",
@@ -136229,16 +136229,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Register 최적화를 채택하기 위해 원문 예제에서 얻을 값과 추가로 측정할 항목을 설계하세요.",
+          "레지스터 설정의 변경을 채택하려면 원문에서 어떤 값을 구하고 추가로 무엇을 측정해야 할까?",
         answerChecklist: [
-          "GPU·compiler·입력 크기",
-          "결과 일치",
-          "실제 register·local·shared 사용량",
-          "theoretical·achieved·eligible",
-          "계층별 전송량",
-          "kernel과 전체 시간 분포",
-          "준비 실행·replay·cache 설정",
-          "최고 occupancy와 최저 시간 구별",
+          "GPU와 컴파일러, 입력 크기를 고정한다.",
+          "바꾸기 전과 후의 계산 결과가 같아야 한다.",
+          "배정한 레지스터 수와 로컬 및 공유 메모리의 실제 사용량을 기록한다.",
+          "이론 점유율과 실측 점유율, 명령을 낼 수 있는 워프 수를 구별한다.",
+          "메모리 계층별 전송량을 비교한다.",
+          "커널의 실행 시간과 사용자가 기다린 전체 시간의 분포를 따로 비교한다.",
+          "예열 과정과 프로파일러 재실행, 캐시 설정을 기록한다.",
+          "점유율이 가장 높은 설정이 실행 시간도 가장 짧은지 실제로 확인한다.",
         ],
         requiredConcepts: ["gpu-register-resource-release-gate"],
         sectionId: "release-gate",
@@ -136250,58 +136250,58 @@ export const ARTICLE_LEARNING: Readonly<
         href: "https://docs.nvidia.com/cuda/archive/13.0.2/cuda-c-best-practices-guide/index.html#calculating-occupancy",
         sectionId: "paper-cuda-best-practices-occupancy",
         problem:
-          "Thread당 저장량이 같아도 block 크기가 배치를 바꾸는 문제입니다.",
+          "스레드마다 같은 양을 저장해도 블록 크기에 따라 배치가 달라지는 이유를 찾는다.",
         contribution:
-          "Warp 예약량의 올림과 CC 7.0의 128·320-thread 사례를 제시합니다.",
-        assumptions: "CC 7.0의 수치이며 다른 자원 한도도 확인합니다.",
+          "워프별 예약량을 올림하는 규칙과 등급 7.0에서의 128·320스레드 사례를 확인한다.",
+        assumptions: "연산 능력 등급 7.0의 수치를 쓰고 다른 자원의 한도도 따로 확인한다.",
         evidenceScope:
-          "CC 7.0의 37 registers/thread와 두 block 크기에 대한 공식 자원 계산 예제입니다.",
-        notClaim: "다른 세대의 공통 상수나 속도 배수를 보장하지 않습니다.",
+          "공식 예제는 스레드당 레지스터 37개를 쓸 때 두 블록 크기의 배치 비율을 제시한다.",
+        notClaim: "다른 세대에서도 같은 상수를 쓰거나 같은 비율로 속도가 늘어난다고 보장하지 않는다.",
       },
       {
         title: "CUDA Programming Guide13.0.2",
         href: "https://docs.nvidia.com/cuda/archive/13.0.2/cuda-c-programming-guide/index.html",
         sectionId: "paper-cuda-register-memory",
-        problem: "저장 자원과 배치 및 local 주소 공간의 경계를 설명합니다.",
+        problem: "저장 자원과 동시 배치 수, 로컬 주소 공간의 관계를 살핀다.",
         contribution:
-          "Thread 상태와 occupancy API 및 local memory의 의미를 제공합니다.",
-        assumptions: "고정한 Toolkit과 실제 target·compiler를 구별합니다.",
-        evidenceScope: "문서에 명시한 의미와 API의 범위입니다.",
-        notClaim: "모든 local byte를 DRAM 시간으로 바꾸지 않습니다.",
+          "스레드마다 유지되는 상태와 점유율 API, 로컬 메모리의 의미를 확인한다.",
+        assumptions: "기준으로 삼은 툴킷과 실제 대상 장치 및 컴파일러를 구별한다.",
+        evidenceScope: "문서에서 정의한 주소 공간과 점유율 API의 적용 범위를 확인한다.",
+        notClaim: "로컬 요청량 전부를 곧바로 DRAM 전송 시간으로 바꿀 수 없다.",
       },
       {
         title: "Nsight Compute Profiling Guide",
         href: "https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html#sections-and-rules",
         sectionId: "paper-nsight-compute-registers",
-        problem: "관측한 active 상태가 배치 상한과 다른 이유를 살핍니다.",
-        contribution: "Occupancy·scheduler·memory별 관측을 구분합니다.",
-        assumptions: "2026-10-04 확인; metric 분모와 replay 설정을 기록합니다.",
-        evidenceScope: "각 metric의 정의와 수집 조건입니다.",
-        notClaim: "단일 counter만으로 원인을 확정하지 않습니다.",
+        problem: "활동 중인 워프 수가 배치할 수 있는 상한과 다른 이유를 살핀다.",
+        contribution: "점유율과 스케줄러, 메모리에서 관측하는 지표를 구별한다.",
+        assumptions: "2026-10-04에 확인한 내용이다. 지표의 분모와 재실행 설정을 기록한다.",
+        evidenceScope: "프로파일러에서 지표마다 정한 정의와 수집 조건을 확인한다.",
+        notClaim: "단일 지표만으로 성능이 달라진 원인을 확정할 수 없다.",
       },
       {
         title: "cuda-samples v13.0 simpleOccupancy",
         href: "https://github.com/NVIDIA/cuda-samples/blob/3f1c50965017932fc81e6d94a3fc9e04c105b312/Samples/0_Introduction/simpleOccupancy/simpleOccupancy.cu",
         sectionId: "paper-cuda-occupancy-source",
-        problem: "API의 block 수 출력을 warp 비율로 연결합니다.",
+        problem: "API가 돌려주는 블록 수를 하드웨어 최대 워프 수 대비 비율로 바꾼다.",
         contribution:
-          "실제 reportPotentialOccupancy·launchConfig·square 함수를 읽습니다.",
-        assumptions: "Commit 3f1c509의 원문에 같은 조건부 숫자를 대입합니다.",
+          "reportPotentialOccupancy와 launchConfig, square의 실제 코드를 확인한다.",
+        assumptions: "커밋 3f1c509의 고정 원문에 앞에서 가정한 숫자를 대입한다.",
         evidenceScope:
-          "고정 원문 전체와 배치 비율·launch·square 함수의 실제 줄 범위입니다.",
+          "고정한 전체 원문에서 배치 비율 계산과 커널 실행, 제곱 함수에 해당하는 줄을 대조한다.",
         notClaim:
-          "실제 sample을 37 registers로 컴파일하거나 GPU 시간을 측정한 결과가 아닙니다.",
+          "실제 예제가 레지스터 37개를 쓰게 컴파일하거나 GPU 실행 시간을 측정하지 않았다.",
       },
       {
         title: "PTX ISA9.0 shared-memory spilling",
         href: "https://docs.nvidia.com/cuda/archive/13.0.2/parallel-thread-execution/index.html#pragma-strings-enable-smem-spilling",
         sectionId: "paper-shared-register-spilling",
-        problem: "Register 밖에 둔 값의 저장 경로를 선택합니다.",
+        problem: "레지스터 밖에 값을 보관할 때 사용할 저장 공간을 선택한다.",
         contribution:
-          "Shared를 먼저 쓰고 부족하면 local로 보내는 조건을 규정합니다.",
-        assumptions: "PTX 9.0의 sm75+ 및 opt-in과 compilation mode 제약입니다.",
-        evidenceScope: "정식 pragma와 적용 범위입니다.",
-        notClaim: "CC 7.0 지원이나 속도 개선을 보장하지 않습니다.",
+          "공유 메모리를 먼저 쓰고 공간이 부족하면 로컬 메모리로 보내는 조건을 확인한다.",
+        assumptions: "PTX 9.0에서 sm_75 이상의 대상과 명시적인 옵션 사용, 컴파일 모드의 제약을 확인한다.",
+        evidenceScope: "공유 메모리에 스필하는 공식 지시문과 적용할 수 있는 범위를 확인한다.",
+        notClaim: "이 버전은 등급 7.0에서 지원하지 않으며 속도 향상도 보장하지 않는다.",
       },
     ],
   },
@@ -177124,67 +177124,67 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "gpu/sm-warp-scheduling-and-issue": {
     entryNote:
-      "네 작업 묶음과 여섯 clock의 시간표에서 시작합니다. 같은 네 warp가 배치되어 있어도 B의 읽기 지연이8인지4인지에 따라 clock6의 후보와 발행이 달라집니다.",
+      "A, B, C, D 네 워프가 여섯 클록에 걸쳐 명령을 내는 예다. 네 워프를 그대로 둬도 B의 첫 읽기 지연이 8클록인지 4클록인지에 따라 클록 6에 발행할 후보가 생기거나 사라진다.",
     coreIdea:
-      "배치된 warp의 수와 다음 명령을 낼 수 있는 후보 수는 다릅니다. 명령 해독·입력 의존·실행 pipe 가용성을 확인해 후보를 만들고 하나를 선택합니다. 독립 일을 겹쳐 기다림을 가리되 실제 자원·명령 처리량·활성 lane과 측정을 구분해야 합니다.",
+      "스케줄러는 배치된 워프 중 다음 명령의 해석과 입력 준비가 끝났고 실행 장치도 쓸 수 있는 워프를 골라 명령을 낸다. 독립적인 일을 겹쳐 대기를 가릴 수 있다. 어느 정도 가렸는지 알려면 실제 자원과 명령 처리량, 활성 레인 수를 함께 살핀다.",
     assumedKnowledge: [
       {
         id: "cuda-launch-hierarchy",
-        role: "Grid·block·thread 를 논리 작업표로 읽는 출발점입니다.",
+        role: "그리드와 블록, 스레드는 프로그램이 일을 나누는 단위다.",
       },
       {
         id: "cuda-warp-simt",
-        role: "32-lane warp 와 branch mask 를 scheduler 가 다루는 단위로 재사용합니다.",
+        role: "스케줄러가 다루는 워프는 레인 32개로 이뤄진다. 분기할 때는 활성 마스크로 명령에 참여할 레인을 고른다.",
       },
       {
         id: "cuda-block-resource-placement",
-        role: "Block 이 SM 하나에 놓이고 resource 한도가 resident warp 를 정한다는 경계를 가져옵니다.",
+        role: "블록은 한 SM에 배치된다. 동시에 머물 워프 수는 자원 한도에 따라 달라진다.",
       },
       {
         id: "gpu-host-device-execution-trace",
-        role: "Launch 뒤 block placement 와 warp issue 로 이어지는 실행 경로 위에 이 글을 놓습니다.",
+        role: "커널 호출 뒤 블록이 배치되고 워프가 명령을 내는 순서에서 발행 과정을 살핀다.",
       },
       {
         id: "gpu-latency-hiding-occupancy",
-        role: "Resident warp 수의 resource 한도 계산은 재사용하고 이 글은 ready 판정과 필요한 수만 다룹니다.",
+        role: "자원 한도로 구한 최대 워프 수를 바탕으로 지금 발행할 수 있는 워프와 대기를 가리는 데 필요한 워프를 구별한다.",
       },
       {
         id: "little-law-stable-system",
-        role: "기다리는 instruction 수 = issue 속도 × latency 라는 식의 근거로만 씁니다.",
+        role: "평균적으로 진행 중인 명령 수를 발행률과 평균 지연의 곱으로 구할 때만 리틀의 법칙을 쓴다.",
       },
     ],
     introducedHere: [
       {
         id: "cuda-programming-model-hardware-mapping",
-        role: "프로그램은 일을 묶고 하드웨어가 실제 실행 위치와 순서를 정합니다.",
+        role: "프로그램은 일을 묶고 하드웨어는 실제로 어디서 어떤 순서로 실행할지 정한다.",
       },
       {
         id: "sm-subpartition-warp-scheduler",
-        role: "각 scheduler가 자기 warp 가운데 낼 수 있는 명령을 고릅니다.",
+        role: "각 스케줄러는 자신이 맡은 워프 중 다음 명령을 낼 수 있는 워프를 고른다.",
       },
       {
         id: "warp-instruction-issue-dispatch",
-        role: "명령을 선택해 내보내고 해당 실행 경로로 보냅니다.",
+        role: "선택한 워프의 명령을 발행하고 해당 실행 경로로 보낸다.",
       },
       {
         id: "warp-scoreboard-ready-stalled",
-        role: "필요한 결과가 아직 준비되지 않았으면 그것을 읽는 명령이 기다립니다.",
+        role: "필요한 값이 아직 준비되지 않으면 그 값을 읽을 명령이 기다린다.",
       },
       {
         id: "instruction-dependency-chain-latency",
-        role: "같은 결과를 이어받는 계산은 결과가 준비되어야 시작합니다.",
+        role: "앞선 계산의 결과를 이어받는 계산은 그 값이 도착해야 시작할 수 있다.",
       },
       {
         id: "tlp-ilp-mlp-latency-hiding",
-        role: "기다리는 동안 독립된 다른 일을 유지해 발행을 이어 갑니다.",
+        role: "기다리는 동안 독립적인 다른 일을 진행해 명령을 계속 내보낸다.",
       },
       {
         id: "gpu-issue-pipeline-bubble",
-        role: "준비된 후보가 없으면 이번 발행 기회가 빕니다.",
+        role: "준비된 후보가 하나도 없으면 그 발행 기회가 빈다.",
       },
       {
         id: "warp-divergence-reconvergence",
-        role: "조건이 갈리면 서로 다른 경로의 명령을 해당 lane들로 실행합니다.",
+        role: "조건이 갈리면 경로마다 해당 명령에 참여할 레인을 고른다.",
       },
     ],
     conceptExplanations: [
@@ -177192,83 +177192,83 @@ export const ARTICLE_LEARNING: Readonly<
         id: "cuda-programming-model-hardware-mapping",
         sectionId: "sm-structure",
         intuition:
-          "프로그램은 일을 묶고 하드웨어가 실제 실행 위치와 순서를 정합니다.",
+          "프로그램은 일을 묶고 하드웨어는 실제로 어디서 어떤 순서로 실행할지 정한다.",
         workedExample:
-          "256-thread block은8 warps입니다. 사례의 네 warp는 배치 뒤 한 scheduler가 맡은 일을 확대해 본 모형입니다.",
+          "스레드 256개짜리 블록은 워프 8개로 나뉜다. 사례의 네 워프는 배치가 끝난 뒤 스케줄러 하나가 맡은 일을 보여 준다.",
         boundary:
-          "특정 SM·subpartition 배정과 warp 간 진전 순서를 프로그램의 약속으로 사용하지 않습니다.",
+          "특정 SM과 그 안의 구역에 배정된다거나 워프가 정해진 순서로 진행한다고 가정하지 않는다.",
       },
       {
         id: "sm-subpartition-warp-scheduler",
         sectionId: "sm-structure",
         intuition:
-          "각 scheduler가 자기 warp 가운데 낼 수 있는 명령을 고릅니다.",
+          "각 스케줄러는 자신이 맡은 워프 중 다음 명령을 낼 수 있는 워프를 고른다.",
         workedExample:
-          "H100 SXM5의132 SM과 SM당4scheduler, scheduler당1명령/clock 모형의 상한은528 warp instruction/clock입니다.",
+          "H100 SXM5는 SM이 132개이고 SM마다 스케줄러가 네 개다. 각각 클록당 명령 하나를 낸다면 상한은 클록당 워프 명령 528개다.",
         boundary:
-          "해당 구성의 발행 모형이며 실제 활성 lane·명령별 실행 처리량·다른 SKU나 세대와 구분합니다.",
+          "이 구성의 발행 상한은 실제로 참여하는 레인 수나 명령별 처리량과 다르다. 다른 모델이나 세대에는 별도로 계산한다.",
       },
       {
         id: "warp-instruction-issue-dispatch",
         sectionId: "issue-scoreboard",
-        intuition: "명령을 선택해 내보내고 해당 실행 경로로 보냅니다.",
+        intuition: "선택한 워프의 명령을 발행하고 해당 실행 경로로 보낸다.",
         workedExample:
-          "Clock5에는 A 하나가 후보라 그 명령을 발행합니다. Clock6에는 후보가 없어 아무것도 내지 않습니다.",
+          "클록 5에는 후보가 A 하나라서 A의 명령을 발행한다. 6에는 후보가 없어 아무것도 발행하지 않는다.",
         boundary:
-          "Math pipe throttle은 실행 pipe의 가용성을 기다리는 상태이며 일반적인 발행 이후 대기열의 길이가 아닙니다.",
+          "math pipe throttle은 실행 경로에 여유가 생기기를 기다리는 상태다. 발행 후 대기열의 길이와는 다르다.",
       },
       {
         id: "warp-scoreboard-ready-stalled",
         sectionId: "issue-scoreboard",
         intuition:
-          "필요한 결과가 아직 준비되지 않았으면 그것을 읽는 명령이 기다립니다.",
+          "필요한 값이 아직 준비되지 않으면 그 값을 읽을 명령이 기다린다.",
         workedExample:
-          "Clock6의 준비 시점은A9·B10·C7·D8이라 active4·eligible0·issued0입니다. B의 첫 지연4이면 B가6에 준비됩니다.",
+          "클록 6에 보면 A, B, C, D의 결과는 각각 9, 10, 7, 8에 온다. 활성 워프는 4개이고 발행 후보와 발행 워프는 각각 0개다. B의 첫 지연을 4로 바꾸면 6에 B가 준비된다.",
         boundary:
-          "후보에는 해독·입력 의존 해소·실행 장치 가용성 세 조건이 필요합니다. Scoreboard clearing 하나로 충분하지 않습니다.",
+          "후보가 되려면 명령을 해석했고 입력이 모두 준비됐으며 실행 장치를 쓸 수 있어야 한다. 스코어보드에서 대기 표시가 지워져도 다른 조건이 남는다.",
       },
       {
         id: "instruction-dependency-chain-latency",
         sectionId: "latency-hiding",
-        intuition: "같은 결과를 이어받는 계산은 결과가 준비되어야 시작합니다.",
+        intuition: "앞선 계산의 결과를 이어받는 계산은 그 값이 도착해야 시작할 수 있다.",
         workedExample:
-          "모형에서clock1의A 결과가5에, clock2의B 결과가10에 준비됩니다. B의 첫 지연을4로 바꾸면6에 준비됩니다.",
+          "모형에서 클록 1에 발행한 A의 결과는 5에, 클록 2에 발행한 B의 결과는 10에 온다. B의 첫 지연을 4로 줄이면 6에 온다.",
         boundary:
-          "4·8은 본문 모형입니다. 공식 CC7.x 산술4 clock 설명을 모든 H100 명령의 실측으로 쓰지 않습니다.",
+          "지연 4와 8은 예시다. CC 7.x의 산술 지연 4클록을 H100의 모든 명령에서 측정한 값으로 볼 수 없다.",
       },
       {
         id: "tlp-ilp-mlp-latency-hiding",
         sectionId: "latency-hiding",
-        intuition: "기다리는 동안 독립된 다른 일을 유지해 발행을 이어 갑니다.",
+        intuition: "기다리는 동안 독립적인 다른 일을 진행해 명령을 계속 내보낸다.",
         workedExample:
-          "L4·r1이면 평균4개 진행 중인 일이 필요합니다. 독립 일1개씩인 warp4개 또는2개씩인 warp2개가 모형 하한입니다.",
+          "지연 L = 4, 발행률 r = 1이면 평균 네 개의 일이 진행 중이어야 한다. 워프마다 독립된 일이 하나면 워프 네 개, 두 개면 워프 두 개가 하한이다.",
         boundary:
-          "이는 resident 독립 작업 용량의 하한이며 매 순간 eligible4개를 요구하지 않습니다. 큐·대역폭·자원과 변동 지연도 확인합니다.",
+          "이 하한은 독립적인 일을 담아 둘 워프 수다. 매 순간 후보 네 개가 필요하다는 뜻은 아니다. 요청 대기열과 대역폭, 자원 한도와 지연 변화도 살핀다.",
       },
       {
         id: "gpu-issue-pipeline-bubble",
         sectionId: "memory-and-bubbles",
-        intuition: "준비된 후보가 없으면 이번 발행 기회가 빕니다.",
+        intuition: "준비된 후보가 하나도 없으면 그 발행 기회가 빈다.",
         workedExample:
-          "사례의6 clock은5회 발행·1회 빈 자리입니다. 1000 clock 중600발행인 단일slot 모형이면60%사용·40%빈 비율입니다.",
+          "여섯 클록 중 다섯 번 발행하고 한 번 쉰다. 별도의 단일 슬롯 모형에서 1,000클록 중 600번 발행하면 사용률은 60%이고 빈 비율은 40%다.",
         boundary:
-          "모든 실제 미발행이 자동으로 No Eligible인 것은 아닙니다. 지표 분모와 원인을 확인하며 분산추론 stage의 bubble과 구분합니다.",
+          "실측에서는 발행하지 못한 모든 경우를 후보 없음(No Eligible)으로 단정할 수 없다. 지표의 분모와 원인을 확인하고 분산 추론 단계의 빈 시간과 구별한다.",
       },
       {
         id: "warp-divergence-reconvergence",
         sectionId: "divergence",
         intuition:
-          "조건이 갈리면 서로 다른 경로의 명령을 해당 lane들로 실행합니다.",
+          "조건이 갈리면 경로마다 해당 명령에 참여할 레인을 고른다.",
         workedExample:
-          "16/16 lane의10/10명령은20 slots·50%, 1/31 lane의30/10명령은40 slots·26.5625%입니다.",
+          "레인 16개씩 두 경로에서 각각 명령 10개를 실행하면 슬롯 20개를 쓰고 레인 이용률은 50%다. 레인 하나가 30개, 31개가 10개씩 실행하면 슬롯 40개에 이용률은 26.5625%다.",
         boundary:
-          "분기·재합류 비용을 생략한 모형입니다.10명령 직선 경로 대비4배slot을 시간4배로 확정하지 않습니다. ITS가 모든 교착과 동기화 오류를 없애지 않습니다.",
+          "분기와 재합류 비용을 뺀 모형이다. 명령 10개짜리 단일 경로보다 슬롯이 네 배 들어도 시간까지 네 배라고 단정할 수 없다. 독립 스레드 스케줄링(ITS)이 모든 교착과 동기화 오류를 없애지는 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "01 배치",
-        relation: "프로그램의 묶음과 실제 scheduler 배치를 구분합니다.",
+        relation: "프로그램이 묶은 일과 스케줄러가 실제로 맡은 일을 구별한다.",
         concepts: [
           "cuda-programming-model-hardware-mapping",
           "sm-subpartition-warp-scheduler",
@@ -177276,7 +177276,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 후보와 발행",
-        relation: "세 조건을 확인하고 준비된 warp의 명령을 선택합니다.",
+        relation: "세 가지 준비 조건을 확인하고 발행할 워프의 명령을 고른다.",
         concepts: [
           "warp-instruction-issue-dispatch",
           "warp-scoreboard-ready-stalled",
@@ -177284,7 +177284,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 독립된 일",
-        relation: "기다림을 겹치는 모형과 빈 slot·실제 병목을 구분합니다.",
+        relation: "독립 작업을 겹치는 모형의 빈 슬롯과 실제 병목을 구별한다.",
         concepts: [
           "instruction-dependency-chain-latency",
           "tlp-ilp-mlp-latency-hiding",
@@ -177293,7 +177293,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "04 활성 lane",
-        relation: "갈라진 경로의 slot 비용과 동기화 규칙을 확인합니다.",
+        relation: "갈라진 경로를 실행하는 데 드는 슬롯과 동기화 규칙을 살핀다.",
         concepts: ["warp-divergence-reconvergence"],
       },
     ],
@@ -177301,12 +177301,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "CUDA programming model이 정하는 것과 하드웨어가 배치·선택하는 것을 구별할 수 있나요?",
+          "CUDA 프로그램이 정하는 일과 하드웨어가 배치하고 선택하는 일은 어떻게 다를까?",
         answerChecklist: [
-          "Kernel·grid·block·thread로 작업을 구성합니다.",
-          "Block이 실행될 SM과 warp의 배정·발행 순서를 특정하게 약속하지 않습니다.",
-          "256-thread block은8 warps입니다.",
-          "특정 배치나 동시 진전에 의존하지 않습니다.",
+          "프로그램은 커널과 그리드, 블록과 스레드로 작업을 구성한다.",
+          "어느 SM이 블록을 맡을지, 워프가 어느 스케줄러에 배정돼 어떤 순서로 명령을 낼지는 보장되지 않는다.",
+          "스레드 256개짜리 블록은 워프 8개가 된다.",
+          "특정한 배치나 동시 진행을 가정하지 않는다.",
         ],
         requiredConcepts: ["cuda-programming-model-hardware-mapping"],
         sectionId: "sm-structure",
@@ -177314,12 +177314,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "H100 SXM5의 발행 모형에서 SM 하나와 전체 chip의 clock당 상한을 계산할 수 있나요?",
+          "H100 SXM5의 발행 모형에서 SM 하나와 칩 전체는 클록마다 워프 명령을 최대 몇 개 낼 수 있을까?",
         answerChecklist: [
-          "SM당 scheduler4개입니다.",
-          "Scheduler당1 warp instruction/clock인 모형입니다.",
-          "SM당4개,132 SM이면528개/clock입니다.",
-          "명령별 실행 처리량·활성 lane과 실제 측정치가 아닙니다.",
+          "SM마다 스케줄러가 네 개 있다.",
+          "스케줄러 하나가 클록마다 워프 명령 하나를 낸다고 가정한다.",
+          "SM 하나는 최대 4개, 132개는 최대 528개를 한 클록에 낸다.",
+          "발행 상한과 명령별 처리량, 활성 레인 수, 실측 결과는 구별한다.",
         ],
         requiredConcepts: ["sm-subpartition-warp-scheduler"],
         sectionId: "sm-structure",
@@ -177327,12 +177327,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Clock6의 네 warp와 후보 조건을 scoreboard 및 다른 준비 조건으로 설명할 수 있나요?",
+          "클록 6에 스코어보드와 나머지 준비 조건을 확인하면 네 워프 중 누가 후보가 될까?",
         answerChecklist: [
-          "다음 결과의 준비는A9·B10·C7·D8입니다.",
-          "Clock6에는 active4·eligible0·issued0입니다.",
-          "입력 의존 해소 외에 명령 해독과 실행 pipe 가용성도 필요합니다.",
-          "B의 첫 지연4이면6에 준비되어 eligible1·issued1입니다.",
+          "다음 결과는 A가 9, B가 10, C가 7, D가 8에 받는다.",
+          "클록 6의 활성 워프는 4개, 발행 후보와 발행한 워프는 각각 0개다.",
+          "입력이 준비돼도 명령 해석이 끝나고 실행 경로에 여유가 있어야 한다.",
+          "B의 첫 지연이 4라면 6에 B가 준비돼 발행 후보와 발행한 워프가 하나씩 생긴다.",
         ],
         requiredConcepts: ["warp-scoreboard-ready-stalled"],
         sectionId: "issue-scoreboard",
@@ -177340,12 +177340,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Issue·dispatch의 역할과 math pipe throttle의 의미를 구별할 수 있나요?",
+          "발행과 디스패치는 각각 어느 단계이고 math pipe throttle은 무엇을 기다리는 상태일까?",
         answerChecklist: [
-          "Scheduler가 후보를 선택해 명령을 내보냅니다.",
-          "선택 명령은 해당 execution pipe로 전달됩니다.",
-          "Math pipe throttle은 execution pipe가 사용 가능하기를 기다리는 상태입니다.",
-          "일반적인 발행 뒤 대기열 또는 완료 시간과 동일하지 않습니다.",
+          "스케줄러가 후보를 골라 명령을 내보내는 동작이 발행이다.",
+          "선택한 명령을 해당 실행 경로로 보내는 동작이 디스패치다.",
+          "math pipe throttle은 해당 실행 경로가 명령을 받을 수 있을 때까지 기다리는 상태다.",
+          "발행 뒤의 대기열이나 명령의 완료 시점과는 구별한다.",
         ],
         requiredConcepts: ["warp-instruction-issue-dispatch"],
         sectionId: "profiler-states",
@@ -177353,12 +177353,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "지연4·발행률1의 모형에서 독립 일1개와2개인 warp가 각각 얼마나 필요한가요?",
+          "지연이 4클록이고 발행률이 클록당 1일 때 워프마다 독립된 일을 하나 또는 두 개씩 맡기면 최소 몇 워프가 필요할까?",
         answerChecklist: [
-          "평균 진행 중인 일4개입니다.",
-          "Warp당1개면4 warps,2개면2 warps라는 하한입니다.",
-          "네 scheduler가 각각 첫 조건이면SM당16 active warps입니다.",
-          "한 시점의 eligible 개수와 다르며 공식4 clock은CC7.x 조건입니다.",
+          "평균 네 개의 일이 진행 중이어야 한다.",
+          "워프마다 하나씩 맡기면 최소 네 워프, 두 개씩 맡기면 최소 두 워프가 필요하다.",
+          "스케줄러 네 개가 각각 첫 조건을 따르면 SM당 활성 워프는 16개다.",
+          "이 값은 한 시점의 후보 수와 다르다. 문서의 지연 4클록은 CC 7.x의 조건이다.",
         ],
         requiredConcepts: [
           "tlp-ilp-mlp-latency-hiding",
@@ -177369,12 +177369,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Lane16·16이10명령씩 다른 경로로 갈 때 slot 수와 이용 비율을 계산할 수 있나요?",
+          "레인이 16개씩 갈라져 두 경로에서 각각 명령 10개를 실행하면 발행 슬롯과 레인 이용률은 얼마일까?",
         answerChecklist: [
-          "분기·재합류 비용을 제외한 경로 모형입니다.",
-          "경로의slot은10+10=20입니다.",
-          "유효lane명령은16×10+16×10=320입니다.",
-          "가능한32×20=640자리의50%입니다.",
+          "분기와 재합류 비용은 계산에서 뺀다.",
+          "두 경로에 쓰는 슬롯은 10 + 10 = 20개다.",
+          "레인별 유효 명령은 16 × 10 + 16 × 10 = 320개다.",
+          "가능한 32 × 20 = 640자리의 50%다.",
         ],
         requiredConcepts: ["warp-divergence-reconvergence"],
         sectionId: "divergence",
@@ -177382,24 +177382,24 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "지연500 clock·발행률1 warp-load/clock·resident16인 모형의 독립 읽기 요구를 계산하고 한계를 설명할 수 있나요?",
+          "읽기 지연이 500클록이고 클록마다 워프 읽기 명령 하나를 내며 워프 16개가 머물 때 독립적인 읽기 요청이 얼마나 필요할까? 이 계산에는 어떤 한계가 있을까?",
         answerChecklist: [
-          "평균500개 진행 중인 warp-load가 필요합니다.",
-          "500/16=31.25이며 각 warp에 같은 정수 용량을 둔 모형에서는32개씩 수용할 여지가 필요합니다. 모든 warp의 실제 순간 진행량이32라는 뜻은 아닙니다.",
-          "Lane 주소나 sector 수와 다른 단위입니다.",
-          "MLP의 필요량 모형이며 실제 요청 큐·대역폭·자원이 허용한다는 보장이 아닙니다.",
+          "평균 500개의 워프 읽기 명령이 진행 중이어야 한다.",
+          "워프당 평균은 500 ÷ 16 = 31.25개다. 각 워프의 용량을 같은 정수로 정하면 32자리씩 필요하다. 실제로 매 순간 32개씩 진행한다는 뜻은 아니다.",
+          "요청 하나는 워프의 읽기 명령이다. 레인별 주소와 섹터는 따로 센다.",
+          "메모리 수준 병렬성(MLP)이 얼마나 필요한지 구한 값이다. 실제 대기열과 대역폭, 장치 자원이 이를 허용하는지는 따로 확인한다.",
         ],
         requiredConcepts: ["tlp-ilp-mlp-latency-hiding"],
         sectionId: "memory-and-bubbles",
       },
       {
         level: "advanced",
-        question: "Not selected와 낮은 eligible을 보고 원인을 어떻게 좁히나요?",
+        question: "미선택 비율이 높거나 발행 후보가 적으면 원인을 어떻게 좁힐까?",
         answerChecklist: [
-          "Not selected는 후보였지만 다른 warp가 선택된 상태입니다.",
-          "높은 비율만으로 모든 구간의 후보가 충분하다고 확정하지 않습니다.",
-          "낮은 eligible이면 의존·barrier·명령 공급·pipe 가용성을 확인합니다.",
-          "Issue 사용률과 지표의 분모를 본 뒤 확인한 원인에 맞춰 변경하고 시간을 비교합니다.",
+          "not selected는 후보였지만 다른 워프가 선택됐다는 뜻이다.",
+          "이 비율이 높아도 모든 구간에서 후보가 충분하다고 단정할 수 없다.",
+          "후보가 적다면 입력 대기와 동기화, 명령 공급과 실행 경로의 여유를 확인한다.",
+          "발행 사용률과 지표의 분모를 살핀다. 확인한 원인에 맞춰 조건을 바꾸고 실행 시간을 비교한다.",
         ],
         requiredConcepts: [
           "gpu-issue-pipeline-bubble",
@@ -177410,13 +177410,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "13·14절을 함께 보며 lane1개가30명령,31개가10명령을 수행할 때 비용과 independent thread scheduling의 범위를 설명할 수 있나요?",
+          "13절과 14절의 예에서 레인 하나가 명령 30개, 31개가 10개씩 실행하면 어떤 비용이 들까? 독립 스레드 스케줄링은 어디까지 보장할까?",
         answerChecklist: [
-          "Slot40개·유효lane명령340개입니다.",
-          "340/(32×40)=26.5625%입니다.",
-          "10명령 직선 경로 대비4배slot이지만 시간배율은 확정할 수 없습니다.",
-          "ITS는 진행의 유연성을 주며 모든 교착을 없애지 않습니다.",
-          "14절의 통신·sync 참여 mask와 대응 호출 규칙을 확인합니다.",
+          "발행 슬롯은 40개, 레인별 유효 명령은 340개다.",
+          "이용률은 340 ÷ (32 × 40) = 26.5625%다.",
+          "명령 10개인 단일 경로보다 슬롯을 네 배 써도 시간까지 네 배라고 단정할 수 없다.",
+          "독립 스레드 스케줄링은 각 스레드가 유연하게 진행하도록 한다. 모든 교착을 없애지는 않는다.",
+          "14절에서 통신과 동기화에 필요한 참여 마스크와 대응 호출 규칙을 확인한다.",
         ],
         requiredConcepts: ["warp-divergence-reconvergence"],
         sectionId: "divergence",
@@ -177424,12 +177424,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Resident16인데 eligible 평균이1개 미만이면 무엇을 확인해야 하나요?",
+          "배치된 워프가 16개인데 발행 후보가 평균 한 개 미만이라면 무엇부터 살펴야 할까?",
         answerChecklist: [
-          "배치 수와 후보 수를 구별합니다.",
-          "관찰만으로 모두 같은 long scoreboard라고 단정하지 않습니다.",
-          "소비 명령의 의존·barrier·명령 해독·실행 pipe를 나눠 봅니다.",
-          "실제 stall 원인에 맞춰 독립성·cache·coalescing·자원 점유를 비교합니다.",
+          "배치된 워프 수와 발행 후보 수를 구별한다.",
+          "이 수치만으로 모두 같은 long scoreboard를 기다린다고 볼 수 없다.",
+          "값을 기다리는 명령의 의존 관계와 동기화 지점, 명령 해석과 실행 경로를 나눠 살핀다.",
+          "실제 대기 원인에 맞춰 독립 작업과 캐시, 요청 묶기와 자원 점유를 비교한다.",
         ],
         requiredConcepts: [
           "warp-scoreboard-ready-stalled",
@@ -177445,15 +177445,15 @@ export const ARTICLE_LEARNING: Readonly<
           "NVIDIA CUDA C++ Programming Guide 12.8.1 · SIMT Architecture, Hardware Multithreading, Multiprocessor Level",
         href: "https://docs.nvidia.com/cuda/archive/12.8.1/cuda-c-programming-guide/index.html",
         problem:
-          "Warp 가 어떤 단위로 실행되고 divergence 와 latency 가 어떻게 처리되는지를 프로그래머가 알 수 있는 공식 서술이 필요합니다.",
+          "워프의 실행 단위와 경로 분기, 명령 간 의존 지연을 설명하는 공식 자료다.",
         contribution:
-          "32-thread SIMT와 경로 분기, CC7.x 산술4 clock·최대처리량·독립성 조건, __syncwarp와*_sync의 참여 규칙을 제공합니다.",
+          "스레드 32개의 SIMT와 분기, CC 7.x에서 산술 지연 4클록과 최대 처리량을 연결하는 독립성 조건, __syncwarp와 *_sync의 참여 규칙을 다룬다.",
         assumptions:
-          "CUDA Toolkit 12.8.1 문서이며 latency 수치는 compute capability 7.x 에 대한 서술입니다.",
+          "CUDA Toolkit 12.8.1 문서를 따르며 지연 수치는 연산 능력 등급 7.x에 한정한다.",
         evidenceScope:
-          "공식 문서의 실행 모델 semantics 이며 특정 kernel 의 측정치는 아닙니다.",
+          "실행 모델의 공식 규칙을 다룬다. 특정 커널의 실측값은 포함하지 않는다.",
         notClaim:
-          "선택 정책·모든 H100 명령의 지연·모든 spinlock의 진행을 보장하지 않습니다.",
+          "스케줄러의 선택 정책이나 H100의 모든 명령의 지연, 모든 스핀록의 진행을 보장하지 않는다.",
         sectionId: "paper-cuda-simt-multithreading",
       },
       {
@@ -177461,30 +177461,30 @@ export const ARTICLE_LEARNING: Readonly<
           "NVIDIA Nsight Compute Profiling Guide · Scheduler Statistics, Warp State Statistics",
         href: "https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html",
         problem:
-          "Warp 가 issue 되지 못한 clock 의 원인을 종류별로 구분해 읽을 방법이 필요합니다.",
+          "워프가 명령을 내지 못한 클록의 원인을 종류별로 구별하는 방법을 다룬다.",
         contribution:
-          "Resident·eligible·issued와 명령해독·입력의존·실행pipe 조건, scoreboard·not selected·pipe throttle의 정의를 제공합니다.",
+          "배치와 발행 후보, 발행 상태를 구별한다. 명령 해석과 입력 준비, 실행 경로의 조건 및 스코어보드 대기와 미선택, 실행 경로 대기를 정의한다.",
         assumptions:
-          "2026-10-04 확인한 현행 문서와 target별 metric 정의를 구별합니다.",
+          "2026년 10월 4일 확인한 문서와 대상 장치별 지표 정의를 구별한다.",
         evidenceScope:
-          "Profiler 의 metric semantics 이며 sampling 비율은 인과의 증명이 아닙니다.",
+          "프로파일러의 지표가 뜻하는 바를 설명한다. 표본의 비율만으로 인과 관계를 증명할 수 없다.",
         notClaim:
-          "Stall 표본은 latency clock이나 개선 가능한 시간의 직접 측정치가 아닙니다.",
+          "대기 표본은 지연 클록 수나 단축 가능한 시간을 직접 측정한 값이 아니다.",
         sectionId: "paper-nsight-compute-scheduler",
       },
       {
         title: "NVIDIA Hopper Architecture In-Depth",
         href: "https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/",
         problem:
-          "이 글의 issue 상한 계산에 쓸 H100 의 SM 수와 SM 내부 구성을 확인해야 합니다.",
+          "발행 상한을 구하는 데 필요한 H100의 SM 수와 내부 구성을 확인한다.",
         contribution:
-          "H100 SXM5의132 SM과 SM당4scheduler 구성을528 warp instruction/clock 발행 모형에 적용합니다.",
+          "H100 SXM5의 SM 132개와 SM당 스케줄러 네 개를 적용해 클록당 워프 명령 528개라는 발행 상한을 구한다.",
         assumptions:
-          "발표된 H100 SXM5 구성 기준이며 다른 SKU 는 SM 수가 다릅니다.",
+          "공개된 H100 SXM5 구성을 따른다. 다른 모델은 SM 수가 다르다.",
         evidenceScope:
-          "NVIDIA 자기보고 architecture 설명이며 peak 수치는 조건에 묶입니다.",
+          "NVIDIA가 자사 제품의 구조를 설명한 자료이며 최고 수치는 명시한 조건에 따라 달라진다.",
         notClaim:
-          "제품구성의 발행 모형은 실제 kernel의 속도와 다르며 다른SKU·세대의 보편값이 아닙니다.",
+          "특정 구성의 발행 상한은 실제 커널 속도나 다른 세대와 모델에 공통인 값으로 쓸 수 없다.",
         sectionId: "paper-hopper-sm-diagram",
       },
     ],
@@ -178078,75 +178078,75 @@ export const ARTICLE_LEARNING: Readonly<
   "gpu/gpu-memory-hierarchy-and-roofline": {
     entryLevel: false,
     entryNote:
-      "64개 원소를 더하는 같은 사례로 입력 512B와 출력 256B를 추적합니다. 본문의 시간과 처리량 상한은 가정한 계산이며 실제 측정값과 구분합니다.",
+      "같은 64번의 덧셈에서 입력 512바이트와 출력 256바이트를 따라간다. 본문에서 계산한 시간과 처리량의 상한은 가정한 값이며 실제 측정값은 따로 확인한다.",
     coreIdea:
-      "이 글은 64개 덧셈에 필요한 768바이트를 유지한 채 저장 계층과 접근 간격, 시간당 처리량을 차례로 계산합니다. 계산한 상한과 측정한 성능을 비교합니다. 상한 아래에 있다는 사실만으로 원인을 확정하지는 않습니다.",
+      "덧셈 64번에 필요한 768바이트가 어디를 지나는지 따라가 보자. 주소 사이의 간격을 바꿔 보고 계산과 전송이 각각 처리량을 얼마나 제한하는지 구한다. 실제 측정값이 두 상한보다 낮아도 원인을 알려면 더 살펴야 한다.",
     assumedKnowledge: [
       {
         id: "gpu-memory-traffic-hierarchy",
-        role: "Register부터 HBM까지의 scope와 traffic 경로를 출발점으로 삼습니다.",
+        role: "레지스터부터 HBM까지 각 저장소를 누가 쓰고 얼마나 많은 데이터가 오가는지 살핀다.",
       },
       {
         id: "gpu-roofline-peak-achieved",
-        role: "Roofline의 peak/achieved 분리를 재사용하고 이 글은 bound 부류만 얹습니다.",
+        role: "루프라인의 상한과 실제 측정값을 구별한 뒤 무엇이 성능을 제한하는지 살핀다.",
       },
       {
         id: "gpu-latency-hiding-occupancy",
-        role: "Resident warp 수의 resource 한도를 latency-bound 처방의 손잡이로 씁니다.",
+        role: "지연이 병목일 때 더 배치할 수 있는 워프 수를 자원별 한도로 구한다.",
       },
       {
         id: "cuda-warp-simt",
-        role: "Warp 32개 lane이 한 instruction으로 주소 32개를 낸다는 단위를 가져옵니다.",
+        role: "한 워프의 레인 32개가 명령 하나로 주소를 32개까지 요청할 수 있다.",
       },
       {
         id: "cuda-global-coalescing",
-        role: "Transaction 수를 줄이는 접근 설계는 재사용하고 이 글은 세는 규칙만 다룹니다.",
+        role: "전송 횟수를 줄이는 접근 방식에서 출발해 이번에는 요청이 걸친 조각을 센다.",
       },
       {
         id: "cuda-shared-scratchpad",
-        role: "L1과 용량을 나누는 shared memory의 역할을 가져옵니다.",
+        role: "L1과 용량을 나눠 쓰는 공유 메모리의 역할을 살핀다.",
       },
       {
         id: "little-law-stable-system",
-        role: "In-flight byte = bandwidth × latency의 근거로만 씁니다.",
+        role: "평균적으로 진행 중인 데이터양이 대역폭과 평균 지연의 곱이라는 관계를 쓴다.",
       },
       {
         id: "tlp-ilp-mlp-latency-hiding",
-        role: "MLP가 in-flight byte를 채우는 수단이라는 연결에만 씁니다.",
+        role: "메모리 수준 병렬성(MLP)을 높이면 독립적인 요청을 겹쳐 처리 중인 데이터양을 늘릴 수 있다.",
       },
       {
         id: "warp-scoreboard-ready-stalled",
-        role: "Eligible warp와 long scoreboard stall을 latency-bound의 증거로 읽습니다.",
+        role: "발행 가능한 워프 수와 long scoreboard 대기를 보고 접근 지연이 병목인지 살핀다.",
       },
     ],
     introducedHere: [
       {
         id: "gpu-cache-levels-l1-l2",
-        role: "같은 768바이트 요청이 SM 단위 L1과 GPU 전체 L2 중 어디서 다시 쓰일 수 있는지 공유 범위로 구분합니다.",
+        role: "같은 768바이트의 데이터를 SM 단위의 L1과 GPU 전체의 L2 중 어디에서 재사용할 수 있는지 구별한다.",
       },
       {
         id: "cuda-local-constant-memory-space",
-        role: "local·constant라는 이름이 저장 위치나 속도를 뜻하지 않고 주소 공간의 접근 규칙을 뜻한다는 점을 구분합니다.",
+        role: "로컬 메모리와 상수 메모리라는 이름은 주소 공간의 접근 규칙을 가리킨다. 저장 위치와 속도는 별도로 살핀다.",
       },
       {
         id: "gpu-memory-transaction-sector",
-        role: "768바이트 요청을 32바이트 sector 수로 세어 병합된 접근과 흩어진 접근의 전송량 차이를 계산합니다.",
+        role: "768바이트 요청 중 첫 워프의 읽기가 32바이트 섹터 몇 개에 걸치는지 세어 주소가 모이거나 흩어질 때의 차이를 계산한다.",
       },
       {
         id: "gpu-memory-latency-bandwidth",
-        role: "왕복 500 ns에서 1 TB/s를 유지하려면 500 KB가 동시에 진행 중이어야 한다는 지연·처리량 관계를 세웁니다.",
+        role: "평균 왕복 시간이 500 ns일 때 1 TB/s를 유지하려면 평균 500 KB가 처리 중이어야 한다.",
       },
       {
         id: "gpu-execution-pipe-utilization",
-        role: "roofline 선 아래의 측정점을 보고 실제로 바빴던 실행 pipe와 놀았던 pipe를 profiler로 가려냅니다.",
+        role: "측정값이 루프라인 아래에 있으면 프로파일러로 어떤 실행 경로가 바빴고 어떤 경로가 쉬었는지 살핀다.",
       },
       {
         id: "compute-memory-bound-kernel",
-        role: "768바이트를 1μs에 처리한 유효 대역폭과 연산량을 계산·메모리 상한에 놓아 어느 쪽이 먼저 막는지 판정합니다.",
+        role: "768바이트를 1 μs에 처리한 유효 대역폭과 연산량을 계산하고 어느 상한에 먼저 닿는지 살핀다.",
       },
       {
         id: "latency-launch-bound-kernel",
-        role: "64개처럼 작은 일에서는 계산·메모리 상한보다 launch와 동기화 지연이 전체 시간을 정한다는 경우를 구분합니다.",
+        role: "원소 64개처럼 작은 작업에서는 커널 호출과 동기화에 걸리는 시간이 전체 시간을 좌우할 수 있다.",
       },
     ],
     conceptExplanations: [
@@ -178154,180 +178154,192 @@ export const ARTICLE_LEARNING: Readonly<
         id: "gpu-cache-levels-l1-l2",
         sectionId: "names",
         intuition:
-          "Thread의 계산 값을 두는 곳은 register입니다. Block이 직접 공유하는 공간은 shared memory이고, 자동으로 최근 데이터를 보관하는 cache는 L1·L2처럼 계층 이름을 갖습니다. NVIDIA에서는 L1이 SM 단위이고 L2가 더 넓은 범위의 요청을 받습니다. 정확한 크기와 경로는 GPU 세대에 따릅니다.",
+          "스레드의 계산값은 레지스터(register)에 둔다. 블록이 직접 관리하며 함께 쓰는 공간은 공유 메모리(shared memory)다. 캐시(cache)에는 L1과 L2 같은 계층이 있다. NVIDIA GPU에서 L1은 SM 단위로 두고 L2는 더 넓은 범위의 요청을 받는다. 용량과 경로는 GPU 세대마다 다르다.",
         workedExample:
-          "64개 덧셈의 유효 연산 강도는 64/768=1/12 FLOP/B입니다. 측정 경계의 실제 전송량도 768바이트라고 가정합니다. 이때 1 TB/s×1/12=약 83.3 GFLOP/s가 이동에 의한 상한입니다. 계산 상한 1 TFLOP/s보다 낮으므로 이상적인 정상 상태에서는 이동이 먼저 제한합니다.",
+          "덧셈 64번의 연산량은 64 FLOP이고 읽고 쓰는 유효 데이터는 768바이트다. 이만큼이 실제로 DRAM을 오간다고 가정한다. 연산 집약도는 64 FLOP ÷ 768바이트 = 1/12 FLOP/B다. 대역폭 1 TB/s에 이 값을 곱한 83.3 GFLOP/s가 전송 속도에 따른 상한이다. 연산 상한 1 TFLOP/s보다 낮아 이상적인 정상 상태에서는 전송이 먼저 한계에 닿는다.",
         boundary:
-          "작은 kernel1000개를 순차 제출하고 각각의 추가 launch 비용이 4 μs라면 시작 비용만 4 ms입니다(가정). 이 경우 요청 byte를 조금 줄이는 것보다 launch 수를 줄이는 실험이 유용할 수 있습니다. 다만 fusion은 register와 shared memory를 늘릴 수 있습니다. Spill이나 상주 자원 감소도 생길 수 있으므로 전체 시간을 다시 잽니다.",
+          "작은 커널 1,000개를 순서대로 호출하고 한 번에 4 μs가 더 든다고 하자. 호출 비용만 4 ms다. 이때는 호출 횟수를 줄여 보는 실험이 유용할 수 있다. 다만 커널을 합치면 레지스터와 공유 메모리를 더 써서 스필이 생기거나 함께 머무는 워프가 줄 수 있다. 바꾼 뒤 전체 실행 시간을 다시 잰다.",
       },
       {
         id: "cuda-local-constant-memory-space",
         sectionId: "names",
         intuition:
-          "CUDA local memory는 thread 전용 주소 공간입니다. Register에서 넘친 spill이나 동적 배열이 여기에 놓일 수 있고 실제 장치 메모리를 cache해서 접근합니다. 이름의 local이 낮은 지연을 보장하지 않습니다. Constant memory는 읽기 전용 주소 공간이며 한 warp가 같은 주소를 읽으면 broadcast할 수 있지만 서로 다른 주소는 요청이 분리됩니다.",
+          "CUDA 로컬 메모리(local memory)에는 레지스터에서 밀려난 값이나 동적으로 접근하는 배열이 놓일 수 있다. 장치 메모리에 있는 값을 캐시를 통해 읽고 쓴다. 스레드 전용이라도 접근이 항상 빠른 것은 아니다. 상수 메모리(constant memory)에서는 한 워프가 같은 주소를 읽을 때 값을 한 번에 전달할 수 있다. 주소가 다르면 요청이 나뉜다.",
         workedExample:
-          "같은 계산을 시간으로 보면 64÷10¹² =0.064 ns 의 계산 물량과 768÷10¹² =0.768 ns의 이동 물량을 비교합니다. 더 큰 0.768 ns는 포화된 장치의 처리량 모델입니다. 64개만 제출한 실제 kernel이 그 시간에 완료된다는 예측은 아닙니다. 요청 시작과 메모리 응답을 기다리는 시간이 남습니다.",
+          "시간으로 바꿔 보면 계산에는 64 ÷ 10¹²초 = 0.064 ns, 전송에는 768 ÷ 10¹²초 = 0.768 ns에 해당하는 물량이다. 둘 중 긴 0.768 ns는 작업이 충분해 장치가 계속 최대 속도를 낼 때의 처리량을 시간으로 나타낸 값이다. 실제 커널에 작업 64개만 보내면 요청을 시작하고 메모리가 응답하기까지 기다리는 시간도 든다.",
         boundary:
-          "다음 주소가 이전 읽기 값에 달려 있으면 넓은 메모리 통로도 놀 수 있습니다. 이때 독립 작업을 늘리거나 의존 경로를 바꾸는 실험을 합니다. 반대로 이미 대역폭을 채웠다면 작업 수를 더 늘리는 것만으로 바이트당 시간이 줄지 않습니다.",
+          "다음 주소를 정하려면 앞에서 읽은 값이 필요할 때가 있다. 이 경우에는 메모리 대역폭이 넓어도 다음 요청을 보낼 수 없다. 독립적인 작업을 늘리거나 의존 경로를 바꿔 본다. 이미 대역폭을 모두 쓰고 있다면 작업을 더 늘려도 바이트당 시간은 줄지 않는다.",
       },
       {
         id: "gpu-memory-transaction-sector",
         sectionId: "source",
         intuition:
-          "요청 범위에서 32 sectors는 4 sectors의 8 배입니다. 이 계산으로 HBM 전송량과 한 load의 latency가 모두 8 배라고 결론 내릴 수는 없습니다. 병합과 cache, 다른 요청과의 겹침을 확인해야합니다.",
+          "요청이 걸친 섹터 32개는 4개의 여덟 배다. HBM 전송량이나 한 번의 읽기 지연도 여덟 배라고 단정할 수는 없다. 요청을 어떻게 병합하는지, 캐시에 값이 있는지, 다른 요청과 얼마나 겹치는지 확인한다.",
         workedExample:
-          "두 상한이 만나는 점은 1 TFLOP/s÷1 TB/s =1 FLOP/B입니다. 이를 ridge point라고 부릅니다. 같은 경계의 실제 byte가 늘면 연산 강도는 왼쪽으로 이동합니다. Cache 재사용으로 HBM byte가 줄면 HBM 기준의 연산 강도는 오른쪽으로 이동할 수 있습니다.",
+          "두 선이 만나는 지점(ridge point)의 연산 집약도는 1 TFLOP/s ÷ 1 TB/s = 1 FLOP/B다. 같은 계산에서 실제 전송량이 늘면 연산 집약도가 낮아져 점이 왼쪽으로 간다. 캐시의 값을 재사용해 HBM 전송량이 줄면 HBM 기준의 점은 오른쪽으로 갈 수 있다.",
         boundary:
-          "H100 같은 제품의 실제 수치를 쓸 때는 SKU·clock·dtype·sparsity와 문서 버전을 같이 기록합니다. 이 글의 1 TFLOP/s와 1 TB/s는 서로 맞춘 가정이며 제품 벤치마크가 아닙니다. 물리 HBM의 층·channel·행 동작은 메모리 제어기 뒤의 경로에서 이어집니다.",
+          "H100 등 제품의 수치를 쓸 때는 모델(SKU)과 클록, 자료형, 희소성, 문서 버전을 함께 기록한다. 여기서 쓴 1 TFLOP/s와 1 TB/s는 연습용 가정이다. HBM의 층과 채널, 행의 실제 동작은 메모리 제어기 뒤의 경로에서 다룬다.",
       },
       {
         id: "gpu-memory-latency-bandwidth",
         sectionId: "mechanism",
         intuition:
-          "한 요청의 평균 왕복 시간을 500 ns로 가정합니다. 1 TB/s를 지속하려면 평균 500000바이트, 즉 500 KB 가 처리 중이어야 합니다. 처리량 × 평균 대기 시간으로 구한 평균 진행 중 데이터량입니다. 64개 예의 768바이트만으로는 이 정상 상태를 채울 수 없습니다. 독립 요청을 늘리지 못하면 지연이 성능을 제한합니다.",
+          "평균 왕복 시간이 500 ns이고 대역폭이 1 TB/s라면 평균 500,000바이트인 500 KB가 진행 중이어야 한다. 처리량과 평균 대기 시간을 곱한 값이다. 768바이트만으로는 이 상태에 이르기 어렵고 독립 요청을 늘릴 수 없으면 지연이 성능을 제한한다.",
         workedExample:
-          "한 요청의 평균 왕복 시간을 500 ns로 가정합니다. 1 TB/s를 지속하려면 평균 500000바이트, 즉 500 KB 가 처리 중이어야 합니다. 처리량 × 평균 대기 시간으로 구한 평균 진행 중 데이터량입니다. 64개 예의 768바이트만으로는 이 정상 상태를 채울 수 없습니다. 독립 요청을 늘리지 못하면 지연이 성능을 제한합니다.",
+          "한 요청의 평균 왕복 시간이 500 ns라고 가정하자. 1 TB/s를 유지하려면 평균 10¹² × 500 × 10⁻⁹ = 500,000바이트, 곧 500 KB가 처리 중이어야 한다. 처리량에 평균 왕복 시간을 곱한 값이다. 작업 64개의 768바이트만으로는 이 상태에 이르지 못한다. 독립적으로 보낼 요청을 늘릴 수 없다면 지연이 성능을 제한한다.",
         boundary:
-          "H100 같은 제품의 실제 수치를 쓸 때는 SKU·clock·dtype·sparsity와 문서 버전을 같이 기록합니다. 이 글의 1 TFLOP/s와 1 TB/s는 서로 맞춘 가정이며 제품 벤치마크가 아닙니다. 물리 HBM의 층·channel·행 동작은 메모리 제어기 뒤의 경로에서 이어집니다.",
+          "H100 등 제품의 수치를 쓸 때는 모델(SKU)과 클록, 자료형, 희소성, 문서 버전을 함께 기록한다. 여기서 쓴 1 TFLOP/s와 1 TB/s는 연습용 가정이다. HBM의 층과 채널, 행의 실제 동작은 메모리 제어기 뒤의 경로에서 다룬다.",
       },
       {
         id: "gpu-execution-pipe-utilization",
         sectionId: "comparison",
         intuition:
-          "Roofline 원 논문은 연산 강도와 메모리·계산 상한을 같은 그림에 놓는 모델입니다. 실제 측정 점이 선 아래에 있다는 사실만으로 어느 동기화나 주소 의존이 원인인지는 설명하지 않습니다. SM의 준비된 명령과 scoreboard가 그다음 질문을 다룹니다.",
+          "루프라인은 연산 집약도에 따른 전송과 연산의 상한을 보여 준다. 측정점이 선 아래에 있다고 어떤 동기화나 주소 의존 관계 때문인지 알 수는 없다. SM의 발행 후보와 스코어보드를 확인한다.",
         workedExample:
-          "유효 768바이트를 처리한 시간을 1μs로 가정하면 유효 대역폭은 0.768 GB/s입니다(시간 가정). 이것은 유효 요청 기준입니다. DRAM counter가 읽기와 쓰기에 다른 byte를 보고하면 그 값을 같은 구간 시간으로 나눈 물리 대역폭을 별도로 표시해야 합니다.",
+          "유효 데이터 768바이트를 1 μs에 처리했다고 가정하면 유효 대역폭은 0.768 GB/s다. DRAM 측정 지표가 다른 읽기와 쓰기 양을 보고하면 그 합을 같은 구간의 시간으로 나눠 실제 대역폭을 따로 표시한다.",
         boundary:
-          "H100 같은 제품의 실제 수치를 쓸 때는 SKU·clock·dtype·sparsity와 문서 버전을 같이 기록합니다. 이 글의 1 TFLOP/s와 1 TB/s는 서로 맞춘 가정이며 제품 벤치마크가 아닙니다. 물리 HBM의 층·channel·행 동작은 메모리 제어기 뒤의 경로에서 이어집니다.",
+          "H100 등 제품의 수치를 쓸 때는 모델(SKU)과 클록, 자료형, 희소성, 문서 버전을 함께 기록한다. 여기서 쓴 1 TFLOP/s와 1 TB/s는 연습용 가정이다. HBM의 층과 채널, 행의 실제 동작은 메모리 제어기 뒤의 경로에서 다룬다.",
       },
       {
         id: "compute-memory-bound-kernel",
         sectionId: "mechanism",
         intuition:
-          "유효 768바이트를 처리한 시간을 1μs로 가정하면 유효 대역폭은 0.768 GB/s입니다(시간 가정). 이것은 유효 요청 기준입니다. DRAM counter가 읽기와 쓰기에 다른 byte를 보고하면 그 값을 같은 구간 시간으로 나눈 물리 대역폭을 별도로 표시해야 합니다.",
+          "유효량 기준의 대역폭은 768바이트를 1 μs에 처리할 때 0.768 GB/s다. DRAM 경계에서 옮긴 양이 다르면 그 경계에서 읽고 쓴 양을 같은 시간으로 나눠 별도로 기록한다.",
         workedExample:
-          "유효 768바이트를 처리한 시간을 1μs로 가정하면 유효 대역폭은 0.768 GB/s입니다(시간 가정). 이것은 유효 요청 기준입니다. DRAM counter가 읽기와 쓰기에 다른 byte를 보고하면 그 값을 같은 구간 시간으로 나눈 물리 대역폭을 별도로 표시해야 합니다.",
+          "유효 데이터 768바이트를 1 μs에 처리했다고 가정하면 유효 대역폭은 0.768 GB/s다. DRAM 측정 지표가 다른 읽기와 쓰기 양을 보고하면 그 합을 같은 구간의 시간으로 나눠 실제 대역폭을 따로 표시한다.",
         boundary:
-          "H100 같은 제품의 실제 수치를 쓸 때는 SKU·clock·dtype·sparsity와 문서 버전을 같이 기록합니다. 이 글의 1 TFLOP/s와 1 TB/s는 서로 맞춘 가정이며 제품 벤치마크가 아닙니다. 물리 HBM의 층·channel·행 동작은 메모리 제어기 뒤의 경로에서 이어집니다.",
+          "H100 등 제품의 수치를 쓸 때는 모델(SKU)과 클록, 자료형, 희소성, 문서 버전을 함께 기록한다. 여기서 쓴 1 TFLOP/s와 1 TB/s는 연습용 가정이다. HBM의 층과 채널, 행의 실제 동작은 메모리 제어기 뒤의 경로에서 다룬다.",
       },
       {
         id: "latency-launch-bound-kernel",
         sectionId: "limits",
         intuition:
-          "H100 같은 제품의 실제 수치를 쓸 때는 SKU·clock·dtype·sparsity와 문서 버전을 같이 기록합니다. 이 글의 1 TFLOP/s와 1 TB/s는 서로 맞춘 가정이며 제품 벤치마크가 아닙니다. 물리 HBM의 층·channel·행 동작은 메모리 제어기 뒤의 경로에서 이어집니다.",
+          "H100 등 제품의 수치를 쓸 때는 모델(SKU)과 클록, 자료형, 희소성, 문서 버전을 함께 기록한다. 여기서 쓴 1 TFLOP/s와 1 TB/s는 연습용 가정이다. HBM의 층과 채널, 행의 실제 동작은 메모리 제어기 뒤의 경로에서 다룬다. 호출이 잦을 때는 실행 시간과 호출 비용도 나눠 기록한다.",
         workedExample:
-          "유효 768바이트를 처리한 시간을 1μs로 가정하면 유효 대역폭은 0.768 GB/s입니다(시간 가정). 이것은 유효 요청 기준입니다. DRAM counter가 읽기와 쓰기에 다른 byte를 보고하면 그 값을 같은 구간 시간으로 나눈 물리 대역폭을 별도로 표시해야 합니다.",
+          "유효 데이터 768바이트를 1 μs에 처리했다고 가정하면 유효 대역폭은 0.768 GB/s다. DRAM 측정 지표가 다른 읽기와 쓰기 양을 보고하면 그 합을 같은 구간의 시간으로 나눠 실제 대역폭을 따로 표시한다.",
         boundary:
-          "H100 같은 제품의 실제 수치를 쓸 때는 SKU·clock·dtype·sparsity와 문서 버전을 같이 기록합니다. 이 글의 1 TFLOP/s와 1 TB/s는 서로 맞춘 가정이며 제품 벤치마크가 아닙니다. 물리 HBM의 층·channel·행 동작은 메모리 제어기 뒤의 경로에서 이어집니다.",
+          "H100 등 제품의 수치를 쓸 때는 모델(SKU)과 클록, 자료형, 희소성, 문서 버전을 함께 기록한다. 여기서 쓴 1 TFLOP/s와 1 TB/s는 연습용 가정이다. HBM의 층과 채널, 행의 실제 동작은 메모리 제어기 뒤의 경로에서 다룬다.",
       },
     ],
     conceptStages: [
       {
         label: "01·Cache의 공유 범위",
         relation:
-          "64개 배열의 번호, 바이트 수, 실행 단위를 이 단계에서 설명하는 관리 범위와 대조합니다.",
+          "같은 64개 작업에서 L1과 L2가 각자 어느 범위의 데이터를 재사용하는지 살핀다.",
         concepts: ["gpu-cache-levels-l1-l2"],
       },
       {
         label: "02·주소 공간과 저장 위치",
         relation:
-          "64개 배열의 번호, 바이트 수, 실행 단위를 이 단계에서 설명하는 관리 범위와 대조합니다.",
+          "배열 원소의 주소에 누가 접근할 수 있고 실제 값은 어디에 있는지 구별한다.",
         concepts: ["cuda-local-constant-memory-space"],
       },
       {
         label: "03·요청을 sector로 세기",
         relation:
-          "64개 배열의 번호, 바이트 수, 실행 단위를 이 단계에서 설명하는 관리 범위와 대조합니다.",
+          "원소 32개를 읽는 요청이 32바이트 섹터 몇 개에 걸치는지 센다.",
         concepts: ["gpu-memory-transaction-sector"],
       },
       {
         label: "04·대기와 처리량",
         relation:
-          "64개 배열의 번호, 바이트 수, 실행 단위를 이 단계에서 설명하는 관리 범위와 대조합니다.",
+          "평균 왕복 시간과 대역폭으로 처리 중인 데이터양을 계산한다.",
         concepts: ["gpu-memory-latency-bandwidth"],
       },
       {
         label: "05·실제 실행 pipe 확인",
         relation:
-          "64개 배열의 번호, 바이트 수, 실행 단위를 이 단계에서 설명하는 관리 범위와 대조합니다.",
+          "덧셈 64번에 사용한 실행 경로를 프로파일러로 확인한다.",
         concepts: ["gpu-execution-pipe-utilization"],
       },
       {
         label: "06·계산과 메모리 상한",
         relation:
-          "64개 배열의 번호, 바이트 수, 실행 단위를 이 단계에서 설명하는 관리 범위와 대조합니다.",
+          "64 FLOP과 768바이트의 비율을 대역폭에 곱하고 연산 상한과 비교한다.",
         concepts: ["compute-memory-bound-kernel"],
       },
       {
         label: "07·지연과 launch 비용",
         relation:
-          "64개 배열의 번호, 바이트 수, 실행 단위를 이 단계에서 설명하는 관리 범위와 대조합니다.",
+          "작은 작업에서 입력을 기다리는 시간과 호출 비용을 나눠 살핀다.",
         concepts: ["latency-launch-bound-kernel"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "L1·L2·register·shared memory를 관리 범위로 구분하세요.",
+        question: "L1과 L2, 레지스터와 공유 메모리는 각각 누가 쓸 수 있고 누가 관리할까?",
         answerChecklist: [
-          "register thread",
-          "shared block",
-          "L1 SM",
-          "L2 더 넓은 범위",
+          "레지스터는 스레드마다 따로 쓴다.",
+          "공유 메모리는 한 블록의 스레드가 함께 쓴다.",
+          "L1은 한 SM 단위다.",
+          "L2는 여러 SM이 함께 쓴다.",
         ],
         requiredConcepts: ["gpu-cache-levels-l1-l2"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "Local memory의 local을 낮은 지연이라고 읽으면 왜 틀립니까?",
+        question: "로컬 메모리라는 이름만 보고 접근 지연이 낮다고 판단할 수 없는 이유는 무엇일까?",
         answerChecklist: [
-          "thread 전용 주소 공간",
-          "장치 메모리 cache",
-          "spill 가능",
+          "로컬 메모리는 스레드 전용 주소 공간이다.",
+          "장치 메모리에 있는 값을 캐시를 거쳐 읽고 쓴다.",
+          "레지스터에서 밀려난 값이 이곳에 놓일 수 있다.",
         ],
         requiredConcepts: ["cuda-local-constant-memory-space"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "연속 정렬·4B 어긋남·stride 2·stride 8의 sector 수를 쓰세요.",
-        answerChecklist: ["4", "5", "8", "32", "HBM 거래 수와 구별"],
+        question: "4바이트 원소 32개를 읽을 때 연속 정렬, 시작점이 4바이트 밀린 경우, 간격 2와 8에서는 각각 몇 섹터가 필요할까?",
+        answerChecklist: [
+          "연속된 정렬 주소는 네 개다.",
+          "시작이 4바이트 밀리면 다섯 개다.",
+          "간격이 2면 여덟 개다.",
+          "간격이 8이면 32개다.",
+          "요청 섹터 수와 HBM의 실제 전송 횟수는 다를 수 있다.",
+        ],
         requiredConcepts: ["gpu-memory-transaction-sector"],
         sectionId: "picture",
       },
       {
         level: "basic",
-        question: "768B를 1 μs에 처리한 유효 대역폭을 구하세요.",
-        answerChecklist: ["0.768GB/s", "유효 바이트 경계"],
+        question: "유효 데이터 768바이트를 1 μs에 처리하면 유효 대역폭은 얼마일까?",
+        answerChecklist: [
+          "유효 대역폭은 0.768 GB/s다.",
+          "읽고 쓴 유효 바이트 수로 계산한 값이다.",
+        ],
         requiredConcepts: ["gpu-memory-latency-bandwidth"],
         sectionId: "source",
       },
       {
         level: "basic",
-        question: "1 TFLOP/s와 1 TB/s의 ridge point는 얼마입니까?",
-        answerChecklist: ["1FLOP/B", "같은 dtype와 관측 경계"],
+        question: "연산 상한이 1 TFLOP/s이고 대역폭이 1 TB/s라면 두 선이 만나는 연산 집약도는 얼마일까?",
+        answerChecklist: [
+          "두 선의 교점은 1 FLOP/B다.",
+          "같은 자료형과 메모리 관측 범위에서 비교한다.",
+        ],
         requiredConcepts: ["compute-memory-bound-kernel"],
         sectionId: "mechanism",
       },
       {
         level: "basic",
-        question: "실행 pipe와 DRAM throughput을 함께 보는 이유를 설명하세요.",
+        question: "실제로 쓴 연산 파이프라인과 DRAM의 처리량을 함께 확인해야 하는 이유는 무엇일까?",
         answerChecklist: [
-          "실제 사용한 pipe",
-          "단일 80% 문턱 불충분",
-          "둘 다 낮으면 다른 병목",
+          "실제로 쓴 연산 파이프라인의 처리량을 확인한다.",
+          "사용률 80%라는 기준 하나만으로 원인을 정할 수 없다.",
+          "두 처리량이 모두 낮으면 다른 병목을 살핀다.",
         ],
         requiredConcepts: ["gpu-execution-pipe-utilization"],
         sectionId: "comparison",
       },
       {
         level: "advanced",
-        question: "64 FLOP/768B에서 대역폭 상한을 계산하세요.",
+        question: "64 FLOP과 768바이트를 기준으로 대역폭 1 TB/s가 정하는 처리량 상한은 얼마일까?",
         answerChecklist: [
-          "1/12FLOP/B",
-          "약 83.3 GFLOP/s",
-          "kernel 완료 시간 아님",
+          "연산 집약도는 64 ÷ 768 = 1/12 FLOP/B다.",
+          "처리량 상한은 약 83.3 GFLOP/s다.",
+          "이 값은 작은 커널의 실제 완료 시간을 알려 주지 않는다.",
         ],
         requiredConcepts: ["compute-memory-bound-kernel"],
         sectionId: "mechanism",
@@ -178335,24 +178347,24 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "1 TB/s·평균 500 ns로 진행 중 바이트를 구하고 768B와 비교하세요.",
+          "대역폭 1 TB/s와 평균 지연 500 ns에서 처리 중이어야 할 데이터는 평균 몇 바이트일까? 768바이트와는 얼마나 다를까?",
         answerChecklist: [
-          "500000B",
-          "500KB",
-          "정상 상태 평균",
-          "작은 요청만으로 포화 안 됨",
+          "평균적으로 500,000바이트가 진행 중이어야 한다.",
+          "1 KB를 1,000바이트로 세면 500 KB다.",
+          "일정한 속도로 처리하는 동안의 평균값이다.",
+          "768바이트만으로는 대역폭을 다 채울 수 없다.",
         ],
         requiredConcepts: ["gpu-memory-latency-bandwidth"],
         sectionId: "mechanism",
       },
       {
         level: "advanced",
-        question: "Launch 1000회 ×4 μs와 fusion의 새 비용을 비교하세요.",
+        question: "한 번에 4 μs가 드는 커널 호출 1,000회를 줄이려면 커널을 합칠 때 어떤 추가 비용을 비교해야 할까?",
         answerChecklist: [
-          "4 ms 가정",
-          "register shared 증가",
-          "spill 상주 감소",
-          "전체 재측정",
+          "가정한 호출 비용의 합은 4 ms다.",
+          "커널을 합치면 레지스터와 공유 메모리를 더 쓸 수 있다.",
+          "스필이 생기거나 함께 머물 워프 수가 줄 수 있다.",
+          "전체 실행 시간을 다시 잰다.",
         ],
         requiredConcepts: ["latency-launch-bound-kernel"],
         sectionId: "limits",
@@ -178360,11 +178372,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Scalar FP32에 FP16 Tensor peak를 대입할 수 없는 이유는 무엇입니까?",
+          "FP32 스칼라 덧셈에 FP16 텐서 연산의 최대 처리량을 적용할 수 없는 이유는 무엇일까?",
         answerChecklist: [
-          "다른 연산 종류와 pipe",
-          "dtype와 sparsity 맞춤",
-          "실제 SASS 확인",
+          "연산 종류와 실행 경로가 서로 다르다.",
+          "자료형과 희소성 조건을 맞춰 비교한다.",
+          "실제 명령은 SASS에서 확인한다.",
         ],
         requiredConcepts: ["gpu-execution-pipe-utilization"],
         sectionId: "comparison",
@@ -178375,59 +178387,59 @@ export const ARTICLE_LEARNING: Readonly<
         title: "CUDA Best Practices13.0.2 ·Effective Bandwidth Calculation",
         href: "https://docs.nvidia.com/cuda/archive/13.0.2/cuda-c-best-practices-guide/index.html",
         problem:
-          "64개 배열의 실행과 메모리 요청을 공식 규칙 및 고정 소스로 대조합니다.",
+          "배열 덧셈에 필요한 유효 대역폭과 워프의 요청 단위를 구하는 방법을 다룬다.",
         contribution:
-          "CUDA Best Practices13.0.2 ·Effective Bandwidth Calculation",
+          "읽고 쓴 유효 바이트 수를 더하고 실행 시간으로 나눠 대역폭을 구한다.",
         assumptions:
-          "본문의 문서 버전과 source commit에 한정하며 사례 숫자는 학습 가정입니다.",
+          "본문에서 지정한 문서의 판본과 소스 커밋을 기준으로 하며 예시의 숫자는 학습용 가정이다.",
         evidenceScope:
-          "공식 원문에서 확인한 구조와 함수 표현. 실제 장치 성능 측정은 포함하지 않습니다.",
+          "공식 원문에서 확인한 구조와 함수 표현을 설명한다. 실제 장치에서 성능은 측정하지 않았다.",
         notClaim:
-          "모든 제품·compiler·접근 패턴의 동일한 실행 시간을 보장하지 않습니다.",
+          "모든 제품과 컴파일러의 설정, 접근 패턴에서 실행 시간이 같다고 보장하지 않는다.",
         sectionId: "source",
       },
       {
-        title: "NVIDIA vectorAdd·3f1c509·52 행",
+        title: "NVIDIA vectorAdd · 3f1c509 · 52행",
         href: "https://github.com/NVIDIA/cuda-samples/blob/3f1c50965017932fc81e6d94a3fc9e04c105b312/Samples/0_Introduction/vectorAdd/vectorAdd.cu",
         problem:
-          "64개 배열의 실행과 메모리 요청을 공식 규칙 및 고정 소스로 대조합니다.",
-        contribution: "NVIDIA vectorAdd·3f1c509·52 행",
+          "덧셈 함수에서 실제로 어떤 배열 원소를 읽고 쓰는지 확인한다.",
+        contribution: "52행에서 두 값을 읽고 하나의 결과를 쓰며 0.0f를 더하는 원문 표현도 확인할 수 있다.",
         assumptions:
-          "본문의 문서 버전과 source commit에 한정하며 사례 숫자는 학습 가정입니다.",
+          "본문에서 지정한 문서의 판본과 소스 커밋을 기준으로 하며 예시의 숫자는 학습용 가정이다.",
         evidenceScope:
-          "공식 원문에서 확인한 구조와 함수 표현. 실제 장치 성능 측정은 포함하지 않습니다.",
+          "공식 원문에서 확인한 구조와 함수 표현을 설명한다. 실제 장치에서 성능은 측정하지 않았다.",
         notClaim:
-          "모든 제품·compiler·접근 패턴의 동일한 실행 시간을 보장하지 않습니다.",
+          "모든 제품과 컴파일러의 설정, 접근 패턴에서 실행 시간이 같다고 보장하지 않는다.",
         sectionId: "comparison",
       },
       {
-        title: "Williams 외·Roofline(2009)",
+        title: "Williams 외 · Roofline(2009)",
         href: "https://escholarship.org/uc/item/78h8v7mr",
         problem:
-          "64개 배열의 실행과 메모리 요청을 공식 규칙 및 고정 소스로 대조합니다.",
+          "덧셈 64번의 처리량 상한을 정하려면 어느 경계의 바이트를 세야 할지 다룬다.",
         contribution:
-          "원문 3절의 DRAM 전송량 기준 operational intensity와 지속 가능한 대역폭의 상한을 64 FLOP·768B 가정에 대입합니다.",
+          "논문 3절에서 정의한 DRAM 전송량 기준의 연산 집약도와 지속 가능한 대역폭을 64 FLOP과 768바이트의 예에 적용한다.",
         assumptions:
-          "논문 원문은 cache 뒤 DRAM 경계를 사용합니다. 사례의 768B를 쓰려면 실제 DRAM 전송량도 같다는 별도 가정이 필요합니다.",
+          "캐시를 거친 뒤 DRAM을 오간 데이터를 센다. 유효량 768바이트를 그대로 쓰려면 실제 DRAM 전송량도 같다고 가정해야 한다.",
         evidenceScope:
-          "공식 원문에서 확인한 구조와 함수 표현. 실제 장치 성능 측정은 포함하지 않습니다.",
+          "공식 원문에서 확인한 구조와 함수 표현을 설명한다. 실제 장치에서 성능은 측정하지 않았다.",
         notClaim:
-          "모든 제품·compiler·접근 패턴의 동일한 실행 시간을 보장하지 않습니다.",
+          "모든 제품과 컴파일러의 설정, 접근 패턴에서 실행 시간이 같다고 보장하지 않는다.",
         sectionId: "comparison",
       },
       {
-        title: "NVIDIA Nsight Compute·2026-10-04 확인·Profiling Guide",
+        title: "NVIDIA Nsight Compute · Profiling Guide · 2026년 10월 4일 확인",
         href: "https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html",
         problem:
-          "64개 배열의 실행과 메모리 요청을 공식 규칙 및 고정 소스로 대조합니다.",
+          "루프라인 상한보다 느린 이유를 확인하기 위해 어떤 지표를 읽어야 할지 다룬다.",
         contribution:
-          "메모리 계층·실행 pipe·scheduler counter의 정의를 함께 확인합니다.",
+          "메모리 계층과 실행 파이프라인, 스케줄러의 측정 지표를 정의한다.",
         assumptions:
-          "본문의 문서 버전과 source commit에 한정하며 사례 숫자는 학습 가정입니다.",
+          "본문에서 지정한 문서의 판본과 소스 커밋을 기준으로 하며 예시의 숫자는 학습용 가정이다.",
         evidenceScope:
-          "공식 원문에서 확인한 구조와 함수 표현. 실제 장치 성능 측정은 포함하지 않습니다.",
+          "공식 원문에서 확인한 구조와 함수 표현을 설명한다. 실제 장치에서 성능은 측정하지 않았다.",
         notClaim:
-          "모든 제품·compiler·접근 패턴의 동일한 실행 시간을 보장하지 않습니다.",
+          "모든 제품과 컴파일러의 설정, 접근 패턴에서 실행 시간이 같다고 보장하지 않는다.",
         sectionId: "comparison",
       },
     ],
@@ -234178,31 +234190,31 @@ export const ARTICLE_LEARNING: Readonly<
   "gpu/hbm-stack-and-memory-requests": {
     entryLevel: false,
     entryNote:
-      "64개 원소를 더하는 같은 사례로 입력 512B와 출력 256B를 추적합니다. 본문의 시간과 처리량 상한은 가정한 계산이며 실제 측정값과 구분합니다.",
+      "두 배열의 원소를 64번 더할 때 입력 512바이트와 출력 256바이트가 오가는 경로를 따라간다. 여기서 계산하는 시간과 처리량 상한에는 가정이 들어가며 실제 측정값은 따로 확인해야 한다.",
     coreIdea:
-      "이 글은 64개 덧셈에 필요한 데이터를 저장 장치에서 가져오는 과정을 따라갑니다. 칩을 쌓는 모습에서 출발해 주소를 받는 제어기와 내부 읽기 동작을 연결합니다. 이어 코드의 접근 순서가 그 길을 어떻게 바꾸는지 계산합니다.",
+      "덧셈 64번에 필요한 값을 어떻게 읽어 올까? 메모리 칩을 쌓는 구조부터 주소를 받는 제어기와 칩 안에서 값을 읽는 동작까지 살핀다. 원소를 읽는 순서가 바뀌면 요청이 어떻게 달라지는지도 계산한다.",
     assumedKnowledge: [
       {
         id: "gpu-memory-transaction-sector",
-        role: "요청 단계의 32B sector를 실제 HBM 명령과 구분하는 출발점입니다.",
+        role: "요청 단계에서 세는 32바이트 섹터와 실제 HBM 명령을 구별한다.",
       },
       {
         id: "capacitor-voltage-state",
-        role: "셀에 저장된 전하와 누설 때문에 refresh가 필요한 물리적 출발점입니다. 이상적 축전기와 실제 DRAM 셀의 차이를 본문에 남깁니다.",
+        role: "셀에 저장한 전하가 새므로 값을 주기적으로 되살려야 한다. 이상적인 축전기와 실제 DRAM 셀에서 전하를 유지하는 조건을 비교한다.",
       },
     ],
     introducedHere: [
       {
         id: "hbm-stack-tsv-interface",
-        role: "HBM stack·TSV·interface width",
+        role: "메모리 층을 잇는 전극과 칩 사이의 통로를 구별하고 외부 폭을 계산한다.",
       },
       {
         id: "hbm-channel-bank-row-refresh",
-        role: "HBM channel·bank·row·refresh",
+        role: "채널과 뱅크에서 읽을 행을 정하고 리프레시 시간을 고려한다.",
       },
       {
         id: "hbm-address-mapping-boundary",
-        role: "HBM request·physical mapping boundary",
+        role: "요청한 주소와 메모리 내부 위치를 연결할 때 필요한 정보를 확인한다.",
       },
     ],
     conceptExplanations: [
@@ -234210,87 +234222,87 @@ export const ARTICLE_LEARNING: Readonly<
         id: "hbm-stack-tsv-interface",
         sectionId: "names",
         intuition:
-          "층 수는 저장 용량과 관련되고 외부 데이터 폭은 한 번에 옮기는 양을 정합니다. TSV는 수직 연결, interposer는 칩 사이 배선입니다.",
+          "층 수는 주로 용량을 바꾸고 외부 데이터 폭은 한꺼번에 옮기는 양을 정한다. 실리콘 관통 전극은 층을 세로로 잇고 인터포저는 칩 사이를 가로로 잇는다.",
         workedExample:
-          "HBM3의 16×64 =1024 bit에 가정한 8 Gb/s/pin을 곱하면 1.024 TB/s입니다. HBM4의 2048 bit에서는 같은 가정으로 2.048 TB/s입니다.",
+          "HBM3의 폭은 16 × 64 = 1,024비트다. 선당 8 Gb/s를 가정하고 선 수에 곱한 뒤 바이트당 8비트로 나누면 1.024 TB/s다. 같은 조건에서 폭이 2,048비트인 HBM4는 2.048 TB/s다.",
         boundary:
-          "층 수만 두 배가 되어도 외부 폭·속도가 같으면 대역폭은 자동으로 두 배가 되지 않습니다.",
+          "층 수가 두 배라도 외부 데이터 폭과 선당 속도가 같으면 대역폭 상한은 그대로다.",
       },
       {
         id: "hbm-channel-bank-row-refresh",
         sectionId: "mechanism",
         intuition:
-          "메모리 제어기는 주소를 통로와 작업 구역으로 나누고 열린 행에서 열을 골라 읽습니다. 다른 행과 refresh에는 추가 타이밍이 필요합니다.",
+          "메모리 제어기가 주소에 따라 채널과 뱅크를 선택한다. 필요한 행이 열려 있으면 바로 열을 골라 읽는다. 다른 행을 열거나 리프레시할 때는 시간이 더 필요하다.",
         workedExample:
-          "64개 덧셈의 768B를 1.024 TB/s로 나눈 0.75 ns는 처리량 비율입니다. Row를 열고 응답을 받는 대기 시간은 이 계산에 포함되지 않습니다.",
+          "덧셈 64번에 필요한 768바이트를 1.024 TB/s로 나누면 0.75 ns다. 통로가 가득 찼을 때 이 데이터가 차지하는 몫이며 행을 열고 응답을 기다리는 시간은 빠져 있다.",
         boundary:
-          "Refresh와 다른 bank 작업이 겹치는 정도는 제품·controller·조건별로 검증합니다.",
+          "리프레시와 다른 뱅크의 작업이 얼마나 겹치는지는 제품과 제어기, 동작 조건별로 확인한다.",
       },
       {
         id: "hbm-address-mapping-boundary",
         sectionId: "mechanism",
         intuition:
-          "32개 연속 읽기는 요청 단계에서 4 sectors에 걸칩니다. 32바이트 간격 읽기는 32 sectors에 걸칩니다. 전자가 가까운 주소를 합치기 좋다는 것은 계산할 수 있습니다. 그러나 4 sectors가 HBM 명령 4개라는 결론은 아닙니다. 아래 계층의 cache hit, 요청 병합, burst 크기와 쓰기 정책이 물리 전송량을 바꿉니다.",
+          "가까운 주소의 요청은 합치기 쉽다. 몇 섹터를 요청했는지 세어도 실제 HBM 명령 수는 확정할 수 없다. 캐시 적중과 요청 병합, 버스트 크기와 쓰기 정책에 따라 물리 전송량이 달라진다.",
         workedExample:
-          "32개 연속 읽기는 요청 단계에서 4 sectors에 걸칩니다. 32바이트 간격 읽기는 32 sectors에 걸칩니다. 전자가 가까운 주소를 합치기 좋다는 것은 계산할 수 있습니다. 그러나 4 sectors가 HBM 명령 4개라는 결론은 아닙니다. 아래 계층의 cache hit, 요청 병합, burst 크기와 쓰기 정책이 물리 전송량을 바꿉니다.",
+          "시작 주소가 128바이트 경계에 맞고 4바이트 원소를 32개 읽는다면 연속 접근은 32바이트 섹터 네 개에 걸친다. 별도의 긴 배열에서 32바이트씩 띄워 읽으면 섹터 32개에 걸친다. 두 경우 모두 유효 데이터는 128바이트다.",
         boundary:
-          "채널 균형과 refresh의 실제 비용은 설정·온도·주소 변환·접근 패턴을 고정해 측정합니다. 이 글은 실측 대역폭 결과를 제시하지 않습니다. 공개되지 않은 주소 매핑과 controller 스케줄러의 정확한 정책은 남은 정보로 명시합니다.",
+          "설정과 온도, 주소 변환 규칙과 접근 패턴을 고정해야 채널 간 균형과 리프레시 비용을 측정할 수 있다. 여기서는 대역폭을 실측하지 않았다. 공개되지 않은 주소 배정 규칙과 제어기의 정확한 명령 선택 정책은 확인할 수 없다.",
       },
     ],
     conceptStages: [
       {
-        label: "01 · HBM stack·TSV·interface width",
+        label: "01 · HBM 적층과 외부 데이터 폭",
         relation:
-          "64개 배열의 번호, 바이트 수, 실행 단위를 이 단계에서 설명하는 관리 범위와 대조합니다.",
+          "원소 64개를 더할 때 읽고 쓰는 768바이트가 칩 사이를 오간다고 가정해 외부 통로의 폭과 전송률로 처리량 상한을 구한다.",
         concepts: ["hbm-stack-tsv-interface"],
       },
       {
-        label: "02 · HBM channel·bank·row·refresh",
+        label: "02 · 채널과 뱅크, 행과 리프레시",
         relation:
-          "64개 배열의 번호, 바이트 수, 실행 단위를 이 단계에서 설명하는 관리 범위와 대조합니다.",
+          "원소 64개를 더할 때 보낸 읽기 요청 하나가 어느 뱅크의 열린 행에 닿는지에 따라 필요한 동작이 달라진다.",
         concepts: ["hbm-channel-bank-row-refresh"],
       },
       {
-        label: "03 · HBM request·physical mapping boundary",
+        label: "03 · 읽기 요청과 물리 주소 배정",
         relation:
-          "64개 배열의 번호, 바이트 수, 실행 단위를 이 단계에서 설명하는 관리 범위와 대조합니다.",
+          "원소 64개 중 37번의 시작 위치는 148바이트 떨어져 있다. 이 차이에서 알 수 있는 내용과 물리 주소 배정 규칙이 있어야 알 수 있는 내용을 구별한다.",
         concepts: ["hbm-address-mapping-boundary"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "HBM·TSV·interposer의 역할을 구분하세요.",
+        question: "HBM과 실리콘 관통 전극, 인터포저는 각각 어떤 역할을 할까?",
         answerChecklist: [
-          "메모리 계열",
-          "수직 연결",
-          "칩 사이를 잇는 수평 배선",
+          "HBM은 칩을 쌓고 넓은 통로를 쓰는 고대역폭 메모리다.",
+          "실리콘 관통 전극(TSV)은 층을 세로로 잇는다.",
+          "인터포저는 계산 칩과 메모리를 가로로 잇는 배선판이다.",
         ],
         requiredConcepts: ["hbm-stack-tsv-interface"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "HBM3의 16×64 bit와 32×32 bit는 총 폭이 같습니까?",
-        answerChecklist: ["1024 bit로 같음", "channel과 pseudochannel 분류"],
+        question: "HBM3에서 64비트 채널 16개와 32비트 의사 채널 32개로 센 총 데이터 폭은 같을까?",
+        answerChecklist: ["두 경우 모두 총 1,024비트다.", "하나는 64비트 채널 16개로, 다른 하나는 32비트 의사 채널 32개로 센다."],
         requiredConcepts: ["hbm-stack-tsv-interface"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "32개 연속 4B 읽기가 32B sector 몇 개에 걸립니까?",
-        answerChecklist: ["정렬이면 4개", "128B 유효"],
+        question: "시작 주소가 128바이트 경계에 맞을 때 연속한 4바이트 원소 32개는 32바이트 섹터 몇 개에 걸칠까?",
+        answerChecklist: ["시작 주소가 128바이트 경계에 맞으면 섹터 네 개에 걸친다.", "유효 데이터는 32 × 4 = 128바이트다."],
         requiredConcepts: ["hbm-address-mapping-boundary"],
         sectionId: "case",
       },
       {
         level: "basic",
         question:
-          "같은 32개를 stride 8로 읽으려면 왜 입력 길이를 늘려야 합니까?",
+          "0번부터 원소 번호를 8씩 늘려 32개를 읽으려면 왜 입력 길이를 늘려야 할까?",
         answerChecklist: [
-          "마지막 index 248",
-          "최소 249 원소",
-          "64개 원본 밖 금지",
+          "마지막 작업이 31번이므로 읽을 원소는 31 × 8 = 248번이다.",
+          "0번부터 세므로 원소가 최소 249개 필요하다.",
+          "64개짜리 원래 배열의 경계를 벗어나 읽으면 안 된다.",
         ],
         requiredConcepts: ["hbm-address-mapping-boundary"],
         sectionId: "case",
@@ -234298,58 +234310,67 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "행이 이미 열렸을 때와 다른 행을 읽을 때의 차이를 설명하세요.",
+          "필요한 행이 이미 열린 경우와 다른 행이 열린 경우에 읽기 순서가 어떻게 다를까?",
         answerChecklist: [
-          "rowbuffer",
-          "다른 행 precharge activate",
-          "read 뒤 반환",
+          "행 버퍼에 필요한 행이 있으면 그 행에서 열을 고른다.",
+          "다른 행이 열려 있으면 프리차지로 닫고 필요한 행을 활성화한다.",
+          "읽기 명령이 나가면 선택한 열의 데이터가 돌아온다.",
         ],
         requiredConcepts: ["hbm-channel-bank-row-refresh"],
         sectionId: "mechanism",
       },
       {
         level: "basic",
-        question: "1024 bit×8 Gb/s/pin을 바이트 단위로 계산하세요.",
-        answerChecklist: ["1024GB/s", "1.024TB/s", "이론상 상한"],
+        question: "폭이 1,024비트이고 선마다 8 Gb/s를 보낸다면 스택 하나의 초당 전송량 상한은 몇 바이트일까?",
+        answerChecklist: [
+          "1,024 × 8을 바이트당 8비트로 나누면 1,024 GB/s다.",
+          "스택 하나에 1.024 TB/s다.",
+          "이 값은 전송 조건을 가정한 이론상 상한이다.",
+        ],
         requiredConcepts: ["hbm-stack-tsv-interface"],
         sectionId: "source",
       },
       {
         level: "advanced",
         question:
-          "768B/1.024 TB/s =0.75 ns를 응답 지연으로 쓸 수 없는 이유는 무엇입니까?",
+          "768바이트를 1.024 TB/s로 나눈 0.75 ns를 응답 지연으로 볼 수 없는 이유는 무엇일까?",
         answerChecklist: [
-          "포화 처리량 비율",
-          "요청, 행 접근, 왕복 전송과 대기 시간은 별도로 계산한다.",
+          "통로가 계속 가득 찼을 때 데이터 768바이트가 차지하는 몫이다.",
+          "요청, 행 접근, 왕복 전송과 대기에 드는 시간을 따로 구해야 한다.",
         ],
         requiredConcepts: ["hbm-channel-bank-row-refresh"],
         sectionId: "source",
       },
       {
         level: "advanced",
-        question: "32 sectors가 HBM 명령 32개와 같지 않은 이유는 무엇입니까?",
-        answerChecklist: ["cachehit", "병합", "burst와 쓰기 정책", "계층 차이"],
-        requiredConcepts: ["hbm-address-mapping-boundary"],
-        sectionId: "mechanism",
-      },
-      {
-        level: "advanced",
-        question: "148B offset으로 channel 번호를 계산할 수 있습니까?",
+        question: "섹터 32개에 걸쳐 읽어도 HBM 명령 수가 32개라고 단정할 수 없는 이유는 무엇일까?",
         answerChecklist: [
-          "추가적인 주소 매핑 정보가 필요하다.",
-          "공개 안 되면 미확정",
-          "stride 실측",
+          "캐시에서 찾은 값은 아래 계층에서 다시 읽지 않아도 된다.",
+          "여러 요청을 하나로 합칠 수 있다.",
+          "버스트 크기와 쓰기 정책도 실제 전송량을 바꾼다.",
+          "섹터를 세는 곳과 HBM 명령을 세는 곳은 서로 다른 계층이다.",
         ],
         requiredConcepts: ["hbm-address-mapping-boundary"],
         sectionId: "mechanism",
       },
       {
         level: "advanced",
-        question: "적층 높이와 용량·대역폭·지연을 분리해 판정하세요.",
+        question: "37번 원소가 시작점에서 148바이트 떨어졌다는 정보로 채널 번호를 구할 수 있을까?",
         answerChecklist: [
-          "높이만으로 대역폭 두 배 아님",
-          "외부 폭과 pin 속도",
-          "pointer chasing 지연 제약",
+          "148바이트는 시작 주소와의 차이다. 채널 번호를 구하려면 주소 배정 규칙이 필요하다.",
+          "규칙이 공개되지 않았다면 채널 번호를 확정할 수 없다.",
+          "접근 간격을 바꿔 가며 지연과 실제 전송량을 측정한다.",
+        ],
+        requiredConcepts: ["hbm-address-mapping-boundary"],
+        sectionId: "mechanism",
+      },
+      {
+        level: "advanced",
+        question: "칩을 쌓은 높이는 용량과 대역폭, 응답 지연에 각각 어떤 영향을 줄까?",
+        answerChecklist: [
+          "층을 쌓으면 주로 용량과 패키지 구성이 바뀐다. 층을 두 배로 쌓는다고 대역폭이 두 배가 되지는 않는다.",
+          "외부 통로의 폭과 선당 전송률로 대역폭 상한을 구한다.",
+          "포인터를 따라갈 때는 앞선 값이 다음 주소를 정하므로 응답 지연이 속도를 제한할 수 있다.",
         ],
         requiredConcepts: ["hbm-stack-tsv-interface"],
         sectionId: "limits",
@@ -234360,73 +234381,73 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Synopsys HBM3 PHY ·interface features",
         href: "https://www.synopsys.com/designware-ip/interface-ip/hbm/hbm3-phy.html",
         problem:
-          "64개 배열의 실행과 메모리 요청을 공식 규칙 및 고정 소스로 대조합니다.",
-        contribution: "Synopsys HBM3 PHY ·interface features",
+          "덧셈 64번에 필요한 데이터를 옮길 때 스택 하나가 낼 수 있는 최대 대역폭을 구한다.",
+        contribution: "64비트 채널 16개 또는 32비트 의사 채널 32개로 총 데이터 폭 1,024비트를 설명한다.",
         assumptions:
-          "본문의 문서 버전과 source commit에 한정하며 사례 숫자는 학습 가정입니다.",
+          "HBM3 물리 계층 회로의 폭에 예시로 정한 선당 8 Gb/s를 적용한다.",
         evidenceScope:
-          "공식 원문에서 확인한 구조와 함수 표현. 실제 장치 성능 측정은 포함하지 않습니다.",
+          "공개 회로의 채널 수와 폭, 지원하는 선당 속도의 상한을 확인한다.",
         notClaim:
-          "모든 제품·compiler·접근 패턴의 동일한 실행 시간을 보장하지 않습니다.",
+          "이론상 상한만으로 개별 장치의 실제 전송률이나 코드의 실행 시간을 예측할 수 없다.",
         sectionId: "source",
       },
       {
-        title: "NVIDIA vectorAdd·3f1c509·52 행",
+        title: "NVIDIA vectorAdd · 3f1c509 · 52행",
         href: "https://github.com/NVIDIA/cuda-samples/blob/3f1c50965017932fc81e6d94a3fc9e04c105b312/Samples/0_Introduction/vectorAdd/vectorAdd.cu",
         problem:
-          "64개 배열의 실행과 메모리 요청을 공식 규칙 및 고정 소스로 대조합니다.",
-        contribution: "NVIDIA vectorAdd·3f1c509·52 행",
+          "64번 더할 때 입력과 출력에서 읽고 쓰는 유효 데이터 양을 계산한다.",
+        contribution: "두 배열의 같은 번호에 있는 값을 더해 결과 배열에 쓰는 식을 확인한다.",
         assumptions:
-          "본문의 문서 버전과 source commit에 한정하며 사례 숫자는 학습 가정입니다.",
+          "지정한 커밋의 원소당 계산식을 쓰고 4바이트 원소를 64개씩 처리한다고 가정한다.",
         evidenceScope:
-          "공식 원문에서 확인한 구조와 함수 표현. 실제 장치 성능 측정은 포함하지 않습니다.",
+          "원문에서 두 입력과 한 출력을 확인한다. 0.0f와의 덧셈을 제거했다는 조건은 계산을 위한 가정이다.",
         notClaim:
-          "모든 제품·compiler·접근 패턴의 동일한 실행 시간을 보장하지 않습니다.",
+          "컴파일러가 만든 명령 수와 실제 HBM 전송량은 원문만으로 확정할 수 없다.",
         sectionId: "comparison",
       },
       {
         title: "Synopsys HBM3 Controller ·command scheduling",
         href: "https://www.synopsys.com/designware-ip/interface-ip/hbm/hbm3-controller.html",
         problem:
-          "64개 배열의 실행과 메모리 요청을 공식 규칙 및 고정 소스로 대조합니다.",
+          "행을 읽는 동안 값을 되살리는 동작을 어떻게 처리할 수 있는지 살핀다.",
         contribution:
-          "Controller가 관리하는 channel·bank와 메모리 명령 지원 범위를 확인합니다.",
+          "제어기가 관리하는 채널과 뱅크, 명령 범위와 한 뱅크 또는 모든 뱅크를 자동으로 리프레시하는 기능을 확인한다.",
         assumptions:
-          "본문의 문서 버전과 source commit에 한정하며 사례 숫자는 학습 가정입니다.",
+          "해당 HBM3 제어기의 공개 기능과 본문의 단순화한 요청 경로를 대조한다.",
         evidenceScope:
-          "공식 원문에서 확인한 구조와 함수 표현. 실제 장치 성능 측정은 포함하지 않습니다.",
+          "한 뱅크 또는 모든 뱅크의 리프레시를 지원하는지 공개 자료로 확인한다.",
         notClaim:
-          "모든 제품·compiler·접근 패턴의 동일한 실행 시간을 보장하지 않습니다.",
+          "두 방식 중 무엇을 언제 쓰는지와 그동안 기다리는 요청 수는 공개 기능만으로 알 수 없다.",
         sectionId: "comparison",
       },
       {
-        title: "AMD CDNA4 Architecture 2258402-C·11 쪽",
+        title: "AMD CDNA4 Architecture 2258402-C · 11쪽",
         href: "https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/white-papers/amd-cdna-4-architecture-whitepaper.pdf",
         problem:
-          "64개 배열의 실행과 메모리 요청을 공식 규칙 및 고정 소스로 대조합니다.",
+          "선당 8 Gb/s라는 가정으로 계산한 용량과 대역폭을 제품의 공식 수치와 대조한다.",
         contribution:
-          "MI350 계열의 메모리 구성은 해당 SKU 공식 수치에 한정합니다.",
+          "MI350X와 MI355X에 쓰는 36 GB 스택 8개의 구성과 이론상 최대 대역폭을 확인한다.",
         assumptions:
-          "본문의 문서 버전과 source commit에 한정하며 사례 숫자는 학습 가정입니다.",
+          "백서 11쪽에 적힌 HBM3E 구성과 선당 전송률을 해당 두 제품에 적용한다.",
         evidenceScope:
-          "공식 원문에서 확인한 구조와 함수 표현. 실제 장치 성능 측정은 포함하지 않습니다.",
+          "백서의 용량 288 GB와 이론상 최대 대역폭 8 TB/s를 직접 계산한 8.192 TB/s와 구별한다.",
         notClaim:
-          "모든 제품·compiler·접근 패턴의 동일한 실행 시간을 보장하지 않습니다.",
+          "백서에서는 소수점 처리 방식이나 모든 프로그램의 실제 대역폭을 확인할 수 없다.",
         sectionId: "comparison",
       },
       {
-        title: "Synopsys HBM4 PHY·2026-10-04 확인",
+        title: "Synopsys HBM4 PHY · 2026-10-04 확인",
         href: "https://www.synopsys.com/designware-ip/interface-ip/hbm/hbm4-phy.html",
         problem:
-          "64개 배열의 실행과 메모리 요청을 공식 규칙 및 고정 소스로 대조합니다.",
+          "선당 속도가 같을 때 데이터 폭을 두 배로 넓히면 대역폭 상한이 어떻게 바뀌는지 계산한다.",
         contribution:
-          "HBM4의 2048비트 인터페이스와 64개 32비트 pseudo-channel을 확인합니다.",
+          "HBM4 회로의 데이터 폭은 2,048비트이고 32비트 의사 채널이 64개다.",
         assumptions:
-          "본문의 문서 버전과 source commit에 한정하며 사례 숫자는 학습 가정입니다.",
+          "폭의 영향만 비교하기 위해 HBM3와 똑같이 선당 8 Gb/s를 가정한다.",
         evidenceScope:
-          "공식 원문에서 확인한 구조와 함수 표현. 실제 장치 성능 측정은 포함하지 않습니다.",
+          "회로의 데이터 폭과 지원 속도를 확인한다. 대역폭 2.048 TB/s는 가정을 적용한 계산값이다.",
         notClaim:
-          "모든 제품·compiler·접근 패턴의 동일한 실행 시간을 보장하지 않습니다.",
+          "공개 회로의 기능만으로 GPU 출하 여부나 실제 응답 지연을 알 수 없다.",
         sectionId: "comparison",
       },
     ],

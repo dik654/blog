@@ -17,25 +17,25 @@ const SCENES: readonly { label: string; summary: string; note: string; lanes: re
   {
     label: "생산 쪽 알림",
     summary: "bar.arrive 0,64",
-    note: "생산자 쪽은 쓰기 뒤 도착만 알립니다. 소비자가 올 때까지 멈춰 서지 않습니다. 64명 모두가 같은 barrier 0에 모입니다.",
+    note: "쓰는 쪽은 7을 쓴 뒤 도착만 알린다. 읽는 쪽이 올 때까지 멈추지 않는다. 스레드 64개 모두 같은 0번 배리어에 참여한다.",
     lanes: [{ name: "생산자", segs: [WRITE, ARRIVE0] }, { name: "소비자", segs: [] }],
   },
   {
     label: "소비 쪽 대기",
     summary: "bar.sync 0,64 뒤 읽기",
-    note: "소비자 쪽은 같은 번호 0으로 bar.sync를 지난 뒤 읽습니다. 번호가 같아야 같은 완료를 기다립니다.",
+    note: "읽는 쪽은 같은 0번에 대해 bar.sync를 지난 뒤 읽는다. 두 쪽이 같은 번호를 써야 같은 작업의 완료를 기다린다.",
     lanes: [{ name: "생산자", segs: [WRITE, ARRIVE0] }, { name: "소비자", segs: [{ from: 0, to: 3, label: "일", tone: "idle" }, SYNC0, READ] }],
   },
   {
     label: "반대 방향 완료",
-    summary: "barrier 1 → 덮어쓰기 허용",
-    note: "소비가 끝난 뒤에는 barrier 1로 반대 방향의 완료를 알립니다. 생산자는 이것을 지나야 다음 값을 씁니다. 그래서 번호가 두 개 필요합니다.",
+    summary: "1번 배리어 뒤 덮어쓰기",
+    note: "읽기가 끝나면 1번 배리어로 반대 방향에 완료를 알린다. 쓰는 쪽은 이 지점을 지나야 다음 값을 쓸 수 있다. 그래서 번호가 두 개 필요하다.",
     lanes: [{ name: "생산자", segs: [WRITE, ARRIVE0, { from: 6, to: 9, label: "다른 일", tone: "idle" }, SYNC1, REWRITE] }, { name: "소비자", segs: [{ from: 0, to: 3, label: "일", tone: "idle" }, SYNC0, READ, ARRIVE1] }],
   },
   {
     label: "번호가 어긋나면",
     summary: "같은 완료가 아님",
-    note: "named barrier는 0–15의 논리적 자원 번호로 대기점을 구별합니다. 이렇게 잘못 적으면 소비자는 생산 완료가 아닌 다른 대기점을 기다리므로 읽기 전에 7이 보인다는 보장이 없습니다. PTX 예의 구조에는 이런 조합이 없습니다.",
+    note: "PTX의 배리어는 0부터 15까지 번호로 대기 지점을 구별한다. 두 쪽이 다른 번호를 쓰면 읽는 쪽이 엉뚱한 지점에서 기다린다. 7을 볼 수 있다는 보장이 없다. PTX의 예제는 이렇게 짜지 않는다.",
     lanes: [{ name: "생산자", segs: [WRITE, { from: 3, to: 6, label: "arrive 0", tone: "bad" }] }, { name: "소비자", segs: [{ from: 0, to: 3, label: "일", tone: "idle" }, { from: 3, to: 6, label: "sync 1", tone: "bad" }, { from: 6, to: 9, label: "읽기?", tone: "bad" }] }],
   },
 ];
@@ -44,9 +44,9 @@ export default function NamedBarrierViz() {
   return (
     <SceneShell
       eyebrow="번호 붙은 대기점"
-      title="생산과 소비를 번호 두 개로 어떻게 맞물릴까요"
-      description="PTX(NVIDIA GPU의 저수준 명령 표기) ISA 9.0의 생산자·소비자 예입니다. 가로는 진행 순서이고, arrive 칸은 도착만 알리는 지점, sync 칸은 기다리는 지점입니다."
-      ariaLabel="barrier 0으로 생산 완료를, barrier 1로 소비 완료를 알리는 순서"
+      title="번호 두 개로 쓰기와 읽기 순서를 어떻게 맞출까?"
+      description="NVIDIA GPU의 저수준 명령 표기인 PTX ISA 9.0의 예다. 가로로 읽는다. arrive에서 도착을 알리고 sync에서 기다린다."
+      ariaLabel="0번 배리어에서 쓰기 완료를 알리고 1번 배리어에서 읽기 완료를 알리는 순서"
       scenes={SCENES}
       render={(index) => <TimeLanes lanes={SCENES[index].lanes} max={15} />}
     />

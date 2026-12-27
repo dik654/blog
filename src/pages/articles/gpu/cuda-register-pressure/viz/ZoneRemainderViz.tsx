@@ -26,9 +26,9 @@ const rowY = (row: number) => TOP + row * (ROW_H + ROW_GAP);
 const LEGEND_Y = rowY(ZONES) + 12;
 
 const SCENES = [
-  { label: "전체를 한 번에 나누면", summary: "65,536÷3,072=21.33 → 21", note: "칸을 이어 붙여 세면 warp 21개입니다. 하지만 6번과 11번(빨간 점선)은 구역 경계에 걸칩니다. 구역을 무시하고 나눈 이 21을 실제 배치 수로 쓰면 안 됩니다." },
-  { label: "구역마다 내림하면", summary: `${PER_ZONE}개 × ${ZONES}구역 = ${CAPACITY}개`, note: `16,384÷3,072=5.33이라 구역마다 5개입니다. 각 구역 끝에 ${LEFTOVER.toLocaleString("en-US")}칸씩 남고 합치면 ${(LEFTOVER * ZONES).toLocaleString("en-US")}칸이지만, 식은 구역별로 내림하므로 이 나머지로 warp를 더 세지 않습니다.` },
-  { label: "8 warps씩 묶으면", summary: `${BLOCKS} blocks · ${PLACED}/64 = 25%`, note: "256-thread block은 8 warps입니다. 20자리에서 두 묶음 A·B를 놓으면 4자리는 묶음이 못 들어가 비어 있습니다. A·B가 어느 구역의 칸을 쓰는지는 설명용입니다(가정)." },
+  { label: "전체를 한 번에 나누면", summary: "65,536÷3,072=21.33 → 21", note: "칸을 이어 붙이면 21워프로 보인다. 하지만 빨간 점선으로 표시한 6번과 11번은 구역 경계에 걸친다. 구역을 무시한 21을 배치 수로 쓸 수 없다." },
+  { label: "구역마다 내림하면", summary: `${PER_ZONE}개 × ${ZONES}구역 = ${CAPACITY}개`, note: `16,384 ÷ 3,072 ≈ 5.33이므로 한 구역에 5워프가 들어간다. 구역 끝에 ${LEFTOVER.toLocaleString("en-US")}칸씩, 모두 ${(LEFTOVER * ZONES).toLocaleString("en-US")}칸이 남는다. 구역마다 따로 내림하므로 남은 칸을 합쳐 워프를 더 세지 않는다.` },
+  { label: "8워프씩 묶으면", summary: `${BLOCKS} blocks · ${PLACED}/64 = 25%`, note: "한 블록에 256스레드, 곧 8워프가 있다. 20자리에 두 블록 A와 B를 놓으면 네 자리만 남아 다음 묶음을 넣을 수 없다. A와 B가 쓰는 구역은 설명을 위해 임의로 정했다." },
 ] as const;
 
 function Part({ row, from, to, stroke, fill, dashed, label }: { row: number; from: number; to: number; stroke: string; fill: string; dashed?: boolean; label?: string }) {
@@ -81,10 +81,10 @@ export default function ZoneRemainderViz() {
   return (
     <SceneShell
       eyebrow="96 registers/thread"
-      title="21이라는 계산이 20을 거쳐 16 warps로 줄어듭니다"
-      description="네 줄이 안쪽의 네 구역(각 16,384칸)이고, 네모 하나가 warp 하나의 예약량 3,072칸입니다. 길이는 칸 수에 비례합니다."
-      note="CC 7.0의 네 구역·256칸 배정 단위를 쓰는 설명 모형입니다. 다른 자원 한도는 따로 계산합니다."
-      ariaLabel="96 registers per thread에서 21, 20, 16 warps로 줄어드는 계산"
+      title="21워프로 보이던 자리에 20워프를 담고 16워프를 배치한다"
+      description="네 줄은 각각 16,384칸인 구역이다. 네모 하나는 워프 하나의 예약량인 3,072칸이다. 길이는 칸 수에 비례한다."
+      note="등급 7.0에서 네 구역과 256칸의 배정 단위를 쓰는 모형이다. 다른 자원 한도는 따로 계산한다."
+      ariaLabel="스레드당 레지스터 96개를 쓸 때 21워프로 보이던 수가 20워프와 16워프로 줄어드는 계산"
       scenes={SCENES}
       render={(active) => (
         <svg viewBox={`0 0 360 ${LEGEND_Y + 6}`} className="mx-auto h-auto w-full max-w-[600px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>
@@ -96,7 +96,7 @@ export default function ZoneRemainderViz() {
           ))}
           {active === 0 ? flowingWarps() : zoneWarps(active === 2)}
           <text x={LEFT} y={LEGEND_Y} fontSize={11} fill="#64748b">
-            {active === 0 ? "줄 끝에서 다음 줄로 이어 셈 · 빨간 점선 = 경계에 걸침" : active === 1 ? `줄 끝 빈칸 = 구역마다 ${LEFTOVER.toLocaleString("en-US")}칸 남음` : "A·B = block 두 개 · 빔 = 묶음이 못 들어간 자리"}
+            {active === 0 ? "줄을 이어 센 결과 · 빨간 점선은 경계에 걸친 자리" : active === 1 ? `줄 끝 빈칸 = 구역마다 ${LEFTOVER.toLocaleString("en-US")}칸 남음` : "A와 B는 두 블록 · 빈 곳은 다음 묶음이 들어가지 못한 자리"}
           </text>
         </svg>
       )}

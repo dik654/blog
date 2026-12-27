@@ -6,9 +6,9 @@ import SceneShell from "./SceneShell";
  * 4층·8층은 모형이며 특정 제품의 적층 수가 아닙니다.
  */
 const SCENES = [
-  { label: "기준", summary: "1,024비트 → 1,024GB/s", layers: 4, width: 1024, note: "네 층은 모형입니다. 아래쪽 인터페이스에서 나가는 폭 1,024비트에 선당 8Gb/s를 가정하면 이론상 상한은 1,024GB/s입니다." },
-  { label: "층만 두 배", summary: "대역폭 상한 그대로", layers: 8, width: 1024, note: "층은 주로 용량과 패키지 구성을 바꿉니다. 외부 폭과 선당 속도(pin 속도)가 유지되면 층 수에 비례해 대역폭이 늘지 않습니다. 계산은 그대로 1,024GB/s입니다." },
-  { label: "폭을 두 배", summary: "2,048비트 → 2,048GB/s", layers: 4, width: 2048, note: "HBM4 공개 PHY의 2,048비트에 같은 선당 8Gb/s를 가정한 인터페이스 계산입니다. 폭이 두 배라 상한이 두 배일 뿐 응답 지연이 절반이라는 뜻이 아니며, 특정 GPU의 실측 성능도 아닙니다." },
+  { label: "네 층 모형", summary: "1,024비트 → 1,024 GB/s", layers: 4, width: 1024, note: "이 모형에서는 네 층을 쌓았다. 아래쪽 인터페이스의 폭이 1,024비트이고 선당 속도가 8 Gb/s라고 가정하면 대역폭 상한은 1,024 GB/s다." },
+  { label: "층만 두 배", summary: "대역폭 상한은 그대로", layers: 8, width: 1024, note: "층을 더 쌓으면 주로 용량과 패키지 구성이 바뀐다. 외부 폭과 선당 속도가 같다면 대역폭 상한은 그대로 1,024 GB/s다." },
+  { label: "폭을 두 배", summary: "2,048비트 → 2,048 GB/s", layers: 4, width: 2048, note: "HBM4 공개 회로의 폭 2,048비트에 똑같이 선당 8 Gb/s를 가정했다. 폭이 두 배라 상한도 두 배가 된다. 특정 GPU의 실측 성능이나 응답 지연이 절반으로 줄었는지는 이 계산으로 알 수 없다." },
 ] as const;
 
 const BASE_Y = 136;
@@ -20,9 +20,9 @@ export default function LayersWidthViz() {
   return (
     <SceneShell
       eyebrow="높이와 폭"
-      title="위로 쌓는 일과 옆으로 넓히는 일은 다른 축입니다"
-      description="왼쪽은 적층을 옆에서 본 모형이고 오른쪽 띠가 바깥 통로의 폭입니다. 선당 속도는 8Gb/s로 놓은 계산 가정입니다."
-      ariaLabel="층 수를 두 배로 할 때와 데이터 폭을 두 배로 할 때의 대역폭 상한 비교"
+      title="층이 늘 때와 통로가 넓어질 때 무엇이 달라질까?"
+      description="왼쪽은 칩을 쌓은 모습을 옆에서 본 모형이다. 오른쪽 띠는 외부 통로의 폭을 나타낸다. 선마다 8 Gb/s를 보낸다고 가정한다."
+      ariaLabel="층 수를 두 배로 늘릴 때와 데이터 폭을 두 배로 늘릴 때의 대역폭 상한 비교"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];

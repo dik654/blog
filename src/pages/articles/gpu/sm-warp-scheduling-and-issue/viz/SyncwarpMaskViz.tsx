@@ -20,37 +20,37 @@ const CASES: readonly { bits: readonly number[]; lanes: readonly { state: LaneSt
   {
     bits: [1, 1, 1, 1],
     lanes: [{ state: "call", order: 1, text: "호출" }, { state: "call", order: 3, text: "호출" }, { state: "call", order: 2, text: "호출" }, { state: "away", text: "호출 없음", bad: true }],
-    verdict: "규칙 위반 · mask에 있는 lane 3의 대응 호출 없음",
+    verdict: "규칙 위반 · 마스크에 있는 레인 3의 대응 호출 없음",
     ok: false,
   },
   {
     bits: [1, 1, 0, 1],
-    lanes: [{ state: "call", order: 3, text: "호출" }, { state: "call", order: 1, text: "호출" }, { state: "call", order: 2, text: "자기 bit 0", bad: true }, { state: "call", order: 4, text: "호출" }],
-    verdict: "규칙 위반 · 호출한 lane 2의 bit가 mask에 없음",
+    lanes: [{ state: "call", order: 3, text: "호출" }, { state: "call", order: 1, text: "호출" }, { state: "call", order: 2, text: "자기 비트 0", bad: true }, { state: "call", order: 4, text: "호출" }],
+    verdict: "규칙 위반 · 호출한 레인 2의 비트가 마스크에 없음",
     ok: false,
   },
   {
     bits: [1, 1, 0, 0],
     lanes: [{ state: "call", order: 2, text: "호출" }, { state: "call", order: 1, text: "호출" }, { state: "outside", text: "참여 안 함" }, { state: "outside", text: "참여 안 함" }],
-    verdict: "규칙 충족 · 보장은 lane 0·1 사이에만",
+    verdict: "규칙 충족 · 보장은 레인 0·1 사이에만",
     ok: true,
   },
 ];
 
 const SCENES = [
-  { label: "모두 호출", summary: "mask 1 1 1 1", note: "__syncwarp(mask)는 지정한 참여 thread들의 대기와 메모리 순서를 보장하는 도구입니다. 같은 warp라는 이유로 같은 지점에 함께 도착한다고 가정하지 않으므로 도착 순서를 섞어 그렸습니다(가정)." },
-  { label: "참여자가 빠짐", summary: "mask 1 1 1 1 · 호출 3개", note: "Mask에 포함된 종료하지 않은 thread는 같은 mask의 대응 호출을 실행해야 합니다. Lane 3이 다른 경로로 가서 호출하지 않으면 일부 참여자가 도달하지 않는 대기가 되어 문제가 생깁니다." },
-  { label: "자기 bit가 없음", summary: "mask 1 1 0 1 · 호출 4개", note: "각 호출 thread의 bit가 mask에 있어야 합니다. Lane 2는 호출했지만 자기 자리가 0입니다." },
-  { label: "mask 밖의 자리", summary: "mask 1 1 0 0 · 호출 2개", note: "순서 보장은 참여 범위 안에서만 성립하며, block 전체나 다른 block의 순서를 제공하지 않습니다. 빠진 참여자를 덮으려고 아무 mask나 쓰면 안 되므로 누가 무엇을 언제 읽는지부터 확인합니다." },
+  { label: "모두 호출", summary: "mask 1 1 1 1", note: "__syncwarp(mask)는 지정한 스레드들이 서로 기다리고 메모리 접근 순서를 지키도록 한다. 같은 워프의 스레드도 도착 시점이 다를 수 있어 도착 순서를 섞었다." },
+  { label: "참여자가 빠짐", summary: "mask 1 1 1 1 · 호출 3개", note: "마스크에 포함된 스레드 중 아직 끝나지 않은 스레드는 같은 마스크로 대응하는 호출을 해야 한다. 레인 3이 다른 경로로 빠져 호출하지 않으면 이 규칙을 어긴다." },
+  { label: "자기 비트 누락", summary: "마스크 1 1 0 1 · 호출 4개", note: "호출한 스레드의 비트가 마스크에 있어야 한다. 레인 2가 호출했는데 자기 비트는 0이다." },
+  { label: "마스크 밖의 레인", summary: "마스크 1 1 0 0 · 호출 2개", note: "메모리 순서는 참여자 사이에서만 보장된다. 블록 전체나 다른 블록에 적용되지는 않는다. 임의로 마스크를 바꾸기 전에 누가 어떤 값을 언제 읽는지 확인한다." },
 ] as const;
 
 export default function SyncwarpMaskViz() {
   return (
     <SceneShell
       eyebrow="__syncwarp(mask)의 참여 규칙"
-      title="Mask의 bit와 실제 호출이 자리마다 맞아야 합니다"
-      description="Mask는 참여할 thread를 자리마다 1로 표시한 값입니다. 한 warp의 32자리 중 네 자리만 그렸고 왼쪽 bit부터 lane 0으로 읽습니다(그림의 가정). 동그라미 숫자는 도착 순서입니다."
-      ariaLabel="mask bit와 호출 여부 조합별 규칙 충족 여부"
+      title="마스크에 표시한 레인과 호출한 레인이 맞아야 한다"
+      description="참여할 스레드를 마스크에 1로 표시한다. 워프의 32자리 중 네 자리만 그렸다. 왼쪽부터 레인 0, 1, 2, 3 순이다. 동그라미 속 숫자는 도착 순서다."
+      ariaLabel="마스크의 비트와 호출 여부가 참여 규칙을 충족하는지 비교"
       scenes={SCENES}
       render={(index) => {
         const item = CASES[index];

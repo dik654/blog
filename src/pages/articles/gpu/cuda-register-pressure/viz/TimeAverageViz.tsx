@@ -14,9 +14,9 @@ const SLICE = 150;
 const h = (percent: number) => percent * PER_PERCENT;
 
 const SCENES = [
-  { label: "첫 회차", summary: "64/256 = 25%", note: "SM 4개의 분모는 4×64=256 warps입니다. block 8개, warp 64개가 놓이면 25%입니다." },
-  { label: "다음 회차", summary: "16/256 = 6.25%", note: "남은 block 2개, warp 16개입니다. 분모는 그대로 256이라 막대가 낮아집니다. 두 회차의 시간은 같다고 놓았습니다(가정)." },
-  { label: "전체 시간으로 평균", summary: "(25+6.25)/2 = 15.625%", note: "모든 SM을 전체 경과 시간으로 평균 낸 값입니다. 점선 높이로 두 칸을 채운 넓이가 두 막대의 넓이 합과 같습니다. 특정 Nsight metric의 출력값이 아니며, SM이 활동한 cycle만 분모로 삼으면 비어 있는 시간의 취급이 달라집니다." },
+  { label: "첫 회차", summary: "64/256 = 25%", note: "SM 네 개의 최대치는 4 × 64 = 256워프다. 블록 여덟 개에 든 64워프를 놓으면 점유율은 25%다." },
+  { label: "다음 회차", summary: "16/256 = 6.25%", note: "남은 블록이 두 개라 워프는 16개다. 분모가 256으로 같아 막대가 낮아진다. 두 회차의 길이는 같다고 가정했다." },
+  { label: "전체 시간으로 평균", summary: "(25+6.25)/2 = 15.625%", note: "모든 SM을 전체 경과 시간에 걸쳐 평균했다. 점선 높이까지 두 칸을 채우면 넓이가 두 막대의 넓이 합과 같다. 특정 Nsight 지표의 출력으로 볼 수는 없다. SM이 활동한 주기만 분모에 넣으면 빈 시간을 처리하는 방식이 달라진다." },
 ] as const;
 
 function Slice({ x, percent, text, name }: { x: number; percent: number; text: string; name: string }) {
@@ -33,8 +33,8 @@ export default function TimeAverageViz() {
   return (
     <SceneShell
       eyebrow="시간 평균"
-      title="두 회차를 시간으로 평균하면 15.625%가 됩니다"
-      description="96 registers/thread·256-thread block을 SM 4개에 적용하고 block 10개가 같은 시간 동안 일한다고 가정한 계산입니다. 가로는 시간, 세로는 하드웨어 최대 warp 대비 비율입니다."
+      title="길이가 같은 두 회차의 평균은 15.625%다"
+      description="스레드당 레지스터 96개를 쓰는 256스레드 블록 열 개가 SM 네 개에서 각각 같은 시간 동안 일한다고 가정한다. 가로는 시간이고 세로는 최대 워프 수 대비 비율이다."
       ariaLabel="두 회차의 비율과 전체 시간 평균"
       scenes={SCENES}
       render={(active) => (

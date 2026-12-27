@@ -8,34 +8,34 @@ import SceneShell from "./SceneShell";
  */
 type Node = { id: string; title: string; body: string };
 
-const ROOT: Node = { id: "root", title: "측정점이 상한 아래", body: "선 아래라는 사실만으로 원인을 알 수 없습니다." };
+const ROOT: Node = { id: "root", title: "측정점이 상한 아래", body: "속도가 상한보다 낮다는 사실만으로는 원인을 알 수 없다." };
 
 const BRANCHES: readonly { head: Node; leaves: readonly Node[] }[] = [
   {
-    head: { id: "dram", title: "DRAM throughput이 높음", body: "Byte를 줄여 시간도 주는지 봅니다." },
-    leaves: [{ id: "dram-leaf", title: "시간도 줄면", body: "대역폭 병목이라는 증거가 쌓입니다." }],
+    head: { id: "dram", title: "DRAM 처리량이 높다", body: "전송량을 줄이고 시간도 줄어드는지 본다." },
+    leaves: [{ id: "dram-leaf", title: "시간도 줄었다", body: "대역폭이 병목이라는 근거가 된다." }],
   },
   {
-    head: { id: "low", title: "DRAM·계산 pipe 둘 다 낮음", body: "Ready warp, 직렬 의존, 작은 grid, launch 공백을 확인합니다." },
+    head: { id: "low", title: "전송과 계산 모두 낮다", body: "실행 가능한 워프와 명령 간 의존 관계, 작은 그리드와 호출 사이의 공백을 확인한다." },
     leaves: [
-      { id: "dep", title: "다음 주소가 이전 읽기 값에 달림", body: "독립 작업을 늘리거나 의존 경로를 바꿉니다." },
-      { id: "launch", title: "kernel 1000개 × 4μs = 4ms (가정)", body: "Launch 수를 줄여 보고 전체 시간을 다시 잽니다." },
+      { id: "dep", title: "다음 주소가 이전 값에 달렸다", body: "독립 작업을 늘리거나 의존 경로를 바꾼다." },
+      { id: "launch", title: "커널 1,000개 × 4 μs = 4 ms", body: "호출 수를 줄여 보고 전체 시간을 잰다." },
     ],
   },
   {
-    head: { id: "pipe", title: "계산 상한 쪽을 의심", body: "실제로 쓴 pipe의 throughput과 명령 구성을 봅니다." },
-    leaves: [{ id: "pipe-leaf", title: "같은 연산 종류로 비교", body: "다른 dtype의 peak나 임의 문턱 하나로 확정하지 않습니다." }],
+    head: { id: "pipe", title: "연산 상한에 가깝다", body: "실행 경로의 처리량과 명령 구성을 본다." },
+    leaves: [{ id: "pipe-leaf", title: "같은 연산끼리 비교한다", body: "다른 자료형의 최고 성능이나 임의의 기준 하나만으로 단정하지 않는다." }],
   },
 ];
 
 const ALL_NODES: readonly Node[] = [ROOT, ...BRANCHES.flatMap((branch) => [branch.head, ...branch.leaves])];
 
 const SCENES = [
-  { label: "출발점", summary: "원인은 아직 미정", path: ["root"], note: "측정한 성능이 계산한 상한보다 낮다는 것까지만 알았습니다. 어떤 counter가 높고 낮은지에 따라 다음 질문이 갈립니다." },
-  { label: "DRAM이 높을 때", summary: "byte를 줄여 시간 확인", path: ["root", "dram", "dram-leaf"], note: "DRAM throughput이 높으면 byte를 줄이는 실험을 합니다. 시간도 함께 줄 때 대역폭 병목이라는 증거가 쌓입니다. 이미 대역폭을 채웠다면 작업 수만 늘려서는 바이트당 시간이 줄지 않습니다." },
-  { label: "둘 다 낮고 의존이 있을 때", summary: "독립 작업 늘리기", path: ["root", "low", "dep"], note: "DRAM과 계산 pipe가 모두 낮다면 기다리는 이유를 찾습니다. 다음 주소가 이전 읽기 값에 달려 있으면 통로가 넓어도 요청을 낼 수 없습니다." },
-  { label: "둘 다 낮고 launch가 많을 때", summary: "1000 × 4μs = 4ms (가정)", path: ["root", "low", "launch"], note: "작은 kernel 1000개를 순차로 내면 시작 비용만 4ms가 됩니다. byte를 조금 줄이기보다 launch 수를 줄이는 실험이 유용할 수 있습니다. 다만 fusion은 register와 shared memory를 늘려 spill이나 상주 자원 감소를 부를 수 있으니 전체 시간을 다시 잽니다." },
-  { label: "계산 쪽을 의심할 때", summary: "실제 pipe와 dtype로 비교", path: ["root", "pipe", "pipe-leaf"], note: "계산 상한에 가까운지는 실제로 쓴 pipe의 throughput과 명령 구성으로 봅니다. Scalar FP32 덧셈에 FP16 Tensor peak를 넣으면 다른 계산기의 능력을 비교하게 되고, 어느 pipe가 80%를 넘었다는 임의 문턱만으로 compute-bound를 확정하지 않습니다." },
+  { label: "출발점", summary: "원인은 아직 미정", path: ["root"], note: "실제 처리량이 계산한 상한보다 낮다. 측정 지표에 따라 원인을 확인할 실험을 고른다." },
+  { label: "DRAM 처리량이 높을 때", summary: "전송량을 줄이고 시간 확인", path: ["root", "dram", "dram-leaf"], note: "DRAM 처리량이 높다면 옮기는 양을 줄여 본다. 시간도 줄면 대역폭이 병목이라는 근거가 된다. 대역폭을 이미 채웠다면 일의 수만 늘려도 바이트당 시간은 줄지 않는다." },
+  { label: "전송과 계산 모두 낮을 때", summary: "독립 작업 늘리기", path: ["root", "low", "dep"], note: "DRAM과 연산 처리량이 모두 낮다면 무엇을 기다리는지 살핀다. 이전에 읽은 값이 있어야 다음 주소가 정해지면 대역폭이 넓어도 요청을 낼 수 없다." },
+  { label: "호출이 많을 때", summary: "1,000 × 4 μs = 4 ms 가정", path: ["root", "low", "launch"], note: "작은 커널 1,000개를 순서대로 내면 호출 비용만 4 ms라고 하자. 호출 수를 줄여 본다. 커널을 합치면 레지스터와 공유 메모리를 더 써서 스필이 생기거나 함께 머물 수 있는 작업 수가 줄 수 있다. 전체 시간을 다시 잰다." },
+  { label: "연산이 병목일 때", summary: "같은 실행 경로와 자료형 비교", path: ["root", "pipe", "pipe-leaf"], note: "실제 실행 경로의 처리량과 명령 구성을 확인한다. FP32 스칼라 덧셈에 FP16 텐서 연산의 상한을 적용할 수 없다. 한 실행 경로의 사용률이 80%를 넘었다고 연산이 병목이라고 단정할 수도 없다." },
 ] as const;
 
 function Box({ node, on, strong = false, hideIdleBody = false }: { node: Node; on: boolean; strong?: boolean; hideIdleBody?: boolean }) {
@@ -55,10 +55,10 @@ export default function BelowRoofBranchViz() {
   return (
     <SceneShell
       eyebrow="상한 아래의 갈래"
-      title="어느 counter가 높은지에 따라 다음 실험이 달라집니다"
-      description="파란 칸이 지금 따라가는 길이며 설명도 그 칸에만 펼칩니다. 좁은 화면에서는 그 길만 보입니다. 각 칸은 확인할 질문이며, 칸에 도착했다고 원인이 확정되지는 않습니다."
-      note="9절과 10절의 관찰을 한 나무로 모았습니다. 4μs와 1000개는 본문의 가정입니다."
-      ariaLabel="측정점이 상한 아래일 때 DRAM, 계산 pipe, 의존, launch 비용에 따라 갈리는 다음 실험"
+      title="어느 지표가 높은지에 따라 다음 실험이 달라진다"
+      description="파란 칸은 현재 살피는 경로다. 이 칸의 설명만 펼쳐진다. 좁은 화면에는 해당 경로만 보인다. 각 칸에서는 원인으로 의심되는 조건을 확인한다."
+      note="9절과 10절의 관찰 결과를 모았다. 4 μs와 커널 1,000개는 예로 든 수치다."
+      ariaLabel="측정값이 상한보다 낮을 때 DRAM 전송, 연산, 의존 관계와 호출 비용을 구분하는 과정"
       scenes={SCENES}
       render={(active) => {
         return (
@@ -73,7 +73,7 @@ export default function BelowRoofBranchViz() {
                         <Box node={node} on />
                       </div>
                     ))}
-                    {scene.path.length === 1 && <p className="px-1 text-xs leading-5 text-muted-foreground">다음 장면부터 갈래 하나씩 따라갑니다: DRAM이 높을 때 · 둘 다 낮을 때(의존, launch) · 계산 쪽을 의심할 때.</p>}
+                    {scene.path.length === 1 && <p className="px-1 text-xs leading-5 text-muted-foreground">다음 장면은 전송 속도가 높을 때, 전송과 계산이 모두 느릴 때, 연산이 병목으로 의심될 때를 차례로 살핀다.</p>}
                   </div>
                 ))}
               />

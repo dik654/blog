@@ -193,48 +193,48 @@ const gpu: Category = {
     },
     {
       slug: "hbm-stack-and-memory-requests",
-      title: "HBM 적층 구조에서 코드의 메모리 요청까지",
+      title: "HBM에서 배열의 값을 읽는 과정",
       subcategory: "gpu-fundamentals",
       sections: [
   {
     "id": "overview",
-    "title": "1 · 메모리를 높이 쌓으면 프로그램이 왜 빨라질 수 있을까요"
+    "title": "1 · 메모리 칩을 높이 쌓으면 덧셈이 빨라질까?"
   },
   {
     "id": "black-box",
-    "title": "2 · 계산부가 요청하면 저장부는 주소를 찾아 데이터를 보냅니다"
+    "title": "2 · 계산 장치가 주소를 보내면 메모리에서 값이 돌아온다"
   },
   {
     "id": "case",
-    "title": "3 · 유효 128바이트를 읽어도 필요한 조각은 4개 또는 32개입니다"
+    "title": "3 · 128바이트를 읽는데 왜 네 조각 또는 32조각이 필요할까?"
   },
   {
     "id": "picture",
-    "title": "4 · 여러 층의 저장 칩이 넓은 아래 통로로 연결됩니다"
+    "title": "4 · 쌓인 칩을 세로로 잇고 계산 칩과 가로로 연결한다"
   },
   {
     "id": "need",
-    "title": "5 · 많은 연결선은 처리량을 키우지만 열과 제조 비용도 늘립니다"
+    "title": "5 · 통로를 넓히려면 열과 조립 비용도 따져야 한다"
   },
   {
     "id": "names",
-    "title": "6 · 적층과 채널, 행을 여는 동작은 서로 다른 역할입니다"
+    "title": "6 · 층을 연결하는 부품과 값을 읽는 통로를 구별한다"
   },
   {
     "id": "mechanism",
-    "title": "7 · 요청을 합친 뒤에도 행을 열고 기다리는 동작이 남습니다"
+    "title": "7 · 읽을 행이 이미 열렸는지에 따라 기다리는 시간이 다르다"
   },
   {
     "id": "source",
-    "title": "8 · HBM3의 1024비트 폭에 가정한 속도를 곱합니다"
+    "title": "8 · 폭 1,024비트에 선당 8 Gb/s를 곱하면 얼마일까?"
   },
   {
     "id": "comparison",
-    "title": "9 · 같은 64개 덧셈의 연산량과 바이트를 같은 경계에서 셉니다"
+    "title": "9 · 배열에서 읽고 쓴 양은 HBM 전송량과 같을까?"
   },
   {
     "id": "limits",
-    "title": "10 · 메모리 사양은 서로 다른 단위로 읽어야 합니다"
+    "title": "10 · 층 수와 대역폭, 응답 지연을 따로 확인한다"
   }
 ],
       component: () => import("@/pages/articles/gpu/hbm-stack-and-memory-requests"),
@@ -389,72 +389,72 @@ const gpu: Category = {
     },
     {
       slug: "sm-warp-scheduling-and-issue",
-      title: "GPU 명령 발행: 배치된 일과 지금 시작할 수 있는 일",
+      title: "워프가 명령을 내보낼 수 있는 세 가지 조건",
       subcategory: "gpu-fundamentals",
       sections: [
     {
     "id": "overview",
-    "title": "1 · 일이 많이 남아 있어도 지금 시작할 수 있는 일은 없을 수 있습니다"
+    "title": "1. 네 묶음이 모두 기다리면 명령을 내보낼 수 없다"
     },
     {
     "id": "black-box",
-    "title": "2 · 맡은 일 중 준비된 명령을 하나 골라 내보냅니다"
+    "title": "2. 다음 명령을 고르려면 무엇이 필요할까?"
     },
     {
     "id": "case",
-    "title": "3 · 네 묶음 중 한 묶음의 첫 결과가 더 늦게 도착합니다"
+    "title": "3. A의 첫 결과는 눈금 5에, B의 첫 결과는 10에 도착한다"
     },
     {
     "id": "picture",
-    "title": "4 · 먼저 보낸 결과를 기다리는 동안 다른 묶음을 선택합니다"
+    "title": "4. B의 읽기가 빨라지면 여섯째 눈금이 채워진다"
     },
     {
     "id": "why",
-    "title": "5 · 기다리는 값과 선택할 일을 따로 관리해야 합니다"
+    "title": "5. 입력값만 도착하면 바로 시작할 수 있을까?"
     },
     {
     "id": "names",
-    "title": "6 · 작업 묶음과 세 상태를 이름으로 구별합니다"
+    "title": "6. 배치된 워프 중 어떤 워프가 발행 후보일까?"
     },
     {
     "id": "trace",
-    "title": "7 · 여섯째 clock에는 네 warp가 모두 다음 결과를 기다립니다"
+    "title": "7. 여섯째 클록에서 가장 빠른 결과도 7에 온다"
     },
     {
     "id": "sm-structure",
-    "title": "8 · 실제 배치 단위와 발행 상한을 연결합니다"
+    "title": "8. H100 SXM5의 발행 상한은 어떻게 구할까?"
     },
     {
     "id": "issue-scoreboard",
-    "title": "9 · 공식 후보 조건에 같은 여섯째 clock을 넣습니다"
+    "title": "9. 클록 5에는 후보 하나가 있고 6에는 없다"
     },
     {
     "id": "profiler-states",
-    "title": "10 · 어디에서 기다리는지와 후보에서 밀렸는지를 구별합니다"
+    "title": "10. 준비됐어도 다른 워프가 뽑힐 수 있다"
     },
     {
     "id": "latency-hiding",
-    "title": "11 · 매 순간 네 후보보다 네 개의 독립된 일이 필요합니다"
+    "title": "11. 네 워프가 번갈아 명령을 내면 지연 4클록을 가릴 수 있다"
     },
     {
     "id": "memory-and-bubbles",
-    "title": "12 · 긴 읽기 지연은 요청 수와 실제 수용량을 함께 봅니다"
+    "title": "12. 읽기 지연이 500클록이면 진행 중인 요청은 몇 개여야 할까?"
     },
     {
     "id": "divergence",
-    "title": "13 · 조건이 갈리면 같은 명령의 참여 자리도 줄어듭니다"
+    "title": "13. 명령을 계속 내도 레인의 절반이 쉴 수 있다"
     },
     {
     "id": "thread-scheduling",
-    "title": "14 · Lane별 진행 상태가 있어도 동기화 규칙은 필요합니다"
+    "title": "14. 레인마다 따로 진행해도 동기화는 필요하다"
     },
     {
     "id": "evidence",
-    "title": "15 · 원문의 정의와 모형의 가정값을 구별합니다"
+    "title": "15. 여섯 클록의 시간표에서 어떤 값이 가정일까?"
     },
     {
     "id": "limits",
-    "title": "16 · 명령을 더 낼 수 있는 이유와 유효한 일을 구별합니다"
+    "title": "16. 빈자리를 채운 뒤에는 실제로 끝낸 일을 잰다"
     }
     ],
       component: () => import("@/pages/articles/gpu/sm-warp-scheduling-and-issue"),
@@ -546,144 +546,144 @@ const gpu: Category = {
     },
     {
       slug: "gpu-memory-hierarchy-and-roofline",
-      title: "GPU memory hierarchy 와 roofline: 네 가지 bound",
+      title: "GPU 메모리 계층과 루프라인으로 구별하는 네 가지 병목",
       subcategory: "gpu-fundamentals",
       sections: [
     {
     "id": "overview",
-    "title": "1 · 계산기는 놀고 있는데 왜 프로그램은 끝나지 않을까요"
+    "title": "1 · 64번만 더하는데 GPU는 무엇을 기다릴까?"
     },
     {
     "id": "black-box",
-    "title": "2 · 가까운 곳에서 찾으면 먼 저장 장치로 가지 않습니다"
+    "title": "2 · 가까운 곳에서 값을 찾으면 어디까지 덜 읽을까?"
     },
     {
     "id": "case",
-    "title": "3 · 64번 더하려고 유효 768바이트를 읽고 씁니다"
+    "title": "3 · 두 배열을 읽고 결과를 쓰면 총 768바이트다"
     },
     {
     "id": "picture",
-    "title": "4 · 연속 128바이트는 32바이트 조각 4개에 들어갑니다"
+    "title": "4 · 연속된 128바이트가 언제 다섯 조각에 걸칠까?"
     },
     {
     "id": "need",
-    "title": "5 · 같은 요청을 합치고 중간값을 재사용하면 이동을 줄일 수 있습니다"
+    "title": "5 · 주소를 모으는 일과 값을 재사용하는 일은 어떻게 다를까?"
     },
     {
     "id": "names",
-    "title": "6 · 저장 계층과 주소 공간은 다른 분류입니다"
+    "title": "6 · 누가 쓸 수 있는 값이고 어디에 저장될까?"
     },
     {
     "id": "mechanism",
-    "title": "7 · 1/12 FLOP/B에 1TB/s를 곱하면 약 83.3GFLOP/s입니다"
+    "title": "7 · 1/12 FLOP/B에 1 TB/s를 곱하면 약 83.3 GFLOP/s다"
     },
     {
     "id": "source",
-    "title": "8 · 공식 대역폭 식의 읽기와 쓰기에 512와 256을 넣습니다"
+    "title": "8 · 512바이트와 256바이트를 더해 실행 시간으로 나눈다"
     },
     {
     "id": "comparison",
-    "title": "9 · 실제 코드의 한 덧셈과 분석 도구의 여러 자원을 대조합니다"
+    "title": "9 · 실제 덧셈 한 줄을 어느 처리량과 비교할까?"
     },
     {
     "id": "limits",
-    "title": "10 · 상한에 못 미치는 이유에 따라 다음 실험을 고릅니다"
+    "title": "10 · 실제 처리량이 상한보다 낮으면 무엇부터 바꿀까?"
     }
     ],
       component: () => import("@/pages/articles/gpu/gpu-memory-hierarchy-and-roofline"),
     },
     {
       slug: "cuda-sync-streams",
-      title: "CUDA 동기화와 스트림: 같은 값을 안전하게 넘기며 작업 겹치기",
+      title: "CUDA 스트림으로 복사와 계산을 안전하게 겹치는 법",
       subcategory: "gpu-fundamentals",
       sections: [
   {
     "id": "overview",
-    "title": "1. 기다려야 할 일만 기다리면 다른 일을 함께 진행할 수 있습니다"
+    "title": "1. 앞 작업이 끝나기 전에 무엇을 시작해도 될까?"
   },
   {
     "id": "black-box",
-    "title": "2. 값을 보내고 바꾼 뒤 돌아온 결과를 확인합니다"
+    "title": "2. 7을 보내고 1을 더한 뒤 8을 돌려받는다"
   },
   {
     "id": "case",
-    "title": "3. 두 묶음이 각각 2·5·2ms를 쓰는 경우를 놓습니다"
+    "title": "3. 두 묶음을 차례로 처리하면 18 ms가 걸린다"
   },
   {
     "id": "picture",
-    "title": "4. 같은 시간축에서 비어 있는 곳을 채웁니다"
+    "title": "4. A를 계산하는 동안 B를 보내면 14 ms에 끝난다"
   },
   {
     "id": "why",
-    "title": "5. 작업 순서와 저장 공간의 사용 시간을 함께 정해야 합니다"
+    "title": "5. 저장 자리는 마지막 사용이 끝나야 다시 쓸 수 있다"
   },
   {
     "id": "names",
-    "title": "6. 순서 있는 줄은 stream이고 완료 표식은 event입니다"
+    "title": "6. 스트림에 순서를 정하고 이벤트로 완료를 알린다"
   },
   {
     "id": "streams",
-    "title": "7. A의 7이 돌아와 8이 될 때까지 같은 줄을 따라갑니다"
+    "title": "7. 첫 결과는 9 ms 뒤에 오고 이후에는 5 ms마다 온다"
   },
   {
     "id": "source-pipeline",
-    "title": "8. 공식 예제의 배열과 반복문에 같은 값을 넣습니다"
+    "title": "8. 공식 예제는 두 자리를 어떻게 번갈아 쓸까?"
   },
   {
     "id": "host-memory",
-    "title": "9. Async 호출이 돌아왔어도 입력과 출력의 사용자는 남아 있습니다"
+    "title": "9. 비동기 호출이 돌아온 뒤에도 복사는 진행될 수 있다"
   },
   {
     "id": "default-stream",
-    "title": "10. 이름을 쓰지 않은 줄도 다른 줄과 연결될 수 있습니다"
+    "title": "10. 기본 스트림은 다른 스트림과 언제 순서를 맞출까?"
   },
   {
     "id": "events",
-    "title": "11. Event가 붙잡는 것은 기록 당시까지의 작업입니다"
+    "title": "11. 이벤트는 기록할 때까지 제출한 작업만 담는다"
   },
   {
     "id": "event-time",
-    "title": "12. 명령을 제출한 시간과 장치에서 끝난 시간을 따로 잽니다"
+    "title": "12. 명령을 제출한 시간과 장치에서 끝난 시간을 따로 잰다"
   },
   {
     "id": "block-sync",
-    "title": "13. 한 계산 안에서도 쓰는 사람과 읽는 사람의 순서가 필요합니다"
+    "title": "13. 한 블록 안에서 쓴 7을 다른 스레드에 넘긴다"
   },
   {
     "id": "warp-sync",
-    "title": "14. 같은 32명 안의 값 교환과 메모리 전달도 구별합니다"
+    "title": "14. 워프에서 값을 주고받을 때와 메모리를 읽을 때"
   },
   {
     "id": "memory-fence",
-    "title": "15. Fence는 순서를 정하지만 상대방을 도착시키지는 않습니다"
+    "title": "15. 펜스로 메모리 접근 순서를 정한다"
   },
   {
     "id": "named-async-barrier",
-    "title": "16. 도착을 알리는 일과 기다리는 일을 나눌 수 있습니다"
+    "title": "16. 도착을 알리고 나중에 기다릴 수도 있다"
   },
   {
     "id": "sync-overhead-divergence",
-    "title": "17. 늦은 참여자를 기다리는 비용과 잘못된 참여를 구별합니다"
+    "title": "17. 늦게 도착하는 경우와 아예 빠지는 경우를 구별한다"
   },
   {
     "id": "multi-gpu",
-    "title": "18. 다른 GPU의 표식을 기다릴 수 있지만 모든 handle을 섞을 수는 없습니다"
+    "title": "18. 다른 GPU의 이벤트로 어떤 일을 할 수 있을까?"
   },
   {
     "id": "peer-copy",
-    "title": "19. 접근 허용 방향과 데이터를 옮기는 방향을 따로 적습니다"
+    "title": "19. GPU 1이 GPU 0을 읽으면 값은 어느 쪽으로 갈까?"
   },
   {
     "id": "limits",
-    "title": "20. 겹침이 없을 때는 순서·메모리·자원을 차례로 확인합니다"
+    "title": "20. 작업이 겹치지 않으면 순서와 메모리, 자원을 확인한다"
   },
   {
     "id": "evidence",
-    "title": "21. 원문의 규칙이 같은 사례에 어떻게 적용되는지 확인합니다"
+    "title": "21. 공식 문서는 작업 순서에 관해 무엇을 보장할까?"
   },
   {
     "id": "review",
-    "title": "22. 같은 작업에서 기다림의 위치를 바꿔 봅니다"
+    "title": "22. 기다리는 위치를 바꾸면 어떤 결과가 나올까?"
   }
 ],
       component: () => import("@/pages/articles/gpu/cuda-sync-streams"),
@@ -793,76 +793,76 @@ const gpu: Category = {
     },
     {
       slug: "cuda-register-pressure",
-      title: "GPU 레지스터: 보존할 값이 실행 자리와 시간을 바꾸는 과정",
+      title: "GPU 레지스터에 보관할 값이 늘면 실행 시간은 어떻게 달라질까?",
       subcategory: "gpu-fundamentals",
       sections: [
   {
     "id": "overview",
-    "title": "1 · 동시에 붙잡는 값이 많아지면 함께 일할 자리도 줄어듭니다"
+    "title": "1. 값을 더 오래 보관하면 왜 함께 일할 자리가 줄어들까?"
   },
   {
     "id": "black-box",
-    "title": "2 · 필요한 저장량을 세고 작업 묶음이 들어갈 수 있는지 확인합니다"
+    "title": "2. 묶음 하나에 필요한 저장 공간부터 센다"
   },
   {
     "id": "case",
-    "title": "3 · 한 사람당 37칸을 쓰는 같은 일을 128명 또는 320명씩 묶습니다"
+    "title": "3. 한 사람당 37칸인데 32명에게 왜 1,280칸을 줄까?"
   },
   {
     "id": "picture",
-    "title": "4 · 작은 묶음은 빈자리에 들어가지만 큰 묶음은 통째로 기다립니다"
+    "title": "4. 48자리에 4개씩 놓으면 12묶음, 10개씩 놓으면 4묶음이다"
   },
   {
     "id": "why",
-    "title": "5 · 같이 실행할 사람들의 값도 함께 보관해야 합니다"
+    "title": "5. 기다리는 동안에도 계산하던 값을 보관해야 한다"
   },
   {
     "id": "names",
-    "title": "6 · 저장칸과 작업 묶음에 이름을 붙입니다"
+    "title": "6. 스레드의 값을 레지스터에 보관한다"
   },
   {
     "id": "trace",
-    "title": "7 · 같은 37개에서 묶음 크기만 바꿔 끝까지 계산합니다"
+    "title": "7. 스레드당 37개를 쓸 때 블록 크기만 바꿔 본다"
   },
   {
     "id": "register-file",
-    "title": "8 · 배정 단위와 다른 자원 한도를 차례로 적용합니다"
+    "title": "8. 레지스터 배정 단위와 다른 자원의 한도를 적용한다"
   },
   {
     "id": "live-range",
-    "title": "9 · 값을 언제까지 보존하느냐가 자리 재사용을 바꿉니다"
+    "title": "9. 마지막으로 쓴 값의 자리를 다음 값에 넘긴다"
   },
   {
     "id": "residency",
-    "title": "10 · 배치 가능한 상한과 실제 활동량을 구별합니다"
+    "title": "10. 자리가 있어도 다음 명령을 바로 낼 수 없는 이유"
   },
   {
     "id": "occupancy-wave",
-    "title": "11 · 마지막 일감이 적으면 자리가 남아도 채울 수 없습니다"
+    "title": "11. 마지막 회차에 일감이 적으면 빈자리가 생긴다"
   },
   {
     "id": "spill-path",
-    "title": "12 · 내려놓은 값의 읽기량과 실제 외부 전송량은 다릅니다"
+    "title": "12. 레지스터 밖에 둔 값을 읽으면 얼마나 전송할까?"
   },
   {
     "id": "shared-spill",
-    "title": "13 · 지원되는 새 컴파일러는 공유 공간에 값을 내릴 수도 있습니다"
+    "title": "13. 공유 메모리를 먼저 쓰는 스필도 있다"
   },
   {
     "id": "implementation",
-    "title": "14 · 실제 원문 함수에 같은 배치 숫자를 넣습니다"
+    "title": "14. 공식 예제의 함수에 블록 수를 대입한다"
   },
   {
     "id": "release-gate",
-    "title": "15 · 자리 수를 늘린 뒤 처리 시간이 어떻게 바뀌었는지 확인합니다"
+    "title": "15. 동시에 더 많이 배치해도 처리 시간이 늘 수 있다"
   },
   {
     "id": "evidence",
-    "title": "16 · 문서 예제와 직접 실행한 계산의 범위를 구별합니다"
+    "title": "16. 문서와 CPU 계산에서 어디까지 확인했을까?"
   },
   {
     "id": "review",
-    "title": "17 · 입력 조건을 바꾸고 결과를 예측합니다"
+    "title": "17. 블록 크기나 스필 경로를 바꾸면 무엇이 달라질까?"
   }
 ],
       component: () => import("@/pages/articles/gpu/cuda-register-pressure"),

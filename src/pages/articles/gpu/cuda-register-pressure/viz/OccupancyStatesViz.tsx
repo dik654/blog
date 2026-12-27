@@ -13,10 +13,10 @@ const ACTIVE_TOTAL = ACTIVE_BY_BLOCK.reduce<number>((sum, count) => sum + count,
 const ELIGIBLE_TOTAL = ELIGIBLE_BY_BLOCK.reduce<number>((sum, count) => sum + count, 0);
 
 const SCENES = [
-  { label: "하드웨어 최대치", summary: "64 warps = 분모", note: "이 대상이 동시에 둘 수 있는 warp는 최대 64개입니다. 네 칸짜리 묶음 하나가 128-thread block 하나의 자리이고, 16묶음이면 64칸입니다." },
-  { label: "Theoretical occupancy", summary: "48/64 = 75%", note: "자원 한도로 계산한 최대 배치 비율입니다. 37 registers·128-thread 사례는 12 blocks, 48 warps를 놓습니다. 상한을 계산한 값이며 실행 중에 관측한 값이 아닙니다." },
-  { label: "Active warp", summary: `${ACTIVE_TOTAL}/64 = ${(ACTIVE_TOTAL / 64) * 100}% (가정)`, note: `실행 중 실제로 남아 있는 warp입니다. 먼저 끝난 warp가 빠져 ${ACTIVE_TOTAL}개가 남았다고 놓습니다(가정). 이를 같은 64와 비교한 것이 achieved occupancy의 출발점입니다. 수집 구간과 cycle 분모는 profiler metric 정의를 따릅니다.` },
-  { label: "Eligible warp", summary: `${ELIGIBLE_TOTAL}개만 명령 가능 (가정)`, note: `지금 명령을 낼 수 있는 warp입니다. 나머지 active warp는 다음 입력을 기다린다고 놓았습니다(가정). 배치된 warp가 많아도 이 수가 작으면 명령 발행이 빌 수 있습니다.` },
+  { label: "하드웨어 최대치", summary: "분모는 64워프", note: "이 장치는 최대 64워프를 동시에 둘 수 있다. 네 칸이 한 묶음으로 128스레드 블록 하나에 해당한다. 열여섯 묶음이면 64칸이다." },
+  { label: "Theoretical occupancy", summary: "48/64 = 75%", note: "자원 한도에서 계산한 최대 배치 비율이다. 레지스터 37개를 쓰는 128스레드 사례에서는 12블록, 48워프를 배치할 수 있다. 실제 실행 중에 관측한 값과 구별한다." },
+  { label: "Active warp", summary: `${ACTIVE_TOTAL}/64 = ${(ACTIVE_TOTAL / 64) * 100}% (가정)`, note: `일찍 끝난 워프가 빠져 ${ACTIVE_TOTAL}개가 남았다고 하자. 이 수를 같은 64와 비교하면 실측 점유율을 구할 수 있다. 수집 구간과 분모에 쓰는 주기는 프로파일러의 지표 정의를 따른다.` },
+  { label: "Eligible warp", summary: `${ELIGIBLE_TOTAL}개만 명령 가능 (가정)`, note: `지금 명령을 낼 수 있는 워프의 수다. 나머지 활성 워프는 다음 입력을 기다린다고 가정했다. 배치한 워프가 많아도 준비된 워프가 적으면 명령을 발행하지 못하는 때가 생긴다.` },
 ] as const;
 
 function seatMark(scene: number, block: number, warp: number) {
@@ -39,10 +39,10 @@ export default function OccupancyStatesViz() {
   return (
     <SceneShell
       eyebrow="네 가지 수"
-      title="자리 수, 배치 수, 남은 수, 지금 명령을 낼 수 있는 수는 다릅니다"
-      description="작은 칸 하나가 warp 하나입니다. 장면이 넘어갈수록 앞 장면의 칸 안에서 더 좁은 수를 고릅니다."
-      note="64와 48은 본문의 CC 7.0 사례이고, active 32와 eligible 12는 그림을 위해 고른 값입니다(가정). 칸의 위치는 설명용이며 특정 profiler metric의 출력이 아닙니다."
-      ariaLabel="하드웨어 최대, theoretical, active, eligible warp 수 비교"
+      title="최대 자리 수와 실제로 명령을 낼 수 있는 워프 수를 비교한다"
+      description="작은 칸 하나가 워프 하나다. 다음 장면은 앞 장면의 칸 중 조건에 맞는 것만 고른다."
+      note="64와 48은 등급 7.0 사례다. 활성 워프 32개와 준비된 워프 12개는 임의로 정했다. 칸의 위치는 설명용이고 프로파일러의 출력과 무관하다."
+      ariaLabel="워프 수의 하드웨어 최대치와 이론상 상한, 활성 워프와 명령 발행이 가능한 워프의 비교"
       scenes={SCENES}
       render={(active) => (
         <div>
@@ -60,7 +60,7 @@ export default function OccupancyStatesViz() {
               </div>
             ))}
           </div>
-          <p className="mt-3 text-xs leading-5 text-muted-foreground">빈칸 = 쓰지 않은 자리 · ○ 배치 자리(끝난 warp 포함) · ● active · ▶ eligible</p>
+          <p className="mt-3 text-xs leading-5 text-muted-foreground">빈칸은 미사용 · ○ 배치됨(종료 포함) · ● 활성 · ▶ 발행 가능</p>
         </div>
       )}
     />

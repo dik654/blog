@@ -5,34 +5,34 @@ import SceneShell from "./SceneShell";
  * 후보였으나 밀림(not selected) / 입력 대기(long·short scoreboard, wait) / pipe 대기(math pipe throttle) / 별도 원인.
  */
 const BRANCHES = [
-  { head: "명령을 낼 수 있었음", sub: "다른 warp가 선택됨", leaves: [{ name: "Not selected", def: "후보였지만 이번 clock에 밀림" }] },
+  { head: "명령을 낼 수 있었음", sub: "다른 워프가 선택됨", leaves: [{ name: "Not selected", def: "후보였지만 이번 클록에 밀림" }] },
   {
     head: "입력 결과를 기다림",
     sub: "앞 결과에 대한 의존",
     leaves: [
-      { name: "Long scoreboard", def: "L1TEX 경로의 local·global·surface·texture 연산 결과" },
-      { name: "Short scoreboard", def: "L1TEX가 아닌 MIO 연산. shared memory가 흔한 원인이나 다른 명령도 포함될 수 있음" },
+      { name: "Long scoreboard", def: "L1TEX 경로의 로컬·전역·표면·텍스처 연산 결과" },
+      { name: "Short scoreboard", def: "L1TEX가 아닌 MIO 연산. 공유 메모리가 흔한 원인이나 다른 명령도 포함될 수 있음" },
       { name: "Wait", def: "고정 지연을 가진 실행 의존과 연결" },
     ],
   },
-  { head: "실행 pipe를 기다림", sub: "입력은 모두 와도", leaves: [{ name: "Math pipe throttle", def: "해당 pipe가 사용 가능해지기를 기다림" }] },
-  { head: "그 밖의 별도 원인", sub: "위 갈래와 따로 읽음", leaves: [{ name: "Barrier 대기", def: "barrier에서 기다림" }, { name: "명령 공급", def: "명령을 가져오지 못한 상태" }] },
+  { head: "실행 경로를 기다림", sub: "입력은 모두 와도", leaves: [{ name: "Math pipe throttle", def: "해당 경로가 사용 가능해지기를 기다림" }] },
+  { head: "그 밖의 별도 원인", sub: "위 갈래와 따로 읽음", leaves: [{ name: "Barrier 대기", def: "동기화 지점에서 기다림" }, { name: "명령 공급", def: "명령을 가져오지 못한 상태" }] },
 ] as const;
 
 const SCENES = [
-  { label: "후보였지만 밀림", summary: "clock 1의 B·C·D", note: "명령을 낼 수 있었지만 다른 warp가 선택된 경우입니다. 사례의 clock 1에서 A가 선택되면 B·C·D가 여기에 해당하며, 입력이 아직 없어 막힌 상태와 다릅니다." },
-  { label: "입력을 기다림", summary: "clock 6의 네 warp", note: "사례의 clock 6은 입력 의존 조건이 실패한 경우이며, 모형은 세 항목 중 어느 것인지 정하지 않습니다. Long scoreboard 비율만으로 어느 load가 몇 clock 걸렸는지나 HBM 메모리 자체의 지연을 직접 측정했다고 말할 수 없습니다." },
-  { label: "실행 pipe를 기다림", summary: "입력이 와도 막힐 수 있음", note: "모든 입력이 와도 특정 pipe에 일이 몰리면 발행이 막힐 수 있습니다. 일반적인 발행 이후 대기열의 길이로 설명하지 않습니다." },
-  { label: "별도 원인", summary: "barrier · 명령 공급", note: "Barrier 대기와 명령을 가져오지 못한 상태도 별도 원인입니다. 각 항목은 대상 GPU와 도구의 정의를 확인합니다." },
+  { label: "후보였지만 미선택", summary: "클록 1의 B, C, D", note: "입력은 이미 준비됐지만 다른 워프가 선택됐다. 클록 1에 A가 선택되면서 B, C, D가 이 상태가 된다." },
+  { label: "입력 대기", summary: "클록 6의 워프 네 개", note: "클록 6에는 다음 입력이 준비되지 않았다. 대기 사유 세 가지 중 어느 것인지는 모형에서 정하지 않았다. long scoreboard 비율만으로 특정 읽기의 클록 수나 HBM의 지연을 알 수 없다." },
+  { label: "실행 경로 대기", summary: "입력이 와도 발행 보류", note: "모든 입력이 와도 한 실행 경로에 일이 몰리면 발행이 막힐 수 있다. 이 상태를 발행 뒤 대기열의 길이로 해석할 수는 없다." },
+  { label: "그 밖의 원인", summary: "동기화와 명령 공급", note: "동기화 지점에서 기다리거나 명령을 가져오지 못한 경우도 따로 있다. 대상 GPU와 도구의 정의를 확인한다." },
 ] as const;
 
 export default function StallBranchViz() {
   return (
     <SceneShell
-      eyebrow="명령을 내지 못한 warp"
-      title="같은 '발행 안 됨'도 어디서 멈췄는지에 따라 이름이 갈립니다"
-      description="굵은 글자가 멈춘 이유, 고정폭 이름이 Profiler 항목입니다. L1TEX는 L1/Texture cache 장치, MIO는 memory input/output의 줄임말로 shared memory·특수 수학·동적 분기 명령을 맡는 pipeline 묶음입니다."
-      ariaLabel="명령을 내지 못한 warp의 네 갈래와 각 Profiler 항목"
+      eyebrow="명령을 내지 못한 워프"
+      title="워프가 명령을 내지 못한 이유는 무엇일까?"
+      description="굵은 글자는 멈춘 이유이고 고정폭 글씨는 프로파일러에 있는 항목이다. L1TEX는 L1과 텍스처 캐시다. MIO는 메모리 입출력의 약자로 공유 메모리와 특수 수학, 동적 분기 명령 등을 맡는다."
+      ariaLabel="워프가 명령을 내지 못한 네 가지 이유와 해당 프로파일러 항목"
       scenes={SCENES}
       render={(index) => (
         <div className="space-y-2">

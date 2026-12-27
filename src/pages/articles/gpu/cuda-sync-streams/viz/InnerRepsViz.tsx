@@ -7,9 +7,9 @@ import SceneShell from "./SceneShell";
 const ROUNDS = [1, 2, 3, 4, 5] as const;
 
 const SCENES = [
-  { label: "실제 반복", summary: "다섯 번 모두 7 + 1 = 8", input: [7, 7, 7, 7, 7], output: [8, 8, 8, 8, 8], wrong: false, note: "입력을 바꾸지 않고 출력만 다시 씁니다. inner_reps=5여도 다섯 번 모두 같은 8을 씁니다." },
-  { label: "누적이라고 착각하면", summary: "8 → 12는 일어나지 않음", input: [7, 8, 9, 10, 11], output: [8, 9, 10, 11, 12], wrong: true, note: "앞 결과를 다음 입력으로 쓴다면 12가 되겠지만, 원문 kernel에는 출력을 입력으로 되돌리는 코드가 없습니다." },
-  { label: "원문 기본값", summary: "0 + 1 = 1", input: [0, 0, 0, 0, 0], output: [1, 1, 1, 1, 1], wrong: false, note: "원문의 기본 초기값은 0이라 자체 검사가 출력 1을 기대합니다. 7은 동작을 읽으려고 대입한 입력이며 예제를 실행한 측정값이 아닙니다." },
+  { label: "실제 반복", summary: "다섯 번 모두 7 + 1 = 8", input: [7, 7, 7, 7, 7], output: [8, 8, 8, 8, 8], wrong: false, note: "입력은 그대로 두고 출력만 다시 쓴다. inner_reps=5여도 매번 7에 1을 더해 같은 8을 쓴다." },
+  { label: "누적한다면", summary: "실제 결과는 12가 아님", input: [7, 8, 9, 10, 11], output: [8, 9, 10, 11, 12], wrong: true, note: "앞 결과를 다음 입력으로 쓴다면 12가 되겠지만 원문 커널에는 출력을 입력으로 돌리는 코드가 없다." },
+  { label: "원문 기본값", summary: "0 + 1 = 1", input: [0, 0, 0, 0, 0], output: [1, 1, 1, 1, 1], wrong: false, note: "원문에서 입력의 기본값은 0이므로 자체 검사는 출력 1을 기대한다. 7은 계산을 따라가려고 대입한 입력이다. 여기서는 예제를 실행하지 않았다." },
 ] as const;
 
 function Row({ name, values, wrong }: { name: string; values: readonly number[]; wrong: boolean }) {
@@ -32,9 +32,9 @@ export default function InnerRepsViz() {
   return (
     <SceneShell
       eyebrow="다섯 번 반복"
-      title="같은 계산을 다섯 번 해도 왜 12가 아닐까요"
-      description="inner_reps는 kernel 안에서 같은 계산을 되풀이하는 횟수이고, 원문 값은 5입니다. 가로가 회차, 위 칸이 그 회차의 입력 g_in, 아래 칸이 출력 g_out입니다."
-      ariaLabel="inner_reps 다섯 회차의 입력과 출력을 실제 동작과 누적 착각, 원문 기본값으로 비교"
+      title="다섯 번 더해도 왜 결과가 8일까?"
+      description="inner_reps는 커널 안에서 계산을 반복하는 횟수다. 원문에서는 5다. 가로는 회차, 위 칸은 입력 g_in, 아래 칸은 출력 g_out이다."
+      ariaLabel="다섯 번 반복할 때의 입력과 출력을 원문의 계산식, 누적할 때의 식, 원문의 기본값으로 비교한 그림"
       scenes={SCENES}
       render={(index) => {
         const scene = SCENES[index];

@@ -10,9 +10,9 @@ const LANES = 16;
 const LATENCY = 3;
 const CHASE_TIMES = [3, 6, 9] as readonly number[];
 const SCENES = [
-  { label: "주소를 미리 아는 요청", summary: "8줄 × 9칸 = 72개(가정)", lanes: 8, chase: false, note: "주소를 값과 상관없이 미리 안다면 앞 요청의 답을 기다리지 않고 다음 요청을 보낼 수 있습니다. 첫 값이 올 때까지의 3칸은 그대로지만 그 뒤로 통로가 찹니다." },
-  { label: "다음 주소가 직전 값에 달린 요청", summary: "1줄에서 3개(가정)", lanes: 8, chase: true, note: "pointer chasing은 읽은 값이 다음 주소가 되는 작업입니다. 값이 와야 다음 요청을 보낼 수 있으니, 그동안 나머지 칸은 비어 있을 수 있습니다." },
-  { label: "통로를 두 배로 넓혀도", summary: "여전히 3개(가정)", lanes: 16, chase: true, note: "폭을 16줄로 넓혀도 한 번에 값 하나만 기다리는 이 작업에는 칸이 더 비어 있을 뿐입니다. 이런 작업은 넓은 통로보다 지연에 묶일 수 있습니다." },
+  { label: "주소를 미리 아는 경우", summary: "8줄 × 9칸 = 72개(가정)", lanes: 8, chase: false, note: "앞서 읽은 값에 상관없이 주소를 알면 다음 요청을 바로 보낼 수 있다. 첫 값이 올 때까지 기다리는 세 칸은 같지만 그 뒤로 통로가 찬다." },
+  { label: "앞서 읽은 값이 다음 주소", summary: "한 줄에서 3개(가정)", lanes: 8, chase: true, note: "포인터를 따라갈 때는 앞서 읽은 값이 다음 주소가 된다. 값이 돌아와야 다음 요청을 보내므로 나머지 칸은 비어 있을 수 있다." },
+  { label: "통로를 두 배로 늘린 경우", summary: "여전히 3개(가정)", lanes: 16, chase: true, note: "폭을 16줄로 넓혀도 매번 값 하나를 기다리므로 비는 칸만 늘어난다. 이런 작업에서는 응답 지연이 속도를 제한할 수 있다." },
 ] as const;
 
 const X0 = 34;
@@ -25,10 +25,10 @@ const LANE_IDS = Array.from({ length: LANES }, (_, index) => index);
 export default function PointerChaseViz() {
   return (
     <SceneShell
-      eyebrow="폭이 못 푸는 기다림"
-      title="한 번에 값 하나만 기다리면 넓은 통로가 비어 있을 수 있습니다"
-      description="가로줄 하나가 통로 한 줄, 칸 하나가 시간 한 칸입니다. 줄 수와 칸 수, 요청에서 값까지 3칸은 모두 그림의 가정입니다."
-      ariaLabel="주소를 미리 아는 요청과 직전 값에 의존하는 요청이 통로를 채우는 정도 비교"
+      eyebrow="응답 대기"
+      title="다음 주소를 모르면 통로가 넓어도 기다린다"
+      description="가로 한 줄이 통로 하나이고 한 칸이 시간 한 단위다. 통로 수와 시간 칸 수, 요청부터 응답까지 걸리는 세 칸은 모두 그림의 가정이다."
+      ariaLabel="주소를 미리 아는 경우와 앞서 읽은 값에 따라 주소가 정해지는 경우에 통로가 차는 정도"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];

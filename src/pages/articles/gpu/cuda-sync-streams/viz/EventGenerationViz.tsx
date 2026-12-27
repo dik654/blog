@@ -21,12 +21,12 @@ type Scene = {
 const SCENES: readonly Scene[] = [
   {
     label: "기록 뒤 기다리기",
-    summary: "B가 A의 생산 뒤 진행",
+    summary: "A가 쓴 뒤 B가 읽기",
     a: [[0, "생산", "8"], [1, "record", "ready", "record"]],
     b: [[2, "wait", "ready", "wait"], [3, "소비", "8"]],
     links: [[1, 2]],
     caption: "",
-    note: "A의 생산 뒤 ready를 record하고 B의 소비 앞에 wait를 제출합니다. 이 wait는 device 쪽 의존 관계로, host의 완료 대기와 다릅니다.",
+    note: "A가 값을 만든 뒤 ready를 기록하고 B가 읽기 전에 대기를 제출한다. 장치에서 B가 A를 기다린다. 호스트가 완료를 기다리는 호출과는 다르다.",
   },
   {
     label: "어디에 기록하나",
@@ -35,34 +35,34 @@ const SCENES: readonly Scene[] = [
     b: [[4, "wait", "택일", "wait"]],
     links: [[1, 4], [3, 4]],
     caption: "",
-    note: "계산 뒤에 기록하면 8이 device에 준비된 지점을, D2H 뒤에 기록하면 host 출력까지 도착한 지점을 기다립니다. 기록 뒤 추가한 작업은 그 기록에 들어가지 않습니다.",
+    note: "계산 뒤에 기록하면 장치에 8이 준비될 때까지 기다린다. D2H 뒤에 기록하면 호스트에 8이 도착할 때까지 기다린다. 그 뒤에 추가한 작업은 기록에 들어가지 않는다.",
   },
   {
     label: "기다리기가 먼저면",
-    summary: "연결이 생기지 않습니다",
+    summary: "연결이 생기지 않는다",
     a: [[2, "생산", "8"], [3, "record", "ready", "record"]],
     b: [[0, "wait", "빈 표식", "bad"], [1, "소비", "?"]],
     links: [],
-    caption: "뒤늦은 record는 기존 wait를 고치지 않음",
-    note: "기록하지 않은 event는 빈 작업 집합이며 미래의 작업을 기다리는 약속이 아닙니다. B가 먼저 wait를 제출한 뒤 A가 record해도 안전한 연결은 생기지 않습니다.",
+    caption: "뒤늦은 기록은 기존 대기에 영향 없음",
+    note: "기록한 적 없는 이벤트에는 작업이 없다. B가 대기를 제출한 뒤 A가 기록해도 B는 그 기록을 기다리지 않는다.",
   },
   {
-    label: "wait 뒤 세대2 기록",
-    summary: "wait는 세대1을 붙잡음",
+    label: "대기 뒤 2회차 기록",
+    summary: "대기는 1회차를 참조",
     a: [[0, "생산", "세대1"], [1, "record", "세대1", "record"], [3, "생산", "세대2"], [4, "record", "세대2", "record"]],
     b: [[2, "wait", "handle", "wait"]],
     links: [[1, 2]],
     caption: "",
-    note: "같은 event handle을 세대1에 기록하고 B가 기다린 뒤 세대2에 다시 기록해도, B의 기존 wait는 세대1을 붙잡습니다.",
+    note: "같은 이벤트에 1회차를 기록하고 B가 대기를 제출한 뒤 2회차를 다시 기록한다. B가 이미 제출한 대기는 1회차를 기다린다.",
   },
   {
-    label: "wait 전 세대2 기록",
-    summary: "wait는 세대2를 씀",
+    label: "대기 전 2회차 기록",
+    summary: "대기는 2회차를 참조",
     a: [[0, "생산", "세대1"], [1, "record", "세대1", "record"], [2, "생산", "세대2"], [3, "record", "세대2", "record"]],
     b: [[4, "wait", "handle", "wait"]],
     links: [[3, 4]],
     caption: "",
-    note: "B의 wait 호출 전에 세대2를 기록하면 가장 최근인 세대2를 씁니다. host thread가 여럿이면 이 제출 순서도 프로그램에서 맞춰야 합니다.",
+    note: "B가 대기를 제출하기 전에 2회차를 기록하면 가장 최근인 2회차를 기다린다. 호스트 스레드가 여러 개면 제출 순서도 프로그램에서 맞춰야 한다.",
   },
 ];
 
@@ -105,15 +105,15 @@ export default function EventGenerationViz() {
   return (
     <VizFrame
       eyebrow="제출 순서"
-      title="record와 wait 중 무엇을 먼저 제출했나요"
-      description="가로는 제출 순서입니다. 위 줄이 stream A, 아래 줄이 stream B이고, 화살표는 B의 wait가 실제로 붙잡는 기록입니다."
+      title="기록과 대기 중 무엇을 먼저 제출했을까?"
+      description="가로는 제출 순서다. 위는 스트림 A, 아래는 스트림 B다. 화살표는 B가 실제로 기다리는 기록을 나타낸다."
     >
       <div
         id={scenes.playbackId}
         data-viz-canvas
         tabIndex={0}
         role="group"
-        aria-label="record와 wait의 제출 순서에 따라 stream 사이 연결이 달라지는 다섯 경우"
+        aria-label="기록과 대기를 제출하는 순서에 따라 스트림 사이의 관계가 달라지는 다섯 경우"
         onKeyDown={scenes.onKeyDown}
         className="flex min-h-full min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >

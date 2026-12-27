@@ -10,34 +10,34 @@ const TOTAL = ONE_WAY * 2;
 const MS = (TOTAL / 3e12) * 1000;
 
 const SCENES = [
-  { label: "실행한 읽기·쓰기의 합", summary: "8,388,608,000 B", note: `저장 ${ONE_WAY.toLocaleString("en-US")} B와 읽기 같은 양을 더한 값입니다(가정). 실행한 local 읽기·쓰기를 byte로 더했을 뿐이라 논리 byte라 부릅니다. local은 thread별 주소 범위를 가리키며, 실제 저장 공간은 device memory에 있습니다.` },
-  { label: "L1에서 처리되면", summary: "DRAM까지 안 내려감", note: "L1에서 처리한 접근도 명령과 내부 대역폭을 씁니다. 그래도 그 byte는 DRAM으로 내려가지 않습니다. 얼마가 여기서 처리되는지는 이 계산만으로 알 수 없습니다." },
-  { label: "L2에서 처리되면", summary: "L1 miss도 DRAM 전에 멈출 수 있음", note: "L1 miss가 L2에서 처리될 수도 있습니다. 그래서 논리 byte만 보고 DRAM 전송량을 정할 수 없습니다." },
-  { label: "DRAM까지 내려온 양", summary: "실제 전송량 = 따로 확인", note: "실제 전송량은 메모리 계층별로 따로 확인합니다. 칸의 크기를 양에 맞추지 않은 이유도 그 값이 아직 없기 때문입니다." },
-  { label: "전부 DRAM이라고 추가 가정하면", summary: `÷ 3 TB/s ≈ ${MS.toFixed(4)} ms`, note: "양방향 8.388608 GB가 모두 DRAM을 통과하고 유효 3 TB/s를 얻는다고 추가 가정한 계산입니다. 다른 계산과 겹치거나 전송량·대역폭이 달라질 수 있어 kernel에 그 시간만큼 더해진다는 보장은 없습니다." },
+  { label: "읽고 쓰도록 요청한 양", summary: "8,388,608,000 B", note: `저장할 때 ${ONE_WAY.toLocaleString("en-US")}바이트를 요청하고 읽을 때도 같은 양을 요청한다고 가정한다. 로컬 주소로 읽고 쓰는 양을 더한 값이라 논리 바이트 수라고 부른다. 주소는 스레드별로 쓰고 실제 저장 공간은 장치 메모리에 있다.` },
+  { label: "L1에서 처리하면", summary: "DRAM에 다시 요청하지 않음", note: "L1에서 값을 찾아도 명령과 내부 대역폭을 쓴다. 다만 그 값을 DRAM에서 다시 읽지 않아도 된다. L1에서 처리하는 양은 이 계산만으로 알 수 없다." },
+  { label: "L2에서 처리하면", summary: "L1에서 놓친 값을 L2에서 찾기", note: "L1에서 놓친 값을 L2에서 찾을 수도 있다. 따라서 논리 바이트 수만으로 DRAM 전송량을 정할 수 없다." },
+  { label: "DRAM까지 내려온 양", summary: "실제 전송량은 따로 확인", note: "메모리 계층별로 실제 전송량을 확인한다. 그 양을 아직 알 수 없어 칸 크기에 전송량을 반영하지 않았다." },
+  { label: "전부 DRAM에 갔다면", summary: `÷ 3 TB/s ≈ ${MS.toFixed(4)} ms`, note: "양방향 8.388608 GB가 전부 DRAM을 통과하며 유효 대역폭은 3 TB/s라고 가정했다. 다른 계산과 겹치거나 전송량과 대역폭이 달라질 수 있어 커널 실행 시간이 계산한 만큼 늘어난다고 보장할 수 없다." },
 ] as const;
 
 const LEVELS = [
   { name: "L1", exit: "여기서 처리 · 양은 미지정" },
-  { name: "L2", exit: "L1 miss를 처리 · 양은 미지정" },
+  { name: "L2", exit: "L1에서 놓친 값 · 양은 미정" },
   { name: "DRAM", exit: "실제 전송량 · 따로 확인" },
 ] as const;
 
 export default function SpillHierarchyViz() {
   return (
     <SceneShell
-      eyebrow="논리 byte와 실제 전송"
-      title="계산한 8.388608 GB는 위에서 들어온 양이지 DRAM을 지난 양이 아닙니다"
-      description="위에서 아래로 메모리 계층을 따라 내려갑니다. L1·L2는 DRAM 앞의 캐시 계층입니다. 칸 크기는 양과 무관하며, 각 계층이 처리하는 비율은 그리지 않았습니다."
-      note="4-byte 값을 thread마다 반복당 한 번씩 저장·읽는다는 본문의 가정에서 나온 숫자입니다."
-      ariaLabel="논리 byte가 L1, L2, DRAM으로 내려가는 경로"
+      eyebrow="논리량과 실제 전송량"
+      title="8.388608 GB 중 DRAM을 거치는 양은 얼마일까?"
+      description="위에서 아래로 메모리 계층을 따라간다. L1과 L2는 DRAM 앞의 캐시다. 칸 크기는 양과 무관하며 각 계층에서 처리하는 비율은 표시하지 않았다."
+      note="스레드 하나가 반복할 때마다 4바이트 값을 한 번씩 저장하고 읽는다고 가정했다."
+      ariaLabel="로컬 메모리 요청을 L1과 L2, DRAM에서 처리하는 과정"
       scenes={SCENES}
       render={(active) => {
         const allDram = active === 4;
         return (
           <div className="space-y-1.5 text-sm">
             <div className={`border px-3 py-2 ${active === 0 ? "border-primary bg-primary/15" : "border-border bg-background"}`}>
-              <p className="font-semibold">local 읽기·쓰기 (논리 byte)</p>
+              <p className="font-semibold">로컬 읽기와 쓰기 요청량</p>
               <p className="font-mono text-xs">8,388,608,000 B = 8.388608 GB = 7.8125 GiB</p>
             </div>
             {LEVELS.map((level, index) => {

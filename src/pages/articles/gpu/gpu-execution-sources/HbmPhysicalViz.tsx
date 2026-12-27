@@ -15,13 +15,13 @@ export default function HbmPhysicalViz() {
             <strong className="block pb-2">쌓인 저장 칩</strong>
             {[4, 3, 2, 1].map((layer) => <div key={layer} className="rounded border border-amber-300 bg-amber-50 px-3 py-2 text-center dark:border-amber-800 dark:bg-amber-950/30">저장 층 {layer}</div>)}
             <div className="absolute bottom-7 right-7 top-16 border-r-4 border-dashed border-sky-600" aria-hidden="true" />
-            <p className="text-sm leading-6">점선: 층을 관통하는 전기 연결</p>
+            <p className="text-sm leading-6">점선은 층을 관통하는 전기 연결이다.</p>
           </div>
           <div className="mt-3 rounded-lg border border-neutral-400 px-4 py-3 text-center dark:border-neutral-500">아래쪽 인터페이스</div>
         </div>
       </div>
-      <div className="mt-4 border-t-4 border-sky-600 pt-3 text-center text-sm leading-6">수평 연결판이 두 칩의 넓은 통로를 잇습니다.</div>
-      <p className="mt-4 text-sm leading-7 text-neutral-600 dark:text-neutral-400">연결 원리를 그린 모형입니다. 네 층은 특정 제품의 실제 적층 수가 아닙니다. 수직 적층 높이와 외부 데이터 폭은 별도로 정합니다.</p>
+      <div className="mt-4 border-t-4 border-sky-600 pt-3 text-center text-sm leading-6">수평 연결판이 두 칩의 넓은 통로를 잇는다.</div>
+      <p className="mt-4 text-sm leading-7 text-neutral-600 dark:text-neutral-400">네 층은 연결 원리를 보여 주기 위한 예다. 실제 제품의 층 수와 외부 데이터 폭은 각각 따로 정한다.</p>
     </figure>
   );
 }

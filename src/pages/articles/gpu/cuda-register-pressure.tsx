@@ -1,3 +1,1 @@
-import ModernArticle from "./cuda-register-pressure/ModernArticle";
-
-export default ModernArticle;
+export { default } from "./cuda-register-pressure/ModernArticle";

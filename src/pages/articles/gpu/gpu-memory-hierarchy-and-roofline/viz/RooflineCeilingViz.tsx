@@ -45,20 +45,20 @@ const GRID = "#e2e8f0";
 const TEXT = "#64748b";
 
 const SCENES = [
-  { label: "두 상한", summary: "경사선 1TB/s · 수평선 1TFLOP/s", note: "파란 경사선은 대역폭 상한입니다. 바이트마다 하는 계산이 많을수록 같은 1TB/s로 낼 수 있는 계산 속도가 비례해 오릅니다. 회색 수평선은 계산 상한 1TFLOP/s입니다. 둘 다 연습용 가정이며 실제 GPU 사양이 아닙니다." },
-  { label: "64개 덧셈의 자리", summary: "1/12 FLOP/B → 약 83.3GFLOP/s", note: "연산 강도 1/12에서 위로 올라가면 먼저 파란 경사선에 닿습니다. 10¹² byte/s × 1/12 FLOP/byte = 약 83.3GFLOP/s로 1TFLOP/s보다 낮으므로, 이상적인 정상 상태에서는 이동이 먼저 제한합니다." },
-  { label: "두 상한이 만나는 점", summary: "1TFLOP/s ÷ 1TB/s = 1 FLOP/B", note: "두 선이 만나는 연산 강도 1 FLOP/B를 ridge point라고 부릅니다. 이 점보다 왼쪽에서는 경사선이, 오른쪽에서는 수평선이 더 낮은 상한입니다." },
-  { label: "점이 움직이는 방향", summary: "byte↑ 왼쪽 · cache 재사용 오른쪽", note: "같은 경계의 실제 byte가 늘면 연산 강도가 줄어 점이 왼쪽으로 갑니다. Cache 재사용으로 HBM byte가 줄면 HBM 기준 연산 강도는 오른쪽으로 이동할 수 있습니다. 화살표는 방향만 보이며 이동 거리는 정하지 않았습니다." },
+  { label: "두 상한", summary: "경사선 1 TB/s · 수평선 1 TFLOP/s", note: "파란 경사선은 대역폭이 정하는 상한이다. 1바이트당 연산 수가 많을수록 같은 1 TB/s에서 가능한 계산 속도가 비례해 오른다. 회색 수평선은 연산 상한 1 TFLOP/s다. 두 값은 연습용 가정이다." },
+  { label: "덧셈 64번의 위치", summary: "1/12 FLOP/B → 약 83.3 GFLOP/s", note: "연산 집약도 1/12에서 위로 올라가면 파란 경사선에 먼저 닿는다. 10¹² B/s × 1/12 FLOP/B ≈ 83.3 GFLOP/s다. 1 TFLOP/s보다 작으므로 이상적인 정상 상태에서는 전송 속도가 먼저 한계에 닿는다." },
+  { label: "두 상한이 만나는 점", summary: "1TFLOP/s ÷ 1TB/s = 1 FLOP/B", note: "두 선이 만나는 연산 집약도 1 FLOP/B가 교점(ridge point)이다. 왼쪽에서는 경사선이, 오른쪽에서는 수평선이 처리량 상한을 정한다." },
+  { label: "점의 이동", summary: "전송량 증가와 캐시 재사용", note: "같은 연산에서 실제 전송량이 늘면 연산 집약도가 줄어 점이 왼쪽으로 간다. 캐시 재사용으로 HBM 전송량이 줄면 HBM 기준의 점은 오른쪽으로 갈 수 있다. 화살표는 방향만 나타낸다." },
 ] as const;
 
 export default function RooflineCeilingViz() {
   return (
     <SceneShell
-      eyebrow="Roofline · 가정한 두 상한"
-      title="1/12 FLOP/B에서는 대역폭 경사선이 계산 상한보다 먼저 막습니다"
-      description="가로는 연산 강도(옮긴 바이트 1개당 계산 횟수, FLOP/B), 세로는 도달 가능한 계산 속도(FLOP/s)입니다. 두 축 모두 눈금 한 칸이 4배인 로그 눈금입니다. 두 상한 중 낮은 쪽이 그 연산 강도의 상한입니다."
-      note="83.3GFLOP/s는 포화된 장치의 처리량 상한입니다. 64개만 제출한 실제 kernel이 그 속도로 끝난다는 예측은 아니며, 요청 시작과 메모리 응답을 기다리는 시간이 남습니다."
-      ariaLabel="가정한 대역폭 상한과 계산 상한으로 그린 roofline에서 연산 강도 1/12의 상한과 ridge point"
+      eyebrow="루프라인의 두 상한"
+      title="1/12 FLOP/B에서는 어느 선에 먼저 닿을까?"
+      description="가로축은 1바이트당 연산 수인 연산 집약도(FLOP/B)이고 세로축은 가능한 계산 속도(FLOP/s)다. 두 축 모두 한 칸마다 값이 네 배가 되는 로그 눈금이다. 낮은 쪽이 처리량 상한이다."
+      note="83.3 GFLOP/s는 장치가 최대 속도로 일할 때의 상한이다. 64개만 맡긴 실제 커널에는 요청을 시작하고 메모리 응답을 기다리는 시간도 든다."
+      ariaLabel="루프라인에서 연산 집약도 1/12일 때의 처리량 상한과 두 선의 교점"
       scenes={SCENES}
       render={(active) => {
         const xRidge = sx(PEAK / BW);
@@ -79,7 +79,7 @@ export default function RooflineCeilingViz() {
                 <text x={PL - 6} y={sy(v) + 3.5} textAnchor="end" fontSize={11} fill={TEXT}>{label}</text>
               </g>
             ))}
-            <text x={(PL + W - PR) / 2} y={H - 6} textAnchor="middle" fontSize={11} fill={TEXT}>연산 강도 (FLOP/B)</text>
+            <text x={(PL + W - PR) / 2} y={H - 6} textAnchor="middle" fontSize={11} fill={TEXT}>연산 집약도 (FLOP/B)</text>
             <text x={12} y={PT + 4} fontSize={11} fill={TEXT}>FLOP/s</text>
             <line x1={PL} x2={W - PR} y1={H - PB} y2={H - PB} stroke="#94a3b8" strokeWidth={1} />
 
@@ -110,7 +110,7 @@ export default function RooflineCeilingViz() {
                 <text x={px - 34} y={py + 4} textAnchor="end" fontSize={11} fill={POINT}>byte↑</text>
                 <line x1={px + 8} y1={py} x2={px + 30} y2={py} stroke={POINT} strokeWidth={1.25} />
                 <path d={`M ${px + 30} ${py} l -5 -3.5 v 7 z`} fill={POINT} />
-                <text x={px + 34} y={py + 4} fontSize={11} fill={POINT}>cache 재사용(HBM 기준)</text>
+                <text x={px + 34} y={py + 4} fontSize={11} fill={POINT}>캐시 재사용(HBM 기준)</text>
               </g>
             )}
           </svg>

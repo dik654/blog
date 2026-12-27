@@ -24,25 +24,25 @@ const BLOCKS = [
   {
     slots: 40,
     paths: [
-      { lane: 0, lanes: 1, from: 0, to: 30, color: PATH_B, text: "예외 경로 · lane 1개 · 명령 30개" },
-      { lane: 1, lanes: 31, from: 30, to: 40, color: PATH_A, text: "lane 31개 · 명령 10개" },
+      { lane: 0, lanes: 1, from: 0, to: 30, color: PATH_B, text: "예외 경로 · 레인 1개 · 명령 30개" },
+      { lane: 1, lanes: 31, from: 30, to: 40, color: PATH_A, text: "레인 31개 · 명령 10개" },
     ],
   },
 ] as const;
 
 const SCENES = [
-  { label: "갈리지 않을 때", summary: "slot 10 · 320/320 = 100%", note: "뒤의 두 경우와 비교할 기준입니다. Lane 32개가 모두 명령 10개의 경로를 가면 slot 10개의 모든 자리가 유효한 일입니다." },
-  { label: "16개와 16개로 갈릴 때", summary: "slot 20 · 320/640 = 50%", note: "두 경로를 각각 발행하므로 slot이 20개입니다. 유효한 lane 명령은 160+160 = 320개이고, 가능한 32×20 = 640개 자리의 절반입니다." },
-  { label: "1개만 긴 경로로 갈 때", summary: "slot 40 · 340/1280 = 26.5625%", note: "유효한 lane 명령은 30+310 = 340개입니다. 기준의 4배 slot이지만 실행 시간이 반드시 4배라는 뜻은 아닙니다. 실제 compiler는 짧은 분기를 predication(분기 없이 조건부로 실행)으로 바꾸거나 경로를 최적화할 수 있습니다." },
+  { label: "한 경로", summary: "슬롯 10개 · 320/320 = 100%", note: "레인 32개가 모두 같은 명령 10개를 실행한다. 슬롯 열 개의 모든 자리를 쓰는 경우를 비교 기준으로 삼는다." },
+  { label: "16개씩 갈릴 때", summary: "슬롯 20개 · 320/640 = 50%", note: "두 경로를 따로 발행하므로 슬롯을 20개 쓴다. 유효한 레인 명령은 160 + 160 = 320개로 가능한 32 × 20 = 640자리의 절반이다." },
+  { label: "한 레인만 긴 경로", summary: "슬롯 40개 · 340/1,280 = 26.5625%", note: "유효한 레인 명령은 30 + 310 = 340개다. 기준보다 슬롯을 네 배 써도 시간까지 네 배라고 단정할 수 없다. 컴파일러가 짧은 분기를 조건부 실행(predication)으로 바꾸거나 경로를 최적화할 수도 있다." },
 ] as const;
 
 export default function LaneOccupancyViz() {
   return (
     <SceneShell
-      eyebrow="Warp 안의 참여 자리"
-      title="경로가 갈리면 slot은 늘고 채워지는 자리의 비율은 줄어듭니다"
-      description="가로 32칸이 lane, 세로 한 줄이 issue slot 하나입니다. 파랑·주황 칸만 유효한 lane 명령이고 회색 칸은 참여하지 않는 자리입니다. 분기·재합류 명령을 뺀 모형이며 경로의 앞뒤와 예외 lane의 위치는 그림의 가정입니다."
-      ariaLabel="경로 갈림에 따른 lane과 slot 사용 비율 비교"
+      eyebrow="워프 안의 참여 자리"
+      title="두 경로를 따로 발행하면 몇 자리가 빌까?"
+      description="가로 32칸은 레인이고 한 줄은 발행 슬롯 하나다. 파랑과 주황은 명령을 수행한 자리이고 회색은 쉰 자리다. 분기와 재합류 명령은 생략했다. 실행 순서와 예외 레인의 위치는 가정이다."
+      ariaLabel="경로가 갈릴 때 레인과 슬롯의 사용률 비교"
       scenes={SCENES}
       render={(index) => {
         const block = BLOCKS[index];

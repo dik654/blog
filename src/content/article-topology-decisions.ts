@@ -1383,9 +1383,9 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "gpu/cuda-register-pressure": {
     "action": "keep",
     "status": "implemented",
-    "reviewedAt": "2026-10-04",
-    "rationale": "보존할값의수요가배치상한과spill경로및실제시간으로이어지는하나의질문입니다.",
-    "sharedGate": "같은37/128·320의1280예약·12/4blocks·75/62.5%를본문·Viz·원문대입·문제에서맞추고,96/256·spill바이트·tail분모를독립계산합니다.",
+    "reviewedAt": "2026-12-28",
+    "rationale": "스레드마다 필요한 레지스터 수가 달라지면 한 번에 올릴 수 있는 블록 수가 어떻게 바뀌는지 계산한다. 컴파일 결과와 장치의 제한값을 이 계산에 넣는다.",
+    "sharedGate": "크기가 320인 블록의 상주 개수를 계산하고 실제 실행 시간은 따로 재야 하는 이유를 설명한다.",
     "targetRoutes": [
       "gpu/cuda-register-pressure"
     ]
@@ -2124,15 +2124,15 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     "action": "keep",
     "status": "implemented",
     "reviewedAt": "2026-12-28",
-    "rationale": "같은 64개 덧셈을 놓고 읽을 주소의 간격을 바꿔 요청에 걸치는 섹터 수를 센다. 이어 적층 높이와 데이터 폭을 구분하고 실제 제품의 규격과 선당 속도에서 이론 대역폭을 구한다.",
-    "sharedGate": "공개 규격으로 계산한 상한과 프로그램의 전송량을 구분한다. 캐시와 병합 뒤의 HBM 명령 수와 실제 대기 시간은 측정이 필요한 값으로 남긴다."
+    "rationale": "스레드들이 읽을 주소를 정하는 단계에서 시작해 요청이 메모리 제어기와 쌓아 올린 칩에 도달하는 과정을 좇는다. 각 지점에서 센 요청의 단위를 구별한다.",
+    "sharedGate": "32바이트짜리 조각 수와 HBM의 전송량이 어떻게 다른지 설명하고 첫 응답 시간과 지속 전송률을 따로 잰다."
   },
   "gpu/gpu-memory-hierarchy-and-roofline": {
     "action": "keep",
     "status": "implemented",
-    "reviewedAt": "2026-10-04",
-    "rationale": "실제본문의64개사례와S→B→0…7흐름을확인하고역할표·원문근거·관측경계만보강했습니다. 1/12FLOP/B·83.3GFLOP/s·.768ns물량비율·500KB진행중량.2009Roofline실제논문링크교정 및DRAM경계명시.",
-    "sharedGate": "기초6·심화4답anchor대조,고정원문SHA,28수치검산,390/1440코드패널및화면실제검수.실측성능을주장하지않습니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "벡터 원소 64개를 더할 때 읽고 쓴 유효량을 구한다. 저장 위치에 따라 달라지는 전송량과 연산량을 대조해 어느 쪽이 처리 속도를 제한할지 판단한다.",
+    "sharedGate": "한 번의 덧셈에 필요한 바이트 수를 구하고 커널을 합친 뒤 실제 전송량과 실행 시간의 변화를 비교한다."
   },
   "markets/financial-products-and-claims": {
     "rationale": "거래 상대와 지급 시점을 표시한 장부로 예금과 대출, 투자상품을 읽는다. 원리금과 상환 조건이 달라져 실제 지급액이 달라지는 과정을 같은 원금으로 비교한다.",
@@ -2943,10 +2943,10 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   },
   "gpu/sm-warp-scheduling-and-issue": {
     "action": "keep",
-    "rationale": "같은 네 warp의6clock으로 배치·후보·발행과 기다림을 연결합니다. 경로별 활성 lane과 동기화 범위는 명령발행이 유효한 일로 이어지는 조건입니다.",
-    "sharedGate": "B지연8이면clock6의준비시점A9/B10/C7/D8·active4 eligible0 issued0, B지연4이면eligible1 issued1입니다. Little의resident하한과eligible,500warp-load의모형/큐한도,40slots·26.5625%와실행시간을 구별합니다.",
+    "rationale": "네 묶음이 보낼 명령과 기다리는 결과를 시간 순서로 표시한다. 의존 관계와 장치의 여유를 확인해 명령을 하나도 보낼 수 없는 시점을 찾는다.",
+    "sharedGate": "같은 작업의 대기 시간을 바꾼 뒤 명령을 낼 수 있는 시점을 다시 짚고 실제 실행 시간과 모형의 예측을 비교한다.",
     "status": "implemented",
-    "reviewedAt": "2026-10-06"
+    "reviewedAt": "2026-12-28"
   },
   "ai/math-high-dimensional-geometry": {
     "action": "keep",
@@ -3007,9 +3007,9 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "gpu/cuda-sync-streams": {
     "action": "keep",
     "status": "implemented",
-    "reviewedAt": "2026-10-04",
-    "rationale": "같은값의 생산·소비·재사용 순서를 kernel 사이와 안, 장치 사이에 확장하는 하나의 질문입니다. 실행 범위마다 바뀌는 보장을 비교해야 같은 buffer를 안전하게 넘길 수 있습니다.",
-    "sharedGate": "가정한 두 작업18/14ms·네작업24ms, event기록세대, 같은7→8의원문대입과 자원별수명을 문제·본문·그림에서 대조합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "두 묶음의 입력을 보내고 계산한 뒤 결과를 가져온다. 어느 작업이 앞선 결과를 기다려야 하는지 표시하고 대기 지점을 옮길 때의 차이를 따라간다.",
+    "sharedGate": "두 결과를 모두 안전하게 읽을 수 있는 시점을 찾고 시간 모형에서 18 ms와 14 ms가 나온 조건을 비교한다."
   },
   "ai/disaggregated-prefill-decode-serving": {
     "action": "keep",
@@ -6054,7 +6054,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "crypto/extension-field-theory": "8008e5b7c4882a57",
   "crypto/extension-fields": "d13a534738d44e88",
   "crypto/frobenius-optimization": "b9cc6844835d98e3",
-  "gpu/cuda-sync-streams": "5b78412b15f84a5e",
+  "gpu/cuda-sync-streams": "586807de6095e0bd",
   "ai/kv-cache-fundamentals": "49a391ee800a71bf",
   "ai/math-exponents-logarithms": "b0745b2998e33aa6",
   "ai/math-high-dimensional-geometry": "24221e3731bee314",
@@ -6065,7 +6065,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "crypto/karatsuba": "7986483cb134f409",
   "gpu/cuda-compilation-and-isa-analysis": "8183226709a3b192",
   "gpu/cuda-shared-memory": "841318e44649b84c",
-  "gpu/sm-warp-scheduling-and-issue": "340522e7c8448dd1",
+  "gpu/sm-warp-scheduling-and-issue": "dfb2afd3f14272ec",
   "ai/continuous-batching-step-anatomy": "2856ff6dc9176ca2",
   "ai/math-vectors-inner-products": "d7f29fabf2155ad0",
   "ai/serving-latency-metrics-and-slo": "a2f87d514945a02a",
@@ -6348,7 +6348,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "gpu/cuda-basics": "cad50326c3a86f05",
   "gpu/gpu-arch-hopper": "6d8e8dc5a7fe4e61",
   "gpu/cuda-persistent-kernels": "ac071d156a1c6dc9",
-  "gpu/cuda-register-pressure": "3dc3969caad020cb",
+  "gpu/cuda-register-pressure": "e82ea73e41e545b2",
   "isms-aml/isms-security-infra": "d551fbdec8983e70",
   "ai/lora-finetuning": "a75f83e82d6d3cbe",
   "ai/lora-training-and-release": "9bcb0639475937c3",
@@ -6427,8 +6427,8 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
 "crypto/stark-theory":"5ea999c3ddb7e302",
 "crypto/zk-theory":"cc004a224a884725",
 "gpu/amd-gpu-execution-and-hip":"1dd12b26e94096b8",
-"gpu/gpu-memory-hierarchy-and-roofline":"09dd1832dca3676b",
-"gpu/hbm-stack-and-memory-requests":"f9f0e4975d92a7b6",
+"gpu/gpu-memory-hierarchy-and-roofline":"e3714b6cf5c32627",
+"gpu/hbm-stack-and-memory-requests":"080612cf61eb9503",
 "infrastructure/materials-waste-and-circularity":"8a6be72c9a032cb5",
 "institutions/culture-norms-and-coordination":"2ad48e04575b67f7",
 "institutions/evidence-measurement-and-causality":"a5086ef79da68cfb",

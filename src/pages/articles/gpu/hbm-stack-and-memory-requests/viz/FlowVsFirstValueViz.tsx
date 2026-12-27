@@ -5,8 +5,8 @@ import SceneShell from "./SceneShell";
  * 입력 256B + 입력 256B + 출력 256B = 768B. 앞쪽 대기 구간의 길이는 글에 없어 축척을 쓰지 않습니다.
  */
 const SCENES = [
-  { label: "물량을 나눈 값", summary: "768B ÷ 1,024B/ns = 0.75ns", note: "1.024TB/s는 1ns에 1,024바이트를 옮기는 속도입니다. 768바이트는 그 4분의 3을 채웁니다. 칸은 물량의 몫이며 실행 순서가 아닙니다. 통로가 가득 찬 정상 상태를 놓고 계산한 비율입니다." },
-  { label: "첫 값 앞에 놓인 구간", summary: "대기는 0.75ns에 없음", note: "요청과 주소 해석, 행 동작, 돌아오는 대기는 0.75ns와 별도입니다. 그래서 한 kernel이나 첫 응답이 0.75ns에 끝난다는 예측이 아닙니다. 점선 칸의 길이는 글에 수치가 없어 같은 크기로 그렸을 뿐입니다." },
+  { label: "데이터 양을 속도로 나누기", summary: "768 B ÷ 1,024 B/ns = 0.75 ns", note: "1.024 TB/s는 1 ns에 1,024바이트를 옮기는 속도다. 768바이트는 그중 4분의 3을 채운다. 통로가 계속 가득 찼을 때 각 칸이 차지하는 몫을 그렸다. 칸 순서대로 실행하는 것은 아니다." },
+  { label: "첫 응답까지 기다리는 시간", summary: "0.75 ns에 빠진 대기", note: "요청과 주소 해석, 행 동작과 값을 돌려받는 대기 시간이 더 든다. 이 계산으로는 첫 값이 언제 오고 커널이 언제 끝날지 알 수 없다. 각 대기 시간을 알 수 없어 점선 칸은 모두 같은 크기로 그렸다." },
 ] as const;
 
 const CHUNKS = ["입력 256B", "입력 256B", "출력 256B"];
@@ -18,9 +18,9 @@ export default function FlowVsFirstValueViz() {
   return (
     <SceneShell
       eyebrow="처리량과 대기"
-      title="0.75ns는 물량을 나눈 값이지 첫 값이 오는 시간이 아닙니다"
-      description="스택 하나에 앞서 구한 이론상 상한 1.024TB/s를 씁니다. 사례는 64개 덧셈의 유효 768바이트입니다."
-      ariaLabel="768바이트를 1.024테라바이트 매초로 나눈 0.75나노초와 그 앞의 대기 구간 구분"
+      title="0.75 ns에 첫 응답을 기다리는 시간도 들어 있을까?"
+      description="스택 하나의 이론상 상한은 1.024 TB/s다. 덧셈 64번에 필요한 유효 데이터 768바이트를 옮긴다고 가정한다."
+      ariaLabel="유효 데이터 768바이트를 초당 1.024테라바이트로 나눠 구한 0.75나노초와 첫 값이 도착하기 전의 대기 구간"
       scenes={SCENES}
       render={(active) => (
         <svg viewBox="0 0 360 132" className="mx-auto h-auto w-full max-w-[560px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>

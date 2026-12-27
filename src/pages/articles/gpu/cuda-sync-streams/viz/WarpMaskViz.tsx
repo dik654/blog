@@ -7,12 +7,12 @@ import SceneShell from "./SceneShell";
 type Flow = readonly (readonly [string, "plain" | "good" | "bad" | "sync"])[];
 
 const SCENES: readonly { label: string; summary: string; note: string; on: readonly number[]; off?: readonly number[]; bits?: string; flow: Flow }[] = [
-  { label: "warp 하나", summary: "lane 0–31", on: [], flow: [["thread 32개 = warp 1개", "plain"], ["칸의 위치 = lane", "plain"]], note: "NVIDIA는 thread 32개를 warp로 묶고 각 위치를 lane이라고 부릅니다." },
-  { label: "register로 바로", summary: "lane 0의 7 → lane 1", on: [0, 1], flow: [["lane 0 register 7", "plain"], ["__shfl_sync", "sync"], ["lane 1 register 7", "good"]], note: "register는 thread가 계산에 바로 쓰는 작은 저장 칸입니다. 메모리를 거치지 않고 그 값을 직접 가져옵니다. _sync를 메모리 쓰기를 공개하는 barrier로 읽으면 안 됩니다." },
-  { label: "조건을 bit로", summary: "lane마다 bit 하나", on: [0, 1], bits: "0000 … 0011", flow: [["각 lane의 참·거짓", "plain"], ["__ballot_sync", "sync"], ["bit 집합", "good"]], note: "각 lane의 참·거짓을 bit 집합으로 모읍니다. lane 0과 1만 참이면 아래 두 bit만 1입니다." },
-  { label: "mask 0x3", summary: "2⁰ + 2¹ = 3 = 0x3", on: [0, 1], bits: "0000 … 0011", flow: [["bit 0 → lane 0", "good"], ["bit 1 → lane 1", "good"], ["호출자 자신의 bit 포함", "plain"]], note: "bit마다 참여 lane을 가리키고 호출자 자신의 bit가 포함되어야 합니다. lane 0과 1이면 0x3입니다." },
-  { label: "메모리로 넘기기", summary: "쓰기 → __syncwarp(0x3) → 읽기", on: [0, 1], flow: [["lane 0: 공유 메모리에 7", "plain"], ["두 lane이 0x3으로 동기화", "sync"], ["lane 1: 7 읽기", "good"]], note: "공유 메모리를 거칠 때는 __syncwarp(mask)가 참여 lane의 도착과 memory ordering을 제공합니다. shuffle과 다른 경로입니다." },
-  { label: "상대가 빠지면", summary: "짝 없는 호출", on: [0], off: [1], flow: [["lane 0만 0x3으로 호출", "plain"], ["lane 1: 호출 없음", "bad"], ["빠진 값을 정상값으로 못 씀", "bad"]], note: "mask의 lane 중 종료하지 않은 lane은 같은 mask로 대응 호출을 해야 합니다. Shuffle도 값을 내주는 lane이 참여해야 합니다." },
+  { label: "워프 하나", summary: "lane 0–31", on: [], flow: [["스레드 32개 = 워프 1개", "plain"], ["칸의 위치 = 레인", "plain"]], note: "NVIDIA GPU는 스레드 32개를 워프로 묶고 각 위치를 레인이라고 부른다." },
+  { label: "레지스터에서 직접", summary: "0번 레인의 7 → 1번 레인", on: [0, 1], flow: [["lane 0 register 7", "plain"], ["__shfl_sync", "sync"], ["lane 1 register 7", "good"]], note: "레지스터는 스레드가 계산할 때 바로 쓰는 작은 저장 공간이다. 여기서 값을 직접 가져온다. _sync가 붙어도 임의의 메모리 쓰기를 다른 레인에 알리는 배리어로 쓸 수는 없다." },
+  { label: "조건을 비트로", summary: "레인마다 한 비트", on: [0, 1], bits: "0000 … 0011", flow: [["레인별 참과 거짓", "plain"], ["__ballot_sync", "sync"], ["비트 집합", "good"]], note: "각 레인의 참과 거짓을 비트로 모은다. 0번과 1번만 참이라면 아래 두 비트만 1이다." },
+  { label: "mask 0x3", summary: "2⁰ + 2¹ = 3 = 0x3", on: [0, 1], bits: "0000 … 0011", flow: [["bit 0 → lane 0", "good"], ["bit 1 → lane 1", "good"], ["호출자 비트 포함", "plain"]], note: "마스크의 비트는 참여할 레인을 가리킨다. 호출한 레인의 비트도 포함해야 한다. 0번과 1번이 참여하면 0x3이다." },
+  { label: "메모리로 전달", summary: "쓰기 → __syncwarp(0x3) → 읽기", on: [0, 1], flow: [["0번이 공유 칸에 7 쓰기", "plain"], ["두 레인이 0x3으로 동기화", "sync"], ["1번이 7 읽기", "good"]], note: "공유 메모리를 거치면 __syncwarp(mask)로 참여 레인의 도착을 기다리고 메모리 접근 순서를 맞춘다. 레지스터에서 바로 값을 받는 셔플과 다르다." },
+  { label: "상대가 빠지면", summary: "짝이 없는 호출", on: [0], off: [1], flow: [["0번만 0x3으로 호출", "plain"], ["1번은 호출하지 않음", "bad"], ["누락된 값은 사용 불가", "bad"]], note: "마스크에 든 레인 중 종료하지 않은 레인은 모두 같은 마스크로 해당 호출을 실행해야 한다. 셔플에서도 값을 내주는 레인이 참여해야 한다." },
 ];
 
 const FLOW_TONE = {
@@ -28,9 +28,9 @@ export default function WarpMaskViz() {
   return (
     <SceneShell
       eyebrow="32칸 세기"
-      title="lane 0과 1만 통신할 때 값과 mask는 어디로 갈까요"
-      description="칸 하나가 lane 하나이고 숫자는 lane 번호입니다. 진한 칸이 이 장면의 참여 lane, 점선 칸은 빠진 lane입니다."
-      ariaLabel="warp 32개 lane에서 shuffle, ballot, mask 0x3, syncwarp로 값을 넘기는 경로"
+      title="0번과 1번 레인만 값을 주고받으면 마스크는 얼마일까?"
+      description="한 칸은 레인 하나이고 숫자는 레인 번호다. 진한 칸은 참여하는 레인을, 점선 칸은 빠진 레인을 가리킨다."
+      ariaLabel="워프의 레인 32개에서 셔플과 투표, 마스크 0x3과 __syncwarp로 값과 순서를 맞추는 과정"
       scenes={SCENES}
       render={(index) => {
         const scene = SCENES[index];

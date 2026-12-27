@@ -8,10 +8,10 @@ import VizFrame from "@/components/viz/VizFrame";
  * 가로 = 제출 순서, 화살표 = 뒤 작업이 앞 작업을 기다리는 관계입니다.
  */
 const SCENES = [
-  { label: "legacy 기본 줄", summary: "A → 기본 → B", lanes: ["일반 A", "legacy 기본 줄", "일반 B"], note: "같은 프로그램 환경(context)에서 NonBlocking 설정 없이 만든 일반 줄들과 암묵적인 순서를 만듭니다. 코드에 B가 A를 기다리라고 적지 않았어도 가운데 작업이 앞뒤를 연결할 수 있습니다." },
-  { label: "NonBlocking 줄", summary: "연결에서 빠짐", lanes: ["NonBlocking A", "legacy 기본 줄", "NonBlocking B"], note: "cudaStreamNonBlocking으로 만든 줄은 legacy 기본 줄과의 암묵적 동기화에서 빠집니다. 모든 API 호출이 host를 기다리게 하지 않는다는 뜻은 아닙니다." },
-  { label: "per-thread 기본 줄", summary: "전역 연결 기대 불가", lanes: ["일반 A", "per-thread 기본 줄", "일반 B"], note: "host thread마다 갖는 일반 줄이라 legacy와 같은 전역 연결을 기대할 수 없습니다. 암묵적 연결에 기대던 코드는 정확성이나 계측이 달라질 수 있습니다." },
-  { label: "event로 명시", summary: "A → event → B", lanes: ["일반 A", "기본 줄", "일반 B"], note: "A의 작업을 명시한 줄에 두고 필요한 교차 관계만 event로 적습니다. 어떤 연결이 있는지 코드에서 추적하기 쉬워집니다." },
+  { label: "기존 기본 스트림", summary: "A → 기본 → B", lanes: ["일반 A", "기존 기본 스트림", "일반 B"], note: "같은 컨텍스트에서 NonBlocking을 지정하지 않은 일반 스트림들과 암묵적으로 순서를 맞춘다. B가 A를 기다리라는 코드가 없어도 가운데 작업이 앞뒤를 이을 수 있다." },
+  { label: "NonBlocking", summary: "암묵적 순서 없음", lanes: ["NonBlocking A", "기존 기본 스트림", "NonBlocking B"], note: "cudaStreamNonBlocking으로 만든 스트림은 기존 기본 스트림과 암묵적으로 동기화하지 않는다. 개별 API 호출에서는 여전히 호스트가 기다릴 수 있다." },
+  { label: "스레드별 기본 스트림", summary: "모두 연결되지는 않음", lanes: ["일반 A", "스레드별 기본 스트림", "일반 B"], note: "호스트 스레드마다 기본 스트림을 따로 둔다. 기존 방식과 같은 전역 연결에 기대던 코드는 결과나 측정값이 달라질 수 있다." },
+  { label: "이벤트로 연결", summary: "A → event → B", lanes: ["일반 A", "기본 스트림", "일반 B"], note: "A의 작업을 지정한 스트림에 두고 다른 스트림과 순서를 맞출 때만 이벤트로 잇는다. 그러면 어떤 작업이 무엇을 기다리는지 코드에서 추적하기 쉽다." },
 ] as const;
 
 const W = 340;
@@ -35,15 +35,15 @@ export default function DefaultStreamLinkViz() {
   return (
     <VizFrame
       eyebrow="보이지 않는 연결"
-      title="가운데 기본 줄 작업이 앞뒤 stream을 잇는 경우"
-      description="기본 줄은 stream 인자를 0으로 둔 줄입니다. 작업을 A, 기본 줄, B 순서로 제출합니다. 가로는 제출 순서이고 화살표는 뒤 작업이 앞 작업을 기다린다는 뜻입니다."
+      title="기본 스트림이 앞뒤 작업을 언제 연결할까?"
+      description="스트림 인자가 0이면 기본 스트림을 쓴다. 가로는 A, 기본 스트림, B로 이어지는 제출 순서다. 화살표는 뒤 작업이 앞 작업을 기다린다는 뜻이다."
     >
       <div
         id={scenes.playbackId}
         data-viz-canvas
         tabIndex={0}
         role="group"
-        aria-label="기본 줄 모드에 따라 stream 사이 순서 연결이 생기거나 빠지는 비교"
+        aria-label="기본 스트림 모드가 바뀔 때 다른 스트림 사이에 생기는 순서의 차이"
         onKeyDown={scenes.onKeyDown}
         className="flex min-h-full min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >

@@ -7,15 +7,15 @@ const schedules = [
   [[0,2,7,9],[2,4,12,14],[9,11,17,19],[14,16,22,24]],
 ];
 const descriptions = [
-  "A가 돌아온 9ms 뒤 B를 보냅니다. 마지막 결과는 18ms에 옵니다.",
-  "A를 계산하는 동안 B를 보냅니다. B의 계산은 A가 끝나는 7ms부터 시작하고 결과는 14ms에 옵니다.",
-  "자리 두 개를 번갈아 씁니다. A가 돌아온 9ms에 그 자리에 C를 보냅니다. 결과 간격은 5ms이고 네 번째는 24ms에 옵니다.",
+  "A의 결과가 돌아온 9 ms에 B를 보낸다. 마지막 결과는 18 ms에 도착한다.",
+  "A를 계산하는 동안 B를 보낸다. A의 계산이 끝나는 7 ms부터 B를 계산하면 14 ms에 결과가 온다.",
+  "두 자리를 번갈아 쓴다. A가 돌아온 9 ms에 그 자리에 C를 보낸다. 결과는 5 ms마다 나오고 네 번째는 24 ms에 도착한다.",
 ];
 export default function OrderedPipelineViz() {
   const s = useAnimatedScenes(3, 3200);
   const jobs = schedules[s.active];
   return <figure data-viz="ordered-pipeline" className="my-8 border-y border-border py-4">
-    <figcaption className="mb-3 text-sm leading-6">같은 2·5·2ms를 0–24ms 축에서 비교합니다. 이동 통로 두 개와 계산 자리 하나를 가정했습니다.</figcaption>
+    <figcaption className="mb-3 text-sm leading-6">전송과 계산, 회수에 각각 2·5·2 ms가 걸린다고 가정한다. 통로 두 개와 계산 자리 하나를 쓰는 세 시간표를 0~24 ms 구간에서 비교한다.</figcaption>
     <div id={s.playbackId} data-viz-canvas tabIndex={0} role="group" aria-label="작업 순서와 버퍼 재사용 시간표" onKeyDown={s.onKeyDown} className="flex h-[min(590px,calc(100svh-150px))] flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
       <div className="min-h-0 flex-1 overflow-y-auto px-1 py-3">
         {["보내기", "계산", "가져오기"].map((kind,row) => <div key={kind} className="mb-4">

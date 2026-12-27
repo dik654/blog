@@ -8,10 +8,10 @@ import VizFrame from "@/components/viz/VizFrame";
  * 파란 선 = 접근 허용, 주황 선 = 데이터 이동, 회색 점선 = 따로 조회·설정해야 하는 반대 방향.
  */
 const SCENES = [
-  { label: "접근 허용", summary: "1 → 0", note: "GPU1의 kernel이 GPU0의 메모리를 직접 읽으려면 1이 0에 접근할 수 있는지 묻고, GPU1을 선택한 상태에서 cudaDeviceEnablePeerAccess(0,0)을 호출합니다." },
-  { label: "데이터 이동", summary: "접근 1 → 0 · 값 0 → 1", note: "허용 화살표는 1에서 0으로 가지만 결과 8은 0에서 1로 전달됩니다. 두 화살표의 뜻이 다릅니다." },
-  { label: "반대 방향", summary: "0 → 1 접근은 별도", note: "반대 방향의 허용이 필요하면 따로 조회하고 설정합니다. GPU끼리 직접 닿는 P2P가 되는지는 실제 연결과 플랫폼에 달려 있고, 안 되면 host staging 같은 경로를 준비합니다." },
-  { label: "복사로 옮기기", summary: "생산 → 복사 → 소비", note: "cudaMemcpyPeerAsync로 옮길 때도 event로 순서를 잇습니다. 복사 완료 전에는 원본을 덮어도, 목적지를 읽어도 안 됩니다." },
+  { label: "접근 허용", summary: "1 → 0", note: "GPU 1의 커널이 GPU 0을 직접 읽으려면 먼저 1이 0에 접근할 수 있는지 묻는다. 가능하다면 GPU 1을 선택한 상태에서 cudaDeviceEnablePeerAccess(0,0)을 호출한다." },
+  { label: "데이터 이동", summary: "접근 1 → 0 · 값 0 → 1", note: "접근을 허용하는 방향은 1에서 0이다. 결과 8은 반대로 0에서 1로 이동한다." },
+  { label: "반대 방향", summary: "0 → 1 접근은 별도", note: "반대 방향은 따로 조회하고 설정한다. P2P 지원 여부는 실제 장치 연결과 플랫폼에 달려 있다. 불가능하면 호스트 메모리를 거치는 경로 등을 준비한다." },
+  { label: "복사로 옮기기", summary: "생산 → 복사 → 소비", note: "cudaMemcpyPeerAsync로 옮길 때도 이벤트로 순서를 잇는다. 복사가 끝나기 전에 원본을 덮어쓰거나 목적지를 읽으면 안 된다." },
 ] as const;
 
 const W = 340;
@@ -64,15 +64,15 @@ export default function PeerDirectionViz() {
   return (
     <VizFrame
       eyebrow="화살표의 뜻"
-      title="접근을 허용하는 방향과 8이 이동하는 방향은 반대일 수 있습니다"
-      description="앞 절의 사례대로 GPU0이 만든 8을 GPU1이 씁니다. 파란 선은 접근 허용, 주황 선은 데이터 이동입니다."
+      title="접근을 허용한 방향과 8이 이동하는 방향이 다르다"
+      description="GPU 0에서 만든 8을 GPU 1이 쓴다. 파란 선은 접근을 허용하는 방향이고 주황 선은 데이터가 이동하는 방향이다."
     >
       <div
         id={scenes.playbackId}
         data-viz-canvas
         tabIndex={0}
         role="group"
-        aria-label="GPU0과 GPU1 사이 접근 허용 방향과 데이터 이동 방향 비교"
+        aria-label="GPU 0과 GPU 1 사이에서 접근을 허용한 방향과 데이터 이동 방향 비교"
         onKeyDown={scenes.onKeyDown}
         className="flex min-h-full min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >
