@@ -7,12 +7,12 @@ import { categoryHref } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 import {
   locateInBook,
-  resolveCategoryBook,
   type ResolvedBook,
   type ResolvedSection,
 } from "@/content/book-toc/resolve";
 
 interface NavProps {
+  book?: ResolvedBook;
   category: Category;
   activeArticle?: string;
   expanded: Record<string, boolean>;
@@ -172,10 +172,10 @@ function BookCategoryNav({
       </ol>
 
       <Link
-        to={categoryHref(category.slug)}
+        to={categoryHref(book.category)}
         className="flex min-h-11 items-center justify-between border-t border-border/55 px-3 py-2.5 text-sm font-bold text-muted-foreground transition-colors hover:bg-background/70 hover:text-primary lg:min-h-0 lg:text-[11px]"
       >
-        전체 목차
+        {category.slug === book.category ? "전체 목차" : `${book.title} 전체 목차`}
         <span aria-hidden="true">→</span>
       </Link>
     </div>
@@ -183,12 +183,12 @@ function BookCategoryNav({
 }
 
 export default function TopDownCategoryNav({
+  book,
   category,
   activeArticle,
   expanded,
   onToggle,
 }: NavProps) {
-  const book = resolveCategoryBook(category.slug);
   if (book) {
     return (
       <BookCategoryNav

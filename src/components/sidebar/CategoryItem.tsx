@@ -4,6 +4,7 @@ import type { Category } from "@/content";
 import SubcategoryItem from "./SubcategoryItem";
 import TopDownCategoryNav from "./TopDownCategoryNav";
 import { CATEGORY_READING_PATHS } from "@/content/category-reading-paths";
+import { resolveCategoryBook, relatedBookForCategory } from "@/content/book-toc/resolve";
 import { categoryHref } from "@/lib/routes";
 
 interface Props {
@@ -23,7 +24,10 @@ export default function CategoryItem({
   expanded,
   onToggle,
 }: Props) {
-  const hasTopDownPath = Boolean(CATEGORY_READING_PATHS[cat.slug]);
+  const book = isActive && isExpanded
+    ? resolveCategoryBook(cat.slug) ?? relatedBookForCategory(cat)?.book
+    : undefined;
+  const hasTopDownPath = Boolean(book || CATEGORY_READING_PATHS[cat.slug]);
 
   return (
     <div className="mb-1">
@@ -52,7 +56,7 @@ export default function CategoryItem({
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
-            strokeWidth={2}
+            strokeWidth={1.25}
           >
             <path
               strokeLinecap="round"
@@ -66,6 +70,7 @@ export default function CategoryItem({
       {isExpanded &&
         (isActive && hasTopDownPath ? (
           <TopDownCategoryNav
+            book={book}
             category={cat}
             activeArticle={activeArticle}
             expanded={expanded}

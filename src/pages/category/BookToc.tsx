@@ -50,7 +50,7 @@ function FlowSlot({ book, layer, id }: { book: ResolvedBook; layer: FlowLayer; i
   const entry = getBookFlow(book.category, layer, id);
   if (!entry) return null;
   return (
-    <div data-book-flow={`${layer}:${id}`} className="mt-4">
+    <div data-book-flow={`${layer}:${id}`} className={layer === "book" ? "mt-2 [&_[data-flow-figure]>figure]:mt-2" : "mt-4"}>
       <FlowFigure entry={entry} book={book} />
     </div>
   );
@@ -87,11 +87,11 @@ function VolumeList({ book }: { book: ResolvedBook }) {
       <h2 className="text-xl font-bold tracking-tight text-foreground">
         {book.title}
       </h2>
+      <FlowSlot book={book} layer="book" id={book.category} />
       <p className="mt-2 max-w-3xl break-keep text-[0.9375rem] leading-6 text-foreground/70 sm:text-sm">
         {book.description}
       </p>
       <ResumeLink book={book} />
-      <FlowSlot book={book} layer="book" id={book.category} />
 
       <div className="mt-5 rounded-xl border border-border/70 bg-muted/15 p-3 sm:p-4">
         <h3 className="text-base font-bold text-foreground sm:text-sm">

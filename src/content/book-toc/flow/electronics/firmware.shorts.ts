@@ -1,0 +1,183 @@
+import type { ShortExplainerSpec } from "../../../../components/viz/short-explainer-types.ts";
+import { expand, trace } from "./story.ts";
+
+// 4권. 센서가 준비를 알린 시각을 출발점으로 둔다. 접수·전송·계산을 마친 시각은 서로 다르다.
+export const EE_FIRMWARE_SHORT = {
+  id: "ee-firmware",
+  tag: "4권 임베디드",
+  question: "센서가 알린 뒤 언제부터 프로그램이 새 값을 쓸 수 있을까?",
+  scenes: trace([
+    {
+      target: null, node: ["센서 알림", "새 값 준비", "시작 0 µs"],
+      title: "핀의 전압 변화를 칩이 알아챈다",
+      subtitle: "센서가 새 값을 준비한 때부터 시간을 잰다",
+      detail: ["신호 도착", "0 µs", "변화 검출", "5 µs"],
+      calculation: "겹치지 않는 구간의 상한을 더한다",
+      takeaway: "**센서 알림**을 받으면 그때부터 값을 읽는 일이 남아 있다.",
+      narration: "센서 알림이 들어온 시각을 0 µs로 잡는다. 칩이 입력 핀의 변화를 알아채는 데 최대 5 µs가 든다고 가정한다. 이때는 프로그램이 센서의 새 값을 가져오기 전이다.",
+      mentions: ["센서 알림", "0 µs", "5 µs"],
+    },
+    {
+      target: "embedded-time", node: ["센서와 프로그램", "접수한 시각", "73 µs"],
+      title: "다른 일이 끝나면 처리 함수가 알림을 접수한다",
+      subtitle: "대기와 함수 진입, 접수 시간을 더한다",
+      detail: ["변화 검출", "5 µs", "접수 완료", "73 µs"],
+      calculation: "5 + 40 + 8 + 20 = 73 µs",
+      takeaway: "**73 µs**는 알림을 접수하기까지 걸리는 시간이다.",
+      narration: "변화 검출에 5 µs가 들고 다른 일 때문에 40 µs를 기다린다. 함수에 들어가는 데 8 µs, 알림을 접수하는 데 20 µs를 쓰면 접수 완료 시점은 73 µs다.",
+      mentions: ["변화 검출", "접수 완료", "73 µs"],
+    },
+    {
+      target: null, node: ["계산 결과", "쓸 수 있는 때", "493 µs"],
+      title: "값을 받아 계산까지 마쳐야 결과를 쓴다",
+      subtitle: "1 ms 안에 결과가 필요한 사례다",
+      detail: ["접수 뒤", "420 µs 추가", "처음부터", "493 µs"],
+      calculation: "73 + 40 + 300 + 80 = 493 µs",
+      takeaway: "계산까지 **493 µs**가 걸려도 마감까지 507 µs가 남는다.",
+      narration: "접수 뒤 작업을 깨우는 데 40 µs, 센서와 통신하는 데 300 µs, 계산에 80 µs를 쓴다고 가정한다. 처음부터 합쳐 493 µs다. 마감인 1000 µs까지는 507 µs가 남는다.",
+      mentions: ["접수 뒤", "처음부터", "493 µs"],
+    },
+  ], expand(["전자공학", "임베디드"], 4)),
+} satisfies ShortExplainerSpec;
+
+export const EE_EMBEDDED_TIME_SHORT = {
+  id: "ee-time",
+  tag: "센서와 프로그램",
+  question: "센서 값은 제때 도착할까?",
+  scenes: trace([
+    {
+      target: null, node: ["표본", "기록할 때", "10 ms마다"],
+      title: "10 ms마다 값을 하나씩 기록한다",
+      subtitle: "처음 세 번의 시각은 0 ms, 10 ms, 20 ms다",
+      detail: ["기록 간격", "10 ms", "초당 횟수", "100회"],
+      calculation: "1000 ms ÷ 10 ms = 100",
+      takeaway: "**10 ms마다** 읽으면 1초에 100개씩 값이 쌓인다.",
+      narration: "센서에서 표본을 10 ms마다 하나씩 남긴다. 1초는 1000 ms이므로 초당 횟수는 100회다. 센서가 값을 정한 때와 프로그램이 값을 다 받은 때는 다를 수 있다.",
+      mentions: ["표본", "10 ms마다", "100회"],
+    },
+    {
+      target: "sensor-read", node: ["센서 읽기", "전송 시간", "157.5 µs 이상"],
+      title: "네 바이트를 가져온다",
+      subtitle: "I²C에서 400 kHz로 일곱 묶음을 주고받는다",
+      detail: ["필요한 클록", "63회", "클록 시간", "157.5 µs"],
+      calculation: "63 × 2.5 µs = 157.5 µs",
+      takeaway: "주소와 응답까지 세면 **클록 시간**만 157.5 µs가 든다.",
+      narration: "센서 읽기에 주소와 위치를 보내는 세 묶음, 결과 네 묶음이 필요하다고 가정한다. 묶음마다 응답까지 아홉 번씩 총 63회의 클록을 쓴다. 400 kHz일 때 클록 시간은 157.5 µs이며 버스를 기다린 시간은 따로 든다.",
+      mentions: ["센서 읽기", "63회", "클록 시간"],
+    },
+    {
+      target: "deadline-recovery", node: ["마감과 복구", "완료 시점", "3 ms에 완료"], newExample: true,
+      title: "작업이 준비된 시각부터 마감까지 센다",
+      subtitle: "한 코어에서 센서 작업이 4 ms 안에 끝나야 한다",
+      detail: ["제어 먼저", "1 ms", "센서까지", "3 ms"],
+      calculation: "1 ms + 2 ms = 3 ms",
+      takeaway: "**3 ms**에 끝나면 마감까지 1 ms가 남는다.",
+      narration: "별도 시간표에서 제어가 먼저 1 ms를 쓰고 센서가 2 ms를 쓴다. 더 기다릴 일이 없으면 3 ms에 끝난다. 프로그램을 교체한 뒤에도 센서 읽기와 주기 작업을 검사해 계속 쓸지 정한다.",
+      mentions: ["센서 읽기", "3 ms", "1 ms"],
+    },
+  ], expand(["4권 임베디드", "센서와 프로그램"], 1)),
+} satisfies ShortExplainerSpec;
+
+// 1장. RP2040의 주소·비트는 실제 대응이다. 뒤의 처리 시간·전압·센서 주소는 글별 가정이다.
+export const EE_SENSOR_READ_SHORT = {
+  id: "ee-sensor-read",
+  tag: "센서 읽기",
+  question: "프로그램에서 핀을 고른 뒤 센서 신호를 어떻게 숫자로 읽을까?",
+  scenes: trace([
+    {
+      target: null, node: ["칩의 핀", "바꿀 곳", "GPIO 5번"],
+      title: "출력 한 곳만 고를 숫자를 만든다",
+      subtitle: "RP2040의 GPIO 번호는 0부터 센다",
+      detail: ["고를 비트", "5번", "쓸 값", "0x20"],
+      calculation: "2⁵ = 32 = 0x20",
+      takeaway: "**GPIO 5번**은 칩 안의 번호다. 보드의 물리적인 핀 번호는 따로 확인한다.",
+      narration: "먼저 프로그램이 칩의 핀에 신호를 내보내는 방향을 본다. GPIO 5번만 고르려면 0부터 센 5번 비트를 1로 둔다. 숫자 32를 16진수로 쓰면 0x20이다.",
+      mentions: ["칩의 핀", "GPIO 5번", "0x20"],
+    },
+    {
+      target: "embedded/mcu-memory-map-and-registers", node: ["핀 제어", "주소와 비트", "출력 값 1"],
+      title: "같은 숫자도 쓰는 주소에 따라 뜻이 달라진다",
+      subtitle: "핀 기능을 고르고 출력을 허용한 뒤 값을 쓴다",
+      detail: ["출력 설정 주소", "0xD0000014", "GPIO 5번", "출력 값 1"],
+      position: ["0x20 쓰기", "5번 출력 1"],
+      calculation: "출력을 높이는 주소에 0x20을 쓴다",
+      takeaway: "**주소**가 동작을 고르고 **0x20**이 그 동작을 적용할 핀을 고른다.",
+      narration: "RP2040에서 GPIO 5번의 기능과 출력 허용을 준비한다. 출력을 높이는 주소 0xD0000014에 0x20을 쓰면 5번의 출력 값이 1이 된다. 이제 핀으로 신호가 들어올 때를 살핀다.",
+      mentions: ["GPIO 5번", "0xD0000014", "0x20"],
+    },
+    {
+      target: "embedded/interrupts-and-latency-budget", node: ["응답 시간", "검출부터 계산", "493 µs"], newExample: true,
+      title: "센서가 알린 때와 값을 쓸 수 있는 때를 나눈다",
+      subtitle: "겹치지 않는 일곱 구간의 시간 상한을 더한다",
+      detail: ["알림 접수", "73 µs", "계산 완료", "493 µs"],
+      position: ["센서 알림", "493 µs 뒤 완료"],
+      calculation: "73 + 40 + 300 + 80 = 493 µs",
+      takeaway: "알림 접수 뒤에도 **420 µs**가 더 든다. 1 ms 마감까지는 507 µs가 남는다.",
+      narration: "검출, 대기, 진입, 접수까지 5, 40, 8, 20 µs를 가정하면 알림 접수는 73 µs에 끝난다. 작업을 깨우고 통신하고 계산하는 데 40, 300, 80 µs를 더하면 응답 시간은 493 µs다.",
+      mentions: ["알림 접수", "73 µs", "응답 시간", "493 µs"],
+    },
+    {
+      target: "embedded/timers-and-sampling", node: ["표본 간격", "언제 읽을지", "10 ms마다"], newExample: true,
+      title: "제때 읽어도 사이에 일어난 변화는 놓칠 수 있다",
+      subtitle: "30 Hz와 70 Hz 신호를 꼭대기부터 읽는다",
+      detail: ["0 ms", "2.65 V", "10 ms", "약 1.341 V"],
+      position: ["30 Hz와 70 Hz", "같은 표본"],
+      calculation: "둘 다 20 ms에는 약 0.841 V",
+      takeaway: "**표본 간격**이 10 ms라면 두 신호가 같은 기록을 남긴다.",
+      narration: "1.65 V를 중심으로 1 V씩 오르내리는 코사인파 둘을 비교한다. 표본 간격이 10 ms면 30 Hz와 70 Hz 모두 처음 세 값이 약 2.65 V, 1.341 V, 0.841 V다. 기록만으로 두 신호를 가릴 수 없다.",
+      mentions: ["표본 간격", "2.65 V", "1.341 V", "0.841 V"],
+    },
+    {
+      target: "embedded/serial-buses-and-tradeoffs", node: ["통신 시간", "네 바이트 읽기", "클록 157.5 µs"], newExample: true,
+      title: "기록한 값을 읽으려면 주소와 응답도 오간다",
+      subtitle: "I²C 센서 0x48의 위치 0x10부터 네 바이트를 읽는다",
+      detail: ["일곱 묶음", "63클록", "400 kHz", "157.5 µs"],
+      position: ["4바이트 요청", "최소 157.5 µs"],
+      calculation: "(3 + 4) × 9 = 63클록",
+      takeaway: "클록에만 **157.5 µs**가 든다. 거래를 시작하고 끝내는 시간과 대기도 남는다.",
+      narration: "주소와 쓰기 방향, 시작 위치, 주소와 읽기 방향을 보낸 뒤 네 바이트를 받는다. 일곱 묶음에 응답까지 아홉 칸씩 63클록이다. 400 kHz에서 157.5 µs가 걸린다. 앞서 가정한 통신 시간 300 µs와는 조건이 다르다.",
+      mentions: ["일곱 묶음", "63클록", "400 kHz", "157.5 µs"],
+    },
+  ], expand(["4권 임베디드", "센서와 프로그램", "센서 읽기"], 1)),
+} satisfies ShortExplainerSpec;
+
+// 2장. 센서 작업의 4 ms 마감은 1장에서 알림에 요구한 1 ms와 별개다.
+export const EE_DEADLINE_RECOVERY_SHORT = {
+  id: "ee-recovery",
+  tag: "마감과 복구",
+  question: "센서가 늦거나 응답하지 않으면 어떻게 할까?",
+  scenes: trace([
+    {
+      target: null, node: ["센서 작업", "준비 시각", "0 ms에 준비"],
+      title: "한 코어에서 세 작업이 함께 준비된다",
+      subtitle: "제어, 센서, 기록 순으로 실행한다",
+      detail: ["제어 작업", "0∼1 ms", "센서 작업", "1∼3 ms"],
+      calculation: "준비 뒤 4 ms 안에 결과가 필요하다",
+      takeaway: "다른 대기가 없으면 **센서 작업**은 3 ms에 끝나고 1 ms가 남는다.",
+      narration: "한 코어에서 제어, 센서, 기록이 함께 준비됐다고 가정한다. 제어 작업이 먼저 1 ms를 쓴다. 센서 작업은 2 ms를 써서 3 ms에 끝난다. 이 예에서는 준비 뒤 4 ms 안에 결과가 필요하다.",
+      mentions: ["제어 작업", "센서 작업", "4 ms"],
+    },
+    {
+      target: "embedded/scheduling-and-real-time", node: ["마감", "대기를 더하면", "1 ms 초과"],
+      title: "기록 작업이 버스를 놓을 때까지 기다린다",
+      subtitle: "이번에는 기록 작업이 먼저 버스를 차지했다",
+      detail: ["대기가 없을 때", "3 ms에 완료", "2 ms 기다리면", "5 ms에 완료"],
+      position: ["대기 2 ms 추가", "마감 1 ms 초과"],
+      calculation: "1 + 2 + 2 = 5 ms",
+      takeaway: "**마감**을 지키는지는 실행 시간과 기다린 시간을 더해야 알 수 있다.",
+      narration: "제어가 끝난 뒤 기록 작업이 버스를 2 ms 더 쓴다. 센서 작업은 3 ms에야 시작해서 5 ms에 완료한다. 센서가 직접 일한 시간은 여전히 2 ms지만 4 ms 마감을 1 ms 넘겼다.",
+      mentions: ["마감", "센서 작업", "5 ms에 완료"],
+    },
+    {
+      target: "embedded/firmware-update-and-recovery", node: ["버전 복귀", "시험 실행 뒤", "v1로 복귀"], newExample: true,
+      title: "센서를 못 읽으면 v1로 돌아간다",
+      subtitle: "가상 장치의 4 MiB에 두 버전을 둔다",
+      detail: ["v2 시험", "센서 읽기 실패", "재시작 뒤", "v1로 복귀"],
+      position: ["v2 읽기 실패", "v1로 복귀"],
+      calculation: "정상 동작을 확인한 뒤에만 확정한다",
+      takeaway: "새 버전을 확정할 때까지 **v1**을 남겨 둬야 다시 센서를 읽을 수 있다.",
+      narration: "v1을 남겨 두고 다른 자리에 받은 v2를 검사한 뒤 시험한다. 이 장치에서는 센서 읽기 실패를 감지하면 v2를 확정하지 않고 재시작한다. 부팅 코드가 미확정 기록을 보고 v1로 복귀한다. 센서와 설정, 주기 작업 검사를 통과하면 v2를 확정한다.",
+      mentions: ["센서 읽기 실패", "v1로 복귀", "v2"],
+    },
+  ], expand(["4권 임베디드", "센서와 프로그램", "마감과 복구"], 2)),
+} satisfies ShortExplainerSpec;

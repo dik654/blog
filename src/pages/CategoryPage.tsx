@@ -12,6 +12,7 @@ import ArticleCard from "./category/ArticleCard";
 import CategoryReadingMap, { FeaturedArticles } from "./category/CategoryReadingMap";
 import BookDrawerList from "./category/BookDrawerList";
 import BookToc from "./category/BookToc";
+import RelatedBook from "./category/RelatedBook";
 import { getCategoryBook } from "@/content/book-toc";
 import DrawerStageList from "./category/DrawerStageList";
 import { getDrawerHierarchy } from "@/content/article-reading-stages";
@@ -47,13 +48,14 @@ export default function CategoryPage({ domain }: { domain: string }) {
     return (
       <div className="max-w-4xl">
         <motion.div
-          className="mb-8"
+          className={book ? "mb-4" : "mb-8"}
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
         >
           <h1 className="text-2xl font-bold tracking-tight mb-1">{cat.name}</h1>
           <p className="text-sm text-muted-foreground">{cat.description}</p>
         </motion.div>
+        {!book && <RelatedBook category={cat} />}
         {/* 책 목차가 있으면 지도 링크는 해당 권 카드와 권 머리에 있으므로 맨 위 카드를 두지 않습니다. */}
         {!book &&
           standalonePagesForCategory(cat.slug).map((page) => (

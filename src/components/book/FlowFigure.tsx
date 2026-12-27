@@ -86,7 +86,13 @@ export default function FlowFigure({
   const [active, setActive] = useState(initialScene);
   return (
     <div data-flow-figure={`${entry.layer}:${entry.id}`} className="min-w-0 [&>figure]:mb-3">
-      <ShortExplainer spec={entry.spec} autoPlay={autoPlay} initialScene={initialScene} onSceneChange={setActive} />
+      <ShortExplainer
+        spec={entry.spec}
+        articleHead={entry.layer === "book"}
+        autoPlay={autoPlay}
+        initialScene={initialScene}
+        onSceneChange={setActive}
+      />
       {/* 그림 카드 밖(아래)에 둔다. 모든 장면의 줄을 한 칸에 겹쳐 가장 높은 줄 기준으로 높이를 잡으므로 장면을 넘겨도 아래가 움직이지 않는다. */}
       <div data-flow-targets className="mb-6 grid min-w-0">
         {targets.map((info, index) => (

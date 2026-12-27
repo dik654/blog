@@ -1,4 +1,4 @@
-import { getCategoryBySlug } from "@/content";
+import { getCategoryBySlug, type Category } from "@/content";
 import { getDrawerHierarchy } from "@/content/article-reading-stages";
 import {
   findSubcategory,
@@ -374,4 +374,22 @@ export function findBookNeighbors(route: string): BookNeighbors | null {
     };
   }
   return null;
+}
+
+/** 별도 카테고리의 모든 글이 다른 책의 같은 권에 들어 있을 때만 그 권을 안내한다. */
+export function relatedBookForCategory(category: Category) {
+  const first = category.articles[0];
+  if (!first) return null;
+  const location = findBookNeighbors(`${category.slug}/${first.slug}`);
+  if (!location || location.book.category === category.slug) return null;
+  const { book, volume } = location;
+  const covered = new Set(
+    volume.parts.flatMap((part) =>
+      part.chapters.flatMap((chapter) =>
+        [...chapter.main, ...chapter.more, ...chapter.cases].map((section) => section.route),
+      ),
+    ),
+  );
+  if (!category.articles.every((article) => covered.has(`${category.slug}/${article.slug}`))) return null;
+  return { book, volume };
 }
