@@ -12,12 +12,12 @@ const SCENES = [
 ] as const;
 
 const NOTES = [
-  "문서 원천과 계보를 먼저 기록하고 benchmark와 겹치는 문서 가족을 학습 풀에서 분리합니다.",
-  "질문 하나에 답이 되는 문서가 여러 개라면 1:N edge를 그대로 남겨 유효한 정답을 negative로 만들지 않습니다.",
-  "Positive score에서 margin을 뺀 query별 경계로 false negative 가능성이 큰 후보를 제외합니다.",
-  "Teacher 전체 vector 대신 고정 candidate에 대한 scalar score를 저장해 label을 재현합니다.",
-  "같은 candidate support 위에서 teacher와 student의 순위 분포 차이를 줄입니다.",
-  "평균 NDCG와 언어·도메인·길이·근거 위치·positive 수 slice를 함께 남깁니다.",
+  "문서 원천과 계보를 먼저 기록하고 benchmark와 겹치는 문서 가족을 학습 풀에서 분리한다.",
+  "질문 하나에 답이 되는 문서가 여러 개라면 1:N edge를 그대로 남겨 유효한 정답을 negative로 만들지 않는다.",
+  "Positive score에서 margin을 뺀 query별 경계로 false negative 가능성이 큰 후보를 제외한다.",
+  "Teacher 전체 vector 대신 고정 candidate에 대한 scalar score를 저장해 label을 재현한다.",
+  "같은 candidate support 위에서 teacher와 student의 순위 분포 차이를 줄인다.",
+  "평균 NDCG와 언어·도메인·길이·근거 위치·positive 수 slice를 함께 남긴다.",
 ] as const;
 
 const ARTIFACTS = [
@@ -88,8 +88,8 @@ export default function PipelineViz() {
   return (
     <VizFrame
       eyebrow="실무 파이프라인"
-      title="여섯 artifact가 한 요청을 잇습니다"
-      description="query q-ko-017이 단계마다 어떤 기록으로 바뀌는지 따라갑니다."
+      title="여섯 artifact가 한 요청을 잇는다"
+      description="query q-ko-017이 단계마다 어떤 기록으로 바뀌는지 따라간다."
     >
       <div
         id={scenes.playbackId}
@@ -164,7 +164,7 @@ export default function PipelineViz() {
               ))}
             </dl>
             <p className="mt-4 hidden border-l border-primary/50 pl-3 text-xs leading-6 text-muted-foreground sm:block">
-              다음 단계는 화면에 보이는 artifact만 입력으로 받습니다. 숨은 수동 판단이 생기면 같은 결과를 재현할 수 없습니다.
+              다음 단계는 화면에 보이는 artifact만 입력으로 받는다. 숨은 수동 판단이 생기면 같은 결과를 재현할 수 없다.
             </p>
           </section>
         </div>

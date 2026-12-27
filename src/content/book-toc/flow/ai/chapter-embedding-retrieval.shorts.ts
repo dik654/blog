@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortExplainerSpec, ShortNode, ShortScene } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 장 흐름(4권 10장). 부 그림의 10장 칸 확대이고, 장면은 도입 1(target null) + 본문 글 6편이다.
@@ -33,7 +34,7 @@ export const EMBEDDING_RETRIEVAL_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-embedding",
   tag: "10장 임베딩",
   question: "가까운 글은 어떻게?",
-  scenes: [
+  scenes: ([
     {
       label: "문장",
       title: "문장 하나로 가까운 문서를 찾으려 한다",
@@ -97,5 +98,5 @@ export const EMBEDDING_RETRIEVAL_FLOW_SHORT: ShortExplainerSpec = {
       narration: "연차를 묻는 질문에는 정답 문서가 둘일 수 있다. 검색 평가는 그 집합을 먼저 정하고 recall과 순위를 잰 뒤, 지연과 메모리까지 견준다.",
       mentions: ["검색 평가", "연차"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("embedding-retrieval")),
 };

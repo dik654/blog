@@ -17,7 +17,7 @@ const SCENES = [
     pos: 1,
     neg: 9,
     w: 1,
-    note: "모든 weight를 1로 두면 이 식은 평범한 평균입니다. 합 C=1.9를 행 수 10으로 나눠 0.19가 되고, positive 한 행의 몫은 1/1.9로 약 53%입니다.",
+    note: "모든 weight를 1로 두면 이 식은 평범한 평균이 된다. 합 C=1.9를 행 수 10으로 나눠 0.19이고, positive 한 행의 몫은 1/1.9로 약 53%다.",
   },
   {
     label: "Weight를 곱함",
@@ -25,7 +25,7 @@ const SCENES = [
     pos: 1,
     neg: 9,
     w: 9,
-    note: "Positive loss 1에 9를 곱해 contribution 9가 됩니다. 행은 여전히 열 개이고 배점만 바뀌었습니다. 합 C에서 positive의 몫은 9/9.9로 약 91%입니다.",
+    note: "Positive loss 1에 9를 곱하면 contribution이 9가 된다. 행은 여전히 열 개이고 배점만 달라졌다. 합 C에서 positive의 몫은 9/9.9, 약 91%다.",
   },
   {
     label: "총 weight로 나눔",
@@ -33,7 +33,7 @@ const SCENES = [
     pos: 1,
     neg: 9,
     w: 9,
-    note: "총 weight는 9 + 1×9 = 18입니다. 나눈 뒤 두 몫은 0.5와 0.05로 작아지지만 비율은 그대로 약 91%입니다. 나눗셈은 중요도를 지우지 않고 크기만 맞춥니다.",
+    note: "총 weight는 9 + 1×9 = 18이다. 나눈 뒤 두 몫은 0.5와 0.05로 작아지지만 비율은 여전히 약 91%다. 나눗셈은 중요도를 지우지 않고 크기만 맞춘다.",
   },
   {
     label: "Batch 구성이 바뀌면",
@@ -41,7 +41,7 @@ const SCENES = [
     pos: 2,
     neg: 8,
     w: 9,
-    note: "다음 batch에 positive가 두 행이면(가정) 나누기 전 합은 9.9에서 18.8로 약 1.9배 뜁니다. 총 weight 26으로 나눈 R̂는 0.55에서 0.72로 움직여, batch마다 objective의 크기가 덜 출렁입니다.",
+    note: "다음 batch에 positive가 두 행이면(가정) 나누기 전 합은 9.9에서 18.8로 약 1.9배 뛴다. 총 weight 26으로 나눈 R̂는 0.55에서 0.72로 움직여, batch마다 objective의 크기가 덜 출렁인다.",
   },
 ] as const;
 
@@ -65,7 +65,7 @@ export default function WeightedRiskViz() {
     <SceneShell
       eyebrow="Weighted risk 계산"
       title="Weight를 곱한 뒤 총 weight로 나누는 이유"
-      description="칸 하나가 batch의 한 행입니다. ℓ은 그 행의 sample loss, w는 정답 class에 붙는 weight, C는 w×ℓ의 합, R̂는 C를 총 weight로 나눈 값입니다. Positive loss 1과 weight 9는 본문 값이고, negative 9행의 loss 0.1은 가정입니다. 막대는 0~20 축입니다."
+      description="칸 하나가 batch의 한 행이다. ℓ은 그 행의 sample loss, w는 정답 class에 붙는 weight, C는 w×ℓ의 합, R̂는 C를 총 weight로 나눈 값이다. Positive loss 1과 weight 9는 본문 값이고 negative 9행의 loss 0.1은 가정이다. 막대는 0~20 축이다."
       ariaLabel="class weight를 곱하고 총 weight로 나눌 때 batch objective와 positive 몫의 변화"
       scenes={SCENES}
       render={(active) => {

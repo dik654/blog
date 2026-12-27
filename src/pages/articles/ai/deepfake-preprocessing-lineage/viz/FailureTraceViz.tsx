@@ -9,10 +9,10 @@ const SCENES = [
 ] as const;
 
 const NOTES = [
-  "열 개 시각 모두 frame을 읽었습니다. Decode가 실패했다면 뒤 단계를 실행하지 않고 그 시각에 typed failure를 남겨야 합니다.",
-  "00:02와 00:07은 얼굴을 찾지 못했습니다. 두 시각을 삭제하면 얼굴 찾기 성공률이 보이지 않고 쉬운 frame만 다음 단계로 넘어갑니다.",
-  "00:05는 얼굴 box가 있지만 person-C가 아닌 track으로 바뀌었습니다. Face detection 성공을 identity tracking 성공으로 세지 않습니다.",
-  "00:08은 동일 인물까지 확인했지만 crop이 너무 작습니다. 최종 여섯 입력과 네 실패가 같은 원본 시간축에 함께 남습니다.",
+  "열 개 시각 모두 frame을 읽었다. Decode가 실패했다면 뒤 단계를 실행하지 않고 그 시각에 typed failure를 남겨야 한다.",
+  "00:02와 00:07은 얼굴을 찾지 못했다. 두 시각을 삭제해 버리면 얼굴 찾기 성공률은 보이지 않고 쉬운 frame만 다음 단계로 넘어간다.",
+  "00:05는 얼굴 box가 있지만 person-C가 아닌 track으로 바뀌었다. Face detection 성공을 identity tracking 성공으로 세지 않는다.",
+  "00:08은 동일 인물까지 확인했지만 crop이 너무 작다. 최종 여섯 입력과 네 실패가 같은 원본 시간축에 함께 남는다.",
 ] as const;
 
 const STAGES = [
@@ -35,9 +35,9 @@ export default function FailureTraceViz() {
     <DeepfakeStageViz
       id="deepfake-preprocessing-failures"
       eyebrow="실패 추적"
-      title="사라진 네 시각을 실패 상태로 되돌려 놓습니다"
-      description="같은 열 개 시각을 단계별 표에 고정하고, 성공한 입력뿐 아니라 실행되지 않은 뒤 단계까지 구분합니다."
-      note="상태와 시각은 설명용 가정입니다."
+      title="사라진 네 시각을 실패 상태로 되돌려 놓기"
+      description="같은 열 개 시각을 단계별 표에 고정하고, 성공한 입력뿐 아니라 실행되지 않은 뒤 단계까지 구분한다."
+      note="상태와 시각은 설명용 가정이다."
       scenes={SCENES}
       notes={NOTES}
       stages={STAGES}

@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortExplainerSpec, ShortNode, ShortScene } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 장 흐름(4권 1부 2장). 1부 그림의 2장 칸 확대다: zoom.origin이 그 상자 가운데(222, 99)다.
@@ -30,7 +31,7 @@ export const EXPERIMENT_BASELINE_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-baseline",
   tag: "2장 첫 기준선",
   question: "첫 비교 기준은 무엇인가?",
-  scenes: [
+  scenes: ([
     {
       label: "한 행",
       title: "점수를 비교하려면 되짚을 기준이 있어야 한다",
@@ -67,5 +68,5 @@ export const EXPERIMENT_BASELINE_FLOW_SHORT: ShortExplainerSpec = {
       narration: "예측이 다섯 개여도 3번 행이 빠지고 4번 행이 두 번 들어갈 수 있다. 첫 결과물은 모든 행의 횟수를 1로 맞춘 뒤 제출 순서까지 확인한다.",
       mentions: ["첫 결과물"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("experiment-baseline")),
 };

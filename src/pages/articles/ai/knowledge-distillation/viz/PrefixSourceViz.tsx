@@ -9,22 +9,22 @@ const SCENES = [
   {
     label: "고정 sequence",
     summary: "A→B→C · 다음 token이 데이터에 있음",
-    note: "고정 teacher response A→B→C에서는 위치마다 다음 token이 데이터에 적혀 있습니다. Student는 A 다음에 B, A→B 다음에 C를 배웁니다.",
+    note: "고정 teacher response A→B→C에는 위치마다 다음 token이 데이터에 적혀 있다. Student는 A 다음에 B를, A→B 다음에 C를 배운다.",
   },
   {
     label: "Student가 A 뒤에 X",
     summary: "A→X · 고정 데이터에 없는 상태",
-    note: "Autoregressive decoding에서는 방금 생성한 token이 다음 입력이 됩니다. Student가 A 뒤에 X를 내면 다음 입력은 A→X이고, 고정 sequence만 배운 student는 X 뒤에 무엇을 내야 하는지 관측한 적이 없습니다.",
+    note: "Autoregressive decoding에서는 방금 생성한 token이 다음 입력이 된다. Student가 A 뒤에 X를 내면 다음 입력은 A→X인데, 고정 sequence만 배운 student는 X 뒤에 무엇을 내야 하는지 본 적이 없다.",
   },
   {
     label: "Teacher가 A→X 뒤를 채점",
     summary: "같은 prefix → teacher 다음-token 분포",
-    note: "On-policy distillation은 student가 만든 A→X를 frozen teacher에 그대로 넣고, 같은 prefix에서 teacher가 낸 다음-token 분포를 target으로 받습니다. Student가 실제로 낸 실수 뒤의 correction을 배웁니다.",
+    note: "On-policy distillation은 student가 만든 A→X를 frozen teacher에 그대로 넣고, 같은 prefix에서 teacher가 낸 다음-token 분포를 target으로 받는다. 덕분에 student가 실제로 낸 실수 뒤의 correction을 배운다.",
   },
   {
     label: "λ가 고르는 것",
     summary: "b=0 → A→B · b=1 → A→X",
-    note: "λ는 example마다 student prefix를 쓸 확률입니다. 0/1 flag b가 0이면 고정 A→B, 1이면 student의 A→X를 고르고, 어느 쪽이든 target은 teacher가 줍니다. λ=0은 fixed response만, λ=1은 student rollout만 쓰며 teacher weight가 아닙니다.",
+    note: "λ는 example마다 student prefix를 쓸 확률이다. 0/1 flag b가 0이면 고정 A→B, 1이면 student의 A→X를 고르며 어느 쪽이든 target은 teacher가 준다. λ=0은 fixed response만, λ=1은 student rollout만 쓰는 설정이고 λ는 teacher weight가 아니다.",
   },
 ] as const;
 
@@ -62,8 +62,8 @@ export default function PrefixSourceViz() {
   return (
     <KdSceneShell
       eyebrow="학습하는 상태"
-      title="고정 A→B와 student의 A→X는 다른 prefix입니다"
-      description="Prefix는 지금까지 이어 붙인 token 열입니다. 위 줄은 teacher가 미리 만든 고정 response, 아래 줄은 현재 student가 직접 생성한 rollout이며, X는 student가 낸 실수 token입니다."
+      title="고정 A→B와 student의 A→X는 다른 prefix다"
+      description="Prefix는 지금까지 이어 붙인 token 열이다. 위 줄은 teacher가 미리 만든 고정 response, 아래 줄은 현재 student가 직접 생성한 rollout이며, X는 student가 낸 실수 token이다."
       ariaLabel="고정 sequence와 student rollout의 prefix가 갈라지고 teacher가 어느 prefix를 채점하는지 보여 주는 그림"
       scenes={SCENES}
       render={(active) => {

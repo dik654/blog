@@ -6,7 +6,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 글 머리 큰 그림: ai/quantization. 장 그림(model compression)의 "양자화 기초" 칸을 확대한 그림이다.
  * 구체물은 가중치 x = 0.7(scale 0.5, zero-point 0) → code 1 → 복원 0.5다. 값은 글의 설명용 가정이다.
  */
-const ZOOM = { path: ["줄이고 짜기", "모델 경량화", "양자화 기초"], origin: { x: 66, y: 25 } } as const;
+const ZOOM = { path: ["줄이고 짜기", "모델 경량화", "양자화 기초"], origin: { x: 66, y: 22 } } as const;
 const W = (role: string, tone: ShortNode["tone"] = "accent"): ShortNode => ({ id: "w", label: "가중치", role, x: C[0], y: R[0], tone });
 const Q = (role: string, tone: ShortNode["tone"] = "base"): ShortNode => ({ id: "q", label: "code", role, x: C[1], y: R[0], tone });
 const BACK = (role: string, tone: ShortNode["tone"] = "base"): ShortNode => ({ id: "back", label: "복원값", role, x: C[1], y: R[1], tone });

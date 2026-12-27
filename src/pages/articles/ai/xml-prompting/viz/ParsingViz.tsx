@@ -11,8 +11,8 @@ export default function ParsingViz() {
   return (
     <VizFrame
       eyebrow="Validation sequence"
-      title="XML 문자열이 실제 업무 효과가 되기 전 네 gate를 순서대로 통과합니다"
-      description="앞 단계가 성공해도 뒤 단계의 의미·권한까지 보장되지는 않습니다."
+      title="XML 문자열은 네 gate를 차례로 지나야 실제 업무 효과가 된다"
+      description="앞 단계가 성공해도 뒤 단계의 의미·권한까지 보장되지는 않는다."
     >
       <ol className="grid gap-6 md:grid-cols-4">
         {gates.map(([name, question, output], index) => (

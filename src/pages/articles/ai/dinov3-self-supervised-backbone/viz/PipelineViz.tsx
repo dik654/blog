@@ -7,10 +7,10 @@ import MobileStageFlow from "./MobileStageFlow";
 const SCENES = ["크롭이 정답을 만듦", "두 단위로 맞힘", "이른 관계를 다시 붙잡음", "배포용 계열로 확장"] as const;
 
 const NOTES = [
-  "사진 한 장에서 넓은 크롭 2장과 좁은 크롭 8장을 만듭니다. 사람이 붙인 라벨 대신 이 장면들의 관계가 학습 신호가 됩니다.",
-  "EMA teacher는 넓은 크롭만 보고 목표 분포를 냅니다. student는 이미지 전체의 CLS 분포와 가린 패치 자리의 분포를 함께 맞힙니다.",
-  "기본 학습 100만 번 뒤 Gram 손실을 켭니다. 최초 기준은 그때의 모델이 아니라 dense 특성이 좋았던 10만 또는 20만 체크포인트입니다.",
-  "큰 모델에 짧은 해상도 적응을 붙이고, 고정한 7B teacher로 작은 모델을 따로 증류합니다. 두 후속 경로는 같은 작업이 아닙니다.",
+  "사진 한 장에서 넓은 크롭 2장과 좁은 크롭 8장을 만든다. 사람이 붙인 라벨 대신 이 장면들의 관계가 학습 신호가 된다.",
+  "EMA teacher는 넓은 크롭만 보고 목표 분포를 낸다. student는 이미지 전체의 CLS 분포와 가린 패치 자리의 분포를 함께 맞힌다.",
+  "기본 학습 100만 번 뒤 Gram 손실을 켠다. 최초 기준은 그때의 모델이 아니라 dense 특성이 좋았던 10만 또는 20만 체크포인트다.",
+  "큰 모델에 짧은 해상도 적응을 붙이고, 고정한 7B teacher로 작은 모델을 따로 증류한다. 두 후속 경로는 같은 작업이 아니다.",
 ] as const;
 
 const MOBILE_STAGES = [
@@ -31,9 +31,9 @@ export default function PipelineViz() {
   return (
     <VizFrame documentFlow
       eyebrow="학습 전체 흐름"
-      title="라벨 없는 학습이 네 단계로 나뉩니다"
-      description="재생하거나 장면을 고른 뒤, 같은 이미지가 목표·규제·배포 모델로 바뀌는 순서를 따라갑니다."
-      note="스텝 수와 체크포인트는 DINOv3 보고서의 설정이며 다른 데이터에서의 권장값이 아닙니다."
+      title="네 단계로 나뉘는 라벨 없는 학습"
+      description="재생하거나 장면을 고른 뒤, 같은 이미지가 목표·규제·배포 모델로 바뀌는 순서를 따라간다."
+      note="스텝 수와 체크포인트는 DINOv3 보고서의 설정이며 다른 데이터에서의 권장값이 아니다."
       className="my-8 !block !h-auto !max-h-none !overflow-visible"
       canvasClassName="!h-auto !max-h-none !flex-none !overflow-visible"
     >

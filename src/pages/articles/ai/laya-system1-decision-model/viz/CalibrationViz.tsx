@@ -6,10 +6,10 @@ import SceneShell from "./SceneShell";
  * 0.5×|0.95−0.6| + 0.5×|0.65−0.6| = 0.175 + 0.025 = 0.2.
  */
 const SCENES = [
-  { label: "보정 전", summary: "σ(2.0) = 0.881", note: "noul 질문에서 yes와 no의 logit 차이가 2.0이면, 이 차이를 sigmoid 곡선에 넣은 보정 전 yes 확률은 0.881입니다." },
-  { label: "T = 1.983으로 나눔", summary: "σ(2.0 ÷ 1.983) = σ(1.008) = 0.733", note: "noul:2 칸의 출시 temperature로 나누면 차이가 1.008로 줄어 곡선의 더 낮은 자리를 읽습니다. T가 1보다 크면 확신이 내려갑니다." },
-  { label: "ECE 첫 칸", summary: "0.5 × |0.95 − 0.6| = 0.175", note: "ECE는 답을 확신 구간별 칸에 나눈 뒤, 칸마다 평균 확신과 실제 정답률의 차이에 그 칸의 비중을 곱해 더한 값입니다. 첫 칸은 답 10개 중 5개(비중 0.5)가 평균 확신 0.95인데 3개만 맞았습니다." },
-  { label: "ECE 둘째 칸과 합", summary: "0.175 + 0.025 = 0.2", note: "둘째 칸 5개는 평균 확신 0.65에 3개가 맞아 차이가 0.05입니다. 합한 ECE 0.2 가운데 0.175가 첫 칸의 과신에서 나옵니다." },
+  { label: "보정 전", summary: "σ(2.0) = 0.881", note: "noul 질문에서 yes와 no의 logit 차이가 2.0이면, 이 차이를 sigmoid 곡선에 넣은 보정 전 yes 확률은 0.881이다." },
+  { label: "T = 1.983으로 나눔", summary: "σ(2.0 ÷ 1.983) = σ(1.008) = 0.733", note: "noul:2 칸의 출시 temperature로 나누면 차이가 1.008로 줄어 곡선의 더 낮은 자리를 읽는다. T가 1보다 크면 확신이 내려간다." },
+  { label: "ECE 첫 칸", summary: "0.5 × |0.95 − 0.6| = 0.175", note: "ECE는 답을 확신 구간별 칸에 나눈 뒤, 칸마다 평균 확신과 실제 정답률의 차이에 그 칸의 비중을 곱해 더한 값이다. 첫 칸은 답 10개 중 5개(비중 0.5)가 평균 확신 0.95인데 3개만 맞았다." },
+  { label: "ECE 둘째 칸과 합", summary: "0.175 + 0.025 = 0.2", note: "둘째 칸 5개는 평균 확신 0.65에 3개가 맞아 차이가 0.05다. 합한 ECE 0.2 가운데 0.175가 첫 칸의 과신에서 나온다." },
 ] as const;
 
 const W = 360;
@@ -48,8 +48,8 @@ export default function CalibrationViz() {
   return (
     <SceneShell
       eyebrow="temperature와 ECE"
-      title="T로 나누면 곡선의 낮은 자리를 읽고, ECE는 확신과 정답률의 틈을 잽니다"
-      description="앞 두 장면은 noul 질문 하나, 뒤 두 장면은 답 10개짜리 가상의 묶음입니다. ECE 칸은 코드처럼 15개지만 이 예에서는 두 칸만 찹니다. (가정)"
+      title="T로 나누면 곡선의 낮은 자리를 읽고, ECE는 확신과 정답률의 틈을 잰다"
+      description="앞 두 장면은 noul 질문 하나, 뒤 두 장면은 답 10개짜리 가상의 묶음이다. ECE 칸은 코드처럼 15개지만 이 예에서는 두 칸만 찬다. (가정)"
       ariaLabel="temperature로 확률이 내려가는 과정과 두 칸짜리 ECE 계산"
       scenes={SCENES}
       render={(active) => {

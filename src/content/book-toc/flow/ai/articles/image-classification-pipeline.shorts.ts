@@ -6,7 +6,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 글 머리 큰 그림: ai/image-classification-pipeline(4권 9장 9.1). 장 층의 "데이터 경계" 칸(C1·R0)을 확대한 그림이다.
  * 주인공 ‘요청 하나’(분홍 원 점, C0·R0)는 같은 상품 product-17의 원본과 crop 파일이다. 상품 하나가 평가 단위다.
  */
-const ZOOM = { path: ["4권 만들기", "이미지 분류", "데이터 경계"], origin: { x: 222, y: 25 } } as const;
+const ZOOM = { path: ["4권 만들기", "이미지 분류", "데이터 경계"], origin: { x: 222, y: 22 } } as const;
 const N = (id: string, label: string, role: string, x: number, y: number, tone: ShortNode["tone"] = "base"): ShortNode => ({ id, label, role, x, y, tone });
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {

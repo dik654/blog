@@ -24,17 +24,17 @@ const RETRAIN: readonly Row[] = BASE.map((row) =>
 );
 
 const SCENES = [
-  { label: "후보 B를 그대로 제출", summary: "파일 → 생성 → 모델 → 실행 → 입력", rows: BASE, kept: true, note: "최종 파일에서 한 칸씩 내려가며 그 파일을 만든 설정과 모델, 실행, 입력 버전을 찾을 수 있어야 합니다." },
-  { label: "전체 자료로 재학습", summary: "새 실행·seed·모델을 평가 후보에 연결", rows: RETRAIN, kept: true, note: "전체 학습 자료로 다시 학습했다면 새 실행과 seed, 새 모델 파일을 기록하고 이전 평가 후보 B에 연결합니다." },
-  { label: "목록만 남긴 경우", summary: "버전 이름은 있으나 파일이 없음", rows: BASE, kept: false, note: "버전 목록만 있고 과거 파일을 보관하지 않았거나 읽을 수 없으면 같은 내용의 재전송이나 복원이 안 될 수 있습니다." },
+  { label: "후보 B를 그대로 제출", summary: "파일 → 생성 → 모델 → 실행 → 입력", rows: BASE, kept: true, note: "최종 파일에서 한 칸씩 내려가며 그 파일을 만든 설정과 모델, 실행, 입력 버전을 찾을 수 있어야 한다." },
+  { label: "전체 자료로 재학습", summary: "새 실행·seed·모델을 평가 후보에 연결", rows: RETRAIN, kept: true, note: "전체 학습 자료로 다시 학습했다면 새 실행과 seed, 새 모델 파일을 기록하고 이전 평가 후보 B에 연결한다." },
+  { label: "목록만 남긴 경우", summary: "버전 이름은 있으나 파일이 없음", rows: BASE, kept: false, note: "버전 목록만 있고 과거 파일을 보관하지 않았거나 읽을 수 없으면 같은 내용의 재전송이나 복원이 안 될 수 있다." },
 ] as const;
 
 export default function ManifestLineageViz() {
   return (
     <SceneShell
       eyebrow="최종 파일에서 거슬러 가기"
-      title="최종 B 파일 아래로 실행과 입력이 줄지어 연결됩니다"
-      description="위가 제출한 파일이고 아래로 갈수록 그것을 만든 앞 단계입니다. ↑는 아래 칸이 위 칸을 만든다는 뜻이고, 추적은 위에서 아래로 거슬러 갑니다. 칸마다 버전을 기록하고 실제 파일을 보관합니다."
+      title="최종 B 파일 아래로 줄지어 연결되는 실행과 입력"
+      description="위가 제출한 파일이고 아래로 갈수록 그것을 만든 앞쪽 일이다. ↑는 아래 칸이 위 칸을 만든다는 뜻이고, 추적은 위에서 아래로 거슬러 간다. 칸마다 버전을 기록하고 실제 파일을 보관한다."
       ariaLabel="최종 제출 파일에서 제출 생성, 모델 파일, 실행, 입력 버전으로 거슬러 가는 연결"
       scenes={SCENES}
       render={(active) => {

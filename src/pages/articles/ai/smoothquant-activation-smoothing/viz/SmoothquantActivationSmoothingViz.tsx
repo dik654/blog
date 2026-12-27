@@ -14,10 +14,10 @@ const W_MAX = [0.5, 0.5, 0.25, 0.5] as const;
 const ALPHAS = [null, 0, 0.5, 1] as const;
 
 const NOTES = [
-  "activation은 채널 3의 64가 전체 최댓값이라 채널 1·4가 눈금 4개만 씁니다. weight는 고르게 128~256개를 씁니다.",
-  "s_j = 1/max|W_j|로 weight를 평평하게 만들면 activation 채널 3이 여전히 16으로 커서 채널 1·4는 8개입니다.",
-  "두 쪽 최댓값이 채널마다 √(m_X·m_W)로 같아집니다. 가장 적은 눈금이 양쪽 모두 45개로 올라갑니다.",
-  "s_j = max|X_j|로 activation을 모두 1로 맞추면 weight 채널 3이 16이 되어 채널 1·4의 weight가 8개로 떨어집니다.",
+  "activation은 채널 3의 64가 전체 최댓값이라 채널 1·4가 눈금을 4개만 쓰지만, weight는 고르게 128~256개를 쓴다.",
+  "s_j = 1/max|W_j|로 weight를 평평하게 만들면, activation 채널 3이 여전히 16으로 커서 채널 1·4는 8개다.",
+  "채널마다 두 쪽 최댓값이 √(m_X·m_W)로 같아지고, 가장 적은 눈금이 양쪽 모두 45개로 올라간다.",
+  "s_j = max|X_j|로 activation을 모두 1에 맞추면 weight 채널 3이 16이 되면서 채널 1·4의 weight가 8개로 떨어진다.",
 ] as const;
 
 function scales(alpha: number | null) {
@@ -58,9 +58,9 @@ export default function SmoothquantActivationSmoothingViz() {
   return (
     <VizFrame
       eyebrow="Activation smoothing"
-      title="나누는 비율 α에 따라 눈금이 activation과 weight 사이를 오갑니다"
-      description="행은 입력 채널 1~4입니다. 주황 막대는 activation, 파랑 막대는 weight가 그 채널에서 쓰는 INT8 눈금 수이며 최대 256입니다."
-      note="X·W 값은 3절의 설명용 가정입니다. 눈금 수는 논문 3절의 2^8·m_j/m 근사를 따릅니다."
+      title="나누는 비율 α에 따라 눈금이 activation과 weight 사이를 오간다"
+      description="행은 입력 채널 1~4다. 주황 막대는 activation, 파랑 막대는 weight가 그 채널에서 쓰는 INT8 눈금 수이며 최대 256이다."
+      note="X·W 값은 3절의 설명용 가정이고, 눈금 수는 논문 3절의 2^8·m_j/m 근사를 따른다."
       canvasClassName="p-0 sm:p-0"
     >
       <div

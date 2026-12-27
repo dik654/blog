@@ -19,10 +19,10 @@ const AXIS_Y = 118;
 const x = (day: number) => LEFT + (day / DAYS) * (W - LEFT - RIGHT);
 
 const SCENES = [
-  { label: "날짜를 더합니다", summary: "10/25 + 30일 + 7일 = 12/1", origin: null, origin_label: "", pass: false, note: "사건 뒤 30일을 끝까지 관찰해야 11월 24일에 결과가 확정되고, 보고가 7일 늦어 12월 1일 00:00에야 정답이 시스템에 도착합니다. 사건부터 모두 37일입니다." },
-  { label: "시작점 11월 1일", summary: "12/1 < 11/1 ? 아니요 → 제외", origin: 7, origin_label: "11/1", pass: false, note: "사건 날짜 10월 25일은 이미 과거입니다. 그러나 결과는 아직 관찰 중이고 보고도 오지 않았으므로 이 정답을 학습에 넣을 수 없습니다." },
-  { label: "시작점 12월 1일 00:00", summary: "12/1 < 12/1 ? 아니요 → 제외", origin: 37, origin_label: "12/1", pass: false, note: "이 글은 시작점보다 먼저 도착한 정답만 쓰는 엄격한 규칙을 고릅니다(가정). 그래서 같은 시각에 도착한 정답도 제외합니다. 같은 시각 도착을 쓰려면 포함 규칙을 따로 명시해야 합니다." },
-  { label: "시작점 12월 2일 00:00", summary: "12/1 < 12/2 → 정답 조건 통과", origin: 38, origin_label: "12/2", pass: true, note: "통과한 것은 정답 가용성 조건 하나입니다. 학습 기간 밖이거나 품질 오류가 있는 행은 여전히 전체 학습 집합에서 빠질 수 있습니다." },
+  { label: "날짜 더하기", summary: "10/25 + 30일 + 7일 = 12/1", origin: null, origin_label: "", pass: false, note: "사건 뒤 30일을 끝까지 관찰해야 11월 24일에 결과가 확정되고, 보고가 7일 늦어 12월 1일 00:00에야 정답이 시스템에 도착한다. 사건부터 모두 37일이다." },
+  { label: "시작점 11월 1일", summary: "12/1 < 11/1 ? 아니요 → 제외", origin: 7, origin_label: "11/1", pass: false, note: "사건 날짜인 10월 25일은 이미 과거다. 그러나 결과는 아직 관찰 중이고 보고도 오지 않았으니 이 정답은 학습에 넣을 수 없다." },
+  { label: "시작점 12월 1일 00:00", summary: "12/1 < 12/1 ? 아니요 → 제외", origin: 37, origin_label: "12/1", pass: false, note: "이 글은 시작점보다 먼저 도착한 정답만 쓰는 엄격한 규칙을 고른다(가정). 그래서 같은 시각에 도착한 정답도 제외한다. 같은 시각 도착까지 쓰려면 포함 규칙을 따로 명시해야 한다." },
+  { label: "시작점 12월 2일 00:00", summary: "12/1 < 12/2 → 정답 조건 통과", origin: 38, origin_label: "12/2", pass: true, note: "통과한 것은 정답 가용성 조건 하나뿐이다. 학습 기간 밖이거나 품질 오류가 있는 행은 여전히 전체 학습 집합에서 빠질 수 있다." },
 ] as const;
 
 const TICKS: readonly (readonly [number, string])[] = [
@@ -35,8 +35,8 @@ export default function LabelArrivalViz() {
   return (
     <SceneShell
       eyebrow="정답 도착 시각"
-      title="10월 25일 사건의 정답은 37일 뒤에야 학습에 들어올 수 있습니다"
-      description="가로축은 2026년 날짜(모두 UTC 00:00)입니다. 30일 관찰과 7일 보고 지연은 이 글의 가정입니다. 세로선은 예측 시작점, 곧 예측을 냈다고 재현하는 시각입니다."
+      title="10월 25일 사건의 정답은 37일 뒤에야 학습에 들어올 수 있다"
+      description="가로축은 2026년 날짜(모두 UTC 00:00)다. 30일 관찰과 7일 보고 지연은 이 글의 가정이다. 세로선은 예측 시작점, 곧 예측을 냈다고 치고 재현하는 시각이다."
       ariaLabel="10월 25일 사건의 정답 도착 시각과 세 예측 시작점의 비교"
       scenes={SCENES}
       render={(active) => {

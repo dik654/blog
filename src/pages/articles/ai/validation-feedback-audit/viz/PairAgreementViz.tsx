@@ -21,19 +21,19 @@ const AGREE = PAIRS.filter((pair) => pair.agree).length;
 const fmt = (hundredths: number) => `${hundredths > 0 ? "+" : "−"}${(Math.abs(hundredths) / 100).toFixed(2)}`;
 
 const SCENES = [
-  { label: "후보 쌍 세기", summary: "5×4/2 = 10쌍", reveal: [] as string[], tie: false, note: "다섯 후보에서 두 후보를 고르는 방법은 5×4/2 = 10가지입니다. 차이는 앞 후보 점수에서 뒤 후보 점수를 뺀 값입니다." },
-  { label: "B/C", summary: "내부 +0.01 · 공개 −0.01", reveal: ["B/C"], tie: false, note: "내부에서는 B가 0.01 앞섰는데 공개에서는 C가 0.01 앞섭니다. 두 부호가 반대이므로 이 쌍은 방향이 다릅니다." },
-  { label: "D/E", summary: "내부 +0.01 · 공개 −0.01", reveal: ["B/C", "D/E"], tie: false, note: "D/E도 같은 모양입니다. 내부 0.01, 공개 −0.01로 부호가 뒤집혔습니다." },
-  { label: "나머지 여덟 쌍", summary: `${AGREE}/${PAIRS.length} = ${(AGREE / PAIRS.length).toFixed(1)}`, reveal: PAIRS.map((pair) => pair.key), tie: false, note: "나머지 여덟 쌍은 두 차이의 부호가 같습니다. 모든 차이가 0.01 이상이라 허용폭 0.001 안에 드는 쌍이 없고, 분모는 10 그대로입니다." },
-  { label: "동점 규칙", summary: "한쪽이라도 |차이| ≤ 0.001 → 분모에서 제외", reveal: PAIRS.map((pair) => pair.key), tie: true, note: "두 평가 모두 차이가 0.0005인 쌍을 가정하면 둘 다 허용폭 안이라 동점입니다. 부호 0과 0을 일치로 세지 않고 분모에서 빼며 제외 개수를 적습니다. 한쪽 평가만 허용폭 안이어도 똑같이 제외합니다. 유효 쌍이 없으면 계산 불가입니다." },
+  { label: "후보 쌍 세기", summary: "5×4/2 = 10쌍", reveal: [] as string[], tie: false, note: "다섯 후보에서 두 후보를 고르는 방법은 5×4/2 = 10가지다. 차이는 앞 후보 점수에서 뒤 후보 점수를 뺀 값이다." },
+  { label: "B/C", summary: "내부 +0.01 · 공개 −0.01", reveal: ["B/C"], tie: false, note: "내부에서는 B가 0.01 앞섰는데 공개에서는 C가 0.01 앞선다. 두 부호가 반대라 이 쌍은 방향이 다르다." },
+  { label: "D/E", summary: "내부 +0.01 · 공개 −0.01", reveal: ["B/C", "D/E"], tie: false, note: "D/E도 같은 모양이다. 내부 0.01, 공개 −0.01로 부호가 뒤집혔다." },
+  { label: "나머지 여덟 쌍", summary: `${AGREE}/${PAIRS.length} = ${(AGREE / PAIRS.length).toFixed(1)}`, reveal: PAIRS.map((pair) => pair.key), tie: false, note: "나머지 여덟 쌍은 두 차이의 부호가 같다. 모든 차이가 0.01 이상이라 허용폭 0.001 안에 드는 쌍이 없고, 분모는 10 그대로다." },
+  { label: "동점 규칙", summary: "한쪽이라도 |차이| ≤ 0.001 → 분모에서 제외", reveal: PAIRS.map((pair) => pair.key), tie: true, note: "두 평가 모두 차이가 0.0005인 쌍이 있다면 둘 다 허용폭 안이라 동점이다. 부호 0과 0은 일치로 세지 않고 분모에서 빼며 제외 개수를 적는다. 한쪽만 허용폭 안이어도 똑같이 제외하고, 유효 쌍이 없으면 계산 불가다." },
 ] as const;
 
 export default function PairAgreementViz() {
   return (
     <SceneShell
       eyebrow="방향 일치율"
-      title="열 쌍의 부호를 하나씩 맞춰 보면 0.8이 나옵니다"
-      description="칸 하나가 후보 쌍 하나이고, 칸 안의 숫자는 ‘내부 차이 → 공개 차이’입니다. 같은 평가 안에서 두 후보를 뺀 값의 부호(+면 앞 후보가 좋음)를 내부와 공개 사이에서 비교합니다. 점수와 허용폭 0.001은 이 글의 가정입니다."
+      title="열 쌍의 부호를 하나씩 맞추면 나오는 0.8"
+      description="칸 하나가 후보 쌍 하나이고 칸 안 숫자는 ‘내부 차이 → 공개 차이’다. 같은 평가 안에서 두 후보를 뺀 값의 부호(+면 앞 후보가 좋음)를 내부와 공개 사이에서 비교한다. 점수와 허용폭 0.001은 이 글의 가정이다."
       ariaLabel="다섯 후보의 열 쌍에서 내부와 공개 차이의 부호를 비교해 방향 일치율 0.8을 계산"
       scenes={SCENES}
       render={(active) => {
@@ -73,7 +73,7 @@ export default function PairAgreementViz() {
                   <strong>가정한 쌍 X/Y</strong>: 내부 +0.0005, 공개 +0.0005 → 둘 다 0.001 이하라 동점 → 분모에서 제외, 제외 1개로 보고 (한쪽만 0.001 이하여도 제외)
                 </span>
               ) : (
-                <span className="text-muted-foreground">허용폭 검사: 위 열 쌍의 차이는 가장 작아도 0.01이어서 0.001보다 큽니다. 열 쌍 모두 분모에 들어갑니다.</span>
+                <span className="text-muted-foreground">허용폭 검사: 위 열 쌍의 차이는 가장 작아도 0.01이라 0.001보다 크다. 열 쌍 모두 분모에 들어간다.</span>
               )}
             </div>
           </div>

@@ -214,17 +214,17 @@ export function VideoObservationViz() {
   ] as const;
   const controlLabels = ["Timestamp", "16 frames", "10 fps", "Aliasing"] as const;
   const notes = [
-    "30fps 원본에서도 시간의 기준은 frame 번호 자체가 아니라 표시 시각입니다. 이 사례에서는 PTS와 time base가 0초부터 1.5초까지를 가리킵니다.",
-    "Source frame을 세 칸마다 골라 16개 관측점을 만듭니다. 첫 index는 0, 마지막 index는 45이므로 관측 구간은 1.5초입니다.",
-    "30 frames/s에서 source frame 세 칸마다 한 번 관측하므로 model이 보는 속도는 10 observations/s입니다.",
-    "8 cycles/s 움직임은 10 observations/s의 절반인 5Hz 경계를 넘습니다. 이 sample만으로는 실제 +8Hz와 거꾸로 도는 −2Hz를 구분할 수 없습니다.",
+    "30fps 원본에서도 시간의 기준은 frame 번호 자체가 아니라 표시 시각이다. 이 사례의 PTS와 time base는 0초부터 1.5초까지를 가리킨다.",
+    "Source frame을 세 칸마다 골라 16개 관측점을 만든다. 첫 index가 0, 마지막 index가 45라서 관측 구간은 1.5초다.",
+    "30 frames/s에서 source frame 세 칸마다 한 번 관측하니 model이 보는 속도는 10 observations/s.",
+    "8 cycles/s 움직임은 10 observations/s의 절반인 5Hz 경계를 넘는다. 이 sample만으로는 실제 +8Hz와 거꾸로 도는 −2Hz를 구분할 수 없다.",
   ] as const;
   return (
     <Scene
       id="video-observation-viz"
       eyebrow="전체 지도"
       title="16개 관측점이 1.5초의 시간 증거가 되는 경로"
-      description="30fps 원본에서 stride 3으로 고른 같은 관측점을 timestamp·duration·sample rate·aliasing 순서로 읽습니다."
+      description="30fps 원본에서 stride 3으로 고른 같은 관측점을 timestamp·duration·sample rate·aliasing 순서로 읽는다."
       labels={labels}
       controlLabels={controlLabels}
       notes={notes}
@@ -311,16 +311,16 @@ const SAMPLE_INDEXES = Array.from({ length: 16 }, (_, index) => index * 3);
 export function TimestampReceiptViz() {
   const labels = ["Frame 번호만 확인", "PTS와 time base를 연결", "두 표시 시각의 차이를 계산"] as const;
   const notes = [
-    "Frame 0과 frame 45라는 번호만으로는 두 화면이 실제 몇 초 떨어졌는지 확정할 수 없습니다.",
-    "설명용 고정 frame-rate 사례에서 time base는 1/90000초, 두 PTS는 0과 135000입니다. PTS는 time base 단위의 표시 시각입니다.",
-    "(135000−0)×1/90000초를 계산하면 1.5초입니다. Variable-frame-rate 영상도 같은 방식으로 실제 timestamp 차이를 읽습니다.",
+    "Frame 0과 frame 45라는 번호만으로는 두 화면이 실제 몇 초 떨어졌는지 확정할 수 없다.",
+    "설명용 고정 frame-rate 사례에서 time base는 1/90000초, 두 PTS는 0과 135000이다. PTS는 time base 단위로 적은 표시 시각.",
+    "(135000−0)×1/90000초를 계산하면 1.5초가 나온다. Variable-frame-rate 영상도 같은 방식으로 실제 timestamp 차이를 읽으면 된다.",
   ] as const;
   return (
     <Scene
       id="video-timestamp-receipt"
       eyebrow="Timestamp"
       title="Frame 번호를 실제 표시 시각으로 바꾸기"
-      description="두 decoded frame의 번호만 보지 않고 PTS와 time base를 붙여 seconds를 계산합니다."
+      description="두 decoded frame의 번호만 보지 않고 PTS와 time base를 붙여 seconds를 계산한다."
       labels={labels}
       controlLabels={["번호", "PTS", "1.5초"]}
       notes={notes}
@@ -353,10 +353,10 @@ export function TimestampReceiptViz() {
 export function VideoDurationViz() {
   const labels = ["관측점 16개를 놓기", "점 사이 간격 15개를 세기", "Stride 3을 source index에 적용", "30 frames/s로 나누기"] as const;
   const notes = [
-    "관측점은 16개지만 첫 점과 마지막 점 사이의 간격은 15개입니다.",
-    "시간 폭은 점 개수가 아니라 첫 점과 마지막 점 사이의 15개 간격에서 나옵니다.",
-    "각 간격이 source frame 세 칸이므로 마지막 관측점의 index는 15×3=45입니다.",
-    "45 source-frame 간격을 30 frames/s로 나누면 첫 관측점과 마지막 관측점은 1.5초 떨어져 있습니다.",
+    "관측점은 16개지만 첫 점과 마지막 점 사이의 간격은 15개다.",
+    "시간 폭을 만드는 것은 점 개수가 아니라 첫 점과 마지막 점 사이의 15개 간격이다.",
+    "간격마다 source frame 세 칸이니 마지막 관측점의 index는 15×3=45.",
+    "45 source-frame 간격을 30 frames/s로 나누면, 첫 관측점과 마지막 관측점은 1.5초 떨어져 있다.",
   ] as const;
   const rows = [
     ["관측점", "T = 16"],
@@ -369,7 +369,7 @@ export function VideoDurationViz() {
       id="video-duration-trace"
       eyebrow="관측 시간"
       title="16개 점에서 1.5초를 얻는 네 단계"
-      description="점의 개수, 점 사이 간격, source index 폭, seconds를 한 줄씩 바꿔 계산합니다."
+      description="점의 개수, 점 사이 간격, source index 폭, seconds를 한 줄씩 바꿔 계산한다."
       labels={labels}
       controlLabels={["16 points", "15 gaps", "45 frames", "1.5 s"]}
       notes={notes}
@@ -407,17 +407,17 @@ export function VideoDurationViz() {
 export function VideoSampleRateViz() {
   const labels = ["1초에 source frame 30개", "세 칸마다 한 번 선택", "선택한 관측점 10개", "관측 시간과 빈도 구분"] as const;
   const notes = [
-    "고정 30fps 원본은 1초에 source frame 30개를 제공합니다.",
-    "Stride 3은 source frame 세 칸마다 한 번 관측한다는 뜻입니다.",
-    "30 frames/s를 3 frames/observation으로 나누면 10 observations/s가 남습니다.",
-    "같은 16개 관측점은 1.5초를 덮고 초당 10번 봅니다. 관측 시간과 시간 해상도는 서로 다른 값입니다.",
+    "고정 30fps 원본은 1초에 source frame 30개를 내놓는다.",
+    "Stride 3은 source frame 세 칸마다 한 번 관측한다는 뜻이다.",
+    "30 frames/s를 3 frames/observation으로 나누면 10 observations/s가 남는다.",
+    "같은 16개 관측점은 1.5초를 덮고 초당 10번 본다. 관측 시간과 시간 해상도는 서로 다른 값이다.",
   ] as const;
   return (
     <Scene
       id="video-sample-rate-trace"
       eyebrow="Sampling rate"
       title="30개 source frame을 초당 10개 관측점으로 줄이기"
-      description="한 초 구간을 열 묶음으로 나누고, 각 세 frame에서 하나씩 선택합니다."
+      description="한 초 구간을 열 묶음으로 나누고, 각 세 frame에서 하나씩 선택한다."
       labels={labels}
       controlLabels={["30 frames", "stride 3", "10 samples", "두 값"]}
       notes={notes}
@@ -475,17 +475,17 @@ export function VideoAliasingViz() {
   const phases = [0, 288, 216, 144, 72] as const;
   const labels = ["실제 움직임은 초당 8회전", "0.1초마다 다섯 번 관측", "관측 위상은 매번 72도 뒤로 이동", "−2Hz 움직임과 같은 sample"] as const;
   const notes = [
-    "설명용 회전 신호는 1초에 양의 방향으로 8회전합니다.",
-    "10 observations/s에서는 0.1초마다 한 번 봅니다. 실제 회전은 그 사이 0.8회전, 즉 288도 진행합니다.",
-    "원 위에서는 +288도와 −72도가 같은 위치입니다. Sample만 이어 보면 매번 72도 뒤로 움직이는 것처럼 보입니다.",
-    "−72도를 0.1초마다 반복하면 초당 −720도, 즉 −2회전입니다. 따라서 +8Hz와 −2Hz를 이 sample만으로 구분할 수 없습니다.",
+    "설명용 회전 신호는 1초에 양의 방향으로 8회전한다.",
+    "10 observations/s에서는 0.1초마다 한 번 본다. 그 사이 실제 회전은 0.8회전, 즉 288도를 진행한다.",
+    "원 위에서 +288도와 −72도는 같은 위치다. Sample만 이어 보면 매번 72도씩 뒤로 움직이는 듯 보인다.",
+    "−72도를 0.1초마다 반복하면 초당 −720도, 곧 −2회전이다. 그래서 +8Hz와 −2Hz는 이 sample만으로 구분할 수 없다.",
   ] as const;
   return (
     <Scene
       id="video-aliasing-trace"
       eyebrow="Aliasing"
       title="+8Hz 회전이 −2Hz로 보이는 다섯 관측점"
-      description="같은 sample 위치를 만드는 두 움직임을 위상 변화로 확인합니다."
+      description="같은 sample 위치를 만드는 두 움직임을 위상 변화로 확인한다."
       labels={labels}
       controlLabels={["+8 Hz", "10 samples/s", "−72°", "−2 Hz"]}
       notes={notes}
@@ -520,17 +520,17 @@ export function VideoClipSamplingViz() {
     "Eval timestamps를 receipt로 고정",
   ] as const;
   const notes = [
-    "전체 video duration이 coverage의 분모가 됩니다.",
-    "[0,2], [1,3], [8,10]은 세 clips지만 앞의 두 intervals가 겹칩니다.",
-    "단순합 6초가 아니라 union 5초만 관측 evidence로 셉니다.",
-    "평가에서는 timestamps·decode·crop·reducer를 함께 저장해야 같은 prediction을 재생할 수 있습니다.",
+    "전체 video duration이 coverage의 분모가 된다.",
+    "[0,2], [1,3], [8,10]은 세 clips지만 앞의 두 intervals가 겹친다.",
+    "관측 evidence로 세는 것은 단순합 6초가 아니라 union 5초뿐이다.",
+    "평가에서는 timestamps·decode·crop·reducer를 함께 저장해야 같은 prediction을 재생할 수 있다.",
   ] as const;
   return (
     <Scene
       id="video-clip-sampling-viz"
       eyebrow="Clips to replay"
       title="Frame budget을 겹침 없는 시간 coverage로 바꾸기"
-      description="Intervals가 합쳐지고 평가 receipt가 되는 과정을 보여줍니다."
+      description="Intervals가 합쳐져 평가 receipt가 되는 과정이다."
       labels={labels}
       notes={notes}
     >

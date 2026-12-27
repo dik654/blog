@@ -35,8 +35,7 @@ export function KnowledgeGraphConstructionLocator() {
             개념 · 원문에서 그래프까지
           </span>
           <p className="mt-3 max-w-3xl break-keep text-base font-bold leading-7">
-            서로 다른 문서에 나온 이름·대명사·약칭을 어떻게 같은 대상으로 묶고,
-            원문까지 되짚을 수 있는 관계로 기록할까요?
+            문서마다 다른 이름·대명사·약칭을 어떻게 같은 대상으로 묶고, 원문까지 되짚을 수 있는 관계로 기록할까?
           </p>
         </div>
         <div className="border-l-2 border-primary/45 pl-3">
@@ -44,8 +43,7 @@ export function KnowledgeGraphConstructionLocator() {
             이 글이 정하지 않는 것
           </p>
           <p className="mt-1 break-keep text-sm font-bold leading-6">
-            Graph DB 제품, 실제 matcher와 임계값은 데이터·오류 비용을 측정한 뒤
-            실무 글에서 선택합니다.
+            Graph DB 제품, 실제 matcher와 임계값은 데이터·오류 비용을 측정한 뒤 실무 글에서 고른다.
           </p>
         </div>
       </div>
@@ -82,9 +80,7 @@ export function KnowledgeGraphConstructionReturn() {
         전체 지도에 되돌려 놓기
       </p>
       <p className="mt-2 max-w-3xl break-keep text-base font-bold leading-7">
-        문서 세 건의 mention 7개는 같은 사람을 가리키는 세 표기를 U-42로
-        합친 뒤 node 5개·edge 4개가 됐습니다. 각 edge에 source_id와 추출 버전을
-        남겼으므로 다음 검색 단계는 관계를 걸어가면서도 원문을 다시 확인할 수 있습니다.
+        문서 세 건의 mention 7개는, 같은 사람을 가리키는 세 표기를 U-42로 합쳐 node 5개·edge 4개가 됐다. edge마다 source_id와 추출 버전을 남겼으니 다음 검색 단계는 관계를 걸어가면서도 원문을 다시 확인할 수 있다.
       </p>
       <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
         <Link

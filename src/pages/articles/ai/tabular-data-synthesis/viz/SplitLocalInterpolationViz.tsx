@@ -25,27 +25,27 @@ const SCENES = [
   {
     label: "먼저 split",
     summary: "train ● · validation ○",
-    note: "보간을 시작하기 전에 row를 training fold(채운 점)와 validation(빈 점)으로 나눕니다. 이후 neighbor 탐색·generator·통계는 채운 점만 봅니다. 두 축은 보간해도 되는 수치 feature 두 개라고 가정했습니다.",
+    note: "보간을 시작하기 전에 row를 training fold(채운 점)와 validation(빈 점)으로 나눈다. 이후 neighbor 탐색·generator·통계는 채운 점만 본다. 두 축은 보간해도 되는 수치 feature 두 개라고 가정했다.",
   },
   {
     label: "Anchor와 neighbor",
     summary: "i, j ∈ I_train",
-    note: "Anchor x_i는 보간을 시작하는 training row이고, neighbor x_j는 그 근처의 다른 training row입니다. 둘 다 training index set I_train 안에서만 고르고, 두 점의 차이 d = x_j − x_i가 이동 방향이 됩니다.",
+    note: "Anchor x_i는 보간을 시작하는 training row, neighbor x_j는 그 근처의 다른 training row다. 둘 다 training index set I_train 안에서만 고르며, 두 점의 차이 d = x_j − x_i가 이동 방향이 된다.",
   },
   {
     label: "λ만큼 이동",
     summary: "x̃ = x_i + 0.4·d",
-    note: "λ는 0과 1 사이 값으로, anchor에서 neighbor까지 선분 위의 위치입니다. λ = 0.4라고 가정하면 synthetic candidate x̃는 anchor에서 neighbor 쪽으로 40% 지점에 놓입니다. 아직 release된 row가 아니라 후보입니다.",
+    note: "λ는 0과 1 사이 값으로, anchor에서 neighbor까지 선분 위의 위치를 나타낸다. λ = 0.4라고 가정하면 synthetic candidate x̃는 anchor에서 neighbor 쪽으로 40% 지점에 놓인다. 아직 release된 row가 아니라 후보다.",
   },
   {
     label: "Constraint 곱",
     summary: "1 × 1 × 1 = 1 → 승인",
-    note: "Rule이 세 개라고 가정하면 각 rule의 통과 여부(통과 1, 실패 0)를 곱합니다. 셋 다 1이면 a(x̃) = 1로 승인됩니다. 하나라도 0이면 곱이 0이 되어, 다른 rule을 모두 통과해도 거부됩니다.",
+    note: "Rule이 세 개라고 가정하고, 각 rule의 통과 여부(통과 1, 실패 0)를 곱한다. 셋 다 1이면 a(x̃) = 1이라 승인한다. 하나라도 0이면 곱이 0이 되므로 다른 rule을 모두 통과해도 거부한다.",
   },
   {
     label: "Split 전에 찾으면",
     summary: "validation 위치가 후보에 섞임",
-    note: "Split 전에 neighbor를 찾으면 anchor의 가장 가까운 이웃이 validation row일 수 있습니다. 그 방향으로 만든 후보는 validation 점의 위치 정보를 품은 채 training data로 들어갑니다. 이것이 validation geometry 누출입니다.",
+    note: "Split 전에 neighbor를 찾으면 anchor의 가장 가까운 이웃이 validation row일 수 있다. 그 방향으로 만든 후보는 validation 점의 위치 정보를 품은 채 training data에 들어간다. 이것이 validation geometry 누출이다.",
   },
 ] as const;
 
@@ -58,8 +58,8 @@ export default function SplitLocalInterpolationViz() {
   return (
     <SceneShell
       eyebrow="Split-local 보간"
-      title="새 row는 training 점 두 개 사이의 선분 위에서만 태어납니다"
-      description="평면 위 점 하나가 row 하나입니다. 점 위치, λ = 0.4, rule 세 개는 설명용 가정입니다."
+      title="새 row는 training 점 두 개 사이의 선분 위에서만 태어난다"
+      description="평면 위의 점 하나가 row 하나다. 점 위치, λ = 0.4, rule 세 개는 설명용 가정이다."
       ariaLabel="training fold 안에서 anchor와 neighbor를 골라 보간하고 constraint로 승인하는 과정과 split 전 탐색의 누출"
       scenes={SCENES}
       render={(active) => {

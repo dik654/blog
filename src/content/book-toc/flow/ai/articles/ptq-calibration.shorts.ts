@@ -6,7 +6,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 글 머리 큰 그림: ai/ptq-calibration. 장 그림(model compression)의 "눈금 보정" 칸을 확대한 그림이다.
  * 구체물은 가중치 4,096개를 128개씩 묶어 scale 32개를 얻는 일이다. 값은 글의 것이고 outlier 16은 그림용 가정이다.
  */
-const ZOOM = { path: ["줄이고 짜기", "모델 경량화", "눈금 보정"], origin: { x: 222, y: 25 } } as const;
+const ZOOM = { path: ["줄이고 짜기", "모델 경량화", "눈금 보정"], origin: { x: 222, y: 22 } } as const;
 const W = (role: string, tone: ShortNode["tone"] = "muted"): ShortNode => ({ id: "w", label: "가중치", role, x: C[0], y: R[0], tone });
 const P = (role: string, tone: ShortNode["tone"] = "accent"): ShortNode => ({ id: "p", label: "표본", role, x: C[1], y: R[0], tone });
 const AX = (role: string, tone: ShortNode["tone"] = "accent"): ShortNode => ({ id: "ax", label: "PTQ", role, x: C[1], y: R[1], tone });

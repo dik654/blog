@@ -24,10 +24,10 @@ const FORMULAS = [
 ] as const;
 
 const NOTES = [
-  "token마다 다른 Δ_t는 X의 행 전체에 같은 값입니다. 정수 합을 끝낸 뒤 Y의 행에 한 번 곱하면 됩니다.",
-  "출력 채널마다 다른 Δ_c는 W의 열 전체에 같은 값입니다. 이것도 합이 끝난 뒤 Y의 열에 곱합니다.",
-  "입력 채널마다 다른 Δ_j는 합 안의 네 항이 각각 다른 값을 곱해야 합니다. 정수 누산 중간에 실수 곱셈이 끼어듭니다.",
-  "j 축의 크기 차이를 s_j로 X에서 나누고 W 행에 곱해 두면, 실행 중에는 바깥 축 scale만 남습니다.",
+  "token마다 다른 Δ_t는 X의 행 전체에 같은 값이라, 정수 합을 끝낸 뒤 Y의 행에 한 번 곱하면 된다.",
+  "출력 채널마다 다른 Δ_c는 W의 열 전체에 같은 값이어서, 이것도 합이 끝난 뒤 Y의 열에 곱한다.",
+  "입력 채널마다 다른 Δ_j라면 합 안의 네 항에 각각 다른 값을 곱해야 한다. 정수 누산 중간에 실수 곱셈이 끼어드는 것이다.",
+  "j 축의 크기 차이를 s_j로 X에서 나눠 W 행에 곱해 두면, 실행 중에는 바깥 축 scale만 남는다.",
 ] as const;
 
 function cellTone(active: boolean, color: string) {
@@ -57,9 +57,9 @@ export default function GemmScaleAxisViz() {
   return (
     <VizFrame
       eyebrow="INT8 GEMM scale axis"
-      title="정수 곱셈은 합 밖의 두 축에만 scale을 되돌릴 수 있습니다"
-      description="왼쪽은 X(token 2 × 입력 채널 4), 가운데는 W(입력 채널 4 × 출력 채널 2), 오른쪽은 Y입니다. 색칠한 칸이 같은 scale을 공유하는 칸입니다."
-      note="X·W 크기는 3절의 설명용 사례입니다. Δ는 INT8 code를 실수로 되돌리는 간격입니다."
+      title="정수 곱셈이 scale을 되돌릴 수 있는 곳은 합 밖의 두 축뿐이다"
+      description="왼쪽은 X(token 2 × 입력 채널 4), 가운데는 W(입력 채널 4 × 출력 채널 2), 오른쪽은 Y다. 색칠한 칸이 같은 scale을 함께 쓰는 칸이다."
+      note="X·W 크기는 3절의 설명용 사례다. Δ는 INT8 code를 실수로 되돌리는 간격이다."
       canvasClassName="p-0 sm:p-0"
     >
       <div

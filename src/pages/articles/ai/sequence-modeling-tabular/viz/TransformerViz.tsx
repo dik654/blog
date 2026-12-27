@@ -29,7 +29,7 @@ export default function TransformerViz() {
     <figure data-viz className="overflow-hidden rounded-xl border border-border bg-background">
       <figcaption className="border-b border-border px-4 py-4 sm:px-6">
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-indigo-700 dark:text-indigo-300">Visibility contract</p>
-        <h3 className="mt-1 text-base font-semibold sm:text-lg">같은 event tokens라도 질문이 달라지면 보이는 영역이 달라집니다</h3>
+        <h3 className="mt-1 text-base font-semibold sm:text-lg">같은 event tokens라도 질문이 달라지면 보이는 영역이 달라진다</h3>
       </figcaption>
       <div className="px-4 py-5 sm:px-6">
         <div className="grid gap-8 sm:grid-cols-2 sm:gap-10">

@@ -16,17 +16,17 @@ const SCENES = [
   {
     label: "전체 분포",
     summary: "위치당 6개 확률 전달",
-    note: "앞 절의 방식입니다. Teacher가 vocabulary 전체에 둔 확률을 넘기고 student 분포와 forward KL로 비교합니다. 선택 token 하나가 아니라 token 사이의 상대 정보까지 feedback이 됩니다.",
+    note: "앞 절의 방식이다. Teacher가 vocabulary 전체에 둔 확률을 넘겨 student 분포와 forward KL로 비교한다. 선택 token 하나가 아니라 token 사이의 상대 정보까지 feedback이 된다.",
   },
   {
     label: "상위 k개 logit",
     summary: `위치당 ${TOP_K}개 (k=${TOP_K}, 가정)`,
-    note: "Teacher가 점수가 높은 k개 token의 logit만 넘기는 interface도 있을 수 있습니다. 그림은 k=3으로 가정했고, 나머지 token의 값은 전달되지 않습니다(logit 값 자체는 생략).",
+    note: "Teacher가 점수 높은 k개 token의 logit만 넘기는 interface도 있을 수 있다. 그림은 k=3으로 가정했고 나머지 token의 값은 전달되지 않는다(logit 값 자체는 생략).",
   },
   {
     label: "선택 token 하나",
     summary: `위치당 1개 · log q(v4) ≈ ${LOG_SAMPLED.toFixed(2)}`,
-    note: "Motif 3의 MOPD가 쓴 방식입니다. Student가 실제로 sample한 token 하나(그림의 v4)에 teacher가 scalar log probability 하나, ln 0.10 ≈ −2.30을 줍니다. 전체 분포 KL보다 항상 좋다는 뜻은 아닙니다.",
+    note: "Motif 3의 MOPD가 쓴 방식이다. Student가 실제로 sample한 token 하나(그림의 v4)에 teacher가 scalar log probability 하나, ln 0.10 ≈ −2.30을 준다. 전체 분포 KL보다 항상 좋다는 뜻은 아니다.",
   },
 ] as const;
 
@@ -49,8 +49,8 @@ export default function TeacherInterfaceViz() {
   return (
     <KdSceneShell
       eyebrow="Teacher interface"
-      title="Teacher가 한 위치에서 넘기는 숫자는 6개, 3개, 1개일 수 있습니다"
-      description="같은 student prefix에서 teacher가 다음 token에 둔 확률입니다. Vocabulary 6개와 확률값은 설명용 가정이며 실제 vocabulary는 이보다 훨씬 큽니다. 빨간 테두리는 student가 실제로 sample한 token입니다."
+      title="Teacher가 한 위치에서 넘기는 숫자는 6개, 3개, 1개일 수 있다"
+      description="같은 student prefix에서 teacher가 다음 token에 둔 확률이다. Vocabulary 6개와 확률값은 설명용 가정이며 실제 vocabulary는 이보다 훨씬 크다. 빨간 테두리는 student가 실제로 sample한 token이다."
       ariaLabel="teacher가 전체 분포, 상위 k개, 선택 token 하나를 넘길 때 전달되는 정보 비교"
       scenes={SCENES}
       render={(active) => (

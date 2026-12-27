@@ -2426,7 +2426,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 문서",
       label: "Feast v0.66.0 · Point-in-time joins",
       href: "https://github.com/feast-dev/feast/blob/v0.66.0/docs/getting-started/concepts/point-in-time-joins.md",
-      note: "2026-10-26 확인. 기본 join의 event-time 경계와 filter_by_created_timestamp=True의 as-of-known-time 경계를 구분",
+      note: "2026-10-26 확인. 기본 join의 event-time 경계와 filter_by_created_timestamp=True의 as-of-known-time 경계를 구분한다",
     },
     {
       kind: "공식 문서",
@@ -14125,31 +14125,31 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "핵심 논문",
       label: "Gao et al. · HyDE (ACL 2023)",
       href: "https://arxiv.org/abs/2212.10496",
-      note: "2026-10-26에 arXiv v1을 확인했습니다. 가상 문서에 틀린 세부가 생길 수 있다는 경계와 비지도 encoder를 이용한 zero-shot dense retrieval 절차의 근거입니다.",
+      note: "2026-10-26에 arXiv v1을 확인했다. 가상 문서에 틀린 세부가 생길 수 있다는 경계와 비지도 encoder를 쓰는 zero-shot dense retrieval 절차의 근거다.",
     },
     {
       kind: "핵심 논문",
       label: "Asai et al. · Self-RAG (ICLR 2024)",
       href: "https://arxiv.org/abs/2310.11511",
-      note: "2026-10-26에 arXiv v1의 Table 1과 Algorithm 1을 확인했습니다. 네 reflection token과 학습된 모델 내부의 조건부 검색 절차를 뒷받침합니다.",
+      note: "2026-10-26에 arXiv v1의 Table 1과 Algorithm 1을 확인했다. 네 reflection token과 학습된 모델 내부의 조건부 검색 절차를 뒷받침한다.",
     },
     {
       kind: "핵심 논문",
       label: "Yan et al. · CRAG (arXiv v3, 2024-10-07)",
       href: "https://arxiv.org/abs/2401.15884",
-      note: "2026-10-26에 Algorithm 1과 Table 1을 확인했습니다. 외부 evaluator의 교정 동작과 PopQA·ARC의 개선 및 무개선 사례를 함께 인용합니다.",
+      note: "2026-10-26에 Algorithm 1과 Table 1을 확인했다. 외부 evaluator의 교정 동작과 PopQA·ARC의 개선 및 무개선 사례를 함께 인용한다.",
     },
     {
       kind: "핵심 논문",
       label: "Zheng et al. · Step-Back Prompting (ICLR 2024)",
       href: "https://arxiv.org/abs/2310.06117",
-      note: "2026-10-26에 arXiv v2를 확인했습니다. 상위 원리를 먼저 묻는 추론 방법의 근거이며 검색 회수율의 직접 근거가 아닙니다.",
+      note: "2026-10-26에 arXiv v2를 확인했다. 상위 원리를 먼저 묻는 추론 방법의 근거일 뿐, 검색 회수율의 직접 근거는 아니다.",
     },
     {
       kind: "선행·비교 논문",
       label: "Zhou et al. · Least-to-Most Prompting (ICLR 2023)",
       href: "https://arxiv.org/abs/2205.10625",
-      note: "2026-10-26에 원문을 확인했습니다. 복합 문제를 하위 문제로 나누는 선행 추론 아이디어이며 검색 품질의 직접 근거가 아닙니다.",
+      note: "2026-10-26에 원문을 확인했다. 복합 문제를 하위 문제로 나누는 선행 추론 아이디어일 뿐, 검색 품질의 직접 근거는 아니다.",
     },
   ],
   "ai/lexical-retrieval-bm25-inverted-index": [
@@ -14158,19 +14158,19 @@ export const ARTICLE_EVIDENCE: Readonly<
       label:
         "Robertson, Zaragoza — The Probabilistic Relevance Framework: BM25 and Beyond (2009)",
       href: "https://doi.org/10.1561/1500000019",
-      note: "BM25 계열의 확률적 관련성 모형, term frequency saturation, 문서 길이 보정의 이론적 범위를 확인했습니다.",
+      note: "BM25 계열의 확률적 관련성 모형, term frequency saturation, 문서 길이 보정의 이론적 범위를 확인했다.",
     },
     {
       kind: "공식 문서",
       label: "Apache Lucene 10.5.2 — BM25Similarity Javadoc",
       href: "https://lucene.apache.org/core/10_5_2/core/org/apache/lucene/search/similarities/BM25Similarity.html",
-      note: "2026-10-26에 k1=1.2, b=0.75 기본값, IDF, 평균 문서 길이 계산을 확인했습니다.",
+      note: "2026-10-26에 k1=1.2, b=0.75 기본값, IDF, 평균 문서 길이 계산을 확인했다.",
     },
     {
       kind: "공식 코드",
       label: "Apache Lucene 10.5.2 — BM25Similarity.java",
       href: "https://github.com/apache/lucene/blob/releases/lucene/10.5.2/lucene/core/src/java/org/apache/lucene/search/similarities/BM25Similarity.java",
-      note: "릴리스 태그에서 길이 norm 준비와 실제 doScore 구현을 확인했습니다. main 브랜치의 이후 변화와 섞지 않습니다.",
+      note: "릴리스 태그에서 길이 norm 준비와 실제 doScore 구현을 확인했다. main 브랜치의 이후 변화와 섞지 않는다.",
     },
   ],
   "ai/graphrag-community-and-multihop-search": [
@@ -22631,7 +22631,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 문서",
       label: "NandhaKishorM/laya v0.4.15 릴리스",
       href: "https://github.com/NandhaKishorM/laya/releases/tag/v0.4.15",
-      note: "2026-10-24 공개, tag commit 7a77439b. 현재 기능 경계를 확인하는 릴리스이며 본문에 보관한 432312b 코드와 구분합니다.",
+      note: "2026-10-24 공개, tag commit 7a77439b. 현재 기능 경계를 확인하는 릴리스이며 본문에 보관한 432312b 코드와 구분한다.",
     },
     {
       kind: "공식 문서",
@@ -22649,7 +22649,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "평가 논문",
       label: "Li · Fast Models, Slow Evidence (arXiv 2610.02267v1)",
       href: "https://arxiv.org/abs/2610.02267",
-      note: "2026-10-01. 11개 decision point, 7,283개 기본 사례와 6,640개 변형의 paired evaluation. 선택지 순서·후보 수·zero-shot routing 경계를 확인하되 모든 fine-tuned 업무로 일반화하지 않습니다.",
+      note: "2026-10-01. 11개 decision point, 7,283개 기본 사례와 6,640개 변형의 paired evaluation. 선택지 순서·후보 수·zero-shot routing 경계를 확인하되 모든 fine-tuned 업무로 일반화하지 않는다.",
     },
   ],
   "cloud/linux-server-interview-incident-map": [
@@ -24279,7 +24279,7 @@ export const ARTICLE_EVIDENCE: Readonly<
     { kind: "핵심 논문", label: "arXiv 2503.14499 · Measuring AI Ability to Complete Long Tasks (초록)", href: "https://arxiv.org/abs/2503.14499", note: "2026-12-25 초록만 확인. 당시 최상위 모델 약 50분, 2019년 이후 약 7개월마다 두 배, 과제 구성(RE-Bench, HCAST, 새 과제 66개)" },
   ],
   "ai/sub-4bit-quantization": [
-    { kind: "핵심 논문", label: "arXiv 2502.02631 · ParetoQ (HTML)", href: "https://arxiv.org/html/2502.02631", note: "2026-12-25 확인. 2~3비트 사이 학습 전이, 가중치 변화 10~20 대 약 40퍼센트, 포화 토큰, 90 대 10 예산, 표 2~5, 4.1·4.3절, 부록 A.4 커널 속도. 요약 도구 경유라 표 번호 대응은 원문 대조 필요" },
+    { kind: "핵심 논문", label: "arXiv 2502.02631 · ParetoQ (HTML)", href: "https://arxiv.org/html/2502.02631", note: "2026-12-25 확인. 2~3비트 사이 학습 전이, 가중치 변화 10~20 대 약 40퍼센트, 포화 토큰, 90 대 10 예산, 표 2~5, 4.1·4.3절, 부록 A.4 커널 속도. 처음에는 요약 도구로 읽었고, HTML 원문을 열어 표 2~5의 수치와 모델 대응을 다시 대조함" },
     { kind: "공식 문서", label: "microsoft/bitnet-b1.58-2B-4T 모델 카드", href: "https://huggingface.co/microsoft/bitnet-b1.58-2B-4T", note: "2026-12-25 확인. 4조 토큰 처음부터 삼진 학습, 활성 8비트, 비교표(0.4GB·29ms·0.028J·54.19), 일반 라이브러리 이득 없음 경고. 공급자 자체 측정" },
     { kind: "보충 읽기", label: "Red Hat Developer · Accelerating LLMs with NVFP4 quantization (2026-02-04)", href: "https://developers.redhat.com/articles/2026/02/04/accelerating-large-language-models-nvfp4-quantization", note: "2026-12-25 확인. 7B~14B 약 95~98퍼센트, 약 30B 97~99, 70B~235B 약 99퍼센트 회복, 평균에 쓴 벤치마크, Llama-3.1-8B 손실이 더 큼. 공급자 글" },
     { kind: "후속 논문", label: "arXiv 2504.04823 · Quantization Hurts Reasoning? (초록)", href: "https://arxiv.org/abs/2504.04823", note: "2026-12-25 초록만 확인. W8A8 또는 W4A16 무손실에 가깝고 더 낮으면 위험, 모델 크기·난도가 요인, 출력이 길어지지 않음" },

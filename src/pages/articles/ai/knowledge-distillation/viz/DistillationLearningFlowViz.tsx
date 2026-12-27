@@ -43,7 +43,7 @@ const FLOWS: Record<Mode, { caption: string; scenes: Scene[] }> = {
   },
   sequence: {
     caption:
-      "공유 vocabulary가 없으면 teacher text를 provenance가 있는 student dataset으로 바꿉니다.",
+      "공유 vocabulary가 없으면 teacher text를 provenance가 있는 student dataset으로 바꾼다.",
     scenes: [
       {
         code: "PROMPT",
@@ -73,7 +73,7 @@ const FLOWS: Record<Mode, { caption: string; scenes: Scene[] }> = {
   },
   "on-policy": {
     caption:
-      "Student가 실제 방문한 prefix를 teacher가 다시 채점해 inference 상태에서 배웁니다.",
+      "Student가 실제 방문한 prefix를 teacher가 다시 채점해 inference 상태에서 배운다.",
     scenes: [
       {
         code: "ROLL",
@@ -103,7 +103,7 @@ const FLOWS: Record<Mode, { caption: string; scenes: Scene[] }> = {
   },
   self: {
     caption:
-      "직전 세대의 prediction을 다음 세대가 배우되 agreement와 정답 quality를 분리합니다.",
+      "직전 세대의 prediction을 다음 세대가 배우되 agreement와 정답 quality를 분리한다.",
     scenes: [
       {
         code: "G0",

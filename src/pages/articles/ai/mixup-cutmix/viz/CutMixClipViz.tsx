@@ -25,22 +25,22 @@ const SCENES = [
   {
     label: "처음 뽑은 patch",
     summary: `16칸 patch · 처음 λ = ${NOMINAL_I}`,
-    note: "처음 뽑은 λ = 0.75가 sample j patch의 크기를 64칸 중 16칸(25%)으로 정했다고 둡니다(가정). patch 위치는 오른쪽 경계에 걸치게 골랐습니다.",
+    note: "처음 뽑은 λ = 0.75가 sample j patch의 크기를 64칸 중 16칸(25%)으로 정했다고 두자(가정). patch 위치는 오른쪽 경계에 걸치게 골랐다.",
   },
   {
     label: "경계에서 잘림",
     summary: `canvas 안에 남은 j 칸 ${VISIBLE_PATCH}개`,
-    note: "patch의 오른쪽 두 열은 canvas 밖이라 잘려 나갑니다. 실제로 보이는 j pixel은 16칸이 아니라 8칸입니다.",
+    note: "patch의 오른쪽 두 열은 canvas 밖이라 잘려 나간다. 실제로 보이는 j pixel은 16칸이 아니라 8칸이다.",
   },
   {
-    label: "M을 셉니다",
+    label: "M을 세는 장면",
     summary: `ΣM = ${TOTAL - VISIBLE_PATCH}, HW = ${TOTAL} → λ_area = ${AREA_I}`,
-    note: "최종 mask에서 1(sample i의 pixel이 남음)인 칸은 56개입니다. 이를 전체 64칸으로 나누면 λ_area = 0.875입니다.",
+    note: "최종 mask에서 1(sample i의 pixel이 남음)인 칸은 56개다. 전체 64칸으로 나누면 λ_area = 0.875가 나온다.",
   },
   {
     label: "target은 λ_area로",
     summary: `ỹ = ${AREA_I}·y_i + ${1 - AREA_I}·y_j`,
-    note: "처음 λ를 그대로 쓰면 화면의 12.5%만 차지하는 j에 target 25%를 줍니다. clip 뒤 면적으로 다시 세면 input과 target 비율이 맞습니다. 이 면적 target은 classification에서의 근사입니다.",
+    note: "처음 λ를 그대로 쓰면 화면의 12.5%만 차지하는 j에 target 25%를 준다. clip 뒤 면적으로 다시 세야 input과 target의 비율이 맞는다. 이 면적 target은 classification에서의 근사다.",
   },
 ] as const;
 
@@ -69,8 +69,8 @@ export default function CutMixClipViz() {
   return (
     <SceneShell
       eyebrow="CutMix clip"
-      title="잘린 patch는 처음 뽑은 크기보다 적은 칸을 차지합니다"
-      description="한 칸을 pixel 묶음 하나로 본 8×8 canvas입니다(크기·위치는 가정). 파란 칸은 sample i의 pixel, 주황 칸은 sample j patch입니다. mask M은 칸마다 i가 남으면 1, j로 바뀌면 0입니다."
+      title="잘린 patch는 처음 뽑은 크기보다 적은 칸을 차지한다"
+      description="한 칸을 pixel 묶음 하나로 본 8×8 canvas다(크기·위치는 가정). 파란 칸은 sample i의 pixel, 주황 칸은 sample j patch다. mask M은 칸마다 i가 남으면 1, j로 바뀌면 0이다."
       ariaLabel="CutMix patch가 경계에서 잘린 뒤 실제 면적으로 target 비율을 다시 계산하는 과정"
       scenes={SCENES}
       render={(active) => {

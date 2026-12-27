@@ -7,12 +7,12 @@ import SceneShell from "./SceneShell";
  * 출력 값은 판정을 보이기 위한 가정이다.
  */
 const SCENES = [
-  { label: "빈칸인 요청", summary: "“이 문서를 잘 요약해 줘”", note: "사람은 뜻을 짐작할 수 있어도 model과 downstream program에는 완료 기준이 없습니다. 네 질문이 비어 있습니다." },
-  { label: "채운 계약", summary: "상담원용 고객 문의 요약", note: "같은 요약 요청을 네 질문으로 채웠습니다. 이제 출력을 통과시킬지 판정할 수 있습니다." },
-  { label: "둘 다 통과", summary: "schema ✓ · 인용 ✓", note: "세 field가 있고, 인용한 문장이 원문에 실제로 있습니다." },
-  { label: "field가 빠진 출력", summary: "schema ✗ · 인용 ✓", note: "인용은 원문에 있지만 urgency field가 없어 schema validator에서 걸립니다." },
-  { label: "원문에 없는 인용", summary: "schema ✓ · 인용 ✗", note: "형식이 맞아 schema는 통과하지만 인용한 문장이 원문에 없어 인용 검사에서 걸립니다. schema 통과는 형식 판정입니다." },
-  { label: "근거가 없을 때", summary: "추측 대신 unknown", note: "근거가 없으면 추측해서 채우지 않고 unknown을 반환합니다. 이때의 검사 결과는 글에 없어 비워 두었습니다." },
+  { label: "빈칸인 요청", summary: "“이 문서를 잘 요약해 줘”", note: "사람은 뜻을 짐작해도 model과 downstream program에게는 완료 기준이 없다. 네 질문이 모두 비어 있다." },
+  { label: "채운 계약", summary: "상담원용 고객 문의 요약", note: "같은 요약 요청을 네 질문으로 채웠더니 이제 출력을 통과시킬지 판정할 수 있다." },
+  { label: "둘 다 통과", summary: "schema ✓ · 인용 ✓", note: "세 field가 모두 있고, 인용한 문장도 원문에 실제로 있다." },
+  { label: "field가 빠진 출력", summary: "schema ✗ · 인용 ✓", note: "인용은 원문에 있는데 urgency field가 빠져 schema validator에서 걸린다." },
+  { label: "원문에 없는 인용", summary: "schema ✓ · 인용 ✗", note: "형식이 맞으니 schema는 통과하지만, 인용한 문장이 원문에 없어 인용 검사에서 걸린다. schema 통과는 형식 판정이다." },
+  { label: "근거가 없을 때", summary: "추측 대신 unknown", note: "근거가 없으면 추측으로 채우지 않고 unknown을 반환한다. 이때의 검사 결과는 글에 없어 비워 두었다." },
 ] as const;
 
 const ROWS = [
@@ -81,8 +81,8 @@ export default function RequestGateViz() {
   return (
     <SceneShell
       eyebrow="계약과 판정"
-      title="빈칸을 채운 요청은 출력을 통과시킬지 판정할 수 있습니다"
-      description="글의 상담원용 문의 요약 예를 따라갑니다. 출력 네 개는 판정을 보이려고 만든 예입니다(가정)."
+      title="빈칸을 채운 요청이라야 통과를 판정할 수 있다"
+      description="상담원용 문의 요약 예를 따라간다. 출력 네 개는 판정을 보이려고 만든 예다(가정)."
       ariaLabel="빈칸 요청을 계약으로 채우고 출력 네 가지를 두 검사로 판정하는 여섯 장면"
       scenes={SCENES}
       render={(active) => (

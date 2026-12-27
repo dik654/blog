@@ -31,10 +31,10 @@ function evaluate(b: Batch) {
 const RESULTS = BATCHES.map(evaluate);
 
 const SCENES = [
-  { label: "fit: X_train 저장", summary: "₩12K · 18K · 24K · 910K", note: "fit은 training 거래액 네 개를 저장합니다. 아직 새 row는 없습니다. 칸은 크기 순서만 나타내며 간격은 금액에 비례하지 않습니다. ECDF가 세는 것도 순서입니다." },
-  { label: "batch A: ₩30K 혼자", summary: "≥₩30K 2/5 → 0.92", note: "(가정) 새 row ₩30K 하나만 넣으면 저장한 네 값과 합친 다섯 개에서 다시 셉니다. ₩30K 이상은 2개라 오른쪽 비율 2/5, −log로 0.92입니다. 왼쪽은 4/5라 0.22로 더 작습니다." },
-  { label: "batch B: 더 큰 값과 함께", summary: "≥₩30K 4/7 → 0.56", note: "(가정) 같은 ₩30K를 ₩40K·₩50K와 같은 batch로 넣으면 일곱 개에서 셉니다. ₩30K 이상이 4개로 늘어 오른쪽 비율 4/7, contribution은 0.56으로 내려갑니다." },
-  { label: "batch C: 더 작은 값과 함께", summary: "≥₩30K 2/7 → 1.25", note: "(가정) 이번에는 ₩5K·₩6K와 함께 넣습니다. ₩30K 이상은 여전히 2개지만 전체가 7개라 비율 2/7, contribution은 1.25로 올라갑니다. 같은 row가 batch 구성만으로 0.56에서 1.25 사이를 오갑니다." },
+  { label: "fit: X_train 저장", summary: "₩12K · 18K · 24K · 910K", note: "fit은 training 거래액 네 개를 저장한다. 아직 새 row는 없다. 칸은 크기 순서만 나타낼 뿐 간격이 금액에 비례하지 않는데, ECDF가 세는 것도 순서다." },
+  { label: "batch A: ₩30K 혼자", summary: "≥₩30K 2/5 → 0.92", note: "(가정) 새 row ₩30K 하나만 넣으면 저장한 네 값과 합친 다섯 개에서 다시 센다. ₩30K 이상은 2개라 오른쪽 비율 2/5, −log로 0.92다. 왼쪽은 4/5라 0.22로 더 작다." },
+  { label: "batch B: 더 큰 값과 함께", summary: "≥₩30K 4/7 → 0.56", note: "(가정) 같은 ₩30K를 ₩40K·₩50K와 한 batch로 넣으면 일곱 개에서 센다. ₩30K 이상이 4개로 늘어 오른쪽 비율 4/7, contribution은 0.56으로 내려간다." },
+  { label: "batch C: 더 작은 값과 함께", summary: "≥₩30K 2/7 → 1.25", note: "(가정) 이번에는 ₩5K·₩6K와 함께 넣는다. ₩30K 이상은 여전히 2개지만 전체가 7개라 비율 2/7, contribution은 1.25로 올라간다. 같은 row가 batch 구성만으로 0.56에서 1.25 사이를 오간다." },
 ] as const;
 
 const W = 360;
@@ -50,8 +50,8 @@ export default function BatchDependenceViz() {
   return (
     <SceneShell
       eyebrow="Batch-dependent score"
-      title="같은 ₩30K row도 함께 넣은 batch에 따라 contribution이 달라집니다"
-      description="거래액 한 feature만 봅니다. 회색 칸은 fit 때 저장한 training 값, 파란 칸은 평가할 새 row, 주황 칸은 같은 batch로 들어온 다른 새 row입니다. 새 row 값은 가정입니다."
+      title="같은 ₩30K row도 함께 넣은 batch에 따라 contribution이 달라진다"
+      description="거래액 한 feature만 본다. 회색 칸은 fit 때 저장한 training 값, 파란 칸은 평가할 새 row, 주황 칸은 같은 batch로 들어온 다른 새 row다. 새 row 값은 가정이다."
       ariaLabel="PyOD decision_function이 저장한 training 값과 새 batch를 합쳐 ECDF를 다시 세는 과정"
       scenes={SCENES}
       render={(active) => {

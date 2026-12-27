@@ -20,22 +20,22 @@ const SCENES = [
   {
     label: "목표 mixture",
     summary: "π = (.4, .4, .2)",
-    note: "배포 목표가 요구한 slice 비율입니다. Slice는 정해 둔 label 규칙으로 나눈 데이터 묶음이고, 막대 전체 길이가 1입니다.",
+    note: "배포 목표가 요구한 slice 비율이다. Slice는 정해 둔 label 규칙으로 나눈 데이터 묶음이고, 막대 전체 길이가 1이다.",
   },
   {
     label: "실제 accepted mixture",
     summary: "π̂ = (.1, .7, .2)",
-    note: "Filter를 통과해 최종 dataset에 남은 비율입니다. 같은 길이 1의 막대 안에서 slice 1이 줄고 slice 2가 늘었습니다. 전체 개수가 많아도 이 비율은 따로 봐야 합니다.",
+    note: "Filter를 통과해 최종 dataset에 남은 비율이다. 같은 길이 1의 막대 안에서 slice 1은 줄고 slice 2는 늘었다. 전체 개수가 많아도 이 비율은 따로 봐야 한다.",
   },
   {
     label: "Slice별 차이",
     summary: "|.4−.1|=.3 · |.4−.7|=.3 · 0",
-    note: "Slice 1은 .3 부족하고 slice 2는 .3 많으며 slice 3은 그대로입니다. 절댓값을 씌워 부족과 과잉의 방향을 없애고 크기만 셉니다.",
+    note: "Slice 1은 .3 부족하고 slice 2는 .3 많으며 slice 3은 그대로다. 절댓값을 씌워 부족과 과잉의 방향을 없애고 크기만 센다.",
   },
   {
     label: "합의 절반이 G",
     summary: "(.3 + .3 + 0) ÷ 2 = .3",
-    note: "두 막대 모두 합이 1이라 한쪽의 부족분 .3은 다른 쪽의 과잉분 .3과 같은 몫입니다. 차이 합 .6은 그 몫을 두 번 센 것이므로 절반인 G = .3을 coverage gap으로 읽습니다.",
+    note: "두 막대 모두 합이 1이라 한쪽의 부족분 .3은 다른 쪽의 과잉분 .3과 같은 몫이다. 차이 합 .6은 그 몫을 두 번 센 것이므로 절반인 G = .3을 coverage gap으로 읽는다.",
   },
 ] as const;
 
@@ -62,8 +62,8 @@ export default function CoverageGapViz() {
   return (
     <SceneShell
       eyebrow="Coverage gap"
-      title="목표 비율과 실제 비율의 차이를 합해 절반으로 나눕니다"
-      description="위 식 해석의 예를 그대로 씁니다. 막대 하나가 dataset 전체(합 1)이고 색 조각이 slice 1·2·3의 비율입니다."
+      title="목표 비율과 실제 비율의 차이를 합해 절반으로 나눈다"
+      description="위 식 해석의 예를 그대로 쓴다. 막대 하나가 dataset 전체(합 1)이고 색 조각이 slice 1·2·3의 비율이다."
       ariaLabel="목표 mixture .4 .4 .2와 accepted mixture .1 .7 .2의 slice별 차이와 G = .3"
       scenes={SCENES}
       render={(active) => (

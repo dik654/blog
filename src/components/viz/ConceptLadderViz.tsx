@@ -4,17 +4,19 @@ export default function ConceptLadderViz({
   title,
   description,
   steps,
+  note = "각 상자는 앞 개념을 이해한 뒤에만 다음 상자로 넘어가는 학습 경계입니다.",
 }: {
   title: string;
   description: string;
   steps: readonly { label: string; detail: string }[];
+  note?: string;
 }) {
   return (
     <VizFrame
       eyebrow="Concept composition map"
       title={title}
       description={description}
-      note="각 상자는 앞 개념을 이해한 뒤에만 다음 상자로 넘어가는 학습 경계입니다."
+      note={note}
     >
       <div
         data-viz-canvas

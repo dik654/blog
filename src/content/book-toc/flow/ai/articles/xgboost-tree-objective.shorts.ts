@@ -6,7 +6,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 글 머리 큰 그림: ai/xgboost-tree-objective(4권 8장 8.2). 장 층의 "XGBoost" 칸(C1·R1)을 확대한 그림이다.
  * 주인공 ‘요청 하나’(분홍 원 점, C0·R0)는 이 글에서는 같은 표의 행들이 내는 g와 h다. G=−6, H=2, λ=1은 본문 값이고 γ=2는 가정이다.
  */
-const ZOOM = { path: ["4권 만들기", "표 데이터", "XGBoost"], origin: { x: 222, y: 99 } } as const;
+const ZOOM = { path: ["4권 만들기", "표 데이터", "XGBoost"], origin: { x: 66, y: 99 } } as const;
 const N = (id: string, label: string, role: string, x: number, y: number, tone: ShortNode["tone"] = "base"): ShortNode => ({ id, label, role, x, y, tone });
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {

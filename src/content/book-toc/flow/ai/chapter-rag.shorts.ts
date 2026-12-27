@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortExplainerSpec, ShortNode, ShortScene } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 장 흐름(4권 11장). 부 그림의 11장 칸 확대이고, 장면은 도입 1(target null) + 본문 글 4편이다.
@@ -31,7 +32,7 @@ export const RAG_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-rag",
   tag: "11장 RAG",
   question: "근거는 어떻게 붙이나?",
-  scenes: [
+  scenes: ([
     {
       label: "질문",
       title: "바뀐 환불 규정을 묻는 질문이 온다",
@@ -77,5 +78,5 @@ export const RAG_FLOW_SHORT: ShortExplainerSpec = {
       narration: "근거 문서를 넣어도 답에 없는 주장이 섞일 수 있다. 문맥 조립 글은 무엇을 남겨 어떻게 건넬지 정하고, 처음 어긋난 곳을 기록에서 찾는다.",
       mentions: ["문맥 조립"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("rag")),
 };

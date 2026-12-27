@@ -6,19 +6,19 @@ import SceneShell from "./SceneShell";
  */
 const SCENES = [
   {
-    label: "① s 하나를 정합니다",
+    label: "① s 하나를 정한다",
     summary: "q·k·v의 max|W_j|를 다시 max",
-    note: "q·k·v는 같은 X를 받으므로 세 Linear의 입력 채널별 max|W_j|를 다시 max로 묶어 s 하나를 만듭니다. X는 하나인데 s가 Linear마다 다르면 LayerNorm을 한 가지로 나눌 수 없기 때문입니다.",
+    note: "q·k·v는 같은 X를 받으므로 세 Linear의 입력 채널별 max|W_j|를 다시 max로 묶어 s 하나를 만든다. X는 하나인데 s가 Linear마다 다르면 LayerNorm을 한 가지로 나눌 수 없어서다.",
   },
   {
-    label: "② 앞은 나누고 뒤는 곱합니다",
+    label: "② 앞은 나누고 뒤는 곱한다",
     summary: "LayerNorm ÷ s · Linear × s",
-    note: "실행 중에 X를 나누지 않고, X를 만드는 LayerNorm의 weight와 bias를 s로 나눕니다. 뒤 Linear weight는 입력 채널 열마다 s를 곱합니다. 변환 뒤에도 연산 그래프가 같아 실행 중 추가 kernel이 없습니다.",
+    note: "실행 중에 X를 나누는 대신 X를 만드는 LayerNorm의 weight와 bias를 s로 나누고, 뒤 Linear weight에는 입력 채널 열마다 s를 곱한다. 변환한 뒤에도 연산 그래프가 같아 실행 중 추가 kernel이 없다.",
   },
   {
     label: "③ Llama 층에서 받는 곳",
     summary: "norm 뒤 두 곳만",
-    note: "input_layernorm 뒤의 q·k·v와 post_attention_layernorm 뒤의 gate·up이 smoothing을 받습니다. RMSNorm은 bias가 없어 weight만 나눕니다. 이 코드는 o_proj와 down_proj에는 smoothing을 걸지 않습니다. 둘의 입력은 norm이 아니라 앞 계산의 출력이라 s를 공짜로 흡수할 norm이 없기 때문입니다(12절).",
+    note: "input_layernorm 뒤의 q·k·v와 post_attention_layernorm 뒤의 gate·up이 smoothing을 받으며, RMSNorm은 bias가 없어 weight만 나눈다. 이 코드는 o_proj와 down_proj에는 smoothing을 걸지 않는다. 둘의 입력은 norm이 아니라 앞 계산의 출력이라 s를 공짜로 흡수할 norm이 없기 때문이다(12절).",
   },
 ] as const;
 
@@ -102,9 +102,9 @@ export default function SmoothingPlacementViz() {
   return (
     <SceneShell
       eyebrow="smooth.py의 흡수 위치"
-      title="s는 norm에서 나누고 바로 뒤 Linear에서 곱합니다"
-      description="파랑 테두리는 s를 흡수하는 곳, 주황은 s를 정하는 데 쓰는 값, 점선은 smoothing을 받지 않는 Linear입니다. s_j는 입력 채널 j마다 하나씩 있는 나누는 수(smoothing factor)입니다."
-      note="mit-han-lab/smoothquant c61476d smooth.py 기준입니다. 층 안의 다른 연결은 생략했습니다."
+      title="s는 norm에서 나누고 바로 뒤 Linear에서 곱한다"
+      description="파랑 테두리는 s를 흡수하는 곳, 주황은 s를 정하는 데 쓰는 값, 점선은 smoothing을 받지 않는 Linear다. s_j는 입력 채널 j마다 하나씩 있는 나누는 수(smoothing factor)다."
+      note="mit-han-lab/smoothquant c61476d smooth.py 기준이다. 층 안의 다른 연결은 생략했다."
       ariaLabel="smoothing factor를 계산하고 LayerNorm과 Linear에 흡수하는 순서, Llama 층에서 흡수하는 위치"
       scenes={SCENES}
       render={(active) => (active === 2 ? <LayerMap /> : <SmoothFlow step={active === 0 ? 0 : 1} />)}

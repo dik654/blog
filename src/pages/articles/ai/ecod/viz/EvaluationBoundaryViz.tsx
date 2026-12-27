@@ -10,8 +10,8 @@ export default function EvaluationBoundaryViz() {
   return (
     <VizFrame
       eyebrow="Evaluation ladder"
-      title="사용 가능한 정답 신호에 따라 주장할 수 있는 범위가 달라집니다"
-      description="Unsupervised라는 말은 평가까지 정답 없이 가능하다는 뜻이 아닙니다."
+      title="쓸 수 있는 정답 신호에 따라 주장할 수 있는 범위가 달라진다"
+      description="Unsupervised라는 말이 평가까지 정답 없이 할 수 있다는 뜻은 아니다."
     >
       <div className="space-y-3">
         {levels.map(([signal, metric, claim], index) => (

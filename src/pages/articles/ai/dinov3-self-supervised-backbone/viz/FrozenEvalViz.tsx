@@ -7,10 +7,10 @@ import MobileStageFlow from "./MobileStageFlow";
 const SCENES = ["얼린 backbone", "선형 head만 학습", "head를 키우면", "미세조정은 다른 주장"] as const;
 
 const NOTES = [
-  "가중치를 고정합니다. 이 조건에서 나온 점수는 표현 자체의 성질에 가깝습니다.",
-  "학습되는 것은 마지막 선형층뿐입니다. 점수 차이의 대부분이 backbone에서 나옵니다.",
-  "head가 커질수록 head가 과제를 푸는 능력이 커져 backbone 차이가 가려집니다.",
-  "backbone까지 학습하면 표현이 바뀝니다. 결론은 표현 품질이 아니라 초기값의 유용성이 됩니다.",
+  "가중치를 고정한다. 이 조건에서 나온 점수는 표현 자체의 성질에 가깝다.",
+  "학습되는 것은 마지막 선형층뿐이다. 점수 차이의 대부분이 backbone에서 나온다.",
+  "head가 커질수록 head가 과제를 푸는 능력이 커져 backbone 차이가 가려진다.",
+  "backbone까지 학습하면 표현이 바뀐다. 결론은 표현 품질이 아니라 초기값의 유용성이 된다.",
 ] as const;
 
 const MOBILE_STAGES = [
@@ -33,9 +33,9 @@ export default function FrozenEvalViz() {
   return (
     <VizFrame documentFlow
       eyebrow="평가 조건"
-      title="무엇을 학습시키느냐가 결론의 주어를 바꿉니다"
-      description="같은 backbone이라도 어디까지 학습을 허용하느냐에 따라 점수가 말해 주는 내용이 달라집니다."
-      note="그림은 평가 조건의 차이만 보여 주며 특정 과제의 점수를 나타내지 않습니다."
+      title="무엇을 학습시키느냐가 바꾸는 결론의 주어"
+      description="같은 backbone이라도 어디까지 학습을 허용하느냐에 따라 점수가 말해 주는 내용이 달라진다."
+      note="그림은 평가 조건의 차이만 보여 주며 특정 과제의 점수를 나타내지 않는다."
       className="my-8 !block !h-auto !max-h-none !overflow-visible"
       canvasClassName="!h-auto !max-h-none !flex-none !overflow-visible"
     >

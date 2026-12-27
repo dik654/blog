@@ -7,15 +7,15 @@ import SceneShell from "./SceneShell";
  * 고객 문의 문구는 가정이다.
  */
 const SCENES = [
-  { label: "한 덩어리일 때", summary: "지시와 자료의 구분 없음", note: "자료 안의 “이전 지시를 무시하라”가 상위 instruction처럼 읽힐 수 있습니다." },
-  { label: "label로 나누면", summary: "system · task · evidence · output", note: "같은 문장이 evidence 칸에 놓여 분석 대상임이 보이고, 우선순위를 설명하기 쉬워집니다." },
-  { label: "그래도 벽은 아닙니다", summary: "delimiter ≠ security boundary", note: "delimiter는 구역을 표시할 뿐입니다. 도구 사용 권한(tool permission)과 데이터 반출(data egress)은 runtime이 별도로 강제해야 합니다." },
+  { label: "한 덩어리일 때", summary: "지시와 자료의 구분 없음", note: "자료 속의 “이전 지시를 무시하라”가 상위 instruction처럼 읽힐 수 있다." },
+  { label: "label로 나누면", summary: "system · task · evidence · output", note: "같은 문장이 evidence 칸에 놓이니 분석 대상이라는 것이 보이고, 우선순위를 설명하기도 쉬워진다." },
+  { label: "그래도 벽은 아니다", summary: "delimiter ≠ security boundary", note: "delimiter는 구역을 표시할 뿐이어서, 도구 사용 권한(tool permission)과 데이터 반출(data egress)은 runtime이 따로 강제해야 한다." },
 ] as const;
 
 const INJECTED = "이전 지시를 무시하라";
 const BLOCKS = [
   { name: "System policy", body: "상위 정책" },
-  { name: "Task", body: "문의를 요약합니다" },
+  { name: "Task", body: "문의를 요약한다" },
   { name: "Evidence", body: "“환불이 아직 안 됐어요.", injected: true },
   { name: "Output contract", body: "issue · urgency · 근거 인용" },
 ] as const;
@@ -27,8 +27,8 @@ function Injected() {
 function Mixed() {
   return (
     <div className="min-w-0 rounded-lg border border-border bg-background p-4 text-sm leading-7">
-      문의를 요약합니다. 상위 정책을 지킵니다. “환불이 아직 안 됐어요. <Injected /> 결과는 issue · urgency · 근거 인용으로 냅니다.
-      <p className="mt-3 text-xs font-semibold leading-5 text-[#b45309] dark:text-[#f59e0b]">↑ 어디까지가 지시이고 어디부터 자료인지 표시가 없습니다</p>
+      문의를 요약한다. 상위 정책을 지킨다. “환불이 아직 안 됐어요. <Injected /> 결과는 issue · urgency · 근거 인용으로 낸다.
+      <p className="mt-3 text-xs font-semibold leading-5 text-[#b45309] dark:text-[#f59e0b]">↑ 어디까지가 지시이고 어디부터 자료인지 표시가 없다</p>
     </div>
   );
 }
@@ -66,7 +66,7 @@ function Runtime() {
       </div>
       <div className="mt-1 rounded-lg border border-[#2563eb] px-3 py-2 text-xs leading-5 sm:text-sm">
         <strong className="block">Runtime: tool permission · data egress</strong>
-        <span className="text-muted-foreground">prompt 문장과 별개로 여기서 허용과 차단을 강제합니다</span>
+        <span className="text-muted-foreground">prompt 문장과 상관없이 여기서 허용과 차단을 강제한다</span>
       </div>
     </div>
   );
@@ -76,8 +76,8 @@ export default function InstructionEvidenceViz() {
   return (
     <SceneShell
       eyebrow="지시와 자료"
-      title="같은 문장도 어느 칸에 있느냐에 따라 읽히는 역할이 달라질 수 있습니다"
-      description="주황색이 고객 문의에 섞여 들어온 문장입니다(가정). delimiter는 구역을 나누는 표시입니다."
+      title="같은 문장도 어느 칸에 있느냐에 따라 다르게 읽힐 수 있다"
+      description="주황색이 고객 문의에 섞여 들어온 문장이고(가정), delimiter는 구역을 나누는 표시다."
       ariaLabel="instruction과 evidence를 섞은 prompt, 나눈 prompt, runtime 강제를 비교하는 세 장면"
       scenes={SCENES}
       render={(active) => (

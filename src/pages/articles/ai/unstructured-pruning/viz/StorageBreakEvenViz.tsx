@@ -9,9 +9,9 @@ const BV = 2;
 const BI = 4;
 
 const SCENES = [
-  { label: "절반을 지웠을 때", summary: "ρ 0.5 → sparse 3 > dense 2", rho: 0.5, note: "남은 값마다 value 2 + index 4 byte를 적어 0.5 × 6 = 3 byte입니다. 0까지 적는 dense 2 byte보다 큽니다." },
-  { label: "손익분기", summary: "ρ 1/3 → 2 = 2", rho: 1 / 3, note: "6ρ = 2가 되는 ρ = 1/3, 즉 sparsity 66.7%에서 두 선이 만납니다." },
-  { label: "80%를 지웠을 때", summary: "ρ 0.2 → sparse 1.2 < dense 2", rho: 0.2, note: "0.2 × 6 = 1.2 byte로 dense 2보다 작습니다. ρ 0.5와 0.2는 예시로 고른 값입니다(가정)." },
+  { label: "절반을 지웠을 때", summary: "ρ 0.5 → sparse 3 > dense 2", rho: 0.5, note: "남은 값마다 value 2 + index 4 byte를 적으니 0.5 × 6 = 3 byte다. 0까지 다 적는 dense의 2 byte보다 크다." },
+  { label: "손익분기", summary: "ρ 1/3 → 2 = 2", rho: 1 / 3, note: "6ρ = 2가 되는 ρ = 1/3, 곧 sparsity 66.7%에서 두 선이 만난다." },
+  { label: "80%를 지웠을 때", summary: "ρ 0.2 → sparse 1.2 < dense 2", rho: 0.2, note: "0.2 × 6 = 1.2 byte라 dense의 2보다 작다. ρ 0.5와 0.2는 예시로 고른 값이다(가정)." },
 ] as const;
 
 const W = 360;
@@ -29,9 +29,9 @@ export default function StorageBreakEvenViz() {
   return (
     <SceneShell
       eyebrow="저장량 손익분기"
-      title="남긴 비율이 1/3보다 클 때는 sparse 쪽이 더 큽니다"
-      description="가로축 density ρ는 남긴 weight 비율, 세로축은 원래 원소 하나당 byte입니다. 본문 값 FP16 value 2 byte, index(남은 값의 원래 자리 주소) 4 byte, metadata 0을 씁니다."
-      note="Value마다 index 하나를 두는 단순 근사이며, 작은 payload가 빠른 kernel을 뜻하지는 않습니다."
+      title="남긴 비율이 1/3보다 크면 sparse 쪽이 더 크다"
+      description="가로축 density ρ는 남긴 weight 비율, 세로축은 원래 원소 하나당 byte다. 본문 값인 FP16 value 2 byte, index(남은 값의 원래 자리 주소) 4 byte, metadata 0을 쓴다."
+      note="Value마다 index 하나를 두는 단순 근사다. Payload가 작다고 kernel이 빠른 것은 아니다."
       ariaLabel="density에 따른 dense와 sparse 저장량 비교"
       scenes={SCENES}
       render={(active) => {

@@ -6,10 +6,10 @@ import WideSvgViewport from "@/components/viz/WideSvgViewport";
 /** 본문 대응: BatchAndNegatives.tsx — 배치 크기와 비용·이득 */
 const SCENES = ["작은 배치", "큰 배치", "포화", "가짜 음성"] as const;
 const NOTES = [
-  "음성이 적어 신호가 약합니다. 정규화 없는 손실은 이 구간에서 상대적으로 잘 동작한다고 보고됐습니다.",
-  "음성이 늘어 신호가 세집니다. 대신 유사도 행렬과 통신 요구가 함께 커집니다.",
-  "원 논문은 배치를 백만까지 올려도 이득이 빠르게 줄고 3만 규모면 충분하다고 보고했습니다.",
-  "배치가 커질수록 같은 내용의 다른 쌍이 함께 들어와 서로를 밀어내는 일이 늘어납니다.",
+  "음성이 적어 신호가 약하다. 정규화 없는 손실은 이 구간에서 상대적으로 잘 동작한다고 보고됐다.",
+  "음성이 늘어 신호가 세진다. 대신 유사도 행렬과 통신 요구가 함께 커진다.",
+  "원 논문은 배치를 백만까지 올려도 이득이 빠르게 줄고 3만 규모면 충분하다고 보고했다.",
+  "배치가 커질수록 같은 내용의 다른 쌍이 함께 들어와 서로를 밀어내는 일이 늘어난다.",
 ] as const;
 
 const GAIN = "#10b981";
@@ -33,9 +33,9 @@ export default function BatchViz() {
   return (
     <VizFrame
       eyebrow="배치 크기"
-      title="이득은 포화하고 비용은 계속 오릅니다"
-      description="가로축은 배치 크기, 두 막대는 학습 신호의 이득과 자원 비용의 개념적 추세입니다."
-      note="막대 값은 추세를 보여 주기 위한 예시이며 특정 실험의 측정값이 아닙니다."
+      title="이득은 포화하고 비용은 계속 오른다"
+      description="가로축은 배치 크기, 두 막대는 학습 신호의 이득과 자원 비용의 개념적 추세다."
+      note="막대 값은 추세를 보여 주기 위한 예시이며 특정 실험의 측정값이 아니다."
     >
       <div
         id={scenes.playbackId}
@@ -83,7 +83,7 @@ export default function BatchViz() {
               <g>
                 <rect x={40} y={176} width={416} height={20} fill={BAD} fillOpacity={0.06} stroke={BAD} strokeWidth={1} />
                 <text x={248} y={190} textAnchor="middle" fontSize={9} fontWeight={700} fill={BAD}>
-                  같은 내용의 다른 쌍이 음성으로 섞여 서로를 밀어냅니다
+                  같은 내용의 다른 쌍이 음성으로 섞여 서로를 밀어낸다
                 </text>
               </g>
             )}

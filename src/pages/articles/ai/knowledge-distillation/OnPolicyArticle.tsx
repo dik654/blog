@@ -3,6 +3,8 @@ import ContentBoundary from "@/components/articles/content-boundary";
 import { CitationBlock } from "@/components/ui/citation";
 import ExplainedFormula from "@/components/ui/explained-formula";
 import DistillationLearningFlowViz from "./viz/DistillationLearningFlowViz";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { OP_FEEDBACK, OP_RELEASE } from "./viz/on-policy-sections.shorts";
 import PrefixSourceViz from "./viz/PrefixSourceViz";
 import TeacherInterfaceViz from "./viz/TeacherInterfaceViz";
 import TeacherRoutingViz from "./viz/TeacherRoutingViz";
@@ -17,19 +19,19 @@ export default function OnPolicyDistillationArticle() {
         <DistillationPathLocator current="on-policy" />
         <header>
           <p className="text-sm font-semibold text-primary">
-            먼저 prefix를 누가 만들었는지 봅니다
+            먼저 prefix를 누가 만들었는가
           </p>
           <h2 className="mt-2 text-3xl font-bold">
-            Student가 방문한 상태에서 다시 배웁니다
+            Student가 방문한 상태에서 다시 배운다
           </h2>
         </header>
         <DistillationLearningFlowViz mode="on-policy" />
         <p className="text-lg leading-8">
-          고정 teacher response만 학습한 student는 inference 때 자기 token으로
-          다른 prefix를 만듭니다. On-policy distillation은 현재 student
+          고정 teacher response만 배운 student는 inference 때 자기 token을
+          이어 붙여 다른 prefix를 만든다. On-policy distillation은 현재 student
           rollout을 teacher에게 다시 보여 주고 같은 prefix의 다음-token
-          distribution을 target으로 받아 이 state-distribution mismatch를
-          줄입니다.
+          distribution을 target으로 받는 방식으로 이 state-distribution
+          mismatch를 줄인다.
         </p>
         <ContentBoundary article="on-policy-distillation" />
       </section>
@@ -39,22 +41,20 @@ export default function OnPolicyDistillationArticle() {
             01 · visited state
           </p>
           <h2 className="mt-2 text-2xl font-bold">
-            고정 prefix A→B와 student가 만든 A→X는 서로 다른 학습 상태다
+            고정 A→B와 student의 A→X는 다른 학습 상태다
           </h2>
         </header>
         <PrefixSourceViz />
         <p>
-          Autoregressive decoding에서는 방금 생성한 token이 다음 input이 됩니다.
-          고정 teacher sequence에서만 학습하면 student의 실수 뒤에 어떤 token을
-          내야 하는지 관측하지 못합니다.
+          Autoregressive decoding에서는 방금 생성한 token이 다음 input이 되기 때문에,
+          고정 teacher sequence만 배운 student는 자기가 실수한 뒤에 어떤 token을
+          내야 하는지 본 적이 없다.
         </p>
         <ExplainedFormula
           question="Fixed response와 student rollout을 어떤 mixture로 고르는가?"
           idea={
             <>
-              λ는 example마다 현재 student가 만든 prefix를 사용할 확률입니다.
-              Teacher는 어느 prefix가 선택되든 다음-token target을 제공하며 λ는
-              teacher weight가 아닙니다.
+              λ는 example마다 현재 student가 만든 prefix를 쓸 확률이다. 어느 prefix가 뽑히든 다음-token target은 teacher가 주며, λ는 teacher weight가 아니다.
             </>
           }
           formula={String.raw`s\sim(1-\lambda)d_{\rm fixed}+\lambda d_{\pi_s}`}
@@ -79,47 +79,47 @@ export default function OnPolicyDistillationArticle() {
             {
               symbol: String.raw`\lambda`,
               name: "on-policy mixture",
-              description: "Student-generated prefix를 사용할 확률입니다.",
+              description: "Student-generated prefix를 쓸 확률",
             },
             {
               symbol: String.raw`d_{\rm fixed}`,
               name: "fixed-prefix distribution",
-              description: "Dataset·teacher response가 만든 state 분포입니다.",
+              description: "Dataset·teacher response가 만든 state 분포",
             },
             {
               symbol: String.raw`d_{\pi_s}`,
               name: "student-visited distribution",
               description:
-                "현재 student policy가 rollout에서 방문한 state입니다.",
+                "현재 student policy가 rollout에서 방문한 state",
             },
             {
               symbol: "b",
               name: "source flag",
               description:
-                "이번 example의 prefix source를 고르는 0/1 변수입니다.",
+                "이번 example의 prefix source를 고르는 0/1 변수",
             },
           ]}
           assumptions={[
-            "Sampling에는 gradient를 통과시키지 않습니다.",
-            "λ schedule과 decoding policy를 artifact에 기록합니다.",
-            "λ=1이어도 teacher가 target을 제공합니다.",
+            "Sampling으로는 gradient를 보내지 않는다.",
+            "λ schedule과 decoding policy는 artifact에 남긴다.",
+            "λ=1이어도 target은 teacher가 준다.",
           ]}
-          interpretation="λ=0은 fixed response, λ=1은 student rollout입니다. λ=.5는 두 source를 섞지만 teacher confidence를 절반으로 낮춘다는 뜻은 아닙니다."
+          interpretation="λ=0은 fixed response, λ=1은 student rollout이다. λ=.5는 두 source를 섞을 뿐 teacher confidence를 절반으로 낮춘다는 뜻은 아니다."
         />
         <p>
           두 경우 모두 target은 teacher가 주고, 달라지는 것은 그 target을 받는
-          prefix입니다. λ=1에서 student가 자기 rollout이 방문한 prefix(student
-          rollout distribution, 위 식의 d_{"{π_s}"}) 위에서 배우는 것과 λ=0에서
+          prefix다. λ=1이면 student가 자기 rollout이 방문한 prefix(student
+          rollout distribution, 위 식의 d_{"{π_s}"}) 위에서 배우고 λ=0이면
           dataset·teacher response가 만든 고정 prefix(d_{"{fixed}"}) 위에서만
-          배우는 것은{" "}
+          배우는데, 이 갈림은{" "}
           <Link
             className="text-primary hover:underline"
             to="/cs/ai/rl-foundations-for-llm-post-training#on-vs-off-policy"
           >
             on-policy·off-policy 학습
           </Link>
-          구분의 한 사례입니다. On-policy distillation이라는 이름은 이 축에서
-          student rollout distribution 쪽을 가리킵니다.
+          구분의 한 사례다. On-policy distillation이라는 이름은 이 축에서
+          student rollout distribution 쪽을 가리킨다.
         </p>
       </section>
       <section id="teacher-feedback" className="mb-16 scroll-mt-20 space-y-6">
@@ -128,28 +128,27 @@ export default function OnPolicyDistillationArticle() {
             02 · dense correction
           </p>
           <h2 className="mt-2 text-2xl font-bold">
-            같은 student prefix에서 teacher와 student의 다음-token 분포를
-            비교한다
+            같은 prefix에서 두 모델의 다음-token 분포를 비교한다
           </h2>
         </header>
+        <ShortExplainer spec={OP_FEEDBACK} />
         <p>
-          Student가 만든 prefix s를 teacher와 student 양쪽에 넣습니다. Teacher
-          distribution은 stop-gradient target이고 student distribution만
-          update합니다. 선택 token 하나가 아니라 vocabulary 전체의 상대 정보가
-          feedback입니다.
+          Student가 만든 prefix s를 teacher와 student에 똑같이 넣는다. Teacher
+          distribution은 stop-gradient target으로 두고 student distribution만
+          update하며, feedback은 선택 token 하나가 아니라 vocabulary 전체의 상대
+          정보다.
         </p>
         <p>
-          매 token마다 teacher의 vocabulary 확률 분포 전체를 신호로 쓰는 이
-          방식을 token-level teacher signal이라고 부릅니다. 정답 token 하나만
-          맞히라는 신호보다 훨씬 조밀해, 같은 prefix에서 student가 무엇을
-          더·덜 배워야 하는지를 매 위치마다 알려줍니다.
+          이렇게 매 token마다 teacher의 vocabulary 확률 분포 전체를 신호로 쓰는
+          것을 token-level teacher signal이라고 부른다. 정답 token 하나만
+          맞히라는 신호보다 훨씬 조밀해서, 같은 prefix에서 student가 무엇을
+          더 배우고 덜 배워야 하는지 위치마다 알 수 있다.
         </p>
         <ExplainedFormula
           question="Student-visited prefix의 token feedback은 어떻게 계산하는가?"
           idea={
             <>
-              같은 prefix에서 teacher q와 student p를 만들고 teacher support를
-              student가 덮도록 forward KL을 평균합니다.
+              같은 prefix에서 teacher q와 student p를 만든 뒤, teacher support를 student가 덮도록 forward KL을 평균한다.
             </>
           }
           formula={String.raw`L_{\rm OP}=\mathbb E_{s\sim d_{\pi_s}}D_{\rm KL}(q_t(\cdot\mid s)\Vert p_s(\cdot\mid s))`}
@@ -181,30 +180,30 @@ export default function OnPolicyDistillationArticle() {
             {
               symbol: "s",
               name: "visited prefix",
-              description: "Student가 지금까지 생성한 token sequence입니다.",
+              description: "Student가 지금까지 생성한 token sequence",
             },
             {
               symbol: "q_t",
               name: "teacher token distribution",
-              description: "같은 prefix에 대한 frozen target입니다.",
+              description: "같은 prefix에 대한 frozen target",
             },
             {
               symbol: "p_s",
               name: "student token distribution",
-              description: "Update할 현재 policy입니다.",
+              description: "Update 대상인 현재 policy",
             },
             {
               symbol: String.raw`d_{\pi_s}`,
               name: "student state distribution",
-              description: "현재 policy rollout이 만드는 prefix 분포입니다.",
+              description: "현재 policy rollout이 만드는 prefix 분포",
             },
           ]}
           assumptions={[
-            "Teacher와 student vocabulary가 같거나 explicit mapping이 있습니다.",
-            "Teacher scoring cost와 cache policy를 기록합니다.",
-            "Teacher 오류 slice에는 hard·verifier anchor가 필요합니다.",
+            "Teacher와 student의 vocabulary가 같거나 explicit mapping이 있다.",
+            "Teacher scoring cost와 cache policy를 기록한다.",
+            "Teacher가 틀리는 slice에는 hard·verifier anchor가 필요하다.",
           ]}
-          interpretation="Student가 A→X를 만들면 teacher도 A→X 뒤를 채점합니다. 고정 A→B→C만 반복하는 것과 달리 student가 실제로 낸 실수 뒤의 correction을 배웁니다."
+          interpretation="Student가 A→X를 만들면 teacher도 A→X 뒤를 채점한다. 고정 A→B→C만 되풀이할 때와 달리 student가 실제로 낸 실수 뒤의 correction을 배운다."
         />
         <div id="paper-gkd">
           <CitationBlock
@@ -215,23 +214,22 @@ export default function OnPolicyDistillationArticle() {
           >
             <p>
               <strong>문제:</strong> 고정 data와 student rollout 사이의 state
-              mismatch를 줄입니다.
+              mismatch를 줄이는 일
             </p>
             <p>
               <strong>기여:</strong> On/off-policy mixture에서 teacher
-              divergence를 줄이는 GKD를 제안합니다.
+              divergence를 줄이는 GKD를 제안했다.
             </p>
             <p>
-              <strong>전제:</strong> 논문의 model·task·sampling·divergence
-              조건입니다.
+              <strong>전제:</strong> 논문의 model·task·sampling·divergence 조건
             </p>
             <p>
               <strong>근거 범위:</strong> Language-model distillation
-              실험입니다.
+              실험
             </p>
             <p>
               <strong>말하지 않는 것:</strong> On-policy data가 teacher 오류나
-              reward hacking을 자동 제거하지 않습니다.
+              reward hacking을 저절로 없애 주지는 않는다.
             </p>
           </CitationBlock>
         </div>
@@ -242,22 +240,21 @@ export default function OnPolicyDistillationArticle() {
             03 · policy-space integration
           </p>
           <h2 className="mt-2 text-2xl font-bold">
-            Teacher는 prompt domain에서 고릅니다
+            Teacher는 prompt domain을 보고 고른다
           </h2>
         </header>
         <TeacherRoutingViz />
         <p>
-          Math·instruction·SWE teacher를 checkpoint 평균으로 합치면
-          representation 정렬을 가정하게 됩니다. Policy-space integration은
-          prompt domain k를 먼저 정하고 student rollout s에서 해당 frozen
-          teacher qk를 target으로 사용합니다.
+          Math·instruction·SWE teacher를 checkpoint 평균으로 합치려면
+          representation이 정렬돼 있다고 가정해야 한다. Policy-space
+          integration은 그 대신 prompt domain k를 먼저 정하고, student rollout
+          s에는 그 domain의 frozen teacher qk를 target으로 붙인다.
         </p>
         <ExplainedFormula
           question="Multi-teacher on-policy loss에서 domain mixture는 어디에 들어가는가?"
           idea={
             <>
-              Domain k를 target mixture ρ로 뽑고 해당 prompt에서 student
-              rollout을 만든 뒤 teacher k가 같은 prefix를 채점합니다.
+              Domain k를 target mixture ρ로 뽑아 그 prompt에서 student rollout을 만들면, teacher k가 같은 prefix를 채점한다.
             </>
           }
           formula={String.raw`L=\sum_k\rho_k\,\mathbb E_{s\sim d_{\pi_s}(\cdot\mid k)}D(q_k(\cdot\mid s)\Vert p_s(\cdot\mid s))`}
@@ -289,30 +286,30 @@ export default function OnPolicyDistillationArticle() {
             {
               symbol: "k",
               name: "domain index",
-              description: "Math·instruction·SWE 같은 specialist domain입니다.",
+              description: "Math·instruction·SWE 같은 specialist domain",
             },
             {
               symbol: String.raw`\rho_k`,
               name: "target domain weight",
-              description: "Training과 배포에서 원하는 domain 비율입니다.",
+              description: "Training과 배포에서 원하는 domain 비율",
             },
             {
               symbol: "q_k",
               name: "domain teacher",
-              description: "Domain k의 frozen token policy입니다.",
+              description: "Domain k의 frozen token policy",
             },
             {
               symbol: "p_s",
               name: "shared student",
-              description: "모든 domain capability를 담을 하나의 policy입니다.",
+              description: "모든 domain capability를 담을 하나의 policy",
             },
           ]}
           assumptions={[
-            "Prompt domain label과 routing rule을 고정합니다.",
-            "Teacher vocabulary·chat template 호환성을 확인합니다.",
-            "Worst-domain과 general capability regression을 별도 승인합니다.",
+            "Prompt domain label과 routing rule은 고정한다.",
+            "Teacher의 vocabulary와 chat template 호환성을 확인한다.",
+            "Worst-domain과 general capability regression은 따로 승인한다.",
           ]}
-          interpretation="좋은 평균 score만으로 승인하지 않습니다. 한 specialist를 통합하며 다른 domain이 무너지는지 worst-domain slice를 함께 봅니다."
+          interpretation="평균 score가 좋다는 것만으로는 승인하지 않는다. 한 specialist를 합치는 동안 다른 domain이 무너지지 않는지 worst-domain slice를 함께 본다."
         />
         <div id="paper-mopd">
           <CitationBlock
@@ -323,23 +320,23 @@ export default function OnPolicyDistillationArticle() {
           >
             <p>
               <strong>문제:</strong> Domain별 post-training capability를 한
-              student에 통합합니다.
+              student에 통합하는 일
             </p>
             <p>
               <strong>기여:</strong> Student rollout에서 specialist teacher를
-              route하는 policy-space 증류를 평가합니다.
+              route하는 policy-space 증류를 평가했다.
             </p>
             <p>
               <strong>전제:</strong> 논문의 teacher origin·domain·model·training
-              조건입니다.
+              조건
             </p>
             <p>
               <strong>근거 범위:</strong> 보고된 LLM capability-integration
-              실험입니다.
+              실험
             </p>
             <p>
               <strong>말하지 않는 것:</strong> 임의 checkpoint 조합이나 모든
-              domain의 무손실 통합 보장은 아닙니다.
+              domain의 무손실 통합을 보장하지는 않는다.
             </p>
           </CitationBlock>
         </div>
@@ -350,29 +347,29 @@ export default function OnPolicyDistillationArticle() {
             04 · Motif 3 case
           </p>
           <h2 className="mt-2 text-2xl font-bold">
-            Motif 3는 선택 token의 log-probability를 썼습니다
+            Motif 3는 선택 token의 log-probability를 썼다
           </h2>
         </header>
         <TeacherInterfaceViz />
         <p>
-          Motif 3의 MOPD는 general SFT student가 on-policy trajectory를
-          만듭니다. Prompt domain에 맞는 일곱 specialist 중 하나는 각 sampled
-          token에 scalar log probability를 줍니다.
+          Motif 3의 MOPD에서 on-policy trajectory를 만드는 것은 general SFT
+          student다. Prompt domain에 맞는 일곱 specialist 가운데 하나가 sample된
+          token마다 scalar log probability를 매긴다.
         </p>
         <p>
-          Generation policy와 update 직전 old policy의 차이는 ICE-POP
-          importance filter로 제한합니다. Environment reward와
-          reference-policy KL은 이 distillation objective에서 제외합니다.
+          Generation policy와 update 직전 old policy 사이의 차이는 ICE-POP
+          importance filter로 제한하고, environment reward와 reference-policy KL은
+          이 distillation objective에 넣지 않는다.
         </p>
         <p>
-          이는 앞 절의 full-vocabulary divergence를 구현하는 유일한 방법이
-          아닙니다. 같은 on-policy·multi-teacher 틀에서도 teacher interface는
-          full distribution, top-k logits, chosen-token scalar처럼 달라질 수
-          있습니다. Motif의 정확한 식과 7-teacher pipeline은{" "}
+          앞 절의 full-vocabulary divergence를 구현하는 길이 이것 하나는 아니다.
+          같은 on-policy·multi-teacher 틀에서도 teacher interface는 full
+          distribution, top-k logits, chosen-token scalar처럼 달라질 수 있다.
+          Motif의 정확한 식과 7-teacher pipeline은{" "}
           <Link className="text-primary hover:underline" to="/cs/ai/motif-3-architecture#post-training">
             Motif 3 구조 글
           </Link>
-          이 소유합니다.
+          에서 다룬다.
         </p>
         <div id="paper-motif3-mopd">
           <CitationBlock
@@ -381,11 +378,11 @@ export default function OnPolicyDistillationArticle() {
             type="paper"
             href="https://arxiv.org/abs/2608.09119"
           >
-            <p><strong>문제:</strong> RL·SFT로 만든 일곱 specialist capability를 general student에 통합합니다.</p>
-            <p><strong>기여:</strong> Student rollout의 sampled token에 대한 routed-teacher log probability와 ICE-POP filter를 사용합니다.</p>
-            <p><strong>전제:</strong> Motif 3의 same-origin teacher·domain routing·policy-version·tokenizer 조건입니다.</p>
-            <p><strong>근거 범위:</strong> 보고서의 구체적 MOPD implementation과 final model evaluation입니다.</p>
-            <p><strong>말하지 않는 것:</strong> Chosen-token scalar가 full-vocabulary KL보다 항상 좋거나 long-horizon credit assignment를 해결한다는 뜻은 아닙니다.</p>
+            <p><strong>문제:</strong> RL·SFT로 만든 일곱 specialist capability를 general student에 통합하는 일</p>
+            <p><strong>기여:</strong> Student rollout의 sampled token에 대한 routed-teacher log probability와 ICE-POP filter를 사용했다.</p>
+            <p><strong>전제:</strong> Motif 3의 same-origin teacher·domain routing·policy-version·tokenizer 조건</p>
+            <p><strong>근거 범위:</strong> 보고서의 구체적 MOPD implementation과 final model evaluation</p>
+            <p><strong>말하지 않는 것:</strong> Chosen-token scalar가 full-vocabulary KL보다 항상 좋거나 long-horizon credit assignment를 해결한다는 뜻은 아니다.</p>
           </CitationBlock>
         </div>
       </section>
@@ -395,20 +392,21 @@ export default function OnPolicyDistillationArticle() {
             05 · release gate
           </p>
           <h2 className="mt-2 text-2xl font-bold">
-            비용과 domain별 품질을 함께 봅니다
+            비용과 domain별 품질을 함께 본다
           </h2>
         </header>
+        <ShortExplainer spec={OP_RELEASE} />
         <p>
-          λ schedule, sampler, teacher revision, token divergence, rollout
-          quality, domain mixture, cost와 independent evaluation을 보존합니다.
-          같은 model 세대를 teacher로 반복하는 문제는{" "}
+          λ schedule과 sampler, teacher revision, token divergence, rollout
+          quality, domain mixture, cost, independent evaluation은 모두 남겨 둔다.
+          같은 model 세대를 teacher로 되풀이하는 문제는{" "}
           <a
             className="text-primary hover:underline"
             href="/cs/ai/self-distillation"
           >
             self-distillation
           </a>
-          에서 분리합니다.
+          에서 따로 다룬다.
         </p>
       </section>
       <DistillationMapReturn current="on-policy" />

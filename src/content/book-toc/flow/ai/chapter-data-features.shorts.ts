@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortExplainerSpec, ShortNode, ShortScene } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 장 흐름(4권 1부 1장). 1부 그림의 1장 칸 확대다: zoom.origin이 그 상자 가운데(222, 25)다.
@@ -31,7 +32,7 @@ export const DATA_FEATURES_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-data-features",
   tag: "1장 입력 만들기",
   question: "자료를 어떻게 넣나?",
-  scenes: [
+  scenes: ([
     {
       label: "한 행",
       title: "받은 표를 바로 모델에 넣지 않는다",
@@ -77,5 +78,5 @@ export const DATA_FEATURES_FLOW_SHORT: ShortExplainerSpec = {
       narration: "1,000명 가운데 양성이 50명일 때 모두 음성이라고 답하면 정확도는 95%다. 드문 양성을 찾는 비율인 recall은 0에 머문다.",
       mentions: ["드문 양성"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("data-features")),
 };

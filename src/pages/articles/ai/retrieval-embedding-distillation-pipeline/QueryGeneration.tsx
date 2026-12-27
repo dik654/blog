@@ -1,5 +1,6 @@
 import ShortExplainer from "@/components/viz/ShortExplainer";
 import { LABEL_GRAPH_SHORT } from "./viz/pipeline.shorts";
+import { RD_QUERY } from "./viz/sections.shorts";
 import { RETRIEVAL_SOURCE_LINKS } from "@/content/retrieval-embedding-distillation-pipeline";
 import { CitationBlock } from "@/components/ui/citation";
 
@@ -27,14 +28,15 @@ export default function QueryGeneration() {
       <h2 className="mb-6 text-2xl font-bold">
         쿼리 다양성
       </h2>
+      <ShortExplainer spec={RD_QUERY} />
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <p id="paper-synthetic-query-recipes" className="scroll-mt-24 leading-7">
-          E5-Mistral은 task taxonomy를 먼저 만든 뒤 query-document 예시를 합성합니다. Gecko는 LLM이 만든 query로 candidate passage를
-          검색한 뒤 같은 LLM으로 positive와 hard negative를 다시 표시합니다. Qwen3 Embedding도 다국어·다도메인 합성 데이터를 multi-stage
-          training에 사용합니다.
+          E5-Mistral은 task taxonomy를 먼저 만든 뒤 query-document 예시를 합성한다. Gecko는 LLM이 만든 query로 candidate passage를
+          검색한 뒤 같은 LLM으로 positive와 hard negative를 다시 표시한다. Qwen3 Embedding도 다국어·다도메인 합성 데이터를 multi-stage
+          training에 쓴다.
         </p>
         <p className="leading-7">
-          이 방식들을 참고하면 subset마다 단일 prompt를 고정하지 않고 task와 query 형태에 맞춰 합성 recipe를 바꾸게 됩니다.
+          이 방식들을 참고하면 subset마다 prompt 하나를 고정하지 않고 task와 query 형태에 맞춰 합성 recipe를 바꾸게 된다.
         </p>
 
         <div className="not-prose my-6 grid gap-3">
@@ -46,7 +48,7 @@ export default function QueryGeneration() {
               type="paper"
               href={RETRIEVAL_SOURCE_LINKS[key].href}
             >
-              합성 query와 retrieval embedding 학습의 공개 근거입니다. 논문마다 모델·데이터·평가가 달라 보고한 점수를 서로 옮겨 쓰지 않습니다.
+              합성 query와 retrieval embedding 학습의 공개 근거다. 논문마다 모델·데이터·평가가 달라 보고한 점수를 서로 옮겨 쓰지 않는다.
             </CitationBlock>
           ))}
         </div>
@@ -71,15 +73,15 @@ export default function QueryGeneration() {
           Answer position을 sampling 변수로
         </h3>
         <p className="leading-7">
-          장문 document에서 근거가 앞·중간·뒤 어디에 있는지 기록하고, 합성·선별
-          시 분포를 제어합니다. 최근 통제 연구는 balanced position으로 학습하면
+          장문 document에서는 근거가 앞·중간·뒤 어디에 있는지 기록하고, 합성·선별
+          때 분포를 조절한다. 최근 통제 연구는 balanced position으로 학습하면
           dense retriever의 positional sensitivity가 크게 줄 수 있음을 보였지만,
           architecture와 pretraining에서 생긴 경향까지 사라진다고 말하지는
-          않습니다. 따라서 위치 분포를{" "}
-          <strong>주요하고 조절 가능한 데이터 변수</strong>로 다루는 편이 안전합니다.
+          않는다. 따라서 위치 분포를{" "}
+          <strong>주요하고 조절 가능한 데이터 변수</strong>로 다루는 편이 안전하다.
         </p>
         <CitationBlock source={RETRIEVAL_SOURCE_LINKS.positionBias.label} citeKey={4} type="paper" href={RETRIEVAL_SOURCE_LINKS.positionBias.href}>
-          근거 위치를 앞·중간·뒤로 통제한 2026년 실험입니다. 균형 학습의 감소율은 논문의 여덟 모델과 position-aware benchmark 범위에 한정합니다.
+          근거 위치를 앞·중간·뒤로 통제한 2026년 실험이다. 균형 학습의 감소율은 논문의 여덟 모델과 position-aware benchmark 범위에 한정한다.
         </CitationBlock>
 
         <h3 id="paper-multi-positive" className="mt-6 mb-3 scroll-mt-24 text-xl font-semibold">
@@ -121,9 +123,9 @@ export default function QueryGeneration() {
         </div>
         <p className="leading-7">
           Multi-positive 라벨은 관련 문서를 negative로 잘못 쓰는 문제를
-          줄이지만, positive를 loss에서 어떻게 합칠지는 별도 선택입니다. 최신 비교
-          연구도 objective에 따라 민감도가 다름을 보고하므로 “positive가
-          많을수록 항상 좋다”로 일반화하지 않습니다.{" "}
+          줄이지만, positive를 loss에서 어떻게 합칠지는 따로 골라야 한다. 최신 비교
+          연구도 objective에 따라 민감도가 다르다고 보고하므로 “positive가
+          많을수록 항상 좋다”로 일반화하지는 않는다.{" "}
           <a
             href={RETRIEVAL_SOURCE_LINKS.multiPositive.href}
             target="_blank"

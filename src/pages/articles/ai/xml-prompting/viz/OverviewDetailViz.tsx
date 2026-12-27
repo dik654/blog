@@ -11,8 +11,8 @@ export default function OverviewDetailViz() {
   return (
     <VizFrame
       eyebrow="Format decision"
-      title="모델 이름이 아니라 최종 consumer와 검증 방식으로 format을 고릅니다"
-      description="XML은 여러 선택지 중 하나입니다. 구조가 필요 없는 요청이라면 태그를 늘리지 않는 편이 더 읽기 쉽습니다."
+      title="모델 이름이 아니라 최종 consumer와 검증 방식으로 format을 고른다"
+      description="XML은 여러 선택지 중 하나다. 구조가 필요 없는 요청이라면 태그를 늘리지 않는 편이 더 읽기 쉽다."
     >
       <div className="grid gap-7 sm:grid-cols-2">
         {formats.map(([format, fit, check], index) => (

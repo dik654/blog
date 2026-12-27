@@ -42,8 +42,7 @@ export function QueryTransformationLocator() {
             개념 · 첫 검색 이후
           </span>
           <p className="mt-3 max-w-3xl break-keep text-base font-bold leading-7">
-            첫 검색에서 답의 일부만 찾았다면 질문의 무엇을 바꾸고, 어떤 근거로
-            다시 검색을 멈춰야 할까요?
+            첫 검색에서 답의 일부만 찾았다면 질문의 무엇을 바꾸고, 어떤 근거로 다시 검색을 멈춰야 할까?
           </p>
         </div>
         <div className="border-l-2 border-primary/45 pl-3">
@@ -51,8 +50,7 @@ export function QueryTransformationLocator() {
             이 글이 넘기는 경계
           </p>
           <p className="mt-1 break-keep text-sm font-bold leading-6">
-            충분하다고 판정한 근거 ID와 반복 기록을 넘긴 뒤의 문맥 조립과 답변
-            평가는 다음 글이 맡습니다.
+            충분하다고 판정한 근거 ID와 반복 기록을 넘긴 뒤의 문맥 조립과 답변 평가는 다음 글 몫이다.
           </p>
         </div>
       </div>
@@ -89,9 +87,7 @@ export function QueryTransformationReturn() {
         전체 지도에 되돌려 놓기
       </p>
       <p className="mt-2 max-w-3xl break-keep text-base font-bold leading-7">
-        q-732는 원문 그대로 검색하지 않았습니다. 대화 맥락으로 대상을 복원하고,
-        두 하위 질문으로 나눈 뒤 d-17·d-04를 찾아 반복을 끝냈습니다. 다음 단계는
-        이 근거를 제한된 문맥 안에 조립하고 실제 답의 지지 여부를 평가합니다.
+        q-732는 원문 그대로 검색되지 않았다. 대화 맥락으로 대상을 복원해 두 하위 질문으로 나눴고, d-17·d-04를 찾아 반복을 끝냈다. 다음 단계는 이 근거를 제한된 문맥 안에 조립하고 실제 답의 지지 여부를 평가하는 일이다.
       </p>
       <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
         <Link

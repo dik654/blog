@@ -4,9 +4,9 @@ import { useScenes } from "./usePromptScenes";
 
 const FEW_SHOT_SCENES = ["예시 선택", "순서 교란", "비용 판정"] as const;
 const FEW_SHOT_NOTES = [
-  "현재 query와 경계를 설명할 demonstration 세 개를 context에 넣습니다.",
-  "같은 세 예시의 순서를 바꿔 prediction이 흔들리는지 확인합니다.",
-  "Weight는 그대로지만 example token은 모든 request에서 다시 처리됩니다.",
+  "지금 query와, 경계를 설명할 demonstration 세 개를 context에 넣는다.",
+  "같은 세 예시의 순서를 바꿔 prediction이 흔들리는지 본다.",
+  "Weight는 그대로인데 example token은 request마다 다시 처리된다.",
 ] as const;
 
 export function FewShotContextViz() {
@@ -27,9 +27,9 @@ export function FewShotContextViz() {
   return (
     <VizFrame
       eyebrow="Animated in-context learning"
-      title="예시는 weight가 아니라 이번 context 안의 조건을 바꾼다"
-      description="Demonstration을 고르고, 순서를 흔들고, 반복 token 비용까지 확인한 뒤 zero-shot·few-shot·fine-tuning 경계를 정합니다."
-      note="한 ordering의 향상만으로 task rule을 배웠다고 결론내리지 않습니다."
+      title="예시는 weight 대신 이번 context의 조건을 바꾼다"
+      description="Demonstration을 고르고 순서를 흔든 다음, 반복 token 비용까지 따져 zero-shot·few-shot·fine-tuning의 경계를 정한다."
+      note="한 ordering에서 좋아졌다고 task rule을 배웠다고 결론 내리지 않는다."
     >
       <div
         id={scenes.playbackId}

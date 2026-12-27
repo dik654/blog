@@ -7,10 +7,10 @@ import MobileStageFlow from "./MobileStageFlow";
 const SCENES = ["한 번만 크게 학습", "해상도 적응 10k", "증류로 계열 생성", "배포 예산에 맞춰 선택"] as const;
 
 const NOTES = [
-  "67억 파라미터 모델을 100만 스텝 학습합니다. 이 비용을 해상도마다 다시 치를 수는 없습니다.",
-  "넓은 크롭 512·768과 좁은 크롭 112~336을 섞어 1만 스텝만 더 돌립니다. 기준 역할은 7B가 맡습니다.",
-  "7B를 teacher로 두고 학생 모델을 100만 스텝 학습한 뒤 25만 스텝 동안 학습률을 낮춰 마무리합니다.",
-  "같은 표현을 준다는 뜻이 아닙니다. 과제별로 얼마나 따라잡는지는 각자 재야 합니다.",
+  "67억 파라미터 모델을 100만 스텝 학습한다. 이 비용을 해상도마다 다시 치를 수는 없다.",
+  "넓은 크롭 512·768과 좁은 크롭 112~336을 섞어 1만 스텝만 더 돌린다. 기준 역할은 7B가 맡는다.",
+  "7B를 teacher로 두고 학생 모델을 100만 스텝 학습한 뒤 25만 스텝 동안 학습률을 낮춰 마무리한다.",
+  "같은 표현을 준다는 뜻이 아니다. 과제별로 얼마나 따라잡는지는 각자 재야 한다.",
 ] as const;
 
 const MOBILE_STAGES = [
@@ -39,9 +39,9 @@ export default function DistillFamilyViz() {
   return (
     <VizFrame documentFlow
       eyebrow="사후 단계"
-      title="큰 모델 하나에서 배포 계열이 갈라집니다"
-      description="파라미터 수는 공개된 값이고 상자 너비는 비교를 위해 압축했습니다."
-      note="증류 계열의 과제별 성능 차이는 이 그림이 보여 주지 않습니다."
+      title="큰 모델 하나에서 갈라지는 배포 계열"
+      description="파라미터 수는 공개된 값이고 상자 너비는 비교를 위해 압축했다."
+      note="증류 계열의 과제별 성능 차이는 이 그림이 보여 주지 않는다."
       className="my-8 !block !h-auto !max-h-none !overflow-visible"
       canvasClassName="!h-auto !max-h-none !flex-none !overflow-visible"
     >
@@ -116,7 +116,7 @@ export default function DistillFamilyViz() {
 
             {step === 3 && (
               <text x={24} y={182} fontSize={9} fontWeight={700} fill={MUTED}>
-                같은 teacher에서 나왔지만 과제별 따라잡는 정도는 각각 다릅니다
+                같은 teacher에서 나왔지만 과제별 따라잡는 정도는 각각 다르다
               </text>
             )}
             {step === 2 && (

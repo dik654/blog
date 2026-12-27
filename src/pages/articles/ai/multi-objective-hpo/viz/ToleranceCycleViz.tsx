@@ -23,9 +23,9 @@ const EDGES: readonly (readonly [Id, Id])[] = [
 ];
 
 const SCENES = [
-  { label: "X와 Y", summary: "X가 Y보다 좋다", note: "둘째·셋째 축에서 X는 1씩 나쁘지만 허용폭 1 안이고, 첫째 축에서 2 좋아져 1을 넘습니다. 그래서 완화 규칙은 X가 Y보다 좋다고 판정합니다.", shown: 1 },
-  { label: "Y와 Z", summary: "Y가 Z보다 좋다", note: "같은 모양이 축만 바꿔 반복됩니다. Y는 첫째·셋째 축에서 1씩 나쁘고 둘째 축에서 2 좋아집니다.", shown: 2 },
-  { label: "Z와 X", summary: "Z가 X보다 좋다 → 순환", note: "Z는 셋째 축에서 2 좋아지고 나머지는 1씩만 나쁩니다. 화살표가 X→Y→Z→X로 한 바퀴 돌아 '가장 좋은 후보'가 없습니다. 이를 근거로 세 후보를 모두 지우면 안 됩니다.", shown: 3 },
+  { label: "X와 Y", summary: "X가 Y보다 좋다", note: "둘째·셋째 축에서 X가 1씩 나쁘지만 허용폭 1 안이고, 첫째 축에서는 2 좋아져 1을 넘는다. 그래서 완화 규칙은 X가 Y보다 좋다고 판정한다.", shown: 1 },
+  { label: "Y와 Z", summary: "Y가 Z보다 좋다", note: "같은 모양이 축만 바꿔 반복된다. Y는 첫째·셋째 축에서 1씩 나쁘고 둘째 축에서 2 좋아진다.", shown: 2 },
+  { label: "Z와 X", summary: "Z가 X보다 좋다 → 순환", note: "Z는 셋째 축에서 2 좋아지고 나머지는 1씩만 나쁘다. 화살표가 X→Y→Z→X로 한 바퀴 돌아 '가장 좋은 후보'가 없다. 이를 근거로 세 후보를 모두 지우면 안 된다.", shown: 3 },
 ] as const;
 
 function Arrow({ from, to, on, current }: { from: Id; to: Id; on: boolean; current: boolean }) {
@@ -55,8 +55,8 @@ export default function ToleranceCycleViz() {
   return (
     <SceneShell
       eyebrow="허용폭 1의 완화 규칙 (가정)"
-      title="작은 손해를 눈감아 주면 '더 좋다'가 X→Y→Z→X로 돕니다"
-      description="규칙: 모든 축에서 a ≤ b+1이고 적어도 한 축에서 a가 b보다 1을 초과해 작으면 'a가 b보다 좋다'. 세 축은 같은 단위이며 작을수록 좋습니다. 화살표는 '좋다' 방향입니다."
+      title="작은 손해를 눈감으면 X→Y→Z→X로 도는 '더 좋다'"
+      description="규칙: 모든 축에서 a ≤ b+1이고 적어도 한 축에서 a가 b보다 1을 초과해 작으면 'a가 b보다 좋다'. 세 축은 같은 단위이며 작을수록 좋다. 화살표는 '좋다' 방향이다."
       ariaLabel="허용폭을 넣은 비교에서 세 후보가 순환하는 과정"
       scenes={SCENES}
       render={(active) => {
@@ -109,7 +109,7 @@ export default function ToleranceCycleViz() {
                 })}
               </div>
               <p className="mt-3 text-xs leading-5 text-muted-foreground">
-                차이 −2는 1을 넘게 좋아진 축, +1은 허용폭 안의 손해입니다. 반대 방향({b}가 {a}보다 좋다)은 성립하지 않습니다. −2인 축에서 {b}가 2 나빠 허용폭 1을 넘기 때문입니다.
+                차이 −2는 1을 넘게 좋아진 축, +1은 허용폭 안의 손해다. 반대 방향({b}가 {a}보다 좋다)은 성립하지 않는데, −2인 축에서 {b}가 2 나빠 허용폭 1을 넘기 때문이다.
               </p>
             </div>
           </div>

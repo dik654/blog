@@ -37,10 +37,10 @@ const ROWS: readonly Row[] = [
 type Mode = "gap" | "purge" | "embargo" | "past";
 
 const SCENES: readonly { label: string; summary: string; mode: Mode; note: string }[] = [
-  { label: "Gap", summary: "E 제외 · C는 평가와 겹친 채 남음", mode: "gap", note: "Gap은 경계 바로 앞에 정한 간격을 두고 그 안의 행을 뺍니다. 하지만 일찍 시작해 정보 구간이 긴 C는 간격 밖에서 출발했으므로 평가 구간과 겹친 채 남습니다." },
-  { label: "Purge", summary: "겹치는 C 제외 · E는 겹치지 않음", mode: "purge", note: "Purge는 각 학습 행이 쓰는 정보 구간이 평가 구간과 실제로 겹치는지 봅니다. 겹치는 C를 빼고, 경계에 가까워도 겹치지 않는 E는 이 검사로는 빠지지 않습니다." },
-  { label: "Embargo", summary: "평가 직후 F 제외", mode: "embargo", note: "평가 뒤 기간도 학습 후보가 되는 설계를 가정했습니다. Embargo는 평가 직후 일정 구간을 후속 학습에서 빼서, 평가 구간과 가까워 남는 의존성을 다룹니다. 흐리게 둔 평가 앞쪽 행은 이 장면에서 다루지 않습니다." },
-  { label: "과거만 학습", summary: "평가 뒤 행이 후보가 아님", mode: "past", note: "과거만 학습하는 설계에서는 평가 뒤 행이 처음부터 학습 후보가 아닙니다. 같은 처방을 무조건 붙이기보다 어떤 정보가 공유되는지 먼저 확인합니다. 흐리게 둔 평가 앞쪽 행은 이 장면에서 다루지 않습니다." },
+  { label: "Gap", summary: "E 제외 · C는 평가와 겹친 채 남음", mode: "gap", note: "Gap은 경계 바로 앞에 정한 간격을 두고 그 안의 행을 뺀다. 하지만 일찍 시작해 정보 구간이 긴 C는 간격 밖에서 출발했기 때문에 평가 구간과 겹친 채 남는다." },
+  { label: "Purge", summary: "겹치는 C 제외 · E는 겹치지 않음", mode: "purge", note: "Purge는 학습 행마다 쓰는 정보 구간이 평가 구간과 실제로 겹치는지 본다. 겹치는 C는 빼고, 경계에 가까워도 겹치지 않는 E는 이 검사로 빠지지 않는다." },
+  { label: "Embargo", summary: "평가 직후 F 제외", mode: "embargo", note: "평가 뒤 기간도 학습 후보가 되는 설계를 가정했다. Embargo는 평가 직후 일정 구간을 후속 학습에서 빼서, 평가 구간과 가까워 남는 의존성을 다룬다. 흐리게 둔 평가 앞쪽 행은 이 장면에서 다루지 않는다." },
+  { label: "과거만 학습", summary: "평가 뒤 행이 후보가 아님", mode: "past", note: "과거만 학습하는 설계에서는 평가 뒤 행이 처음부터 학습 후보가 아니다. 같은 처방을 무조건 붙이기보다 어떤 정보가 공유되는지 먼저 확인한다. 흐리게 둔 평가 앞쪽 행은 이 장면에서 다루지 않는다." },
 ];
 
 function status(row: Row, mode: Mode): "keep" | "drop" | "absent" {
@@ -57,8 +57,8 @@ export default function GapPurgeEmbargoViz() {
   return (
     <SceneShell
       eyebrow="Gap · Purge · Embargo"
-      title="간격을 두는 검사와 겹침을 보는 검사는 다른 행을 지웁니다"
-      description="가로 막대 하나가 학습 후보 행이 쓰는 정보 구간이고, 파란 띠가 평가 구간입니다. 행의 위치와 길이, 각 구간의 폭은 모두 설명을 위한 가정입니다."
+      title="간격을 보는 검사와 겹침을 보는 검사는 서로 다른 행을 지운다"
+      description="가로 막대 하나가 학습 후보 행이 쓰는 정보 구간이고, 파란 띠가 평가 구간이다. 행의 위치와 길이, 각 구간의 폭은 모두 설명을 위한 가정이다."
       ariaLabel="gap, purge, embargo가 각각 어떤 학습 행을 제외하는지 비교"
       scenes={SCENES}
       render={(active) => {

@@ -20,9 +20,9 @@ interface SceneData {
 
 const SCENES: readonly SceneData[] = [
   {
-    label: "staging에 먼저 씁니다",
+    label: "staging에 먼저 쓴다",
     summary: "조회 경로는 kg-v42",
-    note: "추출 결과는 staging에 쓰고 schema 제약, 필수 provenance와 중복 키를 검사합니다. 이 동안 조회 경로는 계속 kg-v42를 봅니다.",
+    note: "추출 결과는 staging에 쓰고 schema 제약, 필수 provenance, 중복 키를 검사한다. 그동안 조회 경로는 계속 kg-v42를 본다.",
     pointer: "v42",
     staging: "새 배치 · 검사 중",
     stagingTone: "work",
@@ -31,7 +31,7 @@ const SCENES: readonly SceneData[] = [
   {
     label: "검사에 실패한 항목이 있으면",
     summary: "실패 항목은 staging에 남음",
-    note: "검사를 통과하지 못한 항목은 staging에 남고 조회 경로는 바뀌지 않습니다. 실패한 배치가 현재 서비스 그래프에 섞이는 범위를 줄이는 것이 목적입니다.",
+    note: "검사를 통과하지 못한 항목은 staging에 남고 조회 경로는 그대로다. 실패한 배치가 서비스 그래프에 섞이는 범위를 줄이려는 것이다.",
     pointer: "v42",
     staging: "실패 항목 격리",
     stagingTone: "fail",
@@ -40,7 +40,7 @@ const SCENES: readonly SceneData[] = [
   {
     label: "같은 입력을 다시 처리하면",
     summary: "node 5 · edge 4 그대로",
-    note: "같은 입력을 다시 처리했을 때 node와 edge 수가 늘지 않는지도 확인합니다. source_id를 포함한 edge_key가 실행마다 같으면 MERGE가 기존 edge를 재사용합니다.",
+    note: "같은 입력을 다시 처리해도 node와 edge 수가 늘지 않는지 확인한다. source_id를 넣은 edge_key가 실행마다 같으면 MERGE가 기존 edge를 다시 쓴다.",
     pointer: "v42",
     staging: "재처리 검사",
     stagingTone: "work",
@@ -49,7 +49,7 @@ const SCENES: readonly SceneData[] = [
   {
     label: "검증이 끝난 버전으로 전환",
     summary: "조회 경로 → kg-v43",
-    note: "검증된 node 5개와 edge 4개만 kg-v43에 기록하고 조회 경로를 전환합니다. 이 원자적 전환을 transaction, 별도 database, snapshot, alias, version pointer 가운데 무엇이 보장하는지는 구현마다 확인해야 합니다.",
+    note: "검증된 node 5개와 edge 4개만 kg-v43에 기록하고 조회 경로를 옮긴다. 이 원자적 전환을 transaction, 별도 database, snapshot, alias, version pointer 가운데 무엇이 보장하는지는 구현마다 확인해야 한다.",
     pointer: "v43",
     staging: "검증된 node 5 · edge 4 · 조회 대상",
     stagingTone: "live",
@@ -77,9 +77,9 @@ export default function VersionSwitchViz() {
   return (
     <KgSceneShell
       eyebrow="검증 · 버전 전환 · 설명용 사례"
-      title="새 결과는 staging에서 검사하고, 통과한 뒤에만 조회 경로를 옮깁니다"
-      description="위 칸은 기존 공개 버전 kg-v42, 아래 칸은 새 배치가 쓰이는 staging(전환 뒤 kg-v43)입니다. ‘← 조회 경로’ 표시가 붙은 쪽을 서비스가 조회합니다."
-      note="kg-v42·kg-v43과 node·edge 수는 설명용 가정입니다. 이 전환은 이해를 위한 안전한 패턴이며 모든 graph DB가 제공하는 자동 기능이 아닙니다."
+      title="새 결과는 staging에서 검사하고, 통과한 뒤에만 조회 경로를 옮긴다"
+      description="위 칸은 기존 공개 버전 kg-v42, 아래 칸은 새 배치를 쓰는 staging(전환 뒤 kg-v43)이다. ‘← 조회 경로’가 붙은 쪽을 서비스가 조회한다."
+      note="kg-v42·kg-v43과 node·edge 수는 설명용 가정이다. 이해를 돕는 안전한 패턴이며 모든 graph DB가 알아서 해 주는 기능은 아니다."
       ariaLabel="staging 검사와 조회 경로 전환 네 장면"
       scenes={SCENES}
       render={(index) => {
@@ -113,7 +113,7 @@ export default function VersionSwitchViz() {
                   <p className="border-l-2 pl-2 font-semibold" style={{ borderColor: TONE.fail }}>예: source_id가 빠진 edge 하나 (가정)</p>
                   <p className="text-muted-foreground">→ staging에 남김 · 공개 버전에 섞지 않음</p>
                   <p className="text-muted-foreground">→ 조회 경로 변경 없음</p>
-                  <p className="text-muted-foreground">이 사례의 edge 4개는 이 검사를 통과했다고 가정합니다.</p>
+                  <p className="text-muted-foreground">이 사례의 edge 4개는 이 검사를 통과했다고 가정한다.</p>
                 </div>
               )}
               {scene.detail === "rerun" && (

@@ -52,9 +52,9 @@ export const PRUNING_LEARNING_NODES: readonly PruningLearningNode[] = [
     form: "explanation",
     parentHref: "/cs/ai/pruning#removal-unit",
     parentLabel: "가지치기 기초 · 제거 단위",
-    question: "개별 weight를 자유롭게 지우면 저장량과 실행 비용은 어떻게 달라질까요?",
+    question: "개별 weight를 마음대로 지우면 저장량과 실행 비용은 어떻게 달라질까?",
     closure:
-      "개별 weight 제거는 mask 선택의 자유도가 크지만 남은 위치를 기록해야 하므로, value와 index를 함께 센 저장 임계점과 sparse kernel을 따로 확인해야 합니다.",
+      "개별 weight 제거는 mask를 고를 자유가 크지만 남은 위치를 적어야 하니, value와 index를 함께 센 저장 임계점과 sparse kernel을 따로 확인해야 한다.",
   },
   {
     id: "structured",
@@ -66,9 +66,9 @@ export const PRUNING_LEARNING_NODES: readonly PruningLearningNode[] = [
     form: "explanation",
     parentHref: "/cs/ai/pruning#removal-unit",
     parentLabel: "가지치기 기초 · 제거 단위",
-    question: "Channel 축소와 N:M sparsity는 계산 모양을 어떻게 다르게 바꿀까요?",
+    question: "Channel 축소와 N:M sparsity는 계산 모양을 어떻게 다르게 바꿀까?",
     closure:
-      "Channel pruning은 연결된 tensor dimension을 함께 줄여 더 작은 dense graph를 만들고, N:M은 shape를 유지한 채 모든 local group의 pattern을 제한합니다.",
+      "Channel pruning은 연결된 tensor dimension을 함께 줄여 더 작은 dense graph를 만들고, N:M은 shape를 둔 채 모든 local group의 pattern을 제한한다.",
   },
   {
     id: "one-shot",
@@ -80,9 +80,9 @@ export const PRUNING_LEARNING_NODES: readonly PruningLearningNode[] = [
     form: "explanation",
     parentHref: "/cs/ai/pruning#mask-shape",
     parentLabel: "가지치기 기초 · mask 적용",
-    question: "전체 재학습 없이 작은 prompt 표본으로 어떤 weight를 남길 수 있을까요?",
+    question: "전체를 다시 학습하지 않고 작은 prompt 표본만으로 어떤 weight를 남길 수 있을까?",
     closure:
-      "One-shot LLM pruning은 calibration prompt가 만든 layer input으로 중요도나 복원 오차를 계산하므로, 표본 범위와 method 경계를 함께 고정해야 합니다.",
+      "One-shot LLM pruning은 calibration prompt가 만든 layer input으로 중요도나 복원 오차를 계산하니, 표본 범위와 method 경계를 함께 고정해야 한다.",
   },
   {
     id: "recovery-deployment",
@@ -94,9 +94,9 @@ export const PRUNING_LEARNING_NODES: readonly PruningLearningNode[] = [
     form: "decision",
     parentHref: "/cs/ai/pruning#handoff",
     parentLabel: "가지치기 기초 · 실행 계약",
-    question: "정한 mask를 지키면서 품질을 회복하고 실제 runtime 이득까지 어떻게 확인할까요?",
+    question: "정한 mask를 지키며 품질을 되찾고, 실제 runtime 이득까지 어떻게 확인할까?",
     closure:
-      "배포 후보는 recovery 중 weight와 optimizer state의 mask 불변식을 지키고, 대상 engine에서 실제 선택된 sparse tactic과 품질·메모리·지연시간을 함께 통과해야 합니다.",
+      "배포 후보는 recovery 동안 weight와 optimizer state의 mask 불변식을 지켜야 하고, 대상 engine에서 실제 선택된 sparse tactic과 품질·메모리·지연시간 기준도 함께 넘어야 한다.",
     anchors: [
       { href: "/cs/ai/pruning#mask-shape", label: "mask·density 계산" },
       { href: "/cs/ai/unstructured-pruning#storage-break-even", label: "value·index 저장 임계점" },

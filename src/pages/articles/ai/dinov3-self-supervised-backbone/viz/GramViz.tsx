@@ -7,10 +7,10 @@ import MobileStageFlow from "./MobileStageFlow";
 const SCENES = ["패치 특징 정규화", "각자 유사도 행렬", "두 행렬의 차이", "회전에는 반응하지 않음"] as const;
 
 const NOTES = [
-  "student와 Gram teacher의 패치 특징을 각각 길이 1로 맞춥니다. 이후 내적이 코사인 유사도가 됩니다.",
-  "패치가 P개면 P×P 행렬이 하나씩 나옵니다. 값이 아니라 이 행렬이 비교 대상입니다.",
-  "성분별 차이를 제곱해 더합니다. 구현은 원소 수로 나눈 평균제곱오차를 씁니다.",
-  "표현 전체를 회전시켜도 패치 쌍의 각도는 그대로라 손실이 변하지 않습니다. 학습은 계속 움직일 수 있습니다.",
+  "student와 Gram teacher의 패치 특징을 각각 길이 1로 맞춘다. 이후 내적이 코사인 유사도가 된다.",
+  "패치가 P개면 P×P 행렬이 하나씩 나온다. 비교 대상은 값이 아니라 이 행렬이다.",
+  "성분별 차이를 제곱해 더한다. 구현은 원소 수로 나눈 평균제곱오차를 쓴다.",
+  "표현 전체를 회전시켜도 패치 쌍의 각도는 그대로라 손실이 변하지 않는다. 학습은 계속 움직일 수 있다.",
 ] as const;
 
 const MOBILE_STAGES = [
@@ -36,9 +36,9 @@ export default function GramViz() {
   return (
     <VizFrame documentFlow
       eyebrow="Gram anchoring"
-      title="관계 행렬만 맞추고 값은 놓아둡니다"
-      description="패치 6개로 줄인 그림입니다. 실제로는 이미지 한 장의 패치 수만큼 한 변이 늘어납니다."
-      note="행렬 값은 설명을 위한 예시이며 실제 체크포인트의 측정값이 아닙니다."
+      title="관계 행렬만 맞추고 값은 놓아두기"
+      description="패치 6개로 줄인 그림이다. 실제로는 이미지 한 장의 패치 수만큼 한 변이 늘어난다."
+      note="행렬 값은 설명을 위한 예시이며 실제 체크포인트의 측정값이 아니다."
       className="my-8 !block !h-auto !max-h-none !overflow-visible"
       canvasClassName="!h-auto !max-h-none !flex-none !overflow-visible"
     >
@@ -73,7 +73,7 @@ export default function GramViz() {
                   </g>
                 ))}
                 <text x={24} y={168} fontSize={9} fill={MUTED}>
-                  크기 차이를 없애면 내적이 곧 코사인 유사도입니다
+                  크기 차이를 없애면 내적이 곧 코사인 유사도다
                 </text>
               </g>
             )}

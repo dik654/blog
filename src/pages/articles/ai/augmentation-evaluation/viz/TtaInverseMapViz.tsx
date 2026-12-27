@@ -30,22 +30,22 @@ const SCENES = [
   {
     label: "원본 view",
     summary: "물체 칸 2–3 → mask 칸 2–3",
-    note: "첫 view는 원본 그대로입니다. Model이 낸 mask(물체 칸을 1로 칠한 output)는 원래 칸 2–3에 있습니다.",
+    note: "첫 view는 원본 그대로다. Model이 낸 mask(물체 칸을 1로 칠한 output)가 원래 칸 2–3에 놓인다.",
   },
   {
     label: "좌우 flip view",
     summary: "같은 물체가 칸 6–7에 보임",
-    note: "둘째 view는 좌우로 뒤집은 이미지라 model의 mask도 이 view 좌표인 칸 6–7에 찍힙니다. 맞는 답이지만 원본 좌표가 아닙니다.",
+    note: "둘째 view는 좌우로 뒤집은 이미지라서 model의 mask도 이 view의 좌표인 칸 6–7에 찍힌다. 답은 맞지만 원본 좌표가 아니다.",
   },
   {
     label: "그대로 평균하면",
     summary: "(1+0)/2 = 0.5가 네 칸에",
-    note: "칸 번호끼리 바로 평균하면 칸 2–3과 6–7이 모두 0.5입니다. 물체 하나가 두 군데에 반쯤 있는 output이 됩니다.",
+    note: "칸 번호끼리 곧바로 평균하면 칸 2–3과 6–7이 모두 0.5가 된다. 물체 하나가 두 군데에 반씩 있는 output이다.",
   },
   {
     label: "T⁻¹로 되돌린 뒤 평균",
     summary: "(1+1)/2 = 1.0이 칸 2–3에만",
-    note: "flip view의 mask를 다시 뒤집어(inverse map) 원래 좌표로 옮긴 뒤 평균하면 칸 2–3만 1.0입니다. 좌표가 없는 classification probability는 역변환이 없을 수 있습니다.",
+    note: "flip view의 mask를 다시 뒤집어(inverse map) 원래 좌표로 옮긴 뒤 평균하면 칸 2–3만 1.0이 된다. 좌표가 없는 classification probability는 역변환이 없을 수 있다.",
   },
 ] as const;
 
@@ -69,8 +69,8 @@ export default function TtaInverseMapViz() {
   return (
     <SceneShell
       eyebrow="TTA output 정렬"
-      title="flip view의 mask는 원래 칸으로 되돌린 뒤 더합니다"
-      description="한 줄 8칸짜리 이미지와 원본·좌우 flip 두 view를 가정한 그림입니다(본문 사례는 네 view). 칸 숫자는 mask 값이며, model이 두 view에서 모두 정확하다고 가정했습니다."
+      title="flip view의 mask는 원래 칸으로 되돌린 뒤 더한다"
+      description="한 줄 8칸짜리 이미지와 원본·좌우 flip 두 view를 가정한 그림이다(본문 사례는 네 view). 칸의 숫자는 mask 값이며, model이 두 view에서 모두 정확하다고 가정했다."
       ariaLabel="원본과 flip view의 segmentation mask를 그대로 평균할 때와 역변환 후 평균할 때 비교"
       scenes={SCENES}
       render={(active) => {

@@ -90,24 +90,24 @@ const SOURCE_GROUPS = [
 
 export function SupConBatchViz() {
   const labels = [
-    "원본 세 개에 class label이 붙어 있습니다",
-    "각 원본에서 view를 두 개씩 만듭니다",
-    "원본 label을 두 view에 그대로 복사합니다",
-    "A₁은 같은 label view 세 개를 찾습니다",
+    "원본 세 개에 class label이 붙어 있다",
+    "원본마다 view를 두 개씩 만든다",
+    "원본 label을 두 view에 그대로 복사한다",
+    "A₁은 같은 label의 view 세 개를 찾는다",
   ] as const;
   const notes = [
-    "설명용 batch에는 신발 사진 A·B와 가방 사진 C가 있습니다. 원본 수 N은 3입니다.",
-    "독립 augmentation을 두 번 적용하므로 encoder 입력은 A₁·A₂·B₁·B₂·C₁·C₂, 모두 6개입니다.",
-    "A와 B에서 나온 네 view는 신발 label을, C에서 나온 두 view는 가방 label을 가집니다.",
-    "Anchor A₁을 빼면 같은 원본 A₂와 같은 class의 다른 원본 B₁·B₂가 positive가 됩니다.",
+    "설명용 batch에는 신발 사진 A·B와 가방 사진 C가 있어 원본 수 N이 3이다.",
+    "augmentation을 따로 두 번 적용하니 encoder 입력은 A₁·A₂·B₁·B₂·C₁·C₂, 모두 6개다.",
+    "A와 B에서 나온 네 view는 신발 label을, C에서 나온 두 view는 가방 label을 갖는다.",
+    "Anchor A₁을 빼면 같은 원본의 A₂와, 원본은 달라도 class가 같은 B₁·B₂가 positive가 된다.",
   ] as const;
 
   return (
     <Scene
       id="supcon-batch"
       eyebrow="Multiview batch"
-      title="원본 3개가 label을 유지한 view 6개로 펼쳐집니다"
-      description="원본·view·label을 한 줄씩 따라가면 여러 positive가 생기는 위치가 보입니다."
+      title="원본 3개가 label을 지닌 view 6개로 펼쳐진다"
+      description="원본·view·label을 한 줄씩 따라가면 positive가 여러 개 생기는 위치가 보인다."
       labels={labels}
       notes={notes}
     >
@@ -150,24 +150,24 @@ export function SupConBatchViz() {
 
 export function PositiveMaskViz() {
   const labels = [
-    "A₁과 여섯 view의 label을 나란히 놓습니다",
-    "자기 자신 A₁은 후보에서 지웁니다",
-    "남은 칸에서 신발 label 세 개를 표시합니다",
-    "다른 label 두 개는 denominator의 negative가 됩니다",
+    "A₁과 여섯 view의 label을 나란히 놓는다",
+    "자기 자신인 A₁은 후보에서 지운다",
+    "남은 칸에서 신발 label 세 개를 표시한다",
+    "다른 label 두 개는 denominator의 negative가 된다",
   ] as const;
   const notes = [
-    "Anchor A₁의 label은 신발입니다. 아직 관계를 결정하지 않고 label만 비교합니다.",
-    "논문의 A(i)=I\\{i} 규칙에 따라 diagonal인 A₁ 칸은 분모와 positive set 양쪽에서 빠집니다.",
-    "A₂·B₁·B₂가 P(A₁)입니다. 같은 원본의 다른 view와 다른 원본의 same-label view가 함께 들어갑니다.",
-    "C₁·C₂는 P(A₁)에는 없지만 공통 분모에는 남습니다. 따라서 후보 5개는 positive 3개와 negative 2개입니다.",
+    "Anchor A₁의 label은 신발이다. 아직 관계를 정하지 않고 label만 견준다.",
+    "논문의 A(i)=I\\{i} 규칙에 따라 diagonal인 A₁ 칸은 분모와 positive set 양쪽에서 빠진다.",
+    "A₂·B₁·B₂가 P(A₁)이며, 같은 원본의 다른 view와 다른 원본의 same-label view가 함께 들어간다.",
+    "C₁·C₂는 P(A₁)에 없어도 공통 분모에는 남으므로, 후보 5개는 positive 3개와 negative 2개로 나뉜다.",
   ] as const;
 
   return (
     <Scene
       id="supcon-positive-mask"
       eyebrow="Positive mask"
-      title="Self를 지운 뒤 same-label 칸만 P(A₁)에 넣습니다"
-      description="하나의 anchor 행에서 self·positive·negative mask가 만들어지는 순서입니다."
+      title="Self를 지운 뒤 same-label 칸만 P(A₁)에 넣는다"
+      description="anchor 한 행에서 self·positive·negative mask가 만들어지는 순서다."
       labels={labels}
       notes={notes}
     >
@@ -217,16 +217,16 @@ export function PositiveMaskViz() {
 
 export function MultiPositiveLossViz() {
   const labels = [
-    "다섯 지수 점수를 더해 Z=16을 만듭니다",
-    "각 점수를 Z로 나눠 후보 확률을 만듭니다",
-    "Positive 세 개에 negative log를 적용합니다",
-    "세 loss를 더하고 3으로 나눕니다",
+    "다섯 지수 점수를 더해 Z=16을 만든다",
+    "점수마다 Z로 나눠 후보 확률을 만든다",
+    "Positive 세 개에 negative log를 적용한다",
+    "세 loss를 더하고 3으로 나눈다",
   ] as const;
   const notes = [
-    "지수 점수 8·4·2·1·1은 설명용 가정입니다. Positive와 negative를 모두 포함한 공통 분모가 16입니다.",
-    "후보 확률은 0.5·0.25·0.125·0.0625·0.0625이며 모두 더하면 1입니다.",
-    "P(A₁)의 세 확률만 채점합니다. 각각의 negative log는 약 0.693·1.386·2.079입니다.",
-    "Positive별 loss 합 4.158을 positive 수 3으로 나누면 anchor loss는 약 1.386입니다.",
+    "지수 점수 8·4·2·1·1은 설명용 가정이다. Positive와 negative를 모두 담은 공통 분모가 16이다.",
+    "후보 확률은 0.5·0.25·0.125·0.0625·0.0625이고, 모두 더하면 1이다.",
+    "P(A₁)의 세 확률만 채점하며, 그 negative log는 차례로 약 0.693·1.386·2.079다.",
+    "Positive별 loss의 합 4.158을 positive 수 3으로 나누면 anchor loss는 약 1.386이다.",
   ] as const;
   const lossById: Record<string, string> = {
     "A₂": "0.693",
@@ -238,8 +238,8 @@ export function MultiPositiveLossViz() {
     <Scene
       id="supcon-multi-positive-loss"
       eyebrow="Equation 2"
-      title="공통 분모 하나에서 positive loss 세 개를 따로 계산합니다"
-      description="지수 점수→확률→negative log→positive 평균을 같은 다섯 후보로 계산합니다."
+      title="공통 분모 하나에서 positive loss 세 개를 따로 계산한다"
+      description="같은 다섯 후보로 지수 점수→확률→negative log→positive 평균을 계산한다."
       labels={labels}
       notes={notes}
     >
@@ -307,24 +307,24 @@ function WeightRow({
 
 export function LogPlacementViz() {
   const labels = [
-    "두 식에 같은 세 positive 확률을 넣습니다",
-    "Log 밖 평균은 세 positive를 같은 비중으로 봅니다",
-    "Log 안 합은 가까운 positive에 더 큰 비중을 둡니다",
-    "Loss 숫자가 작다는 이유만으로 식을 고르지 않습니다",
+    "두 식에 같은 positive 확률 세 개를 넣는다",
+    "Log 밖 평균은 세 positive를 같은 비중으로 본다",
+    "Log 안 합은 가까운 positive에 더 큰 비중을 둔다",
+    "Loss 숫자가 작다고 식을 고르지 않는다",
   ] as const;
   const notes = [
-    "두 식 모두 P(A₁)={A₂,B₁,B₂}와 같은 denominator를 씁니다. 차이는 positive 합과 log의 순서입니다.",
-    "논문 식 (2)의 gradient target은 각 positive에 1/3입니다. 현재 similarity와 관계없이 세 positive가 같은 target mass를 받습니다.",
-    "논문 식 (3)의 target은 positive 지수 점수 비율인 8/14·4/14·2/14입니다. 이미 가까운 A₂가 가장 큰 몫을 받습니다.",
-    "이 사례의 loss는 1.386과 1.232로 다르지만 서로 다른 objective의 절대값만 비교할 수는 없습니다. 논문은 gradient 분석과 고정된 실험 조건의 결과로 식 (2)를 선택했습니다.",
+    "두 식 모두 P(A₁)={A₂,B₁,B₂}와 같은 denominator를 쓰며, 차이는 positive 합과 log의 순서뿐이다.",
+    "논문 식 (2)의 gradient target은 positive마다 1/3이다. 지금 similarity와 상관없이 세 positive가 같은 target mass를 받는다.",
+    "논문 식 (3)의 target은 positive 지수 점수의 비율인 8/14·4/14·2/14라서, 이미 가까운 A₂가 가장 큰 몫을 가져간다.",
+    "이 사례의 loss는 1.386과 1.232로 다르지만, objective가 다르면 절대값만 견줄 수 없다. 논문은 gradient 분석과 고정된 실험 조건의 결과를 근거로 식 (2)를 골랐다.",
   ] as const;
 
   return (
     <Scene
       id="supcon-log-placement"
       eyebrow="Equation 2 vs 3"
-      title="Positive 합을 log 밖에 둘지 안에 둘지가 gradient를 바꿉니다"
-      description="괄호 하나를 옮기면 hard positive가 받는 target weight가 달라집니다."
+      title="Positive 합을 log 밖에 두느냐 안에 두느냐가 gradient를 바꾼다"
+      description="괄호 하나를 옮기면 hard positive가 받는 target weight가 달라진다."
       labels={labels}
       notes={notes}
     >

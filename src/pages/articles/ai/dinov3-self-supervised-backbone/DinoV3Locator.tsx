@@ -36,11 +36,11 @@ export default function DinoV3Locator() {
         <div>
           <span className="border border-primary/40 px-2 py-1 text-[10px] font-bold text-primary">개념</span>
           <p className="mt-3 max-w-3xl break-keep text-base font-bold leading-7">
-            라벨이 없을 때 무엇을 정답으로 삼고, 오래 학습해도 패치 관계를 어떻게 지킵니까?
+            라벨이 없을 때 무엇을 정답으로 삼고, 오래 학습해도 패치 관계를 어떻게 지킬까?
           </p>
           <p className="mt-1 max-w-3xl text-xs leading-6 text-muted-foreground">
             한 이미지의 크롭이 teacher와 student를 지나 손실이 되는 경로와, 100만 스텝 뒤 Gram 규제가 붙는
-            경로를 차례로 추적합니다.
+            경로를 차례로 추적한다.
           </p>
         </div>
         <div className="border-l-2 border-primary/45 pl-3">
@@ -83,11 +83,11 @@ export function DinoV3MapReturn() {
     <aside className="not-prose my-8 border-y border-border py-5" aria-label="확인한 사실을 이미지 표현 지도에 되돌려 놓기">
       <p className="text-[10px] font-bold text-primary">부모 지도에 되돌려 놓기</p>
       <p className="mt-2 max-w-3xl break-keep text-base font-bold leading-7">
-        ViT의 patch token은 이미지 전체를 맞히는 목표만으로는 자리별 관계를 오래 보존하지 못할 수 있습니다.
+        ViT의 patch token은 이미지 전체를 맞히는 목표만으로는 자리별 관계를 오래 보존하지 못할 수 있다.
       </p>
       <p className="mt-2 max-w-3xl text-xs leading-6 text-muted-foreground">
         DINOv3는 EMA teacher로 이미지·패치 목표를 만들고, 긴 학습에서 흐려진 패치 관계는 이른 teacher의 Gram
-        행렬을 기준으로 다시 붙잡습니다. 이 메커니즘을 이해한 뒤 실제 백본 선택은 별도 실측으로 판단합니다.
+        행렬을 기준으로 다시 붙잡는다. 이 메커니즘을 이해한 뒤에도 실제 백본 선택은 별도 실측으로 판단한다.
       </p>
       <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold">
         <Link to="/cs/ai/vision-transformer#architecture" className="min-h-11 border-b border-border py-3 hover:border-primary hover:text-primary">

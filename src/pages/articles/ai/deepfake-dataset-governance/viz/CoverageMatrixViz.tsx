@@ -8,10 +8,10 @@ const CODECS = ["원본", "JPEG q70", "social codec"] as const;
 const SCENES = ["조건별 파일 수 확인", "Source group 중복 제거", "Z·social 칸을 추적", "빈칸의 주장 중지"] as const;
 
 const NOTES = [
-  "256 px로 고정한 표입니다. 파일 수는 X 행 240·228·204, Y 행 132·120·0, Z 행 72·66·60입니다.",
-  "각 파일을 source group으로 되돌려 중복을 없애면 독립 원본 수는 X 40·38·34, Y 22·20·0, Z 12·11·10입니다.",
-  `Generator-Z·social codec의 파일 60개는 독립 원본 10개에서 왔습니다. Group 042-C의 ${GROUP_042_SOCIAL_FILES.length}개 crop도 그중 근거 1개입니다.`,
-  "Generator-Y·social codec 칸은 파일과 독립 원본이 모두 0입니다. 다른 칸의 자료로 이 조건의 성능을 주장하지 않습니다.",
+  "256 px로 고정한 표다. 파일 수는 X 행 240·228·204, Y 행 132·120·0, Z 행 72·66·60이다.",
+  "각 파일을 source group으로 되돌려 중복을 없애면 독립 원본 수는 X 40·38·34, Y 22·20·0, Z 12·11·10이다.",
+  `Generator-Z·social codec의 파일 60개는 독립 원본 10개에서 왔다. Group 042-C의 ${GROUP_042_SOCIAL_FILES.length}개 crop도 그중 근거 1개일 뿐이다.`,
+  "Generator-Y·social codec 칸은 파일과 독립 원본이 모두 0이다. 다른 칸의 자료로 이 조건의 성능을 주장하지 않는다.",
 ] as const;
 
 const STAGES = [
@@ -32,9 +32,9 @@ export default function CoverageMatrixViz() {
     <DeepfakeStageViz
       id="deepfake-coverage-matrix"
       eyebrow="조건별 근거"
-      title="같은 표에서 파일 수와 독립 원본 수를 나눠 봅니다"
-      description="행은 generator, 열은 codec이며 해상도는 256 px로 고정한 설명용 slice입니다."
-      note="모든 개수는 집계 방법을 설명하기 위한 가정입니다."
+      title="같은 표에서 파일 수와 독립 원본 수를 나눠 보기"
+      description="행은 generator, 열은 codec이며 해상도는 256 px로 고정한 설명용 slice다."
+      note="모든 개수는 집계 방법을 설명하기 위한 가정이다."
       scenes={SCENES}
       controlLabels={STAGES.map((stage) => stage.title)}
       notes={NOTES}

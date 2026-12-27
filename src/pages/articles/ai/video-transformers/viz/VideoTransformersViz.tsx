@@ -145,11 +145,11 @@ export function VideoTransformerOverviewViz() {
     "두 절감 축을 서로 다른 단계로 구분",
   ] as const;
   const notes = [
-    "앞 글과 같은 입력을 씁니다. 30 fps 원본에서 source frame을 두 칸마다 골라 0부터 30까지 16장을 읽으므로 첫 장과 마지막 장 사이는 1초입니다.",
-    "인접한 model-input frame 두 장과 같은 16×16 공간을 묶습니다. 시간축 8개, 공간축 14×14개이므로 1,568개 tubelet token이 생깁니다.",
-    "Joint attention은 1,568개 전체를 직접 비교합니다. TimeSformer의 divided block은 같은 공간 위치의 시간 관계를 먼저 읽고 같은 시간의 공간 관계를 읽습니다.",
-    "VideoMAE의 tube mask는 공간 mask 하나를 만든 뒤 8개 시간 위치에 그대로 반복합니다. Masking은 연결 그래프가 아니라 encoder에 들어가는 token 집합을 바꿉니다.",
-    "Divided attention은 interaction을 나누고 VideoMAE masking은 pretraining encoder input을 줄입니다. 두 방법은 같은 비용을 줄이는 대체 표현이 아닙니다.",
+    "앞 글과 같은 입력을 쓴다. 30 fps 원본에서 source frame을 두 칸마다 골라 0부터 30까지 16장을 읽으므로 첫 장과 마지막 장 사이는 1초다.",
+    "인접한 model-input frame 두 장과 같은 16×16 공간을 묶는다. 시간축 8개, 공간축 14×14개이므로 tubelet token은 1,568개다.",
+    "Joint attention은 1,568개 전체를 직접 비교한다. TimeSformer의 divided block은 같은 공간 위치의 시간 관계를 먼저 읽고 나서 같은 시간의 공간 관계를 읽는다.",
+    "VideoMAE의 tube mask는 공간 mask 하나를 만든 뒤 8개 시간 위치에 그대로 반복한다. Masking이 바꾸는 것은 연결 그래프가 아니라 encoder에 들어가는 token 집합이다.",
+    "Divided attention은 interaction을 나누고 VideoMAE masking은 pretraining encoder input을 줄인다. 두 방법은 같은 비용을 줄이는 대체 표현이 아니다.",
   ] as const;
 
   return (
@@ -157,7 +157,7 @@ export function VideoTransformerOverviewViz() {
       id="video-transformer-overview"
       eyebrow="전체 지도"
       title="같은 16장을 token·연결·mask로 바꾸는 경로"
-      description="입력을 바꾸는 단계와 token 사이 계산을 바꾸는 단계를 분리합니다."
+      description="입력을 바꾸는 단계와 token 사이 계산을 바꾸는 단계를 분리한다."
       labels={labels}
       notes={notes}
     >
@@ -246,10 +246,10 @@ export function TubeletGeometryViz() {
     "세 축의 위치 수를 곱하기",
   ] as const;
   const notes = [
-    "Model input은 source index 0·2·4부터 30까지 16장입니다. Tubelet은 raw video의 연속 frame이 아니라 이 sampled input에서 인접한 frame을 묶습니다.",
-    "Tubelet depth가 2이므로 input frame 16장은 8개 시간 위치가 됩니다. 첫 tubelet은 source frame 0과 2, 다음 tubelet은 4와 6을 묶습니다.",
-    "높이와 너비는 각각 224/16=14칸입니다. 한 시간 위치에는 14×14=196개 공간 위치가 있습니다.",
-    "시간 8, 공간 196을 곱하면 1,568 tokens입니다. 이 수는 embedding dimension이 아니라 sequence length입니다.",
+    "Model input은 source index 0·2·4부터 30까지 16장이다. Tubelet은 raw video의 연속 frame이 아니라 이 sampled input에서 인접한 frame을 묶는다.",
+    "Tubelet depth가 2이므로 input frame 16장은 8개 시간 위치가 된다. 첫 tubelet은 source frame 0과 2, 다음 tubelet은 4와 6을 묶는다.",
+    "높이와 너비는 각각 224/16=14칸이다. 한 시간 위치에는 14×14=196개 공간 위치가 있다.",
+    "시간 8, 공간 196을 곱하면 1,568 tokens다. 이 수는 embedding dimension이 아니라 sequence length다.",
   ] as const;
 
   return (
@@ -257,7 +257,7 @@ export function TubeletGeometryViz() {
       id="video-tubelet-geometry"
       eyebrow="입력 분할"
       title="16×224×224가 8×14×14가 되는 과정"
-      description="시간·높이·너비를 각각 나눈 뒤 마지막에 곱합니다."
+      description="시간·높이·너비를 각각 나눈 뒤 마지막에 곱한다."
       labels={labels}
       notes={notes}
     >
@@ -403,11 +403,11 @@ export function SpaceTimeAttentionViz() {
     "실제 1,568개 입력의 pair 수를 대조",
   ] as const;
   const notes = [
-    "작은 3×4 격자에서 가운데 token t1·s1을 query로 둡니다. 실제 사례는 시간 8개와 공간 196개이지만 연결 규칙은 같습니다.",
-    "Joint attention에서는 query 하나가 모든 시간·공간 token을 직접 비교합니다. 실제 pair proxy는 (8×196)²=2,458,624입니다.",
-    "TimeSformer divided block의 공식 코드는 먼저 spatial position별로 tensor를 재배열해 8개 시간 token끼리 temporal attention을 수행합니다.",
-    "그 결과를 다시 시간별 공간 격자로 재배열해 spatial attention을 수행합니다. 두 단계 뒤 정보가 퍼질 수 있지만 joint처럼 한 score matrix에서 모든 pair를 직접 비교하지는 않습니다.",
-    "T=8,S=196이면 spatial 307,328 pairs와 temporal 12,544 pairs를 더해 319,872입니다. 이는 attention score pair proxy이며 실제 latency가 아닙니다.",
+    "작은 3×4 격자에서 가운데 token t1·s1을 query로 둔다. 실제 사례는 시간 8개와 공간 196개지만 연결 규칙은 같다.",
+    "Joint attention에서는 query 하나가 모든 시간·공간 token을 직접 비교한다. 실제 pair proxy는 (8×196)²=2,458,624다.",
+    "TimeSformer divided block의 공식 코드는 먼저 spatial position별로 tensor를 재배열해 8개 시간 token끼리 temporal attention을 수행한다.",
+    "그 결과를 다시 시간별 공간 격자로 재배열해 spatial attention을 수행한다. 두 단계 뒤에는 정보가 퍼질 수 있지만 joint처럼 score matrix 하나에서 모든 pair를 직접 비교하지는 않는다.",
+    "T=8,S=196이면 spatial 307,328 pairs와 temporal 12,544 pairs를 더해 319,872다. 이는 attention score pair proxy이며 실제 latency가 아니다.",
   ] as const;
 
   return (
@@ -415,7 +415,7 @@ export function SpaceTimeAttentionViz() {
       id="video-space-time-attention"
       eyebrow="연결 그래프"
       title="Joint 한 번과 time→space 두 단계를 구분하기"
-      description="작은 격자에서 직접 연결을 본 뒤 실제 token 수를 대입합니다."
+      description="작은 격자에서 직접 연결을 본 뒤 실제 token 수를 대입한다."
       labels={labels}
       notes={notes}
     >
@@ -490,11 +490,11 @@ export function VideoMaeTubeMaskViz() {
     "Decoder에서 1,408개 masked target을 복원",
   ] as const;
   const notes = [
-    "Tubelet geometry 뒤에는 시간 8×공간 196=1,568개 token이 있습니다. 아직 어느 token도 가리지 않았습니다.",
-    "공식 TubeMaskingGenerator는 시간 위치 하나의 공간 196개에서 int(0.9×196)=176개를 masked로 정합니다. 따라서 visible은 20개입니다.",
-    "한 번 섞은 공간 mask 배열을 8개 시간 위치에 그대로 복제합니다. 같은 공간 위치가 시간축 전체에서 가려지므로 adjacent frame의 같은 위치를 그대로 베끼기 어렵게 합니다.",
-    "공식 encoder는 boolean mask의 반대인 ~mask 위치만 골라 reshape합니다. 20 visible positions×8 temporal positions=160개가 큰 encoder에 들어갑니다.",
-    "Decoder 입력에는 encoded visible tokens와 mask tokens가 다시 합쳐집니다. 공식 구현은 마지막 1,408개 masked token prediction만 반환해 pixel reconstruction loss에 사용합니다.",
+    "Tubelet geometry 뒤에는 시간 8×공간 196=1,568개 token이 있다. 아직 어느 token도 가리지 않았다.",
+    "공식 TubeMaskingGenerator는 시간 위치 하나의 공간 196개에서 int(0.9×196)=176개를 masked로 정한다. 따라서 visible은 20개다.",
+    "한 번 섞은 공간 mask 배열을 8개 시간 위치에 그대로 복제한다. 같은 공간 위치가 시간축 전체에서 가려지므로 adjacent frame의 같은 위치를 그대로 베끼기 어려워진다.",
+    "공식 encoder는 boolean mask의 반대인 ~mask 위치만 골라 reshape한다. 20 visible positions×8 temporal positions=160개가 큰 encoder에 들어간다.",
+    "Decoder 입력에는 encoded visible tokens와 mask tokens가 다시 합쳐진다. 공식 구현은 마지막 1,408개 masked token prediction만 반환해 pixel reconstruction loss에 쓴다.",
   ] as const;
   const visibleColumns = new Set([2]);
 
@@ -503,7 +503,7 @@ export function VideoMaeTubeMaskViz() {
       id="videomae-tube-mask"
       eyebrow="Masked pretraining"
       title="90%라는 비율을 실제 160개 입력으로 바꾸기"
-      description="공식 구현의 정수화·시간축 반복·encoder 선택 순서를 따릅니다."
+      description="공식 구현의 정수화·시간축 반복·encoder 선택 순서를 따른다."
       labels={labels}
       notes={notes}
     >

@@ -42,8 +42,7 @@ export function GraphRagSearchLocator() {
             개념 · 그래프에서 답변 문맥까지
           </span>
           <p className="mt-3 max-w-3xl break-keep text-base font-bold leading-7">
-            kg-v43을 받은 뒤, 질문에 맞는 entity·관계·원문·community report를
-            어떤 순서로 골라 답변 문맥으로 만들까요?
+            kg-v43을 받은 뒤, 질문에 맞는 entity·관계·원문·community report를 어떤 순서로 골라 답변 문맥으로 만들까?
           </p>
         </div>
         <div className="border-l-2 border-primary/45 pl-3">
@@ -51,8 +50,7 @@ export function GraphRagSearchLocator() {
             이 글이 정하지 않는 것
           </p>
           <p className="mt-1 break-keep text-sm font-bold leading-6">
-            실제 제품 채택, 검색 품질 목표, token 예산과 갱신 주기는 대상 데이터로
-            측정한 뒤 실무 글에서 확정합니다.
+            실제 제품 채택, 검색 품질 목표, token 예산과 갱신 주기는 대상 데이터로 측정한 뒤 실무 글에서 확정한다.
           </p>
         </div>
       </div>
@@ -89,9 +87,7 @@ export function GraphRagSearchReturn() {
         전체 지도에 되돌려 놓기
       </p>
       <p className="mt-2 max-w-3xl break-keep text-base font-bold leading-7">
-        kg-v43은 질문 전에 community report와 entity embedding을 더한 검색 인덱스가
-        됩니다. 질문 시점에는 호출자가 local·global·DRIFT 중 하나를 고르고, 각 방식이
-        서로 다른 자료를 token 예산 안에 넣어 LLM의 답변 문맥을 만듭니다.
+        kg-v43에 community report와 entity embedding을 더하면 질문 전 검색 인덱스가 된다. 질문이 오면 호출자가 local·global·DRIFT 가운데 하나를 고르고, 방식마다 다른 자료를 token 예산 안에 넣어 LLM의 답변 문맥을 만든다.
       </p>
       <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
         <Link

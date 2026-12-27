@@ -1,7 +1,7 @@
 // 장면 1 overview, 장면 2 offline-index, 장면 3 candidate, 장면 4 reranking
 import type { ShortExplainerSpec } from "../../../../../components/viz/short-explainer-types.ts";
 
-const ZOOM = {"path": ["4권 만들기", "임베딩 검색", "이중 인코더"], "origin": {"x": 66, "y": 173}} as const;
+const ZOOM = {"path": ["4권 만들기", "임베딩 검색", "이중 인코더"], "origin": {"x": 222, "y": 192}} as const;
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "flow-biencoder",

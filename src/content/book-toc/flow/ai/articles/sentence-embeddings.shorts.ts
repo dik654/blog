@@ -1,7 +1,7 @@
 // 장면 1 overview, 장면 2 pooling, 장면 3 relation, 장면 4 similarity
 import type { ShortExplainerSpec } from "../../../../../components/viz/short-explainer-types.ts";
 
-const ZOOM = {"path": ["4권 만들기", "임베딩 검색", "문장 벡터"], "origin": {"x": 222, "y": 25}} as const;
+const ZOOM = {"path": ["4권 만들기", "임베딩 검색", "문장 벡터"], "origin": {"x": 222, "y": 22}} as const;
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "flow-sentemb",

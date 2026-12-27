@@ -9,10 +9,10 @@ const labels = [
 ] as const;
 
 const notes = [
-  "user_42의 09:00 예측을 고정합니다. 이 시각 뒤의 사건은 입력이 아니라 label 구간에 속합니다.",
-  "08:40 payment는 발생 시각이 cutoff 전이지만 09:07에 도착했으므로 입력에서 제외합니다.",
-  "남은 view와 cart를 event time과 tie-break key로 정렬해 Sᵢ,𝚌 = view → cart를 만듭니다.",
-  "09:18 purchase는 다음 24시간 horizon 안의 정답입니다. 입력 token으로 다시 들어가면 누출입니다.",
+  "user_42의 09:00 예측을 고정한다. 이 시각 뒤의 사건은 입력이 아니라 label 구간에 속한다.",
+  "08:40 payment는 발생 시각이 cutoff 전이지만 09:07에 도착했으므로 입력에서 뺀다.",
+  "남은 view와 cart를 event time과 tie-break key로 정렬해 Sᵢ,𝚌 = view → cart를 만든다.",
+  "09:18 purchase는 다음 24시간 horizon 안의 정답이다. 입력 token으로 다시 들어가면 누출이다.",
 ] as const;
 
 const events = [
@@ -27,8 +27,8 @@ export default function OverviewViz() {
 
   return (
     <StoryShell
-      title="09:00 예측 한 건에서 입력 사건과 미래 정답을 분리합니다"
-      subtitle="발생 시각·도착 시각·cutoff·horizon을 한 원장에서 차례로 판정합니다."
+      title="09:00 예측 한 건에서 입력 사건과 미래 정답을 분리한다"
+      subtitle="발생 시각·도착 시각·cutoff·horizon을 한 원장에서 차례로 판정한다."
       labels={labels}
       sceneId="event-sequence-cutoff-trace"
       staticNotes={notes}

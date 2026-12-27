@@ -8,10 +8,10 @@ const SCENES = [
 ] as const;
 
 const NOTES = [
-  "평가 전에 known/raw 60개, known/JPEG 30개, unseen/social 10개의 독립 source group을 선언합니다. 결과를 본 뒤 유리한 slice를 만들지 않습니다.",
-  "같은 loss를 각 domain 안에서 평균하면 0.10, 0.30, 0.80입니다. 표본 수와 불확실성도 평균 옆에 남겨야 합니다.",
-  "전체 평균은 (60×0.10+30×0.30+10×0.80)/100=0.23입니다. 큰 known domain이 작은 취약 domain을 희석합니다.",
-  "Worst-domain risk는 세 평균 중 최댓값 0.80입니다. 선언한 domain의 취약점을 드러낼 뿐 미래의 모든 생성기에서 0.80 이하라는 뜻은 아닙니다.",
+  "평가 전에 known/raw 60개, known/JPEG 30개, unseen/social 10개의 독립 source group을 선언한다. 결과를 본 뒤에 유리한 slice를 만들지는 않는다.",
+  "같은 loss를 각 domain 안에서 평균하면 0.10, 0.30, 0.80이다. 표본 수와 불확실성도 평균 옆에 남겨야 한다.",
+  "전체 평균은 (60×0.10+30×0.30+10×0.80)/100=0.23이다. 큰 known domain이 작은 취약 domain을 희석하는 셈이다.",
+  "Worst-domain risk는 세 평균 중 최댓값 0.80이다. 선언한 domain의 취약점을 드러낼 뿐, 미래의 모든 생성기에서 0.80 이하라는 뜻은 아니다.",
 ] as const;
 
 const STAGES = [
@@ -32,9 +32,9 @@ export default function DomainRiskViz() {
     <DeepfakeStageViz
       id="deepfake-domain-risk"
       eyebrow="조건별 위험"
-      title="전체 평균 0.23이 가린 loss 0.80을 찾습니다"
-      description="표본 수를 고정하고 조건별 평균, 전체 가중 평균, 가장 큰 조건별 평균을 차례로 계산합니다."
-      note="표본 수와 loss는 계산을 보여 주기 위한 가정입니다."
+      title="전체 평균 0.23에 가려진 loss 0.80"
+      description="표본 수를 고정하고 조건별 평균, 전체 가중 평균, 가장 큰 조건별 평균을 차례로 계산한다."
+      note="표본 수와 loss는 계산을 보여 주기 위한 가정이다."
       scenes={SCENES}
       notes={NOTES}
       stages={STAGES}

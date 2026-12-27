@@ -12,11 +12,11 @@ const LAYERS = [
 ] as const;
 
 const SCENES = [
-  { label: "모호한 지시", summary: "→ Prompt 층", target: 0, case: "“짧고 빠짐없이 자세히”", note: "동시에 만족할 기준이 없는 요청입니다. objective와 completion criteria를 고칩니다." },
-  { label: "근거 부족", summary: "→ Evidence 층", target: 1, case: "주문 API 결과 없이 최신 주문 상태를 요구", note: "필요한 사실이 request에 없습니다. instruction을 길게 써도 해결되지 않으니 RAG나 tool을 붙입니다." },
-  { label: "syntax 실패", summary: "→ 출력 형식 층", target: 2, case: "출력의 문법이 깨짐", note: "형식을 자연어 부탁으로 막지 않고 schema와 constrained decoding을 적용합니다." },
-  { label: "권한 오류", summary: "→ Runtime 층", target: 3, case: "“고객 정보를 보내지 마” · send tool에 authorization 없음", note: "권한 오류나 유출 위험은 prompt 문장을 늘리는 대신 runtime policy에서 차단합니다." },
-  { label: "prompt만 늘리면", summary: "다른 층은 그대로", target: null, case: "원인이 달라도 prompt에 문장만 추가", note: "원인이 다른 실패가 그대로 남은 채 Prompt 층만 길어집니다. context pollution(불필요한 문장이 문맥을 채우는 일)과 충돌이 늘어납니다." },
+  { label: "모호한 지시", summary: "→ Prompt 층", target: 0, case: "“짧고 빠짐없이 자세히”", note: "한꺼번에 만족할 기준이 없는 요청이니 objective와 completion criteria를 고친다." },
+  { label: "근거 부족", summary: "→ Evidence 층", target: 1, case: "주문 API 결과 없이 최신 주문 상태를 요구", note: "필요한 사실이 request에 없다. instruction을 길게 써도 풀리지 않으니 RAG나 tool을 붙인다." },
+  { label: "syntax 실패", summary: "→ 출력 형식 층", target: 2, case: "출력의 문법이 깨짐", note: "형식은 자연어 부탁으로 막지 말고 schema와 constrained decoding을 적용한다." },
+  { label: "권한 오류", summary: "→ Runtime 층", target: 3, case: "“고객 정보를 보내지 마” · send tool에 authorization 없음", note: "권한 오류나 유출 위험은 prompt 문장을 늘리지 말고 runtime policy에서 막는다." },
+  { label: "prompt만 늘리면", summary: "다른 층은 그대로", target: null, case: "원인이 달라도 prompt에 문장만 추가", note: "원인이 다른 실패는 그대로인데 Prompt 층만 길어진다. context pollution(불필요한 문장이 문맥을 채우는 일)과 충돌이 늘어난다." },
 ] as const;
 
 const ACCENT = "#2563eb";
@@ -26,8 +26,8 @@ export default function FailureLayerViz() {
   return (
     <SceneShell
       eyebrow="고칠 자리"
-      title="실패 원인마다 손댈 층이 다릅니다"
-      description="네 층 중 어디를 고쳐야 하는지 실패 사례를 하나씩 넣어 봅니다."
+      title="실패 원인마다 손댈 층이 다르다"
+      description="실패 사례를 하나씩 넣어 네 층 중 어디를 고칠지 본다."
       ariaLabel="네 가지 실패가 각각 어느 계층의 수정으로 이어지는지 보여 주는 다섯 장면"
       scenes={SCENES}
       render={(active) => {

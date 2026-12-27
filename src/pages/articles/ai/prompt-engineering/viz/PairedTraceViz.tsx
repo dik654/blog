@@ -11,11 +11,11 @@ const FIELDS = ["prompt hash", "model snapshot", "system message", "chat templat
 const GUARDS = ["quality", "constraint violation", "p95 latency", "token cost"] as const;
 
 const SCENES = [
-  { label: "한 요소만 바꾼 비교", summary: "prompt hash만 다름", note: "같은 eval case를 양쪽에 돌려 짝지어 봅니다. 나머지 항목이 같아 차이를 prompt 변경과 연결해 읽을 수 있습니다(결과는 가정)." },
-  { label: "hash가 같아도", summary: "model snapshot이 다름", note: "prompt hash만 기록했다면 둘은 같아 보입니다. model snapshot·template·tool schema가 바뀌면 같은 system이 아닙니다." },
-  { label: "두 요소를 함께 바꾸면", summary: "원인을 나눌 수 없음", note: "결과가 달라져도 prompt 때문인지 model 때문인지 이 비교만으로는 나눌 수 없습니다." },
-  { label: "새 model을 옮길 때", summary: "suite → canary → traffic 증가", note: "같은 regression suite와 production canary(일부 traffic에 먼저 적용)를 통과한 뒤 traffic을 늘립니다. 네 항목은 모두 안 넘었다고 가정했습니다." },
-  { label: "하나라도 넘으면", summary: "rollback", note: "네 항목 중 하나라도 guardrail(되돌리는 기준선)을 넘으면 rollback(이전 구성으로 복귀)합니다. 여기서는 p95 latency로 가정했습니다." },
+  { label: "한 요소만 바꾼 비교", summary: "prompt hash만 다름", note: "같은 eval case를 양쪽에 돌려 짝지어 본다. 나머지 항목이 같으니 차이를 prompt 변경과 이어 읽을 수 있다(결과는 가정)." },
+  { label: "hash가 같아도", summary: "model snapshot이 다름", note: "prompt hash만 적어 두었다면 둘은 같아 보인다. 하지만 model snapshot·template·tool schema가 바뀌면 같은 system이 아니다." },
+  { label: "두 요소를 함께 바꾸면", summary: "원인을 나눌 수 없음", note: "결과가 달라져도 prompt 때문인지 model 때문인지 이 비교만으로는 가를 수 없다." },
+  { label: "새 model을 옮길 때", summary: "suite → canary → traffic 증가", note: "같은 regression suite와 production canary(일부 traffic에 먼저 적용)를 통과한 뒤에 traffic을 늘린다. 네 항목은 모두 안 넘었다고 가정했다." },
+  { label: "하나라도 넘으면", summary: "rollback", note: "네 항목 중 하나라도 guardrail(되돌리는 기준선)을 넘으면 rollback(이전 구성으로 복귀)한다. 여기서는 p95 latency가 넘었다고 가정했다." },
 ] as const;
 
 const CASE_A = ["통과", "통과", "실패", "통과"] as const;
@@ -101,8 +101,8 @@ export default function PairedTraceViz() {
   return (
     <SceneShell
       eyebrow="비교와 배포"
-      title="무엇이 같고 무엇이 다른지 적어 두어야 비교가 됩니다"
-      description="trace는 한 번의 실행 기록입니다. 표에는 두 구성의 trace를 항목별로 비교한 결과만 적었습니다."
+      title="무엇이 같고 다른지 적어 두어야 비교가 된다"
+      description="trace는 한 번의 실행 기록이다. 표에는 두 구성의 trace를 항목별로 비교한 결과만 적었다."
       ariaLabel="trace 항목을 비교하고 canary와 rollback으로 이어지는 다섯 장면"
       scenes={SCENES}
       render={(active) => (

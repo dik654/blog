@@ -32,10 +32,10 @@ const SCENES = [
     inter: "−",
     q: "판정 전",
     bad: false,
-    note: "아직 split 전이라 r3도 이웃 후보입니다. r1에서 r3까지 √5≈2.24, r2까지 √32≈5.66이므로 r3가 가장 가깝고, λ=.25로 (2,4)+.25×(1,−2) = (2.25, 3.5)를 만듭니다.",
+    note: "아직 split 전이라 r3도 이웃 후보다. r1에서 r3까지는 √5≈2.24, r2까지는 √32≈5.66이어서 r3가 가장 가깝다. λ=.25로 (2,4)+.25×(1,−2) = (2.25, 3.5)를 만든다.",
   },
   {
-    label: "잘못된 순서 ②: 그 뒤 split하면 r3가 validation에 들어갑니다",
+    label: "잘못된 순서 ②: 그 뒤 split하면 r3가 validation에 들어간다",
     summary: "∩ = {r3} → Q = 0",
     val: ["r3", "m1"],
     pair: ["r1", "r3"],
@@ -46,10 +46,10 @@ const SCENES = [
     inter: "{r3}",
     q: "0 (leakage)",
     bad: true,
-    note: "Synthetic 점은 training에 남지만 그 위치는 validation 점 r3의 좌표로 정해졌습니다. 모델은 validation의 geometry를 이미 본 채로 평가받습니다.",
+    note: "Synthetic 점은 training에 남는데 그 위치는 validation 점 r3의 좌표가 정했다. 모델은 validation의 geometry를 이미 본 채 평가를 받는다.",
   },
   {
-    label: "올바른 순서: split 먼저, sampler는 train만 봅니다",
+    label: "올바른 순서: split 먼저, sampler는 train만 본다",
     summary: "∩ = ∅ → Q = 1",
     val: ["r3", "m1"],
     pair: ["r1", "r2"],
@@ -60,10 +60,10 @@ const SCENES = [
     inter: "∅",
     q: "1",
     bad: false,
-    note: "r3와 m1을 먼저 봉인하면 r1의 이웃 후보는 train 안의 r2뿐입니다. 본문의 (2,4)+.25×(4,4) = (3,5)가 나오고, source와 validation이 겹치지 않습니다.",
+    note: "r3와 m1을 먼저 봉인하면 r1의 이웃 후보는 train 안의 r2뿐이다. 본문의 (2,4)+.25×(4,4) = (3,5)가 나오고 source와 validation은 겹치지 않는다.",
   },
   {
-    label: "다음 fold에서는 그 fold의 train으로 다시 fit합니다",
+    label: "다음 fold에서는 그 fold의 train으로 다시 fit한다",
     summary: "fold 2: ∩ = ∅ → Q = 1",
     val: ["r2", "m2"],
     pair: ["r1", "r3"],
@@ -74,7 +74,7 @@ const SCENES = [
     inter: "∅",
     q: "1",
     bad: false,
-    note: "Fold 2에서 r2가 validation이 되면(가정), fold 1의 (3,5)를 그대로 쓰면 source r2가 validation과 겹칩니다. 그래서 fold마다 그 fold의 train subset에서 sampler를 다시 fit합니다. 이번에는 r3가 train이라 (2.25, 3.5)가 정상입니다.",
+    note: "Fold 2에서 r2가 validation이 되면(가정), fold 1의 (3,5)를 그대로 쓸 때 source r2가 validation과 겹친다. 그래서 fold마다 그 fold의 train subset에서 sampler를 다시 fit한다. 이번에는 r3가 train이므로 (2.25, 3.5)가 정상이다.",
   },
 ] as const;
 
@@ -88,8 +88,8 @@ export default function SplitOrderLeakageViz() {
   return (
     <SceneShell
       eyebrow="Split과 sampling의 순서"
-      title="SMOTE를 split 앞에 두면 validation 점이 이웃이 됩니다"
-      description="파란 점은 minority, 회색 점은 majority, 점선 고리는 validation으로 봉인한 row, 주황 마름모는 λ=.25로 만든 synthetic 점입니다. I_source는 sampler가 이웃 탐색·보간에 읽은 원본 row, I_val은 validation row이고, 둘의 교집합이 비어야 Q=1(leakage 없음)입니다. r1=(2,4)·r2=(6,8)은 본문 좌표이고 r3=(3,2)·회색 점·fold 배정은 가정입니다."
+      title="SMOTE를 split 앞에 두면 validation 점이 이웃이 된다"
+      description="파란 점은 minority, 회색 점은 majority, 점선 고리는 validation으로 봉인한 row, 주황 마름모는 λ=.25로 만든 synthetic 점이다. I_source는 sampler가 이웃 탐색·보간에 읽은 원본 row, I_val은 validation row이며, 둘의 교집합이 비어야 Q=1(leakage 없음)이다. r1=(2,4)·r2=(6,8)은 본문 좌표이고 r3=(3,2)·회색 점·fold 배정은 가정이다."
       ariaLabel="전체에서 SMOTE 후 split하면 synthetic 점이 validation 점 r3를 source로 써서 교집합이 생기고, split 먼저 하면 교집합이 비는 과정"
       scenes={SCENES}
       render={(active) => {

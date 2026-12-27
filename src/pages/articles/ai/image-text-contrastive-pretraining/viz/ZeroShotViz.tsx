@@ -6,10 +6,10 @@ import WideSvgViewport from "@/components/viz/WideSvgViewport";
 /** 본문 대응: ZeroShot.tsx — 범주 이름에서 분류기를 만드는 절차 */
 const SCENES = ["범주 이름", "문장 틀 적용", "평균과 정규화", "내적으로 예측"] as const;
 const NOTES = [
-  "분류하려는 범주 목록만 있으면 시작할 수 있습니다. 학습은 다시 하지 않습니다.",
-  "범주마다 여러 형태의 문장을 만듭니다. 학습 캡션과 비슷한 형태일수록 유리합니다.",
-  "범주별로 문장 벡터를 평균 내고 다시 정규화하면 분류기 가중치 행렬이 됩니다.",
-  "이미지 벡터와의 내적이 가장 큰 범주를 고릅니다. 온도는 순위를 바꾸지 않습니다.",
+  "분류하려는 범주 목록만 있으면 시작할 수 있다. 학습은 다시 하지 않는다.",
+  "범주마다 여러 형태의 문장을 만든다. 학습 캡션과 비슷한 형태일수록 유리하다.",
+  "범주별로 문장 벡터를 평균 내고 다시 정규화하면 분류기 가중치 행렬이 된다.",
+  "이미지 벡터와의 내적이 가장 큰 범주를 고른다. 온도는 순위를 바꾸지 않는다.",
 ] as const;
 
 const NAME = "#8b5cf6";
@@ -25,9 +25,9 @@ export default function ZeroShotViz() {
   return (
     <VizFrame
       eyebrow="zero-shot 분류"
-      title="텍스트 인코더가 분류기를 그 자리에서 만듭니다"
-      description="범주 세 개로 줄인 예시입니다."
-      note="점수는 절차를 보여 주기 위한 예시이며 실제 모델 출력이 아닙니다."
+      title="텍스트 인코더가 분류기를 그 자리에서 만든다"
+      description="범주 세 개로 줄인 예시다."
+      note="점수는 절차를 보여 주기 위한 예시이며 실제 모델 출력이 아니다."
     >
       <div
         id={scenes.playbackId}
@@ -105,7 +105,7 @@ export default function ZeroShotViz() {
               </g>
             )}
             <text x={20} y={186} fontSize={9} fill={MUTED}>
-              범주 목록을 바꾸면 분류기도 바로 바뀝니다
+              범주 목록을 바꾸면 분류기도 바로 바뀐다
             </text>
           </svg>
           </WideSvgViewport>

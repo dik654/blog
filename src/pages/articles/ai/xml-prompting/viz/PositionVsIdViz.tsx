@@ -21,28 +21,28 @@ const SCENES: readonly Scene[] = [
   {
     label: "처음 검색 결과",
     summary: "세 번째 = faq-17 · id = faq-17",
-    note: "근거 문서가 세 번째 칸에 있으니 지금은 ‘세 번째 문서’와 id=\"faq-17\"이 같은 문서를 가리킵니다.",
+    note: '근거 문서가 세 번째 칸에 있으니 지금은 ‘세 번째 문서’와 id="faq-17"이 같은 문서를 가리킨다.',
     slots: ["faq-42", "policy-v7-s3", "faq-17", "handbook-s9"],
     cited: TARGET,
   },
   {
-    label: "검색 순위가 바뀝니다",
+    label: "검색 순위가 바뀐다",
     summary: "세 번째 = faq-42 · id = faq-17",
-    note: "같은 문서들이 다른 순서로 돌아왔습니다. ‘세 번째 문서’는 이제 faq-42를 가리키고, id=\"faq-17\"은 둘째 칸으로 옮겨 간 원래 문서를 그대로 찾습니다.",
+    note: '같은 문서들이 다른 순서로 돌아왔다. ‘세 번째 문서’는 이제 faq-42를 가리키고, id="faq-17"은 둘째 칸으로 옮겨 간 원래 문서를 그대로 찾는다.',
     slots: ["policy-v7-s3", "faq-17", "faq-42", "handbook-s9"],
     cited: TARGET,
   },
   {
-    label: "일부 문서가 빠집니다",
+    label: "일부 문서가 빠진다",
     summary: "세 번째 = handbook-s9 · id = faq-17",
-    note: "faq-42가 결과에서 빠지자 뒤 문서가 한 칸씩 당겨졌습니다. 같은 번호가 또 다른 문서를 가리키지만 id 인용은 바뀌지 않습니다.",
+    note: "faq-42가 결과에서 빠지자 뒤 문서가 한 칸씩 당겨졌다. 같은 번호가 또 다른 문서를 가리키지만 id 인용은 그대로다.",
     slots: ["policy-v7-s3", "faq-17", "handbook-s9", null],
     cited: TARGET,
   },
   {
-    label: "없는 id는 별도 validator가 있어야 잡힙니다",
+    label: "없는 id는 따로 validator를 둬야 잡힌다",
     summary: "id = faq-99 → 입력에 없음",
-    note: "id라는 attribute 이름만으로 XML processor가 존재나 중복을 확인하지는 않습니다. 입력에 없는 faq-99를 인용하면 DTD·XSD 선언이나 application validator가 이를 찾아내야 합니다.",
+    note: "id라는 attribute 이름만으로 XML processor가 존재나 중복을 확인하지는 않는다. 입력에 없는 faq-99를 인용하면 DTD·XSD 선언이나 application validator가 찾아내야 한다.",
     slots: ["policy-v7-s3", "faq-17", "handbook-s9", null],
     cited: "faq-99",
   },
@@ -52,8 +52,8 @@ export default function PositionVsIdViz() {
   return (
     <XmlSceneShell
       eyebrow="위치 번호와 identity"
-      title="‘세 번째 문서’는 검색 결과가 바뀌면 다른 문서를 가리킵니다"
-      description="모델이 근거로 쓴 문서를 faq-17이라고 두고(가정), 같은 인용을 위치 번호로 할 때와 id로 할 때를 비교합니다. 칸 하나가 검색 결과의 한 자리입니다."
+      title="‘세 번째 문서’는 검색 결과가 바뀌면 다른 문서를 가리킨다"
+      description="모델이 근거로 쓴 문서를 faq-17이라고 두고(가정), 같은 인용을 위치 번호로 할 때와 id로 할 때를 비교한다. 칸 하나가 검색 결과의 한 자리다."
       ariaLabel="검색 순서가 바뀌거나 문서가 빠질 때 위치 번호 인용과 id 인용이 가리키는 문서 비교"
       scenes={SCENES}
       render={(index) => {

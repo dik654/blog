@@ -15,11 +15,11 @@ const SCENES = [
 ] as const;
 
 const NOTES = [
-  "질문 Q1과 문서 D1처럼 정답 관계가 있는 세 쌍을 한 배치에 넣습니다. Q1에서 보면 D2와 D3은 따로 모으지 않아도 negative가 됩니다.",
-  "세 질문과 세 문서를 각각 인코딩하면 3×3 점수 행렬이 생깁니다. 대각선은 정답 쌍이며, 나머지 여섯 칸은 같은 배치에서 재사용한 negative입니다.",
-  "Q1 행의 logit 2·1·0을 softmax에 넣으면 D1 확률은 0.6652이고 loss는 0.4076입니다. 정답이 1에 가까울수록 loss가 작아집니다.",
-  "Q1 행에서 정답 logit의 기울기는 −0.3348, 두 negative는 +0.2447·+0.0900입니다. 경사하강은 D1 점수를 올리고 D2·D3 점수를 내리는 방향으로 가중치를 바꿉니다.",
-  "설명용 다음 상태에서 Q1 행이 2.6·0.7·−0.2가 되면 D1 확률은 0.8262, loss는 0.1909가 됩니다. 학습된 입력 규칙과 가중치로 문서 index를 다시 만들 때 검색 순위에 반영됩니다.",
+  "질문 Q1과 문서 D1처럼 정답 관계가 있는 세 쌍을 한 배치에 넣는다. Q1 쪽에서는 D2와 D3이 따로 모으지 않아도 negative가 된다.",
+  "세 질문과 세 문서를 각각 인코딩하면 3×3 점수 행렬이 생긴다. 대각선이 정답 쌍이고 나머지 여섯 칸은 같은 배치에서 다시 쓴 negative다.",
+  "Q1 행의 logit 2·1·0을 softmax에 넣으면 D1 확률은 0.6652, loss는 0.4076이다. 정답 확률이 1에 가까울수록 loss가 작아진다.",
+  "Q1 행에서 정답 logit의 기울기는 −0.3348이고 두 negative는 +0.2447·+0.0900이다. 경사하강은 D1 점수를 올리고 D2·D3 점수를 내리는 쪽으로 가중치를 바꾼다.",
+  "설명용 다음 상태에서 Q1 행이 2.6·0.7·−0.2가 되면 D1 확률은 0.8262, loss는 0.1909가 된다. 이 변화는 학습된 입력 규칙과 가중치로 문서 index를 다시 만들어야 검색 순위에 반영된다.",
 ] as const;
 
 const PAIRS = [
@@ -53,8 +53,8 @@ export default function EmbeddingModelFineTuningViz() {
     <VizFrame
       eyebrow="한 배치 추적 · Q1"
       title="정답 쌍 세 개가 검색 모델의 한 번의 학습 신호가 되는 과정"
-      description="Q1을 따라가면 pair 데이터, 3×3 점수 행렬, InfoNCE loss, gradient, 새 검색 index가 한 흐름으로 이어집니다. 숫자는 계산을 재현하기 위한 설명용 logit입니다."
-      note="이 그림은 학습 메커니즘을 보여 주는 계산 예시입니다. 점수 변화량과 검색 품질은 특정 모델의 측정 결과가 아닙니다."
+      description="Q1을 따라가면 pair 데이터, 3×3 점수 행렬, InfoNCE loss, gradient, 새 검색 index가 한 흐름으로 이어진다. 숫자는 계산을 재현하려고 둔 설명용 logit이다."
+      note="학습 메커니즘을 보여 주는 계산 예시다. 점수 변화량과 검색 품질은 특정 모델에서 잰 결과가 아니다."
       canvasClassName="p-3 sm:p-5"
     >
       <div
@@ -128,7 +128,7 @@ export default function EmbeddingModelFineTuningViz() {
               ))}
             </div>
             <p className="mt-3 text-[11px] leading-5">
-              대각선 3칸은 positive, 나머지 <strong className="text-foreground">6칸은 in-batch negative</strong>입니다.
+              대각선 3칸은 positive, 나머지 <strong className="text-foreground">6칸은 in-batch negative</strong>다.
             </p>
           </section>
 
@@ -146,7 +146,7 @@ export default function EmbeddingModelFineTuningViz() {
                 <p>Q1 logits = 2.6 · 0.7 · −0.2</p>
                 <p className="border-y border-border py-2 font-bold text-foreground">P(D1|Q1) = 0.8262</p>
                 <p>L = 0.1909</p>
-                <p className="font-sans text-muted-foreground">문서 index를 다시 만듭니다.</p>
+                <p className="font-sans text-muted-foreground">문서 index를 다시 만든다.</p>
               </div>
             )}
             <div className="mt-3 min-h-[3.5rem] border-t border-border pt-3 text-[11px] leading-5 sm:min-h-[5.5rem]">

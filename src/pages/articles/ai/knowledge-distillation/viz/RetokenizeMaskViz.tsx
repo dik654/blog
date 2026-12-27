@@ -37,22 +37,22 @@ const SCENES = [
   {
     label: "같은 문자열, 다른 경계",
     summary: "teacher 2개 · student 4개",
-    note: "Teacher tokenizer와 student tokenizer는 같은 응답 ‘서울입니다’를 서로 다른 곳에서 자릅니다. 개수도 id도 다르므로 teacher의 token id를 그대로 student target으로 쓸 수 없고, 문자열만 넘겨받아 student 쪽에서 다시 나눕니다.",
+    note: "Teacher tokenizer와 student tokenizer는 같은 응답 ‘서울입니다’를 서로 다른 곳에서 자른다. 개수도 id도 다르니 teacher의 token id를 그대로 student target으로 쓸 수 없고, 문자열만 넘겨받아 student 쪽에서 다시 나눈다.",
   },
   {
     label: "Student template로 이어 붙이기",
     summary: "prompt + 응답 → 한 줄",
-    note: "Chat template은 역할 표지와 순서를 정한 student 쪽 입력 형식입니다. Prompt와 teacher 응답을 이 형식으로 이어 붙여(serialize) 한 줄의 student token으로 만들고, 길이를 맞추는 padding이 뒤에 붙을 수 있습니다. 식의 t는 template 표지·prompt·응답·padding을 모두 포함한 이 줄의 칸 번호이고, 이 예에서 전체 길이 L은 11입니다.",
+    note: "Chat template은 역할 표지와 순서를 정한 student 쪽 입력 형식이다. Prompt와 teacher 응답을 이 형식으로 이어 붙여(serialize) 한 줄의 student token으로 만들며, 길이를 맞추는 padding이 뒤에 붙을 수 있다. 식의 t는 template 표지·prompt·응답·padding을 모두 포함한 이 줄의 칸 번호이고, 이 예에서 전체 길이 L은 11이다.",
   },
   {
     label: "학습할 위치만 mask 1",
     summary: "m = 0 0 0 0 0 1 1 1 1 0 0",
-    note: "Loss mask m_t는 학습할 위치를 1, context·padding 위치를 0으로 둡니다. 이 예에서는 응답 4칸만 1입니다. Tool argument처럼 학습 대상으로 정한 위치가 있다면 그 칸도 1이 됩니다.",
+    note: "Loss mask m_t는 학습할 위치를 1, context·padding 위치를 0으로 둔다. 이 예에서는 응답 4칸만 1이다. Tool argument처럼 학습 대상으로 정한 위치가 있다면 그 칸도 1이 된다.",
   },
   {
-    label: "Loss는 mask 1 칸만 더합니다",
+    label: "Loss는 mask 1 칸만 더한다",
     summary: "L_seq = ℓ₆ + ℓ₇ + ℓ₈ + ℓ₉",
-    note: "각 칸에서 student가 target token에 준 log probability에 −m_t를 곱해 ℓ_t를 만듭니다. Mask 0 칸은 0이 되어 빠지고, prompt 칸은 뒤 칸의 앞 문맥(u_<t)으로만 쓰입니다. 남은 응답 4칸의 ℓ_t를 더한 값이 L_seq입니다.",
+    note: "각 칸에서 student가 target token에 준 log probability에 −m_t를 곱하면 ℓ_t가 된다. Mask 0 칸은 0이 되어 빠지고, prompt 칸은 뒤 칸의 앞 문맥(u_<t)으로만 쓰인다. 남은 응답 4칸의 ℓ_t를 더한 값이 L_seq다.",
   },
 ] as const;
 
@@ -110,8 +110,8 @@ export default function RetokenizeMaskViz() {
   return (
     <SceneShell
       eyebrow="Retokenize와 loss mask"
-      title="Teacher 문자열을 student token으로 다시 나눈 뒤 응답 칸만 학습합니다"
-      description="Tokenizer는 문자열을 모델이 쓰는 조각(token)과 번호(id)로 바꾸는 규칙입니다. 문장, 자르는 위치, id 숫자, ‹user›·‹asst› 같은 template 표지는 설명을 위한 가정입니다."
+      title="Teacher 문자열을 student token으로 다시 나눈 뒤 응답 칸만 학습한다"
+      description="Tokenizer는 문자열을 모델이 쓰는 조각(token)과 번호(id)로 바꾸는 규칙이다. 문장, 자르는 위치, id 숫자, ‹user›·‹asst› 같은 template 표지는 설명을 위한 가정이다."
       ariaLabel="teacher 문자열의 재토큰화, student template 직렬화, loss mask, response 위치 loss 합의 네 장면"
       scenes={SCENES}
       render={(active) => {

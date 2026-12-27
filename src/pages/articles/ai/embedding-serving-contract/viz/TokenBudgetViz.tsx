@@ -29,24 +29,24 @@ const BAR_H = 18;
 
 const SCENES = [
   {
-    label: "512칸을 먼저 나눕니다",
+    label: "512칸을 먼저 나눈다",
     summary: `${LIMIT} − ${SPECIAL} − ${INSTRUCTION} = ${BUDGET}`,
-    note: "Special token은 tokenizer가 입력에 자동으로 넣는 표시용 token이고, instruction은 role·task prompt입니다. 둘이 먼저 32칸을 쓰므로 본문이 쓸 수 있는 자리는 480칸입니다. 막대 안의 순서는 묶음을 보이려는 것이며 실제 token 위치를 뜻하지 않습니다.",
+    note: "Special token은 tokenizer가 입력에 자동으로 넣는 표시용 token이고, instruction은 role·task prompt다. 둘이 먼저 32칸을 쓰니 본문 자리는 480칸이 남는다. 막대 안의 순서는 묶음을 보이려는 것일 뿐 실제 token 위치를 뜻하지 않는다.",
   },
   {
     label: "800-token 문서를 넣으면",
     summary: `앞 ${BUDGET} 유지 · 뒤 ${CUT} 잘림`,
-    note: "아래 막대는 같은 축척의 문서 원문입니다. 본문 자리는 480칸뿐이라, 앞부분만 남기는 방식에서는 481번째 token부터 끝까지 320개가 encoder에 들어가지 못합니다.",
+    note: "아래 막대는 같은 축척의 문서 원문이다. 본문 자리는 480칸뿐이라, 앞부분만 남기는 방식에서는 481번째 token부터 끝까지 320개가 encoder에 들어가지 못한다.",
   },
   {
     label: "보존 비율",
     summary: `κ = ${BUDGET} / ${DOC} = ${RETENTION}`,
-    note: "원문 800 token 가운데 encoder가 실제로 본 token은 480개라 retention은 0.6입니다. 원문 길이가 다른 문서끼리도 이 비율로 비교할 수 있습니다.",
+    note: "원문 800 token 가운데 encoder가 실제로 본 token은 480개라 retention은 0.6이다. 원문 길이가 다른 문서끼리도 이 비율로 견줄 수 있다.",
   },
   {
     label: "정답이 뒤쪽에 있다면",
     summary: "κ = 0.6이어도 evidence 0",
-    note: "빨간 구간은 정답 문장이 잘린 쪽에 있다고 둔 설명용 가정입니다. 이때 retention은 그대로 0.6이지만 핵심 evidence를 전부 잃을 수 있습니다. Token 보존 비율이 evidence 보존 확률과 같지 않은 이유입니다.",
+    note: "빨간 구간은 정답 문장이 잘린 쪽에 있다고 둔 설명용 가정이다. 이때 retention은 그대로 0.6이어도 핵심 evidence를 전부 잃을 수 있다. Token 보존 비율이 evidence 보존 확률과 같지 않은 까닭이다.",
   },
 ] as const;
 
@@ -54,8 +54,8 @@ export default function TokenBudgetViz() {
   return (
     <SceneShell
       eyebrow="Token 예산"
-      title="본문은 512칸이 아니라 480칸 안에서만 살아남습니다"
-      description="위 막대는 encoder 입력 512칸, 아래 막대는 원문 800 token입니다. 두 막대는 같은 축척이며 limit 512·special 2·instruction 30은 본문 해석의 예시 값입니다."
+      title="본문은 512칸이 아니라 480칸 안에서만 살아남는다"
+      description="위 막대는 encoder 입력 512칸, 아래 막대는 원문 800 token이다. 두 막대는 같은 축척이며 limit 512·special 2·instruction 30은 본문 해석의 예시 값이다."
       ariaLabel="512 token limit에서 special과 instruction을 뺀 본문 예산과 800 token 문서의 truncation"
       scenes={SCENES}
       render={(active) => {

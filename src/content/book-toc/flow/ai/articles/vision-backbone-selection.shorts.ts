@@ -6,7 +6,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 글 머리 큰 그림: ai/vision-backbone-selection(4권 9장 9.6). 장 층의 "백본 선택" 칸(C1·R3)을 확대한 그림이다.
  * 주인공 ‘요청 하나’(분홍 원 점, C0·R0)는 운동화 사진을 올리면 같은 상품 식별자를 순위로 돌려주는 기능(글의 예)이다.
  */
-const ZOOM = { path: ["4권 만들기", "이미지 분류", "백본 선택"], origin: { x: 222, y: 247 } } as const;
+const ZOOM = { path: ["4권 만들기", "이미지 분류", "백본 선택"], origin: { x: 222, y: 250 } } as const;
 const N = (id: string, label: string, role: string, x: number, y: number, tone: ShortNode["tone"] = "base"): ShortNode => ({ id, label, role, x, y, tone });
 const req = (role: string, tone: ShortNode["tone"] = "accent") => N("req", "요청 하나", role, C[0], R[0], tone);
 

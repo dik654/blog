@@ -18,10 +18,10 @@ interface AmdahlScene {
 }
 
 const SCENES: readonly AmdahlScene[] = [
-  { label: "Dense baseline", summary: "0.6 + 0.4 = 1", note: "전체 시간 1 가운데 sparse tactic이 실제로 적용되는 구간이 f=0.4, 나머지 0.6은 sparse 경로 밖에서 그대로 남는 시간입니다.", kernel: "1배 (변화 없음)", sparse: 0.4, speedup: "1배" },
-  { label: "적용 구간이 2배 빨라지면", summary: "1/(0.6+0.2) = 1.25배", note: "본문 예시입니다. 0.4 구간만 절반인 0.2로 줄어 전체는 0.8이 됩니다. Kernel은 2배여도 전체 상한은 1.25배입니다.", kernel: "2배", sparse: 0.2, speedup: "1.25배" },
-  { label: "4배 빨라지면 (가정)", summary: "1/(0.6+0.1) ≈ 1.43배", note: "Kernel speedup을 두 배 더 키워도 줄어드는 것은 0.2에서 0.1로 0.1뿐입니다. 0.6은 손대지 못합니다.", kernel: "4배 (가정)", sparse: 0.1, speedup: "약 1.43배" },
-  { label: "적용 구간이 0이 되어도", summary: "1/0.6 ≈ 1.67배", note: "같은 식에 f=0.4를 넣고 적용 구간 시간을 0까지 줄인 극한입니다. 남은 0.6 때문에 이 workload의 상한은 약 1.67배를 넘지 못합니다.", kernel: "한없이 큼 (식의 극한)", sparse: 0, speedup: "약 1.67배" },
+  { label: "Dense baseline", summary: "0.6 + 0.4 = 1", note: "전체 시간 1 가운데 sparse tactic이 실제로 적용되는 구간이 f=0.4이고, 나머지 0.6은 sparse 경로 밖에 그대로 남는 시간이다.", kernel: "1배 (변화 없음)", sparse: 0.4, speedup: "1배" },
+  { label: "적용 구간이 2배 빨라지면", summary: "1/(0.6+0.2) = 1.25배", note: "본문 예시다. 0.4 구간만 절반인 0.2로 줄어 전체는 0.8이 된다. Kernel은 2배 빨라져도 전체 상한은 1.25배다.", kernel: "2배", sparse: 0.2, speedup: "1.25배" },
+  { label: "4배 빨라지면 (가정)", summary: "1/(0.6+0.1) ≈ 1.43배", note: "Kernel speedup을 두 배 더 키워도 0.2가 0.1로 줄어 0.1을 벌 뿐이다. 0.6에는 손을 대지 못한다.", kernel: "4배 (가정)", sparse: 0.1, speedup: "약 1.43배" },
+  { label: "적용 구간이 0이 되어도", summary: "1/0.6 ≈ 1.67배", note: "같은 식에 f=0.4를 넣고 적용 구간의 시간을 0까지 줄인 극한이다. 남은 0.6 탓에 이 workload의 상한은 약 1.67배를 넘지 못한다.", kernel: "한없이 큼 (식의 극한)", sparse: 0, speedup: "약 1.67배" },
 ];
 
 function Segment({ width, color, text, dashed = false }: { width: number; color: string; text: string; dashed?: boolean }) {
@@ -39,8 +39,8 @@ export default function AmdahlBoundViz() {
   return (
     <RecoverySceneShell
       eyebrow="Amdahl 경계"
-      title="빨라진 구간이 일부라면 전체 속도는 남은 시간이 정합니다"
-      description="막대 전체 폭이 dense baseline의 실행 시간 1입니다. f는 그 시간 중 sparse tactic이 실제로 선택돼 적용되는 비율이고, 본문 예시대로 f=0.4를 씁니다. 적용 구간만 kernel speedup으로 줄어듭니다."
+      title="일부만 빨라지면 전체 속도는 남은 시간이 정한다"
+      description="막대 전체 폭이 dense baseline의 실행 시간 1이다. f는 그 시간 가운데 sparse tactic이 실제로 선택돼 적용되는 비율로, 본문 예시대로 f=0.4를 쓴다. Kernel speedup으로 줄어드는 것은 적용 구간뿐이다."
       ariaLabel="f가 0.4일 때 kernel speedup 1, 2, 4, 무한대에서 전체 시간과 전체 speedup 상한"
       scenes={SCENES}
       render={(active) => {

@@ -15,10 +15,10 @@ const K = 7;
 const DELTA = 7;
 
 const SCENES = [
-  { label: "A · 이전 7개 거래", summary: "lag-7 = 5일 전 거래", row: 0, mode: "count", note: "거래가 촘촘한 A에서 가장 최근부터 일곱 번째 거래는 5일 전에 있습니다. Observation lag는 몇 칸 뒤로 갈지만 정하므로 실제로 며칠 전인지는 거래 간격에 따라 달라집니다." },
-  { label: "A · 7일 전", summary: "as-of c−7 = 9일 전 거래", row: 0, mode: "duration", note: "Duration lag는 cutoff에서 7일을 뺀 시각을 먼저 정합니다. 그 시각이나 그 이전에 마지막으로 확정된 값을 붙이는 방식을 as-of join이라 하며, A에서는 9일 전 거래가 잡힙니다. 같은 7일 사이에는 거래 8건이 있습니다." },
-  { label: "B · 이전 7개 거래", summary: "lag-7 = 20일 전 거래", row: 1, mode: "count", note: "거래가 드문 B에서는 일곱 번째 이전 거래가 20일 전입니다. 같은 lag-7이라도 A의 5일 전과 B의 20일 전은 전혀 다른 시간 거리를 가리킵니다." },
-  { label: "B · 7일 전", summary: "as-of c−7 = 9일 전 거래", row: 1, mode: "duration", note: "B에도 c−7 기준을 쓰면 9일 전 거래가 잡히고, 최근 7일 안에는 거래가 2건뿐입니다. 이전 7개 거래와 최근 7일은 고르는 구간도, 담기는 거래 수도 다릅니다." },
+  { label: "A · 이전 7개 거래", summary: "lag-7 = 5일 전 거래", row: 0, mode: "count", note: "거래가 촘촘한 A에서는 가장 최근부터 일곱 번째 거래가 5일 전에 있다. Observation lag는 몇 칸 뒤로 갈지만 정하므로, 실제로 며칠 전인지는 거래 간격에 따라 달라진다." },
+  { label: "A · 7일 전", summary: "as-of c−7 = 9일 전 거래", row: 0, mode: "duration", note: "Duration lag는 cutoff에서 7일을 뺀 시각을 먼저 정한다. 그 시각이나 그 이전에 마지막으로 확정된 값을 붙이는 방식을 as-of join이라 하며, A에서는 9일 전 거래가 잡힌다. 같은 7일 사이에는 거래 8건이 있다." },
+  { label: "B · 이전 7개 거래", summary: "lag-7 = 20일 전 거래", row: 1, mode: "count", note: "거래가 드문 B에서는 일곱 번째 이전 거래가 20일 전이다. 같은 lag-7인데도 A의 5일 전과 B의 20일 전은 전혀 다른 시간 거리를 가리킨다." },
+  { label: "B · 7일 전", summary: "as-of c−7 = 9일 전 거래", row: 1, mode: "duration", note: "B에도 c−7 기준을 쓰면 9일 전 거래가 잡히고, 최근 7일 안의 거래는 2건뿐이다. 이전 7개 거래와 최근 7일은 고르는 구간도, 담기는 거래 수도 다르다." },
 ] as const;
 
 const W = 360;
@@ -33,8 +33,8 @@ export default function LagWindowViz() {
   return (
     <SceneShell
       eyebrow="Observation lag vs duration lag"
-      title="이전 7개 거래와 7일 전은 같은 과거를 가리키지 않습니다"
-      description="점 하나가 거래 한 건이고, 오른쪽 끝 c가 cutoff입니다. 거래 시각은 설명을 위한 가정이며 모두 cutoff 전에 도착했다고 둡니다."
+      title="이전 7개 거래와 7일 전은 같은 과거를 가리키지 않는다"
+      description="점 하나가 거래 한 건이고, 오른쪽 끝 c가 cutoff다. 거래 시각은 설명을 위한 가정이며 모두 cutoff 전에 도착했다고 둔다."
       ariaLabel="거래 간격이 다른 두 entity에서 이전 7개 거래와 7일 전 시점이 고르는 과거 비교"
       scenes={SCENES}
       render={(active) => {

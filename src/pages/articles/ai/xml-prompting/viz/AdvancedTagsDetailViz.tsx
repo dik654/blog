@@ -10,8 +10,8 @@ export default function AdvancedTagsDetailViz() {
   return (
     <VizFrame
       eyebrow="Control boundary"
-      title="구조를 적는 일과 실행 권한을 강제하는 일은 서로 다른 계층입니다"
-      description="<tool_call> 같은 문자열은 요청을 표현할 뿐입니다. 실제 실행 여부는 XML 바깥의 authorization이 결정합니다."
+      title="구조를 적는 일과 실행 권한을 강제하는 일은 서로 다른 계층이다"
+      description="<tool_call> 같은 문자열은 요청을 표현할 뿐이다. 실제 실행 여부는 XML 바깥의 authorization이 정한다."
     >
       <div className="divide-y divide-border/70">
         {boundary.map(([owner, examples, guarantee]) => (

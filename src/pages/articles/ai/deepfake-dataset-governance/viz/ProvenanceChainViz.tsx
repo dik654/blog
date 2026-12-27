@@ -9,10 +9,10 @@ const SCENES = [
 ] as const;
 
 const NOTES = [
-  "clip-042와 person-C를 group 042-C로 묶고 permission-C-r3을 연결합니다. Permission 내용은 설명용 가정입니다.",
-  "swap-042-Z는 clip-042를 사용한 generator-Z@recipe-z7의 출력이라고 기록합니다. 파일 이름만으로 생성 조건을 추정하지 않습니다.",
-  "Social codec, frame timestamp, 얼굴 track과 crop revision을 각각 parent-child 관계로 남깁니다.",
-  "crop-04-a1에서 parent ID를 거꾸로 따라 social-042-Z.mp4, swap-042-Z, clip-042와 permission-C-r3을 다시 찾습니다.",
+  "clip-042와 person-C를 group 042-C로 묶고 permission-C-r3을 연결한다. Permission 내용은 설명용 가정이다.",
+  "swap-042-Z는 clip-042를 사용한 generator-Z@recipe-z7의 출력이라고 기록한다. 파일 이름만 보고 생성 조건을 추정하지 않는다.",
+  "Social codec, frame timestamp, 얼굴 track과 crop revision을 각각 parent-child 관계로 남긴다.",
+  "crop-04-a1에서 parent ID를 거꾸로 따라 social-042-Z.mp4, swap-042-Z, clip-042와 permission-C-r3을 다시 찾는다.",
 ] as const;
 
 const STAGES = [
@@ -27,8 +27,8 @@ export default function ProvenanceChainViz() {
     <DeepfakeStageViz
       id="deepfake-provenance-chain"
       eyebrow="출처 사슬"
-      title="crop-04-a1에서 clip-042와 permission-C-r3까지 돌아갑니다"
-      description="고정된 다섯 artifact에서 parent link와 사용 범위 연결이 어느 단계에 추가되는지 따라갑니다."
+      title="crop-04-a1에서 clip-042와 permission-C-r3까지 거슬러 간다"
+      description="고정된 다섯 artifact에서 parent link와 사용 범위 연결이 어느 단계에 추가되는지 따라가 보자."
       note={`${PERMISSION_RECEIPT.revision} · 허용 가정: ${PERMISSION_RECEIPT.allowed} · 포함하지 않은 범위: ${PERMISSION_RECEIPT.notCovered}`}
       scenes={SCENES}
       controlLabels={STAGES.map((stage) => stage.title)}

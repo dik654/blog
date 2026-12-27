@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortExplainerSpec, ShortScene } from "../../../../components/viz/short-explainer-types.ts";
 import { snakeFlow } from "./adapt-ontology-diagrams.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /** 4권 5부 20장 ‘온톨로지라는 말의 네 가지 뜻’ 흐름. 부 그림의 20장 칸에서 확대한다(origin 222, 99).
  * 본문 대응: ontology-four-traditions. */
@@ -13,7 +14,7 @@ export const ONTOLOGY_TRADITIONS_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-onto-words",
   tag: "20장 네 뜻",
   question: "온톨로지란 무엇일까?",
-  scenes: [
+  scenes: ([
     {
       label: "도입",
       title: "한 회의의 네 사람이 다른 것을 말한다",
@@ -41,5 +42,5 @@ export const ONTOLOGY_TRADITIONS_FLOW_SHORT: ShortExplainerSpec = {
       narration: "21장은 거꾸로 설계다. 무엇을 만들지 정한 뒤에 개체와 키를 고른다.",
       mentions: ["거꾸로 설계"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("ontology-traditions")),
 };

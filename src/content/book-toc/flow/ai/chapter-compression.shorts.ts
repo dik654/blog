@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortExplainerSpec, ShortNode, ShortScene } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 장 흐름(4권 7부 28장). 7부 그림의 28장 칸 확대다: zoom.origin이 그 상자 가운데(222, 25)다.
@@ -41,7 +42,7 @@ export const COMPRESSION_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-compression",
   tag: "28장 경량화",
   question: "모델을 어떻게 줄이나?",
-  scenes: [
+  scenes: ([
     {
       label: "가중치",
       title: "숫자 하나를 덜 쓰고 담는 길은 여럿이다",
@@ -123,5 +124,5 @@ export const COMPRESSION_FLOW_SHORT: ShortExplainerSpec = {
       narration: "함께 비교할 때는 배포 기준을 먼저 정하고 baseline, 단일 방법, 결합 후보를 같은 workload에 올린다. 순서를 바꾸면 결과도 달라질 수 있다.",
       mentions: ["함께 비교"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("compression")),
 };

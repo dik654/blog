@@ -9,17 +9,17 @@ const SCENES = [
   {
     label: "Depth 0: 질문 하나",
     summary: "age<30 → 2갈래",
-    note: "Root에서 모든 row가 age<30이라는 같은 질문 하나에 답하고 두 갈래로 나뉩니다.",
+    note: "Root에서 모든 row가 age<30이라는 같은 질문 하나에 답하고 두 갈래로 나뉜다.",
   },
   {
     label: "Depth 1: 두 node가 같은 질문",
     summary: "rule 2개가 2² = 4 leaves를 가름",
-    note: "Oblivious tree에서는 depth 1의 두 node가 각자 다른 질문을 고르지 않고 둘 다 income<5천을 묻습니다. Leaf 2²=4개는 depth 2 tree면 어느 쪽이든 같고, 다른 점은 depth마다 split rule이 하나뿐이라 rule 2개만으로 4 leaves를 모두 가른다는 것입니다.",
+    note: "Oblivious tree에서는 depth 1의 두 node가 각자 다른 질문을 고르지 않고 둘 다 income<5천을 묻는다. Leaf 2²=4개는 depth 2 tree면 어느 쪽이든 같다. 다른 점은 depth마다 split rule이 하나뿐이라 rule 2개만으로 4 leaves를 모두 가른다는 데 있다.",
   },
   {
     label: "Leaf = 답의 bit code",
     summary: "age 25 · income 7천 (가정) → 10",
-    note: "예=1, 아니오=0으로 depth 순서대로 답을 적으면 그 bit code가 곧 leaf 위치입니다(표기는 가정). age 25·income 7천인 row는 age<30에 예, income<5천에 아니오라 leaf 10에 들어갑니다.",
+    note: "예=1, 아니오=0으로 depth 순서대로 답을 적으면 그 bit code가 곧 leaf 위치다(표기는 가정). age 25·income 7천인 row는 age<30에 예, income<5천에 아니오라서 leaf 10에 들어간다.",
   },
 ] as const;
 
@@ -44,8 +44,8 @@ export default function ObliviousTreeViz() {
   return (
     <SceneShell
       eyebrow="Symmetric tree"
-      title="같은 depth의 node는 모두 같은 질문을 던집니다"
-      description="본문 예시 age<30·income<5천으로 만든 depth 2 oblivious tree입니다. 마지막 장면의 파란 선은 예시 row가 지나는 길이며, bit 표기와 예시 row 값은 그림용 가정입니다."
+      title="같은 depth의 node는 모두 같은 질문을 던진다"
+      description="본문 예시 age<30·income<5천으로 만든 depth 2 oblivious tree다. 마지막 장면의 파란 선은 예시 row가 지나는 길이고, bit 표기와 예시 row 값은 그림용 가정이다."
       ariaLabel="depth 0에서 age<30, depth 1의 두 node가 모두 income<5천을 묻고 leaf 네 개가 bit code 11, 10, 01, 00이 되는 oblivious tree"
       scenes={SCENES}
       render={(active) => {

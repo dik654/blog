@@ -16,9 +16,9 @@ const ema = (alpha: number, k: number) => 10 * (1 - (1 - alpha) ** k);
 const fmt = (value: number) => (Math.round(value * 1000) / 1000).toString();
 
 const SCENES = [
-  { label: "α = 0.5", summary: "0.5 → 0.25 → 0.125 …", note: "식을 한 번씩 펼치면 1칸 전 확정값에는 α, 2칸 전에는 α(1−α), 3칸 전에는 α(1−α)²가 붙습니다. α=0.5면 한 칸 멀어질 때마다 weight가 절반이 되어 6칸보다 먼 과거와 초기 상태에는 0.016만 남습니다." },
-  { label: "α = 0.2", summary: "0.2 → 0.16 → 0.128 …", note: "α=0.2면 한 칸마다 0.8배로만 줄어 먼 과거가 오래 남습니다. 6칸보다 먼 과거와 초기 상태의 몫이 0.262나 되므로 initial state와 warm-up 정책을 기록해야 합니다." },
-  { label: "값이 10으로 뛰면 (가정)", summary: "4번 뒤 9.38 vs 5.9", note: "오랫동안 0이던 값이 10으로 바뀌어 계속 유지된다고 가정했습니다. α=0.5인 EMA는 네 번 만에 9.38까지 따라가고, α=0.2인 EMA는 5.9에 머뭅니다. α가 크면 빠르게 반응하고 작으면 과거를 오래 기억합니다." },
+  { label: "α = 0.5", summary: "0.5 → 0.25 → 0.125 …", note: "식을 한 번씩 펼치면 1칸 전 확정값에는 α, 2칸 전에는 α(1−α), 3칸 전에는 α(1−α)²가 붙는다. α=0.5면 한 칸 멀어질 때마다 weight가 절반이 되어, 6칸보다 먼 과거와 초기 상태에는 0.016만 남는다." },
+  { label: "α = 0.2", summary: "0.2 → 0.16 → 0.128 …", note: "α=0.2면 한 칸마다 0.8배로만 줄어 먼 과거가 오래 남는다. 6칸보다 먼 과거와 초기 상태의 몫이 0.262나 되니 initial state와 warm-up 정책을 기록해야 한다." },
+  { label: "값이 10으로 뛰면 (가정)", summary: "4번 뒤 9.38 vs 5.9", note: "오랫동안 0이던 값이 10으로 바뀌어 계속 유지된다고 가정했다. α=0.5인 EMA는 네 번 만에 9.38까지 따라가는데 α=0.2인 EMA는 5.9에 머문다. α가 크면 빠르게 반응하고 작으면 과거를 오래 기억한다." },
 ] as const;
 
 const W = 360;
@@ -31,8 +31,8 @@ export default function EmaWeightViz() {
   return (
     <SceneShell
       eyebrow="EMA weight"
-      title="먼 과거의 weight는 한 칸마다 (1−α)배로 줄어듭니다"
-      description="앞의 두 장면은 막대 하나가 n번째 row의 EMA에 들어간 확정값 한 칸의 weight이고, 마지막 장면은 갱신마다의 EMA 값입니다. α 두 값은 비교를 위한 가정입니다."
+      title="먼 과거의 weight는 한 칸마다 (1−α)배로 줄어든다"
+      description="앞의 두 장면은 막대 하나가 n번째 row의 EMA에 들어간 확정값 한 칸의 weight이고, 마지막 장면은 갱신마다의 EMA 값이다. α 두 값은 비교를 위한 가정이다."
       ariaLabel="α가 0.5와 0.2일 때 과거 값의 weight와 값이 10으로 뛸 때의 반응 비교"
       scenes={SCENES}
       render={(active) => {

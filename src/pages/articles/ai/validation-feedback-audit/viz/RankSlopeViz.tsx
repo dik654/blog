@@ -29,13 +29,13 @@ export default function RankSlopeViz() {
   return (
     <VizFrame
       eyebrow="두 점수표"
-      title="점수가 내려간 것과 선이 엇갈린 것은 다른 일입니다"
-      description="왼쪽 축은 내부 점수, 오른쪽 축은 공개 점수입니다. 선 하나가 후보 하나이며, 위로 갈수록 좋은 점수입니다. 숫자는 이 글의 가정입니다."
+      title="내려간 점수와 엇갈린 선은 다른 일"
+      description="왼쪽 축은 내부 점수, 오른쪽 축은 공개 점수다. 선 하나가 후보 하나이고 위로 갈수록 좋은 점수다. 숫자는 이 글의 가정이다."
       documentFlow
       note={
         <>
-          <span className="font-semibold text-[#2563eb]">파란 선</span> A는 0.80→0.76으로 0.04 낮아졌지만 두 표 모두에서 1위입니다.{" "}
-          <span className="font-semibold text-[#d97706]">주황 선</span>끼리 엇갈린 곳이 우열이 바뀐 쌍입니다: B/C와 D/E. 나머지 관계는 그대로라 공개 순서는 A, C, B, E, D입니다.
+          <span className="font-semibold text-[#2563eb]">파란 선</span> A는 0.80→0.76으로 0.04 낮아졌지만 두 표 모두에서 1위다.{" "}
+          <span className="font-semibold text-[#d97706]">주황 선</span>끼리 엇갈린 곳이 우열이 바뀐 B/C와 D/E 쌍이다. 나머지 관계는 그대로라 공개 순서는 A, C, B, E, D가 된다.
         </>
       }
     >

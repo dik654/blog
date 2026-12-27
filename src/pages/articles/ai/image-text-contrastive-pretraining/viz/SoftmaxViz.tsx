@@ -6,10 +6,10 @@ import WideSvgViewport from "@/components/viz/WideSvgViewport";
 /** 본문 대응: SoftmaxLoss.tsx — 행 정규화와 대각선 정답 */
 const SCENES = ["유사도 행렬", "온도 적용", "행마다 정규화", "대각선이 정답"] as const;
 const NOTES = [
-  "배치 N개면 N×N 행렬이 나옵니다. 대각선이 진짜 짝입니다.",
-  "코사인 값 범위가 좁아 그대로 쓰면 분포가 평평합니다. 학습되는 배율을 곱해 차이를 벌립니다.",
-  "행 전체를 더해 1이 되도록 나눕니다. 한 칸의 값이 같은 행의 다른 칸에 의존하게 됩니다.",
-  "정답 index가 순서대로이므로 교차 엔트로피 한 줄로 손실이 됩니다.",
+  "배치 N개면 N×N 행렬이 나온다. 대각선이 진짜 짝이다.",
+  "코사인 값 범위가 좁아 그대로 쓰면 분포가 평평하다. 학습되는 배율을 곱해 차이를 벌린다.",
+  "행 전체를 더해 1이 되도록 나눈다. 한 칸의 값이 같은 행의 다른 칸에 의존하게 된다.",
+  "정답 index가 순서대로이므로 교차 엔트로피 한 줄로 손실이 된다.",
 ] as const;
 
 const CELL = "#6366f1";
@@ -32,9 +32,9 @@ export default function SoftmaxViz() {
   return (
     <VizFrame
       eyebrow="정규화 손실"
-      title="한 칸의 손실이 같은 행 전체에 묶입니다"
-      description="배치 5개로 줄인 유사도 행렬입니다. 진할수록 큰 값입니다."
-      note="값은 구조를 보여 주기 위한 예시이며 실제 학습 로그가 아닙니다."
+      title="한 칸의 손실이 같은 행 전체에 묶인다"
+      description="배치 5개로 줄인 유사도 행렬이다. 진할수록 큰 값이다."
+      note="값은 구조를 보여 주기 위한 예시이며 실제 학습 로그가 아니다."
     >
       <div
         id={scenes.playbackId}
@@ -109,7 +109,7 @@ export default function SoftmaxViz() {
               </g>
             )}
             <text x={24} y={196} fontSize={9} fill={MUTED}>
-              {step >= 2 ? "정규화 상수가 배치 구성에 의존합니다" : "아직 정규화 전입니다"}
+              {step >= 2 ? "정규화 상수가 배치 구성에 의존한다" : "아직 정규화 전이다"}
             </text>
           </svg>
           </WideSvgViewport>

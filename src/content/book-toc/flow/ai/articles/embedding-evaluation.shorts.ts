@@ -1,7 +1,7 @@
 // 장면 1 overview, 장면 2 labels, 장면 3 metrics, 장면 4 release
 import type { ShortExplainerSpec } from "../../../../../components/viz/short-explainer-types.ts";
 
-const ZOOM = {"path": ["4권 만들기", "임베딩 검색", "검색 평가"], "origin": {"x": 222, "y": 247}} as const;
+const ZOOM = {"path": ["4권 만들기", "임베딩 검색", "검색 평가"], "origin": {"x": 222, "y": 250}} as const;
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "flow-embeval",

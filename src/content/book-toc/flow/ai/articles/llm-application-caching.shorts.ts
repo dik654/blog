@@ -9,7 +9,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 구체물: 요청 하나(글의 새 환불 질문, 저장된 질문과 유사도 0.97, 기준 0.95). 장 그림과 같은 분홍 원·C0·R0이다.
  * 장 그림의 칸 "응답 캐시"(C1·R1)를 확대한 것이라 zoom.origin이 그 칸 가운데(222, 99)다.
  */
-const ZOOM = { path: ["4권 만들기", "호출 운영", "응답 캐시"], origin: { x: 222, y: 99 } } as const;
+const ZOOM = { path: ["4권 만들기", "호출 운영", "응답 캐시"], origin: { x: 66, y: 99 } } as const;
 const N = (id: string, label: string, role: string, x: number, y: number, tone: ShortNode["tone"] = "base"): ShortNode => ({ id, label, role, x, y, tone });
 const REQ = (role: string): ShortNode => N("req", "요청 하나", role, C[0], R[0], "accent");
 const D = (d: ShortDiagram): ShortDiagram => ({ ...d, zoom: ZOOM });

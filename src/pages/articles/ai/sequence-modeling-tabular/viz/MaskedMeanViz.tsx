@@ -30,22 +30,22 @@ const SCENES = [
   {
     label: "고정 길이 T 안의 PAD",
     summary: "T = 6 · L = 6과 2",
-    note: "Batch tensor는 길이 T = 6을 공유합니다. 각 sample의 실제 event 수가 유효 길이 L이며, sample 2는 L = 2라 나머지 4칸이 PAD입니다. PAD 자리의 hidden state에도 어떤 값(여기서는 0.7, 가정)이 들어 있을 수 있습니다.",
+    note: "Batch tensor는 길이 T = 6을 공유한다. 각 sample의 실제 event 수가 유효 길이 L이고, sample 2는 L = 2라 나머지 4칸이 PAD다. PAD 자리의 hidden state에도 어떤 값(여기서는 0.7, 가정)이 들어 있을 수 있다.",
   },
   {
-    label: "mask를 곱해 PAD를 지웁니다",
+    label: "mask를 곱해 PAD를 지운다",
     summary: "m_j h_j → 합 6과 2",
-    note: "실제 event에는 mask 1, PAD에는 0을 곱합니다. PAD 값이 무엇이었든 0이 되므로 합은 sample 1이 6, sample 2가 2입니다.",
+    note: "실제 event에는 mask 1, PAD에는 0을 곱한다. PAD 값이 무엇이었든 0이 되므로 합은 sample 1이 6, sample 2가 2다.",
   },
   {
     label: "T로 나누면 길이 편향",
     summary: "6/6 = 1.00 · 2/6 = 0.33",
-    note: "둘 다 고정 길이 6으로 나누면 모든 event 값이 같아도 짧은 sample 2의 표현이 0.33으로 작아집니다. 내용이 아니라 길이 때문에 생긴 차이입니다.",
+    note: "둘 다 고정 길이 6으로 나누면 모든 event 값이 같아도 짧은 sample 2의 표현이 0.33으로 작아진다. 내용이 아니라 길이 때문에 생긴 차이다.",
   },
   {
-    label: "유효 길이 L로 나눕니다",
+    label: "유효 길이 L로 나눈다",
     summary: "6/6 = 1.00 · 2/2 = 1.00",
-    note: "각 sample의 mask 합 L(6과 2)로 나누면 두 표현이 같아집니다. 분모를 T가 아니라 L로 두는 것이 masked mean의 핵심입니다.",
+    note: "각 sample의 mask 합 L(6과 2)로 나누면 두 표현이 같아진다. 분모를 T가 아니라 L로 두는 것이 masked mean의 핵심이다.",
   },
 ] as const;
 
@@ -53,8 +53,8 @@ export default function MaskedMeanViz() {
   return (
     <SceneShell
       eyebrow="Masked mean pooling"
-      title="PAD를 지우고 실제 event 수로 나눕니다"
-      description="칸 하나가 tensor의 한 위치이고, 칸 안의 숫자는 그 위치 hidden state의 한 좌표입니다. 길이와 값은 계산을 보이려고 고른 가정이며 실제 event 값은 모두 1.0으로 같게 두었습니다."
+      title="PAD를 지우고 실제 event 수로 나눈다"
+      description="칸 하나가 tensor의 한 위치이고, 칸 안의 숫자는 그 위치 hidden state의 한 좌표다. 길이와 값은 계산을 보이려고 고른 가정이며 실제 event 값은 모두 1.0으로 같게 두었다."
       ariaLabel="고정 길이 6 tensor에서 PAD를 mask로 제외하고 유효 길이로 나누는 평균 계산"
       scenes={SCENES}
       render={(active) => {
@@ -86,7 +86,7 @@ export default function MaskedMeanViz() {
             })}
 
             {divisor === null ? (
-              <text x={16} y={128} fontSize={10} fill={SUB}>{masked ? "다음 장면: 이 합을 무엇으로 나눌까" : "PAD 자리 값 0.7은 설명용 가정입니다"}</text>
+              <text x={16} y={128} fontSize={10} fill={SUB}>{masked ? "다음 장면: 이 합을 무엇으로 나눌까" : "PAD 자리 값 0.7은 설명용 가정이다"}</text>
             ) : (
               ROWS.map((row, r) => {
                 const sum = row.L * VALID;

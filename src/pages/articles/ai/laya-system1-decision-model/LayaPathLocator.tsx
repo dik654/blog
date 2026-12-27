@@ -25,7 +25,7 @@ export default function LayaPathLocator() {
         <div className="min-w-0">
           <span className="border border-primary/40 px-2 py-1 text-[10px] font-bold text-primary">개념</span>
           <p className="mt-3 max-w-3xl break-keep text-base font-bold leading-7">
-            글을 생성하지 않고 한 문의에 여러 확률 결정을 내리려면, 입력과 출력은 어떻게 바뀔까요?
+            글을 생성하지 않고 한 문의에 확률 결정을 여러 개 내리려면, 입력과 출력은 어떻게 바뀔까?
           </p>
         </div>
         <div className="border-l-2 border-primary/45 pl-3">
@@ -64,10 +64,10 @@ export function LayaPathReturn() {
     <aside className="not-prose my-8 border-y border-border py-5" aria-label="Laya에서 확인한 사실을 모델 선택 지도에 되돌려 놓기">
       <p className="text-[10px] font-bold text-primary">부모 지도에 되돌려 놓기</p>
       <p className="mt-2 max-w-3xl break-keep text-base font-bold leading-7">
-        Laya Router는 실행할 Laya checkpoint를 고르고, decision head는 그 checkpoint 안에서 선택지 확률을 냅니다. 이 확률로 어느 LLM을 호출하거나 사람에게 넘길지는 상위 Gateway 정책의 별도 결정입니다.
+        Laya Router는 실행할 Laya checkpoint를 고르고, decision head는 그 checkpoint 안에서 선택지 확률을 낸다. 이 확률로 어느 LLM을 부르거나 사람에게 넘길지는 상위 Gateway 정책이 따로 결정한다.
       </p>
       <p className="mt-2 max-w-3xl text-xs leading-6 text-muted-foreground">
-        따라서 checkpoint 선택 근거, 모델 확률, 업무 행동을 한 값으로 합치지 않아야 각 단계의 오류와 보정 범위를 따로 확인할 수 있습니다.
+        그래서 checkpoint 선택 근거, 모델 확률, 업무 행동은 한 값으로 합치지 말아야 단계마다의 오류와 보정 범위를 따로 확인할 수 있다.
       </p>
       <Link to="/cs/ai/llm-gateway-and-model-routing#model-cascade" className="mt-3 inline-flex min-h-11 items-center border-b border-border text-xs font-semibold hover:border-primary hover:text-primary">
         모델 선택과 단계적 처리로 돌아가기 ↗

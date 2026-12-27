@@ -1206,4 +1206,232 @@ export const AI_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>> = {
   "weight-only-quantization": {
     scenes: [{ target: "overview" }, { target: "output-reconstruction" }, { target: "gptq-awq" }, { target: "artifact-boundary" }],
   },
+  "augmentation-evaluation": {
+    scenes: [{ target: "overview" }, { target: "clean-robust" }, { target: "tta" }, { target: "release" }],
+  },
+  "cost-sensitive-thresholding": {
+    scenes: [{ target: "overview" }, { target: "expected-cost" }, { target: "capacity-policy" }, { target: "release-receipt" }],
+  },
+  "image-augmentation-transforms": {
+    scenes: [{ target: "overview" }, { target: "visibility" }, { target: "photometric" }, { target: "normalization" }],
+  },
+  "imbalance-loss-weighting": {
+    scenes: [{ target: "overview" }, { target: "class-weight" }, { target: "focal-modulation" }, { target: "noise-boundary" }],
+  },
+  "imbalance-resampling": {
+    scenes: [{ target: "overview" }, { target: "fold-local" }, { target: "smote-geometry" }, { target: "release-boundary" }],
+  },
+  "imbalanced-classification-evaluation": {
+    scenes: [{ target: "overview" }, { target: "confusion-matrix" }, { target: "prevalence-shift" }, { target: "calibration" }, { target: "report" }],
+  },
+  "mixup-cutmix": {
+    scenes: [{ target: "overview" }, { target: "mixup" }, { target: "cutmix" }, { target: "mosaic" }],
+  },
+  "tabular-data-synthesis": {
+    scenes: [{ target: "overview" }, { target: "constraints" }, { target: "split-local" }, { target: "audit" }],
+  },
+  "competition-submission-control": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "inside-submission" }, { target: "why-log" }, { target: "submission-terms" }, { target: "feedback" }, { target: "paper-submission-control" }, { target: "manifest" }, { target: "boundary" }],
+  },
+  "grouped-validation": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "inside-groups" }, { target: "why-groups" }, { target: "group-terms" }, { target: "disjoint" }, { target: "evidence" }, { target: "paper-group-split" }, { target: "boundary" }],
+  },
+  "metric-selection-protocol": {
+    scenes: [{ target: "overview" }, { target: "information-boundary" }, { target: "guardrails" }, { target: "receipt" }],
+  },
+  "model-selection-bias": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "inside-selection" }, { target: "why-fresh" }, { target: "selection-terms" }, { target: "maximum" }, { target: "paper-model-selection-bias" }, { target: "boundary" }],
+  },
+  "paired-experiment-design": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "inside-pair" }, { target: "why-one-change" }, { target: "experiment-terms" }, { target: "paired-delta" }, { target: "paired-source" }, { target: "boundary" }],
+  },
+  "prediction-time-feature-availability": {
+    scenes: [{ target: "overview" }, { target: "lineage" }, { target: "fixture" }, { target: "boundary" }],
+  },
+  "ranking-metrics": {
+    scenes: [{ target: "overview" }, { target: "judgment-boundary" }, { target: "ndcg" }, { target: "query-population" }],
+  },
+  "validation-feedback-audit": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "inside-comparison" }, { target: "why-parity" }, { target: "feedback-terms" }, { target: "agreement" }, { target: "paper-validation-feedback" }, { target: "adaptation" }, { target: "boundary" }],
+  },
+  "walk-forward-validation": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "inside-time" }, { target: "why-arrival" }, { target: "time-terms" }, { target: "labels" }, { target: "paper-walk-forward" }, { target: "gap-purge" }, { target: "boundary" }],
+  },
+  "adaptive-hyperparameter-search": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "inside-history" }, { target: "why-state" }, { target: "search-terms" }, { target: "proposal-loop" }, { target: "tpe" }, { target: "paper-tpe" }, { target: "paper-optuna" }, { target: "parallel-boundary" }],
+  },
+  "catboost-ordered-learning": {
+    scenes: [{ target: "overview" }, { target: "prefix-gradient" }, { target: "symmetric-tree" }, { target: "evidence" }],
+  },
+  "ecod": {
+    scenes: [{ target: "overview" }, { target: "algorithm" }, { target: "implementation" }, { target: "comparison" }],
+  },
+  "multi-fidelity-pruning": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "inside-rungs" }, { target: "why-coordinate" }, { target: "pruning-terms" }, { target: "successive-halving" }, { target: "resource-accounting" }, { target: "paper-hyperband" }, { target: "false-prune-audit" }, { target: "boundary" }],
+  },
+  "multi-objective-hpo": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "inside-objectives" }, { target: "why-separate" }, { target: "pareto-terms" }, { target: "dominance" }, { target: "paper-multiobjective-optuna" }, { target: "uncertainty" }, { target: "tolerance-boundary" }, { target: "selection-receipt" }],
+  },
+  "sequence-modeling-tabular": {
+    scenes: [{ target: "overview" }, { target: "encoding" }, { target: "aggregation" }, { target: "transformer" }],
+  },
+  "time-features": {
+    scenes: [{ target: "overview" }, { target: "lag" }, { target: "rolling" }, { target: "cyclic" }, { target: "leakage" }],
+  },
+  "dinov3-self-supervised-backbone": {
+    scenes: [{ target: "overview" }, { target: "two-objectives" }, { target: "dense-collapse" }, { target: "gram-anchoring" }, { target: "post-hoc" }, { target: "use-boundary" }],
+  },
+  "multiview-fusion": {
+    scenes: [{ target: "overview" }, { target: "early-fusion" }, { target: "late-fusion" }, { target: "attention-fusion" }],
+  },
+  "video-clip-sampling": {
+    scenes: [{ target: "overview" }, { target: "coverage" }, { target: "algorithm" }, { target: "sampling" }, { target: "replay" }, { target: "return-map" }],
+  },
+  "video-convolution-architectures": {
+    scenes: [{ target: "overview" }, { target: "receptive-span" }, { target: "i3d" }, { target: "r2plus1d" }, { target: "slowfast" }, { target: "return-map" }],
+  },
+  "video-transformers": {
+    scenes: [{ target: "overview" }, { target: "tubelets" }, { target: "attention-cost" }, { target: "masked-pretraining" }, { target: "return-map" }],
+  },
+  "video-understanding": {
+    scenes: [{ target: "overview" }, { target: "timestamps" }, { target: "duration" }, { target: "sampling-rate" }, { target: "aliasing" }, { target: "return-map" }],
+  },
+  "deepfake-dataset-governance": {
+    scenes: [{ target: "overview" }, { target: "provenance" }, { target: "coverage" }, { target: "release" }],
+  },
+  "deepfake-detection": {
+    scenes: [{ target: "overview" }, { target: "source-groups" }, { target: "domain-risk" }, { target: "release" }],
+  },
+  "deepfake-frequency-evidence": {
+    scenes: [{ target: "overview" }, { target: "spectrum" }, { target: "corruption" }, { target: "joint-error" }],
+  },
+  "deepfake-preprocessing-lineage": {
+    scenes: [{ target: "overview" }, { target: "detection-track" }, { target: "coverage" }, { target: "lineage" }],
+  },
+  "deepfake-video-decisions": {
+    scenes: [{ target: "overview" }, { target: "aggregation" }, { target: "parity" }, { target: "release" }],
+  },
+  "continued-pretraining": {
+    scenes: [{ target: "overview" }, { target: "corpus-mixture" }, { target: "comparable-perplexity" }, { target: "forgetting-release" }, { target: "review" }],
+  },
+  "contrastive-evaluation": {
+    scenes: [{ target: "overview" }, { target: "baseline" }, { target: "pair-audit" }, { target: "downstream" }, { target: "failure-recovery" }, { target: "decision" }],
+  },
+  "domain-data-governance": {
+    scenes: [{ target: "overview" }, { target: "group-time-split" }, { target: "rights-lineage" }, { target: "coverage-release" }, { target: "self-check" }],
+  },
+  "domain-task-finetuning": {
+    scenes: [{ target: "overview" }, { target: "demonstration" }, { target: "response-loss" }, { target: "update-scope" }, { target: "behavior-release" }, { target: "self-check" }],
+  },
+  "embedding-model-fine-tuning": {
+    scenes: [{ target: "problem" }, { target: "objective" }, { target: "architecture" }, { target: "compression" }, { target: "domain-adaptation" }, { target: "evidence" }],
+  },
+  "lexical-retrieval-bm25-inverted-index": {
+    scenes: [{ target: "overview" }, { target: "analyzer-output" }, { target: "tf-idf" }, { target: "inverted-index-posting-list" }, { target: "bm25-saturation-and-length-norm" }, { target: "lucene-source" }, { target: "failure-boundary" }, { target: "evidence" }],
+  },
+  "simclr-infonce": {
+    scenes: [{ target: "overview" }, { target: "batch" }, { target: "objective" }, { target: "temperature" }, { target: "return-map" }],
+  },
+  "supervised-contrastive-learning": {
+    scenes: [{ target: "overview" }, { target: "positive-set" }, { target: "objective" }, { target: "log-placement" }, { target: "boundaries" }, { target: "return-map" }],
+  },
+  "triplet-metric-learning": {
+    scenes: [{ target: "overview" }, { target: "geometry" }, { target: "margin" }, { target: "mining" }, { target: "return-map" }],
+  },
+  "document-parsing-and-table-extraction": {
+    scenes: [{ target: "problem" }, { target: "layout-and-order" }, { target: "ocr" }, { target: "table-structure" }, { target: "table-normalization" }, { target: "metadata-and-chunking" }],
+  },
+  "embedding-serving-contract": {
+    scenes: [{ target: "overview" }, { target: "serialization" }, { target: "truncation" }, { target: "index-artifact" }, { target: "qdrant-search-quality" }, { target: "search-latency" }, { target: "index-rollout" }],
+  },
+  "graphrag-community-and-multihop-search": {
+    scenes: [{ target: "problem" }, { target: "index" }, { target: "community" }, { target: "search-modes" }, { target: "local-search" }, { target: "global-and-drift" }, { target: "multihop" }, { target: "evidence" }],
+  },
+  "image-embedding-pipeline": {
+    scenes: [{ target: "overview" }, { target: "preprocessing" }, { target: "pooling" }, { target: "similarity" }, { target: "pipeline-contract" }, { target: "evaluation" }],
+  },
+  "image-text-contrastive-pretraining": {
+    scenes: [{ target: "overview" }, { target: "softmax-loss" }, { target: "sigmoid-loss" }, { target: "batch-and-negatives" }, { target: "zero-shot" }, { target: "boundary" }],
+  },
+  "knowledge-graph-construction": {
+    scenes: [{ target: "problem" }, { target: "extraction" }, { target: "schema-guided-extraction" }, { target: "dedup" }, { target: "property-graph" }, { target: "validation" }, { target: "pipeline" }, { target: "graph-traversal" }, { target: "review" }, { target: "evidence" }],
+  },
+  "query-transformation-and-adaptive-retrieval": {
+    scenes: [{ target: "multi-query" }, { target: "hyde" }, { target: "step-back" }, { target: "adaptive-loop" }, { target: "self-rag-crag" }],
+  },
+  "reranker-finetuning": {
+    scenes: [{ target: "overview" }, { target: "data" }, { target: "negatives" }, { target: "loss" }, { target: "judge" }, { target: "latency" }],
+  },
+  "retrieval-embedding-distillation-pipeline": {
+    scenes: [{ target: "overview" }, { target: "data" }, { target: "query-generation" }, { target: "hard-negatives" }, { target: "distillation" }, { target: "ablation" }, { target: "evaluation" }],
+  },
+  "context-provenance-freshness": {
+    scenes: [{ target: "overview" }, { target: "fragment-shape" }, { target: "conflict" }, { target: "release" }],
+  },
+  "continual-learning-foundations": {
+    scenes: [{ target: "learning-modes" }, { target: "stability-plasticity" }, { target: "strategies" }, { target: "adaptation" }, { target: "cadence-freshness" }],
+  },
+  "fine-tuning-tradeoffs-forgetting-and-merging": {
+    scenes: [{ target: "goal-taxonomy" }, { target: "data-tradeoff" }, { target: "forgetting" }, { target: "mitigation" }, { target: "merging" }, { target: "checkpoint-ablation" }],
+  },
+  "laya-system1-decision-model": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "sequence" }, { target: "why-markers" }, { target: "names" }, { target: "trace" }, { target: "model-source" }, { target: "rlcd" }, { target: "calibration" }, { target: "router" }, { target: "benchmarks" }, { target: "boundary" }, { target: "review" }],
+  },
+  "prompt-engineering": {
+    scenes: [{ target: "overview" }, { target: "instruction-following" }, { target: "instruction-evidence" }, { target: "prompt-layer" }, { target: "anti-patterns" }, { target: "prompt-sensitivity" }, { target: "prompt-versioning" }],
+  },
+  "prompt-few-shot": {
+    scenes: [{ target: "overview" }, { target: "prompt-roles" }, { target: "prompt-template" }, { target: "few-shot" }, { target: "example-selection" }, { target: "example-order" }, { target: "example-cost" }],
+  },
+  "xml-prompting": {
+    scenes: [{ target: "overview" }, { target: "basic-tags" }, { target: "advanced-tags" }, { target: "parsing" }, { target: "best-practices" }],
+  },
+  "lora-variants-and-settings": {
+    scenes: [{ target: "overview" }, { target: "scale" }, { target: "lrplus" }, { target: "direction" }, { target: "init" }, { target: "choose" }],
+  },
+  "model-and-data-licensing": {
+    scenes: [{ target: "overview" }, { target: "three" }, { target: "model-output" }, { target: "plan" }, { target: "data" }, { target: "api-terms" }, { target: "privacy" }, { target: "card" }],
+  },
+  "ontology-schema-evolution-and-failures": {
+    scenes: [{ target: "overview" }, { target: "kinds" }, { target: "notations" }, { target: "tools" }, { target: "regress" }, { target: "backfill" }, { target: "extend" }, { target: "twelve" }, { target: "critique" }, { target: "sources-check" }],
+  },
+  "owl-inference-shacl-validation-sparql": {
+    scenes: [{ target: "overview" }, { target: "triples" }, { target: "domain" }, { target: "open-world" }, { target: "fit" }, { target: "shacl" }, { target: "sparql" }, { target: "quantity" }, { target: "order" }, { target: "vocab" }, { target: "sources-check" }],
+  },
+  "response-distillation-practice": {
+    scenes: [{ target: "overview" }, { target: "kinds" }, { target: "steps" }, { target: "disagree" }, { target: "rationale" }, { target: "human-eval" }, { target: "wins" }, { target: "sources-check" }],
+  },
+  "on-policy-distillation": {
+    scenes: [{ target: "overview" }, { target: "state-mismatch" }, { target: "teacher-feedback" }, { target: "multi-teacher" }, { target: "motif-mopd-case" }, { target: "release-gate" }],
+  },
+  "one-shot-llm-pruning": {
+    scenes: [{ target: "overview" }, { target: "calibration" }, { target: "reconstruction" }],
+  },
+  "pruning-recovery-deployment": {
+    scenes: [{ target: "overview" }, { target: "state-ownership" }, { target: "mask-invariant" }, { target: "runtime-receipt" }, { target: "release" }, { target: "rollback" }],
+  },
+  "quantization-aware-training": {
+    scenes: [{ target: "overview" }, { target: "fake-quant" }, { target: "ste" }, { target: "release" }],
+  },
+  "quantization-formats-and-granularity": {
+    scenes: [{ target: "overview" }, { target: "integer-formats" }, { target: "floating-point-formats" }, { target: "extreme-low-bit" }, { target: "zero-point-symmetry" }, { target: "granularity" }],
+  },
+  "self-distillation": {
+    scenes: [{ target: "overview" }, { target: "generation-contract" }, { target: "inheritance-audit" }, { target: "stop-gate" }],
+  },
+  "sequence-distillation": {
+    scenes: [{ target: "overview" }, { target: "sequence-loss" }, { target: "provenance" }, { target: "coverage-release" }],
+  },
+  "smoothquant-activation-smoothing": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "picture" }, { target: "why-outer-axis" }, { target: "names" }, { target: "trace" }, { target: "source-smooth" }, { target: "source-calibration" }, { target: "engines" }, { target: "paper-smoothquant" }, { target: "boundary" }, { target: "review" }],
+  },
+  "structured-pruning": {
+    scenes: [{ target: "overview" }, { target: "compression-taxonomy" }, { target: "shape-propagation" }, { target: "nm-pattern" }, { target: "pruning-granularity" }, { target: "sparse-kernel-execution" }],
+  },
+  "sub-4bit-quantization": {
+    scenes: [{ target: "overview" }, { target: "bytes" }, { target: "grid" }, { target: "cliff" }, { target: "native" }, { target: "hardware" }, { target: "small-models" }, { target: "limits" }],
+  },
+  "unstructured-pruning": {
+    scenes: [{ target: "overview" }, { target: "storage-break-even" }, { target: "movement-score" }],
+  },
 };

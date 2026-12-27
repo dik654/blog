@@ -16,22 +16,22 @@ const SCENES = [
   {
     label: "원래 dense 계산",
     summary: "16칸 = 100%",
-    note: "token row 하나가 모든 input과 모든 output의 조합을 계산하므로 계산량은 이 사각형의 넓이에 비례합니다. 칸 하나는 각 축 폭의 1/4로 나눈 그림용 분할입니다.",
+    note: "token row 하나가 input과 output의 모든 조합을 계산하니 계산량은 이 사각형의 넓이에 비례한다. 칸 하나는 축 폭을 1/4씩 나눈 그림용 분할이다.",
   },
   {
     label: "input width를 75% 남김 (α = .75)",
     summary: "12칸 = 75%",
-    note: "input channel 1/4을 지우면 그 행 전체가 사라집니다. 남은 비율을 이 글은 retention ratio라 부르고 input 쪽을 α로 씁니다.",
+    note: "input channel 1/4을 지우면 그 행이 통째로 사라진다. 남은 비율을 이 글에서는 retention ratio라 부르고, input 쪽은 α로 쓴다.",
   },
   {
     label: "output width도 75% 남김 (β = .75)",
     summary: ".75 × .75 = 56.25%",
-    note: "output 쪽 1/4(β = .75)은 남은 12칸에서 다시 열 하나를 지웁니다. 두 축이 각각 줄어 넓이는 75%가 아니라 9/16 = 56.25%입니다.",
+    note: "output 쪽 1/4(β = .75)은 남은 12칸에서 열 하나를 더 지운다. 두 축이 따로따로 줄어드니 넓이는 75%가 아닌 9/16 = 56.25%다.",
   },
   {
     label: "dependency를 실제로 제거해 작은 dense 행렬로",
     summary: "3×3 dense · 계산 43.75% 감소",
-    note: "줄어드는 것은 bias·memory·launch를 뺀 주된 arithmetic입니다. alignment와 occupancy 때문에 latency가 정확히 43.75% 줄었다는 뜻은 아닙니다.",
+    note: "줄어드는 것은 bias·memory·launch를 뺀 주된 arithmetic이다. alignment와 occupancy가 끼어들기 때문에 latency가 정확히 43.75% 줄었다는 뜻은 아니다.",
   },
 ] as const;
 
@@ -39,8 +39,8 @@ export default function RetentionAreaViz() {
   return (
     <SceneShell
       eyebrow="두 축의 retention"
-      title="두 축을 각각 75% 남기면 남는 계산은 넓이 9/16입니다"
-      description="세로는 input width(d_in), 가로는 output width(d_out)입니다. 채운 칸은 아직 계산하는 input·output 조합, 점선 칸은 지운 조합입니다."
+      title="두 축을 각각 75% 남기면 남는 계산은 넓이 9/16이다"
+      description="세로는 input width(d_in), 가로는 output width(d_out)다. 채운 칸은 아직 계산하는 input·output 조합이고 점선 칸은 지운 조합이다."
       ariaLabel="input과 output width를 각각 75퍼센트 남길 때 dense 계산 넓이가 16칸에서 9칸으로 줄어드는 과정"
       scenes={SCENES}
       render={(active) => {

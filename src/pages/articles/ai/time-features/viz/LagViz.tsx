@@ -10,7 +10,7 @@ export default function LagViz() {
     <figure data-viz="point-in-time-lag-ledger" className="min-w-0 rounded-xl border border-border/75 bg-card p-4 sm:p-6">
       <figcaption>
         <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary/75">Cutoff · 08-01 00:00</p>
-        <p className="mt-2 text-lg font-semibold">Event는 과거여도 cutoff 뒤에 도착했다면 lag 후보가 아닙니다</p>
+        <p className="mt-2 text-lg font-semibold">Event는 과거여도 cutoff 뒤에 도착했다면 lag 후보가 아니다</p>
       </figcaption>
       <div className="mt-6 overflow-hidden rounded-lg border border-border/70">
         <div className="grid grid-cols-[1fr_.7fr_1fr_.65fr] gap-3 bg-muted/35 px-3 py-3 text-xs font-semibold text-muted-foreground sm:px-4">
@@ -23,7 +23,7 @@ export default function LagViz() {
           </div>
         ))}
       </div>
-      <p className="mt-4 text-sm leading-6 text-muted-foreground">이 예에서 07-30 value 15가 latest available lag입니다. 07-27 value 18은 더 오래된 event가 아니라 늦게 도착한 미래 정보로 처리합니다.</p>
+      <p className="mt-4 text-sm leading-6 text-muted-foreground">이 예에서 07-30 value 15가 latest available lag다. 07-27 value 18은 더 오래된 event가 아니라 늦게 도착한 미래 정보로 처리한다.</p>
     </figure>
   );
 }

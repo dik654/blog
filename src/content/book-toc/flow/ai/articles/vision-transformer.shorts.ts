@@ -6,7 +6,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 글 머리 큰 그림: ai/vision-transformer(4권 9장 9.5). 장 층의 "ViT" 칸(C1·R2)을 확대한 그림이다.
  * 주인공 ‘요청 하나’(분홍 원 점, C0·R0)는 224×224×3 이미지다.
  */
-const ZOOM = { path: ["4권 만들기", "이미지 분류", "ViT"], origin: { x: 222, y: 173 } } as const;
+const ZOOM = { path: ["4권 만들기", "이미지 분류", "ViT"], origin: { x: 66, y: 196 } } as const;
 const N = (id: string, label: string, role: string, x: number, y: number, tone: ShortNode["tone"] = "base"): ShortNode => ({ id, label, role, x, y, tone });
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {

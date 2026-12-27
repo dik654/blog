@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortExplainerSpec, ShortScene } from "../../../../components/viz/short-explainer-types.ts";
 import { snakeFlow } from "./adapt-ontology-diagrams.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /** 4권 5부 21장 ‘결정에서 거꾸로 설계한다’ 흐름. 부 그림의 21장 칸에서 확대한다(origin 66, 99).
  * 본문 대응: ontology-design-from-decisions → ontology-identifiers-time-history. */
@@ -14,7 +15,7 @@ export const ONTOLOGY_DESIGN_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-onto-design",
   tag: "21장 설계",
   question: "개체는 어떻게 뽑을까?",
-  scenes: [
+  scenes: ([
     {
       label: "도입",
       title: "명사를 다 적으면 너무 많아진다",
@@ -51,5 +52,5 @@ export const ONTOLOGY_DESIGN_FLOW_SHORT: ShortExplainerSpec = {
       narration: "22장은 표를 객체로 올린다. 정한 키에 맞춰 원천의 행을 옮긴다.",
       mentions: ["표를 객체로"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("ontology-design")),
 };

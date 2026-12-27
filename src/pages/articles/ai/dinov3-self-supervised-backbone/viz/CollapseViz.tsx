@@ -7,10 +7,10 @@ import MobileStageFlow from "./MobileStageFlow";
 const SCENES = ["학습 초반", "학습 중반", "학습 후반", "downstream 영향"] as const;
 
 const NOTES = [
-  "설명용 행렬에서는 물체 패치끼리 높고 배경과는 낮아 두 블록이 보입니다. 논문은 20만 스텝의 기준 패치 similarity map이 매끄럽고 국소적이라고 보고합니다.",
-  "학습이 이어지면 기준 패치와 무관한 위치의 유사도가 올라가기 시작합니다. 이미지 전체를 구분하는 지표는 같은 기간 계속 좋아질 수 있습니다.",
-  "60만 스텝 이후 저자 보고의 similarity map은 더 시끄럽고 덜 국소적입니다. 이 행렬은 그 대비 감소를 단순화한 설명용 예시입니다.",
-  "사전학습 손실이나 분류 점수만 보면 놓칠 수 있습니다. 얼린 패치 출력에 선형 분할 head를 붙인 dense 평가를 함께 봐야 합니다.",
+  "설명용 행렬에서는 물체 패치끼리 높고 배경과는 낮아 두 블록이 보인다. 논문은 20만 스텝의 기준 패치 similarity map이 매끄럽고 국소적이라고 보고한다.",
+  "학습이 이어지면 기준 패치와 무관한 위치의 유사도가 올라가기 시작한다. 이미지 전체를 구분하는 지표는 같은 기간 계속 좋아질 수 있다.",
+  "60만 스텝 이후 저자 보고의 similarity map은 더 시끄럽고 덜 국소적이다. 이 행렬은 그 대비 감소를 단순화한 설명용 예시다.",
+  "사전학습 손실이나 분류 점수만 보면 놓칠 수 있다. 얼린 패치 출력에 선형 분할 head를 붙인 dense 평가를 함께 봐야 한다.",
 ] as const;
 
 const MOBILE_STAGES = [
@@ -40,9 +40,9 @@ export default function CollapseViz() {
   return (
     <VizFrame documentFlow
       eyebrow="dense feature 붕괴"
-      title="무관한 패치까지 비슷해지면 국소성이 흐려집니다"
-      description="한 이미지 안 패치 8개의 유사도 행렬을 단계별로 그렸습니다. 진할수록 닮은 쌍입니다."
-      note="설명을 위해 만든 예시 행렬이며 특정 체크포인트의 실측값이 아닙니다."
+      title="무관한 패치까지 닮아 가며 흐려지는 국소성"
+      description="한 이미지 안 패치 8개의 유사도 행렬을 단계별로 그렸다. 진할수록 닮은 쌍이다."
+      note="설명을 위해 만든 예시 행렬이며 특정 체크포인트의 실측값이 아니다."
       className="my-8 !block !h-auto !max-h-none !overflow-visible"
       canvasClassName="!h-auto !max-h-none !flex-none !overflow-visible"
     >

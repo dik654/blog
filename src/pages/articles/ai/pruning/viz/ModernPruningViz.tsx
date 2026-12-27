@@ -281,22 +281,22 @@ export function PruningMaskViz() {
 
 export function UnstructuredPruningViz() {
   const labels = [
-    "개별 weight를 score로 정렬합니다",
-    "낮은 score를 mask로 제거합니다",
-    "남은 value와 index를 함께 저장합니다",
-    "Target sparse kernel에서 손익을 측정합니다",
+    "개별 weight를 score로 줄 세운다",
+    "낮은 score를 mask로 지운다",
+    "남은 value와 index를 함께 저장한다",
+    "Target sparse kernel에서 손익을 잰다",
   ] as const;
   const notes = [
-    "Magnitude와 movement는 importance를 만드는 근거가 다릅니다.",
-    "같은 sparsity라도 어느 layer를 얼마나 지웠는지에 따라 품질이 달라집니다.",
-    "불규칙한 위치는 주소표가 필요하므로 0이 많다는 사실만으로 파일이 작아지지 않습니다.",
-    "저장량 이득과 gather·index 비용을 포함한 latency 이득은 별도 gate입니다.",
+    "Magnitude와 movement는 importance를 매기는 근거부터 다르다.",
+    "Sparsity가 같아도 어느 layer를 얼마나 지웠느냐에 따라 품질이 달라진다.",
+    "남은 자리가 불규칙하면 주소표가 있어야 하니, 0이 많다고 파일이 곧 작아지지는 않는다.",
+    "저장량 이득과, gather·index 비용까지 넣은 latency 이득은 따로 판정한다.",
   ] as const;
   return (
     <Scene
       id="unstructured-pruning-viz"
       title="Score에서 sparse payload까지"
-      description="불규칙한 weight 제거가 value·index artifact와 kernel 측정으로 이어지는 흐름입니다."
+      description="불규칙한 weight 제거가 value·index artifact를 거쳐 kernel 측정까지 이어지는 흐름."
       labels={labels}
       notes={notes}
       controlLabels={["Score", "Mask", "Value·index", "Kernel"]}
@@ -388,22 +388,22 @@ export function UnstructuredPruningViz() {
 
 export function StructuredPruningViz() {
   const labels = [
-    "연결된 tensor shape를 찾습니다",
-    "Channel을 앞뒤 layer에서 함께 제거합니다",
-    "N:M은 shape 대신 local pattern을 고정합니다",
-    "Compiler가 실제 tactic을 고르는지 확인합니다",
+    "연결된 tensor shape를 찾는다",
+    "Channel을 앞뒤 layer에서 함께 지운다",
+    "N:M은 shape 대신 local pattern을 묶어 둔다",
+    "Compiler가 실제로 그 tactic을 고르는지 본다",
   ] as const;
   const notes = [
-    "Channel 하나는 현재 output이자 다음 layer input입니다.",
-    "Shape를 실제로 줄여야 일반 dense GEMM도 더 작은 행렬을 계산합니다.",
-    "2:4는 모든 네 weight 묶음마다 두 개를 남기는 제약이며 전체 50%와 다릅니다.",
-    "적격 pattern이어도 dtype·axis·shape에서 dense tactic이 더 빠를 수 있습니다.",
+    "Channel 하나는 지금 layer의 output이면서 다음 layer의 input이다.",
+    "Shape를 실제로 줄여야 일반 dense GEMM도 더 작은 행렬을 계산한다.",
+    "2:4는 네 weight 묶음마다 빠짐없이 두 개를 남기라는 제약이라 전체 50%와는 다르다.",
+    "Pattern이 적격이어도 dtype·axis·shape에 따라서는 dense tactic이 더 빠를 수 있다.",
   ] as const;
   return (
     <Scene
       id="structured-pruning-viz"
       title="Shape pruning과 N:M의 다른 형태"
-      description="Graph dimension 축소와 local sparse pattern을 같은 그림에서 구분합니다."
+      description="Graph dimension을 줄이는 길과 local sparse pattern을 한 그림에서 가른다."
       labels={labels}
       notes={notes}
       controlLabels={["연결 shape", "Channel 축소", "N:M", "Tactic"]}
@@ -497,22 +497,22 @@ export function StructuredPruningViz() {
 
 export function OneShotLlmPruningViz() {
   const labels = [
-    "Calibration prompts를 slice로 모읍니다",
-    "Layer input X를 기록합니다",
-    "SparseGPT와 Wanda가 다른 score를 만듭니다",
-    "Held-out slice에서 mask를 비교합니다",
+    "Calibration prompts를 slice별로 모은다",
+    "Layer input X를 적어 둔다",
+    "SparseGPT와 Wanda는 score를 다르게 만든다",
+    "Held-out slice에서 mask를 견준다",
   ] as const;
   const notes = [
-    "언어·길이·domain이 빠진 activation은 deployment importance를 대표하지 못할 수 있습니다.",
-    "One-shot은 label 없이도 X를 쓰지만 tokenizer·packing·attention mask를 고정해야 합니다.",
-    "SparseGPT는 layer output reconstruction과 compensation을, Wanda는 |w|와 input norm의 곱을 사용합니다.",
-    "같은 sparsity에서 slice quality와 runtime을 비교해야 method 이름이 아니라 배포 후보를 고를 수 있습니다.",
+    "어떤 언어·길이·domain이 빠진 activation은 배포 때의 importance를 대표하지 못할 수 있다.",
+    "One-shot은 label 없이 X를 쓰지만 tokenizer·packing·attention mask는 고정해야 한다.",
+    "SparseGPT는 layer output의 reconstruction과 compensation을 쓰고, Wanda는 |w|에 input norm을 곱한 값을 쓴다.",
+    "같은 sparsity에서 slice quality와 runtime을 견줘야 method 이름이 아닌 배포 후보를 고를 수 있다.",
   ] as const;
   return (
     <Scene
       id="one-shot-llm-pruning-viz"
       title="Calibration에서 one-shot mask까지"
-      description="대표 prompt가 layer activation을 만들고 두 method의 다른 판단으로 이어지는 흐름입니다."
+      description="대표 prompt가 layer activation을 만들고 두 method의 서로 다른 판단으로 갈라지는 흐름."
       labels={labels}
       notes={notes}
       controlLabels={["Prompt 표본", "Layer input", "두 판단", "검증"]}
@@ -612,22 +612,22 @@ export function OneShotLlmPruningViz() {
 
 export function PruningRecoveryViz() {
   const labels = [
-    "Mask와 checkpoint를 한 generation으로 고정합니다",
-    "Update 뒤 weight와 optimizer state를 다시 mask합니다",
-    "Artifact를 target engine으로 build합니다",
-    "Quality·memory·latency frontier에서 승인합니다",
+    "Mask와 checkpoint를 한 generation으로 묶는다",
+    "Update 뒤 weight와 optimizer state에 mask를 다시 곱한다",
+    "Artifact를 target engine으로 build한다",
+    "Quality·memory·latency frontier에서 승인한다",
   ] as const;
   const notes = [
-    "Fixed-mask recovery는 지운 연결을 다시 뽑는 단계가 아닙니다.",
-    "Weight만 0으로 만들면 momentum이 다음 step에 연결을 되살릴 수 있어 optimizer state도 같은 mask를 따릅니다.",
-    "Sparsity 숫자가 아니라 실제 packing·fallback·chosen tactic이 들어간 artifact를 시험합니다.",
-    "더 sparse한 후보가 아니라 quality gate를 지키며 필요한 runtime 축을 개선한 후보를 선택합니다.",
+    "Fixed-mask recovery에서는 지운 연결을 다시 뽑지 않는다.",
+    "Weight만 0으로 만들면 momentum이 다음 step에 연결을 되살릴 수 있으니 optimizer state도 같은 mask를 따른다.",
+    "시험 대상은 sparsity 숫자가 아니라 실제 packing·fallback·chosen tactic이 담긴 artifact다.",
+    "더 sparse한 후보를 고르는 것이 아니라, quality gate를 지키면서 필요한 runtime 축을 개선한 후보를 고른다.",
   ] as const;
   return (
     <Scene
       id="pruning-recovery-viz"
       title="Recovery에서 runtime release까지"
-      description="고정 mask 불변식과 실제 배포 승인을 하나의 receipt 흐름으로 보여 줍니다."
+      description="고정 mask 불변식에서 실제 배포 승인까지를 receipt 하나의 흐름으로 본다."
       labels={labels}
       notes={notes}
       controlLabels={["Generation", "Mask 유지", "Build", "Release"]}

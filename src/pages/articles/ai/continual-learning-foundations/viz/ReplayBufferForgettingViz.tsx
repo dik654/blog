@@ -18,10 +18,10 @@ const TASK_A_AFTER = [55, 78, 85, 87] as const;
 const TASK_A_BEFORE = 90;
 
 const NOTES = [
-  "Task A를 90% 정확도로 학습한 뒤 buffer 없이 task B를 학습하면 task A 정확도가 55%까지 떨어집니다. 35%p가 forgetting입니다.",
-  "Task A 데이터의 1%만 buffer에 남겨도 정확도가 78%로 회복됩니다. 적은 표본만으로도 하락폭이 크게 줄어듭니다.",
-  "Buffer를 10%로 늘리면 85%까지 회복됩니다. 하락폭이 5%p까지 줄었습니다.",
-  "Buffer를 50%까지 늘려도 87%로, 10% 대비 개선은 2%p뿐입니다. 저장 비용 대비 이득이 줄어드는 지점입니다.",
+  "Task A를 90% 정확도로 학습한 뒤 buffer 없이 task B를 학습하면 task A 정확도가 55%까지 떨어진다. 35%p가 forgetting이다.",
+  "Task A 데이터를 1%만 buffer에 남겨도 정확도는 78%로 회복된다. 적은 표본으로도 하락폭이 크게 줄어든다.",
+  "Buffer를 10%로 늘리면 85%까지 회복되고, 하락폭은 5%p까지 줄어든다.",
+  "Buffer를 50%까지 늘려도 87%라서 10%보다 나아지는 몫은 2%p뿐이다. 저장 비용에 견준 이득이 줄어드는 지점이다.",
 ] as const;
 
 export default function ReplayBufferForgettingViz() {
@@ -33,9 +33,9 @@ export default function ReplayBufferForgettingViz() {
   return (
     <VizFrame
       eyebrow="Experience replay"
-      title="Task A 90%가 Task B 뒤 buffer 0·1·10·50%에서 55·78·85·87%로 남습니다"
-      description="같은 고정 사례에서 replay buffer 크기와 Task A 정확도의 회복폭을 함께 비교합니다."
-      note="숫자는 buffer 크기와 forgetting의 관계를 보여주기 위한 예시 값이며 특정 논문의 실측치가 아닙니다."
+      title="Task A 90%는 Task B 뒤에 buffer 0·1·10·50%에서 55·78·85·87%로 남는다"
+      description="같은 고정 사례에서 replay buffer 크기와 Task A 정확도의 회복폭을 함께 비교한다."
+      note="숫자는 buffer 크기와 forgetting의 관계를 보여 주려는 예시 값이며 특정 논문의 실측치가 아니다."
     >
       <div
         id={scenes.playbackId}

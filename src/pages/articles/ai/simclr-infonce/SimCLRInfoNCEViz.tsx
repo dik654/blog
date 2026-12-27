@@ -94,20 +94,20 @@ function ViewCell({ label, source, relation, active }: {
 
 export function SimCLRBatchShapeViz() {
   const labels = [
-    "원본 세 개를 고릅니다",
-    "원본마다 view 두 개를 만듭니다",
-    "A₁을 anchor로 고릅니다",
-    "자기 자신을 뺀 다섯 후보를 만듭니다",
+    "원본 세 개를 고른다",
+    "원본마다 view를 두 개씩 만든다",
+    "A₁을 anchor로 고른다",
+    "자기 자신을 뺀 다섯 후보를 만든다",
   ] as const;
   const notes = [
-    "설명용 batch에는 원본 A·B·C가 있습니다. 원본 sample 수는 N=3입니다.",
-    "각 원본에 augmentation을 독립적으로 두 번 적용해 A₁·A₂부터 C₁·C₂까지 2N=6개 encoder 입력을 만듭니다.",
-    "A₁이 기준 view가 되면 같은 원본에서 나온 A₂가 positive입니다.",
-    "A₁ 자신은 분모에서 제외합니다. 남은 다섯 후보 중 A₂ 하나가 positive이고 B₁·B₂·C₁·C₂ 네 개가 negative로 취급됩니다.",
+    "설명용 batch에는 원본 A·B·C가 있어 원본 sample 수가 N=3이다.",
+    "원본마다 augmentation을 따로 두 번 적용하면 A₁·A₂부터 C₁·C₂까지 2N=6개의 encoder 입력이 나온다.",
+    "A₁이 기준 view가 되면 같은 원본에서 나온 A₂가 positive다.",
+    "A₁ 자신은 분모에서 뺀다. 남은 다섯 후보 가운데 A₂ 하나가 positive이고 B₁·B₂·C₁·C₂ 네 개는 negative로 취급한다.",
   ] as const;
 
   return (
-    <Scene id="simclr-batch-shape" eyebrow="Batch shape" title="원본 3개가 6개 view와 5개 후보로 펼쳐집니다" description="A₁ 한 개를 따라 source→view→anchor→candidate set을 확인합니다." labels={labels} notes={notes}>
+    <Scene id="simclr-batch-shape" eyebrow="Batch shape" title="원본 3개가 6개 view와 5개 후보로 펼쳐진다" description="A₁ 하나를 따라 source→view→anchor→candidate set을 확인한다." labels={labels} notes={notes}>
       {(active) => (
         <div role="img" aria-label={notes[active]}>
           <div className="grid grid-cols-3 gap-2">
@@ -154,20 +154,20 @@ export function SimCLRBatchShapeViz() {
 
 export function NTXentCalculationViz() {
   const labels = [
-    "A₁과 후보의 cosine을 적습니다",
-    "Temperature로 나눠 logit을 만듭니다",
-    "지수 점수를 모두 더합니다",
-    "Positive 확률과 loss를 계산합니다",
+    "A₁과 후보의 cosine을 적는다",
+    "temperature로 나눠 logit을 만든다",
+    "지수 점수를 모두 더한다",
+    "positive 확률과 loss를 계산한다",
   ] as const;
   const notes = [
-    "설명용 cosine은 A₂부터 C₂까지 0.8·0.4·0.1·−0.1·0.0입니다. 첫 후보 A₂가 positive입니다.",
-    "τ=0.5로 나누면 logit은 1.6·0.8·0.2·−0.2·0.0이 됩니다.",
-    "각 logit의 exp를 더한 partition Z는 반올림해 10.219입니다.",
-    "Positive exp(1.6)을 Z로 나누면 p(A₂|A₁)=0.485이고 −log를 취한 loss는 0.724입니다.",
+    "설명용 cosine은 A₂부터 C₂까지 0.8·0.4·0.1·−0.1·0.0이고, 첫 후보 A₂가 positive다.",
+    "τ=0.5로 나누면 logit은 1.6·0.8·0.2·−0.2·0.0이 된다.",
+    "각 logit의 exp를 더한 partition Z는 반올림해 10.219다.",
+    "Positive의 exp(1.6)을 Z로 나누면 p(A₂|A₁)=0.485이고, −log를 취한 loss는 0.724다.",
   ] as const;
 
   return (
-    <Scene id="simclr-ntxent-calculation" eyebrow="NT-Xent calculation" title="다섯 후보의 점수가 positive 확률 0.485가 됩니다" description="같은 숫자로 cosine→logit→exp→probability→loss를 끝까지 계산합니다." labels={labels} notes={notes}>
+    <Scene id="simclr-ntxent-calculation" eyebrow="NT-Xent calculation" title="다섯 후보의 점수가 positive 확률 0.485가 된다" description="같은 숫자로 cosine→logit→exp→probability→loss를 끝까지 계산한다." labels={labels} notes={notes}>
       {(active) => (
         <div role="img" aria-label={notes[active]}>
           <div className="overflow-x-auto">
@@ -207,20 +207,20 @@ export function NTXentCalculationViz() {
 
 export function TemperatureCollisionViz() {
   const labels = [
-    "Similarity 차이 0.1을 고정합니다",
-    "τ=1에서는 점수 비가 1.11입니다",
-    "τ=0.1에서는 점수 비가 2.72입니다",
-    "Hidden positive면 더 강한 오답이 됩니다",
+    "similarity 차이 0.1을 고정한다",
+    "τ=1에서는 점수 비가 1.11이다",
+    "τ=0.1에서는 점수 비가 2.72다",
+    "hidden positive라면 오답이 더 세진다",
   ] as const;
   const notes = [
-    "두 후보의 cosine 차이가 0.1이라고 두고 temperature만 바꿉니다.",
-    "exp(0.1/1)=1.11이므로 후보 간 상대 가중치 차이가 완만합니다.",
-    "exp(0.1/0.1)=exp(1)=2.72로 차이가 커집니다.",
-    "다른 source ID가 실제로 같은 상품이면 분모에 둔 후보는 false negative입니다. 작은 τ는 잘못된 밀어내기도 강화하므로 duplicate audit과 함께 고릅니다.",
+    "두 후보의 cosine 차이를 0.1로 두고 temperature만 바꾼다.",
+    "exp(0.1/1)=1.11이라서 후보 사이의 상대 가중치 차이가 완만하다.",
+    "exp(0.1/0.1)=exp(1)=2.72로 차이가 커진다.",
+    "source ID가 달라도 실제로 같은 상품이면, 분모에 둔 그 후보는 false negative다. 작은 τ는 잘못된 밀어내기까지 키우므로 duplicate audit과 함께 고른다.",
   ] as const;
 
   return (
-    <Scene id="simclr-temperature-collision" eyebrow="Temperature boundary" title="Temperature는 후보 관계가 틀렸을 때도 같은 힘을 키웁니다" description="같은 0.1 차이를 두 temperature와 hidden-positive 반례에 적용합니다." labels={labels} notes={notes}>
+    <Scene id="simclr-temperature-collision" eyebrow="Temperature boundary" title="temperature는 후보 관계가 틀렸을 때도 같은 힘을 키운다" description="같은 0.1 차이를 두 temperature와 hidden-positive 반례에 적용한다." labels={labels} notes={notes}>
       {(active) => (
         <div role="img" aria-label={notes[active]}>
           <div className="grid gap-px bg-border p-px sm:grid-cols-[1fr_auto_1fr] sm:items-stretch">

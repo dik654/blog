@@ -1,5 +1,7 @@
 import EvaluationBoundaryViz from "./viz/EvaluationBoundaryViz";
 import MarginalBlindSpotViz from "./viz/MarginalBlindSpotViz";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { ECOD_COMPARE } from "./viz/section-flows.shorts";
 
 const methods = [
   ["ECOD", "feature별 marginal tail", "Global tail anomaly와 빠른 contribution 확인", "feature 조합·local anomaly·중복 signal"],
@@ -12,8 +14,8 @@ export default function Comparison() {
   return (
     <section id="comparison" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">ECOD가 틀리는 모양을 먼저 그리고 detector와 평가를 고른다</h2>
+      <div className="not-prose my-8"><ShortExplainer spec={ECOD_COMPARE} /></div>
 
-      <MarginalBlindSpotViz />
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <p className="leading-7">
           ECOD는 적어도 한 feature의 tail에 anomaly가 드러날 때 자연스럽다. 개별 marginal에서는 평범한데 조합만 비정상인 row, 정상 cluster 안의
@@ -27,8 +29,10 @@ export default function Comparison() {
         </p>
       </div>
 
+      <MarginalBlindSpotViz />
+
       <figure data-viz="detector-choice" className="not-prose my-9 overflow-hidden rounded-xl border border-border/70 bg-card">
-        <figcaption className="border-b border-border/60 px-4 py-4 sm:px-6"><p className="text-sm font-bold">Anomaly hypothesis가 바뀌면 읽어야 할 signal도 바뀝니다</p></figcaption>
+        <figcaption className="border-b border-border/60 px-4 py-4 sm:px-6"><p className="text-sm font-bold">Anomaly hypothesis가 바뀌면 읽어야 할 signal도 바뀐다</p></figcaption>
         <div className="grid gap-px bg-border/60 md:grid-cols-2">
           {methods.map(([name, signal, fit, limit]) => (
             <div key={name} className="min-w-0 bg-background p-5">
@@ -78,12 +82,12 @@ export default function Comparison() {
         <p className="text-xs font-bold text-primary">논문 읽기 · Unsupervised detector 평가</p>
         <p className="mt-2 text-sm font-semibold">On the Evaluation of Unsupervised Outlier Detection</p>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          Campos 등은 unsupervised detector 순위가 benchmark 쪽 선택에 따라 크게 바뀔 수 있다는 문제를 분석했습니다. outlier definition,
-          class distribution, dataset 변형, metric 선택이 그 요인입니다.
+          Campos 등은 benchmark를 어떻게 꾸리느냐에 따라 unsupervised detector의 순위가 크게 바뀔 수 있다는 문제를 분석했다. outlier definition,
+          class distribution, dataset 변형, metric 선택이 그 요인이다.
         </p>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          이 결과는 특정 detector가 항상 우월하다는 결론이 아니라 평가의 경계를 보여 줍니다. Ground truth와 생성 과정을 확인하고 여러 dataset과
-          metric에서 비교해야 합니다. Label이 전혀 없는 production population의 성능을 자동으로 인증하는 방법은 아닙니다.
+          이 결과가 보여 주는 것은 평가의 경계이지 특정 detector가 항상 우월하다는 결론이 아니다. Ground truth와 생성 과정을 확인하고 여러 dataset과
+          metric에서 비교해야 한다. Label이 전혀 없는 production population의 성능을 자동으로 인증하는 방법도 아니다.
         </p>
         <a className="mt-3 inline-block text-sm font-medium text-primary hover:underline" href="https://doi.org/10.1007/s10618-015-0444-8" target="_blank" rel="noreferrer">원 논문의 benchmark·metric sensitivity 보기</a>
       </div>

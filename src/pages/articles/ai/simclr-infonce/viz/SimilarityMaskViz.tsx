@@ -17,32 +17,32 @@ const SCENES = [
   {
     label: "6×6 점수판",
     summary: "6 × 6 = 36칸",
-    note: "행은 anchor, 열은 후보 view입니다. 칸 하나에 두 view의 cosine similarity가 들어갑니다. 의사코드의 cosine[anchor][index]가 이 칸입니다. 값은 batch마다 달라 여기서는 적지 않습니다.",
+    note: "행은 anchor, 열은 후보 view다. 칸 하나에 두 view의 cosine similarity가 들어가며 의사코드의 cosine[anchor][index]가 바로 이 칸이다. 값은 batch마다 달라서 여기에는 적지 않는다.",
   },
   {
     label: "대각선 지우기",
     summary: "행마다 6 − 1 = 5 후보",
-    note: "대각선 칸은 view가 자기 자신과 비교한 점수입니다. 의사코드의 index !== anchor 필터가 이 칸을 지워 행마다 다섯 후보만 남깁니다.",
+    note: "대각선 칸은 view를 자기 자신과 비교한 점수다. 의사코드의 index !== anchor 필터가 이 칸을 지우면 행마다 다섯 후보만 남는다.",
   },
   {
     label: "행마다 positive 하나",
     summary: "6행 → anchor loss 6개",
-    note: "A₁ 행의 positive는 A₂ 열이고, A₂ 행의 positive는 A₁ 열입니다. 같은 pair라도 두 행은 지우는 열이 다릅니다. 그래서 N=3 원본에서 2N=6개 loss가 나옵니다.",
+    note: "A₁ 행의 positive는 A₂ 열이고 A₂ 행의 positive는 A₁ 열이다. 같은 pair인데도 두 행이 지우는 열은 서로 달라서, N=3 원본에서 2N=6개의 loss가 나온다.",
   },
   {
     label: "positive 위치 당기기",
     summary: "positive > anchor 이면 −1",
-    note: "번호는 코드처럼 0부터 셉니다. 대각선을 빼면 그 오른쪽 열이 한 칸씩 왼쪽으로 당겨집니다. A₁ 행에서 A₂는 원래 열 1이지만 후보 배열에서는 0번입니다. B₁ 행에서 B₂는 열 3에서 2번이 됩니다. 의사코드의 positiveIndex가 이 보정입니다.",
+    note: "번호는 코드처럼 0부터 센다. 대각선을 빼면 그 오른쪽 열이 한 칸씩 왼쪽으로 당겨지므로, A₁ 행에서 원래 열 1이던 A₂는 후보 배열에서 0번이 되고 B₁ 행에서 열 3이던 B₂는 2번이 된다. 이 보정이 의사코드의 positiveIndex다.",
   },
   {
     label: "자기 자신을 남기면",
     summary: "p 0.485 → 0.281",
-    note: "3절의 설명용 cosine과 temperature τ=0.5(cosine을 나누는 양수)를 그대로 쓴 계산입니다(가정). 길이를 1로 맞춘 vector의 자기 cosine은 1이라 A₁ 자신의 점수 1 ÷ 0.5 = 2가 A₂의 0.8 ÷ 0.5 = 1.6보다 높습니다. 후보마다 exp(점수)를 더한 분모 Z가 10.219에서 17.608로 커져 A₂ 확률은 0.281로 떨어지고 loss는 0.724에서 1.268이 됩니다.",
+    note: "3절의 설명용 cosine과 temperature τ=0.5(cosine을 나누는 양수)를 그대로 쓴 계산이다(가정). 길이를 1로 맞춘 vector의 자기 cosine은 1이라, A₁ 자신의 점수 1 ÷ 0.5 = 2가 A₂의 0.8 ÷ 0.5 = 1.6보다 높다. 후보마다 exp(점수)를 더한 분모 Z가 10.219에서 17.608로 커지면서 A₂ 확률은 0.281로 떨어지고 loss는 0.724에서 1.268이 된다.",
   },
   {
     label: "6개 loss 평균",
     summary: "(ℓ₁ + … + ℓ₆) ÷ 2N",
-    note: "A₁→A₂와 A₂→A₁을 포함해 여섯 행이 각각 다섯 후보 중 하나를 맞히는 분류 문제가 됩니다. 전체 batch loss는 이 여섯 값을 2N=6으로 나눈 평균입니다.",
+    note: "A₁→A₂와 A₂→A₁을 비롯해 여섯 행이 저마다 다섯 후보 중 하나를 맞히는 분류 문제가 된다. 전체 batch loss는 이 여섯 값을 2N=6으로 나눈 평균이다.",
   },
 ] as const;
 
@@ -187,8 +187,8 @@ export default function SimilarityMaskViz() {
   return (
     <SceneShell
       eyebrow="Similarity mask"
-      title="6×6 점수판에서 대각선을 지우면 행마다 다섯 후보가 남습니다"
-      description="행 하나가 anchor 하나의 분류 문제입니다. 의사코드가 지우는 칸과 다시 맞추는 위치를 같은 점수판에서 따라갑니다."
+      title="6×6 점수판에서 대각선을 지우면 행마다 다섯 후보가 남는다"
+      description="행 하나가 anchor 하나의 분류 문제다. 의사코드가 지우는 칸과 다시 맞추는 위치를 같은 점수판에서 따라가 보자."
       ariaLabel="SimCLR 6 view similarity 행렬에서 자기 자신을 지우고 행마다 positive를 찾는 과정"
       scenes={SCENES}
       render={(active) => (

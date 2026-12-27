@@ -133,10 +133,10 @@ export function ClipCoverageOverviewViz() {
     "선택과 판정을 receipt로 연결",
   ] as const;
   const notes = [
-    "10초 영상을 4장짜리 clip 세 개로 읽습니다. Frame budget은 12장이지만 아직 어느 시간을 봤는지는 모릅니다.",
-    "세 clip의 timestamp 구간은 [0,2], [1,3], [8,10]초입니다. 앞의 두 구간은 [1,2]에서 1초 겹칩니다.",
-    "겹침을 병합하면 [0,3]과 [8,10]만 남습니다. 관측 시간은 3+2=5초이고 coverage는 5/10=0.5입니다.",
-    "같은 평가를 다시 확인하려면 구간뿐 아니라 source·decode·crop·model·reducer revision과 결과 checksum을 하나의 receipt로 잇습니다.",
+    "10초 영상을 4장짜리 clip 세 개로 읽는다. Frame budget은 12장이지만 어느 시간을 봤는지는 아직 모른다.",
+    "세 clip의 timestamp 구간은 [0,2], [1,3], [8,10]초다. 앞의 두 구간은 [1,2]에서 1초 겹친다.",
+    "겹침을 병합하면 [0,3]과 [8,10]만 남는다. 관측 시간은 3+2=5초, coverage는 5/10=0.5.",
+    "같은 평가를 다시 확인하려면 구간뿐 아니라 source·decode·crop·model·reducer revision과 결과 checksum을 하나의 receipt로 잇는다.",
   ] as const;
 
   return (
@@ -144,7 +144,7 @@ export function ClipCoverageOverviewViz() {
       id="clip-coverage-overview"
       eyebrow="전체 경로"
       title="12장을 어디서 읽었는지부터 최종 score까지"
-      description="한 영상에서 clip 구간을 고르고, 겹침을 합친 뒤, 같은 평가를 다시 확인할 기록으로 남깁니다."
+      description="한 영상에서 clip 구간을 고르고, 겹침을 합친 뒤, 같은 평가를 다시 확인할 기록으로 남긴다."
       labels={labels}
       notes={notes}
     >
@@ -201,11 +201,11 @@ export function ClipCoverageOverviewViz() {
 }
 
 const UNION_CODE = [
-  ["// 시작 시각이 빠른 순서로 정렬합니다.", "intervals = sort_by_start(intervals)"],
-  ["// 첫 구간을 현재 병합 구간으로 둡니다.", "current = intervals[0]"],
-  ["// 다음 구간이 겹치면 끝 시각을 늘립니다.", "if next.start <= current.end:\n  current.end = max(current.end, next.end)"],
-  ["// 떨어져 있으면 현재 구간을 확정하고 새로 시작합니다.", "else:\n  merged.append(current)\n  current = next"],
-  ["// 마지막 구간을 더하고 합친 길이를 전체 길이로 나눕니다.", "merged.append(current)\ncoverage = sum(end - start) / duration"],
+  ["// 시작 시각이 빠른 순서로 정렬한다.", "intervals = sort_by_start(intervals)"],
+  ["// 첫 구간을 현재 병합 구간으로 둔다.", "current = intervals[0]"],
+  ["// 다음 구간이 겹치면 끝 시각을 늘린다.", "if next.start <= current.end:\n  current.end = max(current.end, next.end)"],
+  ["// 떨어져 있으면 현재 구간을 확정하고 새로 시작한다.", "else:\n  merged.append(current)\n  current = next"],
+  ["// 마지막 구간을 더하고 합친 길이를 전체 길이로 나눈다.", "merged.append(current)\ncoverage = sum(end - start) / duration"],
 ] as const;
 
 const UNION_STATES = [
@@ -219,11 +219,11 @@ const UNION_STATES = [
 export function IntervalUnionTraceViz() {
   const labels = ["정렬", "첫 구간", "겹침 병합", "간격에서 확정", "길이 합산"] as const;
   const notes = [
-    "시작 시각 순서가 정해져야 현재 구간의 끝과 다음 구간의 시작만 비교할 수 있습니다.",
-    "[0,2]를 아직 확정하지 않고 current로 잡습니다. 뒤 구간이 겹치면 더 길어질 수 있기 때문입니다.",
-    "다음 시작 1은 현재 끝 2보다 작으므로 두 구간은 겹칩니다. Current end를 max(2,3)=3으로 바꿉니다.",
-    "다음 시작 8은 현재 끝 3보다 큽니다. [0,3]을 merged에 넣고 [8,10]을 새 current로 둡니다.",
-    "마지막 current까지 넣으면 두 구간의 길이는 3초와 2초입니다. 5초를 영상 10초로 나눠 coverage 0.5를 얻습니다.",
+    "시작 시각 순서가 정해져야 현재 구간의 끝과 다음 구간의 시작만 비교하면 된다.",
+    "[0,2]는 아직 확정하지 않고 current로 잡는다. 뒤 구간이 겹치면 더 길어질 수 있기 때문이다.",
+    "다음 시작 1은 현재 끝 2보다 작으므로 두 구간은 겹친다. Current end를 max(2,3)=3으로 바꾼다.",
+    "다음 시작 8은 현재 끝 3보다 크다. [0,3]을 merged에 넣고 [8,10]을 새 current로 둔다.",
+    "마지막 current까지 넣으면 두 구간의 길이는 3초와 2초. 5초를 영상 10초로 나눠 coverage 0.5를 얻는다.",
   ] as const;
 
   return (
@@ -231,7 +231,7 @@ export function IntervalUnionTraceViz() {
       id="interval-union-trace"
       eyebrow="Interval union"
       title="세 구간을 두 구간으로 병합하는 실제 순서"
-      description="왼쪽 의사코드의 활성 줄과 오른쪽 current·merged 상태를 함께 따라갑니다."
+      description="왼쪽 의사코드의 활성 줄과 오른쪽 current·merged 상태를 함께 따라가 보자."
       labels={labels}
       notes={notes}
     >
@@ -280,10 +280,10 @@ export function IntervalUnionTraceViz() {
 export function SegmentSamplingPolicyViz() {
   const labels = ["90 frames를 세 구간으로 나누기", "학습에서는 구간 안에서 무작위 선택", "평가에서는 중앙 frame 선택", "실제 선택값을 receipt에 기록"] as const;
   const notes = [
-    "90 frames를 [0,30), [30,60), [60,90) 세 구간으로 나눕니다. Segment는 후보 범위를 정할 뿐 아직 frame을 고르지 않습니다.",
-    "학습 예시는 각 구간에서 7, 42, 83을 골랐습니다. 다음 epoch에는 seed와 난수 상태에 따라 다른 frame이 선택될 수 있습니다.",
-    "평가 예시는 각 구간의 중앙인 15, 45, 75를 고릅니다. TensorFlow Models 2.16.1 공식 API가 설명하는 evaluation 동작입니다.",
-    "재현할 때는 sampler 이름만 남기지 않고 실제 frame index나 timestamp, training flag, seed와 구현 revision을 기록합니다.",
+    "90 frames를 [0,30), [30,60), [60,90) 세 구간으로 나눈다. Segment는 후보 범위를 정할 뿐 아직 frame을 고르지 않는다.",
+    "학습 예시는 각 구간에서 7, 42, 83을 골랐다. 다음 epoch에는 seed와 난수 상태에 따라 다른 frame이 선택될 수 있다.",
+    "평가 예시는 각 구간의 중앙인 15, 45, 75를 고른다. TensorFlow Models 2.16.1 공식 API가 설명하는 evaluation 동작이다.",
+    "재현하려면 sampler 이름만 남겨서는 안 되고 실제 frame index나 timestamp, training flag, seed와 구현 revision을 기록한다.",
   ] as const;
   const train = [7, 42, 83];
   const evaluation = [15, 45, 75];
@@ -293,7 +293,7 @@ export function SegmentSamplingPolicyViz() {
       id="segment-sampling-policy"
       eyebrow="Sampling policy"
       title="같은 세 segment에서 학습과 평가가 다른 frame을 고르는 이유"
-      description="TSN 계열 sampling의 구간 분할은 유지하되, 학습은 다양성을 위해 무작위로 고르고 평가는 재현을 위해 중앙값을 고릅니다."
+      description="TSN 계열 sampling의 구간 분할은 유지하되, 학습은 다양성을 위해 무작위로 고르고 평가는 재현을 위해 중앙값을 고른다."
       labels={labels}
       notes={notes}
     >
@@ -329,11 +329,11 @@ export function SegmentSamplingPolicyViz() {
 export function ReplayReceiptTraceViz() {
   const labels = ["원본 식별", "시간 선택", "Tensor 확정", "Clip score 계산", "Video score 확정"] as const;
   const notes = [
-    "Receipt eval-017은 source bytes의 hash와 10초 duration에서 시작합니다. 원본이 다르면 뒤 결과를 같은 평가로 비교하지 않습니다.",
-    "세 interval과 frame PTS를 기록합니다. Sampler 이름이 같아도 실제 선택값이 다르면 입력 증거가 달라집니다.",
-    "Decode revision·pixel format·resize·crop을 적용한 tensor checksum을 남깁니다. 이 값이 다르면 model 이전 단계부터 달라진 것입니다.",
-    "고정한 model checksum에서 세 clip score 0.2, 0.8, 0.5가 나왔다고 가정합니다. Tensor는 같은데 score가 다르면 model·dtype·kernel 경계를 확인합니다.",
-    "Mean reducer는 (0.2+0.8+0.5)/3=0.5를 기록합니다. Clip score는 같은데 최종값이 다르면 reducer·threshold revision이 달라진 것입니다.",
+    "Receipt eval-017은 source bytes의 hash와 10초 duration에서 시작한다. 원본이 다르면 뒤 결과를 같은 평가로 비교하지 않는다.",
+    "세 interval과 frame PTS를 기록한다. Sampler 이름이 같아도 실제 선택값이 다르면 입력 증거가 달라진다.",
+    "Decode revision·pixel format·resize·crop을 적용한 tensor checksum을 남긴다. 이 값이 다르면 model 이전 단계부터 달라진 것이다.",
+    "고정한 model checksum에서 세 clip score 0.2, 0.8, 0.5가 나왔다고 가정한다. Tensor는 같은데 score가 다르면 model·dtype·kernel 경계를 확인한다.",
+    "Mean reducer는 (0.2+0.8+0.5)/3=0.5를 기록한다. Clip score는 같은데 최종값이 다르면 reducer·threshold revision이 달라진 것이다.",
   ] as const;
   const stages = [
     ["Source", "bytes SHA", "SOURCE_HASH"],
@@ -348,7 +348,7 @@ export function ReplayReceiptTraceViz() {
       id="replay-receipt-trace"
       eyebrow="Replay receipt"
       title="입력이 달라진 지점과 판정이 달라진 지점을 분리하기"
-      description="평가 ID eval-017을 source부터 video score까지 유지해, 두 replay가 처음 갈라지는 경계를 찾습니다."
+      description="평가 ID eval-017을 source부터 video score까지 유지해, 두 replay가 처음 갈라지는 경계를 찾는다."
       labels={labels}
       notes={notes}
     >

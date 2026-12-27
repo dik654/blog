@@ -9,23 +9,23 @@ import VizFrame from "@/components/viz/VizFrame";
 const scenes = [
   {
     code: "목록",
-    title: "검색어 하나와 순서가 있는 결과 세 개를 한 평가 단위로 묶습니다",
-    note: "설명용 가정입니다. ‘서울 야간 소아과’의 결과 A·B·C에 관련도 3·0·2를 붙이고, 사용자가 보는 상위 세 칸을 평가합니다.",
+    title: "검색어 하나와 순서가 있는 결과 세 개를 한 평가 단위로 묶는다",
+    note: "설명용 가정이다. ‘서울 야간 소아과’의 결과 A·B·C에 관련도 3·0·2를 붙이고, 사용자가 보는 상위 세 칸을 평가한다.",
   },
   {
     code: "판정",
-    title: "점수를 계산하기 전에 새 문서의 관련도를 확인합니다",
-    note: "후보 시스템이 1위에 올린 D는 아직 미판정입니다. D를 0점으로 간주하지 않고 추가 판정해 관련도 3을 얻은 뒤 두 시스템을 다시 채점합니다.",
+    title: "점수를 계산하기 전에 새 문서의 관련도를 확인한다",
+    note: "후보 시스템이 1위에 올린 D는 아직 미판정이다. D를 0점으로 간주하지 않고, 추가 판정으로 관련도 3을 얻은 뒤 두 시스템을 다시 채점한다.",
   },
   {
     code: "채점",
-    title: "첫 정답, 회수한 정답, 순서의 효용을 따로 계산합니다",
-    note: "D 판정 뒤 기존 시스템은 관련 문서 세 개 중 A·C 두 개를, 후보 시스템은 D·A·C 세 개를 회수합니다. NDCG@3은 각각 0.658과 1.000입니다.",
+    title: "첫 정답, 회수한 정답, 순서의 효용은 따로 계산한다",
+    note: "D를 판정한 뒤 기존 시스템은 관련 문서 세 개 중 A·C 두 개를, 후보 시스템은 D·A·C 세 개를 회수한다. NDCG@3은 각각 0.658과 1.000이다.",
   },
   {
     code: "집계",
-    title: "질의별 점수를 어떤 사용자 집단으로 합칠지 정합니다",
-    note: "후보 시스템은 자주 검색되는 질의에서 좋아지고 드문 질의에서 나빠졌습니다. 질의 종류별 평균은 0.816으로 낮지만 요청 횟수별 평균은 0.996으로 높습니다.",
+    title: "질의별 점수를 어떤 사용자 집단으로 합칠지 정한다",
+    note: "후보 시스템은 자주 검색되는 질의에서 좋아지고 드문 질의에서는 나빠졌다. 질의 종류별 평균은 0.816으로 낮지만 요청 횟수별 평균은 0.996으로 높다.",
   },
 ] as const;
 
@@ -79,7 +79,7 @@ export default function RankingMetricFlowViz() {
     <VizFrame
       eyebrow="한 검색 추적"
       title="결과 목록 하나가 서비스 평가 숫자가 되기까지"
-      description="같은 검색 결과를 목록, 판정 범위, 질의별 채점, 사용자 집단 집계의 네 장면으로 추적합니다. 수치는 계산을 설명하기 위한 가정입니다."
+      description="같은 검색 결과를 목록, 판정 범위, 질의별 채점, 사용자 집단 집계의 네 장면으로 따라간다. 수치는 계산을 설명하려고 둔 가정이다."
       className="my-8"
       canvasClassName="p-0 sm:p-0"
     >
@@ -130,7 +130,7 @@ export default function RankingMetricFlowViz() {
                 </div>
               </div>
               <p className="mt-4 break-keep text-xs font-bold leading-5 text-primary">
-                판정 집합을 먼저 확정한 뒤 점수를 계산합니다.
+                판정 집합을 먼저 확정하고 나서 점수를 계산한다.
               </p>
             </Panel>
 
@@ -163,7 +163,7 @@ export default function RankingMetricFlowViz() {
                 </div>
               </div>
               <p className="mt-4 break-keep text-xs font-bold leading-5 text-primary">
-                어떤 사용자를 대표하는지에 따라 승자가 달라집니다.
+                어떤 사용자를 대표하느냐에 따라 승자가 달라진다.
               </p>
             </Panel>
           </div>

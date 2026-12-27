@@ -205,13 +205,13 @@ export const GroupedValidationViz = () => (
   <ValidationSceneViz
     id="grouped-validation-modern"
     eyebrow="Shared cause"
-    title="같은 원인에서 나온 여러 row를 하나의 group으로 움직입니다"
-    description="파생 row→group key→disjoint fold→독립 근거 수를 구분합니다."
+    title="같은 원인에서 나온 여러 row는 하나의 group으로 움직인다"
+    description="파생 row→group key→disjoint fold→독립 근거 수의 순서다."
     scenes={[
-      { label: "Rows", title: "여러 row가 같은 entity에서 파생됐는지 찾습니다", note: "Patient patch·동일 문서 chunk·같은 device 측정은 서로 닮은 공유 원인을 가집니다.", items: [{ label: "rows", note: "100k", shape: "rows" }, { label: "cause", note: "patient", shape: "group", accent: true }] },
-      { label: "Key", title: "배포에서 새로울 가장 강한 공유 원인을 group key로 둡니다", note: "Patient보다 household나 hospital이 더 강한 dependency라면 상위 key가 필요할 수 있습니다.", items: [{ label: "patient", note: "nested", shape: "group" }, { label: "site", note: "stronger", shape: "group", accent: true }] },
-      { label: "Disjoint", title: "Train과 validation의 group 교집합을 비웁니다", note: "한 group의 모든 row는 같은 partition에 들어가며 row-level shuffle은 그 뒤의 내부 순서일 뿐입니다.", items: [{ label: "train", note: "groups A·B", shape: "split" }, { label: "valid", note: "groups C·D", shape: "split", accent: true }] },
-      { label: "Evidence", title: "행 수와 독립 평가 단위 수를 따로 보고합니다", note: "20명×5,000 patch는 100,000 rows이지만 unseen-patient 근거 반복은 20입니다.", items: [{ label: "rows", note: "100,000", shape: "rows" }, { label: "units", note: "20 people", shape: "group", accent: true }] },
+      { label: "Rows", title: "여러 row가 같은 entity에서 나왔는지 찾는다", note: "Patient patch·같은 문서의 chunk·같은 device 측정은 공유 원인이 있어 서로 닮는다.", items: [{ label: "rows", note: "100k", shape: "rows" }, { label: "cause", note: "patient", shape: "group", accent: true }] },
+      { label: "Key", title: "배포에서 새로 만날 가장 강한 공유 원인이 group key다", note: "Patient보다 household나 hospital의 dependency가 더 강하면 상위 key가 필요할 수 있다.", items: [{ label: "patient", note: "nested", shape: "group" }, { label: "site", note: "stronger", shape: "group", accent: true }] },
+      { label: "Disjoint", title: "Train과 validation의 group 교집합은 비운다", note: "한 group의 모든 row는 같은 partition에 들어가고, row-level shuffle은 그 뒤의 내부 순서일 뿐이다.", items: [{ label: "train", note: "groups A·B", shape: "split" }, { label: "valid", note: "groups C·D", shape: "split", accent: true }] },
+      { label: "Evidence", title: "행 수와 독립 평가 단위 수는 따로 보고한다", note: "20명×5,000 patch는 100,000 rows지만 unseen-patient 근거 반복은 20이다.", items: [{ label: "rows", note: "100,000", shape: "rows" }, { label: "units", note: "20 people", shape: "group", accent: true }] },
     ]}
   />
 );
@@ -220,13 +220,13 @@ export const WalkForwardViz = () => (
   <ValidationSceneViz
     id="walk-forward-modern"
     eyebrow="Time direction"
-    title="각 prediction origin에서 실제로 알았던 정보만 왼쪽에 둡니다"
-    description="Event time과 available time을 분리하고 gap·purge 뒤 origin을 전진시킵니다."
+    title="prediction origin마다 실제로 알았던 정보만 왼쪽에 둔다"
+    description="Event time과 available time을 나누고 gap·purge를 거쳐 origin을 전진시킨다."
     scenes={[
-      { label: "Origin", title: "Prediction을 내렸다고 가정할 시각을 세웁니다", note: "날짜가 과거라는 사실만으로 그 row의 feature와 label이 이미 알려졌다는 뜻은 아닙니다.", items: [{ label: "history", note: "before", shape: "rows" }, { label: "origin", note: "predict now", shape: "clock", accent: true }] },
-      { label: "Available", title: "Event time과 system available time을 따로 봅니다", note: "결과가 30일 뒤 확정되고 보고가 7일 늦으면 event 이후 37일까지 training label이 아닙니다.", items: [{ label: "event", note: "occurred", shape: "clock" }, { label: "label", note: "available", shape: "clock", accent: true }] },
-      { label: "Purge", title: "겹치는 feature·target interval을 split 경계에서 비웁니다", note: "Gap은 가까운 row를 띄우고 purge는 validation과 정보를 공유하는 training interval을 제거합니다.", items: [{ label: "train", note: "safe past", shape: "rows" }, { label: "gap", note: "empty", shape: "split", accent: true }, { label: "valid", note: "future", shape: "rows" }] },
-      { label: "Advance", title: "같은 규칙으로 origin을 앞으로 옮겨 backtest합니다", note: "Expanding은 history를 누적하고 rolling은 고정 길이만 남기므로 production retraining policy와 맞춰야 합니다.", items: [{ label: "origin 1", note: "fit→test", shape: "clock" }, { label: "origin 2", note: "fit→test", shape: "clock", accent: true }] },
+      { label: "Origin", title: "Prediction을 내렸다고 가정할 시각부터 세운다", note: "날짜가 과거라고 해서 그 row의 feature와 label이 이미 알려졌다는 뜻은 아니다.", items: [{ label: "history", note: "before", shape: "rows" }, { label: "origin", note: "predict now", shape: "clock", accent: true }] },
+      { label: "Available", title: "Event time과 system available time은 따로 본다", note: "결과가 30일 뒤 확정되고 보고가 7일 늦으면 event 이후 37일까지는 training label이 아니다.", items: [{ label: "event", note: "occurred", shape: "clock" }, { label: "label", note: "available", shape: "clock", accent: true }] },
+      { label: "Purge", title: "겹치는 feature·target interval은 split 경계에서 비운다", note: "Gap은 가까운 row를 띄우고, purge는 validation과 정보를 공유하는 training interval을 지운다.", items: [{ label: "train", note: "safe past", shape: "rows" }, { label: "gap", note: "empty", shape: "split", accent: true }, { label: "valid", note: "future", shape: "rows" }] },
+      { label: "Advance", title: "같은 규칙으로 origin을 앞으로 옮기며 backtest한다", note: "Expanding은 history를 누적하고 rolling은 고정 길이만 남기므로 production retraining policy와 맞춰야 한다.", items: [{ label: "origin 1", note: "fit→test", shape: "clock" }, { label: "origin 2", note: "fit→test", shape: "clock", accent: true }] },
     ]}
   />
 );
@@ -235,13 +235,13 @@ export const ValidationFeedbackViz = () => (
   <ValidationSceneViz
     id="validation-feedback-modern"
     eyebrow="Adaptive feedback"
-    title="점수 차이·순서 차이·protocol 변경을 서로 다른 기록으로 남깁니다"
-    description="Local/public parity→후보 쌍 방향→변경 receipt→frozen holdout으로 닫습니다."
+    title="점수 차이, 순서 차이, protocol 변경의 기록은 따로"
+    description="Local/public parity→후보 쌍 방향→변경 receipt→frozen holdout 순서다."
     scenes={[
-      { label: "Parity", title: "먼저 metric·row·preprocess가 같은지 확인합니다", note: "계산 계약이 다르면 score mismatch를 distribution shift로 해석하기 전에 구현부터 맞춰야 합니다.", items: [{ label: "local", note: "metric", shape: "score" }, { label: "public", note: "same rows?", shape: "score", accent: true }] },
-      { label: "Rank", title: "절대 score와 후보 우열 방향을 분리합니다", note: "후보 쌍 10개 모두 동점이 아니어서 분모가 10이고, 그중 방향이 8개 같으면 pairwise agreement는 .8입니다. 한쪽이라도 동점인 쌍은 분모에서 뺍니다.", items: [{ label: "pairs", note: "10", shape: "rows" }, { label: "agree", note: "8/10", shape: "score", accent: true }] },
-      { label: "Adapt", title: "Feedback 뒤 바꾼 split·metric·feature를 기록합니다", note: "합리적인 bug fix라도 public score를 본 뒤라면 해당 holdout에 적응한 변경입니다.", items: [{ label: "feedback", note: "observed", shape: "score" }, { label: "protocol", note: "changed", shape: "model", accent: true }] },
-      { label: "Freeze", title: "선택에 쓰지 않은 holdout에서 마지막으로 확인합니다", note: "Audit는 편향을 지우지 않습니다. 새 독립 data와 종료 조건이 평가 분리를 회복합니다.", items: [{ label: "chosen", note: "frozen", shape: "model" }, { label: "holdout", note: "unused", shape: "target", accent: true }] },
+      { label: "Parity", title: "먼저 볼 것은 metric·row·preprocess의 일치", note: "계산 계약이 다르면 score mismatch를 distribution shift로 읽기 전에 구현부터 맞춰야 한다.", items: [{ label: "local", note: "metric", shape: "score" }, { label: "public", note: "same rows?", shape: "score", accent: true }] },
+      { label: "Rank", title: "절대 score와 후보 우열 방향의 분리", note: "후보 쌍 10개가 모두 동점이 아니라 분모는 10이고, 그중 8개의 방향이 같으면 pairwise agreement는 .8이다. 한쪽이라도 동점인 쌍은 분모에서 뺀다.", items: [{ label: "pairs", note: "10", shape: "rows" }, { label: "agree", note: "8/10", shape: "score", accent: true }] },
+      { label: "Adapt", title: "Feedback 뒤에 바꾼 split·metric·feature의 기록", note: "합리적인 bug fix라도 public score를 본 뒤에 고쳤다면 그 holdout에 적응한 변경이다.", items: [{ label: "feedback", note: "observed", shape: "score" }, { label: "protocol", note: "changed", shape: "model", accent: true }] },
+      { label: "Freeze", title: "마지막 확인은 선택에 쓰지 않은 holdout에서", note: "Audit를 한다고 편향이 지워지지는 않는다. 새 독립 data와 종료 조건이 있어야 평가 분리가 회복된다.", items: [{ label: "chosen", note: "frozen", shape: "model" }, { label: "holdout", note: "unused", shape: "target", accent: true }] },
     ]}
   />
 );

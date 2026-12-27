@@ -31,11 +31,11 @@ const MASK_BOTH: readonly Cell[] = [
 ];
 
 const SCENES: readonly { label: string; summary: string; note: string; top: number; bottom: number }[] = [
-  { label: "제거 직후", summary: "W[i]=0 · U[i]=0.5", note: "M[i]=0인 위치의 weight는 0이 됐지만, pruning 전 학습에서 쌓인 momentum U[i]는 아직 0.5로 남아 있다고 가정합니다.", top: 0, bottom: 0 },
-  { label: "Gradient만 0 · step 1", summary: "W[i] = −0.045", note: "Gradient를 0으로 막아도 U는 0.9×0.5=0.45로만 줄어듭니다. 이 값이 weight를 0.1×0.45만큼 움직여 제거한 연결이 되살아납니다.", top: 1, bottom: 0 },
-  { label: "Gradient만 0 · step 2", summary: "W[i] = −0.0855", note: "과거 state가 매 step 남아 있어 W[i]는 0에서 더 멀어집니다. Gradient만 막는 것으로는 제거 결정을 지키지 못합니다.", top: 2, bottom: 0 },
-  { label: "W·U 모두 mask · step 1", summary: "후보 −0.075 → 0", note: "Gradient g[i]=0.3이 와도(가정) optimizer는 일단 후보 U=0.75, W=−0.075를 계산합니다. 그 다음 같은 mask를 W와 U 둘 다에 곱해 0으로 봉인합니다.", top: 2, bottom: 1 },
-  { label: "W·U 모두 mask · step 2", summary: "W[i]=0 · U[i]=0", note: "U가 이미 0이라 다음 후보는 이번 gradient만 반영한 W=−0.03이고, 이것도 mask로 다시 0이 됩니다. M[i]=0이면 update 전 값과 무관하게 다음 W[i]와 U[i]는 0입니다.", top: 2, bottom: 2 },
+  { label: "제거 직후", summary: "W[i]=0 · U[i]=0.5", note: "M[i]=0인 위치의 weight는 0이 됐지만, pruning 전 학습에서 쌓인 momentum U[i]는 아직 0.5로 남아 있다고 가정한다.", top: 0, bottom: 0 },
+  { label: "Gradient만 0 · step 1", summary: "W[i] = −0.045", note: "Gradient를 0으로 막아도 U는 0.9×0.5=0.45로 줄어들 뿐이다. 이 값이 weight를 0.1×0.45만큼 움직이니 지운 연결이 되살아난다.", top: 1, bottom: 0 },
+  { label: "Gradient만 0 · step 2", summary: "W[i] = −0.0855", note: "지난 state가 step마다 남아 있으니 W[i]는 0에서 더 멀어진다. Gradient만 막아서는 제거 결정을 지킬 수 없다.", top: 2, bottom: 0 },
+  { label: "W·U 모두 mask · step 1", summary: "후보 −0.075 → 0", note: "Gradient g[i]=0.3이 들어와도(가정) optimizer는 우선 후보 U=0.75, W=−0.075를 계산한다. 그다음 같은 mask를 W와 U에 모두 곱해 0으로 봉인한다.", top: 2, bottom: 1 },
+  { label: "W·U 모두 mask · step 2", summary: "W[i]=0 · U[i]=0", note: "U가 이미 0이라 다음 후보는 이번 gradient만 반영한 W=−0.03이고, 이것도 mask를 거치면 다시 0이다. M[i]=0이면 update 전 값이 무엇이든 다음 W[i]와 U[i]는 0이다.", top: 2, bottom: 2 },
 ];
 
 function Bar({ value }: { value: number }) {
@@ -83,8 +83,8 @@ export default function MaskStateViz() {
   return (
     <RecoverySceneShell
       eyebrow="Fixed-mask recovery"
-      title="제거한 위치 하나를 두 step 따라가 봅니다"
-      description="Momentum은 지난 update 방향을 기억해 다음 update에 더하는 optimizer state입니다. 여기서는 momentum optimizer U←0.9U+g, W←W−0.1U와 제거 직전 U[i]=0.5를 가정하고, 막대는 W[i]가 0에서 얼마나 멀어졌는지 보여 줍니다."
+      title="지운 위치 하나를 두 step 따라가 보자"
+      description="Momentum은 지난 update 방향을 기억해 다음 update에 더하는 optimizer state다. 여기서는 momentum optimizer U←0.9U+g, W←W−0.1U와 제거 직전 U[i]=0.5를 가정하며, 막대는 W[i]가 0에서 얼마나 멀어졌는지를 나타낸다."
       ariaLabel="Gradient만 0으로 만든 경우와 weight와 state 모두에 mask를 곱한 경우의 두 step 비교"
       scenes={SCENES}
       render={(active) => {

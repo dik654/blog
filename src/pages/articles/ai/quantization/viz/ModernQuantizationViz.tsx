@@ -431,16 +431,16 @@ export function QATLoopViz() {
     "Backward에서 STE로 근사",
   ] as const;
   const notes = [
-    "학습 가능한 원본은 float master weight이며 low-bit code 자체를 optimizer state처럼 직접 갱신하는 그림이 아닙니다.",
-    "Forward에는 round·clip·dequantize를 넣어 배포 시 생길 계단형 오차를 노출합니다.",
-    "Task loss가 quantized forward 결과를 평가하므로 model이 그 오차를 견디는 방향으로 조정될 수 있습니다.",
-    "Round의 진짜 derivative는 거의 0이므로 range 안에서 identity처럼 흘리는 surrogate gradient를 사용합니다.",
+    "학습으로 바뀌는 원본은 float master weight다. low-bit code 자체를 optimizer state처럼 직접 갱신하는 것이 아니다.",
+    "Forward에 round·clip·dequantize를 넣어, 배포 때 생길 계단형 오차를 미리 드러낸다.",
+    "Task loss가 quantize를 거친 forward 결과를 채점하니 model은 그 오차를 견디는 쪽으로 조정될 수 있다.",
+    "Round의 진짜 derivative는 거의 0이어서, range 안에서는 identity처럼 흘려보내는 surrogate gradient를 쓴다.",
   ] as const;
   return (
     <LessonScene
       id="qat-loop"
-      title="QAT의 forward와 backward는 같은 연산이 아닙니다"
-      description="실제 계단형 forward와 학습용 surrogate backward를 서로 다른 화살표로 분리합니다."
+      title="QAT의 forward와 backward는 다른 연산이다"
+      description="실제 계단형 forward와 학습용 surrogate backward를 서로 다른 화살표로 나눠 그렸다."
       labels={labels}
       notes={notes}
       controlLabels={["Float weight", "Fake quant", "Loss", "STE"]}

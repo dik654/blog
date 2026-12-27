@@ -9,11 +9,11 @@ import VizFrame from "@/components/viz/VizFrame";
 const LABELS = ["mention 한 장", "21쌍 생성", "3쌍만 비교", "근거로 연결", "U-42로 병합"] as const;
 
 const NOTES = [
-  "Mention 하나에는 표면형·유형·source_id와 식별 근거가 함께 있습니다. 이름 문자열만 비교하지 않습니다.",
-  "mention 7개를 아무 조건 없이 둘씩 짝지으면 7×6÷2=21쌍입니다. 이 숫자는 설명용 사례에서 직접 센 값입니다.",
-  "같은 Person 유형인 m-01·m-03·m-06만 비교하면 후보가 3쌍으로 줄고, 다른 유형이 섞인 18쌍은 비교 전에 제외됩니다.",
-  "m-01↔m-03은 같은 stable_key, m-03↔m-06은 문서의 coreference 근거로 연결됩니다. m-01↔m-06은 직접 근거가 없어도 같은 연결 성분에 들어갑니다.",
-  "세 mention을 U-42 하나로 병합하되 alias·source_id·판정 근거는 버리지 않습니다. 이 단계가 node 후보 7개를 canonical node 5개로 줄입니다.",
+  "Mention 하나에는 표면형·유형·source_id와 식별 근거가 함께 있다. 이름 문자열만 비교하지 않는다.",
+  "mention 7개를 조건 없이 둘씩 짝지으면 7×6÷2=21쌍이다. 설명용 사례에서 직접 센 값이다.",
+  "같은 Person 유형인 m-01·m-03·m-06만 비교하면 후보가 3쌍으로 줄고, 다른 유형이 섞인 18쌍은 비교 전에 빠진다.",
+  "m-01↔m-03은 같은 stable_key, m-03↔m-06은 문서의 coreference 근거로 이어진다. m-01↔m-06은 직접 근거가 없어도 같은 연결 성분에 든다.",
+  "세 mention을 U-42 하나로 병합하되 alias·source_id·판정 근거는 버리지 않는다. node 후보 7개가 canonical node 5개로 준다.",
 ] as const;
 
 const MENTIONS = [
@@ -34,10 +34,9 @@ function MentionScene() {
   return (
     <div className="grid gap-3 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-start">
       <div className="border-l-2 border-primary pl-3 sm:pl-4">
-        <p className="text-sm font-bold text-foreground sm:text-base">후보에는 문자열뿐 아니라 판정 근거가 함께 들어갑니다.</p>
+        <p className="text-sm font-bold text-foreground sm:text-base">후보에는 문자열과 함께 판정 근거가 들어간다.</p>
         <p className="mt-1.5 break-keep text-xs leading-5 text-muted-foreground sm:mt-2 sm:text-sm sm:leading-6">
-          m-01에는 “민준 김”이라는 표면형과 Person 유형, d-17이라는 출처,
-          설명용 stable_key가 함께 있습니다. 뒤의 판정은 이 근거를 읽습니다.
+          m-01에는 “민준 김”이라는 표면형과 Person 유형, d-17이라는 출처, 설명용 stable_key가 함께 있다. 뒤의 판정은 이 근거를 읽는다.
         </p>
       </div>
       <dl className="divide-y divide-border border-y border-border text-sm">
@@ -62,7 +61,7 @@ function AllPairsScene() {
     <div>
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-l-2 border-primary pl-4">
         <strong className="font-mono text-lg text-foreground">7×6÷2 = 21쌍</strong>
-        <span className="text-sm text-muted-foreground">순서를 바꾼 같은 쌍은 한 번만 셉니다.</span>
+        <span className="text-sm text-muted-foreground">순서만 바꾼 같은 쌍은 한 번만 센다.</span>
       </div>
       <div className="mt-4 grid grid-cols-4 gap-1.5 sm:grid-cols-5 sm:gap-2 lg:grid-cols-7" aria-label="mention 7개에서 만든 후보 21쌍">
         {PAIRS.map((pair) => (
@@ -129,10 +128,9 @@ function MatchingScene() {
         </li>
       </ol>
       <div className="border-l-2 border-primary pl-3 sm:pl-4">
-        <p className="text-sm font-bold text-foreground sm:text-base">임베딩은 가능한 matcher 하나일 뿐입니다.</p>
+        <p className="text-sm font-bold text-foreground sm:text-base">임베딩은 쓸 수 있는 matcher 가운데 하나일 뿐이다.</p>
         <p className="mt-1.5 break-keep text-xs leading-5 text-muted-foreground sm:mt-2 sm:text-sm sm:leading-6">
-          이 사례는 안정 ID와 문서의 coreference를 사용합니다. 이름 유사도나 임베딩만으로
-          같은 사람이라고 확정하지 않습니다.
+          이 사례는 안정 ID와 문서의 coreference를 쓴다. 이름 유사도나 임베딩만으로는 같은 사람이라고 확정하지 않는다.
         </p>
       </div>
     </div>
@@ -157,8 +155,7 @@ function FusionScene() {
         </p>
       </div>
       <p className="col-span-3 border-t border-border pt-3 text-xs leading-5 text-muted-foreground sm:pt-4 sm:text-sm sm:leading-6">
-        대표 node를 만들었다고 원래 mention을 지우지 않습니다. 나중에 잘못 합친 사실이 드러나면
-        어떤 근거로 병합했는지 되짚고 cluster를 고쳐야 하기 때문입니다.
+        대표 node를 만들었다고 원래 mention을 지우지는 않는다. 잘못 합친 사실이 나중에 드러나면 어떤 근거로 병합했는지 되짚어 cluster를 고쳐야 하기 때문이다.
       </p>
     </div>
   );
@@ -178,9 +175,9 @@ export default function EntityResolutionFunnelViz() {
   return (
     <VizFrame
       eyebrow="같은 대상 식별 · 설명용 사례"
-      title="21쌍을 3쌍으로 줄이고, 근거가 이어진 세 표기를 U-42로 묶습니다"
-      description="후보 생성, blocking, matching, clustering, fusion은 서로 다른 일입니다. 숫자는 d-17·d-22·d-31 사례에서 직접 센 값입니다."
-      note="stable_key와 coreference 연결은 메커니즘을 설명하기 위한 가정입니다. 85.7%는 비교량 감소율이며 식별 정확도가 아닙니다."
+      title="21쌍을 3쌍으로 줄이고, 근거가 이어진 세 표기를 U-42로 묶는다"
+      description="후보 생성, blocking, matching, clustering, fusion은 서로 다른 일이다. 숫자는 d-17·d-22·d-31 사례에서 직접 센 값이다."
+      note="stable_key와 coreference 연결은 메커니즘을 설명하기 위한 가정이다. 85.7%는 비교량 감소율이지 식별 정확도가 아니다."
     >
       <div
         id={scenes.playbackId}

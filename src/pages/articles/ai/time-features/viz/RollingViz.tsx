@@ -7,7 +7,7 @@ export default function RollingViz() {
     <figure data-viz="rolling-boundary-trace" className="min-w-0 rounded-xl border border-border/75 bg-card p-4 sm:p-6">
       <figcaption>
         <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary/75">Half-open window [c−7d, c)</p>
-        <p className="mt-2 text-lg font-semibold">양끝 포함 규칙이 어떤 관측을 평균에 넣는지 결정합니다</p>
+        <p className="mt-2 text-lg font-semibold">양끝 포함 규칙이 어떤 관측을 평균에 넣는지 정한다</p>
       </figcaption>
       <div className="mt-7 min-w-0 pb-2">
         <div className="min-w-0">

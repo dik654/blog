@@ -26,10 +26,10 @@ const SCENES = STRIDES.map((s) => {
     label: isArticle ? "stride 3 · 본문 사례" : `stride ${s} (가정)`,
     summary: `${seconds.toFixed(1)}초 · 초당 ${rate}번`,
     note: isArticle
-      ? "본문 사례입니다. 마지막 관측점의 index는 15×3=45이고, 1.5초를 초당 10번씩 봅니다."
+      ? "본문 사례다. 마지막 관측점의 index는 15×3=45이고, 1.5초를 초당 10번씩 본다."
       : s < 3
-        ? `세 칸 대신 ${s}칸마다 고르면 마지막 index는 15×${s}=${lastIndex}입니다. 관측 시간은 ${seconds.toFixed(1)}초로 짧아지고, 초당 관측은 30÷${s}=${rate}번으로 촘촘해집니다.`
-        : `여섯 칸마다 고르면 마지막 index는 15×6=90입니다. 같은 16장으로 3.0초를 덮지만 초당 관측은 30÷6=5번으로 줄어, 관측점 사이가 0.2초로 벌어집니다.`,
+        ? `세 칸 대신 ${s}칸마다 고르면 마지막 index는 15×${s}=${lastIndex}. 관측 시간은 ${seconds.toFixed(1)}초로 짧아지는 대신 초당 관측은 30÷${s}=${rate}번으로 촘촘해진다.`
+        : `여섯 칸마다 고르면 마지막 index는 15×6=90이다. 같은 16장으로 3.0초를 덮지만 초당 관측은 30÷6=5번으로 줄어, 관측점 사이가 0.2초로 벌어진다.`,
   };
 });
 
@@ -53,8 +53,8 @@ export default function StrideTradeoffViz() {
   return (
     <SceneShell
       eyebrow="같은 16장, 다른 stride"
-      title="Stride를 늘리면 덮는 시간은 길어지고 초당 관측은 줄어듭니다"
-      description="Model에 넣는 관측점 수(frame budget)를 16개로 고정하고, 30fps 원본에서 몇 칸마다 고를지(stride)만 바꿉니다. 짧은 눈금 하나가 source frame 하나, 긴 파란 눈금이 관측점입니다. stride 1·2·6은 비교용 가정입니다."
+      title="Stride를 늘리면 덮는 시간은 길어지고 초당 관측은 줄어든다"
+      description="Model에 넣는 관측점 수(frame budget)를 16개로 고정하고, 30fps 원본에서 몇 칸마다 고를지(stride)만 바꾼다. 짧은 눈금 하나가 source frame 하나, 긴 파란 눈금이 관측점이다. stride 1·2·6은 비교용 가정."
       ariaLabel="관측점 16개를 stride 1, 2, 3, 6으로 고를 때 관측 시간과 초당 관측 횟수 비교"
       scenes={SCENES}
       render={(active) => {

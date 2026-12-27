@@ -1,5 +1,7 @@
 import ExplainedFormula from "@/components/ui/explained-formula";
 import NdcgViz from "./viz/NdcgViz";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { RD_SLICE } from "./viz/sections.shorts";
 
 const slices = [
   ["언어·도메인", "한국어/영어, 법률/의료/금융/과학/코드 등"],
@@ -15,19 +17,20 @@ export default function Evaluation() {
       <h2 className="mb-6 text-2xl font-bold">
         Robustness slice
       </h2>
+      <ShortExplainer spec={RD_SLICE} />
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <p className="leading-7">
-          NDCG@10은 상위 10개 결과의 relevance와 순서를 반영해 1에 가까울수록
-          좋습니다. 하지만 전체 평균 하나만 보면 특정 언어·짧은 문서가 개선을
-          독점해도 알 수 없습니다. 평가 artifact에는 종합 점수와 다음 slice를
-          함께 저장합니다.
+          NDCG@10은 상위 10개 결과의 relevance와 순서를 반영하며 1에 가까울수록
+          좋다. 하지만 전체 평균 하나만 보면 특정 언어·짧은 문서가 개선을
+          독점해도 알 수 없다. 그래서 평가 artifact에는 종합 점수와 다음 slice를
+          함께 저장한다.
         </p>
         <ExplainedFormula
-          question="관련 문서를 상위에 배치했는지 query마다 어떻게 정규화해 비교하는가?"
+          question="관련 문서를 상위에 놓았는지 query마다 어떻게 정규화해 비교할까?"
           idea={
             <p>
-              Rank가 뒤로 갈수록 relevance gain을 할인한 DCG를 계산합니다. 같은 judged 문서를 이상적으로 정렬한 IDCG로 나눠 query별 난이도와
-              positive 수 차이를 일부 정규화합니다.
+              Rank가 뒤로 갈수록 relevance gain을 할인해 DCG를 계산한다. 같은 judged 문서를 이상적으로 정렬한 IDCG로 나누면 query별 난이도와
+              positive 수 차이가 일부 정규화된다.
             </p>
           }
           formula={String.raw`\mathrm{NDCG}@k=\frac{\sum_{i=1}^{k}\frac{2^{r_i}-1}{\log_2(i+1)}}{\mathrm{IDCG}@k}`}
@@ -38,17 +41,17 @@ export default function Evaluation() {
             { expression: String.raw`\mathrm{IDCG}@k`, annotation: ["같은 judged 문서를 이상적으로 정렬한","DCG로 나눠 query마다 0~1로 맞춤","NDCG@10이면 상위 10개 기준"] },
           ]}
           terms={[
-            { symbol: "r_i", name: "rank i의 relevance", description: "평가 label이 부여한 i번째 결과의 graded relevance입니다." },
-            { symbol: "k", name: "cutoff", description: "평가에 포함하는 상위 결과 수이며 이 글에서는 10입니다." },
-            { symbol: "\\log_2(i+1)", name: "rank discount", description: "같은 relevance라도 뒤쪽 결과의 기여를 줄입니다." },
-            { symbol: "\\mathrm{IDCG}@k", name: "ideal DCG", description: "같은 judged 결과를 relevance 내림차순으로 둔 최대 가능한 DCG입니다." },
+            { symbol: "r_i", name: "rank i의 relevance", description: "평가 label이 부여한 i번째 결과의 graded relevance다." },
+            { symbol: "k", name: "cutoff", description: "평가에 넣는 상위 결과 수이며 이 글에서는 10이다." },
+            { symbol: "\\log_2(i+1)", name: "rank discount", description: "같은 relevance라도 뒤쪽 결과의 기여를 줄인다." },
+            { symbol: "\\mathrm{IDCG}@k", name: "ideal DCG", description: "같은 judged 결과를 relevance 내림차순으로 둔, 가능한 최대 DCG다." },
           ]}
           assumptions={[
-            "Query별 relevance judgment와 cutoff가 비교 모델 사이에서 같습니다.",
-            "Judgment가 없는 문서를 non-relevant로 취급하는지 별도로 명시합니다.",
-            "전체 평균과 언어·길이·position slice를 함께 보고합니다.",
+            "Query별 relevance judgment와 cutoff가 비교 모델 사이에서 같다.",
+            "Judgment가 없는 문서를 non-relevant로 취급하는지 따로 명시한다.",
+            "전체 평균과 언어·길이·position slice를 함께 보고한다.",
           ]}
-          interpretation="NDCG@10이 높으면 judged relevant 문서를 상위에 잘 놓았다는 뜻입니다. 관련 문서가 누락된 incomplete judgment나 특정 slice의 실패까지 평균 하나가 보여주지는 않습니다."
+          interpretation="NDCG@10이 높으면 judged relevant 문서를 상위에 잘 놓았다는 뜻이다. 관련 문서가 누락된 incomplete judgment나 특정 slice의 실패까지 평균 하나가 보여 주지는 않는다."
         />
         <div className="not-prose my-6">
           <NdcgViz />
@@ -65,13 +68,13 @@ export default function Evaluation() {
         </div>
         <p className="leading-7">
           공개 benchmark는 비교 가능성을, 배포 분포를 닮은 OOD set은 실제 환경의 변화를
-          봅니다. 둘은 같은 표에 넣더라도 source와 version을 분리합니다.
+          본다. 둘은 같은 표에 넣더라도 source와 version을 분리한다.
         </p>
         <p className="rounded-xl border-l-4 border-emerald-400 bg-emerald-500/5 p-4 text-sm leading-6">
           <strong>확장 규칙:</strong> 새 언어·도메인은 corpus source → query
           recipe → label graph → mining snapshot → teacher scores → evaluation
-          slice를 한 묶음으로 추가합니다. 그래서 데이터만 늘고 검증 축이 빠지는
-          일을 막습니다.
+          slice를 한 묶음으로 추가한다. 데이터만 늘고 검증 축이 빠지는
+          일을 막기 위해서다.
         </p>
       </div>
     </section>

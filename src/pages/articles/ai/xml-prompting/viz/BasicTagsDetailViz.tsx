@@ -11,8 +11,8 @@ export default function BasicTagsDetailViz() {
   return (
     <VizFrame
       eyebrow="Semantic vocabulary"
-      title="태그 이름은 표준 명령어가 아니라 팀이 정하는 의미 vocabulary입니다"
-      description="같은 역할에는 같은 이름을 쓰고, 이름만 보고도 데이터와 지시를 구분할 수 있게 설계합니다."
+      title="태그 이름은 표준 명령어가 아니라 팀이 정하는 의미 vocabulary다"
+      description="같은 역할에는 같은 이름을 쓰고, 이름만 보고도 데이터와 지시를 구분할 수 있게 설계한다."
     >
       <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
         {vocabulary.map(([role, tags, meaning]) => (

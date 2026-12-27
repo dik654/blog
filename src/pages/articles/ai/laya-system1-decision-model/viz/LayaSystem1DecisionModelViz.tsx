@@ -40,10 +40,10 @@ const ROW: Cell[] = [
 ];
 
 const NOTES = [
-  "department·urgency·churn_risk 세 질문은 같은 상태 글을 붙인 세 줄이 되어 한 번의 forward에 함께 들어갑니다. 상태는 한 번만 token으로 바꾸고 줄마다 다시 씁니다.",
-  "English checkpoint는 한 줄이 512 token입니다. 상태가 쓸 자리는 512 − 실제 head 길이 − 끝 [SEP] 1칸입니다. head_max_len 192는 실제 길이가 아니라 option prompt의 목표 상한입니다.",
-  "선택지 앞의 [MASK] 세 자리에서만 점수를 하나씩 읽습니다. 3.1·0.4·−0.6을 이 질문 안에서 softmax하면 billing 0.916이 됩니다. (점수는 설명용 가정)",
-  "English에서 선택지가 77개면 하나에 max(4, 176 ÷ 77) = 4 token을 줍니다. 4-token 하한 때문에 실제 head가 319 token까지 커지고 상태에는 192 token만 남습니다.",
+  "department·urgency·churn_risk 세 질문은 같은 상태 글을 붙인 세 줄이 되어 forward 한 번에 함께 들어간다. 상태는 한 번만 token으로 바꾸고 줄마다 다시 쓴다.",
+  "English checkpoint는 한 줄이 512 token이다. 상태가 쓸 자리는 512 − 실제 head 길이 − 끝 [SEP] 1칸이다. head_max_len 192는 실제 길이가 아니라 option prompt의 목표 상한이다.",
+  "선택지 앞의 [MASK] 세 자리에서만 점수를 하나씩 읽는다. 3.1·0.4·−0.6을 이 질문 안에서 softmax하면 billing 0.916이 된다. (점수는 temperature로 이미 나눈 값으로 둔 설명용 가정)",
+  "English에서 선택지가 77개면 하나에 max(4, 176 ÷ 77) = 4 token을 준다. 4-token 하한 때문에 실제 head가 319 token까지 커지고 상태에는 192 token만 남는다.",
 ] as const;
 
 const SCORES = [
@@ -76,9 +76,9 @@ export default function LayaSystem1DecisionModelViz() {
   return (
     <VizFrame
       eyebrow="Option-marker sequence"
-      title="질문마다 한 줄을 만들고 선택지 앞 [MASK] 자리에서 점수를 읽습니다"
-      description="칸 하나가 token 묶음입니다. 파랑은 질문, 주황은 선택지와 그 앞의 [MASK](M), 초록은 상태 글입니다."
-      note="칸 너비는 비율을 보이기 위한 대략값입니다. 실제 token 수는 tokenizer가 정합니다."
+      title="질문마다 한 줄을 만들고 선택지 앞 [MASK] 자리에서 점수를 읽는다"
+      description="칸 하나가 token 묶음이다. 파랑은 질문, 주황은 선택지와 그 앞의 [MASK](M), 초록은 상태 글이다."
+      note="칸 너비는 비율을 보이려는 대략값이다. 실제 token 수는 tokenizer가 정한다."
     >
       <div
         id={scenes.playbackId}

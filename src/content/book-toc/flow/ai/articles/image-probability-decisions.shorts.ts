@@ -6,7 +6,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 글 머리 큰 그림: ai/image-probability-decisions(4권 9장 9.4). 장 층의 "확률 판정" 칸(C0·R2)을 확대한 그림이다.
  * 주인공 ‘요청 하나’(분홍 원 점, C0·R0)는 예측 pred-184다. 점수 (4, 2, 0)과 결합 확률 .6935, 기준 .700은 글의 가정이다.
  */
-const ZOOM = { path: ["4권 만들기", "이미지 분류", "확률 판정"], origin: { x: 66, y: 173 } } as const;
+const ZOOM = { path: ["4권 만들기", "이미지 분류", "확률 판정"], origin: { x: 222, y: 138 } } as const;
 const N = (id: string, label: string, role: string, x: number, y: number, tone: ShortNode["tone"] = "base"): ShortNode => ({ id, label, role, x, y, tone });
 const req = (role: string, tone: ShortNode["tone"] = "accent") => N("req", "요청 하나", role, C[0], R[0], tone);
 

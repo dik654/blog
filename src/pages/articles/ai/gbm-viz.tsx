@@ -268,15 +268,15 @@ export function CatBoostOrderingViz() {
     "대칭 트리",
   ] as const;
   const notes = [
-    "학습 행의 순서를 A, C, B, D로 한 번 고정합니다.",
-    "B의 예측에는 B와 D를 보지 않고 앞선 A와 C만 학습한 모델을 씁니다.",
-    "B의 정답은 앞부분 모델을 학습하는 데 쓰지 않고, 그 예측에서 손실 기울기를 계산할 때만 씁니다.",
-    "같은 깊이의 모든 노드가 같은 분할 규칙을 공유하는 대칭 트리로 함수 모양을 제한합니다.",
+    "학습 행의 순서를 A, C, B, D로 한 번 고정한다.",
+    "B의 예측에는 B와 D를 보지 않고 앞선 A와 C만 학습한 모델을 쓴다.",
+    "B의 정답은 앞부분 모델을 학습하는 데 쓰지 않고, 그 예측에서 손실 기울기를 계산할 때만 쓴다.",
+    "같은 깊이의 모든 노드가 같은 분할 규칙을 공유하는 대칭 트리로 함수 모양을 제한한다.",
   ] as const;
   return (
     <StoryShell
-      title="현재 행을 보지 않은 앞부분 예측으로 기울기를 만듭니다"
-      subtitle="순서형 범주 통계와 순서형 부스팅을 섞지 않고 예측 경로부터 확인합니다."
+      title="현재 행을 보지 않은 앞부분 예측으로 기울기를 만든다"
+      subtitle="순서형 범주 통계와 순서형 부스팅을 섞지 않고 예측 경로부터 확인한다."
       labels={labels}
       sceneId="catboost-ordering-path"
       staticNotes={notes}
@@ -297,7 +297,7 @@ export function CatBoostOrderingViz() {
           <div
             className={`mt-4 border-l border-primary pl-4 text-sm leading-7 transition-opacity ${story.step >= 1 ? "opacity-100" : "opacity-25"}`}
           >
-            B의 예측 모델은 B·D를 보지 않고 A·C만 학습합니다.
+            B의 예측 모델은 B·D를 보지 않고 A·C만 학습한다.
           </div>
           <div
             className={`mt-3 border p-4 text-center text-sm font-black transition-opacity ${story.step >= 2 ? "border-primary opacity-100" : "border-border opacity-25"}`}

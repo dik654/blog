@@ -39,19 +39,19 @@ function Arrow({ from, to, color, dashed }: { from: readonly [number, number]; t
 }
 
 const SCENES = [
-  { label: "두 이동", summary: "τ = fine-tuned − base", note: "각 fine-tuned checkpoint에서 base를 뺀 이동이 task vector τ입니다. 같은 원점에서 domain과 style이 서로 다른 쪽으로 갑니다." },
-  { label: "이어 붙이면 합", summary: "λ=1 → θ_new (0.5, 0.3)", note: "style 화살표를 domain 끝에 옮겨 붙이면 좌표별 합과 같은 점에 닿습니다. (0.6−0.1, −0.2+0.5)=(0.5, 0.3)입니다. 좌표 계산일 뿐, 두 능력이 보존되는지는 task별 held-out에서 따로 잽니다." },
-  { label: "λ는 길이를 정합니다", summary: "λ=0.5 → (0.25, 0.15)", note: "λ는 합친 delta 전체에 곱하므로 같은 직선 위에서 길이만 바꿉니다. 이 두 점의 경우 좌표 평균 (0.25, 0.15)은 λ=0.5와 같은 점입니다." },
-  { label: "방향이 상충하면", summary: "합 = (0, 0) (가정)", note: "domain과 정반대인 (−0.6, +0.2)를 더한 극단적 가정입니다. 좌표가 base로 돌아와 domain 이동이 사라집니다. 상충하는 task의 합이 한쪽 성능을 깎을 수 있다는 한계를 좌표로 보인 것이며 실제 성능은 측정해야 합니다." },
+  { label: "두 이동", summary: "τ = fine-tuned − base", note: "각 fine-tuned checkpoint에서 base를 뺀 이동이 task vector τ다. 같은 원점에서 domain과 style은 서로 다른 쪽으로 간다." },
+  { label: "이어 붙이면 합", summary: "λ=1 → θ_new (0.5, 0.3)", note: "style 화살표를 domain 끝에 옮겨 붙이면 좌표별 합과 같은 점, (0.6−0.1, −0.2+0.5)=(0.5, 0.3)에 닿는다. 좌표 계산일 뿐이라 두 능력이 보존되는지는 task별 held-out에서 따로 잰다." },
+  { label: "λ는 길이를 정한다", summary: "λ=0.5 → (0.25, 0.15)", note: "λ는 합친 delta 전체에 곱하므로 같은 직선 위에서 길이만 바꾼다. 이 두 점이라면 좌표 평균 (0.25, 0.15)이 λ=0.5와 같은 점이다." },
+  { label: "방향이 상충하면", summary: "합 = (0, 0) (가정)", note: "domain과 정반대인 (−0.6, +0.2)를 더한 극단적 가정이다. 좌표가 base로 돌아와 domain 이동이 사라진다. 상충하는 task의 합이 한쪽 성능을 깎을 수 있다는 한계를 좌표로 보인 것이며 실제 성능은 측정해야 한다." },
 ] as const;
 
 export default function TaskVectorPlaneViz() {
   return (
     <SceneShell
       eyebrow="2차원 toy 평면"
-      title="task vector를 평면에 놓으면 합과 λ가 위치로 보입니다"
-      description="본문의 2차원 toy 예입니다. 가운데 점이 base θ_pre=(0, 0)이고, 화살표 하나가 fine-tuning 하나의 이동입니다."
-      note="실제 모델은 수십억 차원이며, 위치만으로 성능을 판정할 수 없습니다."
+      title="task vector를 평면에 놓으면 합과 λ가 위치로 보인다"
+      description="본문의 2차원 toy 예다. 가운데 점이 base θ_pre=(0, 0)이고, 화살표 하나가 fine-tuning 하나의 이동이다."
+      note="실제 모델은 수십억 차원이며, 위치만으로 성능을 판정할 수 없다."
       ariaLabel="2차원 평면에서 task vector 합과 스케일"
       scenes={SCENES}
       render={(active) => (

@@ -10,8 +10,8 @@ export default function DetectionContractViz() {
   return (
     <VizFrame
       eyebrow="Detection contract"
-      title="ECOD가 만드는 것은 label이 아니라 검토 우선순위입니다"
-      description="Detector가 만든 evidence와 조직이 정한 action policy를 분리해야 contamination을 실제 이상 비율로 오해하지 않습니다."
+      title="ECOD가 만드는 것은 label이 아니라 검토 우선순위다"
+      description="Detector가 만든 evidence와 조직이 정한 action policy를 나눠 놓아야 contamination을 실제 이상 비율로 오해하지 않는다."
     >
       <div className="grid gap-4 md:grid-cols-3">
         {stages.map(([title, body, note], index) => (

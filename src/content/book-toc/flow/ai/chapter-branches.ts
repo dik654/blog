@@ -350,6 +350,116 @@ export const CHAPTER_BRANCHES = {
       { id: "b2", articles: [["claw-recovery", "자동 복구"]], ...at(1, 2), from: [], after: "b1" },
     ],
   },
+  "data-features": {
+    branches: [
+      { id: "b1", articles: [["image-augmentation-transforms", "좌표·조합 변환"], ["tabular-data-synthesis", "표 합성·평가"], ["mixup-cutmix", ""], ["augmentation-evaluation", ""]], ...at(1, 2), from: ["a3"] },
+      { id: "b3", articles: [["imbalance-resampling", "다시 뽑기"], ["imbalance-loss-weighting", "손실 가중"]], ...at(0, 3), from: ["a4"] },
+      { id: "b4", articles: [["cost-sensitive-thresholding", "비용 문턱"], ["imbalanced-classification-evaluation", "불균형 평가"]], ...at(1, 3), from: [], after: "b3" },
+    ],
+  },
+  "experiment-baseline": {
+    branches: [
+      { id: "b1", articles: [["competition-submission-control", "제출 관리"], ["model-selection-bias", "선택 편향"]], ...at(1, 2), from: ["a2"] },
+      { id: "b2", articles: [["prediction-time-feature-availability", "예측 시점 값"]], ...at(1, 3), from: [], after: "b1" },
+      { id: "b3", articles: [["paired-experiment-design", "짝지은 실험"]], ...at(0, 2), from: ["a3"] },
+    ],
+  },
+  "validation-design": {
+    move: { a2: at(0, 1), a3: at(0, 2) },
+    branches: [
+      { id: "b1", articles: [["grouped-validation", "그룹 검증"], ["walk-forward-validation", "시간 순 검증"]], ...at(1, 1), from: ["a1"] },
+      { id: "b2", articles: [["validation-feedback-audit", "되먹임 감사"]], ...at(1, 2), from: [], after: "b1" },
+    ],
+  },
+  "metrics": {
+    move: { a2: at(0, 1), a3: at(0, 2) },
+    branches: [
+      { id: "b1", articles: [["ranking-metrics", "순위 지표"], ["metric-selection-protocol", "지표 고르기"]], ...at(1, 1), from: ["a1"] },
+    ],
+  },
+  "search-ensemble": {
+    move: { a2: at(0, 1), a3: at(0, 2) },
+    branches: [
+      { id: "b1", articles: [["adaptive-hyperparameter-search", "적응 탐색"], ["multi-fidelity-pruning", "조기 탈락"]], ...at(1, 1), from: ["a1"] },
+      { id: "b2", articles: [["multi-objective-hpo", "다목적 탐색"]], ...at(1, 2), from: [], after: "b1" },
+    ],
+  },
+  "tabular": {
+    move: { a2: at(0, 1), a3: at(0, 2), a4: at(0, 3) },
+    branches: [
+      { id: "b1", articles: [["catboost-ordered-learning", "CatBoost"], ["ecod", "ECOD"]], ...at(1, 1), from: ["a1"] },
+      { id: "b2", articles: [["time-features", "시간 피처"]], ...at(1, 2), from: [], after: "b1" },
+      { id: "b3", articles: [["sequence-modeling-tabular", "이벤트 순서열"]], ...at(1, 3), from: ["a4"] },
+    ],
+  },
+  "practical-cv": {
+    move: { req: { x: C[0], y: 2, h: 40 }, a1: { x: C[1], y: 2, h: 40 }, a2: { x: C[0], y: 60, h: 40 }, a3: { x: C[0], y: 118, h: 40 }, a4: { x: C[1], y: 118, h: 40 }, a5: { x: C[0], y: 176, h: 40 }, a6: { x: C[1], y: 230, h: 40 } },
+    branches: [
+      { id: "b1", articles: [["deepfake-detection", "딥페이크 3편"], ["multiview-fusion", "다시점"], ["deepfake-preprocessing-lineage", ""], ["deepfake-dataset-governance", ""]], x: C[1], y: 60, h: 40, from: ["a1"] },
+      { id: "b2", articles: [["deepfake-video-decisions", "영상 판정"]], x: C[1], y: 176, h: 40, from: ["a4"] },
+      { id: "b3", articles: [["video-understanding", "영상 모델 4편"], ["dinov3-self-supervised-backbone", "DINOv3·주파수"], ["video-clip-sampling", ""], ["video-convolution-architectures", ""], ["video-transformers", ""], ["deepfake-frequency-evidence", ""]], x: C[0], y: 230, h: 40, from: ["a6"] },
+    ],
+  },
+  "embedding-retrieval": {
+    move: { req: { x: C[0], y: 2, h: 40 }, a1: { x: C[1], y: 2, h: 40 }, a2: { x: C[0], y: 60, h: 40 }, a3: { x: C[0], y: 118, h: 40 }, a4: { x: C[1], y: 172, h: 40 }, a5: { x: C[0], y: 172, h: 40 }, a6: { x: C[1], y: 230, h: 40 } },
+    branches: [
+      { id: "b1", articles: [["image-embedding-pipeline", "이미지 임베딩"], ["simclr-infonce", "대조 학습 5편"], ["triplet-metric-learning", ""], ["supervised-contrastive-learning", ""], ["contrastive-evaluation", ""], ["image-text-contrastive-pretraining", ""]], x: C[1], y: 60, h: 40, from: ["a1", "a2"] },
+      { id: "b2", articles: [["continued-pretraining", "도메인 4편"], ["domain-task-finetuning", "자료·추가 학습"], ["domain-data-governance", ""], ["retrieval-embedding-distillation-pipeline", ""]], x: C[1], y: 118, h: 40, from: ["a3"] },
+      { id: "b3", articles: [["lexical-retrieval-bm25-inverted-index", "BM25·재정렬"], ["embedding-serving-contract", "서빙 계약"], ["embedding-model-fine-tuning", ""], ["reranker-finetuning", ""]], x: C[0], y: 230, h: 40, from: ["a4", "a5"] },
+    ],
+  },
+  "rag": {
+    branches: [
+      { id: "b1", articles: [["document-parsing-and-table-extraction", "문서·지식 그래프"], ["query-transformation-and-adaptive-retrieval", "질의·GraphRAG"], ["knowledge-graph-construction", ""], ["graphrag-community-and-multihop-search", ""]], ...at(1, 2), from: ["a2", "a3"] },
+      { id: "b3", articles: [["context-provenance-freshness", "출처·최신성"]], ...at(0, 3), from: ["a4"] },
+    ],
+  },
+  "lora": {
+    branches: [
+      { id: "b1", articles: [["fine-tuning-tradeoffs-forgetting-and-merging", "망각·병합"], ["continual-learning-foundations", "계속 학습"]], ...at(1, 2), from: ["a2"] },
+    ],
+  },
+  "llm-app-operations": {
+    move: { a2: at(0, 1), a3: at(0, 2), a4: at(0, 3) },
+    branches: [
+      { id: "b1", articles: [["prompt-engineering", "프롬프트"], ["prompt-few-shot", "예시·XML"], ["xml-prompting", ""]], ...at(1, 1), from: ["a1"] },
+      { id: "b2", articles: [["laya-system1-decision-model", "작은 판단 모델"]], ...at(1, 2), from: [], after: "b1" },
+    ],
+  },
+  "adapt-decide": {
+    branches: [
+      { id: "b1", articles: [["model-and-data-licensing", "이용 조건"]], ...at(1, 2), from: ["s2"] },
+    ],
+  },
+  "adapt-train": {
+    branches: [
+      { id: "b1", articles: [["lora-variants-and-settings", "LoRA 변형"]], ...at(0, 1), from: ["s1"] },
+    ],
+  },
+  "adapt-small": {
+    move: { s2: at(0, 1), s3: at(0, 2) },
+    branches: [
+      { id: "b1", articles: [["response-distillation-practice", "응답 증류"]], ...at(1, 1), from: ["s1"] },
+    ],
+  },
+  "ontology-traditions": {
+    branches: [
+      { id: "b1", articles: [["owl-inference-shacl-validation-sparql", "OWL·SHACL"]], ...at(0, 1), from: ["s1"] },
+    ],
+  },
+  "ontology-design": {
+    branches: [
+      { id: "b1", articles: [["ontology-schema-evolution-and-failures", "스키마 변경"]], ...at(1, 2), from: ["s2"] },
+    ],
+  },
+  "compression": {
+    marks: { 62: { x: 60, y: 109 } },
+    move: { a1: { x: C[0], y: 2, h: 40 }, a2: { x: C[1], y: 2, h: 40 }, a3: { x: C[1], y: 60, h: 40 }, a4: { x: C[1], y: 118, h: 40 }, a5: { x: C[0], y: 118, h: 40 }, a6: { x: C[1], y: 172, h: 40 }, a7: { x: C[0], y: 230, h: 40 }, a8: { x: C[1], y: 230, h: 40 } },
+    branches: [
+      { id: "b1", articles: [["quantization-aware-training", "QAT·평활"], ["smoothquant-activation-smoothing", "형식·4비트 이하"], ["quantization-formats-and-granularity", ""], ["sub-4bit-quantization", ""]], x: C[0], y: 60, h: 40, from: ["a1", "a2", "a4"] },
+      { id: "b2", articles: [["unstructured-pruning", "가지치기 4편"], ["sequence-distillation", "증류 3편"], ["structured-pruning", ""], ["one-shot-llm-pruning", ""], ["pruning-recovery-deployment", ""], ["on-policy-distillation", ""], ["self-distillation", ""]], x: C[0], y: 172, h: 40, from: ["a6", "a7"] },
+    ],
+  },
 } as const satisfies Readonly<Record<string, Chapter>>;
 
 /** 장 흐름의 장면 하나에 그 장의 가지 칸을 더한다. `scenes: [...].map(withBranches("gan"))`처럼 쓴다. */

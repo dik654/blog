@@ -28,7 +28,7 @@ const SCENES: readonly {
     key: ["원본 영상 s: clip-042", "등장 인물 p: person-C"],
     overlap: 0,
     verdict: "통과",
-    note: "파일이 원본 영상 하나와 사람 한 명에서만 왔습니다. 이 파일의 증거는 clip-042와 person-C뿐이므로 원본 영상 s와 등장 인물 p 두 칸짜리 key(source clip, identity)로 충분합니다.",
+    note: "파일이 원본 영상 하나와 사람 한 명에서만 왔다. 증거가 clip-042와 person-C뿐이라서 원본 영상 s와 등장 인물 p 두 칸짜리 key(source clip, identity)면 충분하다.",
   },
   {
     label: "얼굴을 바꾼 파일",
@@ -41,7 +41,7 @@ const SCENES: readonly {
     key: ["원본 영상 s: clip-042", "등장 인물 p: person-C"],
     overlap: 0,
     verdict: "통과로 보임",
-    note: "person-A의 얼굴을 person-C 영상에 옮긴 조작입니다. 같은 두 칸 key의 원본 영상 칸에는 target 영상 clip-042만 기록되고, train에 있는 person-A의 얼굴 증거는 key에서 빠집니다. 그래서 교집합 검사가 0으로 통과해 보입니다.",
+    note: "person-A의 얼굴을 person-C 영상에 옮긴 조작이다. 같은 두 칸 key의 원본 영상 칸에는 target 영상 clip-042만 기록되고 train에 있는 person-A의 얼굴 증거는 key에서 빠지니, 교집합 검사가 0으로 통과한 것처럼 보인다.",
   },
   {
     label: "key를 증거만큼 넓힘",
@@ -54,7 +54,7 @@ const SCENES: readonly {
     key: ["identity 집합: {person-A, person-C}", "원본 쌍: (clip-017, clip-042)", "capture session: 두 원본의 촬영 기록"],
     overlap: 1,
     verdict: "누수 발견",
-    note: "source·target identity 집합, 원본 쌍, capture session을 key에 넣으면 이 파일이 train의 clip-017·person-A와 증거를 공유한다는 사실이 보입니다. 공유 group이 1개이므로 이 split은 아직 통과하지 못합니다.",
+    note: "source·target identity 집합, 원본 쌍, capture session을 key에 넣으면 이 파일이 train의 clip-017·person-A와 증거를 공유한다는 사실이 드러난다. 공유 group이 1개이므로 이 split은 아직 통과하지 못한다.",
   },
 ];
 
@@ -120,9 +120,9 @@ export default function SwapGroupViz() {
     <VizFrame
       documentFlow
       eyebrow="group key의 넓이"
-      title="얼굴을 바꾼 파일은 원본 두 개의 증거를 함께 가집니다"
-      description="Source 얼굴은 옮겨 오는 쪽 얼굴, target은 그 얼굴을 덮어쓸 영상입니다. 같은 test 파일을 두 칸 key와 넓힌 key로 각각 기록해 train과의 교집합 |O|를 비교합니다."
-      note="파일 이름·인물·train 배치는 앞 manifest를 이어 쓴 설명용 가정입니다."
+      title="얼굴을 바꾼 파일에는 원본 두 개의 증거가 함께 있다"
+      description="Source 얼굴은 옮겨 오는 쪽 얼굴, target은 그 얼굴을 덮어쓸 영상이다. 같은 test 파일을 두 칸 key와 넓힌 key로 각각 기록해 train과의 교집합 |O|를 비교해 보자."
+      note="파일 이름·인물·train 배치는 앞 manifest를 이어 쓴 설명용 가정이다."
     >
       <div
         id={scenes.playbackId}

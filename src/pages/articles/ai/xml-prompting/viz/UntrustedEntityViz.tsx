@@ -13,24 +13,24 @@ const LEVELS = Array.from({ length: 9 }, (_, i) => ({
 
 const SCENES = [
   {
-    label: "Entity는 이름을 text로 바꿉니다",
+    label: "Entity는 이름을 text로 바꾼다",
     summary: "&team; → 환불팀",
-    note: "문서 앞의 선언부인 DTD(Document Type Definition)에서 team이라는 entity를 선언하면 parser는 본문의 &team;을 선언된 text로 바꿔 넣습니다. 여기까지는 단순한 치환입니다.",
+    note: "문서 앞의 선언부인 DTD(Document Type Definition)에서 team이라는 entity를 선언하면 parser는 본문의 &team;을 선언된 text로 바꿔 넣는다. 여기까지는 단순한 치환이다.",
   },
   {
-    label: "External entity는 바깥을 읽게 합니다",
+    label: "External entity는 바깥을 읽게 한다",
     summary: "file · URL → 문서 안으로",
-    note: "치환할 text 대신 local file이나 URL을 가리키면, untrusted document가 server의 parser에게 그 파일이나 주소를 읽게 만들 수 있습니다. 결과는 file disclosure, SSRF, denial of service가 될 수 있고, 이를 XXE라고 부릅니다.",
+    note: "치환할 text 대신 local file이나 URL을 가리키면, untrusted document가 server의 parser에게 그 파일이나 주소를 읽게 만들 수 있다. 결과는 file disclosure, SSRF, denial of service가 될 수 있고, 이를 XXE라고 부른다.",
   },
   {
-    label: "반복 확장은 network 없이도 커집니다",
+    label: "반복 확장은 network 없이도 커진다",
     summary: "선언 10줄 → ha 10억 번 (가정)",
-    note: "각 entity가 앞 entity를 10번 참조한다고 가정하면 한 단계마다 10배가 됩니다. 아홉 단계면 짧은 선언 몇 줄이 ‘ha’ 1,000,000,000번으로 펼쳐집니다. 외부 file이나 network를 쓰지 않으므로 XXE 설정 하나로 끝낼 수 없습니다.",
+    note: "각 entity가 앞 entity를 10번 참조한다고 가정하면 한 단계마다 10배가 된다. 아홉 단계면 짧은 선언 몇 줄이 ‘ha’ 1,000,000,000번으로 펼쳐진다. 외부 file이나 network를 쓰지 않으므로 XXE 설정 하나로 끝낼 수 없다.",
   },
   {
-    label: "선언을 끄고, 남는 자원에 상한을 둡니다",
+    label: "선언을 끄고 남는 자원에 상한을 둔다",
     summary: "DTD·external·network 끄기 + limit",
-    note: "기본 원칙은 DTD와 external entity resolution, external DTD, XInclude, network access를 쓰지 않는 것입니다. 그 위에 size·depth·길이·entity expansion·CPU time·memory limit을 두고, 실제 parser version을 공격 fixture로 시험합니다.",
+    note: "기본 원칙은 DTD와 external entity resolution, external DTD, XInclude, network access를 쓰지 않는 것이다. 그 위에 size·depth·길이·entity expansion·CPU time·memory limit을 두고, 실제 parser version을 공격 fixture로 시험한다.",
   },
 ] as const;
 
@@ -150,7 +150,7 @@ function DefenseScene() {
           <span className="block text-muted-foreground">DTD를 쓰지 않고, expansion·memory·time 상한으로 한 번 더 막음</span>
         </p>
         <p className="border-l-2 border-border pl-2 text-muted-foreground">
-          prompt에 태그를 쓰는 일과 server가 untrusted XML을 parse하는 일은 다른 위협면입니다.
+          prompt에 태그를 쓰는 일과 server가 untrusted XML을 parse하는 일은 위협면이 다르다.
         </p>
       </div>
     </div>
@@ -162,7 +162,7 @@ export default function UntrustedEntityViz() {
     <XmlSceneShell
       eyebrow="Untrusted XML parsing"
       title="Entity 치환 하나가 파일 읽기와 폭발적 확장으로 이어지는 경로"
-      description="untrusted XML을 받은 server의 parser가 DTD를 허용할 때 일어날 수 있는 일을 차례로 봅니다. 문서 내용과 확장 배수는 설명용 가정입니다."
+      description="untrusted XML을 받은 server의 parser가 DTD를 허용할 때 일어날 수 있는 일을 차례로 본다. 문서 내용과 확장 배수는 설명용 가정이다."
       ariaLabel="entity 치환, external entity, 반복 확장, parser 방어 설정의 네 장면"
       scenes={SCENES}
       render={(index) =>

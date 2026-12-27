@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { LIC_MODEL_QUESTIONS, LIC_PLAN } from "./viz/sections.shorts";
 
 const PROSE =
   "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
@@ -14,9 +16,10 @@ export default function Model() {
     <>
       <section id="model-output" data-teach-level="1" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">3. 같은 질문 셋으로 다섯 라이선스를 읽어 보면</h2>
+        <ShortExplainer spec={LIC_MODEL_QUESTIONS} />
         <div className={PROSE}>
           <p className="leading-7">
-            출력으로 다른 모델을 학습하는 일이 걸리는 곳은 원문마다 다릅니다. 같은 질문 셋을 들고 다섯 원문을 열었습니다. 이 출력으로 경쟁 모델을 만드는 것을 막는지, 그렇게 만든 모델을 파생 모델로 보는지, 배포하면 이름이나 표시 의무가 붙는지를 물었습니다.
+            출력으로 다른 모델을 학습하는 일이 걸리는 곳은 원문마다 다르다. 그래서 다섯 원문을 열 때마다 같은 질문 셋을 들었다. 이 출력으로 경쟁 모델을 만드는 것을 막는가, 그렇게 만든 모델을 파생 모델로 보는가, 배포하면 이름이나 표시 의무가 붙는가.
           </p>
         </div>
         <div className="my-6 overflow-x-auto">
@@ -65,25 +68,29 @@ export default function Model() {
         </div>
         <div className={PROSE}>
           <p className="leading-7">
-            표에서 먼저 눈에 띄는 것은 Kanana와 Gemma Terms입니다. 두 곳은 출력은 파생 모델이 아니라고 선을 그어 놓고도, 출력으로 학습한 모델은 파생으로 끌어들이는 문장을 따로 둡니다. 그래서 출력은 자유로워 보여도 그 출력으로 만든 학생 모델은 원 라이선스의 조건을 받는 셈이죠. 반대로 Llama 4는 파생 정의 대신 이름 접두를 요구하는 방식입니다.
+            표에서 먼저 눈에 띄는 것은 Kanana와 Gemma Terms다. 두 곳은 출력은 파생 모델이 아니라고 선을 그어 놓고도, 출력으로 학습한 모델은 파생으로 끌어들이는 문장을 따로 둔다. 출력은 자유로워 보여도 그 출력으로 만든 학생 모델은 원 라이선스의 조건을 받는 셈이다. 반대로 Llama 4는 파생 정의 대신 이름 접두를 요구한다.
           </p>
           <p className="leading-7">
-            Gemma 4부터는 이 약관이 아닙니다. 2026-12-25에 모델 저장소 정보를 조회하면 google/gemma-4-12B-it의 license가 apache-2.0이고 license_link가 ai.google.dev의 Gemma 4 라이선스 쪽으로 이어지며, 그 페이지의 제목이 Apache License 2.0입니다. 약관 페이지도 Gemma 4는 별도 라이선스를 보라고 분리해 둡니다.
+            Gemma 4부터는 이 약관이 아니다. 2026-12-25에 모델 저장소 정보를 조회하면 google/gemma-4-12B-it의 license가 apache-2.0이고 license_link가 ai.google.dev의 Gemma 4 라이선스 쪽으로 이어지며, 그 페이지의 제목이 Apache License 2.0이다. 약관 페이지도 Gemma 4는 별도 라이선스를 보라고 분리해 둔다.
           </p>
           <p className="leading-7">
-            같은 제작사 안에서도 세대가 바뀌면 조건이 달라지니 모델 이름만 보고 이전 세대의 기억으로 판단하지 않습니다.
+            같은 제작사 안에서도 세대가 바뀌면 조건이 달라지니 모델 이름만 보고 이전 세대의 기억으로 판단하지 않는다.
           </p>
           <p className="leading-7">
-            이 표의 문장은 짧은 인용이고 각 라이선스에는 이 밖에도 상업 이용의 규모 기준, 사용 금지 정책, 책임 제한 같은 조항이 붙어 있습니다. 읽는 차례는 정의 조항, 제한 조항, 배포 조항 순이 편합니다. 출력이 정의에서 어디에 놓이는지를 먼저 알아야 제한 조항의 금지가 내 학생 모델에도 닿는지 판단할 수 있기 때문입니다.
+            이 표의 문장은 짧은 인용이고, 각 라이선스에는 이 밖에도 상업 이용의 규모 기준, 사용 금지 정책, 책임 제한 같은 조항이 붙어 있다.
+          </p>
+          <p className="leading-7">
+            읽는 차례는 정의 조항, 제한 조항, 배포 조항 순이 편하다. 출력이 정의에서 어디에 놓이는지를 먼저 알아야 제한 조항의 금지가 내 학생 모델에도 닿는지 판단할 수 있기 때문이다.
           </p>
         </div>
       </section>
 
       <section id="plan" data-teach-level="2" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">4. 같은 계획이 라이선스마다 어떻게 다르게 읽히나</h2>
+        <ShortExplainer spec={LIC_PLAN} />
         <div className={PROSE}>
           <p className="leading-7">
-            표의 문장을 계획에 대어 보면 판단의 모양이 잡히는데, 계획은 둘로 줄여 봅니다. 큰 모델의 답으로 작은 모델을 학습해 우리 서비스 안에서만 쓰는 경우와, 그 작은 모델을 남에게 배포하는 경우입니다. 아래에는 원문 문장만으로 읽을 수 있는 것만 적었으니, 표에 없는 조항은 따로 읽어야 합니다.
+            표의 문장을 계획에 대어 보면 판단의 모양이 잡히는데, 계획은 둘로 줄여 본다. 큰 모델의 답으로 작은 모델을 학습해 우리 서비스 안에서만 쓰는 경우와 그 작은 모델을 남에게 배포하는 경우다. 아래에는 원문 문장만으로 읽을 수 있는 것만 적었으니, 표에 없는 조항은 따로 읽어야 한다.
           </p>
         </div>
         <div className="my-6 overflow-x-auto">
@@ -106,10 +113,13 @@ export default function Model() {
         </div>
         <div className={PROSE}>
           <p className="leading-7">
-            배포하지 않고 서비스 안에서만 쓰면 걸리는 조항이 훨씬 적다는 점이 눈에 띄지만, 이것을 안전하다는 결론으로 읽으면 안 됩니다. 각 문서에는 표에 옮기지 않은 조항이 더 있고, 서비스를 고객사에 납품하거나 API로 파는 순간 &quot;배포 또는 제공&quot;으로 바뀌는 경계도 사업 형태에 달려 있습니다. 그 경계는 <Link to="/cs/ai/base-model-selection#derivative">기반 모델 고르기</Link>의 사업 형태 한 줄 메모로 먼저 적어 둡니다.
+            배포하지 않고 서비스 안에서만 쓰면 걸리는 조항이 훨씬 적다는 점이 눈에 띄지만, 이것을 안전하다는 결론으로 읽으면 안 된다. 각 문서에는 표에 옮기지 않은 조항이 더 있다.
           </p>
           <p className="leading-7">
-            그래서 교사 모델을 고를 때의 순서는 이렇습니다. 출력의 학습 이용에 별 조건이 없는 라이선스의 모델을 먼저 후보로 두고, 조건이 있는 모델을 쓴다면 어느 조항이 내 계획에 닿는지 위 표처럼 적어 둡니다. 서비스형 API를 교사로 쓸 때는 라이선스가 아니라 이용 약관이 기준이 되므로 6절로 넘어갑니다.
+            서비스를 고객사에 납품하거나 API로 파는 순간 "배포 또는 제공"으로 바뀌는 경계도 사업 형태에 달려 있다. 그 경계는 <Link to="/cs/ai/base-model-selection#derivative">기반 모델 고르기</Link>의 사업 형태 한 줄 메모로 먼저 적어 둔다.
+          </p>
+          <p className="leading-7">
+            그래서 교사 모델을 고를 때는 순서가 있다. 출력의 학습 이용에 별 조건이 없는 라이선스의 모델을 먼저 후보로 두고, 조건이 있는 모델을 쓴다면 어느 조항이 내 계획에 닿는지 위 표처럼 적어 둔다. 서비스형 API를 교사로 쓸 때는 라이선스가 아니라 이용 약관이 기준이 되므로 6절로 넘어간다.
           </p>
         </div>
       </section>

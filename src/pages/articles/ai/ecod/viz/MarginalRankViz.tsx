@@ -9,9 +9,9 @@ export default function MarginalRankViz() {
   return (
     <VizFrame
       eyebrow="Marginal ECDF"
-      title="넷째 row는 거래액과 접속 시간의 오른쪽 tail에서 모두 1/4입니다"
-      description="원화와 초를 직접 더하지 않고 각 feature 안의 왼쪽·오른쪽 경험 비율로 바꿉니다."
-      note="단조 변환은 순서를 보존하지만, tie·결측값·중복 열은 ECDF와 최종 score에 직접 영향을 줍니다."
+      title="넷째 row는 거래액과 접속 시간의 오른쪽 tail에서 모두 1/4이다"
+      description="원화와 초를 직접 더하지 않고 각 feature 안의 왼쪽·오른쪽 경험 비율로 바꾼다."
+      note="단조 변환은 순서를 보존하지만 tie·결측값·중복 열은 ECDF와 최종 score에 곧바로 영향을 준다."
     >
       <div className="space-y-4">
         {rows.map(([feature, raw, leftRank, rightRank]) => (
@@ -32,7 +32,7 @@ export default function MarginalRankViz() {
           </div>
         ))}
         <p className="border-l border-primary/50 pl-4 text-sm leading-6 text-muted-foreground">
-          Row 4는 두 feature 모두 min(F_L,F_R)=1/4입니다. Row 1도 왼쪽 tail에서 같은 1/4이라 score가 같습니다. 이는 tail evidence이며 fraud 확정값이 아닙니다.
+          Row 4는 두 feature 모두 min(F_L,F_R)=1/4이다. Row 1도 왼쪽 tail에서 같은 1/4이라 score가 같다. 이 값은 tail evidence일 뿐 fraud 확정값이 아니다.
         </p>
       </div>
     </VizFrame>

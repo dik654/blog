@@ -4,6 +4,8 @@ import ExplainedFormula from "@/components/ui/explained-formula";
 import DistillationLearningFlowViz from "./viz/DistillationLearningFlowViz";
 import RetokenizeMaskViz from "./viz/RetokenizeMaskViz";
 import CoverageGapViz from "./viz/CoverageGapViz";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { SEQ_PROVENANCE, SEQ_RELEASE } from "./viz/sequence-sections.shorts";
 import DistillationPathLocator, {
   DistillationMapReturn,
 } from "./DistillationPathLocator";
@@ -15,17 +17,16 @@ export default function SequenceDistillationArticle() {
         <DistillationPathLocator current="sequence" />
         <header>
           <p className="text-sm font-semibold text-primary">
-            Vocabulary 불일치부터 인정합니다
+            먼저 vocabulary가 다르다는 것부터
           </p>
           <h2 className="mt-2 text-3xl font-bold">
-            Teacher 문자열은 student용 학습 데이터가 됩니다
+            Teacher 문자열이 student의 학습 데이터가 된다
           </h2>
         </header>
         <DistillationLearningFlowViz mode="sequence" />
         <p className="text-lg leading-8">
-          API teacher처럼 logits를 받을 수 없거나 tokenizer가 다르면 같은 timestep의 vocabulary distribution을 직접 비교할 수 없습니다.
-          이럴 때는 teacher가 생성한 문자열을 student tokenizer로 다시 encode해 supervised target으로 씁니다. 대신 prompt source부터
-          filter까지를 dataset construction receipt로 남깁니다.
+          API teacher처럼 logits를 받을 수 없거나 tokenizer가 다르면 같은 timestep의 vocabulary distribution을 직접 맞대어 비교할 길이 없다. 이때는 teacher가 만든 문자열을 student
+          tokenizer로 다시 encode해 supervised target으로 삼는 대신, prompt source에서 filter까지를 dataset construction receipt로 남긴다.
         </p>
         <ContentBoundary article="sequence-distillation" />
       </section>
@@ -33,22 +34,21 @@ export default function SequenceDistillationArticle() {
         <header>
           <p className="text-sm font-semibold text-primary">01 · retokenize</p>
           <h2 className="mt-2 text-2xl font-bold">
-            Teacher 문자열은 student token 경계로 다시 나눈 뒤 response 위치만
-            학습한다
+            Student token 경계로 다시 나눠 response 위치만 학습한다
           </h2>
         </header>
         <RetokenizeMaskViz />
         <p>
-          같은 문자열도 tokenizer마다 token 수와 index가 다릅니다. Prompt와 teacher response를 student chat template로
-          serialize한 뒤 response·tool argument처럼 학습할 위치만 mask 1로 둡니다.
+          같은 문자열이라도 tokenizer가 다르면 token 수와 index가 달라진다. 그래서 prompt와 teacher response를 student chat template로
+          serialize하고, response와 tool argument처럼 실제로 배울 위치만 mask 1로 둔다.
         </p>
         <ExplainedFormula
           question="Teacher response를 student가 실제로 학습하는 loss는 무엇인가?"
           idea={
             <>
               Prompt와 teacher text를 student template로 한 줄에 이어 붙여
-              student token으로 다시 나누고, prompt는 앞 문맥으로만 쓰며 응답
-              위치의 conditional likelihood만 높입니다.
+              student token으로 다시 나눈 다음, prompt는 앞 문맥으로만 쓰고 응답
+              위치의 conditional likelihood만 높인다.
             </>
           }
           formula={String.raw`u_{1:L}=\operatorname{Tok}_s(\operatorname{serialize}(x,y_t)),\qquad L_{\rm seq}=-\sum_{t=1}^{L}m_t\log p_s(u_t\mid u_{<t})`}
@@ -80,42 +80,42 @@ export default function SequenceDistillationArticle() {
             {
               symbol: "x",
               name: "prompt context",
-              description: "Teacher response를 만든 system·user context입니다.",
+              description: "Teacher response를 만들 때 쓴 system·user context",
             },
             {
               symbol: "y_t",
               name: "teacher text",
-              description: "Teacher가 생성한 response 문자열입니다.",
+              description: "Teacher가 생성한 response 문자열",
             },
             {
               symbol: "serialize",
               name: "student chat template",
               description:
-                "역할 표지와 순서를 정해 prompt와 teacher 응답을 한 줄로 이어 붙입니다.",
+                "역할 표지와 순서를 정해 prompt와 teacher 응답을 한 줄로 잇는다.",
             },
             {
               symbol: "u_t",
               name: "student token",
               description:
-                "직렬화한 줄을 student tokenizer로 나눈 t번째 token입니다. Template 표지·prompt·응답·padding을 모두 포함합니다.",
+                "직렬화한 줄을 student tokenizer로 나눈 t번째 token. Template 표지·prompt·응답·padding이 모두 포함된다.",
             },
             {
               symbol: "m_t",
               name: "loss mask",
-              description: "응답(학습) 위치는 1, template 표지·prompt·padding은 0입니다.",
+              description: "응답(학습) 위치는 1, template 표지·prompt·padding은 0",
             },
             {
               symbol: "L",
               name: "serialized length",
-              description: "직렬화·truncate·padding 뒤 전체 줄의 token 수입니다.",
+              description: "직렬화·truncate·padding을 거친 뒤 전체 줄의 token 수",
             },
           ]}
           assumptions={[
-            "Quality·safety·rights filter를 통과한 teacher text입니다.",
-            "Chat template·special token·truncation을 고정합니다.",
-            "Token 평균과 sequence 평균 reduction을 명시합니다.",
+            "Quality·safety·rights filter를 통과한 teacher text를 쓴다.",
+            "Chat template·special token·truncation은 고정한다.",
+            "Token 평균인지 sequence 평균인지 reduction을 밝힌다.",
           ]}
-          interpretation="Teacher의 token id를 복사하지 않습니다. Teacher가 고른 문자열을 student 자신의 vocabulary와 causal objective로 다시 학습합니다."
+          interpretation="Teacher의 token id는 복사하지 않는다. Teacher가 고른 문자열을 student 자신의 vocabulary와 causal objective로 다시 배운다."
         />
       </section>
       <section id="provenance" className="mb-16 scroll-mt-20 space-y-6">
@@ -124,24 +124,20 @@ export default function SequenceDistillationArticle() {
             02 · generation receipt
           </p>
           <h2 className="mt-2 text-2xl font-bold">
-            생성량보다 어떤 prompt가 어떤 teacher·filter를 거쳐 남았는지
-            보존한다
+            생성량보다 중요한 생성 이력
           </h2>
         </header>
+        <ShortExplainer spec={SEQ_PROVENANCE} />
         <p>
-          각 example에는 출처 쪽의 prompt source·rights·slice를 기록합니다.
-          생성 쪽에는 teacher version·system prompt·sampling을, 검증 쪽에는
-          filter·verifier 결과와 dedup group을 남깁니다. 마지막으로 student
-          template과 loss mask를 연결합니다. “Teacher가 만들었다”는 출처만으로
-          품질이 보장되지는 않습니다.
+          Example 하나마다 출처 쪽에서는 prompt source·rights·slice를, 생성 쪽에서는 teacher version·system prompt·sampling을, 검증 쪽에서는
+          filter·verifier 결과와 dedup group을 기록하고, 마지막에 student template과 loss mask를 연결한다. “Teacher가 만들었다”는 출처만으로는 품질이
+          보장되지 않는다.
         </p>
         <ExplainedFormula
           question="Generation pipeline에서 acceptance rate만 보면 왜 부족한가?"
           idea={
             <>
-              생성 수 중 통과한 비율은 비용 효율을 보여 주지만, target slice별
-              목표 mixture와 실제 통과 mixture의 차이는 coverage risk를 보여
-              줍니다.
+              생성 수 가운데 통과한 비율은 비용 효율을 알려 주고, target slice별 목표 mixture와 실제 통과 mixture의 차이는 coverage risk를 드러낸다.
             </>
           }
           formula={String.raw`Y=\frac{N_{\rm accept}}{N_{\rm generated}},\qquad G=\frac12\sum_k|\pi_k-\widehat\pi_k|`}
@@ -173,36 +169,36 @@ export default function SequenceDistillationArticle() {
             {
               symbol: String.raw`N_{\rm generated}`,
               name: "generated count",
-              description: "Teacher가 만든 전체 example 수입니다.",
+              description: "Teacher가 만든 전체 example 수",
             },
             {
               symbol: String.raw`N_{\rm accept}`,
               name: "accepted count",
-              description: "모든 filter를 통과한 수입니다.",
+              description: "모든 filter를 통과한 수",
             },
             {
               symbol: String.raw`\pi_k`,
               name: "target slice mixture",
-              description: "배포 목표가 요구한 slice k 비율입니다.",
+              description: "배포 목표가 요구한 slice k 비율",
             },
             {
               symbol: String.raw`\widehat\pi_k`,
               name: "accepted slice mixture",
-              description: "최종 dataset의 실제 slice 비율입니다.",
+              description: "최종 dataset의 실제 slice 비율",
             },
             {
               symbol: "G",
               name: "coverage gap",
               description:
-                "목표 mixture와 accepted mixture의 total variation distance입니다.",
+                "목표 mixture와 accepted mixture 사이의 total variation distance",
             },
           ]}
           assumptions={[
-            "Slice label 규칙과 denominator를 versioning합니다.",
-            "Yield가 높아도 quality·diversity·decontamination을 보장하지 않습니다.",
-            "Target mixture 자체가 deployment workload를 대표하는지 재검토합니다.",
+            "Slice label 규칙과 denominator는 버전을 매긴다.",
+            "Yield가 높아도 quality·diversity·decontamination은 보장되지 않는다.",
+            "Target mixture 자체가 deployment workload를 대표하는지 다시 살핀다.",
           ]}
-          interpretation="목표 (.4,.4,.2), accepted (.1,.7,.2)이면 차이 합 .6의 절반인 G=.3입니다. 전체 수가 많아도 첫 slice coverage가 부족합니다."
+          interpretation="목표 (.4,.4,.2), accepted (.1,.7,.2)이면 차이 합 .6의 절반인 G=.3이다. 전체 수가 많아도 첫 slice coverage는 부족하다."
         />
         <CoverageGapViz />
         <div id="paper-sequence-kd">
@@ -214,23 +210,23 @@ export default function SequenceDistillationArticle() {
           >
             <p>
               <strong>문제:</strong> Autoregressive teacher distribution을 작은
-              sequence model로 옮깁니다.
+              sequence model로 옮기는 일
             </p>
             <p>
               <strong>기여:</strong> Teacher decoded sequence를 student
-              target으로 쓰는 방법을 평가합니다.
+              target으로 쓰는 방법을 평가했다.
             </p>
             <p>
               <strong>전제:</strong> 논문의 machine translation
-              model·beam·dataset 조건입니다.
+              model·beam·dataset 조건
             </p>
             <p>
               <strong>근거 범위:</strong> 2016년 NMT sequence-level
-              distillation입니다.
+              distillation
             </p>
             <p>
               <strong>말하지 않는 것:</strong> 임의 LLM synthetic data가
-              자동으로 안전·고품질이라는 뜻은 아닙니다.
+              자동으로 안전·고품질이라는 뜻은 아니다.
             </p>
           </CitationBlock>
         </div>
@@ -241,20 +237,21 @@ export default function SequenceDistillationArticle() {
             03 · release gate
           </p>
           <h2 className="mt-2 text-2xl font-bold">
-            합성 데이터는 독립 검증을 거쳐야 합니다
+            합성 데이터를 내보내기 전의 독립 검증
           </h2>
         </header>
+        <ShortExplainer spec={SEQ_RELEASE} />
         <p>
-          Raw·accepted·rejected count, reject reason, near-duplicate cluster,
-          benchmark overlap, slice mixture와 student-only quality를 한 receipt로
-          묶습니다. Student가 자기 실수 prefix에서 배워야 한다면 다음 단계는{" "}
+          Raw·accepted·rejected count와 reject reason, near-duplicate cluster,
+          benchmark overlap, slice mixture, student-only quality는 한 receipt에
+          묶는다. Student가 자기 실수 prefix에서 배워야 한다면 다음 차례는{" "}
           <a
             className="text-primary hover:underline"
             href="/cs/ai/on-policy-distillation"
           >
             on-policy distillation
           </a>
-          입니다.
+          이다.
         </p>
       </section>
       <DistillationMapReturn current="sequence" />

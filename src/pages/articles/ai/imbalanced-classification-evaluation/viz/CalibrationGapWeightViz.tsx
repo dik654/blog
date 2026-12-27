@@ -39,17 +39,17 @@ const SCENES = [
   {
     label: "Bin A: 예측 .75, 실제 .55",
     summary: "d_A = |.55 − .75| = .20",
-    note: "본문의 bin입니다. 평균 예측이 .75인데 100건 중 55건만 positive라 점이 대각선 아래에 있습니다. 대각선은 예측과 실제 빈도가 같은 자리이고, 아래쪽은 overconfident입니다.",
+    note: "본문에 나온 bin이다. 평균 예측은 .75인데 100건 중 55건만 positive라서 점이 대각선 아래에 놓인다. 대각선은 예측과 실제 빈도가 같은 자리이고, 그 아래쪽은 overconfident다.",
   },
   {
     label: "반대 방향 bin B를 더함",
     summary: "부호 유지 0 · 절댓값 .20",
-    note: "B(가정)는 예측 .30보다 실제 .50이 높아 대각선 위, 즉 underconfident입니다. 차이를 부호째 평균하면 −.20과 +.20이 상쇄돼 0이 됩니다. 절댓값을 쓰면 두 bin 모두 .20으로 남습니다.",
+    note: "B(가정)는 예측 .30보다 실제 .50이 높아 대각선 위, 곧 underconfident다. 차이를 부호째 평균하면 −.20과 +.20이 지워져 0이 된다. 절댓값을 쓰면 두 bin 모두 .20으로 남는다.",
   },
   {
     label: "작은 bin C를 더함",
     summary: `가중 ${(weightedSum / totalN).toFixed(2).replace(/^0/, "")} · 단순 평균 ${plainMean.toFixed(2).replace(/^0/, "")}`,
-    note: `C(가정)는 10건뿐인데 차이가 .40입니다. Bin마다 똑같이 평균하면 ${plainMean.toFixed(2).replace(/^0/, "")}로 끌려 올라가지만, 건수 비중 |B_b|/N을 곱하면 ${Math.round(weightedSum)}/${totalN} ≈ ${(weightedSum / totalN).toFixed(2).replace(/^0/, "")}입니다.`,
+    note: `C(가정)는 10건뿐인데 차이가 .40이다. Bin마다 똑같이 평균하면 ${plainMean.toFixed(2).replace(/^0/, "")}로 끌려 올라가지만, 건수 비중 |B_b|/N을 곱하면 ${Math.round(weightedSum)}/${totalN} ≈ ${(weightedSum / totalN).toFixed(2).replace(/^0/, "")}이다.`,
   },
 ] as const;
 
@@ -122,8 +122,8 @@ export default function CalibrationGapWeightViz() {
   return (
     <SceneShell
       eyebrow="Calibration gap"
-      title="절댓값은 상쇄를 막고 bin 비중은 작은 bin을 누릅니다"
-      description="Bin은 predicted probability가 비슷한 sample 묶음입니다. 점의 가로 위치는 bin의 평균 예측, 세로 위치는 실제 positive 빈도, 세로 선이 둘의 차이, 점 면적이 건수에 비례합니다. A는 본문 값, B·C는 가정입니다."
+      title="절댓값은 상쇄를 막고 bin 비중은 작은 bin을 누른다"
+      description="Bin은 predicted probability가 비슷한 sample 묶음이다. 점의 가로 위치는 bin의 평균 예측, 세로 위치는 실제 positive 빈도, 세로 선은 둘의 차이이고, 점 면적은 건수에 비례한다. A는 본문 값, B·C는 가정이다."
       ariaLabel="reliability diagram 위에서 bin별 차이, 절댓값, 건수 비중으로 ECE를 계산하는 과정"
       scenes={SCENES}
       render={(active) => (

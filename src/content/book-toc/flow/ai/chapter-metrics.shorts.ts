@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortExplainerSpec, ShortNode, ShortScene } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 장 흐름(4권 1부 4장). 1부 그림의 4장 칸 확대다: zoom.origin이 그 상자 가운데(66, 173)다.
@@ -30,7 +31,7 @@ export const METRICS_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-metrics",
   tag: "4장 평가 지표",
   question: "점수는 무엇으로 고르나?",
-  scenes: [
+  scenes: ([
     {
       label: "한 행",
       title: "예측이 있어도 채점법은 아직 비어 있다",
@@ -67,5 +68,5 @@ export const METRICS_FLOW_SHORT: ShortExplainerSpec = {
       narration: "지연이 [0,0,0,100]분일 때 MAE는 0분 예측을, RMSE는 25분 예측을 더 낫게 본다. 회귀 채점은 이 선택을 비용에서 정한다.",
       mentions: ["회귀 채점"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("metrics")),
 };

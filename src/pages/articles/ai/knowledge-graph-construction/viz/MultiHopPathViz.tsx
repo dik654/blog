@@ -42,7 +42,7 @@ const SCENES: readonly SceneData[] = [
   {
     label: "질문",
     summary: "한 문서에 다 적혀 있지 않음",
-    note: "“tenant-a 사용자가 모바일 앱에서 보고한 오류”의 조건은 d-22와 d-31에 나뉘어 있습니다. 어느 문서 하나에도 tenant-a와 모바일 앱이 함께 적혀 있지 않습니다.",
+    note: "“tenant-a 사용자가 모바일 앱에서 보고한 오류”의 조건은 d-22와 d-31에 나뉘어 있다. tenant-a와 모바일 앱이 함께 적힌 문서는 하나도 없다.",
     edges: [],
     docs: [],
     answer: false,
@@ -50,7 +50,7 @@ const SCENES: readonly SceneData[] = [
   {
     label: "경로 1 · tenant-a 쪽",
     summary: "U-42 → tenant-a",
-    note: "U-42에서 memberOf edge를 따라가면 tenant-a에 닿습니다. 이 edge의 근거는 d-31입니다.",
+    note: "U-42에서 memberOf edge를 따라가면 tenant-a에 닿는다. 이 edge의 근거는 d-31이다.",
     edges: ["member"],
     docs: ["d-31"],
     answer: false,
@@ -58,7 +58,7 @@ const SCENES: readonly SceneData[] = [
   {
     label: "경로 2 · 오류 쪽",
     summary: "U-42 → E401 → 모바일 앱",
-    note: "U-42에서 reported로 E401에, 다시 occursIn으로 모바일 앱에 닿습니다. 두 edge의 근거는 모두 d-22입니다.",
+    note: "U-42에서 reported로 E401에, 다시 occursIn으로 모바일 앱에 닿는다. 두 edge의 근거는 모두 d-22다.",
     edges: ["reported", "occurs"],
     docs: ["d-22"],
     answer: false,
@@ -66,7 +66,7 @@ const SCENES: readonly SceneData[] = [
   {
     label: "두 경로가 U-42에서 만남",
     summary: "답: E401",
-    note: "d-22의 M. Kim과 d-31의 그 사용자가 U-42 하나로 묶였기 때문에 두 경로가 같은 node에서 만납니다. 어떤 경로를 먼저 탐색하고 근거를 어떻게 답변 문맥으로 바꿀지는 구축이 아니라 retrieval의 책임입니다.",
+    note: "d-22의 M. Kim과 d-31의 그 사용자가 U-42 하나로 묶였기에 두 경로가 같은 node에서 만난다. 어느 경로를 먼저 탐색하고 근거를 어떻게 답변 문맥으로 바꿀지는 구축이 아니라 retrieval의 몫이다.",
     edges: ["member", "reported", "occurs"],
     docs: ["d-22", "d-31"],
     answer: true,
@@ -80,9 +80,9 @@ export default function MultiHopPathViz() {
   return (
     <KgSceneShell
       eyebrow="반환 · 설명용 사례"
-      title="문서 하나에 없는 답을 두 경로의 합류로 찾습니다"
-      description="상자는 kg-v43의 node 5개, 선은 edge 4개이며 선 옆에 그 edge를 주장한 원문을 적었습니다. 파란 선이 그 장면에서 따라가는 경로입니다."
-      note="U-42·kg-v43과 세 문서는 설명용 가정입니다. 탐색 순서와 문맥화는 다음 글(GraphRAG와 multi-hop 검색)에서 다룹니다."
+      title="문서 하나에 없는 답을 두 경로가 만나는 곳에서 찾는다"
+      description="상자는 kg-v43의 node 5개, 선은 edge 4개이고 선 옆에는 그 edge를 주장한 원문을 적었다. 파란 선이 그 장면에서 따라가는 경로다."
+      note="U-42·kg-v43과 세 문서는 설명용 가정이다. 탐색 순서와 문맥화는 다음 글(GraphRAG와 multi-hop 검색)에서 다룬다."
       ariaLabel="U-42에서 tenant-a와 E401·모바일 앱으로 이어지는 두 경로"
       scenes={SCENES}
       render={(index) => {

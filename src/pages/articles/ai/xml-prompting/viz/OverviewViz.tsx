@@ -11,8 +11,8 @@ export default function OverviewViz() {
   return (
     <VizFrame
       eyebrow="Input boundaries"
-      title="XML 태그는 한 prompt 안에서 서로 다른 역할의 경계를 드러냅니다"
-      description="태그가 권한을 만들지는 않지만, 지시와 untrusted data가 어디에서 갈리는지 사람이 검토하고 프로그램이 조립하기 쉬워집니다."
+      title="XML 태그는 한 prompt 안에서 서로 다른 역할의 경계를 드러낸다"
+      description="태그가 권한을 만들지는 않지만, 지시와 untrusted data가 어디에서 갈리는지 사람이 검토하고 프로그램이 조립하기 쉬워진다."
     >
       <div className="divide-y divide-border/70">
         {boundaries.map(([role, content, trust]) => (

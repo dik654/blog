@@ -6,7 +6,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 글 머리 큰 그림: ai/image-training-stages(4권 9장 9.3). 장 층의 "학습 조건" 칸(C0·R1)을 확대한 그림이다.
  * 주인공 ‘요청 하나’(분홍 원 점, C0·R0)는 학습 run img-cls-07이다(글의 예).
  */
-const ZOOM = { path: ["4권 만들기", "이미지 분류", "학습 조건"], origin: { x: 66, y: 99 } } as const;
+const ZOOM = { path: ["4권 만들기", "이미지 분류", "학습 조건"], origin: { x: 66, y: 138 } } as const;
 const N = (id: string, label: string, role: string, x: number, y: number, tone: ShortNode["tone"] = "base"): ShortNode => ({ id, label, role, x, y, tone });
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {

@@ -12,17 +12,17 @@ const SCENES = [
   {
     label: "Task 1",
     summary: "column 1개",
-    note: "첫 task는 column 하나(층 3개, 가정)로 학습합니다. 아직 다른 column이 없어 평범한 network와 같습니다.",
+    note: "첫 task는 column 하나(층 3개, 가정)로 학습한다. 아직 다른 column이 없으니 평범한 network와 같다.",
   },
   {
     label: "Task 2",
     summary: "column 1 동결 · column 2 추가",
-    note: "Column 1은 값이 바뀌지 않게 얼립니다. 새 column 2만 학습하고, 파란 화살표(lateral connection)로 column 1의 각 층 feature를 column 2의 다음 층 입력으로 받아 참조만 합니다. 그래서 task 1의 parameter가 덮어써질 일이 없습니다.",
+    note: "Column 1은 값이 바뀌지 않게 얼리고 새 column 2만 학습한다. column 1의 각 층 feature는 파란 화살표(lateral connection)를 타고 column 2의 다음 층 입력으로 들어가 참조만 된다. 그래서 task 1의 parameter가 덮어써질 일이 없다.",
   },
   {
     label: "Task 3",
     summary: "column 3개 · 이전 두 column 모두 참조",
-    note: "Task가 하나 늘 때마다 column도 하나 늘고, 새 column은 앞선 모든 column에서 lateral connection을 받습니다. forgetting을 구조로 막는 대가로 task 수만큼 parameter와 연산량이 늘어납니다.",
+    note: "Task가 하나 늘 때마다 column도 하나 늘고, 새 column은 앞선 모든 column에서 lateral connection을 받는다. forgetting을 구조로 막는 대가로 task 수만큼 parameter와 연산량이 늘어난다.",
   },
 ] as const;
 
@@ -37,8 +37,8 @@ export default function ProgressiveColumnsViz() {
   return (
     <SceneShell
       eyebrow="Parameter isolation"
-      title="Progressive Networks는 task마다 column을 하나씩 붙입니다"
-      description="Parameter isolation은 task마다 다른 parameter를 써서 간섭을 아예 없애는 전략이고, Progressive Networks가 그 예입니다. 세로 기둥 하나가 한 task용 network(column)이고, 칸 하나가 층입니다. 회색 칸은 얼린 column, 파란 칸은 지금 학습하는 column입니다. 층 수 3은 그림을 위한 가정입니다."
+      title="Progressive Networks는 task마다 column을 하나씩 붙인다"
+      description="Parameter isolation은 task마다 다른 parameter를 써서 간섭을 아예 없애는 전략이고, Progressive Networks가 그 예다. 세로 기둥 하나가 task 하나용 network(column)이고 칸 하나가 층이다. 회색 칸은 얼린 column, 파란 칸은 지금 학습하는 column이다. 층 수 3은 그림을 위한 가정이다."
       ariaLabel="Progressive Networks에서 task가 늘 때 column이 추가되고 이전 column이 동결되는 과정"
       scenes={SCENES}
       render={(active) => {

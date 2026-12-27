@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortExplainerSpec, ShortScene } from "../../../../components/viz/short-explainer-types.ts";
 import { snakeFlow } from "./adapt-ontology-diagrams.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /** 4권 4부 14장 ‘무엇을 어떻게 맞출지 정한다’ 흐름. 부 그림의 14장 칸에서 확대한다(origin 222, 25).
  * 본문 대응: model-adaptation-project-map → base-model-selection → tokenizer-adaptation-practice. */
@@ -15,7 +16,7 @@ export const ADAPT_DECIDE_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-decide",
   tag: "14장 정하기",
   question: "무엇부터 정해야 할까?",
-  scenes: [
+  scenes: ([
     {
       label: "도입",
       title: "맞추기 전에 정할 것이 셋 있다",
@@ -61,5 +62,5 @@ export const ADAPT_DECIDE_FLOW_SHORT: ShortExplainerSpec = {
       narration: "15장에서는 자료 거르기로 넘어간다. 정한 수단과 모델, 토크나이저가 파일 한 줄의 모양을 정한다.",
       mentions: ["자료 거르기"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("adapt-decide")),
 };

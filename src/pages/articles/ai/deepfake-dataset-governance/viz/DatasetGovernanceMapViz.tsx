@@ -8,10 +8,10 @@ const SCENES = [
 ] as const;
 
 const NOTES = [
-  "clip-042와 person-C를 permission-C-r3에 연결합니다. 접근할 수 있는 파일이라는 사실만으로 사용 범위를 추정하지 않습니다.",
-  "조작 영상·재인코딩·frame·crop마다 parent ID와 생성 revision을 남겨 crop-04-a1에서 원본까지 돌아갈 수 있게 합니다.",
-  "Generator·codec·resolution이 같은 파일에서 source group ID 중복을 없앱니다. 파일 60개가 아니라 독립 원본 10개가 근거량입니다.",
-  "사용 범위와 독립 원본 수를 함께 통과한 조건만 dataset release의 수치 주장에 넣습니다. 빈칸과 미확인 조건은 그대로 공개합니다.",
+  "clip-042와 person-C를 permission-C-r3에 연결한다. 접근할 수 있는 파일이라는 사실만으로 사용 범위를 추정하지 않는다.",
+  "조작 영상·재인코딩·frame·crop마다 parent ID와 생성 revision을 남겨 crop-04-a1에서 원본까지 돌아갈 수 있게 한다.",
+  "Generator·codec·resolution이 같은 파일에서 source group ID 중복을 없앤다. 근거량은 파일 60개가 아니라 독립 원본 10개다.",
+  "사용 범위와 독립 원본 수를 함께 통과한 조건만 dataset release의 수치 주장에 넣는다. 빈칸과 미확인 조건은 그대로 공개한다.",
 ] as const;
 
 const STAGES = [
@@ -27,8 +27,8 @@ export default function DatasetGovernanceMapViz() {
       id="deepfake-dataset-governance-map"
       eyebrow="자료 범위 지도"
       title="원본 한 건이 자료 release의 주장으로 이어지는 네 단계"
-      description="같은 clip-042를 따라가며 출처·사용 범위·파생 관계·독립 원본 수가 한 주장에 어떻게 함께 들어가는지 봅니다."
-      note="식별자·permission revision·파일 수·최소 근거는 설명용 가정입니다."
+      description="같은 clip-042를 따라가며 출처·사용 범위·파생 관계·독립 원본 수가 한 주장에 어떻게 함께 들어가는지 보자."
+      note="식별자·permission revision·파일 수·최소 근거는 설명용 가정이다."
       scenes={SCENES}
       controlLabels={STAGES.map((stage) => stage.title)}
       notes={NOTES}

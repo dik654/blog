@@ -26,22 +26,22 @@ const SCENES = [
   {
     label: "무작위 · 고정 집합",
     summary: "요청 1·2 모두 같은 5칸",
-    note: "고정해 둔 example 집합을 매번 재사용합니다. 검색이 없어 가장 싸고 재현하기 쉽지만, 현재 입력과 관련 없는 예시가 섞여 있어도 그대로 prompt에 들어갑니다. 5개라는 크기는 비교용 가정입니다.",
+    note: "고정해 둔 example 집합을 매번 다시 쓴다. 검색이 없어 가장 싸고 재현하기 쉽지만, 지금 입력과 상관없는 예시가 섞여 있어도 그대로 prompt에 들어간다. 5개라는 크기는 비교용 가정이다.",
   },
   {
     label: "유사도 · top-5",
     summary: "요청마다 다른 5칸 + 지연",
-    note: "현재 query를 embedding으로 바꿔 pool 500개에서 가장 가까운 5개를 고릅니다. 요청 1과 요청 2가 서로 다른 칸을 가져가 관련성은 오르지만, embedding 계산과 검색 시간이 매 request 지연에 더해집니다.",
+    note: "지금 query를 embedding으로 바꿔 pool 500개에서 가장 가까운 5개를 고른다. 요청 1과 요청 2가 서로 다른 칸을 가져가니 관련성은 오르지만, embedding 계산과 검색 시간이 request마다 지연에 더해진다.",
   },
   {
     label: "pool과 평가 set이 겹침",
     summary: "겹친 칸 = leakage",
-    note: "평가에 쓸 held-out set이 선택 pool 안에 들어 있으면, 겹친 칸은 평가 문항이면서 동시에 demonstration 후보입니다. 이 상태의 점수에는 train/eval leakage가 섞입니다.",
+    note: "평가에 쓸 held-out set이 선택 pool 안에 들어 있으면, 겹친 칸은 평가 문항인 동시에 demonstration 후보다. 이 상태의 점수에는 train/eval leakage가 섞인다.",
   },
   {
     label: "미리 분리",
     summary: "선택용 pool ∩ 평가 set = 없음",
-    note: "선택에 쓰는 pool과 평가에 쓰는 set을 처음부터 따로 둡니다. 유사도 검색은 위쪽 500칸 안에서만 일어나고, 아래 평가 set은 검색 대상이 되지 않습니다.",
+    note: "선택에 쓰는 pool과 평가에 쓰는 set을 처음부터 따로 둔다. 유사도 검색은 위쪽 500칸 안에서만 일어나고, 아래 평가 set은 검색 대상이 되지 않는다.",
   },
 ] as const;
 
@@ -149,7 +149,7 @@ export default function ExampleSelectionViz() {
     <SceneShell
       eyebrow="Demonstration 선택"
       title="고정 집합은 그대로, 유사도 선택은 요청마다 다른 칸"
-      description="격자 한 칸이 후보 example 하나이고 위쪽 25×20 = 500칸이 본문의 pool 500개입니다. 어느 칸이 뽑히는지와 평가 set 40칸은 모양을 보이려는 가정입니다."
+      description="격자 한 칸이 후보 example 하나이고, 위쪽 25×20 = 500칸이 본문의 pool 500개다. 어느 칸이 뽑히는지와 평가 set 40칸은 모양을 보이려는 가정이다."
       ariaLabel="무작위 고정 선택과 유사도 top-5 선택, 그리고 선택 pool과 평가 set의 분리"
       scenes={SCENES}
       render={(active) => (

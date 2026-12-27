@@ -14,10 +14,10 @@ const SCENES = [
 ] as const;
 
 const NOTES = [
-  "같은 base θ_pre에서 domain 데이터로 학습한 checkpoint와 style 데이터로 학습한 checkpoint가 서로 다른 방향으로 이동합니다.",
-  "각 checkpoint에서 base를 빼면 그 checkpoint만의 이동 방향(task vector) τ_domain, τ_style만 남습니다.",
-  "두 task vector를 좌표별로 더하고 λ=1을 곱합니다. 두 checkpoint 평균 (0.25, 0.15)은 λ=0.5와 같은 점이라 방향은 같고, λ=1은 그 두 배 길이입니다.",
-  "θ_new = θ_pre + λ(τ_domain + τ_style) = (0.5, 0.3). 한 checkpoint가 domain 지식과 style 변화를 동시에 갖습니다.",
+  "같은 base θ_pre에서 domain 데이터로 학습한 checkpoint와 style 데이터로 학습한 checkpoint는 서로 다른 방향으로 이동한다.",
+  "각 checkpoint에서 base를 빼면 그 checkpoint만의 이동 방향(task vector)인 τ_domain, τ_style이 남는다.",
+  "두 task vector를 좌표별로 더하고 λ=1을 곱한다. 두 checkpoint의 평균 (0.25, 0.15)은 λ=0.5와 같은 점이라 방향은 같고, λ=1은 그 두 배 길이다.",
+  "θ_new = θ_pre + λ(τ_domain + τ_style) = (0.5, 0.3). checkpoint 하나가 domain 지식과 style 변화를 함께 갖는다.",
 ] as const;
 
 const BASE = { x: 0, y: 0 };
@@ -64,9 +64,9 @@ export default function TaskArithmeticMergeViz() {
   return (
     <VizFrame
       eyebrow="Task arithmetic"
-      title="여러 fine-tuning의 delta를 벡터 합으로 합칩니다"
-      description="2차원 toy 예에서 base·domain fine-tuned·style fine-tuned checkpoint가 task vector를 거쳐 하나의 checkpoint로 합쳐지는 과정입니다."
-      note="실제 모델은 수십억 차원이며 여기서는 좌표 두 개로만 단순화했습니다. 방향 간섭이 없는 이상적인 경우만 보여 줍니다."
+      title="여러 fine-tuning의 delta를 벡터 합으로 합친다"
+      description="2차원 toy 예에서 base·domain fine-tuned·style fine-tuned checkpoint가 task vector를 거쳐 하나의 checkpoint로 합쳐지는 과정이다."
+      note="실제 모델은 수십억 차원이며 여기서는 좌표 두 개로만 단순화했다. 방향 간섭이 없는 이상적인 경우만 보여 준다."
     >
       <div
         id={scenes.playbackId}

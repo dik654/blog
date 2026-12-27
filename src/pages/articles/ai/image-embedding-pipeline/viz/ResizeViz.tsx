@@ -6,10 +6,10 @@ import WideSvgViewport from "@/components/viz/WideSvgViewport";
 /** 본문 대응: Preprocessing.tsx — 크기를 맞추는 세 방식이 버리는 것 */
 const SCENES = ["원본 16:9", "비율 무시", "중앙 자르기", "여백 채우기"] as const;
 const NOTES = [
-  "가로로 긴 사진입니다. 주제가 왼쪽에 치우쳐 있습니다.",
-  "모든 픽셀이 남지만 형태가 눌립니다. 형태가 근거인 과제에서 손해입니다.",
-  "형태는 보존되지만 가장자리가 사라집니다. 왼쪽 주제가 잘려 나갔습니다.",
-  "아무것도 버리지 않는 대신 여백이 입력의 상당 부분을 차지합니다.",
+  "가로로 긴 사진이다. 주제가 왼쪽에 치우쳐 있다.",
+  "모든 픽셀이 남지만 형태가 눌린다. 형태가 근거인 과제에서 손해다.",
+  "형태는 보존되지만 가장자리가 사라진다. 왼쪽 주제가 잘려 나갔다.",
+  "아무것도 버리지 않는 대신 여백이 입력의 상당 부분을 차지한다.",
 ] as const;
 
 const KEEP = "#6366f1";
@@ -23,9 +23,9 @@ export default function ResizeViz() {
   return (
     <VizFrame
       eyebrow="전처리"
-      title="어떤 방식을 써도 공짜는 없습니다"
-      description="같은 사진을 세 방식으로 224 정사각형에 맞춰 봅니다."
-      note="주제 위치는 설명을 위한 배치이며 실제 데이터 분포가 아닙니다."
+      title="어떤 방식을 써도 공짜는 없다"
+      description="같은 사진을 세 방식으로 224 정사각형에 맞춰 본다."
+      note="주제 위치는 설명을 위한 배치이며 실제 데이터 분포가 아니다."
     >
       <div
         id={scenes.playbackId}
@@ -105,7 +105,7 @@ export default function ResizeViz() {
               </g>
             )}
             <text x={24} y={190} fontSize={9} fill={PAD}>
-              색인과 질의가 같은 방식을 써야 합니다
+              색인과 질의가 같은 방식을 써야 한다
             </text>
           </svg>
           </WideSvgViewport>

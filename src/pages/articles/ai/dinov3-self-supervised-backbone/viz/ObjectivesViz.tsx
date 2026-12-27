@@ -7,10 +7,10 @@ import MobileStageFlow from "./MobileStageFlow";
 const SCENES = ["이미지 수준: 크롭 쌍", "teacher 쪽 centering", "패치 수준: 가린 자리", "퍼뜨리기 항"] as const;
 
 const NOTES = [
-  "넓은 크롭과 좁은 크롭의 prototype 분포를 서로 맞춥니다. 모든 student·teacher 쌍이 손실에 들어갑니다.",
-  "teacher 출력에서 배치 평균을 빼고 낮은 온도로 나눕니다. 한 prototype으로 몰리는 붕괴를 막는 장치입니다.",
-  "student 입력의 일부 패치를 가리고, 가려진 자리마다 teacher 분포를 맞춥니다. 픽셀이 아니라 분포가 목표입니다.",
-  "배치 안에서 최근접 이웃까지의 거리를 키워 서로 다른 이미지가 한 점으로 뭉치지 않게 합니다.",
+  "넓은 크롭과 좁은 크롭의 prototype 분포를 서로 맞춘다. 모든 student·teacher 쌍이 손실에 들어간다.",
+  "teacher 출력에서 배치 평균을 빼고 낮은 온도로 나눈다. 한 prototype으로 몰리는 붕괴를 막는 장치다.",
+  "student 입력의 일부 패치를 가리고, 가려진 자리마다 teacher 분포를 맞춘다. 픽셀이 아니라 분포가 목표다.",
+  "배치 안에서 최근접 이웃까지의 거리를 키워 서로 다른 이미지가 한 점으로 뭉치지 않게 한다.",
 ] as const;
 
 const MOBILE_STAGES = [
@@ -33,8 +33,8 @@ export default function ObjectivesViz() {
     <VizFrame documentFlow
       eyebrow="두 학습 목표"
       title="한 장에 하나, 그리고 자리마다 하나"
-      description="같은 teacher에서 나오지만 비교하는 단위가 다릅니다."
-      note="prototype 개수와 온도는 공개 설정값이며 그림에서는 단순화했습니다."
+      description="같은 teacher에서 나오지만 비교하는 단위가 다르다."
+      note="prototype 개수와 온도는 공개 설정값이며 그림에서는 단순화했다."
       className="my-8 !block !h-auto !max-h-none !overflow-visible"
       canvasClassName="!h-auto !max-h-none !flex-none !overflow-visible"
     >

@@ -6,10 +6,10 @@ import WideSvgViewport from "@/components/viz/WideSvgViewport";
 /** 본문 대응: Similarity.tsx — 저수준 변형이 거리에 새는 문제 */
 const SCENES = ["같은 대상, 다른 밝기", "다른 대상", "거리 비교", "건강한 경우"] as const;
 const NOTES = [
-  "같은 물체를 밝기만 바꿔 찍은 세 장입니다. 의미는 같습니다.",
-  "다른 물체지만 촬영 조건이 비슷한 사진들입니다.",
-  "변형본 사이 거리가 다른 대상 사이 거리에 근접하면 저수준 단서가 검색을 지배합니다.",
-  "변형본은 뭉치고 다른 대상은 떨어져 있어야 의미 기준으로 검색됩니다.",
+  "같은 물체를 밝기만 바꿔 찍은 세 장이다. 의미는 같다.",
+  "다른 물체지만 촬영 조건이 비슷한 사진들이다.",
+  "변형본 사이 거리가 다른 대상 사이 거리에 근접하면 저수준 단서가 검색을 지배한다.",
+  "변형본은 뭉치고 다른 대상은 떨어져 있어야 의미 기준으로 검색된다.",
 ] as const;
 
 const SAME = "#6366f1";
@@ -25,9 +25,9 @@ export default function SimilarityViz() {
   return (
     <VizFrame
       eyebrow="거리의 구성"
-      title="정규화해도 촬영 조건은 남습니다"
-      description="임베딩 공간을 2차원으로 눌러 그린 개념도입니다."
-      note="좌표는 개념 설명을 위한 배치이며 실제 투영 결과가 아닙니다."
+      title="정규화해도 촬영 조건은 남는다"
+      description="임베딩 공간을 2차원으로 눌러 그린 개념도다."
+      note="좌표는 개념 설명을 위한 배치이며 실제 투영 결과가 아니다."
     >
       <div
         id={scenes.playbackId}
@@ -106,7 +106,7 @@ export default function SimilarityViz() {
                   {step === 3 ? "0.25" : "0.86"}
                 </text>
                 <text x={256} y={154} fontSize={9} fill={step === 3 ? OK : BAD}>
-                  {step === 3 ? "의미 기준으로 검색됩니다" : "촬영 조건으로 모입니다"}
+                  {step === 3 ? "의미 기준으로 검색된다" : "촬영 조건으로 모인다"}
                 </text>
               </g>
             )}

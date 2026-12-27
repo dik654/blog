@@ -5,10 +5,10 @@ import MultiviewMobileStageFlow from "../MultiviewMobileStageFlow";
 
 const SCENES = ["패치에 주소 붙이기", "관측 사이 연결", "계산량 확인", "누락으로 검사"] as const;
 const NOTES = [
-  "각 패치는 보이는 내용 E(x)뿐 아니라 사진 안 위치 p, 카메라 q, pose·시각 r(c)를 함께 가져야 어느 관측의 어느 지점인지 구분됩니다.",
-  "정면의 긁힘 패치가 밑창과 위쪽 관측의 관련 패치를 조회합니다. 주소표는 관계를 찾을 단서일 뿐 정확한 3차원 대응을 보장하지 않습니다.",
-  "관측 4개가 각각 196개 토큰을 남기면 784개 토큰과 614,656개 query-key 쌍이 생깁니다. 측면이 빠지면 588개와 345,744쌍으로 줄어듭니다.",
-  "같은 shoe-017에서 측면만 가리고 loss 변화를 잽니다. 전체·누락 조건의 표본을 같게 유지해야 관측 의존성을 짝지어 비교할 수 있습니다.",
+  "각 패치는 보이는 내용 E(x)뿐 아니라 사진 안 위치 p, 카메라 q, pose·시각 r(c)를 함께 가져야 어느 관측의 어느 지점인지 구분된다.",
+  "정면의 긁힘 패치가 밑창과 위쪽 관측의 관련 패치를 조회한다. 주소표는 관계를 찾을 단서일 뿐 정확한 3차원 대응을 보장하지 않는다.",
+  "관측 4개가 각각 196개 토큰을 남기면 784개 토큰과 614,656개 query-key 쌍이 생긴다. 측면이 빠지면 588개와 345,744쌍으로 줄어든다.",
+  "같은 shoe-017에서 측면만 가리고 loss 변화를 잰다. 전체·누락 조건의 표본을 같게 유지해야 관측 의존성을 짝지어 비교할 수 있다.",
 ] as const;
 const STAGES = [
   { title: "패치 주소", detail: "내용 + 위치 + 카메라 + pose·시각" },
@@ -23,9 +23,9 @@ export default function AttentionFusionViz() {
   return (
     <VizFrame documentFlow
       eyebrow="토큰 단계 결합"
-      title="공간 관계를 오래 남기면 관측 사이 연결과 비용을 함께 봐야 합니다"
-      description="패치의 주소, 관측 간 조회, 제곱으로 늘어나는 쌍, 누락 검사까지 같은 상품 묶음으로 추적합니다."
-      note="토큰 수와 loss 비교는 설명용 가정이며 실제 지연·메모리는 대상 장비에서 측정해야 합니다."
+      title="공간 관계를 오래 남길 때 함께 볼 연결과 비용"
+      description="패치의 주소, 관측 간 조회, 제곱으로 늘어나는 쌍, 누락 검사까지 같은 상품 묶음으로 추적한다."
+      note="토큰 수와 loss 비교는 설명용 가정이며 실제 지연·메모리는 대상 장비에서 측정해야 한다."
       className="my-8 !block !h-auto !max-h-none !overflow-visible"
       canvasClassName="!h-auto !max-h-none !flex-none !overflow-visible"
     >

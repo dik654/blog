@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { OW_ORDER_SHORT, OW_PREDICT_SHORT, OW_SOURCES_SHORT, OW_VOCAB_SHORT } from "./viz/sections.shorts";
 import { DataTable, PRE, PROSE } from "./Tables";
 import { PIPE } from "./code";
 
@@ -22,18 +24,19 @@ export default function Close() {
     <>
       <section id="order" data-teach-level="6" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">9. 추론하고 검증하는 순서, 그리고 규칙을 둘 곳 판정 표</h2>
+        <ShortExplainer spec={OW_ORDER_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
-            같은 데이터가 어느 지점에서 검사받느냐에 따라 다른 판정을 받는 것을 3절에서 봤고, 이를 한눈에 모으면 아래 세 줄입니다. 원본에는 통과하지만 추론이 만든 결론에는 위반이 나오고, 필수를 OWL에만 적었다면 어느 지점에서도 걸리지 않습니다.
+            3절에서 봤듯이 같은 데이터도 어느 지점에서 검사받느냐에 따라 판정이 달라진다. 아래 세 줄로 모으면 원본은 통과하는데 추론이 만든 결론에는 위반이 나오고, 필수를 OWL에만 적었다면 어느 지점에서도 걸리지 않는다.
           </p>
         </div>
         <pre className={PRE}>{PIPE}</pre>
         <div className={PROSE}>
           <p className="leading-7">
-            그래서 추론을 쓰는 파이프라인은 검사를 앞뒤로 둡니다. 앞의 검사가 보는 것은 원천에서 온 값이 모양을 지키는지(빈 값, 값 둘, 형식)이고, 뒤의 검사가 보는 것은 추론이 새로 만든 결론이 모양을 깨는지입니다. 뒤의 위반이 앞에서는 안 보였다면 원인은 대개 선언(domain이나 sameAs를 만드는 규칙)에 있으니 위반 대상이 아니라 선언을 고칩니다.
+            그래서 추론을 쓰는 파이프라인은 검사를 앞뒤로 둔다. 앞의 검사는 원천에서 온 값이 모양을 지키는지(빈 값, 값 둘, 형식) 보고, 뒤의 검사는 추론이 새로 만든 결론이 모양을 깨는지 본다. 앞에서는 안 보이던 위반이 뒤에서 나왔다면 원인은 대개 domain이나 sameAs를 만드는 선언에 있으니, 고칠 것은 위반 대상이 아니라 선언이다.
           </p>
           <p className="leading-7">
-            추론 결과를 그대로 저장하면 문제도 같이 저장되므로, 추론 결과는 원본과 따로 두고 언제든 다시 만들 수 있게 하는 편이 안전합니다. 이것은 이 글의 운영 판단이고 규격이 정한 것은 아닙니다. 이제 지금까지 실행해 본 것을 업무 규칙 단위로 모으면 아래 표가 됩니다.
+            추론 결과를 그대로 저장하면 문제까지 함께 저장되니, 원본과 따로 두고 언제든 다시 만들 수 있게 하는 편이 안전하다. 규격이 정한 것은 아니고 이 글의 운영 판단이다. 지금까지 실행해 본 것을 업무 규칙 단위로 모으면 아래 표가 된다.
           </p>
         </div>
         <DataTable
@@ -56,9 +59,10 @@ export default function Close() {
 
       <section id="vocab" data-teach-level="6" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">10. 남이 만든 어휘를 가져올 때, 그리고 표준 문서의 상태</h2>
+        <ShortExplainer spec={OW_VOCAB_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
-            온톨로지를 처음부터 만들지 않고 공개된 어휘를 가져다 쓰는 길이 있습니다. 가져오기 전에 확인할 것은 그 어휘가 추론용으로 설계됐는지, 이름을 공유하자는 약속인지입니다. 아래는 사이트와 규격에서 직접 확인한 성격입니다.
+            온톨로지를 처음부터 만들지 않고 공개된 어휘를 가져다 쓰는 길도 있다. 다만 가져오기 전에 그 어휘가 추론용으로 설계됐는지, 이름을 공유하자는 약속인지부터 확인해야 한다. 아래는 사이트와 규격에서 직접 확인한 성격이다.
           </p>
         </div>
         <DataTable
@@ -76,7 +80,7 @@ export default function Close() {
         />
         <div className={PROSE}>
           <p className="leading-7">
-            가져오는 방법에 대한 이 글의 판단은 이렇습니다. 용어 이름과 정의는 받아 오되 domain, range, 하위 클래스 사슬 같은 공리는 그대로 켜지 말고 하나씩 검토합니다. 3절에서 본 대로 공리 하나가 내 데이터의 틀린 값을 새 결론으로 바꿔 놓을 수 있기 때문입니다.
+            가져올 때 이 글이 권하는 방식은 용어 이름과 정의는 받아 오되 domain, range, 하위 클래스 사슬 같은 공리는 그대로 켜지 않고 하나씩 검토하는 것이다. 3절에서 본 대로 공리 하나가 내 데이터의 틀린 값을 새 결론으로 바꿔 놓을 수 있어서다.
           </p>
         </div>
         <DataTable
@@ -95,16 +99,17 @@ export default function Close() {
         />
         <div className={PROSE}>
           <p className="leading-7">
-            그래서 SHACL 1.2의 새 기능(노드 식 등)은 쓰지 않았고, 이 글의 SHACL은 2017년 권고에 있는 기능만 썼습니다. 저장소를 고를 때는 그 저장소가 어느 판을 지원하는지부터 확인합니다. 이 묶음에서 스키마가 바뀔 때 무엇이 깨지는지는 <Link to="/cs/ai/ontology-schema-evolution-and-failures">다음 글</Link>이 이어받습니다.
+            그래서 SHACL 1.2의 새 기능(노드 식 등)은 빼고 2017년 권고에 있는 기능만 썼다. 저장소를 고를 때도 어느 판을 지원하는지부터 확인하자. 스키마가 바뀔 때 무엇이 깨지는지는 <Link to="/cs/ai/ontology-schema-evolution-and-failures">다음 글</Link>이 이어받는다.
           </p>
         </div>
       </section>
 
       <section id="sources-check" data-teach-level="7" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">11. 확인한 것과 확인하지 못한 것</h2>
+        <ShortExplainer spec={OW_SOURCES_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
-            다온부품유통과 거래 공급사, 라인과 발주의 값은 설명하려고 지어낸 것이고 실존 회사와 무관합니다. 이름은 웹 검색으로 같은 상호가 눈에 띄지 않는 것을 골랐지만 검색으로 없다는 것을 증명할 수는 없습니다. 아래 규격과 사이트는 2026-12-25에 문서를 내려받아 문장을 직접 찾아 확인했습니다.
+            다온부품유통과 거래 공급사, 라인과 발주의 값은 설명하려고 지어낸 것이고 실존 회사와 무관하다. 웹 검색에서 같은 상호가 눈에 띄지 않는 이름을 골랐지만, 없다는 것을 검색으로 증명할 수는 없다. 아래 규격과 사이트는 2026-12-25에 문서를 내려받아 문장을 직접 찾아 확인했다.
           </p>
         </div>
         <ul className="my-4 space-y-2 pl-5 text-base leading-7">
@@ -119,34 +124,35 @@ export default function Close() {
         </ul>
         <div className={PROSE}>
           <p className="leading-7">
-            코드는 임시 가상환경에서 rdflib 7.6.0, pyshacl 0.40.2, owlrl 7.6.2, 파이썬 3.12로 실행했고, 위 결과는 그때 나온 출력입니다. 운영 온톨로지 제품의 동작은 이 글이 주장하지 않습니다.
+            코드는 임시 가상환경에서 rdflib 7.6.0, pyshacl 0.40.2, owlrl 7.6.2, 파이썬 3.12로 실행했고, 위 결과는 그때 나온 출력이다. 운영 온톨로지 제품의 동작에 대해서는 아무것도 주장하지 않는다.
           </p>
           <p className="leading-7">
-            owlrl 말고 OWL DL 추론기가 같은 입력에서 모순을 어떻게 알리는지, rdflib 말고 다른 SPARQL 엔진의 날짜 연산, RDF 1.2의 triple term 표기는 실행하지 못했습니다. owlrl과 pyshacl 패키지의 설명 문서도 열지 않았고, SHACL 규격이 닫힌 세계라는 말을 쓰는지도 확인하지 않아 그 표현은 쓰지 않았습니다.
+            실행하지 못한 것도 있다. owlrl 말고 OWL DL 추론기가 같은 입력에서 모순을 어떻게 알리는지, rdflib 말고 다른 SPARQL 엔진의 날짜 연산, RDF 1.2의 triple term 표기가 그렇다. owlrl과 pyshacl 패키지의 설명 문서는 열지 않았고, SHACL 규격이 닫힌 세계라는 말을 쓰는지도 확인하지 않아 그 표현은 쓰지 않았다.
           </p>
         </div>
       </section>
 
       <section id="prediction-questions" data-teach-level="review" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">12. 조건을 바꾸면 결과를 예측해 보세요</h2>
+        <h2 className="mb-6 text-2xl font-bold">12. 조건을 바꾸면 결과는 어떻게 될까</h2>
+        <ShortExplainer spec={OW_PREDICT_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
-            약속 납기가 없는 라인에 OWL로 최소 개수 1을 적고 추론기를 돌리면 어떻게 끝날까요? (답: 오류 없이 끝나고 빈 값은 그대로 있습니다, 1절)
+            약속 납기가 없는 라인에 OWL로 최소 개수 1을 적고 추론기를 돌리면 어떻게 끝날까? (답: 오류 없이 끝나고 빈 값은 그대로 남는다, 1절)
           </p>
           <p className="leading-7">
-            발주 PO-7731에 주문 라인용 속성을 잘못 달았다면, 추론 없이 돌린 SHACL과 RDFS 추론 뒤에 돌린 SHACL의 판정은 각각 무엇일까요? (답: 통과, 그리고 약속 납기가 없다는 위반입니다, 3절)
+            발주 PO-7731에 주문 라인용 속성을 잘못 달았다면, 추론 없이 돌린 SHACL과 RDFS 추론 뒤에 돌린 SHACL은 각각 어떻게 판정할까? (답: 앞은 통과, 뒤는 약속 납기가 없다는 위반, 3절)
           </p>
           <p className="leading-7">
-            함수형으로 선언한 fromSupplier에 S-203과 S-311을 함께 적으면 추론기는 무슨 결론을 낼까요? (답: 두 공급사가 같다고 결론을 내고 조건이 서로 섞입니다, 4절)
+            함수형으로 선언한 fromSupplier에 S-203과 S-311을 함께 적으면 추론기는 무슨 결론을 낼까? (답: 두 공급사가 같다고 결론 내고 조건이 서로 섞인다, 4절)
           </p>
           <p className="leading-7">
-            PO-7850이 7802를 대체하고 7802가 7731을 대체할 때, 추론 없이 supersedes+ 경로로 물으면 PO-7850이 대체한 발주는 몇 개일까요? (답: 7802와 7731의 두 개입니다, 5절)
+            PO-7850이 7802를 대체하고 7802가 7731을 대체한다. 추론 없이 supersedes+ 경로로 물으면 PO-7850이 대체한 발주는 몇 개일까? (답: 7802와 7731의 두 개, 5절)
           </p>
           <p className="leading-7">
-            발주일 2027-02-03, 입고 예정일 2027-01-28인 발주에 lessThan 조건을 걸면 결과는? (답: 위반입니다, 6절)
+            발주일 2027-02-03, 입고 예정일 2027-01-28인 발주에 lessThan 조건을 걸면 결과는? (답: 위반, 6절)
           </p>
           <p className="leading-7">
-            SO-1042_2에 할당 노드가 둘(수량 40과 10)이면 수량 합은 얼마일까요? (답: 50, 8절)
+            SO-1042_2에 할당 노드가 둘(수량 40과 10)이면 수량 합은 얼마일까? (답: 50, 8절)
           </p>
         </div>
       </section>

@@ -1,16 +1,16 @@
 import VizFrame from "@/components/viz/VizFrame";
 
 const documents = [
-  ["doc-01", "policy.md", "환불은 결제 후 7일 이내 신청합니다."],
-  ["doc-02", "faq.md", "처리 상태는 계정 페이지에서 확인합니다."],
+  ["doc-01", "policy.md", "환불은 결제 후 7일 이내 신청한다."],
+  ["doc-02", "faq.md", "처리 상태는 계정 페이지에서 확인한다."],
 ] as const;
 
 export default function AdvancedTagsViz() {
   return (
     <VizFrame
       eyebrow="Repeated documents"
-      title="반복되는 문서는 같은 구조와 안정적인 id로 묶습니다"
-      description="source와 id를 데이터에 붙여 두면 답변의 근거를 특정하고, 후속 validator가 citation을 원문과 대조할 수 있습니다."
+      title="반복되는 문서는 같은 구조와 안정적인 id로 묶는다"
+      description="source와 id를 데이터에 붙여 두면 답변의 근거를 특정하고, 후속 validator가 citation을 원문과 대조할 수 있다."
     >
       <div className="grid gap-7 lg:grid-cols-[1fr_13rem] lg:items-start">
         <div className="space-y-6">

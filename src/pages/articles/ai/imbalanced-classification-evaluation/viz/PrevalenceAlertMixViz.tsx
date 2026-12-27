@@ -41,17 +41,17 @@ const SCENES = [
   {
     label: "π=.5: 양쪽이 반반",
     summary: `TP ${HIGH.tp} · FP ${HIGH.fp} → precision ≈ ${precisionText(HIGH)}`,
-    note: `Positive 500건의 80%인 ${HIGH.tp}건을 잡고, negative 500건의 10%인 ${HIGH.fp}건을 잘못 울립니다. Alert ${HIGH.tp + HIGH.fp}건 중 ${HIGH.tp}건이 맞습니다.`,
+    note: `Positive 500건의 80%인 ${HIGH.tp}건을 잡고, negative 500건의 10%인 ${HIGH.fp}건을 잘못 울린다. Alert ${HIGH.tp + HIGH.fp}건 가운데 ${HIGH.tp}건이 맞는다.`,
   },
   {
     label: "π=.01: negative가 990건",
     summary: `TP ${LOW.tp} · FP ${LOW.fp} → precision ≈ ${precisionText(LOW)}`,
-    note: `TPR·FPR은 그대로입니다. Positive 10건의 80%는 ${LOW.tp}건뿐이고, negative 990건의 10%는 ${LOW.fp}건입니다. Alert ${LOW.tp + LOW.fp}건 대부분이 오탐입니다.`,
+    note: `TPR·FPR은 그대로다. Positive 10건의 80%는 ${LOW.tp}건뿐이고, negative 990건의 10%는 ${LOW.fp}건이다. Alert ${LOW.tp + LOW.fp}건의 대부분이 오탐이다.`,
   },
   {
     label: "Alert만 모아 비교",
     summary: `${precisionText(HIGH)} → ${precisionText(LOW)}`,
-    note: "같은 FPR 10%라도 곱해지는 negative 수가 500에서 990으로 늘고, TPR 80%가 곱해지는 positive 수는 500에서 10으로 줄었습니다. 그래서 alert 안의 true 비율이 무너집니다.",
+    note: "FPR은 똑같이 10%인데 곱해지는 negative 수가 500에서 990으로 늘었고, TPR 80%가 곱해지는 positive 수는 500에서 10으로 줄었다. 그래서 alert 안의 true 비율이 무너진다.",
   },
 ] as const;
 
@@ -121,8 +121,8 @@ export default function PrevalenceAlertMixViz() {
   return (
     <SceneShell
       eyebrow="Prevalence 변화"
-      title="같은 TPR·FPR에서 alert 안의 오탐 비중이 커집니다"
-      description="TPR=.8(actual positive 중 alert 비율), FPR=.1(actual negative 중 alert 비율)은 고정하고 positive 비율 π만 바꿉니다. 본문의 정규화 비율을 1,000건으로 환산했습니다."
+      title="같은 TPR·FPR에서 alert 안의 오탐 비중이 커진다"
+      description="TPR=.8(actual positive 중 alert 비율)과 FPR=.1(actual negative 중 alert 비율)은 고정하고 positive 비율 π만 바꾼다. 본문의 정규화 비율을 1,000건으로 환산했다."
       ariaLabel="prevalence .5와 .01에서 TP, FN, FP, TN 건수와 alert 안의 precision 비교"
       scenes={SCENES}
       render={(active) => (

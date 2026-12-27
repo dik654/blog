@@ -23,36 +23,36 @@ const CROSSED = ["<request>", "<input>", "환불", "</request>", "</input>"] as 
 
 const STEPS: readonly Step[] = [
   {
-    label: "상자 두 개를 엽니다",
+    label: "상자 두 개를 연다",
     summary: "열린 상자: request → input",
-    note: "<request>를 열고 그 안에서 <input>을 엽니다. ‘환불’은 마지막에 연 input 상자의 내용입니다. 지금 먼저 닫아야 할 상자는 마지막에 연 input입니다.",
+    note: "<request>를 열고 그 안에서 <input>을 연다. ‘환불’은 마지막에 연 input 상자의 내용이다. 지금 먼저 닫아야 할 상자는 마지막에 연 input이다.",
     tokens: GOOD,
     read: 3,
     open: ["request", "input"],
     verdict: "reading",
   },
   {
-    label: "마지막에 연 input을 먼저 닫습니다",
+    label: "마지막에 연 input부터 닫는다",
     summary: "</input> = 마지막에 연 상자",
-    note: "</input>은 가장 최근에 연 input과 이름이 같으므로 짝이 맞습니다. 이제 열린 상자는 request 하나입니다.",
+    note: "</input>은 가장 최근에 연 input과 이름이 같으므로 짝이 맞는다. 이제 열린 상자는 request 하나다.",
     tokens: GOOD,
     read: 4,
     open: ["request"],
     verdict: "reading",
   },
   {
-    label: "바깥 request를 닫으면 끝납니다",
+    label: "바깥 request를 닫으면 끝난다",
     summary: "짝이 서로 안쪽에 들어감 · 통과",
-    note: "</request>로 마지막 상자까지 닫힙니다. 아래 선처럼 input의 짝이 request의 짝 안에 완전히 들어가면 proper nesting, 즉 마지막에 연 상자를 먼저 닫는 순서입니다.",
+    note: "</request>로 마지막 상자까지 닫힌다. 아래 선처럼 input의 짝이 request의 짝 안에 완전히 들어가면 proper nesting, 즉 마지막에 연 상자를 먼저 닫는 순서다.",
     tokens: GOOD,
     read: 5,
     open: [],
     verdict: "ok",
   },
   {
-    label: "순서를 바꾸면 짝이 교차합니다",
+    label: "순서를 바꾸면 짝이 교차한다",
     summary: "</request> ≠ 마지막에 연 input · 거부",
-    note: "같은 토큰에서 닫는 순서만 바꿨습니다. input이 아직 열려 있는데 </request>가 먼저 오므로 두 element가 교차하고, parser는 이 문서를 거부합니다.",
+    note: "같은 토큰에서 닫는 순서만 바꿨다. input이 아직 열려 있는데 </request>가 먼저 오므로 두 element가 교차하고, parser는 이 문서를 거부한다.",
     tokens: CROSSED,
     read: 4,
     open: ["request", "input"],
@@ -100,8 +100,8 @@ export default function NestingOrderViz() {
   return (
     <XmlSceneShell
       eyebrow="Proper nesting"
-      title="닫는 태그는 가장 최근에 연 상자와 짝이 맞아야 합니다"
-      description="본문의 두 예를 왼쪽부터 한 토큰씩 읽습니다. 토큰 아래 선은 여는 태그와 닫는 태그의 짝이고, ‘아직 닫히지 않은 상자’ 목록은 지금 열려 있는 element입니다."
+      title="닫는 태그는 가장 최근에 연 상자와 짝이 맞아야 한다"
+      description="본문의 두 예를 왼쪽부터 한 토큰씩 읽는다. 토큰 아래 선은 여는 태그와 닫는 태그의 짝이고, ‘아직 닫히지 않은 상자’ 목록은 지금 열려 있는 element다."
       ariaLabel="올바른 중첩과 교차한 중첩을 토큰 순서대로 읽는 네 장면"
       scenes={STEPS}
       render={(index) => {

@@ -7,7 +7,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 주인공 "가중치"는 27B parameter를 담은 weight 상자다. 숫자는 글의 산수이며 장비에서 잰 값이 아니다.
  * 장면 3의 14→3.5 GB, 24→13.8 GB는 글이 따로 가정한 더 작은 설명용 model이다.
  */
-const ZOOM = { path: ["줄이고 짜기", "모델 경량화", "배포 메모리"], origin: { x: 66, y: 173 } } as const;
+const ZOOM = { path: ["줄이고 짜기", "모델 경량화", "배포 메모리"], origin: { x: 66, y: 138 } } as const;
 type Box = readonly [label: string, role: string, x: number, y: number, tone?: ShortNode["tone"]];
 const BOXES: readonly Box[] = [
   ["byte 계산", "BF16 약 54 GB", C[0], R[1]],

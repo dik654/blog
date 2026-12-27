@@ -12,22 +12,22 @@ const SCENES = [
   {
     label: "Checkpoint 평균",
     summary: "teacher weight 셋 → 하나로 합침",
-    note: "세 teacher의 checkpoint를 평균해 한 model로 합치는 방식입니다. 이렇게 하면 세 teacher의 representation이 서로 정렬돼 있다고 가정하게 됩니다.",
+    note: "세 teacher의 checkpoint를 평균해 한 model로 합치는 방식이다. 이렇게 하려면 세 teacher의 representation이 서로 정렬돼 있다고 가정해야 한다.",
   },
   {
     label: "Math prompt",
     summary: "k=Math → student rollout → Math teacher",
-    note: "목표 비율 ρ로 domain k를 먼저 뽑습니다. Math prompt가 뽑히면 공유 student가 rollout s를 만들고, 같은 prefix s를 frozen Math teacher만 채점합니다. Teacher는 갱신되지 않고 student만 갱신됩니다.",
+    note: "목표 비율 ρ로 domain k를 먼저 뽑는다. Math prompt가 뽑히면 공유 student가 rollout s를 만들고, 같은 prefix s는 frozen Math teacher만 채점한다. Teacher는 그대로 두고 student만 갱신한다.",
   },
   {
     label: "SWE prompt",
     summary: "k=SWE → 같은 student → SWE teacher",
-    note: "다음 example에서 SWE prompt가 뽑히면 같은 student가 rollout을 만들고, 이번에는 SWE teacher가 target을 줍니다. Teacher weight를 섞지 않고 prompt domain이 채점자를 고릅니다.",
+    note: "다음 example에서 SWE prompt가 뽑히면 같은 student가 rollout을 만들고, 이번에는 SWE teacher가 target을 준다. Teacher weight는 섞지 않고 prompt domain이 채점자를 고른다.",
   },
   {
     label: "목표 비율로 합산",
     summary: "L = Σ ρ_k · E D(q_k‖p_s)",
-    note: "Domain별 loss를 목표 비율 ρ_k로 합쳐 한 student objective를 만듭니다. 평균 score만으로 승인하지 않고, 한 specialist를 통합하는 동안 다른 domain이 무너지는지 worst-domain slice를 함께 봅니다.",
+    note: "Domain별 loss를 목표 비율 ρ_k로 합치면 student objective 하나가 된다. 평균 score만으로는 승인하지 않고, 한 specialist를 합치는 동안 다른 domain이 무너지지 않는지 worst-domain slice를 함께 본다.",
   },
 ] as const;
 
@@ -54,8 +54,8 @@ export default function TeacherRoutingViz() {
   return (
     <KdSceneShell
       eyebrow="여러 teacher"
-      title="Weight를 섞지 않고 prompt domain이 채점할 teacher를 고릅니다"
-      description="왼쪽은 domain별 prompt, 가운데는 모든 domain을 담을 하나의 student, 오른쪽은 domain별 frozen teacher입니다. ρ_k는 학습과 배포에서 원하는 domain 비율이며 값은 정하지 않았습니다."
+      title="Weight를 섞지 않고 prompt domain이 채점할 teacher를 고른다"
+      description="왼쪽은 domain별 prompt, 가운데는 모든 domain을 담을 student 하나, 오른쪽은 domain별 frozen teacher다. ρ_k는 학습과 배포에서 원하는 domain 비율이며 값은 정하지 않았다."
       ariaLabel="checkpoint 평균과 domain별 teacher routing 비교"
       scenes={SCENES}
       render={(active) => {

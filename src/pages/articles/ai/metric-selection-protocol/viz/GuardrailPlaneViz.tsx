@@ -13,10 +13,10 @@ const POLICIES = [
 ] as const;
 
 const SCENES = [
-  { label: "네 정책과 비용", summary: "비용만 보면 P24-H 31", stage: 0, note: "점 옆 숫자가 1,000건당 비용입니다. 비용만 비교하면 31인 P24-H가 가장 낮습니다." },
-  { label: "안전 하한", summary: "recall ≥ .80 → P24-H 탈락", stage: 1, note: "P24-H의 최저 집단 recall은 .74라서 사전 하한 .80을 넘지 못합니다. 비용이 가장 낮아도 여기서 빠집니다." },
-  { label: "지연 상한", summary: "p95 ≤ 100ms → P29 탈락", stage: 2, note: "P29는 recall .83이지만 p95가 121ms로 100ms 상한을 넘습니다. 3회 평균 실행으로 지연이 길어진 경우입니다." },
-  { label: "남은 칸 안에서만 비교", summary: "38 < 42 → P17 선택", stage: 3, note: "두 기준을 모두 통과한 P17과 P24-L만 비용을 비교합니다. 이 순서 때문에 비용 31인 P24-H가 다시 후보로 들어오지 못합니다." },
+  { label: "네 정책과 비용", summary: "비용만 보면 P24-H 31", stage: 0, note: "점 옆 숫자가 1,000건당 비용이다. 비용만 비교하면 31인 P24-H가 가장 낮다." },
+  { label: "안전 하한", summary: "recall ≥ .80 → P24-H 탈락", stage: 1, note: "P24-H의 최저 집단 recall은 .74라 사전 하한 .80을 넘지 못한다. 비용이 가장 낮아도 여기서 빠진다." },
+  { label: "지연 상한", summary: "p95 ≤ 100ms → P29 탈락", stage: 2, note: "P29는 recall .83이지만 p95가 121ms로 100ms 상한을 넘는다. 3회 평균 실행으로 지연이 길어진 경우다." },
+  { label: "남은 칸 안에서만 비교", summary: "38 < 42 → P17 선택", stage: 3, note: "두 기준을 모두 통과한 P17과 P24-L만 비용을 비교한다. 순서가 이렇기 때문에 비용 31인 P24-H는 다시 후보로 들어오지 못한다." },
 ] as const;
 
 const W = 360;
@@ -38,8 +38,8 @@ export default function GuardrailPlaneViz() {
   return (
     <SceneShell
       eyebrow="필수 기준이 만드는 칸"
-      title="비용이 가장 낮은 후보가 왜 먼저 탈락하는가"
-      description="recall은 실제 긴급 문의 가운데 잡아낸 비율이고, 최저 집단 recall은 사전에 정한 집단 중 가장 낮은 값입니다. p95는 요청 95%가 이 시간 안에 끝나는 지연 경계입니다. 수치는 validation-v7의 설명용 가정입니다."
+      title="비용이 가장 낮은 후보가 왜 먼저 탈락할까"
+      description="recall은 실제 긴급 문의 가운데 잡아낸 비율이고, 최저 집단 recall은 사전에 정한 집단 중 가장 낮은 값이다. p95는 요청 95%가 이 시간 안에 끝나는 지연 경계다. 수치는 validation-v7의 설명용 가정이다."
       ariaLabel="최저 집단 recall과 p95 지연 평면에 네 정책을 찍고 기준으로 거르는 그림"
       scenes={SCENES}
       render={(active) => {

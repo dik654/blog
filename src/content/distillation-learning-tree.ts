@@ -45,9 +45,9 @@ export const DISTILLATION_LEARNING_NODES: readonly DistillationLearningNode[] = 
     form: "explanation",
     parentHref: "/cs/ai/knowledge-distillation#distillation-scope",
     parentLabel: "증류 기초 · 전달 신호",
-    question: "Teacher의 logit을 볼 수 없거나 tokenizer가 다르면 무엇을 전달할까요?",
+    question: "Teacher의 logit을 볼 수 없거나 tokenizer가 다르면 무엇을 전달할까?",
     closure:
-      "공유 vocabulary가 없으면 teacher 문자열을 student tokenizer로 다시 나눠 학습하되, prompt·teacher·sampling·filter·loss mask의 생성 이력을 함께 보존해야 합니다.",
+      "공유 vocabulary가 없으면 teacher 문자열을 student tokenizer로 다시 나눠 학습하되, prompt·teacher·sampling·filter·loss mask의 생성 이력을 함께 보존해야 한다.",
   },
   {
     id: "on-policy",
@@ -59,9 +59,9 @@ export const DISTILLATION_LEARNING_NODES: readonly DistillationLearningNode[] = 
     form: "explanation",
     parentHref: "/cs/ai/sequence-distillation#coverage-release",
     parentLabel: "문자열 증류 · 고정 데이터의 경계",
-    question: "Student가 실제 추론 중 만든 실수 뒤에서도 teacher에게 배울 수 있을까요?",
+    question: "Student가 실제 추론 중 만든 실수 뒤에서도 teacher에게 배울 수 있을까?",
     closure:
-      "Student rollout에서 방문한 prefix를 teacher가 다시 채점하면 고정 응답과 실제 추론 상태의 차이를 줄일 수 있지만, teacher 비용과 오류, domain별 성능은 별도로 확인해야 합니다.",
+      "Student rollout에서 방문한 prefix를 teacher가 다시 채점하면 고정 응답과 실제 추론 상태의 차이를 줄일 수 있지만, teacher 비용과 오류, domain별 성능은 따로 확인해야 한다.",
   },
   {
     id: "self",
@@ -73,9 +73,9 @@ export const DISTILLATION_LEARNING_NODES: readonly DistillationLearningNode[] = 
     form: "explanation",
     parentHref: "/cs/ai/knowledge-distillation#hard-soft-loss",
     parentLabel: "증류 기초 · hard·soft target",
-    question: "같은 구조의 이전 세대를 teacher로 쓰면 무엇을 물려받고 무엇을 잃을까요?",
+    question: "같은 구조의 이전 세대를 teacher로 쓰면 무엇을 물려받고 무엇을 잃을까?",
     closure:
-      "이전 checkpoint를 frozen teacher로 고정하고 새 student만 갱신해야 세대별 신호를 추적할 수 있으며, teacher agreement와 정답 품질을 나눠 봐야 오류 상속을 찾을 수 있습니다.",
+      "이전 checkpoint를 frozen teacher로 고정하고 새 student만 갱신해야 세대별 신호를 추적할 수 있으며, teacher agreement와 정답 품질을 나눠 봐야 오류 상속을 찾을 수 있다.",
   },
 ] as const;
 

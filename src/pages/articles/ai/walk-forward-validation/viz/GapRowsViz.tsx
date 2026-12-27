@@ -16,9 +16,9 @@ const BASE_Y = 104;
 const x = (daysBefore: number) => W - RIGHT - (daysBefore / SPAN) * (W - LEFT - RIGHT);
 
 const SCENES = [
-  { label: "하루 1행", summary: "37행 = 37일", perDay: 1, every: 1, days: 37, note: "하루에 정확히 한 행이 쌓일 때만 표본 37개와 37일이 일치합니다. 이 경우에도 일치는 기록 규칙 덕분이지 gap이 날짜를 센 결과가 아닙니다." },
-  { label: "하루 2행", summary: "37행 = 18.5일", perDay: 2, every: 1, days: 18.5, note: "하루에 두 행이 쌓이면 표본 37개는 18.5일치입니다. 37일 지연이 있는 사건의 정답이 아직 도착하지 않은 행이 학습 쪽에 남을 수 있습니다." },
-  { label: "이틀에 1행", summary: "37행 = 74일", perDay: 1, every: 2, days: 74, note: "기록이 드물면 표본 37개가 74일을 덮습니다. 어느 쪽이든 gap은 행 수를 셀 뿐이므로, 10월 25일 행의 도착일 12월 1일을 예측 시작점과 비교하는 검사는 따로 해야 합니다." },
+  { label: "하루 1행", summary: "37행 = 37일", perDay: 1, every: 1, days: 37, note: "하루에 정확히 한 행이 쌓일 때만 표본 37개와 37일이 일치한다. 이때의 일치도 기록 규칙 덕분이지 gap이 날짜를 센 결과는 아니다." },
+  { label: "하루 2행", summary: "37행 = 18.5일", perDay: 2, every: 1, days: 18.5, note: "하루에 두 행이 쌓이면 표본 37개는 18.5일치다. 그러면 37일 지연이 있는 사건의 정답이 아직 도착하지 않은 행이 학습 쪽에 남을 수 있다." },
+  { label: "이틀에 1행", summary: "37행 = 74일", perDay: 1, every: 2, days: 74, note: "기록이 드물면 표본 37개가 74일을 덮는다. 어느 쪽이든 gap은 행 수를 셀 뿐이라, 10월 25일 행의 도착일 12월 1일을 예측 시작점과 비교하는 검사는 따로 해야 한다." },
 ] as const;
 
 interface Dot {
@@ -37,8 +37,8 @@ export default function GapRowsViz() {
   return (
     <SceneShell
       eyebrow="gap의 단위"
-      title="gap=37은 행 37개를 뺄 뿐 37일을 세지 않습니다"
-      description="점 하나가 기록 한 행이고, 가로축은 평가 구간이 시작하기 전의 날짜입니다. gap은 학습 구간 끝에서 빼는 표본(행)의 개수입니다. 장면마다 다른 하루 기록 수는 설명을 위한 가정입니다."
+      title="gap=37은 행 37개를 뺄 뿐 37일을 세지 않는다"
+      description="점 하나가 기록 한 행이고, 가로축은 평가 구간이 시작하기 전의 날짜다. gap은 학습 구간 끝에서 빼는 표본(행)의 개수다. 장면마다 다른 하루 기록 수는 설명을 위한 가정이다."
       ariaLabel="하루 기록 수에 따라 표본 37개가 덮는 날 수 비교"
       scenes={SCENES}
       render={(active) => {

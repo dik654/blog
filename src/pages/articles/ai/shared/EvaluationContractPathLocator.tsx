@@ -4,25 +4,25 @@ const steps = [
   {
     key: "contract",
     label: "평가 계약",
-    detail: "예측 행·입력 마감·정답 구간을 먼저 고정합니다.",
+    detail: "예측 행·입력 마감·정답 구간을 먼저 고정한다.",
     href: "/cs/ai/competition-workflow#source-availability",
   },
   {
     key: "selection",
     label: "선택 편향",
-    detail: "같은 검증 점수를 반복해서 고를 때 생기는 낙관을 봅니다.",
+    detail: "같은 검증 점수로 반복해서 고를 때 생기는 낙관을 본다.",
     href: "/cs/ai/model-selection-bias#overview",
   },
   {
     key: "availability",
     label: "정보 도착",
-    detail: "예측 당시 실제로 도착한 원본만 입력으로 인정합니다.",
+    detail: "예측 당시 실제로 도착한 원본만 입력으로 인정한다.",
     href: "/cs/ai/prediction-time-feature-availability#overview",
   },
   {
     key: "baseline",
     label: "기준 산출물",
-    detail: "같은 입력 경계로 첫 완결 실행을 남깁니다.",
+    detail: "같은 입력 경계로 첫 완결 실행을 남긴다.",
     href: "/cs/ai/competition-baseline#overview",
   },
 ] as const;
@@ -56,7 +56,7 @@ export function FeatureAvailabilityLocator() {
             개념
           </span>
           <p className="mt-3 break-keep text-base font-bold leading-7">
-            10시에 예측했다면, 그때 실제로 조회할 수 있었던 정보는 무엇입니까?
+            10시에 예측했다면, 그때 실제로 조회할 수 있었던 정보는 무엇일까?
           </p>
         </div>
         <div className="border-l-2 border-primary/45 pl-3">
@@ -113,7 +113,7 @@ export function FeatureAvailabilityReturn() {
     >
       <p className="text-[10px] font-bold text-primary">부모 지도에 되돌려 놓기</p>
       <p className="mt-2 max-w-3xl break-keep text-base font-bold leading-7">
-        사건이 예측보다 먼저 일어났다는 사실만으로는 부족합니다. 원본이 실제로 도착한 시각과 그 값을 만든 모든 의존 기록을 입력 마감과 함께 보존해야 당시의 예측을 다시 만들 수 있습니다.
+        사건이 예측보다 먼저 일어났다는 사실만으로는 부족하다. 원본이 실제로 도착한 시각과 그 값을 만든 모든 의존 기록을 입력 마감과 함께 보존해야 당시의 예측을 다시 만들 수 있다.
       </p>
       <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-xs font-semibold">
         <Link

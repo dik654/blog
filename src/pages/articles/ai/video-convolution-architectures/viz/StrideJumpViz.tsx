@@ -46,7 +46,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "Layer 1: 한 칸씩 이동",
     summary: "r₁=3 · j₁=1",
-    note: "Kernel 3인 첫 layer의 output A는 input 0·1·2를, 옆 output B는 1·2·3을 읽습니다. 하나가 연결한 input 수 r은 3, 두 시작점의 간격 j는 1입니다.",
+    note: "Kernel 3인 첫 layer의 output A는 input 0·1·2를, 옆 output B는 1·2·3을 읽는다. 하나가 연결한 input 수 r은 3, 두 시작점의 간격 j는 1이다.",
     showL2: false,
     showL3: false,
     l1: [
@@ -63,7 +63,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "Layer 2 output 0: A·B·C",
     summary: "r₂=5 · input 0–4",
-    note: "둘째 layer의 kernel 3이 A·B·C를 읽습니다. 세 window의 합집합은 input 0–4라 output 0은 input 다섯 개에 연결됩니다.",
+    note: "둘째 layer의 kernel 3이 A·B·C를 읽는다. 세 window의 합집합이 input 0–4라 output 0은 input 다섯 개에 연결된다.",
     showL2: true,
     showL3: false,
     l1: [
@@ -78,7 +78,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "Stride 2: 옆 output은 C부터",
     summary: "r₂는 그대로 5 · j₂=2",
-    note: "Stride 2라 output 1은 B가 아니라 C·D·E를 읽고 input 2–6에 연결됩니다. 두 output 모두 다섯 칸이라 r₂는 그대로이고, 시작점 간격만 j₂=2가 됐습니다.",
+    note: "Stride 2라 output 1은 B가 아니라 C·D·E를 읽고 input 2–6에 연결된다. 두 output 모두 다섯 칸이라 r₂는 그대로이고, 시작점 간격만 j₂=2가 됐다.",
     showL2: true,
     showL3: false,
     l1: [
@@ -101,7 +101,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "다음 layer: 간격 2가 범위를 넓힘",
     summary: "r₃=5+(3−1)×1×2=9",
-    note: "본문에 없는 kernel 3, dilation 1 layer를 더 쌓으면(가정) output 0·1·2를 읽습니다. 셋이 2칸씩 떨어져 있어 r₃=5+2×2=9, input 0–8입니다.",
+    note: "본문에 없는 kernel 3, dilation 1 layer를 더 쌓으면(가정) output 0·1·2를 읽는다. 셋이 2칸씩 떨어져 있어 r₃=5+2×2=9, 곧 input 0–8이다.",
     showL2: true,
     showL3: true,
     l1: [],
@@ -259,8 +259,8 @@ export default function StrideJumpViz() {
   return (
     <VizFrame
       eyebrow="Stride와 output jump"
-      title="Stride는 지금의 범위가 아니라 다음 layer의 간격을 바꿉니다"
-      description="r은 output 하나가 연결한 input position 수, j는 인접한 두 output의 시작점이 input에서 떨어진 칸 수입니다. 아래 칸은 model input position이고 src는 30 fps 원본의 source index입니다."
+      title="Stride는 지금의 범위가 아니라 다음 layer의 간격을 바꾼다"
+      description="r은 output 하나가 연결한 input position 수, j는 인접한 두 output의 시작점이 input에서 떨어진 칸 수다. 아래 칸은 model input position이고 src는 30 fps 원본의 source index다."
     >
       <div
         id={scenes.playbackId}

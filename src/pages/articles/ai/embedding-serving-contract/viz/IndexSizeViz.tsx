@@ -20,24 +20,24 @@ const fmt = (value: number) => value.toLocaleString("en-US");
 
 const SCENES = [
   {
-    label: "칸 수부터 셉니다",
+    label: "칸 수부터 센다",
     summary: `${fmt(M)} × ${fmt(D)} = ${fmt(SCALARS)}`,
-    note: "Vector 하나가 한 행, dimension 하나가 한 열입니다. 1천만 행 × 1,024열이면 저장할 scalar가 102억 4천만 개입니다. 그림의 격자는 모양만 보인 축소판입니다.",
+    note: "Vector 하나가 한 행, dimension 하나가 한 열이다. 1천만 행 × 1,024열이면 저장할 scalar가 102억 4천만 개다. 그림의 격자는 모양만 보인 축소판이다.",
   },
   {
-    label: "칸마다 byte를 곱합니다",
+    label: "칸마다 byte를 곱한다",
     summary: `× 2 bytes = ${sizeGb(2)}GB`,
-    note: "FP16은 scalar 하나에 2 bytes를 씁니다. 102억 4천만 × 2 = 204억 8천만 bytes이고, 1GB를 10억 bytes로 세면 raw payload는 20.48GB입니다.",
+    note: "FP16은 scalar 하나에 2 bytes를 쓴다. 102억 4천만 × 2 = 204억 8천만 bytes이고, 1GB를 10억 bytes로 세면 raw payload는 20.48GB다.",
   },
   {
     label: "dtype만 바꾸면",
     summary: `${sizeGb(4)} · ${sizeGb(2)} · ≈${sizeGb(1)}GB`,
-    note: "칸 수는 그대로 두고 byte만 바꾼 계산입니다. FP32는 두 배인 40.96GB, int8 payload는 약 1 byte라 약 10.24GB입니다. Quantization 뒤에는 같은 retrieval validation을 다시 해야 합니다.",
+    note: "칸 수는 그대로 두고 byte만 바꾼 계산이다. FP32는 두 배인 40.96GB, int8 payload는 약 1 byte라 약 10.24GB다. Quantization 뒤에는 같은 retrieval validation을 다시 해야 한다.",
   },
   {
-    label: "실제 index는 더해서 잽니다",
+    label: "실제 index는 더해서 잰다",
     summary: "raw + ANN + meta = 실측",
-    note: "실제 index에는 ANN graph와 ID·revision·replica 같은 metadata가 더해집니다. 글은 이 둘의 크기를 정하지 않으므로 점선 칸의 폭은 크기가 아닙니다. 실제 RSS와 disk는 raw보다 크거나 compression으로 작을 수 있어 build 결과를 receipt에 실측값으로 남깁니다.",
+    note: "실제 index에는 ANN graph와 ID·revision·replica 같은 metadata가 더해진다. 글은 이 둘의 크기를 정하지 않으므로 점선 칸의 폭은 크기가 아니다. 실제 RSS와 disk는 raw보다 클 수도 compression으로 작을 수도 있어 build 결과를 receipt에 실측값으로 남긴다.",
   },
 ] as const;
 
@@ -79,7 +79,7 @@ export default function IndexSizeViz() {
     <SceneShell
       eyebrow="Index 크기"
       title="1천만 × 1,024 × 2 bytes가 20.48GB가 되는 길"
-      description="본문 해석의 예시 값(1천만 vector, 1,024 dimension, FP16)을 행·열 격자와 byte 곱셈으로 따라갑니다."
+      description="본문 해석의 예시 값(1천만 vector, 1,024 dimension, FP16)을 행·열 격자와 byte 곱셈으로 따라간다."
       ariaLabel="vector 수와 dimension, dtype byte를 곱해 raw index 크기를 구하는 과정"
       scenes={SCENES}
       render={(active) => (

@@ -10,12 +10,12 @@ const SCENES = [
 ] as const;
 
 const NOTES = [
-  "설명용 원본 clip-042에는 person-C가 등장합니다. 아직 frame이나 crop 수를 독립 표본 수로 세지 않습니다.",
-  "frame 추출·얼굴 crop·JPEG 재인코딩으로 파일은 늘지만 사람·배경·촬영 장비라는 원본 증거는 그대로 공유합니다.",
-  "파생본을 group=(clip-042, person-C)로 되돌립니다. 실제 영상에 여러 인물이 있으면 identity 집합과 capture session까지 기록합니다.",
-  "clip-042의 모든 파생본을 test에 함께 둡니다. 학습에서 가린 generator-Z와 social codec 조건도 manifest에 별도 축으로 남깁니다.",
-  "Detector의 sample loss를 같은 조건끼리 평균합니다. 이 묶음은 unseen-generator·social-codec domain의 loss 0.80에 포함됩니다.",
-  "말할 수 있는 결론은 선언한 test domain에서 측정한 값까지입니다. 아직 만들지 않은 미래 생성기에 대한 오류 상한은 아닙니다.",
+  "설명용 원본 clip-042에는 person-C가 등장한다. 아직 frame이나 crop 수를 독립 표본 수로 세지 않는다.",
+  "frame 추출·얼굴 crop·JPEG 재인코딩으로 파일은 늘지만 사람·배경·촬영 장비라는 원본 증거는 그대로 공유한다.",
+  "파생본을 group=(clip-042, person-C)로 되돌린다. 실제 영상에 여러 인물이 있다면 identity 집합과 capture session까지 적어 둬야 한다.",
+  "clip-042의 모든 파생본을 test에 함께 두고, 학습에서 가린 generator-Z와 social codec 조건도 manifest에 별도 축으로 남긴다.",
+  "Detector의 sample loss를 같은 조건끼리 평균한다. 이 묶음은 unseen-generator·social-codec domain의 loss 0.80에 들어간다.",
+  "말할 수 있는 결론은 선언한 test domain에서 측정한 값까지다. 아직 만들지 않은 미래 생성기에 대한 오류 상한은 아니다.",
 ] as const;
 
 const STAGES = [
@@ -41,9 +41,9 @@ export default function EvaluationMapViz() {
     <DeepfakeStageViz
       id="deepfake-evaluation-map"
       eyebrow="딥페이크 평가 지도"
-      title="원본 하나가 평가 주장으로 바뀌는 경로를 먼저 봅니다"
-      description="재생하거나 장면을 골라 clip-042가 파생본·자료 분리·조건별 위험·주장 범위를 거치는 과정을 따라갑니다."
-      note="식별자와 loss는 계산 구조를 보여 주기 위한 가정입니다."
+      title="원본 하나가 평가 주장으로 바뀌는 경로"
+      description="재생하거나 장면을 골라 clip-042가 파생본·자료 분리·조건별 위험·주장 범위를 거치는 과정을 따라가 보자."
+      note="식별자와 loss는 계산 구조를 보여 주기 위한 가정이다."
       scenes={SCENES}
       notes={NOTES}
       stages={STAGES}

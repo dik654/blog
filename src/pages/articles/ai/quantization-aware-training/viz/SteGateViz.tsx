@@ -10,22 +10,22 @@ const SCENES = [
   {
     label: "1. 계단의 진짜 기울기",
     summary: "평평한 칸 위에서 ∂x̂/∂x = 0",
-    note: "칸 위에서는 x를 조금 움직여도 x̂가 그대로라 derivative가 0이고, 칸이 바뀌는 경계(×)에서는 값이 끊겨 정의되지 않습니다. 이 기울기를 그대로 쓰면 loss 쪽 gradient에 0이 곱해집니다.",
+    note: "칸 위에서는 x를 조금 움직여도 x̂가 그대로라 derivative가 0이고, 칸이 바뀌는 경계(×)에서는 값이 끊겨 정의되지 않는다. 이 기울기를 그대로 쓰면 loss 쪽 gradient에 0이 곱해진다.",
   },
   {
     label: "2. Range 안: identity처럼 1",
     summary: "−2 ≤ x ≤ 1.5 이면 gate = 1",
-    note: "STE(straight-through estimator)는 backward에서만 fake quantizer를 주황 직선처럼 취급합니다. Representable range R은 code −4…3이 나타내는 −2부터 1.5까지이고, 그 안에서는 기울기를 1로 둡니다(가정한 s·z 기준).",
+    note: "STE(straight-through estimator)는 backward에서만 fake quantizer를 주황 직선처럼 취급한다. Representable range R은 code −4…3이 나타내는 −2부터 1.5까지이며, 그 안에서는 기울기를 1로 둔다(가정한 s·z 기준).",
   },
   {
     label: "3. Range 밖: 포화 gate 0",
     summary: "x < −2 또는 x > 1.5 이면 gate = 0",
-    note: "R 밖에서는 fake quantizer를 포화 gate처럼 보고 gradient를 0으로 막습니다. Forward의 계단과 backward의 직선은 의도적으로 다른 규칙입니다.",
+    note: "R 밖에서는 fake quantizer를 포화한 gate처럼 보고 gradient를 0으로 막는다. Forward의 계단과 backward의 직선은 일부러 다르게 정한 규칙이다.",
   },
   {
     label: "4. Upstream gradient에 곱하기",
     summary: "x=0.8: 0.5×1 = 0.5 · x=2.4: 0.5×0 = 0",
-    note: "뒤에서 돌아온 ∂L/∂x̂를 0.5로 두면(가정) R 안의 x=0.8에는 0.5가, R 밖의 x=2.4에는 0이 float master 쪽으로 갑니다. 이 근사는 round의 참 derivative가 아니고, STE variant마다 range 밖과 scale gradient 정의가 다릅니다. Gate 구간도 구현에 따라 반 칸씩 넓은 [−2.25, 1.75)일 수 있습니다.",
+    note: "뒤에서 돌아온 ∂L/∂x̂를 0.5로 두면(가정) R 안의 x=0.8에는 0.5가, R 밖의 x=2.4에는 0이 float master 쪽으로 간다. 이 근사는 round의 참 derivative가 아니며, range 밖의 처리와 scale gradient의 정의도 STE variant마다 다르다. Gate 구간 역시 구현에 따라 반 칸씩 넓은 [−2.25, 1.75)일 수 있다.",
   },
 ] as const;
 
@@ -45,8 +45,8 @@ export default function SteGateViz() {
   return (
     <SceneShell
       eyebrow="Backward의 surrogate"
-      title="계단의 기울기 0 대신 range gate로 gradient를 흘립니다"
-      description="위는 앞 그림과 같은 fake quantizer(파란 계단)이고, 아래는 backward가 쓰는 ∂x̂/∂x입니다. s=0.5, z=0, code −4…3은 그림을 위한 가정값입니다."
+      title="계단의 기울기 0 대신 range gate로 gradient를 흘린다"
+      description="위는 앞 그림과 같은 fake quantizer(파란 계단)이고 아래는 backward가 쓰는 ∂x̂/∂x다. s=0.5, z=0, code −4…3은 그림을 위한 가정값이다."
       ariaLabel="round의 참 기울기 0과 STE의 range gate를 비교하는 네 장면"
       scenes={SCENES}
       render={(active) => {

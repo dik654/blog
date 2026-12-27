@@ -6,7 +6,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 글 머리 큰 그림: ai/compression-pipeline(4권 7부 28장). 장 그림의 "함께 비교" 칸(C0·R3)을 확대한 그림이다.
  * 주인공 "가중치"는 24GB 장치에 올리는 weight다. 값은 글의 설명용 예시와 산수다.
  */
-const ZOOM = { path: ["줄이고 짜기", "모델 경량화", "함께 비교"], origin: { x: 66, y: 247 } } as const;
+const ZOOM = { path: ["줄이고 짜기", "모델 경량화", "함께 비교"], origin: { x: 222, y: 250 } } as const;
 type Box = readonly [label: string, role: string, x: number, y: number, tone?: ShortNode["tone"]];
 const BOXES: readonly Box[] = [
   ["배포 기준", "p95·메모리 한도", C[0], R[1]],

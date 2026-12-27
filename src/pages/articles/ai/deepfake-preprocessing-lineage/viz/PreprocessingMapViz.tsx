@@ -10,11 +10,11 @@ const SCENES = [
 ] as const;
 
 const NOTES = [
-  "clip-042의 00:00부터 00:09까지 열 개 시각을 평가 분모로 먼저 고정합니다. 뒤 단계가 실패해도 이 시각을 목록에서 지우지 않습니다.",
-  "설명용 사례에서는 열 개 시각을 모두 decode했습니다. Decoder revision과 원본 checksum을 함께 남겨 같은 frame을 다시 만들 수 있게 합니다.",
-  "얼굴을 찾지 못한 00:02와 00:07은 NO_FACE로 남습니다. 성공한 여덟 장만 평가 분모로 다시 세지 않습니다.",
-  "00:05의 box가 다른 인물로 이어져 TRACK_SWITCH가 됩니다. 얼굴이 있다는 사실과 person-C가 맞다는 사실은 서로 다른 판정입니다.",
-  "00:08은 얼굴이 너무 작아 TOO_SMALL이 되고, 여섯 crop만 detector 입력이 됩니다. 최종 coverage는 6/10=0.60이며 나머지 네 시각도 실패 기록으로 보존합니다.",
+  "clip-042의 00:00부터 00:09까지 열 개 시각을 평가 분모로 먼저 고정한다. 뒤 단계가 실패해도 이 시각을 목록에서 지우지 않는다.",
+  "설명용 사례에서는 열 개 시각을 모두 decode했다. Decoder revision과 원본 checksum을 함께 남겨 두면 같은 frame을 다시 만들 수 있다.",
+  "얼굴을 찾지 못한 00:02와 00:07은 NO_FACE로 남는다. 성공한 여덟 장만 평가 분모로 다시 세지 않는다.",
+  "00:05의 box가 다른 인물로 이어져 TRACK_SWITCH가 된다. 얼굴이 있다는 사실과 person-C가 맞다는 사실은 서로 다른 판정이다.",
+  "00:08은 얼굴이 너무 작아 TOO_SMALL이 되고, 여섯 crop만 detector 입력이 된다. 최종 coverage는 6/10=0.60이고, 나머지 네 시각도 실패 기록으로 보존한다.",
 ] as const;
 
 const STAGES = [
@@ -38,9 +38,9 @@ export default function PreprocessingMapViz() {
     <DeepfakeStageViz
       id="deepfake-preprocessing-map"
       eyebrow="전처리 지도"
-      title="열 개 평가 시각이 여섯 detector 입력으로 바뀝니다"
-      description="원본 시각을 먼저 고정하고 decode·얼굴 위치·인물 추적·crop을 지나며 성공과 실패가 어디서 생기는지 따라갑니다."
-      note="시각·식별자·실패 상태는 계산 구조를 보여 주기 위한 가정입니다."
+      title="평가 시각 열 개가 detector 입력 여섯 개로"
+      description="원본 시각을 먼저 고정하고 decode·얼굴 위치·인물 추적·crop을 지나며 성공과 실패가 어디서 생기는지 따라가 보자."
+      note="시각·식별자·실패 상태는 계산 구조를 보여 주기 위한 가정이다."
       scenes={SCENES}
       notes={NOTES}
       stages={STAGES}

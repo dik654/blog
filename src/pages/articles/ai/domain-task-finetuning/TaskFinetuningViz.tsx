@@ -20,8 +20,8 @@ function TraceScene({ id, labels, notes, children }: TraceSceneProps) {
   return (
     <VizFrame documentFlow
       eyebrow="한 번의 행동 학습"
-      title="의료 문장 하나가 검증된 JSON 행동으로 바뀌는 네 단계"
-      description="예시를 저장하는 것만으로 끝나지 않습니다. 입력과 정답 계약을 고정하고, 정답 token만 채점하며, 업데이트 범위를 정한 뒤 네 행동 gate를 모두 통과시킵니다."
+      title="의료 문장 하나가 검증된 JSON 행동이 되기까지"
+      description="예시를 저장해 두는 것으로는 끝나지 않는다. 입력과 정답 계약을 고정하고, 정답 token만 채점하며, 업데이트 범위를 정한 뒤 네 행동 gate를 모두 통과시켜야 한다."
       className="my-8 !block !h-auto !max-h-none !overflow-visible [&>figcaption]:mb-3 [&>figcaption>h3]:mt-1 [&>figcaption>h3]:text-base [&>figcaption>h3]:leading-6 sm:[&>figcaption]:mb-5 sm:[&>figcaption>h3]:mt-2 sm:[&>figcaption>h3]:text-lg sm:[&>figcaption>h3]:leading-7"
       canvasClassName="!h-auto !max-h-none !overflow-visible !px-3 !py-4 sm:!p-7"
     >
@@ -62,17 +62,17 @@ function TraceScene({ id, labels, notes, children }: TraceSceneProps) {
 }
 
 const TRACE_LABELS = [
-  "입력 문장과 원하는 JSON을 한 demonstration으로 묶습니다",
-  "Prompt는 읽고 assistant response token만 채점합니다",
-  "학습 목표와 별개로 바꿀 parameter 범위를 정합니다",
-  "형식·내용·거절·일반 능력을 모두 통과한 revision만 남깁니다",
+  "입력 문장과 원하는 JSON이 한 demonstration",
+  "Prompt는 읽고 assistant response token만 채점",
+  "바꿀 parameter 범위는 학습 목표와 별개",
+  "형식·내용·거절·일반 능력을 다 통과한 revision만",
 ] as const;
 
 const TRACE_NOTES = [
-  "설명용 입력은 ‘혈압 120/80, 흉통 부인’이고 target은 세 필드와 근거를 가진 JSON입니다. 데이터·수치·판정은 흐름을 설명하기 위한 가정 [A]입니다.",
-  "Prompt token 세 칸의 mask는 0, response token 세 칸의 mask는 1입니다. Response NLL 0.2·0.4·0.8만 평균하면 loss는 약 0.467입니다.",
-  "SFT는 어떤 target을 학습할지 정하고, full·LoRA·head-only는 그 loss가 어느 parameter를 바꿀지 정합니다. 둘은 같은 선택 축이 아닙니다.",
-  "v1은 JSON 형식은 맞지만 사실성 0.84로 막힙니다. v2는 네 gate를 모두 통과합니다. 평가 계약이 없으면 성공이 아니라 판정 불가입니다.",
+  "설명용 입력은 ‘혈압 120/80, 흉통 부인’이고 target은 세 필드와 근거를 가진 JSON이다. 데이터·수치·판정은 흐름을 설명하기 위한 가정 [A]다.",
+  "Prompt token 세 칸의 mask는 0, response token 세 칸의 mask는 1이라서, response NLL 0.2·0.4·0.8만 평균한 loss는 약 0.467이다.",
+  "SFT는 어떤 target을 학습할지 정하고, full·LoRA·head-only는 그 loss가 어느 parameter를 바꿀지 정한다. 둘은 같은 선택 축이 아니다.",
+  "v1은 JSON 형식은 맞지만 사실성 0.84로 막히고 v2는 네 gate를 모두 통과한다. 평가 계약이 없으면 성공이 아니라 판정 불가다.",
 ] as const;
 
 function StageCard({ active, number, title, detail }: { active: boolean; number: string; title: string; detail: string }) {
@@ -112,10 +112,10 @@ export function TaskFinetuningTraceViz() {
             <strong>현재 결과</strong>
             <span className="break-keep text-muted-foreground">
               {[
-                "어떤 입력에서 어떤 구조와 거절 행동을 원하는지 한 줄로 다시 만들 수 있습니다.",
-                "Context는 그대로 읽히지만 gradient 계산에는 target response만 남습니다.",
-                "학습 신호를 유지한 채 바꿀 weight의 범위만 비교할 수 있습니다.",
-                "형식만 맞는 v1을 막고 내용까지 맞는 v2를 release 후보로 남깁니다.",
+                "어떤 입력에서 어떤 구조와 거절 행동을 원하는지 한 줄로 다시 만들 수 있다.",
+                "Context는 그대로 읽히지만 gradient 계산에는 target response만 남는다.",
+                "학습 신호를 유지한 채 바꿀 weight의 범위만 비교할 수 있다.",
+                "형식만 맞는 v1은 막고 내용까지 맞는 v2를 release 후보로 남긴다.",
               ][active]}
             </span>
           </div>
@@ -136,8 +136,8 @@ export function DemonstrationContractViz() {
   return (
     <VizFrame documentFlow
       eyebrow="Demonstration 계약"
-      title="한 예시 안에 입력·정답·거절·채점 규칙을 함께 둡니다"
-      description="문장과 정답만 모으면 모호한 경우의 행동이 빠집니다. 학습 전부터 근거가 없을 때의 출력과 평가 규칙까지 같은 revision으로 고정합니다."
+      title="한 예시 안에 입력·정답·거절·채점 규칙"
+      description="문장과 정답만 모으면 모호한 경우의 행동이 빠진다. 근거가 없을 때의 출력과 평가 규칙까지 학습 전부터 같은 revision으로 고정한다."
       className="my-8 !block !h-auto !max-h-none !overflow-visible"
       canvasClassName="!h-auto !max-h-none !overflow-visible !px-3 !py-5 sm:!p-7"
     >
@@ -172,12 +172,12 @@ export function ResponseMaskViz() {
   return (
     <VizFrame documentFlow
       eyebrow="Response-only loss"
-      title="Mask가 0인 prompt도 읽지만 평균 loss에서는 빠집니다"
-      description="여섯 칸은 실제 tokenizer 결과가 아니라 계산을 보여 주는 설명용 묶음 [A]입니다. 뒤의 세 response 묶음만 채점합니다."
+      title="Mask가 0인 prompt는 읽히되 평균 loss에서 빠진다"
+      description="여섯 칸은 실제 tokenizer 결과가 아니라 계산을 보여 주는 설명용 묶음 [A]다. 채점하는 것은 뒤의 세 response 묶음뿐이다."
       className="my-8 !block !h-auto !max-h-none !overflow-visible"
       canvasClassName="!h-auto !max-h-none !overflow-visible !px-3 !py-5 sm:!p-7"
     >
-      <div role="img" aria-label="Prompt mask는 0, response mask는 1입니다. Response NLL 평균은 0.467입니다.">
+      <div role="img" aria-label="Prompt mask는 0, response mask는 1이고 response NLL 평균은 0.467">
         <div className="grid grid-cols-3 gap-px bg-border p-px sm:grid-cols-6">
           {tokens.map((item) => (
             <div key={item.token} className={`min-w-0 px-2 py-4 text-center ${item.kind === "response" ? "bg-primary/[0.07]" : "bg-background"}`}>
@@ -209,8 +209,8 @@ export function UpdateScopeViz() {
   return (
     <VizFrame documentFlow
       eyebrow="Parameter 범위"
-      title="같은 SFT loss라도 gradient를 적용할 위치는 따로 고릅니다"
-      description="강조된 칸은 개념적인 trainable 영역입니다. 칸 수를 실제 parameter 비율이나 성능 순위로 해석하지 않습니다."
+      title="같은 SFT loss라도 gradient를 줄 위치는 따로 고른다"
+      description="강조된 칸은 개념적인 trainable 영역이다. 칸 수를 실제 parameter 비율이나 성능 순위로 읽어서는 안 된다."
       className="my-8 !block !h-auto !max-h-none !overflow-visible"
       canvasClassName="!h-auto !max-h-none !overflow-visible !px-3 !py-5 sm:!p-7"
     >
@@ -230,7 +230,7 @@ export function UpdateScopeViz() {
             </div>
           ))}
         </div>
-        <p className="mt-4 border-l border-primary/45 pl-3 text-xs leading-6 text-muted-foreground">먼저 시작 checkpoint와 학습·평가 조건을 고정합니다. 결과는 peak memory, 처리량, artifact 크기로 나누어 기록합니다.</p>
+        <p className="mt-4 border-l border-primary/45 pl-3 text-xs leading-6 text-muted-foreground">먼저 시작 checkpoint와 학습·평가 조건을 고정하고, 결과는 peak memory, 처리량, artifact 크기로 나누어 기록한다.</p>
       </div>
     </VizFrame>
   );
@@ -247,12 +247,12 @@ export function BehaviorReleaseViz() {
   return (
     <VizFrame documentFlow
       eyebrow="행동 release gate"
-      title="형식 점수가 높아도 사실성 gate가 실패하면 출시하지 않습니다"
-      description="모든 값은 비보상 gate의 동작을 보여 주는 가정 [A]입니다. 평균 점수 하나가 실패한 행동을 상쇄하지 못하게 합니다."
+      title="형식 점수가 높아도 사실성 gate가 실패하면 출시 불가"
+      description="모든 값은 비보상 gate의 동작을 보여 주는 가정 [A]다. 평균 점수 하나로 실패한 행동을 상쇄하지 못하게 한다."
       className="my-8 !block !h-auto !max-h-none !overflow-visible"
       canvasClassName="!h-auto !max-h-none !overflow-visible !px-3 !py-5 sm:!p-7"
     >
-      <div role="img" aria-label="v1은 factuality 0.84로 실패합니다. v2는 네 gate를 모두 통과합니다.">
+      <div role="img" aria-label="v1은 factuality 0.84로 실패, v2는 네 gate를 모두 통과">
         <div className="grid grid-cols-[1.15fr_.8fr_1fr_1fr] gap-px bg-border p-px text-[10px] leading-5 sm:text-xs">
           <strong className="bg-muted/25 px-2 py-3 sm:px-3">Gate</strong><strong className="bg-muted/25 px-2 py-3 sm:px-3">기준</strong><strong className="bg-muted/25 px-2 py-3 sm:px-3">v1</strong><strong className="bg-muted/25 px-2 py-3 sm:px-3">v2</strong>
           {rows.map((row) => (

@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortExplainerSpec, ShortScene } from "../../../../components/viz/short-explainer-types.ts";
 import { snakeFlow } from "./adapt-ontology-diagrams.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /** 4권 4부 18장 ‘분류기와 임베딩 모델을 맞춘다’ 흐름. 부 그림의 18장 칸에서 확대한다(origin 222, 173).
  * 본문 대응: encoder-classifier-finetuning → embedding-finetuning-walkthrough. */
@@ -14,7 +15,7 @@ export const ADAPT_SMALL_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-adapt-small",
   tag: "18장 작은 모델",
   question: "작은 모델도 맞출까?",
-  scenes: [
+  scenes: ([
     {
       label: "도입",
       title: "답의 모양이 정해지면 작아도 된다",
@@ -51,5 +52,5 @@ export const ADAPT_SMALL_FLOW_SHORT: ShortExplainerSpec = {
       narration: "5부의 업무 개체 모델에서는 주인공이 바뀐다. 모델을 맞추는 대신 모델이 읽고 쓸 업무 데이터를 정리한다.",
       mentions: ["업무 개체 모델"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("adapt-small")),
 };

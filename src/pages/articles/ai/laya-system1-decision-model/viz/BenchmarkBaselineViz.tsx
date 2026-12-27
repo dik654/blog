@@ -5,8 +5,8 @@ import SceneShell from "./SceneShell";
  * 무작위 0.318, 다수 class 0.461. 제3자 표(TypeSafe Jev 비교): AG News 0.950 대 0.910, Banking77 0.425 대 0.870.
  */
 const SCENES = [
-  { label: "typed-decisions 2,000개", summary: "기본 0.362 < 다수 class 0.461", note: "기본 checkpoint 두 개는 무작위 0.318보다 조금 높지만 질문마다 가장 흔한 답을 고르는 기준 0.461보다 낮습니다. 0.766은 이 과제의 학습 분할로 미세조정한 checkpoint입니다." },
-  { label: "제3자 표의 두 과제", summary: "AG News 앞섬 · Banking77 뒤집힘", note: "비교 대상 Jev는 카드가 인용한 TypeSafe Jev입니다. AG News에서는 Laya가 0.950으로 Jev 0.910보다 앞서지만, 선택지 77개인 Banking77에서는 0.425로 0.870보다 크게 뒤집니다. 제작사가 직접 잰 값이 아니고 표본과 prompt도 다릅니다." },
+  { label: "typed-decisions 2,000개", summary: "기본 0.362 < 다수 class 0.461", note: "기본 checkpoint 두 개는 무작위 0.318보다 조금 높지만, 질문마다 가장 흔한 답을 고르는 기준 0.461에는 못 미친다. 0.766은 이 과제의 학습 분할로 미세조정한 checkpoint다." },
+  { label: "제3자 표의 두 과제", summary: "AG News 앞섬 · Banking77 뒤집힘", note: "비교 대상 Jev는 카드가 인용한 TypeSafe Jev다. AG News에서는 Laya가 0.950으로 Jev 0.910보다 앞서지만, 선택지 77개인 Banking77에서는 0.425로 0.870에 크게 뒤진다. 제작사가 직접 잰 값이 아니고 표본과 prompt도 다르다." },
 ] as const;
 
 const W = 360;
@@ -30,8 +30,8 @@ export default function BenchmarkBaselineViz() {
   return (
     <SceneShell
       eyebrow="정확도 (모델 카드 기준)"
-      title="기본 checkpoint는 가장 흔한 답 고르기보다 낮습니다"
-      description="가로축은 0부터 1까지의 정확도입니다. 두 장면 모두 같은 축이며 수치는 모델 카드와 카드가 인용한 제3자 표의 값입니다."
+      title="기본 checkpoint는 가장 흔한 답 고르기에도 못 미친다"
+      description="가로축은 0부터 1까지의 정확도다. 두 장면 모두 같은 축이며 수치는 모델 카드와 카드가 인용한 제3자 표의 값이다."
       ariaLabel="typed-decisions 정확도와 기준선, 제3자 표의 AG News·Banking77 비교"
       scenes={SCENES}
       render={(active) => (

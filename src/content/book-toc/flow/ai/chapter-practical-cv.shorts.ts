@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortExplainerSpec, ShortNode, ShortScene } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 장 흐름(4권 9장). 부 그림의 9장 칸 확대이고, 장면은 도입 1(target null) + 본문 글 6편이다.
@@ -33,7 +34,7 @@ export const PRACTICAL_CV_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-imgcls",
   tag: "9장 이미지",
   question: "사진은 어떻게 판정?",
-  scenes: [
+  scenes: ([
     {
       label: "사진",
       title: "사진 한 장이 분류기에 들어온다",
@@ -97,5 +98,5 @@ export const PRACTICAL_CV_FLOW_SHORT: ShortExplainerSpec = {
       narration: "운동화 사진으로 같은 상품을 찾는 기능이라면 출력은 순위다. 백본 선택은 그에 맞는 후보를 남기고, 같은 조건에서 재고, 교체 비용을 더해 정한다.",
       mentions: ["백본 선택"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("practical-cv")),
 };

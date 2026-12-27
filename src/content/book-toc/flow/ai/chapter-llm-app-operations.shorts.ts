@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortExplainerSpec, ShortNode, ShortScene } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 장 흐름(4권 13장). 부 그림의 13장 칸 확대이고, 장면은 도입 1(target null) + 본문 글 4편이다.
@@ -31,7 +32,7 @@ export const LLM_APP_OPERATIONS_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-llm-ops",
   tag: "13장 호출 운영",
   question: "호출은 어떻게 버티나?",
-  scenes: [
+  scenes: ([
     {
       label: "호출",
       title: "제품이 열리자 모델 호출이 몰린다",
@@ -77,5 +78,5 @@ export const LLM_APP_OPERATIONS_FLOW_SHORT: ShortExplainerSpec = {
       narration: "잠깐의 실패에는 간격을 늘려 다시 보내고 계속되면 끊는다. 과부하 방어는 token 한도로 문 앞에서 거르며, 일부를 거절해 나머지를 지킨다.",
       mentions: ["과부하 방어"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("llm-app-operations")),
 };

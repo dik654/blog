@@ -5,10 +5,10 @@ import MultiviewMobileStageFlow from "../MultiviewMobileStageFlow";
 
 const SCENES = ["센서 원본", "좌표 정렬", "값과 유효성 결합", "첫 층 입력"] as const;
 const NOTES = [
-  "정면 RGB와 깊이 영상은 같은 장면을 보지만, 같은 픽셀 번호가 같은 물리 지점을 뜻한다고 아직 가정할 수 없습니다.",
-  "보정값 T_depth로 깊이 영상을 RGB 기준 격자에 옮깁니다. 촬영 시각 차이와 보정 오차가 허용 범위 안인지 먼저 확인합니다.",
-  "RGB 3채널, 깊이 1채널과 두 유효성 표시를 쌓아 6×H×W를 만듭니다. 실제 깊이 0은 mask=1, 관측 없음은 mask=0입니다.",
-  "첫 합성곱 층은 6채널 입력에 맞춰 새로 학습하거나 가중치 이관 규칙을 명시합니다. 좌표가 맞지 않으면 이 경로를 쓰지 않습니다.",
+  "정면 RGB와 깊이 영상은 같은 장면을 보지만, 같은 픽셀 번호가 같은 물리 지점을 뜻한다고는 아직 가정할 수 없다.",
+  "보정값 T_depth로 깊이 영상을 RGB 기준 격자에 옮긴다. 촬영 시각 차이와 보정 오차가 허용 범위 안인지부터 확인한다.",
+  "RGB 3채널, 깊이 1채널과 두 유효성 표시를 쌓아 6×H×W를 만든다. 실제 깊이 0은 mask=1, 관측 없음은 mask=0이다.",
+  "첫 합성곱 층은 6채널 입력에 맞춰 새로 학습하거나 가중치 이관 규칙을 명시한다. 좌표가 맞지 않으면 이 경로는 쓰지 않는다.",
 ] as const;
 const STAGES = [
   { title: "RGB · 깊이", detail: "같은 장면, 아직 다른 격자" },
@@ -29,8 +29,8 @@ export default function EarlyFusionViz() {
   return (
     <VizFrame documentFlow
       eyebrow="입력 단계 결합"
-      title="같은 좌표를 가리키는 센서값만 채널로 쌓습니다"
-      description="이 경로는 여러 각도의 사진을 포개는 방법이 아니라, 보정된 센서가 같은 위치를 볼 때 쓰는 방법입니다."
+      title="채널로 쌓는 것은 같은 좌표를 가리키는 센서값"
+      description="여러 각도의 사진을 포개는 방법이 아니라, 보정된 센서가 같은 위치를 볼 때 쓰는 경로다."
       className="my-8 !block !h-auto !max-h-none !overflow-visible"
       canvasClassName="!h-auto !max-h-none !flex-none !overflow-visible"
     >

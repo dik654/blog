@@ -11,9 +11,9 @@ const AXIS_MIN = 22;
 const AXIS_MAX = 27;
 
 const SCENES = [
-  { label: "출발: B의 공개 값", summary: "1 − 0.74 = loss 0.26", shown: 26, submit: null, name: "B", next: 26, note: "점수를 정확도로 가정하면 loss는 1 − 점수입니다. B의 공개 점수 0.74는 loss 0.26입니다. 이 값이 지금 공개된 값이고, 다음 제출이 갱신되려면 0.26 − 0.01 = 0.25보다 작아야 합니다." },
-  { label: "A 제출", summary: "0.24 < 0.25 → 갱신", shown: 26, submit: 24, name: "A", next: 24, note: "A의 loss 0.24는 문턱 0.25보다 작습니다. 충분히 개선됐으므로 공개 값이 0.24로 바뀌고, 문턱도 0.24 − 0.01 = 0.23으로 내려갑니다." },
-  { label: "C 제출", summary: "0.25 ≥ 0.23 → 유지", shown: 24, submit: 25, name: "C", next: 24, note: "C의 loss 0.25는 문턱 0.23보다 작지 않습니다. 공개 값은 0.24에 머뭅니다. 이 규칙은 평가자가 공개 값을 갱신하는 방식이며 참가자의 점검표만으로 같은 효과가 생기지는 않습니다." },
+  { label: "출발: B의 공개 값", summary: "1 − 0.74 = loss 0.26", shown: 26, submit: null, name: "B", next: 26, note: "점수를 정확도로 가정하면 loss는 1 − 점수다. B의 공개 점수 0.74는 loss 0.26이고 이것이 지금 공개된 값이다. 다음 제출이 갱신되려면 0.26 − 0.01 = 0.25보다 작아야 한다." },
+  { label: "A 제출", summary: "0.24 < 0.25 → 갱신", shown: 26, submit: 24, name: "A", next: 24, note: "A의 loss 0.24는 문턱 0.25보다 작다. 충분히 개선됐으니 공개 값이 0.24로 바뀌고 문턱도 0.24 − 0.01 = 0.23으로 내려간다." },
+  { label: "C 제출", summary: "0.25 ≥ 0.23 → 유지", shown: 24, submit: 25, name: "C", next: 24, note: "C의 loss 0.25는 문턱 0.23보다 작지 않아 공개 값이 0.24에 머문다. 이 규칙은 평가자가 공개 값을 갱신하는 방식이라, 참가자가 점검표를 쓴다고 같은 효과가 나지는 않는다." },
 ] as const;
 
 const W = 360;
@@ -28,8 +28,8 @@ export default function LadderUpdateViz() {
   return (
     <SceneShell
       eyebrow="공개 값 갱신 규칙"
-      title="문턱보다 낮은 loss만 공개 값을 바꿉니다"
-      description="가로축은 loss(1 − 점수, 작을수록 좋음)입니다. 파란 점이 지금 공개된 값, 점선이 그 값에서 η = 0.01을 뺀 문턱입니다. 정확도라는 해석과 η는 이 글의 가정입니다."
+      title="문턱보다 낮은 loss만 공개 값을 바꾼다"
+      description="가로축은 loss(1 − 점수, 작을수록 좋음)다. 파란 점이 지금 공개된 값이고 점선은 그 값에서 η = 0.01을 뺀 문턱이다. 정확도라는 해석과 η는 이 글의 가정이다."
       ariaLabel="Ladder 규칙에서 B, A, C 순서로 제출할 때 공개 값이 0.26에서 0.24로 바뀌고 C에서는 유지되는 과정"
       scenes={SCENES}
       render={(active) => {

@@ -4,9 +4,9 @@ import { useScenes } from "./usePromptScenes";
 
 const CONTRACT_SCENES = ["입력 분리", "계약 조립", "검증"] as const;
 const CONTRACT_NOTES = [
-  "목표·근거·제약을 서로 다른 입력으로 분리합니다.",
-  "분리한 값을 objective·evidence·output·abstention이 있는 request envelope로 묶습니다.",
-  "Schema는 field와 type을, domain 검사는 근거·상태·권한을 판정합니다.",
+  "목표·근거·제약을 서로 다른 입력으로 나눈다.",
+  "나눈 값을 objective·evidence·output·abstention이 있는 request envelope로 묶는다.",
+  "Schema는 field와 type을, domain 검사는 근거·상태·권한을 판정한다.",
 ] as const;
 
 export function PromptContractViz() {
@@ -19,9 +19,9 @@ export function PromptContractViz() {
   return (
     <VizFrame
       eyebrow="Animated request contract"
-      title="흩어진 입력을 하나의 검증 가능한 요청 명세로 조립한다"
-      description="처음부터 모든 용어를 나열하지 않고 입력의 역할을 분리한 뒤 요청 명세와 검증기를 차례로 연결합니다."
-      note="Delimiter는 역할을 보이게 하지만 tool permission이나 data egress를 강제하지 않습니다."
+      title="흩어진 입력을 하나의 검증 가능한 요청 명세로 조립하기"
+      description="용어를 처음부터 늘어놓지 않고, 입력의 역할을 나눈 다음 요청 명세와 검증기를 차례로 잇는다."
+      note="Delimiter는 역할을 보이게 할 뿐 tool permission이나 data egress를 강제하지 않는다."
     >
       <div
         id={scenes.playbackId}
@@ -112,9 +112,9 @@ export function PromptContractViz() {
 
 const REGRESSION_SCENES = ["실패 고정", "한 축 변경", "Canary"] as const;
 const REGRESSION_NOTES = [
-  "실패한 input·expected output·trace를 같은 fixture로 보존합니다.",
-  "Prompt·model·decoder·validator 중 한 축만 바꿔 원인을 분리합니다.",
-  "Quality·violation·p95를 canary에서 확인한 뒤 배포하거나 되돌립니다.",
+  "실패한 input·expected output·trace를 같은 fixture로 남겨 둔다.",
+  "Prompt·model·decoder·validator 중 한 축만 바꿔 원인을 가른다.",
+  "Quality·violation·p95를 canary에서 확인한 뒤 배포하거나 되돌린다.",
 ] as const;
 
 export function PromptRegressionViz() {
@@ -122,9 +122,9 @@ export function PromptRegressionViz() {
   return (
     <VizFrame
       eyebrow="Animated regression loop"
-      title="좋은 한 번을 저장하지 않고 실패를 다음 시험으로 바꾼다"
-      description="Failure trace를 fixture로 고정하고 prompt·model·decoder 중 한 축만 바꾼 뒤 canary와 rollback까지 연결합니다."
-      note="Prompt hash만 같아도 model snapshot·template·tool schema가 바뀌면 같은 system이 아닙니다."
+      title="좋은 한 번보다 실패를 다음 시험으로"
+      description="Failure trace를 fixture로 고정해 두고 prompt·model·decoder 중 한 축만 바꾼 다음, canary와 rollback까지 잇는다."
+      note="Prompt hash가 같아도 model snapshot·template·tool schema가 바뀌면 같은 system이 아니다."
     >
       <div
         id={scenes.playbackId}

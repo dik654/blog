@@ -15,22 +15,22 @@ const SCENES = [
   {
     label: "기본 학습 100만 스텝",
     summary: "Gram 손실 없음",
-    note: "앞 절의 세 항으로만 100만 번 갱신합니다. 앞에서 본 대로 20만 번 부근 이후에는 dense 평가가 나빠집니다. 붉은 띠는 그 구간을 가리킬 뿐 하락 폭을 나타내지 않습니다.",
+    note: "앞 절의 세 항으로만 100만 번 갱신한다. 앞에서 본 대로 20만 번 부근 이후에는 dense 평가가 나빠진다. 붉은 띠는 그 구간을 가리킬 뿐 하락 폭을 나타내지 않는다.",
   },
   {
     label: "최초 기준은 이른 체크포인트",
     summary: "10만·20만 비슷 · 100만 더 나쁨",
-    note: "Gram 손실을 켜는 시점은 100만 번 뒤지만, 처음 붙잡을 관계 구조는 dense 특성이 더 좋았던 이른 teacher에서 가져옵니다. 늦은 100만 번째 모델을 기준으로 삼으면 이미 흐려진 관계까지 붙잡습니다.",
+    note: "Gram 손실을 켜는 시점은 100만 번 뒤지만, 처음 붙잡을 관계 구조는 dense 특성이 더 좋았던 이른 teacher에서 가져온다. 늦은 100만 번째 모델을 기준으로 삼으면 이미 흐려진 관계까지 붙잡는다.",
   },
   {
-    label: "refinement에서 Gram 손실을 켭니다",
+    label: "refinement에서 Gram 손실 켜기",
     summary: "켜는 시점 = 100만 이후",
-    note: "계산량을 아끼려고 Gram 손실은 기본 학습이 끝난 뒤의 refinement 단계에서만 켭니다. 이때 비교 대상은 이른 체크포인트의 패치 유사도 행렬입니다.",
+    note: "계산량을 아끼려고 Gram 손실은 기본 학습이 끝난 뒤의 refinement 단계에서만 켠다. 이때 비교 대상은 이른 체크포인트의 패치 유사도 행렬이다.",
   },
   {
     label: "1만 스텝마다 기준 갱신",
     summary: "Gram teacher ← EMA teacher · 최대 3회",
-    note: "refinement가 시작된 뒤 1만 스텝마다 Gram teacher를 현재 EMA teacher와 같은 값으로 맞춥니다. 공개 설정은 이 갱신을 최대 세 번 합니다. 갱신 사이에는 Gram teacher가 고정입니다.",
+    note: "refinement가 시작된 뒤 1만 스텝마다 Gram teacher를 현재 EMA teacher와 같은 값으로 맞춘다. 공개 설정은 이 갱신을 최대 세 번 한다. 갱신 사이에는 Gram teacher가 고정이다.",
   },
 ] as const;
 
@@ -50,8 +50,8 @@ export default function GramScheduleViz() {
   return (
     <SceneShell
       eyebrow="Gram teacher 일정"
-      title="켜는 시점, 처음 기준, 갱신 시점은 서로 다릅니다"
-      description="위 축은 기본 학습 0~100만 스텝을 같은 간격으로 그렸습니다. 아래 칸은 100만 번 이후 refinement 단계를 따로 늘려 그린 것이며, 이 단계의 전체 길이는 본문에 없어서 그리지 않았습니다."
+      title="켜는 시점, 처음 기준, 갱신 시점은 서로 다르다"
+      description="위 축은 기본 학습 0~100만 스텝을 같은 간격으로 그렸다. 아래 칸은 100만 번 이후 refinement 단계를 따로 늘려 그린 것이며, 이 단계의 전체 길이는 본문에 없어서 그리지 않았다."
       ariaLabel="Gram anchoring의 시작 시점, 최초 기준 체크포인트, 갱신 시점"
       scenes={SCENES}
       render={(active) => (

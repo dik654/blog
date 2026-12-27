@@ -26,22 +26,22 @@ const SCENES = [
   {
     label: "teacher 점수 16개",
     summary: "positive 1 + negative 15",
-    note: "Query 하나의 후보 목록입니다. 맨 왼쪽이 positive, 나머지 15개가 저장된 negative입니다. 학습 파일에는 이 scalar 점수 16개만 저장합니다.",
+    note: "Query 하나의 후보 목록이다. 맨 왼쪽이 positive, 나머지 15개가 저장된 negative다. 학습 파일에는 이 scalar 점수 16개만 저장한다.",
   },
   {
     label: "τ = 1.0으로 확률로 바꾸면",
     summary: `positive ${pct(T_FLAT[0])} · 균등 ${pct(UNIFORM)}`,
-    note: "점수를 τ로 나눈 뒤 지수를 취해 합이 1이 되게 나눕니다. 점수 차이가 0.4 안팎이라 τ = 1.0에서는 모든 후보가 균등선 근처에 모여 차이가 거의 드러나지 않습니다.",
+    note: "점수를 τ로 나눈 뒤 지수를 취해 합이 1이 되게 나눈다. 점수 차이가 0.4 안팎이라 τ = 1.0에서는 모든 후보가 균등선 근처에 모여 차이가 거의 드러나지 않는다.",
   },
   {
     label: "τ = 0.05로 바꾸면",
     summary: `positive ${pct(T_SHARP[0])}`,
-    note: "같은 점수를 0.05로 나누면 작은 점수 차이가 크게 벌어집니다. Teacher가 높게 둔 상위 후보에 확률이 몰려, 상위 후보 사이의 차이가 더 강조됩니다.",
+    note: "같은 점수를 0.05로 나누면 작은 점수 차이가 크게 벌어진다. Teacher가 높게 둔 상위 후보에 확률이 몰려, 상위 후보 사이의 차이가 더 강조된다.",
   },
   {
     label: "student 분포와 비교",
     summary: `KL(Pᵀ‖Pˢ) ≈ ${KL.toFixed(2)}`,
-    note: `Student는 같은 16개 후보에 cosine 점수를 매기고 같은 τ로 분포를 만듭니다. 이 가정에서 student는 첫 negative를 positive보다 높게 둡니다(${pct(S_SHARP[1])} 대 ${pct(S_SHARP[0])}). KL은 teacher 분포 기준으로 이 차이를 재고, 학습은 이 값을 줄이는 쪽으로 student를 움직입니다.`,
+    note: `Student는 같은 16개 후보에 cosine 점수를 매기고 같은 τ로 분포를 만든다. 이 가정에서 student는 첫 negative를 positive보다 높게 둔다(${pct(S_SHARP[1])} 대 ${pct(S_SHARP[0])}). KL은 teacher 분포 기준으로 이 차이를 재고, 학습은 이 값을 줄이는 쪽으로 student를 움직인다.`,
   },
 ] as const;
 
@@ -64,9 +64,9 @@ export default function TemperatureViz() {
   return (
     <SceneShell
       eyebrow="Temperature"
-      title="같은 점수라도 τ가 작으면 상위 후보에 확률이 몰립니다"
-      description="막대 하나가 후보 하나입니다. 첫 장면은 점수 자체(0~1), 이후 장면은 16개 후보 안의 확률입니다."
-      note="16개 점수는 모두 설명용 가정이며 실제 teacher의 값이 아닙니다. τ = 1.0과 0.05는 평탄한 target과 날카로운 target을 대비하려고 고른 두 설정입니다."
+      title="같은 점수라도 τ가 작으면 상위 후보에 확률이 몰린다"
+      description="막대 하나가 후보 하나다. 첫 장면은 점수 자체(0~1), 이후 장면은 16개 후보 안의 확률이다."
+      note="16개 점수는 모두 설명용 가정이며 실제 teacher의 값이 아니다. τ = 1.0과 0.05는 평탄한 target과 날카로운 target을 대비하려고 고른 두 설정이다."
       ariaLabel="temperature에 따라 teacher 후보 분포가 평탄해지거나 상위에 몰리는 모습과 student 분포 비교"
       scenes={SCENES}
       render={(active) => {

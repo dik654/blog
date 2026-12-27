@@ -18,11 +18,11 @@ const ROWS = [
 ] as const;
 
 const SCENES = [
-  { label: "조건 1 · 평균", summary: "0.0034 > 0 → 통과", status: ["pass", "wait", "wait"], limit: 10, verdict: "", note: "다섯 묶음 차이의 평균 0.0034는 0보다 큽니다. 첫 조건은 통과하지만 채택은 세 조건을 모두 본 뒤에 정합니다." },
-  { label: "조건 2 · C 집단", summary: "값은 본문에 없음", status: ["pass", "open", "wait"], limit: 10, verdict: "", note: "이 변경을 고른 이유가 C 집단에서 놓치는 양이었으므로 변경 전후의 C 집단 결과를 같은 실행에 기록해 확인합니다. 이 사례는 그 값을 제시하지 않아 그림에서도 통과·실패를 정하지 않았습니다." },
-  { label: "조건 3 · 지연", summary: `${GROWTH}% > 10% → 실패`, status: ["pass", "open", "fail"], limit: 10, verdict: "", note: `100ms에서 118ms로 늘면 (118−100)÷100 = ${GROWTH}%입니다. 미리 정한 상한 10%(110ms)를 넘습니다.` },
-  { label: "판정", summary: "채택하지 않음", status: ["pass", "open", "fail"], limit: 10, verdict: "채택하지 않음 · 값과 가설은 기록", note: "평균 개선이 있어도 지연 조건 하나가 실패했으므로 이번 기준으로는 채택하지 않습니다. 거절한 실행도 값과 가설을 남겨 다음 비교의 출발점으로 삼습니다." },
-  { label: "결과를 본 뒤 상한을 올리면", summary: "상한 20%(가정) → 결론이 바뀜", status: ["pass", "open", "pass"], limit: 20, verdict: "처음 기준과 다른 결론", note: "결과를 보고 상한을 20%로 올리면(가정) 18%가 통과로 바뀝니다. 실행 전에 정한 10% 기준의 결론과 달라지므로 기준은 실행 전에 고정합니다." },
+  { label: "조건 1 · 평균", summary: "0.0034 > 0 → 통과", status: ["pass", "wait", "wait"], limit: 10, verdict: "", note: "다섯 묶음 차이의 평균 0.0034는 0보다 크다. 첫 조건은 통과지만 채택은 세 조건을 모두 본 뒤에 정한다." },
+  { label: "조건 2 · C 집단", summary: "값은 본문에 없음", status: ["pass", "open", "wait"], limit: 10, verdict: "", note: "이 변경을 고른 이유가 C 집단에서 놓치는 양이었으므로 변경 전후의 C 집단 결과를 같은 실행에 기록해 확인한다. 이 사례에는 그 값이 없어 그림에서도 통과·실패를 정하지 않았다." },
+  { label: "조건 3 · 지연", summary: `${GROWTH}% > 10% → 실패`, status: ["pass", "open", "fail"], limit: 10, verdict: "", note: `100ms에서 118ms로 늘면 (118−100)÷100 = ${GROWTH}%다. 미리 정한 상한 10%(110ms)를 넘는다.` },
+  { label: "판정", summary: "채택하지 않음", status: ["pass", "open", "fail"], limit: 10, verdict: "채택하지 않음 · 값과 가설은 기록", note: "평균이 좋아졌어도 지연 조건 하나가 실패했으니 이번 기준으로는 채택하지 않는다. 거절한 실행도 값과 가설을 남겨 다음 비교의 출발점으로 삼는다." },
+  { label: "결과를 본 뒤 상한을 올리면", summary: "상한 20%(가정) → 결론이 바뀜", status: ["pass", "open", "pass"], limit: 20, verdict: "처음 기준과 다른 결론", note: "결과를 보고 상한을 20%로 올리면(가정) 18%가 통과로 바뀐다. 실행 전에 정한 10% 기준의 결론과 달라지므로 기준은 실행 전에 고정한다." },
 ] as const;
 
 const BADGE: Record<Status, { text: string; className: string }> = {
@@ -57,8 +57,8 @@ export default function AdoptionGateViz() {
   return (
     <SceneShell
       eyebrow="사전 채택 기준"
-      title="세 조건을 모두 통과해야 채택합니다"
-      description="5절에서 실행 전에 정한 기준(가정)을 이번 결과에 차례로 적용합니다. 아래 막대는 같은 조건에서 잰 지연입니다."
+      title="세 조건을 모두 통과해야 채택"
+      description="5절에서 실행 전에 정한 기준(가정)을 이번 결과에 차례로 적용한다. 아래 막대는 같은 조건에서 잰 지연이다."
       ariaLabel="평균 차이, C 집단, 지연 증가 세 조건을 차례로 적용한 채택 판정"
       scenes={SCENES}
       render={(active) => {

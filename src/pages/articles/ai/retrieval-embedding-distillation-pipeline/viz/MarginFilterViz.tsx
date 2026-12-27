@@ -12,31 +12,31 @@ const SCENES = [
     label: "positive 점수가 기준",
     summary: "s(q,p) = 0.86",
     margin: null,
-    note: "Query와 관련 있다고 라벨된 positive 문서의 점수 0.86에서 출발합니다. 고정 숫자 하나를 모든 query에 쓰지 않고 이 query의 positive 점수를 기준으로 삼습니다.",
+    note: "Query와 관련 있다고 라벨된 positive 문서의 점수 0.86에서 출발한다. 고정 숫자 하나를 모든 query에 쓰지 않고 이 query의 positive 점수를 기준으로 삼는다.",
   },
   {
     label: "margin만큼 내린 경계",
     summary: "0.86 − 0.05 = 0.81",
     margin: 0.05,
-    note: "Margin은 positive 점수 아래에 두는 여유 폭입니다. 0.05를 빼면 이 query의 경계는 0.81이고, 이보다 낮은 후보만 negative로 받습니다.",
+    note: "Margin은 positive 점수 아래에 두는 여유 폭이다. 0.05를 빼면 이 query의 경계는 0.81이고, 이보다 낮은 후보만 negative로 받는다.",
   },
   {
     label: "0.82는 제외, 0.76은 받음",
     summary: "negative 1개 · 제외 1개",
     margin: 0.05,
-    note: "0.82는 경계 0.81보다 높아 positive 0.86과의 차이 0.04가 margin 0.05보다 작습니다. 실제 relevant 문서일 수 있어 어렵더라도 negative로 확정하지 않습니다. 0.76은 경계 아래라 negative 후보로 남습니다.",
+    note: "0.82는 경계 0.81보다 높아 positive 0.86과의 차이 0.04가 margin 0.05보다 작다. 실제 relevant 문서일 수 있어 어렵더라도 negative로 확정하지 않는다. 0.76은 경계 아래라 negative 후보로 남는다.",
   },
   {
     label: "margin이 작으면 (가정 0.03)",
     summary: "경계 0.83 · 0.82도 받음",
     margin: 0.03,
-    note: "Margin을 0.03으로 줄이면 경계가 0.83으로 올라가 0.82도 negative가 됩니다. 이 후보가 실제 relevant 문서라면 false negative가 섞입니다.",
+    note: "Margin을 0.03으로 줄이면 경계가 0.83으로 올라가 0.82도 negative가 된다. 이 후보가 실제 relevant 문서라면 false negative가 섞인다.",
   },
   {
     label: "margin이 크면 (가정 0.12)",
     summary: "경계 0.74 · 둘 다 제외",
     margin: 0.12,
-    note: "Margin을 0.12로 늘리면 경계가 0.74로 내려가 0.76까지 제외됩니다. 유용했을 hard negative가 사라집니다.",
+    note: "Margin을 0.12로 늘리면 경계가 0.74로 내려가 0.76까지 제외된다. 유용했을 hard negative가 사라진다.",
   },
 ] as const;
 
@@ -63,9 +63,9 @@ export default function MarginFilterViz() {
   return (
     <SceneShell
       eyebrow="positive-aware mining"
-      title="경계는 positive 점수에서 margin만큼 아래에 그어집니다"
-      description="가로축은 같은 mining encoder로 잰 query-문서 유사도입니다. 초록 점 p는 query와 관련 있다고 라벨된 positive 문서이고, 나머지 두 점은 negative 후보입니다."
-      note="0.86·0.05·0.82·0.76은 글 첫 그림과 같은 설명용 값입니다. 0.03·0.12는 경계의 움직임을 보이려는 가정입니다."
+      title="경계는 positive 점수에서 margin만큼 아래에 그어진다"
+      description="가로축은 같은 mining encoder로 잰 query-문서 유사도다. 초록 점 p는 query와 관련 있다고 라벨된 positive 문서이고, 나머지 두 점은 negative 후보다."
+      note="0.86·0.05·0.82·0.76은 글 첫 그림과 같은 설명용 값이다. 0.03·0.12는 경계의 움직임을 보이려는 가정이다."
       ariaLabel="positive 점수에서 margin을 뺀 경계로 negative 후보를 거르는 과정"
       scenes={SCENES}
       render={(active) => {

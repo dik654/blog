@@ -25,22 +25,22 @@ const SCENES = [
   {
     label: "보통 CE에서",
     summary: "0.105 vs 1.609 · 약 15배",
-    note: "Focal을 켜기 전에도 −log pt는 정답 probability가 작을수록 큽니다. pt=.9는 0.105, pt=.2는 1.609라 hard 쪽이 이미 약 15배입니다.",
+    note: "Focal을 켜기 전에도 −log pt는 정답 probability가 작을수록 크다. pt=.9는 0.105, pt=.2는 1.609여서 hard 쪽이 이미 약 15배다.",
   },
   {
     label: "부족분을 구함",
     summary: "0.1 vs 0.8 · 8배",
-    note: "1에서 pt를 빼면 model이 아직 정답을 덜 확신하는 정도가 나옵니다. Easy는 0.1, hard는 0.8입니다.",
+    note: "1에서 pt를 빼면 model이 아직 정답을 덜 확신하는 정도가 나온다. Easy는 0.1, hard는 0.8이다.",
   },
   {
     label: "γ=2로 제곱",
     summary: "0.01 vs 0.64 · 64배",
-    note: "작은 값은 제곱하면 훨씬 더 작아집니다. 0.1은 0.01로, 0.8은 0.64로 바뀌어 두 난이도의 차이가 8배에서 64배로 커집니다.",
+    note: "작은 값은 제곱하면 훨씬 더 작아진다. 0.1은 0.01로, 0.8은 0.64로 바뀌어 두 난이도의 차이가 8배에서 64배로 커진다.",
   },
   {
     label: "기본 loss를 곱함",
     summary: "0.00105 vs 1.030 · 약 978배",
-    note: "Factor와 기본 loss를 곱하면 easy example은 0.00105로 거의 사라지고 hard example은 1.030이 남습니다. 보통 CE에서 약 15배였던 차이가 약 978배가 됩니다.",
+    note: "Factor에 기본 loss를 곱하면 easy example은 0.00105로 거의 사라지고 hard example은 1.030이 남는다. 보통 CE에서 약 15배였던 차이가 약 978배로 벌어진다.",
   },
 ] as const;
 
@@ -61,7 +61,7 @@ export default function FocalChainViz() {
     <SceneShell
       eyebrow="Focal loss 계산"
       title="pt=.9와 pt=.2가 focal loss에서 얼마나 벌어지나"
-      description="pt는 정답 class에 model이 준 probability입니다. 같은 γ=2에서 easy(pt=.9)와 hard(pt=.2) 두 example을 한 단계씩 계산합니다. α_t는 1로 두고(가정) log는 자연로그입니다. 막대는 모든 줄이 같은 0~1.7 축이라 줄끼리 길이를 비교할 수 있습니다."
+      description="pt는 정답 class에 model이 준 probability다. 같은 γ=2에서 easy(pt=.9)와 hard(pt=.2) 두 example을 한 단계씩 계산한다. α_t는 1로 두고(가정) log는 자연로그다. 막대는 모든 줄이 같은 0~1.7 축이라 줄끼리 길이를 비교할 수 있다."
       ariaLabel="focal loss의 부족분, 제곱, 기본 loss 곱셈을 easy와 hard example에 차례로 적용"
       scenes={SCENES}
       render={(active) => (

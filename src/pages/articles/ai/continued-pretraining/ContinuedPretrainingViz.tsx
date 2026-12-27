@@ -20,8 +20,8 @@ function TraceScene({ id, labels, notes, children }: TraceSceneProps) {
   return (
     <VizFrame documentFlow
       eyebrow="한 번의 학습 흐름"
-      title="전문 문서가 선택된 체크포인트로 바뀌는 네 단계"
-      description="전문 문서를 넣는 것만으로 끝나지 않습니다. 코퍼스 경계를 고정하고, 토큰을 섞고, 같은 목표로 학습한 뒤 일반 능력 회귀가 작은 체크포인트를 남깁니다."
+      title="전문 문서가 선택된 체크포인트가 되기까지"
+      description="전문 문서를 넣기만 해서는 끝나지 않는다. 코퍼스 경계를 고정하고, 토큰을 섞고, 같은 목표로 학습한 뒤에야 일반 능력 회귀가 작은 체크포인트를 남긴다."
       className="my-8 !block !h-auto !max-h-none !overflow-visible [&>figcaption]:mb-3 [&>figcaption>h3]:mt-1 [&>figcaption>h3]:text-base [&>figcaption>h3]:leading-6 sm:[&>figcaption]:mb-5 sm:[&>figcaption>h3]:mt-2 sm:[&>figcaption>h3]:text-lg sm:[&>figcaption>h3]:leading-7"
       canvasClassName="!h-auto !max-h-none !overflow-visible !px-3 !py-4 sm:!p-7"
     >
@@ -68,17 +68,17 @@ function TraceScene({ id, labels, notes, children }: TraceSceneProps) {
 }
 
 const TRACE_LABELS = [
-  "코퍼스의 출처와 평가 경계를 먼저 고정합니다",
-  "한 배치의 토큰을 전문 문서 8, 일반 문서 2로 섞습니다",
-  "두 문서군에 같은 language-model loss를 계산합니다",
-  "일반 능력 회귀가 예산 안인 체크포인트를 남깁니다",
+  "코퍼스의 출처와 평가 경계부터 고정",
+  "한 배치의 토큰은 전문 문서 8, 일반 문서 2",
+  "두 문서군에 같은 language-model loss",
+  "회귀가 예산 안인 체크포인트만 남긴다",
 ] as const;
 
 const TRACE_NOTES = [
-  "전문 문서와 일반 replay 문서의 source·rights·중복 제거 revision·평가 중복 여부를 manifest에 기록합니다. 입력 경계가 고정되어야 학습 결과를 다시 설명할 수 있습니다.",
-  "설명용 배치 10칸 가운데 8칸은 전문 문서, 2칸은 일반 replay입니다. 8:2는 실제 권장 비율이 아니라 혼합 계산을 보여 주는 가정 [A]입니다.",
-  "전문 문서 평균 loss 2와 일반 replay 평균 loss 3에 각각 0.8과 0.2를 곱합니다. Optimizer가 줄이는 mixed loss는 2.2입니다.",
-  "설명용 10k 체크포인트는 domain +4, general -0.5이고 30k는 +4.2, -5입니다. 허용 회귀가 1이면 10k만 통과합니다.",
+  "전문 문서와 일반 replay 문서의 source·rights·중복 제거 revision·평가 중복 여부를 manifest에 기록한다. 입력 경계가 고정되어야 학습 결과를 다시 설명할 수 있다.",
+  "설명용 배치 10칸 가운데 8칸은 전문 문서, 2칸은 일반 replay다. 8:2는 실제 권장 비율이 아니라 혼합 계산을 보여 주는 가정 [A]다.",
+  "전문 문서 평균 loss 2와 일반 replay 평균 loss 3에 각각 0.8과 0.2를 곱하면, optimizer가 줄이는 mixed loss는 2.2다.",
+  "설명용 10k 체크포인트는 domain +4, general -0.5이고 30k는 +4.2, -5다. 허용 회귀가 1이면 통과하는 것은 10k뿐이다.",
 ] as const;
 
 function StageArrow({ active, label }: { active: boolean; label: string }) {
@@ -156,10 +156,10 @@ export function ContinuedPretrainingTraceViz() {
             <strong>현재 결과</strong>
             <span className="break-keep text-muted-foreground">
               {[
-                "학습에 들어갈 문서와 빠져야 할 평가 파생물을 식별했습니다.",
-                "전문 문서가 이번 배치 노출의 80%를 차지합니다.",
-                "같은 token objective가 model weight를 한 번 업데이트합니다.",
-                "회귀 예산 1 안에서 10k 체크포인트가 release 후보로 남습니다.",
+                "학습에 들어갈 문서와 빠져야 할 평가 파생물이 가려졌다.",
+                "전문 문서가 이번 배치 노출의 80%를 차지한다.",
+                "같은 token objective가 model weight를 한 번 업데이트한다.",
+                "회귀 예산 1 안에서 10k 체크포인트가 release 후보로 남는다.",
               ][active]}
             </span>
           </div>
@@ -175,8 +175,8 @@ export function CorpusMixtureViz() {
   return (
     <VizFrame documentFlow
       eyebrow="토큰 혼합"
-      title="열 칸을 세면 λ=0.8의 뜻이 보입니다"
-      description="전문 문서와 일반 replay가 한 배치에서 차지하는 노출 비중을 먼저 보고, 같은 비율을 loss에 적용합니다."
+      title="열 칸을 세면 보이는 λ=0.8의 뜻"
+      description="전문 문서와 일반 replay가 한 배치에서 차지하는 노출 비중을 먼저 보고, 같은 비율을 loss에 적용한다."
       className="my-8 !block !h-auto !max-h-none !overflow-visible"
       canvasClassName="!h-auto !max-h-none !overflow-visible !px-3 !py-5 sm:!p-7"
     >
@@ -212,7 +212,7 @@ export function CorpusMixtureViz() {
           </div>
         </div>
         <p className="mt-4 border-l border-primary/45 pl-3 text-xs leading-6 text-muted-foreground">
-          왼쪽부터 열 칸을 세면 전문 문서가 8칸, 일반 replay가 2칸입니다. 이 비율은 입력 노출을 설명하며, 일반 능력 보존은 별도 평가로 확인해야 합니다.
+          왼쪽부터 열 칸을 세면 전문 문서가 8칸, 일반 replay가 2칸이다. 이 비율이 설명하는 것은 입력 노출까지이고, 일반 능력 보존은 별도 평가로 확인해야 한다.
         </p>
       </div>
     </VizFrame>
@@ -225,8 +225,8 @@ export function PerplexityChoiceViz() {
   return (
     <VizFrame documentFlow
       eyebrow="Perplexity 계산"
-      title="관측한 네 token에 모두 0.25를 줬다면 PPL은 4입니다"
-      description="같은 tokenizer와 채점 위치에서 관측 token의 확률을 log cost로 바꾸고 평균한 뒤 다시 지수로 되돌립니다."
+      title="관측한 네 token에 모두 0.25를 줬다면 PPL은 4"
+      description="같은 tokenizer와 채점 위치에서 관측 token의 확률을 log cost로 바꾸고 평균한 뒤 다시 지수로 되돌린다."
       className="my-8 !block !h-auto !max-h-none !overflow-visible"
       canvasClassName="!h-auto !max-h-none !overflow-visible !px-3 !py-5 sm:!p-7"
     >
@@ -258,7 +258,7 @@ export function PerplexityChoiceViz() {
           </div>
         </div>
         <p className="mt-4 border-l border-primary/45 pl-3 text-xs leading-6 text-muted-foreground">
-          이 네 token은 계산을 보여 주기 위한 가정 [A]입니다. Tokenizer·context·stride·loss mask가 달라지면 같은 문장도 다른 단위로 채점되므로 PPL 숫자를 바로 비교할 수 없습니다.
+          이 네 token은 계산을 보여 주기 위한 가정 [A]다. Tokenizer·context·stride·loss mask가 달라지면 같은 문장도 다른 단위로 채점되므로 PPL 숫자를 바로 비교할 수 없다.
         </p>
       </div>
     </VizFrame>
@@ -274,8 +274,8 @@ export function CheckpointFrontierViz() {
   return (
     <VizFrame documentFlow
       eyebrow="Checkpoint 선택"
-      title="마지막 checkpoint보다 회귀 예산 안의 checkpoint를 남깁니다"
-      description="두 checkpoint의 domain gain은 비슷하지만 general forgetting은 열 배 차이 납니다. 허용 회귀 1을 먼저 적용합니다."
+      title="남길 것은 마지막이 아니라 회귀 예산 안의 checkpoint"
+      description="두 checkpoint의 domain gain은 비슷한데 general forgetting은 열 배나 차이 난다. 먼저 적용하는 것은 허용 회귀 1이다."
       className="my-8 !block !h-auto !max-h-none !overflow-visible"
       canvasClassName="!h-auto !max-h-none !overflow-visible !px-3 !py-5 sm:!p-7"
     >
@@ -300,7 +300,7 @@ export function CheckpointFrontierViz() {
                     style={{ width: checkpoint.width }}
                   />
                 </div>
-                <p className="mt-1 text-[10px] leading-4 text-muted-foreground">세로선이 허용 회귀 1입니다.</p>
+                <p className="mt-1 text-[10px] leading-4 text-muted-foreground">세로선이 허용 회귀 1이다.</p>
               </div>
               <span className={`w-fit border px-2 py-1 text-[10px] font-bold ${checkpoint.pass ? "border-primary/55 text-primary" : "border-destructive/55 text-destructive"}`}>
                 {checkpoint.pass ? "선택" : "탈락"}
@@ -309,7 +309,7 @@ export function CheckpointFrontierViz() {
           ))}
         </div>
         <p className="mt-4 border-l border-primary/45 pl-3 text-xs leading-6 text-muted-foreground">
-          30k는 domain gain이 0.2 더 크지만 general forgetting이 허용 회귀 1을 넘습니다. 그래서 설명용 release 후보는 10k입니다.
+          30k는 domain gain이 0.2 더 크지만 general forgetting이 허용 회귀 1을 넘는다. 설명용 release 후보가 10k인 이유다.
         </p>
       </div>
     </VizFrame>

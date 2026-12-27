@@ -6,10 +6,10 @@ import WideSvgViewport from "@/components/viz/WideSvgViewport";
 /** 본문 대응: Evaluation.tsx — 정답 정의와 근거 누출 */
 const SCENES = ["시각적 근접", "과제 기준 정답", "근거 누출", "분할을 고친 뒤"] as const;
 const NOTES = [
-  "색이 비슷한 사진이 먼저 올라옵니다. 사람 눈에는 가깝습니다.",
-  "과제가 '같은 제품의 다른 각도'라면 색만 닮은 사진은 오답입니다.",
-  "같은 촬영 세션을 질의와 정답으로 나누면 배경으로 맞혀도 점수가 오릅니다.",
-  "세션이 겹치지 않게 나누면 점수는 내려가지만 실제 사용과 맞아집니다.",
+  "색이 비슷한 사진이 먼저 올라온다. 사람 눈에는 가깝다.",
+  "과제가 '같은 제품의 다른 각도'라면 색만 닮은 사진은 오답이다.",
+  "같은 촬영 세션을 질의와 정답으로 나누면 배경으로 맞혀도 점수가 오른다.",
+  "세션이 겹치지 않게 나누면 점수는 내려가지만 실제 사용과 맞아진다.",
 ] as const;
 
 const HIT = "#10b981";
@@ -29,9 +29,9 @@ export default function EvaluationViz() {
   return (
     <VizFrame
       eyebrow="평가"
-      title="정답 정의가 점수의 의미를 정합니다"
-      description="한 질의의 상위 4개 결과를 과제 기준으로 다시 채점해 봅니다."
-      note="결과 구성은 흔한 실패 유형을 보여 주기 위한 예시입니다."
+      title="정답 정의가 점수의 의미를 정한다"
+      description="한 질의의 상위 4개 결과를 과제 기준으로 다시 채점해 본다."
+      note="결과 구성은 흔한 실패 유형을 보여 주기 위한 예시다."
     >
       <div
         id={scenes.playbackId}
@@ -76,10 +76,10 @@ export default function EvaluationViz() {
               );
             })}
             <text x={128} y={190} fontSize={9} fontWeight={700} fill={step === 3 ? HIT : step === 2 ? LEAK : MUTED}>
-              {step === 0 && "순위만 보면 잘 동작하는 것처럼 보입니다"}
-              {step === 1 && "과제 기준으로 채점하면 2번이 오답입니다"}
-              {step === 2 && "3번은 배경으로 맞힌 것이라 점수가 부풀려집니다"}
-              {step === 3 && "세션 분할 후 점수는 낮지만 실제 사용과 맞습니다"}
+              {step === 0 && "순위만 보면 잘 동작하는 것처럼 보인다"}
+              {step === 1 && "과제 기준으로 채점하면 2번이 오답이다"}
+              {step === 2 && "3번은 배경으로 맞힌 것이라 점수가 부풀려진다"}
+              {step === 3 && "세션 분할 후 점수는 낮지만 실제 사용과 맞는다"}
             </text>
           </svg>
           </WideSvgViewport>

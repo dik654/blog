@@ -51,27 +51,27 @@ const SCENES = [
   {
     label: "원래 box의 네 corner",
     summary: "(60,20)–(100,60)",
-    note: "개요의 box입니다. 돌리지 않은 box는 왼쪽 위와 오른쪽 아래 두 점만으로도 다시 그릴 수 있습니다.",
+    note: "개요에 나온 box다. 돌리지 않은 box는 왼쪽 위와 오른쪽 아래 두 점만 있어도 다시 그릴 수 있다.",
   },
   {
     label: "대각선 두 점만 옮기면",
     summary: "bbox 폭 0 · 틀림",
-    note: "45°로 돌리면(가정) 두 점이 모두 x=80에 놓여 감싸는 box의 폭이 0입니다. 회색 실선 마름모가 실제 object이고 폭이 있습니다. 회색 점선은 돌리기 전 box입니다.",
+    note: "45°로 돌리면(가정) 두 점이 모두 x=80에 놓여, 감싸는 box의 폭이 0이 된다. 회색 실선 마름모인 실제 object에는 폭이 있다. 회색 점선은 돌리기 전 box다.",
   },
   {
     label: "네 corner를 옮긴 뒤 bbox",
     summary: "bbox 56.6 × 56.6",
-    note: "네 점을 같은 회전으로 옮기고 x·y의 min·max를 잡습니다. bbox는 점을 모두 감싸는 가장 작은 축 정렬 사각형입니다.",
+    note: "네 점을 같은 회전으로 옮긴 뒤 x·y의 min·max를 잡는다. bbox는 점을 모두 감싸는 가장 작은 축 정렬 사각형이다.",
   },
   {
     label: "Canvas로 clip",
     summary: `${(VIS_W).toFixed(1)} ÷ ${(BX1 - BX0).toFixed(1)} ≈ ${RATIO.toFixed(2)} → 유지`,
-    note: "x=100 밖은 잘리고 세로는 다 남습니다. 남은 폭 100−51.7=48.3을 폭 56.6으로 나누면 keep threshold 0.6을 넘습니다.",
+    note: "x=100 밖은 잘리고 세로는 그대로 남는다. 남은 폭 100−51.7=48.3을 폭 56.6으로 나누면 keep threshold 0.6을 넘는다.",
   },
   {
     label: "오른쪽 20px 이동 사례",
     summary: "20 ÷ 40 = 0.50 → 유지 안 함",
-    note: "개요의 box (80,20)–(120,60)은 x=80–100만 남아 0.5입니다. Threshold 0.6에 못 미쳐 유지하지 않습니다.",
+    note: "개요의 box (80,20)–(120,60)은 x=80–100만 남아 0.5다. Threshold 0.6에 못 미쳐 남기지 않는다.",
   },
 ] as const;
 
@@ -81,8 +81,8 @@ export default function BoxCornerVisibilityViz() {
   return (
     <SceneShell
       eyebrow="네 corner → bbox → clip"
-      title="회전한 box는 두 점이 아니라 네 점에서 다시 만듭니다"
-      description="파란 점이 box corner, 바깥 회색 테두리가 100×80 canvas입니다. 회전 각도 45°와 회전 중심(box 중심)은 그림을 위한 가정이고, keep threshold 0.6은 개요의 질문에서 가져왔습니다."
+      title="회전한 box는 두 점이 아니라 네 점에서 다시 만든다"
+      description="파란 점이 box corner이고 바깥 회색 테두리가 100×80 canvas다. 회전 각도 45°와 회전 중심(box 중심)은 그림을 위한 가정이며, keep threshold 0.6은 개요의 질문에서 가져왔다."
       ariaLabel="box corner를 회전해 bbox를 만들고 canvas로 잘라 visible ratio를 구하는 다섯 장면"
       scenes={SCENES}
       render={(active) => {

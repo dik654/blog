@@ -24,17 +24,17 @@ const DRIFTED: readonly Row[] = RERANK_ORDER.map((from, index) => ({
 const RECORDS: readonly Row[] = RERANK_ORDER.map((from) => ({ text: FRAGMENTS[from].text, source: FRAGMENTS[from].source, ok: true }));
 
 const SCENES = [
-  { label: "복사 직후", summary: "texts[i] ↔ urls[i]", rows: ALIGNED, note: "Chunk text를 texts 배열에, source URL을 urls 배열에 따로 담았습니다. 지금은 같은 번호끼리 짝이 맞지만, 그 짝을 묶어 두는 것은 배열 번호뿐입니다." },
-  { label: "text만 재정렬", summary: "3칸 중 3칸 어긋남", rows: DRIFTED, note: "Reranker가 texts만 다시 정렬하고 urls는 그대로 두었다고 해 봅니다. 0번 칸의 v7 문장이 v6 주소로 인용됩니다. Dedup이 한쪽 배열에서만 칸을 지우거나 serialization이 한쪽 순서만 바꿔도 같은 방식으로 대응이 깨질 수 있습니다." },
-  { label: "한 record로 이동", summary: "id·text·source가 함께", rows: RECORDS, note: "Fragment ID와 text와 source receipt를 한 record로 묶으면 reranking으로 순서가 바뀌어도 세 값이 함께 움직입니다. Citation은 그 record의 source와 revision에서 바로 만듭니다." },
+  { label: "복사 직후", summary: "texts[i] ↔ urls[i]", rows: ALIGNED, note: "Chunk text는 texts 배열에, source URL은 urls 배열에 따로 담았다. 지금은 같은 번호끼리 짝이 맞지만 그 짝을 묶어 두는 것은 배열 번호뿐이다." },
+  { label: "text만 재정렬", summary: "3칸 중 3칸 어긋남", rows: DRIFTED, note: "Reranker가 texts만 다시 정렬하고 urls는 그대로 두었다고 해 보자. 0번 칸의 v7 문장이 v6 주소로 인용된다. Dedup이 한쪽 배열에서만 칸을 지우거나 serialization이 한쪽 순서만 바꿔도 같은 식으로 대응이 깨질 수 있다." },
+  { label: "한 record로 이동", summary: "id·text·source가 함께", rows: RECORDS, note: "Fragment ID, text, source receipt를 한 record로 묶어 두면 reranking으로 순서가 바뀌어도 세 값이 함께 움직인다. Citation은 그 record의 source와 revision에서 바로 만든다." },
 ] as const;
 
 export default function ParallelArrayDriftViz() {
   return (
     <SceneShell
       eyebrow="Text와 source를 따로 두면"
-      title="배열 번호로만 묶인 출처는 순서가 바뀌면 어긋날 수 있습니다"
-      description="한 줄이 context에 들어갈 fragment 하나입니다. Fragment 셋과 reranker가 고른 순서는 설명을 위한 가정입니다."
+      title="배열 번호로만 묶은 출처는 순서가 바뀌면 어긋날 수 있다"
+      description="한 줄이 context에 들어갈 fragment 하나다. Fragment 셋과 reranker가 고른 순서는 설명을 위한 가정이다."
       ariaLabel="text 배열과 URL 배열을 따로 둘 때 재정렬 후 출처가 어긋나는 과정과 한 record로 묶을 때의 비교"
       scenes={SCENES}
       render={(active) => {

@@ -265,10 +265,10 @@ export function AdaptiveSearchViz() {
     "병렬·실패 history 보존",
   ] as const;
   const notes = [
-    "처음에는 넓게 관측해 search space의 어느 구간이 유망한지 증거를 만듭니다.",
-    "TPE는 score quantile로 good과 other 집합을 나누지만, 이 경계는 인과적 진실이 아닙니다.",
-    "Good density는 높고 other density는 낮은 곳을 다음 후보로 선호합니다.",
-    "PENDING·PRUNED·FAIL을 지우면 sampler가 실제로 본 공간과 제안 시점을 재구성할 수 없습니다.",
+    "처음에는 넓게 관측해 search space의 어느 구간이 유망한지 증거를 만든다.",
+    "TPE는 score quantile로 good과 other 집합을 나누지만 이 경계가 인과적 진실은 아니다.",
+    "Good density는 높고 other density는 낮은 곳을 다음 후보로 선호한다.",
+    "PENDING·PRUNED·FAIL을 지우면 sampler가 실제로 본 공간과 제안 시점을 되살릴 수 없다.",
   ] as const;
   const points = [
     [52, 112],
@@ -286,7 +286,7 @@ export function AdaptiveSearchViz() {
     <Scene
       id="adaptive-search-viz"
       title="관측 history가 다음 trial로 바뀌는 과정"
-      description="산점도와 두 density를 이용해 적응형 제안의 직관을 봅니다."
+      description="산점도와 두 density로 보는 적응형 제안의 직관."
       labels={labels}
       notes={notes}
     >
@@ -553,10 +553,10 @@ export function MultiFidelityViz() {
     "Finalist를 full budget 재실행",
   ] as const;
   const notes = [
-    "Epoch 수가 아니라 optimizer update·processed token처럼 configuration 사이에서 비교 가능한 좌표를 정합니다.",
-    "첫 rung은 많은 후보를 싼 비용으로 관측하는 예선입니다.",
-    "Successive halving은 각 rung에서 살아남은 후보 수를 줄이고 후보당 resource를 늘립니다.",
-    "Pruning이 고른 후보는 pruning을 끄고 full budget·여러 seed로 다시 실행해 slow-starter 편향을 확인합니다.",
+    "Epoch 수가 아니라 optimizer update·processed token처럼 configuration끼리 견줄 수 있는 좌표를 정한다.",
+    "첫 rung은 많은 후보를 싼 비용으로 관측하는 예선이다.",
+    "Successive halving은 rung마다 살아남는 후보 수를 줄이고 후보당 resource를 늘린다.",
+    "Pruning이 고른 후보는 pruning을 끄고 full budget·여러 seed로 다시 실행해 slow-starter 편향을 확인한다.",
   ] as const;
   const rows = [
     { y: 48, end: 1, color: muted },
@@ -570,7 +570,7 @@ export function MultiFidelityViz() {
     <Scene
       id="multi-fidelity-viz"
       title="후보 수를 줄이며 자원을 깊게 배분하기"
-      description="같은 rung에서 비교하고 survivor만 다음 budget으로 보냅니다."
+      description="같은 rung에서 견주고 survivor만 다음 budget으로 보낸다."
       labels={labels}
       notes={notes}
     >
@@ -650,10 +650,10 @@ export function ParetoSelectionViz() {
     "반복 측정 뒤 한 후보 승인",
   ] as const;
   const notes = [
-    "Memory·latency·safety 한도를 넘는 후보는 score가 좋아도 선택 집합에 들어오지 않습니다.",
-    "다른 후보보다 quality·latency·memory가 모두 나쁜 후보는 별도 trade-off를 제공하지 않습니다.",
-    "Frontier는 하나의 우승자가 아니라 서로 다른 장점을 가진 후보들의 경계입니다.",
-    "Noise tolerance·여러 seed·outer data를 통과한 뒤 SLA와 비용을 책임지는 사람이 최종 configuration을 고릅니다.",
+    "Memory·latency·safety 한도를 넘는 후보는 score가 좋아도 선택 집합에 들어오지 못한다.",
+    "다른 후보보다 quality·latency·memory가 모두 나쁜 후보는 따로 내놓을 trade-off가 없다.",
+    "Frontier는 우승자 하나가 아니라 서로 다른 장점을 가진 후보들의 경계다.",
+    "Noise tolerance·여러 seed·outer data를 통과한 뒤에 SLA와 비용을 책임지는 사람이 최종 configuration을 고른다.",
   ] as const;
   const points = [
     { x: 88, y: 62, id: "A" },
@@ -668,7 +668,7 @@ export function ParetoSelectionViz() {
     <Scene
       id="pareto-selection-viz"
       title="여러 목적에서 선택 가능한 경계 찾기"
-      description="Constraint→dominance→frontier→approval 순서로 후보를 줄입니다."
+      description="Constraint→dominance→frontier→approval 순서로 후보를 줄인다."
       labels={labels}
       notes={notes}
     >

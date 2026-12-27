@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortExplainerSpec, ShortNode, ShortScene } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 장 흐름(4권 1부 6장). 1부 그림의 6장 칸 확대다: zoom.origin이 그 상자 가운데(222, 247)다.
@@ -30,7 +31,7 @@ export const SEARCH_ENSEMBLE_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-search-ens",
   tag: "6장 탐색·앙상블",
   question: "무엇을 골라 합치나?",
-  scenes: [
+  scenes: ([
     {
       label: "한 행",
       title: "학습이 돌면 설정과 모델을 여럿 비교한다",
@@ -67,5 +68,5 @@ export const SEARCH_ENSEMBLE_FLOW_SHORT: ShortExplainerSpec = {
       narration: "한 행의 오차 +0.6과 −0.5를 평균하면 +0.05가 된다. 모델 합치기를 해도 +0.8과 +0.7인 행은 +0.75가 남는다.",
       mentions: ["모델 합치기"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("search-ensemble")),
 };

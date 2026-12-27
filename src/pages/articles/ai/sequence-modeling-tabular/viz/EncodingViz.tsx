@@ -10,7 +10,7 @@ export default function EncodingViz() {
     <figure data-viz className="overflow-hidden rounded-xl border border-border bg-background">
       <figcaption className="border-b border-border px-4 py-4 sm:px-6">
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-cyan-700 dark:text-cyan-300">Event-token trace</p>
-        <h3 className="mt-1 text-base font-semibold sm:text-lg">서로 다른 네 신호가 같은 width의 token 한 개로 모입니다</h3>
+        <h3 className="mt-1 text-base font-semibold sm:text-lg">서로 다른 네 신호가 같은 width의 token 한 개로 모인다</h3>
       </figcaption>
       <div className="px-4 py-5 sm:px-6">
         <div className="divide-y divide-border border-y border-border">

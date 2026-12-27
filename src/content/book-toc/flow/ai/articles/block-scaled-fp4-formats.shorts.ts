@@ -6,7 +6,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 글 머리 큰 그림: ai/block-scaled-fp4-formats. 장 그림(model compression)의 "4비트 블록" 칸을 확대한 그림이다.
  * 구체물은 27B 모델을 24GB 카드에 넣는 일과 네 값 블록 (0.02, 0.11, −0.30, 0.07)이다. 모두 글의 설명용 가정이다.
  */
-const ZOOM = { path: ["줄이고 짜기", "모델 경량화", "4비트 블록"], origin: { x: 66, y: 99 } } as const;
+const ZOOM = { path: ["줄이고 짜기", "모델 경량화", "4비트 블록"], origin: { x: 222, y: 138 } } as const;
 type Tone = ShortNode["tone"];
 const W = (role: string, tone: Tone = "muted"): ShortNode => ({ id: "w", label: "가중치", role, x: C[0], y: R[0], tone });
 const n = (id: string, label: string, role: string, x: number, y: number, tone: Tone = "accent"): ShortNode => ({ id, label, role, x, y, tone });

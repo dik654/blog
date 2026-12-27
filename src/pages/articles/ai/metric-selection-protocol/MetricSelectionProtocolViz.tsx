@@ -9,28 +9,28 @@ import VizFrame from "@/components/viz/VizFrame";
 const scenes = [
   {
     code: "학습",
-    title: "학습 자료로 가중치를 바꾸고 학습 산출물 세 개를 남깁니다",
-    note: "설명용 가정입니다. train-v12에서 C17·C24·C29의 학습 손실은 0.38·0.31·0.28이지만, 이 숫자만으로 출시 정책을 정하지 않습니다.",
+    title: "학습 자료로 가중치를 바꿔 학습 산출물 세 개",
+    note: "설명용 가정이다. train-v12에서 C17·C24·C29의 학습 손실은 0.38·0.31·0.28이지만 이 숫자만으로 출시 정책을 정하지는 않는다.",
   },
   {
     code: "측정",
-    title: "검증 자료에서 네 정책 후보를 같은 조건으로 측정합니다",
-    note: "policy-grid-v4는 P17=C17·0.62·단일 실행, P24-H=C24·0.71·단일 실행, P24-L=C24·0.60·단일 실행, P29=C29·0.58·3회 평균으로 미리 고정합니다. 비용은 각각 38·31·42·35입니다.",
+    title: "검증 자료에서 같은 조건으로 재는 네 정책",
+    note: "policy-grid-v4는 P17=C17·0.62·단일 실행, P24-H=C24·0.71·단일 실행, P24-L=C24·0.60·단일 실행, P29=C29·0.58·3회 평균으로 미리 고정한다. 비용은 차례로 38·31·42·35다.",
   },
   {
     code: "선택",
-    title: "필수 기준을 통과한 정책 중 비용이 가장 낮은 P17을 고릅니다",
-    note: "P17은 recall 0.86·p95 92ms, P24-H는 0.74·91ms, P24-L은 0.81·91ms, P29는 0.83·121ms입니다. P17과 P24-L만 통과하고 비용 38인 P17을 고릅니다.",
+    title: "필수 기준을 통과한 정책 중 비용이 가장 낮은 P17",
+    note: "P17은 recall 0.86·p95 92ms, P24-H는 0.74·91ms, P24-L은 0.81·91ms, P29는 0.83·121ms다. 통과하는 것은 P17과 P24-L뿐이고 비용 38인 P17을 고른다.",
   },
   {
     code: "고정",
-    title: "선택 결과와 승인 규칙을 출시 결정 기록에 고정합니다",
-    note: "release-27에는 policy-grid-v4, P17·C17 식별값, 행동 기준 0.62, 단일 실행, 자료 버전과 최소 표본을 기록합니다. 최종 승인은 비용 상한≤45, recall 하한≥0.80, p95 상한≤100ms로 미리 고정합니다.",
+    title: "선택 결과와 승인 규칙은 출시 결정 기록에 고정",
+    note: "release-27에는 policy-grid-v4, P17·C17 식별값, 행동 기준 0.62, 단일 실행, 자료 버전과 최소 표본을 기록한다. 최종 승인은 비용 상한≤45, recall 하한≥0.80, p95 상한≤100ms로 미리 고정한다.",
   },
   {
     code: "승인",
-    title: "독립 최종 자료로 고정한 정책을 승인하거나 거절합니다",
-    note: "outer-v3에서 P17의 비용은 41(95% 상한 42.2≤45), 최저 집단 recall은 0.82(95% 하한 0.809≥0.80), p95는 96ms(95% 상한 99≤100ms)입니다. 최소 표본이 부족하면 보류하고, 거절 뒤에는 outer-v3를 재사용하지 않습니다.",
+    title: "고정한 정책을 독립 최종 자료로 승인 또는 거절",
+    note: "outer-v3에서 P17의 비용은 41(95% 상한 42.2≤45), 최저 집단 recall은 0.82(95% 하한 0.809≥0.80), p95는 96ms(95% 상한 99≤100ms)다. 최소 표본이 부족하면 보류하고, 거절한 뒤에는 outer-v3를 다시 쓰지 않는다.",
   },
 ] as const;
 
@@ -178,7 +178,7 @@ function SceneBody({ active }: { active: number }) {
         </div>
         <CandidateTable mode="loss" />
         <p className="mt-3 break-keep text-xs font-bold leading-5 text-primary">
-          손실 감소는 후보 생성의 기록이지 출시 승인표가 아닙니다.
+          손실 감소는 후보를 만든 기록일 뿐 출시 승인표가 아니다.
         </p>
       </div>
     );
@@ -273,7 +273,7 @@ function SceneBody({ active }: { active: number }) {
           표본 조건 충족 · 전체 20만 건 · 4만 건씩 5회 실행 · 집단별 positive 5천 건 이상
         </strong>
         <p className="mt-1 break-keep text-[10px] leading-4 text-muted-foreground sm:text-xs sm:leading-5">
-          못 채우면 보류합니다. 결과를 보고 값을 바꾸거나 거절 뒤 outer-v3를 다시 쓰지 않습니다.
+          못 채우면 보류한다. 결과를 보고 값을 바꾸거나 거절 뒤 outer-v3를 다시 쓰지 않는다.
         </p>
       </div>
     </div>
@@ -321,7 +321,7 @@ export default function MetricSelectionProtocolViz() {
     <VizFrame
       eyebrow="출시 후보 한 건"
       title="학습한 후보가 출시 승인을 받기까지"
-      description="release-27이 학습, 측정, 선택, 고정, 독립 최종 승인을 지나는 순서를 추적합니다. 자료 이름과 수치는 설명용 가정입니다."
+      description="release-27이 학습, 측정, 선택, 고정, 독립 최종 승인을 지나는 순서를 따라간다. 자료 이름과 수치는 설명용 가정이다."
       className="my-8"
       canvasClassName="p-0 sm:p-0"
     >

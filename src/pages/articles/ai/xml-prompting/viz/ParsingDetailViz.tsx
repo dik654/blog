@@ -10,8 +10,8 @@ export default function ParsingDetailViz() {
   return (
     <VizFrame
       eyebrow="Validity levels"
-      title="파싱 성공·schema 통과·의미가 맞음은 서로 다른 판정입니다"
-      description="production parser는 가장 앞의 문법 검사만 담당하고, 이후 단계는 별도 schema와 domain logic이 맡습니다."
+      title="파싱 성공·schema 통과·의미가 맞음은 서로 다른 판정이다"
+      description="production parser는 가장 앞의 문법 검사만 맡고, 이후 단계는 별도의 schema와 domain logic이 맡는다."
     >
       <div className="grid gap-7 md:grid-cols-3">
         {levels.map(([level, checks, limit], index) => (

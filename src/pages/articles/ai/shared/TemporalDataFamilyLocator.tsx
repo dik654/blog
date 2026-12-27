@@ -3,27 +3,27 @@ import { Link } from "react-router-dom";
 const STEPS = [
   {
     label: "질문 경계",
-    detail: "entity·cutoff·horizon으로 예측 한 건을 고정합니다.",
+    detail: "entity·cutoff·horizon으로 예측 한 건을 고정한다.",
     href: "/cs/ai/time-features#overview",
   },
   {
     label: "과거 선택",
-    detail: "cutoff까지 도착한 같은 entity의 기록만 고릅니다.",
+    detail: "cutoff까지 도착한 같은 entity의 기록만 고른다.",
     href: "/cs/ai/time-features#lag",
   },
   {
     label: "구간 요약",
-    detail: "lag·window·주기 좌표로 고정 길이 표를 만듭니다.",
+    detail: "lag·window·주기 좌표로 고정 길이 표를 만든다.",
     href: "/cs/ai/time-features#rolling",
   },
   {
     label: "순서 보존",
-    detail: "사건의 종류·순번·간격을 token sequence로 남깁니다.",
+    detail: "사건의 종류·순번·간격을 token sequence로 남긴다.",
     href: "/cs/ai/sequence-modeling-tabular#encoding",
   },
   {
     label: "표현 선택",
-    detail: "flat 기준선과 sequence model을 같은 조건에서 비교합니다.",
+    detail: "flat 기준선과 sequence model을 같은 조건에서 비교한다.",
     href: "/cs/ai/sequence-modeling-tabular#aggregation",
   },
 ] as const;
@@ -32,16 +32,16 @@ export type TemporalDataFamilyArticle = "features" | "sequence";
 
 const QUESTIONS: Record<TemporalDataFamilyArticle, string> = {
   features:
-    "8월 1일 자정에 다음 7일 매출을 예측할 때, 그 시점에 실제로 알 수 있던 과거를 어떻게 한 행으로 만듭니까?",
+    "8월 1일 자정에 다음 7일 매출을 예측할 때, 그 시점에 실제로 알 수 있던 과거를 어떻게 한 행으로 만들까?",
   sequence:
-    "같은 사건 수를 가진 두 사용자의 순서가 다를 때, cutoff 이전 기록을 어떤 입력으로 보존하고 어느 모델까지 쓸지 어떻게 판단합니까?",
+    "같은 사건 수를 가진 두 사용자의 순서가 다를 때, cutoff 이전 기록을 어떤 입력으로 보존하고 어느 모델까지 쓸지 어떻게 판단할까?",
 };
 
 const FINDINGS: Record<TemporalDataFamilyArticle, string> = {
   features:
-    "시간 특성의 출발점은 날짜 열이 아니라 entity·cutoff·horizon입니다. event time이 과거여도 cutoff 뒤에 도착한 기록은 제외하고, lag·window·주기 좌표의 양끝 규칙까지 고정해야 학습과 서빙에서 같은 행을 재현할 수 있습니다.",
+    "시간 특성의 출발점은 날짜 열이 아니라 entity·cutoff·horizon이다. event time이 과거여도 cutoff 뒤에 도착한 기록은 제외하고, lag·window·주기 좌표의 양끝 규칙까지 고정해야 학습과 서빙에서 같은 행을 재현할 수 있다.",
   sequence:
-    "사건 시퀀스는 cutoff까지 도착한 기록을 안정적으로 정렬한 ordered view입니다. count·recency·전이처럼 무엇을 버리는지 아는 기준선을 먼저 두고, 긴 순서가 같은 분리 조건에서 이득을 낼 때만 token·mask·attention 비용을 추가합니다.",
+    "사건 시퀀스는 cutoff까지 도착한 기록을 안정적으로 정렬한 ordered view다. count·recency·전이처럼 무엇을 버리는지 아는 기준선을 먼저 두고, 긴 순서가 같은 분리 조건에서 이득을 낼 때만 token·mask·attention 비용을 추가한다.",
 };
 
 export function TemporalDataFamilyLocator({

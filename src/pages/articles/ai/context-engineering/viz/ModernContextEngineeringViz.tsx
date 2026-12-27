@@ -193,13 +193,13 @@ export function ProvenanceFreshnessViz() {
   const mobile = useMobileDiagram();
   const labels = ["v7 fragment", "URI·revision", "8월 15일·HR ACL", "v7 선택·v6 제외"];
   const notes = [
-    "휴가 문장과 policy://leave/section-4@v7 receipt를 한 record로 전달합니다.",
-    "같은 leave policy라도 v6와 v7의 revision·digest가 다르면 서로 다른 entity입니다.",
-    "2026-08-15가 validity 안에 있고 tenant A HR reader에게 허용된 fragment만 남깁니다.",
-    "Similarity .92인 stale v6보다 similarity .81인 canonical v7을 선택합니다.",
+    "휴가 문장과 policy://leave/section-4@v7 receipt를 한 record로 넘긴다.",
+    "같은 leave policy라도 revision·digest가 다른 v6와 v7은 서로 다른 entity다.",
+    "2026-08-15에 유효하고 tenant A HR reader에게 허용된 fragment만 남긴다.",
+    "Similarity .92인 stale v6 대신 similarity .81인 canonical v7을 고른다.",
   ];
   return (
-    <SceneFrame id="provenance-freshness-viz" eyebrow="2026-08-15 · TENANT A" title="Similarity가 더 높은 v6를 제외하고 현재 정본 v7을 고릅니다" description="Text→identity→validity·ACL→canonical revision을 한 receipt로 추적합니다." labels={labels} notes={notes}>
+    <SceneFrame id="provenance-freshness-viz" eyebrow="2026-08-15 · TENANT A" title="Similarity가 더 높은 v6를 빼고 현재 정본 v7을 고른다" description="Text→identity→validity·ACL→canonical revision을 한 receipt로 추적합니다." labels={labels} notes={notes}>
       {(active) => (
         <svg viewBox={mobile ? ["25 25 355 260", "25 25 355 260", "25 25 355 260", "385 45 315 220"][active] : "0 0 720 310"} role="img" aria-label={labels[active]} className={mobile ? "block aspect-[355/260] h-auto w-full" : "block h-auto w-full"}>
           <g opacity={active <= 2 ? 1 : 0.55}>

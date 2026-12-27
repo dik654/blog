@@ -64,11 +64,11 @@ function fmt(value: number) {
 }
 
 const SCENES = [
-  { label: "원래 분할 · C-A", summary: "0.5 − 0.390625 = +0.109375", note: "C-A 안쪽 edge는 4개 중 2개라 안쪽 비율은 0.5입니다. C-A node의 degree 합은 3+1+1=5이므로, 같은 degree로 edge를 무작위로 이을 때 기대되는 비율은 (5/8)²=0.390625입니다. 실제가 기대보다 0.109375 높습니다." },
-  { label: "원래 분할 · C-B", summary: "Q = 0.109375 × 2 = 0.21875", note: "C-B는 안쪽 edge 1개로 0.25, degree 합 2+1=3으로 기대 0.140625입니다. 차이 0.109375를 C-A의 값과 더하면 본문의 Q=0.21875가 나옵니다." },
-  { label: "E401 이동 · 큰 묶음", summary: "0.75 − 0.765625 = −0.015625", note: "E401을 C-A로 옮기면 안쪽 edge는 3개로 늘어 0.75가 됩니다. 하지만 degree 합도 5+2=7로 커져 기대 비율이 (7/8)²=0.765625로 더 빨리 오릅니다. 안쪽 edge를 하나 더 얻고도 차이는 음수입니다." },
-  { label: "E401 이동 · 모바일 앱", summary: "Q = −0.015625 × 2 = −0.03125", note: "혼자 남은 모바일 앱은 안쪽 edge가 0개라 안쪽 비율이 0이고, 기대 비율 (1/8)²=0.015625만 빠집니다. 두 차이를 더하면 Q=−0.03125입니다." },
-  { label: "두 분할 비교", summary: "0.21875 > −0.03125", note: "두 분할 모두 같은 4개 edge와 degree 8을 나눠 가질 뿐입니다. U-42 ─ E401(reported) edge 하나만 경계에 둔 원래 분할이 이 작은 예에서는 점수가 높습니다. Q는 같은 graph 안의 분할끼리 비교하는 값이며 절대 합격선이 아닙니다." },
+  { label: "원래 분할 · C-A", summary: "0.5 − 0.390625 = +0.109375", note: "C-A 안쪽 edge는 4개 중 2개라 안쪽 비율이 0.5다. C-A node의 degree 합은 3+1+1=5이니, 같은 degree로 edge를 무작위로 이을 때 기대 비율은 (5/8)²=0.390625다. 실제가 기대보다 0.109375 높다." },
+  { label: "원래 분할 · C-B", summary: "Q = 0.109375 × 2 = 0.21875", note: "C-B는 안쪽 edge 1개로 0.25, degree 합 2+1=3으로 기대 0.140625다. 차이 0.109375를 C-A의 값과 더하면 본문의 Q=0.21875가 나온다." },
+  { label: "E401 이동 · 큰 묶음", summary: "0.75 − 0.765625 = −0.015625", note: "E401을 C-A로 옮기면 안쪽 edge가 3개로 늘어 0.75가 된다. 그런데 degree 합도 5+2=7로 커져 기대 비율 (7/8)²=0.765625가 더 빨리 오른다. 안쪽 edge를 하나 더 얻고도 차이는 음수다." },
+  { label: "E401 이동 · 모바일 앱", summary: "Q = −0.015625 × 2 = −0.03125", note: "혼자 남은 모바일 앱은 안쪽 edge가 0개라 안쪽 비율이 0이고, 기대 비율 (1/8)²=0.015625만 빠진다. 두 차이를 더하면 Q=−0.03125다." },
+  { label: "두 분할 비교", summary: "0.21875 > −0.03125", note: "두 분할은 같은 edge 4개와 degree 8을 나눠 가질 뿐이다. U-42 ─ E401(reported) edge 하나만 경계에 둔 원래 분할이 이 작은 예에서는 점수가 높다. Q는 같은 graph 안의 분할끼리 비교하는 값이지 절대 합격선이 아니다." },
 ] as const;
 
 function NodeRow({ partition }: { partition: Partition }) {
@@ -196,9 +196,9 @@ export default function ModularityBreakdownViz() {
   return (
     <VizFrame
       eyebrow="Modularity · 한 줄씩 계산"
-      title="두 분할의 Q를 community별 차이로 풀어 봅니다"
-      description="community마다 ‘안쪽 edge 비율(l/m)’에서 ‘같은 degree로 무작위 연결할 때 기대되는 비율 (d/2m)²’을 빼고 모두 더합니다. degree는 node에 붙은 edge 수입니다."
-      note="kg-v43의 node 5·edge 4는 설명용 그래프이며 edge 방향을 지운 무방향 graph로 셉니다. 실제 Leiden 결과는 resolution·가중치·graph 크기에 따라 달라집니다."
+      title="두 분할의 Q를 community별 차이로 풀어 보기"
+      description="community마다 ‘안쪽 edge 비율(l/m)’에서 ‘같은 degree로 무작위 연결할 때 기대되는 비율 (d/2m)²’을 빼고 모두 더한다. degree는 node에 붙은 edge 수다."
+      note="kg-v43의 node 5·edge 4는 설명용 그래프이며 edge 방향을 지운 무방향 graph로 센다. 실제 Leiden 결과는 resolution·가중치·graph 크기에 따라 달라진다."
     >
       <div
         id={scenes.playbackId}

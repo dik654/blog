@@ -3,7 +3,7 @@
 import type { ShortExplainerSpec, ShortNode } from "../../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
 
-const ZOOM = { path: ["4권 만들기", "자료에서 모델", "검증 설계", "전처리 경계"], origin: { x: 222, y: 99 } } as const;
+const ZOOM = { path: ["4권 만들기", "자료에서 모델", "검증 설계", "전처리 경계"], origin: { x: 66, y: 99 } } as const;
 
 const norm = (v: string) => v.replace(/\*\*/g, "").replace(/[\s·・]/g, "").toLowerCase();
 type Box = readonly [label: string, role: string];

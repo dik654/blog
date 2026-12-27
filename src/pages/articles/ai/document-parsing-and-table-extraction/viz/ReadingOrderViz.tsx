@@ -12,22 +12,22 @@ const SCENES = [
   {
     label: "영역을 나눈다",
     summary: "제목 1 · 본문 4",
-    note: "Layout parsing은 페이지를 제목·본문 같은 영역으로 나눕니다. 어느 영역이 먼저인지는 아직 정해지지 않았습니다.",
+    note: "Layout parsing은 페이지를 제목·본문 같은 영역으로 나눈다. 어느 영역이 먼저인지는 아직 정해지지 않았다.",
   },
   {
     label: "저장 순서로 이으면",
     summary: "왼쪽 → 오른쪽 → 왼쪽 → 오른쪽",
-    note: "PDF의 저장 순서는 화면 순서와 다를 수 있습니다. 왼쪽 컬럼을 다 읽기 전에 오른쪽으로 건너뛰면 서로 다른 내용이 한 문장처럼 이어집니다.",
+    note: "PDF의 저장 순서는 화면 순서와 다를 수 있다. 왼쪽 컬럼을 다 읽기 전에 오른쪽으로 건너뛰면 서로 다른 내용이 한 문장처럼 이어진다.",
   },
   {
     label: "읽는 순서로 정렬하면",
     summary: "왼쪽 전체 → 오른쪽 전체",
-    note: "Reading order detection이 영역을 사람이 읽는 순서로 세우면 두 문장이 원래 뜻대로 분리됩니다. PDF 도구 PyMuPDF의 blocks·dict 형식은 이 계산에 쓸 블록 좌표를 제공합니다.",
+    note: "Reading order detection이 영역을 사람이 읽는 순서로 세우면 두 문장이 원래 뜻대로 갈라진다. PDF 도구 PyMuPDF의 blocks·dict 형식이 이 계산에 쓸 블록 좌표를 내준다.",
   },
   {
     label: "표가 끼어들면",
     summary: "좌표만으로는 어긋날 수 있음",
-    note: "이미지나 표 영역이 섞인 페이지에서는 좌표만으로 복원한 순서가 여전히 어긋날 수 있습니다. 그래서 번호를 확정하지 않고 물음표로 두었습니다.",
+    note: "이미지나 표 영역이 섞인 페이지에서는 좌표만으로 복원한 순서가 여전히 어긋날 수 있다. 그래서 번호를 확정하지 않고 물음표로 두었다.",
   },
 ] as const;
 
@@ -145,7 +145,7 @@ function Output({ active }: { active: number }) {
   return (
     <div className="min-w-0 rounded-lg border border-border bg-background p-3">
       <p className="text-xs font-bold text-muted-foreground">이어 붙인 결과</p>
-      {active === 0 && <p className="mt-2 text-sm leading-6 text-muted-foreground">아직 순서가 없어 이을 수 없습니다.</p>}
+      {active === 0 && <p className="mt-2 text-sm leading-6 text-muted-foreground">아직 순서가 없어 이을 수 없다.</p>}
       {active === 1 && (
         <p className="mt-2 text-sm font-semibold leading-6">
           <span className="text-muted-foreground">분기 보고</span> 이번 분기 매출은 <span style={{ color: WARN }}>반품 규정은</span> 전년보다 늘었습니다. 다음 달부터 바뀝니다.
@@ -156,7 +156,7 @@ function Output({ active }: { active: number }) {
           <span className="text-muted-foreground">분기 보고</span> 이번 분기 매출은 전년보다 늘었습니다. <span style={{ color: ACCENT }}>반품 규정은</span> 다음 달부터 바뀝니다.
         </p>
       )}
-      {active === 3 && <p className="mt-2 text-sm leading-6 text-muted-foreground">표 앞뒤 본문과 표를 어떤 순서로 이을지 좌표만으로 정하면 어긋날 수 있습니다.</p>}
+      {active === 3 && <p className="mt-2 text-sm leading-6 text-muted-foreground">표 앞뒤 본문과 표를 어떤 순서로 이을지 좌표만으로 정하면 어긋날 수 있다.</p>}
     </div>
   );
 }
@@ -165,8 +165,8 @@ export default function ReadingOrderViz() {
   return (
     <SceneShell
       eyebrow="Layout · reading order"
-      title="같은 2단 페이지도 잇는 순서에 따라 다른 문장이 됩니다"
-      description="칸은 layout parsing이 나눈 영역이고, 번호는 텍스트를 이어 붙이는 순서입니다. 페이지 내용과 저장 순서는 설명을 위한 예시입니다(가정)."
+      title="같은 2단 페이지도 잇는 순서에 따라 다른 문장이 된다"
+      description="칸은 layout parsing이 나눈 영역, 번호는 텍스트를 이어 붙이는 순서다. 페이지 내용과 저장 순서는 설명을 위한 예시다(가정)."
       ariaLabel="2단 페이지에서 저장 순서와 읽는 순서가 만드는 문장 비교"
       scenes={SCENES}
       render={(active) => (

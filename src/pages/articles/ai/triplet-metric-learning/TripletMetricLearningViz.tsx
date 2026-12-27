@@ -117,24 +117,24 @@ function RoleNode({
 
 export function TripletRoleViz() {
   const labels = [
-    "A₁을 비교의 기준으로 둡니다",
-    "같은 상품 A₂의 거리를 잽니다",
-    "다른 상품 D₁의 거리를 잽니다",
-    "두 거리의 차이가 margin을 넘는지 봅니다",
+    "A₁을 비교의 기준으로 둔다",
+    "같은 상품 A₂의 거리를 잰다",
+    "다른 상품 D₁의 거리를 잰다",
+    "두 거리의 차이가 margin을 넘는지 본다",
   ] as const;
   const notes = [
-    "Anchor는 두 관계가 만나는 기준입니다. Positive와 negative 사이의 거리를 직접 비교하는 식이 아닙니다.",
-    "A₁과 A₂는 같은 SKU-42이므로 가까워져야 하는 positive pair입니다. 설명용 squared distance는 0.4입니다.",
-    "D₁은 다른 상품으로 확인된 negative입니다. Anchor A₁까지의 설명용 squared distance는 0.5입니다.",
-    "Negative 거리 0.5는 positive 거리 0.4보다 크지만, 필요한 margin 0.2를 모두 확보하지 못했습니다. 부족한 0.1이 loss로 남습니다.",
+    "Anchor는 두 관계가 만나는 기준이다. 이 식은 positive와 negative 사이의 거리를 직접 비교하지 않는다.",
+    "A₁과 A₂는 같은 SKU-42라서 가까워져야 하는 positive pair이며, 설명용 squared distance는 0.4다.",
+    "D₁은 다른 상품으로 확인된 negative이고, anchor A₁까지의 설명용 squared distance는 0.5다.",
+    "Negative 거리 0.5가 positive 거리 0.4보다 크기는 해도 필요한 margin 0.2를 다 확보하지 못했으므로, 모자란 0.1이 loss로 남는다.",
   ] as const;
 
   return (
     <Scene
       id="triplet-roles"
       eyebrow="One triplet"
-      title="세 sample을 놓고 anchor에서 출발한 두 거리만 비교합니다"
-      description="A₁→A₂와 A₁→D₁을 차례로 따라가면 triplet의 세 자리가 보입니다."
+      title="세 sample을 놓고 anchor에서 출발한 두 거리만 비교한다"
+      description="A₁→A₂와 A₁→D₁을 차례로 따라가면 triplet의 세 자리가 보인다."
       labels={labels}
       notes={notes}
     >
@@ -185,24 +185,24 @@ export function TripletRoleViz() {
 
 export function UnitGeometryViz() {
   const labels = [
-    "두 embedding의 길이를 1로 맞춥니다",
-    "방향의 cosine을 0.8로 둡니다",
-    "차이 제곱을 norm과 내적으로 펼칩니다",
-    "1+1−2×0.8을 계산합니다",
+    "두 embedding의 길이를 1로 맞춘다",
+    "방향의 cosine을 0.8로 둔다",
+    "차이 제곱을 norm과 내적으로 펼친다",
+    "1+1−2×0.8을 계산한다",
   ] as const;
   const notes = [
-    "L2 정규화한 anchor와 positive는 원점에서 unit circle 위의 점으로 끝납니다.",
-    "Anchor (1,0)과 positive (0.8,0.6)의 내적은 0.8입니다. 둘 다 unit vector이므로 이 내적이 cosine similarity입니다.",
-    "||a−p||²를 전개하면 ||a||²+||p||²−2aᵀp가 됩니다. 길이를 1로 고정했기 때문에 앞의 두 항은 1+1입니다.",
-    "Squared distance는 2−2×0.8=0.4입니다. 정규화하지 않으면 norm 항이 1이 아니므로 이 축약은 성립하지 않습니다.",
+    "L2 정규화한 anchor와 positive는 원점에서 뻗어 unit circle 위의 점에서 끝난다.",
+    "Anchor (1,0)과 positive (0.8,0.6)의 내적은 0.8이며, 둘 다 unit vector라서 이 내적이 곧 cosine similarity다.",
+    "||a−p||²를 전개하면 ||a||²+||p||²−2aᵀp가 된다. 길이를 1로 고정했으니 앞의 두 항은 1+1이다.",
+    "Squared distance는 2−2×0.8=0.4다. 정규화하지 않으면 norm 항이 1이 아니어서 이 축약은 성립하지 않는다.",
   ] as const;
 
   return (
     <Scene
       id="triplet-unit-geometry"
       eyebrow="Unit geometry"
-      title="Cosine 0.8을 squared distance 0.4로 바꿉니다"
-      description="같은 두 unit vector를 방향과 끝점 거리로 한 번씩 읽습니다."
+      title="cosine 0.8을 squared distance 0.4로 바꾼다"
+      description="같은 두 unit vector를 방향으로 한 번, 끝점 거리로 한 번 읽는다."
       labels={labels}
       notes={notes}
     >
@@ -237,16 +237,16 @@ export function UnitGeometryViz() {
 
 export function TripletMarginViz() {
   const labels = [
-    "Positive 거리와 margin 경계를 고정합니다",
-    "C₁은 positive보다 가까운 hard negative입니다",
-    "D₁은 margin 안의 semi-hard negative입니다",
-    "E₁은 margin 밖이라 loss가 0입니다",
+    "Positive 거리와 margin 경계를 고정한다",
+    "C₁은 positive보다 가까운 hard negative다",
+    "D₁은 margin 안의 semi-hard negative다",
+    "E₁은 margin 밖이라 loss가 0이다",
   ] as const;
   const notes = [
-    "Positive squared distance는 0.4이고 margin은 0.2입니다. Negative가 0.6 이상이면 이 triplet의 loss는 0입니다.",
-    "C₁의 squared distance 0.3은 positive 0.4보다도 작습니다. Loss는 0.3이지만 FaceNet의 semi-hard 조건은 만족하지 않습니다.",
-    "D₁의 0.5는 0.4보다 크고 0.6보다 작습니다. Positive보다 멀지만 margin을 다 채우지 못해 loss 0.1을 남깁니다.",
-    "E₁의 0.9는 0.6을 넘습니다. 이미 요구한 순서를 만족하므로 hinge가 음수를 0으로 잘라 loss를 남기지 않습니다.",
+    "Positive squared distance는 0.4, margin은 0.2다. Negative가 0.6 이상이면 이 triplet의 loss는 0이 된다.",
+    "C₁의 squared distance 0.3은 positive 0.4보다도 작다. Loss는 0.3이지만 FaceNet의 semi-hard 조건에는 들지 않는다.",
+    "D₁의 0.5는 0.4보다 크고 0.6보다 작다. Positive보다 멀어도 margin을 다 채우지 못해 loss 0.1을 남긴다.",
+    "E₁의 0.9는 0.6을 넘는다. 요구한 순서를 이미 만족하니 hinge가 음수를 0으로 잘라 loss가 남지 않는다.",
   ] as const;
   const visibleCandidates = TRIPLET_MARGIN_FIXTURE.candidates.filter(
     (candidate) => candidate.legalNegative,
@@ -256,8 +256,8 @@ export function TripletMarginViz() {
     <Scene
       id="triplet-margin"
       eyebrow="Margin gate"
-      title="0.4와 0.6 사이의 D₁만 semi-hard 조건을 만족합니다"
-      description="한 distance convention 안에서 hard·semi-hard·easy를 비교합니다."
+      title="0.4와 0.6 사이의 D₁만 semi-hard 조건을 만족한다"
+      description="한 distance convention 안에서 hard·semi-hard·easy를 견준다."
       labels={labels}
       notes={notes}
     >
@@ -308,24 +308,24 @@ export function TripletMarginViz() {
 
 export function MiningFunnelViz() {
   const labels = [
-    "후보 네 개를 같은 anchor에 붙입니다",
-    "실제 positive B₁을 관계 필터로 뺍니다",
-    "남은 negative를 거리 구간으로 나눕니다",
-    "Semi-hard D₁과 선택 조건을 함께 남깁니다",
+    "후보 네 개를 같은 anchor에 붙인다",
+    "실제 positive인 B₁을 관계 필터로 뺀다",
+    "남은 negative를 거리 구간으로 나눈다",
+    "Semi-hard D₁과 선택 조건을 함께 남긴다",
   ] as const;
   const notes = [
-    "Candidate pool에서 B₁·C₁·D₁·E₁ 네 개를 찾았습니다. 가까운 순서만으로는 아직 negative를 고를 수 없습니다.",
-    "B₁은 catalog ID가 달라도 같은 SKU-42입니다. 거리가 0.35로 가깝다는 이유로 negative로 쓰면 정답을 밀어내므로 먼저 제외합니다.",
-    "합법적인 negative 세 개를 positive 거리 0.4와 margin 경계 0.6으로 분류하면 hard 1개, semi-hard 1개, easy 1개가 됩니다.",
-    "FaceNet의 설명용 semi-hard 규칙에서는 D₁을 고릅니다. 같은 결과를 재현하려면 선택 당시 encoder, candidate pool, 관계 필터와 margin을 함께 알아야 합니다.",
+    "Candidate pool에서 B₁·C₁·D₁·E₁ 네 개를 찾았지만, 가까운 순서만으로는 아직 negative를 고를 수 없다.",
+    "B₁은 catalog ID만 다를 뿐 같은 SKU-42다. 거리가 0.35로 가깝다고 negative로 쓰면 정답을 밀어내게 되므로 먼저 뺀다.",
+    "합법적인 negative 세 개를 positive 거리 0.4와 margin 경계 0.6으로 나누면 hard, semi-hard, easy가 1개씩이다.",
+    "FaceNet의 설명용 semi-hard 규칙은 D₁을 고른다. 같은 결과를 다시 얻으려면 고를 당시의 encoder, candidate pool, 관계 필터와 margin을 함께 알아야 한다.",
   ] as const;
 
   return (
     <Scene
       id="triplet-mining-funnel"
       eyebrow="Candidate funnel"
-      title="네 후보를 만들고, 관계를 확인한 뒤, 난이도로 하나를 고릅니다"
-      description="생성→관계 필터→난이도 판정→선택은 서로 다른 일입니다."
+      title="네 후보를 만들고 관계를 확인한 뒤 난이도로 하나를 고른다"
+      description="생성→관계 필터→난이도 판정→선택은 서로 다른 일이다."
       labels={labels}
       notes={notes}
     >

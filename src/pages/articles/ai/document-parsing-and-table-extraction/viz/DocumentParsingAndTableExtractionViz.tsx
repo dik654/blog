@@ -11,10 +11,10 @@ import VizFrame from "@/components/viz/VizFrame";
 const SCENES = ["병합·다단 헤더 원본", "rowspan·colspan 펼치기", "헤더 합치기", "정규화·linearization"] as const;
 
 const NOTES = [
-  "지표 셀은 rowspan=2로 아래 칸까지, 2024 셀은 colspan=2로 옆 칸까지 병합돼 있어 표 그대로는 실제 열 개수를 알 수 없습니다.",
-  "rowspan·colspan만큼 셀을 실제 칸 수로 펼치면 지표와 2024가 각각 두 번 나타나는 3열 grid가 되어 데이터 행과 열 개수가 맞아떨어집니다.",
-  "펼쳐진 두 헤더 행을 위에서 아래 순서로 이어 붙이면 '2024 Q1'·'2024 Q2'처럼 하나의 flat header로 합쳐집니다.",
-  "정규화된 grid를 markdown 표나 행마다 헤더를 반복하는 row-level 문장으로 linearize하면 LLM이 표를 읽을 수 있는 텍스트가 됩니다.",
+  "지표 셀은 rowspan=2로 아래 칸까지, 2024 셀은 colspan=2로 옆 칸까지 병합돼 있어 표 그대로는 실제 열 개수를 알 수 없다.",
+  "rowspan·colspan만큼 셀을 실제 칸 수로 펼치면 지표와 2024가 두 번씩 나타나는 3열 grid가 되고, 데이터 행과 열 개수가 맞아떨어진다.",
+  "펼친 두 헤더 행을 위에서 아래로 이어 붙이면 '2024 Q1'·'2024 Q2'처럼 하나의 flat header가 된다.",
+  "정규화한 grid를 markdown 표나 행마다 헤더를 반복하는 row-level 문장으로 linearize하면 LLM이 읽을 수 있는 텍스트가 된다.",
 ] as const;
 
 const cellCls = "border border-border p-2 text-center";
@@ -113,9 +113,9 @@ export default function DocumentParsingAndTableExtractionViz() {
   return (
     <VizFrame
       eyebrow="병합 셀 · multi-level header → 정규화"
-      title="병합 셀과 다단 헤더는 펼치고 합친 뒤에야 안전하게 linearize됩니다"
-      description="rowspan·colspan이 있는 원본 표가 구조 인식·정규화를 거쳐 markdown·row-level 두 linearized 텍스트로 바뀌는 흐름입니다."
-      note="지표·2024·Q1·Q2 표는 구조를 보여 주기 위한 예시이며 특정 문서의 실측값이 아닙니다."
+      title="병합 셀과 다단 헤더는 펼치고 합친 뒤에야 안전하게 linearize할 수 있다"
+      description="rowspan·colspan이 있는 원본 표가 구조 인식·정규화를 거쳐 markdown·row-level 두 linearized 텍스트로 바뀌는 흐름이다."
+      note="지표·2024·Q1·Q2 표는 구조를 보여 주기 위한 예시이며 특정 문서의 실측값이 아니다."
     >
       <div
         id={scenes.playbackId}

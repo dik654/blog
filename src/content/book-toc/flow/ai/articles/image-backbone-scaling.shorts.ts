@@ -6,7 +6,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 글 머리 큰 그림: ai/image-backbone-scaling(4권 9장 9.2). 장 층의 "백본 비용" 칸(C1·R1)을 확대한 그림이다.
  * 주인공 ‘요청 하나’(분홍 원 점, C0·R0)는 224px 사진 한 장이다.
  */
-const ZOOM = { path: ["4권 만들기", "이미지 분류", "백본 비용"], origin: { x: 222, y: 99 } } as const;
+const ZOOM = { path: ["4권 만들기", "이미지 분류", "백본 비용"], origin: { x: 66, y: 80 } } as const;
 const N = (id: string, label: string, role: string, x: number, y: number, tone: ShortNode["tone"] = "base"): ShortNode => ({ id, label, role, x, y, tone });
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {

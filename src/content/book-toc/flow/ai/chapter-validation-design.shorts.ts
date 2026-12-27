@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortExplainerSpec, ShortNode, ShortScene } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 장 흐름(4권 1부 3장). 1부 그림의 3장 칸 확대다: zoom.origin이 그 상자 가운데(66, 99)다.
@@ -30,7 +31,7 @@ export const VALIDATION_DESIGN_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-validation",
   tag: "3장 검증 설계",
   question: "무엇을 숨기고 시험하나?",
-  scenes: [
+  scenes: ([
     {
       label: "한 행",
       title: "시험할 행은 학습이 보지 못해야 한다",
@@ -67,5 +68,5 @@ export const VALIDATION_DESIGN_FLOW_SHORT: ShortExplainerSpec = {
       narration: "20행과 80행을 번갈아 평가하면 손실 합이 4와 32다. 빠진 행 예측을 모아 전체 100행으로 나누면 0.36이 나온다.",
       mentions: ["빠진 행 예측"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("validation-design")),
 };

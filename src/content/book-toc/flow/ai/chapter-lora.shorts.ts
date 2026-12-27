@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortExplainerSpec, ShortNode, ShortScene } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 장 흐름(4권 12장). 부 그림의 12장 칸 확대이고, 장면은 도입 1(target null) + 본문 글 2편이다.
@@ -29,7 +30,7 @@ export const LORA_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-lora",
   tag: "12장 LoRA",
   question: "작게 맞추려면?",
-  scenes: [
+  scenes: ([
     {
       label: "요구",
       title: "답하는 방식을 모델에 익히려 한다",
@@ -57,5 +58,5 @@ export const LORA_FLOW_SHORT: ShortExplainerSpec = {
       narration: "대화 한 건이 token으로 바뀌는 데서 시작해 adapter를 저장한다. 학습과 배포는 base 판과 tokenizer까지 묶어 평가를 통과한 것만 내보낸다.",
       mentions: ["학습과 배포"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("lora")),
 };

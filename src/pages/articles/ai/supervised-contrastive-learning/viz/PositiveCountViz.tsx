@@ -42,7 +42,7 @@ const SCENES = [
     slots: TWO_VIEW,
     focus: [] as readonly string[],
     excluded: "",
-    note: "논문 기본 구성처럼 원본마다 view가 두 개면, 각 anchor에서 자기 자신을 뺀 같은 label view를 셉니다. 신발 view 네 개는 각각 3개, 가방 view 두 개는 각각 1개입니다.",
+    note: "논문 기본 구성처럼 원본마다 view가 두 개면 anchor마다 자기 자신을 뺀 같은 label view를 센다. 신발 view 네 개는 3개씩, 가방 view 두 개는 1개씩이다.",
   },
   {
     label: "C₁의 positive는 C₂",
@@ -50,7 +50,7 @@ const SCENES = [
     slots: TWO_VIEW,
     focus: ["C₁", "C₂"] as readonly string[],
     excluded: "",
-    note: "C₁과 label이 같은 view는 같은 원본의 다른 view C₂뿐입니다. 하나뿐이어도 비지 않으므로 C₁을 positive가 없는 anchor로 볼 수 없습니다.",
+    note: "C₁과 label이 같은 view는 같은 원본의 다른 view인 C₂뿐이다. 하나뿐이어도 비어 있지는 않으니 C₁을 positive가 없는 anchor로 볼 수 없다.",
   },
   {
     label: "원본마다 view 하나만 쓰는 변형 (가정)",
@@ -58,7 +58,7 @@ const SCENES = [
     slots: ONE_VIEW,
     focus: ["C"] as readonly string[],
     excluded: "",
-    note: "구현을 원본마다 view 하나만 쓰는 방식으로 바꿨다고 가정하면 batch는 A·B·C 세 개입니다. A와 B는 서로를 positive로 갖지만 가방은 C 하나뿐이라 P(C)가 비어 |P(C)| = 0이 됩니다.",
+    note: "원본마다 view 하나만 쓰도록 구현을 바꿨다고 가정하면 batch는 A·B·C 세 개다. A와 B는 서로를 positive로 갖지만, 가방은 C 하나뿐이라 P(C)가 비어 |P(C)| = 0이 된다.",
   },
   {
     label: "빈 anchor는 제외하고 수를 기록",
@@ -66,7 +66,7 @@ const SCENES = [
     slots: ONE_VIEW,
     focus: [] as readonly string[],
     excluded: "C",
-    note: "0으로 나누지 않도록 C를 anchor에서 명시적으로 제외하고, positive가 하나 이상인 anchor(valid anchor) 수 2를 기록합니다. 논문 식을 그대로 구현한 결과가 아니라 batch 구성을 바꿨을 때의 방어 규칙입니다.",
+    note: "0으로 나누지 않도록 C를 anchor에서 명시적으로 빼고, positive가 하나 이상인 anchor(valid anchor) 수 2를 기록한다. 논문 식을 그대로 구현해 나오는 결과가 아니라 batch 구성을 바꿨을 때의 방어 규칙이다.",
   },
 ] as const;
 
@@ -111,7 +111,7 @@ function Figure({ sceneIndex }: { sceneIndex: number }) {
         })}
       </div>
       <p className="mt-3 text-xs text-muted-foreground">
-        숫자는 anchor 자신을 뺀 같은 label view 수 |P(i)|입니다. 0이면 anchor loss의 분모가 0이 됩니다.
+        숫자는 anchor 자신을 뺀 같은 label view 수 |P(i)|다. 0이면 anchor loss의 분모가 0이 된다.
       </p>
     </div>
   );
@@ -121,8 +121,8 @@ export default function PositiveCountViz() {
   return (
     <SceneShell
       eyebrow="Positive set 경계"
-      title="원본마다 view가 둘이면 어떤 anchor도 positive가 비지 않습니다"
-      description="1절의 설명용 batch(신발 A·B, 가방 C)를 그대로 씁니다. 칸 하나가 anchor 하나이고, 뒤 두 장면의 one-view 구성은 경계를 보이려는 가정입니다."
+      title="원본마다 view가 둘이면 어떤 anchor도 positive가 비지 않는다"
+      description="1절의 설명용 batch(신발 A·B, 가방 C)를 그대로 쓴다. 칸 하나가 anchor 하나이며, 뒤 두 장면의 one-view 구성은 경계를 보이려고 둔 가정이다."
       ariaLabel="two-view batch와 one-view 변형에서 anchor별 positive 수 비교"
       scenes={SCENES}
       render={(active) => (

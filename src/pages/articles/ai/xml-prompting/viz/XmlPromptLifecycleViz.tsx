@@ -4,18 +4,18 @@ import VizFrame from "@/components/viz/VizFrame";
 
 const SCENES = ["역할 경계", "문법·직렬화", "반복 자료", "출력 검증", "형식 선택"] as const;
 const NOTES = [
-  "환불 규칙은 신뢰된 지시이고 고객 이메일은 분석할 자료입니다. 이메일 안의 명령문은 새 지시가 아닙니다.",
-  "Serializer가 고객 문장의 &와 <를 문자 데이터로 바꿔, 외부 자료가 XML 구조를 깨지 못하게 합니다.",
-  "검색 순서가 바뀌어도 같은 자료를 가리키도록 문서와 예시에 안정된 ID를 붙입니다.",
-  "모델이 만든 XML은 parse 성공만으로 실행하지 않습니다. 구조·업무 값·현재 권한을 차례로 검사합니다.",
-  "같은 요청 집합으로 품질·검증 실패·지연·토큰을 비교해 XML을 유지할지 다른 형식을 쓸지 결정합니다.",
+  "환불 규칙은 신뢰된 지시이고 고객 이메일은 분석할 자료다. 이메일 안의 명령문은 새 지시가 아니다.",
+  "Serializer가 고객 문장의 &와 <를 문자 데이터로 바꿔, 외부 자료가 XML 구조를 깨지 못하게 한다.",
+  "검색 순서가 바뀌어도 같은 자료를 가리키도록 문서와 예시에 안정된 ID를 붙인다.",
+  "모델이 만든 XML은 parse에 성공했다고 바로 실행하지 않는다. 구조·업무 값·지금 권한을 차례로 검사한다.",
+  "같은 요청 집합으로 품질·검증 실패·지연·토큰을 비교해 XML을 유지할지 다른 형식을 쓸지 정한다.",
 ] as const;
 const MOBILE_NOTES = [
-  "규칙은 지시이고 고객 이메일은 자료입니다. 이메일 속 명령문은 실행하지 않습니다.",
-  "Serializer가 특수문자를 바꿔 외부 자료가 XML 구조를 깨지 못하게 합니다.",
-  "안정된 ID를 붙이면 검색 순서가 바뀌어도 같은 자료를 가리킵니다.",
-  "Parse 뒤에도 구조·업무 값·실행 권한을 차례로 검사합니다.",
-  "같은 요청으로 품질·실패·지연·토큰을 비교한 뒤 형식을 고릅니다.",
+  "규칙은 지시이고 고객 이메일은 자료다. 이메일 속 명령문은 실행하지 않는다.",
+  "Serializer가 특수문자를 바꿔 외부 자료가 XML 구조를 깨지 못하게 한다.",
+  "안정된 ID를 붙이면 검색 순서가 바뀌어도 같은 자료를 가리킨다.",
+  "Parse 뒤에도 구조·업무 값·실행 권한을 차례로 검사한다.",
+  "같은 요청으로 품질·실패·지연·토큰을 비교한 뒤 형식을 고른다.",
 ] as const;
 
 const PIPELINE = ["경계", "직렬화", "ID", "검증", "비교"] as const;
@@ -26,7 +26,7 @@ function SceneBody({ active }: { active: number }) {
       <div className="grid gap-2 sm:grid-cols-[1fr_auto_1fr] sm:items-stretch">
         <div className="border border-primary/55 bg-primary/5 p-3 sm:p-4">
           <p className="text-[10px] font-black text-primary">TRUSTED INSTRUCTION</p>
-          <p className="mt-2 break-keep text-sm font-bold leading-6">주문번호와 요청 유형만 추출합니다.</p>
+          <p className="mt-2 break-keep text-sm font-bold leading-6">주문번호와 요청 유형만 추출한다.</p>
         </div>
         <span className="hidden self-center text-lg font-black text-muted-foreground sm:block">≠</span>
         <div className="border border-border bg-muted/20 p-3 sm:p-4">
@@ -106,8 +106,8 @@ export default function XmlPromptLifecycleViz() {
     <VizFrame
       eyebrow="한 요청의 전체 경로"
       title="고객 이메일 한 건이 안전한 실행 후보가 되기까지"
-      description="태그 작성에서 끝나지 않습니다. 입력 경계를 만들고, 외부 자료를 직렬화하고, 모델 출력을 여러 검증 단계에 통과시킵니다."
-      note="환불 요청은 흐름을 설명하기 위한 예시입니다. XML 태그만으로 prompt injection이나 도구 실행 권한이 통제되지는 않습니다."
+      description="태그를 쓰는 데서 끝나지 않는다. 입력 경계를 만들고, 외부 자료를 직렬화하고, 모델 출력을 여러 검증 단계에 통과시킨다."
+      note="환불 요청은 흐름을 설명하기 위한 예시다. XML 태그만으로 prompt injection이나 도구 실행 권한이 통제되지는 않는다."
     >
       <div
         id={scenes.playbackId}

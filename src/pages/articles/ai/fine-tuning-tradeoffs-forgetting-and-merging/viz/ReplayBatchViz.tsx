@@ -8,8 +8,8 @@ const BEFORE = 68;
 const CELLS = 100;
 
 const SCENES = [
-  { label: "새 domain 데이터만", summary: `${BEFORE}% → 61% · 7%p 하락`, replay: 0, after: 61, note: "배치가 전부 새 목표 쪽이면 모델은 옛 분포를 보지 않습니다. 앞의 법률 fine-tuning 예에서 일반 상식 benchmark는 68%에서 61%로 내려갔습니다." },
-  { label: "general 10%를 섞으면", summary: `${BEFORE}% → 66% · 2%p 하락`, replay: 10, after: 66, note: "domain 90%에 원래 general 데이터 10%를 섞으면 하락이 2%p까지 줄어드는 식으로 보고되는 예입니다. 66%는 68−2입니다. 원본 replay 데이터를 보관·재사용할 권리가 있어야 합니다." },
+  { label: "새 domain 데이터만", summary: `${BEFORE}% → 61% · 7%p 하락`, replay: 0, after: 61, note: "배치가 전부 새 목표 쪽이면 모델은 옛 분포를 보지 못한다. 앞의 법률 fine-tuning 예에서 일반 상식 benchmark는 68%에서 61%로 내려갔다." },
+  { label: "general 10%를 섞으면", summary: `${BEFORE}% → 66% · 2%p 하락`, replay: 10, after: 66, note: "domain 90%에 원래 general 데이터 10%를 섞으면 하락이 2%p까지 줄어드는 식으로 보고되는 예다. 66%는 68−2다. 원본 replay 데이터를 보관·재사용할 권리가 있어야 한다." },
 ] as const;
 
 function Score({ label, value, strong }: { label: string; value: number; strong?: boolean }) {
@@ -29,7 +29,7 @@ export default function ReplayBatchViz() {
     <SceneShell
       eyebrow="Data replay"
       title="배치에 옛 분포를 섞으면 일반 능력의 하락폭이 줄어드는 예"
-      description="왼쪽은 한 번에 학습하는 묶음(배치)의 구성 비율이고, 칸 100개는 비율을 세기 위한 것입니다(가정). 오른쪽은 일반 상식 benchmark 점수를 0~100% 같은 축에 그린 것입니다."
+      description="왼쪽은 한 번에 학습하는 묶음(배치)의 구성 비율이고, 칸 100개는 비율을 세기 위한 것이다(가정). 오른쪽은 일반 상식 benchmark 점수를 0~100%의 같은 축에 그린 것이다."
       ariaLabel="replay 비율에 따른 배치 구성과 benchmark 점수"
       scenes={SCENES}
       render={(active) => {

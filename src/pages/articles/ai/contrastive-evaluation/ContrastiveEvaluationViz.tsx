@@ -80,24 +80,24 @@ const FLOW_STAGES = [
 
 export function ReleaseEvidenceFlowViz() {
   const labels = [
-    "후보 산출물의 버전을 먼저 고정합니다",
-    "위험 구간별 pair 판정을 별도 원장에 씁니다",
-    "같은 split·seed에서 기존 모델과 짝지어 비교합니다",
-    "두 근거를 합쳐 출시 대신 수정을 결정합니다",
+    "후보 산출물의 버전부터 고정한다",
+    "위험 구간별 pair 판정은 별도 원장에 쓴다",
+    "같은 split·seed에서 기존 모델과 짝지어 비교한다",
+    "두 근거를 합쳐 출시 대신 수정을 정한다",
   ] as const;
   const notes = [
-    "평가 도중 encoder나 index가 바뀌면 뒤의 숫자를 재현할 수 없습니다. 후보 receipt가 이후 단계의 읽기 전용 입력입니다.",
-    "Reviewer는 positive·negative·unknown 판정을 쓰지만 candidate snapshot은 고치지 않습니다. 데이터 수정은 다음 revision에서 합니다.",
-    "Evaluation job은 같은 split·seed·metric 구현으로 encoder-v7과 encoder-v8의 차이를 기록합니다.",
-    "이 가정에서는 downstream 평균 gain이 0이고 pair 위험도 남습니다. encoder-v7을 유지하고 pair policy를 수정합니다.",
+    "평가 도중에 encoder나 index가 바뀌면 뒤의 숫자를 재현할 수 없다. 후보 receipt는 이후 단계가 읽기만 하는 입력이다.",
+    "Reviewer는 positive·negative·unknown 판정을 쓰되 candidate snapshot은 고치지 않으며, 데이터 수정은 다음 revision에서 한다.",
+    "Evaluation job은 같은 split·seed·metric 구현으로 encoder-v7과 encoder-v8의 차이를 기록한다.",
+    "이 가정에서는 downstream 평균 gain이 0인 데다 pair 위험도 남아, encoder-v7을 유지하고 pair policy를 고친다.",
   ] as const;
 
   return (
     <Scene
       id="contrastive-release-evidence-flow"
       eyebrow="Release evidence"
-      title="후보 하나가 네 개의 버전 고정 산출물을 지나 결정이 됩니다"
-      description="각 단계의 writer를 한 곳으로 제한하면 감사와 평가가 서로의 상태를 덮어쓰지 않습니다."
+      title="후보 하나가 버전을 고정한 산출물 네 개를 지나 결정이 된다"
+      description="단계마다 writer를 한 곳으로 제한하면 감사와 평가가 서로의 상태를 덮어쓰지 않는다."
       labels={labels}
       notes={notes}
     >
@@ -155,24 +155,24 @@ function SampleDots({ hiddenPositives, visible }: { hiddenPositives: number; vis
 
 export function StratifiedPairAuditViz() {
   const labels = [
-    "후보 1만 개를 similarity 위험 구간으로 나눕니다",
-    "각 구간에서 20개씩 무작위로 검토합니다",
-    "Hidden positive를 구간별 비율과 구간으로 기록합니다",
-    "모집단 비중을 반영해 전체 추정치를 계산합니다",
+    "후보 1만 개를 similarity 위험 구간으로 나눈다",
+    "구간마다 20개씩 무작위로 검토한다",
+    "Hidden positive를 구간별 비율과 구간으로 기록한다",
+    "모집단 비중을 반영해 전체 추정치를 낸다",
   ] as const;
   const notes = [
-    "높음 100개·중간 900개·낮음 9,000개라는 모집단 크기는 설명용 가정입니다. 위험 구간을 나눈 뒤 표본을 뽑습니다.",
-    "구간별 비교 가능성을 위해 20개씩 보지만, 전체 모집단에서 각 구간이 차지하는 비중은 서로 다릅니다.",
-    "관측값은 8/20·2/20·0/20입니다. 특히 0/20은 위험 0의 증명이 아니며 이 표본의 Wilson 95% 상한은 약 16.1%입니다.",
-    "세 표본을 그대로 합친 16.7%가 아니라 모집단 비중을 적용한 1.3%가 이 설명용 설계의 전체 추정치입니다. 두 숫자는 답하는 질문이 다릅니다.",
+    "높음 100개·중간 900개·낮음 9,000개라는 모집단 크기는 설명용 가정이다. 위험 구간을 먼저 나누고 표본을 뽑는다.",
+    "구간끼리 견주려고 20개씩 보지만, 전체 모집단에서 각 구간이 차지하는 비중은 서로 다르다.",
+    "관측값은 8/20·2/20·0/20이다. 특히 0/20은 위험이 0이라는 증명이 아니며, 이 표본의 Wilson 95% 상한은 약 16.1%다.",
+    "이 설명용 설계의 전체 추정치는 세 표본을 그대로 합친 16.7%가 아니라 모집단 비중을 적용한 1.3%다. 두 숫자는 답하는 질문이 다르다.",
   ] as const;
 
   return (
     <Scene
       id="contrastive-stratified-pair-audit"
       eyebrow="Stratified audit"
-      title="같은 20개씩 본 결과를 전체 비율처럼 합치지 않습니다"
-      description="모집단·표본·hidden positive·불확실성을 한 화면에서 함께 보존합니다."
+      title="20개씩 본 결과를 전체 비율처럼 합치지 않는다"
+      description="모집단·표본·hidden positive·불확실성을 한 화면에 함께 남긴다."
       labels={labels}
       notes={notes}
     >
@@ -216,24 +216,24 @@ export function StratifiedPairAuditViz() {
 
 export function PairedDownstreamViz() {
   const labels = [
-    "Baseline과 후보에 같은 split·seed를 배정합니다",
-    "Seed마다 후보 점수에서 baseline 점수를 뺍니다",
-    "다섯 차이를 모두 더하면 0이 됩니다",
-    "평균 gain 0이므로 출시 근거가 생기지 않습니다",
+    "Baseline과 후보에 같은 split·seed를 배정한다",
+    "Seed마다 후보 점수에서 baseline 점수를 뺀다",
+    "다섯 차이를 모두 더하면 0이 된다",
+    "평균 gain이 0이라 출시 근거가 없다",
   ] as const;
   const notes = [
-    "데이터 split, seed, metric code를 같게 두어 모델 revision 외 차이를 줄입니다. 절대 점수보다 한 seed 안의 차이를 먼저 봅니다.",
-    "설명용 paired gain은 +0.02·−0.01·0·+0.01·−0.02입니다. 양수와 음수가 seed마다 섞여 있습니다.",
-    "차이 합은 0입니다. 평균도 0/5=0이며 seed 편차와 worst-domain slice는 별도로 남겨야 합니다.",
-    "Loss가 줄었더라도 이 비교에서는 downstream 개선이 확인되지 않았습니다. 후보를 배포하지 않고 원인을 수정합니다.",
+    "데이터 split, seed, metric code를 같게 두어 모델 revision 말고 다른 차이를 줄인다. 절대 점수보다 한 seed 안의 차이를 먼저 본다.",
+    "설명용 paired gain은 +0.02·−0.01·0·+0.01·−0.02로, seed마다 양수와 음수가 섞여 있다.",
+    "차이의 합이 0이니 평균도 0/5=0이다. seed 편차와 worst-domain slice는 따로 남겨야 한다.",
+    "Loss가 줄었더라도 이 비교에서는 downstream 개선을 확인하지 못했다. 후보를 배포하지 않고 원인을 고친다.",
   ] as const;
 
   return (
     <Scene
       id="contrastive-paired-downstream"
       eyebrow="Paired comparison"
-      title="같은 seed 안에서 뺀 다섯 차이를 합쳐 평균을 냅니다"
-      description="조건이 짝지어져야 encoder revision의 효과를 다른 변동과 구분할 수 있습니다."
+      title="같은 seed 안에서 뺀 다섯 차이를 합쳐 평균을 낸다"
+      description="조건을 짝지어야 encoder revision의 효과를 다른 변동과 가를 수 있다."
       labels={labels}
       notes={notes}
     >
@@ -306,8 +306,8 @@ export function EvaluationFailureViz() {
     <Scene
       id="contrastive-evaluation-failure"
       eyebrow="Failure and recovery"
-      title="평가 계약이 깨지면 숫자를 보정하지 않고 근거를 폐기합니다"
-      description="장애마다 무효가 되는 범위와 다시 시작할 지점을 구분합니다."
+      title="평가 계약이 깨지면 숫자를 보정하지 않고 근거를 버린다"
+      description="장애마다 무효가 되는 범위와 다시 시작할 지점이 다르다."
       labels={labels}
       notes={notes}
     >

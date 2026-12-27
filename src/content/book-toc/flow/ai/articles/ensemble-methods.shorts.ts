@@ -6,7 +6,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 글 머리 큰 그림: ai/ensemble-methods(4권 1부 6.3). 장 흐름의 "모델 합치기" 칸(C0·R1)을 확대한 그림이다.
  * 주인공 ‘자료 한 행’(분홍 원)은 C0·R0에 있고, 절마다 그 행이 겪는 일이 다음 모양으로 바뀐다. 숫자는 모두 글의 값(대부분 설명용 가정)이다.
  */
-const ZOOM = { path: ["자료에서 모델", "탐색·앙상블", "모델 합치기"], origin: { x: 66, y: 99 } } as const;
+const ZOOM = { path: ["자료에서 모델", "탐색·앙상블", "모델 합치기"], origin: { x: 66, y: 173 } } as const;
 
 type Tone = ShortNode["tone"];
 type Box = readonly [label: string, role: string, tone?: Tone];

@@ -66,8 +66,8 @@ export const QUANTIZATION_LEARNING_NODES: readonly QuantizationLearningNode[] = 
     form: "explanation",
     parentHref: "/cs/ai/quantization#format-boundary",
     parentLabel: "양자화 기초 · 숫자 형식의 경계",
-    question: "같은 bit 수라도 숫자 형식과 scale 공유 범위가 artifact를 어떻게 바꿀까요?",
-    closure: "Bit 형식은 code의 배치와 dynamic range를 정하고, granularity는 scale 하나를 공유하는 원소 범위를 정합니다. 공유 범위를 좁히면 국소 오차는 줄 수 있지만 metadata와 kernel 제약이 늘어납니다.",
+    question: "같은 bit 수라도 숫자 형식과 scale 공유 범위가 artifact를 어떻게 바꿀까?",
+    closure: "Bit 형식은 code의 배치와 dynamic range를 정하고, granularity는 scale 하나를 함께 쓰는 원소 범위를 정한다. 공유 범위를 좁히면 국소 오차는 줄 수 있지만 metadata와 kernel 제약이 늘어난다.",
   },
   {
     id: "qat",
@@ -79,8 +79,8 @@ export const QUANTIZATION_LEARNING_NODES: readonly QuantizationLearningNode[] = 
     form: "explanation",
     parentHref: "/cs/ai/ptq-calibration#quantization-axes",
     parentLabel: "PTQ · 오차를 다루는 시점",
-    question: "PTQ만으로 품질을 지키기 어려울 때 학습 과정에 저정밀 오차를 어떻게 넣을까요?",
-    closure: "QAT는 float master weight를 유지하면서 forward에 fake quantization을 넣고, backward에는 STE를 사용합니다. 최종 판정은 fake graph가 아니라 변환된 artifact에서 다시 합니다.",
+    question: "PTQ만으로 품질을 지키기 어려울 때 학습 과정에 저정밀 오차를 어떻게 넣을까?",
+    closure: "QAT는 float master weight를 두고 forward에 fake quantization을 넣으며 backward에는 STE를 쓴다. 최종 판정은 fake graph가 아니라 변환한 artifact에서 다시 한다.",
   },
   {
     id: "weight-only",
@@ -105,8 +105,8 @@ export const QUANTIZATION_LEARNING_NODES: readonly QuantizationLearningNode[] = 
     form: "explanation",
     parentHref: "/cs/ai/ptq-calibration#dynamic-static-outliers",
     parentLabel: "PTQ · activation outlier",
-    question: "Activation의 큰 channel이 INT8 눈금을 독차지할 때 행렬곱을 유지하면서 난이도를 옮길 수 있을까요?",
-    closure: "SmoothQuant는 입력 channel을 s로 나누고 대응 weight 행에 s를 곱해 float 행렬곱을 유지합니다. 보정 표본과 흡수 가능한 앞 연산이 맞아야 추가 실행 비용 없이 W8A8 artifact를 만들 수 있습니다.",
+    question: "Activation의 큰 channel이 INT8 눈금을 독차지할 때 행렬곱을 유지하면서 난이도를 옮길 수 있을까?",
+    closure: "SmoothQuant는 입력 channel을 s로 나누고 대응하는 weight 행에 s를 곱해 float 행렬곱 결과를 그대로 둔다. 보정 표본과 흡수할 수 있는 앞 연산이 맞아야 추가 실행 비용 없이 W8A8 artifact를 만들 수 있다.",
   },
   {
     id: "deployment",

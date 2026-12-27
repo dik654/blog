@@ -661,4 +661,308 @@ export const AI_BRANCHES: Record<string, ArticleBranch> = {
     parent: "ai/regularization-practice",
     position: { input: "벌어진 오차", label: "Weight decay", output: "줄어든 가중치" },
   },
+  "ai/image-augmentation-transforms": {
+    parent: "ai/data-augmentation",
+    position: { input: "사진과 box", label: "영상 좌표", output: "옮긴 정답" },
+  },
+  "ai/mixup-cutmix": {
+    parent: "ai/data-augmentation",
+    position: { input: "원본 두 장", label: "표본 조합", output: "섞은 정답" },
+  },
+  "ai/tabular-data-synthesis": {
+    parent: "ai/data-augmentation",
+    position: { input: "학습 행", label: "표 합성", output: "검사한 새 행" },
+  },
+  "ai/augmentation-evaluation": {
+    parent: "ai/data-augmentation",
+    position: { input: "후보 policy", label: "정책 평가", output: "배포 판정" },
+  },
+  "ai/imbalance-resampling": {
+    parent: "ai/imbalanced-data",
+    position: { input: "학습 표본", label: "표본 노출", output: "바뀐 노출" },
+  },
+  "ai/imbalance-loss-weighting": {
+    parent: "ai/imbalanced-data",
+    position: { input: "행별 loss", label: "학습 신호", output: "가중 학습값" },
+  },
+  "ai/cost-sensitive-thresholding": {
+    parent: "ai/imbalanced-data",
+    position: { input: "보정 확률", label: "행동 기준", output: "알림 여부" },
+  },
+  "ai/imbalanced-classification-evaluation": {
+    parent: "ai/imbalanced-data",
+    position: { input: "판정 결과", label: "결과 해석", output: "세 가지 보고" },
+  },
+  "ai/prediction-time-feature-availability": {
+    parent: "ai/competition-workflow",
+    position: { input: "원본 기록", label: "정보 마감", output: "허용 입력" },
+  },
+  "ai/paired-experiment-design": {
+    parent: "ai/competition-baseline",
+    position: { input: "두 실행 점수", label: "짝 비교", output: "채택 판정" },
+  },
+  "ai/competition-submission-control": {
+    parent: "ai/competition-workflow",
+    position: { input: "외부 평가 점수", label: "제출 관리", output: "동결한 후보" },
+  },
+  "ai/model-selection-bias": {
+    parent: "ai/competition-workflow",
+    position: { input: "후보 점수", label: "최고 점수 선택", output: "새 자료 평가" },
+  },
+  "ai/validation-feedback-audit": {
+    parent: "ai/cross-validation",
+    position: { input: "두 점수표", label: "점수 감사", output: "변경 이력" },
+  },
+  "ai/metric-selection-protocol": {
+    parent: "ai/evaluation-metrics",
+    position: { input: "정책 후보", label: "출시 선택", output: "승인 판정" },
+  },
+  "ai/grouped-validation": {
+    parent: "ai/cross-validation",
+    position: { input: "같은 사람의 여러 행", label: "대상 단위 분할", output: "겹침 없는 평가" },
+  },
+  "ai/walk-forward-validation": {
+    parent: "ai/cross-validation",
+    position: { input: "시각 있는 기록", label: "시간 순 분할", output: "당시 조건 점수" },
+  },
+  "ai/ranking-metrics": {
+    parent: "ai/evaluation-metrics",
+    position: { input: "검색 결과 목록", label: "목록 단위 채점", output: "집단별 평균" },
+  },
+  "ai/adaptive-hyperparameter-search": {
+    parent: "ai/hyperparameter-tuning",
+    position: { input: "시행 이력", label: "다음 후보 제안", output: "다음 설정" },
+  },
+  "ai/multi-fidelity-pruning": {
+    parent: "ai/hyperparameter-tuning",
+    position: { input: "후보 아홉", label: "자원 나눠 주기", output: "남은 후보" },
+  },
+  "ai/multi-objective-hpo": {
+    parent: "ai/hyperparameter-tuning",
+    position: { input: "잰 후보들", label: "한도와 지배", output: "고른 후보" },
+  },
+  "ai/ecod": {
+    parent: "ai/gradient-boosting",
+    position: { input: "거래 row", label: "이상치 순위", output: "검토 순서" },
+  },
+  "ai/catboost-ordered-learning": {
+    parent: "ai/gradient-boosting",
+    position: { input: "순서 매긴 행", label: "누출 없는 기울기", output: "대칭 트리" },
+  },
+  "ai/time-features": {
+    parent: "ai/gradient-boosting",
+    position: { input: "시각 있는 기록", label: "시간 특성", output: "예측 행" },
+  },
+  "ai/sequence-modeling-tabular": {
+    parent: "ai/tabular-deep-learning",
+    position: { input: "사건 기록", label: "행동 순서", output: "순서 표현" },
+  },
+  "ai/dinov3-self-supervised-backbone": {
+    parent: "ai/vision-backbone-selection",
+    position: { input: "라벨 없는 사진", label: "자기지도 백본", output: "얼린 패치 특징" },
+  },
+  "ai/multiview-fusion": {
+    parent: "ai/image-classification-pipeline",
+    position: { input: "나눠 온 사진", label: "여러 관측", output: "상품 판정 하나" },
+  },
+  "ai/video-understanding": {
+    parent: "ai/vision-backbone-selection",
+    position: { input: "영상 frame", label: "시간 관측", output: "관측 시간·빈도" },
+  },
+  "ai/video-clip-sampling": {
+    parent: "ai/vision-backbone-selection",
+    position: { input: "10초 영상", label: "clip 선택", output: "coverage·기록" },
+  },
+  "ai/video-convolution-architectures": {
+    parent: "ai/vision-backbone-selection",
+    position: { input: "30fps 영상", label: "영상 Conv", output: "시간 특징" },
+  },
+  "ai/video-transformers": {
+    parent: "ai/vision-backbone-selection",
+    position: { input: "30fps 영상", label: "영상 ViT", output: "token 열" },
+  },
+  "ai/deepfake-detection": {
+    parent: "ai/image-classification-pipeline",
+    position: { input: "원본 영상", label: "평가 분리", output: "주장 범위" },
+  },
+  "ai/deepfake-preprocessing-lineage": {
+    parent: "ai/image-classification-pipeline",
+    position: { input: "원본 시각", label: "얼굴 전처리", output: "입력 영수증" },
+  },
+  "ai/deepfake-frequency-evidence": {
+    parent: "ai/vision-backbone-selection",
+    position: { input: "얼굴 입력", label: "주파수 단서", output: "공동 오류" },
+  },
+  "ai/deepfake-video-decisions": {
+    parent: "ai/image-probability-decisions",
+    position: { input: "프레임 점수", label: "영상 판정", output: "영상 행동" },
+  },
+  "ai/deepfake-dataset-governance": {
+    parent: "ai/image-classification-pipeline",
+    position: { input: "파생 자료", label: "자료 범위", output: "주장 근거" },
+  },
+  "ai/simclr-infonce": {
+    parent: "ai/contrastive-learning",
+    position: { input: "view 6개", label: "NT-Xent 분류", output: "batch loss" },
+  },
+  "ai/triplet-metric-learning": {
+    parent: "ai/contrastive-learning",
+    position: { input: "사진 세 장", label: "margin 비교", output: "D₁ 선택" },
+  },
+  "ai/supervised-contrastive-learning": {
+    parent: "ai/contrastive-learning",
+    position: { input: "label 붙은 view", label: "positive 모음", output: "anchor loss" },
+  },
+  "ai/contrastive-evaluation": {
+    parent: "ai/contrastive-learning",
+    position: { input: "새 encoder", label: "평가와 출시", output: "출시 판정" },
+  },
+  "ai/continued-pretraining": {
+    parent: "ai/domain-finetuning",
+    position: { input: "전문 문서", label: "추가 학습", output: "남길 checkpoint" },
+  },
+  "ai/domain-task-finetuning": {
+    parent: "ai/domain-finetuning",
+    position: { input: "행동 예시", label: "과제 학습", output: "통과한 모델" },
+  },
+  "ai/domain-data-governance": {
+    parent: "ai/domain-finetuning",
+    position: { input: "전문 데이터", label: "데이터 경계", output: "주장 범위" },
+  },
+  "ai/lexical-retrieval-bm25-inverted-index": {
+    parent: "ai/bi-encoder-retrieval",
+    position: { input: "검색어", label: "단어 색인", output: "후보 순위" },
+  },
+  "ai/embedding-model-fine-tuning": {
+    parent: "ai/bi-encoder-retrieval",
+    position: { input: "정답 쌍", label: "임베딩 미세조정", output: "새 문서 색인" },
+  },
+  "ai/reranker-finetuning": {
+    parent: "ai/bi-encoder-retrieval",
+    position: { input: "후보 50개", label: "리랭커", output: "새 순서" },
+  },
+  "ai/embedding-serving-contract": {
+    parent: "ai/vector-search-and-ann-indexes",
+    position: { input: "색인과 질의", label: "서빙 계약", output: "같은 세대" },
+  },
+  "ai/image-embedding-pipeline": {
+    parent: "ai/sentence-embeddings",
+    position: { input: "사진 한 장", label: "이미지 벡터", output: "벡터 하나" },
+  },
+  "ai/image-text-contrastive-pretraining": {
+    parent: "ai/contrastive-learning",
+    position: { input: "사진·캡션", label: "두 인코더", output: "같은 공간" },
+  },
+  "ai/retrieval-embedding-distillation-pipeline": {
+    parent: "ai/domain-finetuning",
+    position: { input: "문서 풀", label: "증류 사례", output: "student" },
+  },
+  "ai/document-parsing-and-table-extraction": {
+    parent: "ai/rag-ingestion-and-chunking",
+    position: { input: "원본 문서", label: "구조 파싱", output: "구조 있는 글" },
+  },
+  "ai/query-transformation-and-adaptive-retrieval": {
+    parent: "ai/retrieval-ranking-funnel",
+    position: { input: "모호한 질문", label: "질의 변환", output: "검색 근거" },
+  },
+  "ai/knowledge-graph-construction": {
+    parent: "ai/rag-ingestion-and-chunking",
+    position: { input: "흩어진 문서", label: "그래프 구축", output: "검증 그래프" },
+  },
+  "ai/graphrag-community-and-multihop-search": {
+    parent: "ai/retrieval-ranking-funnel",
+    position: { input: "지식 그래프", label: "묶음 검색", output: "답변 문맥" },
+  },
+  "ai/context-provenance-freshness": {
+    parent: "ai/rag-context-assembly-and-evaluation",
+    position: { input: "검색한 조각", label: "출처·최신성", output: "믿을 정본" },
+  },
+  "ai/fine-tuning-tradeoffs-forgetting-and-merging": {
+    parent: "ai/lora-training-and-release",
+    position: { input: "바꿀 목표", label: "득실과 합치기", output: "남길 모델" },
+  },
+  "ai/continual-learning-foundations": {
+    parent: "ai/lora-training-and-release",
+    position: { input: "배포한 모델", label: "계속 배우기", output: "갱신 주기" },
+  },
+  "ai/prompt-engineering": {
+    parent: "ai/llm-gateway-and-model-routing",
+    position: { input: "모호한 요청", label: "요청 계약", output: "판정할 요청" },
+  },
+  "ai/prompt-few-shot": {
+    parent: "ai/llm-gateway-and-model-routing",
+    position: { input: "예시 몇 쌍", label: "예시 조건", output: "조건 붙은 요청" },
+  },
+  "ai/xml-prompting": {
+    parent: "ai/llm-gateway-and-model-routing",
+    position: { input: "지시와 자료", label: "태그로 경계", output: "검사할 출력" },
+  },
+  "ai/laya-system1-decision-model": {
+    parent: "ai/llm-gateway-and-model-routing",
+    position: { input: "청구 문의", label: "글 없이 판단", output: "확률 답" },
+  },
+  "ai/model-and-data-licensing": {
+    parent: "ai/base-model-selection",
+    position: { input: "후보 모델·자료", label: "이용 조건", output: "읽은 조항 카드" },
+  },
+  "ai/lora-variants-and-settings": {
+    parent: "ai/finetuning-run-guide",
+    position: { input: "돌린 설정", label: "LoRA 변형", output: "고른 손잡이" },
+  },
+  "ai/response-distillation-practice": {
+    parent: "ai/encoder-classifier-finetuning",
+    position: { input: "교사 답", label: "응답 증류", output: "학생 모델" },
+  },
+  "ai/owl-inference-shacl-validation-sparql": {
+    parent: "ai/ontology-four-traditions",
+    position: { input: "같은 업무 규칙", label: "추론과 검사", output: "규칙 둘 곳" },
+  },
+  "ai/ontology-schema-evolution-and-failures": {
+    parent: "ai/ontology-identifiers-time-history",
+    position: { input: "모델 변경", label: "스키마 변경", output: "안전한 적용 순서" },
+  },
+  "ai/quantization-aware-training": {
+    parent: "ai/quantization",
+    position: { input: "float 가중치", label: "재학습", output: "오차 견딘 가중치" },
+  },
+  "ai/quantization-formats-and-granularity": {
+    parent: "ai/quantization",
+    position: { input: "양자화 규약", label: "형식·단위", output: "scale 구성" },
+  },
+  "ai/smoothquant-activation-smoothing": {
+    parent: "ai/ptq-calibration",
+    position: { input: "채널 이상치", label: "SmoothQuant", output: "W8A8 모델" },
+  },
+  "ai/sub-4bit-quantization": {
+    parent: "ai/block-scaled-fp4-formats",
+    position: { input: "4.5비트 모델", label: "4비트 아래", output: "2비트·삼진" },
+  },
+  "ai/sequence-distillation": {
+    parent: "ai/knowledge-distillation",
+    position: { input: "teacher 문장", label: "문자열 증류", output: "학습 데이터" },
+  },
+  "ai/on-policy-distillation": {
+    parent: "ai/knowledge-distillation",
+    position: { input: "student 생성", label: "On-policy", output: "첨삭 신호" },
+  },
+  "ai/self-distillation": {
+    parent: "ai/knowledge-distillation",
+    position: { input: "이전 세대", label: "자기 증류", output: "다음 세대" },
+  },
+  "ai/unstructured-pruning": {
+    parent: "ai/pruning",
+    position: { input: "지울 연결", label: "개별 weight", output: "불규칙 mask" },
+  },
+  "ai/structured-pruning": {
+    parent: "ai/pruning",
+    position: { input: "지울 단위", label: "구조 가지치기", output: "작은 행렬" },
+  },
+  "ai/one-shot-llm-pruning": {
+    parent: "ai/pruning",
+    position: { input: "prompt 표본", label: "한 번에 고르기", output: "layer별 mask" },
+  },
+  "ai/pruning-recovery-deployment": {
+    parent: "ai/pruning",
+    position: { input: "정한 mask", label: "복구·배포", output: "승인한 파일" },
+  },
 };

@@ -6,7 +6,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 글 머리 큰 그림: ai/lightgbm-efficient-trees(4권 8장 8.3). 장 층의 "LightGBM" 칸(C0·R1)을 확대한 그림이다.
  * 주인공 ‘요청 하나’(분홍 원 점, C0·R0)는 행 10,000개의 통계다. 숫자는 모두 글의 예다.
  */
-const ZOOM = { path: ["4권 만들기", "표 데이터", "LightGBM"], origin: { x: 66, y: 99 } } as const;
+const ZOOM = { path: ["4권 만들기", "표 데이터", "LightGBM"], origin: { x: 66, y: 173 } } as const;
 const N = (id: string, label: string, role: string, x: number, y: number, tone: ShortNode["tone"] = "base"): ShortNode => ({ id, label, role, x, y, tone });
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {

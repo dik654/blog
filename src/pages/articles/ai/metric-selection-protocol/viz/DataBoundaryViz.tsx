@@ -12,10 +12,10 @@ const VALUES = [
 ] as const;
 
 const SCENES = [
-  { label: "train-v12", summary: "결과: 학습 산출물 C17·C24·C29", column: 0, breach: false, note: "학습 자료는 미분 가능한 손실로 가중치만 바꿉니다. 행동 기준과 실행 설정은 아직 고르지 않습니다." },
-  { label: "validation-v7", summary: "결과: 정책 하나", column: 1, breach: false, note: "가중치는 건드리지 않고, 산출물·행동 기준·실행 설정을 묶은 정책 후보를 사전 선택 규칙으로 비교해 하나를 고릅니다." },
-  { label: "outer-v3", summary: "결과: 승인 또는 거절", column: 2, breach: false, note: "독립 최종 자료는 고정된 정책을 그대로 실행해 사전 승인 규칙으로 판정합니다. 여기서는 아무 값도 조정하지 않습니다." },
-  { label: "경계를 넘으면", summary: "outer-v3도 validation 역할", column: 2, breach: true, note: "outer-v3의 recall을 보고 행동 기준 0.62를 다시 맞추는 순간 outer-v3는 선택에 쓰인 자료가 됩니다. 바뀐 정책에는 새 독립 최종 자료가 필요합니다." },
+  { label: "train-v12", summary: "결과: 학습 산출물 C17·C24·C29", column: 0, breach: false, note: "학습 자료는 미분 가능한 손실로 가중치만 바꾼다. 행동 기준과 실행 설정은 아직 고르지 않는다." },
+  { label: "validation-v7", summary: "결과: 정책 하나", column: 1, breach: false, note: "가중치는 건드리지 않고, 산출물·행동 기준·실행 설정을 묶은 정책 후보를 사전 선택 규칙으로 비교해 하나를 고른다." },
+  { label: "outer-v3", summary: "결과: 승인 또는 거절", column: 2, breach: false, note: "독립 최종 자료는 고정된 정책을 그대로 실행해 사전 승인 규칙으로 판정한다. 여기서는 어떤 값도 조정하지 않는다." },
+  { label: "경계를 넘으면", summary: "outer-v3도 validation 역할", column: 2, breach: true, note: "outer-v3의 recall을 보고 행동 기준 0.62를 다시 맞추는 순간 outer-v3는 선택에 쓰인 자료가 된다. 바뀐 정책에는 새 독립 최종 자료가 필요하다." },
 ] as const;
 
 function tone(text: string, on: boolean) {
@@ -28,8 +28,8 @@ export default function DataBoundaryViz() {
   return (
     <SceneShell
       eyebrow="자료별 권한"
-      title="어느 자료가 어떤 값을 바꿀 수 있는가"
-      description="세로줄이 자료, 가로줄이 값입니다. 채운 칸만 그 자료에서 움직입니다. 정책은 학습 산출물·행동 기준(긴급으로 분류하기 시작할 점수 경계)·실행 설정의 묶음이고, outer-v3는 독립 최종 자료입니다. 이름과 값은 설명용 가정입니다."
+      title="어느 자료가 어떤 값을 바꿀 수 있나"
+      description="세로줄이 자료, 가로줄이 값이다. 채운 칸만 그 자료에서 움직인다. 정책은 학습 산출물·행동 기준(긴급으로 분류하기 시작할 점수 경계)·실행 설정의 묶음이고 outer-v3는 독립 최종 자료다. 이름과 값은 설명용 가정이다."
       ariaLabel="train, validation, outer 자료가 각각 바꿀 수 있는 값과 경계 위반의 결과"
       scenes={SCENES}
       render={(active) => {

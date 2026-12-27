@@ -26,7 +26,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "Activation [−2, 6] · asymmetric",
     summary: "s ≈ 0.0314 · z = 64",
-    note: "8bit code 0…255 전체를 실제 값이 있는 [−2, 6]에 맞춥니다. 실수 0은 code 범위의 가운데(127.5 근처)가 아니라 code 64에 놓입니다. Range 전체를 옮긴 셈입니다.",
+    note: "8bit code 0…255 전체를 실제 값이 있는 [−2, 6]에 맞춘다. 그러면 실수 0은 code 범위의 가운데(127.5 근처)가 아니라 code 64에 놓이니, range 전체를 옮긴 셈이다.",
     data: [-2, 6],
     cover: [-2, 6],
     codes: [0, 255],
@@ -39,7 +39,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "대조 (가정) · 같은 [−2, 6]을 symmetric으로",
     summary: "s ≈ 0.0472 · code 85개 빈자리",
-    note: "Zero-point를 0으로 묶으면 큰 쪽 6에 맞춰 [−6, 6]을 덮어야 합니다. 값이 없는 [−6, −2) 구간에 code −127…−43, 85개가 쓰이고, 남은 code로 실제 값을 나누니 step이 asymmetric의 약 1.5배(0.0472 ÷ 0.0314)로 넓어집니다.",
+    note: "Zero-point를 0으로 묶으면 큰 쪽 6에 맞춰 [−6, 6]을 덮어야 한다. 값이 없는 [−6, −2) 구간에 code −127…−43, 85개가 쓰이고, 남은 code로 실제 값을 나누니 step이 asymmetric의 약 1.5배(0.0472 ÷ 0.0314)로 넓어진다.",
     data: [-2, 6],
     cover: [-6, 6],
     codes: [-127, 127],
@@ -54,7 +54,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "Weight [−3, 3] · symmetric",
     summary: "s ≈ 0.0236 · z = 0",
-    note: "원점 대칭인 weight range는 zero-point 0으로 code −127…127의 양쪽을 모두 실제 값에 씁니다. 빈 구간이 생기지 않습니다.",
+    note: "원점에 대칭인 weight range는 zero-point 0인 채로 code −127…127의 양쪽을 모두 실제 값에 쓰니 빈 구간이 생기지 않는다.",
     data: [-3, 3],
     cover: [-3, 3],
     codes: [-127, 127],
@@ -78,8 +78,8 @@ export default function ZeroPointMappingViz() {
     <SceneShell
       eyebrow="Zero-point와 대칭"
       title="Zero-point는 실수 0을 어느 code에 둘지 정해 range를 옮긴다"
-      description="위 줄은 실수값(−6…6), 아래 줄은 8bit 정수 code입니다. 띠는 code가 덮는 실수 구간이고, 진한 부분이 실제 값이 있는 구간입니다. 선은 같은 값을 잇습니다."
-      note="Symmetric code 범위 −127…127은 본문의 3/127 계산과 같은 규약입니다. 두 번째 장면은 비교를 위한 가정입니다."
+      description="위 줄은 실수값(−6…6), 아래 줄은 8bit 정수 code다. 띠는 code가 덮는 실수 구간이고 진한 부분이 실제 값이 있는 구간이며, 선은 같은 값끼리 잇는다."
+      note="Symmetric code 범위 −127…127은 본문의 3/127 계산과 같은 규약이다. 두 번째 장면은 비교를 위한 가정이다."
       ariaLabel="실수 range가 8bit code로 옮겨지는 방식: asymmetric과 symmetric 비교"
       scenes={SCENES}
       render={(active) => {

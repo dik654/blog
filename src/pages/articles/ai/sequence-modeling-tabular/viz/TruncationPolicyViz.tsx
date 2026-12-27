@@ -33,28 +33,28 @@ const SCENES = [
     summary: `${KEEP} 남김 · ${DROPPED} 버림`,
     fate: "lost" as Fate,
     fateText: "precursor 사라짐",
-    note: `1,000개 중 오른쪽(최근) 128개만 tensor에 들어가고 ${DROPPED}개는 버려집니다. 잘린 event는 나중에 복구되지 않으므로, 오래된 구간에 있던 precursor도 함께 없어집니다.`,
+    note: `1,000개 중 오른쪽(최근) 128개만 tensor에 들어가고 ${DROPPED}개는 버려진다. 잘린 event는 나중에 되살릴 수 없으므로, 오래된 구간에 있던 precursor도 함께 없어진다.`,
   },
   {
     label: "균등 sampling",
     summary: "1,000개 전체에서 128개를 고르게",
     fate: "depends" as Fate,
     fateText: "표본 간격에 걸리는지에 따라 다름",
-    note: "자리 수는 똑같이 128개지만 오래된 구간에서도 고르게 뽑습니다. 대신 뽑힌 표본 사이에 놓인 event는 빠지므로, precursor가 남는지는 그 위치가 표본에 걸리는지에 달립니다.",
+    note: "자리 수는 똑같이 128개지만 오래된 구간에서도 고르게 뽑는다. 대신 뽑힌 표본 사이에 놓인 event는 빠지므로, precursor가 남는지는 그 위치가 표본에 걸리는지에 달렸다.",
   },
   {
     label: "중요 event 보존",
     summary: "중요 event는 위치와 무관하게 남김",
     fate: "kept" as Fate,
     fateText: "precursor를 중요 event로 지정했다면 남음",
-    note: "중요하다고 지정한 event는 오래된 구간에 있어도 남기고, 나머지 자리를 최근 event로 채웁니다(두 몫의 배분은 가정입니다). recent-only와 같은 cutoff·split에 놓고 비교해야 차이를 판정할 수 있습니다.",
+    note: "중요하다고 지정한 event는 오래된 구간에 있어도 남기고 나머지 자리를 최근 event로 채운다(두 몫의 배분은 가정이다). recent-only와 같은 cutoff·split에 놓고 비교해야 차이를 판정할 수 있다.",
   },
   {
     label: "오래된 구간 요약",
     summary: "최근은 원본 · 오래된 쪽은 요약",
     fate: "depends" as Fate,
     fateText: "요약이 이 evidence를 담는지에 따라 다름",
-    note: "최근 구간은 event 그대로 두고 오래된 구간은 몇 개의 hierarchical summary로 바꿉니다(요약 칸 수는 가정). 요약이 어떤 target evidence를 버리는지는 length slice와 positive-pattern coverage로 확인합니다.",
+    note: "최근 구간은 event 그대로 두고 오래된 구간은 몇 개의 hierarchical summary로 바꾼다(요약 칸 수는 가정). 요약이 어떤 target evidence를 버리는지는 length slice와 positive-pattern coverage로 확인한다.",
   },
 ] as const;
 
@@ -63,7 +63,7 @@ export default function TruncationPolicyViz() {
     <SceneShell
       eyebrow="Truncation policy"
       title="1,000개 history를 128 자리에 담는 네 방법"
-      description="가로 막대 하나가 event 1,000개짜리 history이며 왼쪽이 오래된 쪽, 오른쪽이 cutoff 직전입니다. 파란 부분이 남는 event, 빨간 표시는 precursor(목표 사건보다 먼저 나타나는 단서 event)입니다. precursor의 위치는 설명용 가정입니다."
+      description="가로 막대 하나가 event 1,000개짜리 history이며 왼쪽이 오래된 쪽, 오른쪽이 cutoff 직전이다. 파란 부분이 남는 event, 빨간 표시는 precursor(목표 사건보다 먼저 나타나는 단서 event)다. precursor의 위치는 설명용 가정이다."
       ariaLabel="event 1,000개를 128개로 줄이는 네 truncation 정책이 남기는 위치와 precursor 보존 여부"
       scenes={SCENES}
       render={(active) => {

@@ -6,10 +6,10 @@ import WideSvgViewport from "@/components/viz/WideSvgViewport";
 /** 본문 대응: Overview.tsx — 사진이 벡터가 되기까지의 세 결정 */
 const SCENES = ["원본 사진", "전처리", "토큰 출력", "벡터 하나"] as const;
 const NOTES = [
-  "해상도와 종횡비가 제각각인 상태입니다. 텍스트에는 없는 축입니다.",
-  "고정 크기로 맞추면서 무엇을 버릴지 결정합니다. 이 설정이 색인 전체에 일관돼야 합니다.",
-  "출력은 벡터 하나가 아니라 요약 토큰·보조 토큰·패치 토큰의 시퀀스입니다.",
-  "무엇을 어떻게 합칠지, 그리고 정규화할지가 마지막 결정입니다.",
+  "해상도와 종횡비가 제각각인 상태다. 텍스트에는 없는 축이다.",
+  "고정 크기로 맞추면서 무엇을 버릴지 결정한다. 이 설정이 색인 전체에 일관돼야 한다.",
+  "출력은 벡터 하나가 아니라 요약 토큰·보조 토큰·패치 토큰의 시퀀스다.",
+  "무엇을 어떻게 합칠지, 그리고 정규화할지가 마지막 결정이다.",
 ] as const;
 
 const IMG = "#6366f1";
@@ -24,9 +24,9 @@ export default function PipelineViz() {
   return (
     <VizFrame
       eyebrow="임베딩 파이프라인"
-      title="백본은 가운데 한 칸일 뿐입니다"
-      description="품질을 가르는 결정은 모델 앞뒤에 있습니다."
-      note="패치 개수는 입력 해상도와 패치 크기로 정해지며 그림에서는 줄여 그렸습니다."
+      title="백본은 가운데 한 칸일 뿐이다"
+      description="품질을 가르는 결정은 모델 앞뒤에 있다."
+      note="패치 개수는 입력 해상도와 패치 크기로 정해지며 그림에서는 줄여 그렸다."
     >
       <div
         id={scenes.playbackId}
@@ -102,7 +102,7 @@ export default function PipelineViz() {
               </g>
             )}
             <text x={20} y={176} fontSize={9} fill={MUTED}>
-              모델을 바꾸지 않아도 이 결정만으로 검색 결과가 달라집니다
+              모델을 바꾸지 않아도 이 결정만으로 검색 결과가 달라진다
             </text>
           </svg>
           </WideSvgViewport>

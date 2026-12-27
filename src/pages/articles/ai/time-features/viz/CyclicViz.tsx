@@ -5,7 +5,7 @@ export default function CyclicViz() {
     <figure data-viz="cyclic-boundary-geometry" className="min-w-0 rounded-xl border border-border/75 bg-card p-4 sm:p-6">
       <figcaption>
         <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary/75">Scalar line → cyclic coordinates</p>
-        <p className="mt-2 text-lg font-semibold">23시와 0시는 숫자선에서는 멀지만 원 위에서는 이웃입니다</p>
+        <p className="mt-2 text-lg font-semibold">23시와 0시는 숫자선에서는 멀지만 원 위에서는 이웃이다</p>
       </figcaption>
       <div className="mt-6 grid min-w-0 gap-8 md:grid-cols-2 md:items-center">
         <div className="min-w-0">
@@ -14,7 +14,7 @@ export default function CyclicViz() {
           <div className="mt-[-7px] flex justify-between">
             {hours.map((hour) => <div key={hour} className="text-center"><span className="mx-auto block h-3 w-3 rounded-full border border-border bg-background"/><p className="mt-2 font-mono text-xs">{hour}</p></div>)}
           </div>
-          <p className="mt-5 text-xs leading-5 text-muted-foreground">|23−0| = 23이라 경계 양쪽이 가장 멀게 보입니다.</p>
+          <p className="mt-5 text-xs leading-5 text-muted-foreground">|23−0| = 23이라 경계 양쪽이 가장 멀게 보인다.</p>
         </div>
         <div className="min-w-0">
           <p className="text-sm font-semibold">Unit-circle 좌표</p>
@@ -28,7 +28,7 @@ export default function CyclicViz() {
               })}
             </div>
           </div>
-          <p className="mt-4 text-xs leading-5 text-muted-foreground">Angle 차이는 2π/24뿐이어서 두 point가 가까이 놓입니다.</p>
+          <p className="mt-4 text-xs leading-5 text-muted-foreground">Angle 차이는 2π/24뿐이어서 두 point가 가까이 놓인다.</p>
         </div>
       </div>
     </figure>

@@ -15,18 +15,18 @@ const RULES = [
 ] as const;
 
 const SCENES = [
-  { label: "model을 직접 지정", summary: "1번 규칙에서 멈춤", hit: 0, result: "지정한 checkpoint", note: "호출자가 model을 적으면 첫 규칙이 일치하므로 아래 규칙은 보지 않습니다." },
-  { label: "지정 없는 영어 문의", summary: "6번 규칙 → English", hit: 5, result: "English", note: "위 다섯 규칙에 해당하는 값이 없으면(가정) 내장 분석까지 내려갑니다. 청구 문의처럼 영어 라틴 문자이면 English로 보냅니다." },
-  { label: "지정 없는 다른 문자", summary: "6번 규칙 → multilingual", hit: 5, result: "multilingual", note: "다른 문자나 다른 언어이면 multilingual로 보냅니다. 카드는 English checkpoint가 크메르어에서 정답률 0.000에 확신 0.952였다고 적으므로, 확신 문턱 대신 forward 전에 이렇게 고릅니다." },
-  { label: "짧거나 모호한 글", summary: "확정 못 함 → multilingual", hit: 5, result: "multilingual (기본값)", note: "내장 분석이 언어를 확정하지 못하면 0.4.0부터 기본값인 multilingual로 보냅니다. route()는 모델을 올리지 않고 고른 model과 reason을 먼저 돌려줍니다." },
+  { label: "model을 직접 지정", summary: "1번 규칙에서 멈춤", hit: 0, result: "지정한 checkpoint", note: "호출자가 model을 적으면 첫 규칙이 일치하므로 아래 규칙은 보지 않는다." },
+  { label: "지정 없는 영어 문의", summary: "6번 규칙 → English", hit: 5, result: "English", note: "위 다섯 규칙에 해당하는 값이 없으면(가정) 내장 분석까지 내려간다. 청구 문의처럼 영어 라틴 문자면 English로 보낸다." },
+  { label: "지정 없는 다른 문자", summary: "6번 규칙 → multilingual", hit: 5, result: "multilingual", note: "다른 문자나 다른 언어면 multilingual로 보낸다. 카드는 English checkpoint가 크메르어에서 정답률 0.000에 확신 0.952였다고 적으므로, 확신 문턱 대신 forward 전에 이렇게 고른다." },
+  { label: "짧거나 모호한 글", summary: "확정 못 함 → multilingual", hit: 5, result: "multilingual (기본값)", note: "내장 분석이 언어를 확정하지 못하면 0.4.0부터 기본값인 multilingual로 보낸다. route()는 모델을 올리지 않고 고른 model과 reason을 먼저 돌려준다." },
 ] as const;
 
 export default function RouterCascadeViz() {
   return (
     <SceneShell
       eyebrow="Laya v0.4.15 route()"
-      title="Router는 위에서부터 확인하고 처음 일치한 규칙을 씁니다"
-      description="한 줄이 규칙 하나입니다. 회색은 확인했지만 값이 없어 지나친 규칙, 파랑은 결정한 규칙, 흐린 줄은 보지 않은 규칙입니다. 요청 네 개는 설명을 위한 예입니다. (가정)"
+      title="Router는 위에서부터 확인하고 처음 일치한 규칙을 쓴다"
+      description="한 줄이 규칙 하나다. 회색은 확인했지만 값이 없어 지나친 규칙, 파랑은 결정한 규칙, 흐린 줄은 보지 않은 규칙이다. 요청 네 개는 설명을 위한 예다. (가정)"
       ariaLabel="checkpoint를 고르는 여섯 규칙과 요청별로 멈추는 위치"
       scenes={SCENES}
       render={(active) => {

@@ -19,22 +19,22 @@ const SCENES = [
   {
     label: "Joint: 표 전체",
     summary: "1,568² = 2,458,624",
-    note: "Score matrix는 query token(행)과 key token(열)의 모든 조합을 칸으로 펼친 표입니다. 칸 하나가 attention pair 하나입니다. 행과 열을 t0의 공간 196개, t1의 196개 … 순서로 놓으면 큰 칸 하나가 196×196 블록이고, joint attention은 64개 블록을 모두 채웁니다.",
+    note: "Score matrix는 query token(행)과 key token(열)의 모든 조합을 칸으로 펼친 표이고, 칸 하나가 attention pair 하나다. 행과 열을 t0의 공간 196개, t1의 196개 … 순서로 놓으면 큰 칸 하나가 196×196 블록이고, joint attention은 64개 블록을 모두 채운다.",
   },
   {
     label: "Temporal stage: 블록마다 대각선 한 줄",
     summary: "196 × 8² = 12,544",
-    note: "Divided block은 먼저 같은 공간 위치의 시간 token끼리 비교합니다. 공간 번호가 같은 칸은 64개 블록마다 대각선 한 줄(196칸)에 놓이므로 64×196=12,544칸입니다. 선은 보이도록 굵게 그렸고 실제 폭은 블록의 1/196입니다.",
+    note: "Divided block은 먼저 같은 공간 위치의 시간 token끼리 비교한다. 공간 번호가 같은 칸은 64개 블록마다 대각선 한 줄(196칸)에 놓이므로 64×196=12,544칸이다. 선은 보이도록 굵게 그렸을 뿐 실제 폭은 블록의 1/196이다.",
   },
   {
     label: "Spatial stage: 대각선 블록 8개",
     summary: "8 × 196² = 307,328",
-    note: "다음으로 같은 시간의 공간 token끼리 비교합니다. 시간 번호가 같은 칸은 대각선의 196×196 블록 8개뿐이므로 64개 블록 중 8개, 전체 표의 1/8입니다.",
+    note: "다음으로 같은 시간의 공간 token끼리 비교한다. 시간 번호가 같은 칸은 대각선의 196×196 블록 8개뿐이므로 64개 블록 중 8개, 전체 표의 1/8이다.",
   },
   {
     label: "Divided 합계와 비어 있는 칸",
     summary: "307,328 + 12,544 = 319,872",
-    note: "두 stage를 따로 세어 더하면 319,872 pair로 joint의 약 13.0%입니다. 대각선 블록 위의 선(8×196=1,568칸, 자기 자신과의 pair)은 두 stage에서 한 번씩 계산되므로 합에 두 번 들어갑니다. 시간도 공간도 다른 칸은 어느 stage에서도 직접 score를 계산하지 않습니다. 정보는 두 단계를 거쳐 전달될 수 있지만 한 번에 비교한 것은 아니며, 이 수는 실제 latency가 아닌 pair proxy입니다.",
+    note: "두 stage를 따로 세어 더하면 319,872 pair로 joint의 약 13.0%다. 대각선 블록 위의 선(8×196=1,568칸, 자기 자신과의 pair)은 두 stage에서 한 번씩 계산되므로 합에 두 번 들어간다. 시간도 공간도 다른 칸은 어느 stage에서도 직접 score를 계산하지 않는다. 정보는 두 단계를 거쳐 전달될 수 있지만 한 번에 비교한 것은 아니며, 이 수는 실제 latency가 아닌 pair proxy다.",
   },
 ] as const;
 
@@ -138,9 +138,9 @@ export default function ScoreMatrixAreaViz() {
     <VizFrame
       documentFlow
       eyebrow="Score matrix 면적 · T=8, S=196"
-      title="Joint는 표 전체, divided는 대각선 줄과 대각선 블록만 채웁니다"
-      description="정사각형 한 장이 1,568×1,568 score matrix(행=query, 열=key)이고, 작은 칸 하나는 196×196 블록입니다. 행과 열을 시간 위치 순서로 펼친 것은 그림을 위한 정렬입니다(가정). 아래 막대는 joint를 100%로 둔 pair 수입니다."
-      note="숫자는 본문의 pair proxy 공식을 그대로 계산한 값이며 실제 FLOPs·메모리·latency가 아닙니다."
+      title="Joint는 표 전체, divided는 대각선 줄과 대각선 블록만 채운다"
+      description="정사각형 한 장이 1,568×1,568 score matrix(행=query, 열=key)이고, 작은 칸 하나는 196×196 블록이다. 행과 열을 시간 위치 순서로 펼친 것은 그림을 위한 정렬이다(가정). 아래 막대는 joint를 100%로 둔 pair 수다."
+      note="숫자는 본문의 pair proxy 공식을 그대로 계산한 값이며 실제 FLOPs·메모리·latency가 아니다."
     >
       <div
         id={scenes.playbackId}

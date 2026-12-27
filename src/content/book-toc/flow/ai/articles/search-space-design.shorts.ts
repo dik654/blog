@@ -6,7 +6,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 글 머리 큰 그림: ai/search-space-design(4권 1부 6.2). 장 흐름의 "탐색 공간" 칸(C1·R1)을 확대한 그림이다.
  * 주인공 ‘자료 한 행’(분홍 원)은 C0·R0에 있고, 절마다 그 행이 겪는 일이 다음 모양으로 바뀐다. 숫자는 모두 글의 값(대부분 설명용 가정)이다.
  */
-const ZOOM = { path: ["자료에서 모델", "탐색·앙상블", "탐색 공간"], origin: { x: 222, y: 99 } } as const;
+const ZOOM = { path: ["자료에서 모델", "탐색·앙상블", "탐색 공간"], origin: { x: 66, y: 99 } } as const;
 
 type Tone = ShortNode["tone"];
 type Box = readonly [label: string, role: string, tone?: Tone];

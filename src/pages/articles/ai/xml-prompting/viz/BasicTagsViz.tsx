@@ -1,18 +1,18 @@
 import VizFrame from "@/components/viz/VizFrame";
 
 const syntax = [
-  ["One root", "<request> … </request>", "문서 전체를 하나의 root로 감쌉니다."],
-  ["Balanced tags", "<task>요약</task>", "시작 태그와 종료 태그를 짝짓습니다."],
-  ["Valid nesting", "<docs><doc>…</doc></docs>", "나중에 연 태그부터 먼저 닫습니다."],
-  ["Escaping", "A &amp; B · x &lt; 10", "데이터 속 <, >, &를 markup과 구분합니다."],
+  ["One root", "<request> … </request>", "문서 전체를 하나의 root로 감싼다."],
+  ["Balanced tags", "<task>요약</task>", "시작 태그와 종료 태그를 짝짓는다."],
+  ["Valid nesting", "<docs><doc>…</doc></docs>", "나중에 연 태그부터 먼저 닫는다."],
+  ["Escaping", "A &amp; B · x &lt; 10", "데이터 속 <, >, &를 markup과 구분한다."],
 ] as const;
 
 export default function BasicTagsViz() {
   return (
     <VizFrame
       eyebrow="XML syntax"
-      title="파서가 구조를 복원하려면 네 가지 문법 조건이 먼저 맞아야 합니다"
-      description="태그 이름의 의미를 정하기 전에 root·짝·중첩·escaping으로 well-formed XML을 만듭니다."
+      title="파서가 구조를 복원하려면 네 가지 문법 조건부터 맞아야 한다"
+      description="태그 이름의 의미를 정하기 전에 root·짝·중첩·escaping으로 well-formed XML을 만든다."
     >
       <ol className="grid gap-6 md:grid-cols-4">
         {syntax.map(([name, example, rule], index) => (

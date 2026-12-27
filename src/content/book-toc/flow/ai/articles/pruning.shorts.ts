@@ -6,7 +6,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 글 머리 큰 그림: ai/pruning(4권 7부 28장). 장 그림의 "가지치기" 칸(C1·R2)을 확대한 그림이다.
  * 주인공 "가중치"는 weight 10개이며 4개를 남기는 설명용 가정 값이다. 어느 자리를 남길지 고르는 방법은 글 범위 밖이다.
  */
-const ZOOM = { path: ["줄이고 짜기", "모델 경량화", "가지치기"], origin: { x: 222, y: 173 } } as const;
+const ZOOM = { path: ["줄이고 짜기", "모델 경량화", "가지치기"], origin: { x: 222, y: 192 } } as const;
 type Box = readonly [label: string, role: string, x: number, y: number, tone?: ShortNode["tone"]];
 const BOXES: readonly Box[] = [
   ["제거 대상", "0을 써도 계산", C[0], R[1]],

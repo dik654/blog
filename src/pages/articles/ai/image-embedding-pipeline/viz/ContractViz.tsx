@@ -6,10 +6,10 @@ import WideSvgViewport from "@/components/viz/WideSvgViewport";
 /** 본문 대응: PipelineContract.tsx — 지문 불일치가 만드는 조용한 고장 */
 const SCENES = ["색인 지문", "질의 지문 일치", "전처리만 변경", "백본 변경"] as const;
 const NOTES = [
-  "벡터마다 백본·전처리·풀링·정규화를 지문처럼 함께 저장합니다.",
-  "질의 경로가 같은 지문을 쓰면 두 벡터는 같은 공간에 있습니다.",
-  "전처리만 바뀌면 원본이 남아 있는 한 다시 계산해 부분 재색인이 가능합니다.",
-  "백본이 바뀌면 전량 재계산입니다. 차원이 같아도 섞어 쓰면 조용히 망가집니다.",
+  "벡터마다 백본·전처리·풀링·정규화를 지문처럼 함께 저장한다.",
+  "질의 경로가 같은 지문을 쓰면 두 벡터는 같은 공간에 있다.",
+  "전처리만 바뀌면 원본이 남아 있는 한 다시 계산해 부분 재색인이 가능하다.",
+  "백본이 바뀌면 전량 재계산이다. 차원이 같아도 섞어 쓰면 조용히 망가진다.",
 ] as const;
 
 const OKC = "#10b981";
@@ -26,9 +26,9 @@ export default function ContractViz() {
   return (
     <VizFrame
       eyebrow="파이프라인 지문"
-      title="차원이 같다고 같은 공간은 아닙니다"
-      description="색인 경로와 질의 경로의 네 항목을 나란히 놓고 비교합니다."
-      note="지문이 어긋나도 코드는 오류를 내지 않으므로 검사를 따로 둬야 합니다."
+      title="차원이 같다고 같은 공간은 아니다"
+      description="색인 경로와 질의 경로의 네 항목을 나란히 놓고 비교한다."
+      note="지문이 어긋나도 코드는 오류를 내지 않으므로 검사를 따로 둬야 한다."
     >
       <div
         id={scenes.playbackId}
@@ -90,7 +90,7 @@ export default function ContractViz() {
             )}
             {step === 1 && (
               <text x={24} y={182} fontSize={9} fontWeight={700} fill={OKC}>
-                네 항목이 모두 같아야 비교가 성립합니다
+                네 항목이 모두 같아야 비교가 성립한다
               </text>
             )}
           </svg>

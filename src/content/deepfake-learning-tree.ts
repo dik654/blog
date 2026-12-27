@@ -29,9 +29,9 @@ export const DEEPFAKE_LEARNING_NODES: readonly DeepfakeLearningNode[] = [
     parentHref: "/cs/ai/image-classification-pipeline#overview",
     parentLabel: "이미지 분류 · 데이터와 평가 경계",
     question:
-      "같은 원본에서 만든 파생본과 이미 본 생성 조건이 시험 자료에 섞일 때, 왜 좋은 점수가 새로운 딥페이크를 찾는 능력을 뜻하지 않을까요?",
+      "같은 원본에서 만든 파생본과 이미 본 생성 조건이 시험 자료에 섞일 때, 왜 좋은 점수가 새로운 딥페이크를 찾는 능력을 뜻하지 않을까?",
     closure:
-      "파일 수가 아니라 원본 영상·등장 인물 단위로 파생본을 묶고, 학습에서 가린 생성기·코덱·촬영 조건마다 위험을 따로 계산해야 평가 점수의 적용 범위를 말할 수 있습니다.",
+      "파일 수가 아니라 원본 영상·등장 인물 단위로 파생본을 묶고, 학습에서 가린 생성기·코덱·촬영 조건마다 위험을 따로 계산해야 평가 점수의 적용 범위를 말할 수 있다.",
   },
   {
     id: "preprocessing-lineage",
@@ -42,9 +42,9 @@ export const DEEPFAKE_LEARNING_NODES: readonly DeepfakeLearningNode[] = [
     parentHref: "/cs/ai/deepfake-detection#overview",
     parentLabel: "딥페이크 평가 지도 · 입력 증거",
     question:
-      "얼굴을 못 찾은 프레임을 버리면 탐지기가 쉬운 얼굴만 본 결과가 되는데, 실패까지 어떻게 평가 분모와 원본에 연결할까요?",
+      "얼굴을 못 찾은 프레임을 버리면 탐지기가 쉬운 얼굴만 본 결과가 되는데, 실패까지 어떻게 평가 분모와 원본에 연결할까?",
     closure:
-      "평가할 원본 시각을 먼저 고정하고 detect·track·crop의 성공과 실패를 모두 기록해야 coverage와 detector 성능을 분리해 설명할 수 있습니다.",
+      "평가할 원본 시각을 먼저 고정하고 detect·track·crop의 성공과 실패를 모두 기록해야 coverage와 detector 성능을 분리해 설명할 수 있다.",
   },
   {
     id: "frequency-evidence",
@@ -55,9 +55,9 @@ export const DEEPFAKE_LEARNING_NODES: readonly DeepfakeLearningNode[] = [
     parentHref: "/cs/ai/deepfake-detection#domain-risk",
     parentLabel: "딥페이크 평가 지도 · 조건별 위험",
     question:
-      "특정 생성기에서 보인 주파수 무늬가 코덱과 크기 변경 뒤에도 탐지 근거로 남는지 어떻게 구분할까요?",
+      "특정 생성기에서 보인 주파수 무늬가 코덱과 크기 변경 뒤에도 탐지 근거로 남는지 어떻게 구분할까?",
     closure:
-      "주파수 패턴을 보편 서명으로 가정하지 않고 같은 원본의 손상 조건과 공간 분기의 공동 오류를 비교해야 추가 단서인지 판단할 수 있습니다.",
+      "주파수 패턴을 보편 서명으로 가정하지 않고 같은 원본의 손상 조건과 공간 분기의 공동 오류를 비교해야 추가 단서인지 판단할 수 있다.",
   },
   {
     id: "video-decisions",
@@ -68,9 +68,9 @@ export const DEEPFAKE_LEARNING_NODES: readonly DeepfakeLearningNode[] = [
     parentHref: "/cs/ai/deepfake-detection#domain-risk",
     parentLabel: "딥페이크 평가 지도 · 조건별 위험",
     question:
-      "프레임마다 다른 점수를 길이가 다른 영상 하나의 판정으로 만들 때 무엇을 고정해야 후보를 공정하게 비교할 수 있을까요?",
+      "프레임마다 다른 점수를 길이가 다른 영상 하나의 판정으로 만들 때 무엇을 고정해야 후보를 공정하게 비교할 수 있을까?",
     closure:
-      "프레임 선택·coverage·집계·보정·임계값을 하나의 판정 계약으로 고정해야 모델 구조가 아닌 평가 차이를 성능 차이로 오인하지 않습니다.",
+      "프레임 선택·coverage·집계·보정·임계값을 하나의 판정 계약으로 고정해야 모델 구조가 아닌 평가 차이를 성능 차이로 오인하지 않는다.",
   },
   {
     id: "dataset-governance",
@@ -81,9 +81,9 @@ export const DEEPFAKE_LEARNING_NODES: readonly DeepfakeLearningNode[] = [
     parentHref: "/cs/ai/deepfake-detection#release",
     parentLabel: "딥페이크 평가 지도 · 주장 범위",
     question:
-      "어떤 원본·인물·생성기·코덱을 어느 split에서 썼는지와 사용할 권한을 어떻게 함께 추적합니까?",
+      "어떤 원본·인물·생성기·코덱을 어느 split에서 썼는지와 사용할 권한을 어떻게 함께 추적할까?",
     closure:
-      "파생 자료의 출처와 사용 범위를 manifest로 연결합니다. 조건별 독립 원본 수를 세어야 자료를 쓸 수 있는 범위와 점수가 뒷받침하는 범위를 함께 설명할 수 있습니다.",
+      "파생 자료의 출처와 사용 범위를 manifest로 연결하고 조건별 독립 원본 수까지 세어야, 자료를 쓸 수 있는 범위와 점수가 뒷받침하는 범위를 함께 설명할 수 있다.",
   },
 ] as const;
 

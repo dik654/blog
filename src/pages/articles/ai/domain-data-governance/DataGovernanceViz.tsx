@@ -20,8 +20,8 @@ function TraceScene({ id, labels, notes, children }: TraceSceneProps) {
   return (
     <VizFrame documentFlow
       eyebrow="한 데이터의 주장 경로"
-      title="열두 visit row가 배포 가능한 주장으로 바뀌는 네 단계"
-      description="Row를 세기 전에 공유 원인을 찾고, 그 원인을 split 사이에서 격리합니다. 이어서 삭제 가능한 lineage와 평가 근거가 있는 slice만 남깁니다."
+      title="열두 visit row가 배포 가능한 주장이 되기까지"
+      description="Row를 세기 전에 공유 원인부터 찾아 split 사이에서 격리한다. 그다음 삭제 가능한 lineage와 평가 근거가 있는 slice만 남긴다."
       className="my-8 !block !h-auto !max-h-none !overflow-visible [&>figcaption]:mb-3 [&>figcaption>h3]:mt-1 [&>figcaption>h3]:text-base [&>figcaption>h3]:leading-6 sm:[&>figcaption]:mb-5 sm:[&>figcaption>h3]:mt-2 sm:[&>figcaption>h3]:text-lg sm:[&>figcaption>h3]:leading-7"
       canvasClassName="!h-auto !max-h-none !overflow-visible !px-3 !py-4 sm:!p-7"
     >
@@ -62,17 +62,17 @@ function TraceScene({ id, labels, notes, children }: TraceSceneProps) {
 }
 
 const TRACE_LABELS = [
-  "열두 row 뒤의 환자 네 명을 찾습니다",
-  "같은 환자를 한 split에 두고 시간을 나눕니다",
-  "원본에서 checkpoint까지 삭제 경로를 잇습니다",
-  "근거가 충분한 cell만 주장 범위에 둡니다",
+  "열두 row 뒤에 있는 환자 네 명",
+  "같은 환자는 한 split에, 시간은 앞뒤로",
+  "원본에서 checkpoint까지 이어지는 삭제 경로",
+  "주장 범위는 근거가 충분한 cell뿐",
 ] as const;
 
 const TRACE_NOTES = [
-  "12개 row는 환자 A·B·C·D의 방문 3회씩입니다. 독립 표본은 row 12개가 아니라 환자 4명입니다 [A].",
-  "무작위 split은 같은 환자를 양쪽에 둘 수 있습니다. Group split은 A·B·C를 train에, D를 test에 둡니다.",
-  "S-17 → d2 → shard 04 → run r8 → checkpoint v2를 이어 권리 변경과 삭제 범위를 찾습니다.",
-  "12개 cell 중 독립 group 30개 이상인 9개만 근거로 둡니다. Coverage는 0.75이고 3개는 주장 밖입니다.",
+  "12개 row는 환자 A·B·C·D의 방문 3회씩이므로, 독립 표본은 row 12개가 아니라 환자 4명이다 [A].",
+  "무작위 split은 같은 환자를 양쪽에 둘 수 있다. Group split은 A·B·C를 train에, D를 test에 둔다.",
+  "S-17 → d2 → shard 04 → run r8 → checkpoint v2를 이어 두면 권리 변경과 삭제 범위를 찾을 수 있다.",
+  "12개 cell 중 독립 group 30개 이상인 9개만 근거로 둔다. Coverage는 0.75이고 3개는 주장 밖이다.",
 ] as const;
 
 function StageCard({ active, number, title, detail }: { active: boolean; number: string; title: string; detail: string }) {
@@ -112,10 +112,10 @@ export function DataGovernanceTraceViz() {
             <strong>현재 결과</strong>
             <span className="break-keep text-muted-foreground">
               {[
-                "독립 단위는 row 12개가 아니라 환자 4명입니다.",
-                "환자 D의 세 visit만 test에 남겨 같은 환자 기억을 차단합니다.",
-                "삭제 요청이 영향을 주는 shard·run·checkpoint를 역추적합니다.",
-                "근거가 빈 세 cell은 성능 주장과 자동 배포에서 제외합니다.",
+                "독립 단위는 row 12개가 아니라 환자 4명이다.",
+                "환자 D의 세 visit만 test에 남겨 같은 환자 기억을 차단한다.",
+                "삭제 요청이 영향을 주는 shard·run·checkpoint를 역추적한다.",
+                "근거가 빈 세 cell은 성능 주장과 자동 배포에서 제외한다.",
               ][active]}
             </span>
           </div>
@@ -131,8 +131,8 @@ export function GroupTimeSplitViz() {
   return (
     <VizFrame documentFlow
       eyebrow="Group·time split"
-      title="행을 무작위로 나누면 같은 환자가 정답 쪽에도 남습니다"
-      description="파란 칸은 train, 붉은 칸은 test입니다. 같은 환자의 visit이 양쪽에 있으면 새 환자 일반화를 측정할 수 없습니다."
+      title="행을 무작위로 나누면 같은 환자가 정답 쪽에도 남는다"
+      description="파란 칸은 train, 붉은 칸은 test다. 같은 환자의 visit이 양쪽에 있으면 새 환자 일반화를 측정할 수 없다."
       className="my-8 !block !h-auto !max-h-none !overflow-visible"
       canvasClassName="!h-auto !max-h-none !overflow-visible !px-3 !py-5 sm:!p-7"
     >
@@ -182,8 +182,8 @@ export function RightsLineageViz() {
   return (
     <VizFrame documentFlow
       eyebrow="권리와 삭제 lineage"
-      title="출처 URL 하나가 아니라 파생물과 모델까지 이어지는 경로를 남깁니다"
-      description="권리 조건이 바뀌거나 삭제 요청이 들어오면 오른쪽 산출물에서 왼쪽 source까지 왕복할 수 있어야 합니다."
+      title="출처 URL 하나 대신 파생물과 모델까지 가는 경로"
+      description="권리 조건이 바뀌거나 삭제 요청이 들어오면 오른쪽 산출물에서 왼쪽 source까지 왕복할 수 있어야 한다."
       className="my-8 !block !h-auto !max-h-none !overflow-visible"
       canvasClassName="!h-auto !max-h-none !overflow-visible !px-3 !py-5 sm:!p-7"
     >
@@ -200,8 +200,8 @@ export function RightsLineageViz() {
           ))}
         </div>
         <div className="mt-5 grid grid-cols-2 gap-px bg-border p-px">
-          <div className="bg-background px-4 py-4"><span className="text-[10px] font-bold text-muted-foreground">정방향 질문</span><strong className="mt-1 block break-keep text-sm">이 checkpoint는 어떤 source에서 왔습니까?</strong></div>
-          <div className="bg-primary/[0.07] px-4 py-4"><span className="text-[10px] font-bold text-primary">역방향 질문</span><strong className="mt-1 block break-keep text-sm">S-17 삭제 시 어떤 artifact가 영향받습니까?</strong></div>
+          <div className="bg-background px-4 py-4"><span className="text-[10px] font-bold text-muted-foreground">정방향 질문</span><strong className="mt-1 block break-keep text-sm">이 checkpoint는 어떤 source에서 왔는가?</strong></div>
+          <div className="bg-primary/[0.07] px-4 py-4"><span className="text-[10px] font-bold text-primary">역방향 질문</span><strong className="mt-1 block break-keep text-sm">S-17 삭제 시 어떤 artifact가 영향받는가?</strong></div>
         </div>
       </div>
     </VizFrame>
@@ -214,8 +214,8 @@ export function EvidenceCoverageViz() {
   return (
     <VizFrame documentFlow
       eyebrow="평가 근거 범위"
-      title="열두 cell 중 독립 group이 충분한 아홉 cell만 주장 범위에 둡니다"
-      description="설명용 최소 근거 수는 30입니다 [A]. Row 수가 아니라 cell마다 고유한 환자·family·lot 같은 group 수를 셉니다."
+      title="열두 cell 중 주장 범위는 group이 충분한 아홉 cell"
+      description="설명용 최소 근거 수는 30이다 [A]. 세는 것은 row 수가 아니라 cell마다 고유한 환자·family·lot 같은 group 수다."
       className="my-8 !block !h-auto !max-h-none !overflow-visible"
       canvasClassName="!h-auto !max-h-none !overflow-visible !px-3 !py-5 sm:!p-7"
     >
@@ -234,7 +234,7 @@ export function EvidenceCoverageViz() {
           <div className="bg-background px-2 py-4"><span className="text-[10px] text-muted-foreground">Evidence</span><strong className="mt-1 block font-mono text-base">9</strong></div>
           <div className="bg-primary/[0.07] px-2 py-4"><span className="text-[10px] font-bold text-primary">Coverage</span><strong className="mt-1 block font-mono text-base text-primary">9 / 12 = 0.75</strong></div>
         </div>
-        <p className="mt-4 border-l border-primary/45 pl-3 text-xs leading-6 text-muted-foreground">Cell 10·11·12는 실패 점수가 아니라 근거 부족 상태입니다. 자동 배포 범위에서 빼거나 human review로 보내야 합니다.</p>
+        <p className="mt-4 border-l border-primary/45 pl-3 text-xs leading-6 text-muted-foreground">Cell 10·11·12는 실패 점수가 아니라 근거 부족 상태라서, 자동 배포 범위에서 빼거나 human review로 보내야 한다.</p>
       </div>
     </VizFrame>
   );

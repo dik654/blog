@@ -3,7 +3,7 @@ import { story } from "../adapt-section-diagrams.ts";
 
 // 장 그림의 ‘검색 임베딩’ 칸을 확대한다. 장면 1 overview, 장면 2 base-eval, 장면 3 synth, 장면 4 split, 장면 5 easy,
 // 장면 6 mine, 장면 7 train, 장면 8 judge, 장면 9 index
-const zoom = { path: ["4권 만들기", "도메인 맞춤", "검색 임베딩"], origin: { x: 222, y: 99 } } as const;
+const zoom = { path: ["4권 만들기", "도메인 맞춤", "검색 임베딩"], origin: { x: 66, y: 99 } } as const;
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "art-ft-embed",

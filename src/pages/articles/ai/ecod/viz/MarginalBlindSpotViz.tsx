@@ -27,10 +27,10 @@ const TOP = Math.max(...SCORES);
 const fmtFrac = (vals: readonly number[], v: number, dir: "L" | "R") => `${Math.round(frac(vals, v, dir) * N)}/${N}`;
 
 const SCENES = [
-  { label: "조합만 어긋난 점", summary: "대각선 9개 + 빨간 점 1개", note: "(가정) 점 아홉 개는 x가 크면 y도 큰 대각선을 따릅니다. 빨간 점은 x는 중간보다 크고 y는 작아 그 패턴을 깹니다. 사람 눈에는 이 점이 가장 이상해 보입니다." },
-  { label: "x축만 보면", summary: `왼쪽 ${fmtFrac(XS, ODD_P.x, "L")} · 오른쪽 ${fmtFrac(XS, ODD_P.x, "R")}`, note: "ECDF는 열 하나씩 따로 셉니다. 빨간 점의 x는 열 개 가운데 중간쯤이라 양쪽 tail 비율이 모두 크고, contribution도 작습니다." },
-  { label: "y축만 보면", summary: `왼쪽 ${fmtFrac(YS, ODD_P.y, "L")} · 오른쪽 ${fmtFrac(YS, ODD_P.y, "R")}`, note: "y도 가장 작은 값이 아닙니다. 1과 2가 더 작아서 왼쪽 비율이 3/10입니다. 두 열 어디에서도 빨간 점은 끝에 있지 않습니다." },
-  { label: "ECOD 순위", summary: `빨간 점 ${SCORES[ODD].toFixed(2)} · ${RANK_TEXT}`, note: `두 열의 contribution을 더하면 대각선 양 끝 (1,1)·(9,9)가 ${TOP.toFixed(2)}로 가장 높고, 빨간 점은 ${SCORES[ODD].toFixed(2)}로 중간입니다. 이런 interaction은 본문대로 scatter·conditional rule이나 다른 detector로 확인합니다.` },
+  { label: "조합만 어긋난 점", summary: "대각선 9개 + 빨간 점 1개", note: "(가정) 점 아홉 개는 x가 크면 y도 큰 대각선을 따른다. 빨간 점은 x는 중간보다 큰데 y는 작아 그 패턴을 깬다. 사람 눈에는 이 점이 가장 이상해 보인다." },
+  { label: "x축만 보면", summary: `왼쪽 ${fmtFrac(XS, ODD_P.x, "L")} · 오른쪽 ${fmtFrac(XS, ODD_P.x, "R")}`, note: "ECDF는 열을 하나씩 따로 센다. 빨간 점의 x는 열 개 가운데 중간쯤이라 양쪽 tail 비율이 모두 크고 contribution도 작다." },
+  { label: "y축만 보면", summary: `왼쪽 ${fmtFrac(YS, ODD_P.y, "L")} · 오른쪽 ${fmtFrac(YS, ODD_P.y, "R")}`, note: "y도 가장 작은 값은 아니다. 1과 2가 더 작아서 왼쪽 비율이 3/10이다. 두 열 어디에서도 빨간 점은 끝에 있지 않다." },
+  { label: "ECOD 순위", summary: `빨간 점 ${SCORES[ODD].toFixed(2)} · ${RANK_TEXT}`, note: `두 열의 contribution을 더하면 대각선 양 끝 (1,1)·(9,9)가 ${TOP.toFixed(2)}로 가장 높고, 빨간 점은 ${SCORES[ODD].toFixed(2)}로 중간이다. 이런 interaction은 scatter·conditional rule이나 다른 detector로 확인한다.` },
 ] as const;
 
 const W = 360;
@@ -46,8 +46,8 @@ export default function MarginalBlindSpotViz() {
   return (
     <SceneShell
       eyebrow="Marginal blind spot"
-      title="열마다 평범한 점은 조합이 어긋나도 ECOD 순위 위로 올라오지 않습니다"
-      description="점과 값은 모두 가정이며 단위가 없습니다. score는 Algorithm 절의 PyOD 식(열마다 큰 tail contribution을 골라 더함)으로 계산합니다."
+      title="열마다 평범한 점은 조합이 어긋나도 ECOD 순위 위로 올라오지 않는다"
+      description="점과 값은 모두 가정이고 단위가 없다. score는 Algorithm 절의 PyOD 식(열마다 큰 tail contribution을 골라 더함)으로 계산한다."
       ariaLabel="두 feature의 조합만 비정상인 점이 각 feature의 ECDF에서는 중간에 놓이는 예"
       scenes={SCENES}
       render={(active) => (

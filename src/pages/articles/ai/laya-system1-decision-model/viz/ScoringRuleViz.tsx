@@ -25,10 +25,10 @@ function accuracy(q: number) {
 const RULES: ((q: number) => number)[] = [logScore, sphScore, (q) => logScore(q) + 0.75 * sphScore(q), accuracy];
 
 const NOTES = [
-  "0.7을 그대로 보고하면 기대 log score가 −0.611로 가장 높습니다. 0.9로 부풀리면 −0.765, 0.99면 −1.389로 떨어집니다. 틀렸을 때 log(0.01)이 크게 깎이기 때문입니다.",
-  "구면 score는 정답 쪽 확률을 분포의 길이로 나눕니다. 이것도 0.7에서 0.762로 가장 높고, 0.9에서는 0.729입니다. log보다 벌점이 완만합니다.",
-  "Laya 학습 기본값은 log에 구면을 0.75배 더합니다. 두 rule이 모두 0.7에서 최대라 합도 0.7에서 −0.040으로 가장 높습니다.",
-  "정답 쪽을 고르기만 하면 1점을 주는 보상은 0.6이든 0.99든 기대값이 0.7로 같습니다. 확률을 정직하게 보고할 이유가 없는 improper rule입니다.",
+  "0.7을 그대로 보고하면 기대 log score가 −0.611로 가장 높다. 0.9로 부풀리면 −0.765, 0.99면 −1.389로 떨어진다. 틀렸을 때 log(0.01)이 크게 깎이기 때문이다.",
+  "구면 score는 정답 쪽 확률을 분포의 길이로 나눈다. 이것도 0.7에서 0.762로 가장 높고 0.9에서는 0.729다. log보다 벌점이 완만하다.",
+  "Laya 학습 기본값은 log에 구면을 0.75배 더한다. 두 rule이 모두 0.7에서 최대라 합도 0.7에서 −0.040으로 가장 높다.",
+  "정답 쪽을 고르기만 하면 1점을 주는 보상은 0.6이든 0.99든 기대값이 0.7로 같다. 확률을 정직하게 보고할 이유가 없는 improper rule이다.",
 ] as const;
 
 export default function ScoringRuleViz() {
@@ -42,9 +42,9 @@ export default function ScoringRuleViz() {
   return (
     <VizFrame
       eyebrow="Proper scoring rule"
-      title="참 확률 0.7을 그대로 말할 때 기대 보상이 가장 큽니다"
-      description="행 하나가 모델이 보고한 yes 확률 q입니다. 막대는 그 보고로 받는 기대 보상이며, 진한 막대가 최댓값입니다."
-      note="참 확률 0.7은 설명용 가정입니다. 기대 보상은 0.7×(yes일 때 점수) + 0.3×(no일 때 점수)로 계산했습니다."
+      title="참 확률 0.7을 그대로 말할 때 기대 보상이 가장 크다"
+      description="행 하나가 모델이 보고한 yes 확률 q다. 막대는 그 보고로 받는 기대 보상이고, 진한 막대가 최댓값이다."
+      note="참 확률 0.7은 설명용 가정이다. 기대 보상은 0.7×(yes일 때 점수) + 0.3×(no일 때 점수)로 계산했다."
     >
       <div
         id={scenes.playbackId}

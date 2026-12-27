@@ -4561,7 +4561,7 @@
     {
       "route": "ai/continual-learning-foundations",
       "publicPath": "cs/ai/continual-learning-foundations",
-      "title": "모델은 배포 후에도 학습 방식과 갱신 주기에 따라 낡는다",
+      "title": "모델은 배포한 뒤에도 학습 방식과 갱신 주기에 따라 낡는다",
       "catalogIndex": 453,
       "status": "reviewed",
       "provenance": "checkpoint",

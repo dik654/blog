@@ -6,7 +6,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 글 머리 큰 그림: ai/tabular-deep-learning(4권 8장 8.4). 장 층의 "표 딥러닝" 칸(C0·R2)을 확대한 그림이다.
  * 주인공 ‘요청 하나’(분홍 원 점, C0·R0)는 은행 고객 한 줄(나이 42세, 서울, 결제액 37만 원)이다.
  */
-const ZOOM = { path: ["4권 만들기", "표 데이터", "표 딥러닝"], origin: { x: 66, y: 173 } } as const;
+const ZOOM = { path: ["4권 만들기", "표 데이터", "표 딥러닝"], origin: { x: 66, y: 247 } } as const;
 const N = (id: string, label: string, role: string, x: number, y: number, tone: ShortNode["tone"] = "base"): ShortNode => ({ id, label, role, x, y, tone });
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {

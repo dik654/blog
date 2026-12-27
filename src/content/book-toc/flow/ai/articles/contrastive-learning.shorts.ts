@@ -1,7 +1,7 @@
 // 장면 1 overview, 장면 2 pair-contract, 장면 3 projection, 장면 4 release, 장면 5 return-map
 import type { ShortExplainerSpec } from "../../../../../components/viz/short-explainer-types.ts";
 
-const ZOOM = {"path": ["4권 만들기", "임베딩 검색", "대조 학습"], "origin": {"x": 222, "y": 99}} as const;
+const ZOOM = {"path": ["4권 만들기", "임베딩 검색", "대조 학습"], "origin": {"x": 66, "y": 80}} as const;
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "flow-contrast",

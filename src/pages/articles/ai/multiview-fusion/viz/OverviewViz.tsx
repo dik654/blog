@@ -6,10 +6,10 @@ import MultiviewMobileStageFlow from "../MultiviewMobileStageFlow";
 
 const SCENES = ["파일 도착", "한 묶음 만들기", "누락 기록", "대상별 분리"] as const;
 const NOTES = [
-  "정면 RGB·깊이, 측면, 밑창, 위쪽 사진은 처음에는 서로 다른 파일입니다. 파일 이름만으로 같은 상품이라고 단정하지 않습니다.",
-  "상품 식별자 shoe-017을 기준으로 네 관측을 한 묶음에 넣고, 판정값 ‘검수 필요’도 파일이 아니라 묶음 전체에 붙입니다.",
-  "측면 카메라가 응답하지 않은 상태를 빈 이미지나 값 0으로 숨기지 않고 m_side=0과 촬영 상태로 남깁니다.",
-  "shoe-017에서 나온 원본·센서값·파생 crop은 모두 검증 자료로 함께 이동합니다. 같은 상품이 학습과 검증에 동시에 들어가지 않습니다.",
+  "정면 RGB·깊이, 측면, 밑창, 위쪽 사진은 처음에는 서로 다른 파일이다. 파일 이름만으로 같은 상품이라고 단정하지 않는다.",
+  "상품 식별자 shoe-017을 기준으로 네 관측을 한 묶음에 넣고, 판정값 ‘검수 필요’도 파일이 아니라 묶음 전체에 붙인다.",
+  "측면 카메라가 응답하지 않은 상태를 빈 이미지나 값 0으로 숨기지 않고 m_side=0과 촬영 상태로 남긴다.",
+  "shoe-017에서 나온 원본·센서값·파생 crop은 모두 검증 자료로 함께 이동하므로, 같은 상품이 학습과 검증에 동시에 들어가는 일은 없다.",
 ] as const;
 const STAGES = [
   { title: "관측 파일", detail: "서로 다른 카메라와 센서에서 따로 도착" },
@@ -40,9 +40,9 @@ export default function OverviewViz() {
   return (
     <VizFrame documentFlow
       eyebrow="관측 묶음 만들기"
-      title="따로 도착한 파일을 한 상품의 입력으로 묶습니다"
-      description="재생하거나 장면을 골라 파일, 상품 식별자, 누락 상태, 학습·검증 분리가 차례로 생기는 과정을 봅니다."
-      note="shoe-017과 판정값은 설명을 위한 가정입니다."
+      title="따로 도착한 파일이 한 상품의 입력이 되기까지"
+      description="재생하거나 장면을 골라 파일, 상품 식별자, 누락 상태, 학습·검증 분리가 차례로 생기는 과정을 본다."
+      note="shoe-017과 판정값은 설명을 위한 가정이다."
       className="my-8 !block !h-auto !max-h-none !overflow-visible"
       canvasClassName="!h-auto !max-h-none !flex-none !overflow-visible"
     >

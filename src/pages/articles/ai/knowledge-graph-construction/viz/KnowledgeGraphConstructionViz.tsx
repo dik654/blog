@@ -8,21 +8,21 @@ import VizFrame from "@/components/viz/VizFrame";
 const LABELS = ["원문", "추출", "정규화", "식별", "검증", "기록"] as const;
 
 const NOTES = [
-  "d-17·d-22·d-31 세 문서를 source_id와 함께 받습니다. 아직 graph에는 아무것도 쓰지 않습니다.",
-  "세 문서에서 mention 7개와 raw relation 4개를 뽑습니다. ‘민준 김’·‘M. Kim’·‘그 사용자’는 아직 서로 다른 mention입니다.",
-  "자유로운 관계 표현을 usesAccount·reported·occursIn·memberOf 네 relation type으로 맞춥니다. 원문 표현과 source_id는 버리지 않습니다.",
-  "Person mention 세 개만 후보 쌍으로 비교해 같은 사람이라고 판정한 뒤 canonical entity U-42 하나로 묶습니다. 다른 유형은 비교하지 않습니다.",
-  "Subject·object 유형, 필수 source_id와 중복 edge key를 검사합니다. 검사를 통과하기 전에는 공개 graph version을 바꾸지 않습니다.",
-  "검증된 node 5개·edge 4개를 kg-v43에 한 번 반영하고 alias·source_id·extractor version을 남깁니다. 같은 입력이 다시 와도 edge가 늘지 않습니다.",
+  "d-17·d-22·d-31 세 문서를 source_id와 함께 받는다. graph에는 아직 아무것도 쓰지 않는다.",
+  "세 문서에서 mention 7개와 raw relation 4개를 뽑는다. ‘민준 김’·‘M. Kim’·‘그 사용자’는 아직 서로 다른 mention이다.",
+  "자유로운 관계 표현을 usesAccount·reported·occursIn·memberOf 네 relation type으로 맞춘다. 원문 표현과 source_id는 버리지 않는다.",
+  "Person mention 세 개만 후보 쌍으로 비교해 같은 사람이라고 판정한 뒤 canonical entity U-42 하나로 묶는다. 다른 유형은 비교하지 않는다.",
+  "Subject·object 유형, 필수 source_id, 중복 edge key를 검사한다. 통과하기 전에는 공개 graph version을 바꾸지 않는다.",
+  "검증된 node 5개·edge 4개를 kg-v43에 한 번 반영하고 alias·source_id·extractor version을 남긴다. 같은 입력이 다시 와도 edge는 늘지 않는다.",
 ] as const;
 
 const MOBILE_NOTES = [
-  "세 원문을 받았고 공개 graph는 아직 kg-v42입니다.",
-  "원문 위치를 유지한 mention 7개와 relation 4개를 뽑았습니다.",
-  "관계 이름 네 개를 맞추고 원문 표현은 보존했습니다.",
-  "Person mention 세 개를 근거에 따라 U-42로 묶었습니다.",
-  "유형·source_id·edge_key 검사를 모두 통과했습니다.",
-  "검증된 node 5개와 edge 4개를 kg-v43에 기록했습니다.",
+  "세 원문을 받았고 공개 graph는 아직 kg-v42다.",
+  "원문 위치를 지킨 채 mention 7개와 relation 4개를 뽑았다.",
+  "관계 이름 네 개를 맞추고 원문 표현은 남겼다.",
+  "근거에 따라 Person mention 세 개를 U-42로 묶었다.",
+  "유형·source_id·edge_key 검사를 모두 통과했다.",
+  "검증된 node 5개와 edge 4개를 kg-v43에 기록했다.",
 ] as const;
 
 const SOURCE_DOCS = [
@@ -176,7 +176,7 @@ function OutputLane({ active }: { active: number }) {
       {active === 0 ? (
         <div className="flex min-h-24 items-center justify-center border-b border-dashed border-border text-center sm:min-h-72">
           <p className="max-w-56 break-keep text-sm font-bold leading-6 text-muted-foreground">
-            입력만 접수했습니다.<br />공개 graph는 아직 바뀌지 않습니다.
+            입력만 접수했다.<br />공개 graph는 아직 바뀌지 않는다.
           </p>
         </div>
       ) : null}
@@ -268,8 +268,8 @@ export default function KnowledgeGraphConstructionViz() {
     <VizFrame
       eyebrow="그래프 구축 · 설명용 사례"
       title="문서 세 건이 검증 가능한 그래프 버전 하나가 되는 과정"
-      description="왼쪽의 source_id를 유지한 채 mention을 뽑고, relation을 정규화하고, 같은 대상을 식별한 뒤 검증을 통과한 결과만 kg-v43에 기록합니다."
-      note="d-17·d-22·d-31, U-42, kg-v43과 모든 점수는 메커니즘을 설명하기 위한 가정입니다. 특정 제품의 측정값이 아닙니다."
+      description="왼쪽의 source_id를 지킨 채 mention을 뽑고 relation을 정규화하고 같은 대상을 식별한 뒤, 검증을 통과한 결과만 kg-v43에 기록한다."
+      note="d-17·d-22·d-31, U-42, kg-v43과 모든 점수는 메커니즘을 설명하기 위한 가정이다. 특정 제품의 측정값이 아니다."
     >
       <div
         id={scenes.playbackId}

@@ -17,11 +17,11 @@ interface RollbackScene {
 }
 
 const SCENES: readonly RollbackScene[] = [
-  { label: "새 artifact를 별도 revision으로", summary: "active release = 직전 revision", note: "새 artifact는 기존 revision을 덮어쓰지 않고 별도 revision으로 올립니다. 아직 요청은 직전 검증 revision으로만 갑니다.", prev: "active", next: "idle", keep: false },
-  { label: "일부 요청만 새 revision으로", summary: "기준 통과 전 active 변경 없음", note: "일부 요청만 새 revision에 보내 quality·오류율·peak memory·지연시간을 확인합니다. 기준을 통과하기 전에는 active release가 바뀌지 않습니다.", prev: "active", next: "canary", keep: false },
-  { label: "기준 통과 → 승격", summary: "active release = 새 revision", note: "기준을 통과하면 router가 참조하는 active release가 새 revision으로 바뀝니다. 직전 artifact는 지우지 않고 남겨 둡니다.", prev: "standby", next: "active", keep: false },
-  { label: "승격 뒤 문제 → 롤백", summary: "router → 직전 artifact", note: "문제가 생기면 router가 참조하는 revision을 직전 artifact로 되돌리고 새 replica를 drain합니다. Mask를 되돌리는 일이 아니라 트래픽 방향을 바꾸는 일입니다.", prev: "active", next: "draining", keep: false },
-  { label: "제거한 weight는 복원하지 않는다", summary: "원본 보관 · 새 시험 = 새 generation", note: "롤백은 제거한 weight를 원래 값으로 복원하지 않습니다. 원본 checkpoint와 pruning artifact를 보관해 같은 generation을 재현하고, 다른 mask나 kernel은 새 generation으로 시험합니다.", prev: "active", next: "draining", keep: true },
+  { label: "새 artifact를 별도 revision으로", summary: "active release = 직전 revision", note: "새 artifact는 기존 revision을 덮어쓰지 않고 별도 revision으로 올린다. 요청은 아직 직전 검증 revision으로만 간다.", prev: "active", next: "idle", keep: false },
+  { label: "일부 요청만 새 revision으로", summary: "기준 통과 전 active 변경 없음", note: "일부 요청만 새 revision에 보내 quality·오류율·peak memory·지연시간을 확인한다. 기준을 통과하기 전에는 active release가 바뀌지 않는다.", prev: "active", next: "canary", keep: false },
+  { label: "기준 통과 → 승격", summary: "active release = 새 revision", note: "기준을 통과하면 router가 참조하는 active release가 새 revision으로 바뀐다. 직전 artifact는 지우지 않고 남겨 둔다.", prev: "standby", next: "active", keep: false },
+  { label: "승격 뒤 문제 → 롤백", summary: "router → 직전 artifact", note: "문제가 생기면 router가 참조하는 revision을 직전 artifact로 되돌리고 새 replica를 drain한다. Mask를 되돌리는 일이 아니라 트래픽이 가는 방향을 바꾸는 일이다.", prev: "active", next: "draining", keep: false },
+  { label: "제거한 weight는 복원하지 않는다", summary: "원본 보관 · 새 시험 = 새 generation", note: "롤백이 지운 weight를 원래 값으로 되살리지는 않는다. 원본 checkpoint와 pruning artifact를 보관해 같은 generation을 재현하고, 다른 mask나 kernel은 새 generation으로 시험한다.", prev: "active", next: "draining", keep: true },
 ];
 
 const STATE_TEXT: Record<RevState, string> = {
@@ -64,8 +64,8 @@ export default function RollbackRevisionViz() {
   return (
     <RecoverySceneShell
       eyebrow="승격과 롤백"
-      title="롤백은 router가 가리키는 revision을 바꾸는 일입니다"
-      description="Revision은 배포 시스템이 따로 관리하는 artifact 한 벌이고, router는 요청을 어느 revision으로 보낼지 정합니다. 바뀌는 것은 화살표뿐이고 artifact 안의 weight는 그대로입니다."
+      title="롤백은 router가 가리키는 revision을 바꾸는 일이다"
+      description="Revision은 배포 시스템이 따로 관리하는 artifact 한 벌이고, router는 요청을 어느 revision으로 보낼지 정한다. 바뀌는 것은 화살표뿐이며 artifact 안의 weight는 그대로다."
       ariaLabel="직전 revision과 새 revision 사이에서 요청 방향이 바뀌는 승격과 롤백 과정"
       scenes={SCENES}
       render={(active) => {

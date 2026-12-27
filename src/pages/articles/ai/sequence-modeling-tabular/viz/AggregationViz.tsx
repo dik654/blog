@@ -8,7 +8,7 @@ export default function AggregationViz() {
     <figure data-viz className="overflow-hidden rounded-xl border border-border bg-background">
       <figcaption className="border-b border-border px-4 py-4 sm:px-6">
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-emerald-700 dark:text-emerald-300">Summary collision</p>
-        <h3 className="mt-1 text-base font-semibold sm:text-lg">Event count와 bigram이 같아도 전체 순서는 다를 수 있습니다</h3>
+        <h3 className="mt-1 text-base font-semibold sm:text-lg">Event count와 bigram이 같아도 전체 순서는 다를 수 있다</h3>
       </figcaption>
       <div className="px-4 py-5 sm:px-6">
         <div className="divide-y divide-border border-y border-border">
@@ -35,7 +35,7 @@ export default function AggregationViz() {
           </div>
         </div>
         <p className="mt-5 border-l border-amber-500 pl-4 text-sm text-muted-foreground">
-          두 summary vector는 같지만 “B가 C보다 먼저인가?”에는 서로 다른 답을 냅니다.
+          두 summary vector는 같지만 “B가 C보다 먼저인가?”에는 서로 다른 답을 낸다.
         </p>
       </div>
     </figure>

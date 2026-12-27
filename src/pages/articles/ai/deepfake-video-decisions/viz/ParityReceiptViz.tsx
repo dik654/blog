@@ -9,10 +9,10 @@ const SCENES = [
 ] as const;
 
 const NOTES = [
-  "공간 모델과 시간 모델이 같은 source split과 열 개 timestamp를 받습니다. 입력 자료가 다르면 모델 구조의 효과를 분리할 수 없습니다.",
-  "두 후보가 같은 여섯 crop ID와 해상도를 봅니다. 한 후보만 얼굴 검출이나 frame budget을 바꾸지 않습니다.",
-  "두 후보 모두 상위 두 개 평균을 사용합니다. 보정 함수의 계수는 모델마다 따로 맞추되 같은 검증 split과 방법을 씁니다.",
-  "같은 장비에서 오류율·coverage·지연·메모리를 기록합니다. 한 숫자가 아니라 같은 측정 영수증으로 비교합니다.",
+  "공간 모델과 시간 모델이 같은 source split과 열 개 timestamp를 받는다. 입력 자료가 다르면 모델 구조의 효과를 분리할 수 없다.",
+  "두 후보가 같은 여섯 crop ID와 해상도를 본다. 한 후보만 얼굴 검출이나 frame budget을 바꾸는 일은 없다.",
+  "두 후보 모두 상위 두 개 평균을 쓴다. 보정 함수의 계수는 모델마다 따로 맞추되 검증 split과 방법은 같다.",
+  "같은 장비에서 오류율·coverage·지연·메모리를 기록한다. 숫자 하나가 아니라 같은 측정 영수증으로 비교하는 것이다.",
 ] as const;
 
 const STAGES = [
@@ -28,8 +28,8 @@ export default function ParityReceiptViz() {
       id="deepfake-video-parity"
       eyebrow="후보 비교"
       title="두 모델의 차이만 남기는 비교 영수증"
-      description="자료·입력·판정·측정 조건을 같은 순서로 맞춰 모델 구조가 아닌 차이가 결과를 바꾸지 못하게 합니다."
-      note="보정 함수는 같은 검증 자료와 방법으로 모델별로 따로 학습합니다. 같은 계수를 강제로 공유한다는 뜻은 아닙니다."
+      description="자료·입력·판정·측정 조건을 같은 순서로 맞춰 모델 구조가 아닌 차이가 결과를 바꾸지 못하게 한다."
+      note="보정 함수는 같은 검증 자료와 방법으로 모델별로 따로 학습한다. 같은 계수를 강제로 공유한다는 뜻은 아니다."
       scenes={SCENES}
       notes={NOTES}
       stages={STAGES}

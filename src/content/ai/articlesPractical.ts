@@ -467,25 +467,25 @@ export const cvArticles: Article[] = [
     title: "DINOv3: 라벨 없이 패치 관계를 지키는 방법",
     subcategory: "ai-practical-cv",
     sections: [
-      { id: "overview", title: "한 이미지가 학습 신호가 되는 경로부터 봅니다" },
+      { id: "overview", title: "사진 한 장이 학습 신호가 되기까지" },
       {
         id: "two-objectives",
-        title: "정답은 이전 시점의 자기 자신이 만듭니다",
+        title: "정답을 만드는 것은 이전 시점의 자기 자신",
         subsections: [
           { id: "view-objective", title: "이미지 수준 목표는 크롭 쌍의 분포를 맞춥니다" },
           { id: "patch-objective", title: "패치 수준 목표는 가린 자리의 분포를 맞춥니다" },
         ],
       },
-      { id: "dense-collapse", title: "오래 학습할수록 패치 사이 구별이 흐려집니다" },
+      { id: "dense-collapse", title: "오래 학습하면 흐려지는 패치 사이 구별" },
       {
         id: "gram-anchoring",
-        title: "값을 베끼지 않고 패치 사이 관계만 붙잡습니다",
+        title: "값을 베끼지 않고 패치 사이 관계만 붙잡기",
         subsections: [{ id: "gram-teacher", title: "기준 teacher는 언제 세우고 언제 갱신합니까" }],
       },
-      { id: "post-hoc", title: "해상도와 크기는 학습을 다시 하지 않고 넓힙니다" },
+      { id: "post-hoc", title: "다시 학습하지 않고 해상도와 크기 넓히기" },
       {
         id: "use-boundary",
-        title: "얼린 backbone에 얇은 head만 올려 판단합니다",
+        title: "얼린 backbone에 얇은 head만 올려 판단하기",
         subsections: [{ id: "paper-dinov3", title: "기술 보고서가 보인 것과 보이지 않은 것" }],
       },
     ],
@@ -846,7 +846,7 @@ export const cvArticles: Article[] = [
       { id: "privacy", title: "7. 사람의 정보와 저작권: 읽은 것과 열리지 않은 것" },
       { id: "card", title: "8. 데이터 카드에 더할 칸과 꼬리표 점검 명령" },
       { id: "sources", title: "9. 확인한 것과 확인하지 못한 것" },
-      { id: "prediction-questions", title: "10. 조건을 바꾸면 결과를 예측해 보세요" },
+      { id: "prediction-questions", title: "10. 조건이 바뀌면 결과는 어떻게 될까" },
     ],
     component: () => import("@/pages/articles/ai/model-and-data-licensing"),
   },
@@ -904,7 +904,7 @@ export const cvArticles: Article[] = [
       { id: "init", title: "5. 시작점을 옮긴다: PiSSA와 초기화 변형" },
       { id: "choose", title: "6. 어느 것부터 만질까" },
       { id: "sources", title: "7. 확인한 것과 확인하지 못한 것" },
-      { id: "prediction-questions", title: "8. 조건을 바꾸면 결과를 예측해 보세요" },
+      { id: "prediction-questions", title: "8. 조건을 바꾸면 결과가 어떻게 될까" },
     ],
     component: () => import("@/pages/articles/ai/lora-variants-and-settings"),
   },
@@ -1147,7 +1147,7 @@ export const embeddingArticles: Article[] = [
       { id: "terms", title: "7. 교사 답으로 학습해도 되나: 읽을 곳과 남길 기록" },
       { id: "wins", title: "8. 작은 모델이 이기는 조건: 품질보다 호출량과 제약이 정한다" },
       { id: "sources-check", title: "9. 확인한 것과 확인하지 못한 것" },
-      { id: "prediction-questions", title: "10. 조건을 바꾸면 결과를 예측해 보세요" },
+      { id: "prediction-questions", title: "10. 조건을 바꾸면 결과가 어떻게 될까" },
     ],
     component: () => import("@/pages/articles/ai/response-distillation-practice"),
   },
@@ -1217,7 +1217,7 @@ export const embeddingArticles: Article[] = [
     title: "이미지와 문장을 같은 공간에 맞추는 두 가지 손실",
     subcategory: "ai-practical-embedding",
     sections: [
-      { id: "overview", title: "캡션을 정답 대신 씁니다" },
+      { id: "overview", title: "캡션을 정답 대신 쓴다" },
       {
         id: "softmax-loss",
         title: "배치 안에서 자기 짝을 골라내게 만듭니다",
@@ -1225,11 +1225,11 @@ export const embeddingArticles: Article[] = [
       },
       {
         id: "sigmoid-loss",
-        title: "정규화를 없애면 쌍마다 독립이 됩니다",
+        title: "정규화를 없애면 쌍마다 독립이 된다",
         subsections: [{ id: "logit-bias", title: "음성 쌍이 N−1배 많다는 사실을 편향이 흡수합니다" }],
       },
-      { id: "batch-and-negatives", title: "배치 크기가 곧 음성 쌍의 개수입니다" },
-      { id: "zero-shot", title: "범주 이름을 문장으로 바꾸면 분류기가 됩니다" },
+      { id: "batch-and-negatives", title: "배치 크기가 곧 음성 쌍의 개수다" },
+      { id: "zero-shot", title: "범주 이름을 문장으로 바꾸면 분류기가 된다" },
       {
         id: "boundary",
         title: "두 손실은 우열이 아니라 다른 제약을 풉니다",
@@ -1343,7 +1343,7 @@ export const compressionArticles: Article[] = [
       { id: "small-models", title: "7. 작은 모델은 4비트에서도 이미 잃는다" },
       { id: "limits", title: "8. 어디서 깨지고 어디까지 믿을 수 있나" },
       { id: "sources", title: "9. 확인한 것과 확인하지 못한 것" },
-      { id: "prediction-questions", title: "10. 조건을 바꾸면 결과를 예측해 보세요" },
+      { id: "prediction-questions", title: "10. 조건을 바꾸면 결과는 어떻게 될까" },
     ],
     component: () => import("@/pages/articles/ai/sub-4bit-quantization"),
   },
@@ -1376,19 +1376,19 @@ export const compressionArticles: Article[] = [
     title: "SmoothQuant: activation 이상치를 weight로 옮겨 W8A8을 만든다",
     subcategory: "ai-practical-compression",
     sections: [
-      { id: "overview", title: "1. weight만 8비트로 줄이면 곱셈은 여전히 16비트로 합니다" },
-      { id: "black-box", title: "2. 입력과 weight를 8비트로 바꿔도 출력은 같아야 합니다" },
-      { id: "small-case", title: "3. 한 채널의 64가 나머지 채널의 눈금을 가져갑니다" },
-      { id: "picture", title: "4. 채널을 나눈 만큼 weight 행에 곱하면 결과는 그대로입니다" },
-      { id: "why-outer-axis", title: "5. 정수 행렬곱은 합 밖의 두 축에만 간격을 되돌릴 수 있습니다" },
-      { id: "names", title: "6. 옮기는 정도를 migration strength α로 정합니다" },
-      { id: "trace", title: "7. 입력 채널 3 하나를 보정부터 실행까지 따라갑니다" },
-      { id: "source-smooth", title: "8. 실제 코드는 LayerNorm을 나누고 Linear를 곱합니다" },
-      { id: "source-calibration", title: "9. 보정 표본 512개로 채널별 최댓값을 모읍니다" },
-      { id: "engines", title: "10. 지금의 서빙 엔진은 변환 도구 단계에서 SmoothQuant를 씁니다" },
-      { id: "paper-smoothquant", title: "11. 논문의 결과는 OPT·BLOOM·GLM 조건에서 읽습니다" },
-      { id: "boundary", title: "12. norm 뒤가 아닌 입력과 분포가 바뀐 입력은 따로 봅니다" },
-      { id: "review", title: "13. 같은 작은 행렬로 다음 경계를 예상해 보세요" },
+      { id: "overview", title: "1. weight만 8비트로 줄이면 곱셈은 여전히 16비트다" },
+      { id: "black-box", title: "2. 8비트로 바꿔도 출력은 같아야 한다" },
+      { id: "small-case", title: "3. 채널 하나의 64가 나머지의 눈금을 가져간다" },
+      { id: "picture", title: "4. 나눈 만큼 weight 행에 곱하면 결과는 그대로다" },
+      { id: "why-outer-axis", title: "5. 정수 행렬곱이 간격을 되돌릴 수 있는 축은 둘뿐이다" },
+      { id: "names", title: "6. 얼마나 옮길지는 migration strength α가 정한다" },
+      { id: "trace", title: "7. 채널 3 하나를 보정부터 실행까지 따라가기" },
+      { id: "source-smooth", title: "8. 실제 코드는 LayerNorm을 나누고 Linear를 곱한다" },
+      { id: "source-calibration", title: "9. 보정 표본 512개로 채널별 최댓값을 모은다" },
+      { id: "engines", title: "10. 서빙 엔진은 변환 도구 단계에서 SmoothQuant를 쓴다" },
+      { id: "paper-smoothquant", title: "11. 논문의 결과는 OPT·BLOOM·GLM 조건 안에서 읽는다" },
+      { id: "boundary", title: "12. norm 뒤가 아닌 입력과 바뀐 분포는 따로 본다" },
+      { id: "review", title: "13. 같은 작은 행렬로 다음 경계를 예상해 보자" },
     ],
     component: () => import("@/pages/articles/ai/smoothquant-activation-smoothing"),
   },
@@ -1689,43 +1689,43 @@ const strategyArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 가장 높은 점수에는 실력과 우연이 함께 들어갑니다"
+    "title": "1. 최고 점수에 섞인 실력과 우연"
   },
   {
     "id": "black-box",
-    "title": "2. 평가하고 고르고 별도 자료에서 다시 확인합니다"
+    "title": "2. 평가, 선택, 별도 자료의 재확인"
   },
   {
     "id": "small-case",
-    "title": "3. 평균이 0.70인 세 후보가 서로 다른 점수를 받습니다"
+    "title": "3. 평균은 같은 0.70, 점수는 제각각"
   },
   {
     "id": "inside-selection",
-    "title": "4. 후보별 평균과 이번의 흔들림을 나눕니다"
+    "title": "4. 후보의 평균과 이번의 흔들림"
   },
   {
     "id": "why-fresh",
-    "title": "5. 같은 점수를 다시 읽어도 새 검증이 되지 않습니다"
+    "title": "5. 같은 점수를 다시 읽으면 새 검증일까"
   },
   {
     "id": "selection-terms",
-    "title": "6. 평균과 잡음과 최고값에 이름을 붙입니다"
+    "title": "6. 평균, 잡음, 최고값의 이름"
   },
   {
     "id": "maximum",
-    "title": "7. 평균이 0인 흔들림도 최고값을 남기면 달라집니다"
+    "title": "7. 평균 0인 흔들림과 최고값"
   },
   {
     "id": "paper-model-selection-bias",
-    "title": "8. 논문이 지적한 선택 기준의 흔들림을 사례에 적용합니다"
+    "title": "8. 논문이 짚은 선택 기준의 흔들림"
   },
   {
     "id": "boundary",
-    "title": "9. 후보 수만으로 편향의 크기를 정할 수 없습니다"
+    "title": "9. 후보 수만으로는 모르는 편향의 크기"
   },
   {
     "id": "prediction-questions",
-    "title": "10. 최고값과 평균을 구분할 수 있나요"
+    "title": "10. 최고값과 평균을 구분해 보기"
   }
 ],
     component: () => import("@/pages/articles/ai/model-selection-bias"),
@@ -1735,10 +1735,10 @@ const strategyArticles: Article[] = [
     title: "Prediction-time feature: 실제로 도착한 정보만 쓰기",
     subcategory: "ai-practical-strategy",
     sections: [
-      { id: "overview", title: "사건 시각과 도착 시각" },
-      { id: "lineage", title: "입력에서 원본까지" },
-      { id: "fixture", title: "가장 늦은 도착 판정" },
-      { id: "boundary", title: "이 판정이 막지 못하는 누수" },
+      { id: "overview", title: "과거에 일어난 일, 그때 알 수 있었던 일" },
+      { id: "lineage", title: "입력값에서 원본 기록까지 거꾸로 추적하기" },
+      { id: "fixture", title: "가장 늦게 도착한 의존 기록과 입력 마감" },
+      { id: "boundary", title: "이 판정 하나로 막지 못하는 누수" },
       { id: "feature-availability-return", title: "평가 계약에 되돌려 놓기" },
     ],
     component: () =>
@@ -1799,43 +1799,43 @@ const strategyArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 변경 하나가 좋아졌는지 같은 조건에서 비교합니다"
+    "title": "1. 좋아진 것이 변경 덕분인지, 같은 조건에서 비교하기"
   },
   {
     "id": "black-box",
-    "title": "2. 오류의 가설을 하나 정하고 짝지어 검사합니다"
+    "title": "2. 가설 하나를 정하고 짝지어 검사하기"
   },
   {
     "id": "small-case",
-    "title": "3. 다섯 차이의 평균은 0.0034입니다"
+    "title": "3. 다섯 차이의 평균 0.0034"
   },
   {
     "id": "inside-pair",
-    "title": "4. 점수 두 개가 같은 평가 행을 가리켜야 합니다"
+    "title": "4. 점수 두 개가 가리켜야 할 같은 평가 행"
   },
   {
     "id": "why-one-change",
-    "title": "5. 모델과 표현을 같이 바꾸면 원인을 나누기 어렵습니다"
+    "title": "5. 모델과 표현을 같이 바꾸면 무엇이 문제일까"
   },
   {
     "id": "experiment-terms",
-    "title": "6. 같은 자료의 차이를 paired difference라고 부릅니다"
+    "title": "6. 같은 자료의 차이, paired difference"
   },
   {
     "id": "paired-delta",
-    "title": "7. 평균 개선과 느려진 비용을 함께 판정합니다"
+    "title": "7. 평균 개선과 느려진 비용을 함께 판정하기"
   },
   {
     "id": "paired-source",
-    "title": "8. 공식 예제의 차이 계산에 같은 다섯 값을 넣습니다"
+    "title": "8. 공식 예제의 뺄셈에 같은 다섯 값 넣기"
   },
   {
     "id": "boundary",
-    "title": "9. 차이를 짝지어도 교란과 선택 편향이 모두 사라지지는 않습니다"
+    "title": "9. 짝지어 빼도 남는 교란과 선택 편향"
   },
   {
     "id": "prediction-questions",
-    "title": "10. 짝과 평균과 채택을 구분할 수 있나요"
+    "title": "10. 짝, 평균, 채택을 구분할 수 있을까"
   }
 ],
     component: () => import("@/pages/articles/ai/paired-experiment-design"),
@@ -1847,47 +1847,47 @@ const strategyArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 파일을 보낸 횟수와 선택에 쓴 피드백을 나눠 기록합니다"
+    "title": "1. 보낸 횟수와 선택에 쓴 피드백, 따로 적기"
   },
   {
     "id": "black-box",
-    "title": "2. 전송과 관측과 후속 선택을 차례로 잇습니다"
+    "title": "2. 전송, 관측, 후속 선택 잇기"
   },
   {
     "id": "small-case",
-    "title": "3. 네 번 보내고 두 번 선택을 바꿉니다"
+    "title": "3. 네 번 보내고 두 번 바꾼 선택"
   },
   {
     "id": "inside-submission",
-    "title": "4. 파일 내용과 외부 결과와 결정 이유를 연결합니다"
+    "title": "4. 파일 내용, 외부 결과, 결정 이유의 연결"
   },
   {
     "id": "why-log",
-    "title": "5. 형식 수정이라는 이름만으로 무변경이라 세지 않습니다"
+    "title": "5. 형식 수정이라는 이름이면 무변경일까"
   },
   {
     "id": "submission-terms",
-    "title": "6. 전송과 관측과 동결에 이름을 붙입니다"
+    "title": "6. 전송, 관측, 동결의 이름"
   },
   {
     "id": "feedback",
-    "title": "7. 0과 1을 더하되 모든 정보 사용량이라고 해석하지 않습니다"
+    "title": "7. 0과 1의 합이 말해 주지 않는 것"
   },
   {
     "id": "paper-submission-control",
-    "title": "8. Ladder는 평가자가 공개하는 숫자를 제한합니다"
+    "title": "8. 평가자가 공개 숫자를 제한하는 Ladder"
   },
   {
     "id": "manifest",
-    "title": "9. 최종 B에서 실행과 입력과 파일을 거슬러 갑니다"
+    "title": "9. 최종 B에서 실행·입력·파일 거슬러 가기"
   },
   {
     "id": "boundary",
-    "title": "10. 동결과 기록은 좋은 일반화를 보장하지 않습니다"
+    "title": "10. 동결과 기록이 보장하지 않는 것"
   },
   {
     "id": "prediction-questions",
-    "title": "11. 동결한 내용과 실제 파일이 같은가요"
+    "title": "11. 동결한 내용과 실제 파일은 같은가"
   }
 ],
     component: () =>
@@ -2056,47 +2056,47 @@ const strategyArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 한 사람의 기록을 처음 보는 사람처럼 평가하지 않습니다"
+    "title": "1. 한 사람의 기록을 처음 보는 사람처럼 채점할 수는 없다"
   },
   {
     "id": "black-box",
-    "title": "2. 같은 대상의 기록을 함께 옮깁니다"
+    "title": "2. 같은 대상의 기록은 함께 옮긴다"
   },
   {
     "id": "small-case",
-    "title": "3. C의 세 기록은 모두 평가 쪽에 둡니다"
+    "title": "3. C의 세 기록은 모두 평가 쪽에"
   },
   {
     "id": "inside-groups",
-    "title": "4. 행 번호와 원래 대상의 번호를 별도로 보존합니다"
+    "title": "4. 행 번호와 원래 대상의 번호를 따로 남기기"
   },
   {
     "id": "why-groups",
-    "title": "5. 비슷한 기록을 기억한 성과가 섞이는 것을 막습니다"
+    "title": "5. 비슷한 기록을 외운 성과가 섞이지 않게"
   },
   {
     "id": "group-terms",
-    "title": "6. 기록을 묶는 키와 평가 단위에 이름을 붙입니다"
+    "title": "6. 묶는 키와 평가 단위의 이름"
   },
   {
     "id": "disjoint",
-    "title": "7. 집합의 교집합으로 C가 섞였는지 확인합니다"
+    "title": "7. C가 섞였는지는 교집합이 알려 준다"
   },
   {
     "id": "evidence",
-    "title": "8. 평가 행 4개를 독립된 사람 4명처럼 세지 않습니다"
+    "title": "8. 평가 행 4개는 독립된 사람 4명이 아니다"
   },
   {
     "id": "paper-group-split",
-    "title": "9. 공식 API는 그룹을 한 번씩 평가에 넣습니다"
+    "title": "9. 공식 API는 그룹을 평가에 한 번씩 넣는다"
   },
   {
     "id": "boundary",
-    "title": "10. 같은 병원이라는 더 큰 공유 원인이 남을 수 있습니다"
+    "title": "10. 병원이라는 더 큰 공유 원인"
   },
   {
     "id": "prediction-questions",
-    "title": "11. 행 수와 대상 수를 구별할 수 있나요"
+    "title": "11. 행 수와 대상 수를 구별할 수 있을까"
   }
 ],
     component: () => import("@/pages/articles/ai/grouped-validation"),
@@ -2108,47 +2108,47 @@ const strategyArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 과거에 생긴 사건도 아직 알 수 없을 수 있습니다"
+    "title": "1. 지난 사건인데 아직 모를 수 있다"
   },
   {
     "id": "black-box",
-    "title": "2. 시계를 고정하고 도착한 기록만 학습합니다"
+    "title": "2. 시계를 고정하고 도착한 기록만 배운다"
   },
   {
     "id": "small-case",
-    "title": "3. 10월 25일 사건의 정답은 12월 1일에 도착합니다"
+    "title": "3. 10월 25일의 정답은 12월 1일에 온다"
   },
   {
     "id": "inside-time",
-    "title": "4. 사건과 입력과 정답의 시각을 나누어 기록합니다"
+    "title": "4. 사건·입력·정답의 시각을 따로 적기"
   },
   {
     "id": "why-arrival",
-    "title": "5. 정답이 일찍 들어오면 미래의 답안을 본 셈입니다"
+    "title": "5. 일찍 들어온 정답은 미리 본 답안"
   },
   {
     "id": "time-terms",
-    "title": "6. 발생과 가용성과 예측 시작점에 이름을 붙입니다"
+    "title": "6. 발생·가용성·예측 시작점이라는 이름"
   },
   {
     "id": "labels",
-    "title": "7. 30일과 7일을 더하고 엄격한 이전 조건을 적용합니다"
+    "title": "7. 37일을 더하고 엄격하게 비교하기"
   },
   {
     "id": "paper-walk-forward",
-    "title": "8. 공식 gap 인자는 달력의 날짜를 세지 않습니다"
+    "title": "8. 공식 gap 인자는 날짜를 세지 않는다"
   },
   {
     "id": "gap-purge",
-    "title": "9. 거리와 정보 구간의 겹침은 다른 검사입니다"
+    "title": "9. 거리 검사와 겹침 검사는 다르다"
   },
   {
     "id": "boundary",
-    "title": "10. 실제 재학습 범위와 정답 확정 정책을 재현합니다"
+    "title": "10. 재학습 범위와 정답 확정 정책까지"
   },
   {
     "id": "prediction-questions",
-    "title": "11. 그 시점에 정말 알 수 있었나요"
+    "title": "11. 그 시점에 정말 알 수 있었을까"
   }
 ],
     component: () => import("@/pages/articles/ai/walk-forward-validation"),
@@ -2160,47 +2160,47 @@ const strategyArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 점수가 낮아진 것과 후보 순서가 바뀐 것은 다릅니다"
+    "title": "1. 낮아진 점수와 뒤바뀐 순서"
   },
   {
     "id": "black-box",
-    "title": "2. 같은 후보를 맞추고 차이의 원인을 검사합니다"
+    "title": "2. 후보를 맞추고 차이의 원인부터"
   },
   {
     "id": "small-case",
-    "title": "3. 다섯 후보 중 두 쌍의 순서만 바뀝니다"
+    "title": "3. 다섯 후보, 뒤집힌 두 쌍"
   },
   {
     "id": "inside-comparison",
-    "title": "4. 값의 비교와 방향의 비교를 따로 보관합니다"
+    "title": "4. 값의 비교, 방향의 비교"
   },
   {
     "id": "why-parity",
-    "title": "5. 행이 어긋난 점수를 분포 변화로 설명하지 않습니다"
+    "title": "5. 분포 탓을 하기 전의 행 대조"
   },
   {
     "id": "feedback-terms",
-    "title": "6. 점수 차이와 순위 일치와 적응을 나눕니다"
+    "title": "6. 점수 차이, 순위 일치, 적응"
   },
   {
     "id": "agreement",
-    "title": "7. 10쌍에서 동점을 제외하고 8개의 방향 일치를 셉니다"
+    "title": "7. 열 쌍 중 여덟 쌍의 방향 일치"
   },
   {
     "id": "paper-validation-feedback",
-    "title": "8. 원문의 점수 공개 규칙에 같은 후보를 넣습니다"
+    "title": "8. Ladder의 점수 공개 규칙에 넣은 같은 후보"
   },
   {
     "id": "adaptation",
-    "title": "9. 오류 수정도 어떤 피드백 뒤에 했는지 남깁니다"
+    "title": "9. 오류를 고친 계기의 기록"
   },
   {
     "id": "boundary",
-    "title": "10. 좋은 일치율도 마지막 순서를 보장하지 않습니다"
+    "title": "10. 일치율 0.8이 말해 주지 않는 것"
   },
   {
     "id": "prediction-questions",
-    "title": "11. 동점과 적응을 숨기지 않았나요"
+    "title": "11. 동점과 적응, 빠짐없이 드러냈나"
   }
 ],
     component: () => import("@/pages/articles/ai/validation-feedback-audit"),
@@ -2268,51 +2268,51 @@ const strategyArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 앞서 해 본 결과로 다음 시도를 고릅니다"
+    "title": "1. 앞서 해 본 결과로 다음 시도 고르기"
   },
   {
     "id": "black-box",
-    "title": "2. 이력을 읽고 후보를 골라 실제 결과를 되돌립니다"
+    "title": "2. 이력에서 후보로, 결과는 다시 이력으로"
   },
   {
     "id": "small-case",
-    "title": "3. 손실 네 개를 나눈 뒤 두 후보를 비교합니다"
+    "title": "3. 손실 네 개를 나눈 뒤 두 후보 비교"
   },
   {
     "id": "inside-history",
-    "title": "4. 설정과 점수와 점수가 생긴 상태를 함께 남깁니다"
+    "title": "4. 설정·점수와 함께 남기는 실행 상태"
   },
   {
     "id": "why-state",
-    "title": "5. 실패한 실행에 가짜 나쁜 점수를 붙이지 않습니다"
+    "title": "5. 실패한 실행에 가짜 점수를 붙이지 않는 이유"
   },
   {
     "id": "search-terms",
-    "title": "6. 관측 이력과 근사 모델과 다음 실행 가치에 이름을 붙입니다"
+    "title": "6. 관측 이력, 근사 모델, 다음 실행 가치의 이름"
   },
   {
     "id": "proposal-loop",
-    "title": "7. 네 완료 관측을 읽은 시점의 제안을 추적합니다"
+    "title": "7. 네 완료 관측을 읽은 시점의 제안 추적"
   },
   {
     "id": "tpe",
-    "title": "8. 좋은 관측에서의 밀도를 나머지 밀도로 나눕니다"
+    "title": "8. 좋은 관측의 밀도 ÷ 나머지 밀도"
   },
   {
     "id": "paper-tpe",
-    "title": "9. 원문의 개선 기대값 식에 비율 6과 2를 넣습니다"
+    "title": "9. 원문의 개선 기대값 식에 비율 6과 2 넣기"
   },
   {
     "id": "paper-optuna",
-    "title": "10. 공식 구현의 초기 관측과 제약 처리까지 확인합니다"
+    "title": "10. 공식 구현의 초기 관측과 제약 처리"
   },
   {
     "id": "parallel-boundary",
-    "title": "11. 제안의 제약과 실제 실행 가능성을 따로 검사합니다"
+    "title": "11. 제안의 제약과 실행 가능성은 따로 검사"
   },
   {
     "id": "prediction-questions",
-    "title": "12. 제안 값과 실제 성능을 구분할 수 있나요"
+    "title": "12. 제안 값과 실제 성능, 구분할 수 있을까?"
   }
 ],
     component: () =>
@@ -2381,51 +2381,51 @@ const strategyArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 모든 후보를 끝까지 돌리기 전에 일부에 자원을 더 줍니다"
+    "title": "1. 끝까지 돌리기 전에 일부에만 더 주는 자원"
   },
   {
     "id": "black-box",
-    "title": "2. 같은 진척에서 비교하고 일부만 더 학습합니다"
+    "title": "2. 같은 진척에서 견주고 일부만 더 학습"
   },
   {
     "id": "small-case",
-    "title": "3. 아홉 후보를 1·3·9단위에서 비교합니다"
+    "title": "3. 1·3·9단위에서 견주는 아홉 후보"
   },
   {
     "id": "inside-rungs",
-    "title": "4. 각 관측에 후보와 진척과 상태를 붙입니다"
+    "title": "4. 관측마다 붙이는 후보·진척·상태"
   },
   {
     "id": "why-coordinate",
-    "title": "5. 같은 epoch라는 이름만으로 비교 기준이 같지는 않습니다"
+    "title": "5. epoch가 같으면 비교 기준도 같을까?"
   },
   {
     "id": "pruning-terms",
-    "title": "6. 평가 깊이와 비교 지점과 중단 정책에 이름을 붙입니다"
+    "title": "6. 평가 깊이, 비교 지점, 중단 정책의 이름"
   },
   {
     "id": "successive-halving",
-    "title": "7. 후보 수는 3으로 나누고 목표 깊이는 3배 합니다"
+    "title": "7. 후보 수는 ÷3, 목표 깊이는 ×3"
   },
   {
     "id": "resource-accounting",
-    "title": "8. 누적 목표 9와 새로 쓰는 6을 구분합니다"
+    "title": "8. 누적 목표 9와 새로 쓰는 6"
   },
   {
     "id": "paper-hyperband",
-    "title": "9. 원문의 안쪽 반복에 같은 후보 수와 자원을 넣습니다"
+    "title": "9. 원문의 안쪽 반복에 9개와 자원 넣기"
   },
   {
     "id": "false-prune-audit",
-    "title": "10. 멈춘 표본 20개 중 4개를 놓쳤다면 분모는 20입니다"
+    "title": "10. 멈춘 표본 20개 중 4개를 놓쳤다면 분모는 20"
   },
   {
     "id": "boundary",
-    "title": "11. 늦게 좋아지는 후보와 재개 상태를 따로 검사합니다"
+    "title": "11. 늦게 좋아지는 후보와 재개 상태"
   },
   {
     "id": "prediction-questions",
-    "title": "12. 줄인 후보와 절약한 자원과 놓친 후보를 구별했나요"
+    "title": "12. 줄인 후보, 아낀 자원, 놓친 후보를 가려냈는가"
   }
 ],
     component: () => import("@/pages/articles/ai/multi-fidelity-pruning"),
@@ -2437,51 +2437,51 @@ const strategyArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 정확도와 속도와 메모리 사이에서 선택 이유를 남깁니다"
+    "title": "1. 정확도·속도·메모리 사이에서 남기는 선택 이유"
   },
   {
     "id": "black-box",
-    "title": "2. 필수 한도를 검사한 뒤 서로 나은 점이 있는 후보를 남깁니다"
+    "title": "2. 필수 한도 다음에, 서로 나은 점이 있는 후보"
   },
   {
     "id": "small-case",
-    "title": "3. 메모리로 D를 빼고 A와 C 사이의 선택을 남깁니다"
+    "title": "3. D는 메모리에서 탈락, A와 C는 남는다"
   },
   {
     "id": "inside-objectives",
-    "title": "4. 목표값과 허용 여부와 선호를 다른 칸에 둡니다"
+    "title": "4. 목표값, 허용 여부, 선호는 서로 다른 칸"
   },
   {
     "id": "why-separate",
-    "title": "5. 0.18과 15와 3을 더하면 단위 선택이 결과를 바꿉니다"
+    "title": "5. 0.18 + 15 + 3, 단위가 순위를 바꾸는 합"
   },
   {
     "id": "pareto-terms",
-    "title": "6. 목표와 지배와 남은 경계에 이름을 붙입니다"
+    "title": "6. 목표, 지배, 남은 경계의 이름"
   },
   {
     "id": "dominance",
-    "title": "7. A와 B의 각 축을 비교해 모두 통과하는지 봅니다"
+    "title": "7. A와 B를 축마다 비교"
   },
   {
     "id": "paper-multiobjective-optuna",
-    "title": "8. 공식 문서도 모든 축과 적어도 한 축을 함께 검사합니다"
+    "title": "8. 공식 문서의 all과 any 검사"
   },
   {
     "id": "uncertainty",
-    "title": "9. 반복 10회 중 6회인 관계는 관측 0.6으로 보고합니다"
+    "title": "9. 열 번 중 여섯 번은 관측 0.6"
   },
   {
     "id": "tolerance-boundary",
-    "title": "10. 허용폭을 넣은 비교는 순환할 수도 있습니다"
+    "title": "10. 허용폭을 넣은 비교에서 생기는 순환"
   },
   {
     "id": "selection-receipt",
-    "title": "11. 남은 A와 C 중 선택한 이유를 따로 적습니다"
+    "title": "11. A냐 C냐, 고른 이유는 따로"
   },
   {
     "id": "prediction-questions",
-    "title": "12. 모든 면의 우열과 실제 선택을 나누어 보았나요"
+    "title": "12. 우열과 선택, 나누어 보았을까?"
   }
 ],
     component: () => import("@/pages/articles/ai/multi-objective-hpo"),
@@ -2995,7 +2995,7 @@ export const practicalArticles: Article[] = [
       { id: "order", title: "9. 추론하고 검증하는 순서, 그리고 규칙을 둘 곳 판정 표" },
       { id: "vocab", title: "10. 남이 만든 어휘를 가져올 때, 그리고 표준 문서의 상태" },
       { id: "sources-check", title: "11. 확인한 것과 확인하지 못한 것" },
-      { id: "prediction-questions", title: "12. 조건을 바꾸면 결과를 예측해 보세요" },
+      { id: "prediction-questions", title: "12. 조건을 바꾸면 결과는 어떻게 될까" },
     ],
     component: () => import("@/pages/articles/ai/owl-inference-shacl-validation-sparql"),
   },
@@ -3014,7 +3014,7 @@ export const practicalArticles: Article[] = [
       { id: "twelve", title: "8. 흔한 실패 열두 가지: 징후와 고치는 법" },
       { id: "critique", title: "9. 온톨로지는 곧 낡는다는 비판에는 어떻게 답하나" },
       { id: "sources-check", title: "10. 확인한 것과 확인하지 못한 것" },
-      { id: "prediction-questions", title: "11. 조건을 바꾸면 결과를 예측해 보세요" },
+      { id: "prediction-questions", title: "11. 조건을 바꾸면 결과는 어떻게 될까" },
     ],
     component: () => import("@/pages/articles/ai/ontology-schema-evolution-and-failures"),
   },
@@ -3085,12 +3085,12 @@ export const practicalArticles: Article[] = [
     sections: [
       { id: "overview", title: "1. 정답이 12위에 있는데 사용자는 첫 화면만 본다" },
       { id: "data", title: "2. 질의, 문단, 라벨 세 칸" },
-      { id: "negatives", title: "3. 음성 예는 어디서 캐야 하나" },
+      { id: "negatives", title: "3. 음성 예는 어디서 캐야 할까" },
       { id: "loss", title: "4. 쌍마다 맞다 아니다를 가르칠까, 줄을 세울까" },
       { id: "judge", title: "5. 같은 후보에서 재정렬 전후를 잰다" },
       { id: "latency", title: "6. 후보를 몇 개까지 읽힐까" },
       { id: "sources", title: "7. 확인한 것과 확인하지 못한 것" },
-      { id: "prediction-questions", title: "8. 조건을 바꾸면 결과를 예측해 보세요" },
+      { id: "prediction-questions", title: "8. 조건을 바꾸면 결과는 어떻게 달라질까" },
     ],
     component: () => import("@/pages/articles/ai/reranker-finetuning"),
   },
@@ -3161,7 +3161,7 @@ export const practicalArticles: Article[] = [
   },
   {
     slug: "continual-learning-foundations",
-    title: "모델은 배포 후에도 학습 방식과 갱신 주기에 따라 낡는다",
+    title: "모델은 배포한 뒤에도 학습 방식과 갱신 주기에 따라 낡는다",
     subcategory: "ai-practical-llm",
     sections: [
       { id: "learning-modes", title: "Online·offline·incremental·continual 학습 방식" },

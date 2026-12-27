@@ -23,17 +23,17 @@ const SCENES = [
   {
     label: "환자만 나눈 배치 (가정)",
     summary: `max t_train ${lastTrain(MIXED) + 1}번째 > min t_test ${firstTest(MIXED) + 1}번째 → 0`,
-    note: "A·B·C를 train, D를 test로 나눠 group-safe는 1입니다. 그런데 D의 첫 visit이 train의 마지막 visit보다 앞서면 training이 test보다 미래의 기록을 씁니다. time-safe는 0입니다.",
+    note: "A·B·C를 train, D를 test로 나눠 group-safe는 1이다. 그런데 D의 첫 visit이 train의 마지막 visit보다 앞서면 training이 test보다 미래의 기록을 쓰는 셈이라 time-safe는 0이다.",
   },
   {
     label: "test가 시간상 뒤인 배치 (가정)",
     summary: `max t_train ${lastTrain(AFTER) + 1}번째 < min t_test ${firstTest(AFTER) + 1}번째 → 1`,
-    note: "Training에서 쓴 가장 늦은 event가 test의 가장 이른 event보다 앞서면 time-safe가 1입니다. 이 시간 조건은 미래 holdout이 실제 배포 질문과 맞을 때만 요구합니다.",
+    note: "Training에서 쓴 가장 늦은 event가 test의 가장 이른 event보다 앞서면 time-safe가 1이다. 이 시간 조건은 미래 holdout이 실제 배포 질문과 맞을 때만 요구한다.",
   },
   {
     label: "한 row 안의 미래 정보",
     summary: "group-safe 1이어도 시간 누수",
-    note: "Diagnosis 뒤에 기록된 treatment나 discharge 결과는 미래 정보입니다. 이 값이 training feature로 들어오면 환자가 분리돼도 시간 누수가 남습니다.",
+    note: "Diagnosis 뒤에 기록된 treatment나 discharge 결과는 미래 정보다. 이 값이 training feature로 들어오면 환자가 분리돼도 시간 누수가 남는다.",
   },
 ] as const;
 
@@ -105,7 +105,7 @@ function FeaturePanel() {
       <path d={`M 300 ${y - 8} C 280 ${y - 60}, 120 ${y - 60}, 96 ${y - 10}`} fill="none" stroke={TEST} strokeWidth={1.25} />
       <path d={`M 96 ${y - 10} l -1 -8 M 96 ${y - 10} l 7 -4`} fill="none" stroke={TEST} strokeWidth={1.25} />
       <text x={W / 2 + 20} y={y - 52} fontSize={10} fontWeight={700} textAnchor="middle" fill={TEST}>feature로 역류 → 시간 누수</text>
-      <text x={4} y={H - 6} fontSize={10} fill="#64748b">환자 분리(group-safe = 1)와 별개로 검사합니다</text>
+      <text x={4} y={H - 6} fontSize={10} fill="#64748b">환자 분리(group-safe = 1)와 별개로 검사한다</text>
     </g>
   );
 }
@@ -114,8 +114,8 @@ export default function TimeCutoffViz() {
   return (
     <SceneShell
       eyebrow="Time split"
-      title="환자를 나눠도 test보다 늦은 기록이 training에 있으면 미래가 새어 듭니다"
-      description="점 하나가 visit 하나입니다. 파랑은 train(A·B·C), 빨강은 test(D)입니다. group-safe는 train과 test가 같은 환자를 공유하지 않으면 1, time-safe는 training의 가장 늦은 visit(max t_train)이 test의 가장 이른 visit(min t_test)보다 앞서면 1입니다. 글은 visit 날짜를 정하지 않았으므로 가로 위치는 순서만 보여 주는 가정 배치입니다."
+      title="환자를 나눠도 test보다 늦은 기록이 training에 있으면 미래가 샌다"
+      description="점 하나가 visit 하나이고 파랑은 train(A·B·C), 빨강은 test(D)다. group-safe는 train과 test가 같은 환자를 공유하지 않으면 1, time-safe는 training의 가장 늦은 visit(max t_train)이 test의 가장 이른 visit(min t_test)보다 앞서면 1이다. 글은 visit 날짜를 정하지 않았으므로 가로 위치는 순서만 보여 주는 가정 배치다."
       ariaLabel="환자를 분리한 뒤에도 시간 순서가 섞이면 time-safe가 0이 되고, diagnosis 뒤 기록이 feature로 들어오면 시간 누수가 남는 장면"
       scenes={SCENES}
       render={(active) => (

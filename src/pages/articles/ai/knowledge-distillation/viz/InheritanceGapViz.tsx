@@ -24,7 +24,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "닮음 변화 ΔA",
     summary: "+5%p",
-    note: "새 student가 teacher와 같은 답을 낸 비율(agreement)이 직전 세대보다 5%p 올랐습니다.",
+    note: "새 student가 teacher와 같은 답을 낸 비율(agreement)이 직전 세대보다 5%p 올랐다.",
     dA: 5,
     dQ: null,
     showGap: false,
@@ -32,7 +32,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "정답 품질 변화 ΔQ",
     summary: "−1%p",
-    note: "같은 holdout에서 정답과 맞춘 비율(accuracy)은 1%p 내렸습니다. agreement가 올라도 student와 teacher가 함께 틀릴 수 있으니 품질은 따로 재야 합니다.",
+    note: "같은 holdout에서 정답과 맞춘 비율(accuracy)은 1%p 내렸다. agreement가 올라도 student와 teacher가 함께 틀릴 수 있으니 품질은 따로 재야 한다.",
     dA: 5,
     dQ: -1,
     showGap: false,
@@ -40,7 +40,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "간격 R = ΔA − ΔQ",
     summary: "5 − (−1) = 6%p",
-    note: "ΔQ가 음수라 빼면 오히려 더해져 R은 6%p입니다. 닮음은 늘었는데 정답에서는 멀어진 강한 경고입니다. 다만 R 하나로 bias가 실제로 옮겨졌다는 인과를 증명하지는 않으며, 평균과 worst slice에서 함께 계산합니다.",
+    note: "ΔQ가 음수라 빼면 오히려 더해져 R은 6%p다. 닮음은 늘었는데 정답에서는 멀어졌다는 강한 경고다. 다만 R 하나로 bias가 실제로 옮겨졌다는 인과가 증명되지는 않으며, 평균과 worst slice에서 함께 계산한다.",
     dA: 5,
     dQ: -1,
     showGap: true,
@@ -88,8 +88,8 @@ export default function InheritanceGapViz() {
   return (
     <SceneShell
       eyebrow="상속 간격"
-      title="닮음이 오른 만큼 정답 품질이 따라왔는지 잽니다"
-      description="파란 막대는 teacher와 일치한 비율의 변화(ΔA), 주황 막대는 정답 품질의 변화(ΔQ)입니다. 둘 다 같은 frozen holdout에서 직전 세대 대비 percentage-point(%p)로 잽니다. 빨간 구간이 그 차이 R입니다."
+      title="닮음이 오른 만큼 정답 품질이 따라왔는지 잰다"
+      description="파란 막대는 teacher와 일치한 비율의 변화(ΔA), 주황 막대는 정답 품질의 변화(ΔQ)다. 둘 다 같은 frozen holdout에서 직전 세대 대비 percentage-point(%p)로 잰다. 빨간 구간이 그 차이 R이다."
       ariaLabel="agreement 5퍼센트포인트 상승과 accuracy 1퍼센트포인트 하락 사이의 간격 6퍼센트포인트"
       scenes={SCENES}
       render={(active) => {

@@ -10,8 +10,8 @@ export default function TailSelectionViz() {
   return (
     <VizFrame
       eyebrow="Tail selection"
-      title="Skewness는 이상 여부가 아니라 어느 방향을 우선 볼지 정합니다"
-      description="작은 값과 큰 값이 모두 드물 수 있지만, 분포가 치우친 방향을 이용하면 feature마다 서로 다른 tail을 고를 수 있습니다."
+      title="Skewness가 정하는 것은 이상 여부가 아니라 먼저 볼 방향이다"
+      description="작은 값과 큰 값이 둘 다 드물 수 있지만, 분포가 치우친 방향을 이용하면 feature마다 다른 tail을 고를 수 있다."
     >
       <div className="grid gap-4 md:grid-cols-3">
         {cases.map(([name, shape, result]) => (

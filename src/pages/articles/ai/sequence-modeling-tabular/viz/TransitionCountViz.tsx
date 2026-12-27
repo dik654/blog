@@ -18,28 +18,28 @@ const SUB = "#64748b";
 
 const SCENES = [
   {
-    label: "바로 이웃한 pair를 셉니다",
+    label: "바로 이웃한 pair 세기",
     summary: "pair L−1 = 4개",
     alpha: null,
-    note: "길이 L = 5인 ABACA에서 바로 이웃한 두 event를 한 칸씩 밀며 읽으면 AB·BA·AC·CA 네 쌍이 나옵니다. 각 쌍이 3×3 표의 해당 칸에 1을 더합니다.",
+    note: "길이 L = 5인 ABACA에서 바로 이웃한 두 event를 한 칸씩 밀며 읽으면 AB·BA·AC·CA 네 쌍이 나온다. 각 쌍이 3×3 표의 해당 칸에 1을 더한다.",
   },
   {
-    label: "A에서 나간 전이만 봅니다",
+    label: "A에서 나간 전이만 보기",
     summary: "N_AB = 1 · N_A• = 2",
     alpha: null,
-    note: "A가 앞에 선 쌍은 AB와 AC 두 개입니다. 표의 A 행을 합한 2가 분모 N_A•이고, 그중 A→B 칸의 1이 분자 N_AB입니다.",
+    note: "A가 앞에 선 쌍은 AB와 AC 두 개다. 표의 A 행을 합한 2가 분모 N_A•이고, 그중 A→B 칸의 1이 분자 N_AB다.",
   },
   {
     label: "α = 0이면 단순 빈도",
     summary: "P(B|A) = 1/2",
     alpha: 0,
-    note: "α는 모든 칸에 미리 더하는 보정값(smoothing)이고, α = 0은 아무것도 더하지 않는다는 뜻입니다. A 행의 각 칸을 행 합 2로 나눕니다. A→B와 A→C는 1/2, 한 번도 안 나온 A→A는 0이 되어 '절대 일어나지 않는다'고 단정합니다.",
+    note: "α는 모든 칸에 미리 더하는 보정값(smoothing)이고, α = 0은 아무것도 더하지 않는다는 뜻이다. A 행의 각 칸을 행 합 2로 나누면 A→B와 A→C는 1/2이고, 한 번도 안 나온 A→A는 0이 되어 '절대 일어나지 않는다'고 단정한다.",
   },
   {
     label: "α = 1이면 관측 안 된 전이도 0이 아님",
     summary: "(1+1) / (2+1×3) = 0.4",
     alpha: 1,
-    note: "모든 칸에 α = 1을 더하고 분모에는 vocabulary 크기 3만큼 α를 더합니다(α = 1은 보이려고 고른 값입니다, 가정). A→A는 0.2, A→B와 A→C는 0.4가 되고 세 값의 합은 여전히 1입니다.",
+    note: "모든 칸에 α = 1을 더하고 분모에는 vocabulary 크기 3만큼 α를 더한다(α = 1은 보이려고 고른 값이다, 가정). A→A는 0.2, A→B와 A→C는 0.4가 되고 세 값의 합은 여전히 1이다.",
   },
 ] as const;
 
@@ -68,7 +68,7 @@ export default function TransitionCountViz() {
     <SceneShell
       eyebrow="Transition count"
       title="ABACA에서 P(B|A)가 만들어지는 순서"
-      description="위 칸은 sequence, 왼쪽 표는 앞 event(행)에서 뒤 event(열)로 간 횟수, 오른쪽 막대는 A 행을 확률로 바꾼 값입니다. 본문의 ABACA 예시를 그대로 씁니다."
+      description="위 칸은 sequence, 왼쪽 표는 앞 event(행)에서 뒤 event(열)로 간 횟수, 오른쪽 막대는 A 행을 확률로 바꾼 값이다. 본문의 ABACA 예시를 그대로 쓴다."
       ariaLabel="ABACA의 인접 pair를 세어 A에서 B로 가는 전이 확률을 계산하는 과정"
       scenes={SCENES}
       render={(active) => {

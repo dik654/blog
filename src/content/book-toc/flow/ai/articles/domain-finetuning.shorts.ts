@@ -1,7 +1,7 @@
 // 장면 1 overview, 장면 2 diagnose, 장면 3 state-boundary, 장면 4 candidates, 장면 5 failure, 장면 6 branches, 장면 7 evidence, 장면 8 review
 import type { ShortExplainerSpec } from "../../../../../components/viz/short-explainer-types.ts";
 
-const ZOOM = {"path": ["4권 만들기", "임베딩 검색", "적응 지도"], "origin": {"x": 66, "y": 99}} as const;
+const ZOOM = {"path": ["4권 만들기", "임베딩 검색", "적응 지도"], "origin": {"x": 66, "y": 138}} as const;
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "flow-domain",

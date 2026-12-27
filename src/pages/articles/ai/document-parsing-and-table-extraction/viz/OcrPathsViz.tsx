@@ -21,27 +21,27 @@ const SCENES = [
   {
     label: "일반 OCR",
     summary: "셀 경계 없는 한 줄",
-    note: "일반 OCR은 문자열만 뽑고 그 문자가 어느 영역에 있었는지 버립니다. 문자열만으로는 120이 어느 열인지 알 수 없습니다. Unstructured의 ocr_only 전략도 layout 분석 없이 이미지 전체를 텍스트로만 읽습니다.",
+    note: "일반 OCR은 문자열만 뽑고 그 문자가 어느 영역에 있었는지는 버린다. 120이 어느 열인지 문자열만 보고는 알 수 없다. Unstructured의 ocr_only 전략도 layout 분석 없이 이미지 전체를 텍스트로만 읽는다.",
   },
   {
     label: "1단계 · 영역부터 나눈다",
     summary: "글자 없이 좌표만",
-    note: "Layout-aware OCR은 글자를 읽기 전에 layout parsing으로 영역을 나눕니다. bounding box는 영역을 둘러싼 사각형의 좌표입니다.",
+    note: "Layout-aware OCR은 글자를 읽기 전에 layout parsing으로 영역부터 나눈다. bounding box는 영역을 둘러싼 사각형의 좌표다.",
   },
   {
     label: "2단계 · 좌표를 쥔 채 인식",
     summary: "칸마다 글자가 채워짐",
-    note: "bounding box 좌표를 유지한 채 문자만 인식합니다. 글자마다 어느 칸에서 나왔는지가 함께 남습니다. Unstructured의 hi_res 전략이 이 순서로 동작합니다.",
+    note: "bounding box 좌표를 유지한 채 문자만 인식하므로, 글자마다 어느 칸에서 나왔는지가 함께 남는다. Unstructured의 hi_res 전략이 이 순서로 동작한다.",
   },
   {
     label: "3단계 · 좌표로 잇는다",
     summary: "120 → 2024 · Q1 칸",
-    note: "인식된 텍스트를 원래 영역과 셀에 좌표로 이어 붙이면 120과 150이 각자의 열에 놓입니다. 한 줄 문자열에서는 알 수 없던 관계입니다.",
+    note: "인식한 텍스트를 원래 영역과 셀에 좌표로 이어 붙이면 120과 150이 각자의 열에 놓인다. 한 줄 문자열에서는 알 수 없던 관계다.",
   },
   {
     label: "글자 오류는 별개",
     summary: "칸은 맞고 글자는 틀림",
-    note: "Layout-aware OCR이 문자 인식 자체의 정확도를 높여 주지는 않습니다. 120을 128로 잘못 읽었다면(가정) 칸은 맞아도 값은 틀립니다. 두 문제는 원인이 달라 따로 풀어야 합니다.",
+    note: "Layout-aware OCR이 문자 인식 자체의 정확도를 높여 주지는 않는다. 120을 128로 잘못 읽었다면(가정) 칸은 맞아도 값은 틀린다. 두 문제는 원인이 달라 따로 풀어야 한다.",
   },
 ] as const;
 
@@ -80,7 +80,7 @@ function Output({ active }: { active: number }) {
       <div className="min-w-0 rounded-lg border border-border bg-background p-3">
         <p className="text-xs font-bold text-muted-foreground">출력</p>
         <p className="mt-2 font-mono text-base font-bold">2024 Q1 120 Q2 150</p>
-        <p className="mt-2 text-sm leading-6" style={{ color: WARN }}>120은 어느 열의 값일까요?</p>
+        <p className="mt-2 text-sm leading-6" style={{ color: WARN }}>120은 어느 열의 값일까?</p>
       </div>
     );
   }
@@ -115,8 +115,8 @@ export default function OcrPathsViz() {
   return (
     <SceneShell
       eyebrow="OCR · layout-aware OCR"
-      title="같은 스캔 표도 좌표를 남겨야 숫자의 열이 보입니다"
-      description="그림은 스캔된 표 이미지이고, 출력 칸은 OCR이 내놓는 결과입니다. OCR(광학 문자 인식)은 이미지 속 문자를 텍스트로 바꾸는 기술입니다."
+      title="같은 스캔 표도 좌표를 남겨야 숫자의 열이 보인다"
+      description="그림은 스캔한 표 이미지이고, 출력 칸은 OCR이 내놓는 결과다. OCR(광학 문자 인식)은 이미지 속 문자를 텍스트로 바꾸는 기술이다."
       ariaLabel="일반 OCR과 layout-aware OCR의 출력 비교"
       scenes={SCENES}
       render={(active) => (

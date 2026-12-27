@@ -15,11 +15,11 @@ const SCENES = [
 ] as const;
 
 const NOTES = [
-  "검색어 q-18과 문서 세 개를 같은 analyzer로 처리했다고 가정합니다. 아래의 한국어 단어는 원문이 아니라 analyzer가 내놓은 token입니다.",
-  "각 token에서 그 token을 가진 문서로 방향을 뒤집습니다. 충전 posting list에는 D1의 빈도 2와 D3의 빈도 1이 함께 저장됩니다.",
-  "q-18의 충전·오류 posting list를 합치면 후보는 D1과 D3입니다. D2는 어느 목록에도 없어서 점수 계산 전에 빠집니다.",
-  "후보마다 term frequency, 문서 길이, document frequency를 꺼냅니다. 두 query term은 문서 세 개 중 두 개에 있으므로 IDF가 모두 0.4700입니다.",
-  "Lucene 10.5.2 식으로 계산하면 D1은 0.5539, D3은 0.3547입니다. D1은 더 짧고 충전이 두 번 나와 먼저 반환됩니다.",
+  "검색어 q-18과 문서 세 개를 같은 analyzer로 처리했다고 가정한다. 아래 한국어 단어는 원문이 아니라 analyzer가 내놓은 token이다.",
+  "방향을 뒤집어 token마다 그 token을 가진 문서를 적는다. 충전 posting list에는 D1의 빈도 2와 D3의 빈도 1이 함께 저장된다.",
+  "q-18의 충전·오류 posting list를 합치면 후보는 D1과 D3이다. D2는 어느 목록에도 없어 점수 계산 전에 빠진다.",
+  "후보마다 term frequency, 문서 길이, document frequency를 꺼낸다. 두 query term은 문서 세 개 중 두 개에 있어 IDF가 모두 0.4700이다.",
+  "Lucene 10.5.2 식으로 계산하면 D1은 0.5539, D3은 0.3547이다. 더 짧고 충전이 두 번 나오는 D1이 먼저 반환된다.",
 ] as const;
 
 const DOCUMENTS = [
@@ -115,7 +115,7 @@ function MobileScene({ scene }: { scene: number }) {
           <span className="border border-border px-2 py-3 font-mono text-xs">오류 · D1,D3</span>
         </div>
         <p className="mt-4 border-l-2 border-primary pl-3 text-base font-black">candidate = &#123;D1, D3&#125;</p>
-        <p className="mt-2 text-xs leading-5 text-muted-foreground">D2는 어느 posting list에도 없어 채점 전에 빠집니다.</p>
+        <p className="mt-2 text-xs leading-5 text-muted-foreground">D2는 어느 posting list에도 없어 채점 전에 빠진다.</p>
       </section>
     );
   }
@@ -148,7 +148,7 @@ function MobileScene({ scene }: { scene: number }) {
           </div>
         ))}
       </div>
-      <p className="mt-4 border-l-2 border-primary pl-3 text-sm font-bold leading-6">D1은 D3보다 짧고 “충전”이 한 번 더 나와 먼저 반환됩니다.</p>
+      <p className="mt-4 border-l-2 border-primary pl-3 text-sm font-bold leading-6">D1은 D3보다 짧은 데다 “충전”이 한 번 더 나와 먼저 반환된다.</p>
     </section>
   );
 }
@@ -295,7 +295,7 @@ function QueryTrace({ scene }: { scene: number }) {
             animate={{ opacity: scene >= 4 ? 1 : 0.28 }}
             className="mt-4 border-l-2 border-primary pl-3 text-xs font-bold leading-5"
           >
-            D1은 짧고 “충전”이 두 번 나와 D3보다 앞섭니다.
+            D1은 짧고 “충전”이 두 번 나와 D3보다 앞선다.
           </motion.p>
         </section>
       </div>
@@ -311,8 +311,8 @@ export default function LexicalRetrievalBm25InvertedIndexViz() {
     return (
       <VizFrame
         eyebrow="q-18 검색 추적"
-        title="같은 단어를 가진 문서만 모아 BM25로 순서를 정합니다"
-        description="분석된 token에서 posting list를 열고, 후보를 합친 뒤, 같은 통계로 두 문서의 점수를 계산합니다."
+        title="같은 단어를 가진 문서만 모아 BM25로 순서를 정한다"
+        description="분석한 token에서 posting list를 열어 후보를 합친 뒤, 같은 통계로 두 문서의 점수를 계산한다."
       >
         <ReducedSceneList />
       </VizFrame>
@@ -322,8 +322,8 @@ export default function LexicalRetrievalBm25InvertedIndexViz() {
   return (
     <VizFrame
       eyebrow="q-18 검색 추적"
-      title="같은 단어를 가진 문서만 모아 BM25로 순서를 정합니다"
-      description="문서 세 개와 검색어 하나를 끝까지 고정했습니다. 장면을 직접 넘기거나 한 번 재생해 후보가 줄고 점수가 채워지는 순서를 따라가세요."
+      title="같은 단어를 가진 문서만 모아 BM25로 순서를 정한다"
+      description="문서 세 개와 검색어 하나를 끝까지 고정했다. 장면을 직접 넘기거나 한 번 재생해 후보가 줄고 점수가 채워지는 순서를 따라가 보자."
       note="설명용 가정 · analyzer 출력 3문서 · Lucene 10.5.2 BM25 기본값 k1=1.2, b=0.75"
     >
       <div

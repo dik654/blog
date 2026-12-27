@@ -39,21 +39,21 @@ const SCENES = [
     summary: ".84 → .86 (+.02)",
     rows: 1,
     tta: false,
-    note: "원본 preprocessing만 거친 clean validation에서는 후보 A가 baseline보다 .02 높습니다.",
+    note: "원본 preprocessing만 거친 clean validation에서는 후보 A가 baseline보다 .02 높다.",
   },
   {
     label: "고정 low-light slice",
     summary: ".75 → .71 (−.04)",
     rows: 2,
     tta: false,
-    note: "고정 low-light slice(어두운 조건의 고정 평가 집합)에서는 반대로 .04 떨어집니다. Clean에서 얻은 .02보다 큽니다.",
+    note: "고정 low-light slice(어두운 조건을 고정한 평가 집합)에서는 거꾸로 .04 떨어진다. Clean에서 얻은 .02보다 크다.",
   },
   {
     label: "TTA 네 view를 켜면",
     summary: "low-light .73 · p95 12ms → 31ms",
     rows: 2,
     tta: true,
-    note: "TTA(추론 때 여러 변형 view를 돌려 합침) 네 view로 .73까지 오르지만 baseline .75보다 .02 낮고, p95는 19ms 늘어납니다. 31ms가 예산 안인지는 사례에 없습니다.",
+    note: "TTA(추론 때 여러 변형 view를 돌려 합침) 네 view로 .73까지 오르지만 baseline .75보다는 .02 낮고, p95는 19ms 늘어난다. 31ms가 예산 안인지는 사례에 나오지 않는다.",
   },
 ] as const;
 
@@ -61,8 +61,8 @@ export default function CandidateScorecardViz() {
   return (
     <SceneShell
       eyebrow="후보 A 성적표"
-      title="한 후보가 clean에서는 오르고 low-light에서는 내려갑니다"
-      description="회색 점은 baseline, 파란 점은 후보 A(flip p=.5 → brightness ±.1 → normalize v3, seed 17)의 accuracy입니다. 가로축은 .68–.88만 잘라 그렸습니다."
+      title="한 후보가 clean에서는 오르고 low-light에서는 내려간다"
+      description="회색 점은 baseline, 파란 점은 후보 A(flip p=.5 → brightness ±.1 → normalize v3, seed 17)의 accuracy다. 가로축은 .68–.88 구간만 잘라 그렸다."
       ariaLabel="후보 A의 clean, low-light accuracy와 TTA latency 비교"
       scenes={SCENES}
       render={(active) => {

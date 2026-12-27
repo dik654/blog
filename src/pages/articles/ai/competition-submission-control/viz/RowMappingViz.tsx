@@ -10,17 +10,17 @@ const ORIGINAL: readonly number[] = [0.9, 0.2, 0.7, 0.4];
 const SHIFTED: readonly number[] = [0.4, 0.9, 0.2, 0.7];
 
 const SCENES = [
-  { label: "처음 보낸 파일", summary: "열 이름이 규격과 다름", header: ["row", "score"], values: ORIGINAL, same: null, note: "외부 평가는 필수 열 이름을 찾지 못해 이 파일을 거절합니다. 각 행 ID 옆의 예측값은 이 쌍들입니다." },
-  { label: "열 이름만 고침", summary: "ID→예측 쌍 4개 모두 같음", header: ["id", "prediction"], values: ORIGINAL, same: true, note: "머리글만 규격에 맞췄고 r1~r4의 예측값이 그대로입니다. 예측 후보를 바꾸지 않은 형식 수정일 수 있습니다." },
-  { label: "행 연결을 고침", summary: "ID→예측 쌍 4개 모두 달라짐", header: ["id", "prediction"], values: SHIFTED, same: false, note: "파일 이름과 고친 열 이름은 앞 장면과 같아도 값이 한 칸씩 다른 ID에 붙었습니다. 외부 평가가 받는 대상과 값의 관계가 달라졌으니 이름만 보고 0으로 세지 않습니다. 무엇을 바꿨는지와 그 이유를 남긴 뒤 미리 정한 집계 규칙을 적용합니다." },
+  { label: "처음 보낸 파일", summary: "열 이름이 규격과 다름", header: ["row", "score"], values: ORIGINAL, same: null, note: "외부 평가는 필수 열 이름을 찾지 못해 이 파일을 거절한다. 행 ID 옆의 예측값이 이 파일의 쌍들이다." },
+  { label: "열 이름만 고침", summary: "ID→예측 쌍 4개 모두 같음", header: ["id", "prediction"], values: ORIGINAL, same: true, note: "머리글만 규격에 맞췄고 r1~r4의 예측값은 그대로다. 예측 후보를 바꾸지 않은 형식 수정일 수 있다." },
+  { label: "행 연결을 고침", summary: "ID→예측 쌍 4개 모두 달라짐", header: ["id", "prediction"], values: SHIFTED, same: false, note: "파일 이름과 고친 열 이름은 앞 장면과 같아도 값이 한 칸씩 다른 ID에 붙었다. 외부 평가가 받는 대상과 값의 관계가 달라졌으니 이름만 보고 0으로 세지 않는다. 무엇을 바꿨는지와 그 이유를 남긴 뒤 미리 정한 집계 규칙을 적용한다." },
 ] as const;
 
 export default function RowMappingViz() {
   return (
     <SceneShell
       eyebrow="형식 수정과 내용 변경"
-      title="같은 파일 이름 안에서 ID와 예측값의 짝이 바뀔 수 있습니다"
-      description="왼쪽이 처음 보낸 파일, 오른쪽이 고쳐 보낸 파일입니다. 표시 ✓는 같은 ID에 같은 예측값이 붙었다는 뜻입니다. 파일 이름·열 이름·값은 설명용 가정입니다."
+      title="같은 파일 이름 안에서도 ID와 예측값의 짝은 바뀔 수 있다"
+      description="왼쪽이 처음 보낸 파일, 오른쪽이 고쳐 보낸 파일이다. 표시 ✓는 같은 ID에 같은 예측값이 붙었다는 뜻이다. 파일 이름·열 이름·값은 설명용 가정이다."
       ariaLabel="열 이름만 고친 경우와 행 연결을 고친 경우의 행 ID와 예측값 대응 비교"
       scenes={SCENES}
       render={(active) => {

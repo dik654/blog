@@ -7,31 +7,31 @@ const STAGES = [
     label: "질문 정의",
     owner: "호출자",
     state: "상태 + choice·score·noul",
-    result: "같은 문의에 답의 모양이 다른 질문 세 개를 붙입니다.",
+    result: "같은 문의에 답의 모양이 다른 질문 세 개를 붙인다.",
   },
   {
     label: "Checkpoint 선택",
     owner: "Router",
     state: "model=english · reason=language",
-    result: "명시적 설정과 언어 단서를 차례로 확인해 실행할 checkpoint를 기록합니다.",
+    result: "명시적 설정과 언어 단서를 차례로 확인해 실행할 checkpoint를 기록한다.",
   },
   {
     label: "시퀀스 구성",
     owner: "입력 구성 코드",
     state: "질문 3개 → 입력 행 3개",
-    result: "각 질문의 선택지 앞에 marker를 두고 같은 문의를 붙여 한 batch를 만듭니다.",
+    result: "각 질문의 선택지 앞에 marker를 두고 같은 문의를 붙여 한 batch를 만든다.",
   },
   {
     label: "Marker 점수",
     owner: "Encoder + decision head",
     state: "billing 3.1 · technical 0.4 · other −0.6",
-    result: "선택지 marker의 hidden vector만 읽어 질문별 logit을 만듭니다. 숫자는 설명용 가정입니다.",
+    result: "선택지 marker의 hidden vector만 읽어 질문별 logit을 만든다. 여기 숫자는 temperature로 이미 나눈 값으로 둔 설명용 가정이다.",
   },
   {
     label: "확률과 답",
     owner: "보정·decode",
     state: "billing 0.916 · urgency 1.84 · churn 0.73",
-    result: "질문 안에서 softmax하고 temperature를 적용해 typed answer와 확률을 돌려줍니다.",
+    result: "temperature로 나눈 점수를 질문 안에서 softmax해 typed answer와 확률을 돌려준다.",
   },
 ] as const;
 
@@ -82,7 +82,7 @@ function DesktopPath({ active }: { active: number }) {
         <rect width="66" height="20" rx="10" className="fill-primary" />
         <text x="33" y="13.5" textAnchor="middle" className="fill-primary-foreground text-[7px] font-black">현재 단계</text>
       </g>
-      <text x="368" y="198" textAnchor="middle" className="fill-muted-foreground text-[8px]">실선은 한 번의 요청 처리 순서입니다 · 단계마다 소유자와 출력 상태가 달라집니다</text>
+      <text x="368" y="198" textAnchor="middle" className="fill-muted-foreground text-[8px]">실선은 한 번의 요청 처리 순서 · 단계마다 소유자와 출력 상태가 다르다</text>
     </svg>
   );
 }
@@ -122,8 +122,8 @@ export default function LayaDecisionPathViz() {
     <VizFrame
       eyebrow="청구 문의 하나 · 질문 세 개"
       title="상태와 질문이 보정된 확률 답으로 바뀌는 전체 경로"
-      description="청구 문의 하나에 세 질문을 붙입니다. Router의 checkpoint 선택과 모델 안의 선택지 점수 계산은 서로 다른 결정입니다."
-      note="확률 값은 메커니즘을 계산하기 위한 가정이며 실제 checkpoint 측정값이 아닙니다."
+      description="청구 문의 하나에 세 질문을 붙인다. Router의 checkpoint 선택과 모델 안의 선택지 점수 계산은 서로 다른 결정이다."
+      note="확률 값은 메커니즘을 계산해 보려고 가정한 것이며 실제 checkpoint 측정값이 아니다."
       canvasClassName="p-2 sm:p-6"
     >
         <div id={scenes.playbackId} data-viz-canvas data-viz-scene="laya-decision-path" data-story-index={scenes.active} tabIndex={0} role="group" aria-label="청구 문의 하나의 Laya 처리 장면" onKeyDown={scenes.onKeyDown} className="min-w-0 outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
@@ -134,7 +134,7 @@ export default function LayaDecisionPathViz() {
             <MobilePath active={scenes.active} />
           </div>
           <p data-scene-note className="mt-3 border-l border-primary/50 pl-4 text-sm leading-7 text-muted-foreground">
-            <strong className="text-foreground">{current.owner}</strong>가 {current.result} 이때 남기는 값은 <code>{current.state}</code>입니다.
+            <strong className="text-foreground">{current.owner}</strong> · {current.result} 이때 남기는 값은 <code>{current.state}</code>.
           </p>
         </div>
         <AnimatedSceneControls {...scenes} labels={STAGES.map((stage) => stage.label)} playLabel="결정 경로 재생" />

@@ -1,7 +1,7 @@
 // 장면 1 overview, 장면 2 problem, 장면 3 dense-retrieval-embedding-space, 장면 4 exact-vs-approximate-nn, 장면 5 vector-database-and-index, 장면 6 embedding-normalization-and-metric, 장면 7 evidence, 장면 8 failure-boundary
 import type { ShortExplainerSpec } from "../../../../../components/viz/short-explainer-types.ts";
 
-const ZOOM = {"path": ["4권 만들기", "임베딩 검색", "ANN 색인"], "origin": {"x": 222, "y": 173}} as const;
+const ZOOM = {"path": ["4권 만들기", "임베딩 검색", "ANN 색인"], "origin": {"x": 66, "y": 192}} as const;
 
 export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
   id: "flow-ann",

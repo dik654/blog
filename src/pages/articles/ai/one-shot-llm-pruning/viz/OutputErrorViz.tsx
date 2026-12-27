@@ -24,35 +24,35 @@ const SCENES: readonly { label: string; summary: string; note: string; cand: Wei
   {
     label: "원래 layer output",
     summary: "y = x1·w1 + x2·w2",
-    note: "Calibration token 두 개가 output i에 도달할 때의 input입니다(가정). Channel 1은 6·8로 크게, channel 2는 .6·.8로 작게 쓰여 L2 norm이 10과 1입니다. 두 weight는 모두 .2입니다.",
+    note: "Calibration token 두 개가 output i에 도달할 때의 input이다(가정). Channel 1은 6·8로 크게, channel 2는 .6·.8로 작게 쓰여 L2 norm이 10과 1이다. 두 weight는 모두 .2다.",
     cand: null,
     showHeldOut: false,
   },
   {
     label: "약한 channel의 w2를 지우면",
     summary: "E = (0, .2) → ‖R‖ = .2",
-    note: "Weight 차이 E는 w2 자리의 .2뿐입니다. 그 error에 input을 곱하면 token별 output 오차는 .6×.2=.12, .8×.2=.16이고, 제곱합의 제곱근은 .2입니다.",
+    note: "Weight 차이 E는 w2 자리의 .2뿐이다. 그 error에 input을 곱하면 token별 output 오차는 .6×.2=.12, .8×.2=.16이 되고 제곱합의 제곱근은 .2다.",
     cand: { w1: 0.2, w2: 0 },
     showHeldOut: false,
   },
   {
     label: "강한 channel의 w1을 지우면",
     summary: "E = (.2, 0) → ‖R‖ = 2",
-    note: "Weight error의 크기는 똑같이 .2입니다. 그러나 이 error는 6·8로 크게 쓰이는 channel에 곱해져 오차가 1.2·1.6이 되고, 제곱합의 제곱근은 2입니다. 그래서 weight 차이 E만 보지 않고 XE를 봅니다.",
+    note: "Weight error의 크기는 똑같이 .2다. 그런데 이번 error는 6·8로 크게 쓰이는 channel에 곱해지니 오차가 1.2·1.6으로 커지고 제곱합의 제곱근은 2다. Weight 차이 E에서 멈추지 않고 XE를 보는 까닭이다.",
     cand: { w1: 0, w2: 0.2 },
     showHeldOut: false,
   },
   {
     label: "w2를 지운 뒤 w1을 보정",
     summary: "w1 .2 → .22 → R = 0",
-    note: "SparseGPT처럼 지운 뒤 남은 weight를 조정하는 단계입니다. 이 예에서는 두 channel이 calibration token마다 10 : 1의 같은 비율로 움직이도록 골랐기 때문에(가정) w1에 .02를 더하면 6×.22=1.32, 8×.22=1.76으로 원래 output과 같아집니다.",
+    note: "SparseGPT처럼 지운 뒤에 남은 weight를 조정한다. 이 예에서는 두 channel이 calibration token마다 똑같이 10 : 1 비율로 움직이도록 골랐으므로(가정), w1에 .02를 더하면 6×.22=1.32, 8×.22=1.76이 되어 원래 output과 같아진다.",
     cand: { w1: 0.22, w2: 0 },
     showHeldOut: false,
   },
   {
     label: "Held-out token에서 다시 보면",
     summary: "t3 = (6, 3)(가정) → 오차 .48",
-    note: "Calibration에 없던 비율의 token이 오면(가정) 원래 output은 6×.2+3×.2=1.8인데 보정한 후보는 6×.22=1.32라 .48이 어긋납니다. 보정은 calibration X에 맞춘 것이므로 coverage가 결과를 바꿀 수 있고, held-out에서 따로 확인해야 합니다.",
+    note: "Calibration에 없던 비율의 token이 들어오면(가정) 원래 output은 6×.2+3×.2=1.8인데 보정한 후보는 6×.22=1.32라 .48이 어긋난다. 보정은 calibration X에 맞춘 것이라 coverage에 따라 결과가 달라질 수 있으니 held-out에서 따로 확인해야 한다.",
     cand: { w1: 0.22, w2: 0 },
     showHeldOut: true,
   },
@@ -145,8 +145,8 @@ export default function OutputErrorViz() {
   return (
     <OneShotSceneShell
       eyebrow="SparseGPT · R = XE"
-      title="같은 크기의 weight error도 어느 channel에 있느냐에 따라 output 오차가 다릅니다"
-      description="Output 하나, input channel 두 개, calibration token 두 개짜리 작은 layer입니다. 모든 값은 설명용 가정입니다. 막대는 token별 output y이고, 오차는 원래 y에서 후보 y를 뺀 값입니다."
+      title="크기가 같은 weight error도 channel에 따라 output 오차가 다르다"
+      description="Output 하나, input channel 두 개, calibration token 두 개짜리 작은 layer다. 값은 모두 설명용 가정이다. 막대는 token별 output y이고, 오차는 원래 y에서 후보 y를 뺀 값이다."
       ariaLabel="weight 하나를 지울 때 input 세기에 따라 output 오차가 달라지고 남은 weight 보정이 오차를 줄이는 과정"
       scenes={SCENES}
       render={(index) => <Stage index={index} />}

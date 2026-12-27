@@ -126,11 +126,11 @@ export function VideoConvolutionOverviewViz() {
     "같은 raw clip을 두 sampling rate로 관측",
   ] as const;
   const notes = [
-    "30 fps 원본에서 source frame을 두 칸마다 읽습니다. 모든 비교는 이 timestamp 입력에서 시작하므로 모델 차이와 sampling 차이를 섞지 않습니다.",
-    "Temporal kernel을 쌓으면 output 하나에 연결된 source timestamp 범위가 넓어집니다. 이 범위는 kernel·dilation·stride를 먼저 계산한 뒤 seconds로 바꿉니다.",
-    "I3D inflation은 image filter의 응답을 보존하도록 weight를 시간축으로 복제·축소하는 초기화 규칙입니다. Video training이 뒤에서 시간 차이를 학습합니다.",
-    "R(2+1)D는 full 3D filter를 spatial convolution, 중간 ReLU, temporal convolution으로 나눕니다. 중간 channel 수가 parameter budget을 결정합니다.",
-    "SlowFast는 같은 raw clip window에서 적은 Slow frames와 많은 Fast frames를 읽습니다. Fast는 channel 수를 줄이고 lateral connection으로 Slow feature에 합칩니다.",
+    "30 fps 원본에서 source frame을 두 칸마다 읽는다. 모든 비교가 이 timestamp 입력에서 시작하므로 모델 차이와 sampling 차이가 섞이지 않는다.",
+    "Temporal kernel을 쌓으면 output 하나에 연결된 source timestamp 범위가 넓어진다. 이 범위는 kernel·dilation·stride부터 계산한 다음 seconds로 바꾼다.",
+    "I3D inflation은 image filter의 응답을 보존하도록 weight를 시간축으로 복제·축소하는 초기화 규칙이다. 시간 차이는 뒤의 video training에서 학습한다.",
+    "R(2+1)D는 full 3D filter를 spatial convolution, 중간 ReLU, temporal convolution으로 나눈다. Parameter budget은 중간 channel 수가 결정한다.",
+    "SlowFast는 같은 raw clip window에서 적은 Slow frames와 많은 Fast frames를 읽는다. Fast는 channel 수를 줄인 채 lateral connection으로 Slow feature에 합쳐진다.",
   ] as const;
 
   const routes = [
@@ -161,7 +161,7 @@ export function VideoConvolutionOverviewViz() {
       id="video-convolution-overview"
       eyebrow="전체 지도"
       title="같은 clip을 바꾸는 네 축"
-      description="시간 범위, 초기화, block 연산, pathway 배분을 따로 봅니다."
+      description="시간 범위, 초기화, block 연산, pathway 배분을 따로 본다."
       labels={labels}
       notes={notes}
     >
@@ -247,10 +247,10 @@ export function TemporalReceptiveSpanViz() {
     "Source timestamp span으로 환산",
   ] as const;
   const notes = [
-    "Input position 0·1·2·3·4는 30 fps 원본의 source index 0·2·4·6·8에 대응합니다. 모델 안의 한 칸은 원본 두 frame 간격입니다.",
-    "Kernel 3인 첫 layer의 output A는 input 0·1·2를 읽습니다. Receptive positions r은 1에서 3으로 늘고, output jump j는 stride 1이라 1입니다.",
-    "둘째 layer의 kernel 3은 A·B·C를 읽습니다. 세 window의 합집합은 input 0부터 4까지라 r=5이고, stride 2 때문에 인접 output의 시작 간격 j는 2가 됩니다.",
-    "다섯 position의 first-last gap은 네 칸입니다. 한 칸마다 source frame 두 개가 떨어지므로 4×2=8 source-frame gaps, 즉 8/30≈0.267초입니다.",
+    "Input position 0·1·2·3·4는 30 fps 원본의 source index 0·2·4·6·8에 대응한다. 모델 안의 한 칸은 원본 두 frame 간격이다.",
+    "Kernel 3인 첫 layer의 output A는 input 0·1·2를 읽는다. Receptive positions r은 1에서 3으로 늘고, output jump j는 stride 1이라 1이다.",
+    "둘째 layer의 kernel 3은 A·B·C를 읽는다. 세 window의 합집합이 input 0부터 4까지라 r=5이고, stride 2 때문에 인접 output의 시작 간격 j는 2가 된다.",
+    "다섯 position의 first-last gap은 네 칸이다. 한 칸마다 source frame 두 개가 떨어지므로 4×2=8 source-frame gaps, 즉 8/30≈0.267초다.",
   ] as const;
 
   return (
@@ -258,7 +258,7 @@ export function TemporalReceptiveSpanViz() {
       id="temporal-receptive-span"
       eyebrow="시간 범위"
       title="Temporal span: 5 positions에서 0.267초까지"
-      description="Input gap을 source frame 간격으로 되돌립니다."
+      description="Input gap을 source frame 간격으로 되돌린다."
       labels={labels}
       notes={notes}
     >
@@ -304,10 +304,10 @@ export function I3DInflationViz() {
     "Video training에서 시간 차이를 학습",
   ] as const;
   const notes = [
-    "설명용 2D filter의 weight 합을 6이라고 두고 같은 정지 이미지를 한 번 통과시키면 convolution response도 6이라고 단순화합니다.",
-    "같은 filter W를 temporal depth 3에 그대로 복제하면 반복된 세 frame에서 slice response 6이 세 번 더해져 총 18이 됩니다.",
-    "I3D는 각 temporal slice를 W/3으로 초기화합니다. 각 slice response는 2이고 세 값을 더하면 6이라 원래 2D response와 같습니다.",
-    "이 규칙이 보존하는 것은 반복 정지 영상의 초기 response입니다. 이후 video data로 학습하면서 temporal slices가 서로 달라져 motion pattern을 표현합니다.",
+    "설명용 2D filter의 weight 합을 6이라고 두고 같은 정지 이미지를 한 번 통과시키면 convolution response도 6이라고 단순화한다.",
+    "같은 filter W를 temporal depth 3에 그대로 복제하면 반복된 세 frame에서 slice response 6이 세 번 더해져 총 18이 된다.",
+    "I3D는 각 temporal slice를 W/3으로 초기화한다. 각 slice response는 2이고 세 값의 합이 6이라 원래 2D response와 같다.",
+    "이 규칙이 보존하는 것은 반복 정지 영상의 초기 response다. 이후 video data로 학습하면서 temporal slices가 서로 달라져 motion pattern을 표현한다.",
   ] as const;
   const sliceValues = activeSlices(labels.length);
 
@@ -316,7 +316,7 @@ export function I3DInflationViz() {
       id="i3d-inflation"
       eyebrow="I3D"
       title="I3D: 2D response를 보존하는 초기화"
-      description="Weight를 복제·축소하고, motion은 video training에서 학습합니다."
+      description="Weight를 복제·축소하고, motion은 video training에서 학습한다."
       labels={labels}
       notes={notes}
     >
@@ -389,11 +389,11 @@ export function R2Plus1DFactorizationViz() {
     "두 경로의 parameter budget 확인",
   ] as const;
   const notes = [
-    "Temporal 3×spatial 3×3 filter가 input channel 4개를 output channel 4개로 바꾸면 3×3×3×4×4=432 parameters입니다. Bias는 두 경로 모두에서 제외합니다.",
-    "논문의 식에 t=3, d=3, input 4, output 4를 넣으면 중간 channel M은 9입니다. 이 값이 두 factorized convolution의 공통 안쪽 폭입니다.",
-    "첫 연산은 temporal depth를 건드리지 않는 1×3×3 spatial convolution입니다. 3×3×4×9=324 parameters로 각 시점의 공간 feature를 만듭니다.",
-    "중간 ReLU가 추가된 뒤 3×1×1 temporal convolution이 9 channels를 4로 바꿉니다. Parameter 수는 3×9×4=108입니다.",
-    "Factorized path는 324+108=432 parameters로 full 3D와 같습니다. 그러나 중간 ReLU와 activation tensor가 생겨 같은 linear operator를 단순히 재배치한 것은 아닙니다.",
+    "Temporal 3×spatial 3×3 filter가 input channel 4개를 output channel 4개로 바꾸면 3×3×3×4×4=432 parameters다. Bias는 두 경로 모두에서 제외한다.",
+    "논문의 식에 t=3, d=3, input 4, output 4를 넣으면 중간 channel M은 9다. 이 값이 두 factorized convolution의 공통 안쪽 폭이다.",
+    "첫 연산은 temporal depth를 건드리지 않는 1×3×3 spatial convolution이다. 3×3×4×9=324 parameters로 각 시점의 공간 feature를 만든다.",
+    "중간 ReLU가 추가된 뒤 3×1×1 temporal convolution이 9 channels를 4로 바꾼다. Parameter 수는 3×9×4=108이다.",
+    "Factorized path는 324+108=432 parameters로 full 3D와 같다. 그러나 중간 ReLU와 activation tensor가 생기므로 같은 linear operator를 단순히 재배치한 것은 아니다.",
   ] as const;
 
   return (
@@ -401,7 +401,7 @@ export function R2Plus1DFactorizationViz() {
       id="r2plus1d-factorization"
       eyebrow="R(2+1)D"
       title="R(2+1)D: 432를 324와 108로 분해"
-      description="Parameter 수는 같지만 중간 ReLU와 activation이 생깁니다."
+      description="Parameter 수는 같지만 중간 ReLU와 activation이 생긴다."
       labels={labels}
       notes={notes}
     >
@@ -495,11 +495,11 @@ export function SlowFastRateViz() {
     "Shape는 비용과 품질의 측정값이 아님",
   ] as const;
   const notes = [
-    "논문 표의 한 예처럼 두 pathway는 같은 64-frame raw clip에서 시작합니다. 아직 어느 pathway가 어느 source frame을 읽는지는 나뉘지 않았습니다.",
-    "Slow는 temporal stride τ=16으로 source 0·16·32·48을 읽습니다. 이 단계의 설명용 feature shape는 T=4, channel C=64입니다.",
-    "Fast는 α=8이므로 stride τ/α=2로 32 frames를 읽습니다. Channel은 β=1/8이라 64×1/8=8입니다.",
-    "Lateral connection은 서로 다른 temporal length를 먼저 맞춰야 합니다. 그림은 논문이 비교한 방법 중 time-strided sampling을 써서 Fast 32×8을 4×8로 바꾼 뒤 Slow 4×64와 결합한 예입니다.",
-    "4×64와 32×8은 관측률과 channel allocation을 나타냅니다. 실제 accuracy·latency·memory는 backbone, lateral transform, input, runtime에서 측정해야 합니다.",
+    "논문 표의 한 예처럼 두 pathway는 같은 64-frame raw clip에서 시작한다. 아직 어느 pathway가 어느 source frame을 읽는지는 나뉘지 않았다.",
+    "Slow는 temporal stride τ=16으로 source 0·16·32·48을 읽는다. 이 단계의 설명용 feature shape는 T=4, channel C=64다.",
+    "Fast는 α=8이므로 stride τ/α=2로 32 frames를 읽는다. Channel은 β=1/8이라 64×1/8=8이다.",
+    "Lateral connection은 서로 다른 temporal length를 먼저 맞춰야 한다. 그림은 논문이 비교한 방법 중 time-strided sampling으로 Fast 32×8을 4×8로 바꾼 뒤 Slow 4×64와 결합한 예다.",
+    "4×64와 32×8은 관측률과 channel allocation을 나타낸다. 실제 accuracy·latency·memory는 backbone, lateral transform, input, runtime에서 측정해야 한다.",
   ] as const;
 
   return (
@@ -507,7 +507,7 @@ export function SlowFastRateViz() {
       id="slowfast-rate-allocation"
       eyebrow="SlowFast"
       title="SlowFast: 4×64와 32×8"
-      description="Fast는 더 자주 읽는 대신 channel capacity를 줄입니다."
+      description="Fast는 더 자주 읽는 대신 channel capacity를 줄인다."
       labels={labels}
       notes={notes}
     >

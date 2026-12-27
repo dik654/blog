@@ -9,11 +9,11 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
 export const SUB4_CLIFF_SHORT: ShortExplainerSpec = {
   id: "sub4-compensation",
   tag: "4비트 아래 · 학습 전이",
-  question: "3비트와 2비트 사이에서 무엇이 달라질까?",
+  question: "절벽은 어디에 있을까?",
   scenes: [
     {
       label: "시작",
-      title: "미리 학습된 가중치에서 출발합니다",
+      title: "미리 학습한 가중치에서 출발한다",
       subtitle: "16비트로 학습한 모델을 격자에 옮기는 경우",
       diagram: {
         nodes: [
@@ -24,13 +24,13 @@ export const SUB4_CLIFF_SHORT: ShortExplainerSpec = {
         edges: [{ from: "fp", to: "qat" }, { from: "qat", to: "move" }],
         highlight: ["fp", "qat"],
       },
-      takeaway: "재학습이 가중치를 **얼마나 옮기는지**가 갈림길입니다",
-      narration: "16비트 모델을 낮은 비트 격자 안에서 재학습할 때 가중치가 원래 자리에서 얼마나 움직이는지, 그 이동량을 봅니다.",
+      takeaway: "재학습이 가중치를 **얼마나 옮기는지**가 갈림길이다",
+      narration: "16비트 모델을 낮은 비트 격자 안에서 재학습할 때 가중치가 원래 자리에서 얼마나 움직이는지, 그 이동량을 본다.",
       mentions: ["16비트 모델", "재학습", "이동량"],
     },
     {
       label: "3~4비트",
-      title: "3비트 이상은 조금만 움직입니다",
+      title: "3비트 이상은 조금만 움직인다",
       subtitle: "가중치 변화 약 10~20퍼센트",
       diagram: {
         nodes: [
@@ -41,13 +41,13 @@ export const SUB4_CLIFF_SHORT: ShortExplainerSpec = {
         edges: [{ from: "fp", to: "q34" }],
         highlight: ["q34", "tok"],
       },
-      takeaway: "3~4비트는 원래 분포를 **보정**합니다",
-      narration: "3~4비트에서는 가중치가 약 10~20퍼센트만 움직이고 포화까지 약 10B 토큰이 듭니다. 저자는 이를 보정이라 불렀습니다.",
+      takeaway: "3~4비트는 원래 분포를 **보정**한다",
+      narration: "3~4비트에서는 가중치가 약 10~20퍼센트만 움직이고 포화까지 약 10B 토큰이 든다. 저자는 이를 보정이라 불렀다.",
       mentions: ["3~4비트", "포화까지", "약 10B 토큰"],
     },
     {
       label: "2비트 이하",
-      title: "2비트 이하는 크게 움직입니다",
+      title: "2비트 이하는 크게 움직인다",
       subtitle: "가중치 변화 약 40퍼센트",
       diagram: {
         nodes: [
@@ -58,13 +58,13 @@ export const SUB4_CLIFF_SHORT: ShortExplainerSpec = {
         edges: [{ from: "q34", to: "q2", dir: "none", dashed: true }],
         highlight: ["q2", "tok"],
       },
-      takeaway: "2비트 이하는 표현을 **다시 짓습니다**",
-      narration: "2비트 이하에서는 가중치가 약 40퍼센트 움직이고 포화까지 약 30B 토큰이 듭니다. 저자는 이를 재구성이라 불렀습니다.",
+      takeaway: "2비트 이하는 표현을 **다시 짓는다**",
+      narration: "2비트 이하에서는 가중치가 약 40퍼센트 움직이고 포화까지 약 30B 토큰이 든다. 저자는 이를 재구성이라 불렀다.",
       mentions: ["2비트 이하", "포화까지", "약 30B 토큰"],
     },
     {
       label: "3~4비트 점수",
-      title: "3B에서 4비트와 3비트는 거의 그대로입니다",
+      title: "3B에서 4비트와 3비트는 거의 그대로다",
       subtitle: "16비트 기준 65.2",
       diagram: {
         nodes: [
@@ -76,13 +76,13 @@ export const SUB4_CLIFF_SHORT: ShortExplainerSpec = {
         marks: [{ x: 144, y: R[2] + 24, text: "16비트 기준 65.2", tone: "muted", anchor: "middle" }],
         highlight: ["a4", "a3"],
       },
-      takeaway: "3~4비트에서는 점수가 **거의 같습니다**",
-      narration: "같은 3B 모델에서 4비트는 65.4, 3비트는 64.5로 16비트 65.2와 거의 같거나 1점 안쪽입니다.",
+      takeaway: "3~4비트에서는 점수가 **거의 같다**",
+      narration: "같은 3B 모델에서 4비트는 65.4, 3비트는 64.5로 16비트 65.2와 거의 같거나 1점 안쪽이다.",
       mentions: ["4비트", "3비트"],
     },
     {
       label: "2비트 점수",
-      title: "2비트부터 점수가 내려갑니다",
+      title: "2비트부터 점수가 내려간다",
       subtitle: "16비트 65.2에서 삼진 61.9까지",
       diagram: {
         nodes: [
@@ -95,13 +95,13 @@ export const SUB4_CLIFF_SHORT: ShortExplainerSpec = {
         marks: [{ x: 144, y: R[2] + 24, text: "16비트 기준 65.2", tone: "muted", anchor: "middle" }],
         highlight: ["a2", "a158"],
       },
-      takeaway: "같은 크기에서 **내려갈수록** 점수가 낮습니다",
-      narration: "같은 3B 모델에서 2비트는 63.2, 삼진은 61.9입니다. 16비트 65.2와 비교하면 삼진이 3.3점 낮습니다.",
+      takeaway: "같은 크기에서 비트가 **내려갈수록** 점수가 낮다",
+      narration: "같은 3B 모델에서 2비트는 63.2, 삼진은 61.9다. 16비트 65.2와 견주면 삼진이 3.3점 낮다.",
       mentions: ["2비트", "삼진"],
     },
     {
       label: "크기",
-      title: "그래도 같은 바이트에서는 이길 수 있습니다",
+      title: "그래도 같은 바이트에서는 이길 수 있다",
       subtitle: "2비트 1B 대 4비트 600M",
       diagram: {
         nodes: [
@@ -113,8 +113,8 @@ export const SUB4_CLIFF_SHORT: ShortExplainerSpec = {
         marks: [{ x: 144, y: R[2] + 24, text: "더 작은데 1.8점 높음", tone: "accent", anchor: "middle" }],
         highlight: ["b2", "b4"],
       },
-      takeaway: "바이트가 같다면 **큰 모델을 낮은 비트로** 쓰는 쪽이 이깁니다",
-      narration: "2비트 1B는 10억 × 2 ÷ 8 = 0.25GB이고 4비트 600M은 0.30GB입니다. 저자는 더 작은 2비트 1B가 1.8점 높았다고 보고했습니다.",
+      takeaway: "바이트가 같다면 **큰 모델을 낮은 비트로** 쓰는 쪽이 이긴다",
+      narration: "2비트 1B는 10억 × 2 ÷ 8 = 0.25GB이고 4비트 600M은 0.30GB다. 저자는 더 작은 2비트 1B가 1.8점 높았다고 보고했다.",
       mentions: ["2비트 1B", "4비트 600M"],
     },
   ],

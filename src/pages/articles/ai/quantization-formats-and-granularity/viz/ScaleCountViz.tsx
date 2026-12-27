@@ -15,7 +15,7 @@ const SCENES = [
     perRow: 0,
     count: 1,
     formula: "행렬 전체가 1개를 공유",
-    note: "원소 16,777,216개가 scale 하나를 함께 씁니다. 그림의 한 행도 다른 4095행과 같은 scale을 씁니다. 한 원소의 outlier가 전체 range를 정합니다.",
+    note: "원소 16,777,216개가 scale 하나를 함께 쓰며, 그림의 한 행도 다른 4095행과 같은 scale을 쓴다. 그래서 원소 하나의 outlier가 전체 range를 정한다.",
   },
   {
     label: "Per-channel",
@@ -23,7 +23,7 @@ const SCENES = [
     perRow: 1,
     count: 4096,
     formula: "4,096행 × 행마다 1개",
-    note: "출력 channel(행)마다 scale을 하나씩 둡니다. 원소 4096개가 scale 하나를 공유합니다.",
+    note: "출력 channel(행)마다 scale을 하나씩 두어, 원소 4096개가 scale 하나를 함께 쓴다.",
   },
   {
     label: "Group-wise 128",
@@ -31,7 +31,7 @@ const SCENES = [
     perRow: 32,
     count: 131072,
     formula: "4,096행 × (4,096 ÷ 128 = 32조각)",
-    note: "한 행을 원소 128개씩 32조각으로 나눕니다. 행마다 scale이 32개라 행 수 4096을 곱하면 131,072개입니다.",
+    note: "한 행을 원소 128개씩 32조각으로 나눈다. 행마다 scale이 32개이니 행 수 4096을 곱하면 131,072개다.",
   },
   {
     label: "NVFP4식 block 16",
@@ -39,7 +39,7 @@ const SCENES = [
     perRow: 256,
     count: 1048576,
     formula: "4,096행 × (4,096 ÷ 16 = 256조각) + tensor scale 1",
-    note: "한 행을 원소 16개씩 256조각으로 나눕니다. Block scale 1,048,576개에, block scale들을 정규화하는 tensor scale 1개가 더해집니다. 원소 16개마다 scale 하나입니다.",
+    note: "한 행을 원소 16개씩 256조각으로 나누면 원소 16개마다 scale 하나가 생긴다. Block scale 1,048,576개에 그 block scale들을 정규화하는 tensor scale 1개가 더해진다.",
   },
 ] as const;
 
@@ -63,7 +63,7 @@ export default function ScaleCountViz() {
     <SceneShell
       eyebrow="Scale 개수"
       title="한 행을 몇 조각으로 나누느냐에 4,096행을 곱하면 scale 개수가 된다"
-      description="4096×4096 weight matrix에서 한 행(출력 channel 하나, 원소 4096개)을 띠로 그렸습니다. 세로선이 scale 경계입니다. 아래 막대는 네 방식의 scale 개수를 10배마다 같은 길이가 되는 log 눈금으로 비교합니다."
+      description="4096×4096 weight matrix에서 한 행(출력 channel 하나, 원소 4096개)을 띠로 그렸다. 세로선이 scale 경계이고, 아래 막대는 네 방식의 scale 개수를 10배마다 길이가 같아지는 log 눈금으로 비교한다."
       ariaLabel="per-tensor, per-channel, group-wise, block 방식의 scale 개수 비교"
       scenes={SCENES}
       render={(active) => {

@@ -30,8 +30,8 @@ const ROWS = [
 const SCENES: readonly RuleScene[] = [
   {
     label: "Range rule",
-    summary: "column 하나만 봅니다",
-    note: "나이 column 하나만 보고 범위를 확인합니다. 네 row 모두 통과합니다. 하지만 r3과 r4에도 문제가 남아 있다는 것을 이 rule로는 알 수 없습니다.",
+    summary: "column 하나만 보는 rule",
+    note: "나이 column 하나만 보고 범위를 확인한다. 네 row가 모두 통과한다. 그런데 r3과 r4에 남은 문제는 이 rule로는 알 수 없다.",
     cells: ["age"],
     rows: ["r1", "r2", "r3", "r4"],
     verdicts: ["pass", "pass", "pass", "pass"],
@@ -40,7 +40,7 @@ const SCENES: readonly RuleScene[] = [
   {
     label: "Relational rule",
     summary: "한 row의 여러 column",
-    note: "같은 row의 시작일과 종료일을 함께 봅니다. r3은 나이 범위를 통과했지만 종료일 04-02가 시작일 05-10보다 빨라서 실패합니다.",
+    note: "같은 row의 시작일과 종료일을 함께 본다. r3은 나이 범위를 통과했지만 종료일 04-02가 시작일 05-10보다 빨라 실패한다.",
     cells: ["start", "end"],
     rows: ["r1", "r2", "r3", "r4"],
     verdicts: ["pass", "pass", "fail", "pass"],
@@ -49,7 +49,7 @@ const SCENES: readonly RuleScene[] = [
   {
     label: "Temporal rule",
     summary: "같은 고객의 row 순서",
-    note: "고객 C1의 두 row를 시간 순서로 이어 봅니다. r4는 혼자 보면 시작 ≤ 종료라 통과지만, 앞 계약이 03-31에 끝나기 전인 03-15에 시작해서 실패합니다. C2와 C3은 row가 하나라 비교할 앞 row가 없습니다.",
+    note: "고객 C1의 두 row를 시간 순서로 이어 본다. r4는 혼자 보면 시작 ≤ 종료라 통과지만, 앞 계약이 03-31에 끝나기 전인 03-15에 시작해서 실패한다. C2와 C3은 row가 하나뿐이라 비교할 앞 row가 없다.",
     cells: ["start", "end"],
     rows: ["r1", "r4"],
     verdicts: ["pass", "skip", "skip", "fail"],
@@ -58,7 +58,7 @@ const SCENES: readonly RuleScene[] = [
   {
     label: "Release",
     summary: "4 row 중 2 row만 학습 입력",
-    note: "Generator score가 높게 나왔더라도(가정) hard constraint 하나라도 어긴 r3과 r4는 training input으로 release하지 않습니다. 남는 것은 세 rule을 모두 통과한 r1과 r2입니다.",
+    note: "Generator score가 높게 나왔더라도(가정) hard constraint를 하나라도 어긴 r3과 r4는 training input으로 release하지 않는다. 남는 것은 세 rule을 모두 통과한 r1과 r2다.",
     cells: [],
     rows: [],
     verdicts: ["pass", "pass", "fail", "fail"],
@@ -79,8 +79,8 @@ export default function ConstraintScopeViz() {
   return (
     <SceneShell
       eyebrow="Rule이 보는 칸"
-      title="같은 표에서 세 rule은 서로 다른 칸을 봅니다"
-      description="표는 계약 row 네 개짜리 설명용 synthetic table이고, 날짜는 월-일입니다(가정). 진하게 표시된 칸이 현재 rule이 읽는 칸입니다."
+      title="같은 표에서 세 rule은 서로 다른 칸을 본다"
+      description="표는 계약 row 네 개짜리 설명용 synthetic table이고 날짜는 월-일이다(가정). 진하게 표시한 칸이 지금 rule이 읽는 칸이다."
       ariaLabel="range, relational, temporal rule이 synthetic table에서 읽는 칸과 release 판정"
       scenes={SCENES}
       render={(active) => {
@@ -123,7 +123,7 @@ export default function ConstraintScopeViz() {
                 );
               })}
               <div className="border-t border-border bg-background px-2 py-1.5 text-left text-[11px] text-muted-foreground">
-                {active === 2 ? "C1 묶음: r1(01-05~03-31) → r4(03-15~08-31)" : "고객 C1은 r1과 r4, 두 row를 가집니다."}
+                {active === 2 ? "C1 묶음: r1(01-05~03-31) → r4(03-15~08-31)" : "고객 C1은 r1과 r4, 두 row를 가진다."}
               </div>
             </div>
             <div className="grid min-h-[5.5rem] grid-cols-2 gap-px overflow-hidden rounded-md border border-border bg-border text-xs sm:grid-cols-4">

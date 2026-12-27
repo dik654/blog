@@ -12,8 +12,8 @@ export default function BestPracticesViz() {
   return (
     <VizFrame
       eyebrow="Production evaluation"
-      title="XML template 변경은 versioned eval loop로 회귀를 확인합니다"
-      description="전체 평균 하나보다 실패 조건을 분리한 slice와 동일 입력의 paired comparison이 원인을 찾기 쉽습니다."
+      title="XML template 변경은 versioned eval loop로 회귀를 확인한다"
+      description="전체 평균 하나보다 실패 조건을 나눈 slice와 같은 입력의 paired comparison이 원인을 찾기 쉽다."
     >
       <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
         {loop.map(([step, artifact], index) => (

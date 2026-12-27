@@ -50,22 +50,22 @@ const SCENES = [
   {
     label: "tile마다 다른 resize·offset",
     summary: "A·B·C ×0.5 · D ×0.6",
-    note: "네 원본을 각자 다른 배율로 줄여 다른 자리에 놓습니다(모든 숫자는 가정). D는 한 변이 120으로 커서 canvas 오른쪽·아래 경계를 넘습니다. 표의 좌표는 아직 옮기기 전, 원본 image 기준 box입니다.",
+    note: "네 원본을 저마다 다른 배율로 줄여 다른 자리에 놓는다(모든 숫자는 가정). D는 한 변이 120이나 되어 canvas의 오른쪽·아래 경계를 넘는다. 표의 좌표는 아직 옮기기 전, 원본 image 기준의 box다.",
   },
   {
-    label: "box를 tile 좌표로 옮깁니다",
+    label: "box를 tile 좌표로 옮긴다",
     summary: "x′ = s·x + offset",
-    note: "box의 네 좌표에 그 tile의 배율을 곱하고 offset을 더합니다. mask와 keypoint도 같은 배율과 offset을 따라 옮겨야 합니다. d1의 x 100은 0.6배 뒤 100을 더해 160이 됩니다.",
+    note: "box의 네 좌표에 해당 tile의 배율을 곱하고 offset을 더한다. mask와 keypoint도 같은 배율과 offset을 따라 옮겨야 한다. d1의 x 100은 0.6배 뒤 100을 더해 160이 된다.",
   },
   {
     label: "canvas에서 clip",
     summary: "보이는 비율 = clip 면적 ÷ 옮긴 면적",
-    note: "canvas 밖으로 나간 부분을 잘라 냅니다. d1은 폭 60 중 40만 남아 0.67, d2는 30×30 중 10×10만 남아 0.11입니다.",
+    note: "canvas 밖으로 나간 부분은 잘라 낸다. d1은 폭 60 중 40만 남아 0.67, d2는 30×30 중 10×10만 남아 0.11이다.",
   },
   {
     label: "기준을 통과한 것만 union",
     summary: `기준(가정): 비율 ≥ ${MIN_RATIO}, 변 ≥ ${MIN_SIDE}`,
-    note: "d2는 보이는 비율이, b는 줄인 뒤 크기가 기준에 못 미쳐 빠지고 a와 잘린 d1만 정답 목록에 합쳐집니다. source ID·tile map·clip 결과를 함께 남기지 않으면 잘못 들어간 object를 나중에 재현할 수 없습니다.",
+    note: "d2는 보이는 비율이, b는 줄인 뒤 크기가 기준에 못 미쳐 빠진다. 정답 목록에는 a와 잘린 d1만 합쳐진다. source ID·tile map·clip 결과를 함께 남기지 않으면 잘못 들어간 object를 나중에 재현할 수 없다.",
   },
 ] as const;
 
@@ -82,8 +82,8 @@ export default function MosaicAnnotationViz() {
   return (
     <SceneShell
       eyebrow="Mosaic annotation"
-      title="box는 tile을 따라 옮기고, 잘린 뒤 기준을 다시 통과해야 합니다"
-      description="200×200 canvas에 네 image를 tile로 붙입니다(좌표·배율·기준은 모두 가정). 굵은 선이 canvas 경계, 주황 점선은 clip 전 box, 회색 점선은 버린 box입니다."
+      title="box는 tile을 따라 옮기고, 잘린 뒤 기준을 다시 통과해야 한다"
+      description="200×200 canvas에 image 네 장을 tile로 붙인다(좌표·배율·기준은 모두 가정). 굵은 선이 canvas 경계, 주황 점선은 clip 전 box, 회색 점선은 버린 box다."
       ariaLabel="Mosaic에서 tile별 배율과 offset으로 box를 옮기고 clip한 뒤 비율과 최소 크기로 거르는 과정"
       scenes={SCENES}
       render={(active) => (

@@ -39,19 +39,19 @@ const D1_COLOR = "#2563eb";
 const D3_COLOR = "#d97706";
 
 const SCENES = [
-  { label: "D1의 충전 1회 → 2회", summary: "0.2380 → 0.3160", showD3: false, marks: [{ f: 1, lengthB: B_D1, color: D1_COLOR, below: true }, { f: 2, lengthB: B_D1, color: D1_COLOR }] as readonly Mark[], note: "충전이 한 번이면 0.2380, 두 번이면 0.3160입니다. 두 번째 반복은 0.0780만 더합니다. 3절의 TF-IDF였다면 두 번째 반복도 첫 번째와 같은 0.4055를 더했습니다." },
-  { label: "같은 1회, 다른 길이", summary: "D1 0.2380 · D3 0.1774", showD3: true, marks: [{ f: 1, lengthB: B_D1, color: D1_COLOR }, { f: 1, lengthB: B_D3, color: D3_COLOR, below: true }] as readonly Mark[], note: "같은 TF 1이라도 길이 6인 D3는 B=1.375로 분모가 커져 0.1774, 길이 3인 D1은 0.2380입니다. 같은 TF에서 주황 곡선은 늘 파란 곡선 아래에 있습니다." },
-  { label: "D3에 충전 한 번 더", summary: "충전 0.1774 → 0.2575 · 두 배(0.3547) 아님", showD3: true, marks: [{ f: 1, lengthB: B_D3, color: D3_COLOR, below: true }, { f: 2, lengthB: B_D3, color: D3_COLOR, below: true }] as readonly Mark[], note: "D3 길이를 6으로 둔 채 충전을 한 번 더 넣으면 충전의 기여는 0.1774→0.2575로 오르지만, 한 번일 때의 두 배인 0.3547에는 못 미칩니다. 오류 0.1774를 더한 D3 총점은 0.3547→0.4349입니다." },
-  { label: "반복이 열 번이면", summary: "D1 0.4282 · D3 0.4034", showD3: true, marks: [{ f: 10, lengthB: B_D1, color: D1_COLOR }, { f: 10, lengthB: B_D3, color: D3_COLOR, below: true }] as readonly Mark[], note: "TF가 10이어도 두 곡선은 점선 idf=0.4700 아래에 머뭅니다. TF-IDF에서는 반복 열 번이 기여 열 배(0.4055×10=4.055)입니다. 실제로는 반복이 늘면 문서 길이도 함께 늘어납니다." },
+  { label: "D1의 충전 1회 → 2회", summary: "0.2380 → 0.3160", showD3: false, marks: [{ f: 1, lengthB: B_D1, color: D1_COLOR, below: true }, { f: 2, lengthB: B_D1, color: D1_COLOR }] as readonly Mark[], note: "충전이 한 번이면 0.2380, 두 번이면 0.3160이라 두 번째 반복은 0.0780만 더한다. 3절의 TF-IDF였다면 두 번째 반복도 첫 번째와 똑같이 0.4055를 더했을 것이다." },
+  { label: "같은 1회, 다른 길이", summary: "D1 0.2380 · D3 0.1774", showD3: true, marks: [{ f: 1, lengthB: B_D1, color: D1_COLOR }, { f: 1, lengthB: B_D3, color: D3_COLOR, below: true }] as readonly Mark[], note: "같은 TF 1이라도 길이 6인 D3는 B=1.375로 분모가 커져 0.1774이고, 길이 3인 D1은 0.2380이다. 같은 TF에서 주황 곡선은 늘 파란 곡선 아래에 있다." },
+  { label: "D3에 충전 한 번 더", summary: "충전 0.1774 → 0.2575 · 두 배(0.3547) 아님", showD3: true, marks: [{ f: 1, lengthB: B_D3, color: D3_COLOR, below: true }, { f: 2, lengthB: B_D3, color: D3_COLOR, below: true }] as readonly Mark[], note: "D3 길이를 6으로 둔 채 충전을 한 번 더 넣으면 충전의 기여는 0.1774→0.2575로 오르지만, 한 번일 때의 두 배인 0.3547에는 못 미친다. 오류 0.1774를 더한 D3 총점은 0.3547→0.4349가 된다." },
+  { label: "반복이 열 번이면", summary: "D1 0.4282 · D3 0.4034", showD3: true, marks: [{ f: 10, lengthB: B_D1, color: D1_COLOR }, { f: 10, lengthB: B_D3, color: D3_COLOR, below: true }] as readonly Mark[], note: "TF가 10이어도 두 곡선은 점선 idf=0.4700 아래에 머문다. TF-IDF에서는 반복 열 번이 곧 기여 열 배(0.4055×10=4.055)다. 실제로는 반복이 늘면 문서 길이도 함께 늘어난다." },
 ] as const;
 
 export default function Bm25SaturationViz() {
   return (
     <SceneShell
       eyebrow="BM25 · term 하나의 기여"
-      title="반복은 갈수록 덜 더해지고, 긴 문서는 덜 받습니다"
-      description="곡선은 query term 하나가 점수에 더하는 값 idf × TF ÷ (TF + k1×B)입니다. B는 문서 길이를 평균 길이 4와 비교한 길이 보정값으로 D1(길이 3)은 0.8125, D3(길이 6)은 1.375이고, k1=1.2는 Lucene 기본값입니다."
-      note="idf=0.4700은 세 문서 중 두 문서에 나온 충전·오류의 값입니다. D1의 TF 1·2와 D3의 TF 1만 글의 사례이고, 나머지 지점은 길이를 고정하고 TF만 바꾼 설명용 값입니다(가정)."
+      title="반복은 갈수록 덜 더해지고, 긴 문서는 덜 받는다"
+      description="곡선은 query term 하나가 점수에 더하는 값 idf × TF ÷ (TF + k1×B)다. B는 문서 길이를 평균 길이 4와 비교한 길이 보정값으로 D1(길이 3)은 0.8125, D3(길이 6)은 1.375이고, k1=1.2는 Lucene 기본값이다."
+      note="idf=0.4700은 세 문서 중 두 문서에 나온 충전·오류의 값이다. D1의 TF 1·2와 D3의 TF 1만 글의 사례이고, 나머지 지점은 길이를 고정하고 TF만 바꾼 설명용 값이다(가정)."
       ariaLabel="TF와 문서 길이에 따른 BM25 한 term 기여 곡선"
       scenes={SCENES}
       render={(active) => {

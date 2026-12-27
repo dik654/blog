@@ -9,7 +9,7 @@ export default function LeakageViz() {
     <figure data-viz="rolling-origin-folds" className="min-w-0 rounded-xl border border-border/75 bg-card p-4 sm:p-6">
       <figcaption>
         <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary/75">Rolling-origin backtest</p>
-        <p className="mt-2 text-lg font-semibold">각 fold는 과거로 fit하고 다음 origin의 미래만 평가합니다</p>
+        <p className="mt-2 text-lg font-semibold">각 fold는 과거로 fit하고 다음 origin의 미래만 평가한다</p>
       </figcaption>
       <div className="mt-6 min-w-0 rounded-lg border border-border/70">
         <div className="min-w-0">
@@ -26,7 +26,7 @@ export default function LeakageViz() {
           ))}
         </div>
       </div>
-      <p className="mt-5 border-t border-border/70 pt-4 text-sm leading-6 text-muted-foreground">최종 test period는 fold 선택·feature ablation·hyperparameter tuning이 끝날 때까지 열지 않습니다.</p>
+      <p className="mt-5 border-t border-border/70 pt-4 text-sm leading-6 text-muted-foreground">최종 test period는 fold 선택·feature ablation·hyperparameter tuning이 끝날 때까지 열지 않는다.</p>
     </figure>
   );
 }

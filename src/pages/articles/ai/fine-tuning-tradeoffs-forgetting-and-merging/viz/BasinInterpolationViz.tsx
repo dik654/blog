@@ -15,16 +15,16 @@ const oneValley = (t: number) => 3.2 * (t - 0.5) ** 2 + 0.02;
 const twoValleys = (t: number) => 33 * ((t - 0.5) ** 2 - 0.0784) ** 2 + 0.02;
 
 const SCENES = [
-  { label: "같은 basin 안", summary: "평균도 낮은 곳에 놓일 수 있음", curve: oneValley, a: 0.27, b: 0.73, note: "basin은 loss 지형에서 서로 이어진 낮은 지대입니다. 두 checkpoint가 그 안에 있으면 좌표 평균도 낮은 지대에 놓일 수 있습니다. Model Soups는 hyperparameter만 바꾼 fine-tuning이 이 조건을 자주 만족한다는 것을 ImageNet 계열 실험으로 보였습니다." },
-  { label: "떨어진 낮은 곳 두 개", summary: "평균이 능선에 놓일 수 있음", curve: twoValleys, a: 0.22, b: 0.78, note: "두 점이 각각 낮아도 사이가 이어져 있지 않으면 조건을 벗어납니다. 좌표 평균은 사이의 높은 곳에 놓일 수 있습니다. 그림은 그런 경우를 보이려고 고른 모양입니다(가정)." },
+  { label: "같은 basin 안", summary: "평균도 낮은 곳에 놓일 수 있음", curve: oneValley, a: 0.27, b: 0.73, note: "basin은 loss 지형에서 서로 이어진 낮은 지대다. 두 checkpoint가 그 안에 있으면 좌표 평균도 낮은 지대에 놓일 수 있다. Model Soups는 hyperparameter만 바꾼 fine-tuning이 이 조건을 자주 만족한다는 것을 ImageNet 계열 실험으로 보였다." },
+  { label: "떨어진 낮은 곳 두 개", summary: "평균이 능선에 놓일 수 있음", curve: twoValleys, a: 0.22, b: 0.78, note: "두 점이 각각 낮아도 사이가 이어져 있지 않으면 조건을 벗어나고, 좌표 평균은 그 사이의 높은 곳에 놓일 수 있다. 그림은 그런 경우를 보이려고 고른 모양이다(가정)." },
 ] as const;
 
 export default function BasinInterpolationViz() {
   return (
     <SceneShell
       eyebrow="Weight interpolation의 조건"
-      title="평균을 낸 자리가 낮은 곳인지는 두 checkpoint 사이의 지형이 정합니다"
-      description="가로는 두 checkpoint를 잇는 직선 위의 위치, 세로는 그 parameter에서의 loss입니다(아래일수록 좋음). 눈금 없는 설명용 단면입니다(가정)."
+      title="평균 낸 자리가 낮은 곳인지는 두 checkpoint 사이의 지형이 정한다"
+      description="가로는 두 checkpoint를 잇는 직선 위의 위치, 세로는 그 parameter에서의 loss다(아래일수록 좋음). 눈금 없는 설명용 단면이다(가정)."
       ariaLabel="두 checkpoint 사이의 loss 단면과 좌표 평균의 위치"
       scenes={SCENES}
       render={(active) => {

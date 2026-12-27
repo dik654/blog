@@ -18,19 +18,19 @@ const SCENES = [
     label: "λ = 0 · 페널티 없음",
     summary: "두 parameter 모두 4만큼 이동",
     lambda: 0,
-    note: "λ가 0이면 식에 task B loss만 남습니다. 두 parameter 모두 task B가 원하는 값 4까지 가서, task A를 끝냈을 때의 값(0)은 지켜지지 않습니다.",
+    note: "λ가 0이면 식에는 task B loss만 남는다. 두 parameter 모두 task B가 원하는 값 4까지 가 버려, task A를 끝냈을 때의 값(0)은 지켜지지 않는다.",
   },
   {
     label: "λ = 1",
     summary: "4/(1+10) ≈ 0.36 · 4/(1+0.25) = 3.2",
     lambda: 1,
-    note: "주황 곡선이 stability penalty (λ/2)·F·(θ − θ*_A)²입니다. F가 10인 parameter는 곡선이 가팔라 0.36만 움직이고, F가 0.25인 parameter는 곡선이 완만해 3.2까지 움직입니다. 같은 모델 안에서 parameter마다 stability와 plasticity가 다르게 배분됩니다.",
+    note: "주황 곡선이 stability penalty (λ/2)·F·(θ − θ*_A)²이다. F가 10인 parameter는 곡선이 가팔라 0.36만 움직이고, F가 0.25인 parameter는 곡선이 완만해 3.2까지 움직인다. 같은 모델 안에서도 parameter마다 stability와 plasticity가 다르게 나뉜다.",
   },
   {
     label: "λ = 4",
     summary: "4/(1+40) ≈ 0.10 · 4/(1+1) = 2.0",
     lambda: 4,
-    note: "λ는 페널티 전체의 세기입니다. 4로 키우면 F가 작은 parameter도 3.2에서 2.0으로 덜 움직입니다. λ는 모든 parameter에 함께 걸리는 전역 절충 계수입니다.",
+    note: "λ는 페널티 전체의 세기다. 4로 키우면 F가 작은 parameter도 3.2에서 2.0으로 덜 움직인다. λ는 모든 parameter에 함께 걸리는 전역 절충 계수다.",
   },
 ] as const;
 
@@ -84,9 +84,9 @@ export default function EwcPullbackViz() {
   return (
     <SceneShell
       eyebrow="EWC 페널티"
-      title="F가 큰 parameter는 task B를 배워도 제자리 근처에 남습니다"
-      description="가로축은 한 parameter의 값이고 0이 task A를 끝냈을 때의 값 θ*_A입니다. 회색 점선은 task B loss, 주황 곡선은 stability penalty, 파란 점은 두 항의 합이 가장 작은 위치입니다. task B가 원하는 값 4와 F 값, loss 모양은 설명을 위한 가정입니다."
-      note="위치는 θ = 4 / (1 + λF)로 계산했습니다(task B loss를 ½(θ − 4)²로 둔 가정). 실제 모델의 loss 모양이나 F 값이 아닙니다."
+      title="F가 큰 parameter는 task B를 배워도 제자리 근처에 남는다"
+      description="가로축은 parameter 하나의 값이고, 0이 task A를 끝냈을 때의 값 θ*_A다. 회색 점선은 task B loss, 주황 곡선은 stability penalty, 파란 점은 두 항의 합이 가장 작은 위치다. task B가 원하는 값 4와 F 값, loss 모양은 설명을 위한 가정이다."
+      note="위치는 θ = 4 / (1 + λF)로 계산했다(task B loss를 ½(θ − 4)²로 둔 가정). 실제 모델의 loss 모양이나 F 값이 아니다."
       ariaLabel="EWC 페널티 세기 λ와 Fisher information F에 따라 parameter가 task A 값에서 움직이는 거리"
       scenes={SCENES}
       render={(active) => {

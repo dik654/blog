@@ -4,31 +4,31 @@ const STEPS = [
   {
     key: "boundary",
     label: "역할 경계",
-    detail: "지시와 외부 자료를 서로 다른 영역으로 표시합니다.",
+    detail: "지시와 외부 자료를 서로 다른 영역으로 표시한다.",
     href: "#overview",
   },
   {
     key: "syntax",
     label: "문법·직렬화",
-    detail: "Root·중첩·escaping으로 자료가 구조를 깨지 않게 합니다.",
+    detail: "Root·중첩·escaping으로 자료가 구조를 깨지 않게 한다.",
     href: "#basic-tags",
   },
   {
     key: "identity",
     label: "반복 자료",
-    detail: "문서와 예시에 안정된 ID를 붙여 순서 의존성을 없앱니다.",
+    detail: "문서와 예시에 안정된 ID를 붙여 순서 의존성을 없앤다.",
     href: "#advanced-tags",
   },
   {
     key: "validation",
     label: "출력 검증",
-    detail: "문법·스키마·업무 규칙·권한을 서로 다른 단계에서 판정합니다.",
+    detail: "문법·스키마·업무 규칙·권한을 서로 다른 단계에서 판정한다.",
     href: "#parsing",
   },
   {
     key: "selection",
     label: "형식 선택",
-    detail: "같은 요청으로 XML과 대안 형식의 품질·비용을 비교합니다.",
+    detail: "같은 요청으로 XML과 대안 형식의 품질·비용을 비교한다.",
     href: "#best-practices",
   },
 ] as const;
@@ -51,7 +51,7 @@ export function XmlPromptPathLocator() {
         <div>
           <span className="border border-primary/40 px-2 py-1 text-[10px] font-bold text-primary">개념</span>
           <p className="mt-3 break-keep text-base font-bold leading-7">
-            XML 태그는 어디까지 책임지고, 무엇을 parser와 runtime에 넘겨야 합니까?
+            XML 태그는 어디까지 책임지고, 무엇을 parser와 runtime에 넘겨야 할까?
           </p>
         </div>
         <div className="border-l-2 border-primary/45 pl-3">
@@ -90,7 +90,7 @@ export function XmlPromptPathMapReturn() {
     >
       <p className="text-[10px] font-bold text-primary">부모 지도에 되돌려 놓기</p>
       <p className="mt-2 max-w-3xl break-keep text-base font-bold leading-7">
-        XML 태그는 지시·자료·예시의 경계를 보이게 하지만 권한을 만들지는 않습니다. 동적 자료는 serializer로 넣고, 모델 출력은 문법·스키마·업무 규칙·권한을 모두 통과한 뒤에만 실행에 사용합니다.
+        XML 태그는 지시·자료·예시의 경계를 보이게 하지만 권한을 만들지는 않는다. 동적 자료는 serializer로 넣고, 모델 출력은 문법·스키마·업무 규칙·권한을 모두 통과한 뒤에만 실행에 쓴다.
       </p>
       <Link
         to="/cs/ai/context-engineering"

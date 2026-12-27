@@ -28,7 +28,7 @@ const CASES: readonly Case[] = [
   {
     label: "바깥에 붙은 설명",
     summary: "1번 size/frame에서 멈춤",
-    note: "계약은 <result> 하나인데 앞에 설명 문장이 붙었습니다. 바깥 text를 조용히 버리고 넘어가지 않고 framing error로 남깁니다.",
+    note: "계약은 <result> 하나인데 앞에 설명 문장이 붙었다. 바깥 text를 조용히 버리고 넘어가지 않고 framing error로 남긴다.",
     output: "다음은 결과입니다. <result>…</result>",
     stop: 0,
     error: "framing error",
@@ -37,7 +37,7 @@ const CASES: readonly Case[] = [
   {
     label: "닫는 tag 누락",
     summary: "2번 parse에서 멈춤",
-    note: "문법 오류는 다시 생성하면 고쳐질 수 있는 실패입니다. Error location과 기대 root를 담아 한 번 재생성합니다. 관대한 parser나 regex로 몰래 고치지 않습니다.",
+    note: "문법 오류는 다시 생성하면 고쳐질 수 있는 실패다. error location과 기대 root를 담아 한 번 재생성한다. 관대한 parser나 regex로 몰래 고치지 않는다.",
     output: "<result><order_id>A-104</result>",
     stop: 1,
     error: "parse error (typed)",
@@ -46,7 +46,7 @@ const CASES: readonly Case[] = [
   {
     label: "필수 field 누락",
     summary: "3번 schema에서 멈춤",
-    note: "XML 문법은 맞지만 계약의 필수 field가 없습니다. 누락된 field만 알려 주고 다시 받습니다.",
+    note: "XML 문법은 맞지만 계약의 필수 field가 없다. 빠진 field만 알려 주고 다시 받는다.",
     output: "<result><order_id>A-104</order_id></result>",
     stop: 2,
     error: "schema error",
@@ -55,7 +55,7 @@ const CASES: readonly Case[] = [
   {
     label: "없는 상품 ID",
     summary: "4번 domain에서 멈춤",
-    note: "구조는 모두 맞지만 그 ID가 실제 catalog에 없습니다. 문법을 다시 요청해도 해결되지 않으므로 재생성 대신 다른 경로로 보냅니다.",
+    note: "구조는 모두 맞지만 그 ID가 실제 catalog에 없다. 문법을 다시 요청해도 풀리지 않으므로 재생성 대신 다른 경로로 보낸다.",
     output: "<result>… <product_id>없는 ID</product_id> …</result>",
     stop: 3,
     error: "domain/evidence violation",
@@ -64,7 +64,7 @@ const CASES: readonly Case[] = [
   {
     label: "승인 권한 없음",
     summary: "5번 policy에서 멈춤",
-    note: "구조와 금액이 모두 정상이어도 현재 사용자에게 환불을 승인할 권한이 없으면 side effect를 실행하지 않습니다.",
+    note: "구조와 금액이 모두 정상이어도 지금 사용자에게 환불 승인 권한이 없으면 side effect를 실행하지 않는다.",
     output: "<result>… 환불 요청 …</result>",
     stop: 4,
     error: "policy reject",
@@ -73,7 +73,7 @@ const CASES: readonly Case[] = [
   {
     label: "모두 통과",
     summary: "다섯 관문 통과 → typed result",
-    note: "이 출력만 typed result가 되어 업무 로직으로 넘어갑니다. 재생성은 어느 경우든 retry 횟수와 token·latency 예산 안에서만 하고, 한도를 넘으면 명시적으로 실패시킵니다.",
+    note: "이 출력만 typed result가 되어 업무 로직으로 넘어간다. 재생성은 어느 경우든 retry 횟수와 token·latency 예산 안에서만 하고, 한도를 넘으면 분명하게 실패시킨다.",
     output: "<result>… 검사를 모두 통과한 값 …</result>",
     stop: GATES.length,
     error: "—",
@@ -85,8 +85,8 @@ export default function OutputGateRoutingViz() {
   return (
     <XmlSceneShell
       eyebrow="실패 원인별 경로"
-      title="출력마다 멈추는 관문이 다르고, 다음 경로도 다릅니다"
-      description="모델 출력 하나가 위에서 아래로 관문을 지납니다. ✓는 통과, ✕는 그 관문에서 멈춤, 흐린 칸은 도달하지 않은 관문입니다. 출력 문자열은 설명용 예시입니다(가정). 재생성은 정해진 retry 횟수·token·latency 예산 안에서만 합니다."
+      title="출력마다 멈추는 관문이 다르고 다음 경로도 다르다"
+      description="모델 출력 하나가 위에서 아래로 관문을 지난다. ✓는 통과, ✕는 그 관문에서 멈춤, 흐린 칸은 닿지 않은 관문이다. 출력 문자열은 설명용 예시다(가정). 재생성은 정해진 retry 횟수·token·latency 예산 안에서만 한다."
       ariaLabel="본문의 실패 사례 다섯 개와 통과 사례 하나가 검증 관문 어디에서 멈추고 어디로 가는지"
       scenes={CASES}
       render={(index) => {

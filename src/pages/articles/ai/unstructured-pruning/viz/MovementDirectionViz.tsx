@@ -6,9 +6,9 @@ import SceneShell from "./SceneShell";
  * 화살표는 −g 방향만 나타내며 길이는 step 크기가 아닙니다.
  */
 const SCENES = [
-  { label: "w = 0.1, g = −2", summary: "−gw = +0.2 · 0에서 멀어짐", w: 0.1, g: -2, note: "−g = +2는 오른쪽이고 w가 0의 오른쪽이라 0에서 멀어집니다. −(−2)(0.1) = +0.2." },
-  { label: "w = 0.1, g = 2", summary: "−gw = −0.2 · 0 쪽", w: 0.1, g: 2, note: "−g = −2는 0 쪽입니다. −(2)(0.1) = −0.2. |w|만 보면 첫 장면과 구분되지 않습니다." },
-  { label: "w = −0.1, g = 2 (가정)", summary: "−gw = +0.2 · 0에서 멀어짐", w: -0.1, g: 2, note: "w가 음수면 왼쪽이 0에서 멀어지는 쪽입니다. −(2)(−0.1) = +0.2. g는 둘째 장면과 같아도 w를 곱하면 부호가 갈립니다." },
+  { label: "w = 0.1, g = −2", summary: "−gw = +0.2 · 0에서 멀어짐", w: 0.1, g: -2, note: "−g = +2는 오른쪽을 가리키는데 w도 0의 오른쪽에 있으니 0에서 멀어진다. −(−2)(0.1) = +0.2." },
+  { label: "w = 0.1, g = 2", summary: "−gw = −0.2 · 0 쪽", w: 0.1, g: 2, note: "−g = −2는 0 쪽이다. −(2)(0.1) = −0.2. |w|만 봐서는 첫 장면과 가릴 수 없다." },
+  { label: "w = −0.1, g = 2 (가정)", summary: "−gw = +0.2 · 0에서 멀어짐", w: -0.1, g: 2, note: "w가 음수라면 0에서 멀어지는 쪽은 왼쪽이다. −(2)(−0.1) = +0.2. g가 둘째 장면과 같아도 w를 곱하면 부호가 갈린다." },
 ] as const;
 
 const W = 360;
@@ -22,9 +22,9 @@ export default function MovementDirectionViz() {
   return (
     <SceneShell
       eyebrow="Movement 신호의 부호"
-      title="−gw의 부호는 weight가 0에서 멀어지는 쪽으로 밀리는지를 말합니다"
-      description="점은 현재 weight w, 화살표는 loss를 줄이는 방향 −g입니다(g는 그 weight의 loss gradient). 화살표 길이는 step 크기가 아닙니다."
-      note="한 step의 1차 직관입니다. 실제 movement pruning은 이 신호를 여러 step에 더하고 mask·threshold schedule과 함께 씁니다."
+      title="−gw의 부호는 weight가 0에서 멀어지는 쪽으로 밀리는지 말해 준다"
+      description="점은 지금의 weight w, 화살표는 loss를 줄이는 방향 −g다(g는 그 weight의 loss gradient). 화살표 길이는 step 크기가 아니다."
+      note="한 step만 본 1차 직관이다. 실제 movement pruning은 이 신호를 여러 step에 걸쳐 더하고 mask·threshold schedule과 함께 쓴다."
       ariaLabel="weight 위치와 gradient 반대 방향으로 본 movement 신호의 부호"
       scenes={SCENES}
       render={(active) => {

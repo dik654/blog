@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec, ShortNode } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortExplainerSpec, ShortNode, ShortScene } from "../../../../components/viz/short-explainer-types.ts";
 import { SHORT_COL as C, SHORT_ROW as R } from "../../../../components/viz/short-explainer-types.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /**
  * 장 흐름(4권 8장). 부 그림의 8장 칸 확대이고, 장면은 도입 1(target null) + 본문 글 4편이다.
@@ -31,7 +32,7 @@ export const TABULAR_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-tabular",
   tag: "8장 표 데이터",
   question: "표는 어떻게 맞히나?",
-  scenes: [
+  scenes: ([
     {
       label: "표",
       title: "열마다 뜻이 다른 표 한 줄이 들어온다",
@@ -77,5 +78,5 @@ export const TABULAR_FLOW_SHORT: ShortExplainerSpec = {
       narration: "고객 한 줄의 나이와 지역, 결제액을 신경망이 읽으려면 값을 벡터로 바꿔야 한다. 표 딥러닝은 행 수만 보고 고르지 않고 부스팅과 같은 조건에서 견준다.",
       mentions: ["표 딥러닝"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("tabular")),
 };

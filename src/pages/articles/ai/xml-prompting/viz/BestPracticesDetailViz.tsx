@@ -17,8 +17,8 @@ export default function BestPracticesDetailViz() {
   return (
     <VizFrame
       eyebrow="Secure format decision"
-      title="XML이 필요한지 먼저 판단하고, 선택했다면 parser의 공격 표면을 제한합니다"
-      description="format 선택과 안전한 parsing은 한 묶음의 production contract입니다. 관대한 fallback으로 깨진 입력을 조용히 통과시키지 않습니다."
+      title="XML이 필요한지 먼저 따지고, 골랐다면 parser의 공격 표면을 좁힌다"
+      description="format 선택과 안전한 parsing은 한 묶음의 production contract다. 관대한 fallback으로 깨진 입력을 조용히 통과시키지 않는다."
     >
       <div className="grid gap-8 lg:grid-cols-[1fr_1.15fr]">
         <section className="min-w-0">

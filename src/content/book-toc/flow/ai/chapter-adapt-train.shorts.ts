@@ -1,5 +1,6 @@
-import type { ShortExplainerSpec } from "../../../../components/viz/short-explainer-types.ts";
+import type { ShortExplainerSpec, ShortScene } from "../../../../components/viz/short-explainer-types.ts";
 import { snakeFlow } from "./adapt-ontology-diagrams.ts";
+import { withBranches } from "./chapter-branches.ts";
 
 /** 4권 4부 16장 ‘한 번 돌려 본다’ 흐름. 부 그림의 16장 칸에서 확대한다(origin 66, 99).
  * 본문 대응: finetuning-run-guide. */
@@ -13,7 +14,7 @@ export const ADAPT_TRAIN_FLOW_SHORT: ShortExplainerSpec = {
   id: "flow-adapt-train",
   tag: "16장 학습",
   question: "학습은 어떻게 돌릴까?",
-  scenes: [
+  scenes: ([
     {
       label: "도입",
       title: "파일이 준비되면 메모리부터 센다",
@@ -41,5 +42,5 @@ export const ADAPT_TRAIN_FLOW_SHORT: ShortExplainerSpec = {
       narration: "17장은 합격 판정이다. 손실이 내려갔다는 것만으로는 모르니 평가셋으로 다시 잰다.",
       mentions: ["합격 판정"],
     },
-  ],
+  ] satisfies ShortScene[]).map(withBranches("adapt-train")),
 };

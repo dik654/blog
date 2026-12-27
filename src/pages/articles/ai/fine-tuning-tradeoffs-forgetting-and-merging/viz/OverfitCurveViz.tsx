@@ -17,17 +17,17 @@ const lossY = (t: number) => 164 - loss(t) * 58;
 const path = (y: (t: number) => number) => SAMPLES.map((t) => `${x(t).toFixed(1)},${y(t).toFixed(1)}`).join(" ");
 
 const SCENES = [
-  { label: "학습 초반", summary: "loss ↓ · held-out ↑", t: 0.18, note: "학습 데이터의 loss가 줄면서 학습에 쓰지 않은 held-out 입력의 정확도도 함께 오릅니다." },
-  { label: "꺾이는 지점", summary: "held-out이 가장 높은 곳", t: PEAK, note: "train loss는 아직 내려가는 중인데 held-out 정확도는 여기서부터 꺾입니다. train loss만 봐서는 이 지점을 알 수 없습니다." },
-  { label: "더 학습하면", summary: "loss ↓ · held-out ↓", t: 0.88, note: "모델이 학습 데이터의 특정 문구·순서·길이 패턴을 암기하면, 같은 의미라도 표현만 다른 held-out 입력에서 성능이 나빠집니다. 이것이 fine-tuning overfitting입니다." },
+  { label: "학습 초반", summary: "loss ↓ · held-out ↑", t: 0.18, note: "학습 데이터의 loss가 줄면서 학습에 쓰지 않은 held-out 입력의 정확도도 함께 오른다." },
+  { label: "꺾이는 지점", summary: "held-out이 가장 높은 곳", t: PEAK, note: "train loss는 아직 내려가는데 held-out 정확도는 여기서부터 꺾인다. train loss만 봐서는 이 지점을 알 길이 없다." },
+  { label: "더 학습하면", summary: "loss ↓ · held-out ↓", t: 0.88, note: "모델이 학습 데이터의 특정 문구·순서·길이 패턴을 외우면, 뜻은 같고 표현만 다른 held-out 입력에서 성능이 나빠진다. 이것이 fine-tuning overfitting이다." },
 ] as const;
 
 export default function OverfitCurveViz() {
   return (
     <SceneShell
       eyebrow="Fine-tuning overfitting"
-      title="train loss는 계속 줄어도 held-out 정확도는 어느 지점부터 꺾입니다"
-      description="가로는 epoch, 위는 held-out 정확도, 아래는 train loss입니다. 곡선 모양만 보이려는 그림이라 눈금을 적지 않았고, 꺾이는 위치는 설명용입니다(가정)."
+      title="train loss는 계속 줄어도 held-out 정확도는 어느 지점부터 꺾인다"
+      description="가로는 epoch, 위는 held-out 정확도, 아래는 train loss다. 곡선 모양만 보이려는 그림이라 눈금을 적지 않았고, 꺾이는 위치는 설명용이다(가정)."
       ariaLabel="epoch에 따른 train loss와 held-out 정확도 곡선"
       scenes={SCENES}
       render={(active) => {

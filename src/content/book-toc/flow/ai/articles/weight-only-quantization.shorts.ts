@@ -6,7 +6,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 글 머리 큰 그림: ai/weight-only-quantization. 장 그림(model compression)의 "가중치 양자화" 칸을 확대한 그림이다.
  * 구체물은 XW를 지키는 D 재조정과 첫 channel norm 10배다. 입력·오차 값(10, 1, 0.04)은 설명용 가정이다.
  */
-const ZOOM = { path: ["줄이고 짜기", "모델 경량화", "가중치 양자화"], origin: { x: 222, y: 99 } } as const;
+const ZOOM = { path: ["줄이고 짜기", "모델 경량화", "가중치 양자화"], origin: { x: 222, y: 80 } } as const;
 const W = (role: string, tone: ShortNode["tone"] = "accent"): ShortNode => ({ id: "w", label: "가중치", role, x: C[0], y: R[0], tone });
 const A = (role: string, tone: ShortNode["tone"] = "base"): ShortNode => ({ id: "a", label: "activation", role, x: C[1], y: R[0], tone });
 const E = (role: string, tone: ShortNode["tone"] = "accent"): ShortNode => ({ id: "e", label: "출력 차이", role, x: C[1], y: R[1], tone });

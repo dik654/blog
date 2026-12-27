@@ -17,17 +17,17 @@ const SCENES = [
   {
     label: "사진 한 장",
     summary: `벡터 1개 vs ${PATCHES}개`,
-    note: `224픽셀을 패치 16으로 자르면 한 변에 ${SIDE}칸, 모두 ${PATCHES}칸입니다. 칸마다 1,024차원 벡터가 나오고, float16(값 하나에 2바이트)이면 벡터 하나가 ${PER_VECTOR_KB}KB라서 패치를 다 넣으면 한 장에 ${PER_PHOTO_KB}KB입니다.`,
+    note: `224픽셀을 패치 16으로 자르면 한 변에 ${SIDE}칸, 모두 ${PATCHES}칸이다. 칸마다 1,024차원 벡터가 나오고, float16(값 하나에 2바이트)이면 벡터 하나가 ${PER_VECTOR_KB}KB라서 패치를 다 넣으면 한 장에 ${PER_PHOTO_KB}KB다.`,
   },
   {
     label: "1,000만 장",
     summary: `${SCENE_GB}GB vs 약 3.9TB`,
-    note: `장면 벡터만 넣으면 1,000만 개·${SCENE_GB}GB입니다. 패치를 다 넣으면 벡터가 ${PATCHES}배인 약 20억 개, 용량은 ${SCENE_GB}GB × ${PATCHES} = ${PATCH_GB.toLocaleString("en-US")}GB입니다. 아래 막대 길이가 그 비율입니다.`,
+    note: `장면 벡터만 넣으면 1,000만 개·${SCENE_GB}GB다. 패치를 다 넣으면 벡터가 ${PATCHES}배인 약 20억 개, 용량은 ${SCENE_GB}GB × ${PATCHES} = ${PATCH_GB.toLocaleString("en-US")}GB다. 아래 막대 길이가 그 비율이다.`,
   },
   {
     label: "후보를 먼저 좁히기",
     summary: "장면 벡터 → 후보 안에서만 패치",
-    note: "먼저 장면 벡터 하나로 후보 사진을 고르고, 그 후보 안에서만 패치끼리 비교합니다. 패치 비교 대상이 전체 색인이 아니라 후보 몇 장으로 줄어듭니다. 후보 수는 그림을 위한 가정입니다.",
+    note: "먼저 장면 벡터 하나로 후보 사진을 고르고, 그 후보 안에서만 패치끼리 비교한다. 패치 비교 대상이 전체 색인이 아니라 후보 몇 장으로 줄어든다. 후보 수는 그림을 위한 가정이다.",
   },
 ] as const;
 
@@ -59,8 +59,8 @@ export default function PatchIndexCostViz() {
   return (
     <SceneShell
       eyebrow="패치 색인 비용"
-      title="벡터 하나가 196개가 되면 색인 전략이 바뀝니다"
-      description="본문 숫자 그대로입니다. 224픽셀 입력, 패치 16, 1,024차원 float16, 사진 1,000만 장."
+      title="벡터 하나가 196개가 되면 색인 전략이 바뀐다"
+      description="본문 숫자 그대로다. 224픽셀 입력, 패치 16, 1,024차원 float16, 사진 1,000만 장."
       ariaLabel="장면 벡터 하나와 패치 벡터 196개의 개수·용량 비교, 그리고 후보를 먼저 좁히는 두 단계 검색"
       scenes={SCENES}
       render={(active) => (
@@ -90,7 +90,7 @@ export default function PatchIndexCostViz() {
               <text x={16} y={110} fontSize={13} fontWeight={700} fill="#d97706">패치 벡터 전부</text>
               <text x={344} y={110} textAnchor="end" fontSize={13} fill="#64748b">약 20억 개 · 약 3.9TB</text>
               <rect x={16} y={118} width={328} height={18} fill="#d97706" />
-              <text x={16} y={168} fontSize={12} fill="#64748b">위 막대는 아래 막대의 1/{PATCHES}입니다</text>
+              <text x={16} y={168} fontSize={12} fill="#64748b">위 막대는 아래 막대의 1/{PATCHES}이다</text>
             </g>
           )}
           {active === 2 && (

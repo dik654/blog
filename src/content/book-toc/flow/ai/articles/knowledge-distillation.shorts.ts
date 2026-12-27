@@ -6,7 +6,7 @@ import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/sh
  * 글 머리 큰 그림: ai/knowledge-distillation(4권 7부 28장). 장 그림의 "지식 증류" 칸(C1·R3)을 확대한 그림이다.
  * 주인공 "가중치"는 학습을 통해 새로 정해지는 student의 값이다. 수치는 글의 가정과 논문에서 옮긴 값이다.
  */
-const ZOOM = { path: ["줄이고 짜기", "모델 경량화", "지식 증류"], origin: { x: 222, y: 247 } } as const;
+const ZOOM = { path: ["줄이고 짜기", "모델 경량화", "지식 증류"], origin: { x: 66, y: 250 } } as const;
 type Box = readonly [label: string, role: string, x: number, y: number, tone?: ShortNode["tone"]];
 const BOXES: readonly Box[] = [
   ["teacher 신호", "logit·feature", C[0], R[1]],

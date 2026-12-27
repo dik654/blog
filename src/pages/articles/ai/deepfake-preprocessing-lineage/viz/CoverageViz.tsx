@@ -9,10 +9,10 @@ const SCENES = [
 ] as const;
 
 const NOTES = [
-  "분모 T=10은 뒤 단계의 성공 수가 아니라 처음 선언한 평가 시각 수입니다. 같은 원본 시각을 모든 후보 전처리에 재사용합니다.",
-  "얼굴 위치를 찾은 시각은 8개이므로 C_detect=8/10=0.80입니다. NO_FACE 두 건도 분모에 남습니다.",
-  "Person-C로 일관된 track은 7개이므로 C_track=7/10=0.70입니다. Track switch를 얼굴 찾기 실패와 별도 원인으로 봅니다.",
-  "유효 crop은 6개이므로 C_input=6/10=0.60입니다. Detector의 정확도는 이 여섯 입력의 성능이고, 원본 전체 coverage와 함께 보고해야 합니다.",
+  "분모 T=10은 뒤 단계의 성공 수가 아니라 처음 선언한 평가 시각 수다. 같은 원본 시각을 모든 후보 전처리에 다시 쓴다.",
+  "얼굴 위치를 찾은 시각은 8개이므로 C_detect=8/10=0.80이다. NO_FACE 두 건도 분모에 남는다.",
+  "Person-C로 일관된 track은 7개이므로 C_track=7/10=0.70이 된다. Track switch는 얼굴 찾기 실패와 다른 원인으로 본다.",
+  "유효 crop은 6개이므로 C_input=6/10=0.60이다. Detector의 정확도는 이 여섯 입력의 성능일 뿐이라 원본 전체 coverage와 함께 보고해야 한다.",
 ] as const;
 
 const STAGES = [
@@ -34,9 +34,9 @@ export default function CoverageViz() {
     <DeepfakeStageViz
       id="deepfake-preprocessing-coverage"
       eyebrow="관측 범위"
-      title="분모를 바꾸지 않아야 0.60이 보입니다"
-      description="각 단계의 성공 수를 처음 고정한 평가 시각 열 개로 나눠, 조용히 사라진 입력을 비율로 드러냅니다."
-      note="표본 수와 실패 위치는 계산을 보여 주기 위한 가정입니다."
+      title="분모를 바꾸지 않아야 보이는 0.60"
+      description="각 단계의 성공 수를 처음 고정한 평가 시각 열 개로 나눠, 조용히 사라진 입력을 비율로 드러낸다."
+      note="표본 수와 실패 위치는 계산을 보여 주기 위한 가정이다."
       scenes={SCENES}
       notes={NOTES}
       stages={STAGES}
