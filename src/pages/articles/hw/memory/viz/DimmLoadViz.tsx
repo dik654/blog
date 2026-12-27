@@ -8,23 +8,23 @@ import SceneShell from "./SceneShell";
 const SCENES = [
   {
     label: "UDIMM",
-    summary: "controller → DRAM 8개 직접",
-    note: "Buffer가 없어 controller의 command/address 선이 module 위 DRAM마다 직접 닿습니다. DRAM이 늘수록 controller가 혼자 구동해야 하는 load도 늘어납니다.",
+    summary: "제어기에서 DRAM 8개로 직접 연결",
+    note: "중간 버퍼 없이 제어기의 명령과 주소 신호가 모듈 위 DRAM에 직접 닿는다. DRAM이 늘수록 제어기가 감당할 전기적 부하도 커진다.",
   },
   {
     label: "RDIMM",
-    summary: "controller → RCD 1개 → DRAM",
-    note: "RCD(Registering Clock Driver)가 command/address를 받아 DRAM 쪽으로 다시 구동합니다. Controller 쪽에서 보면 닿는 곳이 RCD 하나로 줄어듭니다.",
+    summary: "제어기 → RCD 1개 → DRAM",
+    note: "RCD가 명령과 주소를 받아 DRAM으로 다시 보낸다. 그림에서 제어기가 직접 신호를 보내는 곳은 RCD 하나로 줄어든다.",
   },
   {
     label: "3DS RDIMM",
-    summary: "RCD 뒤에 DRAM die 적층",
-    note: "RCD 뒤의 DRAM 자리마다 die를 쌓아 module 하나의 capacity를 늘립니다. 이 stacked die를 logical rank로 다룹니다.",
+    summary: "RCD 뒤에 DRAM 다이 적층",
+    note: "RCD 뒤의 DRAM 자리마다 다이를 쌓아 모듈 하나의 용량을 늘린다. 쌓은 다이를 논리 랭크로 다룬다.",
   },
   {
     label: "MRDIMM",
-    summary: "두 rank data를 번갈아 보냄",
-    note: "두 rank가 내놓는 data stream을 multiplex해 한 줄로 번갈아 보냅니다. 지원 platform에서 transfer rate를 높이려는 구조입니다.",
+    summary: "두 랭크의 데이터를 번갈아 전송",
+    note: "두 랭크에서 나온 데이터를 한 줄에 번갈아 실어 보낸다. 이 방식을 지원하는 장비에서 전송률을 높일 수 있다.",
   },
 ] as const;
 
@@ -67,7 +67,7 @@ function Chips({ stacked }: { stacked: boolean }) {
         ),
       )}
       <text x={CHIPS[0]} y={194} fontSize={10} fill={DRAM}>
-        {stacked ? "DRAM 자리마다 die 4단 (가정)" : "DRAM 8개 (가정)"}
+        {stacked ? "DRAM 자리마다 다이 4단 (가정)" : "DRAM 8개 (가정)"}
       </text>
     </g>
   );
@@ -94,14 +94,14 @@ function Registered({ stacked }: { stacked: boolean }) {
       <line x1={232} x2={232} y1={82} y2={BUS_Y} stroke={RCD} strokeWidth={1.25} />
       <Bus color={RCD} />
       <Chips stacked={stacked} />
-      <text x={86} y={58} fontSize={9} fill={CA}>controller가 닿는 곳 1개</text>
+      <text x={86} y={58} fontSize={9} fill={CA}>제어기 연결 1개</text>
       <text x={238} y={110} fontSize={10} fill={RCD}>다시 구동</text>
     </g>
   );
 }
 
 function Mux() {
-  // 두 rank의 블록 2개씩이 그대로 한 줄 4개가 됩니다. multiplex는 data를 늘리지 않고 순서만 엮습니다.
+  // 두 랭크에서 블록 두 개씩을 받아 한 줄에 번갈아 보낸다.
   const out = [0, 1, 0, 1] as const;
   return (
     <g>
@@ -125,7 +125,7 @@ function Mux() {
         <rect key={i} x={92 + i * 15} y={88} width={10} height={12} fill={rank === 0 ? R0 : R1} fillOpacity={0.5} stroke={rank === 0 ? R0 : R1} strokeWidth={0.75} />
       ))}
       <text x={92} y={124} fontSize={10} fill={CTRL}>한 줄에 0·1을 번갈아</text>
-      <text x={6} y={194} fontSize={10} fill={MUTED}>data 흐름만 그렸습니다 · 블록 수는 가정</text>
+      <text x={6} y={194} fontSize={10} fill={MUTED}>데이터 흐름만 표시 · 블록 수는 가정</text>
     </g>
   );
 }
@@ -137,7 +137,7 @@ function Unbuffered() {
       <path d={`M 80 94 L 100 94 L 100 ${BUS_Y} L ${CHIPS[0] + CHIP_W / 2} ${BUS_Y}`} fill="none" stroke={CA} strokeWidth={1.25} />
       <Bus color={CA} />
       <Chips stacked={false} />
-      <text x={104} y={120} fontSize={10} fill={CA}>controller 선이 DRAM마다 닿음</text>
+      <text x={104} y={120} fontSize={10} fill={CA}>제어기와 DRAM을 직접 연결</text>
     </g>
   );
 }
@@ -146,10 +146,10 @@ export default function DimmLoadViz() {
   return (
     <SceneShell
       eyebrow="DIMM type"
-      title="Controller가 직접 몇 곳을 구동하느냐가 갈립니다"
-      description="왼쪽이 CPU 쪽 memory controller, 오른쪽이 module 위 DRAM입니다. 앞의 세 장면은 command/address 선만, 마지막 장면은 data 흐름만 그렸습니다."
-      note="개수와 적층 단수는 그림을 위한 가정입니다. 지원 type·rank·DPC 조합은 CPU·board 문서가 정합니다."
-      ariaLabel="UDIMM, RDIMM, 3DS RDIMM, MRDIMM에서 controller와 DRAM 사이 연결 비교"
+      title="제어기가 직접 신호를 보내는 곳은 몇 군데일까?"
+      description="왼쪽은 CPU의 메모리 제어기이고 오른쪽은 모듈의 DRAM이다. 앞의 세 장면에는 명령과 주소 신호만, 마지막 장면에는 데이터 흐름만 표시했다."
+      note="부품 수와 쌓은 층수는 예시다. 지원하는 모듈 종류와 랭크 수, 채널당 모듈 수는 CPU와 보드 문서에서 확인한다."
+      ariaLabel="UDIMM, RDIMM, 3DS RDIMM, MRDIMM에서 제어기와 DRAM 사이의 연결 비교"
       scenes={SCENES}
       render={(active) => (
         <svg viewBox="0 0 360 200" className="mx-auto h-auto w-full max-w-[560px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>

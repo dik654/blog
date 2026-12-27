@@ -2,20 +2,20 @@ import StepViz from "@/components/ui/step-viz";
 
 const STEPS = [
   {
-    label: "70B BF16 weight부터 130.4GiB를 차지합니다",
-    body: "70×10⁹개 weight에 2 byte를 곱하고 2³⁰으로 나눕니다. 이 값만 보고 192GB급 장치가 충분하다고 결론내리면 요청 상태를 빠뜨립니다.",
+    label: "70B 모델의 BF16 가중치가 130.4 GiB를 쓴다",
+    body: "70×10⁹개에 2바이트를 곱하고 2³⁰으로 나눈다. 이 값만 보면 192 GB급 장치에 충분히 들어가지만 요청 기록이 빠져 있다.",
   },
   {
-    label: "32K 문맥 여덟 개의 KV cache가 80GiB를 더 씁니다",
-    body: "가정한 80-layer·8 KV-head 구조는 token당 0.3125MiB입니다. 32,768 token과 요청 8개를 곱하면 80GiB입니다.",
+    label: "32K 문맥 여덟 개의 KV 캐시에 80 GiB가 더 든다",
+    body: "80개 층과 KV 헤드 8개를 가정하면 토큰당 0.3125 MiB가 든다. 토큰 32,768개와 요청 8개를 곱하면 80 GiB다.",
   },
   {
-    label: "최소 210.4GiB가 되어 192GiB 이하는 한 장 경로에서 탈락합니다",
-    body: "130.4+80=210.4GiB에는 allocator·workspace·fragmentation 여유가 아직 없습니다. 288GB급도 실제 load 시험 전에는 합격이 아닙니다.",
+    label: "최소 210.4 GiB가 필요해 192 GiB로는 한 장에 담을 수 없다",
+    body: "130.4 + 80 = 210.4 GiB에는 할당기와 작업 공간, 단편화에 대비한 여유가 빠졌다. 288 GB급에 실제로 올려 봐야 한다.",
   },
   {
-    label: "대역폭은 요청별 token 간격과 batch 전체 처리량을 다르게 제한합니다",
-    body: "140GB weight와 8TB/s 예시는 step당 최소 17.5ms입니다. Batch 8의 요청별 바닥은 그대로지만 전체 상한은 약 457 token/s로 늘어납니다.",
+    label: "대역폭으로 토큰 간격의 하한과 배치 전체 처리량의 상한을 본다",
+    body: "140 GB를 8 TB/s로 읽으려면 최소 17.5 ms가 걸린다. 배치가 8이면 한 요청의 토큰 간격은 그대로이고 전체 처리량의 상한은 초당 약 457개로 늘어난다.",
   },
 ] as const;
 
@@ -26,7 +26,7 @@ function DesktopScene({ step }: { step: number }) {
     <svg className="!hidden sm:!block" viewBox="0 0 700 280" role="img" aria-label="70B 모델의 weight KV cache와 대역폭 계산 과정">
       {step <= 2 ? (
         <>
-          <text x="42" y="34" fontSize="10" fontWeight="700" fill={C.muted}>같은 HBM 장부에 고정 weight와 요청별 KV cache를 더합니다</text>
+          <text x="42" y="34" fontSize="10" fontWeight="700" fill={C.muted}>같은 HBM에 가중치와 요청별 KV 캐시를 담는다</text>
           <rect x="42" y="56" width="326" height="56" rx="10" fill={`${C.weight}14`} stroke={C.weight} strokeWidth={step === 0 ? 1.25 : 1} />
           <text x="62" y="80" fontSize="10.5" fontWeight="700" fill={C.weight}>BF16 weight</text>
           <text x="62" y="100" fontSize="9.2" fill="currentColor">70×10⁹ × 2 byte = 130.4GiB</text>
@@ -72,7 +72,7 @@ function DesktopScene({ step }: { step: number }) {
           <rect x="380" y="154" width="254" height="74" rx="11" fill="#fff" fillOpacity="0.01" stroke={C.pass} strokeWidth="1.2" />
           <text x="507" y="180" textAnchor="middle" fontSize="10.5" fontWeight="700" fill={C.pass}>Batch 전체 낙관적 상한</text>
           <text x="507" y="203" textAnchor="middle" fontSize="12" fontWeight="700" fill="currentColor">8 ÷ 0.0175 ≈ 457 token/s</text>
-          <text x="350" y="261" textAnchor="middle" fontSize="8.8" fill={C.muted}>실제 결과에는 KV 읽기 · compute · 통신 · scheduler · kernel 효율이 더해집니다</text>
+          <text x="350" y="261" textAnchor="middle" fontSize="8.8" fill={C.muted}>실제로는 KV 읽기와 계산, 통신, 스케줄러와 커널의 효율도 영향을 준다</text>
         </>
       )}
     </svg>
@@ -124,7 +124,7 @@ function MobileScene({ step }: { step: number }) {
           <rect x="24" y="254" width="252" height="58" rx="10" fill={`${C.kv}0d`} stroke={C.kv} strokeWidth="1.2" />
           <text x="150" y="278" textAnchor="middle" fontSize="10.5" fontWeight="700" fill={C.kv}>전체 · 최대 약 457 token/s</text>
           <text x="150" y="298" textAnchor="middle" fontSize="9" fill="currentColor">8 token ÷ 0.0175s</text>
-          <text x="150" y="338" textAnchor="middle" fontSize="8.8" fill={C.muted}>실제는 KV · compute · 통신 때문에 더 느립니다</text>
+          <text x="150" y="338" textAnchor="middle" fontSize="8.8" fill={C.muted}>KV 읽기와 계산, 통신에 시간이 더 든다</text>
         </>
       )}
     </svg>

@@ -16,17 +16,17 @@ const SCENES = [
   {
     label: "Tensor parallel",
     summary: "layer마다 합침 · 짧고 잦음",
-    note: "한 layer를 두 장이 함께 계산하므로 layer마다 결과를 합칩니다. 경계가 layer 수만큼 생기므로 짧고 잦은 collective의 지연에 민감합니다.",
+    note: "한 층을 두 장이 나눠 계산하므로 층마다 결과를 합친다. 층 수만큼 통신이 반복돼 짧은 집단 통신의 지연에도 민감하다.",
   },
   {
     label: "Pipeline parallel",
     summary: "묶음 경계 1곳 · stage가 기다림",
-    note: "Layer를 앞뒤 묶음(stage)으로 나눠 장마다 맡기면 경계에서만 activation을 넘기므로 통신 횟수는 줄어듭니다. 대신 뒤 stage는 앞 stage의 결과가 올 때까지 기다릴 수 있습니다. 40/40 분할은 가정입니다.",
+    note: "층을 앞뒤 묶음으로 나눠 카드마다 맡기면 묶음 경계에서만 활성값을 보내므로 통신 횟수는 줄어든다. 뒤 묶음이 앞 묶음의 결과를 기다릴 수 있다. 40개씩 두 묶음으로 나눈 것은 가정이다.",
   },
   {
     label: "MoE expert parallel",
     summary: `평균 ${AVERAGE} · 가장 많은 곳 ${PEAK}`,
-    note: `70B dense 사례가 아니라 MoE 모델일 때의 그림입니다. Token이 고른 expert가 있는 장으로 흩어졌다 돌아오는 all-to-all이 생깁니다. Token ${TOKENS}개가 ${EXPERT_LOAD.join("·")}개로 쏠리면(가정) 평균은 ${AVERAGE}개지만 돌아오는 시점은 가장 많이 받은 쪽이 정합니다.`,
+    note: `여기서는 70B 밀집 모델에서 전문가 혼합 모델(MoE)로 바꿔 본다. 각 토큰이 고른 전문가에게 갔다 돌아오는 전체 교환 통신이 생긴다. 토큰 ${TOKENS}개가 ${EXPERT_LOAD.join("·")}개씩 나뉜다고 하자. 평균은 ${AVERAGE}개지만 가장 많이 받은 쪽이 끝나야 모두 돌아온다.`,
   },
 ] as const;
 
@@ -115,8 +115,8 @@ export default function ParallelPatternViz() {
   return (
     <SceneShell
       eyebrow="병렬화 방식별 통신"
-      title="나누는 방식이 다르면 통신이 생기는 자리와 횟수가 다릅니다"
-      description="같은 모델을 여러 장에 나누는 세 방식을 차례로 봅니다. 장 수, layer 분할, token과 expert 수는 모양을 보이기 위한 가정입니다."
+      title="나눠 계산하는 방식이 달라지면 통신하는 위치와 횟수도 달라진다"
+      description="모델을 여러 장에 나눠 담는 세 가지 방식을 살펴본다. 장치 수와 층을 나눈 비율, 토큰과 전문가 수는 설명을 위한 가정이다."
       ariaLabel="tensor parallel, pipeline parallel, MoE expert parallel의 통신 위치 비교"
       scenes={SCENES}
       render={(active) => (

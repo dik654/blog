@@ -8,104 +8,78 @@ export default function LinkAxis() {
   return (
     <section id="link-axis" className="scroll-mt-20">
       <h2 className="mb-6 break-keep text-2xl font-bold">
-        한 장에 못 담으면 연결 이름보다 통신 범위와 반복 횟수가 중요해집니다
+        모델을 나누면 어느 길로 몇 번 통신할까?
       </h2>
+      <TpCollectiveViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p className="text-lg leading-8">
-          70B 사례의 최소 210.4GiB와 실행 여유를 한 장에 담지 못한 후보는 모델을
-          여러 장에 나눠야 합니다. 이때 중요한 질문은 “NVLink인가 Ethernet인가”에서
-          끝나지 않습니다. 한 요청의 각 layer에서 어떤 byte가 몇 번 오가고, 그
-          통신이 촘촘한 scale-up 범위 안에서 끝나는지 rack 사이 scale-out network를
-          건너는지를 먼저 봐야 합니다.
+          70B 모델의 최소 용량 210.4 GiB와 실행 여유분을 한 장에 담을 수 없다면 여러 장에 나눠야 한다. 연결 이름이 NVLink인지 이더넷인지 확인한 뒤, 요청 하나의 각 층에서 어떤 자료가 몇 번 오가는지 본다. 장치들을 촘촘히 이은 내부 연결에서 통신이 끝나는지, 랙 사이의 외부 통신망까지 지나는지도 확인한다.
         </p>
       </div>
 
-      <TpCollectiveViz />
-
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p className="leading-7">
-          예를 들어 tensor parallel 2로 weight를 두 장에 나누면 각 가속기는 자신의
-          조각을 계산한 뒤 다음 layer로 가기 전에 결과를 합쳐야 합니다. 이 collective가
-          수십 개 layer에서 반복되므로 링크의 짧은 지연도 TPOT에 누적됩니다. 반면
-          한 장에 모두 들어가면 이 모델 병렬 통신은 요청 경로에서 빠지고, 여러 장은
-          서로 독립된 replica로 쓸 수 있습니다.
+          예를 들어 텐서 병렬도 2로 가중치를 두 장에 나눴다고 하자. 각 가속기는 자기 몫을 계산한 뒤 다음 층으로 가기 전에 집단 통신으로 결과를 합친다. 이 일이 수십 개 층에서 반복되니 짧은 지연도 토큰당 시간(TPOT)에 쌓인다. 모델 전체가 한 장에 들어가면 이 통신이 필요 없어 카드마다 독립적인 복제본을 둘 수 있다.
         </p>
       </div>
 
       <TermBreakdown
-        title="연결을 읽을 때 분리할 세 범위"
-        description="제품명이 아니라 한 요청이 실제로 넘는 경계를 구분합니다."
+        title="한 요청이 통신하는 세 범위"
+        description="요청이 자료를 어디에서 읽고 어디까지 보내는지 따라간다."
         items={[
           {
             term: "장치 내부 HBM",
-            description: "한 가속기의 compute unit이 자기 HBM에서 weight와 KV cache를 읽는 범위입니다.",
-            example: "한 장에 담긴 70B 요청은 모델 병렬 collective 없이 이 범위에서 decode할 수 있습니다.",
-            boundary: "HBM 대역폭을 여러 장의 합산 수치로 읽으면 한 요청이 실제로 얻는 값을 과장할 수 있습니다.",
+            description: "한 가속기의 연산 장치가 자기 HBM에서 가중치와 KV 캐시를 읽는 범위다.",
+            example: "70B 모델이 한 장에 들어가면 모델을 나눠 계산할 때의 집단 통신을 거치지 않고 토큰을 생성할 수 있다.",
+            boundary: "여러 장의 대역폭을 합하면 요청 하나가 실제로 쓰는 HBM 대역폭보다 크게 잡을 수 있다.",
           },
           {
             term: "Scale-up domain",
-            description: "여러 가속기를 한 모델처럼 자주 동기화하도록 만든 촘촘한 연결 범위입니다.",
-            example: "NVLink·NVSwitch, UALink, TPU ICI, NeuronSwitch처럼 시스템별 구현과 domain 크기가 다릅니다.",
-            boundary: "서로 다른 domain의 aggregate bandwidth와 가속기 한 장의 link bandwidth를 같은 열에 놓지 않습니다.",
+            description: "가속기 여러 개가 한 모델을 계산하면서 자주 동기화할 수 있도록 촘촘히 연결한 범위다.",
+            example: "NVLink와 NVSwitch, UALink와 TPU ICI, NeuronSwitch처럼 시스템마다 구현과 연결할 수 있는 장치 수가 다르다.",
+            boundary: "여러 장의 대역폭을 합한 수치와 가속기 한 장의 연결 대역폭은 열을 나눠 적는다.",
           },
           {
             term: "Scale-out network",
-            description: "Server·rack·cluster 경계를 넘어 replica 또는 분산 작업을 잇는 network입니다.",
-            example: "InfiniBand나 RoCE Ethernet이 여러 node의 data parallel·pipeline stage를 잇습니다.",
-            boundary: "같은 Ethernet 계열이어도 NIC 수, switch hop, oversubscription과 congestion이 다르면 경로가 다릅니다.",
+            description: "서버와 랙, 클러스터를 넘어 복제본이나 분산 작업을 잇는 네트워크다.",
+            example: "인피니밴드나 RoCE 이더넷이 여러 노드에 걸친 데이터 병렬 작업과 파이프라인의 각 구간을 잇는다.",
+            boundary: "같은 이더넷도 네트워크 카드 수와 지나가는 스위치 수, 상위 통로를 공유하는 비율과 혼잡 정도에 따라 통신 경로가 달라진다.",
           },
         ]}
       />
 
       <h3 id="collective-path" className="mt-10 mb-3 scroll-mt-24 break-keep text-xl font-semibold">
-        같은 70B 요청이 병렬화 방식에 따라 다른 통신을 만듭니다
+        같은 70B 요청도 나눠 계산하는 방식에 따라 통신이 달라진다
       </h3>
 
       <ParallelPatternViz />
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p className="leading-7">
-          Tensor parallel은 한 layer를 여러 장이 함께 계산하므로 짧고 잦은 collective에
-          민감합니다. Pipeline parallel은 layer 묶음 사이 activation을 넘기므로 경계
-          횟수는 줄지만 stage가 서로 기다릴 수 있습니다. MoE expert parallel은 token이
-          선택한 expert로 흩어졌다 돌아오는 all-to-all이 생겨, 평균보다 쏠림과 tail이
-          더 중요해집니다.
+          텐서 병렬 처리에서는 한 층을 여러 장이 함께 계산한다. 짧은 집단 통신이 자주 일어나 지연에 민감하다. 파이프라인 병렬 처리는 층 묶음 사이에서 활성값을 넘겨 통신 횟수가 줄지만 구간끼리 서로 기다릴 수 있다. 전문가 혼합 모델(MoE)의 전문가 병렬 처리에서는 토큰이 고른 전문가로 흩어졌다 돌아온다. 이런 전체 교환 통신(all-to-all)에서는 특정 장치에 일이 몰리는 정도와 오래 걸리는 요청을 특히 살펴야 한다.
         </p>
         <p className="leading-7">
-          따라서 “더 빠른 link”를 고르는 것이 아니라, 먼저 목표 replica가 요구하는
-          GPU 수와 병렬화 축을 정하고 그 통신이 어느 domain 안에서 끝나는지 topology로
-          배치합니다. Domain을 넘겨야 한다면 그 구성 그대로 p95 TPOT를 재야 합니다.
-          통신량 계산과 placement의 일반 원리는{" "}
-          <Link to="/cs/ai/parallelism-strategy-and-placement">병렬화 전략과 배치</Link>에서
-          더 깊게 다룹니다.
+          먼저 복제본 하나에 필요한 GPU 수와 병렬로 나눌 대상을 정한다. 통신이 어느 연결 범위 안에서 끝나는지 보고 장치를 배치한다. 범위를 넘어가야 한다면 실제 구성 그대로 p95 TPOT를 잰다. 통신량 계산과 배치 원리는 <Link to="/cs/ai/parallelism-strategy-and-placement">병렬화 전략과 배치</Link>에서 자세히 다룬다.
         </p>
       </div>
 
       <div className="mt-6">
         <ProgressiveDetail
-          title="벤더마다 연결 이름이 다른데 무엇을 같은 열에 적나요?"
-          preview="이름 대신 domain 크기, 장치당 주입 대역폭, 실제 pair 경로, collective 결과와 장애 시 축소 범위를 기록합니다."
+          title="회사마다 연결 방식의 이름이 다른데 무엇을 같은 열에 놓을까?"
+          preview="한 범위의 장치 수와 장치당 송신 대역폭, 실제 두 장치 사이의 경로와 집단 통신 결과, 장애 뒤 남은 범위를 기록한다."
         >
           <p className="leading-7">
-            NVIDIA rack-scale system은 NVLink·NVSwitch, AMD의 최신 rack-scale system은
-            UALink, Google TPU는 ICI topology, AWS Trainium UltraServer는 NeuronSwitch,
-            Gaudi 3는 내장 Ethernet port를 사용합니다. 이것들은 모두 “가속기 연결”이지만
-            switch 구조와 예약 단위, topology가 같다는 뜻은 아닙니다.
+            NVIDIA의 랙 단위 시스템은 NVLink와 NVSwitch를, 이 사례의 AMD 시스템은 UALink를 쓴다. Google TPU는 ICI, AWS Trainium UltraServer는 NeuronSwitch, Gaudi 3는 내장 이더넷 포트로 연결한다. 스위치 구조와 예약 단위, 장치 배치는 서로 다르다.
           </p>
           <p className="leading-7">
-            공통 원장에는 ① 한 domain의 가속기 수, ② 장치당 실제 주입 대역폭,
-            ③ 두 endpoint 사이 hop, ④ all-reduce·all-to-all p95, ⑤ link 또는 장치 하나가
-            실패했을 때 남는 domain을 적습니다. 공식 peak는 후보를 거르는 값이고 실제
-            collective 결과가 배치 결정에 들어갑니다.
+            비교표에는 한 범위 안의 가속기 수, 장치당 실제 송신 대역폭, 두 장치 사이에서 거치는 통로 수를 적는다. 전체 합산(all-reduce)과 전체 교환의 p95, 연결이나 장치 하나가 고장 났을 때 남는 범위도 적는다. 공식 최대치로 후보를 좁힌 뒤 집단 통신을 실제로 측정해 배치를 결정한다.
           </p>
         </ProgressiveDetail>
       </div>
 
       <div className="prose prose-neutral mt-8 max-w-none dark:prose-invert">
         <p className="leading-7">
-          이 단계까지 통과해도 실제로 설치하거나 예약할 수 없다면 후보가 아닙니다.
-          다음 절에서는 카드·모듈 이름보다 먼저 자체 랙, 통합 rack system, 특정 cloud
-          service라는 배치 경계를 나눕니다.
+          여기까지 확인해도 설치하거나 예약할 수 없다면 후보에서 빠진다. 다음 절에서는 자체 랙에 설치할 장비와 랙 단위 통합 시스템, 클라우드에서 빌릴 서비스를 구분한다.
         </p>
       </div>
     </section>

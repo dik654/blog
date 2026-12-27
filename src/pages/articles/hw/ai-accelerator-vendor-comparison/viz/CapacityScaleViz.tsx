@@ -29,24 +29,24 @@ const fmt = (value: number) => value.toFixed(1);
 
 const SCENES = [
   {
-    label: "단위부터 GiB로 맞춥니다",
+    label: "용량을 GiB로 맞춘다",
     summary: "GB × 10⁹ ÷ 2³⁰",
-    note: "표에는 decimal GB와 이진 GiB가 섞여 있습니다. 앞 절의 210.4GiB와 비교하려면 GB 값에 10⁹를 곱하고 2³⁰으로 나눕니다. 288GB는 약 268.2GiB가 됩니다.",
+    note: "표에는 십진 단위 GB와 이진 단위 GiB가 섞여 있다. 210.4 GiB와 비교하려면 GB 값에 10⁹을 곱하고 2³⁰으로 나눈다. 288 GB는 약 268.2 GiB다.",
   },
   {
     label: "Weight만 보면",
     summary: `${fmt(WEIGHT)}GiB 선 · 4개가 넘음`,
-    note: `BF16 weight ${fmt(WEIGHT)}GiB만 놓으면 128GB 후보만 모자라고 나머지는 선을 넘습니다. 144GB도 weight만은 담습니다. 앞 절에서 weight만 보면 192GB급 가속기에도 들어갈 것 같다고 한 이유입니다.`,
+    note: `BF16 가중치 ${fmt(WEIGHT)} GiB만 넣는다면 128 GB를 제외한 나머지 후보는 충분하다. 144 GB에도 들어간다. 앞에서 192 GB급 가속기에도 들어갈 것 같다고 한 이유다.`,
   },
   {
     label: "KV cache까지 더하면",
     summary: `${fmt(NEED)}GiB 선 · 2개만 남음`,
-    note: `32K·동시 8 요청의 KV cache ${KV}GiB를 더하면 최소선은 ${fmt(NEED)}GiB입니다. 128GB·144GB·192GiB 후보는 한 장 경로에서 탈락하고, 288GB와 432GB만 실행 시험으로 넘어갑니다.`,
+    note: `32K 문맥의 동시 요청 8개에 KV 캐시 ${KV} GiB를 더하면 최소 ${fmt(NEED)} GiB가 필요하다. 128 GB와 144 GB, 192 GiB 후보는 한 장으로 실행할 수 없다. 288 GB와 432 GB 후보만 한 장으로 시험한다.`,
   },
   {
-    label: "남는 폭은 실행으로 확인합니다",
+    label: "남은 용량이 충분한지 실행해서 확인한다",
     summary: `${fmt(ROWS[3].gib - NEED)} · ${fmt(ROWS[4].gib - NEED)}GiB 남음`,
-    note: `최소선 위에 남는 폭은 288GB 후보가 약 ${fmt(ROWS[3].gib - NEED)}GiB, 432GB 후보가 약 ${fmt(ROWS[4].gib - NEED)}GiB입니다. Allocator·workspace·fragmentation 여유가 이 폭에 실제로 들어가는지는 크기를 정하지 않고 실행으로 확인합니다.`,
+    note: `288 GB 후보에는 약 ${fmt(ROWS[3].gib - NEED)} GiB, 432 GB 후보에는 약 ${fmt(ROWS[4].gib - NEED)} GiB가 남는다. 할당기와 작업 공간, 단편화에 대비한 여유분까지 들어가는지는 직접 실행해 확인한다.`,
   },
 ] as const;
 
@@ -54,8 +54,8 @@ export default function CapacityScaleViz() {
   return (
     <SceneShell
       eyebrow="같은 단위의 한 장 용량"
-      title="표의 HBM을 GiB로 맞추면 210.4GiB 선을 넘는 후보는 둘입니다"
-      description="막대 하나가 가속기 한 장의 nominal HBM이며, 가로축은 0부터 420GiB까지 같은 비율입니다. 아래 표(2026-11-02 기준)의 per-accelerator 값과 앞 절의 70B 계산을 그대로 씁니다."
+      title="HBM을 GiB로 맞추면 210.4 GiB를 넘는 후보는 둘이다"
+      description="막대 하나가 가속기 한 장의 표기 용량이다. 가로축은 0에서 420 GiB까지 같은 비율이다. 2026-11-02 자료의 가속기당 값과 앞에서 계산한 70B 모델의 용량을 쓴다."
       ariaLabel="다섯 후보의 per-accelerator HBM을 GiB로 바꿔 weight 선과 weight+KV 선에 비교"
       scenes={SCENES}
       render={(active) => {

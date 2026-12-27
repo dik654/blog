@@ -8,10 +8,10 @@ import SceneShell from "./SceneShell";
 type Scene = { label: string; summary: string; note: string; inFlight: number };
 
 const SCENES: readonly Scene[] = [
-  { label: "평균 32개가 처리 중입니다", summary: "N = 32", inFlight: 32, note: "칸 하나가 제출됐지만 아직 완료되지 않은 I/O 하나입니다. 평균적으로 32개가 동시에 대기하거나 실행 중입니다." },
-  { label: "하나는 평균 250µs 머뭅니다", summary: "250µs마다 32개 완료", inFlight: 32, note: "각 I/O가 제출부터 완료까지 평균 250µs 머물면, 250µs 동안 평균 32개가 빠져나가고 그만큼 새로 들어와 자리를 채웁니다." },
-  { label: "1초로 늘려 셉니다", summary: "32 × 4,000 = 128,000 IOPS", inFlight: 32, note: "1초에는 250µs가 4,000번 들어갑니다. 32개씩 4,000번이면 초당 128,000개, 곧 약 128k IOPS입니다. 거꾸로 128k × 250µs = 32로 처음 숫자와 맞습니다." },
-  { label: "줄만 64로 늘리면", summary: "64 ÷ 128,000 = 500µs", inFlight: 64, note: "Queue를 더 늘린다고 device의 처리 속도가 자동으로 늘지는 않습니다. 완료율이 128k IOPS에서 더 오르지 않는다면(가정) 늘어난 32개는 기다리기만 하고, 평균 체류 시간이 500µs로 두 배가 됩니다." },
+  { label: "처리 중인 요청은 평균 32개다", summary: "N = 32", inFlight: 32, note: "한 칸은 제출한 뒤 아직 끝나지 않은 입출력 요청 하나다. 평균 32개가 동시에 기다리거나 실행 중이다." },
+  { label: "평균 250 µs가 걸린다", summary: "250 µs 동안 평균 32건 완료", inFlight: 32, note: "요청 하나가 제출부터 완료까지 평균 250 µs 머문다. 같은 시간 동안 평균 32건이 끝나고 그만큼 새 요청이 들어온다." },
+  { label: "1초 동안의 처리량을 구한다", summary: "32 × 4,000 = 128,000 IOPS", inFlight: 32, note: "1초에는 250 µs가 4,000번 들어간다. 32건씩 4,000번이면 초당 128,000건이다. 반대로 128,000에 0.00025초를 곱하면 처음의 32개가 나온다." },
+  { label: "요청 수만 64개로 늘린다", summary: "64 ÷ 128,000 = 500 µs", inFlight: 64, note: "완료율이 초당 128,000건으로 유지된다고 가정한다. 요청을 32개 더 넣어도 대기만 늘어 평균 체류 시간이 500 µs로 두 배가 된다." },
 ];
 
 const COLS = 16;
@@ -20,10 +20,10 @@ const ROWS = 4;
 export default function LittleLawViz() {
   return (
     <SceneShell
-      eyebrow="Queue depth와 latency"
-      title="동시에 처리 중인 I/O 수를 머무는 시간으로 나누면 초당 완료 수가 나옵니다"
-      description="IOPS는 초당 완료한 I/O 수, µs는 100만분의 1초입니다. 안정된 상태의 평균 관계이며 p99나 burst를 직접 예측하지 않습니다."
-      ariaLabel="평균 in-flight I/O 32개, 평균 체류 250마이크로초, 초당 128,000 IOPS의 관계와 queue만 64로 늘렸을 때"
+      eyebrow="대기열 깊이와 지연"
+      title="처리 중인 요청 수를 평균 체류 시간으로 나눠 초당 완료 건수를 구한다"
+      description="IOPS는 초당 완료한 입출력 요청 수, µs는 100만분의 1초다. 안정 상태에서 평균값을 비교하는 식이다. 가장 느린 요청의 지연이나 짧은 시간에 몰리는 요청은 따로 잰다."
+      ariaLabel="처리 중인 요청 평균 32개, 평균 체류 250마이크로초, 초당 128,000 IOPS의 관계와 처리 중인 요청만 64개로 늘렸을 때"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];

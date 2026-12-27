@@ -6,82 +6,76 @@ import HammingBoundViz from "./viz/HammingBoundViz";
 const operations = [
   [
     "수집",
-    "Corrected·uncorrectable counter를 DIMM·rank·row와 timestamp에 연결",
+    "고친 오류와 고치지 못한 오류를 모듈과 랭크, 행 번호 및 발생 시각에 연결한다.",
   ],
-  ["판정", "단발 횟수보다 증가율·반복 위치·온도·전원 event를 함께 비교"],
+  ["판정", "증가율과 반복 위치를 온도 변화와 전원 기록에 비춰 본다."],
   [
     "격리",
-    "Page offlining, host drain, failover와 machine-check 대응을 오류 등급별 실행",
+    "오류 등급에 따라 페이지 사용 중단, 다른 서버로 작업 이동, 예비 장비 전환과 하드웨어 오류 보고에 대응한다.",
   ],
-  ["복구", "DIMM 교체 뒤 stress test와 counter 재발 여부를 확인"],
+  ["복구", "모듈을 바꾼 뒤 부하 시험을 하고 오류가 다시 늘어나는지 확인한다."],
 ] as const;
 
 export default function ECC() {
   return (
     <section id="ecc" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        ECC: 어느 위치의 몇 bit 오류를 다루는지부터 확인합니다
+        ECC는 메모리의 어느 구간에서 어떤 오류를 고칠까?
       </h2>
       <EccPathViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <div id="ecc-protection-boundary" className="scroll-mt-24">
           <p>
-            DDR5 on-die ECC는 DRAM die 내부 cell array에서 read한 값을 내부적으로 교정해 yield와 신뢰성을 높입니다. 하지만 chip 밖 DQ pin,
-            module trace, memory bus에서 생긴 오류를 대신 보호하지 않습니다.</p>
-        <p>System ECC는 추가 check bit가 있는 DIMM과 memory
-            controller가 codeword를 만들고 syndrome을 계산해 이 더 넓은 transfer 경계를 보호합니다. “DDR5이므로 ECC”와 “system ECC
-            memory”는 같은 말이 아닙니다.
+            DDR5 칩 내부의 오류 정정 기능(on-die ECC)은 DRAM 안의 메모리 셀에서 읽은 값을 바로잡아 수율과 신뢰성을 높인다. 이 기능이 보호하는 범위는 칩 안이다. 칩 밖의 데이터 핀(DQ)과 모듈 배선, 메모리 버스에서 생긴 오류까지 보호하지는 않는다.</p>
+        <p>시스템 단위의 ECC는 검사 비트를 추가로 저장하는 모듈과 메모리 제어기를 함께 쓴다. 데이터와 검사 비트를 묶은 부호어를 만들고 다시 읽을 때 검사 결과인 신드롬을 계산해 더 넓은 전송 구간을 보호한다. DDR5라는 표시만으로 이 기능의 지원 여부를 알 수는 없다.
           </p>
         </div>
         <div id="ecc-syndrome-secded" className="scroll-mt-24">
           <HammingBoundViz />
           <ExplainedFormula
-            question="m개의 data bit 위치에서 single-bit 오류를 식별하려면 Hamming check bit가 최소 몇 개 필요한가?"
+            question="데이터 m비트에서 한 비트의 오류 위치를 찾으려면 해밍 검사 비트가 최소 몇 개 필요할까?"
             idea={
               <p>
-                r개의 check bit가 만드는 2ʳ개 syndrome 상태가 정상 상태 하나와
-                data·check bit 각각의 단일 오류 위치를 구분할 만큼 커야 합니다.
+                검사 비트가 r개면 신드롬으로 2ʳ가지 상태를 나타낼 수 있다. 데이터와 검사 비트의 각 위치에서 한 비트가 틀린 경우와 오류가 없는 경우를 모두 구별할 수 있어야 한다.
               </p>
             }
             formula={"2^r\\ge m+r+1"}
-            annotatedFormula={String.raw`\underbrace{2^r}_{\text{syndrome 가짓수}}\ge \underbrace{m+r}_{\text{오류 위치 후보}}+\underbrace{1}_{\text{오류 없음}}`}
+            annotatedFormula={String.raw`\underbrace{2^r}_{\text{신드롬 수}}\ge \underbrace{m+r}_{\text{오류 위치 수}}+\underbrace{1}_{\text{오류 없음}}`}
             operations={[
-  { expression: String.raw`2^r`, annotation: ["check bit r개가 만들 수 있는","서로 다른 syndrome 상태 수입니다","r=7이면 128"] },
-  { expression: String.raw`m+r+1`, annotation: ["data·check bit 각각의 단일 오류 위치에","정상 상태 하나를 더한 경우의 수","m=64, r=7이면 72 → 128≥72"] },
+  { expression: String.raw`2^r`, annotation: ["검사 비트 r개로 구분할 수 있는", "신드롬의 가짓수다", "r=7이면 128가지다"] },
+  { expression: String.raw`m+r+1`, annotation: ["데이터와 검사 비트의 단일 오류 위치에", "오류가 없는 경우 하나를 더한다", "m=64, r=7이면 72 → 128≥72"] },
 ]}
             terms={[
               {
                 symbol: "m",
-                name: "data bits",
+                name: "데이터 비트 수",
                 description:
-                  "한 codeword에서 보호하려는 실제 data bit 수입니다.",
+                  "한 부호어에서 보호하려는 데이터의 비트 수다.",
               },
               {
                 symbol: "r",
-                name: "Hamming check bits",
+                name: "해밍 검사 비트 수",
                 description:
-                  "단일 오류 위치를 나타낼 syndrome을 만드는 check bit 수입니다.",
+                  "한 비트의 오류 위치를 가리키는 신드롬을 만드는 데 쓰는 검사 비트 수다.",
               },
               {
                 symbol: "+1",
-                name: "no-error state",
+                name: "오류 없음",
                 description:
-                  "어느 bit도 뒤집히지 않은 정상 상태를 위한 경우입니다.",
+                  "어느 비트도 바뀌지 않은 정상 상태 한 가지를 뜻한다.",
               },
             ]}
             assumptions={[
-              "독립적인 binary bit-flip과 Hamming-style single-error correction을 설명하는 최소 bound입니다.",
-              "SECDED는 보통 전체 parity bit를 더해 double-error detection을 확장하지만 실제 codeword·symbol·chipkill 구성은 platform마다 다릅니다.",
-              "이 식은 burst, entire-chip failure나 silent data corruption 전체를 보장하지 않습니다.",
+              "비트가 독립적으로 뒤집힌다고 가정한다. 해밍 부호로 한 비트의 오류를 고치는 데 필요한 최소 조건이다.",
+              "단일 오류 정정과 이중 오류 검출(SECDED)에는 보통 전체 패리티 비트를 더한다. 부호어와 기호 단위, 칩 단위 오류를 다루는 기능(Chipkill)은 장비마다 다르다.",
+              "이 식으로 연속된 비트 오류, 칩 전체의 고장이나 드러나지 않는 데이터 손상을 모두 막을 수 있는 것은 아니다.",
             ]}
-            interpretation="m=64이면 r=7에서 128≥72가 되어 단일 오류 위치를 표현할 수 있습니다. 전체 parity를 추가한 SECDED 계열은 1-bit correction과 2-bit detection을 목표로 하지만, 제품의 실제 RAS 능력은 controller 문서를 확인해야 합니다."
+            interpretation="m=64일 때 r=7이면 128≥72이므로 단일 오류 위치를 나타낼 수 있다. 전체 패리티를 더한 SECDED 계열의 목표는 한 비트 오류를 고치고 두 비트 오류를 검출하는 것이다. 실제 장비의 신뢰성, 가용성과 정비 기능(RAS)은 제어기 문서에서 확인한다."
           />
         </div>
         <p>
-          Corrected error는 즉시 data를 복구했다는 뜻일 뿐입니다. hardware의 건강 상태를 말해 주지는 않습니다. 같은 DIMM·rank에서 증가하면 열, 전원,
-          socket contact나 device 열화의 신호일 수 있으므로 로그를 지우지 않고 시간당 비율과 물리 위치를 남깁니다.</p>
-        <p>Uncorrectable error에는 process
-          종료나 machine check가 뒤따를 수 있어 service failover와 host 격리를 실제로 시험해야 합니다.
+          오류를 고쳤다는 기록은 해당 데이터를 복구했다는 뜻이다. 같은 모듈과 랭크에서 오류가 늘면 열과 전원 문제, 소켓 접촉 불량이나 부품 열화를 의심할 수 있다. 기록을 지우지 말고 시간당 발생 건수와 물리적 위치를 남긴다.</p>
+        <p>고치지 못한 오류가 생기면 프로세스가 종료되거나 CPU가 하드웨어 오류를 보고할 수 있다. 서비스를 다른 장비로 넘기고 해당 서버를 격리하는 절차를 실제로 시험해야 한다.
         </p>
         <div className="not-prose my-6 grid min-w-0 gap-3 sm:grid-cols-2">
           {operations.map(([title, detail]) => (
@@ -103,10 +97,7 @@ export default function ECC() {
             type="paper"
             href="https://www.micron.com/content/dam/micron/global/public/products/white-paper/ddr5-new-features-white-paper.pdf"
           >
-            Micron의 기술 문서는 on-die ECC가 DRAM 내부 read 이전에 동작하는
-            경계와 system-level ECC와의 차이를 설명합니다. 특정 server의 SECDED,
-            device correction과 telemetry 기능은 CPU·board의 RAS 문서를
-            우선합니다.
+            Micron은 DRAM에서 데이터를 읽어 내보내기 전에 칩 내부 ECC가 동작하는 범위와 시스템 ECC의 차이를 설명한다. 개별 서버의 SECDED와 칩 단위 정정, 오류 기록 기능은 CPU와 보드의 RAS 문서를 우선한다.
           </CitationBlock>
         </div>
       </div>

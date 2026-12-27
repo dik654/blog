@@ -12152,7 +12152,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Memory workload · capacity path",
     definition:
-      "Peak working set, OS·cache·동시 작업과 성장 여유를 physical capacity와 비교하고 page fault·NUMA locality까지 같은 workload phase에서 검증하는 memory sizing 경로입니다.",
+      "가장 바쁜 순간의 작업 데이터, 운영체제, 캐시와 동시 작업의 몫에 성장 여유를 더해 실제 메모리와 비교한다. 같은 작업 단계에서 페이지 폴트와 NUMA 지역성도 확인한다.",
     canonicalHref: "/cs/gpu/hw-memory#memory-workload-capacity-path",
   },
   "ddr-channel-bandwidth-latency": {
@@ -12161,7 +12161,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "DDR channel bandwidth · latency units",
     definition:
-      "실제 MT/s·channel data width·활성 channel로 byte/s 상한을 계산하고 CL cycle은 clock period와 곱해 ns로 환산해 bandwidth와 latency를 구분하는 측정 경계입니다.",
+      "실제 전송률과 채널 폭, 활성 채널 수로 초당 바이트 수의 상한을 구한다. CL에 클록 주기를 곱해 나노초로 바꾸면 대역폭과 지연을 구별할 수 있다.",
     canonicalHref: "/cs/gpu/hw-memory#ddr-channel-bandwidth-latency",
   },
   "ddr5-subchannel-burst": {
@@ -12169,7 +12169,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "DDR5 independent subchannels · burst",
     definition:
-      "일반 DDR5 DIMM의 module data path를 독립 command를 받는 두 32-bit subchannel과 더 긴 burst로 구성해 bank 이용 기회를 높이는 구조이며 총 module payload width 증가와는 구분합니다.",
+      "일반 DDR5 모듈은 독립적으로 명령을 받는 두 32비트 하위 채널과 긴 연속 전송으로 서로 다른 뱅크를 활용할 기회를 늘린다. 유효 데이터 폭의 합은 그대로다.",
     canonicalHref: "/cs/gpu/hw-memory#ddr5-subchannel-burst",
   },
   "ecc-protection-boundary": {
@@ -12177,7 +12177,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "On-die ECC · system ECC protection boundary",
     definition:
-      "DRAM die 내부 cell read를 교정하는 on-die ECC와 DIMM·bus transfer codeword를 보호하는 system ECC, machine·service recovery를 서로 다른 failure boundary로 분리하는 계약입니다.",
+      "칩 내부 ECC는 DRAM 셀에서 읽은 값을 바로잡는다. 시스템 ECC는 모듈과 버스를 지나는 부호어를 보호한다. 장비와 서비스의 복구는 별도 절차로 다룬다.",
     canonicalHref: "/cs/gpu/hw-memory#ecc-protection-boundary",
   },
   "ecc-syndrome-secded": {
@@ -12186,7 +12186,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Hamming syndrome · SECDED bound",
     definition:
-      "r check bit의 syndrome 2ʳ개가 정상과 m+r개 단일 오류 위치를 구분해야 한다는 2ʳ≥m+r+1 bound와 전체 parity를 더한 single-error-correct/double-error-detect 경계입니다.",
+      "검사 비트 r개가 만드는 신드롬은 정상 상태와 m+r개의 단일 오류 위치를 구분해야 하므로 2ʳ≥m+r+1이다. 전체 패리티를 더해 한 비트 오류의 정정과 두 비트 오류의 검출을 목표로 한다.",
     canonicalHref: "/cs/gpu/hw-memory#ecc-syndrome-secded",
   },
   "dimm-electrical-load": {
@@ -12194,7 +12194,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "DIMM electrical load · registered path",
     definition:
-      "UDIMM direct load, RDIMM의 RCD command/address re-drive, 3DS die stack과 MRDIMM data multiplexing을 memory controller가 지원해야 할 electrical·data-path 계약으로 읽는 개념입니다.",
+      "UDIMM은 직접 신호를 보내고 RDIMM은 RCD가 명령과 주소를 다시 내보낸다. 3DS는 다이를 쌓고 MRDIMM은 두 랭크의 데이터를 번갈아 보낸다. 제어기가 해당 부하와 전송 방식을 지원해야 한다.",
     canonicalHref: "/cs/gpu/hw-memory#dimm-electrical-load",
   },
   "memory-population-compatibility": {
@@ -12203,7 +12203,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Server memory population compatibility chain",
     definition:
-      "CPU generation·DIMM type·board slot order·capacity·rank·density·DPC·trained MT/s·firmware가 함께 맞는지 QVL과 실제 boot·stress·NUMA test로 닫는 호환성 절차입니다.",
+      "CPU 세대와 모듈 종류, 슬롯 순서, 용량, 랭크 수, 밀도, 채널당 모듈 수, 실제 전송률과 펌웨어가 맞는지 호환 목록과 실제 부팅, 부하 및 NUMA 시험으로 확인한다.",
     canonicalHref: "/cs/gpu/hw-memory#memory-population-compatibility",
   },
   "pcie-transaction-bandwidth-latency": {
@@ -17325,7 +17325,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "GPU comparison workload envelope",
     definition:
-      "Model/kernel revision, input shape·batch·precision, concurrency, quality와 latency/throughput SLA를 후보 전체에 동일하게 적용해 제품 benchmark의 전이를 막는 GPU 비교 입력 계약입니다.",
+      "모든 후보에 같은 모델과 커널 버전, 입력 모양과 배치 크기, 정밀도와 동시 요청 수, 품질과 지연 시간 및 처리량 목표를 적용한다. 다른 제품 시험에서 얻은 결과를 옮겨 쓰지 않는다.",
     canonicalHref: "/cs/gpu/hw-gpu-comparison#workload-envelope",
   },
   "gpu-spec-achieved-normalization": {
@@ -17334,7 +17334,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "GPU specification · achieved normalization",
     definition:
-      "Exact SKU·form factor·precision·dense/sparse·instruction·clock 조건의 공식 peak와 동일 조건 workload에서 잰 achieved FLOP/s·bandwidth·latency를 분리해 비교하는 normalization 규칙입니다.",
+      "세부 모델과 장착 형태, 정밀도와 밀집·희소 여부, 명령과 주파수 조건을 맞춘다. 공식 최대치와 같은 조건에서 잰 실제 FLOP/s, 대역폭과 지연 시간을 구분한다.",
     canonicalHref: "/cs/gpu/hw-gpu-comparison#datacenter",
   },
   "gpu-memory-capacity-fabric-fit": {
@@ -17343,7 +17343,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "GPU memory-capacity · fabric fit",
     definition:
-      "Weight·concurrency별 state·workspace·headroom을 usable device memory와 비교하고 single-device에 안 맞을 때 partition traffic을 실제 PCIe·NVLink·network topology에 배치하는 적합성 검사입니다.",
+      "가중치와 동시 요청별 기록, 작업 공간과 여유분을 더해 실제 용량과 비교한다. 한 장에 안 들어가면 나눠 맡을 때의 통신량을 실제 PCIe와 NVLink, 네트워크 경로별로 나눈다.",
     canonicalHref: "/cs/gpu/hw-gpu-comparison#workload-envelope",
   },
   "gpu-procurement-release-gate": {
@@ -17352,7 +17352,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "GPU procurement release gate",
     definition:
-      "Pinned SKU·software·workload trace에서 capacity·correctness·quality를 통과한 후보의 latency·throughput·power·scaling·failure recovery와 시점별 비용을 유효 작업당으로 비교하는 조달 gate입니다.",
+      "세부 모델과 소프트웨어, 작업 기록을 고정한다. 용량과 정확성, 품질을 충족한 후보의 지연 시간과 처리량, 전력과 확장성, 장애 복구와 해당 시점의 비용을 유효 작업 기준으로 비교한다.",
     canonicalHref: "/cs/gpu/hw-gpu-comparison#release-gate",
   },
   "cometbft-p2p-layered-receipts": {
@@ -19165,7 +19165,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Server workload resource envelope",
     definition:
-      "Peak working set·동시 작업·PCIe/storage/network demand와 SLO·성장 여유를 한 trace로 고정해 server 후보의 필수 자원 조건을 만드는 방법입니다.",
+      "한 작업의 실행 기록에서 가장 바쁜 시점의 작업 데이터와 동시 작업 수, PCIe와 저장 장치 및 네트워크 요구량을 찾는다. 서비스 수준 목표와 성장 여유를 더해 서버에 필요한 자원을 정한다.",
     canonicalHref: "/cs/gpu/hw-server-vs-desktop#workload-envelope",
   },
   "server-platform-lane-memory-topology": {
@@ -19174,7 +19174,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Server lane · memory · NUMA topology",
     definition:
-      "CPU socket·memory channel·PCIe root/switch/bifurcation과 장치의 실제 negotiated path를 연결해 공유 병목과 NUMA 우회를 찾는 platform 계약입니다.",
+      "CPU 소켓과 메모리 채널, PCIe 루트와 스위치에서 레인이 어떻게 갈라지는지 살핀다. 장치가 실제로 쓰는 경로에서 공유 병목과 NUMA 우회를 찾는다.",
     canonicalHref: "/cs/gpu/hw-server-vs-desktop#platform-topology",
   },
   "server-serviceability-management-boundary": {
@@ -19183,7 +19183,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Server serviceability · management boundary",
     definition:
-      "BMC/Redfish·FRU·hot-swap·sensor·runbook이 줄이는 정비 범위와 hardware redundancy·application availability의 비보장을 구분하는 운영 경계입니다.",
+      "BMC와 Redfish, 현장 교체 부품, 핫스왑, 센서와 복구 절차서가 정비 시간을 어떻게 줄이는지 살핀다. 하드웨어 이중화와 응용 프로그램 가용성은 별도로 확인한다.",
     canonicalHref: "/cs/gpu/hw-server-vs-desktop#serviceability",
   },
   "server-platform-release-gate": {
@@ -19192,7 +19192,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Server platform release gate",
     definition:
-      "Pinned BOM에서 boot·memory·동시장치 stress와 PSU/drive/fan/OS fault·remote recovery를 재생해 server 후보를 채택하거나 rollback하는 절차입니다.",
+      "부품 명세를 고정하고 부팅과 메모리 시험, 장치 동시 부하 시험을 한다. 전원 공급 장치와 드라이브, 팬, 운영체제의 고장과 원격 복구를 재현한 뒤 후보를 채택하거나 이전 구성으로 되돌린다.",
     canonicalHref: "/cs/gpu/hw-server-vs-desktop#release-gate",
   },
   "nvme-protocol-form-factor-separation": {
@@ -19201,7 +19201,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "NVMe protocol · form-factor separation",
     definition:
-      "NVMe queue/command/completion protocol과 M.2·U.2/U.3·EDSFF의 mechanical·connector·power·cooling·service 계약을 서로 다른 확인 항목으로 나누는 경계입니다.",
+      "NVMe가 정하는 대기열과 명령, 완료 보고 방식과 장착 규격을 구분한다. M.2, U.2와 U.3, EDSFF의 크기와 연결 단자, 전력과 냉각, 정비 조건을 별도로 확인한다.",
     canonicalHref: "/cs/gpu/hw-nvme-storage#protocol-form-factor",
   },
   "nvme-device-path-lane-budget": {
@@ -19210,7 +19210,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "NVMe device-path lane budget",
     definition:
-      "Controller에서 connector·backplane·retimer/switch·root까지 negotiated generation/width와 공유 uplink를 그려 end-to-end goodput 상한을 판단하는 방법입니다.",
+      "장치 제어기에서 단자와 후면 기판, 리타이머와 스위치, CPU 루트까지 실제 연결 세대와 폭을 표시한다. 공유하는 상위 통로를 포함해 경로 전체의 유효 전송량 상한을 구한다.",
     canonicalHref: "/cs/gpu/hw-nvme-storage#path-budget",
   },
   "nvme-thermal-serviceability-envelope": {
@@ -19219,7 +19219,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "NVMe thermal · serviceability envelope",
     definition:
-      "실제 chassis의 airflow·temperature·power·throttle와 slot identity·hot-plug·교체 절차를 exact drive SKU에 결속하는 운영 계약입니다.",
+      "실제 장치 모델과 섀시에서 공기 흐름과 온도, 전력, 속도 제한을 측정한다. 슬롯을 식별하고 가동 중에 부품을 교체하는 절차도 확인한다.",
     canonicalHref: "/cs/gpu/hw-nvme-storage#thermal-serviceability",
   },
   "nvme-device-release-gate": {
@@ -19228,7 +19228,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "NVMe device release gate",
     definition:
-      "Drive/firmware/path를 pin하고 preconditioned steady-state 성능·thermal soak·power loss·hot-plug·data parity를 검사해 NVMe BOM을 채택하는 절차입니다.",
+      "장치 모델과 펌웨어, 연결 경로를 고정한다. 사전 부하를 거쳐 안정된 성능을 잰 뒤 장시간의 열과 전원 상실, 가동 중 분리를 시험한다. 데이터가 예상과 일치할 때만 이 부품 구성을 채택한다.",
     canonicalHref: "/cs/gpu/hw-nvme-storage#release-gate",
   },
   "storage-command-transport-topology-contract": {
@@ -19237,7 +19237,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Storage command · transport · topology contract",
     definition:
-      "SATA ATA/AHCI, SAS SCSI/expander, NVMe queue/transport를 media·form factor와 분리해 I/O path의 실제 책임을 비교하는 계약입니다.",
+      "SATA의 ATA 명령과 AHCI, SAS의 SCSI 명령과 확장기, NVMe의 대기열과 전송 방식을 비교한다. 입출력 경로의 동작과 저장 매체, 장착 규격을 구분한다.",
     canonicalHref: "/cs/gpu/hw-storage-comparison#io-path",
   },
   "storage-endurance-capacity-reserve": {
@@ -19246,7 +19246,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Storage endurance · capacity reserve",
     definition:
-      "하루 host write와 usable capacity로 필요한 DWPD를 구하고 warranty workload·TBW·spare·write amplification 경계를 함께 확인하는 sizing 방법입니다.",
+      "컴퓨터가 하루에 쓴 양과 실제 사용 가능한 용량에서 필요한 DWPD를 구한다. 작업에 적용되는 보증 조건과 총 쓰기량(TBW), 예비 공간과 쓰기 증폭도 확인한다.",
     canonicalHref: "/cs/gpu/hw-storage-comparison#endurance-reserve",
   },
   "storage-failure-domain-workload-placement": {
@@ -19255,7 +19255,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Storage failure-domain workload placement",
     definition:
-      "Scratch·metadata/log·durable data를 재생성 비용·tail/durability·replication/rebuild 요구에 따라 서로 다른 storage tier와 failure domain에 배치하는 방법입니다.",
+      "임시 자료는 다시 만드는 비용을 본다. 메타데이터와 로그는 지연과 보존 조건을 살핀다. 오래 보관할 자료는 복제와 재구축 요구에 맞춰 저장 위치와 장애 범위를 정한다.",
     canonicalHref: "/cs/gpu/hw-storage-comparison#workload-placement",
   },
   "storage-tier-release-gate": {
@@ -19264,7 +19264,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Storage tier release gate",
     definition:
-      "Preconditioned steady-state I/O와 power loss·full-drive·media error·multipath·rebuild 중 integrity/SLO를 검사해 storage tier를 채택하거나 rollback하는 절차입니다.",
+      "사전 부하를 거쳐 성능이 안정된 상태에서 입출력을 잰다. 전원 상실과 용량 부족, 매체 오류, 다중 경로 전환과 재구축 중에 무결성과 서비스 수준 목표를 확인해 저장소를 채택하거나 이전 구성으로 복귀한다.",
     canonicalHref: "/cs/gpu/hw-storage-comparison#release-gate",
   },
   "server-input-power-heat-balance": {
@@ -29438,7 +29438,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     kind: "concept",
     domain: "computer-science",
     label: "가속기 비교의 다섯 관문",
-    definition: "같은 request profile을 배치 가능성, usable HBM, 통신 domain, software 기능, 실측·운영 순서로 통과시키는 비교 틀입니다. 앞 관문에서 탈락한 후보의 peak 수치를 뒤 관문에서 비교하지 않습니다.",
+    definition: "같은 요청을 기준으로 배치 가능성과 사용 가능한 HBM, 통신 범위와 소프트웨어 기능, 실측과 운영 조건을 차례로 확인한다. 앞 조건에서 탈락한 후보는 뒤에서 최대치를 비교하지 않는다.",
     canonicalHref: "/cs/gpu/ai-accelerator-vendor-comparison#overview",
   },
   "capacity-bandwidth-role-split": {
@@ -29446,7 +29446,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     kind: "concept",
     domain: "computer-science",
     label: "HBM 용량과 대역폭의 역할 분리",
-    definition: "용량은 weight·KV cache·workspace를 한 장에 담을 수 있는지를 정하고, 대역폭은 memory-bound decode step의 낙관적 시간 바닥을 정한다는 구분입니다. Batch는 요청별 token 간격과 전체 처리량에 다르게 작용합니다.",
+    definition: "용량은 가중치와 KV 캐시, 작업 공간을 한 장에 담을 수 있는지 정한다. 메모리 읽기에 대부분의 시간이 드는 경우 대역폭으로 토큰 생성 시간의 하한을 구한다. 배치 크기는 요청별 토큰 간격과 전체 처리량에 서로 다르게 작용한다.",
     canonicalHref: "/cs/gpu/ai-accelerator-vendor-comparison#memory-axis",
   },
   "interconnect-topology-philosophy": {
@@ -29454,7 +29454,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     kind: "concept",
     domain: "computer-science",
     label: "병렬화 통신 경로와 topology의 결합",
-    definition: "Tensor·pipeline·expert parallel이 만드는 collective를 특정 제품명 대신 domain 크기, 장치당 주입 대역폭, hop, collective p95와 장애 범위로 비교하는 원칙입니다.",
+    definition: "텐서와 파이프라인, 전문가 병렬 처리에서 생기는 집단 통신을 비교한다. 연결된 장치 수와 장치당 송신 대역폭, 거치는 통로 수와 집단 통신 시간의 p95, 장애 영향을 기록한다.",
     canonicalHref: "/cs/gpu/ai-accelerator-vendor-comparison#link-axis",
   },
   "scale-up-scale-out-boundary": {
@@ -29462,7 +29462,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     kind: "concept",
     domain: "computer-science",
     label: "Scale-up과 scale-out 통신 경계",
-    definition: "한 모델처럼 자주 동기화하는 촘촘한 가속기 domain과 server·rack·cluster를 건너는 network를 분리하고, 한 요청이 실제로 어느 경계를 넘는지 확인하는 원칙입니다.",
+    definition: "여러 가속기가 한 모델의 계산을 자주 동기화하는 내부 연결과 서버, 랙, 클러스터를 지나는 외부 통신망을 구분한다. 한 요청이 실제로 어느 경계를 넘는지 확인한다.",
     canonicalHref: "/cs/gpu/ai-accelerator-vendor-comparison#collective-path",
   },
   "module-form-factor-consequences": {
@@ -29470,7 +29470,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     kind: "concept",
     domain: "computer-science",
     label: "가속기 설치 형태의 시설·운영 결과",
-    definition: "PCIe card·module·rack-scale system 선택이 전력·냉각·fabric·OEM BOM·현장 교체와 site 준비 기간을 함께 바꾸며, cloud service는 이 책임을 quota·region·요금·lock-in 경계로 바꾼다는 관계입니다.",
+    definition: "PCIe 카드와 모듈, 통합 랙 중 무엇을 쓰느냐에 따라 전력과 냉각, 장치 사이의 연결, 제조사 부품표와 현장 교체, 시설 준비 기간이 달라진다. 클라우드는 할당량과 지역, 요금과 특정 서비스에 묶이는 조건을 본다.",
     canonicalHref: "/cs/gpu/ai-accelerator-vendor-comparison#facility-gate",
   },
   "accelerator-software-portability-cost": {
@@ -29478,7 +29478,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     kind: "concept",
     domain: "computer-science",
     label: "가속기 software 동등성 관문",
-    definition: "Load, correctness, serving feature parity, operational parity를 별도 증거로 통과시키고 unsupported operator·CPU fallback·compile과 이식 비용을 성능 결과에 함께 붙이는 원칙입니다.",
+    definition: "모델 불러오기와 정확도, 서비스 기능과 운영 조건이 같은지 따로 확인한다. 지원하지 않는 연산과 CPU 대체 실행, 컴파일과 이식에 드는 비용을 성능 결과와 함께 기록한다.",
     canonicalHref: "/cs/gpu/ai-accelerator-vendor-comparison#software-axis",
   },
   "dated-spec-snapshot-discipline": {
@@ -29486,7 +29486,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     kind: "concept",
     domain: "computer-science",
     label: "기준일을 박은 system·service 스냅샷",
-    definition: "빠르게 바뀌는 공식 스펙을 기준일·배치 경계·상태와 함께 기록하고, per-accelerator와 rack aggregate 수치를 섞지 않으며 실행 후보를 거르는 데만 쓰는 규율입니다.",
+    definition: "바뀌는 공식 사양에 기준일과 배치 형태, 출시 상태를 붙여 실행 후보를 좁힌다. 가속기당 수치와 랙의 합계는 나눠 적는다.",
     canonicalHref: "/cs/gpu/ai-accelerator-vendor-comparison#snapshot-gate",
   },
   "ai-server-cpu-role": {
@@ -29495,7 +29495,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "가속기 서버에서 CPU의 역할",
     definition:
-      "가속기를 여러 장 꽂는 서버에서 CPU가 맡는 일이 행렬 연산이 아니라 데이터 읽기·전처리·장치 연결이라는 구분입니다. 그래서 선택 기준이 코어 수가 아니라 PCIe 레인과 메모리 채널이 됩니다.",
+      "여러 가속기가 행렬을 계산할 때 CPU는 데이터를 읽고 전처리하며 장치를 연결한다. PCIe 레인과 메모리 채널 수를 먼저 살피는 이유다.",
     canonicalHref: "/cs/gpu/server-cpu-lineup-comparison#overview",
   },
   "pcie-lane-budget": {
@@ -29504,7 +29504,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "PCIe 레인 예산 계산",
     definition:
-      "장치 종류별 개수에 장치당 레인 수를 곱해 더한 값이 소켓 수 곱하기 소켓당 레인 수를 넘는지 확인하는 계산입니다. 넘으면 소켓을 늘리거나 스위치로 나누거나 연결 폭을 줄여야 합니다.",
+      "장치 종류별로 수량과 장치당 레인 수를 곱해 합한다. 소켓 수에 소켓당 레인 수를 곱한 값보다 크면 소켓을 늘리거나 스위치로 나누거나 연결 폭을 줄이는 방안을 검토한다.",
     canonicalHref: "/cs/gpu/server-cpu-lineup-comparison#lane-budget",
   },
   "lane-sharing-concurrency-cost": {
@@ -29513,7 +29513,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "레인 공유의 동시성 비용",
     definition:
-      "스위치 아래 여러 장치를 묶으면 각자 필요할 때는 상위 링크 전체를 쓰지만 동시에 전송하면 그 링크를 나눠 갖는다는 성질입니다. 접근이 산발적인 장치는 영향이 적고 지속 트래픽이 있는 장치는 그대로 손해를 봅니다.",
+      "같은 스위치의 한 장치가 상위 통로를 독점해 쓸 수 있어도 전송이 겹치면 여러 장치가 나눠 써야 한다. 짧고 드문 전송보다 계속 이어지는 전송이 더 큰 영향을 받는다.",
     canonicalHref: "/cs/gpu/server-cpu-lineup-comparison#lane-arithmetic",
   },
   "memory-channel-supply-ceiling": {
@@ -29522,7 +29522,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "메모리 채널이 정하는 공급 상한",
     definition:
-      "CPU의 메모리 채널 수가 대역폭과 최대 용량을 함께 정하고, 그 값이 가속기에 데이터를 공급하는 경로의 상한이 된다는 관계입니다. 채널을 다 채우지 않거나 채널당 모듈을 늘려 속도 등급이 내려가면 상한도 함께 내려갑니다.",
+      "CPU의 메모리 채널 수는 대역폭과 최대 용량을 통해 가속기에 데이터를 보내는 속도에 한계를 둔다. 빈 채널이 있거나 채널당 모듈 수가 늘어 속도 등급이 낮아지면 공급할 수 있는 양도 줄어든다.",
     canonicalHref: "/cs/gpu/server-cpu-lineup-comparison#memory-channels",
   },
   "performance-density-core-split": {
@@ -29531,7 +29531,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "성능 코어와 밀도 코어의 구분",
     definition:
-      "같은 세대 안에서 단일 스레드 성능을 우선한 코어와 면적·전력을 아껴 수를 늘린 코어가 나뉜다는 사실입니다. 같은 코어 수라도 어느 쪽인지에 따라 병렬 전처리와 단일 스레드 작업의 적합성이 달라집니다.",
+      "같은 세대에 단일 스레드 성능을 우선한 코어와 면적과 전력을 아껴 수를 늘린 코어가 있다. 코어 수가 같아도 병렬 전처리와 단일 스레드 작업 중 어느 쪽에 더 잘 맞는지가 다르다.",
     canonicalHref: "/cs/gpu/server-cpu-lineup-comparison#core-character",
   },
   "accelerator-numa-locality": {
@@ -29540,7 +29540,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "가속기와 소켓의 지역성",
     definition:
-      "두 소켓 서버에서 메모리와 확장 슬롯이 소켓마다 나뉘므로, 가속기와 다른 소켓의 코어·메모리를 쓰면 소켓 간 링크를 한 번 더 지난다는 배치 문제입니다. 코어를 늘려서는 해결되지 않고 프로세스 고정으로 다뤄야 합니다.",
+      "두 소켓에 메모리와 확장 슬롯이 나뉘어 있다. 가속기와 다른 소켓의 코어와 메모리를 쓰면 소켓 사이 통로를 한 번 더 거친다. 코어 수를 늘려도 남는 문제라 프로세스와 메모리를 가속기 쪽에 배치한다.",
     canonicalHref: "/cs/gpu/server-cpu-lineup-comparison#numa-placement",
   },
   "cpu-platform-tier-boundary": {
@@ -29549,7 +29549,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "CPU 제품군의 플랫폼 경계",
     definition:
-      "서버·워크스테이션·고성능 데스크톱 계열을 가르는 것이 코어 수가 아니라 소켓 확장, 레인과 채널 수, 원격 관리와 이중화 지원이라는 구분입니다. 코어 수는 계열끼리 겹쳐 선택 기준이 되지 못합니다.",
+      "서버와 워크스테이션, 고성능 데스크톱은 코어 수가 겹친다. 소켓 확장 여부와 레인 및 채널 수, 원격 관리와 이중화 지원으로 제품군을 비교한다.",
     canonicalHref: "/cs/gpu/server-cpu-lineup-comparison#product-tiers",
   },
   "card-cooling-type-boundary": {
@@ -42650,7 +42650,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     kind: "concept",
     domain: "computer-science",
     label: "가속기 배치·조달 경계",
-    definition: "고객이 사서 자체 랙에 설치하는 module·server, rack 단위 통합 system, 특정 cloud에서 빌리는 accelerator service를 서로 다른 확보·운영 경로로 나누는 경계입니다.",
+    definition: "직접 사서 설치할 모듈과 서버, 랙 전체를 묶은 통합 시스템과 특정 클라우드에서 빌리는 서비스를 따로 살핀다. 확보하고 운영하는 방식이 다르기 때문이다.",
     canonicalHref: "/cs/gpu/ai-accelerator-vendor-comparison#form-factor",
   },
   "delivery-path-hold-point": {
@@ -52507,47 +52507,47 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "gpu-spec-achieved-normalization",
     relation: "prerequisite",
     reason:
-      "Official peak와 workload achieved performance를 같은 precision·path에서 분리합니다.",
+      "같은 정밀도와 실행 경로에서 공식 최대치와 실제 작업 성능을 구분한다.",
   },
   {
     from: "gpu-comparison-workload-envelope",
     to: "gpu-memory-capacity-fabric-fit",
     relation: "produces",
     reason:
-      "Shape·concurrency·SLA가 필요한 capacity와 partition traffic을 만듭니다.",
+      "입력의 모양과 동시 요청 수, 서비스 목표에 따라 필요한 용량과 분할할 때의 통신량이 정해진다.",
   },
   {
     from: "gpu-memory-traffic-hierarchy",
     to: "gpu-memory-capacity-fabric-fit",
     relation: "prerequisite",
-    reason: "Weight·state·workspace의 capacity와 traffic level을 구분합니다.",
+    reason: "가중치와 요청별 기록, 작업 공간이 차지하는 용량과 실제로 오가는 양을 따로 센다.",
   },
   {
     from: "pcie-transaction-bandwidth-latency",
     to: "gpu-memory-capacity-fabric-fit",
     relation: "prerequisite",
     reason:
-      "Multi-GPU partition의 host/device link와 shared topology 상한을 계산한다.",
+      "GPU 여러 장에 작업을 나눠 맡길 때 호스트와 장치를 잇는 통로 및 공유 경로의 상한을 계산한다.",
   },
   {
     from: "gpu-comparison-workload-envelope",
     to: "gpu-spec-achieved-normalization",
     relation: "constrains",
     reason:
-      "같은 workload precision·shape·quality가 비교할 peak·achieved 조건을 고정합니다.",
+      "정밀도와 입력 모양, 품질을 맞춰야 최대치와 실측값을 대조할 수 있다.",
   },
   {
     from: "gpu-memory-capacity-fabric-fit",
     to: "gpu-procurement-release-gate",
     relation: "evaluates",
-    reason: "Capacity·topology 필수 조건을 통과한 후보만 조달 평가로 넘깁니다.",
+    reason: "필수 용량과 연결 구조를 갖춘 후보만 구매 전 평가에 남긴다.",
   },
   {
     from: "gpu-spec-achieved-normalization",
     to: "gpu-procurement-release-gate",
     relation: "evaluates",
     reason:
-      "공식 spec 비율이 아닌 normalized achieved results로 최종 후보를 비교합니다.",
+      "조건을 맞춰 얻은 실측 결과로 최종 후보를 비교한다.",
   },
   {
     from: "aa-programmable-validation-boundary",
@@ -53272,42 +53272,42 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "bit-byte",
     to: "ddr-channel-bandwidth-latency",
     relation: "prerequisite",
-    reason: "Channel bit width와 MT/s를 byte/s로 환산한다.",
+    reason: "채널의 비트 폭과 전송률(MT/s)로 초당 바이트 수를 구한다.",
   },
   {
     from: "memory-workload-capacity-path",
     to: "ddr-channel-bandwidth-latency",
     relation: "produces",
     reason:
-      "Workload의 capacity와 access demand가 필요한 channel bandwidth·latency 목표를 만듭니다.",
+      "작업에 필요한 용량과 접근 패턴에 따라 채널의 대역폭과 지연 시간 목표를 정한다.",
   },
   {
     from: "ddr5-subchannel-burst",
     to: "ddr-channel-bandwidth-latency",
     relation: "optimizes",
     reason:
-      "독립 subchannel과 burst가 bank scheduling 기회와 transfer utilization을 바꿉니다.",
+      "독립된 하위 채널과 연속 전송 길이에 따라 뱅크의 요청을 배치할 기회와 통로 이용률이 달라진다.",
   },
   {
     from: "ecc-syndrome-secded",
     to: "ecc-protection-boundary",
     relation: "prerequisite",
     reason:
-      "Codeword correction 능력을 어디까지 보호하는지 failure 위치와 함께 제한합니다.",
+      "부호어로 정정할 수 있는 오류의 종류와 오류가 생긴 위치를 함께 봐야 보호 범위를 알 수 있다.",
   },
   {
     from: "dimm-electrical-load",
     to: "memory-population-compatibility",
     relation: "constrains",
     reason:
-      "Buffer·rank·DPC load가 지원 module 조합과 trained rate를 제한합니다.",
+      "버퍼와 랭크, 채널당 모듈 수에 따른 부하가 지원 가능한 조합과 실제 동작 속도를 제한한다.",
   },
   {
     from: "ddr-channel-bandwidth-latency",
     to: "memory-population-compatibility",
     relation: "evaluates",
     reason:
-      "Population 뒤 실제 channel·MT/s·NUMA bandwidth를 acceptance test로 확인합니다.",
+      "모듈을 꽂은 뒤 활성 채널과 실제 전송률(MT/s), NUMA 대역폭을 시험한다.",
   },
   {
     from: "bit-byte",
@@ -71472,7 +71472,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "lsm-profile-release-gate",
     relation: "constrains",
     reason:
-      "Host write amplification과 temporary compaction space를 device endurance·capacity reserve에 연결합니다.",
+      "컴퓨터에서 쓰는 양의 증가와 자료를 정리할 임시 공간을 장치의 쓰기 내구성과 여유 용량 계산에 반영한다.",
   },
   {
     from: "bplus-page-fanout-height-bound",
@@ -74591,105 +74591,105 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "server-workload-resource-envelope",
     relation: "prerequisite",
     reason:
-      "Peak working set과 동시 작업 memory를 server 전체 resource demand의 입력으로 사용합니다.",
+      "가장 바쁜 시점의 작업 데이터와 동시 작업에 쓸 메모리를 서버 전체의 자원 요구량에 반영한다.",
   },
   {
     from: "server-workload-resource-envelope",
     to: "server-platform-lane-memory-topology",
     relation: "produces",
     reason:
-      "Workload의 장치·memory demand를 CPU root·channel·lane의 실제 배치 요구로 바꿉니다.",
+      "작업에 쓸 장치와 메모리의 요구량에 맞춰 CPU 루트와 채널, 레인의 배치를 정한다.",
   },
   {
     from: "pcie-topology-peer-path",
     to: "server-platform-lane-memory-topology",
     relation: "extends",
     reason:
-      "GPU·NIC pair 경로를 server 전체의 slot·switch·NUMA topology 선택으로 확장한다.",
+      "GPU와 네트워크 카드 사이의 경로를 바탕으로 서버 전체의 슬롯과 스위치, NUMA 배치를 정한다.",
   },
   {
     from: "server-platform-lane-memory-topology",
     to: "server-serviceability-management-boundary",
     relation: "constrains",
     reason:
-      "장치의 실제 slot과 failure domain이 remote 식별·hot-swap·교체 절차를 제한합니다.",
+      "장치의 실제 슬롯과 함께 장애가 나는 범위에 따라 원격 식별과 핫스왑, 교체 절차가 달라진다.",
   },
   {
     from: "server-serviceability-management-boundary",
     to: "server-platform-release-gate",
     relation: "prerequisite",
     reason:
-      "원격 관리와 교체 receipt를 fault-injection acceptance에서 직접 확인해야 합니다.",
+      "고장을 재현하는 시험에서 원격 관리와 부품 교체가 실제로 이뤄졌는지 기록으로 확인한다.",
   },
   {
     from: "pcie-transaction-bandwidth-latency",
     to: "nvme-device-path-lane-budget",
     relation: "prerequisite",
     reason:
-      "NVMe path의 PCIe generation·width마다 raw와 achieved payload 경계를 계산한다.",
+      "NVMe 장치가 지나는 PCIe의 세대와 연결 폭마다 이론 전송률과 실제 유효 전송량을 계산한다.",
   },
   {
     from: "nvme-protocol-form-factor-separation",
     to: "nvme-device-path-lane-budget",
     relation: "constrains",
     reason:
-      "선택한 transport와 connector/backplane 조합이 실제 lane 경로를 결정합니다.",
+      "전송 방식과 연결 단자, 후면 기판의 조합에 따라 장치가 쓰는 레인의 경로가 정해진다.",
   },
   {
     from: "nvme-device-path-lane-budget",
     to: "nvme-thermal-serviceability-envelope",
     relation: "produces",
     reason:
-      "실제 drive slot과 shared path를 기준으로 airflow·throttle·교체 owner를 배치합니다.",
+      "슬롯과 공유 통로를 기준으로 공기 흐름과 속도 제한을 확인하고 부품 교체를 담당할 사람을 정한다.",
   },
   {
     from: "nvme-thermal-serviceability-envelope",
     to: "nvme-device-release-gate",
     relation: "evaluates",
     reason:
-      "Thermal soak·hot-plug·slot identity 결과가 NVMe BOM 채택 조건이 됩니다.",
+      "장시간 열을 가한 결과와 가동 중 장치 교체, 슬롯 식별 여부를 보고 NVMe 부품 구성을 정한다.",
   },
   {
     from: "bit-byte",
     to: "storage-command-transport-topology-contract",
     relation: "prerequisite",
     reason:
-      "Link bit rate와 application payload bytes를 구분해 SATA·SAS·NVMe 경로를 비교한다.",
+      "연결의 비트 전송률과 프로그램의 유효 데이터량을 구별해 SATA와 SAS, NVMe 경로를 비교한다.",
   },
   {
     from: "storage-command-transport-topology-contract",
     to: "storage-endurance-capacity-reserve",
     relation: "constrains",
     reason:
-      "선택한 device·queue 경계에서 host write와 usable capacity를 같은 단위로 셉니다.",
+      "측정할 장치와 대기열 구간을 정한 뒤 컴퓨터가 쓴 양과 장치의 사용 가능 용량을 같은 단위로 센다.",
   },
   {
     from: "storage-endurance-capacity-reserve",
     to: "storage-failure-domain-workload-placement",
     relation: "prerequisite",
     reason:
-      "Tier별 write budget과 usable reserve가 scratch·metadata·durable data 배치를 제한합니다.",
+      "저장소마다 쓸 수 있는 양과 남겨 둘 여유 공간에 따라 임시 자료와 메타데이터, 장기 보관 자료의 배치가 달라진다.",
   },
   {
     from: "nvme-device-release-gate",
     to: "storage-tier-release-gate",
     relation: "extends",
     reason:
-      "NVMe 단일 device acceptance를 SATA·SAS·NVMe tier·rebuild·integrity gate로 확장합니다.",
+      "단일 NVMe 장치를 검수하는 방법을 SATA와 SAS, NVMe의 역할별 배치와 재구축, 데이터 무결성 시험으로 확장한다.",
   },
   {
     from: "storage-failure-domain-workload-placement",
     to: "storage-tier-release-gate",
     relation: "evaluates",
     reason:
-      "Failure-domain 배치가 power loss·media error·rebuild 뒤 데이터 oracle을 만족하는지 검사합니다.",
+      "장애가 한 번에 미치는 범위를 나눠 놓은 뒤 전원 상실과 매체 오류, 재구축 이후 데이터가 예상과 일치하는지 확인한다.",
   },
   {
     from: "server-workload-resource-envelope",
     to: "server-input-power-heat-balance",
     relation: "produces",
     reason:
-      "고정 workload trace의 wall power가 rack의 시간별 heat-load 입력을 만든다.",
+      "같은 작업을 재생하면서 콘센트에서 잰 소비 전력으로 시간대별 랙의 열 부하를 계산한다.",
   },
   {
     from: "server-input-power-heat-balance",
@@ -85526,7 +85526,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "multi-gpu-vram-strategies",
     relation: "prerequisite",
     reason:
-      "capacity와 fabric topology를 견주는 일반 적합성 검사가 있어야 이 글의 2-way 분배·offload 선택을 적용할 수 있다.",
+      "용량과 통신망 구조가 적합한지 먼저 확인해야 두 장에 나누거나 작업 일부를 다른 장치에 맡기는 선택을 할 수 있다.",
   },
   {
     from: "tensor-parallel-linear-sharding",
@@ -86364,112 +86364,112 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     reason:
       "프레임 수가 activation 항에 그대로 곱해져 영상에서는 지배 구간이 더 빨리 바뀐다.",
   },
-  { from: "accelerator-comparison-axes", to: "capacity-bandwidth-role-split", relation: "produces", reason: "배치 가능한 후보의 첫 실행 관문은 weight·KV·workspace가 usable HBM에 들어가는지입니다." },
-  { from: "gddr-density-capacity-bandwidth-split", to: "capacity-bandwidth-role-split", relation: "prerequisite", reason: "용량과 대역폭을 분리하는 기본 원리가 데이터센터 HBM에서도 같은 판단을 만든다." },
-  { from: "capacity-bandwidth-role-split", to: "interconnect-topology-philosophy", relation: "produces", reason: "한 장에 담기지 않을 때 모델 조각 사이 collective가 요청 경로에 들어옵니다." },
+  { from: "accelerator-comparison-axes", to: "capacity-bandwidth-role-split", relation: "produces", reason: "설치할 수 있는 후보에서 가중치와 KV 캐시, 작업 공간이 실제로 쓸 수 있는 HBM에 들어가는지 먼저 확인한다." },
+  { from: "gddr-density-capacity-bandwidth-split", to: "capacity-bandwidth-role-split", relation: "prerequisite", reason: "데이터센터의 HBM에서도 용량과 대역폭을 따로 확인한다." },
+  { from: "capacity-bandwidth-role-split", to: "interconnect-topology-philosophy", relation: "produces", reason: "한 장에 담을 수 없으면 모델을 나눠 맡긴 장치 사이의 집단 통신이 요청 경로에 추가된다." },
   {
     from: "nvlink-device-fabric-boundary",
     to: "interconnect-topology-philosophy",
     relation: "prerequisite",
     reason:
-      "전용 링크와 fabric의 정의를 알아야 스위치·메시·이더넷 세 방식을 같은 축에서 비교할 수 있다.",
+      "전용 연결과 여러 장치를 잇는 통신망을 구분해야 스위치와 메시, 이더넷을 같은 기준으로 비교할 수 있다.",
   },
   {
     from: "pcie-transaction-bandwidth-latency",
     to: "interconnect-topology-philosophy",
     relation: "prerequisite",
     reason:
-      "표준 버스의 대역폭 공식이 있어야 전용 링크가 무엇을 더 주는지 계산된다.",
+      "표준 버스의 대역폭을 계산해야 전용 연결이 추가로 제공하는 대역폭을 알 수 있다.",
   },
-  { from: "interconnect-topology-philosophy", to: "scale-up-scale-out-boundary", relation: "produces", reason: "병렬화 방식의 통신 빈도와 topology를 맞추면 한 요청이 넘을 경계가 드러납니다." },
-  { from: "moe-vs-dense-interconnect-sensitivity", to: "interconnect-topology-philosophy", relation: "evaluates", reason: "MoE의 all-to-all 쏠림은 topology와 collective tail의 차이를 드러내는 시험이다." },
+  { from: "interconnect-topology-philosophy", to: "scale-up-scale-out-boundary", relation: "produces", reason: "병렬 처리에 필요한 통신 빈도와 장치 배치를 맞춰 보면 한 요청이 어느 경계를 넘는지 드러난다." },
+  { from: "moe-vs-dense-interconnect-sensitivity", to: "interconnect-topology-philosophy", relation: "evaluates", reason: "전문가 혼합 모델에서 전체 교환 중 토큰이 한쪽에 몰리는 예로 연결 구조에 따라 오래 걸리는 통신의 차이를 볼 수 있다." },
   {
     from: "interconnect-topology-philosophy",
     to: "module-form-factor-consequences",
     relation: "constrains",
     reason:
-      "전용 링크는 베이스보드 위에서 배선되므로 링크 선택이 폼팩터를 사실상 결정합니다.",
+      "전용 연결은 기판 위에서 배선하므로 연결 방식이 장착 형태를 사실상 정한다.",
   },
   {
     from: "module-form-factor-consequences",
     to: "accelerator-comparison-axes",
     relation: "constrains",
     reason:
-      "폼팩터가 요구하는 전력·냉각을 현장이 감당하지 못하면 앞 축의 우위가 실현되지 않습니다.",
+      "장착 형태에 필요한 전력과 냉각을 현장에서 감당할 수 없으면 성능상 이점도 살릴 수 없다.",
   },
-  { from: "accelerator-software-portability-cost", to: "accelerator-comparison-axes", relation: "constrains", reason: "정확도·필수 기능과 가속 경로가 같지 않으면 처리량 숫자를 같은 비교로 볼 수 없습니다." },
-  { from: "dated-spec-snapshot-discipline", to: "accelerator-comparison-axes", relation: "evaluates", reason: "공식 수치는 기준일의 후보 축소 자료이고 최종 채택은 동일 workload의 실행 evidence가 맡습니다." },
+  { from: "accelerator-software-portability-cost", to: "accelerator-comparison-axes", relation: "constrains", reason: "정확도와 필수 기능, 가속 경로가 같아야 처리량을 같은 조건에서 비교할 수 있다." },
+  { from: "dated-spec-snapshot-discipline", to: "accelerator-comparison-axes", relation: "evaluates", reason: "공식 수치는 기준일의 후보를 좁히는 데 쓰고, 최종 선택에는 같은 작업을 실행한 결과를 쓴다." },
   {
     from: "ai-server-cpu-role",
     to: "pcie-lane-budget",
     relation: "produces",
-    reason: "CPU가 통로를 제공한다는 역할 규정이 레인을 예산으로 다루는 계산으로 이어집니다.",
+    reason: "CPU가 장치에 제공하는 통로의 수를 레인 단위로 센다.",
   },
   {
     from: "pcie-transaction-bandwidth-latency",
     to: "pcie-lane-budget",
     relation: "prerequisite",
-    reason: "레인당 대역폭 공식이 있어야 폭을 줄이는 선택의 대가를 계산할 수 있다.",
+    reason: "레인당 대역폭으로 연결 폭을 줄일 때 잃는 대역폭을 계산할 수 있다.",
   },
   {
     from: "pcie-lane-budget",
     to: "lane-sharing-concurrency-cost",
     relation: "produces",
-    reason: "예산을 넘겼을 때 나눠 쓰는 선택지가 생기고 그 비용이 동시성으로 나타납니다.",
+    reason: "레인이 모자라면 통로를 나눠 쓸 수 있다. 여러 장치의 전송이 겹칠 때 성능이 떨어질 수 있다.",
   },
   {
     from: "pcie-topology-peer-path",
     to: "lane-sharing-concurrency-cost",
     relation: "prerequisite",
-    reason: "경로에 따라 달성 대역폭이 달라진다는 사실이 스위치 아래 배치를 판단하는 근거다.",
+    reason: "경로별 실측 대역폭을 근거로 스위치 아래 장치 배치를 정한다.",
   },
   {
     from: "nvme-device-path-lane-budget",
     to: "pcie-lane-budget",
     relation: "extends",
-    reason: "저장장치 경로의 레인 계산을 시스템 전체 장치로 확장한 것이 이 예산입니다.",
+    reason: "저장 장치에 필요한 레인 수를 계산한 뒤 같은 방법을 모든 장치에 적용한다.",
   },
   {
     from: "ddr-channel-bandwidth-latency",
     to: "memory-channel-supply-ceiling",
     relation: "prerequisite",
-    reason: "채널당 대역폭 계산이 있어야 채널 수가 공급 상한을 정한다는 결론이 성립합니다.",
+    reason: "채널당 대역폭에 채널 수를 곱하면 메모리에서 데이터를 보내는 속도의 상한이 나온다.",
   },
   {
     from: "dimm-electrical-load",
     to: "memory-channel-supply-ceiling",
     relation: "constrains",
-    reason: "채널당 모듈을 늘릴 때 속도 등급이 내려가는 이유가 전기적 부하에서 나옵니다.",
+    reason: "채널당 모듈 수를 늘리면 전기적 부하 때문에 속도 등급이 내려갈 수 있다.",
   },
   {
     from: "performance-density-core-split",
     to: "ai-server-cpu-role",
     relation: "constrains",
-    reason: "CPU가 맡는 일이 대체로 병렬화되므로 어떤 코어 성격이 유리한지가 역할에서 정해집니다.",
+    reason: "CPU가 맡는 일을 얼마나 나눠 처리할 수 있는지에 따라 유리한 코어가 달라진다.",
   },
   {
     from: "accelerator-numa-locality",
     to: "memory-channel-supply-ceiling",
     relation: "constrains",
-    reason: "반대쪽 소켓의 메모리를 쓰면 채널로 계산한 공급 상한을 실제로 달성하지 못합니다.",
+    reason: "반대편 소켓의 메모리를 쓰면 채널 수로 구한 이론 대역폭에 미치지 못할 수 있다.",
   },
   {
     from: "cpu-platform-tier-boundary",
     to: "pcie-lane-budget",
     relation: "constrains",
-    reason: "계열마다 소켓당 레인 수가 다르므로 예산 부등식의 오른쪽 값이 계열 선택으로 정해집니다.",
+    reason: "제품군을 고르면 부등식 오른쪽에 쓰는 소켓당 레인 수가 정해진다.",
   },
   {
     from: "module-form-factor-consequences",
     to: "pcie-lane-budget",
     relation: "prerequisite",
-    reason: "가속기를 카드로 붙일지 모듈로 붙일지가 레인 요구의 크기를 먼저 정합니다.",
+    reason: "가속기를 카드로 연결할지 모듈로 연결할지에 따라 필요한 레인 수가 달라진다.",
   },
   {
     from: "ecc-protection-boundary",
     to: "cpu-platform-tier-boundary",
     relation: "prerequisite",
-    reason: "오류 정정 지원 여부가 계열을 가르는 플랫폼 기능 중 하나입니다.",
+    reason: "제품군을 구별하는 기능 중 하나가 메모리 오류 정정 지원이다.",
   },
   {
     from: "card-cooling-type-boundary",
@@ -86481,7 +86481,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "module-form-factor-consequences",
     to: "card-cooling-type-boundary",
     relation: "prerequisite",
-    reason: "폼팩터가 전력 상한을 정하고 그 전력이 감당 가능한 냉각 방식을 좁힌다.",
+    reason: "장착 형태가 전력의 상한을 정하고, 그 전력을 감당할 수 있는 냉각 방식으로 후보가 좁혀진다.",
   },
   {
     from: "nameplate-versus-sustained-power",
@@ -96029,7 +96029,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "storage-io-completion-path",
     relation: "extends",
     reason:
-      "일반 storage tier의 device·integrity 검증에서 application-visible·durable 완료까지 추적 범위를 넓힌다.",
+      "장치와 데이터의 무결성 검사에서 출발해 프로그램이 완료 응답을 받은 시점과 장애 뒤에도 데이터가 남는 시점을 추적한다.",
   },
   {
     from: "storage-io-completion-path",
@@ -97172,9 +97172,9 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "conviction-threshold", to: "burden-of-proof", relation: "contrasts", reason: "결정이론의 숫자 문턱은 실제 법의 무죄 추정·증명 책임·합리적 의심 기준을 설명하는 직관일 뿐 그 규칙을 산출하지 않는다." },
   { from: "burden-of-proof", to: "evidence-exclusion", relation: "constrains", reason: "국가가 높은 증명 기준을 넘으려 해도 적법 절차를 위반한 자료를 무조건 사용할 수 있는 것은 아니다." },
   { from: "evidence-independence", to: "burden-of-proof", relation: "constrains", reason: "중복된 자료를 여러 독립 증거로 부풀리면 합리적 의심 없는 증명 판단의 근거가 왜곡된다." },
-  { from: "accelerator-deployment-boundary", to: "accelerator-comparison-axes", relation: "prerequisite", reason: "실제로 확보할 수 없는 system·service는 메모리와 성능 비교에 들어갈 수 없습니다." },
-  { from: "nvlink-device-fabric-boundary", to: "scale-up-scale-out-boundary", relation: "prerequisite", reason: "장치 link와 여러 장을 잇는 fabric의 차이를 알아야 촘촘한 domain의 범위를 읽을 수 있다." },
-  { from: "module-form-factor-consequences", to: "accelerator-deployment-boundary", relation: "constrains", reason: "전력·냉각·OEM BOM과 site 준비 조건이 자체 랙에서 실제 조달할 수 있는 후보를 좁힙니다." },
+  { from: "accelerator-deployment-boundary", to: "accelerator-comparison-axes", relation: "prerequisite", reason: "실제로 확보할 수 없는 시스템과 서비스는 메모리와 성능을 비교하기 전에 뺀다." },
+  { from: "nvlink-device-fabric-boundary", to: "scale-up-scale-out-boundary", relation: "prerequisite", reason: "장치를 잇는 선과 여러 장치를 잇는 통신망의 차이를 알아야 내부 연결 범위를 읽을 수 있다." },
+  { from: "module-form-factor-consequences", to: "accelerator-deployment-boundary", relation: "constrains", reason: "전력과 냉각, 제조사 부품표와 시설 준비 조건에 따라 자체 랙에 들일 수 있는 후보가 좁혀진다." },
   { from: "b300-port-split-identity", to: "switchless-fullmesh-port-budget", relation: "produces", reason: "실제 사용 가능한 물리 OSFP 수가 full-mesh 규모의 상한을 만든다." },
   { from: "roce-v2-gid-routing", to: "peer-aware-gid-selection", relation: "prerequisite", reason: "Netdev IP와 GID index가 QP source path를 정하는 원리를 다시 쓴다." },
   { from: "point-to-point-subnet-manifest", to: "peer-aware-gid-selection", relation: "produces", reason: "고유 /30이 remote peer와 같은 local GID를 식별한다." },
@@ -97205,7 +97205,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "max-concurrent-agents-under-slo", to: "slo-capex-breakeven-inversion", relation: "prerequisite", reason: "최대 동시 수에서 잰 총 출력 속도가 손익분기 계산의 분모로 들어간다." },
   { from: "utilization-breakeven", to: "slo-capex-breakeven-inversion", relation: "extends", reason: "가동률로 고정비 단가를 나누는 손익분기 틀에 처리량 분모와 API 혼합 단가를 더해 구입비 상한을 역산한다." },
   { from: "pcie-topology-peer-path", to: "pcie-only-moe-node-topology", relation: "prerequisite", reason: "카드 사이 peer 경로가 스위치·소켓·호스트 중 어디를 지나는지 알아야 8장 노드 배치를 고를 수 있다." },
-  { from: "accelerator-numa-locality", to: "pcie-only-moe-node-topology", relation: "constrains", reason: "카드와 NIC가 어느 소켓 아래 있는지가 소켓 경유 길과 GPUDirect RDMA 경로를 함께 정한다." },
+  { from: "accelerator-numa-locality", to: "pcie-only-moe-node-topology", relation: "constrains", reason: "GPU 카드와 NIC가 어느 소켓에 연결됐는지에 따라 소켓 사이를 거치는 경로와 GPUDirect RDMA 경로가 달라진다." },
   { from: "tp-allreduce-per-layer", to: "tp-sync-latency-budget", relation: "prerequisite", reason: "층마다 all-reduce가 두 번 일어난다는 사실이 토큰당 122번이라는 횟수의 출발점이다." },
   { from: "tp-sync-latency-budget", to: "decode-memory-bound-regime", relation: "contrasts", reason: "PCIe 노드의 단일 스트림은 가중치 읽기 1.25ms보다 동기화 왕복이 시간을 더 많이 차지해 메모리 바운드 설명과 갈린다." },
   { from: "pcie-only-moe-node-topology", to: "tp-sync-latency-budget", relation: "constrains", reason: "배치가 정한 길의 길이가 동기화 한 번의 왕복 지연을 정하므로 단일 스트림 속도를 제약한다." },
@@ -98774,7 +98774,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "qubit-five-metrics", to: "qubit-platform-tradeoffs", relation: "enables", reason: "지표 다섯으로 읽어야 여섯 방식의 강점과 병목이 같은 기준에서 보입니다." },
   { from: "qubit-platform-tradeoffs", to: "fast-slow-clock-split", relation: "extends", reason: "방식마다 다른 한 주기를 두 부류로 묶으면 계산 시간과 위협의 모양이 갈립니다." },
   { from: "qubit-five-metrics", to: "qubit-count-headline-questions", relation: "enables", reason: "다섯 지표가 기사에서 되물을 질문의 목록이 됩니다." },
-  { from: "ecc-syndrome-secded", to: "qec-repetition-parity-syndrome", relation: "contrasts", reason: "고전 해밍 신드롬은 비트를 직접 읽어 위치를 찾지만 양자는 값을 읽지 않고 패리티만 재서 위치를 찾습니다." },
+  { from: "ecc-syndrome-secded", to: "qec-repetition-parity-syndrome", relation: "contrasts", reason: "고전적인 해밍 부호는 비트를 읽고 신드롬으로 오류 위치를 찾는다. 양자 오류 정정에서는 데이터 값을 직접 읽지 않고 패리티를 측정해 위치를 찾는다." },
   { from: "quantum-amplitude-measurement", to: "qec-repetition-parity-syndrome", relation: "prerequisite", reason: "측정이 상태를 깨는 규칙을 알아야 값 대신 패리티를 재는 이유를 이해합니다." },
   { from: "qec-repetition-parity-syndrome", to: "qec-bit-phase-two-error-types", relation: "constrains", reason: "비트 패리티만으로는 위상 뒤집힘을 못 보는 한계가 두 종류의 검사를 요구합니다." },
   { from: "qec-bit-phase-two-error-types", to: "surface-code-lattice-checks", relation: "enables", reason: "두 종류의 검사를 평면에 깔아 이웃 게이트만으로 구현한 것이 표면 부호입니다." },

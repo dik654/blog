@@ -25,12 +25,12 @@ const x = (value: number) => LEFT + (value / MAX) * SPAN;
 export default function HammingBoundViz() {
   return (
     <VizFrame
-      eyebrow="check bit 수"
-      title="64 data bit에는 check bit 7개가 처음으로 충분합니다"
-      description="syndrome은 check bit를 다시 계산해 얻는 r-bit 결과로, 오류가 없는지 또는 어느 bit가 뒤집혔는지를 가리키는 번호입니다. 위 막대는 r개 check bit가 만드는 번호 가짓수 2ʳ, 아래 막대는 가리켜야 할 경우의 수 m + r + 1(m은 data bit 수 64, 1은 오류 없음)입니다."
-      note="r=5·6은 같은 식에 m=64를 넣어 계산한 비교값입니다. 단일 오류 위치를 가리키는 최소 bound입니다. SECDED는 보통 여기에 전체 parity bit를 더해 2-bit 검출을 확장하며, 실제 codeword·chipkill 구성은 platform 문서를 따릅니다."
+      eyebrow="검사 비트 수"
+      title="64비트에서 한 비트의 오류를 찾으려면 검사 비트 7개가 필요하다"
+      description="검사 비트를 다시 계산해 얻은 r비트 값인 신드롬은 오류가 없는 상태나 오류가 난 위치를 가리킨다. 위 막대는 구별할 수 있는 2ʳ가지 상태다. 아래 막대는 구별해야 하는 m + r + 1가지 경우다. 데이터 m은 64비트이고 1은 오류가 없는 경우다."
+      note="r이 5와 6일 때도 m=64로 계산했다. 이 식은 한 비트의 오류 위치를 찾기 위한 최소 조건이다. SECDED는 보통 전체 패리티 비트를 더해 두 비트의 오류까지 검출한다. 부호어와 칩 단위 정정 방식은 장비마다 다르다."
     >
-      <svg viewBox={`0 0 ${W} ${TOP + ROWS.length * ROW_H + 8}`} className="mx-auto h-auto w-full max-w-[560px]" role="img" aria-label="m=64에서 r=5, 6은 syndrome 가짓수가 부족하고 r=7에서 128이 72 이상이 되는 비교">
+      <svg viewBox={`0 0 ${W} ${TOP + ROWS.length * ROW_H + 8}`} className="mx-auto h-auto w-full max-w-[560px]" role="img" aria-label="m=64에서 r=5, 6은 신드롬 가짓수가 부족하고 r=7에서 128이 72 이상이 되는 비교">
         {ROWS.map((row, index) => {
           const y = TOP + index * ROW_H;
           const ok = row.states >= row.needed;

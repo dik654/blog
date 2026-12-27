@@ -1,3 +1,5 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { INCIDENT, PATH, NUMBER, WHY, NAMES, MECHANISM, LAB } from "./ai-accelerator-vendor-comparison/viz/sectionHeads.shorts";
 import Overview from "./ai-accelerator-vendor-comparison/Overview";
 import MemoryAxis from "./ai-accelerator-vendor-comparison/MemoryAxis";
 import LinkAxis from "./ai-accelerator-vendor-comparison/LinkAxis";
@@ -9,18 +11,25 @@ import {
   acceleratorVendorTeachCase,
 } from "./ai-accelerator-vendor-comparison/teachData";
 import HardwareFieldLab from "./HardwareFieldLab";
-import HardwareTeachOpening, { HardwareTeachMechanism } from "./HardwareTeachOpening";
+import HardwareTeachOpening from "./HardwareTeachOpening";
+import HardwareTeachMechanism from "./HardwareTeachMechanism";
 
 /**
- * 가속기 비교는 같은 요청이 다섯 관문을 통과하는 순서로 합니다
+ * 같은 요청으로 다섯 가지 조건을 확인해 가속기를 비교한다.
  *
  * 스펙 스냅샷은 2026-11-02 기준 각 벤더 공식 문서에서 가져왔다.
  */
 export default function AiAcceleratorVendorComparisonArticle() {
   return (
     <div className="space-y-16">
-      <HardwareTeachOpening data={acceleratorVendorTeachCase} />
-      <HardwareTeachMechanism data={acceleratorVendorTeachCase}>
+      <HardwareTeachOpening data={acceleratorVendorTeachCase}
+        incidentVisual={<ShortExplainer spec={INCIDENT} />}
+        pathVisual={<ShortExplainer spec={PATH} />}
+        numbersVisual={<ShortExplainer spec={NUMBER} />}
+        whyVisual={<ShortExplainer spec={WHY} />}
+        namesVisual={<ShortExplainer spec={NAMES} />}
+      />
+      <HardwareTeachMechanism data={acceleratorVendorTeachCase} visual={<ShortExplainer spec={MECHANISM} />}>
         <Overview />
         <MemoryAxis />
         <LinkAxis />
@@ -28,7 +37,7 @@ export default function AiAcceleratorVendorComparisonArticle() {
         <SoftwareAxis />
         <SnapshotGate />
       </HardwareTeachMechanism>
-      <HardwareFieldLab data={acceleratorVendorFieldLab} />
+      <HardwareFieldLab data={acceleratorVendorFieldLab} visual={<ShortExplainer spec={LAB} />} />
     </div>
   );
 }

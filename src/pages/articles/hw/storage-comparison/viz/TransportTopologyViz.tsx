@@ -7,18 +7,18 @@ import SceneShell from "./SceneShell";
 const SCENES = [
   {
     label: "SATA",
-    summary: "ATA command · host와 drive 1:1",
-    note: "SATA는 ATA command를 SATA link로 보냅니다. 선 하나가 host port와 drive 하나를 잇는 point-to-point 모양입니다. NCQ(native command queuing)는 여러 명령을 대기시킵니다. 칸 수는 예시입니다.",
+    summary: "ATA 명령과 일대일 연결",
+    note: "SATA는 ATA 명령을 SATA 통로로 보낸다. 선 하나가 컴퓨터 포트 하나와 드라이브 한 대를 잇는다. NCQ는 명령을 여러 개 대기시킨다. 대기열의 칸 수는 예시다.",
   },
   {
     label: "SAS",
-    summary: "SCSI command · expander·dual-port",
-    note: "SAS는 SCSI command를 씁니다. expander는 한 연결을 여러 drive로 가르고, dual-port는 drive 하나에 길 두 개가 닿게 합니다. SAS는 이를 제공할 수 있지만 이름만으로 보장되지는 않습니다.",
+    summary: "SCSI 명령과 확장기, 이중 포트",
+    note: "SAS는 SCSI 명령을 쓴다. 확장기는 연결 하나를 여러 드라이브로 나눈다. 이중 포트는 드라이브 하나에 두 경로로 접근할 수 있게 한다. 두 기능을 지원하는지는 실제 장비에서 확인한다.",
   },
   {
     label: "NVMe",
-    summary: "queue 중심 · PCIe 또는 fabric",
-    note: "NVMe는 queue 중심 protocol이며 PCIe에 직접 붙거나 fabric transport로 network 너머에 닿습니다. PCIe에서는 submission·completion queue가 host 메모리에 있고, host가 doorbell register에 써서 알리면 drive가 명령을 가져갑니다(controller 메모리에 queue를 두는 선택지도 있습니다). 칸 수는 예시입니다. 오른쪽 장치가 모두 SSD여도 이 차이는 그대로입니다.",
+    summary: "대기열과 PCIe 또는 네트워크 연결",
+    note: "NVMe는 대기열을 쓴다. PCIe로 직접 연결하거나 네트워크 너머의 장치에 연결할 수 있다. PCIe에서 보통 제출과 완료 대기열은 컴퓨터의 메모리에 있다. 컴퓨터가 알림용 레지스터에 값을 쓰면 장치가 명령을 가져간다. 제어기 메모리에 대기열을 두는 방식도 있다. 칸 수는 예시다. 오른쪽 장치가 모두 SSD여도 이 차이는 남는다.",
   },
 ] as const;
 
@@ -53,13 +53,13 @@ function Queue({ x, y, slots }: { x: number; y: number; slots: number }) {
 function Sata() {
   return (
     <g>
-      <Box x={12} y={76} w={84} h={44} label="host" sub="SATA port" />
+      <Box x={12} y={76} w={84} h={44} label="컴퓨터" sub="SATA 포트" />
       <line x1={96} y1={98} x2={262} y2={98} stroke={BLUE} strokeWidth={1.25} />
-      <text x={179} y={90} textAnchor="middle" fontSize={10.5} fill="currentColor">ATA command</text>
-      <text x={179} y={114} textAnchor="middle" fontSize={10} fill={SLATE}>SATA link 1개 (point-to-point)</text>
-      <Box x={262} y={76} w={86} h={44} label="drive" sub="1대" stroke={BLUE} />
+      <text x={179} y={90} textAnchor="middle" fontSize={10.5} fill="currentColor">ATA 명령</text>
+      <text x={179} y={114} textAnchor="middle" fontSize={10} fill={SLATE}>SATA 일대일 연결</text>
+      <Box x={262} y={76} w={86} h={44} label="드라이브" sub="1대" stroke={BLUE} />
       <Queue x={262} y={130} slots={4} />
-      <text x={262} y={160} fontSize={10} fill={AMBER}>NCQ: 명령 여러 개 대기</text>
+      <text x={246} y={160} fontSize={10} fill={AMBER}>NCQ로 여러 명령 대기</text>
     </g>
   );
 }
@@ -68,22 +68,22 @@ function Sas() {
   const drives = [22, 82, 142];
   return (
     <g>
-      <Box x={8} y={30} w={70} h={36} label="host port A" />
-      <Box x={8} y={128} w={70} h={36} label="host port B" />
-      <Box x={112} y={30} w={74} h={36} label="expander" />
-      <Box x={112} y={128} w={74} h={36} label="expander" />
+      <Box x={8} y={30} w={70} h={36} label="포트 A" />
+      <Box x={8} y={128} w={70} h={36} label="포트 B" />
+      <Box x={112} y={30} w={74} h={36} label="확장기" />
+      <Box x={112} y={128} w={74} h={36} label="확장기" />
       <line x1={78} y1={48} x2={112} y2={48} stroke={BLUE} strokeWidth={1.25} />
       <line x1={78} y1={146} x2={112} y2={146} stroke={AMBER} strokeWidth={1.25} />
       {drives.map((y) => (
         <g key={y}>
           <line x1={186} y1={48} x2={262} y2={y + 12} stroke={BLUE} strokeWidth={1} />
           <line x1={186} y1={146} x2={262} y2={y + 24} stroke={AMBER} strokeWidth={1} strokeDasharray="4 3" />
-          <Box x={262} y={y} w={86} h={36} label="drive" sub="port 2개" />
+          <Box x={262} y={y} w={86} h={36} label="드라이브" sub="포트 2개" />
         </g>
       ))}
-      <text x={149} y={94} textAnchor="middle" fontSize={10} fill={SLATE}>한 연결 → 여러 drive</text>
-      <text x={149} y={108} textAnchor="middle" fontSize={10} fill={SLATE}>drive마다 길 두 개</text>
-      <text x={8} y={192} fontSize={10} fill={SLATE}>SCSI command · 구성 예시 (가정)</text>
+      <text x={149} y={94} textAnchor="middle" fontSize={10} fill={SLATE}>한 연결 → 여러 장치</text>
+      <text x={149} y={108} textAnchor="middle" fontSize={10} fill={SLATE}>장치당 통로 두 개</text>
+      <text x={8} y={192} fontSize={10} fill={SLATE}>SCSI 명령 · 이중 포트 구성 예시</text>
     </g>
   );
 }
@@ -92,7 +92,7 @@ function Nvme() {
   return (
     <g>
       <rect x={12} y={14} width={100} height={110} rx={6} fill="none" stroke={LINE} strokeWidth={1} />
-      <text x={62} y={30} textAnchor="middle" fontSize={10.5} fontWeight={600} fill="currentColor">host</text>
+      <text x={62} y={30} textAnchor="middle" fontSize={10.5} fontWeight={600} fill="currentColor">컴퓨터</text>
       <text x={62} y={43} textAnchor="middle" fontSize={9.5} fill={SLATE}>메모리</text>
       <g>
         {[0, 1, 2].map((r) => (
@@ -103,14 +103,14 @@ function Nvme() {
       </g>
       <line x1={112} y1={62} x2={262} y2={62} stroke={BLUE} strokeWidth={1.25} />
       <text x={187} y={54} textAnchor="middle" fontSize={10.5} fill="currentColor">PCIe에 직접</text>
-      <text x={187} y={78} textAnchor="middle" fontSize={9.5} fill={SLATE}>doorbell → drive가 가져감</text>
-      <Box x={262} y={40} w={86} h={44} label="NVMe drive" sub="NVM subsystem" stroke={BLUE} />
+      <text x={187} y={78} textAnchor="middle" fontSize={9.5} fill={SLATE}>알림 → 명령 가져오기</text>
+      <Box x={262} y={40} w={86} h={44} label="NVMe 장치" sub="비휘발성 저장소" stroke={BLUE} />
       <path d="M54 124 V164 H130" fill="none" stroke={BLUE} strokeWidth={1} strokeDasharray="4 3" />
       <line x1={204} y1={164} x2={262} y2={164} stroke={BLUE} strokeWidth={1} strokeDasharray="4 3" />
       <rect x={130} y={152} width={74} height={24} rx={12} fill="none" stroke={LINE} strokeWidth={1} />
-      <text x={167} y={168} textAnchor="middle" fontSize={10} fill="currentColor">network</text>
-      <text x={100} y={190} fontSize={10} fill={SLATE}>fabric transport</text>
-      <Box x={262} y={146} w={86} h={36} label="NVMe target" sub="원격" dashed />
+      <text x={167} y={168} textAnchor="middle" fontSize={10} fill="currentColor">네트워크</text>
+      <text x={100} y={190} fontSize={10} fill={SLATE}>연결망으로 전송</text>
+      <Box x={262} y={146} w={86} h={36} label="NVMe 장치" sub="원격" dashed />
     </g>
   );
 }
@@ -118,10 +118,10 @@ function Nvme() {
 export default function TransportTopologyViz() {
   return (
     <SceneShell
-      eyebrow="command · transport · 연결 모양"
-      title="SATA, SAS, NVMe는 선이 이어지는 모양부터 다릅니다"
-      description="왼쪽은 명령을 보내는 host, 오른쪽은 저장 장치이며, 선은 명령이 지나는 길입니다. 세 장면을 같은 자리에 두고 넘겨 보며 비교합니다."
-      ariaLabel="SATA의 1대1 link와 NCQ, SAS의 expander와 dual-port, NVMe의 host 메모리 queue와 PCIe 또는 fabric 연결"
+      eyebrow="명령과 전송, 연결 구조"
+      title="SATA와 SAS, NVMe의 연결은 어떻게 다를까?"
+      description="왼쪽 컴퓨터에서 오른쪽 저장 장치까지 명령이 전달되는 경로를 선으로 그렸다. 같은 위치에서 세 가지 연결을 비교한다."
+      ariaLabel="SATA의 일대일 연결과 NCQ, SAS의 확장기와 이중 포트, NVMe의 대기열과 PCIe 또는 네트워크 연결"
       scenes={SCENES}
       render={(active) => (
         <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto h-auto w-full max-w-[560px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>

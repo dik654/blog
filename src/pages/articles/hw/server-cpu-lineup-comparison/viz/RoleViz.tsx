@@ -5,10 +5,10 @@ import VizFrame from "@/components/viz/VizFrame";
 /** 본문 대응: Overview.tsx — 가속기 서버에서 CPU가 맡는 역할 */
 const SCENES = ["데이터 읽기", "전처리", "장치 연결", "그래서 고르는 기준"] as const;
 const NOTES = [
-  "저장장치에서 데이터를 읽어 옵니다. 이 경로가 레인과 저장장치 성능에 묶입니다.",
-  "디코딩과 증강을 수행해 가속기에 넘길 형태로 만듭니다. 메모리 대역폭이 상한입니다.",
-  "가속기·네트워크·저장장치를 잇는 레인을 제공합니다. 레인 수가 붙일 수 있는 장치 수를 정합니다.",
-  "행렬 연산이 아니라 통로가 일이므로 코어 수가 아니라 레인과 채널로 고릅니다.",
+  "CPU가 저장 장치에서 데이터를 읽는다. 속도는 레인 수와 저장 장치 성능에 달렸다.",
+  "데이터를 디코딩하고 증강해 가속기에 넘긴다. 메모리 대역폭에 따라 전처리 속도에 한계가 생긴다.",
+  "가속기와 네트워크 카드, 저장 장치가 쓸 레인을 제공한다. 레인 수가 연결 가능한 장치 수를 제한한다.",
+  "가속기에 데이터를 제때 공급하려면 CPU가 제공하는 레인과 메모리 채널을 살펴야 한다.",
 ] as const;
 
 const IO = "#6366f1";
@@ -22,9 +22,9 @@ export default function RoleViz() {
   return (
     <VizFrame
       eyebrow="CPU의 역할"
-      title="가속기 서버에서 CPU는 공급 경로입니다"
-      description="세 가지 일이 각각 어떤 하드웨어 값에 묶이는지 봅니다."
-      note="추론 전용 노드와 학습 노드는 CPU 요구가 다르며 그림은 학습 쪽에 가깝습니다."
+      title="CPU는 가속기에 데이터를 공급한다"
+      description="데이터를 읽고 가공한 뒤 보내는 세 단계에서 무엇이 속도를 정하는지 살핀다."
+      note="그림은 학습용 서버의 예다. 추론 전용 서버는 CPU에 요구하는 작업량이 다르다."
     >
       <div
         id={scenes.playbackId}
@@ -36,7 +36,7 @@ export default function RoleViz() {
         className="flex h-[min(30rem,calc(100svh-15rem))] min-h-[23rem] min-w-0 flex-col overflow-y-auto outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >
         <div className="flex min-h-0 flex-1 flex-col justify-center">
-          <p className="text-[11px] font-black text-primary">Scene · {String(step + 1).padStart(2, "0")}</p>
+          <p className="text-[11px] font-black text-primary">장면 · {String(step + 1).padStart(2, "0")}</p>
           <h4 className="mt-2 text-base font-bold">{SCENES[step]}</h4>
           <svg viewBox="0 0 480 200" className="mt-4 w-full max-w-2xl">
             {[

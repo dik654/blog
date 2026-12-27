@@ -5,10 +5,10 @@ import VizFrame from "@/components/viz/VizFrame";
 /** 본문 대응: LaneBudget.tsx — 레인 예산과 나눠 쓰기 */
 const SCENES = ["가속기만", "NIC·NVMe 추가", "예산 초과", "스위치로 나누기"] as const;
 const NOTES = [
-  "가속기 여덟 장이 각 16레인이면 128레인입니다. 단일 소켓 예산을 거의 다 씁니다.",
-  "고속 네트워크 카드와 저장장치를 더하면 요구가 더 늘어납니다.",
-  "단일 소켓 예산을 넘습니다. 소켓을 늘리거나 나눠 쓰거나 폭을 줄여야 합니다.",
-  "스위치 아래 묶으면 들어가지만 동시에 쓰면 상위 링크를 나눠 갖습니다.",
+  "가속기 여덟 장에 각각 16레인을 배정하면 총 128레인이다. 이 예에서는 소켓 하나의 레인을 모두 쓴다.",
+  "고속 네트워크 카드 두 장과 저장 장치 네 개를 더하면 48레인이 더 필요하다.",
+  "176레인이 필요해 128레인으로는 부족하다. 소켓 추가와 레인 공유, 연결 폭 축소를 검토한다.",
+  "스위치로 네 장을 묶으면 연결할 수 있다. 네 장이 함께 전송하면 상위 통로를 나눠 쓴다.",
 ] as const;
 
 const GPU = "#6366f1";
@@ -27,9 +27,9 @@ export default function LaneViz() {
   return (
     <VizFrame
       eyebrow="레인 예산"
-      title="장치를 더할수록 예산은 빠르게 찹니다"
-      description="가속기 8장 구성에 네트워크와 저장장치를 더해 봅니다."
-      note="장치별 레인 수와 소켓당 예산은 제품마다 다르며 여기서는 흔한 값을 씁니다."
+      title="GPU 여덟 장을 연결하면 128레인을 다 쓴다"
+      description="여기에 네트워크 카드와 저장 장치를 추가한다."
+      note="장치당 레인 수와 소켓당 레인 수는 제품마다 다르다. 그림은 한 가지 예다."
     >
       <div
         id={scenes.playbackId}
@@ -41,7 +41,7 @@ export default function LaneViz() {
         className="flex h-[min(30rem,calc(100svh-15rem))] min-h-[23rem] min-w-0 flex-col overflow-y-auto outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >
         <div className="flex min-h-0 flex-1 flex-col justify-center">
-          <p className="text-[11px] font-black text-primary">Scene · {String(step + 1).padStart(2, "0")}</p>
+          <p className="text-[11px] font-black text-primary">장면 · {String(step + 1).padStart(2, "0")}</p>
           <h4 className="mt-2 text-base font-bold">{SCENES[step]}</h4>
           <svg viewBox="0 0 480 200" className="mt-4 w-full max-w-2xl">
             <text x={24} y={34} fontSize={9} fontWeight={700} fill={MUTED}>
@@ -79,7 +79,7 @@ export default function LaneViz() {
                   스위치 아래 4장을 묶어 16레인 공유
                 </text>
                 <text x={230} y={176} textAnchor="middle" fontSize={8} fill={OKC}>
-                  동시에 쓰면 각자 4레인 분량으로 떨어집니다
+                  네 장이 균등하게 나눠 쓰면 장당 4레인 분량이다
                 </text>
               </g>
             )}

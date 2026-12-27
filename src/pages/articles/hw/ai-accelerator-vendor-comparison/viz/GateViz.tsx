@@ -2,24 +2,24 @@ import StepViz from "@/components/ui/step-viz";
 
 const STEPS = [
   {
-    label: "제품 목록을 자체 랙 기본 용량과 cloud burst 역할로 먼저 나눕니다",
-    body: "B300·MI455X·Gaudi 3 계열은 실제 OEM·rack 조달을 확인하고, TPU7x·Trn3는 region·quota를 확인합니다. 서로 다른 역할의 후보를 한 구매 순위로 합치지 않습니다.",
+    label: "평소에 쓸 자체 랙과 수요가 늘 때 쓸 클라우드를 나눈다",
+    body: "B300과 MI455X, Gaudi 3는 제조사와 랙 단위의 공급 조건을 확인한다. TPU7x와 Trn3는 지역과 할당량을 본다. 용도가 다른 후보는 각각 비교한다.",
   },
   {
-    label: "한 장 최소 210.4GiB를 기준으로 실행 경로를 나눕니다",
-    body: "B300 288GB와 MI455X 432GB는 한 장 실행 후보로 남지만 runtime 여유를 확인해야 합니다. 128GB·144GB·192GiB 후보는 여러 장 경로로 넘어갑니다.",
+    label: "최소 210.4 GiB가 한 장에 들어가는지 살핀다",
+    body: "B300 288 GB와 MI455X 432 GB는 한 장에 담을 수 있어도 실행 여유를 확인해야 한다. 128 GB와 144 GB, 192 GiB는 여러 장을 쓰는 방법으로 넘어간다.",
   },
   {
-    label: "동일 artifact의 정확도와 필수 기능을 통과시킵니다",
-    body: "Load 성공이 아니라 unsupported operator, CPU fallback, quantization, batching, cache와 관측 기능을 확인합니다. 하나라도 빠지면 성능 비교에서 분리합니다.",
+    label: "같은 모델 파일로 정확도와 필수 기능을 확인한다",
+    body: "모델을 올린 뒤 지원하지 않는 연산과 CPU로 돌아간 작업, 양자화와 배치 처리, 캐시와 관측 기능을 확인한다. 빠진 기능이 있으면 성능을 따로 비교한다.",
   },
   {
-    label: "같은 profile에서 p95 TTFT·TPOT와 처리량을 함께 잽니다",
-    body: "32K·동시 8 요청의 warm·cold를 분리하고 error와 power도 같은 시간축에 기록합니다. Average나 peak tokens/s만으로 tail을 가리지 않습니다.",
+    label: "같은 입력에서 p95 TTFT와 TPOT, 처리량을 잰다",
+    body: "문맥 32K에 요청 8개를 동시에 보낸다. 준비된 상태와 처음 시작한 상태를 구별하고 오류와 전력도 함께 기록한다. 평균과 최대 처리량만으로 오래 걸린 요청을 놓치지 않게 한다.",
   },
   {
-    label: "기본 용량과 burst 역할에 맞는 조합을 선택합니다",
-    body: "전력·냉각·cloud 요금·이식·cold start·장애 복구를 포함합니다. 결론은 전 세계 1등 한 제품이 아니라 역할별 승인 조합입니다.",
+    label: "평소 수요와 추가 수요에 맞는 조합을 고른다",
+    body: "전력과 냉각, 클라우드 요금과 이식, 초기 기동과 장애 복구까지 포함한다. 맡길 일마다 이 조건에 맞는 후보를 고른다.",
   },
 ] as const;
 
@@ -67,7 +67,7 @@ function DesktopGate({ step }: { step: number }) {
           </g>
         );
       })}
-      <text x="360" y="300" textAnchor="middle" fontSize="9" fontWeight="700" fill={step === 4 ? C.ops : C.muted}>{step === 4 ? "결론 · 자체 랙 base와 cloud burst의 역할별 승인 조합" : "한 관문의 문서값이 다음 관문의 실측값을 대신하지 않습니다"}</text>
+      <text x="360" y="300" textAnchor="middle" fontSize="9" fontWeight="700" fill={step === 4 ? C.ops : C.muted}>{step === 4 ? "자체 랙과 클라우드에 맡길 일을 나눠 고른다" : "사양을 확인한 뒤 실제 성능을 잰다"}</text>
     </svg>
   );
 }

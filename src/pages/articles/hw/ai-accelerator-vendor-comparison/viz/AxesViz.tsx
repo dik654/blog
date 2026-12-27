@@ -2,24 +2,24 @@ import StepViz from "@/components/ui/step-viz";
 
 const STEPS = [
   {
-    label: "먼저 실제로 배치할 수 있는 후보만 남깁니다",
-    body: "자체 데이터센터에는 OEM·rack system 후보를, cloud burst에는 region과 quota가 있는 service를 놓습니다. 제품 page의 존재만으로 capacity를 가정하지 않습니다.",
+    label: "실제로 배치할 수 있는 후보를 남긴다",
+    body: "자체 데이터센터에는 제조사 서버와 통합 랙을 검토한다. 수요가 늘 때 쓸 클라우드는 해당 지역에서 할당량을 확보할 수 있어야 한다. 제품 페이지에서 볼 수 있는 장치도 따로 확인한다.",
   },
   {
-    label: "Weight·KV·workspace가 usable HBM에 들어가는지 계산합니다",
-    body: "70B·32K·동시 8 요청은 runtime 여유 전부터 210.4GiB입니다. 192GiB 이하는 한 장 경로에서 탈락하고 더 큰 후보도 실제 load를 거칩니다.",
+    label: "가중치와 KV 캐시, 작업 공간이 실제 HBM에 들어갈까?",
+    body: "70B 모델이 32K 문맥의 요청 8개를 동시에 처리하려면 실행 여유를 빼고도 210.4 GiB가 필요하다. 192 GiB 이하로는 한 장에 안 들어간다. 더 큰 후보도 직접 올려 본다.",
   },
   {
-    label: "나눠야 하면 한 요청이 넘는 통신 domain을 확인합니다",
-    body: "Tensor parallel collective가 scale-up 안에서 끝나는지, rack 사이 network를 건너는지에 따라 p95 TPOT가 달라집니다.",
+    label: "모델을 나눌 때 한 요청이 지나는 통신 경로를 찾는다",
+    body: "텐서 병렬 처리에서 집단 통신이 내부의 고속 연결로 끝나는지 랙 사이의 네트워크를 지나는지에 따라 p95 TPOT가 달라진다.",
   },
   {
-    label: "동일 artifact의 기능과 정확도를 통과시킵니다",
-    body: "Framework 지원 표시가 아니라 operator fallback, quantization, cache, batching과 관측 기능을 실제 runtime에서 확인합니다.",
+    label: "같은 파일로 기능과 정확도를 확인한다",
+    body: "실제 실행 환경에서 다른 경로로 돌아가는 연산이 있는지 살핀다. 양자화와 캐시, 배치 처리와 관측 기능도 시험한다.",
   },
   {
-    label: "같은 request profile과 운영 조건으로 최종 선택합니다",
-    body: "p95 TTFT·TPOT·처리량·전력·cold start·복구를 한 원장에 놓습니다. Peak FLOPS는 이 단계의 실제 결과를 대신하지 않습니다.",
+    label: "같은 요청과 운영 조건에서 고른다",
+    body: "p95 TTFT와 TPOT, 처리량과 전력, 초기 기동과 복구를 같은 표에 기록한다. 최대 연산량(FLOPS)만으로는 실제 결과를 알 수 없다.",
   },
 ] as const;
 

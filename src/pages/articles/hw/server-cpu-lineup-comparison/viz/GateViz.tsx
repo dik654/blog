@@ -5,12 +5,12 @@ import VizFrame from "@/components/viz/VizFrame";
 /** 본문 대응: SelectionGate.tsx — 구성표를 먼저 적는 순서 */
 const SCENES = ["장치 목록", "레인 예산", "메모리·NUMA", "호스트 계산", "전력·냉각", "라이선스·운영"] as const;
 const NOTES = [
-  "GPU 8장, NIC 2장, NVMe 4개를 먼저 적습니다. 제품명은 아직 고르지 않습니다.",
-  "직접 연결 요구는 128 + 32 + 16 = 176레인입니다. 128레인 플랫폼 하나로는 모자랍니다.",
-  "채널 수뿐 아니라 어느 소켓의 메모리와 장치를 묶을지 정합니다. 원격 경로는 소켓 간 링크를 한 번 더 지납니다.",
-  "데이터 로딩·압축·통신 제어를 실측해 필요한 코어 성격과 수를 정합니다. GPU 사용률이 낮다는 이유만으로 코어를 늘리지는 않습니다.",
-  "CPU와 GPU의 최대 전력, 랙 PDU, 냉각 여유, 섀시 슬롯을 함께 통과해야 합니다.",
-  "코어·소켓 단위 라이선스와 BMC·이중 전원·지원 계약까지 더한 뒤에야 후보 플랫폼이 확정됩니다.",
+  "먼저 GPU 8장과 NIC 2장, NVMe 4개를 목록에 적는다.",
+  "직접 연결하려면 128 + 32 + 16 = 176레인이 필요하다. 128레인으로는 48레인이 모자란다.",
+  "채널 수와 메모리, 장치를 묶을 소켓을 정한다. 다른 소켓의 메모리를 쓰면 소켓 사이 통로를 한 번 더 지난다.",
+  "데이터 읽기와 압축, 통신 제어 시간을 실측해 필요한 코어의 종류와 수를 정한다. GPU 사용률이 낮은 다른 이유도 살핀다.",
+  "CPU와 GPU의 최대 전력, 랙 배전 장치(PDU), 냉각 여유와 섀시 슬롯을 확인한다.",
+  "코어와 소켓 단위의 이용료, BMC와 이중 전원, 지원 계약에 드는 비용을 더해 후보를 정한다.",
 ] as const;
 
 const STEPC = "#6366f1";
@@ -20,10 +20,10 @@ const STEPS = ["장치 목록", "레인 예산", "메모리·NUMA", "호스트 �
 const RECEIPTS = [
   "8 GPU · 2 NIC · 4 NVMe",
   "176 필요 · 128 제공 → 48 부족",
-  "채널 수 + local path 확인",
-  "loader·decode·network profile",
-  "PDU·airflow·slot 통과",
-  "TCO·BMC·지원 계약 통과",
+  "채널 수와 가까운 메모리",
+  "읽기와 디코딩, 통신 부하",
+  "배전과 공기 흐름, 슬롯",
+  "총비용과 BMC, 지원 계약",
 ];
 
 export default function GateViz() {
@@ -33,9 +33,9 @@ export default function GateViz() {
     <VizFrame
       documentFlow
       eyebrow="선택 순서"
-      title="제품을 먼저 고르면 조립 단계에서 막힙니다"
-      description="같은 8-GPU 노드를 여섯 관문에 통과시킨 뒤 플랫폼을 고릅니다."
-      note="어느 관문 하나라도 실패하면 더 비싼 CPU가 아니라 구성 자체를 다시 설계합니다."
+      title="장치 목록을 만든 뒤 제품을 고른다"
+      description="GPU 8장을 쓰는 서버에 필요한 조건을 여섯 단계로 확인한다."
+      note="조건 하나라도 충족하지 못하면 장비 구성을 다시 설계한다."
     >
       <div
         id={scenes.playbackId}
@@ -47,9 +47,9 @@ export default function GateViz() {
         className="flex min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary sm:h-[min(30rem,calc(100svh-15rem))] sm:min-h-[23rem] sm:overflow-y-auto"
       >
         <div className="flex min-h-0 flex-1 flex-col justify-center">
-          <p className="text-[11px] font-black text-primary">Scene · {String(step + 1).padStart(2, "0")}</p>
+          <p className="text-[11px] font-black text-primary">장면 · {String(step + 1).padStart(2, "0")}</p>
           <h4 className="mt-2 text-base font-bold">{SCENES[step]}</h4>
-          <ol className="mt-4 grid gap-2 sm:hidden" aria-label="CPU 플랫폼 선택 여섯 관문">
+          <ol className="mt-4 grid gap-2 sm:hidden" aria-label="CPU 플랫폼 선택 여섯 단계">
             {STEPS.map((label, index) => {
               const done = index < step;
               const active = index === step;
@@ -75,7 +75,7 @@ export default function GateViz() {
               );
             })}
           </ol>
-          <svg viewBox="0 0 480 266" className="mt-4 hidden w-full max-w-2xl sm:block" aria-label="CPU 플랫폼 선택 여섯 관문">
+          <svg viewBox="0 0 480 266" className="mt-4 hidden w-full max-w-2xl sm:block" aria-label="CPU 플랫폼 선택 여섯 단계">
             <line x1={42} y1={37} x2={42} y2={227} stroke={MUTED} strokeWidth={1.25} />
             {STEPS.map((s, i) => {
               const done = i < step;
@@ -108,7 +108,7 @@ export default function GateViz() {
               );
             })}
             <text x={64} y={258} fontSize={9} fill={step === STEPS.length - 1 ? DONE : MUTED}>
-              {step === STEPS.length - 1 ? "여섯 영수증이 모두 남아야 선택을 설명할 수 있습니다" : "현재 관문의 숫자가 다음 관문의 입력이 됩니다"}
+              {step === STEPS.length - 1 ? "여섯 가지 확인 결과로 장비 선택의 근거를 남긴다" : "앞에서 확인한 값으로 다음 조건을 점검한다"}
             </text>
           </svg>
           <p className="mt-5 border-l border-primary/50 pl-4 text-sm leading-7 text-muted-foreground">{NOTES[step]}</p>

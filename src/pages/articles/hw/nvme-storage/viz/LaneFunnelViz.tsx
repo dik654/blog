@@ -7,9 +7,9 @@ import SceneShell from "./SceneShell";
 type Scene = { label: string; summary: string; note: string; active: number };
 
 const SCENES: readonly Scene[] = [
-  { label: "drive 하나만 읽습니다", summary: "수요 4 lane ≤ uplink 8 lane", active: 1, note: "x4 drive 하나의 길은 x8 uplink 안에 넉넉히 들어갑니다. 이때는 uplink가 아니라 drive나 앞 구간이 상한입니다." },
-  { label: "drive 둘이 동시에 읽습니다", summary: "수요 8 lane = uplink 8 lane", active: 2, note: "두 drive를 합치면 8 lane으로 uplink 폭과 같습니다. 여기서부터 공유 구간이 꽉 찹니다." },
-  { label: "drive 넷이 동시에 읽습니다", summary: "수요 16 lane > uplink 8 lane", active: 4, note: "네 drive가 16 lane분을 요구해도 합계는 uplink 8 lane분을 넘지 못합니다. 고르게 나눠 쓴다면 drive 하나당 평균 2 lane분입니다(가정). 이 상한은 합계 처리량의 천장일 뿐, 작은 random I/O의 p99 latency를 말하지 않습니다." },
+  { label: "장치 하나에서 읽는다", summary: "필요한 4레인 ≤ 상위 8레인", active: 1, note: "x4 장치 하나의 전송량은 x8 상위 통로가 감당할 수 있다. 장치나 앞 구간의 한계에 먼저 닿는다." },
+  { label: "두 장치에서 함께 읽는다", summary: "필요한 8레인 = 상위 8레인", active: 2, note: "두 장치가 각각 4레인을 모두 쓰면 합계가 상위 통로의 8레인과 같아진다." },
+  { label: "네 장치에서 함께 읽는다", summary: "필요한 16레인 > 상위 8레인", active: 4, note: "16레인 분량을 요구해도 합계는 8레인 분량을 넘지 못한다. 균등하게 나누면 장치당 평균 2레인 분량이다. 이 상한으로 작은 임의 입출력의 지연 시간 중 99백분위수를 예측할 수는 없다." },
 ];
 
 const W = 360;
@@ -28,8 +28,8 @@ export default function LaneFunnelViz() {
   return (
     <SceneShell
       eyebrow="공유 구간"
-      title="x4 drive 넷이 x8 uplink 하나를 나눠 쓰면 합계는 8 lane분에서 멈춥니다"
-      description="lane은 PCIe 연결을 이루는 한 쌍의 송수신 선로이고, x4는 4개를 묶었다는 뜻입니다. 선 하나가 lane 하나입니다. 모든 구간이 같은 세대로 표기 폭대로 협상됐다고 보고 lane 수로만 비교합니다(가정). 실제 상한은 각 구간의 실측값으로 정합니다."
+      title="x4 장치 네 개가 공유하는 x8 통로에서 전송량이 제한된다"
+      description="레인은 PCIe의 송신과 수신을 맡는 선로 한 쌍이다. 선 하나가 레인 하나이고 x4는 네 레인을 뜻한다. 같은 세대의 모든 구간이 표시한 폭으로 연결됐다고 가정해 레인 수를 비교한다. 실제 한계는 구간별로 측정한다."
       ariaLabel="x4 drive 1개, 2개, 4개가 x8 switch uplink를 공유할 때 수요 lane과 uplink 폭 비교"
       scenes={SCENES}
       render={(active) => {
@@ -44,7 +44,7 @@ export default function LaneFunnelViz() {
               return (
                 <g key={d}>
                   <rect x={DRIVE_X} y={y} width={DRIVE_W} height={DRIVE_H} rx={6} fill={on ? "#eff6ff" : "#ffffff"} stroke={on ? "#2563eb" : "#cbd5e1"} strokeWidth={1} />
-                  <text x={DRIVE_X + DRIVE_W / 2} y={y + 15} textAnchor="middle" fontSize={11} fontWeight={700} fill={on ? "#1e3a8a" : "#94a3b8"}>{`drive ${d + 1}`}</text>
+                  <text x={DRIVE_X + DRIVE_W / 2} y={y + 15} textAnchor="middle" fontSize={11} fontWeight={700} fill={on ? "#1e3a8a" : "#94a3b8"}>{`장치 ${d + 1}`}</text>
                   <text x={DRIVE_X + DRIVE_W / 2} y={y + 28} textAnchor="middle" fontSize={9} fill={on ? "#1e40af" : "#94a3b8"}>x4</text>
                   {[0, 1, 2, 3].map((l) => {
                     const y1 = y + 8 + l * 6;
@@ -56,19 +56,19 @@ export default function LaneFunnelViz() {
             })}
             <rect x={SW_X} y={MID_Y - 40} width={SW_W} height={80} rx={6} fill="#ffffff" stroke="#64748b" strokeWidth={1} />
             <text x={SW_X + SW_W / 2} y={MID_Y - 4} textAnchor="middle" fontSize={11} fontWeight={700} fill="#334155">공유</text>
-            <text x={SW_X + SW_W / 2} y={MID_Y + 10} textAnchor="middle" fontSize={11} fontWeight={700} fill="#334155">switch</text>
+            <text x={SW_X + SW_W / 2} y={MID_Y + 10} textAnchor="middle" fontSize={11} fontWeight={700} fill="#334155">스위치</text>
             {Array.from({ length: 8 }, (_, l) => {
               const y = MID_Y - 21 + l * 6;
               const on = l < used;
               return <line key={l} x1={SW_X + SW_W} y1={y} x2={ROOT_X} y2={y} stroke={on ? (demand > 8 ? "#d97706" : "#2563eb") : "#cbd5e1"} strokeWidth={on ? 1.25 : 1} strokeDasharray={on ? undefined : "2 2"} />;
             })}
-            <text x={(SW_X + SW_W + ROOT_X) / 2} y={MID_Y - 30} textAnchor="middle" fontSize={10} fontWeight={700} fill="#475569">uplink x8</text>
+            <text x={(SW_X + SW_W + ROOT_X) / 2} y={MID_Y - 30} textAnchor="middle" fontSize={10} fontWeight={700} fill="#475569">상위 x8</text>
             <text x={(SW_X + SW_W + ROOT_X) / 2} y={MID_Y + 40} textAnchor="middle" fontSize={10} fontWeight={700} fill={demand > 8 ? "#b45309" : "#1d4ed8"}>{`${used}/8 사용`}</text>
             <rect x={ROOT_X} y={MID_Y - 30} width={ROOT_W} height={60} rx={6} fill="#ffffff" stroke="#64748b" strokeWidth={1} />
             <text x={ROOT_X + ROOT_W / 2} y={MID_Y - 4} textAnchor="middle" fontSize={11} fontWeight={700} fill="#334155">CPU</text>
-            <text x={ROOT_X + ROOT_W / 2} y={MID_Y + 10} textAnchor="middle" fontSize={11} fontWeight={700} fill="#334155">root</text>
+            <text x={ROOT_X + ROOT_W / 2} y={MID_Y + 10} textAnchor="middle" fontSize={11} fontWeight={700} fill="#334155">루트</text>
             <text x={W / 2 + 60} y={H - 8} textAnchor="middle" fontSize={11} fontWeight={700} fill={demand > 8 ? "#b45309" : "#334155"}>
-              {`수요 ${demand} lane → 통과 ${used} lane분`}
+              {`요구 ${demand}레인 → 통과 ${used}레인 분량`}
             </text>
           </svg>
         );

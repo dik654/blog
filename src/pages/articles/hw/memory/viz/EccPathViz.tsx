@@ -7,32 +7,32 @@ import {
 export default function EccPathViz() {
   return (
     <HardwareViz
-      title="ECC는 하나의 방패가 아니라 서로 다른 보호 경계입니다"
-      description="DDR5 on-die ECC, system ECC와 운영 복구가 다루는 오류 위치를 순서대로 분리합니다."
+      title="칩 안과 밖에서 오류를 잡는 범위가 다르다"
+      description="DDR5 칩 내부와 시스템 전체의 오류 정정 기능을 비교한 뒤 실제 복구 절차를 따라간다."
     >
       <div className="grid min-w-0 items-stretch gap-3 md:grid-cols-[1fr_auto_1fr_auto_1fr]">
         <HardwareNode
-          title="DRAM cell array"
-          detail="on-die ECC가 die 내부 read를 교정"
+          title="DRAM 메모리 셀"
+          detail="칩 안에서 읽은 값의 오류를 바로잡는다."
           tone="violet"
         />
-        <HardwareArrow label="DQ / module" />
+        <HardwareArrow label="데이터 핀과 모듈" />
         <HardwareNode
-          title="System codeword"
-          detail="controller + ECC DIMM의 check bits"
+          title="시스템 부호어"
+          detail="제어기와 ECC 모듈이 검사 비트를 쓴다."
           tone="blue"
         />
-        <HardwareArrow label="syndrome" />
+        <HardwareArrow label="신드롬" />
         <HardwareNode
-          title="RAS operation"
-          detail="log · isolate · replace · verify"
+          title="오류에 대응하는 절차"
+          detail="기록, 격리, 교체, 재검증"
           tone="emerald"
         />
       </div>
       <div className="mt-5">
         <HardwareNode
-          title="남는 경계"
-          detail="On-die ECC는 module·bus 오류를 대신 보호하지 않으며, system ECC도 machine·service·backup 장애 영역을 대신하지 않습니다."
+          title="따로 대비할 장애"
+          detail="칩 내부의 ECC가 모듈과 버스까지 보호하지는 않는다. 시스템 ECC를 써도 장비와 서비스, 백업에 생길 장애에는 따로 대비한다."
           tone="rose"
         />
       </div>

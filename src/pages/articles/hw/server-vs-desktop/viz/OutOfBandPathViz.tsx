@@ -6,19 +6,19 @@ import SceneShell from "./SceneShell";
  */
 const SCENES = [
   {
-    label: "길이 두 개입니다",
+    label: "접속 경로는 두 가지다",
     summary: "운영체제 경로 + 관리 경로",
-    note: "위 길은 운영체제를 거쳐 application에 닿습니다. 아래 길은 운영체제와 별도로 서버를 관리하는 제어기(BMC)로 갑니다. Redfish는 이 길의 power·sensor·inventory·firmware 관리 surface를 표준화합니다.",
+    note: "위쪽은 운영체제를 거쳐 응용 프로그램에 접속하는 경로다. 아래쪽은 운영체제와 독립된 관리 제어기(BMC)로 이어진다. Redfish는 전원, 센서, 장치 목록과 펌웨어를 관리하는 방식을 표준화한다.",
   },
   {
-    label: "OS가 멈추면",
+    label: "운영체제가 멈추면",
     summary: "관리 경로로 상태 읽기·전원 제어",
-    note: "운영체제가 멈추면 위 길은 막힙니다. BMC 길이 있으면 이때도 상태를 읽고 전원을 제어할 길을 만들 수 있습니다.",
+    note: "운영체제가 멈추면 위쪽 경로가 끊긴다. 아래쪽 관리 경로가 살아 있으면 BMC로 상태를 읽고 전원을 제어할 수 있다.",
   },
   {
-    label: "API가 만들지 않는 것",
-    summary: "관리 길 ≠ 이중화·복구",
-    note: "Redfish API가 있다고 redundant PSU, data durability나 자동 복구가 생기지는 않습니다. FRU(현장 교체 부품)·LED/slot 식별·spare·runbook·application replication이 함께 있어야 합니다.",
+    label: "복구에 따로 필요한 것",
+    summary: "이중화와 복구는 별도 준비가 필요하다",
+    note: "Redfish API를 갖춰도 전원 이중화와 데이터 보존, 자동 복구는 따로 준비한다. 현장 교체 부품(FRU)과 표시등, 슬롯 번호, 예비 부품, 복구 절차서와 응용 프로그램 복제본도 필요하다.",
   },
 ] as const;
 
@@ -34,10 +34,10 @@ const H = 210;
 export default function OutOfBandPathViz() {
   return (
     <SceneShell
-      eyebrow="운영체제 밖의 관리 길"
-      title="OS가 멈춰도 닿는 길은 있지만, 그 길이 복구를 대신하지는 않습니다"
-      description="왼쪽은 원격에 있는 운영자, 오른쪽 큰 틀은 서버 한 대입니다. 선은 운영자가 서버의 어느 부분에 닿는지를 나타냅니다."
-      ariaLabel="운영체제 경로와 BMC 관리 경로, OS 정지 시 관리 경로, 관리 API가 만들지 않는 이중화와 복구"
+      eyebrow="운영체제 밖의 관리 경로"
+      title="운영체제가 멈춰도 BMC에 접속할 수 있다"
+      description="왼쪽의 원격 관리자가 오른쪽 서버의 어디에 접속할 수 있는지 두 경로를 따라 살핀다."
+      ariaLabel="운영체제를 거치는 접속과 BMC에 직접 연결하는 접속, 운영체제가 멈췄을 때의 관리 범위와 별도 복구 조건"
       scenes={SCENES}
       render={(active) => {
         const osDown = active >= 1;
@@ -70,7 +70,7 @@ export default function OutOfBandPathViz() {
             <line x1={246} y1={118} x2={262} y2={118} stroke={BLUE} strokeWidth={1.25} />
 
             <rect x={262} y={30} width={84} height={106} rx={6} fill="none" stroke={LINE} strokeWidth={1} />
-            {["power", "sensor", "inventory", "firmware"].map((t, i) => (
+            {["전원", "센서", "장치 목록", "펌웨어"].map((t, i) => (
               <text key={t} x={304} y={56 + i * 20} textAnchor="middle" fontSize={10.5} fill={osDown ? BLUE : "currentColor"} fontWeight={osDown ? 600 : 400}>
                 {t}
               </text>
@@ -78,18 +78,18 @@ export default function OutOfBandPathViz() {
 
             {active === 0 && (
               <text x={W / 2} y={178} textAnchor="middle" fontSize={10.5} fill={SLATE}>
-                아래 길(BMC·Redfish)은 운영체제를 거치지 않습니다
+                아래쪽 관리 경로는 운영체제를 거치지 않는다
               </text>
             )}
             {active === 1 && (
               <text x={W / 2} y={178} textAnchor="middle" fontSize={10.5} fill={BLUE}>
-                OS가 멈춰도 BMC 길로 상태를 읽고 전원을 제어할 수 있습니다
+                BMC로 상태를 읽고 전원을 제어할 수 있다
               </text>
             )}
             {active === 2 && (
               <g>
-                <text x={14} y={170} fontSize={10} fill={AMBER}>관리 API만으로는 생기지 않음</text>
-                {["redundant PSU", "data durability", "자동 복구"].map((t, i) => (
+                <text x={14} y={170} fontSize={10} fill={AMBER}>관리 API 외에 따로 준비할 기능</text>
+                {["전원 이중화", "데이터 보존", "자동 복구"].map((t, i) => (
                   <g key={t}>
                     <rect x={14 + i * 114} y={178} width={106} height={24} rx={6} fill="none" stroke={AMBER} strokeWidth={1} strokeDasharray="4 3" />
                     <text x={67 + i * 114} y={194} textAnchor="middle" fontSize={10.5} fill="currentColor">{t}</text>

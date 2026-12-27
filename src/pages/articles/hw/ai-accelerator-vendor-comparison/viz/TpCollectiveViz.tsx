@@ -12,22 +12,22 @@ const SCENES = [
   {
     label: "한 장에 모두 들어가는 후보라면",
     summary: "두 장 = 독립 replica 2개",
-    note: "Weight·KV·여유가 한 장에 모두 들어가는 후보에서는 장마다 모델 전체를 따로 올립니다. 요청 묶음도 장마다 따로 처리하므로 두 장 사이에 모델 병렬 통신이 요청 경로에 없습니다.",
+    note: "가중치와 KV 캐시, 실행 여유분이 한 장에 들어가면 각 장에 모델 전체를 올릴 수 있다. 요청 묶음도 장마다 따로 처리해 모델을 나눌 때의 통신이 필요 없다.",
   },
   {
     label: "Tensor parallel 2로 나누면",
     summary: "layer 하나 = 반씩 계산 → 합치기",
-    note: "Weight를 두 장에 나누면 각 장은 같은 layer의 자기 조각만 계산합니다. 다음 layer로 가기 전에 두 조각의 결과를 합쳐야 하며, 이 합치기가 collective(여러 장이 함께 하는 통신)입니다.",
+    note: "가중치를 두 장에 나누면 각 장은 같은 층의 자기 몫만 계산한다. 다음 층으로 가기 전에 두 결과를 합치는 일이 집단 통신의 한 예다.",
   },
   {
-    label: "합치기가 layer마다 반복됩니다",
+    label: "결과를 합치는 일이 층마다 반복된다",
     summary: `token 한 칸에 layer ${LAYERS}개 통과`,
-    note: `가정한 ${LAYERS} layer 구조라면 다음 token 한 칸을 만들 때마다 합치기가 layer 수만큼 끼어듭니다. 합치기 하나의 지연이 짧아도 반복되는 만큼 TPOT에 누적됩니다. 칸 길이는 시간에 비례하지 않습니다.`,
+    note: `이 예의 ${LAYERS}개 층에서는 토큰 하나를 만들 때마다 층 수만큼 결과를 합친다. 한 번의 지연이 짧아도 반복하면 토큰당 시간에 쌓인다. 칸 길이는 시간에 비례하지 않는다.`,
   },
   {
     label: "합치는 경로가 어느 범위를 넘나요",
     summary: "scale-up 안 / scale-out을 건넘",
-    note: "같은 합치기라도 두 장이 촘촘한 scale-up domain 안에 있는지, server·rack 경계를 넘어 scale-out network를 건너는지에 따라 경로가 다릅니다. Domain을 넘겨야 한다면 그 구성 그대로 p95 TPOT를 잽니다.",
+    note: "두 장이 같은 고속 연결 안에 있는지 서버와 랙 사이의 네트워크를 지나는지에 따라 합산 경로가 다르다. 연결 범위를 넘어야 한다면 그 구성 그대로 p95 TPOT를 잰다.",
   },
 ] as const;
 
@@ -50,7 +50,7 @@ function Replica() {
       <Card x={200} color={C.b} title="가속기 B" lines={["layer 1–80 전체", "요청 묶음 ②"]} />
       <line x1={168} y1={86} x2={192} y2={86} stroke={C.line} strokeWidth={1} strokeDasharray="3 3" />
       <text x={180} y={170} textAnchor="middle" fontSize={11} fontWeight={700} fill={C.muted}>두 장 사이 모델 병렬 통신 없음</text>
-      <text x={180} y={190} textAnchor="middle" fontSize={10} fill={C.muted}>장마다 다음 token을 스스로 끝냅니다</text>
+      <text x={180} y={190} textAnchor="middle" fontSize={10} fill={C.muted}>장마다 다음 토큰을 독립적으로 계산한다</text>
     </g>
   );
 }
@@ -119,7 +119,7 @@ function Domains() {
       <rect x={252} y={140} width={36} height={14} rx={3} fill="#ffffff" fillOpacity={0.02} stroke={C.sync} strokeWidth={1} />
       <text x={270} y={150} textAnchor="middle" fontSize={8.5} fill={C.sync}>switch</text>
       <text x={270} y={172} textAnchor="middle" fontSize={10} fill={C.text}>scale-out network를 건넘</text>
-      <text x={180} y={198} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={C.muted}>layer마다의 합치기가 이 경로를 그대로 탑니다</text>
+      <text x={180} y={198} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={C.muted}>층마다 이 경로로 결과를 합친다</text>
     </g>
   );
 }
@@ -128,8 +128,8 @@ export default function TpCollectiveViz() {
   return (
     <SceneShell
       eyebrow="여러 장으로 나눌 때"
-      title="Tensor parallel은 layer마다 결과를 합치고, 그 합치기가 반복됩니다"
-      description="네모 하나가 가속기 한 장입니다. 70B 사례가 한 장에 들어가는 경우와 두 장에 나누는 경우를 같은 그림에서 비교합니다. 80 layer는 앞 절의 가정 구조입니다."
+      title="텐서 병렬 처리에서는 층마다 결과를 합친다"
+      description="네모 하나가 가속기 한 장이다. 70B 모델을 한 장에 담는 경우와 두 장에 나눠 담는 경우를 비교한다. 80개 층은 앞에서 가정한 구조다."
       ariaLabel="replica, tensor parallel 2의 layer별 합치기, 80 layer 반복, scale-up과 scale-out 경로 비교"
       scenes={SCENES}
       render={(active) => (

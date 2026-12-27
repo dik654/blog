@@ -41,7 +41,7 @@ export default function HardwareTeachOpening({
   return (
     <div className="mb-16 space-y-14">
       <section id="incident" data-teach-level="S" className="scroll-mt-20" aria-labelledby="case-first-incident">
-        <p className="text-sm font-semibold text-primary">먼저 실제로 실패한 장면부터</p>
+        <p className="text-sm font-semibold text-primary">작업이 멈춘 순간</p>
         <h2 id="case-first-incident" className="mt-2 text-3xl font-bold tracking-tight">
           {data.incidentTitle}
         </h2>
@@ -75,15 +75,15 @@ export default function HardwareTeachOpening({
       </section>
 
       <section id="picture" data-teach-level="1" className="scroll-mt-20" aria-labelledby="case-first-picture">
-        <p className="text-sm font-semibold text-primary">이름 없는 경로를 한 번 더 그려 보자</p>
+        <p className="text-sm font-semibold text-primary">작업의 흐름</p>
         <h2 id="case-first-picture" className="mt-2 text-2xl font-bold tracking-tight">
-          한 작업이 세 관문을 차례로 통과한다
+          한 작업을 끝내기까지 어떤 조건을 확인할까?
         </h2>
         <figure className="not-prose mt-6 border-y border-border py-5" data-viz="hardware-teach-path">
-          <ol className="grid gap-4 lg:grid-cols-3">
+          <ol className={data.steps.length === 4 ? "grid gap-4 sm:grid-cols-2 xl:grid-cols-4" : "grid gap-4 lg:grid-cols-3"}>
             {data.steps.map((step, index) => (
               <li key={step.role} className="min-w-0 border-l border-border pl-4">
-                <p className="text-xs font-bold text-primary">관문 {index + 1}</p>
+                <p className="text-xs font-bold text-primary">조건 {index + 1}</p>
                 <p className="mt-1 font-semibold text-foreground">{step.role}</p>
                 <p className="mt-2 text-sm leading-6 text-muted-foreground">{step.result}</p>
               </li>
@@ -93,9 +93,9 @@ export default function HardwareTeachOpening({
       </section>
 
       <section id="why" data-teach-level="2" className="scroll-mt-20" aria-labelledby="case-first-why">
-        <p className="text-sm font-semibold text-primary">세 관문을 왜 따로 둘까</p>
+        <p className="text-sm font-semibold text-primary">조건을 따로 확인하는 이유</p>
         <h2 id="case-first-why" className="mt-2 text-2xl font-bold tracking-tight">
-          앞 관문을 통과했다고 뒤 관문까지 통과하는 것은 아니다
+          첫 조건을 충족해도 작업이 멈출 수 있는 이유
         </h2>
         {whyVisual}
         <div className="prose prose-neutral mt-5 max-w-none dark:prose-invert">

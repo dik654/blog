@@ -17,24 +17,24 @@ const SEG_W = BAR_W / GPU_COUNT;
 
 const SCENES = [
   {
-    label: "GPU만 세어도",
-    summary: `${LANES_PER_GPU} × ${GPU_COUNT} = ${GPU_LANES} lane`,
-    note: "lane은 주변 장치가 쓰는 PCIe 확장 통로 한 가닥입니다. (가정) GPU 네 개가 각각 16 lane을 요구하면 GPU만으로 64 lane이 필요합니다.",
+    label: "GPU 네 장의 요구량",
+    summary: `${LANES_PER_GPU} × ${GPU_COUNT} = ${GPU_LANES}레인`,
+    note: "PCIe 레인은 주변 장치가 자료를 주고받는 통로 한 쌍이다. GPU 네 장이 각각 16레인씩 쓴다고 가정하면 GPU에만 64레인이 필요하다.",
   },
   {
-    label: "NIC·NVMe도 길을 요구합니다",
+    label: "NIC와 NVMe도 레인을 쓴다",
     summary: `${GPU_LANES} + NIC + NVMe`,
-    note: "고속 NIC와 NVMe도 각각 lane을 요구합니다. 글은 그 수를 정하지 않으므로 칸 길이 없이 더할 항목으로만 표시했습니다. CPU의 총 lane 수가 이 합계 이상이어야 하는 것이 첫 조건입니다.",
+    note: "고속 네트워크 카드(NIC)와 NVMe 장치도 레인을 쓴다. 두 장치의 레인 수를 정하지 않아 막대 길이로 표시하지 않았다. 각 장치를 CPU에 독립적으로 직접 연결하려면 이 합계만큼 레인이 필요하다.",
   },
   {
-    label: "합계가 맞아도 연결 위치",
-    summary: "공유한 길 → 실제 폭 감소",
-    note: "root는 CPU에서 장치 쪽 PCIe 길이 갈라져 나오는 출발점입니다. (가정) 도입 사례에서는 네 장 모두 OS에 보였지만 두 슬롯이 다른 장치와 길을 나눠 실제 전송 폭이 줄었습니다. 어느 두 슬롯인지는 예시입니다.",
+    label: "같은 통로를 나눠 쓰면",
+    summary: "공유한 슬롯 두 개의 전송 폭이 줄었다",
+    note: "CPU에서 각 장치로 연결이 갈라지는 지점을 루트라고 한다. 앞의 예에서 운영체제는 네 장을 모두 인식했다. 그중 두 슬롯은 다른 장치와 통로를 나눠 써서 전송 폭이 줄었다. 어느 두 슬롯을 표시할지는 예시로 정했다.",
   },
   {
-    label: "한 socket 뒤에 몰리면",
-    summary: "socket을 넘는 접근 = NUMA 비용",
-    note: "NUMA(non-uniform memory access)는 processor와 memory의 가까움에 따라 접근 비용이 달라지는 구조입니다. Lane 합계가 맞아도 모든 장치가 같은 socket 뒤에 몰리면 memory와 network locality가 나빠질 수 있습니다.",
+    label: "한 소켓에 몰리면",
+    summary: "다른 소켓에 접근할 때 드는 비용",
+    note: "CPU와 메모리의 거리에 따라 접근 비용이 달라지는 구조를 NUMA라고 한다. 레인이 충분해도 모든 장치가 소켓 하나에 몰리면 다른 소켓에서 메모리와 네트워크에 접근하는 데 비용이 더 들 수 있다.",
   },
 ] as const;
 
@@ -63,7 +63,7 @@ function LaneBar({ showExtra }: { showExtra: boolean }) {
   return (
     <g>
       <text x={LEFT} y={30} fontSize={11} fill={SLATE}>
-        요구 lane (칸 하나 = GPU 한 개의 16 lane)
+        필요한 레인 수 (한 칸은 GPU 한 장의 16레인)
       </text>
       {Array.from({ length: GPU_COUNT }, (_, i) => (
         <g key={i}>
@@ -77,13 +77,13 @@ function LaneBar({ showExtra }: { showExtra: boolean }) {
       <text x={LEFT + BAR_W} y={96} textAnchor="end" fontSize={10} fill={SLATE}>{GPU_LANES} lane</text>
       {showExtra ? (
         <g>
-          <text x={LEFT} y={124} fontSize={11} fontWeight={600} fill="currentColor">+ 더할 항목 (lane 수는 글에 없음)</text>
-          <Box x={LEFT} y={134} w={150} h={40} label="고속 NIC" sub="lane 수 미지정" stroke={AMBER} dashed />
-          <Box x={LEFT + 170} y={134} w={150} h={40} label="NVMe" sub="lane 수 미지정" stroke={AMBER} dashed />
+          <text x={LEFT} y={124} fontSize={11} fontWeight={600} fill="currentColor">더할 장치 (레인 수는 정하지 않음)</text>
+          <Box x={LEFT} y={134} w={150} h={40} label="고속 NIC" sub="레인 수 미정" stroke={AMBER} dashed />
+          <Box x={LEFT + 170} y={134} w={150} h={40} label="NVMe" sub="레인 수 미정" stroke={AMBER} dashed />
         </g>
       ) : (
         <text x={W / 2} y={140} textAnchor="middle" fontSize={13} fontWeight={700} fill="currentColor">
-          {LANES_PER_GPU} × {GPU_COUNT} = {GPU_LANES} lane (GPU만)
+          {LANES_PER_GPU} × {GPU_COUNT} = {GPU_LANES}레인 (GPU만)
         </text>
       )}
     </g>
@@ -109,7 +109,7 @@ function SharedPath() {
       <line x1={shared.x} y1={shared.y} x2={316} y2={80} stroke={AMBER} strokeWidth={1} strokeDasharray="4 3" />
       <circle cx={shared.x} cy={shared.y} r={4} fill={AMBER} />
       <Box x={286} y={58} w={64} h={24} label="다른 장치" muted />
-      <text x={shared.x - 8} y={shared.y + 4} textAnchor="end" fontSize={10} fill={AMBER}>나눠 쓰는 길</text>
+      <text x={shared.x - 8} y={shared.y + 4} textAnchor="end" fontSize={10} fill={AMBER}>공유 통로</text>
       {Array.from({ length: GPU_COUNT }, (_, i) => (
         <Box key={i} x={slotX(i)} y={slotY} w={slotW} h={34} label={`GPU${i + 1}`} sub={i < 2 ? "제 폭" : "폭 감소"} stroke={i < 2 ? BLUE : AMBER} />
       ))}
@@ -134,7 +134,7 @@ function SocketSkew() {
         </g>
       ))}
       <line x1={154} y1={65} x2={206} y2={65} stroke={AMBER} strokeWidth={1.25} strokeDasharray="4 3" />
-      <text x={180} y={58} textAnchor="middle" fontSize={10} fill={AMBER}>socket 사이</text>
+      <text x={180} y={58} textAnchor="middle" fontSize={10} fill={AMBER}>소켓 사이</text>
       {devices.map((d, i) => {
         const x = 8 + i * 32;
         return (
@@ -146,9 +146,9 @@ function SocketSkew() {
         );
       })}
       <text x={276} y={112} textAnchor="middle" fontSize={11} fill={SLATE}>연결된 장치 없음</text>
-      <text x={276} y={150} textAnchor="middle" fontSize={10.5} fill={AMBER}>socket 1 memory를 쓰는 작업은</text>
-      <text x={276} y={166} textAnchor="middle" fontSize={10.5} fill={AMBER}>socket을 건너 장치에 닿습니다</text>
-      <text x={8} y={190} fontSize={10} fill={SLATE}>장치가 모두 socket 0 뒤 (가정)</text>
+      <text x={276} y={150} textAnchor="middle" fontSize={10.5} fill={AMBER}>소켓 1의 메모리를 쓰면</text>
+      <text x={276} y={166} textAnchor="middle" fontSize={10.5} fill={AMBER}>다른 소켓을 거쳐야 한다</text>
+      <text x={8} y={190} fontSize={10} fill={SLATE}>장치를 소켓 0에 모은 예</text>
     </g>
   );
 }
@@ -156,10 +156,10 @@ function SocketSkew() {
 export default function LaneBudgetViz() {
   return (
     <SceneShell
-      eyebrow="lane 계산과 연결 위치"
-      title="lane 합계가 맞아도 어느 길에 꽂혔는지가 남습니다"
-      description="도입 사례의 (가정) 숫자를 그대로 씁니다. 앞 두 장면은 요구 lane을 세고, 뒤 두 장면은 같은 장치가 어느 root·socket 뒤에 연결되는지를 봅니다."
-      ariaLabel="GPU 네 개의 64 lane 요구, NIC와 NVMe 추가, 공유된 길로 인한 폭 감소, 한 socket 쏠림"
+      eyebrow="레인 수와 연결 위치"
+      title="64레인을 확보한 뒤에도 연결을 확인해야 한다"
+      description="먼저 GPU와 주변 장치에 필요한 레인을 센다. 이어서 같은 장치들이 어느 루트와 소켓을 거치는지 살핀다."
+      ariaLabel="GPU 네 장에 필요한 64레인, NIC와 NVMe의 추가 요구, 공유에 따른 전송 폭 감소와 소켓 한쪽으로 몰린 장치"
       scenes={SCENES}
       render={(active) => (
         <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto h-auto w-full max-w-[560px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>

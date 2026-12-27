@@ -13,13 +13,13 @@ const SCENES = [
     label: "균등하게 놓은 16개",
     summary: "8채널 × 2개 = 16개",
     layout: EVEN,
-    note: "(가정) 8채널에 module 16개를 고르게 놓으면 채널마다 두 개입니다. Processor는 요청 주소를 여덟 통로 모두에 나눠 보냅니다.",
+    note: "모듈 16개를 8채널에 고르게 놓으면 채널마다 두 개씩이다. CPU는 여덟 통로에 요청을 나눠 보낸다.",
   },
   {
     label: "한 채널을 비운 16개",
     summary: "0 + 3 + 3 + 2×5 = 16개",
     layout: SKEWED,
-    note: "총수는 16개 그대로지만 module이 꽂힌 채널은 일곱입니다. 빈 채널의 두 개를 다른 두 채널에 하나씩 더해 세 개짜리 채널이 둘인 경우를 그렸습니다(가정). 이렇게 비대칭이면 일부 통로만 붐비고 지원 속도가 내려갈 수 있습니다.",
+    note: "한 채널을 비우고 그 자리에 있던 모듈 두 개를 다른 두 채널에 하나씩 더 꽂았다고 가정한다. 모듈 수는 16개 그대로지만 일곱 채널만 쓴다. 두 채널에는 세 개씩 몰려 통로가 붐비고 지원 속도가 내려갈 수 있다.",
   },
 ] as const;
 
@@ -30,10 +30,10 @@ export default function ChannelPopulationViz() {
   return (
     <SceneShell
       eyebrow="채널 배치"
-      title="같은 16개라도 어느 채널에 꽂느냐가 다릅니다"
-      description="세로 한 줄이 채널 하나, 칸 하나가 module 하나입니다. 채널은 processor의 memory controller가 DRAM에 접근하는 독립 통로입니다."
-      note="배치 숫자는 본문의 가정 사례입니다. 실제 slot 순서와 채널당 허용 module 수는 CPU·board 문서가 정합니다."
-      ariaLabel="8채널에 module 16개를 균등하게 놓은 배치와 한 채널을 비운 배치 비교"
+      title="같은 16개를 꽂아도 쓰는 채널 수가 달라진다"
+      description="세로 한 줄이 채널 하나, 한 칸이 모듈 하나다. 채널은 CPU의 메모리 제어기가 DRAM에 접근하는 독립 통로다."
+      note="숫자는 배치를 비교하기 위한 가정이다. 실제 슬롯 순서와 채널당 허용하는 모듈 수는 CPU와 보드 문서에서 확인한다."
+      ariaLabel="모듈 16개를 8채널에 고르게 놓은 배치와 한 채널을 비운 배치 비교"
       scenes={SCENES}
       render={(active) => {
         const layout: readonly number[] = SCENES[active].layout;
@@ -74,11 +74,11 @@ export default function ChannelPopulationViz() {
             </div>
             <div className="mt-4 grid grid-cols-2 gap-2 text-sm">
               <p className="rounded-md border border-border px-3 py-2">
-                <span className="block text-xs text-muted-foreground">module 총수</span>
+                <span className="block text-xs text-muted-foreground">모듈 총수</span>
                 <span className="font-mono font-bold">{total}개</span>
               </p>
               <p className="rounded-md border border-border px-3 py-2">
-                <span className="block text-xs text-muted-foreground">module이 꽂힌 채널</span>
+                <span className="block text-xs text-muted-foreground">모듈을 꽂은 채널</span>
                 <span className={`font-mono font-bold ${populated < 8 ? "text-red-700 dark:text-red-400" : ""}`}>{populated} / 8</span>
               </p>
             </div>

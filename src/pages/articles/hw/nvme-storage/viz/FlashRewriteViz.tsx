@@ -15,36 +15,36 @@ type Scene = { label: string; summary: string; note: string; blocks: readonly (r
 
 const SCENES: readonly Scene[] = [
   {
-    label: "빈 칸에 처음 씁니다",
-    summary: "사용자 4칸 · flash 4칸",
-    note: "A·B·C·D 네 조각을 묶음 1의 빈 칸에 씁니다. 주소표는 각 조각이 지금 어느 칸에 있는지 기억합니다.",
+    label: "빈 칸에 처음 쓴다",
+    summary: "사용자 4칸 · 플래시 4칸",
+    note: "A, B, C, D 네 조각을 묶음 1의 빈 칸에 쓴다. 주소표에 각 조각의 현재 위치를 적는다.",
     blocks: [[L("A"), L("B"), L("C"), L("D")], [E, E, E, E]],
     map: ["1-1", "1-2", "1-3", "1-4"],
     user: 4,
     media: 4,
   },
   {
-    label: "A·B를 고쳐 씁니다",
-    summary: "사용자 6칸 · flash 6칸",
-    note: "이미 쓴 칸은 덮어쓸 수 없어서 새 내용 A·B를 묶음 2의 빈 칸에 쓰고 주소표만 바꿉니다. 묶음 1의 옛 A·B는 낡은 칸으로 남아 자리를 차지합니다.",
+    label: "A와 B를 고쳐 쓴다",
+    summary: "사용자 6칸 · 플래시 6칸",
+    note: "이미 쓴 칸은 바로 덮어쓸 수 없다. 바뀐 A와 B를 묶음 2의 빈 칸에 쓰고 주소표의 위치를 바꾼다. 묶음 1에는 쓰지 않는 옛 조각이 남아 있다.",
     blocks: [[S("A"), S("B"), L("C"), L("D")], [L("A"), L("B"), E, E]],
     map: ["2-1", "2-2", "1-3", "1-4"],
     user: 6,
     media: 6,
   },
   {
-    label: "살아 있는 C·D를 옮깁니다",
-    summary: "사용자 6칸 · flash 8칸",
-    note: "묶음 1을 비우려면 아직 쓰이는 C·D를 다른 칸으로 옮겨야 합니다. 사용자는 아무것도 쓰지 않았는데 flash는 두 칸을 더 씁니다.",
+    label: "아직 쓰는 C와 D를 옮긴다",
+    summary: "사용자 6칸 · 플래시 8칸",
+    note: "묶음 1을 비우려면 아직 쓰는 C와 D를 다른 칸에 옮겨야 한다. 사용자가 새로 쓴 양은 없지만 플래시는 두 칸을 더 쓴다.",
     blocks: [[S("A"), S("B"), S("C"), S("D")], [L("A"), L("B"), L("C"), L("D")]],
     map: ["2-1", "2-2", "2-3", "2-4"],
     user: 6,
     media: 8,
   },
   {
-    label: "묶음 1을 통째로 지웁니다",
-    summary: "사용자 6칸 < flash 8칸",
-    note: "지우기는 칸 하나가 아니라 묶음 단위로만 됩니다. 이제 묶음 1이 다시 빈 칸이 됩니다. 사용자가 쓴 양보다 flash가 움직인 양이 많고, 이 정리가 지속 쓰기 중에 끼어들면 속도가 떨어지고 꼬리 지연이 길어질 수 있습니다.",
+    label: "묶음 1을 통째로 지운다",
+    summary: "사용자 6칸 < 플래시 8칸",
+    note: "플래시는 여러 칸을 묶어 한꺼번에 지운다. 묶음 1에 다시 빈자리가 생겼다. 사용자가 여섯 칸을 쓰는 동안 플래시는 여덟 칸을 썼다. 계속 쓰는 도중에 이런 정리 작업이 끼어들면 속도가 떨어지고 일부 요청은 유독 오래 걸릴 수 있다.",
     blocks: [[E, E, E, E], [L("A"), L("B"), L("C"), L("D")]],
     map: ["2-1", "2-2", "2-3", "2-4"],
     user: 6,
@@ -80,9 +80,9 @@ export default function FlashRewriteViz() {
   return (
     <SceneShell
       eyebrow="덮어쓰기가 안 되는 저장"
-      title="고친 조각은 새 칸에 쓰고, 나중에 남은 조각을 옮긴 뒤 묶음째 지웁니다"
-      description="칸 하나는 한 번에 쓰는 가장 작은 단위, 묶음은 한 번에 지울 수 있는 단위입니다. 묶음당 4칸과 고치는 조각 A·B는 설명용 가정입니다(가정). 파란 칸은 지금 쓰이는 조각, 회색 칸은 낡아서 버릴 조각입니다."
-      ariaLabel="덮어쓰지 못하는 flash에서 고쳐 쓰기, 남은 조각 복사, 묶음 지우기가 사용자 쓰기보다 많은 flash 쓰기를 만드는 과정"
+      title="바꾼 조각을 새 칸에 쓰고 남은 조각을 옮긴 뒤 묶음째 지운다"
+      description="한 칸은 쓰기 단위인 페이지, 한 묶음은 지우기 단위인 블록이다. 한 묶음이 네 칸이고 A와 B를 바꾼다고 가정한다. 파란색은 지금 쓰는 조각, 회색은 버릴 조각이다."
+      ariaLabel="사용자가 여섯 칸을 쓰는 동안 플래시가 아직 쓰는 두 칸을 더 옮겨 여덟 칸을 쓰는 과정"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
@@ -122,10 +122,10 @@ export default function FlashRewriteViz() {
                 </div>
               ))}
             </div>
-            <p className="mt-1 text-center text-xs text-muted-foreground">주소표: 조각 이름 → 지금 있는 칸</p>
+            <p className="mt-1 text-center text-xs text-muted-foreground">조각 이름과 현재 위치를 잇는 주소표</p>
             <div className="mt-4 space-y-2">
               <Counter label="사용자가 쓴 칸" value={scene.user} color="#64748b" />
-              <Counter label="flash가 쓴 칸" value={scene.media} color="#2563eb" />
+              <Counter label="플래시가 쓴 칸" value={scene.media} color="#2563eb" />
             </div>
           </div>
         );

@@ -5,10 +5,10 @@ import VizFrame from "@/components/viz/VizFrame";
 /** 본문 대응: CoreCharacter.tsx — 코어 성격과 배치 */
 const SCENES = ["성능 코어", "밀도 코어", "같은 소켓 배치", "다른 소켓 배치"] as const;
 const NOTES = [
-  "단일 스레드 성능을 우선한 코어입니다. 한 스레드가 오래 붙잡는 작업에 유리합니다.",
-  "면적과 전력을 아껴 더 많이 넣은 코어입니다. 병렬화가 잘 되는 전처리에 유리합니다.",
-  "가속기와 같은 소켓의 코어·메모리를 쓰면 소켓 간 이동이 없습니다.",
-  "다른 소켓에 묶이면 데이터가 소켓 간 링크를 한 번 더 지나갑니다.",
+  "단일 스레드 성능을 우선한 코어다. 한 스레드가 오래 맡아야 하는 작업에 유리하다.",
+  "면적과 전력을 아껴 더 많이 넣은 코어다. 여러 코어가 나눠 맡을 수 있는 전처리에 유리하다.",
+  "가속기와 같은 소켓의 코어와 메모리를 쓰면 이 데이터가 소켓 사이를 오갈 필요가 없다.",
+  "반대편 소켓에 배치하면 데이터가 소켓 사이의 통로를 한 번 더 지난다.",
 ] as const;
 
 const PERF = "#6366f1";
@@ -22,9 +22,9 @@ export default function CoreViz() {
   return (
     <VizFrame
       eyebrow="코어와 배치"
-      title="같은 코어 수라도 성격과 위치가 다릅니다"
-      description="코어 성격 비교와 두 소켓 배치 문제를 함께 봅니다."
-      note="소켓 간 링크 대역폭은 제품마다 다르며 그림은 홉이 하나 늘어난다는 구조만 보여 줍니다."
+      title="코어 수가 같아도 특성과 위치가 다르다"
+      description="코어의 특성을 비교한 뒤 소켓 둘에 나뉜 장치의 경로를 살펴본다."
+      note="그림은 다른 소켓을 거치면서 통로가 하나 늘어나는 과정을 보여 준다. 소켓 간 대역폭은 제품마다 다르다."
     >
       <div
         id={scenes.playbackId}
@@ -36,7 +36,7 @@ export default function CoreViz() {
         className="flex h-[min(30rem,calc(100svh-15rem))] min-h-[23rem] min-w-0 flex-col overflow-y-auto outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >
         <div className="flex min-h-0 flex-1 flex-col justify-center">
-          <p className="text-[11px] font-black text-primary">Scene · {String(step + 1).padStart(2, "0")}</p>
+          <p className="text-[11px] font-black text-primary">장면 · {String(step + 1).padStart(2, "0")}</p>
           <h4 className="mt-2 text-base font-bold">{SCENES[step]}</h4>
           <svg viewBox="0 0 480 200" className="mt-4 w-full max-w-2xl">
             {step <= 1 ? (
@@ -98,7 +98,7 @@ export default function CoreViz() {
                   <g>
                     <path d="M 120 115 L 224 95 L 256 95 L 368 95" fill="none" stroke={HOP} strokeWidth={1.25} strokeDasharray="4 3" />
                     <text x={24} y={172} fontSize={9} fontWeight={700} fill={HOP}>
-                      반대쪽 메모리 → 홉이 하나 늘고 대역폭이 갈립니다
+                      반대편 메모리 → 소켓 사이 통로를 한 번 더 지난다
                     </text>
                   </g>
                 )}
