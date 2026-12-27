@@ -1,4 +1,6 @@
 import { Fragment, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useParams } from "react-router-dom";
+import { pulseLegend } from "./short-explainer-legend.ts";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { AnimatedSceneControls, StaticSceneList } from "@/components/viz/AnimatedSceneControls";
 import { StableSceneStack } from "@/components/viz/StableSceneStack";
@@ -21,7 +23,7 @@ import {
  *
  * - 장면마다 앞 그림에 요소 하나를 더합니다. 확대 장면(diagram.zoom)은 큰 그림의 상자 하나 안으로 들어가며
  *   위쪽에 "모델 › 2층 › 어텐션" 같은 경로를 보입니다.
- * - 움직이는 점은 두 종류입니다. 속이 빈 분홍 원은 요청·제어, 속이 찬 하늘색 네모는 실제로 옮겨지는 값입니다.
+ * - 움직이는 원과 네모가 가리키는 대상을 각 분야의 용어로 표시한다.
  * - 장면 시간은 narration 길이에 맞춥니다. prefers-reduced-motion이면 자동 재생과 점 이동을 끕니다.
  * - StableSceneStack이 모든 장면을 겹쳐 가장 큰 장면 높이로 고정하므로 넘겨도 카드·버튼이 움직이지 않습니다.
  * - 그림-설명 일치 검사(short-explainer-check.ts)를 개발 모드에서 경고로, 감사 스크립트에서 실패로 돌립니다.
@@ -261,6 +263,8 @@ function Diagram({
 }
 
 function Legend({ kinds }: { kinds: ReadonlySet<ShortPulseKind> }) {
+  const { category } = useParams();
+  const labels = pulseLegend(category);
   return (
     <div data-se-text="small" className="flex min-h-5 flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[14px]" style={{ color: COLOR.muted }}>
       {kinds.has("request") && (
@@ -268,7 +272,7 @@ function Legend({ kinds }: { kinds: ReadonlySet<ShortPulseKind> }) {
           <svg aria-hidden="true" viewBox="0 0 10 10" className="h-2.5 w-2.5">
             <circle cx={5} cy={5} r={3.6} fill="none" stroke={COLOR.request} strokeWidth={1.25} />
           </svg>
-          요청·제어 신호
+          {labels.request}
         </span>
       )}
       {kinds.has("payload") && (
@@ -276,7 +280,7 @@ function Legend({ kinds }: { kinds: ReadonlySet<ShortPulseKind> }) {
           <svg aria-hidden="true" viewBox="0 0 10 10" className="h-2.5 w-2.5">
             <rect x={1.5} y={1.5} width={7} height={7} rx={1.5} fill={COLOR.payload} />
           </svg>
-          옮겨지는 데이터
+          {labels.payload}
         </span>
       )}
     </div>
