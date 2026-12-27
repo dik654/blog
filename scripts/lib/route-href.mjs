@@ -1,8 +1,8 @@
 import { domainOf } from "../../src/content/domains.ts";
 
-/** 앱의 articleHref와 같은 공개 글 경로를 만든다. */
+/** 글이나 책 목차의 분류 키로 공개 주소를 만든다. 쿼리와 절 주소는 유지한다. */
 export function articleHref(route) {
-  return "/" + domainOf(route.split("/", 1)[0]) + "/" + route;
+  return "/" + domainOf(route.split(/[/?#]/, 1)[0]) + "/" + route;
 }
 
 /**

@@ -18,6 +18,7 @@
 // 실패가 하나라도 있으면 exit 1.
 import fs from "node:fs";
 import { chromium } from "playwright";
+import { articleHref } from "./lib/route-href.mjs";
 
 const args = process.argv.slice(2);
 const route = args.find((a) => !a.startsWith("--"));
@@ -171,19 +172,22 @@ function inspectScenes({ minSvg, minHtml, minControls, minButton, minFill, maxOf
   return issues;
 }
 
+const path = articleHref(route);
 const browser = await chromium.launch();
 const report = { route, base, widths: {}, failures: [] };
 for (const width of WIDTHS) {
   const height = width < 640 ? 844 : 1000;
   const context = await browser.newContext({ viewport: { width, height }, reducedMotion: "reduce", permissions: ["clipboard-read", "clipboard-write"] });
   const page = await context.newPage();
-  await page.goto(`${base}/cs/${route}`, { waitUntil: "networkidle", timeout: 120000 });
+  await page.goto(`${base}${path}`, { waitUntil: "networkidle", timeout: 120000 });
   // 책 목차의 "흐름 보기"와 글 머리 "이 장의 흐름 펼치기"처럼 눌러야 나오는 흐름 그림을 모두 펼쳐 같은 기준으로 검사한다.
-  await page.waitForSelector('figure[data-viz="short-explainer"] svg[role=img], [data-flow-toggle], [data-book-position-toggle]', { timeout: 120000 });
+  // 다른 분류에서 온 독자는 첫 장면이 가려지고 해당 권의 장면부터 보일 수 있다.
+  const visibleScene = 'figure[data-viz="short-explainer"]:not(#noscript-article *) svg[role=img]:visible';
+  await page.waitForSelector(`${visibleScene}, [data-flow-toggle]:visible, [data-book-position-toggle]:visible`, { timeout: 120000 });
   for (const toggle of await page.$$('[data-flow-toggle][aria-expanded="false"], [data-book-position-toggle][aria-expanded="false"]')) {
     await toggle.click();
   }
-  await page.waitForSelector('figure[data-viz="short-explainer"]:not(#noscript-article *) svg[role=img]', { state: 'attached', timeout: 120000 });
+  await page.waitForSelector(visibleScene, { timeout: 120000 });
   await page.waitForTimeout(600);
   if (shotsDir) {
     fs.mkdirSync(shotsDir, { recursive: true });
@@ -214,15 +218,24 @@ for (const width of WIDTHS) {
     const goTo = async (index) => {
       if (width >= 640) {
         await fig.$$eval("[data-viz-desktop-controls] button[aria-pressed]", (bs, i) => bs[i].click(), index);
-      } else {
+      } else if (index === 0) {
+        // 목차의 현재 권처럼 중간에서 시작한 그림만 처음으로 되돌린다.
         for (let k = 0; k < count; k++) {
           const prev = await fig.$('button[aria-label="이전 장면"]');
           if (await prev.isDisabled()) break;
           await prev.click();
         }
-        for (let k = 0; k < index; k++) await (await fig.$('button[aria-label="다음 장면"]')).click();
+      } else {
+        // 0, 1, … 순서로 검사한다. 이미 검사한 장면은 다시 거치지 않는다.
+        const next = await fig.$('button[aria-label="다음 장면"]');
+        if (await next.isDisabled()) throw new Error(`${id} 장면 ${index + 1}로 갈 수 없습니다`);
+        await next.click();
       }
       await page.waitForTimeout(60);
+      const current = await fig.$eval("button[data-scene-ref]", (el) => el.dataset.sceneRef);
+      if (current !== `S-${id}-${index + 1}`) {
+        issues.push(`${id} 장면 ${index + 1}의 참조 코드가 ${current}입니다`);
+      }
     };
     await goTo(0);
     const first = await measure();
