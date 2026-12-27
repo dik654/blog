@@ -6761,7 +6761,7 @@
     {
       "route": "p2p/tls-fundamentals",
       "publicPath": "cs/p2p/tls-fundamentals",
-      "title": "TLS 1.3 기초: 핸드셰이크, AEAD, 키 스케줄",
+      "title": "TLS 1.3의 핸드셰이크와 키 스케줄, AEAD 레코드 보호",
       "catalogIndex": 673,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -6771,7 +6771,7 @@
     {
       "route": "p2p/quic-fundamentals",
       "publicPath": "cs/p2p/quic-fundamentals",
-      "title": "QUIC 프로토콜 기초: UDP 기반 차세대 전송 계층",
+      "title": "QUIC에서 여러 스트림을 한 연결로 보내는 법",
       "catalogIndex": 674,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -6781,7 +6781,7 @@
     {
       "route": "p2p/nat-traversal",
       "publicPath": "cs/p2p/nat-traversal",
-      "title": "NAT Traversal: 관측 주소에서 실제 경로 선택까지",
+      "title": "NAT 뒤에서 주소를 확인하고 실제 경로를 고르는 법",
       "catalogIndex": 675,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -6791,7 +6791,7 @@
     {
       "route": "p2p/gossip-fundamentals",
       "publicPath": "cs/p2p/gossip-fundamentals",
-      "title": "Gossip은 왜 중복해서 보내는가: m42로 보는 GossipSub",
+      "title": "GossipSub에서 메시지 m42가 여러 길로 퍼지는 이유",
       "catalogIndex": 676,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -6861,7 +6861,7 @@
     {
       "route": "p2p/kubo",
       "publicPath": "cs/p2p/kubo",
-      "title": "Kubo: CID에서 provider·Bitswap·pin/GC까지",
+      "title": "Kubo가 CID로 블록을 받아 보관하는 과정",
       "catalogIndex": 683,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -6871,7 +6871,7 @@
     {
       "route": "p2p/libp2p",
       "publicPath": "cs/p2p/libp2p",
-      "title": "rust-libp2p: 주소에서 protocol event까지",
+      "title": "rust-libp2p로 밥에게 핑 한 번 보내기",
       "catalogIndex": 684,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -6881,7 +6881,7 @@
     {
       "route": "p2p/libp2p-tcp",
       "publicPath": "cs/p2p/libp2p-tcp",
-      "title": "libp2p TCP: 주소에서 Swarm-ready 연결까지",
+      "title": "libp2p에서 TCP 연결을 준비하는 시간",
       "catalogIndex": 685,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -6891,7 +6891,7 @@
     {
       "route": "p2p/libp2p-quic",
       "publicPath": "cs/p2p/libp2p-quic",
-      "title": "rust-libp2p QUIC: PeerId 인증부터 stream까지",
+      "title": "rust-libp2p QUIC으로 밥에게 보고서를 요청하는 과정",
       "catalogIndex": 686,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -6901,7 +6901,7 @@
     {
       "route": "p2p/libp2p-noise",
       "publicPath": "cs/p2p/libp2p-noise",
-      "title": "libp2p Noise: XX에서 PeerId와 secure I/O까지",
+      "title": "libp2p Noise로 상대의 PeerId를 확인하는 과정",
       "catalogIndex": 687,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -6911,7 +6911,7 @@
     {
       "route": "p2p/libp2p-yamux",
       "publicPath": "cs/p2p/libp2p-yamux",
-      "title": "rust-libp2p Yamux: 독립 stream과 공유 connection",
+      "title": "rust-libp2p Yamux가 연결 하나를 여러 스트림으로 나누는 방법",
       "catalogIndex": 688,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -6921,7 +6921,7 @@
     {
       "route": "p2p/libp2p-gossipsub",
       "publicPath": "cs/p2p/libp2p-gossipsub",
-      "title": "rust-libp2p GossipSub: publish·heartbeat·peer score",
+      "title": "GossipSub에서 보고서 공지가 퍼지는 과정",
       "catalogIndex": 689,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -6931,7 +6931,7 @@
     {
       "route": "p2p/bittorrent",
       "publicPath": "cs/p2p/bittorrent",
-      "title": "BitTorrent: block으로 받고 piece로 믿는 이유",
+      "title": "비트토렌트가 블록을 모아 조각별로 검증하는 이유",
       "catalogIndex": 690,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -6941,7 +6941,7 @@
     {
       "route": "p2p/rqbit",
       "publicPath": "cs/p2p/rqbit",
-      "title": "rqbit: peer 후보부터 piece hash·range stream까지",
+      "title": "rqbit가 블록을 받아 검증한 구간을 내보내는 과정",
       "catalogIndex": 691,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -6951,7 +6951,7 @@
     {
       "route": "p2p/iroh",
       "publicPath": "cs/p2p/iroh",
-      "title": "Iroh: 주소 후보에서 인증 연결·payload 검증까지",
+      "title": "Iroh로 밥에게 연결해 보고서를 받는 과정",
       "catalogIndex": 692,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -8901,7 +8901,7 @@
     {
       "route": "macro/aggregation-and-composition",
       "publicPath": "economics/macro/aggregation-and-composition",
-      "title": "한 사람에게 맞는 답이 모두에게 맞지는 않습니다",
+      "title": "모두가 아끼면 저축도 늘어날까?",
       "catalogIndex": 887,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -8911,7 +8911,7 @@
     {
       "route": "macro/why-per-head-stalls",
       "publicPath": "economics/macro/why-per-head-stalls",
-      "title": "총량이 늘어도 한 사람 몫은 제자리일 수 있습니다",
+      "title": "식량이 늘어도 한 사람 몫은 줄 수 있다",
       "catalogIndex": 888,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -8921,7 +8921,7 @@
     {
       "route": "macro/what-the-price-level-hides",
       "publicPath": "economics/macro/what-the-price-level-hides",
-      "title": "값이 올랐다는 말은 네 자리 중 어디가 움직였는지를 말하지 않습니다",
+      "title": "물가가 두 배가 된 원인을 식으로 알 수 있을까?",
       "catalogIndex": 889,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -8931,7 +8931,7 @@
     {
       "route": "macro/who-counts-as-unemployed",
       "publicPath": "economics/macro/who-counts-as-unemployed",
-      "title": "실업자는 세 조건을 통과한 사람으로 정의됩니다",
+      "title": "실업률이 내리면 취업자가 늘었을까?",
       "catalogIndex": 890,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -8941,7 +8941,7 @@
     {
       "route": "macro/what-ricardo-assumed",
       "publicPath": "economics/macro/what-ricardo-assumed",
-      "title": "리카도의 논증은 자본이 국경을 넘지 않는다는 전제 위에 있습니다",
+      "title": "리카도는 자본이 국경을 넘기 어렵다고 봤다",
       "catalogIndex": 891,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -8951,7 +8951,7 @@
     {
       "route": "macro/global-capital-and-policy",
       "publicPath": "economics/macro/global-capital-and-policy",
-      "title": "국가 정책은 국제 자금의 제약을 지나 환율·금리·자산값에 닿는다",
+      "title": "달러 빚을 갚을 때 원화가 더 필요한 이유",
       "catalogIndex": 892,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -8961,7 +8961,7 @@
     {
       "route": "macro/narratives-and-market-regimes",
       "publicPath": "economics/macro/narratives-and-market-regimes",
-      "title": "대세는 사람들이 믿는 이야기와 실제 자금 제약이 서로를 바꿀 때 생긴다",
+      "title": "가격이 오르면 전망대로 돈을 벌었다고 봐도 될까?",
       "catalogIndex": 893,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -8971,7 +8971,7 @@
     {
       "route": "business/business-model-cashflow",
       "publicPath": "economics/business/business-model-cashflow",
-      "title": "사업 모델은 누가 먼저 돈을 내고 어떤 약속으로 회수하는가",
+      "title": "상품이 팔린 날과 판매 대금을 받은 날은 왜 다를까?",
       "catalogIndex": 894,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -8981,7 +8981,7 @@
     {
       "route": "business/shop-unit-economics",
       "publicPath": "economics/business/shop-unit-economics",
-      "title": "가게 한 곳은 하루 몇 건을 팔아야 월세와 인건비를 내는가",
+      "title": "한 잔에 6천 원을 받는 카페의 손익분기점은 몇 잔일까?",
       "catalogIndex": 895,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -8991,7 +8991,7 @@
     {
       "route": "business/shop-site-selection",
       "publicPath": "economics/business/shop-site-selection",
-      "title": "가게 자리는 발길보다 구매할 사람과 허용된 용도를 먼저 본다",
+      "title": "하루 1천 명이 지나는 길에서 가게 자리를 고르는 법",
       "catalogIndex": 896,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -9331,7 +9331,7 @@
     {
       "route": "firms/why-firms-exist",
       "publicPath": "economics/firms/why-firms-exist",
-      "title": "기업은 왜 존재할까: 같은 여섯 일의 비용과 계약",
+      "title": "여섯 가지 일 중 회사가 직접 맡을 일은 몇 개일까?",
       "catalogIndex": 930,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -9341,7 +9341,7 @@
     {
       "route": "firms/scale-and-cost-structure",
       "publicPath": "economics/firms/scale-and-cost-structure",
-      "title": "규모와 비용: 같은 부품의 세 생산 방법",
+      "title": "부품 20개와 100개에 어느 설비가 더 쌀까?",
       "catalogIndex": 931,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -9351,7 +9351,7 @@
     {
       "route": "firms/market-power-and-markup",
       "publicPath": "economics/firms/market-power-and-markup",
-      "title": "시장 지배력과 가격: 더 팔 때 매출과 이익이 달라지는 이유",
+      "title": "값을 내려 더 팔면 이익도 늘어날까?",
       "catalogIndex": 932,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -9361,7 +9361,7 @@
     {
       "route": "labor/wage-floor-natural-experiment",
       "publicPath": "economics/labor/wage-floor-natural-experiment",
-      "title": "최저임금: 총임금 계산과 두 지역의 고용 비교",
+      "title": "최저임금이 오르면 가게는 일을 더 맡길까?",
       "catalogIndex": 933,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -9371,7 +9371,7 @@
     {
       "route": "labor/measuring-the-spread",
       "publicPath": "economics/labor/measuring-the-spread",
-      "title": "벌어진 정도는 표가 아니라 곡선으로 잽니다",
+      "title": "열 사람이 100달러를 나눌 때 지니계수가 놓치는 것",
       "catalogIndex": 934,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -9441,7 +9441,7 @@
     {
       "route": "markets/bond-pricing-and-yield-curve",
       "publicPath": "finance/markets/bond-pricing-and-yield-curve",
-      "title": "채권 가격과 수익률은 같은 정보를 반대 방향으로 적은 것입니다",
+      "title": "채권 가격과 수익률은 왜 반대로 움직일까?",
       "catalogIndex": 941,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -9451,7 +9451,7 @@
     {
       "route": "markets/equity-claims-and-valuation",
       "publicPath": "finance/markets/equity-claims-and-valuation",
-      "title": "주주는 아무것도 약속받지 못한 대신 남는 것을 전부 갖습니다",
+      "title": "보통주 주주는 마지막에 남은 몫을 받는다",
       "catalogIndex": 942,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -9471,7 +9471,7 @@
     {
       "route": "markets/funds-etfs-and-etns",
       "publicPath": "finance/markets/funds-etfs-and-etns",
-      "title": "ETF와 ETN은 거래 화면이 비슷해도 손에 쥔 청구권이 다르다",
+      "title": "ETF 한 좌와 ETN 한 장을 사면 각각 어떤 권리가 생길까?",
       "catalogIndex": 944,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -9481,7 +9481,7 @@
     {
       "route": "markets/securitization-and-tranches",
       "publicPath": "finance/markets/securitization-and-tranches",
-      "title": "유동화는 대출의 현금흐름을 옮기고 손실을 받는 순서를 나눈다",
+      "title": "대출을 유동화하면 누가 먼저 돈을 받고 누가 먼저 잃을까?",
       "catalogIndex": 945,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -9491,7 +9491,7 @@
     {
       "route": "markets/forwards-and-futures",
       "publicPath": "finance/markets/forwards-and-futures",
-      "title": "선물은 미래 가격을 고정하면서 반대편에 같은 크기의 위험을 건넨다",
+      "title": "밀값을 정한 뒤에도 선도와 선물에서 오갈 돈은 다르다",
       "catalogIndex": 946,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -9501,7 +9501,7 @@
     {
       "route": "markets/options-and-asymmetric-payoffs",
       "publicPath": "finance/markets/options-and-asymmetric-payoffs",
-      "title": "옵션은 손해를 피할 선택권을 사고 그 값으로 프리미엄을 낸다",
+      "title": "옵션을 산 사람이 권리를 행사해도 손해를 볼 수 있는 이유",
       "catalogIndex": 947,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -9511,7 +9511,7 @@
     {
       "route": "markets/covered-calls-and-income-funds",
       "publicPath": "finance/markets/covered-calls-and-income-funds",
-      "title": "커버드콜은 상승 일부를 팔아 현금을 받고 주가 하락은 감당한다",
+      "title": "커버드콜은 프리미엄을 받고 주가 상승분 일부를 넘긴다",
       "catalogIndex": 948,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -9521,7 +9521,7 @@
     {
       "route": "markets/swaps-and-credit-risk",
       "publicPath": "finance/markets/swaps-and-credit-risk",
-      "title": "스왑은 서로 다른 조건의 현금흐름을 교환한다",
+      "title": "스왑에서 실제로 오가는 돈은 어떻게 정해질까?",
       "catalogIndex": 949,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -9531,7 +9531,7 @@
     {
       "route": "markets/no-arbitrage-cost-of-carry-and-basis",
       "publicPath": "finance/markets/no-arbitrage-cost-of-carry-and-basis",
-      "title": "선물 가격은 전망보다 먼저 보유비용으로 묶인다: 무차익·베이시스",
+      "title": "선물 가격을 현물 보유비용과 비교하는 이유",
       "catalogIndex": 950,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -9541,7 +9541,7 @@
     {
       "route": "markets/clearing-margin-and-default-waterfall",
       "publicPath": "finance/markets/clearing-margin-and-default-waterfall",
-      "title": "선물의 이익과 손실은 매일 현금으로 움직인다: 청산·증거금",
+      "title": "선물 손익을 매일 정산할 때 증거금은 어떻게 달라질까?",
       "catalogIndex": 951,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -9551,7 +9551,7 @@
     {
       "route": "markets/option-replication-and-put-call-parity",
       "publicPath": "finance/markets/option-replication-and-put-call-parity",
-      "title": "옵션 가격은 같은 지급을 만드는 주식과 현금에서 출발한다",
+      "title": "주식 반 주와 빚으로 콜옵션의 만기 지급을 맞추는 법",
       "catalogIndex": 952,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -9561,7 +9561,7 @@
     {
       "route": "markets/option-greeks-volatility-and-dynamic-hedging",
       "publicPath": "finance/markets/option-greeks-volatility-and-dynamic-hedging",
-      "title": "옵션 손익은 가격·시간·변동성 변화가 함께 만든다: 그릭스와 헤지",
+      "title": "주가가 그대로여도 옵션 가격과 헤지 수량이 달라지는 이유",
       "catalogIndex": 953,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -9571,7 +9571,7 @@
     {
       "route": "markets/interest-rate-derivatives-from-fra-to-swaptions",
       "publicPath": "finance/markets/interest-rate-derivatives-from-fra-to-swaptions",
-      "title": "한 번의 금리 고정이 스왑·캡·스왑션으로 이어진다",
+      "title": "대출 이자의 차액을 정산하는 선도금리계약과 스왑, 금리 옵션",
       "catalogIndex": 954,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -9581,7 +9581,7 @@
     {
       "route": "markets/derivatives-suitability-disclosure-and-sales-practice",
       "publicPath": "finance/markets/derivatives-suitability-disclosure-and-sales-practice",
-      "title": "파생상품 판매는 고객 정보·적합성·설명·기록을 남기는 일이다",
+      "title": "수출대금보다 더 많은 달러를 팔아야 하는 환헤지 계약을 권한다면",
       "catalogIndex": 955,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -9591,7 +9591,7 @@
     {
       "route": "markets/currency-hedging-forward-points-and-cross-currency-basis",
       "publicPath": "finance/markets/currency-hedging-forward-points-and-cross-currency-basis",
-      "title": "환헤지는 받을 돈과 낼 돈을 맞춘 뒤 선도포인트와 베이시스를 본다",
+      "title": "석 달 뒤 받을 달러 중 얼마를 어떤 환율로 미리 팔까?",
       "catalogIndex": 956,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -9601,7 +9601,7 @@
     {
       "route": "markets/commodity-carry-convenience-yield-and-roll",
       "publicPath": "finance/markets/commodity-carry-convenience-yield-and-roll",
-      "title": "원자재 선물은 창고·편의수익·인도와 롤오버를 함께 봐야 한다",
+      "title": "원유 재고를 지금 쓸 수 있다는 이점은 선물 가격에 어떻게 반영될까?",
       "catalogIndex": 957,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -9611,7 +9611,7 @@
     {
       "route": "markets/option-strategies-and-structured-notes",
       "publicPath": "finance/markets/option-strategies-and-structured-notes",
-      "title": "구조화 상품은 채권과 옵션으로 풀어 지급식과 꼬리손실을 읽는다",
+      "title": "구조화채권의 추가 지급은 왜 상한에서 멈출까?",
       "catalogIndex": 958,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -9621,7 +9621,7 @@
     {
       "route": "markets/credit-derivatives-default-risk-and-tranches",
       "publicPath": "finance/markets/credit-derivatives-default-risk-and-tranches",
-      "title": "CDS는 부도 손실을 옮기고 지수 트랜치는 손실 순서를 나눈다",
+      "title": "회사채를 계속 보유하면서 신용사건에 따른 손실을 옮기려면",
       "catalogIndex": 959,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -9631,7 +9631,7 @@
     {
       "route": "markets/otc-master-agreement-collateral-netting-and-cva",
       "publicPath": "finance/markets/otc-master-agreement-collateral-netting-and-cva",
-      "title": "장외파생의 실제 위험은 기본계약·상계·담보·CVA가 함께 정한다",
+      "title": "장외거래를 상계하고 담보를 빼면 얼마가 남을까?",
       "catalogIndex": 960,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -9641,7 +9641,7 @@
     {
       "route": "markets/var-expected-shortfall-stress-and-model-risk",
       "publicPath": "finance/markets/var-expected-shortfall-stress-and-model-risk",
-      "title": "시장위험은 VaR의 문턱, 예상손실의 꼬리, 스트레스의 사건으로 본다",
+      "title": "손실을 어디까지 감당할까? VaR와 ES, 스트레스 시험의 차이",
       "catalogIndex": 961,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -9651,7 +9651,7 @@
     {
       "route": "markets/minimum-variance-hedge-ratio-and-basis-risk",
       "publicPath": "finance/markets/minimum-variance-hedge-ratio-and-basis-risk",
-      "title": "헤지 계약 수는 금액보다 두 가격이 함께 움직인 기록으로 정한다",
+      "title": "재고 가격의 변동 위험을 줄이려면 선물을 몇 계약 팔아야 할까?",
       "catalogIndex": 962,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -9661,7 +9661,7 @@
     {
       "route": "markets/binomial-black-scholes-and-early-exercise",
       "publicPath": "finance/markets/binomial-black-scholes-and-early-exercise",
-      "title": "옵션 가격은 나무를 거꾸로 접으며 조기행사 선택까지 비교한다",
+      "title": "미국형 풋은 언제 행사할까? 이항모형으로 구한 옵션 가격",
       "catalogIndex": 963,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -9671,7 +9671,7 @@
     {
       "route": "markets/implied-volatility-surface-skew-and-smile",
       "publicPath": "finance/markets/implied-volatility-surface-skew-and-smile",
-      "title": "옵션 가격의 변동성은 행사가와 만기마다 다른 표면을 만든다",
+      "title": "한 주식의 옵션마다 내재변동성이 다른 이유",
       "catalogIndex": 964,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -9681,7 +9681,7 @@
     {
       "route": "markets/yield-curve-bootstrapping-multicurve-and-key-rate-hedging",
       "publicPath": "finance/markets/yield-curve-bootstrapping-multicurve-and-key-rate-hedging",
-      "title": "금리곡선은 할인계수를 차례로 풀고 만기별 위험을 따로 헤지한다",
+      "title": "할인계수를 만기별로 구하고 금리 위험을 나누는 방법",
       "catalogIndex": 965,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -9691,7 +9691,7 @@
     {
       "route": "markets/xva-funding-margin-and-wrong-way-risk",
       "publicPath": "finance/markets/xva-funding-margin-and-wrong-way-risk",
-      "title": "파생상품 가격에는 신용·자금·증거금 비용과 함께 움직이는 위험이 붙는다",
+      "title": "파생상품 가치에 신용위험과 자금조달 비용을 반영하는 방법",
       "catalogIndex": 966,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -9701,7 +9701,7 @@
     {
       "route": "markets/market-risk-backtesting-pnl-attribution-and-model-governance",
       "publicPath": "finance/markets/market-risk-backtesting-pnl-attribution-and-model-governance",
-      "title": "시장위험 모형은 예외·손익 차이·독립 검증으로 계속 시험한다",
+      "title": "시장위험 모형이 놓친 손실을 어떻게 찾을까?",
       "catalogIndex": 967,
       "status": "reviewed",
       "provenance": "checkpoint",
