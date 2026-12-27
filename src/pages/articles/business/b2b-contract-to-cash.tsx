@@ -4,7 +4,7 @@ import Field from "./b2b-contract-to-cash/Field";
 import Limits from "./b2b-contract-to-cash/Limits";
 
 /**
- * 검수가 늦으면 현금이 한 달 밀린다
+ * 검수가 보름 늦어지면 입금은 왜 한 달 밀릴까?
  *
  * 근거: docs/company-operations-research-2026-12-12/02-revenue-contracts-public.md 1절(B2B 파이프라인, 하도급법·전자어음·
  *       부가가치세법), 2절(MSA/SOW·SLA·하자보수·IP·손해배상 한도), 3절(SaaS 매출 인식·지표·채널), 7절(해외 매출)과

@@ -578,288 +578,288 @@ export const marketsArticles: Article[] = [
     },
   {
       slug: "multi-asset-options-correlation-and-rare-event-simulation",
-      title: "함께 떨어질 때 가격이 바뀐다: 다중자산 옵션과 희귀사건 시뮬레이션",
+      title: "다중자산 옵션에서 상관과 희귀사건이 가격에 미치는 영향을 구한다",
       subcategory: "markets-derivatives",
       sections: [
     {
       "id": "overview",
-      "title": "1. 자산을 둘로 늘리면 가격은 변동성보다 함께 움직이는 방식에 민감해집니다"
+      "title": "1. 두 자산을 반씩 담으면 변동성이 얼마나 낮아질까?"
     },
     {
       "id": "black-box",
-      "title": "2. 개별 분포·의존 구조·지급식·표본 오차를 따로 엽니다"
+      "title": "2. 개별 자산의 분포와 두 자산의 관계를 구분한다"
     },
     {
       "id": "case",
-      "title": "3. 상관 0과 1에서 바구니 변동성은 14.14%와 20%로 갈립니다"
+      "title": "3. 상관이 0이면 변동성은 약 14.14%, 1이면 20%다"
     },
     {
       "id": "picture",
-      "title": "4. 같은 난수에서 두 자산 경로와 지급액을 함께 만듭니다"
+      "title": "4. 독립 난수를 두 자산이 함께 받는 충격으로 바꾼다"
     },
     {
       "id": "need",
-      "title": "5. 10만 경로에서 10번만 나오면 0.01%도 매우 거친 추정입니다"
+      "title": "5. 10만 경로 중 10번 나온 사건의 추정 확률 0.01%를 얼마나 믿을 수 있을까?"
     },
     {
       "id": "names",
-      "title": "6. 상관 위험·꼬리 의존·중요도 표본추출에 이름을 붙입니다"
+      "title": "6. 상관 위험과 꼬리 의존, 중요도 표본추출은 어떻게 다를까?"
     },
     {
       "id": "mechanism",
-      "title": "7. 상관행렬을 보정하고 희귀 지급의 오차까지 보고합니다"
+      "title": "7. 시세에 맞춘 모형으로 드문 지급을 추정하고 오차를 보고한다"
     },
     {
       "id": "source",
-      "title": "8. MIT 강의는 난수 생성 뒤 분산감소와 준몬테카를로를 잇습니다"
+      "title": "8. MIT 강의에서 난수와 분산감소 기법을 함께 다루는 이유"
     },
     {
       "id": "comparison",
-      "title": "9. 희귀사건 표본추출은 자주 보게 만든 뒤 확률 무게를 되돌립니다"
+      "title": "9. 드문 사건을 자주 뽑으면 어떤 가중치가 필요할까?"
     },
     {
       "id": "limits",
-      "title": "10. 평시 상관행렬 하나로 위기 동시하락을 확정하지 않습니다"
+      "title": "10. 표준오차가 작아도 위기의 동반 하락을 놓칠 수 있다"
     }
   ],
       component: () => import("@/pages/articles/markets/derivatives/multi-asset-options-correlation-and-rare-event-simulation"),
     },
   {
       slug: "canada-hong-kong-switzerland-retail-derivatives-and-market-rules",
-      title: "같은 5배 상품도 질문이 다르다: 캐나다·홍콩·스위스 파생상품 규칙",
+      title: "예치금의 5배에 노출된 거래를 캐나다·홍콩·스위스에서 비교한다",
       subcategory: "markets-derivatives",
       sections: [
     {
       "id": "overview",
-      "title": "1. 같은 5배 파생상품도 세 나라에서 먼저 묻는 질문이 다릅니다"
+      "title": "1. 같은 5배 노출이라도 관할마다 확인할 조건이 다르다"
     },
     {
       "id": "black-box",
-      "title": "2. 고객 분류·서비스·상품 복잡성·시장 통제의 네 칸을 엽니다"
+      "title": "2. 고객 분류와 서비스, 상품의 복잡성과 시장 규칙을 구분한다"
     },
     {
       "id": "case",
-      "title": "3. 20으로 100을 움직이면 12% 하락 손실 12가 한도 10을 넘습니다"
+      "title": "3. 20으로 100에 노출되면 12% 하락 때 손실 12가 한도 10을 넘는다"
     },
     {
       "id": "picture",
-      "title": "4. 공통 사실관계를 세 갈래 법률 질문으로 나눕니다"
+      "title": "4. 같은 손실을 캐나다와 홍콩, 스위스에서 어떻게 따질까?"
     },
     {
       "id": "need",
-      "title": "5. 고객 자산 규모만으로 지식과 손실 감당력을 대신하지 않습니다"
+      "title": "5. 보유 자산만으로는 지식과 손실 감당력을 알 수 없다"
     },
     {
       "id": "names",
-      "title": "6. 당사자 지위·복잡상품 판단·서비스별 검사에 이름을 붙입니다"
+      "title": "6. 당사자 지위와 복잡상품 분류, 서비스별 검사를 구별한다"
     },
     {
       "id": "mechanism",
-      "title": "7. 손실 12 사례를 분류에서 주문 기록까지 따라갑니다"
+      "title": "7. 손실 12가 예상될 때 어떤 근거를 기록할까?"
     },
     {
       "id": "source",
-      "title": "8. 캐나다 NI 93-101은 당사자 정보와 적합성을 연결합니다"
+      "title": "8. 캐나다 NI 93-101은 거래의 적합성을 어떻게 판단할까?"
     },
     {
       "id": "comparison",
-      "title": "9. 홍콩의 복잡상품과 스위스의 서비스 검사는 출발점이 다릅니다"
+      "title": "9. 홍콩은 복잡상품 여부를, 스위스는 제공한 서비스를 살핀다"
     },
     {
       "id": "limits",
-      "title": "10. 세 나라 비교표는 최신 법률의 적용 판단을 대신하지 않습니다"
+      "title": "10. 실제 적용 여부는 거래 시점의 관할과 규칙에 달려 있다"
     }
   ],
       component: () => import("@/pages/articles/markets/derivatives/canada-hong-kong-switzerland-retail-derivatives-and-market-rules"),
     },
   {
       slug: "krx-derivatives-contract-orders-and-daily-settlement",
-      title: "지수 2포인트가 50만 원이 되는 길: KRX 계약·주문·일일정산",
+      title: "코스피 지수선물 2포인트 하락이 손실 50만 원이 되는 과정",
       subcategory: "markets-derivatives",
       sections: [
     {
       "id": "overview",
-      "title": "1. 지수선물 1계약이 2포인트 내리면 장부에서 50만 원이 빠집니다"
+      "title": "1. 지수선물 1계약을 샀는데 2포인트 내리면 50만 원을 잃는다"
     },
     {
       "id": "black-box",
-      "title": "2. 계약명세·주문·체결·청산의 네 장부를 나눕니다"
+      "title": "2. 계약명세에서 청산까지 어떤 규칙이 적용될까?"
     },
     {
       "id": "case",
-      "title": "3. 330에서 328로 간 2포인트는 50만 원 손실입니다"
+      "title": "3. 330에 사서 328로 정산하면 2포인트 차이로 50만 원을 잃는다"
     },
     {
       "id": "picture",
-      "title": "4. 주문 1건이 우선순위와 일일정산을 거쳐 현금이 됩니다"
+      "title": "4. 주문 1건이 체결된 뒤 계좌 잔액이 바뀌는 과정"
     },
     {
       "id": "need",
-      "title": "5. 주문이 체결됐다는 말과 계약이 끝났다는 말은 다릅니다"
+      "title": "5. 주문이 일부 체결되면 남은 수량은 어떻게 될까?"
     },
     {
       "id": "names",
-      "title": "6. 계약승수·주문조건·일일정산에 이름을 붙입니다"
+      "title": "6. 계약승수와 주문조건, 일일정산은 어디에 쓰일까?"
     },
     {
       "id": "mechanism",
-      "title": "7. 지정가 매수에서 50만 원 출금까지 따라갑니다"
+      "title": "7. 지정가 매수부터 계좌에서 50만 원이 빠지기까지"
     },
     {
       "id": "source",
-      "title": "8. KRX 계약명세는 포인트를 현금으로 바꾸는 규칙을 정합니다"
+      "title": "8. 한국거래소 계약명세에서 호가 한 칸의 금액을 찾는다"
     },
     {
       "id": "comparison",
-      "title": "9. KRX는 시장가 외에도 남은 수량의 처리 조건을 구분합니다"
+      "title": "9. 체결되지 않은 주문과 만기까지 남은 계약은 어떻게 다를까?"
     },
     {
       "id": "limits",
-      "title": "10. 거래소 규격을 알아도 유동성과 급변 손실은 남습니다"
+      "title": "10. 가격제한폭과 증거금만으로는 손실의 상한을 정할 수 없다"
     }
   ],
       component: () => import("@/pages/articles/markets/derivatives/krx-derivatives-contract-orders-and-daily-settlement"),
     },
   {
       slug: "portfolio-compression-risk-tolerances-and-records",
-      title: "총 명목 200을 0으로 줄여도 위험은 따로 잰다: 거래 압축",
+      title: "스왑의 총 명목원금을 200에서 0으로 줄여도 위험은 따로 계산한다",
       subcategory: "markets-derivatives",
       sections: [
     {
       "id": "overview",
-      "title": "1. 위험이 0인 스왑 세 건에도 명목원금 200이 남을 수 있습니다"
+      "title": "1. 순 금리 노출이 0인 스왑에도 총 명목원금 200이 남는다"
     },
     {
       "id": "black-box",
-      "title": "2. 거래자료·허용오차·대체계약·법률효과를 따로 엽니다"
+      "title": "2. 상쇄되는 스왑을 종료하려면 무엇에 합의해야 할까?"
     },
     {
       "id": "case",
-      "title": "3. 100−60−40=0이면 총 명목 200을 0으로 줄일 수 있습니다"
+      "title": "3. 100−60−40=0이면 언제 총 명목원금 200을 0으로 줄일 수 있을까?"
     },
     {
       "id": "picture",
-      "title": "4. 장부 대사에서 종료 확인서까지 한 주기를 따라갑니다"
+      "title": "4. 장부를 대조한 뒤 계약 종료를 확정한다"
     },
     {
       "id": "need",
-      "title": "5. 총 명목을 줄여도 시장위험이 같은지는 따로 검사해야 합니다"
+      "title": "5. 총 명목원금을 줄인 뒤에도 시장위험을 따로 잰다"
     },
     {
       "id": "names",
-      "title": "6. 압축 주기·위험 허용오차·총 명목 경계에 이름을 붙입니다"
+      "title": "6. 압축 절차와 위험 허용오차, 총 명목원금의 의미"
     },
     {
       "id": "mechanism",
-      "title": "7. 세 거래를 종료하고 다섯 장부를 다시 맞춥니다"
+      "title": "7. 세 거래를 종료하고 다섯 장부를 다시 맞춘다"
     },
     {
       "id": "source",
-      "title": "8. CFTC 규칙은 압축을 종료와 대체를 통한 거래 감소로 설명합니다"
+      "title": "8. 미국에서는 어떤 스왑을 종료하거나 대체할까?"
     },
     {
       "id": "comparison",
-      "title": "9. BIS는 총 명목 감소만으로 위험 감소를 읽지 말라고 경계합니다"
+      "title": "9. BIS가 설명한 총 명목원금 감소의 의미"
     },
     {
       "id": "limits",
-      "title": "10. 압축은 부도 위험과 현금 부족을 없애지 않습니다"
+      "title": "10. 계약이 줄어도 부도 위험과 현금 부족은 남을 수 있다"
     }
   ],
       component: () => import("@/pages/articles/markets/derivatives/portfolio-compression-risk-tolerances-and-records"),
     },
   {
       slug: "collateral-optimization-eligibility-haircuts-and-liquidity",
-      title: "담보 10을 가장 싸게 채우는 법: 적격성·할인율·유동성",
+      title: "담보 10을 채울 때 비용과 현금 여유를 함께 따진다",
       subcategory: "markets-derivatives",
       sections: [
     {
       "id": "overview",
-      "title": "1. 같은 담보 10을 채워도 묶이는 자금 비용은 다릅니다"
+      "title": "1. 담보 10을 채우는 비용은 자산마다 다르다"
     },
     {
       "id": "black-box",
-      "title": "2. 의무·자산·계약·유동성의 네 장부를 엽니다"
+      "title": "2. 계약상 의무와 가용 자산, 담보 조건과 유동성을 확인한다"
     },
     {
       "id": "case",
-      "title": "3. 할인율 5%와 15%는 필요한 시장가를 10.53과 11.76으로 바꿉니다"
+      "title": "3. 할인율이 5%면 약 10.53, 15%면 약 11.76이 필요하다"
     },
     {
       "id": "picture",
-      "title": "4. 적격성 필터를 먼저 통과한 뒤 비용을 비교합니다"
+      "title": "4. 쓸 수 있는 자산을 고른 뒤 비용을 비교한다"
     },
     {
       "id": "need",
-      "title": "5. 오늘 가장 싼 배정이 내일의 현금 부족을 만들 수 있습니다"
+      "title": "5. 오늘 비용을 아끼다가 내일 현금이 모자랄 수 있다"
     },
     {
       "id": "names",
-      "title": "6. 최소비용 담보·적격성 제약·유동성 완충에 이름을 붙입니다"
+      "title": "6. 비용을 줄이려면 어떤 조건을 지켜야 할까?"
     },
     {
       "id": "mechanism",
-      "title": "7. B를 5만 쓰고 나머지 5를 A로 채웁니다"
+      "title": "7. 인정 가치로 B를 5까지 쓰고 나머지 5는 A로 채운다"
     },
     {
       "id": "source",
-      "title": "8. BCBS·IOSCO는 적격성·할인율·집중·잘못된 방향을 함께 봅니다"
+      "title": "8. 담보를 제공하는 회사의 신용과 담보 가치가 함께 떨어진다면?"
     },
     {
       "id": "comparison",
-      "title": "9. ISDA 운영 지침은 계산 뒤 배정·교체·결제까지 잇습니다"
+      "title": "9. 담보를 배정한 뒤 교체와 수탁, 결제까지 확인한다"
     },
     {
       "id": "limits",
-      "title": "10. 최저비용 숫자는 법률·결제·시장 충격을 대신하지 않습니다"
+      "title": "10. 가장 저렴한 조합도 시장 상황에 따라 달라진다"
     }
   ],
       component: () => import("@/pages/articles/markets/derivatives/collateral-optimization-eligibility-haircuts-and-liquidity"),
     },
   {
       slug: "ccp-default-management-hedging-auction-and-porting",
-      title: "회원 부도 뒤 +80을 누가 떠안는가: CCP 헤지·경매·포지션 이전",
+      title: "회원이 부도나면 청산소는 민감도 +80을 어떻게 줄일까?",
       subcategory: "markets-derivatives",
       sections: [
     {
       "id": "overview",
-      "title": "1. 회원이 부도나면 청산소는 +80의 민감도를 먼저 줄입니다"
+      "title": "1. 회원이 부도나면 청산소는 금리 민감도 +80부터 줄인다"
     },
     {
       "id": "black-box",
-      "title": "2. 고객계정·부도 포트폴리오·시장·손실재원을 따로 엽니다"
+      "title": "2. 고객 계정과 회원 자산을 구분하고 시장 여건과 손실 재원을 살핀다"
     },
     {
       "id": "case",
-      "title": "3. +80에서 −60을 헤지하면 경매 전 잔여 민감도는 +20입니다"
+      "title": "3. 민감도 +80에 −60을 더하면 경매 전까지 +20이 남는다"
     },
     {
       "id": "picture",
-      "title": "4. 부도 선언에서 장부를 다시 맞출 때까지 따라갑니다"
+      "title": "4. 부도 선언부터 청산소 장부가 다시 균형을 찾기까지"
     },
     {
       "id": "need",
-      "title": "5. 많이 헤지할수록 안전하다는 규칙은 없습니다"
+      "title": "5. 임시 헤지로 줄일 위험과 새로 생길 위험을 비교한다"
     },
     {
       "id": "names",
-      "title": "6. 임시 헤지·부도 경매·고객 포지션 이전에 이름을 붙입니다"
+      "title": "6. 회원의 계약은 헤지하고 경매에 부치지만 고객의 계약은 따로 옮긴다"
     },
     {
       "id": "mechanism",
-      "title": "7. 잔여 +20을 경매하고 부족 손실을 규칙대로 배분합니다"
+      "title": "7. 민감도 +20이 남은 계약을 경매에 부치고 규칙에 따라 손실을 나눈다"
     },
     {
       "id": "source",
-      "title": "8. CPMI·IOSCO는 경매 설계와 사전 연습을 함께 다룹니다"
+      "title": "8. CPMI·IOSCO는 부도 경매를 어떻게 준비하도록 권할까?"
     },
     {
       "id": "comparison",
-      "title": "9. PFMI는 부도 절차와 고객 포지션 이전을 별도 원칙으로 둡니다"
+      "title": "9. 금융시장인프라 원칙(PFMI)은 부도 처리와 고객 자산 이전을 구분한다"
     },
     {
       "id": "limits",
-      "title": "10. 경매 낙찰로 시스템 위험이 모두 사라지지는 않습니다"
+      "title": "10. 경매를 마쳐도 여러 청산소에서 동시에 자금이 필요할 수 있다"
     }
   ],
       component: () => import("@/pages/articles/markets/derivatives/ccp-default-management-hedging-auction-and-porting"),

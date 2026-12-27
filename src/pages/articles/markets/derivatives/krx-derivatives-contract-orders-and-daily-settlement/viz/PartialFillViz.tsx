@@ -8,11 +8,11 @@ import SceneShell from "./SceneShell";
 type Status = "wait" | "filled" | "resting" | "cancel";
 
 const SCENES = [
-  { label: "호가창과 내 주문", summary: "330 지정가 매수 3계약", asks: ["wait", "wait"], mine: ["wait", "wait", "wait"], note: "330 지정가 매수는 330보다 비싼 매도와는 체결되지 않습니다. 330에 걸린 매도는 A와 B 두 계약뿐이고 330.05의 C는 조건 밖입니다." },
-  { label: "가격·시간 우선순위", summary: "A → B 순서로 2계약 체결", asks: ["filled", "filled"], mine: ["filled", "filled", "wait"], note: "더 유리한 가격이 먼저, 같은 가격이면 먼저 들어온 주문이 먼저입니다. 같은 330인 A가 B보다 먼저 들어왔으므로 A, B 순서로 맞춰집니다. 체결된 2계약은 그날부터 증거금과 일일정산 대상입니다." },
-  { label: "남은 1계약 · 일반 지정가", summary: "체결 2 · 330 매수로 남음 1", asks: ["filled", "filled"], mine: ["filled", "filled", "resting"], note: "조건을 붙이지 않은 지정가라면 남은 1계약은 330 매수 주문으로 시장에 남아 다음 매도를 기다립니다." },
-  { label: "남은 1계약 · IOC 조건", summary: "체결 2 · 취소 1", asks: ["filled", "filled"], mine: ["filled", "filled", "cancel"], note: "IOC(즉시 체결되지 않은 수량을 모두 취소)를 붙이면 체결된 2계약은 그대로 두고 남은 1계약만 바로 취소됩니다." },
-  { label: "같은 주문 · FOK 조건", summary: "체결 0 · 취소 3", asks: ["wait", "wait"], mine: ["cancel", "cancel", "cancel"], note: "FOK(전량 체결이 아니면 모두 취소)는 3계약을 한꺼번에 채울 수 없으므로 하나도 체결하지 않고 전부 취소합니다. A와 B는 호가창에 그대로 남습니다." },
+  { label: "호가창과 내 주문", summary: "330 지정가 매수 3계약", asks: ["wait", "wait"], mine: ["wait", "wait", "wait"], note: "330 지정가 매수는 330보다 비싼 매도와는 체결되지 않는다. 330에 걸린 매도는 A와 B 두 계약뿐이고 330.05의 C는 조건 밖이다." },
+  { label: "가격·시간 우선순위", summary: "A → B 순서로 2계약 체결", asks: ["filled", "filled"], mine: ["filled", "filled", "wait"], note: "더 유리한 가격을 우선하고, 가격이 같으면 먼저 들어온 주문부터 체결한다. 같은 330인 A가 B보다 먼저 들어왔으므로 A, B 순서로 맞춰진다. 체결된 2계약은 그날부터 증거금과 일일정산 대상이다." },
+  { label: "남은 1계약 · 일반 지정가", summary: "체결 2 · 330 매수로 남음 1", asks: ["filled", "filled"], mine: ["filled", "filled", "resting"], note: "조건을 붙이지 않은 지정가라면 남은 1계약은 330 매수 주문으로 시장에 남아 다음 매도를 기다린다." },
+  { label: "남은 1계약 · IOC 조건", summary: "체결 2 · 취소 1", asks: ["filled", "filled"], mine: ["filled", "filled", "cancel"], note: "IOC(즉시 체결되지 않은 수량을 모두 취소)를 붙이면 체결된 2계약은 그대로 두고 남은 1계약만 바로 취소된다." },
+  { label: "같은 주문 · FOK 조건", summary: "체결 0 · 취소 3", asks: ["wait", "wait"], mine: ["cancel", "cancel", "cancel"], note: "FOK(전량 체결이 아니면 모두 취소)는 3계약을 한꺼번에 채울 수 없으므로 하나도 체결하지 않고 전부 취소한다. A와 B는 호가창에 그대로 남는다." },
 ] as const satisfies readonly { label: string; summary: string; asks: readonly Status[]; mine: readonly Status[]; note: string }[];
 
 const STATUS_STYLE: Record<Status, { text: string; cls: string }> = {
@@ -26,8 +26,8 @@ export default function PartialFillViz() {
   return (
     <SceneShell
       eyebrow="일부 체결과 남은 수량"
-      title="3계약 중 2계약만 체결되면 남은 1계약은 주문조건이 정합니다"
-      description="호가창은 지금 걸려 있는 매수·매도 주문의 목록입니다. 왼쪽은 매도 주문, 오른쪽은 내 주문의 계약별 상태입니다. 주문 수량과 호가는 설명용 가정입니다(가정)."
+      title="3계약 중 2계약만 체결되면 남은 1계약은 어떻게 될까?"
+      description="호가창은 지금 걸려 있는 매수·매도 주문의 목록이다. 왼쪽은 매도 주문, 오른쪽은 내 주문의 계약별 상태이다. 주문 수량과 호가는 예시로 정했다(가정)."
       ariaLabel="330 지정가 매수 3계약이 가격과 시간 우선순위로 2계약 체결된 뒤 일반 지정가, IOC, FOK 조건에 따라 남은 수량이 달라지는 과정"
       scenes={SCENES}
       render={(index) => {

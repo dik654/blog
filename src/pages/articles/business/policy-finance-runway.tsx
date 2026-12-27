@@ -4,7 +4,7 @@ import Field from "./policy-finance-runway/Field";
 import Limits from "./policy-finance-runway/Limits";
 
 /**
- * 투자사 펀드와 정책자금이 회사의 런웨이를 바꾸는 방식
+ * 회사 통장의 돈과 펀드 만기로 따져 본 런웨이
  *
  * 근거: docs/company-operations-research-2026-12-12/01-capital-equity-funding.md 6절(모태펀드 GP/LP, 관리보수·성과보수,
  *       창업기획자), 7절(보증·중진공 정책자금 2026 변경공고·벤처기업 확인), 8절(엑시트), 9절(런웨이·다운라운드)과

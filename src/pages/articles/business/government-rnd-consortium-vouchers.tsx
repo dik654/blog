@@ -4,7 +4,7 @@ import Field from "./government-rnd-consortium-vouchers/Field";
 import Limits from "./government-rnd-consortium-vouchers/Limits";
 
 /**
- * 국책과제 돈은 언제 돌려줘야 하나
+ * 국책과제 연구비는 언제 얼마나 돌려줄까?
  *
  * 근거: docs/company-operations-research-2026-12-12/02-revenue-contracts-public.md 5절(정부 R&D)·6절(바우처)과
  *       그 노트 끝의 "확인 결과" 절. 부담 비율 표(시행령 별표 1)는 2차 요약이라 본문에서 그렇게 밝힌다.

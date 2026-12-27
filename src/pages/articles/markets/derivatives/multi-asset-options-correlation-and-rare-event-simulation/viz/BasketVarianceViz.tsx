@@ -1,14 +1,14 @@
 import SceneShell from "./SceneShell";
 
 /**
- * 본문 대응: #case — 절반씩 담은 바구니 분산 = 0.5²×0.2² + 0.5²×0.2² + 2×0.5×0.5×ρ×0.2×0.2.
+ * 본문 대응: #case — 절반씩 담은 바스켓 분산 = 0.5²×0.2² + 0.5²×0.2² + 2×0.5×0.5×ρ×0.2×0.2.
  * = 0.01 + 0.01 + 0.02ρ. ρ=0 → 0.02, √0.02≈14.14%. ρ=1 → 0.04, 20%.
  * (가정) 중간값 ρ=0.5 → 0.03, √0.03≈17.32%.
  */
 const SCENE_TUPLE = [
-  { label: "상관 0", summary: "분산 0.02 → 변동성 약 14.14%", rho: 0, note: "A 몫 0.5²×0.2²=0.01과 B 몫 0.01에, 함께 움직이는 몫 2×0.5×0.5×ρ×0.2×0.2=0.02ρ가 더해집니다. ρ=0이면 이 몫이 0입니다. 합 0.02의 제곱근이 약 14.14%로, 개별 변동성 20%보다 낮습니다." },
-  { label: "상관 0.5 (가정)", summary: "분산 0.03 → 변동성 약 17.32%", rho: 0.5, note: "본문에 없는 중간값을 넣어 보면 함께 움직이는 몫이 0.02×0.5=0.01이 되어 합이 0.03, 변동성은 약 17.32%입니다. 상관이 오를수록 바구니가 덜 상쇄됩니다." },
-  { label: "상관 1", summary: "분산 0.04 → 변동성 20%", rho: 1, note: "늘 같은 방향으로 움직이면 함께 움직이는 몫이 0.02로 커져 합 0.04, 변동성 20%입니다. 두 자산을 섞어 얻던 상쇄 효과가 사라집니다." },
+  { label: "상관 0", summary: "분산 0.02 → 변동성 약 14.14%", rho: 0, note: "A 몫 0.5²×0.2²=0.01과 B 몫 0.01에, 함께 움직이는 몫 2×0.5×0.5×ρ×0.2×0.2=0.02ρ가 더해진다. ρ=0이면 이 몫이 0이다. 합 0.02의 제곱근이 약 14.14%로, 개별 변동성 20%보다 낮다." },
+  { label: "상관 0.5 (가정)", summary: "분산 0.03 → 변동성 약 17.32%", rho: 0.5, note: "두 상관계수의 중간값을 가정하면 함께 움직이는 몫이 0.02×0.5=0.01이 되어 합이 0.03, 변동성은 약 17.32%이다. 상관이 높아질수록 두 자산을 섞는 효과가 줄어든다." },
+  { label: "상관 1", summary: "분산 0.04 → 변동성 20%", rho: 1, note: "늘 같은 방향으로 움직이면 함께 움직이는 몫이 0.02로 커져 합 0.04, 변동성 20%이다. 두 자산을 섞어 얻던 상쇄 효과가 사라진다." },
 ] as const;
 const SCENES: readonly (typeof SCENE_TUPLE)[number][] = SCENE_TUPLE;
 
@@ -20,7 +20,7 @@ const BAR_W = 64;
 const BAR_BOTTOM = 186;
 const BAR_TOP = 24;
 const vy = (v: number) => BAR_BOTTOM - (v / 0.04) * (BAR_BOTTOM - BAR_TOP);
-// 오른쪽: ρ에 따른 바구니 변동성 곡선
+// 오른쪽: ρ에 따른 바스켓 변동성 곡선
 const G_LEFT = 196;
 const G_RIGHT = 346;
 const G_TOP = 24;
@@ -35,9 +35,9 @@ export default function BasketVarianceViz() {
   return (
     <SceneShell
       eyebrow="상관 하나의 무게"
-      title="개별 변동성이 같아도 상관에 따라 바구니가 달라집니다"
-      description="A·B 모두 연 변동성 20%, 절반씩 담은 3절의 바구니입니다. 상관(ρ)은 두 자산이 같은 방향으로 움직이는 정도로, 1이면 늘 같은 방향이고 0이면 선형 관계가 없습니다. 왼쪽은 바구니 분산을 세 몫으로 쌓은 막대, 오른쪽은 상관에 따른 바구니 변동성입니다."
-      ariaLabel="상관 0, 0.5, 1에서 바구니 분산 0.02, 0.03, 0.04와 변동성 14.14, 17.32, 20퍼센트"
+      title="개별 변동성이 같아도 상관에 따라 바스켓 변동성이 달라진다"
+      description="A·B 모두 연 변동성 20%, 절반씩 담은 3절의 바스켓이다. 상관(ρ)은 두 자산이 같은 방향으로 움직이는 정도로, 1이면 늘 같은 방향이고 0이면 선형 관계가 없다. 왼쪽은 바스켓 분산을 세 몫으로 쌓은 막대, 오른쪽은 상관에 따른 바스켓 변동성이다."
+      ariaLabel="상관 0, 0.5, 1에서 바스켓 분산 0.02, 0.03, 0.04와 변동성 14.14, 17.32, 20퍼센트"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
@@ -59,7 +59,7 @@ export default function BasketVarianceViz() {
               함께 {cross.toFixed(2)}
             </text>
             <text x={BAR_X + BAR_W / 2} y={BAR_TOP - 8} textAnchor="middle" fontSize={11} fontWeight={700} fill="#0f172a">합 {total.toFixed(2)}</text>
-            <text x={BAR_X + BAR_W / 2} y={H - 4} textAnchor="middle" fontSize={10} fill="#64748b">바구니 분산</text>
+            <text x={BAR_X + BAR_W / 2} y={H - 4} textAnchor="middle" fontSize={10} fill="#64748b">바스켓 분산</text>
 
             {VOL_TICKS.map((tick) => (
               <g key={tick}>

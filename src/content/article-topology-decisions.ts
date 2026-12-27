@@ -3707,16 +3707,16 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "markets/multi-asset-options-correlation-and-rare-event-simulation": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "다중자산 옵션은 개별 변동성 외에 자산들의 상관과 극단 구간의 꼬리 의존에 민감하며, 희귀 지급은 적중 횟수·표준오차와 중요도 표본추출의 가중치까지 검증해야 가격의 계산 오차와 모형 오차를 구분할 수 있습니다.",
-    "sharedGate": "절반 가중·각 20% 변동성에서 상관 0이면 14.14%, 상관 1이면 20%를 구하고 10/100,000 희귀사건의 상대표준오차 약 31.6%를 계산합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "두 자산을 담은 바스켓의 분산을 구한 뒤 두 가격이 함께 움직이는 경로에서 지급 조건을 확인한다. 드물게 생기는 지급을 더 자주 관찰할 때는 각 관측의 가중치를 조정한다.",
+    "sharedGate": "같은 지급 조건에서 계산법을 바꿔 가격과 표본 오차를 대조하고 분포 가정이 바뀌면 어떤 위험이 남는지 살핀다."
   },
   "markets/canada-hong-kong-switzerland-retail-derivatives-and-market-rules": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "캐나다·홍콩·스위스의 파생상품 고객 보호는 고객 지위, 복잡상품 여부와 제공 서비스라는 서로 다른 출발점에서 적용되므로 같은 손실 사례도 계약 법인·권유 여부·장내외 상품과 현재 관할 원문을 나눠 판단해야 합니다.",
-    "sharedGate": "예치금 20×5배=노출 100에서 12% 하락 손실 12를 계산해 고객이 밝힌 손실 한도 10보다 2 큰지 확인합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "같은 손실로 예치금이 줄어드는 사례를 두고 캐나다와 홍콩, 스위스의 상품별 규정과 투자자 구분을 대조한다. 지식 확인과 거래 허용 요건의 차이를 원문에서 짚는다.",
+    "sharedGate": "상품과 고객 유형, 관할을 고정한 뒤 세 출처가 각각 어디까지 뒷받침하는지 기록한다."
   },
   "philosophy-history/ancient-mediterranean-inquiry-virtue-and-control": {
     "action": "keep",
@@ -3805,30 +3805,30 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "markets/krx-derivatives-contract-orders-and-daily-settlement": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "장내파생 거래는 계약명세의 승수·호가·만기에서 출발해 주문조건과 가격·시간 우선 체결을 거친 뒤 일일정산·반대거래·최종결제로 이어지며, 각 상태와 현금 영수증을 구분해야 합니다.",
-    "sharedGate": "330−328의 2포인트에 계약승수 25만 원을 곱해 50만 원 손실을 계산합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "매수 주문 한 건이 호가와 체결 순서를 거쳐 계좌에 반영되는 과정을 따라간다. 일일 정산에서 체결가와 정산가의 차이가 계좌 잔액으로 이어진다.",
+    "sharedGate": "미체결 수량을 제외한 매수 계약에 정산가에서 체결가를 뺀 값을 적용하고 손익의 부호와 잔액을 대조한다."
   },
   "markets/portfolio-compression-risk-tolerances-and-records": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "포트폴리오 압축은 거래를 대사하고 참여자의 위험 허용오차 안에서 상쇄 거래를 종료·대체해 계약 수와 총 명목을 줄인 뒤 법률·평가·담보·보고 장부를 다시 맞추며, 명목 감소와 위험 감소를 따로 측정합니다.",
-    "sharedGate": "+100−60−40=0을 확인하고 완전 일치 사례의 총 명목 200을 0으로 줄입니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "계약 여러 건의 명목원금을 줄이기 전에 순액과 허용할 위험 차이를 정한다. 합의가 효력을 내는 시점과 기존 계약을 닫은 뒤 남은 위험을 같은 장부에서 확인한다.",
+    "sharedGate": "압축 전후의 명목원금 총액과 순액을 따로 구하고 위험 차이가 허용 범위에 드는지 거래 기록과 맞춘다."
   },
   "markets/collateral-optimization-eligibility-haircuts-and-liquidity": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "담보 최적화는 적격성·집중·통화·결제 제약을 먼저 적용하고 할인 후 가치당 조달·기회·운영 비용을 비교해 자산을 배정하되, 다음 증거금 충격을 견딜 현금과 고유동성자산 완충을 남기는 문제입니다.",
-    "sharedGate": "10÷95%=10.53과 10÷85%=11.77을 계산하고 B의 인정가치 한도 5 때문에 B 5와 A 5를 섞습니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "같은 담보 요구액을 채울 때 자산별 적격성과 가격 차감률을 반영해 맡길 수량을 구한다. 여기에 집중 한도와 조달 비용을 적용해 배분을 바꾼다.",
+    "sharedGate": "배정한 담보의 인정액이 요구액을 채우는지 다시 더하고 한도와 결제 시점에 실제 동원할 수 있는 수량을 확인한다."
   },
   "markets/ccp-default-management-hedging-auction-and-porting": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "CCP 부도관리는 고객계정 이전 가능성을 가른 뒤 부도 포트폴리오의 급한 위험을 헤지하고 이해 가능한 묶음으로 경매해 균형 장부를 회복하며, 남은 손실은 규정된 재원 순서와 보충 절차로 처리합니다.",
-    "sharedGate": "+80에 −60을 더해 +20을 남기고 5bp 충격의 단순 잔여 손익 100을 계산합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "청산 회원의 부도가 나면 장부에서 어떤 위험이 남는지 계산한다. 헤지로 줄인 민감도와 경매로 넘길 포지션, 고객 자산 이전 조건을 한 사건의 처리 순서에 놓는다.",
+    "sharedGate": "경매 비용을 비교한 뒤에도 남는 금리 민감도와 위험 집중을 확인하고 고객 포지션의 이전 가능성을 별도로 판단한다."
   },
   "markets/swaption-annuity-volatility-quotes-and-cube": {
     "action": "keep",
@@ -4720,38 +4720,38 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "business/government-rnd-consortium-vouchers": {
     action: "keep",
     status: "reviewed",
-    reviewedAt: "2026-12-12",
+    reviewedAt: "2026-12-28",
     rationale:
-      "국책과제 돈은 언제 돌려줘야 하는가라는 질문 하나를 과제 나누기, 쓰는 규칙, 연차 끝 정산, 기술료, 제재, 그리고 반대 방향의 바우처 대금까지 같은 회사 A로 따라가는 글이다. 컨소시엄 분할, 규칙, 정산과 바우처 장부, 점검표가 같은 숫자를 쓰므로 나누면 사례를 다시 세워야 한다.",
+      "정부 지원을 받는 회사가 과제 예산을 나누고 연구원과 기관의 역할을 정한다. 지출을 인정받는 시점까지 따라가면 연구비 지원과 바우처가 각각 누구에게 지급되는지 보인다.",
     sharedGate:
-      "본문·Viz·연습문제가 6억 원, A 4억 원(정부 3억·자기 몫 1억·현금 1,000만·현물 9,000만·C 3,000만), B 2억 원(1.4억·6,000만·780만·5,220만), 정부 합계 4.4억 원, 회수 1,700만 원(정상 1,500만·고장 2,300만), 기술료 1,500만·상한 3,000만 원, 바우처 4,500만·1,200만·300만·5,700만 원을 같은 값으로 쓰는지로 판정한다.",
+      "정부 지원액과 회사가 댈 돈을 구하고, 증빙을 갖출 책임과 정산 뒤의 회수 조건을 사업별로 구분한다.",
   },
   "business/policy-finance-runway": {
     action: "keep",
     status: "reviewed",
-    reviewedAt: "2026-12-12",
+    reviewedAt: "2026-12-28",
     rationale:
-      "통장의 30억 원이 몇 달을 버티고 그 시간을 누가 어떻게 바꾸는가라는 질문 하나를 런웨이, 펀드의 사정, 6개월 남은 회사의 선택, 원문, 장부, 출구 순서로 따라가는 글이다. 같은 회사와 같은 펀드의 숫자를 끝까지 쓰므로 나누면 사례를 다시 세워야 한다.",
+      "현금이 몇 달 뒤 바닥나는지 계산한 뒤 출자와 대출, 보증을 받을 때 장부와 상환 일정이 어떻게 달라지는지 살핀다. 조건을 비교할 때는 해당 사업의 공고를 확인한다.",
     sharedGate:
-      "본문·Viz·연습문제가 30억·2.5억·0.5억 원 → 2억 원·15개월(13.6개월)·3개월, 500억 원 → 300억·5억·11.5억·34.5억·9억 원, 900억·750억 → 30억 원, 8년 중 5년, 12억 원·6개월 → 약 10.8개월·8개월, 300,000주·400,000주·85.7%·73.2%·68.2%·13.5개월, 24억·40억 원·12·20개월을 같은 값으로 쓰는지로 판정한다.",
+      "자금이 들어오는 날과 갚도록 약속한 날을 현금 흐름에 표시하고 그 사이 운영할 수 있는 개월 수를 계산한다.",
   },
   "business/b2b-contract-to-cash": {
     action: "keep",
     status: "reviewed",
-    reviewedAt: "2026-12-12",
+    reviewedAt: "2026-12-28",
     rationale:
-      "일을 끝낸 회사가 언제 돈을 받는가라는 질문 하나를 검수, 계약 조항, 법정 기한, 구독, 해외 매출 순서로 따라가는 글이다. 날짜 연쇄, 조항, 한 해의 장부, 받을 돈 표가 같은 회사와 같은 숫자를 쓰므로 나누면 사례를 다시 세워야 한다.",
+      "납품한 뒤 실제로 돈을 받기까지 검수와 청구가 얼마나 걸리는지 달력에 옮겨 본다. 매출을 기록하는 날과 급여를 낼 수 있는 날이 왜 달라지는지 같은 거래에서 계산한다.",
     sharedGate:
-      "본문·Viz·연습문제가 1억 원·1억 1,000만 원, 11월 10일·11월 20일·12월 5일, 12월 31일·1월 31일, 1월 9일·22일·약 93만 원, 100만·200만 원, 1,320만·100만·1,100만·800만 원, MRR 5,000만·ARR 6억·NRR 102%, 960만 원, 1,000만 엔·9,000만·900만 원을 같은 값으로 쓰는지로 판정한다.",
+      "수령일과 검수 조건, 지급 기한을 계약서에서 확인하고 입금이 늦어졌을 때 필요한 현금까지 구한다.",
   },
   "business/public-procurement-flow": {
     action: "keep",
     status: "reviewed",
-    reviewedAt: "2026-12-12",
+    reviewedAt: "2026-12-28",
     rationale:
-      "공공기관에 어떻게 팔고 계약 뒤 무엇을 지키는가라는 질문 하나를 길 선택, 평가 문턱, 담보, 지체상금, 검사·지급, 과업 변경 순서로 따라가는 글이다. 세 사업과 5억 원 계약이 길, 다섯 자리, 지연 막대, 달력, 연습문제를 관통하므로 나누면 사례를 다시 세워야 한다.",
+      "한 소기업이 공공기관에 제안하고 계약을 맺은 뒤 납품이 늦어진 상황을 따라간다. 지연 일수 가운데 각 당사자가 책임질 기간을 기록으로 구분한다.",
     sharedGate:
-      "본문·Viz·연습문제가 1,800만·8,000만·5억 원, 배점 90점 → 76.5점, 2,500만·5,000만·1,500만 원, 하루 62.5만 원, 1,250만·1,875만 원, 80일·240일·1.5억 원, 하도급 2.25억 원, 검사 14일·지급 5일을 같은 값으로 쓰는지로 판정한다.",
+      "같은 지연 일수라도 발주기관의 책임을 입증한 경우와 입증하지 못한 경우의 금액 차이를 계약 조건에서 설명한다.",
   },
   "business/corporate-governance-filings": {
     action: "keep",
@@ -5861,14 +5861,14 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/agent-frameworks": "80dfe9eacb47f339",
   "ai/qwen-korean-reasoning-posttraining": "b9ed948e96294f07",
   "ai/llm-token-big-picture": "cb93d53a150f09f3",
-  "business/b2b-contract-to-cash": "b90d22229d85f633",
+  "business/b2b-contract-to-cash": "6e3b8a89b8e74907",
   "business/corporate-governance-filings": "e5b3ba67be253b2c",
   "business/corporate-tax-calendar-credits": "715b7472c9a7eb71",
   "business/equity-round-dilution": "9b882aacfb858edd",
-  "business/government-rnd-consortium-vouchers": "6ea8a6936b32744b",
+  "business/government-rnd-consortium-vouchers": "11a6620bf9cb29f9",
   "business/investment-terms-stock-options": "f23ca12987bad71e",
-  "business/policy-finance-runway": "a99e2276a48c77d7",
-  "business/public-procurement-flow": "04e5e14f4839f769",
+  "business/policy-finance-runway": "b182609a87cc4101",
+  "business/public-procurement-flow": "862757d10b7bd222",
   "business/tips-program-flow": "b1a5054efb6b14a7",
   "cloud/ai-security-operations": "80cd8cb00b89316d",
   "cloud/aiops-incident-automation": "64e36458a296b56d",
@@ -6512,12 +6512,12 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
 "markets/derivatives-trade-lifecycle-confirmation-settlement-and-reconciliation":"7d12786e96ccc9e2",
 "markets/collateral-operations-margin-calls-disputes-and-substitution":"cf836a4b30103b08",
 "markets/derivatives-product-approval-target-market-and-post-sale-monitoring":"577ae34ca9808ad9",
-"markets/multi-asset-options-correlation-and-rare-event-simulation":"db711aef393a2083",
-"markets/canada-hong-kong-switzerland-retail-derivatives-and-market-rules":"48f4177c48679a32",
-"markets/krx-derivatives-contract-orders-and-daily-settlement":"49abc8a7a5119fc0",
-"markets/portfolio-compression-risk-tolerances-and-records":"a3e68c6e3c7384a6",
-"markets/collateral-optimization-eligibility-haircuts-and-liquidity":"d9a9fd2346c38638",
-"markets/ccp-default-management-hedging-auction-and-porting":"a1b2408b92cd00c6",
+"markets/multi-asset-options-correlation-and-rare-event-simulation":"4a6aaade828a3f0c",
+"markets/canada-hong-kong-switzerland-retail-derivatives-and-market-rules":"2fe8d6fb7b0584d0",
+"markets/krx-derivatives-contract-orders-and-daily-settlement":"07746969ba74baa5",
+"markets/portfolio-compression-risk-tolerances-and-records":"7922f5125abfd917",
+"markets/collateral-optimization-eligibility-haircuts-and-liquidity":"082e3b377ef8b135",
+"markets/ccp-default-management-hedging-auction-and-porting":"ee00ea180b5675b2",
 "markets/swaption-annuity-volatility-quotes-and-cube":"3faf9ddd9ad639a1",
 "markets/derivatives-sales-records-access-retention-and-deletion":"be276940a12f0efd",
 "markets/equity-dispersion-implied-correlation-and-variance":"8927b7de167c3ac4",

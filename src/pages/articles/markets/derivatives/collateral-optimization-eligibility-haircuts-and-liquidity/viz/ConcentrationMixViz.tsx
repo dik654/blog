@@ -1,7 +1,7 @@
 import SceneShell from "./SceneShell";
 
 /**
- * 본문 대응: #mechanism — B의 인정가치 한도 5 → B 시장가 5÷0.85≈5.88, 나머지 5는 A 5÷0.95≈5.26.
+ * 본문 대응: #mechanism — B의 인정 가치 한도 5 → B 시장가 5÷0.85≈5.88, 나머지 5는 A 5÷0.95≈5.26.
  * 비용(3절 가정 2%·0.5%)은 글의 숫자로 계산: 5.88×0.005=0.0294, 5.26×0.02=0.1052, 합 0.1346≈0.13.
  * 비교: A만 10.53×0.02≈0.21, B만 11.764×0.005≈0.06(한도 때문에 불가).
  */
@@ -16,10 +16,10 @@ const COSTS = [
 const COST_SCALE = 0.25;
 
 const SCENES = [
-  { label: "B만으로 채우려 하면", summary: "B 인정가치 10 > 한도 5", step: 0, note: "비용만 보면 B가 가장 싸지만, B로 인정받을 수 있는 가치가 5까지라면 10 가운데 절반은 한도를 넘습니다. 적격성 제약이 이 답을 계산에서 뺍니다." },
-  { label: "B를 한도 5까지", summary: "B 시장가 5 ÷ 0.85 ≈ 5.88", step: 1, note: "B는 한도까지만 씁니다. 인정가치 5를 남기려면 15% 할인을 감안해 시장가 약 5.88을 냅니다." },
-  { label: "나머지 5를 A로", summary: "A 시장가 5 ÷ 0.95 ≈ 5.26", step: 2, note: "남은 인정가치 5는 A로 채웁니다. 시장가 약 5.26이면 됩니다. 두 자산을 합쳐 인정가치 10이 됩니다." },
-  { label: "연 비용을 비교하면", summary: "혼합 ≈ 0.13 (글의 숫자로 계산)", step: 3, note: "3절 가정으로 계산하면 혼합은 0.029 + 0.105 ≈ 0.13입니다(본문에 없는 계산값). A만 쓰는 0.21보다 싸고, 한도 때문에 불가능한 B만의 0.06보다는 비쌉니다." },
+  { label: "B만으로 채우려 하면", summary: "B 인정 가치 10 > 한도 5", step: 0, note: "비용만 보면 B가 가장 싸지만, B로 인정받을 수 있는 가치가 5까지라면 10 가운데 절반은 한도를 넘는다. 따라서 B만 쓰는 조합은 후보에서 제외한다." },
+  { label: "B를 한도 5까지", summary: "B 시장가 5 ÷ 0.85 ≈ 5.88", step: 1, note: "B의 한도인 인정 가치 5를 채우려면 15% 할인 전 시장가로 약 5.88이 필요하다." },
+  { label: "나머지 5를 A로", summary: "A 시장가 5 ÷ 0.95 ≈ 5.26", step: 2, note: "남은 인정 가치 5는 A로 채운다. 시장가 약 5.26은 반올림한 표시값이다. 반올림 전 수량을 기준으로 두 자산의 인정 가치를 합하면 10이 된다." },
+  { label: "연 비용을 비교하면", summary: "혼합 ≈ 0.13 (글의 숫자로 계산)", step: 3, note: "3절의 가정으로 두 채권을 함께 쓸 때의 연 비용을 더 계산하면 0.029 + 0.105 ≈ 0.13이다. A만 쓰는 0.21보다 싸고, 한도 때문에 불가능한 B만의 0.06보다는 비싸다." },
 ] as const;
 
 const pct = (value: number) => `${(value / NEED) * 100}%`;
@@ -28,9 +28,9 @@ export default function ConcentrationMixViz() {
   return (
     <SceneShell
       eyebrow="집중한도와 혼합 배정"
-      title="B의 한도 5가 최저비용 답을 B와 A의 혼합으로 바꿉니다"
-      description="위 막대는 채워야 할 인정가치 10이고, 주황 점선이 B의 집중 한도 5입니다. 할인율과 기회비용은 3절의 가정을 그대로 씁니다."
-      ariaLabel="B의 인정가치 한도 5 때문에 B 5와 A 5로 인정가치 10을 채우는 배정과 연 비용 비교"
+      title="한도 5를 적용하면 B와 A를 함께 써야 한다"
+      description="위 막대는 채워야 할 인정 가치 10이고, 주황 점선이 B의 집중 한도 5이다. 할인율과 기회비용은 3절의 가정을 그대로 쓴다."
+      ariaLabel="B의 인정 가치 한도 5 때문에 B 5와 A 5로 인정 가치 10을 채우는 배정과 연 비용 비교"
       scenes={SCENES}
       render={(active) => {
         const step = SCENES[active].step;
@@ -39,7 +39,7 @@ export default function ConcentrationMixViz() {
           <div className="min-w-0 space-y-4">
             <div>
               <div className="mb-1 flex justify-between text-xs text-muted-foreground">
-                <span>인정가치 0</span>
+                <span>인정 가치 0</span>
                 <span>10</span>
               </div>
               <div className="relative flex h-9 w-full overflow-hidden rounded-md border border-border bg-muted/30">
@@ -57,7 +57,7 @@ export default function ConcentrationMixViz() {
                 )}
                 <div className="absolute top-0 h-full border-l-2 border-dashed" style={{ left: pct(LIMIT_B), borderColor: "#d97706" }} />
               </div>
-              <p className="mt-1 text-[11px]" style={{ color: "#b45309" }}>점선 = B 집중 한도(인정가치 5)</p>
+              <p className="mt-1 text-[11px]" style={{ color: "#b45309" }}>점선 = B 집중 한도(인정 가치 5)</p>
             </div>
             <div className="grid grid-cols-2 gap-2 text-xs sm:text-sm">
               <div className={`rounded-md border px-2 py-1.5 ${step >= 1 ? "border-border" : "border-dashed border-border/40 text-muted-foreground/50"}`}>

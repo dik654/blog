@@ -3,7 +3,7 @@ import SceneShell from "./SceneShell";
 /**
  * 본문 대응: #case — 수취 +100, 지급 −60·−40.
  * 순액 = 100 − 60 − 40 = 0 (수직선 위를 걸어 0으로 돌아옴), 총 명목 = 100 + 60 + 40 = 200 (걸은 거리).
- * 조건이 모두 같으면 세 계약을 종료해 200 → 0. 만기·금리가 다르면 대체계약이 필요할 수 있고 그 규모는 본문에 없습니다.
+ * 조건이 모두 같으면 세 계약을 종료해 200 → 0. 만기·금리가 다르면 대체계약이 필요할 수 있고 그 규모는 본문에 없다.
  */
 const W = 360;
 const H = 168;
@@ -22,11 +22,11 @@ const TRADES = [
 ] as const;
 
 const SCENES = [
-  { label: "세 계약", summary: "+100 · −60 · −40", chained: false, closed: false, net: null, gross: null, replace: false, note: "같은 상대방·통화·만기에서 고정금리를 받는 계약 100은 양수, 내는 계약 60과 40은 음수로 둡니다. 화살표 길이가 각 계약의 명목원금입니다." },
-  { label: "순액", summary: "100 − 60 − 40 = 0", chained: true, closed: false, net: 0, gross: null, replace: false, note: "화살표를 이어 붙이면 0에서 출발해 100까지 갔다가 40, 다시 0으로 돌아옵니다. 도착점이 순 고정금리 노출이고 값은 0입니다." },
-  { label: "총 명목", summary: "100 + 60 + 40 = 200", chained: true, closed: false, net: 0, gross: 200, replace: false, note: "도착점은 0이지만 걸어온 거리는 100 + 60 + 40 = 200입니다. 부호를 떼고 더한 이 값이 절대 명목원금의 합, 곧 총 명목입니다." },
-  { label: "세 계약 종료", summary: "총 명목 200 → 0", chained: true, closed: true, net: 0, gross: 0, replace: false, note: "나머지 조건이 모두 같다면 세 계약을 합의해 종료해도 순 노출 0은 그대로이고 총 명목만 0이 됩니다. 이 절차가 포트폴리오 압축입니다." },
-  { label: "조건이 다르면", summary: "대체계약이 필요할 수 있음", chained: true, closed: true, net: null, gross: null, replace: true, note: "세 계약의 만기나 금리가 서로 다르면 그냥 지우는 대신 현금흐름과 민감도를 보존하는 대체계약이 필요할 수 있습니다. 대체계약의 규모와 조건은 본문에 없어 칸만 그렸습니다." },
+  { label: "세 계약", summary: "+100 · −60 · −40", chained: false, closed: false, net: null, gross: null, replace: false, note: "같은 상대방·통화·만기에서 고정금리를 받는 계약 100은 양수, 내는 계약 60과 40은 음수로 둔다. 화살표 길이가 각 계약의 명목원금이다." },
+  { label: "순액", summary: "100 − 60 − 40 = 0", chained: true, closed: false, net: 0, gross: null, replace: false, note: "화살표를 이어 붙이면 0에서 출발해 100까지 갔다가 40, 다시 0으로 돌아온다. 도착점이 순 고정금리 노출이고 값은 0이다." },
+  { label: "총 명목", summary: "100 + 60 + 40 = 200", chained: true, closed: false, net: 0, gross: 200, replace: false, note: "도착점은 0이지만 화살표 길이의 합은 100 + 60 + 40 = 200이다. 부호를 떼고 더한 이 값이 절대 명목원금의 합, 곧 총 명목이다." },
+  { label: "세 계약 종료", summary: "총 명목 200 → 0", chained: true, closed: true, net: 0, gross: 0, replace: false, note: "나머지 조건이 모두 같다면 세 계약을 합의해 종료해도 순 노출 0은 그대로이고 총 명목만 0이 된다. 이 절차가 포트폴리오 압축이다." },
+  { label: "조건이 다르면", summary: "대체계약이 필요할 수 있음", chained: true, closed: true, net: null, gross: null, replace: true, note: "세 계약의 만기나 금리가 서로 다르면 그냥 지우는 대신 현금흐름과 민감도를 보존하는 대체계약이 필요할 수 있다. 대체계약의 규모와 조건은 가정하지 않아 금액을 비워 뒀다." },
 ] as const;
 
 function Arrow({ from, to, y, color, label, faded }: { from: number; to: number; y: number; color: string; label: string; faded: boolean }) {
@@ -63,8 +63,8 @@ export default function NetGrossWalkViz() {
   return (
     <SceneShell
       eyebrow="순액과 총 명목"
-      title="도착점은 0인데 걸어온 거리는 200입니다"
-      description="명목원금은 이자를 계산하는 기준 금액입니다. 아래 수직선에서 화살표 길이가 계약 하나의 명목원금이고, 이어 붙인 도착점이 순 노출, 걸어온 거리가 총 명목입니다. 세 계약은 본문의 교육용 사례입니다."
+      title="순 금리 노출은 0이고 명목원금 합계는 200이다"
+      description="명목원금은 이자를 계산하는 기준 금액이다. 아래 수직선에서 화살표 길이가 계약 하나의 명목원금이고, 이어 붙인 도착점이 순 노출, 화살표 길이의 합이 총 명목이다. 세 계약은 본문의 교육용 사례다."
       ariaLabel="수취 100, 지급 60과 40을 수직선 위에 이어 붙여 순액 0과 총 명목 200을 비교"
       scenes={SCENES}
       render={(index) => {

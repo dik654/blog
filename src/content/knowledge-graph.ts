@@ -39006,7 +39006,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "다중자산 상관 위험",
     aliases: ["multi-asset-correlation-risk"],
     definition:
-      "자산 사이 움직임의 상관 가정이 달라져 바스켓·best-of·worst-of 옵션의 가격과 헤지가 변하는 위험입니다.",
+      "자산 사이 움직임의 상관 가정이 달라져 바스켓·best-of·worst-of 옵션의 가격과 헤지가 변하는 위험이다.",
     canonicalHref:
       "/finance/markets/multi-asset-options-correlation-and-rare-event-simulation#names",
   },
@@ -39017,7 +39017,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "금융자산의 꼬리 의존",
     aliases: ["financial-tail-dependence"],
     definition:
-      "큰 상승이나 하락 같은 극단 구간에서 여러 자산이 함께 움직이는 정도를 평균적인 선형 상관과 따로 보는 개념입니다.",
+      "큰 상승이나 하락 같은 극단 구간에서 여러 자산이 함께 움직이는 정도를 평균적인 선형 상관과 따로 보는 개념이다.",
     canonicalHref:
       "/finance/markets/multi-asset-options-correlation-and-rare-event-simulation#names",
   },
@@ -39028,7 +39028,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "희귀사건 중요도 표본추출",
     aliases: ["rare-event-importance-sampling"],
     definition:
-      "관심 있는 드문 경로를 더 자주 뽑고 가능도 비율로 가중해 원래 확률 아래의 기대값을 추정하는 방법입니다.",
+      "관심 있는 드문 경로를 더 자주 뽑고 가능도 비율로 가중해 원래 확률 아래의 기대값을 추정하는 방법이다.",
     canonicalHref:
       "/finance/markets/multi-asset-options-correlation-and-rare-event-simulation#names",
   },
@@ -39039,7 +39039,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "캐나다 파생상품 당사자 보호",
     aliases: ["canada-derivatives-party-protection"],
     definition:
-      "NI 93-101에서 파생상품 당사자의 지위와 포기 여부에 따라 고객 정보·적합성 등 추가 영업행위 의무를 적용하는 구조입니다.",
+      "NI 93-101에서 파생상품 당사자의 지위와 포기 여부에 따라 고객 정보·적합성 등 추가 영업행위 의무를 적용하는 구조다.",
     canonicalHref:
       "/finance/markets/canada-hong-kong-switzerland-retail-derivatives-and-market-rules#names",
   },
@@ -39050,7 +39050,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "홍콩 복잡 파생상품 분류",
     aliases: ["hong-kong-complex-derivative-classification"],
     definition:
-      "상품 구조와 거래 장소를 보고 복잡상품·파생상품 지식·위험 설명과 적합성 적용 조건을 여는 분류입니다.",
+      "상품 구조와 거래 장소를 바탕으로 복잡상품 여부를 판단하고 파생상품 지식과 위험 설명, 적합성 확인 요건을 살피는 분류다.",
     canonicalHref:
       "/finance/markets/canada-hong-kong-switzerland-retail-derivatives-and-market-rules#names",
   },
@@ -39061,7 +39061,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "스위스 서비스별 고객 검사",
     aliases: ["switzerland-service-level-client-test"],
     definition:
-      "주문 실행·개별 자문·포트폴리오 관리 등 제공 서비스에 맞춰 고객의 지식·경험 또는 재무상황·투자목표를 확인하는 구조입니다.",
+      "스위스에서는 주문 실행과 개별 자문, 포트폴리오 관리에 따라 검사 면제 여부와 고객의 지식·경험, 재무상황·투자목표 중 확인할 정보가 달라진다.",
     canonicalHref:
       "/finance/markets/canada-hong-kong-switzerland-retail-derivatives-and-market-rules#names",
   },
@@ -39471,7 +39471,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "장내파생 계약명세",
     aliases: ["exchange-derivative-contract-spec"],
     definition:
-      "거래소 파생상품의 계약승수·호가단위·거래시간·최종거래일·결제방식을 한 종목의 규격으로 정한 자료입니다.",
+      "거래소 파생상품의 계약승수·호가단위·거래시간·최종거래일·결제방식을 한 종목의 규격으로 정한 자료다.",
     canonicalHref:
       "/finance/markets/krx-derivatives-contract-orders-and-daily-settlement#names",
   },
@@ -39482,7 +39482,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "거래소 주문·체결 조건",
     aliases: ["exchange-order-execution-condition"],
     definition:
-      "주문의 가격 방식과 남은 수량 처리, 가격·시간 우선순위에 따른 체결 결과를 정하는 규칙입니다.",
+      "주문의 가격 방식과 남은 수량 처리, 가격·시간 우선순위에 따른 체결 결과를 정하는 규칙이다.",
     canonicalHref:
       "/finance/markets/krx-derivatives-contract-orders-and-daily-settlement#names",
   },
@@ -39493,7 +39493,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "장내파생 포지션 생애주기",
     aliases: ["exchange-derivative-position-lifecycle"],
     definition:
-      "체결된 포지션이 일일정산·반대거래·최종거래일과 현금 또는 실물 결제를 거쳐 닫히는 상태 흐름입니다.",
+      "체결된 포지션을 매일 정산하다가 반대거래로 정리하거나 최종거래일 이후 규정에 따라 현금이나 실물로 결제하는 과정이다.",
     canonicalHref:
       "/finance/markets/krx-derivatives-contract-orders-and-daily-settlement#names",
   },
@@ -39504,7 +39504,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "포트폴리오 압축 주기",
     aliases: ["portfolio-compression-cycle"],
     definition:
-      "거래 제출·대사·위험 계산·결과 승인·종료 또는 대체·사후 대사를 한 번에 잇는 절차입니다.",
+      "거래 제출·대사·위험 계산·결과 승인·종료 또는 대체·사후 대사를 한 번에 잇는 절차이다.",
     canonicalHref:
       "/finance/markets/portfolio-compression-risk-tolerances-and-records#names",
   },
@@ -39515,7 +39515,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "압축 위험 허용오차",
     aliases: ["compression-risk-tolerance"],
     definition:
-      "압축 전후 현재가치·민감도·현금흐름이 달라도 된다고 각 참여자가 미리 정한 범위입니다.",
+      "압축 전후 현재가치·민감도·현금흐름이 달라도 된다고 각 참여자가 미리 정한 범위다.",
     canonicalHref:
       "/finance/markets/portfolio-compression-risk-tolerances-and-records#names",
   },
@@ -39526,7 +39526,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "압축 명목원금 해석 경계",
     aliases: ["compression-gross-notional-boundary"],
     definition:
-      "총 명목 감소를 시장·신용·유동성 위험의 같은 비율 감소로 읽지 않고 별도 위험지표로 검증하는 원칙입니다.",
+      "총 명목 감소를 시장·신용·유동성 위험의 같은 비율 감소로 읽지 않고 별도 위험지표로 검증하는 원칙이다.",
     canonicalHref:
       "/finance/markets/portfolio-compression-risk-tolerances-and-records#names",
   },
@@ -39537,7 +39537,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "최소비용 담보 배정",
     aliases: ["cheapest-to-deliver-collateral"],
     definition:
-      "담보 인정가치 1을 제공하는 조달·기회·이동·교체 비용을 합쳐 계약을 만족하는 가장 낮은 비용의 자산 조합을 찾는 방법입니다.",
+      "담보 인정가치 1을 제공하는 조달·기회·이동·교체 비용을 합쳐 계약을 만족하는 가장 낮은 비용의 자산 조합을 찾는 방법이다.",
     canonicalHref:
       "/finance/markets/collateral-optimization-eligibility-haircuts-and-liquidity#names",
   },
@@ -39548,7 +39548,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "담보 적격성 제약",
     aliases: ["collateral-eligibility-constraint"],
     definition:
-      "계약·관할·통화·등급·만기·집중과 잘못된 방향의 위험에 따라 배정 후보를 제한하는 조건입니다.",
+      "계약·관할·통화·등급·만기와 집중도, 상대방의 신용이 나빠질 때 담보 가치도 하락할 위험에 따라 후보를 제한하는 조건이다.",
     canonicalHref:
       "/finance/markets/collateral-optimization-eligibility-haircuts-and-liquidity#names",
   },
@@ -39559,7 +39559,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "담보 유동성 완충",
     aliases: ["collateral-liquidity-buffer"],
     definition:
-      "예상 밖 증거금과 다른 지급을 견디기 위해 배정하지 않고 남겨 두는 현금과 쉽게 현금화할 자산입니다.",
+      "예상 밖 증거금과 다른 지급을 견디기 위해 배정하지 않고 남겨 두는 현금과 쉽게 현금화할 자산이다.",
     canonicalHref:
       "/finance/markets/collateral-optimization-eligibility-haircuts-and-liquidity#names",
   },
@@ -39570,7 +39570,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "CCP 부도 포트폴리오 임시 헤지",
     aliases: ["ccp-default-portfolio-hedging"],
     definition:
-      "회원 부도 뒤 경매가 끝나기 전 포트폴리오의 급한 시장 민감도를 줄이는 거래와 승인 절차입니다.",
+      "회원이 부도난 뒤 경매가 끝날 때까지 시장 변동에 따른 손실 위험을 줄이는 거래와 그 승인 절차다.",
     canonicalHref:
       "/finance/markets/ccp-default-management-hedging-auction-and-porting#names",
   },
@@ -39581,7 +39581,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "CCP 부도 경매",
     aliases: ["ccp-default-auction"],
     definition:
-      "부도 회원 포트폴리오를 비부도 회원에게 넘겨 중앙청산소의 균형 장부를 회복하는 입찰 절차입니다.",
+      "부도 회원의 포트폴리오를 다른 정상 회원에게 넘겨 중앙청산소의 장부가 다시 균형을 이루도록 하는 입찰 절차다.",
     canonicalHref:
       "/finance/markets/ccp-default-management-hedging-auction-and-porting#names",
   },
@@ -39592,7 +39592,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "CCP 고객 포지션 이전",
     aliases: ["ccp-client-porting"],
     definition:
-      "부도 회원 고객의 포지션과 관련 담보를 받을 수 있는 다른 회원에게 옮기는 계정·동의·법률 절차입니다.",
+      "부도 회원의 고객이 가진 포지션과 관련 담보를 다른 회원에게 옮기기 위해 계정 구조와 동의, 법적 효력을 확인하는 절차다.",
     canonicalHref:
       "/finance/markets/ccp-default-management-hedging-auction-and-porting#names",
   },
@@ -43956,7 +43956,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "주관·공동·위탁연구개발기관의 역할 분담",
     aliases: ["Lead, joint, and commissioned R&D institution roles"],
     definition:
-      "국가 연구 과제를 여러 기관이 나눌 때 과제를 총괄하고 협약을 맺는 주관기관, 자기 예산을 따로 받는 공동기관, 다른 기관의 예산 안에서 일부를 맡는 위탁기관으로 나누는 구조입니다. 협약과 연구비 계좌, 정산 책임이 이 구분을 따라 갈립니다.",
+      "국가 연구 과제를 총괄하고 협약을 맺는 곳은 주관기관이다. 공동기관은 자기 예산을 따로 받고 위탁기관은 다른 기관의 예산에서 일부를 맡는다. 이 구분에 따라 협약과 연구비 계좌, 정산 책임이 달라진다.",
     canonicalHref: "/economics/business/government-rnd-consortium-vouchers#small-case",
   },
   "biz-rnd-size-tiered-cost-share": {
@@ -43966,7 +43966,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "기업 규모별 기관부담 비율",
     aliases: ["Firm-size tiered R&D cost share"],
     definition:
-      "국가 연구 과제에서 기업이 얹는 자기 몫과 그중 현금의 비율을 중소기업, 중견기업, 대기업 순으로 키우는 규칙입니다. 같은 정부 몫에도 규모가 클수록 총액과 자기 몫이 커지고, 일부만 맡는 위탁기관은 면제될 수 있습니다.",
+      "국가 연구 과제에서는 중소기업에서 중견기업, 대기업으로 갈수록 기업이 부담하는 비율과 그중 현금 비율이 높아진다. 정부가 같은 돈을 내도 규모가 큰 기업의 예산 총액과 자기 몫이 더 크다. 일부만 맡은 위탁기관은 면제받을 수 있다.",
     canonicalHref: "/economics/business/government-rnd-consortium-vouchers#small-case",
   },
   "biz-rnd-cost-category-evidence": {
@@ -43976,7 +43976,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "연구비 비목별 집행과 증빙",
     aliases: ["Cost-category spending and evidence for national R&D"],
     definition:
-      "국가 연구비를 직접비와 간접비 항목으로 나눠 계획서 금액 안에서 통합정보시스템으로 쓰고, 지출마다 증빙을 붙여 정산 때 계획과 실제를 맞춰 보게 하는 규칙입니다. 증빙 없는 지출은 기준 밖 사용으로 전액 회수됩니다.",
+      "국가 연구비는 직접비와 간접비로 나눠 계획서의 항목별 금액 안에서 통합정보시스템을 통해 쓴다. 지출마다 증빙을 붙이고 정산할 때 계획과 실제 지출을 대조한다. 증빙 없는 지출은 기준 밖 사용에 해당해 전액을 돌려준다.",
     canonicalHref: "/economics/business/government-rnd-consortium-vouchers#why-two",
   },
   "biz-rnd-concurrent-project-limit": {
@@ -43986,7 +43986,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "연구자 동시 수행 과제 한도(3책5공)",
     aliases: ["Concurrent national R&D project limit per researcher"],
     definition:
-      "연구자 한 명이 국가 연구 과제를 동시에 최대 5개, 그중 연구책임자로는 최대 3개까지만 맡게 하는 국가연구개발혁신법 시행령 제64조의 한도입니다. 사람마다 세므로 현물 인건비로 잡을 연구원을 고를 때 먼저 확인합니다.",
+      "국가연구개발혁신법 시행령 제64조에 따라 한 연구자는 국가 연구 과제에 동시에 최대 5개까지 참여하고 그중 최대 3개의 연구책임자를 맡을 수 있다. 사람마다 따로 세므로 인건비를 현물로 잡을 연구원을 고를 때 먼저 확인한다.",
     canonicalHref: "/economics/business/government-rnd-consortium-vouchers#why-two",
   },
   "biz-rnd-research-notebook-duty": {
@@ -43996,7 +43996,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "국가 과제의 연구노트 작성 의무",
     aliases: ["Research notebook obligation in national R&D"],
     definition:
-      "과학기술 분야 국가 연구 과제에 참여하는 연구자와 기관이 연구 과정과 결과를 날짜순으로 기록·관리하고, 기관은 자체 지침을 두게 하는 시행령 제65조의 의무입니다. 성과의 주인과 연구 사실을 증명하는 기록이 됩니다.",
+      "시행령 제65조에 따라 과학기술 분야 국가 과제에 참여하는 연구자와 기관은 연구 과정과 결과를 날짜순으로 기록하고 관리한다. 기관은 자체 지침을 둔다. 기록으로 연구 사실과 성과의 주인을 증명할 수 있다.",
     canonicalHref: "/economics/business/government-rnd-consortium-vouchers#why-two",
   },
   "biz-rnd-sanction-escalation": {
@@ -44006,7 +44006,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "참여제한·제재부가금 상한의 2027년 상향",
     aliases: ["2027 escalation of R&D participation bans and surcharges"],
     definition:
-      "부정행위, 고의 불이행, 무단 포기, 기술료나 회수금 미납에 매기는 참여 제한과 제재부가금의 상한이 현행 10년과 5배에서 2027년 3월 16일부터 20년과 30배로 오르는 국가연구개발혁신법 제32조 개정입니다.",
+      "국가연구개발혁신법 제32조에 따라 부정행위와 고의 불이행, 무단 포기, 기술료나 회수금 미납에 참여 제한과 제재부가금을 부과한다. 확인일 기준 상한은 10년과 5배이고 2027년 3월 16일부터 20년과 30배로 오른다.",
     canonicalHref: "/economics/business/government-rnd-consortium-vouchers#why-two",
   },
   "biz-rnd-voucher-demand-supply": {
@@ -44016,7 +44016,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "바우처의 수요기업·공급기업 구조",
     aliases: ["Demand-side voucher paid to registered suppliers"],
     definition:
-      "정부가 서비스를 사는 수요기업에 현금 대신 쓸 곳이 정해진 이용권을 주고, 납품이 확인되면 미리 등록된 공급기업에 대금을 보내며, 두 기업이 정해진 몫을 함께 내는 구조입니다. 수요 지원과 공급기업 육성을 한 번에 노립니다.",
+      "정부가 구매를 돕고 공급기업을 키우기 위해 수요기업에 현금 대신 쓸 곳이 정해진 이용권을 준다. 납품을 확인하면 미리 등록한 공급기업에 대금을 보낸다. 두 기업도 정해진 몫을 낸다.",
     canonicalHref: "/economics/business/government-rnd-consortium-vouchers#trace",
   },
   "biz-runway-net-burn-months": {
@@ -44026,7 +44026,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "순유출로 세는 런웨이 개월 수",
     aliases: ["Net burn runway months"],
     definition:
-      "통장에 실제로 있는 확정 현금을 월 지출에서 실제 입금된 회수를 뺀 순유출로 나눠, 지금 속도라면 현금이 바닥날 때까지 남은 달 수를 세는 지표입니다. 미입금 투자 약정과 용도가 정해진 정부 연구비는 빼고 계획된 지출은 미리 넣습니다.",
+      "확정 현금을 월 순유출로 나누면 지금 속도로 돈이 바닥날 때까지 남은 개월 수가 나온다. 순유출은 월 지출에서 실제 입금액을 뺀 값이다. 미입금 약정과 용도가 정해진 정부 연구비는 빼고 계획한 지출은 미리 반영한다.",
     canonicalHref: "/economics/business/policy-finance-runway#small-case",
   },
   "biz-runway-public-lp-matching": {
@@ -44036,7 +44036,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "정책 출자와 민간 매칭으로 짜는 펀드",
     aliases: ["Public fund-of-funds and private LP matching"],
     definition:
-      "정부 예산을 받은 펀드의 펀드가 분야별 최대 출자비율 안에서만 운용사 펀드에 출자하고, 나머지를 민간 출자자와 운용사 의무출자로 채우게 하는 구조입니다. 정부는 회사를 직접 고르지 않고 운용사에 맡기면서 민간 자금을 정책 방향으로 끌어옵니다.",
+      "정부 예산을 받은 모태펀드가 분야별 한도 안에서 운용사 펀드에 출자한다. 나머지는 민간 출자자와 운용사의 의무 출자로 채운다. 이렇게 정부는 회사 선정을 운용사에 맡기고 정책에 맞는 분야로 민간 자금을 끌어들인다.",
     canonicalHref: "/economics/business/policy-finance-runway#why-two",
   },
   "biz-runway-fee-carry-incentive": {
@@ -44046,7 +44046,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "관리보수와 성과보수가 만드는 운용사 유인",
     aliases: ["Management fee and carried interest incentive"],
     definition:
-      "운용사가 약정총액 기준의 고정 관리보수와 기준수익률을 넘은 수익의 일정 비율인 성과보수를 받는 구조 때문에, 펀드 전체 수익을 끌어올릴 크게 클 회사를 찾게 되는 유인입니다. 관리보수는 시간이 갈수록 줄고 성과보수는 문턱을 넘어야 생깁니다.",
+      "운용사는 약정총액에 따라 정한 고정 관리보수와 기준수익률을 넘은 수익의 일정 비율을 성과보수로 받는다. 시간이 지날수록 관리보수가 줄고 성과보수는 기준을 넘어야 생긴다. 그래서 펀드 전체 수익을 높일 만큼 크게 성장할 회사를 찾는다.",
     canonicalHref: "/economics/business/policy-finance-runway#why-two",
   },
   "biz-runway-fund-term-exit-pressure": {
@@ -44056,7 +44056,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "펀드 존속기간이 만드는 회수 압박",
     aliases: ["Fund term exit pressure"],
     definition:
-      "펀드가 정해진 존속기간 안에 투자 지분을 현금으로 바꿔 출자자에게 돌려줘야 하므로, 투자 시점에서 만기까지 남은 시간이 투자사의 회수 요구와 상환권·동반매도·상장 기한 같은 계약 조항을 낳는다는 관계입니다.",
+      "펀드는 존속기간 안에 투자한 지분을 현금으로 바꿔 출자자에게 돌려줘야 한다. 투자사는 만기까지 남은 시간을 보고 회수를 요구하거나 계약에 상환권과 동반매도, 상장 기한 등의 조항을 둔다.",
     canonicalHref: "/economics/business/policy-finance-runway#why-two",
   },
   "biz-runway-guaranteed-bank-loan": {
@@ -44066,7 +44066,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "보증서로 여는 무담보 은행 대출",
     aliases: ["Credit-guaranteed bank loan"],
     definition:
-      "공공 보증기관이 회사의 기술이나 신용을 평가해 대출액의 일정 비율을 보증하면 은행이 담보 없이 빌려주는 방식입니다. 지분은 나뉘지 않지만 이자와 보증료가 순유출에 더해지고 원금 상환이 남으며, 2018년 4월부터 공공기관 신규 보증에는 대표자 연대보증을 요구하지 않습니다.",
+      "공공 보증기관이 회사의 기술이나 신용을 평가해 대출액의 일정 비율을 보증하면 은행이 담보 없이 빌려준다. 지분은 그대로지만 이자와 보증료가 순유출에 더해지고 원금도 갚아야 한다. 2018년 4월부터 공공기관은 신규 보증에 대표자의 연대보증을 요구하지 않는다.",
     canonicalHref: "/economics/business/policy-finance-runway#trace",
   },
   "biz-runway-convertible-policy-loan": {
@@ -44076,7 +44076,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "전환증권을 남기는 성장공유형 정책 대출",
     aliases: ["Growth-sharing policy loan via convertibles"],
     definition:
-      "정부 기관이 대출 대신 회사가 발행한 전환사채, 신주인수권부사채, 상환전환우선주 등을 인수하는 정책자금입니다. 돈은 정책자금으로 들어오지만 지분표에 주식으로 바뀔 수 있는 증권이 생기고, 발행에 기존 투자자 동의가 필요한 경우가 많습니다.",
+      "정부 기관이 직접 빌려주는 대신 회사가 발행한 전환사채나 신주인수권부사채, 상환전환우선주 등을 사 주는 정책자금이다. 지분표에는 주식으로 바뀔 수 있는 증권이 생긴다. 발행할 때 기존 투자자의 동의가 필요한 경우가 많다.",
     canonicalHref: "/economics/business/policy-finance-runway#trace",
   },
   "biz-runway-down-round-double-dilution": {
@@ -44086,7 +44086,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "리픽싱이 겹치는 다운라운드의 이중 희석",
     aliases: ["Down-round refixing double dilution"],
     definition:
-      "앞 투자보다 낮은 주당 가격으로 새 주식을 발행하면 새 주식만큼 한 번, 앞 투자자의 전환 가격을 낮추는 리픽싱으로 늘어난 전환 주식만큼 또 한 번 기존 보통주가 희석되는 현상입니다. 기존 스톡옵션의 행사가가 새 가격보다 높아지는 문제도 함께 생깁니다.",
+      "직전보다 낮은 주당 가격으로 새 주식을 발행하면 기존 보통주의 지분율이 낮아진다. 리픽싱으로 앞선 투자자의 전환 가격을 낮춰 전환 주식이 늘면 지분율이 한 번 더 줄어든다. 기존 스톡옵션의 행사가가 새 단가보다 높아질 수도 있다.",
     canonicalHref: "/economics/business/policy-finance-runway#trace",
   },
   "biz-runway-exit-routes": {
@@ -44096,7 +44096,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "매각·상장·지분 양도라는 세 출구",
     aliases: ["Exit routes: M&A, IPO, secondary sale"],
     definition:
-      "투자자가 지분을 현금으로 바꾸는 세 길입니다. 회사 매각은 언아웃처럼 대금 일부를 실적에 걸 수 있고, 특례 상장은 환매청구권과 의무보유 같은 보호 장치가 붙으며, 세컨더리 양도는 회사에 현금 없이 주주 명부만 바꿉니다.",
+      "투자자는 세 방법으로 지분을 현금으로 바꾼다. 회사 매각은 언아웃처럼 대금 일부를 실적과 연동할 수 있다. 특례 상장은 환매청구권과 의무보유 등 보호 장치를 둔다. 세컨더리 양도는 회사에 현금이 들어오지 않고 주주 명부만 달라진다.",
     canonicalHref: "/economics/business/policy-finance-runway#limits",
   },
   "biz-cash-acceptance-to-cash-chain": {
@@ -44106,7 +44106,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "검수에서 입금까지 날짜 연쇄",
     aliases: ["Acceptance-to-cash date chain"],
     definition:
-      "B2B 거래에서 작업 완료, 고객의 검수 합격, 세금계산서 발급, 고객사 사내 지급일이 줄지어 있어 앞 날짜가 달 경계를 넘으면 청구 달과 지급 달이 함께 넘어가는 구조입니다. 검수 보름 지연이 입금 한 달 지연이 됩니다.",
+      "B2B 거래에서 작업을 마치면 검수와 세금계산서 발급을 거쳐 고객사가 정한 지급일에 돈을 받는다. 월말 지급에서는 합격일이 다음 달로 넘어가면 청구와 지급도 한 달 밀린다. 검수가 보름 늦어져 입금이 한 달 늦어지는 이유다.",
     canonicalHref: "/economics/business/b2b-contract-to-cash#small-case",
   },
   "biz-cash-contract-risk-allocation": {
@@ -44116,7 +44116,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "기본계약과 건별 작업서의 위험 나누기",
     aliases: ["MSA and SOW risk allocation"],
     definition:
-      "책임 한도, 지식재산, 해지 같은 위험 조항은 기본계약(MSA)에서 한 번 협상하고, 범위·금액·검수 기준은 건별 작업서(SOW)에 적어 일이 틀어졌을 때의 비용을 미리 어느 쪽에 얹는 계약 구성입니다.",
+      "문제가 생기면 비용을 누가 낼지 정하려고 책임 한도와 지식재산, 해지 조건은 기본계약(MSA)에서 한 번 협상한다. 범위와 금액, 검수 기준은 건별 작업서(SOW)에 적는다.",
     canonicalHref: "/economics/business/b2b-contract-to-cash#why-two",
   },
   "biz-cash-subcontract-payment-deadline": {
@@ -44126,7 +44126,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "하도급대금 60일 지급기한과 지연이자",
     aliases: ["Subcontract 60-day payment deadline and late interest"],
     definition:
-      "하도급법상 원사업자가 목적물 수령일부터 60일 안의 지급기일까지 대금을 주고, 넘기면 초과 기간에 공정거래위원회 고시 연 15.5% 지연이자를 붙이며, 수령 후 10일 안에 검사 결과를 알리지 않으면 합격으로 보는 규칙입니다.",
+      "하도급법상 원사업자는 목적물 수령일부터 60일 안에 정한 지급기일까지 대금을 준다. 초과 기간에는 공정거래위원회 고시에 따라 연 15.5%의 지연이자를 붙인다. 역무 공급 용역을 제외하고 수령 후 10일 안에 검사 결과를 알리지 않으면 합격으로 본다.",
     canonicalHref: "/economics/business/b2b-contract-to-cash#trace",
   },
   "biz-cash-tax-invoice-deadline-penalty": {
@@ -44136,7 +44136,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "세금계산서 발급 기한과 가산세",
     aliases: ["Tax invoice issuance deadline penalty"],
     definition:
-      "세금계산서는 공급시기에 발급하되 월합계는 다음 달 10일까지 발급하고 법인은 전자로 다음 날까지 전송하며, 지연발급 1%, 미발급 2%, 지연전송 0.3%, 미전송 0.5%의 가산세가 공급가액에 붙는 규칙입니다.",
+      "세금계산서는 공급할 때 발급하되 월합계는 다음 달 10일까지 발급한다. 법인은 전자로 발급하고 다음 날까지 전송한다. 공급가액에 지연발급 1%, 미발급 2%, 지연전송 0.3%, 미전송 0.5%의 가산세가 붙는다.",
     canonicalHref: "/economics/business/b2b-contract-to-cash#trace",
   },
   "biz-cash-subscription-deferred-revenue": {
@@ -44146,7 +44146,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "구독 선수금과 기간 매출 인식",
     aliases: ["Subscription deferred revenue recognition"],
     definition:
-      "연 구독료를 미리 받으면 현금은 한꺼번에 들어오지만 서비스를 기간에 걸쳐 주므로 매출은 매달 나눠 잡고, 남은 금액은 해지·환불 때 돌려줄 수 있는 선수금(계약부채)으로 남는다는 구분입니다.",
+      "연간 구독료를 미리 받으면 현금은 한꺼번에 들어온다. 서비스는 기간에 걸쳐 제공하므로 매출은 매달 나눠 적고 나머지는 해지할 때 돌려줄 수 있는 선수금(계약부채)으로 남긴다.",
     canonicalHref: "/economics/business/b2b-contract-to-cash#trace",
   },
   "biz-cash-recurring-revenue-retention": {
@@ -44156,7 +44156,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "반복 매출과 순매출유지율",
     aliases: ["ARR and net revenue retention"],
     definition:
-      "그달 반복 과금액의 합인 MRR과 그 12배인 ARR, 기초 MRR에 확장을 더하고 축소와 해지를 뺀 값을 기초 MRR로 나눈 NRR로 구독 매출의 크기와 기존 고객 유지를 보는 지표입니다. 회사마다 정의가 달라 먼저 맞춥니다.",
+      "한 달 반복 과금액의 합계가 MRR이고 그 12배가 ARR이다. 기초 MRR에 확장을 더하고 축소와 해지를 뺀 뒤 기초 MRR로 나누면 NRR이다. 구독 매출과 기존 고객 유지를 비교하기 전에 회사별 정의부터 맞춘다.",
     canonicalHref: "/economics/business/b2b-contract-to-cash#trace",
   },
   "biz-cash-export-zero-rate-foreign-tax": {
@@ -44166,7 +44166,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "해외 매출의 영세율과 외국납부세액공제",
     aliases: ["Export zero rating and foreign tax credit"],
     definition:
-      "수출과 국외 공급에는 부가가치세 0%를 적용하고, 해외 고객이 현지 세법으로 원천징수한 법인세는 원천징수영수증으로 한도 안에서 한국 세액에서 빼며 넘는 부분은 10년간 이월하는 흐름입니다.",
+      "수출과 국외 공급에는 부가가치세 0%를 적용한다. 해외 고객이 현지에서 원천징수한 법인세는 영수증을 받아 한도 안에서 한국 세액에서 뺀다. 한도를 넘는 부분은 10년간 이월한다.",
     canonicalHref: "/economics/business/b2b-contract-to-cash#trace",
   },
   "biz-procure-sales-route-choice": {
@@ -44176,7 +44176,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "공공 판매 길 고르기(경쟁·수의·카탈로그)",
     aliases: ["Public sales route choice: bid, sole-source, catalog"],
     definition:
-      "공공기관에 팔 때 추정가격 구간(2,000만 원 이하, 1억 원 이하 소기업 등, 5,000만 원 이하 청년창업기업 등)과 회사 자격, 인증·지정 여부로 경쟁 입찰, 수의계약, 카탈로그 계약 가운데 길을 정하는 판단입니다.",
+      "공공기관과 계약할 때는 추정가격 구간(2,000만 원 이하, 1억 원 이하 소기업 등, 5,000만 원 이하 청년창업기업 등)과 회사 자격, 제품 인증과 지정 여부를 살핀다. 이 조건에 따라 경쟁 입찰과 수의계약, 카탈로그 계약 중 가능한 방식을 정한다.",
     canonicalHref: "/economics/business/public-procurement-flow#small-case",
   },
   "biz-procure-certification-pass": {
@@ -44186,7 +44186,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "인증·지정이 여는 경쟁 없는 공공 계약",
     aliases: ["Certification-based sole-source pass"],
     definition:
-      "소프트웨어 품질 인증, 우수조달물품, 혁신제품, 선정된 디지털서비스처럼 정부가 한 번 검증한 제품은 금액과 무관하게 수의계약 근거가 된다는 구조입니다. 인증 제품은 유효기간 안에서 최대 6년이라 만료일이 매출 계획의 끝입니다.",
+      "정부가 검증한 소프트웨어 품질 인증 제품과 우수조달물품, 혁신제품, 선정된 디지털서비스는 금액과 무관하게 수의계약을 맺을 근거가 된다. 인증 제품은 유효기간 안에서 최대 6년이므로 매출 계획에 만료일을 반영한다.",
     canonicalHref: "/economics/business/public-procurement-flow#why-two",
   },
   "biz-procure-technical-cutoff": {
@@ -44196,7 +44196,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "협상계약 기술점수 85% 문턱",
     aliases: ["Negotiated contract technical score cutoff"],
     definition:
-      "협상에 의한 계약에서 기술 점수가 배점의 85% 이상이고 가격이 예산 이하인 회사만 협상적격자가 되는 기준입니다. 기술이 모자란 회사가 가격만으로 이기지 못하게 하며, 정량 평가는 조달청 세부기준상 20점을 넘지 못합니다.",
+      "협상에 의한 계약에서는 기술 점수가 배점의 85% 이상이고 가격이 예산 이하인 회사만 협상적격자가 된다. 기술이 부족한 회사가 가격만으로 이기지 못하게 하는 기준이다. 조달청 세부기준에 따르면 정량 평가는 20점을 넘지 못한다.",
     canonicalHref: "/economics/business/public-procurement-flow#why-two",
   },
   "biz-procure-guarantee-ladder": {
@@ -44206,7 +44206,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "입찰·계약·하자 보증금의 세 단계 담보",
     aliases: ["Bid, performance, and warranty bond ladder"],
     definition:
-      "공공계약에서 입찰금액의 5% 이상, 계약금액의 10% 이상, 계약금액의 2~10%를 각각 입찰, 계약, 대금 지급 전에 맡겨 낙찰 후 포기, 불이행, 하자 방치를 담보하는 구조입니다. 보증서로 갈음하면 현금 대신 보증 한도가 묶입니다.",
+      "공공계약에서 낙찰 뒤 포기와 계약 불이행, 하자 방치에 대비해 담보를 맡긴다. 입찰 때 입찰금액의 5% 이상, 계약 때 계약금액의 10% 이상, 대금 지급 전에 계약금액의 2~10%를 맡긴다. 보증서를 내면 보증 한도가 묶인다.",
     canonicalHref: "/economics/business/public-procurement-flow#trace",
   },
   "biz-procure-delay-penalty-cap": {
@@ -44216,7 +44216,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "공공계약 지체상금 하루 비율과 30% 상한",
     aliases: ["Public contract liquidated damages rate and cap"],
     definition:
-      "계약금액에 하루 비율(공사 0.5/1,000, 물품 0.75/1,000, 용역 1.25/1,000)과 지체일수를 곱해 무는 손해배상 예정액입니다. 상한은 계약금액의 30%이고, 계약보증금 상당액에 이르면 기관이 해지를 판단하며, 회사 책임 없는 지연일과 검사·인수한 기성 부분은 뺍니다.",
+      "계약금액에 하루 비율(공사 0.5/1,000, 물품 0.75/1,000, 용역 1.25/1,000)과 지체일수를 곱해 미리 정한 손해배상액이다. 계약금액의 30%가 상한이다. 계약보증금에 해당하는 금액에 이르면 기관이 해지 여부를 판단한다. 회사 책임이 없는 날과 이미 검사해 인수한 기성 부분은 뺀다.",
     canonicalHref: "/economics/business/public-procurement-flow#trace",
   },
   "biz-procure-inspection-payment-clock": {
@@ -44226,7 +44226,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "공공계약 검사 14일과 대가 지급 5일",
     aliases: ["Public contract inspection and payment deadlines"],
     definition:
-      "완료 통지를 받은 날부터 14일 안에 검사하고, 청구받은 날부터 5일(토·공휴일 제외) 안에 대가를 지급하며, 기성 대가는 적어도 30일마다 지급하게 한 기관 쪽 기한입니다. 실제 병목은 지급보다 앞단의 검사와 보완 요구입니다.",
+      "기관은 완료 통지를 받고 14일 안에 검사한다. 청구를 받은 뒤 5일(토요일·공휴일 제외) 안에 대가를 지급하고 기성 대가는 적어도 30일마다 지급한다. 검사와 보완 요구에 시간이 걸리면 입금이 늦어진다.",
     canonicalHref: "/economics/business/public-procurement-flow#trace",
   },
   "biz-procure-scope-change-committee": {
@@ -44236,7 +44236,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "과업심의위원회를 거친 과업 변경",
     aliases: ["Software task review committee for scope change"],
     definition:
-      "공공 소프트웨어 사업의 과업을 확정하거나 바꿀 때 발주기관의 위원회가 계약금액과 기간 조정을 심의하고, 계약 사업자가 개최를 요청하면 기관이 특별한 사정이 없는 한 받아들여야 하는 절차입니다. 구두로 늘어난 일은 대가로 이어지지 않습니다.",
+      "공공 소프트웨어 사업에서 과업을 확정하거나 바꾸면 발주기관의 위원회가 계약금액과 기간 조정을 심의한다. 계약한 회사가 개최를 요청하면 기관은 특별한 사정이 없는 한 받아들여야 한다. 구두로만 늘어난 일은 대가를 받기 어렵다.",
     canonicalHref: "/economics/business/public-procurement-flow#trace",
   },
   "biz-gov-resolution-thresholds": {
@@ -94515,14 +94515,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "financial-tail-dependence",
     relation: "produces",
     reason:
-      "multi-asset-correlation-risk의 판단을 financial-tail-dependence의 수치·계약·운영 조건으로 확장합니다.",
+      "여러 자산의 상관을 살핀 뒤 극단적인 하락이 겹칠 가능성을 꼬리 의존으로 따로 점검한다.",
   },
   {
     from: "financial-tail-dependence",
     to: "rare-event-importance-sampling",
     relation: "produces",
     reason:
-      "financial-tail-dependence의 판단을 rare-event-importance-sampling의 수치·계약·운영 조건으로 확장합니다.",
+      "여러 자산이 한꺼번에 급락하는 경로가 드물다면 중요도 표본추출로 자주 뽑고 가중치로 보정한다.",
   },
   {
     from: "derivatives-appropriateness-assessment",
@@ -94536,14 +94536,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "hong-kong-complex-derivative-classification",
     relation: "produces",
     reason:
-      "canada-derivatives-party-protection의 판단을 hong-kong-complex-derivative-classification의 수치·계약·운영 조건으로 확장합니다.",
+      "캐나다에서 당사자의 지위로 추가 보호 범위를 파악했다면 홍콩에서는 같은 거래가 복잡상품에 해당하는지도 확인한다.",
   },
   {
     from: "hong-kong-complex-derivative-classification",
     to: "switzerland-service-level-client-test",
     relation: "produces",
     reason:
-      "hong-kong-complex-derivative-classification의 판단을 switzerland-service-level-client-test의 수치·계약·운영 조건으로 확장합니다.",
+      "홍콩의 복잡상품 요건과 비교해 스위스에서는 제공하는 서비스에 따라 어떤 검사를 할지 살핀다.",
   },
   {
     from: "socratic-elenchus",
@@ -94809,14 +94809,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "exchange-order-execution-condition",
     relation: "produces",
     reason:
-      "장내파생 계약명세을 적용한 결과가 거래소 주문·체결 조건의 다음 판단과 기록을 만듭니다.",
+      "계약명세에서 확인한 호가단위와 거래시간에 맞춰 낼 수 있는 주문과 체결 조건을 확인한다.",
   },
   {
     from: "exchange-order-execution-condition",
     to: "exchange-derivative-position-lifecycle",
     relation: "constrains",
     reason:
-      "거래소 주문·체결 조건의 조건이 장내파생 포지션 생애주기을 적용할 수 있는 범위와 한계를 정합니다.",
+      "주문이 체결된 수량을 기준으로 포지션을 기록하고 일일정산과 반대거래, 최종결제 과정을 추적한다.",
   },
   {
     from: "derivatives-portfolio-reconciliation",
@@ -94830,14 +94830,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "compression-risk-tolerance",
     relation: "produces",
     reason:
-      "포트폴리오 압축 주기을 적용한 결과가 압축 위험 허용오차의 다음 판단과 기록을 만듭니다.",
+      "압축할 거래를 고를 때는 각 참여자가 허용한 범위 안에서 가치와 민감도가 변하는지 확인한다.",
   },
   {
     from: "compression-risk-tolerance",
     to: "compression-gross-notional-boundary",
     relation: "constrains",
     reason:
-      "압축 위험 허용오차의 조건이 압축 명목원금 해석 경계을 적용할 수 있는 범위와 한계를 정합니다.",
+      "위험 변화가 허용오차 이내여도 명목원금이 줄어든 비율만큼 위험이 줄었다고 볼 수는 없다.",
   },
   {
     from: "collateral-haircut-value",
@@ -94851,14 +94851,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "collateral-eligibility-constraint",
     relation: "produces",
     reason:
-      "최소비용 담보 배정을 적용한 결과가 담보 적격성 제약의 다음 판단과 기록을 만듭니다.",
+      "비용이 낮은 담보 조합이라도 계약에서 정한 적격성과 집중 한도를 충족하는지 검토한다.",
   },
   {
     from: "collateral-eligibility-constraint",
     to: "collateral-liquidity-buffer",
     relation: "constrains",
     reason:
-      "담보 적격성 제약의 조건이 담보 유동성 완충을 적용할 수 있는 범위와 한계를 정합니다.",
+      "적격 담보를 배정한 뒤에는 남은 자산으로 다음 증거금 요구를 감당할 수 있는지 확인한다.",
   },
   {
     from: "default-waterfall",
@@ -94872,14 +94872,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "ccp-default-auction",
     relation: "produces",
     reason:
-      "CCP 부도 포트폴리오 임시 헤지을 적용한 결과가 CCP 부도 경매의 다음 판단과 기록을 만듭니다.",
+      "임시 헤지 뒤에도 남은 민감도와 비선형 위험을 경매에 부칠 계약 묶음별로 밝힌다.",
   },
   {
     from: "ccp-default-auction",
     to: "ccp-client-porting",
     relation: "constrains",
     reason:
-      "CCP 부도 경매의 조건이 CCP 고객 포지션 이전을 적용할 수 있는 범위와 한계를 정합니다.",
+      "부도 회원이 보유한 계약을 경매에 넘겨도 고객 포지션은 별도로 이전 조건을 확인해야 한다.",
   },
   {
     from: "swaption-and-swap-curve",
@@ -94928,7 +94928,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "equity-index-implied-average-correlation",
     relation: "extends",
     reason:
-      "다중자산 상관 위험의 기존 구분을 주가지수 내재 평균상관의 수치·계약·운영 판단으로 확장합니다.",
+      "자산 간 상관이 합산 변동성에 미치는 영향을 이용해 주가지수와 구성 종목의 옵션에서 평균 상관을 역산한다.",
   },
   {
     from: "equity-index-implied-average-correlation",
@@ -98063,7 +98063,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "biz-rnd-consortium-roles",
     to: "biz-rnd-size-tiered-cost-share",
     relation: "constrains",
-    reason: "공동기관은 각자 자기 규모의 비율로 몫을 내고, 일부만 맡는 위탁기관은 면제될 수 있어 역할이 부담 비율을 정합니다.",
+    reason: "공동기관은 자기 규모에 맞는 비율로 부담한다. 일부만 맡은 위탁기관은 부담을 면제받을 수 있어 역할에 따라 비율이 달라진다.",
   },
   {
     from: "biz-rnd-cost-category-evidence",
@@ -98075,7 +98075,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "biz-rnd-concurrent-project-limit",
     to: "biz-rnd-cost-category-evidence",
     relation: "constrains",
-    reason: "현물 인건비로 잡은 연구원이 동시 과제 한도와 참여율 기준을 지켜야 그 인건비가 정산에서 인정됩니다.",
+    reason: "인건비를 현물로 잡은 연구원이 동시 과제 한도와 참여율 기준을 지켜야 정산할 때 그 인건비를 인정받는다.",
   },
   {
     from: "biz-tips-rnd-settlement-recovery",
@@ -98087,7 +98087,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "biz-rnd-research-notebook-duty",
     to: "biz-rnd-sanction-escalation",
     relation: "constrains",
-    reason: "날짜순 연구 기록이 연구를 실제로 했다는 증거가 되어, 고의 불이행이나 부정행위 판단에서 회사를 지킵니다.",
+    reason: "연구 과정을 날짜순으로 남기면 실제로 연구했다는 증거가 된다. 고의 불이행이나 부정행위 여부를 판단할 때 회사가 이 기록으로 소명할 수 있다.",
   },
   {
     from: "biz-tips-matching-share-budget",
@@ -98117,19 +98117,19 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "biz-runway-public-lp-matching",
     to: "biz-runway-fee-carry-incentive",
     relation: "prerequisite",
-    reason: "관리보수와 성과보수는 출자자들이 모은 약정총액과 그 돈의 수익을 기준으로 계산되므로 펀드가 어떻게 모이는지가 먼저 서야 합니다.",
+    reason: "관리보수는 약정총액을, 성과보수는 수익을 기준으로 계산하므로 출자자들이 펀드에 어떻게 돈을 모았는지 먼저 봐야 한다.",
   },
   {
     from: "biz-runway-fee-carry-incentive",
     to: "biz-runway-fund-term-exit-pressure",
     relation: "extends",
-    reason: "성과보수는 회수로 수익이 확정되어야 생기므로, 존속기간 안에 회수해야 한다는 시계가 운용사 유인에 마감일을 더합니다.",
+    reason: "운용사는 투자금을 회수해 수익을 확정해야 성과보수를 받는다. 그때까지 남은 기간은 펀드의 만기로 정해진다.",
   },
   {
     from: "biz-runway-net-burn-months",
     to: "biz-runway-guaranteed-bank-loan",
     relation: "prerequisite",
-    reason: "보증 대출이 사는 개월 수는 빌린 돈과 이자·보증료를 런웨이 식에 넣어야 계산됩니다.",
+    reason: "보증 대출로 몇 달을 더 버틸 수 있는지 알려면 빌린 돈과 이자, 보증료를 런웨이 계산에 넣어야 한다.",
   },
   {
     from: "biz-tips-grant-without-dilution",
@@ -98141,19 +98141,19 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "biz-runway-guaranteed-bank-loan",
     to: "biz-runway-convertible-policy-loan",
     relation: "contrasts",
-    reason: "둘 다 희석 없는 정책금융으로 불리지만 성장공유형은 전환증권을 남겨 지분표와 다음 투자 가격에 영향을 줍니다.",
+    reason: "둘 다 지분을 희석하지 않는 정책금융으로 불리지만 성장공유형은 전환증권을 남겨 지분표와 다음 투자 가격에 영향을 준다.",
   },
   {
     from: "biz-runway-net-burn-months",
     to: "biz-runway-down-round-double-dilution",
     relation: "constrains",
-    reason: "남은 개월 수가 짧아질수록 낮은 가격을 받아들일 압박이 커져 다운라운드와 리픽싱 희석이 현실이 됩니다.",
+    reason: "남은 기간이 짧아질수록 낮은 가격을 받아들일 압박이 커져 다운라운드와 리픽싱에 따른 희석을 겪을 수 있다.",
   },
   {
     from: "biz-runway-fund-term-exit-pressure",
     to: "biz-runway-exit-routes",
     relation: "produces",
-    reason: "만기 안에 지분을 현금으로 바꿔야 하므로 펀드는 매각, 상장, 세컨더리 양도 가운데 하나를 택해야 합니다.",
+    reason: "펀드는 만기 안에 지분을 현금으로 바꾸려고 매각과 상장, 세컨더리 양도 중 하나를 택한다.",
   },
   {
     from: "working-capital-gap",
@@ -98165,31 +98165,31 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "biz-cash-acceptance-to-cash-chain",
     to: "biz-cash-contract-risk-allocation",
     relation: "enables",
-    reason: "검수 기준이 계약서에 없어 합격이 밀린다는 관찰이 계약 조항으로 위험을 나누는 이유가 됩니다.",
+    reason: "계약서에 검수 기준을 적지 않으면 합격이 늦어질 수 있다. 그래서 계약 조항으로 지연 위험을 미리 나눈다.",
   },
   {
     from: "biz-cash-acceptance-to-cash-chain",
     to: "biz-cash-subcontract-payment-deadline",
     relation: "constrains",
-    reason: "하도급이면 법정 지급 시계가 검수일이 아니라 수령일부터 돌아 고객이 합격을 미뤄도 지급기일 상한이 움직이지 않습니다.",
+    reason: "하도급대금 지급기한은 수령일부터 센다. 고객이 검수를 늦춰도 지급기일의 상한은 바뀌지 않는다.",
   },
   {
     from: "biz-cash-acceptance-to-cash-chain",
     to: "biz-cash-tax-invoice-deadline-penalty",
     relation: "constrains",
-    reason: "검수로 정해진 공급 달이 세금계산서 발급 기한을 정하고, 그 기한을 놓친 비용은 공급자에게 붙습니다.",
+    reason: "검수일을 기준으로 공급한 달을 정하면 세금계산서 발급 기한도 정해진다. 기한을 놓친 비용은 공급자가 부담한다.",
   },
   {
     from: "biz-cash-acceptance-to-cash-chain",
     to: "biz-cash-subscription-deferred-revenue",
     relation: "contrasts",
-    reason: "구축 일은 매출이 먼저 생기고 현금이 늦지만, 구독 선청구는 현금이 먼저 들어오고 매출이 나중에 잡혀 방향이 반대입니다.",
+    reason: "구축 용역에서는 매출이 먼저 생기고 현금이 늦게 들어온다. 구독료를 미리 청구하면 현금을 먼저 받고 매출을 나중에 기록한다.",
   },
   {
     from: "biz-cash-subscription-deferred-revenue",
     to: "biz-cash-recurring-revenue-retention",
     relation: "prerequisite",
-    reason: "반복 매출 지표는 선청구 현금이 아니라 매달 인식되는 과금액을 기준으로 세므로 선수금 구분이 먼저 서야 합니다.",
+    reason: "반복 매출은 매달 인식한 과금액을 기준으로 계산한다. 미리 받은 현금 중 선수금을 먼저 구분해야 한다.",
   },
   {
     from: "gross-net-revenue",
@@ -98201,37 +98201,37 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "biz-cash-tax-invoice-deadline-penalty",
     to: "biz-cash-export-zero-rate-foreign-tax",
     relation: "extends",
-    reason: "국내 거래의 부가가치세 청구 규칙이 해외 공급에서는 영세율로 바뀌고, 대신 상대국 원천징수와 공제라는 새 단계가 붙습니다.",
+    reason: "국내 거래에 붙는 부가가치세는 해외 공급에서 영세율로 달라진다. 상대국의 원천징수와 세액공제도 따져야 한다.",
   },
   {
     from: "biz-procure-sales-route-choice",
     to: "biz-procure-certification-pass",
     relation: "extends",
-    reason: "금액 구간과 회사 자격으로 나눈 길에, 금액과 무관하게 열리는 인증·지정의 길을 더합니다.",
+    reason: "금액과 회사 자격을 확인한 뒤 금액에 관계없이 수의계약을 맺을 수 있는 제품 인증과 지정도 살핀다.",
   },
   {
     from: "biz-procure-sales-route-choice",
     to: "biz-procure-technical-cutoff",
     relation: "prerequisite",
-    reason: "금액 구간 밖이라 경쟁으로 간 소프트웨어 사업에서 처음 만나는 관문이 기술 점수 문턱입니다.",
+    reason: "금액 기준에서 벗어나 경쟁 입찰을 거치는 소프트웨어 사업에서는 먼저 기술 점수의 하한을 채워야 한다.",
   },
   {
     from: "biz-procure-guarantee-ladder",
     to: "biz-procure-delay-penalty-cap",
     relation: "constrains",
-    reason: "지체상금이 계약보증금 상당액에 이르면 기관이 해지를 판단하므로 계약 담보 크기가 실제 위험선이 됩니다.",
+    reason: "지체상금이 계약보증금만큼 쌓이면 기관이 계약을 해지할지 판단한다. 그래서 계약 담보의 크기가 중요하다.",
   },
   {
     from: "biz-procure-scope-change-committee",
     to: "biz-procure-delay-penalty-cap",
     relation: "constrains",
-    reason: "범위 변경을 위원회와 서면으로 처리해야 늘어난 기간을 회사 책임 지연일에서 뺄 근거가 남습니다.",
+    reason: "과업 범위가 바뀌었을 때 위원회 심의를 거치고 기록을 남겨야 늘어난 기간을 회사 책임인 지연일에서 뺄 근거가 생긴다.",
   },
   {
     from: "biz-procure-delay-penalty-cap",
     to: "biz-procure-inspection-payment-clock",
     relation: "contrasts",
-    reason: "지체상금은 회사가 늦은 날의 값이고 검사·지급 기한은 기관이 늦지 않게 묶는 규칙이라 기한이 양쪽에 걸립니다.",
+    reason: "회사에는 지연 일수에 따라 지체상금이 붙는다. 기관에도 검사와 지급에 관한 기한을 둬 양쪽 모두 일정을 지키게 한다.",
   },
   {
     from: "working-capital-gap",

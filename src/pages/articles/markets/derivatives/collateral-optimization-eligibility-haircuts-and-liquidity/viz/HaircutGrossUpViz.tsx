@@ -1,7 +1,7 @@
 import SceneShell from "./SceneShell";
 
 /**
- * 본문 대응: #case — 인정가치 10을 채우려면 시장가 = 10 ÷ (1 − 할인율).
+ * 본문 대응: #case — 인정 가치 10을 채우려면 시장가 = 10 ÷ (1 − 할인율).
  * A 5% → 10.526… ≈ 10.53, B 15% → 11.764… (글의 "약 11.76"과 같은 값을 11.764…로 표시).
  * 연 기회비용 A 2%, B 0.5%(가정) → 10.53×0.02 ≈ 0.21, 11.764×0.005 ≈ 0.06.
  */
@@ -14,18 +14,18 @@ const ASSETS = [
 ] as const;
 
 const SCENES = [
-  { label: "A는 5%를 깎습니다", summary: "10 ÷ 0.95 ≈ 10.53", rows: 1, cost: false, note: "할인율은 담보로 인정할 때 시장가에서 깎는 비율입니다. 깎이고도 10이 남아야 하므로 10을 0.95로 나눕니다." },
-  { label: "B는 15%를 깎습니다", summary: "10 ÷ 0.85 = 11.764…", rows: 2, cost: false, note: "많이 깎이는 B는 시장가 11.764…를 내야 같은 10이 됩니다. 회색 칸이 깎여 인정받지 못하는 몫입니다." },
-  { label: "그래도 B가 쌀 수 있습니다", summary: "연 비용 A ≈ 0.21 · B ≈ 0.06", rows: 2, cost: true, note: "연 기회비용(다른 곳에 쓰지 못해 잃는 값)을 A 2%, B 0.5%로 놓으면 단순 연 비용은 약 0.21과 0.06입니다. B의 집중 한도가 남아 있다면 시장가를 더 내는 B가 오히려 쌉니다." },
+  { label: "A는 5%를 깎는다", summary: "10 ÷ 0.95 ≈ 10.53", rows: 1, cost: false, note: "할인율은 담보로 인정할 때 시장가에서 깎는 비율이다. 깎이고도 10이 남아야 하므로 10을 0.95로 나눈다." },
+  { label: "B는 15%를 깎는다", summary: "10 ÷ 0.85 = 11.764…", rows: 2, cost: false, note: "많이 깎이는 B는 시장가 11.764…를 내야 같은 10이 된다. 회색 칸이 깎여 인정받지 못하는 몫이다." },
+  { label: "그래도 B가 쌀 수 있다", summary: "연 비용 A ≈ 0.21 · B ≈ 0.06", rows: 2, cost: true, note: "연 기회비용(다른 곳에 쓰지 못해 잃는 값)을 A 2%, B 0.5%로 놓으면 단순 연 비용은 약 0.21과 0.06이다. B의 집중 한도가 남아 있다면 시장가를 더 내는 B가 오히려 싸다." },
 ] as const;
 
 export default function HaircutGrossUpViz() {
   return (
     <SceneShell
       eyebrow="할인율과 필요 시장가"
-      title="인정가치 10을 채우려면 시장가를 얼마나 내야 하나"
-      description="파란 칸은 담보로 인정받는 10, 회색 칸은 할인으로 깎이는 몫입니다. 할인율 5%·15%와 기회비용 2%·0.5%는 글이 계산 순서를 보이려고 둔 가정입니다."
-      ariaLabel="할인율 5퍼센트 채권 A와 15퍼센트 채권 B가 인정가치 10을 채우는 데 필요한 시장가와 연 기회비용 비교"
+      title="인정 가치 10을 채우려면 시장가로 얼마가 필요할까?"
+      description="파란 칸은 담보로 인정받는 10, 회색 칸은 할인으로 깎이는 몫이다. 할인율 5%·15%와 기회비용 2%·0.5%는 계산 예시를 위해 가정한 값이다."
+      ariaLabel="할인율 5퍼센트 채권 A와 15퍼센트 채권 B가 인정 가치 10을 채우는 데 필요한 시장가와 연 기회비용 비교"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
@@ -42,7 +42,7 @@ export default function HaircutGrossUpViz() {
                   <div className="flex h-8 w-full overflow-hidden rounded-md bg-muted/40">
                     {on ? (
                       <>
-                        <div className="flex h-full items-center justify-center text-[11px] font-semibold" style={{ width: `${(10 / SCALE) * 100}%`, backgroundColor: "#2563eb", color: "#ffffff" }}>인정가치 10</div>
+                        <div className="flex h-full items-center justify-center text-[11px] font-semibold" style={{ width: `${(10 / SCALE) * 100}%`, backgroundColor: "#2563eb", color: "#ffffff" }}>인정 가치 10</div>
                         <div className="h-full" style={{ width: `${((asset.market - 10) / SCALE) * 100}%`, backgroundColor: "#cbd5e1" }} />
                       </>
                     ) : null}

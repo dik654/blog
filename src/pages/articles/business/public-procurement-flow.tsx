@@ -4,7 +4,7 @@ import Field from "./public-procurement-flow/Field";
 import Limits from "./public-procurement-flow/Limits";
 
 /**
- * 공공에 경쟁 없이 파는 길과 법이 정해 둔 규칙
+ * 공공기관에 파는 방법과 납품이 늦어질 때의 비용
  *
  * 근거: docs/company-operations-research-2026-12-12/02-revenue-contracts-public.md 4절(공공조달)과
  *       2절 2-3(공공계약 지체상금), 노트 끝 "확인 결과" 절. 협상계약 별표 배점과 혁신제품 고시 세부는 [2차]·미대조.
