@@ -134,7 +134,7 @@ return <div className="space-y-16">
           <p className="leading-7">도너와 억셉터를 함께 넣을 때는 개수를 그대로 더하지 않는다. 1 cm³에 도너 10¹⁶개와 억셉터 2×10¹⁵개가 모두 이온화한다면 순도너는 8×10¹⁵개다(가정). 전자는 약 8×10¹⁵ cm⁻³, 정공은 10²⁰을 그 수로 나눈 약 1.25×10⁴ cm⁻³가 된다. 원자가 실제로 얼마나 이온화했는지도 확인해야 한다.</p>
           <p className="leading-7"><em>조각 B의 10¹⁶과 10⁴는 따로 외울 수가 아니다. 두 수를 곱하면 같은 온도의 평형값 10²⁰이 나온다.</em></p>
         </div>
-        
+
 </section>
 
 <section id="source" data-teach-level="6" className="scroll-mt-20">

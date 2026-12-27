@@ -121,7 +121,7 @@ return <div className="space-y-16">
 <div className="prose prose-neutral my-6 max-w-none dark:prose-invert">
           <p className="leading-7">첫 저항에서 6 mA가 들어온다면, 갈림길에 전하가 계속 쌓이지 않는 동안에는 두 출구의 전류를 합친 값도 6 mA여야 한다. 각 갈래에 3 mA가 흐르니 6−3−3=0 mA다. 이 갈림길 조건을 키르히호프의 전류 법칙이라고 부른다.</p>
         </div>
-        
+
         <div className="prose prose-neutral my-6 max-w-none dark:prose-invert">
           <p className="leading-7">전류가 갈라진다고 해서 전자 하나가 둘로 쪼개지는 것은 아니다. 일정 시간 동안 경계 안으로 들어온 전하의 총량이 두 출구로 나간 총량과 같다는 뜻이어서, 1초에 0.006 C가 들어오면 각 출구로 0.003 C씩 나가는 식이다.</p>
         </div>
@@ -211,7 +211,7 @@ return <div className="space-y-16">
 <div className="prose prose-neutral my-6 max-w-none dark:prose-invert">
           <p className="leading-7">실제 전압과 전류는 공간에 퍼진 전기장과 자기장의 결과인데, 여기서는 그 현상을 점의 전압, 선의 전류, 부품 양끝의 관계로 줄였다. 이것이 <strong>집중 회로 근사</strong>다. 부품과 배선에서 일어나는 전파 지연이 관심 시간에 비해 작고, 회로 밖 유도 효과나 빠뜨린 전하 축적도 작을 때 이 그림이 잘 맞는다.</p>
         </div>
-        
+
         <div className="prose prose-neutral my-6 max-w-none dark:prose-invert">
           <p className="leading-7">길게 뻗은 전송선에 빠른 신호를 보내면 선의 한쪽과 다른 쪽이 같은 순간에 같은 상태가 아니어서, 선을 저항 없는 한 줄로 접으면 전파 시간을 잃는다. 고리를 관통하는 자기 선속이 빠르게 바뀔 때는 유도 전압을 별도 부품이나 식에 넣어야 한다. 축전기에 전하가 쌓이는 순간에는 그 갈래의 전류를 빠뜨린 채 나머지 둘만 더해 0이라고 할 수 없다.</p>
           <p className="leading-7">이럴 때는 무엇을 경계 안의 요소로 넣었는지, 어떤 공간 효과를 버렸는지부터 확인한다. MIT 6.002 강의안도 집중 회로 모델의 조건으로 부품 안의 전하 축적과 회로 밖의 시간에 따른 자기 선속 변화를 명시한다.</p>
