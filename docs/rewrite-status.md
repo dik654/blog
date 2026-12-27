@@ -5302,3 +5302,9 @@
 - 원문 대조 지적 600건 확인. 복원 1곳, 본문 정정: laya T 적용 순서, 온톨로지 그림 설명의 기대 답, prompt 그림 평균 84%, 양자화 장면 이름, LoRA 규모 절 수치 설명, sub-4bit 장부 2곳, dinov3 "다음 글" 안내, continual 장부 방향, adaptive 상태 이름(WAITING).
 - 고치지 않고 남긴 것: continual-learning TTA·cadence 설명의 내부 어긋남, 라이선스 9절 "여섯 라이선스"(3절 표는 다섯), few-shot 그림의 "mixed" label.
 - 확인: 감사 21종, tsc, build, eslint, 큰 그림 실측 502, 해시 이동, 렌더 113 + 정정 10, 절 밖 제목 0.
+
+## 20차 (2026-12-27): 19차에서 남긴 세 곳 대조
+- continual-learning: TTA 설명 두 곳이 내부 모순(재학습 필요 서술과 어긋남, parameter 갱신 누락)이라 본문·그림·장부를 고쳤다. 근거 TENT arXiv 2006.10726 §3, 증거 `.ops-logs/plain/continual-learning-foundations.left-check.md`.
+- 라이선스 "여섯": 3절의 다섯에 4절 Gemma 4를 더한 수라 모순은 아니었고, 어느 여섯인지 밝혔다.
+- few-shot "mixed": 허용 label 집합을 둘로 선언한 곳이 없어 모순이 아니다. 고치지 않았다.
+- 확인: 감사 21종, tsc, eslint, build, 두 글 렌더.

@@ -193588,7 +193588,7 @@ export const ARTICLE_LEARNING: Readonly<
     entryNote:
       "Fine-tuning 한 번의 목적·데이터·forgetting·model merging을 다룬 이전 글을 이미 읽었다고 가정한다. 이 글은 그 한 번의 갱신을 배포 기간 내내 반복하는 상황으로 확장한다.",
     coreIdea:
-      "Continual learning은 online·offline·incremental 중 어떤 방식으로 갱신하든 stability–plasticity dilemma를 갱신할 때마다 마주친다. 그 tradeoff는 replay·regularization·parameter isolation 세 전략으로 다루고 재학습 사이 공백은 test-time adaptation으로 메우되, 결국 update cadence가 knowledge freshness와 forgetting 위험을 함께 정하는 운영 결정으로 귀결된다.",
+      "Continual learning은 online·offline·incremental 중 어떤 방식으로 갱신하든 stability–plasticity dilemma를 갱신할 때마다 마주친다. 그 tradeoff는 replay·regularization·parameter isolation 세 전략으로 다루고 test-time adaptation은 재학습 사이의 입력 분포 변화만 덜어 주며, 결국 update cadence가 knowledge freshness와 forgetting 위험을 함께 정하는 운영 결정으로 귀결된다.",
     assumedKnowledge: [
       {
         id: "catastrophic-forgetting-and-capability-regression",
@@ -193687,7 +193687,7 @@ export const ARTICLE_LEARNING: Readonly<
         id: "test-time-and-online-adaptation",
         sectionId: "adaptation",
         intuition:
-          "학습하는 대신 배치 통계 몇 개만 조정해 작은 분포 변화에 곧바로 대응한다는 뜻이다.",
+          "다시 학습하는 대신 배치 통계와 소수 parameter만 조정해 작은 분포 변화에 곧바로 대응한다는 뜻이다.",
         workedExample:
           "손상된 이미지에서 정확도가 76%에서 61%로 떨어졌다가 조정 뒤 70%대로 회복된다.",
         boundary:

@@ -271,15 +271,16 @@ export default function ContinualLearningFoundationsArticle() {
         <div className="not-prose my-8"><ShortExplainer spec={CL_TTA} /></div>
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
-            앞 절의 세 전략은 모두 parameter를 gradient로 갱신하는 학습을
-            전제로 한다. Test-time adaptation은 그런 학습 과정 없이, label도 없이,
+            앞 절의 세 전략은 모두 새 task의 데이터를 모아 다시 학습하는 것을
+            전제로 한다. Test-time adaptation은 그런 재학습 없이, label도 없이,
             배포 중 들어오는 입력만 보고 모델 일부를 그때그때 조정한다.
           </p>
           <p>
             흔히 조정하는 것은 parameter 전체가 아니라 batch normalization
-            통계 같은 소수의 값이다. 입력 분포가 학습 때와 달라졌다는
-            신호(distribution shift)가 있으면, 예측 스스로의 불확실성을
-            줄이는 방향으로 이 통계만 업데이트한다.
+            층의 통계와 scale·shift 같은 소수의 값이다. 입력 분포가 학습 때와
+            달라지면(distribution shift) 통계는 들어온 배치에서 다시 추정하고,
+            TENT 같은 방법은 더 나아가 scale·shift parameter를 예측 스스로의
+            불확실성(entropy)이 줄어드는 방향의 gradient로 갱신한다.
           </p>
           <p>
             이 조정을 한 배치에서 끝내지 않고 배포 기간 내내 이어 가면
@@ -294,7 +295,7 @@ export default function ContinualLearningFoundationsArticle() {
           input={[
             "배포된 모델 θ_deploy",
             "Label 없는 test 입력 배치",
-            "조정 대상 parameter 부분집합(흔히 batch norm 통계)",
+            "조정 대상 parameter 부분집합(흔히 batch norm의 scale·shift)",
           ]}
           steps={[
             { code: "stats = update_running_stats(batch_features)", note: "Label 없이 계산할 수 있는 배치 평균·분산만 갱신한다." },
@@ -306,7 +307,7 @@ export default function ContinualLearningFoundationsArticle() {
         />
         <ProgressiveDetail
           title="Test-time adaptation이 continual learning을 대신하지 못하는 까닭"
-          preview="통계 몇 개만 조정하니 반영할 수 있는 변화가 작다. 새 class나 큰 지식 변화에는 여전히 재학습이 필요하다."
+          preview="통계와 소수 parameter만 조정하니 반영할 수 있는 변화가 작다. 새 class나 큰 지식 변화에는 여전히 재학습이 필요하다."
         >
           <p>
             Test-time adaptation이 조정하는 parameter 부분집합은 대개 전체의 1% 미만이다. 조명이나 화질이 달라진 정도의 작은 분포 변화에는 효과가 있지만,
@@ -337,11 +338,12 @@ export default function ContinualLearningFoundationsArticle() {
             운영 비용이 늘어난다.
           </p>
           <p>
-            결국 cadence를 정하는 일은 이 글의 세 축을 한꺼번에 거는
-            결정이다. 얼마나 자주(cadence), 어떤 전략
-            (replay·regularization·isolation)으로 갱신해 stability와
-            plasticity를 어디서 절충할지, 그사이의 freshness 손실은
-            test-time adaptation으로 얼마나 메울지를 함께 정한다.
+            결국 cadence를 정하는 일은 얼마나 자주 갱신할지와 어떤 전략
+            (replay·regularization·isolation)으로 stability와 plasticity를
+            절충할지를 함께 거는 결정이다. Test-time adaptation은 그사이에
+            조명·화질처럼 입력 분포가 달라진 영향을 덜어 줄 뿐, 바뀐 가격
+            같은 새 지식을 넣지는 못하므로 freshness 손실은 재학습 주기가
+            감당해야 한다.
           </p>
         </div>
       </section>

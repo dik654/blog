@@ -91,7 +91,7 @@ print(flag)
             확인하지 못한 것도 적어 둔다. 저작권법 조문 본문(제7조, 제35조의5)과 저작권법 개정 진행 상태, 문체부의 공정이용 안내서, 인공지능기본법 조문, 개인정보보호위원회 안내서 본문과 가명정보 처리 가이드라인은 열지 못했다.
           </p>
           <p className="leading-7">
-            이 밖에 Gemma의 금지 사용 정책, Gemma 4 Apache 본문의 출력 관련 문구, OpenAI와 Anthropic 소비자용 약관, Apache-2.0 표기 모델들의 라이선스 본문, 데이터셋 원 출처의 약관도 열지 않았다. 위 여섯 라이선스는 최신 모델 이름을 고른 것이 아니라 읽어 본 예다.
+            이 밖에 Gemma의 금지 사용 정책, Gemma 4 Apache 본문의 출력 관련 문구, OpenAI와 Anthropic 소비자용 약관, Apache-2.0 표기 모델들의 라이선스 본문, 데이터셋 원 출처의 약관도 열지 않았다. 3절의 다섯(Llama 4, Kanana 2, EXAONE 4.5, Gemma Terms, FLUX [dev])에 4절의 Gemma 4(Apache-2.0 표기만 확인)를 더한 여섯 라이선스는 최신 모델 이름을 고른 것이 아니라 확인해 본 예다.
           </p>
         </div>
       </section>
