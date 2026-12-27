@@ -33,14 +33,14 @@ export default function Motif3ArchitectureArticle() {
       <section id="overview" className="space-y-6">
         <header className="space-y-3">
           <p className="text-xs font-black tracking-[0.18em] text-primary">00 · 공개 자료의 범위</p>
-          <h2 className="text-2xl font-black leading-tight sm:text-3xl">정식 명칭은 MDLA가 아니라 GDLA이고, Motif 3는 구조와 후처리 학습을 함께 설계한 314B MoE다</h2>
+          <h2 className="text-2xl font-black leading-tight sm:text-3xl">Motif 3는 토큰 하나에 매개변수를 몇 개 쓸까?</h2>
           <ShortExplainer spec={OVERVIEW_HEAD_SHORT} />
-          <p className="max-w-3xl text-base leading-8 text-muted-foreground sm:text-lg">Motif 3 기술 보고서 v1은 2026년 8월 10일에 공개됐고, 정식 모델 가중치는 MIT 라이선스로 배포된다. 핵심 attention의 이름은 <strong>Grouped Differential Latent Attention(GDLA)</strong>이다. 모델 하나의 성과를 GDLA 하나의 효과로 돌리지 않고, 구조·학습 시스템·데이터·후처리 학습으로 나눠 읽는다.</p>
+          <p className="max-w-3xl text-base leading-8 text-muted-foreground sm:text-lg">Motif 3는 매개변수가 총 3,140억 개(314B)인 전문가 혼합 모델(MoE)이다. 토큰 하나를 처리할 때는 이 가운데 약 132억 개(13.2B)가 활성화된다. 2026년 8월 10일에 공개된 기술 보고서 v1은 핵심 어텐션을 <strong>Grouped Differential Latent Attention(GDLA)</strong>이라고 부른다. MDLA는 이 약칭을 잘못 쓴 표기다. 정식 가중치는 MIT 라이선스로 배포된다.</p>
         </header>
         <MotifGdlaViz />
-        <p className="font-semibold">그림의 결합 구조를 기준으로 세 숫자를 나눠 확인해 보자.</p>
+        <p className="font-semibold">구조와 후처리 학습을 함께 설계한 모델이다. 성능을 해석할 때는 GDLA의 효과와 학습 시스템, 데이터, 후처리 학습의 영향을 구분해야 한다. 먼저 그림에서 세 숫자를 확인해 보자.</p>
         <ol className="list-decimal space-y-2 pl-6"><li>전체 314B 가운데 한 token이 활성화하는 parameter는 약 13.2B일까?</li><li>희소층마다 routed expert 384개를 모두 계산할까?</li><li>16개 noise head를 네 번 대응시키면 64개 signal head와 같은 묶음 수가 될까?</li></ol>
-        <p>답은 <strong>예, 아니요, 예</strong>이다. 전체 가중치 상주량, token당 활성 계산량, GDLA의 head 대응 관계는 서로 다른 장부이므로 따로 읽어야 한다.</p>
+        <p>답은 <strong>예, 아니요, 예</strong>이다. 모델이 보관하는 전체 가중치와 토큰마다 계산에 쓰는 가중치는 다르다. 마지막 질문은 GDLA에서 신호 헤드와 잡음 헤드를 어떻게 짝짓는지 묻는다.</p>
         <ContentBoundary article="motif-3-architecture" />
         <ExpertRoutingViz />
         <TermLesson
@@ -63,9 +63,9 @@ export default function Motif3ArchitectureArticle() {
       <section id="gdla" className="space-y-6">
         <header className="space-y-3">
           <p className="text-xs font-black tracking-[0.18em] text-primary">01 · 두 축의 결합</p>
-          <h2 className="text-2xl font-black leading-tight sm:text-3xl">MLA는 KV 저장 폭을 줄이고, GDA는 signal·noise head의 계산 배분을 바꾼다</h2>
+          <h2 className="text-2xl font-black leading-tight sm:text-3xl">GDLA는 압축한 키와 값을 두 경로에서 함께 읽는다</h2>
           <ShortExplainer spec={GDLA_HEAD_SHORT} />
-          <p className="max-w-3xl text-base leading-8 text-muted-foreground sm:text-lg">MLA의 compressed KV와 GDA의 차분 attention은 서로 다른 문제를 푼다. Motif 3는 두 query path가 같은 KV latent를 읽게 해서 noise용 KV cache를 따로 만들지 않고, token별 λ와 output gate를 더한다.</p>
+          <p className="max-w-3xl text-base leading-8 text-muted-foreground sm:text-lg">MLA는 키와 값(KV)을 압축해 저장 공간을 줄인다. GDA는 신호를 읽는 헤드에 계산을 더 배분하고, 여러 헤드가 잡음 쪽 계산을 공유하게 한다. Motif 3에서는 두 쿼리 경로가 압축된 KV를 함께 읽으므로 잡음용 KV 캐시를 따로 둘 필요가 없다. 토큰마다 λ로 잡음을 얼마나 뺄지 정하고 출력 게이트로 결과를 조절한다.</p>
         </header>
         <div className="grid gap-5 md:grid-cols-2">
           <TermLesson name="MLA latent KV compression" oneLine="Token의 key와 value 정보를 작은 joint latent cKV로 내린 뒤 필요할 때 head representation으로 확장하는 cache 설계이다." shape="xₜ → [cKVₜ ; rotary keyₜ] → normalized latent → K,V heads" example="Motif 3의 query/KV low-rank dimension은 1,024/512이고 expanded KV heads는 16개이다." boundary="Low-rank compression은 정보 손실·projection compute와 맞바꾸는 선택이며, 모든 model에서 같은 cache 감소율을 보장하지는 않는다." />
@@ -118,9 +118,9 @@ export default function Motif3ArchitectureArticle() {
       <section id="mhc" className="space-y-6">
         <header className="space-y-3">
           <p className="text-xs font-black tracking-[0.18em] text-primary">02 · Depth information flow</p>
-          <h2 className="text-2xl font-black leading-tight sm:text-3xl">Modified mHC는 residual 하나를 네 stream의 token-dependent mixing으로 바꾼다</h2>
+          <h2 className="text-2xl font-black leading-tight sm:text-3xl">mHC는 토큰마다 네 잔차 경로를 어떻게 섞을까?</h2>
           <ShortExplainer spec={MHC_HEAD_SHORT} />
-          <p className="max-w-3xl text-base leading-8 text-muted-foreground sm:text-lg">일반 residual은 직전 state와 sublayer update를 더한다. mHC는 네 residual stream을 하나의 sublayer input으로 줄이고, sublayer output을 다시 네 stream에 배분하면서 기존 stream끼리도 doubly-stochastic matrix로 섞는다.</p>
+          <p className="max-w-3xl text-base leading-8 text-muted-foreground sm:text-lg">일반적인 잔차 연결은 직전 상태에 하위 층의 출력을 더한다. Motif 3의 수정된 mHC는 네 경로의 상태를 모아 하위 층의 입력 하나를 만들고, 그 출력을 네 경로에 다시 나눠 준다. 그동안 기존 상태끼리도 섞는다. 이때 쓰는 이중 확률 행렬은 각 행의 합과 각 열의 합이 모두 1이다. 섞는 비율은 토큰마다 정한다.</p>
         </header>
         <TermLesson name="Modified manifold-constrained hyper-connections" oneLine="네 parallel residual stream의 pre·residual·post mapping을 token마다 만들되 residual matrix의 모든 행·열 합을 1로 제한하는 연결 구조이다." shape="4 streams → Hpre reduction → F → Hpost broadcast + Hres stream mixing" example="Motif 3는 post multiplier st를 training 중 2에서 1로 낮춘다. 그러면 post mapping H_post의 각 weight가 가질 수 있는 범위, 곧 layer마다 update를 몇 배까지 키울 수 있는지가 (0,2)에서 (0,1)로 옮겨 간다." boundary="Doubly-stochastic constraint가 loss convergence나 모든 depth의 안정성을 자동으로 증명하지는 않으며, mapping 계산·memory 비용이 더해진다." />
         <MhcFlowViz />
@@ -153,9 +153,9 @@ export default function Motif3ArchitectureArticle() {
       <section id="polynorm" className="space-y-6">
         <header className="space-y-3">
           <p className="text-xs font-black tracking-[0.18em] text-primary">03 · Expert specialization</p>
-          <h2 className="text-2xl font-black leading-tight sm:text-3xl">Expert-Specific PolyNorm은 expert마다 비선형 응답 모양을 따로 배운다</h2>
+          <h2 className="text-2xl font-black leading-tight sm:text-3xl">PolyNorm은 전문가마다 다른 반응 곡선을 배운다</h2>
           <ShortExplainer spec={POLYNORM_HEAD_SHORT} />
-          <p className="max-w-3xl text-base leading-8 text-muted-foreground sm:text-lg">모든 expert가 같은 SiLU gate를 쓰는 대신, 1·2·3차 항을 각각 RMS-normalize하고 expert별 coefficient로 합친다. routing이 만든 서로 다른 token distribution에 activation shape도 맞추려는 설계이다.</p>
+          <p className="max-w-3xl text-base leading-8 text-muted-foreground sm:text-lg">어떤 토큰을 맡느냐에 따라 전문가가 자주 받는 입력도 달라진다. 모든 전문가에게 같은 SiLU 게이트를 쓰면 이 차이를 반응 곡선에 담기 어렵다. Expert-Specific PolyNorm은 1차, 2차, 3차 항을 각 항의 제곱평균제곱근(RMS)으로 나눠 크기를 맞춘 뒤, 전문가마다 따로 배운 계수로 세 항을 합친다.</p>
         </header>
         <ExplainedFormula
           question="Expert i는 input z에서 어떤 polynomial activation을 만들까?"
@@ -181,9 +181,9 @@ export default function Motif3ArchitectureArticle() {
       <section id="post-training" className="space-y-6">
         <header className="space-y-3">
           <p className="text-xs font-black tracking-[0.18em] text-primary">04 · Capability integration</p>
-          <h2 className="text-2xl font-black leading-tight sm:text-3xl">일반 SFT에서 일곱 specialist를 만든 뒤, student rollout의 선택 token probability로 다시 하나로 통합한다</h2>
+          <h2 className="text-2xl font-black leading-tight sm:text-3xl">일곱 교사 모델의 판단을 한 모델에 어떻게 모을까?</h2>
           <ShortExplainer spec={POST_TRAINING_HEAD_SHORT} />
-          <p className="max-w-3xl text-base leading-8 text-muted-foreground sm:text-lg">Motif 3는 여섯 domain teacher를 GRPO로, software-engineering teacher 하나를 SFT로 만든다. 마지막 MOPD에서는 general SFT model이 rollout을 만들고, prompt domain의 teacher가 그 rollout의 선택 token에 부여한 log probability를 제공한다.</p>
+          <p className="max-w-3xl text-base leading-8 text-muted-foreground sm:text-lg">일곱 교사는 모두 지도 미세 조정(SFT)을 마친 같은 범용 모델에서 출발한다. 분야별 교사 여섯은 GRPO로 훈련하고 소프트웨어 공학을 맡을 교사는 SFT로 훈련한다. 마지막 단계인 MOPD에서는 범용 SFT 모델이 학생이 되어 답을 생성한다. 여기서 질문의 분야를 맡은 교사는 학생이 실제로 고른 토큰마다 자신이 그 토큰에 매긴 로그 확률을 돌려준다.</p>
         </header>
         <TermLesson name="Motif 3 selected-token MOPD" oneLine="Full vocabulary KL 대신 student가 실제로 sample한 token 하나에 대한 teacher·old-student log-probability 차이를 token별 distillation signal로 쓰는 multi-teacher OPD 변형이다." shape="student rollout yₜ → domain teacher log πT(yₜ|hₜ) → ICE-POP weight → student update" example="Agentic prompt는 agent teacher, math prompt는 math teacher로 route하며, environment reward와 reference KL은 MOPD loss에서 제외한다." boundary="일반 MOPD가 항상 chosen-token scalar만 쓰는 것은 아니다. 이것은 Motif 3 보고서가 고른 구체적인 구현이다." />
         <MopdSignalViz />
@@ -212,8 +212,8 @@ export default function Motif3ArchitectureArticle() {
       </section>
 
       <section id="evidence" className="space-y-6">
-        <LessonHeader number="05" eyebrow="근거의 강도" title="공개 config, 10B component 비교, 314B 통합 모델의 benchmark를 세 층으로 나눠 읽는다" figure={<ShortExplainer spec={EVIDENCE_HEAD_SHORT} />}>
-          GDLA가 loss 3.2에 도달할 때 MLA보다 9.2% 적은 token을 썼다는 결과와 PolyNorm effective-rank 비교는 약 10B controlled model에서 측정됐다. 314B Motif 3의 benchmark에는 architecture·12.5T pretraining·system optimization·post-training이 모두 들어 있다.
+        <LessonHeader number="05" eyebrow="근거의 강도" title="공개 설정과 두 실험은 각각 어디까지 설명할까?" figure={<ShortExplainer spec={EVIDENCE_HEAD_SHORT} />}>
+          공개 설정에서 확인할 수 있는 것은 모델의 구조다. 약 10B 규모의 통제 실험에서는 GDLA가 손실 3.2에 도달하기까지 MLA보다 토큰을 9.2% 적게 썼다. PolyNorm의 유효 랭크도 이 규모에서 비교했다. 314B 모델의 벤치마크 점수에는 구조와 12.5T 토큰 사전 학습, 시스템 최적화, 후처리 학습의 영향이 모두 들어 있다.
         </LessonHeader>
         <div id="paper-motif3" className="scroll-mt-24"><CitationBlock source="Motif 3: Technical Report" citeKey={1} href="https://arxiv.org/abs/2608.09119"><EvidenceGrid problem="Sparse expert capacity와 KV 효율·attention selectivity·deep optimization·capability integration을 함께 확장" contribution="314B-A13.2B MoE, GDLA, modified mHC, PolyNorm, MTP와 MOPD 통합" assumptions="v1 model·data·training system·sampling·benchmark protocol" scope="공개 configuration, 약 10B diagnostics, full-model report와 evaluation" notClaim="GDLA·PolyNorm·mHC 각각의 314B 독립 기여나 모든 hardware의 우위" /></CitationBlock></div>
         <div id="paper-gda" className="scroll-mt-24"><CitationBlock source="Grouped Differential Attention" citeKey={2} href="https://arxiv.org/abs/2510.06949"><EvidenceGrid problem="대칭 Differential Attention이 signal과 noise에 같은 head capacity를 할당" contribution="Signal head를 더 많이 두고 noise output을 controlled repetition하는 GDA" assumptions="논문의 model scale·head ratio·pretraining/continual-training 조건" scope="GDA formulation과 보고된 generalization·stability comparison" notClaim="Noise head가 실제 irrelevant token을 식별한다는 해석" /></CitationBlock></div>

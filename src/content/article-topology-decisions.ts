@@ -224,10 +224,10 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   },
   "ai/motif-3-architecture": {
     "action": "keep",
-    "rationale": "본문은 그대로 두고 절 머리 그림만 더해 파일 줄 수가 검토 기준을 넘었습니다. 글의 질문과 학습 단위는 바뀌지 않았습니다. 질문: Motif 3 구조: GDLA·mHC·PolyNorm과 MOPD",
-    "sharedGate": "본문의 사례 숫자와 새 Viz의 숫자가 같은 계산으로 일치하는지 대조합니다.",
+    "rationale": "한 토큰이 쓰는 매개변수에서 시작해 어텐션과 잔차 경로, 전문가, 교사 모델을 차례로 본다. 마지막 절에서 이 구조와 학습 과정을 근거로 구성 요소 실험과 완성 모델의 성적을 구분한다.",
+    "sharedGate": "314B와 13.2B가 각각 전체와 토큰당 활성 매개변수를 가리키는지 확인한다. 네 잔차 경로, 교사 일곱, 손실 3.2에 도달할 때의 토큰 수 차이 9.2%를 원 보고서와 대조한다.",
     "status": "reviewed",
-    "reviewedAt": "2026-12-26"
+    "reviewedAt": "2026-12-27"
   },
   "ai/attention-theory": {
     "action": "keep",
@@ -2730,9 +2730,9 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "ai/vector-search-and-ann-indexes": {
     action: "keep",
     status: "implemented",
-    reviewedAt: "2026-10-26",
-    rationale: "q-17 한 건이 같은 임베딩 좌표에 놓인 뒤 전수 비교, IVF 구역 선택, PQ 코드 압축을 거쳐 doc-104를 반환하는 단일 검색 경로입니다. 정규화와 실패 경계도 같은 후보 순위를 설명하므로 분리하면 어느 단계에서 정답을 잃었는지 추적하기 어렵습니다.",
-    sharedGate: "N=1,000,000·nlist=1,000·nprobe=10에서 11,000회, d=768·m=8·nbits=8에서 3,072B→8B를 검산하고, 두 값이 실제 지연 시간·전체 저장량·재현율 측정치가 아님을 함께 확인합니다.",
+    reviewedAt: "2026-12-27",
+    rationale: "q-17 한 건이 같은 임베딩 좌표에 놓인 뒤 전수 비교, IVF 구역 선택, PQ 코드 압축을 거쳐 doc-104를 반환하는 단일 검색 경로다. 정규화와 실패 경계도 같은 후보 순위를 설명하므로 분리하면 어느 단계에서 정답을 잃었는지 추적하기 어렵다.",
+    sharedGate: "N=1,000,000·nlist=1,000·nprobe=10에서 11,000회, d=768·m=8·nbits=8에서 3,072B→8B를 검산하고, 두 값이 실제 지연 시간·전체 저장량·재현율 측정치가 아님을 함께 확인한다.",
   },
   "ai/lexical-retrieval-bm25-inverted-index": {
     action: "keep",
@@ -5874,7 +5874,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/cfg-pushdown-automata": "059043d03a73682f",
   "gpu/cuda-perf-analysis": "1c6f18477388a8d8",
   "ai/mixture-of-experts": "7459e3a7d0786592",
-  "ai/motif-3-architecture": "a22c7ebccfecfd59",
+  "ai/motif-3-architecture": "1649251b2c144d9e",
   "ai/attention-theory": "e78c6057a89789f1",
   "markets/bond-pricing-and-yield-curve": "e526c263f0405b10",
   "blockchain/cometbft-types": "165c90c7858627e2",
@@ -5899,7 +5899,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/tensor-and-pipeline-parallel-inference": "f0af25ccc2dd1e1b",
   "ai/mla-kv-replication-and-decode-context-parallel": "962b39ed7aa2517f",
   "ai/agent-serving-slo-and-capacity": "447470f25000588d",
-  "ai/vector-search-and-ann-indexes": "dc4dd0690cd0c9e4",
+  "ai/vector-search-and-ann-indexes": "9337cca433326721",
   "ai/lexical-retrieval-bm25-inverted-index": "e649f292b0337693",
   "ai/image-training-stages": "72dd25c0895a69f9",
   "ai/domain-finetuning": "3b3cc49c97fac828",
