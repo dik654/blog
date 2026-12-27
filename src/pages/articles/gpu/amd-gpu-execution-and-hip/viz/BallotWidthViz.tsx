@@ -18,38 +18,38 @@ const cut = (bit: number): CellTone => (bit === 37 ? "bad" : bit >= 32 ? "off" :
 const SCENES: readonly { label: string; summary: string; note: string; rows: readonly Row[]; foot: string }[] = [
   {
     label: "조건을 비트로",
-    summary: "37번 lane → 37번 비트",
-    note: "__ballot은 각 lane의 조건을 비트 하나씩 모은 값을 돌려주는 함수입니다. 37번 lane의 조건은 결과의 37번 비트에 들어갑니다.",
-    rows: [{ name: "lane 0–63", tone: lit }, { name: "__ballot 결과", tone: lit }],
-    foot: "같은 번호끼리 위아래로 대응합니다.",
+    summary: "37번 레인 → 37번 비트",
+    note: "__ballot은 레인마다 조건이 참인지 한 비트씩 모아 돌려주는 함수다. 37번 레인의 조건은 결과의 37번 비트에 들어간다.",
+    rows: [{ name: "레인 0~63", tone: lit }, { name: "__ballot 결과", tone: lit }],
+    foot: "위아래에서 번호가 같은 칸이 서로 대응한다.",
   },
   {
     label: "CUDA built-in",
     summary: "32비트 반환",
-    note: "CUDA built-in이 돌려주는 값은 32비트입니다. 표현할 수 있는 자리는 0–31번까지이고, 빈 칸은 이 값에 없는 자리입니다.",
+    note: "CUDA의 대응 함수가 돌려주는 값은 32비트다. 0~31번 자리만 있고 빈칸은 이 값에 없는 자리다.",
     rows: [{ name: "반환값", tone: low32 }, { name: "받는 변수", tone: low32 }],
-    foot: "반환값도 32비트, 받는 변수도 32비트입니다.",
+    foot: "반환값과 받는 변수의 크기가 모두 32비트다.",
   },
   {
     label: "HIP built-in",
     summary: "unsigned long long · 64비트",
-    note: "HIP 문서는 __ballot과 __activemask의 반환값이 64비트라고 적습니다. 37번 비트까지 담아서 돌려줍니다.",
+    note: "HIP의 __ballot과 __activemask는 64비트 값을 돌려준다. 이 값에는 37번 비트가 들어 있다.",
     rows: [{ name: "반환값", tone: lit }, { name: "받는 변수", tone: () => "off" }],
-    foot: "받는 쪽을 어떻게 적었는지가 다음 질문입니다.",
+    foot: "다음으로 값을 받는 변수의 크기를 살핀다.",
   },
   {
     label: "32비트 변수에 받으면",
     summary: "0–31번만 남음 → 37번 사라짐",
-    note: "CUDA 코드처럼 이 값을 32비트 변수에 받으면 0–31번 비트만 남습니다. 점선으로 표시한 37번 자리에 있던 lane의 참여가 사라집니다.",
+    note: "CUDA 코드에서 쓰던 32비트 변수에 담으면 0~31번 비트만 남는다. 점선으로 표시한 37번 레인의 참여를 알 수 없다.",
     rows: [{ name: "반환값", tone: lit }, { name: "32비트 변수", tone: cut }],
-    foot: "함수 이름을 바꿔도 받는 변수의 폭은 그대로입니다.",
+    foot: "함수 이름을 바꿔도 받는 변수의 크기는 그대로다.",
   },
   {
     label: "폭이 맞으면",
     summary: "64비트 변수 → 37번 유지",
-    note: "받는 쪽도 64비트이면 37번 비트가 남습니다. 그래서 이식할 때 상수 32 대신 target의 warpSize와 지원되는 mask 형식이 필요한 곳을 검사합니다.",
+    note: "받는 변수도 64비트이면 37번 비트가 남는다. 이식할 때는 32를 상수로 쓴 곳을 찾아 장치의 warpSize와 마스크 형식을 확인한다.",
     rows: [{ name: "반환값", tone: lit }, { name: "64비트 변수", tone: lit }],
-    foot: "mask: 어느 lane이 참여하는지 비트로 적은 값입니다.",
+    foot: "마스크는 어느 레인이 참여하는지 비트로 나타낸 값이다.",
   },
 ];
 
@@ -57,8 +57,8 @@ export default function BallotWidthViz() {
   return (
     <SceneShell
       eyebrow="64칸 비트"
-      title="이름은 그대로인데 37번 lane의 비트는 어디서 사라질까요"
-      description="칸 하나가 비트 하나이고 비트 번호가 곧 lane 번호입니다. 진한 색 칸은 37번입니다. HIP 7.0.0 문서 기준입니다."
+      title="37번 레인의 비트는 어디서 사라질까?"
+      description="칸 하나가 비트 하나다. 레인과 비트의 번호가 같다. 진한 칸은 37번이다. HIP 7.0.0 문서를 기준으로 그렸다."
       ariaLabel="64비트 ballot 반환값을 32비트 변수에 받을 때 37번 비트가 잘리는 과정"
       scenes={SCENES}
       render={(index) => {

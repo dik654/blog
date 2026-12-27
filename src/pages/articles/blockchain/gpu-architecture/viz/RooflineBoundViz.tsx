@@ -22,29 +22,29 @@ const sy = (p: number) => BOT - (p / Y_MAX) * (BOT - T);
 
 const SCENES = [
   {
-    label: "1. Memory 천장",
-    summary: "I × 3TB/s → I = 2이면 6TFLOP/s",
-    note: "HBM이 1초에 3TB를 옮기고 byte 하나당 2 FLOP을 한다면, 1초에 할 수 있는 연산은 많아야 6TFLOP입니다. Intensity가 커질수록 이 천장은 비스듬히 올라갑니다.",
+    label: "1. 전송 속도에 따른 상한",
+    summary: "I × 3 TB/s → I = 2면 6 TFLOP/s",
+    note: "HBM이 초당 3 TB를 옮기고 1바이트당 2 FLOP을 수행한다면 1초에 할 수 있는 연산은 최대 6 TFLOP이다. 연산 집약도가 커질수록 이 선은 오른쪽 위로 올라간다.",
   },
   {
-    label: "2. Compute 천장",
-    summary: "P_peak = 60TFLOP/s",
-    note: "연산 장치 쪽에도 사양상 상한이 있습니다. 이 천장은 intensity와 무관하게 수평입니다.",
+    label: "2. 계산 속도에 따른 상한",
+    summary: "최대 연산 처리량 = 60 TFLOP/s",
+    note: "연산 장치도 1초에 할 수 있는 계산에 한계가 있다. 이 선은 연산 집약도에 관계없이 수평이다.",
   },
   {
-    label: "3. 낮은 쪽이 상한입니다",
-    summary: "min(60, 6) = 6TFLOP/s",
-    note: "I = 2에서는 memory 천장 6이 compute 천장 60보다 낮아 우선 memory-bound 후보입니다. 두 선은 I = 60 ÷ 3 = 20에서 만납니다. 이 식은 이상적 상한일 뿐 실제 병목을 확정하지 않으며, achieved 값은 profiler로 다시 계산합니다.",
+    label: "3. 두 상한 중 작은 값",
+    summary: "min(60, 6) = 6 TFLOP/s",
+    note: "I = 2에서 전송 속도에 따른 상한 6이 연산 상한 60보다 작다. 두 선은 I = 60 ÷ 3 = 20에서 만난다. 메모리 대역폭이 성능을 제한하는지 알아보려면 프로파일러로 실제 처리량을 구해 비교한다.",
   },
 ] as const;
 
 export default function RooflineBoundViz() {
   return (
     <SceneShell
-      eyebrow="두 천장 중 낮은 쪽"
-      title="Byte당 연산이 적으면 memory 천장에 먼저 닿습니다"
-      description="가로축 I(arithmetic intensity)는 HBM에서 옮긴 byte 하나당 실행한 FLOP 수, 세로축은 이상적인 처리량 상한입니다. 3TB/s·60TFLOP/s·I = 2는 아래 식의 예시 숫자입니다."
-      ariaLabel="I=2 FLOP/byte, 3TB/s, 60TFLOP/s에서 memory 천장과 compute 천장 비교"
+      eyebrow="처리량의 상한"
+      title="1바이트당 연산이 적으면 전송 속도가 상한을 정한다"
+      description="가로축은 HBM에서 옮긴 1바이트당 연산 수 I, 세로축은 이론상 처리량 상한이다. SAXPY와 별개로 대역폭 3 TB/s, 최대 연산 처리량 60 TFLOP/s인 장치에서 I = 2인 커널을 살핀다."
+      ariaLabel="I = 2 FLOP/byte, 대역폭 3 TB/s, 연산 상한 60 TFLOP/s일 때 전송과 연산의 상한 비교"
       scenes={SCENES}
       render={(active) => {
         const showCompute = active >= 1;
@@ -75,17 +75,17 @@ export default function RooflineBoundViz() {
               />
             )}
             {both && (
-              <text x={sx(X_MAX)} y={sy(P_PEAK) + 15} fontSize={11} fontWeight={700} fill="#b91c1c" textAnchor="end">빨간 선 = 상한 min</text>
+              <text x={sx(X_MAX)} y={sy(P_PEAK) + 15} fontSize={11} fontWeight={700} fill="#b91c1c" textAnchor="end">빨간 선 = 두 상한의 최솟값</text>
             )}
-            <text x={sx(12) + 8} y={sy(12 * B_PEAK) + 14} fontSize={11} fill="#b45309">memory 천장 I × 3</text>
-            <text x={sx(X_MAX)} y={sy(P_PEAK) - 6} fontSize={11} fill="#1d4ed8" textAnchor="end" opacity={showCompute ? 1 : 0}>compute 천장 60</text>
+            <text x={sx(12) + 8} y={sy(12 * B_PEAK) + 14} fontSize={11} fill="#b45309">전송 상한 I × 3</text>
+            <text x={sx(X_MAX)} y={sy(P_PEAK) - 6} fontSize={11} fill="#1d4ed8" textAnchor="end" opacity={showCompute ? 1 : 0}>연산 상한 60</text>
 
             {both && (
               <g>
                 <line x1={sx(RIDGE)} y1={sy(P_PEAK)} x2={sx(RIDGE)} y2={BOT} stroke="#71717a" strokeWidth={1} strokeDasharray="2 3" />
                 <text x={sx(RIDGE) + 4} y={BOT - 6} fontSize={10} fill="#64748b">I = 20</text>
                 <line x1={sx(I_EX)} y1={sy(P_PEAK)} x2={sx(I_EX)} y2={sy(I_EX * B_PEAK)} stroke="#71717a" strokeWidth={1} strokeDasharray="2 3" />
-                <text x={sx(I_EX) + 5} y={sy(48)} fontSize={11} fill="#64748b">compute 천장까지 거리</text>
+                <text x={sx(I_EX) + 5} y={sy(48)} fontSize={11} fill="#64748b">연산 상한까지의 차이</text>
               </g>
             )}
             <circle cx={sx(I_EX)} cy={sy(I_EX * B_PEAK)} r={4} fill="#d97706" />

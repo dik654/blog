@@ -5,16 +5,16 @@ import SceneShell from "./SceneShell";
  * 장치 쪽 접근 오류의 발생 시점은 그림의 가정.
  */
 const SCENES = [
-  { label: "Launch", summary: "주 프로그램 → 장치", last: "cudaDevice\u200bSynchronize", note: "작업표를 장치에 제출합니다. 계산은 비동기로 진행되므로 다음 줄로 넘어왔다고 계산이 끝난 것은 아닙니다." },
-  { label: "Launch 직후 확인", summary: "cudaGetLastError", last: "cudaDevice\u200bSynchronize", note: "잘못된 실행 설정 같은 오류를 확인하는 데 씁니다. 이 시점의 장치는 아직 계산 중일 수 있습니다." },
-  { label: "계산 중 접근 오류", summary: "장치 쪽에서 발생", last: "cudaDevice\u200bSynchronize", note: "접근 오류가 이 시점에 났다고 놓습니다(가정). 이 가정에서는 앞서 부른 cudaGetLastError가 값을 돌려줄 때 아직 없던 오류입니다." },
-  { label: "완료를 기다리는 지점", summary: "cudaDeviceSynchronize", last: "cudaDevice\u200bSynchronize", note: "비동기 계산 중의 접근 오류는 cudaDeviceSynchronize처럼 완료를 기다리는 지점에서도 확인해야 합니다." },
-  { label: "뒤의 API에서 보일 때", summary: "오류가 나중 호출에 나타남", last: "뒤에 부른 다른 API", note: "앞선 비동기 오류가 뒤의 API에서 관측될 수 있습니다. 그 호출의 잘못으로 읽지 않도록 각 호출의 반환값과 실행 순서를 함께 기록합니다." },
+  { label: "실행 요청", summary: "주 프로그램 → 장치", last: "cudaDevice\u200bSynchronize", note: "작업을 장치에 맡긴다. 계산은 비동기로 진행되므로 주 프로그램이 다음 줄에 도달했을 때 아직 진행 중일 수 있다." },
+  { label: "제출 직후 확인", summary: "cudaGetLastError", last: "cudaDevice\u200bSynchronize", note: "잘못된 실행 설정 같은 오류를 확인한다. 장치에서는 아직 계산 중일 수 있다." },
+  { label: "계산 중에 생긴 접근 오류", summary: "장치 쪽에서 발생", last: "cudaDevice\u200bSynchronize", note: "지금 접근 오류가 생겼다고 하자. 앞에서 cudaGetLastError가 값을 돌려줄 때는 없던 오류다." },
+  { label: "계산 완료를 기다릴 때", summary: "cudaDeviceSynchronize", last: "cudaDevice\u200bSynchronize", note: "비동기 계산의 접근 오류는 cudaDeviceSynchronize처럼 완료를 기다리는 지점에서도 확인해야 한다." },
+  { label: "뒤의 호출에서 보이는 오류", summary: "오류가 나중 호출에 나타남", last: "뒤에 부른 다른 API", note: "앞선 비동기 오류가 이후의 API 호출에서 드러날 수 있다. 어느 호출에서 비롯됐는지 확인하려면 호출마다 반환값과 실행 순서를 함께 남긴다." },
 ] as const;
 
 function rows(last: string) {
   return [
-    { host: "launch 제출", hostSub: "block 수·block 크기를 보냄", device: "작업표를 받음", deviceSub: "", at: 0 },
+    { host: "실행 요청", hostSub: "블록 수와 크기 전송", device: "작업표를 받음", deviceSub: "", at: 0 },
     { host: "cuda\u200bGetLastError", hostSub: "잘못된 실행 설정 확인", device: "계산 진행", deviceSub: "비동기", at: 1 },
     { host: "다음 코드", hostSub: "계속 진행(가정)", device: "접근 오류 발생", deviceSub: "(가정)", at: 2 },
     { host: last, hostSub: "여기서 앞선 오류가 보일 수 있음", device: "", deviceSub: "", at: 3 },
@@ -25,9 +25,9 @@ export default function AsyncErrorViz() {
   return (
     <SceneShell
       eyebrow="오류를 보는 시점"
-      title="계산 중 오류는 launch 직후뿐 아니라 완료를 기다리는 지점에서도 확인합니다"
-      description="위에서 아래로 시간이 흐릅니다. 왼쪽은 주 프로그램, 오른쪽은 장치이며 아직 오지 않은 시점은 흐리게 둡니다."
-      ariaLabel="launch, 오류 확인, 비동기 접근 오류, 완료 대기의 시간 순서"
+      title="오류는 실행 요청 직후와 완료를 기다리는 지점에서 확인한다"
+      description="시간은 위에서 아래로 흐른다. 왼쪽은 주 프로그램이고 오른쪽은 장치다. 아직 이르지 않은 시점은 흐리게 표시했다."
+      ariaLabel="실행 요청과 오류 확인, 비동기 접근 오류와 완료 대기의 순서"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];

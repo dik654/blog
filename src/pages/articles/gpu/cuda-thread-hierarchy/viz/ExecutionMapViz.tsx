@@ -10,11 +10,11 @@ const FOCUS = ["thread", "block", "grid", "sm", "warp"] as const;
 type Focus = (typeof FOCUS)[number];
 
 const SCENES = [
-  { label: "Thread", summary: "12 threads · 10개만 배열 접근", note: "배열 위치를 맡는 논리적 작업 하나가 thread입니다. 점선 점 두 개는 만들어졌지만 배열에 접근하지 않는 10번·11번 후보입니다." },
-  { label: "Thread block", summary: "block 3개 × thread 4개", note: "함께 배치되어 협력하는 묶음이 block입니다. 같은 block의 thread는 shared memory라는 공동 공간과 block barrier라는 대기 지점을 사용할 수 있습니다." },
-  { label: "Grid", summary: "한 번 제출한 작업표 전체", note: "이번 grid는 block 3개입니다. 장치에서 실행하는 함수인 kernel 하나를 이 작업표로 제출합니다. 여기까지가 작업을 나누는 쪽입니다." },
-  { label: "SM", summary: "block을 실제로 실행하는 처리 구역", note: "장치의 scheduler가 자원에 여유가 있는 SM에 block을 배치합니다. 그림의 SM 두 개와 배치는 가정입니다. Thread가 물리 연산기 하나에 영구 고정되는 구조는 아닙니다." },
-  { label: "Warp와 lane", summary: "block 안 thread를 32개 단위로", note: "명령을 함께 진행하는 실행 묶음이 warp이고 그 안의 위치가 lane입니다. 실행하는 쪽의 줄 하나가 warp 하나의 32 lane이고 칠한 칸이 thread 4개입니다. 같은 명령을 여러 thread에 적용하는 방식을 SIMT라고 부릅니다." },
+  { label: "스레드", summary: "12개 중 10개만 배열에 접근", note: "한 위치를 맡는 논리적 작업이 스레드다. 점선으로 표시한 두 자리는 10번과 11번이다. 이 두 스레드는 배열에 접근하지 않는다." },
+  { label: "스레드 블록", summary: "블록 3개 × 스레드 4개", note: "같이 배치되어 협력하는 묶음이 블록이다. 같은 블록의 스레드는 공유 메모리를 함께 쓰고 블록 장벽에서 서로 기다릴 수 있다." },
+  { label: "그리드", summary: "한 번에 제출한 블록 전체", note: "이 그리드에는 블록 세 개가 있다. 장치에서 실행할 함수인 커널을 이 구성으로 제출한다. 여기까지가 프로그램에서 작업을 나눈 결과다." },
+  { label: "SM", summary: "블록을 실행하는 처리 구역", note: "스케줄러가 자원이 남은 SM에 블록을 배치한다. 그림의 SM 두 개와 배치는 예를 위해 정했다. 스레드마다 특정 연산기를 고정해 쓰지는 않는다." },
+  { label: "워프와 레인", summary: "블록 안에서 32개씩 묶는다", note: "명령을 함께 실행하는 묶음은 워프이고 그 안의 자리가 레인이다. 한 줄은 레인 32개다. 칠한 칸에 스레드 4개가 들어간다. 한 명령을 여러 스레드에 적용하는 방식이 SIMT다." },
 ] as const;
 
 const PLACED = [
@@ -31,11 +31,11 @@ function box(on: boolean) {
 export default function ExecutionMapViz() {
   return (
     <SceneShell
-      eyebrow="이름의 포함 관계"
-      title="Grid 안에 block, block 안에 thread가 들고 실행은 SM 위의 warp가 맡습니다"
-      description="작업을 나누는 쪽은 열 칸 사례의 작업표이고, 실제로 실행하는 쪽은 그 block이 장치에서 놓이는 자리입니다. 점 안의 숫자는 그 thread가 맡는 배열 번호이며 block 안 번호와 다릅니다. 장면마다 이름 하나에 테두리를 칩니다."
-      note="작업표의 수는 본문의 열 칸 사례이고, SM 수와 block 배치는 포함 관계를 보이려는 가정입니다."
-      ariaLabel="grid, block, thread의 포함 관계와 SM, warp, lane의 실행 구조"
+      eyebrow="작업 단위와 실행 단위"
+      title="그리드를 블록으로 나누면 SM에서는 워프 단위로 실행한다"
+      description="위쪽은 열 칸을 나누는 방법이고 아래쪽은 블록을 실행할 장소다. 점 안의 숫자는 스레드가 맡을 배열 번호다. 블록 안의 번호와 구분한다. 장면마다 해당 이름에 테두리를 그린다."
+      note="그리드 크기는 열 칸인 예를 따랐다. SM의 수와 블록의 배치는 설명을 위한 가정이다."
+      ariaLabel="그리드와 블록, 스레드의 관계와 SM, 워프, 레인의 실행 구조"
       scenes={SCENES}
       render={(active) => {
         const focus: Focus = FOCUS.slice(active, active + 1)[0] ?? "thread";
@@ -44,7 +44,7 @@ export default function ExecutionMapViz() {
             <div>
               <p className="mb-2 text-xs font-semibold text-muted-foreground">작업을 나누는 쪽</p>
               <div className={`rounded-lg border p-2 ${box(focus === "grid")}`}>
-                <p className="mb-2 text-xs font-semibold">Grid · kernel 한 번 제출</p>
+                <p className="mb-2 text-xs font-semibold">그리드 · 커널 한 번 제출</p>
                 <div className="space-y-2">
                   {[0, 1, 2].map((block) => (
                     <div key={block} className={`flex items-center justify-between gap-2 rounded-lg border px-2 py-1 ${box(focus === "block")}`}>

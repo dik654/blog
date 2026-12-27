@@ -17,11 +17,11 @@ interface OrderScene {
 const RANGE = ["0–3번", "4–7번", "8–9번"];
 
 const SCENES: readonly OrderScene[] = [
-  { label: "제출한 직후", summary: "대기 3 · 실행 0", waiting: [0, 1, 2], slots: [null, null], done: [], note: "묶음 세 개가 대기합니다. 묶음 2는 8–11번 후보를 만들지만 실제 칸은 8번과 9번뿐이어서 그림에는 두 칸만 적었습니다." },
-  { label: "여유가 있는 만큼 실행", summary: "실행 2 · 대기 1", waiting: [2], slots: [0, 1], done: [], note: "묶음을 실행할 처리 구역(6절에서 SM이라 부릅니다)이 두 곳 비어 있다고 놓습니다(가정). 묶음 0과 1이 올라가고 묶음 2는 기다립니다." },
-  { label: "여유가 생기면 다음 묶음", summary: "완료 1 · 실행 2", waiting: [], slots: [0, 2], done: [1], note: "묶음 1이 먼저 끝났다고 놓습니다(가정). 그 자리가 비면 다음 묶음 2를 실행할 수 있습니다. 묶음 번호가 앞선다고 먼저 끝나는 것은 아닙니다." },
-  { label: "이번 실행이 끝남", summary: "완료 순서 1 → 0 → 2", waiting: [], slots: [null, null], done: [1, 0, 2], note: "결과 열 칸이 모두 찼습니다. 묶음 2의 내부 번호 2와 3이 만든 10번·11번 후보는 읽거나 쓰지 않습니다." },
-  { label: "다른 순서로 실행해도", summary: "완료 순서 2 → 0 → 1", waiting: [], slots: [null, null], done: [2, 0, 1], note: "이번 덧셈은 각자 다른 결과 칸을 쓰므로 완료 순서를 기다릴 필요가 없고 결과 9번은 그대로 99입니다. 한 묶음 안에서 값을 주고받는 작업은 이 그림의 경우가 아니며 따로 동기화해야 합니다." },
+  { label: "제출 직후", summary: "대기 3 · 실행 0", waiting: [0, 1, 2], slots: [null, null], done: [], note: "세 묶음이 기다린다. 묶음 2는 8~11번을 계산하지만 실제로 쓸 수 있는 곳은 8번과 9번뿐이다. 그림에는 그 두 칸만 적었다." },
+  { label: "두 묶음이 먼저 실행된다", summary: "실행 2 · 대기 1", waiting: [2], slots: [0, 1], done: [], note: "6절에서 SM이라고 부르는 처리 구역이 두 곳 비어 있다고 하자. 묶음 0과 1을 실행하는 동안 묶음 2는 기다린다." },
+  { label: "빈 곳에 다음 묶음 배치", summary: "완료 1 · 실행 2", waiting: [], slots: [0, 2], done: [1], note: "묶음 1이 먼저 끝나 자리가 비면 묶음 2를 실행할 수 있다. 번호만으로 끝나는 순서를 정할 수는 없다." },
+  { label: "첫 번째 완료 순서", summary: "완료 순서 1 → 0 → 2", waiting: [], slots: [null, null], done: [1, 0, 2], note: "결과 열 칸을 모두 채웠다. 묶음 2의 내부 번호 2와 3이 가리키는 10번과 11번에는 접근하지 않는다." },
+  { label: "순서를 바꿔도 같은 값", summary: "완료 순서 2 → 0 → 1", waiting: [], slots: [null, null], done: [2, 0, 1], note: "각자 다른 결과 칸에 써서 완료 순서가 달라도 결과 9번은 99다. 한 묶음 안에서 값을 주고받을 때는 별도의 동기화가 필요하다." },
 ];
 
 function Chip({ block, tone }: { block: number; tone: "wait" | "run" | "done" }) {
@@ -46,10 +46,10 @@ function Row({ title, children }: { title: string; children: ReactNode }) {
 export default function BlockOrderViz() {
   return (
     <SceneShell
-      eyebrow="묶음이 올라가는 순서"
-      title="여유가 생길 때마다 다음 묶음이 올라가고, 완료 순서는 정해 두지 않습니다"
-      description="열 칸을 네 자리씩 나눈 세 묶음입니다. 아래쪽 결과 칸의 숫자는 배열 번호이고, 채워진 칸은 결과가 기록된 칸입니다."
-      note="처리 구역 수와 실행·완료 순서는 그림을 위한 가정입니다. 실제 배치는 장치가 정합니다."
+      eyebrow="묶음의 실행 순서"
+      title="자리가 빌 때마다 다음 묶음을 실행한다"
+      description="열 칸을 네 자리씩 나눠 세 묶음을 만들었다. 아래 숫자는 배열 번호이고 칠한 칸에는 결과가 들어 있다."
+      note="처리 구역 수와 실행 및 완료 순서는 예를 들어 정했다. 실제 배치는 장치가 결정한다."
       ariaLabel="세 묶음이 처리 구역에 올라가고 다른 순서로 끝나도 결과 칸이 같아지는 과정"
       scenes={SCENES}
       render={(active) => {
@@ -72,7 +72,7 @@ export default function BlockOrderViz() {
             </div>
             <div>
               <p className="text-xs font-semibold text-muted-foreground">
-                결과 배열{scene.done.length ? ` · 끝난 순서: 묶음 ${scene.done.join(" → ")}` : ""}
+                결과 배열{scene.done.length ? ` · 완료 순서 · 묶음 ${scene.done.join(" → ")}` : ""}
               </p>
               <div className="mt-1 grid grid-cols-10 gap-1">
                 {Array.from({ length: 10 }, (_, cell) => {

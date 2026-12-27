@@ -9,38 +9,38 @@ const SPLIT = 20;
 
 const SCENES = [
   {
-    label: "1. 갈리기 전",
-    summary: "32 / 32 lanes 실행",
+    label: "1. 분기 전",
+    summary: "레인 32개 모두 실행",
     mode: "all",
-    note: "Branch 전에는 warp의 32개 lane이 같은 instruction을 함께 실행합니다.",
+    note: "분기 전에는 워프의 레인 32개가 같은 명령을 함께 실행한다.",
   },
   {
-    label: "2. A 경로만 켭니다",
-    summary: "20 lanes 실행 · 12 lanes 대기 (가정)",
+    label: "2. A 경로에 속한 레인만 실행한다",
+    summary: "레인 20개 실행 · 12개 대기",
     mode: "a",
-    note: "조건이 lane마다 다르게 나오면 warp는 active mask로 A로 가는 lane만 켜고 그 경로를 실행할 수 있습니다. 나머지 lane은 이 동안 쉽니다.",
+    note: "분기 조건의 참과 거짓이 레인마다 다르면 활성 마스크로 A를 택한 레인만 골라 실행할 수 있다. 나머지 레인은 그동안 쉰다.",
   },
   {
-    label: "3. B 경로만 켭니다",
-    summary: "12 lanes 실행 · 20 lanes 대기 (가정)",
+    label: "3. B 경로에 속한 레인만 실행한다",
+    summary: "레인 12개 실행 · 20개 대기",
     mode: "b",
-    note: "이어서 mask를 뒤집어 B로 가는 lane만 실행합니다. 두 경로를 차례로 지나는 동안 쉬는 lane이 생겨 lane utilization이 줄어듭니다.",
+    note: "이번에는 마스크를 뒤집어 B를 택한 레인만 실행한다. 두 경로를 차례로 실행하는 동안 쉬는 레인이 생겨 레인 활용률이 낮아진다.",
   },
   {
-    label: "4. 다시 합쳐질 수 있습니다",
-    summary: "divergence ≠ 틀린 결과",
+    label: "4. 두 경로가 다시 합쳐질 수 있다",
+    summary: "경로가 갈려도 결과는 맞을 수 있다",
     mode: "all",
-    note: "각 lane은 자기 경로의 결과를 가지므로 divergence가 틀린 결과를 뜻하지는 않습니다. 짧은 branch를 억지로 없애 instruction을 늘리는 것도 항상 이득은 아니어서, eligible warps·stall reason·branch efficiency·kernel time을 함께 봅니다. Volta 이후에는 재수렴 시점이 보장되지 않아, 필요하면 __syncwarp()로 맞춥니다.",
+    note: "레인마다 자신의 경로에서 올바른 결과를 얻을 수 있다. 짧은 분기를 없애려다 명령이 늘 수도 있으므로 실행 가능한 워프 수와 대기 원인, 분기 효율, 커널 시간을 함께 살핀다. Volta부터는 다시 합쳐지는 시점이 보장되지 않는다. 레인 사이에 동기화가 필요할 때는 참여 범위에 맞게 __syncwarp()를 쓴다.",
   },
 ] as const;
 
 export default function DivergenceMaskViz() {
   return (
     <SceneShell
-      eyebrow="Branch divergence"
-      title="한 warp 안에서 길이 갈리면 두 경로를 차례로 지날 수 있습니다"
-      description="칸 하나가 lane 하나입니다. Active mask는 이번 instruction을 실행할 lane만 켜 두는 표시입니다. lane 0–19가 A, 20–31이 B로 가는 분할은 그림용 가정입니다."
-      ariaLabel="32 lanes warp가 active mask로 A와 B 경로를 나누어 실행하는 네 단계"
+      eyebrow="워프 내 분기"
+      title="한 워프가 두 경로를 차례로 실행할 수 있다"
+      description="한 칸은 레인 하나다. 이번 명령을 실행할 레인만 활성 마스크로 표시한다. 여기서는 0~19번이 A로, 20~31번이 B로 간다고 가정한다."
+      ariaLabel="레인 32개가 활성 마스크에 따라 A와 B 경로를 나눠 실행하는 네 단계"
       scenes={SCENES}
       render={(active) => {
         const mode = SCENES[active].mode;
@@ -66,7 +66,7 @@ export default function DivergenceMaskViz() {
               {(["all", "a", "b", "all"] as const).map((step, index) => (
                 <div key={index} className="contents">
                   <span className={`font-mono ${index === active ? "font-bold text-foreground" : "text-muted-foreground"}`}>
-                    {index === 0 ? "branch 전" : index === 3 ? "합류 가능" : step === "a" ? "A 경로" : "B 경로"}
+                    {index === 0 ? "분기 전" : index === 3 ? "합류 가능" : step === "a" ? "A 경로" : "B 경로"}
                   </span>
                   <div className="flex h-3.5 min-w-0 overflow-hidden rounded-sm bg-muted/40">
                     <span
@@ -81,7 +81,7 @@ export default function DivergenceMaskViz() {
                 </div>
               ))}
             </div>
-            <p className="text-xs text-muted-foreground">아래 띠는 시간 순서입니다. 색 칸이 그 구간에 실행 중인 lane, 빈 칸이 쉬는 lane입니다.</p>
+            <p className="text-xs text-muted-foreground">아래 띠는 시간 순서대로 읽는다. 색을 칠한 칸은 실행 중인 레인이고 빈칸은 쉬는 레인이다.</p>
           </div>
         );
       }}

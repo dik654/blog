@@ -2,29 +2,29 @@ import StepViz from "@/components/ui/step-viz";
 
 const STEPS = [
   {
-    tabLabel: "Launch · 4,096 blocks",
-    label: "CPU가 N=1,048,576인 SAXPY kernel을 launch한다",
-    body: "Block당 256 threads로 잡으면 1,048,576÷256=4,096 blocks입니다. Grid와 block은 아직 물리 core 번호가 아니라 처리할 index를 나눈 작업표입니다.",
+    tabLabel: "호출 · 4,096블록",
+    label: "CPU가 원소 1,048,576개를 계산할 SAXPY 커널을 호출한다",
+    body: "블록당 스레드가 256개이면 1,048,576 ÷ 256 = 4,096개 블록이 필요하다. 그리드와 블록은 처리할 원소를 나누는 단위다. 어느 코어가 처리할지는 아직 정해지지 않았다.",
   },
   {
-    tabLabel: "Place · 1 block",
-    label: "Hardware가 block 하나를 가용 SM에 배치한다",
-    body: "Block은 실행을 마칠 때까지 그 SM의 registers와 shared-memory 자원을 사용합니다. 256 threads는 연속한 32개씩 8 warps로 나뉩니다.",
+    tabLabel: "배치 · 1블록",
+    label: "GPU가 블록 하나를 여유가 있는 SM에 배치한다",
+    body: "실행을 마칠 때까지 블록은 그 SM의 레지스터와 필요한 공유 메모리를 쓴다. 스레드 256개는 32개씩 순서대로 묶여 워프 8개가 된다.",
   },
   {
-    tabLabel: "Load · warp 0",
-    label: "Warp 0의 32 lanes가 x[0:31]과 기존 y[0:31]을 읽는다",
-    body: "float 두 배열을 모두 HBM에서 읽는 단순 장부라면 32×4×2=256 bytes입니다. 실제 HBM traffic은 L1·L2 hit와 transaction 상태에 따라 달라집니다.",
+    tabLabel: "읽기 · 워프 0",
+    label: "첫 워프가 두 배열의 0번부터 31번까지 읽는다",
+    body: "각 레인이 x와 기존 y에서 float형 값을 하나씩 읽으므로 32 × 4 × 2 = 256바이트다. 이를 모두 HBM에서 읽는다고 가정한다. 실제 HBM 전송량은 L1과 L2 캐시 적중 여부와 전송 단위에 따라 달라진다.",
   },
   {
     tabLabel: "FMA · 64 FLOP",
-    label: "각 lane이 register에서 y=a×x+y를 계산한다",
-    body: "32 elements에 multiply와 add가 하나씩 있으므로 64 FLOP입니다. Load 결과가 늦으면 이 warp는 기다리고 scheduler는 같은 partition의 다른 eligible warp를 고릅니다.",
+    label: "레지스터에 값이 도착하면 레인마다 y = a × x + y를 계산한다",
+    body: "원소 32개에 곱셈과 덧셈을 한 번씩 하므로 연산량은 64 FLOP이다. 값이 늦게 도착하면 스케줄러는 같은 구역에서 명령을 내보낼 준비가 된 다른 워프를 고른다.",
   },
   {
-    tabLabel: "Store · 128 B",
-    label: "32개 결과를 저장하고 다음 warp가 같은 경로를 반복한다",
-    body: "Store는 32×4=128 bytes입니다. 이 경계의 단순 HBM 장부는 64 FLOP÷(256+128) bytes=1/6 FLOP/B이며, a의 traffic과 cache·write 정책은 별도로 기록합니다.",
+    tabLabel: "저장 · 128 B",
+    label: "워프가 결과 32개를 y에 쓴다",
+    body: "쓰는 양은 32 × 4 = 128바이트다. 연산 집약도는 64 FLOP ÷ (256 + 128)바이트 = 1/6 FLOP/B다. 상수 a의 전송과 캐시 효과, 쓰기 정책은 따로 살핀다. 다른 워프도 각자 맡은 원소에 이 계산을 반복한다.",
   },
 ] as const;
 
@@ -32,13 +32,13 @@ const reached = (step: number, index: number) => step >= index;
 
 function MobileTrace({ step }: { step: number }) {
   const rows = [
-    ["CPU launch", "N=1,048,576 · 4,096 blocks"],
-    ["SM placement", "256 threads · 8 warps"],
-    ["Warp 0 load", "x+y · 256 B"],
-    ["Register FMA", "32 lanes · 64 FLOP"],
-    ["Warp 0 store", "y · 128 B"],
+    ["CPU 호출", "N=1,048,576 · 블록 4,096개"],
+    ["SM에 배치", "스레드 256개 · 워프 8개"],
+    ["워프 0이 읽기", "x와 y · 256 B"],
+    ["레지스터 연산", "레인 32개 · 64 FLOP"],
+    ["워프 0이 쓰기", "y · 128 B"],
   ] as const;
-  return <svg className="!block sm:!hidden" viewBox="0 0 340 410" role="img" aria-label="SAXPY 한 warp가 CPU launch부터 load FMA store까지 실행되는 다섯 단계">
+  return <svg className="!block sm:!hidden" viewBox="0 0 340 410" role="img" aria-label="CPU의 호출부터 워프 하나가 값을 읽고 곱셈과 덧셈을 수행해 결과를 저장하기까지의 다섯 단계">
     {rows.slice(0,-1).map((_,i)=><g key={i}><line x1="170" y1={70+i*77} x2="170" y2={87+i*77} stroke={reached(step,i+1)?"var(--primary)":"var(--border)"} strokeWidth="1.2"/><polygon points={`166,83 ${174},83 170,89`} fill={reached(step,i+1)?"var(--primary)":"var(--muted-foreground)"}/></g>)}
     {rows.map(([title,detail],i)=><g key={title} opacity={step<i?0.48:1}>
       <rect x="20" y={12+i*77} width="300" height="58" rx="12" fill={step===i?"var(--accent)":"var(--card)"} stroke={step===i?"var(--primary)":"var(--border)"} strokeWidth="1.2"/>
@@ -52,17 +52,17 @@ function MobileTrace({ step }: { step: number }) {
 
 function DesktopTrace({ step }: { step: number }) {
   const nodes = [
-    ["CPU", "launch", "4,096 blocks"],
-    ["SM", "place block", "8 warps"],
-    ["Warp 0", "load x+y", "256 B"],
-    ["Registers", "32 FMA", "64 FLOP"],
-    ["Memory", "store y", "128 B"],
+    ["CPU", "커널 호출", "블록 4,096개"],
+    ["SM", "블록 배치", "워프 8개"],
+    ["워프 0", "x와 y 읽기", "256 B"],
+    ["레지스터", "FMA 32회", "64 FLOP"],
+    ["메모리", "y 쓰기", "128 B"],
   ] as const;
-  return <svg className="!hidden sm:!block" viewBox="0 0 820 286" role="img" aria-label="SAXPY 한 warp가 CPU launch부터 load FMA store까지 실행되는 다섯 단계">
+  return <svg className="!hidden sm:!block" viewBox="0 0 820 286" role="img" aria-label="CPU의 호출부터 워프 하나가 값을 읽고 곱셈과 덧셈을 수행해 결과를 저장하기까지의 다섯 단계">
     <rect x="15" y="30" width="143" height="194" rx="17" fill="var(--muted)" stroke="var(--border)" opacity="0.55"/>
     <text x="86" y="54" textAnchor="middle" fontSize="10" fontWeight="800" fill="var(--muted-foreground)">HOST</text>
     <rect x="174" y="30" width="631" height="194" rx="17" fill="var(--muted)" stroke="var(--border)" opacity="0.55"/>
-    <text x="489" y="54" textAnchor="middle" fontSize="10" fontWeight="800" fill="var(--muted-foreground)">GPU · 한 warp의 실행 경로</text>
+    <text x="489" y="54" textAnchor="middle" fontSize="10" fontWeight="800" fill="var(--muted-foreground)">GPU · 워프 하나의 실행 경로</text>
     {nodes.slice(0,-1).map((_,i)=><g key={i}><line x1={149+i*159} y1="130" x2={171+i*159} y2="130" stroke={reached(step,i+1)?"var(--primary)":"var(--border)"} strokeWidth="1.2"/><polygon points={`${167+i*159},126 ${175+i*159},130 ${167+i*159},134`} fill={reached(step,i+1)?"var(--primary)":"var(--muted-foreground)"}/></g>)}
     {nodes.map(([title,action,value],i)=>{
       const x=25+i*159;
@@ -79,7 +79,7 @@ function DesktopTrace({ step }: { step: number }) {
       </g>;
     })}
     <rect x="238" y="233" width="344" height="38" rx="10" fill="var(--background)" stroke="var(--border)"/>
-    <text x="410" y="256" textAnchor="middle" fontSize="11" fontWeight="700" fill="var(--foreground)">64 FLOP ÷ 384 B = 1/6 FLOP/B · cache miss 단순 장부</text>
+    <text x="410" y="256" textAnchor="middle" fontSize="11" fontWeight="700" fill="var(--foreground)">64 FLOP ÷ 384 B = 1/6 FLOP/B · 캐시 미스 가정</text>
   </svg>;
 }
 

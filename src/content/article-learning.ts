@@ -77806,37 +77806,37 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "gpu/gpu-architecture": {
     coreIdea:
-      "GPU는 CPU launch가 만든 logical blocks를 SM에 배치하고, 각 scheduler가 자신에게 배정된 resident warps 가운데 eligible instruction을 issue해 memory wait를 숨기는 throughput processor입니다. 성능은 peak FLOPS가 아니라 register→shared/L1→L2→HBM traffic과 thread·warp·register·shared resource residency를 같은 trace에서 측정해 판단합니다.",
+      "CPU가 호출한 커널의 블록을 GPU가 SM에 배치한다. 스케줄러는 자신이 맡은 워프 중 명령을 낼 준비가 된 워프를 골라 다른 워프가 메모리를 기다리는 동안 실행한다. 실제 처리량을 이해하려면 같은 실행에서 레지스터와 공유 메모리, L1과 L2, HBM 사이의 전송량을 재고 스레드와 워프 수, 레지스터와 공유 메모리 사용량이 동시 실행을 얼마나 제한하는지 살핀다.",
     assumedKnowledge: [
       {
         id: "cuda-launch-hierarchy",
-        role: "Grid·block·thread를 physical core가 아니라 logical 작업표로 읽습니다.",
+        role: "그리드와 블록, 스레드가 작업을 나누는 단위임을 이해한다.",
       },
       {
         id: "cuda-warp-simt",
-        role: "32-lane warp의 SIMT issue와 branch masking을 이해합니다.",
+        role: "레인 32개가 한 워프에서 같은 명령을 수행하는 SIMT 방식과 분기할 때 쓰는 활성 마스크를 설명한다.",
       },
       {
         id: "cuda-shared-scratchpad",
-        role: "Shared memory를 block-local staging storage로 사용합니다.",
+        role: "같은 블록의 스레드들이 함께 쓸 데이터를 공유 메모리에 미리 옮긴다.",
       },
     ],
     introducedHere: [
       {
         id: "gpu-host-device-execution-trace",
-        role: "CPU request부터 SM issue와 completion까지 software/hardware 경계를 연결합니다.",
+        role: "CPU의 요청부터 SM의 명령 발행과 작업 완료까지 소프트웨어와 하드웨어의 역할을 연결한다.",
       },
       {
         id: "gpu-memory-traffic-hierarchy",
-        role: "Register·shared/L1·L2·HBM을 scope와 traffic으로 구분합니다.",
+        role: "레지스터, 공유 메모리와 L1, L2, HBM의 사용 범위와 전송량을 구별한다.",
       },
       {
         id: "gpu-latency-hiding-occupancy",
-        role: "Ready warp와 resource 최소값으로 latency hiding 기회를 계산합니다.",
+        role: "자원별 블록 수 한도의 최솟값을 구하고 실행 가능한 워프가 대기를 얼마나 가릴 수 있는지 살핀다.",
       },
       {
         id: "gpu-roofline-peak-achieved",
-        role: "Arithmetic intensity의 roof와 profiler achieved value를 분리합니다.",
+        role: "연산 집약도로 구한 처리량 상한과 프로파일러로 측정한 실제 처리량을 구별한다.",
       },
     ],
     conceptExplanations: [
@@ -77844,62 +77844,62 @@ export const ARTICLE_LEARNING: Readonly<
         id: "gpu-host-device-execution-trace",
         sectionId: "host-device-execution-trace",
         intuition:
-          "택배 주문서가 물류센터의 작업 묶음이 되고 실제 작업대에 배치된 뒤 저장 선반을 거쳐 완료되는 순서와 같습니다.",
+          "물류센터에서 주문을 모아 일감을 나누고 작업대를 배정한 뒤 선반에서 물건을 찾아 발송하는 순서와 같다.",
         workedExample:
-          "N=1,048,576 SAXPY를 256 threads/block으로 launch하면 4,096 blocks가 생깁니다. 한 block은 8 warps가 되고 warp 0은 x[0:31]·y[0:31] 256B를 읽어 64 FLOP을 수행한 뒤 y 128B를 저장합니다.",
+          "원소 1,048,576개를 처리하는 SAXPY 커널을 블록당 스레드 256개로 실행하면 블록 4,096개가 생긴다. 블록 하나에 워프는 8개다. 첫 블록의 워프 0은 x와 y의 0~31번에서 총 256바이트를 읽고 64 FLOP을 수행한 뒤 y에 128바이트를 저장한다.",
         boundary:
-          "Thread 하나가 CUDA core 하나를 계속 소유하거나 block 번호가 특정 SM 번호를 정한다는 뜻은 아닙니다.",
+          "스레드가 CUDA 코어 하나를 계속 차지하지는 않는다. 블록 번호로 실행할 SM의 번호를 정할 수도 없다.",
       },
       {
         id: "gpu-memory-traffic-hierarchy",
         sectionId: "gpu-memory-traffic-hierarchy",
         intuition:
-          "책상 위 메모, 같은 팀의 화이트보드, 층 공용 서가와 외부 창고처럼 scope가 넓어질수록 공유와 capacity가 늘지만 이동 비용도 커집니다.",
+          "책상 위 메모와 팀 화이트보드, 층마다 있는 공용 서가와 외부 창고를 떠올려 보자. 더 많은 사람이 쓸 수 있고 더 많이 담을 수 있는 곳까지 가려면 대체로 이동 비용도 더 든다.",
         workedExample:
-          "Block이 HBM tile을 shared memory에 한 번 stage해 8번 재사용하면 이상적으로 반복 global load를 줄이지만 barrier와 shared capacity 비용이 추가됩니다.",
+          "블록이 HBM에서 공유 메모리로 타일 하나를 옮겨 여덟 번 재사용하면 같은 데이터를 전역 메모리에서 반복해 읽는 횟수를 줄일 수 있다. 그만큼 공유 메모리 공간과 동기화 비용이 든다.",
         boundary:
-          "Cache hit latency와 capacity는 GPU 세대마다 다르며 local memory라는 주소 공간이 별도 on-chip RAM이라는 뜻도 아닙니다.",
+          "캐시에 값이 있을 때 읽는 시간과 캐시 용량은 GPU 세대마다 다르다. 로컬 메모리는 스레드 전용 주소 공간이며 칩 안에 전용 RAM이 따로 있다는 뜻은 아니다.",
       },
       {
         id: "gpu-latency-hiding-occupancy",
         sectionId: "gpu-latency-hiding-occupancy",
         intuition:
-          "한 작업자가 자재를 기다리는 동안 이미 준비된 다른 작업표를 처리하는 방식이며, 기다림 자체를 짧게 만드는 것과 다릅니다.",
+          "작업자가 자재를 기다리며 준비된 다른 일을 처리하는 것과 같다. 자재가 도착하는 시점은 그대로다.",
         workedExample:
-          "Block·thread·warp·register·shared-memory 한도가 각각 16·8·6·3·5 resident blocks를 허용하면 실제 상한은 3 blocks이고 그 안에서 scheduler별 eligible warps가 stall을 덮습니다.",
+          "SM당 블록 수 한도와 스레드, 워프, 레지스터, 공유 메모리가 허용하는 블록 수가 각각 16개, 8개, 6개, 3개, 5개면 동시에 머물 수 있는 블록은 최대 3개다. 스케줄러마다 그 안에서 준비된 워프를 골라 대기 시간을 가린다.",
         boundary:
-          "Occupancy 100%가 최속을 보장하지 않으며 register를 줄여 spill이 생기면 더 많은 warps보다 HBM traffic 증가가 클 수 있습니다.",
+          "점유율이 100%여도 실행 시간이 가장 짧다고 보장할 수 없다. 레지스터를 줄여 워프가 늘어도 스필로 HBM 전송량이 늘어 손해가 더 클 수 있다.",
       },
       {
         id: "gpu-roofline-peak-achieved",
         sectionId: "gpu-peak-achieved-boundary",
         intuition:
-          "공장의 최대 기계 속도와 원료 공급 속도 가운데 낮은 쪽이 생산 상한을 정하지만 실제 생산량은 고장·대기까지 포함해 더 낮은 것과 같습니다.",
+          "기계가 원료를 가공하는 속도와 원료 공급 속도 중 느린 쪽이 공장의 최대 생산량을 정한다. 실제 생산량은 고장이나 대기 탓에 더 적을 수 있다.",
         workedExample:
-          "I=2 FLOP/B, 3TB/s memory와 60TFLOP/s compute이면 memory roof는 6TFLOP/s이며 achieved 4TFLOP/s라면 6과 60을 구분해 gap을 조사합니다.",
+          "연산 집약도가 2 FLOP/B이고 대역폭이 3 TB/s, 최대 연산 처리량이 60 TFLOP/s면 전송 속도가 정하는 상한은 6 TFLOP/s다. 실제 처리량이 4 TFLOP/s면 먼저 6 TFLOP/s와의 차이를 조사한다.",
         boundary:
-          "Roofline은 cache·instruction dependency·launch gap을 완전히 설명하지 않으며 식만으로 병목을 확정할 수 없습니다.",
+          "루프라인은 캐시 효과와 명령 간 의존성, 커널 호출 사이의 공백을 모두 설명하지 못한다. 이 식만으로 실제 병목을 확정할 수 없다.",
       },
     ],
     conceptStages: [
       {
-        label: "Launch",
-        relation: "Logical work를 CPU runtime에서 GPU로 전달",
+        label: "커널 호출",
+        relation: "CPU의 런타임이 GPU에 작업을 전달한다.",
         concepts: ["cuda-launch-hierarchy", "gpu-host-device-execution-trace"],
       },
       {
-        label: "Issue",
-        relation: "Block을 SM에 두고 warp 단위로 ready instruction을 선택",
+        label: "명령 발행",
+        relation: "GPU가 블록을 SM에 배치하고 워프 단위로 실행할 명령을 고른다.",
         concepts: ["cuda-warp-simt", "gpu-latency-hiding-occupancy"],
       },
       {
-        label: "Move",
-        relation: "Operand와 data를 scope별 memory 계층에서 이동",
+        label: "데이터 이동",
+        relation: "메모리 계층별로 데이터를 누가 사용하고 어디로 옮기는지 살핀다.",
         concepts: ["cuda-shared-scratchpad", "gpu-memory-traffic-hierarchy"],
       },
       {
-        label: "Measure",
-        relation: "Peak roof와 achieved time·traffic으로 병목을 검증",
+        label: "성능 측정",
+        relation: "처리량 상한과 실제 실행 시간, 전송량을 비교해 병목을 확인한다.",
         concepts: ["gpu-roofline-peak-achieved"],
       },
     ],
@@ -77907,16 +77907,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "CPU가 SAXPY kernel을 launch한 뒤 warp 0 결과가 저장될 때까지 grid·block·SM·warp·load·FMA·store를 올바른 순서로 설명하라.",
+          "CPU가 SAXPY 커널을 호출한 뒤 워프 0이 결과를 저장할 때까지 그리드와 블록, SM과 워프, 읽기와 FMA, 쓰기는 어떤 순서로 이어질까?",
         answerChecklist: [
-          "CPU/runtime",
-          "grid/block logical work",
-          "SM placement",
-          "warp issue",
-          "x/y load",
-          "register FMA",
-          "y store",
-          "completion",
+          "CPU가 CUDA 런타임을 통해 SAXPY 커널을 호출한다.",
+          "원소 1,048,576개를 스레드 256개씩 맡을 블록 4,096개로 나눠 그리드를 구성한다.",
+          "GPU가 블록을 SM에 배치한다.",
+          "스케줄러가 첫 블록의 워프 0에 명령을 내보낸다.",
+          "레인 32개가 x와 y에서 총 256바이트를 읽는다.",
+          "레지스터의 값으로 곱셈과 덧셈을 합친 FMA를 32회 수행한다.",
+          "결과 32개를 y에 쓰면 128바이트다.",
+          "모든 블록이 끝나면 커널 실행이 완료된다.",
         ],
         requiredConcepts: [
           "gpu-host-device-execution-trace",
@@ -77927,14 +77927,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Register·shared/L1·L2·HBM의 ownership scope와 miss/spill이 만드는 다음 traffic을 비교하라.",
+          "레지스터, 공유 메모리와 L1, L2, HBM은 각각 누가 쓰며 캐시 미스나 스필이 생기면 어느 쪽으로 데이터가 더 오갈까?",
         answerChecklist: [
-          "thread",
-          "block/SM",
-          "chip-wide",
-          "device memory",
-          "spill",
-          "miss traffic",
+          "레지스터는 스레드 하나가 쓴다.",
+          "공유 메모리는 블록의 스레드가 함께 쓰고 L1은 주로 한 SM이 쓴다.",
+          "L2는 칩의 모든 SM이 공유한다.",
+          "HBM은 장치 메모리다.",
+          "레지스터가 부족해 밀려난 값은 스레드 전용 로컬 메모리에 놓인다.",
+          "캐시에 값이 없으면 다음 계층으로 추가 전송이 생긴다.",
         ],
         requiredConcepts: [
           "gpu-memory-traffic-hierarchy",
@@ -77945,13 +77945,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "총 F=2×10^12 FLOP, Q=1×10^12 byte인 kernel의 intensity와 3TB/s·60TFLOP/s 장치에서 roof를 계산하라.",
+          "연산량 F가 2 × 10¹² FLOP이고 전송량 Q가 1 × 10¹²바이트인 커널의 연산 집약도는 얼마일까? 대역폭 3 TB/s, 최대 연산 처리량 60 TFLOP/s인 장치에서는 처리량 상한이 얼마일까?",
         answerChecklist: [
-          "2 FLOP/B",
-          "6 TFLOP/s memory roof",
-          "60 TFLOP/s compute roof",
-          "minimum",
-          "upper bound",
+          "연산 집약도는 2 × 10¹² ÷ 10¹² = 2 FLOP/B다.",
+          "전송 속도에 따른 상한은 2 × 3 = 6 TFLOP/s다.",
+          "연산 장치의 상한은 60 TFLOP/s다.",
+          "두 값 중 작은 6 TFLOP/s를 택한다.",
+          "이 값은 이론상 상한이다.",
         ],
         requiredConcepts: ["gpu-roofline-peak-achieved"],
         sectionId: "gpu-memory-traffic-hierarchy",
@@ -77959,13 +77959,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Thread·warp·register·shared-memory 제한이 각각 8·6·3·5 blocks이고 architecture block limit가 16일 때 resident block 상한을 구하라.",
+          "한 SM에 블록이 최대 16개까지 머물 수 있고 스레드, 워프, 레지스터, 공유 메모리가 각각 8개, 6개, 3개, 5개를 허용하면 실제로 몇 개까지 머물 수 있을까?",
         answerChecklist: [
-          "min",
-          "3 blocks",
-          "register bound",
-          "warp limit included",
-          "not performance guarantee",
+          "다섯 값의 최솟값을 구한다.",
+          "SM 하나에 최대 3개 블록이 머문다.",
+          "레지스터가 상한을 정한다.",
+          "워프 수가 허용하는 6개도 비교에 포함한다.",
+          "이 수치로 실제 성능을 보장할 수는 없다.",
         ],
         requiredConcepts: ["gpu-latency-hiding-occupancy"],
         sectionId: "gpu-latency-hiding-occupancy",
@@ -77973,13 +77973,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Memory bandwidth 병목과 memory latency 병목을 profiler 관찰과 첫 실험으로 구분하라.",
+          "메모리 대역폭과 접근 지연 중 어느 쪽이 병목인지 구별하려면 프로파일러에서 무엇을 보고 어떤 실험을 먼저 해야 할까?",
         answerChecklist: [
-          "bytes/throughput",
-          "long scoreboard",
-          "eligible warp",
-          "coalescing/reuse",
-          "parallelism/prefetch",
+          "옮긴 바이트 수와 실제 대역폭을 확인한다.",
+          "메모리 의존성 대기 지표인 long scoreboard를 확인한다.",
+          "스케줄러마다 실행 가능한 워프가 충분한지 본다.",
+          "대역폭을 많이 쓰면 요청을 묶거나 데이터를 재사용해 본다.",
+          "지연이 길면 독립 작업을 늘리거나 다음 데이터를 미리 읽어 본다.",
         ],
         requiredConcepts: [
           "gpu-memory-traffic-hierarchy",
@@ -77990,13 +77990,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Peak 60TFLOP/s인 GPU에서 measured 12TFLOP/s가 나왔을 때 peak와 achieved가 다른 이유를 세 가지 제시하라.",
+          "사양상 최대 처리량이 60 TFLOP/s인 GPU에서 실제로 12 TFLOP/s가 나왔다면 어떤 이유 세 가지를 생각할 수 있을까?",
         answerChecklist: [
-          "upper bound",
-          "memory traffic",
-          "occupancy/stall",
-          "instruction mix",
-          "elapsed-time boundary",
+          "60 TFLOP/s는 이상적인 상한이다.",
+          "메모리에서 옮기는 양이 많으면 전송 속도가 처리량을 제한한다.",
+          "점유율이 낮거나 대기가 잦으면 연산 장치가 쉰다.",
+          "명령 구성이 사양상 최대 처리량을 내는 경우와 다를 수 있다.",
+          "실행 시간을 어느 구간에서 쟀는지 확인한다.",
         ],
         requiredConcepts: ["gpu-roofline-peak-achieved"],
         sectionId: "gpu-peak-achieved-boundary",
@@ -78004,14 +78004,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Warp divergence를 branch efficiency 하나로 결론 내리지 않는 paired experiment를 설계하라.",
+          "분기 효율 외에 워프 내 분기의 영향을 확인하려면 어떤 두 실행을 어떤 조건에서 비교해야 할까?",
         answerChecklist: [
-          "same input/output",
-          "branch variant",
-          "instruction count",
-          "active lanes",
-          "kernel time",
-          "memory controls",
+          "같은 입력으로 출력이 같은지 확인한다.",
+          "기존 분기와 분기를 줄인 변형을 비교한다.",
+          "실행한 명령 수를 비교한다.",
+          "명령당 활성 레인 수를 살핀다.",
+          "커널 실행 시간을 비교한다.",
+          "메모리 접근 조건과 전송량 차이를 통제한다.",
         ],
         requiredConcepts: ["cuda-warp-simt", "gpu-roofline-peak-achieved"],
         sectionId: "gpu-peak-achieved-boundary",
@@ -78019,14 +78019,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Register 72→48개로 줄여 resident blocks가 3→4가 됐지만 느려진 경우 spill·occupancy·traffic으로 원인을 검증하라.",
+          "스레드당 레지스터를 72개에서 48개로 줄여 SM당 블록이 3개에서 4개로 늘었는데도 더 느려졌다. 스필과 점유율, 전송량으로 원인을 어떻게 확인할까?",
         answerChecklist: [
-          "compiler register report",
-          "local load/store",
-          "HBM bytes",
-          "eligible warps",
-          "kernel time",
-          "correctness",
+          "컴파일러가 보고한 레지스터 수가 72개에서 48개로 줄었는지 확인한다.",
+          "로컬 메모리 읽기와 쓰기가 늘었는지 확인한다.",
+          "HBM 전송량을 비교한다.",
+          "블록이 3개에서 4개로 늘 때 점유율과 실행 가능한 워프 수가 함께 늘었는지 살핀다.",
+          "같은 구간의 커널 시간을 비교한다.",
+          "두 실행의 결과가 모두 정확한지 확인한다.",
         ],
         requiredConcepts: [
           "gpu-latency-hiding-occupancy",
@@ -78037,15 +78037,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Kernel의 roofline point를 만들기 위한 FLOP·HBM byte·time 측정 ledger와 과대해석 금지 조건을 작성하라.",
+          "루프라인 그래프에 커널의 측정값을 표시하려면 연산 수와 HBM 전송량, 시간을 어떤 기준으로 기록하고 해석에 어떤 한계를 둬야 할까?",
         answerChecklist: [
-          "operation counting",
-          "read/write bytes",
-          "precision",
-          "elapsed time",
-          "peak same device",
-          "cache boundary",
-          "not cycle model",
+          "곱셈과 덧셈을 합친 명령을 연산 두 번으로 세는 등 연산 수 기준을 명시한다.",
+          "HBM에서 읽고 쓴 바이트 수를 모두 기록한다.",
+          "연산 정밀도를 맞춘다.",
+          "같은 커널의 실행 시간으로 연산 수를 나눠 실제 처리량을 구한다.",
+          "같은 장치의 사양상 최대 처리량과 대역폭을 쓴다.",
+          "캐시와 HBM 중 어느 경계에서 전송량을 쟀는지 밝히고 연산 수를 해당 전송량으로 나눈다.",
+          "루프라인은 주기별 실행 시간을 예측하지 않는다.",
         ],
         requiredConcepts: ["gpu-roofline-peak-achieved"],
         sectionId: "gpu-peak-achieved-boundary",
@@ -78053,15 +78053,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "GPU kernel은 빨라졌지만 end-to-end 시간이 그대로인 pipeline에서 launch·PCIe·network까지 병목을 좁히는 순서를 설계하라.",
+          "커널은 빨라져도 전체 시간이 그대로라면 호출과 PCIe, 네트워크 구간을 어떤 순서로 조사해야 할까?",
         answerChecklist: [
-          "timeline",
-          "kernel duration",
-          "launch gaps",
-          "host-device copy",
-          "PCIe topology",
-          "network completion",
-          "one-axis change",
+          "전체 요청을 시간 순서로 펼친다.",
+          "커널 실행 시간이 실제로 줄었는지 확인한다.",
+          "호출 사이의 공백과 대기를 찾는다.",
+          "호스트와 장치 사이의 복사 시간을 잰다.",
+          "PCIe 연결 경로를 확인한다.",
+          "네트워크 전송이 끝나는 시점까지 측정한다.",
+          "한 번에 한 조건만 바꾸고 전체 시간을 다시 잰다.",
         ],
         requiredConcepts: [
           "gpu-host-device-execution-trace",
@@ -78075,54 +78075,54 @@ export const ARTICLE_LEARNING: Readonly<
         title: "NVIDIA CUDA Programming Guide — Programming Model",
         href: "https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html",
         problem:
-          "Logical thread hierarchy를 scalable GPU hardware에 배치하는 programming model",
-        contribution: "Grid·block·thread와 warp·SM 실행 경계를 공식 정의",
-        assumptions: "확인한 CUDA version과 target compute capability",
-        evidenceScope: "Programming hierarchy와 execution semantics",
-        notClaim: "모든 GPU의 내부 unit 수·issue 폭·latency가 같다는 뜻은 아님",
+          "스레드 계층으로 나눈 작업을 규모가 다른 GPU에 배치하는 방법을 다룬다.",
+        contribution: "그리드와 블록, 스레드의 관계와 SM에서 워프를 실행하는 방식을 정의한다.",
+        assumptions: "살펴보는 CUDA 버전과 대상 장치의 연산 능력 등급을 기준으로 한다.",
+        evidenceScope: "프로그램의 작업 계층과 하드웨어에서 실행하는 규칙을 설명한다.",
+        notClaim: "모든 GPU의 실행 장치 수, 명령 발행 폭과 지연이 같다는 뜻은 아니다.",
         sectionId: "paper-cuda-execution-model",
       },
       {
         title: "NVIDIA CUDA Best Practices — Memory Optimizations",
         href: "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/",
         problem:
-          "GPU memory spaces와 transaction을 활용해 useful bandwidth를 높이는 문제",
+          "GPU 메모리 공간과 전송 단위를 활용해 유효 대역폭을 높이는 방법을 다룬다.",
         contribution:
-          "Coalescing·shared-memory staging·effective bandwidth 측정 지침",
-        assumptions: "Target architecture와 access pattern",
-        evidenceScope: "Memory optimization 원칙",
-        notClaim: "고정 latency·speedup을 보장하지 않음",
+          "메모리 요청을 묶고 공유 메모리에 데이터를 미리 옮기며 유효 대역폭을 재는 방법을 설명한다.",
+        assumptions: "대상 GPU의 구조와 메모리에 접근하는 패턴을 전제로 한다.",
+        evidenceScope: "메모리 접근을 효율적으로 만드는 원칙을 설명한다.",
+        notClaim: "지연이나 속도 향상 폭을 일정한 값으로 보장하지 않는다.",
         sectionId: "paper-cuda-memory-hierarchy",
       },
       {
         title: "NVIDIA CUDA Programming Guide — Hardware Multithreading",
         href: "https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#hardware-multithreading",
-        problem: "Warp stall을 resident work로 숨기는 execution model",
-        contribution: "Warp scheduling과 block resource residency 설명",
-        assumptions: "Architecture별 resource limits",
-        evidenceScope: "Hardware multithreading semantics",
-        notClaim: "Maximum occupancy가 maximum performance라는 뜻은 아님",
+        problem: "워프 하나가 기다릴 때 SM에 머물던 다른 워프를 실행하는 원리를 설명한다.",
+        contribution: "워프를 고르는 방식과 블록이 머무는 동안 차지하는 자원을 설명한다.",
+        assumptions: "GPU 구조마다 다른 자원별 한도를 기준으로 한다.",
+        evidenceScope: "하드웨어가 워프의 준비 상태에 따라 명령을 내보내는 규칙을 다룬다.",
+        notClaim: "점유율이 가장 높을 때 가장 빠르다는 뜻은 아니다.",
         sectionId: "paper-cuda-occupancy",
       },
       {
         title: "NVIDIA Nsight Compute — Profiling Guide",
         href: "https://docs.nvidia.com/nsight-compute/ProfilingGuide/",
-        problem: "Active·eligible·issuing warp와 stall sample을 실제 profiler에서 구별",
-        contribution: "SM subpartition scheduler state와 stall attribution 해석 규칙",
-        assumptions: "지원 GPU·Nsight Compute version과 수집 section",
-        evidenceScope: "Warp state·issue activity·stall reason의 공식 metric semantics",
-        notClaim: "Top stall sample 하나가 producer 원인이나 전체 kernel 병목을 확정한다는 뜻 아님",
+        problem: "활성 워프와 실행 가능한 워프, 명령을 내보낸 워프를 구별하고 대기 표본을 읽는 방법을 다룬다.",
+        contribution: "SM 내부 구역별 스케줄러 상태와 대기 표본이 어느 명령에 기록되는지 설명한다.",
+        assumptions: "지원하는 GPU와 Nsight Compute 버전, 수집한 지표 묶음을 기준으로 한다.",
+        evidenceScope: "워프 상태와 명령 발행 빈도, 대기 사유를 나타내는 지표를 정의한다.",
+        notClaim: "가장 많이 관측한 대기 사유만으로 값을 만든 명령이나 전체 커널의 병목을 확정할 수 없다.",
         sectionId: "paper-nsight-warp-states",
       },
       {
         title: "Williams et al. — Roofline",
         href: "https://escholarship.org/uc/item/3qf383m0",
-        problem: "Compute와 memory limit를 같은 performance model에서 구분",
+        problem: "한 모형에서 계산 속도와 전송 속도가 처리량을 제한하는 경우를 구별한다.",
         contribution:
-          "Operational intensity와 machine roofs의 시각적 분석 모델",
-        assumptions: "정의된 operation·byte boundary와 machine peaks",
-        evidenceScope: "Attainable performance upper-bound reasoning",
-        notClaim: "Cycle-accurate prediction이나 profiler 대체가 아님",
+          "데이터 전송량당 연산 수와 장치의 두 가지 상한을 그래프로 나타낸다.",
+        assumptions: "연산 수와 전송량을 세는 기준 및 장치의 사양상 상한을 정하고 비교한다.",
+        evidenceScope: "연산 수와 데이터 전송량으로 가능한 처리량의 이론상 상한을 구하는 방법을 다룬다.",
+        notClaim: "주기별 예측이나 실제 프로파일러의 측정을 대신할 수 없다.",
         sectionId: "paper-roofline-model",
       },
     ],
@@ -78130,26 +78130,26 @@ export const ARTICLE_LEARNING: Readonly<
   "gpu/cuda-thread-hierarchy": {
     entryLevel: true,
     entryNote:
-      "열 원소를 네 자리씩 나누는 예부터 시작합니다. 배열 번호가 실제 주소로 바뀌는 과정과 마지막 빈자리를 제외하는 규칙을 직접 따라갑니다.",
+      "원소 10개를 네 자리씩 나누는 예를 따라간다. 원소 번호로 주소를 찾고 마지막에 남는 빈자리를 가려낸다.",
     coreIdea:
-      "작업표가 만든 논리적 자리와 실제 칩 자원의 배치는 다릅니다. 각 자리는 block 시작점에 내부 위치를 더해 담당 원소를 구하고 범위 안일 때만 접근합니다. Warp는 block 경계를 넘어서 합쳐지지 않습니다.",
+      "작업에 번호를 붙이는 일과 칩에서 실행할 곳을 정하는 일은 별개다. 각 스레드는 블록 시작점에 내부 번호를 더하고 범위 안에 들어오는 원소만 다룬다. 한 워프에는 같은 블록의 스레드만 들어간다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "cuda-launch-hierarchy",
-        role: "Grid·block·thread를 logical work partition으로 구분합니다.",
+        role: "논리적인 작업을 그리드와 블록, 스레드로 어떻게 나눌지 살핀다.",
       },
       {
         id: "cuda-warp-simt",
-        role: "32 lanes의 SIMT execution과 branch masking을 hardware 실행 단위로 읽습니다.",
+        role: "SIMT 방식에서 레인 32개가 명령을 실행하고 조건에 따라 일부 레인만 참여하는 과정을 살핀다.",
       },
       {
         id: "cuda-block-resource-placement",
-        role: "Block shape와 register/shared usage가 SM residency를 제한함을 설명합니다.",
+        role: "블록 모양과 레지스터 및 공유 메모리 사용량에 따라 한 SM에 머무는 블록 수가 어떻게 달라지는지 살핀다.",
       },
       {
         id: "cuda-global-index",
-        role: "1D·2D 좌표를 boundary-safe data index로 바꿉니다.",
+        role: "1차원과 2차원의 좌표를 원소 번호로 바꾸고 범위를 검사한다.",
       },
     ],
     conceptExplanations: [
@@ -78157,56 +78157,56 @@ export const ARTICLE_LEARNING: Readonly<
         id: "cuda-launch-hierarchy",
         sectionId: "names",
         intuition:
-          "한 번 보낸 작업표를 여러 묶음으로 나누고 각 묶음 안의 번호가 배열 위치를 맡습니다.",
+          "한 번에 요청한 작업을 묶음으로 나눈다. 묶음 안에서 매긴 번호를 이용해 각자 맡은 배열 위치를 찾는다.",
         workedExample:
-          "10개를 4개씩 맡기면 3 blocks·12 threads가 생기고 10번·11번 후보는 배열에 접근하지 않습니다.",
+          "원소 10개를 4개씩 맡기면 블록 3개에 스레드 12개가 생긴다. 10번과 11번은 배열에 접근하지 않는다.",
         boundary:
-          "Grid·block 수는 physical SM·CUDA core 수와 일대일이 아니며 scheduler가 여러 차례에 걸쳐 실행합니다.",
+          "그리드와 블록 수가 실제 SM이나 CUDA 코어 수와 일대일로 맞지는 않는다. 스케줄러가 자원에 맞춰 여러 번에 나눠 실행할 수 있다.",
       },
       {
         id: "cuda-warp-simt",
         sectionId: "warp-runtime",
         intuition:
-          "SM은 32개 logical threads를 한 warp의 lanes로 묶어 같은 instruction을 함께 발행합니다.",
+          "SM은 같은 블록의 스레드 32개를 한 워프의 레인에 배치하고 같은 명령을 내보낸다.",
         workedExample:
-          "4-thread block 세 개는 부분 warp 세 개입니다. 서로 다른 block의 12 threads를 warp 하나로 합치지 않습니다.",
+          "스레드 4개씩 블록 3개가 있으면 일부만 찬 워프가 3개다. 서로 다른 블록에서 온 스레드 12개를 워프 하나로 합칠 수 없다.",
         boundary:
-          "Warp lockstep 추정으로 communication·memory ordering을 생략하면 안 되고 명시적 synchronization을 사용합니다.",
+          "같은 워프의 스레드가 늘 보조를 맞춘다고 가정하면 안 된다. 값을 주고받고 메모리 접근 순서를 맞출 때는 필요한 동기화를 명시한다.",
       },
       {
         id: "cuda-block-resource-placement",
         sectionId: "placement",
         intuition:
-          "SM에 block을 배치할 때 thread 수와 register·shared memory 공간을 함께 셉니다.",
+          "SM에 블록을 배치할 때 스레드 수와 레지스터, 공유 메모리 사용량을 함께 확인한다.",
         workedExample:
-          "같은 256-thread block도 block당 shared memory를 늘리면 동시에 resident할 block 수가 줄 수 있습니다.",
+          "스레드 수가 256개로 같아도 블록마다 공유 메모리를 더 쓰면 동시에 머무는 블록 수가 줄 수 있다.",
         boundary:
-          "높은 occupancy가 항상 빠른 것은 아니며 target kernel의 stall·memory throughput·time을 함께 측정합니다.",
+          "점유율이 높아도 속도가 늘지는 않을 수 있다. 같은 커널의 대기 이유와 메모리 처리량, 시간도 잰다.",
       },
       {
         id: "cuda-global-index",
         sectionId: "indexing-1d",
-        intuition: "앞선 묶음 전체의 길이에 현재 묶음 안 위치를 더합니다.",
+        intuition: "앞선 모든 묶음의 길이에 현재 묶음 안의 위치를 더하면 배열의 원소 번호를 얻는다.",
         workedExample:
-          "block 2·크기 4·내부 번호 1은 9입니다. 4바이트 원소의 위치는 시작점에서 36바이트 떨어집니다.",
+          "블록 번호 2에 크기 4를 곱하고 내부 번호 1을 더하면 9다. 원소가 4바이트면 시작점에서 36바이트 떨어져 있다.",
         boundary:
-          "Pitched·interleaved layout에는 단순 row×width+col이 아니라 실제 byte stride를 반영해야 합니다.",
+          "행 사이에 여백이 있거나 값을 교대로 배치했다면 행 × 너비 + 열만으로 주소를 알 수 없다. 실제 바이트 간격을 반영해야 한다.",
       },
     ],
     conceptStages: [
       {
-        label: "01 logical launch",
-        relation: "Kernel work를 grid·block·thread로 분할",
+        label: "01 작업 배치",
+        relation: "커널이 할 일을 그리드와 블록, 스레드로 나눈다.",
         concepts: ["cuda-launch-hierarchy"],
       },
       {
-        label: "02 hardware execution",
-        relation: "SM resource와 warp·SIMT로 실제 실행",
+        label: "02 장치 실행",
+        relation: "SM의 자원에 맞춰 배치하고 SIMT 방식으로 워프가 명령을 실행한다.",
         concepts: ["cuda-block-resource-placement", "cuda-warp-simt"],
       },
       {
-        label: "03 data mapping",
-        relation: "Coordinates를 safe memory index로 변환",
+        label: "03 데이터 연결",
+        relation: "좌표에서 원소 번호를 구한 뒤 배열의 범위 안인지 확인한다.",
         concepts: ["cuda-global-index"],
       },
     ],
@@ -78214,13 +78214,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Grid·block·thread가 나눈 작업표와 SM·warp의 실제 실행 역할을 구분하세요.",
+          "그리드와 블록, 스레드는 일을 어떻게 나누고 SM과 워프는 어떻게 실행할까?",
         answerChecklist: [
-          "grid는 launch 전체",
-          "block은 협업·resource 단위",
-          "thread는 logical worker",
-          "SM placement는 scheduler 결정",
-          "warp 32 lanes",
+          "그리드는 한 번에 실행을 요청한 블록 전체다.",
+          "블록은 스레드가 협력하고 자원을 함께 쓰는 단위다.",
+          "스레드는 논리적 작업 하나를 맡는다.",
+          "스케줄러가 SM에 블록을 배치한다.",
+          "워프는 한 블록 안에서 32개 레인으로 명령을 실행한다.",
         ],
         requiredConcepts: ["cuda-launch-hierarchy", "cuda-warp-simt"],
         sectionId: "names",
@@ -78228,13 +78228,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "N=1,000과 block size 256에서 grid size·총 thread·남는 thread를 계산하고 boundary check 이유를 설명하세요.",
+          "원소 1,000개를 블록당 256개씩 처리하면 블록 수와 전체 스레드 수, 남는 스레드 수는 얼마일까? 왜 경계 검사가 필요할까?",
         answerChecklist: [
-          "ceiling division",
-          "grid 4",
-          "총 1,024",
-          "남는 24",
-          "i<N",
+          "1,000을 256으로 나누고 남은 원소를 위해 올림한다.",
+          "필요한 블록은 4개다.",
+          "4 × 256 = 1,024개의 스레드를 만든다.",
+          "1,024 − 1,000 = 24개가 남는다.",
+          "i < N인 경우만 접근해야 남는 24개가 범위 밖을 읽거나 쓰지 않는다.",
         ],
         requiredConcepts: ["cuda-global-index"],
         sectionId: "builtin-vars",
@@ -78242,12 +78242,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "blockIdx.x=3, blockDim.x=128, threadIdx.x=17일 때 global index를 계산하고 각 항의 역할을 설명하세요.",
+          "blockIdx.x가 3, blockDim.x가 128, threadIdx.x가 17이라면 전체 원소 번호는 얼마일까? 각 항은 무엇을 뜻할까?",
         answerChecklist: [
-          "3×128+17",
-          "401",
-          "block 시작 offset",
-          "local offset",
+          "3 × 128 + 17을 계산한다.",
+          "원소 번호는 401이다.",
+          "앞선 블록 세 개를 지나면 384번에서 시작한다.",
+          "블록 안에서 17칸 더 이동한다.",
         ],
         requiredConcepts: ["cuda-global-index"],
         sectionId: "indexing-1d",
@@ -78255,13 +78255,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Width 5인 row-major matrix의 row=2,col=3 offset을 계산하고 width와 height를 바꾸면 생길 문제를 설명하세요.",
+          "너비 5인 행 우선 배열의 2행 3열은 몇 번 원소일까? 너비 자리에 높이를 넣으면 어떤 문제가 생길까?",
         answerChecklist: [
-          "2×5+3",
-          "offset 13",
-          "row-major",
-          "rectangular data bug",
-          "row/col boundary",
+          "2 × 5 + 3을 계산한다.",
+          "원소는 13번이다.",
+          "행 우선 배열이므로 먼저 두 행의 원소 10개를 건너뛴다.",
+          "직사각형에서 너비 대신 높이 3을 쓰면 9번을 가리킨다.",
+          "행 번호는 높이보다, 열 번호는 너비보다 작은지 각각 확인한다.",
         ],
         requiredConcepts: ["cuda-global-index"],
         sectionId: "indexing-2d",
@@ -78269,13 +78269,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "같은 warp에서 even lane만 branch body를 실행할 때 correctness와 utilization에 각각 어떤 일이 생기나요?",
+          "같은 워프의 짝수 레인만 분기 안의 명령을 실행하면 정답과 레인 사용률은 어떻게 달라질까?",
         answerChecklist: [
-          "SIMT",
-          "active mask",
-          "두 경로 발행 가능",
-          "결과가 자동으로 틀리진 않음",
-          "utilization 감소",
+          "SIMT에서는 한 워프가 같은 명령을 실행한다.",
+          "활성 마스크에 따라 짝수 레인 16개가 참여한다.",
+          "홀수 레인에 다른 일이 있다면 두 경로를 따로 실행할 수 있다.",
+          "각 레인이 조건을 지켰다면 결과는 맞을 수 있다.",
+          "명령마다 참여하는 레인이 줄어 사용률은 낮아질 수 있다.",
         ],
         requiredConcepts: ["cuda-warp-simt"],
         sectionId: "warp-runtime",
@@ -78283,13 +78283,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "256-thread block이 합법적이어도 shared memory를 늘리면 동시에 실행하는 block 수가 줄 수 있는 이유를 설명하세요.",
+          "블록당 스레드 256개가 허용돼도 공유 메모리를 늘리면 동시에 머무는 블록 수가 왜 줄 수 있을까?",
         answerChecklist: [
-          "block resource",
-          "SM shared budget",
-          "resident blocks",
-          "occupancy",
-          "target-device query",
+          "블록마다 일정한 자원이 필요하다.",
+          "같은 SM에 있는 블록들이 한정된 공유 메모리를 나눠 쓴다.",
+          "블록마다 더 많이 쓰면 상주할 수 있는 블록 수가 줄 수 있다.",
+          "상주 워프 수와 점유율도 줄 수 있다.",
+          "대상 장치와 커널의 실제 한도를 조회한다.",
         ],
         requiredConcepts: ["cuda-block-resource-placement"],
         sectionId: "placement",
@@ -78297,16 +78297,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "128·256·512 threads/block을 같은 kernel에서 공정 비교하는 profiler 실험과 판정 지표를 설계하세요.",
+          "같은 커널에서 블록당 스레드 128개와 256개, 512개를 공정하게 비교하려면 어떤 조건을 맞추고 무엇을 잴까?",
         answerChecklist: [
-          "same input/compiler/GPU",
-          "registers",
-          "shared memory",
-          "achieved occupancy",
-          "eligible warps",
-          "memory throughput",
-          "kernel time",
-          "correctness",
+          "입력과 컴파일러, 옵션과 GPU를 고정하고 같은 조건에서 반복한다.",
+          "레지스터 수를 기록한다.",
+          "블록당 공유 메모리 사용량을 비교한다.",
+          "실제 점유율을 본다.",
+          "실행할 준비가 된 워프 수를 비교한다.",
+          "메모리 처리량을 잰다.",
+          "예비 실행 뒤 커널 시간과 전체 완료 시간을 비교한다.",
+          "비교할 구현은 먼저 같은 기준으로 정답을 확인한다.",
         ],
         requiredConcepts: ["cuda-block-resource-placement", "cuda-warp-simt"],
         sectionId: "placement",
@@ -78314,14 +78314,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "1920×1080 image를 32×8 block으로 launch할 때 grid shape와 y축 남는 threads를 계산하고 safe mapping을 작성하세요.",
+          "1,920 × 1,080 이미지를 32 × 8 블록으로 처리하면 그리드 모양과 세로로 남는 스레드 수는 얼마일까? 좌표를 어떻게 안전하게 바꿀까?",
         answerChecklist: [
-          "grid x 60",
-          "grid y 135",
-          "height exact",
-          "col/row formula",
-          "two-dimensional boundary",
-          "row-major offset",
+          "가로 블록 수는 1,920 ÷ 32 = 60이다.",
+          "세로 블록 수는 1,080 ÷ 8 = 135다.",
+          "세로로 남는 스레드는 없다.",
+          "열은 가로 블록 번호 × 32에 내부 x를 더하고 행은 세로 블록 번호 × 8에 내부 y를 더한다.",
+          "행이 1,080보다 작은지, 열이 1,920보다 작은지 검사한다.",
+          "행 우선 연속 배열에서 원소 번호는 행 × 1,920 + 열이다.",
         ],
         requiredConcepts: ["cuda-launch-hierarchy", "cuda-global-index"],
         sectionId: "indexing-2d",
@@ -78329,14 +78329,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Thread 하나가 CUDA core 하나에 영구 고정되지 않는 이유와 block 배치·warp 명령 발행이 대기를 줄이는 방식을 설명하세요.",
+          "스레드가 CUDA 코어 하나에 계속 고정되지 않는 이유는 무엇일까? 블록 배치와 워프의 명령 실행은 어떻게 대기를 줄일까?",
         answerChecklist: [
-          "logical thread",
-          "block scheduled to SM",
-          "warp instruction issue",
-          "time multiplex",
-          "resource residency",
-          "latency hiding",
+          "스레드는 논리적 작업을 나타낸다.",
+          "스케줄러가 블록을 SM에 배치한다.",
+          "SM에서 워프 단위로 명령을 내보낸다.",
+          "여러 워프가 연산기를 번갈아 쓸 수 있다.",
+          "블록과 워프가 머물 수 있는 수는 SM 자원 한도에 달려 있다.",
+          "한 워프가 기다릴 때 준비된 다른 워프에 일을 맡겨 지연을 줄인다.",
         ],
         requiredConcepts: [
           "cuda-launch-hierarchy",
@@ -78348,15 +78348,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Compute capability 9.0 cluster를 기본 hierarchy에 추가할 때 portable size·co-scheduling·distributed shared memory를 어떻게 제한해 설명해야 하나요?",
+          "연산 능력 9.0의 클러스터를 쓸 때 크기와 동시 배치, 분산 공유 메모리 사용에는 어떤 조건이 있을까?",
         answerChecklist: [
-          "optional level",
-          "CC 9.0+",
-          "same GPC",
-          "portable max query",
-          "cluster sync",
-          "gridDim still blocks",
-          "not universal",
+          "클러스터는 블록 여러 개를 함께 배치하는 선택적 단위다.",
+          "연산 능력 9.0부터 지원한다.",
+          "같은 클러스터의 블록은 한 GPC 안에 배치되며 여러 SM에 나뉠 수 있다.",
+          "이식 가능한 크기는 최대 8블록이다. 작은 장치나 분할 구성에서는 더 작을 수 있어 한도를 조회한다.",
+          "분산 공유 메모리의 수명과 접근 순서를 맞추려면 클러스터를 동기화한다.",
+          "gridDim은 여전히 블록 수다.",
+          "모든 CUDA 장치에서 사용할 수 있다고 가정하지 않는다.",
         ],
         requiredConcepts: ["cuda-launch-hierarchy"],
         sectionId: "paper-cuda-thread-model",
@@ -78367,27 +78367,27 @@ export const ARTICLE_LEARNING: Readonly<
         title:
           "CUDA C++ Programming Guide 13.0.2 · Thread Hierarchy·SIMT·Thread Block Clusters",
         href: "https://docs.nvidia.com/cuda/archive/13.0.2/cuda-c-programming-guide/index.html",
-        problem: "논리적 작업표와 실행 자원을 구별하고 협력 범위를 정합니다.",
+        problem: "논리적으로 나눈 일과 실제 실행 자원을 구별하고 협력할 범위를 정한다.",
         contribution:
-          "Block별 warp 구성과 독립 배치, CC 9.0부터의 cluster와 portable 최대 8 및 작은 구성 예외를 대조합니다.",
-        assumptions: "문서 13.0.2와 선택한 target의 한도에 한정합니다.",
-        evidenceScope: "작업표·실행·동기화의 공식 의미입니다.",
+          "블록별 워프 구성과 독립적인 배치를 확인한다. 연산 능력 9.0부터 쓸 수 있는 클러스터는 이식 가능한 크기가 최대 8블록이며 작은 구성에서는 줄어들 수 있다.",
+        assumptions: "문서 13.0.2와 선택한 장치가 허용하는 한도를 기준으로 한다.",
+        evidenceScope: "공식 문서에서 작업을 나누고 실행하며 동기화하는 규칙을 확인했다.",
         notClaim:
-          "높은 occupancy나 많은 thread가 속도 향상을 보장하지 않습니다.",
+          "점유율이 높거나 스레드가 많아도 속도가 향상된다는 보장은 없다.",
         sectionId: "paper-cuda-thread-model",
       },
       {
         title: "NVIDIA cuda-samples v13.0 · vectorAdd.cu",
         href: "https://github.com/NVIDIA/cuda-samples/blob/3f1c50965017932fc81e6d94a3fc9e04c105b312/Samples/0_Introduction/vectorAdd/vectorAdd.cu",
         problem:
-          "각 thread가 맡는 위치와 배열 경계 검사를 실제 구현으로 확인합니다.",
+          "각 스레드가 맡을 위치와 배열의 경계를 검사하는 방법을 실제 코드로 확인한다.",
         contribution:
-          "49–52행에 block 2·크기 4·내부 번호 1·길이 10을 넣어 i=9와 결과 99를 따라갑니다.",
+          "49~52행에 블록 번호 2와 크기 4, 내부 번호 1과 길이 10을 대입해 원소 번호 9와 결과 99를 확인한다.",
         assumptions:
-          "원문 기본값 50000원소·256 threads와 본문 학습 가정 10원소·4 threads를 구별합니다.",
-        evidenceScope: "원본 파일과 함수식에 대한 정수·주소 검산입니다.",
+          "원본은 원소 50,000개와 블록당 스레드 256개를 쓴다. 학습 예에서는 각각 10개와 4개로 둔다.",
+        evidenceScope: "원본 파일의 함수에 값을 넣어 정수 계산과 주소를 검산했다.",
         notClaim:
-          "실제 GPU 실행·성능 측정이나 수정 예시 전체 프로그램의 컴파일을 주장하지 않습니다.",
+          "실제 GPU에서 실행해 성능을 재거나 변형한 예제를 전체 프로그램으로 컴파일하지는 않았다.",
         sectionId: "source-1d",
       },
     ],
@@ -78395,26 +78395,26 @@ export const ARTICLE_LEARNING: Readonly<
   "gpu/cuda-shared-memory": {
     entryLevel: true,
     entryNote:
-      "64×64 표에서 행 37·열 3의 값 하나가 출력 행 3·열 37로 옮겨지는 길부터 시작합니다. 주소를 모으는 일과 공동 공간에서 기다리는 일을 구별합니다.",
+      "64 × 64 표에서 37행 3열에 있던 값을 출력의 3행 37열로 옮긴다. 주소를 모으는 과정과 공동 공간에서 기다리는 과정을 나눠 살핀다.",
     coreIdea:
-      "Shared memory는 block 안의 thread가 값을 교환하거나 재사용하는 공간입니다. 같은 전치 값의 읽는 thread와 쓰는 thread를 바꾸면 global 주소를 모을 수 있지만, shared bank의 충돌과 복사·대기·자원 점유를 함께 확인해야 합니다.",
+      "공유 메모리에서 같은 블록의 스레드들이 값을 교환하거나 다시 쓴다. 전치할 때 값을 읽는 스레드와 쓰는 스레드를 바꾸면 전역 메모리 요청을 모을 수 있다. 이때 뱅크 충돌과 복사, 대기와 자원 점유도 함께 살펴야 한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "cuda-shared-scratchpad",
-        role: "Block 안에서 값을 놓고 기다린 뒤 교환·재사용하는 과정을 설명합니다.",
+        role: "블록 안에서 값을 놓은 뒤 기다리고 서로 교환하거나 다시 쓰는 과정을 살핀다.",
       },
       {
         id: "cuda-global-coalescing",
-        role: "주소가 걸친 sector와 유효 바이트를 계산하고 실제 DRAM 전송량과 구분합니다.",
+        role: "주소에 걸친 섹터와 유효 바이트 수를 계산해 실제 DRAM 전송량과 구분한다.",
       },
       {
         id: "cuda-shared-bank-conflict",
-        role: "32-bank 주소 규칙과 broadcast·padding의 차이를 계산합니다.",
+        role: "뱅크 32개에 주소를 나누는 규칙을 적용하고 브로드캐스트와 패딩의 효과를 구별한다.",
       },
       {
         id: "cuda-data-layout-aos-soa",
-        role: "사용할 항목과 배치 변환 비용에 맞춰 기록의 저장 순서를 선택합니다.",
+        role: "읽을 항목과 배치를 바꾸는 비용에 따라 기록을 저장할 순서를 정한다.",
       },
     ],
     conceptExplanations: [
@@ -78422,57 +78422,57 @@ export const ARTICLE_LEARNING: Readonly<
         id: "cuda-shared-scratchpad",
         sectionId: "trace",
         intuition:
-          "함께 놓은 칸을 통해 읽는 작업과 쓰는 작업이 같은 값을 넘겨줍니다.",
+          "입력을 읽은 작업이 함께 쓰는 칸에 값을 놓으면 다른 작업이 그 값을 가져가 출력에 쓴다.",
         workedExample:
-          "64×64에서 thread(3,5)가 입력 2371번을 tile[5][3]에 놓고 대기 뒤 thread(5,3)가 출력 229번에 씁니다.",
+          "64 × 64 표에서 스레드 (3, 5)가 입력 2,371번을 tile[5][3]에 놓는다. 장벽을 지난 뒤 스레드 (5, 3)가 그 값을 출력 229번에 쓴다.",
         boundary:
-          "원본은 32의 배수인 정사각형 조건입니다. 재사용 모델의 128바이트를 여덟 차례 쓰는 경우와 전치의 순서 교환을 구분합니다.",
+          "원본은 한 변이 32의 배수인 정사각형만 받는다. 전치에서 순서를 바꾸는 예와 입력 128바이트를 여덟 차례 쓰는 재사용 예를 구별한다.",
       },
       {
         id: "cuda-global-coalescing",
         sectionId: "coalescing",
         intuition:
-          "한 명령의 주소들이 걸치는 서로 다른 32바이트 구간을 셉니다.",
+          "한 명령이 요청한 주소에 걸친 서로 다른 32바이트 구간이 몇 개인지 센다.",
         workedExample:
-          "직접 전치의 37+64×lane은 32 sectors, 교환 뒤 224+lane은 4 sectors입니다. 서로 다른 128바이트의 주소 이용 비율은 12.5%와 100%입니다.",
+          "직접 쓸 때 37 + 64 × 레인 번호는 섹터 32개에 걸친다. 교환 뒤의 224 + 레인 번호는 4개에 걸친다. 두 경우 모두 128바이트를 쓰지만 주소 이용 비율은 12.5%와 100%다.",
         boundary:
-          "CC 6.0 이상과 float 접근의 정렬 조건입니다. 같은 주소의 바이트를 중복해 세지 않으며 실제 HBM 전송량과 구분합니다.",
+          "연산 능력 6.0 이상에서 정렬된 float에 접근한다고 가정한다. 같은 주소의 바이트를 중복해서 세지 않는다. 실제 HBM 전송량은 따로 잰다.",
       },
       {
         id: "cuda-shared-bank-conflict",
         sectionId: "bank-conflict",
         intuition:
-          "같은 bank의 서로 다른 값을 한 번에 요구하면 요청을 나누어 처리합니다.",
+          "같은 뱅크에서 서로 다른 값을 한꺼번에 읽으려면 요청을 여러 번에 나눠 처리한다.",
         workedExample:
-          "tile[lane][3]은 stride 32에서 bank 3에 몰리고 stride 33에서 (lane+3) mod 32로 퍼집니다. 0·32·64와 0·33·66도 같은 규칙으로 계산합니다.",
+          "tile[lane][3]을 읽을 때 행 간격이 32워드이면 뱅크 3에 몰린다. 33워드이면 (lane + 3)을 32로 나눈 나머지에 따라 퍼진다. 워드 0과 32, 64 또는 0과 33, 66에도 같은 규칙을 적용한다.",
         boundary:
-          "같은 주소의 읽기는 broadcast 예외입니다. 자료형·명령·세대별 요청 분할을 확인하며 padding의 추가 128바이트가 자원 점유에 영향을 줄 수 있습니다.",
+          "같은 주소를 읽을 때는 브로드캐스트가 가능하다. 자료형과 명령, 세대별로 요청을 어떻게 나누는지 확인한다. 패딩으로 더 쓰는 128바이트가 자원 점유에 영향을 줄 수 있다.",
       },
       {
         id: "cuda-data-layout-aos-soa",
         sectionId: "aos-soa",
         intuition:
-          "여러 작업이 동시에 쓰는 항목을 붙여 놓으면 같은 항목의 주소 간격이 줄어듭니다.",
+          "여러 작업이 함께 읽을 항목을 연속해서 저장하면 같은 항목의 주소 간격이 좁아진다.",
         workedExample:
-          "16바이트 기록 32개에서 x만 읽으면 16 sectors의 25%, 별도 float 배열은 4 sectors의 100%를 사용합니다.",
+          "16바이트짜리 기록 32개에서 x만 읽으면 섹터 16개 중 25%를 이용한다. x만 별도의 float 배열에 두면 섹터 4개의 100%를 쓴다.",
         boundary:
-          "정렬과 4바이트 float 조건입니다. 모든 항목을 쓰는 작업과 CPU 소비자, AoSoA 및 배치 변환까지 포함한 전체 비용을 비교합니다.",
+          "시작 주소가 정렬돼 있고 float가 4바이트라고 가정한다. 모든 항목을 쓰는 경우와 CPU에서 읽는 경우, AoSoA와 배치 변환 비용까지 포함한 시간을 비교한다.",
       },
     ],
     conceptStages: [
       {
         label: "01 공동 공간에서 교환",
-        relation: "같은 값이 읽는 thread에서 쓰는 thread로 전달됩니다.",
+        relation: "읽는 스레드가 놓은 값을 다른 스레드가 가져가 쓴다.",
         concepts: ["cuda-shared-scratchpad"],
       },
       {
         label: "02 두 위치의 요청 처리",
-        relation: "Global 주소를 모으고 shared 주소의 bank 충돌을 구별합니다.",
+        relation: "전역 메모리의 요청을 모으는 일과 공유 메모리의 뱅크 충돌을 줄이는 일을 구분한다.",
         concepts: ["cuda-global-coalescing", "cuda-shared-bank-conflict"],
       },
       {
         label: "03 저장 순서 선택",
-        relation: "항목의 접근 간격과 변환 비용으로 배치를 비교합니다.",
+        relation: "같은 항목의 주소 간격과 변환 비용을 기준으로 여러 배치를 비교한다.",
         concepts: ["cuda-data-layout-aos-soa"],
       },
     ],
@@ -78480,13 +78480,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Shared memory가 programmer-managed scratchpad라는 뜻과 cache처럼 쓸 때 필요한 세 단계를 설명하세요.",
+          "공유 메모리를 프로그램이 관리하는 작업 공간이라고 부르는 이유는 무엇일까? 캐시처럼 쓰려면 어떤 세 단계를 거칠까?",
         answerChecklist: [
-          "block scope",
-          "global stage",
-          "barrier",
-          "reuse/exchange",
-          "capacity cost",
+          "같은 블록의 스레드가 함께 쓰고 프로그램이 관리하는 공간이다.",
+          "필요한 값을 전역 메모리에서 가져다 놓는다.",
+          "블록 장벽에서 복사가 끝날 때까지 기다린다.",
+          "같은 블록 안에서 값을 다시 쓰거나 다른 스레드로 넘긴다.",
+          "블록별로 쓸 수 있는 용량과 복사 및 대기 비용이 든다.",
         ],
         requiredConcepts: ["cuda-shared-scratchpad"],
         sectionId: "trace",
@@ -78494,13 +78494,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Aligned float 32개를 한 warp가 읽을 때 useful bytes·32-byte transaction 수·효율을 계산하세요.",
+          "한 워프가 정렬된 연속 주소의 float 32개를 읽으면 유효 바이트와 32바이트 단위의 요청 수, 이용 비율은 얼마일까?",
         answerChecklist: [
-          "128 useful bytes",
-          "4 sectors",
-          "요청한 sector 용량 128바이트",
-          "주소 이용 비율 100%",
-          "실제 DRAM 전송량과 구분",
+          "4바이트를 32개 읽으므로 유효한 양은 128바이트다.",
+          "연산 능력 6.0 이상의 장치에서 시작점이 정렬된 연속 주소라면 섹터 4개에 걸친다.",
+          "요청한 섹터의 용량은 4 × 32 = 128바이트다.",
+          "주소 이용 비율은 128 ÷ 128 = 100%다.",
+          "캐시와 전송 정책에 따라 실제 DRAM 전송량은 달라질 수 있다.",
         ],
         requiredConcepts: ["cuda-global-coalescing"],
         sectionId: "coalescing",
@@ -78508,13 +78508,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "각 lane이 서로 다른 32-byte segment의 float 하나를 읽을 때 단순 load efficiency를 계산하세요.",
+          "레인마다 다른 32바이트 구간에서 float 하나씩을 읽는다면 이용 비율은 얼마일까?",
         answerChecklist: [
-          "서로 다른 useful bytes 128",
-          "32 sectors",
-          "요청한 sector 용량 1024바이트",
-          "12.5%",
-          "cache 처리와 DRAM 전송량 별도",
+          "서로 다른 유효 바이트 수는 32 × 4 = 128이다.",
+          "각각 다른 섹터를 요청하므로 섹터 32개가 필요하다.",
+          "섹터의 총용량은 32 × 32 = 1,024바이트다.",
+          "이용 비율은 128 ÷ 1,024 = 12.5%다.",
+          "캐시에서 처리한 양과 실제 DRAM 전송량은 따로 확인한다.",
         ],
         requiredConcepts: ["cuda-global-coalescing"],
         sectionId: "coalescing",
@@ -78522,13 +78522,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Float indices 0·32·64와 0·33·66의 bank 번호를 계산하고 conflict 차이를 설명하세요.",
+          "float 배열에서 0과 32, 64번 및 0과 33, 66번은 각각 어느 뱅크에 속할까? 충돌은 어떻게 다를까?",
         answerChecklist: [
-          "address/4 mod 32",
-          "0·0·0",
-          "0·1·2",
-          "same bank different addresses",
-          "serialization",
+          "뱅크 0에서 시작하면 바이트 주소 차이를 4로 나눈 몫을 다시 32로 나눈 나머지가 뱅크 번호다.",
+          "워드 0과 32, 64는 모두 뱅크 0이다.",
+          "워드 0과 33, 66은 뱅크 0과 1, 2다.",
+          "첫 묶음은 같은 뱅크의 서로 다른 주소다.",
+          "한 명령이 첫 묶음을 함께 요청하면 여러 차례로 나눠 처리한다.",
         ],
         requiredConcepts: ["cuda-shared-bank-conflict"],
         sectionId: "bank-conflict",
@@ -78536,12 +78536,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Warp lanes 모두 shared word 하나를 읽을 때 bank conflict가 아닌 이유를 설명하세요.",
+          "한 워프의 모든 레인이 공유 메모리의 한 워드를 읽으면 왜 뱅크 충돌이 없을까?",
         answerChecklist: [
-          "same address",
-          "read broadcast",
-          "same bank alone insufficient",
-          "one memory instruction",
+          "모든 레인이 같은 주소를 요청한다.",
+          "읽기는 한 값을 여러 레인에 전달하는 브로드캐스트가 가능하다.",
+          "같은 뱅크라는 사실만으로 충돌을 판단할 수 없다.",
+          "한 워프의 한 메모리 명령에 참여한 레인의 요청을 함께 본다.",
         ],
         requiredConcepts: ["cuda-shared-bank-conflict"],
         sectionId: "bank-conflict",
@@ -78549,13 +78549,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Particle x field만 scan하는 kernel에서 AoS와 SoA address stride와 useful-byte 차이를 설명하세요.",
+          "입자 기록에서 x만 읽을 때 AoS와 SoA의 주소 간격과 유효 바이트 비율은 어떻게 다를까?",
         answerChecklist: [
-          "AoS record-size stride",
-          "SoA 4-byte stride",
-          "field subset",
-          "coalescing",
-          "not universal",
+          "AoS에서 x 사이의 간격은 한 기록의 크기인 16바이트다.",
+          "SoA에서는 연속된 float의 크기인 4바이트다.",
+          "x만 32개 읽으면 유효량은 양쪽 모두 128바이트다.",
+          "정렬 조건에서 섹터 16개와 4개에 각각 걸쳐 이용 비율은 25%와 100%다.",
+          "기록 전체를 읽는 작업에서는 결론이 달라질 수 있다.",
         ],
         requiredConcepts: [
           "cuda-data-layout-aos-soa",
@@ -78566,14 +78566,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "32×32 float transpose tile에 +1 padding을 적용할 때 추가 bytes와 bank mapping·occupancy trade-off를 계산하세요.",
+          "32 × 32 float 타일에 행마다 패딩 한 칸을 넣으면 몇 바이트가 늘고 뱅크 배치와 점유율은 어떻게 달라질까?",
         answerChecklist: [
-          "4,096 B",
-          "4,224 B",
-          "+128 B",
-          "stride 33 spreads banks",
-          "resident-block threshold",
-          "profile",
+          "32 × 32 × 4 = 4,096바이트다.",
+          "32 × 33 × 4 = 4,224바이트다.",
+          "블록 하나에 128바이트가 더 든다.",
+          "간격이 33워드라면 같은 열을 읽는 레인들이 다른 뱅크에 나뉜다.",
+          "블록당 사용량이 늘어 SM에 머무는 블록 수와 점유율이 낮아질 수 있다.",
+          "충돌 수와 실제 점유율, 실행 시간을 측정해 판단한다.",
         ],
         requiredConcepts: [
           "cuda-shared-bank-conflict",
@@ -78584,14 +78584,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Shared-memory transpose의 load·barrier·transposed read·store 경로와 edge block deadlock 방지 조건을 설명하세요.",
+          "공유 메모리로 전치할 때 입력 읽기와 장벽, 열 읽기와 출력 쓰기는 어떻게 이어질까? 경계 블록에서 서로 끝없이 기다리지 않으려면 어떤 조건이 필요할까?",
         answerChecklist: [
-          "coalesced load",
-          "all threads reach barrier",
-          "padded tile",
-          "coordinate swap",
-          "coalesced store",
-          "boundary outside barrier",
+          "한 워프가 이웃한 입력을 나란히 읽어 타일에 놓는다.",
+          "모든 스레드가 복사 후 같은 블록 장벽을 통과한다.",
+          "패딩으로 한 행을 33칸으로 만들어 같은 열의 뱅크를 분산한다.",
+          "첨자 순서를 바꿔 타일의 열을 읽는다.",
+          "출력에 이웃한 주소로 모아 쓴다.",
+          "입력과 출력은 두 축의 범위를 각각 확인한다. 맡은 값이 없는 스레드도 장벽에 도달하게 장벽은 조건문 밖에 둔다.",
         ],
         requiredConcepts: [
           "cuda-shared-scratchpad",
@@ -78603,16 +78603,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Tiling 전후를 같은 조건에서 비교할 측정 항목을 정하고 빨라지지 않을 반례를 설명하세요.",
+          "타일을 쓰기 전후로 같은 조건에서 무엇을 측정할까? 타일을 써도 빨라지지 않는 경우는 언제일까?",
         answerChecklist: [
-          "same GPU/input/compiler",
-          "global sectors",
-          "bank conflicts",
-          "barrier stall",
-          "occupancy",
-          "kernel time",
-          "reuse count",
-          "cache/compute-bound counterexample",
+          "GPU와 입력, 컴파일러와 옵션을 고정하고 정답을 대조한다.",
+          "전역 메모리의 요청 섹터 수와 실제 DRAM 전송량을 기록한다.",
+          "뱅크 충돌을 확인한다.",
+          "블록 장벽에서 기다린 시간을 본다.",
+          "레지스터와 공유 메모리 사용량, 점유율을 본다.",
+          "커널 실행 시간을 잰다.",
+          "타일의 같은 값을 몇 번 다시 쓰는지 센다.",
+          "이미 캐시에서 값을 찾거나 계산이 더 긴 작업이라면 이득이 작을 수 있다.",
         ],
         requiredConcepts: [
           "cuda-shared-scratchpad",
@@ -78624,16 +78624,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "AoS·SoA·AoSoA를 한 particle workload에서 비교할 때 field subset과 conversion cost를 포함한 선택 실험을 설계하세요.",
+          "같은 입자 계산에서 AoS와 SoA, AoSoA를 비교할 때 읽을 항목과 배치 변환 비용은 어떻게 반영할까?",
         answerChecklist: [
-          "same fields/work",
-          "address stride",
-          "alignment",
-          "global efficiency",
-          "kernel time",
-          "layout conversion",
-          "CPU consumer",
-          "end-to-end",
+          "같은 항목과 같은 작업량으로 세 배치를 비교한다.",
+          "각 배치에서 같은 항목 사이의 주소 간격을 구한다.",
+          "시작 주소의 정렬을 맞춘다.",
+          "요청한 섹터 수와 유효 바이트 비율을 확인한다.",
+          "커널 실행 시간을 잰다.",
+          "배치 변환에 걸린 시간도 잰다.",
+          "다음 결과를 읽는 CPU가 어떤 배치를 필요로 하는지 확인한다.",
+          "결과가 같을 때 모든 비용을 포함한 전체 시간으로 고른다.",
         ],
         requiredConcepts: [
           "cuda-data-layout-aos-soa",
@@ -78647,28 +78647,28 @@ export const ARTICLE_LEARNING: Readonly<
         title: "CUDA C++ Best Practices Guide 13.0.2 · 10.2.1·10.2.3",
         href: "https://docs.nvidia.com/cuda/archive/13.0.2/cuda-c-best-practices-guide/index.html",
         problem:
-          "Global 요청의 주소 범위와 shared bank의 서로 다른 병목을 구분합니다.",
+          "전역 메모리에서 주소가 흩어지는 경우와 공유 메모리에서 뱅크가 겹치는 경우의 병목을 구분한다.",
         contribution:
-          "32바이트 주소 구간과 정렬, 32-bit bank mapping·broadcast를 64×64 전치의 주소에 적용합니다.",
+          "64 × 64 전치의 주소를 기준으로 32바이트 구간과 정렬, 32비트 워드의 뱅크 배치와 브로드캐스트를 살핀다.",
         assumptions:
-          "CC 6.0 이상 global 접근, 문서의 32-bit shared 접근 모형, float 자료형과 정렬을 전제로 합니다.",
-        evidenceScope: "공식 주소 처리 조건과 본문의 정수 계산입니다.",
+          "연산 능력 6.0 이상에서 전역 메모리에 접근하고 문서의 32비트 공유 메모리 모형, float 자료형과 정렬을 가정한다.",
+        evidenceScope: "공식 문서의 주소 처리 조건과 본문에서 계산한 정숫값을 대조한다.",
         notClaim:
-          "요청 sector 수가 실제 HBM 전송량이거나 고정 속도 향상을 보장한다는 뜻은 아닙니다.",
+          "요청한 섹터 수만으로 HBM 전송량을 알 수 없고 일정한 속도 향상도 보장되지 않는다.",
         sectionId: "paper-cuda-memory",
       },
       {
         title: "NVIDIA cuda-samples v13.0 · transpose.cu",
         href: "https://github.com/NVIDIA/cuda-samples/blob/3f1c50965017932fc81e6d94a3fc9e04c105b312/Samples/6_Performance/transpose/transpose.cu",
-        problem: "읽는 thread와 쓰는 thread를 바꾸어 같은 전치를 수행합니다.",
+        problem: "읽는 스레드와 쓰는 스레드를 바꾸어 같은 전치 결과를 얻는다.",
         contribution:
-          "124–189행의 세 함수에 입력 2371→tile[5][3]→출력 229를 대입하고 410–433행의 host 조건을 대조합니다.",
+          "124~189행의 세 함수를 비교하고 2,371번을 tile[5][3]을 거쳐 229번으로 옮기는 과정을 확인한다. 410~433행의 크기 조건과도 대조한다.",
         assumptions:
-          "원문 크기 초기값 1024×1024, 장치·인자로 정하는 실제 실행 크기, 학습 입력 64×64를 구분합니다. TILE_DIM=32·BLOCK_ROWS=16인 고정 원본입니다.",
+          "원본의 초기값은 1,024 × 1,024다. 장치와 인자가 정하는 실제 실행 크기와 학습용 64 × 64를 구별한다. 원본의 TILE_DIM은 32, BLOCK_ROWS는 16이다.",
         evidenceScope:
-          "전체 원본·라이선스·SHA256을 보존한 코드 대조와 주소 식의 정수 재현입니다.",
+          "원본 파일과 라이선스, SHA256 값을 보존하고 주소를 구하는 식에 정수를 대입해 계산을 재현했다.",
         notClaim:
-          "실제 GPU 실행·성능 측정이나 임의 크기 입력을 처리하는 원본이라는 주장은 하지 않습니다.",
+          "GPU에서 실행 시간을 측정하지 않았다. 원본은 임의의 크기를 처리하지 않는다.",
         sectionId: "source-exchange",
       },
     ],
@@ -133179,26 +133179,26 @@ export const ARTICLE_LEARNING: Readonly<
   "gpu/cuda-basics": {
     entryLevel: true,
     entryNote:
-      "64개 원소를 더하는 같은 사례로 입력 512B와 출력 256B를 추적합니다. 본문의 시간과 처리량 상한은 가정한 계산이며 실제 측정값과 구분합니다.",
+      "원소 64개짜리 배열 두 개를 더하면서 입력 512바이트와 출력 256바이트가 어디로 가는지 살핀다. 계산에 쓴 시간과 처리량의 상한은 가정에서 나온 값이다. 실제 장치에서 잰 수치와 구별해야 한다.",
     coreIdea:
-      "이 글에서는 같은 크기의 두 배열을 더하는 작업 하나를 끝까지 따라갑니다. 번호를 나누는 규칙에서 시작해 실제 명령과 저장 공간에 도달한 뒤, 어느 시간을 측정해야 하는지 판단합니다.",
+      "길이가 같은 배열 두 개를 더하는 과정을 따라간다. 각 칸의 번호가 실제 주소로 어떻게 바뀌는지, 데이터를 어디에 두고 어떤 명령을 실행하는지 살핀다. 마지막에는 계산만 잰 시간과 결과를 받기까지 걸린 시간을 비교한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "cuda-host-device-kernel-lifecycle",
-        role: "입력 전송부터 kernel 제출, 완료 확인과 결과 회수까지 64개 원소의 경로를 추적합니다.",
+        role: "입력을 전송하고 커널을 제출한 뒤 완료를 확인하고 결과를 받기까지 원소 64개가 거치는 경로를 살핀다.",
       },
       {
         id: "cuda-memory-transfer-amortization",
-        role: "원소 64개·768바이트를 GPU로 옮기는 시간이 계산 시간보다 길면 GPU가 빨라도 전체가 늦어진다는 손익을 세웁니다.",
+        role: "원소 64개를 더할 때 주고받는 768바이트를 옮기는 데 계산보다 긴 시간이 걸리면 장치가 빨라도 답을 늦게 받을 수 있다.",
       },
       {
         id: "cuda-parallel-workload-fit",
-        role: "64개 원소가 서로 독립이고 다시 읽히는지를 보고 GPU에 맡길 만한 일인지 고르는 기준을 세웁니다.",
+        role: "64개 덧셈 사이에 의존 관계가 있는지, 같은 원소를 다시 읽는지 살펴 GPU에서 계산하는 편이 유리할지 판단한다.",
       },
       {
         id: "cuda-measurement-release-gate",
-        role: "CPU 결과와 비교하고 길이 63·64·65 경계를 시험한 뒤 같은 환경에서 시간을 재야 kernel을 내보낼 수 있다는 관문을 세웁니다.",
+        role: "GPU에서 얻은 결과를 CPU의 값과 비교한다. 배열 길이가 63과 64, 65일 때도 맞아야 같은 환경에서 속도를 재고 커널을 채택할지 결정할 수 있다.",
       },
     ],
     conceptExplanations: [
@@ -133206,66 +133206,66 @@ export const ARTICLE_LEARNING: Readonly<
         id: "cuda-host-device-kernel-lifecycle",
         sectionId: "mechanism",
         intuition:
-          "Host는 두 입력 512바이트를 device에 복사하고 block 1개 ×64 threads를 제출합니다. Block은 실행 자원에 여유가 있는 SM에 배치되며 32개씩 warp 2개로 진행합니다. 37번은 두 번째 warp의 lane 5입니다. Block 내부 번호 32 +5 =37을 주소 계산에 씁니다.",
+          "호스트가 두 입력 512바이트를 장치로 복사하고 스레드 64개짜리 블록 하나를 제출한다. 블록은 실행 자원에 여유가 있는 SM에 배치돼 32개씩 두 워프로 나뉜다. 37번은 두 번째 워프의 5번 레인이다. 두 번째 워프의 첫 번호 32에 5를 더한 37을 주소 계산에 쓴다.",
         workedExample:
-          "Host는 두 입력 512바이트를 device에 복사하고 block 1개 ×64 threads를 제출합니다. Block은 실행 자원에 여유가 있는 SM에 배치되며 32개씩 warp 2개로 진행합니다. 37번은 두 번째 warp의 lane 5입니다. Block 내부 번호 32 +5 =37을 주소 계산에 씁니다.",
+          "호스트가 두 입력 512바이트를 장치로 복사하고 스레드 64개짜리 블록 하나를 제출한다. 블록은 실행 자원에 여유가 있는 SM에 배치돼 32개씩 두 워프로 나뉜다. 37번은 두 번째 워프의 5번 레인이다. 두 번째 워프의 첫 번호 32에 5를 더한 37을 주소 계산에 쓴다.",
         boundary:
-          "64개는 한 block이므로 GPU 전체를 채우지 못합니다. 많은 SM을 바쁘게 하려면 충분한 block이 필요합니다. 데이터 규모가 작을수록 launch와 복사가 계산보다 커질 수 있습니다. 입력이 이미 device에 있다고 놓습니다. 다음 계산도 그 결과를 쓴다면 매 단계 host 왕복을 생략할 수 있습니다.",
+          "스레드 64개를 블록 하나에 담으면 GPU 전체를 채울 수 없다. 많은 SM에 일을 나눠 주려면 블록이 충분히 많아야 한다. 데이터가 적을수록 커널을 시작하고 자료를 복사하는 데 계산보다 더 오래 걸릴 수 있다. 입력이 이미 장치 안에 있고 다음 계산도 그 결과를 쓴다면 단계마다 호스트를 왕복하는 일을 줄일 수 있다.",
       },
       {
         id: "cuda-memory-transfer-amortization",
         sectionId: "mechanism",
         intuition:
-          "Load 명령은 각 lane의 주소를 모아 memory 요청을 만듭니다. Cache에서 찾지 못한 요청이 아래 계층으로 내려갑니다. 데이터가 돌아오면 register에 놓이고 덧셈 명령이 결과를 만든 뒤 store 명령이 C의 148바이트 위치에 씁니다. 요청·계산·저장은 서로 다른 명령이며 C++ 한 줄과 기계 명령 한 개가 대응하지 않습니다.",
+          "읽기 명령(load)을 실행하면 각 레인의 주소를 모아 메모리에 요청한다. 캐시에서 찾지 못한 값은 더 아래 계층에 요청한다. 값이 돌아오면 레지스터에 놓고 덧셈 명령으로 결과를 구한다. 쓰기 명령(store)이 출력 배열 C의 시작점에서 148바이트 떨어진 곳에 그 결과를 적는다. C++ 한 줄에 쓴 읽기와 계산, 저장이 기계어에서는 여러 명령으로 나뉜다.",
         workedExample:
-          "Load 명령은 각 lane의 주소를 모아 memory 요청을 만듭니다. Cache에서 찾지 못한 요청이 아래 계층으로 내려갑니다. 데이터가 돌아오면 register에 놓이고 덧셈 명령이 결과를 만든 뒤 store 명령이 C의 148바이트 위치에 씁니다. 요청·계산·저장은 서로 다른 명령이며 C++ 한 줄과 기계 명령 한 개가 대응하지 않습니다.",
+          "읽기 명령(load)을 실행하면 각 레인의 주소를 모아 메모리에 요청한다. 캐시에서 찾지 못한 값은 더 아래 계층에 요청한다. 값이 돌아오면 레지스터에 놓고 덧셈 명령으로 결과를 구한다. 쓰기 명령(store)이 출력 배열 C의 시작점에서 148바이트 떨어진 곳에 그 결과를 적는다. C++ 한 줄에 쓴 읽기와 계산, 저장이 기계어에서는 여러 명령으로 나뉜다.",
         boundary:
-          "독립 hash 후보나 서명 여러 개는 번호를 나누기 쉽습니다. 한 결과가 다음 입력인 긴 직렬 사슬은 같은 방법으로 나눌 수 없습니다. 분야 이름보다 의존 관계와 재사용량을 먼저 봅니다. Thread끼리 shared memory로 값을 주고받는 경우도 있습니다. 이때는 필요한 모든 thread가 같은 규칙으로 barrier를 통과해야 합니다.",
+          "서로 독립인 해시 계산이나 여러 서명의 확인처럼 각 입력을 따로 처리할 수 있으면 작업에 번호를 매겨 나누기 쉽다. 앞의 결과가 다음 작업의 입력이라면 같은 식으로 나누기 어렵다. 작업 사이의 의존 관계와 데이터를 다시 쓰는 양을 먼저 본다. 스레드끼리 공유 메모리를 통해 값을 주고받을 때는 필요한 모든 스레드가 같은 규칙에 따라 동기화 장벽을 통과해야 한다.",
       },
       {
         id: "cuda-parallel-workload-fit",
         sectionId: "limits",
         intuition:
-          "먼저 CPU 기준 결과와 비교하고 길이 63·64·65에서 경계 검사를 확인합니다. 이후 같은 GPU·driver·Toolkit·옵션을 기록하고 준비 운동 뒤 device event로 kernel을 잽니다. Host가 완료를 확인하는 전체 시간도 따로 잽니다. 이번 환경에는 CUDA 장치가 없어 실행 성능을 측정하지 않았습니다. 64개 주소와 바이트 계산만 검산했습니다.",
+          "CPU에서 구한 값과 결과를 비교한다. 배열 길이가 63과 64, 65일 때 끝 경계도 확인한다. 이어서 같은 GPU와 드라이버, 도구 모음(Toolkit), 컴파일 옵션을 기록한다. 예비 실행을 마친 뒤 장치의 이벤트로 커널 시간을 재고 호스트가 완료를 확인하기까지 걸린 전체 시간도 따로 잰다. 원래의 검산 환경에는 CUDA 장치가 없어 실행 성능은 측정하지 못했다. 원소 64개의 주소와 바이트 계산만 검산했다.",
         workedExample:
-          "첫 warp의 입력 한 개는 32×4 =128 바이트입니다. 시작 주소가 128바이트 경계에 맞고 현대 NVIDIA의 32바이트 sector 규칙을 적용하면 4 sectors에 걸칩니다. 두 warps의 두 입력은 총 16 sectors, 출력은 8 sectors에 걸쳐 유효 768바이트를 다룹니다. 이것은 요청의 주소 범위 계산입니다. Cache 적중과 쓰기 정책이 개입하므로 곧바로 HBM 실측 768바이트라고 부르지 않습니다.",
+          "첫 워프가 입력 배열 하나에서 읽는 양은 32 × 4 = 128바이트다. 시작 주소가 128바이트 경계에 맞고 연산 능력(compute capability) 6.0 이상인 NVIDIA GPU의 32바이트 섹터 규칙을 적용한다고 하자. 이 요청은 섹터 4개에 걸친다. 두 워프가 두 입력에서 읽는 범위는 16개, 출력에 쓰는 범위는 8개다. 24개 섹터에 걸친 유효 데이터는 768바이트다. 이는 요청한 주소 범위를 센 값이다. 캐시 적중과 쓰기 정책에 따라 HBM에서 실제로 오간 양은 달라질 수 있다.",
         boundary:
-          "먼저 CPU 기준 결과와 비교하고 길이 63·64·65에서 경계 검사를 확인합니다. 이후 같은 GPU·driver·Toolkit·옵션을 기록하고 준비 운동 뒤 device event로 kernel을 잽니다. Host가 완료를 확인하는 전체 시간도 따로 잽니다. 이번 환경에는 CUDA 장치가 없어 실행 성능을 측정하지 않았습니다. 64개 주소와 바이트 계산만 검산했습니다.",
+          "CPU에서 구한 값과 결과를 비교한다. 배열 길이가 63과 64, 65일 때 끝 경계도 확인한다. 이어서 같은 GPU와 드라이버, 도구 모음(Toolkit), 컴파일 옵션을 기록한다. 예비 실행을 마친 뒤 장치의 이벤트로 커널 시간을 재고 호스트가 완료를 확인하기까지 걸린 전체 시간도 따로 잰다. 원래의 검산 환경에는 CUDA 장치가 없어 실행 성능은 측정하지 못했다. 원소 64개의 주소와 바이트 계산만 검산했다.",
       },
       {
         id: "cuda-measurement-release-gate",
         sectionId: "limits",
         intuition:
-          "먼저 CPU 기준 결과와 비교하고 길이 63·64·65에서 경계 검사를 확인합니다. 이후 같은 GPU·driver·Toolkit·옵션을 기록하고 준비 운동 뒤 device event로 kernel을 잽니다. Host가 완료를 확인하는 전체 시간도 따로 잽니다. 이번 환경에는 CUDA 장치가 없어 실행 성능을 측정하지 않았습니다. 64개 주소와 바이트 계산만 검산했습니다.",
+          "CPU에서 구한 값과 결과를 비교한다. 배열 길이가 63과 64, 65일 때 끝 경계도 확인한다. 이어서 같은 GPU와 드라이버, 도구 모음(Toolkit), 컴파일 옵션을 기록한다. 예비 실행을 마친 뒤 장치의 이벤트로 커널 시간을 재고 호스트가 완료를 확인하기까지 걸린 전체 시간도 따로 잰다. 원래의 검산 환경에는 CUDA 장치가 없어 실행 성능은 측정하지 못했다. 원소 64개의 주소와 바이트 계산만 검산했다.",
         workedExample:
-          "Compiler는 register 수를 배정합니다. 값이 많아 register에서 넘치면 thread 전용 주소 공간인 local memory로 일부를 보낼 수 있습니다. 이것이 spill이며 cache를 거쳐 장치 메모리를 사용할 수 있습니다. 반대로 shared memory에 올린다고 자동으로 register 부족이 해결되지는 않습니다.",
+          "컴파일러는 레지스터를 배정한다. 값이 너무 많으면 일부를 스레드 전용 주소 공간인 로컬 메모리(local memory)로 보낼 수 있다. 이를 스필(spill)이라 하며 캐시를 거쳐 장치 메모리까지 쓸 수 있다. 공유 메모리에 데이터를 옮겨도 레지스터 부족이 저절로 해결되지는 않는다.",
         boundary:
-          "먼저 CPU 기준 결과와 비교하고 길이 63·64·65에서 경계 검사를 확인합니다. 이후 같은 GPU·driver·Toolkit·옵션을 기록하고 준비 운동 뒤 device event로 kernel을 잽니다. Host가 완료를 확인하는 전체 시간도 따로 잽니다. 이번 환경에는 CUDA 장치가 없어 실행 성능을 측정하지 않았습니다. 64개 주소와 바이트 계산만 검산했습니다.",
+          "CPU에서 구한 값과 결과를 비교한다. 배열 길이가 63과 64, 65일 때 끝 경계도 확인한다. 이어서 같은 GPU와 드라이버, 도구 모음(Toolkit), 컴파일 옵션을 기록한다. 예비 실행을 마친 뒤 장치의 이벤트로 커널 시간을 재고 호스트가 완료를 확인하기까지 걸린 전체 시간도 따로 잰다. 원래의 검산 환경에는 CUDA 장치가 없어 실행 성능은 측정하지 못했다. 원소 64개의 주소와 바이트 계산만 검산했다.",
       },
     ],
     conceptStages: [
       {
         label: "01·입력에서 완료까지",
         relation:
-          "64개 배열의 번호, 바이트 수, 실행 단위를 이 단계에서 설명하는 관리 범위와 대조합니다.",
+          "원소 64개의 번호와 데이터 크기, 실행 단위를 놓고 각 단계에서 호스트와 장치가 맡는 일을 구별한다.",
         concepts: ["cuda-host-device-kernel-lifecycle"],
       },
       {
         label: "02·이동과 전체 시간",
         relation:
-          "64개 배열의 번호, 바이트 수, 실행 단위를 이 단계에서 설명하는 관리 범위와 대조합니다.",
+          "64개 원소의 번호와 실행 단위를 확인하고 단계별 바이트 수를 세어 복사와 계산에 걸리는 시간을 비교한다.",
         concepts: ["cuda-memory-transfer-amortization"],
       },
       {
         label: "03·작업의 독립성과 재사용",
         relation:
-          "64개 배열의 번호, 바이트 수, 실행 단위를 이 단계에서 설명하는 관리 범위와 대조합니다.",
+          "원소 64개를 실행 단위에 나누고 각 번호가 읽는 주소와 데이터 크기를 세어 서로 독립인 작업과 다시 쓸 값을 찾는다.",
         concepts: ["cuda-parallel-workload-fit"],
       },
       {
         label: "04·정확성과 성능 확인",
         relation:
-          "64개 배열의 번호, 바이트 수, 실행 단위를 이 단계에서 설명하는 관리 범위와 대조합니다.",
+          "64개 원소를 실행 단위로 나누고 번호와 바이트 수가 맞는지 확인한 뒤 정확도와 실행 시간을 따로 검증한다.",
         concepts: ["cuda-measurement-release-gate"],
       },
     ],
@@ -133273,93 +133273,108 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "64개 float 두 배열을 더할 때 유효 읽기·쓰기 바이트를 계산하세요.",
-        answerChecklist: ["읽기 512B", "쓰기 256B", "합 768B"],
+          "길이가 64인 float 배열 두 개를 더하면 유효 데이터는 몇 바이트를 읽고 몇 바이트를 쓸까?",
+        answerChecklist: ["4바이트짜리 64개씩 두 배열에서 512바이트를 읽는다.", "결과 배열 하나에 256바이트를 쓴다.", "읽기와 쓰기를 합하면 768바이트다."],
         requiredConcepts: ["cuda-memory-transfer-amortization"],
         sectionId: "case",
       },
       {
         level: "basic",
-        question: "37번 thread의 배열 내 바이트 위치를 계산하세요.",
-        answerChecklist: ["37×4=148B", "입력과 출력 각 배열 시작점 기준"],
+        question: "37번 스레드가 읽고 쓰는 값은 각 배열의 시작점에서 몇 바이트 떨어져 있을까?",
+        answerChecklist: [
+          "원소 하나가 4바이트이므로 37 × 4 = 148바이트 떨어져 있다.",
+          "두 입력과 출력 모두 각 배열의 시작점을 기준으로 계산한다.",
+        ],
         requiredConcepts: ["cuda-host-device-kernel-lifecycle"],
         sectionId: "picture",
       },
       {
         level: "basic",
-        question: "64 threads block 하나는 몇 warp이며 37번은 어디에 속합니까?",
-        answerChecklist: ["2warps", "두 번째 warp", "lane5"],
+        question: "스레드 64개짜리 블록은 워프 몇 개로 나뉘며 37번은 어디에 속할까?",
+        answerChecklist: [
+          "64 ÷ 32 = 2이므로 워프 두 개다.",
+          "37번은 32번부터 시작하는 두 번째 워프에 속한다.",
+          "37에서 첫 번호 32를 빼면 레인 번호는 5다.",
+        ],
         requiredConcepts: ["cuda-host-device-kernel-lifecycle"],
         sectionId: "mechanism",
       },
       {
         level: "basic",
-        question: "Host 제출과 device 완료는 어떻게 다릅니까?",
-        answerChecklist: ["제출은 queue에 요청", "결과 읽기 전 완료 확인"],
+        question: "호스트의 요청 제출과 장치의 계산 완료는 어떻게 다를까?",
+        answerChecklist: ["제출하면 실행 대기열에 요청이 들어간다.", "필요한 계산과 복사가 끝났는지 확인한 뒤 결과를 읽는다."],
         requiredConcepts: ["cuda-host-device-kernel-lifecycle"],
         sectionId: "black-box",
       },
       {
         level: "basic",
-        question: "Register·shared memory·cache의 관리 주체를 구별하세요.",
+        question: "레지스터와 공유 메모리, 캐시에는 무엇을 두고 누가 관리할까?",
         answerChecklist: [
-          "thread 중간값",
-          "block 공동 공간",
-          "cache 자동 보관",
-          "shared 복사와 순서 프로그램 관리",
+          "레지스터는 컴파일러가 배정하고 스레드의 중간값을 담는다.",
+          "공유 메모리는 같은 블록 안의 스레드들이 함께 쓴다.",
+          "캐시는 최근 데이터를 자동으로 보관한다.",
+          "공유 메모리로의 복사와 접근 순서는 프로그램이 관리한다.",
         ],
         requiredConcepts: ["cuda-memory-transfer-amortization"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "공식 vectorAdd에 64·0·37을 넣고 경계 검사를 설명하세요.",
-        answerChecklist: ["64×0+37=37", "37<64", "C[37]에 결과"],
+        question: "공식 vectorAdd 함수에 64와 0, 37을 대입하면 원소 번호는 얼마이며 어떤 경계 검사를 거칠까?",
+        answerChecklist: [
+          "원소 번호는 64 × 0 + 37 = 37이다.",
+          "37 < 64이므로 배열 안에 있다.",
+          "두 입력에서 같은 번호의 값을 읽어 더하고 C[37]에 적는다.",
+        ],
         requiredConcepts: ["cuda-host-device-kernel-lifecycle"],
         sectionId: "source",
       },
       {
         level: "advanced",
         question:
-          "0.3 +0.1 +0.2 +0.1 ms와 CPU 0.5 ms를 비교하고 겹침 조건을 설명하세요.",
-        answerChecklist: ["0.7ms", "CPU보다 느림", "overlap이면 critical path"],
+          "네 구간이 각각 0.3, 0.1, 0.2, 0.1 ms라면 CPU의 0.5 ms와 어떻게 비교할까? 구간이 겹치면 어떻게 달라질까?",
+        answerChecklist: [
+          "구간이 겹치지 않으면 합계는 0.7 ms다.",
+          "답을 받는 시점은 0.5 ms가 걸린 CPU 쪽이 더 이르다.",
+          "일부가 겹치면 전체 완료를 결정하는 경로를 따라 실제로 걸린 시간을 잰다.",
+        ],
         requiredConcepts: ["cuda-memory-transfer-amortization"],
         sectionId: "mechanism",
       },
       {
         level: "advanced",
         question:
-          "한 번만 읽는 덧셈에 shared memory를 추가하면 왜 손해일 수 있습니까?",
+          "입력을 한 번씩 읽는 덧셈에 공유 메모리를 쓰면 왜 더 느릴 수 있을까?",
         answerChecklist: [
-          "재사용 없음",
-          "staging과 barrier 비용",
-          "절약 바이트 없음",
+          "두 입력을 한 번씩만 읽고 다시 쓰지 않는다.",
+          "중간에 복사하고 다른 스레드가 장벽에 도착할 때까지 기다리는 시간이 든다.",
+          "복사해도 장치 메모리에서 읽을 바이트 수가 줄지 않는다.",
         ],
         requiredConcepts: ["cuda-parallel-workload-fit"],
         sectionId: "need",
       },
       {
         level: "advanced",
-        question: "Hopper TMA·WGMMA와 Blackwell TMEM의 역할을 구분하세요.",
+        question: "Hopper의 TMA와 WGMMA, Blackwell의 TMEM은 각각 무엇을 맡을까?",
         answerChecklist: [
-          "TMA 복사",
-          "WGMMA 행렬 연산",
-          "TMEM 전용 누산 저장",
-          "target별 지원",
-          "64개 덧셈 자동 행렬화 아님",
+          "TMA는 데이터를 복사한다.",
+          "WGMMA는 워프 네 개가 함께 실행하는 행렬 명령이다.",
+          "TMEM은 행렬 연산의 누산값 등을 보관하는 칩 내부 전용 공간이다.",
+          "대상 GPU가 그 명령을 지원하는지 따로 확인한다.",
+          "독립적인 덧셈 64번이 자동으로 행렬 명령으로 바뀌지는 않는다.",
         ],
         requiredConcepts: ["cuda-parallel-workload-fit"],
         sectionId: "comparison",
       },
       {
         level: "advanced",
-        question: "길이 63·64·65의 정확성과 성능을 어떻게 검증합니까?",
+        question: "배열 길이가 63과 64, 65일 때 정확성과 성능은 어떻게 검증할까?",
         answerChecklist: [
-          "CPU 결과 비교",
-          "경계 검사",
-          "고정 GPU·driver·Toolkit",
-          "warmup",
-          "kernel과 전체 완료 별도",
+          "각 길이에서 CPU로 구한 기준값과 비교한다.",
+          "마지막 원소까지 처리하고 범위를 넘지 않는지 살핀다.",
+          "GPU와 드라이버, Toolkit, 컴파일 옵션을 고정해 기록한다.",
+          "시간을 재기 전에 예비 실행을 한다.",
+          "장치 이벤트로 커널을 재고 호스트에서 전체 완료까지의 시간도 따로 잰다.",
         ],
         requiredConcepts: ["cuda-measurement-release-gate"],
         sectionId: "limits",
@@ -133367,60 +133382,60 @@ export const ARTICLE_LEARNING: Readonly<
     ],
     papers: [
       {
-        title: "NVIDIA cuda-samples v13.0·3f1c509·49 –52 행",
+        title: "NVIDIA cuda-samples v13.0 · 3f1c509 · vectorAdd 49~52행",
         href: "https://github.com/NVIDIA/cuda-samples/blob/3f1c50965017932fc81e6d94a3fc9e04c105b312/Samples/0_Introduction/vectorAdd/vectorAdd.cu",
         problem:
-          "64개 배열의 실행과 메모리 요청을 공식 규칙 및 고정 소스로 대조합니다.",
-        contribution: "NVIDIA cuda-samples v13.0·3f1c509·49 –52 행",
+          "원소 64개를 처리할 때 스레드를 나누는 방법과 메모리 요청을 공식 규칙과 고정된 소스 코드에 비춰 확인한다.",
+        contribution: "vectorAdd의 49~52행에서 원소 번호를 구하는 식과 범위를 검사하는 조건을 확인한다.",
         assumptions:
-          "본문의 문서 버전과 source commit에 한정하며 사례 숫자는 학습 가정입니다.",
+          "본문은 명시한 문서 버전과 소스 커밋을 기준으로 삼았다. 계산에 넣은 수치는 동작을 설명하기 위한 가정이다.",
         evidenceScope:
-          "공식 원문에서 확인한 구조와 함수 표현. 실제 장치 성능 측정은 포함하지 않습니다.",
+          "공식 문서와 예제의 구조와 함수 표현을 확인했다. 장치에서 성능을 재지는 않았다.",
         notClaim:
-          "모든 제품·compiler·접근 패턴의 동일한 실행 시간을 보장하지 않습니다.",
+          "제품이나 컴파일러, 주소에 접근하는 순서가 달라지면 실행 시간도 달라질 수 있다.",
         sectionId: "source",
       },
       {
         title: "CUDA C++ Programming Guide13.0.2 ·SIMT architecture",
         href: "https://docs.nvidia.com/cuda/archive/13.0.2/cuda-c-programming-guide/index.html",
         problem:
-          "64개 배열의 실행과 메모리 요청을 공식 규칙 및 고정 소스로 대조합니다.",
-        contribution: "CUDA C++ Programming Guide13.0.2 ·SIMT architecture",
+          "원소 64개를 처리할 때 스레드를 나누는 방법과 메모리 요청을 공식 규칙과 고정된 소스 코드에 비춰 확인한다.",
+        contribution: "SIMT 구조 설명에서 워프의 크기가 스레드 32개이며 한 블록 안에서 스레드를 나눠 실행한다는 점을 확인한다.",
         assumptions:
-          "본문의 문서 버전과 source commit에 한정하며 사례 숫자는 학습 가정입니다.",
+          "본문은 명시한 문서 버전과 소스 커밋을 기준으로 삼았다. 계산에 넣은 수치는 동작을 설명하기 위한 가정이다.",
         evidenceScope:
-          "공식 원문에서 확인한 구조와 함수 표현. 실제 장치 성능 측정은 포함하지 않습니다.",
+          "공식 문서와 예제의 구조와 함수 표현을 확인했다. 장치에서 성능을 재지는 않았다.",
         notClaim:
-          "모든 제품·compiler·접근 패턴의 동일한 실행 시간을 보장하지 않습니다.",
+          "제품이나 컴파일러, 주소에 접근하는 순서가 달라지면 실행 시간도 달라질 수 있다.",
         sectionId: "comparison",
       },
       {
         title: "NVIDIA Blackwell Tuning Guide13.0.2",
         href: "https://docs.nvidia.com/cuda/archive/13.0.2/blackwell-tuning-guide/index.html",
         problem:
-          "64개 배열의 실행과 메모리 요청을 공식 규칙 및 고정 소스로 대조합니다.",
+          "원소 64개를 처리할 때 스레드를 나누는 방법과 메모리 요청을 공식 규칙과 고정된 소스 코드에 비춰 확인한다.",
         contribution:
-          "Data center Blackwell과 compute capability별 자원·지원 조건을 확인합니다.",
+          "데이터센터용 Blackwell의 자원과 연산 능력별 지원 조건을 확인한다.",
         assumptions:
-          "본문의 문서 버전과 source commit에 한정하며 사례 숫자는 학습 가정입니다.",
+          "본문은 명시한 문서 버전과 소스 커밋을 기준으로 삼았다. 계산에 넣은 수치는 동작을 설명하기 위한 가정이다.",
         evidenceScope:
-          "공식 원문에서 확인한 구조와 함수 표현. 실제 장치 성능 측정은 포함하지 않습니다.",
+          "공식 문서와 예제의 구조와 함수 표현을 확인했다. 장치에서 성능을 재지는 않았다.",
         notClaim:
-          "모든 제품·compiler·접근 패턴의 동일한 실행 시간을 보장하지 않습니다.",
+          "제품이나 컴파일러, 주소에 접근하는 순서가 달라지면 실행 시간도 달라질 수 있다.",
         sectionId: "comparison",
       },
       {
         title: "PTX ISA 9.0 · WGMMA·tcgen05",
         href: "https://docs.nvidia.com/cuda/archive/13.0.2/parallel-thread-execution/index.html",
         problem:
-          "행렬 연산 명령의 협력 범위와 저장 장치 및 지원 target을 구별합니다.",
+          "행렬 명령별로 함께 계산하는 범위와 저장 위치, 지원하는 GPU를 구분한다.",
         contribution:
-          "4 warps의 WGMMA 협력 범위, Tensor Memory의 칩 내부 저장 역할, tcgen05 명령별 Target ISA Notes를 대조합니다.",
+          "WGMMA에 워프 네 개가 참여한다는 점과 Tensor Memory의 칩 내부 저장 역할을 확인한다. tcgen05는 명령마다 Target ISA Notes를 대조한다.",
         assumptions:
-          "PTX ISA 9.0에 고정하며 개별 명령과 target을 따로 확인합니다.",
-        evidenceScope: "문서상 명령 의미와 지원 범위입니다.",
+          "PTX ISA 9.0을 기준으로 명령별로 지원 대상을 확인한다.",
+        evidenceScope: "문서에서 명령이 하는 일과 대상별 지원 범위를 확인했다.",
         notClaim:
-          "64개 scalar 덧셈이 자동으로 행렬 명령으로 바뀌거나 모든 Blackwell 제품에서 같은 명령이 지원된다고 주장하지 않습니다.",
+          "스칼라 덧셈 64번이 자동으로 행렬 명령으로 바뀌거나 모든 Blackwell 제품이 같은 명령을 지원한다고 볼 수 없다.",
         sectionId: "comparison",
       },
     ],
@@ -135758,78 +135773,147 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "gpu/cuda-perf-analysis": {
     entryLevel: true,
-    entryNote: "Profiler 이름을 안다고 가정하지 않습니다. End-to-end, launch submission, kernel elapsed를 먼저 분리한 뒤 Amdahl·achieved ledger·counter loop를 쌓습니다.",
-    coreIdea: "CUDA 성능 분석은 completion boundary를 고정하고 전체 비중·achieved work를 계산한 뒤, Nsight Systems 의 timeline 으로 어디가 비었는지를 좁히고 Nsight Compute 의 throughput 퍼센트·hit rate·stall counter 를 roofline 의 peak 와 서로의 상관으로 읽어 병목 가설 하나를 세우고, 변경 하나를 paired ablation 으로 채택하는 과정입니다.",
+    entryNote: "성능 분석 도구를 처음 써도 전체 시간과 실행 요청 시간, 커널 시간을 구분할 수 있다. 이어 암달의 법칙을 적용하고 실제 처리량과 하드웨어 지표로 원인을 좁힌다.",
+    coreIdea: "CUDA 성능을 비교할 때는 어디까지 기다릴지 정하고 전체 시간의 비중과 실제 처리량을 구한다. Nsight Systems로 시간축의 빈 곳을 찾고 Nsight Compute의 사용률과 적중률, 대기 지표를 루프라인의 상한과 함께 읽는다. 가능한 원인을 골라 한 가지만 바꾼 뒤 같은 조건에서 전후를 비교한다.",
     assumedKnowledge: [],
     introducedHere: [
-      { id: "compute-memory-bottleneck", role: "실행이 compute·memory traffic·launch·communication 중 어디에 제한되는지 분리합니다." },
-      { id: "cuda-kernel-timing-protocol", role: "Warm-up·event·sync·반복 분포와 end-to-end 경계를 고정합니다." },
-      { id: "cuda-achieved-throughput-ledger", role: "FLOP/s·GB/s·actual traffic을 동일 elapsed boundary에 기록합니다." },
-      { id: "cuda-bottleneck-hypothesis-loop", role: "Timeline→bound→counter→single change→verify 순서를 지킵니다." },
-      { id: "cuda-performance-ablation-gate", role: "Correctness와 workload slices의 latency·counter 이동으로 변경을 채택합니다." },
-      { id: "gpu-profiling-nsys-ncu-roles", role: "Timeline 으로 어디를 볼지 정하는 도구와 counter 로 이유를 보는 도구의 역할을 나누고 kernel timeline 의 간격을 읽습니다." },
-      { id: "nsight-throughput-percent-of-peak", role: "DRAM·L2·L1·shared·Tensor throughput 퍼센트의 분모가 roofline 의 theoretical peak 이며 100 에서 뺀 값이 utilization gap 임을 고정합니다." },
-      { id: "cache-hit-rate-l1-l2", role: "Sector 기준 hit rate 를 정의하고 L2 miss 가 DRAM throughput 을 만드는 관계로 counter 상관의 예를 듭니다." },
+      { id: "compute-memory-bottleneck", role: "연산과 메모리 전송, 실행 요청과 통신 중 어느 쪽이 속도를 제한하는지 살핀다." },
+      { id: "cuda-kernel-timing-protocol", role: "예비 실행과 이벤트, 동기화와 반복 횟수를 정하고 전체 구간의 시간 분포를 남긴다." },
+      { id: "cuda-achieved-throughput-ledger", role: "같은 구간에서 실제로 옮긴 양과 초당 유효 연산 횟수, 대역폭을 기록한다." },
+      { id: "cuda-bottleneck-hypothesis-loop", role: "시간축에서 구간을 찾고 상한을 구한다. 지표를 살펴 한 가지를 바꾼 뒤 다시 확인한다." },
+      { id: "cuda-performance-ablation-gate", role: "답이 맞는지 확인하고 입력별 지연 시간과 관련 지표의 변화로 채택 여부를 정한다." },
+      { id: "gpu-profiling-nsys-ncu-roles", role: "시간축으로 살펴볼 곳을 찾는 도구와 하드웨어 지표로 원인을 좁히는 도구를 구별하고 커널 사이의 간격을 읽는다." },
+      { id: "nsight-throughput-percent-of-peak", role: "DRAM과 L2, L1과 공유 메모리, 텐서 연산의 처리량 비율은 각각 이론상 지속 가능한 상한을 분모로 쓴다. 100%에서 각 비율을 뺀 값이 상한까지의 차이다." },
+      { id: "cache-hit-rate-l1-l2", role: "섹터 단위로 적중률을 구하고 L2에서 찾지 못한 양을 DRAM 처리량과 연결해 두 지표를 함께 읽는다." },
   ],
     conceptExplanations: [
-      { id: "compute-memory-bottleneck", sectionId: "overview", intuition: "느린 구간을 곱셈 수 하나로 단정하지 않고 실제로 기다리는 자원을 먼저 찾습니다.", workedExample: "Peak FLOPS가 높아도 HBM traffic이 같고 ready warp가 부족하면 elapsed가 거의 줄지 않을 수 있습니다.", boundary: "Spec sheet만으로 병목을 확정하지 않고 timeline·achieved ledger·counter로 가설을 검사합니다.", counterexample: "Peak의 20%라는 숫자 하나만으로 compute-bound나 memory-bound를 판정할 수 없습니다." },
-      { id: "cuda-kernel-timing-protocol", sectionId: "measurement-protocol", intuition: "배달 요청 접수와 배달 완료 시간이 다르듯 launch 반환과 GPU 완료를 구분합니다.", workedExample: "Warm-up 뒤 같은 stream의 start/stop event와 stop sync로 kernel 반복 median/p95를 구합니다.", boundary: "CPU wall time과 GPU event time은 포함 범위가 다르며 concurrent streams도 기록합니다.", counterexample: "Launch call만 CPU timer로 재면 enqueue overhead를 kernel time으로 오해합니다." },
-      { id: "cuda-achieved-throughput-ledger", sectionId: "throughput-ledger", intuition: "스펙 peak가 아니라 실제 일을 실제 시간으로 나눠 사용한 자원률을 봅니다.", workedExample: "Defined FLOPs F와 actual DRAM bytes Q를 같은 t로 나눠 achieved FLOP/s·GB/s를 만듭니다.", boundary: "Precision·sparsity·memory level·FLOP convention을 고정해야 비교할 수 있습니다.", counterexample: "FP8 sparse peak와 FP32 CUDA-core kernel을 직접 비교할 수 없습니다." },
-      { id: "cuda-bottleneck-hypothesis-loop", sectionId: "profiling", intuition: "진료처럼 큰 구간을 찾고 가능한 원인을 좁힌 뒤 검사 하나로 가설을 반증합니다.", workedExample: "Systems에서 hot kernel을 찾고 Compute에서 actual/requested traffic과 stalls를 본 뒤 layout만 바꿉니다.", boundary: "Counter 상관은 원인 증명이 아니며 profiler replay overhead를 기록합니다.", counterexample: "모든 counter를 먼저 모으면 작은 비핵심 kernel에 시간을 쓸 수 있습니다." },
-      { id: "cuda-performance-ablation-gate", sectionId: "release-gate", intuition: "후보가 빨라도 답이 달라지거나 다른 shape에서 느리면 배포 변경으로 채택하지 않습니다.", workedExample: "Reference와 candidate를 같은 receipt에서 parity, median/p95, achieved ledger와 예상 counter 방향으로 비교합니다.", boundary: "한 GPU·shape의 결과만 해당 fixture에 귀속하고 kernel-only와 end-to-end를 분리합니다.", counterexample: "Counter가 좋아졌지만 end-to-end p95가 늘거나 output tolerance가 깨지면 채택 근거가 아닙니다." },
+      { id: "compute-memory-bottleneck", sectionId: "overview", intuition: "곱셈 횟수만 세어서는 속도가 느린 이유를 찾기 어렵다. 어느 자원을 기다리는지 먼저 본다.", workedExample: "연산 상한이 높아져도 HBM 전송량이 같고 실행할 준비가 된 워프가 적으면 시간은 거의 줄지 않을 수 있다.", boundary: "사양표를 보고 짐작한 원인이 맞는지 시간축과 실제 처리량, 하드웨어 지표로 확인한다.", counterexample: "상한의 20%라는 수치만으로 연산과 메모리 중 무엇이 속도를 제한하는지 판정할 수 없다." },
+      { id: "cuda-kernel-timing-protocol", sectionId: "measurement-protocol", intuition: "배달 주문을 접수한 때와 배달을 마친 때가 다르듯 호출이 돌아온 때와 GPU가 일을 마친 때도 다르다.", workedExample: "예비 실행 뒤 같은 스트림에 시작과 종료 이벤트를 넣고 종료 이벤트를 기다린다. 커널을 반복 측정해 중앙값과 p95를 구한다.", boundary: "CPU 시계로 잰 시간과 GPU 이벤트 시간이 포함하는 범위는 다르다. 함께 실행한 스트림도 기록한다.", counterexample: "CPU 시계로 실행 요청만 재면 대기열에 넣는 시간을 커널 실행 시간으로 오해할 수 있다." },
+      { id: "cuda-achieved-throughput-ledger", sectionId: "throughput-ledger", intuition: "실제로 한 일을 걸린 시간으로 나누면 그 구간에서 자원을 얼마나 썼는지 알 수 있다.", workedExample: "정한 기준에 따라 센 연산 횟수 F와 실제 DRAM 전송량 Q를 같은 시간 t로 나눠 FLOP/s와 GB/s를 구한다.", boundary: "비교할 때는 정밀도와 희소성, 메모리 계층과 부동소수점 연산 횟수를 세는 기준을 맞춘다.", counterexample: "희소 행렬의 FP8 상한과 CUDA 코어로 실행한 FP32 커널을 직접 비교할 수 없다." },
+      { id: "cuda-bottleneck-hypothesis-loop", sectionId: "profiling", intuition: "진단할 때처럼 큰 구간을 찾고 원인을 좁힌 뒤 한 가지를 시험해 설명이 틀릴 수 있는지 살핀다.", workedExample: "Systems에서 가장 오래 걸린 커널을 고른다. Compute에서 요청량과 실제 전송량, 대기 이유를 살핀 뒤 데이터 배치만 바꿔 본다.", boundary: "지표의 상관관계만으로 원인을 입증할 수 없다. 분석 도구의 반복 실행으로 더 걸린 시간도 기록한다.", counterexample: "모든 지표부터 모으면 전체에 영향이 작은 커널을 분석하는 데 시간을 쓸 수 있다." },
+      { id: "cuda-performance-ablation-gate", sectionId: "release-gate", intuition: "더 빨라도 답이 달라지거나 다른 입력 모양에서 느려진다면 변경을 채택하지 않는다.", workedExample: "한 기록에서 기존 구현과 새 구현의 결과가 일치하는지 확인한다. 중앙값과 p95, 실제 처리량과 지표가 예상한 방향으로 움직였는지 비교한다.", boundary: "한 GPU와 입력 모양에서 얻은 결과는 그 조건에 한정한다. 커널만 잰 시간과 전체 시간을 구분한다.", counterexample: "지표가 좋아져도 전체 p95가 늘거나 출력이 허용 오차를 벗어나면 채택 근거가 부족하다." },
       {
         id: "gpu-profiling-nsys-ncu-roles",
         sectionId: "profiler-roles",
-        intuition: "병원에서 먼저 전신 촬영으로 어느 부위가 문제인지 찾고, 그 부위만 정밀 검사로 원인을 보는 것과 같습니다. 순서를 바꾸면 엉뚱한 부위를 정밀 검사하게 됩니다.",
-        workedExample: "3 μs 짜리 kernel 1000개 사이에 5 μs 씩 비어 있으면 timeline 에서 GPU 시간의 절반 이상이 kernel 밖에 있다는 것이 보이고, 이때 kernel 하나의 counter 를 아무리 봐도 전체는 빨라지지 않습니다.",
-        boundary: "Nsight Compute 는 replay 로 elapsed 를 바꾸므로 최종 시간은 profiler 없이 다시 재야 하고, timeline 의 상관은 kernel 안의 stall 원인을 증명하지 못합니다.",
+        intuition: "검사할 부위를 찾은 뒤 그 부위를 정밀 검사하듯 시스템 전체에서 구간을 고르고 해당 커널의 지표를 살핀다. 순서를 바꾸면 엉뚱한 곳을 살필 수 있다.",
+        workedExample: "3 μs가 걸리는 커널 1,000개 사이에 매번 5 μs씩 비어 있다면 시간축의 절반 이상이 커널 바깥이다. 커널 하나의 지표만 봐서는 이 대기를 줄일 수 없다.",
+        boundary: "Nsight Compute의 반복 실행이 경과 시간을 바꿀 수 있어 최종 시간은 분석 도구를 끄고 다시 잰다. 시간축의 연관성만으로 커널 내부의 대기 원인을 밝히기는 어렵다.",
       },
       {
         id: "nsight-throughput-percent-of-peak",
         sectionId: "throughput-vs-peak",
-        intuition: "도로마다 제한 속도가 다르듯 unit 마다 자기 peak 가 있고, profiler 의 퍼센트는 그 도로에서 제한 속도의 몇 % 로 달렸는지입니다. 100% 에 가까운 도로가 정체 구간입니다.",
-        workedExample: "설명용 peak 3 TB/s 에서 160 GB 를 0.06 s 동안 옮기면 achieved 는 2.67 TB/s, DRAM throughput 은 약 89% 입니다.",
-        boundary: "Active 분모와 elapsed 분모가 다르며, Speed Of Light 의 Memory 값은 sub-metric 의 최대값이라 breakdown 을 열어야 어느 unit 인지 알 수 있고, precision 이 다른 peak 로 나누면 안 됩니다.",
+        intuition: "도로마다 제한 속도가 다르듯 장치의 각 부분마다 상한이 다르다. 상한 대비 속도가 100%에 가까운 곳부터 병목인지 확인한다.",
+        workedExample: "상한이 3 TB/s일 때 160 GB를 0.06초에 옮기면 약 2.67 TB/s다. DRAM 처리량은 상한의 약 89%다.",
+        boundary: "active와 elapsed는 분모가 다르다. Speed Of Light의 Memory는 하위 지표 중 최댓값이므로 세부 내역을 확인한다. 정밀도가 다른 상한으로 나누지 않는다.",
       },
       {
         id: "cache-hit-rate-l1-l2",
         sectionId: "counter-correlation",
-        intuition: "동네 창고에 없는 물건만 본사 창고로 주문하듯, cache 에서 miss 한 요청만 다음 계층으로 내려가고 그 양이 다음 계층의 throughput 이 됩니다.",
-        workedExample: "Q_L2 200 GB 에 L2 hit 20% 면 DRAM byte 근사는 160 GB 이고, elapsed 0.06 s 와 peak 3 TB/s 로 나누면 DRAM throughput 약 89% 입니다. Hit 를 80% 로 올리고 Q_L2 가 같다고 가정하면 근사는 40 GB 가 됩니다.",
-        boundary: "Hit rate 는 sector 기준이라 uncoalesced 접근은 hit 가 높아도 throughput 을 채우며, L2 miss 가 모두 DRAM 요청이 된다는 식은 write-back 과 compression 을 무시한 근사입니다.",
+        intuition: "가까운 창고에 없는 물건만 멀리 주문한다고 하자. 캐시에서도 찾지 못한 섹터만 다음 계층에 요청한다고 보면 그 전송량으로 다음 계층의 처리량을 어림할 수 있다.",
+        workedExample: "L2 요청량이 200 GB이고 적중률이 20%라면 DRAM 전송량은 약 160 GB다. 0.06초와 3 TB/s로 나누면 약 89%다. 요청량이 같고 적중률이 80%가 되면 전송량은 약 40 GB다.",
+        boundary: "적중률은 섹터 단위다. 주소를 모으지 못하면 적중률이 높아도 처리량이 상한에 닿는다. L2에서 찾지 못한 양이 모두 DRAM으로 간다는 계산에는 쓰기 되돌림과 압축이 빠져 있다.",
       },
   ],
     conceptStages: [
-      { label: "00 바닥", relation: "Compute·memory bottleneck을 정의하고 Host lifecycle·Roofline 정본을 재사용하며 두 profiler 의 역할을 나눕니다.", concepts: ["compute-memory-bottleneck", "cuda-host-device-kernel-lifecycle", "gpu-roofline-peak-achieved", "gpu-profiling-nsys-ncu-roles"] },
-      { label: "01 Time", relation: "비동기 timing 경계를 고정합니다.", concepts: ["cuda-kernel-timing-protocol"] },
-      { label: "02 Diagnose", relation: "Achieved ledger 를 unit 별 peak 로 나눈 throughput 퍼센트와 hit rate 의 상관으로 가설-driven profiler loop 를 수행합니다.", concepts: ["cuda-achieved-throughput-ledger", "nsight-throughput-percent-of-peak", "cache-hit-rate-l1-l2", "cuda-bottleneck-hypothesis-loop"] },
-      { label: "03 Gate", relation: "Ablation 결과를 채택 조건으로 묶습니다.", concepts: ["cuda-performance-ablation-gate"] },
+      { label: "00 바닥", relation: "호스트가 일을 맡기는 과정과 루프라인을 바탕으로 연산과 메모리의 병목을 구별하고 두 도구의 역할을 나눈다.", concepts: ["compute-memory-bottleneck", "cuda-host-device-kernel-lifecycle", "gpu-roofline-peak-achieved", "gpu-profiling-nsys-ncu-roles"] },
+      { label: "01 시간 측정", relation: "비동기 실행에서 시간을 재기 시작할 때와 완료를 확인할 때를 정한다.", concepts: ["cuda-kernel-timing-protocol"] },
+      { label: "02 병목 진단", relation: "각 부분이 낸 처리량을 해당 상한으로 나눠 백분율을 구한다. 적중률과 함께 보고 원인을 좁혀 변경을 시험한다.", concepts: ["cuda-achieved-throughput-ledger", "nsight-throughput-percent-of-peak", "cache-hit-rate-l1-l2", "cuda-bottleneck-hypothesis-loop"] },
+      { label: "03 변경 검증", relation: "한 조건을 바꿔 얻은 결과로 변경을 채택할 기준을 세운다.", concepts: ["cuda-performance-ablation-gate"] },
     ],
     exercises: [
-      { level: "basic", question: "CPU wall timer와 CUDA event timer의 경계를 구분하세요.", answerChecklist: ["async launch", "CPU completion sync", "same-stream events", "kernel-only", "end-to-end"], requiredConcepts: ["cuda-kernel-timing-protocol"], sectionId: "measurement-protocol" },
-      { level: "basic", question: "Warm-up과 measured 반복을 분리하는 이유를 쓰세요.", answerChecklist: ["context/module load", "allocator/cache", "separate warm-up", "same input/shape", "median/p95"], requiredConcepts: ["cuda-kernel-timing-protocol"], sectionId: "measurement-protocol" },
-      { level: "basic", question: "100ms 중 60ms kernel이 2배 빨라질 때 Amdahl 전체 speedup을 계산하세요.", answerChecklist: ["p=0.6", "1-p=0.4", "p/r=0.3", "70ms new time", "about 1.43x", "same workload"], requiredConcepts: ["cuda-achieved-throughput-ledger"], sectionId: "throughput-ledger" },
-      { level: "basic", question: "F, Q와 t로 achieved FLOP/s·GB/s를 같은 경계에서 설계하세요.", answerChecklist: ["F/t", "Q/t", "same elapsed", "FLOP convention", "memory level", "peak separate"], requiredConcepts: ["cuda-achieved-throughput-ledger"], sectionId: "throughput-ledger" },
-      { level: "basic", question: "Nsight Systems 와 Nsight Compute 가 각각 무엇을 보고 무엇을 보지 못하는지, 그리고 왜 Systems 를 먼저 쓰는지 쓰세요.", answerChecklist: ["timeline·API trace·workload trace", "kernel 사이 빈 구간", "kernel counter·replay", "stall 원인은 Compute 만", "전체 비중은 Systems 만"], requiredConcepts: ["gpu-profiling-nsys-ncu-roles", "cuda-bottleneck-hypothesis-loop"], sectionId: "profiler-roles" },
-      { level: "basic", question: "DRAM throughput 30% 라는 profiler 숫자의 분자·분모와 utilization gap 을 쓰고, active 분모와 elapsed 분모의 차이를 설명하세요.", answerChecklist: ["achieved / theoretical peak", "peak 는 roofline 지붕", "gap 70%", "active 는 unit 이 일한 clock", "elapsed 는 kernel 전체"], requiredConcepts: ["nsight-throughput-percent-of-peak"], sectionId: "throughput-vs-peak" },
-      { level: "advanced", question: "Peak 1 TB/s인데 achieved 400 GB/s인 kernel에서 아직 확정할 수 없는 원인을 세 개 제시하세요.", answerChecklist: ["coalescing/transactions", "latency", "eligible warps", "dependency/barrier", "counter needed", "not peak percent alone"], requiredConcepts: ["cuda-achieved-throughput-ledger", "nsight-throughput-percent-of-peak", "cuda-bottleneck-hypothesis-loop"], sectionId: "profiling" },
-      { level: "advanced", question: "Q_L2=200GB, hit=20%, elapsed=60ms, DRAM peak=3TB/s에서 DRAM byte 근사와 throughput을 계산하고, hit가 80%인 후보의 다음 검증을 설계하세요.", answerChecklist: ["miss fraction 0.8", "160GB", "2.67TB/s", "about 89%", "candidate approximation 40GB", "measure actual bytes and elapsed", "correlation is not proof"], requiredConcepts: ["cache-hit-rate-l1-l2", "nsight-throughput-percent-of-peak", "cuda-bottleneck-hypothesis-loop"], sectionId: "counter-correlation" },
-      { level: "advanced", question: "Kernel-only는 빨라졌지만 end-to-end p95가 느려진 후보의 채택 판단을 쓰세요.", answerChecklist: ["boundary mismatch", "copy/sync/queue", "correctness first", "end-to-end governs", "slice evidence", "rollback"], requiredConcepts: ["cuda-kernel-timing-protocol", "cuda-performance-ablation-gate"], sectionId: "release-gate" },
-      { level: "advanced", question: "재현 가능한 CUDA performance release receipt를 작성하세요.", answerChecklist: ["GPU/software/clock", "workload/dtype", "warm-up/repeats", "parity/tolerance", "kernel and end-to-end", "achieved ledger", "expected counters", "rollback"], requiredConcepts: ["cuda-kernel-timing-protocol", "cuda-achieved-throughput-ledger", "cuda-bottleneck-hypothesis-loop", "cuda-performance-ablation-gate"], sectionId: "release-gate" },
+      { level: "basic", question: "CPU의 시계와 CUDA 이벤트는 각각 어느 구간의 시간을 잴까?", answerChecklist: [
+          "비동기 호출은 계산이 끝나기 전에 돌아올 수 있다.",
+          "CPU 시계로 전체 시간을 재려면 결과를 쓸 수 있도록 완료를 기다린 뒤 시계를 멈춘다.",
+          "GPU 이벤트는 같은 스트림에서 시작과 끝을 표시한다.",
+          "이벤트로 커널만 둘러싸면 커널의 경과 시간을 잰다.",
+          "입력 준비와 복사까지 포함한 전체 시간은 따로 잰다.",
+        ], requiredConcepts: ["cuda-kernel-timing-protocol"], sectionId: "measurement-protocol" },
+      { level: "basic", question: "예비 실행과 실제로 시간을 재는 반복을 왜 분리해야 할까?", answerChecklist: [
+          "첫 실행에는 실행 환경 생성과 모듈 로드가 들어갈 수 있다.",
+          "메모리 할당기와 캐시도 아직 준비되지 않았을 수 있다.",
+          "예비 실행을 측정 반복에서 뺀다.",
+          "같은 입력과 모양을 사용한다.",
+          "중앙값과 p95를 남긴다.",
+        ], requiredConcepts: ["cuda-kernel-timing-protocol"], sectionId: "measurement-protocol" },
+      { level: "basic", question: "요청 100 ms 중 60 ms를 차지한 커널만 2배 빨라지면 전체 속도는 몇 배가 될까?", answerChecklist: [
+          "전체 100 ms 중 60 ms이므로 p = 0.6이다.",
+          "그대로 남는 비율은 1 − p = 0.4다.",
+          "바뀐 구간의 비율은 p ÷ r = 0.3이다.",
+          "새 시간은 100 × (0.4 + 0.3) = 70 ms다.",
+          "속도는 100 ÷ 70으로 약 1.43배가 된다.",
+          "같은 작업량에서 나머지 구간의 시간과 겹침이 같다고 가정한다.",
+        ], requiredConcepts: ["cuda-achieved-throughput-ledger"], sectionId: "throughput-ledger" },
+      { level: "basic", question: "F와 Q, t로 같은 구간의 연산 속도(FLOP/s)와 대역폭(GB/s)을 어떻게 구할까?", answerChecklist: [
+          "유효 연산 횟수 F를 t초로 나누면 초당 연산 횟수다.",
+          "실제 전송량 Q를 t초로 나눈 뒤 GB/s로 단위를 맞춘다.",
+          "두 계산에 같은 구간의 경과 시간을 쓴다.",
+          "부동소수점 연산을 세는 기준을 명시한다.",
+          "전송량을 잰 메모리 계층을 밝힌다.",
+          "이론상 상한과 관측한 속도를 구분한다.",
+        ], requiredConcepts: ["cuda-achieved-throughput-ledger"], sectionId: "throughput-ledger" },
+      { level: "basic", question: "Nsight Systems와 Nsight Compute로 각각 무엇을 알 수 있고 무엇을 놓치기 쉬울까? Systems부터 쓰는 이유는 무엇일까?", answerChecklist: [
+          "Systems는 같은 시간축에 API 호출과 GPU 작업을 놓는다.",
+          "커널 사이에 빈 구간이 있는지 먼저 본다.",
+          "Compute는 고른 커널을 반복 실행하며 하드웨어 지표를 모은다.",
+          "두 도구 중 커널 안의 대기 이유를 좁힐 때는 Compute를 쓴다.",
+          "요청 전체에서 커널의 비중을 보려면 Systems로 먼저 구간을 고른다.",
+        ], requiredConcepts: ["gpu-profiling-nsys-ncu-roles", "cuda-bottleneck-hypothesis-loop"], sectionId: "profiler-roles" },
+      { level: "basic", question: "DRAM 처리량이 30%일 때 분자와 분모는 무엇이며 상한과의 차이는 얼마일까? active와 elapsed는 어떤 시간을 분모에 넣을까?", answerChecklist: [
+          "같은 조건에서 낸 속도를 지속 가능한 최대 속도로 나눈 비율이 30%다.",
+          "루프라인의 메모리 상한도 이 최대 대역폭으로 계산한다.",
+          "100%에서 30%를 뺀 차이는 70%포인트다.",
+          "active는 해당 부분이 일한 사이클만 센다.",
+          "elapsed는 커널 전체 사이클을 센다.",
+        ], requiredConcepts: ["nsight-throughput-percent-of-peak"], sectionId: "throughput-vs-peak" },
+      { level: "advanced", question: "상한은 1 TB/s이고 실제 속도는 400 GB/s라면 아직 단정하기 어려운 원인 세 가지는 무엇일까?", answerChecklist: [
+          "주소를 모으지 못해 전송 요청이 늘었을 수 있다.",
+          "메모리 응답에 오래 걸렸을 수 있다.",
+          "실행할 준비가 된 워프가 부족했을 수 있다.",
+          "의존 관계나 장벽 때문에 기다렸을 수 있다.",
+          "실행 지표를 더 살피고 한 조건을 바꿔 확인한다.",
+          "400 GB/s가 1 TB/s의 40%라는 사실만으로 원인을 고를 수 없다.",
+        ], requiredConcepts: ["cuda-achieved-throughput-ledger", "nsight-throughput-percent-of-peak", "cuda-bottleneck-hypothesis-loop"], sectionId: "profiling" },
+      { level: "advanced", question: "L2 요청량이 200 GB, 적중률이 20%, 시간이 60 ms이고 DRAM 최대 대역폭이 3 TB/s라면 DRAM 전송량과 처리량 비율은 얼마일까? 적중률이 80%인 후보는 무엇을 더 확인할까?", answerChecklist: [
+          "L2에서 찾지 못한 비율은 1 − 0.2 = 0.8이다.",
+          "모두 DRAM으로 간다고 보면 200 × 0.8 = 160 GB다.",
+          "160 GB를 0.06초로 나누면 약 2.67 TB/s다.",
+          "이를 3 TB/s로 나누면 약 89%다.",
+          "요청량은 그대로이고 적중률이 80%면 약 40 GB다.",
+          "실제 바이트 수와 경과 시간을 다시 잰다.",
+          "두 지표가 함께 바뀌어도 원인을 입증한 것은 아니다.",
+        ], requiredConcepts: ["cache-hit-rate-l1-l2", "nsight-throughput-percent-of-peak", "cuda-bottleneck-hypothesis-loop"], sectionId: "counter-correlation" },
+      { level: "advanced", question: "커널만 빨라지고 전체 시간의 p95가 늘어난 변경은 어떤 근거로 채택 여부를 판단할까?", answerChecklist: [
+          "두 측정이 포함한 구간부터 대조한다.",
+          "복사와 동기화, 대기열에서 더 오래 걸렸는지 본다.",
+          "결과가 기준값과 허용 오차 안에서 일치해야 한다.",
+          "전체 p95가 늘었다면 커널이 빨라진 것만으로 채택할 수 없다.",
+          "대표 입력별로 변화를 확인한다.",
+          "조건별로 이전 구현으로 돌아갈 기준을 둔다.",
+        ], requiredConcepts: ["cuda-kernel-timing-protocol", "cuda-performance-ablation-gate"], sectionId: "release-gate" },
+      { level: "advanced", question: "다른 사람이 CUDA 성능 비교를 재현할 수 있으려면 무엇을 기록해야 할까?", answerChecklist: [
+          "GPU와 소프트웨어 버전, 클록과 전력 모드를 기록한다.",
+          "작업과 입력 모양, 자료형을 적는다.",
+          "예비 실행과 측정 반복 횟수를 남긴다.",
+          "기준값과 결과의 일치 여부, 허용 오차를 남긴다.",
+          "커널 시간과 전체 시간의 중앙값과 p95를 기록한다.",
+          "관측한 연산 속도와 대역폭을 기록한다.",
+          "예상한 지표 변화와 관측 결과를 대조한다.",
+          "조건별로 이전 구현으로 돌아갈 기준을 둔다.",
+        ], requiredConcepts: ["cuda-kernel-timing-protocol", "cuda-achieved-throughput-ledger", "cuda-bottleneck-hypothesis-loop", "cuda-performance-ablation-gate"], sectionId: "release-gate" },
     ],
     papers: [
-      { title:"NVIDIA CUDA C++ Best Practices Guide 13.4", href:"https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html", problem:"CUDA timing·bandwidth·scaling", contribution:"APOD와 공식 measurement guidance", assumptions:"Toolkit 13.4와 동일 target", evidenceScope:"CUDA 13.4 application profiling·timing·bandwidth·scaling의 공식 guidance 범위", notClaim:"예제 metric과 speedup이 다른 GPU·workload에서 재현된다는 보편 법칙은 아님", sectionId:"paper-cuda-performance-guide" },
-      { title:"NVIDIA Nsight Compute 2026.3.1 User Guide", href:"https://docs.nvidia.com/nsight-compute/NsightCompute/index.html", problem:"개별 CUDA kernel·range의 launch·memory·scheduler hardware metric을 수집하고 해석하는 문제", contribution:"Section·replay·comparison workflow", assumptions:"Nsight Compute 2026.3.1과 지원 GPU·driver·available metric을 고정", evidenceScope:"Profiler release semantics", notClaim:"Counter 하나의 인과 증명 아님", sectionId:"paper-nsight-compute" },
-      { title:"NVIDIA Nsight Systems 2026.5.1 User Guide", href:"https://docs.nvidia.com/nsight-systems/UserGuide/index.html", problem:"Application critical path", contribution:"CPU/GPU timeline correlation과 CUDA API·workload trace", assumptions:"2026.5.1 capture config", evidenceScope:"Trace tool semantics", notClaim:"Kernel stall 원인 증명 아님", sectionId:"paper-nsight-systems" },
-      { title:"NVIDIA Nsight Compute 2026.3 Compute Triage Guide", href:"https://docs.nvidia.com/nsight-compute/ComputeTriage/index.html", problem:"많은 metric에서 재현 가능한 top-down 진단 순서를 고르는 문제", contribution:"Metric 신뢰성→포화→latency/throughput→pipeline·memory mechanism→source line decision tree", assumptions:"대표 workload·optimized build·고정 capture 조건", evidenceScope:"2026.3 공식 triage workflow와 실무 threshold", notClaim:"60%·80% threshold가 모든 GPU·algorithm의 물리 법칙이라는 뜻은 아님", sectionId:"paper-nsight-compute-triage" },
+      { title:"NVIDIA CUDA C++ Best Practices Guide 13.4", href:"https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html", problem:"CUDA에서 시간과 대역폭, 작업 규모에 따른 성능을 어떻게 측정하는지 살핀다.", contribution:"평가와 병렬화, 최적화와 배포(APOD) 단계와 공식 측정 방법을 안내한다.", assumptions:"Toolkit 13.4에서 대상 장치와 작업, 정밀도와 측정 구간을 일치시킨다.", evidenceScope:"CUDA 13.4에서 응용 프로그램의 성능과 시간, 대역폭과 규모에 따른 변화를 살피는 공식 지침이다.", notClaim:"다른 GPU와 작업에서도 예제의 지표와 같은 속도 향상을 얻는다고 보장할 수 없다.", sectionId:"paper-cuda-performance-guide" },
+      { title:"NVIDIA Nsight Compute 2026.3.1 User Guide", href:"https://docs.nvidia.com/nsight-compute/NsightCompute/index.html", problem:"CUDA 커널이나 선택한 구간의 실행 요청과 메모리, 스케줄러에 관한 하드웨어 지표를 수집하고 해석한다.", contribution:"지표 묶음을 선택하고 같은 구간을 반복 실행해 결과를 비교하는 절차를 제공한다.", assumptions:"Nsight Compute 2026.3.1을 기준으로 지원하는 GPU와 드라이버, 수집할 수 있는 지표를 확인해 고정한다.", evidenceScope:"이 버전의 분석 도구가 지표를 수집하고 해석하는 방식을 다룬다.", notClaim:"지표 하나만으로 인과 관계를 입증할 수는 없다.", sectionId:"paper-nsight-compute" },
+      { title:"NVIDIA Nsight Systems 2026.5.1 User Guide", href:"https://docs.nvidia.com/nsight-systems/UserGuide/index.html", problem:"프로그램에서 전체 완료 시점을 결정하는 경로를 찾는다.", contribution:"CPU와 GPU의 시간축에 CUDA API 기록과 장치 작업 기록을 맞춰 본다.", assumptions:"Nsight Systems 2026.5.1에서 기록 수집 옵션과 기간을 고정한다.", evidenceScope:"이 버전에서 시간축에 실행 기록을 수집하고 해석하는 방법을 확인한다.", notClaim:"커널이 내부에서 기다리는 원인을 시간축만으로 입증할 수 없다.", sectionId:"paper-nsight-systems" },
+      { title:"NVIDIA Nsight Compute 2026.3 Compute Triage Guide", href:"https://docs.nvidia.com/nsight-compute/ComputeTriage/index.html", problem:"많은 지표 중 어디서 시작해 어떤 순서로 진단해야 결과를 재현할 수 있을지 판단한다.", contribution:"지표 신뢰성과 장치가 충분히 바쁜지 확인한다. 지연 시간과 처리량을 구별하고 주요 연산 경로나 메모리 동작을 찾아 코드 위치를 좁힌다.", assumptions:"대표 작업과 최적화한 빌드를 쓰고 기록 수집 조건을 고정한다.", evidenceScope:"2026.3의 공식 진단 절차와 실무에서 참고하는 기준값을 다룬다.", notClaim:"60%와 80%의 기준값이 모든 GPU와 알고리즘에 똑같이 들어맞지는 않는다.", sectionId:"paper-nsight-compute-triage" },
       {
         title: "NVIDIA Nsight Compute Profiling Guide · GPU Speed Of Light, Memory Workload Analysis, Metrics Reference",
         href: "https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html",
-        problem: "Kernel 이 어느 unit 의 peak 에 얼마나 가까운지를 한눈에 보고 세부 unit 과 cache 계층으로 내려가야 합니다.",
-        contribution: "Throughput 을 achieved / peak sustained rate 의 백분율로 정의하고 active·elapsed 두 분모, Speed Of Light 의 sub-metric 최대값, sector 기준 hit rate 를 제공합니다.",
-        assumptions: "Nsight Compute 가 지원하는 GPU·driver 에서 replay 로 수집한 metric 의 정의이며 hit rate 는 tag hit rate 와 다릅니다.",
-        evidenceScope: "Profiling Guide 의 metric semantics 이며 특정 kernel 의 측정치가 아닙니다.",
-        notClaim: "어느 unit 이 90% 라는 사실만으로 그 unit 을 줄이면 elapsed 가 준다고 단정할 수 없습니다.",
+        problem: "커널이 어느 부분의 상한에 가까운지 살핀 뒤 세부 항목과 캐시 계층을 확인한다.",
+        contribution: "처리량은 관측값을 지속 가능한 상한으로 나눈 백분율이다. active와 elapsed의 분모 차이, Speed Of Light의 하위 지표 최댓값과 섹터 단위의 적중률을 설명한다.",
+        assumptions: "Nsight Compute가 지원하는 GPU와 드라이버에서 반복 실행으로 지표를 모은다. 섹터 적중률은 태그 적중률과 구분한다.",
+        evidenceScope: "Profiling Guide가 정의한 지표의 의미를 확인한다. 특정 커널의 측정값은 별도로 얻어야 한다.",
+        notClaim: "한 부분의 사용률이 90%여도 그 부분의 일을 줄이면 전체 시간이 줄어든다고 단정할 수 없다.",
         sectionId: "paper-nsight-compute-profiling-guide",
       },
   ],
@@ -233801,31 +233885,31 @@ export const ARTICLE_LEARNING: Readonly<
   "gpu/amd-gpu-execution-and-hip": {
     entryLevel: false,
     entryNote:
-      "64개 원소를 더하는 같은 사례로 입력 512B와 출력 256B를 추적합니다. 본문의 시간과 처리량 상한은 가정한 계산이며 실제 측정값과 구분합니다.",
+      "원소 64개를 더하는 예에서 입력 512바이트와 출력 256바이트를 따라간다. 시간과 처리량의 상한을 계산할 때 쓴 가정은 실제 측정값과 구별한다.",
     coreIdea:
-      "이 글은 두 배열의 64개 원소를 더하는 요청을 AMD 장치 안으로 보냅니다. 작업 수는 유지하면서 실행 묶음과 명령, 저장 공간의 차이를 따라갑니다. 공식 구현 두 개를 비교하되 특정 제품의 성능 순위를 만들지는 않습니다.",
+      "두 배열의 같은 번호끼리 더하는 작업 64개를 AMD GPU로 옮긴다. 두 회사가 공개한 구현에서 같은 답을 확인하고 실행 묶음과 명령, 저장 공간을 비교한다. 특정 제품의 성능 순위를 매기지는 않는다.",
     assumedKnowledge: [
       {
         id: "cuda-host-device-kernel-lifecycle",
-        role: "입력 전송·launch·완료·결과 회수의 순서를 같은 64개 사례로 사용합니다.",
+        role: "입력을 옮기고 커널을 호출한 뒤 완료를 확인하고 결과를 가져오는 과정을 같은 64개 덧셈으로 살핀다.",
       },
     ],
     introducedHere: [
       {
         id: "amd-wavefront-execution",
-        role: "AMD wavefront·CU execution",
+        role: "한 CU에서 웨이브프런트가 실행되는 방식을 설명한다.",
       },
       {
         id: "amd-register-lds-residency",
-        role: "AMD registers·LDS resource bound",
+        role: "레지스터와 LDS의 사용량이 동시 실행에 미치는 영향을 살핀다.",
       },
       {
         id: "hip-source-portability",
-        role: "HIP source portability",
+        role: "CUDA 코드를 HIP으로 옮기고 결과를 검증한다.",
       },
       {
         id: "amd-matrix-instruction-family",
-        role: "AMD MFMA·WMMA instruction families",
+        role: "행렬 계산에서 MFMA와 WMMA의 역할을 구별한다.",
       },
     ],
     conceptExplanations: [
@@ -233833,134 +233917,137 @@ export const ARTICLE_LEARNING: Readonly<
         id: "amd-wavefront-execution",
         sectionId: "names",
         intuition:
-          "명령을 함께 진행하는 작업 묶음을 AMD에서는 wavefront라고 부릅니다. CDNA 계열의 계산에서는 64개가 기본 단위입니다. ROCm 7.0의 HIP 지원 RDNA 실행은 32개 단위로 읽습니다. RDNA ISA의 wave 64 능력과 HIP runtime이 지원하는 실행 모드는 같은 명제가 아닙니다. Lane은 이 묶음 안의 작업 위치입니다.",
+          "AMD에서는 같은 명령을 실행하는 작업 묶음을 웨이브프런트라고 하고 묶음 안의 자리를 레인이라고 한다. CDNA는 64개가 기본 단위다. ROCm 7.0의 HIP이 지원하는 RDNA에서는 32개로 묶는다. RDNA 명령어 규격이 wave64를 표현할 수 있어도 HIP 런타임의 지원 범위는 별도로 확인한다.",
         workedExample:
-          "MI350X·MI355X의 CDNA4를 대상으로 64 threads block 1개를 제출한다고 놓습니다. 이 block은 64개 lane으로 이루어진 wavefront 1개를 이룹니다. 37번 lane은 입력 A와 B의 148바이트 위치를 읽습니다. 각 lane의 load 결과는 VGPR에 놓이고 벡터 덧셈 뒤 결과를 씁니다. 공통 주소의 일부나 동일한 제어 값에는 스칼라 경로를 사용할 수 있지만 실제 배정은 compiler 결과로 확인합니다.",
+          "CDNA4를 쓰는 MI350X와 MI355X에서 스레드 64개짜리 블록 하나를 실행하면 레인 64개가 웨이브프런트 하나를 이룬다. 37번 레인은 A와 B 각각의 시작점에서 148바이트 떨어진 값을 읽는다. 그 값을 VGPR에 두고 벡터 덧셈을 한 뒤 결과를 쓴다. 공통 주소의 일부나 같은 제어 값에 스칼라 경로를 썼는지는 컴파일러가 만든 명령을 확인한다.",
         boundary:
-          "한 명령에 참여하는 논리적 작업 수를 실행 묶음의 폭이라고 합니다. 실제 명령 처리량·메모리 대기·분기 경로·동시 상주 자원이 실행 시간을 정합니다. 64개로 묶인다고 32개보다 2 배 빠르거나 느리다고 단정할 수 없습니다.",
+          "묶음의 폭은 한 명령에 참여하는 논리적 작업 수다. 32에서 64로 바뀌어도 속도가 두 배로 달라진다고 단정할 수 없다. 실제로는 명령 처리량과 메모리 대기, 분기 경로, 동시에 쓸 수 있는 자원이 실행 시간에 영향을 준다.",
       },
       {
         id: "amd-register-lds-residency",
         sectionId: "mechanism",
         intuition:
-          "CDNA4에서는 CU의 L1 뒤에 XCD별 L2가 있습니다. 그다음 메모리 쪽 Infinity Cache와 제어기를 지나 HBM으로 갑니다. Cache에서 찾으면 다음 단계의 읽기를 줄입니다. NVIDIA의 32바이트 sector 계산을 AMD의 실제 전송 규칙이라고 옮겨 적지 않습니다. 64개 유효 읽기 256바이트와 특정 계층의 거래량은 다른 수치입니다.",
+          "CDNA4에서는 CU의 L1과 연산 칩(XCD)별 L2, 인피니티 캐시와 제어기를 거쳐 HBM에 닿는다. 캐시에서 값을 찾으면 다음 계층에서 덜 읽는다. 레지스터와 공유 공간인 LDS는 쓰는 범위와 용량을 따로 확인한다.",
         workedExample:
-          "CDNA4에서는 CU의 L1 뒤에 XCD별 L2가 있습니다. 그다음 메모리 쪽 Infinity Cache와 제어기를 지나 HBM으로 갑니다. Cache에서 찾으면 다음 단계의 읽기를 줄입니다. NVIDIA의 32바이트 sector 계산을 AMD의 실제 전송 규칙이라고 옮겨 적지 않습니다. 64개 유효 읽기 256바이트와 특정 계층의 거래량은 다른 수치입니다.",
+          "CDNA4에서 원소 64개를 한 번씩 읽으면 배열 하나의 유효 데이터가 256바이트다. L1과 L2, 인피니티 캐시에서 값을 찾는지에 따라 HBM까지 오가는 양은 달라진다. NVIDIA의 32바이트 섹터 계산을 AMD의 실제 전송 규칙으로 쓰지 않는다.",
         boundary:
-          "같은 GPU라도 compute·memory partition 설정과 대상 compiler 옵션을 확인합니다. 설정이 달라지면 보이는 자원과 주소 접근 경로도 달라질 수 있습니다. GPU 정확한 SKU, gfx target, ROCm·driver 버전, dtype, 배열 크기와 device 완료 기준을 기록하고 비교합니다.",
+          "연산과 메모리 구역 설정, 컴파일러 옵션에 따라 쓸 수 있는 자원과 접근 경로가 다를 수 있다. GPU 모델(SKU)과 gfx 대상, ROCm과 드라이버 버전, 자료형과 배열 크기, 장치의 실행 완료를 판정한 기준을 함께 기록한다.",
       },
       {
         id: "hip-source-portability",
         sectionId: "comparison",
         intuition:
-          "행렬 연산에서는 CDNA의 MFMA와 RDNA3 이후의 WMMA 명령군을 구별합니다. rocWMMA는 두 계열을 지원할 수 있는 상위 라이브러리입니다. Dtype·shape·target에 따라 실제 명령은 달라집니다. 이번 64개 덧셈은 행렬곱이 아닙니다. MFMA를 넣을 이유가 없습니다.",
+          "HIP으로 옮길 때는 함수의 역할과 장치가 실제로 쓰는 명령을 구별한다. 행렬 연산을 예로 들면 상위 라이브러리 rocWMMA가 CDNA의 MFMA와 RDNA3 이후의 WMMA를 다룬다. 데이터 형식과 행렬 크기, 대상에 따라 실제 명령은 달라진다. 독립적인 덧셈 64번에는 MFMA가 필요하지 않다.",
         workedExample:
-          "CUDA의 64×0 +37과 HIP의 0×64 +37은 같은 37번을 가리킵니다. 32 lane 참여 mask는 CDNA 64 lane의 상위 절반을 표현하지 못하므로 API 변환 뒤 별도 검사가 필요합니다.",
+          "CUDA의 64 × 0 + 37과 HIP의 0 × 64 + 37이 가리키는 원소는 모두 37번이다. 32비트 참여 마스크에는 CDNA의 32~63번 레인을 표시할 수 없으므로 API를 바꾼 뒤 변수의 폭도 확인한다.",
         boundary:
-          "이번 환경에서는 AMD 장치 실행이나 HIP compile을 수행하지 않았습니다. 원문 보존과 주소·바이트 계산만 검증했습니다. 실제 이식은 경계 입력에서도 답이 맞고 동기화 오류가 없어야 끝납니다. 전체 완료 시간과 counter도 같은 조건에서 확인합니다.",
+          "이번에는 HIP 코드를 컴파일하거나 AMD 장치에서 실행하지 않았다. 원본 코드와 원소의 위치, 바이트 수만 검증했다. 실제 이식에서는 경계의 답과 동기화 여부를 검사하고 전체 완료 시간과 성능 지표를 같은 조건에서 측정해야 한다.",
       },
       {
         id: "amd-matrix-instruction-family",
         sectionId: "comparison",
         intuition:
-          "문서 기준은 ROCm 7.0.0의 HIP 문법·실행 모델과 CDNA4 ISA입니다. 제품 내부 구성은 2025-10-01 개정 백서에 고정했습니다. CDNA5 같은 후속 발표를 이 글의 실제 검증 target으로 섞지 않습니다. 설치할 때는 선택한 ROCm 릴리스의 GPU·OS 지원 표를 따로 확인합니다.",
+          "ROCm 7.0.0의 HIP 문법과 실행 모델, CDNA4 ISA를 따른다. 내부 구성은 2025년 10월 1일 개정 백서에 맞췄다. CDNA5 같은 후속 발표는 검증 대상에서 뺐다. 설치할 때는 해당 ROCm 릴리스의 GPU와 운영체제 지원표를 별도로 확인한다.",
         workedExample:
-          "64개 독립 덧셈은 행렬곱이 아니어서 MFMA로 바꾸는 문제가 아닙니다. CDNA MFMA·RDNA WMMA 명령과 상위 rocWMMA API를 분리하고 dtype·shape·target을 확인합니다.",
+          "독립적인 덧셈 64번에는 행렬곱 명령인 MFMA가 필요 없다. 행렬 계산에서는 CDNA의 MFMA, RDNA의 WMMA와 상위 라이브러리 rocWMMA를 구별하고 데이터 형식, 행렬 크기와 대상을 확인한다.",
         boundary:
-          "이번 환경에서는 AMD 장치 실행이나 HIP compile을 수행하지 않았습니다. 원문 보존과 주소·바이트 계산만 검증했습니다. 실제 이식은 경계 입력에서도 답이 맞고 동기화 오류가 없어야 끝납니다. 전체 완료 시간과 counter도 같은 조건에서 확인합니다.",
+          "이번에는 HIP 코드를 컴파일하거나 AMD 장치에서 실행하지 않았다. 원본 코드와 원소의 위치, 바이트 수만 검증했다. 실제 이식에서는 경계의 답과 동기화 여부를 검사하고 전체 완료 시간과 성능 지표를 같은 조건에서 측정해야 한다.",
       },
     ],
     conceptStages: [
       {
-        label: "01 · AMD wavefront·CU execution",
+        label: "01 · CU와 웨이브프런트",
         relation:
-          "64개 배열의 번호, 바이트 수, 실행 단위를 이 단계에서 설명하는 관리 범위와 대조합니다.",
+          "CU가 64개 덧셈을 몇 개씩 묶어 실행하는지 살핀다.",
         concepts: ["amd-wavefront-execution"],
       },
       {
-        label: "02 · AMD registers·LDS resource bound",
+        label: "02 · 레지스터와 LDS의 제약",
         relation:
-          "64개 배열의 번호, 바이트 수, 실행 단위를 이 단계에서 설명하는 관리 범위와 대조합니다.",
+          "37번의 값을 어디에 두고 VGPR과 LDS를 얼마나 쓰는지 확인한다.",
         concepts: ["amd-register-lds-residency"],
       },
       {
-        label: "03 · HIP source portability",
+        label: "03 · HIP으로 코드 옮기기",
         relation:
-          "64개 배열의 번호, 바이트 수, 실행 단위를 이 단계에서 설명하는 관리 범위와 대조합니다.",
+          "같은 원소 번호를 구하는 두 코드에서 37번의 참여를 표시할 비트가 남는지 대조한다.",
         concepts: ["hip-source-portability"],
       },
       {
-        label: "04 · AMD MFMA·WMMA instruction families",
+        label: "04 · MFMA와 WMMA",
         relation:
-          "64개 배열의 번호, 바이트 수, 실행 단위를 이 단계에서 설명하는 관리 범위와 대조합니다.",
+          "독립적인 덧셈 64번과 여러 레인이 참여하는 행렬 명령의 차이를 확인한다.",
         concepts: ["amd-matrix-instruction-family"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "같은 64개 작업을 32개와 64개 단위로 묶으면 몇 묶음입니까?",
-        answerChecklist: ["2개와 1개", "속도 비율 아님"],
+        question: "작업 64개를 32개씩 또는 64개씩 묶으면 각각 몇 묶음일까?",
+        answerChecklist: ["32개씩 묶으면 두 묶음이고 64개씩 묶으면 한 묶음이다.", "두 묶음 수의 비율은 실행 속도의 비율을 뜻하지 않는다."],
         requiredConcepts: ["amd-wavefront-execution"],
         sectionId: "case",
       },
       {
         level: "basic",
         question:
-          "CDNA4에서 37번 lane이 읽을 주소 offset과 유효 바이트를 계산하세요.",
-        answerChecklist: ["148B", "읽기 512B 쓰기 256B"],
+          "CDNA4에서 37번 레인이 읽을 위치는 배열의 시작점에서 몇 바이트 떨어져 있을까? 덧셈 64번에 필요한 유효 데이터는 몇 바이트일까?",
+        answerChecklist: [
+          "각 입력의 시작점에서 37 × 4 = 148바이트 떨어진 위치다.",
+          "두 배열에서 512바이트를 읽고 결과 배열에 256바이트를 쓴다.",
+        ],
         requiredConcepts: ["amd-wavefront-execution"],
         sectionId: "mechanism",
       },
       {
         level: "basic",
-        question: "CU·VGPR·SGPR은 각각 무엇을 맡습니까?",
+        question: "CU와 VGPR, SGPR은 각각 어떤 일을 맡을까?",
         answerChecklist: [
-          "CU 실행 구역",
-          "VGPR 작업별 값",
-          "SGPR의 wave 공통 값",
+          "CU는 웨이브프런트를 실행하는 연산 장치다.",
+          "VGPR에는 레인마다 다른 값을 둔다.",
+          "SGPR에는 웨이브프런트가 공통으로 쓰는 스칼라 값을 둔다.",
         ],
         requiredConcepts: ["amd-register-lds-residency"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "LDS와 cache의 관리 차이를 설명하세요.",
+        question: "LDS와 캐시는 누가 언제 데이터를 채우고 읽도록 관리할까?",
         answerChecklist: [
-          "LDS 명시적 공유",
-          "cache 자동 보관",
-          "프로그램 순서 관리",
+          "LDS에는 블록이 명시적으로 함께 쓸 값을 둔다.",
+          "캐시에 어떤 값을 보관할지는 하드웨어가 정한다.",
+          "LDS를 채우고 읽는 순서는 프로그램이 관리한다.",
         ],
         requiredConcepts: ["amd-register-lds-residency"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "HIP와 ROCm은 같은 범위의 이름입니까?",
+        question: "HIP과 ROCm은 각각 어디까지 포함하는 이름일까?",
         answerChecklist: [
-          "HIP 소스 표현과 API",
-          "ROCm은 compiler, runtime, 라이브러리와 도구를 포함한다.",
+          "HIP은 코드를 작성하는 방식과 실행 API를 제공한다.",
+          "ROCm은 컴파일러, 런타임, 라이브러리와 도구를 포함한다.",
         ],
         requiredConcepts: ["hip-source-portability"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "HIP 원문의 width 64·height 1·x 37·y 0을 계산하세요.",
+        question: "HIP 원문에 너비 64, 높이 1, x = 37, y = 0을 넣으면 원소 번호가 얼마일까?",
         answerChecklist: [
-          "0×64+37=37",
-          "출력은 a, 두 입력은 b와 c",
-          "원본은 1024×1024",
+          "원소 번호는 0 × 64 + 37 = 37이다.",
+          "입력은 b와 c이고 출력은 a다.",
+          "원본 배열의 크기는 1,024 × 1,024다.",
         ],
         requiredConcepts: ["hip-source-portability"],
         sectionId: "source",
       },
       {
         level: "advanced",
-        question: "32비트 참여 mask를 CDNA wave 64에 복사하면 왜 부족합니까?",
+        question: "CDNA에서 64개 레인의 참여를 32비트로 표시하면 무엇을 놓칠까?",
         answerChecklist: [
-          "상위 32 lane 표현 못 함",
-          "warpSize와 mask 타입 검증",
+          "32비트로는 32~63번 레인의 참여를 표시하지 못한다.",
+          "대상 장치의 warpSize와 마스크를 담을 자료형을 확인한다.",
         ],
         requiredConcepts: ["hip-source-portability"],
         sectionId: "comparison",
@@ -233968,22 +234055,22 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "CDNA3의 LDS 64 KB·32 banks를 CDNA4에 그대로 쓰면 왜 잘못됩니까?",
+          "CDNA3의 LDS 용량 64 KB와 뱅크 32개를 CDNA4에도 그대로 적용하기 어려운 이유는 무엇일까?",
         answerChecklist: [
-          "CDNA4 백서 160 KB",
-          "bank 및 명령 구성 target별",
-          "padding 자동 이식 불가",
+          "CDNA4 백서에 따르면 LDS 용량은 160 KB다.",
+          "뱅크와 읽기 명령의 구성은 대상 장치에서 확인한다.",
+          "같은 패딩이 효과가 있을지 별도로 측정한다.",
         ],
         requiredConcepts: ["amd-register-lds-residency"],
         sectionId: "mechanism",
       },
       {
         level: "advanced",
-        question: "CDNA MFMA·RDNA WMMA·rocWMMA의 층을 구분하세요.",
+        question: "CDNA의 MFMA와 RDNA의 WMMA는 rocWMMA와 어떤 관계일까?",
         answerChecklist: [
-          "MFMA와 WMMA는 하드웨어 명령 계열이다.",
-          "rocWMMA 상위 라이브러리",
-          "dtype shape target 지원 조건이 다름",
+          "CDNA의 MFMA와 RDNA3 이후의 WMMA는 하드웨어 명령 계열이다.",
+          "rocWMMA는 두 계열을 다루는 상위 라이브러리다.",
+          "데이터 형식, 행렬 크기와 대상 장치에 따라 지원 조건이 다르다.",
         ],
         requiredConcepts: ["amd-matrix-instruction-family"],
         sectionId: "comparison",
@@ -233991,11 +234078,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "HIP 2D 예제의 i<width×height만으로 모든 width의 안전성을 보장할 수 있습니까?",
+          "HIP의 2차원 덧셈 예제에서 i < width × height만 검사하면 모든 너비에서 두 축의 범위를 지킬 수 있을까?",
         answerChecklist: [
-          "x가 width 넘어도 i 유효 가능",
-          "축별 경계 확인",
-          "launch와 함께 검증",
+          "x가 너비를 벗어나도 한 줄로 편 번호 i가 범위 안에 들어올 수 있다.",
+          "x와 y가 각 축의 범위에 있는지 따로 확인한다.",
+          "호출할 블록 수와 블록 크기도 함께 검증한다.",
         ],
         requiredConcepts: ["hip-source-portability"],
         sectionId: "source",
@@ -234003,87 +234090,87 @@ export const ARTICLE_LEARNING: Readonly<
     ],
     papers: [
       {
-        title: "ROCm HIP-Examples·cdf9d101·54 –56 행",
+        title: "ROCm HIP-Examples · cdf9d101 · 54~56행",
         href: "https://github.com/ROCm/HIP-Examples/blob/cdf9d101acd9a3fc89ee750f73c1f1958cbd5cc3/vectorAdd/vectoradd_hip.cpp",
         problem:
-          "64개 배열의 실행과 메모리 요청을 공식 규칙 및 고정 소스로 대조합니다.",
-        contribution: "ROCm HIP-Examples·cdf9d101·54 –56 행",
+          "입력 64개씩을 더할 때 원소 번호와 읽고 쓰는 위치를 어떻게 계산하는지 살핀다.",
+        contribution: "54~56행에서 i를 계산하고 범위를 확인해 b와 c의 같은 원소를 더하는 코드를 보여 준다.",
         assumptions:
-          "본문의 문서 버전과 source commit에 한정하며 사례 숫자는 학습 가정입니다.",
+          "본문에 적은 문서 버전과 소스 커밋을 기준으로 하며 사례의 숫자는 학습용 가정이다.",
         evidenceScope:
-          "공식 원문에서 확인한 구조와 함수 표현. 실제 장치 성능 측정은 포함하지 않습니다.",
+          "원문에서 확인한 구조와 함수 표현을 설명한다. 실제 장치의 성능은 측정하지 않았다.",
         notClaim:
-          "모든 제품·compiler·접근 패턴의 동일한 실행 시간을 보장하지 않습니다.",
+          "제품과 컴파일러, 메모리 접근 패턴이 달라져도 실행 시간이 같다고 보장하지 않는다.",
         sectionId: "source",
       },
       {
-        title: "NVIDIA vectorAdd·3f1c509·49 행",
+        title: "NVIDIA vectorAdd · 3f1c509 · 49행",
         href: "https://github.com/NVIDIA/cuda-samples/blob/3f1c50965017932fc81e6d94a3fc9e04c105b312/Samples/0_Introduction/vectorAdd/vectorAdd.cu",
         problem:
-          "64개 배열의 실행과 메모리 요청을 공식 규칙 및 고정 소스로 대조합니다.",
-        contribution: "NVIDIA vectorAdd·3f1c509·49 행",
+          "CUDA가 같은 37번 원소를 어떻게 찾아내는지 확인한다.",
+        contribution: "49행에서 블록 크기에 블록 번호를 곱하고 스레드 번호를 더해 원소 번호를 구한다.",
         assumptions:
-          "본문의 문서 버전과 source commit에 한정하며 사례 숫자는 학습 가정입니다.",
+          "본문에 적은 문서 버전과 소스 커밋을 기준으로 하며 사례의 숫자는 학습용 가정이다.",
         evidenceScope:
-          "공식 원문에서 확인한 구조와 함수 표현. 실제 장치 성능 측정은 포함하지 않습니다.",
+          "원문에서 확인한 구조와 함수 표현을 설명한다. 실제 장치의 성능은 측정하지 않았다.",
         notClaim:
-          "모든 제품·compiler·접근 패턴의 동일한 실행 시간을 보장하지 않습니다.",
+          "제품과 컴파일러, 메모리 접근 패턴이 달라져도 실행 시간이 같다고 보장하지 않는다.",
         sectionId: "comparison",
       },
       {
         title: "AMD HIP7.0.0 ·hardware implementation",
         href: "https://rocm.docs.amd.com/projects/HIP/en/docs-7.0.0/understand/hardware_implementation.html",
         problem:
-          "64개 배열의 실행과 메모리 요청을 공식 규칙 및 고정 소스로 대조합니다.",
+          "AMD GPU가 작업 64개를 어느 단위로 실행하는지 확인한다.",
         contribution:
-          "CU·wavefront와 실행 계층. 특정 SKU의 성능 수치는 아닙니다.",
+          "CU와 웨이브프런트의 역할을 설명한다. 특정 모델의 성능은 따로 측정해야 한다.",
         assumptions:
-          "본문의 문서 버전과 source commit에 한정하며 사례 숫자는 학습 가정입니다.",
+          "본문에 적은 문서 버전과 소스 커밋을 기준으로 하며 사례의 숫자는 학습용 가정이다.",
         evidenceScope:
-          "공식 원문에서 확인한 구조와 함수 표현. 실제 장치 성능 측정은 포함하지 않습니다.",
+          "원문에서 확인한 구조와 함수 표현을 설명한다. 실제 장치의 성능은 측정하지 않았다.",
         notClaim:
-          "모든 제품·compiler·접근 패턴의 동일한 실행 시간을 보장하지 않습니다.",
+          "제품과 컴파일러, 메모리 접근 패턴이 달라져도 실행 시간이 같다고 보장하지 않는다.",
         sectionId: "comparison",
       },
       {
-        title: "AMD CDNA4 Architecture 2258402-C·9 쪽",
+        title: "AMD CDNA4 Architecture 2258402-C · 9쪽",
         href: "https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/white-papers/amd-cdna-4-architecture-whitepaper.pdf",
         problem:
-          "64개 배열의 실행과 메모리 요청을 공식 규칙 및 고정 소스로 대조합니다.",
-        contribution: "LDS 160 KB와 메모리 계층의 세대별 구성.",
+          "CDNA 세대에 따라 LDS의 용량과 읽기 대역폭이 얼마나 달라졌는지 비교한다.",
+        contribution: "CDNA4의 LDS 용량 160 KB, 클록당 읽기 256바이트와 세대별 메모리 계층을 설명한다.",
         assumptions:
-          "본문의 문서 버전과 source commit에 한정하며 사례 숫자는 학습 가정입니다.",
+          "본문에 적은 문서 버전과 소스 커밋을 기준으로 하며 사례의 숫자는 학습용 가정이다.",
         evidenceScope:
-          "공식 원문에서 확인한 구조와 함수 표현. 실제 장치 성능 측정은 포함하지 않습니다.",
+          "원문에서 확인한 구조와 함수 표현을 설명한다. 실제 장치의 성능은 측정하지 않았다.",
         notClaim:
-          "모든 제품·compiler·접근 패턴의 동일한 실행 시간을 보장하지 않습니다.",
+          "제품과 컴파일러, 메모리 접근 패턴이 달라져도 실행 시간이 같다고 보장하지 않는다.",
         sectionId: "comparison",
       },
       {
         title: "AMD CDNA4 ISA ·Matrix Arithmetic",
         href: "https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/instruction-set-architectures/amd-instinct-cdna4-instruction-set-architecture.pdf",
         problem:
-          "64개 배열의 실행과 메모리 요청을 공식 규칙 및 고정 소스로 대조합니다.",
+          "행렬 명령이 어떤 피연산자와 행렬 크기를 지원하는지 살핀다.",
         contribution:
-          "MFMA 명령의 target·operand·shape는 해당 ISA로 확인합니다.",
+          "MFMA가 지원하는 장치와 피연산자, 행렬 크기를 해당 명령어 규격에서 확인한다.",
         assumptions:
-          "본문의 문서 버전과 source commit에 한정하며 사례 숫자는 학습 가정입니다.",
+          "본문에 적은 문서 버전과 소스 커밋을 기준으로 하며 사례의 숫자는 학습용 가정이다.",
         evidenceScope:
-          "공식 원문에서 확인한 구조와 함수 표현. 실제 장치 성능 측정은 포함하지 않습니다.",
+          "원문에서 확인한 구조와 함수 표현을 설명한다. 실제 장치의 성능은 측정하지 않았다.",
         notClaim:
-          "모든 제품·compiler·접근 패턴의 동일한 실행 시간을 보장하지 않습니다.",
+          "제품과 컴파일러, 메모리 접근 패턴이 달라져도 실행 시간이 같다고 보장하지 않는다.",
         sectionId: "comparison",
       },
       {
         title: "HIP 7.0.0 · warpSize",
         href: "https://rocm.docs.amd.com/projects/HIP/en/docs-7.0.0/how-to/hip_cpp_language_extensions.html#warpsize",
-        problem: "32와 64 중 어느 실행 폭을 코드가 사용해야 하는지 구분합니다.",
+        problem: "한 번에 참여할 작업 수를 32개와 64개 중 어느 값으로 정할지 설명한다.",
         contribution:
-          "gfx9의 64와 gfx10 이상 HIP의 32 지원을 RDNA ISA의 표현 능력과 분리합니다.",
-        assumptions: "ROCm 7.0.0 HIP 문서의 지원 범위입니다.",
-        evidenceScope: "장치 조회와 이식 코드의 실행 폭 조건입니다.",
+          "HIP이 gfx9에서 64, gfx10 이상에서 32를 지원하는 점과 RDNA 명령어 규격의 표현 범위를 구별한다.",
+        assumptions: "ROCm 7.0.0의 HIP 문서에서 명시한 지원 범위를 따른다.",
+        evidenceScope: "장치에서 묶음의 폭을 조회하고 이식한 코드에 적용할 조건을 설명한다.",
         notClaim:
-          "향후 모든 compiler와 RDNA 실행 모드를 일괄 보장하지 않습니다.",
+          "앞으로 나올 모든 컴파일러와 RDNA의 실행 모드를 보장하지 않는다.",
         sectionId: "names",
       },
     ],

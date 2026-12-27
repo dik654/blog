@@ -3,40 +3,40 @@ import { Arrow, GpuFlow, GpuNode } from "./GpuArchitectureVizPrimitives";
 export default function WarpScheduleViz() {
   return (
     <GpuFlow
-      title="Memory wait를 없애는 대신 ready warp로 덮습니다"
-      description="Scheduler는 같은 SM에 이미 resident인 warp 가운데 dependency가 풀린 warp의 instruction을 issue합니다."
+      title="워프 A가 읽기를 기다리면 워프 B가 실행된다"
+      description="스케줄러는 자신에게 배정된 워프 중 필요한 값과 실행 장치가 준비된 워프를 골라 명령을 내보낸다."
     >
       <div className="grid min-w-0 items-stretch gap-3 md:grid-cols-[1fr_auto_1fr_auto_1fr]">
         <GpuNode
-          title="Warp A · stalled"
-          detail="HBM load 결과를 기다림"
+          title="워프 A가 대기한다"
+          detail="HBM에서 읽을 값이 아직 오지 않았다"
           tone="risk"
         />
-        <Arrow label="scheduler" />
+        <Arrow label="선택" />
         <GpuNode
-          title="Warp B · ready"
-          detail="독립 operand 준비 완료"
+          title="워프 B는 준비됐다"
+          detail="독립적으로 쓸 값이 준비됐다"
           tone="compute"
         />
-        <Arrow label="issue" />
+        <Arrow label="명령 발행" />
         <GpuNode
-          title="Execution unit"
-          detail="useful instruction 수행"
+          title="실행 장치"
+          detail="워프 B의 명령을 수행한다"
           tone="control"
         />
       </div>
       <div className="mt-5 grid min-w-0 gap-3 sm:grid-cols-3">
         <GpuNode
-          title="Register 한도"
-          detail="thread당 증가하면 resident warp 감소"
+          title="레지스터 한도"
+          detail="스레드당 더 쓰면 워프가 줄 수 있다"
         />
         <GpuNode
-          title="Shared-memory 한도"
-          detail="block당 증가하면 resident block 감소"
+          title="공유 메모리 한도"
+          detail="블록당 더 쓰면 블록이 줄 수 있다"
         />
         <GpuNode
-          title="Block/thread 한도"
-          detail="architecture limit와 함께 최소값 결정"
+          title="블록과 스레드 수 한도"
+          detail="다른 자원의 제약과 함께 최솟값을 찾는다"
         />
       </div>
     </GpuFlow>

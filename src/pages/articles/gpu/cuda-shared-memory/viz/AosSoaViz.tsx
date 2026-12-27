@@ -10,10 +10,10 @@ const SOA = ["x", "x", "x", "x", "x", "x", "x", "x"];
 const AOSOA = ["x", "x", "x", "x", "y", "y", "y", "y"];
 const AOSOA_2 = ["z", "z", "z", "z", "m", "m", "m", "m"];
 const SCENES: { label: string; summary: string; note: string; sectors: string[][]; highlight: string }[] = [
-  { label: "기록별 배치", summary: "AoS · sector 16개 · 25%", sectors: Array.from({ length: 16 }, () => AOS), highlight: "x", note: "x·y·z·mass를 한 기록으로 묶으면 x 주소가 16바이트씩 떨어집니다. 32개 x를 읽으려면 정렬된 512바이트 범위, sector 16개가 필요하고 유효한 값은 128바이트입니다." },
-  { label: "항목별 배치", summary: "SoA · sector 4개 · 100%", sectors: Array.from({ length: 4 }, () => SOA), highlight: "x", note: "x만 별도 배열에 모으면 간격이 4바이트입니다. 같은 32개 값을 정렬된 sector 4개에서 읽습니다." },
-  { label: "기록을 통째로 쓰면", summary: "한 기록의 모든 항목이 이웃", sectors: Array.from({ length: 1 }, () => AOS), highlight: "xyzm", note: "한 작업이 기록의 모든 항목을 곧바로 쓴다면 기록별 배치도 유용할 수 있습니다. 어떤 배치가 나은지는 실제로 읽는 항목과 다음 계산의 접근 방식에 달려 있습니다." },
-  { label: "묶음 안 항목별", summary: "AoSoA · 묶음 크기 4 (가정)", sectors: [AOSOA, AOSOA_2], highlight: "x", note: "작은 기록 묶음 안에서 항목별 배열을 둡니다. 항목의 연속성과 기록 묶음의 가까운 배치를 절충합니다. 묶음 크기 4는 그림을 위한 가정입니다." },
+  { label: "기록별 배치", summary: "AoS · 섹터 16개 · 25%", sectors: Array.from({ length: 16 }, () => AOS), highlight: "x", note: "x와 y, z, mass를 한 기록으로 묶으면 x 주소의 간격이 16바이트다. x 값 32개를 읽으려면 정렬된 512바이트 범위에서 섹터 16개가 필요하다. 그중 128바이트를 쓴다." },
+  { label: "항목별 배치", summary: "SoA · 섹터 4개 · 100%", sectors: Array.from({ length: 4 }, () => SOA), highlight: "x", note: "x를 별도 배열에 모으면 주소 간격은 4바이트다. 같은 값 32개를 정렬된 섹터 4개에서 읽을 수 있다." },
+  { label: "모든 항목을 쓰면?", summary: "한 기록의 항목이 이웃한다", sectors: Array.from({ length: 1 }, () => AOS), highlight: "xyzm", note: "한 작업이 기록의 모든 항목을 곧바로 쓴다면 기록별 배치도 유용할 수 있다. 실제로 읽는 항목과 다음 계산에서 접근하는 방법을 살핀다." },
+  { label: "묶음 안에서 항목별로 배치", summary: "AoSoA · 묶음 크기 4 가정", sectors: [AOSOA, AOSOA_2], highlight: "x", note: "작은 기록 묶음 안에서 항목별 배열을 구성한다. 같은 항목을 나란히 놓으면서 관련 기록들이 너무 멀어지지 않게 한다. 여기서는 네 개씩 묶었다." },
 ];
 
 const COLS = 4;
@@ -27,9 +27,9 @@ export default function AosSoaViz() {
   return (
     <SceneShell
       eyebrow="같은 값, 다른 간격"
-      title="x만 읽을 때 배치에 따라 걸치는 sector 수가 달라집니다"
-      description="칸 하나가 32바이트 sector, 글자 칸 하나가 4바이트 float입니다. m은 mass이고 파란 글자가 이번 작업이 읽는 항목입니다."
-      ariaLabel="AoS, SoA, AoSoA 배치에서 x 값이 차지하는 sector"
+      title="x만 읽으면 배치에 따라 필요한 섹터 수가 달라진다"
+      description="큰 칸 하나는 32바이트 섹터고 글자 하나는 4바이트 float다. m은 질량 mass를 뜻한다. 파란색은 이번에 읽을 항목이다."
+      ariaLabel="AoS와 SoA, AoSoA에서 x 값이 걸친 섹터"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];

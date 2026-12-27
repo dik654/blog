@@ -39,7 +39,7 @@ export default function BankGrid({
       {!sequential && reads.length > 0 && <text x={X0 + BANKS * CELL_W + 4} y={HIST_TOP + HIST_H} fontSize={9} fontWeight={700} fill="#d97706">최대 {Math.max(...counts)}</text>}
       <text x={X0 + CELL_W / 2} y={GRID_Y - 5} textAnchor="middle" fontSize={9} fill="#64748b">0</text>
       <text x={X0 + BANKS * CELL_W - CELL_W / 2} y={GRID_Y - 5} textAnchor="middle" fontSize={9} fill="#64748b">31</text>
-      <text x={X0 + (BANKS * CELL_W) / 2} y={GRID_Y - 5} textAnchor="middle" fontSize={9} fill="#64748b">bank 번호 →</text>
+      <text x={X0 + (BANKS * CELL_W) / 2} y={GRID_Y - 5} textAnchor="middle" fontSize={9} fill="#64748b">뱅크 번호 →</text>
       <rect x={X0} y={GRID_Y} width={BANKS * CELL_W} height={rows * CELL_H} fill="none" stroke="#94a3b8" strokeWidth={1} />
       {Array.from({ length: BANKS - 1 }, (_, i) => (
         <line key={i} x1={X0 + (i + 1) * CELL_W} x2={X0 + (i + 1) * CELL_W} y1={GRID_Y} y2={GRID_Y + rows * CELL_H} stroke="#94a3b8" strokeWidth={1} strokeOpacity={0.2} />
@@ -59,7 +59,7 @@ export default function BankGrid({
         </g>
       )}
       <text x={X0 - 4} y={GRID_Y + 7} textAnchor="end" fontSize={9} fill="#64748b">word</text>
-      <text x={X0 + (BANKS * CELL_W) / 2} y={height - 5} textAnchor="middle" fontSize={9} fill="#64748b">줄이 끝나면 다음 word는 다시 bank 0</text>
+      <text x={X0 + (BANKS * CELL_W) / 2} y={height - 5} textAnchor="middle" fontSize={9} fill="#64748b">한 줄이 끝나면 다음 워드는 다시 뱅크 0에 놓인다</text>
     </svg>
   );
 }

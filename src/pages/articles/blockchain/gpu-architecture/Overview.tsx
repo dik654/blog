@@ -9,61 +9,48 @@ export default function Overview() {
   return (
     <section id="overview" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        GPU를 이해하는 가장 짧은 길은 명령 하나의 이동 경로를 따라가는 것입니다
+        스레드 256개가 한 블록에서 워프 8개로 나뉜다
       </h2>
+      <ContextViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p className="text-lg leading-8">
-          GPU 사양표에는 core·SM·warp·HBM·FLOPS가 한꺼번에 등장하지만, 이 이름을
-          따로 외우면 왜 빠르거나 느린지 설명하기 어렵습니다.
+          GPU에서 원소 1,048,576개를 계산할 때 스레드 하나가 원소 하나를 맡으면, 블록 하나에 스레드 256개씩 총 4,096개 블록이 필요하다. 이 중 첫 블록은 어디서 어떤 순서로 실행될까?
         </p>
         <p>
-          이 글은 CPU의 kernel launch에서 시작해 결과 저장까지 <strong>하나의
-          고정 trace</strong>만 따라갑니다. Runtime이 grid를 만들고, hardware가
-          block을 SM에 배치하고, warp가 instruction을 발행해 memory를 읽는
-          순서입니다.
+          CPU가 GPU에 계산을 요청하는 순간부터 <strong>첫 워프가 결과 32개를 저장할 때까지</strong> 따라가 보자. CPU가 커널을 호출하면 CUDA 런타임이 블록들을 하나의 그리드로 구성한다. GPU는 블록마다 실행할 곳을 정하고 워프 단위로 명령을 내보낸다.
         </p>
         <p>
-          이 글의 핵심 아이디어는 GPU를 “core가 많은 CPU”가 아니라, 많은 독립
-          thread state를 chip에 resident로 두고 기다리는 warp 대신 다른 warp를
-          실행해 전체 처리량을 높이는 장치로 읽는 것입니다.
+          GPU는 독립적으로 실행할 수 있는 여러 스레드의 상태를 칩 안에 보관한다. 한 워프가 메모리에서 값이 오기를 기다리는 동안 다른 워프의 명령을 내보내면 같은 시간에 더 많은 일을 처리할 수 있다.
         </p>
         <p>
-          Grid·block·thread 좌표와 index 계산은{" "}
-          <Link to="/cs/gpu/cuda-thread-hierarchy">CUDA thread hierarchy 글</Link>
-          이 정본이고, 여기서는 그 작업표가 실제 hardware와 memory traffic으로
-          어떻게 내려가는지만 설명합니다.
+          그리드와 블록 안에서 스레드 좌표를 원소 번호로 바꾸는 계산은{" "}
+          <Link to="/cs/gpu/cuda-thread-hierarchy">CUDA 스레드 계층 글</Link>에서 설명한다.
+          여기서는 원소 번호가 정해진 뒤 어느 장치가 계산하고 메모리에서 얼마나 많은 데이터를 옮기는지 살핀다.
         </p>
         <p>
-          모든 절에서 같은 예시를 씁니다. <code>y[i] = a × x[i] + y[i]</code>를
-          1,048,576개 원소에 적용하는 SAXPY kernel입니다. Block당 256 threads,
-          float 원소를 가정하고 CPU launch부터 warp 0의 32개 결과가 저장될 때까지
-          숫자를 바꾸지 않습니다.
+          예로 든 SAXPY 커널은 1,048,576개 원소에 각각 <code>y[i] = a × x[i] + y[i]</code>를 적용한다. 두 배열 모두 원소 하나가 4바이트인 <code>float</code>형이다. 첫 블록의 워프 0이 맡은 원소는 0번부터 31번까지다.
         </p>
       </div>
       <ContentBoundary article="gpu-architecture" />
-      <ContextViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <h3 id="host-device-execution-trace" className="scroll-mt-24">
-          Programming model과 hardware는 1:1 대응표가 아닙니다
+          첫 블록은 어느 SM에서 실행될까?
         </h3>
         <p>
-          Kernel launch가 만드는 grid와 block은 software가 표현한 작업 단위입니다. 반면 SM(Streaming Multiprocessor), warp
-          scheduler와 execution unit은 그 작업을 실행하는 hardware입니다.
+          프로그래머는 그리드와 블록의 크기를 정한다. 실제로 블록을 받아 실행하는 장치는 스트리밍 멀티프로세서(SM)다. SM에는 어느 워프에 명령을 내릴지 고르는 스케줄러와 명령을 수행하는 실행 장치가 있다.
         </p>
       </div>
       <SaxpyTraceViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p>
-          Block은 실행되는 동안 한 SM에 머물지만 어느 SM에 언제 배치될지는 보장되지 않습니다. Thread 하나가 CUDA core 하나를 계속 소유하지도 않습니다.
-          SM은 block의 thread를 32-lane warp로 묶어 ready instruction을 발행합니다.
+          블록은 실행을 마칠 때까지 한 SM에 머문다. 어느 SM이 언제 블록을 받을지는 보장되지 않는다.
+          SM은 블록의 스레드를 번호순으로 32개씩 묶어 워프를 만든다. 스레드 하나가 특정 CUDA 코어를 계속 차지하는 것은 아니다.
         </p>
         <p>
-          CPU는 보통 복잡한 분기와 한 thread의 지연을 줄이기 위해 큰 cache, branch prediction과 out-of-order 실행에 많은 transistor를
-          씁니다. GPU는 제어 자원을 상대적으로 줄이고 더 많은 arithmetic lane과 resident thread state를 둡니다.
+          CPU는 복잡한 분기를 처리하고 스레드 하나의 대기 시간을 줄이려고 큰 캐시와 분기 예측, 명령의 순서를 바꿔 실행하는 회로에 트랜지스터를 많이 쓴다. GPU는 상대적으로 제어 회로의 비중을 줄이고 동시에 계산할 자리와 스레드 상태를 저장할 공간을 늘린다.
         </p>
         <p>
-          따라서 GPU는 동일한 계산을 충분히 많은 data에 적용할 때 강합니다. 작업이 작거나 분기가 크게 갈리고 memory parallelism이 부족하면 launch와 data
-          movement 비용을 상쇄하지 못합니다.
+          데이터가 충분히 많고 같은 계산을 반복할 때 GPU의 이점이 커진다. 작업이 작거나 스레드마다 실행할 경로가 크게 갈리거나 메모리 요청을 동시에 충분히 보낼 수 없으면 커널 호출과 데이터 이동에 드는 시간을 만회하기 어렵다.
         </p>
       </div>
       <CpuGpuCompareViz />
@@ -76,10 +63,7 @@ export default function Overview() {
           citeKey={1}
           href="https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html"
         >
-          공식 guide는 thread block을 SM에 배치하는 경계와 32-thread warp의 SIMT
-          실행을 설명합니다. 이는 모든 GPU 세대의 SM 내부 unit 수나 issue 폭이
-          같다는 주장이 아니므로 target compute capability의 device property와
-          profiler를 함께 확인해야 합니다.
+          NVIDIA는 스레드 블록을 SM에 배치하는 방식과 한 워프의 스레드 32개가 같은 명령을 각자의 데이터에 적용하는 SIMT 실행을 설명한다. SM의 실행 장치 수나 한 번에 내보낼 수 있는 명령 수는 세대에 따라 다르다. 대상 GPU의 연산 능력 등급과 장치 속성을 확인하고 프로파일러로 실제 동작을 측정한다.
         </CitationBlock>
       </div>
     </section>

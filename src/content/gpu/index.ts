@@ -85,108 +85,108 @@ const gpu: Category = {
     ...hwArticles,
     {
       slug: "gpu-architecture",
-      title: "GPU 아키텍처 기초 (SIMT, 메모리 계층, 워프)",
+      title: "GPU 구조와 실행 원리",
       subcategory: "gpu-fundamentals",
       sections: [
-        { id: "overview", title: "CPU vs GPU & SIMT 모델" },
-        { id: "memory-hierarchy", title: "메모리 계층 구조" },
-        { id: "warp", title: "워프 스케줄링 & 점유율" },
-        { id: "optimization", title: "GPU 최적화 기법" },
+        { id: "overview", title: "스레드 256개가 한 블록에서 워프 8개로 나뉜다" },
+        { id: "memory-hierarchy", title: "워프가 읽고 쓰는 384바이트가 모두 HBM을 오갈까?" },
+        { id: "warp", title: "워프 0이 기다리는 동안 어느 워프가 실행될까?" },
+        { id: "optimization", title: "어느 구간을 줄여야 전체 실행 시간이 짧아질까?" },
       ],
       component: () => import("@/pages/articles/blockchain/gpu-architecture"),
     },
     {
       slug: "cuda-basics",
-      title: "CUDA 실행 기초: Host·Kernel·Memory·Workload Fit",
+      title: "CUDA 실행 기초 · 배열 64칸을 더하고 시간을 재는 법",
       subcategory: "gpu-fundamentals",
       sections: [
   {
     "id": "overview",
-    "title": "1 · 배열의 한 칸을 더할 때 실제로 무엇이 움직일까요"
+    "title": "1 · 배열의 한 칸을 더하려면 무엇을 옮겨야 할까?"
   },
   {
     "id": "black-box",
-    "title": "2 · 준비하고 보내고 기다린 뒤 결과를 받습니다"
+    "title": "2 · 계산을 요청한 뒤 언제 결과를 읽을 수 있을까?"
   },
   {
     "id": "case",
-    "title": "3 · 64칸을 더하면 입력 512바이트와 출력 256바이트가 필요합니다"
+    "title": "3 · 64칸을 더할 때 512바이트를 읽고 256바이트를 쓴다"
   },
   {
     "id": "picture",
-    "title": "4 · 37번은 시작 위치에서 148바이트 떨어져 있습니다"
+    "title": "4 · 37번 원소는 배열 시작점에서 148바이트 떨어져 있다"
   },
   {
     "id": "need",
-    "title": "5 · 저장 공간을 여러 겹 두는 이유는 기다림을 줄이기 위해서입니다"
+    "title": "5 · 한 번만 읽을 입력도 가까운 곳에 옮겨 두면 유리할까?"
   },
   {
     "id": "names",
-    "title": "6 · 작업 번호와 실제 실행 묶음은 다른 층에 있습니다"
+    "title": "6 · 작업 64개가 명령을 실행할 때는 32개씩 묶인다"
   },
   {
     "id": "mechanism",
-    "title": "7 · 37번 thread가 읽고 더하고 쓸 때 두 종류의 경로를 지납니다"
+    "title": "7 · 37번 스레드가 두 값을 읽고 더해 결과를 쓰는 과정"
   },
   {
     "id": "source",
-    "title": "8 · 공식 vectorAdd의 49번째 줄이 37을 만듭니다"
+    "title": "8 · 공식 예제 vectorAdd의 49행은 어떻게 37을 계산할까?"
   },
   {
     "id": "comparison",
-    "title": "9 · 32개 묶음 규칙과 최신 행렬 명령의 지원 범위를 구분합니다"
+    "title": "9 · 32개씩 묶는 규칙과 세대별 행렬 명령을 구분한다"
   },
   {
     "id": "limits",
-    "title": "10 · 64개가 맞게 계산됐다는 사실로 큰 작업의 속도를 예측할 수는 없습니다"
+    "title": "10 · 64개 덧셈으로는 큰 작업의 속도까지 알 수 없다"
   }
 ],
       component: () => import("@/pages/articles/blockchain/cuda-basics"),
     },
     {
       slug: "amd-gpu-execution-and-hip",
-      title: "AMD GPU 실행 구조와 CUDA에서 HIP으로 옮기는 경로",
+      title: "CUDA 덧셈 코드를 AMD GPU의 HIP으로 옮기기",
       subcategory: "gpu-fundamentals",
       sections: [
   {
     "id": "overview",
-    "title": "1 · 같은 64개 덧셈을 다른 칩에 옮겨도 같은 방식으로 실행될까요"
+    "title": "1 · 다른 GPU에서 37번 덧셈은 누가 맡을까?"
   },
   {
     "id": "black-box",
-    "title": "2 · 입력과 답 사이에는 번역과 실행이 있습니다"
+    "title": "2 · 두 배열을 보내면 결과 하나가 돌아온다"
   },
   {
     "id": "case",
-    "title": "3 · 64명을 32명씩 묶으면 둘이고 64명씩 묶으면 하나입니다"
+    "title": "3 · 입력 512바이트를 읽고 결과 256바이트를 쓴다"
   },
   {
     "id": "picture",
-    "title": "4 · 함께 진행하는 범위가 바뀌면 서로 값을 건네는 규칙도 바뀝니다"
+    "title": "4 · 32비트로 37번 작업의 참여를 표시할 수 있을까?"
   },
   {
     "id": "need",
-    "title": "5 · 공통 명령은 공유하고 값은 각자 보관합니다"
+    "title": "5 · 덧셈 명령은 함께 쓰고 입력값은 따로 둔다"
   },
   {
     "id": "names",
-    "title": "6 · CU와 wavefront는 서로 다른 크기의 부품입니다"
+    "title": "6 · CU가 실행하는 작업 묶음을 웨이브프런트라고 한다"
   },
   {
     "id": "mechanism",
-    "title": "7 · CDNA4에서는 37번이 64개 wavefront의 37번 lane입니다"
+    "title": "7 · CDNA4에서 37번 레인은 148바이트 떨어진 값을 읽는다"
   },
   {
     "id": "source",
-    "title": "8 · AMD 예제의 2차원 번호도 64×1로 놓으면 37을 만듭니다"
+    "title": "8 · AMD 예제는 두 좌표를 원소 번호 37로 바꾼다"
   },
   {
     "id": "comparison",
-    "title": "9 · 이름을 바꿔도 32개라는 가정은 자동으로 바뀌지 않습니다"
+    "title": "9 · 함수 이름을 바꿔도 32비트로는 37번 비트를 담지 못한다"
   },
   {
     "id": "limits",
-    "title": "10 · 큰 묶음 하나가 작은 묶음 둘보다 빠르다는 결론은 나오지 않습니다"
+    "title": "10 · 묶음 수가 절반으로 줄면 실행 시간도 절반이 될까?"
   }
 ],
       component: () => import("@/pages/articles/gpu/amd-gpu-execution-and-hip"),
@@ -325,64 +325,64 @@ const gpu: Category = {
     },
     {
       slug: "cuda-thread-hierarchy",
-      title: "CUDA 스레드 계층: 그리드, 블록, 워프, 인덱싱",
+      title: "CUDA 스레드 계층 · 열 칸을 블록 세 개로 나누는 법",
       subcategory: "gpu-fundamentals",
       sections: [
   {
     "id": "overview",
-    "title": "1. 작업을 맡길 자리를 만드는 일과 실제 계산기를 배정하는 일은 다릅니다"
+    "title": "1. 열 칸을 더하는데 왜 자리를 열두 개 만들까?"
   },
   {
     "id": "outside",
-    "title": "2. 주 프로그램은 작업표를 보내고 장치가 답을 기록합니다"
+    "title": "2. 주 프로그램이 일을 맡기면 장치가 답을 기록한다"
   },
   {
     "id": "case",
-    "title": "3. 열 칸을 네 자리씩 맡기면 열두 자리가 생깁니다"
+    "title": "3. 네 자리씩 세 묶음을 만들면 두 자리가 남는다"
   },
   {
     "id": "picture",
-    "title": "4. 묶음 번호에 네 칸을 곱한 뒤 그 안의 번호를 더합니다"
+    "title": "4. 묶음 2의 자리 1은 어떻게 9번을 찾을까?"
   },
   {
     "id": "why",
-    "title": "5. 고정된 크기로 나누면 장치가 남은 자원에 맞춰 배치할 수 있습니다"
+    "title": "5. 장치는 자원이 빌 때마다 묶음을 배치한다"
   },
   {
     "id": "names",
-    "title": "6. 작업표와 실행 장치의 역할에 이름을 붙입니다"
+    "title": "6. 스레드와 블록, 그리드는 작업을 어떻게 나눌까?"
   },
   {
     "id": "trace",
-    "title": "7. 묶음 2의 thread 1은 9번을 계산하고 10번·11번은 멈춥니다"
+    "title": "7. 블록 2의 스레드 1은 99를 쓰고 2와 3은 건너뛴다"
   },
   {
     "id": "builtin-vars",
-    "title": "8. 작업 수를 올림하고 내장 변수로 같은 작업표를 읽습니다"
+    "title": "8. 필요한 블록 수를 올림하고 내장 변수로 크기를 읽는다"
   },
   {
     "id": "source-1d",
-    "title": "9. 실제 vectorAdd의 번호 계산에 2·4·1을 넣습니다"
+    "title": "9. 공식 vectorAdd 예제에서 9번과 10번은 어디서 갈릴까?"
   },
   {
     "id": "indexing-1d",
-    "title": "10. 범위를 담는 정수형과 실행 오류도 함께 확인합니다"
+    "title": "10. 배열이 커지면 정수형 범위와 오류가 드러난 시점을 확인한다"
   },
   {
     "id": "indexing-2d",
-    "title": "11. 두 축의 범위를 확인한 뒤 행 우선 주소를 만듭니다"
+    "title": "11. 행과 열을 따로 검사하고 한 줄의 주소로 바꾼다"
   },
   {
     "id": "warp-runtime",
-    "title": "12. 같은 warp의 조건이 갈려도 정답이 자동으로 틀리는 것은 아닙니다"
+    "title": "12. 같은 워프 안에서 조건이 갈리면 결과와 속도는 어떻게 될까?"
   },
   {
     "id": "placement",
-    "title": "13. 묶음을 올릴 때는 thread 수와 저장 공간을 함께 셉니다"
+    "title": "13. 한 SM에 블록을 몇 개까지 올릴 수 있을까?"
   },
   {
     "id": "limits",
-    "title": "14. 자리 배분의 정답과 실제 속도를 따로 확인합니다"
+    "title": "14. 각 칸에 답이 맞게 들어갔는지 확인한 뒤 속도를 잰다"
   }
 ],
       component: () => import("@/pages/articles/gpu/cuda-thread-hierarchy"),
@@ -474,72 +474,72 @@ const gpu: Category = {
     },
     {
       slug: "cuda-shared-memory",
-      title: "CUDA 공유 메모리: 뱅크 충돌, Coalescing",
+      title: "CUDA 공유 메모리 · 64 × 64 표에서 행과 열을 바꾸는 법",
       subcategory: "gpu-fundamentals",
       sections: [
   {
     "id": "overview",
-    "title": "1. 가까운 곳에 잠시 놓으면 쓰는 순서를 바꿀 수 있습니다"
+    "title": "1. 읽은 값을 잠시 옮겨 두면 쓰는 순서를 바꿀 수 있다"
   },
   {
     "id": "black-box",
-    "title": "2. 입력 표를 읽어 행과 열이 바뀐 출력 표를 만듭니다"
+    "title": "2. 입력의 37행 3열은 출력의 3행 37열이 된다"
   },
   {
     "id": "case",
-    "title": "3. 64칸짜리 행에서 2371번 값은 229번으로 갑니다"
+    "title": "3. 한 행이 64칸이면 입력 2,371번은 출력 229번으로 간다"
   },
   {
     "id": "picture",
-    "title": "4. 읽을 때는 옆 칸끼리, 쓸 때도 옆 칸끼리 모읍니다"
+    "title": "4. 읽을 때와 쓸 때 모두 이웃한 칸에 접근하려면?"
   },
   {
     "id": "why",
-    "title": "5. 함께 놓는 공간과 기다리는 지점이 모두 필요합니다"
+    "title": "5. 함께 쓸 공간을 마련해도 왜 기다려야 할까?"
   },
   {
     "id": "names",
-    "title": "6. 역할마다 shared memory와 coalescing이라는 이름을 붙입니다"
+    "title": "6. 블록이 공유 메모리로 값을 주고받으면 전역 메모리 요청이 모인다"
   },
   {
     "id": "trace",
-    "title": "7. 읽는 thread와 쓰는 thread가 같은 칸을 넘겨줍니다"
+    "title": "7. 한 스레드가 놓은 7을 다른 스레드가 가져간다"
   },
   {
     "id": "source-naive",
-    "title": "8. 직접 전치하는 원문은 쓰기 주소를 64칸씩 띄웁니다"
+    "title": "8. 직접 전치하면 이웃한 스레드의 쓰기 위치가 64칸씩 벌어진다"
   },
   {
     "id": "source-exchange",
-    "title": "9. 실제 공동 공간 코드에 같은 두 thread를 넣습니다"
+    "title": "9. 원본의 154행에서 놓은 값을 160행에서 읽는다"
   },
   {
     "id": "coalescing",
-    "title": "10. 주소가 덮는 sector 수와 실제 메모리 전송량을 구별합니다"
+    "title": "10. 주소가 걸친 섹터 수로 HBM 전송량까지 알 수 있을까?"
   },
   {
     "id": "bank-conflict",
-    "title": "11. 같은 열을 읽으면 서로 다른 값이 같은 bank에 몰립니다"
+    "title": "11. 같은 열에 있는 32개 주소가 뱅크 하나로 몰린다"
   },
   {
     "id": "padding",
-    "title": "12. 원본은 행마다 한 칸을 더해 충돌을 풀어 줍니다"
+    "title": "12. 한 행에 한 칸을 더 두면 열을 읽을 때 뱅크가 갈린다"
   },
   {
     "id": "reuse",
-    "title": "13. 같은 값을 여덟 번 쓰는 경우에는 읽기 반복도 줄일 수 있습니다"
+    "title": "13. 입력 한 조각을 여덟 번 쓰면 얼마나 덜 읽을까?"
   },
   {
     "id": "boundary",
-    "title": "14. 경계 검사는 접근을 막고 대기는 참여 범위를 지킵니다"
+    "title": "14. 범위를 벗어나도 블록 장벽에는 도달해야 한다"
   },
   {
     "id": "aos-soa",
-    "title": "15. 필요한 항목끼리 붙여 놓아도 주소 간격이 달라집니다"
+    "title": "15. x만 모아 놓으면 값 사이의 간격은 어떻게 바뀔까?"
   },
   {
     "id": "limits",
-    "title": "16. 요청 수를 줄였는지와 전체 시간이 줄었는지를 함께 봅니다"
+    "title": "16. 요청 수가 줄었을 때 전체 시간도 줄었을까?"
   }
 ],
       component: () => import("@/pages/articles/gpu/cuda-shared-memory"),
@@ -743,29 +743,29 @@ const gpu: Category = {
     },
     {
       slug: "cuda-perf-analysis",
-      title: "CUDA 성능 분석: timing, Roofline, profiler",
+      title: "CUDA 성능 분석 · 100 ms가 70 ms가 된 이유",
       subcategory: "gpu-fundamentals",
       sections: [
-        { id: "overview", title: "병목 가설 분석 loop" },
-        { id: "measurement-protocol", title: "Warm-up과 timing 경계" },
+        { id: "overview", title: "커널 시간이 절반이 되면 100 ms짜리 요청은 얼마나 빨라질까?" },
+        { id: "measurement-protocol", title: "첫 실행을 분리하고 어디까지 기다릴지 정한다" },
         {
           id: "throughput-ledger",
-          title: "Amdahl과 achieved ledger",
+          title: "60 ms가 30 ms로 줄어도 전체는 70 ms가 걸린다",
           subsections: [
-            { id: "throughput-vs-peak", title: "Throughput 퍼센트와 roofline 의 peak" },
-            { id: "paper-nsight-compute-profiling-guide", title: "Nsight Compute Profiling Guide 의 metric 정의" },
-            { id: "counter-correlation", title: "Counter 상관으로 가설 세우기" },
+            { id: "throughput-vs-peak", title: "처리량 백분율의 분모는 장치 안의 각 부분마다 다르다" },
+            { id: "paper-nsight-compute-profiling-guide", title: "Nsight Compute Profiling Guide에서 정의한 처리량과 적중률" },
+            { id: "counter-correlation", title: "DRAM 처리량이 89%일 때 L2 적중률까지 보는 이유" },
           ],
         },
         {
           id: "profiling",
-          title: "Nsight 분석 순서",
+          title: "가장 긴 구간을 찾고 그 안에서 무엇을 기다리는지 확인한다",
           subsections: [
-            { id: "profiler-roles", title: "Nsight Systems 와 Nsight Compute 의 역할" },
-            { id: "paper-nsight-compute-triage", title: "Nsight Compute top-down triage workflow" },
+            { id: "profiler-roles", title: "Nsight Systems로 구간을 고르고 Nsight Compute로 원인을 좁힌다" },
+            { id: "paper-nsight-compute-triage", title: "Nsight Compute에서 병목을 좁히는 순서" },
           ],
         },
-        { id: "release-gate", title: "Performance ablation gate" },
+        { id: "release-gate", title: "같은 답을 냈는지 확인하고 전체 시간의 분포를 비교한다" },
       ],
       component: () => import("@/pages/articles/gpu/cuda-perf-analysis"),
     },

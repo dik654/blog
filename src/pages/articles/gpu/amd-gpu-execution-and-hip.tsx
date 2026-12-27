@@ -1,3 +1,5 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { GROUPS, TIME } from "./amd-gpu-execution-and-hip/viz/sectionHeads.shorts";
 import { CitationBlock } from "@/components/ui/citation";
 import NumericPath from "@/pages/articles/world-systems/NumericPath";
 import ReviewPrompts from "@/pages/articles/world-systems/ReviewPrompts";
@@ -19,139 +21,140 @@ export default function Article() {
   const sidebar = useCodeSidebar();
   return <div className="space-y-16">
     <section id="overview" data-teach-level="S" className="scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">1 · 같은 64개 덧셈을 다른 칩에 옮겨도 같은 방식으로 실행될까요</h2>
+      <h2 className="mb-6 text-2xl font-bold">1 · 다른 GPU에서 37번 덧셈은 누가 맡을까?</h2>
+      <ShortExplainer spec={GROUPS} />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <p className="leading-8">다른 회사의 장치에서 같은 프로그램을 실행하려면 먼저 답이 같아야 합니다. 그다음 어느 작업들이 함께 움직이고 어느 저장 공간을 나누는지 다시 확인합니다. 함수 이름을 바꾸는 일과 빠르게 실행되게 만드는 일에는 서로 다른 검사가 필요합니다.</p>
-        <p className="leading-8">이 글은 두 배열의 64개 원소를 더하는 요청을 AMD 장치 안으로 보냅니다. 작업 수는 유지하면서 실행 묶음과 명령, 저장 공간의 차이를 따라갑니다. 공식 구현 두 개를 비교하되 특정 제품의 성능 순위를 만들지는 않습니다.</p>
+        <p className="leading-8">두 배열에서 같은 번호의 원소를 하나씩 꺼내 더한다. 원소는 배열마다 64개다. 37번 덧셈은 GPU가 작업을 32개씩 묶으면 두 번째 묶음의 5번 자리에서, 64개씩 묶으면 첫 번째 묶음의 37번 자리에서 실행된다. 번호는 모두 0부터 센다.</p>
+        <p className="leading-8">CUDA 코드를 AMD GPU에서 실행할 수 있도록 HIP으로 옮긴다고 하자. 먼저 답이 같은지 확인한다. 그다음 어느 작업이 같은 명령을 수행하고 어느 저장 공간을 함께 쓰는지 살핀다. 두 회사가 공개한 구현을 비교하되 특정 제품의 성능 순위를 매기지는 않는다.</p>
       </div>
       <p data-stage-bridge="overview" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">
-            이식의 질문을 정확성과 실행 구조로 나눴습니다. 먼저 변하지 않는 입출력을 봅니다.
+            37번의 자리가 바뀌어도 어떤 입력으로 어떤 결과를 내야 하는지는 같다.
           </p>
     </section>
     <section id="black-box" data-teach-level="B" className="scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">2 · 입력과 답 사이에는 번역과 실행이 있습니다</h2>
+      <h2 className="mb-6 text-2xl font-bold">2 · 두 배열을 보내면 결과 하나가 돌아온다</h2>
+      <NumericPath title="같은 작업을 두 실행 환경에 제출하기" steps={[{"label": "입력", "value": "배열 두 개에 각 64개"}, {"label": "번역과 배치", "value": "해당 칩 명령"}, {"label": "출력", "value": "64개"}]} />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <p className="leading-8">주 프로그램이 입력 두 개를 보내고 계산할 함수를 제출합니다. 개발 도구는 함수를 해당 칩의 명령으로 바꿉니다. 장치는 작업들을 묶어 읽기·덧셈·쓰기를 진행합니다.</p>
-        <p className="leading-8">두 회사의 도구가 같은 덧셈을 표현해도 명령의 형태와 작업 묶음의 크기는 다를 수 있습니다. 답이 같은지 확인한 뒤 각 장치가 실제로 기다리는 지점을 찾아야 합니다.</p>
+        <p className="leading-8">컴파일러가 덧셈 함수를 대상 칩의 명령으로 바꾼다. 주 프로그램은 두 입력 배열을 GPU에 보내고 함수를 호출한다. GPU는 작업을 묶어 값을 읽고 더한 뒤 결과를 쓴다. 실행이 끝나면 주 프로그램이 결과 배열을 가져온다.</p>
+        <p className="leading-8">장치마다 덧셈 명령의 형태와 작업 묶음의 크기가 다를 수 있다. 답을 대조한 다음에는 각 장치가 어느 단계에서 기다리는지 확인한다.</p>
       </div>
-      <NumericPath title="같은 작업을 두 실행 환경에 제출하기" steps={[{"label": "입력", "value": "64개씩 2개"}, {"label": "번역과 배치", "value": "해당 칩 명령"}, {"label": "출력", "value": "64개"}]} />
-      <p data-stage-bridge="black-box" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">입출력이 같아도 내부 배치가 달라질 수 있습니다. 숫자를 정해 그 차이를 봅니다.</p>
+      <p data-stage-bridge="black-box" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">우선 64개 덧셈에 필요한 데이터의 양을 세어 보자.</p>
     </section>
     <section id="case" data-teach-level="0" className="scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">3 · 64명을 32명씩 묶으면 둘이고 64명씩 묶으면 하나입니다</h2>
+      <h2 className="mb-6 text-2xl font-bold">3 · 입력 512바이트를 읽고 결과 256바이트를 쓴다</h2>
       <ByteTotalViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <p className="leading-8">원소 하나가 4바이트인 64개 배열 두 개를 더합니다(가정). 두 입력 512바이트를 읽고 결과 256바이트를 써서 유효 데이터 768바이트와 덧셈 64번이 필요합니다. 64개 작업을 한 협력 묶음으로 제출합니다.</p>
-        <p className="leading-8">명령을 함께 진행할 단위가 32개면 두 묶음, 64개면 한 묶음입니다. 32개 단위에서 37번은 둘째 묶음의 5번입니다. 64개 단위에서는 첫째 묶음의 37번입니다. 묶음 수가 절반이라는 사실은 실행 시간이 절반이라는 증거가 아닙니다.</p>
+        <p className="leading-8">원소 하나가 4바이트라고 가정한다. 배열 하나는 64 × 4 = 256바이트다. 입력 배열 두 개를 읽고 결과 배열 하나를 쓰므로 유효 데이터는 총 768바이트다. 덧셈 64번을 한 블록에 맡긴다.</p>
+        <p className="leading-8">이 블록에서 한 번에 같은 명령에 참여할 작업 수가 32개면 두 묶음이고 64개면 한 묶음이다. 32개씩 묶으면 37번은 두 번째 묶음의 5번이다. 64개씩 묶으면 첫 번째 묶음의 37번이다. 묶음 수가 절반으로 줄어도 실행 시간이 절반으로 준다고 단정할 수 없다.</p>
       </div>
-      <p data-stage-bridge="case" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">같은 37번 작업의 이웃이 달라졌습니다. 그 이웃이 같은 명령에 참여하는 모습을 봅니다.</p>
+      <p data-stage-bridge="case" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">묶음이 바뀌면 37번과 함께 일하는 이웃도 달라진다.</p>
     </section>
     <section id="picture" data-teach-level="1" className="scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">4 · 함께 진행하는 범위가 바뀌면 서로 값을 건네는 규칙도 바뀝니다</h2>
+      <h2 className="mb-6 text-2xl font-bold">4 · 32비트로 37번 작업의 참여를 표시할 수 있을까?</h2>
       <LaneGroupingViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <p className="leading-8">각 작업이 자기 입력만 더하는 이번 사례에서는 묶음이 달라도 답이 같습니다. 그러나 이웃 값을 합치거나 어느 작업이 조건을 만족했는지 모으는 코드는 함께 진행하는 범위에 의존합니다.</p>
-        <p className="leading-8">0부터 31까지의 참여만 표현하는 32비트 표식을 그대로 쓰면 32부터 63까지를 표현할 자리가 없습니다. 64개를 한 묶음으로 쓰는 장치에 옮길 때 이런 숨은 가정을 찾아야 합니다.</p>
+        <p className="leading-8">각 작업이 자기 입력만 더하면 묶음이 달라도 답은 같다. 반면 이웃의 값을 모아 더하거나 어느 작업이 조건을 만족했는지 알아보려면 함께 실행되는 범위를 알아야 한다.</p>
+        <p className="leading-8">묶음 안의 자리를 비트 하나씩으로 표시하면 32비트로는 0~31번 자리만 나타낼 수 있다. 두 번째 묶음의 5번은 표시할 수 있지만 첫 번째 묶음의 37번은 표시할 수 없다. 64개씩 묶는 장치로 옮길 때 이런 가정을 확인한다.</p>
       </div>
-      <NumericPath title="37번 작업이 속하는 명령 묶음" steps={[{"label": "작업 번호", "value": "37"}, {"label": "32개 단위", "value": "묶음 1·위치 5"}, {"label": "64개 단위", "value": "묶음 0·위치 37"}]} />
-      <p data-stage-bridge="picture" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">단순한 덧셈은 안전해도 작업 사이 통신은 재검토해야 합니다. 이 구조가 필요한 이유를 살핍니다.</p>
+      <NumericPath title="37번 작업의 위치" steps={[{"label": "작업 번호", "value": "37"}, {"label": "32개 단위", "value": "묶음 1·위치 5"}, {"label": "64개 단위", "value": "묶음 0·위치 37"}]} />
+      <p data-stage-bridge="picture" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">함께 실행되는 작업들은 무엇을 공유하고 어떤 값을 따로 둘까?</p>
     </section>
     <section id="need" data-teach-level="2" className="scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">5 · 공통 명령은 공유하고 값은 각자 보관합니다</h2>
+      <h2 className="mb-6 text-2xl font-bold">5 · 덧셈 명령은 함께 쓰고 입력값은 따로 둔다</h2>
       <SharedPerLaneViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <p className="leading-8">한 묶음이 같은 동작을 수행하면 명령을 가져오고 해석하는 일을 함께할 수 있습니다. 대신 각 작업은 서로 다른 입력과 중간값을 갖습니다. 모든 작업에 같은 값과 작업마다 다른 값의 저장소를 구별하면 불필요한 복제를 줄일 수 있습니다.</p>
+        <p className="leading-8">같은 동작을 하는 작업들을 묶으면 명령을 가져오고 해석하는 일을 함께 할 수 있다. 입력과 중간값은 작업마다 다르다. 모든 작업이 공통으로 쓰는 값은 한 곳에 두면 불필요한 복제를 줄일 수 있다.</p>
         <p className="leading-8">
-            협력 묶음이 같은 입력 조각을 여러 번 사용하려면 함께 쓰는 공간도 필요합니다. 다만 이번 덧셈은 재사용이 없습니다. 중간 공간에 옮기는 명령과 대기만 더할 가능성이 있어 바로
-            읽고 쓰는 경로를 먼저 측정합니다.
+            블록이 같은 입력 조각을 여러 번 사용한다면 그 조각을 함께 쓸 공간에 옮겨 두면 좋다. 이번 덧셈에서는 각 입력을 한 번만 쓴다. 다른 공간으로 옮기면 복사 명령과 대기 시간만 늘 수 있으므로 바로 읽고 쓰는 경로부터 측정한다.
           </p>
       </div>
-      <p data-stage-bridge="need" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">공유할 명령과 따로 보관할 값의 역할을 구분했습니다. AMD에서 쓰는 이름을 붙입니다.</p>
+      <p data-stage-bridge="need" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">AMD 문서에서는 함께 실행하는 작업과 그 작업을 처리하는 장치를 어떻게 구분할까?</p>
     </section>
     <section id="names" data-teach-level="3" className="scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">6 · CU와 wavefront는 서로 다른 크기의 부품입니다</h2>
+      <h2 className="mb-6 text-2xl font-bold">6 · CU가 실행하는 작업 묶음을 웨이브프런트라고 한다</h2>
+      <WarpSizeTargetViz />
       <div className="overflow-x-auto rounded-xl border border-neutral-200 dark:border-neutral-800">
         <table data-role-name-table className="w-full table-fixed text-left text-sm leading-7">
           <caption className="sr-only">앞에서 본 역할에 이름 붙이기</caption>
           <thead className="hidden bg-neutral-50 sm:table-header-group dark:bg-neutral-900"><tr><th scope="col" className="w-[30%] p-3 align-top">앞에서 본 역할</th><th scope="col" className="p-3 align-top">이름과 이 사례에서의 뜻</th></tr></thead>
           <tbody>
-            <tr className="block border-t border-neutral-200 sm:table-row dark:border-neutral-800"><th scope="row" className="block break-words px-3 pb-0 pt-3 align-top font-medium sm:table-cell sm:pb-3">명령을 함께 진행하는 묶음</th><td className="block break-words p-3 align-top sm:table-cell">AMD에서는 wavefront라고 부릅니다. CDNA 계열의 계산은 64개가 기본 단위이고, lane은 이 묶음 안의 작업 위치입니다.</td></tr>
-            <tr className="block border-t border-neutral-200 sm:table-row dark:border-neutral-800"><th scope="row" className="block break-words px-3 pb-0 pt-3 align-top font-medium sm:table-cell sm:pb-3">묶음을 실행하는 처리 구역</th><td className="block break-words p-3 align-top sm:table-cell">Compute Unit, 줄여서 CU입니다. CUDA의 SM과 역할을 비교할 수 있지만 수와 배치를 그대로 환산할 수는 없습니다.</td></tr>
-            <tr className="block border-t border-neutral-200 sm:table-row dark:border-neutral-800"><th scope="row" className="block break-words px-3 pb-0 pt-3 align-top font-medium sm:table-cell sm:pb-3">각자의 값과 공통 값</th><td className="block break-words p-3 align-top sm:table-cell">각 작업의 벡터 값은 VGPR에, 묶음이 공통으로 쓰는 스칼라 값은 SGPR에 둡니다. CUDA register와 비교할 때도 종류별 역할을 먼저 맞춥니다.</td></tr>
-            <tr className="block border-t border-neutral-200 sm:table-row dark:border-neutral-800"><th scope="row" className="block break-words px-3 pb-0 pt-3 align-top font-medium sm:table-cell sm:pb-3">작업들이 직접 공유하는 공간</th><td className="block break-words p-3 align-top sm:table-cell">Local Data Share, 줄여서 LDS입니다. CUDA shared memory에 대응하는 역할입니다. LDS는 cache가 아니므로 내용을 채우고 사용하는 순서를 프로그램이 관리합니다.</td></tr>
-            <tr className="block border-t border-neutral-200 sm:table-row dark:border-neutral-800"><th scope="row" className="block break-words px-3 pb-0 pt-3 align-top font-medium sm:table-cell sm:pb-3">코드를 표현하고 실행하는 층</th><td className="block break-words p-3 align-top sm:table-cell">HIP은 CUDA와 비슷한 소스 표현과 실행 API를 제공합니다. ROCm은 compiler·runtime·수학 라이브러리·분석 도구를 포함하는 더 큰 소프트웨어 묶음입니다.</td></tr>
-            <tr className="block border-t border-neutral-200 sm:table-row dark:border-neutral-800"><th scope="row" className="block break-words px-3 pb-0 pt-3 align-top font-medium sm:table-cell sm:pb-3">계산용 구조와 그래픽을 함께 고려한 구조</th><td className="block break-words p-3 align-top sm:table-cell">CDNA는 데이터센터 계산 구조이고 RDNA는 그래픽과 계산을 함께 고려한 구조입니다. 제품명 하나로 OS와 라이브러리 지원까지 보장하지 않습니다.</td></tr>
+            <tr className="block border-t border-neutral-200 sm:table-row dark:border-neutral-800"><th scope="row" className="block break-words px-3 pb-0 pt-3 align-top font-medium sm:table-cell sm:pb-3">명령을 함께 실행하는 묶음</th><td className="block break-words p-3 align-top sm:table-cell">AMD는 이 묶음을 웨이브프런트(wavefront)라고 부른다. CDNA 계열은 작업 64개가 기본 단위다. 묶음 안의 자리 하나가 레인(lane)이다.</td></tr>
+            <tr className="block border-t border-neutral-200 sm:table-row dark:border-neutral-800"><th scope="row" className="block break-words px-3 pb-0 pt-3 align-top font-medium sm:table-cell sm:pb-3">묶음을 실행하는 장치</th><td className="block break-words p-3 align-top sm:table-cell">연산 장치(Compute Unit)를 줄여 CU라고 한다. CUDA의 SM과 역할을 비교할 수 있지만 개수나 내부 배치를 그대로 환산할 수는 없다.</td></tr>
+            <tr className="block border-t border-neutral-200 sm:table-row dark:border-neutral-800"><th scope="row" className="block break-words px-3 pb-0 pt-3 align-top font-medium sm:table-cell sm:pb-3">개별 값과 공통 값</th><td className="block break-words p-3 align-top sm:table-cell">레인마다 다른 벡터 값은 벡터 레지스터(VGPR)에, 묶음이 공통으로 쓰는 스칼라 값은 스칼라 레지스터(SGPR)에 둔다. CUDA 레지스터와 비교할 때도 역할부터 맞춘다.</td></tr>
+            <tr className="block border-t border-neutral-200 sm:table-row dark:border-neutral-800"><th scope="row" className="block break-words px-3 pb-0 pt-3 align-top font-medium sm:table-cell sm:pb-3">작업들이 직접 공유하는 공간</th><td className="block break-words p-3 align-top sm:table-cell">LDS(Local Data Share)는 CUDA의 공유 메모리에 대응한다. 어떤 데이터를 채우고 언제 사용할지는 프로그램이 관리한다. 캐시는 하드웨어가 관리한다.</td></tr>
+            <tr className="block border-t border-neutral-200 sm:table-row dark:border-neutral-800"><th scope="row" className="block break-words px-3 pb-0 pt-3 align-top font-medium sm:table-cell sm:pb-3">프로그램과 실행 도구</th><td className="block break-words p-3 align-top sm:table-cell">HIP은 CUDA와 비슷한 코드 작성 방식과 실행 API를 제공한다. ROCm은 컴파일러와 런타임, 수학 라이브러리와 분석 도구까지 포함한다.</td></tr>
+            <tr className="block border-t border-neutral-200 sm:table-row dark:border-neutral-800"><th scope="row" className="block break-words px-3 pb-0 pt-3 align-top font-medium sm:table-cell sm:pb-3">계산과 그래픽에 쓰이는 구조</th><td className="block break-words p-3 align-top sm:table-cell">CDNA는 데이터센터의 계산에, RDNA는 그래픽과 계산에 쓰인다. 운영체제와 라이브러리 지원 여부는 제품별로 확인한다.</td></tr>
           </tbody>
         </table>
       </div>
-      <WarpSizeTargetViz />
-      <p className="leading-8">실행 폭은 대상 환경에서 확인해야 합니다. ROCm 7.0의 HIP 문서는 gfx9의 warpSize를 64, gfx10 이상을 32로 설명하며 gfx10 이상에서 64를 지원하지 않는다고 명시합니다. RDNA ISA가 표현할 수 있는 wave64와 이 HIP runtime의 지원 범위는 구별해야 합니다. 이식 코드에서는 상수 대신 장치의 warpSize를 확인합니다.</p>
+      <p className="leading-8"><code>warpSize</code>는 명령에 참여하는 묶음의 폭이다. ROCm 7.0의 HIP 문서는 gfx9에서 64, gfx10 이상에서 32라고 명시한다. RDNA 명령어 규격(ISA)으로 64개 단위인 wave64를 표현할 수 있어도 이 버전의 HIP 런타임은 gfx10 이상에서 64를 지원하지 않는다. 이식할 때는 대상 장치의 <code>warpSize</code>를 조회한다.</p>
       <p data-stage-bridge="names" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">
-            대응하는 역할과 실제 자원 배치의 차이를 구별했습니다. 실제 64개 요청을 CU 안으로 보냅니다.
+            이제 CDNA4의 CU에서 37번 레인이 읽고 쓸 위치를 계산해 보자.
           </p>
     </section>
     <section id="mechanism" data-teach-level="4" className="scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">7 · CDNA4에서는 37번이 64개 wavefront의 37번 lane입니다</h2>
+      <h2 className="mb-6 text-2xl font-bold">7 · CDNA4에서 37번 레인은 148바이트 떨어진 값을 읽는다</h2>
       <LaneMemoryPathViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <p className="leading-8">MI350X·MI355X의 CDNA4를 대상으로 64 threads block 1개를 제출한다고 놓습니다. 이 block은 64개 lane으로 이루어진 wavefront 1개를 이룹니다. 37번 lane은 입력 A와 B의 148바이트 위치를 읽습니다. 각 lane의 load 결과는 VGPR에 놓이고 벡터 덧셈 뒤 결과를 씁니다. 공통 주소의 일부나 동일한 제어 값에는 스칼라 경로를 사용할 수 있지만 실제 배정은 compiler 결과로 확인합니다.</p>
-        <p className="leading-8">CDNA4에서는 CU의 L1 뒤에 XCD별 L2가 있습니다. 그다음 메모리 쪽 Infinity Cache와 제어기를 지나 HBM으로 갑니다. Cache에서 찾으면 다음 단계의 읽기를 줄입니다. NVIDIA의 32바이트 sector 계산을 AMD의 실제 전송 규칙이라고 옮겨 적지 않습니다. 64개 유효 읽기 256바이트와 특정 계층의 거래량은 다른 수치입니다.</p>
+        <p className="leading-8">MI350X와 MI355X에 쓰인 CDNA4에서 스레드 64개짜리 블록 하나를 실행한다고 하자. 레인 64개가 웨이브프런트 하나를 이룬다. 37번 레인은 입력 A와 B 각각의 시작점에서 37 × 4 = 148바이트 떨어진 값을 읽는다. 읽은 값은 레인별 VGPR에 놓인다. 벡터 덧셈을 한 뒤 같은 번호의 결과를 쓴다. 공통 주소의 일부나 같은 제어 값은 스칼라 경로를 쓸 수 있다. 실제 배정은 컴파일러가 만든 명령을 확인해야 한다.</p>
+        <p className="leading-8">CU의 L1 다음에는 연산 칩(XCD)마다 L2가 있다. 그다음에는 메모리 쪽의 인피니티 캐시(Infinity Cache)와 제어기를 거쳐 HBM에 닿는다. 캐시에서 값을 찾으면 다음 단계에서 덜 읽는다. 배열 하나에서 읽는 유효 데이터 256바이트와 각 계층의 전송량은 다를 수 있다. NVIDIA의 32바이트 섹터 계산을 AMD의 실제 전송 규칙으로 가정할 수는 없다.</p>
         <LdsBankViz />
-        <p className="leading-8">CDNA4 백서 2258402-C의 9쪽은 LDS를 160KB라고 명시합니다. 비교할 CDNA3까지의 LDS는 bank가 32개이고, bank마다 32비트(4바이트) 항목을 512개씩 담았습니다. bank 수, bank당 항목 수, 항목 크기를 차례로 곱하면 64KB가 나옵니다.</p>
+        <p className="leading-8">CDNA4 백서 2258402-C의 9쪽에 따르면 LDS 용량은 160 KB다. 이전 세대인 CDNA3까지는 LDS를 뱅크 32개로 나눴다. 각 뱅크에는 32비트, 곧 4바이트인 항목이 512개씩 들어갔다. 따라서 용량은 32 × 512 × 4 = 65,536바이트였다. 1 KB를 1,024바이트로 세면 64 KB다.</p>
       </div>
-      <NumericPath title="CDNA3 LDS 용량을 단위별로 곱하기" steps={[{"label": "bank 수", "value": "32개"}, {"label": "× bank당 항목 512개", "value": "16,384개", "detail": "LDS 전체의 32비트 칸 수"}, {"label": "× 항목당 4바이트", "value": "65,536바이트", "detail": "1KB=1,024바이트로 나누면 64KB"}]} />
+      <NumericPath title="CDNA3 LDS 용량을 단위별로 곱하기" steps={[{"label": "뱅크 수", "value": "32개"}, {"label": "× 뱅크당 항목 512개", "value": "16,384개", "detail": "LDS 전체의 32비트 칸 수"}, {"label": "× 항목당 4바이트", "value": "65,536바이트", "detail": "1KB=1,024바이트로 나누면 64KB"}]} />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <p className="leading-8">bank 하나가 한 번에 32비트, 곧 4바이트를 읽으므로 32개 bank가 한 클록에 함께 읽는 양은 32×4 = 128바이트입니다. 이 기준에서 CDNA4는 bank 수를 늘려 용량을 160KB로 키우고 “doubles the read bandwidth to 256 bytes per clock”, 곧 클록당 읽기 대역폭을 256바이트로 두 배 늘렸습니다.</p>
-        <p className="leading-8">그래서 CDNA3의 64KB·32 banks 규칙을 MI355X에 그대로 대입하지 않습니다. 서로 다른 주소가 동시에 같은 bank 자원을 요구하면 접근이 나뉠 수 있습니다. 백서는 CDNA4의 정확한 bank 수를 적지 않으므로 bank 수와 명령별 읽기 묶음은 target의 ISA 문서와 측정으로 확인합니다. 단순히 CUDA용 padding 하나를 복사해서 끝내지 않습니다.</p>
+        <p className="leading-8">CDNA3에서 뱅크 하나는 한 번에 4바이트를 읽는다. 뱅크 32개가 한 클록에 함께 읽는 양은 32 × 4 = 128바이트다. 백서는 CDNA4에서 뱅크 수를 늘리면서 용량을 160 KB로 키웠고 “doubles the read bandwidth to 256 bytes per clock”이라고 적었다. 클록당 읽기 대역폭이 256바이트로 두 배가 됐다는 뜻이다.</p>
+        <p className="leading-8">서로 다른 주소가 동시에 같은 뱅크를 요구하면 접근을 여러 번으로 나눠야 할 수 있다. 백서에는 CDNA4의 정확한 뱅크 수가 없다. MI355X에서는 CDNA3의 64 KB와 뱅크 32개라는 조건을 그대로 쓸 수 없다. CUDA에서 쓴 패딩을 적용하기 전에 대상 장치의 뱅크 수와 명령별 읽기 단위를 ISA 문서와 측정으로 확인한다.</p>
         <VgprPressureViz />
-        <p className="leading-8">VGPR 사용량이 커지면 동시에 머물 수 있는 wave 수가 줄거나 private scratch로 spill될 수 있습니다. LDS를 많이 쓰는 block도 상주 자원을 제한합니다. 64개를 더하는 코드에 불필요한 임시 배열을 추가하면 덧셈 수가 그대로여도 느려질 수 있습니다.</p>
-        <p className="leading-8">공유 공간을 사용하는 변형에서는 모든 필요 thread가 block barrier에 참여해야 합니다. 한 wave라는 이유로 동기화와 메모리 가시성 규칙을 생략하지 않습니다. 비동기 copy도 제출·완료·소비를 구별하며 target이 제공하는 명령과 runtime의 의미를 확인합니다.</p>
+        <p className="leading-8">웨이브프런트마다 VGPR을 많이 쓰면 함께 머물 수 있는 웨이브프런트가 줄거나 일부 값이 전용 임시 메모리(private scratch)로 밀려날 수 있다. 이 현상이 스필이다. 블록마다 사용하는 LDS의 양도 동시에 머물 수 있는 블록 수를 제한한다. 덧셈은 똑같이 64번 하더라도 불필요한 임시 배열을 넣으면 느려질 수 있다.</p>
+        <p className="leading-8">공유 공간을 쓰는 변형에서는 필요한 모든 스레드가 블록 동기화 지점에 도달해야 한다. 웨이브프런트 하나로 실행해도 동기화와 메모리 가시성 규칙을 따라야 한다. 비동기 복사에서는 요청을 보낸 시점과 복사 완료 시점, 값을 쓰기 시작하는 시점을 구분하고 대상 장치의 명령과 런타임이 각각 무엇을 보장하는지 확인한다.</p>
       </div>
-      <p data-stage-bridge="mechanism" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">같은 64개가 어느 실행 단위와 저장소를 지나는지 확인했습니다. 이제 공식 코드의 번호 계산에 대입합니다.</p>
+      <p data-stage-bridge="mechanism" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">37번의 위치를 AMD가 공개한 코드로도 계산해 보자.</p>
     </section>
     <section id="source" data-teach-level="5" className="scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">8 · AMD 예제의 2차원 번호도 64×1로 놓으면 37을 만듭니다</h2>
+      <h2 className="mb-6 text-2xl font-bold">8 · AMD 예제는 두 좌표를 원소 번호 37로 바꾼다</h2>
       <BoundsCheckViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <p className="leading-8">고정 commit cdf9d101…의 HIP-Examples vectoradd_float는 x와 y를 계산합니다. 이어 i = y×width + x로 1차원 주소를 만듭니다. 이 글의 64개를 width 64·height 1, block 64×1로 놓으면 37번은 x=37·y=0, 따라서 i = 37입니다. 입력 b[37]과 c[37]을 더해 출력 a[37]에 씁니다.</p>
-        <p className="leading-8">원본 예제의 기본 입력은 1024×1024이고 block은 16×16입니다. 64×1은 함수 규칙에 대입한 학습 사례입니다. 원본은 i&lt;width×height를 검사합니다. 일반적인 2차원 비정렬 폭에서는 x&lt;width와 y&lt;height를 각각 검사하는 것과 다릅니다. 바뀐 크기로 실제로 수정할 때는 축별 경계와 launch를 함께 검증해야 합니다.</p>
-        <p className="leading-8">사이드바에는 소스를 변경하지 않고 보관했습니다. HIP의 include·할당·복사·launch 표현도 함께 확인할 수 있습니다. 오래된 예제 commit의 동작 표현을 현재 모든 ROCm 지원 장치의 성능 보장으로 확대하지 않습니다.</p>
+        <p className="leading-8">ROCm HIP-Examples의 커밋 <code>cdf9d101…</code>에서 <code>vectoradd_float</code> 함수는 x와 y를 먼저 구하고 <code>i = y × width + x</code>로 원소 번호를 계산한다. 너비 64, 높이 1, 블록 크기 64 × 1로 놓으면 x = 37, y = 0이므로 i = 37이다. 함수는 <code>b[37]</code>과 <code>c[37]</code>을 더해 <code>a[37]</code>에 쓴다.</p>
+        <p className="leading-8">원본의 배열은 1,024 × 1,024이고 블록은 16 × 16이다. 64 × 1은 번호를 구하는 규칙만 적용해 본 예다. 원본은 <code>i &lt; width × height</code>를 검사한다. 배열 너비가 블록 너비의 배수가 아닐 때는 이 조건을 만족해도 x가 범위를 벗어날 수 있다. 크기를 바꿀 때는 <code>x &lt; width</code>와 <code>y &lt; height</code>를 각각 확인하고 호출할 블록 수도 함께 검증한다.</p>
+        <p className="leading-8">옆에서 열어 볼 수 있는 원본 파일에는 HIP 헤더를 포함하는 구문과 메모리 할당, 복사와 커널 호출도 들어 있다. 이 커밋의 예제가 현재 ROCm이 지원하는 모든 장치의 성능을 보장하지는 않는다.</p>
       </div>
-      <CodeViewButton label="AMD vectoradd_hip.cpp · 46–61행" onClick={() => sidebar.open("hip-kernel", codeRefs["hip-kernel"])} /><SourceApplication source="ROCm HIP-Examples ·cdf9d101 ·54–56행" excerpt="int i = y * width + x;" application="width 64·height 1·x=37·y=0이면 i = 37입니다. 입력과 출력의 이름이 CUDA 샘플과 다르므로 배열 역할을 먼저 맞춥니다." /><CitationBlock source="ROCm HIP-Examples ·cdf9d101 ·54–56행" citeKey={1} href="https://github.com/ROCm/HIP-Examples/blob/cdf9d101acd9a3fc89ee750f73c1f1958cbd5cc3/vectorAdd/vectoradd_hip.cpp">ROCm HIP-Examples ·cdf9d101 ·54 –56 행</CitationBlock>
-      <p data-stage-bridge="source" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">AMD 원문의 번호가 37로 확인됐습니다. 같은 번호를 만드는 CUDA 원문과 이식 시 검사할 가정을 대조합니다.</p>
+      <CodeViewButton label="AMD vectoradd_hip.cpp · 46–61행" onClick={() => sidebar.open("hip-kernel", codeRefs["hip-kernel"])} /><SourceApplication source="ROCm HIP-Examples ·cdf9d101 ·54–56행" excerpt="int i = y * width + x;" application="너비 64, 높이 1에 x = 37, y = 0을 넣으면 i = 37이다. CUDA 예제와 변수 이름이 다르니 각 배열의 역할부터 맞춘다." /><CitationBlock source="ROCm HIP-Examples ·cdf9d101 ·54–56행" citeKey={1} href="https://github.com/ROCm/HIP-Examples/blob/cdf9d101acd9a3fc89ee750f73c1f1958cbd5cc3/vectorAdd/vectoradd_hip.cpp">54~56행에서 원소 번호 i를 구하고 범위를 검사한 뒤 두 값을 더한다.</CitationBlock>
+      <p data-stage-bridge="source" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">CUDA 코드도 원소 번호 37을 구한다. 이 번호만 같으면 그대로 옮겨도 될까?</p>
     </section>
     <section id="comparison" data-teach-level="6" className="scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">9 · 이름을 바꿔도 32개라는 가정은 자동으로 바뀌지 않습니다</h2>
+      <h2 className="mb-6 text-2xl font-bold">9 · 함수 이름을 바꿔도 32비트로는 37번 비트를 담지 못한다</h2>
+      <BallotWidthViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <p className="leading-8">CUDA 원문의 64×0 + 37과 HIP 원문의 0×64 + 37은 같은 위치를 가리킵니다. 독립적인 덧셈이라 답을 보존하기 쉽습니다.</p>
-        <p className="leading-8">HIPIFY 문서는 “HIPIFY does not automatically convert all CUDA code into HIP code seamlessly”라고 적어, 지원 목록 밖의 구문은 사람이 검사해야 한다고 밝힙니다.</p>
-        <p className="leading-8">이 글은 inline PTX와 상수 32에 기댄 lane mask를 그 검사 후보로 꼽지만, HIPIFY 문서에서 inline PTX를 명시한 문장은 2026-10-09 기준 확인하지 못했습니다. 특정 라이브러리 구현의 성능까지 자동 변환하지는 않습니다.</p>
-        <BallotWidthViz />
-        <p className="leading-8">32비트 mask가 실제로 어디서 깨지는지는 HIP 문서가 보여 줍니다. HIP의 <code>__ballot</code>은 각 lane의 조건을 비트 하나씩 모은 값을 <code>unsigned long long</code>으로 돌려줍니다.</p>
-        <p className="leading-8">HIP 문서는 이 차이를 “the __ballot and __activemask built-ins in HIP have a 64-bit return value (unlike the 32-bit value returned by the CUDA built-ins)”라고 적습니다.</p>
-        <p className="leading-8">37번 lane의 조건은 결과의 37번 비트에 들어갑니다. CUDA 코드처럼 이 값을 32비트 변수에 받으면 0–31번 비트만 남으므로 37번 lane의 참여가 사라집니다.</p>
-        <p className="leading-8">이식할 때는 먼저 할당·복사·launch·완료 확인을 맞추고 CPU 결과와 비교합니다. 다음에는 상수 32 대신 target의 warpSize와 지원되는 mask 형식이 필요한 곳을 검사합니다. 마지막으로 장치별 register·LDS·메모리 counter를 보고 block 크기와 데이터 배치를 측정합니다. 64개 단순 덧셈과 wave 안 reduction을 같은 난이도의 이식으로 보지 않습니다.</p>
-        <p className="leading-8">행렬 연산에서는 CDNA의 MFMA와 RDNA3 이후의 WMMA 명령군을 구별합니다. Dtype·shape·target에 따라 실제 명령은 달라집니다. 이번 64개 덧셈은 행렬곱이 아니어서 MFMA를 넣을 이유가 없습니다.</p>
-        <p className="leading-8">두 명령군을 함께 다루는 상위 라이브러리가 rocWMMA입니다. rocWMMA 문서는 “The API is seamless across the supported CDNA and RDNA architectures.”라고 적습니다. 다만 세대별 지원 GPU 표는 2026-10-09 기준 확인하지 못했으므로 선택한 ROCm 릴리스의 지원표로 target을 확인합니다.</p>
-        <p className="leading-8">문서 기준은 ROCm 7.0.0의 HIP 문법·실행 모델과 CDNA4 ISA입니다. 제품 내부 구성은 2025-10-01 개정 백서에 고정했습니다. CDNA5 같은 후속 발표를 이 글의 실제 검증 target으로 섞지 않습니다. 설치할 때는 선택한 ROCm 릴리스의 GPU·OS 지원표를 따로 확인합니다.</p>
+        <p className="leading-8">CUDA가 계산한 64 × 0 + 37과 HIP이 계산한 0 × 64 + 37은 모두 37이다. 각자 맡은 원소끼리 더하는 연산은 두 구현의 입력과 출력만 잘 구별해도 답을 대조하기 쉽다.</p>
+        <p className="leading-8">HIPIFY 문서에는 “HIPIFY does not automatically convert all CUDA code into HIP code seamlessly”라고 적혀 있다. 자동 변환을 지원하지 않는 구문은 사람이 살펴야 한다.</p>
+        <p className="leading-8">예를 들면 코드에 직접 넣은 PTX 명령과 32개를 가정한 레인 마스크를 살펴볼 수 있다. 다만 2026년 10월 9일에 확인한 HIPIFY 문서에서는 인라인 PTX를 명시한 문장을 찾지 못했다. 특정 라이브러리 구현의 성능까지 자동으로 옮겨지지는 않는다.</p>
+        <p className="leading-8">HIP의 <code>__ballot</code>은 레인별 조건을 비트 하나씩으로 모아 <code>unsigned long long</code> 형식으로 돌려준다.</p>
+        <p className="leading-8">HIP 문서는 “the __ballot and __activemask built-ins in HIP have a 64-bit return value (unlike the 32-bit value returned by the CUDA built-ins)”라고 설명한다. HIP의 두 함수가 돌려주는 값은 64비트이고 CUDA의 대응 함수가 돌려주는 값은 32비트다.</p>
+        <p className="leading-8">37번 레인의 조건은 결과의 37번 비트에 들어간다. 이 값을 32비트 변수에 받으면 0~31번 비트만 남아 37번 레인의 참여를 알 수 없다.</p>
+        <p className="leading-8">이식할 때는 메모리 할당과 복사, 커널 호출 및 완료 확인부터 맞추고 CPU가 계산한 답과 비교한다. 다음으로 32를 상수로 쓴 곳에 대상 장치의 <code>warpSize</code>와 지원하는 마스크 형식을 써야 하는지 살핀다. 마지막으로 장치별 레지스터와 LDS 사용량, 메모리 전송 지표를 보며 블록 크기와 데이터 배치를 바꿔 측정한다. 웨이브프런트 안에서 값을 하나로 모으는 연산은 독립적인 덧셈 64번보다 확인할 조건이 많다.</p>
+        <p className="leading-8">행렬 계산에는 CDNA의 MFMA와 RDNA3 이후의 WMMA 명령이 있다. 실제 명령은 데이터 형식과 행렬 크기, 대상 장치에 따라 달라진다. 이번처럼 독립적인 덧셈만 64번 하는 작업에는 행렬곱 명령인 MFMA를 쓸 이유가 없다.</p>
+        <p className="leading-8">두 명령 계열을 다루는 상위 라이브러리가 rocWMMA다. 문서는 “The API is seamless across the supported CDNA and RDNA architectures.”라고 설명한다. 지원하는 두 구조에서 공통 API를 쓸 수 있다는 뜻이다. 2026년 10월 9일 확인 당시 세대별 지원 GPU 표는 확인하지 못했다. 실제 대상 장치는 선택한 ROCm 릴리스의 지원표에서 따로 확인한다.</p>
+        <p className="leading-8">이 글은 ROCm 7.0.0의 HIP 문법과 실행 모델, CDNA4 ISA를 기준으로 한다. 제품 내부 구성은 2025년 10월 1일 개정 백서를 따랐다. CDNA5 등 후속 발표는 검증 범위에서 뺐다. 설치할 때는 선택한 ROCm 릴리스가 GPU와 운영체제를 모두 지원하는지 확인한다.</p>
       </div>
-      <CodeViewButton label="NVIDIA vectorAdd.cu ·같은 37번 계산" onClick={() => sidebar.open("cuda-kernel", codeRefs["cuda-kernel"])} /><SourceApplication source="NVIDIA vectorAdd ·3f1c509 ·49행" excerpt="int i = blockDim.x * blockIdx.x + threadIdx.x;" application="64×0 + 37 = 37은 HIP의 0×64 +37과 같습니다. 주소가 같다는 검증은 실행 묶음 크기와 속도까지 같다는 검증이 아닙니다." /><CitationBlock source="NVIDIA vectorAdd ·3f1c509 ·49행" citeKey={2} href="https://github.com/NVIDIA/cuda-samples/blob/3f1c50965017932fc81e6d94a3fc9e04c105b312/Samples/0_Introduction/vectorAdd/vectorAdd.cu">NVIDIA vectorAdd ·3f1c509 ·49 행</CitationBlock><CitationBlock source="AMD HIP7.0.0 ·hardware implementation" citeKey={3} href="https://rocm.docs.amd.com/projects/HIP/en/docs-7.0.0/understand/hardware_implementation.html">CU·wavefront와 실행 계층. 특정 SKU의 성능 수치는 아닙니다.</CitationBlock><CitationBlock source="AMD CDNA4 Architecture 2258402-C ·9쪽" citeKey={4} href="https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/white-papers/amd-cdna-4-architecture-whitepaper.pdf">LDS 160KB, CDNA3의 32 banks×512 entries×32비트, CDNA4의 클록당 256바이트 읽기와 메모리 계층의 세대별 구성.</CitationBlock><CitationBlock source="AMD CDNA4 ISA ·Matrix Arithmetic" citeKey={5} href="https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/instruction-set-architectures/amd-instinct-cdna4-instruction-set-architecture.pdf">MFMA 명령의 target·operand·shape는 해당 ISA로 확인합니다.</CitationBlock>
-      <CitationBlock source="HIP 7.0.0 · warpSize" citeKey={6} href="https://rocm.docs.amd.com/projects/HIP/en/docs-7.0.0/how-to/hip_cpp_language_extensions.html#warpsize">장치별 warpSize와 HIP의 지원 범위를 확인합니다.</CitationBlock>
-      <CitationBlock source="AMD HIPIFY · documentation" citeKey={7} href="https://rocm.docs.amd.com/projects/HIPIFY/en/latest/index.html">자동 변환의 한계 문장만 확인했습니다. inline PTX를 명시한 unsupported 목록은 확인하지 못했습니다.</CitationBlock>
-      <CitationBlock source="AMD rocWMMA · What is rocWMMA" citeKey={8} href="https://rocm.docs.amd.com/projects/rocWMMA/en/latest/what-is-rocwmma.html">CDNA·RDNA 공통 API 문장만 확인했습니다. 세대별 지원 GPU 표는 확인하지 못했습니다.</CitationBlock>
-      <CitationBlock source="HIP 7.0.0 · Warp vote and ballot functions" citeKey={9} href="https://rocm.docs.amd.com/projects/HIP/en/docs-7.0.0/how-to/hip_cpp_language_extensions.html#warp-vote-and-ballot-functions"><code>__ballot</code>·<code>__activemask</code>의 64비트 반환값과 CUDA 32비트 반환값의 차이(2026-10-09 확인).</CitationBlock>
-      <p data-stage-bridge="comparison" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">소스 수준의 같은 답과 장치별 성능을 따로 검사하는 순서를 얻었습니다. 남는 한계를 정리합니다.</p>
+      <CodeViewButton label="NVIDIA vectorAdd.cu ·같은 37번 계산" onClick={() => sidebar.open("cuda-kernel", codeRefs["cuda-kernel"])} /><SourceApplication source="NVIDIA vectorAdd ·3f1c509 ·49행" excerpt="int i = blockDim.x * blockIdx.x + threadIdx.x;" application="64 × 0 + 37과 HIP의 0 × 64 + 37은 같은 원소를 가리킨다. 묶음 크기나 속도까지 같다고 볼 수는 없다." /><CitationBlock source="NVIDIA vectorAdd ·3f1c509 ·49행" citeKey={2} href="https://github.com/NVIDIA/cuda-samples/blob/3f1c50965017932fc81e6d94a3fc9e04c105b312/Samples/0_Introduction/vectorAdd/vectorAdd.cu">49행에서 블록 크기와 블록 번호, 스레드 번호로 원소 번호를 구한다.</CitationBlock><CitationBlock source="AMD HIP7.0.0 ·hardware implementation" citeKey={3} href="https://rocm.docs.amd.com/projects/HIP/en/docs-7.0.0/understand/hardware_implementation.html">CU와 웨이브프런트의 관계를 설명한다. 제품별 성능은 따로 측정해야 한다.</CitationBlock><CitationBlock source="AMD CDNA4 Architecture 2258402-C ·9쪽" citeKey={4} href="https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/white-papers/amd-cdna-4-architecture-whitepaper.pdf">CDNA3의 뱅크 32개에 각 512개씩 들어간 32비트 항목과 CDNA4의 LDS 용량 160 KB, 클록당 읽기 256바이트를 비교한다. 메모리 계층의 세대별 구성도 확인할 수 있다.</CitationBlock><CitationBlock source="AMD CDNA4 ISA ·Matrix Arithmetic" citeKey={5} href="https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/instruction-set-architectures/amd-instinct-cdna4-instruction-set-architecture.pdf">MFMA 명령이 지원하는 장치와 피연산자, 행렬 크기를 확인한다.</CitationBlock>
+      <CitationBlock source="HIP 7.0.0 · warpSize" citeKey={6} href="https://rocm.docs.amd.com/projects/HIP/en/docs-7.0.0/how-to/hip_cpp_language_extensions.html#warpsize">장치별 warpSize와 HIP의 지원 범위를 확인한다.</CitationBlock>
+      <CitationBlock source="AMD HIPIFY · documentation" citeKey={7} href="https://rocm.docs.amd.com/projects/HIPIFY/en/latest/index.html">자동 변환의 한계를 설명한다. 인라인 PTX를 명시한 미지원 목록은 확인하지 못했다.</CitationBlock>
+      <CitationBlock source="AMD rocWMMA · What is rocWMMA" citeKey={8} href="https://rocm.docs.amd.com/projects/rocWMMA/en/latest/what-is-rocwmma.html">CDNA와 RDNA에서 쓰는 공통 API를 설명한다. 원문 검토 당시 세대별 지원 GPU 표는 확인하지 못했다.</CitationBlock>
+      <CitationBlock source="HIP 7.0.0 · Warp vote and ballot functions" citeKey={9} href="https://rocm.docs.amd.com/projects/HIP/en/docs-7.0.0/how-to/hip_cpp_language_extensions.html#warp-vote-and-ballot-functions"><code>__ballot</code>·<code>__activemask</code>는 HIP에서 64비트, CUDA에서 32비트 값을 반환한다. 2026년 10월 9일 확인한 내용이다.</CitationBlock>
+      <p data-stage-bridge="comparison" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">37번의 결과와 참여 비트를 확인하고 나면 장치별 실행 시간을 비교할 차례다.</p>
     </section>
     <section id="limits" data-teach-level="7" className="scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">10 · 큰 묶음 하나가 작은 묶음 둘보다 빠르다는 결론은 나오지 않습니다</h2>
+      <h2 className="mb-6 text-2xl font-bold">10 · 묶음 수가 절반으로 줄면 실행 시간도 절반이 될까?</h2>
+      <ShortExplainer spec={TIME} />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <p className="leading-8">한 명령에 참여하는 논리적 작업 수를 실행 묶음의 폭이라고 합니다. 실제 명령 처리량·메모리 대기·분기 경로·동시 상주 자원이 실행 시간을 정합니다. 64개로 묶인다고 32개보다 2배 빠르거나 느리다고 단정할 수 없습니다.</p>
-        <p className="leading-8">같은 GPU라도 compute·memory partition 설정과 대상 compiler 옵션을 확인합니다. 설정이 달라지면 보이는 자원과 주소 접근 경로도 달라질 수 있습니다. GPU의 정확한 SKU, gfx target, ROCm·driver 버전, dtype, 배열 크기와 device 완료 기준을 기록하고 비교합니다.</p>
-        <p className="leading-8">이번 환경에서는 AMD 장치 실행이나 HIP compile을 수행하지 않았습니다. 원문 보존과 주소·바이트 계산만 검증했습니다. 실제 이식은 경계 입력에서도 답이 맞고 동기화 오류가 없어야 끝납니다. 전체 완료 시간과 counter도 같은 조건에서 확인합니다.</p>
+        <p className="leading-8">실행 묶음의 폭은 한 명령에 참여하는 논리적 작업 수다. 묶음의 폭이 32에서 64로 바뀌었다고 두 배 빠르거나 느리다고 단정할 수 없다. 실제 명령 처리량과 메모리 대기, 분기 경로와 동시에 쓸 수 있는 자원에 따라 시간이 달라진다.</p>
+        <p className="leading-8">같은 GPU도 연산 구역과 메모리 구역 설정, 컴파일러 옵션에 따라 사용할 수 있는 자원과 주소에 접근하는 경로가 달라질 수 있다. 정확한 GPU 모델명(SKU), gfx 대상, ROCm 및 드라이버 버전, 데이터 형식, 배열 크기와 장치의 실행이 끝났다고 보는 기준을 함께 기록한다.</p>
+        <p className="leading-8">여기서는 원본 코드를 대조하고 원소 위치와 바이트 수를 검산했다. HIP 코드를 컴파일하거나 AMD 장치에서 실행하지는 않았다. 실제로 옮긴 코드는 경계에서도 답을 확인하고 동기화 오류가 없는지 검사해야 한다. 전체 완료 시간과 성능 지표도 같은 조건에서 측정한다.</p>
       </div>
-      <p data-stage-bridge="limits" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">이식할 때 보존할 답과 다시 측정할 실행 조건을 분리했습니다.</p>
+      <p data-stage-bridge="limits" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">이 예에서 보존할 값은 37번의 계산 결과다. 묶음의 폭과 레인 번호, 실제 처리량은 대상 장치에서 확인한다.</p>
     </section>
-    <ReviewPrompts questions={["64개로 묶인 CDNA wavefront에서 37번의 lane은 몇 번입니까? (답: 7절)", "32비트 참여 mask를 CDNA의 64개 wave에 그대로 쓰면 무엇을 놓칩니까? (답: 4·9절)", "CDNA3의 LDS 64KB 규칙을 MI355X에 그대로 대입해도 될까요? (답: 7절)"]} />
-    <CodeSidebar codeRefKey={sidebar.codeRefKey} codeRef={sidebar.codeRef} onClose={sidebar.close} onNavigate={sidebar.navigate} codeRefs={codeRefs} fileTrees={fileTrees} projectMetas={{ cuda: { id: "cuda", label: "NVIDIA cuda-samples · v13.0", badgeClass: "bg-sky-50 border-sky-300 text-sky-800" }, hip: { id: "hip", label: "ROCm HIP-Examples · pinned source", badgeClass: "bg-amber-50 border-amber-300 text-amber-800" } }} />
+    <ReviewPrompts questions={["CDNA의 64개 묶음에서 37번 작업은 몇 번 레인에 놓일까? (7절)", "64개 묶음의 참여를 32비트로 표시하면 무엇을 놓칠까? (4절과 9절)", "MI355X에도 CDNA3의 LDS 64 KB를 가정할 수 있을까? (7절)"]} />
+    <CodeSidebar codeRefKey={sidebar.codeRefKey} codeRef={sidebar.codeRef} onClose={sidebar.close} onNavigate={sidebar.navigate} codeRefs={codeRefs} fileTrees={fileTrees} projectMetas={{ cuda: { id: "cuda", label: "NVIDIA cuda-samples · v13.0", badgeClass: "bg-sky-50 border-sky-300 text-sky-800" }, hip: { id: "hip", label: "ROCm HIP-Examples · 보관한 원본", badgeClass: "bg-amber-50 border-amber-300 text-amber-800" } }} />
   </div>;
 }

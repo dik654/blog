@@ -221,10 +221,10 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   },
   "gpu/cuda-perf-analysis": {
     "action": "keep",
-    "rationale": "본문은 그대로 두고 읽기를 돕는 Viz만 더해 파일 줄 수가 검토 기준을 넘었습니다. 글의 질문과 학습 단위는 바뀌지 않았습니다. 질문: CUDA 성능 분석: timing, Roofline, profiler",
-    "sharedGate": "본문의 사례 숫자와 새 Viz의 숫자가 같은 계산으로 일치하는지 대조합니다.",
+    "rationale": "한 실행의 전체 시간과 커널 시간을 나눠 재고 같은 실행에서 옮긴 바이트 수로 처리율을 구한다. 바뀌지 않은 구간까지 더해 개선 폭을 구한다.",
+    "sharedGate": "출력값이 같은 조건에서 장치 이벤트로 잰 시간과 실행 전체의 중앙값을 구분해 비교한다.",
     "status": "reviewed",
-    "reviewedAt": "2026-11-07"
+    "reviewedAt": "2026-12-28"
   },
   "ai/mixture-of-experts": {
     "action": "keep",
@@ -1297,9 +1297,9 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "gpu/cuda-basics": {
     "action": "keep",
     "status": "implemented",
-    "reviewedAt": "2026-10-04",
-    "rationale": "실제본문의64개사례와S→B→0…7흐름을확인하고역할표·원문근거·관측경계만보강했습니다. 64개·thread37·lane5·주소148B·유효768B. CC6.0+sector범위와원본50000/256설정을분리.",
-    "sharedGate": "기초6·심화4답anchor대조,고정원문SHA,28수치검산,390/1440코드패널및화면실제검수.실측성능을주장하지않습니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "길이 64인 두 배열을 장치에 복사하고 계산을 요청한 뒤 결과를 가져온다. 코드의 범위 검사와 완료 대기가 이 순서에서 각기 어떤 일을 하는지 살핀다.",
+    "sharedGate": "37번을 맡는 스레드를 찾아 두 입력을 더한 값이 호스트에 돌아온 시점을 설명한다."
   },
   "gpu/gpu-arch-hopper": KEEP("TMA·cluster·precision feature를 같은 Hopper compatibility gate 아래 비교하는 generation overview입니다."),
   "gpu/hw-gpu-comparison": {
@@ -2116,16 +2116,16 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "gpu/amd-gpu-execution-and-hip": {
     "action": "keep",
     "status": "implemented",
-    "reviewedAt": "2026-10-04",
-    "rationale": "실제본문의64개사례와S→B→0…7흐름을확인하고역할표·원문근거·관측경계만보강했습니다. 64개·CDNAwave64·lane37·주소148B. HIP7warpSize32/64근거,CDNA4LDS160KB와원본1024×1024를대조.",
-    "sharedGate": "기초6·심화4답anchor대조,고정원문SHA,28수치검산,390/1440코드패널및화면실제검수.실측성능을주장하지않습니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "64개 덧셈 중 37번이 장치에 따라 어느 묶음에서 실행되는지 추적한다. 입력 주소와 참여 비트를 정하고 두 구현에서 같은 위치의 결과를 읽는다.",
+    "sharedGate": "실행 묶음의 폭을 바꿔도 37번의 두 입력과 결과가 그대로인지 확인한다."
   },
   "gpu/hbm-stack-and-memory-requests": {
     "action": "keep",
     "status": "implemented",
-    "reviewedAt": "2026-10-04",
-    "rationale": "실제본문의64개사례와S→B→0…7흐름을확인하고역할표·원문근거·관측경계만보강했습니다. HBM3 16×64bit·HBM4 32×64bit, 가정1.024/2.048TB/s·.75ns물량비율.적층높이와데이터폭분리.",
-    "sharedGate": "기초6·심화4답anchor대조,고정원문SHA,28수치검산,390/1440코드패널및화면실제검수.실측성능을주장하지않습니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "같은 64개 덧셈을 놓고 읽을 주소의 간격을 바꿔 요청에 걸치는 섹터 수를 센다. 이어 적층 높이와 데이터 폭을 구분하고 실제 제품의 규격과 선당 속도에서 이론 대역폭을 구한다.",
+    "sharedGate": "공개 규격으로 계산한 상한과 프로그램의 전송량을 구분한다. 캐시와 병합 뒤의 HBM 명령 수와 실제 대기 시간은 측정이 필요한 값으로 남긴다."
   },
   "gpu/gpu-memory-hierarchy-and-roofline": {
     "action": "keep",
@@ -2888,9 +2888,9 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "gpu/cuda-thread-hierarchy": {
     "action": "keep",
     "status": "implemented",
-    "reviewedAt": "2026-10-04",
-    "rationale": "열 개의 덧셈을 네 자리씩 나누는 한 요청에서 논리적 작업표와 실제 실행 묶음을 구별합니다. 같은 번호의 경계 검사와 주소를 실제 원본으로 확인한 다음 2D 및 자원 제약으로 확장하는 연속 설명이므로 유지합니다.",
-    "sharedGate": "10개·4 threads·3 blocks에서 후보 12개 중 접근 10개와 건너뜀 2개, 9번의 36바이트 주소와 결과 99, block별 부분 warp 3개를 본문·도식·학습·원문에 함께 대조합니다. 2D의 13번·52바이트 및 N=0 등 경계도 정수 검산합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "원소 열 개에 네 자리씩 할당해 블록 번호와 블록 안 번호로 각 원소의 인덱스를 얻는다. 부분 워프와 실행 순서가 달라지는 조건에서도 같은 검사를 적용한다.",
+    "sharedGate": "실행 순서와 무관하게 0번부터 9번까지 한 번씩 처리하고 남은 두 자리가 범위를 넘겨 쓰지 않는지 확인한다."
   },
   "ai/math-matrices-svd": {
     "action": "keep",
@@ -2909,9 +2909,9 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "gpu/cuda-shared-memory": {
     "action": "keep",
     "status": "implemented",
-    "reviewedAt": "2026-10-04",
-    "rationale": "같은 전치 값의 입력과 출력 경로에서 global 주소 모으기, shared bank 충돌, padding과 추가 비용을 연결해야 공동 공간을 사용하는 이유를 이해할 수 있어 한 글로 유지합니다. 재사용과 저장 배치는 이 주소 계산의 확장으로 설명합니다.",
-    "sharedGate": "64×64의4096개 원소를 실제 원본의32×16 threads·i0/16 식으로 재현하고 값7의2371→tile[5][3]→229, sector32→4와bank stride32/33,추가128B를본문·도식·학습·원문에대조합니다. 실제 GPU 성능은 측정하지 않았습니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "행렬 한 조각을 읽어 공유 메모리에 놓고 행과 열을 바꿔 쓴다. 대기 지점과 칸 간격을 차례로 조정하고 같은 좌표의 값이 옮겨졌는지 살핀다.",
+    "sharedGate": "전치한 결과의 좌표와 값을 먼저 대조하고 워프의 전역 메모리 요청과 공유 메모리 뱅크 충돌을 따로 센다."
   },
   "ai/serving-memory-admission-and-preemption": {
     "action": "keep",
@@ -5902,7 +5902,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/feature-engineering": "3af130580bbce90d",
   "ai/grammar-constrained-generation": "21dd37ac135a21b7",
   "ai/cfg-pushdown-automata": "059043d03a73682f",
-  "gpu/cuda-perf-analysis": "1c6f18477388a8d8",
+  "gpu/cuda-perf-analysis": "9a36ae11046d0c7a",
   "ai/mixture-of-experts": "7459e3a7d0786592",
   "ai/motif-3-architecture": "1649251b2c144d9e",
   "ai/attention-theory": "e78c6057a89789f1",
@@ -6064,7 +6064,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "crypto/field-arithmetic": "a05e0de11caad929",
   "crypto/karatsuba": "7986483cb134f409",
   "gpu/cuda-compilation-and-isa-analysis": "8183226709a3b192",
-  "gpu/cuda-shared-memory": "01aab5538a54138c",
+  "gpu/cuda-shared-memory": "841318e44649b84c",
   "gpu/sm-warp-scheduling-and-issue": "340522e7c8448dd1",
   "ai/continuous-batching-step-anatomy": "2856ff6dc9176ca2",
   "ai/math-vectors-inner-products": "d7f29fabf2155ad0",
@@ -6072,7 +6072,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "crypto/finite-field-theory": "bd06db513492c85b",
   "crypto/lagrange": "499322049809839f",
   "crypto/reed-solomon": "54b4a77eb7332840",
-  "gpu/cuda-thread-hierarchy": "e9c8b6e4edda0954",
+  "gpu/cuda-thread-hierarchy": "ef254f529f1f19fa",
   "ai/hyperparameter-tuning": "125f62874f8e7e4d",
   "ai/learning-curve-tracking": "7db3c52d07e577c8",
   "ai/math-gradient-descent-convergence": "2afc74e3d07b2192",
@@ -6345,7 +6345,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "blockchain/reth-txpool": "644c21a3a84a191e",
   "blockchain/reth-txpool-validation": "24da39c5ebf75b4c",
   "crypto/mpc": "7c625399710605d7",
-  "gpu/cuda-basics": "cc5f972d50dff069",
+  "gpu/cuda-basics": "cad50326c3a86f05",
   "gpu/gpu-arch-hopper": "6d8e8dc5a7fe4e61",
   "gpu/cuda-persistent-kernels": "ac071d156a1c6dc9",
   "gpu/cuda-register-pressure": "3dc3969caad020cb",
@@ -6426,9 +6426,9 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
 "crypto/snark-overview":"4c0a85fc55e6d1de",
 "crypto/stark-theory":"5ea999c3ddb7e302",
 "crypto/zk-theory":"cc004a224a884725",
-"gpu/amd-gpu-execution-and-hip":"c996ba1728624b36",
+"gpu/amd-gpu-execution-and-hip":"1dd12b26e94096b8",
 "gpu/gpu-memory-hierarchy-and-roofline":"09dd1832dca3676b",
-"gpu/hbm-stack-and-memory-requests":"2cda69e072292bf9",
+"gpu/hbm-stack-and-memory-requests":"f9f0e4975d92a7b6",
 "infrastructure/materials-waste-and-circularity":"8a6be72c9a032cb5",
 "institutions/culture-norms-and-coordination":"2ad48e04575b67f7",
 "institutions/evidence-measurement-and-causality":"a5086ef79da68cfb",

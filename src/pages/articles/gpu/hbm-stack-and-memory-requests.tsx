@@ -89,7 +89,8 @@ export default function Article() {
         <p className="leading-8">앞의 64개 덧셈은 유효 512바이트를 읽고 256바이트를 씁니다. 먼저 작업별 주소가 모이고 cache를 조회합니다. Cache에서 찾지 못한 요청은 메모리 제어기로 내려갑니다. 제어기는 실제 주소를 해석해 해당 channel과 bank의 대기열에 넣습니다.</p>
         <p className="leading-8">필요한 행이 이미 열려 있으면 그 행의 열을 읽을 수 있습니다. 다른 행이 열렸다면 기존 행을 닫는 precharge와 새 행을 여는 activate가 필요합니다. 읽기 명령 뒤 데이터가 통로를 지나 돌아옵니다. Refresh가 필요한 구역은 정해진 타이밍을 지켜야 합니다. 다른 bank의 작업과 겹칠 수 있는 정도는 제품과 controller에 달려 있습니다.</p>
         <p className="leading-8">Refresh를 넣는 단위도 하나가 아닙니다. Synopsys의 공개 HBM3 controller 설명은 “Autonomous per-bank/all-bank refresh”를 기능으로 적습니다. Controller가 bank 하나 단위의 refresh와 모든 bank를 함께 다루는 refresh를 스스로 넣는다는 뜻입니다. 어느 방식을 언제 고르는지와 그동안 대기하는 요청 수는 공개 페이지에 없으므로 10절처럼 측정 항목으로 남깁니다.</p>
-        <p className="leading-8">시작 주소가 128바이트 경계에 맞고 NVIDIA compute capability 6.0 이상의 32바이트 sector 규칙을 적용한다고 놓습니다. 이때 4바이트 원소 32개의 연속 읽기는 요청 단계에서 4 sectors에 걸칩니다. 32바이트 간격 읽기는 32 sectors에 걸칩니다. 전자가 가까운 주소를 합치기 좋다는 것은 계산할 수 있습니다. 그러나 4 sectors가 HBM 명령 4개라는 결론은 아닙니다. 아래 계층의 cache hit, 요청 병합, burst 크기와 쓰기 정책이 물리 전송량을 바꿉니다.</p>
+        <p className="leading-8">시작 주소가 128바이트 경계에 맞고 NVIDIA compute capability 6.0 이상의 32바이트 sector 규칙을 적용한다고 놓습니다. 이때 4바이트 원소 32개의 연속 읽기는 요청 단계에서 4 sectors에 걸칩니다. 32바이트 간격 읽기는 32 sectors에 걸칩니다. 연속으로 읽을 때 필요한 섹터 수가 8분의 1로 줄어듭니다.</p>
+        <p className="leading-8">이 계산만으로는 HBM 명령이 몇 개 나갈지 알 수 없습니다. 아래 계층의 cache hit, 요청 병합, burst 크기와 쓰기 정책이 물리 전송량을 바꿉니다.</p>
         <p className="leading-8">주소 bit →channel·bank 대응은 GPU별 공개 자료가 있어야 정할 수 있습니다. 자료가 없다면 추측해 그리지 않습니다. 큰 stride가 항상 같은 channel에 몰린다고 단정할 수는 없습니다. 접근 간격을 바꿔 지연과 실제 DRAM byte counter를 측정합니다. 예를 들어 64개 원소 중 0부터 세어 37번 원소는 시작 주소에서 37 × 4바이트 = 148바이트 떨어져 있습니다. 공개 자료로 확정할 수 있는 것은 이 논리 주소 offset까지입니다.</p>
       </div>
       <p data-stage-bridge="mechanism" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">37번 원소의 논리 주소 148바이트와 물리 행·열 사이에 남는 정보를 확인했습니다. 공식 인터페이스 수치로 넓은 통로를 계산합니다.</p>
@@ -99,7 +100,8 @@ export default function Article() {
       <WidthRateViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p className="leading-8">Synopsys의 HBM3 PHY 설명은 16개의 64비트 channel과 32개의 32비트 pseudo-channel을 제시합니다. 두 표현 모두 총 데이터 폭 1024비트입니다. 여기서는 선 하나당 초당 8기가비트를 보낸다고 놓습니다(속도는 계산 가정).</p>
-        <p className="leading-8">8Gb/s는 실제 제품 값과 회로 상한 사이에 놓인 가정입니다. AMD CDNA4 백서 11쪽은 MI350 계열에 대해 “The HBM3E memory interfaces operate at 8 Gbps”라고 적으므로 MI355X의 선당 속도는 이 가정과 같습니다. 반면 Synopsys가 공개한 PHY IP는 HBM3를 “data rates up to 9600 Mbps”, 곧 선당 9.6Gb/s까지, HBM4를 선당 12Gb/s까지 지원한다고 적습니다. PHY 상한은 회로가 감당하는 최댓값이며 특정 GPU가 실제로 쓰는 속도가 아닙니다.</p>
+        <p className="leading-8">8Gb/s는 실제 제품 값과 회로 상한 사이에 놓인 가정입니다. AMD CDNA4 백서 11쪽은 MI350 계열에 대해 “The HBM3E memory interfaces operate at 8 Gbps”라고 적으므로 MI355X의 선당 속도는 이 가정과 같습니다.</p>
+        <p className="leading-8">Synopsys가 공개한 PHY IP는 HBM3를 “data rates up to 9600 Mbps”, 곧 선당 9.6Gb/s까지, HBM4를 선당 12Gb/s까지 지원한다고 적습니다. PHY 상한은 회로가 감당하는 최댓값이며 특정 GPU가 실제로 쓰는 속도가 아닙니다.</p>
         <p className="leading-8">데이터 선 1,024개 × 선마다 8Gb/s = 8,192Gb/s이고, 1바이트가 8비트이므로 8로 나누면 1,024GB/s입니다. 곧 스택 하나의 이론상 대역폭은 1.024TB/s입니다. 8개 스택을 같은 조건으로 동시에 쓰면 8.192TB/s가 됩니다. 이것은 신호 데이터 폭으로 구한 상한입니다. Refresh·명령 대기·읽기 쓰기 전환·접근 불균형을 차감한 측정값은 아닙니다.</p>
       </div>
       <FlowVsFirstValueViz />

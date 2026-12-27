@@ -7,10 +7,10 @@ import SceneShell from "./SceneShell";
 const POOL = 12;
 
 const SCENES = [
-  { label: "값을 적게 쓰면", summary: "상주 wave가 많음", perWave: 2, spill: 0, lds: 0, note: "wave마다 VGPR을 조금 쓰면 같은 저장소에 여러 wave가 함께 머물 수 있습니다." },
-  { label: "임시 배열을 더하면", summary: "덧셈 64번 그대로 · 상주 감소", perWave: 4, spill: 0, lds: 0, note: "덧셈 수는 그대로인데 wave마다 칸을 더 차지해 함께 머무는 wave가 줄어듭니다. 이런 코드는 덧셈 수가 같아도 느려질 수 있습니다." },
-  { label: "더 많이 쓰면", summary: "private scratch로 spill", perWave: 12, spill: 4, lds: 0, note: "저장소에 다 담지 못한 값은 private scratch로 spill될 수 있습니다. spill은 register 밖의 메모리로 값을 내려 두는 일이고, private scratch는 그 메모리 공간입니다." },
-  { label: "LDS를 많이 쓰면", summary: "상주 block 제한", perWave: 0, spill: 0, lds: 4, note: "LDS는 별도 자원이지만 이것을 많이 쓰는 block도 상주 자원을 제한합니다. 칸 수는 설명용이며 실제 용량이 아닙니다." },
+  { label: "값을 적게 쓰면", summary: "여러 묶음이 함께 머문다", perWave: 2, spill: 0, lds: 0, note: "웨이브프런트마다 쓰는 VGPR이 적으면 한정된 레지스터 공간에 여러 묶음의 값을 함께 보관할 수 있다." },
+  { label: "임시 배열을 더하면", summary: "덧셈 64번 · 동시 실행 감소", perWave: 4, spill: 0, lds: 0, note: "묶음마다 더 많은 칸이 필요해 동시에 머물 수 있는 웨이브프런트가 줄어든다. 덧셈 수가 같아도 더 느려질 수 있다." },
+  { label: "칸이 모자라면", summary: "전용 임시 메모리로 스필", perWave: 12, spill: 4, lds: 0, note: "레지스터에 다 담지 못한 값은 레지스터 밖의 전용 임시 메모리(private scratch)에 옮길 수 있다. 이를 스필이라고 한다." },
+  { label: "LDS를 많이 쓰면", summary: "블록 수에 제약이 생긴다", perWave: 0, spill: 0, lds: 4, note: "LDS는 VGPR과 다른 자원이다. 한 블록에서 LDS를 많이 써도 동시에 머물 수 있는 블록 수가 줄 수 있다. 칸 수는 설명을 위한 예다." },
 ] as const;
 
 const COLORS = ["bg-primary/70", "bg-primary/35"];
@@ -48,16 +48,16 @@ export default function VgprPressureViz() {
   return (
     <SceneShell
       eyebrow="상주 자원"
-      title="임시 값을 더 쓰면 왜 함께 머무는 wave가 줄어들까요"
-      description="같은 띠가 VGPR 저장소이고 같은 숫자의 칸 묶음이 wave(wavefront) 하나입니다. 칸 수는 설명용이며 실제 register 수가 아닙니다."
-      ariaLabel="wave마다 쓰는 VGPR이 늘면 상주 wave가 줄고 scratch로 넘치는 과정, LDS의 상주 제한"
+      title="임시 값이 늘면 왜 더 적은 묶음이 머물까?"
+      description="띠가 VGPR 저장소다. 같은 번호의 칸들이 웨이브프런트 하나에 속한다. 칸 수는 예시다."
+      ariaLabel="웨이브프런트마다 쓰는 VGPR이 늘 때 동시 실행과 스필에 미치는 영향과 LDS 용량의 제약"
       scenes={SCENES}
       render={(index) => {
         const scene = SCENES[index];
         return scene.lds ? (
           <div className="space-y-2">
             <Pool name="VGPR" groupSize={2} />
-            <Pool name="LDS · 같은 숫자가 block 하나" groupSize={scene.lds} />
+            <Pool name="LDS · 같은 숫자가 블록 하나" groupSize={scene.lds} />
           </div>
         ) : (
           <div className="space-y-2">

@@ -38,19 +38,19 @@ const LINE = "#cbd5e1";
 const FAINT = "#f1f5f9";
 
 const SCENES = [
-  { label: "64 threads는 warp 2개입니다", summary: "37 = 두 번째 warp · lane 5", note: "Warp는 명령을 함께 진행하는 thread 32개 묶음이고, lane은 warp 안의 자리 번호(0–31)입니다. 37번은 32개를 넘겼으므로 두 번째 warp에 있고, 그 안의 lane 번호는 37 − 32 = 5입니다(0부터 세므로 여섯 번째 칸)." },
-  { label: "37번은 세 배열의 같은 자리를 씁니다", summary: "A+148B · B+148B → C+148B", note: "원소 하나가 4바이트이므로 37 × 4 = 148바이트 떨어진 곳을 읽고 씁니다. 세 줄은 각 배열의 256바이트를 같은 축척으로 펼친 것입니다." },
-  { label: "warp 하나의 입력은 sector 4개입니다", summary: "32 × 4B = 128B = 32B × 4", note: "Sector는 메모리 요청이 다루는 32바이트 단위입니다. 시작 주소가 128바이트 경계에 맞는다고 놓으면(compute capability 6.0 이상 규칙) 한 warp가 A에서 읽는 128바이트는 sector 4개에 걸칩니다. 37번이 속한 두 번째 warp는 128–255B의 sector 4개를 읽고, 37번의 148바이트는 그중 첫 칸(128–159B)에 있습니다. 첫 warp도 0–127B에서 같은 4개를 읽습니다." },
-  { label: "64개 전체는 sector 24개입니다", summary: "16 + 8 = 24 × 32B = 768B", note: "두 warp가 두 입력에서 읽는 범위는 16 sectors, 출력 C는 8 sectors이고 합하면 유효 768바이트입니다. 요청이 걸치는 주소 범위를 센 값이며, cache 적중과 쓰기 정책 때문에 HBM에서 실제로 오간 바이트라고 부르지 않습니다." },
+  { label: "스레드 64개를 두 워프로 나눈다", summary: "37번은 두 번째 워프의 5번 레인", note: "워프는 명령을 함께 실행하는 스레드 32개다. 워프 안의 위치인 레인 번호는 0부터 31까지다. 37번은 두 번째 워프의 37 − 32 = 5번 레인이다. 0부터 세므로 여섯 번째 칸이다." },
+  { label: "세 배열에서 모두 37번 칸을 쓴다", summary: "A+148 B, B+148 B → C+148 B", note: "원소마다 4바이트라서 각 배열 시작점에서 37 × 4 = 148바이트 떨어진 위치를 읽고 쓴다. 아래 세 줄은 각 배열의 256바이트를 같은 축척으로 그렸다." },
+  { label: "한 워프가 한 입력에서 섹터 4개를 읽는다", summary: "32 × 4 B = 128 B = 32 B × 4", note: "연산 능력 6.0 이상인 장치에서 32바이트 섹터 단위로 센다. 배열을 128바이트 경계에 맞추면 첫 워프는 A의 0~127바이트에 걸친 섹터 4개를 읽는다. 두 번째 워프는 128~255바이트에 걸친 4개를 읽는다. 37번의 시작 위치 148은 그중 첫 섹터인 128~159에 있다." },
+  { label: "전체 요청은 섹터 24개에 걸친다", summary: "16 + 8 = 24개, 24 × 32 B = 768 B", note: "두 워프가 두 입력에서 16개를 읽고 출력 C에서 8개에 쓴다. 768바이트는 요청이 걸치는 주소 범위에서 센 값이다. 캐시 적중과 쓰기 정책에 따라 HBM에서 오가는 양은 달라질 수 있다." },
 ] as const;
 
 export default function WarpSectorViz() {
   return (
     <SceneShell
-      eyebrow="번호에서 sector까지"
-      title="37번 thread의 자리와 64개 전체가 걸치는 sector"
-      description="위 두 줄은 thread 64개를 32개씩 놓은 것이고, 아래 세 줄은 배열 A·B·C의 256바이트를 같은 축척으로 펼친 것입니다. 3절의 64개·4바이트 사례를 그대로 씁니다(가정)."
-      ariaLabel="64개 thread가 warp 2개로 나뉘고 37번 thread가 148바이트 위치를 읽으며 전체가 32바이트 sector 24개에 걸치는 과정"
+      eyebrow="번호와 섹터"
+      title="37번 스레드의 위치와 64개 작업이 접근하는 범위"
+      description="3절처럼 원소 하나를 4바이트로 놓는다. 위의 두 줄은 스레드 64개를 32개씩 나눈 모습이다. 아래의 세 줄은 A와 B, C의 256바이트를 같은 축척으로 그린 것이다."
+      ariaLabel="스레드 64개를 워프 둘로 나눈 뒤 37번이 읽는 148바이트 위치와 전체 요청이 걸치는 32바이트 섹터 24개를 확인한다."
       scenes={SCENES}
       render={(active) => {
         const tx = X0 + (TARGET % WARP) * CELL + CELL / 2;
@@ -61,7 +61,7 @@ export default function WarpSectorViz() {
             {ROW_Y.map((y, warp) => (
               <g key={warp}>
                 <text x={X0} y={y - 5} fontSize={10.5} fill={warp === 1 && active <= 2 ? BLUE : INK} fontWeight={700}>
-                  {warp === 0 ? "첫 warp" : "두 번째 warp"} · thread {warp * WARP}–{warp * WARP + WARP - 1}
+                  {warp === 0 ? "첫 워프" : "두 번째 워프"} · 스레드 {warp * WARP}–{warp * WARP + WARP - 1}
                 </text>
                 {Array.from({ length: WARP }, (_, lane) => {
                   const id = warp * WARP + lane;
@@ -80,7 +80,7 @@ export default function WarpSectorViz() {
                     />
                   );
                 })}
-                <text x={X0 - 6} y={y + 12} textAnchor="end" fontSize={9} fill={MUTED}>lane</text>
+                <text x={X0 - 6} y={y + 12} textAnchor="end" fontSize={9} fill={MUTED}>레인</text>
               </g>
             ))}
             <text x={X0 + 0.5 * CELL} y={ROW_Y[1] + ROW_H + 10} textAnchor="middle" fontSize={9} fill={MUTED}>0</text>
@@ -137,14 +137,14 @@ export default function WarpSectorViz() {
             {active === 2 && (
               <>
                 <path d={`M${X0 + 4 * SECTOR_PX} ${STRIPS[0].y - 4} L${X0 + 4 * SECTOR_PX} ${STRIPS[0].y - 8} L${X0 + 8 * SECTOR_PX} ${STRIPS[0].y - 8} L${X0 + 8 * SECTOR_PX} ${STRIPS[0].y - 4}`} fill="none" stroke={TEAL} strokeWidth={1} />
-                <text x={X0 + 6 * SECTOR_PX} y={STRIPS[0].y - 11} textAnchor="middle" fontSize={9.5} fontWeight={700} fill={TEAL}>두 번째 warp 128B = sector 4개</text>
+                <text x={X0 + 6 * SECTOR_PX} y={STRIPS[0].y - 11} textAnchor="middle" fontSize={9.5} fontWeight={700} fill={TEAL}>두 번째 워프 128 B = 섹터 4개</text>
               </>
             )}
             <text x={180} y={220} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={active === 3 ? INK : MUTED}>
-              {active === 0 && "thread 64개 = 32개 × warp 2개"}
+              {active === 0 && "스레드 64개 = 32개 × 워프 2개"}
               {active === 1 && "번호 37 × 원소 4바이트 = 148바이트"}
-              {active === 2 && "칸 하나 = 32바이트 sector · 128B 경계 정렬 전제"}
-              {active === 3 && "입력 8+8 + 출력 8 = sector 24개 · 주소 범위 계산"}
+              {active === 2 && "칸 하나 = 32바이트 섹터 · 128 B 경계에 정렬"}
+              {active === 3 && "입력 8+8 + 출력 8 = 섹터 24개 · 주소 범위 계산"}
             </text>
           </svg>
         );

@@ -6,7 +6,7 @@ import SceneShell from "./SceneShell";
  */
 const SEGMENTS = [
   { key: "h2d", label: "H2D", ms: 0.3, color: "#0f766e" },
-  { key: "kernel", label: "kernel", ms: 0.1, color: "#2563eb" },
+  { key: "kernel", label: "커널", ms: 0.1, color: "#2563eb" },
   { key: "d2h", label: "D2H", ms: 0.2, color: "#7c3aed" },
   { key: "wait", label: "대기", ms: 0.1, color: "#d97706" },
 ] as const;
@@ -25,18 +25,18 @@ const BAR_H = 26;
 const FILLED: readonly (readonly string[])[] = [["kernel"], ["h2d", "kernel", "d2h"], ["h2d", "kernel", "d2h", "wait"]];
 
 const SCENES = [
-  { label: "kernel만 보면", summary: "0.1ms < CPU 0.5ms", note: "Device 안에서 덧셈을 실행한 시간만 재면 GPU가 다섯 배 빨라 보입니다. 점선 칸은 아직 세지 않은 복사와 대기입니다." },
-  { label: "복사를 넣으면", summary: "0.3 + 0.1 + 0.2 = 0.6ms", note: "H2D는 host에서 device로 입력을 보내는 복사, D2H는 결과를 돌려받는 복사입니다. 두 복사만 0.3 + 0.2 = 0.5ms로 CPU 전체 시간과 같고, kernel을 더한 0.6ms는 이미 CPU의 0.5ms를 넘습니다." },
-  { label: "완료까지", summary: "0.7ms > CPU 0.5ms", note: "추가 완료 대기 0.1ms까지 더한 0.7ms가 host가 결과를 쓸 수 있는 시점입니다. 구간이 서로 겹치는 실제 실행이라면 합 대신 실제 완료 경로의 시간을 잽니다. 네 시간은 모두 가정입니다." },
+  { label: "커널 시간만 비교한다", summary: "0.1 ms < CPU 0.5 ms", note: "덧셈 시간만 재면 GPU가 다섯 배 빨라 보인다. 점선으로 표시한 복사와 대기 시간은 아직 더하지 않았다." },
+  { label: "두 번의 복사 시간을 더한다", summary: "0.3 + 0.1 + 0.2 = 0.6 ms", note: "입력을 보내는 복사(H2D)와 결과를 받는 복사(D2H)만 합쳐도 0.3 + 0.2 = 0.5 ms로 CPU의 전체 시간과 같다. 커널까지 더하면 0.6 ms로 CPU보다 오래 걸린다." },
+  { label: "결과가 준비될 때까지 잰다", summary: "0.7 ms > CPU 0.5 ms", note: "추가 대기 0.1 ms까지 더한 0.7 ms 뒤에야 호스트가 결과를 쓸 수 있다. 각 구간의 시간은 가정한 값이다. 구간이 겹친다면 실제로 작업을 시작해 완료하기까지 걸린 시간을 잰다." },
 ] as const;
 
 export default function TransferTimelineViz() {
   return (
     <SceneShell
       eyebrow="전체 완료 시간"
-      title="kernel이 빨라도 결과를 받는 시점은 CPU보다 늦을 수 있습니다"
-      description="가로축은 시간(ms)이고 왼쪽에서 오른쪽으로 일어나는 순서입니다. 구간 길이는 본문의 가정값이며 서로 겹치지 않는다고 놓습니다."
-      ariaLabel="H2D, kernel, D2H, 완료 대기를 차례로 더한 GPU 경로 0.7밀리초와 CPU 0.5밀리초 비교"
+      title="커널이 빨라도 CPU가 먼저 답을 줄 수 있다"
+      description="가로축은 밀리초(ms) 단위의 시간이다. 왼쪽에서 오른쪽으로 진행한다. 각 구간의 길이는 본문에서 겹치지 않는다고 가정한 시간에 비례한다."
+      ariaLabel="입력 복사와 커널, 출력 복사와 대기 시간을 더한 GPU의 0.7밀리초와 CPU의 0.5밀리초 비교"
       scenes={SCENES}
       render={(active) => {
         const filled = FILLED[active];
@@ -72,7 +72,7 @@ export default function TransferTimelineViz() {
             <line x1={px(0)} x2={px(MAX_MS)} y1={CPU_Y + BAR_H + 12} y2={CPU_Y + BAR_H + 12} stroke="#94a3b8" strokeWidth={1} />
             <text x={px(MAX_MS)} y={CPU_Y + BAR_H + 36} textAnchor="end" fontSize={9} fill="#64748b">ms</text>
             <text x={X0} y={CPU_Y + BAR_H + 36} fontSize={10.5} fontWeight={700} fill={late ? "#dc2626" : "#2563eb"}>
-              {active === 0 ? "kernel 0.1ms만 비교" : `GPU 쪽 합 ${gpuTotal.toFixed(1)}ms`}
+              {active === 0 ? "커널 0.1 ms만 비교" : `GPU 쪽 합 ${gpuTotal.toFixed(1)}ms`}
             </text>
           </svg>
         );

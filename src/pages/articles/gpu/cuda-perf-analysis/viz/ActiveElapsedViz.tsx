@@ -2,7 +2,7 @@ import SceneShell from "./SceneShell";
 
 /**
  * 본문 대응: #throughput-vs-peak — 같은 metric의 active 90%, elapsed 45%.
- * 같은 일의 양을 분모만 바꿔 나눈 두 값이므로 45 ÷ 90 = 0.5, 즉 unit이 일을 받은 cycle은 전체의 절반.
+ * 같은 일의 양을 분모만 바꿔 나눈 두 값이므로 45 ÷ 90 = 0.5, 즉 unit이 일한 시간은 전체의 절반.
  * 칸 20개와 일한 칸의 위치는 그리기 위한 가정이다.
  */
 const CELLS = 20;
@@ -18,19 +18,19 @@ const TOP = 30;
 const CELL_H = 64;
 
 const SCENES = [
-  { label: "Elapsed의 분모: kernel 전체", summary: "20 cycle (가정)", note: "Elapsed 기준은 kernel이 시작해서 끝날 때까지의 cycle 전체를 분모로 둡니다. 칸 20개는 그리기 위한 가정입니다." },
-  { label: "일을 받은 cycle만 골라내면", summary: "45 ÷ 90 = 0.5 → 10칸", note: "Active 90%와 elapsed 45%는 같은 일을 다른 분모로 나눈 값이므로, 일을 받은 cycle은 전체의 0.5배입니다. 그 10칸이 어디에 있는지는 그림용 가정입니다." },
-  { label: "Active 기준", summary: "일한 10칸 안에서 평균 90%", note: "분모를 일한 10칸으로 두면 unit은 그 10칸 동안 평균 peak의 90%를 썼습니다. 칸마다 같은 높이로 그린 것은 그림용 가정이고, 본문이 주는 것은 평균입니다. 일할 때는 바빴다는 뜻입니다." },
-  { label: "Elapsed 기준", summary: "90% × 10/20 = 45%", note: "같은 일을 20칸 전체로 나누면 45%입니다. 나머지 10칸 동안 unit이 일을 받지 못했기 때문에 값이 절반으로 내려갑니다." },
+  { label: "커널 전체에서 센 시간", summary: "20사이클을 가정", note: "경과 시간(elapsed)은 커널이 시작해서 끝날 때까지의 사이클 전체를 분모에 넣는다. 그림에서는 20칸으로 가정했다." },
+  { label: "일한 시간만 골라내기", summary: "45 ÷ 90 = 0.5 → 10칸", note: "같은 일을 두고 active 기준 90%, elapsed 기준 45%가 나왔다면 일한 시간은 전체의 절반이다. 10칸을 어디에 놓을지는 그림을 위해 정했다." },
+  { label: "활동 시간 기준(active)", summary: "일한 10칸에서 평균 90%", note: "일한 10칸만 보면 상한의 평균 90%를 썼다. 칸마다 높이를 같게 그린 것은 평균을 보여 주기 위해서다. 각각의 사용률은 다를 수 있다." },
+  { label: "경과 시간 기준(elapsed)", summary: "90% × 10/20 = 45%", note: "같은 일을 20칸 전체로 나누면 45%다. 나머지 10칸 동안에는 일을 받지 못했으므로 처음 값의 절반이 된다." },
 ] as const;
 
 export default function ActiveElapsedViz() {
   return (
     <SceneShell
-      eyebrow="Active와 elapsed"
-      title="같은 일을 어떤 cycle로 나누느냐에 따라 90%와 45%가 됩니다"
-      description="칸 하나가 kernel 실행 중의 cycle 하나이고, 칸 안의 채움은 그 cycle에 unit이 peak의 몇 %를 썼는지입니다."
-      ariaLabel="20 cycle 중 10 cycle만 일한 unit의 active 90퍼센트와 elapsed 45퍼센트"
+      eyebrow="활동 시간과 경과 시간"
+      title="같은 일을 두고 90%와 45%가 나오는 이유"
+      description="한 칸이 커널 실행 중 한 사이클이다. 채운 높이는 그때 해당 부분이 최대 처리량의 몇 퍼센트를 썼는지 나타낸다."
+      ariaLabel="20사이클 중 10사이클 동안 일하면 활동 시간 기준 90퍼센트와 경과 시간 기준 45퍼센트가 된다."
       scenes={SCENES}
       render={(active) => {
         const showWorked = active >= 1;
@@ -51,17 +51,17 @@ export default function ActiveElapsedViz() {
                 </g>
               );
             })}
-            {fill && <text x={LEFT} y={TOP - 8} fontSize={12} fill="#2563eb">채운 높이 = peak의 90% (평균을 칸마다 같게 그림)</text>}
+            {fill && <text x={LEFT} y={TOP - 8} fontSize={12} fill="#2563eb">채운 높이 = 상한의 90% (평균값)</text>}
             {bracketAll ? (
               <g>
                 <path d={`M${LEFT} ${TOP + CELL_H + 8} v6 H${W - LEFT} v-6`} fill="none" stroke="#0f766e" strokeWidth={1} />
                 <text x={W / 2} y={TOP + CELL_H + 30} textAnchor="middle" fontSize={13} fontWeight={700} fill="#0f766e">
-                  {active === 0 ? "분모 = 20 cycle 전체" : "일 ÷ 20 cycle = 45%"}
+                  {active === 0 ? "분모 = 20칸 전체" : "일 ÷ 20칸 = 45%"}
                 </text>
               </g>
             ) : (
               <text x={W / 2} y={TOP + CELL_H + 30} textAnchor="middle" fontSize={13} fontWeight={700} fill="#2563eb">
-                {active === 1 ? "일을 받은 cycle = 10칸 · 회색 10칸은 대기" : "일 ÷ 일한 10 cycle = 90%"}
+                {active === 1 ? "일을 받은 cycle = 10칸 · 회색 10칸은 대기" : "일 ÷ 일한 10칸 = 90%"}
               </text>
             )}
           </svg>

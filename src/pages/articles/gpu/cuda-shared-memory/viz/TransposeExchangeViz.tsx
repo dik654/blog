@@ -1,12 +1,12 @@
 import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
 
 const scenes = [
-  { label: "가져오기", title: "읽는 작업이 값을 공동 공간에 놓습니다", detail: "조각 안 열 3·행 5의 작업이 입력 2371번의 값 7을 읽어 공동 공간의 행 5·열 3에 놓습니다.", values: ["7", "7", "아직 쓰지 않음"] },
-  { label: "기다리기", title: "모든 입력이 준비될 때까지 기다립니다", detail: "각 작업은 조각의 나머지 값도 놓습니다. 모두 준비된 뒤에만 다른 작업이 세로 방향으로 읽습니다.", values: ["7", "7 · 준비됨", "아직 쓰지 않음"] },
-  { label: "내보내기", title: "다른 작업이 같은 값을 결과에 씁니다", detail: "조각 안 열 5·행 3의 작업이 공동 공간의 행 5·열 3을 읽습니다. 결과 행 3·열 37인 229번에 7을 씁니다.", values: ["7", "7", "7"] },
+  { label: "가져오기", title: "읽는 작업이 값을 공동 공간에 놓는다", detail: "조각 안의 5행 3열을 맡은 작업이 입력 2,371번의 값 7을 읽어 공동 공간의 5행 3열에 놓는다.", values: ["7", "7", "아직 쓰지 않음"] },
+  { label: "기다리기", title: "모두 준비될 때까지 기다린다", detail: "각 작업이 조각의 나머지 값을 옮긴다. 모두 준비한 뒤에야 다른 작업이 세로로 읽는다.", values: ["7", "7 · 준비됨", "아직 쓰지 않음"] },
+  { label: "내보내기", title: "다른 작업이 같은 값을 결과에 쓴다", detail: "조각 안의 3행 5열을 맡은 작업이 공동 공간의 5행 3열을 읽고 출력의 3행 37열인 229번에 7을 쓴다.", values: ["7", "7", "7"] },
 ] as const;
 const locations = [
-  { name: "입력 표", coordinate: "행 37 · 열 3", offset: "2371번" },
+  { name: "입력 표", coordinate: "행 37 · 열 3", offset: "2,371번" },
   { name: "공동 공간", coordinate: "행 5 · 열 3", offset: "같은 칸에서 전달" },
   { name: "출력 표", coordinate: "행 3 · 열 37", offset: "229번" },
 ];
@@ -15,7 +15,7 @@ export default function TransposeExchangeViz() {
   const scene = scenes[state.active];
   return <div id={state.playbackId} tabIndex={0} onKeyDown={state.onKeyDown} aria-label="전치에서 값 하나의 이동" className="my-8 outline-offset-4">
     <figure data-viz="transpose-exchange" className="m-0 flex flex-col rounded-xl border border-neutral-200 p-4 dark:border-neutral-800 sm:p-5" style={{ height: "min(680px, calc(100svh - 140px))" }}>
-      <figcaption className="mb-4 shrink-0 text-base font-semibold">64×64 표에서 같은 값 7을 따라갑니다</figcaption>
+      <figcaption className="mb-4 shrink-0 text-base font-semibold">64 × 64 표에서 같은 값 7이 움직이는 과정</figcaption>
       <div data-viz-canvas className="min-h-0 flex-1 overflow-y-auto pr-1">
         <div className="space-y-2">
           {locations.map((place,i)=><div key={place.name}>

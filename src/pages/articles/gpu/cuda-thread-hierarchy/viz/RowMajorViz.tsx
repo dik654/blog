@@ -32,12 +32,12 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "두 축을 각각 검사", summary: "행 2 < 3 · 열 3 < 5", passed: 0, target: 13, targetColor: BLUE, pitch: false, bytes: false, note: "행과 열은 둘 다 0부터 셉니다. 먼저 행 2가 높이 3보다 작은지, 열 3이 너비 5보다 작은지를 따로 검사합니다." },
-  { label: "앞선 행을 건너뜀", summary: "2 × 5 = 10칸", passed: 10, target: -1, targetColor: BLUE, pitch: false, bytes: false, note: "메모리에는 행 경계 표시 없이 한 줄로 이어져 있습니다. 행 0과 행 1을 지나면 원소 5개씩 10칸을 건너뜁니다." },
-  { label: "그 행 안에서 열만큼 이동", summary: "10 + 3 = 13번", passed: 10, target: 13, targetColor: BLUE, pitch: false, bytes: false, note: "행 2의 시작인 10번에서 열 번호 3만큼 더 가면 원소 13번입니다." },
-  { label: "원소 번호와 바이트 위치", summary: "13 × 4 = 52바이트", passed: 13, target: 13, targetColor: AMBER, pitch: false, bytes: true, note: "원소 번호 13과 바이트 위치는 다릅니다. 원소 하나가 4바이트라면 시작점에서 52바이트 떨어져 있습니다." },
-  { label: "행마다 여백이 있으면", summary: "행 간격을 그대로 사용", passed: 10, target: 13, targetColor: AMBER, pitch: true, bytes: false, note: "cudaMallocPitch처럼 행마다 여백이 있으면 52바이트 계산이 맞지 않습니다. 너비×원소 크기 대신 반환된 실제 행 간격을 씁니다. 빗금의 크기는 그림의 가정입니다." },
-  { label: "너비와 높이를 바꾸면", summary: "2 × 3 + 3 = 9번 (오답)", passed: 6, target: 9, targetColor: RED, pitch: false, bytes: false, note: "너비 자리에 높이 3을 넣으면 9번을 가리킵니다. 위 표에서 9번은 행 1·열 4이므로 다른 칸입니다." },
+  { label: "두 축을 따로 검사", summary: "행 2 < 3 · 열 3 < 5", passed: 0, target: 13, targetColor: BLUE, pitch: false, bytes: false, note: "행과 열은 0부터 센다. 먼저 행 번호 2가 높이 3보다 작은지, 열 번호 3이 너비 5보다 작은지 따로 확인한다." },
+  { label: "앞선 행을 건너뛰기", summary: "2 × 5 = 10칸", passed: 10, target: -1, targetColor: BLUE, pitch: false, bytes: false, note: "여백이 없을 때 메모리에서는 행이 한 줄로 이어진다. 0행과 1행을 지나면 원소 5개씩 10칸을 건너뛴다." },
+  { label: "열 번호를 더한다", summary: "10 + 3 = 13번", passed: 10, target: 13, targetColor: BLUE, pitch: false, bytes: false, note: "2행의 시작점인 10번에서 열 번호 3만큼 더 가면 13번이다." },
+  { label: "원소 번호에서 바이트 위치로", summary: "13 × 4 = 52바이트", passed: 13, target: 13, targetColor: AMBER, pitch: false, bytes: true, note: "원소 하나가 4바이트라면 13번은 시작점에서 52바이트 떨어져 있다." },
+  { label: "행마다 여백이 있다면?", summary: "행 간격을 그대로 사용", passed: 10, target: 13, targetColor: AMBER, pitch: true, bytes: false, note: "cudaMallocPitch로 할당해 행마다 여백이 있다면 52바이트는 맞지 않는다. 너비와 원소 크기를 곱한 값 대신 실제로 돌려받은 행 간격을 쓴다. 빗금의 크기는 예시다." },
+  { label: "너비와 높이를 바꾸면?", summary: "2 × 3 + 3 = 9번 (오답)", passed: 6, target: 9, targetColor: RED, pitch: false, bytes: false, note: "너비 대신 높이 3을 넣으면 9번이 나온다. 위 표에서 9번은 1행 4열에 해당한다." },
 ];
 
 function stripX(index: number, pitch: boolean) {
@@ -49,8 +49,8 @@ export default function RowMajorViz() {
   return (
     <SceneShell
       eyebrow="행 우선 저장"
-      title="표의 행 2·열 3은 한 줄 메모리의 13번입니다"
-      description="위는 너비 5·높이 3의 표이고 아래는 같은 칸이 메모리에 놓인 한 줄입니다. 칸 안의 숫자는 원소 번호입니다."
+      title="2행 3열을 한 줄에 놓으면 13번이다"
+      description="위 표의 너비는 5이고 높이는 3이다. 아래는 같은 칸을 메모리에 놓은 순서다. 칸 안의 숫자는 원소 번호다."
       ariaLabel="이차원 표의 칸을 일차원 메모리 번호와 바이트 위치로 바꾸는 과정"
       scenes={SCENES}
       render={(active) => {

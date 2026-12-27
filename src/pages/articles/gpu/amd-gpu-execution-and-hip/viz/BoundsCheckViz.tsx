@@ -24,11 +24,11 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "64×1", summary: "0 × 64 + 37 = 37", kind: "single", run: 64, note: "width 64·height 1, block 64×1로 놓으면 37번은 x=37·y=0입니다. 번호와 위치가 같고 폭 밖의 칸도 없습니다. i는 2차원 번호를 한 줄로 편 주소입니다." },
-  { label: "줄이 둘이면", summary: "1 × width + k = width + k", kind: "grid", run: WIDTH_CELLS, b: true, note: "둘째 줄의 x=k는 윗줄 width칸을 지나 주소 width + k가 됩니다. k는 작은 x 값을 가리키는 기호입니다." },
-  { label: "폭이 안 떨어지면", summary: "x = width + k, y = 0 → 같은 식", kind: "grid", run: RUN_CELLS, a: true, note: "비정렬 폭은 block 폭의 배수가 아닌 폭입니다. launch는 block을 통째로 세므로 x가 width를 넘는 회색 칸이 생길 수 있습니다. 그 i = width + k는 width×height보다 작아 원본 검사를 통과합니다." },
-  { label: "같은 칸으로 모임", summary: "(width + k, 0)과 (k, 1) → 같은 i", kind: "grid", run: RUN_CELLS, a: true, b: true, note: "폭 밖의 작업과 둘째 줄의 작업이 같은 출력 칸을 가리킵니다. 이 덧셈은 i로만 배열을 고르므로 같은 값을 다시 씁니다." },
-  { label: "축별로 검사하면", summary: "x ≥ width → 제외", kind: "grid", run: RUN_CELLS, a: true, b: true, axis: true, note: "x<width와 y<height를 각각 검사하면 폭 밖의 칸은 제외되고 그 출력 칸은 (k, 1)만 씁니다. 크기를 바꿔 실제로 수정할 때는 축별 경계와 launch를 함께 검증합니다." },
+  { label: "64×1", summary: "0 × 64 + 37 = 37", kind: "single", run: 64, note: "너비 64, 높이 1, 블록 크기 64 × 1에서 37번은 x = 37, y = 0이다. 두 좌표를 한 줄의 번호로 바꾼 값 i도 37이다. 너비 밖으로 나가는 칸은 없다." },
+  { label: "줄이 둘이면", summary: "1 × width + k = width + k", kind: "grid", run: WIDTH_CELLS, b: true, note: "둘째 줄의 x = k는 윗줄의 칸을 모두 지난 뒤 k칸 더 가면 나온다. 여기서 k는 너비보다 작은 x 좌표다." },
+  { label: "너비가 안 맞으면", summary: "x = width + k, y = 0", kind: "grid", run: RUN_CELLS, a: true, note: "배열 너비가 블록 너비의 배수가 아니면 마지막 블록에 너비 밖의 회색 칸이 생길 수 있다. 여기서 i = width + k는 두 줄의 원소 수보다 작아 원본 검사를 통과한다." },
+  { label: "같은 칸으로 모임", summary: "(width + k, 0)과 (k, 1) → 같은 i", kind: "grid", run: RUN_CELLS, a: true, b: true, note: "폭 밖의 작업과 둘째 줄의 작업이 같은 출력 칸을 가리킨다. 이 예에서는 i가 같으면 더할 값도 같지만 두 작업이 한 칸에 동시에 쓰는 상황은 피해야 한다." },
+  { label: "축별로 검사하면", summary: "x ≥ width → 제외", kind: "grid", run: RUN_CELLS, a: true, b: true, axis: true, note: "x < width와 y < height를 각각 확인하면 폭 밖의 작업이 제외돼 그 칸에는 (k, 1)만 쓴다. 크기를 바꿀 때는 두 축의 경계와 커널 실행 범위를 함께 검증한다." },
 ];
 
 function gridTone(scene: Scene, row: number) {
@@ -45,9 +45,9 @@ export default function BoundsCheckViz() {
   return (
     <SceneShell
       eyebrow="2차원 번호와 경계"
-      title="i < width×height 검사는 언제 축별 검사와 달라질까요"
-      description="칸 하나가 작업 하나이고 칸 수와 줄 2개는 설명용 가정입니다. 회색 칸은 폭 밖이지만 block 때문에 생기는 칸입니다."
-      ariaLabel="1차원 주소 계산과 비정렬 폭에서 원본 검사와 축별 검사의 차이"
+      title="원소 번호만 검사하면 두 좌표가 같은 칸을 가리킬 수 있을까?"
+      description="칸 하나가 작업 하나다. 두 줄의 칸 수는 설명을 위한 예다. 회색 칸은 마지막 블록에서 너비를 벗어난 작업이다."
+      ariaLabel="원소 번호만 검사했을 때와 두 축을 따로 검사했을 때의 차이"
       scenes={SCENES}
       render={(index) => {
         const scene = SCENES[index];

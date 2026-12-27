@@ -3,42 +3,42 @@ import { Arrow, GpuFlow, GpuNode } from "./GpuArchitectureVizPrimitives";
 export default function OptimizationViz() {
   return (
     <GpuFlow
-      title="최적화는 peak 숫자가 아니라 가장 긴 실행 구간을 줄이는 일입니다"
-      description="같은 kernel에서 instruction·memory byte·active warps를 측정한 뒤 병목에 해당하는 변화만 적용합니다."
+      title="가장 오래 걸린 구간을 찾고 한 조건씩 바꾼다"
+      description="같은 커널에서 명령 수, 메모리 전송량과 활성 워프 수를 측정한다. 병목으로 의심되는 조건을 하나 바꾼 뒤 계산 결과와 실행 시간을 다시 확인한다."
     >
       <div className="grid min-w-0 items-stretch gap-3 md:grid-cols-[1fr_auto_1fr_auto_1fr]">
         <GpuNode
-          title="Profiler evidence"
-          detail="kernel time · stalls · bytes"
+          title="프로파일러로 측정"
+          detail="커널 시간과 대기 원인, 전송량"
           tone="host"
         />
-        <Arrow label="classify" />
+        <Arrow label="분류" />
         <GpuNode
-          title="Bottleneck"
-          detail="compute · latency · bandwidth"
+          title="병목 후보"
+          detail="연산, 지연, 대역폭"
           tone="risk"
         />
-        <Arrow label="change one axis" />
+        <Arrow label="한 조건 변경" />
         <GpuNode
-          title="Achieved result"
-          detail="same input · correct output"
+          title="실행 결과 확인"
+          detail="같은 입력과 올바른 출력"
           tone="compute"
         />
       </div>
       <div className="mt-5 grid min-w-0 gap-3 sm:grid-cols-3">
         <GpuNode
-          title="Coalescing"
-          detail="useful bytes / transactions"
+          title="메모리 요청 묶기"
+          detail="전송당 실제로 쓴 바이트 수"
           tone="memory"
         />
         <GpuNode
-          title="Occupancy"
-          detail="latency hiding resource budget"
+          title="점유율 조정"
+          detail="대기 중 실행할 워프가 쓸 자원"
           tone="control"
         />
         <GpuNode
-          title="Fusion"
-          detail="launch와 HBM round trip 감소"
+          title="커널 합치기"
+          detail="호출과 HBM 왕복 횟수 줄이기"
           tone="compute"
         />
       </div>

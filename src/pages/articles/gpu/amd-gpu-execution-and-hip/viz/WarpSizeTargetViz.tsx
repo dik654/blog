@@ -8,10 +8,10 @@ import SceneShell from "./SceneShell";
 const mark37 = (id: number): CellTone => (id === 37 ? "hot" : "on");
 
 const SCENES = [
-  { label: "gfx9", summary: "warpSize 64 → 묶음 0·위치 37", note: "ROCm 7.0의 HIP 문서는 gfx9의 warpSize를 64로 설명합니다. 64개가 한 묶음이므로 37번은 위치 37입니다." },
-  { label: "gfx10 이상", summary: "warpSize 32 → 묶음 1·위치 5", note: "같은 문서는 gfx10 이상을 32로 설명합니다. 37 − 32 = 5이므로 같은 37번이 둘째 묶음의 위치 5가 됩니다." },
-  { label: "표현과 지원", summary: "ISA ≠ 이 runtime", note: "ISA는 칩의 명령 규격이고 wave64는 64개 묶음입니다. RDNA ISA가 wave64를 표현할 수 있어도, 이 HIP runtime은 gfx10 이상에서 64를 지원하지 않는다고 명시합니다. 두 층을 구별합니다." },
-  { label: "이식 코드에서는", summary: "상수 대신 warpSize 확인", note: "어느 target인지에 따라 값이 달라지므로 이식 코드에서는 상수 32나 64를 적지 않고 장치의 warpSize를 확인합니다." },
+  { label: "gfx9", summary: "warpSize 64 → 묶음 0·위치 37", note: "ROCm 7.0의 HIP 문서에 따르면 gfx9의 warpSize는 64다. 작업 64개가 한 묶음이므로 37번은 37번 자리에 있다." },
+  { label: "gfx10 이상", summary: "warpSize 32 → 묶음 1·위치 5", note: "gfx10 이상에서는 warpSize가 32다. 37 − 32 = 5이므로 37번 작업은 두 번째 묶음의 5번 자리에 있다." },
+  { label: "규격과 지원 범위", summary: "RDNA와 ROCm 7.0 HIP 비교", note: "ISA는 칩의 명령어 규격이고 wave64는 64개 묶음이다. RDNA ISA로 wave64를 표현할 수 있어도 ROCm 7.0의 HIP 런타임은 gfx10 이상에서 64를 지원하지 않는다." },
+  { label: "이식 코드에서는", summary: "상수 대신 warpSize 확인", note: "실행 폭이 대상 장치에 따라 달라지므로 코드에 32나 64를 상수로 적기 전에 장치의 warpSize를 조회한다." },
 ] as const;
 
 function Target({ name, size, active }: { name: string; size: string; active: boolean }) {
@@ -36,9 +36,9 @@ export default function WarpSizeTargetViz() {
   return (
     <SceneShell
       eyebrow="대상마다 다른 폭"
-      title="같은 37번이 target에 따라 어느 묶음에 들어갈까요"
-      description="ROCm 7.0의 HIP 문서 기준입니다. warpSize는 함께 진행하는 묶음의 폭이고, gfx9·gfx10은 칩 대상(target)의 이름입니다. 칸 하나가 작업 하나, 표시한 칸이 37번입니다."
-      ariaLabel="gfx9와 gfx10 이상의 warpSize에 따른 37번 작업의 위치, ISA와 runtime의 구별, warpSize 확인"
+      title="장치가 다르면 37번 작업은 어느 묶음에 속할까?"
+      description="ROCm 7.0의 HIP 문서에서 warpSize는 묶음의 폭이고 gfx9와 gfx10은 컴파일 대상의 이름이다. 한 칸이 작업 하나이고 표시한 칸이 37번이다."
+      ariaLabel="gfx9와 gfx10 이상에서 37번의 위치와 명령어 규격, 런타임이 지원하는 묶음의 폭 비교"
       scenes={SCENES}
       render={(index) => {
         if (index === 2) {

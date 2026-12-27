@@ -15,21 +15,21 @@ interface ClusterScene {
 
 const SCENES: readonly ClusterScene[] = [
   {
-    label: "Cluster를 쓰지 않을 때",
-    summary: "gridDim = block 8개",
-    note: "Block은 자원에 여유가 있는 SM에 따로따로 배치됩니다. 같은 kernel의 block이어도 두 GPC에 흩어질 수 있습니다.",
+    label: "클러스터를 쓰지 않을 때",
+    summary: "gridDim = 블록 8개",
+    note: "자원이 남은 SM에 블록을 각각 배치한다. 같은 커널의 블록도 두 GPC에 나뉠 수 있다.",
     layout: [[["0", "5"], ["3"], ["6"]], [["1"], ["2", "7"], ["4"]]],
   },
   {
-    label: "Cluster 크기 4 (가정)",
-    summary: "gridDim은 여전히 block 8개",
-    note: "같은 cluster의 block들은 같은 GPC에 함께 배치되도록 보장됩니다. 그러나 A 묶음이 GPC 0의 SM 세 곳에 나뉘어 있듯 한 SM에 모두 놓인다는 뜻은 아닙니다. GridDim은 cluster 수가 아니라 block 수입니다.",
+    label: "클러스터 크기를 4로 두면?",
+    summary: "gridDim은 여전히 블록 8개다",
+    note: "같은 클러스터의 블록은 같은 GPC에 배치된다. 그림에서 A에 속한 블록은 GPC 0의 SM 세 곳에 나뉘었다. gridDim으로 세는 단위는 여전히 블록이다.",
     layout: [[["A0", "A2"], ["A1"], ["A3"]], [["B4"], ["B5", "B6"], ["B7"]]],
   },
   {
-    label: "Portable 최대 크기",
-    summary: "최대 block 8개 · 더 작을 수 있음",
-    note: "공식 문서의 portable cluster 크기는 최대 block 8개이며 작은 장치나 분할 설정은 더 작을 수 있어 조회해야 합니다. Compute capability 9.0부터의 선택 기능이므로 모든 CUDA GPU의 기본 능력으로 가정하지 않습니다.",
+    label: "이식 가능한 최대 크기",
+    summary: "최대 8블록 · 장치별 확인",
+    note: "공식 문서는 이식 가능한 클러스터 크기를 최대 8블록으로 정한다. 작은 장치나 분할 설정에서는 더 작을 수 있어 조회해야 한다. 연산 능력 9.0부터 쓸 수 있는 선택 기능이다.",
     layout: [[["C0", "C1", "C2"], ["C3", "C4", "C5"], ["C6", "C7"]], [[], [], []]],
   },
 ];
@@ -43,11 +43,11 @@ const TONE: Record<string, string> = {
 export default function ClusterPlacementViz() {
   return (
     <SceneShell
-      eyebrow="Block cluster의 배치"
-      title="Cluster는 같은 GPC를 보장할 뿐 한 SM을 보장하지 않습니다"
-      description="Cluster는 block 여러 개를 함께 배치하도록 묶는 선택적 상위 계층이고, GPC는 SM 여러 개를 묶은 상위 처리 구역입니다. 큰 칸이 GPC, 안쪽 줄이 SM, 작은 칸이 block이며 글자는 cluster, 숫자는 block 번호입니다."
-      note="GPC 2개, GPC당 SM 3개, block 8개와 배치 위치는 그림의 가정입니다."
-      ariaLabel="block cluster가 GPC와 SM에 놓이는 방식"
+      eyebrow="블록 클러스터의 배치"
+      title="한 클러스터는 같은 GPC의 여러 SM에 걸칠 수 있다"
+      description="클러스터는 블록 여러 개를 함께 배치할 때 쓰는 선택적 단위다. GPC는 여러 SM을 묶은 구역이다. 큰 칸은 GPC, 안쪽 줄은 SM, 작은 칸은 블록이다. 글자는 클러스터, 숫자는 블록 번호다."
+      note="그림에서는 GPC 두 개와 GPC당 SM 세 개, 블록 여덟 개와 그 위치를 가정했다."
+      ariaLabel="블록 클러스터가 GPC와 SM에 놓이는 방식"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];

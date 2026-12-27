@@ -13,29 +13,29 @@ const WARPS_PER_BLOCK = BLOCK_THREADS / WARP;
 
 const SCENES = [
   {
-    label: "1. Grid를 256개씩 자릅니다",
-    summary: `1,048,576 ÷ 256 = ${BLOCKS.toLocaleString("en-US")} blocks`,
-    note: "Kernel launch가 만드는 grid와 block은 software가 정한 작업표입니다. 원소 하나를 thread 하나가 맡으므로 256개씩 묶은 block이 4,096개 생깁니다.",
+    label: "1. 원소를 256개씩 묶는다",
+    summary: `1,048,576 ÷ 256 = ${BLOCKS.toLocaleString("en-US")}블록`,
+    note: "그리드와 블록은 프로그램에서 정한 일의 단위다. 스레드 하나에 원소 하나를 맡기면 스레드 256개씩 총 4,096개 블록이 생긴다.",
   },
   {
-    label: "2. Block이 SM 하나에 놓입니다",
-    summary: "어느 SM·언제인지는 보장되지 않음",
-    note: "Block 0은 실행되는 동안 한 SM에 머뭅니다. 배치는 hardware가 맡고, 어느 SM에 언제 놓일지는 보장되지 않습니다. 그림의 위치는 예시입니다.",
+    label: "2. GPU가 블록 하나를 SM에 배치한다",
+    summary: "SM 번호와 배치 시점은 미정",
+    note: "블록 0은 실행되는 동안 한 SM에 머문다. 어느 SM에 언제 배치할지는 하드웨어가 정한다. 그림의 위치는 예시다.",
   },
   {
-    label: "3. SM이 block을 warp로 묶습니다",
-    summary: `256 ÷ 32 = ${WARPS_PER_BLOCK} warps`,
-    note: "SM은 block의 thread 256개를 32-lane warp 8개로 묶습니다. Thread 하나가 CUDA core 하나를 계속 소유하는 것이 아니라, warp 단위로 instruction이 발행됩니다.",
+    label: "3. SM이 스레드를 워프로 묶는다",
+    summary: `256 ÷ 32 = ${WARPS_PER_BLOCK}워프`,
+    note: "스레드 256개가 레인 32개씩 총 8개 워프로 나뉜다. 워프 단위로 명령을 내보내며 특정 CUDA 코어를 한 스레드에 고정하지 않는다.",
   },
   {
-    label: "4. Warp 0이 load를 발행합니다",
-    summary: "lane 0…31 → x[0…31]·y[0…31]",
-    note: "Block 0의 warp 0에서 lane 번호가 곧 원소 번호 i입니다. 32개 lane이 같은 load instruction으로 x와 y를 읽고, 결과가 올 때까지 이 warp는 기다립니다. 그동안 SM은 다른 resident warp를 실행할 수 있습니다.",
+    label: "4. 워프 0이 읽기를 요청한다",
+    summary: "레인 0~31 → x와 y의 0~31번",
+    note: "블록 0의 워프 0에서는 레인 번호가 원소 번호 i와 같다. 같은 읽기 명령으로 32개 레인이 x에서 값 하나씩을 읽고 y에서도 하나씩 읽는다. 워프 0이 결과를 기다리는 동안 SM은 그 안에 머물던 다른 워프를 실행할 수 있다.",
   },
   {
-    label: "5. 계산하고 32개 결과를 저장합니다",
+    label: "5. 계산한 결과 32개를 저장한다",
     summary: "y[i] = a × x[i] + y[i], i = 0…31",
-    note: "값이 도착하면 같은 instruction으로 32개 lane이 곱하고 더한 뒤 y에 저장합니다. 이 글의 모든 절은 이 32개 결과가 저장되기까지의 길을 다룹니다.",
+    note: "값이 도착하면 32개 레인이 같은 명령에 따라 각자 곱셈과 덧셈을 하고 결과를 y에 저장한다.",
   },
 ] as const;
 
@@ -56,10 +56,10 @@ function Cell({ on, strong, label }: { on: boolean; strong?: boolean; label: str
 export default function SaxpyTraceViz() {
   return (
     <SceneShell
-      eyebrow="SAXPY 한 번의 길"
-      title="원소 100만 개가 block과 warp를 거쳐 32개 lane에 닿습니다"
-      description="SAXPY는 y[i] = a × x[i] + y[i]를 원소마다 계산하는 kernel입니다. 위에서 아래로 grid → SM → block 0 → warp 0으로 좁혀 갑니다. SM 칸 수와 block 위치는 그림용 가정입니다."
-      ariaLabel="SAXPY grid가 block, SM, warp, lane으로 내려가는 다섯 단계"
+      eyebrow="SAXPY 계산 순서"
+      title="원소 1,048,576개 중 첫 워프가 32개를 맡는다"
+      description="SAXPY 커널은 원소마다 y[i] = a × x[i] + y[i]를 계산한다. 그리드와 SM, 블록 0과 워프 0을 차례로 살핀다. 그림에서는 SM 네 개 중 하나에 블록 0을 배치했다고 가정한다."
+      ariaLabel="SAXPY의 그리드에서 첫 블록의 워프와 레인을 찾는 다섯 단계"
       scenes={SCENES}
       render={(active) => {
         const gridBlocks = ["0", "1", "2", "3", "…", `${BLOCKS - 1}`];
@@ -67,7 +67,7 @@ export default function SaxpyTraceViz() {
           <div className="grid min-w-0 gap-4 md:grid-cols-2 md:gap-6">
             <div className="min-w-0 space-y-4">
             <div className="min-w-0">
-              <p className="mb-1.5 text-xs font-semibold text-muted-foreground">Grid · thread 1,048,576개 · block 번호</p>
+              <p className="mb-1.5 text-xs font-semibold text-muted-foreground">그리드 · 스레드 1,048,576개 · 블록 번호</p>
               <div className="grid grid-cols-6 gap-1.5">
                 {gridBlocks.map((name, index) => (
                   <Cell key={name} label={name} on={active === 0} strong={index === 0 && active >= 1} />
@@ -76,7 +76,7 @@ export default function SaxpyTraceViz() {
             </div>
 
             <div className="min-w-0">
-              <p className="mb-1.5 text-xs font-semibold text-muted-foreground">SM (네 칸만 그림 · 가정)</p>
+              <p className="mb-1.5 text-xs font-semibold text-muted-foreground">SM 네 개를 그린 예</p>
               <div className="grid grid-cols-4 gap-1.5">
                 {[0, 1, 2, 3].map((sm) => {
                   const holds = sm === 2 && active >= 1;
@@ -100,7 +100,7 @@ export default function SaxpyTraceViz() {
             </div>
             <div className="min-w-0 space-y-4">
             <div className="min-w-0">
-              <p className="mb-1.5 text-xs font-semibold text-muted-foreground">Block 0 · warp 8개 × lane 32개</p>
+              <p className="mb-1.5 text-xs font-semibold text-muted-foreground">블록 0 · 워프 8개 × 레인 32개</p>
               <div className={`space-y-0.5 ${active >= 2 ? "" : "opacity-35"}`}>
                 {Array.from({ length: WARPS_PER_BLOCK }, (_, warp) => {
                   const hot = warp === 0 && active >= 3;
@@ -121,13 +121,13 @@ export default function SaxpyTraceViz() {
                   );
                 })}
                 <p className="pl-[4rem] font-mono text-[11px] text-muted-foreground">
-                  {active >= 3 ? "warp 0 = thread 0…31 = 원소 i 0…31" : "thread 0…255"}
+                  {active >= 3 ? "워프 0 = 스레드 0~31 = 원소 0~31" : "스레드 0~255"}
                 </p>
               </div>
             </div>
 
             <div className="min-w-0">
-              <p className="mb-1.5 text-xs font-semibold text-muted-foreground">Warp 0이 발행하는 instruction 순서</p>
+              <p className="mb-1.5 text-xs font-semibold text-muted-foreground">워프 0의 명령 순서</p>
               <div className="grid grid-cols-3 gap-1.5">
                 {STAGES.map((name, index) => {
                   const done = active === 4;

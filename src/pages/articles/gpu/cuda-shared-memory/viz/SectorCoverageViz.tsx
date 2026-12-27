@@ -8,9 +8,9 @@ import SceneShell from "./SceneShell";
 const direct = Array.from({ length: 32 }, () => [5]);
 const full = [0, 1, 2, 3, 4, 5, 6, 7];
 const SCENES: { label: string; summary: string; note: string; sectors: number[][]; total: number }[] = [
-  { label: "직접 전치", summary: "sector 32개 · 12.5%", sectors: direct, total: 1024, note: "출력 주소가 256바이트씩 떨어져 lane마다 다른 sector에 걸칩니다. 각 sector는 32바이트 중 4바이트만 쓰입니다. 칸 사이의 빈 주소는 그림에서 생략했습니다." },
-  { label: "교환한 뒤", summary: "sector 4개 · 100%", sectors: [full, full, full, full], total: 128, note: "출력이 224+lane으로 정렬된 연속 128바이트입니다. 주소가 요구하는 범위가 1024바이트에서 128바이트로 줄었습니다." },
-  { label: "시작이 4바이트 어긋나면", summary: "sector 5개 · 128/160 = 80%", sectors: [[1, 2, 3, 4, 5, 6, 7], full, full, full, [0]], total: 160, note: "같은 연속 128바이트라도 시작이 어긋나면 5 sectors를 덮을 수 있습니다. 앞의 계산은 정렬됐다는 조건 위에 있습니다." },
+  { label: "직접 전치", summary: "섹터 32개 · 12.5%", sectors: direct, total: 1024, note: "출력 주소가 256바이트씩 떨어져 있어 레인마다 다른 섹터에 접근한다. 섹터당 32바이트 중 4바이트만 쓴다. 사이에 비어 있는 주소는 생략했다." },
+  { label: "값을 교환한 뒤", summary: "섹터 4개 · 100%", sectors: [full, full, full, full], total: 128, note: "출력 번호는 224에 레인 번호를 더한 값이다. 나란히 정렬된 128바이트를 쓴다. 요청한 섹터의 용량이 1,024바이트에서 128바이트로 줄었다." },
+  { label: "4바이트 어긋날 때", summary: "섹터 5개 · 128/160 = 80%", sectors: [[1, 2, 3, 4, 5, 6, 7], full, full, full, [0]], total: 160, note: "연속된 128바이트도 시작점이 어긋나면 섹터 5개에 걸칠 수 있다. 4개만 필요하다는 계산은 시작점이 정렬됐을 때 성립한다." },
 ];
 
 const COLS = 8;
@@ -27,9 +27,9 @@ export default function SectorCoverageViz() {
   return (
     <SceneShell
       eyebrow="주소가 덮는 범위"
-      title="같은 32개 값이라도 걸치는 sector 수가 다릅니다"
-      description="칸 하나가 32바이트 sector, 칠한 줄이 lane 하나의 4바이트 값입니다. 아래 막대는 주소가 덮는 범위이며 실제 HBM 전송량의 측정값이 아닙니다."
-      ariaLabel="직접 전치, 교환 뒤, 어긋난 시작에서 걸치는 sector 수 비교"
+      title="같은 값 32개를 쓸 때 섹터가 몇 개 필요할까?"
+      description="한 칸은 32바이트짜리 섹터다. 칠한 줄은 레인 하나의 4바이트 값이다. 아래 막대는 요청한 주소가 걸친 범위다. 실제 HBM 전송량은 별도로 재야 한다."
+      ariaLabel="직접 전치할 때와 교환했을 때, 시작점이 어긋났을 때의 섹터 수"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];

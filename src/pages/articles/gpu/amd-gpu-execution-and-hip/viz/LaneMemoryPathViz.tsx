@@ -9,10 +9,10 @@ import VizFrame from "@/components/viz/VizFrame";
  * 주소는 37 × 4바이트 = 148바이트, 유효 읽기는 입력 하나당 64 × 4 = 256바이트입니다.
  */
 const SCENES = [
-  { label: "읽을 위치", summary: "37 × 4 = 148바이트", note: "64개 lane이 wavefront 1개를 이룹니다. 원소 하나가 4바이트이므로 37번 lane은 입력 A와 B의 148바이트 위치를 읽습니다." },
-  { label: "읽기 경로", summary: "L1 → L2 → Infinity Cache → HBM", note: "cache는 메모리 전에 먼저 찾아보는 저장소입니다. L1 뒤에 XCD(연산 칩)별 L2, 그다음 메모리 앞의 큰 cache인 Infinity Cache와 제어기를 지나 주 메모리 HBM에 닿습니다." },
-  { label: "중간에서 찾으면", summary: "아래 단계 읽기가 줄어듭니다", note: "L2에서 찾았다고 놓은 예입니다(가정). 입력 하나당 유효 읽기 256바이트(두 입력 512바이트)와 특정 계층의 거래량은 다른 수치입니다." },
-  { label: "더하고 쓰기", summary: "64개 lane → 결과 256바이트", note: "읽은 값은 lane마다 VGPR에 놓이고 벡터 덧셈 뒤 결과를 씁니다. 쓰기의 cache 경로는 그리지 않았습니다." },
+  { label: "읽을 위치", summary: "37 × 4 = 148바이트", note: "레인 64개가 웨이브프런트 하나를 이룬다. 원소가 4바이트이므로 37번 레인은 A와 B 각각의 시작점에서 148바이트 떨어진 값을 읽는다." },
+  { label: "읽기 경로", summary: "L1 → L2 → Infinity Cache → HBM", note: "캐시는 주 메모리에 가기 전에 값을 찾는 저장소다. L1과 연산 칩(XCD)별 L2, 인피니티 캐시(Infinity Cache)에서도 값을 찾지 못하면 제어기를 거쳐 HBM에서 읽는다." },
+  { label: "캐시에서 찾으면", summary: "다음 단계에서 덜 읽는다", note: "L2에서 값을 찾았다고 가정한다. 입력당 유효 데이터가 256바이트로 두 입력을 합치면 512바이트여도 실제 전송량은 계층마다 다를 수 있다." },
+  { label: "더하고 쓰기", summary: "레인 64개 → 결과 256바이트", note: "읽은 값은 레인별 VGPR에 놓인다. 벡터 덧셈을 마치면 결과를 쓴다. 쓰기 경로의 캐시는 생략했다." },
 ] as const;
 
 const W = 340;
@@ -59,15 +59,15 @@ export default function LaneMemoryPathViz() {
   return (
     <VizFrame
       eyebrow="실행 단위와 저장소"
-      title="37번 lane이 읽는 값은 어느 층을 지나 VGPR에 놓일까요"
-      description="MI350X·MI355X의 CDNA4에 64 threads block 1개를 제출합니다. 띠의 가로 위치는 번호입니다."
+      title="37번 레인이 읽은 값은 어느 계층을 거쳐 VGPR에 도착할까?"
+      description="MI350X와 MI355X의 CDNA4에서 스레드 64개짜리 블록 하나를 실행한다고 가정한다. 띠의 가로 위치는 원소 번호를 나타낸다."
     >
       <div
         id={scenes.playbackId}
         data-viz-canvas
         tabIndex={0}
         role="group"
-        aria-label="37번 lane의 읽기 위치, cache 계층을 지나는 경로, VGPR과 결과 쓰기"
+        aria-label="37번 레인이 읽은 값이 캐시 계층을 거쳐 VGPR에 도착하고 결과를 쓰는 과정"
         onKeyDown={scenes.onKeyDown}
         className="flex min-h-full min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >
@@ -82,7 +82,7 @@ export default function LaneMemoryPathViz() {
         />
         <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto mt-3 h-auto w-full max-w-[480px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>
           <rect x={6} y={4} width={W - 12} height={112} rx={4} fill="none" stroke={MUTED} strokeWidth={1} />
-          <text x={14} y={20} fontSize={13} fontWeight={700} fill={MUTED}>CU · wavefront 1개</text>
+          <text x={14} y={20} fontSize={13} fontWeight={700} fill={MUTED}>CU · 웨이브프런트 1개</text>
           <text x={X37} y={Y.lane - 3} textAnchor="middle" fontSize={12} fontWeight={700} fill={BLUE}>37</text>
           <Strip y={Y.lane} label="lane" mark />
           <Strip y={Y.vgpr} label="VGPR" mark={active === 3} fillAll={active === 3} />
