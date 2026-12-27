@@ -37,15 +37,16 @@ K &= \operatorname{ExpandLabel}(S_{role,phase},\text{"key"},\varnothing,L_K).
         mobileFormula={String.raw`\begin{gathered}
 PRK = \operatorname{HKDF\!\text{-}Extract}\\
 (salt,IKM),\\
-S_{role,phase} = \operatorname{HKDF\!\text{-}Expand\!\text{-}Label}\\
-  \quad(PRK,label,H(T),L),\\
+S_{role,phase} \\= \operatorname{HKDF\!\text{-}Expand\!\text{-}Label}\\
+(PRK,label,H(T),L),\\
 K = \operatorname{ExpandLabel}\\
   \quad(S_{role,phase},\text{"key"},\varnothing,L_K).
 \end{gathered}`}
         annotatedFormula={String.raw`\begin{aligned}
 PRK &= \underbrace{\operatorname{HKDF\!\text{-}Extract}(salt,IKM)}_{\text{균일한 PRK로 압축}},\\
 S_{role,phase} &= \operatorname{HKDF\!\text{-}Expand\!\text{-}Label}
-(PRK,\underbrace{label}_{\text{용도·방향}},\underbrace{H(T)}_{\text{transcript}},L),\\
+\\
+&\quad(PRK,\underbrace{label}_{\text{용도·방향}},\underbrace{H(T)}_{\text{transcript}},L),\\
 K &= \underbrace{\operatorname{ExpandLabel}(S_{role,phase},\text{"key"},\varnothing,L_K)}_{\text{AEAD key로 분리}}.
 \end{aligned}`}
         operations={[

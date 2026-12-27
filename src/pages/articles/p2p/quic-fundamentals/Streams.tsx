@@ -32,7 +32,7 @@ o_s + \ell_s &\le M_s,\\
 \sum_s \Delta_s &\le M_{conn},\\
 \text{sendable}_s &= \min(M_s-o_s,\;M_{conn}-D_{conn}).
 \end{aligned}`}
-        mobileFormula={String.raw`\begin{gathered}o_s+\ell_s\le M_s\\ \sum_s\Delta_s\le M_{conn}\\ \text{sendable}_s=\min\!\begin{cases}M_s-o_s\\M_{conn}-D_{conn}\end{cases}\end{gathered}`}
+        mobileFormula={String.raw`\begin{gathered}o_s+\ell_s\le M_s\\ \sum_s\Delta_s\le M_{conn}\\ \text{sendable}_s\\=\min\!\begin{cases}M_s-o_s\\M_{conn}-D_{conn}\end{cases}\end{gathered}`}
         annotatedFormula={String.raw`\begin{aligned}
 \underbrace{o_s + \ell_s}_{\text{frame 끝 offset}} &\le \underbrace{M_s}_{\text{MAX\_STREAM\_DATA}},\\
 \underbrace{\sum_s \Delta_s}_{\text{모든 stream의 새 byte}} &\le \underbrace{M_{conn}}_{\text{MAX\_DATA}},\\

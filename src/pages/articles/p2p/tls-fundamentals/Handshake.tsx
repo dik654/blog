@@ -59,7 +59,8 @@ S = 0x20^{64}\,\|\,\text{context}\\
         annotatedFormula={String.raw`\begin{aligned}
 T_{cert} &= \operatorname{Hash}(\underbrace{M_1\,\|\cdots\|\,M_{cert}}_{\text{ClientHello부터 Certificate까지}}),\\
 S &= \underbrace{0x20^{64}}_{\text{공백 64바이트}}\,\|\,
-\underbrace{\text{context}}_{\text{서버 CertificateVerify 전용 문자열}}\,\|\,
+\underbrace{\text{context}}_{\text{서버 CertificateVerify 전용 문자열}}\\
+&\quad\|\,
 \underbrace{0x00}_{\text{구분자}}\,\|\,\underbrace{T_{cert}}_{\text{이번 협상}},\\
 \underbrace{\operatorname{Verify}_{pk_{cert}}(\sigma,S)}_{\text{인증서 공개키로 검사}}&=\mathrm{true}.
 \end{aligned}`}
