@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import type { Article } from "@/content";
+import { getCategoryBySlug, type Article } from "@/content";
+import { resolveRelatedChapters, type SectionWithBook } from "@/content/book-toc/related-chapters";
 import {
   bookVolumeHref,
   locateInBook,
@@ -43,16 +44,19 @@ export default function BookDrawerList({ categorySlug, articles }: Props) {
   const book = resolveCategoryBook(categorySlug);
   if (!book) return null;
 
-  const groups: { key: string; location: BookLocation; items: { article: Article; location: BookLocation }[] }[] = [];
+  const related = resolveRelatedChapters(categorySlug);
+  const groups: { key: string; location: SectionWithBook; items: { article: Article; location: SectionWithBook }[] }[] = [];
   const unplaced: Article[] = [];
   const located = articles
-    .map((article) => ({
-      article,
-      location: locateInBook(book, `${categorySlug}/${article.slug}`),
-    }))
-    .filter((item): item is { article: Article; location: BookLocation } => {
+    .map((article) => {
+      const route = `${categorySlug}/${article.slug}`;
+      const local = locateInBook(book, route);
+      const location = local ? { ...local, book } : related.locations.get(route);
+      return { article, location };
+    })
+    .filter((item): item is { article: Article; location: SectionWithBook } => {
       if (!item.location) unplaced.push(item.article);
-      return item.location !== null;
+      return item.location !== undefined;
     });
   const levelRank = { main: 0, more: 1, case: 2 } as const;
   const sectionRank = (location: BookLocation) =>
@@ -61,13 +65,15 @@ export default function BookDrawerList({ categorySlug, articles }: Props) {
     );
   located.sort(
     (left, right) =>
+      Number(left.location.book.category !== categorySlug) - Number(right.location.book.category !== categorySlug) ||
+      left.location.book.category.localeCompare(right.location.book.category) ||
       left.location.volume.number - right.location.volume.number ||
       left.location.chapter.number - right.location.chapter.number ||
       levelRank[left.location.section.level] - levelRank[right.location.section.level] ||
       sectionRank(left.location) - sectionRank(right.location),
   );
   for (const item of located) {
-    const key = `${item.location.volume.id}/${item.location.chapter.id}`;
+    const key = `${item.location.book.category}/${item.location.volume.id}/${item.location.chapter.id}`;
     const last = groups[groups.length - 1];
     if (last?.key === key) last.items.push(item);
     else groups.push({ key, location: item.location, items: [item] });
@@ -119,7 +125,7 @@ export default function BookDrawerList({ categorySlug, articles }: Props) {
 
       <ol className="space-y-8">
         {groups.map((group) => {
-          const { volume, chapter } = group.location;
+          const { book: owner, volume, chapter } = group.location;
           const visible = mainOnly
             ? group.items.filter((item) => item.location.section.level === "main")
             : group.items;
@@ -127,10 +133,11 @@ export default function BookDrawerList({ categorySlug, articles }: Props) {
           return (
             <li key={group.key} data-book-drawer-chapter={chapter.id} className="min-w-0">
               <Link
-                to={bookVolumeHref(categorySlug, volume.id, chapter.id)}
+                to={bookVolumeHref(owner.category, volume.id, chapter.id)}
                 className="mb-3 flex min-h-11 flex-col justify-center border-l-2 border-primary/50 pl-3 hover:border-primary"
               >
                 <span className="text-sm font-bold text-primary sm:text-xs">
+                  {owner.category !== categorySlug && `${getCategoryBySlug(owner.category)?.name} `}
                   {volume.number}권 {volume.title} · {chapter.number}장
                 </span>
                 <span

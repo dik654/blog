@@ -6,6 +6,7 @@ import { PHILOSOPHY_BOOK_FLOW } from "./philosophy.ts";
 import { POLITICS_BOOK_FLOW } from "./politics.ts";
 import { LAW_BOOK_FLOW } from "./law.ts";
 import { ECONOMICS_BOOK_FLOW } from "./economics.ts";
+import { GPU_BOOK_FLOW } from "./gpu.ts";
 import { flowKey, type BookFlowEntry, type FlowLayer } from "./types.ts";
 
 export * from "./types.ts";
@@ -19,6 +20,7 @@ export const BOOK_FLOWS: Readonly<Record<string, Readonly<Record<string, BookFlo
   polity: POLITICS_BOOK_FLOW,
   "legal-system": LAW_BOOK_FLOW,
   scarcity: ECONOMICS_BOOK_FLOW,
+  gpu: GPU_BOOK_FLOW,
 };
 
 export function getBookFlow(category: string, layer: FlowLayer, id: string): BookFlowEntry | undefined {

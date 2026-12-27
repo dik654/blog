@@ -67,6 +67,7 @@ let bookCount = 0;
 let bookVolumeCount = 0;
 let bookChapterCount = 0;
 let bookSectionCount = 0;
+let relatedSectionCount = 0;
 
 try {
   const { categories } = await server.ssrLoadModule("/src/content/index.ts");
@@ -507,6 +508,11 @@ try {
   const { resolveCategoryBook } = await server.ssrLoadModule(
     "/src/content/book-toc/resolve.ts",
   );
+  const { resolveRelatedChapters } = await server.ssrLoadModule(
+    "/src/content/book-toc/related-chapters.ts",
+  );
+  // 실제 절만 소유권을 만든다. 다른 책의 장으로 가는 링크는 실제 절로 세지 않는다.
+  const ownerByRoute = new Map();
   for (const [bookCategory, book] of Object.entries(CATEGORY_BOOKS)) {
     const where = `${bookCategory} 목차`;
     const category = categories.find((item) => item.slug === bookCategory);
@@ -573,6 +579,14 @@ try {
               );
             }
             routeSeen.set(section.route, chapter.id);
+            const owner = ownerByRoute.get(section.route);
+            if (owner && owner.book !== bookCategory) {
+              failures.push(
+                `${chapterWhere}: ${section.route}의 소유 책이 중복됩니다 (먼저 ${owner.book} 목차 ${owner.chapter}).`,
+              );
+            } else {
+              ownerByRoute.set(section.route, { book: bookCategory, chapter: chapter.id });
+            }
           }
         }
       }
@@ -606,9 +620,13 @@ try {
       }
     }
 
+    // 현재 카테고리의 글이고 명시한 외부 장에서 실제로 찾은 경우에만 그 장의 절로 인정한다.
+    const related = resolveRelatedChapters(bookCategory);
+    failures.push(...related.problems);
+    relatedSectionCount += related.locations.size;
     const uncovered = category.articles
       .map((article) => `${bookCategory}/${article.slug}`)
-      .filter((route) => !routeSeen.has(route));
+      .filter((route) => !routeSeen.has(route) && !related.locations.has(route));
     if (uncovered.length > 0) {
       failures.push(
         `${where}: 목차 어디에도 없는 글 ${uncovered.length}편 (${uncovered.slice(0, 8).join(", ")}${uncovered.length > 8 ? " …" : ""})`,
@@ -626,7 +644,7 @@ console.log(
   `서랍 계층 검사: ${stagedDrawerCount}개 서랍 · 뼈대 ${backboneCount}편 · 닫히지 않은 뼈대 선행 ${openBackbone.length}건(명시 목록) · 링크로만 남긴 역방향 선행 ${stageBackwardLinks.length}건`,
 );
 console.log(
-  `책 목차 검사: ${bookCount}개 카테고리 · ${bookVolumeCount}권 · ${bookChapterCount}장 · ${bookSectionCount}절`,
+  `책 목차 검사: ${bookCount}개 카테고리 · ${bookVolumeCount}권 · ${bookChapterCount}장 · ${bookSectionCount}절 · 다른 책에서 다루는 글 ${relatedSectionCount}편`,
 );
 if (process.argv.includes("--verbose") || process.argv.includes("--stages")) {
   openBackbone.forEach((line) => console.log(`  열린 뼈대 선행 · ${line}`));

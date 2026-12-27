@@ -90,6 +90,12 @@ export interface CategoryBook {
   description: string;
   /** 권 목록 위에 두는 "하려는 일로 고르기". volume은 권 id. */
   goals: readonly { goal: string; volume: string }[];
+  /** 이 카테고리의 글을 다른 책에서 다루는 장. 원래 권·장·절과 글의 소유권은 그대로 둔다. */
+  relatedChapters?: readonly {
+    book: string;
+    volume: string;
+    chapters: readonly string[];
+  }[];
   volumes: readonly BookVolume[];
 }
 

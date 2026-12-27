@@ -11,6 +11,8 @@ import {
   type ResolvedVolume,
 } from "@/content/book-toc/resolve";
 import { categoryHref } from "@/lib/routes";
+import { resolveRelatedChapters } from "@/content/book-toc/related-chapters";
+import RelatedChapters, { RelatedChapterLinks } from "./RelatedChapters";
 import FlowFigure from "@/components/book/FlowFigure";
 import { PART_ANCHOR_PREFIX } from "@/components/book/flow-targets";
 import { getBookFlow, type FlowLayer } from "@/content/book-toc/flow";
@@ -78,6 +80,7 @@ function ResumeLink({ book }: { book: ResolvedBook }) {
 }
 
 function VolumeList({ book }: { book: ResolvedBook }) {
+  const related = resolveRelatedChapters(book.category);
   return (
     <section
       data-book-toc="volumes"
@@ -91,6 +94,7 @@ function VolumeList({ book }: { book: ResolvedBook }) {
       <p className="mt-2 max-w-3xl break-keep text-[0.9375rem] leading-6 text-foreground/70 sm:text-sm">
         {book.description}
       </p>
+      <RelatedChapterLinks volumes={related.volumes} />
       <ResumeLink book={book} />
 
       <div className="mt-5 rounded-xl border border-border/70 bg-muted/15 p-3 sm:p-4">
@@ -178,6 +182,7 @@ function VolumeList({ book }: { book: ResolvedBook }) {
           </li>
         ))}
       </ol>
+      <RelatedChapters volumes={related.volumes} />
     </section>
   );
 }

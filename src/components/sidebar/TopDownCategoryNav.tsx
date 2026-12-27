@@ -1,11 +1,13 @@
 import { Link } from "react-router-dom";
-import type { Category } from "@/content";
+import { getCategoryBySlug, type Category } from "@/content";
+import { resolveRelatedChapters } from "@/content/book-toc/related-chapters";
 import { CATEGORY_READING_PATHS } from "@/content/category-reading-paths";
 import { findSubcategory } from "@/content/subcategory-navigation";
 import SubcategoryItem from "./SubcategoryItem";
 import { categoryHref } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 import {
+  bookVolumeHref,
   locateInBook,
   type ResolvedBook,
   type ResolvedSection,
@@ -48,22 +50,43 @@ function BookSectionRow({
 /** 책 목차가 있는 카테고리의 사이드바: 권 → 부 → 장 → 절. 첫 화면 목차와 같은 원장을 읽습니다. */
 function BookCategoryNav({
   book,
+  viaRelatedChapter,
   category,
   activeArticle,
   expanded,
   onToggle,
-}: NavProps & { book: ResolvedBook }) {
+}: NavProps & { book: ResolvedBook; viaRelatedChapter: boolean }) {
   const activeRoute = activeArticle ? `${category.slug}/${activeArticle}` : null;
   const here = activeRoute ? locateInBook(book, activeRoute) : null;
+  const ownerName = viaRelatedChapter ? getCategoryBySlug(book.category)?.name ?? book.title : book.title;
+  const scope = viaRelatedChapter ? `${category.slug}/book/${book.category}` : `${category.slug}/book`;
 
   return (
     <div
       data-sidebar-book
+      data-owner-book={book.category}
       className="mt-2 overflow-hidden rounded-xl border border-border/65 bg-primary/[0.025]"
     >
+      {viaRelatedChapter && here && (
+        <div className="border-b border-border/55 px-3 py-1">
+          <Link
+            data-sidebar-related-chapter={here.chapter.id}
+            to={bookVolumeHref(book.category, here.volume.id, here.chapter.id)}
+            className="flex min-h-11 items-center break-keep text-sm font-bold text-primary hover:underline"
+          >
+            {ownerName} {here.volume.number}권 · {here.chapter.number}장 {here.chapter.title}
+          </Link>
+          <Link
+            to={categoryHref(category.slug)}
+            className="flex min-h-11 items-center text-sm font-semibold text-muted-foreground hover:underline"
+          >
+            ← {category.name} 목차
+          </Link>
+        </div>
+      )}
       <ol className="px-1.5 py-2">
         {book.volumes.map((volume) => {
-          const volumeKey = `${category.slug}/book/${volume.id}`;
+          const volumeKey = `${scope}/${volume.id}`;
           const volumeOpen = expanded[volumeKey] ?? here?.volume.id === volume.id;
           return (
             <li key={volume.id}>
@@ -98,7 +121,7 @@ function BookCategoryNav({
                       {part.number}부 · {part.title}
                     </p>
                     {part.chapters.map((chapter) => {
-                      const chapterKey = `${category.slug}/book/${volume.id}/${chapter.id}`;
+                      const chapterKey = `${volumeKey}/${chapter.id}`;
                       const chapterOpen =
                         expanded[chapterKey] ?? here?.chapter.id === chapter.id;
                       return (
@@ -175,7 +198,7 @@ function BookCategoryNav({
         to={categoryHref(book.category)}
         className="flex min-h-11 items-center justify-between border-t border-border/55 px-3 py-2.5 text-sm font-bold text-muted-foreground transition-colors hover:bg-background/70 hover:text-primary lg:min-h-0 lg:text-[11px]"
       >
-        {category.slug === book.category ? "전체 목차" : `${book.title} 전체 목차`}
+        {category.slug === book.category ? "전체 목차" : `${ownerName} 전체 목차`}
         <span aria-hidden="true">→</span>
       </Link>
     </div>
@@ -190,9 +213,13 @@ export default function TopDownCategoryNav({
   onToggle,
 }: NavProps) {
   if (book) {
+    const related = activeArticle && book.category === category.slug
+      ? resolveRelatedChapters(category.slug).locations.get(`${category.slug}/${activeArticle}`)
+      : undefined;
     return (
       <BookCategoryNav
-        book={book}
+        book={related?.book ?? book}
+        viaRelatedChapter={Boolean(related)}
         category={category}
         activeArticle={activeArticle}
         expanded={expanded}
