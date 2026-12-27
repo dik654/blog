@@ -92,7 +92,7 @@ export default function MoneyAsAClaimArticle() {
             idea="직접 교환에서는 두 물건을 고르는 모든 방법마다 비율이 하나씩 필요하다. 반대로 모든 물건의 값을 공통의 한 물건으로 적기로 정하면, 그 공통 물건과의 비율만 물건 수만큼 있으면 나머지 비율은 나눗셈으로 만들어진다."
             formula={String.raw`N_{\text{직접}} = \frac{n(n-1)}{2}, \qquad N_{\text{매개}} = n-1`}
             mobileFormula={String.raw`\begin{aligned}N_{\text{직접}}&=\frac{n(n-1)}{2}\\N_{\text{매개}}&=n-1\end{aligned}`}
-            annotatedFormula={String.raw`N_{\text{직접}} = \underbrace{\frac{n(n-1)}{2}}_{\text{서로 다른 두 물건을 고르는 경우의 수}}, \qquad N_{\text{매개}} = \underbrace{n-1}_{\text{매개를 뺀 나머지 물건 수}}`}
+            annotatedFormula={String.raw`\begin{gathered}N_{\text{직접}} = \underbrace{\frac{n(n-1)}{2}}_{\text{서로 다른 두 물건을 고르는 경우의 수}}\\[5pt]N_{\text{매개}} = \underbrace{n-1}_{\text{매개를 뺀 나머지 물건 수}}\end{gathered}`}
             operations={[
               {
                 expression: String.raw`n(n-1)`,

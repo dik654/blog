@@ -157,7 +157,7 @@ export default function SurplusAndEfficiencyArticle() {
           question="어느 거래까지 더하면 총잉여가 가장 클까?"
           idea="한 쌍의 이득은 사는 쪽의 최대 금액에서 파는 쪽의 비용을 뺀 값이다. 거래 가격은 그 이득을 둘로 나눈다. 같은 쌍들이 거래한다면 총잉여는 각 쌍의 차이를 더한 값이다. 양수를 더하면 늘고 음수를 더하면 줄어든다. 차이가 0인 거래도 포함해 마지막으로 최대인 수량을 고른다."
           formula={String.raw`TS(Q) = \sum_{i=1}^{Q} (v_i - c_i), \qquad Q^{*} = \max\{\, Q : v_Q \ge c_Q \,\}`}
-          annotatedFormula={String.raw`TS(Q) = \sum_{i=1}^{Q} \underbrace{(v_i - c_i)}_{\text{값이 지워진 차이}}, \qquad Q^{*} = \max\{\, Q : \underbrace{v_Q \ge c_Q}_{\text{뒤집히기 직전}} \,\}`}
+          annotatedFormula={String.raw`\begin{gathered}TS(Q) = \sum_{i=1}^{Q} \underbrace{(v_i - c_i)}_{\text{값이 지워진 차이}}\\[5pt]Q^{*} = \max\{\, Q : \underbrace{v_Q \ge c_Q}_{\text{뒤집히기 직전}} \,\}\end{gathered}`}
           mobileFormula={String.raw`\begin{gathered}TS(Q)=\sum_{i=1}^Q(v_i-c_i)\\Q^*=\max\{Q:v_Q\ge c_Q\}\end{gathered}`}
           operations={[
             {
