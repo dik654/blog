@@ -1,3 +1,4 @@
+import { SAAS_BOOK } from "./saas";
 import { AI_BOOK } from "./ai";
 import { CLOUD_BOOK } from "./cloud";
 import { ELECTRONICS_BOOK } from "./electronics";
@@ -24,6 +25,7 @@ export const CATEGORY_BOOKS: Readonly<Partial<Record<string, CategoryBook>>> = {
   gpu: GPU_BOOK,
   markets: FINANCE_BOOK,
   p2p: P2P_BOOK,
+  saas: SAAS_BOOK,
 };
 
 export function getCategoryBook(category: string): CategoryBook | undefined {

@@ -5,10 +5,10 @@ import VizFrame from "@/components/viz/VizFrame";
 /** 본문 대응: OutboundConnector.tsx — 통로 수립, 요청 흐름, 중복, 신뢰 지점 이동 */
 const SCENES = ["통로 수립", "요청이 흐르는 길", "커넥터 중복", "신뢰 지점의 이동"] as const;
 const NOTES = [
-  "커넥터가 시작하자마자 바깥 중계망으로 나가는 연결을 겁니다. 들어오는 규칙은 하나도 늘지 않습니다.",
-  "사용자 요청은 중계망까지 오고, 중계망이 이미 맺어 둔 통로로 안쪽에 밀어 넣습니다.",
-  "한 통로에 커넥터를 여러 개 띄워 각자 가까운 지점에 붙이면 하나가 죽어도 나머지가 받습니다.",
-  "방화벽 규칙이 사라진 자리에 커넥터와 그 자격 증명이 새 신뢰 지점으로 들어옵니다.",
+  "커넥터는 시작하자마자 바깥 중계망에 연결한다. 들어오는 규칙은 하나도 추가하지 않는다.",
+  "사용자 요청이 중계망에 닿으면 중계망은 이미 맺은 통로로 그 요청을 안쪽에 전달한다.",
+  "한 통로에 여러 커넥터를 두고 각자 가까운 지점에 붙이면 하나가 멈춰도 나머지가 받는다.",
+  "방화벽 규칙을 없앤 뒤에는 커넥터와 그 자격 증명을 신뢰해야 한다.",
 ] as const;
 
 const TUNNEL = "#8b5cf6";
@@ -23,9 +23,9 @@ export default function ConnectorViz() {
   return (
     <VizFrame
       eyebrow="구현 1"
-      title="나가는 연결 하나가 들어오는 규칙 전부를 대체합니다"
-      description="통로가 만들어지는 순서와 그 대가를 봅니다."
-      note="커넥터 수와 배치는 예시이며 제품별 재연결 동작은 다릅니다."
+      title="먼저 나가서 연결하면 들어오는 규칙이 필요 없다"
+      description="어떻게 통로를 만들며 그 대가로 무엇을 관리해야 할까?"
+      note="커넥터 수와 배치는 예시다. 다시 연결하는 방식은 제품마다 다르다."
     >
       <div
         id={scenes.playbackId}
@@ -73,7 +73,7 @@ export default function ConnectorViz() {
                       방화벽에 추가되는 들어오는 규칙: 0개
                     </text>
                     <text x={24} y={144} fontSize={8} fill={MUTED}>
-                      대부분의 방화벽이 나가는 연결을 기본 허용하므로 설정 없이 성립합니다.
+                      대부분의 방화벽이 나가는 연결을 기본으로 허용하므로 따로 설정하지 않아도 된다.
                     </text>
                   </g>
                 )}
@@ -88,7 +88,7 @@ export default function ConnectorViz() {
                       이미 맺어 둔 통로로 밀어 넣음
                     </text>
                     <text x={24} y={126} fontSize={8} fill={MUTED}>
-                      응답도 같은 통로로 돌아옵니다. 안쪽은 여전히 받는 포트가 없습니다.
+                      응답도 같은 통로로 돌아온다. 안쪽에는 여전히 외부 연결을 받을 포트가 없다.
                     </text>
                   </g>
                 )}
@@ -98,10 +98,10 @@ export default function ConnectorViz() {
                       각자 가까운 지점에
                     </text>
                     <text x={24} y={166} fontSize={8} fill={OK}>
-                      하나가 죽거나 한 지점이 문제를 겪어도 나머지가 트래픽을 받습니다.
+                      커넥터 하나가 멈추거나 한 지점에 문제가 생겨도 나머지가 트래픽을 받는다.
                     </text>
                     <text x={24} y={184} fontSize={8} fill={RISK}>
-                      중복이 없으면 통로 자체가 단일 장애 지점이 됩니다.
+                      중복이 없으면 통로 자체가 단일 장애 지점이 된다.
                     </text>
                   </g>
                 )}
@@ -127,13 +127,13 @@ export default function ConnectorViz() {
                   커넥터와 그 자격 증명
                 </text>
                 <text x={24} y={128} fontSize={8} fill={MUTED}>
-                  점검 항목: 어떤 계정으로 도는가 · 자격 증명은 어디에 있고 언제 교체되는가
+                  어느 계정으로 실행할까? 자격 증명은 어디에 두고 언제 바꿀까?
                 </text>
                 <text x={24} y={146} fontSize={8} fontWeight={700} fill={RISK}>
                   통로가 닿는 안쪽 대상이 무엇으로 제한되는가
                 </text>
                 <text x={24} y={170} fontSize={8} fill={MUTED}>
-                  마지막 항목이 빠지면 이 구조는 앞 절의 네트워크 단위 부여와 같아집니다.
+                  마지막 항목을 빼면 앞 절처럼 네트워크 전체를 허용하는 방식과 같아진다.
                 </text>
               </g>
             )}

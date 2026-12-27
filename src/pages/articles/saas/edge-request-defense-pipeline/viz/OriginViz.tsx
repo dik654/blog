@@ -5,10 +5,10 @@ import VizFrame from "@/components/viz/VizFrame";
 /** 본문 대응: OriginProtection.tsx — 우회 경로와 두 가지 차단 방식 */
 const SCENES = ["정상 경로", "우회 경로", "허용 목록", "역방향 터널"] as const;
 const NOTES = [
-  "이름 조회가 엣지를 가리키므로 요청은 검사를 거쳐 오리진에 닿습니다.",
-  "오리진 주소를 아는 쪽은 엣지를 건너뜁니다. 앞의 모든 층이 무의미해집니다.",
-  "오리진이 엣지에서 온 연결만 받게 합니다. 주소 목록은 변하므로 갱신이 필요합니다.",
-  "오리진이 바깥으로 먼저 연결을 겁니다. 받을 포트가 없으니 우회할 대상 자체가 없습니다.",
+  "이름을 조회하면 엣지 주소가 나온다. 요청은 그곳에서 검사를 거쳐 오리진에 닿는다.",
+  "오리진 주소로 직접 접속할 수 있다면 엣지의 모든 검사에서 빠지는 요청이 생긴다.",
+  "오리진은 엣지에서 온 연결만 받는다. 엣지 주소 목록이 바뀔 때마다 갱신해야 한다.",
+  "오리진이 먼저 바깥으로 연결한다. 외부 연결을 받을 포트가 없으니 직접 접속할 대상도 없다.",
 ] as const;
 
 const EDGE = "#6366f1";
@@ -23,9 +23,9 @@ export default function OriginViz() {
   return (
     <VizFrame
       eyebrow="오리진 보호"
-      title="검사를 건너뛸 길이 남아 있으면 앞의 층은 장식입니다"
-      description="우회가 생기는 이유와 두 가지 대응을 비교합니다."
-      note="터널 방식의 이름과 구현은 사업자마다 다르며 여기서는 연결 방향만 비교합니다."
+      title="검사를 거치지 않는 길이 남으면 앞단이 무력해진다"
+      description="어떤 경로가 검사에서 빠지는지 살피고 두 대응 방식을 비교한다."
+      note="터널 이름과 구현이 사업자마다 달라 여기서는 연결 방향만 비교한다."
     >
       <div
         id={scenes.playbackId}
@@ -63,7 +63,7 @@ export default function OriginViz() {
               <g>
                 <path d="M 67 62 L 67 28 L 404 28 L 404 62" fill="none" stroke={BYPASS} strokeWidth={1.25} strokeDasharray="4 3" />
                 <text x={235} y={22} textAnchor="middle" fontSize={9} fontWeight={700} fill={BYPASS}>
-                  오리진 주소를 알면 검사를 건너뜁니다
+                  오리진 주소로 직접 연결하면 검사가 빠진다
                 </text>
                 <text x={24} y={132} fontSize={8} fill={BYPASS}>
                   주소가 새는 길: 과거 이름 조회 기록 · 메일 발송 서버 · 인증서 투명성 기록 · 오류 페이지
@@ -80,10 +80,10 @@ export default function OriginViz() {
                 <line x1={396} y1={34} x2={412} y2={50} stroke={BYPASS} strokeWidth={1.25} />
                 <line x1={412} y1={34} x2={396} y2={50} stroke={BYPASS} strokeWidth={1.25} />
                 <text x={24} y={150} fontSize={8} fill={MUTED}>
-                  엣지 주소 목록이 바뀌면 갱신해야 하고, 주소만으로는 같은 엣지를 쓰는 다른 고객도 통과합니다.
+                  엣지 주소가 바뀌면 목록도 갱신해야 한다. 주소만 확인하면 같은 엣지를 쓰는 다른 고객도 통과한다.
                 </text>
                 <text x={24} y={164} fontSize={8} fill={ORIGIN}>
-                  그래서 주소 확인에 더해 상호 인증서 검증을 함께 겁니다.
+                  그래서 주소를 확인하고 양쪽이 서로의 인증서도 검증한다.
                 </text>
               </g>
             )}
@@ -95,16 +95,16 @@ export default function OriginViz() {
                   바깥으로 먼저
                 </text>
                 <text x={24} y={136} fontSize={8} fill={TUNNEL}>
-                  오리진이 연결을 거는 쪽이므로 받을 포트를 열어 둘 필요가 없습니다.
+                  오리진이 연결을 시작하므로 외부 연결을 받을 포트를 열 필요가 없다.
                 </text>
                 <text x={24} y={150} fontSize={8} fill={MUTED}>
-                  대신 터널 소프트웨어와 그 자격 증명이 새 신뢰 지점이 됩니다.
+                  그 대신 터널 소프트웨어와 자격 증명을 새로 신뢰해야 한다.
                 </text>
               </g>
             )}
             {step === 0 && (
               <text x={24} y={136} fontSize={8} fill={MUTED}>
-                이름 조회 결과가 엣지를 가리키는 동안에는 이 경로가 유일합니다.
+                이름 조회 결과가 엣지를 가리키는 동안에는 이 경로만 쓴다.
               </text>
             )}
           </svg>

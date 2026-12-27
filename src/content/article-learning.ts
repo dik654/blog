@@ -199957,93 +199957,93 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "saas/edge-request-defense-pipeline": {
     coreIdea:
-      "엣지 방어는 제품 기능의 목록이 아니라 비용 기울기 하나로 설명되는 구조입니다. 앞 층일수록 아는 것이 적고 값싸므로 대량 트래픽은 커널 앞단에서 버리고, 요청 내용을 봐야 하는 판단만 비싼 층으로 넘기며, 강도는 경로별 오탐 단가로 정하고, 오리진 우회 경로가 없어야 이 전부가 성립합니다.",
+      "엣지 방어를 설계할 때는 제품 기능을 늘어놓기보다 층마다 무엇을 알고 얼마를 쓰는지 따져 본다. 대량 트래픽은 비용이 낮은 커널 앞단에서 버리고, 요청 내용을 읽어야 하는 판단만 비싼 층에 맡긴다. 경로마다 오탐 단가에 맞춰 강도를 정하되 오리진으로 직접 들어가는 길이 없어야 한다.",
     assumedKnowledge: [
-      { id: "tls13-secure-channel", role: "연결 첫 메시지가 무엇을 협상하는지의 전제입니다." },
-      { id: "tls13-transcript-authentication", role: "핸드셰이크 기록이 어떻게 묶이는지의 배경입니다." },
-      { id: "rate-limiting-algorithms", role: "요청 수를 세는 알고리즘 자체입니다." },
-      { id: "nat-mapping-filtering-separation", role: "바깥으로 먼저 연결을 걸면 인바운드가 필요 없어지는 원리입니다." },
-      { id: "web-frontend-delivered-code-gap", role: "앞단을 신뢰 지점으로 둘 때 남는 다른 층의 문제입니다." },
+      { id: "tls13-secure-channel", role: "연결 첫 메시지에서 무엇을 협상하는지 이해하는 데 필요하다." },
+      { id: "tls13-transcript-authentication", role: "핸드셰이크 기록을 어떻게 묶는지 설명한다." },
+      { id: "rate-limiting-algorithms", role: "요청 수를 어떤 알고리즘으로 세는지 살펴본다." },
+      { id: "nat-mapping-filtering-separation", role: "바깥으로 먼저 연결하면 왜 인바운드가 필요 없는지 알 수 있다." },
+      { id: "web-frontend-delivered-code-gap", role: "앞단을 신뢰할 때 다른 층에 어떤 문제가 남는지 짚는다." },
     ],
     introducedHere: [
-      { id: "defense-layer-cost-gradient", role: "글 전체를 관통하는 배치 원칙을 세웁니다." },
-      { id: "kernel-bypass-packet-drop", role: "가장 값싼 층이 무엇을 어떻게 하는지 정의합니다." },
-      { id: "attack-fingerprint-rule-synthesis", role: "그 층의 규칙이 어디서 오는지 정의합니다." },
-      { id: "request-layer-disposition-set", role: "요청 층의 세 수단과 각각의 실패 방식을 구분합니다." },
-      { id: "client-handshake-fingerprint", role: "연결 중에 얻는 식별 신호를 정의합니다." },
-      { id: "score-threshold-cost-tradeoff", role: "임계를 정하는 기준을 비용 관계로 고정합니다." },
-      { id: "origin-exposure-closure", role: "층 구조가 무효화되는 조건과 그 대응을 정리합니다." },
+      { id: "defense-layer-cost-gradient", role: "방어 수단을 어느 층에 배치할지 정하는 원칙이다." },
+      { id: "kernel-bypass-packet-drop", role: "가장 값싼 층에서 패킷을 어떻게 거르는지 살펴본다." },
+      { id: "attack-fingerprint-rule-synthesis", role: "앞단에 쓰는 규칙은 어디서 오는지 설명한다." },
+      { id: "request-layer-disposition-set", role: "요청 층의 세 수단이 각각 어떻게 실패하는지 구분한다." },
+      { id: "client-handshake-fingerprint", role: "연결을 맺으며 어떤 식별 신호를 얻는지 알아본다." },
+      { id: "score-threshold-cost-tradeoff", role: "두 오류의 비용을 비교해 임계를 정한다." },
+      { id: "origin-exposure-closure", role: "여러 층의 방어가 무력해지는 조건과 대응을 살펴본다." },
     ],
     conceptExplanations: [
       {
         id: "defense-layer-cost-gradient",
         sectionId: "overview",
         intuition:
-          "공항 검색대와 같습니다. 입구에서 표를 확인하는 일은 싸고 빠르며, 짐을 전부 열어 보는 일은 정확하지만 한 사람당 오래 걸립니다.",
+          "공항 검색대를 떠올려 보자. 입구에서 표를 확인하는 일은 싸고 빠르다. 짐을 전부 열어 보면 더 정확하지만 한 사람마다 시간이 오래 걸린다.",
         workedExample:
-          "패킷 층은 주소와 포트만 보고, 연결 층은 클라이언트 소프트웨어의 특징까지 알며, 요청 층은 경로와 본문을 전부 봅니다. 아는 것이 늘어난 만큼 한 건당 비용도 늘어납니다.",
+          "패킷 층에서는 주소와 포트만 보다가 연결 층에서는 클라이언트 소프트웨어의 특징까지 알아낸다. 요청 층에선 경로와 본문을 다 읽는다. 아는 게 많아지는 만큼 한 건당 처리 비용도 늘어난다.",
         boundary:
-          "비용이 싸다는 것이 정확하다는 뜻은 아닙니다. 앞 층은 둔하므로 정상 트래픽을 같이 버릴 위험이 있고, 그래서 앞 층 규칙은 좁게 잡고 뒤 층이 정밀 판단을 맡습니다.",
+          "비용이 적게 들어도 정확하다고 보장할 수 없다. 앞 층은 구분이 거칠어 정상 트래픽까지 버릴 위험이 있다. 그래서 앞 층의 규칙을 좁게 잡고 정밀한 판단은 뒤 층에 맡긴다.",
       },
       {
         id: "kernel-bypass-packet-drop",
         sectionId: "packet-layer",
         intuition:
-          "짐을 창고에 들여 정리한 뒤 버리는 것보다 문 앞에서 되돌려 보내는 편이 쌉니다.",
+          "짐을 창고에 들여 정리한 뒤 버리느니 문 앞에서 되돌려 보내는 편이 싸다.",
         workedExample:
-          "네트워크 카드 직후 프로그램이 규칙에 맞는 패킷을 버리면 커널의 자료구조 할당과 계층 통과가 아예 일어나지 않습니다. 공개 설명은 코어 하나로 초당 천만 패킷 이상을 버릴 수 있다고 보고합니다.",
+          "네트워크 카드 직후에 프로그램이 규칙에 맞는 패킷을 버리면 커널이 자료구조를 할당하거나 여러 계층을 거칠 일이 없다. 공개 설명에서는 코어 하나로 초당 천만 패킷 이상을 버릴 수 있다고 보고했다.",
         boundary:
-          "그 위치에서는 연결 상태나 요청 내용을 볼 수 없습니다. 상태를 따라가야 판정되는 공격은 별도 구성요소가 보고, 그 판정 결과가 다시 규칙으로 내려옵니다. 인용한 처리량은 자기보고 값입니다.",
+          "그 자리에서는 연결 상태나 요청 내용을 볼 수 없다. 상태를 추적해야 판단할 수 있다면 별도 구성요소가 살펴본 뒤 판정 결과를 다시 앞단 규칙으로 내려보낸다. 인용한 처리량은 자기보고 값이다.",
       },
       {
         id: "attack-fingerprint-rule-synthesis",
         sectionId: "fingerprint-rule",
         intuition:
-          "몽타주를 그릴 때 특징을 너무 적게 넣으면 아무나 걸리고 너무 많이 넣으면 옷만 갈아입어도 못 잡습니다.",
+          "몽타주에 특징을 너무 적게 그려 넣으면 아무나 걸리고 너무 많이 넣으면 옷만 갈아입어도 못 알아본다.",
         workedExample:
-          "출발지 포트·패킷 길이·프로토콜 플래그 같은 필드의 조합을 후보로 만들어 두고, 관측된 트래픽 분포에서 공격을 많이 거르고 정상을 적게 건드리는 조합을 고릅니다.",
+          "출발지 포트와 패킷 길이, 프로토콜 플래그 같은 필드를 여러 방식으로 조합한다. 관측한 트래픽 분포에서 공격을 많이 거르면서 정상은 적게 건드리는 후보를 고른다.",
         boundary:
-          "이 선택은 트래픽 분포가 바뀌면 다시 해야 합니다. 또 좁은 지문은 필드 하나 변경으로 우회되고 넓은 지문은 정상 트래픽을 버리므로, 생성된 규칙은 계속 갱신되는 대상이지 고정 자산이 아닙니다.",
+          "트래픽 분포가 바뀌면 지문을 다시 골라야 한다. 좁은 지문은 필드 하나만 달라져도 놓치고 넓은 지문은 정상 트래픽까지 버린다. 한번 만든 규칙도 고정하지 않고 계속 갱신한다.",
       },
       {
         id: "request-layer-disposition-set",
         sectionId: "request-layer",
         intuition:
-          "출입 통제에서 명단 대조와 횟수 제한과 신분 확인은 서로 다른 일이며 각각 다른 방식으로 틀립니다.",
+          "출입을 통제할 때 명단을 대조하는 일과 횟수를 제한하는 일, 신분을 확인하는 일은 각각 다른 방식으로 틀린다.",
         workedExample:
-          "패턴 규칙은 즉시 판단하고, 속도 한도는 누가 얼마나 보냈는지 기억해야 하며, 확인 절차는 클라이언트에 일을 시키고 응답을 봅니다.",
+          "패턴은 규칙과 바로 대조한다. 속도를 제한하려면 누가 얼마나 보냈는지 기억해야 하고, 확인 절차에서는 클라이언트에 일을 맡겨 응답을 본다.",
         boundary:
-          "속도 한도는 여러 지점에 분산되면 지점마다 따로 세어 합계가 한도를 넘거나, 한곳에 모아 지연이 늘어납니다. 확인 절차는 사람에게도 마찰이라 접근성과 이탈률에 직접 영향을 줍니다.",
+          "여러 지점에서 속도를 제한할 때 따로 세면 합계가 한도를 넘고 한곳에 모으면 지연이 늘어난다. 확인 절차는 사람도 번거롭게 해 접근성과 이탈률에 직접 영향을 준다.",
       },
       {
         id: "client-handshake-fingerprint",
         sectionId: "client-signals",
         intuition:
-          "같은 인사말이라도 사람마다 말버릇이 다르듯 소프트웨어마다 첫 인사의 모양이 다릅니다.",
+          "같은 인사말에도 말버릇이 묻어나듯 소프트웨어마다 첫 인사의 모양이 다르다.",
         workedExample:
-          "암호 목록과 확장 구성, 상위 프로토콜 협상 정보를 해시하면 브라우저와 스크립트 라이브러리가 다른 값으로 갈립니다. 프로토콜 설정 프레임에서 얻는 두 번째 지문이 이를 보강합니다.",
+          "암호 목록과 확장 구성, 상위 프로토콜 협상 정보를 해시하면 브라우저와 스크립트 라이브러리에서 서로 다른 값이 나온다. 프로토콜 설정 프레임에서 얻은 두 번째 지문으로 차이를 더 분명히 볼 수 있다.",
         boundary:
-          "지문은 신원이 아니라 소프트웨어의 종류입니다. 같은 브라우저를 쓰는 모든 사용자가 같은 값을 내므로 지문만으로 차단하면 그 브라우저 사용자 전체가 걸립니다.",
+          "지문으로 소프트웨어 종류는 구분해도 신원은 알 수 없다. 같은 브라우저를 쓰면 모두 같은 값이 나오므로 지문만 보고 막으면 그 브라우저 사용자 전체가 걸린다.",
       },
       {
         id: "score-threshold-cost-tradeoff",
         sectionId: "score-and-action",
         intuition:
-          "경보기의 민감도를 올리면 도둑을 더 잡지만 고양이에도 울립니다. 어디에 맞출지는 두 실수의 대가가 정합니다.",
+          "경보기를 민감하게 맞추면 도둑을 더 잘 잡지만 고양이만 지나가도 울린다. 두 실수의 대가를 따져 감도를 고른다.",
         workedExample:
-          "총비용은 오탐 단가에 오탐 비율을 곱한 값과 미탐 단가에 미탐 비율을 곱한 값의 합이며, 이 합이 가장 작아지는 임계를 고릅니다.",
+          "오탐 단가에 오탐 비율을 곱하고 미탐 단가에 미탐 비율을 곱한다. 두 값을 더한 총비용이 가장 작은 임계를 고른다.",
         boundary:
-          "두 오류의 비용을 같은 단위로 환산할 수 있다고 가정한 계산이며 환산 자체가 조직의 판단입니다. 또 점수화는 결정을 한곳에 모으는 대신 왜 그 점수가 나왔는지를 흐리게 만듭니다.",
+          "두 오류의 비용을 같은 단위로 환산할 수 있다고 가정한다. 환산 방법은 조직이 결정한다. 점수 하나로 판단 기준을 모으면 왜 그 점수가 나왔는지 알아보기 어려워지는 단점도 있다.",
       },
       {
         id: "origin-exposure-closure",
         sectionId: "origin-protection",
         intuition:
-          "정문에 경비를 세워도 뒷문 열쇠가 돌아다니면 경비는 장식입니다.",
+          "뒷문 열쇠가 돌아다니면 정문에 경비를 세워도 소용없다.",
         workedExample:
-          "주소는 과거 공개 기록·메일 발송 서버·인증서 투명성 로그처럼 여러 경로로 샙니다. 유출 경로를 정리한 뒤 앞단 대역만 허용하거나, 오리진이 바깥으로 먼저 연결을 걸어 인바운드를 닫습니다.",
+          "과거 공개 기록과 메일 발송 서버, 인증서 투명성 로그 등에서 주소가 샌다. 그 경로를 정리한 뒤 앞단 대역만 허용하거나 오리진에서 먼저 바깥으로 연결하고 인바운드를 닫는다.",
         boundary:
-          "대역 허용만으로는 같은 앞단 서비스를 쓰는 제3자의 요청과 구분되지 않아 상호 인증이 필요합니다. 터널 방식은 터널 구성요소와 그 자격 증명이 새 신뢰 지점이자 장애 지점이 됩니다.",
+          "대역만 보면 같은 앞단 서비스를 쓰는 제3자의 요청과 구분할 수 없어 상호 인증이 필요하다. 터널을 쓰면 구성요소와 자격 증명을 신뢰해야 하며 둘 다 새 장애 지점이 된다.",
       },
     ],
     conceptStages: [
@@ -200077,7 +200077,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "패킷 층·연결 층·요청 층이 각각 무엇을 알 수 있는지 쓰고, 뒤로 갈수록 비용이 커지는 이유를 설명하세요.",
+          "패킷 층과 연결 층, 요청 층에서는 각각 무엇을 알 수 있을까? 뒤로 갈수록 비용이 커지는 이유는 무엇일까?",
         answerChecklist: ["패킷 층은 주소·포트·플래그", "연결 층은 클라이언트 소프트웨어 특징", "요청 층은 경로·헤더·본문", "뒤로 갈수록 아는 것이 늘어남", "연결 설정과 암호화 처리 비용을 이미 치름"],
         requiredConcepts: ["defense-layer-cost-gradient"],
         sectionId: "overview",
@@ -200085,7 +200085,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "커널 앞단에서 패킷을 버리는 방식이 일반 방화벽 규칙보다 싼 이유를 설명하고, 그 대가로 포기하는 것을 쓰세요.",
+          "커널 앞단에서 패킷을 버리면 왜 일반 방화벽 규칙보다 비용이 적게 들고 그 대가로 무엇을 포기할까?",
         answerChecklist: ["커널 네트워크 스택 진입 전에 판단", "자료구조 할당과 계층 통과가 없음", "버릴 패킷에도 그 비용이 들었음", "연결 상태 추적 불가", "요청 내용 기반 판단 불가"],
         requiredConcepts: ["kernel-bypass-packet-drop"],
         sectionId: "packet-layer",
@@ -200093,7 +200093,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "공격 지문이 너무 좁을 때와 너무 넓을 때 각각 무슨 일이 생기는지 쓰세요.",
+          "공격 지문을 너무 좁게 잡을 때와 너무 넓게 잡을 때 각각 어떤 문제가 생길까?",
         answerChecklist: ["좁으면 필드 하나만 바꿔도 우회", "넓으면 정상 트래픽까지 폐기", "후보 조합을 여러 개 생성", "관측 분포에서 효율적인 것을 선택", "분포가 바뀌면 다시 선택"],
         requiredConcepts: ["attack-fingerprint-rule-synthesis"],
         sectionId: "fingerprint-rule",
@@ -200101,7 +200101,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "요청 층의 세 가지 수단을 쓰고, 그중 상태를 유지해야 하는 것이 무엇이며 왜 그런지 설명하세요.",
+          "요청 층의 세 가지 수단은 무엇일까? 그중 어느 수단이 왜 상태를 유지해야 할까?",
         answerChecklist: ["패턴 규칙", "속도 한도", "확인 절차", "속도 한도가 상태 필요", "누가 얼마나 보냈는지 기억", "분산 환경에서 집계 정확도와 지연이 교환"],
         requiredConcepts: ["request-layer-disposition-set", "rate-limiting-algorithms"],
         sectionId: "request-layer",
@@ -200109,7 +200109,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "연결 지문이 무엇으로 만들어지는지 쓰고, 이 신호가 요청 내용 기반 판단보다 이른 시점에 얻어진다는 점이 왜 유용한지 설명하세요.",
+          "무엇을 조합해 연결 지문을 만들까? 요청 내용을 읽기 전에 이 신호를 얻으면 어떤 점이 유용할까?",
         answerChecklist: ["암호 목록·확장 구성·상위 프로토콜 협상 정보", "구현마다 조합이 다름", "연결 설정 중 도착", "스크립트가 돌기 전·쿠키 생기기 전", "값싼 층의 판단 재료가 늘어남"],
         requiredConcepts: ["client-handshake-fingerprint", "tls13-secure-channel"],
         sectionId: "client-signals",
@@ -200117,7 +200117,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "오리진 주소가 새는 경로를 세 가지 이상 쓰고, 주소를 바꾸는 것만으로 부족한 이유를 설명하세요.",
+          "오리진 주소가 새는 경로를 세 가지 이상 꼽으면 무엇이 있을까? 주소만 바꿔서는 왜 부족할까?",
         answerChecklist: ["과거 공개 기록", "메일 발송 서버", "같은 호스트의 다른 서비스", "인증서 투명성 로그", "같은 경로로 새 주소도 다시 노출", "유출 경로 정리가 먼저"],
         requiredConcepts: ["origin-exposure-closure"],
         sectionId: "origin-protection",
@@ -200125,7 +200125,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "총비용 식을 써서 최적 임계가 모델 성능이 아니라 두 단가의 비율에서 정해진다는 점을 설명하고, 결제 경로와 공개 문서 경로에 같은 임계를 쓰면 안 되는 이유를 쓰세요.",
+          "총비용 식에서 모델 성능만으로 최적 임계를 정할 수 없는 까닭은 무엇일까? 두 단가의 비율이 임계를 정한다면 왜 결제와 공개 문서에 같은 임계를 쓰면 안 될까?",
         answerChecklist: ["오탐 단가 곱하기 오탐 비율", "미탐 단가 곱하기 미탐 비율", "둘의 합이 최소인 임계", "결제는 오탐 단가가 큼", "공개 문서는 미탐 단가가 작음", "같은 단위 환산은 조직의 판단"],
         requiredConcepts: ["score-threshold-cost-tradeoff", "client-handshake-fingerprint"],
         sectionId: "score-and-action",
@@ -200133,7 +200133,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "앞단 대역만 허용하는 방식과 오리진이 바깥으로 먼저 연결을 거는 방식을 비교하고, 각각 남는 신뢰 지점을 쓰세요.",
+          "앞단 대역만 허용하는 방식과 오리진이 먼저 바깥으로 연결하는 방식은 어떻게 다르며 각각 무엇을 계속 신뢰해야 할까?",
         answerChecklist: ["대역 허용은 인바운드 포트가 열려 있음", "같은 앞단을 쓰는 제3자와 구분 불가", "상호 인증 추가 필요", "역방향 터널은 인바운드 불필요", "터널 구성요소와 자격 증명이 새 신뢰 지점", "터널 이중화 필요"],
         requiredConcepts: ["origin-exposure-closure", "nat-mapping-filtering-separation"],
         sectionId: "origin-protection",
@@ -200141,7 +200141,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "지문 폭 선택과 점수 임계 선택이 같은 종류의 문제라는 점을 설명하고, 두 결정이 서로 다른 층에 놓이는 이유를 쓰세요.",
+          "지문의 폭과 점수 임계를 고르는 일이 왜 같은 종류의 문제일까? 두 결정을 서로 다른 층에서 내리는 이유는 무엇일까?",
         answerChecklist: ["둘 다 오탐과 미탐의 균형", "지문은 패킷 층에서 자동 생성", "임계는 요청 층에서 운영자가 조정", "앞 층은 정보가 적어 좁게 잡음", "뒤 층은 신호를 합쳐 정밀하게 나눔"],
         requiredConcepts: ["attack-fingerprint-rule-synthesis", "score-threshold-cost-tradeoff"],
         sectionId: "fingerprint-rule",
@@ -200149,7 +200149,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "방어 강도를 올리기 전에 확인할 세 가지를 순서대로 쓰고, 차단 건수만 보는 관측이 왜 부족한지 설명하세요.",
+          "방어 강도를 높이기 전 어떤 세 가지를 무슨 순서로 확인해야 할까? 차단 건수만 봐서는 왜 부족할까?",
         answerChecklist: ["경로별 강도 구분", "정상 사용자가 막힌 비율 관측", "우회 경로 점검", "차단 건수는 올려도 내려도 그럴듯함", "확인 절차 통과율·이탈률·문의 건수", "우회로가 남으면 강도 논의가 무의미"],
         requiredConcepts: ["score-threshold-cost-tradeoff", "origin-exposure-closure", "defense-layer-cost-gradient"],
         sectionId: "tradeoff-gate",
@@ -200158,92 +200158,92 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "saas/anycast-delivery-continuity": {
     coreIdea:
-      "무중단은 고장이 없다는 뜻이 아니라 고장에서 트래픽이 옮겨 가는 시간이 짧다는 뜻입니다. 그 시간은 감지·이동·되돌리기 세 구간으로 나뉘고, 경로 층과 서버 층의 장치는 가운데 구간만 줄이므로 검사 설계와 변경 절차가 나머지 두 구간을 맡아야 총 장애 시간이 줄어듭니다.",
+      "무중단 서비스도 고장이 난다. 다만 고장을 감지하고 트래픽을 옮기고 나쁜 변경을 되돌리는 시간이 짧다. 인터넷 경로와 서버에 마련한 장치로는 가운데 구간만 줄일 수 있다. 검사 설계와 변경 절차로 나머지 두 구간도 줄여야 총 장애 시간이 짧아진다.",
     assumedKnowledge: [
-      { id: "graceful-degradation-and-failover", role: "중복 구성과 장애 조치의 일반 개념입니다." },
-      { id: "circuit-breaker-and-health-check", role: "건강 검사와 차단기의 기본 동작입니다." },
-      { id: "replica-routing-load-balancing", role: "복제본 사이의 요청 분배 전략입니다." },
-      { id: "defense-layer-cost-gradient", role: "엣지에서 층을 나눠 배치하는 비용 원칙입니다." },
+      { id: "graceful-degradation-and-failover", role: "중복 구성으로 장애에 대응하는 기본 원리를 짚는다." },
+      { id: "circuit-breaker-and-health-check", role: "건강 검사와 차단기가 어떻게 동작하는지 살펴본다." },
+      { id: "replica-routing-load-balancing", role: "복제본 사이에 요청을 어떻게 나눌지 다룬다." },
+      { id: "defense-layer-cost-gradient", role: "엣지에서 비용을 따져 층을 나누는 원칙이다." },
     ],
     introducedHere: [
-      { id: "interruption-time-decomposition", role: "무중단을 시간으로 환산하는 틀을 세웁니다." },
-      { id: "anycast-catchment", role: "경로 층에서 지점이 정해지는 방식을 정의합니다." },
-      { id: "anycast-flip-connection-loss", role: "같은 성질이 만드는 연결 손실의 경계를 고정합니다." },
-      { id: "rehash-blast-radius", role: "서버 층에서 장애가 번지는 범위를 비율로 정의합니다." },
-      { id: "previous-owner-fallback-forwarding", role: "옮긴 연결을 살리는 장치와 그 대가를 정의합니다." },
-      { id: "health-probe-depth-tradeoff", role: "감지 구간을 정하는 설계 선택을 정리합니다." },
-      { id: "correlated-change-blast-radius", role: "중복 구성이 막지 못하는 실패와 그 대응을 세웁니다." },
+      { id: "interruption-time-decomposition", role: "무중단을 판단하려면 어떤 시간을 재야 할지 정한다." },
+      { id: "anycast-catchment", role: "경로에 따라 요청이 어느 지점에 도착하는지 설명한다." },
+      { id: "anycast-flip-connection-loss", role: "같은 성질 때문에 연결이 끊기는 조건을 짚는다." },
+      { id: "rehash-blast-radius", role: "서버 한 대의 장애가 얼마나 퍼지는지 비율로 나타낸다." },
+      { id: "previous-owner-fallback-forwarding", role: "옮긴 연결을 어떻게 살리며 어떤 대가를 치르는지 본다." },
+      { id: "health-probe-depth-tradeoff", role: "어떤 검사 설계가 감지 시간을 결정하는지 살핀다." },
+      { id: "correlated-change-blast-radius", role: "중복으로도 막지 못하는 실패를 찾고 대응을 정한다." },
     ],
     conceptExplanations: [
       {
         id: "interruption-time-decomposition",
         sectionId: "overview",
         intuition:
-          "소방차가 몇 대인지보다 불이 났다는 사실을 언제 알고 몇 분 만에 도착하는지가 피해를 정합니다.",
+          "불이 났을 때 피해를 좌우하는 건 소방차 대수보다 언제 불을 알아채고 몇 분 만에 현장에 도착하느냐다.",
         workedExample:
-          "감지 6초·이동 1초·되돌리기 30분인 구성에서 이동을 0으로 만들어도 사용자가 겪는 시간은 거의 그대로입니다.",
+          "감지에 6초, 이동에 1초, 되돌리기에 30분이 걸린다면 이동 시간을 0으로 줄여도 사용자가 겪는 시간은 거의 그대로다.",
         boundary:
-          "세 구간이 항상 순서대로 일어나는 것은 아닙니다. 계획된 작업처럼 감지 구간이 아예 없는 경우가 있고, 데이터가 망가지는 변경처럼 시간으로 환산되지 않는 피해도 있습니다.",
+          "세 구간이 늘 순서대로 나타나지는 않는다. 계획한 작업처럼 감지 구간이 아예 없을 때도 있고, 데이터가 망가지는 변경처럼 시간으로 환산할 수 없는 피해도 있다.",
       },
       {
         id: "anycast-catchment",
         sectionId: "anycast-routing",
         intuition:
-          "같은 전화번호를 여러 지사가 나눠 받는 것과 같습니다. 어느 지사가 받을지는 전화망이 정합니다.",
+          "여러 지사가 같은 전화번호를 나눠 쓸 때 어느 지사가 받을지는 전화망이 정한다.",
         workedExample:
-          "한 지점이 광고를 멈추면 그 지점으로 가던 경로가 사라지고, 다음 순간부터 그 트래픽은 남은 지점 중 하나로 흘러갑니다. 새 주소를 알려 줄 필요가 없습니다.",
+          "한 지점이 광고를 멈추면 그곳으로 가던 경로가 사라진다. 새 주소를 알려 주지 않아도 이제 트래픽은 남은 지점 중 하나로 흘러간다.",
         boundary:
-          "캐치먼트는 지도상 거리가 아니라 경로 정책으로 정해지므로 예측이 어렵습니다. 지점을 뺄 때 그 캐치먼트가 통째로 이웃에 얹히므로 이웃의 여유 용량을 미리 확인해야 합니다.",
+          "캐치먼트는 경로 정책이 정하므로 지도상 거리로는 예측하기 어렵다. 지점을 하나 빼면 그 캐치먼트가 통째로 이웃에 얹힌다. 이웃의 여유 용량을 미리 확인해야 하는 이유다.",
       },
       {
         id: "anycast-flip-connection-loss",
         sectionId: "catchment-flip",
         intuition:
-          "통화 중에 전화가 다른 지사로 연결되면 상대는 무슨 이야기를 하던 중인지 모릅니다.",
+          "통화 도중 다른 지사로 전화가 넘어가면 받은 사람은 무슨 이야기를 하던 중인지 모른다.",
         workedExample:
-          "약 9,000개 관측 지점과 11개 애니캐스트 서비스 조합 중 약 1%가 불안정했고, 연결 지향 프로토콜에서 지점이 갈리는 경우는 약 0.15% 조합에서 관찰됐습니다.",
+          "약 9,000개 관측 지점과 11개 애니캐스트 서비스 조합 중 약 1%가 불안정했다. 연결 지향 프로토콜에서 지점이 갈린 경우는 약 0.15%의 조합에서 관찰됐다.",
         boundary:
-          "측정 대상이 루트 DNS 배치라 상용 CDN 분포와 같다고 볼 수 없습니다. 이 수치는 절대적 안정성의 근거가 아니라 드물지만 특정 위치에는 지속적으로 나쁘다는 성질의 근거로만 씁니다.",
+          "루트 DNS 배치를 측정했으므로 상용 CDN과 분포가 같다고 볼 수 없다. 이 수치로 절대적인 안정성을 입증할 수는 없다. 드물어도 특정 위치에서는 문제가 오래간다는 근거로만 쓴다.",
       },
       {
         id: "rehash-blast-radius",
         sectionId: "site-balancing",
         intuition:
-          "번호표를 사람 수로 나눈 나머지로 창구를 정하면 창구 하나가 닫히는 순간 거의 모든 사람의 창구가 바뀝니다.",
+          "번호표를 열린 창구 수로 나눈 나머지에 따라 창구를 배정해 보자. 창구가 많을수록 하나가 닫힐 때 옮겨야 하는 사람의 비율이 커진다.",
         workedExample:
-          "연결 9개와 서버 3대에서 서버 하나가 빠질 때 나머지 연산은 6개를 옮기고, 각 서버에 고유한 순서를 주는 방식은 3개만 옮깁니다.",
+          "연결 9개와 서버 3대에서 한 대가 빠진다고 하자. 나머지 연산으로 서버를 고르면 6개를 옮기지만 고유한 순서로 고르면 3개만 옮긴다.",
         boundary:
-          "줄여 주는 것은 옮기는 연결의 수이지 옮긴 연결이 끊기지 않는다는 보장이 아닙니다. 비율은 해시가 고르게 뿌린다는 가정과 한 대만 빠진다는 가정에서 나옵니다.",
+          "옮기는 연결 수는 줄여도 옮긴 연결이 끊기지 않는다고 보장할 수는 없다. 해시가 연결을 고르게 나누고 한 대만 빠진다고 가정한 비율이다.",
       },
       {
         id: "previous-owner-fallback-forwarding",
         sectionId: "connection-affinity",
         intuition:
-          "이사 간 집에 온 우편물을 버리지 않고 옛 주소로 한 번 더 보내 주는 것과 같습니다.",
+          "이사한 집에 온 우편물을 버리지 않고 옛 주소로 한 번 더 보내 주는 셈이다.",
         workedExample:
-          "각 칸에 현재와 직전 담당을 함께 두고, 도착한 서버에 상태가 없으면 원래 패킷을 감싸 직전 담당으로 넘깁니다. 중앙 연결 목록이 없어도 기존 연결이 살아남습니다.",
+          "각 칸에 현재와 직전 담당을 함께 적어 둔다. 패킷을 받은 서버에 상태가 없으면 원래 패킷을 감싸 직전 담당으로 넘긴다. 중앙에 연결 목록을 두지 않아도 기존 연결이 살아남는다.",
         boundary:
-          "대가는 재배정 직후의 추가 전달 한 번이며 지연과 내부 대역폭이 늘어납니다. 직전 담당까지만 기억하므로 짧은 간격으로 두 번 재배정되면 그 사이 연결은 살아남지 못합니다.",
+          "재배정 직후 한 번 더 전달하느라 지연과 내부 대역폭 사용량이 늘어난다. 직전 담당까지만 기억하기 때문에 짧은 간격으로 두 번 재배정하면 그사이 연결은 살아남지 못한다.",
       },
       {
         id: "health-probe-depth-tradeoff",
         sectionId: "health-and-drain",
         intuition:
-          "숨을 쉬는지만 확인할지, 일할 수 있는지 물어볼지, 거래처에 전화까지 걸어 볼지의 차이입니다.",
+          "숨만 쉬는지 확인할까, 일할 수 있는지 물어볼까, 거래처에 전화까지 걸어 볼까? 확인하는 범위가 다르다.",
         workedExample:
-          "주기 2초에 연속 3회 실패를 조건으로 두면 감지에 최대 6초가 걸리고, 그 6초 동안의 요청은 그대로 실패합니다.",
+          "주기 2초에 연속 3회 실패로 판정하면 감지에 최대 6초가 든다. 이 6초 동안 들어온 요청은 그대로 실패한다.",
         boundary:
-          "깊은 검사는 공용 종속성이 흔들릴 때 모든 서버를 동시에 제외해 남는 용량을 0으로 만듭니다. 계획된 작업에서는 검사를 기다리지 말고 새 연결만 끊는 빼기를 쓰되, 남은 서버에 여유가 있어야 성립합니다.",
+          "깊게 검사하면 공용 종속성 문제로 서버 전체를 제외해 남는 용량이 0이 된다. 계획한 작업 때는 검사를 기다리는 대신 새 연결만 막는 빼기를 쓴다. 남은 서버에 여유가 있어야 가능하다.",
       },
       {
         id: "correlated-change-blast-radius",
         sectionId: "correlated-change",
         intuition:
-          "배를 여러 척으로 나눠도 모든 배에 같은 구멍을 동시에 뚫으면 함께 가라앉습니다.",
+          "배를 여러 척으로 나눠도 모든 배에 동시에 같은 구멍을 뚫으면 함께 가라앉는다.",
         workedExample:
-          "피해량은 그 단계가 받는 트래픽 비율에 감지 시간과 되돌리기 시간의 합을 곱한 값이며, 첫 단계를 전체의 1%로 두면 비율이 1에서 0.01로 줄어듭니다.",
+          "감지 시간과 되돌리기 시간을 더하고 그 단계에서 받는 트래픽 비율을 곱하면 피해량이 나온다. 첫 단계를 전체의 1%로 두면 곱하는 비율이 1에서 0.01로 줄어든다.",
         boundary:
-          "단계가 전체를 대표한다는 가정이 필요합니다. 첫 단계에 없는 조건에서만 터지는 문제는 잡히지 않고, 데이터가 망가지는 변경은 비율에 비례한다는 전제 자체가 성립하지 않습니다.",
+          "각 단계가 전체를 대표한다고 가정한다. 첫 단계에 없는 조건에서만 생기는 문제는 잡지 못한다. 데이터가 망가지는 변경은 피해량이 트래픽 비율에 비례한다는 전제 자체가 성립하지 않는다.",
       },
     ],
     conceptStages: [
@@ -200277,7 +200277,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "사용자가 겪는 장애 시간을 세 구간으로 나누고, 중복 구성이 줄여 주는 구간이 어느 것인지 쓰세요.",
+          "사용자가 겪는 장애 시간은 어떤 세 구간으로 나뉠까? 중복 구성은 그중 어느 구간을 줄일까?",
         answerChecklist: ["감지 시간", "이동 시간", "되돌리기 시간", "중복 구성은 이동 구간만 줄임", "나머지가 크면 총합이 줄지 않음"],
         requiredConcepts: ["interruption-time-decomposition", "graceful-degradation-and-failover"],
         sectionId: "overview",
@@ -200285,7 +200285,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "캐치먼트가 무엇인지 정의하고, 지점 하나를 뺄 때 무엇을 미리 확인해야 하는지 쓰세요.",
+          "캐치먼트란 무엇이며 지점 하나를 빼기 전에 무엇을 확인해야 할까?",
         answerChecklist: ["지점이 실제로 받는 출처의 집합", "지도 거리가 아니라 경로 정책이 정함", "캐치먼트가 이웃에 통째로 얹힘", "이웃 지점의 여유 용량 확인"],
         requiredConcepts: ["anycast-catchment"],
         sectionId: "anycast-routing",
@@ -200293,7 +200293,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "경로가 바뀔 때 이미 맺어진 연결이 끊기는 이유를 설명하고, 측정으로 보고된 수치를 인용 범위와 함께 쓰세요.",
+          "경로가 바뀌면 왜 이미 맺은 연결이 끊길까? 측정으로 보고된 수치는 얼마이며 어느 범위까지 인용할 수 있을까?",
         answerChecklist: ["새 지점에 연결 상태가 없음", "모르는 연결이라 거절", "약 1%가 불안정", "연결 지향은 약 0.15% 조합", "불안정 조합의 80%가 일주일 이상 지속", "루트 DNS 대상이라 상용 CDN에 그대로 적용 불가"],
         requiredConcepts: ["anycast-flip-connection-loss"],
         sectionId: "catchment-flip",
@@ -200301,7 +200301,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "연결 9개와 서버 3대에서 한 대가 빠질 때 나머지 연산과 일관 해싱이 각각 몇 개의 연결을 옮기는지 계산하세요.",
+          "연결 9개를 맡은 서버 3대 중 한 대가 빠지면 나머지 연산과 일관 해싱은 각각 연결 몇 개를 옮길까?",
         answerChecklist: ["나머지 연산은 (n−1)/n", "9 × 2/3 = 6개", "일관 해싱은 1/n", "9 × 1/3 = 3개", "빠진 서버가 맡던 것만 옮김"],
         requiredConcepts: ["rehash-blast-radius"],
         sectionId: "site-balancing",
@@ -200309,7 +200309,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "건강 검사의 세 가지 깊이를 쓰고, 각각이 어떤 방식으로 틀리는지 설명하세요.",
+          "건강 검사를 깊이에 따라 세 가지로 나누면 무엇이고 각각 어떻게 틀릴까?",
         answerChecklist: ["생존 확인", "처리 준비 확인", "종속성 확인", "얕으면 고장 난 서버가 남음", "깊으면 공용 문제로 전체 동시 제외", "판단 기준을 서버가 정하면 느슨해질 수 있음"],
         requiredConcepts: ["health-probe-depth-tradeoff", "circuit-breaker-and-health-check"],
         sectionId: "health-and-drain",
@@ -200317,7 +200317,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "주기 2초에 연속 3회 실패를 조건으로 둔 검사의 감지 시간을 계산하고, 그 값이 장애 시간과 어떤 관계인지 쓰세요.",
+          "주기 2초에 연속 3회 실패로 판정하면 감지에 얼마나 걸릴까? 그 값은 장애 시간과 어떤 관계일까?",
         answerChecklist: ["2 × 3 = 최대 6초", "그 동안 요청이 계속 실패", "감지 시간이 장애 시간의 하한", "짧게 잡으면 오탐으로 흔들림", "빼는 조건과 되돌리는 조건을 다르게"],
         requiredConcepts: ["health-probe-depth-tradeoff"],
         sectionId: "health-and-drain",
@@ -200325,7 +200325,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "일관 해싱이 재배정 수를 줄여도 연결 끊김이 남는 이유를 설명하고, 직전 담당 되넘김이 그 문제를 어떻게 푸는지와 그 대가를 쓰세요.",
+          "일관 해싱으로 재배정 수를 줄여도 왜 연결이 끊길까? 직전 담당으로 되넘기면 어떻게 해결되며 어떤 대가를 치를까?",
         answerChecklist: ["옮긴 연결은 상태 없는 서버에 도착", "각 칸에 현재와 직전 담당을 함께 저장", "원래 패킷을 감싸 한 번 더 전달", "중앙 연결 목록 불필요", "재배정 직후 추가 전달 한 번", "지연과 내부 대역폭 증가"],
         requiredConcepts: ["previous-owner-fallback-forwarding", "rehash-blast-radius"],
         sectionId: "connection-affinity",
@@ -200333,7 +200333,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "계획된 작업에서 건강 검사를 기다리지 않고 빼기를 쓰는 이유를 설명하고, 빼기가 성립하기 위한 조건 세 가지를 쓰세요.",
+          "계획된 작업에서 건강 검사를 기다리지 않고 빼기를 쓰는 이유는 무엇이며 어떤 세 가지 조건이 필요할까?",
         answerChecklist: ["시점을 우리가 정하므로 끊김이 없음", "새 연결만 끊고 기존은 유지", "분배기가 중간 상태를 표현할 수 있어야 함", "남은 연결을 기다릴 최대 시간", "남은 서버에 여유 용량"],
         requiredConcepts: ["health-probe-depth-tradeoff", "replica-routing-load-balancing"],
         sectionId: "health-and-drain",
@@ -200341,7 +200341,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "피해량 식을 써서 단계를 나누는 것과 되돌리기를 자동화하는 것 중 어느 쪽이 더 큰 효과를 내는 구간이 있는지 설명하세요.",
+          "피해량 식으로 비교하면 단계를 잘게 나누는 것과 되돌리기를 자동화하는 것 중 어느 쪽이 더 효과적인 구간이 있을까?",
         answerChecklist: ["단계 비율 곱하기 감지와 되돌리기 시간의 합", "비율을 1에서 0.01로 줄임", "되돌리기가 30분이면 그 시간은 그대로", "자동 되돌리기가 합 자체를 줄임", "단계가 전체를 대표해야 한다는 가정"],
         requiredConcepts: ["correlated-change-blast-radius", "interruption-time-decomposition"],
         sectionId: "correlated-change",
@@ -200349,7 +200349,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "무중단을 주장하기 전에 층별로 확인할 항목을 네 가지 쓰고, 각 항목에서 실제로 재야 하는 값을 함께 적으세요.",
+          "무중단을 주장하려면 층별로 어떤 네 가지를 확인해야 할까? 각각 무엇을 실제로 재야 할까?",
         answerChecklist: ["지점 층 · 이웃의 여유 용량", "서버 층 · 자리를 옮긴 연결 수", "판정 층 · 주기와 실패 횟수의 곱", "변경 층 · 단계 비율과 되돌리기 시간", "구성도가 아니라 잰 값으로 판정"],
         requiredConcepts: ["anycast-catchment", "correlated-change-blast-radius", "interruption-time-decomposition"],
         sectionId: "continuity-gate",
@@ -200358,93 +200358,93 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "saas/private-access-inbound-closure": {
     coreIdea:
-      "사설 접근 설계는 두 축의 조합입니다. 연결 방향을 뒤집어 인터넷에서 두드릴 표면을 없애는 축과, 부여 단위를 자원으로 좁히고 요청마다 판정해 통과 기준을 위치에서 떼어 내는 축입니다. 앞의 축만 있으면 문 없는 넓은 방이 되고, 뒤의 축만 있으면 두드릴 문이 남습니다.",
+      "사설 접근을 설계할 때는 연결 방향을 뒤집어 인터넷에서 직접 두드릴 곳을 없앤다. 또 허용 범위를 자원 단위로 좁히고 위치에 기대지 않고 요청마다 다시 판정한다. 앞의 일만 하면 문 없는 넓은 방이 되고 뒤의 일만 하면 두드릴 수 있는 문이 남는다.",
     assumedKnowledge: [
-      { id: "origin-exposure-closure", role: "오리진을 숨기는 수단으로 나온 방향 뒤집기입니다." },
-      { id: "nat-mapping-filtering-separation", role: "나가는 연결이 들어오는 규칙 없이 성립하는 이유입니다." },
-      { id: "blast-radius-least-privilege-boundary", role: "피해 반경을 미리 제한한다는 원칙입니다." },
-      { id: "authentication-authorization-boundary", role: "인증과 인가를 나눠 두는 경계입니다." },
-      { id: "identity-account-credential-lifecycle", role: "자격 증명의 발급·변경·폐기 절차입니다." },
+      { id: "origin-exposure-closure", role: "오리진을 숨길 때 쓰던 방식대로 연결 방향을 뒤집는다." },
+      { id: "nat-mapping-filtering-separation", role: "들어오는 규칙 없이도 나가는 연결을 맺을 수 있는 이유를 설명한다." },
+      { id: "blast-radius-least-privilege-boundary", role: "피해 반경을 미리 제한한다는 원칙이다." },
+      { id: "authentication-authorization-boundary", role: "인증과 인가가 어디서 갈리는지 짚는다." },
+      { id: "identity-account-credential-lifecycle", role: "자격 증명을 어떻게 발급하고 변경하고 폐기하는지 살핀다." },
     ],
     introducedHere: [
-      { id: "inbound-surface-elimination", role: "글 전체의 첫 축을 세웁니다." },
-      { id: "network-reach-versus-resource-grant", role: "두 번째 축인 부여 단위를 정의합니다." },
-      { id: "implicit-internal-trust", role: "범위를 좁혀도 남는 통과 기준의 문제를 드러냅니다." },
-      { id: "outbound-initiated-connector", role: "방향을 뒤집는 첫 구현과 그 대가를 정의합니다." },
-      { id: "consumer-side-private-endpoint", role: "주소를 옮기는 두 번째 구현의 성질을 정의합니다." },
-      { id: "per-request-access-decision", role: "통과 기준을 위치에서 요청으로 옮기는 설계를 정의합니다." },
-      { id: "credential-lifetime-revocation-coupling", role: "판정 결과의 수명이 구조를 어떻게 바꾸는지 고정합니다." },
+      { id: "inbound-surface-elimination", role: "먼저 인터넷에 드러난 표면을 없애는 방법을 살핀다." },
+      { id: "network-reach-versus-resource-grant", role: "두 번째로 권한을 줄 단위를 구분한다." },
+      { id: "implicit-internal-trust", role: "허용 범위를 좁힌 뒤에도 어떤 요청을 통과시킬지 정해야 한다." },
+      { id: "outbound-initiated-connector", role: "연결 방향을 뒤집는 방식과 그 대가를 알아본다." },
+      { id: "consumer-side-private-endpoint", role: "주소를 옮기면 어떤 점이 달라지는지 살핀다." },
+      { id: "per-request-access-decision", role: "위치에 기대던 판단을 요청마다 새로 내리는 설계를 다룬다." },
+      { id: "credential-lifetime-revocation-coupling", role: "판정 결과가 얼마나 오래 남느냐에 따라 접근 구조가 어떻게 달라지는지 설명한다." },
     ],
     conceptExplanations: [
       {
         id: "inbound-surface-elimination",
         sectionId: "overview",
         intuition:
-          "문을 튼튼하게 만드는 대신 벽만 남기는 선택입니다. 두드릴 문이 없으면 자물쇠를 고를 일도 없습니다.",
+          "문을 없애고 벽만 남기는 셈이다. 두드릴 문이 없다면 자물쇠를 고를 일도 없다.",
         workedExample:
-          "안쪽 프로그램이 바깥으로 먼저 연결을 걸어 두거나, 쓰려는 쪽 네트워크 안에 그 서비스만 대신하는 주소를 만듭니다. 어느 쪽이든 받는 포트가 0개입니다.",
+          "안쪽 프로그램이 먼저 바깥으로 연결하거나 서비스를 쓰는 쪽 네트워크 안에 그 서비스만 대신하는 주소를 만든다. 어느 쪽이든 외부 연결을 받는 포트는 0개다.",
         boundary:
-          "없어지는 것은 인터넷에서 직접 두드릴 표면뿐입니다. 통로로 닿을 수 있는 범위와 통로를 지난 요청의 통과 기준은 그대로 남으므로 이것만으로는 충분하지 않습니다.",
+          "인터넷에서 직접 두드릴 표면만 사라진다. 통로가 닿는 범위와 그 통로를 지난 요청을 어떤 기준으로 통과시킬지는 그대로 남으므로 이것만으로는 부족하다.",
       },
       {
         id: "network-reach-versus-resource-grant",
         sectionId: "reach-scope",
         intuition:
-          "건물 출입증을 주는 것과 회의실 하나의 열쇠를 주는 것의 차이입니다.",
+          "건물 출입증을 건네줄 때와 회의실 하나의 열쇠를 줄 때의 차이다.",
         workedExample:
-          "네트워크를 준 경우의 노출은 대역 안 호스트 수에 내부 통과 비율을 곱한 값이고, 자원만 준 경우는 그 사용자에게 명시적으로 부여한 자원의 수입니다.",
+          "네트워크를 허용하면 대역 안 호스트 수에 내부 통과 비율을 곱해 노출 범위를 구한다. 자원별로 허용하면 그 사용자에게 명시적으로 준 자원만 센다.",
         boundary:
-          "자원 단위 부여가 인증을 강하게 만들어 주지는 않습니다. 줄어드는 것은 뚫린 뒤에 닿을 수 있는 대상의 수이므로 이 선택은 인증 설계가 아니라 피해 범위 설계에 속합니다.",
+          "자원 단위로 권한을 줘도 인증이 더 강해지지는 않는다. 사고가 난 뒤 닿을 수 있는 대상의 수가 줄어든다. 이 선택으로 달라지는 것은 피해 범위다.",
       },
       {
         id: "implicit-internal-trust",
         sectionId: "lateral-reach",
         intuition:
-          "사무실 안에 있는 사람은 다 직원이라고 가정하면, 한 번 들어온 외부인이 모든 방을 지납니다.",
+          "사무실 안에 있는 사람을 모두 직원이라고 가정하면 한 번 들어온 외부인이 모든 방을 지날 수 있다.",
         workedExample:
-          "내부에서 온 요청이면 인증을 생략하도록 설정된 서비스가 섞여 있으면, 사설망 계정 하나가 뚫린 순간 공격자도 내부에서 온 요청이 되어 그 서비스들을 차례로 지납니다.",
+          "사설망 계정을 하나 빼앗겨도 그 계정에서 보낸 요청은 내부 요청으로 보인다. 내부에서 온 요청의 인증을 생략하는 서비스가 섞여 있으면 그 서비스들이 모두 노출된다.",
         boundary:
-          "이 관행 자체는 외부에서 직접 닿지 못한다는 전제 위에서 합리적이었습니다. 문제는 전제가 깨진 뒤에도 설정이 남아 있는 것이므로, 대응은 범위를 좁히는 쪽과 근거를 바꾸는 쪽 둘로 나뉩니다.",
+          "외부에서 직접 닿지 못한다는 전제에서는 합리적인 관행이었다. 전제가 깨져도 설정이 남아 있는 게 문제다. 접근 범위를 좁히고 판단 근거를 바꾸는 두 가지 방법으로 대응한다.",
       },
       {
         id: "outbound-initiated-connector",
         sectionId: "outbound-connector",
         intuition:
-          "택배를 받으려고 문을 열어 두는 대신, 내가 먼저 나가서 기사와 통화 연결을 유지하는 것과 같습니다.",
+          "택배를 받으려고 문을 열어 두지 않고 직접 먼저 나가 기사와 통화를 이어 가는 셈이다.",
         workedExample:
-          "커넥터가 시작하면서 바깥 중계망으로 나가는 연결을 맺고, 사용자 요청은 중계망이 그 통로로 안쪽에 밀어 넣습니다. 방화벽에 추가되는 들어오는 규칙은 0개입니다.",
+          "커넥터는 시작할 때 바깥 중계망에 먼저 연결한다. 중계망은 그 통로로 사용자 요청을 안쪽에 전달한다. 방화벽에 추가할 인바운드 규칙은 0개다.",
         boundary:
-          "커넥터와 그 자격 증명이 새 신뢰 지점이자 단일 장애 지점이 됩니다. 통로가 닿는 안쪽 대상을 제한하지 않으면 이 구조는 네트워크 단위 부여와 같아집니다.",
+          "커넥터와 그 자격 증명을 새로 신뢰해야 하고 단일 장애 지점도 생긴다. 통로가 닿는 안쪽 대상을 제한하지 않으면 네트워크 단위로 권한을 줄 때와 같아진다.",
       },
       {
         id: "consumer-side-private-endpoint",
         sectionId: "private-endpoint",
         intuition:
-          "상대 회사에 찾아가는 대신 우리 사무실 안에 그 회사 창구를 하나 놓는 것과 같습니다.",
+          "상대 회사에 직접 찾아갈 필요 없이 우리 사무실 안에 그 회사 창구를 하나 두는 셈이다.",
         workedExample:
-          "소비자 서브넷마다 인터페이스를 만들어 소비자 대역의 사설 주소를 붙이면, 인터넷 게이트웨이도 공인 주소도 없이 그 서비스에 닿습니다. 양쪽 대역이 겹쳐도 상관없습니다.",
+          "소비자 서브넷마다 인터페이스를 만들고 소비자 대역의 사설 주소를 붙인다. 인터넷 게이트웨이도 공인 주소도 없이 서비스에 닿으며 양쪽 주소 대역이 겹쳐도 문제가 없다.",
         boundary:
-          "노출은 단방향이라 제공자가 소비자 네트워크를 보게 되지는 않지만, 연결 승인과 인터페이스 정책을 따로 걸지 않으면 자격이 있는 모든 주체가 그 서비스를 씁니다. 이름 해석이 위치에 따라 달라진다는 점도 장애 조사에서 기억해야 합니다.",
+          "노출은 단방향이라 제공자가 소비자 네트워크를 볼 수 없다. 다만 연결 승인과 인터페이스 정책을 따로 두지 않으면 자격이 있는 모든 주체가 그 서비스를 쓴다. 장애를 조사할 때는 조회 위치마다 같은 이름이 다른 주소로 풀린다는 점도 기억해야 한다.",
       },
       {
         id: "per-request-access-decision",
         sectionId: "per-request-decision",
         intuition:
-          "출입증을 한 번 확인하고 끝내는 대신 방마다 사람과 소지품을 다시 보는 방식입니다.",
+          "입구에서 출입증을 한 번 확인하고 끝내지 않고 방마다 사람과 소지품을 다시 확인한다.",
         workedExample:
-          "판정에 신원뿐 아니라 기기가 관리 대상인지, 최근 상태 점검을 통과했는지가 함께 들어갑니다. 같은 사람이라도 관리되지 않는 기기로 접근하면 그 요청이 거절됩니다.",
+          "신원과 함께 기기가 관리 대상인지, 최근 상태 점검을 통과했는지 확인한다. 같은 사람도 관리하지 않는 기기로 접근하면 그 요청은 거절당한다.",
         boundary:
-          "판정 지점이 멈추면 새 접근이 전부 막힙니다. 다만 이전 구조에도 사설망 게이트웨이라는 같은 성격의 지점이 있었으므로, 문제는 단일 지점을 없애는 것이 아니라 무엇을 단일 지점으로 둘지 고르는 것입니다.",
+          "판정 지점이 멈추면 새 접근이 모두 막힌다. 이전 구조에서도 사설망 게이트웨이가 같은 역할을 했다. 단일 지점을 없앨 수 있는 게 아니라 무엇을 단일 지점으로 둘지 골라야 한다.",
       },
       {
         id: "credential-lifetime-revocation-coupling",
         sectionId: "credential-lifetime",
         intuition:
-          "하루짜리 입장권은 회수하지 않아도 다음 날이면 쓸모가 없습니다.",
+          "하루짜리 입장권은 따로 회수하지 않아도 다음 날이면 쓸 수 없다.",
         workedExample:
-          "몇 시간 단위로 만료되게 하면 철회가 필요할 때 모든 곳에 취소를 전파하는 대신 다음 갱신을 거절하기만 하면 됩니다.",
+          "몇 시간 단위로 만료되게 하면 모든 곳에 취소를 전파할 필요가 없다. 철회할 때 다음 갱신만 거절하면 된다.",
         boundary:
-          "갱신 경로가 가용성의 일부가 됩니다. 판정 지점이 멈추면 새 요청이 통과하지 못하고, 수명이 짧을수록 그 영향이 더 빨리 도달합니다.",
+          "가용성이 갱신 경로에 의존한다. 판정 지점이 멈추면 새 요청이 통과하지 못하며 수명이 짧을수록 영향도 빨리 나타난다.",
       },
     ],
     conceptStages: [
@@ -200478,7 +200478,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "받는 포트를 열어 접근을 허용하는 방식이 만드는 두 가지를 쓰고, 방향을 뒤집는 방식이 그중 무엇을 없애는지 설명하세요.",
+          "받는 포트를 열어 접근을 허용하면 어떤 두 가지가 생길까? 연결 방향을 뒤집으면 그중 무엇이 사라질까?",
         answerChecklist: ["열린 입구 하나", "입구를 지난 뒤의 넓은 내부", "인터넷에서 직접 두드릴 표면이 사라짐", "통로가 닿는 범위는 그대로", "통과 기준도 그대로"],
         requiredConcepts: ["inbound-surface-elimination"],
         sectionId: "overview",
@@ -200486,7 +200486,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "네트워크 단위 부여와 자원 단위 부여의 차이가 언제 드러나는지 설명하고, 각 경우의 노출 크기를 식으로 쓰세요.",
+          "네트워크 단위와 자원 단위로 권한을 줄 때 차이는 언제 드러날까? 각 경우의 노출 크기를 식으로 어떻게 나타낼까?",
         answerChecklist: ["평소에는 차이가 드러나지 않음", "계정이 뚫린 뒤에 드러남", "대역 안 호스트 수 × 내부 통과 비율", "명시적으로 부여한 자원의 수", "인증 강도가 아니라 피해 범위 설계"],
         requiredConcepts: ["network-reach-versus-resource-grant", "blast-radius-least-privilege-boundary"],
         sectionId: "reach-scope",
@@ -200494,7 +200494,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "내부에서 온 요청의 인증을 생략하는 설정이 왜 만들어졌는지, 그리고 언제 취약점이 되는지 설명하세요.",
+          "내부에서 온 요청의 인증을 생략하는 설정은 왜 생겼고 어떤 상황에서 취약점으로 바뀔까?",
         answerChecklist: ["외부에서 직접 닿지 못한다는 전제", "그 전제 아래의 편의", "사설망 계정이 뚫리면 전제가 깨짐", "공격자도 내부에서 온 요청이 됨", "뚫린 것은 계정 하나인데 열린 것은 대역 전체"],
         requiredConcepts: ["implicit-internal-trust"],
         sectionId: "lateral-reach",
@@ -200502,7 +200502,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "역방향 커넥터가 동작하는 순서를 쓰고, 방화벽에 추가되는 들어오는 규칙이 몇 개인지와 그 이유를 설명하세요.",
+          "역방향 커넥터는 어떤 순서로 동작할까? 방화벽에 들어오는 규칙은 몇 개가 추가되며 그 이유는 무엇일까?",
         answerChecklist: ["커넥터가 바깥으로 먼저 연결", "대부분의 방화벽이 나가는 연결을 기본 허용", "들어오는 규칙 0개", "중계망이 그 통로로 요청을 밀어 넣음", "응답도 같은 통로로"],
         requiredConcepts: ["outbound-initiated-connector", "nat-mapping-filtering-separation"],
         sectionId: "outbound-connector",
@@ -200510,7 +200510,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "소비자 쪽 사설 엔드포인트가 두 네트워크를 붙이는 방식과 다른 점 세 가지를 쓰세요.",
+          "소비자 쪽에 사설 엔드포인트를 둘 때와 두 네트워크를 붙일 때의 차이를 세 가지 꼽으면 무엇일까?",
         answerChecklist: ["인터넷을 거치지 않음", "주소 대역이 겹쳐도 무관", "연결되는 것이 인터페이스 하나", "노출이 단방향", "제공자가 소비자 안을 보지 못함"],
         requiredConcepts: ["consumer-side-private-endpoint"],
         sectionId: "private-endpoint",
@@ -200518,7 +200518,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "요청 단위 판정에서 판정에 들어가는 항목을 쓰고, 사설망 접속 여부가 어떤 위치로 내려가는지 설명하세요.",
+          "요청마다 접근을 판정할 때 어떤 항목을 확인할까? 사설망에 접속했는지는 어떤 신호로 남을까?",
         answerChecklist: ["신원 확인", "기기가 관리 대상인지", "최근 상태 점검 통과 여부", "요청 대상이 부여 목록 안인지", "접속 여부는 근거가 아니라 신호 하나"],
         requiredConcepts: ["per-request-access-decision", "authentication-authorization-boundary"],
         sectionId: "per-request-decision",
@@ -200526,7 +200526,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "역방향 커넥터가 없앤 위험과 새로 들인 위험을 각각 쓰고, 이 구조가 네트워크 단위 부여와 같아지는 조건을 설명하세요.",
+          "역방향 커넥터로 어떤 위험을 없애고 어떤 위험을 새로 안게 될까? 어떤 조건에서 네트워크 단위로 권한을 줄 때와 같아질까?",
         answerChecklist: ["없앤 것은 인터넷에서 직접 두드릴 표면", "새로 생긴 것은 커넥터와 그 자격 증명", "어떤 계정으로 도는지", "자격 증명의 저장 위치와 교체 주기", "통로가 닿는 안쪽 대상을 제한하지 않으면 대역 전체 부여와 같아짐"],
         requiredConcepts: ["outbound-initiated-connector", "network-reach-versus-resource-grant"],
         sectionId: "outbound-connector",
@@ -200534,7 +200534,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "사설 엔드포인트에서 연결 승인과 인터페이스 정책이 각각 무엇을 정하는지 구분하고, 이름 해석이 위치에 따라 달라질 때 생기는 실무 영향을 쓰세요.",
+          "사설 엔드포인트의 연결 승인과 인터페이스 정책은 각각 무엇을 정할까? 위치마다 같은 이름이 다른 주소로 풀리면 실무에 어떤 영향이 생길까?",
         answerChecklist: ["승인은 붙어도 되는지를 정함", "요청은 소비자가 걸고 승인은 제공자가 함", "정책은 붙은 뒤 무엇이 허용되는지를 정함", "같은 이름이 위치에 따라 다르게 풀림", "장애 조사에서 어느 쪽 주소로 풀렸는지 먼저 확인해야 함"],
         requiredConcepts: ["consumer-side-private-endpoint", "authentication-authorization-boundary"],
         sectionId: "private-endpoint",
@@ -200542,7 +200542,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "자격 증명 수명을 짧게 두는 이유와 그 대가를 설명하고, 판정 지점이 단일 지점이라는 지적에 어떻게 답할 수 있는지 쓰세요.",
+          "자격 증명의 수명을 짧게 두는 이유와 대가는 무엇일까? 판정 지점이 단일 지점이라는 지적에는 어떻게 답할까?",
         answerChecklist: ["결과가 오래 살면 판정이 의미를 잃음", "철회가 다음 갱신 거절만으로 가능", "갱신 경로가 가용성의 일부", "수명이 짧을수록 영향이 빨리 도달", "이전에도 사설망 게이트웨이라는 단일 지점이 있었음", "무엇을 단일 지점으로 둘지 고르는 문제"],
         requiredConcepts: ["credential-lifetime-revocation-coupling", "per-request-access-decision", "identity-account-credential-lifecycle"],
         sectionId: "credential-lifetime",
@@ -200550,7 +200550,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "사설 접근 설계를 두 축으로 정리하고, 한 축만 적용했을 때 각각 어떤 상태가 되는지 쓰세요. 확인 항목 네 가지도 함께 적으세요.",
+          "사설 접근을 설계하는 두 축은 무엇이고 한 축씩만 적용하면 각각 어떤 상태가 될까? 함께 확인할 네 항목은 무엇일까?",
         answerChecklist: ["표면을 없애는 축", "부여 단위를 좁히고 요청마다 판정하는 축", "앞의 축만 있으면 문 없는 넓은 방", "뒤의 축만 있으면 두드릴 문이 남음", "표면·범위·기준·비밀 네 항목", "커넥터 자격 증명의 위치와 교체 주기"],
         requiredConcepts: ["inbound-surface-elimination", "network-reach-versus-resource-grant", "per-request-access-decision"],
         sectionId: "access-gate",

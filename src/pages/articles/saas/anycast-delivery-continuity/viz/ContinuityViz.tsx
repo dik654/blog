@@ -5,10 +5,10 @@ import VizFrame from "@/components/viz/VizFrame";
 /** 본문 대응: Overview.tsx — 감지·이동·복구 세 시간과 세 층 */
 const SCENES = ["정상", "고장 발생", "감지와 이동", "세 개의 시간"] as const;
 const NOTES = [
-  "요청은 경로가 정한 지점으로 가고 지점 안 분배기가 서버를 고릅니다.",
-  "서버 한 대가 죽어도 분배기는 아직 모릅니다. 이 구간의 요청이 실패합니다.",
-  "검사가 고장을 판정하면 그 서버를 빼고 남은 서버가 몫을 받습니다.",
-  "사용자가 겪는 장애 시간은 감지·이동·복구 세 시간의 합입니다.",
+  "인터넷 경로가 지점을 정하면 그 안에서 분배기가 서버를 고른다.",
+  "서버 한 대가 멈춰도 분배기는 아직 모른다. 그사이 이 서버로 가는 요청은 실패한다.",
+  "검사에서 고장이 드러나면 그 서버를 빼고 나머지 서버가 몫을 나눠 받는다.",
+  "사용자가 겪는 장애 시간은 감지와 이동, 복구에 걸린 시간을 더한 값이다.",
 ] as const;
 
 const OK = "#10b981";
@@ -23,9 +23,9 @@ export default function ContinuityViz() {
   return (
     <VizFrame
       eyebrow="무중단의 정의"
-      title="중복 구성이 아니라 옮기는 시간이 결과를 정합니다"
-      description="고장이 나고 트래픽이 옮겨 갈 때까지를 시간 축으로 봅니다."
-      note="시간 막대의 길이는 관계를 보여 주기 위한 예시이며 특정 구성의 실측값이 아닙니다."
+      title="중복 구성의 효과는 옮기는 시간에 달렸다"
+      description="고장이 난 순간부터 트래픽을 옮기기까지 시간을 따라가 보자."
+      note="시간 막대의 길이는 관계를 보여 주는 예시다. 특정 구성에서 실측한 값은 쓰지 않았다."
     >
       <div
         id={scenes.playbackId}
@@ -83,12 +83,12 @@ export default function ContinuityViz() {
                 })}
                 {step === 1 && (
                   <text x={24} y={160} fontSize={9} fontWeight={700} fill={DOWN}>
-                    분배기는 아직 모르므로 이 서버로 가는 요청이 계속 실패합니다
+                    분배기가 고장을 모르는 동안 이 서버로 가는 요청은 계속 실패한다
                   </text>
                 )}
                 {step === 2 && (
                   <text x={24} y={160} fontSize={9} fontWeight={700} fill={OK}>
-                    제외된 뒤에는 남은 두 대가 몫을 나눠 받습니다
+                    고장 난 서버가 빠지면 남은 두 대가 그 몫을 나눠 받는다
                   </text>
                 )}
               </g>
@@ -112,13 +112,13 @@ export default function ContinuityViz() {
                 </text>
                 <line x1={24} y1={82} x2={384} y2={82} stroke={MUTED} strokeWidth={1} />
                 <text x={24} y={100} fontSize={8} fill={MUTED}>
-                  셋 중 하나가 크면 나머지를 줄여도 총합은 줄지 않습니다
+                  하나가 길면 나머지를 줄여도 총합은 좀처럼 줄지 않는다
                 </text>
                 <text x={24} y={132} fontSize={9} fontWeight={700} fill={EDGE}>
-                  옮기는 장치는 가운데 칸만 줄입니다
+                  트래픽을 옮기는 장치는 가운데 칸만 줄인다
                 </text>
                 <text x={24} y={148} fontSize={8} fill={MUTED}>
-                  검사 설계가 첫 칸을, 배포 절차가 마지막 칸을 정합니다
+                  첫 칸은 검사 설계에, 마지막 칸은 배포 절차에 달렸다
                 </text>
               </g>
             )}

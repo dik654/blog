@@ -5,10 +5,10 @@ import VizFrame from "@/components/viz/VizFrame";
 /** 본문 대응: PerRequestDecision.tsx — 위치 기반에서 요청 기반으로, 그리고 자격 증명 수명 */
 const SCENES = ["위치로 판정", "요청으로 판정", "같은 사람, 다른 결과", "수명과 철회"] as const;
 const NOTES = [
-  "내부 주소에서 왔다는 사실이 통과 근거가 되면 그 구역에 들어온 모든 것이 통과합니다.",
-  "판정에 신원과 기기 상태가 함께 들어갑니다. 접속 여부는 근거가 아니라 신호 하나로 내려갑니다.",
-  "같은 사람이라도 관리되지 않는 기기로 요청하면 그 요청만 거절됩니다.",
-  "판정 결과가 오래 살면 정교한 판정도 의미가 줄어듭니다. 짧은 수명이 철회를 실제로 작동시킵니다.",
+  "내부 주소에서 왔다는 이유로 통과시키면 그 구역에 들어온 모든 요청을 받게 된다.",
+  "신원과 기기 상태를 함께 확인한다. 접속 여부는 참고할 신호 하나로만 쓴다.",
+  "같은 사람도 관리하지 않는 기기로 요청하면 그 요청만 거절당한다.",
+  "아무리 꼼꼼히 판정해도 결과가 오래 남으면 의미가 줄어든다. 수명이 짧아야 철회가 제때 반영된다.",
 ] as const;
 
 const LOC = "#ef4444";
@@ -24,9 +24,9 @@ export default function DecisionViz() {
   return (
     <VizFrame
       eyebrow="통과 기준"
-      title="판단 근거가 어디에서 왔는지에서 누가 무엇으로에 옮겨 갑니다"
-      description="두 기준이 같은 요청에 주는 결과를 비교합니다."
-      note="판정 신호의 구성과 가중치는 조직마다 다르며 이 글은 권고값을 제시하지 않습니다."
+      title="누가 어떤 기기로 요청했을까?"
+      description="같은 요청도 두 기준에서 판정이 달라지는지 비교한다."
+      note="판정에 쓸 신호와 가중치는 조직마다 달라 여기서는 값을 권고하지 않는다."
     >
       <div
         id={scenes.playbackId}
@@ -64,7 +64,7 @@ export default function DecisionViz() {
                   전부 통과
                 </text>
                 <text x={24} y={162} fontSize={8} fill={LOC}>
-                  구역에 들어온 방법이 무엇이든 통과 근거는 같습니다.
+                  어떻게 들어왔든 구역 안에 있다는 사실만으로 통과한다.
                 </text>
               </g>
             )}
@@ -100,8 +100,8 @@ export default function DecisionViz() {
                 </text>
                 <text x={24} y={176} fontSize={8} fill={MUTED}>
                   {step === 2
-                    ? "판정이 요청 단위라 기기를 고치면 다음 요청부터 다시 통과합니다."
-                    : "사설망 접속 여부는 근거가 아니라 참고 신호 하나로 내려갑니다."}
+                    ? "요청마다 판정하므로 기기를 고치면 다음 요청부터 다시 통과한다."
+                    : "사설망 접속 여부는 여러 참고 신호 중 하나일 뿐이다."}
                 </text>
               </g>
             )}
@@ -126,13 +126,13 @@ export default function DecisionViz() {
                   <rect key={i} x={132 + i * 54} width={48} y={82} height={26} fill={TIME} fillOpacity={0.16} stroke={TIME} strokeWidth={1} />
                 ))}
                 <text x={294} y={126} textAnchor="middle" fontSize={8} fontWeight={700} fill={TIME}>
-                  만료될 때마다 다시 판정을 받습니다
+                  만료될 때마다 다시 판정한다
                 </text>
                 <text x={24} y={152} fontSize={8} fill={OK}>
-                  철회는 취소를 전파하는 대신 다음 갱신을 거절하기만 하면 됩니다.
+                  철회하려면 취소를 일일이 전파할 필요 없이 다음 갱신을 거절하면 된다.
                 </text>
                 <text x={24} y={172} fontSize={8} fill={DENY}>
-                  대신 갱신 경로가 가용성의 일부가 되고, 수명이 짧을수록 영향이 빨리 도달합니다.
+                  그만큼 가용성은 갱신 경로에 의존한다. 수명이 짧을수록 장애의 영향도 빨리 나타난다.
                 </text>
               </g>
             )}

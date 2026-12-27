@@ -6,7 +6,7 @@ import PerRequestDecision from "./private-access-inbound-closure/PerRequestDecis
 import AccessGate from "./private-access-inbound-closure/AccessGate";
 
 /**
- * 안쪽 자원을 열지 않고 닿게 하는 방법은 방향을 뒤집는 것입니다
+ * 사내 도구를 인터넷에 열지 않고 쓰려면
  *
  * 제품 구조는 각 사업자의 공개 문서 범위까지만 다루고 구체 설정값은 권고하지 않는다.
  */

@@ -5,10 +5,10 @@ import VizFrame from "@/components/viz/VizFrame";
 /** 본문 대응: AccessGate.tsx — 표면·범위·기준 세 확인과 옮겨 간 신뢰 지점 */
 const SCENES = ["표면 확인", "범위 확인", "기준 확인", "옮겨 간 신뢰 지점"] as const;
 const NOTES = [
-  "밖에서 직접 두드릴 수 있는 지점이 하나라도 남아 있으면 나머지 논의가 무의미합니다.",
-  "통로가 닿는 안쪽 대상이 자원 단위로 좁혀져 있는지 확인합니다.",
-  "좁혀진 범위 안에서 요청마다 판정이 일어나는지 확인합니다. 이것이 없으면 기준은 그대로입니다.",
-  "방화벽 규칙이 사라진 자리의 새 비밀을 누가 어떻게 관리하는지 답할 수 있어야 합니다.",
+  "밖에서 직접 두드릴 곳이 하나라도 남아 있으면 나머지를 따질 의미가 없다.",
+  "통로로 닿는 내부 대상을 자원 단위로 좁혔는지 확인한다.",
+  "범위를 좁힌 뒤에도 요청마다 판정하는지 본다. 이 절차가 빠지면 통과 기준은 그대로다.",
+  "방화벽 규칙을 없애고 새로 생긴 비밀을 누가 어떻게 관리하는지 답할 수 있어야 한다.",
 ] as const;
 
 const OK = "#10b981";
@@ -30,9 +30,9 @@ export default function GateViz() {
   return (
     <VizFrame
       eyebrow="판정"
-      title="방향을 뒤집었다는 사실은 첫 줄만 보장합니다"
-      description="네 줄을 모두 답할 수 있어야 사설 접근이 성립합니다."
-      note="네 항목은 이 글이 정리한 확인 틀이며 특정 제품의 점검 목록이 아닙니다."
+      title="연결 방향만 바꾸면 첫 줄만 달라진다"
+      description="네 줄에 모두 답할 수 있어야 사설 접근이 성립한다."
+      note="네 항목은 여기서 정리한 확인 기준으로 특정 제품의 점검 목록과는 구분해야 한다."
     >
       <div
         id={scenes.playbackId}
@@ -70,8 +70,8 @@ export default function GateViz() {
             })}
             <text x={24} y={192} fontSize={8} fontWeight={700} fill={step === 3 ? SECRET : MUTED}>
               {step === 3
-                ? "없앤 위험만큼 새 위험이 들어왔는지 여기서 갈립니다."
-                : "한 줄이라도 답하지 못하면 나머지 줄의 답은 힘을 잃습니다."}
+                ? "없앤 위험만큼 새 위험이 생겼는지 여기서 갈린다."
+                : "한 줄이라도 답하지 못하면 나머지 답도 힘을 잃는다."}
             </text>
           </svg>
           <p className="mt-5 border-l border-primary/50 pl-4 text-sm leading-7 text-muted-foreground">{NOTES[step]}</p>

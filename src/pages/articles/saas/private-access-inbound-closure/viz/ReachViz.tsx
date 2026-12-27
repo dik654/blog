@@ -5,10 +5,10 @@ import VizFrame from "@/components/viz/VizFrame";
 /** 본문 대응: Overview.tsx — 포트를 여는 답과 방향을 뒤집는 두 답 */
 const SCENES = ["포트를 연다", "안쪽이 먼저 나간다", "주소를 옮긴다", "두 축"] as const;
 const NOTES = [
-  "가장 쉬운 답입니다. 입구 하나와 그 입구를 지난 뒤의 넓은 내부가 함께 생깁니다.",
-  "안쪽 프로그램이 바깥으로 통로를 먼저 맺어 둡니다. 받을 포트가 없으니 두드릴 대상이 없습니다.",
-  "쓰려는 쪽 네트워크 안에 그 서비스만 대신하는 주소를 만듭니다. 인터넷을 거치지 않습니다.",
-  "표면을 없애는 축과 부여 범위를 좁히는 축은 서로 다른 문제를 풉니다.",
+  "가장 손쉬운 답이지만 입구 하나를 열고 나면 그 뒤에 넓은 내부가 남는다.",
+  "안쪽 프로그램이 먼저 바깥으로 통로를 맺는다. 받을 포트가 없으니 밖에서 두드릴 대상도 없다.",
+  "서비스를 쓰는 쪽 네트워크에 그 서비스만 대신하는 주소를 둔다. 인터넷은 거치지 않는다.",
+  "외부에 드러난 표면을 없애는 일과 접근 범위를 좁히는 일은 서로 다른 문제를 푼다.",
 ] as const;
 
 const OPEN = "#ef4444";
@@ -24,8 +24,8 @@ export default function ReachViz() {
     <VizFrame
       eyebrow="문제 정의"
       title="안쪽 자원에 바깥에서 닿는 세 가지 답"
-      description="연결 방향과 부여 범위라는 두 축으로 정리합니다."
-      note="세 답은 배타적이지 않으며 실제 구성은 섞여 쓰입니다."
+      description="연결 방향과 허용 범위로 나눠 살핀다."
+      note="실제로는 세 방식을 섞어 쓸 수 있다."
     >
       <div
         id={scenes.playbackId}
@@ -76,7 +76,7 @@ export default function ReachViz() {
                     <path d="M 376 76 L 376 92" stroke={OPEN} strokeWidth={1} strokeDasharray="3 2" />
                     <path d="M 376 114 L 376 130" stroke={OPEN} strokeWidth={1} strokeDasharray="3 2" />
                     <text x={24} y={186} fontSize={8} fill={OPEN}>
-                      입구를 지나면 옆의 내부 도구로 계속 이어집니다.
+                      입구를 지나면 옆의 내부 도구까지 닿는다.
                     </text>
                   </g>
                 )}
@@ -97,7 +97,7 @@ export default function ReachViz() {
                       안에서 바깥으로 먼저
                     </text>
                     <text x={24} y={186} fontSize={8} fill={TUNNEL}>
-                      받을 포트가 없으므로 인터넷에서 직접 두드릴 대상이 없습니다.
+                      받을 포트가 없어 인터넷에서 직접 두드릴 대상도 없다.
                     </text>
                   </g>
                 )}
@@ -120,7 +120,7 @@ export default function ReachViz() {
                       제공자 내부망
                     </text>
                     <text x={24} y={186} fontSize={8} fill={ENDPOINT}>
-                      인터넷을 거치지 않고, 닿는 대상도 그 서비스 하나뿐입니다.
+                      인터넷을 거치지 않는다. 닿는 대상도 그 서비스 하나뿐이다.
                     </text>
                   </g>
                 )}
@@ -153,7 +153,7 @@ export default function ReachViz() {
                   자원별 포트 개방
                 </text>
                 <text x={180} y={186} fontSize={8} fill={MUTED}>
-                  한 축만 움직이면 반대쪽 문제가 그대로 남습니다.
+                  한쪽만 바꾸면 반대쪽 문제는 그대로 남는다.
                 </text>
               </g>
             )}

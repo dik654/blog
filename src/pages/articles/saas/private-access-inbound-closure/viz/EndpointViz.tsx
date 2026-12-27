@@ -5,10 +5,10 @@ import VizFrame from "@/components/viz/VizFrame";
 /** 본문 대응: PrivateEndpoint.tsx — 인터페이스 생성, 주소 겹침, 단방향, 승인과 정책 */
 const SCENES = ["두 네트워크를 붙이면", "인터페이스만 만들면", "단방향", "승인과 정책"] as const;
 const NOTES = [
-  "대역이 겹치면 붙일 수 없고, 붙고 나면 양쪽이 서로의 주소로 오갈 수 있게 됩니다.",
-  "소비자 서브넷 안에 그 서비스만 대신하는 인터페이스를 만들고 소비자 대역의 사설 주소를 붙입니다.",
-  "소비자가 서비스에 닿을 뿐 제공자가 소비자 안을 보게 되지는 않습니다.",
-  "요청은 소비자가 걸고 승인은 제공자가 합니다. 인터페이스에 정책을 얹어 무엇이 허용되는지 좁힙니다.",
+  "대역이 겹치면 붙일 수 없다. 일단 붙이면 양쪽이 서로의 주소로 오갈 수 있다.",
+  "소비자 서브넷 안에 그 서비스만 대신할 인터페이스를 두고 소비자 대역의 사설 주소를 붙인다.",
+  "소비자가 서비스에 닿을 뿐 제공자가 소비자 안을 들여다볼 수는 없다.",
+  "소비자가 요청하면 제공자가 승인한다. 인터페이스 정책으로 허용 범위를 한 번 더 좁힌다.",
 ] as const;
 
 const PEER = "#ef4444";
@@ -23,9 +23,9 @@ export default function EndpointViz() {
   return (
     <VizFrame
       eyebrow="구현 2"
-      title="연결되는 것이 네트워크가 아니라 인터페이스 하나입니다"
-      description="두 네트워크를 붙이는 방식과의 차이를 네 장면으로 봅니다."
-      note="주소 대역은 설명을 위한 예시이며 실제 구성은 계정·리전에 따라 다릅니다."
+      title="네트워크 전체를 잇지 않고 인터페이스 하나만 연결한다"
+      description="두 네트워크를 붙이는 방식과 어떻게 다른지 네 장면으로 비교한다."
+      note="주소 대역은 설명용 예시다. 실제 구성은 계정과 리전마다 다르다."
     >
       <div
         id={scenes.playbackId}
@@ -66,7 +66,7 @@ export default function EndpointViz() {
                   대역이 같아 붙일 수 없음
                 </text>
                 <text x={24} y={160} fontSize={8} fill={PEER}>
-                  붙는다 해도 경로가 양방향으로 생겨 제공자 쪽에서도 소비자 안을 볼 수 있게 됩니다.
+                  붙일 수 있어도 경로가 양방향으로 생겨 제공자 쪽에서도 소비자 안이 보인다.
                 </text>
               </g>
             )}
@@ -90,7 +90,7 @@ export default function EndpointViz() {
             )}
             {step === 1 && (
               <text x={24} y={162} fontSize={8} fill={MUTED}>
-                주소는 소비자 대역에서 뽑으므로 상대 네트워크의 주소 체계를 알 필요가 없습니다.
+                소비자 대역에서 주소를 뽑으니 상대 네트워크의 주소 체계까지 알 필요는 없다.
               </text>
             )}
             {step === 2 && (
@@ -99,10 +99,10 @@ export default function EndpointViz() {
                 <line x1={296} y1={92} x2={312} y2={108} stroke={PEER} strokeWidth={1.25} />
                 <line x1={312} y1={92} x2={296} y2={108} stroke={PEER} strokeWidth={1.25} />
                 <text x={24} y={162} fontSize={8} fontWeight={700} fill={PROVIDER}>
-                  소비자 → 서비스 방향만 성립합니다.
+                  소비자에서 서비스로만 닿는다.
                 </text>
                 <text x={24} y={180} fontSize={8} fill={MUTED}>
-                  제공자가 소비자 네트워크 안을 탐색할 경로는 만들어지지 않습니다.
+                  제공자가 소비자 네트워크 안을 살필 경로는 생기지 않는다.
                 </text>
               </g>
             )}
@@ -123,7 +123,7 @@ export default function EndpointViz() {
                   정책으로 범위 제한
                 </text>
                 <text x={24} y={192} fontSize={8} fill={MUTED}>
-                  앞은 붙어도 되는지를, 뒤는 붙은 뒤 무엇이 허용되는지를 정합니다.
+                  앞에서는 붙어도 되는지, 뒤에서는 붙은 뒤 무엇을 허용할지 정한다.
                 </text>
               </g>
             )}

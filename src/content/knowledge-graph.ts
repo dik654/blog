@@ -29621,7 +29621,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "방어 계층의 비용 기울기",
     definition:
-      "같은 요청이라도 패킷 층·연결 층·요청 층 중 어디서 판단하느냐에 따라 쓸 수 있는 정보와 한 건당 처리 비용이 함께 커진다는 관계입니다. 뒤로 갈수록 정확해지지만 비싸므로 값싼 층이 최대한 걸러 내는 배치가 목표가 됩니다.",
+      "같은 요청도 패킷 층에서 연결 층을 거쳐 요청 층으로 갈수록 판단에 쓸 정보와 한 건당 처리 비용이 함께 늘어난다. 뒤로 갈수록 정확하지만 비싸므로 비용이 적은 층에서 최대한 걸러 낸다.",
     canonicalHref: "/cs/saas/edge-request-defense-pipeline#overview",
   },
   "kernel-bypass-packet-drop": {
@@ -29630,7 +29630,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "커널 앞단 패킷 폐기",
     definition:
-      "네트워크 카드에서 패킷을 받은 직후, 운영체제의 일반 네트워크 처리에 넣기 전에 완화 규칙을 적용해 그 자리에서 버리는 방식입니다. 버릴 패킷에 커널 스택 처리 비용을 들이지 않는 대신 그 위치에서 쓸 수 있는 정보가 제한됩니다.",
+      "네트워크 카드에서 패킷을 받자마자 운영체제의 일반 네트워크 처리 전에 완화 규칙을 적용해 그 자리에서 버린다. 버릴 패킷에 커널 스택 처리 비용이 들지 않는 대신 판단에 쓸 정보가 제한된다.",
     canonicalHref: "/cs/saas/edge-request-defense-pipeline#packet-layer",
   },
   "attack-fingerprint-rule-synthesis": {
@@ -29639,7 +29639,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "표본 기반 공격 지문 규칙 생성",
     definition:
-      "표본 패킷에서 여러 필드 조합을 후보 지문으로 만들고, 공격 트래픽을 많이 거르면서 정상 트래픽을 적게 건드리는 조합을 골라 완화 규칙으로 내려보내는 절차입니다. 규칙이 놓이는 층도 트래픽 규모에 따라 달라집니다.",
+      "표본 패킷의 필드를 조합해 후보 지문을 여럿 만든다. 공격 트래픽을 많이 거르면서 정상은 적게 건드리는 조합을 골라 완화 규칙으로 내려보낸다. 트래픽 규모에 따라 규칙을 두는 층도 달라진다.",
     canonicalHref: "/cs/saas/edge-request-defense-pipeline#fingerprint-rule",
   },
   "request-layer-disposition-set": {
@@ -29648,7 +29648,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "요청 층의 세 가지 처분",
     definition:
-      "요청 내용을 볼 수 있는 층에서 쓰는 패턴 규칙·속도 한도·확인 절차 세 수단의 구분입니다. 각각 판단 근거와 상태 요구, 그리고 틀렸을 때 사용자가 겪는 마찰의 모양이 다릅니다.",
+      "요청 내용을 읽을 수 있는 층에서는 패턴 규칙과 속도 한도, 확인 절차를 구분한다. 판단 근거와 기억해야 하는 상태가 다르고 잘못 판단했을 때 사용자가 겪는 불편도 다르다.",
     canonicalHref: "/cs/saas/edge-request-defense-pipeline#request-layer",
   },
   "client-handshake-fingerprint": {
@@ -29657,7 +29657,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "클라이언트 연결 지문",
     definition:
-      "암호화 연결의 첫 메시지와 상위 프로토콜 설정 프레임이 구현마다 다르다는 성질을 이용해 클라이언트 소프트웨어를 구분하는 해시 지문입니다. 연결이 맺어지는 동안 얻어지므로 요청 내용을 보기 전에 분류 재료가 됩니다.",
+      "암호화 연결의 첫 메시지와 상위 프로토콜 설정 프레임은 구현마다 다르다. 이 차이를 해시 지문으로 만들어 클라이언트 소프트웨어를 구분한다. 연결을 맺는 동안 얻으므로 요청 내용을 보기 전에 분류에 쓸 수 있다.",
     canonicalHref: "/cs/saas/edge-request-defense-pipeline#client-signals",
   },
   "score-threshold-cost-tradeoff": {
@@ -29666,7 +29666,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "점수 임계의 비용 균형",
     definition:
-      "여러 신호를 한 점수로 모은 뒤 임계로 통과·확인·차단을 나눌 때, 최적 임계가 모델 성능이 아니라 오탐 단가와 미탐 단가의 비율에서 정해진다는 관계입니다. 경로마다 두 단가가 다르므로 임계도 달라집니다.",
+      "여러 신호를 한 점수로 모아 통과·확인·차단을 구분한다. 모델 성능만으로는 최적 임계를 정할 수 없다. 오탐 단가와 미탐 단가의 비율이 임계를 좌우하므로 경로마다 두 단가가 다르면 임계도 달라진다.",
     canonicalHref: "/cs/saas/edge-request-defense-pipeline#score-and-action",
   },
   "origin-exposure-closure": {
@@ -29675,7 +29675,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "오리진 노출 차단",
     definition:
-      "원 서버 주소가 알려지면 앞단 검사를 통째로 건너뛸 수 있으므로, 유출 경로를 정리한 뒤 앞단에서 온 연결만 받게 하거나 연결 방향을 뒤집어 인바운드를 닫는 조치입니다. 어느 방식이든 새 신뢰 지점이 따라옵니다.",
+      "원 서버 주소가 알려져도 앞단을 거치지 않는 연결은 막아야 한다. 유출 경로를 정리하고 앞단에서 온 연결만 받거나 연결 방향을 뒤집어 인바운드를 닫는다. 어느 쪽이든 새로 신뢰해야 하는 대상이 생긴다.",
     canonicalHref: "/cs/saas/edge-request-defense-pipeline#origin-protection",
   },
   "interruption-time-decomposition": {
@@ -29684,7 +29684,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "장애 시간의 세 구간 분해",
     definition:
-      "사용자가 겪는 장애 시간을 고장을 감지하는 시간, 트래픽을 옮기는 시간, 나쁜 변경을 되돌리는 시간으로 나눠 보는 관점입니다. 중복 구성은 가운데 구간만 줄이므로 나머지 두 구간이 크면 총합이 줄지 않습니다.",
+      "사용자가 겪는 장애 시간을 고장을 감지하는 시간과 트래픽을 옮기는 시간, 잘못된 변경을 되돌리는 시간으로 나눠 본다. 중복 구성은 가운데만 줄이므로 다른 두 구간이 크면 총합은 좀처럼 줄지 않는다.",
     canonicalHref: "/cs/saas/anycast-delivery-continuity#overview",
   },
   "anycast-catchment": {
@@ -29693,7 +29693,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "애니캐스트 캐치먼트",
     definition:
-      "같은 주소를 여러 지점이 광고할 때 각 지점이 실제로 받게 되는 출처의 집합입니다. 지도상 거리가 아니라 경로 정책이 경계를 그리며, 지점 하나가 광고를 멈추면 그 캐치먼트가 통째로 이웃 지점에 얹힙니다.",
+      "여러 지점이 같은 주소를 광고할 때 각 지점이 실제로 받는 트래픽의 출처 집합이다. 지도상 거리와 무관하게 경로 정책이 경계를 정한다. 한 지점이 광고를 멈추면 그 캐치먼트가 통째로 이웃에 얹힌다.",
     canonicalHref: "/cs/saas/anycast-delivery-continuity#anycast-routing",
   },
   "anycast-flip-connection-loss": {
@@ -29702,7 +29702,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "캐치먼트 전환에 의한 연결 손실",
     definition:
-      "경로가 바뀌어 이미 연결이 맺어진 트래픽이 다른 지점에 도착하면 그 지점에는 연결 상태가 없어 거절된다는 경계입니다. 평균적으로는 드물지만 특정 위치에서는 오래 지속된다는 성질이 측정으로 보고됐습니다.",
+      "경로가 바뀌어 기존 연결의 패킷이 다른 지점으로 가면 새 지점은 상태를 몰라 거절한다. 평균적으로는 드물지만 특정 위치에서는 오래 지속된다는 측정 결과가 보고됐다.",
     canonicalHref: "/cs/saas/anycast-delivery-continuity#catchment-flip",
   },
   "rehash-blast-radius": {
@@ -29711,7 +29711,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "재해시의 파급 범위",
     definition:
-      "연결 네 값의 해시를 서버 수로 나눈 나머지로 담당을 고르면 서버 하나가 빠질 때 (n−1)/n의 연결이 자리를 옮기고, 각 서버에 고유한 순서를 주는 방식으로 바꾸면 1/n만 옮긴다는 비교입니다. 고장 하나가 실제보다 넓게 번지는지를 이 비율이 정합니다.",
+      "연결 네 값의 해시를 서버 수로 나눈 나머지로 서버를 고르면 한 대가 빠질 때 (n−1)/n의 연결이 옮겨 간다. 서버마다 고유한 순서를 주면 1/n만 옮긴다. 이 비율이 클수록 한 곳의 장애가 더 넓게 번진다.",
     canonicalHref: "/cs/saas/anycast-delivery-continuity#site-balancing",
   },
   "previous-owner-fallback-forwarding": {
@@ -29720,7 +29720,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "직전 담당 되넘김",
     definition:
-      "각 해시 칸에 현재 담당과 직전 담당을 함께 적어 두고, 도착한 서버에 그 연결의 상태가 없으면 원래 패킷을 감싸 직전 담당으로 한 번 더 넘기는 방식입니다. 중앙 연결 목록 없이 재배정된 연결을 살리는 대신 재배정 직후 한 번의 추가 전달이 듭니다.",
+      "해시 칸마다 현재와 직전 담당을 적고, 패킷을 받은 서버에 연결 상태가 없으면 원래 패킷을 감싸 직전 담당으로 한 번 더 넘긴다. 중앙 연결 목록 없이 재배정한 연결을 살리는 대신 재배정 직후 한 번 더 전달해야 한다.",
     canonicalHref: "/cs/saas/anycast-delivery-continuity#connection-affinity",
   },
   "health-probe-depth-tradeoff": {
@@ -29729,7 +29729,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "건강 검사 깊이의 균형",
     definition:
-      "생존 확인·처리 준비 확인·종속성 확인이 같은 서버에 다른 답을 주며, 얕으면 고장 난 서버가 남고 깊으면 공용 종속성 하나로 전체가 동시에 제외된다는 경계입니다. 검사 주기와 연속 실패 허용 횟수의 곱이 감지 시간의 하한을 정합니다.",
+      "같은 서버도 생존만 볼 때와 처리 준비나 종속성까지 볼 때 답이 다르다. 얕게 검사하면 고장 난 서버가 남고 깊게 검사하면 공용 종속성 하나로 전체가 동시에 빠진다. 일정한 주기로 검사하고 결과를 즉시 안다면 검사 주기와 판정에 필요한 연속 실패 횟수를 곱한 값이 최대 감지 시간이다.",
     canonicalHref: "/cs/saas/anycast-delivery-continuity#health-and-drain",
   },
   "correlated-change-blast-radius": {
@@ -29738,7 +29738,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "상관 변경의 파급 범위",
     definition:
-      "모든 지점이 같은 변경을 같은 순간에 받는 실패 앞에서 중복 구성이 무력하다는 성질과, 피해량이 단계 비율에 감지 시간과 되돌리기 시간의 합을 곱한 값이라는 관계입니다. 단계를 잘게 나누는 것보다 되돌리기를 자동화하는 편이 큰 구간이 있습니다.",
+      "모든 지점이 동시에 같은 변경을 받으면 중복 구성이 무력해진다. 피해량은 단계별 비율에 감지 시간과 되돌리기 시간의 합을 곱해 구한다. 단계를 더 잘게 나누기보다 되돌리기를 자동화하는 편이 효과가 큰 구간도 있다.",
     canonicalHref: "/cs/saas/anycast-delivery-continuity#correlated-change",
   },
   "inbound-surface-elimination": {
@@ -29747,7 +29747,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "인바운드 표면 제거",
     definition:
-      "받는 포트를 잘 지키는 대신 아예 두지 않는 선택이며, 안쪽이 바깥으로 먼저 연결을 걸거나 쓰려는 쪽 네트워크에 대리 주소를 만들어 달성합니다. 인터넷에서 직접 두드릴 대상이 사라지지만 통과 기준과 부여 범위는 그대로 남습니다.",
+      "외부 연결을 받을 포트를 아예 두지 않는다. 안쪽에서 먼저 연결을 걸거나 쓰는 쪽 네트워크에 대리 주소를 만들면 인터넷에서 직접 두드릴 대상이 사라진다. 다만 통과 기준과 권한 범위는 그대로다.",
     canonicalHref: "/cs/saas/private-access-inbound-closure#overview",
   },
   "network-reach-versus-resource-grant": {
@@ -29756,7 +29756,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "네트워크 접근과 자원 부여의 구분",
     definition:
-      "접속 결과로 대역으로 가는 경로를 주는지, 특정 서비스로 가는 입구 하나만 주는지의 구분입니다. 평소 동작은 비슷하고 계정이 뚫린 뒤 공격자가 다음으로 시도할 수 있는 대상의 수에서 갈립니다.",
+      "접속한 뒤 대역으로 가는 경로를 줄지, 특정 서비스로 가는 입구만 하나 줄지 나눈다. 평소 동작은 비슷하지만 계정을 빼앗긴 뒤 그 계정으로 접근을 시도할 수 있는 대상의 수가 달라진다.",
     canonicalHref: "/cs/saas/private-access-inbound-closure#reach-scope",
   },
   "implicit-internal-trust": {
@@ -29765,7 +29765,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "내부 출처의 암묵적 신뢰",
     definition:
-      "내부 주소에서 온 요청이라는 사실을 권한 근거로 삼아 추가 확인을 생략하는 관행입니다. 외부에서 직접 닿지 못한다는 전제 위에 만들어진 편의라, 그 전제가 깨지는 순간 계정 하나가 대역 전체로 번지는 통로가 됩니다.",
+      "내부 주소에서 온 요청은 권한이 있다고 보고 추가 확인을 생략하는 관행이다. 외부에서 직접 닿지 못한다고 전제하고 편의를 위해 만든 설정이다. 이 전제가 깨지면 계정 하나의 사고가 대역 전체로 퍼질 수 있다.",
     canonicalHref: "/cs/saas/private-access-inbound-closure#lateral-reach",
   },
   "outbound-initiated-connector": {
@@ -29774,7 +29774,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "역방향 커넥터",
     definition:
-      "안쪽에서 실행되는 프로그램이 바깥 중계망으로 나가는 연결을 먼저 맺어 두고 그 통로로 요청을 받는 방식입니다. 들어오는 방화벽 규칙이 늘지 않는 대신 커넥터와 그 자격 증명이 새 신뢰 지점이 되고, 여러 개를 띄워야 단일 장애 지점을 피합니다.",
+      "내부 프로그램이 바깥 중계망으로 먼저 연결한 뒤 그 통로로 요청을 받는다. 들어오는 방화벽 규칙은 늘지 않지만 새로 커넥터와 그 자격 증명을 신뢰해야 한다. 단일 장애 지점을 피하려면 커넥터를 여러 개 띄운다.",
     canonicalHref: "/cs/saas/private-access-inbound-closure#outbound-connector",
   },
   "consumer-side-private-endpoint": {
@@ -29783,7 +29783,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "소비자 쪽 사설 엔드포인트",
     definition:
-      "쓰려는 쪽 서브넷 안에 대상 서비스를 대신하는 인터페이스를 만들고 소비자 대역의 사설 주소를 붙이는 방식입니다. 인터넷을 거치지 않고 주소 겹침이 문제되지 않으며 노출이 단방향이라, 두 네트워크를 붙이는 방식과 성질이 다릅니다.",
+      "서비스를 쓰는 쪽 서브넷 안에 그 서비스를 대신하는 인터페이스를 만들고 소비자 대역의 사설 주소를 붙인다. 두 네트워크를 붙일 때와 달리 인터넷을 거치지 않고 대역이 겹쳐도 문제가 없으며 한쪽 방향으로만 노출된다.",
     canonicalHref: "/cs/saas/private-access-inbound-closure#private-endpoint",
   },
   "per-request-access-decision": {
@@ -29792,7 +29792,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "요청 단위 접근 판정",
     definition:
-      "네트워크 위치를 권한 근거에서 빼고 신원과 기기 상태를 요청마다 확인해 판정하는 방식입니다. 사설망 접속 여부가 참고 신호 하나로 내려가며, 판정 지점이 새 단일 지점이 되므로 가용성 항목으로 관리해야 합니다.",
+      "네트워크 위치만으로 권한을 주지 않고 요청마다 신원과 기기 상태를 확인한다. 사설망 접속 여부는 여러 참고 신호 중 하나다. 판정 지점이 새 단일 지점이 되므로 가용성을 관리할 때 이곳까지 살펴야 한다.",
     canonicalHref: "/cs/saas/private-access-inbound-closure#per-request-decision",
   },
   "credential-lifetime-revocation-coupling": {
@@ -29801,7 +29801,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "자격 증명 수명과 철회의 결합",
     definition:
-      "판정 결과의 유효 기간이 길면 정교한 판정도 의미가 줄고, 짧으면 철회가 취소 전파 없이 다음 갱신 거절만으로 이뤄진다는 관계입니다. 대가는 갱신 경로가 가용성의 일부가 되고 수명이 짧을수록 그 영향이 빨리 도달한다는 점입니다.",
+      "판정 결과가 오래 남으면 아무리 정교하게 판정해도 의미가 줄어든다. 수명이 짧으면 취소를 전파할 필요 없이 다음 갱신을 거절해 철회한다. 다만 가용성이 갱신 경로에 의존해 수명이 짧을수록 갱신 장애가 더 빨리 영향을 준다.",
     canonicalHref: "/cs/saas/private-access-inbound-closure#credential-lifetime",
   },
   "gateway-responsibility-decomposition": {
@@ -86535,37 +86535,37 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "defense-layer-cost-gradient",
     to: "kernel-bypass-packet-drop",
     relation: "produces",
-    reason: "비용 기울기를 받아들이면 가장 앞에서 버리는 구성요소를 두는 결론이 따라옵니다.",
+    reason: "뒤로 갈수록 비용이 커지므로 맨 앞에서 패킷을 거르는 구성요소를 둔다.",
   },
   {
     from: "kernel-bypass-packet-drop",
     to: "attack-fingerprint-rule-synthesis",
     relation: "prerequisite",
-    reason: "앞단에서 버리려면 적용할 규칙이 먼저 있어야 하고 그 규칙을 표본이 만듭니다.",
+    reason: "앞단에서 거르려면 적용할 규칙이 필요하다. 그 규칙은 표본에서 얻는다.",
   },
   {
     from: "defense-layer-cost-gradient",
     to: "request-layer-disposition-set",
     relation: "constrains",
-    reason: "요청 층이 비싸다는 사실이 이 층에서 다룰 대상을 애매한 요청으로 좁힙니다.",
+    reason: "요청 층에서는 판단 비용이 높아 앞에서 가르기 애매한 요청만 맡는다.",
   },
   {
     from: "client-handshake-fingerprint",
     to: "score-threshold-cost-tradeoff",
     relation: "produces",
-    reason: "지문은 확신이 아니라 정도이므로 다른 신호와 합쳐 점수로 쓰게 됩니다.",
+    reason: "지문만으로 확신할 수 없어 다른 신호와 합쳐 점수로 나타낸다.",
   },
   {
     from: "score-threshold-cost-tradeoff",
     to: "request-layer-disposition-set",
     relation: "constrains",
-    reason: "임계 구간이 어떤 요청에 차단·확인·통과를 배정할지 정합니다.",
+    reason: "임계로 나눈 구간에 따라 어떤 요청을 막고 확인하고 통과시킬지 정한다.",
   },
   {
     from: "tls13-secure-channel",
     to: "client-handshake-fingerprint",
     relation: "prerequisite",
-    reason: "첫 협상 메시지에 무엇이 담기는지 알아야 그 조합이 왜 구현마다 다른지 이해됩니다.",
+    reason: "첫 협상 메시지에 무엇을 담는지 알아야 구현마다 조합이 다른 이유를 이해할 수 있다.",
   },
   {
     from: "rate-limiting-algorithms",
@@ -86577,55 +86577,55 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "origin-exposure-closure",
     to: "defense-layer-cost-gradient",
     relation: "constrains",
-    reason: "우회 경로가 남아 있으면 층을 아무리 잘 쌓아도 전체가 무력화됩니다.",
+    reason: "우회 경로가 남아 있으면 방어를 여러 층으로 갖춰도 전체가 무력해진다.",
   },
   {
     from: "nat-mapping-filtering-separation",
     to: "origin-exposure-closure",
     relation: "produces",
-    reason: "안에서 바깥으로 먼저 연결을 거는 방식이 왜 인바운드 구멍을 없애는지 같은 원리로 설명됩니다.",
+    reason: "같은 원리로 안에서 바깥으로 먼저 연결하면 왜 인바운드 포트를 열 필요가 없는지 설명할 수 있다.",
   },
   {
     from: "attack-fingerprint-rule-synthesis",
     to: "score-threshold-cost-tradeoff",
     relation: "contrasts",
-    reason: "지문 폭 선택과 임계 선택은 같은 오탐·미탐 균형 문제를 다른 층에서 푸는 방식입니다.",
+    reason: "지문 폭과 임계는 서로 다른 층에서 오탐과 미탐 사이의 균형을 잡는 두 기준이다.",
   },
   {
     from: "origin-exposure-closure",
     to: "web-frontend-delivered-code-gap",
     relation: "contrasts",
-    reason: "앞단을 신뢰 지점으로 두는 선택이 전달 코드 무결성 쪽에서는 다른 문제로 되돌아옵니다.",
+    reason: "앞단을 신뢰하면 전달한 코드의 무결성을 확인할 때 다른 문제가 생긴다.",
   },
   {
     from: "interruption-time-decomposition",
     to: "anycast-catchment",
     relation: "produces",
-    reason: "옮기는 시간을 줄이려는 요구가 경로 자체를 장애 조치로 쓰는 배치를 만듭니다.",
+    reason: "트래픽을 옮길 시간을 줄이려고 경로 자체를 장애 조치에 쓴다.",
   },
   {
     from: "anycast-catchment",
     to: "anycast-flip-connection-loss",
     relation: "constrains",
-    reason: "캐치먼트가 경로로 정해진다는 성질이 그대로 경로 변동 시 연결 손실의 원인이 됩니다.",
+    reason: "경로가 캐치먼트를 정하는 만큼 경로가 바뀌면 기존 연결이 끊길 수 있다.",
   },
   {
     from: "anycast-catchment",
     to: "rehash-blast-radius",
     relation: "prerequisite",
-    reason: "지점이 정해진 뒤에야 그 안에서 어느 서버가 받을지의 문제가 남습니다.",
+    reason: "지점이 정해지고 나면 그 안에서 어느 서버가 받을지 골라야 한다.",
   },
   {
     from: "rehash-blast-radius",
     to: "previous-owner-fallback-forwarding",
     relation: "produces",
-    reason: "옮긴 연결이 상태 없는 서버에 도착한다는 문제가 되넘김 장치를 부릅니다.",
+    reason: "옮긴 연결이 상태 없는 서버에 도착하므로 직전 담당으로 되넘길 장치가 필요하다.",
   },
   {
     from: "health-probe-depth-tradeoff",
     to: "interruption-time-decomposition",
     relation: "constrains",
-    reason: "검사 설계가 감지 구간의 길이를 직접 정합니다.",
+    reason: "검사를 어떻게 설계하느냐에 따라 고장을 감지하기까지 걸리는 시간이 정해진다.",
   },
   {
     from: "circuit-breaker-and-health-check",
@@ -86649,73 +86649,73 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "correlated-change-blast-radius",
     to: "interruption-time-decomposition",
     relation: "constrains",
-    reason: "되돌리기 구간의 길이를 변경 절차가 정하므로 총 장애 시간의 상한을 여기서 잡습니다.",
+    reason: "변경 절차가 되돌리는 시간을 정하므로 여기서 총 장애 시간의 상한을 잡는다.",
   },
   {
     from: "correlated-change-blast-radius",
     to: "anycast-catchment",
     relation: "contrasts",
-    reason: "지점을 늘리는 대응과 변경 범위를 줄이는 대응은 서로 다른 실패를 막습니다.",
+    reason: "지점을 더 늘릴 때와 변경 범위를 좁힐 때 막을 수 있는 실패가 다르다.",
   },
   {
     from: "defense-layer-cost-gradient",
     to: "anycast-catchment",
     relation: "contrasts",
-    reason: "같은 애니캐스트 배치가 공격 흡수에 쓰일 때와 장애 조치에 쓰일 때 다른 성질이 중요해집니다.",
+    reason: "같은 애니캐스트 배치라도 공격 트래픽을 흡수할 때와 장애에 대응할 때 눈여겨볼 특성이 다르다.",
   },
   {
     from: "previous-owner-fallback-forwarding",
     to: "health-probe-depth-tradeoff",
     relation: "contrasts",
-    reason: "감지된 고장을 다루는 장치와 계획된 빼기를 다루는 절차가 서로 다른 시점을 담당합니다.",
+    reason: "감지한 고장에 대응하는 장치와 미리 빼는 절차는 서로 다른 시점에 쓰인다.",
   },
   {
     from: "inbound-surface-elimination",
     to: "outbound-initiated-connector",
     relation: "produces",
-    reason: "표면을 없애자는 요구가 연결 방향을 뒤집는 구현을 부릅니다.",
+    reason: "인터넷에 드러난 표면을 없애려고 연결 방향을 뒤집는다.",
   },
   {
     from: "inbound-surface-elimination",
     to: "consumer-side-private-endpoint",
     relation: "produces",
-    reason: "같은 요구를 주소를 옮기는 방식으로 달성하는 두 번째 구현입니다.",
+    reason: "같은 목적을 이루는 두 번째 방법은 서비스에 닿을 주소를 옮기는 것이다.",
   },
   {
     from: "network-reach-versus-resource-grant",
     to: "implicit-internal-trust",
     relation: "constrains",
-    reason: "대역을 통째로 주는 선택이 내부 출처를 신뢰하는 관행과 맞물려 피해를 키웁니다.",
+    reason: "대역을 통째로 허용하면서 내부 출처까지 신뢰하면 피해가 커진다.",
   },
   {
     from: "implicit-internal-trust",
     to: "per-request-access-decision",
     relation: "produces",
-    reason: "위치를 근거로 삼는 관행의 문제가 요청마다 판정하는 설계를 부릅니다.",
+    reason: "위치에 의존하던 판단의 문제를 풀기 위해 요청마다 다시 판정한다.",
   },
   {
     from: "per-request-access-decision",
     to: "credential-lifetime-revocation-coupling",
     relation: "constrains",
-    reason: "요청마다 판정한다는 요구가 판정 결과의 유효 기간을 짧게 만듭니다.",
+    reason: "요청마다 판정하려면 판정 결과를 쓸 수 있는 기간이 짧아야 한다.",
   },
   {
     from: "network-reach-versus-resource-grant",
     to: "outbound-initiated-connector",
     relation: "constrains",
-    reason: "통로가 닿는 범위를 어디까지 열어 두느냐가 이 구현의 실제 성질을 정합니다.",
+    reason: "통로를 어디까지 열어 두는지에 따라 실제로 허용하는 범위가 정해진다.",
   },
   {
     from: "origin-exposure-closure",
     to: "inbound-surface-elimination",
     relation: "prerequisite",
-    reason: "오리진을 숨기는 수단으로 나왔던 방향 뒤집기가 여기서 일반화됩니다.",
+    reason: "오리진을 숨길 때 쓰던 방법을 넓혀 사설 자원에 접속할 때도 연결 방향을 뒤집는다.",
   },
   {
     from: "nat-mapping-filtering-separation",
     to: "outbound-initiated-connector",
     relation: "prerequisite",
-    reason: "나가는 연결이 왜 들어오는 규칙 없이 성립하는지를 이 구분이 설명합니다.",
+    reason: "이 구분을 알아야 나가는 연결에 왜 들어오는 규칙이 필요 없는지 이해할 수 있다.",
   },
   {
     from: "blast-radius-least-privilege-boundary",
@@ -86727,19 +86727,19 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "authentication-authorization-boundary",
     to: "per-request-access-decision",
     relation: "prerequisite",
-    reason: "누구인지 확인하는 일과 무엇을 허용할지 정하는 일이 나뉘어야 판정 구조가 읽힙니다.",
+    reason: "누구인지 확인하는 일과 무엇을 허용할지 정하는 일을 구분해야 판정 구조가 보인다.",
   },
   {
     from: "identity-account-credential-lifecycle",
     to: "credential-lifetime-revocation-coupling",
     relation: "prerequisite",
-    reason: "발급·변경·폐기를 사람의 사건과 맞추는 절차 위에서 수명 선택이 의미를 가집니다.",
+    reason: "입사나 이동, 퇴사에 맞춰 자격 증명을 발급하고 변경하고 폐기하는 절차를 갖춰야 수명 선택이 의미가 있다.",
   },
   {
     from: "consumer-side-private-endpoint",
     to: "outbound-initiated-connector",
     relation: "contrasts",
-    reason: "방향을 뒤집는 쪽과 주소를 옮기는 쪽이 같은 표면 제거를 다른 대가로 달성합니다.",
+    reason: "연결 방향을 뒤집거나 주소를 옮기면 외부에 드러난 표면이 사라지지만 두 방식의 대가는 서로 다르다.",
   },
   {
     from: "gateway-responsibility-decomposition",

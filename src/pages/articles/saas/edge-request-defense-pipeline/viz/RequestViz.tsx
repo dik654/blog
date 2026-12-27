@@ -3,12 +3,12 @@ import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
 import VizFrame from "@/components/viz/VizFrame";
 
 /** 본문 대응: RequestLayer.tsx — 규칙·한도·검증 세 가지 처분 */
-const SCENES = ["패턴 규칙", "속도 한도", "검증 요구", "순서가 결과를 바꿉니다"] as const;
+const SCENES = ["패턴 규칙", "속도 한도", "검증 요구", "처리 순서"] as const;
 const NOTES = [
-  "요청 모양이 알려진 공격 형태와 맞으면 그 자리에서 차단합니다. 판단이 빠르고 설명도 쉽습니다.",
-  "모양이 정상이어도 같은 주체가 너무 자주 오면 막습니다. 셈의 단위를 무엇으로 잡느냐가 전부입니다.",
-  "애매하면 거절도 통과도 아닌 숙제를 냅니다. 사람에게는 거의 공짜고 자동화에는 비용입니다.",
-  "값싼 판단을 앞에 두면 비싼 판단이 처리할 양이 줄어듭니다.",
+  "알려진 공격 형태와 맞는 요청은 바로 막는다. 판단이 빠르고 왜 막았는지 설명하기도 쉽다.",
+  "정상으로 보여도 같은 주체가 너무 자주 요청하면 막는다. 무엇을 한 단위로 세느냐가 관건이다.",
+  "애매하면 통과나 거절을 보류하고 과제를 준다. 사람에게는 거의 공짜지만 자동화에는 비용이 든다.",
+  "비용이 적게 드는 판단을 앞에 두면 뒤에서 비싼 판단을 내릴 일이 줄어든다.",
 ] as const;
 
 const RULE = "#6366f1";
@@ -29,9 +29,9 @@ export default function RequestViz() {
   return (
     <VizFrame
       eyebrow="요청 층"
-      title="세 가지 처분이 순서대로 놓입니다"
-      description="차단·지연·검증은 각각 비용과 오판의 모양이 다릅니다."
-      note="통과 비율은 구조를 보여 주기 위한 예시 값이며 실제 트래픽 분포가 아닙니다."
+      title="요청을 처리하는 세 가지 방법과 순서"
+      description="차단과 지연, 검증은 드는 비용도 다르고 잘못 판단할 때 생기는 문제도 다르다."
+      note="통과 비율은 구조를 보여 주기 위한 예시 값이다. 실제 트래픽 분포를 나타내지 않는다."
     >
       <div
         id={scenes.playbackId}
@@ -79,7 +79,7 @@ export default function RequestViz() {
                   남은 만큼만 통과
                 </text>
                 <text x={24} y={140} fontSize={8} fill={MUTED}>
-                  앞 단계가 처리한 양 — 뒤로 갈수록 남는 양이 적어집니다
+                  앞에서 처리한 양이 많을수록 뒤에 남는 양이 적다
                 </text>
               </g>
             )}

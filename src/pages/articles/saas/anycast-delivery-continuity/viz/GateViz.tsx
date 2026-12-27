@@ -5,10 +5,10 @@ import VizFrame from "@/components/viz/VizFrame";
 /** 본문 대응: ContinuityGate.tsx — 층별 확인 항목과 최종 판정 */
 const SCENES = ["지점 층 확인", "서버 층 확인", "판정 층 확인", "변경 층 확인"] as const;
 const NOTES = [
-  "지점 하나를 뺐을 때 그 캐치먼트가 어디로 가고 그쪽에 여유가 있는지 실제로 재 봅니다.",
-  "서버 한 대를 뺐을 때 기존 연결이 살아남는지, 몇 개가 자리를 옮기는지 세어 봅니다.",
-  "설정에 적힌 주기와 실패 횟수를 감지 시간으로 환산해 장애 시간과 같은 단위로 놓습니다.",
-  "설정이든 코드든 전역에 한 번에 닿는 경로가 남아 있으면 앞의 확인은 모두 무의미합니다.",
+  "지점 하나를 뺀 뒤 그 캐치먼트가 어디로 가고 그쪽에 여유가 얼마나 있는지 직접 잰다.",
+  "서버 한 대를 뺀 뒤 기존 연결이 살아남는지 확인하고 자리를 옮긴 연결을 센다.",
+  "설정에 적힌 주기와 실패 횟수로 감지 시간을 구해 장애 시간과 같은 단위로 맞춘다.",
+  "설정이든 코드든 전역에 한꺼번에 퍼지는 경로가 남아 있으면 앞의 확인은 모두 무의미해진다.",
 ] as const;
 
 const OK = "#10b981";
@@ -30,9 +30,9 @@ export default function GateViz() {
   return (
     <VizFrame
       eyebrow="판정"
-      title="층마다 재는 값이 다르고, 하나라도 비면 주장에 그칩니다"
-      description="네 층의 확인 질문과 각각 재야 하는 값을 정리합니다."
-      note="네 항목은 이 글이 정리한 확인 틀이며 특정 제품의 점검 목록이 아닙니다."
+      title="층마다 잴 값이 다르다. 하나라도 빠지면 주장에 그친다"
+      description="네 층에서 어떤 질문을 던지고 각각 무엇을 재야 할까?"
+      note="네 항목은 여기서 정리한 확인 기준이며 특정 제품의 점검 목록과는 구분해야 한다."
     >
       <div
         id={scenes.playbackId}
@@ -66,12 +66,12 @@ export default function GateViz() {
               );
             })}
             <text x={24} y={20} fontSize={9} fill={MUTED}>
-              구성도가 아니라 잰 값으로 판정합니다
+              구성도만으로는 알 수 없어 실측값으로 판단한다
             </text>
             <text x={24} y={192} fontSize={8} fontWeight={700} fill={step === 3 ? BAD : MUTED}>
               {step === 3
-                ? "마지막 줄은 인프라 점검이 아니라 배포 파이프라인 점검입니다."
-                : "네 줄을 모두 잰 뒤에야 옮기는 시간을 합산할 수 있습니다."}
+                ? "마지막 줄에서 확인할 대상은 인프라가 아니라 배포 파이프라인이다."
+                : "네 줄을 모두 재야 옮기는 데 걸린 시간을 더할 수 있다."}
             </text>
           </svg>
           <p className="mt-5 border-l border-primary/50 pl-4 text-sm leading-7 text-muted-foreground">{NOTES[step]}</p>

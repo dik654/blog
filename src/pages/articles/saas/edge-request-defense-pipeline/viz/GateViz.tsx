@@ -5,10 +5,10 @@ import VizFrame from "@/components/viz/VizFrame";
 /** 본문 대응: TradeoffGate.tsx — 경로별 강도, 관측, 우회 점검 */
 const SCENES = ["경로별 강도", "무엇을 볼 것인가", "우회 점검", "판정"] as const;
 const NOTES = [
-  "모든 경로에 같은 강도를 거는 순간 가장 민감한 경로가 기준이 되어 나머지가 과하게 막힙니다.",
-  "차단 수가 아니라 정상 사용자가 막힌 비율을 봐야 강도를 조절할 수 있습니다.",
-  "검사를 건너뛰는 길이 하나라도 남아 있으면 강도 논의는 의미가 없습니다.",
-  "세 항목이 모두 서면 강도를 올려도 되고, 하나라도 비면 먼저 그것을 채웁니다.",
+  "모든 경로에 같은 강도를 적용하면 가장 민감한 경로에 맞추느라 다른 곳에서 지나치게 많이 막는다.",
+  "정상 사용자가 얼마나 자주 막혔는지 비율을 봐야 한다. 차단 건수만으로는 강도를 조절하기 어렵다.",
+  "검사에서 빠지는 길이 하나라도 남으면 강도를 따질 의미가 없다.",
+  "세 항목을 모두 확인하면 강도를 높여도 된다. 빠진 항목이 있으면 그쪽부터 보완한다.",
 ] as const;
 
 const OK = "#10b981";
@@ -34,9 +34,9 @@ export default function GateViz() {
   return (
     <VizFrame
       eyebrow="판정"
-      title="강도를 올리기 전에 세 가지가 서 있어야 합니다"
-      description="경로 구분·관측 지표·우회 점검 순서로 확인합니다."
-      note="강도 구분은 예시이며 실제 값은 각 경로의 피해 비용에 따라 달라집니다."
+      title="강도를 높이기 전에 확인할 세 가지"
+      description="경로를 구분하고 지표를 관측한 뒤 우회 경로를 점검한다."
+      note="강도 구분은 예시다. 실제 값은 경로마다 피해가 얼마나 큰지에 달렸다."
     >
       <div
         id={scenes.playbackId}
@@ -54,7 +54,7 @@ export default function GateViz() {
             {step === 0 && (
               <g>
                 <text x={24} y={30} fontSize={9} fill={MUTED}>
-                  경로별로 잃을 것이 다르므로 강도도 달라야 합니다
+                  경로마다 잃을 게 다르니 강도도 달라야 한다
                 </text>
                 {ROUTES.map((r, i) => (
                   <g key={r.n}>
@@ -69,7 +69,7 @@ export default function GateViz() {
                   </g>
                 ))}
                 <text x={24} y={182} fontSize={8} fill={MUTED}>
-                  같은 강도를 전부에 걸면 정적 자산까지 결제 수준으로 막힙니다.
+                  모두 같은 강도로 막으면 정적 자산에도 결제 기준을 적용하게 된다.
                 </text>
               </g>
             )}
@@ -83,7 +83,7 @@ export default function GateViz() {
                   차단 건수 · 공격 그래프
                 </text>
                 <text x={124} y={102} textAnchor="middle" fontSize={8} fill={BAD}>
-                  올려도 내려도 늘 그럴듯합니다
+                  높여도 낮춰도 그럴듯해 보인다
                 </text>
                 <rect x={256} y={44} width={200} height={78} fill={OK} fillOpacity={0.1} stroke={OK} strokeWidth={1.25} />
                 <text x={356} y={66} textAnchor="middle" fontSize={9} fontWeight={700} fill={OK}>
@@ -93,10 +93,10 @@ export default function GateViz() {
                   정상 사용자가 막힌 비율
                 </text>
                 <text x={356} y={102} textAnchor="middle" fontSize={8} fill={OK}>
-                  강도를 올리면 즉시 움직입니다
+                  강도를 높이면 바로 반응한다
                 </text>
                 <text x={24} y={148} fontSize={8} fill={MUTED}>
-                  검증 통과율·결제 이탈률처럼 사람만 겪는 지표를 함께 둡니다.
+                  검증 통과율과 결제 이탈률처럼 사람이 겪는 불편을 보여 주는 지표도 함께 본다.
                 </text>
               </g>
             )}
@@ -136,7 +136,7 @@ export default function GateViz() {
                   </g>
                 ))}
                 <text x={24} y={180} fontSize={9} fontWeight={700} fill={MUTED}>
-                  하나라도 비면 강도를 올리는 대신 그 항목을 먼저 채웁니다.
+                  빠진 항목이 하나라도 있으면 강도를 높이기 전에 그 항목부터 보완한다.
                 </text>
               </g>
             )}

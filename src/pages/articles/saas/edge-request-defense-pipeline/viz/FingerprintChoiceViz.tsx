@@ -24,11 +24,11 @@ const WIDE: Rule = { name: "플래그 X", match: (p) => p.flag === "X" };
 const CHOSEN: Rule = { name: "짧음 · X", match: (p) => p.len === "짧음" && p.flag === "X" };
 
 const SCENES = [
-  { label: "표본 12개", summary: "공격 8 · 정상 4 (가정)", note: "분석기가 받은 표본입니다. 패킷마다 출발지 포트, 길이, 프로토콜 플래그 세 필드를 봅니다. 공격 패킷은 길이와 플래그가 같고 포트만 섞여 있습니다.", rule: null, shift: false },
-  { label: "좁은 지문", summary: "공격 6/8 · 정상 0", note: "세 필드를 모두 묶으면 정상은 하나도 안 건드리지만, 포트 b로 온 공격 2개를 놓칩니다.", rule: NARROW, shift: false },
-  { label: "공격자가 포트만 바꾸면", summary: "공격 0/8", note: "공격자가 포트 하나를 b로 바꾸면 좁은 지문에 걸리는 패킷이 사라집니다. 필드 하나로 빠져나가는 경우입니다.", rule: NARROW, shift: true },
-  { label: "넓은 지문", summary: "공격 8/8 · 정상 2 버림", note: "플래그 하나만 보면 공격은 다 잡지만, 같은 플래그를 쓰는 정상 패킷 2개까지 버립니다.", rule: WIDE, shift: false },
-  { label: "고른 지문", summary: "공격 8/8 · 정상 0", note: "길이와 플래그를 묶은 후보가 이 표본에서는 공격을 모두 거르고 정상을 건드리지 않습니다. 포트를 바꿔도 걸립니다. 후보 여러 개를 표본 분포에 대 보고 이런 조합을 고릅니다.", rule: CHOSEN, shift: false },
+  { label: "표본 12개", summary: "공격 8 · 정상 4 (가정)", note: "분석기가 받은 표본에서 패킷마다 출발지 포트와 길이, 프로토콜 플래그 세 필드를 살펴보자. 공격 패킷은 길이와 플래그가 같고 포트만 섞여 있다.", rule: null, shift: false },
+  { label: "좁은 지문", summary: "공격 6/8 · 정상 0", note: "세 필드가 모두 일치해야 버리면 정상은 하나도 막지 않지만 포트 b로 온 공격 2개를 놓친다.", rule: NARROW, shift: false },
+  { label: "달라진 표본", summary: "공격 0/8", note: "포트만 b로 달라진 표본에 좁은 지문을 적용하면 일치하는 패킷이 없다. 필드 하나의 차이로 모두 놓친 셈이다.", rule: NARROW, shift: true },
+  { label: "넓은 지문", summary: "공격 8/8 · 정상 2 버림", note: "플래그만 보면 공격을 모두 잡는 대신 같은 플래그를 쓰는 정상 패킷 2개까지 버린다.", rule: WIDE, shift: false },
+  { label: "고른 지문", summary: "공격 8/8 · 정상 0", note: "이 표본에서는 길이와 플래그를 묶으면 정상은 건드리지 않고 공격만 모두 거른다. 포트가 달라도 잡아낸다. 후보를 여럿 두고 표본 분포와 대조해 이런 조합을 고른다.", rule: CHOSEN, shift: false },
 ] as const satisfies readonly { label: string; summary: string; note: string; rule: Rule; shift: boolean }[];
 
 function Cell({ packet, hit }: { packet: Packet; hit: boolean | null }) {
@@ -53,8 +53,8 @@ export default function FingerprintChoiceViz() {
   return (
     <SceneShell
       eyebrow="지문 고르기"
-      title="좁은 지문은 빠져나가고 넓은 지문은 정상까지 버립니다"
-      description="칸 하나가 표본 패킷 하나이고, 아래 글자는 포트·길이·플래그입니다. 표본 수와 필드 값은 설명용 가정입니다. 초록 칸은 맞게 버린 공격, 빨간 칸은 잘못 버린 정상, 점선 칸은 놓친 공격입니다."
+      title="지문이 좁으면 놓치고 넓으면 정상까지 걸린다"
+      description="한 칸이 표본 패킷 하나다. 아래에 포트와 길이, 플래그를 적었다. 표본 수와 필드 값은 설명용 가정이다. 초록은 제대로 거른 공격, 빨강은 잘못 거른 정상, 점선은 놓친 공격이다."
       ariaLabel="필드 조합 지문 후보별로 공격과 정상 패킷이 버려지는 수 비교"
       scenes={SCENES}
       render={(active) => {

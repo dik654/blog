@@ -1,3 +1,4 @@
+import { SAAS_ARTICLE_FLOW } from "./saas-articles.ts";
 import { AI_ARTICLE_FLOW, type ArticleFlowEntry } from "./ai-articles.ts";
 import { CLOUD_ARTICLE_FLOW } from "./cloud-articles.ts";
 import { GPU_ARTICLE_FLOW } from "./gpu-articles.ts";
@@ -15,4 +16,5 @@ export const ARTICLE_FLOWS: Readonly<Record<string, Readonly<Record<string, Arti
   semiconductors: SEMICONDUCTORS_ARTICLE_FLOW,
   devices: DEVICES_ARTICLE_FLOW,
   embedded: EMBEDDED_ARTICLE_FLOW,
+  saas: SAAS_ARTICLE_FLOW,
 };
