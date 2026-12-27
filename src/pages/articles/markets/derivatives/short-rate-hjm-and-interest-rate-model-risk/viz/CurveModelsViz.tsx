@@ -2,8 +2,8 @@ import SceneShell from "./SceneShell";
 
 /**
  * 본문 대응: #picture — 한 점 방식: 오늘 3%가 오르내리면 1년·2년·10년 금리가 정한 함수대로 함께 움직임.
- * 곡선 방식: 현재 시각 t에서 만기 T마다 앞선 금리를 따로 움직임(만기별 흔들림·상관 필요).
- * 곡선 모양과 움직임 크기는 본문에 없어 세로 눈금을 두지 않은 설명용 그림입니다(가정). 3%만 본문 숫자입니다.
+ * 곡선 방식: 현재 시각 t에서 만기 T마다 선도금리를 따로 움직임(만기별 흔들림·상관 필요).
+ * 곡선 모양과 움직임 크기는 본문에 없어 세로 눈금을 두지 않은 설명용 그림이다(가정). 3%만 본문 숫자다.
  */
 const W = 360;
 const H = 176;
@@ -14,7 +14,7 @@ const BOTTOM = 142;
 const MATURITIES = [0, 1, 2, 5, 10] as const;
 const tx = (years: number) => LEFT + (years / 10) * (W - LEFT - RIGHT);
 
-/** 오늘 곡선의 세로 위치(px, 작을수록 높음). 모양은 가정입니다. */
+/** 오늘 곡선의 세로 위치(px, 작을수록 높음). 모양은 가정이다. */
 const TODAY: readonly number[] = [104, 88, 78, 62, 54];
 /** 한 점 방식: 짧은 끝이 오르면 정한 함수대로 함께, 만기가 길수록 덜 움직인다고 둔 가정. */
 const ONE_POINT_UP: readonly number[] = [-30, -22, -17, -10, -6];
@@ -22,9 +22,9 @@ const ONE_POINT_UP: readonly number[] = [-30, -22, -17, -10, -6];
 const CURVE_TWIST: readonly number[] = [-18, -14, -4, 10, 18];
 
 const SCENES = [
-  { label: "오늘 곡선", summary: "출발점은 같습니다", shift: null, handles: "none", note: "가로는 지급 만기, 세로는 금리입니다. 맨 왼쪽 점이 오늘의 가장 짧은 금리 3%입니다. 두 방식 모두 이 오늘 곡선에서 출발합니다. 곡선 모양은 설명용 가정입니다." },
-  { label: "한 점 방식", summary: "손잡이 1개 → 곡선 전체", shift: ONE_POINT_UP, handles: "one", note: "움직이는 상태는 오늘 3% 한 점뿐입니다. 이 점이 오르면 1년·2년·10년 금리가 모형이 정한 함수대로 함께 움직입니다. 관리할 숫자가 적어 계산과 설명이 쉽습니다." },
-  { label: "곡선 방식", summary: "만기마다 손잡이", shift: CURVE_TWIST, handles: "all", note: "만기 T마다 앞선 금리가 따로 움직이는 상태입니다. 짧은 쪽은 오르고 긴 쪽은 내리는 식의 기울기 변화도 그릴 수 있습니다(가정). 대신 만기별 흔들림과 상관 구조가 필요해 자료와 계산이 늘어납니다." },
+  { label: "오늘 곡선", summary: "출발점은 같다", shift: null, handles: "none", note: "가로는 지급 만기, 세로는 금리이다. 맨 왼쪽 점이 오늘의 가장 짧은 금리 3%이다. 두 방식 모두 이 오늘 곡선에서 출발한다. 곡선 모양은 설명용 가정이다." },
+  { label: "한 점 방식", summary: "손잡이 1개 → 곡선 전체", shift: ONE_POINT_UP, handles: "one", note: "움직이는 상태는 오늘 3% 한 점뿐이다. 이 점이 오르면 1년·2년·10년 금리가 모형이 정한 함수대로 함께 움직인다. 관리할 숫자가 적어 계산과 설명이 쉽다." },
+  { label: "곡선 방식", summary: "만기마다 손잡이", shift: CURVE_TWIST, handles: "all", note: "만기 T마다 선도금리가 따로 움직이는 상태이다. 짧은 쪽은 오르고 긴 쪽은 내리는 식의 기울기 변화도 그릴 수 있다(가정). 대신 만기별 흔들림과 상관 구조가 필요해 자료와 계산이 늘어난다." },
 ] as const;
 
 function path(points: readonly number[]) {
@@ -35,8 +35,8 @@ export default function CurveModelsViz() {
   return (
     <SceneShell
       eyebrow="한 점과 곡선"
-      title="손잡이 하나로 곡선을 끌지, 만기마다 따로 끌지"
-      description="회색 점선은 오늘 곡선, 파란 선은 움직인 뒤의 곡선, 동그란 손잡이는 모형이 직접 움직이는 상태입니다. 곡선 모양과 움직임 크기는 본문에 없어 세로 눈금 없이 그린 가정입니다."
+      title="단기금리만 움직일 때와 만기별 금리가 움직일 때"
+      description="회색 점선은 오늘 곡선, 파란 선은 움직인 뒤의 곡선, 동그란 손잡이는 모형이 직접 움직이는 상태이다. 곡선 모양과 움직임 크기는 본문에 없어 세로 눈금 없이 그린 가정이다."
       ariaLabel="단기금리 한 점 모형과 만기별로 움직이는 곡선 모형의 상태 수 비교"
       scenes={SCENES}
       render={(index) => {

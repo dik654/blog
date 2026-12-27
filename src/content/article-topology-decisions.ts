@@ -1929,9 +1929,9 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "business/shop-fitout-and-opening": {
     "action": "keep",
     "status": "reviewed",
-    "rationale": "점포 공사는 임대인의 사용 동의, 업종에 필요한 설비 확인, 범위가 적힌 견적·변경 승인, 공정 검수, 신고와 개업 준비가 이어지는 계약과 현금의 순서입니다.",
-    "reviewedAt": "2026-11-01",
-    "sharedGate": "3절의 가정 금액과 단위가 7절의 경로와 8·9절 원문 적용, 연습문제에서 일치하는지 확인합니다. 4천만 원 공사에 배기 800만 원이 추가되면 예산과 개업일이 함께 바뀝니다."
+    "rationale": "한 점포에서 배기 공사가 추가된 사례로 개업 비용과 일정이 바뀌는 과정을 살핀다. 계약할 때부터 개업 후와 퇴거 시점까지 비용을 누가 부담하는지도 함께 확인한다.",
+    "reviewedAt": "2026-12-28",
+    "sharedGate": "기본 공사비 4천만 원과 추가 800만 원의 합계가 세 차례 지급액 1천만 원, 2천만 원, 1천800만 원의 합계와 같은지 확인한다. 매출이 없는 30일의 임차료와 퇴거 때의 비용은 따로 본다."
   },
   "property/commercial-lease-and-rent": {
     "action": "keep",
@@ -1957,9 +1957,9 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "business/franchise-incentives": {
     "action": "keep",
     "status": "reviewed",
-    "rationale": "가맹본부의 브랜드·매뉴얼·공급망 수입과 가맹점의 매출·임금·월세·로열티를 별도로 그려야 양쪽의 인센티브와 위험 배분을 볼 수 있습니다.",
-    "reviewedAt": "2026-10-04",
-    "sharedGate": "3절의 가정 금액과 단위가 7절의 경로와 8·9절 원문 적용, 연습문제에서 일치하는지 확인합니다. 월매출 3천만 원의 로열티 5%는 본부 150만 원 수입이면서 점주 비용입니다."
+    "rationale": "한 점포가 매출을 올렸을 때 본부와 점주의 장부에 어떻게 나뉘어 기록되는지 따라간다. 수수료와 재료 구매 조건에 따라 두 주체가 어떤 선택을 할지 같은 매출로 비교한다.",
+    "reviewedAt": "2026-12-28",
+    "sharedGate": "월매출 3천만 원의 5%인 로열티 150만 원을 본부의 수입과 점주의 비용으로 각각 기록한다. 재료비와 수수료가 바뀌었을 때 어느 장부의 잔액이 달라지는지 그림과 연습문제에서 맞춰 본다."
   },
   "property/land-development-residual": {
     "action": "keep",
@@ -1971,9 +1971,9 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "business/supply-chain-bargaining": {
     "action": "keep",
     "status": "reviewed",
-    "rationale": "국제 공급망에서는 각 나라가 다른 단계를 맡아도 제품 규격·브랜드·고객 접점·교체 가능한 공급자를 통제하는 주체가 협상력을 얻으며, 한 나라의 수출액은 그 나라에 남는 부가가치와 다릅니다.",
-    "reviewedAt": "2026-10-04",
-    "sharedGate": "3절의 가정 금액과 단위가 7절의 경로와 8·9절 원문 적용, 연습문제에서 일치하는지 확인합니다. 최종소비100달러와 조립국출하60달러를 구분하고,60 안의 수입부품40을 빼 국내20달러를 계산합니다."
+    "rationale": "한 제품의 최종 가격이 부품, 조립, 물류와 판매에 어떻게 나뉘는지 따라간다. 주문 조건이 달라지면 규격과 판매처를 정하는 힘에 따라 각 단계가 부담할 비용도 바뀐다.",
+    "reviewedAt": "2026-12-28",
+    "sharedGate": "최종 가격 100달러와 조립국 수출액 60달러를 나눠 본다. 다른 투입이 없다는 가정에서 수입 부품 40달러를 뺀 국내 몫은 20달러다. 가상의 관세 6달러를 누구에게 넘기는지 경우별로 대조한다."
   },
   "markets/funds-etfs-and-etns": {
     "rationale": "순자산을 나눈 값과 거래소에서 사고판 값을 구분한다. 가격이 비슷해 보여도 투자자가 가진 권리와 지급을 책임지는 주체가 어떻게 다른지 비교한다.",
@@ -2105,9 +2105,9 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "business/shop-daily-operations": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-11-01",
-    "rationale": "주문 하나의 기록이 재고·급여·결제 정산에서 누락되는 지점을 찾는 하나의 운영 경로입니다. 개업 시설, 장기 투자회수, 양도·폐업은 기존 정본을 재사용합니다.",
-    "sharedGate": "동일한 하루20건×8천원, 재료25=판매20+폐기1+잔여4, 수수료3200원과입금156800원, 근무4시간을 본문·의사코드·문제에서 보존합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "하루 주문 20건을 결제 내역, 재고, 급여와 통장 기록에서 차례대로 확인한다. 같은 영업일의 기록을 함께 봐야 수량 차이와 지급일 차이가 생긴 원인을 구분할 수 있다.",
+    "sharedGate": "20건에 8천 원씩 받은 16만 원에서 수수료 3,200원을 뺀 입금액은 15만 6,800원이다. 재료 25개는 판매 20개, 폐기 1개, 잔여 4개로 맞춘다. 근무 4시간과 실제 정산 시점을 그림과 의사코드에서 대조한다."
   },
   "institutions/population-migration-and-care": {"action": "keep", "status": "reviewed", "reviewedAt": "2026-10-04", "rationale": "인구의 출입 장부, 연령 구성, 실제 취업과 돌봄시간을 구분해야 노동·소비·공공서비스의 변화를 읽을 수 있습니다.", "sharedGate": "(가정) 인구 100·출생 2·사망 1·전입 3·전출 2, 20/60/20의 연령 구성, 하루 8시간 중 돌봄 4시간의 숫자와 전제를 본문·그림·문제에서 함께 확인합니다."},
   "institutions/culture-norms-and-coordination": {"action": "keep", "status": "reviewed", "reviewedAt": "2026-10-04", "rationale": "문화의 설명은 국적별 성격 분류가 아니라 공유한 기대·관측·규칙·권리가 실제 협력을 만드는 경로를 확인하는 일입니다.", "sharedGate": "(가정) 가게 10곳×월 2만원, 공동청소비 16만원, 잔액 4만원의 숫자와 전제를 본문·그림·문제에서 함께 확인합니다."},
@@ -3553,86 +3553,86 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "markets/brownian-motion-ito-and-risk-neutral-pricing": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "연속시간 가격모형은 짧은 구간의 평균과 제곱근 크기 흔들림을 나누고, 이토 보정으로 굽은 지급의 제곱항을 살린 뒤 복제와 위험중립 장부로 무차익 가격을 만듭니다.",
-    "sharedGate": "20%×100÷√252≈1.26, 1.26²≈1.59, 100e^(5%/252)≈100.0198을 검산하고 실제 확률과 가격 가중치를 구분합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "주가가 하루 동안 변할 때 그 제곱의 변화도 함께 계산한다. 짧은 시간의 무작위 변동이 쌓이면 이차항이 남는 이유를 본 뒤 옵션 가격을 구하는 확률 가중치까지 연결한다.",
+    "sharedGate": "20%×100÷√252는 약 1.26이고 이를 제곱하면 약 1.59다. 100e^(5%/252)로 계산한 약 100.0198과 비교하고 실제 경로의 확률과 가격 계산에 쓰는 가중치를 구분한다."
   },
   "markets/monte-carlo-path-dependent-pricing-and-variance-reduction": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "경로의존 파생상품은 무작위 경로별 지급을 할인 평균하고, 대칭표본과 통제변수로 계산 잡음을 줄이되 통계오차·시간격자·모형·계약 구현 오류를 따로 검증합니다.",
-    "sharedGate": "(5+0+10+0)/4=3.75와 표준오차 약 2.39·1.25를 검산하고 계산오차와 모형오차를 구분합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "같은 네 경로의 지급액으로 평균을 구한 뒤 독립 표본을 어떻게 묶는지에 따라 표준오차가 달라지는 이유를 살핀다. 경로 수를 늘릴 때 줄어드는 오차와 모형에 남는 오차를 구분한다.",
+    "sharedGate": "지급액 5, 0, 10, 0의 평균은 3.75다. 네 표본을 독립으로 가정한 표준오차 약 2.39와 두 쌍의 평균 2.5, 5에서 구한 표준오차 1.25를 대조한다."
   },
   "markets/black-scholes-pde-finite-difference-and-numerical-error": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "블랙숄즈 방정식은 시간·기울기·굽음·금리를 무차익 관계로 묶고, 유한차분은 이를 격자 차이로 바꾸며 수렴·안정성·경계와 독립 가격 비교로 수치오차를 통제합니다.",
-    "sharedGate": "(10−0+0)/100=0.1과 0.5×0.2²×100²×0.1×0.01=0.2를 검산하고 수치수렴과 모형정확성을 구분합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "만기 때 받을 돈을 격자에 적고 한 시점씩 거슬러 오늘의 옵션 가치를 구한다. 같은 예로 방정식의 항과 격자 계산을 맞추고 만기와 경계에서 생길 수 있는 오차를 찾는다.",
+    "sharedGate": "주가 100에서 두 번의 차분으로 구한 (10−0+0)/100=0.1을 대입한다. 0.5×0.2²×100²×0.1×0.01=0.2를 확인하고 격자를 좁힐 때의 수렴과 모형이 현실에 맞는지를 구분한다."
   },
   "markets/local-stochastic-volatility-jumps-and-calibration": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "옵션 모형은 현재 위치별 흔들림, 흔들림 자체의 미래 경로와 드문 큰 이동을 서로 다른 부품으로 설명하고, 가격 적합도·매개변수 안정성·헤지 손익·스트레스를 따로 검증합니다.",
-    "sharedGate": "|30−20|+|20−20|+|24−20|=14%포인트와 10%/(20%/√252)≈7.9를 검산합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "하나의 옵션 가격표에 고정 변동성을 적용해 남는 오차를 먼저 센다. 주가와 시간에 따라 변동성이 달라지거나 가격이 한 번에 움직이는 모형이 그 오차의 어느 부분을 설명하는지 비교한다.",
+    "sharedGate": "30%와 20%, 24%에 모두 20%를 적용하면 절대 오차의 합은 14%포인트다. 10%를 하루 변동폭 20%÷√252로 나눈 약 7.9와 함께 확인하고 호가에 맞춘 결과와 미래 움직임을 구분한다."
   },
   "markets/short-rate-hjm-and-interest-rate-model-risk": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "금리 파생상품은 한 개의 짧은 금리 또는 만기별 선도곡선의 미래 움직임을 모형화하고, 무차익 평균 제약·시장 보정·후보 모형 가격과 헤지 차이로 모형위험을 관리합니다.",
-    "sharedGate": "0.5×(4%−3%)÷252≈0.2bp, 1%÷√252≈6.3bp, 1%×(1%×2)=2bp/년을 검산합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "같은 초기 금리곡선에서 하루 뒤 움직임을 계산한다. 단기금리 한 점의 변화와 만기별 선도금리의 변화를 나란히 두고 평균 변화율에 어떤 조건이 붙는지 비교한다.",
+    "sharedGate": "0.5×(4%−3%)÷252는 하루 약 0.2bp이고 1%÷√252는 약 6.3bp다. 한 요인 모형에서 계산한 1%×(1%×2)=연 2bp와 단위를 섞지 않는다."
   },
   "markets/hazard-rate-curve-recovery-and-credit-correlation": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "신용 가격은 만기별 생존과 부도 도착 세기, 회수 뒤 손실과 동시부도를 따로 계산하며 시장가격용 확률과 실제 부도 추정을 분리해 단일기업·포트폴리오 꼬리위험을 관리합니다.",
-    "sharedGate": "1.2%/(1−40%)=2%, 1−e^(−0.02)≈1.98%, 두 회사 기대손실 12와 동시부도 1%·10%를 검산합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "신용 스프레드로부터 한 회사가 부도나지 않을 확률을 추정한다. 두 회사로 범위를 넓혀 각각의 부도확률이 같더라도 두 곳이 동시에 부도날 가능성에 따라 손실 분포가 어떻게 바뀌는지 살핀다.",
+    "sharedGate": "1.2%÷(1−40%)=2%와 1−e^(−0.02)≈1.98%를 대조한다. 두 회사의 기대손실 12를 유지하면서 동시부도 확률이 1%인 경우와 10%인 경우의 손실 분포를 비교한다."
   },
   "markets/korea-singapore-retail-derivatives-entry-and-knowledge-tests": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "파생상품 계좌의 시장 진입 조건, 지식·경험 심사와 투자 권유의 적합성은 서로 다른 질문이며 국가와 상품에 맞춰 각각 확인해야 합니다.",
-    "sharedGate": "한국 1·3·1,000·10·2,000과 싱가포르 3년·6회의 대상·단위를 구분하고 거래 가능과 적합성을 분리합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "파생상품을 처음 주문할 사람이 대상 상품과 계좌 조건, 교육과 거래 경험을 확인하는 순서를 비교한다. 거래할 조건을 충족하더라도 그 상품이 자신에게 맞는지는 따로 판단한다.",
+    "sharedGate": "한국 사례의 교육 1시간, 모의거래 3시간, 예탁금 1천만 원과 다음 단계의 10거래일, 2천만 원을 구분한다. 싱가포르 사례의 최근 3년과 거래 6회가 적용되는 상품과 유효기간을 대조한다."
   },
   "markets/eu-uk-cfd-appropriateness-leverage-and-negative-balance": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "소매 CFD 보호는 거래 전 적정성, 기초자산별 레버리지, 계좌 강제청산과 음수 잔액 보호가 서로 다른 시점에 작동하는 구조입니다.",
-    "sharedGate": "100×30=3,000과 3,000×1%=30을 검산하고 50% 청산선과 음수 잔액 보호를 원금 보장으로 읽지 않습니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "현금 100으로 시작한 차액결제거래를 따라가며 상품에 접근할 조건, 시장가격이 바뀔 때의 손익, 증거금이 부족할 때의 절차를 확인한다. EU와 영국에서 같은 숫자를 어디에 적용하는지 비교한다.",
+    "sharedGate": "100×30=3,000과 3,000×1%=30을 대조한다. 50% 청산선 아래로 내려가는 시점과 주문이 체결되는 시점을 구분한다. 음수 잔액 보호가 있어도 맡긴 원금을 잃을 수 있음을 밝힌다."
   },
   "markets/japan-australia-retail-leverage-and-product-governance": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "레버리지 한도는 고객 유형과 기초자산에 붙여 읽어야 하며, 상품 조건 통제와 목표시장·유통 관리는 함께 확인해야 합니다.",
-    "sharedGate": "4%의 역수 25와 현금 100의 1% 손실 25·30·2를 검산하고 배수를 국가 전체의 안전 순위로 쓰지 않습니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "같은 현금과 가격 변화율을 놓고 상품마다 허용하는 노출 금액과 손실액이 어떻게 달라지는지 비교한다. 증거금과 거래 조건을 함께 봐야 일본과 호주의 사례를 해석할 수 있다.",
+    "sharedGate": "증거금률 4%의 역수는 25다. 현금 100에 25배, 30배와 2배를 적용하고 가격이 1% 불리하게 움직이면 손실은 각각 25, 30, 2다. 상품 조건을 국가 전체의 위험 순위로 해석하지 않는다."
   },
   "markets/us-derivatives-regulatory-map-and-customer-segregation": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "미국 파생상품에서는 상품 관할, 거래상대 영업행위와 고객 돈 보관을 각각 분류해야 실제 감독·파산·분쟁 경로를 찾을 수 있습니다.",
-    "sharedGate": "고객 현금 100에서 증거금 20과 잔액 80을 모두 분리 표시하고 등록·분리를 손실 보장으로 읽지 않습니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "파생상품의 종류와 거래 장소에서 출발해 누가 감독하고 고객이 맡긴 돈을 누가 보관하는지 따라간다. 같은 금액을 맡겨도 계약과 계좌에 따라 보호 절차가 달라진다.",
+    "sharedGate": "현금 100 중 증거금으로 보낸 20과 남은 80을 각각 표시한다. 등록과 고객자금 분리의 적용 범위, 청산기관의 확인서 예외를 확인한다. 이 절차로 거래 손실까지 보장받는다고 해석하지 않는다."
   },
   "markets/otc-clearing-reporting-and-bilateral-risk-mitigation": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "장외파생의 중앙청산, 거래보고와 비청산 위험 완화는 적용 범위와 기능이 다른 세 의무이며 계약별 상태표에서 함께 추적해야 합니다.",
-    "sharedGate": "60÷100=60%를 검산하고 청산 건수·보고 건수·비청산 담보 건수의 분모를 분리합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "한 목록에 담긴 장외거래 100건을 청산, 보고와 담보 관리의 관점에서 각각 센다. 거래 한 건이 여러 의무에 해당할 수 있으므로 같은 목록에서 항목별 적용 여부를 확인한다.",
+    "sharedGate": "100건 중 60건을 청산하면 청산 비율은 60%다. 보고 대상이 100건인 사례에서 청산 건수를 빼지 않았는지 보고, 비청산 거래 중 담보를 적용하는 범위도 별도로 확인한다."
   },
   "markets/cross-border-netting-enforceability-and-regulatory-recognition": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "종료 일괄상계의 위험 감소는 관련 관할의 도산법에서 집행될 때 성립하며, 관할별 법률의견과 감독 규칙의 상호인정을 별도로 관리해야 합니다.",
-    "sharedGate": "+12−7−2=3과 담보 4 뒤 0 대 8을 검산하고 규제 상호인정을 사법상 집행가능성으로 읽지 않습니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "한 상대방과 체결한 세 계약을 상계하고 담보를 반영하는 사례다. 상대방이 파산했을 때와 거래 장소가 달라졌을 때도 같은 순액을 인정받을 수 있는지 따진다.",
+    "sharedGate": "12−7−2=3을 기준으로 담보 4를 반영한다. 상계할 때 남은 노출 0과 상계하지 못할 때의 8을 비교한다. 감독기관의 상호인정과 개별 계약의 집행 가능성을 각각 확인한다."
   },
   "markets/bank-irrbb-alm-and-derivatives-hedging": {
     "action": "keep",
@@ -6005,12 +6005,12 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "philosophy-history/medieval-translation-reason-and-revelation": "bf8999a9cf3dab8b",
   "philosophy-history/modern-methods-pragmatism-analysis-and-phenomenology": "e2b3989523a058a4",
   "philosophy-history/song-ming-confucianism-pattern-heartmind-and-action": "600da462d2514729",
-  "markets/cross-border-netting-enforceability-and-regulatory-recognition": "f73e93853320e58b",
-  "markets/eu-uk-cfd-appropriateness-leverage-and-negative-balance": "3f8cf5822a419cbf",
-  "markets/japan-australia-retail-leverage-and-product-governance": "26f9f2bfef09edb1",
-  "markets/korea-singapore-retail-derivatives-entry-and-knowledge-tests": "cbb7244a666b9a0f",
-  "markets/otc-clearing-reporting-and-bilateral-risk-mitigation": "56a6a5b8b6d8b8fa",
-  "markets/us-derivatives-regulatory-map-and-customer-segregation": "022e2d9a526bfc87",
+  "markets/cross-border-netting-enforceability-and-regulatory-recognition": "fb32c05eb3d8c3f3",
+  "markets/eu-uk-cfd-appropriateness-leverage-and-negative-balance": "2fbe2879110e4255",
+  "markets/japan-australia-retail-leverage-and-product-governance": "522437deaa04e746",
+  "markets/korea-singapore-retail-derivatives-entry-and-knowledge-tests": "cb5c6649b124b663",
+  "markets/otc-clearing-reporting-and-bilateral-risk-mitigation": "e18426cdd508ee7d",
+  "markets/us-derivatives-regulatory-map-and-customer-segregation": "260de036493024c7",
   "ai/agent-extension-boundaries": "a231ee21c8664951",
   "ai/launch-overhead-and-cpu-gpu-synchronization": "f3e1e38970232fb7",
   "ai/inference-optimization-layers": "2839a6034c409441",
@@ -6154,11 +6154,11 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "infrastructure/electricity-grid-and-power": "5b9be939058fd58d",
   "infrastructure/climate-risk-and-exposure": "cb8e6bc9f01d73f0",
   "business/business-model-cashflow": "376315805a2ba3d0",
-  "business/franchise-incentives": "735c24b3a573ae61",
-  "business/shop-fitout-and-opening": "caffbb9ef27217e8",
+  "business/franchise-incentives": "53ea42903ba15aa6",
+  "business/shop-fitout-and-opening": "21a0df05c31201c0",
   "business/shop-site-selection": "9be75fd22c3c23e5",
   "business/shop-unit-economics": "3effe649835e32e6",
-  "business/supply-chain-bargaining": "05ed9ad18f943cbd",
+  "business/supply-chain-bargaining": "81c834049a2c2ea5",
   "institutions/healthcare-payment-systems": "d183056646d3796a",
   "institutions/how-to-read-a-country": "229cc31657351a1d",
   "institutions/insurance-risk-pooling": "1681897b484fcdbe",
@@ -6389,7 +6389,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
 "blockchain/robinhood-chain-blob-demand":"bda64fad7eeab2e1",
 "blockchain/robinhood-chain-settlement":"3bbe51a23b377919",
 "blockchain/rwa-composition":"6298784ea45f4384",
-"business/shop-daily-operations":"d13c016fa8dd605f",
+"business/shop-daily-operations":"bc22d20d023059bb",
   "blockchain/prysm": "2c648daaab905d77",
   "blockchain/usdc-circle": "edd9692c3509f979",
   "crypto/circom": "54e15e348fec0d6a",
@@ -6496,12 +6496,12 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
 "markets/yield-curve-bootstrapping-multicurve-and-key-rate-hedging":"35d509ddc7bcc02f",
 "markets/xva-funding-margin-and-wrong-way-risk":"654a63ecade0f2a7",
 "markets/market-risk-backtesting-pnl-attribution-and-model-governance":"e4e27ac633eb982a",
-"markets/black-scholes-pde-finite-difference-and-numerical-error":"c2e402fdf78041cf",
-"markets/brownian-motion-ito-and-risk-neutral-pricing":"ee17aeef63ea7ccd",
-"markets/hazard-rate-curve-recovery-and-credit-correlation":"d362e3ae6ac32c1a",
-"markets/local-stochastic-volatility-jumps-and-calibration":"1becd2b811cf380c",
-"markets/monte-carlo-path-dependent-pricing-and-variance-reduction":"bf39c3f31751224a",
-"markets/short-rate-hjm-and-interest-rate-model-risk":"964f699799291440",
+"markets/black-scholes-pde-finite-difference-and-numerical-error":"39f292b59f7ce800",
+"markets/brownian-motion-ito-and-risk-neutral-pricing":"79ee42e5c25e651b",
+"markets/hazard-rate-curve-recovery-and-credit-correlation":"f7a5e643df859abb",
+"markets/local-stochastic-volatility-jumps-and-calibration":"c49d60e78e9ccc57",
+"markets/monte-carlo-path-dependent-pricing-and-variance-reduction":"30833b8f08aaf002",
+"markets/short-rate-hjm-and-interest-rate-model-risk":"caf87ab3119743c1",
 "markets/bank-irrbb-alm-and-derivatives-hedging":"8d1c105df23b656d",
 "markets/hedge-accounting-designation-effectiveness-and-rebalancing":"df06bd587a361041",
 "markets/derivatives-tax-character-timing-and-jurisdiction":"c9a3d2a1e1be27bb",

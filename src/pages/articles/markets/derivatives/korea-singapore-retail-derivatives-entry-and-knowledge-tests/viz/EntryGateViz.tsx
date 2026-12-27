@@ -23,7 +23,7 @@ const SCENES: readonly (GateState & { label: string; summary: string; note: stri
   {
     label: "한국: 예탁금 700만 원",
     summary: "700만 < 1,000만 → 주문 전 멈춤",
-    note: "교육 1시간·모의거래 3시간을 끝냈어도 예탁금이 700만 원이면(설명용 사례) 1단계 기본예탁금 1,000만 원에 못 미쳐 주문 단계로 가지 못합니다.",
+    note: "교육 1시간·모의거래 3시간을 끝냈어도 예탁금이 700만 원이면(설명용 사례) 1단계 기본예탁금 1,000만 원에 못 미쳐 주문 단계로 가지 못한다.",
     kr: ["pass", "stop", "wait"],
     deposit: "사례 예탁금 700만 원",
     sgPath: false,
@@ -35,7 +35,7 @@ const SCENES: readonly (GateState & { label: string; summary: string; note: stri
   {
     label: "한국: 1단계 통과",
     summary: "선물(변동성지수선물 제외)·옵션 매수",
-    note: "1,000만 원을 채우면(가정) 변동성지수선물을 뺀 선물과 옵션 매수부터 열립니다. 곧바로 모든 옵션 매도를 할 수 있는 것은 아니어서 2단계는 아직입니다.",
+    note: "예탁금을 1,000만 원까지 채웠다고 하자(가정). 변동성지수선물을 제외한 선물을 거래하고 옵션을 매수할 수 있다. 옵션 매도에는 2단계 요건이 더 필요하다.",
     kr: ["pass", "pass", "wait"],
     deposit: "사례 예탁금 1,000만 원",
     sgPath: false,
@@ -47,7 +47,7 @@ const SCENES: readonly (GateState & { label: string; summary: string; note: stri
   {
     label: "한국: 2단계로 넓히기",
     summary: "10거래일 보유 + 2,000만 원",
-    note: "미결제약정은 아직 반대매매나 만기로 닫히지 않은 계약입니다. 이를 10거래일 이상 보유한 경험과 예탁금 2,000만 원(가정)이 있어야 전체 선물·옵션으로 넓어집니다.",
+    note: "미결제약정은 아직 반대매매나 만기 결제로 청산하지 않은 계약이다. 이를 10거래일 이상 보유한 경험과 예탁금 2,000만 원(가정)이 있어야 전체 선물·옵션으로 넓어진다.",
     kr: ["pass", "pass", "pass"],
     deposit: "사례 예탁금 2,000만 원",
     sgPath: false,
@@ -59,7 +59,7 @@ const SCENES: readonly (GateState & { label: string; summary: string; note: stri
   {
     label: "싱가포르: 여러 길 중 하나",
     summary: "거래 경험이면 최근 3년 6회",
-    note: "싱가포르 계좌 심사(CAR)는 예탁금이 아니라 지식·경험을 봅니다. 학력·전문자격·관련 경력·거래 경험·교육 평가 중 적용 가능한 하나면 되고, 거래 경험이면 최근 3년 상장 복잡상품 거래 6회가 기준입니다.",
+    note: "싱가포르 계좌 심사(CAR)는 지식과 경험을 확인한다. 학력·전문자격·관련 경력·거래 경험·교육 평가 중 적용 가능한 하나면 되고, 거래 경험이면 최근 3년 상장 복잡상품 거래 6회 이상이 기준이다.",
     kr: ["idle", "idle", "idle"],
     deposit: "사례 예탁금 2,000만 원",
     sgPath: true,
@@ -71,7 +71,7 @@ const SCENES: readonly (GateState & { label: string; summary: string; note: stri
   {
     label: "싱가포르: 확인하지 못하면",
     summary: "추가 안전장치를 두면 진행 가능",
-    note: "돈이 충분해도 지식·경험을 확인하지 못하면 금융회사가 적합성 조언·위험 설명 같은 추가 안전장치를 두어야 하고, 그러면 거래를 진행할 수 있습니다. ‘불합격이면 언제나 거래 금지’가 아닙니다.",
+    note: "돈이 충분해도 지식·경험을 확인하지 못한 채 거래를 계속하려면 금융회사가 적합성 조언·위험 설명 같은 추가 안전장치를 두어야 하고, 그러면 거래를 진행할 수 있다. ‘불합격이면 언제나 거래 금지’가 아니다.",
     kr: ["idle", "idle", "idle"],
     deposit: "사례 예탁금 2,000만 원",
     sgPath: false,
@@ -81,9 +81,9 @@ const SCENES: readonly (GateState & { label: string; summary: string; note: stri
     focus: "sg",
   },
   {
-    label: "두 문 모두 답하지 않는 질문",
+    label: "두 제도 밖의 질문",
     summary: "목적·재산에 맞는가 = 적합성",
-    note: "예탁금을 넣은 것도 지식 심사를 통과한 것도 이 상품이 그 사람의 목적·재산에 맞는다는 증명은 아닙니다. 판매자가 권유했다면 목적과 재산 상황에 맞는지를 별도로 살펴야 합니다.",
+    note: "예탁금을 넣은 것도 지식 심사를 통과한 것도 이 상품이 그 사람의 목적·재산에 맞는다는 증명은 아니다. 판매자가 권유했다면 목적과 재산 상황에 맞는지를 별도로 살펴야 한다.",
     kr: ["idle", "idle", "idle"],
     deposit: "사례 예탁금 2,000만 원",
     sgPath: false,
@@ -133,9 +133,9 @@ function Arrow() {
 export default function EntryGateViz() {
   return (
     <SceneShell
-      eyebrow="첫 주문 앞의 문"
-      title="같은 초보자의 주문이 두 나라에서 멈추는 지점"
-      description="한국거래소 안내의 신규 일반개인 단계와 싱가포르 상장 복잡상품의 계좌 심사를 함께 놓습니다. 두 나라 숫자를 한 합격표처럼 바꿔 쓰지 않습니다."
+      eyebrow="첫 주문 전 확인 사항"
+      title="첫 주문에 필요한 조건은 두 나라에서 어떻게 다를까?"
+      description="한국거래소의 신규 일반개인투자자 요건과 싱가포르의 상장 복잡상품 계좌 심사를 비교한다. 두 나라의 수치는 서로 다른 조건을 뜻한다."
       ariaLabel="한국의 교육·예탁금 단계와 싱가포르의 지식·경험 심사, 그리고 별도의 적합성 판단"
       scenes={SCENES}
       render={(active) => {
@@ -157,7 +157,7 @@ export default function EntryGateViz() {
                 <div className={`rounded-lg border px-3 py-2 ${s.focus === "sg" ? "border-blue-600/80" : "border-border/50"}`}>
                   <span className="block text-xs font-semibold leading-5">다음 중 하나로 지식·경험 확인</span>
                   <div className="mt-1 flex flex-wrap gap-1.5 text-xs leading-5">
-                    {["학력·전문자격", "관련 경력", "거래 경험: 최근 3년 6회", "교육 평가"].map((path) => {
+                    {["학력·전문자격", "관련 경력", "거래 경험은 최근 3년 6회 이상", "교육 평가"].map((path) => {
                       const lit = s.sgPath && path.startsWith("거래 경험");
                       return (
                         <span key={path} className={`rounded border px-1.5 ${lit ? "border-emerald-600 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400" : "border-border text-muted-foreground"}`}>
@@ -174,8 +174,8 @@ export default function EntryGateViz() {
               </section>
               <div className={`min-w-0 max-sm:col-start-1 max-sm:row-start-1 sm:col-span-2 ${s.focus !== "fit" ? "max-sm:invisible" : ""}`}>
                 <Step
-                  title="권유했다면 따로: 적합성 판단"
-                  sub="상품 위험이 고객의 목적·재산 상황에 맞는가 — 위의 어느 문으로도 대신하지 못함"
+                  title="권유할 때 따로 보는 적합성"
+                  sub="상품 위험이 고객의 목적과 재산 상황에 맞는지도 따로 확인"
                   status={s.fit}
                   badgeText={s.fit === "open" ? "별도" : undefined}
                   dim={s.focus !== "fit"}

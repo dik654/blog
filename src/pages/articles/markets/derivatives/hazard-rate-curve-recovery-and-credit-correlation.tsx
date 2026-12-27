@@ -1,3 +1,5 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { HAZ_OVERVI, HAZ_CASE, HAZ_NAMES, HAZ_MECHAN, HAZ_SOURCE, HAZ_COMPAR } from "./hazard-rate-curve-recovery-and-credit-correlation/viz/sectionHeads.shorts";
 import DerivativeDeepArticle from "./DerivativeDeepArticle";
 import { creditIntensityData } from "./derivative-advanced-model-data";
 import BootstrapViz from "./hazard-rate-curve-recovery-and-credit-correlation/viz/BootstrapViz";
@@ -10,10 +12,16 @@ export default function CreditIntensityArticle() {
     <DerivativeDeepArticle
       data={creditIntensityData}
       vizBefore={{
+        "overview": { 0: <ShortExplainer spec={HAZ_OVERVI} /> },
         "black-box": { 0: <PremiumTimelineViz /> },
-        picture: { 1: <JointDefaultGridViz /> },
-        need: { 0: <BootstrapViz /> },
-        limits: { 0: <RecoveryTradeoffViz /> },
+        "case": { 0: <ShortExplainer spec={HAZ_CASE} /> },
+        "picture": { 0: <JointDefaultGridViz /> },
+        "need": { 0: <BootstrapViz /> },
+        "names": { 0: <ShortExplainer spec={HAZ_NAMES} /> },
+        "mechanism": { 0: <ShortExplainer spec={HAZ_MECHAN} /> },
+        "source": { 0: <ShortExplainer spec={HAZ_SOURCE} /> },
+        "comparison": { 0: <ShortExplainer spec={HAZ_COMPAR} /> },
+        "limits": { 0: <RecoveryTradeoffViz /> },
       }}
     />
   );

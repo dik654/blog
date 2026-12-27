@@ -34954,7 +34954,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "점포 공사의 선후관계",
     definition:
-      "임대차 동의와 업종 적합성 확인 뒤에 실측·설계·견적·시공·검수·영업신고를 놓아 되돌림 비용을 줄이는 순서입니다.",
+      "임대차의 동의와 업종 적합성을 살핀 뒤 실측과 설계, 견적과 시공, 검수와 영업 신고 순으로 진행하면 되돌리는 비용을 줄일 수 있다.",
     canonicalHref: "/economics/business/shop-fitout-and-opening#mechanism",
   },
   "fitout-change-order": {
@@ -34963,7 +34963,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "추가 공사 승인",
     definition:
-      "공사 도중 발견한 변경의 범위·금액·기간을 서면으로 확정하고 누가 부담할지 정하는 통제입니다.",
+      "공사 중 바뀐 범위와 금액, 기간을 서면으로 정하고 누가 비용을 부담할지 합의한다.",
     canonicalHref: "/economics/business/shop-fitout-and-opening#mechanism",
   },
   "fitout-exit-liability": {
@@ -34972,7 +34972,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "인테리어의 종료 의무",
     definition:
-      "임대차·적용법과 필요한 임대인 동의, 인수 합의에 따라 시설을 남길지 제거할지와 비용 부담을 정하는 의무입니다. 설치비가 양도가격으로 보장되지는 않습니다.",
+      "임대차와 적용법, 필요한 임대인 동의와 인수 합의에 맞춰 남길 시설과 제거할 시설, 비용 부담을 정한다. 설치비가 양도가격으로 보장되지는 않는다.",
     canonicalHref: "/economics/business/shop-fitout-and-opening#limits",
   },
   "lease-right-and-deposit": {
@@ -35063,7 +35063,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "가맹본부와 점주의 분리 장부",
     definition:
-      "월매출을 본부 지급액과 점포 비용·잔액으로 나누어 양쪽 수입과 위험을 비교합니다. 로열티 계산 기준은 지급일과 별개이며 공급 수입도 원가를 차감한 이익과 다릅니다.",
+      "월매출을 본부에 내는 돈과 다른 점포 비용, 남는 돈으로 나누어 양쪽 수입과 위험을 비교한다. 로열티 계산 기준과 지급일은 별개다. 물건을 공급해 받은 돈도 원가를 빼야 이익을 알 수 있다.",
     canonicalHref: "/economics/business/franchise-incentives#mechanism",
   },
   "franchise-contract-controls": {
@@ -35072,7 +35072,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "가맹 계약의 통제권",
     definition:
-      "품질·상표 사용·가격·공급·영업 구역·갱신과 양도를 누가 결정하는지 계약으로 배분한 권한입니다.",
+      "품질과 상표 사용, 가격과 공급, 영업지역과 갱신, 양도를 누가 결정하는지 계약으로 정한 권한이다.",
     canonicalHref: "/economics/business/franchise-incentives#mechanism",
   },
   "franchise-average-sales-limit": {
@@ -35081,7 +35081,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "평균 매출의 한계",
     definition:
-      "평균 매출만으로 점주의 순이익이나 인수 후 수익성을 알 수 없다는 한계입니다. 기간·면적·표본과 실제 비용을 맞추고 무급 노동의 기회비용을 장부상 임금과 구별합니다.",
+      "평균 매출로는 점주의 순이익이나 인수 후 수익성을 알기 어렵다. 기간과 면적, 표본과 실제 비용을 맞추고 무급 노동의 기회비용을 장부상 임금과 구분한다.",
     canonicalHref: "/economics/business/franchise-incentives#limits",
   },
   "development-residual-land-value": {
@@ -35117,7 +35117,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "국제 가치사슬의 부가가치",
     definition:
-      "완제품의 총거래액에 여러 나라에서 이미 투입된 중간재가 포함되므로 국내에 새로 생긴 가치만 따로 계산해야 한다는 관점입니다.",
+      "완제품의 거래액에는 앞서 여러 나라에서 투입한 중간재의 가격이 들어 있다. 그래서 국내에서 새로 더한 가치는 따로 구한다.",
     canonicalHref: "/economics/business/supply-chain-bargaining#source",
   },
   "supply-chain-bargaining-node": {
@@ -35126,7 +35126,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "공급망의 협상력 지점",
     definition:
-      "제품 규격·고객 접근·희소 기술·대체 가능한 공급자를 결정하는 권한이 어느 단계에 있는지 찾는 방법입니다.",
+      "제품 규격을 정하고 고객을 만나는 쪽이 어디인지, 희소한 기술을 누가 쥐고 공급자를 누가 바꿀 수 있는지 단계마다 살핀다.",
     canonicalHref: "/economics/business/supply-chain-bargaining#mechanism",
   },
   "supply-chain-policy-transmission": {
@@ -35135,7 +35135,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "정책의 공급망 전달",
     definition:
-      "한 국가의 관세·수출통제·표준 등이 계약·재고·대체 공급 경로를 따라 다른 국가의 비용과 주문에 영향을 주는 과정입니다. 세관 납부 책임과 최종 경제적 부담은 구별합니다.",
+      "한 나라의 관세와 수출통제, 표준이 바뀌면 계약과 재고, 대체 공급자를 통해 다른 나라의 비용과 주문이 바뀐다. 세관 납부 책임과 최종 부담은 구별한다.",
     canonicalHref: "/economics/business/supply-chain-bargaining#comparison",
   },
   "fund-share-vs-note": {
@@ -35348,7 +35348,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "점포의 재고실사",
     definition:
-      "시작10+입고15−판매20−폐기1=잔여4로 실제4개와 맞춥니다. 수량 대조만으로 식품의 안전과 사용 가능 가치를 보장할 수 없습니다.",
+      "시작 10 + 입고 15 − 판매 20 − 폐기 1 = 잔여 4를 실제 4개와 대조한다. 수량만 맞춰서는 식품이 안전하고 쓸 가치가 남았는지 알 수 없다.",
     canonicalHref: "/economics/business/shop-daily-operations#mechanism",
   },
   "shop-payout-reconciliation": {
@@ -35357,7 +35357,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "점포의 매출 정산 대조",
     definition:
-      "고객결제16만−수수료3천200=입금15만6천800원을 같은 주문과 지급일로 맞춥니다. 결제방식별 할인·환불·보류·조정과 지급기한은 계약마다 다릅니다.",
+      "고객 결제 16만 원 − 수수료 3천200원 = 입금 15만6천800원을 같은 주문과 지급일에 맞춰 본다. 결제방식별 할인과 환불, 보류와 조정, 지급기한은 계약마다 다르다.",
     canonicalHref: "/economics/business/shop-daily-operations#mechanism",
   },
   "shop-payroll-reconciliation": {
@@ -35366,7 +35366,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "점포의 근무·급여 대조",
     definition:
-      "실제 근로·별도 휴게 기록과 임금률·수당·적법한 공제를 연결해 명세서 및 실제 지급을 맞추는 작업입니다. 이미 확인한 실제 근로시간에서 휴게를 다시 차감하지 않습니다.",
+      "근로와 휴게를 따로 기록하고 임금률과 수당, 적법한 공제를 반영해 명세서와 지급액을 맞춘다. 실제로 일한 시간에서 휴게를 또 빼지 않는다.",
     canonicalHref: "/economics/business/shop-daily-operations#mechanism",
   },
   "population-stock-flow-account": {
@@ -38379,7 +38379,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "브라운 가격 과정",
     aliases: ["Brownian price process"],
     definition:
-      "짧은 구간의 평균 변화와 시간에 비례하는 분산으로 연속 가격 경로를 나타내는 확률과정입니다.",
+      "짧은 구간의 평균 변화와 시간에 비례하는 분산으로 연속 가격 경로를 나타내는 확률과정이다.",
     canonicalHref:
       "/finance/markets/brownian-motion-ito-and-risk-neutral-pricing#names",
   },
@@ -38390,7 +38390,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "이토 보정과 이차변동",
     aliases: ["Ito correction", "quadratic variation"],
     definition:
-      "브라운 경로의 변화 제곱이 시간 크기로 남아 굽은 함수의 두 번째 미분 항을 만드는 성질입니다.",
+      "브라운 경로의 변화 제곱이 시간 크기로 남아 굽은 함수의 두 번째 미분 항을 만드는 성질이다.",
     canonicalHref:
       "/finance/markets/brownian-motion-ito-and-risk-neutral-pricing#names",
   },
@@ -38401,7 +38401,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "파생상품 몬테카를로 평가",
     aliases: ["Monte Carlo derivative pricing"],
     definition:
-      "확률모형에서 여러 가격 경로를 만들고 계약 지급의 할인 평균으로 가격을 근사하는 방법입니다.",
+      "확률모형에서 여러 가격 경로를 만들고 계약 지급의 할인 평균으로 가격을 근사하는 방법이다.",
     canonicalHref:
       "/finance/markets/monte-carlo-path-dependent-pricing-and-variance-reduction#names",
   },
@@ -38412,7 +38412,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "대칭표본",
     aliases: ["antithetic variates"],
     definition:
-      "무작위 입력과 부호를 뒤집은 입력을 짝지어 방향 잡음을 줄이는 방법입니다.",
+      "무작위 입력과 부호를 뒤집은 입력을 짝지어 방향 잡음을 줄이는 방법이다.",
     canonicalHref:
       "/finance/markets/monte-carlo-path-dependent-pricing-and-variance-reduction#names",
   },
@@ -38423,7 +38423,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "통제변수 가격 보정",
     aliases: ["control variate pricing"],
     definition:
-      "기대값을 알고 목표 지급과 함께 움직이는 변수로 표본 평균의 오차를 줄이는 방법입니다.",
+      "기대값을 알고 목표 지급과 함께 움직이는 변수로 표본 평균의 오차를 줄이는 방법이다.",
     canonicalHref:
       "/finance/markets/monte-carlo-path-dependent-pricing-and-variance-reduction#names",
   },
@@ -38434,7 +38434,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "블랙숄즈 편미분방정식",
     aliases: ["Black-Scholes PDE"],
     definition:
-      "옵션의 시간 변화, 주가 기울기·굽음과 금리가 무차익 조건에서 만족해야 하는 연속 관계입니다.",
+      "옵션의 시간 변화, 주가 기울기·굽음과 금리가 무차익 조건에서 만족해야 하는 연속 관계다.",
     canonicalHref:
       "/finance/markets/black-scholes-pde-finite-difference-and-numerical-error#names",
   },
@@ -38445,7 +38445,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "옵션 유한차분 평가",
     aliases: ["finite difference option pricing"],
     definition:
-      "가격 방정식의 미분을 가까운 시간·상태 격자 값의 차이로 바꾸어 역진하는 수치 방법입니다.",
+      "가격 방정식의 미분을 가까운 시간·상태 격자 값의 차이로 바꾸어 역진하는 수치 방법이다.",
     canonicalHref:
       "/finance/markets/black-scholes-pde-finite-difference-and-numerical-error#names",
   },
@@ -38456,7 +38456,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "수치 계산 안정성",
     aliases: ["numerical scheme stability"],
     definition:
-      "작은 반올림과 입력 오차가 반복 계산에서 폭발하지 않고 통제되는 성질입니다.",
+      "작은 반올림과 입력 오차가 반복 계산에서 폭발하지 않고 통제되는 성질이다.",
     canonicalHref:
       "/finance/markets/black-scholes-pde-finite-difference-and-numerical-error#names",
   },
@@ -38467,7 +38467,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "지역변동성 모형",
     aliases: ["local volatility model"],
     definition:
-      "주가 위치와 시간마다 다른 흔들림을 정해 현재 옵션 표면을 설명하는 모형입니다.",
+      "주가 위치와 시간마다 다른 흔들림을 정해 현재 옵션 표면을 설명하는 모형이다.",
     canonicalHref:
       "/finance/markets/local-stochastic-volatility-jumps-and-calibration#names",
   },
@@ -38478,7 +38478,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "확률변동성 모형",
     aliases: ["stochastic volatility model"],
     definition:
-      "흔들림 자체를 별도 무작위 상태로 두어 시간에 따라 오르내리게 하는 모형입니다.",
+      "흔들림 자체를 별도 무작위 상태로 두어 시간에 따라 오르내리게 하는 모형이다.",
     canonicalHref:
       "/finance/markets/local-stochastic-volatility-jumps-and-calibration#names",
   },
@@ -38489,7 +38489,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "점프확산 모형",
     aliases: ["jump diffusion model"],
     definition:
-      "작은 연속 움직임에 드문 큰 이동의 도착과 크기를 더한 모형입니다.",
+      "작은 연속 움직임에 드문 큰 이동의 도착과 크기를 더한 모형이다.",
     canonicalHref:
       "/finance/markets/local-stochastic-volatility-jumps-and-calibration#names",
   },
@@ -38500,7 +38500,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "단기금리 모형",
     aliases: ["short-rate model"],
     definition:
-      "순간 금리 한 상태의 움직임을 정하고 그 값에서 모든 만기의 할인채 가격을 만드는 모형입니다.",
+      "순간 금리 한 상태의 움직임을 정하고 그 값에서 모든 만기의 할인채 가격을 만드는 모형이다.",
     canonicalHref:
       "/finance/markets/short-rate-hjm-and-interest-rate-model-risk#names",
   },
@@ -38511,7 +38511,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "HJM 선도금리 틀",
     aliases: ["HJM forward-rate framework"],
     definition:
-      "만기별 순간 선도금리 곡선을 직접 움직이고 무차익 평균을 흔들림 구조에 묶는 틀입니다.",
+      "만기별 순간 선도금리 곡선을 직접 움직이고 무차익 평균을 흔들림 구조에 묶는 틀이다.",
     canonicalHref:
       "/finance/markets/short-rate-hjm-and-interest-rate-model-risk#names",
   },
@@ -38522,7 +38522,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "금리 모형위험",
     aliases: ["interest-rate model risk"],
     definition:
-      "상태·분포·상관과 보정 상품 선택 때문에 금리 파생상품의 가격과 헤지가 달라지는 위험입니다.",
+      "상태·분포·상관과 보정 상품 선택 때문에 금리 파생상품의 가격과 헤지가 달라지는 위험이다.",
     canonicalHref:
       "/finance/markets/short-rate-hjm-and-interest-rate-model-risk#names",
   },
@@ -38533,7 +38533,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "부도 위험강도곡선",
     aliases: ["default intensity curve", "hazard rate curve"],
     definition:
-      "생존 조건에서 다음 짧은 구간에 부도가 도착하는 세기를 만기별로 이은 값입니다.",
+      "회사가 지금까지 부도나지 않았을 때 바로 다음 순간의 부도 위험강도를 시간에 따라 이은 곡선이다.",
     canonicalHref:
       "/finance/markets/hazard-rate-curve-recovery-and-credit-correlation#names",
   },
@@ -38544,7 +38544,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "부도상관",
     aliases: ["default correlation"],
     definition:
-      "여러 회사의 부도 사건이 같은 기간에 함께 나타나는 정도를 설명하는 입력입니다.",
+      "여러 회사의 부도 사건이 같은 기간에 함께 나타나는 정도를 설명하는 입력이다.",
     canonicalHref:
       "/finance/markets/hazard-rate-curve-recovery-and-credit-correlation#names",
   },
@@ -38555,7 +38555,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "파생상품 시장 진입 문",
     aliases: ["retail derivatives entry gate"],
     definition:
-      "교육·모의거래·예탁금·경험처럼 소매 고객이 주문 전에 충족해야 하는 시장별 조건입니다.",
+      "교육·모의거래·예탁금·경험처럼 소매 고객이 주문 전에 충족해야 하는 시장별 조건이다.",
     canonicalHref:
       "/finance/markets/korea-singapore-retail-derivatives-entry-and-knowledge-tests#names",
   },
@@ -38566,7 +38566,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "파생상품 지식·경험 심사",
     aliases: ["derivatives knowledge and experience assessment"],
     definition:
-      "복잡한 상품을 이해할 학습·자격·경력·거래 경험이 있는지 확인하는 절차입니다.",
+      "복잡한 상품을 이해할 학습·자격·경력·거래 경험이 있는지 확인하는 절차이다.",
     canonicalHref:
       "/finance/markets/korea-singapore-retail-derivatives-entry-and-knowledge-tests#names",
   },
@@ -38577,7 +38577,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "파생상품 적정성 심사",
     aliases: ["derivatives appropriateness assessment"],
     definition:
-      "비권유 거래에서 고객의 지식과 경험이 복잡한 파생상품을 이해하기에 충분한지 보는 절차입니다.",
+      "비권유 거래에서 고객의 지식과 경험이 복잡한 파생상품을 이해하기에 충분한지 보는 절차이다.",
     canonicalHref:
       "/finance/markets/eu-uk-cfd-appropriateness-leverage-and-negative-balance#names",
   },
@@ -38588,7 +38588,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "CFD 상품 개입",
     aliases: ["CFD product intervention"],
     definition:
-      "소매 피해를 줄이기 위해 레버리지·강제청산·경고·판매 유인을 시장 전체에서 제한하는 조치입니다.",
+      "소매 피해를 줄이기 위해 레버리지·강제청산·경고·판매 유인을 시장 전체에서 제한하는 조치이다.",
     canonicalHref:
       "/finance/markets/eu-uk-cfd-appropriateness-leverage-and-negative-balance#names",
   },
@@ -38599,7 +38599,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "마이너스 잔액 보호",
     aliases: ["negative balance protection"],
     definition:
-      "적용 대상 소매 CFD 계좌의 손실이 계좌에 넣은 전체 자금을 넘어 빚으로 남는 결과를 제한하는 장치입니다.",
+      "적용 대상 소매 CFD 계좌의 손실이 계좌에 넣은 전체 자금을 넘어 빚으로 남는 결과를 제한하는 장치이다.",
     canonicalHref:
       "/finance/markets/eu-uk-cfd-appropriateness-leverage-and-negative-balance#names",
   },
@@ -38610,7 +38610,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "소매 파생상품 레버리지 한도",
     aliases: ["retail derivatives leverage cap"],
     definition:
-      "소매 고객이 낸 증거금에 비해 잡을 수 있는 파생상품 명목 노출의 최대 비율입니다.",
+      "소매 고객이 낸 증거금에 비해 잡을 수 있는 파생상품 명목 노출의 최대 비율이다.",
     canonicalHref:
       "/finance/markets/japan-australia-retail-leverage-and-product-governance#names",
   },
@@ -38621,7 +38621,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "목표시장 결정",
     aliases: ["target market determination"],
     definition:
-      "상품이 맞을 가능성이 있는 소비자 범위와 유통·검토 조건을 정해 공개하고 관리하는 절차입니다.",
+      "상품이 맞을 가능성이 있는 소비자 범위와 유통·검토 조건을 정해 공개하고 관리하는 절차이다.",
     canonicalHref:
       "/finance/markets/japan-australia-retail-leverage-and-product-governance#names",
   },
@@ -38632,7 +38632,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "미국 파생상품 관할 분할",
     aliases: ["US derivatives jurisdiction split"],
     definition:
-      "스왑은 CFTC, 증권기반스왑은 SEC가 맡고 혼합스왑은 함께 다루는 상품별 감독 구조입니다.",
+      "스왑은 CFTC, 증권기반스왑은 SEC가 맡고 혼합스왑은 함께 다루는 상품별 감독 구조다.",
     canonicalHref:
       "/finance/markets/us-derivatives-regulatory-map-and-customer-segregation#names",
   },
@@ -38643,7 +38643,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "FCM 고객자금 분리",
     aliases: ["FCM customer fund segregation"],
     definition:
-      "선물·옵션 고객이 맡긴 돈과 재산을 중개회사 자기 자산에서 떼어 고객을 위해 보유하는 장치입니다.",
+      "선물·옵션 고객이 맡긴 돈과 재산을 중개회사 자기 자산에서 떼어 고객을 위해 보유하는 장치이다.",
     canonicalHref:
       "/finance/markets/us-derivatives-regulatory-map-and-customer-segregation#names",
   },
@@ -38654,7 +38654,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "파생상품 거래보고",
     aliases: ["derivatives trade reporting"],
     definition:
-      "파생계약의 체결·변경·종료 정보를 정해진 거래정보저장소에 제출하는 의무입니다.",
+      "파생계약의 체결·변경·종료 정보를 정해진 거래정보저장소에 제출하는 의무이다.",
     canonicalHref:
       "/finance/markets/otc-clearing-reporting-and-bilateral-risk-mitigation#names",
   },
@@ -38665,7 +38665,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "비청산 파생상품 위험 완화",
     aliases: ["uncleared derivatives risk mitigation"],
     definition:
-      "중앙청산 밖 계약의 확인·평가·분쟁 처리와 증거금을 관리하는 절차입니다.",
+      "중앙청산 밖 계약의 확인·평가·분쟁 처리와 증거금을 관리하는 절차이다.",
     canonicalHref:
       "/finance/markets/otc-clearing-reporting-and-bilateral-risk-mitigation#names",
   },
@@ -38676,7 +38676,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "상계 법적 집행가능성",
     aliases: ["netting legal enforceability"],
     definition:
-      "부도·파산 뒤에도 여러 거래를 종료하고 한 순채무로 만드는 권리가 관련 법에서 인정되는 성질입니다.",
+      "부도·파산 뒤에도 여러 거래를 종료하고 한 순채무로 만드는 권리가 관련 법에서 인정되는 성질이다.",
     canonicalHref:
       "/finance/markets/cross-border-netting-enforceability-and-regulatory-recognition#names",
   },
@@ -38687,7 +38687,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "관할별 상계 법률의견",
     aliases: ["jurisdictional netting opinion"],
     definition:
-      "특정 당사자·문서·준거법·도산 절차에서 종료 일괄상계의 효력과 예외를 분석한 의견입니다.",
+      "특정 당사자·문서·준거법·도산 절차에서 종료 일괄상계의 효력과 예외를 분석한 의견이다.",
     canonicalHref:
       "/finance/markets/cross-border-netting-enforceability-and-regulatory-recognition#names",
   },
@@ -38698,7 +38698,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "국경 간 규제 상호인정",
     aliases: ["cross-border regulatory recognition"],
     definition:
-      "본국과 현지국이 충분히 비슷한 감독 결과를 인정해 중복 준수를 줄이는 장치입니다.",
+      "본국과 현지국이 충분히 비슷한 감독 결과를 인정해 중복 준수를 줄이는 장치이다.",
     canonicalHref:
       "/finance/markets/cross-border-netting-enforceability-and-regulatory-recognition#names",
   },
@@ -92071,14 +92071,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "fitout-change-order",
     relation: "produces",
     reason:
-      "점포 공사의 선후관계의 결과를 확인해야 추가 공사 승인이 어디서 생기는지 같은 사례로 추적할 수 있습니다.",
+      "점포에서 어떤 일을 먼저 마쳐야 하는지 따져 보면 추가 작업을 어느 시점에 승인할지 알 수 있다.",
     from: "fitout-dependency-order",
   },
   {
     to: "fitout-exit-liability",
     relation: "produces",
     reason:
-      "추가 공사 승인의 결과를 확인해야 인테리어의 종료 의무가 어디서 생기는지 같은 사례로 추적할 수 있습니다.",
+      "추가 공사를 승인할 때 새로 설치하는 시설을 퇴거 때 남길지, 누가 비용을 내고 철거할지도 정한다.",
     from: "fitout-change-order",
   },
   {
@@ -92155,14 +92155,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "franchise-contract-controls",
     relation: "produces",
     reason:
-      "가맹본부와 점주의 분리 장부의 결과를 확인해야 가맹 계약의 통제권이 어디서 생기는지 같은 사례로 추적할 수 있습니다.",
+      "본부와 점주의 장부를 따로 보면 가격과 공급자를 누가 정하는지 같은 계약에서 찾아볼 수 있다.",
     from: "franchise-split-ledger",
   },
   {
     to: "franchise-average-sales-limit",
     relation: "produces",
     reason:
-      "가맹 계약의 통제권의 결과를 확인해야 평균 매출의 한계가 어디서 생기는지 같은 사례로 추적할 수 있습니다.",
+      "본부가 정한 재료와 영업지역에 따라 점포의 비용과 매출이 달라져 평균 매출만으로 수익을 판단하기 어렵다.",
     from: "franchise-contract-controls",
   },
   {
@@ -92197,14 +92197,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "supply-chain-bargaining-node",
     relation: "produces",
     reason:
-      "국제 가치사슬의 부가가치의 결과를 확인해야 공급망의 협상력 지점이 어디서 생기는지 같은 사례로 추적할 수 있습니다.",
+      "단계별로 더한 가치를 나눠 보면 같은 물건이라도 어느 회사가 가격을 정할 때 유리한지 따져 볼 수 있다.",
     from: "global-value-added-chain",
   },
   {
     to: "supply-chain-policy-transmission",
     relation: "produces",
     reason:
-      "공급망의 협상력 지점의 결과를 확인해야 정책의 공급망 전달이 어디서 생기는지 같은 사례로 추적할 수 있습니다.",
+      "같은 제품에서 누가 공급자와 가격을 정하는지 알아야 정책이 달라졌을 때 어떤 계약 조건을 거쳐 영향이 퍼지는지 추적할 수 있다.",
     from: "supply-chain-bargaining-node",
   },
   {"to": "fund-share-vs-note", "relation": "extends", "reason": "주주가 앞 순위에 돈을 지급한 뒤 남는 몫을 받는다는 점을 펀드 지분이나 발행자의 채무를 가진 투자자의 권리와 비교한다.", "from": "residual-claim"},
@@ -92283,7 +92283,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "shop-payout-reconciliation",
     relation: "evaluates",
     reason:
-      "재고 출고와 판매 주문을 맞추어 입금 대상 주문의 누락을 확인합니다.",
+      "재고에서 내보낸 수량과 판매 기록을 대조해 정산할 주문이 빠지지 않았는지 찾는다.",
   },
   {
     from: "shop-payroll-reconciliation",
@@ -94102,7 +94102,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "ito-quadratic-variation",
     relation: "extends",
     reason:
-      "brownian-price-process에서 ito-quadratic-variation로 계산과 위험 판단을 확장합니다.",
+      "브라운 운동에서 짧은 구간의 변화량을 제곱해 더하면 이차변동이 남는다. 이 값으로 이토 보정항을 구한다.",
   },
   {
     from: "barrier-path-dependence",
@@ -94116,14 +94116,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "antithetic-variates",
     relation: "optimizes",
     reason:
-      "monte-carlo-derivative-pricing에서 antithetic-variates로 계산과 위험 판단을 확장합니다.",
+      "몬테카를로 평가에 대칭표본을 쓰면 두 경로의 지급이 반대로 움직일 때 표본오차를 줄일 수 있다.",
   },
   {
     from: "monte-carlo-derivative-pricing",
     to: "control-variate-pricing",
     relation: "optimizes",
     reason:
-      "monte-carlo-derivative-pricing에서 control-variate-pricing로 계산과 위험 판단을 확장합니다.",
+      "몬테카를로 평가에서 함께 계산한 통제변수의 평균을 알려진 기댓값과 비교해 가격을 보정한다.",
   },
   {
     from: "option-delta-gamma",
@@ -94137,14 +94137,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "finite-difference-option-pricing",
     relation: "extends",
     reason:
-      "black-scholes-pde에서 finite-difference-option-pricing로 계산과 위험 판단을 확장합니다.",
+      "블랙숄즈 방정식의 미분을 유한차분으로 바꿔 격자에서 옵션 가격을 구한다.",
   },
   {
     from: "finite-difference-option-pricing",
     to: "numerical-scheme-stability",
     relation: "constrains",
     reason:
-      "finite-difference-option-pricing에서 numerical-scheme-stability로 계산과 위험 판단을 확장합니다.",
+      "유한차분으로 옵션 가격을 반복해서 계산할 때는 격자 간격에 따른 안정 조건을 확인한다.",
   },
   {
     from: "implied-volatility-surface",
@@ -94158,14 +94158,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "stochastic-volatility-model",
     relation: "contrasts",
     reason:
-      "local-volatility-model에서 stochastic-volatility-model로 계산과 위험 판단을 확장합니다.",
+      "지역변동성은 주가와 시점으로 정해진다. 확률변동성 모형에서는 변동성 자체에 별도의 무작위 변화가 있다.",
   },
   {
     from: "stochastic-volatility-model",
     to: "jump-diffusion-model",
     relation: "contrasts",
     reason:
-      "stochastic-volatility-model에서 jump-diffusion-model로 계산과 위험 판단을 확장합니다.",
+      "변동성이 커지는 것만으로 설명하기 어려운 불연속적인 가격 이동을 점프확산 모형으로 살핀다.",
   },
   {
     from: "discount-factor-bootstrapping",
@@ -94179,14 +94179,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "hjm-forward-rate-framework",
     relation: "contrasts",
     reason:
-      "short-rate-model에서 hjm-forward-rate-framework로 계산과 위험 판단을 확장합니다.",
+      "단기금리 한 점으로 여러 만기의 채권 가격을 구하는 방법과 HJM으로 선도금리 곡선을 움직이는 방법을 비교한다.",
   },
   {
     from: "hjm-forward-rate-framework",
     to: "interest-rate-model-risk",
     relation: "constrains",
     reason:
-      "hjm-forward-rate-framework에서 interest-rate-model-risk로 계산과 위험 판단을 확장합니다.",
+      "선도금리의 변동성과 상관 구조를 달리했을 때 스왑션 가격과 헤지 손익이 달라지는 모형위험을 살핀다.",
   },
   {
     from: "credit-recovery-rate",
@@ -94207,7 +94207,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "default-correlation",
     relation: "extends",
     reason:
-      "default-intensity-curve에서 default-correlation로 계산과 위험 판단을 확장합니다.",
+      "회사별 부도 위험강도로 개별 손실을 구한 뒤 두 회사가 함께 부도날 가능성을 따진다.",
   },
   {
     from: "derivatives-suitability",
@@ -94221,7 +94221,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "derivatives-knowledge-assessment",
     relation: "extends",
     reason:
-      "retail-derivatives-entry-gate에서 derivatives-knowledge-assessment로 실제 국가·계약 판단을 확장합니다.",
+      "처음 주문할 자격을 확인한 뒤 복잡한 상품을 이해할 지식과 경험을 어떻게 심사하는지 살핀다.",
   },
   {
     from: "derivatives-suitability",
@@ -94235,14 +94235,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cfd-product-intervention",
     relation: "extends",
     reason:
-      "derivatives-appropriateness-assessment에서 cfd-product-intervention로 실제 국가·계약 판단을 확장합니다.",
+      "고객의 지식과 경험을 평가한 뒤에도 소매 CFD를 판매할 때 지켜야 할 상품 규칙이 남는다.",
   },
   {
     from: "cfd-product-intervention",
     to: "negative-balance-protection",
     relation: "extends",
     reason:
-      "cfd-product-intervention에서 negative-balance-protection로 실제 국가·계약 판단을 확장합니다.",
+      "소매 CFD의 레버리지와 강제 청산 기준을 적용한 뒤에도 잔액이 음수가 되면 손실을 얼마나 부담하는지 확인한다.",
   },
   {
     from: "initial-variation-margin",
@@ -94256,7 +94256,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "target-market-determination",
     relation: "extends",
     reason:
-      "retail-derivatives-leverage-cap에서 target-market-determination로 실제 국가·계약 판단을 확장합니다.",
+      "소매 고객의 레버리지 한도를 구한 뒤 그런 위험을 감수할 상품을 어느 고객층에 판매할지 살핀다.",
   },
   {
     from: "derivatives-suitability",
@@ -94270,7 +94270,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "fcm-customer-fund-segregation",
     relation: "extends",
     reason:
-      "us-derivatives-jurisdiction-split에서 fcm-customer-fund-segregation로 실제 국가·계약 판단을 확장합니다.",
+      "미국에서 선물 거래를 관할하는 기관을 확인하고 선물중개회사가 고객자금을 분리하는 방식을 살핀다.",
   },
   {
     from: "central-counterparty-clearing",
@@ -94284,7 +94284,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "uncleared-derivatives-risk-mitigation",
     relation: "extends",
     reason:
-      "derivatives-trade-reporting에서 uncleared-derivatives-risk-mitigation로 실제 국가·계약 판단을 확장합니다.",
+      "거래보고 대상 중 중앙청산을 하지 않는 계약에는 어떤 위험 완화 절차가 필요한지 확인한다.",
   },
   {
     from: "close-out-netting",
@@ -94298,14 +94298,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "jurisdictional-netting-opinion",
     relation: "extends",
     reason:
-      "netting-legal-enforceability에서 jurisdictional-netting-opinion로 실제 국가·계약 판단을 확장합니다.",
+      "상계를 집행할 수 있는지 확인하려면 당사자와 준거법, 도산 절차에 맞는 법률의견을 살핀다.",
   },
   {
     from: "jurisdictional-netting-opinion",
     to: "cross-border-regulatory-recognition",
     relation: "extends",
     reason:
-      "jurisdictional-netting-opinion에서 cross-border-regulatory-recognition로 실제 국가·계약 판단을 확장합니다.",
+      "국가별 상계 효력에 관한 법률의견과 감독기관이 서로의 규칙을 인정하는 결정을 구분한다.",
   },
   {
     from: "swap-cashflow-exchange",
@@ -94431,7 +94431,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "uncleared-initial-margin-pfe",
     relation: "extends",
     reason:
-      "uncleared-derivatives-risk-mitigation의 판단을 uncleared-initial-margin-pfe의 수치·계약·운영 조건으로 확장합니다.",
+      "거래 상대가 부도났을 때 남을 수 있는 미래 노출을 바탕으로 비청산 계약의 개시증거금을 살핀다.",
   },
   {
     from: "uncleared-initial-margin-pfe",
@@ -94452,7 +94452,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "derivatives-trade-confirmation",
     relation: "extends",
     reason:
-      "uncleared-derivatives-risk-mitigation의 판단을 derivatives-trade-confirmation의 수치·계약·운영 조건으로 확장합니다.",
+      "중앙청산을 하지 않은 거래의 위험을 줄이려면 양 당사자가 계약 조건을 언제 어떻게 확인해야 하는지 살핀다.",
   },
   {
     from: "derivatives-trade-confirmation",
@@ -94494,7 +94494,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "derivatives-negative-target-market",
     relation: "extends",
     reason:
-      "target-market-determination의 판단을 derivatives-negative-target-market의 수치·계약·운영 조건으로 확장합니다.",
+      "상품의 목표시장을 정한 뒤 어떤 소비자에게는 판매하지 않아야 할지도 따진다.",
   },
   {
     from: "derivatives-negative-target-market",
@@ -94508,7 +94508,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "multi-asset-correlation-risk",
     relation: "extends",
     reason:
-      "monte-carlo-derivative-pricing의 판단을 multi-asset-correlation-risk의 수치·계약·운영 조건으로 확장합니다.",
+      "여러 자산에 걸친 옵션을 몬테카를로로 평가할 때는 자산 사이의 상관관계가 함께 움직이는 경로에 어떤 영향을 주는지 살핀다.",
   },
   {
     from: "multi-asset-correlation-risk",
@@ -94529,7 +94529,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "canada-derivatives-party-protection",
     relation: "extends",
     reason:
-      "derivatives-appropriateness-assessment의 판단을 canada-derivatives-party-protection의 수치·계약·운영 조건으로 확장합니다.",
+      "파생상품 적정성 심사에 이어 캐나다에서 거래 상대방의 유형에 따라 어떤 보호를 받는지 살핀다.",
   },
   {
     from: "canada-derivatives-party-protection",
@@ -94949,7 +94949,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "credit-index-tranche-loss-allocation",
     relation: "extends",
     reason:
-      "부도상관의 기존 구분을 신용지수 트랜치 손실 배분의 수치·계약·운영 판단으로 확장합니다.",
+      "여러 회사가 함께 부도날 가능성에 따라 신용지수의 손실이 어느 트랜치까지 미칠지 따진다.",
   },
   {
     from: "credit-index-tranche-loss-allocation",
@@ -95159,7 +95159,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "container-logistics-standardization",
     relation: "prerequisite",
     reason:
-      "국제 부가가치가 여러 단계에 생기려면 화물을 낮은 비용으로 잇는 표준 운송 기반을 먼저 이해해야 합니다.",
+      "여러 나라가 나누어 생산하려면 서로 다른 운송 수단으로 화물을 적은 비용에 옮길 수 있어야 한다. 이때 어떤 표준이 필요한지 먼저 살핀다.",
   },
   {
     from: "container-logistics-standardization",
