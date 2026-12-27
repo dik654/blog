@@ -21,25 +21,25 @@ const SCENES = [
     label: "창고 100자루",
     summary: "살펴본 자루 0",
     stage: "unknown" as Stage,
-    note: "아직 아무 자루도 열어 보지 않았습니다. 칸 하나가 곡물 한 자루입니다.",
+    note: "아직 아무 자루도 열어 보지 않았다. 칸 하나가 곡물 한 자루다.",
   },
   {
-    label: "먼저 10자루를 봅니다",
+    label: "먼저 10자루를 본다",
     summary: "10자루 중 2자루 젖음",
     stage: "sampled" as Stage,
-    note: "관리자가 10자루를 살펴 2자루에서 습기를 발견했습니다. 확인된 것은 이 10칸뿐입니다.",
+    note: "관리자가 10자루를 살펴 2자루에서 습기를 발견했다. 확인된 것은 이 10칸뿐이다.",
   },
   {
-    label: "그대로 20자루라고 적지 않습니다",
+    label: "그대로 20자루라고 적지 않는다",
     summary: "2/10 × 100 = 20 → 확정 못 함",
     stage: "extrapolate" as Stage,
-    note: "비율만 늘리면 20자루가 나오지만 확정할 수 없습니다. 이 그림처럼 표본이 한쪽에 몰렸을 수 있고, 습기가 퍼지는 경로도 확인해야 합니다. 그래서 관리자는 추가 조사와 환기 점검을 합니다.",
+    note: "비율만 늘리면 20자루가 나오지만 확정할 수는 없다. 이 그림처럼 표본이 한쪽에 몰렸을 수 있고 습기가 퍼지는 경로도 확인해야 하므로, 관리자는 추가 조사와 환기 점검을 한다.",
   },
   {
     label: "아는 2자루와 모르는 90자루",
     summary: "격리 2 · 마른 표본 8 · 검사 계획 90",
     stage: "act" as Stage,
-    note: "확인된 2자루를 그대로 배급해서는 안 된다는 판단은 이미 행동을 요구합니다. 2자루는 바로 격리하고, 나머지 90자루는 검사 계획을 세워 공개합니다. 2 + 8 + 90 = 100입니다.",
+    note: "확인된 2자루를 그대로 배급해서는 안 된다는 판단은 이미 행동을 요구한다. 2자루는 바로 격리하고, 나머지 90자루는 검사 계획을 세워 공개한다. 2 + 8 + 90 = 100이다.",
   },
 ] as const;
 
@@ -156,13 +156,13 @@ function Warehouse({ index }: { index: number }) {
                 정확히 20자루
               </span>
               <span className="block text-muted-foreground">
-                표본 10칸이 왼쪽 위 한쪽에 몰려 있습니다(가정).
+                표본 10칸이 왼쪽 위 한쪽에 몰려 있다(가정).
               </span>
             </p>
             <p className="rounded-lg border border-border px-3 py-2">
               <span className="font-semibold">남은 90칸은 아직 모름</span>
               <span className="block text-muted-foreground">
-                습기가 퍼지는 경로와 환기를 따로 확인합니다.
+                습기가 퍼지는 경로와 환기를 따로 확인한다.
               </span>
             </p>
           </div>
@@ -191,7 +191,7 @@ export default function SampleBagsViz() {
     <SceneShell
       eyebrow="표본과 책임"
       title="10자루에서 본 것과 100자루에 해야 할 일"
-      description="칸 하나가 곡물 한 자루입니다. 표본 10자루가 창고 왼쪽 위에 몰려 있고 그중 두 칸이 젖었다는 배치는 설명용 가정입니다."
+      description="칸 하나가 곡물 한 자루다. 표본 10자루가 창고 왼쪽 위에 몰려 있고 그중 두 칸이 젖었다는 배치는 설명용 가정이다."
       ariaLabel="창고 100자루 가운데 표본 10자루에서 2자루가 젖었을 때, 20자루로 확정하지 않고 2자루는 격리하며 90자루는 검사 계획을 세우는 네 장면"
       scenes={SCENES}
       render={(active) => <Warehouse index={active} />}

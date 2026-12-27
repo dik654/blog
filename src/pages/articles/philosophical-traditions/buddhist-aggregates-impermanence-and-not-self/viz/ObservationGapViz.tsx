@@ -7,9 +7,9 @@ import SceneShell from "./SceneShell";
  * 관찰하면 느낌은 있어도 반격이 명령은 아님. 한 번으로 습관이 사라지지 않음(수행 전통의 주장).
  */
 const SCENES = [
-  { label: "곧바로 굳히면", summary: "지각 ⇄ 반격 충동", note: "느낌을 곧바로 ‘나를 공격한 증거’로 굳히면 지각과 반격 충동이 서로를 강화합니다." },
-  { label: "관찰을 넣으면", summary: "느낌은 여전히 있음 · 명령은 아님", note: "위치·강도·변화를 관찰해도 맨 위의 느낌은 여전히 있습니다. 그러나 반드시 반격해야 하는 명령은 아닙니다." },
-  { label: "한 번으로는", summary: "습관이 다 없어지지는 않음", note: "반복된 주의와 윤리적 행동, 집중 훈련이 함께 필요하다는 것은 수행 전통의 주장입니다. 10초 예는 그 전체 길을 증명하지 않습니다." },
+  { label: "곧바로 굳히면", summary: "지각 ⇄ 반격 충동", note: "느낌을 곧바로 ‘나를 공격한 증거’로 굳히면 지각과 반격 충동이 서로를 강화한다." },
+  { label: "관찰을 넣으면", summary: "느낌은 여전히 있음 · 명령은 아님", note: "위치·강도·변화를 관찰해도 맨 위의 느낌은 여전히 있다. 그러나 반드시 반격해야 하는 명령은 아니다." },
+  { label: "한 번으로는", summary: "습관이 다 없어지지는 않음", note: "반복된 주의와 윤리적 행동, 집중 훈련이 함께 필요하다는 것은 수행 전통의 주장이며, 10초 예가 그 전체 길을 증명하지는 않는다." },
 ] as const;
 
 function Box({ children, on = true, dashed = false }: { children: ReactNode; on?: boolean; dashed?: boolean }) {
@@ -20,8 +20,8 @@ export default function ObservationGapViz() {
   return (
     <SceneShell
       eyebrow="느낌과 반응 사이"
-      title="관찰은 느낌을 지우지 않고 다음 칸을 바꿉니다"
-      description="맨 위 불쾌한 느낌은 모든 장면에 남아 있고, 비교하는 것은 그 아래 칸입니다."
+      title="느낌은 두고 다음 칸을 바꾸는 관찰"
+      description="맨 위의 불쾌한 느낌은 모든 장면에 남아 있으니, 견줄 것은 그 아래 칸이다."
       ariaLabel="불쾌한 느낌 다음에 굳히기와 관찰이 들어갈 때 달라지는 다음 과정"
       scenes={SCENES}
       render={(active) => (

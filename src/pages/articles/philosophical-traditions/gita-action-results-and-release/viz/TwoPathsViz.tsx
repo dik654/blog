@@ -5,9 +5,9 @@ import SceneShell from "./SceneShell";
  * 기대가 무너지면 행동 포기나 타인의 수단화로 가기 쉽다. 카르마 요가는 행위를 두고 붙잡는 연결만 내려놓는다.
  */
 const SCENES = [
-  { label: "바깥 경로", summary: "해야 할 일 → 행동 → 외부 결과", note: "관계와 삶의 단계 속에서 해야 한다고 여기는 일을 만나고, 행동하면 외부 결과가 생깁니다.", step: 0 },
-  { label: "마음의 경로", summary: "결과 → 기대 → 무너짐 → 두 갈래", note: "결과를 내 뜻대로 만들어 내 몫으로 가져야 한다는 기대도 생깁니다. 기대가 무너지면 행동을 포기하거나 다른 사람을 수단으로 다루기 쉽습니다.", step: 1 },
-  { label: "카르마 요가", summary: "행동은 두고 붙잡는 연결만 내려놓음", note: "카르마 요가는 필요한 행위를 하되 결과를 자아의 보상으로 붙잡지 않는 훈련입니다. 바깥 경로는 그대로 두고 아래로 내려가는 연결을 내려놓습니다.", step: 2 },
+  { label: "바깥 경로", summary: "해야 할 일 → 행동 → 외부 결과", note: "관계와 삶의 단계 속에서 해야 한다고 여기는 일을 만나고, 행동하면 외부 결과가 생긴다.", step: 0 },
+  { label: "마음의 경로", summary: "결과 → 기대 → 무너짐 → 두 갈래", note: "결과를 내 뜻대로 만들어 내 몫으로 가져야 한다는 기대도 생긴다. 그 기대가 무너지면 행동을 포기하거나 다른 사람을 수단으로 다루기 쉽다.", step: 1 },
+  { label: "카르마 요가", summary: "행동은 두고 붙잡는 연결만 내려놓음", note: "카르마 요가는 필요한 행위를 하되 결과를 자아의 보상으로 붙잡지 않는 훈련이다. 바깥 경로는 그대로 두고 아래로 내려가는 연결을 내려놓는다.", step: 2 },
 ] as const;
 
 function Box({ x, y, w, h = 34, label, on, tone = "#475569" }: { x: number; y: number; w: number; h?: number; label: string; on: boolean; tone?: string }) {
@@ -32,8 +32,8 @@ export default function TwoPathsViz() {
   return (
     <SceneShell
       eyebrow="네 흐름"
-      title="행위는 밖의 결과와 마음의 기대, 두 경로를 남깁니다"
-      description="위쪽 줄이 밖에서 일어나는 일, 아래쪽이 그 결과를 두고 마음에서 일어나는 일입니다."
+      title="행위는 밖의 결과와 마음의 기대, 두 경로를 남긴다"
+      description="위쪽 줄은 밖에서 일어나는 일이고, 아래쪽은 그 결과를 두고 마음에서 일어나는 일이다."
       ariaLabel="해야 할 일, 행동, 외부 결과의 경로와 기대, 무너짐, 행동 포기 또는 타인의 수단화 경로"
       scenes={SCENES}
       render={(active) => {

@@ -4,7 +4,7 @@ import { philosophyHistoryArticles } from "./articles";
 const philosophyHistory: Category = {
   slug: "philosophy-history",
   name: "철학사",
-  description: "고대부터 현재까지 서로 겹치는 열두 시간축을 따라 논쟁·번역·교육·정복과 제도 변화가 철학의 질문을 어떻게 바꿨는지 교차해 읽습니다.",
+  description: "고대부터 현재까지 서로 겹치는 열두 시간축을 따라 논쟁·번역·교육·정복과 제도 변화가 철학의 질문을 어떻게 바꿨는지 교차해 읽는다.",
   subcategories: [
     { slug: "philosophy-history-ancient-mediterranean", name: "고대 지중해", description: "문답·덕·통제의 구분이 도시와 제국의 변화 속에서 맡은 역할", icon: "Α" },
     { slug: "philosophy-history-warring-states", name: "전국시대 중국", description: "겸애·예·행정 표준이 전쟁과 통치 문제에 내놓은 경쟁 답안", icon: "諸" },

@@ -11,8 +11,8 @@ export interface ShellScene {
 }
 
 /**
- * 이 글의 장면형 Viz가 함께 쓰는 틀입니다. 그림 부분만 render로 받습니다.
- * 그림도 모든 장면을 같은 칸에 겹쳐 두어, 장면을 넘겨도 조작부와 frame이 움직이지 않습니다.
+ * 이 글의 장면형 Viz가 함께 쓰는 틀이다. 그림 부분만 render로 받는다.
+ * 그림도 모든 장면을 같은 칸에 겹쳐 두어, 장면을 넘겨도 조작부와 frame이 움직이지 않는다.
  */
 export default function SceneShell({
   eyebrow,

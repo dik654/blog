@@ -4,7 +4,7 @@ import { philosophyTopicsArticles } from "./articles";
 const philosophyTopics: Category = {
   slug: "philosophy-topics",
   name: "철학의 핵심 질문",
-  description: "정체성·자유의지·언어·의식·미학·삶의 의미를 일상 사례, 개념 구분, 고전과 현대 연구의 순서로 읽습니다.",
+  description: "정체성·자유의지·언어·의식·미학·삶의 의미를 일상 사례, 개념 구분, 고전과 현대 연구의 순서로 읽는다.",
   subcategories: [
     { slug: "topics-identity", name: "변화와 정체성", description: "시간이 지나고 부분이 바뀌어도 같은 것인지 판단하는 기준", icon: "≡" },
     { slug: "topics-freedom", name: "자유와 책임", description: "선택·이유·강제·통제가 책임을 만드는 조건", icon: "↯" },

@@ -20,25 +20,25 @@ const SCENES = [
     label: "국가 지도: 100칸 모두 ‘미이용’",
     summary: "미이용 100ha",
     view: "state",
-    note: "개발 계획서의 지도는 건물과 고정 경작만 이용으로 셉니다. 그 기준으로는 100칸 어디에도 셀 것이 없어 전부 ‘미이용지’로 표시됩니다.",
+    note: "개발 계획서의 지도는 건물과 고정 경작만 이용으로 센다. 그 기준으로 보면 100칸 어디에도 셀 것이 없으니 전부 ‘미이용지’가 된다.",
   },
   {
-    label: "공동체 계절 지도를 겹칩니다",
+    label: "공동체 계절 지도를 겹치면",
     summary: `60 + 20 + 20 = ${TOTAL}ha`,
     view: "community",
-    note: "같은 100칸에 공동체의 계절 지도를 겹치면 순환 경작·채집 60, 물길·의례 20, 회복 20이 나옵니다. 더하면 관계를 맺는 범위가 100헥타르 전부입니다.",
+    note: "같은 100칸에 공동체의 계절 지도를 겹치면 순환 경작·채집 60, 물길·의례 20, 회복 20이 나온다. 더해 보면 관계를 맺는 범위가 100헥타르 전부다.",
   },
   {
     label: "같은 칸, 두 기준의 판정",
     summary: "건물 0 ≠ 미이용",
     view: "compare",
-    note: "같은 장소를 계절마다 다르게 쓰므로, 어느 날 건물이 없다는 관찰만으로 미이용을 판정할 수 없습니다. 회복 구역 20도 쓰지 않는 땅이 아니라 다시 자라게 두는 곳입니다.",
+    note: "같은 장소를 계절마다 다르게 쓰니 어느 날 건물이 없더라는 관찰만으로는 미이용이라고 판정할 수 없다. 회복 구역 20도 쓰지 않는 땅이 아니라 다시 자라게 두는 곳이다.",
   },
   {
     label: "합계가 정하지 않는 것",
     summary: "반례 1개 ≠ 권리 결론",
     view: "limits",
-    note: "이 설명용 장부 하나가 실제 소유권과 개발 허가를 정하지는 않습니다. 숫자는 국가 지도의 숨은 분류를 여는 첫 반례이고, 결론에는 목록에 적은 네 가지가 따로 필요합니다.",
+    note: "이 설명용 장부 하나로 실제 소유권과 개발 허가가 정해지지는 않는다. 숫자는 국가 지도에 숨은 분류를 열어 보이는 첫 반례이고, 결론을 내리려면 목록에 적은 네 가지가 따로 필요하다.",
   },
 ] as const;
 
@@ -54,7 +54,7 @@ function Grid({ colored, dim = false }: { colored: boolean; dim?: boolean }) {
           <span key={item.id} className={`h-4 rounded-sm sm:h-5 ${colored ? item.cell : "border border-dashed border-border bg-muted/40"}`} />
         ))}
       </div>
-      <p className="mt-1 text-xs text-muted-foreground">한 칸 = 1ha · 칸 위치는 설명용 배치(가정)이며 실제 지형이 아닙니다</p>
+      <p className="mt-1 text-xs text-muted-foreground">한 칸 = 1ha · 칸 위치는 설명용 배치(가정)이며 실제 지형이 아니다</p>
     </div>
   );
 }
@@ -118,7 +118,7 @@ export default function HundredHectareLedgerViz() {
     <SceneShell
       eyebrow="같은 땅, 두 장부"
       title="‘미이용 100ha’ 위에 공동체의 60·20·20을 겹치기"
-      description="10×10 칸이 계획서가 표시한 100헥타르입니다. 장면마다 어느 기준으로 칸을 칠하는지가 바뀝니다."
+      description="10×10 칸은 계획서가 표시한 100헥타르다. 장면마다 칸을 칠하는 기준이 달라진다."
       ariaLabel="국가 지도의 미이용 100헥타르와 공동체 계절 지도의 순환 경작 60, 물길과 의례 20, 회복 20헥타르를 겹쳐 비교하는 네 장면"
       scenes={SCENES}
       render={(active) => {

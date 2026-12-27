@@ -7,19 +7,19 @@ import SceneShell from "./SceneShell";
  * 출처가 넷인 경우와 하나인 경우는 비교를 위한 가정이며, 어떤 원자료인지는 글이 정하지 않는다.
  */
 const CHECKS: readonly { name: string; check: string }[] = [
-  { name: "지각", check: "표지의 날짜를 다시 봅니다" },
-  { name: "추론", check: "짐이 시장 때문인지 다른 이유인지 대안 가설을 묻습니다" },
-  { name: "비교", check: "지난 표식과 정말 같은 규칙인지 맞춥니다" },
-  { name: "증언", check: "상인이 직접 아는지 전해 들었는지 확인합니다" },
+  { name: "지각", check: "표지의 날짜를 다시 본다" },
+  { name: "추론", check: "짐이 시장 때문인지 다른 이유인지 대안 가설을 묻는다" },
+  { name: "비교", check: "지난 표식과 정말 같은 규칙인지 맞춘다" },
+  { name: "증언", check: "상인이 직접 아는지 전해 들었는지 확인한다" },
 ];
 
 const XS: readonly number[] = [45, 135, 225, 315];
 
 const SCENES = [
-  { label: "통로마다 실패할 자리를 찾습니다", summary: "검사 4", note: "네 기록을 한 덩어리의 확신으로 합치기 전에, 기록마다 어떻게 틀릴 수 있는지를 따로 묻습니다." },
-  { label: "출처가 서로 다를 때 (가정)", summary: "원자료 4 → 기록 4", note: "네 기록이 각각 다른 원자료에서 나왔다고 가정한 그림입니다. 다음 장면과 비교하기 위한 기준 그림이며, 이때 증거가 꼭 네 배 강해진다고 글이 말하지는 않습니다." },
-  { label: "같은 원자료를 되풀이할 때 (가정)", summary: "원자료 1 → 기록 4", note: "네 기록이 같은 원자료를 되풀이했다면 기록은 넷이어도 증거가 독립적으로 네 배 강해진 것이 아닙니다." },
-  { label: "시장에 다녀와 오류를 기록합니다", summary: "사후 확인 → 다음 판단", note: "시장이 실제로 열렸는지 사후에 확인하고, 틀렸다면 어느 통로와 어떤 조건에서 오류가 났는지 기록합니다." },
+  { label: "통로마다 실패할 자리 찾기", summary: "검사 4", note: "네 기록을 한 덩어리의 확신으로 합치기 전에, 기록마다 어떻게 틀릴 수 있는지를 따로 묻는다." },
+  { label: "출처가 서로 다를 때 (가정)", summary: "원자료 4 → 기록 4", note: "네 기록이 각각 다른 원자료에서 나왔다고 가정한 그림이다. 다음 장면과 비교하기 위한 기준일 뿐, 이때 증거가 꼭 네 배 강해진다고 이 글이 말하지는 않는다." },
+  { label: "같은 원자료를 되풀이할 때 (가정)", summary: "원자료 1 → 기록 4", note: "네 기록이 같은 원자료를 되풀이했다면, 기록은 넷이어도 증거가 독립적으로 네 배 강해진 것은 아니다." },
+  { label: "시장에 다녀와 오류 기록", summary: "사후 확인 → 다음 판단", note: "시장이 실제로 열렸는지 사후에 확인하고, 틀렸다면 어느 통로와 어떤 조건에서 오류가 났는지 기록한다." },
 ] as const;
 
 function SourceMap({ shared }: { shared: boolean }) {
@@ -99,7 +99,7 @@ function Detail({ index }: { index: number }) {
         </div>
       </div>
       <p aria-hidden className="text-center text-sm text-primary">↓</p>
-      <div className="rounded-lg border border-primary/70 px-3 py-2 text-center text-sm font-semibold">다음 판단 기준을 고칩니다</div>
+      <div className="rounded-lg border border-primary/70 px-3 py-2 text-center text-sm font-semibold">다음 판단 기준 고치기</div>
     </div>
   );
 }
@@ -108,8 +108,8 @@ export default function IndependenceCheckViz() {
   return (
     <SceneShell
       eyebrow="기록 수와 증거의 힘"
-      title="기록이 넷이어도 출처가 하나면 네 배가 아닙니다"
-      description="가운데 네 칸은 3절의 시장 기록(지각·추론·비교·증언)이고, 위 칸은 그 기록이 나온 원자료입니다. 원자료가 넷인지 하나인지는 비교를 위한 가정입니다."
+      title="기록이 넷이어도 출처가 하나면 네 배가 아니다"
+      description="가운데 네 칸은 3절의 시장 기록(지각·추론·비교·증언)이고, 위 칸은 그 기록이 나온 원자료다. 원자료가 넷인지 하나인지는 비교를 위한 가정이다."
       ariaLabel="네 기록의 통로별 검사, 출처가 넷일 때와 하나일 때의 비교, 사후 확인으로 오류를 기록하는 네 장면"
       scenes={SCENES}
       render={(active) => <Detail index={active} />}

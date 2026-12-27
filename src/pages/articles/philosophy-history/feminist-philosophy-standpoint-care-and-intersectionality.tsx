@@ -1,16 +1,13 @@
-import PromotionGapViz from "./feminist-philosophy-standpoint-care-and-intersectionality/viz/PromotionGapViz";
-import SingleAxisViz from "./feminist-philosophy-standpoint-care-and-intersectionality/viz/SingleAxisViz";
-import PhilosophyHistoryArticle, { type PhilosophyHistoryArticleData } from "./PhilosophyHistoryArticle";
-import { feministPhilosophyData } from "./philosophy-history-expansion-data";
-
-const data: PhilosophyHistoryArticleData = {
-  ...feministPhilosophyData,
-  figures: {
-    "black-box": { 1: <SingleAxisViz /> },
-    case: { 0: <PromotionGapViz /> },
-  },
-};
+import Concepts from "./feminist-philosophy-standpoint-care-and-intersectionality/Concepts";
+import Opening from "./feminist-philosophy-standpoint-care-and-intersectionality/Opening";
+import Reading from "./feminist-philosophy-standpoint-care-and-intersectionality/Reading";
 
 export default function FeministPhilosophyStandpointCareAndIntersectionality() {
-  return <PhilosophyHistoryArticle data={data} />;
+  return (
+    <div className="space-y-16">
+      <Opening />
+      <Concepts />
+      <Reading />
+    </div>
+  );
 }

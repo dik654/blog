@@ -11,10 +11,10 @@ const CELLS: Record<CellKey, { title: string; body: string }> = {
 };
 
 const SCENES: readonly { label: string; summary: string; note: string; cell: CellKey }[] = [
-  { label: "카드 결제 사례", summary: "사실 통과 · 연결 실패", cell: "gap", note: "두 문장이 사례 안에서 참이어도 A의 업종은 정해지지 않습니다. 사실 검사를 통과한 것과 결론이 따라오는 것은 다른 일입니다." },
-  { label: "A가 실제로 전자제품이어도", summary: "결론은 맞음 · 칸은 그대로", cell: "gap", note: "결론이 우연히 맞아도 카드 결제에서 업종을 알아낸 것은 아닙니다. 칸은 그대로이고, 같은 방법을 다음 가게에 쓰면 실패합니다." },
-  { label: "밤 10시 폐점 사례", summary: "연결 통과 · 사실 실패", cell: "falsePremise", note: "모양은 빠져나갈 곳이 없습니다. 다만 24시간 영업점이 하나라도 있으면 첫 문장을 고쳐야 합니다. 타당성은 현실의 전제가 참인지까지 보장하지 않습니다." },
-  { label: "규칙과 입점을 모두 확인", summary: "두 검사 통과 · 건전", cell: "sound", note: "연결이 타당하고 실제 전제도 모두 참입니다. 숨은 전제와 말의 뜻이 바뀌지 않았는지는 이 칸에 들어와도 따로 확인해야 합니다." },
+  { label: "카드 결제 사례", summary: "사실 통과 · 연결 실패", cell: "gap", note: "두 문장이 사례 안에서 참이어도 A의 업종은 정해지지 않는다. 사실 검사를 통과했다고 결론이 따라오는 것은 아니다." },
+  { label: "A가 실제로 전자제품이어도", summary: "결론은 맞음 · 칸은 그대로", cell: "gap", note: "결론이 우연히 맞아도 카드 결제에서 업종을 알아낸 것은 아니다. 칸은 그대로이고, 같은 방법을 다음 가게에 쓰면 실패한다." },
+  { label: "밤 10시 폐점 사례", summary: "연결 통과 · 사실 실패", cell: "falsePremise", note: "모양에는 빠져나갈 곳이 없지만, 24시간 영업점이 하나라도 있으면 첫 문장을 고쳐야 한다. 타당성은 현실에서 전제가 참인지까지 보장하지 않는다." },
+  { label: "규칙과 입점을 모두 확인", summary: "두 검사 통과 · 건전", cell: "sound", note: "연결이 타당하고 실제 전제도 모두 참인 칸이다. 그래도 숨은 전제와 말의 뜻이 바뀌지 않았는지는 따로 확인해야 한다." },
 ];
 
 function Cell({ id, active }: { id: CellKey; active: boolean }) {
@@ -32,8 +32,8 @@ export default function CheckMatrixViz() {
   return (
     <SceneShell
       eyebrow="두 검사가 만드는 네 칸"
-      title="전제의 참과 연결의 타당성은 다른 축입니다"
-      description="가로는 연결 검사, 세로는 사실 검사입니다. 결론이 맞았는지는 어느 축에도 없습니다."
+      title="전제의 참과 연결의 타당성은 다른 축"
+      description="가로는 연결 검사, 세로는 사실 검사다. 결론이 맞았는지는 어느 축에도 없다."
       ariaLabel="전제의 참 여부와 연결의 타당성이 만드는 네 칸에 이 글의 사례를 배치한 그림"
       scenes={SCENES}
       render={(active) => {

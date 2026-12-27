@@ -10,9 +10,9 @@ const GROUP_GAP = 14;
 const ROWS = 5;
 
 const SCENES = [
-  { label: "문제 100칸", summary: "익숙한 80 + 새 조합 20", mode: 0, note: "한 칸이 질문 하나입니다. 왼쪽은 규칙표에 익숙한 형태, 오른쪽은 새로운 조합입니다. 숫자는 논점을 드러내기 위한 가정입니다." },
-  { label: "정답 90칸", summary: "78 + 12 = 90", mode: 1, note: "규칙실은 익숙한 질문 78개와 새 질문 12개를 맞힙니다. 점수표에는 90이라는 숫자 하나만 남습니다." },
-  { label: "오답 10칸", summary: "2 + 8 = 10", mode: 2, note: "오답은 익숙한 쪽에 2개, 새 조합 쪽에 8개입니다. 정답률로는 97.5%와 60%입니다. 90이라는 숫자에는 이 실패의 모양이 보이지 않습니다." },
+  { label: "문제 100칸", summary: "익숙한 80 + 새 조합 20", mode: 0, note: "한 칸이 질문 하나다. 왼쪽은 규칙표에 익숙한 형태, 오른쪽은 새로운 조합이다. 숫자는 논점을 드러내려고 세운 가정이다." },
+  { label: "정답 90칸", summary: "78 + 12 = 90", mode: 1, note: "규칙실은 익숙한 질문 78개와 새 질문 12개를 맞힌다. 점수표에는 90이라는 숫자 하나만 남는다." },
+  { label: "오답 10칸", summary: "2 + 8 = 10", mode: 2, note: "오답은 익숙한 쪽에 2개, 새 조합 쪽에 8개다. 정답률로는 97.5%와 60%다. 90이라는 숫자에는 이 실패의 모양이 보이지 않는다." },
 ] as const;
 
 function Group({ x0, count, right, mode }: { x0: number; count: number; right: number; mode: number }) {
@@ -43,8 +43,8 @@ export default function ScoreGridViz() {
   return (
     <SceneShell
       eyebrow="100칸"
-      title="같은 90점도 어느 칸을 틀렸는지는 점수에 나타나지 않습니다"
-      description="규칙실이 받은 중국어 질문 100개입니다. 모두 가정한 숫자이며 실제 시험 결과가 아닙니다."
+      title="어느 칸을 틀렸는지는 90점에 나타나지 않는다"
+      description="규칙실이 받은 중국어 질문 100개다. 모두 가정한 숫자이며 실제 시험 결과가 아니다."
       ariaLabel="질문 100개의 정답과 오답 분포"
       scenes={SCENES}
       render={(active) => (

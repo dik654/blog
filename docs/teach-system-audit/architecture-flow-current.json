@@ -12834,7 +12834,7 @@
     {
       "route": "epistemology/knowledge-belief-and-luck",
       "publicPath": "philosophy/epistemology/knowledge-belief-and-luck",
-      "title": "맞힌 것과 안 것을 가르는 마지막 문턱은 우연입니다",
+      "title": "맞힌 것과 안 것을 가르는 마지막 문턱은 우연이다",
       "sourcePath": "src/pages/articles/epistemology/knowledge-belief-and-luck.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -12850,7 +12850,7 @@
     {
       "route": "ethics/consequence-duty-and-character",
       "publicPath": "philosophy/ethics/consequence-duty-and-character",
-      "title": "같은 선택을 결과·의무·성품의 세 방향에서 봅니다",
+      "title": "같은 선택을 결과·의무·성품의 세 방향에서 보기",
       "sourcePath": "src/pages/articles/ethics/consequence-duty-and-character.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -16610,7 +16610,7 @@
     {
       "route": "mind-and-language/behavior-meaning-and-machine-understanding",
       "publicPath": "philosophy/mind-and-language/behavior-meaning-and-machine-understanding",
-      "title": "정답을 내는 행동은 능력의 증거지만 이해의 전부를 혼자 증명하지는 못합니다",
+      "title": "정답을 내는 행동은 능력의 증거지만, 그것만으로 이해의 전부가 증명되지는 않는다",
       "sourcePath": "src/pages/articles/mind-and-language/behavior-meaning-and-machine-understanding.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -16978,7 +16978,7 @@
     {
       "route": "philosophical-traditions/akan-personhood-community-and-agency",
       "publicPath": "philosophy/philosophical-traditions/akan-personhood-community-and-agency",
-      "title": "아칸 인격론은 인간으로 태어남과 사람답게 됨을 나눠 묻습니다",
+      "title": "아칸 인격론은 인간으로 태어남과 사람답게 됨을 나눠 묻는다",
       "sourcePath": "src/pages/articles/philosophical-traditions/akan-personhood-community-and-agency.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -16994,7 +16994,7 @@
     {
       "route": "philosophical-traditions/buddhist-aggregates-impermanence-and-not-self",
       "publicPath": "philosophy/philosophical-traditions/buddhist-aggregates-impermanence-and-not-self",
-      "title": "초기 불교는 나를 없다고 외치기보다 붙잡은 다섯 묶음을 검사했습니다",
+      "title": "초기 불교는 나를 없다고 외치기보다 붙잡은 다섯 묶음을 검사했다",
       "sourcePath": "src/pages/articles/philosophical-traditions/buddhist-aggregates-impermanence-and-not-self.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -17010,7 +17010,7 @@
     {
       "route": "philosophical-traditions/confucian-ritual-role-and-humane-rule",
       "publicPath": "philosophy/philosophical-traditions/confucian-ritual-role-and-humane-rule",
-      "title": "유가의 예는 겉치레가 아니라 역할과 욕망을 조정하는 연습이었습니다",
+      "title": "유가의 예는 겉치레가 아니라 역할과 욕망을 조정하는 연습이었다",
       "sourcePath": "src/pages/articles/philosophical-traditions/confucian-ritual-role-and-humane-rule.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -17026,7 +17026,7 @@
     {
       "route": "philosophical-traditions/daoist-names-noncoercive-action-and-change",
       "publicPath": "philosophy/philosophical-traditions/daoist-names-noncoercive-action-and-change",
-      "title": "도가의 무위는 손을 놓으라는 말이 아니라 억지 개입을 줄이라는 질문입니다",
+      "title": "도가의 무위는 손을 놓으라는 말이 아니라 억지 개입을 줄이라는 질문이다",
       "sourcePath": "src/pages/articles/philosophical-traditions/daoist-names-noncoercive-action-and-change.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -17042,7 +17042,7 @@
     {
       "route": "philosophical-traditions/gita-action-results-and-release",
       "publicPath": "philosophy/philosophical-traditions/gita-action-results-and-release",
-      "title": "『바가바드 기타』는 결과를 통제하지 못해도 행위를 포기하지 말라고 묻습니다",
+      "title": "결과를 통제하지 못해도 행위를 포기하지 말라는 『바가바드 기타』의 물음",
       "sourcePath": "src/pages/articles/philosophical-traditions/gita-action-results-and-release.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -17122,7 +17122,7 @@
     {
       "route": "philosophy-history/critical-theory-immanent-critique-ideology-and-emancipation",
       "publicPath": "philosophy/philosophy-history/critical-theory-immanent-critique-ideology-and-emancipation",
-      "title": "비판이론은 사회의 약속과 실제 제도의 어긋남에서 시작합니다",
+      "title": "비판이론은 사회의 약속과 실제 제도의 어긋남에서 시작한다",
       "sourcePath": "src/pages/articles/philosophy-history/critical-theory-immanent-critique-ideology-and-emancipation.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -17170,7 +17170,7 @@
     {
       "route": "philosophy-history/existentialism-facticity-freedom-and-bad-faith",
       "publicPath": "philosophy/philosophy-history/existentialism-facticity-freedom-and-bad-faith",
-      "title": "실존주의는 주어진 조건 안에서 선택하고 책임지는 삶을 묻습니다",
+      "title": "실존주의는 주어진 조건 안에서 선택하고 책임지는 삶을 묻는다",
       "sourcePath": "src/pages/articles/philosophy-history/existentialism-facticity-freedom-and-bad-faith.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -17202,7 +17202,7 @@
     {
       "route": "philosophy-history/german-idealism-self-consciousness-recognition-and-history",
       "publicPath": "philosophy/philosophy-history/german-idealism-self-consciousness-recognition-and-history",
-      "title": "독일 관념론은 경험·행위·인정의 조건을 물었습니다",
+      "title": "독일 관념론이 물은 경험·행위·인정의 조건",
       "sourcePath": "src/pages/articles/philosophy-history/german-idealism-self-consciousness-recognition-and-history.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -17218,7 +17218,7 @@
     {
       "route": "philosophy-history/hermeneutics-part-whole-prejudice-and-understanding",
       "publicPath": "philosophy/philosophy-history/hermeneutics-part-whole-prejudice-and-understanding",
-      "title": "해석학은 문장과 전체, 과거와 현재가 서로 고치는 과정을 봅니다",
+      "title": "문장과 전체, 과거와 현재가 서로를 고치는 해석학",
       "sourcePath": "src/pages/articles/philosophy-history/hermeneutics-part-whole-prejudice-and-understanding.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -17266,7 +17266,7 @@
     {
       "route": "philosophy-history/logical-empiricism-observation-confirmation-and-theory-language",
       "publicPath": "philosophy/philosophy-history/logical-empiricism-observation-confirmation-and-theory-language",
-      "title": "논리경험주의는 문장이 어떤 관찰과 추론으로 시험되는지 물었습니다",
+      "title": "논리경험주의의 물음: 문장은 어떤 관찰과 추론으로 시험되는가",
       "sourcePath": "src/pages/articles/philosophy-history/logical-empiricism-observation-confirmation-and-theory-language.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -17314,7 +17314,7 @@
     {
       "route": "philosophy-history/ordinary-language-use-context-and-speech-acts",
       "publicPath": "philosophy/philosophy-history/ordinary-language-use-context-and-speech-acts",
-      "title": "일상언어철학은 단어 뜻보다 사람들이 그 말로 무엇을 하는지 봅니다",
+      "title": "일상언어철학은 단어 뜻보다 사람들이 그 말로 무엇을 하는지 본다",
       "sourcePath": "src/pages/articles/philosophy-history/ordinary-language-use-context-and-speech-acts.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -17362,7 +17362,7 @@
     {
       "route": "philosophy-of-science/evidence-models-and-causal-explanation",
       "publicPath": "philosophy/philosophy-of-science/evidence-models-and-causal-explanation",
-      "title": "예측이 맞는 모형과 원인을 설명하는 모형은 같은 검사를 받지 않습니다",
+      "title": "예측이 맞는 모형과 원인을 설명하는 모형은 같은 검사를 받지 않는다",
       "sourcePath": "src/pages/articles/philosophy-of-science/evidence-models-and-causal-explanation.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -17474,7 +17474,7 @@
     {
       "route": "political-philosophy/consent-liberty-and-legitimate-power",
       "publicPath": "philosophy/political-philosophy/consent-liberty-and-legitimate-power",
-      "title": "다수의 결정도 동의·권리·해악의 검사를 통과해야 정당합니다",
+      "title": "다수의 결정도 동의·권리·해악의 검사를 통과해야 정당하다",
       "sourcePath": "src/pages/articles/political-philosophy/consent-liberty-and-legitimate-power.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -17842,7 +17842,7 @@
     {
       "route": "reasoning/argument-and-counterexample",
       "publicPath": "philosophy/reasoning/argument-and-counterexample",
-      "title": "말이 그럴듯한지보다 결론이 실제로 따라오는지 봅니다",
+      "title": "그럴듯한 말, 결론은 정말 따라올까?",
       "sourcePath": "src/pages/articles/reasoning/argument-and-counterexample.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,

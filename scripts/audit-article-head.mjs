@@ -81,7 +81,9 @@ export function mainSectionIds(articleFile) {
         const after = text.slice(m.index + m[0].length, m.index + m[0].length + 600);
         const nextSection = after.search(/<section\b/);
         // 절 제목을 h2 대신 글 안의 머리 컴포넌트(SectionHead, Header 등)가 그리기도 한다.
-        const heading = after.search(/<(?:h2|[A-Za-z]*Head(?:er)?)\b/);
+        // 같은 파일의 지역 컴포넌트가 h2를 그리면 그 컴포넌트도 절 제목으로 본다.
+        const drawsHeading = blocks.filter((b) => !b.isDefault && /^[A-Z]/.test(b.name) && /<h2\b/.test(b.text)).map((b) => b.name);
+        const heading = after.search(new RegExp(`<(?:h2|[A-Za-z]*Head(?:er)?${drawsHeading.map((n) => `|${n}`).join("")})\\b`));
         if (heading >= 0 && (nextSection < 0 || heading < nextSection) && !COMMON_END.test(m[1]) && !ids.includes(m[1])) ids.push(m[1]);
       } else if (blocks.some((b) => b.name === m[3])) {
         visit(file, m[3]);

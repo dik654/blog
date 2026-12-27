@@ -4,9 +4,9 @@ import SceneShell from "./SceneShell";
  * 본문 대응: #black-box — 입력·처리·출력·내부 상태·환경의 위치와, 시험이 보는 범위.
  */
 const SCENES = [
-  { label: "다섯 자리", summary: "입력 · 처리 · 출력 · 내부 · 환경", focus: "all", note: "입력은 중국어 질문 문자열, 처리는 모양을 찾아 규칙표의 다음 쪽으로 이동하는 일, 출력은 중국어 답 문자열입니다. 바깥에는 질문자와 실제 중국어 사용 환경이 있습니다." },
-  { label: "시험이 잘 재는 곳", summary: "입력과 출력의 관계", focus: "io", note: "시험은 어떤 질문에 어떤 답이 나왔는지의 관계를 잘 잴 수 있습니다. 진하게 표시한 두 화살표가 그 자리입니다." },
-  { label: "시험에 안 보일 수 있는 곳", summary: "시험 설계에 따라 다름", focus: "inner", note: "내부 표현이 무엇을 가리키는지, 새 상황에서 스스로 고칠 수 있는지, 답에 대한 경험이 있는지는 시험 설계에 따라 보이지 않을 수 있습니다." },
+  { label: "다섯 자리", summary: "입력 · 처리 · 출력 · 내부 · 환경", focus: "all", note: "입력은 중국어 질문 문자열, 처리는 모양을 찾아 규칙표의 다음 쪽으로 옮겨 가는 일, 출력은 중국어 답 문자열이다. 바깥에는 질문자와 실제 중국어 사용 환경이 있다." },
+  { label: "시험이 잘 재는 곳", summary: "입력과 출력의 관계", focus: "io", note: "시험은 어떤 질문에 어떤 답이 나왔는지의 관계라면 잘 잰다. 진하게 표시한 두 화살표가 그 자리다." },
+  { label: "시험에 안 보일 수 있는 곳", summary: "시험 설계에 따라 다름", focus: "inner", note: "내부 표현이 무엇을 가리키는지, 새 상황에서 스스로 고칠 수 있는지, 답에 대한 경험이 있는지는 시험 설계에 따라 보이지 않을 수 있다." },
 ] as const;
 
 const INK = "#64748b";
@@ -17,8 +17,8 @@ export default function BlackBoxViewViz() {
   return (
     <SceneShell
       eyebrow="규칙실의 배치"
-      title="시험은 상자 바깥을 지나는 문자열부터 봅니다"
-      description="가운데 상자가 규칙실입니다. 위치는 개념의 구분이며 실제 방의 크기나 거리를 뜻하지 않습니다."
+      title="시험이 먼저 보는 것은 상자 바깥의 문자열"
+      description="가운데 상자가 규칙실이다. 위치는 개념을 나눈 것일 뿐 실제 방의 크기나 거리를 뜻하지 않는다."
       ariaLabel="입력, 처리, 출력, 내부 상태, 환경의 위치와 시험이 보는 범위"
       scenes={SCENES}
       render={(active) => {
@@ -46,7 +46,7 @@ export default function BlackBoxViewViz() {
               </g>
             ))}
             <text x={180} y={186} textAnchor="middle" fontSize={12} fontWeight={f === "inner" ? 700 : 400} fill={innerStroke}>{f === "inner" ? "가리키는 대상? 자기 수정?" : "모양을 찾아 다음 쪽으로"}</text>
-            <text x={180} y={206} textAnchor="middle" fontSize={12} fontWeight={f === "inner" ? 700 : 400} fill={innerStroke}>{f === "inner" ? "답에 대한 경험?" : "이동합니다"}</text>
+            <text x={180} y={206} textAnchor="middle" fontSize={12} fontWeight={f === "inner" ? 700 : 400} fill={innerStroke}>{f === "inner" ? "답에 대한 경험?" : "이동한다"}</text>
 
             <line x1={246} y1={112} x2={300} y2={112} stroke={io} strokeWidth={f === "io" ? 1.25 : 1} markerEnd={`url(#bb-arrow-${active})`} />
             <text x={304} y={116} fontSize={13} fontWeight={f === "io" ? 700 : 400} fill={io}>출력</text>

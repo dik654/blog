@@ -15,10 +15,10 @@ const BAR_PER_MAN = 1.02; // 100만원 막대가 102 단위
 const SELLERS = [0, 1, 2, 3, 4, 5];
 
 const SCENES = [
-  { label: "규칙을 도시락에 넣어 봅니다", summary: "회수 100만원 ≥ 기대 손실", note: "확률이 2%면 기대 손실은 100만원, 0.5%면 25만원입니다. 회수 비용 100만원은 두 경우 모두 기대 손실 이상이므로, 이 규칙대로라면 숨겨도 된다는 답이 나옵니다." },
-  { label: "모든 판매자가 같은 규칙을 씁니다", summary: "이 회사 → 모든 판매자", note: "의무 장부는 이 규칙을 모든 판매자가 써도 되는지 묻습니다. 그림의 판매자 6곳은 ‘모두’를 나타내려는 가정입니다." },
-  { label: "규칙이 공개되면", summary: "성분 표시를 믿을 수 없음", note: "그런 규칙이 공개되면 고객은 어느 판매자의 성분 표시도 믿을 수 없습니다. 규칙이 기대던 표시 약속이 규칙 때문에 흔들립니다." },
-  { label: "고객을 고를 수 있는 사람으로 대하려면", summary: "즉시 정보와 선택지", note: "회사만 알고 있던 누락을 바로 알려야 고객이 자기 위험을 고를 수 있습니다. 비용 계산의 결과와 상관없이 이 장부가 묻는 몫입니다." },
+  { label: "규칙을 도시락에 넣어 보면", summary: "회수 100만원 ≥ 기대 손실", note: "확률이 2%면 기대 손실은 100만원, 0.5%면 25만원이다. 회수 비용 100만원은 두 경우 모두 기대 손실 이상이므로, 이 규칙대로라면 숨겨도 된다는 답이 나온다." },
+  { label: "모든 판매자가 같은 규칙을 쓴다면", summary: "이 회사 → 모든 판매자", note: "의무 장부는 이 규칙을 모든 판매자가 써도 되는지 묻는다. 그림의 판매자 6곳은 ‘모두’를 나타내려고 둔 가정이다." },
+  { label: "규칙이 공개되면", summary: "성분 표시를 믿을 수 없음", note: "그런 규칙이 공개되면 고객은 어느 판매자의 성분 표시도 믿을 수 없다. 규칙이 기대던 표시 약속이 바로 그 규칙 때문에 흔들리는 것이다." },
+  { label: "고객을 고를 수 있는 사람으로 대하려면", summary: "즉시 정보와 선택지", note: "회사만 알던 누락을 바로 알려야 고객이 자기 위험을 고를 수 있다. 비용 계산이 어떻게 나오든 이 장부가 묻는 몫이다." },
 ] as const;
 
 function Sellers({ doubt }: { doubt: boolean }) {
@@ -42,8 +42,8 @@ export default function UniversalRuleViz() {
   return (
     <SceneShell
       eyebrow="규칙을 모두에게 넓히기"
-      title="숨겨도 된다는 규칙을 모두가 쓰면 표시는 어떻게 될까요"
-      description="3절의 가정 수치(회수 100만원, 발생 시 5000만원)를 쓰고, 앞 문단의 확률 2%와 0.5%를 대입합니다. 기대 손실은 확률과 피해액을 곱한 평균값입니다."
+      title="숨겨도 된다는 규칙을 모두가 쓰면 표시는 어떻게 될까"
+      description="3절의 가정 수치(회수 100만원, 발생 시 5000만원)를 쓰고, 앞 문단의 확률 2%와 0.5%를 대입한다. 기대 손실은 확률과 피해액을 곱한 평균값이다."
       ariaLabel="정보를 숨겨도 된다는 규칙을 모든 판매자에게 넓혔을 때 표시 약속이 흔들리는 순서"
       scenes={SCENES}
       render={(active) => (
@@ -64,13 +64,13 @@ export default function UniversalRuleViz() {
                   <text x={row.man === 100 ? 208 : 130} y={row.y + 12} fontSize={11} fill={INK}>{row.text}</text>
                 </g>
               ))}
-              <text x={180} y={200} textAnchor="middle" fontSize={11} fill={INK}>두 경우 모두 규칙의 조건에 들어갑니다</text>
+              <text x={180} y={200} textAnchor="middle" fontSize={11} fill={INK}>두 경우 모두 규칙의 조건에 들어간다</text>
             </>
           )}
           {active === 1 && (
             <>
               <Sellers doubt={false} />
-              <text x={180} y={150} textAnchor="middle" fontSize={12} fill={INK}>모든 판매자가 이 규칙을 써도 될까요?</text>
+              <text x={180} y={150} textAnchor="middle" fontSize={12} fill={INK}>모든 판매자가 이 규칙을 써도 될까?</text>
               <text x={180} y={170} textAnchor="middle" fontSize={11} fill={INK}>(6곳은 ‘모두’를 나타내는 가정)</text>
             </>
           )}
@@ -96,7 +96,7 @@ export default function UniversalRuleViz() {
               <rect x={236} y={92} width={120} height={60} rx={6} fill={BLUE} fillOpacity={0.08} stroke={BLUE} strokeWidth={1} />
               <text x={296} y={118} textAnchor="middle" fontSize={12} fontWeight={700} className="fill-foreground">고객</text>
               <text x={296} y={136} textAnchor="middle" fontSize={11} fill={INK}>스스로 고를 수 있음</text>
-              <text x={180} y={190} textAnchor="middle" fontSize={11} fill={INK}>침묵하면 고객은 자기 위험을 선택할 기회를 잃습니다</text>
+              <text x={180} y={190} textAnchor="middle" fontSize={11} fill={INK}>침묵하면 고객은 자기 위험을 선택할 기회를 잃는다</text>
             </>
           )}
         </svg>

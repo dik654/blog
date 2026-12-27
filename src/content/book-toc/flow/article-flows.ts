@@ -22,6 +22,15 @@ import { CIRCUITS_ARTICLE_FLOW } from "./circuits-articles.ts";
 import { SEMICONDUCTORS_ARTICLE_FLOW } from "./semiconductors-articles.ts";
 import { DEVICES_ARTICLE_FLOW } from "./devices-articles.ts";
 import { EMBEDDED_ARTICLE_FLOW } from "./embedded-articles.ts";
+import { EPISTEMOLOGY_ARTICLE_FLOW } from "./epistemology-articles.ts";
+import { ETHICS_ARTICLE_FLOW } from "./ethics-articles.ts";
+import { MIND_AND_LANGUAGE_ARTICLE_FLOW } from "./mind-and-language-articles.ts";
+import { PHILOSOPHICAL_TRADITIONS_ARTICLE_FLOW } from "./philosophical-traditions-articles.ts";
+import { PHILOSOPHY_HISTORY_ARTICLE_FLOW } from "./philosophy-history-articles.ts";
+import { PHILOSOPHY_OF_SCIENCE_ARTICLE_FLOW } from "./philosophy-of-science-articles.ts";
+import { PHILOSOPHY_TOPICS_ARTICLE_FLOW } from "./philosophy-topics-articles.ts";
+import { POLITICAL_PHILOSOPHY_ARTICLE_FLOW } from "./political-philosophy-articles.ts";
+import { REASONING_ARTICLE_FLOW } from "./reasoning-articles.ts";
 
 // 브라우저와 첫 화면 검사가 같은 목록을 쓴다. 그림 파일은 앱에서만 필요할 때 불러온다.
 export const ARTICLE_FLOWS: Readonly<Record<string, Readonly<Record<string, ArticleFlowEntry>>>> = {
@@ -49,4 +58,13 @@ export const ARTICLE_FLOWS: Readonly<Record<string, Readonly<Record<string, Arti
   firms: FIRMS_ARTICLE_FLOW,
   labor: LABOR_ARTICLE_FLOW,
   business: BUSINESS_ARTICLE_FLOW,
+  epistemology: EPISTEMOLOGY_ARTICLE_FLOW,
+  ethics: ETHICS_ARTICLE_FLOW,
+  "mind-and-language": MIND_AND_LANGUAGE_ARTICLE_FLOW,
+  "philosophical-traditions": PHILOSOPHICAL_TRADITIONS_ARTICLE_FLOW,
+  "philosophy-history": PHILOSOPHY_HISTORY_ARTICLE_FLOW,
+  "philosophy-of-science": PHILOSOPHY_OF_SCIENCE_ARTICLE_FLOW,
+  "philosophy-topics": PHILOSOPHY_TOPICS_ARTICLE_FLOW,
+  "political-philosophy": POLITICAL_PHILOSOPHY_ARTICLE_FLOW,
+  reasoning: REASONING_ARTICLE_FLOW,
 };

@@ -1,16 +1,13 @@
-import PhilosophyHistoryArticle, { type PhilosophyHistoryArticleData } from "./PhilosophyHistoryArticle";
-import { warringStatesChinaData } from "./philosophy-history-data";
-import BudgetShiftViz from "./warring-states-china-care-ritual-and-standards/viz/BudgetShiftViz";
-import DebateNetworkViz from "./warring-states-china-care-ritual-and-standards/viz/DebateNetworkViz";
-
-const data: PhilosophyHistoryArticleData = {
-  ...warringStatesChinaData,
-  figures: {
-    case: { 0: <BudgetShiftViz /> },
-    picture: { 0: <DebateNetworkViz /> },
-  },
-};
+import Debate from "./warring-states-china-care-ritual-and-standards/Debate";
+import Opening from "./warring-states-china-care-ritual-and-standards/Opening";
+import Reading from "./warring-states-china-care-ritual-and-standards/Reading";
 
 export default function WarringStatesChinaCareRitualAndStandards() {
-  return <PhilosophyHistoryArticle data={data} />;
+  return (
+    <div className="space-y-16">
+      <Opening />
+      <Debate />
+      <Reading />
+    </div>
+  );
 }

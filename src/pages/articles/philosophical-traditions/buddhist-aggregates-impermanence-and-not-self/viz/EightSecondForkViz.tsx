@@ -7,10 +7,10 @@ import SceneShell from "./SceneShell";
 const TRACK = ["몸", "느낌", "지각", "형성", "의식"] as const;
 
 const SCENES = [
-  { label: "8초까지", summary: "몸 → 느낌 → 지각 → 형성", note: "2초씩 나눈 구간은 설명을 위한 가정입니다. 실제 경험은 겹칩니다. 8초에 반격하려는 충동이 있고 아직 어느 쪽으로도 가지 않았습니다.", mode: "start" },
-  { label: "곧바로 반격", summary: "감각·느낌이 다시 커질 수 있음", note: "8초에 곧바로 반격하면 다음 감각과 느낌이 다시 커질 수 있습니다. 그래서 이 갈래에는 앞쪽 과정으로 돌아갈 수 있다는 표시를 달았습니다.", mode: "react" },
-  { label: "한 호흡 관찰", summary: "반격하지 않거나 다른 말을 고름", note: "한 호흡 동안 변화를 관찰하면 반격하지 않거나 다른 말을 고를 수 있습니다. 그렇게 될 수 있다는 것이며 반드시 그렇게 된다는 뜻은 아닙니다.", mode: "observe" },
-  { label: "확인한 것", summary: "조건이 달라지면 다음도 달라짐", note: "두 갈래가 보여 주는 것은 조건에 따른 차이입니다. 관찰하는 영원한 자아가 따로 있다는 결론은 여기서 끌어내지 않습니다.", mode: "result" },
+  { label: "8초까지", summary: "몸 → 느낌 → 지각 → 형성", note: "2초씩 나눈 구간은 설명을 위한 가정이고 실제 경험은 겹친다. 8초에 반격하려는 충동이 있을 뿐, 아직 어느 쪽으로도 가지 않았다.", mode: "start" },
+  { label: "곧바로 반격", summary: "감각·느낌이 다시 커질 수 있음", note: "8초에 곧바로 반격하면 다음 감각과 느낌이 다시 커질 수 있어서, 이 갈래에는 앞쪽 과정으로 돌아갈 수 있다는 표시를 달았다.", mode: "react" },
+  { label: "한 호흡 관찰", summary: "반격하지 않거나 다른 말을 고름", note: "한 호흡 동안 변화를 관찰하면 반격하지 않거나 다른 말을 고를 수 있다. 그렇게 될 수 있다는 것이지 반드시 그렇게 된다는 뜻은 아니다.", mode: "observe" },
+  { label: "확인한 것", summary: "조건이 달라지면 다음도 달라짐", note: "두 갈래가 보여 주는 것은 조건에 따른 차이다. 관찰하는 영원한 자아가 따로 있다는 결론까지 여기서 끌어낼 수는 없다.", mode: "result" },
 ] as const;
 
 function Path({ on, title, result, loop }: { on: boolean; title: string; result: string; loop?: string }) {
@@ -28,8 +28,8 @@ export default function EightSecondForkViz() {
   return (
     <SceneShell
       eyebrow="8초의 갈림길"
-      title="같은 충동에서 다음 과정이 두 갈래로 나뉩니다"
-      description="위 띠는 10초를 2초씩 나눈 가정이고 표시한 칸이 8초 직전까지입니다. 아래는 그 다음에 달라질 수 있는 두 갈래입니다."
+      title="같은 충동, 두 갈래의 다음 과정"
+      description="위 띠는 10초를 2초씩 나눈 가정이며 표시한 칸이 8초 직전까지다. 그 아래에는 다음에 달라질 수 있는 두 갈래를 놓았다."
       ariaLabel="8초에 곧바로 반격하는 갈래와 한 호흡 관찰하는 갈래의 비교"
       scenes={SCENES}
       render={(active) => {

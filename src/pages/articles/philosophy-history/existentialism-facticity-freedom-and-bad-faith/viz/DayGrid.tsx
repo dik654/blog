@@ -14,7 +14,7 @@ const TONE: Record<DayTone, { border: string; fill: string; ink: string; dashed:
   quiet: { border: "#cbd5e1", fill: "transparent", ink: "#94a3b8", dashed: true },
 };
 
-/** 칸 하나가 1시간인 하루 24칸입니다. 칸의 순서와 자리는 장면이 바뀌어도 같습니다. */
+/** 칸 하나가 1시간인 하루 24칸이다. 칸의 순서와 자리는 장면이 바뀌어도 같다. */
 export default function DayGrid({ cells }: { cells: readonly DayCell[] }) {
   return (
     <ol className="grid grid-cols-8 gap-1 sm:grid-cols-12" aria-label="하루 24시간, 칸 하나가 1시간">

@@ -36079,7 +36079,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "타당성 · validity",
     aliases: ["논리적 타당성"],
     definition:
-      "전제를 모두 참이라고 놓았을 때 결론만 거짓인 경우가 없는 추론의 성질입니다. 전제의 실제 참과 결론의 실제 참은 별도로 검사합니다.",
+      "전제를 모두 참이라고 놓았을 때 결론만 거짓인 경우가 없는 추론의 성질이다. 전제의 실제 참과 결론의 실제 참은 별도로 검사한다.",
     canonicalHref: "/philosophy/reasoning/argument-and-counterexample#names",
   },
   "sound-argument": {
@@ -36089,7 +36089,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "건전한 논증 · sound argument",
     aliases: ["건전성"],
     definition:
-      "추론 형식이 타당하고 그 논증의 전제가 실제로 모두 참인 경우입니다. 결론이 우연히 맞은 경우와 구분합니다.",
+      "추론 형식이 타당하고 그 논증의 전제가 실제로 모두 참인 경우다. 결론이 우연히 맞은 경우와 구분한다.",
     canonicalHref: "/philosophy/reasoning/argument-and-counterexample#names",
   },
   "counterexample-method": {
@@ -36099,7 +36099,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "반례 검사",
     aliases: ["counterexample"],
     definition:
-      "전제는 유지하면서 결론만 거짓이 되는 가능한 경우 하나를 만들어, 결론이 반드시 따라온다는 주장을 깨는 검사입니다.",
+      "전제는 유지하면서 결론만 거짓이 되는 가능한 경우 하나를 만들어, 결론이 반드시 따라온다는 주장을 깨는 검사다.",
     canonicalHref:
       "/philosophy/reasoning/argument-and-counterexample#mechanism",
   },
@@ -36110,7 +36110,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "정당화된 참인 믿음",
     aliases: ["JTB", "justified true belief"],
     definition:
-      "어떤 사람이 한 명제를 믿고, 그 명제가 참이며, 그 믿음을 가질 만한 근거가 있다는 세 조건의 결합입니다. 게티어 반례는 이 결합이 지식의 충분조건은 아님을 보입니다.",
+      "어떤 사람이 한 명제를 믿고, 그 명제가 참이며, 그 믿음을 가질 만한 근거가 있다는 세 조건의 결합이다. 게티어 반례는 이 결합이 지식의 충분조건은 아님을 보인다.",
     canonicalHref: "/philosophy/epistemology/knowledge-belief-and-luck#names",
   },
   "epistemic-luck": {
@@ -36120,7 +36120,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "인식적 행운",
     aliases: ["epistemic luck"],
     definition:
-      "믿음을 만든 근거와 실제 사실의 연결이 끊겼는데 별도의 우연으로 믿음이 참이 된 경우처럼, 참에 도달한 방식이 지식으로 인정되기 어려운 행운입니다.",
+      "믿음을 만든 근거와 실제 사실의 연결이 끊겼는데 별도의 우연으로 믿음이 참이 된 경우처럼, 참에 도달한 방식 때문에 지식으로 인정되기 어려운 행운이다.",
     canonicalHref: "/philosophy/epistemology/knowledge-belief-and-luck#names",
   },
   "epistemic-safety": {
@@ -36130,7 +36130,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "인식적 안전성",
     aliases: ["safety condition"],
     definition:
-      "가까운 상황에서도 같은 방식으로 형성한 믿음이 쉽게 거짓이 되지 않아야 한다는 지식 후보 기준입니다. 어떤 상황을 가깝다고 볼지는 추가 설명이 필요합니다.",
+      "가까운 상황에서도 같은 방식으로 형성한 믿음이 쉽게 거짓이 되지 않아야 한다는 지식 후보 기준이다. 어떤 상황을 가깝다고 볼지는 추가 설명이 필요하다.",
     canonicalHref:
       "/philosophy/epistemology/knowledge-belief-and-luck#mechanism",
   },
@@ -36141,7 +36141,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "결과주의적 판단",
     aliases: ["consequentialism"],
     definition:
-      "가능한 행동들이 모든 영향받는 사람에게 만드는 이익과 피해를 비교해 행동을 판단하는 방법입니다. 결과의 종류·분배·불확실성을 어떻게 셀지는 별도로 밝혀야 합니다.",
+      "가능한 행동들이 영향받는 모든 사람에게 만드는 이익과 피해를 비교해 행동을 판단하는 방법이다. 결과의 종류·분배·불확실성을 어떻게 셀지는 따로 밝혀야 한다.",
     canonicalHref: "/philosophy/ethics/consequence-duty-and-character#names",
   },
   "deontological-reasoning": {
@@ -36151,7 +36151,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "의무론적 판단",
     aliases: ["deontology"],
     definition:
-      "결과의 총합과 별개로 사람에게 지켜야 할 원칙·권리·약속과 행동 규칙의 보편화를 검사하는 방법입니다.",
+      "결과의 총합과 별개로 사람에게 지켜야 할 원칙·권리·약속을 따지고 행동 규칙을 보편화할 수 있는지 검사하는 방법이다.",
     canonicalHref: "/philosophy/ethics/consequence-duty-and-character#names",
   },
   "virtue-ethical-reasoning": {
@@ -36161,7 +36161,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "덕 윤리적 판단",
     aliases: ["virtue ethics"],
     definition:
-      "고립된 행동 하나보다 좋은 선택을 반복해서 내리는 성품·습관·실천적 판단을 중심으로 행위를 평가하는 방법입니다.",
+      "고립된 행동 하나보다 좋은 선택을 반복해서 내리는 성품·습관·실천적 판단을 중심에 두고 행위를 평가하는 방법이다.",
     canonicalHref: "/philosophy/ethics/consequence-duty-and-character#names",
   },
   "agrarian-surplus": {
@@ -36268,7 +36268,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "통치받는 사람의 동의",
     aliases: ["consent of the governed"],
     definition:
-      "정치 권력이 구성원의 수락·참여·대표에서 권한을 얻는다는 생각입니다. 실제·묵시적 동의의 범위와 철회·이의 절차를 따로 밝혀야 합니다.",
+      "정치 권력이 구성원의 수락·참여·대표에서 권한을 얻는다는 생각이다. 실제·묵시적 동의의 범위와 철회·이의 절차를 따로 밝혀야 한다.",
     canonicalHref:
       "/philosophy/political-philosophy/consent-liberty-and-legitimate-power#source",
   },
@@ -36279,7 +36279,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "해악 원칙",
     aliases: ["harm principle"],
     definition:
-      "개인에게 강제력을 쓰는 핵심 근거를 타인에게 가는 해악의 방지에서 찾는 기준입니다. 무엇을 해악으로 셀지와 덜 제한적인 대안은 추가 논증이 필요합니다.",
+      "개인에게 강제력을 쓰는 핵심 근거를 타인에게 가는 해악의 방지에서 찾는 기준이다. 무엇을 해악으로 셀지와 덜 제한적인 대안은 추가 논증이 필요하다.",
     canonicalHref:
       "/philosophy/political-philosophy/consent-liberty-and-legitimate-power#comparison",
   },
@@ -36290,7 +36290,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "경험적 증거",
     aliases: ["empirical evidence"],
     definition:
-      "관찰·측정·실험을 정해진 방법으로 얻어 주장을 지지하거나 약하게 만드는 기록입니다. 자료의 생산 방법과 비교 기준을 함께 밝혀야 합니다.",
+      "관찰·측정·실험을 정해진 방법으로 얻어 주장을 지지하거나 약하게 만드는 기록이다. 자료의 생산 방법과 비교 기준을 함께 밝혀야 한다.",
     canonicalHref:
       "/philosophy/philosophy-of-science/evidence-models-and-causal-explanation#names",
   },
@@ -36301,7 +36301,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "과학적 모형",
     aliases: ["scientific model"],
     definition:
-      "대상의 일부 관계를 예측·설명·탐색 같은 목적에 맞게 단순화한 표현입니다. 무엇을 남기고 생략했는지가 적용 범위를 정합니다.",
+      "대상의 일부 관계를 예측·설명·탐색 같은 목적에 맞게 단순화한 표현이다. 무엇을 남기고 생략했는지가 적용 범위를 정한다.",
     canonicalHref:
       "/philosophy/philosophy-of-science/evidence-models-and-causal-explanation#names",
   },
@@ -36312,7 +36312,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "개입주의 인과 검사",
     aliases: ["interventionism", "interventionist causation"],
     definition:
-      "원인 후보를 다른 경로와 독립적으로 바꿨을 때 결과가 어떻게 달라지는지 묻고 그 관계가 여러 개입에서 유지되는지 확인하는 인과 판단 방법입니다.",
+      "원인 후보를 다른 경로와 독립적으로 바꿨을 때 결과가 어떻게 달라지는지 묻고 그 관계가 여러 개입에서 유지되는지 확인하는 인과 판단 방법이다.",
     canonicalHref:
       "/philosophy/philosophy-of-science/evidence-models-and-causal-explanation#comparison",
   },
@@ -36323,7 +36323,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "행동 기준",
     aliases: ["behavioral criterion", "behavioural test"],
     definition:
-      "직접 볼 수 없는 내부 상태 대신 과제에서 드러난 반응으로 능력을 판정하는 기준입니다. 시험이 재는 범위와 시험 밖 주장을 구분해야 합니다.",
+      "직접 볼 수 없는 내부 상태 대신 과제에서 드러난 반응으로 능력을 판정하는 기준이다. 시험이 재는 범위와 시험 밖의 주장을 구분해야 한다.",
     canonicalHref:
       "/philosophy/mind-and-language/behavior-meaning-and-machine-understanding#names",
   },
@@ -36334,7 +36334,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "구문과 의미의 구분",
     aliases: ["syntax–semantics distinction"],
     definition:
-      "기호의 모양·배열을 다루는 형식 규칙과 기호가 대상·상황·사용에서 갖는 뜻을 구분하는 관점입니다.",
+      "기호의 모양과 배열을 다루는 형식 규칙을, 기호가 대상·상황·쓰임에서 갖는 뜻과 구분하는 관점이다.",
     canonicalHref:
       "/philosophy/mind-and-language/behavior-meaning-and-machine-understanding#names",
   },
@@ -36345,7 +36345,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "마음의 의도성",
     aliases: ["intentionality"],
     definition:
-      "믿음·바람·생각 같은 마음 상태가 어떤 대상이나 사태를 향하고 그것에 관한 상태가 되는 성질입니다.",
+      "믿음·바람·생각 같은 마음 상태가 어떤 대상이나 사태를 향해 그것에 관한 상태가 되는 성질이다.",
     canonicalHref:
       "/philosophy/mind-and-language/behavior-meaning-and-machine-understanding#names",
   },
@@ -36444,7 +36444,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "규범적 정치 정당성",
     aliases: ["normative political legitimacy"],
     definition:
-      "어떤 기관이 구성원에게 공동 규칙을 만들고 집행할 도덕적 권리를 가진 상태입니다. 실제로 정당하다고 믿는 사람이 많다는 사실과 구분하며 권한의 출처·범위·절차를 함께 묻습니다.",
+      "어떤 기관이 구성원에게 공동 규칙을 만들고 집행할 도덕적 권리를 가진 상태다. 실제로 정당하다고 믿는 사람이 많다는 사실과 구분하며 권한의 출처·범위·절차를 함께 묻는다.",
     canonicalHref:
       "/philosophy/political-philosophy/consent-liberty-and-legitimate-power#names",
   },
@@ -37405,7 +37405,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "인(仁)",
     aliases: ["ren", "humaneness"],
     definition:
-      "다른 사람을 사람답게 대하고 관계 속 책임을 실천하려는 유가의 도덕적 방향입니다.",
+      "다른 사람을 사람답게 대하고 관계 속 책임을 실천하려는 유가의 도덕적 방향이다.",
     canonicalHref:
       "/philosophy/philosophical-traditions/confucian-ritual-role-and-humane-rule#names",
   },
@@ -37416,7 +37416,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "예(禮)",
     aliases: ["li", "ritual propriety"],
     definition:
-      "도덕적 방향을 몸가짐·말·의례·회의와 정치의 반복 가능한 형식으로 옮기는 유가 개념입니다.",
+      "도덕적 방향을 몸가짐·말·의례·회의와 정치의 반복 가능한 형식으로 옮기는 유가 개념이다.",
     canonicalHref:
       "/philosophy/philosophical-traditions/confucian-ritual-role-and-humane-rule#names",
   },
@@ -37427,7 +37427,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "덕치",
     aliases: ["virtuous government"],
     definition:
-      "지도자의 성품과 모범이 명령과 처벌보다 앞서 사람들이 따를 기준을 만든다는 정치 원리입니다.",
+      "지도자의 성품과 모범이 명령과 처벌보다 앞서 사람들이 따를 기준을 만든다는 정치 원리다.",
     canonicalHref:
       "/philosophy/philosophical-traditions/confucian-ritual-role-and-humane-rule#names",
   },
@@ -37438,7 +37438,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "도(道)",
     aliases: ["Dao", "Way"],
     definition:
-      "고정된 사물 하나보다 세계와 삶이 생겨나고 변하는 길과 질서를 가리키는 도가 개념입니다.",
+      "고정된 사물 하나보다 세계와 삶이 생겨나고 변하는 길과 질서를 가리키는 도가 개념이다.",
     canonicalHref:
       "/philosophy/philosophical-traditions/daoist-names-noncoercive-action-and-change#names",
   },
@@ -37449,7 +37449,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "이름의 구분",
     aliases: ["naming and distinction"],
     definition:
-      "이름이 경험을 분류하고 행동을 가능하게 하면서도 그 구분을 세계 전체로 착각하게 만드는 문제입니다.",
+      "이름이 경험을 분류하고 행동을 가능하게 하면서도 그 구분을 세계 전체로 착각하게 만드는 문제다.",
     canonicalHref:
       "/philosophy/philosophical-traditions/daoist-names-noncoercive-action-and-change#names",
   },
@@ -37460,7 +37460,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "무위",
     aliases: ["wuwei", "noncoercive action"],
     definition:
-      "사물의 흐름을 거스르는 억지 개입을 줄이면서 필요한 작용이 이루어지게 하는 행동 원리입니다.",
+      "사물의 흐름을 거스르는 억지 개입을 줄이면서 필요한 작용이 이루어지게 하는 행동 원리다.",
     canonicalHref:
       "/philosophy/philosophical-traditions/daoist-names-noncoercive-action-and-change#names",
   },
@@ -37471,7 +37471,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "다섯 집합",
     aliases: ["five aggregates", "skandhas"],
     definition:
-      "몸·물질, 느낌, 지각, 의지적 형성, 의식으로 경험을 나눠 살피는 초기 불교의 분석 틀입니다.",
+      "몸·물질, 느낌, 지각, 의지적 형성, 의식으로 경험을 나눠 살피는 초기 불교의 분석 틀이다.",
     canonicalHref:
       "/philosophy/philosophical-traditions/buddhist-aggregates-impermanence-and-not-self#names",
   },
@@ -37482,7 +37482,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "무상",
     aliases: ["anicca", "impermanence"],
     definition:
-      "조건 지어진 현상이 생기고 계속 변하며 사라지는 성격을 가리킵니다.",
+      "조건 지어진 현상이 생기고 계속 변하며 사라지는 성격을 가리킨다.",
     canonicalHref:
       "/philosophy/philosophical-traditions/buddhist-aggregates-impermanence-and-not-self#names",
   },
@@ -37493,7 +37493,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "무아",
     aliases: ["anatta", "not-self"],
     definition:
-      "다섯 집합을 영원하고 독립적이며 완전히 통제되는 자기라고 동일시하기 어렵다는 가르침입니다.",
+      "다섯 집합을 영원하고 독립적이며 완전히 통제되는 자기라고 동일시하기 어렵다는 가르침이다.",
     canonicalHref:
       "/philosophy/philosophical-traditions/buddhist-aggregates-impermanence-and-not-self#names",
   },
@@ -37504,7 +37504,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "다르마와 처지의 의무",
     aliases: ["dharma", "situated duty"],
     definition:
-      "질서·관계·삶의 처지에서 요구되는 올바른 행위와 의무를 가리키는 폭넓은 인도 사상 개념입니다.",
+      "질서·관계·삶의 처지에서 요구되는 올바른 행위와 의무를 폭넓게 가리키는 인도 사상 개념이다.",
     canonicalHref:
       "/philosophy/philosophical-traditions/gita-action-results-and-release#names",
   },
@@ -37515,7 +37515,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "카르마 요가",
     aliases: ["karma yoga", "yoga of action"],
     definition:
-      "행위의 열매를 자기 보상으로 붙잡지 않으면서 필요한 행위를 수행하는 『기타』의 길입니다.",
+      "행위의 열매를 자기 보상으로 붙잡지 않으면서 필요한 행위를 수행하는 『기타』의 길이다.",
     canonicalHref:
       "/philosophy/philosophical-traditions/gita-action-results-and-release#names",
   },
@@ -37526,7 +37526,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "결과 집착",
     aliases: ["attachment to fruits"],
     definition:
-      "특정 결과를 반드시 내 뜻대로 만들고 내 공로와 보상으로 소유해야 한다는 매임입니다.",
+      "특정 결과를 반드시 내 뜻대로 만들고 내 공로와 보상으로 소유해야 한다는 매임이다.",
     canonicalHref:
       "/philosophy/philosophical-traditions/gita-action-results-and-release#names",
   },
@@ -37537,7 +37537,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "팔사파의 자연 인과",
     aliases: ["falsafa", "natural causation"],
     definition:
-      "그리스 철학을 아랍어권에서 번역·변형하며 논증과 자연 사물의 원인을 탐구한 철학 전통의 인과 설명입니다.",
+      "그리스 철학을 아랍어권에서 번역·변형하며 논증과 자연 사물의 원인을 탐구한 철학 전통의 인과 설명이다.",
     canonicalHref:
       "/philosophy/philosophical-traditions/islamic-causation-reason-and-revelation#names",
   },
@@ -37548,7 +37548,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "칼람의 신적 행위",
     aliases: ["kalam", "divine agency"],
     definition:
-      "신·세계·인간 행위를 이성적으로 논증하며 자연 변화에서 신의 능력과 창조를 설명하는 사변 신학의 문제입니다.",
+      "신·세계·인간 행위를 이성적으로 논증하며 자연 변화에서 신의 능력과 창조를 설명하는 사변 신학의 문제다.",
     canonicalHref:
       "/philosophy/philosophical-traditions/islamic-causation-reason-and-revelation#names",
   },
@@ -37559,7 +37559,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "필연적 연결 논쟁",
     aliases: ["necessary connection", "occasionalism debate"],
     definition:
-      "원인과 결과의 결합이 사물 자체의 힘 때문에 달리 될 수 없는지 묻는 인과의 형이상학 논쟁입니다.",
+      "원인과 결과의 결합이 사물 자체의 힘 때문에 달리 될 수 없는지 묻는 인과의 형이상학 논쟁이다.",
     canonicalHref:
       "/philosophy/philosophical-traditions/islamic-causation-reason-and-revelation#names",
   },
@@ -37570,7 +37570,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "아칸 인격론의 인간 지위",
     aliases: ["Akan human being", "biological person"],
     definition:
-      "태어남과 생명에 근거해 인간으로서 기본 대우를 받아야 하는 지위를 아칸 인격 논쟁에서 가리키는 구분입니다.",
+      "태어남과 생명에 근거해 인간으로서 기본 대우를 받아야 하는 지위를 아칸 인격 논쟁에서 가리키는 구분이다.",
     canonicalHref:
       "/philosophy/philosophical-traditions/akan-personhood-community-and-agency#names",
   },
@@ -37581,7 +37581,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "성취하는 도덕적 인격",
     aliases: ["achieved personhood", "moral personhood"],
     definition:
-      "책임·너그러움·공동선을 위한 행동을 반복해 길러지고 인정되는 규범적 사람됨입니다.",
+      "책임·너그러움·공동선을 위한 행동을 거듭해 길러지고 인정되는 규범적 사람됨이다.",
     canonicalHref:
       "/philosophy/philosophical-traditions/akan-personhood-community-and-agency#names",
   },
@@ -37592,7 +37592,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "관계적 행위자성",
     aliases: ["relational agency"],
     definition:
-      "타인과 제도에서 능력을 얻으면서 그 관계를 판단하고 바꿀 수 있는 힘입니다.",
+      "타인과 제도에서 능력을 얻으면서 그 관계를 판단하고 바꿀 수 있는 힘이다.",
     canonicalHref:
       "/philosophy/philosophical-traditions/akan-personhood-community-and-agency#names",
   },
@@ -37602,7 +37602,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "philosophy",
     label: "수적 동일성",
     aliases: ["numerical identity"],
-    definition: "서로 다른 때의 설명이 바로 그 한 대상을 가리키는 관계입니다.",
+    definition: "서로 다른 때의 설명이 바로 그 한 대상을 가리키는 관계다.",
     canonicalHref:
       "/philosophy/philosophy-topics/identity-through-change#names",
   },
@@ -37613,7 +37613,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "질적 변화",
     aliases: ["qualitative change"],
     definition:
-      "한 대상이 시간에 따라 색·부품·모양 같은 성질을 얻거나 잃는 일입니다.",
+      "한 대상이 시간에 따라 색·부품·모양 같은 성질을 얻거나 잃는 일이다.",
     canonicalHref:
       "/philosophy/philosophy-topics/identity-through-change#names",
   },
@@ -37624,7 +37624,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "지속 기준",
     aliases: ["persistence criterion"],
     definition:
-      "무엇이 보존될 때 한 대상이 시간을 건너 계속된다고 볼지 정하는 기준입니다.",
+      "무엇이 보존될 때 한 대상이 시간을 건너 계속된다고 볼지 정하는 기준이다.",
     canonicalHref:
       "/philosophy/philosophy-topics/identity-through-change#names",
   },
@@ -37635,7 +37635,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "대안 가능성",
     aliases: ["alternative possibilities"],
     definition:
-      "행위자가 실제 상황에서 다른 행동을 할 수 있었는지를 묻는 조건입니다.",
+      "행위자가 실제 상황에서 다른 행동을 할 수 있었는지를 묻는 조건이다.",
     canonicalHref:
       "/philosophy/philosophy-topics/free-will-control-and-responsibility#names",
   },
@@ -37646,7 +37646,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "행위의 원천",
     aliases: ["sourcehood", "source control"],
     definition:
-      "행동이 외부 조종보다 행위자 자신의 가치·욕구·숙고에서 나왔는지를 묻습니다.",
+      "행동이 바깥의 조종이 아니라 행위자 자신의 가치·욕구·숙고에서 나왔는지를 묻는다.",
     canonicalHref:
       "/philosophy/philosophy-topics/free-will-control-and-responsibility#names",
   },
@@ -37657,7 +37657,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "책임 통제",
     aliases: ["responsibility-level control"],
     definition:
-      "정보를 이해하고 이유에 반응하며 행동을 조절할 수 있는 능력입니다.",
+      "정보를 이해하고, 이유에 반응하고, 행동을 조절할 수 있는 능력이다.",
     canonicalHref:
       "/philosophy/philosophy-topics/free-will-control-and-responsibility#names",
   },
@@ -37667,7 +37667,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "philosophy",
     label: "지시와 기술",
     aliases: ["reference", "description"],
-    definition: "표현이 대상을 가리키고 성질을 말해 대상을 좁히는 방식입니다.",
+    definition: "표현이 대상을 가리키고 성질을 말해 대상을 좁히는 방식이다.",
     canonicalHref:
       "/philosophy/philosophy-topics/reference-context-and-speech-acts#names",
   },
@@ -37677,7 +37677,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "philosophy",
     label: "맥락 의미",
     aliases: ["contextual meaning"],
-    definition: "화자·시간·장소·앞뒤 대화가 실제 해석에 보태는 부분입니다.",
+    definition: "화자·시간·장소·앞뒤 대화가 실제 해석에 보태는 부분이다.",
     canonicalHref:
       "/philosophy/philosophy-topics/reference-context-and-speech-acts#names",
   },
@@ -37688,7 +37688,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "발화수반력",
     aliases: ["illocutionary force", "speech-act force"],
     definition:
-      "내용을 말하면서 주장·질문·약속·명령 같은 일을 수행하는 힘입니다.",
+      "내용을 말하면서 주장·질문·약속·명령 같은 일을 수행하는 힘이다.",
     canonicalHref:
       "/philosophy/philosophy-topics/reference-context-and-speech-acts#names",
   },
@@ -37698,7 +37698,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "philosophy",
     label: "현상적 성격",
     aliases: ["phenomenal character", "what-it-is-like"],
-    definition: "경험이 당사자에게 어떤 느낌으로 나타나는지를 가리킵니다.",
+    definition: "경험이 당사자에게 어떤 느낌으로 나타나는지를 가리킨다.",
     canonicalHref:
       "/philosophy/philosophy-topics/consciousness-pain-and-other-minds#names",
   },
@@ -37709,7 +37709,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "1인칭·3인칭 증거",
     aliases: ["first-person evidence", "third-person evidence"],
     definition:
-      "자기 경험의 접근과 외부에서 관찰 가능한 행동·몸·뇌 자료의 차이입니다.",
+      "자기 경험의 접근과 외부에서 관찰 가능한 행동·몸·뇌 자료의 차이다.",
     canonicalHref:
       "/philosophy/philosophy-topics/consciousness-pain-and-other-minds#names",
   },
@@ -37720,7 +37720,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "다른 마음 추론",
     aliases: ["other minds inference"],
     definition:
-      "타인의 말·행동·몸을 가장 잘 설명하는 경험과 생각을 판단하는 과정입니다.",
+      "타인의 말·행동·몸을 가장 잘 설명하는 경험과 생각을 판단하는 과정이다.",
     canonicalHref:
       "/philosophy/philosophy-topics/consciousness-pain-and-other-minds#names",
   },
@@ -37731,7 +37731,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "미적 판단",
     aliases: ["aesthetic judgment"],
     definition:
-      "작품이나 장면의 형식·표현·아름다움 같은 성격을 이유와 함께 평가하는 판단입니다.",
+      "작품이나 장면의 형식·표현·아름다움 같은 성격을 이유와 함께 평가하는 판단이다.",
     canonicalHref:
       "/philosophy/philosophy-topics/aesthetic-taste-judgment-and-context#names",
   },
@@ -37742,7 +37742,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "훈련된 취향",
     aliases: ["trained taste", "practice and comparison"],
     definition:
-      "반복 관찰과 다양한 비교로 미세한 차이를 보고 편견을 점검하는 능력입니다.",
+      "거듭 관찰하고 여러모로 비교해 미세한 차이를 보고 편견을 점검하는 능력이다.",
     canonicalHref:
       "/philosophy/philosophy-topics/aesthetic-taste-judgment-and-context#names",
   },
@@ -37753,7 +37753,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "미적 맥락",
     aliases: ["aesthetic context"],
     definition:
-      "장르·전통·제작 조건·전시 방식과 역사가 판단에 주는 정보입니다.",
+      "장르·전통·제작 조건·전시 방식과 역사가 판단에 주는 정보다.",
     canonicalHref:
       "/philosophy/philosophy-topics/aesthetic-taste-judgment-and-context#names",
   },
@@ -37764,7 +37764,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "주관적 끌림",
     aliases: ["subjective attraction", "subjectivism about meaning"],
     definition:
-      "활동·관계·목표를 자기 것으로 여기고 관심과 만족을 느끼는 조건입니다.",
+      "활동·관계·목표를 자기 것으로 여기고 관심과 만족을 느끼는 조건이다.",
     canonicalHref:
       "/philosophy/philosophy-topics/meaning-in-life-attraction-worth-and-commitment#names",
   },
@@ -37775,7 +37775,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "객관적 가치",
     aliases: ["objective worth", "objectivism about meaning"],
     definition:
-      "현재 선호와 별개로 지식·우정·창작·돌봄처럼 추구할 이유가 있다고 평가되는 좋음입니다.",
+      "현재 선호와 별개로 지식·우정·창작·돌봄처럼 추구할 이유가 있다고 평가되는 좋음이다.",
     canonicalHref:
       "/philosophy/philosophy-topics/meaning-in-life-attraction-worth-and-commitment#names",
   },
@@ -37786,7 +37786,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "의미의 결합 관점",
     aliases: ["hybrid theory of meaning in life"],
     definition:
-      "마음이 끌리는 참여와 가치 있는 대상이 만날 때 의미가 생긴다고 보는 관점입니다.",
+      "마음이 끌리는 참여와 가치 있는 대상이 만날 때 의미가 생긴다고 보는 관점이다.",
     canonicalHref:
       "/philosophy/philosophy-topics/meaning-in-life-attraction-worth-and-commitment#names",
   },
@@ -39072,7 +39072,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "소크라테스식 문답 검사",
     aliases: ["Socratic elenchus"],
     definition:
-      "상대가 내놓은 정의에서 질문과 반례로 모순 또는 앎의 한계를 드러내는 대화 방식입니다.",
+      "상대가 내놓은 정의에서 질문과 반례로 모순 또는 앎의 한계를 드러내는 대화 방식이다.",
     canonicalHref:
       "/philosophy/philosophy-history/ancient-mediterranean-inquiry-virtue-and-control#names",
   },
@@ -39083,7 +39083,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "아리스토텔레스의 습관화된 덕",
     aliases: ["habituated virtue"],
     definition:
-      "좋은 선택을 반복하고 상황에 맞는 실천적 판단을 길러 좋은 삶을 이루는 성품 개념입니다.",
+      "좋은 선택을 반복하고 상황에 맞는 실천적 판단을 길러 좋은 삶을 이루는 성품 개념이다.",
     canonicalHref:
       "/philosophy/philosophy-history/ancient-mediterranean-inquiry-virtue-and-control#names",
   },
@@ -39094,7 +39094,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "스토아의 통제 구분",
     aliases: ["Stoic dichotomy of control"],
     definition:
-      "자신의 판단·의도·행동과 몸·평판·승리처럼 완전히 맡을 수 없는 결과를 나누는 훈련입니다.",
+      "자신의 판단·의도·행동과, 몸·평판·승리처럼 완전히 맡을 수 없는 결과를 나누는 훈련이다.",
     canonicalHref:
       "/philosophy/philosophy-history/ancient-mediterranean-inquiry-virtue-and-control#names",
   },
@@ -39105,7 +39105,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "묵가의 겸애",
     aliases: ["jian ai", "impartial care"],
     definition:
-      "자기 집단의 이익 때문에 다른 집과 나라를 해치지 않고 서로의 이익을 함께 고려하라는 묵가의 원리입니다.",
+      "자기 집단의 이익 때문에 다른 집과 나라를 해치지 말고 서로의 이익을 함께 고려하라는 묵가의 원리다.",
     canonicalHref:
       "/philosophy/philosophy-history/warring-states-china-care-ritual-and-standards#names",
   },
@@ -39116,7 +39116,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "행정 표준 fa",
     aliases: ["fa", "administrative standards"],
     definition:
-      "관리의 말·성과·직책·상벌을 반복 가능한 기준에 맞춰 조직을 통제하는 전국시대의 행정 개념입니다.",
+      "관리의 말·성과·직책·상벌을 반복 가능한 기준에 맞춰 조직을 통제하는 전국시대의 행정 개념이다.",
     canonicalHref:
       "/philosophy/philosophy-history/warring-states-china-care-ritual-and-standards#names",
   },
@@ -39127,7 +39127,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "전국시대 사상 경쟁망",
     aliases: ["Warring States philosophical competition"],
     definition:
-      "유가·묵가·도가·법가로 후대에 분류된 저자와 문헌이 서로 비판하고 개념을 빌리며 통치 답안을 바꾼 논쟁망입니다.",
+      "유가·묵가·도가·법가로 후대에 분류된 저자와 문헌이 서로 비판하고 개념을 빌리며 통치 답안을 바꾼 논쟁망이다.",
     canonicalHref:
       "/philosophy/philosophy-history/warring-states-china-care-ritual-and-standards#names",
   },
@@ -39138,7 +39138,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "프라마나 인식론",
     aliases: ["pramāṇa"],
     definition:
-      "믿음의 내용만이 아니라 그 믿음을 지식으로 만드는 신뢰할 만한 인식 통로와 오류 조건을 연구하는 인도 철학의 틀입니다.",
+      "믿음의 내용만이 아니라 그 믿음을 지식으로 만드는 신뢰할 만한 인식 통로와 오류 조건을 연구하는 인도 철학의 틀이다.",
     canonicalHref:
       "/philosophy/philosophy-history/classical-india-pramana-self-and-liberation#names",
   },
@@ -39149,7 +39149,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "나이야의 네 프라마나",
     aliases: ["Nyāya four pramāṇas"],
     definition:
-      "나이야가 지각·추론·비교·신뢰할 만한 말의 네 통로를 서로 다른 지식 수단으로 인정하는 분류입니다.",
+      "나이야가 지각·추론·비교·신뢰할 만한 말의 네 통로를 서로 다른 지식 수단으로 인정하는 분류다.",
     canonicalHref:
       "/philosophy/philosophy-history/classical-india-pramana-self-and-liberation#names",
   },
@@ -39160,7 +39160,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "불교 인식론의 두 프라마나",
     aliases: ["Buddhist two pramāṇas"],
     definition:
-      "디그나가와 다르마키르티 계열이 지각과 추론을 두 기본 지식 수단으로 두고 말과 비교를 추론 관계 안에서 설명하는 분류입니다.",
+      "디그나가와 다르마키르티 계열이 지각과 추론을 두 기본 지식 수단으로 두고 말과 비교를 추론 관계 안에서 설명하는 분류다.",
     canonicalHref:
       "/philosophy/philosophy-history/classical-india-pramana-self-and-liberation#names",
   },
@@ -39171,7 +39171,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "번역·주석 사슬",
     aliases: ["translation-commentary chain"],
     definition:
-      "문헌을 다른 언어로 옮긴 뒤 주석·요약·반박·재번역을 거치며 새 개념과 논쟁을 만드는 지식 이동 과정입니다.",
+      "문헌을 다른 언어로 옮긴 뒤 주석·요약·반박·재번역을 거치며 새 개념과 논쟁을 만드는 지식 이동 과정이다.",
     canonicalHref:
       "/philosophy/philosophy-history/islamic-philosophy-translation-illumination-and-being#names",
   },
@@ -39182,7 +39182,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "조명 철학의 앎",
     aliases: ["Illuminationism", "ishrāq"],
     definition:
-      "수흐라와르디 계열에서 논증과 함께 자기 현전과 빛의 위계로 앎과 실재를 설명하는 접근입니다.",
+      "수흐라와르디 계열에서 논증과 함께 자기 현전과 빛의 위계로 앎과 실재를 설명하는 접근이다.",
     canonicalHref:
       "/philosophy/philosophy-history/islamic-philosophy-translation-illumination-and-being#names",
   },
@@ -39193,7 +39193,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "존재의 우위",
     aliases: ["primacy of existence", "aṣālat al-wujūd"],
     definition:
-      "물라 사드라의 철학에서 구체적으로 실재하는 것은 존재이고 본질은 마음이 구분한 방식이라고 보는 중심 주장입니다.",
+      "물라 사드라의 철학에서 구체적으로 실재하는 것은 존재이고 본질은 마음이 구분한 방식이라고 보는 중심 주장이다.",
     canonicalHref:
       "/philosophy/philosophy-history/islamic-philosophy-translation-illumination-and-being#names",
   },
@@ -39204,7 +39204,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "방법적 의심",
     aliases: ["methodic doubt"],
     definition:
-      "의심 가능한 믿음을 절차적으로 보류해 확실한 출발점과 그 정당화 범위를 찾는 방법입니다.",
+      "의심할 수 있는 믿음을 절차에 따라 보류해 확실한 출발점과 그 정당화 범위를 찾는 방법이다.",
     canonicalHref:
       "/philosophy/philosophy-history/early-modern-europe-doubt-experience-and-causality#names",
   },
@@ -39215,7 +39215,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "인과 기대의 습관",
     aliases: ["causal habit", "custom"],
     definition:
-      "반복된 선후 관계가 다음에도 같은 사건이 이어질 것이라는 강한 기대를 마음에 만드는 흄의 설명입니다.",
+      "반복된 선후 관계가 다음에도 같은 사건이 이어지리라는 강한 기대를 마음에 만든다는 흄의 설명이다.",
     canonicalHref:
       "/philosophy/philosophy-history/early-modern-europe-doubt-experience-and-causality#names",
   },
@@ -39226,7 +39226,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "선험적 인과 범주",
     aliases: ["category of causality"],
     definition:
-      "사건을 주관적 인상 순서가 아니라 객관적 시간 순서로 경험하는 데 필요한 이해의 규칙이라는 칸트의 주장입니다.",
+      "사건을 주관적 인상의 순서가 아니라 객관적 시간 순서로 경험하는 데 필요한 이해의 규칙이라는 칸트의 주장이다.",
     canonicalHref:
       "/philosophy/philosophy-history/early-modern-europe-doubt-experience-and-causality#names",
   },
@@ -39237,7 +39237,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "이중의식",
     aliases: ["double consciousness"],
     definition:
-      "억압받는 집단의 사람이 자기 눈과 지배 사회가 자신을 보는 눈을 동시에 의식하며 생기는 갈등과 통찰을 가리키는 뒤부아의 개념입니다.",
+      "억압받는 집단의 사람이 자기 눈과 지배 사회가 자신을 보는 눈을 동시에 의식하며 생기는 갈등과 통찰을 가리키는 뒤부아의 개념이다.",
     canonicalHref:
       "/philosophy/philosophy-history/colonial-modernity-race-and-decolonization#names",
   },
@@ -39248,7 +39248,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "식민 주체 형성",
     aliases: ["colonial subject formation"],
     definition:
-      "식민 법·교육·언어·공간·폭력과 타인의 시선이 피지배자의 몸과 자기 이해, 행동 가능성을 길들이는 과정입니다.",
+      "식민 법·교육·언어·공간·폭력과 타인의 시선이 피지배자의 몸과 자기 이해, 행동 가능성을 길들이는 과정이다.",
     canonicalHref:
       "/philosophy/philosophy-history/colonial-modernity-race-and-decolonization#names",
   },
@@ -39259,7 +39259,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "탈식민 실천",
     aliases: ["decolonial practice"],
     definition:
-      "독립 선언을 넘어 식민 통치가 남긴 제도·지식·문화·자기 이해의 관계를 바꾸는 집단적 작업입니다.",
+      "독립 선언을 넘어 식민 통치가 남긴 제도·지식·문화·자기 이해의 관계를 바꾸는 집단적 작업이다.",
     canonicalHref:
       "/philosophy/philosophy-history/colonial-modernity-race-and-decolonization#names",
   },
@@ -39270,7 +39270,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "중세의 번역·주석망",
     aliases: ["medieval translation-commentary network"],
     definition:
-      "원문이 여러 언어의 번역·요약·주석·반박·재번역을 거치며 새 독자와 논쟁을 만드는 관계망입니다.",
+      "원문이 여러 언어의 번역·요약·주석·반박·재번역을 거치며 새 독자와 논쟁을 만드는 관계망이다.",
     canonicalHref:
       "/philosophy/philosophy-history/medieval-translation-reason-and-revelation#names",
   },
@@ -39281,7 +39281,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "스콜라식 문답",
     aliases: ["scholastic quaestio", "quaestio method"],
     definition:
-      "한 질문에 찬반 논거를 먼저 놓고 구분과 답을 제시한 뒤 각각의 반론에 답하는 수업·저술 방법입니다.",
+      "한 질문에 찬반 논거를 먼저 놓고 구분과 답을 제시한 뒤 반론 하나하나에 답하는 수업·저술 방법이다.",
     canonicalHref:
       "/philosophy/philosophy-history/medieval-translation-reason-and-revelation#names",
   },
@@ -39292,7 +39292,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "부정 신학과 언어의 한계",
     aliases: ["negative theology", "apophatic theology"],
     definition:
-      "신을 인간 사물처럼 긍정하는 말의 한계를 지키기 위해 무엇이 아닌지를 말하는 접근입니다.",
+      "신을 인간 사물처럼 긍정하는 말의 한계를 지키려고 무엇이 아닌지를 말하는 접근이다.",
     canonicalHref:
       "/philosophy/philosophy-history/medieval-translation-reason-and-revelation#names",
   },
@@ -39303,7 +39303,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "이치와 기",
     aliases: ["li and qi", "理氣"],
     definition:
-      "사물과 관계가 마땅히 작동하는 질서인 이치와 그 질서가 구체적으로 드러나는 재료·힘인 기를 함께 설명하는 틀입니다.",
+      "사물과 관계가 마땅히 작동하는 질서인 이치와 그 질서가 구체적으로 드러나는 재료·힘인 기를 함께 설명하는 틀이다.",
     canonicalHref:
       "/philosophy/philosophy-history/song-ming-confucianism-pattern-heartmind-and-action#names",
   },
@@ -39314,7 +39314,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "격물궁리",
     aliases: ["investigation of things", "格物窮理"],
     definition:
-      "사물·문헌·관계의 이치를 끝까지 살피며 앎과 자기 수양을 넓히는 주희 계열의 공부입니다.",
+      "사물·문헌·관계의 이치를 끝까지 살피며 앎과 자기 수양을 넓히는 주희 계열의 공부다.",
     canonicalHref:
       "/philosophy/philosophy-history/song-ming-confucianism-pattern-heartmind-and-action#names",
   },
@@ -39325,7 +39325,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "지행합일",
     aliases: ["unity of knowledge and action", "知行合一"],
     definition:
-      "참으로 아는 일에는 그에 맞는 동기와 행동이 이미 포함된다는 왕양명의 주장입니다.",
+      "참으로 아는 일에는 그에 맞는 동기와 행동이 이미 포함된다는 왕양명의 주장이다.",
     canonicalHref:
       "/philosophy/philosophy-history/song-ming-confucianism-pattern-heartmind-and-action#names",
   },
@@ -39336,7 +39336,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "새 나이야의 분석",
     aliases: ["Navya-Nyāya", "New Logic"],
     definition:
-      "강게샤 이후 지식·언어·대상 관계의 모호함을 정밀한 기술 어휘로 분해하고 논증의 성립 조건을 검사한 방법입니다.",
+      "강게샤 이후 지식·언어·대상 관계의 모호함을 정밀한 기술 어휘로 분해하고 논증의 성립 조건을 검사한 방법이다.",
     canonicalHref:
       "/philosophy/philosophy-history/early-modern-india-new-nyaya-analysis-and-language#names",
   },
@@ -39347,7 +39347,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "한정자·관계 분석",
     aliases: ["qualifier relation analysis", "avacchedaka analysis"],
     definition:
-      "어떤 대상이 어떤 성질과 관계에 의해 가려지는지 드러내 모호한 지시와 범위를 좁히는 분석입니다.",
+      "어떤 대상이 어떤 성질과 관계에 의해 가려지는지 드러내 모호한 지시와 범위를 좁히는 분석이다.",
     canonicalHref:
       "/philosophy/philosophy-history/early-modern-india-new-nyaya-analysis-and-language#names",
   },
@@ -39358,7 +39358,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "인식 사건 분석",
     aliases: ["cognition event analysis", "jñāna analysis"],
     definition:
-      "누가 무엇을 어떤 인식 통로와 조건에서 알았는지 하나의 인식 사건으로 분해해 참과 오류의 원인을 찾는 방법입니다.",
+      "누가 무엇을 어떤 인식 통로와 조건에서 알았는지 하나의 인식 사건으로 분해해 참과 오류의 원인을 찾는 방법이다.",
     canonicalHref:
       "/philosophy/philosophy-history/early-modern-india-new-nyaya-analysis-and-language#names",
   },
@@ -39369,7 +39369,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "프래그머틱 격률",
     aliases: ["pragmatic maxim"],
     definition:
-      "어떤 개념이 참일 때 예상되는 실제 효과와 가능한 개입의 차이를 밝혀 그 개념의 뜻을 분명히 하는 방법입니다.",
+      "어떤 개념이 참일 때 예상되는 실제 효과와 가능한 개입의 차이를 밝혀 그 개념의 뜻을 분명히 하는 방법이다.",
     canonicalHref:
       "/philosophy/philosophy-history/modern-methods-pragmatism-analysis-and-phenomenology#names",
   },
@@ -39380,7 +39380,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "개념 분석",
     aliases: ["conceptual analysis"],
     definition:
-      "주장의 핵심 개념, 사용 조건, 논리적 관계와 반례를 밝혀 무엇을 말하고 있는지 검사하는 여러 방법입니다.",
+      "주장의 핵심 개념, 사용 조건, 논리적 관계와 반례를 밝혀 무엇을 말하고 있는지 검사하는 여러 방법이다.",
     canonicalHref:
       "/philosophy/philosophy-history/modern-methods-pragmatism-analysis-and-phenomenology#names",
   },
@@ -39391,7 +39391,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "현상학적 기술",
     aliases: ["phenomenological description"],
     definition:
-      "설명을 성급히 원인 이론으로 바꾸기 전에 몸·시간·공간·대상과 함께 나타나는 경험의 구조를 자세히 기술하는 방법입니다.",
+      "설명을 성급히 원인 이론으로 바꾸기 전에 몸·시간·공간·대상과 함께 나타나는 경험의 구조를 자세히 기술하는 방법이다.",
     canonicalHref:
       "/philosophy/philosophy-history/modern-methods-pragmatism-analysis-and-phenomenology#names",
   },
@@ -39402,7 +39402,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "입장 인식론",
     aliases: ["standpoint epistemology"],
     definition:
-      "지식이 사회적 위치와 노동 분업 속에서 만들어지며 주변화된 위치에서 지배 질서가 가린 관계를 발견할 가능성이 있다는 인식론입니다.",
+      "지식이 사회적 위치와 노동 분업 속에서 만들어지며 주변화된 위치에서 지배 질서가 가린 관계를 발견할 가능성이 있다는 인식론이다.",
     canonicalHref:
       "/philosophy/philosophy-history/feminist-philosophy-standpoint-care-and-intersectionality#names",
   },
@@ -39413,7 +39413,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "돌봄 윤리",
     aliases: ["ethics of care"],
     definition:
-      "자율적 개인만을 기본 단위로 두지 않고 의존·관계·응답 책임과 돌봄 노동의 실제 조건을 도덕 판단에 넣는 접근입니다.",
+      "자율적 개인만을 기본 단위로 두지 않고 의존·관계·응답 책임과 돌봄 노동의 실제 조건을 도덕 판단에 넣는 접근이다.",
     canonicalHref:
       "/philosophy/philosophy-history/feminist-philosophy-standpoint-care-and-intersectionality#names",
   },
@@ -39424,7 +39424,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "교차성 분석",
     aliases: ["intersectionality"],
     definition:
-      "성별·인종화·계급·장애 같은 권력 축이 더해지는 수준을 넘어 특정 제도에서 함께 작동해 고유한 누락을 만드는 방식을 분석합니다.",
+      "성별·인종화·계급·장애 같은 권력 축이 더해지는 수준을 넘어 특정 제도에서 함께 작동해 고유한 누락을 만드는 방식을 분석한다.",
     canonicalHref:
       "/philosophy/philosophy-history/feminist-philosophy-standpoint-care-and-intersectionality#names",
   },
@@ -39435,7 +39435,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "땅에 근거한 규범",
     aliases: ["land-based normativity"],
     definition:
-      "땅을 교환 가능한 면적만으로 보지 않고 생계·친족·의례·책임·세대 간 관계가 규범을 만드는 자리로 이해하는 접근입니다.",
+      "땅을 교환 가능한 면적만으로 보지 않고 생계·친족·의례·책임·세대 간 관계가 규범을 만드는 자리로 이해하는 접근이다.",
     canonicalHref:
       "/philosophy/philosophy-history/indigenous-land-and-latin-american-liberation#names",
   },
@@ -39446,7 +39446,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "식민적 지움",
     aliases: ["colonial erasure", "terra nullius"],
     definition:
-      "식민 법·지도·기록이 기존 공동체의 이용·법·지식과 정치적 주체성을 보이지 않는 것으로 만드는 과정입니다.",
+      "식민 법·지도·기록이 기존 공동체의 이용·법·지식과 정치적 주체성을 보이지 않는 것으로 만드는 과정이다.",
     canonicalHref:
       "/philosophy/philosophy-history/indigenous-land-and-latin-american-liberation#names",
   },
@@ -39460,7 +39460,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "filosofía de la liberación",
     ],
     definition:
-      "보편을 말해 온 철학의 위치와 식민성·의존을 비판하고 배제된 사람의 요구에서 책임 있는 사유와 실천을 시작하는 흐름입니다.",
+      "보편을 말해 온 철학의 위치와 식민성·의존을 비판하고 배제된 사람의 요구에서 책임 있는 사유와 실천을 시작하는 흐름이다.",
     canonicalHref:
       "/philosophy/philosophy-history/indigenous-land-and-latin-american-liberation#names",
   },
@@ -40064,7 +40064,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "초월론적 조건",
     aliases: ["transcendental condition"],
     definition:
-      "대상을 경험하고 판단하려면 이미 작동해야 하는 인식의 조건입니다.",
+      "대상을 경험하고 판단하려면 이미 작동해야 하는 인식의 조건이다.",
     canonicalHref:
       "/philosophy/philosophy-history/german-idealism-self-consciousness-recognition-and-history#names",
   },
@@ -40075,7 +40075,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "자기 활동",
     aliases: ["self-positing activity"],
     definition:
-      "자아를 고정된 물건보다 이유를 세우고 자신을 규정하는 활동으로 보는 관점입니다.",
+      "자아를 고정된 물건보다 이유를 세우고 자신을 규정하는 활동으로 보는 관점이다.",
     canonicalHref:
       "/philosophy/philosophy-history/german-idealism-self-consciousness-recognition-and-history#names",
   },
@@ -40086,7 +40086,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "상호 인정",
     aliases: ["mutual recognition", "Anerkennung"],
     definition:
-      "서로를 이유·권리·자유를 가진 주체로 받아들이고 행동 범위를 조정하는 관계입니다.",
+      "서로를 이유·권리·자유를 가진 주체로 받아들이고 행동 범위를 조정하는 관계다.",
     canonicalHref:
       "/philosophy/philosophy-history/german-idealism-self-consciousness-recognition-and-history#names",
   },
@@ -40097,7 +40097,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "사실성",
     aliases: ["facticity"],
     definition:
-      "몸·과거·사회적 위치처럼 이미 주어져 지금의 선택을 제한하는 조건입니다.",
+      "몸·과거·사회적 위치처럼 이미 주어져 지금의 선택을 제한하는 조건이다.",
     canonicalHref:
       "/philosophy/philosophy-history/existentialism-facticity-freedom-and-bad-faith#names",
   },
@@ -40108,7 +40108,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "실존적 초월",
     aliases: ["existential transcendence"],
     definition:
-      "주어진 조건을 해석하고 아직 없는 가능성을 향해 계획하고 행동하는 움직임입니다.",
+      "주어진 조건을 해석하고 아직 없는 가능성을 향해 계획하고 행동하는 움직임이다.",
     canonicalHref:
       "/philosophy/philosophy-history/existentialism-facticity-freedom-and-bad-faith#names",
   },
@@ -40119,7 +40119,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "나쁜 믿음",
     aliases: ["bad faith", "mauvaise foi"],
     definition:
-      "사실성과 가능성 중 하나만 내세워 자신의 상황과 선택을 왜곡하는 태도입니다.",
+      "사실성과 가능성 중 하나만 내세워 자신의 상황과 선택을 왜곡하는 태도다.",
     canonicalHref:
       "/philosophy/philosophy-history/existentialism-facticity-freedom-and-bad-faith#names",
   },
@@ -40130,7 +40130,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "해석학적 순환",
     aliases: ["hermeneutic circle"],
     definition:
-      "부분을 전체로 읽고 달라진 전체 이해로 부분을 다시 읽는 왕복입니다.",
+      "부분을 전체로 읽고, 달라진 전체 이해로 부분을 다시 읽는 왕복이다.",
     canonicalHref:
       "/philosophy/philosophy-history/hermeneutics-part-whole-prejudice-and-understanding#names",
   },
@@ -40141,7 +40141,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "선이해",
     aliases: ["fore-understanding", "pre-understanding", "Vorurteil"],
     definition:
-      "읽기 전에 이미 가진 언어·경험·기대이며 질문을 시작하게 하는 조건입니다.",
+      "읽기 전에 이미 가진 언어·경험·기대이며 질문을 시작하게 하는 조건이다.",
     canonicalHref:
       "/philosophy/philosophy-history/hermeneutics-part-whole-prejudice-and-understanding#names",
   },
@@ -40152,7 +40152,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "지평 융합",
     aliases: ["fusion of horizons", "Horizontverschmelzung"],
     definition:
-      "낯선 문헌과 현재 독자의 질문이 대화하며 새 이해의 문맥을 만드는 과정입니다.",
+      "낯선 문헌과 현재 독자의 질문이 대화하며 새 이해의 문맥을 만드는 과정이다.",
     canonicalHref:
       "/philosophy/philosophy-history/hermeneutics-part-whole-prejudice-and-understanding#names",
   },
@@ -40163,7 +40163,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "내재적 비판",
     aliases: ["immanent critique"],
     definition:
-      "제도가 스스로 인정한 기준과 실제 작동의 모순에서 비판을 시작하는 방법입니다.",
+      "제도가 스스로 인정한 기준과 실제 작동의 모순에서 비판을 시작하는 방법이다.",
     canonicalHref:
       "/philosophy/philosophy-history/critical-theory-immanent-critique-ideology-and-emancipation#names",
   },
@@ -40174,7 +40174,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "이데올로기 비판",
     aliases: ["ideology critique"],
     definition:
-      "지배 관계를 자연스럽고 피할 수 없는 것으로 보이게 하는 생각·관행·감정을 분석하는 방법입니다.",
+      "지배 관계를 자연스럽고 피할 수 없는 것으로 보이게 하는 생각·관행·감정을 분석하는 방법이다.",
     canonicalHref:
       "/philosophy/philosophy-history/critical-theory-immanent-critique-ideology-and-emancipation#names",
   },
@@ -40185,7 +40185,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "도구적 이성",
     aliases: ["instrumental reason"],
     definition:
-      "목표의 정당성보다 정해진 목표를 이루는 수단 계산만 앞서는 이성의 사용입니다.",
+      "목표의 정당성보다 정해진 목표를 이루는 수단 계산만 앞서는 이성의 사용이다.",
     canonicalHref:
       "/philosophy/philosophy-history/critical-theory-immanent-critique-ideology-and-emancipation#names",
   },
@@ -40196,7 +40196,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "관찰 문장",
     aliases: ["observation sentence", "protocol sentence"],
     definition:
-      "특정 조건과 시각에 무엇을 기록했는지 공동으로 검사할 수 있게 쓴 문장입니다.",
+      "특정 조건과 시각에 무엇을 기록했는지 여럿이 함께 검사할 수 있게 쓴 문장이다.",
     canonicalHref:
       "/philosophy/philosophy-history/logical-empiricism-observation-confirmation-and-theory-language#names",
   },
@@ -40207,7 +40207,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "확인 관계",
     aliases: ["confirmation relation"],
     definition:
-      "관찰 증거가 가설을 얼마나, 어떤 조건에서 지지하는지 나타내는 관계입니다.",
+      "관찰 증거가 가설을 얼마나, 어떤 조건에서 지지하는지 나타내는 관계다.",
     canonicalHref:
       "/philosophy/philosophy-history/logical-empiricism-observation-confirmation-and-theory-language#names",
   },
@@ -40218,7 +40218,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "이론 언어",
     aliases: ["theoretical language"],
     definition:
-      "직접 보이지 않는 대상과 관계를 포함해 예측과 설명을 만드는 용어 체계입니다.",
+      "직접 보이지 않는 대상과 관계까지 담아 예측과 설명을 만드는 용어 체계다.",
     canonicalHref:
       "/philosophy/philosophy-history/logical-empiricism-observation-confirmation-and-theory-language#names",
   },
@@ -40229,7 +40229,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "쓰임과 문맥",
     aliases: ["use and context"],
     definition:
-      "표현의 역할을 실제 활동·관계·앞뒤 발화에서 확인하는 접근입니다.",
+      "표현의 역할을 실제 활동·관계·앞뒤 발화에서 확인하는 접근이다.",
     canonicalHref:
       "/philosophy/philosophy-history/ordinary-language-use-context-and-speech-acts#names",
   },
@@ -40239,7 +40239,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "philosophy",
     label: "발화행위",
     aliases: ["speech act", "illocution"],
-    definition: "말함으로써 수행하는 약속·질문·경고·사과·임명 같은 행위입니다.",
+    definition: "말함으로써 수행하는 약속·질문·경고·사과·임명 같은 행위다.",
     canonicalHref:
       "/philosophy/philosophy-history/ordinary-language-use-context-and-speech-acts#names",
   },
@@ -40250,7 +40250,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "적정 조건",
     aliases: ["felicity conditions"],
     definition:
-      "발화행위가 제대로 성립하고 수행되려면 필요한 권한·절차·진지함·이해의 조건입니다.",
+      "발화행위가 제대로 성립하고 수행되려면 필요한 권한·절차·진지함·이해의 조건이다.",
     canonicalHref:
       "/philosophy/philosophy-history/ordinary-language-use-context-and-speech-acts#names",
   },
@@ -92978,63 +92978,63 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "logical-validity",
     relation: "evaluates",
     reason:
-      "전제가 참이고 결론만 거짓인 경우를 찾는 검사가 타당성의 실패를 직접 판정합니다.",
+      "전제가 참이고 결론만 거짓인 경우를 찾는 검사가 타당성의 실패를 직접 판정한다.",
   },
   {
     from: "logical-validity",
     to: "sound-argument",
     relation: "prerequisite",
     reason:
-      "건전한 논증이 되려면 실제 전제의 참을 보기 전에 추론 형식이 먼저 타당해야 합니다.",
+      "건전한 논증이 되려면 실제 전제의 참을 보기 전에 추론 형식이 먼저 타당해야 한다.",
   },
   {
     from: "sound-argument",
     to: "counterexample-method",
     relation: "constrains",
     reason:
-      "결론이 참인 것만으로 건전성을 인정하지 않고 반례와 전제 검사를 모두 통과하도록 제한합니다.",
+      "결론이 참인 것만으로 건전성을 인정하지 않고 반례와 전제 검사를 모두 통과하도록 제한한다.",
   },
   {
     from: "epistemic-luck",
     to: "justified-true-belief",
     relation: "constrains",
     reason:
-      "정당화·참·믿음을 모두 갖춰도 사실과 근거 사이에 행운이 끼면 지식의 충분조건이 되지 못합니다.",
+      "정당화·참·믿음을 모두 갖춰도 사실과 근거 사이에 행운이 끼면 지식의 충분조건이 되지 못한다.",
   },
   {
     from: "epistemic-safety",
     to: "epistemic-luck",
     relation: "evaluates",
     reason:
-      "가까운 경우에 쉽게 거짓이 되는지 확인해 멈춘 시계 같은 행운을 드러냅니다.",
+      "가까운 경우에 쉽게 거짓이 되는지 확인해 멈춘 시계 같은 행운을 드러낸다.",
   },
   {
     from: "justified-true-belief",
     to: "epistemic-safety",
     relation: "extends",
     reason:
-      "세 조건만으로 남는 게티어 문제를 줄이기 위해 사실 추적의 안정성을 추가로 검사합니다.",
+      "세 조건만으로는 남는 게티어 문제를 줄이려고 사실 추적의 안정성을 추가로 검사한다.",
   },
   {
     from: "consequentialist-reasoning",
     to: "deontological-reasoning",
     relation: "contrasts",
     reason:
-      "총 결과를 비교하는 질문과 결과와 별도로 지켜야 할 권리·원칙을 묻는 질문은 같은 행동의 다른 실패를 찾습니다.",
+      "총 결과를 비교하는 질문과 결과와 별도로 지켜야 할 권리·원칙을 묻는 질문은 같은 행동에서 서로 다른 실패를 찾는다.",
   },
   {
     from: "deontological-reasoning",
     to: "virtue-ethical-reasoning",
     relation: "contrasts",
     reason:
-      "보편화할 행동 규칙의 검사와 행위자가 반복해 기르는 성품의 평가는 초점과 시간 범위가 다릅니다.",
+      "보편화할 행동 규칙을 검사하는 일과 행위자가 반복해 기르는 성품을 평가하는 일은 초점과 시간 범위가 다르다.",
   },
   {
     from: "virtue-ethical-reasoning",
     to: "consequentialist-reasoning",
     relation: "constrains",
     reason:
-      "좋은 성품이라는 말은 실제 피해와 분배를 무시할 수 없고 결과 검사는 습관과 제도의 장기 효과까지 포함해야 합니다.",
+      "좋은 성품이라는 말로 실제 피해와 분배를 무시할 수는 없고, 결과 검사는 습관과 제도의 장기 효과까지 포함해야 한다.",
   },
   {
     from: "agrarian-surplus",
@@ -93104,42 +93104,42 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "scientific-model",
     relation: "evaluates",
     reason:
-      "관측·실험 자료는 모형이 예측한 관계와 실패 조건을 실제 기록에 대조하게 합니다.",
+      "관측·실험 자료는 모형이 예측한 관계와 실패 조건을 실제 기록에 대조하게 한다.",
   },
   {
     from: "scientific-model",
     to: "interventionist-causation",
     relation: "extends",
     reason:
-      "관계 모형에 개입했을 때의 변화를 더하면 상관을 원인 후보 경로로 시험할 수 있습니다.",
+      "관계 모형에 개입했을 때의 변화를 더하면 상관을 원인 후보 경로로 시험할 수 있다.",
   },
   {
     from: "interventionist-causation",
     to: "empirical-evidence",
     relation: "constrains",
     reason:
-      "인과 증거는 함께 움직인 기록만이 아니라 개입·시간 순서·대안 원인 통제가 필요하다고 제한합니다.",
+      "인과 증거는 함께 움직인 기록만이 아니라 개입·시간 순서·대안 원인 통제가 필요하다고 제한한다.",
   },
   {
     from: "behavioral-criterion",
     to: "syntax-semantics-distinction",
     relation: "evaluates",
     reason:
-      "출력 성공이 형식 처리와 의미 이해 가운데 무엇을 보여 주는지 추가 검사를 요구합니다.",
+      "출력에 성공했을 때 그것이 형식 처리와 의미 이해 가운데 무엇을 보여 주는지는 더 검사해야 안다.",
   },
   {
     from: "syntax-semantics-distinction",
     to: "intentionality-mind",
     relation: "extends",
     reason:
-      "기호의 뜻을 묻는 문제는 마음 상태가 어떤 대상을 향하는지 묻는 의도성 문제로 이어집니다.",
+      "기호의 뜻을 묻는 문제는 마음 상태가 어떤 대상을 향하는지 묻는 의도성 문제로 이어진다.",
   },
   {
     from: "intentionality-mind",
     to: "behavioral-criterion",
     relation: "constrains",
     reason:
-      "관찰 가능한 행동을 증거로 쓰되 특정 점수 하나를 마음 상태 전체의 정의로 넓히지 않게 합니다.",
+      "관찰되는 행동을 증거로 쓰되, 특정 점수 하나를 마음 상태 전체의 정의로 넓히지 않게 한다.",
   },
   {
     from: "trade-intermediation",
@@ -93195,21 +93195,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "normative-political-legitimacy",
     relation: "produces",
     reason:
-      "구성원의 참여와 수락은 공동 강제력의 권한이 어디서 오는지 설명하는 한 근거입니다.",
+      "구성원의 참여와 수락은 공동 강제력의 권한이 어디서 오는지 설명하는 한 근거다.",
   },
   {
     from: "harm-principle",
     to: "normative-political-legitimacy",
     relation: "constrains",
     reason:
-      "권한이 있는 기관도 타인 피해와 무관한 생활 방식까지 제한하지 않도록 강제 목적을 좁힙니다.",
+      "권한이 있는 기관도 타인 피해와 무관한 생활 방식까지 제한하지 않도록 강제 목적을 좁힌다.",
   },
   {
     from: "normative-political-legitimacy",
     to: "consent-of-governed",
     relation: "evaluates",
     reason:
-      "정당성 판단은 동의가 실제 참여·대표·이의 제기로 이어지는지 되돌아보게 합니다.",
+      "정당성 판단은 동의가 실제 참여·대표·이의 제기로 이어지는지 되돌아보게 한다.",
   },
   {
     from: "decolonization",
@@ -93481,237 +93481,237 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "confucian-ren",
     to: "confucian-li",
     relation: "produces",
-    reason: "순서·양보·책임을 반복해 판단 습관을 만듭니다.",
+    reason: "순서·양보·책임을 반복해 판단 습관을 만든다.",
   },
   {
     from: "confucian-li",
     to: "virtuous-government",
     relation: "extends",
-    reason: "지도자의 실제 배분과 행실로 기준을 검증합니다.",
+    reason: "지도자의 실제 배분과 행실로 기준을 검증한다.",
   },
   {
     from: "virtuous-government",
     to: "confucian-ren",
     relation: "constrains",
     reason:
-      "마지막 개념은 인(仁)을 실제 행동과 권력의 조건에서 다시 검사하게 합니다.",
+      "마지막 개념은 인(仁)을 실제 행동과 권력의 조건에서 다시 검사하게 한다.",
   },
   {
     from: "daoist-dao",
     to: "name-distinction-daoism",
     relation: "produces",
-    reason: "이름이 욕망과 경쟁을 키우는 지점을 찾습니다.",
+    reason: "이름이 욕망과 경쟁을 키우는 지점을 찾는다.",
   },
   {
     from: "name-distinction-daoism",
     to: "wuwei-noncoercive-action",
     relation: "extends",
-    reason: "되먹임에 맞춰 강제를 줄이고 결과를 확인합니다.",
+    reason: "되먹임에 맞춰 강제를 줄이고 결과를 확인한다.",
   },
   {
     from: "wuwei-noncoercive-action",
     to: "daoist-dao",
     relation: "constrains",
     reason:
-      "마지막 개념은 도(道)을 실제 행동과 권력의 조건에서 다시 검사하게 합니다.",
+      "마지막 개념은 도(道)를 실제 행동과 권력의 조건에서 다시 검사하게 한다.",
   },
   {
     from: "five-aggregates",
     to: "impermanence-anicca",
     relation: "produces",
-    reason: "각 과정의 강도와 내용이 달라지는지 관찰합니다.",
+    reason: "각 과정의 강도와 내용이 달라지는지 관찰한다.",
   },
   {
     from: "impermanence-anicca",
     to: "not-self-anatta",
     relation: "extends",
-    reason: "변하고 통제되지 않는 것을 영원한 나로 붙잡는지 묻습니다.",
+    reason: "변하고 통제되지 않는 것을 영원한 나로 붙잡는지 묻는다.",
   },
   {
     from: "not-self-anatta",
     to: "five-aggregates",
     relation: "constrains",
     reason:
-      "마지막 개념은 다섯 집합을 실제 행동과 권력의 조건에서 다시 검사하게 합니다.",
+      "마지막 개념은 다섯 집합을 실제 행동과 권력의 조건에서 다시 검사하게 한다.",
   },
   {
     from: "dharma-situated-duty",
     to: "karma-yoga",
     relation: "produces",
-    reason: "내 노력과 자연·타인·시장이 함께 결과를 만듭니다.",
+    reason: "내 노력이 자연·타인·시장과 함께 결과를 만든다.",
   },
   {
     from: "karma-yoga",
     to: "fruit-attachment",
     relation: "extends",
-    reason: "행위는 계속하되 결과를 자아의 보상으로 독점하지 않습니다.",
+    reason: "행위는 계속하되 결과를 자아의 보상으로 독점하지 않는다.",
   },
   {
     from: "fruit-attachment",
     to: "dharma-situated-duty",
     relation: "constrains",
     reason:
-      "마지막 개념은 다르마와 처지의 의무을 실제 행동과 권력의 조건에서 다시 검사하게 합니다.",
+      "마지막 개념은 다르마와 처지의 의무를 실제 행동과 권력의 조건에서 다시 검사하게 한다.",
   },
   {
     from: "falsafa-natural-causation",
     to: "kalam-divine-agency",
     relation: "produces",
-    reason: "열·가연성·산소를 가까운 설명에 넣습니다.",
+    reason: "열·가연성·산소를 가까운 설명에 넣는다.",
   },
   {
     from: "kalam-divine-agency",
     to: "necessary-connection-debate",
     relation: "extends",
-    reason: "자연의 힘과 신의 행위를 어떻게 나눌지 묻습니다.",
+    reason: "자연의 힘과 신의 행위를 어떻게 나눌지 묻는다.",
   },
   {
     from: "necessary-connection-debate",
     to: "falsafa-natural-causation",
     relation: "constrains",
     reason:
-      "마지막 개념은 팔사파의 자연 인과을 실제 행동과 권력의 조건에서 다시 검사하게 합니다.",
+      "마지막 개념은 팔사파의 자연 인과를 실제 행동과 권력의 조건에서 다시 검사하게 한다.",
   },
   {
     from: "akan-biological-person",
     to: "achieved-moral-personhood",
     relation: "produces",
-    reason: "반복된 책임·돌봄·기여로 성품을 기릅니다.",
+    reason: "거듭된 책임·돌봄·기여로 성품을 기른다.",
   },
   {
     from: "achieved-moral-personhood",
     to: "relational-agency",
     relation: "extends",
-    reason: "공동체에서 얻은 능력으로 부당한 규칙을 고칩니다.",
+    reason: "공동체에서 얻은 능력으로 부당한 규칙을 고친다.",
   },
   {
     from: "relational-agency",
     to: "akan-biological-person",
     relation: "constrains",
     reason:
-      "마지막 개념은 아칸 인격론의 인간 지위을 실제 행동과 권력의 조건에서 다시 검사하게 합니다.",
+      "마지막 개념은 아칸 인격론의 인간 지위를 실제 행동과 권력의 조건에서 다시 검사하게 한다.",
   },
   {
     from: "qualitative-change",
     to: "persistence-criterion",
     relation: "extends",
-    reason: "질적 변화의 구분을 실제 판단 기준인 지속 기준으로 확장합니다.",
+    reason: "질적 변화의 구분을 실제 판단 기준인 지속 기준으로 넓힌다.",
   },
   {
     from: "persistence-criterion",
     to: "numerical-identity",
     relation: "constrains",
     reason:
-      "지속 기준은 처음 개념을 생활 사례에 적용할 때의 범위와 한계를 정합니다.",
+      "지속 기준은 처음 개념을 생활 사례에 적용할 때의 범위와 한계를 정한다.",
   },
   {
     from: "sourcehood-control",
     to: "responsibility-control",
     relation: "extends",
-    reason: "행위의 원천의 구분을 실제 판단 기준인 책임 통제으로 확장합니다.",
+    reason: "행위의 원천이라는 구분을 실제 판단 기준인 책임 통제로 넓힌다.",
   },
   {
     from: "responsibility-control",
     to: "alternative-possibilities",
     relation: "constrains",
     reason:
-      "책임 통제은 처음 개념을 생활 사례에 적용할 때의 범위와 한계를 정합니다.",
+      "책임 통제는 처음 개념을 생활 사례에 적용할 때의 범위와 한계를 정한다.",
   },
   {
     from: "contextual-meaning",
     to: "illocutionary-force",
     relation: "extends",
-    reason: "맥락 의미의 구분을 실제 판단 기준인 발화수반력으로 확장합니다.",
+    reason: "맥락 의미의 구분을 실제 판단 기준인 발화수반력으로 확장한다.",
   },
   {
     from: "illocutionary-force",
     to: "reference-description",
     relation: "constrains",
     reason:
-      "발화수반력은 처음 개념을 생활 사례에 적용할 때의 범위와 한계를 정합니다.",
+      "발화수반력은 처음 개념을 생활 사례에 적용할 때의 범위와 한계를 정한다.",
   },
   {
     from: "first-third-person-evidence",
     to: "other-minds-inference",
     relation: "extends",
     reason:
-      "1인칭·3인칭 증거의 구분을 실제 판단 기준인 다른 마음 추론으로 확장합니다.",
+      "1인칭·3인칭 증거의 구분을 실제 판단 기준인 다른 마음 추론으로 확장한다.",
   },
   {
     from: "other-minds-inference",
     to: "phenomenal-character",
     relation: "constrains",
     reason:
-      "다른 마음 추론은 처음 개념을 생활 사례에 적용할 때의 범위와 한계를 정합니다.",
+      "다른 마음 추론은 처음 개념을 생활 사례에 적용할 때의 범위와 한계를 정한다.",
   },
   {
     from: "trained-taste",
     to: "aesthetic-context",
     relation: "extends",
-    reason: "훈련된 취향의 구분을 실제 판단 기준인 미적 맥락으로 확장합니다.",
+    reason: "훈련된 취향의 구분을 실제 판단 기준인 미적 맥락으로 확장한다.",
   },
   {
     from: "aesthetic-context",
     to: "aesthetic-judgment",
     relation: "constrains",
     reason:
-      "미적 맥락은 처음 개념을 생활 사례에 적용할 때의 범위와 한계를 정합니다.",
+      "미적 맥락은 처음 개념을 생활 사례에 적용할 때의 범위와 한계를 정한다.",
   },
   {
     from: "objective-worth-meaning",
     to: "hybrid-meaning-in-life",
     relation: "extends",
     reason:
-      "객관적 가치의 구분을 실제 판단 기준인 의미의 결합 관점으로 확장합니다.",
+      "객관적 가치의 구분을 실제 판단 기준인 의미의 결합 관점으로 확장한다.",
   },
   {
     from: "hybrid-meaning-in-life",
     to: "subjective-attraction-meaning",
     relation: "constrains",
     reason:
-      "의미의 결합 관점은 처음 개념을 생활 사례에 적용할 때의 범위와 한계를 정합니다.",
+      "의미의 결합 관점은 처음 개념을 생활 사례에 적용할 때의 범위와 한계를 정한다.",
   },
   {
     from: "numerical-identity",
     to: "qualitative-change",
     relation: "prerequisite",
     reason:
-      "수적 동일성을 구분해야 질적 변화이 사례에서 맡는 역할을 볼 수 있습니다.",
+      "수적 동일성을 구분해야 질적 변화가 사례에서 맡는 역할이 보인다.",
   },
   {
     from: "alternative-possibilities",
     to: "sourcehood-control",
     relation: "prerequisite",
     reason:
-      "대안 가능성을 구분해야 행위의 원천이 사례에서 맡는 역할을 볼 수 있습니다.",
+      "대안 가능성을 구분해야 행위의 원천이 사례에서 맡는 구실이 보인다.",
   },
   {
     from: "reference-description",
     to: "contextual-meaning",
     relation: "prerequisite",
     reason:
-      "지시와 기술을 구분해야 맥락 의미이 사례에서 맡는 역할을 볼 수 있습니다.",
+      "지시와 기술을 구분해야 맥락 의미가 사례에서 맡는 역할을 볼 수 있다.",
   },
   {
     from: "phenomenal-character",
     to: "first-third-person-evidence",
     relation: "prerequisite",
     reason:
-      "현상적 성격을 구분해야 1인칭·3인칭 증거이 사례에서 맡는 역할을 볼 수 있습니다.",
+      "현상적 성격을 구분해야 1인칭·3인칭 증거가 사례에서 맡는 역할을 볼 수 있다.",
   },
   {
     from: "aesthetic-judgment",
     to: "trained-taste",
     relation: "prerequisite",
     reason:
-      "미적 판단을 구분해야 훈련된 취향이 사례에서 맡는 역할을 볼 수 있습니다.",
+      "미적 판단을 구분해야 훈련된 취향이 사례에서 맡는 역할을 볼 수 있다.",
   },
   {
     from: "subjective-attraction-meaning",
     to: "objective-worth-meaning",
     relation: "prerequisite",
     reason:
-      "주관적 끌림을 구분해야 객관적 가치이 사례에서 맡는 역할을 볼 수 있습니다.",
+      "주관적 끌림을 구분해야 객관적 가치가 사례에서 맡는 역할을 볼 수 있다.",
   },
   {
     from: "no-arbitrage-pricing",
@@ -94550,252 +94550,252 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "aristotelian-habituated-virtue",
     relation: "extends",
     reason:
-      "좋은 삶을 누가 판단하는가: 고대 지중해의 문답·덕·통제에서 첫 구분을 개인의 판단과 반복되는 실천 또는 제도의 다음 층으로 확장합니다.",
+      "좋은 삶을 누가 판단하는가: 고대 지중해의 문답·덕·통제에서 첫 구분을 개인의 판단과 반복되는 실천 또는 제도의 다음 층으로 넓힌다.",
   },
   {
     from: "aristotelian-habituated-virtue",
     to: "stoic-control-distinction",
     relation: "extends",
     reason:
-      "같은 사례에서 두 번째 구분만으로 설명되지 않는 역사적 변화와 반론을 세 번째 개념으로 확장합니다.",
+      "같은 사례에서 두 번째 구분만으로 설명되지 않는 역사적 변화와 반론은 세 번째 개념으로 이어 간다.",
   },
   {
     from: "socratic-elenchus",
     to: "stoic-control-distinction",
     relation: "contrasts",
     reason:
-      "출발점과 도착점이 같은 문제를 서로 다른 지식·행동·권력의 층에서 다루므로 범위와 한계를 대조합니다.",
+      "출발점과 도착점은 같은 문제를 서로 다른 지식·행동·권력의 층에서 다루므로 범위와 한계를 대조한다.",
   },
   {
     from: "mohist-impartial-care",
     to: "fa-administrative-standards",
     relation: "extends",
     reason:
-      "전쟁을 줄일 기준은 무엇인가: 전국시대 중국의 겸애·예·법에서 첫 구분을 개인의 판단과 반복되는 실천 또는 제도의 다음 층으로 확장합니다.",
+      "전쟁을 줄일 기준은 무엇인가: 전국시대 중국의 겸애·예·법에서 첫 구분을 개인의 판단과 반복되는 실천 또는 제도의 다음 층으로 확장한다.",
   },
   {
     from: "fa-administrative-standards",
     to: "warring-states-philosophical-competition",
     relation: "extends",
     reason:
-      "같은 사례에서 두 번째 구분만으로 설명되지 않는 역사적 변화와 반론을 세 번째 개념으로 확장합니다.",
+      "같은 사례에서 두 번째 구분만으로 설명되지 않는 역사적 변화와 반론을 세 번째 개념으로 확장한다.",
   },
   {
     from: "mohist-impartial-care",
     to: "warring-states-philosophical-competition",
     relation: "contrasts",
     reason:
-      "출발점과 도착점이 같은 문제를 서로 다른 지식·행동·권력의 층에서 다루므로 범위와 한계를 대조합니다.",
+      "출발점과 도착점이 같은 문제를 서로 다른 지식·행동·권력의 층에서 다루므로 범위와 한계를 대조한다.",
   },
   {
     from: "pramana-epistemology",
     to: "nyaya-four-pramanas",
     relation: "extends",
     reason:
-      "무엇이 지식이 되는가: 고전 인도의 프라마나·자아·해탈 논쟁에서 첫 구분을 개인의 판단과 반복되는 실천 또는 제도의 다음 층으로 확장합니다.",
+      "무엇이 지식이 되는가: 고전 인도의 프라마나·자아·해탈 논쟁에서 첫 구분을 개인의 판단과 반복되는 실천 또는 제도의 다음 층으로 확장한다.",
   },
   {
     from: "nyaya-four-pramanas",
     to: "buddhist-two-pramanas",
     relation: "extends",
     reason:
-      "같은 사례에서 두 번째 구분만으로 설명되지 않는 역사적 변화와 반론을 세 번째 개념으로 확장합니다.",
+      "같은 사례에서 두 번째 구분만으로 설명되지 않는 역사적 변화와 반론을 세 번째 개념으로 확장한다.",
   },
   {
     from: "pramana-epistemology",
     to: "buddhist-two-pramanas",
     relation: "contrasts",
     reason:
-      "출발점과 도착점이 같은 문제를 서로 다른 지식·행동·권력의 층에서 다루므로 범위와 한계를 대조합니다.",
+      "출발점과 도착점이 같은 문제를 서로 다른 지식·행동·권력의 층에서 다루므로 범위와 한계를 대조한다.",
   },
   {
     from: "translation-commentary-chain",
     to: "illuminationist-knowledge",
     relation: "extends",
     reason:
-      "번역은 끝이 아니라 새 논쟁의 시작이었다: 이슬람 철학의 존재·빛·종합에서 첫 구분을 개인의 판단과 반복되는 실천 또는 제도의 다음 층으로 확장합니다.",
+      "번역은 끝이 아니라 새 논쟁의 시작이었다: 이슬람 철학의 존재·빛·종합에서 첫 구분을 개인의 판단과 반복되는 실천 또는 제도의 다음 층으로 확장한다.",
   },
   {
     from: "illuminationist-knowledge",
     to: "primacy-of-existence",
     relation: "extends",
     reason:
-      "같은 사례에서 두 번째 구분만으로 설명되지 않는 역사적 변화와 반론을 세 번째 개념으로 확장합니다.",
+      "같은 사례에서 두 번째 구분만으로 설명되지 않는 역사적 변화와 반론을 세 번째 개념으로 확장한다.",
   },
   {
     from: "translation-commentary-chain",
     to: "primacy-of-existence",
     relation: "contrasts",
     reason:
-      "출발점과 도착점이 같은 문제를 서로 다른 지식·행동·권력의 층에서 다루므로 범위와 한계를 대조합니다.",
+      "출발점과 도착점이 같은 문제를 서로 다른 지식·행동·권력의 층에서 다루므로 범위와 한계를 대조한다.",
   },
   {
     from: "methodic-doubt",
     to: "causal-expectation-habit",
     relation: "extends",
     reason:
-      "확실성에서 경험의 조건까지: 근대 유럽의 의심·인과·마음에서 첫 구분을 개인의 판단과 반복되는 실천 또는 제도의 다음 층으로 확장합니다.",
+      "확실성에서 경험의 조건까지: 근대 유럽의 의심·인과·마음에서 첫 구분을 개인의 판단과 반복되는 실천 또는 제도의 다음 층으로 확장한다.",
   },
   {
     from: "causal-expectation-habit",
     to: "transcendental-causal-category",
     relation: "extends",
     reason:
-      "같은 사례에서 두 번째 구분만으로 설명되지 않는 역사적 변화와 반론을 세 번째 개념으로 확장합니다.",
+      "같은 사례에서 두 번째 구분만으로는 설명되지 않는 역사적 변화와 반론을 세 번째 개념으로 확장한다.",
   },
   {
     from: "methodic-doubt",
     to: "transcendental-causal-category",
     relation: "contrasts",
     reason:
-      "출발점과 도착점이 같은 문제를 서로 다른 지식·행동·권력의 층에서 다루므로 범위와 한계를 대조합니다.",
+      "출발점과 도착점이 같은 문제를 서로 다른 지식·행동·권력의 층에서 다루므로 범위와 한계를 대조한다.",
   },
   {
     from: "double-consciousness",
     to: "colonial-subject-formation",
     relation: "extends",
     reason:
-      "식민 질서는 사람의 자기 인식까지 바꾼다: 뒤부아·파농과 탈식민 철학에서 첫 구분을 개인의 판단과 반복되는 실천 또는 제도의 다음 층으로 확장합니다.",
+      "식민 질서는 사람의 자기 인식까지 바꾼다: 뒤부아·파농과 탈식민 철학에서 첫 구분을 개인의 판단과 반복되는 실천 또는 제도의 다음 층으로 확장한다.",
   },
   {
     from: "colonial-subject-formation",
     to: "decolonial-practice",
     relation: "extends",
     reason:
-      "같은 사례에서 두 번째 구분만으로 설명되지 않는 역사적 변화와 반론을 세 번째 개념으로 확장합니다.",
+      "같은 사례에서 두 번째 구분만으로 설명되지 않는 역사적 변화와 반론을 세 번째 개념으로 확장한다.",
   },
   {
     from: "double-consciousness",
     to: "decolonial-practice",
     relation: "contrasts",
     reason:
-      "출발점과 도착점이 같은 문제를 서로 다른 지식·행동·권력의 층에서 다루므로 범위와 한계를 대조합니다.",
+      "출발점과 도착점이 같은 문제를 서로 다른 지식·행동·권력의 층에서 다루므로 범위와 한계를 대조한다.",
   },
   {
     from: "medieval-translation-commentary-network",
     to: "scholastic-question-method",
     relation: "extends",
     reason:
-      "중세의 책은 여러 방향으로 이동했다: 번역·문답·이성과 계시의 생활 사례에서 첫 구분을 실제 조사·판단 방법으로 확장합니다.",
+      "중세의 책은 여러 방향으로 이동했다: 번역·문답·이성과 계시의 생활 사례에서 첫 구분을 실제 조사·판단 방법으로 확장한다.",
   },
   {
     from: "scholastic-question-method",
     to: "negative-theology-language-limit",
     relation: "extends",
     reason:
-      "두 번째 도구가 드러낸 조건을 행동·지식·권력의 다음 층으로 확장합니다.",
+      "두 번째 도구가 드러낸 조건을 행동·지식·권력의 다음 층으로 확장한다.",
   },
   {
     from: "medieval-translation-commentary-network",
     to: "negative-theology-language-limit",
     relation: "constrains",
     reason:
-      "첫 개념의 범위와 역사적 전제가 세 번째 개념을 어디까지 적용할 수 있는지 제한합니다.",
+      "첫 개념의 범위와 역사적 전제가 세 번째 개념을 어디까지 적용할 수 있는지 제한한다.",
   },
   {
     from: "li-qi-pattern-configuration",
     to: "investigation-of-things",
     relation: "extends",
     reason:
-      "안다는 것은 언제 행동이 되는가: 송명 유학의 이치·마음·지행합일의 생활 사례에서 첫 구분을 실제 조사·판단 방법으로 확장합니다.",
+      "안다는 것은 언제 행동이 되는가: 송명 유학의 이치·마음·지행합일의 생활 사례에서 첫 구분을 실제 조사·판단 방법으로 확장한다.",
   },
   {
     from: "investigation-of-things",
     to: "unity-of-knowledge-and-action",
     relation: "extends",
     reason:
-      "두 번째 도구가 드러낸 조건을 행동·지식·권력의 다음 층으로 확장합니다.",
+      "두 번째 도구가 드러낸 조건을 행동·지식·권력의 다음 층으로 확장한다.",
   },
   {
     from: "li-qi-pattern-configuration",
     to: "unity-of-knowledge-and-action",
     relation: "constrains",
     reason:
-      "첫 개념의 범위와 역사적 전제가 세 번째 개념을 어디까지 적용할 수 있는지 제한합니다.",
+      "첫 개념의 범위와 역사적 전제가 세 번째 개념을 어디까지 적용할 수 있는지 제한한다.",
   },
   {
     from: "navya-nyaya-analysis",
     to: "qualifier-relation-analysis",
     relation: "extends",
     reason:
-      "모호한 문장을 관계 지도로 바꾸다: 초기 근대 인도의 새 나이야의 생활 사례에서 첫 구분을 실제 조사·판단 방법으로 확장합니다.",
+      "모호한 문장을 관계 지도로 바꾸다: 초기 근대 인도의 새 나이야의 생활 사례에서 첫 구분을 실제 조사·판단 방법으로 확장한다.",
   },
   {
     from: "qualifier-relation-analysis",
     to: "cognition-event-analysis",
     relation: "extends",
     reason:
-      "두 번째 도구가 드러낸 조건을 행동·지식·권력의 다음 층으로 확장합니다.",
+      "두 번째 도구가 드러낸 조건을 행동·지식·권력의 다음 층으로 확장한다.",
   },
   {
     from: "navya-nyaya-analysis",
     to: "cognition-event-analysis",
     relation: "constrains",
     reason:
-      "첫 개념의 범위와 역사적 전제가 세 번째 개념을 어디까지 적용할 수 있는지 제한합니다.",
+      "첫 개념의 범위와 역사적 전제가 세 번째 개념을 어디까지 적용할 수 있는지 제한한다.",
   },
   {
     from: "pragmatic-maxim",
     to: "conceptual-analysis-method",
     relation: "extends",
     reason:
-      "고장 난 가로등을 세 번 묻다: 프래그머티즘·분석·현상학의 생활 사례에서 첫 구분을 실제 조사·판단 방법으로 확장합니다.",
+      "고장 난 가로등을 세 번 묻다: 프래그머티즘·분석·현상학의 생활 사례에서 첫 구분을 실제 조사·판단 방법으로 확장한다.",
   },
   {
     from: "conceptual-analysis-method",
     to: "phenomenological-description",
     relation: "extends",
     reason:
-      "두 번째 도구가 드러낸 조건을 행동·지식·권력의 다음 층으로 확장합니다.",
+      "두 번째 도구가 드러낸 조건을 행동·지식·권력의 다음 층으로 확장한다.",
   },
   {
     from: "pragmatic-maxim",
     to: "phenomenological-description",
     relation: "constrains",
     reason:
-      "첫 개념의 범위와 역사적 전제가 세 번째 개념을 어디까지 적용할 수 있는지 제한합니다.",
+      "첫 개념의 범위와 역사적 전제가 세 번째 개념을 어디까지 적용할 수 있는지 제한한다.",
   },
   {
     from: "standpoint-epistemology",
     to: "care-ethics",
     relation: "extends",
     reason:
-      "누구의 경험이 보편에서 빠졌는가: 입장·돌봄·교차성의 철학의 생활 사례에서 첫 구분을 실제 조사·판단 방법으로 확장합니다.",
+      "누구의 경험이 보편에서 빠졌는가: 입장·돌봄·교차성의 철학의 생활 사례에서 첫 구분을 실제 조사·판단 방법으로 확장한다.",
   },
   {
     from: "care-ethics",
     to: "intersectionality-analysis",
     relation: "extends",
     reason:
-      "두 번째 도구가 드러낸 조건을 행동·지식·권력의 다음 층으로 확장합니다.",
+      "두 번째 도구가 드러낸 조건을 행동·지식·권력의 다음 층으로 확장한다.",
   },
   {
     from: "standpoint-epistemology",
     to: "intersectionality-analysis",
     relation: "constrains",
     reason:
-      "첫 개념의 범위와 역사적 전제가 세 번째 개념을 어디까지 적용할 수 있는지 제한합니다.",
+      "첫 개념의 범위와 역사적 전제가 세 번째 개념을 어디까지 적용할 수 있는지 제한한다.",
   },
   {
     from: "land-based-normativity",
     to: "colonial-erasure",
     relation: "extends",
     reason:
-      "빈 땅이라는 지도는 무엇을 지우는가: 원주민의 땅과 라틴아메리카 해방 철학의 생활 사례에서 첫 구분을 실제 조사·판단 방법으로 확장합니다.",
+      "빈 땅이라는 지도는 무엇을 지우는가: 원주민의 땅과 라틴아메리카 해방 철학의 생활 사례에서 첫 구분을 실제 조사·판단 방법으로 확장한다.",
   },
   {
     from: "colonial-erasure",
     to: "latin-american-liberation-philosophy",
     relation: "extends",
     reason:
-      "두 번째 도구가 드러낸 조건을 행동·지식·권력의 다음 층으로 확장합니다.",
+      "두 번째 도구가 드러낸 조건을 행동·지식·권력의 다음 층으로 확장한다.",
   },
   {
     from: "land-based-normativity",
     to: "latin-american-liberation-philosophy",
     relation: "constrains",
     reason:
-      "첫 개념의 범위와 역사적 전제가 세 번째 개념을 어디까지 적용할 수 있는지 제한합니다.",
+      "첫 개념의 범위와 역사적 전제가 세 번째 개념을 어디까지 적용할 수 있는지 제한한다.",
   },
   {
     from: "futures-daily-settlement",
@@ -95559,125 +95559,125 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "self-positing-activity",
     relation: "extends",
     reason:
-      "경험의 조건을 수동적 형식에 머물지 않고 자신을 규정하는 주체의 활동으로 확장합니다.",
+      "경험의 조건을 수동적 형식에 머물지 않고 자신을 규정하는 주체의 활동으로 확장한다.",
   },
   {
     from: "self-positing-activity",
     to: "mutual-recognition",
     relation: "extends",
     reason:
-      "혼자 설정한 자유가 다른 자유로운 주체와의 관계에서 실제가 되는 조건으로 확장합니다.",
+      "혼자 설정한 자유가 다른 자유로운 주체와의 관계에서 실제가 되는 조건으로 확장한다.",
   },
   {
     from: "transcendental-condition-of-experience",
     to: "mutual-recognition",
     relation: "constrains",
     reason:
-      "자유의 사회적 조건을 경험과 판단의 구조 전체와 분리하지 않게 합니다.",
+      "자유의 사회적 조건을 경험과 판단의 구조 전체와 분리하지 않게 한다.",
   },
   {
     from: "existential-facticity",
     to: "existential-transcendence",
     relation: "constrains",
     reason:
-      "아직 만들 가능성은 몸·과거·사회적 위치라는 실제 조건 안에서만 선택됩니다.",
+      "아직 만들 가능성은 몸·과거·사회적 위치라는 실제 조건 안에서만 선택된다.",
   },
   {
     from: "existential-transcendence",
     to: "existential-bad-faith",
     relation: "constrains",
-    reason: "가능성을 과장하거나 지우는 두 방향의 자기 왜곡을 판정하게 합니다.",
+    reason: "가능성을 과장하거나 지우는 두 방향의 자기 왜곡을 판정하게 한다.",
   },
   {
     from: "existential-facticity",
     to: "existential-bad-faith",
     relation: "constrains",
     reason:
-      "사실성에 자신을 고정하거나 사실성을 부정하는 양쪽 실패를 제한합니다.",
+      "사실성에 자신을 고정하거나 사실성을 부정하는 양쪽 실패를 제한한다.",
   },
   {
     from: "hermeneutic-fore-understanding",
     to: "hermeneutic-circle",
     relation: "constrains",
     reason:
-      "부분과 전체의 왕복은 독자가 이미 가진 기대를 숨기지 않고 자료로 고치는 과정입니다.",
+      "부분과 전체의 왕복은 독자가 이미 가진 기대를 숨기지 않고 자료로 고치는 과정이다.",
   },
   {
     from: "hermeneutic-circle",
     to: "fusion-of-horizons",
     relation: "extends",
     reason:
-      "문헌 내부의 부분·전체 왕복을 과거와 현재 독자의 역사적 대화로 넓힙니다.",
+      "문헌 내부의 부분·전체 왕복을 과거와 현재 독자의 역사적 대화로 넓힌다.",
   },
   {
     from: "hermeneutic-fore-understanding",
     to: "fusion-of-horizons",
     relation: "constrains",
     reason:
-      "새 공통 문맥은 출발 관점의 차이를 없애지 않고 드러내며 형성됩니다.",
+      "새 공통 문맥은 출발 관점의 차이를 없애지 않고 드러내며 형성된다.",
   },
   {
     from: "immanent-critique",
     to: "ideology-critique",
     relation: "extends",
     reason:
-      "제도의 약속과 실제의 모순에서 그 모순을 자연스럽게 보이게 하는 관행과 생각으로 분석을 넓힙니다.",
+      "제도의 약속과 실제의 모순에서 그 모순을 자연스럽게 보이게 하는 관행과 생각으로 분석을 넓힌다.",
   },
   {
     from: "instrumental-reason",
     to: "ideology-critique",
     relation: "extends",
     reason:
-      "효율 계산이 목표와 권력의 질문을 밀어내는 과정을 지배의 재생산과 연결합니다.",
+      "효율 계산이 목표와 권력의 질문을 밀어내는 과정을 지배의 재생산과 연결한다.",
   },
   {
     from: "immanent-critique",
     to: "instrumental-reason",
     relation: "constrains",
     reason:
-      "수단의 효율을 제도가 스스로 내건 자유·평등 기준에 다시 대조합니다.",
+      "수단의 효율을 제도가 스스로 내건 자유·평등 기준에 다시 대조한다.",
   },
   {
     from: "observation-sentence",
     to: "confirmation-relation",
     relation: "produces",
     reason:
-      "조건을 적은 관찰 기록이 가설을 지지하거나 문제를 드러내는 증거가 됩니다.",
+      "조건을 적은 관찰 기록은 가설을 지지하거나 문제를 드러내는 증거가 된다.",
   },
   {
     from: "theoretical-language",
     to: "confirmation-relation",
     relation: "constrains",
     reason:
-      "이론 용어와 보조 가정이 어떤 관찰을 예측하는지에 따라 확인 관계의 범위가 정해집니다.",
+      "이론 용어와 보조 가정이 어떤 관찰을 예측하는지에 따라 확인 관계의 범위가 정해진다.",
   },
   {
     from: "observation-sentence",
     to: "theoretical-language",
     relation: "constrains",
     reason:
-      "이론 언어는 공개된 측정과 추론 규칙에 연결되어야 시험할 수 있습니다.",
+      "이론 언어는 공개된 측정과 추론 규칙에 연결돼야 시험할 수 있다.",
   },
   {
     from: "language-use-and-context",
     to: "speech-act",
     relation: "produces",
     reason:
-      "앞뒤 대화와 관계를 확인하면 같은 문장으로 약속·예측·명령 중 무엇을 했는지 드러납니다.",
+      "앞뒤 대화와 관계를 확인하면 같은 문장으로 약속·예측·명령 중 무엇을 했는지 드러난다.",
   },
   {
     from: "felicity-conditions",
     to: "speech-act",
     relation: "constrains",
     reason:
-      "권한·절차·진지함과 상대의 이해가 발화행위의 성립과 수행 범위를 정합니다.",
+      "권한·절차·진지함과 상대의 이해가 발화행위의 성립과 수행 범위를 정한다.",
   },
   {
     from: "language-use-and-context",
     to: "felicity-conditions",
     relation: "extends",
     reason:
-      "실제 쓰임의 관찰을 말로 한 행위가 성공하거나 빗나가는 조건 분석으로 넓힙니다.",
+      "실제 쓰임의 관찰을 말로 한 행위가 성공하거나 빗나가는 조건 분석으로 넓힌다.",
   },
   {
     from: "archaeological-proxy-evidence",

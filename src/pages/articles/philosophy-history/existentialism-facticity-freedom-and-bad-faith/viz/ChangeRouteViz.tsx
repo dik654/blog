@@ -21,12 +21,12 @@ const STEPS: readonly string[] = ["장부 적기", "바꾸는 길 나누기", "�
 
 const SCENES = [
   {
-    label: "장부부터 적습니다",
+    label: "장부부터 적는다",
     summary: "24시간 + 돈·돌봄·건강의 제약",
     level: 0,
     step: 0,
-    legend: "아직 나누지 않은 하루 24칸입니다.",
-    note: "먼저 24시간 장부와 돈·돌봄·건강의 제약을 적습니다. 이 단계에서는 어느 칸도 바꿀 수 있다거나 없다고 정하지 않습니다.",
+    legend: "아직 나누지 않은 하루 24칸이다.",
+    note: "먼저 24시간 장부와 돈·돌봄·건강의 제약을 적는다. 이때는 어느 칸도 바꿀 수 있다거나 없다고 정하지 않는다.",
   },
   {
     label: "혼자 바꿀 수 있는 칸",
@@ -34,7 +34,7 @@ const SCENES = [
     level: 1,
     step: 1,
     legend: "파랑 2칸: 혼자 바꿀 수 있는 시간",
-    note: "공부할지 쉴지처럼 혼자 바꿀 수 있는 시간은 남은 2칸입니다.",
+    note: "공부할지 쉴지처럼 혼자 바꿀 수 있는 시간은 남은 2칸이다.",
   },
   {
     label: "협상하면 바뀌는 칸",
@@ -42,7 +42,7 @@ const SCENES = [
     level: 2,
     step: 1,
     legend: "파랑 2칸: 혼자 · 주황 1칸: 협상하면 바뀌는 근무",
-    note: "근무 1시간은 협상하면 바뀌는 시간으로 따로 적습니다. 칸 자리는 설명을 위한 것이며 어느 시각의 근무인지는 정하지 않았습니다.",
+    note: "근무 1시간은 협상하면 바뀌는 시간으로 따로 적는다. 칸의 자리는 설명을 위한 것일 뿐 어느 시각의 근무인지는 정하지 않았다.",
   },
   {
     label: "제도·공동 행동이 필요한 칸",
@@ -50,15 +50,15 @@ const SCENES = [
     level: 3,
     step: 1,
     legend: "파랑 2칸: 혼자 · 주황 1칸: 협상 · 보라 3칸: 제도나 공동 행동이 필요한 돌봄 · 회색 점선: 이 절에서 나누지 않은 시간",
-    note: "가족 돌봄 시간은 제도나 공동 행동이 필요한 시간으로 나눕니다. 회색 점선 칸은 이 절이 따로 나누지 않은 시간입니다.",
+    note: "가족 돌봄 시간은 제도나 공동 행동이 필요한 시간으로 가른다. 회색 점선 칸은 이 절에서 따로 나누지 않은 시간이다.",
   },
   {
-    label: "선택한 뒤 다시 봅니다",
+    label: "선택한 뒤 다시 본다",
     summary: "선택 → 영향 → 수정",
     level: 3,
     step: 3,
-    legend: "파랑 2칸에 공부나 휴식을 고른 뒤, 그 선택이 자신과 타인의 가능성에 미친 영향을 봅니다.",
-    note: "결과가 뜻대로 나오지 않아도 선택의 이유와 수정 가능성은 남아 다시 장부로 돌아갑니다. 책임은 모든 결과를 개인에게 씌우는 처벌표가 아니라, 무엇을 받아들이고 바꾸려 했으며 타인의 자유를 어떻게 다뤘는지 답하는 관계입니다.",
+    legend: "파랑 2칸에 공부나 휴식을 고른 뒤 그 선택이 자신과 타인의 가능성에 미친 영향을 살핀다.",
+    note: "결과가 뜻대로 나오지 않아도 선택의 이유와 고칠 여지는 남으므로 장부로 돌아간다. 책임은 모든 결과를 개인에게 씌우는 처벌표가 아니라, 무엇을 받아들이고 바꾸려 했으며 타인의 자유를 어떻게 다뤘는지 답하는 관계다.",
   },
 ] as const;
 
@@ -73,8 +73,8 @@ export default function ChangeRouteViz() {
   return (
     <SceneShell
       eyebrow="한 바퀴 절차"
-      title="같은 하루를 ‘누가 바꿀 수 있나’로 다시 나눕니다"
-      description="3절의 설명용 시간표를 그대로 씁니다. 칸 하나가 1시간이고, 아래 줄은 지금 절차의 어느 단계인지 보여 줍니다."
+      title="같은 하루를 ‘누가 바꿀 수 있나’로 다시 나누면"
+      description="3절의 설명용 시간표를 그대로 쓴다. 칸 하나가 1시간이고, 아래 줄에는 절차의 현재 위치가 켜진다."
       ariaLabel="24시간을 혼자, 협상, 제도와 공동 행동으로 바꿀 수 있는 시간으로 나누고 선택 뒤 다시 장부로 돌아가는 절차"
       scenes={SCENES}
       render={(active) => {
@@ -84,7 +84,7 @@ export default function ChangeRouteViz() {
           <div className="min-w-0 space-y-3">
             <DayGrid cells={cells} />
             <p className="min-h-[3rem] text-xs leading-6 text-muted-foreground sm:text-sm">{scene.legend}</p>
-            <ol className="grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="절차 단계">
+            <ol className="grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="절차 순서">
               {STEPS.map((step, index) => {
                 const current = scene.step === 3 ? index >= 2 : index === scene.step;
                 return (
@@ -98,7 +98,7 @@ export default function ChangeRouteViz() {
                 );
               })}
             </ol>
-            <p className="text-xs text-muted-foreground">4단계 뒤 결과를 보고 1단계 장부로 돌아가 다시 고칩니다.</p>
+            <p className="text-xs text-muted-foreground">4단계 뒤에는 결과를 보고 1단계 장부로 돌아가 다시 고친다.</p>
           </div>
         );
       }}

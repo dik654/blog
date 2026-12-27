@@ -23,15 +23,15 @@ const SCENES: readonly { label: string; summary: string; cues: boolean; states: 
     cues: false,
     states: ["open", "open", "open"],
     bottom: "ratio",
-    note: "‘은행 앞에서 여섯 시에 만나’만 보면 나무와 금융기관이 모두 후보입니다. 3절의 가정에서는 맥락 없이 본 100명 중 60명이 금융기관, 40명이 나무를 떠올렸습니다. 지점이 A·B 두 곳이라는 것은 그림을 위한 가정입니다.",
+    note: "‘은행 앞에서 여섯 시에 만나’만 보면 나무도 금융기관도 후보다. 3절의 가정에서는 맥락 없이 본 100명 중 60명이 금융기관을, 40명이 나무를 떠올렸다. 지점이 A·B 두 곳이라는 것은 그림을 위한 가정이다.",
   },
   {
-    label: "단서가 후보를 지웁니다",
+    label: "단서가 후보를 지운다",
     summary: "금융기관만 남음",
     cues: true,
     states: ["out", "open", "open"],
     bottom: "narrow",
-    note: "지도 링크, 통장 이야기, 도심이라는 장소가 함께 ‘은행’의 후보 가운데 금융기관을 남깁니다. 맥락이 해석을 얼마나 옮기는지 수치는 글에 없으므로 비율을 다시 적지 않았습니다.",
+    note: "지도 링크, 통장 이야기, 도심이라는 장소가 함께 ‘은행’의 후보 가운데 금융기관을 남긴다. 맥락이 해석을 얼마나 옮기는지는 글에 수치가 없어서 비율을 다시 적지 않았다.",
   },
   {
     label: "여섯 시에 갈 한 지점",
@@ -39,7 +39,7 @@ const SCENES: readonly { label: string; summary: string; cues: boolean; states: 
     cues: true,
     states: ["out", "picked", "open"],
     bottom: "picked",
-    note: "청자는 남은 후보를 비교해 여섯 시에 갈 한 지점을 정합니다. 낱말의 뜻을 아는 것과 실제로 갈 장소를 정하는 것은 다른 단계입니다.",
+    note: "청자는 남은 후보를 견주어 여섯 시에 갈 한 지점을 정한다. 낱말의 뜻을 아는 일과 실제로 갈 장소를 정하는 일은 서로 다른 단계다.",
   },
   {
     label: "링크가 다른 지점을 가리키면",
@@ -47,7 +47,7 @@ const SCENES: readonly { label: string; summary: string; cues: boolean; states: 
     cues: true,
     states: ["out", "conflict", "link"],
     bottom: "conflict",
-    note: "이번에는 링크가 청자가 고른 A가 아닌 B를 가리키는 경우를 가정해 봅니다. 청자가 고른 지점과 지도 링크가 가리키는 지점이 다르면,낱말보다 더 구체적인 단서와 충돌합니다. 이때는 추측으로 정하지 않고 확인 질문이 필요합니다.",
+    note: "이번에는 링크가 청자가 고른 A가 아니라 B를 가리킨다고 가정해 보자. 고른 지점과 지도 링크의 지점이 다르면 낱말보다 더 구체적인 단서와 충돌한 것이다. 이때는 추측으로 정하지 말고 확인 질문을 해야 한다.",
   },
 ];
 
@@ -73,7 +73,7 @@ function Bottom({ kind }: { kind: "ratio" | "narrow" | "picked" | "conflict" }) 
   }
   const text =
     kind === "narrow"
-      ? "남은 후보: 금융기관. 아직 어느 지점인지는 정해지지 않았습니다."
+      ? "남은 후보는 금융기관. 어느 지점인지는 아직 정해지지 않았다."
       : kind === "picked"
         ? "청자: “여섯 시에 지점 A 앞으로 간다.”"
         : "청자: “링크는 B인데, 어느 지점 앞에서 만나?”";
@@ -87,7 +87,7 @@ export default function CandidateNarrowingViz() {
     <SceneShell
       eyebrow="후보 좁히기"
       title="‘은행 앞’이 한 지점이 되기까지"
-      description="위 줄은 대화에 보이는 단서, 가운데 칸은 ‘은행’이 가리킬 수 있는 후보입니다. 지점 A·B 두 곳은 그림을 위한 가정입니다."
+      description="위 줄은 대화에 보이는 단서이고 가운데 칸은 ‘은행’이 가리킬 수 있는 후보다. 지점 A·B 두 곳은 그림을 위한 가정이다."
       ariaLabel="은행이라는 낱말의 후보가 지도 링크, 통장 이야기, 도심이라는 단서로 금융기관 지점으로 좁혀지고, 링크와 충돌하면 확인 질문을 하는 과정"
       scenes={SCENES}
       render={(active) => {

@@ -5,10 +5,10 @@ import SceneShell from "./SceneShell";
  * 신뢰성은 과정, 안전성은 가까운 경우, 덕 인식론은 사람을 본다. 같은 12시 사례 지도 위에 표시한다.
  */
 const SCENES = [
-  { label: "공통으로 문제 삼는 곳", summary: "표시와 사실의 우연한 만남", focus: "luck", note: "민아의 믿음과 실제 시각은 같은 숫자에 닿았지만 서로 연결되어 있지 않습니다. 세 접근 모두 이 점을 문제 삼습니다." },
-  { label: "신뢰성", summary: "과정이 대체로 참을 내는가", focus: "process", note: "믿음을 만든 과정을 봅니다. 정상 시계 과정의 신뢰도가 필요한 정보입니다." },
-  { label: "안전성", summary: "가까운 경우에도 맞는가", focus: "near", note: "11시 59분 같은 가까운 경우로 옮겨 봅니다. 같은 방식의 믿음이 그곳에서 쉽게 거짓이 되는지를 확인합니다." },
-  { label: "덕 인식론", summary: "능력·성품 때문에 맞혔는가", focus: "person", note: "사람을 봅니다. 민아의 확인 습관과 능력이 필요한 정보입니다." },
+  { label: "공통으로 문제 삼는 곳", summary: "표시와 사실의 우연한 만남", focus: "luck", note: "민아의 믿음과 실제 시각은 같은 숫자에 닿았을 뿐 서로 이어져 있지 않다. 세 접근이 모두 문제 삼는 점이다." },
+  { label: "신뢰성", summary: "과정이 대체로 참을 내는가", focus: "process", note: "믿음을 만든 과정을 본다. 그래서 정상 시계 과정의 신뢰도를 알아야 한다." },
+  { label: "안전성", summary: "가까운 경우에도 맞는가", focus: "near", note: "11시 59분 같은 가까운 경우로 옮겨 놓고, 같은 방식의 믿음이 거기서 쉽게 거짓이 되는지 확인한다." },
+  { label: "덕 인식론", summary: "능력·성품 때문에 맞혔는가", focus: "person", note: "눈길은 사람에게 간다. 민아의 확인 습관과 능력이 필요한 정보다." },
 ] as const;
 
 const W = 340;
@@ -39,8 +39,8 @@ export default function RepairSitesViz() {
   return (
     <SceneShell
       eyebrow="세 접근의 초점"
-      title="같은 12시 사례에서 세 접근이 들여다보는 칸이 다릅니다"
-      description="위 줄은 사람에서 믿음까지 이어진 길이고 아래 칸은 가까운 경우와 실제 시각입니다. 진하게 칠한 칸이 그 접근이 묻는 곳입니다."
+      title="같은 12시 사례, 세 접근이 들여다보는 칸"
+      description="위 줄은 사람에서 믿음까지 이어진 길이고 아래 칸은 가까운 경우와 실제 시각이다. 진하게 칠한 칸이 그 접근이 묻는 곳이다."
       ariaLabel="멈춘 시계 사례에서 신뢰성, 안전성, 덕 인식론이 각각 묻는 위치를 표시하는 지도"
       scenes={SCENES}
       render={(active) => {

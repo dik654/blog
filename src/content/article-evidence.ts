@@ -18469,14 +18469,14 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "핵심 사료",
       label: "Kant · Grundlegung, Akademie-Ausgabe IV 421 (korpora.org)",
       href: "https://korpora.org/Kant/aa04/421.html",
-      note: "보편 법칙 정식의 독일어 원문 위치(4권 421쪽 7–8행)를 확인합니다(2026-10-09).",
+      note: "보편 법칙 정식의 독일어 원문 위치(4권 421쪽 7–8행)를 확인한다(2026-10-09).",
     },
     {
       kind: "핵심 사료",
       label:
         "Aristotle · Ethica Nicomachea, Bekker 1106b (Perseus, Bywater 판)",
       href: "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0053%3Abekker+page%3D1106b",
-      note: "덕의 정의가 1106b36에서 1107a2까지 이어지는 그리스어 원문 위치를 확인합니다(2026-10-09).",
+      note: "덕의 정의가 1106b36에서 1107a2까지 이어지는 그리스어 원문 위치를 확인한다(2026-10-09).",
     },
   ],
   "economic-history/agrarian-surplus-and-state": [
@@ -18641,7 +18641,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       label:
         "Wesley C. Salmon · Four Decades of Scientific Explanation, Part 3 (Minnesota Studies 13, 1989)",
       href: "https://conservancy.umn.edu/handle/11299/185699",
-      note: '47쪽에서 깃대 반례를 "Bromberger\'s flagpole example"로 소개하고 원인-설명 비대칭을 진단합니다(University of Minnesota Conservancy PDF, 2026-10-09 확인).',
+      note: "47쪽에서 깃대 반례를 \"Bromberger's flagpole example\"로 소개하고 원인-설명 비대칭을 진단한다(University of Minnesota Conservancy PDF, 2026-10-09 확인).",
     },
   ],
   "mind-and-language/behavior-meaning-and-machine-understanding": [
@@ -19273,20 +19273,20 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "핵심 사료",
       label: "Chinese Text Project · Analects, Wei Zheng",
       href: "https://ctext.org/analects/wei-zheng",
-      note: "덕과 예로 이끄는 정치의 규범적 비교를 담은 핵심 고전 사료입니다.",
+      note: "덕과 예로 이끄는 정치의 규범적 비교를 담은 핵심 고전 사료다.",
     },
     {
       kind: "핵심 사료",
       label: "Chinese Text Project · Xunzi, Treatise on Ritual Propriety",
       href: "https://ctext.org/xunzi/li-lun/ens",
-      note: "한정된 물자와 욕망 사이에 배분 기준이 필요한 이유를 말하는 핵심 고전 사료입니다.",
+      note: "한정된 물자와 욕망 사이에 배분 기준이 필요한 이유를 말하는 핵심 고전 사료다.",
     },
     {
       kind: "비교 사료",
       label:
         "Eric L. Hutton (trans.) · Xunzi: The Complete Text, ch. 19 Discourse on Ritual (Princeton UP, 2014)",
       href: "https://doi.org/10.1515/9781400852550-022",
-      note: "ctext 예론 페이지에 없는 영어 번역 대조본입니다(201–217쪽). 출판사 페이지 자동 조회 불가, 서지 Crossref 2차 확인(2026-10-09), 본문 문장은 인용하지 않았습니다.",
+      note: "ctext 예론 페이지에 없는 영어 번역 대조본이다(201–217쪽). 출판사 페이지 자동 조회 불가, 서지 Crossref 2차 확인(2026-10-09), 본문 문장은 인용하지 않았다.",
     },
   ],
   "philosophical-traditions/daoist-names-noncoercive-action-and-change": [
@@ -19294,13 +19294,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "핵심 사료",
       label: "Chinese Text Project · Dao De Jing",
       href: "https://ctext.org/dao-de-jing/ens",
-      note: "이름의 한계와 무위의 작동을 확인하는 도가의 핵심 고전 사료입니다.",
+      note: "이름의 한계와 무위의 작동을 확인하는 도가의 핵심 고전 사료다.",
     },
     {
       kind: "보충 읽기",
       label: "Stanford Encyclopedia of Philosophy · Laozi",
       href: "https://plato.stanford.edu/entries/laozi/",
-      note: "노자 문헌과 주요 철학 쟁점의 범위를 정리한 동료 검토 보충 연구입니다.",
+      note: "노자 문헌과 주요 철학 쟁점의 범위를 정리한 동료 검토 보충 연구다.",
     },
   ],
   "philosophical-traditions/buddhist-aggregates-impermanence-and-not-self": [
@@ -19308,14 +19308,14 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "핵심 사료",
       label: "SuttaCentral · SN 22.59",
       href: "https://suttacentral.net/SN22.59/en/sujato?reference=main",
-      note: "다섯 집합을 자아로 동일시할 수 있는지 묻는 초기 불교의 핵심 경전입니다.",
+      note: "다섯 집합을 자아로 동일시할 수 있는지 묻는 초기 불교의 핵심 경전이다.",
     },
     {
       kind: "보충 읽기",
       label:
         "Stanford Encyclopedia of Philosophy · Mind in Indian Buddhist Philosophy",
       href: "https://plato.stanford.edu/entries/mind-indian-buddhism/",
-      note: "인도 불교 마음 철학의 주요 논쟁을 검토한 동료 검토 보충 연구입니다.",
+      note: "인도 불교 마음 철학의 주요 논쟁을 검토한 동료 검토 보충 연구다.",
     },
   ],
   "philosophical-traditions/gita-action-results-and-release": [
@@ -19323,13 +19323,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "핵심 사료",
       label: "Gita Supersite · Bhagavad Gita 2.47",
       href: "https://www.gitasupersite.in/read/srimad/2/47",
-      note: "『기타』 2.47의 산스크리트 원문과 전통별 주석을 비교할 수 있는 핵심 문헌 자료입니다.",
+      note: "『기타』 2.47의 산스크리트 원문과 전통별 주석을 비교할 수 있는 핵심 문헌 자료다.",
     },
     {
       kind: "핵심 사료",
       label: "Gita Supersite · Bhagavad Gita 3.19",
       href: "https://www.gitasupersite.in/read/srimad/3/19",
-      note: "『기타』 3.19의 행위 요가 논증을 확인하는 비교용 핵심 문헌 자료입니다.",
+      note: "『기타』 3.19의 행위 요가 논증을 확인하는 비교용 핵심 문헌 자료다.",
     },
   ],
   "philosophical-traditions/islamic-causation-reason-and-revelation": [
@@ -19337,14 +19337,14 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "비교 사료",
       label: "Library of Congress · The Incoherence of Philosophers",
       href: "https://www.loc.gov/item/2021666178/",
-      note: "1884~85년 이집트 아랍어 인쇄본(92쪽, Bibliotheca Alexandrina 소장, World Digital Library 디지털화)의 이미지와 서지입니다. 필사본·비판 교정본이 아닙니다. 라이브 페이지 자동 조회 불가, 2026-02-07 Wayback 사본으로 서지 2차 확인(2026-10-09).",
+      note: "1884~85년 이집트 아랍어 인쇄본(92쪽, Bibliotheca Alexandrina 소장, World Digital Library 디지털화)의 이미지와 서지다. 필사본·비판 교정본이 아니다. 라이브 페이지 자동 조회 불가, 2026-02-07 Wayback 사본으로 서지 2차 확인(2026-10-09).",
     },
     {
       kind: "핵심 연구",
       label:
         "Stanford Encyclopedia of Philosophy · Causation in Arabic and Islamic Thought",
       href: "https://plato.stanford.edu/entries/arabic-islamic-causation/",
-      note: "9~12세기 아랍어권 인과·행위자성 논쟁의 범위를 정리한 동료 검토 연구입니다.",
+      note: "9~12세기 아랍어권 인과·행위자성 논쟁의 범위를 정리한 동료 검토 연구다.",
     },
   ],
   "philosophical-traditions/akan-personhood-community-and-agency": [
@@ -19353,13 +19353,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       label:
         "Stanford Encyclopedia of Philosophy · Akan Philosophy of the Person",
       href: "https://plato.stanford.edu/entries/akan-person/",
-      note: "아칸 인격론의 주요 해석과 쟁점을 정리한 동료 검토 학술 개관입니다.",
+      note: "아칸 인격론의 주요 해석과 쟁점을 정리한 동료 검토 학술 개관이다.",
     },
     {
       kind: "보충 읽기",
       label: "Stanford Encyclopedia of Philosophy · African Ethics",
       href: "https://plato.stanford.edu/archives/spr2025/entries/african-ethics/",
-      note: "아프리카 윤리의 넓은 비교 질문을 제공하는 동료 검토 보충 연구입니다.",
+      note: "아프리카 윤리의 넓은 비교 질문을 제공하는 동료 검토 보충 연구다.",
     },
   ],
   "philosophy-topics/identity-through-change": [
@@ -19367,19 +19367,19 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "핵심 사료",
       label: "Plutarch · Life of Theseus 23.1",
       href: "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A2008.01.0067%3Achapter%3D23%3Asection%3D1",
-      note: "낡은 목재를 교체해 보존한 배의 고대 기록입니다.",
+      note: "낡은 목재를 갈아 보존한 배의 고대 기록이다.",
     },
     {
       kind: "핵심 연구",
       label: "Stanford Encyclopedia of Philosophy · Identity Over Time",
       href: "https://plato.stanford.edu/entries/identity-time/",
-      note: "시간을 거친 동일성과 지속 이론을 정리한 동료 검토 연구입니다.",
+      note: "시간을 거친 동일성과 지속 이론을 정리한 동료 검토 연구다.",
     },
     {
       kind: "보충 읽기",
       label: "Stanford Encyclopedia of Philosophy · Material Constitution",
       href: "https://plato.stanford.edu/entries/material-constitution/",
-      note: "옛 판자를 모아 다시 짠 두 번째 배는 플루타르코스가 아니라 홉스가 덧붙인 변형이라는 귀속을 확인합니다(2026-10-09).",
+      note: "옛 판자를 모아 다시 짠 두 번째 배는 플루타르코스가 아니라 홉스가 덧붙인 변형이라는 귀속을 확인한다(2026-10-09).",
     },
   ],
   "philosophy-topics/free-will-control-and-responsibility": [
@@ -19387,13 +19387,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "핵심 사료",
       label: "Epictetus · Enchiridion",
       href: "https://classics.mit.edu/Epictetus/epicench.html",
-      note: "우리에게 달린 것과 그렇지 않은 것을 나누는 고전 원문입니다.",
+      note: "우리에게 달린 것과 그렇지 않은 것을 가르는 고전 원문이다.",
     },
     {
       kind: "핵심 연구",
       label: "Stanford Encyclopedia of Philosophy · Free Will",
       href: "https://plato.stanford.edu/entries/freewill/",
-      note: "대안·원천·책임과 결정론 논쟁을 정리한 동료 검토 연구입니다.",
+      note: "대안·원천·책임과 결정론 논쟁을 정리한 동료 검토 연구다.",
     },
   ],
   "philosophy-topics/reference-context-and-speech-acts": [
@@ -19401,13 +19401,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "핵심 사료",
       label: "Bertrand Russell · On Denoting",
       href: "https://humanum.arts.cuhk.edu.hk/humftp/E-text/Russell/denoting.htm",
-      note: "기술구와 지시 실패를 논리적으로 분석한 1905년 논문입니다.",
+      note: "기술구와 지시 실패를 논리적으로 분석한 1905년 논문이다.",
     },
     {
       kind: "핵심 연구",
       label: "Stanford Encyclopedia of Philosophy · Speech Acts",
       href: "https://plato.stanford.edu/entries/speech-acts/",
-      note: "발화 내용과 힘, 수행적 발화의 조건을 정리한 동료 검토 연구입니다.",
+      note: "발화 내용과 힘, 수행적 발화의 조건을 정리한 동료 검토 연구다.",
     },
   ],
   "philosophy-topics/consciousness-pain-and-other-minds": [
@@ -19415,20 +19415,20 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "핵심 연구",
       label: "Stanford Encyclopedia of Philosophy · Consciousness",
       href: "https://plato.stanford.edu/entries/consciousness/",
-      note: "의식의 여러 개념과 1인칭·3인칭 접근을 정리한 동료 검토 연구입니다.",
+      note: "의식의 여러 개념과 1인칭·3인칭 접근을 정리한 동료 검토 연구다.",
     },
     {
       kind: "핵심 연구",
       label: "Stanford Encyclopedia of Philosophy · Other Minds",
       href: "https://plato.stanford.edu/entries/other-minds/",
-      note: "다른 사람의 경험을 아는 근거와 회의론의 답을 정리한 동료 검토 연구입니다.",
+      note: "다른 사람의 경험을 아는 근거와 회의론의 답을 정리한 동료 검토 연구다.",
     },
     {
       kind: "핵심 논문",
       label:
         "Ned Block · On a Confusion about a Function of Consciousness (Behavioral and Brain Sciences 18(2), 1995)",
       href: "https://doi.org/10.1017/S0140525X00038188",
-      note: "현상적 의식과 접근 의식을 구분한 원 논문(227–247쪽)입니다. 출판사 페이지 자동 조회 불가, 서지 Crossref 2차 확인(2026-10-09).",
+      note: "현상적 의식과 접근 의식을 구분한 원 논문(227–247쪽)이다. 출판사 페이지 자동 조회 불가, 서지 Crossref 2차 확인(2026-10-09).",
     },
   ],
   "philosophy-topics/aesthetic-taste-judgment-and-context": [
@@ -19436,14 +19436,14 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "핵심 사료",
       label: "David Hume · Of the Standard of Taste",
       href: "https://www.earlymoderntexts.com/assets/pdfs/hume1757essay2.pdf",
-      note: "취향의 다양성과 좋은 판단자의 조건을 함께 논한 고전 에세이입니다.",
+      note: "취향의 다양성과 좋은 판단자의 조건을 함께 논한 고전 에세이다.",
     },
     {
       kind: "핵심 연구",
       label:
         "Stanford Encyclopedia of Philosophy · The Concept of the Aesthetic",
       href: "https://plato.stanford.edu/entries/aesthetic-concept/",
-      note: "미적 개념·경험·태도·판단의 논쟁을 정리한 동료 검토 연구입니다.",
+      note: "미적 개념·경험·태도·판단의 논쟁을 정리한 동료 검토 연구다.",
     },
   ],
   "philosophy-topics/meaning-in-life-attraction-worth-and-commitment": [
@@ -19451,13 +19451,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "핵심 사료",
       label: "Aristotle · Nicomachean Ethics, Book I (H. Rackham 역)",
       href: "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0054%3Abook%3D1%3Achapter%3D7",
-      note: "잘 삶을 덕에 따른 활동과 완전한 삶에 연결하는 고전 원문입니다.",
+      note: "잘 삶을 덕에 따른 활동과 완전한 삶에 연결하는 고전 원문이다.",
     },
     {
       kind: "핵심 연구",
       label: "Stanford Encyclopedia of Philosophy · The Meaning of Life",
       href: "https://plato.stanford.edu/entries/life-meaning/",
-      note: "주관·객관·결합 관점을 포함한 삶의 의미 논쟁을 정리한 동료 검토 연구입니다.",
+      note: "주관·객관·결합 관점을 포함한 삶의 의미 논쟁을 정리한 동료 검토 연구다.",
     },
   ],
   "markets/no-arbitrage-cost-of-carry-and-basis": [
@@ -20139,13 +20139,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공개 강의",
       label: "MIT OpenCourseWare · Classics of Western Philosophy",
       href: "https://ocw.mit.edu/courses/24-01-classics-of-western-philosophy-spring-2016/pages/syllabus/",
-      note: "플라톤·아리스토텔레스에서 근대 철학까지 질문·시대 변화·논증 훈련을 함께 두는 강의 범위를 확인합니다.",
+      note: "플라톤·아리스토텔레스에서 근대 철학까지 질문·시대 변화·논증 훈련을 함께 두는 강의 범위를 확인한다.",
     },
     {
       kind: "핵심 연구",
       label: "Stanford Encyclopedia of Philosophy · Ancient Ethical Theory",
       href: "https://plato.stanford.edu/entries/ethics-ancient/",
-      note: "소크라테스부터 헬레니즘 학파까지 좋은 삶에 관한 이견과 역사 순서를 확인합니다.",
+      note: "소크라테스부터 헬레니즘 학파까지 좋은 삶에 관한 이견과 역사 순서를 확인한다.",
     },
   ],
   "philosophy-history/warring-states-china-care-ritual-and-standards": [
@@ -20153,14 +20153,14 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "핵심 연구",
       label: "Stanford Encyclopedia of Philosophy · Mohism",
       href: "https://plato.stanford.edu/entries/mohism/",
-      note: "묵가의 겸애·비공·절용과 윤리·정치·논리의 연결을 확인합니다.",
+      note: "묵가의 겸애·비공·절용과 윤리·정치·논리의 연결을 확인한다.",
     },
     {
       kind: "핵심 연구",
       label:
         "Stanford Encyclopedia of Philosophy · Legalism in Chinese Philosophy",
       href: "https://plato.stanford.edu/entries/chinese-legalism/",
-      note: "fa를 법률 하나로 번역하기 어려운 이유와 표준·기술·권세의 차이를 확인합니다.",
+      note: "fa를 법률 하나로 번역하기 어려운 이유와 표준·기술·권세의 차이를 확인한다.",
     },
   ],
   "philosophy-history/classical-india-pramana-self-and-liberation": [
@@ -20169,28 +20169,28 @@ export const ARTICLE_EVIDENCE: Readonly<
       label:
         "Stanford Encyclopedia of Philosophy · Epistemology in Classical Indian Philosophy",
       href: "https://plato.stanford.edu/entries/epistemology-india/",
-      note: "프라마나 논쟁의 긴 시간 범위와 학파별 지식 통로 분류를 확인합니다.",
+      note: "프라마나 논쟁의 긴 시간 범위와 학파별 지식 통로 분류를 확인한다.",
     },
     {
       kind: "핵심 연구",
       label:
         "Stanford Encyclopedia of Philosophy · Mind in Indian Buddhist Philosophy",
       href: "https://plato.stanford.edu/entries/mind-indian-buddhism/",
-      note: "초기 경험 분석과 디그나가·다르마키르티의 후대 인식론을 구분합니다.",
+      note: "초기 경험 분석과 디그나가·다르마키르티의 후대 인식론을 구분한다.",
     },
     {
       kind: "핵심 사료",
       label:
         "S. C. Vidyabhusana · The Nyāya Sūtras of Gotama (Sacred Books of the Hindus VIII, 1913)",
       href: "https://archive.org/details/TheNyayaSutrasOfGotama",
-      note: "1권 1장 3번째 수트라가 지각·추론·비교·말(증언)을 네 인식 수단으로 열거함을 영역으로 확인합니다(2쪽, 2026-10-09).",
+      note: "1권 1장 3번째 수트라가 지각·추론·비교·말(증언)을 네 인식 수단으로 열거함을 영역으로 확인한다(2쪽, 2026-10-09).",
     },
     {
       kind: "핵심 사료",
       label:
         "Ernst Steinkellner · Dignāga's Pramāṇasamuccaya, Chapter 1 (hypothetical reconstruction, 2005)",
       href: "https://www.oeaw.ac.at/fileadmin/Institute/IKGA/PDF/digitales/dignaga_PS_1.pdf",
-      note: '지각 장 1.2ab의 "pratyakṣam anumānaṃ ca pramāṇe"로 두 프라마나를 확인합니다. 산스크리트 원본 미발견 상태의 재구성 본문입니다(2026-10-09).',
+      note: "지각 장 1.2ab의 \"pratyakṣam anumānaṃ ca pramāṇe\"로 두 프라마나를 확인한다. 산스크리트 원본 미발견 상태의 재구성 본문이다(2026-10-09).",
     },
   ],
   "philosophy-history/islamic-philosophy-translation-illumination-and-being": [
@@ -20199,14 +20199,14 @@ export const ARTICLE_EVIDENCE: Readonly<
       label:
         "Stanford Encyclopedia of Philosophy · Influence of Arabic and Islamic Philosophy on the Latin West",
       href: "https://plato.stanford.edu/entries/arabic-islamic-influence/",
-      note: "아랍어 철학이 라틴 서방의 논리·자연학·형이상학·심리학에 준 구체적 영향을 확인합니다.",
+      note: "아랍어 철학이 라틴 서방의 논리·자연학·형이상학·심리학에 준 구체적 영향을 확인한다.",
     },
     {
       kind: "핵심 연구",
       label:
         "Stanford Encyclopedia of Philosophy · Mysticism in Arabic and Islamic Philosophy",
       href: "https://plato.stanford.edu/entries/arabic-islamic-mysticism/",
-      note: "논증과 직관의 결합, 수흐라와르디 이후 조명 철학의 전개를 확인합니다.",
+      note: "논증과 직관의 결합, 수흐라와르디 이후 조명 철학의 전개를 확인한다.",
     },
   ],
   "philosophy-history/early-modern-europe-doubt-experience-and-causality": [
@@ -20214,13 +20214,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공개 강의",
       label: "MIT OpenCourseWare · Classics of Western Philosophy",
       href: "https://ocw.mit.edu/courses/24-01-classics-of-western-philosophy-spring-2016/pages/syllabus/",
-      note: "데카르트·캐번디시·흄·칸트를 읽으며 지식·마음·과학의 시대 변화를 다루는 과정 범위를 확인합니다.",
+      note: "데카르트·캐번디시·흄·칸트를 읽으며 지식·마음·과학의 시대 변화를 다루는 과정 범위를 확인한다.",
     },
     {
       kind: "핵심 연구",
       label: "Stanford Encyclopedia of Philosophy · Kant and Hume on Causality",
       href: "https://plato.stanford.edu/entries/kant-hume-causality/",
-      note: "흄의 인과 비판과 칸트의 답 사이에 남는 연대·문헌·해석 쟁점을 확인합니다.",
+      note: "흄의 인과 비판과 칸트의 답 사이에 남는 연대·문헌·해석 쟁점을 확인한다.",
     },
   ],
   "philosophy-history/colonial-modernity-race-and-decolonization": [
@@ -20228,13 +20228,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "핵심 연구",
       label: "Stanford Encyclopedia of Philosophy · Double Consciousness",
       href: "https://plato.stanford.edu/entries/double-consciousness/",
-      note: "뒤부아의 이중의식이 억압적 사회 환경과 자기 이해의 관계를 설명하는 개념임을 확인합니다.",
+      note: "뒤부아의 이중의식이 억압적 사회 환경과 자기 이해의 관계를 설명하는 개념임을 확인한다.",
     },
     {
       kind: "핵심 연구",
       label: "Stanford Encyclopedia of Philosophy · Colonialism",
       href: "https://plato.stanford.edu/entries/colonialism/",
-      note: "식민 통치의 정당화·인종화·경제 구조와 탈식민 정치철학의 넓은 범위를 확인합니다.",
+      note: "식민 통치의 정당화·인종화·경제 구조와 탈식민 정치철학의 넓은 범위를 확인한다.",
     },
   ],
   "philosophy-history/medieval-translation-reason-and-revelation": [
@@ -20242,13 +20242,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "핵심 연구",
       label: "Stanford Encyclopedia of Philosophy · Medieval Philosophy",
       href: "https://plato.stanford.edu/entries/medieval-philosophy/",
-      note: "비잔틴·아랍어·히브리어·라틴어의 네 큰 갈래와 양방향 번역, 문답 형식을 확인합니다.",
+      note: "비잔틴·아랍어·히브리어·라틴어의 네 큰 갈래와 양방향 번역, 문답 형식을 확인한다.",
     },
     {
       kind: "핵심 연구",
       label: "Stanford Encyclopedia of Philosophy · Maimonides",
       href: "https://plato.stanford.edu/entries/maimonides/",
-      note: "유대아랍어 저작이 히브리어·라틴어로 이동하며 철학·율법·인간 지식의 한계를 새로 논쟁한 경로를 확인합니다.",
+      note: "유대아랍어 저작이 히브리어·라틴어로 이동하며 철학·율법·인간 지식의 한계를 새로 논쟁한 경로를 확인한다.",
     },
   ],
   "philosophy-history/song-ming-confucianism-pattern-heartmind-and-action": [
@@ -20256,13 +20256,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "핵심 연구",
       label: "Stanford Encyclopedia of Philosophy · Song-Ming Confucianism",
       href: "https://plato.stanford.edu/archives/sum2024/entries/song-ming-confucianism/",
-      note: "불교·도가와의 상호작용, 주희와 왕양명의 경쟁, 형이상학·윤리·교육의 연결을 확인합니다.",
+      note: "불교·도가와의 상호작용, 주희와 왕양명의 경쟁, 형이상학·윤리·교육의 연결을 확인한다.",
     },
     {
       kind: "핵심 연구",
       label: "Stanford Encyclopedia of Philosophy · Wang Yangming",
       href: "https://plato.stanford.edu/entries/wang-yangming/",
-      note: "양지와 지행합일을 공부 거부가 아니라 도덕적 앎·동기·행동의 관계를 판정하는 주장으로 확인합니다.",
+      note: "양지와 지행합일을 공부 거부가 아니라 도덕적 앎·동기·행동의 관계를 판정하는 주장으로 확인한다.",
     },
   ],
   "philosophy-history/early-modern-india-new-nyaya-analysis-and-language": [
@@ -20271,14 +20271,14 @@ export const ARTICLE_EVIDENCE: Readonly<
       label:
         "Stanford Encyclopedia of Philosophy · Analytic Philosophy in Early Modern India",
       href: "https://plato.stanford.edu/archives/fall2010/entries/early-modern-india/",
-      note: "강게샤 이후 약 네 세기의 새 나이야 기술 언어와 철학·문법·시학·법 이론의 활용을 확인합니다.",
+      note: "강게샤 이후 약 네 세기의 새 나이야 기술 언어와 철학·문법·시학·법 이론의 활용을 확인한다.",
     },
     {
       kind: "핵심 연구",
       label:
         "Stanford Encyclopedia of Philosophy · Analysis: Early Modern Conceptions",
       href: "https://plato.stanford.edu/archives/fall2024/entries/analysis/s4.html",
-      note: "분석이 전통마다 다른 목표와 절차를 가졌으며 새 나이야를 20세기 영미 분석 철학의 전사로만 읽을 수 없음을 확인합니다.",
+      note: "분석이 전통마다 다른 목표와 절차를 가졌으며 새 나이야를 20세기 영미 분석 철학의 전사로만 읽을 수 없음을 확인한다.",
     },
   ],
   "philosophy-history/modern-methods-pragmatism-analysis-and-phenomenology": [
@@ -20286,13 +20286,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "핵심 연구",
       label: "Stanford Encyclopedia of Philosophy · Pragmatism",
       href: "https://plato.stanford.edu/archives/sum2021/entries/pragmatism/",
-      note: "퍼스·제임스·듀이 이후 앎과 뜻을 세계 안의 탐구·행위·공동 결과에 연결한 여러 흐름을 확인합니다.",
+      note: "퍼스·제임스·듀이 이후 앎과 뜻을 세계 안의 탐구·행위·공동 결과에 연결한 여러 흐름을 확인한다.",
     },
     {
       kind: "핵심 연구",
       label: "Stanford Encyclopedia of Philosophy · Analysis",
       href: "https://plato.stanford.edu/entries/analysis/",
-      note: "분석 철학과 현상학이 모두 분석을 사용했지만 보존하려는 대상과 절차가 달랐음을 확인합니다.",
+      note: "분석 철학과 현상학이 모두 분석을 사용했지만 보존하려는 대상과 절차가 달랐음을 확인한다.",
     },
   ],
   "philosophy-history/feminist-philosophy-standpoint-care-and-intersectionality":
@@ -20301,14 +20301,14 @@ export const ARTICLE_EVIDENCE: Readonly<
         kind: "핵심 연구",
         label: "Stanford Encyclopedia of Philosophy · Feminist Philosophy",
         href: "https://plato.stanford.edu/archives/sum2021/entries/feminist-philosophy/",
-        note: "페미니즘 철학이 정전에 여성을 추가하는 데 그치지 않고 지식·윤리·형이상학의 전제를 고친 역사를 확인합니다.",
+        note: "페미니즘 철학이 정전에 여성을 추가하는 데 그치지 않고 지식·윤리·형이상학의 전제를 고친 역사를 확인한다.",
       },
       {
         kind: "핵심 연구",
         label:
           "Stanford Encyclopedia of Philosophy · Feminist Perspectives on Power",
         href: "https://plato.stanford.edu/entries/feminist-power/",
-        note: "권력·지배·교차성의 계보와 단일 축 법·통계가 만든 누락 및 내부 비판을 확인합니다.",
+        note: "권력·지배·교차성의 계보와 단일 축 법·통계가 만든 누락 및 내부 비판을 확인한다.",
       },
     ],
   "philosophy-history/indigenous-land-and-latin-american-liberation": [
@@ -20316,13 +20316,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "핵심 연구",
       label: "Stanford Encyclopedia of Philosophy · Colonialism",
       href: "https://plato.stanford.edu/entries/colonialism/",
-      note: "식민주의·정착 식민주의·원주민 부흥과 자기 결정을 과거 사건이 아니라 계속되는 법·토지·지식 구조로 확인합니다.",
+      note: "식민주의·정착 식민주의·원주민 부흥과 자기 결정을 과거 사건이 아니라 계속되는 법·토지·지식 구조로 확인한다.",
     },
     {
       kind: "핵심 연구",
       label: "Stanford Encyclopedia of Philosophy · Philosophy of Liberation",
       href: "https://plato.stanford.edu/entries/liberation/",
-      note: "라틴아메리카 해방 철학의 여러 흐름과 배제된 사람의 요구에서 철학·비판·실천을 잇는 목표를 확인합니다.",
+      note: "라틴아메리카 해방 철학의 여러 흐름과 배제된 사람의 요구에서 철학·비판·실천을 잇는 목표를 확인한다.",
     },
   ],
   "markets/krx-derivatives-contract-orders-and-daily-settlement": [
@@ -21029,20 +21029,20 @@ export const ARTICLE_EVIDENCE: Readonly<
         kind: "핵심 연구",
         label: "Stanford Encyclopedia of Philosophy · Idealism",
         href: "https://plato.stanford.edu/entries/idealism/",
-        note: "독일 관념론이 정신을 수동적 관념의 그릇보다 활동으로 본 점과 버클리식 비물질론의 차이를 확인합니다.",
+        note: "독일 관념론이 정신을 수동적 관념의 그릇보다 활동으로 본 점과 버클리식 비물질론의 차이를 확인한다.",
       },
       {
         kind: "핵심 연구",
         label: "Stanford Encyclopedia of Philosophy · Recognition",
         href: "https://plato.stanford.edu/entries/recognition/",
-        note: "피히테와 헤겔에서 다른 주체의 자유와 상호 인정이 맡는 역할을 확인합니다.",
+        note: "피히테와 헤겔에서 다른 주체의 자유와 상호 인정이 맡는 역할을 확인한다.",
       },
       {
         kind: "공개 강의",
         label:
           "University of Oxford · Hegel to Heidegger (2025 가을 과정, Wayback 사본)",
         href: "https://web.archive.org/web/20251001143046/https://www.lifelong-learning.ox.ac.uk/courses/hegel-to-heidegger?code=O25P583PHW",
-        note: "독일 관념론·헤겔·낭만주의·포이어바흐·마르크스·쇼펜하우어·니체·분석철학·브렌타노와 후설·하이데거로 이어지는 10주 배열을 대조합니다. 원 주소는 과정 종료 후 404라 2025-10-01 사본(2026-10-09 확인).",
+        note: "독일 관념론·헤겔·낭만주의·포이어바흐·마르크스·쇼펜하우어·니체·분석철학·브렌타노와 후설·하이데거로 이어지는 10주 배열을 대조한다. 원 주소는 과정 종료 후 404라 2025-10-01 사본(2026-10-09 확인).",
       },
     ],
   "philosophy-history/existentialism-facticity-freedom-and-bad-faith": [
@@ -21050,13 +21050,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "핵심 연구",
       label: "Stanford Encyclopedia of Philosophy · Existentialism",
       href: "https://plato.stanford.edu/archives/spr2023/entries/existentialism/",
-      note: "사실성·초월·자유·진정성·나쁜 믿음의 관계와 저자별 차이를 확인합니다.",
+      note: "사실성·초월·자유·진정성·나쁜 믿음의 관계와 저자별 차이를 확인한다.",
     },
     {
       kind: "공개 강의",
       label: "MIT OpenCourseWare · Beauvoir lecture notes",
       href: "https://ocw.mit.edu/courses/24-01-classics-of-western-philosophy-spring-2016/5acb66d0b3a5911956f7e1e4f0b7b1c1_MIT24_01S16_SES25.pdf",
-      note: "보부아르의 자기와 타자, 사실성과 초월, 자유와 억압을 대학 강의의 질문 구조로 확인합니다.",
+      note: "보부아르의 자기와 타자, 사실성과 초월, 자유와 억압을 대학 강의의 질문 구조로 확인한다.",
     },
   ],
   "philosophy-history/hermeneutics-part-whole-prejudice-and-understanding": [
@@ -21064,20 +21064,20 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "핵심 연구",
       label: "Stanford Encyclopedia of Philosophy · Hermeneutics",
       href: "https://plato.stanford.edu/archives/spr2026/entries/hermeneutics/",
-      note: "문헌 해석 원리에서 인간 존재와 자기 해석으로 넓어진 해석학의 역사를 확인합니다.",
+      note: "문헌 해석 원리에서 인간 존재와 자기 해석으로 넓어진 해석학의 역사를 확인한다.",
     },
     {
       kind: "핵심 연구",
       label: "Stanford Encyclopedia of Philosophy · Hans-Georg Gadamer",
       href: "https://plato.stanford.edu/entries/gadamer/",
-      note: "선판단의 적극적 역할과 대화, 지평 융합의 의미와 경계를 확인합니다.",
+      note: "선판단의 적극적 역할과 대화, 지평 융합의 의미와 경계를 확인한다.",
     },
     {
       kind: "공개 강의",
       label:
         "University of Oxford · Hegel to Heidegger (2025 가을 과정, Wayback 사본)",
       href: "https://web.archive.org/web/20251001143046/https://www.lifelong-learning.ox.ac.uk/courses/hegel-to-heidegger?code=O25P583PHW",
-      note: "헤겔에서 브렌타노·후설을 거쳐 하이데거(10주차)로 끝나는 대학 과정 배열을 보조 지도로 씁니다. 가다머는 이 과정에 없습니다. 원 주소는 과정 종료 후 404라 2025-10-01 사본(2026-10-09 확인).",
+      note: "헤겔에서 브렌타노·후설을 거쳐 하이데거(10주차)로 끝나는 대학 과정 배열을 보조 지도로 쓴다. 가다머는 이 과정에 없다. 원 주소는 과정 종료 후 404라 2025-10-01 사본(2026-10-09 확인).",
     },
   ],
   "philosophy-history/critical-theory-immanent-critique-ideology-and-emancipation":
@@ -21086,13 +21086,13 @@ export const ARTICLE_EVIDENCE: Readonly<
         kind: "핵심 연구",
         label: "Stanford Encyclopedia of Philosophy · Critical Theory",
         href: "https://plato.stanford.edu/entries/critical-theory/",
-        note: "내재적 비판·이데올로기·소외·해방과 현대의 방법 논쟁을 확인합니다.",
+        note: "내재적 비판·이데올로기·소외·해방과 현대의 방법 논쟁을 확인한다.",
       },
       {
         kind: "공개 강의",
         label: "University of Oxford · Hegel and Critical Theory",
         href: "https://www.philosophy.ox.ac.uk/sitefiles/lecture-prospectus-tt24.pdf",
-        note: "자유·소외·인정·내재적 비판을 헤겔과 마르크스주의·페미니즘·탈식민 논의에 걸쳐 읽는 대학 교과 배열을 확인합니다.",
+        note: "자유·소외·인정·내재적 비판을 헤겔과 마르크스주의·페미니즘·탈식민 논의에 걸쳐 읽는 대학 교과 배열을 확인한다.",
       },
     ],
   "philosophy-history/logical-empiricism-observation-confirmation-and-theory-language":
@@ -21101,20 +21101,20 @@ export const ARTICLE_EVIDENCE: Readonly<
         kind: "핵심 연구",
         label: "Stanford Encyclopedia of Philosophy · Logical Empiricism",
         href: "https://plato.stanford.edu/entries/logical-empiricism/",
-        note: "검증주의·확인·관찰 문장·이론 언어를 둘러싼 내부 차이와 역사적 변화를 확인합니다.",
+        note: "검증주의·확인·관찰 문장·이론 언어를 둘러싼 내부 차이와 역사적 변화를 확인한다.",
       },
       {
         kind: "후속 분석",
         label:
           "Timothy Williamson · How did we get here from there? (Belgrade Philosophical Annual)",
         href: "https://media.philosophy.ox.ac.uk/assets/pdf_file/0006/35835/How_did_we_get_here_from_there.pdf",
-        note: "논리실증주의와 일상언어철학의 문제 설정 및 후대 결합을 설명하는 윌리엄슨의 논문(Oxford 철학과 호스팅 PDF)입니다.",
+        note: "논리실증주의와 일상언어철학의 문제 설정 및 후대 결합을 설명하는 윌리엄슨의 논문(Oxford 철학과 호스팅 PDF)이다.",
       },
       {
         kind: "보충 읽기",
         label: "Stanford Encyclopedia of Philosophy · Otto Neurath",
         href: "https://plato.stanford.edu/entries/neurath/",
-        note: "노이라트의 1921~34년 빈 사회주의 정치 참여, 1934·1940년 망명과 통일과학 운동을 확인합니다(#53, 2026-10-09).",
+        note: "노이라트의 1921~34년 빈 사회주의 정치 참여, 1934·1940년 망명과 통일과학 운동을 확인한다(#53, 2026-10-09).",
       },
     ],
   "philosophy-history/ordinary-language-use-context-and-speech-acts": [
@@ -21122,20 +21122,20 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "핵심 연구",
       label: "Stanford Encyclopedia of Philosophy · J. L. Austin",
       href: "https://plato.stanford.edu/entries/austin-jl/",
-      note: "일상 표현의 세밀한 차이를 철학 문제의 자료로 쓰는 방법과 그 한계를 확인합니다.",
+      note: "일상 표현의 세밀한 차이를 철학 문제의 자료로 쓰는 방법과 그 한계를 확인한다.",
     },
     {
       kind: "핵심 연구",
       label: "Stanford Encyclopedia of Philosophy · Speech Acts",
       href: "https://plato.stanford.edu/entries/speech-acts/",
-      note: "문장 내용과 말의 힘, 수행문, 적정 조건과 사회적 문제를 확인합니다.",
+      note: "문장 내용과 말의 힘, 수행문, 적정 조건과 사회적 문제를 확인한다.",
     },
     {
       kind: "후속 분석",
       label:
         "Timothy Williamson · How did we get here from there? (Belgrade Philosophical Annual)",
       href: "https://media.philosophy.ox.ac.uk/assets/pdf_file/0006/35835/How_did_we_get_here_from_there.pdf",
-      note: "형식언어 접근과 Oxford 일상언어철학이 갈라지고 다시 만난 역사를 정리한 윌리엄슨의 논문(Oxford 철학과 호스팅 PDF)입니다.",
+      note: "형식언어 접근과 Oxford 일상언어철학이 갈라지고 다시 만난 역사를 정리한 윌리엄슨의 논문(Oxford 철학과 호스팅 PDF)이다.",
     },
   ],
   "global-history/human-dispersal-foraging-and-social-networks": [

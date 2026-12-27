@@ -11,10 +11,10 @@ const SLOTS = {
 } as const;
 
 const SCENES = [
-  { label: "스미스의 네 칸", summary: "f는 거짓, h는 참", slots: SLOTS.smith, premises: false, note: "강한 증거에서 f로, f에서 h로 갑니다. f는 거짓이지만 브라운의 위치가 h를 참으로 만듭니다." },
-  { label: "민아의 네 칸", summary: "같은 자리에 시계 사례", slots: SLOTS.mina, premises: false, note: "“이 시계가 가고 있다”는 거짓 믿음이 f 자리에, 실제 시각이 우연히 4시였다는 사실이 브라운 자리에 놓입니다." },
-  { label: "자리만 남기기", summary: "구조가 같음", slots: SLOTS.slot, premises: false, note: "글자를 지우면 두 사례의 모양이 같습니다. 근거가 거짓인 믿음을 거쳐 결론에 닿고, 그 결론을 참으로 만든 것은 다른 길에서 옵니다. 첫 번째 사례(동전 열 개)도 같은 구조입니다." },
-  { label: "두 전제의 자리", summary: "위 화살표 둘에 하나씩", slots: SLOTS.slot, premises: true, note: "거짓인 명제도 정당하게 믿을 수 있어야 첫 화살표가 섭니다. 정당하게 믿는 명제에서 연역하면 결론도 정당화된다고 해야 둘째 화살표가 섭니다." },
+  { label: "스미스의 네 칸", summary: "f는 거짓, h는 참", slots: SLOTS.smith, premises: false, note: "강한 증거에서 f로, f에서 다시 h로 간다. f는 거짓인데도 브라운의 위치가 h를 참으로 만든다." },
+  { label: "민아의 네 칸", summary: "같은 자리에 시계 사례", slots: SLOTS.mina, premises: false, note: "“이 시계가 가고 있다”는 거짓 믿음이 f 자리에, 실제 시각이 우연히 4시였다는 사실이 브라운 자리에 놓인다." },
+  { label: "자리만 남기기", summary: "구조가 같음", slots: SLOTS.slot, premises: false, note: "글자를 지우면 두 사례의 모양이 같다. 근거가 거짓인 믿음을 거쳐 결론에 닿는데, 그 결론을 참으로 만든 것은 다른 길에서 온다. 첫 번째 사례(동전 열 개)도 같은 구조다." },
+  { label: "두 전제의 자리", summary: "위 화살표 둘에 하나씩", slots: SLOTS.slot, premises: true, note: "첫 화살표가 서려면 거짓인 명제도 정당하게 믿을 수 있어야 한다. 둘째 화살표에는 정당하게 믿는 명제에서 연역한 결론도 정당화된다는 전제가 필요하다." },
 ] as const;
 
 const W = 340;
@@ -54,8 +54,8 @@ export default function SlotSwapViz() {
   return (
     <SceneShell
       eyebrow="같은 자리, 다른 사례"
-      title="민아의 시계를 게티어의 네 칸에 옮겨 넣습니다"
-      description="왼쪽 줄은 믿음이 지나간 길, 오른쪽 줄은 결론을 참으로 만든 길입니다. 칸의 배치는 고정하고 글자만 바꿉니다."
+      title="게티어의 네 칸에 옮겨 넣은 민아의 시계"
+      description="왼쪽 줄은 믿음이 지나간 길, 오른쪽 줄은 결론을 참으로 만든 길이다. 칸의 배치는 고정하고 글자만 바꾼다."
       ariaLabel="게티어의 두 번째 사례와 민아의 멈춘 시계를 같은 네 칸 구조로 옮기는 과정"
       scenes={SCENES}
       render={(active) => {

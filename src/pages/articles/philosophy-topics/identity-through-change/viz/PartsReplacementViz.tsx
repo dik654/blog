@@ -8,11 +8,11 @@ import SceneShell from "./SceneShell";
 const PARTS = 10;
 
 const SCENES = [
-  { label: "처음", summary: "A: 옛 10 · 새 0", year: 0, rebuilt: false, note: "물질과 사용 이력이 한 대에 모여 있습니다. 평소처럼 여러 단서가 한 대를 함께 가리킵니다." },
-  { label: "1년 뒤", summary: "A: 옛 9 · 새 1", year: 1, rebuilt: false, note: "부품 하나를 바꿨습니다. 떼어 낸 옛 부품은 버리지 않고 따로 모아 둡니다." },
-  { label: "5년 뒤", summary: "A: 옛 5 · 새 5", year: 5, rebuilt: false, note: "옛 부품과 새 부품이 반반입니다. 정체성이 어느 한 비율에서 갑자기 사라진다고 정하면, 왜 하필 그 비율인지 설명해야 합니다." },
-  { label: "10년 뒤", summary: "A: 옛 0 · 새 10", year: 10, rebuilt: false, note: "A에는 처음 부품이 하나도 남지 않았지만, 같은 창고와 출퇴근 길을 끊기지 않고 이어 왔습니다. 옛 부품 10개는 모두 따로 모여 있습니다." },
-  { label: "옛 부품으로 B를 조립", summary: "A: 연속된 이력 · B: 처음 물질", year: 10, rebuilt: true, note: "옛 부품 10개로 B를 만들면 '처음 자전거'라고 주장할 후보가 둘이 됩니다. A는 연속된 사용 이력을, B는 원래 물질을 가지며, B의 사용 경로는 여기서 새로 시작합니다." },
+  { label: "처음", summary: "A: 옛 10 · 새 0", year: 0, rebuilt: false, note: "물질과 사용 이력이 한 대에 모여 있다. 평소처럼 여러 단서가 함께 그 한 대를 가리킨다." },
+  { label: "1년 뒤", summary: "A: 옛 9 · 새 1", year: 1, rebuilt: false, note: "부품 하나를 바꿨고, 떼어 낸 옛 부품은 버리지 않고 따로 모아 둔다." },
+  { label: "5년 뒤", summary: "A: 옛 5 · 새 5", year: 5, rebuilt: false, note: "옛 부품과 새 부품이 반반이다. 어느 한 비율에서 정체성이 갑자기 사라진다고 정하면 왜 하필 그 비율인지 설명해야 한다." },
+  { label: "10년 뒤", summary: "A: 옛 0 · 새 10", year: 10, rebuilt: false, note: "A에는 처음 부품이 하나도 남지 않았지만 같은 창고와 출퇴근 길을 끊기지 않고 이어 왔다. 옛 부품 10개는 모두 따로 모여 있다." },
+  { label: "옛 부품으로 B를 조립", summary: "A: 연속된 이력 · B: 처음 물질", year: 10, rebuilt: true, note: "옛 부품 10개로 B를 만들면 '처음 자전거'라고 주장할 후보가 둘이 된다. A는 이어진 사용 이력을, B는 원래 물질을 가지는데, B의 사용 경로는 여기서 새로 시작한다." },
 ] as const;
 
 const OLD = "#64748b";
@@ -62,8 +62,8 @@ export default function PartsReplacementViz() {
   return (
     <SceneShell
       eyebrow="10년 동안의 부품 교체"
-      title="한 대는 경로를, 다른 한 대는 물질을 가져갑니다"
-      description="칸 하나가 중요 부품 하나입니다. 부품 10개와 1년에 하나씩이라는 숫자는 실제 자전거의 부품 수가 아니라 판단이 바뀌는 지점을 보기 위한 설명용 장부입니다(가정)."
+      title="한 대는 경로를, 다른 한 대는 물질을"
+      description="칸 하나가 중요 부품 하나다. 부품 10개와 1년에 하나씩이라는 숫자는 실제 자전거의 부품 수가 아니라 판단이 바뀌는 지점을 보려고 세운 설명용 장부다(가정)."
       ariaLabel="10년 동안 자전거 A의 부품을 하나씩 바꾸고, 떼어 둔 옛 부품으로 자전거 B를 조립하는 과정"
       scenes={SCENES}
       render={(active) => {

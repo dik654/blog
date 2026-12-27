@@ -3,7 +3,7 @@ import SceneShell from "./SceneShell";
 
 /**
  * 본문 대응: #comparison — 『순자』 예론의 욕망·한정된 물자·다툼·분배 기준을 곡물 100자루에 대입.
- * 요구가 100을 얼마나 넘는지는 글이 정하지 않았으므로 점선 칸은 끝을 닫지 않습니다.
+ * 요구가 100을 얼마나 넘는지는 글이 정하지 않았으므로 점선 칸은 끝을 닫지 않는다.
  */
 const GROUPS = [
   { until: 50, color: "#2563eb", label: "공통 식량 50" },
@@ -13,10 +13,10 @@ const GROUPS = [
 ] as const;
 
 const SCENES = [
-  { label: "요구가 곡물보다 큽니다", summary: "요구 > 100자루", note: "칸 하나가 한 자루입니다. 사람에게는 욕망이 있고 곡물은 100자루로 한정됩니다. 점선은 100을 넘는 요구이며, 얼마나 넘는지는 글이 정하지 않아 끝을 닫지 않았습니다." },
-  { label: "기준이 없으면", summary: "다 얻지 못함 → 다툼", note: "『순자』 예론은 원하는 것을 다 얻지 못하면 다툼이 생긴다고 설명합니다. 아직 어느 칸이 누구 몫인지 정해져 있지 않습니다." },
-  { label: "기준과 경계를 세웁니다", summary: "누가 얼마, 왜 기다리는지 공개", note: "예론은 옛 왕이 분배의 기준과 경계를 세워 욕망과 물자가 함께 자라게 했다고 설명합니다. 3절의 장부(가정)에 대입하면 예는 누가 얼마를 받고 왜 기다릴지를 공개하는 형식입니다." },
-  { label: "『논어』와 합치지 않습니다", summary: "같은 예, 다른 질문", note: "『순자』는 왜 예가 생기는지를, 『논어』는 덕과 예로 이끌 때의 효과를 말합니다. 둘을 하나의 유가 공식으로 합치면 인간 본성과 교육, 정치 권력에 대한 차이를 놓칩니다." },
+  { label: "곡물보다 큰 요구", summary: "요구 > 100자루", note: "칸 하나가 한 자루다. 사람에게는 욕망이 있는데 곡물은 100자루뿐이다. 점선은 100을 넘는 요구를 뜻하며, 얼마나 넘는지는 글이 정하지 않았으므로 끝을 닫지 않았다." },
+  { label: "기준이 없으면", summary: "다 얻지 못함 → 다툼", note: "『순자』 예론은 원하는 것을 다 얻지 못하면 다툼이 생긴다고 설명한다. 아직은 어느 칸이 누구 몫인지 정해지지 않았다." },
+  { label: "기준과 경계 세우기", summary: "누가 얼마, 왜 기다리는지 공개", note: "예론은 옛 왕이 분배의 기준과 경계를 세워 욕망과 물자가 함께 자라게 했다고 설명한다. 3절의 장부(가정)에 대입하면 예는 누가 얼마를 받고 왜 기다릴지를 공개하는 형식이 된다." },
+  { label: "『논어』와 합치지 않기", summary: "같은 예, 다른 질문", note: "『순자』는 왜 예가 생기는지를, 『논어』는 덕과 예로 이끌 때의 효과를 말한다. 둘을 유가 공식 하나로 합치면 인간 본성과 교육, 정치 권력에 대한 차이를 놓치게 된다." },
 ] as const;
 
 const SIZE = 15;
@@ -69,8 +69,8 @@ function SidePanel({ scene }: { scene: number }) {
   }
   return (
     <ol className="space-y-1.5 text-xs leading-5">
-      <li className={scene === 0 ? "font-bold" : "text-muted-foreground"}>1. 욕망이 있습니다</li>
-      <li className={scene === 0 ? "font-bold" : "text-muted-foreground"}>2. 물자는 100자루입니다</li>
+      <li className={scene === 0 ? "font-bold" : "text-muted-foreground"}>1. 욕망이 있다</li>
+      <li className={scene === 0 ? "font-bold" : "text-muted-foreground"}>2. 물자는 100자루다</li>
       <li className={scene === 1 ? "font-bold text-red-700 dark:text-red-400" : "text-muted-foreground/60"}>3. 다 얻지 못하면 다툼</li>
     </ol>
   );
@@ -78,13 +78,13 @@ function SidePanel({ scene }: { scene: number }) {
 
 function SourceMap() {
   const cards = [
-    { source: "『순자』 예론", question: "왜 예가 생기나", answer: "욕망과 한정된 물자의 충돌을 다루려고 기준과 경계를 세웁니다." },
-    { source: "『논어』 위정편", question: "덕과 예로 이끌면 어떻게 되나", answer: "부끄러움을 알고 스스로 바로잡는다고, 정령·형벌과 대비합니다." },
+    { source: "『순자』 예론", question: "왜 예가 생기나", answer: "욕망과 한정된 물자의 충돌을 다루려고 기준과 경계를 세운다." },
+    { source: "『논어』 위정편", question: "덕과 예로 이끌면 어떻게 되나", answer: "부끄러움을 알고 스스로 바로잡는다고, 정령·형벌과 대비한다." },
   ];
   return (
     <div className="min-w-0">
       <div className="mx-auto w-fit rounded-lg border border-primary/60 bg-background px-4 py-1.5 text-sm font-bold">예(禮)</div>
-      <p className="mt-2 text-center text-xs text-muted-foreground">한 줄로 잇지 않고 따로 묻습니다</p>
+      <p className="mt-2 text-center text-xs text-muted-foreground">한 줄로 잇지 않고 따로 묻기</p>
       <div className="mt-2 grid min-w-0 gap-3 sm:grid-cols-2">
         {cards.map((card) => (
           <div key={card.source} className="min-w-0 rounded-lg border border-border bg-background p-3">
@@ -103,7 +103,7 @@ export default function ScarcityBoundaryViz() {
     <SceneShell
       eyebrow="왜 예가 필요한가"
       title="요구가 100자루를 넘을 때 『순자』의 예가 하는 일"
-      description="『순자』 예론의 설명을 이 글의 곡물 100자루 예(가정)에 대입합니다."
+      description="『순자』 예론의 설명을 이 글의 곡물 100자루 예(가정)에 대입한다."
       ariaLabel="요구가 곡물 100자루를 넘을 때 분배 기준과 경계를 세우는 과정, 그리고 논어와의 차이"
       scenes={SCENES}
       render={(active) => (

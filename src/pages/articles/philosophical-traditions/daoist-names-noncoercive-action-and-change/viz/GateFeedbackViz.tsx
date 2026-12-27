@@ -3,13 +3,13 @@ import SceneShell from "./SceneShell";
 /**
  * 본문 대응: #mechanism — 40·30·30을 보내는 동안 관찰이 다음 결정을 바꾸는 경로.
  * 저수지 높이와 40·30·30 막대는 글의 숫자(남은 물 100→60→30→0)이고,
- * 수문 폭의 크기, 논 세 개, 어느 논이 덜 받았는지는 그림을 위한 가정입니다.
+ * 수문 폭의 크기, 논 세 개, 어느 논이 덜 받았는지는 그림을 위한 가정이다.
  */
 const SCENES = [
-  { label: "첫 40", summary: "남은 물 100 → 60", note: "먼저 40을 보내고 흙의 침식과 논의 흡수를 봅니다. 결과를 보고 다음 행동을 고치는 이 경로를 되먹임이라고 부릅니다.", remaining: 60, gap: 44, sent: "40", feedback: "본 것: 흙의 침식 · 논의 흡수" },
-  { label: "다음 30", summary: "남은 물 60 → 30", note: "앞에서 본 것에 따라 수문 폭을 줄이고 30을 보냅니다. 계획은 있지만 관찰이 다음 결정을 바꿉니다.", remaining: 30, gap: 20, sent: "30", feedback: "바꾼 것: 수문 폭을 줄임" },
-  { label: "마지막 30", summary: "남은 물 30 → 0", note: "마지막 30은 물이 덜 간 논으로 보냅니다. 논이 셋이고 그중 논 3이 덜 받았다는 것은 그림을 위한 가정입니다.", remaining: 0, gap: 20, sent: "30", feedback: "바꾼 것: 덜 간 논으로 보냄" },
-  { label: "세 번을 마치고", summary: "도달 85 · 손실 15", note: "합치면 85가 닿고 15를 잃습니다(3절의 가정). 글은 어느 번에 얼마가 닿았는지 나누지 않으므로 막대도 합계만 그렸습니다.", remaining: 0, gap: 20, sent: "", feedback: "각 단계의 관찰이 다음 결정을 바꿈" },
+  { label: "첫 40", summary: "남은 물 100 → 60", note: "먼저 40을 보내고 흙의 침식과 논의 흡수를 본다. 결과를 보고 다음 행동을 고치는 이 경로를 되먹임이라고 부른다.", remaining: 60, gap: 44, sent: "40", feedback: "본 것: 흙의 침식 · 논의 흡수" },
+  { label: "다음 30", summary: "남은 물 60 → 30", note: "앞에서 본 것을 반영해 수문 폭을 줄이고 30을 보낸다. 계획은 있지만 관찰이 다음 결정을 바꾼다.", remaining: 30, gap: 20, sent: "30", feedback: "바꾼 것: 수문 폭을 줄임" },
+  { label: "마지막 30", summary: "남은 물 30 → 0", note: "마지막 30은 물이 덜 간 논으로 보낸다. 논이 셋이고 그중 논 3이 덜 받았다는 것은 그림을 위한 가정이다.", remaining: 0, gap: 20, sent: "30", feedback: "바꾼 것: 덜 간 논으로 보냄" },
+  { label: "세 번을 마치고", summary: "도달 85 · 손실 15", note: "합치면 85가 닿고 15를 잃는다(3절의 가정). 어느 번에 얼마가 닿았는지는 글이 나누지 않았으니 막대도 합계만 그렸다.", remaining: 0, gap: 20, sent: "", feedback: "각 단계의 관찰이 다음 결정을 바꿈" },
 ] as const;
 
 const RES_TOP = 40;
@@ -44,7 +44,7 @@ export default function GateFeedbackViz() {
     <SceneShell
       eyebrow="되먹임"
       title="관찰이 다음 수문을 바꾸는 세 번의 방류"
-      description="저수지 높이와 40·30·30은 글의 숫자입니다. 수문 폭의 크기와 논 세 개는 재어 본 값이 아니라 그림을 위한 가정입니다."
+      description="저수지 높이와 40·30·30은 글의 숫자다. 수문 폭의 크기와 논 세 개는 재어 본 값이 아니라 그림을 위한 가정이다."
       ariaLabel="물 40, 30, 30을 보내며 관찰이 수문 폭과 보낼 논을 바꾸는 과정"
       scenes={SCENES}
       render={(active) => {
@@ -102,7 +102,7 @@ export default function GateFeedbackViz() {
                     <div style={{ width: "15%" }} className="flex items-center justify-center rounded-sm border border-[#64748b] text-muted-foreground">15</div>
                   </div>
                 ) : (
-                  <div className="flex h-6 items-center text-muted-foreground">세 번을 마친 뒤에 셉니다</div>
+                  <div className="flex h-6 items-center text-muted-foreground">세 번을 마친 뒤에 센다</div>
                 )}
               </div>
             </div>

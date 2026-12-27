@@ -236919,22 +236919,22 @@ export const ARTICLE_LEARNING: Readonly<
   "reasoning/argument-and-counterexample": {
     entryLevel: true,
     entryNote:
-      "논리학을 모른다고 가정하고 카드 결제 가게 100곳의 분류에서 시작합니다.",
+      "논리학을 모른다고 가정하고 카드 결제 가게 100곳의 분류에서 시작한다.",
     coreIdea:
-      "좋은 논증은 결론이 맞았다는 결과가 아니라, 참인 전제에서 거짓 결론이 빠져나갈 수 없는 연결과 실제 전제의 참을 함께 갖춰야 합니다.",
+      "좋은 논증은 결론이 맞았다는 결과가 아니라, 참인 전제에서 거짓 결론이 빠져나갈 수 없는 연결과 실제 전제의 참을 함께 갖춰야 한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "logical-validity",
-        role: "전제와 결론 사이에 빠져나갈 경우가 있는지 판정합니다.",
+        role: "전제와 결론 사이에 빠져나갈 경우가 있는지 판정한다.",
       },
       {
         id: "sound-argument",
-        role: "형식 검사와 실제 사실 검사를 하나의 최종 판정으로 묶습니다.",
+        role: "형식 검사와 실제 사실 검사를 하나의 최종 판정으로 묶는다.",
       },
       {
         id: "counterexample-method",
-        role: "카드 결제 식당 한 곳으로 잘못된 역추론을 깨는 방법을 제공합니다.",
+        role: "카드 결제 식당 한 곳으로 잘못된 역추론을 깨는 방법을 제공한다.",
       },
     ],
     conceptExplanations: [
@@ -236942,43 +236942,43 @@ export const ARTICLE_LEARNING: Readonly<
         id: "logical-validity",
         sectionId: "names",
         intuition:
-          "입력 문장들을 그대로 두고 출력 문장만 틀리게 만들 수 있는지 묻습니다.",
+          "입력 문장들을 그대로 두고 출력 문장만 틀리게 만들 수 있는지 묻는다.",
         workedExample:
-          "모든 전자제품 가게가 카드를 받고 A가 전자제품 가게라면 A가 카드를 안 받는 경우는 만들 수 없습니다.",
+          "모든 전자제품 가게가 카드를 받고 A가 전자제품 가게라면 A가 카드를 안 받는 경우는 만들 수 없다.",
         boundary:
-          "연결이 빈틈없어도 모든 가게가 실제로 카드를 받는다는 전제의 참은 보장하지 않습니다.",
+          "연결이 빈틈없어도 모든 가게가 실제로 카드를 받는다는 전제의 참은 보장하지 않는다.",
       },
       {
         id: "sound-argument",
         sectionId: "names",
         intuition:
-          "다리가 튼튼한지와 다리의 출발점이 현실에 놓였는지를 둘 다 확인합니다.",
+          "다리가 튼튼한지와 다리의 출발점이 현실에 놓였는지를 둘 다 확인한다.",
         workedExample:
-          "폐점 규칙이 실제로 참이고 A가 그 상권에 있으며 추론도 타당할 때 A의 폐점 결론이 건전합니다.",
+          "폐점 규칙이 실제로 참이고 A가 그 상권에 있으며 추론도 타당할 때 A의 폐점 결론이 건전하다.",
         boundary:
-          "말의 뜻과 적용 범위가 중간에 바뀌면 겉모양이 같아도 건전하지 않을 수 있습니다.",
+          "말의 뜻과 적용 범위가 중간에 바뀌면 겉모양이 같아도 건전하지 않을 수 있다.",
       },
       {
         id: "counterexample-method",
         sectionId: "mechanism",
         intuition:
-          "반드시라는 말은 예외 하나로 깨지므로 가장 작은 빠져나갈 사례를 찾습니다.",
+          "반드시라는 말은 예외 하나로 깨지므로 가장 작은 빠져나갈 사례를 찾는다.",
         workedExample:
-          "카드를 받는 식당 한 곳은 두 전제를 참으로 두면서 A가 전자제품 가게라는 결론을 거짓으로 만듭니다.",
+          "카드를 받는 식당 한 곳은 두 전제를 참으로 두면서 A가 전자제품 가게라는 결론을 거짓으로 만든다.",
         boundary:
-          "확률이 낮다는 주장이나 전제가 실제로 거짓이라는 주장은 반례 검사와 다른 종류의 반박입니다.",
+          "확률이 낮다는 주장이나 전제가 실제로 거짓이라는 주장은 반례 검사와 다른 종류의 반박이다.",
       },
     ],
     conceptStages: [
       {
         label: "구조 검사",
-        relation: "전제를 참으로 둔 채 결론이 빠져나가는 경우를 찾습니다.",
+        relation: "전제를 참으로 둔 채 결론이 빠져나가는 경우를 찾는다.",
         concepts: ["counterexample-method", "logical-validity"],
       },
       {
         label: "현실 검사",
         relation:
-          "타당한 연결 위에 실제 전제의 참을 더해 최종 판정을 만듭니다.",
+          "타당한 연결 위에 실제 전제의 참을 더해 최종 판정을 만든다.",
         concepts: ["sound-argument"],
       },
     ],
@@ -236986,7 +236986,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "전자제품 가게 40곳과 카드 결제 가게 90곳 사례에서 역추론의 반례를 설명하세요.",
+          "전자제품 가게 40곳과 카드 결제 가게 90곳 사례에서 역추론의 반례는 무엇일까?",
         answerChecklist: ["다른 업종 50곳", "전제 참·결론 거짓"],
         requiredConcepts: ["counterexample-method"],
         sectionId: "case",
@@ -236994,7 +236994,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "타당한 논증과 결론이 실제로 참인 논증이 왜 같은 말이 아닌지 설명하세요.",
+          "타당한 논증과 결론이 실제로 참인 논증은 왜 같은 말이 아닐까?",
         answerChecklist: ["형식의 관계", "현실 전제의 참"],
         requiredConcepts: ["logical-validity"],
         sectionId: "picture",
@@ -237002,7 +237002,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "모든 가게가 10시에 닫는다는 전제가 거짓이어도 추론 형식은 타당할 수 있는 이유를 쓰세요.",
+          "모든 가게가 10시에 닫는다는 전제가 거짓이어도 추론 형식은 타당할 수 있는 까닭은 무엇일까?",
         answerChecklist: ["전제를 가정", "결론만 거짓 불가"],
         requiredConcepts: ["logical-validity"],
         sectionId: "picture",
@@ -237010,7 +237010,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "가게 A가 우연히 전자제품 가게였다는 결과만으로 좋은 추론을 인정할 수 없는 이유를 설명하세요.",
+          "가게 A가 우연히 전자제품 가게였다는 결과만으로 좋은 추론을 인정할 수 없는 까닭은 무엇일까?",
         answerChecklist: ["우연한 참", "다음 사례 재사용 실패"],
         requiredConcepts: ["sound-argument"],
         sectionId: "need",
@@ -237018,7 +237018,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "논증의 전제·결론·타당성·건전성을 가게 사례의 문장에 각각 대응하세요.",
+          "논증의 전제·결론·타당성·건전성은 가게 사례의 어느 문장에 각각 대응할까?",
         answerChecklist: ["이유와 결론", "형식과 사실"],
         requiredConcepts: ["logical-validity", "sound-argument"],
         sectionId: "names",
@@ -237026,7 +237026,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "필요한 조건을 충분한 조건으로 바꾸어 말하면 카드 결제 추론에 어떤 빈틈이 생기나요.",
+          "필요한 조건을 충분한 조건으로 바꾸어 말하면 카드 결제 추론에 어떤 빈틈이 생길까?",
         answerChecklist: ["전자이면 카드", "카드여도 다른 업종"],
         requiredConcepts: ["counterexample-method"],
         sectionId: "comparison",
@@ -237034,7 +237034,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "카드를 받는 90곳 중 전자제품 가게가 40곳이라는 비율이 타당성 판정을 대신하지 못하는 이유를 설명하세요.",
+          "카드를 받는 90곳 중 전자제품 가게가 40곳이라는 비율이 타당성 판정을 대신하지 못하는 까닭은 무엇일까?",
         answerChecklist: ["확률과 필연 구분", "가능한 반례 하나"],
         requiredConcepts: ["logical-validity", "counterexample-method"],
         sectionId: "limits",
@@ -237042,7 +237042,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "아리스토텔레스가 추론 일반과 증명을 구분하는 이유를 이 글의 두 검사로 재구성하세요.",
+          "아리스토텔레스가 추론 일반과 증명을 구분하는 까닭을 이 글의 두 검사로 어떻게 다시 세울 수 있을까?",
         answerChecklist: ["필연적 연결", "참되고 적절한 전제"],
         requiredConcepts: ["logical-validity", "sound-argument"],
         sectionId: "source",
@@ -237050,7 +237050,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "카드 결제의 뜻이 오프라인과 온라인에서 달라질 때 건전성 검사에 무엇을 더해야 하나요.",
+          "카드 결제의 뜻이 오프라인과 온라인에서 달라질 때 건전성 검사에 무엇을 더해야 할까?",
         answerChecklist: ["용어 범위 고정", "실제 전제 재검사"],
         requiredConcepts: ["sound-argument"],
         sectionId: "limits",
@@ -237058,7 +237058,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "전제를 유지하고 결론만 거짓으로 만드는 새 일상 반례를 하나 설계하고 검사 절차를 적으세요.",
+          "전제를 유지하고 결론만 거짓으로 만드는 새 일상 반례를 하나 설계한다면 검사 절차는 어떻게 될까?",
         answerChecklist: ["전제 모두 참", "결론 거짓 사례"],
         requiredConcepts: ["counterexample-method", "logical-validity"],
         sectionId: "mechanism",
@@ -237069,26 +237069,26 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Aristotle · Prior Analytics I.1·I.4",
         href: "https://classics.mit.edu/Aristotle/prior.1.i.html",
         problem:
-          "어떤 문장 관계에서 결론이 필연적으로 따라오는지 분류해야 했습니다.",
+          "어떤 문장 관계에서 결론이 필연적으로 따라오는지 분류해야 했다.",
         contribution:
-          "전제·항·추론을 구분하고 증명을 추론 일반의 한 종류로 놓습니다.",
-        assumptions: "고전 논리의 보편·특수 명제와 항의 포함 관계를 다룹니다.",
-        evidenceScope: "본문의 타당성과 증명 구분을 읽는 1차 원문입니다.",
+          "전제·항·추론을 구분하고 증명을 추론 일반의 한 종류로 놓는다.",
+        assumptions: "고전 논리의 보편·특수 명제와 항의 포함 관계를 다룬다.",
+        evidenceScope: "본문의 타당성과 증명 구분을 읽는 1차 원문이다.",
         notClaim:
-          "현대 형식 논리 전체가 이 원문에 완성되어 있다는 주장이 아닙니다.",
+          "현대 형식 논리 전체가 이 원문에 완성되어 있다는 주장이 아니다.",
         sectionId: "source",
       },
       {
         title: "Mozi · Canon I",
         href: "https://ctext.org/mozi/canon-i",
-        problem: "이름·원인·분류와 판단의 조건을 짧은 경문으로 구분합니다.",
+        problem: "이름·원인·분류와 판단의 조건을 짧은 경문으로 구분한다.",
         contribution:
-          "어떤 일이 생기기 전에 필요한 원인이라는 구분을 제공합니다.",
-        assumptions: "전래 원문과 번역·주석의 해석 차이를 함께 봐야 합니다.",
+          "어떤 일이 생기기 전에 필요한 원인이라는 구분을 제공한다.",
+        assumptions: "전래 원문과 번역·주석의 해석 차이를 함께 봐야 한다.",
         evidenceScope:
-          "필요조건과 충분조건을 비교하는 역사적 자료로만 사용합니다.",
+          "필요조건과 충분조건을 비교하는 역사적 자료로만 사용한다.",
         notClaim:
-          "묵가의 체계가 현대 논리학 용어와 일대일로 같다는 뜻이 아닙니다.",
+          "묵가의 체계가 현대 논리학 용어와 일대일로 같다는 뜻이 아니다.",
         sectionId: "comparison",
       },
     ],
@@ -237096,22 +237096,22 @@ export const ARTICLE_LEARNING: Readonly<
   "epistemology/knowledge-belief-and-luck": {
     entryLevel: true,
     entryNote:
-      "멈춘 시계 열 개 가운데 실제 시각과 우연히 맞은 하나를 고르는 사례에서 시작합니다.",
+      "멈춘 시계 열 개 가운데 실제 시각과 우연히 맞은 하나를 고르는 사례에서 시작한다.",
     coreIdea:
-      "믿음이 참이고 근거가 있어도 그 근거가 사실을 제대로 따라간 것이 아니라 우연히 맞았다면 지식으로 인정하기 어렵습니다.",
+      "믿음이 참이고 근거가 있어도, 그 근거가 사실을 제대로 따라가지 않았는데 우연히 맞은 것이라면 지식으로 인정하기 어렵다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "justified-true-belief",
-        role: "지식 후보의 세 조건을 분리해 검사합니다.",
+        role: "지식 후보의 세 조건을 분리해 검사한다.",
       },
       {
         id: "epistemic-luck",
-        role: "세 조건을 통과하고도 남는 사실과 근거의 단절을 설명합니다.",
+        role: "세 조건을 통과하고도 남는 사실과 근거의 단절을 설명한다.",
       },
       {
         id: "epistemic-safety",
-        role: "한 minute 전후 같은 가까운 경우로 우연한 참을 시험합니다.",
+        role: "1분 전후 같은 가까운 경우로 우연한 참을 시험한다.",
       },
     ],
     conceptExplanations: [
@@ -237119,42 +237119,42 @@ export const ARTICLE_LEARNING: Readonly<
         id: "justified-true-belief",
         sectionId: "names",
         intuition:
-          "정답, 그 정답을 받아들인 상태, 받아들일 만한 이유를 각각 확인합니다.",
+          "정답, 그 정답을 받아들인 상태, 받아들일 만한 이유를 각각 확인한다.",
         workedExample:
-          "민아는 4시라고 믿고 시계를 보았으며 실제도 4시라서 세 조건을 겉으로 통과합니다.",
+          "민아는 시계를 보고 4시라고 믿었고 실제도 4시라서 세 조건을 겉으로 통과한다.",
         boundary:
-          "세 조건의 단순한 합은 근거와 사실이 우연히 만난 게티어 사례를 걸러내지 못합니다.",
+          "세 조건을 단순히 더하는 것으로는 근거와 사실이 우연히 만난 게티어 사례를 걸러내지 못한다.",
       },
       {
         id: "epistemic-luck",
         sectionId: "names",
         intuition:
-          "판단을 만든 길은 사실과 끊겼지만 다른 우연이 정답을 맞혀 준 상태입니다.",
+          "판단을 만든 길은 사실과 끊겼는데 다른 우연이 정답을 맞혀 준 상태다.",
         workedExample:
-          "어제 4시에 멈춘 바늘과 오늘 실제 4시가 하루 한 번 겹칩니다.",
+          "어제 4시에 멈춘 바늘과 오늘 실제 4시가 하루 한 번 겹친다.",
         boundary:
-          "백과사전을 우연히 얻은 뒤 정확히 배운 경우처럼 모든 행운이 지식을 없애는 것은 아닙니다.",
+          "백과사전을 우연히 얻은 뒤 정확히 배운 경우처럼, 모든 행운이 지식을 없애는 것은 아니다.",
       },
       {
         id: "epistemic-safety",
         sectionId: "mechanism",
         intuition:
-          "조금만 상황이 달랐어도 같은 방식으로 쉽게 틀렸을지를 묻습니다.",
+          "상황이 조금만 달랐어도 같은 방식으로 쉽게 틀렸을지를 묻는다.",
         workedExample:
-          "11시 59분이나 12시 1분에도 멈춘 바늘을 따르면 같은 판단 방식이 틀립니다.",
+          "11시 59분이나 12시 1분에도 멈춘 바늘을 따르면 같은 판단 방식이 틀린다.",
         boundary:
-          "어떤 가능성을 가까운 경우에 넣을지와 어느 정도의 위험을 허용할지는 이 기준만으로 정해지지 않습니다.",
+          "어떤 가능성을 가까운 경우에 넣을지, 위험을 어느 정도까지 허용할지는 이 기준만으로 정해지지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "세 조건",
-        relation: "믿음·참·근거를 지식 후보의 입구로 놓습니다.",
+        relation: "믿음·참·근거를 지식 후보의 입구로 놓는다.",
         concepts: ["justified-true-belief"],
       },
       {
         label: "우연 검사",
-        relation: "사실과 근거가 별개의 원인에서 온 경우를 찾아냅니다.",
+        relation: "사실과 근거가 별개의 원인에서 온 경우를 찾아낸다.",
         concepts: ["epistemic-luck", "epistemic-safety"],
       },
     ],
@@ -237162,7 +237162,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "멈춘 시계 열 개 사례에서 민아가 믿음·참·정당화를 각각 어떻게 충족하는지 설명하세요.",
+          "멈춘 시계 열 개 사례에서 민아는 믿음·참·정당화를 각각 어떻게 충족하는가?",
         answerChecklist: ["4시 믿음", "실제 4시와 시계 근거"],
         requiredConcepts: ["justified-true-belief"],
         sectionId: "case",
@@ -237170,15 +237170,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "정상 시계의 표시 경로와 멈춘 시계의 표시 경로가 사실과 연결되는 방식을 비교하세요.",
-        answerChecklist: ["시간이 표시를 만듦", "고장이 표시를 고정"],
+          "정상 시계의 표시 경로와 멈춘 시계의 표시 경로가 사실과 이어지는 방식은 어떻게 다른가?",
+        answerChecklist: ["시간이 표시를 만든다", "고장이 표시를 고정한다"],
         requiredConcepts: ["epistemic-luck"],
         sectionId: "picture",
       },
       {
         level: "basic",
         question:
-          "평소 시계를 보는 것이 좋은 근거라는 사실만으로 이번 판단을 지식이라 할 수 없는 이유는 무엇인가요.",
+          "평소 시계를 보는 것이 좋은 근거라는 사실만으로는 왜 이번 판단을 지식이라 할 수 없을까?",
         answerChecklist: ["상황별 고장", "사실 추적 단절"],
         requiredConcepts: ["epistemic-luck"],
         sectionId: "need",
@@ -237186,7 +237186,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "정당화된 참인 믿음의 세 조건과 인식적 행운이 남는 자리를 각각 쓰세요.",
+          "정당화된 참인 믿음의 세 조건은 무엇이고, 인식적 행운은 어느 자리에 남는가?",
         answerChecklist: ["믿음·참·정당화", "우연한 일치"],
         requiredConcepts: ["justified-true-belief", "epistemic-luck"],
         sectionId: "names",
@@ -237194,7 +237194,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "11시 59분과 12시 1분을 바꾸어 보는 검사가 인식적 안전성을 어떻게 보여 주나요.",
+          "11시 59분과 12시 1분으로 바꿔 보는 검사는 인식적 안전성을 어떻게 보여 주는가?",
         answerChecklist: ["가까운 상황", "쉽게 거짓"],
         requiredConcepts: ["epistemic-safety"],
         sectionId: "mechanism",
@@ -237202,7 +237202,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "게티어 반례가 근거 없는 찍기보다 더 까다로운 문제인 이유를 설명하세요.",
+          "게티어 반례는 왜 근거 없는 찍기보다 더 까다로운 문제일까?",
         answerChecklist: ["정당화 있음", "별도 우연이 참을 만듦"],
         requiredConcepts: ["justified-true-belief", "epistemic-luck"],
         sectionId: "source",
@@ -237210,7 +237210,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "과정의 평균 신뢰도가 높아도 오늘 멈춘 시계를 놓칠 수 있는 이유를 안전성과 비교하세요.",
+          "과정의 평균 신뢰도가 높아도 오늘 멈춘 시계를 놓칠 수 있는 이유는 무엇인지, 안전성과 비교하면 어떻게 될까?",
         answerChecklist: ["평균과 현재 상황", "가까운 경우 검사"],
         requiredConcepts: ["epistemic-safety", "epistemic-luck"],
         sectionId: "comparison",
@@ -237218,7 +237218,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "모든 가능한 속임수를 가까운 경우로 넣으면 평범한 지식이 사라지는 문제를 설명하세요.",
+          "가능한 모든 속임수를 가까운 경우에 넣으면 평범한 지식이 사라지는 것은 왜일까?",
         answerChecklist: ["가까움의 범위", "기준 과잉"],
         requiredConcepts: ["epistemic-safety"],
         sectionId: "limits",
@@ -237226,7 +237226,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "뉴스 기사가 우연히 참인 수치를 냈을 때 지식 주장을 평가할 두 추가 질문을 설계하세요.",
+          "뉴스 기사가 우연히 참인 수치를 냈다면, 지식 주장을 평가하려고 더 던질 두 질문은 무엇일까?",
         answerChecklist: ["생성 방법", "입력 변화의 안정성"],
         requiredConcepts: ["epistemic-luck", "epistemic-safety"],
         sectionId: "limits",
@@ -237234,7 +237234,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "정당화된 참인 믿음에 네 번째 조건만 붙이는 접근이 계속 반례를 만날 수 있는 이유를 쓰세요.",
+          "정당화된 참인 믿음에 네 번째 조건만 붙이는 접근은 왜 계속 반례를 만날 수 있을까?",
         answerChecklist: ["조건들의 독립성", "나쁜 행운 뒤 좋은 행운"],
         requiredConcepts: ["justified-true-belief", "epistemic-luck"],
         sectionId: "comparison",
@@ -237245,12 +237245,12 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Edmund L. Gettier · Is Justified True Belief Knowledge?",
         href: "https://doi.org/10.1093/analys/23.6.121",
         problem:
-          "지식을 정당화된 참인 믿음으로 분석하는 세 조건이 충분한지 묻습니다.",
+          "지식을 정당화된 참인 믿음으로 분석하는 세 조건이 충분한지 묻는다.",
         contribution:
-          "세 조건을 충족하지만 지식으로 보기 어려운 짧은 반례를 제시했습니다.",
-        assumptions: "명제적 지식과 정당화 조건을 분석 대상으로 둡니다.",
-        evidenceScope: "1963년 원 논문의 문제 설정과 반례 구조에 한정합니다.",
-        notClaim: "논문이 지식의 최종 네 번째 조건을 제시했다는 뜻이 아닙니다.",
+          "세 조건을 충족하지만 지식으로 보기 어려운 짧은 반례를 제시했다.",
+        assumptions: "명제적 지식과 정당화 조건을 분석 대상으로 둔다.",
+        evidenceScope: "1963년 원 논문의 문제 설정과 반례 구조에 한정한다.",
+        notClaim: "논문이 지식의 최종 네 번째 조건을 제시했다는 뜻은 아니다.",
         sectionId: "source",
       },
       {
@@ -237258,13 +237258,13 @@ export const ARTICLE_LEARNING: Readonly<
           "Stanford Encyclopedia of Philosophy · The Analysis of Knowledge",
         href: "https://plato.stanford.edu/entries/knowledge-analysis/",
         problem:
-          "게티어 이후 여러 지식 분석이 어떤 반례를 만나는지 비교합니다.",
+          "게티어 이후의 여러 지식 분석이 어떤 반례를 만나는지 비교한다.",
         contribution:
-          "인식적 행운·안전성·신뢰성 등 후속 접근의 차이를 정리합니다.",
+          "인식적 행운·안전성·신뢰성 등 후속 접근의 차이를 정리한다.",
         assumptions:
-          "경쟁 이론을 하나의 합의된 답이 아니라 논쟁 중인 후보로 다룹니다.",
-        evidenceScope: "현대 인식론의 비교 해설과 참고문헌 지도입니다.",
-        notClaim: "백과사전의 분류가 논쟁을 종결한다는 뜻이 아닙니다.",
+          "경쟁 이론을 합의된 답 하나가 아니라 논쟁 중인 후보로 다룬다.",
+        evidenceScope: "현대 인식론의 비교 해설과 참고문헌 지도다.",
+        notClaim: "백과사전의 분류가 논쟁을 끝낸다는 뜻은 아니다.",
         sectionId: "comparison",
       },
     ],
@@ -237272,22 +237272,22 @@ export const ARTICLE_LEARNING: Readonly<
   "ethics/consequence-duty-and-character": {
     entryLevel: true,
     entryNote:
-      "알레르기 표시가 빠진 도시락 100개의 회수 결정으로 세 윤리 관점을 비교합니다.",
+      "알레르기 표시가 빠진 도시락 100개를 회수할지 정하는 결정으로 세 윤리 관점을 비교한다.",
     coreIdea:
-      "윤리 판단은 결과의 크기와 분배, 사람에게 지킬 권리와 약속, 좋은 결정을 반복하게 하는 성품과 제도를 같은 행동 위에서 따로 검사하고 충돌 이유를 공개하는 일입니다.",
+      "윤리 판단은 결과의 크기와 분배, 사람에게 지킬 권리와 약속, 좋은 결정을 반복하게 하는 성품과 제도를 같은 행동 위에서 따로 검사하고 충돌한 이유를 공개하는 일이다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "consequentialist-reasoning",
-        role: "회수와 미회수가 만드는 피해·이익·불확실성·분배를 비교합니다.",
+        role: "회수할 때와 하지 않을 때 생기는 피해·이익·불확실성·분배를 비교한다.",
       },
       {
         id: "deontological-reasoning",
-        role: "알려진 위험과 고객의 선택권에 관한 약속과 원칙을 검사합니다.",
+        role: "알려진 위험과 고객의 선택권에 관한 약속과 원칙을 검사한다.",
       },
       {
         id: "virtue-ethical-reasoning",
-        role: "한 번의 결정이 정직·용기·신중함의 조직 습관으로 이어지는지 봅니다.",
+        role: "한 번의 결정이 정직·용기·신중함이라는 조직 습관으로 이어지는지 본다.",
       },
     ],
     conceptExplanations: [
@@ -237295,37 +237295,37 @@ export const ARTICLE_LEARNING: Readonly<
         id: "consequentialist-reasoning",
         sectionId: "names",
         intuition:
-          "선택지마다 누가 어떤 이익과 피해를 겪는지 넓게 펼쳐 비교합니다.",
+          "선택지마다 누가 어떤 이익과 피해를 겪는지 넓게 펼쳐 비교한다.",
         workedExample:
-          "회수 비용 100만원과 2% 확률의 5000만원 피해를 비교하되 부담이 누구에게 몰리는지도 봅니다.",
+          "회수 비용 100만원과 2% 확률의 5000만원 피해를 비교하되 부담이 누구에게 몰리는지도 본다.",
         boundary:
-          "사람의 가치가 돈으로 환원된다는 뜻이 아니며 권리와 약속의 독립적인 무게를 자동으로 해결하지 않습니다.",
+          "사람의 가치가 돈으로 환원된다는 뜻이 아니며 권리와 약속의 독립적인 무게를 저절로 해결해 주지 않는다.",
       },
       {
         id: "deontological-reasoning",
         sectionId: "names",
         intuition:
-          "원하는 결과를 얻기 위해 다른 사람의 선택권을 숨겨도 되는지 묻습니다.",
+          "원하는 결과를 얻으려고 다른 사람의 선택권을 숨겨도 되는지 묻는다.",
         workedExample:
-          "회사가 위험을 알고도 알리지 않으면 고객은 성분 표시를 믿고 스스로 고를 기회를 잃습니다.",
+          "회사가 위험을 알고도 알리지 않으면 고객은 성분 표시를 믿고 스스로 고를 기회를 잃는다.",
         boundary:
-          "의무가 여러 개 충돌할 때 적용 범위와 우선순위를 설명해야 하며 실제 피해를 무시하는 허가가 아닙니다.",
+          "의무 여러 개가 충돌할 때는 적용 범위와 우선순위를 설명해야 하며, 실제 피해를 무시해도 된다는 허가는 아니다.",
       },
       {
         id: "virtue-ethical-reasoning",
         sectionId: "names",
         intuition:
-          "비슷한 상황에서 계속 좋은 판단을 내릴 사람과 조직의 습관을 봅니다.",
+          "비슷한 상황에서 좋은 판단을 계속 내릴 사람과 조직의 습관을 본다.",
         workedExample:
-          "위험을 알리고 원인을 기록하며 다음 배치의 검사 절차까지 고치는 정직·용기·신중함입니다.",
+          "위험을 알리고 원인을 기록하며 다음 배치의 검사 절차까지 고치는 정직·용기·신중함이다.",
         boundary:
-          "성품 이름만으로 담당자·기한·회수 절차가 생기지 않으므로 구체적인 실천과 제도가 필요합니다.",
+          "성품의 이름만으로는 담당자·기한·회수 절차가 생기지 않으므로 구체적인 실천과 제도가 필요하다.",
       },
     ],
     conceptStages: [
       {
         label: "세 장부",
-        relation: "같은 행동의 결과·의무·성품을 독립된 질문으로 펼칩니다.",
+        relation: "같은 행동의 결과·의무·성품을 서로 독립한 질문으로 펼친다.",
         concepts: [
           "consequentialist-reasoning",
           "deontological-reasoning",
@@ -237337,7 +237337,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "회수 비용과 미회수 기대 손실이 모두 100만원일 때 결과 장부에 남는 차이를 설명하세요.",
+          "회수 비용과 미회수 기대 손실이 모두 100만원일 때 결과 장부에는 어떤 차이가 남는가?",
         answerChecklist: ["부담의 분배", "실제 피해의 집중"],
         requiredConcepts: ["consequentialist-reasoning"],
         sectionId: "case",
@@ -237345,7 +237345,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "알레르기 정보를 회사만 아는 상황이 고객의 선택권과 어떤 관계가 있는지 쓰세요.",
+          "알레르기 정보를 회사만 아는 상황은 고객의 선택권과 어떤 관계가 있을까?",
         answerChecklist: ["정보 비대칭", "자기 위험 선택"],
         requiredConcepts: ["deontological-reasoning"],
         sectionId: "picture",
@@ -237353,7 +237353,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "결과만 합칠 때와 규칙만 말할 때 각각 놓칠 수 있는 요소를 하나씩 설명하세요.",
+          "결과만 합칠 때와 규칙만 말할 때 각각 놓칠 수 있는 요소를 하나씩 설명해 보자.",
         answerChecklist: ["집중 피해와 권리", "실제 효과"],
         requiredConcepts: [
           "consequentialist-reasoning",
@@ -237364,7 +237364,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "결과주의·의무론·덕 윤리가 도시락 사례에서 묻는 중심 질문을 각각 대응하세요.",
+          "결과주의·의무론·덕 윤리는 도시락 사례에서 각각 어떤 중심 질문을 던지는가?",
         answerChecklist: ["영향과 원칙", "성품과 습관"],
         requiredConcepts: [
           "consequentialist-reasoning",
@@ -237376,7 +237376,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "위험을 숨기는 규칙을 모든 판매자가 사용하면 성분 표시 약속에 어떤 일이 생기나요.",
+          "위험을 숨기는 규칙을 모든 판매자가 사용하면 성분 표시 약속에는 어떤 일이 생길까?",
         answerChecklist: ["보편화 검사", "신뢰와 선택권 붕괴"],
         requiredConcepts: ["deontological-reasoning"],
         sectionId: "mechanism",
@@ -237384,7 +237384,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "정직한 회수가 한 번의 행동을 넘어 조직의 덕과 연결되는 후속 조치를 설명하세요.",
+          "정직한 회수가 한 번의 행동을 넘어 조직의 덕과 연결되려면 어떤 후속 조치가 필요한가?",
         answerChecklist: ["원인 기록", "다음 검사 절차 개선"],
         requiredConcepts: ["virtue-ethical-reasoning"],
         sectionId: "mechanism",
@@ -237392,7 +237392,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "미회수 피해 확률이 2%에서 0.5%로 낮아져도 기대값만으로 결정을 닫을 수 없는 이유를 쓰세요.",
+          "미회수 피해 확률이 2%에서 0.5%로 낮아져도 기대값만으로 결정을 끝낼 수 없는 이유는 무엇일까?",
         answerChecklist: ["피해 집중과 비가역성", "권리와 불확실성"],
         requiredConcepts: [
           "consequentialist-reasoning",
@@ -237403,7 +237403,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "세 윤리 관점이 모두 회수를 지지해도 각 이론의 이유를 기록해야 하는 까닭을 설명하세요.",
+          "세 윤리 관점이 모두 회수를 지지해도 이론마다의 이유를 기록해야 하는 까닭은 무엇인가?",
         answerChecklist: ["상황 변화", "유지할 판단 기준"],
         requiredConcepts: [
           "consequentialist-reasoning",
@@ -237415,7 +237415,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "개인의 좋은 마음만으로 성분 누락을 막을 수 없다는 주장을 덕 윤리와 제도 책임으로 연결하세요.",
+          "개인의 착한 마음만으로는 성분 누락을 막을 수 없다는 주장을 덕 윤리와 제도 책임으로 연결해 보자.",
         answerChecklist: ["반복 가능한 습관", "추적·이중 확인 절차"],
         requiredConcepts: ["virtue-ethical-reasoning"],
         sectionId: "limits",
@@ -237423,7 +237423,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "회수 과정 자체가 더 큰 위험을 만들 때 세 관점으로 추가 확인할 사실을 각각 설계하세요.",
+          "회수 과정 자체가 더 큰 위험을 만든다면, 세 관점마다 어떤 사실을 더 확인할지 설계해 보자.",
         answerChecklist: ["총 피해 재계산", "권리 충돌과 실천적 판단"],
         requiredConcepts: [
           "consequentialist-reasoning",
@@ -237437,37 +237437,37 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "J. S. Mill · Utilitarianism, Chapter II",
         href: "https://www.gutenberg.org/files/11224/old/11224-h/11224-h.htm",
-        problem: "행동의 옳음을 어떤 결과 기준으로 평가할지 설명합니다.",
+        problem: "행동의 옳음을 어떤 결과 기준으로 평가할지 설명한다.",
         contribution:
-          "행동이 행복을 늘리고 고통을 줄이는 경향을 판단의 중심에 둡니다.",
+          "행동이 행복을 늘리고 고통을 줄이는 경향을 판단의 중심에 둔다.",
         assumptions:
-          "행복과 고통, 영향받는 이들의 이익을 비교할 수 있다고 봅니다.",
-        evidenceScope: "고전적 공리주의의 원문 표현을 확인하는 데 사용합니다.",
+          "행복과 고통, 영향받는 이들의 이익을 비교할 수 있다고 본다.",
+        evidenceScope: "고전적 공리주의의 원문 표현을 확인하는 데 쓴다.",
         notClaim:
-          "현대 결과주의의 모든 변형이 밀의 문장과 같다는 뜻이 아닙니다.",
+          "현대 결과주의의 모든 변형이 밀의 문장과 같다는 뜻은 아니다.",
         sectionId: "source",
       },
       {
         title: "Immanuel Kant · Groundwork, Section II",
         href: "https://www.gutenberg.org/files/5682/5682-h/5682-h.htm",
-        problem: "욕구와 결과에 흔들리지 않는 행위 원칙의 형식을 찾습니다.",
+        problem: "욕구와 결과에 흔들리지 않는 행위 원칙의 형식을 찾는다.",
         contribution:
-          "자신의 준칙을 보편적 법칙으로 의지할 수 있는지 시험합니다.",
-        assumptions: "이성적 행위자와 준칙의 보편화 가능성을 중심에 둡니다.",
-        evidenceScope: "보편화와 사람을 대하는 의무의 원문 배경입니다.",
+          "자신의 준칙을 보편적 법칙으로 의지할 수 있는지 시험한다.",
+        assumptions: "이성적 행위자와 준칙의 보편화 가능성을 중심에 둔다.",
+        evidenceScope: "보편화와 사람을 대하는 의무의 원문 배경이다.",
         notClaim:
-          "모든 의무 충돌의 순서를 한 문장으로 해결한다는 뜻이 아닙니다.",
+          "모든 의무 충돌의 순서를 한 문장으로 해결한다는 뜻은 아니다.",
         sectionId: "source",
       },
       {
         title: "Aristotle · Nicomachean Ethics, Book II",
         href: "https://www.gutenberg.org/files/8438/8438-h/8438-h.htm",
-        problem: "좋은 삶과 좋은 행동을 반복 가능한 성품과 연결합니다.",
-        contribution: "덕을 선택과 습관으로 형성되는 성품의 상태로 설명합니다.",
-        assumptions: "행위자의 삶 전체와 실천적 판단을 평가 단위로 둡니다.",
-        evidenceScope: "덕·성품·습관의 고전 원문을 확인하는 데 한정합니다.",
+        problem: "좋은 삶과 좋은 행동을 반복 가능한 성품과 연결한다.",
+        contribution: "덕을 선택과 습관으로 형성되는 성품의 상태로 설명한다.",
+        assumptions: "행위자의 삶 전체와 실천적 판단을 평가 단위로 둔다.",
+        evidenceScope: "덕·성품·습관의 고전 원문을 확인하는 데로 한정한다.",
         notClaim:
-          "고대 그리스의 덕 목록을 현대 조직에 그대로 복사한다는 뜻이 아닙니다.",
+          "고대 그리스의 덕 목록을 현대 조직에 그대로 복사한다는 뜻은 아니다.",
         sectionId: "source",
       },
     ],
@@ -238036,22 +238036,22 @@ export const ARTICLE_LEARNING: Readonly<
   "political-philosophy/consent-liberty-and-legitimate-power": {
     entryLevel: true,
     entryNote:
-      "정치철학을 모른다고 가정하고 100가구의 야간 영업 표결에서 시작합니다.",
+      "정치철학을 모른다고 가정하고 100가구의 야간 영업 표결에서 시작한다.",
     coreIdea:
-      "다수의 표결은 결정을 시작하게 하지만 공동 강제력의 정당성은 권한의 출처·기본 권리·타인 해악·비례적인 수단·수정 절차를 함께 통과해야 합니다.",
+      "다수의 표결은 결정을 시작하게 하지만 공동 강제력의 정당성은 권한의 출처·기본 권리·타인 해악·비례적인 수단·수정 절차를 함께 통과해야 한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "normative-political-legitimacy",
-        role: "60대 40의 결과가 강제할 권한으로 바뀌는 조건을 판정합니다.",
+        role: "60대 40의 결과가 강제할 권한으로 바뀌는 조건을 판정한다.",
       },
       {
         id: "consent-of-governed",
-        role: "권력의 출처와 구성원의 참여·대표 관계를 설명합니다.",
+        role: "권력의 출처와 구성원의 참여·대표 관계를 설명한다.",
       },
       {
         id: "harm-principle",
-        role: "야간 영업 제한이 취향 간섭인지 타인 피해 방지인지 구분합니다.",
+        role: "야간 영업 제한이 취향 간섭인지 타인 피해 방지인지 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -238059,47 +238059,47 @@ export const ARTICLE_LEARNING: Readonly<
         id: "normative-political-legitimacy",
         sectionId: "names",
         intuition:
-          "명령을 따르게 할 힘이 있다는 사실과 그 명령을 내릴 자격이 있다는 주장을 나눕니다.",
+          "명령을 따르게 할 힘이 있다는 사실과 그 명령을 내릴 자격이 있다는 주장을 나눈다.",
         workedExample:
-          "60가구 찬성 뒤에도 위임 범위·공개 이유·약국 예외·재심 절차를 검사합니다.",
+          "60가구 찬성 뒤에도 위임 범위·공개 이유·약국 예외·재심 절차를 검사한다.",
         boundary:
-          "효과가 좋거나 찬성표가 많다는 사실만으로 정당성이 자동으로 생기지 않습니다.",
+          "효과가 좋거나 찬성표가 많다는 사실만으로 정당성이 자동으로 생기지 않는다.",
       },
       {
         id: "consent-of-governed",
         sectionId: "source",
         intuition:
-          "공동 규칙의 권한이 구성원과 무관한 곳에서 오지 않는다는 생각입니다.",
+          "공동 규칙의 권한이 구성원과 무관한 곳에서 오지 않는다는 생각이다.",
         workedExample:
-          "100가구가 공개된 절차와 대표를 선택하고 이후 결정에 이의를 제기할 수 있습니다.",
+          "100가구가 공개된 절차와 대표를 선택하고 이후 결정에 이의를 제기할 수 있다.",
         boundary:
-          "그 지역에 산다는 사실을 모든 정책에 대한 실제 동의로 넓히면 권력을 제한하지 못합니다.",
+          "그 지역에 산다는 사실을 모든 정책에 대한 실제 동의로 넓히면 권력을 제한하지 못한다.",
       },
       {
         id: "harm-principle",
         sectionId: "comparison",
         intuition:
-          "본인에게 좋다는 이유보다 다른 사람의 피해를 막는 이유를 강제의 출발점으로 둡니다.",
+          "본인에게 좋다는 이유보다 다른 사람의 피해를 막는 이유를 강제의 출발점으로 둔다.",
         workedExample:
-          "불쾌감과 측정 가능한 야간 소음을 나누고 방음·시간 제한을 비교합니다.",
+          "불쾌감과 측정 가능한 야간 소음을 나누고 방음·시간 제한을 비교한다.",
         boundary:
-          "간접 위험과 권리 침해 가운데 무엇이 해악인지 별도 증거와 판단이 필요합니다.",
+          "간접 위험과 권리 침해 가운데 무엇이 해악인지 별도 증거와 판단이 필요하다.",
       },
     ],
     conceptStages: [
       {
         label: "표결",
-        relation: "공동 결정을 내릴 출발 절차를 봅니다.",
+        relation: "공동 결정을 내릴 출발 절차를 본다.",
         concepts: ["consent-of-governed"],
       },
       {
         label: "권한",
-        relation: "표결 결과가 집행 권한이 되는 조건을 봅니다.",
+        relation: "표결 결과가 집행 권한이 되는 조건을 본다.",
         concepts: ["normative-political-legitimacy"],
       },
       {
         label: "한계",
-        relation: "강제의 목적과 덜 제한적인 수단을 검사합니다.",
+        relation: "강제의 목적과 덜 제한적인 수단을 검사한다.",
         concepts: ["harm-principle"],
       },
     ],
@@ -238107,7 +238107,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "100가구 중 찬성 60·반대 40일 때 가결 결과와 정당성 판단을 왜 구분해야 하나요.",
+          "100가구 중 찬성 60·반대 40일 때 가결 결과와 정당성 판단을 왜 구분해야 하는가?",
         answerChecklist: ["결정 절차", "권리·권한 추가 검사"],
         requiredConcepts: ["normative-political-legitimacy"],
         sectionId: "case",
@@ -238115,7 +238115,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "야간 생활에 의존하는 15가구의 존재가 전면 금지 대신 어떤 대안을 검토하게 하나요.",
+          "야간 생활에 의존하는 15가구의 존재가 전면 금지 대신 어떤 대안을 검토하게 하는가?",
         answerChecklist: ["약국 예외", "방음·부분 제한"],
         requiredConcepts: ["harm-principle"],
         sectionId: "case",
@@ -238123,7 +238123,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "통치받는 사람의 동의가 권력의 출처를 설명하는 방식을 한 문장으로 쓰세요.",
+          "통치받는 사람의 동의가 권력의 출처를 설명하는 방식을 한 문장으로 써 보자.",
         answerChecklist: ["참여·대표", "공동체 권한"],
         requiredConcepts: ["consent-of-governed"],
         sectionId: "source",
@@ -238131,7 +238131,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "정치적 정당성과 정책의 효과가 서로 다른 질문인 이유를 사례로 설명하세요.",
+          "정치적 정당성과 정책의 효과가 서로 다른 질문인 이유를 사례로 설명해 보자.",
         answerChecklist: ["좋은 결과", "강제할 자격"],
         requiredConcepts: ["normative-political-legitimacy"],
         sectionId: "names",
@@ -238139,7 +238139,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "밀의 해악 원칙에서 불쾌감과 타인 피해를 구분해야 하는 이유는 무엇인가요.",
+          "밀의 해악 원칙에서 불쾌감과 타인 피해를 구분해야 하는 이유는 무엇인가?",
         answerChecklist: ["생활 방식 자유", "피해 근거"],
         requiredConcepts: ["harm-principle"],
         sectionId: "comparison",
@@ -238147,7 +238147,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "표결 뒤에도 이의 제기와 수정 절차가 필요한 이유를 패배한 40가구 관점에서 쓰세요.",
+          "표결 뒤에도 이의 제기와 수정 절차가 필요한 이유를 패배한 40가구 관점에서 써 보자.",
         answerChecklist: ["구성원 지위", "오류·과도한 부담 수정"],
         requiredConcepts: [
           "normative-political-legitimacy",
@@ -238158,7 +238158,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "60대 40 표결이 공개 정보 없이 진행됐을 때 동의와 정당성 가운데 무엇이 어떻게 약해지나요.",
+          "60대 40 표결이 공개 정보 없이 진행됐을 때 동의와 정당성 가운데 무엇이 어떻게 약해지는가?",
         answerChecklist: ["숙의·정보 부족", "절차적 권한 약화"],
         requiredConcepts: [
           "consent-of-governed",
@@ -238169,7 +238169,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "감염병 격리처럼 해악이 확률적인 경우 해악 원칙에 어떤 증거와 비례성 검사를 더해야 하나요.",
+          "감염병 격리처럼 해악이 확률적인 경우 해악 원칙에 어떤 증거와 비례성 검사를 더해야 하는가?",
         answerChecklist: ["위험 크기·확률", "덜 제한적 수단"],
         requiredConcepts: ["harm-principle"],
         sectionId: "comparison",
@@ -238177,7 +238177,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이사할 자유만으로 묵시적 동의를 충분히 설명할 수 없는 반례를 설계하세요.",
+          "이사할 자유만으로 묵시적 동의를 충분히 설명할 수 없는 반례를 설계해 보자.",
         answerChecklist: ["이동 비용·국적", "실질 선택 부재"],
         requiredConcepts: ["consent-of-governed"],
         sectionId: "limits",
@@ -238185,7 +238185,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "다수결·기본권·독립 심사가 충돌할 때 세 장치가 각각 맡는 역할을 구분하세요.",
+          "다수결·기본권·독립 심사가 충돌할 때 세 장치가 각각 맡는 역할을 구분해 보자.",
         answerChecklist: ["결정", "보호선", "구제·해석"],
         requiredConcepts: ["normative-political-legitimacy", "harm-principle"],
         sectionId: "limits",
@@ -238196,28 +238196,28 @@ export const ARTICLE_LEARNING: Readonly<
         title: "John Locke · Second Treatise of Government",
         href: "https://www.gutenberg.org/files/7370/7370-h/7370-h.htm",
         problem:
-          "자유로운 사람들이 공동 정치 권력을 만들고 다수 결정에 묶이는 근거를 설명합니다.",
+          "자유로운 사람들이 공동 정치 권력을 만들고 다수 결정에 묶이는 근거를 설명한다.",
         contribution:
-          "동의·다수·알려진 법·재산 보호·공공선으로 입법 권력의 출처와 범위를 연결합니다.",
+          "동의·다수·알려진 법·재산 보호·공공선으로 입법 권력의 출처와 범위를 연결한다.",
         assumptions:
-          "17세기 자연법·재산·정치 공동체 논의를 역사적 문맥에서 읽어야 합니다.",
-        evidenceScope: "동의와 제한된 정치 권력에 관한 1차 철학 원문입니다.",
+          "17세기 자연법·재산·정치 공동체 논의를 역사적 문맥에서 읽어야 한다.",
+        evidenceScope: "동의와 제한된 정치 권력에 관한 1차 철학 원문이다.",
         notClaim:
-          "현대 민주주의·보통선거·인권의 모든 조건이 완성돼 있다는 뜻이 아닙니다.",
+          "현대 민주주의·보통선거·인권의 모든 조건이 완성돼 있다는 뜻이 아니다.",
         sectionId: "source",
       },
       {
         title: "John Stuart Mill · On Liberty",
         href: "https://www.gutenberg.org/files/34901/34901-h/34901-h.htm",
         problem:
-          "사회와 다수가 개인의 행동에 간섭할 수 있는 범위를 정해야 합니다.",
+          "사회와 다수가 개인의 행동에 간섭할 수 있는 범위를 정해야 한다.",
         contribution:
-          "타인에게 가는 해악 방지를 강제의 중심 근거로 제시합니다.",
+          "타인에게 가는 해악 방지를 강제의 중심 근거로 제시한다.",
         assumptions:
-          "성인 능력·자기 관련 행동·사회적 피해의 경계를 둘러싼 역사적 전제를 가집니다.",
-        evidenceScope: "해악 원칙과 생활·사상의 자유를 읽는 1차 원문입니다.",
+          "성인 능력·자기 관련 행동·사회적 피해의 경계를 둘러싼 역사적 전제를 가진다.",
+        evidenceScope: "해악 원칙과 생활·사상의 자유를 읽는 1차 원문이다.",
         notClaim:
-          "현실의 모든 위험과 공공재 문제에 자동 답을 주는 공식이 아닙니다.",
+          "현실의 모든 위험과 공공재 문제에 자동 답을 주는 공식이 아니다.",
         sectionId: "comparison",
       },
     ],
@@ -238225,22 +238225,22 @@ export const ARTICLE_LEARNING: Readonly<
   "philosophy-of-science/evidence-models-and-causal-explanation": {
     entryLevel: true,
     entryNote:
-      "과학철학이나 통계를 모른다고 가정하고 비·우산 판매·사고 100일 기록에서 시작합니다.",
+      "과학철학이나 통계를 모른다고 보고 비·우산 판매·사고의 100일 기록에서 시작한다.",
     coreIdea:
-      "예측에 유용한 상관과 원인을 설명하는 관계는 요구하는 증거가 다르며, 모형의 목적·생략·개입 뒤 변화까지 밝혀야 합니다.",
+      "예측에 유용한 상관과 원인을 설명하는 관계는 요구하는 증거가 다르며, 모형의 목적·생략·개입 뒤 변화까지 밝혀야 한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "empirical-evidence",
-        role: "100일의 비·판매·사고 기록이 실제로 지지하는 범위를 정합니다.",
+        role: "100일의 비·판매·사고 기록이 실제로 지지하는 범위를 정한다.",
       },
       {
         id: "scientific-model",
-        role: "우산→사고와 비→노면→사고의 경쟁 설명을 표현합니다.",
+        role: "우산→사고와 비→노면→사고라는 경쟁 설명을 표현한다.",
       },
       {
         id: "interventionist-causation",
-        role: "우산 판매 금지와 배수 개선이 다른 결과를 내는지 검사합니다.",
+        role: "우산 판매 금지와 배수 개선이 다른 결과를 내는지 검사한다.",
       },
     ],
     conceptExplanations: [
@@ -238248,46 +238248,46 @@ export const ARTICLE_LEARNING: Readonly<
         id: "empirical-evidence",
         sectionId: "names",
         intuition:
-          "주장을 믿게 하는 기록이 어디서 어떻게 만들어졌는지까지 포함합니다.",
+          "주장을 믿게 하는 기록이 어디서 어떻게 만들어졌는지까지 포함한다.",
         workedExample:
-          "100일 중 비 40일·사고 25일·우산 판매가 많은 날 42일을 같은 날짜로 맞춥니다.",
+          "100일 중 비 40일·사고 25일·우산 판매가 많은 날 42일을 같은 날짜로 맞춘다.",
         boundary:
-          "자료가 정확해도 측정하지 않은 운전량이나 행사 일정이 해석을 바꿀 수 있습니다.",
+          "자료가 정확해도 측정하지 않은 운전량이나 행사 일정이 해석을 바꿀 수 있다.",
       },
       {
         id: "scientific-model",
         sectionId: "names",
         intuition:
-          "현실의 모든 것을 복사하지 않고 질문에 필요한 관계만 남긴 지도입니다.",
+          "현실의 모든 것을 복사하지 않고 질문에 필요한 관계만 남긴 지도다.",
         workedExample:
-          "비가 우산 판매와 젖은 노면을 각각 만든다는 두 화살표를 둡니다.",
+          "비가 우산 판매와 젖은 노면을 각각 만든다는 두 화살표를 둔다.",
         boundary:
-          "예측에 좋은 생략이 정책 개입의 원인을 설명하는 데도 좋다는 보장은 없습니다.",
+          "예측에 좋은 생략이 정책 개입의 원인을 설명하는 데도 좋다는 보장은 없다.",
       },
       {
         id: "interventionist-causation",
         sectionId: "comparison",
-        intuition: "한 값을 억지로 바꿨을 때 다른 값도 바뀌는지 묻습니다.",
+        intuition: "한 값을 억지로 바꿨을 때 다른 값도 바뀌는지 묻는다.",
         workedExample:
-          "판매를 막아도 비는 남지만 배수를 개선하면 미끄러운 노면 경로를 줄일 수 있습니다.",
+          "판매를 막아도 비는 남지만 배수를 개선하면 미끄러운 노면 경로를 줄일 수 있다.",
         boundary:
-          "행성 역사·수학적 구조처럼 실제 조작이 어렵거나 비인과적인 설명을 모두 대신하지 않습니다.",
+          "행성 역사·수학적 구조처럼 실제 조작이 어렵거나 비인과적인 설명을 모두 대신하지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "기록",
-        relation: "같은 날짜와 측정 방법으로 자료를 만듭니다.",
+        relation: "같은 날짜와 측정 방법으로 자료를 만든다.",
         concepts: ["empirical-evidence"],
       },
       {
         label: "표현",
-        relation: "경쟁하는 관계와 생략을 모형에 적습니다.",
+        relation: "경쟁하는 관계와 생략을 모형에 적는다.",
         concepts: ["scientific-model"],
       },
       {
         label: "개입",
-        relation: "원인 후보를 바꿀 때 결과의 변화를 비교합니다.",
+        relation: "원인 후보를 바꿀 때 결과의 변화를 비교한다.",
         concepts: ["interventionist-causation"],
       },
     ],
@@ -238295,7 +238295,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "우산 판매가 많은 날 사고 확률 18/42와 적은 날 7/58을 각각 계산하세요.",
+          "우산 판매가 많은 날의 사고 확률 18/42와 적은 날의 7/58은 각각 얼마인가?",
         answerChecklist: ["약 43%", "약 12%"],
         requiredConcepts: ["empirical-evidence"],
         sectionId: "mechanism",
@@ -238303,7 +238303,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "두 사고 확률의 차이가 우산 판매를 원인으로 바로 만들지 못하는 이유는 무엇인가요.",
+          "두 사고 확률의 차이가 곧바로 우산 판매를 원인으로 만들지 못하는 이유는 무엇일까?",
         answerChecklist: ["비라는 공통 원인", "상관과 인과 구분"],
         requiredConcepts: ["scientific-model"],
         sectionId: "picture",
@@ -238311,7 +238311,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "예측 목적과 정책 목적에서 우산 판매 자료의 쓸모가 어떻게 달라지나요.",
+          "예측 목적과 정책 목적에서 우산 판매 자료의 쓸모는 어떻게 달라질까?",
         answerChecklist: ["경보 신호", "개입 대상 아님"],
         requiredConcepts: ["scientific-model", "interventionist-causation"],
         sectionId: "need",
@@ -238319,7 +238319,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "경험적 증거를 숫자 목록이 아니라 생산 방법까지 포함해 정의해야 하는 이유를 쓰세요.",
+          "경험적 증거를 숫자 목록이 아니라 생산 방법까지 포함해 정의해야 하는 이유는 무엇일까?",
         answerChecklist: ["측정·비교 기준", "해석 범위"],
         requiredConcepts: ["empirical-evidence"],
         sectionId: "names",
@@ -238327,7 +238327,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "우산 판매 금지와 배수 개선은 사고 경로의 어느 화살표를 각각 바꾸나요.",
+          "우산 판매 금지와 배수 개선은 각각 사고 경로의 어느 화살표를 바꿀까?",
         answerChecklist: ["비→판매", "비→노면→사고"],
         requiredConcepts: ["interventionist-causation"],
         sectionId: "mechanism",
@@ -238335,7 +238335,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "참이고 예측력이 있는 문장도 설명이 아닐 수 있는 깃대·그림자 반례를 요약하세요.",
+          "참이고 예측력이 있는 문장도 설명이 아닐 수 있다는 깃대·그림자 반례를 요약하면?",
         answerChecklist: ["도출 가능", "원인 방향 부족"],
         requiredConcepts: ["scientific-model"],
         sectionId: "source",
@@ -238343,7 +238343,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "배수 개선으로 사고 5건 감소를 예상할 때 필요한 두 가정을 찾아 바꾸면 결과가 어떻게 달라지는지 쓰세요.",
+          "배수 개선으로 사고 5건 감소를 예상할 때 필요한 두 가정은 무엇이며, 바꾸면 결과가 어떻게 달라질까?",
         answerChecklist: ["노면 경로 비중", "운전량·다른 경로 불변"],
         requiredConcepts: ["interventionist-causation"],
         sectionId: "mechanism",
@@ -238351,7 +238351,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "우산 배달이 판매 시점을 바꿀 때 예측 모형이 깨지고 인과 모형이 남을 수 있는 이유를 설명하세요.",
+          "우산 배달이 판매 시점을 바꿀 때 예측 모형은 깨지는데 인과 모형은 남을 수 있는 이유는 무엇일까?",
         answerChecklist: ["신호 분포 변화", "비·노면 경로 유지"],
         requiredConcepts: ["scientific-model", "interventionist-causation"],
         sectionId: "need",
@@ -238359,7 +238359,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "실험할 수 없는 역사 사건에서 인과 설명을 보강할 증거 세 가지를 설계하세요.",
+          "실험할 수 없는 역사 사건에서 인과 설명을 보강할 증거 세 가지를 설계해 보면?",
         answerChecklist: ["시간 순서", "비교 사례", "기제·반사실"],
         requiredConcepts: ["empirical-evidence", "interventionist-causation"],
         sectionId: "limits",
@@ -238367,7 +238367,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "사고의 물리·심리·제도 설명이 함께 참일 수 있는 이유를 질문 수준으로 구분하세요.",
+          "사고의 물리·심리·제도 설명이 함께 참일 수 있는 이유를 질문 수준으로 나눠 말하면?",
         answerChecklist: ["서로 다른 수준", "질문·개입 수단"],
         requiredConcepts: ["scientific-model"],
         sectionId: "limits",
@@ -238379,14 +238379,14 @@ export const ARTICLE_LEARNING: Readonly<
           "Stanford Encyclopedia · 20th Century Theories of Scientific Explanation",
         href: "https://plato.stanford.edu/entries/scientific-explanation-20th/",
         problem:
-          "참인 과학 문장이 현상을 설명한다는 말의 구조와 범위를 밝혀야 합니다.",
+          "참인 과학 문장이 현상을 설명한다는 말의 구조와 범위를 밝혀야 한다.",
         contribution:
-          "법칙·통계·인과·통합·실용적 설명과 대표 반례를 비교합니다.",
+          "법칙·통계·인과·통합·실용적 설명과 대표 반례를 비교한다.",
         assumptions:
-          "여러 철학 모형을 역사적 논쟁과 함께 정리한 전문 개관입니다.",
-        evidenceScope: "설명 모형과 비대칭 반례의 개념 근거로 사용합니다.",
+          "여러 철학 모형을 역사적 논쟁과 함께 정리한 전문 개관이다.",
+        evidenceScope: "설명 모형과 비대칭 반례의 개념 근거로 쓴다.",
         notClaim:
-          "모든 과학 분야에 하나의 설명 모형이 충분하다는 뜻이 아닙니다.",
+          "모든 과학 분야에 하나의 설명 모형이면 충분하다는 뜻이 아니다.",
         sectionId: "source",
       },
       {
@@ -238394,15 +238394,15 @@ export const ARTICLE_LEARNING: Readonly<
           "Stanford Encyclopedia · Causal Approaches to Scientific Explanation",
         href: "https://plato.stanford.edu/entries/causal-explanation-science/",
         problem:
-          "원인 정보를 설명의 깊이와 개입 가능한 관계로 어떻게 나타낼지 정해야 합니다.",
+          "원인 정보를 설명의 깊이와 개입 가능한 관계로 어떻게 나타낼지 정해야 한다.",
         contribution:
-          "기제·개입주의·설명 깊이와 비인과 설명의 경계를 비교합니다.",
+          "기제·개입주의·설명 깊이와 비인과 설명의 경계를 비교한다.",
         assumptions:
-          "가능한 개입과 관계의 안정성을 해석하는 추가 이론이 필요합니다.",
+          "가능한 개입과 관계의 안정성을 해석하는 추가 이론이 필요하다.",
         evidenceScope:
-          "우산 판매와 노면 개선의 개입 비교를 설명하는 개념 자료입니다.",
+          "우산 판매와 노면 개선의 개입 비교를 설명하는 개념 자료다.",
         notClaim:
-          "실제로 조작할 수 없는 관계는 모두 원인이 아니라는 뜻이 아닙니다.",
+          "실제로 조작할 수 없는 관계는 모두 원인이 아니라는 뜻이 아니다.",
         sectionId: "comparison",
       },
     ],
@@ -238410,22 +238410,22 @@ export const ARTICLE_LEARNING: Readonly<
   "mind-and-language/behavior-meaning-and-machine-understanding": {
     entryLevel: true,
     entryNote:
-      "마음철학을 모른다고 가정하고 중국어 문답 100개를 규칙표로 처리하는 방에서 시작합니다.",
+      "마음철학을 모른다고 가정하고, 중국어 문답 100개를 규칙표로 처리하는 방에서 시작한다.",
     coreIdea:
-      "행동 성공은 실제 능력의 증거지만 구문 처리·의미 이해·세계와의 연결·주관적 경험은 서로 다른 주장이므로 시스템 수준과 증거 범위를 따로 밝혀야 합니다.",
+      "행동이 성공했다면 실제 능력의 증거가 되지만, 구문 처리·의미 이해·세계와의 연결·주관적 경험은 서로 다른 주장이라서 시스템의 수준과 증거의 범위를 따로 밝혀야 한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "behavioral-criterion",
-        role: "중국어 문답 90점이 보여 주는 공개 능력을 판정합니다.",
+        role: "중국어 문답 90점이 보여 주는 겉으로 확인되는 능력을 판정한다.",
       },
       {
         id: "syntax-semantics-distinction",
-        role: "글자 모양을 바꾸는 규칙과 뜻을 이해하는 관계를 구분합니다.",
+        role: "글자 모양을 바꾸는 규칙과 뜻을 이해하는 관계를 구분한다.",
       },
       {
         id: "intentionality-mind",
-        role: "답이 실제 대상과 상황에 관한 상태가 되는 조건을 묻습니다.",
+        role: "답이 실제 대상과 상황에 관한 상태가 되는 조건을 묻는다.",
       },
     ],
     conceptExplanations: [
@@ -238433,47 +238433,47 @@ export const ARTICLE_LEARNING: Readonly<
         id: "behavioral-criterion",
         sectionId: "names",
         intuition:
-          "마음속을 직접 보지 않고 같은 과제에서 어떤 반응을 내는지 비교합니다.",
+          "마음속을 직접 보지 않고, 같은 과제에서 어떤 반응을 내는지 비교한다.",
         workedExample:
-          "100개 질문 중 90개를 맞히고 새 조합 20개 중 12개를 해결합니다.",
+          "100개 질문 중 90개를 맞히고, 새 조합 20개 중 12개를 해결한다.",
         boundary:
-          "정해진 대화 시험의 성공이 모든 지능과 의식을 혼자 증명하지 않습니다.",
+          "정해진 대화 시험에 성공했다고 모든 지능과 의식이 그것만으로 증명되지는 않는다.",
       },
       {
         id: "syntax-semantics-distinction",
         sectionId: "names",
         intuition:
-          "글자의 모양을 맞게 옮기는 일과 그 글자가 무엇을 말하는지 아는 일을 나눕니다.",
+          "글자의 모양을 맞게 옮기는 일과 그 글자가 무엇을 말하는지 아는 일을 나눈다.",
         workedExample:
-          "중국어를 모르는 작업자가 영어 규칙표로 알맞은 중국어 답 문자열을 만듭니다.",
+          "중국어를 모르는 작업자가 영어 규칙표로 알맞은 중국어 답 문자열을 만든다.",
         boundary:
-          "시스템 전체의 학습·기억·환경 연결까지 형식 규칙 하나로 축소했다는 결론은 별도 논증이 필요합니다.",
+          "시스템 전체의 학습·기억·환경 연결까지 형식 규칙 하나로 줄었다고 결론 내리려면 따로 논증해야 한다.",
       },
       {
         id: "intentionality-mind",
         sectionId: "names",
         intuition:
-          "생각과 믿음이 그냥 내부 변화가 아니라 무엇에 관한 상태가 되는 성질입니다.",
+          "생각과 믿음이 그저 내부의 변화에 그치지 않고 무엇에 관한 상태가 되는 성질이다.",
         workedExample:
-          "‘밖에 비가 온다’는 답이 실제 날씨와 행동 계획을 가리킵니다.",
+          "‘밖에 비가 온다’는 답이 실제 날씨와 행동 계획을 가리킨다.",
         boundary:
-          "일상어의 의도나 집중과 같은 말로 읽지 않으며 의식과도 자동으로 같지 않습니다.",
+          "일상어의 의도나 집중과 같은 말로 읽지 않으며, 의식과 저절로 같은 것도 아니다.",
       },
     ],
     conceptStages: [
       {
         label: "행동",
-        relation: "밖에서 재현 가능한 능력을 먼저 잽니다.",
+        relation: "밖에서 다시 확인할 수 있는 능력을 먼저 잰다.",
         concepts: ["behavioral-criterion"],
       },
       {
         label: "처리",
-        relation: "기호 규칙과 의미 관계를 구분합니다.",
+        relation: "기호 규칙과 의미 관계를 구분한다.",
         concepts: ["syntax-semantics-distinction"],
       },
       {
         label: "마음",
-        relation: "표현이 어떤 대상에 관한 것인지 묻습니다.",
+        relation: "표현이 어떤 대상에 관한 것인지 묻는다.",
         concepts: ["intentionality-mind"],
       },
     ],
@@ -238481,7 +238481,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "익숙한 질문 80개 중 78개와 새 질문 20개 중 12개를 맞히면 전체 점수는 얼마인가요.",
+          "익숙한 질문 80개 중 78개와 새 질문 20개 중 12개를 맞히면 전체 점수는 얼마일까?",
         answerChecklist: ["78+12", "90/100"],
         requiredConcepts: ["behavioral-criterion"],
         sectionId: "case",
@@ -238489,7 +238489,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "문답 90점이 보여 주는 능력과 혼자 보여 주지 못하는 상태를 각각 하나 쓰세요.",
+          "문답 90점이 보여 주는 능력과, 그것만으로는 보여 주지 못하는 상태를 하나씩 써 보자.",
         answerChecklist: ["출력 능력", "의미·의식 추가 문제"],
         requiredConcepts: ["behavioral-criterion"],
         sectionId: "picture",
@@ -238497,7 +238497,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "중국어 방 사례에서 구문과 의미가 어떻게 나뉘는지 작업자의 행동으로 설명하세요.",
+          "중국어 방 사례에서 구문과 의미가 어떻게 갈리는지 작업자의 행동을 들어 설명해 보자.",
         answerChecklist: ["모양 규칙", "뜻을 모름"],
         requiredConcepts: ["syntax-semantics-distinction"],
         sectionId: "case",
@@ -238505,7 +238505,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "튜링이 기계의 생각을 정의하기보다 모방 게임을 제안한 장점을 설명하세요.",
+          "튜링이 기계의 생각을 정의하기보다 모방 게임을 제안한 것에는 어떤 장점이 있는지 설명해 보자.",
         answerChecklist: ["관찰 가능", "비교 가능한 기준"],
         requiredConcepts: ["behavioral-criterion"],
         sectionId: "source",
@@ -238513,7 +238513,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "마음의 의도성을 주의 집중이라는 일상적 의도와 구분해 정의하세요.",
+          "마음의 의도성을 주의를 모은다는 일상어의 의도와 구분해 정의해 보자.",
         answerChecklist: ["대상에 관한 상태", "믿음·바람"],
         requiredConcepts: ["intentionality-mind"],
         sectionId: "names",
@@ -238521,7 +238521,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "방 안 작업자와 규칙·메모를 합친 시스템을 구분해야 하는 이유는 무엇인가요.",
+          "방 안의 작업자와, 규칙·메모까지 합친 시스템을 구분해야 하는 이유는 무엇일까?",
         answerChecklist: ["귀속 수준", "시스템 반론"],
         requiredConcepts: ["syntax-semantics-distinction"],
         sectionId: "comparison",
@@ -238529,7 +238529,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "같은 90점의 사람·고정 규칙실·학습 시스템을 가를 추가 시험 세 가지를 설계하세요.",
+          "똑같이 90점을 받은 사람·고정 규칙실·학습 시스템을 가를 추가 시험 세 가지를 설계해 보자.",
         answerChecklist: ["새 상황", "가리키기·행동", "자기 수정"],
         requiredConcepts: ["behavioral-criterion", "intentionality-mind"],
         sectionId: "mechanism",
@@ -238537,7 +238537,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "시스템 반론이 중국어 방의 어느 전제를 거부하고 무엇을 추가로 설명해야 하는지 쓰세요.",
+          "시스템 반론이 중국어 방의 어느 전제를 거부하는지, 그리고 무엇을 더 설명해야 하는지 써 보자.",
         answerChecklist: ["개인에서 전체로의 추론", "시스템 의미 귀속"],
         requiredConcepts: ["syntax-semantics-distinction"],
         sectionId: "comparison",
@@ -238545,7 +238545,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "센서와 몸을 가진 로봇이 기호를 세계에 연결해도 의식 문제가 남는 이유를 구분하세요.",
+          "센서와 몸을 가진 로봇이 기호를 세계에 연결해도 의식 문제가 남는 이유를 구분해 보자.",
         answerChecklist: ["의미 접지", "주관적 경험 별도"],
         requiredConcepts: ["intentionality-mind"],
         sectionId: "limits",
@@ -238553,7 +238553,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "현재 언어 모델의 자기 보고를 증거로 사용할 때 행동·내부 상태·의식 주장을 어떻게 나눌지 설계하세요.",
+          "지금의 언어 모델이 내놓는 자기 보고를 증거로 쓸 때 행동·내부 상태·의식에 관한 주장을 어떻게 나눌지 설계해 보자.",
         answerChecklist: [
           "보고도 출력",
           "독립 행동·기제 증거",
@@ -238568,28 +238568,28 @@ export const ARTICLE_LEARNING: Readonly<
         title: "A. M. Turing · Computing Machinery and Intelligence",
         href: "https://doi.org/10.1093/mind/LIX.236.433",
         problem:
-          "기계가 생각한다는 모호한 질문을 공개적으로 토론할 수 있는 형태로 바꿔야 합니다.",
+          "기계가 생각하는가라는 모호한 질문을 공개적으로 토론할 수 있는 모양으로 바꿔야 한다.",
         contribution:
-          "문자 대화에서 판정자가 사람과 기계를 구별하는 모방 게임과 학습 기계 논의를 제안합니다.",
+          "문자 대화에서 판정자가 사람과 기계를 구별하는 모방 게임을 제안하고 학습 기계를 논의한다.",
         assumptions:
-          "텍스트 행동이 지적 능력의 관련 증거라는 전제를 두며 시험 조건을 정해야 합니다.",
-        evidenceScope: "모방 게임과 대표 반론을 확인하는 1950년 원 논문입니다.",
+          "텍스트 행동이 지적 능력과 관련된 증거라는 전제를 두며, 시험 조건을 정해야 한다.",
+        evidenceScope: "모방 게임과 대표 반론을 확인하는 1950년 원 논문이다.",
         notClaim:
-          "시험 통과가 모든 종류의 이해·의식·도덕적 지위를 자동으로 증명한다는 뜻이 아닙니다.",
+          "시험에 통과했다고 모든 종류의 이해·의식·도덕적 지위가 저절로 증명된다는 뜻은 아니다.",
         sectionId: "source",
       },
       {
         title: "Stanford Encyclopedia · Chinese Room Argument",
         href: "https://plato.stanford.edu/entries/chinese-room/",
-        problem: "형식 프로그램의 성공이 언어 이해에 충분한지 검사해야 합니다.",
+        problem: "형식 프로그램의 성공만으로 언어 이해에 충분한지 검사해야 한다.",
         contribution:
-          "설의 사고실험과 시스템·로봇·뇌 시뮬레이션 등 주요 반론을 비교합니다.",
+          "설의 사고실험을 시스템·로봇·뇌 시뮬레이션 등 주요 반론과 비교한다.",
         assumptions:
-          "사고실험의 직관과 이해를 귀속하는 시스템 수준에 대한 판단이 필요합니다.",
+          "사고실험이 주는 직관과, 이해를 어느 시스템 수준에 귀속할지에 대한 판단이 필요하다.",
         evidenceScope:
-          "원 논증과 반론 지형을 균형 있게 확인하는 전문 개관입니다.",
+          "원 논증과 반론의 지형을 균형 있게 확인할 수 있는 전문 개관이다.",
         notClaim:
-          "어떤 물리적 기계도 생각할 수 없다는 결론이나 약한 AI의 유용성을 부정하는 주장이 아닙니다.",
+          "어떤 물리적 기계도 생각할 수 없다는 결론도, 약한 AI의 쓸모를 부정하는 주장도 아니다.",
         sectionId: "comparison",
       },
     ],
@@ -241410,22 +241410,22 @@ export const ARTICLE_LEARNING: Readonly<
   "philosophical-traditions/confucian-ritual-role-and-humane-rule": {
     entryLevel: true,
     entryNote:
-      "유가 문헌을 모른다고 가정하고 홍수 뒤 곡물 100자루를 나누는 회의에서 시작합니다.",
+      "유가 문헌을 몰라도 읽을 수 있도록 홍수 뒤 곡물 100자루를 나누는 회의에서 시작한다.",
     coreIdea:
-      "유가의 예는 욕망을 억누르는 겉형식이 아니라 관계와 역할을 반복해 인을 행동으로 옮기고, 지도자의 모범으로 공동 판단을 기르는 장치입니다.",
+      "유가의 예는 욕망을 억누르는 겉형식이 아니라 관계와 역할을 반복해 인을 행동으로 옮기고, 지도자의 모범으로 공동 판단을 기르는 장치다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "confucian-ren",
-        role: "인(仁)이 사례의 판단과 행동을 어떻게 나누는지 설명합니다.",
+        role: "인(仁)이 사례의 판단과 행동을 어떻게 나누는지 설명한다.",
       },
       {
         id: "confucian-li",
-        role: "예(禮)이 사례의 판단과 행동을 어떻게 나누는지 설명합니다.",
+        role: "예(禮)가 사례의 판단과 행동을 어떻게 나누는지 설명한다.",
       },
       {
         id: "virtuous-government",
-        role: "덕치이 사례의 판단과 행동을 어떻게 나누는지 설명합니다.",
+        role: "덕치가 사례의 판단과 행동을 어떻게 나누는지 설명한다.",
       },
     ],
     conceptExplanations: [
@@ -241433,47 +241433,47 @@ export const ARTICLE_LEARNING: Readonly<
         id: "confucian-ren",
         sectionId: "names",
         intuition:
-          "도덕적 방향 단계에서 다른 사람의 필요를 자기 판단 안에 넣습니다.",
+          "도덕적 방향 단계에서 다른 사람의 필요를 자기 판단 안에 넣는다.",
         workedExample:
-          "취약한 가구의 필요를 자기 몫과 같은 장부에 넣는 판단입니다.",
+          "취약한 가구의 필요를 자기 몫과 같은 장부에 넣는 판단이다.",
         boundary:
-          "가까운 사람에 대한 정만으로 공정한 배분이 자동으로 정해지지는 않습니다.",
+          "가까운 사람에 대한 정만으로 공정한 배분이 저절로 정해지지는 않는다.",
       },
       {
         id: "confucian-li",
         sectionId: "names",
         intuition:
-          "행동의 형식 단계에서 순서·양보·책임을 반복해 판단 습관을 만듭니다.",
+          "행동의 형식 단계에서 순서·양보·책임을 반복해 판단 습관을 만든다.",
         workedExample:
-          "관리 몫부터 떼지 않고 필요와 역할을 듣는 회의 순서를 반복합니다.",
+          "관리 몫부터 떼지 않고 필요와 역할을 듣는 회의 순서를 반복한다.",
         boundary:
-          "역사적 신분 규칙이나 겉예절 목록 전체를 그대로 옳다고 인정하는 말이 아닙니다.",
+          "역사적 신분 규칙이나 겉예절 목록 전체를 그대로 옳다고 인정하는 말은 아니다.",
       },
       {
         id: "virtuous-government",
         sectionId: "names",
         intuition:
-          "정치적 모범 단계에서 지도자의 실제 배분과 행실로 기준을 검증합니다.",
+          "정치적 모범 단계에서 지도자의 실제 배분과 행실로 기준을 검증한다.",
         workedExample:
-          "관리 자신이 운영 몫을 먼저 줄일 가능성을 열고 배분 이유를 공개합니다.",
+          "관리 자신이 운영 몫을 먼저 줄일 가능성을 열고 배분 이유를 공개한다.",
         boundary:
-          "좋은 지도자 한 명이 법·견제·행정 능력을 대신할 수 있다는 뜻은 아닙니다.",
+          "좋은 지도자 한 명이 법·견제·행정 능력을 대신할 수 있다는 뜻은 아니다.",
       },
     ],
     conceptStages: [
       {
         label: "도덕적 방향",
-        relation: "다른 사람의 필요를 자기 판단 안에 넣습니다.",
+        relation: "다른 사람의 필요를 자기 판단 안에 넣는다.",
         concepts: ["confucian-ren"],
       },
       {
         label: "행동의 형식",
-        relation: "순서·양보·책임을 반복해 판단 습관을 만듭니다.",
+        relation: "순서·양보·책임을 반복해 판단 습관을 만든다.",
         concepts: ["confucian-li"],
       },
       {
         label: "정치적 모범",
-        relation: "지도자의 실제 배분과 행실로 기준을 검증합니다.",
+        relation: "지도자의 실제 배분과 행실로 기준을 검증한다.",
         concepts: ["virtuous-government"],
       },
     ],
@@ -241481,7 +241481,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "곡물 100자루에서 공통 식량 50, 추가 돌봄 20, 씨앗 20을 빼면 운영 몫은 얼마인가요?",
+          "곡물 100자루에서 공통 식량 50, 추가 돌봄 20, 씨앗 20을 빼면 운영 몫은 얼마일까?",
         answerChecklist: ["10자루", "100−50−20−20"],
         requiredConcepts: ["confucian-ren"],
         sectionId: "case",
@@ -241489,10 +241489,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "인(仁)을 글의 생활 사례와 연결해 한 문장 이상으로 설명하세요.",
+          "인(仁)을 글의 생활 사례와 연결해 한 문장 이상으로 설명해 보자.",
         answerChecklist: [
-          "취약한 가구의 필요를 자기 몫과 같은 장부에 넣는 판단입니다.",
-          "가까운 사람에 대한 정만으로 공정한 배분이 자동으로 정해지지는 않습니다.",
+          "취약한 가구의 필요를 자기 몫과 같은 장부에 넣는 판단이다.",
+          "가까운 사람에 대한 정만으로 공정한 배분이 저절로 정해지지는 않는다.",
         ],
         requiredConcepts: ["confucian-ren"],
         sectionId: "names",
@@ -241500,20 +241500,20 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "예(禮)이 첫 번째 개념을 실제 행동으로 옮기거나 분석하는 방식을 설명하세요.",
+          "예(禮)가 첫 번째 개념을 실제 행동으로 옮기거나 분석하는 방식을 설명해 보자.",
         answerChecklist: [
           "행동의 형식",
-          "순서·양보·책임을 반복해 판단 습관을 만듭니다.",
+          "순서·양보·책임을 반복해 판단 습관을 만든다.",
         ],
         requiredConcepts: ["confucian-ren", "confucian-li"],
         sectionId: "mechanism",
       },
       {
         level: "basic",
-        question: "덕치을 흔한 오해와 구분하고 사례에서 확인할 행동을 쓰세요.",
+        question: "덕치를 흔한 오해와 구분하고 사례에서 확인할 행동을 써 보자.",
         answerChecklist: [
-          "관리 자신이 운영 몫을 먼저 줄일 가능성을 열고 배분 이유를 공개합니다.",
-          "좋은 지도자 한 명이 법·견제·행정 능력을 대신할 수 있다는 뜻은 아닙니다.",
+          "관리 자신이 운영 몫을 먼저 줄일 가능성을 열고 배분 이유를 공개한다.",
+          "좋은 지도자 한 명이 법·견제·행정 능력을 대신할 수 있다는 뜻은 아니다.",
         ],
         requiredConcepts: ["virtuous-government"],
         sectionId: "picture",
@@ -241521,10 +241521,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Chinese Text Project · Analects, Wei Zheng이 직접 보여 주는 내용과 별도 자료가 필요한 내용을 나누세요.",
+          "Chinese Text Project · Analects, Wei Zheng이 직접 보여 주는 내용과 별도 자료가 필요한 내용을 나눠 보자.",
         answerChecklist: [
-          "위정편 2.1·2.3의 한문 원문과 고전 번역을 함께 제공합니다.",
-          "고대 문장의 정치적 이상과 실제 국가 운영은 별도 사료로 확인합니다.",
+          "위정편 2.1·2.3의 한문 원문과 고전 번역을 함께 제공한다.",
+          "고대 문장의 정치적 이상과 실제 국가 운영은 별도 사료로 확인한다.",
         ],
         requiredConcepts: ["confucian-ren", "confucian-li"],
         sectionId: "source",
@@ -241532,10 +241532,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "이 글의 사례를 전통 전체의 단일한 답으로 일반화하면 안 되는 이유를 두 가지 쓰세요.",
+          "이 글의 사례를 전통 전체의 단일한 답으로 일반화하면 안 되는 이유를 두 가지 써 보자.",
         answerChecklist: [
-          "『순자』의 인간 본성론을 『논어』와 같은 하나의 유가 공식으로 합치지 않습니다.",
-          "이 원문이 모든 시대와 지역의 유가 의례를 같은 방식으로 정당화한다는 뜻이 아닙니다.",
+          "『순자』의 인간 본성론을 『논어』와 같은 하나의 유가 공식으로 합치지 않는다.",
+          "이 원문이 모든 시대와 지역의 유가 의례를 같은 방식으로 정당화한다는 뜻은 아니다.",
         ],
         requiredConcepts: ["confucian-li", "virtuous-government"],
         sectionId: "limits",
@@ -241543,10 +241543,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "인(仁)에서 덕치까지 판단이 바뀌는 경로를 원인과 결과로 그리세요.",
+          "인(仁)에서 덕치까지 판단이 바뀌는 경로를 원인과 결과로 그려 보자.",
         answerChecklist: [
-          "다른 사람의 필요를 자기 판단 안에 넣습니다.",
-          "지도자의 실제 배분과 행실로 기준을 검증합니다.",
+          "다른 사람의 필요를 자기 판단 안에 넣는다.",
+          "지도자의 실제 배분과 행실로 기준을 검증한다.",
         ],
         requiredConcepts: [
           "confucian-ren",
@@ -241558,9 +241558,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "덕치의 경계를 무시할 때 피해나 책임 회피가 생기는 반례를 하나 만드세요.",
+          "덕치의 경계를 무시할 때 피해나 책임 회피가 생기는 반례를 하나 만들어 보자.",
         answerChecklist: [
-          "좋은 지도자 한 명이 법·견제·행정 능력을 대신할 수 있다는 뜻은 아닙니다.",
+          "좋은 지도자 한 명이 법·견제·행정 능력을 대신할 수 있다는 뜻은 아니다.",
           "피해를 받는 사람과 수정 방법",
         ],
         requiredConcepts: ["virtuous-government"],
@@ -241569,10 +241569,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 출처의 증거 종류와 범위가 어떻게 다르며 같은 주장을 서로 대신할 수 없는지 비교하세요.",
+          "두 출처의 증거 종류와 범위가 어떻게 다르며 같은 주장을 서로 대신할 수 없는지 비교해 보자.",
         answerChecklist: [
-          "덕과 예로 이끄는 정치의 규범적 비교를 담은 핵심 고전 사료입니다.",
-          "한정된 물자와 욕망 사이에 배분 기준이 필요한 이유를 말하는 핵심 고전 사료입니다.",
+          "덕과 예로 이끄는 정치의 규범적 비교를 담은 핵심 고전 사료다.",
+          "한정된 물자와 욕망 사이에 배분 기준이 필요한 이유를 말하는 핵심 고전 사료다.",
         ],
         requiredConcepts: ["confucian-ren", "confucian-li"],
         sectionId: "comparison",
@@ -241580,7 +241580,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "글의 설명용 숫자를 실제 역사 통계로 쓰려면 어떤 자료·단위·비교 조건을 더 확인해야 하나요?",
+          "글의 설명용 숫자를 실제 역사 통계로 쓰려면 어떤 자료·단위·비교 조건을 더 확인해야 할까?",
         answerChecklist: [
           "지역·시대·표본을 밝힌 자료",
           "같은 단위와 빠진 행위자 확인",
@@ -241598,30 +241598,30 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Chinese Text Project · Analects, Wei Zheng",
         href: "https://ctext.org/analects/wei-zheng",
         problem:
-          "『논어』의 덕치와 형벌 비교를 실제 곡물 배분 절차에 대입해 읽어야 합니다.",
+          "『논어』의 덕치와 형벌 비교를 실제 곡물 배분 절차에 대입해 읽어야 한다.",
         contribution:
-          "위정편 2.1·2.3의 한문 원문과 고전 번역을 함께 제공합니다.",
+          "위정편 2.1·2.3의 한문 원문과 고전 번역을 함께 제공한다.",
         assumptions:
-          "고대 문장의 정치적 이상과 실제 국가 운영은 별도 사료로 확인합니다.",
+          "고대 문장의 정치적 이상과 실제 국가 운영은 별도 사료로 확인한다.",
         evidenceScope:
-          "덕과 예로 이끄는 정치의 규범적 비교를 담은 핵심 고전 사료입니다.",
+          "덕과 예로 이끄는 정치의 규범적 비교를 담은 핵심 고전 사료다.",
         notClaim:
-          "형벌이 즉시 폐지되거나 역사상 모든 유가 국가가 이 원칙대로 운영됐다는 뜻이 아닙니다.",
+          "형벌이 즉시 폐지되거나 역사상 모든 유가 국가가 이 원칙대로 운영됐다는 뜻은 아니다.",
         sectionId: "source",
       },
       {
         title: "Chinese Text Project · Xunzi, Treatise on Ritual Propriety",
         href: "https://ctext.org/xunzi/li-lun/ens",
         problem:
-          "예를 조화로운 마음의 장식으로만 읽지 않고 욕망과 물자 부족의 충돌과 연결해야 합니다.",
+          "예를 조화로운 마음의 장식으로만 읽지 않고 욕망과 물자 부족의 충돌과 연결해야 한다.",
         contribution:
-          "『순자』 예론의 욕망·분배·다툼·예의 기원에 관한 원문을 제공합니다.",
+          "『순자』 예론의 욕망·분배·다툼·예의 기원에 관한 원문을 제공한다.",
         assumptions:
-          "『순자』의 인간 본성론을 『논어』와 같은 하나의 유가 공식으로 합치지 않습니다.",
+          "『순자』의 인간 본성론을 『논어』와 같은 하나의 유가 공식으로 합치지 않는다.",
         evidenceScope:
-          "한정된 물자와 욕망 사이에 배분 기준이 필요한 이유를 말하는 핵심 고전 사료입니다.",
+          "한정된 물자와 욕망 사이에 배분 기준이 필요한 이유를 말하는 핵심 고전 사료다.",
         notClaim:
-          "이 원문이 모든 시대와 지역의 유가 의례를 같은 방식으로 정당화한다는 뜻이 아닙니다.",
+          "이 원문이 모든 시대와 지역의 유가 의례를 같은 방식으로 정당화한다는 뜻은 아니다.",
         sectionId: "comparison",
       },
     ],
@@ -241629,22 +241629,22 @@ export const ARTICLE_LEARNING: Readonly<
   "philosophical-traditions/daoist-names-noncoercive-action-and-change": {
     entryLevel: true,
     entryNote:
-      "도가를 모른다고 가정하고 물 100단위를 논에 보내는 두 수문 운영 방식에서 시작합니다.",
+      "도가를 모른다고 가정하고 물 100단위를 논에 보내는 두 수문 운영 방식에서 시작한다.",
     coreIdea:
-      "도가의 무위는 손을 놓는 상태가 아니라 이름과 욕망이 만든 과도한 개입을 알아차리고 사물의 변화와 되먹임에 맞춰 강제를 줄이는 행동 원리입니다.",
+      "도가의 무위는 손을 놓는 상태가 아니라 이름과 욕망이 만든 과도한 개입을 알아차리고 사물의 변화와 되먹임에 맞춰 강제를 줄이는 행동 원리다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "daoist-dao",
-        role: "도(道)이 사례의 판단과 행동을 어떻게 나누는지 설명합니다.",
+        role: "도(道)가 사례의 판단과 행동을 어떻게 나누는지 설명해 보자.",
       },
       {
         id: "name-distinction-daoism",
-        role: "이름의 구분이 사례의 판단과 행동을 어떻게 나누는지 설명합니다.",
+        role: "이름의 구분이 사례의 판단과 행동을 어떻게 나누는지 설명해 보자.",
       },
       {
         id: "wuwei-noncoercive-action",
-        role: "무위이 사례의 판단과 행동을 어떻게 나누는지 설명합니다.",
+        role: "무위가 사례의 판단과 행동을 어떻게 나누는지 설명해 보자.",
       },
     ],
     conceptExplanations: [
@@ -241652,47 +241652,47 @@ export const ARTICLE_LEARNING: Readonly<
         id: "daoist-dao",
         sectionId: "names",
         intuition:
-          "흐름 보기 단계에서 이름을 붙이기 전 변화와 관계를 살핍니다.",
+          "흐름 보기 단계에서 이름을 붙이기 전 변화와 관계를 살핀다.",
         workedExample:
-          "수로의 높낮이와 흙의 상태를 따라 물이 실제로 움직이는 길을 먼저 봅니다.",
+          "수로의 높낮이와 흙의 상태를 따라 물이 실제로 움직이는 길을 먼저 본다.",
         boundary:
-          "자연의 현상을 그대로 두기만 하면 언제나 좋은 결과가 난다는 보증이 아닙니다.",
+          "자연의 현상을 그대로 두기만 하면 언제나 좋은 결과가 난다는 보증이 아니다.",
       },
       {
         id: "name-distinction-daoism",
         sectionId: "names",
         intuition:
-          "구분 검사 단계에서 이름이 욕망과 경쟁을 키우는 지점을 찾습니다.",
+          "구분 검사 단계에서 이름이 욕망과 경쟁을 키우는 지점을 찾는다.",
         workedExample:
-          "좋은 밭이라는 이름이 물과 노동을 한곳에 몰아 경쟁을 키울 수 있습니다.",
+          "좋은 밭이라는 이름이 물과 노동을 한곳에 몰아 경쟁을 키울 수 있다.",
         boundary:
-          "언어를 쓰지 말라는 명령이 아니라 이름이 만든 경계와 욕망을 다시 보는 질문입니다.",
+          "언어를 쓰지 말라는 명령이 아니라 이름이 만든 경계와 욕망을 다시 보는 질문이다.",
       },
       {
         id: "wuwei-noncoercive-action",
         sectionId: "names",
         intuition:
-          "작은 개입 단계에서 되먹임에 맞춰 강제를 줄이고 결과를 확인합니다.",
+          "작은 개입 단계에서 되먹임에 맞춰 강제를 줄이고 결과를 확인한다.",
         workedExample:
-          "물 100을 한 번에 밀지 않고 수위 피드백에 따라 나눠 보내 손실을 줄입니다.",
+          "물 100을 한 번에 밀지 않고 수위 피드백에 따라 나눠 보내 손실을 줄인다.",
         boundary:
-          "아무것도 하지 않거나 피해를 방치하고 책임을 피한다는 뜻이 아닙니다.",
+          "아무것도 하지 않거나 피해를 방치하고 책임을 피한다는 뜻이 아니다.",
       },
     ],
     conceptStages: [
       {
         label: "흐름 보기",
-        relation: "이름을 붙이기 전 변화와 관계를 살핍니다.",
+        relation: "이름을 붙이기 전 변화와 관계를 살핀다.",
         concepts: ["daoist-dao"],
       },
       {
         label: "구분 검사",
-        relation: "이름이 욕망과 경쟁을 키우는 지점을 찾습니다.",
+        relation: "이름이 욕망과 경쟁을 키우는 지점을 찾는다.",
         concepts: ["name-distinction-daoism"],
       },
       {
         label: "작은 개입",
-        relation: "되먹임에 맞춰 강제를 줄이고 결과를 확인합니다.",
+        relation: "되먹임에 맞춰 강제를 줄이고 결과를 확인한다.",
         concepts: ["wuwei-noncoercive-action"],
       },
     ],
@@ -241700,7 +241700,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "물 100을 억지로 보내 40을 잃으면 논에 닿는 양과, 적응적으로 보내 85가 닿을 때의 차이는 얼마인가요?",
+          "물 100을 억지로 보내 40을 잃으면 논에 닿는 양과, 적응적으로 보내 85가 닿을 때의 차이는 얼마일까?",
         answerChecklist: ["60과 85", "적응 방식이 25 더 도달"],
         requiredConcepts: ["daoist-dao"],
         sectionId: "case",
@@ -241708,10 +241708,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "도(道)을 글의 생활 사례와 연결해 한 문장 이상으로 설명하세요.",
+          "도(道)를 글의 생활 사례와 연결해 한 문장 이상으로 설명해 보자.",
         answerChecklist: [
-          "수로의 높낮이와 흙의 상태를 따라 물이 실제로 움직이는 길을 먼저 봅니다.",
-          "자연의 현상을 그대로 두기만 하면 언제나 좋은 결과가 난다는 보증이 아닙니다.",
+          "수로의 높낮이와 흙의 상태를 따라 물이 실제로 움직이는 길을 먼저 본다.",
+          "자연의 현상을 그대로 두기만 하면 언제나 좋은 결과가 난다는 보증이 아니다.",
         ],
         requiredConcepts: ["daoist-dao"],
         sectionId: "names",
@@ -241719,20 +241719,20 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "이름의 구분이 첫 번째 개념을 실제 행동으로 옮기거나 분석하는 방식을 설명하세요.",
+          "이름의 구분이 첫 번째 개념을 실제 행동으로 옮기거나 분석하는 방식을 설명해 보자.",
         answerChecklist: [
           "구분 검사",
-          "이름이 욕망과 경쟁을 키우는 지점을 찾습니다.",
+          "이름이 욕망과 경쟁을 키우는 지점을 찾는다.",
         ],
         requiredConcepts: ["daoist-dao", "name-distinction-daoism"],
         sectionId: "mechanism",
       },
       {
         level: "basic",
-        question: "무위을 흔한 오해와 구분하고 사례에서 확인할 행동을 쓰세요.",
+        question: "무위를 흔한 오해와 구분하고 사례에서 확인할 행동을 써 보자.",
         answerChecklist: [
-          "물 100을 한 번에 밀지 않고 수위 피드백에 따라 나눠 보내 손실을 줄입니다.",
-          "아무것도 하지 않거나 피해를 방치하고 책임을 피한다는 뜻이 아닙니다.",
+          "물 100을 한 번에 밀지 않고 수위 피드백에 따라 나눠 보내 손실을 줄인다.",
+          "아무것도 하지 않거나 피해를 방치하고 책임을 피한다는 뜻이 아니다.",
         ],
         requiredConcepts: ["wuwei-noncoercive-action"],
         sectionId: "picture",
@@ -241740,10 +241740,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Chinese Text Project · Dao De Jing이 직접 보여 주는 내용과 별도 자료가 필요한 내용을 나누세요.",
+          "Chinese Text Project · Dao De Jing이 직접 보여 주는 내용과 별도 자료가 필요한 내용을 나눠 보자.",
         answerChecklist: [
-          "『도덕경』 1·2·37장 등을 한문 원문과 고전 번역으로 제공합니다.",
-          "짧고 다의적인 문장의 판본·번역 차이가 있으므로 한 번역어로 뜻을 고정하지 않습니다.",
+          "『도덕경』 1·2·37장 등을 한문 원문과 고전 번역으로 제공한다.",
+          "짧고 다의적인 문장의 판본·번역 차이가 있으므로 한 번역어로 뜻을 고정하지 않는다.",
         ],
         requiredConcepts: ["daoist-dao", "name-distinction-daoism"],
         sectionId: "source",
@@ -241751,10 +241751,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "이 글의 사례를 전통 전체의 단일한 답으로 일반화하면 안 되는 이유를 두 가지 쓰세요.",
+          "이 글의 사례를 전통 전체의 단일한 답으로 일반화하면 안 되는 이유를 두 가지 써 보자.",
         answerChecklist: [
-          "현대 학계의 해석 개관이며 고대 저자의 단일한 의도를 직접 증명하는 사료는 아닙니다.",
-          "무위의 모든 해석이 비강제적 행동이라는 한 번역으로 합의됐다는 뜻이 아닙니다.",
+          "현대 학계의 해석 개관이며 고대 저자의 단일한 의도를 직접 증명하는 사료는 아니다.",
+          "무위의 모든 해석이 비강제적 행동이라는 한 번역으로 합의됐다는 뜻이 아니다.",
         ],
         requiredConcepts: [
           "name-distinction-daoism",
@@ -241765,10 +241765,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "도(道)에서 무위까지 판단이 바뀌는 경로를 원인과 결과로 그리세요.",
+          "도(道)에서 무위까지 판단이 바뀌는 경로를 원인과 결과로 그려 보자.",
         answerChecklist: [
-          "이름을 붙이기 전 변화와 관계를 살핍니다.",
-          "되먹임에 맞춰 강제를 줄이고 결과를 확인합니다.",
+          "이름을 붙이기 전 변화와 관계를 살핀다.",
+          "되먹임에 맞춰 강제를 줄이고 결과를 확인한다.",
         ],
         requiredConcepts: [
           "daoist-dao",
@@ -241780,9 +241780,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "무위의 경계를 무시할 때 피해나 책임 회피가 생기는 반례를 하나 만드세요.",
+          "무위의 경계를 무시할 때 피해나 책임 회피가 생기는 반례를 하나 만들어 보자.",
         answerChecklist: [
-          "아무것도 하지 않거나 피해를 방치하고 책임을 피한다는 뜻이 아닙니다.",
+          "아무것도 하지 않거나 피해를 방치하고 책임을 피한다는 뜻이 아니다.",
           "피해를 받는 사람과 수정 방법",
         ],
         requiredConcepts: ["wuwei-noncoercive-action"],
@@ -241791,10 +241791,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 출처의 증거 종류와 범위가 어떻게 다르며 같은 주장을 서로 대신할 수 없는지 비교하세요.",
+          "두 출처의 증거 종류와 범위가 어떻게 다르며 같은 주장을 서로 대신할 수 없는지 비교해 보자.",
         answerChecklist: [
-          "이름의 한계와 무위의 작동을 확인하는 도가의 핵심 고전 사료입니다.",
-          "노자 문헌과 주요 철학 쟁점의 범위를 정리한 동료 검토 보충 연구입니다.",
+          "이름의 한계와 무위의 작동을 확인하는 도가의 핵심 고전 사료다.",
+          "노자 문헌과 주요 철학 쟁점의 범위를 정리한 동료 검토 보충 연구다.",
         ],
         requiredConcepts: ["daoist-dao", "name-distinction-daoism"],
         sectionId: "comparison",
@@ -241802,7 +241802,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "글의 설명용 숫자를 실제 역사 통계로 쓰려면 어떤 자료·단위·비교 조건을 더 확인해야 하나요?",
+          "글의 설명용 숫자를 실제 역사 통계로 쓰려면 어떤 자료·단위·비교 조건을 더 확인해야 할까?",
         answerChecklist: [
           "지역·시대·표본을 밝힌 자료",
           "같은 단위와 빠진 행위자 확인",
@@ -241820,30 +241820,30 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Chinese Text Project · Dao De Jing",
         href: "https://ctext.org/dao-de-jing/ens",
         problem:
-          "도·이름·무위를 따로 떼어 현대 자기계발 문구로 만들지 않고 장 전체의 관계로 읽어야 합니다.",
+          "도·이름·무위를 따로 떼어 현대 자기계발 문구로 만들지 않고 장 전체의 관계로 읽어야 한다.",
         contribution:
-          "『도덕경』 1·2·37장 등을 한문 원문과 고전 번역으로 제공합니다.",
+          "『도덕경』 1·2·37장 등을 한문 원문과 고전 번역으로 제공한다.",
         assumptions:
-          "짧고 다의적인 문장의 판본·번역 차이가 있으므로 한 번역어로 뜻을 고정하지 않습니다.",
+          "짧고 다의적인 문장의 판본·번역 차이가 있으므로 한 번역어로 뜻을 고정하지 않는다.",
         evidenceScope:
-          "이름의 한계와 무위의 작동을 확인하는 도가의 핵심 고전 사료입니다.",
+          "이름의 한계와 무위의 작동을 확인하는 도가의 핵심 고전 사료다.",
         notClaim:
-          "『도덕경』 한 책이 장자와 모든 후대 도가·도교 전통을 대표한다는 뜻이 아닙니다.",
+          "『도덕경』 한 책이 장자와 모든 후대 도가·도교 전통을 대표한다는 뜻이 아니다.",
         sectionId: "source",
       },
       {
         title: "Stanford Encyclopedia of Philosophy · Laozi",
         href: "https://plato.stanford.edu/entries/laozi/",
         problem:
-          "무위를 단순 무행동이나 현대의 규제 완화 주장으로 오역하지 않아야 합니다.",
+          "무위를 단순 무행동이나 현대의 규제 완화 주장으로 오역하지 않아야 한다.",
         contribution:
-          "노자 문헌의 형성·주석과 도·덕·무위의 여러 현대 해석을 비교합니다.",
+          "노자 문헌의 형성·주석과 도·덕·무위의 여러 현대 해석을 비교한다.",
         assumptions:
-          "현대 학계의 해석 개관이며 고대 저자의 단일한 의도를 직접 증명하는 사료는 아닙니다.",
+          "현대 학계의 해석 개관이며 고대 저자의 단일한 의도를 직접 증명하는 사료는 아니다.",
         evidenceScope:
-          "노자 문헌과 주요 철학 쟁점의 범위를 정리한 동료 검토 보충 연구입니다.",
+          "노자 문헌과 주요 철학 쟁점의 범위를 정리한 동료 검토 보충 연구다.",
         notClaim:
-          "무위의 모든 해석이 비강제적 행동이라는 한 번역으로 합의됐다는 뜻이 아닙니다.",
+          "무위의 모든 해석이 비강제적 행동이라는 한 번역으로 합의됐다는 뜻이 아니다.",
         sectionId: "comparison",
       },
     ],
@@ -241851,22 +241851,22 @@ export const ARTICLE_LEARNING: Readonly<
   "philosophical-traditions/buddhist-aggregates-impermanence-and-not-self": {
     entryLevel: true,
     entryNote:
-      "불교 용어를 모른다고 가정하고 모욕을 들은 뒤 화가 커지는 10초의 경험에서 시작합니다.",
+      "불교 용어를 모른다고 가정하고, 모욕을 들은 뒤 화가 커지는 10초의 경험에서 시작한다.",
     coreIdea:
-      "초기 불교의 다섯 집합·무상·무아는 사람을 없애는 선언이 아니라 변하고 통제되지 않는 경험을 영원한 나로 붙잡는 과정을 검사해 다음 반응의 여지를 찾는 도구입니다.",
+      "초기 불교의 다섯 집합·무상·무아는 사람을 없애는 선언이 아니라, 변하고 통제되지 않는 경험을 영원한 나로 붙잡는 과정을 검사해 다음 반응의 여지를 찾는 도구다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "five-aggregates",
-        role: "다섯 집합이 사례의 판단과 행동을 어떻게 나누는지 설명합니다.",
+        role: "다섯 집합이 사례의 판단과 행동을 어떻게 나누는지 설명한다.",
       },
       {
         id: "impermanence-anicca",
-        role: "무상이 사례의 판단과 행동을 어떻게 나누는지 설명합니다.",
+        role: "무상이 사례의 판단과 행동을 어떻게 나누는지 설명한다.",
       },
       {
         id: "not-self-anatta",
-        role: "무아이 사례의 판단과 행동을 어떻게 나누는지 설명합니다.",
+        role: "무아가 사례의 판단과 행동을 어떻게 나누는지 설명한다.",
       },
     ],
     conceptExplanations: [
@@ -241874,47 +241874,47 @@ export const ARTICLE_LEARNING: Readonly<
         id: "five-aggregates",
         sectionId: "names",
         intuition:
-          "경험 나누기 단계에서 한 사건을 몸·느낌·지각·형성·의식으로 봅니다.",
+          "경험 나누기 단계에서 한 사건을 몸·느낌·지각·형성·의식으로 본다.",
         workedExample:
-          "모욕을 들은 10초를 몸의 열감부터 반격 충동과 의식까지 나눕니다.",
+          "모욕을 들은 10초를 몸의 열감부터 반격 충동과 의식까지 나눈다.",
         boundary:
-          "고정된 다섯 부품이나 현대 심리학의 기능 목록과 정확히 같은 분류가 아닙니다.",
+          "고정된 다섯 부품이나 현대 심리학의 기능 목록과 정확히 같은 분류가 아니다.",
       },
       {
         id: "impermanence-anicca",
         sectionId: "names",
         intuition:
-          "변화 보기 단계에서 각 과정의 강도와 내용이 달라지는지 관찰합니다.",
+          "변화 보기 단계에서 각 과정의 강도와 내용이 달라지는지 관찰한다.",
         workedExample:
-          "얼굴의 열감과 반격 충동의 강도가 10초 안에서도 달라집니다.",
+          "얼굴의 열감과 반격 충동의 강도가 10초 안에서도 달라진다.",
         boundary:
-          "변한다는 이유만으로 경험이 존재하지 않거나 아무 가치가 없다는 뜻은 아닙니다.",
+          "변한다는 이유만으로 경험이 존재하지 않거나 아무 가치가 없다는 뜻은 아니다.",
       },
       {
         id: "not-self-anatta",
         sectionId: "names",
         intuition:
-          "동일시 검사 단계에서 변하고 통제되지 않는 것을 영원한 나로 붙잡는지 묻습니다.",
+          "동일시 검사 단계에서 변하고 통제되지 않는 것을 영원한 나로 붙잡는지 묻는다.",
         workedExample:
-          "느낌에 사라지라고 명령해도 뜻대로 되지 않는 통제의 한계를 봅니다.",
+          "느낌에 사라지라고 명령해도 뜻대로 되지 않는 통제의 한계를 본다.",
         boundary:
-          "행위의 책임·인과·관습적으로 부르는 사람까지 모두 없다는 허무주의와 같지 않습니다.",
+          "행위의 책임·인과·관습적으로 부르는 사람까지 모두 없다는 허무주의와 같지 않다.",
       },
     ],
     conceptStages: [
       {
         label: "경험 나누기",
-        relation: "한 사건을 몸·느낌·지각·형성·의식으로 봅니다.",
+        relation: "한 사건을 몸·느낌·지각·형성·의식으로 본다.",
         concepts: ["five-aggregates"],
       },
       {
         label: "변화 보기",
-        relation: "각 과정의 강도와 내용이 달라지는지 관찰합니다.",
+        relation: "각 과정의 강도와 내용이 달라지는지 관찰한다.",
         concepts: ["impermanence-anicca"],
       },
       {
         label: "동일시 검사",
-        relation: "변하고 통제되지 않는 것을 영원한 나로 붙잡는지 묻습니다.",
+        relation: "변하고 통제되지 않는 것을 영원한 나로 붙잡는지 묻는다.",
         concepts: ["not-self-anatta"],
       },
     ],
@@ -241922,7 +241922,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "몸·느낌·지각·형성에 각각 2초가 지나면 의식과 선택이 두드러지는 구간은 몇 초부터인가요?",
+          "몸·느낌·지각·형성에 각각 2초가 지나면 의식과 선택이 두드러지는 구간은 몇 초부터일까?",
         answerChecklist: ["8초부터", "0~8초 네 구간 뒤 8~10초"],
         requiredConcepts: ["five-aggregates"],
         sectionId: "case",
@@ -241930,10 +241930,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "다섯 집합을 글의 생활 사례와 연결해 한 문장 이상으로 설명하세요.",
+          "다섯 집합을 글의 생활 사례와 연결해 한 문장 이상으로 설명해 보자.",
         answerChecklist: [
-          "모욕을 들은 10초를 몸의 열감부터 반격 충동과 의식까지 나눕니다.",
-          "고정된 다섯 부품이나 현대 심리학의 기능 목록과 정확히 같은 분류가 아닙니다.",
+          "모욕을 들은 10초를 몸의 열감부터 반격 충동과 의식까지 나눈다.",
+          "고정된 다섯 부품이나 현대 심리학의 기능 목록과 정확히 같은 분류가 아니다.",
         ],
         requiredConcepts: ["five-aggregates"],
         sectionId: "names",
@@ -241941,20 +241941,20 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "무상이 첫 번째 개념을 실제 행동으로 옮기거나 분석하는 방식을 설명하세요.",
+          "무상이 첫 번째 개념을 실제 행동으로 옮기거나 분석하는 방식을 설명해 보자.",
         answerChecklist: [
           "변화 보기",
-          "각 과정의 강도와 내용이 달라지는지 관찰합니다.",
+          "각 과정의 강도와 내용이 달라지는지 관찰한다.",
         ],
         requiredConcepts: ["five-aggregates", "impermanence-anicca"],
         sectionId: "mechanism",
       },
       {
         level: "basic",
-        question: "무아을 흔한 오해와 구분하고 사례에서 확인할 행동을 쓰세요.",
+        question: "무아를 흔한 오해와 구분하고 사례에서 확인할 행동을 써 보자.",
         answerChecklist: [
-          "느낌에 사라지라고 명령해도 뜻대로 되지 않는 통제의 한계를 봅니다.",
-          "행위의 책임·인과·관습적으로 부르는 사람까지 모두 없다는 허무주의와 같지 않습니다.",
+          "느낌에 사라지라고 명령해도 뜻대로 되지 않는 통제의 한계를 본다.",
+          "행위의 책임·인과·관습적으로 부르는 사람까지 모두 없다는 허무주의와 같지 않다.",
         ],
         requiredConcepts: ["not-self-anatta"],
         sectionId: "picture",
@@ -241962,10 +241962,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "SuttaCentral · SN 22.59이 직접 보여 주는 내용과 별도 자료가 필요한 내용을 나누세요.",
+          "SuttaCentral · SN 22.59가 직접 보여 주는 내용과 별도 자료가 필요한 내용을 나눠 보자.",
         answerChecklist: [
-          "팔리 경전과 번역을 문단별로 맞춰 다섯 집합의 반복 논증을 제공합니다.",
-          "번역의 not-self와 no-self 선택 및 경전층의 해석 문제를 별도로 고려합니다.",
+          "팔리 경전과 번역을 문단별로 맞춰 다섯 집합의 반복 논증을 제공한다.",
+          "번역의 not-self와 no-self 선택 및 경전층의 해석 문제를 별도로 고려한다.",
         ],
         requiredConcepts: ["five-aggregates", "impermanence-anicca"],
         sectionId: "source",
@@ -241973,10 +241973,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "이 글의 사례를 전통 전체의 단일한 답으로 일반화하면 안 되는 이유를 두 가지 쓰세요.",
+          "이 글의 사례를 전통 전체의 단일한 답으로 일반화하면 안 되는 이유를 두 가지 써 보자.",
         answerChecklist: [
-          "현대 학술 개관이므로 각 전통의 1차 경전과 주석을 대신하지 않습니다.",
-          "모든 불교 전통이 자아의 존재를 동일한 논리와 말로 부정한다는 뜻이 아닙니다.",
+          "현대 학술 개관이므로 각 전통의 1차 경전과 주석을 대신하지 않는다.",
+          "모든 불교 전통이 자아의 존재를 동일한 논리와 말로 부정한다는 뜻이 아니다.",
         ],
         requiredConcepts: ["impermanence-anicca", "not-self-anatta"],
         sectionId: "limits",
@@ -241984,10 +241984,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "다섯 집합에서 무아까지 판단이 바뀌는 경로를 원인과 결과로 그리세요.",
+          "다섯 집합에서 무아까지 판단이 바뀌는 경로를 원인과 결과로 그려 보자.",
         answerChecklist: [
-          "한 사건을 몸·느낌·지각·형성·의식으로 봅니다.",
-          "변하고 통제되지 않는 것을 영원한 나로 붙잡는지 묻습니다.",
+          "한 사건을 몸·느낌·지각·형성·의식으로 본다.",
+          "변하고 통제되지 않는 것을 영원한 나로 붙잡는지 묻는다.",
         ],
         requiredConcepts: [
           "five-aggregates",
@@ -241999,9 +241999,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "무아의 경계를 무시할 때 피해나 책임 회피가 생기는 반례를 하나 만드세요.",
+          "무아의 경계를 무시할 때 피해나 책임 회피가 생기는 반례를 하나 만들어 보자.",
         answerChecklist: [
-          "행위의 책임·인과·관습적으로 부르는 사람까지 모두 없다는 허무주의와 같지 않습니다.",
+          "행위의 책임·인과·관습적으로 부르는 사람까지 모두 없다는 허무주의와 같지 않다.",
           "피해를 받는 사람과 수정 방법",
         ],
         requiredConcepts: ["not-self-anatta"],
@@ -242010,10 +242010,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 출처의 증거 종류와 범위가 어떻게 다르며 같은 주장을 서로 대신할 수 없는지 비교하세요.",
+          "두 출처의 증거 종류와 범위가 어떻게 다르며, 왜 같은 주장을 서로 대신할 수 없는지 비교해 보자.",
         answerChecklist: [
-          "다섯 집합을 자아로 동일시할 수 있는지 묻는 초기 불교의 핵심 경전입니다.",
-          "인도 불교 마음 철학의 주요 논쟁을 검토한 동료 검토 보충 연구입니다.",
+          "다섯 집합을 자아로 동일시할 수 있는지 묻는 초기 불교의 핵심 경전이다.",
+          "인도 불교 마음 철학의 주요 논쟁을 검토한 동료 검토 보충 연구다.",
         ],
         requiredConcepts: ["five-aggregates", "impermanence-anicca"],
         sectionId: "comparison",
@@ -242021,7 +242021,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "글의 설명용 숫자를 실제 역사 통계로 쓰려면 어떤 자료·단위·비교 조건을 더 확인해야 하나요?",
+          "글의 설명용 숫자를 실제 역사 통계로 쓰려면 어떤 자료·단위·비교 조건을 더 확인해야 할까?",
         answerChecklist: [
           "지역·시대·표본을 밝힌 자료",
           "같은 단위와 빠진 행위자 확인",
@@ -242039,15 +242039,15 @@ export const ARTICLE_LEARNING: Readonly<
         title: "SuttaCentral · SN 22.59",
         href: "https://suttacentral.net/SN22.59/en/sujato?reference=main",
         problem:
-          "무아를 허무주의 문장으로 떼지 않고 다섯 집합에 대한 변화·고통·통제 질문의 순서로 읽어야 합니다.",
+          "무아를 허무주의 문장으로 떼지 않고, 다섯 집합에 대한 변화·고통·통제 질문의 순서로 읽어야 한다.",
         contribution:
-          "팔리 경전과 번역을 문단별로 맞춰 다섯 집합의 반복 논증을 제공합니다.",
+          "팔리 경전과 번역을 문단별로 맞춰 다섯 집합의 반복 논증을 제공한다.",
         assumptions:
-          "번역의 not-self와 no-self 선택 및 경전층의 해석 문제를 별도로 고려합니다.",
+          "번역의 not-self와 no-self 선택 및 경전층의 해석 문제를 별도로 고려한다.",
         evidenceScope:
-          "다섯 집합을 자아로 동일시할 수 있는지 묻는 초기 불교의 핵심 경전입니다.",
+          "다섯 집합을 자아로 동일시할 수 있는지 묻는 초기 불교의 핵심 경전이다.",
         notClaim:
-          "이 한 경전이 후대 불교 학파의 자아·공·마음 논쟁을 모두 끝낸다는 뜻이 아닙니다.",
+          "이 한 경전이 후대 불교 학파의 자아·공·마음 논쟁을 모두 끝낸다는 뜻이 아니다.",
         sectionId: "source",
       },
       {
@@ -242055,15 +242055,15 @@ export const ARTICLE_LEARNING: Readonly<
           "Stanford Encyclopedia of Philosophy · Mind in Indian Buddhist Philosophy",
         href: "https://plato.stanford.edu/entries/mind-indian-buddhism/",
         problem:
-          "무아의 수행 목적과 인격 연속성 논쟁을 현대의 자아 없음 문장 하나로 줄이지 않아야 합니다.",
+          "무아의 수행 목적과 인격 연속성 논쟁을 현대의 자아 없음 문장 하나로 줄이지 않아야 한다.",
         contribution:
-          "다섯 집합·무아·의존 발생과 후대 인도 불교 학파의 쟁점을 비교합니다.",
+          "다섯 집합·무아·의존 발생과 후대 인도 불교 학파의 쟁점을 비교한다.",
         assumptions:
-          "현대 학술 개관이므로 각 전통의 1차 경전과 주석을 대신하지 않습니다.",
+          "현대 학술 개관이므로 각 전통의 1차 경전과 주석을 대신하지 않는다.",
         evidenceScope:
-          "인도 불교 마음 철학의 주요 논쟁을 검토한 동료 검토 보충 연구입니다.",
+          "인도 불교 마음 철학의 주요 논쟁을 검토한 동료 검토 보충 연구다.",
         notClaim:
-          "모든 불교 전통이 자아의 존재를 동일한 논리와 말로 부정한다는 뜻이 아닙니다.",
+          "모든 불교 전통이 자아의 존재를 동일한 논리와 말로 부정한다는 뜻이 아니다.",
         sectionId: "comparison",
       },
     ],
@@ -242071,22 +242071,22 @@ export const ARTICLE_LEARNING: Readonly<
   "philosophical-traditions/gita-action-results-and-release": {
     entryLevel: true,
     entryNote:
-      "인도 철학을 모른다고 가정하고 수확 결과를 혼자 통제할 수 없는 농부의 선택에서 시작합니다.",
+      "인도 철학을 모른다고 가정하고, 수확 결과를 혼자 통제할 수 없는 농부의 선택에서 시작한다.",
     coreIdea:
-      "『바가바드 기타』의 카르마 요가는 통제 가능한 행위를 성실히 하되 결과 전체를 자기 보상으로 소유하려는 집착을 줄이는 길이며, 무관심이나 무행동과 다릅니다.",
+      "『바가바드 기타』의 카르마 요가는 통제 가능한 행위를 성실히 하되 결과 전체를 자기 보상으로 소유하려는 집착을 줄이는 길이며, 무관심이나 무행동과는 다르다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "dharma-situated-duty",
-        role: "다르마와 처지의 의무이 사례의 판단과 행동을 어떻게 나누는지 설명합니다.",
+        role: "다르마와 처지의 의무가 이 사례의 판단과 행동을 어떻게 나누는지 설명한다.",
       },
       {
         id: "karma-yoga",
-        role: "카르마 요가이 사례의 판단과 행동을 어떻게 나누는지 설명합니다.",
+        role: "카르마 요가가 이 사례의 판단과 행동을 어떻게 나누는지 설명한다.",
       },
       {
         id: "fruit-attachment",
-        role: "결과 집착이 사례의 판단과 행동을 어떻게 나누는지 설명합니다.",
+        role: "결과 집착이 이 사례의 판단과 행동을 어떻게 나누는지 설명한다.",
       },
     ],
     conceptExplanations: [
@@ -242094,46 +242094,46 @@ export const ARTICLE_LEARNING: Readonly<
         id: "dharma-situated-duty",
         sectionId: "names",
         intuition:
-          "해야 할 일 단계에서 관계와 처지에서 요구되는 행위를 판단합니다.",
-        workedExample: "농부가 밭과 공동 수로를 돌보고 약속한 몫을 지킵니다.",
+          "해야 할 일 단계에서 관계와 처지에서 요구되는 행위를 판단한다.",
+        workedExample: "농부가 밭과 공동 수로를 돌보고 약속한 몫을 지킨다.",
         boundary:
-          "현재 조직의 직무나 태어난 신분에 무조건 복종하라는 말로 고정할 수 없습니다.",
+          "현재 조직의 직무나 태어난 신분에 무조건 복종하라는 말로 고정할 수 없다.",
       },
       {
         id: "karma-yoga",
         sectionId: "names",
         intuition:
-          "여러 결과 조건 단계에서 내 노력과 자연·타인·시장이 함께 결과를 만듭니다.",
+          "여러 결과 조건 단계에서 내 노력이 자연·타인·시장과 함께 결과를 만든다.",
         workedExample:
-          "통제할 수 있는 준비와 현재 행동을 수행하고 외부 조건의 불확실성을 인정합니다.",
+          "통제할 수 있는 준비와 현재 행동을 수행하고 외부 조건의 불확실성을 인정한다.",
         boundary:
-          "결과를 예측·평가하거나 잘못된 행동을 고치지 않아도 된다는 뜻이 아닙니다.",
+          "결과를 예측·평가하거나 잘못된 행동을 고치지 않아도 된다는 뜻이 아니다.",
       },
       {
         id: "fruit-attachment",
         sectionId: "names",
         intuition:
-          "열매를 놓기 단계에서 행위는 계속하되 결과를 자아의 보상으로 독점하지 않습니다.",
+          "열매를 놓기 단계에서 행위는 계속하되 결과를 자아의 보상으로 독점하지 않는다.",
         workedExample:
-          "흉작을 자기 존재의 완전한 실패로 여기거나 수확을 위해 이웃의 물을 빼앗습니다.",
+          "흉작을 자기 존재의 완전한 실패로 여기거나 수확을 위해 이웃의 물을 빼앗는다.",
         boundary:
-          "목표를 세우고 성과를 확인하는 모든 활동을 집착이라고 부르지는 않습니다.",
+          "목표를 세우고 성과를 확인하는 모든 활동을 집착이라고 부르지는 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "해야 할 일",
-        relation: "관계와 처지에서 요구되는 행위를 판단합니다.",
+        relation: "관계와 처지에서 요구되는 행위를 판단한다.",
         concepts: ["dharma-situated-duty"],
       },
       {
         label: "여러 결과 조건",
-        relation: "내 노력과 자연·타인·시장이 함께 결과를 만듭니다.",
+        relation: "내 노력이 자연·타인·시장과 함께 결과를 만든다.",
         concepts: ["karma-yoga"],
       },
       {
         label: "열매를 놓기",
-        relation: "행위는 계속하되 결과를 자아의 보상으로 독점하지 않습니다.",
+        relation: "행위는 계속하되 결과를 자아의 보상으로 독점하지 않는다.",
         concepts: ["fruit-attachment"],
       },
     ],
@@ -242141,7 +242141,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "수확 조건 100에서 밭 준비 35와 현재 행위 25를 더하면 농부가 크게 바꿀 수 있는 몫은 얼마인가요?",
+          "수확 조건 100에서 밭 준비 35와 현재 행위 25를 더하면 농부가 크게 바꿀 수 있는 몫은 얼마일까?",
         answerChecklist: ["60", "35+25"],
         requiredConcepts: ["dharma-situated-duty"],
         sectionId: "case",
@@ -242149,10 +242149,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "다르마와 처지의 의무을 글의 생활 사례와 연결해 한 문장 이상으로 설명하세요.",
+          "다르마와 처지의 의무를 글의 생활 사례와 연결해 한 문장 이상으로 설명해 보자.",
         answerChecklist: [
-          "농부가 밭과 공동 수로를 돌보고 약속한 몫을 지킵니다.",
-          "현재 조직의 직무나 태어난 신분에 무조건 복종하라는 말로 고정할 수 없습니다.",
+          "농부가 밭과 공동 수로를 돌보고 약속한 몫을 지킨다.",
+          "현재 조직의 직무나 태어난 신분에 무조건 복종하라는 말로 고정할 수 없다.",
         ],
         requiredConcepts: ["dharma-situated-duty"],
         sectionId: "names",
@@ -242160,10 +242160,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "카르마 요가이 첫 번째 개념을 실제 행동으로 옮기거나 분석하는 방식을 설명하세요.",
+          "카르마 요가가 첫 번째 개념을 실제 행동으로 옮기거나 분석하는 방식을 설명해 보자.",
         answerChecklist: [
           "여러 결과 조건",
-          "내 노력과 자연·타인·시장이 함께 결과를 만듭니다.",
+          "내 노력이 자연·타인·시장과 함께 결과를 만든다.",
         ],
         requiredConcepts: ["dharma-situated-duty", "karma-yoga"],
         sectionId: "mechanism",
@@ -242171,10 +242171,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "결과 집착을 흔한 오해와 구분하고 사례에서 확인할 행동을 쓰세요.",
+          "결과 집착을 흔한 오해와 구분하고 사례에서 확인할 행동을 적어 보자.",
         answerChecklist: [
-          "흉작을 자기 존재의 완전한 실패로 여기거나 수확을 위해 이웃의 물을 빼앗습니다.",
-          "목표를 세우고 성과를 확인하는 모든 활동을 집착이라고 부르지는 않습니다.",
+          "흉작을 자기 존재의 완전한 실패로 여기거나 수확을 위해 이웃의 물을 빼앗는다.",
+          "목표를 세우고 성과를 확인하는 모든 활동을 집착이라고 부르지는 않는다.",
         ],
         requiredConcepts: ["fruit-attachment"],
         sectionId: "picture",
@@ -242182,10 +242182,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Gita Supersite · Bhagavad Gita 2.47이 직접 보여 주는 내용과 별도 자료가 필요한 내용을 나누세요.",
+          "Gita Supersite · Bhagavad Gita 2.47이 직접 보여 주는 내용과 별도 자료가 필요한 내용을 나눠 보자.",
         answerChecklist: [
-          "행위·열매·동기·무행동에 관한 네 부분과 여러 번역·주석을 제공합니다.",
-          "번역과 주석 전통에 따라 권한·열매·동기의 설명이 달라짐을 전제로 합니다.",
+          "행위·열매·동기·무행동에 관한 네 부분과 여러 번역·주석을 제공한다.",
+          "번역과 주석 전통에 따라 권한·열매·동기의 설명이 달라짐을 전제로 한다.",
         ],
         requiredConcepts: ["dharma-situated-duty", "karma-yoga"],
         sectionId: "source",
@@ -242193,10 +242193,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "이 글의 사례를 전통 전체의 단일한 답으로 일반화하면 안 되는 이유를 두 가지 쓰세요.",
+          "이 글의 사례를 전통 전체의 단일한 답으로 일반화하면 안 되는 이유를 두 가지 적어 보자.",
         answerChecklist: [
-          "전쟁 서사와 계층적 의무의 역사적 맥락을 현대 직업윤리에 그대로 옮기지 않습니다.",
-          "모든 힌두 전통이 지식·헌신·행위와 해탈의 관계를 똑같이 설명한다는 뜻이 아닙니다.",
+          "전쟁 서사와 계층적 의무의 역사적 맥락을 현대 직업윤리에 그대로 옮기지 않는다.",
+          "모든 힌두 전통이 지식·헌신·행위와 해탈의 관계를 똑같이 설명한다는 뜻이 아니다.",
         ],
         requiredConcepts: ["karma-yoga", "fruit-attachment"],
         sectionId: "limits",
@@ -242204,10 +242204,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "다르마와 처지의 의무에서 결과 집착까지 판단이 바뀌는 경로를 원인과 결과로 그리세요.",
+          "다르마와 처지의 의무에서 결과 집착까지 판단이 바뀌는 경로를 원인과 결과로 그려 보자.",
         answerChecklist: [
-          "관계와 처지에서 요구되는 행위를 판단합니다.",
-          "행위는 계속하되 결과를 자아의 보상으로 독점하지 않습니다.",
+          "관계와 처지에서 요구되는 행위를 판단한다.",
+          "행위는 계속하되 결과를 자아의 보상으로 독점하지 않는다.",
         ],
         requiredConcepts: [
           "dharma-situated-duty",
@@ -242219,9 +242219,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "결과 집착의 경계를 무시할 때 피해나 책임 회피가 생기는 반례를 하나 만드세요.",
+          "결과 집착의 경계를 무시할 때 피해나 책임 회피가 생기는 반례를 하나 만들어 보자.",
         answerChecklist: [
-          "목표를 세우고 성과를 확인하는 모든 활동을 집착이라고 부르지는 않습니다.",
+          "목표를 세우고 성과를 확인하는 모든 활동을 집착이라고 부르지는 않는다.",
           "피해를 받는 사람과 수정 방법",
         ],
         requiredConcepts: ["fruit-attachment"],
@@ -242230,10 +242230,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 출처의 증거 종류와 범위가 어떻게 다르며 같은 주장을 서로 대신할 수 없는지 비교하세요.",
+          "두 출처의 증거 종류와 범위는 어떻게 다르며, 왜 같은 주장을 서로 대신할 수 없는지 비교해 보자.",
         answerChecklist: [
-          "『기타』 2.47의 산스크리트 원문과 전통별 주석을 비교할 수 있는 핵심 문헌 자료입니다.",
-          "『기타』 3.19의 행위 요가 논증을 확인하는 비교용 핵심 문헌 자료입니다.",
+          "『기타』 2.47의 산스크리트 원문과 전통별 주석을 비교할 수 있는 핵심 문헌 자료다.",
+          "『기타』 3.19의 행위 요가 논증을 확인하는 비교용 핵심 문헌 자료다.",
         ],
         requiredConcepts: ["dharma-situated-duty", "karma-yoga"],
         sectionId: "comparison",
@@ -242241,7 +242241,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "글의 설명용 숫자를 실제 역사 통계로 쓰려면 어떤 자료·단위·비교 조건을 더 확인해야 하나요?",
+          "글의 설명용 숫자를 실제 역사 통계로 쓰려면 어떤 자료·단위·비교 조건을 더 확인해야 할까?",
         answerChecklist: [
           "지역·시대·표본을 밝힌 자료",
           "같은 단위와 빠진 행위자 확인",
@@ -242259,30 +242259,30 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Gita Supersite · Bhagavad Gita 2.47",
         href: "https://www.gitasupersite.in/read/srimad/2/47",
         problem:
-          "널리 인용되는 구절을 결과를 신경 쓰지 말라는 생산성 표어로 만들지 않아야 합니다.",
+          "널리 인용되는 구절을 결과를 신경 쓰지 말라는 생산성 표어로 만들지 않아야 한다.",
         contribution:
-          "행위·열매·동기·무행동에 관한 네 부분과 여러 번역·주석을 제공합니다.",
+          "행위·열매·동기·무행동에 관한 네 부분과 여러 번역·주석을 제공한다.",
         assumptions:
-          "번역과 주석 전통에 따라 권한·열매·동기의 설명이 달라짐을 전제로 합니다.",
+          "번역과 주석 전통에 따라 권한·열매·동기의 설명이 달라짐을 전제로 한다.",
         evidenceScope:
-          "『기타』 2.47의 산스크리트 원문과 전통별 주석을 비교할 수 있는 핵심 문헌 자료입니다.",
+          "『기타』 2.47의 산스크리트 원문과 전통별 주석을 비교할 수 있는 핵심 문헌 자료다.",
         notClaim:
-          "결과를 검토하지 않거나 행위가 낳은 피해에 책임지지 않아도 된다는 뜻이 아닙니다.",
+          "결과를 검토하지 않거나 행위가 낳은 피해에 책임지지 않아도 된다는 뜻이 아니다.",
         sectionId: "source",
       },
       {
         title: "Gita Supersite · Bhagavad Gita 3.19",
         href: "https://www.gitasupersite.in/read/srimad/3/19",
         problem:
-          "집착을 줄이는 일이 무행동이 아니라 반복되는 행위의 수행이라는 점을 함께 확인해야 합니다.",
+          "집착을 줄이는 일이 무행동이 아니라 반복되는 행위의 수행이라는 점을 함께 확인해야 한다.",
         contribution:
-          "해야 할 행위를 집착 없이 수행하라는 3장의 원문과 여러 주석을 제공합니다.",
+          "해야 할 행위를 집착 없이 수행하라는 3장의 원문과 여러 주석을 제공한다.",
         assumptions:
-          "전쟁 서사와 계층적 의무의 역사적 맥락을 현대 직업윤리에 그대로 옮기지 않습니다.",
+          "전쟁 서사와 계층적 의무의 역사적 맥락을 현대 직업윤리에 그대로 옮기지 않는다.",
         evidenceScope:
-          "『기타』 3.19의 행위 요가 논증을 확인하는 비교용 핵심 문헌 자료입니다.",
+          "『기타』 3.19의 행위 요가 논증을 확인하는 비교용 핵심 문헌 자료다.",
         notClaim:
-          "모든 힌두 전통이 지식·헌신·행위와 해탈의 관계를 똑같이 설명한다는 뜻이 아닙니다.",
+          "모든 힌두 전통이 지식·헌신·행위와 해탈의 관계를 똑같이 설명한다는 뜻이 아니다.",
         sectionId: "comparison",
       },
     ],
@@ -242290,22 +242290,22 @@ export const ARTICLE_LEARNING: Readonly<
   "philosophical-traditions/islamic-causation-reason-and-revelation": {
     entryLevel: true,
     entryNote:
-      "이슬람 철학을 모른다고 가정하고 불이 솜을 태운 열 번의 관찰과 열한 번째 예측에서 시작합니다.",
+      "이슬람 철학을 모른다고 가정하고 불이 솜을 태운 열 번의 관찰과 열한 번째 예측에서 시작한다.",
     coreIdea:
-      "고전기 아랍어권의 인과 논쟁은 관찰된 규칙, 자연물의 인과력, 필연적 연결과 신의 행위를 구분하며 팔사파와 칼람 내부에서도 서로 다른 답을 만들었습니다.",
+      "고전기 아랍어권의 인과 논쟁은 관찰된 규칙, 자연물의 인과력, 필연적 연결, 신의 행위를 나눠 물었고 팔사파와 칼람 안에서도 서로 다른 답이 나왔다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "falsafa-natural-causation",
-        role: "팔사파의 자연 인과이 사례의 판단과 행동을 어떻게 나누는지 설명합니다.",
+        role: "팔사파의 자연 인과가 이 사례의 판단과 행동을 어떻게 나누는지 설명한다.",
       },
       {
         id: "kalam-divine-agency",
-        role: "칼람의 신적 행위이 사례의 판단과 행동을 어떻게 나누는지 설명합니다.",
+        role: "칼람의 신적 행위가 이 사례의 판단과 행동을 어떻게 나누는지 설명한다.",
       },
       {
         id: "necessary-connection-debate",
-        role: "필연적 연결 논쟁이 사례의 판단과 행동을 어떻게 나누는지 설명합니다.",
+        role: "필연적 연결 논쟁이 이 사례의 판단과 행동을 어떻게 나누는지 설명한다.",
       },
     ],
     conceptExplanations: [
@@ -242313,47 +242313,47 @@ export const ARTICLE_LEARNING: Readonly<
         id: "falsafa-natural-causation",
         sectionId: "names",
         intuition:
-          "관찰된 규칙 단계에서 불과 솜의 결합과 연소를 반복해 기록합니다.",
+          "관찰된 규칙 단계에서 불과 솜의 결합과 연소를 반복해 기록한다.",
         workedExample:
-          "불의 열과 솜의 가연성을 연소의 가까운 원인으로 설명합니다.",
+          "불의 열과 솜의 가연성을 연소의 가까운 원인으로 설명한다.",
         boundary:
-          "계시를 모두 부정한 세속 과학자 집단이나 하나의 고정 학파를 뜻하지 않습니다.",
+          "계시를 모두 부정한 세속 과학자 집단이나 하나의 고정 학파를 뜻하지 않는다.",
       },
       {
         id: "kalam-divine-agency",
         sectionId: "names",
         intuition:
-          "자연 원인 단계에서 열·가연성·산소를 가까운 설명에 넣습니다.",
+          "자연 원인 단계에서 열·가연성·산소를 가까운 설명에 넣는다.",
         workedExample:
-          "신이 불과 솜의 접촉과 연소 두 사건을 함께 창조한다는 모형을 검토합니다.",
+          "신이 불과 솜의 접촉과 연소 두 사건을 함께 창조한다는 모형을 검토한다.",
         boundary:
-          "아슈아리·무타질라를 비롯한 여러 칼람 입장을 하나의 우인론으로 묶을 수 없습니다.",
+          "아슈아리·무타질라를 비롯한 여러 칼람 입장을 하나의 우인론으로 묶을 수 없다.",
       },
       {
         id: "necessary-connection-debate",
         sectionId: "names",
         intuition:
-          "필연성과 행위자 단계에서 자연의 힘과 신의 행위를 어떻게 나눌지 묻습니다.",
+          "필연성과 행위자 단계에서 자연의 힘과 신의 행위를 어떻게 나눌지 묻는다.",
         workedExample:
-          "열 번의 연소가 열한 번째의 논리적 필연까지 보여 주는지 구분합니다.",
+          "열 번의 연소가 열한 번째의 논리적 필연까지 보여 주는지 구분한다.",
         boundary:
-          "관찰된 규칙이나 일상적 인과 표현을 모두 부정하는 질문과 같지 않습니다.",
+          "관찰된 규칙이나 일상적 인과 표현을 모두 부정하는 질문과는 같지 않다.",
       },
     ],
     conceptStages: [
       {
         label: "관찰된 규칙",
-        relation: "불과 솜의 결합과 연소를 반복해 기록합니다.",
+        relation: "불과 솜의 결합과 연소를 반복해 기록한다.",
         concepts: ["falsafa-natural-causation"],
       },
       {
         label: "자연 원인",
-        relation: "열·가연성·산소를 가까운 설명에 넣습니다.",
+        relation: "열·가연성·산소를 가까운 설명에 넣는다.",
         concepts: ["kalam-divine-agency"],
       },
       {
         label: "필연성과 행위자",
-        relation: "자연의 힘과 신의 행위를 어떻게 나눌지 묻습니다.",
+        relation: "자연의 힘과 신의 행위를 어떻게 나눌지 묻는다.",
         concepts: ["necessary-connection-debate"],
       },
     ],
@@ -242361,7 +242361,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "불과 솜의 실험 10회가 모두 연소했을 때 기록된 성공과 실패는 각각 몇 회인가요?",
+          "불과 솜의 실험 10회가 모두 연소했을 때 기록된 성공과 실패는 각각 몇 회인가?",
         answerChecklist: ["성공 10회", "실패 0회"],
         requiredConcepts: ["falsafa-natural-causation"],
         sectionId: "case",
@@ -242369,10 +242369,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "팔사파의 자연 인과을 글의 생활 사례와 연결해 한 문장 이상으로 설명하세요.",
+          "팔사파의 자연 인과를 글의 생활 사례와 연결해 한 문장 이상으로 설명해 보자.",
         answerChecklist: [
-          "불의 열과 솜의 가연성을 연소의 가까운 원인으로 설명합니다.",
-          "계시를 모두 부정한 세속 과학자 집단이나 하나의 고정 학파를 뜻하지 않습니다.",
+          "불의 열과 솜의 가연성을 연소의 가까운 원인으로 설명한다.",
+          "계시를 모두 부정한 세속 과학자 집단이나 하나의 고정 학파를 뜻하지 않는다.",
         ],
         requiredConcepts: ["falsafa-natural-causation"],
         sectionId: "names",
@@ -242380,10 +242380,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "칼람의 신적 행위이 첫 번째 개념을 실제 행동으로 옮기거나 분석하는 방식을 설명하세요.",
+          "칼람의 신적 행위가 첫 번째 개념을 실제 행동으로 옮기거나 분석하는 방식을 설명해 보자.",
         answerChecklist: [
           "자연 원인",
-          "열·가연성·산소를 가까운 설명에 넣습니다.",
+          "열·가연성·산소를 가까운 설명에 넣는다.",
         ],
         requiredConcepts: ["falsafa-natural-causation", "kalam-divine-agency"],
         sectionId: "mechanism",
@@ -242391,10 +242391,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "필연적 연결 논쟁을 흔한 오해와 구분하고 사례에서 확인할 행동을 쓰세요.",
+          "필연적 연결 논쟁을 흔한 오해와 구분하고 사례에서 확인할 행동을 써 보자.",
         answerChecklist: [
-          "열 번의 연소가 열한 번째의 논리적 필연까지 보여 주는지 구분합니다.",
-          "관찰된 규칙이나 일상적 인과 표현을 모두 부정하는 질문과 같지 않습니다.",
+          "열 번의 연소가 열한 번째의 논리적 필연까지 보여 주는지 구분한다.",
+          "관찰된 규칙이나 일상적 인과 표현을 모두 부정하는 질문과는 같지 않다.",
         ],
         requiredConcepts: ["necessary-connection-debate"],
         sectionId: "picture",
@@ -242402,10 +242402,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Library of Congress · The Incoherence of the Philosophers이 직접 보여 주는 내용과 별도 자료가 필요한 내용을 나누세요.",
+          "Library of Congress · The Incoherence of the Philosophers가 직접 보여 주는 내용과 별도 자료가 필요한 내용을 나눠 보자.",
         answerChecklist: [
-          "『철학자들의 모순』 1884~85년 이집트 아랍어 인쇄본(92쪽)의 이미지와 서지 정보를 제공합니다.",
-          "한 인쇄본의 존재는 필사본 전승, 특정 번역과 현대 해석의 정확성을 자동으로 보장하지 않습니다.",
+          "『철학자들의 모순』 1884~85년 이집트 아랍어 인쇄본(92쪽)의 이미지와 서지 정보를 제공한다.",
+          "한 인쇄본이 있다고 해서 필사본 전승, 특정 번역, 현대 해석의 정확성까지 저절로 보장되지는 않는다.",
         ],
         requiredConcepts: ["falsafa-natural-causation", "kalam-divine-agency"],
         sectionId: "source",
@@ -242413,10 +242413,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "이 글의 사례를 전통 전체의 단일한 답으로 일반화하면 안 되는 이유를 두 가지 쓰세요.",
+          "이 글의 사례를 전통 전체의 단일한 답으로 일반화하면 안 되는 이유를 두 가지 써 보자.",
         answerChecklist: [
-          "현대 학술 개관이며 각 사상가 저작의 직접 독해를 대신하지 않습니다.",
-          "알가잘리 이후 이슬람권 자연 연구가 한 번에 쇠퇴했다는 역사 명제를 지지하지 않습니다.",
+          "현대 학술 개관이며 각 사상가 저작의 직접 독해를 대신하지 않는다.",
+          "알가잘리 이후 이슬람권 자연 연구가 한 번에 쇠퇴했다는 역사 명제를 지지하지 않는다.",
         ],
         requiredConcepts: [
           "kalam-divine-agency",
@@ -242427,10 +242427,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "팔사파의 자연 인과에서 필연적 연결 논쟁까지 판단이 바뀌는 경로를 원인과 결과로 그리세요.",
+          "팔사파의 자연 인과에서 필연적 연결 논쟁까지 판단이 바뀌는 경로를 원인과 결과로 그려 보자.",
         answerChecklist: [
-          "불과 솜의 결합과 연소를 반복해 기록합니다.",
-          "자연의 힘과 신의 행위를 어떻게 나눌지 묻습니다.",
+          "불과 솜의 결합과 연소를 반복해 기록한다.",
+          "자연의 힘과 신의 행위를 어떻게 나눌지 묻는다.",
         ],
         requiredConcepts: [
           "falsafa-natural-causation",
@@ -242442,9 +242442,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "필연적 연결 논쟁의 경계를 무시할 때 피해나 책임 회피가 생기는 반례를 하나 만드세요.",
+          "필연적 연결 논쟁의 경계를 무시할 때 피해나 책임 회피가 생기는 반례를 하나 만들어 보자.",
         answerChecklist: [
-          "관찰된 규칙이나 일상적 인과 표현을 모두 부정하는 질문과 같지 않습니다.",
+          "관찰된 규칙이나 일상적 인과 표현을 모두 부정하는 질문과는 같지 않다.",
           "피해를 받는 사람과 수정 방법",
         ],
         requiredConcepts: ["necessary-connection-debate"],
@@ -242453,10 +242453,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 출처의 증거 종류와 범위가 어떻게 다르며 같은 주장을 서로 대신할 수 없는지 비교하세요.",
+          "두 출처의 증거 종류와 범위가 어떻게 다르며 왜 같은 주장을 서로 대신할 수 없는지 비교해 보자.",
         answerChecklist: [
-          "알가잘리 저작의 문헌 정체성과 전승을 확인하는 핵심 1차 사료입니다.",
-          "9~12세기 아랍어권 인과·행위자성 논쟁의 범위를 정리한 동료 검토 연구입니다.",
+          "알가잘리 저작의 문헌 정체성과 전승을 확인하는 핵심 1차 사료다.",
+          "9~12세기 아랍어권 인과·행위자성 논쟁의 범위를 정리한 동료 검토 연구다.",
         ],
         requiredConcepts: ["falsafa-natural-causation", "kalam-divine-agency"],
         sectionId: "comparison",
@@ -242464,7 +242464,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "글의 설명용 숫자를 실제 역사 통계로 쓰려면 어떤 자료·단위·비교 조건을 더 확인해야 하나요?",
+          "글의 설명용 숫자를 실제 역사 통계로 쓰려면 어떤 자료·단위·비교 조건을 더 확인해야 할까?",
         answerChecklist: [
           "지역·시대·표본을 밝힌 자료",
           "같은 단위와 빠진 행위자 확인",
@@ -242482,15 +242482,15 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Library of Congress · The Incoherence of the Philosophers",
         href: "https://www.loc.gov/item/2021666178/",
         problem:
-          "알가잘리의 인과 논증을 후대의 반과학 이야기와 분리해 저작과 판본의 위치부터 확인해야 합니다.",
+          "알가잘리의 인과 논증은 후대의 반과학 이야기와 떼어 놓고, 저작과 판본의 위치부터 확인해야 한다.",
         contribution:
-          "『철학자들의 모순』 1884~85년 이집트 아랍어 인쇄본(92쪽, Bibliotheca Alexandrina 소장, World Digital Library 디지털화)의 이미지와 서지 정보를 제공합니다.",
+          "『철학자들의 모순』 1884~85년 이집트 아랍어 인쇄본(92쪽, Bibliotheca Alexandrina 소장, World Digital Library 디지털화)의 이미지와 서지 정보를 제공한다.",
         assumptions:
-          "한 인쇄본의 존재는 필사본 전승, 특정 번역과 현대 해석의 정확성을 자동으로 보장하지 않습니다.",
+          "한 인쇄본이 있다고 해서 필사본 전승, 특정 번역, 현대 해석의 정확성까지 저절로 보장되지는 않는다.",
         evidenceScope:
-          "저작이 20개 논의로 짜인 판본 구성을 확인하는 참고 판본이며, 필사본이나 비판 교정본은 아닙니다.",
+          "저작이 20개 논의로 짜인 판본 구성을 확인하는 참고 판본이며, 필사본이나 비판 교정본은 아니다.",
         notClaim:
-          "이 인쇄본 하나로 당시 독자·교육·자연 탐구의 실제 반응을 모두 알 수 있다는 뜻이 아닙니다.",
+          "이 인쇄본 하나로 당시 독자·교육·자연 탐구의 실제 반응을 모두 알 수 있다는 뜻은 아니다.",
         sectionId: "source",
       },
       {
@@ -242498,15 +242498,15 @@ export const ARTICLE_LEARNING: Readonly<
           "Stanford Encyclopedia of Philosophy · Causation in Arabic and Islamic Thought",
         href: "https://plato.stanford.edu/entries/arabic-islamic-causation/",
         problem:
-          "팔사파와 칼람의 여러 입장을 종교 대 과학의 두 진영으로 만들지 않아야 합니다.",
+          "팔사파와 칼람의 여러 입장을 종교 대 과학의 두 진영으로 만들지 않아야 한다.",
         contribution:
-          "칼람 내부 논쟁과 이븐 시나·알가잘리·이븐 루시드의 인과론을 1차 문헌에 따라 비교합니다.",
+          "칼람 내부 논쟁과 이븐 시나·알가잘리·이븐 루시드의 인과론을 1차 문헌에 따라 비교한다.",
         assumptions:
-          "현대 학술 개관이며 각 사상가 저작의 직접 독해를 대신하지 않습니다.",
+          "현대 학술 개관이며 각 사상가 저작의 직접 독해를 대신하지 않는다.",
         evidenceScope:
-          "9~12세기 아랍어권 인과·행위자성 논쟁의 범위를 정리한 동료 검토 연구입니다.",
+          "9~12세기 아랍어권 인과·행위자성 논쟁의 범위를 정리한 동료 검토 연구다.",
         notClaim:
-          "알가잘리 이후 이슬람권 자연 연구가 한 번에 쇠퇴했다는 역사 명제를 지지하지 않습니다.",
+          "알가잘리 이후 이슬람권 자연 연구가 한 번에 쇠퇴했다는 역사 명제를 지지하지 않는다.",
         sectionId: "comparison",
       },
     ],
@@ -242514,22 +242514,22 @@ export const ARTICLE_LEARNING: Readonly<
   "philosophical-traditions/akan-personhood-community-and-agency": {
     entryLevel: true,
     entryNote:
-      "아칸 철학을 모른다고 가정하고 열 가구가 다리 복구 100시간을 나누는 사례에서 시작합니다.",
+      "아칸 철학을 모른다고 가정하고, 열 가구가 다리 복구 100시간을 나누는 사례에서 시작한다.",
     coreIdea:
-      "아칸 인격론의 현대적 논쟁은 인간으로서의 기본 지위와 공동체 속에서 기르는 도덕적 인격을 구분하면서, 관계가 행위자를 만들고 개인이 관계를 비판하는 두 방향을 함께 봅니다.",
+      "아칸 인격론의 현대적 논쟁은 인간으로서의 기본 지위와 공동체 속에서 기르는 도덕적 인격을 구분하면서, 관계가 행위자를 만드는 방향과 개인이 관계를 비판하는 방향을 함께 본다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "akan-biological-person",
-        role: "아칸 인격론의 인간 지위이 사례의 판단과 행동을 어떻게 나누는지 설명합니다.",
+        role: "아칸 인격론의 인간 지위가 이 사례의 판단과 행동을 어떻게 나누는지 설명한다.",
       },
       {
         id: "achieved-moral-personhood",
-        role: "성취하는 도덕적 인격이 사례의 판단과 행동을 어떻게 나누는지 설명합니다.",
+        role: "성취하는 도덕적 인격이 사례의 판단과 행동을 어떻게 나누는지 설명한다.",
       },
       {
         id: "relational-agency",
-        role: "관계적 행위자성이 사례의 판단과 행동을 어떻게 나누는지 설명합니다.",
+        role: "관계적 행위자성이 사례의 판단과 행동을 어떻게 나누는지 설명한다.",
       },
     ],
     conceptExplanations: [
@@ -242537,47 +242537,47 @@ export const ARTICLE_LEARNING: Readonly<
         id: "akan-biological-person",
         sectionId: "names",
         intuition:
-          "기본 지위 단계에서 모든 인간에게 필요한 대우와 권리를 먼저 둡니다.",
+          "기본 지위 단계에서는 모든 인간에게 필요한 대우와 권리를 먼저 둔다.",
         workedExample:
-          "다리 수리에 참여하지 못해도 의료·식량과 말할 권리를 잃지 않습니다.",
+          "다리 수리에 참여하지 못해도 의료·식량과 말할 권리를 잃지 않는다.",
         boundary:
-          "도덕적 성품과 공동 기여가 이미 충분하다는 평가와 같지 않습니다.",
+          "도덕적 성품과 공동 기여가 이미 충분하다는 평가와 같지 않다.",
       },
       {
         id: "achieved-moral-personhood",
         sectionId: "names",
         intuition:
-          "도덕적 성장 단계에서 반복된 책임·돌봄·기여로 성품을 기릅니다.",
+          "도덕적 성장 단계에서는 거듭된 책임·돌봄·기여로 성품을 기른다.",
         workedExample:
-          "자기 몫을 다하고 취약한 이웃의 사정을 꾸준히 돌보는 성품을 평가합니다.",
+          "자기 몫을 다하고 취약한 이웃의 사정을 꾸준히 돌보는 성품을 평가한다.",
         boundary:
-          "인격이 부족하다는 평가가 인간 지위나 법적 권리를 없애는 판정은 아닙니다.",
+          "인격이 부족하다는 평가가 인간 지위나 법적 권리를 없애는 판정은 아니다.",
       },
       {
         id: "relational-agency",
         sectionId: "names",
         intuition:
-          "관계의 비판 단계에서 공동체에서 얻은 능력으로 부당한 규칙을 고칩니다.",
+          "관계의 비판 단계에서는 공동체에서 얻은 능력으로 부당한 규칙을 고친다.",
         workedExample:
-          "공동체에서 안전 지식을 배운 주민이 부당한 다리 공사를 비판합니다.",
+          "공동체에서 안전 지식을 배운 주민이 부당한 다리 공사를 비판한다.",
         boundary:
-          "개인의 선택이 공동체에 완전히 흡수되거나 혼자서 만들어진다는 두 극단과 다릅니다.",
+          "개인의 선택이 공동체에 완전히 흡수된다는 극단과도, 혼자서 만들어진다는 극단과도 다르다.",
       },
     ],
     conceptStages: [
       {
         label: "기본 지위",
-        relation: "모든 인간에게 필요한 대우와 권리를 먼저 둡니다.",
+        relation: "모든 인간에게 필요한 대우와 권리를 먼저 둔다.",
         concepts: ["akan-biological-person"],
       },
       {
         label: "도덕적 성장",
-        relation: "반복된 책임·돌봄·기여로 성품을 기릅니다.",
+        relation: "거듭된 책임·돌봄·기여로 성품을 기른다.",
         concepts: ["achieved-moral-personhood"],
       },
       {
         label: "관계의 비판",
-        relation: "공동체에서 얻은 능력으로 부당한 규칙을 고칩니다.",
+        relation: "공동체에서 얻은 능력으로 부당한 규칙을 고친다.",
         concepts: ["relational-agency"],
       },
     ],
@@ -242585,7 +242585,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "다리 복구 100시간에서 직접 수리 70과 식사·돌봄 20을 빼면 기록·안전 확인은 몇 시간인가요?",
+          "다리 복구 100시간에서 직접 수리 70과 식사·돌봄 20을 빼면 기록·안전 확인은 몇 시간일까?",
         answerChecklist: ["10시간", "100−70−20"],
         requiredConcepts: ["akan-biological-person"],
         sectionId: "case",
@@ -242593,10 +242593,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "아칸 인격론의 인간 지위을 글의 생활 사례와 연결해 한 문장 이상으로 설명하세요.",
+          "아칸 인격론의 인간 지위를 글의 생활 사례와 연결해 한 문장 이상으로 설명해 보자.",
         answerChecklist: [
-          "다리 수리에 참여하지 못해도 의료·식량과 말할 권리를 잃지 않습니다.",
-          "도덕적 성품과 공동 기여가 이미 충분하다는 평가와 같지 않습니다.",
+          "다리 수리에 참여하지 못해도 의료·식량과 말할 권리를 잃지 않는다.",
+          "도덕적 성품과 공동 기여가 이미 충분하다는 평가와 같지 않다.",
         ],
         requiredConcepts: ["akan-biological-person"],
         sectionId: "names",
@@ -242604,10 +242604,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "성취하는 도덕적 인격이 첫 번째 개념을 실제 행동으로 옮기거나 분석하는 방식을 설명하세요.",
+          "성취하는 도덕적 인격이 첫 번째 개념을 실제 행동으로 옮기거나 분석하는 방식을 설명해 보자.",
         answerChecklist: [
           "도덕적 성장",
-          "반복된 책임·돌봄·기여로 성품을 기릅니다.",
+          "거듭된 책임·돌봄·기여로 성품을 기른다.",
         ],
         requiredConcepts: [
           "akan-biological-person",
@@ -242618,10 +242618,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "관계적 행위자성을 흔한 오해와 구분하고 사례에서 확인할 행동을 쓰세요.",
+          "관계적 행위자성을 흔한 오해와 구분하고, 사례에서 확인할 행동을 써 보자.",
         answerChecklist: [
-          "공동체에서 안전 지식을 배운 주민이 부당한 다리 공사를 비판합니다.",
-          "개인의 선택이 공동체에 완전히 흡수되거나 혼자서 만들어진다는 두 극단과 다릅니다.",
+          "공동체에서 안전 지식을 배운 주민이 부당한 다리 공사를 비판한다.",
+          "개인의 선택이 공동체에 완전히 흡수된다는 극단과도, 혼자서 만들어진다는 극단과도 다르다.",
         ],
         requiredConcepts: ["relational-agency"],
         sectionId: "picture",
@@ -242629,10 +242629,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Stanford Encyclopedia of Philosophy · Akan Philosophy of the Person이 직접 보여 주는 내용과 별도 자료가 필요한 내용을 나누세요.",
+          "Stanford Encyclopedia of Philosophy · Akan Philosophy of the Person이 직접 보여 주는 내용과 별도 자료가 필요한 내용을 나눠 보자.",
         answerChecklist: [
-          "언어·민족지·현대 아프리카 철학을 바탕으로 사람 개념의 형이상학과 규범 논쟁을 검토합니다.",
-          "구전 표현과 현대 연구자의 논증을 문자로 고정된 단일 교리처럼 다루지 않습니다.",
+          "언어·민족지·현대 아프리카 철학을 바탕으로 사람 개념의 형이상학과 규범 논쟁을 검토한다.",
+          "구전 표현과 현대 연구자의 논증을 문자로 고정된 단일 교리처럼 다루지 않는다.",
         ],
         requiredConcepts: [
           "akan-biological-person",
@@ -242643,10 +242643,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "이 글의 사례를 전통 전체의 단일한 답으로 일반화하면 안 되는 이유를 두 가지 쓰세요.",
+          "이 글의 사례를 전통 전체의 단일한 답으로 일반화하면 안 되는 이유를 두 가지 써 보자.",
         answerChecklist: [
-          "아칸·요루바·남부 아프리카와 다른 지역 전통의 차이를 보존합니다.",
-          "공동체적 윤리가 개인의 기본 권리와 내부 비판을 언제나 부정한다는 뜻이 아닙니다.",
+          "아칸·요루바·남부 아프리카와 다른 지역 전통의 차이를 보존한다.",
+          "공동체적 윤리가 개인의 기본 권리와 내부 비판을 언제나 부정한다는 뜻은 아니다.",
         ],
         requiredConcepts: ["achieved-moral-personhood", "relational-agency"],
         sectionId: "limits",
@@ -242654,10 +242654,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "아칸 인격론의 인간 지위에서 관계적 행위자성까지 판단이 바뀌는 경로를 원인과 결과로 그리세요.",
+          "아칸 인격론의 인간 지위에서 관계적 행위자성까지 판단이 바뀌는 경로를 원인과 결과로 그려 보자.",
         answerChecklist: [
-          "모든 인간에게 필요한 대우와 권리를 먼저 둡니다.",
-          "공동체에서 얻은 능력으로 부당한 규칙을 고칩니다.",
+          "모든 인간에게 필요한 대우와 권리를 먼저 둔다.",
+          "공동체에서 얻은 능력으로 부당한 규칙을 고친다.",
         ],
         requiredConcepts: [
           "akan-biological-person",
@@ -242669,9 +242669,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "관계적 행위자성의 경계를 무시할 때 피해나 책임 회피가 생기는 반례를 하나 만드세요.",
+          "관계적 행위자성의 경계를 무시할 때 피해나 책임 회피가 생기는 반례를 하나 만들어 보자.",
         answerChecklist: [
-          "개인의 선택이 공동체에 완전히 흡수되거나 혼자서 만들어진다는 두 극단과 다릅니다.",
+          "개인의 선택이 공동체에 완전히 흡수된다는 극단과도, 혼자서 만들어진다는 극단과도 다르다.",
           "피해를 받는 사람과 수정 방법",
         ],
         requiredConcepts: ["relational-agency"],
@@ -242680,10 +242680,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 출처의 증거 종류와 범위가 어떻게 다르며 같은 주장을 서로 대신할 수 없는지 비교하세요.",
+          "두 출처의 증거 종류와 범위가 어떻게 다르며 왜 같은 주장을 서로 대신할 수 없는지 비교해 보자.",
         answerChecklist: [
-          "아칸 인격론의 주요 해석과 쟁점을 정리한 동료 검토 학술 개관입니다.",
-          "아프리카 윤리의 넓은 비교 질문을 제공하는 동료 검토 보충 연구입니다.",
+          "아칸 인격론의 주요 해석과 쟁점을 정리한 동료 검토 학술 개관이다.",
+          "아프리카 윤리의 넓은 비교 질문을 제공하는 동료 검토 보충 연구다.",
         ],
         requiredConcepts: [
           "akan-biological-person",
@@ -242694,7 +242694,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "글의 설명용 숫자를 실제 역사 통계로 쓰려면 어떤 자료·단위·비교 조건을 더 확인해야 하나요?",
+          "글의 설명용 숫자를 실제 역사 통계로 쓰려면 어떤 자료·단위·비교 조건을 더 확인해야 할까?",
         answerChecklist: [
           "지역·시대·표본을 밝힌 자료",
           "같은 단위와 빠진 행위자 확인",
@@ -242713,30 +242713,30 @@ export const ARTICLE_LEARNING: Readonly<
           "Stanford Encyclopedia of Philosophy · Akan Philosophy of the Person",
         href: "https://plato.stanford.edu/entries/akan-person/",
         problem:
-          "아칸의 인간 구성과 도덕적 사람됨에 관한 현대 철학적 재구성을 서로 구분해야 합니다.",
+          "아칸의 인간 구성과, 도덕적 사람됨에 관한 현대 철학적 재구성을 서로 구분해야 한다.",
         contribution:
-          "언어·민족지·현대 아프리카 철학을 바탕으로 사람 개념의 형이상학과 규범 논쟁을 검토합니다.",
+          "언어·민족지·현대 아프리카 철학을 바탕으로 사람 개념의 형이상학과 규범 논쟁을 검토한다.",
         assumptions:
-          "구전 표현과 현대 연구자의 논증을 문자로 고정된 단일 교리처럼 다루지 않습니다.",
+          "구전 표현과 현대 연구자의 논증을 문자로 고정된 단일 교리처럼 다루지 않는다.",
         evidenceScope:
-          "아칸 인격론의 주요 해석과 쟁점을 정리한 동료 검토 학술 개관입니다.",
+          "아칸 인격론의 주요 해석과 쟁점을 정리한 동료 검토 학술 개관이다.",
         notClaim:
-          "가나의 모든 아칸 사람이나 시대가 이 설명을 똑같이 믿는다는 뜻이 아닙니다.",
+          "가나의 모든 아칸 사람이나 모든 시대가 이 설명을 똑같이 믿는다는 뜻이 아니다.",
         sectionId: "source",
       },
       {
         title: "Stanford Encyclopedia of Philosophy · African Ethics",
         href: "https://plato.stanford.edu/archives/spr2025/entries/african-ethics/",
         problem:
-          "공동체와 타인의 복지를 강조하는 비교를 아프리카 전체의 단일 본질로 일반화하지 않아야 합니다.",
+          "공동체와 타인의 복지를 강조하는 비교를 아프리카 전체의 단일 본질로 일반화하지 않아야 한다.",
         contribution:
-          "여러 아프리카 윤리 전통의 인간주의·공동체·의무·권리 논쟁을 비교합니다.",
+          "여러 아프리카 윤리 전통의 인간주의·공동체·의무·권리 논쟁을 비교한다.",
         assumptions:
-          "아칸·요루바·남부 아프리카와 다른 지역 전통의 차이를 보존합니다.",
+          "아칸·요루바·남부 아프리카와 다른 지역 전통의 차이를 보존한다.",
         evidenceScope:
-          "아프리카 윤리의 넓은 비교 질문을 제공하는 동료 검토 보충 연구입니다.",
+          "아프리카 윤리의 넓은 비교 질문을 제공하는 동료 검토 보충 연구다.",
         notClaim:
-          "공동체적 윤리가 개인의 기본 권리와 내부 비판을 언제나 부정한다는 뜻이 아닙니다.",
+          "공동체적 윤리가 개인의 기본 권리와 내부 비판을 언제나 부정한다는 뜻은 아니다.",
         sectionId: "comparison",
       },
     ],
@@ -242744,22 +242744,22 @@ export const ARTICLE_LEARNING: Readonly<
   "philosophy-topics/identity-through-change": {
     entryLevel: true,
     entryNote:
-      "십 년 동안 부품 10개를 하나씩 바꾼 자전거와 옛 부품으로 다시 만든 자전거에서 시작합니다.",
+      "십 년 동안 부품 10개를 하나씩 바꾼 자전거와 옛 부품으로 다시 만든 자전거에서 출발한다.",
     coreIdea:
-      "시간에 따른 정체성은 닮음과 바로 그 하나임을 구분하고, 물질·시공간 경로·기능·인과적 역사 가운데 어떤 지속 기준을 쓰는지 공개해야 판단할 수 있습니다.",
+      "시간에 따른 정체성은 닮음과 바로 그 하나임을 가르고, 물질·시공간 경로·기능·인과적 역사 가운데 어떤 지속 기준을 쓰는지 드러내야 판단할 수 있다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "numerical-identity",
-        role: "수적 동일성이 생활 사례의 판단을 어떻게 나누는지 설명합니다.",
+        role: "수적 동일성이 생활 사례의 판단을 어떻게 나누는지 설명한다.",
       },
       {
         id: "qualitative-change",
-        role: "질적 변화이 생활 사례의 판단을 어떻게 나누는지 설명합니다.",
+        role: "질적 변화가 생활 사례의 판단을 어떻게 나누는지 설명한다.",
       },
       {
         id: "persistence-criterion",
-        role: "지속 기준이 생활 사례의 판단을 어떻게 나누는지 설명합니다.",
+        role: "지속 기준이 생활 사례의 판단을 어떻게 나누는지 설명한다.",
       },
     ],
     conceptExplanations: [
@@ -242767,74 +242767,74 @@ export const ARTICLE_LEARNING: Readonly<
         id: "numerical-identity",
         sectionId: "names",
         intuition:
-          "수적 동일성을 일상어로 먼저 구분한 뒤 사례의 어느 판단이 달라지는지 봅니다.",
+          "수적 동일성을 일상어로 먼저 가른 뒤 사례의 어느 판단이 달라지는지 본다.",
         workedExample:
-          "어제 잠근 자전거와 오늘 찾은 자전거를 바로 그 한 대로 봅니다.",
-        boundary: "서로 완벽히 닮은 두 복제품이 한 물건이라는 뜻은 아닙니다.",
+          "어제 잠근 자전거와 오늘 찾은 자전거를 바로 그 한 대로 본다.",
+        boundary: "서로 완벽히 닮은 두 복제품이 한 물건이라는 뜻은 아니다.",
       },
       {
         id: "qualitative-change",
         sectionId: "names",
         intuition:
-          "질적 변화을 일상어로 먼저 구분한 뒤 사례의 어느 판단이 달라지는지 봅니다.",
-        workedExample: "같은 자전거의 낡은 체인이 새 체인으로 바뀝니다.",
+          "질적 변화를 일상어로 먼저 가른 뒤 사례의 어느 판단이 달라지는지 본다.",
+        workedExample: "같은 자전거의 낡은 체인이 새 체인으로 바뀐다.",
         boundary:
-          "성질 하나가 바뀔 때마다 새 대상이 생긴다고 미리 정하지 않습니다.",
+          "성질 하나가 바뀔 때마다 새 대상이 생긴다고 미리 정하지 않는다.",
       },
       {
         id: "persistence-criterion",
         sectionId: "names",
         intuition:
-          "지속 기준을 일상어로 먼저 구분한 뒤 사례의 어느 판단이 달라지는지 봅니다.",
+          "지속 기준을 일상어로 먼저 가른 뒤 사례의 어느 판단이 달라지는지 본다.",
         workedExample:
-          "보험은 소유 기록을, 전시는 원재료를 더 중시할 수 있습니다.",
+          "보험은 소유 기록을, 전시는 원재료를 더 중시할 수 있다.",
         boundary:
-          "모든 종류의 존재에 한 기준이 그대로 적용된다는 뜻은 아닙니다.",
+          "모든 종류의 존재에 한 기준이 그대로 적용된다는 뜻은 아니다.",
       },
     ],
     conceptStages: [
       {
         label: "1단계 · 수적 동일성",
-        relation: "사례에서 첫 구분을 만듭니다.",
+        relation: "사례에서 첫 구분을 만든다.",
         concepts: ["numerical-identity"],
       },
       {
         label: "2단계 · 질적 변화",
-        relation: "첫 구분을 다른 조건과 연결합니다.",
+        relation: "첫 구분을 다른 조건과 잇는다.",
         concepts: ["qualitative-change"],
       },
       {
         label: "3단계 · 지속 기준",
-        relation: "전체 판단의 적용 범위와 한계를 검사합니다.",
+        relation: "전체 판단의 적용 범위와 한계를 검사한다.",
         concepts: ["persistence-criterion"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "생활 사례에서 처음 갈리는 두 판단을 설명하세요.",
+        question: "생활 사례에서 처음 갈리는 두 판단은 무엇인가?",
         answerChecklist: ["case", "서로 다른 기준", "판단 결과"],
         requiredConcepts: ["numerical-identity"],
         sectionId: "case",
       },
       {
         level: "basic",
-        question: "수적 동일성의 뜻과 사례를 설명하세요.",
+        question: "수적 동일성은 무슨 뜻이며 어떤 사례가 있는가?",
         answerChecklist: [
           "수적 동일성",
-          "어제 잠근 자전거와 오늘 찾은 자전거를 바로 그 한 대로 봅니다.",
-          "서로 완벽히 닮은 두 복제품이 한 물건이라는 뜻은 아닙니다.",
+          "어제 잠근 자전거와 오늘 찾은 자전거를 바로 그 한 대로 본다.",
+          "서로 완벽히 닮은 두 복제품이 한 물건이라는 뜻은 아니다.",
         ],
         requiredConcepts: ["qualitative-change"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "질적 변화이 첫 개념과 다른 역할을 설명하세요.",
+        question: "질적 변화는 첫 개념과 어떤 다른 역할을 맡는가?",
         answerChecklist: [
           "질적 변화",
           "차이",
-          "같은 자전거의 낡은 체인이 새 체인으로 바뀝니다.",
+          "같은 자전거의 낡은 체인이 새 체인으로 바뀐다.",
         ],
         requiredConcepts: ["persistence-criterion"],
         sectionId: "names",
@@ -242842,10 +242842,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "자전거 A와 B를 판정할 때 지속 기준이 답을 바꾸는 지점을 두 문장으로 설명하세요.",
+          "자전거 A와 B를 판정할 때 지속 기준이 답을 바꾸는 지점은 어디인지 두 문장으로 설명해 보자.",
         answerChecklist: [
           "지속 기준",
-          "보험은 소유 기록을, 전시는 원재료를 더 중시할 수 있습니다.",
+          "보험은 소유 기록을, 전시는 원재료를 더 중시할 수 있다.",
           "적용 범위",
         ],
         requiredConcepts: ["numerical-identity"],
@@ -242853,7 +242853,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "두 출처가 각각 어떤 질문에 쓰이는지 구분하세요.",
+        question: "두 출처는 각각 어떤 질문에 쓰이는가?",
         answerChecklist: [
           "Plutarch · Life of Theseus 23.1",
           "Stanford Encyclopedia of Philosophy · Identity Over Time",
@@ -242865,7 +242865,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "설명용 숫자를 실제 통계나 판정식으로 쓰면 안 되는 이유를 설명하세요.",
+          "설명용 숫자를 실제 통계나 판정식으로 쓰면 안 되는 까닭은 무엇인가?",
         answerChecklist: ["설명용 가정", "단위와 측정", "경계"],
         requiredConcepts: ["persistence-criterion"],
         sectionId: "limits",
@@ -242873,7 +242873,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "핵심 사례의 조건 하나를 바꿔 세 개념으로 결과를 다시 판단하세요.",
+          "핵심 사례의 조건 하나를 바꾸면 세 개념으로 본 결과는 어떻게 달라지는가?",
         answerChecklist: [
           "조건 변경",
           "numerical-identity",
@@ -242890,7 +242890,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "첫 출처의 주장을 현대 사례에 적용할 때 남는 한계를 반례와 함께 쓰세요.",
+          "첫 출처의 주장을 현대 사례에 적용할 때 남는 한계는 무엇이며 어떤 반례가 있는가?",
         answerChecklist: ["원문 맥락", "현대 사례", "반례"],
         requiredConcepts: [
           "numerical-identity",
@@ -242902,7 +242902,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 번째 출처의 분류가 결론을 자동으로 정하지 않는 이유를 설명하세요.",
+          "두 번째 출처의 분류가 결론을 자동으로 정하지 않는 까닭은 무엇인가?",
         answerChecklist: ["이론 비교", "추가 전제", "판단 목적"],
         requiredConcepts: [
           "numerical-identity",
@@ -242914,7 +242914,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 글의 질문이 인접한 기존 글의 질문과 어디서 갈리는지 설명하세요.",
+          "이 글의 질문은 인접한 기존 글의 질문과 어디서 갈리는가?",
         answerChecklist: ["소유 범위", "재사용", "개념 경계"],
         requiredConcepts: [
           "numerical-identity",
@@ -242928,25 +242928,25 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "Plutarch · Life of Theseus 23.1",
         href: "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A2008.01.0067%3Achapter%3D23%3Asection%3D1",
-        problem: "생활 사례와 연결할 핵심 구분 또는 원전의 문제를 확인합니다.",
+        problem: "생활 사례와 이을 핵심 구분 또는 원전의 문제를 확인한다.",
         contribution:
-          "본문의 핵심 사례에 적용할 1차 논증 또는 중심 개념을 제공합니다.",
-        assumptions: "번역·문헌 맥락·사례의 설명용 수치를 구분합니다.",
-        evidenceScope: "원전 또는 핵심 텍스트의 논증 범위입니다.",
+          "본문의 핵심 사례에 적용할 1차 논증 또는 중심 개념을 제공한다.",
+        assumptions: "번역·문헌 맥락·사례의 설명용 수치를 구분한다.",
+        evidenceScope: "원전 또는 핵심 텍스트의 논증 범위다.",
         notClaim:
-          "고대 기록은 사례의 역사적 출발점을 보여 주며 정체성 이론의 정답을 직접 증명하지 않습니다.",
+          "고대 기록은 사례의 역사적 출발점을 보여 줄 뿐 정체성 이론의 정답을 직접 증명하지 않는다.",
         sectionId: "source",
       },
       {
         title: "Stanford Encyclopedia of Philosophy · Identity Over Time",
         href: "https://plato.stanford.edu/entries/identity-time/",
-        problem: "첫 자료가 남긴 쟁점을 현대 논쟁의 분류와 대조합니다.",
+        problem: "첫 자료가 남긴 쟁점을 현대 논쟁의 분류와 대조한다.",
         contribution:
-          "주요 입장과 반론의 범위를 비교할 학술 개관을 제공합니다.",
-        assumptions: "번역·문헌 맥락·사례의 설명용 수치를 구분합니다.",
-        evidenceScope: "동료 검토 학술 개관이 정리한 논쟁 범위입니다.",
+          "주요 입장과 반론의 범위를 견줄 학술 개관을 제공한다.",
+        assumptions: "번역·문헌 맥락·사례의 설명용 수치를 구분한다.",
+        evidenceScope: "동료 검토 학술 개관이 정리한 논쟁 범위다.",
         notClaim:
-          "현대 이론의 분류가 자전거 A와 B 가운데 하나를 자동으로 판정하지 않습니다.",
+          "현대 이론의 분류가 자전거 A와 B 가운데 하나를 자동으로 판정하지 않는다.",
         sectionId: "comparison",
       },
     ],
@@ -242954,22 +242954,22 @@ export const ARTICLE_LEARNING: Readonly<
   "philosophy-topics/free-will-control-and-responsibility": {
     entryLevel: true,
     entryNote:
-      "돈을 받고, 위협을 받고, 수면 중에 같은 창고 문을 연 세 사람의 책임 차이에서 시작합니다.",
+      "돈을 받고, 위협을 받고, 수면 중에 같은 창고 문을 연 세 사람의 책임이 왜 다른지에서 시작한다.",
     coreIdea:
-      "자유와 책임은 원인이 없다는 느낌보다 대안 가능성, 행동이 자기 이유에서 나온 원천성, 정보·이유·강제에 대한 실제 통제 조건을 나눠 판단해야 합니다.",
+      "자유와 책임은 원인이 없다는 느낌으로 가릴 일이 아니라 대안 가능성, 행동이 자기 이유에서 나온 원천성, 정보·이유·강제에 대한 실제 통제 조건을 나눠 판단해야 한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "alternative-possibilities",
-        role: "대안 가능성이 생활 사례의 판단을 어떻게 나누는지 설명합니다.",
+        role: "대안 가능성이 생활 사례의 판단을 어떻게 나누는지 설명한다.",
       },
       {
         id: "sourcehood-control",
-        role: "행위의 원천이 생활 사례의 판단을 어떻게 나누는지 설명합니다.",
+        role: "행위의 원천이 생활 사례의 판단을 어떻게 나누는지 설명한다.",
       },
       {
         id: "responsibility-control",
-        role: "책임 통제이 생활 사례의 판단을 어떻게 나누는지 설명합니다.",
+        role: "책임 통제가 생활 사례의 판단을 어떻게 나누는지 설명한다.",
       },
     ],
     conceptExplanations: [
@@ -242977,72 +242977,72 @@ export const ARTICLE_LEARNING: Readonly<
         id: "alternative-possibilities",
         sectionId: "names",
         intuition:
-          "대안 가능성을 일상어로 먼저 구분한 뒤 사례의 어느 판단이 달라지는지 봅니다.",
+          "대안 가능성을 일상어로 먼저 가른 뒤 사례의 어느 판단이 달라지는지 본다.",
         workedExample:
-          "직원이 거부하거나 신고할 실행 가능한 길이 있었는지 봅니다.",
-        boundary: "다른 장면을 상상할 수 있다는 말만으로 충분하지 않습니다.",
+          "직원에게 거부하거나 신고할, 실제로 밟을 수 있는 길이 있었는지 본다.",
+        boundary: "다른 장면을 상상할 수 있다는 말만으로는 충분하지 않다.",
       },
       {
         id: "sourcehood-control",
         sectionId: "names",
         intuition:
-          "행위의 원천을 일상어로 먼저 구분한 뒤 사례의 어느 판단이 달라지는지 봅니다.",
+          "행위의 원천을 일상어로 먼저 가른 뒤 사례의 어느 판단이 달라지는지 본다.",
         workedExample:
-          "개입하지 않은 감시 장치가 있어도 실제 선택이 자기 계획에서 나왔는지 봅니다.",
-        boundary: "행동에 과거 원인이 전혀 없어야 한다는 주장과 같지 않습니다.",
+          "끼어들지 않은 감시 장치가 있더라도 실제 선택이 자기 계획에서 나왔는지 본다.",
+        boundary: "행동에 과거 원인이 전혀 없어야 한다는 주장과는 다르다.",
       },
       {
         id: "responsibility-control",
         sectionId: "names",
         intuition:
-          "책임 통제을 일상어로 먼저 구분한 뒤 사례의 어느 판단이 달라지는지 봅니다.",
-        workedExample: "수면보행과 계획된 공모의 책임을 다르게 판단합니다.",
-        boundary: "설명용 점수표가 실제 책임을 자동으로 산출하지 않습니다.",
+          "책임 통제를 일상어로 먼저 가른 뒤 사례의 어느 판단이 달라지는지 본다.",
+        workedExample: "수면보행과 계획된 공모의 책임을 다르게 판단한다.",
+        boundary: "설명용 점수표가 실제 책임을 저절로 계산해 주지는 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "1단계 · 대안 가능성",
-        relation: "사례에서 첫 구분을 만듭니다.",
+        relation: "사례에서 첫 구분을 만든다.",
         concepts: ["alternative-possibilities"],
       },
       {
         label: "2단계 · 행위의 원천",
-        relation: "첫 구분을 다른 조건과 연결합니다.",
+        relation: "첫 구분을 다른 조건과 잇는다.",
         concepts: ["sourcehood-control"],
       },
       {
         label: "3단계 · 책임 통제",
-        relation: "전체 판단의 적용 범위와 한계를 검사합니다.",
+        relation: "전체 판단이 어디까지 통하고 어디서 막히는지 검사한다.",
         concepts: ["responsibility-control"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "생활 사례에서 처음 갈리는 두 판단을 설명하세요.",
+        question: "생활 사례에서 처음 갈리는 두 판단을 설명해 보자.",
         answerChecklist: ["case", "서로 다른 기준", "판단 결과"],
         requiredConcepts: ["alternative-possibilities"],
         sectionId: "case",
       },
       {
         level: "basic",
-        question: "대안 가능성의 뜻과 사례를 설명하세요.",
+        question: "대안 가능성의 뜻과 사례를 설명해 보자.",
         answerChecklist: [
           "대안 가능성",
-          "직원이 거부하거나 신고할 실행 가능한 길이 있었는지 봅니다.",
-          "다른 장면을 상상할 수 있다는 말만으로 충분하지 않습니다.",
+          "직원에게 거부하거나 신고할, 실제로 밟을 수 있는 길이 있었는지 본다.",
+          "다른 장면을 상상할 수 있다는 말만으로는 충분하지 않다.",
         ],
         requiredConcepts: ["sourcehood-control"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "행위의 원천이 첫 개념과 다른 역할을 설명하세요.",
+        question: "행위의 원천이 첫 개념과 어떻게 다른 구실을 하는지 설명해 보자.",
         answerChecklist: [
           "행위의 원천",
           "차이",
-          "개입하지 않은 감시 장치가 있어도 실제 선택이 자기 계획에서 나왔는지 봅니다.",
+          "끼어들지 않은 감시 장치가 있더라도 실제 선택이 자기 계획에서 나왔는지 본다.",
         ],
         requiredConcepts: ["responsibility-control"],
         sectionId: "names",
@@ -243050,10 +243050,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "창고 문을 연 세 사람에게 책임 통제를 적용해 책임이 달라지는 이유를 설명하세요.",
+          "창고 문을 연 세 사람에게 책임 통제를 적용해 책임이 달라지는 까닭을 설명해 보자.",
         answerChecklist: [
           "책임 통제",
-          "수면보행과 계획된 공모의 책임을 다르게 판단합니다.",
+          "수면보행과 계획된 공모의 책임을 다르게 판단한다.",
           "적용 범위",
         ],
         requiredConcepts: ["alternative-possibilities"],
@@ -243061,7 +243061,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "두 출처가 각각 어떤 질문에 쓰이는지 구분하세요.",
+        question: "두 출처가 각각 어떤 물음에 쓰이는지 구분해 보자.",
         answerChecklist: [
           "Epictetus · Enchiridion",
           "Stanford Encyclopedia of Philosophy · Free Will",
@@ -243073,7 +243073,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "설명용 숫자를 실제 통계나 판정식으로 쓰면 안 되는 이유를 설명하세요.",
+          "설명용 숫자를 실제 통계나 판정식으로 쓰면 안 되는 까닭을 설명해 보자.",
         answerChecklist: ["설명용 가정", "단위와 측정", "경계"],
         requiredConcepts: ["responsibility-control"],
         sectionId: "limits",
@@ -243081,7 +243081,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "핵심 사례의 조건 하나를 바꿔 세 개념으로 결과를 다시 판단하세요.",
+          "핵심 사례의 조건 하나를 바꾸고 세 개념으로 결과를 다시 판단해 보자.",
         answerChecklist: [
           "조건 변경",
           "alternative-possibilities",
@@ -243098,7 +243098,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "첫 출처의 주장을 현대 사례에 적용할 때 남는 한계를 반례와 함께 쓰세요.",
+          "첫 출처의 주장을 현대 사례에 적용할 때 남는 한계를 반례와 함께 써 보자.",
         answerChecklist: ["원문 맥락", "현대 사례", "반례"],
         requiredConcepts: [
           "alternative-possibilities",
@@ -243110,7 +243110,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 번째 출처의 분류가 결론을 자동으로 정하지 않는 이유를 설명하세요.",
+          "두 번째 출처의 분류가 결론을 저절로 정해 주지 않는 까닭을 설명해 보자.",
         answerChecklist: ["이론 비교", "추가 전제", "판단 목적"],
         requiredConcepts: [
           "alternative-possibilities",
@@ -243122,7 +243122,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 글의 질문이 인접한 기존 글의 질문과 어디서 갈리는지 설명하세요.",
+          "이 글의 물음이 이웃한 기존 글의 물음과 어디서 갈리는지 설명해 보자.",
         answerChecklist: ["소유 범위", "재사용", "개념 경계"],
         requiredConcepts: [
           "alternative-possibilities",
@@ -243136,25 +243136,25 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "Epictetus · Enchiridion",
         href: "https://classics.mit.edu/Epictetus/epicench.html",
-        problem: "생활 사례와 연결할 핵심 구분 또는 원전의 문제를 확인합니다.",
+        problem: "생활 사례와 연결할 핵심 구분이나 원전의 문제를 확인한다.",
         contribution:
-          "본문의 핵심 사례에 적용할 1차 논증 또는 중심 개념을 제공합니다.",
-        assumptions: "번역·문헌 맥락·사례의 설명용 수치를 구분합니다.",
-        evidenceScope: "원전 또는 핵심 텍스트의 논증 범위입니다.",
+          "본문의 핵심 사례에 적용할 1차 논증이나 중심 개념을 내놓는다.",
+        assumptions: "번역·문헌 맥락·사례의 설명용 수치를 구분한다.",
+        evidenceScope: "원전 또는 핵심 텍스트의 논증 범위다.",
         notClaim:
-          "실천적 통제 구분을 결정론과 자유의지에 관한 형이상학적 증명으로 쓰지 않습니다.",
+          "실천적 통제 구분을 결정론과 자유의지에 관한 형이상학의 증명으로 쓰지 않는다.",
         sectionId: "source",
       },
       {
         title: "Stanford Encyclopedia of Philosophy · Free Will",
         href: "https://plato.stanford.edu/entries/freewill/",
-        problem: "첫 자료가 남긴 쟁점을 현대 논쟁의 분류와 대조합니다.",
+        problem: "첫 자료가 남긴 쟁점을 현대 논쟁의 분류와 대조한다.",
         contribution:
-          "주요 입장과 반론의 범위를 비교할 학술 개관을 제공합니다.",
-        assumptions: "번역·문헌 맥락·사례의 설명용 수치를 구분합니다.",
-        evidenceScope: "동료 검토 학술 개관이 정리한 논쟁 범위입니다.",
+          "주요 입장과 반론의 범위를 견줄 학술 개관을 내놓는다.",
+        assumptions: "번역·문헌 맥락·사례의 설명용 수치를 구분한다.",
+        evidenceScope: "동료 검토를 거친 학술 개관이 정리한 논쟁 범위다.",
         notClaim:
-          "프랑크푸르트식 반례는 논쟁을 시작하는 사고실험이며 대안 논쟁을 끝낸 사실 보고가 아닙니다.",
+          "프랑크푸르트식 반례는 논쟁을 여는 사고실험이지, 대안 논쟁을 끝낸 사실 보고가 아니다.",
         sectionId: "comparison",
       },
     ],
@@ -243162,22 +243162,22 @@ export const ARTICLE_LEARNING: Readonly<
   "philosophy-topics/reference-context-and-speech-acts": {
     entryLevel: true,
     entryNote:
-      "‘은행 앞’이라는 모호한 장소 표현과 ‘내일 10만원을 갚겠다’는 약속에서 시작합니다.",
+      "‘은행 앞’이라는 모호한 장소 표현과 ‘내일 10만원을 갚겠다’는 약속에서 시작한다.",
     coreIdea:
-      "말의 작동은 표현이 대상을 가리키는 지시, 상황이 해석을 좁히는 맥락, 같은 내용으로 주장·약속·명령을 수행하는 발화의 힘을 나눠야 이해할 수 있습니다.",
+      "말이 어떻게 작동하는지 이해하려면 표현이 대상을 가리키는 지시, 상황이 해석을 좁히는 맥락, 같은 내용으로 주장·약속·명령을 수행하는 발화의 힘을 나눠야 한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "reference-description",
-        role: "지시와 기술이 생활 사례의 판단을 어떻게 나누는지 설명합니다.",
+        role: "지시와 기술이 생활 사례의 판단을 어떻게 나누는지 설명한다.",
       },
       {
         id: "contextual-meaning",
-        role: "맥락 의미이 생활 사례의 판단을 어떻게 나누는지 설명합니다.",
+        role: "맥락 의미가 생활 사례의 판단을 어떻게 나누는지 설명한다.",
       },
       {
         id: "illocutionary-force",
-        role: "발화수반력이 생활 사례의 판단을 어떻게 나누는지 설명합니다.",
+        role: "발화수반력이 생활 사례의 판단을 어떻게 나누는지 설명한다.",
       },
     ],
     conceptExplanations: [
@@ -243185,72 +243185,72 @@ export const ARTICLE_LEARNING: Readonly<
         id: "reference-description",
         sectionId: "names",
         intuition:
-          "지시와 기술을 일상어로 먼저 구분한 뒤 사례의 어느 판단이 달라지는지 봅니다.",
-        workedExample: "‘이 글을 쓴 사람’이라는 기술로 한 사람을 찾습니다.",
+          "지시와 기술을 일상어로 먼저 구분한 뒤 사례의 어느 판단이 달라지는지 본다.",
+        workedExample: "‘이 글을 쓴 사람’이라는 기술로 한 사람을 찾는다.",
         boundary:
-          "모든 표현이 머릿속 대상에 붙은 단순 이름이라는 뜻은 아닙니다.",
+          "모든 표현이 머릿속 대상에 붙은 단순 이름이라는 뜻은 아니다.",
       },
       {
         id: "contextual-meaning",
         sectionId: "names",
         intuition:
-          "맥락 의미을 일상어로 먼저 구분한 뒤 사례의 어느 판단이 달라지는지 봅니다.",
-        workedExample: "통장 이야기가 은행을 금융기관으로 좁힙니다.",
-        boundary: "맥락을 이유로 어떤 해석이든 허용된다는 뜻은 아닙니다.",
+          "맥락 의미를 일상어로 먼저 구분한 뒤 사례의 어느 판단이 달라지는지 본다.",
+        workedExample: "통장 이야기가 은행을 금융기관으로 좁힌다.",
+        boundary: "맥락을 이유로 어떤 해석이든 허용된다는 뜻은 아니다.",
       },
       {
         id: "illocutionary-force",
         sectionId: "names",
         intuition:
-          "발화수반력을 일상어로 먼저 구분한 뒤 사례의 어느 판단이 달라지는지 봅니다.",
-        workedExample: "내일 갚겠다는 말이 조건이 맞을 때 약속을 만듭니다.",
+          "발화수반력을 일상어로 먼저 구분한 뒤 사례의 어느 판단이 달라지는지 본다.",
+        workedExample: "내일 갚겠다는 말이 조건이 맞을 때 약속을 만든다.",
         boundary:
-          "말만 하면 권한과 관계에 무관하게 제도 효과가 생기는 것은 아닙니다.",
+          "말만 하면 권한과 관계에 무관하게 제도 효과가 생기는 것은 아니다.",
       },
     ],
     conceptStages: [
       {
         label: "1단계 · 지시와 기술",
-        relation: "사례에서 첫 구분을 만듭니다.",
+        relation: "사례에서 첫 구분을 만든다.",
         concepts: ["reference-description"],
       },
       {
         label: "2단계 · 맥락 의미",
-        relation: "첫 구분을 다른 조건과 연결합니다.",
+        relation: "첫 구분을 다른 조건과 연결한다.",
         concepts: ["contextual-meaning"],
       },
       {
         label: "3단계 · 발화수반력",
-        relation: "전체 판단의 적용 범위와 한계를 검사합니다.",
+        relation: "전체 판단의 적용 범위와 한계를 검사한다.",
         concepts: ["illocutionary-force"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "생활 사례에서 처음 갈리는 두 판단을 설명하세요.",
+        question: "생활 사례에서 처음 갈리는 두 판단은 무엇인가?",
         answerChecklist: ["case", "서로 다른 기준", "판단 결과"],
         requiredConcepts: ["reference-description"],
         sectionId: "case",
       },
       {
         level: "basic",
-        question: "지시와 기술의 뜻과 사례를 설명하세요.",
+        question: "지시와 기술의 뜻은 무엇이며 어떤 사례가 있는가?",
         answerChecklist: [
           "지시와 기술",
-          "‘이 글을 쓴 사람’이라는 기술로 한 사람을 찾습니다.",
-          "모든 표현이 머릿속 대상에 붙은 단순 이름이라는 뜻은 아닙니다.",
+          "‘이 글을 쓴 사람’이라는 기술로 한 사람을 찾는다.",
+          "모든 표현이 머릿속 대상에 붙은 단순 이름이라는 뜻은 아니다.",
         ],
         requiredConcepts: ["contextual-meaning"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "맥락 의미이 첫 개념과 다른 역할을 설명하세요.",
+        question: "맥락 의미는 첫 개념과 어떤 다른 역할을 하는가?",
         answerChecklist: [
           "맥락 의미",
           "차이",
-          "통장 이야기가 은행을 금융기관으로 좁힙니다.",
+          "통장 이야기가 은행을 금융기관으로 좁힌다.",
         ],
         requiredConcepts: ["illocutionary-force"],
         sectionId: "names",
@@ -243258,10 +243258,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "10만원 상환 문장이 약속으로 성립할 때 발화수반력이 하는 일을 설명하세요.",
+          "10만원 상환 문장이 약속으로 성립할 때 발화수반력은 어떤 일을 하는가?",
         answerChecklist: [
           "발화수반력",
-          "내일 갚겠다는 말이 조건이 맞을 때 약속을 만듭니다.",
+          "내일 갚겠다는 말이 조건이 맞을 때 약속을 만든다.",
           "적용 범위",
         ],
         requiredConcepts: ["reference-description"],
@@ -243269,7 +243269,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "두 출처가 각각 어떤 질문에 쓰이는지 구분하세요.",
+        question: "두 출처는 각각 어떤 질문에 쓰이는가?",
         answerChecklist: [
           "Bertrand Russell · On Denoting",
           "Stanford Encyclopedia of Philosophy · Speech Acts",
@@ -243281,7 +243281,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "설명용 숫자를 실제 통계나 판정식으로 쓰면 안 되는 이유를 설명하세요.",
+          "설명용 숫자를 실제 통계나 판정식으로 쓰면 안 되는 이유는 무엇인가?",
         answerChecklist: ["설명용 가정", "단위와 측정", "경계"],
         requiredConcepts: ["illocutionary-force"],
         sectionId: "limits",
@@ -243289,7 +243289,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "핵심 사례의 조건 하나를 바꿔 세 개념으로 결과를 다시 판단하세요.",
+          "핵심 사례의 조건 하나를 바꾸면 세 개념으로 본 결과는 어떻게 달라지는가?",
         answerChecklist: [
           "조건 변경",
           "reference-description",
@@ -243306,7 +243306,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "첫 출처의 주장을 현대 사례에 적용할 때 남는 한계를 반례와 함께 쓰세요.",
+          "첫 출처의 주장을 현대 사례에 적용할 때 남는 한계는 무엇인가? 반례를 함께 들어 보자.",
         answerChecklist: ["원문 맥락", "현대 사례", "반례"],
         requiredConcepts: [
           "reference-description",
@@ -243318,7 +243318,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 번째 출처의 분류가 결론을 자동으로 정하지 않는 이유를 설명하세요.",
+          "두 번째 출처의 분류가 결론을 자동으로 정하지 않는 이유는 무엇인가?",
         answerChecklist: ["이론 비교", "추가 전제", "판단 목적"],
         requiredConcepts: [
           "reference-description",
@@ -243330,7 +243330,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 글의 질문이 인접한 기존 글의 질문과 어디서 갈리는지 설명하세요.",
+          "이 글의 질문은 인접한 기존 글의 질문과 어디서 갈리는가?",
         answerChecklist: ["소유 범위", "재사용", "개념 경계"],
         requiredConcepts: [
           "reference-description",
@@ -243344,25 +243344,25 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "Bertrand Russell · On Denoting",
         href: "https://humanum.arts.cuhk.edu.hk/humftp/E-text/Russell/denoting.htm",
-        problem: "생활 사례와 연결할 핵심 구분 또는 원전의 문제를 확인합니다.",
+        problem: "생활 사례와 연결할 핵심 구분 또는 원전의 문제를 확인한다.",
         contribution:
-          "본문의 핵심 사례에 적용할 1차 논증 또는 중심 개념을 제공합니다.",
-        assumptions: "번역·문헌 맥락·사례의 설명용 수치를 구분합니다.",
-        evidenceScope: "원전 또는 핵심 텍스트의 논증 범위입니다.",
+          "본문의 핵심 사례에 적용할 1차 논증 또는 중심 개념을 제공한다.",
+        assumptions: "번역·문헌 맥락·사례의 설명용 수치를 구분한다.",
+        evidenceScope: "원전 또는 핵심 텍스트의 논증 범위다.",
         notClaim:
-          "기술 이론의 존재·유일성 분석과 동음이의어를 맥락으로 푸는 문제를 같은 것으로 만들지 않습니다.",
+          "기술 이론의 존재·유일성 분석과 동음이의어를 맥락으로 푸는 문제를 같은 것으로 만들지 않는다.",
         sectionId: "source",
       },
       {
         title: "Stanford Encyclopedia of Philosophy · Speech Acts",
         href: "https://plato.stanford.edu/entries/speech-acts/",
-        problem: "첫 자료가 남긴 쟁점을 현대 논쟁의 분류와 대조합니다.",
+        problem: "첫 자료가 남긴 쟁점을 현대 논쟁의 분류와 대조한다.",
         contribution:
-          "주요 입장과 반론의 범위를 비교할 학술 개관을 제공합니다.",
-        assumptions: "번역·문헌 맥락·사례의 설명용 수치를 구분합니다.",
-        evidenceScope: "동료 검토 학술 개관이 정리한 논쟁 범위입니다.",
+          "주요 입장과 반론의 범위를 비교할 학술 개관을 제공한다.",
+        assumptions: "번역·문헌 맥락·사례의 설명용 수치를 구분한다.",
+        evidenceScope: "동료 검토 학술 개관이 정리한 논쟁 범위다.",
         notClaim:
-          "분류만으로 암시·비꼼·권력 차이가 만드는 실제 효과를 모두 설명했다고 보지 않습니다.",
+          "분류만으로 암시·비꼼·권력 차이가 만드는 실제 효과를 모두 설명했다고 보지 않는다.",
         sectionId: "comparison",
       },
     ],
@@ -243370,22 +243370,22 @@ export const ARTICLE_LEARNING: Readonly<
   "philosophy-topics/consciousness-pain-and-other-minds": {
     entryLevel: true,
     entryNote:
-      "통증 8점이라는 환자의 말과 맥박·걷기·영상이라는 서로 다른 단위의 진료 자료에서 시작합니다.",
+      "통증 8점이라는 환자의 말과 맥박·걷기·영상이라는 서로 다른 단위의 진료 자료에서 시작한다.",
     coreIdea:
-      "의식과 다른 마음은 경험의 현상적 성격, 당사자의 1인칭 증거, 관찰 가능한 3인칭 증거를 구분한 뒤 유추·최선의 설명·증언을 함께 써서 접근해야 합니다.",
+      "의식과 다른 마음은 경험의 현상적 성격, 당사자의 1인칭 증거, 관찰 가능한 3인칭 증거를 구분한 뒤 유추·최선의 설명·증언을 함께 써서 접근해야 한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "phenomenal-character",
-        role: "현상적 성격이 생활 사례의 판단을 어떻게 나누는지 설명합니다.",
+        role: "현상적 성격이 생활 사례의 판단을 어떻게 나누는지 설명한다.",
       },
       {
         id: "first-third-person-evidence",
-        role: "1인칭·3인칭 증거이 생활 사례의 판단을 어떻게 나누는지 설명합니다.",
+        role: "1인칭·3인칭 증거가 생활 사례의 판단을 어떻게 나누는지 설명한다.",
       },
       {
         id: "other-minds-inference",
-        role: "다른 마음 추론이 생활 사례의 판단을 어떻게 나누는지 설명합니다.",
+        role: "다른 마음 추론이 생활 사례의 판단을 어떻게 나누는지 설명한다.",
       },
     ],
     conceptExplanations: [
@@ -243393,73 +243393,73 @@ export const ARTICLE_LEARNING: Readonly<
         id: "phenomenal-character",
         sectionId: "names",
         intuition:
-          "현상적 성격을 일상어로 먼저 구분한 뒤 사례의 어느 판단이 달라지는지 봅니다.",
-        workedExample: "욱신거림과 타는 듯함은 같은 8점 안에서도 다릅니다.",
+          "현상적 성격을 일상어로 먼저 구분한 뒤 사례의 어느 판단이 달라지는지 본다.",
+        workedExample: "욱신거림과 타는 듯함은 같은 8점 안에서도 다르다.",
         boundary:
-          "말로 보고하거나 행동에 쓸 수 있는 능력과 언제나 같지는 않습니다.",
+          "말로 보고하거나 행동에 쓸 수 있는 능력과 언제나 같지는 않다.",
       },
       {
         id: "first-third-person-evidence",
         sectionId: "names",
         intuition:
-          "1인칭·3인칭 증거을 일상어로 먼저 구분한 뒤 사례의 어느 판단이 달라지는지 봅니다.",
-        workedExample: "환자의 8점 보고와 의료진의 맥박·영상을 함께 봅니다.",
+          "1인칭·3인칭 증거를 일상어로 먼저 구분한 뒤 사례의 어느 판단이 달라지는지 본다.",
+        workedExample: "환자의 8점 보고를 의료진의 맥박·영상 자료와 함께 본다.",
         boundary:
-          "어느 한쪽이 다른 쪽을 언제나 무효로 만든다는 구분이 아닙니다.",
+          "어느 한쪽이 다른 쪽을 언제나 무효로 만든다는 구분이 아니다.",
       },
       {
         id: "other-minds-inference",
         sectionId: "names",
         intuition:
-          "다른 마음 추론을 일상어로 먼저 구분한 뒤 사례의 어느 판단이 달라지는지 봅니다.",
-        workedExample: "보고·걷기 변화·치료 반응을 통증 설명으로 묶습니다.",
+          "다른 마음 추론을 일상어로 먼저 구분한 뒤 사례의 어느 판단이 달라지는지 본다.",
+        workedExample: "보고와 걷기 변화, 치료 반응을 통증 설명으로 묶는다.",
         boundary:
-          "타인의 마음을 직접 복사해 안거나 전혀 알 수 없다는 뜻은 아닙니다.",
+          "타인의 마음을 직접 복사해 안다는 뜻도, 전혀 알 수 없다는 뜻도 아니다.",
       },
     ],
     conceptStages: [
       {
         label: "1단계 · 현상적 성격",
-        relation: "사례에서 첫 구분을 만듭니다.",
+        relation: "사례에서 첫 구분을 만든다.",
         concepts: ["phenomenal-character"],
       },
       {
         label: "2단계 · 1인칭·3인칭 증거",
-        relation: "첫 구분을 다른 조건과 연결합니다.",
+        relation: "첫 구분을 다른 조건과 연결한다.",
         concepts: ["first-third-person-evidence"],
       },
       {
         label: "3단계 · 다른 마음 추론",
-        relation: "전체 판단의 적용 범위와 한계를 검사합니다.",
+        relation: "전체 판단의 적용 범위와 한계를 검사한다.",
         concepts: ["other-minds-inference"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "생활 사례에서 처음 갈리는 두 판단을 설명하세요.",
+        question: "생활 사례에서 처음 갈리는 두 판단은 무엇인가?",
         answerChecklist: ["case", "서로 다른 기준", "판단 결과"],
         requiredConcepts: ["phenomenal-character"],
         sectionId: "case",
       },
       {
         level: "basic",
-        question: "현상적 성격의 뜻과 사례를 설명하세요.",
+        question: "현상적 성격은 무슨 뜻이며 어떤 사례가 있을까?",
         answerChecklist: [
           "현상적 성격",
-          "욱신거림과 타는 듯함은 같은 8점 안에서도 다릅니다.",
-          "말로 보고하거나 행동에 쓸 수 있는 능력과 언제나 같지는 않습니다.",
+          "욱신거림과 타는 듯함은 같은 8점 안에서도 다르다.",
+          "말로 보고하거나 행동에 쓸 수 있는 능력과 언제나 같지는 않다.",
         ],
         requiredConcepts: ["first-third-person-evidence"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "1인칭·3인칭 증거이 첫 개념과 다른 역할을 설명하세요.",
+        question: "1인칭·3인칭 증거는 첫 개념과 어떤 점에서 다른 역할을 할까?",
         answerChecklist: [
           "1인칭·3인칭 증거",
           "차이",
-          "환자의 8점 보고와 의료진의 맥박·영상을 함께 봅니다.",
+          "환자의 8점 보고를 의료진의 맥박·영상 자료와 함께 본다.",
         ],
         requiredConcepts: ["other-minds-inference"],
         sectionId: "names",
@@ -243467,10 +243467,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "통증 보고와 세 관찰 자료를 묶을 때 다른 마음 추론이 하는 일을 설명하세요.",
+          "통증 보고와 세 관찰 자료를 묶을 때 다른 마음 추론은 어떤 일을 할까?",
         answerChecklist: [
           "다른 마음 추론",
-          "보고·걷기 변화·치료 반응을 통증 설명으로 묶습니다.",
+          "보고와 걷기 변화, 치료 반응을 통증 설명으로 묶는다.",
           "적용 범위",
         ],
         requiredConcepts: ["phenomenal-character"],
@@ -243478,7 +243478,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "두 출처가 각각 어떤 질문에 쓰이는지 구분하세요.",
+        question: "두 출처는 각각 어떤 질문에 쓰일까?",
         answerChecklist: [
           "Stanford Encyclopedia of Philosophy · Consciousness",
           "Stanford Encyclopedia of Philosophy · Other Minds",
@@ -243490,7 +243490,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "설명용 숫자를 실제 통계나 판정식으로 쓰면 안 되는 이유를 설명하세요.",
+          "설명용 숫자를 실제 통계나 판정식으로 쓰면 안 되는 이유는 무엇일까?",
         answerChecklist: ["설명용 가정", "단위와 측정", "경계"],
         requiredConcepts: ["other-minds-inference"],
         sectionId: "limits",
@@ -243498,7 +243498,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "핵심 사례의 조건 하나를 바꿔 세 개념으로 결과를 다시 판단하세요.",
+          "핵심 사례의 조건 하나를 바꾸면 세 개념으로 본 결과는 어떻게 다시 판단될까?",
         answerChecklist: [
           "조건 변경",
           "phenomenal-character",
@@ -243515,7 +243515,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "첫 출처의 주장을 현대 사례에 적용할 때 남는 한계를 반례와 함께 쓰세요.",
+          "첫 출처의 주장을 현대 사례에 적용할 때 남는 한계는 무엇이며, 어떤 반례가 있을까?",
         answerChecklist: ["원문 맥락", "현대 사례", "반례"],
         requiredConcepts: [
           "phenomenal-character",
@@ -243527,7 +243527,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 번째 출처의 분류가 결론을 자동으로 정하지 않는 이유를 설명하세요.",
+          "두 번째 출처의 분류가 결론을 자동으로 정하지 않는 이유는 무엇일까?",
         answerChecklist: ["이론 비교", "추가 전제", "판단 목적"],
         requiredConcepts: [
           "phenomenal-character",
@@ -243539,7 +243539,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 글의 질문이 인접한 기존 글의 질문과 어디서 갈리는지 설명하세요.",
+          "이 글의 질문은 인접한 기존 글의 질문과 어디서 갈릴까?",
         answerChecklist: ["소유 범위", "재사용", "개념 경계"],
         requiredConcepts: [
           "phenomenal-character",
@@ -243553,25 +243553,25 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "Stanford Encyclopedia of Philosophy · Consciousness",
         href: "https://plato.stanford.edu/entries/consciousness/",
-        problem: "생활 사례와 연결할 핵심 구분 또는 원전의 문제를 확인합니다.",
+        problem: "생활 사례와 연결할 핵심 구분 또는 원전의 문제를 확인한다.",
         contribution:
-          "본문의 핵심 사례에 적용할 1차 논증 또는 중심 개념을 제공합니다.",
-        assumptions: "번역·문헌 맥락·사례의 설명용 수치를 구분합니다.",
-        evidenceScope: "원전 또는 핵심 텍스트의 논증 범위입니다.",
+          "본문의 핵심 사례에 적용할 1차 논증 또는 중심 개념을 제공한다.",
+        assumptions: "번역·문헌 맥락·사례의 설명용 수치를 구분한다.",
+        evidenceScope: "원전 또는 핵심 텍스트의 논증 범위다.",
         notClaim:
-          "신경 상관관계를 찾는 연구와 경험이 왜 생기는지를 완전히 설명하는 일을 구분합니다.",
+          "신경 상관관계를 찾는 연구와 경험이 왜 생기는지를 완전히 설명하는 일을 구분한다.",
         sectionId: "source",
       },
       {
         title: "Stanford Encyclopedia of Philosophy · Other Minds",
         href: "https://plato.stanford.edu/entries/other-minds/",
-        problem: "첫 자료가 남긴 쟁점을 현대 논쟁의 분류와 대조합니다.",
+        problem: "첫 자료가 남긴 쟁점을 현대 논쟁의 분류와 대조한다.",
         contribution:
-          "주요 입장과 반론의 범위를 비교할 학술 개관을 제공합니다.",
-        assumptions: "번역·문헌 맥락·사례의 설명용 수치를 구분합니다.",
-        evidenceScope: "동료 검토 학술 개관이 정리한 논쟁 범위입니다.",
+          "주요 입장과 반론의 범위를 비교할 학술 개관을 제공한다.",
+        assumptions: "번역·문헌 맥락·사례의 설명용 수치를 구분한다.",
+        evidenceScope: "동료 검토 학술 개관이 정리한 논쟁 범위다.",
         notClaim:
-          "철학적 불확실성을 타인의 통증 증언을 무시할 허가로 쓰지 않습니다.",
+          "철학적 불확실성을 타인의 통증 증언을 무시할 허가로 쓰지 않는다.",
         sectionId: "comparison",
       },
     ],
@@ -243579,22 +243579,22 @@ export const ARTICLE_LEARNING: Readonly<
   "philosophy-topics/aesthetic-taste-judgment-and-context": {
     entryLevel: true,
     entryNote:
-      "한 공연에 대한 100명의 60대 40 평가와 세 번 반복 감상 뒤 달라진 이유에서 시작합니다.",
+      "한 공연을 두고 100명이 60대 40으로 평가한 장면에서 시작해, 세 번 반복해 들은 뒤 이유가 어떻게 달라지는지 본다.",
     coreIdea:
-      "미적 판단은 개인의 첫 반응을 출발점으로 삼되 작품의 확인 가능한 특징, 반복 비교로 기른 주의, 장르와 역사적 맥락을 이유로 제시하며 다수결과 전문가 권위를 함께 점검합니다.",
+      "미적 판단은 개인의 첫 반응에서 출발하되 작품의 확인 가능한 특징, 반복 비교로 기른 주의, 장르와 역사적 맥락을 이유로 내놓으며 다수결과 전문가 권위를 함께 점검한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "aesthetic-judgment",
-        role: "미적 판단이 생활 사례의 판단을 어떻게 나누는지 설명합니다.",
+        role: "미적 판단이 생활 사례의 판단을 어떻게 나누는지 설명한다.",
       },
       {
         id: "trained-taste",
-        role: "훈련된 취향이 생활 사례의 판단을 어떻게 나누는지 설명합니다.",
+        role: "훈련된 취향이 생활 사례의 판단을 어떻게 나누는지 설명한다.",
       },
       {
         id: "aesthetic-context",
-        role: "미적 맥락이 생활 사례의 판단을 어떻게 나누는지 설명합니다.",
+        role: "미적 맥락이 생활 사례의 판단을 어떻게 나누는지 설명한다.",
       },
     ],
     conceptExplanations: [
@@ -243602,72 +243602,72 @@ export const ARTICLE_LEARNING: Readonly<
         id: "aesthetic-judgment",
         sectionId: "names",
         intuition:
-          "미적 판단을 일상어로 먼저 구분한 뒤 사례의 어느 판단이 달라지는지 봅니다.",
-        workedExample: "늦어진 박자가 앞 주제를 불안하게 바꾼다고 설명합니다.",
-        boundary: "좋아한다는 개인 보고나 인기 순위와 그대로 같지 않습니다.",
+          "미적 판단을 일상어로 먼저 구분한 뒤 사례의 어느 판단이 달라지는지 본다.",
+        workedExample: "늦어진 박자 때문에 앞 주제가 불안해진다고 설명한다.",
+        boundary: "좋아한다는 개인 보고나 인기 순위와 그대로 같지는 않다.",
       },
       {
         id: "trained-taste",
         sectionId: "names",
         intuition:
-          "훈련된 취향을 일상어로 먼저 구분한 뒤 사례의 어느 판단이 달라지는지 봅니다.",
-        workedExample: "세 연주를 비교해 속도 변화와 해석 차이를 듣습니다.",
+          "훈련된 취향을 일상어로 먼저 구분한 뒤 사례의 어느 판단이 달라지는지 본다.",
+        workedExample: "세 연주를 비교하며 속도 변화와 해석 차이를 듣는다.",
         boundary:
-          "전문가가 언제나 옳거나 모두 같은 취향을 가져야 한다는 뜻은 아닙니다.",
+          "전문가가 언제나 옳다거나 모두의 취향이 같아야 한다는 뜻은 아니다.",
       },
       {
         id: "aesthetic-context",
         sectionId: "names",
         intuition:
-          "미적 맥락을 일상어로 먼저 구분한 뒤 사례의 어느 판단이 달라지는지 봅니다.",
-        workedExample: "늦춘 박자를 해당 연주 전통 안에서 해석합니다.",
+          "미적 맥락을 일상어로 먼저 구분한 뒤 사례의 어느 판단이 달라지는지 본다.",
+        workedExample: "늦춘 박자를 해당 연주 전통 안에서 해석한다.",
         boundary:
-          "맥락을 알면 작품을 반드시 좋아하거나 비판할 수 없다는 뜻은 아닙니다.",
+          "맥락을 알면 작품을 반드시 좋아하거나 비판할 수 없다는 뜻은 아니다.",
       },
     ],
     conceptStages: [
       {
         label: "1단계 · 미적 판단",
-        relation: "사례에서 첫 구분을 만듭니다.",
+        relation: "사례에서 첫 구분을 만든다.",
         concepts: ["aesthetic-judgment"],
       },
       {
         label: "2단계 · 훈련된 취향",
-        relation: "첫 구분을 다른 조건과 연결합니다.",
+        relation: "첫 구분을 다른 조건과 연결한다.",
         concepts: ["trained-taste"],
       },
       {
         label: "3단계 · 미적 맥락",
-        relation: "전체 판단의 적용 범위와 한계를 검사합니다.",
+        relation: "전체 판단의 적용 범위와 한계를 검사한다.",
         concepts: ["aesthetic-context"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "생활 사례에서 처음 갈리는 두 판단을 설명하세요.",
+        question: "생활 사례에서 처음 갈리는 두 판단은 무엇인지 설명해 보자.",
         answerChecklist: ["case", "서로 다른 기준", "판단 결과"],
         requiredConcepts: ["aesthetic-judgment"],
         sectionId: "case",
       },
       {
         level: "basic",
-        question: "미적 판단의 뜻과 사례를 설명하세요.",
+        question: "미적 판단은 무엇을 뜻하고 어떤 사례로 설명할 수 있을까?",
         answerChecklist: [
           "미적 판단",
-          "늦어진 박자가 앞 주제를 불안하게 바꾼다고 설명합니다.",
-          "좋아한다는 개인 보고나 인기 순위와 그대로 같지 않습니다.",
+          "늦어진 박자 때문에 앞 주제가 불안해진다고 설명한다.",
+          "좋아한다는 개인 보고나 인기 순위와 그대로 같지는 않다.",
         ],
         requiredConcepts: ["trained-taste"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "훈련된 취향이 첫 개념과 다른 역할을 설명하세요.",
+        question: "훈련된 취향은 첫 개념과 어떤 다른 역할을 할까?",
         answerChecklist: [
           "훈련된 취향",
           "차이",
-          "세 연주를 비교해 속도 변화와 해석 차이를 듣습니다.",
+          "세 연주를 비교하며 속도 변화와 해석 차이를 듣는다.",
         ],
         requiredConcepts: ["aesthetic-context"],
         sectionId: "names",
@@ -243675,10 +243675,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "같은 박자 늦추기를 평가할 때 미적 맥락이 판단을 바꾸는 이유를 설명하세요.",
+          "같은 박자 늦추기를 평가할 때 미적 맥락이 판단을 바꾸는 까닭은 무엇일까?",
         answerChecklist: [
           "미적 맥락",
-          "늦춘 박자를 해당 연주 전통 안에서 해석합니다.",
+          "늦춘 박자를 해당 연주 전통 안에서 해석한다.",
           "적용 범위",
         ],
         requiredConcepts: ["aesthetic-judgment"],
@@ -243686,7 +243686,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "두 출처가 각각 어떤 질문에 쓰이는지 구분하세요.",
+        question: "두 출처는 각각 어떤 질문에 쓰이는지 구분해 보자.",
         answerChecklist: [
           "David Hume · Of the Standard of Taste",
           "Stanford Encyclopedia of Philosophy · The Concept of the Aesthetic",
@@ -243698,7 +243698,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "설명용 숫자를 실제 통계나 판정식으로 쓰면 안 되는 이유를 설명하세요.",
+          "설명용 숫자를 실제 통계나 판정식으로 쓰면 안 되는 까닭은 무엇일까?",
         answerChecklist: ["설명용 가정", "단위와 측정", "경계"],
         requiredConcepts: ["aesthetic-context"],
         sectionId: "limits",
@@ -243706,7 +243706,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "핵심 사례의 조건 하나를 바꿔 세 개념으로 결과를 다시 판단하세요.",
+          "핵심 사례의 조건 하나를 바꾸고 세 개념으로 결과를 다시 판단해 보자.",
         answerChecklist: [
           "조건 변경",
           "aesthetic-judgment",
@@ -243723,7 +243723,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "첫 출처의 주장을 현대 사례에 적용할 때 남는 한계를 반례와 함께 쓰세요.",
+          "첫 출처의 주장을 현대 사례에 적용할 때 남는 한계는 무엇인지 반례와 함께 써 보자.",
         answerChecklist: ["원문 맥락", "현대 사례", "반례"],
         requiredConcepts: [
           "aesthetic-judgment",
@@ -243735,7 +243735,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 번째 출처의 분류가 결론을 자동으로 정하지 않는 이유를 설명하세요.",
+          "두 번째 출처의 분류가 결론을 자동으로 정하지 않는 까닭은 무엇일까?",
         answerChecklist: ["이론 비교", "추가 전제", "판단 목적"],
         requiredConcepts: [
           "aesthetic-judgment",
@@ -243747,7 +243747,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 글의 질문이 인접한 기존 글의 질문과 어디서 갈리는지 설명하세요.",
+          "이 글의 질문은 인접한 기존 글의 질문과 어디서 갈릴까?",
         answerChecklist: ["소유 범위", "재사용", "개념 경계"],
         requiredConcepts: [
           "aesthetic-judgment",
@@ -243761,26 +243761,26 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "David Hume · Of the Standard of Taste",
         href: "https://www.earlymoderntexts.com/assets/pdfs/hume1757essay2.pdf",
-        problem: "생활 사례와 연결할 핵심 구분 또는 원전의 문제를 확인합니다.",
+        problem: "생활 사례와 연결할 핵심 구분 또는 원전의 문제를 확인한다.",
         contribution:
-          "본문의 핵심 사례에 적용할 1차 논증 또는 중심 개념을 제공합니다.",
-        assumptions: "번역·문헌 맥락·사례의 설명용 수치를 구분합니다.",
-        evidenceScope: "원전 또는 핵심 텍스트의 논증 범위입니다.",
+          "본문의 핵심 사례에 적용할 1차 논증 또는 중심 개념을 제공한다.",
+        assumptions: "번역·문헌 맥락·사례의 설명용 수치를 구분한다.",
+        evidenceScope: "원전 또는 핵심 텍스트의 논증 범위다.",
         notClaim:
-          "흄의 판단자 조건을 기존 전문가 집단의 무오류나 사회적 배제의 정당화로 쓰지 않습니다.",
+          "흄의 판단자 조건을 기존 전문가 집단의 무오류나 사회적 배제의 정당화로 쓰지 않는다.",
         sectionId: "source",
       },
       {
         title:
           "Stanford Encyclopedia of Philosophy · The Concept of the Aesthetic",
         href: "https://plato.stanford.edu/entries/aesthetic-concept/",
-        problem: "첫 자료가 남긴 쟁점을 현대 논쟁의 분류와 대조합니다.",
+        problem: "첫 자료가 남긴 쟁점을 현대 논쟁의 분류와 대조한다.",
         contribution:
-          "주요 입장과 반론의 범위를 비교할 학술 개관을 제공합니다.",
-        assumptions: "번역·문헌 맥락·사례의 설명용 수치를 구분합니다.",
-        evidenceScope: "동료 검토 학술 개관이 정리한 논쟁 범위입니다.",
+          "주요 입장과 반론의 범위를 비교할 학술 개관을 제공한다.",
+        assumptions: "번역·문헌 맥락·사례의 설명용 수치를 구분한다.",
+        evidenceScope: "동료 검토를 거친 학술 개관이 정리한 논쟁 범위다.",
         notClaim:
-          "한 매체의 기준을 음악·그림·건축·음식 전체에 그대로 일반화하지 않습니다.",
+          "한 매체의 기준을 음악·그림·건축·음식 전체에 그대로 일반화하지 않는다.",
         sectionId: "comparison",
       },
     ],
@@ -243788,22 +243788,22 @@ export const ARTICLE_LEARNING: Readonly<
   "philosophy-topics/meaning-in-life-attraction-worth-and-commitment": {
     entryLevel: true,
     entryNote:
-      "일주일의 깨어 있는 100시간을 생계·돌봄·관계·선택한 활동으로 나눈 시간표에서 시작합니다.",
+      "일주일에 깨어 있는 100시간을 생계·돌봄·관계·선택한 활동으로 나눈 시간표에서 시작한다.",
     coreIdea:
-      "삶의 의미는 순간 행복이나 도덕 점수 하나보다 사람이 마음을 두는 활동과 독립적으로 가치 있는 대상이 지속적이고 수정 가능한 참여 속에서 만나는지 살펴야 합니다.",
+      "삶의 의미는 순간의 행복이나 도덕 점수 하나보다, 사람이 마음을 두는 활동과 독립적으로 가치 있는 대상이 오래 이어지고 고칠 수도 있는 참여 속에서 만나는지를 살펴야 한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "subjective-attraction-meaning",
-        role: "주관적 끌림이 생활 사례의 판단을 어떻게 나누는지 설명합니다.",
+        role: "주관적 끌림이 생활 사례의 판단을 어떻게 나누는지 설명한다.",
       },
       {
         id: "objective-worth-meaning",
-        role: "객관적 가치이 생활 사례의 판단을 어떻게 나누는지 설명합니다.",
+        role: "객관적 가치가 생활 사례의 판단을 어떻게 나누는지 설명한다.",
       },
       {
         id: "hybrid-meaning-in-life",
-        role: "의미의 결합 관점이 생활 사례의 판단을 어떻게 나누는지 설명합니다.",
+        role: "의미의 결합 관점이 생활 사례의 판단을 어떻게 나누는지 설명한다.",
       },
     ],
     conceptExplanations: [
@@ -243811,74 +243811,74 @@ export const ARTICLE_LEARNING: Readonly<
         id: "subjective-attraction-meaning",
         sectionId: "names",
         intuition:
-          "주관적 끌림을 일상어로 먼저 구분한 뒤 사례의 어느 판단이 달라지는지 봅니다.",
-        workedExample: "과학을 설명하는 일이 좋아 매주 수업을 준비합니다.",
+          "주관적 끌림을 일상어로 먼저 구분한 뒤 사례의 어느 판단이 달라지는지 본다.",
+        workedExample: "과학을 설명하는 일이 좋아 매주 수업을 준비한다.",
         boundary:
-          "강한 욕구만 있으면 대상과 결과에 관계없이 의미 있다는 뜻은 아닙니다.",
+          "강한 욕구만 있으면 대상과 결과에 관계없이 의미 있다는 뜻은 아니다.",
       },
       {
         id: "objective-worth-meaning",
         sectionId: "names",
         intuition:
-          "객관적 가치을 일상어로 먼저 구분한 뒤 사례의 어느 판단이 달라지는지 봅니다.",
-        workedExample: "교육 기회를 넓히고 아이의 이해를 돕는 가치를 봅니다.",
+          "객관적 가치를 일상어로 먼저 구분한 뒤 사례의 어느 판단이 달라지는지 본다.",
+        workedExample: "교육 기회를 넓히고 아이의 이해를 돕는 가치를 본다.",
         boundary:
-          "권위가 지정한 일에 무관심하게 복종하면 충분하다는 뜻은 아닙니다.",
+          "권위가 지정한 일에 무관심하게 복종하면 충분하다는 뜻은 아니다.",
       },
       {
         id: "hybrid-meaning-in-life",
         sectionId: "names",
         intuition:
-          "의미의 결합 관점을 일상어로 먼저 구분한 뒤 사례의 어느 판단이 달라지는지 봅니다.",
+          "의미의 결합 관점을 일상어로 먼저 구분한 뒤 사례의 어느 판단이 달라지는지 본다.",
         workedExample:
-          "가르칠 관심이 실제 관계와 도움 속에서 능력과 약속으로 자랍니다.",
+          "가르칠 관심이 실제 관계와 도움 속에서 능력과 약속으로 자란다.",
         boundary:
-          "끌림과 가치를 숫자로 더하면 의미 점수가 나온다는 이론은 아닙니다.",
+          "끌림과 가치를 숫자로 더하면 의미 점수가 나온다는 이론은 아니다.",
       },
     ],
     conceptStages: [
       {
         label: "1단계 · 주관적 끌림",
-        relation: "사례에서 첫 구분을 만듭니다.",
+        relation: "사례에서 첫 구분을 만든다.",
         concepts: ["subjective-attraction-meaning"],
       },
       {
         label: "2단계 · 객관적 가치",
-        relation: "첫 구분을 다른 조건과 연결합니다.",
+        relation: "첫 구분을 다른 조건과 연결한다.",
         concepts: ["objective-worth-meaning"],
       },
       {
         label: "3단계 · 의미의 결합 관점",
-        relation: "전체 판단의 적용 범위와 한계를 검사합니다.",
+        relation: "전체 판단의 적용 범위와 한계를 검사한다.",
         concepts: ["hybrid-meaning-in-life"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "생활 사례에서 처음 갈리는 두 판단을 설명하세요.",
+        question: "생활 사례에서 처음 갈리는 두 판단은 무엇일까?",
         answerChecklist: ["case", "서로 다른 기준", "판단 결과"],
         requiredConcepts: ["subjective-attraction-meaning"],
         sectionId: "case",
       },
       {
         level: "basic",
-        question: "주관적 끌림의 뜻과 사례를 설명하세요.",
+        question: "주관적 끌림의 뜻과 사례는 무엇일까?",
         answerChecklist: [
           "주관적 끌림",
-          "과학을 설명하는 일이 좋아 매주 수업을 준비합니다.",
-          "강한 욕구만 있으면 대상과 결과에 관계없이 의미 있다는 뜻은 아닙니다.",
+          "과학을 설명하는 일이 좋아 매주 수업을 준비한다.",
+          "강한 욕구만 있으면 대상과 결과에 관계없이 의미 있다는 뜻은 아니다.",
         ],
         requiredConcepts: ["objective-worth-meaning"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "객관적 가치이 첫 개념과 다른 역할을 설명하세요.",
+        question: "객관적 가치가 첫 개념과 다르게 맡는 역할은 무엇일까?",
         answerChecklist: [
           "객관적 가치",
           "차이",
-          "교육 기회를 넓히고 아이의 이해를 돕는 가치를 봅니다.",
+          "교육 기회를 넓히고 아이의 이해를 돕는 가치를 본다.",
         ],
         requiredConcepts: ["hybrid-meaning-in-life"],
         sectionId: "names",
@@ -243886,10 +243886,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "지역 과학 수업 사례에 의미의 결합 관점을 적용해 끌림과 가치의 관계를 설명하세요.",
+          "지역 과학 수업 사례에 의미의 결합 관점을 적용하면 끌림과 가치의 관계는 어떻게 설명될까?",
         answerChecklist: [
           "의미의 결합 관점",
-          "가르칠 관심이 실제 관계와 도움 속에서 능력과 약속으로 자랍니다.",
+          "가르칠 관심이 실제 관계와 도움 속에서 능력과 약속으로 자란다.",
           "적용 범위",
         ],
         requiredConcepts: ["subjective-attraction-meaning"],
@@ -243897,7 +243897,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "두 출처가 각각 어떤 질문에 쓰이는지 구분하세요.",
+        question: "두 출처는 각각 어떤 질문에 쓰일까?",
         answerChecklist: [
           "Aristotle · Nicomachean Ethics, Book I",
           "Stanford Encyclopedia of Philosophy · The Meaning of Life",
@@ -243909,7 +243909,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "설명용 숫자를 실제 통계나 판정식으로 쓰면 안 되는 이유를 설명하세요.",
+          "설명용 숫자를 실제 통계나 판정식으로 쓰면 안 되는 이유는 무엇일까?",
         answerChecklist: ["설명용 가정", "단위와 측정", "경계"],
         requiredConcepts: ["hybrid-meaning-in-life"],
         sectionId: "limits",
@@ -243917,7 +243917,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "핵심 사례의 조건 하나를 바꿔 세 개념으로 결과를 다시 판단하세요.",
+          "핵심 사례의 조건 하나를 바꾸면 세 개념으로 본 결과는 어떻게 달라질까?",
         answerChecklist: [
           "조건 변경",
           "subjective-attraction-meaning",
@@ -243934,7 +243934,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "첫 출처의 주장을 현대 사례에 적용할 때 남는 한계를 반례와 함께 쓰세요.",
+          "첫 출처의 주장을 현대 사례에 적용할 때 남는 한계는 무엇일까? 반례와 함께 써 보자.",
         answerChecklist: ["원문 맥락", "현대 사례", "반례"],
         requiredConcepts: [
           "subjective-attraction-meaning",
@@ -243946,7 +243946,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 번째 출처의 분류가 결론을 자동으로 정하지 않는 이유를 설명하세요.",
+          "두 번째 출처의 분류가 결론을 자동으로 정하지 않는 이유는 무엇일까?",
         answerChecklist: ["이론 비교", "추가 전제", "판단 목적"],
         requiredConcepts: [
           "subjective-attraction-meaning",
@@ -243958,7 +243958,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 글의 질문이 인접한 기존 글의 질문과 어디서 갈리는지 설명하세요.",
+          "이 글의 질문은 인접한 기존 글의 질문과 어디서 갈릴까?",
         answerChecklist: ["소유 범위", "재사용", "개념 경계"],
         requiredConcepts: [
           "subjective-attraction-meaning",
@@ -243972,25 +243972,25 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "Aristotle · Nicomachean Ethics, Book I",
         href: "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0054%3Abook%3D1%3Achapter%3D7",
-        problem: "생활 사례와 연결할 핵심 구분 또는 원전의 문제를 확인합니다.",
+        problem: "생활 사례와 연결할 핵심 구분 또는 원전의 문제를 확인한다.",
         contribution:
-          "본문의 핵심 사례에 적용할 1차 논증 또는 중심 개념을 제공합니다.",
-        assumptions: "번역·문헌 맥락·사례의 설명용 수치를 구분합니다.",
-        evidenceScope: "원전 또는 핵심 텍스트의 논증 범위입니다.",
+          "본문의 핵심 사례에 적용할 1차 논증 또는 중심 개념을 제공한다.",
+        assumptions: "번역·문헌 맥락·사례의 설명용 수치를 구분한다.",
+        evidenceScope: "원전 또는 핵심 텍스트의 논증 범위다.",
         notClaim:
-          "고대 폴리스의 시민관과 기능 논증을 현대 삶의 유일한 정답으로 일반화하지 않습니다.",
+          "고대 폴리스의 시민관과 기능 논증을 현대 삶의 유일한 정답으로 일반화하지 않는다.",
         sectionId: "source",
       },
       {
         title: "Stanford Encyclopedia of Philosophy · The Meaning of Life",
         href: "https://plato.stanford.edu/entries/life-meaning/",
-        problem: "첫 자료가 남긴 쟁점을 현대 논쟁의 분류와 대조합니다.",
+        problem: "첫 자료가 남긴 쟁점을 현대 논쟁의 분류와 대조한다.",
         contribution:
-          "주요 입장과 반론의 범위를 비교할 학술 개관을 제공합니다.",
-        assumptions: "번역·문헌 맥락·사례의 설명용 수치를 구분합니다.",
-        evidenceScope: "동료 검토 학술 개관이 정리한 논쟁 범위입니다.",
+          "주요 입장과 반론의 범위를 비교할 학술 개관을 제공한다.",
+        assumptions: "번역·문헌 맥락·사례의 설명용 수치를 구분한다.",
+        evidenceScope: "동료 검토 학술 개관이 정리한 논쟁 범위다.",
         notClaim:
-          "현대 이론의 분류가 개인에게 열정을 찾으라고 요구하거나 구조적 제약을 지우지 않게 합니다.",
+          "현대 이론의 분류가 개인에게 열정을 찾으라고 요구하거나 구조적 제약을 지우지 않게 한다.",
         sectionId: "comparison",
       },
     ],
@@ -252980,22 +252980,22 @@ export const ARTICLE_LEARNING: Readonly<
   "philosophy-history/ancient-mediterranean-inquiry-virtue-and-control": {
     entryLevel: true,
     entryNote:
-      "운동선수가 쓸 수 있는 10시간을 6·2·2로 나누고 승리라는 결과와 구분하는 사례에서 시작합니다.",
+      "운동선수가 쓸 수 있는 10시간을 6·2·2로 나누고, 승리라는 결과와는 따로 놓는 사례에서 출발한다.",
     coreIdea:
-      "고대 지중해의 좋은 삶 논쟁은 믿음을 반례로 검사하고, 반복한 선택이 성품을 만든다고 보며, 책임질 행동과 통제할 수 없는 결과를 나누는 서로 다른 도구를 도시와 제국의 변화 속에서 발전시켰습니다.",
+      "고대 지중해의 좋은 삶 논쟁은 도시와 제국이 바뀌는 동안 서로 다른 도구를 발전시켰다. 믿음을 반례로 검사하는 일, 반복한 선택이 성품을 만든다고 보는 일, 책임질 행동과 통제할 수 없는 결과를 가르는 일이다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "socratic-elenchus",
-        role: "소크라테스식 문답 검사을 본문의 생활 사례·시간축·자료 범위에 연결합니다.",
+        role: "소크라테스식 문답 검사를 본문의 생활 사례와 시간 순서, 자료 범위에 이어 본다.",
       },
       {
         id: "aristotelian-habituated-virtue",
-        role: "아리스토텔레스의 습관화된 덕을 본문의 생활 사례·시간축·자료 범위에 연결합니다.",
+        role: "아리스토텔레스의 습관화된 덕을 본문의 생활 사례와 시간 순서, 자료 범위에 이어 본다.",
       },
       {
         id: "stoic-control-distinction",
-        role: "스토아의 통제 구분을 본문의 생활 사례·시간축·자료 범위에 연결합니다.",
+        role: "스토아의 통제 구분을 본문의 생활 사례와 시간 순서, 자료 범위에 이어 본다.",
       },
     ],
     conceptExplanations: [
@@ -253003,57 +253003,57 @@ export const ARTICLE_LEARNING: Readonly<
         id: "socratic-elenchus",
         sectionId: "names",
         intuition:
-          "상대가 내놓은 정의에서 질문과 반례로 모순 또는 앎의 한계를 드러내는 대화 방식입니다.",
+          "상대가 내놓은 정의에서 질문과 반례로 모순 또는 앎의 한계를 드러내는 대화 방식이다.",
         workedExample:
-          "‘연습이 많을수록 좋다’는 말에 부상과 수면 부족을 반례로 냅니다.",
+          "‘연습이 많을수록 좋다’는 말에 부상과 수면 부족을 반례로 낸다.",
         boundary:
-          "역사적 소크라테스의 정확한 발언을 모두 복원하는 방법은 아닙니다.",
+          "역사적 소크라테스의 정확한 발언을 모두 복원하는 방법은 아니다.",
       },
       {
         id: "aristotelian-habituated-virtue",
         sectionId: "names",
         intuition:
-          "좋은 선택을 반복하고 상황에 맞는 실천적 판단을 길러 좋은 삶을 이루는 성품 개념입니다.",
+          "좋은 선택을 반복하고 상황에 맞는 실천적 판단을 길러 좋은 삶을 이루는 성품 개념이다.",
         workedExample:
-          "용기만 밀어붙이지 않고 절제와 판단으로 6·2·2시간을 배분합니다.",
-        boundary: "한 번의 승리나 사회적 평판을 덕과 같게 보지 않습니다.",
+          "용기만 밀어붙이지 않고 절제와 판단을 함께 써서 6·2·2시간을 배분한다.",
+        boundary: "한 번의 승리나 사회적 평판을 덕과 같게 보지 않는다.",
       },
       {
         id: "stoic-control-distinction",
         sectionId: "names",
         intuition:
-          "자신의 판단·의도·행동과 몸·평판·승리처럼 완전히 맡을 수 없는 결과를 나누는 훈련입니다.",
+          "자신의 판단·의도·행동과, 몸·평판·승리처럼 완전히 맡을 수 없는 결과를 나누는 훈련이다.",
         workedExample:
-          "훈련 계획은 고치되 상대의 경기와 날씨를 명령할 수는 없습니다.",
-        boundary: "바꿀 수 있는 제도적 부당함까지 체념하라는 뜻은 아닙니다.",
+          "훈련 계획은 고치되 상대의 경기와 날씨를 명령할 수는 없다.",
+        boundary: "바꿀 수 있는 제도적 부당함까지 체념하라는 뜻은 아니다.",
       },
     ],
     conceptStages: [
       {
         label: "1단계 · 소크라테스식 문답 검사",
         relation:
-          "같은 사례를 앞 단계보다 넓은 판단·제도·역사 범위에서 다시 읽습니다.",
+          "같은 사례를 앞 단계보다 넓은 판단·제도·역사 범위에서 다시 읽는다.",
         concepts: ["socratic-elenchus"],
       },
       {
         label: "2단계 · 아리스토텔레스의 습관화된 덕",
         relation:
-          "같은 사례를 앞 단계보다 넓은 판단·제도·역사 범위에서 다시 읽습니다.",
+          "같은 사례를 앞 단계보다 넓은 판단·제도·역사 범위에서 다시 읽는다.",
         concepts: ["aristotelian-habituated-virtue"],
       },
       {
         label: "3단계 · 스토아의 통제 구분",
         relation:
-          "같은 사례를 앞 단계보다 넓은 판단·제도·역사 범위에서 다시 읽습니다.",
+          "같은 사례를 앞 단계보다 넓은 판단·제도·역사 범위에서 다시 읽는다.",
         concepts: ["stoic-control-distinction"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "본문의 수치 사례에서 입력과 판단 순서를 설명하세요.",
+        question: "본문의 수치 사례에서 입력과 판단 순서를 설명해 보자.",
         answerChecklist: [
-          "훈련 6시간·수면과 식사 계획 2시간·회복 2시간은 선수가 선택하지만 승리는 보장할 수 없습니다.",
+          "훈련 6시간·수면과 식사 계획 2시간·회복 2시간은 선수가 고르지만 승리는 보장할 수 없다.",
           "설명용 수치와 역사적 통계의 구분",
           "행동 또는 판단의 다음 단계",
         ],
@@ -253063,11 +253063,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "소크라테스식 문답 검사의 뜻과 사례에서 맡는 역할을 설명하세요.",
+          "소크라테스식 문답 검사의 뜻과 사례에서 맡는 역할을 설명해 보자.",
         answerChecklist: [
           "소크라테스식 문답 검사",
-          "‘연습이 많을수록 좋다’는 말에 부상과 수면 부족을 반례로 냅니다.",
-          "역사적 소크라테스의 정확한 발언을 모두 복원하는 방법은 아닙니다.",
+          "‘연습이 많을수록 좋다’는 말에 부상과 수면 부족을 반례로 낸다.",
+          "역사적 소크라테스의 정확한 발언을 모두 복원하는 방법은 아니다.",
         ],
         requiredConcepts: ["socratic-elenchus"],
         sectionId: "names",
@@ -253075,22 +253075,22 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "아리스토텔레스의 습관화된 덕의 뜻과 사례에서 맡는 역할을 설명하세요.",
+          "아리스토텔레스의 습관화된 덕의 뜻과 사례에서 맡는 역할을 설명해 보자.",
         answerChecklist: [
           "아리스토텔레스의 습관화된 덕",
-          "용기만 밀어붙이지 않고 절제와 판단으로 6·2·2시간을 배분합니다.",
-          "한 번의 승리나 사회적 평판을 덕과 같게 보지 않습니다.",
+          "용기만 밀어붙이지 않고 절제와 판단을 함께 써서 6·2·2시간을 배분한다.",
+          "한 번의 승리나 사회적 평판을 덕과 같게 보지 않는다.",
         ],
         requiredConcepts: ["aristotelian-habituated-virtue"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "스토아의 통제 구분의 뜻과 사례에서 맡는 역할을 설명하세요.",
+        question: "스토아의 통제 구분의 뜻과 사례에서 맡는 역할을 설명해 보자.",
         answerChecklist: [
           "스토아의 통제 구분",
-          "훈련 계획은 고치되 상대의 경기와 날씨를 명령할 수는 없습니다.",
-          "바꿀 수 있는 제도적 부당함까지 체념하라는 뜻은 아닙니다.",
+          "훈련 계획은 고치되 상대의 경기와 날씨를 명령할 수는 없다.",
+          "바꿀 수 있는 제도적 부당함까지 체념하라는 뜻은 아니다.",
         ],
         requiredConcepts: ["stoic-control-distinction"],
         sectionId: "names",
@@ -253098,10 +253098,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "첫 번째 자료가 직접 다루는 범위와 이 글이 그 자료에서 가져온 판단을 설명하세요.",
+          "첫 번째 자료가 직접 다루는 범위와, 이 글이 그 자료에서 가져온 판단을 설명해 보자.",
         answerChecklist: [
           "MIT OpenCourseWare · Classics of Western Philosophy",
-          "플라톤·아리스토텔레스에서 근대 철학까지 질문·시대 변화·논증 훈련을 함께 두는 강의 범위를 확인합니다.",
+          "플라톤·아리스토텔레스에서 근대 철학까지 질문·시대 변화·논증 훈련을 함께 두는 강의 범위를 확인한다.",
           "자료가 직접 증명하지 않는 범위",
         ],
         requiredConcepts: ["socratic-elenchus"],
@@ -253110,10 +253110,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "두 번째 자료가 첫 자료를 어떻게 보완하거나 다른 논쟁을 여는지 설명하세요.",
+          "두 번째 자료가 첫 자료를 어떻게 보완하거나 다른 논쟁을 여는지 설명해 보자.",
         answerChecklist: [
           "Stanford Encyclopedia of Philosophy · Ancient Ethical Theory",
-          "소크라테스부터 헬레니즘 학파까지 좋은 삶에 관한 이견과 역사 순서를 확인합니다.",
+          "소크라테스부터 헬레니즘 학파까지 좋은 삶에 관한 이견과 역사 순서를 확인한다.",
           "시기·지역·문제의 차이",
         ],
         requiredConcepts: ["stoic-control-distinction"],
@@ -253122,7 +253122,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "사례의 숫자나 조건 하나를 바꾼 뒤 세 개념의 판단이 어떻게 달라지는지 설명하세요.",
+          "사례의 숫자나 조건 하나를 바꾼 뒤 세 개념의 판단이 어떻게 달라지는지 설명해 보자.",
         answerChecklist: ["조건 변경", "달라진 판단", "세 개념의 역할 구분"],
         requiredConcepts: [
           "socratic-elenchus",
@@ -253134,7 +253134,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "첫 자료의 강의 또는 개관 범위를 다른 지역·시대로 일반화할 때 생기는 반례를 제시하세요.",
+          "첫 자료의 강의 또는 개관 범위를 다른 지역·시대로 일반화할 때 생기는 반례를 들어 보자.",
         answerChecklist: ["원문 범위", "다른 지역 또는 시대", "일반화의 한계"],
         requiredConcepts: [
           "socratic-elenchus",
@@ -253145,7 +253145,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 자료를 하나의 발전 단계로 합치면 사라지는 이견과 자료의 성격 차이를 설명하세요.",
+          "두 자료를 하나의 발전 단계로 합치면 사라지는 이견과 자료의 성격 차이를 설명해 보자.",
         answerChecklist: [
           "자료별 질문",
           "내부 이견",
@@ -253161,7 +253161,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 글의 시간축이 포함한 사람과 문헌, 빠뜨린 목소리와 제도를 나누고 다음 조사 계획을 세우세요.",
+          "이 글의 시간축이 포함한 사람과 문헌, 빠뜨린 목소리와 제도를 나누고 다음 조사 계획을 세워 보자.",
         answerChecklist: [
           "포함 범위",
           "배제되거나 적게 남은 목소리",
@@ -253180,28 +253180,28 @@ export const ARTICLE_LEARNING: Readonly<
         title: "MIT OpenCourseWare · Classics of Western Philosophy",
         href: "https://ocw.mit.edu/courses/24-01-classics-of-western-philosophy-spring-2016/pages/syllabus/",
         problem:
-          "철학적 주장과 역사적 배열을 어떤 문헌·강의 범위에서 확인할지 정합니다.",
+          "철학적 주장과 역사적 배열을 어떤 문헌·강의 범위에서 확인할지 정한다.",
         contribution:
-          "플라톤·아리스토텔레스에서 근대 철학까지 질문·시대 변화·논증 훈련을 함께 두는 강의 범위를 확인합니다.",
+          "플라톤·아리스토텔레스에서 근대 철학까지 질문·시대 변화·논증 훈련을 함께 두는 강의 범위를 확인한다.",
         assumptions:
-          "대학 강의와 학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아닙니다.",
-        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위입니다.",
+          "대학 강의와 학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아니다.",
+        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위다.",
         notClaim:
-          "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지 않습니다.",
+          "이 자료의 분류는 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지 않는다.",
         sectionId: "source",
       },
       {
         title: "Stanford Encyclopedia of Philosophy · Ancient Ethical Theory",
         href: "https://plato.stanford.edu/entries/ethics-ancient/",
         problem:
-          "철학적 주장과 역사적 배열을 어떤 문헌·강의 범위에서 확인할지 정합니다.",
+          "철학적 주장과 역사적 배열을 어떤 문헌·강의 범위에서 확인할지 정한다.",
         contribution:
-          "소크라테스부터 헬레니즘 학파까지 좋은 삶에 관한 이견과 역사 순서를 확인합니다.",
+          "소크라테스부터 헬레니즘 학파까지 좋은 삶에 관한 이견과 역사 순서를 확인한다.",
         assumptions:
-          "대학 강의와 학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아닙니다.",
-        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위입니다.",
+          "대학 강의와 학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아니다.",
+        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위다.",
         notClaim:
-          "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지 않습니다.",
+          "이 자료의 분류는 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지 않는다.",
         sectionId: "comparison",
       },
     ],
@@ -253209,22 +253209,22 @@ export const ARTICLE_LEARNING: Readonly<
   "philosophy-history/warring-states-china-care-ritual-and-standards": {
     entryLevel: true,
     entryNote:
-      "전쟁 중인 나라의 군비·구제·의례·행정 예산 100을 다시 나누는 사례에서 시작합니다.",
+      "전쟁 중인 나라의 군비·구제·의례·행정 예산 100을 다시 나누는 사례에서 출발한다.",
     coreIdea:
-      "전국시대 중국의 사상 경쟁은 전쟁과 부족한 자원을 앞에 두고 누구의 이익을 셀지, 반복된 의례가 사람을 어떻게 기를지, 직책과 성과를 어떤 표준으로 묶을지를 둘러싼 통치 논쟁이었습니다.",
+      "전국시대 중국의 사상 경쟁은 전쟁과 부족한 자원을 앞에 두고 누구의 이익을 셀지, 반복된 의례가 사람을 어떻게 기를지, 직책과 성과를 어떤 표준으로 묶을지를 둘러싼 통치 논쟁이었다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "mohist-impartial-care",
-        role: "묵가의 겸애을 본문의 생활 사례·시간축·자료 범위에 연결합니다.",
+        role: "묵가의 겸애를 본문의 생활 사례·시간축·자료 범위에 연결한다.",
       },
       {
         id: "fa-administrative-standards",
-        role: "행정 표준 fa을 본문의 생활 사례·시간축·자료 범위에 연결합니다.",
+        role: "행정 표준 fa를 본문의 생활 사례·시간축·자료 범위에 연결한다.",
       },
       {
         id: "warring-states-philosophical-competition",
-        role: "전국시대 사상 경쟁망을 본문의 생활 사례·시간축·자료 범위에 연결합니다.",
+        role: "전국시대 사상 경쟁망을 본문의 생활 사례·시간축·자료 범위에 연결한다.",
       },
     ],
     conceptExplanations: [
@@ -253232,59 +253232,59 @@ export const ARTICLE_LEARNING: Readonly<
         id: "mohist-impartial-care",
         sectionId: "names",
         intuition:
-          "자기 집단의 이익 때문에 다른 집과 나라를 해치지 않고 서로의 이익을 함께 고려하라는 묵가의 원리입니다.",
+          "자기 집단의 이익 때문에 다른 집과 나라를 해치지 말고 서로의 이익을 함께 고려하라는 묵가의 원리다.",
         workedExample:
-          "공격 전쟁과 과도한 의례 비용을 줄여 구제에 20을 더합니다.",
+          "공격 전쟁과 과도한 의례 비용을 줄여 구제에 20을 더한다.",
         boundary:
-          "가까운 사람에 대한 모든 감정을 똑같게 만들라는 명령은 아닙니다.",
+          "가까운 사람에 대한 모든 감정을 똑같게 만들라는 명령은 아니다.",
       },
       {
         id: "fa-administrative-standards",
         sectionId: "names",
         intuition:
-          "관리의 말·성과·직책·상벌을 반복 가능한 기준에 맞춰 조직을 통제하는 전국시대의 행정 개념입니다.",
+          "관리의 말·성과·직책·상벌을 반복 가능한 기준에 맞춰 조직을 통제하는 전국시대의 행정 개념이다.",
         workedExample:
-          "구제 40이 실제 곡물과 의료로 전달됐는지 기준과 기록으로 확인합니다.",
+          "구제 40이 실제 곡물과 의료로 전달됐는지 기준과 기록으로 확인한다.",
         boundary:
-          "군주 권력을 헌법으로 제한하는 현대 법치와 같은 뜻은 아닙니다.",
+          "군주 권력을 헌법으로 제한하는 현대 법치와 같은 뜻은 아니다.",
       },
       {
         id: "warring-states-philosophical-competition",
         sectionId: "names",
         intuition:
-          "유가·묵가·도가·법가로 후대에 분류된 저자와 문헌이 서로 비판하고 개념을 빌리며 통치 답안을 바꾼 논쟁망입니다.",
+          "유가·묵가·도가·법가로 후대에 분류된 저자와 문헌이 서로 비판하고 개념을 빌리며 통치 답안을 바꾼 논쟁망이다.",
         workedExample:
-          "같은 예산 100을 관계·공익·무위·표준이라는 다른 기준으로 평가합니다.",
+          "같은 예산 100을 관계·공익·무위·표준이라는 다른 기준으로 평가한다.",
         boundary:
-          "당시 사상가가 네 개의 고정된 학교 중 하나에만 속했다는 뜻은 아닙니다.",
+          "당시 사상가가 네 개의 고정된 학교 중 하나에만 속했다는 뜻은 아니다.",
       },
     ],
     conceptStages: [
       {
         label: "1단계 · 묵가의 겸애",
         relation:
-          "같은 사례를 앞 단계보다 넓은 판단·제도·역사 범위에서 다시 읽습니다.",
+          "같은 사례를 앞 단계보다 넓은 판단·제도·역사 범위에서 다시 읽는다.",
         concepts: ["mohist-impartial-care"],
       },
       {
         label: "2단계 · 행정 표준 fa",
         relation:
-          "같은 사례를 앞 단계보다 넓은 판단·제도·역사 범위에서 다시 읽습니다.",
+          "같은 사례를 앞 단계보다 넓은 판단·제도·역사 범위에서 다시 읽는다.",
         concepts: ["fa-administrative-standards"],
       },
       {
         label: "3단계 · 전국시대 사상 경쟁망",
         relation:
-          "같은 사례를 앞 단계보다 넓은 판단·제도·역사 범위에서 다시 읽습니다.",
+          "같은 사례를 앞 단계보다 넓은 판단·제도·역사 범위에서 다시 읽는다.",
         concepts: ["warring-states-philosophical-competition"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "본문의 수치 사례에서 입력과 판단 순서를 설명하세요.",
+        question: "본문의 수치 사례에서 입력과 판단 순서는 어떻게 되는가?",
         answerChecklist: [
-          "예산 100에서 군비 50→35와 큰 의례 20→10으로 남긴 25를 구제 20→40과 행정 10→15에 옮깁니다.",
+          "예산 100에서 군비 50→35와 큰 의례 20→10으로 남긴 25를 구제 20→40과 행정 10→15에 옮긴다.",
           "설명용 수치와 역사적 통계의 구분",
           "행동 또는 판단의 다음 단계",
         ],
@@ -253293,22 +253293,22 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "묵가의 겸애의 뜻과 사례에서 맡는 역할을 설명하세요.",
+        question: "묵가의 겸애는 무슨 뜻이고 사례에서 어떤 역할을 맡는가?",
         answerChecklist: [
           "묵가의 겸애",
-          "공격 전쟁과 과도한 의례 비용을 줄여 구제에 20을 더합니다.",
-          "가까운 사람에 대한 모든 감정을 똑같게 만들라는 명령은 아닙니다.",
+          "공격 전쟁과 과도한 의례 비용을 줄여 구제에 20을 더한다.",
+          "가까운 사람에 대한 모든 감정을 똑같게 만들라는 명령은 아니다.",
         ],
         requiredConcepts: ["mohist-impartial-care"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "행정 표준 fa의 뜻과 사례에서 맡는 역할을 설명하세요.",
+        question: "행정 표준 fa는 무슨 뜻이고 사례에서 어떤 역할을 맡는가?",
         answerChecklist: [
           "행정 표준 fa",
-          "구제 40이 실제 곡물과 의료로 전달됐는지 기준과 기록으로 확인합니다.",
-          "군주 권력을 헌법으로 제한하는 현대 법치와 같은 뜻은 아닙니다.",
+          "구제 40이 실제 곡물과 의료로 전달됐는지 기준과 기록으로 확인한다.",
+          "군주 권력을 헌법으로 제한하는 현대 법치와 같은 뜻은 아니다.",
         ],
         requiredConcepts: ["fa-administrative-standards"],
         sectionId: "names",
@@ -253316,11 +253316,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "전국시대 사상 경쟁망의 뜻과 사례에서 맡는 역할을 설명하세요.",
+          "전국시대 사상 경쟁망은 무슨 뜻이고 사례에서 어떤 역할을 맡는가?",
         answerChecklist: [
           "전국시대 사상 경쟁망",
-          "같은 예산 100을 관계·공익·무위·표준이라는 다른 기준으로 평가합니다.",
-          "당시 사상가가 네 개의 고정된 학교 중 하나에만 속했다는 뜻은 아닙니다.",
+          "같은 예산 100을 관계·공익·무위·표준이라는 다른 기준으로 평가한다.",
+          "당시 사상가가 네 개의 고정된 학교 중 하나에만 속했다는 뜻은 아니다.",
         ],
         requiredConcepts: ["warring-states-philosophical-competition"],
         sectionId: "names",
@@ -253328,10 +253328,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "첫 번째 자료가 직접 다루는 범위와 이 글이 그 자료에서 가져온 판단을 설명하세요.",
+          "첫 번째 자료가 직접 다루는 범위는 어디까지이고, 이 글은 그 자료에서 어떤 판단을 가져왔는가?",
         answerChecklist: [
           "Stanford Encyclopedia of Philosophy · Mohism",
-          "묵가의 겸애·비공·절용과 윤리·정치·논리의 연결을 확인합니다.",
+          "묵가의 겸애·비공·절용과 윤리·정치·논리의 연결을 확인한다.",
           "자료가 직접 증명하지 않는 범위",
         ],
         requiredConcepts: ["mohist-impartial-care"],
@@ -253340,10 +253340,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "두 번째 자료가 첫 자료를 어떻게 보완하거나 다른 논쟁을 여는지 설명하세요.",
+          "두 번째 자료는 첫 자료를 어떻게 보완하거나 다른 논쟁을 여는가?",
         answerChecklist: [
           "Stanford Encyclopedia of Philosophy · Legalism in Chinese Philosophy",
-          "fa를 법률 하나로 번역하기 어려운 이유와 표준·기술·권세의 차이를 확인합니다.",
+          "fa를 법률 하나로 번역하기 어려운 이유와 표준·기술·권세의 차이를 확인한다.",
           "시기·지역·문제의 차이",
         ],
         requiredConcepts: ["warring-states-philosophical-competition"],
@@ -253352,7 +253352,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "사례의 숫자나 조건 하나를 바꾼 뒤 세 개념의 판단이 어떻게 달라지는지 설명하세요.",
+          "사례의 숫자나 조건 하나를 바꾸면 세 개념의 판단은 어떻게 달라지는가?",
         answerChecklist: ["조건 변경", "달라진 판단", "세 개념의 역할 구분"],
         requiredConcepts: [
           "mohist-impartial-care",
@@ -253364,7 +253364,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "첫 자료의 강의 또는 개관 범위를 다른 지역·시대로 일반화할 때 생기는 반례를 제시하세요.",
+          "첫 자료의 강의 또는 개관 범위를 다른 지역·시대로 일반화할 때 어떤 반례가 생기는가?",
         answerChecklist: ["원문 범위", "다른 지역 또는 시대", "일반화의 한계"],
         requiredConcepts: [
           "mohist-impartial-care",
@@ -253375,7 +253375,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 자료를 하나의 발전 단계로 합치면 사라지는 이견과 자료의 성격 차이를 설명하세요.",
+          "두 자료를 하나의 발전 단계로 합치면 어떤 이견과 자료의 성격 차이가 사라지는가?",
         answerChecklist: [
           "자료별 질문",
           "내부 이견",
@@ -253391,7 +253391,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 글의 시간축이 포함한 사람과 문헌, 빠뜨린 목소리와 제도를 나누고 다음 조사 계획을 세우세요.",
+          "이 글의 시간축은 어떤 사람과 문헌을 포함했고 어떤 목소리와 제도를 빠뜨렸으며, 다음 조사는 어떻게 할 것인가?",
         answerChecklist: [
           "포함 범위",
           "배제되거나 적게 남은 목소리",
@@ -253410,14 +253410,14 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Stanford Encyclopedia of Philosophy · Mohism",
         href: "https://plato.stanford.edu/entries/mohism/",
         problem:
-          "철학적 주장과 역사적 배열을 어떤 문헌·강의 범위에서 확인할지 정합니다.",
+          "철학적 주장과 역사적 배열을 어떤 문헌·강의 범위에서 확인할지 정한다.",
         contribution:
-          "묵가의 겸애·비공·절용과 윤리·정치·논리의 연결을 확인합니다.",
+          "묵가의 겸애·비공·절용과 윤리·정치·논리의 연결을 확인한다.",
         assumptions:
-          "대학 강의와 학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아닙니다.",
-        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위입니다.",
+          "대학 강의와 학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아니다.",
+        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위다.",
         notClaim:
-          "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지 않습니다.",
+          "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지 않는다.",
         sectionId: "source",
       },
       {
@@ -253425,14 +253425,14 @@ export const ARTICLE_LEARNING: Readonly<
           "Stanford Encyclopedia of Philosophy · Legalism in Chinese Philosophy",
         href: "https://plato.stanford.edu/entries/chinese-legalism/",
         problem:
-          "철학적 주장과 역사적 배열을 어떤 문헌·강의 범위에서 확인할지 정합니다.",
+          "철학적 주장과 역사적 배열을 어떤 문헌·강의 범위에서 확인할지 정한다.",
         contribution:
-          "fa를 법률 하나로 번역하기 어려운 이유와 표준·기술·권세의 차이를 확인합니다.",
+          "fa를 법률 하나로 번역하기 어려운 이유와 표준·기술·권세의 차이를 확인한다.",
         assumptions:
-          "대학 강의와 학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아닙니다.",
-        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위입니다.",
+          "대학 강의와 학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아니다.",
+        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위다.",
         notClaim:
-          "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지 않습니다.",
+          "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지 않는다.",
         sectionId: "comparison",
       },
     ],
@@ -253440,22 +253440,22 @@ export const ARTICLE_LEARNING: Readonly<
   "philosophy-history/classical-india-pramana-self-and-liberation": {
     entryLevel: true,
     entryNote:
-      "‘내일 시장이 열린다’는 한 문장을 뒷받침하는 네 기록이 독립된 지식 통로인지 묻는 사례에서 시작합니다.",
+      "‘내일 시장이 열린다’는 한 문장을 뒷받침하는 네 기록이 독립된 지식 통로인지 묻는 사례에서 시작한다.",
     coreIdea:
-      "고전 인도 인식론은 지각·추론·비교·말이 언제 지식을 만드는지를 학파별로 다르게 분류하고, 오류 검사와 자아·고통·해탈에 관한 더 큰 논쟁에 연결했습니다.",
+      "고전 인도 인식론은 지각·추론·비교·말이 언제 지식을 만드는지를 학파별로 다르게 분류하고, 오류 검사와 자아·고통·해탈에 관한 더 큰 논쟁에 연결했다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "pramana-epistemology",
-        role: "프라마나 인식론을 본문의 생활 사례·시간축·자료 범위에 연결합니다.",
+        role: "프라마나 인식론을 본문의 생활 사례·시간축·자료 범위에 연결한다.",
       },
       {
         id: "nyaya-four-pramanas",
-        role: "나이야의 네 프라마나을 본문의 생활 사례·시간축·자료 범위에 연결합니다.",
+        role: "나이야의 네 프라마나를 본문의 생활 사례·시간축·자료 범위에 연결한다.",
       },
       {
         id: "buddhist-two-pramanas",
-        role: "불교 인식론의 두 프라마나을 본문의 생활 사례·시간축·자료 범위에 연결합니다.",
+        role: "불교 인식론의 두 프라마나를 본문의 생활 사례·시간축·자료 범위에 연결한다.",
       },
     ],
     conceptExplanations: [
@@ -253463,58 +253463,58 @@ export const ARTICLE_LEARNING: Readonly<
         id: "pramana-epistemology",
         sectionId: "names",
         intuition:
-          "믿음의 내용만이 아니라 그 믿음을 지식으로 만드는 신뢰할 만한 인식 통로와 오류 조건을 연구하는 인도 철학의 틀입니다.",
+          "믿음의 내용만이 아니라 그 믿음을 지식으로 만드는 신뢰할 만한 인식 통로와 오류 조건을 연구하는 인도 철학의 틀이다.",
         workedExample:
-          "시장 개장이라는 결론보다 안내문·추론·비교·증언이 각각 어떻게 작동했는지 봅니다.",
+          "시장 개장이라는 결론보다 안내문·추론·비교·증언이 각각 어떻게 작동했는지 본다.",
         boundary:
-          "모든 학파가 같은 프라마나 목록이나 지식 정의를 받아들인 것은 아닙니다.",
+          "모든 학파가 같은 프라마나 목록이나 지식 정의를 받아들인 것은 아니다.",
       },
       {
         id: "nyaya-four-pramanas",
         sectionId: "names",
         intuition:
-          "나이야가 지각·추론·비교·신뢰할 만한 말의 네 통로를 서로 다른 지식 수단으로 인정하는 분류입니다.",
-        workedExample: "네 시장 기록을 각각 지각·추론·비교·증언에 놓습니다.",
+          "나이야가 지각·추론·비교·신뢰할 만한 말의 네 통로를 서로 다른 지식 수단으로 인정하는 분류다.",
+        workedExample: "네 시장 기록을 각각 지각·추론·비교·증언에 놓는다.",
         boundary:
-          "기록 네 개가 곧 네 개의 독립된 프라마나라는 뜻은 아니며 각 통로의 성립 조건을 따져야 합니다.",
+          "기록 네 개가 곧 네 개의 독립된 프라마나라는 뜻은 아니며 각 통로의 성립 조건을 따져야 한다.",
       },
       {
         id: "buddhist-two-pramanas",
         sectionId: "names",
         intuition:
-          "디그나가와 다르마키르티 계열이 지각과 추론을 두 기본 지식 수단으로 두고 말과 비교를 추론 관계 안에서 설명하는 분류입니다.",
+          "디그나가와 다르마키르티 계열이 지각과 추론을 두 기본 지식 수단으로 두고 말과 비교를 추론 관계 안에서 설명하는 분류다.",
         workedExample:
-          "관리자 증언도 말 자체의 별도 권위보다 말한 사람과 대상에 관한 추론으로 검사합니다.",
+          "관리자 증언도 말 자체의 별도 권위보다 말한 사람과 대상에 관한 추론으로 검사한다.",
         boundary:
-          "모든 불교 전통과 시대가 동일한 두 항목 이론을 썼다는 뜻은 아닙니다.",
+          "모든 불교 전통과 시대가 동일한 두 항목 이론을 썼다는 뜻은 아니다.",
       },
     ],
     conceptStages: [
       {
         label: "1단계 · 프라마나 인식론",
         relation:
-          "같은 사례를 앞 단계보다 넓은 판단·제도·역사 범위에서 다시 읽습니다.",
+          "같은 사례를 앞 단계보다 넓은 판단·제도·역사 범위에서 다시 읽는다.",
         concepts: ["pramana-epistemology"],
       },
       {
         label: "2단계 · 나이야의 네 프라마나",
         relation:
-          "같은 사례를 앞 단계보다 넓은 판단·제도·역사 범위에서 다시 읽습니다.",
+          "같은 사례를 앞 단계보다 넓은 판단·제도·역사 범위에서 다시 읽는다.",
         concepts: ["nyaya-four-pramanas"],
       },
       {
         label: "3단계 · 불교 인식론의 두 프라마나",
         relation:
-          "같은 사례를 앞 단계보다 넓은 판단·제도·역사 범위에서 다시 읽습니다.",
+          "같은 사례를 앞 단계보다 넓은 판단·제도·역사 범위에서 다시 읽는다.",
         concepts: ["buddhist-two-pramanas"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "본문의 수치 사례에서 입력과 판단 순서를 설명하세요.",
+        question: "본문의 수치 사례에서 입력과 판단 순서는 어떻게 될까?",
         answerChecklist: [
-          "시장 개장 정보를 직접 본 안내문·지난 일정에서 한 추론·다른 시장과의 비교·관리자의 증언이라는 네 기록으로 검사합니다.",
+          "시장 개장 정보를 직접 본 안내문·지난 일정에서 한 추론·다른 시장과의 비교·관리자의 증언이라는 네 기록으로 검사한다.",
           "설명용 수치와 역사적 통계의 구분",
           "행동 또는 판단의 다음 단계",
         ],
@@ -253523,11 +253523,11 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "프라마나 인식론의 뜻과 사례에서 맡는 역할을 설명하세요.",
+        question: "프라마나 인식론은 무엇을 뜻하며 사례에서 어떤 역할을 맡을까?",
         answerChecklist: [
           "프라마나 인식론",
-          "시장 개장이라는 결론보다 안내문·추론·비교·증언이 각각 어떻게 작동했는지 봅니다.",
-          "모든 학파가 같은 프라마나 목록이나 지식 정의를 받아들인 것은 아닙니다.",
+          "시장 개장이라는 결론보다 안내문·추론·비교·증언이 각각 어떻게 작동했는지 본다.",
+          "모든 학파가 같은 프라마나 목록이나 지식 정의를 받아들인 것은 아니다.",
         ],
         requiredConcepts: ["pramana-epistemology"],
         sectionId: "names",
@@ -253535,11 +253535,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "나이야의 네 프라마나의 뜻과 사례에서 맡는 역할을 설명하세요.",
+          "나이야의 네 프라마나는 무엇을 뜻하며 사례에서 어떤 역할을 맡을까?",
         answerChecklist: [
           "나이야의 네 프라마나",
-          "네 시장 기록을 각각 지각·추론·비교·증언에 놓습니다.",
-          "기록 네 개가 곧 네 개의 독립된 프라마나라는 뜻은 아니며 각 통로의 성립 조건을 따져야 합니다.",
+          "네 시장 기록을 각각 지각·추론·비교·증언에 놓는다.",
+          "기록 네 개가 곧 네 개의 독립된 프라마나라는 뜻은 아니며 각 통로의 성립 조건을 따져야 한다.",
         ],
         requiredConcepts: ["nyaya-four-pramanas"],
         sectionId: "names",
@@ -253547,11 +253547,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "불교 인식론의 두 프라마나의 뜻과 사례에서 맡는 역할을 설명하세요.",
+          "불교 인식론의 두 프라마나는 무엇을 뜻하며 사례에서 어떤 역할을 맡을까?",
         answerChecklist: [
           "불교 인식론의 두 프라마나",
-          "관리자 증언도 말 자체의 별도 권위보다 말한 사람과 대상에 관한 추론으로 검사합니다.",
-          "모든 불교 전통과 시대가 동일한 두 항목 이론을 썼다는 뜻은 아닙니다.",
+          "관리자 증언도 말 자체의 별도 권위보다 말한 사람과 대상에 관한 추론으로 검사한다.",
+          "모든 불교 전통과 시대가 동일한 두 항목 이론을 썼다는 뜻은 아니다.",
         ],
         requiredConcepts: ["buddhist-two-pramanas"],
         sectionId: "names",
@@ -253559,10 +253559,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "첫 번째 자료가 직접 다루는 범위와 이 글이 그 자료에서 가져온 판단을 설명하세요.",
+          "첫 번째 자료가 직접 다루는 범위는 어디까지이고, 이 글은 그 자료에서 어떤 판단을 가져왔을까?",
         answerChecklist: [
           "Stanford Encyclopedia of Philosophy · Epistemology in Classical Indian Philosophy",
-          "프라마나 논쟁의 긴 시간 범위와 학파별 지식 통로 분류를 확인합니다.",
+          "프라마나 논쟁의 긴 시간 범위와 학파별 지식 통로 분류를 확인한다.",
           "자료가 직접 증명하지 않는 범위",
         ],
         requiredConcepts: ["pramana-epistemology"],
@@ -253571,10 +253571,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "두 번째 자료가 첫 자료를 어떻게 보완하거나 다른 논쟁을 여는지 설명하세요.",
+          "두 번째 자료는 첫 자료를 어떻게 보완하거나 어떤 다른 논쟁을 열까?",
         answerChecklist: [
           "Stanford Encyclopedia of Philosophy · Mind in Indian Buddhist Philosophy",
-          "초기 경험 분석과 디그나가·다르마키르티의 후대 인식론을 구분합니다.",
+          "초기 경험 분석과 디그나가·다르마키르티의 후대 인식론을 구분한다.",
           "시기·지역·문제의 차이",
         ],
         requiredConcepts: ["buddhist-two-pramanas"],
@@ -253583,7 +253583,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "사례의 숫자나 조건 하나를 바꾼 뒤 세 개념의 판단이 어떻게 달라지는지 설명하세요.",
+          "사례의 숫자나 조건 하나를 바꾸면 세 개념의 판단은 어떻게 달라질까?",
         answerChecklist: ["조건 변경", "달라진 판단", "세 개념의 역할 구분"],
         requiredConcepts: [
           "pramana-epistemology",
@@ -253595,7 +253595,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "첫 자료의 강의 또는 개관 범위를 다른 지역·시대로 일반화할 때 생기는 반례를 제시하세요.",
+          "첫 자료의 강의 또는 개관 범위를 다른 지역·시대로 일반화하면 어떤 반례가 생길까?",
         answerChecklist: ["원문 범위", "다른 지역 또는 시대", "일반화의 한계"],
         requiredConcepts: ["pramana-epistemology", "nyaya-four-pramanas"],
         sectionId: "source",
@@ -253603,7 +253603,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 자료를 하나의 발전 단계로 합치면 사라지는 이견과 자료의 성격 차이를 설명하세요.",
+          "두 자료를 하나의 발전 단계로 합치면 어떤 이견과 자료의 성격 차이가 사라질까?",
         answerChecklist: [
           "자료별 질문",
           "내부 이견",
@@ -253619,7 +253619,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 글의 시간축이 포함한 사람과 문헌, 빠뜨린 목소리와 제도를 나누고 다음 조사 계획을 세우세요.",
+          "이 글의 시간축이 포함한 사람과 문헌, 빠뜨린 목소리와 제도는 무엇이며 다음 조사는 어떻게 계획할까?",
         answerChecklist: [
           "포함 범위",
           "배제되거나 적게 남은 목소리",
@@ -253639,14 +253639,14 @@ export const ARTICLE_LEARNING: Readonly<
           "Stanford Encyclopedia of Philosophy · Epistemology in Classical Indian Philosophy",
         href: "https://plato.stanford.edu/entries/epistemology-india/",
         problem:
-          "철학적 주장과 역사적 배열을 어떤 문헌·강의 범위에서 확인할지 정합니다.",
+          "철학적 주장과 역사적 배열을 어떤 문헌·강의 범위에서 확인할지 정한다.",
         contribution:
-          "프라마나 논쟁의 긴 시간 범위와 학파별 지식 통로 분류를 확인합니다.",
+          "프라마나 논쟁의 긴 시간 범위와 학파별 지식 통로 분류를 확인한다.",
         assumptions:
-          "대학 강의와 학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아닙니다.",
-        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위입니다.",
+          "대학 강의와 학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아니다.",
+        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위다.",
         notClaim:
-          "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지 않습니다.",
+          "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지 않는다.",
         sectionId: "source",
       },
       {
@@ -253654,14 +253654,14 @@ export const ARTICLE_LEARNING: Readonly<
           "Stanford Encyclopedia of Philosophy · Mind in Indian Buddhist Philosophy",
         href: "https://plato.stanford.edu/entries/mind-indian-buddhism/",
         problem:
-          "철학적 주장과 역사적 배열을 어떤 문헌·강의 범위에서 확인할지 정합니다.",
+          "철학적 주장과 역사적 배열을 어떤 문헌·강의 범위에서 확인할지 정한다.",
         contribution:
-          "초기 경험 분석과 디그나가·다르마키르티의 후대 인식론을 구분합니다.",
+          "초기 경험 분석과 디그나가·다르마키르티의 후대 인식론을 구분한다.",
         assumptions:
-          "대학 강의와 학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아닙니다.",
-        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위입니다.",
+          "대학 강의와 학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아니다.",
+        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위다.",
         notClaim:
-          "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지 않습니다.",
+          "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지 않는다.",
         sectionId: "comparison",
       },
     ],
@@ -253669,22 +253669,22 @@ export const ARTICLE_LEARNING: Readonly<
   "philosophy-history/islamic-philosophy-translation-illumination-and-being": {
     entryLevel: true,
     entryNote:
-      "8~10세기·11세기·12세기·17세기의 네 정거장에서 번역된 개념이 반박과 종합을 거쳐 바뀌는 사례에서 시작합니다.",
+      "8~10세기·11세기·12세기·17세기의 네 정거장에서 번역된 개념이 반박과 종합을 거쳐 바뀌는 사례로 시작한다.",
     coreIdea:
-      "이슬람 철학사는 그리스어 문헌의 아랍어 번역에 머물지 않고 이븐 시나의 체계, 수흐라와르디의 조명 철학, 물라 사드라의 존재론처럼 논증·직관·경전 해석을 새로 결합한 장기 논쟁입니다.",
+      "이슬람 철학사는 그리스어 문헌의 아랍어 번역에 머물지 않고 이븐 시나의 체계, 수흐라와르디의 조명 철학, 물라 사드라의 존재론처럼 논증·직관·경전 해석을 새로 결합한 장기 논쟁이다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "translation-commentary-chain",
-        role: "번역·주석 사슬을 본문의 생활 사례·시간축·자료 범위에 연결합니다.",
+        role: "번역·주석 사슬을 본문의 생활 사례·시간축·자료 범위에 연결한다.",
       },
       {
         id: "illuminationist-knowledge",
-        role: "조명 철학의 앎을 본문의 생활 사례·시간축·자료 범위에 연결합니다.",
+        role: "조명 철학의 앎을 본문의 생활 사례·시간축·자료 범위에 연결한다.",
       },
       {
         id: "primacy-of-existence",
-        role: "존재의 우위을 본문의 생활 사례·시간축·자료 범위에 연결합니다.",
+        role: "존재의 우위를 본문의 생활 사례·시간축·자료 범위에 연결한다.",
       },
     ],
     conceptExplanations: [
@@ -253692,59 +253692,59 @@ export const ARTICLE_LEARNING: Readonly<
         id: "translation-commentary-chain",
         sectionId: "names",
         intuition:
-          "문헌을 다른 언어로 옮긴 뒤 주석·요약·반박·재번역을 거치며 새 개념과 논쟁을 만드는 지식 이동 과정입니다.",
+          "문헌을 다른 언어로 옮긴 뒤 주석·요약·반박·재번역을 거치며 새 개념과 논쟁을 만드는 지식 이동 과정이다.",
         workedExample:
-          "그리스어 저작이 아랍어로 번역된 뒤 이븐 시나의 독자적 체계와 라틴어 독해의 재료가 됩니다.",
+          "그리스어 저작이 아랍어로 번역된 뒤 이븐 시나의 독자적 체계와 라틴어 독해의 재료가 된다.",
         boundary:
-          "원문을 뜻 변화 없이 한 방향으로 복사한 단순 전달 과정은 아닙니다.",
+          "원문을 뜻 변화 없이 한 방향으로 복사한 단순 전달 과정은 아니다.",
       },
       {
         id: "illuminationist-knowledge",
         sectionId: "names",
         intuition:
-          "수흐라와르디 계열에서 논증과 함께 자기 현전과 빛의 위계로 앎과 실재를 설명하는 접근입니다.",
+          "수흐라와르디 계열에서 논증과 함께 자기 현전과 빛의 위계로 앎과 실재를 설명하는 접근이다.",
         workedExample:
-          "어떤 것을 정의로 아는 일과 그것이 자신에게 직접 드러나는 일을 구분해 봅니다.",
+          "어떤 것을 정의로 아는 일과 그것이 자신에게 직접 드러나는 일을 구분해 보자.",
         boundary:
-          "논리를 버리고 개인 감정만 믿으라는 주장으로 줄일 수 없습니다.",
+          "논리를 버리고 개인 감정만 믿으라는 주장으로 줄일 수 없다.",
       },
       {
         id: "primacy-of-existence",
         sectionId: "names",
         intuition:
-          "물라 사드라의 철학에서 구체적으로 실재하는 것은 존재이고 본질은 마음이 구분한 방식이라고 보는 중심 주장입니다.",
+          "물라 사드라의 철학에서 구체적으로 실재하는 것은 존재이고 본질은 마음이 구분한 방식이라고 보는 중심 주장이다.",
         workedExample:
-          "같은 ‘사람’ 본질로 묶인 개별 존재가 강도와 변화 속에서 실제로 존재하는 방식을 묻습니다.",
+          "같은 ‘사람’ 본질로 묶인 개별 존재가 강도와 변화 속에서 실제로 존재하는 방식을 묻는다.",
         boundary:
-          "모든 이슬람 철학자가 공유한 교리나 서양 존재론의 단순 번역은 아닙니다.",
+          "모든 이슬람 철학자가 공유한 교리나 서양 존재론의 단순 번역은 아니다.",
       },
     ],
     conceptStages: [
       {
         label: "1단계 · 번역·주석 사슬",
         relation:
-          "같은 사례를 앞 단계보다 넓은 판단·제도·역사 범위에서 다시 읽습니다.",
+          "같은 사례를 앞 단계보다 넓은 판단·제도·역사 범위에서 다시 읽는다.",
         concepts: ["translation-commentary-chain"],
       },
       {
         label: "2단계 · 조명 철학의 앎",
         relation:
-          "같은 사례를 앞 단계보다 넓은 판단·제도·역사 범위에서 다시 읽습니다.",
+          "같은 사례를 앞 단계보다 넓은 판단·제도·역사 범위에서 다시 읽는다.",
         concepts: ["illuminationist-knowledge"],
       },
       {
         label: "3단계 · 존재의 우위",
         relation:
-          "같은 사례를 앞 단계보다 넓은 판단·제도·역사 범위에서 다시 읽습니다.",
+          "같은 사례를 앞 단계보다 넓은 판단·제도·역사 범위에서 다시 읽는다.",
         concepts: ["primacy-of-existence"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "본문의 수치 사례에서 입력과 판단 순서를 설명하세요.",
+        question: "본문의 수치 사례에서 입력과 판단 순서를 설명해 보자.",
         answerChecklist: [
-          "8~10세기 번역 운동(절정 9세기), 11세기 이븐 시나, 12세기 수흐라와르디, 17세기 물라 사드라라는 네 정거장을 잇습니다.",
+          "8~10세기 번역 운동(절정 9세기), 11세기 이븐 시나, 12세기 수흐라와르디, 17세기 물라 사드라라는 네 정거장을 잇는다.",
           "설명용 수치와 역사적 통계의 구분",
           "행동 또는 판단의 다음 단계",
         ],
@@ -253753,33 +253753,33 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "번역·주석 사슬의 뜻과 사례에서 맡는 역할을 설명하세요.",
+        question: "번역·주석 사슬의 뜻과 사례에서 맡는 역할은 무엇인가?",
         answerChecklist: [
           "번역·주석 사슬",
-          "그리스어 저작이 아랍어로 번역된 뒤 이븐 시나의 독자적 체계와 라틴어 독해의 재료가 됩니다.",
-          "원문을 뜻 변화 없이 한 방향으로 복사한 단순 전달 과정은 아닙니다.",
+          "그리스어 저작이 아랍어로 번역된 뒤 이븐 시나의 독자적 체계와 라틴어 독해의 재료가 된다.",
+          "원문을 뜻 변화 없이 한 방향으로 복사한 단순 전달 과정은 아니다.",
         ],
         requiredConcepts: ["translation-commentary-chain"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "조명 철학의 앎의 뜻과 사례에서 맡는 역할을 설명하세요.",
+        question: "조명 철학의 앎의 뜻과 사례에서 맡는 역할은 무엇인가?",
         answerChecklist: [
           "조명 철학의 앎",
-          "어떤 것을 정의로 아는 일과 그것이 자신에게 직접 드러나는 일을 구분해 봅니다.",
-          "논리를 버리고 개인 감정만 믿으라는 주장으로 줄일 수 없습니다.",
+          "어떤 것을 정의로 아는 일과 그것이 자신에게 직접 드러나는 일을 구분해 보자.",
+          "논리를 버리고 개인 감정만 믿으라는 주장으로 줄일 수 없다.",
         ],
         requiredConcepts: ["illuminationist-knowledge"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "존재의 우위의 뜻과 사례에서 맡는 역할을 설명하세요.",
+        question: "존재의 우위의 뜻과 사례에서 맡는 역할은 무엇인가?",
         answerChecklist: [
           "존재의 우위",
-          "같은 ‘사람’ 본질로 묶인 개별 존재가 강도와 변화 속에서 실제로 존재하는 방식을 묻습니다.",
-          "모든 이슬람 철학자가 공유한 교리나 서양 존재론의 단순 번역은 아닙니다.",
+          "같은 ‘사람’ 본질로 묶인 개별 존재가 강도와 변화 속에서 실제로 존재하는 방식을 묻는다.",
+          "모든 이슬람 철학자가 공유한 교리나 서양 존재론의 단순 번역은 아니다.",
         ],
         requiredConcepts: ["primacy-of-existence"],
         sectionId: "names",
@@ -253787,10 +253787,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "첫 번째 자료가 직접 다루는 범위와 이 글이 그 자료에서 가져온 판단을 설명하세요.",
+          "첫 번째 자료가 직접 다루는 범위와 이 글이 그 자료에서 가져온 판단은 무엇인가?",
         answerChecklist: [
           "Stanford Encyclopedia of Philosophy · Influence of Arabic and Islamic Philosophy on the Latin West",
-          "아랍어 철학이 라틴 서방의 논리·자연학·형이상학·심리학에 준 구체적 영향을 확인합니다.",
+          "아랍어 철학이 라틴 서방의 논리·자연학·형이상학·심리학에 준 구체적 영향을 확인한다.",
           "자료가 직접 증명하지 않는 범위",
         ],
         requiredConcepts: ["translation-commentary-chain"],
@@ -253799,10 +253799,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "두 번째 자료가 첫 자료를 어떻게 보완하거나 다른 논쟁을 여는지 설명하세요.",
+          "두 번째 자료는 첫 자료를 어떻게 보완하거나 어떤 다른 논쟁을 여는가?",
         answerChecklist: [
           "Stanford Encyclopedia of Philosophy · Mysticism in Arabic and Islamic Philosophy",
-          "논증과 직관의 결합, 수흐라와르디 이후 조명 철학의 전개를 확인합니다.",
+          "논증과 직관의 결합, 수흐라와르디 이후 조명 철학의 전개를 확인한다.",
           "시기·지역·문제의 차이",
         ],
         requiredConcepts: ["primacy-of-existence"],
@@ -253811,7 +253811,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "사례의 숫자나 조건 하나를 바꾼 뒤 세 개념의 판단이 어떻게 달라지는지 설명하세요.",
+          "사례의 숫자나 조건 하나를 바꾸면 세 개념의 판단은 어떻게 달라지는가?",
         answerChecklist: ["조건 변경", "달라진 판단", "세 개념의 역할 구분"],
         requiredConcepts: [
           "translation-commentary-chain",
@@ -253823,7 +253823,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "첫 자료의 강의 또는 개관 범위를 다른 지역·시대로 일반화할 때 생기는 반례를 제시하세요.",
+          "첫 자료의 강의 또는 개관 범위를 다른 지역·시대로 일반화할 때 생기는 반례는 무엇인가?",
         answerChecklist: ["원문 범위", "다른 지역 또는 시대", "일반화의 한계"],
         requiredConcepts: [
           "translation-commentary-chain",
@@ -253834,7 +253834,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 자료를 하나의 발전 단계로 합치면 사라지는 이견과 자료의 성격 차이를 설명하세요.",
+          "두 자료를 하나의 발전 단계로 합치면 어떤 이견과 자료의 성격 차이가 사라지는가?",
         answerChecklist: [
           "자료별 질문",
           "내부 이견",
@@ -253850,7 +253850,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 글의 시간축이 포함한 사람과 문헌, 빠뜨린 목소리와 제도를 나누고 다음 조사 계획을 세우세요.",
+          "이 글의 시간축이 포함한 사람과 문헌, 빠뜨린 목소리와 제도를 나누고 다음 조사 계획을 세워 보자.",
         answerChecklist: [
           "포함 범위",
           "배제되거나 적게 남은 목소리",
@@ -253870,14 +253870,14 @@ export const ARTICLE_LEARNING: Readonly<
           "Stanford Encyclopedia of Philosophy · Influence of Arabic and Islamic Philosophy on the Latin West",
         href: "https://plato.stanford.edu/entries/arabic-islamic-influence/",
         problem:
-          "철학적 주장과 역사적 배열을 어떤 문헌·강의 범위에서 확인할지 정합니다.",
+          "철학적 주장과 역사적 배열을 어떤 문헌·강의 범위에서 확인할지 정한다.",
         contribution:
-          "아랍어 철학이 라틴 서방의 논리·자연학·형이상학·심리학에 준 구체적 영향을 확인합니다.",
+          "아랍어 철학이 라틴 서방의 논리·자연학·형이상학·심리학에 준 구체적 영향을 확인한다.",
         assumptions:
-          "대학 강의와 학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아닙니다.",
-        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위입니다.",
+          "대학 강의와 학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아니다.",
+        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위다.",
         notClaim:
-          "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지 않습니다.",
+          "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지 않는다.",
         sectionId: "source",
       },
       {
@@ -253885,14 +253885,14 @@ export const ARTICLE_LEARNING: Readonly<
           "Stanford Encyclopedia of Philosophy · Mysticism in Arabic and Islamic Philosophy",
         href: "https://plato.stanford.edu/entries/arabic-islamic-mysticism/",
         problem:
-          "철학적 주장과 역사적 배열을 어떤 문헌·강의 범위에서 확인할지 정합니다.",
+          "철학적 주장과 역사적 배열을 어떤 문헌·강의 범위에서 확인할지 정한다.",
         contribution:
-          "논증과 직관의 결합, 수흐라와르디 이후 조명 철학의 전개를 확인합니다.",
+          "논증과 직관의 결합, 수흐라와르디 이후 조명 철학의 전개를 확인한다.",
         assumptions:
-          "대학 강의와 학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아닙니다.",
-        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위입니다.",
+          "대학 강의와 학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아니다.",
+        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위다.",
         notClaim:
-          "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지 않습니다.",
+          "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지 않는다.",
         sectionId: "comparison",
       },
     ],
@@ -253900,22 +253900,22 @@ export const ARTICLE_LEARNING: Readonly<
   "philosophy-history/early-modern-europe-doubt-experience-and-causality": {
     entryLevel: true,
     entryNote:
-      "당구공의 10회 관찰과 11번째 예측 사이에서 반복·필연·경험 조건을 나누는 사례에서 시작합니다.",
+      "당구공을 10회 관찰한 뒤 11번째를 예측하는 사이에서 반복, 필연, 경험 조건을 나누는 사례로 시작한다.",
     coreIdea:
-      "근대 유럽 철학은 새 과학과 종교·정치 변화 속에서 의심 가능한 믿음의 출발점, 반복 경험이 만드는 인과 기대, 객관적 사건 경험을 가능하게 하는 이해의 조건을 서로 다르게 설명했습니다.",
+      "근대 유럽 철학은 새 과학과 종교·정치 변화 속에서 의심할 수 있는 믿음의 출발점, 반복 경험이 만드는 인과 기대, 객관적 사건 경험을 가능하게 하는 이해의 조건을 서로 다르게 설명했다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "methodic-doubt",
-        role: "방법적 의심을 본문의 생활 사례·시간축·자료 범위에 연결합니다.",
+        role: "방법적 의심을 본문의 생활 사례·시간축·자료 범위에 연결한다.",
       },
       {
         id: "causal-expectation-habit",
-        role: "인과 기대의 습관을 본문의 생활 사례·시간축·자료 범위에 연결합니다.",
+        role: "인과 기대의 습관을 본문의 생활 사례·시간축·자료 범위에 연결한다.",
       },
       {
         id: "transcendental-causal-category",
-        role: "선험적 인과 범주을 본문의 생활 사례·시간축·자료 범위에 연결합니다.",
+        role: "선험적 인과 범주를 본문의 생활 사례·시간축·자료 범위에 연결한다.",
       },
     ],
     conceptExplanations: [
@@ -253923,57 +253923,57 @@ export const ARTICLE_LEARNING: Readonly<
         id: "methodic-doubt",
         sectionId: "names",
         intuition:
-          "의심 가능한 믿음을 절차적으로 보류해 확실한 출발점과 그 정당화 범위를 찾는 방법입니다.",
+          "의심할 수 있는 믿음을 절차에 따라 보류해 확실한 출발점과 그 정당화 범위를 찾는 방법이다.",
         workedExample:
-          "당구공 관찰이 꿈·기억·측정 오류일 가능성도 차례로 시험합니다.",
-        boundary: "모든 믿음을 영원히 거부하는 생활 태도는 아닙니다.",
+          "당구공 관찰이 꿈·기억·측정 오류일 가능성도 차례로 시험한다.",
+        boundary: "모든 믿음을 영원히 거부하는 생활 태도는 아니다.",
       },
       {
         id: "causal-expectation-habit",
         sectionId: "names",
         intuition:
-          "반복된 선후 관계가 다음에도 같은 사건이 이어질 것이라는 강한 기대를 마음에 만드는 흄의 설명입니다.",
+          "반복된 선후 관계가 다음에도 같은 사건이 이어지리라는 강한 기대를 마음에 만든다는 흄의 설명이다.",
         workedExample:
-          "10/10으로 B가 움직인 뒤 11번째 움직임을 자연스럽게 예상합니다.",
-        boundary: "과학적 모형과 실험적 개입이 쓸모없다는 결론은 아닙니다.",
+          "10/10으로 B가 움직인 뒤에는 11번째 움직임을 자연스럽게 예상한다.",
+        boundary: "과학적 모형과 실험적 개입이 쓸모없다는 결론은 아니다.",
       },
       {
         id: "transcendental-causal-category",
         sectionId: "names",
         intuition:
-          "사건을 주관적 인상 순서가 아니라 객관적 시간 순서로 경험하는 데 필요한 이해의 규칙이라는 칸트의 주장입니다.",
+          "사건을 주관적 인상의 순서가 아니라 객관적 시간 순서로 경험하는 데 필요한 이해의 규칙이라는 칸트의 주장이다.",
         workedExample:
-          "충돌 뒤 움직임을 두 장면의 나열이 아니라 규칙에 따른 사건 관계로 판단합니다.",
+          "충돌 뒤 움직임을 두 장면의 나열이 아니라 규칙에 따른 사건 관계로 판단한다.",
         boundary:
-          "구체적인 모든 자연 법칙을 경험 없이 미리 안다는 뜻은 아닙니다.",
+          "구체적인 모든 자연 법칙을 경험 없이 미리 안다는 뜻은 아니다.",
       },
     ],
     conceptStages: [
       {
         label: "1단계 · 방법적 의심",
         relation:
-          "같은 사례를 앞 단계보다 넓은 판단·제도·역사 범위에서 다시 읽습니다.",
+          "같은 사례를 앞 단계보다 넓은 판단·제도·역사 범위에서 다시 읽는다.",
         concepts: ["methodic-doubt"],
       },
       {
         label: "2단계 · 인과 기대의 습관",
         relation:
-          "같은 사례를 앞 단계보다 넓은 판단·제도·역사 범위에서 다시 읽습니다.",
+          "같은 사례를 앞 단계보다 넓은 판단·제도·역사 범위에서 다시 읽는다.",
         concepts: ["causal-expectation-habit"],
       },
       {
         label: "3단계 · 선험적 인과 범주",
         relation:
-          "같은 사례를 앞 단계보다 넓은 판단·제도·역사 범위에서 다시 읽습니다.",
+          "같은 사례를 앞 단계보다 넓은 판단·제도·역사 범위에서 다시 읽는다.",
         concepts: ["transcendental-causal-category"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "본문의 수치 사례에서 입력과 판단 순서를 설명하세요.",
+        question: "본문의 수치 사례에서 입력과 판단 순서는 어떻게 이어지는가?",
         answerChecklist: [
-          "당구공 A가 B를 친 열 번 모두 B가 움직였지만 열한 번째의 논리적 필연까지 눈으로 본 것은 아닙니다.",
+          "당구공 A가 B를 친 열 번 모두 B가 움직였지만, 열한 번째의 논리적 필연까지 눈으로 본 것은 아니다.",
           "설명용 수치와 역사적 통계의 구분",
           "행동 또는 판단의 다음 단계",
         ],
@@ -253982,33 +253982,33 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "방법적 의심의 뜻과 사례에서 맡는 역할을 설명하세요.",
+        question: "방법적 의심은 무슨 뜻이며 사례에서 어떤 역할을 맡는가?",
         answerChecklist: [
           "방법적 의심",
-          "당구공 관찰이 꿈·기억·측정 오류일 가능성도 차례로 시험합니다.",
-          "모든 믿음을 영원히 거부하는 생활 태도는 아닙니다.",
+          "당구공 관찰이 꿈·기억·측정 오류일 가능성도 차례로 시험한다.",
+          "모든 믿음을 영원히 거부하는 생활 태도는 아니다.",
         ],
         requiredConcepts: ["methodic-doubt"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "인과 기대의 습관의 뜻과 사례에서 맡는 역할을 설명하세요.",
+        question: "인과 기대의 습관은 무슨 뜻이며 사례에서 어떤 역할을 맡는가?",
         answerChecklist: [
           "인과 기대의 습관",
-          "10/10으로 B가 움직인 뒤 11번째 움직임을 자연스럽게 예상합니다.",
-          "과학적 모형과 실험적 개입이 쓸모없다는 결론은 아닙니다.",
+          "10/10으로 B가 움직인 뒤에는 11번째 움직임을 자연스럽게 예상한다.",
+          "과학적 모형과 실험적 개입이 쓸모없다는 결론은 아니다.",
         ],
         requiredConcepts: ["causal-expectation-habit"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "선험적 인과 범주의 뜻과 사례에서 맡는 역할을 설명하세요.",
+        question: "선험적 인과 범주는 무슨 뜻이며 사례에서 어떤 역할을 맡는가?",
         answerChecklist: [
           "선험적 인과 범주",
-          "충돌 뒤 움직임을 두 장면의 나열이 아니라 규칙에 따른 사건 관계로 판단합니다.",
-          "구체적인 모든 자연 법칙을 경험 없이 미리 안다는 뜻은 아닙니다.",
+          "충돌 뒤 움직임을 두 장면의 나열이 아니라 규칙에 따른 사건 관계로 판단한다.",
+          "구체적인 모든 자연 법칙을 경험 없이 미리 안다는 뜻은 아니다.",
         ],
         requiredConcepts: ["transcendental-causal-category"],
         sectionId: "names",
@@ -254016,10 +254016,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "첫 번째 자료가 직접 다루는 범위와 이 글이 그 자료에서 가져온 판단을 설명하세요.",
+          "첫 번째 자료가 직접 다루는 범위는 어디까지이고, 이 글은 그 자료에서 어떤 판단을 가져왔는가?",
         answerChecklist: [
           "MIT OpenCourseWare · Classics of Western Philosophy",
-          "데카르트·캐번디시·흄·칸트를 읽으며 지식·마음·과학의 시대 변화를 다루는 과정 범위를 확인합니다.",
+          "데카르트·캐번디시·흄·칸트를 읽으며 지식·마음·과학의 시대 변화를 다루는 과정 범위를 확인한다.",
           "자료가 직접 증명하지 않는 범위",
         ],
         requiredConcepts: ["methodic-doubt"],
@@ -254028,10 +254028,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "두 번째 자료가 첫 자료를 어떻게 보완하거나 다른 논쟁을 여는지 설명하세요.",
+          "두 번째 자료는 첫 자료를 어떻게 보완하거나 어떤 다른 논쟁을 여는가?",
         answerChecklist: [
           "Stanford Encyclopedia of Philosophy · Kant and Hume on Causality",
-          "흄의 인과 비판과 칸트의 답 사이에 남는 연대·문헌·해석 쟁점을 확인합니다.",
+          "흄의 인과 비판과 칸트의 답 사이에 남는 연대·문헌·해석 쟁점을 확인한다.",
           "시기·지역·문제의 차이",
         ],
         requiredConcepts: ["transcendental-causal-category"],
@@ -254040,7 +254040,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "사례의 숫자나 조건 하나를 바꾼 뒤 세 개념의 판단이 어떻게 달라지는지 설명하세요.",
+          "사례의 숫자나 조건 하나를 바꾸면 세 개념의 판단은 어떻게 달라지는가?",
         answerChecklist: ["조건 변경", "달라진 판단", "세 개념의 역할 구분"],
         requiredConcepts: [
           "methodic-doubt",
@@ -254052,7 +254052,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "첫 자료의 강의 또는 개관 범위를 다른 지역·시대로 일반화할 때 생기는 반례를 제시하세요.",
+          "첫 자료의 강의 또는 개관 범위를 다른 지역·시대로 일반화하면 어떤 반례가 생기는가?",
         answerChecklist: ["원문 범위", "다른 지역 또는 시대", "일반화의 한계"],
         requiredConcepts: ["methodic-doubt", "causal-expectation-habit"],
         sectionId: "source",
@@ -254060,7 +254060,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 자료를 하나의 발전 단계로 합치면 사라지는 이견과 자료의 성격 차이를 설명하세요.",
+          "두 자료를 하나의 발전 단계로 합치면 어떤 이견과 자료의 성격 차이가 사라지는가?",
         answerChecklist: [
           "자료별 질문",
           "내부 이견",
@@ -254076,7 +254076,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 글의 시간축이 포함한 사람과 문헌, 빠뜨린 목소리와 제도를 나누고 다음 조사 계획을 세우세요.",
+          "이 글의 시간축에 든 사람과 문헌, 빠진 목소리와 제도를 나누고 다음 조사 계획을 세워 보자.",
         answerChecklist: [
           "포함 범위",
           "배제되거나 적게 남은 목소리",
@@ -254095,14 +254095,14 @@ export const ARTICLE_LEARNING: Readonly<
         title: "MIT OpenCourseWare · Classics of Western Philosophy",
         href: "https://ocw.mit.edu/courses/24-01-classics-of-western-philosophy-spring-2016/pages/syllabus/",
         problem:
-          "철학적 주장과 역사적 배열을 어떤 문헌·강의 범위에서 확인할지 정합니다.",
+          "철학적 주장과 역사적 배열을 어떤 문헌·강의 범위에서 확인할지 정한다.",
         contribution:
-          "데카르트·캐번디시·흄·칸트를 읽으며 지식·마음·과학의 시대 변화를 다루는 과정 범위를 확인합니다.",
+          "데카르트·캐번디시·흄·칸트를 읽으며 지식·마음·과학의 시대 변화를 다루는 과정 범위를 확인한다.",
         assumptions:
-          "대학 강의와 학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아닙니다.",
-        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위입니다.",
+          "대학 강의와 학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아니다.",
+        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위다.",
         notClaim:
-          "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지 않습니다.",
+          "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지는 않는다.",
         sectionId: "source",
       },
       {
@@ -254110,14 +254110,14 @@ export const ARTICLE_LEARNING: Readonly<
           "Stanford Encyclopedia of Philosophy · Kant and Hume on Causality",
         href: "https://plato.stanford.edu/entries/kant-hume-causality/",
         problem:
-          "철학적 주장과 역사적 배열을 어떤 문헌·강의 범위에서 확인할지 정합니다.",
+          "철학적 주장과 역사적 배열을 어떤 문헌·강의 범위에서 확인할지 정한다.",
         contribution:
-          "흄의 인과 비판과 칸트의 답 사이에 남는 연대·문헌·해석 쟁점을 확인합니다.",
+          "흄의 인과 비판과 칸트의 답 사이에 남는 연대·문헌·해석 쟁점을 확인한다.",
         assumptions:
-          "대학 강의와 학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아닙니다.",
-        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위입니다.",
+          "대학 강의와 학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아니다.",
+        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위다.",
         notClaim:
-          "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지 않습니다.",
+          "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지는 않는다.",
         sectionId: "comparison",
       },
     ],
@@ -254125,22 +254125,22 @@ export const ARTICLE_LEARNING: Readonly<
   "philosophy-history/colonial-modernity-race-and-decolonization": {
     entryLevel: true,
     entryNote:
-      "같은 시험을 보는 지원자 100명 가운데 40명의 준비 조건이 달랐던 사례에서 시작합니다.",
+      "같은 시험을 보는 지원자 100명 가운데 40명의 준비 조건이 달랐던 사례에서 시작한다.",
     coreIdea:
-      "뒤부아와 파농은 인종·식민 질서가 자원과 권리만 배분하는 데 그치지 않고 타인의 시선을 통해 자기 이해와 행동 가능성을 만들며, 해방은 제도·문화·주체 형성을 함께 바꾸는 일이라고 분석했습니다.",
+      "뒤부아와 파농의 분석에 따르면 인종·식민 질서는 자원과 권리를 나누는 데 그치지 않고 타인의 시선을 통해 자기 이해와 행동 가능성까지 만들며, 해방은 제도·문화·주체 형성을 함께 바꾸는 일이다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "double-consciousness",
-        role: "이중의식을 본문의 생활 사례·시간축·자료 범위에 연결합니다.",
+        role: "이중의식을 본문의 생활 사례·시간축·자료 범위에 연결한다.",
       },
       {
         id: "colonial-subject-formation",
-        role: "식민 주체 형성을 본문의 생활 사례·시간축·자료 범위에 연결합니다.",
+        role: "식민 주체 형성을 본문의 생활 사례·시간축·자료 범위에 연결한다.",
       },
       {
         id: "decolonial-practice",
-        role: "탈식민 실천을 본문의 생활 사례·시간축·자료 범위에 연결합니다.",
+        role: "탈식민 실천을 본문의 생활 사례·시간축·자료 범위에 연결한다.",
       },
     ],
     conceptExplanations: [
@@ -254148,58 +254148,58 @@ export const ARTICLE_LEARNING: Readonly<
         id: "double-consciousness",
         sectionId: "names",
         intuition:
-          "억압받는 집단의 사람이 자기 눈과 지배 사회가 자신을 보는 눈을 동시에 의식하며 생기는 갈등과 통찰을 가리키는 뒤부아의 개념입니다.",
+          "억압받는 집단의 사람이 자기 눈과 지배 사회가 자신을 보는 눈을 동시에 의식하며 생기는 갈등과 통찰을 가리키는 뒤부아의 개념이다.",
         workedExample:
-          "지원자가 자기 능력을 보면서도 평가자가 인종화한 고정관념으로 자신을 볼 가능성을 함께 계산합니다.",
+          "지원자가 자기 능력을 보면서도 평가자가 인종화한 고정관념으로 자신을 볼 가능성을 함께 계산한다.",
         boundary:
-          "두 문화에 속한 모든 사람의 보편적 심리나 의학적 진단은 아닙니다.",
+          "두 문화에 속한 모든 사람의 보편적 심리나 의학적 진단은 아니다.",
       },
       {
         id: "colonial-subject-formation",
         sectionId: "names",
         intuition:
-          "식민 법·교육·언어·공간·폭력과 타인의 시선이 피지배자의 몸과 자기 이해, 행동 가능성을 길들이는 과정입니다.",
+          "식민 법·교육·언어·공간·폭력과 타인의 시선이 피지배자의 몸과 자기 이해, 행동 가능성을 길들이는 과정이다.",
         workedExample:
-          "같은 시험 규칙 이전에 교육 언어와 접근 기회가 40명의 준비 조건을 다르게 만듭니다.",
+          "같은 시험 규칙 이전에 교육 언어와 접근 기회가 40명의 준비 조건을 다르게 만든다.",
         boundary:
-          "개인의 생각이 외부 권력에 의해 기계적으로 완전히 결정된다는 뜻은 아닙니다.",
+          "개인의 생각이 외부 권력에 의해 기계적으로 완전히 결정된다는 뜻은 아니다.",
       },
       {
         id: "decolonial-practice",
         sectionId: "names",
         intuition:
-          "독립 선언을 넘어 식민 통치가 남긴 제도·지식·문화·자기 이해의 관계를 바꾸는 집단적 작업입니다.",
+          "독립 선언을 넘어 식민 통치가 남긴 제도·지식·문화·자기 이해의 관계를 바꾸는 집단적 작업이다.",
         workedExample:
-          "시험 문항만 고치는 데서 끝내지 않고 교육 접근·언어 선택·평가 권한과 이의 절차를 함께 바꿉니다.",
-        boundary: "모든 식민 경험에 적용되는 하나의 고정된 처방은 아닙니다.",
+          "시험 문항만 고치는 데서 끝내지 않고 교육 접근·언어 선택·평가 권한과 이의 절차를 함께 바꾼다.",
+        boundary: "모든 식민 경험에 적용되는 하나의 고정된 처방은 아니다.",
       },
     ],
     conceptStages: [
       {
         label: "1단계 · 이중의식",
         relation:
-          "같은 사례를 앞 단계보다 넓은 판단·제도·역사 범위에서 다시 읽습니다.",
+          "같은 사례를 앞 단계보다 넓은 판단·제도·역사 범위에서 다시 읽는다.",
         concepts: ["double-consciousness"],
       },
       {
         label: "2단계 · 식민 주체 형성",
         relation:
-          "같은 사례를 앞 단계보다 넓은 판단·제도·역사 범위에서 다시 읽습니다.",
+          "같은 사례를 앞 단계보다 넓은 판단·제도·역사 범위에서 다시 읽는다.",
         concepts: ["colonial-subject-formation"],
       },
       {
         label: "3단계 · 탈식민 실천",
         relation:
-          "같은 사례를 앞 단계보다 넓은 판단·제도·역사 범위에서 다시 읽습니다.",
+          "같은 사례를 앞 단계보다 넓은 판단·제도·역사 범위에서 다시 읽는다.",
         concepts: ["decolonial-practice"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "본문의 수치 사례에서 입력과 판단 순서를 설명하세요.",
+        question: "본문의 수치 사례에서 입력과 판단은 어떤 순서로 이어질까?",
         answerChecklist: [
-          "지원자 100명에게 같은 시험을 주지만 40명은 교육·언어·이동 조건에서 구조적 불이익을 겪었다고 놓고 형식적 동일성과 실제 조건을 나눕니다.",
+          "지원자 100명에게 같은 시험을 주지만 40명은 교육·언어·이동 조건에서 구조적 불이익을 겪었다고 놓고 형식적 동일성과 실제 조건을 나눈다.",
           "설명용 수치와 역사적 통계의 구분",
           "행동 또는 판단의 다음 단계",
         ],
@@ -254208,33 +254208,33 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "이중의식의 뜻과 사례에서 맡는 역할을 설명하세요.",
+        question: "이중의식은 무슨 뜻이며 사례에서 어떤 역할을 맡는지 설명해 보자.",
         answerChecklist: [
           "이중의식",
-          "지원자가 자기 능력을 보면서도 평가자가 인종화한 고정관념으로 자신을 볼 가능성을 함께 계산합니다.",
-          "두 문화에 속한 모든 사람의 보편적 심리나 의학적 진단은 아닙니다.",
+          "지원자가 자기 능력을 보면서도 평가자가 인종화한 고정관념으로 자신을 볼 가능성을 함께 계산한다.",
+          "두 문화에 속한 모든 사람의 보편적 심리나 의학적 진단은 아니다.",
         ],
         requiredConcepts: ["double-consciousness"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "식민 주체 형성의 뜻과 사례에서 맡는 역할을 설명하세요.",
+        question: "식민 주체 형성은 무슨 뜻이며 사례에서 어떤 역할을 맡는지 설명해 보자.",
         answerChecklist: [
           "식민 주체 형성",
-          "같은 시험 규칙 이전에 교육 언어와 접근 기회가 40명의 준비 조건을 다르게 만듭니다.",
-          "개인의 생각이 외부 권력에 의해 기계적으로 완전히 결정된다는 뜻은 아닙니다.",
+          "같은 시험 규칙 이전에 교육 언어와 접근 기회가 40명의 준비 조건을 다르게 만든다.",
+          "개인의 생각이 외부 권력에 의해 기계적으로 완전히 결정된다는 뜻은 아니다.",
         ],
         requiredConcepts: ["colonial-subject-formation"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "탈식민 실천의 뜻과 사례에서 맡는 역할을 설명하세요.",
+        question: "탈식민 실천은 무슨 뜻이며 사례에서 어떤 역할을 맡는지 설명해 보자.",
         answerChecklist: [
           "탈식민 실천",
-          "시험 문항만 고치는 데서 끝내지 않고 교육 접근·언어 선택·평가 권한과 이의 절차를 함께 바꿉니다.",
-          "모든 식민 경험에 적용되는 하나의 고정된 처방은 아닙니다.",
+          "시험 문항만 고치는 데서 끝내지 않고 교육 접근·언어 선택·평가 권한과 이의 절차를 함께 바꾼다.",
+          "모든 식민 경험에 적용되는 하나의 고정된 처방은 아니다.",
         ],
         requiredConcepts: ["decolonial-practice"],
         sectionId: "names",
@@ -254242,10 +254242,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "첫 번째 자료가 직접 다루는 범위와 이 글이 그 자료에서 가져온 판단을 설명하세요.",
+          "첫 번째 자료가 직접 다루는 범위는 어디까지이고, 이 글은 그 자료에서 어떤 판단을 가져왔을까?",
         answerChecklist: [
           "Stanford Encyclopedia of Philosophy · Double Consciousness",
-          "뒤부아의 이중의식이 억압적 사회 환경과 자기 이해의 관계를 설명하는 개념임을 확인합니다.",
+          "뒤부아의 이중의식이 억압적 사회 환경과 자기 이해의 관계를 설명하는 개념임을 확인한다.",
           "자료가 직접 증명하지 않는 범위",
         ],
         requiredConcepts: ["double-consciousness"],
@@ -254254,10 +254254,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "두 번째 자료가 첫 자료를 어떻게 보완하거나 다른 논쟁을 여는지 설명하세요.",
+          "두 번째 자료는 첫 자료를 어떻게 보완하거나 다른 논쟁을 열까?",
         answerChecklist: [
           "Stanford Encyclopedia of Philosophy · Colonialism",
-          "식민 통치의 정당화·인종화·경제 구조와 탈식민 정치철학의 넓은 범위를 확인합니다.",
+          "식민 통치의 정당화·인종화·경제 구조와 탈식민 정치철학의 넓은 범위를 확인한다.",
           "시기·지역·문제의 차이",
         ],
         requiredConcepts: ["decolonial-practice"],
@@ -254266,7 +254266,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "사례의 숫자나 조건 하나를 바꾼 뒤 세 개념의 판단이 어떻게 달라지는지 설명하세요.",
+          "사례의 숫자나 조건 하나를 바꾸면 세 개념의 판단은 어떻게 달라질까?",
         answerChecklist: ["조건 변경", "달라진 판단", "세 개념의 역할 구분"],
         requiredConcepts: [
           "double-consciousness",
@@ -254278,7 +254278,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "첫 자료의 강의 또는 개관 범위를 다른 지역·시대로 일반화할 때 생기는 반례를 제시하세요.",
+          "첫 자료의 강의 또는 개관 범위를 다른 지역·시대로 일반화할 때 생기는 반례를 하나 들어 보자.",
         answerChecklist: ["원문 범위", "다른 지역 또는 시대", "일반화의 한계"],
         requiredConcepts: [
           "double-consciousness",
@@ -254289,7 +254289,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 자료를 하나의 발전 단계로 합치면 사라지는 이견과 자료의 성격 차이를 설명하세요.",
+          "두 자료를 하나의 발전 단계로 합치면 어떤 이견과 자료의 성격 차이가 사라질까?",
         answerChecklist: [
           "자료별 질문",
           "내부 이견",
@@ -254305,7 +254305,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 글의 시간축이 포함한 사람과 문헌, 빠뜨린 목소리와 제도를 나누고 다음 조사 계획을 세우세요.",
+          "이 글의 시간축이 포함한 사람과 문헌, 빠뜨린 목소리와 제도를 나누고 다음 조사 계획을 세워 보자.",
         answerChecklist: [
           "포함 범위",
           "배제되거나 적게 남은 목소리",
@@ -254324,28 +254324,28 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Stanford Encyclopedia of Philosophy · Double Consciousness",
         href: "https://plato.stanford.edu/entries/double-consciousness/",
         problem:
-          "철학적 주장과 역사적 배열을 어떤 문헌·강의 범위에서 확인할지 정합니다.",
+          "철학적 주장과 역사적 배열을 어떤 문헌·강의 범위에서 확인할지 정한다.",
         contribution:
-          "뒤부아의 이중의식이 억압적 사회 환경과 자기 이해의 관계를 설명하는 개념임을 확인합니다.",
+          "뒤부아의 이중의식이 억압적 사회 환경과 자기 이해의 관계를 설명하는 개념임을 확인한다.",
         assumptions:
-          "대학 강의와 학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아닙니다.",
-        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위입니다.",
+          "대학 강의와 학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아니다.",
+        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위다.",
         notClaim:
-          "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지 않습니다.",
+          "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지는 않는다.",
         sectionId: "source",
       },
       {
         title: "Stanford Encyclopedia of Philosophy · Colonialism",
         href: "https://plato.stanford.edu/entries/colonialism/",
         problem:
-          "철학적 주장과 역사적 배열을 어떤 문헌·강의 범위에서 확인할지 정합니다.",
+          "철학적 주장과 역사적 배열을 어떤 문헌·강의 범위에서 확인할지 정한다.",
         contribution:
-          "식민 통치의 정당화·인종화·경제 구조와 탈식민 정치철학의 넓은 범위를 확인합니다.",
+          "식민 통치의 정당화·인종화·경제 구조와 탈식민 정치철학의 넓은 범위를 확인한다.",
         assumptions:
-          "대학 강의와 학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아닙니다.",
-        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위입니다.",
+          "대학 강의와 학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아니다.",
+        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위다.",
         notClaim:
-          "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지 않습니다.",
+          "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지는 않는다.",
         sectionId: "comparison",
       },
     ],
@@ -254353,22 +254353,22 @@ export const ARTICLE_LEARNING: Readonly<
   "philosophy-history/medieval-translation-reason-and-revelation": {
     entryLevel: true,
     entryNote:
-      "한 질문의 그리스어·아랍어·히브리어·라틴어 기록 네 개에서 낱말과 전제가 바뀐 지점을 찾습니다.",
+      "한 질문의 그리스어·아랍어·히브리어·라틴어 기록 네 개에서 낱말과 전제가 바뀐 지점을 찾는다.",
     coreIdea:
-      "중세 철학은 라틴 기독교만의 정지된 시대가 아니라 그리스어·아랍어·히브리어·라틴어 문헌이 번역·주석·반박·재번역되며 권위와 논증, 인간 지식의 한계를 다시 정한 다언어 논쟁망입니다.",
+      "중세 철학은 라틴 기독교만의 정지된 시대가 아니다. 그리스어·아랍어·히브리어·라틴어 문헌이 번역·주석·반박·재번역되며 권위와 논증, 인간 지식의 한계를 다시 정한 다언어 논쟁망이다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "medieval-translation-commentary-network",
-        role: "중세의 번역·주석망을 본문의 생활 사례·시간축·자료 범위에 연결합니다.",
+        role: "중세의 번역·주석망을 본문의 생활 사례·시간축·자료 범위에 연결한다.",
       },
       {
         id: "scholastic-question-method",
-        role: "스콜라식 문답을 본문의 생활 사례·시간축·자료 범위에 연결합니다.",
+        role: "스콜라식 문답을 본문의 생활 사례·시간축·자료 범위에 연결한다.",
       },
       {
         id: "negative-theology-language-limit",
-        role: "부정 신학과 언어의 한계을 본문의 생활 사례·시간축·자료 범위에 연결합니다.",
+        role: "부정 신학과 언어의 한계를 본문의 생활 사례·시간축·자료 범위에 연결한다.",
       },
     ],
     conceptExplanations: [
@@ -254376,59 +254376,59 @@ export const ARTICLE_LEARNING: Readonly<
         id: "medieval-translation-commentary-network",
         sectionId: "names",
         intuition:
-          "원문이 여러 언어의 번역·요약·주석·반박·재번역을 거치며 새 독자와 논쟁을 만드는 관계망입니다.",
+          "원문이 여러 언어의 번역·요약·주석·반박·재번역을 거치며 새 독자와 논쟁을 만드는 관계망이다.",
         workedExample:
-          "세계의 시작을 묻는 문장이 네 언어 기록을 거치며 존재·원인·창조의 뜻을 달리 만납니다.",
+          "세계의 시작을 묻는 문장이 네 언어 기록을 거치며 존재·원인·창조의 뜻을 달리 만난다.",
         boundary:
-          "고대 그리스 지식을 라틴 유럽으로 손실 없이 전달한 한 방향의 통로가 아닙니다.",
+          "고대 그리스 지식을 라틴 유럽으로 손실 없이 전달한 한 방향의 통로가 아니다.",
       },
       {
         id: "scholastic-question-method",
         sectionId: "names",
         intuition:
-          "한 질문에 찬반 논거를 먼저 놓고 구분과 답을 제시한 뒤 각각의 반론에 답하는 수업·저술 방법입니다.",
+          "한 질문에 찬반 논거를 먼저 놓고 구분과 답을 제시한 뒤 반론 하나하나에 답하는 수업·저술 방법이다.",
         workedExample:
-          "세계에 시작이 있는지를 두고 상반된 논거를 세운 뒤 증명 가능한 범위와 경전 해석의 범위를 나눕니다.",
+          "세계에 시작이 있는지를 두고 상반된 논거를 세운 뒤 증명 가능한 범위와 경전 해석의 범위를 나눈다.",
         boundary:
-          "모든 중세 지역과 저자가 같은 형식을 썼거나 권위 인용만 했다는 뜻은 아닙니다.",
+          "모든 중세 지역과 저자가 같은 형식을 썼거나 권위 인용만 했다는 뜻은 아니다.",
       },
       {
         id: "negative-theology-language-limit",
         sectionId: "names",
         intuition:
-          "신을 인간 사물처럼 긍정하는 말의 한계를 지키기 위해 무엇이 아닌지를 말하는 접근입니다.",
+          "신을 인간 사물처럼 긍정하는 말의 한계를 지키려고 무엇이 아닌지를 말하는 접근이다.",
         workedExample:
-          "인간의 성질을 그대로 확대해 신의 속성이라 부르기보다 그 유사성이 어디서 끊기는지 표시합니다.",
+          "인간의 성질을 그대로 확대해 신의 속성이라 부르기보다 그 유사성이 어디서 끊기는지 표시한다.",
         boundary:
-          "신에 관해 아무 말도 하지 않거나 논증을 모두 버리는 태도와 같지 않습니다.",
+          "신에 관해 아무 말도 하지 않거나 논증을 모두 버리는 태도와는 다르다.",
       },
     ],
     conceptStages: [
       {
         label: "1단계 · 중세의 번역·주석망",
         relation:
-          "같은 사례를 앞 단계보다 넓은 판단·관계·역사 범위에서 다시 읽습니다.",
+          "같은 사례를 앞 단계보다 넓은 판단·관계·역사 범위에서 다시 읽는다.",
         concepts: ["medieval-translation-commentary-network"],
       },
       {
         label: "2단계 · 스콜라식 문답",
         relation:
-          "같은 사례를 앞 단계보다 넓은 판단·관계·역사 범위에서 다시 읽습니다.",
+          "같은 사례를 앞 단계보다 넓은 판단·관계·역사 범위에서 다시 읽는다.",
         concepts: ["scholastic-question-method"],
       },
       {
         label: "3단계 · 부정 신학과 언어의 한계",
         relation:
-          "같은 사례를 앞 단계보다 넓은 판단·관계·역사 범위에서 다시 읽습니다.",
+          "같은 사례를 앞 단계보다 넓은 판단·관계·역사 범위에서 다시 읽는다.",
         concepts: ["negative-theology-language-limit"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "본문의 수치 사례에서 입력과 판단 순서를 설명하세요.",
+        question: "본문의 수치 사례에서 입력과 판단 순서를 설명해 보자.",
         answerChecklist: [
-          "세계의 시작을 묻는 한 문장이 그리스어 원문, 아랍어 번역·주석, 히브리어 번역, 라틴어 대학 문답이라는 네 기록으로 이동합니다.",
+          "세계의 시작을 묻는 한 문장이 그리스어 원문, 아랍어 번역·주석, 히브리어 번역, 라틴어 대학 문답이라는 네 기록으로 이동한다.",
           "설명용 수치와 역사적 통계의 구분",
           "판단 또는 행동의 다음 단계",
         ],
@@ -254437,22 +254437,22 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "중세의 번역·주석망의 뜻과 사례에서 맡는 역할을 설명하세요.",
+        question: "중세의 번역·주석망은 무슨 뜻이며 사례에서 어떤 역할을 맡을까?",
         answerChecklist: [
           "중세의 번역·주석망",
-          "세계의 시작을 묻는 문장이 네 언어 기록을 거치며 존재·원인·창조의 뜻을 달리 만납니다.",
-          "고대 그리스 지식을 라틴 유럽으로 손실 없이 전달한 한 방향의 통로가 아닙니다.",
+          "세계의 시작을 묻는 문장이 네 언어 기록을 거치며 존재·원인·창조의 뜻을 달리 만난다.",
+          "고대 그리스 지식을 라틴 유럽으로 손실 없이 전달한 한 방향의 통로가 아니다.",
         ],
         requiredConcepts: ["medieval-translation-commentary-network"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "스콜라식 문답의 뜻과 사례에서 맡는 역할을 설명하세요.",
+        question: "스콜라식 문답은 무슨 뜻이며 사례에서 어떤 역할을 맡을까?",
         answerChecklist: [
           "스콜라식 문답",
-          "세계에 시작이 있는지를 두고 상반된 논거를 세운 뒤 증명 가능한 범위와 경전 해석의 범위를 나눕니다.",
-          "모든 중세 지역과 저자가 같은 형식을 썼거나 권위 인용만 했다는 뜻은 아닙니다.",
+          "세계에 시작이 있는지를 두고 상반된 논거를 세운 뒤 증명 가능한 범위와 경전 해석의 범위를 나눈다.",
+          "모든 중세 지역과 저자가 같은 형식을 썼거나 권위 인용만 했다는 뜻은 아니다.",
         ],
         requiredConcepts: ["scholastic-question-method"],
         sectionId: "names",
@@ -254460,11 +254460,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "부정 신학과 언어의 한계의 뜻과 사례에서 맡는 역할을 설명하세요.",
+          "부정 신학과 언어의 한계는 무슨 뜻이며 사례에서 어떤 역할을 맡을까?",
         answerChecklist: [
           "부정 신학과 언어의 한계",
-          "인간의 성질을 그대로 확대해 신의 속성이라 부르기보다 그 유사성이 어디서 끊기는지 표시합니다.",
-          "신에 관해 아무 말도 하지 않거나 논증을 모두 버리는 태도와 같지 않습니다.",
+          "인간의 성질을 그대로 확대해 신의 속성이라 부르기보다 그 유사성이 어디서 끊기는지 표시한다.",
+          "신에 관해 아무 말도 하지 않거나 논증을 모두 버리는 태도와는 다르다.",
         ],
         requiredConcepts: ["negative-theology-language-limit"],
         sectionId: "names",
@@ -254472,10 +254472,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "첫 번째 자료가 직접 다루는 범위와 이 글이 가져온 판단을 설명하세요.",
+          "첫 번째 자료가 직접 다루는 범위는 어디까지이고, 이 글은 거기서 어떤 판단을 가져왔을까?",
         answerChecklist: [
           "Stanford Encyclopedia of Philosophy · Medieval Philosophy",
-          "비잔틴·아랍어·히브리어·라틴어의 네 큰 갈래와 양방향 번역, 문답 형식을 확인합니다.",
+          "비잔틴·아랍어·히브리어·라틴어의 네 큰 갈래와 양방향 번역, 문답 형식을 확인한다.",
           "자료가 직접 증명하지 않는 범위",
         ],
         requiredConcepts: ["medieval-translation-commentary-network"],
@@ -254484,10 +254484,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "두 번째 자료가 첫 자료를 어떻게 보완하거나 다른 논쟁을 여는지 설명하세요.",
+          "두 번째 자료는 첫 자료를 어떻게 보완하거나 어떤 다른 논쟁을 열까?",
         answerChecklist: [
           "Stanford Encyclopedia of Philosophy · Maimonides",
-          "유대아랍어 저작이 히브리어·라틴어로 이동하며 철학·율법·인간 지식의 한계를 새로 논쟁한 경로를 확인합니다.",
+          "유대아랍어 저작이 히브리어·라틴어로 이동하며 철학·율법·인간 지식의 한계를 새로 논쟁한 경로를 확인한다.",
           "시기·지역·문제의 차이",
         ],
         requiredConcepts: ["negative-theology-language-limit"],
@@ -254496,7 +254496,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "사례의 숫자나 조건 하나를 바꾼 뒤 세 개념의 판단이 어떻게 달라지는지 설명하세요.",
+          "사례의 숫자나 조건 하나를 바꾸면 세 개념의 판단은 어떻게 달라질까?",
         answerChecklist: ["조건 변경", "달라진 판단", "세 개념의 역할 구분"],
         requiredConcepts: [
           "medieval-translation-commentary-network",
@@ -254508,7 +254508,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "첫 자료의 개관 범위를 다른 지역·시대로 일반화할 때 생기는 반례를 제시하세요.",
+          "첫 자료의 개관 범위를 다른 지역·시대로 일반화하면 어떤 반례가 생길까?",
         answerChecklist: ["원문 범위", "다른 지역 또는 시대", "일반화의 한계"],
         requiredConcepts: [
           "medieval-translation-commentary-network",
@@ -254519,7 +254519,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 자료를 하나의 발전 단계로 합치면 사라지는 이견과 자료의 성격 차이를 설명하세요.",
+          "두 자료를 하나의 발전 단계로 합치면 어떤 이견과 자료 성격의 차이가 사라질까?",
         answerChecklist: [
           "자료별 질문",
           "내부 이견",
@@ -254535,7 +254535,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 글의 시간축이 포함한 사람과 문헌, 빠뜨린 목소리와 제도를 나누고 다음 조사 계획을 세우세요.",
+          "이 글의 시간축이 포함한 사람과 문헌, 빠뜨린 목소리와 제도를 나누고 다음 조사 계획을 세워 보자.",
         answerChecklist: [
           "포함 범위",
           "배제되거나 적게 남은 목소리",
@@ -254554,28 +254554,28 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Stanford Encyclopedia of Philosophy · Medieval Philosophy",
         href: "https://plato.stanford.edu/entries/medieval-philosophy/",
         problem:
-          "철학적 주장과 역사적 배열을 어떤 문헌 범위에서 확인할지 정합니다.",
+          "철학적 주장과 역사적 배열을 어떤 문헌 범위에서 확인할지 정한다.",
         contribution:
-          "비잔틴·아랍어·히브리어·라틴어의 네 큰 갈래와 양방향 번역, 문답 형식을 확인합니다.",
+          "비잔틴·아랍어·히브리어·라틴어의 네 큰 갈래와 양방향 번역, 문답 형식을 확인한다.",
         assumptions:
-          "학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아닙니다.",
-        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위입니다.",
+          "학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아니다.",
+        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위다.",
         notClaim:
-          "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지 않습니다.",
+          "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지는 않는다.",
         sectionId: "source",
       },
       {
         title: "Stanford Encyclopedia of Philosophy · Maimonides",
         href: "https://plato.stanford.edu/entries/maimonides/",
         problem:
-          "철학적 주장과 역사적 배열을 어떤 문헌 범위에서 확인할지 정합니다.",
+          "철학적 주장과 역사적 배열을 어떤 문헌 범위에서 확인할지 정한다.",
         contribution:
-          "유대아랍어 저작이 히브리어·라틴어로 이동하며 철학·율법·인간 지식의 한계를 새로 논쟁한 경로를 확인합니다.",
+          "유대아랍어 저작이 히브리어·라틴어로 이동하며 철학·율법·인간 지식의 한계를 새로 논쟁한 경로를 확인한다.",
         assumptions:
-          "학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아닙니다.",
-        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위입니다.",
+          "학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아니다.",
+        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위다.",
         notClaim:
-          "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지 않습니다.",
+          "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지는 않는다.",
         sectionId: "comparison",
       },
     ],
@@ -254583,22 +254583,22 @@ export const ARTICLE_LEARNING: Readonly<
   "philosophy-history/song-ming-confucianism-pattern-heartmind-and-action": {
     entryLevel: true,
     entryNote:
-      "곡물 100자루의 조사 범위와 이미 확인된 2자루에 대한 행동 책임을 분리하는 사례에서 시작합니다.",
+      "곡물 100자루의 조사 범위와 이미 확인된 2자루에 대한 행동 책임을 분리하는 사례에서 시작한다.",
     coreIdea:
-      "송명 유학은 불교·도가와의 논쟁 및 교육 제도 속에서 이치와 기, 사물 탐구와 마음의 수양, 도덕적 앎과 행동의 관계를 다시 세운 장기 전통입니다.",
+      "송명 유학은 불교·도가와의 논쟁 및 교육 제도 속에서 이치와 기, 사물 탐구와 마음의 수양, 도덕적 앎과 행동의 관계를 다시 세운 장기 전통이다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "li-qi-pattern-configuration",
-        role: "이치와 기을 본문의 생활 사례·시간축·자료 범위에 연결합니다.",
+        role: "이치와 기를 본문의 생활 사례·시간축·자료 범위에 연결한다.",
       },
       {
         id: "investigation-of-things",
-        role: "격물궁리을 본문의 생활 사례·시간축·자료 범위에 연결합니다.",
+        role: "격물궁리를 본문의 생활 사례·시간축·자료 범위에 연결한다.",
       },
       {
         id: "unity-of-knowledge-and-action",
-        role: "지행합일을 본문의 생활 사례·시간축·자료 범위에 연결합니다.",
+        role: "지행합일을 본문의 생활 사례·시간축·자료 범위에 연결한다.",
       },
     ],
     conceptExplanations: [
@@ -254606,59 +254606,59 @@ export const ARTICLE_LEARNING: Readonly<
         id: "li-qi-pattern-configuration",
         sectionId: "names",
         intuition:
-          "사물과 관계가 마땅히 작동하는 질서인 이치와 그 질서가 구체적으로 드러나는 재료·힘인 기를 함께 설명하는 틀입니다.",
+          "사물과 관계가 마땅히 작동하는 질서인 이치와 그 질서가 구체적으로 드러나는 재료·힘인 기를 함께 설명하는 틀이다.",
         workedExample:
-          "같은 곡물 보관 원리가 있어도 자루마다 습기·온도라는 구체적 조건이 달라 결과가 달라집니다.",
+          "같은 곡물 보관 원리가 있어도 자루마다 습기·온도라는 구체적 조건이 달라 결과가 달라진다.",
         boundary:
-          "서양의 형상·질료나 자연 법칙·물질과 정확히 같은 두 실체라는 뜻은 아닙니다.",
+          "서양의 형상·질료나 자연 법칙·물질과 정확히 같은 두 실체라는 뜻은 아니다.",
       },
       {
         id: "investigation-of-things",
         sectionId: "names",
         intuition:
-          "사물·문헌·관계의 이치를 끝까지 살피며 앎과 자기 수양을 넓히는 주희 계열의 공부입니다.",
+          "사물·문헌·관계의 이치를 끝까지 살피며 앎과 자기 수양을 넓히는 주희 계열의 공부다.",
         workedExample:
-          "표본 위치·습도·환기·누수를 추가 조사하면서 손실을 숨기려는 자기 욕망도 함께 검사합니다.",
+          "표본 위치·습도·환기·누수를 추가 조사하면서 손실을 숨기려는 자기 욕망도 함께 검사한다.",
         boundary:
-          "물건을 많이 모으는 경험과학이나 책 문구 암기 하나로 환원되지 않습니다.",
+          "물건을 많이 모으는 경험과학이나 책 문구 암기 하나로 환원되지 않는다.",
       },
       {
         id: "unity-of-knowledge-and-action",
         sectionId: "names",
         intuition:
-          "참으로 아는 일에는 그에 맞는 동기와 행동이 이미 포함된다는 왕양명의 주장입니다.",
+          "참으로 아는 일에는 그에 맞는 동기와 행동이 이미 포함된다는 왕양명의 주장이다.",
         workedExample:
-          "젖은 2자루를 해롭다고 말하면서 그대로 배급한다면 아직 도덕적으로 온전히 안 것이 아니라고 봅니다.",
+          "젖은 2자루를 해롭다고 말하면서 그대로 배급한다면 아직 도덕적으로 온전히 안 것이 아니라고 본다.",
         boundary:
-          "조사·문헌·타인의 조언 없이 개인의 직감을 언제나 옳다고 인정하는 면허가 아닙니다.",
+          "조사·문헌·타인의 조언 없이 개인의 직감을 언제나 옳다고 인정하는 면허가 아니다.",
       },
     ],
     conceptStages: [
       {
         label: "1단계 · 이치와 기",
         relation:
-          "같은 사례를 앞 단계보다 넓은 판단·관계·역사 범위에서 다시 읽습니다.",
+          "같은 사례를 앞 단계보다 넓은 판단·관계·역사 범위에서 다시 읽는다.",
         concepts: ["li-qi-pattern-configuration"],
       },
       {
         label: "2단계 · 격물궁리",
         relation:
-          "같은 사례를 앞 단계보다 넓은 판단·관계·역사 범위에서 다시 읽습니다.",
+          "같은 사례를 앞 단계보다 넓은 판단·관계·역사 범위에서 다시 읽는다.",
         concepts: ["investigation-of-things"],
       },
       {
         label: "3단계 · 지행합일",
         relation:
-          "같은 사례를 앞 단계보다 넓은 판단·관계·역사 범위에서 다시 읽습니다.",
+          "같은 사례를 앞 단계보다 넓은 판단·관계·역사 범위에서 다시 읽는다.",
         concepts: ["unity-of-knowledge-and-action"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "본문의 수치 사례에서 입력과 판단 순서를 설명하세요.",
+        question: "본문의 수치 사례에서 입력과 판단 순서는 무엇일까?",
         answerChecklist: [
-          "곡물 100자루 중 10자루를 조사해 2자루의 습기를 발견한 뒤 추가 조사와 이미 확인된 위험의 조치를 구분합니다.",
+          "곡물 100자루 중 10자루를 조사해 2자루의 습기를 발견한 뒤 추가 조사와 이미 확인된 위험의 조치를 구분한다.",
           "설명용 수치와 역사적 통계의 구분",
           "판단 또는 행동의 다음 단계",
         ],
@@ -254667,33 +254667,33 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "이치와 기의 뜻과 사례에서 맡는 역할을 설명하세요.",
+        question: "이치와 기의 뜻은 무엇이고 사례에서 어떤 역할을 맡을까?",
         answerChecklist: [
           "이치와 기",
-          "같은 곡물 보관 원리가 있어도 자루마다 습기·온도라는 구체적 조건이 달라 결과가 달라집니다.",
-          "서양의 형상·질료나 자연 법칙·물질과 정확히 같은 두 실체라는 뜻은 아닙니다.",
+          "같은 곡물 보관 원리가 있어도 자루마다 습기·온도라는 구체적 조건이 달라 결과가 달라진다.",
+          "서양의 형상·질료나 자연 법칙·물질과 정확히 같은 두 실체라는 뜻은 아니다.",
         ],
         requiredConcepts: ["li-qi-pattern-configuration"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "격물궁리의 뜻과 사례에서 맡는 역할을 설명하세요.",
+        question: "격물궁리의 뜻은 무엇이고 사례에서 어떤 역할을 맡을까?",
         answerChecklist: [
           "격물궁리",
-          "표본 위치·습도·환기·누수를 추가 조사하면서 손실을 숨기려는 자기 욕망도 함께 검사합니다.",
-          "물건을 많이 모으는 경험과학이나 책 문구 암기 하나로 환원되지 않습니다.",
+          "표본 위치·습도·환기·누수를 추가 조사하면서 손실을 숨기려는 자기 욕망도 함께 검사한다.",
+          "물건을 많이 모으는 경험과학이나 책 문구 암기 하나로 환원되지 않는다.",
         ],
         requiredConcepts: ["investigation-of-things"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "지행합일의 뜻과 사례에서 맡는 역할을 설명하세요.",
+        question: "지행합일의 뜻은 무엇이고 사례에서 어떤 역할을 맡을까?",
         answerChecklist: [
           "지행합일",
-          "젖은 2자루를 해롭다고 말하면서 그대로 배급한다면 아직 도덕적으로 온전히 안 것이 아니라고 봅니다.",
-          "조사·문헌·타인의 조언 없이 개인의 직감을 언제나 옳다고 인정하는 면허가 아닙니다.",
+          "젖은 2자루를 해롭다고 말하면서 그대로 배급한다면 아직 도덕적으로 온전히 안 것이 아니라고 본다.",
+          "조사·문헌·타인의 조언 없이 개인의 직감을 언제나 옳다고 인정하는 면허가 아니다.",
         ],
         requiredConcepts: ["unity-of-knowledge-and-action"],
         sectionId: "names",
@@ -254701,10 +254701,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "첫 번째 자료가 직접 다루는 범위와 이 글이 가져온 판단을 설명하세요.",
+          "첫 번째 자료가 직접 다루는 범위는 어디까지이고, 이 글이 가져온 판단은 무엇일까?",
         answerChecklist: [
           "Stanford Encyclopedia of Philosophy · Song-Ming Confucianism",
-          "불교·도가와의 상호작용, 주희와 왕양명의 경쟁, 형이상학·윤리·교육의 연결을 확인합니다.",
+          "불교·도가와의 상호작용, 주희와 왕양명의 경쟁, 형이상학·윤리·교육의 연결을 확인한다.",
           "자료가 직접 증명하지 않는 범위",
         ],
         requiredConcepts: ["li-qi-pattern-configuration"],
@@ -254713,10 +254713,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "두 번째 자료가 첫 자료를 어떻게 보완하거나 다른 논쟁을 여는지 설명하세요.",
+          "두 번째 자료는 첫 자료를 어떻게 보완하거나 어떤 다른 논쟁을 열까?",
         answerChecklist: [
           "Stanford Encyclopedia of Philosophy · Wang Yangming",
-          "양지와 지행합일을 공부 거부가 아니라 도덕적 앎·동기·행동의 관계를 판정하는 주장으로 확인합니다.",
+          "양지와 지행합일을 공부 거부가 아니라 도덕적 앎·동기·행동의 관계를 판정하는 주장으로 확인한다.",
           "시기·지역·문제의 차이",
         ],
         requiredConcepts: ["unity-of-knowledge-and-action"],
@@ -254725,7 +254725,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "사례의 숫자나 조건 하나를 바꾼 뒤 세 개념의 판단이 어떻게 달라지는지 설명하세요.",
+          "사례의 숫자나 조건 하나를 바꾸면 세 개념의 판단은 어떻게 달라질까?",
         answerChecklist: ["조건 변경", "달라진 판단", "세 개념의 역할 구분"],
         requiredConcepts: [
           "li-qi-pattern-configuration",
@@ -254737,7 +254737,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "첫 자료의 개관 범위를 다른 지역·시대로 일반화할 때 생기는 반례를 제시하세요.",
+          "첫 자료의 개관 범위를 다른 지역·시대로 일반화하면 어떤 반례가 생길까?",
         answerChecklist: ["원문 범위", "다른 지역 또는 시대", "일반화의 한계"],
         requiredConcepts: [
           "li-qi-pattern-configuration",
@@ -254748,7 +254748,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 자료를 하나의 발전 단계로 합치면 사라지는 이견과 자료의 성격 차이를 설명하세요.",
+          "두 자료를 하나의 발전 단계로 합치면 어떤 이견과 자료의 성격 차이가 사라질까?",
         answerChecklist: [
           "자료별 질문",
           "내부 이견",
@@ -254764,7 +254764,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 글의 시간축이 포함한 사람과 문헌, 빠뜨린 목소리와 제도를 나누고 다음 조사 계획을 세우세요.",
+          "이 글의 시간축이 포함한 사람과 문헌, 빠뜨린 목소리와 제도는 무엇이며 다음에는 무엇을 조사해야 할까?",
         answerChecklist: [
           "포함 범위",
           "배제되거나 적게 남은 목소리",
@@ -254783,28 +254783,28 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Stanford Encyclopedia of Philosophy · Song-Ming Confucianism",
         href: "https://plato.stanford.edu/archives/sum2024/entries/song-ming-confucianism/",
         problem:
-          "철학적 주장과 역사적 배열을 어떤 문헌 범위에서 확인할지 정합니다.",
+          "철학적 주장과 역사적 배열을 어떤 문헌 범위에서 확인할지 정한다.",
         contribution:
-          "불교·도가와의 상호작용, 주희와 왕양명의 경쟁, 형이상학·윤리·교육의 연결을 확인합니다.",
+          "불교·도가와의 상호작용, 주희와 왕양명의 경쟁, 형이상학·윤리·교육의 연결을 확인한다.",
         assumptions:
-          "학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아닙니다.",
-        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위입니다.",
+          "학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아니다.",
+        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위다.",
         notClaim:
-          "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지 않습니다.",
+          "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지 않는다.",
         sectionId: "source",
       },
       {
         title: "Stanford Encyclopedia of Philosophy · Wang Yangming",
         href: "https://plato.stanford.edu/entries/wang-yangming/",
         problem:
-          "철학적 주장과 역사적 배열을 어떤 문헌 범위에서 확인할지 정합니다.",
+          "철학적 주장과 역사적 배열을 어떤 문헌 범위에서 확인할지 정한다.",
         contribution:
-          "양지와 지행합일을 공부 거부가 아니라 도덕적 앎·동기·행동의 관계를 판정하는 주장으로 확인합니다.",
+          "양지와 지행합일을 공부 거부가 아니라 도덕적 앎·동기·행동의 관계를 판정하는 주장으로 확인한다.",
         assumptions:
-          "학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아닙니다.",
-        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위입니다.",
+          "학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아니다.",
+        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위다.",
         notClaim:
-          "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지 않습니다.",
+          "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지 않는다.",
         sectionId: "comparison",
       },
     ],
@@ -254812,22 +254812,22 @@ export const ARTICLE_LEARNING: Readonly<
   "philosophy-history/early-modern-india-new-nyaya-analysis-and-language": {
     entryLevel: true,
     entryNote:
-      "땅 네 구획과 표식 세 개, 5년 경작권을 대상·관계·권리 종류로 분리하는 사례에서 시작합니다.",
+      "땅 네 구획과 표식 세 개, 5년 경작권을 대상·관계·권리 종류로 분리하는 사례에서 시작한다.",
     coreIdea:
-      "새 나이야는 대상·한정자·관계와 인식 사건을 정밀한 기술 언어로 분해해 철학뿐 아니라 문법·시학·법 이론의 논증을 검사한 약 네 세기의 분석 전통입니다.",
+      "새 나이야는 대상·한정자·관계와 인식 사건을 정밀한 기술 언어로 분해해 철학뿐 아니라 문법·시학·법 이론의 논증을 검사한 약 네 세기의 분석 전통이다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "navya-nyaya-analysis",
-        role: "새 나이야의 분석을 본문의 생활 사례·시간축·자료 범위에 연결합니다.",
+        role: "새 나이야의 분석을 본문의 생활 사례·시간축·자료 범위에 연결한다.",
       },
       {
         id: "qualifier-relation-analysis",
-        role: "한정자·관계 분석을 본문의 생활 사례·시간축·자료 범위에 연결합니다.",
+        role: "한정자·관계 분석을 본문의 생활 사례·시간축·자료 범위에 연결한다.",
       },
       {
         id: "cognition-event-analysis",
-        role: "인식 사건 분석을 본문의 생활 사례·시간축·자료 범위에 연결합니다.",
+        role: "인식 사건 분석을 본문의 생활 사례·시간축·자료 범위에 연결한다.",
       },
     ],
     conceptExplanations: [
@@ -254835,59 +254835,59 @@ export const ARTICLE_LEARNING: Readonly<
         id: "navya-nyaya-analysis",
         sectionId: "names",
         intuition:
-          "강게샤 이후 지식·언어·대상 관계의 모호함을 정밀한 기술 어휘로 분해하고 논증의 성립 조건을 검사한 방법입니다.",
+          "강게샤 이후 지식·언어·대상 관계의 모호함을 정밀한 기술 어휘로 분해하고 논증의 성립 조건을 검사한 방법이다.",
         workedExample:
-          "‘연못 옆 나무의 땅’을 후보 구획, 한정자, 관계, 권리 종류로 나눠 다시 씁니다.",
+          "‘연못 옆 나무의 땅’을 후보 구획, 한정자, 관계, 권리 종류로 나눠 다시 쓴다.",
         boundary:
-          "현대 기호논리의 옛 형태나 인도 철학 전체의 공통 방법이라는 뜻은 아닙니다.",
+          "현대 기호논리의 옛 형태나 인도 철학 전체의 공통 방법이라는 뜻은 아니다.",
       },
       {
         id: "qualifier-relation-analysis",
         sectionId: "names",
         intuition:
-          "어떤 대상이 어떤 성질과 관계에 의해 가려지는지 드러내 모호한 지시와 범위를 좁히는 분석입니다.",
+          "어떤 대상이 어떤 성질과 관계에 의해 가려지는지 드러내 모호한 지시와 범위를 좁히는 분석이다.",
         workedExample:
-          "연못과 인접한 나무가 여러 개라면 어느 나무, 어느 방향, 어느 구획인지 관계를 명시합니다.",
+          "연못과 인접한 나무가 여러 개라면 어느 나무, 어느 방향, 어느 구획인지 관계를 명시한다.",
         boundary:
-          "문장을 잘게 나누는 것만으로 실제 토지 권리와 사회적 권한이 결정되지는 않습니다.",
+          "문장을 잘게 나누는 것만으로 실제 토지 권리와 사회적 권한이 결정되지는 않는다.",
       },
       {
         id: "cognition-event-analysis",
         sectionId: "names",
         intuition:
-          "누가 무엇을 어떤 인식 통로와 조건에서 알았는지 하나의 인식 사건으로 분해해 참과 오류의 원인을 찾는 방법입니다.",
+          "누가 무엇을 어떤 인식 통로와 조건에서 알았는지 하나의 인식 사건으로 분해해 참과 오류의 원인을 찾는 방법이다.",
         workedExample:
-          "측량 기록을 본 사람과 소문만 들은 사람의 인식 통로, 대상, 관계 파악을 따로 기록합니다.",
+          "측량 기록을 본 사람과 소문만 들은 사람의 인식 통로, 대상, 관계 파악을 따로 기록한다.",
         boundary:
-          "모든 인식 문제를 말의 형식만으로 해결하거나 삶의 목표와 논쟁 제도를 배제하는 방법은 아닙니다.",
+          "모든 인식 문제를 말의 형식만으로 해결하거나 삶의 목표와 논쟁 제도를 배제하는 방법은 아니다.",
       },
     ],
     conceptStages: [
       {
         label: "1단계 · 새 나이야의 분석",
         relation:
-          "같은 사례를 앞 단계보다 넓은 판단·관계·역사 범위에서 다시 읽습니다.",
+          "같은 사례를 앞 단계보다 넓은 판단·관계·역사 범위에서 다시 읽는다.",
         concepts: ["navya-nyaya-analysis"],
       },
       {
         label: "2단계 · 한정자·관계 분석",
         relation:
-          "같은 사례를 앞 단계보다 넓은 판단·관계·역사 범위에서 다시 읽습니다.",
+          "같은 사례를 앞 단계보다 넓은 판단·관계·역사 범위에서 다시 읽는다.",
         concepts: ["qualifier-relation-analysis"],
       },
       {
         label: "3단계 · 인식 사건 분석",
         relation:
-          "같은 사례를 앞 단계보다 넓은 판단·관계·역사 범위에서 다시 읽습니다.",
+          "같은 사례를 앞 단계보다 넓은 판단·관계·역사 범위에서 다시 읽는다.",
         concepts: ["cognition-event-analysis"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "본문의 수치 사례에서 입력과 판단 순서를 설명하세요.",
+        question: "본문의 수치 사례에서 입력과 판단 순서는 어떻게 될까?",
         answerChecklist: [
-          "땅 네 구획 A~D와 연못·나무·길 표식 세 개를 놓고 ‘연못 옆 나무의 땅’이 어느 구획과 어떤 권리를 가리키는지 다시 씁니다.",
+          "땅 네 구획 A~D와 연못·나무·길 표식 세 개를 놓고 ‘연못 옆 나무의 땅’이 어느 구획과 어떤 권리를 가리키는지 다시 쓴다.",
           "설명용 수치와 역사적 통계의 구분",
           "판단 또는 행동의 다음 단계",
         ],
@@ -254896,33 +254896,33 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "새 나이야의 분석의 뜻과 사례에서 맡는 역할을 설명하세요.",
+        question: "새 나이야의 분석은 무엇을 뜻하며 사례에서 어떤 역할을 맡을까?",
         answerChecklist: [
           "새 나이야의 분석",
-          "‘연못 옆 나무의 땅’을 후보 구획, 한정자, 관계, 권리 종류로 나눠 다시 씁니다.",
-          "현대 기호논리의 옛 형태나 인도 철학 전체의 공통 방법이라는 뜻은 아닙니다.",
+          "‘연못 옆 나무의 땅’을 후보 구획, 한정자, 관계, 권리 종류로 나눠 다시 쓴다.",
+          "현대 기호논리의 옛 형태나 인도 철학 전체의 공통 방법이라는 뜻은 아니다.",
         ],
         requiredConcepts: ["navya-nyaya-analysis"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "한정자·관계 분석의 뜻과 사례에서 맡는 역할을 설명하세요.",
+        question: "한정자·관계 분석은 무엇을 뜻하며 사례에서 어떤 역할을 맡을까?",
         answerChecklist: [
           "한정자·관계 분석",
-          "연못과 인접한 나무가 여러 개라면 어느 나무, 어느 방향, 어느 구획인지 관계를 명시합니다.",
-          "문장을 잘게 나누는 것만으로 실제 토지 권리와 사회적 권한이 결정되지는 않습니다.",
+          "연못과 인접한 나무가 여러 개라면 어느 나무, 어느 방향, 어느 구획인지 관계를 명시한다.",
+          "문장을 잘게 나누는 것만으로 실제 토지 권리와 사회적 권한이 결정되지는 않는다.",
         ],
         requiredConcepts: ["qualifier-relation-analysis"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "인식 사건 분석의 뜻과 사례에서 맡는 역할을 설명하세요.",
+        question: "인식 사건 분석은 무엇을 뜻하며 사례에서 어떤 역할을 맡을까?",
         answerChecklist: [
           "인식 사건 분석",
-          "측량 기록을 본 사람과 소문만 들은 사람의 인식 통로, 대상, 관계 파악을 따로 기록합니다.",
-          "모든 인식 문제를 말의 형식만으로 해결하거나 삶의 목표와 논쟁 제도를 배제하는 방법은 아닙니다.",
+          "측량 기록을 본 사람과 소문만 들은 사람의 인식 통로, 대상, 관계 파악을 따로 기록한다.",
+          "모든 인식 문제를 말의 형식만으로 해결하거나 삶의 목표와 논쟁 제도를 배제하는 방법은 아니다.",
         ],
         requiredConcepts: ["cognition-event-analysis"],
         sectionId: "names",
@@ -254930,10 +254930,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "첫 번째 자료가 직접 다루는 범위와 이 글이 가져온 판단을 설명하세요.",
+          "첫 번째 자료가 직접 다루는 범위는 어디까지이고, 이 글이 거기서 가져온 판단은 무엇일까?",
         answerChecklist: [
           "Stanford Encyclopedia of Philosophy · Analytic Philosophy in Early Modern India",
-          "강게샤 이후 약 네 세기의 새 나이야 기술 언어와 철학·문법·시학·법 이론의 활용을 확인합니다.",
+          "강게샤 이후 약 네 세기의 새 나이야 기술 언어와 철학·문법·시학·법 이론의 활용을 확인한다.",
           "자료가 직접 증명하지 않는 범위",
         ],
         requiredConcepts: ["navya-nyaya-analysis"],
@@ -254942,10 +254942,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "두 번째 자료가 첫 자료를 어떻게 보완하거나 다른 논쟁을 여는지 설명하세요.",
+          "두 번째 자료는 첫 자료를 어떻게 보완하거나 다른 논쟁을 열까?",
         answerChecklist: [
           "Stanford Encyclopedia of Philosophy · Analysis: Early Modern Conceptions",
-          "분석이 전통마다 다른 목표와 절차를 가졌으며 새 나이야를 20세기 영미 분석 철학의 전사로만 읽을 수 없음을 확인합니다.",
+          "분석이 전통마다 다른 목표와 절차를 가졌으며 새 나이야를 20세기 영미 분석 철학의 전사로만 읽을 수 없음을 확인한다.",
           "시기·지역·문제의 차이",
         ],
         requiredConcepts: ["cognition-event-analysis"],
@@ -254954,7 +254954,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "사례의 숫자나 조건 하나를 바꾼 뒤 세 개념의 판단이 어떻게 달라지는지 설명하세요.",
+          "사례의 숫자나 조건 하나를 바꾸면 세 개념의 판단은 어떻게 달라질까?",
         answerChecklist: ["조건 변경", "달라진 판단", "세 개념의 역할 구분"],
         requiredConcepts: [
           "navya-nyaya-analysis",
@@ -254966,7 +254966,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "첫 자료의 개관 범위를 다른 지역·시대로 일반화할 때 생기는 반례를 제시하세요.",
+          "첫 자료의 개관 범위를 다른 지역·시대로 일반화하면 어떤 반례가 생길까?",
         answerChecklist: ["원문 범위", "다른 지역 또는 시대", "일반화의 한계"],
         requiredConcepts: [
           "navya-nyaya-analysis",
@@ -254977,7 +254977,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 자료를 하나의 발전 단계로 합치면 사라지는 이견과 자료의 성격 차이를 설명하세요.",
+          "두 자료를 하나의 발전 단계로 합치면 어떤 이견과 자료의 성격 차이가 사라질까?",
         answerChecklist: [
           "자료별 질문",
           "내부 이견",
@@ -254993,7 +254993,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 글의 시간축이 포함한 사람과 문헌, 빠뜨린 목소리와 제도를 나누고 다음 조사 계획을 세우세요.",
+          "이 글의 시간축에 포함된 사람과 문헌, 빠진 목소리와 제도를 나누고 다음 조사 계획을 세워 보자.",
         answerChecklist: [
           "포함 범위",
           "배제되거나 적게 남은 목소리",
@@ -255013,14 +255013,14 @@ export const ARTICLE_LEARNING: Readonly<
           "Stanford Encyclopedia of Philosophy · Analytic Philosophy in Early Modern India",
         href: "https://plato.stanford.edu/archives/fall2010/entries/early-modern-india/",
         problem:
-          "철학적 주장과 역사적 배열을 어떤 문헌 범위에서 확인할지 정합니다.",
+          "철학적 주장과 역사적 배열을 어떤 문헌 범위에서 확인할지 정한다.",
         contribution:
-          "강게샤 이후 약 네 세기의 새 나이야 기술 언어와 철학·문법·시학·법 이론의 활용을 확인합니다.",
+          "강게샤 이후 약 네 세기의 새 나이야 기술 언어와 철학·문법·시학·법 이론의 활용을 확인한다.",
         assumptions:
-          "학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아닙니다.",
-        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위입니다.",
+          "학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아니다.",
+        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위다.",
         notClaim:
-          "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지 않습니다.",
+          "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지 않는다.",
         sectionId: "source",
       },
       {
@@ -255028,14 +255028,14 @@ export const ARTICLE_LEARNING: Readonly<
           "Stanford Encyclopedia of Philosophy · Analysis: Early Modern Conceptions",
         href: "https://plato.stanford.edu/archives/fall2024/entries/analysis/s4.html",
         problem:
-          "철학적 주장과 역사적 배열을 어떤 문헌 범위에서 확인할지 정합니다.",
+          "철학적 주장과 역사적 배열을 어떤 문헌 범위에서 확인할지 정한다.",
         contribution:
-          "분석이 전통마다 다른 목표와 절차를 가졌으며 새 나이야를 20세기 영미 분석 철학의 전사로만 읽을 수 없음을 확인합니다.",
+          "분석이 전통마다 다른 목표와 절차를 가졌으며 새 나이야를 20세기 영미 분석 철학의 전사로만 읽을 수 없음을 확인한다.",
         assumptions:
-          "학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아닙니다.",
-        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위입니다.",
+          "학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아니다.",
+        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위다.",
         notClaim:
-          "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지 않습니다.",
+          "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지 않는다.",
         sectionId: "comparison",
       },
     ],
@@ -255043,22 +255043,22 @@ export const ARTICLE_LEARNING: Readonly<
   "philosophy-history/modern-methods-pragmatism-analysis-and-phenomenology": {
     entryLevel: true,
     entryNote:
-      "가로등 민원 10건과 세 번의 개입을 결과·개념·경험 장부로 나누는 사례에서 시작합니다.",
+      "가로등 민원 10건과 세 번의 개입을 결과·개념·경험 장부로 나누는 사례에서 시작한다.",
     coreIdea:
-      "프래그머티즘·분석 철학·현상학은 결과를 시험하는 개입, 개념과 논증의 조건, 살아 있는 경험의 구조라는 서로 다른 질문을 발전시켰으며 분석 대 대륙이라는 두 상자보다 실제 방법의 겹침과 차이로 읽어야 합니다.",
+      "프래그머티즘·분석 철학·현상학은 저마다 결과를 시험하는 개입, 개념과 논증의 조건, 살아 있는 경험의 구조라는 다른 질문을 발전시켰다. 그래서 분석 대 대륙이라는 두 상자보다 실제 방법이 어디서 겹치고 갈리는지로 읽어야 한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "pragmatic-maxim",
-        role: "프래그머틱 격률을 본문의 생활 사례·시간축·자료 범위에 연결합니다.",
+        role: "프래그머틱 격률을 본문의 생활 사례·시간축·자료 범위에 연결한다.",
       },
       {
         id: "conceptual-analysis-method",
-        role: "개념 분석을 본문의 생활 사례·시간축·자료 범위에 연결합니다.",
+        role: "개념 분석을 본문의 생활 사례·시간축·자료 범위에 연결한다.",
       },
       {
         id: "phenomenological-description",
-        role: "현상학적 기술을 본문의 생활 사례·시간축·자료 범위에 연결합니다.",
+        role: "현상학적 기술을 본문의 생활 사례·시간축·자료 범위에 연결한다.",
       },
     ],
     conceptExplanations: [
@@ -255066,59 +255066,59 @@ export const ARTICLE_LEARNING: Readonly<
         id: "pragmatic-maxim",
         sectionId: "names",
         intuition:
-          "어떤 개념이 참일 때 예상되는 실제 효과와 가능한 개입의 차이를 밝혀 그 개념의 뜻을 분명히 하는 방법입니다.",
+          "어떤 개념이 참일 때 예상되는 실제 효과와 가능한 개입의 차이를 밝혀 그 개념의 뜻을 분명히 하는 방법이다.",
         workedExample:
-          "‘고장’이 전구 교체·배선 수리·감지기 조정 가운데 어떤 관찰 차이를 만들지 시험합니다.",
+          "‘고장’이 전구 교체·배선 수리·감지기 조정 가운데 어떤 관찰 차이를 만들지 시험한다.",
         boundary:
-          "당장 이익이 되면 참이라는 단기 실용주의나 다수결의 다른 이름이 아닙니다.",
+          "당장 이익이 되면 참이라는 단기 실용주의나 다수결의 다른 이름이 아니다.",
       },
       {
         id: "conceptual-analysis-method",
         sectionId: "names",
         intuition:
-          "주장의 핵심 개념, 사용 조건, 논리적 관계와 반례를 밝혀 무엇을 말하고 있는지 검사하는 여러 방법입니다.",
+          "주장의 핵심 개념, 사용 조건, 논리적 관계와 반례를 밝혀 무엇을 말하고 있는지 검사하는 여러 방법이다.",
         workedExample:
-          "민원의 ‘꺼졌다’를 전원 상실, 점멸, 기대 밝기 미달로 나누고 판정 조건을 적습니다.",
+          "민원의 ‘꺼졌다’를 전원 상실, 점멸, 기대 밝기 미달로 나누고 판정 조건을 적는다.",
         boundary:
-          "모든 철학 문제를 사전 정의 하나나 언어 직관 투표로 끝내는 단일 절차가 아닙니다.",
+          "모든 철학 문제를 사전 정의 하나나 언어 직관 투표로 끝내는 단일 절차가 아니다.",
       },
       {
         id: "phenomenological-description",
         sectionId: "names",
         intuition:
-          "설명을 성급히 원인 이론으로 바꾸기 전에 몸·시간·공간·대상과 함께 나타나는 경험의 구조를 자세히 기술하는 방법입니다.",
+          "설명을 성급히 원인 이론으로 바꾸기 전에 몸·시간·공간·대상과 함께 나타나는 경험의 구조를 자세히 기술하는 방법이다.",
         workedExample:
-          "같은 어둠도 운전자, 보행자, 휠체어 이용자에게 거리와 위험이 어떻게 다르게 나타나는지 기록합니다.",
+          "같은 어둠도 운전자, 보행자, 휠체어 이용자에게 거리와 위험이 어떻게 다르게 나타나는지 기록한다.",
         boundary:
-          "개인의 느낌을 반박할 수 없는 사실로 두거나 물리적 원인 조사를 거부하는 태도가 아닙니다.",
+          "개인의 느낌을 반박할 수 없는 사실로 두거나 물리적 원인 조사를 거부하는 태도가 아니다.",
       },
     ],
     conceptStages: [
       {
         label: "1단계 · 프래그머틱 격률",
         relation:
-          "같은 사례를 앞 단계보다 넓은 판단·관계·역사 범위에서 다시 읽습니다.",
+          "같은 사례를 앞 단계보다 넓은 판단·관계·역사 범위에서 다시 읽는다.",
         concepts: ["pragmatic-maxim"],
       },
       {
         label: "2단계 · 개념 분석",
         relation:
-          "같은 사례를 앞 단계보다 넓은 판단·관계·역사 범위에서 다시 읽습니다.",
+          "같은 사례를 앞 단계보다 넓은 판단·관계·역사 범위에서 다시 읽는다.",
         concepts: ["conceptual-analysis-method"],
       },
       {
         label: "3단계 · 현상학적 기술",
         relation:
-          "같은 사례를 앞 단계보다 넓은 판단·관계·역사 범위에서 다시 읽습니다.",
+          "같은 사례를 앞 단계보다 넓은 판단·관계·역사 범위에서 다시 읽는다.",
         concepts: ["phenomenological-description"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "본문의 수치 사례에서 입력과 판단 순서를 설명하세요.",
+        question: "본문의 수치 사례에서 입력과 판단 순서를 설명해 보자.",
         answerChecklist: [
-          "가로등 민원 10건에서 전구 교체, 7일간 배선 관찰, 감지기 조정이라는 세 개입이 어떤 질문과 경험을 드러내는지 비교합니다.",
+          "가로등 민원 10건에서 전구 교체, 7일간 배선 관찰, 감지기 조정이라는 세 개입이 어떤 질문과 경험을 드러내는지 비교한다.",
           "설명용 수치와 역사적 통계의 구분",
           "판단 또는 행동의 다음 단계",
         ],
@@ -255127,33 +255127,33 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "프래그머틱 격률의 뜻과 사례에서 맡는 역할을 설명하세요.",
+        question: "프래그머틱 격률의 뜻과 사례에서 맡는 역할은 무엇인가?",
         answerChecklist: [
           "프래그머틱 격률",
-          "‘고장’이 전구 교체·배선 수리·감지기 조정 가운데 어떤 관찰 차이를 만들지 시험합니다.",
-          "당장 이익이 되면 참이라는 단기 실용주의나 다수결의 다른 이름이 아닙니다.",
+          "‘고장’이 전구 교체·배선 수리·감지기 조정 가운데 어떤 관찰 차이를 만들지 시험한다.",
+          "당장 이익이 되면 참이라는 단기 실용주의나 다수결의 다른 이름이 아니다.",
         ],
         requiredConcepts: ["pragmatic-maxim"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "개념 분석의 뜻과 사례에서 맡는 역할을 설명하세요.",
+        question: "개념 분석의 뜻과 사례에서 맡는 역할은 무엇인가?",
         answerChecklist: [
           "개념 분석",
-          "민원의 ‘꺼졌다’를 전원 상실, 점멸, 기대 밝기 미달로 나누고 판정 조건을 적습니다.",
-          "모든 철학 문제를 사전 정의 하나나 언어 직관 투표로 끝내는 단일 절차가 아닙니다.",
+          "민원의 ‘꺼졌다’를 전원 상실, 점멸, 기대 밝기 미달로 나누고 판정 조건을 적는다.",
+          "모든 철학 문제를 사전 정의 하나나 언어 직관 투표로 끝내는 단일 절차가 아니다.",
         ],
         requiredConcepts: ["conceptual-analysis-method"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "현상학적 기술의 뜻과 사례에서 맡는 역할을 설명하세요.",
+        question: "현상학적 기술의 뜻과 사례에서 맡는 역할은 무엇인가?",
         answerChecklist: [
           "현상학적 기술",
-          "같은 어둠도 운전자, 보행자, 휠체어 이용자에게 거리와 위험이 어떻게 다르게 나타나는지 기록합니다.",
-          "개인의 느낌을 반박할 수 없는 사실로 두거나 물리적 원인 조사를 거부하는 태도가 아닙니다.",
+          "같은 어둠도 운전자, 보행자, 휠체어 이용자에게 거리와 위험이 어떻게 다르게 나타나는지 기록한다.",
+          "개인의 느낌을 반박할 수 없는 사실로 두거나 물리적 원인 조사를 거부하는 태도가 아니다.",
         ],
         requiredConcepts: ["phenomenological-description"],
         sectionId: "names",
@@ -255161,10 +255161,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "첫 번째 자료가 직접 다루는 범위와 이 글이 가져온 판단을 설명하세요.",
+          "첫 번째 자료가 직접 다루는 범위와 이 글이 가져온 판단은 무엇인가?",
         answerChecklist: [
           "Stanford Encyclopedia of Philosophy · Pragmatism",
-          "퍼스·제임스·듀이 이후 앎과 뜻을 세계 안의 탐구·행위·공동 결과에 연결한 여러 흐름을 확인합니다.",
+          "퍼스·제임스·듀이 이후 앎과 뜻을 세계 안의 탐구·행위·공동 결과에 연결한 여러 흐름을 확인한다.",
           "자료가 직접 증명하지 않는 범위",
         ],
         requiredConcepts: ["pragmatic-maxim"],
@@ -255173,10 +255173,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "두 번째 자료가 첫 자료를 어떻게 보완하거나 다른 논쟁을 여는지 설명하세요.",
+          "두 번째 자료는 첫 자료를 어떻게 보완하거나 다른 논쟁을 여는가?",
         answerChecklist: [
           "Stanford Encyclopedia of Philosophy · Analysis",
-          "분석 철학과 현상학이 모두 분석을 사용했지만 보존하려는 대상과 절차가 달랐음을 확인합니다.",
+          "분석 철학과 현상학이 모두 분석을 사용했지만 보존하려는 대상과 절차가 달랐음을 확인한다.",
           "시기·지역·문제의 차이",
         ],
         requiredConcepts: ["phenomenological-description"],
@@ -255185,7 +255185,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "사례의 숫자나 조건 하나를 바꾼 뒤 세 개념의 판단이 어떻게 달라지는지 설명하세요.",
+          "사례의 숫자나 조건 하나를 바꾸면 세 개념의 판단은 어떻게 달라지는가?",
         answerChecklist: ["조건 변경", "달라진 판단", "세 개념의 역할 구분"],
         requiredConcepts: [
           "pragmatic-maxim",
@@ -255197,7 +255197,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "첫 자료의 개관 범위를 다른 지역·시대로 일반화할 때 생기는 반례를 제시하세요.",
+          "첫 자료의 개관 범위를 다른 지역·시대로 일반화할 때 생기는 반례는 무엇인가?",
         answerChecklist: ["원문 범위", "다른 지역 또는 시대", "일반화의 한계"],
         requiredConcepts: ["pragmatic-maxim", "conceptual-analysis-method"],
         sectionId: "source",
@@ -255205,7 +255205,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 자료를 하나의 발전 단계로 합치면 사라지는 이견과 자료의 성격 차이를 설명하세요.",
+          "두 자료를 하나의 발전 단계로 합치면 사라지는 이견과 자료의 성격 차이는 무엇인가?",
         answerChecklist: [
           "자료별 질문",
           "내부 이견",
@@ -255221,7 +255221,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 글의 시간축이 포함한 사람과 문헌, 빠뜨린 목소리와 제도를 나누고 다음 조사 계획을 세우세요.",
+          "이 글의 시간축이 포함한 사람과 문헌, 빠뜨린 목소리와 제도를 나누고 다음 조사 계획을 세워 보자.",
         answerChecklist: [
           "포함 범위",
           "배제되거나 적게 남은 목소리",
@@ -255240,28 +255240,28 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Stanford Encyclopedia of Philosophy · Pragmatism",
         href: "https://plato.stanford.edu/archives/sum2021/entries/pragmatism/",
         problem:
-          "철학적 주장과 역사적 배열을 어떤 문헌 범위에서 확인할지 정합니다.",
+          "철학적 주장과 역사적 배열을 어떤 문헌 범위에서 확인할지 정한다.",
         contribution:
-          "퍼스·제임스·듀이 이후 앎과 뜻을 세계 안의 탐구·행위·공동 결과에 연결한 여러 흐름을 확인합니다.",
+          "퍼스·제임스·듀이 이후 앎과 뜻을 세계 안의 탐구·행위·공동 결과에 연결한 여러 흐름을 확인한다.",
         assumptions:
-          "학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아닙니다.",
-        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위입니다.",
+          "학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아니다.",
+        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위다.",
         notClaim:
-          "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지 않습니다.",
+          "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지 않는다.",
         sectionId: "source",
       },
       {
         title: "Stanford Encyclopedia of Philosophy · Analysis",
         href: "https://plato.stanford.edu/entries/analysis/",
         problem:
-          "철학적 주장과 역사적 배열을 어떤 문헌 범위에서 확인할지 정합니다.",
+          "철학적 주장과 역사적 배열을 어떤 문헌 범위에서 확인할지 정한다.",
         contribution:
-          "분석 철학과 현상학이 모두 분석을 사용했지만 보존하려는 대상과 절차가 달랐음을 확인합니다.",
+          "분석 철학과 현상학이 모두 분석을 사용했지만 보존하려는 대상과 절차가 달랐음을 확인한다.",
         assumptions:
-          "학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아닙니다.",
-        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위입니다.",
+          "학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아니다.",
+        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위다.",
         notClaim:
-          "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지 않습니다.",
+          "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지 않는다.",
         sectionId: "comparison",
       },
     ],
@@ -255270,22 +255270,22 @@ export const ARTICLE_LEARNING: Readonly<
     {
       entryLevel: true,
       entryNote:
-        "여성 20%, 남성 30%라는 승진율 아래에서 평균이 가린 집단과 보이지 않는 노동을 찾습니다.",
+        "여성 20%, 남성 30%라는 승진율 아래에서 평균이 가린 집단과 보이지 않는 노동을 찾는다.",
       coreIdea:
-        "페미니즘 철학은 사회적 위치가 지식 생산에 미치는 영향, 돌봄 관계와 의존, 여러 권력 축이 함께 만드는 제도적 누락을 분석해 기존 인식론·윤리학·형이상학의 출발점과 보편 주장을 다시 검사합니다.",
+        "페미니즘 철학은 사회적 위치가 지식 생산에 미치는 영향, 돌봄 관계와 의존, 여러 권력 축이 함께 만드는 제도적 누락을 분석해 기존 인식론·윤리학·형이상학의 출발점과 보편 주장을 다시 검사한다.",
       assumedKnowledge: [],
       introducedHere: [
         {
           id: "standpoint-epistemology",
-          role: "입장 인식론을 본문의 생활 사례·시간축·자료 범위에 연결합니다.",
+          role: "입장 인식론을 본문의 생활 사례·시간축·자료 범위에 연결한다.",
         },
         {
           id: "care-ethics",
-          role: "돌봄 윤리을 본문의 생활 사례·시간축·자료 범위에 연결합니다.",
+          role: "돌봄 윤리를 본문의 생활 사례·시간축·자료 범위에 연결한다.",
         },
         {
           id: "intersectionality-analysis",
-          role: "교차성 분석을 본문의 생활 사례·시간축·자료 범위에 연결합니다.",
+          role: "교차성 분석을 본문의 생활 사례·시간축·자료 범위에 연결한다.",
         },
       ],
       conceptExplanations: [
@@ -255293,59 +255293,59 @@ export const ARTICLE_LEARNING: Readonly<
           id: "standpoint-epistemology",
           sectionId: "names",
           intuition:
-            "지식이 사회적 위치와 노동 분업 속에서 만들어지며 주변화된 위치에서 지배 질서가 가린 관계를 발견할 가능성이 있다는 인식론입니다.",
+            "지식이 사회적 위치와 노동 분업 속에서 만들어지며 주변화된 위치에서 지배 질서가 가린 관계를 발견할 가능성이 있다는 인식론이다.",
           workedExample:
-            "승진 결과뿐 아니라 자료 입력·평가 기준·이의 제기 과정에 누가 접근했는지 위치별로 봅니다.",
+            "승진 결과뿐 아니라 자료 입력·평가 기준·이의 제기 과정에 누가 접근했는지 위치별로 본다.",
           boundary:
-            "억압받는 경험이 자동으로 오류 없는 진리를 주거나 한 집단 안의 모두가 같은 관점을 가진다는 뜻은 아닙니다.",
+            "억압받는 경험이 자동으로 오류 없는 진리를 주거나 한 집단 안의 모두가 같은 관점을 가진다는 뜻은 아니다.",
         },
         {
           id: "care-ethics",
           sectionId: "names",
           intuition:
-            "자율적 개인만을 기본 단위로 두지 않고 의존·관계·응답 책임과 돌봄 노동의 실제 조건을 도덕 판단에 넣는 접근입니다.",
+            "자율적 개인만을 기본 단위로 두지 않고 의존·관계·응답 책임과 돌봄 노동의 실제 조건을 도덕 판단에 넣는 접근이다.",
           workedExample:
-            "야간 회의 참석률을 평가할 때 가족 돌봄 시간과 조직의 지원 책임을 함께 계산합니다.",
+            "야간 회의 참석률을 평가할 때 가족 돌봄 시간과 조직의 지원 책임을 함께 계산한다.",
           boundary:
-            "여성은 타고나게 돌봄에 적합하다거나 착한 마음만 있으면 제도 문제가 풀린다는 주장과 다릅니다.",
+            "여성은 타고나게 돌봄에 적합하다거나 착한 마음만 있으면 제도 문제가 풀린다는 주장과 다르다.",
         },
         {
           id: "intersectionality-analysis",
           sectionId: "names",
           intuition:
-            "성별·인종화·계급·장애 같은 권력 축이 더해지는 수준을 넘어 특정 제도에서 함께 작동해 고유한 누락을 만드는 방식을 분석합니다.",
+            "성별·인종화·계급·장애 같은 권력 축이 더해지는 수준을 넘어 특정 제도에서 함께 작동해 고유한 누락을 만드는 방식을 분석한다.",
           workedExample:
-            "여성과 남성 평균을 다시 부서·인종화·돌봄 책임으로 열어 어느 조합이 심사 절차에서 빠졌는지 확인합니다.",
+            "여성과 남성 평균을 다시 부서·인종화·돌봄 책임으로 열어 어느 조합이 심사 절차에서 빠졌는지 확인한다.",
           boundary:
-            "정체성 항목을 끝없이 나열하거나 모든 차별을 한 단어로 설명하는 만능 공식이 아닙니다.",
+            "정체성 항목을 끝없이 나열하거나 모든 차별을 한 단어로 설명하는 만능 공식이 아니다.",
         },
       ],
       conceptStages: [
         {
           label: "1단계 · 입장 인식론",
           relation:
-            "같은 사례를 앞 단계보다 넓은 판단·관계·역사 범위에서 다시 읽습니다.",
+            "같은 사례를 앞 단계보다 넓은 판단·관계·역사 범위에서 다시 읽는다.",
           concepts: ["standpoint-epistemology"],
         },
         {
           label: "2단계 · 돌봄 윤리",
           relation:
-            "같은 사례를 앞 단계보다 넓은 판단·관계·역사 범위에서 다시 읽습니다.",
+            "같은 사례를 앞 단계보다 넓은 판단·관계·역사 범위에서 다시 읽는다.",
           concepts: ["care-ethics"],
         },
         {
           label: "3단계 · 교차성 분석",
           relation:
-            "같은 사례를 앞 단계보다 넓은 판단·관계·역사 범위에서 다시 읽습니다.",
+            "같은 사례를 앞 단계보다 넓은 판단·관계·역사 범위에서 다시 읽는다.",
           concepts: ["intersectionality-analysis"],
         },
       ],
       exercises: [
         {
           level: "basic",
-          question: "본문의 수치 사례에서 입력과 판단 순서를 설명하세요.",
+          question: "본문의 수치 사례에서 입력과 판단 순서는 어떻게 되는가?",
           answerChecklist: [
-            "승진 후보 100명 가운데 여성 40명 중 8명, 남성 60명 중 18명이 승진한 평균을 부서·인종화·돌봄 책임과 결정 권한별로 다시 엽니다.",
+            "승진 후보 100명 가운데 여성 40명 중 8명, 남성 60명 중 18명이 승진한 평균을 부서·인종화·돌봄 책임과 결정 권한별로 다시 연다.",
             "설명용 수치와 역사적 통계의 구분",
             "판단 또는 행동의 다음 단계",
           ],
@@ -255354,33 +255354,33 @@ export const ARTICLE_LEARNING: Readonly<
         },
         {
           level: "basic",
-          question: "입장 인식론의 뜻과 사례에서 맡는 역할을 설명하세요.",
+          question: "입장 인식론은 무엇이며 사례에서 어떤 역할을 맡는가?",
           answerChecklist: [
             "입장 인식론",
-            "승진 결과뿐 아니라 자료 입력·평가 기준·이의 제기 과정에 누가 접근했는지 위치별로 봅니다.",
-            "억압받는 경험이 자동으로 오류 없는 진리를 주거나 한 집단 안의 모두가 같은 관점을 가진다는 뜻은 아닙니다.",
+            "승진 결과뿐 아니라 자료 입력·평가 기준·이의 제기 과정에 누가 접근했는지 위치별로 본다.",
+            "억압받는 경험이 자동으로 오류 없는 진리를 주거나 한 집단 안의 모두가 같은 관점을 가진다는 뜻은 아니다.",
           ],
           requiredConcepts: ["standpoint-epistemology"],
           sectionId: "names",
         },
         {
           level: "basic",
-          question: "돌봄 윤리의 뜻과 사례에서 맡는 역할을 설명하세요.",
+          question: "돌봄 윤리는 무엇이며 사례에서 어떤 역할을 맡는가?",
           answerChecklist: [
             "돌봄 윤리",
-            "야간 회의 참석률을 평가할 때 가족 돌봄 시간과 조직의 지원 책임을 함께 계산합니다.",
-            "여성은 타고나게 돌봄에 적합하다거나 착한 마음만 있으면 제도 문제가 풀린다는 주장과 다릅니다.",
+            "야간 회의 참석률을 평가할 때 가족 돌봄 시간과 조직의 지원 책임을 함께 계산한다.",
+            "여성은 타고나게 돌봄에 적합하다거나 착한 마음만 있으면 제도 문제가 풀린다는 주장과 다르다.",
           ],
           requiredConcepts: ["care-ethics"],
           sectionId: "names",
         },
         {
           level: "basic",
-          question: "교차성 분석의 뜻과 사례에서 맡는 역할을 설명하세요.",
+          question: "교차성 분석은 무엇이며 사례에서 어떤 역할을 맡는가?",
           answerChecklist: [
             "교차성 분석",
-            "여성과 남성 평균을 다시 부서·인종화·돌봄 책임으로 열어 어느 조합이 심사 절차에서 빠졌는지 확인합니다.",
-            "정체성 항목을 끝없이 나열하거나 모든 차별을 한 단어로 설명하는 만능 공식이 아닙니다.",
+            "여성과 남성 평균을 다시 부서·인종화·돌봄 책임으로 열어 어느 조합이 심사 절차에서 빠졌는지 확인한다.",
+            "정체성 항목을 끝없이 나열하거나 모든 차별을 한 단어로 설명하는 만능 공식이 아니다.",
           ],
           requiredConcepts: ["intersectionality-analysis"],
           sectionId: "names",
@@ -255388,10 +255388,10 @@ export const ARTICLE_LEARNING: Readonly<
         {
           level: "basic",
           question:
-            "첫 번째 자료가 직접 다루는 범위와 이 글이 가져온 판단을 설명하세요.",
+            "첫 번째 자료가 직접 다루는 범위는 어디까지이며 이 글은 거기서 어떤 판단을 가져왔는가?",
           answerChecklist: [
             "Stanford Encyclopedia of Philosophy · Feminist Philosophy",
-            "페미니즘 철학이 정전에 여성을 추가하는 데 그치지 않고 지식·윤리·형이상학의 전제를 고친 역사를 확인합니다.",
+            "페미니즘 철학이 정전에 여성을 추가하는 데 그치지 않고 지식·윤리·형이상학의 전제를 고친 역사를 확인한다.",
             "자료가 직접 증명하지 않는 범위",
           ],
           requiredConcepts: ["standpoint-epistemology"],
@@ -255400,10 +255400,10 @@ export const ARTICLE_LEARNING: Readonly<
         {
           level: "basic",
           question:
-            "두 번째 자료가 첫 자료를 어떻게 보완하거나 다른 논쟁을 여는지 설명하세요.",
+            "두 번째 자료는 첫 자료를 어떻게 보완하거나 어떤 다른 논쟁을 여는가?",
           answerChecklist: [
             "Stanford Encyclopedia of Philosophy · Feminist Perspectives on Power",
-            "권력·지배·교차성의 계보와 단일 축 법·통계가 만든 누락 및 내부 비판을 확인합니다.",
+            "권력·지배·교차성의 계보와 단일 축 법·통계가 만든 누락 및 내부 비판을 확인한다.",
             "시기·지역·문제의 차이",
           ],
           requiredConcepts: ["intersectionality-analysis"],
@@ -255412,7 +255412,7 @@ export const ARTICLE_LEARNING: Readonly<
         {
           level: "advanced",
           question:
-            "사례의 숫자나 조건 하나를 바꾼 뒤 세 개념의 판단이 어떻게 달라지는지 설명하세요.",
+            "사례의 숫자나 조건 하나를 바꾸면 세 개념의 판단은 어떻게 달라지는가?",
           answerChecklist: ["조건 변경", "달라진 판단", "세 개념의 역할 구분"],
           requiredConcepts: [
             "standpoint-epistemology",
@@ -255424,7 +255424,7 @@ export const ARTICLE_LEARNING: Readonly<
         {
           level: "advanced",
           question:
-            "첫 자료의 개관 범위를 다른 지역·시대로 일반화할 때 생기는 반례를 제시하세요.",
+            "첫 자료의 개관 범위를 다른 지역·시대로 일반화할 때 어떤 반례가 생기는가?",
           answerChecklist: [
             "원문 범위",
             "다른 지역 또는 시대",
@@ -255436,7 +255436,7 @@ export const ARTICLE_LEARNING: Readonly<
         {
           level: "advanced",
           question:
-            "두 자료를 하나의 발전 단계로 합치면 사라지는 이견과 자료의 성격 차이를 설명하세요.",
+            "두 자료를 하나의 발전 단계로 합치면 어떤 이견과 자료의 성격 차이가 사라지는가?",
           answerChecklist: [
             "자료별 질문",
             "내부 이견",
@@ -255452,7 +255452,7 @@ export const ARTICLE_LEARNING: Readonly<
         {
           level: "advanced",
           question:
-            "이 글의 시간축이 포함한 사람과 문헌, 빠뜨린 목소리와 제도를 나누고 다음 조사 계획을 세우세요.",
+            "이 글의 시간축이 포함한 사람과 문헌, 빠뜨린 목소리와 제도를 나누면 다음 조사 계획은 어떻게 되는가?",
           answerChecklist: [
             "포함 범위",
             "배제되거나 적게 남은 목소리",
@@ -255471,15 +255471,15 @@ export const ARTICLE_LEARNING: Readonly<
           title: "Stanford Encyclopedia of Philosophy · Feminist Philosophy",
           href: "https://plato.stanford.edu/archives/sum2021/entries/feminist-philosophy/",
           problem:
-            "철학적 주장과 역사적 배열을 어떤 문헌 범위에서 확인할지 정합니다.",
+            "철학적 주장과 역사적 배열을 어떤 문헌 범위에서 확인할지 정한다.",
           contribution:
-            "페미니즘 철학이 정전에 여성을 추가하는 데 그치지 않고 지식·윤리·형이상학의 전제를 고친 역사를 확인합니다.",
+            "페미니즘 철학이 정전에 여성을 추가하는 데 그치지 않고 지식·윤리·형이상학의 전제를 고친 역사를 확인한다.",
           assumptions:
-            "학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아닙니다.",
+            "학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아니다.",
           evidenceScope:
-            "인용한 페이지가 직접 다루는 인물·문헌·시대 범위입니다.",
+            "인용한 페이지가 직접 다루는 인물·문헌·시대 범위다.",
           notClaim:
-            "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지 않습니다.",
+            "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지 않는다.",
           sectionId: "source",
         },
         {
@@ -255487,15 +255487,15 @@ export const ARTICLE_LEARNING: Readonly<
             "Stanford Encyclopedia of Philosophy · Feminist Perspectives on Power",
           href: "https://plato.stanford.edu/entries/feminist-power/",
           problem:
-            "철학적 주장과 역사적 배열을 어떤 문헌 범위에서 확인할지 정합니다.",
+            "철학적 주장과 역사적 배열을 어떤 문헌 범위에서 확인할지 정한다.",
           contribution:
-            "권력·지배·교차성의 계보와 단일 축 법·통계가 만든 누락 및 내부 비판을 확인합니다.",
+            "권력·지배·교차성의 계보와 단일 축 법·통계가 만든 누락 및 내부 비판을 확인한다.",
           assumptions:
-            "학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아닙니다.",
+            "학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아니다.",
           evidenceScope:
-            "인용한 페이지가 직접 다루는 인물·문헌·시대 범위입니다.",
+            "인용한 페이지가 직접 다루는 인물·문헌·시대 범위다.",
           notClaim:
-            "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지 않습니다.",
+            "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지 않는다.",
           sectionId: "comparison",
         },
       ],
@@ -255503,22 +255503,22 @@ export const ARTICLE_LEARNING: Readonly<
   "philosophy-history/indigenous-land-and-latin-american-liberation": {
     entryLevel: true,
     entryNote:
-      "빈 땅 100헥타르라는 국가 분류에 계절·물·의례·재생의 이용 기록을 겹치는 사례에서 시작합니다.",
+      "빈 땅 100헥타르라는 국가 분류에 계절·물·의례·재생의 이용 기록을 겹치는 사례에서 시작한다.",
     coreIdea:
-      "국가 지도의 빈 땅 분류는 계절 이용·공동체 법·의례·회복 시간을 지울 수 있으며, 원주민의 땅에 근거한 규범과 라틴아메리카 해방 철학은 서로 다른 전통으로서 식민 권력과 보편을 말하는 위치를 다시 묻습니다.",
+      "국가 지도의 빈 땅 분류는 계절 이용·공동체 법·의례·회복 시간을 지울 수 있으며, 원주민의 땅에 근거한 규범과 라틴아메리카 해방 철학은 서로 다른 전통으로서 식민 권력과 보편을 말하는 위치를 다시 묻는다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "land-based-normativity",
-        role: "땅에 근거한 규범을 본문의 생활 사례·시간축·자료 범위에 연결합니다.",
+        role: "땅에 근거한 규범을 본문의 생활 사례·시간축·자료 범위에 연결한다.",
       },
       {
         id: "colonial-erasure",
-        role: "식민적 지움을 본문의 생활 사례·시간축·자료 범위에 연결합니다.",
+        role: "식민적 지움을 본문의 생활 사례·시간축·자료 범위에 연결한다.",
       },
       {
         id: "latin-american-liberation-philosophy",
-        role: "라틴아메리카 해방 철학을 본문의 생활 사례·시간축·자료 범위에 연결합니다.",
+        role: "라틴아메리카 해방 철학을 본문의 생활 사례·시간축·자료 범위에 연결한다.",
       },
     ],
     conceptExplanations: [
@@ -255526,59 +255526,59 @@ export const ARTICLE_LEARNING: Readonly<
         id: "land-based-normativity",
         sectionId: "names",
         intuition:
-          "땅을 교환 가능한 면적만으로 보지 않고 생계·친족·의례·책임·세대 간 관계가 규범을 만드는 자리로 이해하는 접근입니다.",
+          "땅을 교환 가능한 면적만으로 보지 않고 생계·친족·의례·책임·세대 간 관계가 규범을 만드는 자리로 이해하는 접근이다.",
         workedExample:
-          "계절 이용 60헥타르와 물·의례 공간 20헥타르도 비어 있는 면적이 아니라 관계와 의무가 이어지는 장소로 기록합니다.",
+          "계절 이용 60헥타르와 물·의례 공간 20헥타르도 비어 있는 면적이 아니라 관계와 의무가 이어지는 장소로 기록한다.",
         boundary:
-          "모든 원주민 공동체가 같은 토지관을 갖거나 자연과 언제나 조화롭게 산다는 낭만적 일반화가 아닙니다.",
+          "모든 원주민 공동체가 같은 토지관을 갖거나 자연과 언제나 조화롭게 산다는 낭만적 일반화가 아니다.",
       },
       {
         id: "colonial-erasure",
         sectionId: "names",
         intuition:
-          "식민 법·지도·기록이 기존 공동체의 이용·법·지식과 정치적 주체성을 보이지 않는 것으로 만드는 과정입니다.",
+          "식민 법·지도·기록이 기존 공동체의 이용·법·지식과 정치적 주체성을 보이지 않는 것으로 만드는 과정이다.",
         workedExample:
-          "국가 지도는 100헥타르를 미사용지로 표시하면서 계절 이동과 재생 기간을 소유·이용의 증거에서 뺍니다.",
+          "국가 지도는 100헥타르를 미사용지로 표시하면서 계절 이동과 재생 기간을 소유·이용의 증거에서 뺀다.",
         boundary:
-          "기록 누락 하나만을 뜻하지 않으며 모든 현대 토지 분쟁이 같은 역사와 법 구조를 가진 것도 아닙니다.",
+          "기록 누락 하나만을 뜻하지 않으며 모든 현대 토지 분쟁이 같은 역사와 법 구조를 가진 것도 아니다.",
       },
       {
         id: "latin-american-liberation-philosophy",
         sectionId: "names",
         intuition:
-          "보편을 말해 온 철학의 위치와 식민성·의존을 비판하고 배제된 사람의 요구에서 책임 있는 사유와 실천을 시작하는 흐름입니다.",
+          "보편을 말해 온 철학의 위치와 식민성·의존을 비판하고 배제된 사람의 요구에서 책임 있는 사유와 실천을 시작하는 흐름이다.",
         workedExample:
-          "개발 사업의 효율만 묻기 전에 누가 땅을 비었다고 명명했고 누가 결정·거부·수정 권한을 갖는지 묻습니다.",
+          "개발 사업의 효율만 묻기 전에 누가 땅을 비었다고 명명했고 누가 결정·거부·수정 권한을 갖는지 묻는다.",
         boundary:
-          "원주민 사상 전체의 대리인이나 라틴아메리카의 하나뿐인 철학, 완성된 정치 처방이 아닙니다.",
+          "원주민 사상 전체의 대리인이나 라틴아메리카의 하나뿐인 철학, 완성된 정치 처방이 아니다.",
       },
     ],
     conceptStages: [
       {
         label: "1단계 · 땅에 근거한 규범",
         relation:
-          "같은 사례를 앞 단계보다 넓은 판단·관계·역사 범위에서 다시 읽습니다.",
+          "같은 사례를 앞 단계보다 넓은 판단·관계·역사 범위에서 다시 읽는다.",
         concepts: ["land-based-normativity"],
       },
       {
         label: "2단계 · 식민적 지움",
         relation:
-          "같은 사례를 앞 단계보다 넓은 판단·관계·역사 범위에서 다시 읽습니다.",
+          "같은 사례를 앞 단계보다 넓은 판단·관계·역사 범위에서 다시 읽는다.",
         concepts: ["colonial-erasure"],
       },
       {
         label: "3단계 · 라틴아메리카 해방 철학",
         relation:
-          "같은 사례를 앞 단계보다 넓은 판단·관계·역사 범위에서 다시 읽습니다.",
+          "같은 사례를 앞 단계보다 넓은 판단·관계·역사 범위에서 다시 읽는다.",
         concepts: ["latin-american-liberation-philosophy"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "본문의 수치 사례에서 입력과 판단 순서를 설명하세요.",
+        question: "본문의 수치 사례에서 입력과 판단 순서는 무엇인가?",
         answerChecklist: [
-          "국가가 미사용지라 부른 100헥타르를 공동체의 계절 이용 60, 물·의례 공간 20, 회복·재생 구역 20으로 다시 기록합니다.",
+          "국가가 미사용지라 부른 100헥타르를 공동체의 계절 이용 60, 물·의례 공간 20, 회복·재생 구역 20으로 다시 기록한다.",
           "설명용 수치와 역사적 통계의 구분",
           "판단 또는 행동의 다음 단계",
         ],
@@ -255587,22 +255587,22 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "땅에 근거한 규범의 뜻과 사례에서 맡는 역할을 설명하세요.",
+        question: "땅에 근거한 규범은 무슨 뜻이며 사례에서 어떤 역할을 맡는가?",
         answerChecklist: [
           "땅에 근거한 규범",
-          "계절 이용 60헥타르와 물·의례 공간 20헥타르도 비어 있는 면적이 아니라 관계와 의무가 이어지는 장소로 기록합니다.",
-          "모든 원주민 공동체가 같은 토지관을 갖거나 자연과 언제나 조화롭게 산다는 낭만적 일반화가 아닙니다.",
+          "계절 이용 60헥타르와 물·의례 공간 20헥타르도 비어 있는 면적이 아니라 관계와 의무가 이어지는 장소로 기록한다.",
+          "모든 원주민 공동체가 같은 토지관을 갖거나 자연과 언제나 조화롭게 산다는 낭만적 일반화가 아니다.",
         ],
         requiredConcepts: ["land-based-normativity"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "식민적 지움의 뜻과 사례에서 맡는 역할을 설명하세요.",
+        question: "식민적 지움은 무슨 뜻이며 사례에서 어떤 역할을 맡는가?",
         answerChecklist: [
           "식민적 지움",
-          "국가 지도는 100헥타르를 미사용지로 표시하면서 계절 이동과 재생 기간을 소유·이용의 증거에서 뺍니다.",
-          "기록 누락 하나만을 뜻하지 않으며 모든 현대 토지 분쟁이 같은 역사와 법 구조를 가진 것도 아닙니다.",
+          "국가 지도는 100헥타르를 미사용지로 표시하면서 계절 이동과 재생 기간을 소유·이용의 증거에서 뺀다.",
+          "기록 누락 하나만을 뜻하지 않으며 모든 현대 토지 분쟁이 같은 역사와 법 구조를 가진 것도 아니다.",
         ],
         requiredConcepts: ["colonial-erasure"],
         sectionId: "names",
@@ -255610,11 +255610,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "라틴아메리카 해방 철학의 뜻과 사례에서 맡는 역할을 설명하세요.",
+          "라틴아메리카 해방 철학은 무슨 뜻이며 사례에서 어떤 역할을 맡는가?",
         answerChecklist: [
           "라틴아메리카 해방 철학",
-          "개발 사업의 효율만 묻기 전에 누가 땅을 비었다고 명명했고 누가 결정·거부·수정 권한을 갖는지 묻습니다.",
-          "원주민 사상 전체의 대리인이나 라틴아메리카의 하나뿐인 철학, 완성된 정치 처방이 아닙니다.",
+          "개발 사업의 효율만 묻기 전에 누가 땅을 비었다고 명명했고 누가 결정·거부·수정 권한을 갖는지 묻는다.",
+          "원주민 사상 전체의 대리인이나 라틴아메리카의 하나뿐인 철학, 완성된 정치 처방이 아니다.",
         ],
         requiredConcepts: ["latin-american-liberation-philosophy"],
         sectionId: "names",
@@ -255622,10 +255622,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "첫 번째 자료가 직접 다루는 범위와 이 글이 가져온 판단을 설명하세요.",
+          "첫 번째 자료가 직접 다루는 범위는 어디까지이고, 이 글은 거기서 어떤 판단을 가져왔는가?",
         answerChecklist: [
           "Stanford Encyclopedia of Philosophy · Colonialism",
-          "식민주의·정착 식민주의·원주민 부흥과 자기 결정을 과거 사건이 아니라 계속되는 법·토지·지식 구조로 확인합니다.",
+          "식민주의·정착 식민주의·원주민 부흥과 자기 결정을 과거 사건이 아니라 계속되는 법·토지·지식 구조로 확인한다.",
           "자료가 직접 증명하지 않는 범위",
         ],
         requiredConcepts: ["land-based-normativity"],
@@ -255634,10 +255634,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "두 번째 자료가 첫 자료를 어떻게 보완하거나 다른 논쟁을 여는지 설명하세요.",
+          "두 번째 자료는 첫 자료를 어떻게 보완하거나 어떤 다른 논쟁을 여는가?",
         answerChecklist: [
           "Stanford Encyclopedia of Philosophy · Philosophy of Liberation",
-          "라틴아메리카 해방 철학의 여러 흐름과 배제된 사람의 요구에서 철학·비판·실천을 잇는 목표를 확인합니다.",
+          "라틴아메리카 해방 철학의 여러 흐름과 배제된 사람의 요구에서 철학·비판·실천을 잇는 목표를 확인한다.",
           "시기·지역·문제의 차이",
         ],
         requiredConcepts: ["latin-american-liberation-philosophy"],
@@ -255646,7 +255646,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "사례의 숫자나 조건 하나를 바꾼 뒤 세 개념의 판단이 어떻게 달라지는지 설명하세요.",
+          "사례의 숫자나 조건 하나를 바꾸면 세 개념의 판단은 어떻게 달라지는가?",
         answerChecklist: ["조건 변경", "달라진 판단", "세 개념의 역할 구분"],
         requiredConcepts: [
           "land-based-normativity",
@@ -255658,7 +255658,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "첫 자료의 개관 범위를 다른 지역·시대로 일반화할 때 생기는 반례를 제시하세요.",
+          "첫 자료의 개관 범위를 다른 지역·시대로 일반화할 때 어떤 반례가 생기는가?",
         answerChecklist: ["원문 범위", "다른 지역 또는 시대", "일반화의 한계"],
         requiredConcepts: ["land-based-normativity", "colonial-erasure"],
         sectionId: "source",
@@ -255666,7 +255666,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 자료를 하나의 발전 단계로 합치면 사라지는 이견과 자료의 성격 차이를 설명하세요.",
+          "두 자료를 하나의 발전 단계로 합치면 어떤 이견과 자료의 성격 차이가 사라지는가?",
         answerChecklist: [
           "자료별 질문",
           "내부 이견",
@@ -255682,7 +255682,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 글의 시간축이 포함한 사람과 문헌, 빠뜨린 목소리와 제도를 나누고 다음 조사 계획을 세우세요.",
+          "이 글의 시간축이 포함한 사람과 문헌, 빠뜨린 목소리와 제도를 나눈 뒤 다음 조사 계획을 어떻게 세울 것인가?",
         answerChecklist: [
           "포함 범위",
           "배제되거나 적게 남은 목소리",
@@ -255701,28 +255701,28 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Stanford Encyclopedia of Philosophy · Colonialism",
         href: "https://plato.stanford.edu/entries/colonialism/",
         problem:
-          "철학적 주장과 역사적 배열을 어떤 문헌 범위에서 확인할지 정합니다.",
+          "철학적 주장과 역사적 배열을 어떤 문헌 범위에서 확인할지 정한다.",
         contribution:
-          "식민주의·정착 식민주의·원주민 부흥과 자기 결정을 과거 사건이 아니라 계속되는 법·토지·지식 구조로 확인합니다.",
+          "식민주의·정착 식민주의·원주민 부흥과 자기 결정을 과거 사건이 아니라 계속되는 법·토지·지식 구조로 확인한다.",
         assumptions:
-          "학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아닙니다.",
-        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위입니다.",
+          "학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아니다.",
+        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위다.",
         notClaim:
-          "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지 않습니다.",
+          "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지 않는다.",
         sectionId: "source",
       },
       {
         title: "Stanford Encyclopedia of Philosophy · Philosophy of Liberation",
         href: "https://plato.stanford.edu/entries/liberation/",
         problem:
-          "철학적 주장과 역사적 배열을 어떤 문헌 범위에서 확인할지 정합니다.",
+          "철학적 주장과 역사적 배열을 어떤 문헌 범위에서 확인할지 정한다.",
         contribution:
-          "라틴아메리카 해방 철학의 여러 흐름과 배제된 사람의 요구에서 철학·비판·실천을 잇는 목표를 확인합니다.",
+          "라틴아메리카 해방 철학의 여러 흐름과 배제된 사람의 요구에서 철학·비판·실천을 잇는 목표를 확인한다.",
         assumptions:
-          "학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아닙니다.",
-        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위입니다.",
+          "학술 개관은 입구와 참고문헌을 제공하지만 전통 전체의 단일 해석은 아니다.",
+        evidenceScope: "인용한 페이지가 직접 다루는 인물·문헌·시대 범위다.",
         notClaim:
-          "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지 않습니다.",
+          "이 자료의 분류가 세계 철학의 유일한 정전이나 한 문명의 우열을 증명하지 않는다.",
         sectionId: "comparison",
       },
     ],
@@ -260149,22 +260149,22 @@ export const ARTICLE_LEARNING: Readonly<
     {
       entryLevel: true,
       entryNote:
-        "책상 60분을 60 대 0과 30 대 30으로 나누는 사례에서 자유와 상호 인정의 조건을 시작합니다.",
+        "책상 60분을 60 대 0과 30 대 30으로 나누는 사례에서 자유와 상호 인정의 조건을 시작한다.",
       coreIdea:
-        "독일 관념론은 세계를 마음속 관념으로 줄인 한 교리가 아니라 경험을 가능하게 하는 조건, 자신을 규정하는 활동, 자연과 자유, 타인과 제도 속 인정의 관계를 다시 세운 여러 후기 칸트 철학입니다.",
+        "독일 관념론은 세계를 마음속 관념으로 줄인 한 교리가 아니라 경험을 가능하게 하는 조건, 자신을 규정하는 활동, 자연과 자유, 타인과 제도 속 인정의 관계를 다시 세운 여러 후기 칸트 철학이다.",
       assumedKnowledge: [],
       introducedHere: [
         {
           id: "transcendental-condition-of-experience",
-          role: "대상 경험과 판단이 성립하는 조건을 설명합니다.",
+          role: "대상 경험과 판단이 성립하는 조건을 설명한다.",
         },
         {
           id: "self-positing-activity",
-          role: "자아를 이유를 세우고 자신을 규정하는 활동으로 설명합니다.",
+          role: "자아를 이유를 세우고 자신을 규정하는 활동으로 설명한다.",
         },
         {
           id: "mutual-recognition",
-          role: "자유가 타인과 공동 제도에서 실제가 되는 조건을 설명합니다.",
+          role: "자유가 타인과 공동 제도에서 실제가 되는 조건을 설명한다.",
         },
       ],
       conceptExplanations: [
@@ -260172,44 +260172,44 @@ export const ARTICLE_LEARNING: Readonly<
           id: "transcendental-condition-of-experience",
           sectionId: "names",
           intuition:
-            "대상을 경험하고 판단하려면 이미 작동해야 하는 인식의 조건입니다.",
+            "대상을 경험하고 판단하려면 이미 작동해야 하는 인식의 조건이다.",
           workedExample:
-            "시간 순서와 인과 관계 없이 사건 경험이 가능한지 묻습니다.",
-          boundary: "경험 밖의 초자연적 세계를 뜻하지 않습니다.",
+            "시간 순서와 인과 관계 없이 사건 경험이 가능한지 묻는다.",
+          boundary: "경험 밖의 초자연적 세계를 뜻하지 않는다.",
         },
         {
           id: "self-positing-activity",
           sectionId: "names",
           intuition:
-            "자아를 고정된 물건보다 이유를 세우고 자신을 규정하는 활동으로 봅니다.",
+            "자아를 고정된 물건보다 이유를 세우고 자신을 규정하는 활동으로 본다.",
           workedExample:
-            "책상 사용 요구를 말하고 반론에 답하면서 자기 입장을 고칩니다.",
+            "책상 사용 요구를 말하고 반론에 답하면서 자기 입장을 고친다.",
           boundary:
-            "개인이 마음먹으면 모든 사회 조건을 만들 수 있다는 뜻이 아닙니다.",
+            "개인이 마음먹으면 모든 사회 조건을 만들 수 있다는 뜻이 아니다.",
         },
         {
           id: "mutual-recognition",
           sectionId: "names",
           intuition:
-            "서로를 이유·권리·자유를 가진 주체로 받아들이고 행동 범위를 조정합니다.",
-          workedExample: "두 이용자 모두 시간표 작성과 이의 제기에 참여합니다.",
-          boundary: "칭찬이나 심리적 호감만을 가리키지 않습니다.",
+            "서로를 이유·권리·자유를 가진 주체로 받아들이고 행동 범위를 조정한다.",
+          workedExample: "두 이용자 모두 시간표 작성과 이의 제기에 참여한다.",
+          boundary: "칭찬이나 심리적 호감만을 가리키지 않는다.",
         },
       ],
       conceptStages: [
         {
           label: "1단계 · 경험 조건",
-          relation: "무엇이 대상 경험과 판단을 가능하게 하는지 묻습니다.",
+          relation: "무엇이 대상 경험과 판단을 가능하게 하는지 묻는다.",
           concepts: ["transcendental-condition-of-experience"],
         },
         {
           label: "2단계 · 자기 활동",
-          relation: "조건 안에서 이유를 세우고 행동하는 주체를 봅니다.",
+          relation: "조건 안에서 이유를 세우고 행동하는 주체를 본다.",
           concepts: ["self-positing-activity"],
         },
         {
           label: "3단계 · 상호 인정",
-          relation: "자유가 다른 주체와 제도 속에서 실제가 되는 경로를 봅니다.",
+          relation: "자유가 다른 주체와 제도 속에서 실제가 되는 경로를 본다.",
           concepts: ["mutual-recognition"],
         },
       ],
@@ -260217,7 +260217,7 @@ export const ARTICLE_LEARNING: Readonly<
         {
           level: "basic",
           question:
-            "책상 60분을 60 대 0으로 쓰는 규칙과 30 대 30으로 쓰는 규칙의 차이를 설명하세요.",
+            "책상 60분을 60 대 0으로 쓰는 규칙과 30 대 30으로 쓰는 규칙은 어떻게 다를까?",
           answerChecklist: [
             "60 대 0",
             "두 주체의 같은 자격",
@@ -260228,7 +260228,7 @@ export const ARTICLE_LEARNING: Readonly<
         },
         {
           level: "basic",
-          question: "초월론적 조건의 뜻과 사례를 설명하세요.",
+          question: "초월론적 조건은 무슨 뜻이며 어떤 사례가 있을까?",
           answerChecklist: [
             "경험과 판단의 조건",
             "시간 또는 인과",
@@ -260239,7 +260239,7 @@ export const ARTICLE_LEARNING: Readonly<
         },
         {
           level: "basic",
-          question: "자기 활동의 뜻과 사례를 설명하세요.",
+          question: "자기 활동은 무슨 뜻이며 어떤 사례가 있을까?",
           answerChecklist: [
             "고정된 물건과 구분",
             "이유와 행동",
@@ -260250,7 +260250,7 @@ export const ARTICLE_LEARNING: Readonly<
         },
         {
           level: "basic",
-          question: "상호 인정의 뜻과 사례를 설명하세요.",
+          question: "상호 인정은 무슨 뜻이며 어떤 사례가 있을까?",
           answerChecklist: ["다른 자유로운 주체", "상호 제한", "제도와 참여"],
           requiredConcepts: ["mutual-recognition"],
           sectionId: "names",
@@ -260258,7 +260258,7 @@ export const ARTICLE_LEARNING: Readonly<
         {
           level: "basic",
           question:
-            "SEP 관념론 개관이 독일 관념론과 버클리식 비물질론을 어떻게 구분하는지 설명하세요.",
+            "SEP 관념론 개관은 독일 관념론과 버클리식 비물질론을 어떻게 구분할까?",
           answerChecklist: [
             "정신의 활동",
             "관념의 재료",
@@ -260270,7 +260270,7 @@ export const ARTICLE_LEARNING: Readonly<
         {
           level: "basic",
           question:
-            "피히테의 인정 논의에서 다른 사람의 부름이 맡는 역할을 설명하세요.",
+            "피히테의 인정 논의에서 다른 사람의 부름은 어떤 역할을 맡을까?",
           answerChecklist: [
             "다른 의지",
             "자기 자유의 이해",
@@ -260282,7 +260282,7 @@ export const ARTICLE_LEARNING: Readonly<
         {
           level: "advanced",
           question:
-            "책상 필요가 40분과 20분으로 다를 때 상호 인정에 맞는 규칙을 설계하세요.",
+            "책상 필요가 40분과 20분으로 다를 때 상호 인정에 맞는 규칙을 어떻게 설계할까?",
           answerChecklist: [
             "필요 공개",
             "같은 발언 자격",
@@ -260295,7 +260295,7 @@ export const ARTICLE_LEARNING: Readonly<
         {
           level: "advanced",
           question:
-            "독일 관념론을 ‘모든 것은 생각이다’로 줄일 때 사라지는 질문 세 가지를 제시하세요.",
+            "독일 관념론을 ‘모든 것은 생각이다’로 줄일 때 사라지는 질문 세 가지는 무엇일까?",
           answerChecklist: ["객관적 경험", "자연", "사회 제도와 자유"],
           requiredConcepts: [
             "transcendental-condition-of-experience",
@@ -260305,7 +260305,7 @@ export const ARTICLE_LEARNING: Readonly<
         },
         {
           level: "advanced",
-          question: "인정만으로 해결되지 않는 자원·법·폭력의 반례를 만드세요.",
+          question: "인정만으로 해결되지 않는 자원·법·폭력의 반례는 어떻게 만들 수 있을까?",
           answerChecklist: [
             "심리적 인정",
             "물질 또는 법적 비대칭",
@@ -260317,7 +260317,7 @@ export const ARTICLE_LEARNING: Readonly<
         {
           level: "advanced",
           question:
-            "헤겔의 역사 목적론을 식민주의와 유럽중심주의 관점에서 비판하세요.",
+            "헤겔의 역사 목적론을 식민주의와 유럽중심주의 관점에서 어떻게 비판할 수 있을까?",
           answerChecklist: [
             "지역 서열",
             "자유의 단선적 전개",
@@ -260333,27 +260333,27 @@ export const ARTICLE_LEARNING: Readonly<
           title: "Stanford Encyclopedia of Philosophy · Idealism",
           href: "https://plato.stanford.edu/entries/idealism/",
           problem:
-            "관념론의 여러 형태와 독일 관념론의 고유한 문제를 구분합니다.",
+            "관념론의 여러 형태와 독일 관념론의 고유한 문제를 구분한다.",
           contribution:
-            "정신을 수동적 관념의 그릇보다 활동으로 본 후기 칸트 철학의 차이를 설명합니다.",
-          assumptions: "학술 개관은 개별 저자의 원문 논증을 대신하지 않습니다.",
+            "정신을 수동적 관념의 그릇보다 활동으로 본 후기 칸트 철학의 차이를 설명한다.",
+          assumptions: "학술 개관은 개별 저자의 원문 논증을 대신하지 않는다.",
           evidenceScope:
-            "칸트·피히테·셸링·헤겔을 포함한 관념론의 역사적 개관입니다.",
+            "칸트·피히테·셸링·헤겔을 포함한 관념론의 역사적 개관이다.",
           notClaim:
-            "독일 관념론의 모든 저자가 하나의 체계를 공유했다는 근거가 아닙니다.",
+            "독일 관념론의 모든 저자가 하나의 체계를 공유했다는 근거가 아니다.",
           sectionId: "source",
         },
         {
           title: "Stanford Encyclopedia of Philosophy · Recognition",
           href: "https://plato.stanford.edu/entries/recognition/",
           problem:
-            "자기 자유와 다른 주체의 자유가 어떻게 연결되는지 설명합니다.",
+            "자기 자유와 다른 주체의 자유가 어떻게 연결되는지 설명한다.",
           contribution:
-            "피히테와 헤겔에서 인정의 상호성이 맡는 규범적 역할을 정리합니다.",
-          assumptions: "인정은 물질 자원과 법적 권리의 별도 분석을 요구합니다.",
-          evidenceScope: "근대 인정론에서 현대 사회철학까지의 학술 개관입니다.",
+            "피히테와 헤겔에서 인정의 상호성이 맡는 규범적 역할을 정리한다.",
+          assumptions: "인정은 물질 자원과 법적 권리의 별도 분석을 요구한다.",
+          evidenceScope: "근대 인정론에서 현대 사회철학까지의 학술 개관이다.",
           notClaim:
-            "모든 사회 갈등이 인정 부족 하나로 환원된다는 뜻이 아닙니다.",
+            "모든 사회 갈등이 인정 부족 하나로 환원된다는 뜻이 아니다.",
           sectionId: "comparison",
         },
       ],
@@ -260361,65 +260361,65 @@ export const ARTICLE_LEARNING: Readonly<
   "philosophy-history/existentialism-facticity-freedom-and-bad-faith": {
     entryLevel: true,
     entryNote:
-      "하루 24시간 중 이미 묶인 22시간과 당장 고를 수 있는 2시간의 차이에서 시작합니다.",
+      "하루 24시간 중 이미 묶인 22시간과 당장 고를 수 있는 2시간의 차이에서 시작한다.",
     coreIdea:
-      "실존주의의 자유는 조건이 없는 선택이 아니라 몸·과거·사회적 위치라는 사실성을 인정하면서 가능성을 만들고 그 선택이 자신과 타인의 자유에 미치는 결과를 책임지는 문제입니다.",
+      "실존주의의 자유는 조건이 없는 선택이 아니다. 몸·과거·사회적 위치라는 사실성을 인정하면서 가능성을 만들고, 그 선택이 자신과 타인의 자유에 미치는 결과를 책임지는 문제다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "existential-facticity",
-        role: "선택을 제한하는 몸·과거·사회적 조건을 설명합니다.",
+        role: "선택을 제한하는 몸·과거·사회적 조건을 설명한다.",
       },
       {
         id: "existential-transcendence",
-        role: "주어진 조건을 해석하고 가능성을 만드는 움직임을 설명합니다.",
+        role: "주어진 조건을 해석하고 가능성을 만드는 움직임을 설명한다.",
       },
       {
         id: "existential-bad-faith",
-        role: "사실성과 가능성 중 하나를 지우는 자기 왜곡을 설명합니다.",
+        role: "사실성과 가능성 중 하나를 지우는 자기 왜곡을 설명한다.",
       },
     ],
     conceptExplanations: [
       {
         id: "existential-facticity",
         sectionId: "names",
-        intuition: "몸·과거·사회적 위치처럼 이미 주어진 조건입니다.",
-        workedExample: "수면 8시간과 노동·돌봄·통근 14시간을 먼저 적습니다.",
-        boundary: "사실성이 사람의 미래를 전부 결정한다는 뜻은 아닙니다.",
+        intuition: "몸·과거·사회적 위치처럼 이미 주어진 조건이다.",
+        workedExample: "수면 8시간과 노동·돌봄·통근 14시간을 먼저 적는다.",
+        boundary: "사실성이 사람의 미래를 전부 결정한다는 뜻은 아니다.",
       },
       {
         id: "existential-transcendence",
         sectionId: "names",
         intuition:
-          "주어진 조건을 해석하고 아직 없는 가능성을 향해 행동하는 움직임입니다.",
-        workedExample: "근무 시간을 협상하고 남은 2시간의 쓰임을 고릅니다.",
-        boundary: "현실 제약을 마음으로 지우는 초능력을 뜻하지 않습니다.",
+          "주어진 조건을 해석하고 아직 없는 가능성을 향해 행동하는 움직임이다.",
+        workedExample: "근무 시간을 협상하고 남은 2시간의 쓰임을 고른다.",
+        boundary: "현실 제약을 마음으로 지우는 초능력을 뜻하지는 않는다.",
       },
       {
         id: "existential-bad-faith",
         sectionId: "names",
         intuition:
-          "사실성과 가능성 중 하나만 내세워 자신의 상황과 선택을 왜곡합니다.",
+          "사실성과 가능성 중 하나만 내세워 자신의 상황과 선택을 왜곡한다.",
         workedExample:
-          "‘아무것도 못 바꾼다’와 ‘의지만 있으면 다 된다’가 양쪽 실패입니다.",
+          "‘아무것도 못 바꾼다’와 ‘의지만 있으면 다 된다’가 양쪽의 실패다.",
         boundary:
-          "억압받는 상태 자체를 개인의 도덕적 결함이라 부르는 말이 아닙니다.",
+          "억압받는 상태 자체를 개인의 도덕적 결함이라 부르는 말은 아니다.",
       },
     ],
     conceptStages: [
       {
         label: "1단계 · 사실성",
-        relation: "현재 선택을 묶는 몸·시간·사회 조건을 적습니다.",
+        relation: "현재 선택을 묶는 몸·시간·사회 조건을 적는다.",
         concepts: ["existential-facticity"],
       },
       {
         label: "2단계 · 초월",
-        relation: "조건 안에서 혼자 또는 함께 만들 가능성을 찾습니다.",
+        relation: "조건 안에서 혼자 또는 함께 만들 가능성을 찾는다.",
         concepts: ["existential-transcendence"],
       },
       {
         label: "3단계 · 나쁜 믿음",
-        relation: "조건이나 가능성 한쪽을 지우는 설명을 검사합니다.",
+        relation: "조건이나 가능성 한쪽을 지우는 설명을 검사한다.",
         concepts: ["existential-bad-faith"],
       },
     ],
@@ -260427,7 +260427,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "24시간 장부에서 이미 묶인 시간과 당장 선택할 수 있는 시간을 계산하세요.",
+          "24시간 장부에서 이미 묶인 시간과 당장 선택할 수 있는 시간은 각각 얼마일까?",
         answerChecklist: ["8+9+3+2=22", "남은 2시간", "조건 변화 뒤 4시간"],
         requiredConcepts: [
           "existential-facticity",
@@ -260437,21 +260437,21 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "사실성의 뜻과 하루 장부의 예를 설명하세요.",
+        question: "사실성은 무엇을 뜻하며 하루 장부에서는 어떤 예가 될까?",
         answerChecklist: ["몸과 과거", "사회적 위치", "22시간 조건"],
         requiredConcepts: ["existential-facticity"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "실존적 초월의 뜻과 사례를 설명하세요.",
+        question: "실존적 초월은 무슨 뜻이며 어떤 사례가 있을까?",
         answerChecklist: ["가능성", "해석과 계획", "현실 제약"],
         requiredConcepts: ["existential-transcendence"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "나쁜 믿음이 두 방향으로 생기는 이유를 설명하세요.",
+        question: "나쁜 믿음이 두 방향으로 생기는 이유는 무엇일까?",
         answerChecklist: ["사실성에 고정", "무제한 자유", "둘의 긴장"],
         requiredConcepts: ["existential-bad-faith"],
         sectionId: "names",
@@ -260459,7 +260459,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "SEP 실존주의 개관이 사실성과 자유를 어떻게 함께 설명하는지 말하세요.",
+          "SEP 실존주의 개관은 사실성과 자유를 어떻게 함께 설명하는가?",
         answerChecklist: ["주어진 조건", "조건을 해석", "미래 선택"],
         requiredConcepts: [
           "existential-facticity",
@@ -260470,7 +260470,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "보부아르에게 자기 자유와 타인의 자유가 왜 연결되는지 설명하세요.",
+          "보부아르에게 자기 자유와 타인의 자유는 왜 연결되는가?",
         answerChecklist: [
           "자기와 타자",
           "억압의 물질 조건",
@@ -260481,7 +260481,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "근무·돌봄·통근 시간 하나를 바꾸고 새 선택 장부를 만드세요.",
+        question: "근무·돌봄·통근 시간 하나를 바꾸면 새 선택 장부는 어떻게 될까?",
         answerChecklist: [
           "변경 조건",
           "새 시간 합계",
@@ -260496,7 +260496,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "실존주의를 개인 책임론으로 쓸 때 생기는 반례를 제시하세요.",
+        question: "실존주의를 개인 책임론으로 쓸 때 생기는 반례는 무엇일까?",
         answerChecklist: [
           "구조적 제약",
           "선택 비용",
@@ -260508,7 +260508,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "사르트르와 보부아르를 자유와 억압의 관계에서 비교하세요.",
+        question: "자유와 억압의 관계에서 사르트르와 보부아르는 어떻게 비교될까?",
         answerChecklist: [
           "자기 선택",
           "타인의 자유",
@@ -260524,7 +260524,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "실존주의의 불안·부조리·나쁜 믿음을 같은 말로 합치면 무엇을 놓치는지 설명하세요.",
+          "실존주의의 불안·부조리·나쁜 믿음을 같은 말로 합치면 무엇을 놓치는가?",
         answerChecklist: [
           "저자별 개념",
           "문학과 논증",
@@ -260539,25 +260539,25 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "Stanford Encyclopedia of Philosophy · Existentialism",
         href: "https://plato.stanford.edu/archives/spr2023/entries/existentialism/",
-        problem: "실존주의의 역사와 핵심 개념을 내부 차이와 함께 설명합니다.",
+        problem: "실존주의의 역사와 핵심 개념을 내부 차이와 함께 설명한다.",
         contribution:
-          "사실성과 초월의 긴장, 자유·진정성·나쁜 믿음의 관계를 정리합니다.",
+          "사실성과 초월의 긴장, 자유·진정성·나쁜 믿음의 관계를 정리한다.",
         assumptions:
-          "실존주의라는 후대 분류와 저자의 자기 분류를 구분해야 합니다.",
-        evidenceScope: "19~20세기 유럽 실존주의의 주요 저자와 논쟁입니다.",
-        notClaim: "모든 제약이 개인 선택으로 극복된다는 주장이 아닙니다.",
+          "실존주의라는 후대 분류와 저자의 자기 분류를 구분해야 한다.",
+        evidenceScope: "19~20세기 유럽 실존주의의 주요 저자와 논쟁이다.",
+        notClaim: "모든 제약이 개인 선택으로 극복된다는 주장은 아니다.",
         sectionId: "source",
       },
       {
         title: "MIT OpenCourseWare · Beauvoir lecture notes",
         href: "https://ocw.mit.edu/courses/24-01-classics-of-western-philosophy-spring-2016/5acb66d0b3a5911956f7e1e4f0b7b1c1_MIT24_01S16_SES25.pdf",
-        problem: "보부아르의 자유를 자기와 타자, 억압의 관계에서 읽습니다.",
+        problem: "보부아르의 자유를 자기와 타자, 억압의 관계에서 읽는다.",
         contribution:
-          "사실성·초월과 다른 사람의 자유를 대학 강의의 질문 구조로 연결합니다.",
+          "사실성·초월과 다른 사람의 자유를 대학 강의의 질문 구조로 연결한다.",
         assumptions:
-          "강의 노트는 보부아르 전체 저작의 원문을 대신하지 않습니다.",
-        evidenceScope: "MIT 서양철학 과정의 보부아르 강의 자료입니다.",
-        notClaim: "억압받는 개인에게 더 나은 태도만 요구하는 근거가 아닙니다.",
+          "강의 노트는 보부아르 전체 저작의 원문을 대신하지 않는다.",
+        evidenceScope: "MIT 서양철학 과정의 보부아르 강의 자료다.",
+        notClaim: "억압받는 개인에게 더 나은 태도만 요구하는 근거가 아니다.",
         sectionId: "comparison",
       },
     ],
@@ -260565,22 +260565,22 @@ export const ARTICLE_LEARNING: Readonly<
   "philosophy-history/hermeneutics-part-whole-prejudice-and-understanding": {
     entryLevel: true,
     entryNote:
-      "‘내일 회의 그대로’라는 세 단어를 앞뒤 메시지 6개와 두 번 읽는 사례에서 시작합니다.",
+      "‘내일 회의 그대로’라는 세 단어를 앞뒤 메시지 6개와 두 번 읽는 사례에서 시작한다.",
     coreIdea:
-      "해석학은 부분과 전체를 왕복하고 독자의 선이해를 자료와 대화에서 고치며, 낯선 과거와 현재 질문이 모두 달라지는 새 이해의 문맥을 만드는 과정입니다.",
+      "해석학은 부분과 전체를 왕복하고 독자의 선이해를 자료와 대화에서 고치며, 낯선 과거와 현재 질문이 모두 달라지는 새 이해의 문맥을 만드는 과정이다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "hermeneutic-circle",
-        role: "부분과 전체를 오가며 해석을 고치는 방법을 설명합니다.",
+        role: "부분과 전체를 오가며 해석을 고치는 방법을 설명한다.",
       },
       {
         id: "hermeneutic-fore-understanding",
-        role: "읽기 전에 이미 가진 언어·경험·기대를 설명합니다.",
+        role: "읽기 전에 이미 가진 언어·경험·기대를 설명한다.",
       },
       {
         id: "fusion-of-horizons",
-        role: "낯선 문헌과 현재 독자가 새 공통 문맥을 만드는 과정을 설명합니다.",
+        role: "낯선 문헌과 현재 독자가 새 공통 문맥을 만드는 과정을 설명한다.",
       },
     ],
     conceptExplanations: [
@@ -260588,42 +260588,42 @@ export const ARTICLE_LEARNING: Readonly<
         id: "hermeneutic-circle",
         sectionId: "names",
         intuition:
-          "부분을 전체로 읽고 달라진 전체 이해로 부분을 다시 읽습니다.",
-        workedExample: "세 단어를 메시지 6개와 대조한 뒤 다시 읽습니다.",
-        boundary: "근거 없이 같은 주장을 반복하는 순환논증과 다릅니다.",
+          "부분을 전체로 읽고, 달라진 전체 이해로 부분을 다시 읽는다.",
+        workedExample: "세 단어를 메시지 6개와 대조한 뒤 다시 읽는다.",
+        boundary: "근거 없이 같은 주장을 반복하는 순환논증과 다르다.",
       },
       {
         id: "hermeneutic-fore-understanding",
         sectionId: "names",
         intuition:
-          "읽기 전에 이미 가진 언어·경험·기대가 질문을 시작하게 합니다.",
+          "읽기 전에 이미 가진 언어·경험·기대가 질문을 시작하게 한다.",
         workedExample:
-          "팀의 평소 말버릇을 알아 ‘그대로’를 일정 유지로 예상합니다.",
-        boundary: "선입견을 사실로 고정하거나 비판을 막는 면허가 아닙니다.",
+          "팀의 평소 말버릇을 알아 ‘그대로’를 일정 유지로 예상한다.",
+        boundary: "선입견을 사실로 고정하거나 비판을 막는 면허가 아니다.",
       },
       {
         id: "fusion-of-horizons",
         sectionId: "names",
         intuition:
-          "낯선 문헌과 현재 독자의 질문이 대화하며 새 문맥을 만듭니다.",
-        workedExample: "과거 회의 기록의 표현과 현재 팀 규칙을 함께 고칩니다.",
-        boundary: "차이를 없애 한쪽 관점에 흡수하는 동화와 다릅니다.",
+          "낯선 문헌과 현재 독자의 질문이 대화하며 새 문맥을 만든다.",
+        workedExample: "과거 회의 기록의 표현과 현재 팀 규칙을 함께 고친다.",
+        boundary: "차이를 없애 한쪽 관점에 흡수하는 동화와 다르다.",
       },
     ],
     conceptStages: [
       {
         label: "1단계 · 선이해",
-        relation: "읽기 전에 가진 기대를 숨기지 않고 적습니다.",
+        relation: "읽기 전에 가진 기대를 숨기지 않고 적는다.",
         concepts: ["hermeneutic-fore-understanding"],
       },
       {
         label: "2단계 · 부분과 전체",
-        relation: "문장과 문맥을 왕복하며 반례에 맞춰 고칩니다.",
+        relation: "문장과 문맥을 왕복하며 반례에 맞춰 고친다.",
         concepts: ["hermeneutic-circle"],
       },
       {
         label: "3단계 · 지평 융합",
-        relation: "과거와 현재의 질문이 모두 달라지는 새 문맥을 만듭니다.",
+        relation: "과거와 현재의 질문이 모두 달라지는 새 문맥을 만든다.",
         concepts: ["fusion-of-horizons"],
       },
     ],
@@ -260631,7 +260631,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "세 단어의 첫 해석을 메시지 6개가 어떻게 바꾸는지 설명하세요.",
+          "메시지 6개는 세 단어의 첫 해석을 어떻게 바꾸는가?",
         answerChecklist: [
           "첫 가정",
           "자료 4·참석자 1·시간 1",
@@ -260642,21 +260642,21 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "해석학적 순환의 뜻과 사례를 설명하세요.",
+        question: "해석학적 순환은 무엇을 뜻하며 어떤 사례로 보일 수 있는가?",
         answerChecklist: ["부분", "전체", "다시 읽기", "순환논증과 구분"],
         requiredConcepts: ["hermeneutic-circle"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "선이해의 뜻과 고쳐야 하는 조건을 설명하세요.",
+        question: "선이해는 무엇이며 어떤 조건에서 고쳐야 하는가?",
         answerChecklist: ["출발 기대", "자료와 반례", "고정된 편견과 구분"],
         requiredConcepts: ["hermeneutic-fore-understanding"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "지평 융합의 뜻과 동화의 차이를 설명하세요.",
+        question: "지평 융합은 무엇을 뜻하며 동화와 어떻게 다른가?",
         answerChecklist: ["낯선 문헌", "현재 질문", "새 문맥", "차이 보존"],
         requiredConcepts: ["fusion-of-horizons"],
         sectionId: "names",
@@ -260664,7 +260664,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "해석학이 문헌 기술에서 자기 이해의 철학으로 넓어진 경로를 설명하세요.",
+          "해석학은 어떤 경로로 문헌 기술에서 자기 이해의 철학으로 넓어졌는가?",
         answerChecklist: ["슐라이어마허와 딜타이", "하이데거", "가다머"],
         requiredConcepts: [
           "hermeneutic-circle",
@@ -260675,14 +260675,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "가다머의 지평 융합에서 익숙한 것과 낯선 것이 어떻게 바뀌는지 설명하세요.",
+          "가다머의 지평 융합에서 익숙한 것과 낯선 것은 어떻게 바뀌는가?",
         answerChecklist: ["대화", "공통 지평", "양쪽의 변화"],
         requiredConcepts: ["fusion-of-horizons"],
         sectionId: "comparison",
       },
       {
         level: "advanced",
-        question: "회의 메시지에 새 반례 하나를 더하고 해석을 다시 고치세요.",
+        question: "회의 메시지에 새 반례 하나를 더하고 해석을 다시 고쳐 보자.",
         answerChecklist: [
           "새 단서",
           "첫 해석의 문제",
@@ -260697,7 +260697,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "선이해를 인정하는 것과 상대주의가 다른 이유를 논증하세요.",
+        question: "선이해를 인정하는 것은 상대주의와 왜 다른지 논증해 보자.",
         answerChecklist: [
           "출발 관점",
           "공개 근거",
@@ -260713,7 +260713,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "권력 차이가 큰 대화에서 지평 융합이 실패하는 반례를 만드세요.",
+          "권력 차이가 큰 대화에서 지평 융합이 실패하는 반례를 만들어 보자.",
         answerChecklist: [
           "발언 기회",
           "기록 또는 번역 권한",
@@ -260726,7 +260726,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "기록되지 않은 목소리를 해석 연구에 넣을 조사 계획을 세우세요.",
+          "기록되지 않은 목소리를 해석 연구에 넣을 조사 계획을 세워 보자.",
         answerChecklist: [
           "문헌 보존 조건",
           "침묵을 동의로 보지 않기",
@@ -260745,26 +260745,26 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Stanford Encyclopedia of Philosophy · Hermeneutics",
         href: "https://plato.stanford.edu/archives/spr2026/entries/hermeneutics/",
         problem:
-          "해석학의 대상이 문헌 해석에서 인간 존재로 넓어진 경로를 설명합니다.",
+          "해석학의 대상이 문헌 해석에서 인간 존재로 넓어진 경로를 설명한다.",
         contribution:
-          "슐라이어마허·딜타이·하이데거·가다머의 질문과 차이를 개관합니다.",
+          "슐라이어마허·딜타이·하이데거·가다머의 질문과 차이를 개관한다.",
         assumptions:
-          "철학적 해석학은 법·역사 등 개별 분야의 증거 규칙을 대신하지 않습니다.",
-        evidenceScope: "근대 이후 철학적 해석학의 주요 논쟁입니다.",
+          "철학적 해석학은 법·역사 등 개별 분야의 증거 규칙을 대신하지 않는다.",
+        evidenceScope: "근대 이후 철학적 해석학의 주요 논쟁이다.",
         notClaim:
-          "모든 해석이 같은 근거를 가진다는 상대주의의 근거가 아닙니다.",
+          "모든 해석이 같은 근거를 가진다는 상대주의의 근거가 아니다.",
         sectionId: "source",
       },
       {
         title: "Stanford Encyclopedia of Philosophy · Hans-Georg Gadamer",
         href: "https://plato.stanford.edu/entries/gadamer/",
         problem:
-          "역사적 독자와 낯선 문헌 사이에서 이해가 생기는 과정을 설명합니다.",
-        contribution: "선판단의 적극적 역할, 대화와 지평 융합을 정리합니다.",
-        assumptions: "대화 참여자의 실제 권력 차이는 별도 분석이 필요합니다.",
-        evidenceScope: "가다머의 철학적 해석학과 그 영향입니다.",
+          "역사적 독자와 낯선 문헌 사이에서 이해가 생기는 과정을 설명한다.",
+        contribution: "선판단의 적극적 역할, 대화와 지평 융합을 정리한다.",
+        assumptions: "대화 참여자의 실제 권력 차이는 별도 분석이 필요하다.",
+        evidenceScope: "가다머의 철학적 해석학과 그 영향이다.",
         notClaim:
-          "대화가 모든 갈등과 배제를 자동으로 화해시킨다는 뜻이 아닙니다.",
+          "대화가 모든 갈등과 배제를 자동으로 화해시킨다는 뜻이 아니다.",
         sectionId: "comparison",
       },
     ],
@@ -260773,22 +260773,22 @@ export const ARTICLE_LEARNING: Readonly<
     {
       entryLevel: true,
       entryNote:
-        "보너스 예산 100에서 공개 대상 10명과 실제 지급 대상 6명을 대조하는 사례에서 시작합니다.",
+        "보너스 예산 100에서 공개 대상 10명과 실제 지급 대상 6명을 대조하는 사례에서 시작한다.",
       coreIdea:
-        "비판이론은 사회가 내건 자유·평등·합리성의 약속과 실제 제도의 모순을 찾고, 지배를 자연스럽게 보이게 하는 관행과 생각을 분석하며, 당사자가 제도를 바꿀 힘을 얻는 해방의 조건을 묻습니다.",
+        "비판이론은 사회가 내건 자유·평등·합리성의 약속과 실제 제도의 모순을 찾고, 지배를 자연스럽게 보이게 하는 관행과 생각을 분석하며, 당사자가 제도를 바꿀 힘을 얻는 해방의 조건을 묻는다.",
       assumedKnowledge: [],
       introducedHere: [
         {
           id: "immanent-critique",
-          role: "제도의 약속과 실제 작동의 모순에서 비판을 시작합니다.",
+          role: "제도의 약속과 실제 작동의 모순에서 비판을 시작한다.",
         },
         {
           id: "ideology-critique",
-          role: "지배를 자연스럽게 보이게 하는 관행과 생각을 분석합니다.",
+          role: "지배를 자연스럽게 보이게 하는 관행과 생각을 분석한다.",
         },
         {
           id: "instrumental-reason",
-          role: "수단의 효율이 목표와 권력의 질문을 밀어내는 과정을 설명합니다.",
+          role: "수단의 효율이 목표와 권력의 질문을 밀어내는 과정을 설명한다.",
         },
       ],
       conceptExplanations: [
@@ -260796,45 +260796,45 @@ export const ARTICLE_LEARNING: Readonly<
           id: "immanent-critique",
           sectionId: "names",
           intuition:
-            "제도가 스스로 인정한 기준과 실제 작동의 모순에서 비판을 시작합니다.",
+            "제도가 스스로 인정한 기준과 실제 작동의 모순에서 비판을 시작한다.",
           workedExample:
-            "‘모든 직원’이라는 공지와 계약직 4명 배제를 대조합니다.",
+            "‘모든 직원’이라는 공지와 계약직 4명 배제를 대조한다.",
           boundary:
-            "현재 구성원이 받아들이는 모든 규칙을 그대로 옳다고 두는 내부 평가가 아닙니다.",
+            "현재 구성원이 받아들이는 모든 규칙을 그대로 옳다고 두는 내부 평가가 아니다.",
         },
         {
           id: "ideology-critique",
           sectionId: "names",
           intuition:
-            "지배 관계를 자연스럽고 피할 수 없는 것으로 보이게 하는 생각·관행·감정을 분석합니다.",
+            "지배 관계를 자연스럽고 피할 수 없는 것으로 보이게 하는 생각·관행·감정을 분석한다.",
           workedExample:
-            "‘계약직은 원래 제외된다’는 말이 어떻게 반복되는지 봅니다.",
-          boundary: "상대가 틀리고 비판자만 진실을 안다는 낙인과 다릅니다.",
+            "‘계약직은 원래 제외된다’는 말이 어떻게 반복되는지 본다.",
+          boundary: "상대는 틀렸고 비판자만 진실을 안다는 낙인과 다르다.",
         },
         {
           id: "instrumental-reason",
           sectionId: "names",
           intuition:
-            "목표의 정당성보다 정해진 목표를 이루는 수단 계산만 앞섭니다.",
+            "목표의 정당성보다 정해진 목표를 이루는 수단 계산만 앞선다.",
           workedExample:
-            "빠른 배분 계산이 누가 목표를 정했는지 묻는 일을 밀어냅니다.",
-          boundary: "효율 계산이나 기술 자체가 언제나 지배라는 뜻은 아닙니다.",
+            "빠른 배분 계산이 누가 목표를 정했는지 묻는 일을 밀어낸다.",
+          boundary: "효율 계산이나 기술 자체가 언제나 지배라는 뜻은 아니다.",
         },
       ],
       conceptStages: [
         {
           label: "1단계 · 내재적 비판",
-          relation: "공개 약속과 실제 배분의 모순을 찾습니다.",
+          relation: "공개 약속과 실제 배분의 모순을 찾는다.",
           concepts: ["immanent-critique"],
         },
         {
           label: "2단계 · 이데올로기 비판",
-          relation: "모순을 자연스럽게 보이게 한 관행과 감정을 추적합니다.",
+          relation: "모순을 자연스럽게 보이게 한 관행과 감정을 추적한다.",
           concepts: ["ideology-critique"],
         },
         {
           label: "3단계 · 수단과 해방",
-          relation: "효율 계산의 목표와 당사자의 변화 권한을 다시 묻습니다.",
+          relation: "효율 계산의 목표와 당사자의 변화 권한을 다시 묻는다.",
           concepts: ["instrumental-reason"],
         },
       ],
@@ -260842,28 +260842,28 @@ export const ARTICLE_LEARNING: Readonly<
         {
           level: "basic",
           question:
-            "예산 100을 10명과 6명에게 나눌 때 각 몫을 계산하고 약속의 모순을 설명하세요.",
+            "예산 100을 10명과 6명에게 나눌 때 각 몫은 얼마이고, 약속과는 어떤 모순이 생기는가?",
           answerChecklist: ["각 10", "약 16.7과 0", "4명 배제"],
           requiredConcepts: ["immanent-critique"],
           sectionId: "case",
         },
         {
           level: "basic",
-          question: "내재적 비판의 뜻과 사례를 설명하세요.",
+          question: "내재적 비판은 무슨 뜻이며 어떤 사례가 있는가?",
           answerChecklist: ["제도의 자체 기준", "실제 작동", "모순"],
           requiredConcepts: ["immanent-critique"],
           sectionId: "names",
         },
         {
           level: "basic",
-          question: "이데올로기 비판의 뜻과 사례를 설명하세요.",
+          question: "이데올로기 비판은 무슨 뜻이며 어떤 사례가 있는가?",
           answerChecklist: ["지배 관계", "자연스러움", "관행과 감정"],
           requiredConcepts: ["ideology-critique"],
           sectionId: "names",
         },
         {
           level: "basic",
-          question: "도구적 이성의 뜻과 효율 계산의 경계를 설명하세요.",
+          question: "도구적 이성은 무슨 뜻이며, 효율 계산과의 경계는 어디인가?",
           answerChecklist: ["수단 계산", "목표의 정당성", "효율 자체와 구분"],
           requiredConcepts: ["instrumental-reason"],
           sectionId: "names",
@@ -260871,7 +260871,7 @@ export const ARTICLE_LEARNING: Readonly<
         {
           level: "basic",
           question:
-            "SEP 비판이론 개관에서 내재적 비판이 안과 밖의 기준을 어떻게 잇는지 설명하세요.",
+            "SEP 비판이론 개관에서 내재적 비판은 안과 밖의 기준을 어떻게 잇는가?",
           answerChecklist: [
             "사회 안의 규범",
             "현재 현실의 모순",
@@ -260883,7 +260883,7 @@ export const ARTICLE_LEARNING: Readonly<
         {
           level: "basic",
           question:
-            "Oxford 강의가 헤겔과 비판이론을 어떤 개념으로 연결하는지 설명하세요.",
+            "Oxford 강의는 헤겔과 비판이론을 어떤 개념으로 연결하는가?",
           answerChecklist: [
             "자유",
             "소외",
@@ -260896,7 +260896,7 @@ export const ARTICLE_LEARNING: Readonly<
         {
           level: "advanced",
           question:
-            "계약직을 포함한 뒤에도 남는 임금·평가·발언권 문제를 조사하세요.",
+            "계약직을 포함한 뒤에도 남는 임금·평가·발언권 문제를 조사해 보자.",
           answerChecklist: ["새 배분", "평가 기준", "권력 차이", "결과 재검토"],
           requiredConcepts: ["immanent-critique", "ideology-critique"],
           sectionId: "mechanism",
@@ -260904,7 +260904,7 @@ export const ARTICLE_LEARNING: Readonly<
         {
           level: "advanced",
           question:
-            "비판자가 당사자의 진짜 이해를 혼자 안다고 선언할 때 생기는 문제를 설명하세요.",
+            "비판자가 당사자의 진짜 이해를 혼자 안다고 선언하면 어떤 문제가 생기는가?",
           answerChecklist: [
             "관점의 위치",
             "당사자 경험",
@@ -260917,7 +260917,7 @@ export const ARTICLE_LEARNING: Readonly<
         {
           level: "advanced",
           question:
-            "도구적 이성이 유용한 계산과 지배적 계산으로 갈리는 사례를 만드세요.",
+            "도구적 이성이 유용한 계산과 지배적 계산으로 갈리는 사례를 만들어 보자.",
           answerChecklist: [
             "주어진 목표",
             "효율",
@@ -260930,7 +260930,7 @@ export const ARTICLE_LEARNING: Readonly<
         {
           level: "advanced",
           question:
-            "초기 프랑크푸르트학파의 범위를 페미니즘·인종·탈식민 비판으로 재검토하세요.",
+            "초기 프랑크푸르트학파의 범위를 페미니즘·인종·탈식민 비판으로 재검토해 보자.",
           answerChecklist: [
             "유럽 남성 중심",
             "빠진 권력 축",
@@ -260945,27 +260945,27 @@ export const ARTICLE_LEARNING: Readonly<
         {
           title: "Stanford Encyclopedia of Philosophy · Critical Theory",
           href: "https://plato.stanford.edu/entries/critical-theory/",
-          problem: "비판의 기준과 사회 현실, 해방의 관계를 설명합니다.",
+          problem: "비판의 기준과 사회 현실, 해방의 관계를 설명한다.",
           contribution:
-            "내재적 비판·이데올로기·소외·해방의 여러 입장을 현대 논쟁까지 정리합니다.",
-          assumptions: "프랑크푸르트학파 안에도 세대와 방법의 차이가 있습니다.",
-          evidenceScope: "프랑크푸르트학파와 현대 비판이론의 학술 개관입니다.",
+            "내재적 비판·이데올로기·소외·해방의 여러 입장을 현대 논쟁까지 정리한다.",
+          assumptions: "프랑크푸르트학파 안에도 세대와 방법의 차이가 있다.",
+          evidenceScope: "프랑크푸르트학파와 현대 비판이론의 학술 개관이다.",
           notClaim:
-            "비판자가 당사자보다 참된 의식을 자동으로 가진다는 근거가 아닙니다.",
+            "비판자가 당사자보다 참된 의식을 자동으로 가진다는 근거가 아니다.",
           sectionId: "source",
         },
         {
           title: "University of Oxford · Hegel and Critical Theory",
           href: "https://www.philosophy.ox.ac.uk/sitefiles/lecture-prospectus-tt24.pdf",
           problem:
-            "헤겔의 개념이 후대 비판이론에서 어떻게 다시 쓰였는지 배열합니다.",
+            "헤겔의 개념이 후대 비판이론에서 어떻게 다시 쓰였는지 배열한다.",
           contribution:
-            "자유·소외·인정·내재적 비판을 마르크스주의·페미니즘·탈식민 논의와 연결합니다.",
+            "자유·소외·인정·내재적 비판을 마르크스주의·페미니즘·탈식민 논의와 연결한다.",
           assumptions:
-            "강의 개요는 각 전통의 원문과 내부 이견을 대신하지 않습니다.",
-          evidenceScope: "Oxford 철학 강의의 교과 범위와 주제 배열입니다.",
+            "강의 개요는 각 전통의 원문과 내부 이견을 대신하지 않는다.",
+          evidenceScope: "Oxford 철학 강의의 교과 범위와 주제 배열이다.",
           notClaim:
-            "후대 비판이 헤겔의 체계를 그대로 받아들였다는 뜻이 아닙니다.",
+            "후대 비판이 헤겔의 체계를 그대로 받아들였다는 뜻이 아니다.",
           sectionId: "comparison",
         },
       ],
@@ -260974,22 +260974,22 @@ export const ARTICLE_LEARNING: Readonly<
     {
       entryLevel: true,
       entryNote:
-        "센서 시험 10회 중 적중 8회와 어긋남 2회를 보정 전후로 읽는 사례에서 시작합니다.",
+        "센서 시험 10회 중 적중 8회와 어긋남 2회를 보정 전후로 읽는 사례에서 시작한다.",
       coreIdea:
-        "논리경험주의는 과학 문장을 관찰·논리·이론 언어에 연결하려 한 여러 연구 계획이며, 보편 법칙을 한 번에 검증하는 단일 교리보다 공개된 기록과 보조 가정, 확인의 구조를 둘러싼 내부 논쟁으로 이해해야 합니다.",
+        "논리경험주의는 과학 문장을 관찰·논리·이론 언어에 이으려 한 여러 연구 계획이다. 보편 법칙을 한 번에 검증하는 단일 교리로 보기보다, 공개된 기록과 보조 가정, 확인의 구조를 둘러싼 내부 논쟁으로 이해해야 한다.",
       assumedKnowledge: [],
       introducedHere: [
         {
           id: "observation-sentence",
-          role: "특정 조건의 측정 기록을 공개된 문장으로 만듭니다.",
+          role: "특정 조건의 측정 기록을 공개된 문장으로 만든다.",
         },
         {
           id: "confirmation-relation",
-          role: "관찰이 가설을 어느 정도 지지하는지 설명합니다.",
+          role: "관찰이 가설을 어느 정도 지지하는지 설명한다.",
         },
         {
           id: "theoretical-language",
-          role: "직접 보이지 않는 대상과 측정을 잇는 용어 체계를 설명합니다.",
+          role: "직접 보이지 않는 대상과 측정을 잇는 용어 체계를 설명한다.",
         },
       ],
       conceptExplanations: [
@@ -260997,44 +260997,44 @@ export const ARTICLE_LEARNING: Readonly<
           id: "observation-sentence",
           sectionId: "names",
           intuition:
-            "특정 조건과 시각에 무엇을 기록했는지 공동으로 검사할 수 있게 씁니다.",
+            "특정 조건과 시각에 무엇을 기록했는지 여럿이 함께 검사할 수 있게 쓴다.",
           workedExample:
-            "시험 3에서 독립 온도계는 19.5도였고 경보는 울리지 않았습니다.",
+            "시험 3에서 독립 온도계는 19.5도였고 경보는 울리지 않았다.",
           boundary:
-            "이론이나 언어 규칙이 전혀 섞이지 않은 순수 감각 조각이 아닙니다.",
+            "이론이나 언어 규칙이 전혀 섞이지 않은 순수 감각 조각은 아니다.",
         },
         {
           id: "confirmation-relation",
           sectionId: "names",
           intuition:
-            "관찰 증거가 가설을 얼마나 어떤 조건에서 지지하는지 따집니다.",
-          workedExample: "10회 중 8회의 적중과 실패 조건을 함께 봅니다.",
-          boundary: "몇 번 맞았다고 보편 법칙이 최종 증명된다는 뜻은 아닙니다.",
+            "관찰 증거가 가설을 얼마나, 어떤 조건에서 지지하는지 따진다.",
+          workedExample: "10회 중 8회의 적중을 실패 조건과 함께 본다.",
+          boundary: "몇 번 맞았다고 보편 법칙이 최종 증명된다는 뜻은 아니다.",
         },
         {
           id: "theoretical-language",
           sectionId: "names",
           intuition:
-            "직접 보이지 않는 대상과 관계를 포함해 예측과 설명을 만듭니다.",
-          workedExample: "센서 내부 저항과 보정 곡선을 관찰값에 연결합니다.",
+            "직접 보이지 않는 대상과 관계까지 담아 예측과 설명을 만든다.",
+          workedExample: "센서 내부 저항과 보정 곡선을 관찰값에 연결한다.",
           boundary:
-            "관찰어로 완전히 번역되지 않으면 무의미하다는 한 입장만을 뜻하지 않습니다.",
+            "관찰어로 완전히 번역되지 않으면 무의미하다는 한 입장만 가리키는 말이 아니다.",
         },
       ],
       conceptStages: [
         {
           label: "1단계 · 관찰 문장",
-          relation: "측정 조건과 결과를 다른 사람이 검사할 수 있게 적습니다.",
+          relation: "측정 조건과 결과를 다른 사람이 검사할 수 있게 적는다.",
           concepts: ["observation-sentence"],
         },
         {
           label: "2단계 · 이론 언어",
-          relation: "관찰값과 예측을 잇는 용어와 보조 가정을 밝힙니다.",
+          relation: "관찰값과 예측을 잇는 용어와 보조 가정을 밝힌다.",
           concepts: ["theoretical-language"],
         },
         {
           label: "3단계 · 확인",
-          relation: "적중과 어긋남이 가설을 어느 정도 지지하는지 봅니다.",
+          relation: "적중과 어긋남이 가설을 어느 정도 지지하는지 본다.",
           concepts: ["confirmation-relation"],
         },
       ],
@@ -261042,7 +261042,7 @@ export const ARTICLE_LEARNING: Readonly<
         {
           level: "basic",
           question:
-            "10회 시험의 적중률과 두 실패 뒤 발견한 보정 오차를 설명하세요.",
+            "10회 시험의 적중률과, 두 번의 실패 뒤에 발견한 보정 오차를 설명해 보자.",
           answerChecklist: [
             "8÷10=80%",
             "실패 2회",
@@ -261054,14 +261054,14 @@ export const ARTICLE_LEARNING: Readonly<
         },
         {
           level: "basic",
-          question: "관찰 문장의 뜻과 순수 감각 조각과의 차이를 설명하세요.",
+          question: "관찰 문장은 무엇을 뜻하며 순수 감각 조각과는 어떻게 다른지 설명해 보자.",
           answerChecklist: ["조건과 시각", "공동 검사", "측정 규칙"],
           requiredConcepts: ["observation-sentence"],
           sectionId: "names",
         },
         {
           level: "basic",
-          question: "확인 관계와 완전 검증의 차이를 설명하세요.",
+          question: "확인 관계는 완전 검증과 어떻게 다른지 설명해 보자.",
           answerChecklist: [
             "증거의 지지",
             "조건",
@@ -261073,7 +261073,7 @@ export const ARTICLE_LEARNING: Readonly<
         },
         {
           level: "basic",
-          question: "이론 언어가 관찰과 연결되는 예를 설명하세요.",
+          question: "이론 언어가 관찰과 연결되는 예를 설명해 보자.",
           answerChecklist: [
             "직접 보이지 않는 대상",
             "예측",
@@ -261085,7 +261085,7 @@ export const ARTICLE_LEARNING: Readonly<
         {
           level: "basic",
           question:
-            "SEP가 논리경험주의를 단일 검증주의로 보지 않는 이유를 설명하세요.",
+            "SEP가 논리경험주의를 단일 검증주의로 보지 않는 까닭을 설명해 보자.",
           answerChecklist: [
             "구성원 차이",
             "보편 법칙 문제",
@@ -261097,14 +261097,14 @@ export const ARTICLE_LEARNING: Readonly<
         {
           level: "basic",
           question:
-            "Oxford 자료에서 형식언어와 일상언어의 진단 방법을 비교하세요.",
+            "Oxford 자료를 바탕으로 형식언어와 일상언어의 진단 방법을 비교해 보자.",
           answerChecklist: ["논리적 형식화", "실제 쓰임", "후대 결합"],
           requiredConcepts: ["theoretical-language"],
           sectionId: "comparison",
         },
         {
           level: "advanced",
-          question: "센서 법칙과 보조 가정을 구분한 재시험 계획을 세우세요.",
+          question: "센서 법칙과 보조 가정을 구분해 재시험 계획을 세워 보자.",
           answerChecklist: [
             "입력 정의",
             "보정과 전원",
@@ -261121,7 +261121,7 @@ export const ARTICLE_LEARNING: Readonly<
         {
           level: "advanced",
           question:
-            "완전 검증 원리가 과학의 보편 법칙을 밀어내는 반례를 만드세요.",
+            "완전 검증 원리가 과학의 보편 법칙을 밀어내는 반례를 만들어 보자.",
           answerChecklist: [
             "무한하거나 미래의 사례",
             "유한 관찰",
@@ -261134,7 +261134,7 @@ export const ARTICLE_LEARNING: Readonly<
         {
           level: "advanced",
           question:
-            "한 실패가 이론과 보조 가정 중 무엇을 반박하는지 판단하기 어려운 이유를 설명하세요.",
+            "실패 한 번이 이론과 보조 가정 중 무엇을 반박하는지 판단하기 어려운 까닭은 무엇인지 설명해 보자.",
           answerChecklist: [
             "복합 예측",
             "보조 가정",
@@ -261147,7 +261147,7 @@ export const ARTICLE_LEARNING: Readonly<
         {
           level: "advanced",
           question:
-            "관찰의 이론 의존성과 공동 검사의 가능성을 함께 논증하세요.",
+            "관찰이 이론에 기댄다는 점과 공동 검사가 가능하다는 점을 함께 논증해 보자.",
           answerChecklist: [
             "장비와 언어 규칙",
             "반복",
@@ -261163,29 +261163,29 @@ export const ARTICLE_LEARNING: Readonly<
           title: "Stanford Encyclopedia of Philosophy · Logical Empiricism",
           href: "https://plato.stanford.edu/entries/logical-empiricism/",
           problem:
-            "논리경험주의의 역사와 내부 논쟁을 단일 구호에서 분리합니다.",
+            "논리경험주의의 역사와 내부 논쟁을 단일 구호에서 떼어 놓는다.",
           contribution:
-            "검증주의·확인·관찰 문장·이론 언어의 변화와 이견을 정리합니다.",
-          assumptions: "운동의 구성원과 시기에 따라 입장이 다릅니다.",
+            "검증주의·확인·관찰 문장·이론 언어의 변화와 이견을 정리한다.",
+          assumptions: "운동의 구성원과 시기에 따라 입장이 다르다.",
           evidenceScope:
-            "빈 학단과 베를린학파 및 후대 과학철학의 학술 개관입니다.",
+            "빈 학단과 베를린학파, 후대 과학철학을 다룬 학술 개관이다.",
           notClaim:
-            "모든 구성원이 엄격한 검증 원리 하나를 공유했다는 근거가 아닙니다.",
+            "모든 구성원이 엄격한 검증 원리 하나를 공유했다는 근거는 아니다.",
           sectionId: "source",
         },
         {
           title: "Timothy Williamson · How did we get here from there?",
           href: "https://media.philosophy.ox.ac.uk/assets/pdf_file/0006/35835/How_did_we_get_here_from_there.pdf",
           problem:
-            "20세기 분석 철학의 형식언어와 일상언어 접근을 역사적으로 비교합니다.",
+            "20세기 분석 철학의 형식언어 접근과 일상언어 접근을 역사적으로 비교한다.",
           contribution:
-            "논리실증주의와 일상언어철학의 문제 설정 및 후대 결합을 설명합니다.",
+            "논리실증주의와 일상언어철학의 문제 설정 및 후대 결합을 설명한다.",
           assumptions:
-            "한 철학자의 회고적 서술은 전체 분석 철학사의 유일한 구분이 아닙니다.",
+            "한 철학자의 회고적 서술이라 전체 분석 철학사의 유일한 구분은 아니다.",
           evidenceScope:
-            "Belgrade Philosophical Annual 게재용 윌리엄슨 논문(Oxford 철학과 호스팅 PDF)입니다.",
+            "Belgrade Philosophical Annual 게재용 윌리엄슨 논문(Oxford 철학과 호스팅 PDF)이다.",
           notClaim:
-            "한 전통이 실패하고 다른 전통이 완전히 승리했다는 뜻이 아닙니다.",
+            "한 전통이 실패하고 다른 전통이 완전히 승리했다는 뜻은 아니다.",
           sectionId: "comparison",
         },
       ],
@@ -261193,65 +261193,65 @@ export const ARTICLE_LEARNING: Readonly<
   "philosophy-history/ordinary-language-use-context-and-speech-acts": {
     entryLevel: true,
     entryNote:
-      "‘내일 할게’라는 같은 문장을 약속·예측·거절의 세 상황에 놓는 사례에서 시작합니다.",
+      "‘내일 할게’라는 같은 문장을 약속·예측·거절의 세 상황에 놓는 사례에서 시작한다.",
     coreIdea:
-      "일상언어철학은 표현의 뜻을 실제 활동과 문맥에서 조사하고, 같은 문장 내용으로도 약속·질문·명령처럼 다른 행위를 하며 권한·절차·상대의 이해에 따라 그 행위가 성립하거나 빗나간다는 점을 보여 줍니다.",
+      "일상언어철학은 표현의 뜻을 실제 활동과 문맥에서 조사하며, 같은 문장 내용으로도 약속·질문·명령처럼 다른 행위를 하고 권한·절차·상대의 이해에 따라 그 행위가 성립하거나 빗나간다는 점을 보여 준다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "language-use-and-context",
-        role: "표현의 역할을 실제 활동과 앞뒤 대화에서 확인합니다.",
+        role: "표현의 역할을 실제 활동과 앞뒤 대화에서 확인한다.",
       },
       {
         id: "speech-act",
-        role: "말함으로써 수행하는 약속·질문·경고 같은 행위를 설명합니다.",
+        role: "말함으로써 수행하는 약속·질문·경고 같은 행위를 설명한다.",
       },
       {
         id: "felicity-conditions",
-        role: "말의 행위가 성립하는 권한·절차·진지함의 조건을 설명합니다.",
+        role: "말의 행위가 성립하는 권한·절차·진지함의 조건을 설명한다.",
       },
     ],
     conceptExplanations: [
       {
         id: "language-use-and-context",
         sectionId: "names",
-        intuition: "표현의 역할을 실제 활동·관계·앞뒤 발화에서 확인합니다.",
-        workedExample: "요청 뒤의 ‘내일 할게’를 약속으로 이해합니다.",
-        boundary: "가장 흔한 사용이 언제나 옳고 바꿀 수 없다는 뜻은 아닙니다.",
+        intuition: "표현의 역할을 실제 활동·관계·앞뒤 발화에서 확인한다.",
+        workedExample: "요청 뒤의 ‘내일 할게’를 약속으로 이해한다.",
+        boundary: "가장 흔한 사용이 언제나 옳고 바꿀 수 없다는 뜻은 아니다.",
       },
       {
         id: "speech-act",
         sectionId: "names",
-        intuition: "말함으로써 약속·질문·경고·사과·임명 같은 행위를 합니다.",
-        workedExample: "담당자가 내일 일을 하겠다는 의무를 맡습니다.",
+        intuition: "말함으로써 약속·질문·경고·사과·임명 같은 행위를 한다.",
+        workedExample: "담당자가 내일 일을 하겠다는 의무를 맡는다.",
         boundary:
-          "입 밖으로 나온 모든 소리나 듣는 사람에게 생긴 모든 효과와 같지 않습니다.",
+          "입 밖으로 나온 모든 소리나 듣는 사람에게 생긴 모든 효과와 같지 않다.",
       },
       {
         id: "felicity-conditions",
         sectionId: "names",
         intuition:
-          "발화행위가 성립하려면 권한·절차·진지함·이해 같은 조건이 필요합니다.",
+          "발화행위가 성립하려면 권한·절차·진지함·이해 같은 조건이 필요하다.",
         workedExample:
-          "승인 권한이 없는 사람의 계약 승인은 성립하지 않을 수 있습니다.",
+          "승인 권한이 없는 사람의 계약 승인은 성립하지 않을 수 있다.",
         boundary:
-          "문장이 문법적으로 맞거나 사실이라는 조건만을 뜻하지 않습니다.",
+          "문장이 문법적으로 맞거나 사실이라는 조건만을 뜻하지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "1단계 · 쓰임과 문맥",
-        relation: "같은 문장이 놓인 실제 활동과 앞뒤 대화를 확인합니다.",
+        relation: "같은 문장이 놓인 실제 활동과 앞뒤 대화를 확인한다.",
         concepts: ["language-use-and-context"],
       },
       {
         label: "2단계 · 발화행위",
-        relation: "그 말로 약속·예측·명령 중 무엇을 했는지 구분합니다.",
+        relation: "그 말로 약속·예측·명령 중 무엇을 했는지 구분한다.",
         concepts: ["speech-act"],
       },
       {
         label: "3단계 · 적정 조건",
-        relation: "권한과 절차가 행위를 성립시키거나 빗나가게 하는지 봅니다.",
+        relation: "권한과 절차가 행위를 성립시키거나 빗나가게 하는지 본다.",
         concepts: ["felicity-conditions"],
       },
     ],
@@ -261259,7 +261259,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "같은 ‘내일 할게’가 상황 A와 B에서 약속 1건과 0건이 되는 이유를 설명하세요.",
+          "같은 ‘내일 할게’가 상황 A와 B에서 약속 1건과 0건이 되는 이유는 무엇인가?",
         answerChecklist: [
           "같은 문장 내용",
           "요청에 대한 담당자의 답",
@@ -261270,14 +261270,14 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "쓰임과 문맥의 뜻과 사례를 설명하세요.",
+        question: "쓰임과 문맥이란 무엇이며, 어떤 사례로 보일 수 있는가?",
         answerChecklist: ["실제 활동", "앞뒤 발화", "흔한 사용의 한계"],
         requiredConcepts: ["language-use-and-context"],
         sectionId: "names",
       },
       {
         level: "basic",
-        question: "발화행위의 뜻과 문장 내용의 차이를 설명하세요.",
+        question: "발화행위란 무엇이며, 문장 내용과는 어떻게 다른가?",
         answerChecklist: [
           "말로 한 일",
           "약속 또는 질문",
@@ -261288,7 +261288,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "적정 조건의 뜻과 권한 없는 승인 사례를 설명하세요.",
+        question: "적정 조건이란 무엇이며, 권한 없는 승인 사례에서는 어떻게 되는가?",
         answerChecklist: ["권한", "절차", "성립 실패"],
         requiredConcepts: ["felicity-conditions"],
         sectionId: "names",
@@ -261296,14 +261296,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Austin에게 일상언어가 철학의 정밀한 첫 자료인 이유를 설명하세요.",
+          "Austin에게 일상언어가 철학의 정밀한 첫 자료인 이유는 무엇인가?",
         answerChecklist: ["상황의 세부", "참·거짓 외 평가", "최종 판결 아님"],
         requiredConcepts: ["language-use-and-context"],
         sectionId: "source",
       },
       {
         level: "basic",
-        question: "발화행위 개관에서 내용과 힘을 어떻게 구분하는지 설명하세요.",
+        question: "발화행위 개관은 내용과 힘을 어떻게 구분하는가?",
         answerChecklist: ["문장 내용", "약속·질문·명령", "문맥 조건"],
         requiredConcepts: ["speech-act"],
         sectionId: "comparison",
@@ -261311,14 +261311,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "‘문을 닫는다’는 같은 내용을 진술·질문·명령으로 바꿔 조건을 적으세요.",
+          "‘문을 닫는다’는 같은 내용을 진술·질문·명령으로 바꾸면 각각 어떤 조건이 필요한가?",
         answerChecklist: ["같은 내용", "세 가지 힘", "화자와 상대", "상황"],
         requiredConcepts: ["language-use-and-context", "speech-act"],
         sectionId: "mechanism",
       },
       {
         level: "advanced",
-        question: "행위가 성립했지만 적절하지 않은 약속의 반례를 만드세요.",
+        question: "행위는 성립했지만 적절하지 않은 약속의 반례로는 무엇이 있을까?",
         answerChecklist: [
           "약속 성립",
           "진지함 부족",
@@ -261331,7 +261331,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "의도만으로 발화행위의 힘을 모두 정할 수 없는 이유를 설명하세요.",
+          "의도만으로 발화행위의 힘을 모두 정할 수 없는 이유는 무엇인가?",
         answerChecklist: ["관습", "상대의 이해", "제도적 권한", "대화 흐름"],
         requiredConcepts: ["language-use-and-context", "felicity-conditions"],
         sectionId: "comparison",
@@ -261339,7 +261339,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "사회적 권력이 적정 조건의 받아들임을 막는 사례와 보완책을 제시하세요.",
+          "사회적 권력이 적정 조건의 받아들임을 막는 사례와 그 보완책은 무엇일까?",
         answerChecklist: [
           "같은 발화",
           "믿어 주지 않음",
@@ -261355,24 +261355,24 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Stanford Encyclopedia of Philosophy · J. L. Austin",
         href: "https://plato.stanford.edu/entries/austin-jl/",
         problem:
-          "일상 표현의 미세한 차이를 철학 조사에 어떻게 쓰는지 설명합니다.",
+          "일상 표현의 미세한 차이를 철학 조사에 어떻게 쓰는지 설명한다.",
         contribution:
-          "참·거짓뿐 아니라 부적절·무례·무의미·행위 실패를 상황 특징과 함께 나눕니다.",
+          "참·거짓뿐 아니라 부적절·무례·무의미·행위 실패를 상황 특징과 함께 나눈다.",
         assumptions:
-          "영어의 일상 쓰임이 모든 언어와 시대의 최종 기준은 아닙니다.",
-        evidenceScope: "Austin의 일상언어 방법과 지각·지식·행위 연구입니다.",
-        notClaim: "평범한 표현은 언제나 옳고 고칠 수 없다는 뜻이 아닙니다.",
+          "영어의 일상 쓰임이 모든 언어와 시대의 최종 기준은 아니다.",
+        evidenceScope: "Austin의 일상언어 방법과 지각·지식·행위 연구다.",
+        notClaim: "평범한 표현은 언제나 옳고 고칠 수 없다는 뜻이 아니다.",
         sectionId: "source",
       },
       {
         title: "Stanford Encyclopedia of Philosophy · Speech Acts",
         href: "https://plato.stanford.edu/entries/speech-acts/",
-        problem: "문장 내용과 말로 수행한 행위의 관계를 설명합니다.",
-        contribution: "내용과 힘, 수행문, 적정 조건과 대화 규범을 정리합니다.",
-        assumptions: "발화행위 분류와 성립 조건에는 이론별 이견이 있습니다.",
+        problem: "문장 내용과 말로 수행한 행위의 관계를 설명한다.",
+        contribution: "내용과 힘, 수행문, 적정 조건과 대화 규범을 정리한다.",
+        assumptions: "발화행위 분류와 성립 조건에는 이론별 이견이 있다.",
         evidenceScope:
-          "20세기 이후 발화행위 이론과 현대 응용의 학술 개관입니다.",
-        notClaim: "문장 형태만으로 말의 힘이 언제나 결정된다는 뜻이 아닙니다.",
+          "20세기 이후 발화행위 이론과 현대 응용의 학술 개관이다.",
+        notClaim: "문장 형태만으로 말의 힘이 언제나 결정된다는 뜻이 아니다.",
         sectionId: "comparison",
       },
     ],

@@ -4,7 +4,7 @@ import { philosophicalTraditionsArticles } from "./articles";
 const philosophicalTraditions: Category = {
   slug: "philosophical-traditions",
   name: "사상 전통",
-  description: "하나의 서양 철학 연표로 줄이지 않고, 중국·인도·불교·이슬람·아프리카의 서로 다른 질문과 원문을 주제별로 읽습니다.",
+  description: "하나의 서양 철학 연표로 줄이지 않고, 중국·인도·불교·이슬람·아프리카의 서로 다른 질문과 원문을 주제별로 읽는다.",
   subcategories: [
     { slug: "traditions-confucian", name: "유가의 역할과 예", description: "덕·역할·예가 욕망과 공동 결정을 조정하는 방식", icon: "禮" },
     { slug: "traditions-daoist", name: "도가의 이름과 무위", description: "이름이 만든 구분과 억지 개입의 한계", icon: "道" },

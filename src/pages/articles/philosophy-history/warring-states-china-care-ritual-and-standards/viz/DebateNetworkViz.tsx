@@ -9,32 +9,32 @@ type EdgeKey = "mohistCritique" | "ruRebuttal" | "hanBundle" | "hanRu" | "hanDao
 
 const SCENES = [
   {
-    label: "묵가가 유가를 비판합니다",
+    label: "묵가의 유가 비판",
     summary: "묵가 → 유가",
     edges: ["mohistCritique"] as readonly EdgeKey[],
     boxes: false,
-    note: "묵가는 유가의 두꺼운 장례와 음악을 비용 낭비라고 비판했습니다. 화살표는 비판이 향한 방향입니다.",
+    note: "묵가는 유가의 두꺼운 장례와 음악을 비용 낭비라고 비판했다. 화살표는 비판이 향한 방향이다.",
   },
   {
-    label: "맹자와 순자가 반박합니다",
+    label: "맹자와 순자의 반박",
     summary: "유가 → 묵가",
     edges: ["mohistCritique", "ruRebuttal"] as readonly EdgeKey[],
     boxes: false,
-    note: "맹자와 순자는 묵가를 반박했고, 묵가 말고도 다른 경쟁 사상을 반박했습니다. 비판은 한 방향으로만 흐르지 않았습니다.",
+    note: "맹자와 순자는 묵가를 반박했고, 묵가 말고도 다른 경쟁 사상을 반박했다. 비판은 한 방향으로만 흐르지 않았다.",
   },
   {
-    label: "한비자는 묶고 빌립니다",
+    label: "묶고 빌리는 한비자",
     summary: "행정 사상 + 유가·도가의 언어",
     edges: ["mohistCritique", "ruRebuttal", "hanBundle", "hanRu", "hanDao"] as readonly EdgeKey[],
     boxes: false,
-    note: "한비자는 앞선 행정 사상을 묶었지만, 유가와 도가의 언어도 새 방식으로 사용했습니다. 한 사람의 글 안으로 여러 갈래가 들어옵니다.",
+    note: "한비자는 앞선 행정 사상을 묶었지만, 유가와 도가의 언어도 새 방식으로 사용했다. 한 사람의 글 안으로 여러 갈래가 들어온다.",
   },
   {
-    label: "후대의 네 상자만 남기면",
-    summary: "교차선이 사라집니다",
+    label: "후대의 네 상자만 남기면?",
+    summary: "교차선이 사라진다",
     edges: [] as readonly EdgeKey[],
     boxes: true,
-    note: "‘유가·도가·묵가·법가’는 복잡한 저자·편집층·논쟁을 후대에 정리한 이름입니다. 모두가 네 학교 중 하나의 회원이었다고 상상하면 앞 장면의 선, 곧 문헌의 교차와 변화가 사라집니다.",
+    note: "‘유가·도가·묵가·법가’는 복잡한 저자·편집층·논쟁을 후대에 정리한 이름이다. 모두가 네 학교 중 하나의 회원이었다고 상상하는 순간 앞 장면의 선, 곧 문헌의 교차와 변화가 사라진다.",
   },
 ] as const;
 
@@ -152,8 +152,8 @@ export default function DebateNetworkViz() {
   return (
     <SceneShell
       eyebrow="논쟁망"
-      title="학파 상자 사이에 비판과 차용의 선이 있습니다"
-      description="상자는 후대에 붙은 학파 이름, 화살표는 본문이 말하는 비판·반박·차용의 방향입니다. 파란 선이 이번 장면에서 새로 생긴 선입니다."
+      title="학파 상자 사이를 잇는 비판과 차용의 선"
+      description="상자는 후대에 붙은 학파 이름, 화살표는 본문이 말하는 비판·반박·차용의 방향이다. 파란 선이 이번 장면에서 새로 생긴 선이다."
       ariaLabel="묵가의 유가 비판, 맹자와 순자의 반박, 한비자의 묶음과 차용을 선으로 잇고, 후대의 네 상자만 남기면 선이 사라지는 네 장면"
       scenes={SCENES}
       render={(active) => <Diagram index={active} />}
