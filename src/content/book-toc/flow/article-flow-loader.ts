@@ -1,6 +1,9 @@
 import type { ShortExplainerSpec } from "../../../components/viz/short-explainer-types.ts";
 import type { ArticleFlowEntry } from "./ai-articles.ts";
 import { ARTICLE_FLOWS } from "./article-flows.ts";
+import { findBookNeighbors } from "../resolve.ts";
+import { getBookFlow } from "./index.ts";
+import { withChapterOrigin } from "./article-origin.ts";
 
 /**
  * 글 머리 큰 그림 spec의 글별 동적 import.
@@ -27,5 +30,9 @@ export async function loadArticleSpec(category: string, slug: string, entry: Art
   const module = await loader();
   const spec = Object.values(module).find(isSpec);
   if (!spec) throw new Error(`${slug}: spec을 내보내지 않았다`);
-  return spec;
+  const route = category + "/" + slug;
+  const place = findBookNeighbors(route);
+  if (!place) return spec;
+  const chapter = getBookFlow(place.book.category, "chapter", place.chapter.id);
+  return chapter ? withChapterOrigin(spec, chapter, place.book.category, route) : spec;
 }

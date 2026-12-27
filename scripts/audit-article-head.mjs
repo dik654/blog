@@ -99,6 +99,7 @@ let sceneCount = 0;
 try {
   const { ARTICLE_FLOWS, loadArticleSpec } = await server.ssrLoadModule(ledgerModule);
   const { BOOK_FLOWS } = await server.ssrLoadModule("/src/content/book-toc/flow/index.ts");
+  const { chapterOrigin } = await server.ssrLoadModule("/src/content/book-toc/flow/article-origin.ts");
   const { BOOK_BRANCHES: branches } = await server.ssrLoadModule("/src/content/book-toc/flow/branches.ts");
   const { findBookNeighbors } = await server.ssrLoadModule("/src/content/book-toc/resolve.ts");
   const bookSpecIds = new Set(Object.values(BOOK_FLOWS).flatMap((entries) => Object.values(entries).map((e) => e.spec.id)));
@@ -160,6 +161,13 @@ try {
         // 곁가지 글은 장면 대신 곁가지 원장(flow/ai-branches.ts)에 위치를 둔다.
         const branch = scene ? undefined : branches[route(category, slug)];
         const position = scene?.position ?? branch?.position;
+        const expected = chapterOrigin(chapterEntry, found.book.category, where);
+        const zoom = spec.scenes[0]?.diagram.zoom;
+        const actual = zoom?.origin;
+        if (!expected) fail(where + ": 장 그림에서 확대할 칸을 하나로 정할 수 없다");
+        else if (!actual || actual.x !== expected.x || actual.y !== expected.y ||
+                 ["x","y","w","h"].some((key) => zoom.sourceView?.[key] !== expected.sourceView[key]))
+          fail(where + ": 첫 장면이 장 그림의 해당 칸 중심에서 시작하지 않는다");
         if (!scene && !branch) fail(`${where}: 장 흐름 그림 "${chapterEntry.id}"에 이 글 장면도 곁가지 위치도 없다`);
         else if (branch && !found.chapter.main.some((s) => s.route === branch.parent)) {
           fail(`${where}: 곁가지 원장의 parent "${branch.parent}"가 이 장의 본문 글이 아니다`);

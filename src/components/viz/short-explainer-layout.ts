@@ -6,6 +6,7 @@ import {
   SHORT_VIEW_WIDTH,
   type ShortDiagram,
   type ShortNode,
+  type ShortZoom,
   type ShortPulseKind,
   type ShortTone,
 } from "./short-explainer-types.ts";
@@ -35,6 +36,17 @@ const PAD = 2;
 export const SHORT_ARROW = 6;
 /** 선과 라벨 글자 상자 사이 틈. 정지 상태 점(반지름 3.4)과도 겹치지 않는 값입니다. */
 const LABEL_GAP_EXTRA = 4;
+
+/** 위 그림의 한 점을 확대된 장면의 좌표계로 옮긴다. 두 무대의 화면 비율은 같다. */
+export function zoomOrigin(view: Box, zoom?: ShortZoom) {
+  if (!zoom?.origin) return { x: view.x + view.w / 2, y: view.y + view.h / 2 };
+  const { sourceView: source, origin } = zoom;
+  if (!source || source.w <= 0 || source.h <= 0) return origin;
+  return {
+    x: view.x + ((origin.x - source.x) / source.w) * view.w,
+    y: view.y + ((origin.y - source.y) / source.h) * view.h,
+  };
+}
 
 export interface Box {
   x: number;

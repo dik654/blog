@@ -653,7 +653,7 @@ const entries: readonly BookFlowEntry[] = [
     scenes: [
       { target: null },
       { target: "gpu/datacenter-site-readiness", position: { input: "들일 서버와 랙 후보", label: "현장 준비", output: "바닥·전력·냉각의 한계" } },
-      { target: "gpu/hw-power-cooling", position: { input: "건물의 전력·냉각 조건", label: "전력과 열 계산", output: "고장 때도 버틸 랙 부하" } },
+      { target: "gpu/hw-power-cooling", originNode: "power", position: { input: "건물의 전력·냉각 조건", label: "전력과 열 계산", output: "고장 때도 버틸 랙 부하" } },
     ],
   },
   {
@@ -662,8 +662,8 @@ const entries: readonly BookFlowEntry[] = [
     spec: REQUIREMENTS_TO_BOM_FLOW_SHORT,
     scenes: [
       { target: null },
-      { target: "gpu/ai-infrastructure-b300-128-blueprint", position: { input: "GPU 128개 주문", label: "요구에서 BOM", output: "16대 구성과 BOM 초안" } },
-      { target: "gpu/ai-cluster-software-compatibility", position: { input: "16대 구성과 BOM 초안", label: "호환성 원장", output: "같은 조합의 노드 16대" } },
+      { target: "gpu/ai-infrastructure-b300-128-blueprint", originNode: "bom", position: { input: "GPU 128개 주문", label: "요구에서 BOM", output: "16대 구성과 BOM 초안" } },
+      { target: "gpu/ai-cluster-software-compatibility", originNode: "ver", position: { input: "16대 구성과 BOM 초안", label: "호환성 원장", output: "같은 조합의 노드 16대" } },
     ],
   },
   {
@@ -727,7 +727,7 @@ const entries: readonly BookFlowEntry[] = [
     spec: NODE_FAILURES_FLOW_SHORT,
     scenes: [
       { target: null },
-      { target: "gpu/gpu-node-failure-triage-and-ettr", position: { input: "GPU 한 장이 죽은 학습", label: "분류하고 격리하기", output: "다시 돈 작업과 ETTR" } },
+      { target: "gpu/gpu-node-failure-triage-and-ettr", originNode: "fix", position: { input: "GPU 한 장이 죽은 학습", label: "분류하고 격리하기", output: "다시 돈 작업과 ETTR" } },
       { target: null },
     ],
   },
@@ -749,11 +749,11 @@ const entries: readonly BookFlowEntry[] = [
     spec: DATACENTER_OPERATIONS_FLOW_SHORT,
     scenes: [
       { target: null },
-      { target: "gpu/dc-power-intake-path", position: { input: "장비가 들어온 랙", label: "함께 죽는 자리 찾기", output: "끊김에 버티는 전원" } },
-      { target: "gpu/dc-power-usage-billing", position: { input: "끊김에 버티는 전원", label: "쓴 양과 최대치 셈", output: "열로 바뀌는 전력" } },
-      { target: "gpu/dc-cooling-operations", position: { input: "열로 바뀌는 전력", label: "열 빼고 여유 시간 셈", output: "식혀 둔 랙" } },
-      { target: "gpu/dc-rack-floor-practice", position: { input: "식혀 둔 랙", label: "꽂고 닦고 태우기", output: "일하는 서버와 표식" } },
-      { target: "gpu/dc-incident-response", position: { input: "일하는 서버와 표식", label: "대응 순서 지키기", output: "복구와 되짚은 기록" } },
+      { target: "gpu/dc-power-intake-path", originNode: "power", position: { input: "장비가 들어온 랙", label: "함께 죽는 자리 찾기", output: "끊김에 버티는 전원" } },
+      { target: "gpu/dc-power-usage-billing", originNode: "bill", position: { input: "끊김에 버티는 전원", label: "쓴 양과 최대치 셈", output: "열로 바뀌는 전력" } },
+      { target: "gpu/dc-cooling-operations", originNode: "cool", position: { input: "열로 바뀌는 전력", label: "열 빼고 여유 시간 셈", output: "식혀 둔 랙" } },
+      { target: "gpu/dc-rack-floor-practice", originNode: "rack", position: { input: "식혀 둔 랙", label: "꽂고 닦고 태우기", output: "일하는 서버와 표식" } },
+      { target: "gpu/dc-incident-response", originNode: "incident", position: { input: "일하는 서버와 표식", label: "대응 순서 지키기", output: "복구와 되짚은 기록" } },
     ],
   },
   {

@@ -4,7 +4,7 @@ import { AnimatedSceneControls, StaticSceneList } from "@/components/viz/Animate
 import { StableSceneStack } from "@/components/viz/StableSceneStack";
 import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
 import { ARTICLE_HEAD_SCENE_MAX, checkShortExplainer, shortSceneRef } from "./short-explainer-check.ts";
-import { SHORT_ARROW, layoutShortDiagram, type LaidText } from "./short-explainer-layout.ts";
+import { SHORT_ARROW, layoutShortDiagram, zoomOrigin, type LaidText } from "./short-explainer-layout.ts";
 import {
   SHORT_VIEW_HEIGHT,
   SHORT_VIEW_WIDTH,
@@ -166,8 +166,7 @@ function Diagram({
   const layout = layoutShortDiagram(diagram);
   const { view } = layout;
   const zoom = diagram.zoom;
-  const originX = zoom?.origin?.x ?? view.x + view.w / 2;
-  const originY = zoom?.origin?.y ?? view.y + view.h / 2;
+  const { x: originX, y: originY } = zoomOrigin(view, zoom);
 
   const body: ReactNode = (
     <>
@@ -234,6 +233,7 @@ function Diagram({
       role="img"
       aria-label={title}
       data-fit={layout.fit.toFixed(3)}
+      data-zoom-from={zoomEnter && zoom?.sourceView ? [originX, originY].join(" ") : undefined}
       className="mx-auto block h-auto w-full max-w-[360px]"
       style={{ aspectRatio: `${SHORT_VIEW_WIDTH} / ${SHORT_VIEW_HEIGHT}` }}
     >

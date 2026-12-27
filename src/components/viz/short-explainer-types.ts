@@ -94,6 +94,8 @@ export interface ShortMark {
 export interface ShortZoom {
   path: readonly string[];
   origin?: { x: number; y: number };
+  /** 출발 그림의 viewBox. 두 그림의 자동 맞춤 비율이 다를 때 같은 상대 위치에서 펼친다. */
+  sourceView?: { x: number; y: number; w: number; h: number };
 }
 
 export interface ShortDiagram {
