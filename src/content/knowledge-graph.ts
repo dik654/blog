@@ -40584,7 +40584,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "AWS CLF-C02 role map",
     definition:
-      "AWS 서비스를 실행·저장·망·보안·관측·비용처럼 문제에서 맡는 역할과 시점으로 묶는 학습 지도입니다.",
+      "AWS 서비스를 실행·저장·망·보안·관측·비용처럼 문제에서 맡는 역할과 시점으로 묶는 학습 지도다.",
     canonicalHref: "/cs/cloud/aws-clf-c02-fast-study#names",
   },
   "aws-clf-domain-time-strategy": {
@@ -40593,7 +40593,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "AWS CLF-C02 domain and time strategy",
     definition:
-      "공식 영역 비중과 65문항의 제한 시간에 맞춰 1차 확정·표시·재검토와 오답 규칙을 운영하는 방법입니다.",
+      "공식 영역 비중과 65문항의 제한 시간에 맞춰 1차 확정·표시·재검토와 오답 규칙을 운영하는 방법이다.",
     canonicalHref: "/cs/cloud/aws-clf-c02-fast-study#names",
   },
   "constraint-first-cloud-architecture": {
@@ -40602,7 +40602,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Constraint-first cloud architecture",
     definition:
-      "문제의 수치·최상급·운영 조건을 먼저 고정하고 모든 필수 제약을 만족하는 서비스 조합만 남기는 설계 방법입니다.",
+      "문제의 수치·최상급·운영 조건을 먼저 고정하고 모든 필수 제약을 만족하는 서비스 조합만 남기는 설계 방법이다.",
     canonicalHref: "/cs/cloud/aws-saa-c03-fast-study#names",
   },
   "aws-managed-decoupled-architecture": {
@@ -40611,7 +40611,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "AWS managed decoupled architecture",
     definition:
-      "정적·동적·데이터·비동기 작업을 관리형 저장·실행·DB·큐 경계로 나눠 장애와 부하 전파를 줄이는 구조입니다.",
+      "정적·동적·데이터·비동기 작업을 관리형 저장·실행·DB·큐 경계로 나눠 장애와 부하 전파를 줄이는 구조다.",
     canonicalHref: "/cs/cloud/aws-saa-c03-fast-study#names",
   },
   "aws-developer-cloudops-role-boundary": {
@@ -40620,7 +40620,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "AWS developer–CloudOps role boundary",
     definition:
-      "같은 변경 경로에서 코드·SDK·이벤트 구현과 환경·관측·복구 운영 중 어느 판단에 더 무게를 두는지 나눈 경계입니다.",
+      "같은 변경 경로에서 코드·SDK·이벤트 구현과 환경·관측·복구 운영 중 어느 판단에 더 무게를 두는지 나눈 경계다.",
     canonicalHref: "/cs/cloud/aws-developer-cloudops-paths#names",
   },
   "safe-delivery-feedback-loop": {
@@ -40629,7 +40629,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Safe delivery feedback loop",
     definition:
-      "버전 산출물을 일부 트래픽에 먼저 배포하고 사용자 지표로 중단·승격·되돌리며 학습을 다음 변경에 반영하는 과정입니다.",
+      "버전 산출물을 일부 트래픽에 먼저 배포하고 사용자 지표로 중단·승격·되돌리며 학습을 다음 변경에 반영하는 과정이다.",
     canonicalHref: "/cs/cloud/aws-developer-cloudops-paths#names",
   },
   "azure-resource-governance-map": {
@@ -40638,7 +40638,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Azure resource governance map",
     definition:
-      "Entra 테넌트와 관리 그룹·구독·리소스 그룹·자원 계층에 RBAC·Policy·태그·잠금을 다른 목적으로 적용하는 지도입니다.",
+      "Entra 테넌트와 관리 그룹·구독·리소스 그룹·자원 계층에 RBAC·Policy·태그·잠금을 서로 다른 목적으로 적용하는 지도다.",
     canonicalHref: "/cs/cloud/azure-az900-fast-study#names",
   },
   "azure-management-tool-roles": {
@@ -40647,7 +40647,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Azure management tool roles",
     definition:
-      "Advisor·Policy·Resource Lock·Service Health·Monitor처럼 비슷해 보이는 관리 도구를 권고·강제·보호·공급자 상태·워크로드 관측으로 나눈 역할입니다.",
+      "Advisor·Policy·Resource Lock·Service Health·Monitor처럼 비슷해 보이는 관리 도구를 권고·강제·보호·공급자 상태·워크로드 관측으로 나눈 역할이다.",
     canonicalHref: "/cs/cloud/azure-az900-fast-study#names",
   },
   "azure-effective-state-debugging": {
@@ -40656,7 +40656,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Azure effective-state debugging",
     definition:
-      "여러 역할·NSG·시스템 및 사용자 경로가 합쳐진 실제 적용 결과를 조회해 첫 실패 관문을 찾는 진단 방법입니다.",
+      "여러 역할·NSG·시스템 및 사용자 경로가 합쳐진 실제 적용 결과를 조회해 첫 실패 관문을 찾는 진단 방법이다.",
     canonicalHref: "/cs/cloud/azure-az104-fast-study#names",
   },
   "azure-administration-lifecycle": {
@@ -40665,7 +40665,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Azure administration lifecycle",
     definition:
-      "신원·거버넌스에서 저장·컴퓨팅·망을 만들고 관측·백업·복구로 결과를 검증하는 관리자 작업 순서입니다.",
+      "신원·거버넌스에서 시작해 저장·컴퓨팅·망을 만들고 관측·백업·복구로 결과를 검증하는 관리자 작업 순서다.",
     canonicalHref: "/cs/cloud/azure-az104-fast-study#names",
   },
   "azure-architect-devops-role-boundary": {
@@ -40674,7 +40674,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Azure architect–DevOps role boundary",
     definition:
-      "무엇을 만들지 구조와 교환을 추천하는 설계 책임과 변경이 안전하게 흐를 전달 체계를 만드는 책임을 나눈 경계입니다.",
+      "무엇을 만들지 구조와 교환을 추천하는 설계 책임과, 변경이 안전하게 흐를 전달 체계를 만드는 책임을 나눈 경계다.",
     canonicalHref: "/cs/cloud/azure-architect-devops-paths#names",
   },
   "retired-cloud-credential-scope": {
@@ -40683,7 +40683,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Retired cloud credential scope",
     definition:
-      "폐지된 시험의 기술 학습 가치는 남기되 예약 가능성·자격 취득 조건·이력서 상태를 현행 경로와 분리하는 원칙입니다.",
+      "폐지된 시험의 기술 학습 가치는 남기되 예약 가능성·자격 취득 조건·이력서 상태는 현행 경로와 분리한다는 원칙이다.",
     canonicalHref: "/cs/cloud/azure-architect-devops-paths#names",
   },
   "azure-ai200-backend-request-path": {
@@ -40691,7 +40691,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     kind: "concept",
     domain: "computer-science",
     label: "Azure AI-200 backend request path",
-    definition: "컨테이너가 받은 AI 요청을 캐시·벡터 저장소·메시지 큐로 나눕니다. 신원과 설정을 지키며 결과를 돌려주는 실행 경로입니다.",
+    definition: "컨테이너가 받은 AI 요청을 캐시·벡터 저장소·메시지 큐로 나누고, 신원과 설정을 지키며 결과를 돌려주는 실행 경로다.",
     canonicalHref: "/cs/cloud/azure-ai200-fast-study#names",
   },
   "azure-ai200-operability-loop": {
@@ -40699,7 +40699,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     kind: "concept",
     domain: "computer-science",
     label: "Azure AI-200 operability loop",
-    definition: "한 trace ID로 실행·데이터·메시지 구간의 첫 실패를 찾습니다. 최소 수정 뒤 같은 요청으로 지연·오류·비용을 다시 확인하는 과정입니다.",
+    definition: "한 trace ID로 실행·데이터·메시지 구간의 첫 실패를 찾아 최소로 고친 뒤, 같은 요청으로 지연·오류·비용을 다시 확인하는 과정이다.",
     canonicalHref: "/cs/cloud/azure-ai200-fast-study#names",
   },
   "nca-aiio-objective-evidence-map": {
@@ -43236,7 +43236,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "흔들리는 테스트 실패의 곱셈",
     aliases: ["Flaky test failure compounding"],
     definition:
-      "코드와 무관하게 가끔 실패하는 테스트가 여럿이면 PR이 적어도 한 번 실패할 확률이 1 − (1 − p)^n으로 커진다는 관점입니다. 0.1%짜리 1,000개면 약 63%이고, 재시도는 같은 비율로 진짜 버그 신호도 지웁니다.",
+      "코드와 무관하게 가끔 실패하는 테스트가 여럿이면 PR이 적어도 한 번 실패할 확률이 1 − (1 − p)^n으로 커진다는 관점이다. 0.1%짜리 1,000개면 약 63%이고, 재시도는 같은 비율로 진짜 버그 신호도 지운다.",
     canonicalHref: "/cs/cloud/devops-cicd-pipeline-operations#small-case",
   },
   "cicd-immutable-cache-key": {
@@ -43246,7 +43246,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "CI 캐시 불변성과 lock 파일 해시 키",
     aliases: ["Immutable CI cache keyed by lockfile hash"],
     definition:
-      "CI 캐시는 같은 키로 다시 저장해도 바뀌지 않으므로, 의존성이 바뀔 때 키도 바뀌도록 lock 파일 해시를 키에 넣고 접두사 대체 키로 가장 최근 캐시를 되살리는 설계입니다. 커밋 해시까지 넣으면 적중률이 0이 됩니다.",
+      "CI 캐시는 같은 키로 다시 저장해도 바뀌지 않으므로, 의존성이 바뀔 때 키도 바뀌도록 lock 파일 해시를 키에 넣고 접두사 대체 키로 가장 최근 캐시를 되살리는 설계다. 커밋 해시까지 넣으면 적중률이 0이 된다.",
     canonicalHref: "/cs/cloud/devops-cicd-pipeline-operations#why-two",
   },
   "cicd-runtime-aware-sharding": {
@@ -43256,7 +43256,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "실행 시간 기반 테스트 샤딩",
     aliases: ["Runtime-aware test sharding"],
     definition:
-      "테스트를 여러 기계에 나눌 때 개수가 아니라 지난 실행 시간으로, 긴 것부터 가장 덜 찬 샤드에 넣어 가장 늦게 끝나는 샤드의 시간을 줄이는 방법입니다. 기록 없는 테스트는 최악값을 가정하고 계획에는 평균을 씁니다.",
+      "테스트를 여러 기계에 나눌 때 개수가 아니라 지난 실행 시간으로, 긴 것부터 가장 덜 찬 샤드에 넣어 가장 늦게 끝나는 샤드의 시간을 줄이는 방법이다. 기록 없는 테스트는 최악값을 가정하고 계획에는 평균을 쓴다.",
     canonicalHref: "/cs/cloud/devops-cicd-pipeline-operations#why-two",
   },
   "cicd-cache-restore-break-even": {
@@ -43266,7 +43266,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "캐시 복원 손익 실측",
     aliases: ["CI cache restore break-even"],
     definition:
-      "캐시 한 번의 기대 이득을 적중률 × (새로 받는 시간 − 실측 복원 시간) − 저장 시간 ÷ 쓰임 수로 셉니다. 복원 시간은 크기보다 파일 개수와 압축 해제 성능에 좌우되므로 적중·미스 실행 로그에서 실측값을 넣습니다.",
+      "캐시 한 번의 기대 이득을 적중률 × (새로 받는 시간 − 실측 복원 시간) − 저장 시간 ÷ 쓰임 수로 센다. 복원 시간은 크기보다 파일 개수와 압축 해제 성능에 좌우되므로 적중·미스 실행 로그에서 실측값을 넣는다.",
     canonicalHref: "/cs/cloud/devops-cicd-pipeline-operations#trace",
   },
   "cicd-action-commit-pinning": {
@@ -43276,7 +43276,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "CI 액션 커밋 고정과 전이 의존성",
     aliases: ["CI action commit pinning"],
     definition:
-      "워크플로가 부르는 남의 단계를 옮길 수 있는 태그가 아니라 전체 커밋 해시나 lockfile로 고정하고, 그 단계가 안에서 부르는 단계까지 고정 범위에 넣는 공급망 운영 방법입니다. 갱신 PR은 사람이 읽고 승인합니다.",
+      "워크플로가 부르는 남의 단계를 옮길 수 있는 태그가 아니라 전체 커밋 해시나 lockfile로 고정하고, 그 단계가 안에서 부르는 단계까지 고정 범위에 넣는 공급망 운영 방법이다. 갱신 PR은 사람이 읽고 승인한다.",
     canonicalHref: "/cs/cloud/devops-cicd-pipeline-operations#trace",
   },
   "cicd-secret-exposure-paths": {
@@ -43286,7 +43286,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "CI 비밀값 노출 경로",
     aliases: ["CI secret exposure paths"],
     definition:
-      "CI 비밀값이 정확한 문자열만 가리는 마스킹을 인코딩으로 우회해 로그에 찍히거나, 디스크에 남은 저장소 토큰과 프로세스 메모리에서 같은 작업의 다른 코드에 읽히는 경로를 묶은 관점입니다. 로그 보관 기간이 곧 노출 기간입니다.",
+      "CI 비밀값이 정확한 문자열만 가리는 마스킹을 인코딩으로 우회해 로그에 찍히거나, 디스크에 남은 저장소 토큰과 프로세스 메모리에서 같은 작업의 다른 코드에 읽히는 경로를 묶은 관점이다. 로그 보관 기간이 곧 노출 기간이다.",
     canonicalHref: "/cs/cloud/devops-cicd-pipeline-operations#source",
   },
   "cicd-oidc-short-lived-credential": {
@@ -43296,7 +43296,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "CI OIDC 단기 자격 증명",
     aliases: ["CI OIDC short-lived credentials"],
     definition:
-      "CI에 장기 클라우드 키를 저장하지 않고, 작업마다 발급되는 신원 토큰을 클라우드가 sub 조건으로 좁혀 믿게 해 그 작업에서만 유효한 자격 증명을 받는 방법입니다. 2026-07-15 이후 새 저장소는 ID가 든 sub 형식을 씁니다.",
+      "CI에 장기 클라우드 키를 저장하지 않고, 작업마다 발급되는 신원 토큰을 클라우드가 sub 조건으로 좁혀 믿게 해 그 작업에서만 유효한 자격 증명을 받는 방법이다. 2026-07-15 이후 새 저장소는 ID가 든 sub 형식을 쓴다.",
     canonicalHref: "/cs/cloud/devops-cicd-pipeline-operations#operations",
   },
   "deploy-canary-dilution-split": {
@@ -43306,7 +43306,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "카나리 지표 희석과 새 버전 몫 분리",
     aliases: ["Canary signal dilution split"],
     definition:
-      "작은 비율의 새 버전에서 난 오류가 서비스 전체 지표에서는 그 비율만큼 묽어져 보이지 않으므로, 새 버전 몫과 대조군을 분모를 나눠 따로 보고 최소 요청 수가 모인 뒤에 판정해야 한다는 구분입니다.",
+      "작은 비율의 새 버전에서 난 오류는 서비스 전체 지표에서 그 비율만큼 묽어져 보이지 않으므로, 새 버전 몫과 대조군을 분모를 나눠 따로 보고 최소 요청 수가 모인 뒤에 판정해야 한다는 구분이다.",
     canonicalHref: "/cs/cloud/deploy-change-management#small-case",
   },
   "deploy-config-fast-path": {
@@ -43316,7 +43316,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "설정·콘텐츠 빠른 배포 경로",
     aliases: ["Config fast-path deployment risk"],
     definition:
-      "설정 파일, 위협 대응 콘텐츠, 정책 데이터, 운영 명령처럼 빨라야 할 정당한 이유로 일부에게 먼저 보내는 단계를 건너뛰는 변경 경로입니다. 공개 대형 사고 다수가 이 경로에서 났습니다.",
+      "설정 파일, 위협 대응 콘텐츠, 정책 데이터, 운영 명령처럼 빨라야 할 정당한 이유로 일부에게 먼저 보내는 단계를 건너뛰는 변경 경로다. 공개 대형 사고 다수가 이 경로에서 났다.",
     canonicalHref: "/cs/cloud/deploy-change-management#why-two",
   },
   "deploy-expand-contract-migration": {
@@ -43326,7 +43326,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "확장·이전·축소 스키마 변경",
     aliases: ["Expand-migrate-contract schema change"],
     definition:
-      "데이터베이스는 한 벌이라 비율로 나눌 수 없으므로, 호환되지 않는 표 구조 변경을 더하기, 옮기기, 지우기 세 단계로 나눠 각 단계를 따로 배포하고 되돌릴 수 있게 하는 방법입니다.",
+      "데이터베이스는 한 벌이라 비율로 나눌 수 없으므로, 호환되지 않는 표 구조 변경을 더하기, 옮기기, 지우기 세 단계로 나눠 각 단계를 따로 배포하고 되돌릴 수 있게 하는 방법이다.",
     canonicalHref: "/cs/cloud/deploy-change-management#why-two",
   },
   "deploy-sticky-version-routing": {
@@ -43336,7 +43336,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "사용자 해시 고정 버전 라우팅",
     aliases: ["Sticky version routing by user hash"],
     definition:
-      "요청마다 버전을 고르지 않고 사용자 고유 키의 해시를 100으로 나눈 나머지가 현재 비율보다 작으면 새 버전으로 보내, 비율을 올리는 동안 한 사용자를 한 버전에 묶는 카나리 라우팅입니다.",
+      "요청마다 버전을 고르지 않고 사용자 고유 키의 해시를 100으로 나눈 나머지가 현재 비율보다 작으면 새 버전으로 보내, 비율을 올리는 동안 한 사용자를 한 버전에 묶는 카나리 라우팅이다.",
     canonicalHref: "/cs/cloud/deploy-change-management#trace",
   },
   "deploy-rollback-is-change": {
@@ -43346,7 +43346,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "롤백도 변경이라는 원칙",
     aliases: ["Rollback as a change"],
     definition:
-      "되돌리기도 지금의 데이터, 플래그, 설정 위에 옛 버전을 새로 내보내는 변경이므로, 옛 버전이 그 상태와 맞는지 확인하고 시험해야 하며 맞지 않으면 롤백이 장애를 키운다는 원칙입니다.",
+      "되돌리기도 지금의 데이터, 플래그, 설정 위에 옛 버전을 새로 내보내는 변경이므로, 옛 버전이 그 상태와 맞는지 확인하고 시험해야 하며 맞지 않으면 롤백이 장애를 키운다는 원칙이다.",
     canonicalHref: "/cs/cloud/deploy-change-management#trace",
   },
   "deploy-ddl-lock-queue": {
@@ -43356,7 +43356,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "DDL 락 대기열 정체",
     aliases: ["DDL lock queue stall"],
     definition:
-      "짧게 끝날 표 구조 변경도 가장 강한 락을 기다리는 동안 그 뒤로 오는 모든 쿼리를 막으므로, 장애는 변경이 느려서가 아니라 락을 기다려서 나며 lock_timeout과 재시도로 대기 상한을 건다는 관점입니다.",
+      "짧게 끝날 표 구조 변경도 가장 강한 락을 기다리는 동안 그 뒤로 오는 모든 쿼리를 막으므로, 장애는 변경이 느려서가 아니라 락을 기다려서 나며 lock_timeout과 재시도로 대기 상한을 건다는 관점이다.",
     canonicalHref: "/cs/cloud/deploy-change-management#trace",
   },
   "deploy-change-approval-lightweight": {
@@ -43366,7 +43366,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "동료 리뷰 중심 변경 승인 체계",
     aliases: ["Peer-review change approval"],
     definition:
-      "변경마다 외부 위원회의 승인을 받는 대신 코드를 아는 동료 리뷰와 자동 검사로 승인하고, 승인 기록과 승인 조건 준수를 기계로 확인하며, 위원회는 조율과 고위험 표시를 맡게 하는 체계입니다.",
+      "변경마다 외부 위원회의 승인을 받는 대신 코드를 아는 동료 리뷰와 자동 검사로 승인하고, 승인 기록과 승인 조건 준수를 기계로 확인하며, 위원회는 조율과 고위험 표시를 맡게 하는 체계다.",
     canonicalHref: "/cs/cloud/deploy-change-management#operations",
   },
   "iaccost-state-ledger-drift": {
@@ -43376,7 +43376,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "state 장부와 실제의 어긋남",
     aliases: ["State ledger drift: missing, stale, or hand-edited"],
     definition:
-      "IaC 도구는 실제 클라우드가 아니라 코드와 state 장부의 차이로 계획을 세우므로, 장부가 없으면 전부 새로 만들자고 하고 장부에만 있는 객체는 지우자고 하며 콘솔에서 손으로 바꾼 설정은 다음 apply가 되돌린다는 관점입니다.",
+      "IaC 도구는 실제 클라우드가 아니라 코드와 state 장부의 차이로 계획을 세우므로, 장부가 없으면 전부 새로 만들자고 하고 장부에만 있는 객체는 지우자고 하며 콘솔에서 손으로 바꾼 설정은 다음 apply가 되돌린다는 관점이다.",
     canonicalHref: "/cs/cloud/iac-cloud-cost#why-two",
   },
   "iaccost-state-lock-opt-in": {
@@ -43386,7 +43386,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "state 잠금 기본값 꺼짐",
     aliases: ["Opt-in Terraform state locking"],
     definition:
-      "두 실행이 같은 state에 동시에 apply하면 나중 쓰기가 앞 기록을 덮어 장부가 깨지는데, Terraform S3 백엔드의 잠금(use_lockfile)은 기본값이 false라 직접 켜야 한다는 운영 사실입니다. PR 실행기의 잠금은 그 위층의 별개 장치입니다.",
+      "두 실행이 같은 state에 동시에 apply하면 나중 쓰기가 앞 기록을 덮어 장부가 깨지는데, Terraform S3 백엔드의 잠금(use_lockfile)은 기본값이 false라 직접 켜야 한다는 운영 사실이다. PR 실행기의 잠금은 그 위층의 별개 장치다.",
     canonicalHref: "/cs/cloud/iac-cloud-cost#why-two",
   },
   "iaccost-state-plaintext-secret": {
@@ -43396,7 +43396,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "state와 plan 파일의 평문 비밀값",
     aliases: ["Plaintext secrets in Terraform state and plan files"],
     definition:
-      "sensitive 표시는 화면 출력만 가리고 state와 저장한 plan 파일에는 값을 그대로 적으므로, state 저장소 읽기 권한을 비밀 저장소 읽기 권한과 같은 등급으로 다뤄야 한다는 구분입니다. ephemeral 값과 write-only 인자는 파일에서 빠집니다.",
+      "sensitive 표시는 화면 출력만 가리고 state와 저장한 plan 파일에는 값을 그대로 적으므로, state 저장소 읽기 권한을 비밀 저장소 읽기 권한과 같은 등급으로 다뤄야 한다는 구분이다. ephemeral 값과 write-only 인자는 파일에서 빠진다.",
     canonicalHref: "/cs/cloud/iac-cloud-cost#why-two",
   },
   "iaccost-nat-processing-charge": {
@@ -43406,7 +43406,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "NAT 게이트웨이 처리 요금의 이중 과금",
     aliases: ["NAT gateway per-GB processing charge"],
     definition:
-      "NAT 게이트웨이는 켜 둔 시간과 지나간 GB로 따로 요금을 받고, 처리 요금은 인터넷 송신 요금과 별개로 더해져 같은 리전 객체 저장소로 가는 트래픽에도 붙는다는 과금 구조입니다. 무료 게이트웨이 엔드포인트로 그 몫을 뺍니다.",
+      "NAT 게이트웨이는 켜 둔 시간과 지나간 GB로 따로 요금을 받고, 처리 요금은 인터넷 송신 요금과 별개로 더해져 같은 리전 객체 저장소로 가는 트래픽에도 붙는다는 과금 구조다. 무료 게이트웨이 엔드포인트로 그 몫을 뺀다.",
     canonicalHref: "/cs/cloud/iac-cloud-cost#small-case",
   },
   "iaccost-region-customer-pricing": {
@@ -43416,7 +43416,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "리전·고객군별 클라우드 단가 비교",
     aliases: ["Region and customer-segment cloud price comparison"],
     definition:
-      "같은 구성의 청구서를 비교할 때 리전(서울과 버지니아)과 고객군(국내 사업자의 공공·금융·민간 리전), VAT 포함 여부, 무료 구간, 환율 가정을 먼저 고정하고 같은 트래픽으로 다시 계산하는 방법입니다.",
+      "같은 구성의 청구서를 비교할 때 리전(서울과 버지니아)과 고객군(국내 사업자의 공공·금융·민간 리전), VAT 포함 여부, 무료 구간, 환율 가정을 먼저 고정하고 같은 트래픽으로 다시 계산하는 방법이다.",
     canonicalHref: "/cs/cloud/iac-cloud-cost#trace",
   },
   "iaccost-budget-alert-lag": {
@@ -43426,7 +43426,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "예산 알림 갱신 지연",
     aliases: ["Cloud budget alert update lag"],
     definition:
-      "클라우드 예산 알림은 청구 데이터가 하루 최대 세 번, 보통 8~12시간 간격으로 갱신된 뒤에야 울리므로, 키 유출이나 포트 개방처럼 몇 분 안에 시작되는 비용은 이벤트 기반 탐지로 먼저 잡아야 한다는 구분입니다.",
+      "클라우드 예산 알림은 청구 데이터가 하루 최대 세 번, 보통 8~12시간 간격으로 갱신된 뒤에야 울리므로, 키 유출이나 포트 개방처럼 몇 분 안에 시작되는 비용은 이벤트 기반 탐지로 먼저 잡아야 한다는 구분이다.",
     canonicalHref: "/cs/cloud/iac-cloud-cost#operations",
   },
   "iaccost-public-cloud-certification-shift": {
@@ -43436,7 +43436,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "공공 클라우드 보안 검증 일원화",
     aliases: ["Korean public cloud entry: CSAP to NIS single verification"],
     definition:
-      "국내 공공기관이 쓸 클라우드의 조건이 CSAP 인증과 국정원 보안검증의 이중 절차에서 국정원 도입 가능 목록 중심의 단일 검증으로 바뀌는 흐름입니다. N2SF는 2026-05-01 지침 개정으로 시행됐고 단일 검증은 2027년 하반기 전면 시행 예정입니다.",
+      "국내 공공기관이 쓸 클라우드의 조건이 CSAP 인증과 국정원 보안검증의 이중 절차에서 국정원 도입 가능 목록 중심의 단일 검증으로 바뀌는 흐름이다. N2SF는 2026-05-01 지침 개정으로 시행됐고 단일 검증은 2027년 하반기 전면 시행 예정이다.",
     canonicalHref: "/cs/cloud/iac-cloud-cost#source",
   },
   "oncall-page-actionability-rule": {
@@ -43446,7 +43446,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "깨워도 되는 알림의 조치 가능성 기준",
     aliases: ["Pageable alert actionability rule"],
     definition:
-      "사람을 밤에 깨우는 알림은 즉시 사람이 조치할 수 있는 것만 남기고, 기다려도 되는 것은 업무 시간 호출이나 티켓이나 기록으로 보내는 운영 규칙입니다. 알림 피로로 진짜 알림이 묻히는 것을 막습니다.",
+      "사람을 밤에 깨우는 알림은 즉시 사람이 조치할 수 있는 것만 남기고, 기다려도 되는 것은 업무 시간 호출이나 티켓이나 기록으로 보내는 운영 규칙이다. 알림 피로로 진짜 알림이 묻히는 것을 막는다.",
     canonicalHref: "/cs/cloud/observability-oncall#why-two",
   },
   "oncall-severity-mobilization-switch": {
@@ -43456,7 +43456,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "동원 규모를 정하는 장애 등급",
     aliases: ["Severity as mobilization switch"],
     definition:
-      "장애 등급을 정확한 분류가 아니라 누구를 부르고 누구에게 알리고 회고를 쓸지 정하는 스위치로 보는 관점입니다. 그래서 장애 중에는 등급을 따지지 않고 애매하면 높게 잡습니다.",
+      "장애 등급을 정확한 분류가 아니라 누구를 부르고 누구에게 알리고 회고를 쓸지 정하는 스위치로 보는 관점이다. 그래서 장애 중에는 등급을 따지지 않고 애매하면 높게 잡는다.",
     canonicalHref: "/cs/cloud/observability-oncall#why-two",
   },
   "oncall-label-cardinality-cost": {
@@ -43466,7 +43466,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "라벨 조합이 곱하는 시계열 비용",
     aliases: ["Metric label cardinality cost"],
     definition:
-      "지표 라벨 값의 조합마다 시계열이 하나씩 생기므로 값이 끝없이 늘어나는 라벨 하나가 시계열 수를 곱으로 키워, 자체 저장소에서는 메모리 부족으로 감시를 죽이고 SaaS에서는 청구서를 키운다는 비용 구조입니다.",
+      "지표 라벨 값의 조합마다 시계열이 하나씩 생기므로 값이 끝없이 늘어나는 라벨 하나가 시계열 수를 곱으로 키워, 자체 저장소에서는 메모리 부족으로 감시를 죽이고 SaaS에서는 청구서를 키운다는 비용 구조다.",
     canonicalHref: "/cs/cloud/observability-oncall#small-case",
   },
   "oncall-dead-mans-switch": {
@@ -43476,7 +43476,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "알림 파이프라인 데드맨 스위치",
     aliases: ["Alerting pipeline dead man's switch"],
     definition:
-      "항상 울리는 신호를 감시 대상과 다른 장애 영역의 바깥 감시자에게 계속 보내고, 그 신호가 끊기면 바깥 감시자가 사람을 깨우게 해서 알림이 없는 상태와 알림 체계가 죽은 상태를 구별하는 방법입니다.",
+      "항상 울리는 신호를 감시 대상과 다른 장애 영역의 바깥 감시자에게 계속 보내고, 그 신호가 끊기면 바깥 감시자가 사람을 깨우게 해서 알림이 없는 상태와 알림 체계가 죽은 상태를 구별하는 방법이다.",
     canonicalHref: "/cs/cloud/observability-oncall#why-two",
   },
   "oncall-incident-command-roles": {
@@ -43486,7 +43486,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "장애 지휘와 복구와 전파의 역할 분리",
     aliases: ["Incident command role split"],
     definition:
-      "장애를 선언하면 직접 고치지 않고 지휘하는 사람, 고치는 사람, 기록하고 안팎에 알리는 사람을 나누고, 작업은 이름과 시한으로 배정하며, 끝나는 시각 대신 다음 소식 시각을 약속하는 대응 방식입니다.",
+      "장애를 선언하면 직접 고치지 않고 지휘하는 사람, 고치는 사람, 기록하고 안팎에 알리는 사람을 나누고, 작업은 이름과 시한으로 배정하며, 끝나는 시각 대신 다음 소식 시각을 약속하는 대응 방식이다.",
     canonicalHref: "/cs/cloud/observability-oncall#trace",
   },
   "oncall-alert-duration-metric": {
@@ -43496,7 +43496,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "경보 발동에서 해제까지 재는 장애 지표",
     aliases: ["Alert-based time to mitigation"],
     definition:
-      "장애 티켓의 복구 시간 대신 같은 기준으로 걸린 경보가 발동해 해제될 때까지를 재고, 짧은 경보가 평균을 흐리지 않게 일정 길이 이상만 대표값으로 쓰며, 겹친 시간을 뺀 합을 따로 보는 지표 설계입니다.",
+      "장애 티켓의 복구 시간 대신 같은 기준으로 걸린 경보가 발동해 해제될 때까지를 재고, 짧은 경보가 평균을 흐리지 않게 일정 길이 이상만 대표값으로 쓰며, 겹친 시간을 뺀 합을 따로 보는 지표 설계다.",
     canonicalHref: "/cs/cloud/observability-oncall#source",
   },
   "oncall-standby-working-time-test": {
@@ -43506,7 +43506,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "온콜 대기시간의 근로시간 판단 요소",
     aliases: ["On-call standby working time test"],
     definition:
-      "국내에서 온콜 대기가 근로시간인지는 이름이 아니라 호출 빈도, 응답 시한, 장소 제약, 거절과 지연에 대한 통제처럼 실제로 얼마나 묶였는지로 판단된다는 구분입니다. 근로기준법 제50조 제3항과 판례가 근거입니다.",
+      "국내에서 온콜 대기가 근로시간인지는 이름이 아니라 호출 빈도, 응답 시한, 장소 제약, 거절과 지연에 대한 통제처럼 실제로 얼마나 묶였는지로 판단된다는 구분이다. 근로기준법 제50조 제3항과 판례가 근거다.",
     canonicalHref: "/cs/cloud/observability-oncall#limits",
   },
   "expiry-lifetime-relative-renewal": {
@@ -43516,7 +43516,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "수명 비율 기준 인증서 갱신",
     aliases: ["Lifetime-relative certificate renewal"],
     definition:
-      "인증서 갱신 시점과 경고선을 고정 날짜가 아니라 인증서 수명의 비율(예: 2/3 지점)이나 인증기관이 알려 주는 시점으로 잡는 방법입니다. 공개 인증서 수명이 398일에서 47일로 줄어도 같은 여유가 남습니다.",
+      "인증서 갱신 시점과 경고선을 고정 날짜가 아니라 인증서 수명의 비율(예: 2/3 지점)이나 인증기관이 알려 주는 시점으로 잡는 방법이다. 공개 인증서 수명이 398일에서 47일로 줄어도 같은 여유가 남는다.",
     canonicalHref: "/cs/cloud/expiry-certs-secrets-backup#small-case",
   },
   "expiry-served-certificate-probe": {
@@ -43526,7 +43526,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "서빙 중인 인증서의 바깥 측정",
     aliases: ["Served certificate expiry probe"],
     definition:
-      "디스크의 인증서 파일이 아니라 실제 엔드포인트에 TLS로 붙어 체인에서 가장 이른 만료 시각을 재는 감시입니다. 갱신은 됐지만 프로세스가 새 파일을 읽지 않은 경우를 파일 값과의 차이로 드러냅니다.",
+      "디스크의 인증서 파일이 아니라 실제 엔드포인트에 TLS로 붙어 체인에서 가장 이른 만료 시각을 재는 감시다. 갱신은 됐지만 프로세스가 새 파일을 읽지 않은 경우를 파일 값과의 차이로 드러낸다.",
     canonicalHref: "/cs/cloud/expiry-certs-secrets-backup#trace",
   },
   "expiry-domain-renewal-failure-path": {
@@ -43536,7 +43536,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "도메인 자동 갱신의 조용한 실패 경로",
     aliases: ["Silent domain auto-renewal failure path"],
     definition:
-      "도메인 자동 갱신이 결제 카드 만료, 퇴사자 연락처, 갱신 절차 오류로 알림 없이 실패하고, 만료 뒤 레지스트라 정책에 따라 DNS 응답이 끊겨 웹·메일·API가 함께 멈추는 경로입니다.",
+      "도메인 자동 갱신이 결제 카드 만료, 퇴사자 연락처, 갱신 절차 오류로 알림 없이 실패하고, 만료 뒤 레지스트라 정책에 따라 DNS 응답이 끊겨 웹·메일·API가 함께 멈추는 경로다.",
     canonicalHref: "/cs/cloud/expiry-certs-secrets-backup#why-two",
   },
   "expiry-poisoned-dns-cache-residue": {
@@ -43546,7 +43546,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "만료 뒤 DNS 캐시 오염 잔존",
     aliases: ["Post-expiry poisoned DNS cache residue"],
     definition:
-      "도메인이 만료된 동안 만료 처리용 네임서버가 준 잘못된 답이 그쪽이 정한 긴 TTL로 리졸버에 캐시되어, 도메인을 되찾은 뒤에도 일부 사용자가 계속 옛 답을 받는 현상입니다. 장애 시간은 캐시가 빠질 때까지입니다.",
+      "도메인이 만료된 동안 만료 처리용 네임서버가 준 잘못된 답이 그쪽이 정한 긴 TTL로 리졸버에 캐시되어, 도메인을 되찾은 뒤에도 일부 사용자가 계속 옛 답을 받는 현상이다. 장애 시간은 캐시가 빠질 때까지다.",
     canonicalHref: "/cs/cloud/expiry-certs-secrets-backup#why-two",
   },
   "expiry-restore-proven-backup": {
@@ -43556,7 +43556,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "복원으로 증명한 백업",
     aliases: ["Restore-proven backup"],
     definition:
-      "백업 성공을 작업 종료 코드가 아니라 결과물의 크기·개수·시각과 실제 복원 결과로 판정하고, 복원에 걸린 시간을 실측해 RTO로 쓰는 운영 방법입니다. 버전·키·도구가 바뀐 직후에도 다시 복원해 봅니다.",
+      "백업 성공을 작업 종료 코드가 아니라 결과물의 크기·개수·시각과 실제 복원 결과로 판정하고, 복원에 걸린 시간을 실측해 RTO로 쓰는 운영 방법이다. 버전·키·도구가 바뀐 직후에도 다시 복원해 본다.",
     canonicalHref: "/cs/cloud/expiry-certs-secrets-backup#operations",
   },
   "expiry-backup-permission-isolation": {
@@ -43566,7 +43566,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "권한 거리로 떼어 둔 백업",
     aliases: ["Permission-isolated backup copy"],
     definition:
-      "백업 사본을 다른 계정이나 조직에 두고 운영 계정의 관리자 권한으로는 지울 수 없게 하는 방법입니다. 같은 계정의 다른 리전이나 우회 가능한 Governance 잠금은 계정 탈취에 함께 지워지므로 격리로 세지 않습니다.",
+      "백업 사본을 다른 계정이나 조직에 두고 운영 계정의 관리자 권한으로는 지울 수 없게 하는 방법이다. 같은 계정의 다른 리전이나 우회 가능한 Governance 잠금은 계정 탈취에 함께 지워지므로 격리로 세지 않는다.",
     canonicalHref: "/cs/cloud/expiry-certs-secrets-backup#operations",
   },
   "expiry-integer-key-headroom": {
@@ -43576,7 +43576,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "정수 키 여유 비율 감시",
     aliases: ["Integer key headroom monitoring"],
     definition:
-      "자동 증가 정수 키와 시퀀스의 현재 값을 타입 최댓값에 견준 비율을 지표로 두고 50~70%에서 경고하는 감시입니다. 큰 테이블의 타입 변경은 몇 시간짜리 재작성이라 고갈 직전에는 늦습니다.",
+      "자동 증가 정수 키와 시퀀스의 현재 값을 타입 최댓값에 견준 비율을 지표로 두고 50~70%에서 경고하는 감시다. 큰 테이블의 타입 변경은 몇 시간짜리 재작성이라 고갈 직전에는 늦다.",
     canonicalHref: "/cs/cloud/expiry-certs-secrets-backup#limits",
   },
   "expiry-continuous-utc-transition": {
@@ -43586,7 +43586,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "윤초 없는 연속 UTC 전환",
     aliases: ["Continuous UTC leap-second retirement"],
     definition:
-      "2027-05-20부터 UTC에 윤초를 더 넣지 않기로 한 국제도량형총회 결정과 그 운영상 의미입니다. 새 윤초 장애는 사라지지만 오래된 장비의 윤초 표와 벽시계 역행은 남아 단조 시계 규칙은 그대로입니다.",
+      "2027-05-20부터 UTC에 윤초를 더 넣지 않기로 한 국제도량형총회 결정과 그 운영상 의미다. 새 윤초 장애는 사라지지만 오래된 장비의 윤초 표와 벽시계 역행은 남아 단조 시계 규칙은 그대로다.",
     canonicalHref: "/cs/cloud/expiry-certs-secrets-backup#limits",
   },
   "aiops-alert-owner-mapping": {
@@ -43596,7 +43596,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "AI보다 먼저 두는 알림 소유자 매핑",
     aliases: ["Alert owner mapping before AI triage"],
     definition:
-      "AI 분석을 붙이기 전에 알림을 서비스와 담당자에 잇고 호출 순서와 인지·해결·확인 완료의 종료 상태를 코드로 남기는 층입니다. 주인이 없는 요약은 갈 곳이 없고, 종료 기록은 뒤에 AI를 평가할 정답 자료가 됩니다.",
+      "AI 분석을 붙이기 전에 알림을 서비스와 담당자에 잇고 호출 순서와 인지·해결·확인 완료의 종료 상태를 코드로 남기는 층이다. 주인이 없는 요약은 갈 곳이 없고, 종료 기록은 뒤에 AI를 평가할 정답 자료가 된다.",
     canonicalHref: "/cs/cloud/aiops-incident-automation#why-two",
   },
   "aiops-role-split-analysis-agent": {
@@ -43606,7 +43606,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "조사·평가·검증을 나눈 장애 분석 에이전트",
     aliases: ["Role-split incident analysis agent"],
     definition:
-      "초동 조회는 코드가 고정 쿼리로 돌리고, 가설마다 맥락이 분리된 조사자, 가설을 고르는 평가자, 결론을 반박해 보는 검증자를 따로 두며 도구 호출 예산을 역할마다 정하는 분석 구조입니다. 지시로는 강제되지 않는 대안 비교를 구조로 강제합니다.",
+      "초동 조회는 코드가 고정 쿼리로 돌리고, 가설마다 맥락이 분리된 조사자, 가설을 고르는 평가자, 결론을 반박해 보는 검증자를 따로 두며 도구 호출 예산을 역할마다 정하는 분석 구조다. 지시로는 강제되지 않는 대안 비교를 구조로 강제한다.",
     canonicalHref: "/cs/cloud/aiops-incident-automation#why-two",
   },
   "aiops-precision-first-suppression": {
@@ -43616,7 +43616,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "신뢰도 미달 장애 추천 억제",
     aliases: ["Precision-first incident recommendation suppression"],
     definition:
-      "AI의 원인 추천을 신뢰도 임계 아래에서는 내보내지 않아, 말하는 알림의 비율(도달 범위)을 줄이는 대신 말한 것의 정밀도를 지키는 운영 규칙입니다. 틀린 요약이 쌓이면 맞는 요약까지 읽히지 않게 되기 때문입니다.",
+      "AI의 원인 추천을 신뢰도 임계 아래에서는 내보내지 않아, 말하는 알림의 비율(도달 범위)을 줄이는 대신 말한 것의 정밀도를 지키는 운영 규칙이다. 틀린 요약이 쌓이면 맞는 요약까지 읽히지 않게 되기 때문이다.",
     canonicalHref: "/cs/cloud/aiops-incident-automation#small-case",
   },
   "aiops-backtest-leakage-noise": {
@@ -43626,7 +43626,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "장애 백테스트의 미래 정보 누설과 노이즈",
     aliases: ["Incident backtest leakage and noise"],
     definition:
-      "과거 장애로 AI 분석을 채점할 때 사고 뒤에 생긴 메모·커밋이 섞이거나, 보존 기간이 지나 당시 자료가 사라지거나, 깨끗한 신호만 넣어 점수가 실제 운영보다 부풀어 보이는 현상입니다. 기준을 실험 전에 정하고 노이즈를 섞어 막습니다.",
+      "과거 장애로 AI 분석을 채점할 때 사고 뒤에 생긴 메모·커밋이 섞이거나, 보존 기간이 지나 당시 자료가 사라지거나, 깨끗한 신호만 넣어 점수가 실제 운영보다 부풀어 보이는 현상이다. 기준을 실험 전에 정하고 노이즈를 섞어 막는다.",
     canonicalHref: "/cs/cloud/aiops-incident-automation#operations",
   },
   "aiops-closed-action-guardrail": {
@@ -43636,7 +43636,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "닫힌 조치 집합과 정책 계층",
     aliases: ["Closed action set with policy layer"],
     definition:
-      "AI가 고를 수 있는 운영 조치를 방어 로직이 든 결정적 도구 몇 가지로 묶고, 도구마다 위험 표시를 붙인 뒤 맥락을 보는 정책 계층, 사람의 확인, 감사 기록을 차례로 거치게 하는 안전장치입니다. 셸이나 범용 API 같은 열린 확장을 주지 않습니다.",
+      "AI가 고를 수 있는 운영 조치를 방어 로직이 든 결정적 도구 몇 가지로 묶고, 도구마다 위험 표시를 붙인 뒤 맥락을 보는 정책 계층, 사람의 확인, 감사 기록을 차례로 거치게 하는 안전장치다. 셸이나 범용 API 같은 열린 확장을 주지 않는다.",
     canonicalHref: "/cs/cloud/aiops-incident-automation#trace",
   },
   "aiops-rule-reinjection": {
@@ -43646,7 +43646,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "작성 시점 에이전트 규칙 재주입",
     aliases: ["Just-in-time agent rule reinjection"],
     definition:
-      "긴 세션에서 처음에 넣은 금지 규칙이 모델이 보는 범위 밖으로 밀려나는 문제를, 규칙 파일을 잘게 나누고 파일 작성 같은 사건 직후 관련 규칙만 훅으로 다시 넣어 막는 방법입니다. 관련성 판정은 지연을 피하려고 정규식 같은 결정적 규칙으로 합니다.",
+      "긴 세션에서 처음에 넣은 금지 규칙이 모델이 보는 범위 밖으로 밀려나는 문제를, 규칙 파일을 잘게 나누고 파일 작성 같은 사건 직후 관련 규칙만 훅으로 다시 넣어 막는 방법이다. 관련성 판정은 지연을 피하려고 정규식 같은 결정적 규칙으로 한다.",
     canonicalHref: "/cs/cloud/aiops-incident-automation#operations",
   },
   "aiops-llm-serving-ops-signals": {
@@ -43656,7 +43656,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "LLM 서버 운영 신호 묶음",
     aliases: ["LLM serving operational signal set"],
     definition:
-      "분석 에이전트가 부르는 LLM 서버를 건당 지연 대신 초당 토큰, TTFT, prefix cache 적중률, KV 캐시 사용률, 대기열, finish_reason 분포로 함께 보는 운영 지표 묶음입니다. 기본 설정의 함정과 증설 요청의 근거를 가립니다.",
+      "분석 에이전트가 부르는 LLM 서버를 건당 지연 대신 초당 토큰, TTFT, prefix cache 적중률, KV 캐시 사용률, 대기열, finish_reason 분포로 함께 보는 운영 지표 묶음이다. 기본 설정의 함정과 증설 요청의 근거를 가린다.",
     canonicalHref: "/cs/cloud/aiops-incident-automation#operations",
   },
   "aisec-deferred-verdict": {
@@ -43666,7 +43666,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "보안 알림의 보류 판정",
     aliases: ["Deferred alert verdict"],
     definition:
-      "AI 알림 판정을 사람에게 넘김과 닫음의 두 갈래가 아니라 즉시 확인, 보류, 자동 확인의 세 갈래로 두고, 근거가 부족한 건은 닫지 않고 보류로 담당자에게 따로 안내하는 운영 방법입니다. 애매한 건을 닫으면 자동화가 미탐 장치가 되기 때문입니다.",
+      "AI 알림 판정을 사람에게 넘김과 닫음의 두 갈래가 아니라 즉시 확인, 보류, 자동 확인의 세 갈래로 두고, 근거가 부족한 건은 닫지 않고 보류로 담당자에게 따로 안내하는 운영 방법이다. 애매한 건을 닫으면 자동화가 미탐 장치가 되기 때문이다.",
     canonicalHref: "/cs/cloud/ai-security-operations#small-case",
   },
   "aisec-lookup-failure-distinction": {
@@ -43676,7 +43676,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "조회 0건과 조회 실패의 구분",
     aliases: ["Empty result versus failed lookup"],
     definition:
-      "판정 근거를 모으는 조회가 못 찾은 결과를 수집이 정상인 0건, 수집이 끊긴 0건, 조회 실패, 권한 오류로 나눠 기록하고, 판정 근거로는 수집이 정상인 0건만 쓰는 구분입니다. 나머지 셋은 아무것도 확인하지 못했다는 뜻입니다.",
+      "판정 근거를 모으는 조회가 못 찾은 결과를 수집이 정상인 0건, 수집이 끊긴 0건, 조회 실패, 권한 오류로 나눠 기록하고, 판정 근거로는 수집이 정상인 0건만 쓰는 구분이다. 나머지 셋은 아무것도 확인하지 못했다는 뜻이다.",
     canonicalHref: "/cs/cloud/ai-security-operations#why-two",
   },
   "aisec-separate-rebuttal-check": {
@@ -43686,7 +43686,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "다른 맥락의 반박과 코드 근거 대조",
     aliases: ["Separate-context rebuttal with code check"],
     definition:
-      "모델 판정을 같은 맥락에서 다시 검토시키지 않고, 판정과 떨어진 별도 호출이 반박하게 한 뒤 판정이 인용한 근거가 실제 조회 기록에 있는지를 코드가 대조하는 검증 방법입니다. 같은 맥락의 자기 검토는 고친 것보다 망가뜨린 것이 많았습니다.",
+      "모델 판정을 같은 맥락에서 다시 검토시키지 않고, 판정과 떨어진 별도 호출이 반박하게 한 뒤 판정이 인용한 근거가 실제 조회 기록에 있는지를 코드가 대조하는 검증 방법이다. 같은 맥락의 자기 검토는 고친 것보다 망가뜨린 것이 많았다.",
     canonicalHref: "/cs/cloud/ai-security-operations#why-two",
   },
   "aisec-collection-gap-diagnosis": {
@@ -43696,7 +43696,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "AI 판정 오류의 수집 공백 진단",
     aliases: ["Collection gap diagnosis for AI triage"],
     definition:
-      "AI 판정이 근거를 지어내거나 모른다만 늘어날 때 프롬프트를 고치기 전에 그 판정에 필요한 로그나 자산 정보가 수집되고 있는지부터 찾아 채우는 진단 방법입니다. 수집되지 않은 로그는 에이전트도 볼 수 없습니다.",
+      "AI 판정이 근거를 지어내거나 모른다만 늘어날 때 프롬프트를 고치기 전에 그 판정에 필요한 로그나 자산 정보가 수집되고 있는지부터 찾아 채우는 진단 방법이다. 수집되지 않은 로그는 에이전트도 볼 수 없다.",
     canonicalHref: "/cs/cloud/ai-security-operations#trace",
   },
   "aisec-staged-auto-close": {
@@ -43706,7 +43706,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "AI 자동 종결의 단계적 활성화",
     aliases: ["Staged auto-close enablement"],
     definition:
-      "AI 판정을 처음에는 답글로만 달아 사람 판정과 비교하고, 일치를 확인한 판정 종류(먼저 오탐)만 자동 종결로 넘긴 뒤, 자동 종결분을 표본으로 다시 보는 운영 순서입니다. 사람은 AI의 정상 판정을 더 쉽게 믿기 때문에 표본 재검이 따로 필요합니다.",
+      "AI 판정을 처음에는 답글로만 달아 사람 판정과 비교하고, 일치를 확인한 판정 종류(먼저 오탐)만 자동 종결로 넘긴 뒤, 자동 종결분을 표본으로 다시 보는 운영 순서다. 사람은 AI의 정상 판정을 더 쉽게 믿기 때문에 표본 재검이 따로 필요하다.",
     canonicalHref: "/cs/cloud/ai-security-operations#trace",
   },
   "aisec-release-age-cooldown": {
@@ -43716,7 +43716,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "신규 패키지 버전 쿨다운",
     aliases: ["Package release-age cooldown"],
     definition:
-      "공개된 지 정해진 시간(예: 3일)이 지나지 않은 패키지 버전을 설치 대상에서 빼고, 보안 패치는 패키지명·버전·사유를 적은 예외 목록으로 통과시키는 공급망 운영 규칙입니다. 악성 버전이 공개돼 있던 시간은 대부분 1주 미만이었습니다.",
+      "공개된 지 정해진 시간(예: 3일)이 지나지 않은 패키지 버전을 설치 대상에서 빼고, 보안 패치는 패키지명·버전·사유를 적은 예외 목록으로 통과시키는 공급망 운영 규칙이다. 악성 버전이 공개돼 있던 시간은 대부분 1주 미만이었다.",
     canonicalHref: "/cs/cloud/ai-security-operations#operations",
   },
   "aisec-mcp-permission-control": {
@@ -43726,7 +43726,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "MCP 등록과 사용 승인 및 실행 인가 분리",
     aliases: ["MCP registration and per-call authorization control"],
     definition:
-      "사내 AI가 부르는 MCP 도구를 등록 승인과 사용 승인으로 나눠 따로 검토하고, Gateway는 호출자를 인증하고 실제 일을 하는 서비스가 호출마다 그 사용자의 권한을 다시 인가하게 하는 권한 통제입니다. 쓰기 권한이 있는 도구는 등록을 제한합니다.",
+      "회사 안 AI가 부르는 MCP 도구를 등록 승인과 사용 승인으로 나눠 따로 검토하고, Gateway는 호출자를 인증하고 실제 일을 하는 서비스가 호출마다 그 사용자의 권한을 다시 인가하게 하는 권한 통제다. 쓰기 권한이 있는 도구는 등록을 제한한다.",
     canonicalHref: "/cs/cloud/ai-security-operations#operations",
   },
   "biz-tips-grant-without-dilution": {
@@ -95898,7 +95898,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "aws-clf-domain-time-strategy",
     relation: "produces",
     reason:
-      "AWS CLF-C02 role map의 결과를 실제 학습·운영 절차로 이어 가면 AWS CLF-C02 domain and time strategy이 됩니다.",
+      "AWS CLF-C02 role map의 결과를 실제 학습·운영 절차로 이어 가면 AWS CLF-C02 domain and time strategy가 된다.",
   },
   {
     from: "cloud-request-path",
@@ -95912,7 +95912,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "aws-managed-decoupled-architecture",
     relation: "produces",
     reason:
-      "Constraint-first cloud architecture의 결과를 실제 학습·운영 절차로 이어 가면 AWS managed decoupled architecture이 됩니다.",
+      "Constraint-first cloud architecture의 결과를 실제 학습·운영 절차로 이어 가면 AWS managed decoupled architecture가 된다.",
   },
   {
     from: "cloud-observability-iac-loop",
@@ -95926,7 +95926,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "safe-delivery-feedback-loop",
     relation: "produces",
     reason:
-      "AWS developer–CloudOps role boundary의 결과를 실제 학습·운영 절차로 이어 가면 Safe delivery feedback loop이 됩니다.",
+      "AWS developer–CloudOps role boundary의 결과를 실제 학습·운영 절차로 이어 가면 Safe delivery feedback loop가 된다.",
   },
   {
     from: "cloud-shared-responsibility-boundary",
@@ -95940,47 +95940,47 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "azure-management-tool-roles",
     relation: "produces",
     reason:
-      "Azure resource governance map의 결과를 실제 학습·운영 절차로 이어 가면 Azure management tool roles이 됩니다.",
+      "Azure resource governance map의 결과를 실제 학습·운영 절차로 이어 가면 Azure management tool roles가 된다.",
   },
   {
     from: "azure-resource-governance-map",
     to: "azure-effective-state-debugging",
     relation: "prerequisite",
     reason:
-      "Azure의 신원·구독·리소스 그룹과 정책 범위를 읽는 기초을 알아야 Azure effective-state debugging 판단을 같은 요청 경로에 적용할 수 있습니다.",
+      "Azure의 신원·구독·리소스 그룹과 정책 범위를 읽는 기초를 알아야 Azure effective-state debugging 판단을 같은 요청 경로에 적용할 수 있다.",
   },
   {
     from: "azure-effective-state-debugging",
     to: "azure-administration-lifecycle",
     relation: "produces",
     reason:
-      "Azure effective-state debugging의 결과를 실제 학습·운영 절차로 이어 가면 Azure administration lifecycle이 됩니다.",
+      "Azure effective-state debugging의 결과를 실제 학습·운영 절차로 이어 가면 Azure administration lifecycle이 된다.",
   },
   {
     from: "azure-administration-lifecycle",
     to: "azure-architect-devops-role-boundary",
     relation: "prerequisite",
     reason:
-      "Azure 자원을 실제로 구성·관측·복구하는 관리자 수준의 기초을 알아야 Azure architect–DevOps role boundary 판단을 같은 요청 경로에 적용할 수 있습니다.",
+      "Azure 자원을 실제로 구성·관측·복구하는 관리자 수준의 기초를 알아야 Azure architect–DevOps role boundary 판단을 같은 요청 경로에 적용할 수 있다.",
   },
   {
     from: "azure-architect-devops-role-boundary",
     to: "retired-cloud-credential-scope",
     relation: "produces",
     reason:
-      "Azure architect–DevOps role boundary의 결과를 실제 학습·운영 절차로 이어 가면 Retired cloud credential scope이 됩니다.",
+      "Azure architect–DevOps role boundary의 결과를 실제 학습·운영 절차로 이어 가면 Retired cloud credential scope가 된다.",
   },
   {
     from: "azure-administration-lifecycle",
     to: "azure-ai200-backend-request-path",
     relation: "prerequisite",
-    reason: "Azure의 신원·실행·망·관측 자원을 만들어 운영하는 기초가 있어야 AI 백엔드 한 요청의 서비스 경계를 실제로 구성할 수 있습니다.",
+    reason: "Azure의 신원·실행·망·관측 자원을 만들어 운영하는 기초가 있어야 AI 백엔드 한 요청의 서비스 경계를 실제로 구성할 수 있다.",
   },
   {
     from: "azure-ai200-backend-request-path",
     to: "azure-ai200-operability-loop",
     relation: "produces",
-    reason: "AI 백엔드의 전체 요청 경로를 먼저 그려야 추적·로그·큐 기록에서 첫 실패를 찾아 같은 입력으로 다시 검증할 수 있습니다.",
+    reason: "AI 백엔드의 전체 요청 경로를 먼저 그려야 추적·로그·큐 기록에서 첫 실패를 찾아 같은 입력으로 다시 검증할 수 있다.",
   },
   {
     from: "b300-port-split-identity",
@@ -97535,13 +97535,13 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "cicd-flaky-multiplication",
     to: "cicd-runtime-aware-sharding",
     relation: "constrains",
-    reason: "흔들리는 테스트의 재시도가 실행 시간 기록의 꼬리를 부풀리므로 샤드 계획에는 p90 대신 평균을 쓰게 만듭니다.",
+    reason: "흔들리는 테스트의 재시도가 실행 시간 기록의 꼬리를 부풀리므로 샤드 계획에는 p90 대신 평균을 쓰게 만든다.",
   },
   {
     from: "cicd-immutable-cache-key",
     to: "cicd-cache-restore-break-even",
     relation: "prerequisite",
-    reason: "키가 언제 바뀌고 무엇이 되살아나는지 알아야 적중률과 복원 시간을 실측해 캐시의 손익을 셀 수 있습니다.",
+    reason: "키가 언제 바뀌고 무엇이 되살아나는지 알아야 적중률과 복원 시간을 실측해 캐시의 손익을 셀 수 있다.",
   },
   {
     from: "performance-regression-gate",
@@ -97553,13 +97553,13 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "secure-sdlc-release-evidence",
     to: "cicd-action-commit-pinning",
     relation: "extends",
-    reason: "릴리스가 어떤 입력으로 만들어졌는지 기록하는 요구를 빌드 중에 부르는 남의 단계의 정확한 커밋까지 넓힙니다.",
+    reason: "릴리스가 어떤 입력으로 만들어졌는지 기록하는 요구를 빌드 중에 부르는 남의 단계의 정확한 커밋까지 넓힌다.",
   },
   {
     from: "cicd-action-commit-pinning",
     to: "cicd-secret-exposure-paths",
     relation: "constrains",
-    reason: "고정되지 않은 단계가 바뀌면 같은 작업의 비밀값을 읽어 로그로 내보낼 수 있으므로 고정이 노출 경로의 입구를 줄입니다.",
+    reason: "고정되지 않은 단계가 바뀌면 같은 작업의 비밀값을 읽어 로그로 내보낼 수 있으므로 고정이 노출 경로의 입구를 줄인다.",
   },
   {
     from: "blast-radius-least-privilege-boundary",
@@ -97577,7 +97577,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "cicd-secret-exposure-paths",
     to: "cicd-oidc-short-lived-credential",
     relation: "prerequisite",
-    reason: "비밀값이 어디로 새는지 알아야 저장해 둔 장기 키 대신 작업 하나에서만 유효한 자격 증명을 쓰는 이유가 보입니다.",
+    reason: "비밀값이 어디로 새는지 알아야 저장해 둔 장기 키 대신 작업 하나에서만 유효한 자격 증명을 쓰는 이유가 보인다.",
   },
   {
     from: "staged-rollout-canary-gate",
@@ -97589,7 +97589,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "correlated-change-blast-radius",
     to: "deploy-config-fast-path",
     relation: "extends",
-    reason: "모든 지점이 같은 변경을 같은 순간에 받는 실패가 어떤 변경 경로에서 생기는지를 설정·콘텐츠·운영 명령의 빠른 길로 구체화합니다.",
+    reason: "모든 지점이 같은 변경을 같은 순간에 받는 실패가 어떤 변경 경로에서 생기는지를 설정·콘텐츠·운영 명령의 빠른 길로 구체화한다.",
   },
   {
     from: "configuration-drift-detection",
@@ -97601,31 +97601,31 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "deploy-canary-dilution-split",
     to: "deploy-sticky-version-routing",
     relation: "prerequisite",
-    reason: "새 버전 몫을 따로 떼어 보려면 어느 요청이 어느 버전으로 갔는지가 사용자 단위로 고정돼 있어야 비교가 성립합니다.",
+    reason: "새 버전 몫을 따로 떼어 보려면 어느 요청이 어느 버전으로 갔는지가 사용자 단위로 고정돼 있어야 비교가 성립한다.",
   },
   {
     from: "deploy-sticky-version-routing",
     to: "deploy-rollback-is-change",
     relation: "enables",
-    reason: "비율을 0으로 돌리는 되돌리기는 고정됐던 사용자까지 옛 버전으로 옮기므로, 옛 버전이 지금 상태와 맞는지가 바로 문제가 됩니다.",
+    reason: "비율을 0으로 돌리는 되돌리기는 고정됐던 사용자까지 옛 버전으로 옮기므로, 옛 버전이 지금 상태와 맞는지가 바로 문제가 된다.",
   },
   {
     from: "deploy-expand-contract-migration",
     to: "deploy-rollback-is-change",
     relation: "enables",
-    reason: "더하기만 한 표 구조는 옛 버전이 무시하므로 롤백이 안전해지고, 같은 릴리스의 지우기는 롤백을 전체 장애로 바꿉니다.",
+    reason: "더하기만 한 표 구조는 옛 버전이 무시하므로 롤백이 안전해지고, 같은 릴리스의 지우기는 롤백을 전체 장애로 바꾼다.",
   },
   {
     from: "deploy-ddl-lock-queue",
     to: "deploy-expand-contract-migration",
     relation: "constrains",
-    reason: "확장 단계의 짧은 변경도 락 대기열로 요청을 멈출 수 있으므로 각 단계에 lock_timeout과 재시도를 붙여야 합니다.",
+    reason: "확장 단계의 짧은 변경도 락 대기열로 요청을 멈출 수 있으므로 각 단계에 lock_timeout과 재시도를 붙여야 한다.",
   },
   {
     from: "deploy-config-fast-path",
     to: "deploy-change-approval-lightweight",
     relation: "constrains",
-    reason: "사고가 승인 부족이 아니라 경로와 조건 확인의 부재에서 났으므로 승인은 무겁게가 아니라 기계로 확인되게 바꿉니다.",
+    reason: "사고가 승인 부족이 아니라 경로와 조건 확인의 부재에서 났으므로 승인은 무겁게가 아니라 기계로 확인되게 바꾼다.",
   },
   {
     from: "cloud-observability-iac-loop",
@@ -97643,7 +97643,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "iaccost-state-ledger-drift",
     to: "iaccost-state-lock-opt-in",
     relation: "prerequisite",
-    reason: "장부가 계획의 기준이라는 사실을 알아야 동시 쓰기로 장부가 깨지는 것이 왜 위험하고 잠금이 왜 필요한지 보입니다.",
+    reason: "장부가 계획의 기준이라는 사실을 알아야 동시 쓰기로 장부가 깨지는 것이 왜 위험하고 잠금이 왜 필요한지 보인다.",
   },
   {
     from: "blast-radius-least-privilege-boundary",
@@ -97655,13 +97655,13 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "iaccost-state-ledger-drift",
     to: "iaccost-state-plaintext-secret",
     relation: "contrasts",
-    reason: "장부를 잃는 위험과 장부가 새는 위험은 반대 방향이라, 원격 저장과 백업을 늘릴수록 읽기 권한 관리가 함께 필요합니다.",
+    reason: "장부를 잃는 위험과 장부가 새는 위험은 반대 방향이라, 원격 저장과 백업을 늘릴수록 읽기 권한 관리가 함께 필요하다.",
   },
   {
     from: "iaccost-nat-processing-charge",
     to: "iaccost-region-customer-pricing",
     relation: "prerequisite",
-    reason: "시간 요금, 처리 요금, 송신 요금이 따로 붙는 구조를 알아야 리전과 고객군마다 같은 트래픽을 같은 항목으로 다시 셀 수 있습니다.",
+    reason: "시간 요금, 처리 요금, 송신 요금이 따로 붙는 구조를 알아야 리전과 고객군마다 같은 트래픽을 같은 항목으로 다시 셀 수 있다.",
   },
   {
     from: "cloud-observability-iac-loop",
@@ -97673,13 +97673,13 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "iaccost-budget-alert-lag",
     to: "iaccost-nat-processing-charge",
     relation: "contrasts",
-    reason: "알림 지연은 몇 시간 안에 쌓이는 급한 비용의 문제이고 NAT 처리 요금은 매달 조용히 반복되는 구조 비용이라 대응 방식이 다릅니다.",
+    reason: "알림 지연은 몇 시간 안에 쌓이는 급한 비용의 문제이고 NAT 처리 요금은 매달 조용히 반복되는 구조 비용이라 대응 방식이 다르다.",
   },
   {
     from: "iaccost-public-cloud-certification-shift",
     to: "iaccost-region-customer-pricing",
     relation: "constrains",
-    reason: "공공 진입 조건이 고를 수 있는 사업자와 리전을 정하므로 공공 리전 단가를 민간 견적으로 옮기지 않는 경계가 생깁니다.",
+    reason: "공공 진입 조건이 고를 수 있는 사업자와 리전을 정하므로 공공 리전 단가를 민간 견적으로 옮기지 않는 경계가 생긴다.",
   },
   {
     from: "golden-signals-symptom-cause",
@@ -97697,25 +97697,25 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "oncall-page-actionability-rule",
     to: "oncall-severity-mobilization-switch",
     relation: "enables",
-    reason: "깨운 알림이 장애가 되면 다음 결정은 몇 명을 부를지이므로 등급을 동원 규모 스위치로 씁니다.",
+    reason: "깨운 알림이 장애가 되면 다음 결정은 몇 명을 부를지이므로 등급을 동원 규모 스위치로 쓴다.",
   },
   {
     from: "oncall-label-cardinality-cost",
     to: "oncall-dead-mans-switch",
     relation: "constrains",
-    reason: "라벨 하나가 감시 저장소를 죽여 안쪽 알림이 침묵할 수 있으므로 감시 대상 밖의 바깥 감시자가 필요해집니다.",
+    reason: "라벨 하나가 감시 저장소를 죽여 안쪽 알림이 침묵할 수 있으므로 감시 대상 밖의 바깥 감시자가 필요해진다.",
   },
   {
     from: "oncall-severity-mobilization-switch",
     to: "oncall-incident-command-roles",
     relation: "enables",
-    reason: "등급이 동원 범위를 정하면 모인 사람에게 지휘, 복구, 전파 역할을 나눠 주는 일이 이어집니다.",
+    reason: "등급이 동원 범위를 정하면 모인 사람에게 지휘, 복구, 전파 역할을 나눠 주는 일이 이어진다.",
   },
   {
     from: "oncall-dead-mans-switch",
     to: "oncall-alert-duration-metric",
     relation: "enables",
-    reason: "경보가 발동하지 않은 장애는 경보 지속 시간 지표에 잡히지 않으므로 감시 체계의 침묵을 먼저 경보로 바꿔야 합니다.",
+    reason: "경보가 발동하지 않은 장애는 경보 지속 시간 지표에 잡히지 않으므로 감시 체계의 침묵을 먼저 경보로 바꿔야 한다.",
   },
   {
     from: "slo-sli-error-budget",
@@ -97733,37 +97733,37 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "oncall-page-actionability-rule",
     to: "oncall-standby-working-time-test",
     relation: "constrains",
-    reason: "응답 시한과 호출 빈도를 정하는 알림 설계가 곧 온콜 대기가 근로시간으로 판단될지를 가르는 사실관계가 됩니다.",
+    reason: "응답 시한과 호출 빈도를 정하는 알림 설계가 곧 온콜 대기가 근로시간으로 판단될지를 가르는 사실관계가 된다.",
   },
   {
     from: "tls13-secure-channel",
     to: "expiry-lifetime-relative-renewal",
     relation: "prerequisite",
-    reason: "인증서가 연결 상대를 보증하는 원리를 알아야 그 인증서의 수명과 갱신 시점이 왜 서비스 가용성을 정하는지 보입니다.",
+    reason: "인증서가 연결 상대를 보증하는 원리를 알아야 그 인증서의 수명과 갱신 시점이 왜 서비스 가용성을 정하는지 보인다.",
   },
   {
     from: "expiry-lifetime-relative-renewal",
     to: "expiry-served-certificate-probe",
     relation: "prerequisite",
-    reason: "경고선을 갱신 시점의 남은 일수보다 아래에 두어야 바깥 측정의 경고가 헛경보가 아니라 자동화 실패 신호가 됩니다.",
+    reason: "경고선을 갱신 시점의 남은 일수보다 아래에 두어야 바깥 측정의 경고가 헛경보가 아니라 자동화 실패 신호가 된다.",
   },
   {
     from: "expiry-served-certificate-probe",
     to: "expiry-domain-renewal-failure-path",
     relation: "extends",
-    reason: "갱신 장치와 별개로 실제 만료일을 바깥에서 재는 원리를 도메인 등록 만료일과 결제 카드 만료일로 넓힙니다.",
+    reason: "갱신 장치와 별개로 실제 만료일을 바깥에서 재는 원리를 도메인 등록 만료일과 결제 카드 만료일로 넓힌다.",
   },
   {
     from: "expiry-domain-renewal-failure-path",
     to: "expiry-poisoned-dns-cache-residue",
     relation: "produces",
-    reason: "도메인이 만료되면 만료 처리용 네임서버의 답이 긴 TTL로 퍼져, 갱신 뒤에도 캐시 오염이 남는 장애 꼬리를 만듭니다.",
+    reason: "도메인이 만료되면 만료 처리용 네임서버의 답이 긴 TTL로 퍼져, 갱신 뒤에도 캐시 오염이 남는 장애 꼬리를 만든다.",
   },
   {
     from: "restore-dependency-consistency-point",
     to: "expiry-restore-proven-backup",
     relation: "prerequisite",
-    reason: "복원한 데이터가 서로 맞는 시점을 고르는 법을 알아야 실제 복원 시험의 성공 조건과 시퀀스 조정까지 정할 수 있습니다.",
+    reason: "복원한 데이터가 서로 맞는 시점을 고르는 법을 알아야 실제 복원 시험의 성공 조건과 시퀀스 조정까지 정할 수 있다.",
   },
   {
     from: "expiry-restore-proven-backup",
@@ -97775,31 +97775,31 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "backup-copy-failure-domain",
     to: "expiry-backup-permission-isolation",
     relation: "extends",
-    reason: "사본이 원본과 같은 장애 영역에 있으면 함께 잃는다는 원리를 물리 위치에서 클라우드 계정 권한의 거리로 넓힙니다.",
+    reason: "사본이 원본과 같은 장애 영역에 있으면 함께 잃는다는 원리를 물리 위치에서 클라우드 계정 권한의 거리로 넓힌다.",
   },
   {
     from: "expiry-served-certificate-probe",
     to: "expiry-integer-key-headroom",
     relation: "extends",
-    reason: "만료까지 남은 여유를 결과물에서 직접 재는 원리를 시간이 아니라 정수 키의 남은 값 비율에 적용합니다.",
+    reason: "만료까지 남은 여유를 결과물에서 직접 재는 원리를 시간이 아니라 정수 키의 남은 값 비율에 적용한다.",
   },
   {
     from: "expiry-served-certificate-probe",
     to: "expiry-continuous-utc-transition",
     relation: "contrasts",
-    reason: "인증서는 날짜가 계속 다가오지만 윤초는 2027년에 목록에서 빠지므로, 남는 위험인 옛 윤초 표와 벽시계 역행만 따로 감시합니다.",
+    reason: "인증서는 날짜가 계속 다가오지만 윤초는 2027년에 목록에서 빠지므로, 남는 위험인 옛 윤초 표와 벽시계 역행만 따로 감시한다.",
   },
   {
     from: "incident-state-severity-owner",
     to: "aiops-alert-owner-mapping",
     relation: "extends",
-    reason: "사고마다 상태·심각도·담당자를 정하는 대응 모형을 알림 단위의 자동 매핑과 세 단계 종료 기록으로 넓힙니다.",
+    reason: "사고마다 상태·심각도·담당자를 정하는 대응 모형을 알림 단위의 자동 매핑과 세 단계 종료 기록으로 넓힌다.",
   },
   {
     from: "aiops-alert-owner-mapping",
     to: "aiops-role-split-analysis-agent",
     relation: "prerequisite",
-    reason: "분석 결과를 받을 담당자와 서비스 경계가 정해져 있어야 분석 에이전트의 요약이 갈 곳과 비교할 범위가 생깁니다.",
+    reason: "분석 결과를 받을 담당자와 서비스 경계가 정해져 있어야 분석 에이전트의 요약이 갈 곳과 비교할 범위가 생긴다.",
   },
   {
     from: "golden-signals-symptom-cause",
@@ -97811,19 +97811,19 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "aiops-role-split-analysis-agent",
     to: "aiops-precision-first-suppression",
     relation: "enables",
-    reason: "검증자를 거친 결론에서 나온 신뢰도가 있어야 그 값을 임계와 견줘 말할지 침묵할지를 가를 수 있습니다.",
+    reason: "검증자를 거친 결론에서 나온 신뢰도가 있어야 그 값을 임계와 견줘 말할지 침묵할지를 가를 수 있다.",
   },
   {
     from: "aiops-backtest-leakage-noise",
     to: "aiops-precision-first-suppression",
     relation: "constrains",
-    reason: "누설과 깨끗한 신호로 부푼 평가셋에서 정한 임계는 실제 새벽 알림에서 너무 낮게 잡히므로 평가셋 품질이 임계를 묶습니다.",
+    reason: "누설과 깨끗한 신호로 부푼 평가셋에서 정한 임계는 실제 새벽 알림에서 너무 낮게 잡히므로 평가셋 품질이 임계를 묶는다.",
   },
   {
     from: "aiops-alert-owner-mapping",
     to: "aiops-backtest-leakage-noise",
     relation: "enables",
-    reason: "사람이 누른 대응 확인 완료 기록이 있어야 조용해진 것과 고친 것을 가른 정답으로 백테스트를 만들 수 있습니다.",
+    reason: "사람이 누른 대응 확인 완료 기록이 있어야 조용해진 것과 고친 것을 가른 정답으로 백테스트를 만들 수 있다.",
   },
   {
     from: "blast-radius-least-privilege-boundary",
@@ -97841,7 +97841,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "aiops-closed-action-guardrail",
     to: "aiops-rule-reinjection",
     relation: "contrasts",
-    reason: "지시문은 긴 세션에서 밀려나 권한을 대신하지 못하므로, 도구를 좁히는 장치와 규칙을 다시 넣는 장치는 서로 다른 층에서 따로 둡니다.",
+    reason: "지시문은 긴 세션에서 밀려나 권한을 대신하지 못하므로, 도구를 좁히는 장치와 규칙을 다시 넣는 장치는 서로 다른 층에서 따로 둔다.",
   },
   {
     from: "serving-latency-decomposition",
@@ -97853,31 +97853,31 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "aiops-llm-serving-ops-signals",
     to: "aiops-role-split-analysis-agent",
     relation: "constrains",
-    reason: "분석 에이전트는 장애 중에 가장 많이 호출되므로 그 뒤의 LLM 서버 상태가 분석의 가용성과 속도를 제한합니다.",
+    reason: "분석 에이전트는 장애 중에 가장 많이 호출되므로 그 뒤의 LLM 서버 상태가 분석의 가용성과 속도를 제한한다.",
   },
   {
     from: "aisec-lookup-failure-distinction",
     to: "aisec-deferred-verdict",
     relation: "enables",
-    reason: "못 찾은 결과를 상태별로 나눠 적어야 근거가 부족한 알림을 골라 보류로 보낼 수 있습니다.",
+    reason: "못 찾은 결과를 상태별로 나눠 적어야 근거가 부족한 알림을 골라 보류로 보낼 수 있다.",
   },
   {
     from: "aisec-separate-rebuttal-check",
     to: "aisec-deferred-verdict",
     relation: "produces",
-    reason: "반박 호출과 대조 코드가 근거 없는 판정을 찾아 결과를 보류로 바꾸므로 보류를 만드는 두 번째 장치가 됩니다.",
+    reason: "반박 호출과 대조 코드가 근거 없는 판정을 찾아 결과를 보류로 바꾸므로 보류를 만드는 두 번째 장치가 된다.",
   },
   {
     from: "aisec-collection-gap-diagnosis",
     to: "aisec-lookup-failure-distinction",
     relation: "extends",
-    reason: "수집이 끊긴 0건을 기록하는 데서 그치지 않고 왜 끊겼는지 찾아 채워야 같은 보류가 반복되지 않습니다.",
+    reason: "수집이 끊긴 0건을 기록하는 데서 그치지 않고 왜 끊겼는지 찾아 채워야 같은 보류가 반복되지 않는다.",
   },
   {
     from: "aisec-deferred-verdict",
     to: "aisec-staged-auto-close",
     relation: "prerequisite",
-    reason: "보류라는 정식 결과가 있어야 자동 종결을 일부 판정 종류에만 단계적으로 켤 수 있습니다.",
+    reason: "보류라는 정식 결과가 있어야 자동 종결을 일부 판정 종류에만 단계적으로 켤 수 있다.",
   },
   {
     from: "direct-vs-indirect-prompt-injection",
@@ -97889,13 +97889,13 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "egress-allowlist-enforcement",
     to: "aisec-release-age-cooldown",
     relation: "enables",
-    reason: "패키지 쿨다운은 모든 설치가 사내 저장소를 거칠 때만 의미가 있으므로, 외부 저장소로 바로 나가는 길부터 막아야 한다.",
+    reason: "패키지 쿨다운은 모든 설치가 내부 저장소를 거칠 때만 의미가 있으므로, 외부 저장소로 바로 나가는 길부터 막아야 한다.",
   },
   {
     from: "mcp-authorization-trust-boundary",
     to: "aisec-mcp-permission-control",
     relation: "extends",
-    reason: "도구 제안을 실행 권한으로 보지 않는 MCP 경계를 사내 등록 승인과 서비스 쪽 호출별 인가라는 운영 절차로 옮깁니다.",
+    reason: "도구 제안을 실행 권한으로 보지 않는 MCP 경계를 내부 등록 승인과 서비스 쪽 호출별 인가라는 운영 절차로 옮긴다.",
   },
   {
     from: "agent-approval-sandbox-separation",

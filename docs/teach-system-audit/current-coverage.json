@@ -8751,7 +8751,7 @@
     {
       "route": "cloud/aws-clf-c02-fast-study",
       "publicPath": "cs/cloud/aws-clf-c02-fast-study",
-      "title": "AWS CLF-C02 빠른 공부 지도: 역할과 시점으로 서비스를 가릅니다",
+      "title": "AWS CLF-C02 빠른 공부 지도: 역할과 시점으로 서비스를 가른다",
       "catalogIndex": 872,
       "status": "reviewed",
       "provenance": "post-checkpoint-registry",
@@ -8761,7 +8761,7 @@
     {
       "route": "cloud/aws-saa-c03-fast-study",
       "publicPath": "cs/cloud/aws-saa-c03-fast-study",
-      "title": "AWS SAA-C03 빠른 공부 지도: 제약표로 구조를 고릅니다",
+      "title": "AWS SAA-C03 빠른 공부 지도: 제약표로 구조를 고른다",
       "catalogIndex": 873,
       "status": "reviewed",
       "provenance": "post-checkpoint-registry",
@@ -8771,7 +8771,7 @@
     {
       "route": "cloud/aws-developer-cloudops-paths",
       "publicPath": "cs/cloud/aws-developer-cloudops-paths",
-      "title": "AWS DVA-C02와 SOA-C03: 개발과 CloudOps 경로를 가릅니다",
+      "title": "AWS DVA-C02와 SOA-C03: 개발과 CloudOps 경로를 가른다",
       "catalogIndex": 874,
       "status": "reviewed",
       "provenance": "post-checkpoint-registry",
@@ -8781,7 +8781,7 @@
     {
       "route": "cloud/azure-az900-fast-study",
       "publicPath": "cs/cloud/azure-az900-fast-study",
-      "title": "Azure AZ-900 빠른 공부 지도: 자원 계층과 관리 도구를 잇습니다",
+      "title": "Azure AZ-900 빠른 공부 지도: 자원 계층과 관리 도구 잇기",
       "catalogIndex": 875,
       "status": "reviewed",
       "provenance": "post-checkpoint-registry",
@@ -8791,7 +8791,7 @@
     {
       "route": "cloud/azure-az104-fast-study",
       "publicPath": "cs/cloud/azure-az104-fast-study",
-      "title": "Azure AZ-104 빠른 공부 지도: 만들고 끊고 복구합니다",
+      "title": "Azure AZ-104 빠른 공부 지도: 만들고 끊고 복구하기",
       "catalogIndex": 876,
       "status": "reviewed",
       "provenance": "post-checkpoint-registry",
@@ -8801,7 +8801,7 @@
     {
       "route": "cloud/azure-ai200-fast-study",
       "publicPath": "cs/cloud/azure-ai200-fast-study",
-      "title": "Azure AI-200 빠른 공부 지도: AI 백엔드 한 요청을 끝까지 잇습니다",
+      "title": "Azure AI-200 빠른 공부 지도: AI 백엔드 한 요청을 끝까지 잇는다",
       "catalogIndex": 877,
       "status": "reviewed",
       "provenance": "post-checkpoint-registry",
@@ -8811,7 +8811,7 @@
     {
       "route": "cloud/azure-architect-devops-paths",
       "publicPath": "cs/cloud/azure-architect-devops-paths",
-      "title": "Azure AZ-305와 AZ-400: 설계와 DevOps 경로를 가릅니다",
+      "title": "Azure AZ-305와 AZ-400: 설계와 DevOps 경로 가르기",
       "catalogIndex": 878,
       "status": "reviewed",
       "provenance": "post-checkpoint-registry",

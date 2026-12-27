@@ -101,8 +101,8 @@ export const SRE_BUDGET_SPEC: ShortExplainerSpec = {
         pulses: [ask("rate", "burn")],
         highlight: ["burn", "page"],
       },
-      takeaway: "**소진율** 15는 **호출 임계** 14.4를 넘는다",
-      narration: "오류율을 허용 0.1%로 나눈 소진율은 15다. 1시간 창의 호출 임계 14.4보다 커서 호출이 울린다.",
+      takeaway: "**소진율** 15여도 1시간 평균 13.33은 **호출 임계** 미달",
+      narration: "오류율을 허용 0.1%로 나눈 소진율은 15다. 하지만 40분째 1시간 평균은 13.33이라 호출 임계 14.4에 못 미친다.",
       mentions: ["소진율", "호출 임계", "14.4"],
     },
     {
@@ -302,11 +302,11 @@ export const SRE_LIMIT_SPEC: ShortExplainerSpec = {
   scenes: [
     {
       label: "경보",
-      title: "호출은 소진율에, 임계 경보는 ticket",
+      title: "호출은 소진율에, 여유 있는 임계는 ticket",
       subtitle: "요청이 적으면 튄다",
-      diagram: { nodes: [ALARM("소진율", "accent"), ALARM_GAP("몇 건에 튐"), TICKET("임계 경보")], edges: [{ from: "agap", to: "alarm" }, { from: "alarm", to: "ticket" }], highlight: ["alarm"] },
+      diagram: { nodes: [ALARM("소진율", "accent"), ALARM_GAP("몇 건에 튐"), TICKET("여유 있을 때")], edges: [{ from: "agap", to: "alarm" }, { from: "alarm", to: "ticket" }], highlight: ["alarm"] },
       takeaway: "**경보**의 소진율은 **저트래픽**에서 몇 건에도 튄다",
-      narration: "경보 호출은 소진율에 건다. 저트래픽 서비스는 몇 건의 실패로도 튀어 최소 요청 수 조건이 필요하다.",
+      narration: "경보 호출은 소진율에 건다. 임계 경보는 조치할 여유가 있으면 ticket, 없으면 선제 호출이다. 저트래픽 서비스는 몇 건의 실패로도 튀어 최소 요청 수 조건이 필요하다.",
       mentions: ["경보", "소진율", "저트래픽"],
     },
     {

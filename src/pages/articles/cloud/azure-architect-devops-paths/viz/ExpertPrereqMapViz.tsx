@@ -20,25 +20,25 @@ const SCENES = [
     label: "Solutions Architect Expert",
     summary: "AZ-305 + Administrator Associate",
     focus: "architect",
-    note: "AZ-305에 합격해도 Azure Administrator Associate가 없으면 Expert 자격이 나오지 않습니다. 두 조건을 모두 채워야 합니다.",
+    note: "AZ-305에 합격해도 Azure Administrator Associate가 없으면 Expert 자격은 나오지 않는다. 두 조건을 모두 채워야 한다.",
   },
   {
     label: "DevOps Engineer Expert",
     summary: "AZ-400 + 둘 중 하나",
     focus: "devops",
-    note: "AZ-400 합격만으로는 나오지 않습니다. Administrator Associate나 Developer Associate 중 하나가 선행 자격입니다.",
+    note: "AZ-400 합격만으로는 나오지 않는 자격이다. Administrator Associate나 Developer Associate 중 하나를 먼저 갖춰야 한다.",
   },
   {
     label: "AZ-204 폐지",
     summary: "2026-07-31 · 새로 준비하면 AZ-104",
     focus: "retired",
-    note: "Developer Associate를 얻던 AZ-204가 2026년 7월 31일 폐지됐으므로, DevOps Engineer Expert를 지금 새로 준비한다면 AZ-104로 Administrator Associate를 얻는 길이 현실적인 선행 경로입니다.",
+    note: "Developer Associate를 얻던 AZ-204가 2026년 7월 31일 폐지됐다. 그래서 DevOps Engineer Expert를 지금 새로 준비한다면 AZ-104로 Administrator Associate를 얻는 길이 현실적인 선행 경로다.",
   },
   {
     label: "AI-200은 아직 확인 대기",
     summary: "선행 자격 인정 여부 미확인",
     focus: "ai200",
-    note: "AI-200이 선행 자격으로 인정되는지는 공식 자격 페이지가 아직 갱신되지 않아 점선과 물음표로 두었습니다. 접수 전에 확인합니다.",
+    note: "공식 자격 페이지가 아직 갱신되지 않아 AI-200이 선행 자격으로 인정되는지는 점선과 물음표로 두었다. 접수 전에 확인해야 한다.",
   },
 ] as const satisfies readonly { label: string; summary: string; focus: Focus; note: string }[];
 
@@ -76,8 +76,8 @@ export default function ExpertPrereqMapViz() {
   return (
     <SceneShell
       eyebrow="Expert 자격의 선행 조건"
-      title="Expert 자격은 시험 하나가 아니라 두 조건을 함께 채워야 나옵니다"
-      description="왼쪽은 시험, 가운데는 Associate 자격, 오른쪽은 Expert 자격입니다. AZ-104는 Administrator Associate를 얻는 시험이고, AZ-204는 Developer Associate를 얻던 시험입니다. 6절 기준이며 조건은 바뀔 수 있습니다."
+      title="Expert 자격은 시험 하나가 아니라 두 조건을 함께 채워야 나온다"
+      description="왼쪽은 시험, 가운데는 Associate 자격, 오른쪽은 Expert 자격이다. AZ-104는 Administrator Associate를 얻는 시험이고, AZ-204는 Developer Associate를 얻던 시험이었다. 6절 기준이며 조건은 바뀔 수 있다."
       ariaLabel="Solutions Architect Expert와 DevOps Engineer Expert의 선행 자격, AZ-204 폐지와 AI-200 확인 대기"
       scenes={SCENES}
       render={(active) => {

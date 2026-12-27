@@ -3,38 +3,44 @@ import SceneShell from "./SceneShell";
 /**
  * 본문 대응: #comparison 첫 문단 — 리전 ⊃ 가용 영역, Security Group(자원 경계·상태 기반) vs
  * Network ACL(서브넷 경계·양방향 규칙), S3 객체 · EBS 한 실행 자원 · EFS 공유 파일.
- * 가용 영역 2개·실행 자원 2대는 그림을 위한 가정이다.
+ * 가용 영역 2개·실행 자원 2대는 그림을 위한 가정이다. 마지막 장면은 #comparison의 할인·중단 문단이다.
  */
 const SCENES = [
   {
     label: "리전 안에 가용 영역",
     short: "리전·AZ",
     summary: "지리 단위 ⊃ 장애 분리 단위",
-    note: "리전은 자원을 어느 지역에 둘지 정하는 지리적 단위이고, 가용 영역은 그 리전 안에서 장애를 나눠 담는 단위입니다. 그림에는 가용 영역을 두 개만 그렸습니다(가정).",
+    note: "리전은 자원을 어느 지역에 둘지 정하는 지리적 단위이고, 가용 영역은 그 안에서 장애를 나눠 담는 단위다. 그림에는 가용 영역을 두 개만 그렸다(가정).",
   },
   {
     label: "한 가용 영역에 장애",
     short: "AZ 장애",
     summary: "A 장애 · B는 영향 밖",
-    note: "장애 분리 단위라는 말은 A에 문제가 생겨도 같은 리전의 B까지 함께 끌려가지 않도록 나눴다는 뜻입니다. 그래서 같은 리전 안에서도 가용 영역을 나눠 배치하는 선택이 생깁니다.",
+    note: "장애 분리 단위란 A에 문제가 생겨도 같은 리전의 B까지 끌려가지 않게 나눴다는 뜻이다. 그래서 같은 리전 안에서도 가용 영역을 나눠 배치할지 고르게 된다.",
   },
   {
     label: "Security Group · 자원 경계",
     short: "SG",
     summary: "들어올 때 검사 · 응답은 자동 허용",
-    note: "Security Group은 실행 자원 하나를 감싸는 규칙입니다. ‘상태 기반’은 들어온 요청을 기억해 두었다가 그 요청의 응답이 나갈 때는 따로 규칙을 묻지 않고 통과시킨다는 뜻입니다.",
+    note: "Security Group은 실행 자원 하나를 감싸는 규칙이다. ‘상태 기반’이라 들어온 요청을 기억해 두었다가, 그 응답이 나갈 때는 규칙을 따로 묻지 않고 통과시킨다.",
   },
   {
     label: "Network ACL · 서브넷 경계",
     short: "NACL",
     summary: "들어올 때 검사 · 나갈 때 또 검사",
-    note: "Network ACL은 서브넷 전체의 경계에 걸리는 규칙입니다. ‘양방향 규칙’은 요청을 기억하지 않아 들어오는 규칙과 나가는 규칙을 각각 따로 맞춰야 응답까지 통과한다는 뜻입니다.",
+    note: "Network ACL은 서브넷 전체의 경계에 걸린다. 요청을 기억하지 않는 ‘양방향 규칙’이어서, 들어오는 규칙과 나가는 규칙을 각각 맞춰야 응답까지 통과한다.",
   },
   {
     label: "S3 · EBS · EFS",
     short: "저장소",
     summary: "객체 · 한 자원의 블록 · 공유 파일",
-    note: "EBS는 한 실행 자원에 붙는 블록, EFS는 여러 자원이 함께 여는 공유 파일입니다. S3는 어디에도 붙지 않고 키로 객체를 넣고 꺼냅니다.",
+    note: "EBS는 실행 자원 하나에 붙는 블록이고 EFS는 여러 자원이 함께 여는 공유 파일이다. S3는 어디에도 붙지 않은 채 키로 객체를 넣고 꺼낸다.",
+  },
+  {
+    label: "할인과 중단 가능성",
+    short: "가격",
+    summary: "할인이라도 조건이 다르다",
+    note: "Reserved Instances와 Savings Plans는 적용 대상과 유연성을 따로 확인한다. Spot은 중단될 수 있음을 받아들이는 작업에 쓰므로, 할인이라는 공통점만 보고 같은 답으로 두지 않는다.",
   },
 ] as const;
 
@@ -158,17 +164,34 @@ const LEGEND: Record<number, readonly (readonly [string, string, string])[]> = {
   ],
 };
 
+const PRICING = [
+  ["Reserved Instances", "적용 대상과 유연성을 따로 확인"],
+  ["Savings Plans", "적용 대상과 유연성을 따로 확인"],
+  ["Spot", "중단을 받아들이는 작업에 사용"],
+] as const;
+
 export default function RegionBoundaryMapViz() {
   return (
     <SceneShell
       eyebrow="자주 틀리는 쌍"
-      title="리전·가용 영역·두 방화벽 규칙·세 저장소를 한 지도에 놓습니다"
-      description="바깥 상자가 안쪽 상자를 담습니다. 점선 상자는 서브넷, 실행 자원을 바로 감싼 상자는 Security Group입니다. 가용 영역 두 개와 실행 자원 두 대는 그림용 가정입니다."
+      title="리전·방화벽 규칙·저장소 지도와 할인 조건"
+      description="바깥 상자가 안쪽 상자를 담는다. 점선 상자는 서브넷이고 실행 자원을 바로 감싼 상자는 Security Group이다. 가용 영역 두 개와 실행 자원 두 대는 그림용 가정이다."
       ariaLabel="리전 안 가용 영역, 서브넷 경계의 Network ACL, 자원 경계의 Security Group, 그리고 EBS·EFS·S3가 연결되는 범위"
       scenes={SCENES}
       render={(active) => (
         <div className="min-w-0">
-          <BoundaryMap active={active} />
+          {active === 5 ? (
+            <ul className="space-y-2 text-xs leading-5 sm:text-sm">
+              {PRICING.map(([name, check]) => (
+                <li key={name} className="min-w-0 rounded-md border border-border bg-background p-3">
+                  <strong className="block">{name}</strong>
+                  <span className="text-muted-foreground">{check}</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <BoundaryMap active={active} />
+          )}
           <ul className="mt-3 min-h-[3.25rem] space-y-1 text-xs leading-5 text-muted-foreground sm:text-sm">
             {(LEGEND[active] ?? []).map(([mark, color, text]) => (
               <li key={text} className="flex min-w-0 items-start gap-2">

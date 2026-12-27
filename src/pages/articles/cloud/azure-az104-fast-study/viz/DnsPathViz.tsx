@@ -17,7 +17,7 @@ const SCENES = [
     answer: "52.1.2.3",
     inside: false,
     lights: ["fail", "open", "open", "open", "open"] as readonly Light[],
-    note: "사설 끝점이 있어도 앱이 저장소 이름을 공개 주소로 해석하면 요청은 그 주소를 향하고, 1절처럼 timeout이 납니다. 첫 번째 관문인 DNS에서 이미 어긋났습니다.",
+    note: "사설 끝점을 만들어 두어도 앱이 저장소 이름을 공개 주소로 해석하면 요청은 그 주소로 가고, 1절처럼 timeout이 난다. 첫 관문인 DNS에서 벌써 어긋난 것이다.",
   },
   {
     label: "규칙만 넓히면",
@@ -25,7 +25,7 @@ const SCENES = [
     answer: "52.1.2.3",
     inside: false,
     lights: ["fail", "open", "wide", "open", "open"] as readonly Light[],
-    note: "1절의 관리자는 규칙만 넓혔습니다. 여기서는 NSG 규칙을 넓혔다고 가정합니다. 넓힌 규칙은 DNS 답을 바꾸지 않으므로 요청은 여전히 공개 주소를 향합니다. 8절 실습의 판독처럼 공개 IP가 나온 상태에서는 아직 NSG를 바꿀 근거가 없습니다.",
+    note: "1절의 관리자는 규칙만 넓혔다. 여기서는 그것이 NSG 규칙이었다고 가정한다. 규칙을 넓혀도 DNS 답은 바뀌지 않으니 요청은 여전히 공개 주소로 향한다. 8절 실습의 판독대로, 공개 IP가 나오는 상태에서는 아직 NSG를 바꿀 근거가 없다.",
   },
   {
     label: "DNS를 고치면 사설 끝점으로",
@@ -33,7 +33,7 @@ const SCENES = [
     answer: "10.20.1.7",
     inside: true,
     lights: ["pass", "pass", "open", "open", "open"] as readonly Light[],
-    note: "이름이 사설 끝점 주소로 풀리면 요청이 VNet 안에 머뭅니다. 8절 예시 출력처럼 실제 적용된 경로(유효 경로)도 10.20.1.0/24를 VNet 안으로 보내면 다음 관문으로 넘어가, 한 칸씩 첫 실패를 찾습니다. 앞 장면에서 근거 없이 넓힌 NSG 규칙은 7절처럼 최소 설정만 남기도록 되돌린 상태로 그렸습니다.",
+    note: "이름이 사설 끝점 주소로 풀리면 요청은 VNet 안에 머문다. 8절 예시 출력처럼 실제 적용된 경로(유효 경로)까지 10.20.1.0/24를 VNet 안으로 보내면 다음 관문으로 넘어가며 첫 실패를 한 칸씩 찾는다. 앞 장면에서 근거 없이 넓힌 NSG 규칙은 7절처럼 최소 설정만 남도록 되돌려 놓은 상태다.",
   },
 ] as const;
 
@@ -63,8 +63,8 @@ export default function DnsPathViz() {
   return (
     <SceneShell
       eyebrow="첫 실패 관문"
-      title="DNS 답 하나가 요청이 VNet 안에 머물지를 정합니다"
-      description="점선 상자가 VNet(Azure 안의 사설 네트워크)입니다. 사설 끝점은 VNet 안에 만든 저장소용 사설 주소입니다. 주소는 8절 실습의 예시 출력이며 실측이 아닙니다. 아래 다섯 칸이 이 절의 진단 순서이며, NSG는 서브넷이나 네트워크 인터페이스에 붙이는 허용·차단 규칙 묶음입니다."
+      title="요청이 VNet 안에 머무는지는 DNS 답 하나에 달렸다"
+      description="점선 상자는 VNet(Azure 안의 사설 네트워크)이고, 사설 끝점은 그 안에 만든 저장소용 사설 주소다. 주소는 8절 실습의 예시 출력이며 실측이 아니다. 아래 다섯 칸은 이 절의 진단 순서인데, NSG는 서브넷이나 네트워크 인터페이스에 붙이는 허용·차단 규칙 묶음을 말한다."
       ariaLabel="DNS 답에 따라 요청이 사설 끝점 또는 공개 주소로 향하는 경로와 다섯 관문의 통과 여부"
       scenes={SCENES}
       render={(active) => {

@@ -18,7 +18,6 @@ interface Scene {
   minute: string;
   sli: number; // 성공률 %
   p99: string;
-  page: boolean;
   causes: readonly Cause[];
   note: string;
 }
@@ -29,63 +28,58 @@ const SCENES: readonly Scene[] = [
     minute: "T+0",
     sli: 99.0,
     p99: "180 ms",
-    page: false,
     causes: [
       { name: "노드 PSI cpu some", value: "3%", hot: false },
       { name: "디스크 사용률", value: "61%", hot: false },
       { name: "OOM kill", value: "0", hot: false },
       { name: "재시작 수", value: "0", hot: false },
     ],
-    note: "SLI는 성공한 요청의 비율과 p99 지연이다. 3절의 가정대로 평소 오류율 1%가 깔려 있어 성공률은 99.0%이고, 원인 지표 네 개는 대시보드에만 머물며 아무것도 호출하지 않는다.",
+    note: "SLI는 성공한 요청의 비율과 p99 지연이다. 3절의 가정대로 평소 오류율 1%가 깔려 있어 성공률은 99.0%이고, 원인 지표는 호출하지 않지만, 평소 소진율 10이 6을 넘어 6h/30m 호출은 이미 켜져 있다.",
   },
   {
     label: "원인만 움직임",
     minute: "T+5분",
     sli: 99.0,
     p99: "190 ms",
-    page: false,
     causes: [
       { name: "노드 PSI cpu some", value: "3%", hot: false },
       { name: "디스크 사용률", value: "94%", hot: true },
       { name: "OOM kill", value: "0", hot: false },
       { name: "재시작 수", value: "0", hot: false },
     ],
-    note: "한 노드의 로그 디스크가 94%까지 찼지만 아직 사용자는 아무것도 못 느낀다. 여기서 호출하면 새벽에 사람을 깨우고도 할 일이 '지켜보기'뿐이라 경보 피로가 쌓인다. SRE 책은 '임박하고 확실한' 원인만 호출 대상으로 삼으라고 적는데, 디스크는 '4시간 뒤 가득 찬다'는 예측이 있으니 ticket으로 보낸다.",
+    note: "한 노드의 로그 디스크가 94%까지 찼지만 아직 사용자는 아무것도 못 느낀다. 예측은 '4시간 뒤 가득 찬다'이고 ticket 확인·조치가 그 전에 끝날 여유가 있다고(가정) 보아 호출 대신 ticket을 보낸다. 여유가 사라지면 실패 전이라도 선제 호출한다.",
   },
   {
-    label: "증상이 나타남 · 호출",
+    label: "증상이 나타남 · 새 호출 없음",
     minute: "T+4시간 5분",
     sli: 98.5,
     p99: "2,400 ms",
-    page: true,
     causes: [
       { name: "노드 PSI cpu some", value: "3%", hot: false },
       { name: "디스크 사용률", value: "100%", hot: true },
       { name: "OOM kill", value: "0", hot: false },
       { name: "재시작 수", value: "12", hot: true },
     ],
-    note: "디스크가 가득 차자 그 노드의 앱이 로그를 못 써 죽고 재시작을 되풀이한다. 성공률이 98.5%로 떨어지면서 오류율 1.5% ÷ 0.1% = 소진율 15가 1시간 창 임계 14.4를 넘어 호출이 울린다. 호출 문구가 '디스크 꽉 참'이 아닌 'API 성공률 SLO 소진'인 것은, 원인이 무엇이든 사용자가 겪는 일이 기준이기 때문이다.",
+    note: "ticket 미처리·선제 호출 누락(가정). 디스크가 가득 차자 그 노드의 앱이 로그를 못 써 죽고 재시작을 되풀이한다. 소진율은 15지만 1시간 평균은 40분째에도 13.33<14.4라 1h/5m은 안 울리고, 6h/30m은 원래 켜져 있다. 경보 설계가 어긋난 경우다.",
   },
   {
-    label: "호출받은 사람이 원인 보드로",
+    label: "on-call이 원인 보드로",
     minute: "T+4시간 7분",
     sli: 98.5,
     p99: "2,400 ms",
-    page: true,
     causes: [
       { name: "노드 PSI cpu some", value: "3%", hot: false },
       { name: "디스크 사용률", value: "100%", hot: true },
       { name: "OOM kill", value: "0", hot: false },
       { name: "재시작 수", value: "12", hot: true },
     ],
-    note: "on-call은 증상 경보에서 출발해 원인 대시보드로 내려간다. 네 지표 가운데 디스크와 재시작이 빨갛고 PSI·OOM은 조용하니, 리눅스 디스크 글의 '지운 파일을 붙잡은 프로세스' 진단으로 곧장 간다. 원인 지표가 '왜'를 빨리 찾게 해 주는 자리가 여기다.",
+    note: "(가정) on-call이 대시보드를 열어 성공률 98.5%와 p99 2,400 ms를 보고 원인 쪽으로 내려간다. 네 지표 가운데 디스크와 재시작이 빨갛고 PSI·OOM은 조용하니, 리눅스 디스크 글의 '지운 파일을 붙잡은 프로세스' 진단으로 곧장 간다. 원인 지표가 '왜'를 빨리 찾게 해 주는 자리가 여기다.",
   },
   {
     label: "한 층의 증상은 다른 층의 원인",
     minute: "T+4시간 45분",
     sli: 99.0,
     p99: "210 ms",
-    page: false,
     causes: [
       { name: "노드 PSI cpu some", value: "3%", hot: false },
       { name: "디스크 사용률", value: "58%", hot: false },
@@ -99,13 +93,13 @@ const SCENES: readonly Scene[] = [
 export default function SymptomCauseViz() {
   const scenes = useAnimatedScenes(SCENES.length, 5600);
   const scene = SCENES[scenes.active];
-  const sliColor = scene.page ? "#dc2626" : "#16a34a";
+  const sliColor = scene.sli < 99 ? "#dc2626" : "#16a34a";
 
   return (
     <VizFrame
       eyebrow="Symptom vs cause"
       title="호출은 사용자가 겪는 증상에 걸고, 서버 지표는 왜를 찾는 자리에 둔다"
-      description="왼쪽은 사용자 쪽 SLI(성공률·p99)와 호출 여부, 오른쪽은 같은 시각의 노드 원인 지표다. 빨간 칩은 임계를 넘은 지표다."
+      description="왼쪽은 사용자 쪽 SLI(성공률·p99)와 두 호출 조건의 상태, 오른쪽은 같은 시각의 노드 원인 지표다. 빨간 칩은 임계를 넘은 지표다."
       note="(가정) 서버 100대 위의 API, 30일 SLO 99.9%. 소진율 14.4(1시간 창)·6(6시간)·1(3일)의 다중 창 경보 표는 Kubernetes SRE 글에서 다룬다."
     >
       <div
@@ -139,9 +133,8 @@ export default function SymptomCauseViz() {
                 </div>
                 <div>
                   <dt className="text-muted-foreground">SLO 99.9% · 호출</dt>
-                  <dd className="font-black" style={{ color: scene.page ? "#dc2626" : "#64748b" }}>
-                    {scene.page ? "PAGE" : "조용"}
-                  </dd>
+                  <dd className="font-bold text-foreground">1h/5m 조용</dd>
+                  <dd className="font-bold" style={{ color: "#dc2626" }}>6h/30m 켜짐</dd>
                 </div>
               </dl>
             </div>

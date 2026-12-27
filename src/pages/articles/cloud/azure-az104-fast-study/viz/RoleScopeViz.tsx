@@ -16,7 +16,7 @@ const SCENES = [
     data: "",
     webAccess: "change" as Access,
     dataAccess: "change" as Access,
-    note: "Contributor는 자원을 바꿀 수 있는 역할입니다. 구독에 붙이면 아래 두 리소스 그룹의 12개가 모두 바뀔 수 있어, 읽기만 해야 할 data 4개까지 변경 대상이 됩니다.",
+    note: "Contributor는 자원을 바꿀 수 있는 역할이다. 이것을 구독에 붙이면 아래 두 리소스 그룹의 12개가 모두 바뀔 수 있어서, 읽기만 해야 할 data 4개까지 변경 대상에 들어간다.",
   },
   {
     label: "web 범위에 변경 역할",
@@ -26,7 +26,7 @@ const SCENES = [
     data: "",
     webAccess: "change" as Access,
     dataAccess: "none" as Access,
-    note: "구독 전체 할당을 빼고 역할을 web 리소스 그룹에 붙이면 그 안의 8개에만 닿습니다. 구독 할당을 남겨 두면 data 4개도 계속 변경 대상입니다. data 그룹에는 아직 아무 역할도 닿지 않습니다.",
+    note: "구독 전체 할당을 빼고 web 리소스 그룹에 역할을 붙이면 그 안의 8개에만 닿는다. 구독 할당을 남겨 두면 data 4개도 여전히 변경 대상이다. data 그룹에는 아직 어떤 역할도 닿지 않았다.",
   },
   {
     label: "data 범위에 읽기 역할",
@@ -36,7 +36,7 @@ const SCENES = [
     data: "Reader (읽기)",
     webAccess: "change" as Access,
     dataAccess: "read" as Access,
-    note: "data 리소스 그룹에 읽기 역할을 붙여 나머지 4개를 덮습니다. 운영 비상 권한은 이 두 할당에 섞지 않고 별도로 둡니다.",
+    note: "나머지 4개는 data 리소스 그룹에 읽기 역할을 붙여 덮는다. 운영 비상 권한은 이 두 할당에 섞지 않고 따로 둔다.",
   },
   {
     label: "유효 권한으로 확인",
@@ -46,7 +46,7 @@ const SCENES = [
     data: "Reader (읽기)",
     webAccess: "change" as Access,
     dataAccess: "read" as Access,
-    note: "유효 권한은 여러 범위의 역할 할당이 합쳐진 뒤 실제로 적용되는 결과입니다. 포털에 보이는 역할 이름 하나로 판단하지 않고, 실제 할당을 해석해 이 칸과 같은지 확인합니다.",
+    note: "여러 범위의 역할 할당이 합쳐진 뒤 실제로 적용되는 결과가 유효 권한이다. 포털에 보이는 역할 이름 하나로 판단할 것이 아니라, 실제 할당을 해석해 이 칸들과 같은지 확인해야 한다.",
   },
 ] as const;
 
@@ -85,8 +85,8 @@ export default function RoleScopeViz() {
   return (
     <SceneShell
       eyebrow="역할을 붙이는 범위"
-      title="역할을 붙인 상자 아래 자원만 그 권한을 받습니다"
-      description="칸 하나가 3절의 자원 하나이고, 칸 안 글자가 개발자가 그 자원에 할 수 있는 일입니다. 주황은 변경, 파란 테두리는 읽기, 점선은 권한 없음입니다."
+      title="역할을 붙인 상자 아래 자원만 그 권한을 받는다"
+      description="칸 하나가 3절의 자원 하나이고, 칸 안 글자는 개발자가 그 자원에 할 수 있는 일이다. 주황은 변경, 파란 테두리는 읽기, 점선은 권한이 없다는 뜻이다."
       ariaLabel="구독, web 리소스 그룹 8개, data 리소스 그룹 4개에 역할을 붙였을 때 개발자의 자원별 권한"
       scenes={SCENES}
       render={(active) => {

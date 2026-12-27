@@ -9,9 +9,9 @@ const MUTED = "#94a3b8";
 const TEXT = "#64748b";
 
 const SCENES = [
-  { label: "SQS: 보관하고, 소비자가 가져갑니다", summary: "보관 → 가져감", note: "보낸 작업은 큐에 보관됩니다. 받는 쪽이 밀어 받는 것이 아니라, 소비자가 큐에서 작업을 가져갑니다." },
-  { label: "SNS: 한 메시지를 여러 구독자에게 밀어냅니다", summary: "1개 → 구독자마다 1개씩", note: "구독자는 이 메시지를 받겠다고 등록한 대상입니다. 메시지 하나가 등록된 구독자 모두에게 각각 전달됩니다. 구독자 셋은 가정입니다." },
-  { label: "Kinesis: 순서 있는 흐름을 처리합니다", summary: "1 → 2 → 3 → 4 순서", note: "데이터가 들어온 순서대로 이어진 흐름(스트림)을 소비자가 그 순서대로 처리합니다. 본문 표현대로 순서 있는 스트림 처리에 맞습니다." },
+  { label: "SQS: 보관하고, 소비자가 가져간다", summary: "보관 → 가져감", note: "보낸 작업은 큐에 보관된다. 받는 쪽에 밀어 넣는 방식이 아니라 소비자가 큐에서 작업을 가져간다." },
+  { label: "SNS: 한 메시지를 여러 구독자에게", summary: "1개 → 구독자마다 1개씩", note: "구독자는 이 메시지를 받겠다고 등록한 대상이다. 메시지 하나가 등록된 구독자 모두에게 각각 전달된다. 구독자 셋은 가정이다." },
+  { label: "Kinesis: 순서 있는 흐름 처리", summary: "1 → 2 → 3 → 4 순서", note: "데이터가 들어온 순서대로 이어진 흐름(스트림)을 소비자가 그 순서 그대로 처리한다. 본문 표현대로 순서 있는 스트림 처리에 맞는다." },
 ] as const;
 
 function Box({ x, y, w, h, label, strong = false }: { x: number; y: number; w: number; h: number; label: string; strong?: boolean }) {
@@ -138,8 +138,8 @@ export default function MessagingDirectionViz() {
   return (
     <SceneShell
       eyebrow="메시징 셋의 이동 방향"
-      title="같은 ‘메시징’이라도 메시지가 움직이는 방식이 다릅니다"
-      description="회색 상자가 보내는 쪽, 파란 상자가 받는 쪽입니다. 파란 화살표는 메시지가 실제로 넘어가는 방향이고, 칸 하나가 메시지 하나입니다."
+      title="같은 ‘메시징’, 다른 이동 방식"
+      description="회색 상자가 보내는 쪽, 파란 상자가 받는 쪽이다. 파란 화살표는 메시지가 실제로 넘어가는 방향을 가리키며, 칸 하나가 메시지 하나다."
       ariaLabel="SQS 보관과 가져감, SNS 여러 구독자 전달, Kinesis 순서 처리 비교"
       scenes={SCENES}
       render={(active) => (

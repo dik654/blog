@@ -15,28 +15,28 @@ const SCENES = [
     summary: "한 데이터센터 안에서 나눔",
     focus: "set" as const,
     down: "none" as Down,
-    note: "장애 도메인은 전원과 네트워크 스위치를 함께 쓰는 하드웨어 묶음이고, 업데이트 도메인은 계획된 유지 관리 때 함께 재시작되는 묶음입니다. Availability Set은 VM을 이 묶음들에 나눠 놓지만 모두 한 데이터센터 안에 있습니다.",
+    note: "장애 도메인은 전원과 네트워크 스위치를 함께 쓰는 하드웨어 묶음이고, 업데이트 도메인은 계획된 유지 관리 때 함께 재시작되는 묶음이다. Availability Set은 VM을 이 묶음들에 나눠 놓지만, 어느 VM이든 한 데이터센터 안에 있다.",
   },
   {
     label: "Set · 장애 도메인 하나가 멈추면",
     summary: "VM 1대 멈춤 · 1대 남음",
     focus: "set" as const,
     down: "rack" as Down,
-    note: "같은 하드웨어 묶음을 쓰는 VM만 멈추고, 다른 장애 도메인의 VM은 계속 돕니다. 이것이 Availability Set이 막는 범위입니다.",
+    note: "같은 하드웨어 묶음을 쓰는 VM만 멈추고 다른 장애 도메인의 VM은 계속 돈다. Availability Set이 막아 주는 범위가 여기까지다.",
   },
   {
     label: "Availability Zone",
     summary: "리전 안의 떨어진 위치에 나눔",
     focus: "zone" as const,
     down: "none" as Down,
-    note: "Availability Zone은 같은 리전 안에서 물리적으로 분리된 위치입니다. 3절 사례가 웹 앱을 두 영역에 배치한 것이 이 방식입니다.",
+    note: "Availability Zone은 같은 리전 안에서 물리적으로 분리된 위치다. 3절 사례가 웹 앱을 두 영역에 배치한 것이 바로 이 방식이다.",
   },
   {
     label: "위치 하나가 통째로 멈추면",
     summary: "Set 2대 모두 영향 · Zone 1대 남음",
     focus: "both" as const,
     down: "site" as Down,
-    note: "Set의 VM은 모두 한 데이터센터 안에 있으므로 그 데이터센터 전체가 멈추는 사건은 Set의 분산 범위 밖입니다. 영역에 나눈 VM은 다른 위치에 있어 한 영역이 멈춰도 다른 영역의 VM이 남습니다.",
+    note: "Set의 VM은 모두 한 데이터센터 안에 있으니, 그 데이터센터 전체가 멈추는 사건은 Set의 분산 범위를 벗어난다. 영역에 나눈 VM은 서로 다른 위치에 있어서 한 영역이 멈춰도 다른 영역의 VM이 남는다.",
   },
 ] as const;
 
@@ -72,8 +72,8 @@ export default function AvailabilityPlacementViz() {
   return (
     <SceneShell
       eyebrow="가용성 배치"
-      title="Availability Set과 Zone은 나누는 범위가 다릅니다"
-      description="Set 쪽은 VM 2대를 한 데이터센터 안 두 장애 도메인에, Zone 쪽은 리전 안 두 영역에 나눈 그림입니다. VM과 장애 도메인 수는 가정이고, 영역 2개는 3절 사례를 따랐습니다."
+      title="Availability Set과 Zone은 나누는 범위가 다르다"
+      description="VM 2대를 Set 쪽은 한 데이터센터 안의 두 장애 도메인에, Zone 쪽은 리전 안의 두 영역에 나눠 놓았다. VM과 장애 도메인 수는 가정이고, 영역 2개는 3절 사례를 따랐다."
       ariaLabel="Availability Set과 Availability Zone에 VM을 나눴을 때 장애 범위별로 남는 VM"
       scenes={SCENES}
       render={(active) => {

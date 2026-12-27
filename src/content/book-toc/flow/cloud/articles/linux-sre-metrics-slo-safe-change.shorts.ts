@@ -81,17 +81,17 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
     },
     {
       label: "호출",
-      title: "디스크 94%는 조용하고 98.5%는 울린다",
+      title: "94%는 원인, 98.5%는 증상",
       subtitle: "4절 · 증상과 원인",
       diagram: {
-        nodes: [REQ("실패를 겪음"), SLO("43.2분"), SIG("98.5% 호출", "warn"), CAUSE("디스크 94%", "accent"), PIPE("변경 고리"), TIMER("06:00 설치"), TOIL("노동 고리")],
+        nodes: [REQ("실패를 겪음"), SLO("43.2분"), SIG("98.5% 증상", "warn"), CAUSE("디스크 94%", "accent"), PIPE("변경 고리"), TIMER("06:00 설치"), TOIL("노동 고리")],
         edges: [...WATCH],
         pulses: [ask("sig", "cause")],
         zoom: ZOOM,
         highlight: ["sig", "cause"],
       },
       takeaway: "호출은 **증상 지표**에, **원인 지표**는 '왜'를 찾는 곳에",
-      narration: "디스크 94%는 사용자가 아직 모르는 원인 지표다. 성공률이 98.5%로 떨어지면 증상 지표가 사람을 부르고, 불려 온 사람은 원인 지표를 보고 이유를 좁힌다.",
+      narration: "디스크 94%는 실패 전의 원인 지표라, 포화 전에 조치할 여유가 있으면 ticket이면 된다. 증상 지표가 98.5%여도 이 수치의 1h/5m 호출은 안 울리고 6h/30m은 원래 켜져 있어, 원인 지표는 사람이 열어 본다.",
       mentions: ["증상 지표", "원인 지표", "98.5%"],
     },
     {
@@ -192,7 +192,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         highlight: ["pipe", "drift"],
       },
       takeaway: "**drift** 감지는 적어 둔 상태만 비교한다",
-      narration: "호출은 증상 지표에 걸고 변경은 파이프라인 한 경로로 모은다. 다만 요청 하나의 실패에도 튀는 저트래픽 서비스가 있고, drift 감지는 적지 않은 값을 놓친다.",
+      narration: "여유 없는 임박한 원인이 아니면 호출은 증상 지표에 걸고, 변경은 파이프라인 한 경로로 모은다. 다만 요청 하나의 실패에도 튀는 저트래픽 서비스가 있고, drift 감지는 적지 않은 값을 놓친다.",
       mentions: ["증상 지표", "파이프라인", "요청 하나", "drift"],
     },
     {

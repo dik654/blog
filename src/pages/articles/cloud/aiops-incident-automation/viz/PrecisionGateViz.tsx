@@ -17,13 +17,13 @@ const GATED: Cell[] = ALL.map((cell, i) => ([1, 3, 6, 8, 10, 13, 15, 19].include
 const SCENES: readonly Scene[] = [
   { label: "모두 말함", cells: ALL, summary: "20건 말함 · 16건 맞음 · 4건 틀림", warn: true, humanFocus: false },
   { label: "임계를 건 뒤", cells: GATED, summary: "12건 말함 · 11건 맞음 · 1건 틀림", warn: false, humanFocus: false },
-  { label: "사람 몫", cells: GATED, summary: "말하지 않은 8건은 담당자가 처음부터 봅니다", warn: false, humanFocus: true },
+  { label: "사람 몫", cells: GATED, summary: "말하지 않은 8건은 담당자가 처음부터 본다", warn: false, humanFocus: true },
 ];
 
 const NOTES = [
-  "AI가 알림마다 원인을 말합니다. 열에 여덟이 맞아도 하루 네 번은 담당자를 엉뚱한 곳으로 보냅니다.",
-  "신뢰도가 낮은 8건에는 말하지 않습니다. 틀린 요약은 4건에서 1건으로 줄고, 말한 것의 적중률은 약 92%가 됩니다.",
-  "대가는 침묵한 8건입니다. 그중 맞혔을 5건의 도움도 함께 버렸고, 그 알림은 사람이 요약 없이 처음부터 봅니다.",
+  "AI가 알림마다 원인을 말한다. 열에 여덟이 맞아도 하루 네 번은 담당자를 엉뚱한 곳으로 보낸다.",
+  "신뢰도가 낮은 8건에는 말하지 않는다. 틀린 요약은 4건에서 1건으로 줄고, 말한 것의 적중률은 약 92%가 된다.",
+  "대가는 침묵한 8건이다. 그중 맞혔을 5건의 도움도 함께 버렸고, 그 알림은 사람이 요약 없이 처음부터 본다.",
 ] as const;
 
 function CellBox({ cell, humanFocus }: { cell: Cell; humanFocus: boolean }) {
@@ -47,9 +47,9 @@ export default function PrecisionGateViz() {
   return (
     <VizFrame
       eyebrow="하루 알림 20건과 AI 요약"
-      title="덜 말할수록 말한 것을 믿게 됩니다"
-      description="하루 20건은 공개된 평균이고, 80% 적중과 임계 뒤 12건 발언은 계산을 보이려고 정한 값입니다(가정)."
-      note="칸 하나가 알림 한 건입니다. 어느 칸이 틀리는지는 단순화를 위해 고정해 두었습니다."
+      title="덜 말할수록 말한 것을 믿게 된다"
+      description="하루 20건은 공개된 평균이고, 80% 적중과 임계 뒤 12건 발언은 계산을 보이려고 정한 값이다(가정)."
+      note="칸 하나가 알림 한 건이다. 어느 칸이 틀리는지는 단순화를 위해 고정해 두었다."
     >
       <div
         id={scene.playbackId}

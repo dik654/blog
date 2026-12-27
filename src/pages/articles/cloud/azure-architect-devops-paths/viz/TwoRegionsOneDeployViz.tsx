@@ -16,28 +16,28 @@ type Step = "recover" | "push" | "both" | "gaps";
 
 const SCENES = [
   {
-    label: "복구 구조는 맞았습니다",
+    label: "복구 구조는 맞았다",
     summary: "한 지역이 멈추면 다른 지역이 받음",
     step: "recover",
-    note: "두 지역에 같은 서비스를 두고, 한 지역에 장애가 나면 다른 지역으로 넘어가 복구하는 구조입니다. 지역 하나만 망가지는 경우에는 이 구조가 버팁니다.",
+    note: "두 지역에 같은 서비스를 두고, 한 지역에 장애가 나면 다른 지역으로 넘어가 복구하는 구조다. 지역 하나만 망가지는 경우라면 이 구조가 버틴다.",
   },
   {
     label: "같은 pipeline이 동시에 배포",
     summary: "잘못된 설정 → 지역 A·B 동시",
     step: "push",
-    note: "pipeline은 변경을 빌드·시험·배포까지 자동으로 흘려보내는 절차입니다. 이 사건에서는 한 pipeline이 잘못된 설정을 두 지역에 같은 때 내보냈습니다.",
+    note: "pipeline은 변경을 빌드·시험·배포까지 자동으로 흘려보내는 절차다. 이 사건에서는 한 pipeline이 잘못된 설정을 두 지역에 같은 때 내보냈다.",
   },
   {
     label: "두 지역이 함께 망가짐",
     summary: "넘어갈 지역이 남지 않음",
     step: "both",
-    note: "두 지역이 같은 잘못된 설정을 받았으므로 둘 다 실패합니다. 복구 구조는 다른 지역이 살아 있다는 전제에 기대는데, 그 전제가 같은 배포 한 번에 무너졌습니다.",
+    note: "두 지역이 같은 잘못된 설정을 받았으니 둘 다 실패한다. 복구 구조는 다른 지역이 살아 있다는 전제에 기대는데, 그 전제가 같은 배포 한 번에 무너졌다.",
   },
   {
     label: "비어 있던 두 결정",
     summary: "ring·승인 미정 · 복구 목표 모름",
     step: "gaps",
-    note: "배포 ring은 변경을 한꺼번에 보내지 않고 묶음별로 차례로 넓혀 가는 배포 단위입니다. 1절은 구조를 고른 사람이 ring과 승인 단계를 정하지 않았고, 전달을 맡은 사람은 지역별 복구 목표를 몰랐다고 적습니다.",
+    note: "배포 ring은 변경을 한꺼번에 보내지 않고 묶음별로 차례차례 넓혀 가는 배포 단위다. 1절에 따르면 구조를 고른 사람은 ring과 승인 단계를 정하지 않았고, 전달을 맡은 사람은 지역별 복구 목표를 몰랐다.",
   },
 ] as const satisfies readonly { label: string; summary: string; step: Step; note: string }[];
 
@@ -58,8 +58,8 @@ export default function TwoRegionsOneDeployViz() {
   return (
     <SceneShell
       eyebrow="배포 한 번, 두 지역"
-      title="복구 구조가 있어도 같은 배포가 두 지역을 함께 멈출 수 있습니다"
-      description="1절의 가정 사건입니다. 위가 배포 pipeline, 아래 두 칸이 서비스를 둔 두 지역이며 '지역 A·B'는 그림용 이름입니다."
+      title="복구 구조가 있어도 같은 배포가 두 지역을 함께 멈출 수 있다"
+      description="1절의 가정 사건이다. 위는 배포 pipeline, 아래 두 칸은 서비스를 둔 두 지역이고 '지역 A·B'는 그림용 이름이다."
       ariaLabel="두 지역 복구 구조와, 같은 pipeline의 동시 배포로 두 지역이 함께 실패하는 과정"
       scenes={SCENES}
       render={(active) => {

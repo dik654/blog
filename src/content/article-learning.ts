@@ -265172,10 +265172,10 @@ export const ARTICLE_LEARNING: Readonly<
   "cloud/aws-clf-c02-fast-study": {
     entryLevel: false,
     entryNote:
-      "90분에 65문항이면 문항당 평균 약 83초이며 50문항은 채점, 15문항은 미채점입니다.",
+      "90분에 65문항이면 문항당 평균 약 83초이고, 50문항은 채점, 15문항은 미채점이다.",
     recursiveTeaching: true,
     coreIdea:
-      "CLF-C02는 문제의 요구 동사와 시점·책임을 찾아 클라우드 개념·보안·기술·비용의 역할 상자에 넣고 가까운 서비스를 입력과 출력으로 구분하면 빠르게 준비할 수 있습니다.",
+      "CLF-C02는 문제의 요구 동사와 시점·책임을 찾아 클라우드 개념·보안·기술·비용의 역할 상자에 넣고, 가까운 서비스를 입력과 출력으로 구분하면 빠르게 준비할 수 있다.",
     assumedKnowledge: [
       {
         id: "cloud-shared-responsibility-boundary",
@@ -265185,11 +265185,11 @@ export const ARTICLE_LEARNING: Readonly<
     introducedHere: [
       {
         id: "aws-clf-role-map",
-        role: "AWS 서비스를 실행·저장·망·보안·관측·비용처럼 문제에서 맡는 역할로 묶어 시험 보기를 줄입니다.",
+        role: "AWS 서비스를 실행·저장·망·보안·관측·비용처럼 문제에서 맡는 역할로 묶어 시험 보기를 줄인다.",
       },
       {
         id: "aws-clf-domain-time-strategy",
-        role: "90분 65문항, 문항당 약 83초를 공식 영역 비중에 맞춰 1차 확정·표시·재검토로 나눕니다.",
+        role: "90분 65문항, 문항당 약 83초를 공식 영역 비중에 맞춰 1차 확정·표시·재검토로 나눈다.",
       },
     ],
     conceptExplanations: [
@@ -265197,64 +265197,64 @@ export const ARTICLE_LEARNING: Readonly<
         id: "aws-clf-role-map",
         sectionId: "names",
         intuition:
-          "AWS 서비스를 실행·저장·망·보안·관측·비용처럼 문제에서 맡는 역할과 시점으로 묶는 학습 지도입니다.",
+          "AWS 서비스를 실행·저장·망·보안·관측·비용처럼 문제에서 맡는 역할과 시점으로 묶는 학습 지도다.",
         workedExample:
-          "배포 전 비용 예상은 Pricing Calculator, 실제 추세는 Cost Explorer, 한도 경보는 Budgets로 가릅니다.",
-        boundary: "공식 서비스 목록의 순서가 출제 중요도를 뜻하지 않습니다.",
+          "배포 전 비용 예상은 Pricing Calculator, 실제 추세는 Cost Explorer, 한도 경보는 Budgets로 가른다.",
+        boundary: "공식 서비스 목록의 순서가 출제 중요도를 뜻하지는 않는다.",
         causalTrace: {
           answer:
-            "AWS CLF-C02 role map은 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶습니다.",
+            "AWS CLF-C02 role map은 이 글의 작은 사례에서 되풀이할 판단을 한 이름으로 묶은 것이다.",
           followUpQuestion:
-            "그 판단을 실제 요청이나 변경에 어느 순서로 적용해야 하나요?",
+            "그 판단을 실제 요청이나 변경에 어떤 순서로 적용해야 할까?",
           bottleneck:
-            "서비스 이름과 설정을 나열하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵습니다.",
+            "서비스 이름과 설정만 늘어놓으면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵다.",
           mechanism:
-            "배포 전 비용 예상은 Pricing Calculator, 실제 추세는 Cost Explorer, 한도 경보는 Budgets로 가릅니다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록합니다.",
+            "배포 전 비용 예상은 Pricing Calculator, 실제 추세는 Cost Explorer, 한도 경보는 Budgets로 가른다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록한다.",
           remainingCost:
-            "공식 서비스 목록의 순서가 출제 중요도를 뜻하지 않습니다.",
+            "공식 서비스 목록의 순서가 출제 중요도를 뜻하지는 않는다.",
           decisionRule:
-            "공식 범위와 실제 요구를 모두 만족하고 남는 운영 비용을 설명할 수 있는 선택만 남깁니다.",
+            "공식 범위와 실제 요구를 모두 만족하면서 남는 운영 비용까지 설명할 수 있는 선택만 남긴다.",
         },
       },
       {
         id: "aws-clf-domain-time-strategy",
         sectionId: "names",
         intuition:
-          "공식 영역 비중과 65문항의 제한 시간에 맞춰 1차 확정·표시·재검토와 오답 규칙을 운영하는 방법입니다.",
+          "공식 영역 비중과 65문항의 제한 시간에 맞춰 1차 확정·표시·재검토와 오답 규칙을 운영하는 방법이다.",
         workedExample:
-          "기술 34%와 보안 30%를 우선 닫고 문항당 평균 83초를 넘긴 문제는 다시 봅니다.",
+          "기술 34%와 보안 30%를 우선 끝내고, 문항당 평균 83초를 넘긴 문제는 다시 본다.",
         boundary:
-          "환산 합격선과 영역 비중이 실제 문항 수를 정확히 예고하지는 않습니다.",
+          "환산 합격선과 영역 비중이 실제 문항 수를 정확히 예고하지는 않는다.",
         causalTrace: {
           answer:
-            "AWS CLF-C02 domain and time strategy은 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶습니다.",
+            "AWS CLF-C02 domain and time strategy는 이 글의 작은 사례에서 되풀이할 판단을 한 이름으로 묶은 것이다.",
           followUpQuestion:
-            "그 판단을 실제 요청이나 변경에 어느 순서로 적용해야 하나요?",
+            "그 판단을 실제 요청이나 변경에 어떤 순서로 적용해야 할까?",
           bottleneck:
-            "서비스 이름과 설정을 나열하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵습니다.",
+            "서비스 이름과 설정만 늘어놓으면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵다.",
           mechanism:
-            "기술 34%와 보안 30%를 우선 닫고 문항당 평균 83초를 넘긴 문제는 다시 봅니다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록합니다.",
+            "기술 34%와 보안 30%를 우선 끝내고, 문항당 평균 83초를 넘긴 문제는 다시 본다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록한다.",
           remainingCost:
-            "환산 합격선과 영역 비중이 실제 문항 수를 정확히 예고하지는 않습니다.",
+            "환산 합격선과 영역 비중이 실제 문항 수를 정확히 예고하지는 않는다.",
           decisionRule:
-            "공식 범위와 실제 요구를 모두 만족하고 남는 운영 비용을 설명할 수 있는 선택만 남깁니다.",
+            "공식 범위와 실제 요구를 모두 만족하면서 남는 운영 비용까지 설명할 수 있는 선택만 남긴다.",
         },
       },
     ],
     conceptStages: [
       {
         label: "요구와 작은 사례",
-        relation: "요구를 수치와 행동으로 고정합니다.",
+        relation: "요구를 수치와 행동으로 고정한다.",
         concepts: ["cloud-shared-responsibility-boundary", "aws-clf-role-map"],
       },
       {
         label: "판단 절차",
-        relation: "서비스 이름 전에 역할·범위·실패 경계를 순서대로 적용합니다.",
+        relation: "서비스 이름보다 먼저 역할·범위·실패 경계를 차례로 적용한다.",
         concepts: ["aws-clf-role-map", "aws-clf-domain-time-strategy"],
       },
       {
         label: "공식 범위와 검증",
-        relation: "공식 가이드와 실제 실습 결과로 선택을 다시 확인합니다.",
+        relation: "공식 가이드와 실제 실습 결과로 선택을 다시 확인한다.",
         concepts: ["aws-clf-role-map", "aws-clf-domain-time-strategy"],
       },
     ],
@@ -265262,9 +265262,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "90분에 65문항이면 문항당 평균 약 83초이며 50문항은 채점, 15문항은 미채점입니다. 계산이나 순서를 다시 쓰고 각 수의 뜻을 설명하세요.",
+          "90분에 65문항이면 문항당 평균 약 83초이고, 50문항은 채점, 15문항은 미채점이다. 계산이나 순서를 다시 쓰고 각 수의 뜻을 설명해 보자.",
         answerChecklist: [
-          "90분에 65문항이면 문항당 평균 약 83초이며 50문항은 채점, 15문항은 미채점입니다.",
+          "90분에 65문항이면 문항당 평균 약 83초이고, 50문항은 채점, 15문항은 미채점이다.",
           "설명용 가정과 공식 시험 수치 구분",
           "입력과 출력 단위",
         ],
@@ -265273,10 +265273,10 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "AWS CLF-C02 role map의 역할을 본문 사례로 설명하세요.",
+        question: "AWS CLF-C02 role map은 어떤 역할을 하는지 본문 사례로 설명해 보자.",
         answerChecklist: [
-          "AWS 서비스를 실행·저장·망·보안·관측·비용처럼 문제에서 맡는 역할과 시점으로 묶는 학습 지도입니다.",
-          "배포 전 비용 예상은 Pricing Calculator, 실제 추세는 Cost Explorer, 한도 경보는 Budgets로 가릅니다.",
+          "AWS 서비스를 실행·저장·망·보안·관측·비용처럼 문제에서 맡는 역할과 시점으로 묶는 학습 지도다.",
+          "배포 전 비용 예상은 Pricing Calculator, 실제 추세는 Cost Explorer, 한도 경보는 Budgets로 가른다.",
         ],
         requiredConcepts: ["aws-clf-role-map"],
         sectionId: "names",
@@ -265284,10 +265284,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "AWS CLF-C02 domain and time strategy이 앞 단계의 결과를 어떻게 이어받는지 설명하세요.",
+          "AWS CLF-C02 domain and time strategy는 앞 단계의 결과를 어떻게 이어받는가?",
         answerChecklist: [
-          "공식 영역 비중과 65문항의 제한 시간에 맞춰 1차 확정·표시·재검토와 오답 규칙을 운영하는 방법입니다.",
-          "기술 34%와 보안 30%를 우선 닫고 문항당 평균 83초를 넘긴 문제는 다시 봅니다.",
+          "공식 영역 비중과 65문항의 제한 시간에 맞춰 1차 확정·표시·재검토와 오답 규칙을 운영하는 방법이다.",
+          "기술 34%와 보안 30%를 우선 끝내고, 문항당 평균 83초를 넘긴 문제는 다시 본다.",
         ],
         requiredConcepts: ["aws-clf-role-map", "aws-clf-domain-time-strategy"],
         sectionId: "mechanism",
@@ -265295,9 +265295,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "AWS Certified Cloud Practitioner Exam Guide (CLF-C02)이 이 글에서 직접 뒷받침하는 범위를 설명하세요.",
+          "AWS Certified Cloud Practitioner Exam Guide (CLF-C02)가 이 글에서 직접 뒷받침하는 범위는 어디까지인가?",
         answerChecklist: [
-          "문항 구성, 합격 점수와 네 영역 비중을 확인합니다.",
+          "문항 구성, 합격 점수와 네 영역 비중을 확인한다.",
           "공식 문서의 현재 범위",
           "설명용 가정과 분리",
         ],
@@ -265307,9 +265307,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "AWS · CLF-C02 Technologies and Concepts을 첫 자료와 함께 읽어야 하는 이유를 설명하세요.",
+          "AWS · CLF-C02 Technologies and Concepts를 첫 자료와 함께 읽어야 하는 이유는 무엇인가?",
         answerChecklist: [
-          "비포괄적인 공식 기술·개념 목록을 확인합니다.",
+          "비포괄적인 공식 기술·개념 목록을 확인한다.",
           "공급자 또는 역할 비교",
           "최신 날짜 재확인",
         ],
@@ -265319,9 +265319,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "AWS CLF-C02 domain and time strategy의 적용 경계를 한 가지 쓰세요.",
+          "AWS CLF-C02 domain and time strategy를 적용할 수 없는 경계를 한 가지 써 보자.",
         answerChecklist: [
-          "환산 합격선과 영역 비중이 실제 문항 수를 정확히 예고하지는 않습니다.",
+          "환산 합격선과 영역 비중이 실제 문항 수를 정확히 예고하지는 않는다.",
           "요구 조건 확인",
           "운영 결과 측정",
         ],
@@ -265331,7 +265331,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "본문의 수요·시간·자원 수를 두 배로 바꾸고 선택 절차를 다시 실행하세요.",
+          "본문의 수요·시간·자원 수를 두 배로 바꾸고 선택 절차를 다시 실행해 보자.",
         answerChecklist: [
           "바꾼 값과 단위",
           "후보 재평가",
@@ -265344,7 +265344,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "본문 경로에서 한 권한·네트워크·배포 실패를 넣고 첫 실패 관문을 찾는 진단 순서를 쓰세요.",
+          "본문 경로에 권한·네트워크·배포 실패 하나를 넣고, 첫 실패 관문을 찾는 진단 순서를 써 보자.",
         answerChecklist: [
           "실패 가정",
           "관문 순서",
@@ -265357,7 +265357,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "공식 가이드의 변경일이 갱신됐을 때 이 글에서 다시 확인할 주장과 자료를 적으세요.",
+          "공식 가이드의 변경일이 갱신되면 이 글에서 다시 확인할 주장과 자료는 무엇인지 적어 보자.",
         answerChecklist: [
           "시험 코드와 상태",
           "영역 비중",
@@ -265370,7 +265370,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 글의 판단을 보여 주는 취업용 실습 하나를 설계하고 성공·실패 증거를 정하세요.",
+          "이 글의 판단을 보여 주는 취업용 실습 하나를 설계하고 성공·실패 증거를 정해 보자.",
         answerChecklist: [
           "요구 조건",
           "IaC 또는 재현 절차",
@@ -265386,28 +265386,28 @@ export const ARTICLE_LEARNING: Readonly<
         title: "AWS Certified Cloud Practitioner Exam Guide (CLF-C02)",
         href: "https://docs.aws.amazon.com/pdfs/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.pdf",
         problem:
-          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 합니다.",
-        contribution: "문항 구성, 합격 점수와 네 영역 비중을 확인합니다.",
+          "바뀔 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 한다.",
+        contribution: "문항 구성, 합격 점수와 네 영역 비중을 확인한다.",
         assumptions:
-          "공식 가이드도 비포괄적일 수 있으며 시험 접수 전 현재 버전과 변경일을 다시 확인합니다.",
+          "공식 가이드도 비포괄적일 수 있으며, 시험을 접수하기 전에 현재 버전과 변경일을 다시 확인한다.",
         evidenceScope:
-          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 사용합니다.",
+          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 쓴다.",
         notClaim:
-          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻이 아닙니다.",
+          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻은 아니다.",
         sectionId: "source",
       },
       {
         title: "AWS · CLF-C02 Technologies and Concepts",
         href: "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-technologies-concepts.html",
         problem:
-          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 합니다.",
-        contribution: "비포괄적인 공식 기술·개념 목록을 확인합니다.",
+          "바뀔 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 한다.",
+        contribution: "비포괄적인 공식 기술·개념 목록을 확인한다.",
         assumptions:
-          "공식 가이드도 비포괄적일 수 있으며 시험 접수 전 현재 버전과 변경일을 다시 확인합니다.",
+          "공식 가이드도 비포괄적일 수 있으며, 시험을 접수하기 전에 현재 버전과 변경일을 다시 확인한다.",
         evidenceScope:
-          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 사용합니다.",
+          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 쓴다.",
         notClaim:
-          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻이 아닙니다.",
+          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻은 아니다.",
         sectionId: "comparison",
       },
     ],
@@ -265415,10 +265415,10 @@ export const ARTICLE_LEARNING: Readonly<
   "cloud/aws-saa-c03-fast-study": {
     entryLevel: false,
     entryNote:
-      "평소 100, 행사 1천 요청/초, 정적 500GB, RPO 15분, RTO 60분인 두 명 팀의 쇼핑몰을 설계합니다.",
+      "평소 100, 행사 1천 요청/초, 정적 500GB, RPO 15분, RTO 60분인 두 명 팀의 쇼핑몰을 설계한다.",
     recursiveTeaching: true,
     coreIdea:
-      "SAA-C03은 보안·복원력·성능·비용 요구와 최상급 조건을 제약표로 만들고 하나라도 어기는 보기를 지운 뒤 운영 부담이 작은 구조를 고르는 시험입니다.",
+      "SAA-C03은 보안·복원력·성능·비용 요구와 최상급 조건을 제약표로 만들고, 하나라도 어기는 보기를 지운 뒤 운영 부담이 작은 구조를 고르는 시험이다.",
     assumedKnowledge: [
       {
         id: "cloud-request-path",
@@ -265428,11 +265428,11 @@ export const ARTICLE_LEARNING: Readonly<
     introducedHere: [
       {
         id: "constraint-first-cloud-architecture",
-        role: "평소 100·행사 1천 요청/초, RPO 15분·RTO 60분, 두 명 팀이라는 제약을 먼저 고정해 후보 구조를 줄입니다.",
+        role: "평소 100·행사 1천 요청/초, RPO 15분·RTO 60분, 두 명 팀이라는 제약을 먼저 고정해 후보 구조를 줄인다.",
       },
       {
         id: "aws-managed-decoupled-architecture",
-        role: "정적 500GB·동적 요청·DB·비동기 작업을 관리형 경계로 나눠 행사 부하와 장애가 번지지 않게 합니다.",
+        role: "정적 500GB·동적 요청·DB·비동기 작업을 관리형 경계로 나눠 행사 부하와 장애가 번지지 않게 한다.",
       },
     ],
     conceptExplanations: [
@@ -265440,58 +265440,58 @@ export const ARTICLE_LEARNING: Readonly<
         id: "constraint-first-cloud-architecture",
         sectionId: "names",
         intuition:
-          "문제의 수치·최상급·운영 조건을 먼저 고정하고 모든 필수 제약을 만족하는 서비스 조합만 남기는 설계 방법입니다.",
+          "문제의 수치·최상급·운영 조건을 먼저 고정하고 모든 필수 제약을 만족하는 서비스 조합만 남기는 설계 방법이다.",
         workedExample:
-          "최소 운영이라는 조건 때문에 직접 패치하는 단일 서버 보기를 지웁니다.",
+          "최소 운영이라는 조건 때문에 직접 패치하는 단일 서버 보기를 지운다.",
         boundary:
-          "요구에 없는 미래 규모를 위해 복잡성을 먼저 도입하면 비용과 실패면이 커집니다.",
+          "요구에 없는 미래 규모를 위해 복잡성을 먼저 도입하면 비용과 실패면이 커진다.",
         causalTrace: {
           answer:
-            "Constraint-first cloud architecture은 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶습니다.",
+            "Constraint-first cloud architecture는 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶은 것이다.",
           followUpQuestion:
-            "그 판단을 실제 요청이나 변경에 어느 순서로 적용해야 하나요?",
+            "그 판단을 실제 요청이나 변경에는 어떤 순서로 적용해야 할까?",
           bottleneck:
-            "서비스 이름과 설정을 나열하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵습니다.",
+            "서비스 이름과 설정을 나열하기만 하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵다.",
           mechanism:
-            "최소 운영이라는 조건 때문에 직접 패치하는 단일 서버 보기를 지웁니다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록합니다.",
+            "최소 운영이라는 조건 때문에 직접 패치하는 단일 서버 보기를 지운다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록한다.",
           remainingCost:
-            "요구에 없는 미래 규모를 위해 복잡성을 먼저 도입하면 비용과 실패면이 커집니다.",
+            "요구에 없는 미래 규모를 위해 복잡성을 먼저 도입하면 비용과 실패면이 커진다.",
           decisionRule:
-            "공식 범위와 실제 요구를 모두 만족하고 남는 운영 비용을 설명할 수 있는 선택만 남깁니다.",
+            "공식 범위와 실제 요구를 모두 만족하고, 남는 운영 비용을 설명할 수 있는 선택만 남긴다.",
         },
       },
       {
         id: "aws-managed-decoupled-architecture",
         sectionId: "names",
         intuition:
-          "정적·동적·데이터·비동기 작업을 관리형 저장·실행·DB·큐 경계로 나눠 장애와 부하 전파를 줄이는 구조입니다.",
-        workedExample: "S3·CloudFront, 다중 AZ 앱·DB, SQS 작업자를 분리합니다.",
-        boundary: "큐·캐시·복제는 지연·중복·일관성과 비용을 새로 만듭니다.",
+          "정적·동적·데이터·비동기 작업을 관리형 저장·실행·DB·큐 경계로 나눠 장애와 부하 전파를 줄이는 구조다.",
+        workedExample: "S3·CloudFront, 다중 AZ 앱·DB, SQS 작업자를 분리한다.",
+        boundary: "큐·캐시·복제는 지연·중복·일관성과 비용을 새로 만든다.",
         causalTrace: {
           answer:
-            "AWS managed decoupled architecture은 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶습니다.",
+            "AWS managed decoupled architecture는 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶은 것이다.",
           followUpQuestion:
-            "그 판단을 실제 요청이나 변경에 어느 순서로 적용해야 하나요?",
+            "그 판단을 실제 요청이나 변경에는 어떤 순서로 적용해야 할까?",
           bottleneck:
-            "서비스 이름과 설정을 나열하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵습니다.",
+            "서비스 이름과 설정을 나열하기만 하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵다.",
           mechanism:
-            "S3·CloudFront, 다중 AZ 앱·DB, SQS 작업자를 분리합니다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록합니다.",
+            "S3·CloudFront, 다중 AZ 앱·DB, SQS 작업자를 분리한다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록한다.",
           remainingCost:
-            "큐·캐시·복제는 지연·중복·일관성과 비용을 새로 만듭니다.",
+            "큐·캐시·복제는 지연·중복·일관성과 비용을 새로 만든다.",
           decisionRule:
-            "공식 범위와 실제 요구를 모두 만족하고 남는 운영 비용을 설명할 수 있는 선택만 남깁니다.",
+            "공식 범위와 실제 요구를 모두 만족하고, 남는 운영 비용을 설명할 수 있는 선택만 남긴다.",
         },
       },
     ],
     conceptStages: [
       {
         label: "요구와 작은 사례",
-        relation: "요구를 수치와 행동으로 고정합니다.",
+        relation: "요구를 수치와 행동으로 고정한다.",
         concepts: ["cloud-request-path", "constraint-first-cloud-architecture"],
       },
       {
         label: "판단 절차",
-        relation: "서비스 이름 전에 역할·범위·실패 경계를 순서대로 적용합니다.",
+        relation: "서비스 이름보다 먼저 역할·범위·실패 경계를 순서대로 적용한다.",
         concepts: [
           "constraint-first-cloud-architecture",
           "aws-managed-decoupled-architecture",
@@ -265499,7 +265499,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "공식 범위와 검증",
-        relation: "공식 가이드와 실제 실습 결과로 선택을 다시 확인합니다.",
+        relation: "공식 가이드와 실제 실습 결과로 선택을 다시 확인한다.",
         concepts: [
           "constraint-first-cloud-architecture",
           "aws-managed-decoupled-architecture",
@@ -265510,9 +265510,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "평소 100, 행사 1천 요청/초, 정적 500GB, RPO 15분, RTO 60분인 두 명 팀의 쇼핑몰을 설계합니다. 계산이나 순서를 다시 쓰고 각 수의 뜻을 설명하세요.",
+          "평소 100, 행사 1천 요청/초, 정적 500GB, RPO 15분, RTO 60분인 두 명 팀의 쇼핑몰을 설계한다. 계산이나 순서를 다시 쓰고 각 수의 뜻을 설명해 보자.",
         answerChecklist: [
-          "평소 100, 행사 1천 요청/초, 정적 500GB, RPO 15분, RTO 60분인 두 명 팀의 쇼핑몰을 설계합니다.",
+          "평소 100, 행사 1천 요청/초, 정적 500GB, RPO 15분, RTO 60분인 두 명 팀의 쇼핑몰을 설계한다.",
           "설명용 가정과 공식 시험 수치 구분",
           "입력과 출력 단위",
         ],
@@ -265522,10 +265522,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Constraint-first cloud architecture의 역할을 본문 사례로 설명하세요.",
+          "Constraint-first cloud architecture의 역할을 본문 사례로 설명하면 어떻게 될까?",
         answerChecklist: [
-          "문제의 수치·최상급·운영 조건을 먼저 고정하고 모든 필수 제약을 만족하는 서비스 조합만 남기는 설계 방법입니다.",
-          "최소 운영이라는 조건 때문에 직접 패치하는 단일 서버 보기를 지웁니다.",
+          "문제의 수치·최상급·운영 조건을 먼저 고정하고 모든 필수 제약을 만족하는 서비스 조합만 남기는 설계 방법이다.",
+          "최소 운영이라는 조건 때문에 직접 패치하는 단일 서버 보기를 지운다.",
         ],
         requiredConcepts: ["constraint-first-cloud-architecture"],
         sectionId: "names",
@@ -265533,10 +265533,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "AWS managed decoupled architecture이 앞 단계의 결과를 어떻게 이어받는지 설명하세요.",
+          "AWS managed decoupled architecture는 앞 단계의 결과를 어떻게 이어받을까?",
         answerChecklist: [
-          "정적·동적·데이터·비동기 작업을 관리형 저장·실행·DB·큐 경계로 나눠 장애와 부하 전파를 줄이는 구조입니다.",
-          "S3·CloudFront, 다중 AZ 앱·DB, SQS 작업자를 분리합니다.",
+          "정적·동적·데이터·비동기 작업을 관리형 저장·실행·DB·큐 경계로 나눠 장애와 부하 전파를 줄이는 구조다.",
+          "S3·CloudFront, 다중 AZ 앱·DB, SQS 작업자를 분리한다.",
         ],
         requiredConcepts: [
           "constraint-first-cloud-architecture",
@@ -265547,9 +265547,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "AWS SAA-C03 Exam Guide이 이 글에서 직접 뒷받침하는 범위를 설명하세요.",
+          "AWS SAA-C03 Exam Guide가 이 글에서 직접 뒷받침하는 범위는 어디까지일까?",
         answerChecklist: [
-          "네 공식 설계 영역과 목표 역할을 확인합니다.",
+          "네 공식 설계 영역과 목표 역할을 확인한다.",
           "공식 문서의 현재 범위",
           "설명용 가정과 분리",
         ],
@@ -265559,9 +265559,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "AWS Well-Architected Framework을 첫 자료와 함께 읽어야 하는 이유를 설명하세요.",
+          "AWS Well-Architected Framework를 첫 자료와 함께 읽어야 하는 이유는 무엇일까?",
         answerChecklist: [
-          "기능 외 설계 관점과 교환 관계를 확인합니다.",
+          "기능 외 설계 관점과 교환 관계를 확인한다.",
           "공급자 또는 역할 비교",
           "최신 날짜 재확인",
         ],
@@ -265571,9 +265571,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "AWS managed decoupled architecture의 적용 경계를 한 가지 쓰세요.",
+          "AWS managed decoupled architecture의 적용 경계는 어디일까? 한 가지만 써 보자.",
         answerChecklist: [
-          "큐·캐시·복제는 지연·중복·일관성과 비용을 새로 만듭니다.",
+          "큐·캐시·복제는 지연·중복·일관성과 비용을 새로 만든다.",
           "요구 조건 확인",
           "운영 결과 측정",
         ],
@@ -265583,7 +265583,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "본문의 수요·시간·자원 수를 두 배로 바꾸고 선택 절차를 다시 실행하세요.",
+          "본문의 수요·시간·자원 수를 두 배로 바꾸고 선택 절차를 다시 실행해 보자.",
         answerChecklist: [
           "바꾼 값과 단위",
           "후보 재평가",
@@ -265599,7 +265599,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "본문 경로에서 한 권한·네트워크·배포 실패를 넣고 첫 실패 관문을 찾는 진단 순서를 쓰세요.",
+          "본문 경로에 권한·네트워크·배포 실패 하나를 넣고, 첫 실패 관문을 찾는 진단 순서를 써 보자.",
         answerChecklist: [
           "실패 가정",
           "관문 순서",
@@ -265615,7 +265615,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "공식 가이드의 변경일이 갱신됐을 때 이 글에서 다시 확인할 주장과 자료를 적으세요.",
+          "공식 가이드의 변경일이 갱신되면 이 글에서 다시 확인할 주장과 자료는 무엇일까?",
         answerChecklist: [
           "시험 코드와 상태",
           "영역 비중",
@@ -265631,7 +265631,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 글의 판단을 보여 주는 취업용 실습 하나를 설계하고 성공·실패 증거를 정하세요.",
+          "이 글의 판단을 보여 주는 취업용 실습 하나를 설계하고 성공·실패 증거를 정해 보자.",
         answerChecklist: [
           "요구 조건",
           "IaC 또는 재현 절차",
@@ -265650,28 +265650,28 @@ export const ARTICLE_LEARNING: Readonly<
         title: "AWS SAA-C03 Exam Guide",
         href: "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03.html",
         problem:
-          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 합니다.",
-        contribution: "네 공식 설계 영역과 목표 역할을 확인합니다.",
+          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 한다.",
+        contribution: "네 공식 설계 영역과 목표 역할을 확인한다.",
         assumptions:
-          "공식 가이드도 비포괄적일 수 있으며 시험 접수 전 현재 버전과 변경일을 다시 확인합니다.",
+          "공식 가이드도 비포괄적일 수 있으며, 시험 접수 전에 현재 버전과 변경일을 다시 확인한다.",
         evidenceScope:
-          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 사용합니다.",
+          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 사용한다.",
         notClaim:
-          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻이 아닙니다.",
+          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻이 아니다.",
         sectionId: "source",
       },
       {
         title: "AWS Well-Architected Framework",
         href: "https://docs.aws.amazon.com/wellarchitected/2025-02-25/framework/the-pillars-of-the-framework.html",
         problem:
-          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 합니다.",
-        contribution: "기능 외 설계 관점과 교환 관계를 확인합니다.",
+          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 한다.",
+        contribution: "기능 외 설계 관점과 교환 관계를 확인한다.",
         assumptions:
-          "공식 가이드도 비포괄적일 수 있으며 시험 접수 전 현재 버전과 변경일을 다시 확인합니다.",
+          "공식 가이드도 비포괄적일 수 있으며, 시험 접수 전에 현재 버전과 변경일을 다시 확인한다.",
         evidenceScope:
-          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 사용합니다.",
+          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 사용한다.",
         notClaim:
-          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻이 아닙니다.",
+          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻이 아니다.",
         sectionId: "comparison",
       },
     ],
@@ -265679,10 +265679,10 @@ export const ARTICLE_LEARNING: Readonly<
   "cloud/aws-developer-cloudops-paths": {
     entryLevel: false,
     entryNote:
-      "하루 10회 배포 중 1회 실패를 5분 안에 탐지하고 10분 안에 되돌립니다.",
+      "하루 10회 배포 중 1회 실패를 5분 안에 탐지하고 10분 안에 되돌린다.",
     recursiveTeaching: true,
     coreIdea:
-      "AWS 서비스를 쓰는 코드와 이벤트·SDK·배포가 중심이면 DVA-C02, 실행 환경의 관측·용량·복구·망과 자동화가 중심이면 SOA-C03을 먼저 고릅니다.",
+      "AWS 서비스를 쓰는 코드와 이벤트·SDK·배포가 중심이면 DVA-C02, 실행 환경의 관측·용량·복구·망과 자동화가 중심이면 SOA-C03을 먼저 고른다.",
     assumedKnowledge: [
       {
         id: "cloud-observability-iac-loop",
@@ -265692,11 +265692,11 @@ export const ARTICLE_LEARNING: Readonly<
     introducedHere: [
       {
         id: "aws-developer-cloudops-role-boundary",
-        role: "하루 10회 배포 중 실패 1회를 놓고 코드를 고치는 개발 판단과 5분 탐지·10분 복구하는 운영 판단을 나눕니다.",
+        role: "하루 10회 배포 중 실패 1회를 놓고 코드를 고치는 개발 판단과 5분 탐지·10분 복구하는 운영 판단을 나눈다.",
       },
       {
         id: "safe-delivery-feedback-loop",
-        role: "새 버전을 일부 트래픽에 먼저 내보내 지표로 중단·승격·되돌리기를 정하고 결과를 다음 배포에 반영합니다.",
+        role: "새 버전을 일부 트래픽에 먼저 내보내 지표로 중단·승격·되돌리기를 정하고 결과를 다음 배포에 반영한다.",
       },
     ],
     conceptExplanations: [
@@ -265704,55 +265704,55 @@ export const ARTICLE_LEARNING: Readonly<
         id: "aws-developer-cloudops-role-boundary",
         sectionId: "names",
         intuition:
-          "같은 변경 경로에서 코드·SDK·이벤트 구현과 환경·관측·복구 운영 중 어느 판단에 더 무게를 두는지 나눈 경계입니다.",
+          "같은 변경 경로에서 코드·SDK·이벤트 구현과 환경·관측·복구 운영 중 어느 판단에 더 무게를 두는지 나눈 경계다.",
         workedExample:
-          "최근 작업 20개의 구현 동사와 운영 동사를 세어 첫 시험을 고릅니다.",
+          "최근 작업 20개의 구현 동사와 운영 동사를 세어 첫 시험을 고른다.",
         boundary:
-          "작은 팀에서는 두 역할이 겹치므로 시험 이름만으로 실제 직무를 단정할 수 없습니다.",
+          "작은 팀에서는 두 역할이 겹치므로 시험 이름만으로 실제 직무를 단정할 수 없다.",
         causalTrace: {
           answer:
-            "AWS developer–CloudOps role boundary은 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶습니다.",
+            "AWS developer–CloudOps role boundary는 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶은 것이다.",
           followUpQuestion:
-            "그 판단을 실제 요청이나 변경에 어느 순서로 적용해야 하나요?",
+            "그 판단을 실제 요청이나 변경에 어느 순서로 적용해야 할까?",
           bottleneck:
-            "서비스 이름과 설정을 나열하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵습니다.",
+            "서비스 이름과 설정을 나열하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵다.",
           mechanism:
-            "최근 작업 20개의 구현 동사와 운영 동사를 세어 첫 시험을 고릅니다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록합니다.",
+            "최근 작업 20개의 구현 동사와 운영 동사를 세어 첫 시험을 고른다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록한다.",
           remainingCost:
-            "작은 팀에서는 두 역할이 겹치므로 시험 이름만으로 실제 직무를 단정할 수 없습니다.",
+            "작은 팀에서는 두 역할이 겹치므로 시험 이름만으로 실제 직무를 단정할 수 없다.",
           decisionRule:
-            "공식 범위와 실제 요구를 모두 만족하고 남는 운영 비용을 설명할 수 있는 선택만 남깁니다.",
+            "공식 범위와 실제 요구를 모두 만족하고 남는 운영 비용을 설명할 수 있는 선택만 남긴다.",
         },
       },
       {
         id: "safe-delivery-feedback-loop",
         sectionId: "names",
         intuition:
-          "버전 산출물을 일부 트래픽에 먼저 배포하고 사용자 지표로 중단·승격·되돌리며 학습을 다음 변경에 반영하는 과정입니다.",
+          "버전 산출물을 일부 트래픽에 먼저 배포하고 사용자 지표로 중단·승격·되돌리며 학습을 다음 변경에 반영하는 과정이다.",
         workedExample:
-          "10% 단계 배포에서 오류율이 오르면 10분 안에 이전 버전으로 돌아갑니다.",
+          "10% 단계 배포에서 오류율이 오르면 10분 안에 이전 버전으로 돌아간다.",
         boundary:
-          "경보 표본과 되돌리기 경로가 틀리면 자동화가 실패를 키울 수 있습니다.",
+          "경보 표본과 되돌리기 경로가 틀리면 자동화가 실패를 키울 수 있다.",
         causalTrace: {
           answer:
-            "Safe delivery feedback loop은 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶습니다.",
+            "Safe delivery feedback loop는 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶은 것이다.",
           followUpQuestion:
-            "그 판단을 실제 요청이나 변경에 어느 순서로 적용해야 하나요?",
+            "그 판단을 실제 요청이나 변경에 어느 순서로 적용해야 할까?",
           bottleneck:
-            "서비스 이름과 설정을 나열하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵습니다.",
+            "서비스 이름과 설정을 나열하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵다.",
           mechanism:
-            "10% 단계 배포에서 오류율이 오르면 10분 안에 이전 버전으로 돌아갑니다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록합니다.",
+            "10% 단계 배포에서 오류율이 오르면 10분 안에 이전 버전으로 돌아간다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록한다.",
           remainingCost:
-            "경보 표본과 되돌리기 경로가 틀리면 자동화가 실패를 키울 수 있습니다.",
+            "경보 표본과 되돌리기 경로가 틀리면 자동화가 실패를 키울 수 있다.",
           decisionRule:
-            "공식 범위와 실제 요구를 모두 만족하고 남는 운영 비용을 설명할 수 있는 선택만 남깁니다.",
+            "공식 범위와 실제 요구를 모두 만족하고 남는 운영 비용을 설명할 수 있는 선택만 남긴다.",
         },
       },
     ],
     conceptStages: [
       {
         label: "요구와 작은 사례",
-        relation: "요구를 수치와 행동으로 고정합니다.",
+        relation: "요구를 수치와 행동으로 고정한다.",
         concepts: [
           "cloud-observability-iac-loop",
           "aws-developer-cloudops-role-boundary",
@@ -265760,7 +265760,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "판단 절차",
-        relation: "서비스 이름 전에 역할·범위·실패 경계를 순서대로 적용합니다.",
+        relation: "서비스 이름 전에 역할·범위·실패 경계를 순서대로 적용한다.",
         concepts: [
           "aws-developer-cloudops-role-boundary",
           "safe-delivery-feedback-loop",
@@ -265768,7 +265768,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "공식 범위와 검증",
-        relation: "공식 가이드와 실제 실습 결과로 선택을 다시 확인합니다.",
+        relation: "공식 가이드와 실제 실습 결과로 선택을 다시 확인한다.",
         concepts: [
           "aws-developer-cloudops-role-boundary",
           "safe-delivery-feedback-loop",
@@ -265779,9 +265779,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "하루 10회 배포 중 1회 실패를 5분 안에 탐지하고 10분 안에 되돌립니다. 계산이나 순서를 다시 쓰고 각 수의 뜻을 설명하세요.",
+          "하루 10회 배포 중 1회 실패를 5분 안에 탐지하고 10분 안에 되돌린다. 계산이나 순서를 다시 쓰고 각 수의 뜻을 설명하면?",
         answerChecklist: [
-          "하루 10회 배포 중 1회 실패를 5분 안에 탐지하고 10분 안에 되돌립니다.",
+          "하루 10회 배포 중 1회 실패를 5분 안에 탐지하고 10분 안에 되돌린다.",
           "설명용 가정과 공식 시험 수치 구분",
           "입력과 출력 단위",
         ],
@@ -265791,10 +265791,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "AWS developer–CloudOps role boundary의 역할을 본문 사례로 설명하세요.",
+          "AWS developer–CloudOps role boundary의 역할은 본문 사례로 어떻게 설명할 수 있을까?",
         answerChecklist: [
-          "같은 변경 경로에서 코드·SDK·이벤트 구현과 환경·관측·복구 운영 중 어느 판단에 더 무게를 두는지 나눈 경계입니다.",
-          "최근 작업 20개의 구현 동사와 운영 동사를 세어 첫 시험을 고릅니다.",
+          "같은 변경 경로에서 코드·SDK·이벤트 구현과 환경·관측·복구 운영 중 어느 판단에 더 무게를 두는지 나눈 경계다.",
+          "최근 작업 20개의 구현 동사와 운영 동사를 세어 첫 시험을 고른다.",
         ],
         requiredConcepts: ["aws-developer-cloudops-role-boundary"],
         sectionId: "names",
@@ -265802,10 +265802,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Safe delivery feedback loop이 앞 단계의 결과를 어떻게 이어받는지 설명하세요.",
+          "Safe delivery feedback loop는 앞 단계의 결과를 어떻게 이어받을까?",
         answerChecklist: [
-          "버전 산출물을 일부 트래픽에 먼저 배포하고 사용자 지표로 중단·승격·되돌리며 학습을 다음 변경에 반영하는 과정입니다.",
-          "10% 단계 배포에서 오류율이 오르면 10분 안에 이전 버전으로 돌아갑니다.",
+          "버전 산출물을 일부 트래픽에 먼저 배포하고 사용자 지표로 중단·승격·되돌리며 학습을 다음 변경에 반영하는 과정이다.",
+          "10% 단계 배포에서 오류율이 오르면 10분 안에 이전 버전으로 돌아간다.",
         ],
         requiredConcepts: [
           "aws-developer-cloudops-role-boundary",
@@ -265816,9 +265816,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "AWS DVA-C03 Exam Guide이 이 글에서 직접 뒷받침하는 범위를 설명하세요.",
+          "AWS DVA-C03 Exam Guide가 이 글에서 직접 뒷받침하는 범위는 어디까지일까?",
         answerChecklist: [
-          "개발·보안·배포·문제 해결 영역 비중을 확인합니다.",
+          "개발·보안·배포·문제 해결 영역 비중을 확인한다.",
           "공식 문서의 현재 범위",
           "설명용 가정과 분리",
         ],
@@ -265828,9 +265828,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "AWS SOA-C03 Exam Guide을 첫 자료와 함께 읽어야 하는 이유를 설명하세요.",
+          "AWS SOA-C03 Exam Guide를 첫 자료와 함께 읽어야 하는 이유는 무엇일까?",
         answerChecklist: [
-          "CloudOps의 관측·연속성·자동화·보안·망 영역을 확인합니다.",
+          "CloudOps의 관측·연속성·자동화·보안·망 영역을 확인한다.",
           "공급자 또는 역할 비교",
           "최신 날짜 재확인",
         ],
@@ -265839,9 +265839,9 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Safe delivery feedback loop의 적용 경계를 한 가지 쓰세요.",
+        question: "Safe delivery feedback loop의 적용 경계를 한 가지 든다면?",
         answerChecklist: [
-          "경보 표본과 되돌리기 경로가 틀리면 자동화가 실패를 키울 수 있습니다.",
+          "경보 표본과 되돌리기 경로가 틀리면 자동화가 실패를 키울 수 있다.",
           "요구 조건 확인",
           "운영 결과 측정",
         ],
@@ -265851,7 +265851,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "본문의 수요·시간·자원 수를 두 배로 바꾸고 선택 절차를 다시 실행하세요.",
+          "본문의 수요·시간·자원 수를 두 배로 바꾸고 선택 절차를 다시 실행하면 어떻게 될까?",
         answerChecklist: [
           "바꾼 값과 단위",
           "후보 재평가",
@@ -265867,7 +265867,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "본문 경로에서 한 권한·네트워크·배포 실패를 넣고 첫 실패 관문을 찾는 진단 순서를 쓰세요.",
+          "본문 경로에서 한 권한·네트워크·배포 실패를 넣었을 때 첫 실패 관문을 찾는 진단 순서는?",
         answerChecklist: [
           "실패 가정",
           "관문 순서",
@@ -265883,7 +265883,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "공식 가이드의 변경일이 갱신됐을 때 이 글에서 다시 확인할 주장과 자료를 적으세요.",
+          "공식 가이드의 변경일이 갱신됐다면 이 글에서 다시 확인할 주장과 자료는 무엇일까?",
         answerChecklist: [
           "시험 코드와 상태",
           "영역 비중",
@@ -265899,7 +265899,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 글의 판단을 보여 주는 취업용 실습 하나를 설계하고 성공·실패 증거를 정하세요.",
+          "이 글의 판단을 보여 주는 취업용 실습 하나를 설계하고 성공·실패 증거를 정한다면?",
         answerChecklist: [
           "요구 조건",
           "IaC 또는 재현 절차",
@@ -265918,29 +265918,29 @@ export const ARTICLE_LEARNING: Readonly<
         title: "AWS DVA-C03 Exam Guide",
         href: "https://docs.aws.amazon.com/pdfs/aws-certification/latest/developer-associate-03/developer-associate-03.pdf",
         problem:
-          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 합니다.",
-        contribution: "개발·보안·배포·문제 해결 영역 비중을 확인합니다.",
+          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 한다.",
+        contribution: "개발·보안·배포·문제 해결 영역 비중을 확인한다.",
         assumptions:
-          "공식 가이드도 비포괄적일 수 있으며 시험 접수 전 현재 버전과 변경일을 다시 확인합니다.",
+          "공식 가이드도 비포괄적일 수 있으며 시험 접수 전 현재 버전과 변경일을 다시 확인한다.",
         evidenceScope:
-          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 사용합니다.",
+          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 사용한다.",
         notClaim:
-          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻이 아닙니다.",
+          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻이 아니다.",
         sectionId: "source",
       },
       {
         title: "AWS SOA-C03 Exam Guide",
         href: "https://docs.aws.amazon.com/pdfs/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.pdf",
         problem:
-          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 합니다.",
+          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 한다.",
         contribution:
-          "CloudOps의 관측·연속성·자동화·보안·망 영역을 확인합니다.",
+          "CloudOps의 관측·연속성·자동화·보안·망 영역을 확인한다.",
         assumptions:
-          "공식 가이드도 비포괄적일 수 있으며 시험 접수 전 현재 버전과 변경일을 다시 확인합니다.",
+          "공식 가이드도 비포괄적일 수 있으며 시험 접수 전 현재 버전과 변경일을 다시 확인한다.",
         evidenceScope:
-          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 사용합니다.",
+          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 사용한다.",
         notClaim:
-          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻이 아닙니다.",
+          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻이 아니다.",
         sectionId: "comparison",
       },
     ],
@@ -265948,10 +265948,10 @@ export const ARTICLE_LEARNING: Readonly<
   "cloud/azure-az900-fast-study": {
     entryLevel: false,
     entryNote:
-      "두 팀의 자원 20개를 리소스 그룹으로 나누고 월 예산 100만원을 태그·예산·경보로 추적합니다.",
+      "두 팀의 자원 20개를 리소스 그룹으로 나누고 월 예산 100만원을 태그·예산·경보로 추적한다.",
     recursiveTeaching: true,
     coreIdea:
-      "AZ-900은 Azure 자원을 위치·자원 계층·실행·망·저장·신원과 관리·거버넌스·비용·관측 역할에 놓고 비슷한 도구를 출력으로 구분하면 빠르게 준비할 수 있습니다.",
+      "AZ-900은 Azure 자원을 위치·자원 계층·실행·망·저장·신원과 관리·거버넌스·비용·관측 역할에 놓고, 비슷한 도구를 출력으로 구분하면 빠르게 준비할 수 있다.",
     assumedKnowledge: [
       {
         id: "cloud-shared-responsibility-boundary",
@@ -265961,11 +265961,11 @@ export const ARTICLE_LEARNING: Readonly<
     introducedHere: [
       {
         id: "azure-resource-governance-map",
-        role: "두 팀의 자원 20개에 RBAC·Policy·태그·잠금이 각각 무엇을 막고 기록하는지 계층별로 나눕니다.",
+        role: "두 팀의 자원 20개에서 RBAC·Policy·태그·잠금이 각각 무엇을 막고 기록하는지 계층별로 나눈다.",
       },
       {
         id: "azure-management-tool-roles",
-        role: "월 예산 100만원을 지키는 데 Advisor·Policy·Lock·Service Health·Monitor가 각각 권고·강제·보호·공급자 상태·관측 중 무엇을 맡는지 나눕니다.",
+        role: "월 예산 100만원을 지키는 데 Advisor·Policy·Lock·Service Health·Monitor가 각각 권고·강제·보호·공급자 상태·관측 중 무엇을 맡는지 나눈다.",
       },
     ],
     conceptExplanations: [
@@ -265973,54 +265973,54 @@ export const ARTICLE_LEARNING: Readonly<
         id: "azure-resource-governance-map",
         sectionId: "names",
         intuition:
-          "Entra 테넌트와 관리 그룹·구독·리소스 그룹·자원 계층에 RBAC·Policy·태그·잠금을 다른 목적으로 적용하는 지도입니다.",
-        workedExample: "여러 구독의 허용 리전을 관리 그룹 Policy로 제한합니다.",
+          "Entra 테넌트와 관리 그룹·구독·리소스 그룹·자원 계층에 RBAC·Policy·태그·잠금을 서로 다른 목적으로 적용하는 지도다.",
+        workedExample: "여러 구독의 허용 리전을 관리 그룹 Policy로 제한한다.",
         boundary:
-          "태그는 비용 분류를 돕지만 접근을 허용하거나 차단하지 않습니다.",
+          "태그는 비용 분류를 돕지만 접근을 허용하거나 차단하지 않는다.",
         causalTrace: {
           answer:
-            "Azure resource governance map은 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶습니다.",
+            "Azure resource governance map은 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶은 것이다.",
           followUpQuestion:
-            "그 판단을 실제 요청이나 변경에 어느 순서로 적용해야 하나요?",
+            "그 판단을 실제 요청이나 변경에 어느 순서로 적용해야 할까?",
           bottleneck:
-            "서비스 이름과 설정을 나열하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵습니다.",
+            "서비스 이름과 설정을 나열하기만 하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵다.",
           mechanism:
-            "여러 구독의 허용 리전을 관리 그룹 Policy로 제한합니다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록합니다.",
+            "여러 구독의 허용 리전을 관리 그룹 Policy로 제한한다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록한다.",
           remainingCost:
-            "태그는 비용 분류를 돕지만 접근을 허용하거나 차단하지 않습니다.",
+            "태그는 비용 분류를 돕지만 접근을 허용하거나 차단하지 않는다.",
           decisionRule:
-            "공식 범위와 실제 요구를 모두 만족하고 남는 운영 비용을 설명할 수 있는 선택만 남깁니다.",
+            "공식 범위와 실제 요구를 모두 만족하고, 남는 운영 비용을 설명할 수 있는 선택만 남긴다.",
         },
       },
       {
         id: "azure-management-tool-roles",
         sectionId: "names",
         intuition:
-          "Advisor·Policy·Resource Lock·Service Health·Monitor처럼 비슷해 보이는 관리 도구를 권고·강제·보호·공급자 상태·워크로드 관측으로 나눈 역할입니다.",
+          "Advisor·Policy·Resource Lock·Service Health·Monitor처럼 비슷해 보이는 관리 도구를 권고·강제·보호·공급자 상태·워크로드 관측으로 나눈 역할이다.",
         workedExample:
-          "잘못된 리전 배포는 Policy, 삭제 보호는 Lock, 비용 권고는 Advisor를 고릅니다.",
+          "잘못된 리전 배포는 Policy, 삭제 보호는 Lock, 비용 권고는 Advisor를 고른다.",
         boundary:
-          "한 도구가 다른 도구의 권한·관측·복구 기능을 모두 대신하지 않습니다.",
+          "한 도구가 다른 도구의 권한·관측·복구 기능을 모두 대신하지는 않는다.",
         causalTrace: {
           answer:
-            "Azure management tool roles은 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶습니다.",
+            "Azure management tool roles는 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶은 것이다.",
           followUpQuestion:
-            "그 판단을 실제 요청이나 변경에 어느 순서로 적용해야 하나요?",
+            "그 판단을 실제 요청이나 변경에 어느 순서로 적용해야 할까?",
           bottleneck:
-            "서비스 이름과 설정을 나열하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵습니다.",
+            "서비스 이름과 설정을 나열하기만 하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵다.",
           mechanism:
-            "잘못된 리전 배포는 Policy, 삭제 보호는 Lock, 비용 권고는 Advisor를 고릅니다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록합니다.",
+            "잘못된 리전 배포는 Policy, 삭제 보호는 Lock, 비용 권고는 Advisor를 고른다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록한다.",
           remainingCost:
-            "한 도구가 다른 도구의 권한·관측·복구 기능을 모두 대신하지 않습니다.",
+            "한 도구가 다른 도구의 권한·관측·복구 기능을 모두 대신하지는 않는다.",
           decisionRule:
-            "공식 범위와 실제 요구를 모두 만족하고 남는 운영 비용을 설명할 수 있는 선택만 남깁니다.",
+            "공식 범위와 실제 요구를 모두 만족하고, 남는 운영 비용을 설명할 수 있는 선택만 남긴다.",
         },
       },
     ],
     conceptStages: [
       {
         label: "요구와 작은 사례",
-        relation: "요구를 수치와 행동으로 고정합니다.",
+        relation: "요구를 수치와 행동으로 고정한다.",
         concepts: [
           "cloud-shared-responsibility-boundary",
           "azure-resource-governance-map",
@@ -266028,7 +266028,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "판단 절차",
-        relation: "서비스 이름 전에 역할·범위·실패 경계를 순서대로 적용합니다.",
+        relation: "서비스 이름보다 먼저 역할·범위·실패 경계를 순서대로 적용한다.",
         concepts: [
           "azure-resource-governance-map",
           "azure-management-tool-roles",
@@ -266036,7 +266036,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "공식 범위와 검증",
-        relation: "공식 가이드와 실제 실습 결과로 선택을 다시 확인합니다.",
+        relation: "공식 가이드와 실제 실습 결과로 선택을 다시 확인한다.",
         concepts: [
           "azure-resource-governance-map",
           "azure-management-tool-roles",
@@ -266047,9 +266047,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "두 팀의 자원 20개를 리소스 그룹으로 나누고 월 예산 100만원을 태그·예산·경보로 추적합니다. 계산이나 순서를 다시 쓰고 각 수의 뜻을 설명하세요.",
+          "두 팀의 자원 20개를 리소스 그룹으로 나누고 월 예산 100만원을 태그·예산·경보로 추적한다. 계산이나 순서를 다시 쓰고 각 수의 뜻을 설명해 보자.",
         answerChecklist: [
-          "두 팀의 자원 20개를 리소스 그룹으로 나누고 월 예산 100만원을 태그·예산·경보로 추적합니다.",
+          "두 팀의 자원 20개를 리소스 그룹으로 나누고 월 예산 100만원을 태그·예산·경보로 추적한다.",
           "설명용 가정과 공식 시험 수치 구분",
           "입력과 출력 단위",
         ],
@@ -266059,10 +266059,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Azure resource governance map의 역할을 본문 사례로 설명하세요.",
+          "Azure resource governance map의 역할을 본문 사례로 설명해 보자.",
         answerChecklist: [
-          "Entra 테넌트와 관리 그룹·구독·리소스 그룹·자원 계층에 RBAC·Policy·태그·잠금을 다른 목적으로 적용하는 지도입니다.",
-          "여러 구독의 허용 리전을 관리 그룹 Policy로 제한합니다.",
+          "Entra 테넌트와 관리 그룹·구독·리소스 그룹·자원 계층에 RBAC·Policy·태그·잠금을 서로 다른 목적으로 적용하는 지도다.",
+          "여러 구독의 허용 리전을 관리 그룹 Policy로 제한한다.",
         ],
         requiredConcepts: ["azure-resource-governance-map"],
         sectionId: "names",
@@ -266070,10 +266070,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Azure management tool roles이 앞 단계의 결과를 어떻게 이어받는지 설명하세요.",
+          "Azure management tool roles는 앞 단계의 결과를 어떻게 이어받는가?",
         answerChecklist: [
-          "Advisor·Policy·Resource Lock·Service Health·Monitor처럼 비슷해 보이는 관리 도구를 권고·강제·보호·공급자 상태·워크로드 관측으로 나눈 역할입니다.",
-          "잘못된 리전 배포는 Policy, 삭제 보호는 Lock, 비용 권고는 Advisor를 고릅니다.",
+          "Advisor·Policy·Resource Lock·Service Health·Monitor처럼 비슷해 보이는 관리 도구를 권고·강제·보호·공급자 상태·워크로드 관측으로 나눈 역할이다.",
+          "잘못된 리전 배포는 Policy, 삭제 보호는 Lock, 비용 권고는 Advisor를 고른다.",
         ],
         requiredConcepts: [
           "azure-resource-governance-map",
@@ -266084,9 +266084,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Microsoft Learn · AZ-900 Study Guide이 이 글에서 직접 뒷받침하는 범위를 설명하세요.",
+          "Microsoft Learn · AZ-900 Study Guide가 이 글에서 직접 뒷받침하는 범위는 어디까지인가?",
         answerChecklist: [
-          "2026년 7월 기준 세 영역과 세부 과제를 확인합니다.",
+          "2026년 7월 기준 세 영역과 세부 과제를 확인한다.",
           "공식 문서의 현재 범위",
           "설명용 가정과 분리",
         ],
@@ -266096,9 +266096,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Microsoft Learn · Shared responsibility을 첫 자료와 함께 읽어야 하는 이유를 설명하세요.",
+          "Microsoft Learn · Shared responsibility를 첫 자료와 함께 읽어야 하는 이유는 무엇인가?",
         answerChecklist: [
-          "Azure 서비스 유형별 책임 경계를 확인합니다.",
+          "Azure 서비스 유형별 책임 경계를 확인한다.",
           "공급자 또는 역할 비교",
           "최신 날짜 재확인",
         ],
@@ -266107,9 +266107,9 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Azure management tool roles의 적용 경계를 한 가지 쓰세요.",
+        question: "Azure management tool roles의 적용 경계를 한 가지 써 보자.",
         answerChecklist: [
-          "한 도구가 다른 도구의 권한·관측·복구 기능을 모두 대신하지 않습니다.",
+          "한 도구가 다른 도구의 권한·관측·복구 기능을 모두 대신하지는 않는다.",
           "요구 조건 확인",
           "운영 결과 측정",
         ],
@@ -266119,7 +266119,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "본문의 수요·시간·자원 수를 두 배로 바꾸고 선택 절차를 다시 실행하세요.",
+          "본문의 수요·시간·자원 수를 두 배로 바꾸고 선택 절차를 다시 실행해 보자.",
         answerChecklist: [
           "바꾼 값과 단위",
           "후보 재평가",
@@ -266135,7 +266135,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "본문 경로에서 한 권한·네트워크·배포 실패를 넣고 첫 실패 관문을 찾는 진단 순서를 쓰세요.",
+          "본문 경로에 권한·네트워크·배포 실패를 하나 넣고, 첫 실패 관문을 찾는 진단 순서를 써 보자.",
         answerChecklist: [
           "실패 가정",
           "관문 순서",
@@ -266151,7 +266151,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "공식 가이드의 변경일이 갱신됐을 때 이 글에서 다시 확인할 주장과 자료를 적으세요.",
+          "공식 가이드의 변경일이 갱신되면 이 글의 어떤 주장과 자료를 다시 확인해야 하는지 적어 보자.",
         answerChecklist: [
           "시험 코드와 상태",
           "영역 비중",
@@ -266167,7 +266167,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 글의 판단을 보여 주는 취업용 실습 하나를 설계하고 성공·실패 증거를 정하세요.",
+          "이 글의 판단을 보여 주는 취업용 실습 하나를 설계하고 성공·실패 증거를 정해 보자.",
         answerChecklist: [
           "요구 조건",
           "IaC 또는 재현 절차",
@@ -266186,28 +266186,28 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Microsoft Learn · AZ-900 Study Guide",
         href: "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-900",
         problem:
-          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 합니다.",
-        contribution: "2026년 7월 기준 세 영역과 세부 과제를 확인합니다.",
+          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정해서는 안 된다.",
+        contribution: "2026년 7월 기준 세 영역과 세부 과제를 확인한다.",
         assumptions:
-          "공식 가이드도 비포괄적일 수 있으며 시험 접수 전 현재 버전과 변경일을 다시 확인합니다.",
+          "공식 가이드도 비포괄적일 수 있으며, 시험을 접수하기 전에 현재 버전과 변경일을 다시 확인한다.",
         evidenceScope:
-          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 사용합니다.",
+          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 쓴다.",
         notClaim:
-          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻이 아닙니다.",
+          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻은 아니다.",
         sectionId: "source",
       },
       {
         title: "Microsoft Learn · Shared responsibility",
         href: "https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility",
         problem:
-          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 합니다.",
-        contribution: "Azure 서비스 유형별 책임 경계를 확인합니다.",
+          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정해서는 안 된다.",
+        contribution: "Azure 서비스 유형별 책임 경계를 확인한다.",
         assumptions:
-          "공식 가이드도 비포괄적일 수 있으며 시험 접수 전 현재 버전과 변경일을 다시 확인합니다.",
+          "공식 가이드도 비포괄적일 수 있으며, 시험을 접수하기 전에 현재 버전과 변경일을 다시 확인한다.",
         evidenceScope:
-          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 사용합니다.",
+          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 쓴다.",
         notClaim:
-          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻이 아닙니다.",
+          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻은 아니다.",
         sectionId: "comparison",
       },
     ],
@@ -266215,10 +266215,10 @@ export const ARTICLE_LEARNING: Readonly<
   "cloud/azure-az104-fast-study": {
     entryLevel: false,
     entryNote:
-      "web 그룹 8개와 data 그룹 4개, 모두 12개 자원을 역할로 나누고 VM을 30분 안에 복원합니다.",
+      "web 그룹 8개와 data 그룹 4개, 모두 12개 자원을 역할로 나누고 VM을 30분 안에 복원한다.",
     recursiveTeaching: true,
     coreIdea:
-      "AZ-104는 신원과 범위부터 저장·컴퓨팅·가상망·관측과 복구까지 작은 환경을 실제로 만들고, 일부러 끊은 뒤 선언이 아니라 유효 권한·경로·로그에서 원인을 찾는 시험입니다.",
+      "AZ-104는 신원과 범위부터 저장·컴퓨팅·가상망·관측과 복구까지 작은 환경을 실제로 만들어 보고, 일부러 끊은 뒤 선언이 아니라 유효 권한·경로·로그에서 원인을 찾는 시험이다.",
     assumedKnowledge: [
       {
         id: "azure-resource-governance-map",
@@ -266228,11 +266228,11 @@ export const ARTICLE_LEARNING: Readonly<
     introducedHere: [
       {
         id: "azure-effective-state-debugging",
-        role: "여러 역할·NSG·경로가 합쳐진 실제 적용 결과를 조회해 12개 자원 중 접근이 막힌 첫 관문을 찾습니다.",
+        role: "여러 역할·NSG·경로가 합쳐진 실제 적용 결과를 조회해, 12개 자원 가운데 접근이 막힌 첫 관문을 찾는다.",
       },
       {
         id: "azure-administration-lifecycle",
-        role: "web 8개·data 4개 자원을 신원·거버넌스부터 만들고 VM을 30분 안에 복원하는 데까지 관리자 작업 순서를 잇습니다.",
+        role: "web 8개·data 4개 자원을 신원·거버넌스부터 만들고 VM을 30분 안에 복원하는 데까지 관리자 작업 순서를 잇는다.",
       },
     ],
     conceptExplanations: [
@@ -266240,55 +266240,55 @@ export const ARTICLE_LEARNING: Readonly<
         id: "azure-effective-state-debugging",
         sectionId: "names",
         intuition:
-          "여러 역할·NSG·시스템 및 사용자 경로가 합쳐진 실제 적용 결과를 조회해 첫 실패 관문을 찾는 진단 방법입니다.",
+          "여러 역할·NSG·시스템 및 사용자 경로가 합쳐진 실제 적용 결과를 조회해 첫 실패 관문을 찾는 진단 방법이다.",
         workedExample:
-          "App Service의 관리 ID, Storage 역할, 사설 DNS, 유효 NSG·경로 순으로 확인합니다.",
+          "App Service의 관리 ID, Storage 역할, 사설 DNS, 유효 NSG·경로 순으로 확인한다.",
         boundary:
-          "유효 경로가 맞아도 DNS·서비스 방화벽·애플리케이션 권한이 막을 수 있습니다.",
+          "유효 경로가 맞아도 DNS·서비스 방화벽·애플리케이션 권한에서 막힐 수 있다.",
         causalTrace: {
           answer:
-            "Azure effective-state debugging은 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶습니다.",
+            "Azure effective-state debugging은 이 글의 작은 사례에서 되풀이할 판단을 한 이름으로 묶은 말이다.",
           followUpQuestion:
-            "그 판단을 실제 요청이나 변경에 어느 순서로 적용해야 하나요?",
+            "그 판단을 실제 요청이나 변경에는 어떤 순서로 적용해야 할까?",
           bottleneck:
-            "서비스 이름과 설정을 나열하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵습니다.",
+            "서비스 이름과 설정만 늘어놓으면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵다.",
           mechanism:
-            "App Service의 관리 ID, Storage 역할, 사설 DNS, 유효 NSG·경로 순으로 확인합니다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록합니다.",
+            "App Service의 관리 ID, Storage 역할, 사설 DNS, 유효 NSG·경로 순으로 확인한다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록한다.",
           remainingCost:
-            "유효 경로가 맞아도 DNS·서비스 방화벽·애플리케이션 권한이 막을 수 있습니다.",
+            "유효 경로가 맞아도 DNS·서비스 방화벽·애플리케이션 권한에서 막힐 수 있다.",
           decisionRule:
-            "공식 범위와 실제 요구를 모두 만족하고 남는 운영 비용을 설명할 수 있는 선택만 남깁니다.",
+            "공식 범위와 실제 요구를 모두 만족하면서 남는 운영 비용까지 설명할 수 있는 선택만 남긴다.",
         },
       },
       {
         id: "azure-administration-lifecycle",
         sectionId: "names",
         intuition:
-          "신원·거버넌스에서 저장·컴퓨팅·망을 만들고 관측·백업·복구로 결과를 검증하는 관리자 작업 순서입니다.",
+          "신원·거버넌스에서 시작해 저장·컴퓨팅·망을 만들고 관측·백업·복구로 결과를 검증하는 관리자 작업 순서다.",
         workedExample:
-          "12개 자원을 Bicep으로 만들고 접속을 끊어 진단한 뒤 30분 복원을 시험합니다.",
+          "12개 자원을 Bicep으로 만들고 접속을 끊어 진단한 뒤 30분 복원을 시험한다.",
         boundary:
-          "구축 성공 화면은 지속적인 운영과 복구 능력을 증명하지 않습니다.",
+          "구축에 성공한 화면이 지속적인 운영과 복구 능력까지 증명하지는 않는다.",
         causalTrace: {
           answer:
-            "Azure administration lifecycle은 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶습니다.",
+            "Azure administration lifecycle은 이 글의 작은 사례에서 되풀이할 판단을 한 이름으로 묶은 말이다.",
           followUpQuestion:
-            "그 판단을 실제 요청이나 변경에 어느 순서로 적용해야 하나요?",
+            "그 판단을 실제 요청이나 변경에는 어떤 순서로 적용해야 할까?",
           bottleneck:
-            "서비스 이름과 설정을 나열하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵습니다.",
+            "서비스 이름과 설정만 늘어놓으면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵다.",
           mechanism:
-            "12개 자원을 Bicep으로 만들고 접속을 끊어 진단한 뒤 30분 복원을 시험합니다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록합니다.",
+            "12개 자원을 Bicep으로 만들고 접속을 끊어 진단한 뒤 30분 복원을 시험한다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록한다.",
           remainingCost:
-            "구축 성공 화면은 지속적인 운영과 복구 능력을 증명하지 않습니다.",
+            "구축에 성공한 화면이 지속적인 운영과 복구 능력까지 증명하지는 않는다.",
           decisionRule:
-            "공식 범위와 실제 요구를 모두 만족하고 남는 운영 비용을 설명할 수 있는 선택만 남깁니다.",
+            "공식 범위와 실제 요구를 모두 만족하면서 남는 운영 비용까지 설명할 수 있는 선택만 남긴다.",
         },
       },
     ],
     conceptStages: [
       {
         label: "요구와 작은 사례",
-        relation: "요구를 수치와 행동으로 고정합니다.",
+        relation: "요구를 수치와 행동으로 고정한다.",
         concepts: [
           "azure-resource-governance-map",
           "azure-effective-state-debugging",
@@ -266296,7 +266296,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "판단 절차",
-        relation: "서비스 이름 전에 역할·범위·실패 경계를 순서대로 적용합니다.",
+        relation: "서비스 이름을 고르기 전에 역할·범위·실패 경계를 차례로 적용한다.",
         concepts: [
           "azure-effective-state-debugging",
           "azure-administration-lifecycle",
@@ -266304,7 +266304,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "공식 범위와 검증",
-        relation: "공식 가이드와 실제 실습 결과로 선택을 다시 확인합니다.",
+        relation: "공식 가이드와 실제 실습 결과로 선택을 다시 확인한다.",
         concepts: [
           "azure-effective-state-debugging",
           "azure-administration-lifecycle",
@@ -266315,9 +266315,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "web 그룹 8개와 data 그룹 4개, 모두 12개 자원을 역할로 나누고 VM을 30분 안에 복원합니다. 계산이나 순서를 다시 쓰고 각 수의 뜻을 설명하세요.",
+          "web 그룹 8개와 data 그룹 4개, 모두 12개 자원을 역할로 나누고 VM을 30분 안에 복원한다. 계산이나 순서를 다시 쓰고 각 수의 뜻을 설명해 보자.",
         answerChecklist: [
-          "web 그룹 8개와 data 그룹 4개, 모두 12개 자원을 역할로 나누고 VM을 30분 안에 복원합니다.",
+          "web 그룹 8개와 data 그룹 4개, 모두 12개 자원을 역할로 나누고 VM을 30분 안에 복원한다.",
           "설명용 가정과 공식 시험 수치 구분",
           "입력과 출력 단위",
         ],
@@ -266327,10 +266327,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Azure effective-state debugging의 역할을 본문 사례로 설명하세요.",
+          "Azure effective-state debugging의 역할을 본문 사례로 설명해 보자.",
         answerChecklist: [
-          "여러 역할·NSG·시스템 및 사용자 경로가 합쳐진 실제 적용 결과를 조회해 첫 실패 관문을 찾는 진단 방법입니다.",
-          "App Service의 관리 ID, Storage 역할, 사설 DNS, 유효 NSG·경로 순으로 확인합니다.",
+          "여러 역할·NSG·시스템 및 사용자 경로가 합쳐진 실제 적용 결과를 조회해 첫 실패 관문을 찾는 진단 방법이다.",
+          "App Service의 관리 ID, Storage 역할, 사설 DNS, 유효 NSG·경로 순으로 확인한다.",
         ],
         requiredConcepts: ["azure-effective-state-debugging"],
         sectionId: "names",
@@ -266338,10 +266338,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Azure administration lifecycle이 앞 단계의 결과를 어떻게 이어받는지 설명하세요.",
+          "Azure administration lifecycle은 앞 단계의 결과를 어떻게 이어받을까?",
         answerChecklist: [
-          "신원·거버넌스에서 저장·컴퓨팅·망을 만들고 관측·백업·복구로 결과를 검증하는 관리자 작업 순서입니다.",
-          "12개 자원을 Bicep으로 만들고 접속을 끊어 진단한 뒤 30분 복원을 시험합니다.",
+          "신원·거버넌스에서 시작해 저장·컴퓨팅·망을 만들고 관측·백업·복구로 결과를 검증하는 관리자 작업 순서다.",
+          "12개 자원을 Bicep으로 만들고 접속을 끊어 진단한 뒤 30분 복원을 시험한다.",
         ],
         requiredConcepts: [
           "azure-effective-state-debugging",
@@ -266352,9 +266352,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Microsoft Learn · AZ-104 Study Guide이 이 글에서 직접 뒷받침하는 범위를 설명하세요.",
+          "Microsoft Learn · AZ-104 Study Guide가 이 글에서 직접 뒷받침하는 범위는 어디까지일까?",
         answerChecklist: [
-          "2026년 4월 기준 다섯 영역과 구성·진단 과제를 확인합니다.",
+          "2026년 4월 기준 다섯 영역과 구성·진단 과제를 확인한다.",
           "공식 문서의 현재 범위",
           "설명용 가정과 분리",
         ],
@@ -266364,9 +266364,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Microsoft Learn · Azure Administrator Associate을 첫 자료와 함께 읽어야 하는 이유를 설명하세요.",
+          "Microsoft Learn · Azure Administrator Associate를 첫 자료와 함께 읽어야 하는 이유는 무엇일까?",
         answerChecklist: [
-          "자격 취득과 연간 갱신 조건을 확인합니다.",
+          "자격 취득과 연간 갱신 조건을 확인한다.",
           "공급자 또는 역할 비교",
           "최신 날짜 재확인",
         ],
@@ -266376,9 +266376,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Azure administration lifecycle의 적용 경계를 한 가지 쓰세요.",
+          "Azure administration lifecycle의 적용 경계를 한 가지 써 보자.",
         answerChecklist: [
-          "구축 성공 화면은 지속적인 운영과 복구 능력을 증명하지 않습니다.",
+          "구축에 성공한 화면이 지속적인 운영과 복구 능력까지 증명하지는 않는다.",
           "요구 조건 확인",
           "운영 결과 측정",
         ],
@@ -266388,7 +266388,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "본문의 수요·시간·자원 수를 두 배로 바꾸고 선택 절차를 다시 실행하세요.",
+          "본문의 수요·시간·자원 수를 두 배로 바꾸면 선택 절차의 결과는 어떻게 될까?",
         answerChecklist: [
           "바꾼 값과 단위",
           "후보 재평가",
@@ -266404,7 +266404,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "본문 경로에서 한 권한·네트워크·배포 실패를 넣고 첫 실패 관문을 찾는 진단 순서를 쓰세요.",
+          "본문 경로에 권한·네트워크·배포 실패 하나를 넣고, 첫 실패 관문을 찾는 진단 순서를 써 보자.",
         answerChecklist: [
           "실패 가정",
           "관문 순서",
@@ -266420,7 +266420,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "공식 가이드의 변경일이 갱신됐을 때 이 글에서 다시 확인할 주장과 자료를 적으세요.",
+          "공식 가이드의 변경일이 갱신되면 이 글에서 어떤 주장과 자료를 다시 확인해야 할까?",
         answerChecklist: [
           "시험 코드와 상태",
           "영역 비중",
@@ -266436,7 +266436,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 글의 판단을 보여 주는 취업용 실습 하나를 설계하고 성공·실패 증거를 정하세요.",
+          "이 글의 판단을 보여 주는 취업용 실습 하나를 설계하고 성공·실패 증거를 정해 보자.",
         answerChecklist: [
           "요구 조건",
           "IaC 또는 재현 절차",
@@ -266455,29 +266455,29 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Microsoft Learn · AZ-104 Study Guide",
         href: "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104",
         problem:
-          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 합니다.",
+          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정해서는 안 된다.",
         contribution:
-          "2026년 4월 기준 다섯 영역과 구성·진단 과제를 확인합니다.",
+          "2026년 4월 기준 다섯 영역과 구성·진단 과제를 확인한다.",
         assumptions:
-          "공식 가이드도 비포괄적일 수 있으며 시험 접수 전 현재 버전과 변경일을 다시 확인합니다.",
+          "공식 가이드도 비포괄적일 수 있으므로 시험을 접수하기 전에 현재 버전과 변경일을 다시 확인한다.",
         evidenceScope:
-          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 사용합니다.",
+          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에 대해서만 근거로 쓴다.",
         notClaim:
-          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻이 아닙니다.",
+          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻은 아니다.",
         sectionId: "source",
       },
       {
         title: "Microsoft Learn · Azure Administrator Associate",
         href: "https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/",
         problem:
-          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 합니다.",
-        contribution: "자격 취득과 연간 갱신 조건을 확인합니다.",
+          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정해서는 안 된다.",
+        contribution: "자격 취득과 연간 갱신 조건을 확인한다.",
         assumptions:
-          "공식 가이드도 비포괄적일 수 있으며 시험 접수 전 현재 버전과 변경일을 다시 확인합니다.",
+          "공식 가이드도 비포괄적일 수 있으므로 시험을 접수하기 전에 현재 버전과 변경일을 다시 확인한다.",
         evidenceScope:
-          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 사용합니다.",
+          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에 대해서만 근거로 쓴다.",
         notClaim:
-          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻이 아닙니다.",
+          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻은 아니다.",
         sectionId: "comparison",
       },
     ],
@@ -266485,10 +266485,10 @@ export const ARTICLE_LEARNING: Readonly<
   "cloud/azure-architect-devops-paths": {
     entryLevel: false,
     entryNote:
-      "지역 장애 RTO 30분, 하루 20회 배포, 첫 10%에 5분 관찰 뒤 전체 승격을 설계합니다.",
+      "지역 장애 RTO 30분, 하루 20회 배포, 첫 10%에 5분 관찰 뒤 전체 승격을 설계한다.",
     recursiveTeaching: true,
     coreIdea:
-      "요구를 신원·데이터·연속성·인프라 설계로 바꾸면 AZ-305, 소스에서 안전한 빌드·배포·관측 피드백을 만들면 AZ-400을 고르고 폐지된 AZ-204는 기술 참고로만 씁니다.",
+      "요구를 신원·데이터·연속성·인프라 설계로 바꾸는 쪽이면 AZ-305를, 소스에서 안전한 빌드·배포·관측 피드백을 만드는 쪽이면 AZ-400을 고르고, 폐지된 AZ-204는 기술 참고로만 쓴다.",
     assumedKnowledge: [
       {
         id: "azure-administration-lifecycle",
@@ -266498,11 +266498,11 @@ export const ARTICLE_LEARNING: Readonly<
     introducedHere: [
       {
         id: "azure-architect-devops-role-boundary",
-        role: "지역 장애 RTO 30분을 견디는 구조를 고르는 설계 책임과 하루 20회 배포를 10%·5분 관찰로 흘리는 전달 책임을 나눕니다.",
+        role: "지역 장애 RTO 30분을 견디는 구조를 고르는 설계 책임과, 하루 20회 배포를 10%·5분 관찰로 흘려보내는 전달 책임을 나눈다.",
       },
       {
         id: "retired-cloud-credential-scope",
-        role: "폐지된 AZ-204의 기술 내용은 쓰되 예약 가능성·선행 자격·이력서 표기는 현행 경로와 분리합니다.",
+        role: "폐지된 AZ-204의 기술 내용은 가져다 쓰되 예약 가능성·선행 자격·이력서 표기는 현행 경로와 분리한다.",
       },
     ],
     conceptExplanations: [
@@ -266510,54 +266510,54 @@ export const ARTICLE_LEARNING: Readonly<
         id: "azure-architect-devops-role-boundary",
         sectionId: "names",
         intuition:
-          "무엇을 만들지 구조와 교환을 추천하는 설계 책임과 변경이 안전하게 흐를 전달 체계를 만드는 책임을 나눈 경계입니다.",
+          "무엇을 만들지 구조와 교환을 추천하는 설계 책임과, 변경이 안전하게 흐를 전달 체계를 만드는 책임을 나눈 경계다.",
         workedExample:
-          "RTO 30분의 지역 복구는 설계, 10% 단계 배포와 자동 중단은 전달 책임으로 나눕니다.",
-        boundary: "실제 팀에서 두 역할은 관측 지표와 운영 절차를 공유합니다.",
+          "RTO 30분의 지역 복구는 설계 책임으로, 10% 단계 배포와 자동 중단은 전달 책임으로 나눈다.",
+        boundary: "실제 팀에서 두 역할은 관측 지표와 운영 절차를 함께 쓴다.",
         causalTrace: {
           answer:
-            "Azure architect–DevOps role boundary은 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶습니다.",
+            "Azure architect–DevOps role boundary는 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶은 것이다.",
           followUpQuestion:
-            "그 판단을 실제 요청이나 변경에 어느 순서로 적용해야 하나요?",
+            "그 판단은 실제 요청이나 변경에 어떤 순서로 적용해야 할까?",
           bottleneck:
-            "서비스 이름과 설정을 나열하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵습니다.",
+            "서비스 이름과 설정만 늘어놓으면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵다.",
           mechanism:
-            "RTO 30분의 지역 복구는 설계, 10% 단계 배포와 자동 중단은 전달 책임으로 나눕니다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록합니다.",
+            "RTO 30분의 지역 복구는 설계 책임으로, 10% 단계 배포와 자동 중단은 전달 책임으로 나눈다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록한다.",
           remainingCost:
-            "실제 팀에서 두 역할은 관측 지표와 운영 절차를 공유합니다.",
+            "실제 팀에서 두 역할은 관측 지표와 운영 절차를 함께 쓴다.",
           decisionRule:
-            "공식 범위와 실제 요구를 모두 만족하고 남는 운영 비용을 설명할 수 있는 선택만 남깁니다.",
+            "공식 범위와 실제 요구를 모두 만족하면서 남는 운영 비용까지 설명할 수 있는 선택만 남긴다.",
         },
       },
       {
         id: "retired-cloud-credential-scope",
         sectionId: "names",
         intuition:
-          "폐지된 시험의 기술 학습 가치는 남기되 예약 가능성·자격 취득 조건·이력서 상태를 현행 경로와 분리하는 원칙입니다.",
+          "폐지된 시험의 기술 학습 가치는 남기되 예약 가능성·자격 취득 조건·이력서 상태는 현행 경로와 분리한다는 원칙이다.",
         workedExample:
-          "AZ-204의 Functions 자료는 참고하되 2026년 10월 현행 시험처럼 표시하지 않습니다.",
+          "AZ-204의 Functions 자료는 참고하되 2026년 10월 현행 시험처럼 표시하지 않는다.",
         boundary:
-          "대체 과정이 과거 자격과 일대일로 같은 범위를 보장하지 않습니다.",
+          "대체 과정이 과거 자격과 일대일로 같은 범위를 보장하지는 않는다.",
         causalTrace: {
           answer:
-            "Retired cloud credential scope은 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶습니다.",
+            "Retired cloud credential scope는 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶은 것이다.",
           followUpQuestion:
-            "그 판단을 실제 요청이나 변경에 어느 순서로 적용해야 하나요?",
+            "그 판단은 실제 요청이나 변경에 어떤 순서로 적용해야 할까?",
           bottleneck:
-            "서비스 이름과 설정을 나열하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵습니다.",
+            "서비스 이름과 설정만 늘어놓으면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵다.",
           mechanism:
-            "AZ-204의 Functions 자료는 참고하되 2026년 10월 현행 시험처럼 표시하지 않습니다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록합니다.",
+            "AZ-204의 Functions 자료는 참고하되 2026년 10월 현행 시험처럼 표시하지 않는다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록한다.",
           remainingCost:
-            "대체 과정이 과거 자격과 일대일로 같은 범위를 보장하지 않습니다.",
+            "대체 과정이 과거 자격과 일대일로 같은 범위를 보장하지는 않는다.",
           decisionRule:
-            "공식 범위와 실제 요구를 모두 만족하고 남는 운영 비용을 설명할 수 있는 선택만 남깁니다.",
+            "공식 범위와 실제 요구를 모두 만족하면서 남는 운영 비용까지 설명할 수 있는 선택만 남긴다.",
         },
       },
     ],
     conceptStages: [
       {
         label: "요구와 작은 사례",
-        relation: "요구를 수치와 행동으로 고정합니다.",
+        relation: "요구를 수치와 행동으로 고정한다.",
         concepts: [
           "azure-administration-lifecycle",
           "azure-architect-devops-role-boundary",
@@ -266565,7 +266565,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "판단 절차",
-        relation: "서비스 이름 전에 역할·범위·실패 경계를 순서대로 적용합니다.",
+        relation: "서비스 이름보다 먼저 역할·범위·실패 경계를 차례로 적용한다.",
         concepts: [
           "azure-architect-devops-role-boundary",
           "retired-cloud-credential-scope",
@@ -266573,7 +266573,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "공식 범위와 검증",
-        relation: "공식 가이드와 실제 실습 결과로 선택을 다시 확인합니다.",
+        relation: "공식 가이드와 실제 실습 결과로 선택을 다시 확인한다.",
         concepts: [
           "azure-architect-devops-role-boundary",
           "retired-cloud-credential-scope",
@@ -266584,9 +266584,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "지역 장애 RTO 30분, 하루 20회 배포, 첫 10%에 5분 관찰 뒤 전체 승격을 설계합니다. 계산이나 순서를 다시 쓰고 각 수의 뜻을 설명하세요.",
+          "지역 장애 RTO 30분, 하루 20회 배포, 첫 10%에 5분 관찰 뒤 전체 승격을 설계한다. 계산이나 순서를 다시 쓰고 각 수의 뜻을 설명해 보자.",
         answerChecklist: [
-          "지역 장애 RTO 30분, 하루 20회 배포, 첫 10%에 5분 관찰 뒤 전체 승격을 설계합니다.",
+          "지역 장애 RTO 30분, 하루 20회 배포, 첫 10%에 5분 관찰 뒤 전체 승격을 설계한다.",
           "설명용 가정과 공식 시험 수치 구분",
           "입력과 출력 단위",
         ],
@@ -266596,10 +266596,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Azure architect–DevOps role boundary의 역할을 본문 사례로 설명하세요.",
+          "Azure architect–DevOps role boundary의 역할을 본문 사례로 설명해 보자.",
         answerChecklist: [
-          "무엇을 만들지 구조와 교환을 추천하는 설계 책임과 변경이 안전하게 흐를 전달 체계를 만드는 책임을 나눈 경계입니다.",
-          "RTO 30분의 지역 복구는 설계, 10% 단계 배포와 자동 중단은 전달 책임으로 나눕니다.",
+          "무엇을 만들지 구조와 교환을 추천하는 설계 책임과, 변경이 안전하게 흐를 전달 체계를 만드는 책임을 나눈 경계다.",
+          "RTO 30분의 지역 복구는 설계 책임으로, 10% 단계 배포와 자동 중단은 전달 책임으로 나눈다.",
         ],
         requiredConcepts: ["azure-architect-devops-role-boundary"],
         sectionId: "names",
@@ -266607,10 +266607,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Retired cloud credential scope이 앞 단계의 결과를 어떻게 이어받는지 설명하세요.",
+          "Retired cloud credential scope는 앞 단계의 결과를 어떻게 이어받을까?",
         answerChecklist: [
-          "폐지된 시험의 기술 학습 가치는 남기되 예약 가능성·자격 취득 조건·이력서 상태를 현행 경로와 분리하는 원칙입니다.",
-          "AZ-204의 Functions 자료는 참고하되 2026년 10월 현행 시험처럼 표시하지 않습니다.",
+          "폐지된 시험의 기술 학습 가치는 남기되 예약 가능성·자격 취득 조건·이력서 상태는 현행 경로와 분리한다는 원칙이다.",
+          "AZ-204의 Functions 자료는 참고하되 2026년 10월 현행 시험처럼 표시하지 않는다.",
         ],
         requiredConcepts: [
           "azure-architect-devops-role-boundary",
@@ -266621,9 +266621,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Microsoft Learn · AZ-305 Study Guide이 이 글에서 직접 뒷받침하는 범위를 설명하세요.",
+          "Microsoft Learn · AZ-305 Study Guide는 이 글에서 어느 범위를 직접 뒷받침할까?",
         answerChecklist: [
-          "2026년 4월 기준 설계 영역과 비중을 확인합니다.",
+          "2026년 4월 기준 설계 영역과 비중을 확인한다.",
           "공식 문서의 현재 범위",
           "설명용 가정과 분리",
         ],
@@ -266633,9 +266633,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Microsoft Learn · AZ-400 Study Guide을 첫 자료와 함께 읽어야 하는 이유를 설명하세요.",
+          "Microsoft Learn · AZ-400 Study Guide를 첫 자료와 함께 읽어야 하는 이유는 무엇일까?",
         answerChecklist: [
-          "2026년 7월 기준 DevOps 영역과 비중을 확인합니다.",
+          "2026년 7월 기준 DevOps 영역과 비중을 확인한다.",
           "공급자 또는 역할 비교",
           "최신 날짜 재확인",
         ],
@@ -266645,9 +266645,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Retired cloud credential scope의 적용 경계를 한 가지 쓰세요.",
+          "Retired cloud credential scope의 적용 경계를 한 가지 써 보자.",
         answerChecklist: [
-          "대체 과정이 과거 자격과 일대일로 같은 범위를 보장하지 않습니다.",
+          "대체 과정이 과거 자격과 일대일로 같은 범위를 보장하지는 않는다.",
           "요구 조건 확인",
           "운영 결과 측정",
         ],
@@ -266657,7 +266657,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "본문의 수요·시간·자원 수를 두 배로 바꾸고 선택 절차를 다시 실행하세요.",
+          "본문의 수요·시간·자원 수를 두 배로 바꾸고 선택 절차를 다시 실행해 보자.",
         answerChecklist: [
           "바꾼 값과 단위",
           "후보 재평가",
@@ -266673,7 +266673,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "본문 경로에서 한 권한·네트워크·배포 실패를 넣고 첫 실패 관문을 찾는 진단 순서를 쓰세요.",
+          "본문 경로에 권한·네트워크·배포 실패 하나를 넣고 첫 실패 관문을 찾는 진단 순서를 써 보자.",
         answerChecklist: [
           "실패 가정",
           "관문 순서",
@@ -266689,7 +266689,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "공식 가이드의 변경일이 갱신됐을 때 이 글에서 다시 확인할 주장과 자료를 적으세요.",
+          "공식 가이드의 변경일이 갱신되면 이 글에서 다시 확인할 주장과 자료는 무엇일까?",
         answerChecklist: [
           "시험 코드와 상태",
           "영역 비중",
@@ -266705,7 +266705,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 글의 판단을 보여 주는 취업용 실습 하나를 설계하고 성공·실패 증거를 정하세요.",
+          "이 글의 판단을 보여 주는 실습 하나를 설계하고 성공·실패 증거를 정해 보자.",
         answerChecklist: [
           "요구 조건",
           "IaC 또는 재현 절차",
@@ -266724,96 +266724,96 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Microsoft Learn · AZ-305 Study Guide",
         href: "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-305",
         problem:
-          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 합니다.",
-        contribution: "2026년 4월 기준 설계 영역과 비중을 확인합니다.",
+          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 한다.",
+        contribution: "2026년 4월 기준 설계 영역과 비중을 확인한다.",
         assumptions:
-          "공식 가이드도 비포괄적일 수 있으며 시험 접수 전 현재 버전과 변경일을 다시 확인합니다.",
+          "공식 가이드도 비포괄적일 수 있으니 시험 접수 전에 현재 버전과 변경일을 다시 확인한다.",
         evidenceScope:
-          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 사용합니다.",
+          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 쓴다.",
         notClaim:
-          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻이 아닙니다.",
+          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻은 아니다.",
         sectionId: "source",
       },
       {
         title: "Microsoft Learn · AZ-400 Study Guide",
         href: "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-400",
         problem:
-          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 합니다.",
-        contribution: "2026년 7월 기준 DevOps 영역과 비중을 확인합니다.",
+          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 한다.",
+        contribution: "2026년 7월 기준 DevOps 영역과 비중을 확인한다.",
         assumptions:
-          "공식 가이드도 비포괄적일 수 있으며 시험 접수 전 현재 버전과 변경일을 다시 확인합니다.",
+          "공식 가이드도 비포괄적일 수 있으니 시험 접수 전에 현재 버전과 변경일을 다시 확인한다.",
         evidenceScope:
-          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 사용합니다.",
+          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 쓴다.",
         notClaim:
-          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻이 아닙니다.",
+          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻은 아니다.",
         sectionId: "comparison",
       },
     ],
   },
   "cloud/azure-ai200-fast-study": {
     entryLevel: false,
-    entryNote: "분당 요청 100건 중 60건은 캐시, 40건은 벡터 조회, 이 가운데 갱신 5건은 메시지 큐로 분리합니다.",
+    entryNote: "분당 요청 100건 중 60건은 캐시, 40건은 벡터 조회로 가고, 이 가운데 갱신 5건은 메시지 큐로 분리한다.",
     recursiveTeaching: true,
-    coreIdea: "AI-200은 모델 호출 하나보다 컨테이너·벡터 데이터·메시징·비밀·분산 추적을 한 AI 백엔드의 개발 생애로 묻는 현행 Azure 자격입니다.",
+    coreIdea: "AI-200은 모델 호출 하나보다 컨테이너·벡터 데이터·메시징·비밀·분산 추적을 한 AI 백엔드의 개발 생애로 묻는 현행 Azure 자격이다.",
     assumedKnowledge: [
       { id: "azure-administration-lifecycle", role: "Azure 신원·실행·망·관측 자원을 만들고 복구하는 관리자 수준의 기초" },
     ],
     introducedHere: [
-      { id: "azure-ai200-backend-request-path", role: "분당 100건을 캐시 60건·벡터 조회 40건·비동기 갱신 5건으로 나눈 요청 경로를 설명합니다." },
-      { id: "azure-ai200-operability-loop", role: "같은 100건을 다시 보내며 첫 실패와 복구 전후 결과를 확인하는 운영 고리를 설명합니다." },
+      { id: "azure-ai200-backend-request-path", role: "분당 100건을 캐시 60건·벡터 조회 40건·비동기 갱신 5건으로 나눈 요청 경로를 설명한다." },
+      { id: "azure-ai200-operability-loop", role: "같은 100건을 다시 보내며 첫 실패와 복구 전후 결과를 확인하는 운영 고리를 설명한다." },
     ],
     conceptExplanations: [
       {
         id: "azure-ai200-backend-request-path",
         sectionId: "names",
-        intuition: "AI 기능이 실제 서비스가 되려면 요청을 받을 실행 환경, 자료를 찾을 저장소, 느린 일을 맡을 큐와 비밀 관리가 한 경로로 이어져야 합니다.",
-        workedExample: "분당 100건 중 60건은 Redis에서 답합니다. 40건은 벡터 저장소를 조회하며 갱신 5건은 Service Bus로 넘깁니다.",
-        boundary: "가까운 벡터를 찾았으며 메시지를 보관했어도 답의 사실성·자료 권한·중복 처리가 자동으로 보장되지는 않습니다.",
+        intuition: "AI 기능이 실제 서비스가 되려면 요청을 받을 실행 환경, 자료를 찾을 저장소, 느린 일을 맡을 큐와 비밀 관리가 한 경로로 이어져야 한다.",
+        workedExample: "분당 100건 중 60건은 Redis에서 답하고 40건은 벡터 저장소를 조회하며, 갱신 5건은 Service Bus로 넘긴다.",
+        boundary: "가까운 벡터를 찾았고 메시지를 보관했더라도 답의 사실성·자료 권한·중복 처리가 자동으로 보장되지는 않는다.",
         causalTrace: {
-          answer: "AI-200의 핵심은 AI 백엔드 한 요청을 실행·데이터·메시징·보안 경계 끝까지 구현하는 일입니다.",
-          followUpQuestion: "왜 모델 API를 한 번 호출하는 코드만으로는 부족한가요?",
-          bottleneck: "요청량이 늘면 캐시 miss·벡터 질의·긴 갱신이 같은 응답 경로에서 지연과 실패를 퍼뜨립니다.",
-          mechanism: "100건을 캐시 60건과 벡터 조회 40건으로 나눕니다. 긴 갱신 5건은 작업 ID와 함께 큐로 분리합니다.",
-          remainingCost: "컨테이너·저장소·큐마다 권한·비용·재시도와 자료 일관성을 따로 운영해야 합니다.",
-          decisionRule: "문제의 병목이 실행·자료·메시지 중 어디인지 먼저 정하고 공식 범위와 실제 운영 조건을 함께 만족하는 서비스를 고릅니다.",
+          answer: "AI-200의 핵심은 AI 백엔드 한 요청을 실행·데이터·메시징·보안 경계 끝까지 구현하는 일이다.",
+          followUpQuestion: "모델 API를 한 번 호출하는 코드만으로는 왜 부족할까?",
+          bottleneck: "요청량이 늘면 캐시 miss·벡터 질의·긴 갱신이 같은 응답 경로에서 지연과 실패를 퍼뜨린다.",
+          mechanism: "100건을 캐시 60건과 벡터 조회 40건으로 나누고, 긴 갱신 5건은 작업 ID와 함께 큐로 분리한다.",
+          remainingCost: "컨테이너·저장소·큐마다 권한·비용·재시도와 자료 일관성을 따로 운영해야 한다.",
+          decisionRule: "문제의 병목이 실행·자료·메시지 중 어디인지 먼저 정하고, 공식 범위와 실제 운영 조건을 함께 만족하는 서비스를 고른다.",
         },
       },
       {
         id: "azure-ai200-operability-loop",
         sectionId: "names",
-        intuition: "구축 성공 화면보다 한 요청의 지연과 중단 위치를 찾아 수정한 뒤 같은 부하로 다시 확인하는 기록이 운영 능력을 보여 줍니다.",
-        workedExample: "trace ID로 늦은 벡터 질의를 찾습니다. 인덱스를 고친 뒤 같은 100건의 지연과 실패를 다시 측정합니다.",
-        boundary: "추적·로그·지표를 모으기만 해서는 경보 기준, 비용 상한과 복구 절차가 생기지 않습니다.",
+        intuition: "구축 성공 화면보다 한 요청의 지연과 중단 위치를 찾아 고친 뒤 같은 부하로 다시 확인한 기록이 운영 능력을 보여 준다.",
+        workedExample: "trace ID로 늦은 벡터 질의를 찾고, 인덱스를 고친 뒤 같은 100건의 지연과 실패를 다시 측정한다.",
+        boundary: "추적·로그·지표를 모으기만 해서는 경보 기준, 비용 상한과 복구 절차가 생기지 않는다.",
         causalTrace: {
-          answer: "운영 가능성 고리는 관측 자료를 실제 수정과 재검증으로 닫는 과정입니다.",
-          followUpQuestion: "왜 로그 한 줄을 찾는 데서 진단이 끝나지 않나요?",
-          bottleneck: "실행·벡터 조회·큐 소비자의 기록이 분리되면 같은 요청의 첫 실패와 이후 증상을 섞기 쉽습니다.",
-          mechanism: "trace ID로 세 구간을 이은 뒤 첫 실패만 최소 수정합니다. 같은 100건을 보내 오류·지연·죽은 편지 메시지를 비교합니다.",
-          remainingCost: "추적 저장 비용과 개인정보 경계, 표본 추출 때문에 모든 요청의 모든 자료를 계속 보관할 수는 없습니다.",
-          decisionRule: "수정 전후를 같은 입력과 단위로 비교하고 비밀 노출 없이 목표 지연·오류·큐 상태를 만족할 때 복구를 끝냅니다.",
+          answer: "운영 가능성 고리는 관측 자료를 실제 수정과 재검증으로 닫는 과정이다.",
+          followUpQuestion: "로그 한 줄을 찾았는데도 왜 진단이 끝나지 않을까?",
+          bottleneck: "실행·벡터 조회·큐 소비자의 기록이 분리되면 같은 요청의 첫 실패와 이후 증상을 섞기 쉽다.",
+          mechanism: "trace ID로 세 구간을 이은 뒤 첫 실패만 최소로 고치고, 같은 100건을 보내 오류·지연·죽은 편지 메시지를 비교한다.",
+          remainingCost: "추적 저장 비용과 개인정보 경계, 표본 추출 때문에 모든 요청의 모든 자료를 계속 보관할 수는 없다.",
+          decisionRule: "수정 전후를 같은 입력과 단위로 비교하고, 비밀 노출 없이 목표 지연·오류·큐 상태를 만족할 때 복구를 끝낸다.",
         },
       },
     ],
     conceptStages: [
-      { label: "관리 기초", relation: "Azure 자원의 신원·실행·망·관측 생애를 먼저 익힙니다.", concepts: ["azure-administration-lifecycle"] },
-      { label: "AI 백엔드 요청", relation: "요청 100건을 실행·캐시·벡터 조회·메시지 경계로 나눕니다.", concepts: ["azure-administration-lifecycle", "azure-ai200-backend-request-path"] },
-      { label: "진단과 재검증", relation: "trace ID로 첫 실패를 수정한 뒤 같은 요청으로 결과를 다시 확인합니다.", concepts: ["azure-ai200-backend-request-path", "azure-ai200-operability-loop"] },
+      { label: "관리 기초", relation: "Azure 자원의 신원·실행·망·관측 생애를 먼저 익힌다.", concepts: ["azure-administration-lifecycle"] },
+      { label: "AI 백엔드 요청", relation: "요청 100건을 실행·캐시·벡터 조회·메시지 경계로 나눈다.", concepts: ["azure-administration-lifecycle", "azure-ai200-backend-request-path"] },
+      { label: "진단과 재검증", relation: "trace ID로 첫 실패를 고친 뒤 같은 요청으로 결과를 다시 확인한다.", concepts: ["azure-ai200-backend-request-path", "azure-ai200-operability-loop"] },
     ],
     exercises: [
-      { level: "basic", question: "분당 요청 100건을 캐시 60건과 벡터 조회 40건으로 나눈 뒤 갱신 5건을 큐로 보내는 경로를 다시 쓰세요.", answerChecklist: ["100=60+40 장부", "갱신 5건은 40건 중 비동기 경로", "각 수의 단위와 설명용 가정"], requiredConcepts: ["azure-ai200-backend-request-path"], sectionId: "case" },
-      { level: "basic", question: "Azure AI-200 backend request path가 필요한 이유를 사례로 설명하세요.", answerChecklist: ["실행·자료·메시징·보안 연결", "캐시 miss와 긴 작업 분리"], requiredConcepts: ["azure-ai200-backend-request-path"], sectionId: "names" },
-      { level: "basic", question: "Azure AI-200 operability loop가 요청 경로의 결과를 어떻게 이어받나요?", answerChecklist: ["trace ID로 구간 연결", "최소 수정", "같은 100건 재검증"], requiredConcepts: ["azure-ai200-backend-request-path", "azure-ai200-operability-loop"], sectionId: "mechanism" },
-      { level: "basic", question: "AI-200 공식 가이드가 직접 뒷받침하는 시험 영역과 선수 능력을 쓰세요.", answerChecklist: ["컨테이너 20~25%", "데이터 25~30%", "서비스 연결 20~25%", "보안·관측·문제 해결 20~25%"], requiredConcepts: ["azure-ai200-backend-request-path"], sectionId: "source" },
-      { level: "basic", question: "AI-200과 폐지된 AZ-204를 같은 시험으로 보면 안 되는 이유를 설명하세요.", answerChecklist: ["AZ-204 폐지", "AI-200의 AI 백엔드 범위", "겹치는 기술과 다른 자격 상태"], requiredConcepts: ["azure-ai200-backend-request-path"], sectionId: "comparison" },
-      { level: "basic", question: "운영 가능성 고리의 적용 경계를 한 가지 쓰세요.", answerChecklist: ["관측만으로 복구 절차가 생기지 않음", "비용·개인정보·표본 추출 경계"], requiredConcepts: ["azure-ai200-operability-loop"], sectionId: "limits" },
-      { level: "advanced", question: "요청이 분당 1천 건으로 늘며 캐시 적중률이 30%로 내려갔을 때 데이터 경로와 비용 관측을 다시 설계하세요.", answerChecklist: ["캐시 300건과 miss 700건", "벡터 저장소 병목", "확장·인덱스·RU 또는 연결 수", "비용·지연 측정"], requiredConcepts: ["azure-ai200-backend-request-path", "azure-ai200-operability-loop"], sectionId: "mechanism" },
-      { level: "advanced", question: "작업 소비자가 같은 메시지를 두 번 받는 장애를 넣은 뒤 안전한 재처리 절차를 쓰세요.", answerChecklist: ["작업 ID", "멱등 처리", "재시도와 죽은 편지 큐", "trace와 결과 검증"], requiredConcepts: ["azure-ai200-backend-request-path", "azure-ai200-operability-loop"], sectionId: "picture" },
-      { level: "advanced", question: "공식 가이드 변경일이 갱신되면 이 글에서 다시 확인할 항목을 쓰세요.", answerChecklist: ["시험 코드와 자격 상태", "영역 비중", "세부 서비스", "언어별 갱신 차이"], requiredConcepts: ["azure-ai200-backend-request-path", "azure-ai200-operability-loop"], sectionId: "comparison" },
-      { level: "advanced", question: "AI-200 판단을 보여 줄 취업용 실습과 실패 증거를 설계하세요.", answerChecklist: ["재현 가능한 배포", "권한·인덱스·큐 장애", "추적·로그·지표", "복구 전후 지연·오류·비용"], requiredConcepts: ["azure-ai200-backend-request-path", "azure-ai200-operability-loop"], sectionId: "limits" },
+      { level: "basic", question: "분당 요청 100건을 캐시 60건과 벡터 조회 40건으로 나눈 뒤 갱신 5건을 큐로 보내는 경로를 다시 써 보자.", answerChecklist: ["100=60+40 장부", "갱신 5건은 40건 중 비동기 경로", "각 수의 단위와 설명용 가정"], requiredConcepts: ["azure-ai200-backend-request-path"], sectionId: "case" },
+      { level: "basic", question: "Azure AI-200 backend request path가 필요한 이유를 사례로 설명해 보자.", answerChecklist: ["실행·자료·메시징·보안 연결", "캐시 miss와 긴 작업 분리"], requiredConcepts: ["azure-ai200-backend-request-path"], sectionId: "names" },
+      { level: "basic", question: "Azure AI-200 operability loop는 요청 경로의 결과를 어떻게 이어받을까?", answerChecklist: ["trace ID로 구간 연결", "최소 수정", "같은 100건 재검증"], requiredConcepts: ["azure-ai200-backend-request-path", "azure-ai200-operability-loop"], sectionId: "mechanism" },
+      { level: "basic", question: "AI-200 공식 가이드가 직접 뒷받침하는 시험 영역과 선수 능력은 무엇일까?", answerChecklist: ["컨테이너 20~25%", "데이터 25~30%", "서비스 연결 20~25%", "보안·관측·문제 해결 20~25%"], requiredConcepts: ["azure-ai200-backend-request-path"], sectionId: "source" },
+      { level: "basic", question: "AI-200과 폐지된 AZ-204를 같은 시험으로 보면 안 되는 이유는 무엇일까?", answerChecklist: ["AZ-204 폐지", "AI-200의 AI 백엔드 범위", "겹치는 기술과 다른 자격 상태"], requiredConcepts: ["azure-ai200-backend-request-path"], sectionId: "comparison" },
+      { level: "basic", question: "운영 가능성 고리의 적용 경계를 한 가지 꼽는다면?", answerChecklist: ["관측만으로 복구 절차가 생기지 않음", "비용·개인정보·표본 추출 경계"], requiredConcepts: ["azure-ai200-operability-loop"], sectionId: "limits" },
+      { level: "advanced", question: "요청이 분당 1천 건으로 늘면서 캐시 적중률이 30%로 내려갔다면 데이터 경로와 비용 관측을 어떻게 다시 설계할까?", answerChecklist: ["캐시 300건과 miss 700건", "벡터 저장소 병목", "확장·인덱스·RU 또는 연결 수", "비용·지연 측정"], requiredConcepts: ["azure-ai200-backend-request-path", "azure-ai200-operability-loop"], sectionId: "mechanism" },
+      { level: "advanced", question: "작업 소비자가 같은 메시지를 두 번 받는 장애를 넣은 뒤의 안전한 재처리 절차는 무엇일까?", answerChecklist: ["작업 ID", "멱등 처리", "재시도와 죽은 편지 큐", "trace와 결과 검증"], requiredConcepts: ["azure-ai200-backend-request-path", "azure-ai200-operability-loop"], sectionId: "picture" },
+      { level: "advanced", question: "공식 가이드 변경일이 갱신되면 이 글에서 무엇을 다시 확인해야 할까?", answerChecklist: ["시험 코드와 자격 상태", "영역 비중", "세부 서비스", "언어별 갱신 차이"], requiredConcepts: ["azure-ai200-backend-request-path", "azure-ai200-operability-loop"], sectionId: "comparison" },
+      { level: "advanced", question: "AI-200 판단을 보여 줄 취업용 실습과 실패 증거를 어떻게 설계할까?", answerChecklist: ["재현 가능한 배포", "권한·인덱스·큐 장애", "추적·로그·지표", "복구 전후 지연·오류·비용"], requiredConcepts: ["azure-ai200-backend-request-path", "azure-ai200-operability-loop"], sectionId: "limits" },
     ],
     papers: [
-      { title: "Microsoft Learn · AI-200 Study Guide", href: "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-200", problem: "변경되는 시험 범위를 오래된 개발자 강의로 고정하면 안 됩니다.", contribution: "AI-200의 네 영역 비중과 컨테이너·데이터·메시징·운영 세부 과제를 확인합니다.", assumptions: "공식 가이드도 비포괄적이며 접수 전 변경일과 언어별 갱신 상태를 다시 확인합니다.", evidenceScope: "Microsoft가 밝힌 현행 시험 범위와 대상 역할에만 근거로 사용합니다.", notClaim: "실제 문항 수나 합격·취업을 보장한다는 뜻이 아닙니다.", sectionId: "source" },
-      { title: "Microsoft Learn · Azure AI Cloud Developer Associate", href: "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-cloud-developer-associate/", problem: "시험 코드와 실제 자격 이름·역할·응시 상태를 분리해 확인해야 합니다.", contribution: "현행 자격 이름과 개발 생애 전체를 다루는 역할, AI-200 연결을 확인합니다.", assumptions: "시험 운영 정보와 지원 언어는 이후 바뀔 수 있습니다.", evidenceScope: "공식 자격 페이지가 밝힌 현재 자격과 응시 정보에만 적용합니다.", notClaim: "AZ-204와 같은 범용 개발 범위를 그대로 잇는다는 뜻이 아닙니다.", sectionId: "comparison" },
+      { title: "Microsoft Learn · AI-200 Study Guide", href: "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-200", problem: "바뀌는 시험 범위를 오래된 개발자 강의로 고정하면 안 된다.", contribution: "AI-200의 네 영역 비중과 컨테이너·데이터·메시징·운영 세부 과제를 확인한다.", assumptions: "공식 가이드도 비포괄적이므로 접수 전 변경일과 언어별 갱신 상태를 다시 확인한다.", evidenceScope: "Microsoft가 밝힌 현행 시험 범위와 대상 역할에만 근거로 사용한다.", notClaim: "실제 문항 수나 합격·취업을 보장한다는 뜻은 아니다.", sectionId: "source" },
+      { title: "Microsoft Learn · Azure AI Cloud Developer Associate", href: "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-cloud-developer-associate/", problem: "시험 코드와 실제 자격 이름·역할·응시 상태를 분리해 확인해야 한다.", contribution: "현행 자격 이름과 개발 생애 전체를 다루는 역할, AI-200 연결을 확인한다.", assumptions: "시험 운영 정보와 지원 언어는 이후 바뀔 수 있다.", evidenceScope: "공식 자격 페이지가 밝힌 현재 자격과 응시 정보에만 적용한다.", notClaim: "AZ-204와 같은 범용 개발 범위를 그대로 잇는다는 뜻은 아니다.", sectionId: "comparison" },
     ],
   },
   "gpu/nvidia-nca-aiio-study-guide": aiInfrastructureLearning({
@@ -271796,7 +271796,7 @@ export const ARTICLE_LEARNING: Readonly<
     ],
     introducedHere: [
       { id: "server-sli-error-budget-burn", role: "43.2분 예산과 한 노드 40분 장애의 소진 1.39%를 계산한다." },
-      { id: "sre-symptom-vs-cause-alerting", role: "디스크 94%는 호출하지 않고 성공률 98.5%는 호출하는 이유를 SRE 책 6장으로 설명한다." },
+      { id: "sre-symptom-vs-cause-alerting", role: "조치할 여유가 있는 디스크 94%는 호출하지 않고 성공률 98.5%는 증상으로 보는 이유를 SRE 책 6장으로 설명하고, 이 수치의 경보 규칙이 어긋난 점을 짚는다." },
       { id: "unattended-upgrade-change-path", role: "apt·dnf 타이머 원문과 Datadog 타임라인으로 문 없는 두 번째 변경 경로를 설명한다." },
       { id: "staged-rollout-canary-gate", role: "1% → 10% → 50% 단계와 canary·control 비교 문을 1,000대 사례로 설명한다." },
       { id: "configuration-drift-detection", role: "원하는 상태를 코드로 적고 실제와 비교하는 drift 감지와 세 가지 출처를 설명한다." },
@@ -271814,8 +271814,8 @@ export const ARTICLE_LEARNING: Readonly<
         id: "sre-symptom-vs-cause-alerting",
         sectionId: "symptom-cause",
         intuition: "원인 지표는 사용자 영향 없이도 움직이므로 거기 호출을 걸면 할 일 없는 경보가 쌓이고, 증상은 사용자가 겪는 몇 가지로 좁혀지므로 거기 걸어야 한다.",
-        workedExample: "T+5분 디스크 94% → 호출 없음(ticket), T+4시간 5분 성공률 98.5% → 호출, on-call이 원인 보드에서 디스크·재시작 빨강을 보고 디스크 글 진단으로 간다. 플랫폼 팀에게는 그 디스크가 증상이다.",
-        boundary: "예외는 '매우 확실하고 매우 임박한' 원인(4시간 뒤 가득 찰 디스크)뿐이다. 지연 SLI는 성공 요청과 실패 요청을 나눠 재야 빠른 500이 평균을 속이지 않는다.",
+        workedExample: "T+5분 디스크 94%, 사용자 실패 없음·포화 전에 ticket 조치 여유 있음(가정) → 호출 없음(ticket). 여유가 사라지면 선제 호출. ticket 미처리·선제 호출 누락(가정) 뒤 T+4시간 5분 성공률 98.5%지만 새 호출 없음(1h 평균 13.33<14.4, 6h/30m은 평소 10>6이라 상시 켜짐: 경보 설계 어긋남), (가정) on-call이 원인 보드에서 디스크·재시작 빨강을 보고 디스크 글 진단으로 간다. 플랫폼 팀에게는 그 디스크가 증상이다.",
+        boundary: "예외는 '매우 확실하고 매우 임박한' 원인이다. 4시간 뒤 가득 찰 디스크는 ticket 확인·조치가 포화 전에 끝나면 ticket, 그 여유가 사라지면 선제 호출이다. 지연 SLI는 성공 요청과 실패 요청을 나눠 재야 빠른 500이 평균을 속이지 않는다.",
       },
       {
         id: "unattended-upgrade-change-path",
@@ -271854,12 +271854,12 @@ export const ARTICLE_LEARNING: Readonly<
     ],
     exercises: [
       { level: "basic", question: "30일 SLO 99.9%의 오류 예산은 몇 분이며, 초당 1,000 요청이면 요청 수로는 얼마일까?", answerChecklist: ["허용 0.1%", "30 × 24 × 60 × 0.001 = 43.2분", "2,592,000,000 × 0.001", "2,592,000건"], requiredConcepts: ["server-sli-error-budget-burn"], sectionId: "small-case" },
-      { level: "basic", question: "오류율 1.5%가 40분 이어지면 소진율과 예산 소진 비율은 얼마이고, 1시간 창 호출 임계 14.4와 견주면 어떨까?", answerChecklist: ["1.5 ÷ 0.1 = 15", "15 × (40 ÷ 60) ÷ 720 = 1.39%", "15 > 14.4라 호출", "1시간 지속 시 2.08%"], requiredConcepts: ["server-sli-error-budget-burn"], sectionId: "small-case" },
-      { level: "basic", question: "디스크 94%에는 호출하지 않고 성공률 98.5%에는 호출하는 이유를 '무엇이 고장 났는가/왜'로 설명하면?", answerChecklist: ["94%는 원인(why), 사용자 영향 없음", "98.5%는 증상(what)", "원인 경보는 할 일 없는 호출·경보 피로", "예외: 확실하고 임박한 원인은 ticket/호출"], requiredConcepts: ["sre-symptom-vs-cause-alerting"], sectionId: "symptom-cause" },
+      { level: "basic", question: "오류율 1.5%가 40분 이어지면 소진율과 예산 소진 비율은 얼마이고, 1시간 창 호출 임계 14.4와 견주면 1h/5m 호출은 울릴까?", answerChecklist: ["1.5 ÷ 0.1 = 15", "15 × (40 ÷ 60) ÷ 720 = 1.39%", "1h 평균 (20×10+40×15)÷60 = 13.33 < 14.4라 1h/5m 미발화", "6h/30m은 평소 10 > 6이라 이미 켜짐", "1시간 지속 시 2.08%"], requiredConcepts: ["server-sli-error-budget-burn"], sectionId: "small-case" },
+      { level: "basic", question: "디스크 94%는 호출 대상이 아니고 성공률 98.5%는 호출 대상인 이유를 '무엇이 고장 났는가/왜'로 설명하면?", answerChecklist: ["94%는 원인(why), 사용자 영향 없음", "98.5%는 증상(what)", "원인 경보는 할 일 없는 호출·경보 피로", "포화 전 조치 여유가 있으면 ticket, 여유 없이 확실히 닥칠 장애면 선제 호출"], requiredConcepts: ["sre-symptom-vs-cause-alerting"], sectionId: "symptom-cause" },
       { level: "basic", question: "apt-daily-upgrade.timer의 세 줄은 Datadog에서 어떤 결과를 만들었을까?", answerChecklist: ["OnCalendar 6:00", "RandomizedDelaySec 60m → 06:00~07:00 창", "Persistent=true", "다섯 지역 노드 60%+가 같은 창에 변경"], requiredConcepts: ["unattended-upgrade-change-path"], sectionId: "change-path" },
       { level: "basic", question: "5% canary가 20% 오류를 내면 전체 오류율은 얼마이고, 왜 전체 지표만 보면 안 될까?", answerChecklist: ["0.05 × 20% = 1%", "다른 잡음과 구분 안 됨", "canary vs control 분리", "예산 소모는 canary 크기에 비례"], requiredConcepts: ["staged-rollout-canary-gate"], sectionId: "staged-rollout" },
       { level: "basic", question: "toil의 여섯 특성은 무엇이며, 서버 운영의 예 두 가지는?", answerChecklist: ["manual·repetitive·automatable", "tactical·no enduring value·O(n)", "수동 패치, 디스크 정리", "스크립트 손 실행 시간도 toil"], requiredConcepts: ["sre-toil-50-percent"], sectionId: "toil" },
-      { level: "advanced", question: "SLO를 99.95%로 올리면 예산과 같은 40분 장애의 소진 비율은 어떻게 바뀌고, 임계 14.4로 호출이 울릴까?", answerChecklist: ["허용 0.05%, 예산 21.6분", "소진율 1.5 ÷ 0.05 = 30", "30 × (40 ÷ 60) ÷ 720 = 2.78%", "30 > 14.4 호출"], requiredConcepts: ["server-sli-error-budget-burn"], sectionId: "small-case" },
+      { level: "advanced", question: "SLO를 99.95%로 올리면 예산과 같은 40분 장애의 소진 비율은 어떻게 바뀌고, 임계 14.4와 6에서 호출은 장애 전에 어떤 상태일까?", answerChecklist: ["허용 0.05%, 예산 21.6분", "소진율 1.5 ÷ 0.05 = 30", "30 × (40 ÷ 60) ÷ 720 = 2.78%", "평소 20 > 14.4, 6이라 두 호출 모두 장애 전부터 켜짐"], requiredConcepts: ["server-sli-error-budget-burn"], sectionId: "small-case" },
       { level: "advanced", question: "1단계를 5%로 시작했고 패치가 그 노드를 모두 끊었다면 사용자 오류율과 1시간 예산 소진은 얼마이며, 1%로 시작했을 때와 견주면 어떨까?", answerChecklist: ["오류율 5% → 소진율 50", "50 × 1 ÷ 720 = 6.9%", "1%면 소진율 10, 1.4%", "canary 크기에 비례"], requiredConcepts: ["staged-rollout-canary-gate", "server-sli-error-budget-burn"], sectionId: "staged-rollout" },
       { level: "advanced", question: "RHEL 계열에 dnf-automatic을 설치만 했을 때 Datadog과 같은 사건이 날 수 있을까? 어느 설정이 답을 정하고, Ubuntu와 무엇이 다를까?", answerChecklist: ["apply_updates = no 기본", "내려받기만, 설치 안 함", "dnf-automatic-install.timer나 apply_updates=yes면 가능", "Ubuntu는 설치만 해도 -security 자동 적용"], requiredConcepts: ["unattended-upgrade-change-path"], sectionId: "source" },
       { level: "advanced", question: "drift의 세 출처는 무엇이며, Datadog에서 drift 건수를 지표로 뒀다면 언제부터 둘째 경로가 보였을까?", answerChecklist: ["SSH 수동 변경", "노드 안 자동화(apt 타이머)", "재부팅으로 사라지는 메모리 설정", "매일 06:00~07:00 패키지 변경이 2년간 보였을 것"], requiredConcepts: ["configuration-drift-detection", "unattended-upgrade-change-path"], sectionId: "config-drift" },
@@ -273627,639 +273627,639 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "cloud/devops-cicd-pipeline-operations": {
     entryNote:
-      "흔들리는 테스트 1,000개가 있는 PR 하나를 2025년 3월 tj-actions 사고 날에 돌렸다고 놓고, 커밋이 꾸러미가 되는 여섯 칸에서 시간과 비밀값이 어디서 새는지 따라갑니다.",
+      "흔들리는 테스트 1,000개가 있는 PR 하나를 2025년 3월 tj-actions 사고 날에 돌렸다고 놓고, 커밋이 꾸러미가 되는 여섯 칸에서 시간과 비밀값이 어디서 새는지 따라간다.",
     coreIdea:
-      "CI는 내가 쓰지 않은 기계, 단계, 라이브러리, 열쇠 위에서 돕니다. 흔들림과 캐시 비용은 곱셈과 실측으로 세고, 남의 단계는 커밋으로 고정하고, 토큰은 줄이고, 클라우드 열쇠는 작업 하나만큼만 살게 합니다.",
+      "CI는 내가 쓰지 않은 기계, 단계, 라이브러리, 열쇠 위에서 돈다. 흔들림과 캐시 비용은 곱셈과 실측으로 세고, 남의 단계는 커밋으로 고정하고, 토큰은 줄이고, 클라우드 열쇠는 작업 하나만큼만 살게 한다.",
     assumedKnowledge: [
-      { id: "performance-regression-gate", role: "같은 조건에서 두 실행을 나란히 재는 비교를 캐시 손익 실측에 씁니다." },
-      { id: "secure-sdlc-release-evidence", role: "릴리스가 어떤 입력으로 만들어졌는지 기록하는 요구를 빌드 단계 고정으로 넓힙니다." },
-      { id: "blast-radius-least-privilege-boundary", role: "침해된 단계의 피해를 토큰 권한으로 묶는 원칙을 재사용합니다." },
-      { id: "secret-leakage-and-credential-isolation", role: "자격 증명을 작업 단위로 좁히는 원리를 OIDC 단기 자격 증명에 씁니다." },
+      { id: "performance-regression-gate", role: "같은 조건에서 두 실행을 나란히 재는 비교를 캐시 손익 실측에 쓴다." },
+      { id: "secure-sdlc-release-evidence", role: "릴리스가 어떤 입력으로 만들어졌는지 기록하는 요구를 빌드 단계 고정으로 넓힌다." },
+      { id: "blast-radius-least-privilege-boundary", role: "침해된 단계의 피해를 토큰 권한으로 묶는 원칙을 재사용한다." },
+      { id: "secret-leakage-and-credential-isolation", role: "자격 증명을 작업 단위로 좁히는 원리를 OIDC 단기 자격 증명에 쓴다." },
     ],
     introducedHere: [
-      { id: "cicd-flaky-multiplication", role: "0.1%씩 흔들리는 테스트 1,000개가 PR 63.2% 실패가 되는 계산과 재시도의 대가를 보입니다." },
-      { id: "cicd-immutable-cache-key", role: "같은 키로는 갱신되지 않는 캐시와 lock 파일 해시 키의 이유를 정의합니다." },
-      { id: "cicd-runtime-aware-sharding", role: "개수 14분, 정렬 13분, 시간 기반 10분 배정으로 샤딩 규칙을 세웁니다." },
-      { id: "cicd-cache-restore-break-even", role: "28초와 253초 복원으로 캐시가 이득과 손해로 갈리는 계산을 보입니다." },
-      { id: "cicd-action-commit-pinning", role: "태그가 옮겨진 tj-actions 사고로 커밋 고정과 전이 의존성을 정의합니다." },
-      { id: "cicd-secret-exposure-paths", role: "마스킹 우회, 디스크의 토큰, 프로세스 메모리라는 노출 경로를 묶습니다." },
-      { id: "cicd-oidc-short-lived-credential", role: "장기 키 대신 작업 하나에서만 유효한 자격 증명과 sub 조건의 함정을 정의합니다." },
+      { id: "cicd-flaky-multiplication", role: "0.1%씩 흔들리는 테스트 1,000개가 PR 63.2% 실패가 되는 계산과 재시도의 대가를 보인다." },
+      { id: "cicd-immutable-cache-key", role: "같은 키로는 갱신되지 않는 캐시와 lock 파일 해시 키의 이유를 정의한다." },
+      { id: "cicd-runtime-aware-sharding", role: "개수 14분, 정렬 13분, 시간 기반 10분 배정으로 샤딩 규칙을 세운다." },
+      { id: "cicd-cache-restore-break-even", role: "28초와 253초 복원으로 캐시가 이득과 손해로 갈리는 계산을 보인다." },
+      { id: "cicd-action-commit-pinning", role: "태그가 옮겨진 tj-actions 사고로 커밋 고정과 전이 의존성을 정의한다." },
+      { id: "cicd-secret-exposure-paths", role: "마스킹 우회, 디스크의 토큰, 프로세스 메모리라는 노출 경로를 묶는다." },
+      { id: "cicd-oidc-short-lived-credential", role: "장기 키 대신 작업 하나에서만 유효한 자격 증명과 sub 조건의 함정을 정의한다." },
     ],
     conceptExplanations: [
       {
         id: "cicd-flaky-multiplication",
         sectionId: "small-case",
-        intuition: "한 장씩은 거의 안 틀리는 복권도 천 장을 사면 하나쯤은 걸리듯, 거의 안 깨지는 테스트도 많으면 PR은 자주 빨갛습니다.",
-        workedExample: "0.1%씩 흔들리는 테스트 1,000개면 0.999^1000 ≈ 36.8%만 모두 통과해 PR의 63.2%가 빨갛고, 실패한 것만 재시도하면 약 0.1%로 줄지만 20% 진짜 버그도 96%가 통과합니다.",
-        boundary: "테스트마다 흔들림이 독립이고 확률이 같다는 가정입니다. 실제로는 소수 테스트가 실패 대부분을 내므로 어떤 테스트가 PR을 막는지 따로 봅니다.",
+        intuition: "한 장씩은 거의 안 틀리는 복권도 천 장을 사면 하나쯤은 걸리듯, 거의 안 깨지는 테스트도 많으면 PR은 자주 빨갛다.",
+        workedExample: "0.1%씩 흔들리는 테스트 1,000개면 0.999^1000 ≈ 36.8%만 모두 통과해 PR의 63.2%가 빨갛고, 실패한 것만 재시도하면 약 0.1%로 줄지만 20% 진짜 버그도 96%가 통과한다.",
+        boundary: "테스트마다 흔들림이 독립이고 확률이 같다는 가정이다. 실제로는 소수 테스트가 실패 대부분을 내므로 어떤 테스트가 PR을 막는지 따로 본다.",
       },
       {
         id: "cicd-immutable-cache-key",
         sectionId: "why-two",
-        intuition: "이름표가 같으면 새 짐을 넣어도 창고가 옛 짐을 그대로 내주므로, 내용이 바뀌면 이름표도 바꿔 답니다.",
-        workedExample: "키를 npm-cache 같은 고정 문자열로 두면 처음 캐시가 계속 쓰이고, lock 파일 해시를 넣으면 의존성이 바뀔 때만 새 캐시가 생깁니다. npm ci는 node_modules를 지우므로 ~/.npm을 캐시합니다.",
-        boundary: "접두사 대체 키는 가장 최근 캐시를 돌려주므로 의존성이 바뀐 직후에는 낡은 캐시 위에서 설치합니다. 7일 미사용과 10GB 상한으로 지워집니다.",
+        intuition: "이름표가 같으면 새 짐을 넣어도 창고가 옛 짐을 그대로 내주므로, 내용이 바뀌면 이름표도 바꿔 단다.",
+        workedExample: "키를 npm-cache 같은 고정 문자열로 두면 처음 캐시가 계속 쓰이고, lock 파일 해시를 넣으면 의존성이 바뀔 때만 새 캐시가 생긴다. npm ci는 node_modules를 지우므로 ~/.npm을 캐시한다.",
+        boundary: "접두사 대체 키는 가장 최근 캐시를 돌려주므로 의존성이 바뀐 직후에는 낡은 캐시 위에서 설치한다. 7일 미사용과 10GB 상한으로 지워진다.",
       },
       {
         id: "cicd-runtime-aware-sharding",
         sectionId: "why-two",
-        intuition: "짐을 두 사람에게 나눌 때 상자 개수가 아니라 무게로 나눠야 둘이 함께 도착합니다.",
-        workedExample: "8, 3, 3, 2, 2, 2분 파일을 두 샤드에 나누면 개수로는 14분, 정렬 뒤 번갈아는 13분, 긴 것부터 덜 찬 쪽은 10분입니다. Pinterest는 가장 느린 샤드를 863초에서 392초로 줄였습니다.",
-        boundary: "지난 실행 시간이 정확하다는 가정에 기댑니다. 새 테스트는 최악값, 재시도로 부푼 꼬리 대신 평균, 기록 서비스 장애 땐 라운드로빈으로 물러납니다.",
+        intuition: "짐을 두 사람에게 나눌 때 상자 개수가 아니라 무게로 나눠야 둘이 함께 도착한다.",
+        workedExample: "8, 3, 3, 2, 2, 2분 파일을 두 샤드에 나누면 개수로는 14분, 정렬 뒤 번갈아는 13분, 긴 것부터 덜 찬 쪽은 10분이다. Pinterest는 가장 느린 샤드를 863초에서 392초로 줄였다.",
+        boundary: "지난 실행 시간이 정확하다는 가정에 기댄다. 새 테스트는 최악값, 재시도로 부푼 꼬리 대신 평균, 기록 서비스 장애 땐 라운드로빈으로 물러난다.",
       },
       {
         id: "cicd-cache-restore-break-even",
         sectionId: "trace",
-        intuition: "지름길이 막혀 있으면 돌아가는 편이 빠르듯, 되살리는 데 새로 받는 것보다 오래 걸리는 캐시는 손해입니다.",
-        workedExample: "새로 받기 90초, 복원 28초, 적중률 80%, 저장 20초를 10번 나누면 0.8 × 62 − 2 = 47.6초 이득이고, 복원이 253초면 −132.4초 손해입니다.",
-        boundary: "공개된 일반 공식은 없고 식은 해석입니다. 복원 시간은 실행 환경마다 달라 자기 CI의 적중·미스 실행 로그에서 뽑으며, GitHub 캐시는 조각 다운로드를 10분 뒤 포기합니다.",
+        intuition: "지름길이 막혀 있으면 돌아가는 편이 빠르듯, 되살리는 데 새로 받는 것보다 오래 걸리는 캐시는 손해다.",
+        workedExample: "새로 받기 90초, 복원 28초, 적중률 80%, 저장 20초를 10번 나누면 0.8 × 62 − 2 = 47.6초 이득이고, 복원이 253초면 −132.4초 손해다.",
+        boundary: "공개된 일반 공식은 없고 식은 해석이다. 복원 시간은 실행 환경마다 달라 자기 CI의 적중·미스 실행 로그에서 뽑으며, GitHub 캐시는 조각 다운로드를 10분 뒤 포기한다.",
       },
       {
         id: "cicd-action-commit-pinning",
         sectionId: "trace",
-        intuition: "주소 대신 건물 지문으로 찾아가면 누가 간판을 옮겨 달아도 같은 건물에 도착합니다.",
-        workedExample: "2025년 3월 공격자가 tj-actions/changed-files의 여러 버전 태그를 악성 커밋 하나로 옮겨, @v45로 부르던 저장소는 아무것도 안 바꾸고 악성 코드를 돌렸습니다. 커밋 해시는 옮길 수 없습니다.",
-        boundary: "Composite 액션이 안에서 태그로 부르는 단계는 내 고정이 덮지 못합니다. lockfile이 전이 액션까지 덮지만 재사용 워크플로 호출은 따로 고정합니다.",
+        intuition: "주소 대신 건물 지문으로 찾아가면 누가 간판을 옮겨 달아도 같은 건물에 도착한다.",
+        workedExample: "2025년 3월 공격자가 tj-actions/changed-files의 여러 버전 태그를 악성 커밋 하나로 옮겨, @v45로 부르던 저장소는 아무것도 안 바꾸고 악성 코드를 돌렸다. 커밋 해시는 옮길 수 없다.",
+        boundary: "Composite 액션이 안에서 태그로 부르는 단계는 내 고정이 덮지 못한다. lockfile이 전이 액션까지 덮지만 재사용 워크플로 호출은 따로 고정한다.",
       },
       {
         id: "cicd-secret-exposure-paths",
         sectionId: "source",
-        intuition: "가림막은 정확히 그 글자만 가리므로 글자를 조금만 바꿔 쓰면 그대로 보입니다.",
-        workedExample: "tj-actions 악성 코드는 시크릿을 base64로 두 번 인코딩해 로그에 찍어 마스킹을 우회했고, actions/checkout의 persist-credentials 기본값 true는 저장소 토큰을 디스크에 남깁니다.",
-        boundary: "마스킹은 보장되지 않는다고 GitHub 문서가 직접 적습니다. 로그가 공개된 저장소에서만 즉시 공개되지만 비공개라도 로그 보관 기간이 노출 기간입니다.",
+        intuition: "가림막은 정확히 그 글자만 가리므로 글자를 조금만 바꿔 쓰면 그대로 보인다.",
+        workedExample: "tj-actions 악성 코드는 시크릿을 base64로 두 번 인코딩해 로그에 찍어 마스킹을 우회했고, actions/checkout의 persist-credentials 기본값 true는 저장소 토큰을 디스크에 남긴다.",
+        boundary: "마스킹은 보장되지 않는다고 GitHub 문서가 직접 적는다. 로그가 공개된 저장소에서만 즉시 공개되지만 비공개라도 로그 보관 기간이 노출 기간이다.",
       },
       {
         id: "cicd-oidc-short-lived-credential",
         sectionId: "operations",
-        intuition: "건물 열쇠를 복사해 맡기는 대신, 출입할 때마다 그날만 쓰는 출입증을 받게 합니다.",
-        workedExample: "장기 클라우드 키는 유출되면 교체 전까지 유효하지만, OIDC 자격 증명은 그 작업 하나에서만 유효해 tj-actions 같은 사고 뒤 교체할 것이 남지 않습니다. CircleCI도 침해 뒤 OIDC 전환을 권고했습니다.",
-        boundary: "sub 조건을 조직 전체 와일드카드로 열면 아무 워크플로나 권한을 얻습니다. 2026-07-15 이후 만들거나 이름을 바꾼 저장소는 새 sub 형식이라 옛 신뢰 정책이 맞지 않을 수 있습니다.",
+        intuition: "건물 열쇠를 복사해 맡기는 대신, 출입할 때마다 그날만 쓰는 출입증을 받게 한다.",
+        workedExample: "장기 클라우드 키는 유출되면 교체 전까지 유효하지만, OIDC 자격 증명은 그 작업 하나에서만 유효해 tj-actions 같은 사고 뒤 교체할 것이 남지 않는다. CircleCI도 침해 뒤 OIDC 전환을 권고했다.",
+        boundary: "sub 조건을 조직 전체 와일드카드로 열면 아무 워크플로나 권한을 얻는다. 2026-07-15 이후 만들거나 이름을 바꾼 저장소는 새 sub 형식이라 옛 신뢰 정책이 맞지 않을 수 있다.",
       },
     ],
     conceptStages: [
-      { label: "01 가끔이 거의 항상이 되는 곱셈", relation: "흔들리는 테스트의 개수가 PR 실패 확률을 키우는 구조를 셉니다.", concepts: ["cicd-flaky-multiplication"] },
-      { label: "02 새 기계가 잃는 시간을 되찾기", relation: "캐시 키 설계와 시간 기반 샤딩으로 매번 새 기계의 비용을 줄입니다.", concepts: ["cicd-immutable-cache-key", "cicd-runtime-aware-sharding"] },
-      { label: "03 한 PR을 따라간 손익과 공급망", relation: "같은 PR에서 캐시 손익을 실측하고 움직이는 태그를 고정합니다.", concepts: ["cicd-cache-restore-break-even", "cicd-action-commit-pinning"] },
-      { label: "04 새는 비밀과 짧게 사는 열쇠", relation: "비밀값 노출 경로를 막고 클라우드 열쇠의 수명을 작업 하나로 줄입니다.", concepts: ["cicd-secret-exposure-paths", "cicd-oidc-short-lived-credential"] },
+      { label: "01 가끔이 거의 항상이 되는 곱셈", relation: "흔들리는 테스트의 개수가 PR 실패 확률을 키우는 구조를 센다.", concepts: ["cicd-flaky-multiplication"] },
+      { label: "02 새 기계가 잃는 시간을 되찾기", relation: "캐시 키 설계와 시간 기반 샤딩으로 매번 새 기계의 비용을 줄인다.", concepts: ["cicd-immutable-cache-key", "cicd-runtime-aware-sharding"] },
+      { label: "03 한 PR을 따라간 손익과 공급망", relation: "같은 PR에서 캐시 손익을 실측하고 움직이는 태그를 고정한다.", concepts: ["cicd-cache-restore-break-even", "cicd-action-commit-pinning"] },
+      { label: "04 새는 비밀과 짧게 사는 열쇠", relation: "비밀값 노출 경로를 막고 클라우드 열쇠의 수명을 작업 하나로 줄인다.", concepts: ["cicd-secret-exposure-paths", "cicd-oidc-short-lived-credential"] },
     ],
     exercises: [
-      { level: "basic", question: "0.1%씩 흔들리는 테스트 1,000개가 있는 PR이 적어도 한 번 빨간불을 볼 확률을 계산 과정과 함께 쓰세요.", answerChecklist: ["테스트 하나 통과 99.9%", "0.999^1000 ≈ 36.8%", "1 − 0.368 ≈ 63.2%"], sectionId: "small-case", requiredConcepts: ["cicd-flaky-multiplication"] },
-      { level: "basic", question: "실패한 테스트만 다시 돌리는 정책이 빨간불을 줄이면서 잃는 것은 무엇인가요?", answerChecklist: ["빨간불이 약 0.1%로 줄어듦", "20%로 깨지는 진짜 버그의 96%가 통과", "flaky 표시된 테스트에만 재시도를 거는 이유"], sectionId: "small-case", requiredConcepts: ["cicd-flaky-multiplication"] },
-      { level: "basic", question: "캐시 키를 npm-cache 같은 고정 문자열로 두면 어떤 일이 생기고, 어떻게 고치나요?", answerChecklist: ["같은 키로는 다시 저장되지 않음", "처음 캐시가 계속 쓰여 설치 시간이 다시 붙음", "lock 파일 해시를 키에 넣음"], sectionId: "why-two", requiredConcepts: ["cicd-immutable-cache-key"] },
-      { level: "basic", question: "8, 3, 3, 2, 2, 2분 테스트 파일을 샤드 두 개에 나눌 때 개수로 나누는 방식과 긴 것부터 덜 찬 샤드에 넣는 방식의 완료 시간을 비교하세요.", answerChecklist: ["개수로 나누면 14분", "긴 것부터 덜 찬 쪽은 10분", "하한은 max(10분, 8분) = 10분"], sectionId: "why-two", requiredConcepts: ["cicd-runtime-aware-sharding"] },
-      { level: "basic", question: "tj-actions 사고에서 저장소 주인이 아무것도 바꾸지 않았는데 악성 코드가 돈 이유는 무엇인가요?", answerChecklist: ["여러 버전 태그가 악성 커밋으로 옮겨짐", "태그로 부르던 워크플로가 다음 실행부터 악성 코드를 돎", "커밋 해시는 옮길 수 없음"], sectionId: "trace", requiredConcepts: ["cicd-action-commit-pinning"] },
-      { level: "basic", question: "시크릿 마스킹이 켜져 있는데도 tj-actions 사고에서 비밀값이 공개된 이유를 쓰세요.", answerChecklist: ["마스킹은 정확히 같은 문자열만 가림", "base64로 두 번 인코딩해 찍음", "공개 로그 저장소에서 그대로 공개"], sectionId: "source", requiredConcepts: ["cicd-secret-exposure-paths"] },
-      { level: "advanced", question: "새로 받으면 90초 걸리는 의존성을 캐시로 되살릴 때 복원 28초와 253초 각각의 실행당 기대 이득을 계산하고, 차이가 나는 이유를 설명하세요.", answerChecklist: ["0.8 × (90 − 28) − 2 = 47.6초", "0.8 × (90 − 253) − 2 = −132.4초", "복원 시간은 파일 개수와 압축 해제 성능에 좌우", "조각 다운로드 10분 타임아웃"], sectionId: "trace", requiredConcepts: ["cicd-cache-restore-break-even", "cicd-immutable-cache-key"] },
-      { level: "advanced", question: "Pinterest의 863초에서 392초 비교가 무엇과 무엇의 비교인지, 시간 기반 배정이 기록 없는 테스트와 재시도를 어떻게 다루는지 설명하세요.", answerChecklist: ["정렬한 개수 기준 분할과 실행 시간 기반 분할을 같은 시점에 나란히 돌림", "패키지 분할 대비가 아님", "새 테스트는 최악값 가정", "재시도가 꼬리를 부풀려 평균을 씀"], sectionId: "source", requiredConcepts: ["cicd-runtime-aware-sharding", "cicd-flaky-multiplication"] },
-      { level: "advanced", question: "6절의 PR이 커밋 해시 고정, persist-credentials 끄기, OIDC 전환을 모두 했다면 그날 사고에서 각각 무엇이 달라지는지 쓰세요.", answerChecklist: ["옮겨진 태그를 따라가지 않음", "디스크에 저장소 토큰이 남지 않음", "유출돼도 작업 하나에서만 유효한 자격 증명", "Composite 액션 안의 태그 참조는 남을 수 있음"], sectionId: "operations", requiredConcepts: ["cicd-action-commit-pinning", "cicd-secret-exposure-paths", "cicd-oidc-short-lived-credential"] },
-      { level: "advanced", question: "오래된 저장소의 이름을 바꾼 뒤부터 그 저장소에서만 OIDC 배포가 실패합니다. 원인과 확인할 것을 쓰세요.", answerChecklist: ["2026-07-15 이후 이름 변경·이전 저장소는 새 sub 형식", "소유자 ID와 저장소 ID가 sub에 들어감", "클라우드 신뢰 정책의 sub 조건을 새 형식으로 갱신", "조직 전체 와일드카드로 넓히지 않음"], sectionId: "limits", requiredConcepts: ["cicd-oidc-short-lived-credential"] },
+      { level: "basic", question: "0.1%씩 흔들리는 테스트 1,000개가 있는 PR이 적어도 한 번 빨간불을 볼 확률은 얼마일까? 계산 과정과 함께 써 보자.", answerChecklist: ["테스트 하나 통과 99.9%", "0.999^1000 ≈ 36.8%", "1 − 0.368 ≈ 63.2%"], sectionId: "small-case", requiredConcepts: ["cicd-flaky-multiplication"] },
+      { level: "basic", question: "실패한 테스트만 다시 돌리는 정책이 빨간불을 줄이면서 잃는 것은 무엇일까?", answerChecklist: ["빨간불이 약 0.1%로 줄어듦", "20%로 깨지는 진짜 버그의 96%가 통과", "flaky 표시된 테스트에만 재시도를 거는 이유"], sectionId: "small-case", requiredConcepts: ["cicd-flaky-multiplication"] },
+      { level: "basic", question: "캐시 키를 npm-cache 같은 고정 문자열로 두면 어떤 일이 생기고, 어떻게 고치면 될까?", answerChecklist: ["같은 키로는 다시 저장되지 않음", "처음 캐시가 계속 쓰여 설치 시간이 다시 붙음", "lock 파일 해시를 키에 넣음"], sectionId: "why-two", requiredConcepts: ["cicd-immutable-cache-key"] },
+      { level: "basic", question: "8, 3, 3, 2, 2, 2분 테스트 파일을 샤드 두 개에 나눌 때 개수로 나누는 방식과 긴 것부터 덜 찬 샤드에 넣는 방식의 완료 시간은 어떻게 다를까?", answerChecklist: ["개수로 나누면 14분", "긴 것부터 덜 찬 쪽은 10분", "하한은 max(10분, 8분) = 10분"], sectionId: "why-two", requiredConcepts: ["cicd-runtime-aware-sharding"] },
+      { level: "basic", question: "tj-actions 사고에서 저장소 주인이 아무것도 바꾸지 않았는데 악성 코드가 돈 이유는 무엇일까?", answerChecklist: ["여러 버전 태그가 악성 커밋으로 옮겨짐", "태그로 부르던 워크플로가 다음 실행부터 악성 코드를 돎", "커밋 해시는 옮길 수 없음"], sectionId: "trace", requiredConcepts: ["cicd-action-commit-pinning"] },
+      { level: "basic", question: "시크릿 마스킹이 켜져 있는데도 tj-actions 사고에서 비밀값이 공개된 이유는 무엇일까?", answerChecklist: ["마스킹은 정확히 같은 문자열만 가림", "base64로 두 번 인코딩해 찍음", "공개 로그 저장소에서 그대로 공개"], sectionId: "source", requiredConcepts: ["cicd-secret-exposure-paths"] },
+      { level: "advanced", question: "새로 받으면 90초 걸리는 의존성을 캐시로 되살릴 때 복원 28초와 253초 각각의 실행당 기대 이득은 얼마이며, 차이가 나는 이유는 무엇일까?", answerChecklist: ["0.8 × (90 − 28) − 2 = 47.6초", "0.8 × (90 − 253) − 2 = −132.4초", "복원 시간은 파일 개수와 압축 해제 성능에 좌우", "조각 다운로드 10분 타임아웃"], sectionId: "trace", requiredConcepts: ["cicd-cache-restore-break-even", "cicd-immutable-cache-key"] },
+      { level: "advanced", question: "Pinterest의 863초에서 392초 비교는 무엇과 무엇의 비교이고, 시간 기반 배정은 기록 없는 테스트와 재시도를 어떻게 다룰까?", answerChecklist: ["정렬한 개수 기준 분할과 실행 시간 기반 분할을 같은 시점에 나란히 돌림", "패키지 분할 대비가 아님", "새 테스트는 최악값 가정", "재시도가 꼬리를 부풀려 평균을 씀"], sectionId: "source", requiredConcepts: ["cicd-runtime-aware-sharding", "cicd-flaky-multiplication"] },
+      { level: "advanced", question: "6절의 PR이 커밋 해시 고정, persist-credentials 끄기, OIDC 전환을 모두 했다면 그날 사고에서 각각 무엇이 달라질까?", answerChecklist: ["옮겨진 태그를 따라가지 않음", "디스크에 저장소 토큰이 남지 않음", "유출돼도 작업 하나에서만 유효한 자격 증명", "Composite 액션 안의 태그 참조는 남을 수 있음"], sectionId: "operations", requiredConcepts: ["cicd-action-commit-pinning", "cicd-secret-exposure-paths", "cicd-oidc-short-lived-credential"] },
+      { level: "advanced", question: "오래된 저장소의 이름을 바꾼 뒤부터 그 저장소에서만 OIDC 배포가 실패한다. 원인은 무엇이고 무엇을 확인해야 할까?", answerChecklist: ["2026-07-15 이후 이름 변경·이전 저장소는 새 sub 형식", "소유자 ID와 저장소 ID가 sub에 들어감", "클라우드 신뢰 정책의 sub 조건을 새 형식으로 갱신", "조직 전체 와일드카드로 넓히지 않음"], sectionId: "limits", requiredConcepts: ["cicd-oidc-short-lived-credential"] },
     ],
   },
   "cloud/deploy-change-management": {
     entryNote:
-      "분당 10,000건 서비스(가정)의 5% 카나리와 20% 결함, 그리고 표 확장부터 자동 되돌리기까지 가는 릴리스 하나를 따라가며 변경이 사용자에게 닿는 길을 셉니다.",
+      "분당 10,000건 서비스(가정)의 5% 카나리와 20% 결함, 그리고 표 확장부터 자동 되돌리기까지 가는 릴리스 하나를 따라가며 변경이 사용자에게 닿는 길을 센다.",
     coreIdea:
-      "장애의 방아쇠는 대부분 변경이고, 가장 위험한 변경은 일부에게 먼저 보내는 걸음을 건너뛴 빠른 길입니다. 새 버전 몫을 따로 떼어 보고, 표 구조는 더하기부터 하며, 되돌리기도 변경으로 시험하고, 승인은 무겁게가 아니라 확인되게 둡니다.",
+      "장애의 방아쇠는 대부분 변경이고, 가장 위험한 변경은 일부에게 먼저 보내는 걸음을 건너뛴 빠른 길이다. 새 버전 몫을 따로 떼어 보고, 표 구조는 더하기부터 하며, 되돌리기도 변경으로 시험하고, 승인은 무겁게가 아니라 확인되게 둔다.",
     assumedKnowledge: [
-      { id: "staged-rollout-canary-gate", role: "1% → 10% → 50% 단계와 대조 비교라는 문의 정의를 출발점으로 씁니다." },
-      { id: "configuration-drift-detection", role: "파이프라인 밖의 변경을 찾는 drift 감지와 공식 빠른 경로를 대비합니다." },
-      { id: "correlated-change-blast-radius", role: "같은 변경을 모두가 동시에 받는 실패를 설정 배포 경로로 구체화합니다." },
+      { id: "staged-rollout-canary-gate", role: "1% → 10% → 50% 단계와 대조 비교라는 문의 정의를 출발점으로 쓴다." },
+      { id: "configuration-drift-detection", role: "파이프라인 밖의 변경을 찾는 drift 감지와 공식 빠른 경로를 대비한다." },
+      { id: "correlated-change-blast-radius", role: "같은 변경을 모두가 동시에 받는 실패를 설정 배포 경로로 구체화한다." },
     ],
     introducedHere: [
-      { id: "deploy-canary-dilution-split", role: "5% 카나리의 20% 오류가 전체 1%로 묽어지는 계산과 최소 요청 수 조건을 세웁니다." },
-      { id: "deploy-config-fast-path", role: "공개 사후 분석의 변경들이 어느 걸음을 건너뛰었는지로 빠른 길을 정의합니다." },
-      { id: "deploy-expand-contract-migration", role: "한 벌뿐인 표 구조를 비율 대신 순서로 나누는 방법을 정의합니다." },
-      { id: "deploy-sticky-version-routing", role: "사용자 해시 mod 100으로 버전을 고정하는 라우팅과 그 이유를 따라갑니다." },
-      { id: "deploy-rollback-is-change", role: "되돌리기가 장애를 키우는 조건을 표 축소와 Knight 사고로 보입니다." },
-      { id: "deploy-ddl-lock-queue", role: "40초 조회 뒤에서 표 확장이 요청 약 6,667건을 멈추는 계산을 보입니다." },
-      { id: "deploy-change-approval-lightweight", role: "외부 승인 대신 동료 리뷰와 조건 확인으로 승인을 옮기는 체계를 정의합니다." },
+      { id: "deploy-canary-dilution-split", role: "5% 카나리의 20% 오류가 전체 1%로 묽어지는 계산과 최소 요청 수 조건을 세운다." },
+      { id: "deploy-config-fast-path", role: "공개 사후 분석의 변경들이 어느 걸음을 건너뛰었는지로 빠른 길을 정의한다." },
+      { id: "deploy-expand-contract-migration", role: "한 벌뿐인 표 구조를 비율 대신 순서로 나누는 방법을 정의한다." },
+      { id: "deploy-sticky-version-routing", role: "사용자 해시 mod 100으로 버전을 고정하는 라우팅과 그 이유를 따라간다." },
+      { id: "deploy-rollback-is-change", role: "되돌리기가 장애를 키우는 조건을 표 축소와 Knight 사고로 보인다." },
+      { id: "deploy-ddl-lock-queue", role: "40초 조회 뒤에서 표 확장이 요청 약 6,667건을 멈추는 계산을 보인다." },
+      { id: "deploy-change-approval-lightweight", role: "외부 승인 대신 동료 리뷰와 조건 확인으로 승인을 옮기는 체계를 정의한다." },
     ],
     conceptExplanations: [
       {
         id: "deploy-canary-dilution-split",
         sectionId: "small-case",
-        intuition: "큰 물통에 잉크 한 방울을 떨어뜨리면 색이 안 보이듯, 작은 비율의 오류는 전체 평균에 묻힙니다.",
-        workedExample: "분당 10,000건 중 5%인 500건이 새 버전이고 그중 100건이 실패하면 전체는 1%라 경보선 3% 아래지만, 새 버전 몫만 보면 20%입니다.",
-        boundary: "떼어 본 숫자도 요청이 적으면 판정이 아닙니다. 새벽 분당 2건이면 최소 100건까지 50분이 걸리고, 0건이면 성공률이 계산되지 않습니다.",
+        intuition: "큰 물통에 잉크 한 방울을 떨어뜨리면 색이 안 보이듯, 작은 비율의 오류는 전체 평균에 묻힌다.",
+        workedExample: "분당 10,000건 중 5%인 500건이 새 버전이고 그중 100건이 실패하면 전체는 1%라 경보선 3% 아래지만, 새 버전 몫만 보면 20%다.",
+        boundary: "떼어 본 숫자도 요청이 적으면 판정이 아니다. 새벽 분당 2건이면 최소 100건까지 50분이 걸리고, 0건이면 성공률이 계산되지 않는다.",
       },
       {
         id: "deploy-config-fast-path",
         sectionId: "why-two",
-        intuition: "정문에 검문소를 세워도 급한 물건이 드나드는 옆문이 따로 있으면 사고는 옆문으로 들어옵니다.",
-        workedExample: "Cloudflare 2025년 11월의 봇 판별 파일은 몇 분마다 전체 네트워크에 깔렸고, Google 2025년 6월의 정책 데이터는 수 초 만에 전 리전에 복제됐습니다.",
-        boundary: "빠른 길은 공격 대응처럼 정당한 이유로 생기므로 없애기보다 빠르게와 한 번에 전부를 분리하고, 읽는 쪽이 마지막 정상 설정을 들고 있게 합니다.",
+        intuition: "정문에 검문소를 세워도 급한 물건이 드나드는 옆문이 따로 있으면 사고는 옆문으로 들어온다.",
+        workedExample: "Cloudflare 2025년 11월의 봇 판별 파일은 몇 분마다 전체 네트워크에 깔렸고, Google 2025년 6월의 정책 데이터는 수 초 만에 전 리전에 복제됐다.",
+        boundary: "빠른 길은 공격 대응처럼 정당한 이유로 생기므로, 없애기보다 빠르게 나가는 것과 한 번에 전부에게 나가는 것을 분리하고 읽는 쪽이 마지막 정상 설정을 들고 있게 한다.",
       },
       {
         id: "deploy-expand-contract-migration",
         sectionId: "why-two",
-        intuition: "이사를 할 때 새 집을 먼저 마련하고, 짐을 옮기고, 옛 집은 마지막에 비우면 어느 날 멈춰도 잘 곳이 있습니다.",
-        workedExample: "칸 이름 하나를 바꾸는 일도 새 칸 추가, 양쪽 쓰기, 옛 값 채우기, 읽기 전환, 옛 칸 삭제로 나누면 어느 지점에서든 직전 버전이 돕니다.",
-        boundary: "전환 기간엔 두 구조를 함께 유지하는 비용이 있고, 마지막 지우기를 하지 않으면 시작 전보다 더 나빠집니다.",
+        intuition: "이사할 때 새 집을 먼저 마련하고, 짐을 옮기고, 옛 집은 마지막에 비우면 어느 날 멈춰도 잘 곳이 있다.",
+        workedExample: "칸 이름 하나를 바꾸는 일도 새 칸 추가, 양쪽 쓰기, 옛 값 채우기, 읽기 전환, 옛 칸 삭제로 나누면 어느 지점에서든 직전 버전이 돈다.",
+        boundary: "전환 기간엔 두 구조를 함께 유지하는 비용이 들고, 마지막 지우기를 하지 않으면 시작 전보다 더 나빠진다.",
       },
       {
         id: "deploy-sticky-version-routing",
         sectionId: "trace",
-        intuition: "사용자마다 번호표를 하나 주고 번호가 기준보다 작은 사람만 새 창구로 보내면, 기준을 올려도 이미 간 사람은 그대로 남습니다.",
-        workedExample: "토스뱅크 발표에서 1% 단계는 나머지 0, 10% 단계는 0~9 사용자만 새 버전으로 갔고, 요청 단위 가중치는 새 화면 뒤 클릭이 옛 버전으로 가 페이지를 못 찾는 오류를 냈습니다.",
-        boundary: "결함 버전에 같은 사용자가 계속 묶일 수 있고, 프록시의 일관 해시는 비율을 바꾸면 고정이 풀려 카나리에 맞지 않았습니다(발표 자막 기준).",
+        intuition: "사용자마다 번호표를 하나 주고 번호가 기준보다 작은 사람만 새 창구로 보내면, 기준을 올려도 이미 간 사람은 그대로 남는다.",
+        workedExample: "토스뱅크 발표에서 1% 단계는 나머지 0, 10% 단계는 0~9 사용자만 새 버전으로 갔고, 요청 단위 가중치는 새 화면 뒤 클릭이 옛 버전으로 가 페이지를 못 찾는 오류를 냈다.",
+        boundary: "결함 버전에 같은 사용자가 계속 묶일 수 있고, 프록시의 일관 해시는 비율을 바꾸면 고정이 풀려 카나리에 맞지 않았다(발표 자막 기준).",
       },
       {
         id: "deploy-rollback-is-change",
         sectionId: "trace",
-        intuition: "되돌리기는 시간을 되감는 것이 아니라 옛 버전을 지금의 세상에 새로 내보내는 일입니다.",
-        workedExample: "6절 릴리스는 더하기만 해서 비율 0%로 안전하게 돌아갔지만, 같은 릴리스에서 옛 칸을 지웠다면 되돌린 옛 버전이 모든 사용자에게 오류를 냈을 것입니다.",
-        boundary: "Knight Capital은 정상 배포된 7대에서 새 코드를 걷어 내자 그 7대도 재사용된 플래그로 옛 기능을 실행했습니다. 커널이나 모바일 앱처럼 롤백이 닿지 않는 계층도 있습니다.",
+        intuition: "되돌리기는 시간을 되감는 것이 아니라 옛 버전을 지금의 세상에 새로 내보내는 일이다.",
+        workedExample: "6절 릴리스는 더하기만 해서 비율 0%로 안전하게 돌아갔지만, 같은 릴리스에서 옛 칸을 지웠다면 되돌린 옛 버전이 모든 사용자에게 오류를 냈을 것이다.",
+        boundary: "Knight Capital은 정상 배포된 7대에서 새 코드를 걷어 내자 그 7대도 재사용된 플래그로 옛 기능을 실행했다. 커널이나 모바일 앱처럼 롤백이 닿지 않는 계층도 있다.",
       },
       {
         id: "deploy-ddl-lock-queue",
         sectionId: "trace",
-        intuition: "한 사람이 문 앞에서 열쇠를 기다리며 서 있으면 그 뒤의 모든 사람이 문을 못 지나갑니다.",
-        workedExample: "40초짜리 조회 뒤에서 표 확장이 기다리면 초당 약 167건씩 약 6,667건이 멈추고, lock_timeout 2초면 약 333건만 2초 늦은 뒤 변경이 포기합니다.",
-        boundary: "lock_timeout은 변경을 포기시킬 뿐이라 재시도를 함께 둡니다. 휘발성 기본값이나 타입 변경은 표를 다시 써서 락 대기가 아니라 긴 작업 자체가 문제입니다.",
+        intuition: "한 사람이 문 앞에서 열쇠를 기다리며 서 있으면 그 뒤의 모든 사람이 문을 못 지나간다.",
+        workedExample: "40초짜리 조회 뒤에서 표 확장이 기다리면 초당 약 167건씩 약 6,667건이 멈추고, lock_timeout 2초면 약 333건만 2초 늦은 뒤 변경이 포기한다.",
+        boundary: "lock_timeout은 변경을 포기시킬 뿐이라 재시도를 함께 둔다. 휘발성 기본값이나 타입 변경은 표를 다시 써서 락 대기가 아니라 긴 작업 자체가 문제다.",
       },
       {
         id: "deploy-change-approval-lightweight",
         sectionId: "operations",
-        intuition: "코드를 모르는 사람의 서명보다 코드를 아는 사람의 리뷰와 지치지 않는 자동 검사가 나쁜 변경을 더 잘 잡습니다.",
-        workedExample: "DORA 2019에서 외부 승인 조직은 하위 성과일 가능성이 2.6배였고, KT 2021은 야간 승인 작업을 낮에 관리자 없이 해도 막는 장치가 없었습니다.",
-        boundary: "설문 기반 상관이라 인과의 증명은 아니며, 위원회를 없애라는 뜻이 아니라 조율과 고위험 표시로 역할을 바꾸라는 권고입니다.",
+        intuition: "코드를 모르는 사람의 서명보다 코드를 아는 사람의 리뷰와 지치지 않는 자동 검사가 나쁜 변경을 더 잘 잡는다.",
+        workedExample: "DORA 2019에서 외부 승인 조직은 하위 성과일 가능성이 2.6배였고, KT 2021은 야간 승인 작업을 낮에 관리자 없이 해도 막는 장치가 없었다.",
+        boundary: "설문 기반 상관이라 인과의 증명은 아니며, 위원회를 없애라는 뜻이 아니라 조율과 고위험 표시로 역할을 바꾸라는 권고다.",
       },
     ],
     conceptStages: [
-      { label: "01 묽어진 오류", relation: "새 버전 몫을 분모로 나눠 떼어 보고 요청 수가 모인 뒤 판정합니다.", concepts: ["deploy-canary-dilution-split"] },
-      { label: "02 빠른 길과 순서", relation: "단계를 건너뛰는 변경과 비율로 나눌 수 없는 표 구조 변경을 구분합니다.", concepts: ["deploy-config-fast-path", "deploy-expand-contract-migration"] },
-      { label: "03 고정과 되돌리기", relation: "릴리스 하나를 해시 고정, 락 대기, 비율 0% 되돌리기로 따라갑니다.", concepts: ["deploy-sticky-version-routing", "deploy-ddl-lock-queue", "deploy-rollback-is-change"] },
-      { label: "04 승인 체계", relation: "승인을 위원회의 서명에서 리뷰와 조건 확인으로 옮깁니다.", concepts: ["deploy-change-approval-lightweight"] },
+      { label: "01 묽어진 오류", relation: "새 버전 몫을 분모로 나눠 떼어 보고 요청 수가 모인 뒤 판정한다.", concepts: ["deploy-canary-dilution-split"] },
+      { label: "02 빠른 길과 순서", relation: "단계를 건너뛰는 변경과 비율로 나눌 수 없는 표 구조 변경을 구분한다.", concepts: ["deploy-config-fast-path", "deploy-expand-contract-migration"] },
+      { label: "03 고정과 되돌리기", relation: "릴리스 하나를 해시 고정, 락 대기, 비율 0% 되돌리기로 따라간다.", concepts: ["deploy-sticky-version-routing", "deploy-ddl-lock-queue", "deploy-rollback-is-change"] },
+      { label: "04 승인 체계", relation: "승인을 위원회의 서명에서 리뷰와 조건 확인으로 옮긴다.", concepts: ["deploy-change-approval-lightweight"] },
     ],
     exercises: [
-      { level: "basic", question: "분당 10,000건 서비스에서 5% 카나리가 20% 실패하면 전체 오류율과 카나리 오류율은 각각 얼마인가요?", answerChecklist: ["카나리 500건 중 100건 실패", "전체 1%로 경보선 3% 아래", "카나리만 떼면 20%"], sectionId: "small-case", requiredConcepts: ["deploy-canary-dilution-split"] },
-      { level: "basic", question: "새벽 분당 200건일 때 1% 단계에서 최소 100건 조건을 채우는 데 걸리는 시간과 그 이유를 쓰세요.", answerChecklist: ["1% 단계는 분당 2건", "100건까지 50분", "시간이 아니라 요청 수가 판정 조건"], sectionId: "small-case", requiredConcepts: ["deploy-canary-dilution-split"] },
-      { level: "basic", question: "설정·콘텐츠 변경이 코드 배포보다 자주 일부에게 먼저 보내는 단계를 건너뛰는 이유 두 가지를 쓰세요.", answerChecklist: ["공격 대응처럼 빨라야 할 정당한 이유", "코드가 아니라 데이터라는 인식", "공용 점진 배포 장치의 부재"], sectionId: "why-two", requiredConcepts: ["deploy-config-fast-path"] },
-      { level: "basic", question: "Google 2025년 6월 장애에서 코드를 리전별로 천천히 배포했는데도 막지 못한 이유는 무엇인가요?", answerChecklist: ["문제 경로는 정책 데이터가 들어와야 실행", "코드 5월 29일, 데이터 6월 12일", "정책 데이터는 수 초 만에 전역 복제"], sectionId: "why-two", requiredConcepts: ["deploy-config-fast-path"] },
-      { level: "basic", question: "표 구조 변경을 비율이 아니라 순서로 나누는 이유와 세 단계를 쓰세요.", answerChecklist: ["데이터베이스는 대개 한 벌", "더하기, 옮기기, 지우기", "지우기는 되돌릴 기간 뒤"], sectionId: "why-two", requiredConcepts: ["deploy-expand-contract-migration"] },
-      { level: "basic", question: "DORA 2019가 외부 변경 승인에 대해 확인한 것과 확인하지 못한 것을 구분하세요.", answerChecklist: ["하위 성과 가능성 2.6배", "실패율을 낮춘다는 증거 없음", "배치가 커져 위험이 오른다는 가설 지지"], sectionId: "source", requiredConcepts: ["deploy-change-approval-lightweight"] },
-      { level: "advanced", question: "40초 조회 뒤에서 표 확장이 락을 기다리는 경우와 lock_timeout 2초를 건 경우의 멈춘 요청 수를 계산하세요.", answerChecklist: ["초당 약 167건", "제한 없으면 약 6,667건", "2초면 약 333건 지연 후 포기", "조회 뒤 재시도"], sectionId: "trace", requiredConcepts: ["deploy-ddl-lock-queue"] },
-      { level: "advanced", question: "10% 단계에서 같은 결함이 나올 때 전체 화면만 보는 팀과 새 버전 몫을 따로 감시하는 팀의 피해를 비교하세요.", answerChecklist: ["10% 단계 분당 200건 실패, 전체 2%", "따로 감시하면 1분 주기로 약 200건에서 멈춤", "전체만 보면 50%에서 분당 1,000건, 전체 10%"], sectionId: "trace", requiredConcepts: ["deploy-canary-dilution-split", "deploy-sticky-version-routing"] },
-      { level: "advanced", question: "같은 릴리스에서 새 칸 추가와 옛 칸 삭제를 함께 했을 때 자동 되돌리기가 장애를 키우는 과정을 Knight Capital 사례와 연결해 설명하세요.", answerChecklist: ["되돌린 옛 버전이 사라진 칸을 읽음", "10% 장애가 전체 장애로 커짐", "Knight는 롤백으로 7대도 옛 기능 실행", "축소는 되돌릴 기간 뒤 따로"], sectionId: "trace", requiredConcepts: ["deploy-rollback-is-change", "deploy-expand-contract-migration"] },
-      { level: "advanced", question: "KT 2021 사례로 무거운 승인 대신 어떤 확인 장치가 필요했는지 설명하세요.", answerChecklist: ["야간 승인 작업을 낮에 관리자 없이 함", "exit 누락을 사전 검증에서 못 잡음", "승인 조건 준수의 기술적 점검", "한 번에 퍼지는 경로 수 제한"], sectionId: "operations", requiredConcepts: ["deploy-change-approval-lightweight", "deploy-config-fast-path"] },
+      { level: "basic", question: "분당 10,000건 서비스에서 5% 카나리가 20% 실패하면 전체 오류율과 카나리 오류율은 각각 얼마일까?", answerChecklist: ["카나리 500건 중 100건 실패", "전체 1%로 경보선 3% 아래", "카나리만 떼면 20%"], sectionId: "small-case", requiredConcepts: ["deploy-canary-dilution-split"] },
+      { level: "basic", question: "새벽 분당 200건일 때 1% 단계에서 최소 100건 조건을 채우는 데 걸리는 시간은 얼마이며 그 이유는 무엇일까?", answerChecklist: ["1% 단계는 분당 2건", "100건까지 50분", "시간이 아니라 요청 수가 판정 조건"], sectionId: "small-case", requiredConcepts: ["deploy-canary-dilution-split"] },
+      { level: "basic", question: "설정·콘텐츠 변경이 코드 배포보다 자주 일부에게 먼저 보내는 단계를 건너뛰는 이유 두 가지는 무엇일까?", answerChecklist: ["공격 대응처럼 빨라야 할 정당한 이유", "코드가 아니라 데이터라는 인식", "공용 점진 배포 장치의 부재"], sectionId: "why-two", requiredConcepts: ["deploy-config-fast-path"] },
+      { level: "basic", question: "Google 2025년 6월 장애에서 코드를 리전별로 천천히 배포했는데도 막지 못한 이유는 무엇일까?", answerChecklist: ["문제 경로는 정책 데이터가 들어와야 실행", "코드 5월 29일, 데이터 6월 12일", "정책 데이터는 수 초 만에 전역 복제"], sectionId: "why-two", requiredConcepts: ["deploy-config-fast-path"] },
+      { level: "basic", question: "표 구조 변경을 비율이 아니라 순서로 나누는 이유는 무엇이며, 세 단계는 어떻게 될까?", answerChecklist: ["데이터베이스는 대개 한 벌", "더하기, 옮기기, 지우기", "지우기는 되돌릴 기간 뒤"], sectionId: "why-two", requiredConcepts: ["deploy-expand-contract-migration"] },
+      { level: "basic", question: "DORA 2019가 외부 변경 승인에 대해 확인한 것과 확인하지 못한 것은 각각 무엇일까?", answerChecklist: ["하위 성과 가능성 2.6배", "실패율을 낮춘다는 증거 없음", "배치가 커져 위험이 오른다는 가설 지지"], sectionId: "source", requiredConcepts: ["deploy-change-approval-lightweight"] },
+      { level: "advanced", question: "40초 조회 뒤에서 표 확장이 락을 기다리는 경우와 lock_timeout 2초를 건 경우에 멈추는 요청은 각각 몇 건일까?", answerChecklist: ["초당 약 167건", "제한 없으면 약 6,667건", "2초면 약 333건 지연 후 포기", "조회 뒤 재시도"], sectionId: "trace", requiredConcepts: ["deploy-ddl-lock-queue"] },
+      { level: "advanced", question: "10% 단계에서 같은 결함이 나올 때, 전체 화면만 보는 팀과 새 버전 몫을 따로 감시하는 팀의 피해는 어떻게 다를까?", answerChecklist: ["10% 단계 분당 200건 실패, 전체 2%", "따로 감시하면 1분 주기로 약 200건에서 멈춤", "전체만 보면 50%에서 분당 1,000건, 전체 10%"], sectionId: "trace", requiredConcepts: ["deploy-canary-dilution-split", "deploy-sticky-version-routing"] },
+      { level: "advanced", question: "같은 릴리스에서 새 칸 추가와 옛 칸 삭제를 함께 했다면 자동 되돌리기는 어떻게 장애를 키우며, Knight Capital 사례와 어떻게 이어질까?", answerChecklist: ["되돌린 옛 버전이 사라진 칸을 읽음", "10% 장애가 전체 장애로 커짐", "Knight는 롤백으로 7대도 옛 기능 실행", "축소는 되돌릴 기간 뒤 따로"], sectionId: "trace", requiredConcepts: ["deploy-rollback-is-change", "deploy-expand-contract-migration"] },
+      { level: "advanced", question: "KT 2021 사례에서 무거운 승인 대신 어떤 확인 장치가 필요했을까?", answerChecklist: ["야간 승인 작업을 낮에 관리자 없이 함", "exit 누락을 사전 검증에서 못 잡음", "승인 조건 준수의 기술적 점검", "한 번에 퍼지는 경로 수 제한"], sectionId: "operations", requiredConcepts: ["deploy-change-approval-lightweight", "deploy-config-fast-path"] },
     ],
   },
   "cloud/iac-cloud-cost": {
     entryNote:
-      "장부를 잃은 IaC 도구가 운영 DB를 지운 공개 사고와, 서울 리전 NAT 게이트웨이 세 개를 지나는 백업 10TB 하나를 끝까지 따라가며 state와 청구서가 실제와 어긋나는 자리를 셉니다.",
+      "장부를 잃은 IaC 도구가 운영 DB를 지운 공개 사고와, 서울 리전 NAT 게이트웨이 세 개를 지나는 백업 10TB 하나를 끝까지 따라가며 state와 청구서가 실제와 어긋나는 자리를 센다.",
     coreIdea:
-      "IaC 도구는 실제가 아니라 state 장부로 판단하고, 청구 신호는 몇 시간 늦습니다. 장부는 잠그고 비밀처럼 다루며, 요금은 경로와 리전과 고객군을 고정해 다시 계산하고, 늦은 알림 앞에 이벤트 탐지를 둡니다.",
+      "IaC 도구는 실제가 아니라 state 장부로 판단하고, 청구 신호는 몇 시간 늦다. 장부는 잠그고 비밀처럼 다루며, 요금은 경로와 리전과 고객군을 고정해 다시 계산하고, 늦은 알림 앞에 이벤트 탐지를 둔다.",
     assumedKnowledge: [
-      { id: "cloud-observability-iac-loop", role: "지표로 이상을 찾고 코드로 고쳐 다시 재는 순환을 출발점으로 씁니다." },
-      { id: "configuration-drift-detection", role: "원하는 상태와 실제를 주기적으로 비교한다는 drift 감지를 도구의 장부 층으로 옮깁니다." },
-      { id: "blast-radius-least-privilege-boundary", role: "피해 반경과 최소 권한 원리를 state 버킷 읽기 권한에 적용합니다." },
+      { id: "cloud-observability-iac-loop", role: "지표로 이상을 찾고 코드로 고쳐 다시 재는 순환을 출발점으로 쓴다." },
+      { id: "configuration-drift-detection", role: "원하는 상태와 실제를 주기적으로 비교한다는 drift 감지를 도구의 장부 층으로 옮긴다." },
+      { id: "blast-radius-least-privilege-boundary", role: "피해 반경과 최소 권한 원리를 state 버킷 읽기 권한에 적용한다." },
     ],
     introducedHere: [
-      { id: "iaccost-state-ledger-drift", role: "장부가 없거나 낡거나 실제와 어긋날 때 도구가 세우는 계획을 구분합니다." },
-      { id: "iaccost-state-lock-opt-in", role: "동시 apply가 장부를 깨는 이유와 잠금이 기본으로 꺼져 있다는 사실을 세웁니다." },
-      { id: "iaccost-state-plaintext-secret", role: "sensitive 표시가 화면만 가리고 장부와 plan 파일에는 값을 남긴다는 구분을 세웁니다." },
-      { id: "iaccost-nat-processing-charge", role: "보내는 요금이 0인 백업에도 NAT 처리 요금 604.16달러가 붙는 계산을 보입니다." },
-      { id: "iaccost-region-customer-pricing", role: "같은 10TB를 서울, 버지니아, 국내 공공 리전으로 다시 셉니다." },
-      { id: "iaccost-budget-alert-lag", role: "예산 알림의 8~12시간 지연과 분 단위 공격 속도의 차이로 탐지 배치를 정합니다." },
-      { id: "iaccost-public-cloud-certification-shift", role: "N2SF 시행과 CSAP에서 국정원 단일 검증으로 가는 시점을 1차 문서로 정리합니다." },
+      { id: "iaccost-state-ledger-drift", role: "장부가 없거나 낡거나 실제와 어긋날 때 도구가 세우는 계획을 구분한다." },
+      { id: "iaccost-state-lock-opt-in", role: "동시 apply가 장부를 깨는 이유와 잠금이 기본으로 꺼져 있다는 사실을 세운다." },
+      { id: "iaccost-state-plaintext-secret", role: "sensitive 표시가 화면만 가리고 장부와 plan 파일에는 값을 남긴다는 구분을 세운다." },
+      { id: "iaccost-nat-processing-charge", role: "보내는 요금이 0인 백업에도 NAT 처리 요금 604.16달러가 붙는 계산을 보인다." },
+      { id: "iaccost-region-customer-pricing", role: "같은 10TB를 서울, 버지니아, 국내 공공 리전으로 다시 센다." },
+      { id: "iaccost-budget-alert-lag", role: "예산 알림의 8~12시간 지연과 분 단위 공격 속도의 차이로 탐지 배치를 정한다." },
+      { id: "iaccost-public-cloud-certification-shift", role: "N2SF 시행과 CSAP에서 국정원 단일 검증으로 가는 시점을 1차 문서로 정리한다." },
     ],
     conceptExplanations: [
       {
         id: "iaccost-state-ledger-drift",
         sectionId: "why-two",
-        intuition: "도구는 클라우드를 직접 둘러보지 않고 자기 장부를 펼쳐 코드와 대조합니다. 장부가 틀리면 계획도 틀립니다.",
-        workedExample: "새 컴퓨터에 장부가 없자 도구는 이미 도는 사설망, 운영 DB, 앱 서버를 모두 새로 만들자고 했고, 옛 장부로 덮어쓴 뒤 destroy가 돌아 운영 DB가 지워졌습니다(경험담).",
-        boundary: "새로 고침 단계에서 실제 속성은 읽지만, 무엇을 관리 대상으로 삼는지는 장부가 정합니다. import로 장부에 들인 뒤 plan이 변경 없음이 될 때까지 코드를 맞춥니다.",
+        intuition: "도구는 클라우드를 직접 둘러보지 않고 자기 장부를 펼쳐 코드와 대조한다. 장부가 틀리면 계획도 틀린다.",
+        workedExample: "새 컴퓨터에 장부가 없자 도구는 이미 도는 사설망, 운영 DB, 앱 서버를 모두 새로 만들자고 했고, 옛 장부로 덮어쓴 뒤 destroy가 돌아 운영 DB가 지워졌다(경험담).",
+        boundary: "새로 고침 단계에서 실제 속성은 읽지만, 무엇을 관리 대상으로 삼는지는 장부가 정한다. import로 장부에 들인 뒤 plan이 변경 없음이 될 때까지 코드를 맞춘다.",
       },
       {
         id: "iaccost-state-lock-opt-in",
         sectionId: "why-two",
-        intuition: "장부가 하나면 두 사람이 동시에 고치지 못하게 지금 고치는 중이라는 표시를 걸어야 합니다.",
-        workedExample: "S3 백엔드 문서는 잠금을 opt-in 기능이라 적고 use_lockfile 기본값은 false입니다. 예제를 복사해 저장 위치만 바꾸면 잠금 없이 돕니다.",
-        boundary: "state 잠금은 동시 apply만 막습니다. 같은 state를 여러 PR이 건드리는 것은 Atlantis 같은 PR 실행기의 위층 잠금이 막습니다.",
+        intuition: "장부가 하나면 두 사람이 동시에 고치지 못하게 지금 고치는 중이라는 표시를 걸어야 한다.",
+        workedExample: "S3 백엔드 문서는 잠금을 opt-in 기능이라 적고 use_lockfile 기본값은 false다. 예제를 복사해 저장 위치만 바꾸면 잠금 없이 돈다.",
+        boundary: "state 잠금은 동시 apply만 막는다. 같은 state를 여러 PR이 건드리는 것은 Atlantis 같은 PR 실행기의 위층 잠금이 막는다.",
       },
       {
         id: "iaccost-state-plaintext-secret",
         sectionId: "why-two",
-        intuition: "화면에서 가린 비밀번호도 장부 안에는 그대로 적혀 있으니 장부를 금고처럼 다룹니다.",
-        workedExample: "HashiCorp 문서는 sensitive 값을 state와 plan 파일에 모두 저장한다고 적고, plan -out 파일도 평문 값을 담으니 자동 빌드의 보관 기간과 권한도 관리 대상입니다.",
-        boundary: "ephemeral 값과 write-only 인자는 파일에서 빠지고, OpenTofu 1.7.0 이후 암호화는 키를 잃으면 복구할 수 없습니다.",
+        intuition: "화면에서 가린 비밀번호도 장부 안에는 그대로 적혀 있으니 장부를 금고처럼 다룬다.",
+        workedExample: "HashiCorp 문서는 sensitive 값을 state와 plan 파일에 모두 저장한다고 적고, plan -out 파일도 평문 값을 담으니 자동 빌드의 보관 기간과 권한도 관리 대상이다.",
+        boundary: "ephemeral 값과 write-only 인자는 파일에서 빠지고, OpenTofu 1.7.0 이후 암호화는 키를 잃으면 복구할 수 없다.",
       },
       {
         id: "iaccost-nat-processing-charge",
         sectionId: "small-case",
-        intuition: "관문은 켜 둔 시간과 지나간 양으로 두 번 받습니다. 목적지가 같은 리전이라 송신 요금이 0이어도 관문 요금은 나옵니다.",
-        workedExample: "서울 리전 NAT 세 개를 지나는 백업 10,240GB는 처리 요금 604.16달러와 시간 요금 129.21달러를 내고, 게이트웨이 엔드포인트로 돌리면 129.21달러만 남습니다.",
-        boundary: "무료 게이트웨이 엔드포인트는 S3와 DynamoDB뿐이고, NHN Cloud 공공기관용처럼 처리 요금 칸이 없는 사업자에서는 우회로 줄일 몫이 다릅니다.",
+        intuition: "관문은 켜 둔 시간과 지나간 양으로 두 번 받는다. 목적지가 같은 리전이라 송신 요금이 0이어도 관문 요금은 나온다.",
+        workedExample: "서울 리전 NAT 세 개를 지나는 백업 10,240GB는 처리 요금 604.16달러와 시간 요금 129.21달러를 내고, 게이트웨이 엔드포인트로 돌리면 129.21달러만 남는다.",
+        boundary: "무료 게이트웨이 엔드포인트는 S3와 DynamoDB뿐이고, NHN Cloud 공공기관용처럼 처리 요금 칸이 없는 사업자에서는 우회로 줄일 몫이 다르다.",
       },
       {
         id: "iaccost-region-customer-pricing",
         sectionId: "trace",
-        intuition: "같은 트래픽이라도 어느 리전, 어느 고객군 요금표로 셈하는지를 먼저 정해야 숫자가 비교됩니다.",
-        workedExample: "같은 10TB 인터넷 송신이 서울 2,011.01달러, 버지니아 1,471.95달러, 네이버클라우드 공공 리전 1,607,440원(VAT 별도)이고, 환율 1,400원 가정에서 서울은 약 281만 5천 원입니다.",
-        boundary: "공공 리전 단가는 공공기관 대상이라 민간 견적으로 옮기지 않고, 조달 가격표는 협의 가능한 목록가이며 VAT 포함 여부도 사업자마다 다릅니다.",
+        intuition: "같은 트래픽이라도 어느 리전, 어느 고객군 요금표로 셈하는지를 먼저 정해야 숫자가 비교된다.",
+        workedExample: "같은 10TB 인터넷 송신이 서울 2,011.01달러, 버지니아 1,471.95달러, 네이버클라우드 공공 리전 1,607,440원(VAT 별도)이고, 환율 1,400원 가정에서 서울은 약 281만 5천 원이다.",
+        boundary: "공공 리전 단가는 공공기관 대상이라 민간 견적으로 옮기지 않고, 조달 가격표는 협의 가능한 목록가이며 VAT 포함 여부도 사업자마다 다르다.",
       },
       {
         id: "iaccost-budget-alert-lag",
         sectionId: "operations",
-        intuition: "청구 알림은 집계가 끝난 뒤에 오는 사후 통지라, 몇 분 만에 시작되는 사고에는 늦습니다.",
-        workedExample: "시간당 4달러 서버 100대(가정)가 갱신 12시간과 야간 대응 6시간 동안 돌면 7,200달러가 쌓이고, 노출된 키는 5분, 연 포트는 9분 만에 쓰였습니다.",
-        boundary: "AI 비용 예산은 몇 분 안에 갱신되는 예외가 있고, 예산 알림은 예측 알림까지 켠 보조 장치로 두며 실시간 감지는 이벤트 기록으로 합니다.",
+        intuition: "청구 알림은 집계가 끝난 뒤에 오는 사후 통지라, 몇 분 만에 시작되는 사고에는 늦다.",
+        workedExample: "시간당 4달러 서버 100대(가정)가 갱신 12시간과 야간 대응 6시간 동안 돌면 7,200달러가 쌓이고, 노출된 키는 5분, 연 포트는 9분 만에 쓰였다.",
+        boundary: "AI 비용 예산은 몇 분 안에 갱신되는 예외가 있고, 예산 알림은 예측 알림까지 켠 보조 장치로 두며 실시간 감지는 이벤트 기록으로 한다.",
       },
       {
         id: "iaccost-public-cloud-certification-shift",
         sectionId: "source",
-        intuition: "공공기관이 쓸 수 있는 클라우드를 정하는 문이 둘에서 하나로 바뀌는 중이고, 그 시점이 운영 구조 판단에 들어갑니다.",
-        workedExample: "국정원 지침 2026. 5. 1.판 부칙으로 N2SF가 시행됐고, 과기정통부 영문 보도자료는 1년 유예 뒤 2027년 하반기 전면 시행을 적습니다. 기존 CSAP 인증은 유효기간을 인정합니다.",
-        boundary: "세부를 정할 개정 가이드라인은 2026년 12월 기준 공개본이 없어 유예 기준일이 확정되지 않았고, 2027년 7월은 기사 해석입니다.",
+        intuition: "공공기관이 쓸 수 있는 클라우드를 정하는 문이 둘에서 하나로 바뀌는 중이고, 그 시점이 운영 구조 판단에 들어간다.",
+        workedExample: "국정원 지침 2026. 5. 1.판 부칙으로 N2SF가 시행됐고, 과기정통부 영문 보도자료는 1년 유예 뒤 2027년 하반기 전면 시행을 적는다. 기존 CSAP 인증은 유효기간을 인정한다.",
+        boundary: "세부를 정할 개정 가이드라인은 2026년 12월 기준 공개본이 없어 유예 기준일이 확정되지 않았고, 2027년 7월은 기사 해석이다.",
       },
     ],
     conceptStages: [
-      { label: "01 경로가 만드는 요금", relation: "보내는 요금이 0인 백업에도 붙는 처리 요금으로 청구 장부의 구조를 봅니다.", concepts: ["iaccost-nat-processing-charge"] },
-      { label: "02 장부가 어긋나는 자리", relation: "도구의 판단 기준인 state가 없거나 낡거나 겹쳐 쓰이거나 새는 경우를 나눕니다.", concepts: ["iaccost-state-ledger-drift", "iaccost-state-lock-opt-in", "iaccost-state-plaintext-secret"] },
-      { label: "03 리전과 고객군으로 다시 세기", relation: "같은 10TB를 리전과 고객군의 요금표로 다시 계산하고 공공 진입 조건을 확인합니다.", concepts: ["iaccost-region-customer-pricing", "iaccost-public-cloud-certification-shift"] },
-      { label: "04 늦은 알림 앞의 탐지", relation: "청구 신호의 지연을 전제로 이벤트 탐지와 점검을 앞에 둡니다.", concepts: ["iaccost-budget-alert-lag"] },
+      { label: "01 경로가 만드는 요금", relation: "보내는 요금이 0인 백업에도 붙는 처리 요금으로 청구 장부의 구조를 본다.", concepts: ["iaccost-nat-processing-charge"] },
+      { label: "02 장부가 어긋나는 자리", relation: "도구의 판단 기준인 state가 없거나 낡거나 겹쳐 쓰이거나 새는 경우를 나눈다.", concepts: ["iaccost-state-ledger-drift", "iaccost-state-lock-opt-in", "iaccost-state-plaintext-secret"] },
+      { label: "03 리전과 고객군으로 다시 세기", relation: "같은 10TB를 리전과 고객군의 요금표로 다시 계산하고 공공 진입 조건을 확인한다.", concepts: ["iaccost-region-customer-pricing", "iaccost-public-cloud-certification-shift"] },
+      { label: "04 늦은 알림 앞의 탐지", relation: "청구 신호의 지연을 전제로 이벤트 탐지와 점검을 앞에 둔다.", concepts: ["iaccost-budget-alert-lag"] },
     ],
     exercises: [
-      { level: "basic", question: "서울 리전에서 NAT 세 개를 지나 같은 리전 S3로 가는 백업 10TB의 한 달 NAT 요금을 계산하세요.", answerChecklist: ["10TB는 10,240GB", "처리 요금 604.16달러", "시간 요금 3개 730시간 129.21달러", "합계 733.37달러, 송신 요금은 0"], sectionId: "small-case", requiredConcepts: ["iaccost-nat-processing-charge"] },
-      { level: "basic", question: "같은 백업을 게이트웨이 엔드포인트로 돌리면 어느 요금이 사라지고 어느 요금이 남나요?", answerChecklist: ["처리 요금 604.16달러가 사라짐", "다른 트래픽용 NAT 시간 요금 129.21달러는 남음", "무료 게이트웨이형은 S3와 DynamoDB뿐"], sectionId: "small-case", requiredConcepts: ["iaccost-nat-processing-charge"] },
-      { level: "basic", question: "state 파일이 없는 새 컴퓨터에서 plan을 돌리면 왜 이미 있는 리소스를 새로 만들자고 하나요?", answerChecklist: ["도구는 코드와 장부를 비교함", "장부가 비면 관리하는 객체가 없다고 봄", "실제 클라우드는 비교에 직접 끼지 않음"], sectionId: "why-two", requiredConcepts: ["iaccost-state-ledger-drift"] },
-      { level: "basic", question: "S3 백엔드 예제를 복사해 저장 위치만 바꾼 팀에서 생길 수 있는 사고와 막는 설정을 쓰세요.", answerChecklist: ["두 실행의 동시 apply로 장부가 덮어써짐", "잠금은 opt-in이고 use_lockfile 기본값 false", "use_lockfile = true를 켬"], sectionId: "why-two", requiredConcepts: ["iaccost-state-lock-opt-in"] },
-      { level: "basic", question: "DB 비밀번호 변수에 sensitive = true를 달았는데도 state 버킷 권한을 좁혀야 하는 이유는 무엇인가요?", answerChecklist: ["sensitive는 화면 출력만 가림", "state와 plan 파일에는 값이 그대로 저장됨", "state 읽기 권한이 비밀 열람 권한과 같음"], sectionId: "why-two", requiredConcepts: ["iaccost-state-plaintext-secret", "blast-radius-least-privilege-boundary"] },
-      { level: "basic", question: "예산 알림만으로 키 유출 비용을 막을 수 없는 이유를 숫자로 설명하세요.", answerChecklist: ["예산 정보는 하루 최대 세 번, 8~12시간 간격 갱신", "노출된 키는 5분 안에 쓰임", "이벤트 기록과 탐지를 앞에 둠"], sectionId: "operations", requiredConcepts: ["iaccost-budget-alert-lag"] },
-      { level: "advanced", question: "같은 10TB가 NAT 세 개를 지나 인터넷으로 나갈 때 서울과 버지니아의 한 달 요금을 계산하고 차이를 설명하세요.", answerChecklist: ["서울 송신 10,140GB에 0.126달러로 1,277.64달러", "서울 합계 2,011.01달러, NAT 몫 약 36%", "버지니아 합계 1,471.95달러", "무료 100GB는 전 리전 합산이라 가장 좋은 경우"], sectionId: "trace", requiredConcepts: ["iaccost-region-customer-pricing", "iaccost-nat-processing-charge"] },
-      { level: "advanced", question: "네이버클라우드 공공 리전 단가로 같은 10TB를 다시 계산하고, 이 값을 민간 서비스 견적에 쓰면 안 되는 이유를 쓰세요.", answerChecklist: ["NAT 처리 614,400원과 시간 122,640원", "계정 무료 1TB 뒤 송신 870,400원, 합계 1,607,440원", "VAT 별도이고 공공기관 대상 단가", "민간 리전 공식 단가는 확인하지 못함"], sectionId: "trace", requiredConcepts: ["iaccost-region-customer-pricing"] },
-      { level: "advanced", question: "장애 중 콘솔에서 방화벽 규칙을 고쳤는데 몇 주 뒤 무관한 PR이 적용된 다음 날 같은 장애가 났습니다. 원인과 매일 할 점검을 설명하세요.", answerChecklist: ["코드와 장부에는 옛 규칙이 남음", "다음 apply가 손으로 고친 규칙을 되돌림", "plan -detailed-exitcode를 매일 돌려 2면 알림", "고친 내용을 코드에 옮김"], sectionId: "operations", requiredConcepts: ["iaccost-state-ledger-drift", "configuration-drift-detection"] },
-      { level: "advanced", question: "공공기관 납품을 준비하는 팀이 2026년 12월 기준으로 N2SF와 CSAP 개편을 어떻게 적어야 정확한지 1차 문서 기준으로 쓰세요.", answerChecklist: ["N2SF는 2026-05-01 국정원 지침 개정으로 시행", "국정원 단일 검증은 2027년 하반기 전면 시행 예정", "기존 CSAP 인증은 유효기간 인정", "개정 가이드라인 미공개로 유예 기준일 미확정"], sectionId: "source", requiredConcepts: ["iaccost-public-cloud-certification-shift"] },
+      { level: "basic", question: "서울 리전에서 NAT 세 개를 지나 같은 리전 S3로 가는 백업 10TB의 한 달 NAT 요금은 얼마일까?", answerChecklist: ["10TB는 10,240GB", "처리 요금 604.16달러", "시간 요금 3개 730시간 129.21달러", "합계 733.37달러, 송신 요금은 0"], sectionId: "small-case", requiredConcepts: ["iaccost-nat-processing-charge"] },
+      { level: "basic", question: "같은 백업을 게이트웨이 엔드포인트로 돌리면 어느 요금이 사라지고 어느 요금이 남을까?", answerChecklist: ["처리 요금 604.16달러가 사라짐", "다른 트래픽용 NAT 시간 요금 129.21달러는 남음", "무료 게이트웨이형은 S3와 DynamoDB뿐"], sectionId: "small-case", requiredConcepts: ["iaccost-nat-processing-charge"] },
+      { level: "basic", question: "state 파일이 없는 새 컴퓨터에서 plan을 돌리면 왜 이미 있는 리소스를 새로 만들자고 할까?", answerChecklist: ["도구는 코드와 장부를 비교함", "장부가 비면 관리하는 객체가 없다고 봄", "실제 클라우드는 비교에 직접 끼지 않음"], sectionId: "why-two", requiredConcepts: ["iaccost-state-ledger-drift"] },
+      { level: "basic", question: "S3 백엔드 예제를 복사해 저장 위치만 바꾼 팀에서는 어떤 사고가 생길 수 있고, 어떤 설정이 막을까?", answerChecklist: ["두 실행의 동시 apply로 장부가 덮어써짐", "잠금은 opt-in이고 use_lockfile 기본값 false", "use_lockfile = true를 켬"], sectionId: "why-two", requiredConcepts: ["iaccost-state-lock-opt-in"] },
+      { level: "basic", question: "DB 비밀번호 변수에 sensitive = true를 달았는데도 state 버킷 권한을 좁혀야 하는 이유는 무엇일까?", answerChecklist: ["sensitive는 화면 출력만 가림", "state와 plan 파일에는 값이 그대로 저장됨", "state 읽기 권한이 비밀 열람 권한과 같음"], sectionId: "why-two", requiredConcepts: ["iaccost-state-plaintext-secret", "blast-radius-least-privilege-boundary"] },
+      { level: "basic", question: "예산 알림만으로 키 유출 비용을 막을 수 없는 이유를 숫자로 설명해 보자.", answerChecklist: ["예산 정보는 하루 최대 세 번, 8~12시간 간격 갱신", "노출된 키는 5분 안에 쓰임", "이벤트 기록과 탐지를 앞에 둠"], sectionId: "operations", requiredConcepts: ["iaccost-budget-alert-lag"] },
+      { level: "advanced", question: "같은 10TB가 NAT 세 개를 지나 인터넷으로 나갈 때 서울과 버지니아의 한 달 요금은 얼마이고, 차이는 왜 생길까?", answerChecklist: ["서울 송신 10,140GB에 0.126달러로 1,277.64달러", "서울 합계 2,011.01달러, NAT 몫 약 36%", "버지니아 합계 1,471.95달러", "무료 100GB는 전 리전 합산이라 가장 좋은 경우"], sectionId: "trace", requiredConcepts: ["iaccost-region-customer-pricing", "iaccost-nat-processing-charge"] },
+      { level: "advanced", question: "네이버클라우드 공공 리전 단가로 같은 10TB를 다시 계산하면 얼마이고, 이 값을 민간 서비스 견적에 쓰면 안 되는 이유는 무엇일까?", answerChecklist: ["NAT 처리 614,400원과 시간 122,640원", "계정 무료 1TB 뒤 송신 870,400원, 합계 1,607,440원", "VAT 별도이고 공공기관 대상 단가", "민간 리전 공식 단가는 확인하지 못함"], sectionId: "trace", requiredConcepts: ["iaccost-region-customer-pricing"] },
+      { level: "advanced", question: "장애 중 콘솔에서 방화벽 규칙을 고쳤는데 몇 주 뒤 무관한 PR이 적용된 다음 날 같은 장애가 났다. 원인은 무엇이고 매일 할 점검은 무엇일까?", answerChecklist: ["코드와 장부에는 옛 규칙이 남음", "다음 apply가 손으로 고친 규칙을 되돌림", "plan -detailed-exitcode를 매일 돌려 2면 알림", "고친 내용을 코드에 옮김"], sectionId: "operations", requiredConcepts: ["iaccost-state-ledger-drift", "configuration-drift-detection"] },
+      { level: "advanced", question: "공공기관 납품을 준비하는 팀이 2026년 12월 기준으로 N2SF와 CSAP 개편을 어떻게 적어야 정확한지 1차 문서 기준으로 써 보자.", answerChecklist: ["N2SF는 2026-05-01 국정원 지침 개정으로 시행", "국정원 단일 검증은 2027년 하반기 전면 시행 예정", "기존 CSAP 인증은 유효기간 인정", "개정 가이드라인 미공개로 유예 기준일 미확정"], sectionId: "source", requiredConcepts: ["iaccost-public-cloud-certification-shift"] },
     ],
   },
   "cloud/observability-oncall": {
     entryNote:
-      "주문 API 지표에 user_id 라벨 하나를 더해 감시 저장소가 죽은 밤 하나를 따라가며, 감시와 호출이 무엇에 기대고 언제 함께 꺼지는지, 깨는 사람은 무엇으로 버티는지 봅니다.",
+      "주문 API 지표에 user_id 라벨 하나를 더해 감시 저장소가 죽은 밤 하나를 따라가며, 감시와 호출이 무엇에 기대고 언제 함께 꺼지는지, 깨는 사람은 무엇으로 버티는지 본다.",
     coreIdea:
-      "감시는 있는 것과 지금 살아 있는 것이 다릅니다. 깨우는 알림은 즉시 조치할 것만 남기고, 라벨 비용을 배포 전에 막고, 감시자를 감시 대상 밖에 두며, 장애 중에는 등급과 역할로 지휘하고, 묶인 사람의 시간은 응답 시한과 기록과 보상으로 같이 설계합니다.",
+      "감시는 있는 것과 지금 살아 있는 것이 다르다. 깨우는 알림은 즉시 조치할 것만 남기고, 라벨 비용을 배포 전에 막고, 감시자를 감시 대상 밖에 두며, 장애 중에는 등급과 역할로 지휘하고, 묶인 사람의 시간은 응답 시한과 기록과 보상으로 같이 설계한다.",
     assumedKnowledge: [
-      { id: "slo-sli-error-budget", role: "허용 실패량의 생각을 겹친 경보 시간의 예산으로 옮길 때 씁니다." },
-      { id: "burn-rate-multiwindow-alert", role: "추세로 호출과 티켓을 나누는 경보 설계를 저장소 자기 감시에 재사용합니다." },
-      { id: "golden-signals-symptom-cause", role: "깨우는 알림을 증상에 건다는 원칙을 출발점으로 씁니다." },
-      { id: "blameless-postmortem", role: "감시 실패를 회고 대상으로 다루는 기준을 재사용합니다." },
+      { id: "slo-sli-error-budget", role: "허용 실패량의 생각을 겹친 경보 시간의 예산으로 옮길 때 쓴다." },
+      { id: "burn-rate-multiwindow-alert", role: "추세로 호출과 티켓을 나누는 경보 설계를 저장소 자기 감시에 재사용한다." },
+      { id: "golden-signals-symptom-cause", role: "깨우는 알림을 증상에 건다는 원칙을 출발점으로 쓴다." },
+      { id: "blameless-postmortem", role: "감시 실패를 회고 대상으로 다루는 기준을 재사용한다." },
     ],
     introducedHere: [
-      { id: "oncall-label-cardinality-cost", role: "9,000줄이 user_id 하나로 180만 줄, 8.1 GiB가 되는 계산을 보입니다." },
-      { id: "oncall-page-actionability-rule", role: "조치율과 경험담 숫자로 알림 피로를 보이고 깨우는 기준을 정의합니다." },
-      { id: "oncall-severity-mobilization-switch", role: "등급을 분류가 아니라 동원 규모 스위치로 정의합니다." },
-      { id: "oncall-dead-mans-switch", role: "저장소가 죽은 순간의 침묵을 바깥 감시자로 신호로 바꾸는 구조를 보입니다." },
-      { id: "oncall-incident-command-roles", role: "그날 밤 IC, 복구, 공지 역할과 ETA 대신 다음 소식 시각을 따라갑니다." },
-      { id: "oncall-alert-duration-metric", role: "네이버 검색 SRE의 MTTM과 DTTM을 원문으로 읽고 35분 경보에 적용합니다." },
-      { id: "oncall-standby-working-time-test", role: "근로기준법 제50조 제3항, 대법원 판결, 하급심 두 건으로 판단 요소를 정리합니다." },
+      { id: "oncall-label-cardinality-cost", role: "9,000줄이 user_id 하나로 180만 줄, 8.1 GiB가 되는 계산을 보인다." },
+      { id: "oncall-page-actionability-rule", role: "조치율과 경험담 숫자로 알림 피로를 보이고 깨우는 기준을 정의한다." },
+      { id: "oncall-severity-mobilization-switch", role: "등급을 분류가 아니라 동원 규모 스위치로 정의한다." },
+      { id: "oncall-dead-mans-switch", role: "저장소가 죽은 순간의 침묵을 바깥 감시자로 신호로 바꾸는 구조를 보인다." },
+      { id: "oncall-incident-command-roles", role: "그날 밤 IC, 복구, 공지 역할과 ETA 대신 다음 소식 시각을 따라간다." },
+      { id: "oncall-alert-duration-metric", role: "네이버 검색 SRE의 MTTM과 DTTM을 원문으로 읽고 35분 경보에 적용한다." },
+      { id: "oncall-standby-working-time-test", role: "근로기준법 제50조 제3항, 대법원 판결, 하급심 두 건으로 판단 요소를 정리한다." },
     ],
     conceptExplanations: [
       {
         id: "oncall-label-cardinality-cost",
         sectionId: "small-case",
-        intuition: "라벨은 칸을 하나 더 다는 것이 아니라 모든 기존 조합에 그 라벨 값 수만큼을 곱하는 일입니다.",
-        workedExample: "파드 30개에 경로 20, 메서드 3, 상태 5 라벨이면 9,000줄인데, user_id를 더하고 두 시간 동안 36만 명이 5개 조합씩 만들면 180만 줄, 약 8.1 GiB로 한도 8 GiB를 넘습니다.",
-        boundary: "100만 줄당 메모리는 4.5 GiB와 11 GiB처럼 추정마다 달라 자기 저장소에서 메모리를 줄 수로 나눠 잽니다. SaaS에서는 메모리 대신 커스텀 지표 청구로 옵니다.",
+        intuition: "라벨은 칸을 하나 더 다는 것이 아니라 모든 기존 조합에 그 라벨 값 수만큼을 곱하는 일이다.",
+        workedExample: "파드 30개에 경로 20, 메서드 3, 상태 5 라벨이면 9,000줄인데, user_id를 더하고 두 시간 동안 36만 명이 5개 조합씩 만들면 180만 줄, 약 8.1 GiB로 한도 8 GiB를 넘는다.",
+        boundary: "100만 줄당 메모리는 4.5 GiB와 11 GiB처럼 추정마다 달라 자기 저장소에서 메모리를 줄 수로 나눠 잰다. SaaS에서는 메모리 대신 커스텀 지표 청구로 온다.",
       },
       {
         id: "oncall-page-actionability-rule",
         sectionId: "why-two",
-        intuition: "밤에 깨운 사람이 지금 할 수 있는 일이 없다면 그 알림은 사람이 아니라 아침이나 자동화가 받을 몫입니다.",
-        workedExample: "요청 75%가 실패하면 밤에 호출하고, 48시간 뒤 디스크가 차면 업무 시간에, 인증서가 1주 뒤 만료되면 티켓으로 보냅니다. 국내 한 SRE는 정리로 경고 알림을 95.7% 줄였습니다(경험담).",
-        boundary: "조치율 18%는 벤더 보고서이고 하루 30개 한도는 개인 경험칙입니다. 지우는 쪽으로 기울되 새 알림은 1주 시험 운전으로 빈도를 보고 들입니다.",
+        intuition: "밤에 깨운 사람이 지금 할 수 있는 일이 없다면 그 알림은 사람이 아니라 아침이나 자동화가 받을 몫이다.",
+        workedExample: "요청 75%가 실패하면 밤에 호출하고, 48시간 뒤 디스크가 차면 업무 시간에, 인증서가 1주 뒤 만료되면 티켓으로 보낸다. 국내 한 SRE는 정리로 경고 알림을 95.7% 줄였다(경험담).",
+        boundary: "조치율 18%는 벤더 보고서이고 하루 30개 한도는 개인 경험칙이다. 지우는 쪽으로 기울되 새 알림은 1주 시험 운전으로 빈도를 보고 들인다.",
       },
       {
         id: "oncall-severity-mobilization-switch",
         sectionId: "why-two",
-        intuition: "등급은 장애의 정확한 이름표가 아니라 지금 몇 명을 깨울지 정하는 손잡이입니다.",
-        workedExample: "6절의 밤에 고객 영향을 모르는 상태에서 SEV-2로 높게 선언해 IC와 복구 담당을 세웠고, 카카오는 복구가 늦어지면 등급을 한 단계 올립니다.",
-        boundary: "등급 개수로 팀을 평가하면 낮게 매기려는 압력이 생기므로 재분류는 장애 중이 아니라 회고에서 합니다.",
+        intuition: "등급은 장애의 정확한 이름표가 아니라 지금 몇 명을 깨울지 정하는 손잡이다.",
+        workedExample: "6절의 밤에 고객 영향을 모르는 상태에서 SEV-2로 높게 선언해 IC와 복구 담당을 세웠고, 카카오는 복구가 늦어지면 등급을 한 단계 올린다.",
+        boundary: "등급 개수로 팀을 평가하면 낮게 매기려는 압력이 생기므로 재분류는 장애 중이 아니라 회고에서 한다.",
       },
       {
         id: "oncall-dead-mans-switch",
         sectionId: "why-two",
-        intuition: "아무 소리가 없을 때 그것이 평온인지 고장인지 알려면, 늘 들리던 소리가 멈췄는지를 바깥에서 들어야 합니다.",
-        workedExample: "Watchdog 신호를 1분마다 받던 바깥 감시자가 5분 무신호로 23:15에 호출해, 없었다면 다음 날 09:00까지 590분 걸렸을 탐지를 5분으로 줄였습니다.",
-        boundary: "바깥 감시자가 같은 계정이나 저장소에 기대면 함께 꺼집니다. 무신호 기준을 줄이면 탐지는 빨라지지만 네트워크가 잠깐 흔들려도 사람이 깹니다.",
+        intuition: "아무 소리가 없을 때 그것이 평온인지 고장인지 알려면, 늘 들리던 소리가 멈췄는지를 바깥에서 들어야 한다.",
+        workedExample: "Watchdog 신호를 1분마다 받던 바깥 감시자가 5분 무신호로 23:15에 호출해, 없었다면 다음 날 09:00까지 590분 걸렸을 탐지를 5분으로 줄였다.",
+        boundary: "바깥 감시자가 같은 계정이나 저장소에 기대면 함께 꺼진다. 무신호 기준을 줄이면 탐지는 빨라지지만 네트워크가 잠깐 흔들려도 사람이 깬다.",
       },
       {
         id: "oncall-incident-command-roles",
         sectionId: "trace",
-        intuition: "고치는 사람이 지휘까지 하면 아무도 전체 시간과 공지를 보지 않으므로 지휘하는 사람은 손을 떼고 큰 그림을 봅니다.",
-        workedExample: "23:22 주 온콜이 IC를 맡아 부 온콜을 이름으로 불러 복구를 맡기고, 임원에게 끝나는 시각 대신 다음 소식 23:55를 약속했으며, 23:35 원인 분석 전에 직전 배포를 되돌렸습니다.",
-        boundary: "두 사람 팀은 IC와 공지를 겸하지만 큰 장애에서는 기록과 공지를 따로 두고, 롤백이 불가능한 스키마 변경은 배포 설계 단계에서 대비합니다.",
+        intuition: "고치는 사람이 지휘까지 하면 아무도 전체 시간과 공지를 보지 않으므로 지휘하는 사람은 손을 떼고 큰 그림을 본다.",
+        workedExample: "23:22 주 온콜이 IC를 맡아 부 온콜을 이름으로 불러 복구를 맡기고, 임원에게 끝나는 시각 대신 다음 소식 23:55를 약속했으며, 23:35 원인 분석 전에 직전 배포를 되돌렸다.",
+        boundary: "두 사람 팀은 IC와 공지를 겸하지만 큰 장애에서는 기록과 공지를 따로 두고, 롤백이 불가능한 스키마 변경은 배포 설계 단계에서 대비한다.",
       },
       {
         id: "oncall-alert-duration-metric",
         sectionId: "source",
-        intuition: "장애가 드물어지면 복구 시간 평균은 표본이 적어 흔들리므로, 늘 같은 기준으로 울리는 경보의 길이를 대신 잽니다.",
-        workedExample: "네이버 검색 SRE는 1~2분 경보가 절반을 넘어 10분 이상 경보로만 대표값을 냈고, 1분 경보 셋이 겹치면 단순 합 3분, 겹침을 뺀 DTTM 1분으로 셉니다. 6절의 35분 경보는 대표값에 들어갑니다.",
-        boundary: "경보가 발동하지 않은 장애는 잡지 못하므로 경보 규칙의 사각지대와 감시 실패는 따로 봐야 합니다.",
+        intuition: "장애가 드물어지면 복구 시간 평균은 표본이 적어 흔들리므로, 늘 같은 기준으로 울리는 경보의 길이를 대신 잰다.",
+        workedExample: "네이버 검색 SRE는 1~2분 경보가 절반을 넘어 10분 이상 경보로만 대표값을 냈고, 1분 경보 셋이 겹치면 단순 합 3분, 겹침을 뺀 DTTM 1분으로 센다. 6절의 35분 경보는 대표값에 들어간다.",
+        boundary: "경보가 발동하지 않은 장애는 잡지 못하므로 경보 규칙의 사각지대와 감시 실패는 따로 봐야 한다.",
       },
       {
         id: "oncall-standby-working-time-test",
         sectionId: "limits",
-        intuition: "대기 중에 얼마나 자유로웠는지가 그 시간이 일한 시간인지를 가릅니다.",
-        workedExample: "1시간 안 연락에 접수가 통상의 10%도 안 된 원격 지원 대기는 불인정됐고, 2시간 안 방문 약속에 자택 대기를 지정하고 거절을 평가에 넣은 출동 대기는 소정근로시간 중이면 근로시간으로 인정됐습니다.",
-        boundary: "대법원 판결은 병원 직종이고 IT 사건 두 건은 1심이라 상급심 기준이 아닙니다. 실제 설계는 노무 전문가의 판단을 따로 받습니다.",
+        intuition: "대기 중에 얼마나 자유로웠는지가 그 시간이 일한 시간인지를 가른다.",
+        workedExample: "1시간 안 연락에 접수가 통상의 10%도 안 된 원격 지원 대기는 불인정됐고, 2시간 안 방문 약속에 자택 대기를 지정하고 거절을 평가에 넣은 출동 대기는 소정근로시간 중이면 근로시간으로 인정됐다.",
+        boundary: "대법원 판결은 병원 직종이고 IT 사건 두 건은 1심이라 상급심 기준이 아니다. 실제 설계는 노무 전문가의 판단을 따로 받는다.",
       },
     ],
     conceptStages: [
-      { label: "01 저장소를 죽이는 라벨", relation: "라벨 조합의 곱이 감시 저장소의 메모리와 청구서를 정합니다.", concepts: ["oncall-label-cardinality-cost"] },
-      { label: "02 깨울 알림과 부를 사람 수", relation: "즉시 조치할 것만 깨우고 등급으로 동원 규모를 정합니다.", concepts: ["oncall-page-actionability-rule", "oncall-severity-mobilization-switch"] },
-      { label: "03 침묵을 신호로, 지휘와 시간", relation: "바깥 감시자가 침묵을 깨우고 역할로 지휘하며 경보 길이를 잽니다.", concepts: ["oncall-dead-mans-switch", "oncall-incident-command-roles", "oncall-alert-duration-metric"] },
-      { label: "04 깨는 사람의 시간", relation: "응답 시한과 호출 빈도가 대기시간의 법적 판단까지 이어집니다.", concepts: ["oncall-standby-working-time-test"] },
+      { label: "01 저장소를 죽이는 라벨", relation: "라벨 조합의 곱이 감시 저장소의 메모리와 청구서를 정한다.", concepts: ["oncall-label-cardinality-cost"] },
+      { label: "02 깨울 알림과 부를 사람 수", relation: "즉시 조치할 것만 깨우고 등급으로 동원 규모를 정한다.", concepts: ["oncall-page-actionability-rule", "oncall-severity-mobilization-switch"] },
+      { label: "03 침묵을 신호로, 지휘와 시간", relation: "바깥 감시자가 침묵을 깨우고 역할로 지휘하며 경보 길이를 잰다.", concepts: ["oncall-dead-mans-switch", "oncall-incident-command-roles", "oncall-alert-duration-metric"] },
+      { label: "04 깨는 사람의 시간", relation: "응답 시한과 호출 빈도가 대기시간의 법적 판단까지 이어진다.", concepts: ["oncall-standby-working-time-test"] },
     ],
     exercises: [
-      { level: "basic", question: "파드 30개에 경로 20, 메서드 3, 상태 5 라벨을 단 요청 수 지표는 시계열이 몇 줄인지 계산 과정을 쓰세요.", answerChecklist: ["파드 하나에 20·3·5를 곱해 300줄", "파드 30개를 다시 곱해 9,000줄", "실제로는 쓰이지 않는 조합이 있어 상한"], sectionId: "small-case", requiredConcepts: ["oncall-label-cardinality-cost"] },
-      { level: "basic", question: "user_id 라벨을 더한 뒤 두 시간 만에 저장소가 메모리 부족으로 죽는 이유를 숫자로 설명하세요.", answerChecklist: ["36만 명이 5개 조합씩 180만 줄", "100만 줄당 약 4.5 GiB로 약 8.1 GiB", "한도 8 GiB를 넘어 재시작 반복"], sectionId: "small-case", requiredConcepts: ["oncall-label-cardinality-cost"] },
-      { level: "basic", question: "밤에 사람을 깨워도 되는 알림의 기준과, 48시간 뒤 디스크가 찬다는 알림을 어디로 보내는지 쓰세요.", answerChecklist: ["즉시 사람이 조치할 수 있어야 함", "디스크 48시간은 업무 시간 호출", "기계적 대응이면 자동화 대상"], sectionId: "why-two", requiredConcepts: ["oncall-page-actionability-rule", "golden-signals-symptom-cause"] },
-      { level: "basic", question: "장애 중에 등급을 따지지 않고 애매하면 높게 잡는 이유는 무엇인가요?", answerChecklist: ["등급은 몇 명을 부를지 정하는 스위치", "따지는 10분 사이 장애가 커짐", "재분류는 회고에서"], sectionId: "why-two", requiredConcepts: ["oncall-severity-mobilization-switch"] },
-      { level: "basic", question: "저장소가 죽으면 안쪽 알림이 왜 하나도 오지 않고, 그 상태를 무엇으로 알아채나요?", answerChecklist: ["규칙이 읽을 숫자가 없음", "침묵이 평온과 같아 보임", "항상 울리는 신호를 바깥 감시자가 받음"], sectionId: "why-two", requiredConcepts: ["oncall-dead-mans-switch"] },
-      { level: "basic", question: "네이버 검색 SRE가 평균 복구 시간 대신 경보 지속 시간을 잰 이유와 10분 이상 경보만 대표값에 넣은 이유를 쓰세요.", answerChecklist: ["장애 티켓 평균은 해마다 1시간을 넘었지만 실제 1시간 넘는 장애는 없었음", "장애가 줄수록 표본이 줄고 이상값이 흔듦", "1~2분 경보가 절반 이상이라 평균을 흐림"], sectionId: "source", requiredConcepts: ["oncall-alert-duration-metric"] },
-      { level: "advanced", question: "23:10에 저장소가 죽은 밤에서 탐지 지연, 바깥 감시자가 없었을 때의 지연, 경보 지속 시간, 지표 공백을 계산하세요.", answerChecklist: ["23:15 − 23:10 = 5분", "다음 날 09:00까지 590분", "23:50 − 23:15 = 35분 경보", "23:50 − 23:10 = 40분 공백"], sectionId: "trace", requiredConcepts: ["oncall-dead-mans-switch", "oncall-alert-duration-metric"] },
-      { level: "advanced", question: "그날 밤 주 온콜이 IC를 맡은 뒤 한 일과 하지 않은 일을 역할 분리 관점에서 설명하세요.", answerChecklist: ["직접 그래프를 보지 않음", "부 온콜을 이름과 시한으로 배정", "끝나는 시각 대신 다음 소식 시각 약속", "원인 분석 전에 직전 배포 롤백"], sectionId: "trace", requiredConcepts: ["oncall-incident-command-roles", "oncall-severity-mobilization-switch"] },
-      { level: "advanced", question: "저장소 자기 감시 규칙을 1시간 추세와 1일 추세로 나눠, 22:00의 90만 줄 읽기가 호출이 되는 이유를 설명하세요.", answerChecklist: ["1시간 추세로 4시간 안 한도 도달이면 호출", "22:00 기준 약 1시간 뒤 한도 도달", "줄당 메모리를 자기 저장소에서 재서 계산", "라벨 값이 유한한지 리뷰에 넣음"], sectionId: "operations", requiredConcepts: ["oncall-label-cardinality-cost", "oncall-page-actionability-rule", "burn-rate-multiwindow-alert"] },
-      { level: "advanced", question: "5분 응답에 노트북 지참을 요구하는 온콜이 국내에서 근로시간으로 판단될 가능성을 두 하급심 판결과 대법원 판단 요소로 설명하세요.", answerChecklist: ["제50조 제3항 지휘·감독 아래 대기", "호출 빈도와 응답 시한과 장소 제약", "거절과 지연에 대한 평가·소명 통제", "두 하급심은 1심이라 상급심 기준 아님"], sectionId: "limits", requiredConcepts: ["oncall-standby-working-time-test"] },
+      { level: "basic", question: "파드 30개에 경로 20, 메서드 3, 상태 5 라벨을 단 요청 수 지표는 시계열이 몇 줄일까? 계산 과정과 함께 답해 보자.", answerChecklist: ["파드 하나에 20·3·5를 곱해 300줄", "파드 30개를 다시 곱해 9,000줄", "실제로는 쓰이지 않는 조합이 있어 상한"], sectionId: "small-case", requiredConcepts: ["oncall-label-cardinality-cost"] },
+      { level: "basic", question: "user_id 라벨을 더한 뒤 두 시간 만에 저장소가 메모리 부족으로 죽는 이유는 숫자로 어떻게 설명될까?", answerChecklist: ["36만 명이 5개 조합씩 180만 줄", "100만 줄당 약 4.5 GiB로 약 8.1 GiB", "한도 8 GiB를 넘어 재시작 반복"], sectionId: "small-case", requiredConcepts: ["oncall-label-cardinality-cost"] },
+      { level: "basic", question: "밤에 사람을 깨워도 되는 알림의 기준은 무엇이고, 48시간 뒤 디스크가 찬다는 알림은 어디로 보내야 할까?", answerChecklist: ["즉시 사람이 조치할 수 있어야 함", "디스크 48시간은 업무 시간 호출", "기계적 대응이면 자동화 대상"], sectionId: "why-two", requiredConcepts: ["oncall-page-actionability-rule", "golden-signals-symptom-cause"] },
+      { level: "basic", question: "장애 중에 등급을 따지지 않고 애매하면 높게 잡는 이유는 무엇일까?", answerChecklist: ["등급은 몇 명을 부를지 정하는 스위치", "따지는 10분 사이 장애가 커짐", "재분류는 회고에서"], sectionId: "why-two", requiredConcepts: ["oncall-severity-mobilization-switch"] },
+      { level: "basic", question: "저장소가 죽으면 안쪽 알림이 왜 하나도 오지 않고, 그 상태를 무엇으로 알아챌까?", answerChecklist: ["규칙이 읽을 숫자가 없음", "침묵이 평온과 같아 보임", "항상 울리는 신호를 바깥 감시자가 받음"], sectionId: "why-two", requiredConcepts: ["oncall-dead-mans-switch"] },
+      { level: "basic", question: "네이버 검색 SRE가 평균 복구 시간 대신 경보 지속 시간을 잰 이유는 무엇이며, 10분 이상 경보만 대표값에 넣은 이유는 무엇일까?", answerChecklist: ["장애 티켓 평균은 해마다 1시간을 넘었지만 실제 1시간 넘는 장애는 없었음", "장애가 줄수록 표본이 줄고 이상값이 흔듦", "1~2분 경보가 절반 이상이라 평균을 흐림"], sectionId: "source", requiredConcepts: ["oncall-alert-duration-metric"] },
+      { level: "advanced", question: "23:10에 저장소가 죽은 밤의 탐지 지연, 바깥 감시자가 없었을 때의 지연, 경보 지속 시간, 지표 공백은 각각 얼마일까?", answerChecklist: ["23:15 − 23:10 = 5분", "다음 날 09:00까지 590분", "23:50 − 23:15 = 35분 경보", "23:50 − 23:10 = 40분 공백"], sectionId: "trace", requiredConcepts: ["oncall-dead-mans-switch", "oncall-alert-duration-metric"] },
+      { level: "advanced", question: "그날 밤 주 온콜이 IC를 맡은 뒤 한 일과 하지 않은 일은 역할 분리 관점에서 어떻게 설명될까?", answerChecklist: ["직접 그래프를 보지 않음", "부 온콜을 이름과 시한으로 배정", "끝나는 시각 대신 다음 소식 시각 약속", "원인 분석 전에 직전 배포 롤백"], sectionId: "trace", requiredConcepts: ["oncall-incident-command-roles", "oncall-severity-mobilization-switch"] },
+      { level: "advanced", question: "저장소 자기 감시 규칙을 1시간 추세와 1일 추세로 나눌 때, 22:00의 90만 줄 읽기가 호출이 되는 이유는 무엇일까?", answerChecklist: ["1시간 추세로 4시간 안 한도 도달이면 호출", "22:00 기준 약 1시간 뒤 한도 도달", "줄당 메모리를 자기 저장소에서 재서 계산", "라벨 값이 유한한지 리뷰에 넣음"], sectionId: "operations", requiredConcepts: ["oncall-label-cardinality-cost", "oncall-page-actionability-rule", "burn-rate-multiwindow-alert"] },
+      { level: "advanced", question: "5분 응답에 노트북 지참을 요구하는 온콜이 국내에서 근로시간으로 판단될 가능성은 두 하급심 판결과 대법원 판단 요소로 어떻게 설명될까?", answerChecklist: ["제50조 제3항 지휘·감독 아래 대기", "호출 빈도와 응답 시한과 장소 제약", "거절과 지연에 대한 평가·소명 통제", "두 하급심은 1심이라 상급심 기준 아님"], sectionId: "limits", requiredConcepts: ["oncall-standby-working-time-test"] },
     ],
   },
   "cloud/expiry-certs-secrets-backup": {
     entryNote:
-      "60일마다 갱신하던 작업이 47일 인증서를 만나는 사례와, 31일째 갱신이 성공했는데 33일째 경보가 울린 인증서 한 장을 따라가며 날짜에 묶인 부품들을 점검합니다.",
+      "60일마다 갱신하던 작업이 47일 인증서를 만나는 사례와, 31일째 갱신이 성공했는데 33일째 경보가 울린 인증서 한 장을 따라가며 날짜에 묶인 부품들을 점검한다.",
     coreIdea:
-      "날짜가 되면 터지는 부품은 원인이 만든 날 정해지므로 날짜라는 별도 축으로 관리합니다. 부품마다 바꾸는 장치와 그 장치가 일했는지 결과물에서 바깥으로 재는 장치를 따로 두고, 백업은 실제 복원과 권한 격리로만 믿습니다.",
+      "날짜가 되면 터지는 부품은 원인이 만든 날 정해지므로 날짜라는 별도 축으로 관리한다. 부품마다 바꾸는 장치와, 그 장치가 일했는지 결과물에서 바깥으로 재는 장치를 따로 두고, 백업은 실제 복원과 권한 격리로만 믿는다.",
     assumedKnowledge: [
-      { id: "tls13-secure-channel", role: "인증서가 연결 상대를 보증하는 원리를 출발점으로 씁니다." },
-      { id: "backup-copy-failure-domain", role: "사본과 원본이 같은 장애 영역에 있으면 함께 잃는다는 원리를 계정 권한으로 넓힙니다." },
-      { id: "restore-dependency-consistency-point", role: "복원한 데이터가 서로 맞는 시점을 고르는 법을 복원 시험의 성공 조건으로 재사용합니다." },
-      { id: "rpo-rto-recovery-loop", role: "RPO와 RTO 목표를 복원 실측으로 검증하는 대상으로 씁니다." },
+      { id: "tls13-secure-channel", role: "인증서가 연결 상대를 보증하는 원리를 출발점으로 쓴다." },
+      { id: "backup-copy-failure-domain", role: "사본과 원본이 같은 장애 영역에 있으면 함께 잃는다는 원리를 계정 권한으로 넓힌다." },
+      { id: "restore-dependency-consistency-point", role: "복원한 데이터가 서로 맞는 시점을 고르는 법을 복원 시험의 성공 조건으로 다시 쓴다." },
+      { id: "rpo-rto-recovery-loop", role: "RPO와 RTO 목표를 복원 실측으로 검증하는 대상으로 쓴다." },
     ],
     introducedHere: [
-      { id: "expiry-lifetime-relative-renewal", role: "47일 인증서와 60일 고정 주기의 13일 공백으로 비율 갱신과 경고선을 계산합니다." },
-      { id: "expiry-served-certificate-probe", role: "파일 47일·서빙 16일로 갈린 인증서를 바깥 측정이 33일째 잡아내는 과정을 보입니다." },
-      { id: "expiry-domain-renewal-failure-path", role: "결제 카드와 갱신 절차 오류로 자동 갱신이 조용히 실패하는 경로를 Marketo 사례로 정의합니다." },
-      { id: "expiry-poisoned-dns-cache-residue", role: "되찾은 도메인의 장애가 이틀 가까운 TTL로 이어지는 꼬리를 측정값으로 보입니다." },
-      { id: "expiry-restore-proven-backup", role: "GitLab 2017의 비어 있던 백업과 18시간 복원으로 복원 시험의 기준을 세웁니다." },
-      { id: "expiry-backup-permission-isolation", role: "같은 계정의 오프사이트 백업과 Governance 우회의 한계로 권한 격리를 정의합니다." },
-      { id: "expiry-integer-key-headroom", role: "32비트 키 고갈과 3시간 타입 변경으로 여유 비율 감시를 정합니다." },
-      { id: "expiry-continuous-utc-transition", role: "2027년 윤초 종료 뒤에도 남는 시계 위험을 구분합니다." },
+      { id: "expiry-lifetime-relative-renewal", role: "47일 인증서와 60일 고정 주기의 13일 공백으로 비율 갱신과 경고선을 계산한다." },
+      { id: "expiry-served-certificate-probe", role: "파일 47일·서빙 16일로 갈린 인증서를 바깥 측정이 33일째에 잡아내는 과정을 보인다." },
+      { id: "expiry-domain-renewal-failure-path", role: "결제 카드와 갱신 절차 오류로 자동 갱신이 조용히 실패하는 경로를 Marketo 사례로 정의한다." },
+      { id: "expiry-poisoned-dns-cache-residue", role: "되찾은 도메인의 장애가 이틀 가까운 TTL로 이어지는 꼬리를 측정값으로 보인다." },
+      { id: "expiry-restore-proven-backup", role: "GitLab 2017의 비어 있던 백업과 18시간 복원으로 복원 시험의 기준을 세운다." },
+      { id: "expiry-backup-permission-isolation", role: "같은 계정의 오프사이트 백업과 Governance 우회의 한계로 권한 격리를 정의한다." },
+      { id: "expiry-integer-key-headroom", role: "32비트 키 고갈과 3시간 타입 변경으로 여유 비율 감시를 정한다." },
+      { id: "expiry-continuous-utc-transition", role: "2027년에 윤초가 끝난 뒤에도 남는 시계 위험을 구분한다." },
     ],
     conceptExplanations: [
       {
         id: "expiry-lifetime-relative-renewal",
         sectionId: "small-case",
-        intuition: "우유를 매주 월요일에 사던 습관은 유통기한이 사흘로 줄면 깨지므로, 남은 기한을 보고 사야 합니다.",
-        workedExample: "90일 인증서를 60일째 갱신하면 30일 여유가 남지만, 47일 인증서는 47일째 만료되어 60일째까지 13일 동안 만료 상태입니다. 2/3 지점인 31일째 갱신하면 16일이 남습니다.",
-        boundary: "인증기관이 ARI로 일정을 앞당기면 비율보다 그 신호를 따릅니다. 30일 경고선은 47일 인증서에서 17일째부터 헛경보가 되므로 경고선도 함께 옮깁니다.",
+        intuition: "우유를 매주 월요일에 사던 습관은 유통기한이 사흘로 줄면 깨지므로, 남은 기한을 보고 사야 한다.",
+        workedExample: "90일 인증서를 60일째에 갱신하면 30일 여유가 남지만, 47일 인증서는 47일째에 만료되어 60일째까지 13일 동안 만료 상태다. 2/3 지점인 31일째에 갱신하면 16일이 남는다.",
+        boundary: "인증기관이 ARI로 일정을 앞당기면 비율보다 그 신호를 따른다. 30일 경고선은 47일 인증서에서 17일째부터 헛경보가 되므로 경고선도 함께 옮긴다.",
       },
       {
         id: "expiry-served-certificate-probe",
         sectionId: "trace",
-        intuition: "택배가 발송됐다는 문자보다 문 앞에 실제로 상자가 있는지 보는 쪽이 확실합니다.",
-        workedExample: "31일째 새 파일은 47일이 남았지만 다시 읽기가 빠져 서빙 인증서는 16일이었고, 33일째 14일 경고선에 닿아 probe만 경고했습니다. 다시 읽은 뒤 45일로 뛰었습니다.",
-        boundary: "probe는 그 엔드포인트가 내보내는 체인만 봅니다. 나를 부르는 클라이언트의 낡은 신뢰 저장소 문제는 따로 점검합니다.",
+        intuition: "택배가 발송됐다는 문자보다 문 앞에 실제로 상자가 있는지 보는 쪽이 확실하다.",
+        workedExample: "31일째의 새 파일은 47일이 남았지만 다시 읽기가 빠져 서빙 인증서는 16일이었고, 33일째에 14일 경고선에 닿아 probe만 경고했다. 다시 읽은 뒤에는 45일로 뛰었다.",
+        boundary: "probe는 그 엔드포인트가 내보내는 체인만 본다. 나를 부르는 클라이언트의 낡은 신뢰 저장소 문제는 따로 점검한다.",
       },
       {
         id: "expiry-domain-renewal-failure-path",
         sectionId: "why-two",
-        intuition: "자동이체를 걸어 둔 통장의 카드가 바뀌면 아무도 모르게 이체가 멈춥니다.",
-        workedExample: "Marketo는 2017년 자동 갱신 절차 오류와 사람 실수가 겹쳐 본 도메인이 만료됐고, 고객이 먼저 알아채 갱신비 38달러와 복원 수수료 35.99달러를 내고 되살렸습니다.",
-        boundary: "ICANN 만료 복구 정책은 일반 최상위 도메인 기준이고, 국가 도메인은 레지스트리 규칙을 따로 봅니다. 유예 기간에도 DNS는 끊겨 있습니다.",
+        intuition: "자동이체를 걸어 둔 통장의 카드가 바뀌면 아무도 모르게 이체가 멈춘다.",
+        workedExample: "Marketo는 2017년에 자동 갱신 절차 오류와 사람 실수가 겹쳐 본 도메인이 만료됐고, 고객이 먼저 알아채 갱신비 38달러와 복원 수수료 35.99달러를 내고 되살렸다.",
+        boundary: "ICANN 만료 복구 정책은 일반 최상위 도메인 기준이고, 국가 도메인은 레지스트리 규칙을 따로 본다. 유예 기간에도 DNS는 끊겨 있다.",
       },
       {
         id: "expiry-poisoned-dns-cache-residue",
         sectionId: "why-two",
-        intuition: "잘못 붙은 안내문을 떼어도 이미 사진을 찍어 간 사람들은 그 사진이 지워질 때까지 옛 안내를 봅니다.",
-        workedExample: "Marketo 장애는 외부 측정상 04:25 PT에 시작됐고, 약 6시간 뒤 리졸버 약 30%, 약 31시간 뒤 약 11%가 여전히 가짜 IP를 답했습니다. 오염된 NS의 TTL은 거의 이틀이었습니다.",
-        boundary: "이 TTL은 만료 처리를 맡은 쪽이 준 값이라 내 TTL을 낮춰서는 막지 못합니다(해석). 비율은 한 회사의 측정망 기준입니다.",
+        intuition: "잘못 붙은 안내문을 떼어도 이미 사진을 찍어 간 사람들은 그 사진이 지워질 때까지 옛 안내를 본다.",
+        workedExample: "Marketo 장애는 외부 측정상 04:25 PT에 시작됐고, 약 6시간 뒤에는 리졸버 약 30%, 약 31시간 뒤에는 약 11%가 여전히 가짜 IP를 답했다. 오염된 NS의 TTL은 거의 이틀이었다.",
+        boundary: "이 TTL은 만료 처리를 맡은 쪽이 준 값이라 내 TTL을 낮춰서는 막지 못한다(해석). 비율은 한 회사의 측정망 기준이다.",
       },
       {
         id: "expiry-restore-proven-backup",
         sectionId: "operations",
-        intuition: "소화기는 압력계를 볼 게 아니라 한 번 뿌려 봐야 나오는지 압니다.",
-        workedExample: "GitLab 2017에서 매일 돌던 pg_dump는 9.2 클라이언트와 9.6 서버가 맞지 않아 S3 버킷이 비어 있었고, 살린 LVM 사본도 운영으로 복사하는 데 약 18시간이 걸렸습니다.",
-        boundary: "CISA 성과 목표의 연 1회 시험은 바닥선입니다. 복원 시간은 데이터 크기와 디스크·네트워크 속도로 바뀌므로 크기가 커질 때마다 다시 잽니다.",
+        intuition: "소화기는 압력계만 볼 게 아니라 한 번 뿌려 봐야 나오는지 안다.",
+        workedExample: "GitLab 2017에서 매일 돌던 pg_dump는 9.2 클라이언트와 9.6 서버가 맞지 않아 S3 버킷이 비어 있었고, 살린 LVM 사본도 운영으로 복사하는 데 약 18시간이 걸렸다.",
+        boundary: "CISA 성과 목표의 연 1회 시험은 바닥선이다. 복원 시간은 데이터 크기와 디스크·네트워크 속도로 바뀌므로 크기가 커질 때마다 다시 잰다.",
       },
       {
         id: "expiry-backup-permission-isolation",
         sectionId: "operations",
-        intuition: "집 열쇠와 금고 열쇠를 한 꾸러미에 묶어 두면 꾸러미 하나를 잃을 때 둘 다 잃습니다.",
-        workedExample: "Code Spaces 2014에서는 콘솔 권한을 쥔 공격자가 스냅샷과 버킷, 오프사이트 백업까지 지워 회사가 문을 닫았습니다. S3 Governance 모드는 콘솔이 우회 헤더를 기본으로 붙입니다.",
-        boundary: "Compliance 모드는 루트도 지우지 못하는 대신 되돌릴 수 없어, 큰 데이터를 잘못 잠그면 보존 기간 내내 비용을 냅니다.",
+        intuition: "집 열쇠와 금고 열쇠를 한 꾸러미에 묶어 두면 꾸러미 하나를 잃을 때 둘 다 잃는다.",
+        workedExample: "Code Spaces 2014에서는 콘솔 권한을 쥔 공격자가 스냅샷과 버킷, 오프사이트 백업까지 지워 회사가 문을 닫았다. S3 Governance 모드는 콘솔이 우회 헤더를 기본으로 붙인다.",
+        boundary: "Compliance 모드는 루트도 지우지 못하는 대신 되돌릴 수 없어, 큰 데이터를 잘못 잠그면 보존 기간 내내 비용을 낸다.",
       },
       {
         id: "expiry-integer-key-headroom",
         sectionId: "limits",
-        intuition: "번호표 기계의 마지막 번호가 다가오면 기계를 바꾸는 데 걸리는 시간만큼 먼저 알아야 합니다.",
-        workedExample: "Basecamp 3는 2018년 32비트 ID가 2,147,483,647에 닿아 읽기 전용이 됐고, 칸 타입 변경에만 약 3시간, 복구까지 약 5시간이 걸렸습니다.",
-        boundary: "실패한 INSERT와 재시도, 복원 뒤 시퀀스 올리기도 값을 씁니다. 값을 받는 다른 서비스의 32비트 필드와 JavaScript 정수 한계도 함께 봅니다.",
+        intuition: "번호표 기계의 마지막 번호가 다가오면 기계를 바꾸는 데 걸리는 시간만큼 먼저 알아야 한다.",
+        workedExample: "Basecamp 3는 2018년에 32비트 ID가 2,147,483,647에 닿아 읽기 전용이 됐고, 칸 타입 변경에만 약 3시간, 복구까지 약 5시간이 걸렸다.",
+        boundary: "실패한 INSERT와 재시도, 복원 뒤의 시퀀스 올리기도 값을 쓴다. 값을 받는 다른 서비스의 32비트 필드와 JavaScript 정수 한계도 함께 본다.",
       },
       {
         id: "expiry-continuous-utc-transition",
         sectionId: "limits",
-        intuition: "정기 점검 일정이 폐지돼도 이미 출고된 기계에는 옛 점검표가 붙어 있습니다.",
-        workedExample: "국제도량형총회는 2027-05-20부터 연속 UTC를 시행하고 UT1과의 차이를 1시간까지 허용합니다. 음의 윤초가 2035년까지 필요할 확률이 30%로 커진 것이 이유였습니다.",
-        boundary: "NTP 보정과 수동 시각 변경으로 벽시계는 여전히 뒤로 갈 수 있으므로, 경과 시간은 계속 단조 시계로 잽니다.",
+        intuition: "정기 점검 일정이 폐지돼도 이미 출고된 기계에는 옛 점검표가 붙어 있다.",
+        workedExample: "국제도량형총회는 2027-05-20부터 연속 UTC를 시행하고 UT1과의 차이를 1시간까지 허용한다. 음의 윤초가 2035년까지 필요할 확률이 30%로 커진 것이 이유였다.",
+        boundary: "NTP 보정과 수동 시각 변경으로 벽시계는 여전히 뒤로 갈 수 있으므로, 경과 시간은 계속 단조 시계로 잰다.",
       },
     ],
     conceptStages: [
-      { label: "01 수명과 갱신 주기", relation: "고정 날짜 대신 수명 비율로 갱신 시점과 경고선을 잡습니다.", concepts: ["expiry-lifetime-relative-renewal"] },
-      { label: "02 갱신했다와 내보낸다", relation: "갱신 결과가 서비스에 닿았는지 바깥에서 재고, 같은 원리를 도메인에 적용합니다.", concepts: ["expiry-served-certificate-probe", "expiry-domain-renewal-failure-path"] },
-      { label: "03 되찾은 뒤의 꼬리", relation: "만료가 남긴 캐시 오염이 장애 시간을 갱신 뒤까지 늘립니다.", concepts: ["expiry-poisoned-dns-cache-residue"] },
-      { label: "04 복원과 오래 숨은 한계", relation: "백업은 복원과 권한 격리로 믿고, 번호 칸과 시계도 같은 목록에 넣습니다.", concepts: ["expiry-restore-proven-backup", "expiry-backup-permission-isolation", "expiry-integer-key-headroom", "expiry-continuous-utc-transition"] },
+      { label: "01 수명과 갱신 주기", relation: "고정 날짜 대신 수명 비율로 갱신 시점과 경고선을 잡는다.", concepts: ["expiry-lifetime-relative-renewal"] },
+      { label: "02 갱신했다와 내보낸다", relation: "갱신 결과가 서비스에 닿았는지 바깥에서 재고, 같은 원리를 도메인에 적용한다.", concepts: ["expiry-served-certificate-probe", "expiry-domain-renewal-failure-path"] },
+      { label: "03 되찾은 뒤의 꼬리", relation: "만료가 남긴 캐시 오염이 장애 시간을 갱신 뒤까지 늘린다.", concepts: ["expiry-poisoned-dns-cache-residue"] },
+      { label: "04 복원과 오래 숨은 한계", relation: "백업은 복원과 권한 격리로 믿고, 번호 칸과 시계도 같은 목록에 넣는다.", concepts: ["expiry-restore-proven-backup", "expiry-backup-permission-isolation", "expiry-integer-key-headroom", "expiry-continuous-utc-transition"] },
     ],
     exercises: [
-      { level: "basic", question: "60일마다 도는 고정 주기 갱신이 90일 인증서에서는 통했는데 47일 인증서에서는 왜 깨지는지 숫자로 설명하세요.", answerChecklist: ["90일 인증서는 60일째 갱신 때 30일이 남음", "47일 인증서는 47일째 만료", "60일째까지 13일 동안 만료 상태"], sectionId: "small-case", requiredConcepts: ["expiry-lifetime-relative-renewal"] },
-      { level: "basic", question: "47일 인증서에서 남은 기간 30일 경고선을 그대로 두면 어떤 문제가 생기나요?", answerChecklist: ["발급 17일 뒤부터 경고", "갱신 시점인 31일째보다 먼저 울림", "늘 울리는 헛경보가 되어 무시됨"], sectionId: "small-case", requiredConcepts: ["expiry-lifetime-relative-renewal"] },
-      { level: "basic", question: "자동 갱신이 있어도 인증서 장애가 나는 네 갈래를 쓰세요.", answerChecklist: ["갱신 자체를 안 함", "파일은 바뀌었지만 프로세스가 다시 읽지 않음", "중간 인증서 묶음이 낡음", "클라이언트 신뢰 저장소가 낡음"], sectionId: "why-two", requiredConcepts: ["expiry-served-certificate-probe"] },
-      { level: "basic", question: "도메인 자동 갱신을 켜 두었는데도 만료되는 경로를 두 가지 이상 쓰세요.", answerChecklist: ["결제 카드 만료", "알림이 퇴사자나 개인 메일로 감", "갱신 절차 오류와 사람 실수가 겹침(Marketo)"], sectionId: "why-two", requiredConcepts: ["expiry-domain-renewal-failure-path"] },
-      { level: "basic", question: "도메인이 만료된 뒤 유예 기간이 남아 있으면 서비스는 계속 도나요? ICANN 정책으로 설명하세요.", answerChecklist: ["삭제 전 갱신 기간의 마지막 8일 이상은 DNS 응답을 일부러 끊음", "삭제 뒤 30일 복구 유예에도 DNS가 꺼져 있음", "유예는 이름을 되찾을 기간이지 서비스가 도는 기간이 아님"], sectionId: "why-two", requiredConcepts: ["expiry-domain-renewal-failure-path"] },
-      { level: "basic", question: "GitLab 2017에서 매일 돌던 백업이 쓸모없었던 이유를 쓰세요.", answerChecklist: ["pg_dump 9.2 클라이언트와 9.6 서버 불일치", "S3 버킷이 비어 있었음", "실패 알림 메일이 DMARC로 수신 거부됨"], sectionId: "operations", requiredConcepts: ["expiry-restore-proven-backup"] },
-      { level: "advanced", question: "47일 인증서를 31일째 갱신했는데 다시 읽기가 빠졌습니다. 경고 14일 기준으로 경보가 울리는 날과 그때 파일과 서빙 인증서의 남은 기간을 계산하세요.", answerChecklist: ["31일째 서빙 인증서 16일 남음", "33일째 서빙 14일로 경고", "같은 날 파일은 45일", "다시 읽으면 서빙도 45일"], sectionId: "trace", requiredConcepts: ["expiry-served-certificate-probe", "expiry-lifetime-relative-renewal"] },
-      { level: "advanced", question: "Marketo가 도메인을 되찾은 뒤에도 장애가 이어진 이유와 그것이 TTL 운영에 주는 교훈을 설명하세요.", answerChecklist: ["만료 처리용 NS가 가짜 IP를 답함", "그 NS의 TTL이 거의 이틀", "약 6시간 뒤 30%, 약 31시간 뒤 11% 잔존", "내 TTL을 낮춰서는 막지 못함"], sectionId: "why-two", requiredConcepts: ["expiry-poisoned-dns-cache-residue", "expiry-domain-renewal-failure-path"] },
-      { level: "advanced", question: "같은 계정의 다른 리전에 Governance 모드로 잠근 백업이 관리자 계정 탈취에 왜 안전하지 않은지, 무엇으로 바꿔야 하는지 설명하세요.", answerChecklist: ["같은 계정이면 권한의 거리가 0", "Governance는 우회 권한과 헤더로 삭제 가능", "다른 계정과 Compliance 모드", "Compliance는 되돌릴 수 없어 Governance로 먼저 시험"], sectionId: "operations", requiredConcepts: ["expiry-backup-permission-isolation", "backup-copy-failure-domain"] },
-      { level: "advanced", question: "2027년 윤초가 끝나도 단조 시계 규칙과 정수 키 감시를 날짜 목록에 남겨야 하는 이유를 각각 쓰세요.", answerChecklist: ["벽시계는 NTP 보정과 수동 변경으로도 뒤로 감", "오래된 장비의 윤초 표가 남음", "키 타입 변경은 몇 시간짜리 재작성", "50~70%에서 경고"], sectionId: "limits", requiredConcepts: ["expiry-continuous-utc-transition", "expiry-integer-key-headroom"] },
+      { level: "basic", question: "60일마다 도는 고정 주기 갱신이 90일 인증서에서는 통했는데 47일 인증서에서는 왜 깨지는지 숫자로 설명해 보자.", answerChecklist: ["90일 인증서는 60일째 갱신 때 30일이 남음", "47일 인증서는 47일째 만료", "60일째까지 13일 동안 만료 상태"], sectionId: "small-case", requiredConcepts: ["expiry-lifetime-relative-renewal"] },
+      { level: "basic", question: "47일 인증서에서 남은 기간 30일 경고선을 그대로 두면 어떤 문제가 생길까?", answerChecklist: ["발급 17일 뒤부터 경고", "갱신 시점인 31일째보다 먼저 울림", "늘 울리는 헛경보가 되어 무시됨"], sectionId: "small-case", requiredConcepts: ["expiry-lifetime-relative-renewal"] },
+      { level: "basic", question: "자동 갱신이 있어도 인증서 장애가 나는 네 갈래를 써 보자.", answerChecklist: ["갱신 자체를 안 함", "파일은 바뀌었지만 프로세스가 다시 읽지 않음", "중간 인증서 묶음이 낡음", "클라이언트 신뢰 저장소가 낡음"], sectionId: "why-two", requiredConcepts: ["expiry-served-certificate-probe"] },
+      { level: "basic", question: "도메인 자동 갱신을 켜 두었는데도 만료되는 경로를 두 가지 이상 써 보자.", answerChecklist: ["결제 카드 만료", "알림이 퇴사자나 개인 메일로 감", "갱신 절차 오류와 사람 실수가 겹침(Marketo)"], sectionId: "why-two", requiredConcepts: ["expiry-domain-renewal-failure-path"] },
+      { level: "basic", question: "도메인이 만료된 뒤 유예 기간이 남아 있으면 서비스는 계속 돌까? ICANN 정책으로 설명해 보자.", answerChecklist: ["삭제 전 갱신 기간의 마지막 8일 이상은 DNS 응답을 일부러 끊음", "삭제 뒤 30일 복구 유예에도 DNS가 꺼져 있음", "유예는 이름을 되찾을 기간이지 서비스가 도는 기간이 아님"], sectionId: "why-two", requiredConcepts: ["expiry-domain-renewal-failure-path"] },
+      { level: "basic", question: "GitLab 2017에서 매일 돌던 백업이 쓸모없었던 이유를 써 보자.", answerChecklist: ["pg_dump 9.2 클라이언트와 9.6 서버 불일치", "S3 버킷이 비어 있었음", "실패 알림 메일이 DMARC로 수신 거부됨"], sectionId: "operations", requiredConcepts: ["expiry-restore-proven-backup"] },
+      { level: "advanced", question: "47일 인증서를 31일째에 갱신했는데 다시 읽기가 빠졌다. 경고 14일 기준으로 경보가 울리는 날과 그때 파일과 서빙 인증서의 남은 기간을 계산해 보자.", answerChecklist: ["31일째 서빙 인증서 16일 남음", "33일째 서빙 14일로 경고", "같은 날 파일은 45일", "다시 읽으면 서빙도 45일"], sectionId: "trace", requiredConcepts: ["expiry-served-certificate-probe", "expiry-lifetime-relative-renewal"] },
+      { level: "advanced", question: "Marketo가 도메인을 되찾은 뒤에도 장애가 이어진 이유와 그것이 TTL 운영에 주는 교훈을 설명해 보자.", answerChecklist: ["만료 처리용 NS가 가짜 IP를 답함", "그 NS의 TTL이 거의 이틀", "약 6시간 뒤 30%, 약 31시간 뒤 11% 잔존", "내 TTL을 낮춰서는 막지 못함"], sectionId: "why-two", requiredConcepts: ["expiry-poisoned-dns-cache-residue", "expiry-domain-renewal-failure-path"] },
+      { level: "advanced", question: "같은 계정의 다른 리전에 Governance 모드로 잠근 백업이 관리자 계정 탈취에 왜 안전하지 않은지, 무엇으로 바꿔야 하는지 설명해 보자.", answerChecklist: ["같은 계정이면 권한의 거리가 0", "Governance는 우회 권한과 헤더로 삭제 가능", "다른 계정과 Compliance 모드", "Compliance는 되돌릴 수 없어 Governance로 먼저 시험"], sectionId: "operations", requiredConcepts: ["expiry-backup-permission-isolation", "backup-copy-failure-domain"] },
+      { level: "advanced", question: "2027년에 윤초가 끝나도 단조 시계 규칙과 정수 키 감시를 날짜 목록에 남겨야 하는 이유를 각각 써 보자.", answerChecklist: ["벽시계는 NTP 보정과 수동 변경으로도 뒤로 감", "오래된 장비의 윤초 표가 남음", "키 타입 변경은 몇 시간짜리 재작성", "50~70%에서 경고"], sectionId: "limits", requiredConcepts: ["expiry-continuous-utc-transition", "expiry-integer-key-headroom"] },
     ],
   },
   "cloud/aiops-incident-automation": {
     entryNote:
-      "하루 20건 오는 에러 알림에 AI 원인 요약을 붙이는 사례 하나로, 알림이 울려 닫힐 때까지 어느 칸을 AI에 맡기고 어느 칸을 코드와 사람에 남기는지 따라갑니다.",
+      "하루 20건 오는 에러 알림에 AI 원인 요약을 붙이는 사례 하나로, 알림이 울려 닫힐 때까지 어느 칸을 AI에 맡기고 어느 칸을 코드와 사람에 남기는지 따라간다.",
     coreIdea:
-      "AI보다 먼저 알림의 주인과 종료 상태를 코드로 두고, 비교는 역할을 나눈 구조로 강제하며, 확신이 없으면 침묵시켜 신뢰를 지킵니다. 조치는 닫힌 도구와 정책과 사람 확인 뒤에 두고, 자동화 범위는 되돌릴 수 있는지와 누구 책임인지로 정합니다.",
+      "AI보다 먼저 알림의 주인과 종료 상태를 코드로 두고, 비교는 역할을 나눈 구조로 강제하며, 확신이 없으면 침묵시켜 신뢰를 지킨다. 조치는 닫힌 도구와 정책과 사람 확인 뒤에 두며, 자동화 범위는 되돌릴 수 있는지와 누구 책임인지로 정한다.",
     assumedKnowledge: [
-      { id: "incident-state-severity-owner", role: "사고마다 상태·심각도·담당자를 정하는 대응 모형을 알림 자동 매핑의 출발점으로 씁니다." },
-      { id: "golden-signals-symptom-cause", role: "경보는 증상에 걸고 원인은 깨어난 뒤 읽는다는 구분을 서비스 지도가 필요한 이유로 재사용합니다." },
-      { id: "blast-radius-least-privilege-boundary", role: "에이전트 권한의 폭발 반경 원칙을 장애 조치의 닫힌 집합으로 구체화합니다." },
-      { id: "agent-approval-sandbox-separation", role: "승인과 격리가 서로를 대신하지 못한다는 구분을 사람 확인과 도구 제한을 둘 다 두는 근거로 씁니다." },
-      { id: "serving-latency-decomposition", role: "TTFT와 토큰 간격으로 지연을 나누는 측정을 LLM 서버 운영 신호의 바탕으로 씁니다." },
+      { id: "incident-state-severity-owner", role: "사고마다 상태·심각도·담당자를 정하는 대응 모형을 알림 자동 매핑의 출발점으로 쓴다." },
+      { id: "golden-signals-symptom-cause", role: "경보는 증상에 걸고 원인은 깨어난 뒤 읽는다는 구분을 서비스 지도가 필요한 이유로 재사용한다." },
+      { id: "blast-radius-least-privilege-boundary", role: "에이전트 권한의 폭발 반경 원칙을 장애 조치의 닫힌 집합으로 구체화한다." },
+      { id: "agent-approval-sandbox-separation", role: "승인과 격리가 서로를 대신하지 못한다는 구분을 사람 확인과 도구 제한을 둘 다 두는 근거로 쓴다." },
+      { id: "serving-latency-decomposition", role: "TTFT와 토큰 간격으로 지연을 나누는 측정을 LLM 서버 운영 신호의 바탕으로 쓴다." },
     ],
     introducedHere: [
-      { id: "aiops-alert-owner-mapping", role: "AI 요약이 갈 곳과 평가 정답을 만드는 소유자 매핑과 세 단계 종료를 정의합니다." },
-      { id: "aiops-role-split-analysis-agent", role: "비교 지시 6번 중 0번 사례로 조사·평가·검증 분리와 도구 호출 50회 상한을 계산합니다." },
-      { id: "aiops-precision-first-suppression", role: "하루 20건 사례로 임계를 걸 때 틀린 요약 4건이 1건으로 주는 대가를 셉니다." },
-      { id: "aiops-backtest-leakage-noise", role: "백테스트의 미래 정보 누설·보존 만료·노이즈 부족이 임계를 왜곡하는 방식을 정리합니다." },
-      { id: "aiops-closed-action-guardrail", role: "닫힌 조치 집합, 위험 표시, 정책 계층, 사람 확인의 순서를 알림 한 건으로 따라갑니다." },
-      { id: "aiops-rule-reinjection", role: "긴 세션에서 금지 규칙이 밀려난 사고와 작성 시점 재주입 대책을 정의합니다." },
-      { id: "aiops-llm-serving-ops-signals", role: "분석 에이전트 뒤 LLM 서버를 적중률·KV 사용률·finish_reason으로 보는 묶음을 정의합니다." },
+      { id: "aiops-alert-owner-mapping", role: "AI 요약이 갈 곳과 평가 정답을 만드는 소유자 매핑과 세 단계 종료를 정의한다." },
+      { id: "aiops-role-split-analysis-agent", role: "비교 지시 6번 중 0번 사례로 조사·평가·검증 분리와 도구 호출 50회 상한을 계산한다." },
+      { id: "aiops-precision-first-suppression", role: "하루 20건 사례로 임계를 걸 때 틀린 요약 4건이 1건으로 주는 대가를 센다." },
+      { id: "aiops-backtest-leakage-noise", role: "백테스트의 미래 정보 누설·보존 만료·노이즈 부족이 임계를 왜곡하는 방식을 정리한다." },
+      { id: "aiops-closed-action-guardrail", role: "닫힌 조치 집합, 위험 표시, 정책 계층, 사람 확인의 순서를 알림 한 건으로 따라간다." },
+      { id: "aiops-rule-reinjection", role: "긴 세션에서 금지 규칙이 밀려난 사고와 작성 시점 재주입 대책을 정의한다." },
+      { id: "aiops-llm-serving-ops-signals", role: "분석 에이전트 뒤 LLM 서버를 적중률·KV 사용률·finish_reason으로 보는 묶음을 정의한다." },
     ],
     conceptExplanations: [
       {
         id: "aiops-alert-owner-mapping",
         sectionId: "why-two",
-        intuition: "받는 사람이 없는 편지는 아무리 잘 써도 우체국에 쌓입니다. AI 요약도 먼저 주인이 정해져야 읽힙니다.",
-        workedExample: "토스는 서비스별 에러 추적 프로젝트로 담당자를 잇고 코드 오너→같은 팀→상위 조직 순으로 호출하며, 인지·해결·대응 확인 완료를 따로 기록합니다(발표).",
-        boundary: "매핑이 낡으면 호출이 엉뚱한 사람에게 가므로 설정을 코드로 두고 머지 때 등록해야 하며, 자동 resolve만으로는 종료로 보지 않습니다.",
+        intuition: "받는 사람이 없는 편지는 아무리 잘 써도 우체국에 쌓인다. AI 요약도 먼저 주인이 정해져야 읽힌다.",
+        workedExample: "토스는 서비스별 에러 추적 프로젝트로 담당자를 잇고 코드 오너→같은 팀→상위 조직 순으로 호출하며, 인지·해결·대응 확인 완료를 따로 기록한다(발표).",
+        boundary: "매핑이 낡으면 호출이 엉뚱한 사람에게 가므로 설정을 코드로 두고 머지 때 등록해야 하며, 자동 resolve만으로는 종료로 보지 않는다.",
       },
       {
         id: "aiops-role-split-analysis-agent",
         sectionId: "why-two",
-        intuition: "한 사람이 모든 단서를 읽으면 가장 눈에 띄는 단서에 끌려가므로, 가설마다 다른 사람에게 맡기고 심판을 따로 둡니다.",
-        workedExample: "가설 3개라면 조사자 3명이 10회씩 30회, 채택된 가설에 20회를 더해 알림 한 건이 쓰는 도구 호출은 최대 50회입니다.",
-        boundary: "같은 모델끼리는 같은 착각을 공유할 수 있으므로 근거 링크 대조 같은 마지막 검사는 코드로 남기고, 예산 값은 조직마다 다시 잽니다.",
+        intuition: "한 사람이 모든 단서를 읽으면 가장 눈에 띄는 단서에 끌려가므로, 가설마다 다른 사람에게 맡기고 심판을 따로 둔다.",
+        workedExample: "가설 3개라면 조사자 3명이 10회씩 30회, 채택된 가설에 20회를 더해 알림 한 건이 쓰는 도구 호출은 최대 50회다.",
+        boundary: "같은 모델끼리는 같은 착각을 공유할 수 있으므로 근거 링크 대조 같은 마지막 검사는 코드로 남기고, 예산 값은 조직마다 다시 잰다.",
       },
       {
         id: "aiops-precision-first-suppression",
         sectionId: "small-case",
-        intuition: "가끔 틀리는 안내판보다 확실할 때만 켜지는 안내판을 사람들은 계속 봅니다.",
-        workedExample: "하루 20건에 80% 적중이면 틀린 요약이 4건이지만, 임계를 걸어 12건에만 말하고 11건이 맞으면 적중률은 약 92%, 사람 몫은 8건입니다(가정).",
-        boundary: "임계를 너무 올리면 AI가 거의 말하지 않게 되고, 임계 자체가 부푼 평가셋에서 정해지면 실제 적중률은 계산보다 낮습니다.",
+        intuition: "가끔 틀리는 안내판보다 확실할 때만 켜지는 안내판을 사람들은 계속 본다.",
+        workedExample: "하루 20건에 80% 적중이면 틀린 요약이 4건이지만, 임계를 걸어 12건에만 말하고 11건이 맞으면 적중률은 약 92%, 사람 몫은 8건이다(가정).",
+        boundary: "임계를 너무 올리면 AI가 거의 말하지 않게 되고, 임계 자체가 부푼 평가셋에서 정해지면 실제 적중률은 계산보다 낮다.",
       },
       {
         id: "aiops-backtest-leakage-noise",
         sectionId: "operations",
-        intuition: "답안지를 본 뒤에 푼 시험 점수는 실제 실력을 말해 주지 않습니다.",
-        workedExample: "incident.io는 사고 뒤 메모·커밋이 섞여 점수가 부풀었고, Datadog은 노이즈를 넣자 통과율이 약 11% 떨어졌지만 그제야 실제 성능을 예측했습니다.",
-        boundary: "당시 사람의 결론이 틀린 경우와 보존 기간이 지나 사라진 자료는 잘라 내는 것만으로 해결되지 않아 사례별 검토가 필요합니다.",
+        intuition: "답안지를 본 뒤에 푼 시험 점수는 실제 실력을 말해 주지 않는다.",
+        workedExample: "incident.io는 사고 뒤 메모·커밋이 섞여 점수가 부풀었고, Datadog은 노이즈를 넣자 통과율이 약 11% 떨어졌지만 그제야 실제 성능을 예측했다.",
+        boundary: "당시 사람의 결론이 틀린 경우와 보존 기간이 지나 사라진 자료는 잘라 내는 것만으로 해결되지 않아 사례별 검토가 필요하다.",
       },
       {
         id: "aiops-closed-action-guardrail",
         sectionId: "trace",
-        intuition: "아무 버튼이나 누를 수 있는 리모컨 대신, 안전장치가 든 버튼 네 개만 있는 리모컨을 줍니다.",
-        workedExample: "Google SRE의 조치는 트래픽 빼기·롤백·재시작·용량 추가로 닫혀 있고, 설정 반영 중 롤백은 정책이 막으며 실행 직전 사람이 확인 문구를 입력합니다.",
-        boundary: "도구 하나의 위험 표시는 맥락을 모르므로 정책 계층이 필요하고, 닫힌 집합 밖의 새 조치는 사람이 직접 합니다.",
+        intuition: "아무 버튼이나 누를 수 있는 리모컨 대신, 안전장치가 든 버튼 네 개만 있는 리모컨을 준다.",
+        workedExample: "Google SRE의 조치는 트래픽 빼기·롤백·재시작·용량 추가로 닫혀 있고, 설정 반영 중 롤백은 정책이 막으며 실행 직전 사람이 확인 문구를 입력한다.",
+        boundary: "도구 하나의 위험 표시는 맥락을 모르므로 정책 계층이 필요하고, 닫힌 집합 밖의 새 조치는 사람이 직접 한다.",
       },
       {
         id: "aiops-rule-reinjection",
         sectionId: "operations",
-        intuition: "회의 시작 때 한 번 말한 금지 사항은 세 시간째에 잊히므로, 그 일을 하려는 순간에 다시 붙여 줍니다.",
-        workedExample: "한 인프라팀은 금지 API를 규칙 문서에 적고도 3개월 뒤 다시 불렀고(경험담), 토스뱅크는 파일 작성 직후 훅이 관련 규칙만 다시 넣게 했습니다.",
-        boundary: "관련성 판정을 AI에 맡기면 요청마다 10초가 더 걸려 정규식으로 돌아갔고, 재주입은 권한 제한을 대신하지 못합니다.",
+        intuition: "회의 시작 때 한 번 말한 금지 사항은 세 시간째에 잊히므로, 그 일을 하려는 순간에 다시 붙여 준다.",
+        workedExample: "한 인프라팀은 금지 API를 규칙 문서에 적고도 3개월 뒤 다시 불렀고(경험담), 토스뱅크는 파일 작성 직후 훅이 관련 규칙만 다시 넣게 했다.",
+        boundary: "관련성 판정을 AI에 맡기면 요청마다 10초가 더 걸려 정규식으로 돌아갔고, 재주입은 권한 제한을 대신하지 못한다.",
       },
       {
         id: "aiops-llm-serving-ops-signals",
         sectionId: "operations",
-        intuition: "자동차 계기판의 속도만 보면 왜 느린지 모르므로 연료, 기어, 엔진 회전수를 함께 봅니다.",
-        workedExample: "prefix cache 적중률 0이 기본 꺼진 설정을 가리켰고, 켜자 20초 가깝던 TTFT가 약 1/10로 줄었습니다. KV 캐시 사용률 1% 미만은 증설 대신 동시성 20을 시험할 근거였습니다(발표).",
-        boundary: "지표 정의가 도구마다 다르고 엔진을 올리면 폐기 지표가 사라지므로, 정의가 같을 때만 비교하고 업그레이드 뒤 대시보드를 확인합니다.",
+        intuition: "자동차 계기판의 속도만 보면 왜 느린지 모르므로 연료, 기어, 엔진 회전수를 함께 본다.",
+        workedExample: "prefix cache 적중률 0이 기본 꺼진 설정을 가리켰고, 켜자 20초 가깝던 TTFT가 약 1/10로 줄었다. KV 캐시 사용률 1% 미만은 증설 대신 동시성 20을 시험할 근거였다(발표).",
+        boundary: "지표 정의가 도구마다 다르고 엔진을 올리면 폐기 지표가 사라지므로, 정의가 같을 때만 비교하고 업그레이드 뒤 대시보드를 확인한다.",
       },
     ],
     conceptStages: [
-      { label: "01 주인과 종료 상태", relation: "AI보다 먼저 알림이 갈 곳과 닫는 기준을 코드로 둡니다.", concepts: ["aiops-alert-owner-mapping"] },
-      { label: "02 비교의 구조와 침묵", relation: "조사를 역할로 나눠 신뢰도를 만들고 그 값으로 말할지 정합니다.", concepts: ["aiops-role-split-analysis-agent", "aiops-precision-first-suppression"] },
-      { label: "03 임계를 재는 평가셋", relation: "임계를 정한 과거 장애 평가가 부풀지 않게 누설과 노이즈를 다룹니다.", concepts: ["aiops-backtest-leakage-noise"] },
-      { label: "04 조치와 규칙과 서버", relation: "조치 권한, 규칙 유지, 분석 뒤의 LLM 서버를 각각 따로 관리합니다.", concepts: ["aiops-closed-action-guardrail", "aiops-rule-reinjection", "aiops-llm-serving-ops-signals"] },
+      { label: "01 주인과 종료 상태", relation: "AI보다 먼저 알림이 갈 곳과 닫는 기준을 코드로 둔다.", concepts: ["aiops-alert-owner-mapping"] },
+      { label: "02 비교의 구조와 침묵", relation: "조사를 역할로 나눠 신뢰도를 만들고 그 값으로 말할지 정한다.", concepts: ["aiops-role-split-analysis-agent", "aiops-precision-first-suppression"] },
+      { label: "03 임계를 재는 평가셋", relation: "임계를 정한 과거 장애 평가가 부풀지 않게 누설과 노이즈를 다룬다.", concepts: ["aiops-backtest-leakage-noise"] },
+      { label: "04 조치와 규칙과 서버", relation: "조치 권한, 규칙 유지, 분석 뒤의 LLM 서버를 각각 따로 관리한다.", concepts: ["aiops-closed-action-guardrail", "aiops-rule-reinjection", "aiops-llm-serving-ops-signals"] },
     ],
     exercises: [
-      { level: "basic", question: "하루 에러 알림 20건마다 AI가 요약을 붙이고 80%가 맞는다면 하루에 틀린 요약은 몇 건이고, 왜 그 숫자가 문제인가요?", answerChecklist: ["20건에 0.8을 곱해 맞는 요약 16건", "틀린 요약 4건", "틀린 요약을 겪은 사람이 맞는 요약까지 건너뜀"], sectionId: "small-case", requiredConcepts: ["aiops-precision-first-suppression"] },
-      { level: "basic", question: "임계를 걸어 12건에만 말하고 그중 11건이 맞았을 때 적중률과 사람 몫은 얼마인가요?", answerChecklist: ["11 나누기 12로 약 92%", "말하지 않은 8건은 사람이 처음부터 봄", "도달 범위를 줄여 정밀도를 얻음"], sectionId: "small-case", requiredConcepts: ["aiops-precision-first-suppression"] },
-      { level: "basic", question: "가설 3개인 알림 한 건에서 역할을 나눈 분석 구조가 쓸 수 있는 도구 호출 상한을 계산하세요.", answerChecklist: ["조사자 3명이 10회씩 30회", "채택 가설에 20회 추가", "최대 50회"], sectionId: "why-two", requiredConcepts: ["aiops-role-split-analysis-agent"] },
-      { level: "basic", question: "AI 분석을 붙이기 전에 알림 소유자 매핑을 먼저 만들어야 하는 이유를 토스 사례로 설명하세요.", answerChecklist: ["플랫폼팀이 직접 찾고 부르는 방식은 확장되지 않음", "서비스별 프로젝트로 담당자와 호출 순서를 코드로 관리", "주인 없는 요약은 플랫폼팀 채널에 쌓임"], sectionId: "why-two", requiredConcepts: ["aiops-alert-owner-mapping"] },
-      { level: "basic", question: "알림 종료를 인지, 해결, 대응 확인 완료의 세 단계로 나누는 이유와 그것이 AI 평가에 주는 영향은 무엇인가요?", answerChecklist: ["자동 resolve 뒤 잔불이 남아 재발", "조용해진 것과 고친 것을 구분", "구분 없는 기록으로 만든 평가셋은 틀린 결론에 점수를 줌"], sectionId: "why-two", requiredConcepts: ["aiops-alert-owner-mapping", "aiops-backtest-leakage-noise"] },
-      { level: "basic", question: "LLM 서버 처리량이 모자라 증설해 달라는 요청을 받았을 때 먼저 볼 지표와 토스증권 발표의 결과를 쓰세요.", answerChecklist: ["KV 캐시 사용률을 먼저 봄", "1% 미만이라 동시성 시험", "자원을 두 배로 늘리지 않고 트래픽 네 배"], sectionId: "operations", requiredConcepts: ["aiops-llm-serving-ops-signals"] },
-      { level: "advanced", question: "분석 에이전트 도입 전후 결론까지 걸린 시간의 중앙값과 최장값이 다르게 움직인 것을 해석하고, 이 비교로 말할 수 없는 것을 쓰세요.", answerChecklist: ["중앙값은 4분 29초와 4분 15초로 거의 같음", "최장은 140분에서 11분", "효과는 오래 끄는 사건을 줄인 데서 옴", "26건과 20건은 다른 사건이고 정확도가 없음"], sectionId: "trace", requiredConcepts: ["aiops-role-split-analysis-agent"] },
-      { level: "advanced", question: "과거 장애 백테스트의 세 함정이 각각 3절의 임계를 어느 방향으로 왜곡하는지 설명하고, 막는 방법을 쓰세요.", answerChecklist: ["사고 뒤 자료가 섞이면 점수가 부풀어 임계가 낮아짐", "보존 기간이 지나면 당시 자료가 없음", "당시 사람의 결론이 틀릴 수 있음", "장애 시각 이전 자료만 남기고 기준을 실험 전에 정함"], sectionId: "operations", requiredConcepts: ["aiops-backtest-leakage-noise", "aiops-precision-first-suppression"] },
-      { level: "advanced", question: "직전 배포를 원인으로 본 에이전트가 롤백을 제안했을 때 실행까지 거쳐야 할 층을 Google SRE 사례로 순서대로 쓰고, 정책 계층이 필요한 이유를 설명하세요.", answerChecklist: ["닫힌 조치 집합 안의 결정적 도구", "도구의 위험 표시", "설정 반영 중이면 롤백을 막는 정책", "사람의 확인 문구와 감사 기록"], sectionId: "source", requiredConcepts: ["aiops-closed-action-guardrail"] },
-      { level: "advanced", question: "규칙 문서에 금지를 적고도 같은 API를 다시 부른 사고를 막으려면 규칙 쪽과 권한 쪽에 각각 무엇을 두어야 하나요?", answerChecklist: ["긴 세션에서 초기 규칙이 범위 밖으로 밀려남", "작성 시점에 관련 규칙만 훅으로 재주입", "관련성 판정은 정규식처럼 결정적으로", "범용 API 대신 방어 로직이 든 좁은 명령만 노출"], sectionId: "operations", requiredConcepts: ["aiops-rule-reinjection", "aiops-closed-action-guardrail"] },
+      { level: "basic", question: "하루 에러 알림 20건마다 AI가 요약을 붙이고 80%가 맞는다면 하루에 틀린 요약은 몇 건이고, 왜 그 숫자가 문제일까?", answerChecklist: ["20건에 0.8을 곱해 맞는 요약 16건", "틀린 요약 4건", "틀린 요약을 겪은 사람이 맞는 요약까지 건너뜀"], sectionId: "small-case", requiredConcepts: ["aiops-precision-first-suppression"] },
+      { level: "basic", question: "임계를 걸어 12건에만 말하고 그중 11건이 맞았을 때 적중률과 사람 몫은 얼마일까?", answerChecklist: ["11 나누기 12로 약 92%", "말하지 않은 8건은 사람이 처음부터 봄", "도달 범위를 줄여 정밀도를 얻음"], sectionId: "small-case", requiredConcepts: ["aiops-precision-first-suppression"] },
+      { level: "basic", question: "가설 3개인 알림 한 건에서 역할을 나눈 분석 구조가 쓸 수 있는 도구 호출 상한을 계산해 보자.", answerChecklist: ["조사자 3명이 10회씩 30회", "채택 가설에 20회 추가", "최대 50회"], sectionId: "why-two", requiredConcepts: ["aiops-role-split-analysis-agent"] },
+      { level: "basic", question: "AI 분석을 붙이기 전에 알림 소유자 매핑을 먼저 만들어야 하는 이유를 토스 사례로 설명해 보자.", answerChecklist: ["플랫폼팀이 직접 찾고 부르는 방식은 확장되지 않음", "서비스별 프로젝트로 담당자와 호출 순서를 코드로 관리", "주인 없는 요약은 플랫폼팀 채널에 쌓임"], sectionId: "why-two", requiredConcepts: ["aiops-alert-owner-mapping"] },
+      { level: "basic", question: "알림 종료를 인지, 해결, 대응 확인 완료의 세 단계로 나누는 이유와 그것이 AI 평가에 주는 영향은 무엇일까?", answerChecklist: ["자동 resolve 뒤 잔불이 남아 재발", "조용해진 것과 고친 것을 구분", "구분 없는 기록으로 만든 평가셋은 틀린 결론에 점수를 줌"], sectionId: "why-two", requiredConcepts: ["aiops-alert-owner-mapping", "aiops-backtest-leakage-noise"] },
+      { level: "basic", question: "LLM 서버 처리량이 모자라 증설해 달라는 요청을 받았을 때 먼저 볼 지표와 토스증권 발표의 결과를 써 보자.", answerChecklist: ["KV 캐시 사용률을 먼저 봄", "1% 미만이라 동시성 시험", "자원을 두 배로 늘리지 않고 트래픽 네 배"], sectionId: "operations", requiredConcepts: ["aiops-llm-serving-ops-signals"] },
+      { level: "advanced", question: "분석 에이전트 도입 전후 결론까지 걸린 시간의 중앙값과 최장값이 다르게 움직인 것을 해석하고, 이 비교로 말할 수 없는 것을 써 보자.", answerChecklist: ["중앙값은 4분 29초와 4분 15초로 거의 같음", "최장은 140분에서 11분", "효과는 오래 끄는 사건을 줄인 데서 옴", "26건과 20건은 다른 사건이고 정확도가 없음"], sectionId: "trace", requiredConcepts: ["aiops-role-split-analysis-agent"] },
+      { level: "advanced", question: "과거 장애 백테스트의 세 함정이 각각 3절의 임계를 어느 방향으로 왜곡하는지 설명하고, 막는 방법을 써 보자.", answerChecklist: ["사고 뒤 자료가 섞이면 점수가 부풀어 임계가 낮아짐", "보존 기간이 지나면 당시 자료가 없음", "당시 사람의 결론이 틀릴 수 있음", "장애 시각 이전 자료만 남기고 기준을 실험 전에 정함"], sectionId: "operations", requiredConcepts: ["aiops-backtest-leakage-noise", "aiops-precision-first-suppression"] },
+      { level: "advanced", question: "직전 배포를 원인으로 본 에이전트가 롤백을 제안했을 때 실행까지 거쳐야 할 층을 Google SRE 사례로 순서대로 쓰고, 정책 계층이 필요한 이유를 설명해 보자.", answerChecklist: ["닫힌 조치 집합 안의 결정적 도구", "도구의 위험 표시", "설정 반영 중이면 롤백을 막는 정책", "사람의 확인 문구와 감사 기록"], sectionId: "source", requiredConcepts: ["aiops-closed-action-guardrail"] },
+      { level: "advanced", question: "규칙 문서에 금지를 적고도 같은 API를 다시 부른 사고를 막으려면 규칙 쪽과 권한 쪽에 각각 무엇을 두어야 할까?", answerChecklist: ["긴 세션에서 초기 규칙이 범위 밖으로 밀려남", "작성 시점에 관련 규칙만 훅으로 재주입", "관련성 판정은 정규식처럼 결정적으로", "범용 API 대신 방어 로직이 든 좁은 명령만 노출"], sectionId: "operations", requiredConcepts: ["aiops-rule-reinjection", "aiops-closed-action-guardrail"] },
     ],
   },
   "cloud/ai-security-operations": {
     entryNote:
-      "하루 보안 알림 1,000건과 그 안의 검색 0건 공격 알림 한 건을 따라가며, AI가 판정하고 패키지를 들이고 사내 도구를 부르는 자리에서 운영자가 무엇을 정하는지 봅니다.",
+      "하루 보안 알림 1,000건과 그 안의 검색 0건 공격 알림 한 건을 따라가며, AI가 판정하고 패키지를 들이고 회사 안 도구를 부르는 자리에서 운영자가 무엇을 정하는지 살펴본다.",
     coreIdea:
-      "AI 보안 운영의 핵심은 확인하지 못한 것을 확인한 것처럼 넘기지 않는 것입니다. 판정에 보류를 정식 결과로 두고, 조회의 0건과 실패를 나눠 적고, 마지막 근거 대조는 코드와 사람이 맡으며, 새 패키지는 기다렸다 들이고 도구 권한은 호출마다 서비스가 다시 인가합니다.",
+      "AI 보안 운영의 핵심은 확인하지 못한 것을 확인한 것처럼 넘기지 않는 데 있다. 판정에 보류를 정식 결과로 두고, 조회의 0건과 실패를 나눠 적고, 마지막 근거 대조는 코드와 사람이 맡으며, 새 패키지는 기다렸다 들이고 도구 권한은 호출마다 서비스가 다시 인가한다.",
     assumedKnowledge: [
-      { id: "direct-vs-indirect-prompt-injection", role: "보안 AI가 읽는 로그와 패키지가 공격자의 지시를 품을 수 있다는 전제로 씁니다." },
-      { id: "egress-allowlist-enforcement", role: "패키지 방화벽이 우회되지 않으려면 바깥 통신을 허용 목록으로 묶어야 한다는 통제를 재사용합니다." },
-      { id: "mcp-authorization-trust-boundary", role: "MCP 도구 제안과 실행 권한을 구분하는 경계를 사내 등록 절차의 출발점으로 씁니다." },
-      { id: "agent-approval-sandbox-separation", role: "에이전트의 승인과 격리를 나누는 원리를 도구 권한 통제로 넓힙니다." },
+      { id: "direct-vs-indirect-prompt-injection", role: "보안 AI가 읽는 로그와 패키지가 공격자의 지시를 품을 수 있다는 것을 전제로 삼는다." },
+      { id: "egress-allowlist-enforcement", role: "패키지 방화벽이 우회되지 않으려면 바깥 통신을 허용 목록으로 묶어야 한다는 통제를 재사용한다." },
+      { id: "mcp-authorization-trust-boundary", role: "MCP 도구 제안과 실행 권한을 구분하는 경계가 내부 등록 절차의 출발점이 된다." },
+      { id: "agent-approval-sandbox-separation", role: "에이전트의 승인과 격리를 나누는 원리를 도구 권한 통제로 넓힌다." },
     ],
     introducedHere: [
-      { id: "aisec-deferred-verdict", role: "하루 1,000건을 두 갈래와 세 갈래로 나눠 보류의 비용과 효과를 계산합니다." },
-      { id: "aisec-lookup-failure-distinction", role: "못 찾은 결과를 네 상태로 나눠 판정 근거가 되는 것을 가립니다." },
-      { id: "aisec-separate-rebuttal-check", role: "같은 맥락의 자기 검토 대신 별도 반박과 코드 대조를 두는 이유를 보입니다." },
-      { id: "aisec-collection-gap-diagnosis", role: "지어낸 판정의 원인을 프롬프트가 아니라 수집 공백에서 찾는 진단을 정의합니다." },
-      { id: "aisec-staged-auto-close", role: "자동 종결을 답글 단계와 오탐 판정부터 켜고 표본 재검을 두는 순서를 정의합니다." },
-      { id: "aisec-release-age-cooldown", role: "3일 쿨다운과 예외 목록으로 새 패키지 버전을 들이는 규칙을 세웁니다." },
-      { id: "aisec-mcp-permission-control", role: "MCP 등록과 사용 승인, 인증과 인가의 분리를 운영 절차로 정의합니다." },
+      { id: "aisec-deferred-verdict", role: "하루 1,000건을 두 갈래와 세 갈래로 나눠 보류의 비용과 효과를 계산한다." },
+      { id: "aisec-lookup-failure-distinction", role: "못 찾은 결과를 네 상태로 나눠 판정 근거가 되는 것을 가린다." },
+      { id: "aisec-separate-rebuttal-check", role: "같은 맥락의 자기 검토 대신 별도 반박과 코드 대조를 두는 이유를 보인다." },
+      { id: "aisec-collection-gap-diagnosis", role: "지어낸 판정의 원인을 프롬프트가 아니라 수집 공백에서 찾는 진단을 정의한다." },
+      { id: "aisec-staged-auto-close", role: "자동 종결을 답글 단계와 오탐 판정부터 켜고 표본 재검을 두는 순서를 정의한다." },
+      { id: "aisec-release-age-cooldown", role: "3일 쿨다운과 예외 목록으로 새 패키지 버전을 들이는 규칙을 세운다." },
+      { id: "aisec-mcp-permission-control", role: "MCP 등록과 사용 승인, 인증과 인가의 분리를 운영 절차로 정의한다." },
     ],
     conceptExplanations: [
       {
         id: "aisec-deferred-verdict",
         sectionId: "small-case",
-        intuition: "모르겠다를 닫음으로 처리하지 않고 따로 쌓아 사람이 보게 하는 자리를 만듭니다.",
-        workedExample: "하루 1,000건을 두 갈래로 나누면 사람 10건·종결 990건이라 검색 0건 공격 알림이 닫히고, 세 갈래면 즉시 10건 + 보류 40건으로 사람이 50건(전수 대비 95% 감소)을 보며 그 알림이 보류에 듭니다(가정).",
-        boundary: "보류 40건에 건당 5분이면 하루 200분이 더 들어 처리 시간이 정해져 있지 않으면 보류가 쌓여 방치됩니다. 보류는 공격이라는 뜻이 아닙니다.",
+        intuition: "모르겠다를 닫음으로 처리하지 않고 따로 쌓아 사람이 보게 하는 자리를 만든다.",
+        workedExample: "하루 1,000건을 두 갈래로 나누면 사람 10건·종결 990건이라 검색 0건 공격 알림이 닫히고, 세 갈래면 즉시 10건 + 보류 40건으로 사람이 50건(전수 대비 95% 감소)을 보며 그 알림이 보류에 든다(가정).",
+        boundary: "보류 40건에 건당 5분이면 하루 200분이 더 들어, 처리 시간이 정해져 있지 않으면 보류가 쌓여 방치된다. 보류는 공격이라는 뜻이 아니다.",
       },
       {
         id: "aisec-lookup-failure-distinction",
         sectionId: "why-two",
-        intuition: "아무것도 없다와 아무것도 못 봤다는 같은 0으로 적히지만 정반대의 판정 근거입니다.",
-        workedExample: "공개 프리프린트에서 다섯 방식 중 네 방식이 주변 검색 0건으로 끝난 조사에서 공격 알림의 88% 이상을 종결했고, 발표 팀은 조회 실패·0건·권한 오류를 각각 다른 결과로 남기게 했습니다.",
-        boundary: "수집이 정상이라는 것 자체를 확인할 수단(수집 상태 화면 등)이 있어야 0건을 근거로 쓸 수 있습니다. 실험은 시나리오 하나의 프리프린트입니다.",
+        intuition: "아무것도 없다와 아무것도 못 봤다는 같은 0으로 적히지만 판정 근거로는 정반대다.",
+        workedExample: "공개 프리프린트에서는 다섯 방식 중 네 방식이 주변 검색 0건으로 끝난 조사에서 공격 알림의 88% 이상을 종결했고, 발표 팀은 조회 실패·0건·권한 오류를 각각 다른 결과로 남기게 했다.",
+        boundary: "수집이 정상이라는 것 자체를 확인할 수단(수집 상태 화면 등)이 있어야 0건을 근거로 쓸 수 있다. 실험은 시나리오 하나의 프리프린트다.",
       },
       {
         id: "aisec-separate-rebuttal-check",
         sectionId: "why-two",
-        intuition: "자기 답을 다시 읽으면 같은 실수를 다시 믿으므로, 다른 눈과 흔들리지 않는 규칙에 마지막을 맡깁니다.",
-        workedExample: "같은 맥락의 자기 검토는 16건을 고치고 79건을 망가뜨렸고 검증 단계를 더한 방식은 토큰을 6배 넘게 쓰고 F1이 0.744에서 0.371로 떨어졌지만, 별도 반박과 근거 대조는 F1 0.958을 냈습니다.",
-        boundary: "반박 호출도 모델이라 틀릴 수 있고 수치는 프리프린트 한 편의 단일 시나리오 결과입니다. 대조 코드는 근거의 존재를 확인할 뿐 판정의 옳음을 보장하지 않습니다.",
+        intuition: "자기 답을 다시 읽으면 같은 실수를 다시 믿게 되므로, 마지막은 다른 눈과 흔들리지 않는 규칙에 맡긴다.",
+        workedExample: "같은 맥락의 자기 검토는 16건을 고치고 79건을 망가뜨렸고 검증 단계를 더한 방식은 토큰을 6배 넘게 쓰고 F1이 0.744에서 0.371로 떨어졌지만, 별도 반박과 근거 대조는 F1 0.958을 냈다.",
+        boundary: "반박 호출도 모델이라 틀릴 수 있고 수치는 프리프린트 한 편의 단일 시나리오 결과다. 대조 코드는 근거의 존재를 확인할 뿐 판정의 옳음을 보장하지 않는다.",
       },
       {
         id: "aisec-collection-gap-diagnosis",
         sectionId: "trace",
-        intuition: "모델이 지어낸 답은 모델이 볼 자료가 비어 있다는 신호인 경우가 많습니다.",
-        workedExample: "알림 IP가 자산 목록에 없자 에이전트가 자동 생성됐다 사라진 서버라 정상이라고 지어냈고, 원인은 ENI 미수집이라 팀은 프롬프트 대신 ENI를 수집 대상에 넣었습니다(발표).",
-        boundary: "수집을 채운 뒤에도 근거가 없으면 확인하지 못했다고 남겨야 합니다. 모든 환각이 수집 공백 때문은 아닙니다.",
+        intuition: "모델이 지어낸 답은 모델이 볼 자료가 비어 있다는 신호인 경우가 많다.",
+        workedExample: "알림 IP가 자산 목록에 없자 에이전트가 자동 생성됐다 사라진 서버라 정상이라고 지어냈고, 원인은 ENI 미수집이라 팀은 프롬프트 대신 ENI를 수집 대상에 넣었다(발표).",
+        boundary: "수집을 채운 뒤에도 근거가 없으면 확인하지 못했다고 남겨야 한다. 모든 환각이 수집 공백 때문은 아니다.",
       },
       {
         id: "aisec-staged-auto-close",
         sectionId: "trace",
-        intuition: "AI에게 닫을 권한을 한꺼번에 주지 않고, 사람과 나란히 판정해 본 종류부터 조금씩 넘깁니다.",
-        workedExample: "자동 확인 950건 × 30일 = 28,500건에 1천 건당 1건(발표)이면 약 28건이 섞이고, 10% 표본에 든 약 2.85건 가운데 AI 판정을 보이면 약 1.5건, 가리면 약 2.4건을 찾는다고 Microsoft 실험의 46%·17%로 어림합니다(해석).",
-        boundary: "일치율은 사람 판정이 정답이라는 가정 위의 숫자이고(어긋난 13건 중 8건은 에이전트가 맞음, 발표), 46%와 17%는 피싱 판정 실험의 비율입니다.",
+        intuition: "AI에게 닫을 권한을 한꺼번에 주지 않고, 사람과 나란히 판정해 본 종류부터 조금씩 넘긴다.",
+        workedExample: "자동 확인 950건 × 30일 = 28,500건에 1천 건당 1건(발표)이면 약 28건이 섞이고, 10% 표본에 든 약 2.85건 가운데 AI 판정을 보이면 약 1.5건, 가리면 약 2.4건을 찾는다고 Microsoft 실험의 46%·17%로 어림한다(해석).",
+        boundary: "일치율은 사람 판정이 정답이라는 가정 위의 숫자이고(어긋난 13건 중 8건은 에이전트가 맞음, 발표), 46%와 17%는 피싱 판정 실험의 비율이다.",
       },
       {
         id: "aisec-release-age-cooldown",
         sectionId: "operations",
-        intuition: "새로 나온 버전은 사람들이 문제를 발견할 시간을 주고 나서 들입니다.",
-        workedExample: "한 팀의 패키지 방화벽은 공개 3일 미만 버전을 버전 목록에서 빼 이전 버전으로 내려가게 했고(발표), 공개 정리에서 공격 창 10건 중 8건이 1주 미만이었으며 Dependabot은 2026-07-14부터 기본 3일을 둡니다.",
-        boundary: "쿨다운은 보안 패치도 막으므로 패키지명·버전·사유의 예외 목록이 필요하고, npm의 minimumReleaseAge에는 예외 기능이 없습니다. 모든 설치가 사내 저장소를 거쳐야 의미가 있습니다.",
+        intuition: "새로 나온 버전은 사람들이 문제를 발견할 시간을 주고 나서 들인다.",
+        workedExample: "한 팀의 패키지 방화벽은 공개 3일 미만 버전을 버전 목록에서 빼 이전 버전으로 내려가게 했고(발표), 공개 정리에서는 공격 창 10건 중 8건이 1주 미만이었으며 Dependabot은 2026-07-14부터 기본 3일을 둔다.",
+        boundary: "쿨다운은 보안 패치도 막으므로 패키지명·버전·사유의 예외 목록이 필요하고, npm의 minimumReleaseAge에는 예외 기능이 없다. 모든 설치가 내부 저장소를 거쳐야 의미가 있다.",
       },
       {
         id: "aisec-mcp-permission-control",
         sectionId: "operations",
-        intuition: "AI 봇이 부르는 도구는 봇의 권한이 아니라 요청한 사람의 권한으로만 움직여야 합니다.",
-        workedExample: "사용자 조회 도구가 관리자 계정으로 돌면 권한 없는 A도 고객 정보를 보게 되므로, 도구 안에서 A의 권한을 다시 확인하고 쓰기 권한이 있는 MCP는 등록을 제한했습니다(발표). MCP 공식 문서는 token passthrough를 금지합니다.",
-        boundary: "도구 설명과 주석은 실제 구현과 다른 경우가 많아 백엔드 코드를 확인해야 하고, 등록 통제는 프롬프트 인젝션을 막지 못하며 피해 범위만 줄입니다.",
+        intuition: "AI 봇이 부르는 도구는 봇의 권한이 아니라 요청한 사람의 권한으로만 움직여야 한다.",
+        workedExample: "사용자 조회 도구가 관리자 계정으로 돌면 권한 없는 A도 고객 정보를 보게 되므로, 도구 안에서 A의 권한을 다시 확인하고 쓰기 권한이 있는 MCP는 등록을 제한했다(발표). MCP 공식 문서는 token passthrough를 금지한다.",
+        boundary: "도구 설명과 주석은 실제 구현과 다른 경우가 많아 백엔드 코드를 확인해야 하고, 등록 통제는 프롬프트 인젝션을 막지 못하며 피해 범위만 줄인다.",
       },
     ],
     conceptStages: [
-      { label: "01 판정의 세 번째 결과", relation: "못 찾은 결과를 상태별로 나누고 근거 부족을 보류로 보냅니다.", concepts: ["aisec-lookup-failure-distinction", "aisec-deferred-verdict"] },
-      { label: "02 근거를 누가 확인하나", relation: "판정 밖의 반박과 코드 대조, 그리고 수집 공백을 채우는 일로 보류를 만듭니다.", concepts: ["aisec-separate-rebuttal-check", "aisec-collection-gap-diagnosis"] },
-      { label: "03 자동 종결을 켜는 순서", relation: "답글 단계와 오탐 판정부터 켜고 자동 종결분을 표본으로 다시 봅니다.", concepts: ["aisec-staged-auto-close"] },
-      { label: "04 AI가 부르는 바깥", relation: "새 패키지는 기다렸다 들이고 도구 권한은 호출마다 서비스가 다시 인가합니다.", concepts: ["aisec-release-age-cooldown", "aisec-mcp-permission-control"] },
+      { label: "01 판정의 세 번째 결과", relation: "못 찾은 결과를 상태별로 나누고 근거 부족을 보류로 보낸다.", concepts: ["aisec-lookup-failure-distinction", "aisec-deferred-verdict"] },
+      { label: "02 근거를 누가 확인하나", relation: "판정 밖의 반박과 코드 대조, 그리고 수집 공백을 채우는 일로 보류를 만든다.", concepts: ["aisec-separate-rebuttal-check", "aisec-collection-gap-diagnosis"] },
+      { label: "03 자동 종결을 켜는 순서", relation: "답글 단계와 오탐 판정부터 켜고 자동 종결분을 표본으로 다시 본다.", concepts: ["aisec-staged-auto-close"] },
+      { label: "04 AI가 부르는 바깥", relation: "새 패키지는 기다렸다 들이고 도구 권한은 호출마다 서비스가 다시 인가한다.", concepts: ["aisec-release-age-cooldown", "aisec-mcp-permission-control"] },
     ],
     exercises: [
-      { level: "basic", question: "하루 알림 1,000건을 두 갈래(10건/990건)와 세 갈래(10건/40건/950건)로 나눌 때 사람이 보는 건수와 전수 대비 감소율을 구하세요.", answerChecklist: ["두 갈래는 사람 10건(1%)", "세 갈래는 10건 + 40건 = 50건", "전수 1,000건 대비 95% 감소"], sectionId: "small-case", requiredConcepts: ["aisec-deferred-verdict"] },
-      { level: "basic", question: "보류 40건을 건당 5분씩 본다면 하루에 얼마가 더 들고, 이 시간이 확보되지 않으면 어떤 일이 생기나요?", answerChecklist: ["40건 × 5분 = 하루 200분", "보류가 쌓여 아무도 보지 않게 됨", "보류는 공격이라는 뜻이 아님"], sectionId: "small-case", requiredConcepts: ["aisec-deferred-verdict"] },
-      { level: "basic", question: "검색이 못 찾은 결과를 네 상태로 나누고, 그중 판정 근거로 쓸 수 있는 것을 고르세요.", answerChecklist: ["수집 정상인 0건, 수집 끊긴 0건, 조회 실패, 권한 오류", "근거가 되는 것은 수집 정상인 0건뿐", "나머지 셋은 보류"], sectionId: "why-two", requiredConcepts: ["aisec-lookup-failure-distinction"] },
-      { level: "basic", question: "판정 결과를 같은 모델에게 같은 맥락에서 다시 검토시키는 방식이 효과가 없었던 근거를 숫자로 쓰세요.", answerChecklist: ["자기 검토가 16건을 고치고 79건을 망가뜨림", "검증 단계를 더하자 F1 0.744에서 0.371", "발표 팀도 응답만 느려지고 환각은 별로 줄지 않음"], sectionId: "why-two", requiredConcepts: ["aisec-separate-rebuttal-check"] },
-      { level: "basic", question: "공개된 지 3일 미만인 패키지 버전을 차단하지 않고 버전 목록에서 빼는 방식은 무엇이 다른가요?", answerChecklist: ["클라이언트가 남은 목록에서 고름", "설치가 실패하지 않고 이전 버전으로 내려감", "대시보드에 다운그레이드를 별도 상태로 둠"], sectionId: "operations", requiredConcepts: ["aisec-release-age-cooldown"] },
-      { level: "basic", question: "MCP Gateway와 도구를 실행하는 서비스는 각각 무엇을 확인해야 하나요?", answerChecklist: ["Gateway는 누구인지 인증", "서비스는 그 사용자가 그 일을 해도 되는지 호출마다 인가", "관리자 계정으로 실행되면 요청자에게 없는 권한이 쓰임"], sectionId: "operations", requiredConcepts: ["aisec-mcp-permission-control", "mcp-authorization-trust-boundary"] },
-      { level: "advanced", question: "로드밸런서 로그 수집이 끊긴 날 들어온 공격 알림이 근거 수집부터 담당자까지 가는 동안 어디서 보류로 바뀌는지 순서대로 쓰세요.", answerChecklist: ["코드가 서비스 로그 0건과 수집 끊김 상태를 함께 기록", "판정 모델은 오탐 의견", "다른 맥락의 반박이 0건의 이유를 물음", "대조 코드가 끊긴 0건을 근거에서 빼고 보류", "담당자가 수집 복구 뒤 재조회"], sectionId: "trace", requiredConcepts: ["aisec-lookup-failure-distinction", "aisec-separate-rebuttal-check", "aisec-deferred-verdict"] },
-      { level: "advanced", question: "자동 확인 950건에 1천 건당 1건이 섞일 때 한 달 섞인 건수와 10% 표본에서 찾는 건수를, AI 판정을 보일 때와 가릴 때로 나눠 계산하세요.", answerChecklist: ["950건 × 30일 = 28,500건, 약 28건", "10% 표본에 약 2.85건", "보이면 46% 놓쳐 약 1.5건", "가리면 17% 놓쳐 약 2.4건", "비율은 피싱 실험에서 빌린 해석"], sectionId: "trace", requiredConcepts: ["aisec-staged-auto-close"] },
-      { level: "advanced", question: "에이전트가 자산 목록에 없는 IP를 두고 자동 생성됐다 사라진 서버라 정상이라고 지어냈습니다. 프롬프트에 모르면 모른다고 하라고 적는 것보다 나은 대응과 그 이유를 설명하세요.", answerChecklist: ["원인은 ENI 정보 미수집", "ENI를 수집 대상에 넣고 IP로 자산을 찾게 연결", "모른다 지시는 모른다만 늘리고 조사를 낫게 하지 못함", "그래도 근거가 없으면 확인하지 못했다고 남김"], sectionId: "trace", requiredConcepts: ["aisec-collection-gap-diagnosis"] },
-      { level: "advanced", question: "temperature를 0에 가깝게 낮춘 판정 모델에 같은 알림을 다시 넣어 같은 답이 나왔다면 재현이 확인된 것인가요? 근거와 운영상 대안을 쓰세요.", answerChecklist: ["temperature 0에서도 1,000번 중 80가지 완성문", "서버 부하에 따른 배치 크기 변화와 배치 불변성 부재", "가드레일도 세션마다 차단과 통과가 번갈아 나옴", "근거 대조는 코드가, 평가는 반복 표본으로"], sectionId: "source", requiredConcepts: ["aisec-separate-rebuttal-check"] },
+      { level: "basic", question: "하루 알림 1,000건을 두 갈래(10건/990건)와 세 갈래(10건/40건/950건)로 나눌 때 사람이 보는 건수와 전수 대비 감소율은 각각 얼마일까?", answerChecklist: ["두 갈래는 사람 10건(1%)", "세 갈래는 10건 + 40건 = 50건", "전수 1,000건 대비 95% 감소"], sectionId: "small-case", requiredConcepts: ["aisec-deferred-verdict"] },
+      { level: "basic", question: "보류 40건을 건당 5분씩 본다면 하루에 얼마가 더 들고, 이 시간이 확보되지 않으면 어떤 일이 생길까?", answerChecklist: ["40건 × 5분 = 하루 200분", "보류가 쌓여 아무도 보지 않게 됨", "보류는 공격이라는 뜻이 아님"], sectionId: "small-case", requiredConcepts: ["aisec-deferred-verdict"] },
+      { level: "basic", question: "검색이 못 찾은 결과를 네 상태로 나누면 무엇이고, 그중 판정 근거로 쓸 수 있는 것은 어느 것일까?", answerChecklist: ["수집 정상인 0건, 수집 끊긴 0건, 조회 실패, 권한 오류", "근거가 되는 것은 수집 정상인 0건뿐", "나머지 셋은 보류"], sectionId: "why-two", requiredConcepts: ["aisec-lookup-failure-distinction"] },
+      { level: "basic", question: "판정 결과를 같은 모델에게 같은 맥락에서 다시 검토시키는 방식이 효과가 없었다는 근거를 숫자로 대면?", answerChecklist: ["자기 검토가 16건을 고치고 79건을 망가뜨림", "검증 단계를 더하자 F1 0.744에서 0.371", "발표 팀도 응답만 느려지고 환각은 별로 줄지 않음"], sectionId: "why-two", requiredConcepts: ["aisec-separate-rebuttal-check"] },
+      { level: "basic", question: "공개된 지 3일 미만인 패키지 버전을 차단하지 않고 버전 목록에서 빼는 방식은 무엇이 다를까?", answerChecklist: ["클라이언트가 남은 목록에서 고름", "설치가 실패하지 않고 이전 버전으로 내려감", "대시보드에 다운그레이드를 별도 상태로 둠"], sectionId: "operations", requiredConcepts: ["aisec-release-age-cooldown"] },
+      { level: "basic", question: "MCP Gateway와 도구를 실행하는 서비스는 각각 무엇을 확인해야 할까?", answerChecklist: ["Gateway는 누구인지 인증", "서비스는 그 사용자가 그 일을 해도 되는지 호출마다 인가", "관리자 계정으로 실행되면 요청자에게 없는 권한이 쓰임"], sectionId: "operations", requiredConcepts: ["aisec-mcp-permission-control", "mcp-authorization-trust-boundary"] },
+      { level: "advanced", question: "로드밸런서 로그 수집이 끊긴 날 들어온 공격 알림은 근거 수집부터 담당자까지 가는 동안 어디서 보류로 바뀔까? 순서대로 짚으면?", answerChecklist: ["코드가 서비스 로그 0건과 수집 끊김 상태를 함께 기록", "판정 모델은 오탐 의견", "다른 맥락의 반박이 0건의 이유를 물음", "대조 코드가 끊긴 0건을 근거에서 빼고 보류", "담당자가 수집 복구 뒤 재조회"], sectionId: "trace", requiredConcepts: ["aisec-lookup-failure-distinction", "aisec-separate-rebuttal-check", "aisec-deferred-verdict"] },
+      { level: "advanced", question: "자동 확인 950건에 1천 건당 1건이 섞일 때 한 달에 섞이는 건수와 10% 표본에서 찾는 건수는 얼마일까? AI 판정을 보일 때와 가릴 때로 나눠 계산하면?", answerChecklist: ["950건 × 30일 = 28,500건, 약 28건", "10% 표본에 약 2.85건", "보이면 46% 놓쳐 약 1.5건", "가리면 17% 놓쳐 약 2.4건", "비율은 피싱 실험에서 빌린 해석"], sectionId: "trace", requiredConcepts: ["aisec-staged-auto-close"] },
+      { level: "advanced", question: "에이전트가 자산 목록에 없는 IP를 두고 자동 생성됐다 사라진 서버라 정상이라고 지어냈다. 프롬프트에 모르면 모른다고 하라고 적는 것보다 나은 대응은 무엇이고, 왜 그럴까?", answerChecklist: ["원인은 ENI 정보 미수집", "ENI를 수집 대상에 넣고 IP로 자산을 찾게 연결", "모른다 지시는 모른다만 늘리고 조사를 낫게 하지 못함", "그래도 근거가 없으면 확인하지 못했다고 남김"], sectionId: "trace", requiredConcepts: ["aisec-collection-gap-diagnosis"] },
+      { level: "advanced", question: "temperature를 0에 가깝게 낮춘 판정 모델에 같은 알림을 다시 넣어 같은 답이 나왔다면 재현이 확인된 것일까? 근거와 운영상 대안은?", answerChecklist: ["temperature 0에서도 1,000번 중 80가지 완성문", "서버 부하에 따른 배치 크기 변화와 배치 불변성 부재", "가드레일도 세션마다 차단과 통과가 번갈아 나옴", "근거 대조는 코드가, 평가는 반복 표본으로"], sectionId: "source", requiredConcepts: ["aisec-separate-rebuttal-check"] },
     ],
   },
   "business/tips-program-flow": {

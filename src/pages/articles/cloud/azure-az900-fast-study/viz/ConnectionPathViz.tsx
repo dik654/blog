@@ -15,7 +15,7 @@ const SCENES = [
     lane: "public" as Lane,
     path: "인터넷 주소로 접속",
     to: "서비스의 공개 주소",
-    note: "Public Endpoint는 인터넷 주소에서 서비스에 닿게 합니다. 길은 누구나 쓰는 공용 인터넷입니다.",
+    note: "Public Endpoint는 인터넷 주소에서 서비스에 닿게 한다. 지나는 길은 누구나 쓰는 공용 인터넷이다.",
   },
   {
     label: "Private Endpoint",
@@ -24,7 +24,7 @@ const SCENES = [
     lane: "private" as Lane,
     path: "VNet 안 사설 주소",
     to: "서비스 (사설 주소로 연결)",
-    note: "VNet은 Azure 안에 만든 사설 네트워크입니다. Private Endpoint는 이 VNet 안에 서비스용 사설 주소를 만들어, VNet 안의 자원이 그 주소로 서비스에 닿게 합니다.",
+    note: "VNet은 Azure 안에 만든 사설 네트워크다. Private Endpoint는 이 VNet 안에 서비스용 사설 주소를 만들어, VNet 안의 자원이 그 주소로 서비스에 닿게 한다.",
   },
   {
     label: "VPN Gateway",
@@ -33,7 +33,7 @@ const SCENES = [
     lane: "public" as Lane,
     path: "암호화된 터널",
     to: "VNet의 VPN Gateway",
-    note: "VPN Gateway는 다른 망과 VNet 사이에 암호화된 터널을 만듭니다. 터널은 공용 인터넷 위를 지나지만 내용은 암호화됩니다.",
+    note: "VPN Gateway는 다른 망과 VNet 사이에 암호화된 터널을 만든다. 터널이 공용 인터넷 위를 지나도 내용은 암호화되어 있다.",
   },
   {
     label: "ExpressRoute",
@@ -42,7 +42,7 @@ const SCENES = [
     lane: "private" as Lane,
     path: "통신사 사설 연결",
     to: "Azure의 VNet",
-    note: "ExpressRoute는 통신사를 통한 사설 연결이라 공용 인터넷을 거치지 않습니다. VPN Gateway와 둘 다 다른 망을 Azure에 잇지만 지나는 길이 다릅니다.",
+    note: "ExpressRoute는 통신사를 통한 사설 연결이라 공용 인터넷을 거치지 않는다. 다른 망을 Azure에 잇는다는 점은 VPN Gateway와 같아도 지나는 길이 다르다.",
   },
 ] as const;
 
@@ -82,8 +82,8 @@ export default function ConnectionPathViz() {
   return (
     <SceneShell
       eyebrow="연결 경로"
-      title="네 연결은 지나는 길이 다릅니다"
-      description="가운데 두 줄 중 파란 줄이 요청이 지나는 길입니다. 위는 누구나 쓰는 공용 인터넷, 아래는 공용 인터넷을 거치지 않는 사설 구간입니다. 출발점은 설명을 위한 가정입니다."
+      title="네 연결, 서로 다른 길"
+      description="가운데 두 줄 중 파란 줄이 요청이 지나는 길이다. 위는 누구나 쓰는 공용 인터넷, 아래는 공용 인터넷을 거치지 않는 사설 구간이며, 출발점은 설명을 위한 가정이다."
       ariaLabel="Public Endpoint, Private Endpoint, VPN Gateway, ExpressRoute의 출발점, 경로, 도착점"
       scenes={SCENES}
       render={(active) => {

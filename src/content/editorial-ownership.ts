@@ -30507,9 +30507,9 @@ export const EDITORIAL_BOUNDARIES = {
       { label: "피해 반경과 최소 권한", href: "/cs/ai/agent-control-boundaries#blast-radius" },
     ],
     evidence: [
-      { kind: "primary-source", rule: "캐시·마스킹·OIDC·lockfile 동작은 GitHub 공식 문서와 보안 권고 원문으로만 쓰고 열람 시점을 밝힙니다." },
-      { kind: "secondary-source", rule: "Pinterest 36%처럼 2차 정리가 비교 기준을 바꾼 수치는 원문의 비교 대상으로 고쳐 씁니다." },
-      { kind: "project-claim", rule: "이슈 댓글과 HN의 복원 시간·경험은 한 사람의 진술로 표시하고, 발표 영상 자막의 숫자는 발표로 표시합니다." },
+      { kind: "primary-source", rule: "캐시·마스킹·OIDC·lockfile 동작은 GitHub 공식 문서와 보안 권고 원문으로만 쓰고 열람 시점을 밝힌다." },
+      { kind: "secondary-source", rule: "Pinterest 36%처럼 2차 정리가 비교 기준을 바꾼 수치는 원문의 비교 대상으로 고쳐 쓴다." },
+      { kind: "project-claim", rule: "이슈 댓글과 HN의 복원 시간·경험은 한 사람의 진술로 표시하고, 발표 영상 자막의 숫자는 발표로 표시한다." },
     ],
   },
   "deploy-change-management": {
@@ -30528,9 +30528,9 @@ export const EDITORIAL_BOUNDARIES = {
       { label: "상관 변경의 파급 범위", href: "/cs/saas/anycast-delivery-continuity#correlated-change" },
     ],
     evidence: [
-      { kind: "primary-source", rule: "사고 경과와 숫자는 회사의 공식 사후 분석, SEC 명령, 정부 조사 보도의 원문으로만 쓰고 흔히 도는 Gartner 80%는 쓰지 않습니다." },
-      { kind: "secondary-source", rule: "Google 70%는 내부 경험치, Uptime·DORA는 설문으로 성격을 밝히고 보편 법칙으로 쓰지 않습니다." },
-      { kind: "project-claim", rule: "발표 영상 자막과 커뮤니티 댓글에서 옮긴 내용은 발표·경험담으로 표시하고 단계별 대기 시간처럼 원문에 없는 값을 채우지 않습니다." },
+      { kind: "primary-source", rule: "사고 경과와 숫자는 회사의 공식 사후 분석, SEC 명령, 정부 조사 보도의 원문으로만 쓰고 흔히 도는 Gartner 80%는 쓰지 않는다." },
+      { kind: "secondary-source", rule: "Google 70%는 내부 경험치, Uptime·DORA는 설문으로 성격을 밝히고 보편 법칙으로 쓰지 않는다." },
+      { kind: "project-claim", rule: "발표 영상 자막과 커뮤니티 댓글에서 옮긴 내용은 발표·경험담으로 표시하고 단계별 대기 시간처럼 원문에 없는 값을 채우지 않는다." },
     ],
   },
   "iac-cloud-cost": {
@@ -30547,10 +30547,10 @@ export const EDITORIAL_BOUNDARIES = {
       { label: "피해 반경과 최소 권한", href: "/cs/ai/agent-control-boundaries#blast-radius" },
     ],
     evidence: [
-      { kind: "primary-source", rule: "도구 기본값과 알림 지연은 HashiCorp·OpenTofu·AWS 공식 문서 원문으로만 쓰고, 단가는 공개 가격표·요금표의 열람일과 리전을 함께 적습니다." },
-      { kind: "primary-source", rule: "N2SF·CSAP 시점은 국정원 지침 부칙과 과기정통부 보도자료 원문 기준으로 쓰고, 기사 해석의 월 단위 시점은 해석으로 표시합니다." },
-      { kind: "project-claim", rule: "개인 블로그의 장부 사고와 커뮤니티 비용 언급은 경험담으로 표시하고 일반 기준처럼 쓰지 않습니다." },
-      { kind: "model-boundary", rule: "10TB·NAT 세 개·환율 1,400원은 계산용 가정이며, 공공 리전 단가를 민간 견적으로 옮기지 않습니다." },
+      { kind: "primary-source", rule: "도구 기본값과 알림 지연은 HashiCorp·OpenTofu·AWS 공식 문서 원문으로만 쓰고, 단가는 공개 가격표·요금표의 열람일과 리전을 함께 적는다." },
+      { kind: "primary-source", rule: "N2SF·CSAP 시점은 국정원 지침 부칙과 과기정통부 보도자료 원문 기준으로 쓰고, 기사 해석의 월 단위 시점은 해석으로 표시한다." },
+      { kind: "project-claim", rule: "개인 블로그의 장부 사고와 커뮤니티 비용 언급은 경험담으로 표시하고 일반 기준처럼 쓰지 않는다." },
+      { kind: "model-boundary", rule: "10TB·NAT 세 개·환율 1,400원은 계산용 가정이며, 공공 리전 단가를 민간 견적으로 옮기지 않는다." },
     ],
   },
   "observability-oncall": {
@@ -30569,10 +30569,10 @@ export const EDITORIAL_BOUNDARIES = {
       { label: "비난 없는 회고 기준", href: "/cs/cloud/kubernetes-sre-slo-burn-rate-upgrades#postmortem" },
     ],
     evidence: [
-      { kind: "primary-source", rule: "라벨·Watchdog·온콜 상한은 Prometheus·Google SRE·PagerDuty 원문으로, 법 조문과 판결은 조문 번호·사건번호와 확인 경로(판례리뷰·보도)로만 씁니다." },
-      { kind: "secondary-source", rule: "IT 대기시간 하급심 두 건은 판결문이 아니라 보도와 평석으로 확인했으므로 1심 판단임을 함께 적고 일반 기준처럼 쓰지 않습니다." },
-      { kind: "project-claim", rule: "벤더 보고서 수치, 커뮤니티 경험담, 발표 자막은 출처 성격을 본문에 표시하고 보편 법칙으로 쓰지 않습니다." },
-      { kind: "model-boundary", rule: "파드 수·사용자 수·메모리 한도·그날 밤 시각은 계산용 가정으로 표시합니다." },
+      { kind: "primary-source", rule: "라벨·Watchdog·온콜 상한은 Prometheus·Google SRE·PagerDuty 원문으로, 법 조문과 판결은 조문 번호·사건번호와 확인 경로(판례리뷰·보도)로만 쓴다." },
+      { kind: "secondary-source", rule: "IT 대기시간 하급심 두 건은 판결문이 아니라 보도와 평석으로 확인했으므로 1심 판단임을 함께 적고 일반 기준처럼 쓰지 않는다." },
+      { kind: "project-claim", rule: "벤더 보고서 수치, 커뮤니티 경험담, 발표 자막은 출처 성격을 본문에 표시하고 보편 법칙으로 쓰지 않는다." },
+      { kind: "model-boundary", rule: "파드 수·사용자 수·메모리 한도·그날 밤 시각은 계산용 가정으로 표시한다." },
     ],
   },
   "expiry-certs-secrets-backup": {
@@ -30590,9 +30590,9 @@ export const EDITORIAL_BOUNDARIES = {
       { label: "RPO·RTO 복구 고리", href: "/cs/cloud/cloud-reliability-observability-iac#names" },
     ],
     evidence: [
-      { kind: "standard", rule: "인증서 수명·검증 재사용 기간과 연속 UTC 시행일은 CA/B Forum 투표 결과와 BIPM 결의 원문의 날짜로만 씁니다." },
-      { kind: "primary-source", rule: "장애 경과와 수치는 회사 사후 분석과 측정 업체 원문 기준이며, 발생 시각과 인지 시각을 구분해 적습니다." },
-      { kind: "project-claim", rule: "커뮤니티 운영자의 경험담은 한 사람의 진술로 표시하고 일반 기준처럼 쓰지 않습니다." },
+      { kind: "standard", rule: "인증서 수명·검증 재사용 기간과 연속 UTC 시행일은 CA/B Forum 투표 결과와 BIPM 결의 원문의 날짜로만 쓴다." },
+      { kind: "primary-source", rule: "장애 경과와 수치는 회사 사후 분석과 측정 업체 원문 기준이며, 발생 시각과 인지 시각을 구분해 적는다." },
+      { kind: "project-claim", rule: "커뮤니티 운영자의 경험담은 한 사람의 진술로 표시하고 일반 기준처럼 쓰지 않는다." },
     ],
   },
   "aiops-incident-automation": {

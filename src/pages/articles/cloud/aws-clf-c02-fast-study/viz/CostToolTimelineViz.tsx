@@ -4,6 +4,7 @@ import SceneShell from "./SceneShell";
  * 본문 대응: #need 첫 문단과 #mechanism — Pricing Calculator·Cost Explorer·Budgets는 입력 시점이 다르다.
  * 시간 띠: 배포 전 | 배포 | 지난 달 기록 3칸(4절 선택 문제의 "지난 3개월") | 이번 달.
  * 비용 금액은 그리지 않고, 4절 선택 문제의 "월 100달러" 한도만 Budgets 예로 쓴다.
+ * 마지막 장면은 #need 둘째 문단(CloudWatch와 CloudTrail)이라 시간 띠를 켜지 않는다.
  */
 type Zone = "pre" | "past" | "now";
 
@@ -13,35 +14,42 @@ const SCENES = [
     short: "시점",
     summary: "배포 전 · 지난 기록 · 이번 달 한도",
     zones: ["pre", "past", "now"] as Zone[],
-    note: "같은 비용 도구라도 시간 띠 위에서 서는 자리가 다릅니다. 배포 전에는 쓸 사용 기록이 아직 없고, 배포 뒤에야 달마다 기록이 쌓입니다.",
+    note: "같은 비용 도구라도 시간 띠에서 서는 자리는 제각각이다. 배포 전에는 읽을 사용 기록이 아직 없고, 배포한 뒤에야 달마다 기록이 쌓인다.",
   },
   {
     label: "Pricing Calculator",
     short: "Pricing",
     summary: "예상 구성·사용량 → 예상 비용",
     zones: ["pre"] as Zone[],
-    note: "배포 전에 쓸 구성과 사용량을 직접 넣어 비용을 추정합니다. 사용 기록이 없는 계획 단계라 입력은 사람이 정한 예상값입니다.",
+    note: "배포하기 전에 쓸 구성과 사용량을 직접 넣어 비용을 추정한다. 사용 기록이 없는 계획 단계라서 입력은 사람이 정한 예상값이다.",
   },
   {
     label: "Cost Explorer",
     short: "Explorer",
     summary: "쌓인 기록 → 서비스별 추세",
     zones: ["past", "now"] as Zone[],
-    note: "이미 생긴 비용과 사용 기록을 뒤돌아보며 분석합니다. 4절 선택 문제의 예처럼 지난 3개월 서비스별 추세를 묻는 문제가 여기에 해당합니다.",
+    note: "이미 생긴 비용과 사용 기록을 돌아보며 분석한다. 4절 선택 문제처럼 지난 3개월의 서비스별 추세를 묻는다면 이 도구의 자리다.",
   },
   {
     label: "Budgets",
     short: "Budgets",
     summary: "정한 한도 vs 실제·예상 비용",
     zones: ["now"] as Zone[],
-    note: "미리 정한 한도(4절 선택 문제의 예: 월 100달러)와 실제·예상 비용을 비교해, 한도에 가까워지면 알립니다. 분석이나 추정이 아니라 알림이 출력입니다.",
+    note: "미리 정한 한도(4절 선택 문제의 예: 월 100달러)를 실제·예상 비용과 견주다가 가까워지면 알려 준다. 분석이나 추정이 아니라 알림이 출력인 셈이다.",
   },
   {
     label: "7절 문제: 배포 전 월 비용 예상",
     short: "7절 문제",
     summary: "기록 없음 → Pricing Calculator",
     zones: ["pre"] as Zone[],
-    note: "‘배포 전’이므로 서 있는 자리는 띠의 왼쪽이고, 기록을 읽는 도구는 탈락합니다. 고른 뒤에는 남은 보기가 왜 틀렸는지도 한 줄씩 적습니다.",
+    note: "‘배포 전’이라고 했으니 띠의 왼쪽에 서 있고, 기록을 읽는 도구는 탈락한다. 정답을 고른 뒤에는 남은 보기가 왜 틀렸는지도 한 줄씩 적는다.",
+  },
+  {
+    label: "CloudWatch와 CloudTrail",
+    short: "관측·감사",
+    summary: "상태 관측 · 작업 기록",
+    zones: [] as Zone[],
+    note: "비용이 아니라 운영을 묻는 쌍이다. 워크로드가 어떤 상태인지는 CloudWatch의 지표·로그·경보를 보고, 누가 어떤 API 작업을 했는지는 CloudTrail 기록을 본다.",
   },
 ] as const;
 
@@ -111,9 +119,9 @@ export default function CostToolTimelineViz() {
   return (
     <SceneShell
       eyebrow="비용 도구 세 가지"
-      title="비용 도구는 시간 띠 위에서 서는 자리가 다릅니다"
-      description="왼쪽이 과거, 오른쪽이 지금입니다. 비용 금액은 그리지 않았고, 칸은 기록이 있는지 없는지만 나타냅니다."
-      ariaLabel="Pricing Calculator, Cost Explorer, Budgets가 배포 전과 운영 중 어느 시점의 자료를 쓰는지 보여 주는 시간 띠"
+      title="비용 도구가 서는 시점과, 관측·감사의 두 질문"
+      description="시간 띠는 왼쪽이 과거, 오른쪽이 지금이다. 비용 금액은 그리지 않았고 칸은 기록이 있는지 없는지만 나타낸다."
+      ariaLabel="Pricing Calculator, Cost Explorer, Budgets가 어느 시점의 자료를 쓰는지 보여 주는 시간 띠와, CloudWatch·CloudTrail이 답하는 질문"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
@@ -133,6 +141,12 @@ export default function CostToolTimelineViz() {
             {active === 1 ? <Flow input="배포 전 예상 구성·사용량" output="예상 월 비용" /> : null}
             {active === 2 ? <Flow input="이미 생긴 비용·사용 기록" output="서비스별 비용 추세" /> : null}
             {active === 3 ? <Flow input="정한 한도 + 실제·예상 비용" output="한도에 가까워지면 알림" /> : null}
+            {active === 5 ? (
+              <div className="space-y-2">
+                <Flow input="워크로드의 지표·로그" output="CloudWatch: 상태 관측과 경보" />
+                <Flow input="계정의 API 작업" output="CloudTrail: 누가 무엇을 했는지" />
+              </div>
+            ) : null}
             {active === 4 ? (
               <ul className="space-y-1.5 text-xs leading-5 sm:text-sm">
                 {ELIMINATION.map((item) => (
