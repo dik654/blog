@@ -15,11 +15,11 @@ interface Scene extends ShellScene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "첫 패킷", summary: "항목 없음 → 새로 만듦", packet: "Pod:p → 서버:443", action: "5-tuple을 뽑아 해시로 버킷을 찾음", original: "비어 있음", reply: "비어 있음", state: "없음", hit: "none", note: "5-tuple은 출발·목적지 주소와 포트, 프로토콜입니다. 이 값을 해시해 표의 칸(버킷)을 찾고, 항목이 없으면 새로 만듭니다." },
-  { label: "항목 하나, 자리 두 개", summary: "original · reply", packet: "Pod:p → 서버:443", action: "두 방향 tuple을 함께 넣음", original: "Pod:p → 서버:443", reply: "서버:443 → Pod:p", state: "NEW", hit: "original", note: "항목은 하나지만 표에는 두 번 들어갑니다. 한쪽은 지금 방향, 다른 쪽은 응답이 올 방향입니다. 그래서 응답 패킷도 같은 항목을 찾습니다." },
-  { label: "MASQUERADE", summary: "출발지 Pod → 노드", packet: "노드:p → 서버:443", action: "변환을 항목에 기록하고 출발 주소를 고침", original: "Pod:p → 서버:443", reply: "서버:443 → 노드:p", state: "NEW", hit: "reply", note: "NAT는 항목에 변환 정보를 적어 두고 패킷을 고쳐 쓰는 일입니다. 출발 주소가 노드 IP로 바뀌고, 응답이 올 방향도 노드 IP 기준이 됩니다." },
-  { label: "응답", summary: "reply로 찾아 Pod로 되돌림", packet: "서버:443 → 노드:p", action: "같은 항목을 찾아 목적지를 Pod IP로 고침", original: "Pod:p → 서버:443", reply: "서버:443 → 노드:p", state: "ESTABLISHED", hit: "reply", note: "이 응답이 어느 변환의 응답인지 기억하는 것이 conntrack 표입니다. reply 방향 tuple로 항목을 찾아 목적지를 Pod IP로 되돌립니다." },
-  { label: "표가 가득 찼을 때", summary: "새 연결의 첫 패킷만 버림", packet: "새 연결의 첫 SYN", action: "같은 버킷의 오래된 항목 지우기 시도(early_drop) → 안 되면 버림", original: "기존 항목은 그대로", reply: "기존 항목은 그대로", state: "table full", hit: "full", note: "지우지 못하면 dmesg에 경고를 남기고 그 패킷을 버립니다. 기존 연결은 멀쩡해서 증상은 '가끔 연결이 안 됨'입니다." },
+  { label: "첫 패킷", summary: "항목 없음 → 새로 만듦", packet: "Pod:p → 서버:443", action: "5-tuple을 뽑아 해시로 버킷을 찾음", original: "비어 있음", reply: "비어 있음", state: "없음", hit: "none", note: "5-tuple은 출발·목적지 주소와 포트, 프로토콜이다. 이 값을 해시해 표의 칸(버킷)을 찾고, 항목이 없으면 새로 만든다." },
+  { label: "항목 하나, 자리 두 개", summary: "original · reply", packet: "Pod:p → 서버:443", action: "두 방향 tuple을 함께 넣음", original: "Pod:p → 서버:443", reply: "서버:443 → Pod:p", state: "NEW", hit: "original", note: "항목은 하나지만 표에는 두 번 들어간다. 한쪽은 지금 방향, 다른 쪽은 응답이 올 방향이라서 응답 패킷도 같은 항목을 찾는다." },
+  { label: "MASQUERADE", summary: "출발지 Pod → 노드", packet: "노드:p → 서버:443", action: "변환을 항목에 기록하고 출발 주소를 고침", original: "Pod:p → 서버:443", reply: "서버:443 → 노드:p", state: "NEW", hit: "reply", note: "NAT는 항목에 변환 정보를 적어 두고 패킷을 고쳐 쓰는 일이다. 출발 주소가 노드 IP로 바뀌고, 응답이 올 방향도 노드 IP 기준이 된다." },
+  { label: "응답", summary: "reply로 찾아 Pod로 되돌림", packet: "서버:443 → 노드:p", action: "같은 항목을 찾아 목적지를 Pod IP로 고침", original: "Pod:p → 서버:443", reply: "서버:443 → 노드:p", state: "ESTABLISHED", hit: "reply", note: "이 응답이 어느 변환의 응답인지 기억하는 것이 conntrack 표다. reply 방향 tuple로 항목을 찾아 목적지를 Pod IP로 되돌린다." },
+  { label: "표가 가득 찼을 때", summary: "새 연결의 첫 패킷만 버림", packet: "새 연결의 첫 SYN", action: "같은 버킷의 오래된 항목 지우기 시도(early_drop) → 안 되면 버림", original: "기존 항목은 그대로", reply: "기존 항목은 그대로", state: "table full", hit: "full", note: "지우지 못하면 dmesg에 경고를 남기고 그 패킷을 버린다. 기존 연결은 멀쩡해서 겉으로는 '가끔 연결이 안 됨'으로 보인다." },
 ];
 
 function Tuple({ name, value, on }: { name: string; value: string; on: boolean }) {
@@ -35,8 +35,8 @@ export default function ConntrackEntryViz() {
   return (
     <SceneShell
       eyebrow="conntrack 항목"
-      title="항목 하나가 두 방향으로 적혀 있어 응답도 찾아옵니다"
-      description="서버:443은 curl이 접속하는 https 서버, p는 Pod 쪽 포트입니다. p가 변환 뒤에도 같다는 것은 가정입니다."
+      title="항목 하나가 두 방향으로 적혀 있어 응답도 찾아온다"
+      description="서버:443은 curl이 접속하는 https 서버, p는 Pod 쪽 포트다. p가 변환 뒤에도 같다는 것은 가정이다."
       ariaLabel="conntrack 항목이 만들어지고 NAT 응답을 되돌리는 순서"
       scenes={SCENES}
       render={(active) => {

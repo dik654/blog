@@ -19,18 +19,18 @@ const x = (s: number) => X0 + ((X1 - X0) * s) / END_S;
 const y = (n: number) => Y0 - ((Y0 - Y1) * n) / MAX;
 
 const SCENES: readonly ShellScene[] = [
-  { label: "빠지지 않는 항목", summary: "초당 +100 · 수명 5일", note: "FIN이나 RST 없이 사라진 연결의 항목은 ESTABLISHED로 432,000초(5일) 남습니다. 60분 안에는 하나도 빠지지 않아 그래프가 곧게 오릅니다." },
-  { label: "상한에 닿음", summary: "262,144 ÷ 100 = 2,621초 ≈ 44분", note: "16 GiB 노드의 계산값 1,048,576은 262,144로 잘립니다. 약 44분 뒤부터 새 연결의 첫 패킷이 버려지기 시작합니다. 기존 연결은 멀쩡합니다." },
-  { label: "정상 종료였다면", summary: "100 × 120초 = 12,000개", note: "같은 초당 100개라도 FIN으로 닫히면 TIME_WAIT 120초 뒤 사라져 12,000개 안팎에 머뭅니다. 문제는 양이 아니라 수명입니다." },
+  { label: "빠지지 않는 항목", summary: "초당 +100 · 수명 5일", note: "FIN이나 RST 없이 사라진 연결의 항목은 ESTABLISHED로 432,000초(5일) 남는다. 60분 안에는 하나도 빠지지 않아 그래프가 곧게 오른다." },
+  { label: "상한에 닿음", summary: "262,144 ÷ 100 = 2,621초 ≈ 44분", note: "16 GiB 노드의 계산값 1,048,576은 262,144로 잘린다. 약 44분 뒤부터 새 연결의 첫 패킷이 버려지기 시작하지만 기존 연결은 멀쩡하다." },
+  { label: "정상 종료였다면", summary: "100 × 120초 = 12,000개", note: "같은 초당 100개라도 FIN으로 닫히면 TIME_WAIT 120초 뒤 사라져 12,000개 안팎에 머문다. 문제는 양이 아니라 수명이다." },
 ];
 
 export default function ConntrackFillViz() {
   return (
     <SceneShell
       eyebrow="nf_conntrack_max"
-      title="같은 초당 100개인데, 수명이 표를 채울지 말지를 가릅니다"
-      description="가로축은 60분, 세로축은 표의 항목 수입니다. 다른 연결이 없고 지울 만료 항목도 없다고 가정한 계산입니다."
-      note="gc 워커가 95% 이상 찼을 때 만료 항목을 미리 지우므로 실제로는 조금 더 버팁니다. kube-proxy가 도는 노드는 상한과 timeout을 바꾸므로 이 계산보다 오래 버틸 수 있습니다."
+      title="같은 초당 100개인데, 수명이 표를 채울지 말지를 가른다"
+      description="가로축은 60분, 세로축은 표의 항목 수다. 다른 연결이 없고 지울 만료 항목도 없다고 가정한 계산이다."
+      note="gc 워커가 95% 이상 찼을 때 만료 항목을 미리 지우므로 실제로는 조금 더 버틴다. kube-proxy가 도는 노드는 상한과 timeout을 바꾸므로 이 계산보다 오래 버틸 수 있다."
       ariaLabel="conntrack 표의 항목 수가 시간에 따라 늘어나는 그래프"
       scenes={SCENES}
       render={(active) => (

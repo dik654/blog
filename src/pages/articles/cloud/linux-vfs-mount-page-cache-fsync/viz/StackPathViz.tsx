@@ -14,11 +14,11 @@ const CELLS = [
 ] as const;
 
 const SCENES = [
-  { label: "여섯 칸 전체", summary: "위에서 아래로 내려갑니다", on: [0, 1, 2, 3, 4, 5], outage: false, note: "open()부터 장치의 완료 통지까지 한 바이트가 지나는 길입니다. 오른쪽 숫자는 그 칸을 자세히 보는 절입니다. 앞으로 각 칸에서 어디서 멈추는지를 표시하면서 내려갑니다." },
-  { label: "첫 두 칸 · VFS", summary: "파일시스템이 달라도 같은 호출", on: [0, 1], outage: false, note: "VFS(Virtual File System)는 파일시스템들 위에 놓인 공통 층입니다. ext4, xfs, tmpfs, overlay, nfs가 전부 다른 코드인데도 프로그램이 같은 open/read/write를 쓰는 이유가 이 층입니다." },
-  { label: "셋째 칸 · mount", summary: "볼륨과 이미지 layer가 걸리는 곳", on: [2], outage: false, note: "컨테이너 볼륨과 이미지 layer가 여기 걸립니다. 1절에서 한 줄을 덧붙이는 데 1초가 걸린 사건은 이 칸에 얹힌 overlayfs의 copy_up이며 5절에서 풉니다." },
-  { label: "넷째·다섯째 칸", summary: "1절의 정전은 이 사이", on: [3, 4], outage: true, note: "dirty는 디스크 원본과 내용이 달라졌다는 표시입니다. write()는 넷째 칸에서 돌아오므로 다섯째 칸으로 내려가기 전에 전원이 나가면 그 바이트는 RAM과 함께 사라집니다. 공간이 남는데 쓰기가 멈춘 세 번째 사건도 6절에서 이 구간을 따라 풉니다." },
-  { label: "여섯째 칸", summary: "iostat가 보는 곳", on: [5], outage: false, note: "블록 층이 장치에 요청을 보내고 장치가 완료를 알립니다." },
+  { label: "여섯 칸 전체", summary: "위에서 아래로 내려간다", on: [0, 1, 2, 3, 4, 5], outage: false, note: "open()부터 장치의 완료 통지까지 한 바이트가 지나는 길이다. 오른쪽 숫자는 그 칸을 자세히 보는 절이고, 앞으로 칸마다 어디서 멈추는지 표시하며 내려간다." },
+  { label: "첫 두 칸 · VFS", summary: "파일시스템이 달라도 같은 호출", on: [0, 1], outage: false, note: "VFS(Virtual File System)는 파일시스템들 위에 놓인 공통 층이다. ext4, xfs, tmpfs, overlay, nfs는 코드가 전부 다른데도 프로그램이 같은 open/read/write를 쓸 수 있는 것은 이 층 덕분이다." },
+  { label: "셋째 칸 · mount", summary: "볼륨과 이미지 layer가 걸리는 곳", on: [2], outage: false, note: "컨테이너 볼륨과 이미지 layer가 여기 걸린다. 1절에서 한 줄을 덧붙이는 데 1초가 걸린 사건은 이 칸에 얹힌 overlayfs의 copy_up 때문이며 5절에서 푼다." },
+  { label: "넷째·다섯째 칸", summary: "1절의 정전은 이 사이", on: [3, 4], outage: true, note: "dirty는 디스크 원본과 내용이 달라졌다는 표시다. write()는 넷째 칸에서 돌아오므로, 다섯째 칸으로 내려가기 전에 전원이 나가면 그 바이트는 RAM과 함께 사라진다. 공간이 남는데 쓰기가 멈춘 세 번째 사건도 6절에서 이 구간을 따라 푼다." },
+  { label: "여섯째 칸", summary: "iostat가 보는 곳", on: [5], outage: false, note: "블록 층이 장치에 요청을 보내면 장치가 완료를 알린다." },
 ] as const;
 
 export default function StackPathViz() {
@@ -26,7 +26,7 @@ export default function StackPathViz() {
     <SceneShell
       eyebrow="여섯 칸"
       title="바이트가 지나는 여섯 칸과 사건이 걸리는 자리"
-      description="한 줄이 한 칸입니다. 위가 프로그램 쪽, 아래가 장치 쪽이고, 진한 테두리가 지금 보는 칸입니다."
+      description="한 줄이 한 칸이다. 위가 프로그램 쪽, 아래가 장치 쪽이고 진한 테두리가 지금 보는 칸이다."
       ariaLabel="이름, inode, mount, page cache, writeback, 블록 층과 장치의 여섯 칸"
       scenes={SCENES}
       render={(active) => {

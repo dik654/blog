@@ -28,12 +28,12 @@ const BITS = [
 const BIT_TEXT: Record<Bit, string> = { on: "켬", off: "끔", any: "—" };
 
 const SCENES: readonly Scene[] = [
-  { label: "pthread: 네 비트 모두 켬", summary: "pthread_create · 표는 하나", bits: ["on", "on", "on", "on"], diagram: "thread", fd7: false, note: "CLONE_VM이 켜져 있으면 부모의 mm_struct에 참조 수만 하나 올립니다. CLONE_FILES면 files_struct의 count만 올립니다. T1~T4는 같은 것을 가리킵니다." },
-  { label: "T2가 accept로 소켓을 받습니다", summary: "fd 7은 네 스레드 모두의 표에", bits: ["on", "on", "on", "on"], diagram: "thread", fd7: true, note: "표가 하나뿐이라 T2가 받은 소켓 fd 7은 T1·T3·T4의 표에도 바로 있습니다." },
-  { label: "fork: 네 비트 모두 끔", summary: "dup_mm · dup_fd로 복제", bits: ["off", "off", "off", "off"], diagram: "fork", fd7: true, note: "CLONE_VM이 꺼져 있으면 dup_mm으로 주소 공간을, CLONE_FILES가 꺼져 있으면 dup_fd로 표를 복사합니다. (가정) fd 7이 열린 뒤 fork했다고 봅니다." },
-  { label: "자식이 fd 7을 닫습니다", summary: "부모의 표는 그대로", bits: ["off", "off", "off", "off"], diagram: "fork", fd7: true, childClosed: true, note: "표가 따로이므로 fork한 자식이 fd를 닫아도 부모의 표는 그대로입니다." },
-  { label: "막히는 조합 ①", summary: "THREAD 켬 + SIGHAND 끔 → EINVAL", bits: ["any", "any", "off", "on"], diagram: "chain", fd7: false, broken: 0, note: "copy_process 앞머리가 EINVAL을 돌려줍니다. 같은 thread group은 시그널 처리기 표를 공유해야 하기 때문입니다." },
-  { label: "막히는 조합 ②", summary: "SIGHAND 켬 + VM 끔 → EINVAL", bits: ["off", "any", "on", "any"], diagram: "chain", fd7: false, broken: 1, note: "처리기 표를 공유하려면 그 표가 놓인 주소 공간도 공유해야 합니다. 결국 스레드는 이 네 비트가 모두 켜진 task입니다." },
+  { label: "pthread: 네 비트 모두 켬", summary: "pthread_create · 표는 하나", bits: ["on", "on", "on", "on"], diagram: "thread", fd7: false, note: "CLONE_VM이 켜져 있으면 부모의 mm_struct에 참조 수만 하나 올리고, CLONE_FILES면 files_struct의 count만 올린다. T1~T4는 같은 것을 가리킨다." },
+  { label: "T2가 accept로 소켓을 받음", summary: "fd 7은 네 스레드 모두의 표에", bits: ["on", "on", "on", "on"], diagram: "thread", fd7: true, note: "표가 하나뿐이라 T2가 받은 소켓 fd 7은 T1·T3·T4의 표에도 바로 있다." },
+  { label: "fork: 네 비트 모두 끔", summary: "dup_mm · dup_fd로 복제", bits: ["off", "off", "off", "off"], diagram: "fork", fd7: true, note: "CLONE_VM이 꺼져 있으면 dup_mm으로 주소 공간을, CLONE_FILES가 꺼져 있으면 dup_fd로 표를 복사한다. (가정) fd 7이 열린 뒤 fork했다고 본다." },
+  { label: "자식이 fd 7을 닫음", summary: "부모의 표는 그대로", bits: ["off", "off", "off", "off"], diagram: "fork", fd7: true, childClosed: true, note: "표가 따로이므로 fork한 자식이 fd를 닫아도 부모의 표는 그대로다." },
+  { label: "막히는 조합 ①", summary: "THREAD 켬 + SIGHAND 끔 → EINVAL", bits: ["any", "any", "off", "on"], diagram: "chain", fd7: false, broken: 0, note: "copy_process 앞머리가 EINVAL을 돌려준다. 같은 thread group은 시그널 처리기 표를 공유해야 하기 때문이다." },
+  { label: "막히는 조합 ②", summary: "SIGHAND 켬 + VM 끔 → EINVAL", bits: ["off", "any", "on", "any"], diagram: "chain", fd7: false, broken: 1, note: "처리기 표를 공유하려면 그 표가 놓인 주소 공간도 공유해야 한다. 결국 스레드는 이 네 비트가 모두 켜진 task다." },
 ];
 
 const BLUE = "#2563eb";
@@ -140,7 +140,7 @@ function ChainDiagram({ broken }: { broken: 0 | 1 }) {
         );
       })}
       <text x={180} y={124} textAnchor="middle" fontSize={11} fill={GRAY}>
-        화살표: 왼쪽 비트를 켜려면 오른쪽 비트가 필요합니다
+        화살표: 왼쪽 비트를 켜려면 오른쪽 비트가 필요하다
       </text>
     </>
   );
@@ -150,8 +150,8 @@ export default function CloneShareViz() {
   return (
     <SceneShell
       eyebrow="clone()의 네 비트"
-      title="비트가 켜지면 같은 표를 가리키고, 꺼지면 복제합니다"
-      description="위 네 칸이 clone()에 준 플래그, 아래가 task가 가리키는 표입니다. fd는 열린 파일 번호, thread group은 한 프로세스로 묶인 스레드입니다."
+      title="비트가 켜지면 같은 표를 가리키고, 꺼지면 복제한다"
+      description="위 네 칸이 clone()에 준 플래그, 아래가 task가 가리키는 표다. fd는 열린 파일 번호, thread group은 한 프로세스로 묶인 스레드."
       ariaLabel="pthread_create와 fork의 공유 차이, 허용되지 않는 비트 조합"
       scenes={SCENES}
       render={(active) => {

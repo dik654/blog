@@ -38,10 +38,10 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "Pod spec 한 장", axis: 3, note: "왼쪽은 운영자가 쓰는 spec 줄입니다. 컨테이너 런타임은 이 줄들을 세 종류의 커널 설정으로 나눠 씁니다. 세 축은 서로 독립이라 하나를 바꿔도 다른 축은 그대로입니다." },
-  { label: "cgroup v2 · 얼마나", axis: 0, note: "requests와 limits는 cgroup 디렉터리의 파일 세 개로 떨어집니다. 500m request는 shares 512를 거쳐 cpu.weight 20, 500m limit은 cpu.max \"50000 100000\", 2Gi limit은 memory.max 2,147,483,648 byte입니다." },
-  { label: "namespace · 무엇이 보이나", axis: 1, note: "네트워크·호스트 이름·IPC namespace는 Pod 단위라 한 Pod 안의 컨테이너들이 localhost와 hostname을 공유합니다. mount와 PID namespace는 컨테이너마다 따로라 각 컨테이너의 첫 프로세스가 PID 1입니다." },
-  { label: "capability · 무엇을 할 수 있나", axis: 2, note: "runAsUser 1000이면 root 권한 전체가 사라지고, 필요한 능력만 capabilities.add와 실행 파일의 파일 capability로 돌려줍니다. CAP_NET_BIND_SERVICE는 번호 10이라 bitmap의 0x400 비트이고, 이 비트가 있어야 80번 포트에 bind할 수 있습니다." },
+  { label: "Pod spec 한 장", axis: 3, note: "왼쪽은 운영자가 쓰는 spec 줄이고, 컨테이너 런타임은 이 줄들을 세 종류의 커널 설정으로 나눠 쓴다. 세 축은 서로 독립이라 하나를 바꿔도 다른 축은 그대로다." },
+  { label: "cgroup v2 · 얼마나", axis: 0, note: "requests와 limits는 cgroup 디렉터리의 파일 세 개로 떨어진다. 500m request는 shares 512를 거쳐 cpu.weight 20, 500m limit은 cpu.max \"50000 100000\", 2Gi limit은 memory.max 2,147,483,648 byte다." },
+  { label: "namespace · 무엇이 보이나", axis: 1, note: "네트워크·호스트 이름·IPC namespace는 Pod 단위라 한 Pod 안의 컨테이너들이 localhost와 hostname을 함께 쓴다. mount와 PID namespace는 컨테이너마다 따로라 각 컨테이너의 첫 프로세스가 PID 1이 된다." },
+  { label: "capability · 무엇을 할 수 있나", axis: 2, note: "runAsUser 1000이면 root 권한 전체가 사라지고, 필요한 능력만 capabilities.add와 실행 파일의 파일 capability로 돌려준다. CAP_NET_BIND_SERVICE는 번호 10이라 bitmap의 0x400 비트이고, 이 비트가 있어야 80번 포트에 bind할 수 있다." },
 ];
 
 export default function ContainerThreeAxesViz() {
@@ -53,9 +53,9 @@ export default function ContainerThreeAxesViz() {
   return (
     <VizFrame
       eyebrow="Container = cgroup + namespace + capability"
-      title="spec 한 줄은 커널의 세 축 가운데 한 칸으로 떨어집니다"
-      description="왼쪽은 Pod spec, 오른쪽은 그 줄이 쓰는 커널 파일·플래그·비트입니다. 색은 축을 뜻합니다."
-      note="cpu.weight 20은 Kubernetes v1.37.1 kubelet의 변환식(1 + (512 − 2) × 9999 ÷ 262142)으로 계산한 값입니다. namespace 공유 범위는 containerd·CRI-O의 기본 Pod sandbox 설정 기준입니다."
+      title="spec 한 줄은 커널의 세 축 가운데 한 칸으로 떨어진다"
+      description="왼쪽은 Pod spec, 오른쪽은 그 줄이 쓰는 커널 파일·플래그·비트다. 색은 축을 뜻한다."
+      note="cpu.weight 20은 Kubernetes v1.37.1 kubelet의 변환식(1 + (512 − 2) × 9999 ÷ 262142)으로 계산한 값이다. namespace 공유 범위는 containerd·CRI-O의 기본 Pod sandbox 설정 기준이다."
     >
       <div
         id={scenes.playbackId}

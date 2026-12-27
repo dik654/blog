@@ -15,19 +15,19 @@ const dayX = (day: number) => X0 + (day / 5) * (X1 - X0); // 1~5일차
 const fraction = (region: number, dot: number) => ((region + 1) * 0.37 + (dot + 1) * 0.618) % 1;
 
 const SCENES = [
-  { label: "서버 한 대", summary: "06:00 + 0~60분", note: "OnCalendar는 시작 시각, RandomizedDelaySec는 무작위 지연의 상한입니다. 이 설정이 서버 한 대의 실행 시각을 주황 띠 안의 어딘가로 정합니다." },
-  { label: "한 지역", summary: "띠 안에서 흩어짐", note: "무작위 지연은 서버들을 한 시간 안에 흩어 놓습니다. 여기까지 보면 분산입니다." },
-  { label: "fleet 전체", summary: "모두 같은 한 시간", note: "지역을 넓혀도 띠는 그대로입니다. 지역 사이에 연결이 없어도 모든 점이 같은 한 시간 창에 들어옵니다." },
-  { label: "묶음마다 다른 OnCalendar", summary: "창이 서로 갈라짐", note: "가로축이 날짜로 바뀌었습니다. 지연을 늘리는 대신 시각 자체를 다르게 두면 묶음 사이의 상관관계가 끊기고, 그것이 곧 단계적 롤아웃입니다." },
+  { label: "서버 한 대", summary: "06:00 + 0~60분", note: "OnCalendar는 시작 시각, RandomizedDelaySec는 무작위 지연의 상한이다. 이 설정에 따라 서버 한 대의 실행 시각은 주황 띠 안 어딘가로 정해진다." },
+  { label: "한 지역", summary: "띠 안에서 흩어짐", note: "무작위 지연은 서버들을 한 시간 안에 흩어 놓는다. 여기까지만 보면 분산이다." },
+  { label: "fleet 전체", summary: "모두 같은 한 시간", note: "지역을 넓혀도 띠는 그대로다. 지역 사이에 연결이 없어도 모든 점이 같은 한 시간 창에 들어온다." },
+  { label: "묶음마다 다른 OnCalendar", summary: "창이 서로 갈라짐", note: "가로축이 날짜로 바뀌었다. 지연을 늘리는 대신 시각 자체를 다르게 두면 묶음 사이의 상관관계가 끊기는데, 그것이 곧 단계적 롤아웃이다." },
 ] as const;
 
 export default function RandomWindowViz() {
   return (
     <SceneShell
       eyebrow="무작위 지연의 범위"
-      title="60분 지연은 한 시간 안에서만 흩어 놓습니다"
-      description="줄 하나가 지역, 점 하나가 서버입니다. 점의 자리는 가정입니다. 띠는 업그레이드가 돌 수 있는 시간입니다."
-      note="마지막 장면의 날짜 배정은 설명용 가정이고, 가로축이 시각에서 날짜로 바뀝니다."
+      title="60분 지연은 한 시간 안에서만 흩어 놓는다"
+      description="줄 하나가 지역, 점 하나가 서버이며 점의 자리는 가정이다. 띠는 업그레이드가 돌 수 있는 시간이다."
+      note="마지막 장면의 날짜 배정은 설명용 가정이고, 가로축이 시각에서 날짜로 바뀐다."
       ariaLabel="무작위 지연이 만드는 한 시간 창과 묶음별로 다른 시작 시각의 비교"
       scenes={SCENES}
       render={(active) => {

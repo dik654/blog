@@ -15,10 +15,10 @@ const GAP = LOAD - BUSY;
 const pct = (value: number) => `${(value / SCALE) * 100}%`;
 
 const SCENES = [
-  { label: "CPU 사용률 40%", summary: "2개 × 40% = 평균 0.8개", note: "(가정) 1절의 서버입니다. CPU 2개 가운데 평균 0.8개가 바빴다는 뜻입니다." },
-  { label: "load 3", summary: "R과 D가 평균 3개", note: "load는 평균 3개로 CPU 칸 2개보다 깁니다. CPU에서 도는 작업만 세지 않고 R과 D를 함께 세기 때문입니다." },
-  { label: "차이 2.2개", summary: "3 − 0.8 = 2.2", note: "차이 2.2개는 D이거나 한쪽 run queue에만 몰린 R입니다. 두 숫자만으로는 몇 개씩인지 나눌 수 없어 한 덩어리로 그렸습니다." },
-  { label: "느린 압축", summary: "겨루면 24.7% · 한가하면 100%", note: "압축이 느린 것은 가중치 335가 웹 서버 스레드의 1024와 겨루기 때문입니다. 세 숫자는 같은 run queue를 다른 각도에서 본 것입니다." },
+  { label: "CPU 사용률 40%", summary: "2개 × 40% = 평균 0.8개", note: "(가정) 1절의 서버다. CPU 2개 가운데 평균 0.8개가 바빴다는 뜻." },
+  { label: "load 3", summary: "R과 D가 평균 3개", note: "load는 평균 3개로 CPU 칸 2개보다 길다. CPU에서 도는 작업만 세지 않고 R과 D를 함께 세기 때문이다." },
+  { label: "차이 2.2개", summary: "3 − 0.8 = 2.2", note: "차이 2.2개는 D이거나 한쪽 run queue에만 몰린 R이다. 두 숫자만으로는 몇 개씩인지 나눌 수 없어 한 덩어리로 그렸다." },
+  { label: "느린 압축", summary: "겨루면 24.7% · 한가하면 100%", note: "압축이 느린 것은 가중치 335가 웹 서버 스레드의 1024와 겨루기 때문이다. 세 숫자는 같은 run queue를 다른 각도에서 본 것이다." },
 ] as const;
 
 function Units({ color, filled, dashed }: { color: string; filled: number; dashed: number }) {
@@ -61,8 +61,8 @@ export default function LoadGapViz() {
   return (
     <SceneShell
       eyebrow="세 숫자 다시 읽기"
-      title="바쁜 CPU 0.8개와 load 3 사이의 2.2개는 어디 있을까요"
-      description="두 막대의 한 칸은 CPU 또는 task 하나입니다. load는 R(실행 가능)과 D(깨울 수 없는 잠)를 셉니다."
+      title="바쁜 CPU 0.8개와 load 3 사이의 2.2개는 어디 있을까"
+      description="두 막대의 한 칸은 CPU 또는 task 하나다. load는 R(실행 가능)과 D(깨울 수 없는 잠)를 센다."
       ariaLabel="CPU 사용률, load average, 그 차이와 압축 작업의 몫"
       scenes={SCENES}
       render={(active) => (
@@ -79,11 +79,11 @@ export default function LoadGapViz() {
           <div className={`grid grid-cols-2 gap-2 transition-opacity duration-300 motion-reduce:transition-none ${active === 2 ? "" : "opacity-35"}`}>
             <div className="rounded-sm border border-dashed border-[#dc2626] bg-background px-2 py-1.5 text-xs leading-5">
               <span className="block font-bold">디스크를 기다리는 D</span>
-              <span className="text-muted-foreground">CPU를 쓰지 않아도 load에 듭니다</span>
+              <span className="text-muted-foreground">CPU를 쓰지 않아도 load에 든다</span>
             </div>
             <div className="rounded-sm border border-dashed border-[#dc2626] bg-background px-2 py-1.5 text-xs leading-5">
               <span className="block font-bold">한쪽 줄에 몰린 R</span>
-              <span className="text-muted-foreground">다른 CPU가 놀아도 차례를 기다립니다</span>
+              <span className="text-muted-foreground">다른 CPU가 놀아도 차례를 기다린다</span>
             </div>
           </div>
           <div className="space-y-1.5">

@@ -11,9 +11,9 @@ const DIRTY = 1700;
 const AXIS_MAX = 3072;
 
 const SCENES = [
-  { label: "분모는 RAM 전체가 아닙니다", summary: "16,384 MiB 중 12,288 MiB", dirtyable: 12288, bg: null as number | null, limit: null as number | null, dirty: false, note: "분모는 빈 page에서 커널 예약을 뺀 값에 file LRU(파일 내용을 담은 회수 가능한 page 목록)를 더한 것입니다. 12,288 MiB는 설명용 값이고, 그 안의 세부 비율은 정하지 않았습니다. anonymous page(프로그램이 직접 잡은 메모리)는 분모에 들어가지 않습니다." },
-  { label: "두 선은 분모에서 나옵니다", summary: "10% ≈ 1,227 · 20% ≈ 2,457 MiB", dirtyable: 12288, bg: 1227 as number | null, limit: 2457 as number | null, dirty: true, note: "아래 축은 위 띠보다 크게 확대한 눈금입니다. 10% 선에서 flusher가 쓰기 시작하고 20% 선에서 쓰는 프로세스가 멈춥니다. 정수 나눗셈 때문에 정확한 10%·20%보다 조금 낮으며, 이 계산은 바로 아래에서 따라갑니다. (가정) dirty 1,700 MiB는 아직 20% 선 아래입니다." },
-  { label: "앱이 메모리를 더 쓰면", summary: "분모 8,192 → 20% ≈ 1,638 MiB", dirtyable: 8192, bg: 818 as number | null, limit: 1638 as number | null, dirty: true, note: "(가정) anonymous page가 4,096 MiB 늘어 그만큼 분모가 줄면 10% 선은 약 818, 20% 선은 약 1,638 MiB가 됩니다. dirty 양은 1,700 MiB로 같은데 이제 20% 선을 넘습니다. 앱이 메모리를 많이 쓰는 서버일수록 같은 양의 dirty page로도 멈춤에 더 빨리 이릅니다." },
+  { label: "분모는 RAM 전체가 아니다", summary: "16,384 MiB 중 12,288 MiB", dirtyable: 12288, bg: null as number | null, limit: null as number | null, dirty: false, note: "분모는 빈 page에서 커널 예약을 뺀 값에 file LRU(파일 내용을 담은 회수 가능한 page 목록)를 더한 것이다. 12,288 MiB는 설명용 값이며 그 안의 세부 비율은 정하지 않았다. anonymous page(프로그램이 직접 잡은 메모리)는 분모에 들어가지 않는다." },
+  { label: "두 선은 분모에서 나온다", summary: "10% ≈ 1,227 · 20% ≈ 2,457 MiB", dirtyable: 12288, bg: 1227 as number | null, limit: 2457 as number | null, dirty: true, note: "아래 축은 위 띠를 크게 확대한 눈금이다. 10% 선에서 flusher가 쓰기 시작하고 20% 선에서 쓰는 프로세스가 멈춘다. 정수 나눗셈 탓에 정확한 10%·20%보다 조금 낮은데, 그 계산은 바로 아래에서 따라간다. (가정) dirty 1,700 MiB는 아직 20% 선 아래다." },
+  { label: "앱이 메모리를 더 쓰면", summary: "분모 8,192 → 20% ≈ 1,638 MiB", dirtyable: 8192, bg: 818 as number | null, limit: 1638 as number | null, dirty: true, note: "(가정) anonymous page가 4,096 MiB 늘어 분모가 그만큼 줄면 10% 선은 약 818, 20% 선은 약 1,638 MiB가 된다. dirty 양은 1,700 MiB 그대로인데 이제 20% 선을 넘는다. 앱이 메모리를 많이 쓰는 서버일수록 같은 양의 dirty page로도 더 빨리 멈춘다." },
 ] as const;
 
 const LEFT = 10;
@@ -25,8 +25,8 @@ export default function DirtyableMemoryViz() {
   return (
     <SceneShell
       eyebrow="두 비율의 분모"
-      title="같은 dirty 양도 분모가 작으면 한계선을 넘습니다"
-      description="위 띠는 RAM 16 GiB 전체, 아래 축은 dirty page 합계(0~3,072 MiB)입니다."
+      title="같은 dirty 양도 분모가 작으면 한계선을 넘는다"
+      description="위 띠는 RAM 16 GiB 전체, 아래 축은 dirty page 합계(0~3,072 MiB)다."
       ariaLabel="dirty 비율의 분모와 anonymous 메모리 증가에 따른 한계선 이동"
       scenes={SCENES}
       render={(active) => {

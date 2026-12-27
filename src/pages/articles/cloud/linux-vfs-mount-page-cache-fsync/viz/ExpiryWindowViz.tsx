@@ -13,17 +13,17 @@ const x = (t: number) => LEFT + (t / AXIS) * (RIGHT - LEFT);
 const TICKS = Array.from({ length: AXIS / 5 + 1 }, (_, i) => i * 5);
 
 const SCENES = [
-  { label: "점검 직후에 dirty가 되면", summary: "1초 → 35초 · 34초 뒤", start: 1 as number | null, cut: null as number | null, note: "(가정) 1초에 dirty가 되면 30초가 지나는 때는 31초입니다. 그때 flusher는 자고 있고 다음 점검은 35초이므로 dirty가 된 뒤 34초에 쓰이기 시작합니다." },
-  { label: "점검 직전에 dirty가 되면", summary: "4초 → 35초 · 31초 뒤", start: 4 as number | null, cut: null as number | null, note: "(가정) 4초에 dirty가 되면 34초에 30초가 차고 바로 다음 35초 점검에서 쓰입니다. dirty가 된 뒤 31초입니다. 점검과 만료가 얼마나 어긋나느냐에 따라 가만히 두면 30~35초 사이에 써집니다." },
-  { label: "1절의 정전", summary: "20초 · 아직 만료 전", start: 0 as number | null, cut: 20 as number | null, note: "1절은 write() 뒤 20초에 정전이 났습니다. 30초가 차기 전이라 flusher가 점검을 해도 이 page를 쓰지 않으므로, dirty page는 RAM과 함께 사라집니다." },
+  { label: "점검 직후에 dirty가 되면", summary: "1초 → 35초 · 34초 뒤", start: 1 as number | null, cut: null as number | null, note: "(가정) 1초에 dirty가 되면 30초가 차는 때는 31초다. 그때 flusher는 자고 있고 다음 점검이 35초라서, dirty가 된 뒤 34초에야 쓰이기 시작한다." },
+  { label: "점검 직전에 dirty가 되면", summary: "4초 → 35초 · 31초 뒤", start: 4 as number | null, cut: null as number | null, note: "(가정) 4초에 dirty가 되면 34초에 30초가 차고 바로 다음 35초 점검에서 쓰인다. dirty가 된 뒤 31초다. 점검과 만료가 얼마나 어긋나느냐에 따라, 가만히 두면 30~35초 사이에 써진다." },
+  { label: "1절의 정전", summary: "20초 · 아직 만료 전", start: 0 as number | null, cut: 20 as number | null, note: "1절에서는 write() 뒤 20초에 정전이 났다. 30초가 차기 전이라 flusher가 점검해도 이 page를 쓰지 않으니, dirty page는 RAM과 함께 사라진다." },
 ] as const;
 
 export default function ExpiryWindowViz() {
   return (
     <SceneShell
       eyebrow="30초 만료 · 5초 점검"
-      title="왜 30초가 아니라 30~35초일까요"
-      description="가로축은 초입니다. 위쪽 눈금이 flusher가 깨어나는 때(5초마다), 주황 막대가 dirty가 된 뒤 만료까지의 30초입니다. 점검 시각을 0, 5, 10…초로 놓았습니다(가정)."
+      title="왜 30초가 아니라 30~35초일까"
+      description="가로축은 초다. 위쪽 눈금은 flusher가 깨어나는 때(5초마다), 주황 막대는 dirty가 된 뒤 만료까지의 30초다. 점검 시각은 0, 5, 10…초로 놓았다(가정)."
       ariaLabel="flusher 5초 점검과 30초 만료가 만나는 시각"
       scenes={SCENES}
       render={(active) => {

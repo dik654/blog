@@ -5,10 +5,10 @@ import SceneShell from "./SceneShell";
  * /var/log 파티션과 /data/logs → /srv/app/logs는 본문 예시, archive 서브마운트만 설명용 가정이다.
  */
 const SCENES = [
-  { label: "경로 중간에서 갈아타기", summary: "log에서 다른 superblock으로", note: "/var/log가 별도 파티션이면 \"log\" 조각에 ext4가 얹혀 있습니다. 커널은 여기서 그 파일시스템의 루트 dentry로 갈아타고 이어 갑니다. superblock은 파일시스템 하나를 대표하는 구조입니다. 어느 dentry 위에 무엇이 얹혔는지 적어 둔 것이 mount 표입니다." },
-  { label: "bind mount", summary: "데이터 한 벌, 이름 둘", note: "mount --bind /data/logs /srv/app/logs는 새 파일시스템을 만들지 않습니다. do_loopback이 원본 mount 구조를 clone_mnt로 복제해 새 지점에 접붙이므로 두 이름이 같은 dentry 트리를 봅니다. 컨테이너 볼륨이 이것이라 쓰는 속도는 호스트 파일시스템 속도 그대로입니다." },
-  { label: "기본 --bind", summary: "서브마운트는 안 따라옴", note: "서브마운트는 그 디렉터리 아래에 또 얹힌 mount입니다. (가정) /data/logs/archive가 별도 mount일 때, 기본 bind는 그 디렉터리만 보이게 하므로 archive에 얹힌 mount는 새 지점으로 오지 않습니다." },
-  { label: "--rbind (MS_REC)", summary: "서브마운트까지 재귀로", note: "MS_REC(mount --rbind)를 주면 아래의 서브마운트까지 재귀로 따라옵니다. 같은 가정에서 archive에 얹힌 mount도 새 지점에서 보입니다." },
+  { label: "경로 중간에서 갈아타기", summary: "log에서 다른 superblock으로", note: "/var/log가 별도 파티션이면 \"log\" 조각에 ext4가 얹혀 있어, 커널은 여기서 그 파일시스템의 루트 dentry로 갈아타고 이어 간다. superblock은 파일시스템 하나를 대표하는 구조이고, 어느 dentry 위에 무엇이 얹혔는지 적어 둔 것이 mount 표다." },
+  { label: "bind mount", summary: "데이터 한 벌, 이름 둘", note: "mount --bind /data/logs /srv/app/logs는 파일시스템을 새로 만들지 않는다. do_loopback이 원본 mount 구조를 clone_mnt로 복제해 새 지점에 접붙이니 두 이름이 같은 dentry 트리를 본다. 컨테이너 볼륨이 이것이라 쓰는 속도는 호스트 파일시스템 속도 그대로다." },
+  { label: "기본 --bind", summary: "서브마운트는 안 따라옴", note: "서브마운트는 그 디렉터리 아래에 또 얹힌 mount다. (가정) /data/logs/archive가 별도 mount일 때 기본 bind는 그 디렉터리만 보이게 하므로, archive에 얹힌 mount는 새 지점으로 오지 않는다." },
+  { label: "--rbind (MS_REC)", summary: "서브마운트까지 재귀로", note: "MS_REC(mount --rbind)를 주면 아래의 서브마운트까지 재귀로 따라온다. 같은 가정에서 archive에 얹힌 mount도 새 지점에서 보인다." },
 ] as const;
 
 const W = 360;
@@ -114,8 +114,8 @@ export default function MountTreeViz() {
   return (
     <SceneShell
       eyebrow="mount 표"
-      title="경로 중간에서 갈아타고, 같은 트리를 두 이름으로 봅니다"
-      description="상자 하나가 dentry 또는 그 위에 얹힌 파일시스템입니다. 화살표는 경로를 따라가는 방향이고, 원본에서 새 지점으로 건너가는 화살표만 복제입니다."
+      title="경로 중간에서 갈아타고, 같은 트리를 두 이름으로 본다"
+      description="상자 하나가 dentry 또는 그 위에 얹힌 파일시스템이다. 화살표는 경로를 따라가는 방향이며, 원본에서 새 지점으로 건너가는 화살표만 복제를 뜻한다."
       ariaLabel="mount 갈아타기, bind mount, 서브마운트 재귀"
       scenes={SCENES}
       render={(active) => (

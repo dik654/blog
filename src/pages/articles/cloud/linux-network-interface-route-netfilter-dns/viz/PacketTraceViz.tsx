@@ -37,13 +37,13 @@ interface Scene extends ShellScene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "Pod 안", summary: "ip_route_output → veth_xmit", on: ["sock", "podOut", "veth"], src: "Pod IP", dst: "서버 IP", note: "connect()가 기본 게이트웨이(cni0 주소)를 얻고, 두 훅을 지나 eth0에 닿습니다. veth_xmit가 짝의 수신 경로에 프레임을 넣습니다." },
-  { label: "bridge", summary: "BR_FDB_LOCAL → br_pass_frame_up", on: ["peer", "bridge"], src: "Pod IP", dst: "서버 IP", note: "호스트 쪽 짝이 bridge 포트입니다. 목적지 MAC이 cni0 자신이라 FDB에서 BR_FDB_LOCAL로 나오고, 프레임은 호스트 IP 계층으로 올라갑니다." },
-  { label: "conntrack", summary: "nf_conntrack_in · 항목 만들기", on: ["pre"], src: "Pod IP", dst: "서버 IP", note: "ip_rcv가 훅을 부르면 nf_conntrack_in이 tuple을 만들어 표를 찾고, 없으면 항목을 만듭니다. 상한을 넘으면 경고와 함께 여기서 버립니다." },
-  { label: "라우팅과 FORWARD", summary: "default 경로 → ip_forward", on: ["route", "fwd"], src: "Pod IP", dst: "서버 IP", note: "통과하면 fib_table_lookup이 default 경로를 돌려주고, ip_forward가 FORWARD 훅을 지나 ip_output으로 넘깁니다." },
-  { label: "출발 주소 변환", summary: "MASQUERADE → 노드 IP", on: ["post", "eth0", "server"], src: "노드 IP", dst: "서버 IP", note: "POST_ROUTING에서 MASQUERADE 규칙이 conntrack 항목에 변환을 기록하며 출발 주소를 노드 IP로 바꿉니다." },
-  { label: "응답 들어옴", summary: "reply tuple → 목적지 되돌림", on: ["server", "eth0", "pre"], src: "서버 IP", dst: "노드 IP → Pod IP", note: "PRE_ROUTING에서 conntrack이 reply 방향 tuple로 같은 항목을 찾아 목적지를 Pod IP로 되돌립니다." },
-  { label: "소켓까지", summary: "10.244.1.0/24 dev cni0", on: ["route", "fwd", "post", "bridge", "peer", "veth", "sock"], src: "서버 IP", dst: "Pod IP", note: "라우팅 결정이 10.244.1.0/24 dev cni0를 고릅니다. Pod IP는 내 주소가 아니므로 7절의 규칙대로 FORWARD·POST_ROUTING을 지나 bridge → veth 짝 → Pod의 eth0 → 소켓 순서로 닿습니다." },
+  { label: "Pod 안", summary: "ip_route_output → veth_xmit", on: ["sock", "podOut", "veth"], src: "Pod IP", dst: "서버 IP", note: "connect()가 기본 게이트웨이(cni0 주소)를 얻고, 두 훅을 지나 eth0에 닿는다. veth_xmit가 짝의 수신 경로에 프레임을 넣는다." },
+  { label: "bridge", summary: "BR_FDB_LOCAL → br_pass_frame_up", on: ["peer", "bridge"], src: "Pod IP", dst: "서버 IP", note: "호스트 쪽 짝이 bridge 포트다. 목적지 MAC이 cni0 자신이라 FDB에서 BR_FDB_LOCAL로 나오고, 프레임은 호스트 IP 계층으로 올라간다." },
+  { label: "conntrack", summary: "nf_conntrack_in · 항목 만들기", on: ["pre"], src: "Pod IP", dst: "서버 IP", note: "ip_rcv가 훅을 부르면 nf_conntrack_in이 tuple을 만들어 표를 찾고, 없으면 항목을 만든다. 상한을 넘으면 경고를 남기고 여기서 버린다." },
+  { label: "라우팅과 FORWARD", summary: "default 경로 → ip_forward", on: ["route", "fwd"], src: "Pod IP", dst: "서버 IP", note: "통과하면 fib_table_lookup이 default 경로를 돌려주고, ip_forward가 FORWARD 훅을 지나 ip_output으로 넘긴다." },
+  { label: "출발 주소 변환", summary: "MASQUERADE → 노드 IP", on: ["post", "eth0", "server"], src: "노드 IP", dst: "서버 IP", note: "POST_ROUTING에서 MASQUERADE 규칙이 conntrack 항목에 변환을 기록하며 출발 주소를 노드 IP로 바꾼다." },
+  { label: "응답 들어옴", summary: "reply tuple → 목적지 되돌림", on: ["server", "eth0", "pre"], src: "서버 IP", dst: "노드 IP → Pod IP", note: "PRE_ROUTING에서 conntrack이 reply 방향 tuple로 같은 항목을 찾아 목적지를 Pod IP로 되돌린다." },
+  { label: "소켓까지", summary: "10.244.1.0/24 dev cni0", on: ["route", "fwd", "post", "bridge", "peer", "veth", "sock"], src: "서버 IP", dst: "Pod IP", note: "라우팅 결정이 10.244.1.0/24 dev cni0를 고른다. Pod IP는 내 주소가 아니므로 7절의 규칙대로 FORWARD·POST_ROUTING을 지난 뒤 bridge → veth 짝 → Pod의 eth0 → 소켓 순서로 닿는다." },
 ];
 
 export default function PacketTraceViz() {
@@ -51,7 +51,7 @@ export default function PacketTraceViz() {
     <SceneShell
       eyebrow="패킷 한 벌 추적"
       title="첫 SYN이 Pod를 나가 서버까지 갔다가 응답으로 돌아오는 길"
-      description="진한 칸이 이번 장면에 지나는 자리이고, 위 줄은 그때 패킷의 주소입니다. 응답은 칸의 위아래 순서가 아니라 아래 글의 순서로 지납니다."
+      description="진한 칸이 이번 장면에 지나는 자리이고, 위 줄은 그때 패킷의 주소다. 응답은 칸의 위아래 순서가 아니라 아래 글의 순서대로 지난다."
       ariaLabel="Pod에서 나간 SYN과 응답이 지나는 자리와 주소 변화"
       scenes={SCENES}
       render={(active) => {

@@ -30,7 +30,7 @@ const SCENES: readonly Scene[] = [
     trailing: false,
     rows: ["nx", "nx", "nx", "ok"],
     count: "4 이름 × 2 = 8 질의",
-    note: "점이 2개라 ndots 5보다 적고 끝에 점도 없습니다. glibc는 search 목록 세 개를 차례로 붙여 묻고 셋 다 NXDOMAIN을 받은 뒤에야 이름 그대로 묻습니다. 이름마다 A와 AAAA를 보내므로 외부 이름 하나에 8번 질의합니다.",
+    note: "점이 2개라 ndots 5보다 적고 끝에 점도 없다. glibc는 search 목록 세 개를 차례로 붙여 묻고, 셋 다 NXDOMAIN을 받은 뒤에야 이름 그대로 묻는다. 이름마다 A와 AAAA를 보내므로 외부 이름 하나에 8번 질의한다.",
   },
   {
     label: "api.example.com. · 끝에 점",
@@ -39,7 +39,7 @@ const SCENES: readonly Scene[] = [
     trailing: true,
     rows: ["skip", "skip", "skip", "ok"],
     count: "1 이름 × 2 = 2 질의",
-    note: "끝의 점은 '절대 이름'이라는 표시입니다. __res_context_search는 trailing_dot이면 search를 건너뛰고 그대로 한 번만 묻습니다. 코드에서 외부 호스트를 FQDN에 점을 붙여 적으면 질의가 8에서 2로 줄어듭니다.",
+    note: "끝의 점은 '절대 이름'이라는 표시다. __res_context_search는 trailing_dot이면 search를 건너뛰고 그대로 한 번만 묻는다. 코드에서 외부 호스트를 FQDN에 점을 붙여 적으면 질의가 8에서 2로 줄어든다.",
   },
   {
     label: "data · 점 0개",
@@ -48,7 +48,7 @@ const SCENES: readonly Scene[] = [
     trailing: false,
     rows: ["ok", "skip", "skip", "skip"],
     count: "1 이름 × 2 = 2 질의",
-    note: "같은 네임스페이스의 Service 이름은 첫 search 항목 test.svc.cluster.local을 붙인 질의가 바로 응답을 받습니다. 짧은 이름이 클러스터 안에서는 가장 싼 이유이고, ndots:5가 이 경우를 위해 큰 값으로 잡혀 있습니다.",
+    note: "같은 네임스페이스의 Service 이름은 첫 search 항목 test.svc.cluster.local을 붙인 질의가 바로 응답을 받는다. 클러스터 안에서 짧은 이름이 가장 싼 까닭이며, ndots:5는 이 경우를 위해 크게 잡은 값이다.",
   },
   {
     label: "data.prod · 점 1개",
@@ -57,7 +57,7 @@ const SCENES: readonly Scene[] = [
     trailing: false,
     rows: ["nx", "ok", "skip", "skip"],
     count: "2 이름 × 2 = 4 질의",
-    note: "다른 네임스페이스 prod의 Service는 첫 항목을 붙인 data.prod.test.svc.cluster.local이 NXDOMAIN이고, 둘째 항목을 붙인 data.prod.svc.cluster.local이 응답합니다. ndots가 1이었다면 점이 하나 있으니 이름 그대로 먼저 물었을 것입니다.",
+    note: "다른 네임스페이스 prod의 Service는 첫 항목을 붙인 data.prod.test.svc.cluster.local이 NXDOMAIN이고, 둘째 항목을 붙인 data.prod.svc.cluster.local이 응답한다. ndots가 1이었다면 점이 하나 있으니 이름 그대로 먼저 물었을 것이다.",
   },
 ];
 
@@ -86,9 +86,9 @@ export default function DnsSearchNdotsViz() {
   return (
     <VizFrame
       eyebrow="resolv.conf search · ndots"
-      title="점이 ndots보다 적은 이름은 search 목록을 다 붙여 본 뒤에야 그대로 묻습니다"
-      description="왼쪽은 붙이는 search 항목(마지막 행은 이름 그대로), 오른쪽 두 칸은 A·AAAA 질의입니다. 빨강은 NXDOMAIN, 초록은 응답, 회색은 보내지 않은 질의입니다."
-      note="(가정) Pod가 네임스페이스 test에 있고 kubelet이 쓴 resolv.conf는 search test.svc.cluster.local svc.cluster.local cluster.local / options ndots:5입니다. 호스트 search 도메인은 없다고 둡니다. A·AAAA 동시 질의는 glibc 기본 동작입니다."
+      title="점이 ndots보다 적으면 search 목록을 다 붙여 본 뒤에야 그대로 묻는다"
+      description="왼쪽은 붙이는 search 항목(마지막 행은 이름 그대로), 오른쪽 두 칸은 A·AAAA 질의다. 빨강은 NXDOMAIN, 초록은 응답, 회색은 보내지 않은 질의다."
+      note="(가정) Pod가 네임스페이스 test에 있고 kubelet이 쓴 resolv.conf는 search test.svc.cluster.local svc.cluster.local cluster.local / options ndots:5다. 호스트 search 도메인은 없다고 둔다. A·AAAA 동시 질의는 glibc 기본 동작이다."
     >
       <div
         id={scenes.playbackId}

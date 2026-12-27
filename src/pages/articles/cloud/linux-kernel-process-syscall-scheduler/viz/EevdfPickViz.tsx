@@ -25,12 +25,12 @@ interface Scene {
 const MAX_V = 5; // 가상 시간 축 상한(ms)
 
 const SCENES: readonly Scene[] = [
-  { label: "t = 0, 둘 다 새로 들어옴", t: "0.00", vA: 0, vB: 0, dA: 0.75, dB: 2.29, V: 0, pick: "A", ranA: 0, ranB: 0, note: "vruntime은 둘 다 0이라 둘 다 자격이 있습니다. 마감은 A가 0 + 0.75 ms, B가 0 + 0.75 × 1024 ÷ 335 = 2.29 ms입니다. 더 이른 A를 고릅니다." },
-  { label: "A가 0.75 ms 씀", t: "0.75", vA: 0.75, vB: 0, dA: 1.5, dB: 2.29, V: 0.57, pick: "B", ranA: 0.75, ranB: 0, note: "A의 vruntime이 0.75가 되고 마감에 닿아 새 마감 1.5를 받습니다. V = 1024 × 0.75 ÷ 1359 = 0.57이라 A(0.75)는 자격을 잃고 B(0)만 남아 B가 뽑힙니다." },
-  { label: "B가 0.75 ms 씀", t: "1.50", vA: 0.75, vB: 2.29, dA: 1.5, dB: 4.58, V: 1.13, pick: "A", ranA: 0.75, ranB: 0.75, note: "같은 0.75 ms를 썼지만 B의 vruntime은 2.29만큼 늘었습니다. 가중치가 작아 가상 시간이 3.06배 빨리 흐르기 때문입니다. V = 1.13이라 A만 자격이 있습니다." },
-  { label: "A가 다시 0.75 ms", t: "2.25", vA: 1.5, vB: 2.29, dA: 2.25, dB: 4.58, V: 1.69, pick: "A", ranA: 1.5, ranB: 0.75, note: "A는 1.5, V는 1.69입니다. A는 아직 평균 아래라 자격이 있고 B(2.29)는 위라 없습니다. A가 또 뽑힙니다." },
-  { label: "A가 세 번째 0.75 ms", t: "3.00", vA: 2.25, vB: 2.29, dA: 3.0, dB: 4.58, V: 2.26, pick: "A", ranA: 2.25, ranB: 0.75, note: "A 2.25, V 2.26으로 아슬아슬하게 A가 자격을 지킵니다. B는 2.29로 여전히 평균 위입니다." },
-  { label: "A가 네 번째 0.75 ms", t: "3.75", vA: 3.0, vB: 2.29, dA: 3.75, dB: 4.58, V: 2.83, pick: "B", ranA: 3.0, ranB: 0.75, note: "A가 3.0으로 V 2.83을 넘어 자격을 잃고 B가 뽑힙니다. 3.75 ms 동안 A 3.0, B 0.75를 받아 80 : 20이고, 오래 돌리면 1024 : 335 = 75.3 : 24.7로 수렴합니다." },
+  { label: "t = 0, 둘 다 새로 들어옴", t: "0.00", vA: 0, vB: 0, dA: 0.75, dB: 2.29, V: 0, pick: "A", ranA: 0, ranB: 0, note: "vruntime은 둘 다 0이라 둘 다 자격이 있다. 마감은 A가 0 + 0.75 ms, B가 0 + 0.75 × 1024 ÷ 335 = 2.29 ms이므로 더 이른 A를 고른다." },
+  { label: "A가 0.75 ms 씀", t: "0.75", vA: 0.75, vB: 0, dA: 1.5, dB: 2.29, V: 0.57, pick: "B", ranA: 0.75, ranB: 0, note: "A의 vruntime이 0.75가 되고 마감에 닿아 새 마감 1.5를 받는다. V = 1024 × 0.75 ÷ 1359 = 0.57이라 A(0.75)는 자격을 잃고 B(0)만 남아 B가 뽑힌다." },
+  { label: "B가 0.75 ms 씀", t: "1.50", vA: 0.75, vB: 2.29, dA: 1.5, dB: 4.58, V: 1.13, pick: "A", ranA: 0.75, ranB: 0.75, note: "같은 0.75 ms를 썼지만 B의 vruntime은 2.29만큼 늘었다. 가중치가 작아 가상 시간이 3.06배 빨리 흐르기 때문이다. V = 1.13이라 A만 자격이 있다." },
+  { label: "A가 다시 0.75 ms", t: "2.25", vA: 1.5, vB: 2.29, dA: 2.25, dB: 4.58, V: 1.69, pick: "A", ranA: 1.5, ranB: 0.75, note: "A는 1.5, V는 1.69다. A는 아직 평균 아래라 자격이 있고 B(2.29)는 위라 없다. A가 또 뽑힌다." },
+  { label: "A가 세 번째 0.75 ms", t: "3.00", vA: 2.25, vB: 2.29, dA: 3.0, dB: 4.58, V: 2.26, pick: "A", ranA: 2.25, ranB: 0.75, note: "A 2.25, V 2.26으로 아슬아슬하게 A가 자격을 지킨다. B는 2.29로 여전히 평균 위." },
+  { label: "A가 네 번째 0.75 ms", t: "3.75", vA: 3.0, vB: 2.29, dA: 3.75, dB: 4.58, V: 2.83, pick: "B", ranA: 3.0, ranB: 0.75, note: "A가 3.0으로 V 2.83을 넘어 자격을 잃고 B가 뽑힌다. 3.75 ms 동안 A 3.0, B 0.75를 받아 80 : 20이고, 오래 돌리면 1024 : 335 = 75.3 : 24.7로 수렴한다." },
 ];
 
 const pct = (v: number) => `${Math.min(100, (v / MAX_V) * 100)}%`;
@@ -72,9 +72,9 @@ export default function EevdfPickViz() {
   return (
     <VizFrame
       eyebrow="EEVDF pick · 1 CPU · 2 tasks"
-      title="평균보다 덜 받은 작업 가운데 가상 마감이 가장 이른 것을 고릅니다"
-      description="막대는 가상 시간 축(0~5 ms)입니다. 진한 선이 vruntime, 점선이 가상 마감, 빨간 세로선이 가중 평균 V입니다. vruntime이 V 왼쪽이면 자격이 있습니다."
-      note="기본 slice 0.75 ms(sysctl_sched_base_slice), weight는 sched_prio_to_weight[]의 nice 0 = 1024, nice 5 = 335입니다. 두 작업 모두 CPU만 쓰고 잠들지 않는다고 가정했습니다."
+      title="평균보다 덜 받은 작업 가운데 가상 마감이 가장 이른 것을 고른다"
+      description="막대는 가상 시간 축(0~5 ms)이다. 진한 선이 vruntime, 점선이 가상 마감, 빨간 세로선이 가중 평균 V이고, vruntime이 V 왼쪽이면 자격이 있다."
+      note="기본 slice 0.75 ms(sysctl_sched_base_slice), weight는 sched_prio_to_weight[]의 nice 0 = 1024, nice 5 = 335다. 두 작업 모두 CPU만 쓰고 잠들지 않는다고 가정했다."
     >
       <div
         id={scenes.playbackId}

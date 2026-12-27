@@ -15,11 +15,11 @@ const BUSY = 1 - IDLE_AVG;
 const ONE_SECOND = [100, 20, 20, 20, 100, 20, 20, 20] as const;
 
 const SCENES = [
-  { label: "카운터 32줄", summary: `CPU 4 × mode ${MODES.length} = ${SERIES}줄`, note: "node_cpu_seconds_total은 CPU마다, mode마다 하나씩 있는 누적 초입니다. /proc/stat의 cpu 줄을 초 단위 counter로 내보낸 것이고, 한 줄 한 줄은 계속 늘어나기만 합니다." },
-  { label: "{mode=\"idle\"} · 쉰 시간만", summary: "32줄 → 4줄", note: "PromQL의 중괄호는 라벨로 줄을 고릅니다. 쉬는 시간만 남기면 CPU마다 한 줄씩 네 줄입니다." },
-  { label: "rate(…[1m]) · 뺄셈", summary: "네 줄 합 = 초당 2.4초", note: "rate()는 창 안에서 늘어난 양을 시간으로 나눠 '초당 몇 초 쉬었나'로 바꿉니다. 3절의 idle 2,400 tick은 24초이고 10초로 나누면 네 CPU 합이 2.4입니다. 줄별 값은 글에 없어 ?로 두었고, 같은 비율이 1분 내내 이어진다고 가정했습니다." },
-  { label: "avg 뒤 1에서 뺍니다", summary: `2.4 ÷ 4 = ${IDLE_AVG} → 1 − ${IDLE_AVG} = ${BUSY.toFixed(1)}`, note: "평균을 내면 CPU 하나가 쉰 비율 0.6이고, 1에서 빼면 바쁜 비율 0.4입니다. 3절에서 손으로 뺀 40%와 같은 값입니다." },
-  { label: "창이 다르면 숫자가 다릅니다", summary: "1초 창 100·20·20·20 / 1분 창 40", note: "mpstat 1은 1초 창이라 위상이 맞으면 폭주를 100%로 보여 주고, rate[1m]은 4초 주기 15번을 평균해 평평한 40%를 그립니다. 명령과 대시보드 숫자가 다른 흔한 이유 가운데 하나입니다." },
+  { label: "카운터 32줄", summary: `CPU 4 × mode ${MODES.length} = ${SERIES}줄`, note: "node_cpu_seconds_total은 CPU마다, mode마다 하나씩 있는 누적 초다. /proc/stat의 cpu 줄을 초 단위 counter로 내보낸 것이고, 한 줄 한 줄은 계속 늘어나기만 한다." },
+  { label: "{mode=\"idle\"} · 쉰 시간만", summary: "32줄 → 4줄", note: "PromQL의 중괄호는 라벨로 줄을 고른다. 쉬는 시간만 남기면 CPU마다 한 줄씩 네 줄이다." },
+  { label: "rate(…[1m]) · 뺄셈", summary: "네 줄 합 = 초당 2.4초", note: "rate()는 창 안에서 늘어난 양을 시간으로 나눠 '초당 몇 초 쉬었나'로 바꾼다. 3절의 idle 2,400 tick은 24초이고 10초로 나누면 네 CPU 합이 2.4다. 줄별 값은 글에 없어 ?로 두었고, 같은 비율이 1분 내내 이어진다고 가정했다." },
+  { label: "avg 뒤 1에서 뺀다", summary: `2.4 ÷ 4 = ${IDLE_AVG} → 1 − ${IDLE_AVG} = ${BUSY.toFixed(1)}`, note: "평균을 내면 CPU 하나가 쉰 비율 0.6이고, 1에서 빼면 바쁜 비율 0.4다. 3절에서 손으로 뺀 40%와 같은 값이다." },
+  { label: "창이 다르면 숫자가 다르다", summary: "1초 창 100·20·20·20 / 1분 창 40", note: "mpstat 1은 1초 창이라 위상이 맞으면 폭주를 100%로 보여 주지만, rate[1m]은 4초 주기 15번을 평균해 평평한 40%를 그린다. 명령과 대시보드 숫자가 다른 흔한 이유 가운데 하나다." },
 ] as const;
 
 const GX = 38;
@@ -41,8 +41,8 @@ export default function PromqlPipelineViz() {
   return (
     <SceneShell
       eyebrow="PromQL을 안쪽부터"
-      title="1 − avg(rate(…idle…))은 3절의 뺄셈을 안쪽부터 다시 합니다"
-      description="칸 하나가 Prometheus에 저장된 카운터 한 줄입니다. 같은 4 vCPU 서버의 (가정) 값으로 계산합니다."
+      title="1 − avg(rate(…idle…))은 3절의 뺄셈을 안쪽부터 다시 하는 셈"
+      description="칸 하나가 Prometheus에 저장된 카운터 한 줄이다. 같은 4 vCPU 서버의 (가정) 값으로 계산한다."
       ariaLabel="node_cpu_seconds_total 32줄에서 사용률 0.4까지의 PromQL 계산과 창 길이 비교"
       scenes={SCENES}
       render={(active) => (

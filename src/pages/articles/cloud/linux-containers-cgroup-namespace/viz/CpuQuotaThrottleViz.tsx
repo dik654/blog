@@ -38,7 +38,7 @@ const SCENES: readonly Scene[] = [
     showThrottle: false,
     showRun2: false,
     stat: "runtime 50,000µs",
-    note: "cpu.max가 \"50000 100000\"이면 커널은 100ms 주기가 시작될 때마다 이 cgroup의 runtime을 50ms로 채웁니다. 아직 아무 스레드도 돌지 않았습니다.",
+    note: "cpu.max가 \"50000 100000\"이면 커널은 100ms 주기가 시작될 때마다 이 cgroup의 runtime을 50ms로 채운다. 아직 아무 스레드도 돌지 않았다.",
   },
   {
     label: "4 스레드가 함께 돈다",
@@ -47,7 +47,7 @@ const SCENES: readonly Scene[] = [
     showThrottle: false,
     showRun2: false,
     stat: "12.5ms × 4 = 50ms 소진",
-    note: "요청 하나가 네 스레드로 나뉘어 각각 15ms씩 CPU를 써야 합니다. 네 CPU에서 동시에 돌면 벽시계 12.5ms가 지날 때 네 스레드 합이 50ms에 닿아 runtime이 0이 됩니다.",
+    note: "요청 하나가 네 스레드로 나뉘어 각각 15ms씩 CPU를 써야 한다. 네 CPU에서 동시에 돌면 벽시계 12.5ms가 지날 때 네 스레드 합이 50ms에 닿아 runtime이 0이 된다.",
   },
   {
     label: "throttled · 87.5ms 대기",
@@ -56,7 +56,7 @@ const SCENES: readonly Scene[] = [
     showThrottle: true,
     showRun2: false,
     stat: "nr_throttled +1",
-    note: "runtime이 0이라 네 스레드 모두 run queue에서 내려옵니다. 각 스레드에 2.5ms씩 일이 남았지만 노드 CPU가 놀고 있어도 100ms까지 기다립니다. 이 구간이 cpu.stat의 throttled_usec에 쌓입니다.",
+    note: "runtime이 0이라 네 스레드 모두 run queue에서 내려온다. 각 스레드에 2.5ms씩 일이 남았는데도 노드 CPU가 놀고 있든 말든 100ms까지 기다린다. cpu.stat의 throttled_usec에는 네 CPU run queue의 이 구간이 각각 더해져 4 × 87.5 = 350ms가 쌓인다.",
   },
   {
     label: "다음 주기 · 남은 10ms 처리",
@@ -65,7 +65,7 @@ const SCENES: readonly Scene[] = [
     showThrottle: true,
     showRun2: true,
     stat: "완료 102.5ms · 사용 60ms",
-    note: "100ms에 period timer가 runtime을 다시 50ms로 채우고 throttle을 풉니다. 남은 2.5ms × 4 = 10ms를 쓰고 요청이 끝납니다. 15ms짜리 일이 102.5ms 걸렸고, 이 1초에 요청이 둘뿐이면 평균 사용률은 120ms ÷ 1,000ms = 12%입니다.",
+    note: "100ms에 period timer가 runtime을 다시 50ms로 채우고 throttle을 푼다. 남은 2.5ms × 4 = 10ms를 쓰면 요청이 끝난다. 15ms짜리 일이 102.5ms 걸렸고, 이 1초에 요청이 둘뿐이면 평균 사용률은 120ms ÷ 1,000ms = 12%다.",
   },
 ];
 
@@ -78,9 +78,9 @@ export default function CpuQuotaThrottleViz() {
   return (
     <VizFrame
       eyebrow="CFS bandwidth"
-      title="quota는 주기마다 채워지고, 여러 스레드가 함께 쓰면 벽시계보다 빨리 바닥납니다"
-      description="가로는 벽시계 0~200ms, 네 줄은 네 스레드입니다. 파란 칸은 CPU를 쓰는 시간, 빗금 칸은 quota가 바닥나 멈춘 시간, 위쪽 막대는 이 주기에 남은 runtime입니다."
-      note="(가정) cpu.max 50000 100000, 요청 하나 = 4 스레드 × 15ms, 노드에 빈 CPU가 넉넉하다고 둡니다. 5ms slice 단위로 나눠 받는 세부는 생략했습니다."
+      title="quota는 주기마다 채워지고, 여러 스레드가 함께 쓰면 벽시계보다 빨리 바닥난다"
+      description="가로는 벽시계 0~200ms, 네 줄은 네 스레드다. 파란 칸은 CPU를 쓰는 시간, 빗금 칸은 quota가 바닥나 멈춘 시간, 위쪽 막대는 이 주기에 남은 runtime이다."
+      note="(가정) cpu.max 50000 100000, 요청 하나 = 4 스레드 × 15ms, 노드에 빈 CPU가 넉넉하다고 둔다. 5ms slice 단위로 나눠 받는 세부는 생략했다."
     >
       <div
         id={scenes.playbackId}

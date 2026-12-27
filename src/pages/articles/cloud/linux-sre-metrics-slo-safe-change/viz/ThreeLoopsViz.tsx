@@ -11,18 +11,18 @@ const LOOPS = [
 ] as const;
 
 const SCENES = [
-  { label: "관측 고리", summary: "지표를 두 묶음으로", note: "사용자가 겪는 것으로 호출하고, 서버가 보여 주는 것은 호출된 사람이 원인을 좁히는 대시보드가 됩니다." },
-  { label: "변경 고리", summary: "경로를 하나로", note: "비교 결과로 다음 단계로 갈지 정하고, 원하는 상태와 실제 상태를 주기적으로 맞춰 봅니다." },
-  { label: "노동 고리", summary: "수작업을 세고 묶기", note: "손으로 반복하고, 자동화할 수 있고, 끝나도 서비스가 나아지지 않고, 서버 수에 비례해 느는 일을 셉니다." },
-  { label: "노동에서 변경으로", summary: "자동화도 변경", note: "자동화도 변경이라 변경 고리를 통과해야 합니다. 패치 자동화인 unattended-upgrades는 수작업을 없앴지만 문(gate) 없이 돌아 사고가 됐습니다." },
+  { label: "관측 고리", summary: "지표를 두 묶음으로", note: "사용자가 겪는 것으로 호출하고, 서버가 보여 주는 것은 호출된 사람이 원인을 좁히는 대시보드가 된다." },
+  { label: "변경 고리", summary: "경로를 하나로", note: "비교 결과를 보고 다음 단계로 갈지 정하며, 원하는 상태와 실제 상태를 주기적으로 맞춰 본다." },
+  { label: "노동 고리", summary: "수작업을 세고 묶기", note: "손으로 반복하고, 자동화할 수 있고, 끝나도 서비스가 나아지지 않고, 서버 수에 비례해 느는 일을 센다." },
+  { label: "노동에서 변경으로", summary: "자동화도 변경", note: "자동화도 변경이라 변경 고리를 지나야 한다. 패치 자동화인 unattended-upgrades는 수작업을 없앴지만 문(gate) 없이 돌다가 사고가 됐다." },
 ] as const;
 
 export default function ThreeLoopsViz() {
   return (
     <SceneShell
       eyebrow="서버 운영 지도"
-      title="관측·변경·노동 세 고리는 각자 돌고, 자동화에서 만납니다"
-      description="번호는 고리 안의 순서입니다. 강조된 묶음이 지금 보는 고리입니다."
+      title="관측·변경·노동 세 고리는 각자 돌고, 자동화에서 만난다"
+      description="번호는 고리 안의 순서이고, 강조된 묶음이 지금 보는 고리다."
       ariaLabel="관측, 변경, 노동 세 고리의 단계와 자동화가 변경 고리로 들어가는 연결"
       scenes={SCENES}
       render={(active) => (
@@ -43,7 +43,7 @@ export default function ThreeLoopsViz() {
                   </ol>
                 </div>
                 {loopIndex === 1 && (
-                  <p className={`mt-1 text-center text-xs font-bold ${active === 3 ? "text-red-700 dark:text-red-400" : "invisible"}`} aria-hidden={active !== 3}>↑ 노동 고리의 자동화가 변경 고리로 들어갑니다</p>
+                  <p className={`mt-1 text-center text-xs font-bold ${active === 3 ? "text-red-700 dark:text-red-400" : "invisible"}`} aria-hidden={active !== 3}>↑ 노동 고리의 자동화가 변경 고리로 들어간다</p>
                 )}
               </div>
             );

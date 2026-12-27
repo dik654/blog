@@ -20,18 +20,18 @@ const ROUTES: readonly { octets: readonly number[]; bits: number; dev: string }[
 const RULES = ["0→local", "32766→main", "32767→default"] as const;
 
 const SCENES: readonly Scene[] = [
-  { label: "표 고르기", summary: "local에 없음 → main", dest: [10, 244, 1, 9], chosen: -1, showMatch: false, note: "규칙을 우선순위 순으로 봅니다. 규칙 0의 local 표에서 10.244.1.9는 내 주소가 아니라 못 찾고, 다음 규칙이 main 표를 가리킵니다. 아래가 그 표(가정)입니다." },
-  { label: "10.244.1.9", summary: "셋 다 맞음 → /24", dest: [10, 244, 1, 9], chosen: 0, showMatch: true, note: "/24는 앞 24비트, 곧 앞 세 칸이 같아야 맞습니다. 세 경로가 모두 맞지만 가장 긴 /24를 골라 cni0로 갑니다. 이것이 longest prefix match입니다." },
-  { label: "10.244.3.5", summary: "/24 탈락 → /16", dest: [10, 244, 3, 5], chosen: 1, showMatch: true, note: "셋째 칸이 3과 1로 달라 /24는 맞지 않습니다. 남은 것 가운데 가장 긴 /16을 골라 터널 장치 tunl0으로 갑니다." },
-  { label: "8.8.8.8", summary: "/0만 맞음 → eth0", dest: [8, 8, 8, 8], chosen: 2, showMatch: true, note: "첫 칸부터 달라 /24와 /16은 맞지 않습니다. /0은 같아야 할 칸이 없어 무엇이든 맞으므로 기본 경로를 타고 eth0으로 나갑니다." },
+  { label: "표 고르기", summary: "local에 없음 → main", dest: [10, 244, 1, 9], chosen: -1, showMatch: false, note: "규칙을 우선순위 순으로 본다. 규칙 0의 local 표에서 10.244.1.9는 내 주소가 아니라 찾지 못하고, 다음 규칙이 main 표를 가리킨다. 아래가 그 표(가정)다." },
+  { label: "10.244.1.9", summary: "셋 다 맞음 → /24", dest: [10, 244, 1, 9], chosen: 0, showMatch: true, note: "/24는 앞 24비트, 곧 앞 세 칸이 같아야 맞는다. 세 경로가 모두 맞지만 가장 긴 /24를 골라 cni0로 가는데, 이것이 longest prefix match다." },
+  { label: "10.244.3.5", summary: "/24 탈락 → /16", dest: [10, 244, 3, 5], chosen: 1, showMatch: true, note: "셋째 칸이 3과 1로 달라 /24는 맞지 않는다. 남은 것 가운데 가장 긴 /16을 골라 터널 장치 tunl0으로 간다." },
+  { label: "8.8.8.8", summary: "/0만 맞음 → eth0", dest: [8, 8, 8, 8], chosen: 2, showMatch: true, note: "첫 칸부터 달라 /24와 /16은 맞지 않는다. /0은 같아야 할 칸이 없어 무엇이든 맞으므로 기본 경로를 타고 eth0으로 나간다." },
 ];
 
 export default function LongestPrefixViz() {
   return (
     <SceneShell
       eyebrow="longest prefix match"
-      title="prefix는 앞에서 몇 칸이 같아야 하는지를 정합니다"
-      description="칸 하나가 IPv4 주소의 8비트이고, 이 표의 prefix가 8의 배수라 칸으로 딱 떨어집니다. 진한 칸이 목적지와 같아야 하는 자리이고, ✕는 달라서 탈락한 칸입니다."
+      title="prefix는 앞에서 몇 칸이 같아야 하는지를 정한다"
+      description="칸 하나가 IPv4 주소의 8비트이고, 이 표의 prefix는 8의 배수라 칸으로 딱 떨어진다. 진한 칸이 목적지와 같아야 하는 자리이고, ✕는 달라서 탈락한 칸이다."
       ariaLabel="라우팅 규칙 목록과 main 표에서 가장 긴 prefix를 고르는 과정"
       scenes={SCENES}
       render={(active) => {

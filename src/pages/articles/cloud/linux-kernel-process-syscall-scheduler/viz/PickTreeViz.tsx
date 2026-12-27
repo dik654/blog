@@ -46,11 +46,11 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "트리의 모양", summary: "왼쪽일수록 마감이 이릅니다", here: null, visited: [], skipped: [], picked: null, test: "V = 2.54 · v ≤ V면 자격 있음", note: "(가정) a·b·c·d·f는 nice 0, e·g는 nice 5이고 도는 작업은 따로 없습니다. 마감은 v에 slice 몫을 더한 값, V는 일곱 작업의 가중 평균입니다. '최소'는 자기와 그 아래 가지(서브트리)를 통틀어 가장 작은 vruntime입니다." },
-  { label: "d에서 왼쪽 가지를 봅니다", summary: "b의 최소 2.60 > V 2.54", here: "d", visited: ["d"], skipped: ["b", "a", "c"], picked: null, test: "왼쪽 가지 최소 2.60 > 2.54 → 건너뜀", note: "가지에서 가장 작은 vruntime조차 V를 넘으므로 그 가지에 자격 있는 작업은 없습니다. a·b·c를 하나씩 보지 않고 통째로 건너뜁니다." },
-  { label: "d 자신을 검사합니다", summary: "2.75 > 2.54 → 오른쪽으로", here: "d", visited: ["d"], skipped: ["b", "a", "c"], picked: null, test: "d의 v 2.75 > 2.54 → 자격 없음", note: "왼쪽 가지가 빠졌으니 현재 노드를 검사합니다. d도 자격이 없어 오른쪽으로 내려갑니다." },
-  { label: "f에서 왼쪽 가지를 봅니다", summary: "e의 최소 1.25 ≤ V 2.54", here: "f", visited: ["d", "f"], skipped: ["b", "a", "c"], picked: null, test: "왼쪽 가지 최소 1.25 ≤ 2.54 → 왼쪽으로", note: "왼쪽 가지에 자격 있는 작업이 있습니다. 왼쪽이 마감이 더 이르므로 f 자신을 검사하지 않고 바로 왼쪽으로 갑니다." },
-  { label: "e를 고릅니다", summary: "자격 있는 최단 마감 3.54", here: "e", visited: ["d", "f", "e"], skipped: ["b", "a", "c"], picked: "e", test: "e의 v 1.25 ≤ 2.54 → 선택", note: "e에는 왼쪽 가지가 없어 자신을 검사하고 고릅니다. g도 자격이 있지만 마감 3.59로 더 늦어 볼 필요가 없습니다. 일곱 개 가운데 세 노드만 거쳤습니다." },
+  { label: "트리의 모양", summary: "왼쪽일수록 마감이 이르다", here: null, visited: [], skipped: [], picked: null, test: "V = 2.54 · v ≤ V면 자격 있음", note: "(가정) a·b·c·d·f는 nice 0, e·g는 nice 5이고 도는 작업은 따로 없다. 마감은 v에 slice 몫을 더한 값, V는 일곱 작업의 가중 평균이고, '최소'는 자기와 그 아래 가지(서브트리)를 통틀어 가장 작은 vruntime이다." },
+  { label: "d에서 왼쪽 가지 확인", summary: "b의 최소 2.60 > V 2.54", here: "d", visited: ["d"], skipped: ["b", "a", "c"], picked: null, test: "왼쪽 가지 최소 2.60 > 2.54 → 건너뜀", note: "가지에서 가장 작은 vruntime조차 V를 넘으므로 그 가지에 자격 있는 작업은 없다. a·b·c를 하나씩 보지 않고 통째로 건너뛴다." },
+  { label: "d 자신을 검사", summary: "2.75 > 2.54 → 오른쪽으로", here: "d", visited: ["d"], skipped: ["b", "a", "c"], picked: null, test: "d의 v 2.75 > 2.54 → 자격 없음", note: "왼쪽 가지가 빠졌으니 현재 노드를 검사한다. d도 자격이 없어 오른쪽으로 내려간다." },
+  { label: "f에서 왼쪽 가지 확인", summary: "e의 최소 1.25 ≤ V 2.54", here: "f", visited: ["d", "f"], skipped: ["b", "a", "c"], picked: null, test: "왼쪽 가지 최소 1.25 ≤ 2.54 → 왼쪽으로", note: "왼쪽 가지에 자격 있는 작업이 있다. 왼쪽이 마감이 더 이르므로 f 자신을 검사하지 않고 바로 왼쪽으로 간다." },
+  { label: "e를 선택", summary: "자격 있는 최단 마감 3.54", here: "e", visited: ["d", "f", "e"], skipped: ["b", "a", "c"], picked: "e", test: "e의 v 1.25 ≤ 2.54 → 선택", note: "e에는 왼쪽 가지가 없어 자신을 검사하고 고른다. g도 자격이 있지만 마감 3.59로 더 늦어 볼 필요가 없다. 일곱 개 가운데 세 노드만 거쳤다." },
 ];
 
 const nodeOf = (id: Id) => NODES.find((node) => node.id === id) ?? NODES[0];
@@ -59,8 +59,8 @@ export default function PickTreeViz() {
   return (
     <SceneShell
       eyebrow="pick_eevdf · 트리 탐색"
-      title="가지의 최소 vruntime 하나로 자격 없는 작업을 통째로 건너뜁니다"
-      description="(가정) 탐색 순서를 보이려고 고른 값이고 단위는 ms입니다. 파란 테두리가 지나온 길, 점선이 건너뛴 가지입니다."
+      title="가지의 최소 vruntime 하나로 자격 없는 작업을 통째로 건너뛴다"
+      description="(가정) 탐색 순서를 보이려고 고른 값이고 단위는 ms다. 파란 테두리가 지나온 길, 점선이 건너뛴 가지."
       ariaLabel="가상 마감 순서로 정렬된 트리에서 자격 있는 최단 마감 작업을 찾는 과정"
       scenes={SCENES}
       render={(active) => {

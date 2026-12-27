@@ -2,19 +2,19 @@ import SceneShell from "./SceneShell";
 
 /**
  * 본문 대응: #need — 손으로 바꾼 설정은 기록이 남지 않고, 선언 파일과 실제 환경이 어긋난다.
- * #overview의 "급한 수동 수정은 다음 배포에서 다시 덮였습니다"를 시간 순서로 푼다.
+ * #overview의 "급히 손으로 고친 내용은 다음 배포에서 다시 덮였다"를 시간 순서로 푼다.
  * 설정 값 A·B는 설명용 가정이다.
  */
 type Cell = { value: string; tone: "same" | "diff" | "lost" | "fixed" };
 
 const SCENES = [
   {
-    label: "파일과 환경이 같습니다",
+    label: "파일과 환경이 같은 상태",
     summary: "선언 A = 실제 A",
     file: { value: "설정 A", tone: "same" },
     env: { value: "설정 A", tone: "same" },
     log: ["선언 파일 v1 검토·적용"],
-    note: "자원의 원하는 상태를 파일에 적고 그대로 적용한 상태입니다. 이 설정은 파일만 봐도 실제 값을 알 수 있습니다.",
+    note: "자원의 원하는 상태를 파일에 적고 그대로 적용했다. 이때 이 설정은 파일만 봐도 실제 값을 알 수 있다.",
   },
   {
     label: "장애 중 운영 화면에서 손으로 수정",
@@ -22,7 +22,7 @@ const SCENES = [
     file: { value: "설정 A", tone: "diff" },
     env: { value: "설정 B", tone: "diff" },
     log: ["선언 파일 v1 검토·적용", "(운영 화면에서 손으로 A → B)"],
-    note: "급히 운영 화면에서 B로 바꿨습니다. 누가 무엇을 바꿨는지 파일에 남지 않았고, 선언(A)과 실제(B)가 어긋났습니다. 이 어긋남을 드리프트(drift)라고 부릅니다.",
+    note: "급히 운영 화면에서 B로 바꾸면 누가 무엇을 바꿨는지 파일에 남지 않고, 선언(A)과 실제(B)가 어긋난다. 이 어긋남이 드리프트(drift)다.",
   },
   {
     label: "다음 배포가 파일대로 다시 적용하면",
@@ -30,7 +30,7 @@ const SCENES = [
     file: { value: "설정 A", tone: "same" },
     env: { value: "설정 A", tone: "lost" },
     log: ["선언 파일 v1 검토·적용", "(운영 화면에서 손으로 A → B)", "다음 배포: 파일의 A를 다시 적용"],
-    note: "다음 배포가 이 설정을 파일에 적힌 A로 다시 적용하면, 파일에 없던 B는 덮입니다. 1절 사건에서 수동 수정이 덮인 순서입니다. 도구가 추적하지 못하는 속성이라면 수동 변경이 그대로 남을 수도 있습니다(8절).",
+    note: "다음 배포가 이 설정을 파일에 적힌 A로 다시 적용하면 파일에 없던 B는 덮이는데, 1절 사건에서 수동 수정이 사라진 순서가 이것이다. 도구가 추적하지 못하는 속성이라면 수동 변경이 그대로 남을 수도 있다(8절).",
   },
   {
     label: "수정을 파일에 넣고 계획을 검토",
@@ -38,7 +38,7 @@ const SCENES = [
     file: { value: "설정 B", tone: "fixed" },
     env: { value: "설정 B", tone: "fixed" },
     log: ["선언 파일 v2: A → B 검토", "변경 계획 확인: 수정 1건", "작은 환경 시험 뒤 적용"],
-    note: "수정을 파일에 적어 검토·버전 관리하면 다음 배포도 B를 유지합니다. 적용 전에는 변경 계획을 검토하고 작은 환경에서 시험합니다. 코드로 만들었다고 저절로 안전해지지는 않습니다.",
+    note: "수정을 파일에 적어 검토하고 버전을 관리하면 다음 배포도 B를 유지한다. 적용 전에는 변경 계획을 검토하고 작은 환경에서 시험해야 하는데, 코드로 만들었다고 저절로 안전해지지는 않기 때문이다.",
   },
 ] as const satisfies readonly { label: string; summary: string; file: Cell; env: Cell; log: readonly string[]; note: string }[];
 
@@ -64,8 +64,8 @@ export default function ManualFixOverwriteViz() {
   return (
     <SceneShell
       eyebrow="선언과 실제"
-      title="손으로 고친 설정은 다음 배포에서 덮일 수 있습니다"
-      description="왼쪽은 검토·버전 관리되는 선언 파일, 오른쪽은 실제 운영 환경입니다. 설정 A·B는 설명용 가정입니다."
+      title="손으로 고친 설정은 다음 배포에서 덮일 수 있다"
+      description="왼쪽은 검토·버전 관리되는 선언 파일, 오른쪽은 실제 운영 환경이다. 설정 A·B는 설명용 가정이다."
       ariaLabel="수동 수정이 선언 파일과 어긋난 뒤 다음 배포에서 덮이는 순서"
       scenes={SCENES}
       render={(active) => {

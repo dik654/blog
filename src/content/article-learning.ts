@@ -264374,10 +264374,10 @@ export const ARTICLE_LEARNING: Readonly<
   "cloud/cloud-compute-selection": {
     entryLevel: false,
     entryNote:
-      "하루 8만6400건을 건당 0.2초 처리하면 총 실행 4.8시간이지만 피크는 초당 100건입니다.",
+      "하루 8만6400건을 건당 0.2초에 처리하면 총 실행은 4.8시간인데, 피크는 초당 100건이다.",
     recursiveTeaching: true,
     coreIdea:
-      "VM·컨테이너·PaaS·함수는 실행 수명, 상태, 피크, 시작 지연, 필요한 제어권과 팀이 맡을 운영 부담을 맞춰 고릅니다.",
+      "VM·컨테이너·PaaS·함수는 실행 수명, 상태, 피크, 시작 지연, 필요한 제어권, 팀이 맡을 운영 부담을 맞춰 고른다.",
     assumedKnowledge: [
       {
         id: "cloud-failure-scope-elasticity",
@@ -264387,11 +264387,11 @@ export const ARTICLE_LEARNING: Readonly<
     introducedHere: [
       {
         id: "cloud-compute-unit-selection",
-        role: "하루 총 4.8시간이지만 피크 초당 100건인 작업에 VM·컨테이너·PaaS·함수 중 무엇이 맞는지 수명·동시성으로 고릅니다.",
+        role: "하루 총 4.8시간이지만 피크는 초당 100건인 작업에 VM·컨테이너·PaaS·함수 중 무엇이 맞는지를 수명·동시성으로 고른다.",
       },
       {
         id: "stateless-horizontal-scaling",
-        role: "상태를 공유 저장소로 빼서 피크 초당 100건을 복제본 여러 개에 나눠 받을 수 있게 합니다.",
+        role: "상태를 공유 저장소로 빼서 피크 초당 100건을 복제본 여러 개가 나눠 받게 한다.",
       },
     ],
     conceptExplanations: [
@@ -264399,55 +264399,55 @@ export const ARTICLE_LEARNING: Readonly<
         id: "cloud-compute-unit-selection",
         sectionId: "names",
         intuition:
-          "작업 수명·제어권·동시성·시작 지연과 운영 역량으로 VM·컨테이너·PaaS·함수 후보를 줄이는 판단입니다.",
+          "작업 수명·제어권·동시성·시작 지연과 운영 역량을 따져 VM·컨테이너·PaaS·함수 후보를 줄이는 판단이다.",
         workedExample:
-          "짧고 드문 무상태 이벤트는 함수, 운영체제 제어가 필요한 장기 작업은 VM을 우선 비교합니다.",
+          "짧고 드문 무상태 이벤트는 함수를, 운영체제 제어가 필요한 장기 작업은 VM을 먼저 비교한다.",
         boundary:
-          "가격표의 실행 단가만으로 전송·로그·운영 인력 비용을 알 수 없습니다.",
+          "가격표의 실행 단가만으로는 전송·로그·운영 인력 비용을 알 수 없다.",
         causalTrace: {
           answer:
-            "Cloud compute unit selection은 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶습니다.",
+            "Cloud compute unit selection은 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶은 말이다.",
           followUpQuestion:
-            "그 판단을 실제 요청이나 변경에 어느 순서로 적용해야 하나요?",
+            "그 판단은 실제 요청이나 변경에 어떤 순서로 적용해야 할까?",
           bottleneck:
-            "서비스 이름과 설정을 나열하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵습니다.",
+            "서비스 이름과 설정을 늘어놓기만 하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵다.",
           mechanism:
-            "짧고 드문 무상태 이벤트는 함수, 운영체제 제어가 필요한 장기 작업은 VM을 우선 비교합니다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록합니다.",
+            "짧고 드문 무상태 이벤트는 함수를, 운영체제 제어가 필요한 장기 작업은 VM을 먼저 비교한다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록한다.",
           remainingCost:
-            "가격표의 실행 단가만으로 전송·로그·운영 인력 비용을 알 수 없습니다.",
+            "가격표의 실행 단가만으로는 전송·로그·운영 인력 비용을 알 수 없다.",
           decisionRule:
-            "공식 범위와 실제 요구를 모두 만족하고 남는 운영 비용을 설명할 수 있는 선택만 남깁니다.",
+            "공식 범위와 실제 요구를 모두 만족하면서 남는 운영 비용까지 설명할 수 있는 선택만 남긴다.",
         },
       },
       {
         id: "stateless-horizontal-scaling",
         sectionId: "names",
         intuition:
-          "요청 사이에 필요한 상태를 공유 데이터 서비스로 빼고 실행 복제본을 늘려 부하를 나누는 방식입니다.",
+          "요청 사이에 필요한 상태를 공유 데이터 서비스로 빼고 실행 복제본을 늘려 부하를 나누는 방식이다.",
         workedExample:
-          "장바구니를 로컬 메모리 대신 공유 저장소에 두어 어느 복제본도 처리하게 합니다.",
+          "장바구니를 로컬 메모리가 아닌 공유 저장소에 두어 어느 복제본이든 처리하게 한다.",
         boundary:
-          "상태 외부화는 네트워크 지연과 공유 저장소 병목을 새로 만듭니다.",
+          "상태를 외부화하면 네트워크 지연과 공유 저장소 병목이 새로 생긴다.",
         causalTrace: {
           answer:
-            "Stateless horizontal scaling은 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶습니다.",
+            "Stateless horizontal scaling은 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶은 말이다.",
           followUpQuestion:
-            "그 판단을 실제 요청이나 변경에 어느 순서로 적용해야 하나요?",
+            "그 판단은 실제 요청이나 변경에 어떤 순서로 적용해야 할까?",
           bottleneck:
-            "서비스 이름과 설정을 나열하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵습니다.",
+            "서비스 이름과 설정을 늘어놓기만 하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵다.",
           mechanism:
-            "장바구니를 로컬 메모리 대신 공유 저장소에 두어 어느 복제본도 처리하게 합니다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록합니다.",
+            "장바구니를 로컬 메모리가 아닌 공유 저장소에 두어 어느 복제본이든 처리하게 한다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록한다.",
           remainingCost:
-            "상태 외부화는 네트워크 지연과 공유 저장소 병목을 새로 만듭니다.",
+            "상태를 외부화하면 네트워크 지연과 공유 저장소 병목이 새로 생긴다.",
           decisionRule:
-            "공식 범위와 실제 요구를 모두 만족하고 남는 운영 비용을 설명할 수 있는 선택만 남깁니다.",
+            "공식 범위와 실제 요구를 모두 만족하면서 남는 운영 비용까지 설명할 수 있는 선택만 남긴다.",
         },
       },
     ],
     conceptStages: [
       {
         label: "요구와 작은 사례",
-        relation: "요구를 수치와 행동으로 고정합니다.",
+        relation: "요구를 수치와 행동으로 고정한다.",
         concepts: [
           "cloud-failure-scope-elasticity",
           "cloud-compute-unit-selection",
@@ -264455,7 +264455,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "판단 절차",
-        relation: "서비스 이름 전에 역할·범위·실패 경계를 순서대로 적용합니다.",
+        relation: "서비스 이름을 보기 전에 역할·범위·실패 경계를 순서대로 적용한다.",
         concepts: [
           "cloud-compute-unit-selection",
           "stateless-horizontal-scaling",
@@ -264463,7 +264463,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "공식 범위와 검증",
-        relation: "공식 가이드와 실제 실습 결과로 선택을 다시 확인합니다.",
+        relation: "공식 가이드와 실제 실습 결과로 선택을 다시 확인한다.",
         concepts: [
           "cloud-compute-unit-selection",
           "stateless-horizontal-scaling",
@@ -264474,9 +264474,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "하루 8만6400건을 건당 0.2초 처리하면 총 실행 4.8시간이지만 피크는 초당 100건입니다. 계산이나 순서를 다시 쓰고 각 수의 뜻을 설명하세요.",
+          "하루 8만6400건을 건당 0.2초에 처리하면 총 실행은 4.8시간인데, 피크는 초당 100건이다. 계산이나 순서를 다시 쓰고 각 수의 뜻을 설명해 보자.",
         answerChecklist: [
-          "하루 8만6400건을 건당 0.2초 처리하면 총 실행 4.8시간이지만 피크는 초당 100건입니다.",
+          "하루 8만6400건을 건당 0.2초에 처리하면 총 실행은 4.8시간인데, 피크는 초당 100건이다.",
           "설명용 가정과 공식 시험 수치 구분",
           "입력과 출력 단위",
         ],
@@ -264486,10 +264486,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Cloud compute unit selection의 역할을 본문 사례로 설명하세요.",
+          "Cloud compute unit selection의 역할을 본문 사례로 설명해 보자.",
         answerChecklist: [
-          "작업 수명·제어권·동시성·시작 지연과 운영 역량으로 VM·컨테이너·PaaS·함수 후보를 줄이는 판단입니다.",
-          "짧고 드문 무상태 이벤트는 함수, 운영체제 제어가 필요한 장기 작업은 VM을 우선 비교합니다.",
+          "작업 수명·제어권·동시성·시작 지연과 운영 역량을 따져 VM·컨테이너·PaaS·함수 후보를 줄이는 판단이다.",
+          "짧고 드문 무상태 이벤트는 함수를, 운영체제 제어가 필요한 장기 작업은 VM을 먼저 비교한다.",
         ],
         requiredConcepts: ["cloud-compute-unit-selection"],
         sectionId: "names",
@@ -264497,10 +264497,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Stateless horizontal scaling이 앞 단계의 결과를 어떻게 이어받는지 설명하세요.",
+          "Stateless horizontal scaling은 앞에서 나온 결과를 어떻게 이어받을까?",
         answerChecklist: [
-          "요청 사이에 필요한 상태를 공유 데이터 서비스로 빼고 실행 복제본을 늘려 부하를 나누는 방식입니다.",
-          "장바구니를 로컬 메모리 대신 공유 저장소에 두어 어느 복제본도 처리하게 합니다.",
+          "요청 사이에 필요한 상태를 공유 데이터 서비스로 빼고 실행 복제본을 늘려 부하를 나누는 방식이다.",
+          "장바구니를 로컬 메모리가 아닌 공유 저장소에 두어 어느 복제본이든 처리하게 한다.",
         ],
         requiredConcepts: [
           "cloud-compute-unit-selection",
@@ -264511,9 +264511,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "AWS · Choosing an AWS compute service이 이 글에서 직접 뒷받침하는 범위를 설명하세요.",
+          "AWS · Choosing an AWS compute service가 이 글에서 직접 뒷받침하는 범위는 어디까지일까?",
         answerChecklist: [
-          "워크로드 요구에 따른 AWS 컴퓨팅 선택을 확인합니다.",
+          "워크로드 요구에 따른 AWS 컴퓨팅 선택을 확인한다.",
           "공식 문서의 현재 범위",
           "설명용 가정과 분리",
         ],
@@ -264523,9 +264523,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Microsoft Learn · Choose an Azure compute service을 첫 자료와 함께 읽어야 하는 이유를 설명하세요.",
+          "Microsoft Learn · Choose an Azure compute service를 첫 자료와 함께 읽어야 하는 이유는 무엇일까?",
         answerChecklist: [
-          "Azure 컴퓨팅 의사결정 트리를 확인합니다.",
+          "Azure 컴퓨팅 의사결정 트리를 확인한다.",
           "공급자 또는 역할 비교",
           "최신 날짜 재확인",
         ],
@@ -264534,9 +264534,9 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Stateless horizontal scaling의 적용 경계를 한 가지 쓰세요.",
+        question: "Stateless horizontal scaling의 적용 경계를 한 가지 써 보자.",
         answerChecklist: [
-          "상태 외부화는 네트워크 지연과 공유 저장소 병목을 새로 만듭니다.",
+          "상태를 외부화하면 네트워크 지연과 공유 저장소 병목이 새로 생긴다.",
           "요구 조건 확인",
           "운영 결과 측정",
         ],
@@ -264546,7 +264546,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "본문의 수요·시간·자원 수를 두 배로 바꾸고 선택 절차를 다시 실행하세요.",
+          "본문의 수요·시간·자원 수를 두 배로 바꾸고 선택 절차를 다시 실행해 보자.",
         answerChecklist: [
           "바꾼 값과 단위",
           "후보 재평가",
@@ -264562,7 +264562,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "본문 경로에서 한 권한·네트워크·배포 실패를 넣고 첫 실패 관문을 찾는 진단 순서를 쓰세요.",
+          "본문 경로에 권한·네트워크·배포 실패 중 하나를 넣고 첫 실패 관문을 찾는 진단 순서를 써 보자.",
         answerChecklist: [
           "실패 가정",
           "관문 순서",
@@ -264578,7 +264578,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "공식 가이드의 변경일이 갱신됐을 때 이 글에서 다시 확인할 주장과 자료를 적으세요.",
+          "공식 가이드의 변경일이 갱신됐을 때 이 글에서 다시 확인할 주장과 자료를 적어 보자.",
         answerChecklist: [
           "시험 코드와 상태",
           "영역 비중",
@@ -264594,7 +264594,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 글의 판단을 보여 주는 취업용 실습 하나를 설계하고 성공·실패 증거를 정하세요.",
+          "이 글의 판단을 보여 주는 취업용 실습을 하나 설계하고 성공·실패 증거를 정해 보자.",
         answerChecklist: [
           "요구 조건",
           "IaC 또는 재현 절차",
@@ -264613,28 +264613,28 @@ export const ARTICLE_LEARNING: Readonly<
         title: "AWS · Choosing an AWS compute service",
         href: "https://docs.aws.amazon.com/decision-guides/latest/compute-on-aws-how-to-choose/compute-on-aws-how-to-choose.html",
         problem:
-          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 합니다.",
-        contribution: "워크로드 요구에 따른 AWS 컴퓨팅 선택을 확인합니다.",
+          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 한다.",
+        contribution: "워크로드 요구에 따른 AWS 컴퓨팅 선택을 확인한다.",
         assumptions:
-          "공식 가이드도 비포괄적일 수 있으며 시험 접수 전 현재 버전과 변경일을 다시 확인합니다.",
+          "공식 가이드도 비포괄적일 수 있으며 시험 접수 전 현재 버전과 변경일을 다시 확인한다.",
         evidenceScope:
-          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 사용합니다.",
+          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 사용한다.",
         notClaim:
-          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻이 아닙니다.",
+          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻이 아니다.",
         sectionId: "source",
       },
       {
         title: "Microsoft Learn · Choose an Azure compute service",
         href: "https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/compute-decision-tree",
         problem:
-          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 합니다.",
-        contribution: "Azure 컴퓨팅 의사결정 트리를 확인합니다.",
+          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 한다.",
+        contribution: "Azure 컴퓨팅 의사결정 트리를 확인한다.",
         assumptions:
-          "공식 가이드도 비포괄적일 수 있으며 시험 접수 전 현재 버전과 변경일을 다시 확인합니다.",
+          "공식 가이드도 비포괄적일 수 있으며 시험 접수 전 현재 버전과 변경일을 다시 확인한다.",
         evidenceScope:
-          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 사용합니다.",
+          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 사용한다.",
         notClaim:
-          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻이 아닙니다.",
+          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻이 아니다.",
         sectionId: "comparison",
       },
     ],
@@ -264642,10 +264642,10 @@ export const ARTICLE_LEARNING: Readonly<
   "cloud/cloud-storage-database-selection": {
     entryLevel: false,
     entryNote:
-      "주문 100건은 200KB이고 사진 1천 장은 2GB이므로 거래 데이터와 객체를 분리합니다.",
+      "주문 100건은 200KB이고 사진 1천 장은 2GB이므로 거래 데이터와 객체를 분리한다.",
     recursiveTeaching: true,
     coreIdea:
-      "저장소는 읽고 쓰는 단위, 질의와 관계, 일관성, 지연·내구성·복구와 비용 약속을 데이터 종류마다 따로 맞춰 고릅니다.",
+      "저장소는 읽고 쓰는 단위, 질의와 관계, 일관성, 지연·내구성·복구와 비용 약속을 데이터 종류마다 따로 맞춰 고른다.",
     assumedKnowledge: [
       {
         id: "cloud-failure-scope-elasticity",
@@ -264655,11 +264655,11 @@ export const ARTICLE_LEARNING: Readonly<
     introducedHere: [
       {
         id: "cloud-data-access-pattern",
-        role: "주문 100건 200KB와 사진 1천 장 2GB의 읽기·쓰기 방식 차이로 저장 모델을 고릅니다.",
+        role: "주문 100건 200KB와 사진 1천 장 2GB는 읽고 쓰는 방식이 다르다는 점에서 저장 모델을 고른다.",
       },
       {
         id: "cloud-replication-backup-separation",
-        role: "복제는 지금 상태를 살려 두고 백업은 과거 시점으로 되돌린다는 차이를 서로 다른 장애에 연결합니다.",
+        role: "복제는 지금 상태를 살려 두고 백업은 과거 시점으로 되돌린다는 차이를 서로 다른 장애에 연결한다.",
       },
     ],
     conceptExplanations: [
@@ -264667,55 +264667,55 @@ export const ARTICLE_LEARNING: Readonly<
         id: "cloud-data-access-pattern",
         sectionId: "names",
         intuition:
-          "어떤 키와 조건으로 어느 단위를 얼마나 자주 읽고 쓰는지를 기록해 저장 모델과 분할을 정하는 입력입니다.",
+          "어떤 키와 조건으로 어느 단위를 얼마나 자주 읽고 쓰는지를 기록해 저장 모델과 분할을 정하는 입력이다.",
         workedExample:
-          "주문 번호와 고객별 최근 주문 질의는 관계·인덱스 요구를 만듭니다.",
+          "주문 번호와 고객별 최근 주문 질의는 관계·인덱스 요구를 만든다.",
         boundary:
-          "현재 접근만 최적화하면 새 질의가 비싼 재구성을 요구할 수 있습니다.",
+          "현재 접근만 최적화하면 새 질의가 비싼 재구성을 요구할 수 있다.",
         causalTrace: {
           answer:
-            "Cloud data access pattern은 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶습니다.",
+            "Cloud data access pattern은 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶은 것이다.",
           followUpQuestion:
-            "그 판단을 실제 요청이나 변경에 어느 순서로 적용해야 하나요?",
+            "그 판단은 실제 요청이나 변경에 어느 순서로 적용해야 할까?",
           bottleneck:
-            "서비스 이름과 설정을 나열하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵습니다.",
+            "서비스 이름과 설정을 나열하기만 하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵다.",
           mechanism:
-            "주문 번호와 고객별 최근 주문 질의는 관계·인덱스 요구를 만듭니다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록합니다.",
+            "주문 번호와 고객별 최근 주문 질의는 관계·인덱스 요구를 만든다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록한다.",
           remainingCost:
-            "현재 접근만 최적화하면 새 질의가 비싼 재구성을 요구할 수 있습니다.",
+            "현재 접근만 최적화하면 새 질의가 비싼 재구성을 요구할 수 있다.",
           decisionRule:
-            "공식 범위와 실제 요구를 모두 만족하고 남는 운영 비용을 설명할 수 있는 선택만 남깁니다.",
+            "공식 범위와 실제 요구를 모두 만족하고 남는 운영 비용을 설명할 수 있는 선택만 남긴다.",
         },
       },
       {
         id: "cloud-replication-backup-separation",
         sectionId: "names",
         intuition:
-          "현재 상태의 가용성을 높이는 복제와 과거 시점으로 되돌리는 백업·버전 기록을 다른 실패에 연결하는 원칙입니다.",
+          "현재 상태의 가용성을 높이는 복제와 과거 시점으로 되돌리는 백업·버전 기록을 서로 다른 실패에 연결하는 원칙이다.",
         workedExample:
-          "장치 고장은 복제로 넘기고 잘못된 삭제는 독립 백업에서 복원합니다.",
+          "장치 고장은 복제로 넘기고 잘못된 삭제는 독립 백업에서 복원한다.",
         boundary:
-          "사본이 존재해도 키·권한·복원 시간이 맞지 않으면 목표를 지키지 못합니다.",
+          "사본이 존재해도 키·권한·복원 시간이 맞지 않으면 목표를 지키지 못한다.",
         causalTrace: {
           answer:
-            "Cloud replication–backup separation은 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶습니다.",
+            "Cloud replication–backup separation은 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶은 것이다.",
           followUpQuestion:
-            "그 판단을 실제 요청이나 변경에 어느 순서로 적용해야 하나요?",
+            "그 판단은 실제 요청이나 변경에 어느 순서로 적용해야 할까?",
           bottleneck:
-            "서비스 이름과 설정을 나열하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵습니다.",
+            "서비스 이름과 설정을 나열하기만 하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵다.",
           mechanism:
-            "장치 고장은 복제로 넘기고 잘못된 삭제는 독립 백업에서 복원합니다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록합니다.",
+            "장치 고장은 복제로 넘기고 잘못된 삭제는 독립 백업에서 복원한다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록한다.",
           remainingCost:
-            "사본이 존재해도 키·권한·복원 시간이 맞지 않으면 목표를 지키지 못합니다.",
+            "사본이 존재해도 키·권한·복원 시간이 맞지 않으면 목표를 지키지 못한다.",
           decisionRule:
-            "공식 범위와 실제 요구를 모두 만족하고 남는 운영 비용을 설명할 수 있는 선택만 남깁니다.",
+            "공식 범위와 실제 요구를 모두 만족하고 남는 운영 비용을 설명할 수 있는 선택만 남긴다.",
         },
       },
     ],
     conceptStages: [
       {
         label: "요구와 작은 사례",
-        relation: "요구를 수치와 행동으로 고정합니다.",
+        relation: "요구를 수치와 행동으로 고정한다.",
         concepts: [
           "cloud-failure-scope-elasticity",
           "cloud-data-access-pattern",
@@ -264723,7 +264723,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "판단 절차",
-        relation: "서비스 이름 전에 역할·범위·실패 경계를 순서대로 적용합니다.",
+        relation: "서비스 이름보다 먼저 역할·범위·실패 경계를 순서대로 적용한다.",
         concepts: [
           "cloud-data-access-pattern",
           "cloud-replication-backup-separation",
@@ -264731,7 +264731,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "공식 범위와 검증",
-        relation: "공식 가이드와 실제 실습 결과로 선택을 다시 확인합니다.",
+        relation: "공식 가이드와 실제 실습 결과로 선택을 다시 확인한다.",
         concepts: [
           "cloud-data-access-pattern",
           "cloud-replication-backup-separation",
@@ -264742,9 +264742,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "주문 100건은 200KB이고 사진 1천 장은 2GB이므로 거래 데이터와 객체를 분리합니다. 계산이나 순서를 다시 쓰고 각 수의 뜻을 설명하세요.",
+          "주문 100건은 200KB이고 사진 1천 장은 2GB이므로 거래 데이터와 객체를 분리한다. 계산이나 순서를 다시 쓰고 각 수의 뜻을 설명해 보자.",
         answerChecklist: [
-          "주문 100건은 200KB이고 사진 1천 장은 2GB이므로 거래 데이터와 객체를 분리합니다.",
+          "주문 100건은 200KB이고 사진 1천 장은 2GB이므로 거래 데이터와 객체를 분리한다.",
           "설명용 가정과 공식 시험 수치 구분",
           "입력과 출력 단위",
         ],
@@ -264753,10 +264753,10 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Cloud data access pattern의 역할을 본문 사례로 설명하세요.",
+        question: "Cloud data access pattern의 역할을 본문 사례로 설명해 보자.",
         answerChecklist: [
-          "어떤 키와 조건으로 어느 단위를 얼마나 자주 읽고 쓰는지를 기록해 저장 모델과 분할을 정하는 입력입니다.",
-          "주문 번호와 고객별 최근 주문 질의는 관계·인덱스 요구를 만듭니다.",
+          "어떤 키와 조건으로 어느 단위를 얼마나 자주 읽고 쓰는지를 기록해 저장 모델과 분할을 정하는 입력이다.",
+          "주문 번호와 고객별 최근 주문 질의는 관계·인덱스 요구를 만든다.",
         ],
         requiredConcepts: ["cloud-data-access-pattern"],
         sectionId: "names",
@@ -264764,10 +264764,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Cloud replication–backup separation이 앞 단계의 결과를 어떻게 이어받는지 설명하세요.",
+          "Cloud replication–backup separation은 앞 단계의 결과를 어떻게 이어받는지 설명해 보자.",
         answerChecklist: [
-          "현재 상태의 가용성을 높이는 복제와 과거 시점으로 되돌리는 백업·버전 기록을 다른 실패에 연결하는 원칙입니다.",
-          "장치 고장은 복제로 넘기고 잘못된 삭제는 독립 백업에서 복원합니다.",
+          "현재 상태의 가용성을 높이는 복제와 과거 시점으로 되돌리는 백업·버전 기록을 서로 다른 실패에 연결하는 원칙이다.",
+          "장치 고장은 복제로 넘기고 잘못된 삭제는 독립 백업에서 복원한다.",
         ],
         requiredConcepts: [
           "cloud-data-access-pattern",
@@ -264778,9 +264778,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "AWS database decision guide이 이 글에서 직접 뒷받침하는 범위를 설명하세요.",
+          "AWS database decision guide가 이 글에서 직접 뒷받침하는 범위는 어디까지일까?",
         answerChecklist: [
-          "접근 패턴과 운영 요구에 따른 AWS 데이터베이스 선택을 확인합니다.",
+          "접근 패턴과 운영 요구에 따른 AWS 데이터베이스 선택을 확인한다.",
           "공식 문서의 현재 범위",
           "설명용 가정과 분리",
         ],
@@ -264790,9 +264790,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Microsoft Learn · Data store models을 첫 자료와 함께 읽어야 하는 이유를 설명하세요.",
+          "Microsoft Learn · Data store models를 첫 자료와 함께 읽어야 하는 이유는 무엇일까?",
         answerChecklist: [
-          "관계형·키값·문서·객체 저장 모델을 비교합니다.",
+          "관계형·키값·문서·객체 저장 모델을 비교한다.",
           "공급자 또는 역할 비교",
           "최신 날짜 재확인",
         ],
@@ -264802,9 +264802,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Cloud replication–backup separation의 적용 경계를 한 가지 쓰세요.",
+          "Cloud replication–backup separation의 적용 경계를 한 가지 써 보자.",
         answerChecklist: [
-          "사본이 존재해도 키·권한·복원 시간이 맞지 않으면 목표를 지키지 못합니다.",
+          "사본이 존재해도 키·권한·복원 시간이 맞지 않으면 목표를 지키지 못한다.",
           "요구 조건 확인",
           "운영 결과 측정",
         ],
@@ -264814,7 +264814,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "본문의 수요·시간·자원 수를 두 배로 바꾸고 선택 절차를 다시 실행하세요.",
+          "본문의 수요·시간·자원 수를 두 배로 바꾸고 선택 절차를 다시 실행해 보자.",
         answerChecklist: [
           "바꾼 값과 단위",
           "후보 재평가",
@@ -264830,7 +264830,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "본문 경로에서 한 권한·네트워크·배포 실패를 넣고 첫 실패 관문을 찾는 진단 순서를 쓰세요.",
+          "본문 경로에 권한·네트워크·배포 실패 하나를 넣고 첫 실패 관문을 찾는 진단 순서를 써 보자.",
         answerChecklist: [
           "실패 가정",
           "관문 순서",
@@ -264846,7 +264846,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "공식 가이드의 변경일이 갱신됐을 때 이 글에서 다시 확인할 주장과 자료를 적으세요.",
+          "공식 가이드의 변경일이 갱신됐다면 이 글에서 다시 확인할 주장과 자료는 무엇인가?",
         answerChecklist: [
           "시험 코드와 상태",
           "영역 비중",
@@ -264862,7 +264862,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 글의 판단을 보여 주는 취업용 실습 하나를 설계하고 성공·실패 증거를 정하세요.",
+          "이 글의 판단을 보여 주는 취업용 실습 하나를 설계하고 성공·실패 증거를 정해 보자.",
         answerChecklist: [
           "요구 조건",
           "IaC 또는 재현 절차",
@@ -264881,29 +264881,29 @@ export const ARTICLE_LEARNING: Readonly<
         title: "AWS database decision guide",
         href: "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/databases-on-aws-how-to-choose.html",
         problem:
-          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 합니다.",
+          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 한다.",
         contribution:
-          "접근 패턴과 운영 요구에 따른 AWS 데이터베이스 선택을 확인합니다.",
+          "접근 패턴과 운영 요구에 따른 AWS 데이터베이스 선택을 확인한다.",
         assumptions:
-          "공식 가이드도 비포괄적일 수 있으며 시험 접수 전 현재 버전과 변경일을 다시 확인합니다.",
+          "공식 가이드도 비포괄적일 수 있으며 시험 접수 전에 현재 버전과 변경일을 다시 확인한다.",
         evidenceScope:
-          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 사용합니다.",
+          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 사용한다.",
         notClaim:
-          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻이 아닙니다.",
+          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻이 아니다.",
         sectionId: "source",
       },
       {
         title: "Microsoft Learn · Data store models",
         href: "https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models",
         problem:
-          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 합니다.",
-        contribution: "관계형·키값·문서·객체 저장 모델을 비교합니다.",
+          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 한다.",
+        contribution: "관계형·키값·문서·객체 저장 모델을 비교한다.",
         assumptions:
-          "공식 가이드도 비포괄적일 수 있으며 시험 접수 전 현재 버전과 변경일을 다시 확인합니다.",
+          "공식 가이드도 비포괄적일 수 있으며 시험 접수 전에 현재 버전과 변경일을 다시 확인한다.",
         evidenceScope:
-          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 사용합니다.",
+          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 사용한다.",
         notClaim:
-          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻이 아닙니다.",
+          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻이 아니다.",
         sectionId: "comparison",
       },
     ],
@@ -264911,10 +264911,10 @@ export const ARTICLE_LEARNING: Readonly<
   "cloud/cloud-reliability-observability-iac": {
     entryLevel: false,
     entryNote:
-      "12시 장애에서 RPO 15분, RTO 60분을 정해 11시45분 이후 손실과 13시 복구 마감을 검증합니다.",
+      "12시 장애에서 RPO 15분, RTO 60분을 정해 11시45분 이후 손실과 13시 복구 마감을 검증한다.",
     recursiveTeaching: true,
     coreIdea:
-      "허용할 중단과 데이터 손실을 숫자로 정하고 관측·반복 배포·백업·전환과 비용 경보를 연결한 뒤 실제 고장으로 검증해야 운영 목표가 됩니다.",
+      "허용할 중단과 데이터 손실을 숫자로 정하고 관측·반복 배포·백업·전환과 비용 경보를 연결한 뒤 실제 고장으로 검증해야 운영 목표가 된다.",
     assumedKnowledge: [
       {
         id: "cloud-replication-backup-separation",
@@ -264924,11 +264924,11 @@ export const ARTICLE_LEARNING: Readonly<
     introducedHere: [
       {
         id: "rpo-rto-recovery-loop",
-        role: "12시 장애에서 RPO 15분·RTO 60분을 목표로 정하고 실제 복구 결과를 그 목표와 비교합니다.",
+        role: "12시 장애에서 RPO 15분·RTO 60분을 목표로 정하고 실제 복구 결과를 그 목표와 비교한다.",
       },
       {
         id: "cloud-observability-iac-loop",
-        role: "지표·로그·추적으로 원인을 찾고 인프라 코드로 바꾸거나 되돌린 뒤 같은 지표로 다시 확인합니다.",
+        role: "지표·로그·추적으로 원인을 찾고 인프라 코드로 바꾸거나 되돌린 뒤 같은 지표로 다시 확인한다.",
       },
     ],
     conceptExplanations: [
@@ -264936,54 +264936,54 @@ export const ARTICLE_LEARNING: Readonly<
         id: "rpo-rto-recovery-loop",
         sectionId: "names",
         intuition:
-          "허용 데이터 손실 구간과 복구 시간을 정하고 탐지·전환·복원 뒤 실제 결과를 목표와 비교하는 운영 고리입니다.",
-        workedExample: "주문은 15분치까지만 잃고 60분 안에 다시 엽니다.",
+          "허용 데이터 손실 구간과 복구 시간을 정하고 탐지·전환·복원 뒤 실제 결과를 목표와 비교하는 운영 고리다.",
+        workedExample: "주문은 15분치까지만 잃고 60분 안에 다시 연다.",
         boundary:
-          "백업 주기와 복제본 수만으로 실제 RPO·RTO 충족을 보장하지 않습니다.",
+          "백업 주기와 복제본 수만으로는 실제 RPO·RTO 충족을 보장하지 않는다.",
         causalTrace: {
           answer:
-            "RPO/RTO recovery loop은 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶습니다.",
+            "RPO/RTO recovery loop는 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶는다.",
           followUpQuestion:
-            "그 판단을 실제 요청이나 변경에 어느 순서로 적용해야 하나요?",
+            "그 판단을 실제 요청이나 변경에 어느 순서로 적용해야 할까?",
           bottleneck:
-            "서비스 이름과 설정을 나열하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵습니다.",
+            "서비스 이름과 설정을 나열하기만 하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵다.",
           mechanism:
-            "주문은 15분치까지만 잃고 60분 안에 다시 엽니다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록합니다.",
+            "주문은 15분치까지만 잃고 60분 안에 다시 연다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록한다.",
           remainingCost:
-            "백업 주기와 복제본 수만으로 실제 RPO·RTO 충족을 보장하지 않습니다.",
+            "백업 주기와 복제본 수만으로는 실제 RPO·RTO 충족을 보장하지 않는다.",
           decisionRule:
-            "공식 범위와 실제 요구를 모두 만족하고 남는 운영 비용을 설명할 수 있는 선택만 남깁니다.",
+            "공식 범위와 실제 요구를 모두 만족하고 남는 운영 비용을 설명할 수 있는 선택만 남긴다.",
         },
       },
       {
         id: "cloud-observability-iac-loop",
         sectionId: "names",
         intuition:
-          "지표·로그·추적으로 이상과 원인을 찾고 선언한 인프라 코드로 안전하게 변경·되돌린 뒤 결과를 다시 측정하는 과정입니다.",
+          "지표·로그·추적으로 이상과 원인을 찾고 선언한 인프라 코드로 안전하게 변경·되돌린 뒤 결과를 다시 측정하는 과정이다.",
         workedExample:
-          "오류율 경보 뒤 최근 배포를 되돌리고 Bicep·CloudFormation 상태를 맞춥니다.",
+          "오류율 경보 뒤 최근 배포를 되돌리고 Bicep·CloudFormation 상태를 맞춘다.",
         boundary:
-          "자동화는 잘못된 설정도 빠르게 퍼뜨릴 수 있어 단계 배포와 중단 기준이 필요합니다.",
+          "자동화는 잘못된 설정도 빠르게 퍼뜨릴 수 있어 단계 배포와 중단 기준이 필요하다.",
         causalTrace: {
           answer:
-            "Cloud observability and IaC loop은 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶습니다.",
+            "Cloud observability and IaC loop는 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶는다.",
           followUpQuestion:
-            "그 판단을 실제 요청이나 변경에 어느 순서로 적용해야 하나요?",
+            "그 판단을 실제 요청이나 변경에 어느 순서로 적용해야 할까?",
           bottleneck:
-            "서비스 이름과 설정을 나열하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵습니다.",
+            "서비스 이름과 설정을 나열하기만 하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵다.",
           mechanism:
-            "오류율 경보 뒤 최근 배포를 되돌리고 Bicep·CloudFormation 상태를 맞춥니다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록합니다.",
+            "오류율 경보 뒤 최근 배포를 되돌리고 Bicep·CloudFormation 상태를 맞춘다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록한다.",
           remainingCost:
-            "자동화는 잘못된 설정도 빠르게 퍼뜨릴 수 있어 단계 배포와 중단 기준이 필요합니다.",
+            "자동화는 잘못된 설정도 빠르게 퍼뜨릴 수 있어 단계 배포와 중단 기준이 필요하다.",
           decisionRule:
-            "공식 범위와 실제 요구를 모두 만족하고 남는 운영 비용을 설명할 수 있는 선택만 남깁니다.",
+            "공식 범위와 실제 요구를 모두 만족하고 남는 운영 비용을 설명할 수 있는 선택만 남긴다.",
         },
       },
     ],
     conceptStages: [
       {
         label: "요구와 작은 사례",
-        relation: "요구를 수치와 행동으로 고정합니다.",
+        relation: "요구를 수치와 행동으로 고정한다.",
         concepts: [
           "cloud-replication-backup-separation",
           "rpo-rto-recovery-loop",
@@ -264991,12 +264991,12 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "판단 절차",
-        relation: "서비스 이름 전에 역할·범위·실패 경계를 순서대로 적용합니다.",
+        relation: "서비스 이름을 고르기 전에 역할·범위·실패 경계를 순서대로 적용한다.",
         concepts: ["rpo-rto-recovery-loop", "cloud-observability-iac-loop"],
       },
       {
         label: "공식 범위와 검증",
-        relation: "공식 가이드와 실제 실습 결과로 선택을 다시 확인합니다.",
+        relation: "공식 가이드와 실제 실습 결과로 선택을 다시 확인한다.",
         concepts: ["rpo-rto-recovery-loop", "cloud-observability-iac-loop"],
       },
     ],
@@ -265004,9 +265004,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "12시 장애에서 RPO 15분, RTO 60분을 정해 11시45분 이후 손실과 13시 복구 마감을 검증합니다. 계산이나 순서를 다시 쓰고 각 수의 뜻을 설명하세요.",
+          "12시 장애에서 RPO 15분, RTO 60분을 정해 11시45분 이후 손실과 13시 복구 마감을 검증한다. 계산이나 순서를 다시 쓰고 각 수의 뜻을 설명해 보자.",
         answerChecklist: [
-          "12시 장애에서 RPO 15분, RTO 60분을 정해 11시45분 이후 손실과 13시 복구 마감을 검증합니다.",
+          "12시 장애에서 RPO 15분, RTO 60분을 정해 11시45분 이후 손실과 13시 복구 마감을 검증한다.",
           "설명용 가정과 공식 시험 수치 구분",
           "입력과 출력 단위",
         ],
@@ -265015,10 +265015,10 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "RPO/RTO recovery loop의 역할을 본문 사례로 설명하세요.",
+        question: "RPO/RTO recovery loop의 역할을 본문 사례로 설명해 보자.",
         answerChecklist: [
-          "허용 데이터 손실 구간과 복구 시간을 정하고 탐지·전환·복원 뒤 실제 결과를 목표와 비교하는 운영 고리입니다.",
-          "주문은 15분치까지만 잃고 60분 안에 다시 엽니다.",
+          "허용 데이터 손실 구간과 복구 시간을 정하고 탐지·전환·복원 뒤 실제 결과를 목표와 비교하는 운영 고리다.",
+          "주문은 15분치까지만 잃고 60분 안에 다시 연다.",
         ],
         requiredConcepts: ["rpo-rto-recovery-loop"],
         sectionId: "names",
@@ -265026,10 +265026,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Cloud observability and IaC loop이 앞 단계의 결과를 어떻게 이어받는지 설명하세요.",
+          "Cloud observability and IaC loop는 앞 단계의 결과를 어떻게 이어받는지 설명해 보자.",
         answerChecklist: [
-          "지표·로그·추적으로 이상과 원인을 찾고 선언한 인프라 코드로 안전하게 변경·되돌린 뒤 결과를 다시 측정하는 과정입니다.",
-          "오류율 경보 뒤 최근 배포를 되돌리고 Bicep·CloudFormation 상태를 맞춥니다.",
+          "지표·로그·추적으로 이상과 원인을 찾고 선언한 인프라 코드로 안전하게 변경·되돌린 뒤 결과를 다시 측정하는 과정이다.",
+          "오류율 경보 뒤 최근 배포를 되돌리고 Bicep·CloudFormation 상태를 맞춘다.",
         ],
         requiredConcepts: [
           "rpo-rto-recovery-loop",
@@ -265040,9 +265040,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "AWS Well-Architected Framework pillars이 이 글에서 직접 뒷받침하는 범위를 설명하세요.",
+          "AWS Well-Architected Framework pillars는 이 글에서 무엇을 직접 뒷받침하는지 그 범위를 설명해 보자.",
         answerChecklist: [
-          "AWS의 여섯 설계 관점과 교환을 확인합니다.",
+          "AWS의 여섯 설계 관점과 교환을 확인한다.",
           "공식 문서의 현재 범위",
           "설명용 가정과 분리",
         ],
@@ -265052,9 +265052,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Azure Well-Architected Framework을 첫 자료와 함께 읽어야 하는 이유를 설명하세요.",
+          "Azure Well-Architected Framework를 첫 자료와 함께 읽어야 하는 이유는 무엇일까?",
         answerChecklist: [
-          "Azure의 다섯 설계 관점과 교환을 확인합니다.",
+          "Azure의 다섯 설계 관점과 교환을 확인한다.",
           "공급자 또는 역할 비교",
           "최신 날짜 재확인",
         ],
@@ -265064,9 +265064,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Cloud observability and IaC loop의 적용 경계를 한 가지 쓰세요.",
+          "Cloud observability and IaC loop의 적용 경계를 한 가지 써 보자.",
         answerChecklist: [
-          "자동화는 잘못된 설정도 빠르게 퍼뜨릴 수 있어 단계 배포와 중단 기준이 필요합니다.",
+          "자동화는 잘못된 설정도 빠르게 퍼뜨릴 수 있어 단계 배포와 중단 기준이 필요하다.",
           "요구 조건 확인",
           "운영 결과 측정",
         ],
@@ -265076,7 +265076,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "본문의 수요·시간·자원 수를 두 배로 바꾸고 선택 절차를 다시 실행하세요.",
+          "본문의 수요·시간·자원 수를 두 배로 바꾸고 선택 절차를 다시 실행해 보자.",
         answerChecklist: [
           "바꾼 값과 단위",
           "후보 재평가",
@@ -265092,7 +265092,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "본문 경로에서 한 권한·네트워크·배포 실패를 넣고 첫 실패 관문을 찾는 진단 순서를 쓰세요.",
+          "본문 경로에 권한·네트워크·배포 실패 하나를 넣고 첫 실패 관문을 찾는 진단 순서를 써 보자.",
         answerChecklist: [
           "실패 가정",
           "관문 순서",
@@ -265108,7 +265108,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "공식 가이드의 변경일이 갱신됐을 때 이 글에서 다시 확인할 주장과 자료를 적으세요.",
+          "공식 가이드의 변경일이 갱신됐을 때 이 글에서 다시 확인할 주장과 자료를 적어 보자.",
         answerChecklist: [
           "시험 코드와 상태",
           "영역 비중",
@@ -265124,7 +265124,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 글의 판단을 보여 주는 취업용 실습 하나를 설계하고 성공·실패 증거를 정하세요.",
+          "이 글의 판단을 보여 주는 취업용 실습 하나를 설계하고 성공·실패 증거를 정해 보자.",
         answerChecklist: [
           "요구 조건",
           "IaC 또는 재현 절차",
@@ -265143,28 +265143,28 @@ export const ARTICLE_LEARNING: Readonly<
         title: "AWS Well-Architected Framework pillars",
         href: "https://docs.aws.amazon.com/wellarchitected/2025-02-25/framework/the-pillars-of-the-framework.html",
         problem:
-          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 합니다.",
-        contribution: "AWS의 여섯 설계 관점과 교환을 확인합니다.",
+          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 한다.",
+        contribution: "AWS의 여섯 설계 관점과 교환을 확인한다.",
         assumptions:
-          "공식 가이드도 비포괄적일 수 있으며 시험 접수 전 현재 버전과 변경일을 다시 확인합니다.",
+          "공식 가이드도 비포괄적일 수 있으며 시험 접수 전 현재 버전과 변경일을 다시 확인한다.",
         evidenceScope:
-          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 사용합니다.",
+          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 사용한다.",
         notClaim:
-          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻이 아닙니다.",
+          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻이 아니다.",
         sectionId: "source",
       },
       {
         title: "Azure Well-Architected Framework",
         href: "https://learn.microsoft.com/en-us/azure/well-architected/what-is-well-architected-framework",
         problem:
-          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 합니다.",
-        contribution: "Azure의 다섯 설계 관점과 교환을 확인합니다.",
+          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 한다.",
+        contribution: "Azure의 다섯 설계 관점과 교환을 확인한다.",
         assumptions:
-          "공식 가이드도 비포괄적일 수 있으며 시험 접수 전 현재 버전과 변경일을 다시 확인합니다.",
+          "공식 가이드도 비포괄적일 수 있으며 시험 접수 전 현재 버전과 변경일을 다시 확인한다.",
         evidenceScope:
-          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 사용합니다.",
+          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 사용한다.",
         notClaim:
-          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻이 아닙니다.",
+          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻이 아니다.",
         sectionId: "comparison",
       },
     ],
@@ -271255,614 +271255,614 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "cloud/linux-kernel-process-syscall-scheduler": {
     entryNote:
-      "프로그램이 파일을 읽고 쓰며 ps·top을 본 적이 있는 정도를 알고 들어옵니다. CPU 2개 서버의 웹 서버 스레드 넷과 nice 5 배치 작업 하나를 끝까지 따라가며 시스템 콜 경계·clone 비트·R/S/D/Z·가중치·EEVDF 선택을 Linux v6.12 원문으로 확인합니다.",
+      "프로그램이 파일을 읽고 쓰며 ps·top을 본 적이 있는 정도면 충분하다. CPU 2개 서버의 웹 서버 스레드 넷과 nice 5 배치 작업 하나를 끝까지 따라가며 시스템 콜 경계·clone 비트·R/S/D/Z·가중치·EEVDF 선택을 Linux v6.12 원문으로 확인한다.",
     coreIdea:
-      "프로그램은 시스템 콜이라는 좁은 문으로만 커널에 부탁하고, 커널은 스레드와 프로세스를 모두 task로 보며 R·S·D·Z 상태를 매깁니다. CPU에 올라가는 것은 R 가운데 EEVDF가 고른 것이고, 고르는 규칙은 nice를 가중치로 바꿔 '평균보다 덜 받은 작업 중 가상 마감이 가장 이른 것'입니다. load는 R과 D를 함께 셉니다.",
+      "프로그램은 시스템 콜이라는 좁은 문으로만 커널에 부탁하고, 커널은 스레드와 프로세스를 모두 task로 보며 R·S·D·Z 상태를 매긴다. CPU에 올라가는 것은 R 가운데 EEVDF가 고른 것인데, nice를 가중치로 바꿔 '평균보다 덜 받은 작업 중 가상 마감이 가장 이른 것'을 고르는 규칙이다. load는 R과 D를 함께 센다.",
     assumedKnowledge: [
-      { id: "linux-syscall-host-kernel-path", role: "컨테이너 안이라도 시스템 콜은 호스트 커널로 간다는 사실을 경계 설명의 출발점으로 씁니다." },
-      { id: "process-zombie-wait-reaping", role: "fork·exec·wait의 생애를 알고 있다고 보고 Z 상태의 뜻만 다시 씁니다." },
-      { id: "linux-load-average-system-demand", role: "load average 식을 알고 있다고 보고 그 입력이 R + D라는 점만 연결합니다." },
+      { id: "linux-syscall-host-kernel-path", role: "컨테이너 안이라도 시스템 콜은 호스트 커널로 간다는 사실을 경계 설명의 출발점으로 쓴다." },
+      { id: "process-zombie-wait-reaping", role: "fork·exec·wait의 생애를 알고 있다고 보고 Z 상태의 뜻만 다시 쓴다." },
+      { id: "linux-load-average-system-demand", role: "load average 식을 알고 있다고 보고 그 입력이 R + D라는 점만 연결한다." },
     ],
     introducedHere: [
-      { id: "linux-user-kernel-boundary-syscall", role: "read(3, buf, 4096)의 레지스터 규약, entry_SYSCALL_64의 세 단계, −11 → EAGAIN을 설명합니다." },
-      { id: "linux-thread-vs-process-clone-flags", role: "CLONE_VM·FILES·SIGHAND·THREAD 네 비트와 copy_mm·copy_files의 공유/복제 분기를 설명합니다." },
-      { id: "linux-task-states-rsdz", role: "네 상태의 비트 값·글자표·전이와 load·procs_running·procs_blocked의 관계를 다섯 task 사례로 설명합니다." },
-      { id: "linux-nice-weight-table", role: "sched_prio_to_weight 표와 1.25배 설계, nice 0 대 nice 5의 75.3 : 24.7을 계산합니다." },
-      { id: "linux-eevdf-scheduler-pick", role: "vruntime 환산·lag 자격·가상 마감을 두 작업 여섯 장면으로 손 계산하고 pick_eevdf를 추적합니다." },
-      { id: "linux-strace-syscall-observation", role: "strace -T/-c, /proc/PID/status·sched, vmstat r·b·cs로 각 절의 수치를 실제 서버에서 읽는 법을 설명합니다." },
+      { id: "linux-user-kernel-boundary-syscall", role: "read(3, buf, 4096)의 레지스터 규약, entry_SYSCALL_64의 세 단계, −11 → EAGAIN을 설명한다." },
+      { id: "linux-thread-vs-process-clone-flags", role: "CLONE_VM·FILES·SIGHAND·THREAD 네 비트와 copy_mm·copy_files의 공유/복제 분기를 설명한다." },
+      { id: "linux-task-states-rsdz", role: "네 상태의 비트 값·글자표·전이와 load·procs_running·procs_blocked의 관계를 다섯 task 사례로 설명한다." },
+      { id: "linux-nice-weight-table", role: "sched_prio_to_weight 표와 1.25배 설계, nice 0 대 nice 5의 75.3 : 24.7을 계산한다." },
+      { id: "linux-eevdf-scheduler-pick", role: "vruntime 환산·lag 자격·가상 마감을 두 작업 여섯 장면으로 손 계산하고 pick_eevdf를 추적한다." },
+      { id: "linux-strace-syscall-observation", role: "strace -T/-c, /proc/PID/status·sched, vmstat r·b·cs로 각 절의 수치를 실제 서버에서 읽는 법을 설명한다." },
     ],
     conceptExplanations: [
       {
         id: "linux-user-kernel-boundary-syscall",
         sectionId: "syscall-case",
-        intuition: "프로그램은 자기 주소 공간 밖의 일을 직접 못 하고 번호표를 들고 커널 문을 두드려야 하며, 문을 지나는 비용은 매번 같습니다.",
-        workedExample: "read(3, buf, 4096)은 rax = 0, rdi = 3, rsi = buf, rdx = 4096으로 syscall을 실행합니다. 커널 입구는 swapgs → 커널 스택 교체 → pt_regs 저장 → do_syscall_64입니다. 읽을 것이 없으면 −11이 돌아오고 래퍼가 errno = 11(EAGAIN), 반환 −1로 바꿉니다.",
-        boundary: "비용은 바이트가 아니라 호출 횟수에 비례합니다. 1 바이트씩 4,096번 read하면 입구·출구를 4,096번 지납니다. 32비트 호환 int 0x80 입구는 다른 경로입니다.",
+        intuition: "프로그램은 자기 주소 공간 밖의 일을 직접 못 하고 번호표를 들고 커널 문을 두드려야 하며, 문을 지나는 비용은 매번 같다.",
+        workedExample: "read(3, buf, 4096)은 rax = 0, rdi = 3, rsi = buf, rdx = 4096으로 syscall을 실행한다. 커널 입구는 swapgs → 커널 스택 교체 → pt_regs 저장 → do_syscall_64 순서다. 읽을 것이 없으면 −11이 돌아오고 래퍼가 errno = 11(EAGAIN), 반환 −1로 바꾼다.",
+        boundary: "비용은 바이트가 아니라 호출 횟수에 비례한다. 1 바이트씩 4,096번 read하면 입구·출구를 4,096번 지난다. 32비트 호환 int 0x80 입구는 다른 경로다.",
       },
       {
         id: "linux-thread-vs-process-clone-flags",
         sectionId: "threads",
-        intuition: "커널에게 스레드는 별개 개념이 아니라 주소 공간·fd 표·시그널 처리기·thread group을 모두 공유하기로 한 task일 뿐입니다.",
-        workedExample: "pthread_create는 CLONE_VM(0x100)·CLONE_FILES(0x400)·CLONE_SIGHAND(0x800)·CLONE_THREAD(0x10000)를 켭니다. copy_mm은 CLONE_VM이면 mmget으로 참조만 올리고 아니면 dup_mm으로 복제합니다. 그래서 T2가 받은 fd 7은 T1·T3·T4에도 바로 보입니다.",
-        boundary: "CLONE_THREAD는 CLONE_SIGHAND를, CLONE_SIGHAND는 CLONE_VM을 요구합니다(EINVAL). fork한 자식의 fd 표는 복사본이지만 가리키는 file 구조는 같아 offset은 공유됩니다.",
+        intuition: "커널에게 스레드는 별개 개념이 아니라 주소 공간·fd 표·시그널 처리기·thread group을 모두 공유하기로 한 task일 뿐이다.",
+        workedExample: "pthread_create는 CLONE_VM(0x100)·CLONE_FILES(0x400)·CLONE_SIGHAND(0x800)·CLONE_THREAD(0x10000)를 켠다. copy_mm은 CLONE_VM이면 mmget으로 참조만 올리고 아니면 dup_mm으로 복제한다. 그래서 T2가 받은 fd 7은 T1·T3·T4에도 바로 보인다.",
+        boundary: "CLONE_THREAD는 CLONE_SIGHAND를, CLONE_SIGHAND는 CLONE_VM을 요구한다(EINVAL). fork한 자식의 fd 표는 복사본이지만 가리키는 file 구조는 같아 offset은 공유된다.",
       },
       {
         id: "linux-task-states-rsdz",
         sectionId: "states",
-        intuition: "R은 0이고 나머지는 '왜 자고 있는가'의 비트라서 상태는 하나만 보이고, CPU가 놀아도 D가 있으면 load는 오릅니다.",
-        workedExample: "CPU 2개에 T1·T4가 R로 올라가 있고 T2가 accept 대기 S, T3가 디스크 대기 D면 procs_running 2, procs_blocked 1, load에 세는 수 3입니다. 디스크가 답하면 T3는 R이 되어 run queue에 섭니다.",
-        boundary: "D는 SIGKILL로도 깨울 수 없습니다(TASK_KILLABLE 변종만 예외). TASK_IDLE(커널 스레드의 I)은 D처럼 자되 NOLOAD라 load에 들어가지 않습니다. Z는 메모리를 이미 돌려주고 PID만 붙잡습니다.",
+        intuition: "R은 0이고 나머지는 '왜 자고 있는가'의 비트라서 상태는 하나만 보이고, CPU가 놀아도 D가 있으면 load는 오른다.",
+        workedExample: "CPU 2개에 T1·T4가 R로 올라가 있고 T2가 accept 대기 S, T3가 디스크 대기 D면 procs_running 2, procs_blocked 1, load에 세는 수 3이다. 디스크가 답하면 T3는 R이 되어 run queue에 선다.",
+        boundary: "D는 SIGKILL로도 깨울 수 없다(TASK_KILLABLE 변종만 예외). TASK_IDLE(커널 스레드의 I)은 D처럼 자되 NOLOAD라 load에 들어가지 않는다. Z는 메모리를 이미 돌려주고 PID만 붙잡는다.",
       },
       {
         id: "linux-nice-weight-table",
         sectionId: "weights",
-        intuition: "nice는 timeslice 길이가 아니라 가중치이고, 한 단계는 1.25배라 몇 단계만 내려가도 몫이 급격히 줄어듭니다.",
-        workedExample: "nice 0 = 1024, nice 5 = 335. 같은 CPU에서 겨루면 1024 ÷ 1359 = 75.3%, 335 ÷ 1359 = 24.7%입니다. nice 19(15)는 15 ÷ 1039 = 1.4%입니다.",
-        boundary: "비율은 같은 run queue 안에서만 뜻이 있고 상대가 없으면 nice 19도 100%를 씁니다. 상한이 필요하면 cgroup cpu.max를 써야 합니다.",
+        intuition: "nice는 timeslice 길이가 아니라 가중치이고, 한 단계는 1.25배라 몇 단계만 내려가도 몫이 급격히 줄어든다.",
+        workedExample: "nice 0 = 1024, nice 5 = 335. 같은 CPU에서 겨루면 1024 ÷ 1359 = 75.3%, 335 ÷ 1359 = 24.7%다. nice 19(15)는 15 ÷ 1039 = 1.4%다.",
+        boundary: "비율은 같은 run queue 안에서만 뜻이 있고 상대가 없으면 nice 19도 100%를 쓴다. 상한이 필요하면 cgroup cpu.max를 써야 한다.",
       },
       {
         id: "linux-eevdf-scheduler-pick",
         sectionId: "eevdf",
-        intuition: "가중치는 장기 비율을, 가상 마감은 지금 누가 먼저인지를 정합니다. 덜 받은 작업만 후보이고 그중 마감이 이른 것이 뽑힙니다.",
-        workedExample: "A(1024)와 B(335)가 CPU 하나를 두고 겨룹니다. A가 0.75 ms를 쓰면 vA = 0.75, V = 0.57이라 A는 자격을 잃고 B가 뽑힙니다. B가 0.75 ms를 쓰면 vB = 0.75 × 1024 ÷ 335 = 2.29가 되어 한참 자격을 잃고, A가 네 번 연속 뽑힙니다. 3.75 ms 뒤 80 : 20, 수렴값 75.4 : 24.6.",
-        boundary: "잠들었다 깬 작업의 lag 처리는 EEVDF 문서가 '진행 중 논의'로 적은 부분입니다. RUN_TO_PARITY로 한번 고른 작업은 slice를 다 쓸 때까지 계속 돕니다. CPU 간 이동과 cgroup 계층은 이 글 밖입니다.",
+        intuition: "가중치는 장기 비율을, 가상 마감은 지금 누가 먼저인지를 정한다. 덜 받은 작업만 후보이고 그중 마감이 이른 것이 뽑힌다.",
+        workedExample: "A(1024)와 B(335)가 CPU 하나를 두고 겨룬다. A가 0.75 ms를 쓰면 vA = 0.75, V = 0.57이라 A는 자격을 잃고 B가 뽑힌다. B가 0.75 ms를 쓰면 vB = 0.75 × 1024 ÷ 335 = 2.29가 되어 한참 자격을 잃고, A가 네 번 연속 뽑힌다. 3.75 ms 뒤 80 : 20, 수렴값 75.4 : 24.6.",
+        boundary: "잠들었다 깬 작업의 lag 처리는 EEVDF 문서가 '진행 중 논의'로 적은 부분이다. RUN_TO_PARITY로 한번 고른 작업은 slice를 다 쓸 때까지 계속 돈다. CPU 간 이동과 cgroup 계층은 이 글 밖이다.",
       },
       {
         id: "linux-strace-syscall-observation",
         sectionId: "observe",
-        intuition: "각 절의 숫자는 커널이 /proc와 ptrace로 이미 내보내고 있어 strace·vmstat·/proc 파일 세 곳만 알면 읽을 수 있습니다.",
-        workedExample: "strace -f -T -p PID의 read() 줄 끝 <0.004120>은 그 사이 D로 디스크를 기다린 시간이 섞인 것이고, strace -c의 calls 열은 1 바이트씩 4,096번 read한 프로그램을 바로 드러냅니다. vmstat 1의 r이 CPU 수를 꾸준히 넘으면 CPU 포화, b가 0이 아니면 I/O 대기입니다.",
-        boundary: "strace는 대상을 시스템 콜마다 멈춰 세워 눈에 띄게 느리게 하므로 운영 중에는 짧게, 특정 PID에만 겁니다. 가벼운 관측(perf·eBPF)은 관측 글에서 다룹니다.",
+        intuition: "각 절의 숫자는 커널이 /proc와 ptrace로 이미 내보내고 있어 strace·vmstat·/proc 파일 세 곳만 알면 읽을 수 있다.",
+        workedExample: "strace -f -T -p PID의 read() 줄 끝 <0.004120>은 그 사이 D로 디스크를 기다린 시간이 섞인 것이고, strace -c의 calls 열은 1 바이트씩 4,096번 read한 프로그램을 바로 드러낸다. vmstat 1의 r이 CPU 수를 꾸준히 넘으면 CPU 포화, b가 0이 아니면 I/O 대기다.",
+        boundary: "strace는 대상을 시스템 콜마다 멈춰 세워 눈에 띄게 느리게 하므로 운영 중에는 짧게, 특정 PID에만 건다. 가벼운 관측(perf·eBPF)은 관측 글에서 다룬다.",
       },
     ],
     conceptStages: [
-      { label: "01 경계", relation: "프로그램이 커널에 부탁하는 유일한 문과 그 고정 비용을 봅니다.", concepts: ["linux-user-kernel-boundary-syscall"] },
-      { label: "02 task", relation: "스레드와 프로세스가 같은 task이고 비트만 다르다는 것과, task의 네 상태를 봅니다.", concepts: ["linux-thread-vs-process-clone-flags", "linux-task-states-rsdz"] },
-      { label: "03 선택 규칙", relation: "R인 task 가운데 누가 CPU에 올라가는지를 가중치와 EEVDF로 계산합니다.", concepts: ["linux-nice-weight-table", "linux-eevdf-scheduler-pick"] },
-      { label: "04 관측", relation: "각 절의 수치를 실제 서버에서 strace·/proc·vmstat로 읽습니다.", concepts: ["linux-strace-syscall-observation"] },
+      { label: "01 경계", relation: "프로그램이 커널에 부탁하는 유일한 문과 그 고정 비용을 본다.", concepts: ["linux-user-kernel-boundary-syscall"] },
+      { label: "02 task", relation: "스레드와 프로세스가 같은 task이고 비트만 다르다는 것과, task의 네 상태를 본다.", concepts: ["linux-thread-vs-process-clone-flags", "linux-task-states-rsdz"] },
+      { label: "03 선택 규칙", relation: "R인 task 가운데 누가 CPU에 올라가는지를 가중치와 EEVDF로 계산한다.", concepts: ["linux-nice-weight-table", "linux-eevdf-scheduler-pick"] },
+      { label: "04 관측", relation: "각 절의 수치를 실제 서버에서 strace·/proc·vmstat로 읽는다.", concepts: ["linux-strace-syscall-observation"] },
     ],
     exercises: [
-      { level: "basic", question: "read(3, buf, 4096)을 부를 때 x86-64 레지스터 rax·rdi·rsi·rdx에는 각각 무엇이 들어가고, 커널이 −11을 돌려주면 프로그램은 무엇을 받나요?", answerChecklist: ["rax = 0(시스템 콜 번호)", "rdi = 3, rsi = buf, rdx = 4096", "래퍼가 부호를 뒤집어 errno = 11(EAGAIN)", "반환값 −1"], requiredConcepts: ["linux-user-kernel-boundary-syscall"], sectionId: "syscall-case" },
-      { level: "basic", question: "pthread_create가 켜는 clone 비트 네 개와 fork와의 차이를 copy_mm의 두 갈래로 설명하세요.", answerChecklist: ["CLONE_VM·CLONE_FILES·CLONE_SIGHAND·CLONE_THREAD", "CLONE_VM이면 mmget으로 같은 mm 공유", "아니면 dup_mm으로 복제", "fork는 네 비트 모두 꺼짐"], requiredConcepts: ["linux-thread-vs-process-clone-flags"], sectionId: "threads" },
-      { level: "basic", question: "CPU 2개 서버에서 R 3개, S 5개, D 2개, Z 1개가 있을 때 procs_running·procs_blocked와 load에 세는 수는 각각 얼마인가요?", answerChecklist: ["procs_running 3", "procs_blocked 2", "load에 세는 수 3 + 2 = 5", "S와 Z는 안 셈"], requiredConcepts: ["linux-task-states-rsdz"], sectionId: "states" },
-      { level: "basic", question: "nice 0 작업과 nice 10 작업이 같은 CPU를 두고 겨루면 각각 몇 %를 받나요? 가중치 표의 값을 쓰세요.", answerChecklist: ["nice 0 = 1024, nice 10 = 110", "합 1134", "1024 ÷ 1134 = 90.3%", "110 ÷ 1134 = 9.7%"], requiredConcepts: ["linux-nice-weight-table"], sectionId: "weights" },
-      { level: "basic", question: "EEVDF에서 작업이 후보가 되는 조건과, 후보 중 고르는 기준을 각각 한 문장으로 적으세요.", answerChecklist: ["vruntime ≤ 가중 평균 V (lag ≥ 0)", "가상 마감 vd = ve + slice ÷ weight가 가장 이른 것", "slice 기본 0.75 ms", "트리로 O(log n)"], requiredConcepts: ["linux-eevdf-scheduler-pick"], sectionId: "eevdf" },
-      { level: "advanced", question: "A(nice 0)와 B(nice 5)가 vruntime 0에서 시작할 때 처음 세 번의 전환에서 누가 뽑히는지 V와 자격을 계산하며 보이세요.", answerChecklist: ["t=0: 둘 다 자격, 마감 0.75 vs 2.29 → A", "A 0.75 뒤 V = 0.57, A 자격 없음 → B", "B 0.75 뒤 vB = 2.29, V = 1.13, A만 자격 → A", "가중치 작을수록 가상 시간이 빨리 흐름"], requiredConcepts: ["linux-eevdf-scheduler-pick", "linux-nice-weight-table"], sectionId: "eevdf" },
-      { level: "advanced", question: "두 작업에 nice 0인 C가 vruntime 0으로 들어오면 2절 장면(vA = 0.75, vB = 0)의 다음 전환에서 누가 뽑히고 V는 얼마가 되나요?", answerChecklist: ["V = (1024 × 0.75 + 335 × 0 + 1024 × 0) ÷ 2383 = 0.32", "A(0.75) 자격 없음, B·C 자격 있음", "마감 B 2.29 vs C 0.75 → C", "분모가 늘어 모두의 몫이 줌"], requiredConcepts: ["linux-eevdf-scheduler-pick"], sectionId: "eevdf" },
-      { level: "advanced", question: "fork로 만든 자식이 fd 7을 close()하는 경우와 pthread_create로 만든 스레드가 close()하는 경우 부모(다른 스레드)의 fd 7은 어떻게 되는지 copy_files로 설명하세요.", answerChecklist: ["fork: CLONE_FILES 꺼짐 → dup_fd 복사본, 부모 fd 7 유지", "스레드: CLONE_FILES 켜짐 → 같은 files_struct, 다른 스레드에서도 닫힘", "복사본이라도 file 구조는 같아 offset 공유", "execve 시 공유 표는 분리됨"], requiredConcepts: ["linux-thread-vs-process-clone-flags"], sectionId: "threads" },
-      { level: "advanced", question: "top의 CPU 사용률 40%, load 3, CPU 2개를 모순 없이 설명하고, 다음에 볼 /proc 파일과 vmstat 열을 고르세요.", answerChecklist: ["사용률 40% = 평균 0.8 CPU 바쁨", "load 3 = R + D 평균 3", "차이는 D(I/O 대기)이거나 한 run queue에 몰린 R", "/proc/stat procs_blocked, vmstat b·r·cs"], requiredConcepts: ["linux-task-states-rsdz", "linux-strace-syscall-observation"], sectionId: "boundary" },
-      { level: "basic", question: "/proc/PID/status의 State 줄에 D (disk sleep)인 스레드는 신호를 받아도 깨지 않습니다. 이 스레드가 CPU를 쓰지 않는데도 load average를 올리는 이유를 설명하세요.", answerChecklist: ["D = TASK_UNINTERRUPTIBLE", "디스크 I/O 같은 커널 조건이 끝나길 기다리는 중", "loadavg는 R과 D를 함께 셈", "CPU 사용률이 낮아도 load가 오를 수 있음"], requiredConcepts: ["linux-task-states-rsdz"], sectionId: "states" },
+      { level: "basic", question: "read(3, buf, 4096)을 부를 때 x86-64 레지스터 rax·rdi·rsi·rdx에는 각각 무엇이 들어가고, 커널이 −11을 돌려주면 프로그램은 무엇을 받을까?", answerChecklist: ["rax = 0(시스템 콜 번호)", "rdi = 3, rsi = buf, rdx = 4096", "래퍼가 부호를 뒤집어 errno = 11(EAGAIN)", "반환값 −1"], requiredConcepts: ["linux-user-kernel-boundary-syscall"], sectionId: "syscall-case" },
+      { level: "basic", question: "pthread_create가 켜는 clone 비트 네 개와 fork와의 차이를 copy_mm의 두 갈래로 설명해 보자.", answerChecklist: ["CLONE_VM·CLONE_FILES·CLONE_SIGHAND·CLONE_THREAD", "CLONE_VM이면 mmget으로 같은 mm 공유", "아니면 dup_mm으로 복제", "fork는 네 비트 모두 꺼짐"], requiredConcepts: ["linux-thread-vs-process-clone-flags"], sectionId: "threads" },
+      { level: "basic", question: "CPU 2개 서버에서 R 3개, S 5개, D 2개, Z 1개가 있을 때 procs_running·procs_blocked와 load에 세는 수는 각각 얼마일까?", answerChecklist: ["procs_running 3", "procs_blocked 2", "load에 세는 수 3 + 2 = 5", "S와 Z는 안 셈"], requiredConcepts: ["linux-task-states-rsdz"], sectionId: "states" },
+      { level: "basic", question: "nice 0 작업과 nice 10 작업이 같은 CPU를 두고 겨루면 각각 몇 %를 받을까? 가중치 표의 값을 써서 구한다.", answerChecklist: ["nice 0 = 1024, nice 10 = 110", "합 1134", "1024 ÷ 1134 = 90.3%", "110 ÷ 1134 = 9.7%"], requiredConcepts: ["linux-nice-weight-table"], sectionId: "weights" },
+      { level: "basic", question: "EEVDF에서 작업이 후보가 되는 조건과, 후보 중 고르는 기준을 각각 한 문장으로 적어 보자.", answerChecklist: ["vruntime ≤ 가중 평균 V (lag ≥ 0)", "가상 마감 vd = ve + slice ÷ weight가 가장 이른 것", "slice 기본 0.75 ms", "트리로 O(log n)"], requiredConcepts: ["linux-eevdf-scheduler-pick"], sectionId: "eevdf" },
+      { level: "advanced", question: "A(nice 0)와 B(nice 5)가 vruntime 0에서 시작할 때 처음 세 번의 전환에서 누가 뽑히는지 V와 자격을 계산하며 보여 보자.", answerChecklist: ["t=0: 둘 다 자격, 마감 0.75 vs 2.29 → A", "A 0.75 뒤 V = 0.57, A 자격 없음 → B", "B 0.75 뒤 vB = 2.29, V = 1.13, A만 자격 → A", "가중치 작을수록 가상 시간이 빨리 흐름"], requiredConcepts: ["linux-eevdf-scheduler-pick", "linux-nice-weight-table"], sectionId: "eevdf" },
+      { level: "advanced", question: "두 작업에 nice 0인 C가 vruntime 0으로 들어오면 2절 장면(vA = 0.75, vB = 0)의 다음 전환에서 누가 뽑히고 V는 얼마가 될까?", answerChecklist: ["V = (1024 × 0.75 + 335 × 0 + 1024 × 0) ÷ 2383 = 0.32", "A(0.75) 자격 없음, B·C 자격 있음", "마감 B 2.29 vs C 0.75 → C", "분모가 늘어 모두의 몫이 줌"], requiredConcepts: ["linux-eevdf-scheduler-pick"], sectionId: "eevdf" },
+      { level: "advanced", question: "fork로 만든 자식이 fd 7을 close()하는 경우와 pthread_create로 만든 스레드가 close()하는 경우 부모(다른 스레드)의 fd 7은 어떻게 되는지 copy_files로 설명해 보자.", answerChecklist: ["fork: CLONE_FILES 꺼짐 → dup_fd 복사본, 부모 fd 7 유지", "스레드: CLONE_FILES 켜짐 → 같은 files_struct, 다른 스레드에서도 닫힘", "복사본이라도 file 구조는 같아 offset 공유", "execve 시 공유 표는 분리됨"], requiredConcepts: ["linux-thread-vs-process-clone-flags"], sectionId: "threads" },
+      { level: "advanced", question: "top의 CPU 사용률 40%, load 3, CPU 2개를 모순 없이 설명하고, 다음에 볼 /proc 파일과 vmstat 열을 골라 보자.", answerChecklist: ["사용률 40% = 평균 0.8 CPU 바쁨", "load 3 = R + D 평균 3", "차이는 D(I/O 대기)이거나 한 run queue에 몰린 R", "/proc/stat procs_blocked, vmstat b·r·cs"], requiredConcepts: ["linux-task-states-rsdz", "linux-strace-syscall-observation"], sectionId: "boundary" },
+      { level: "basic", question: "/proc/PID/status의 State 줄에 D (disk sleep)인 스레드는 신호를 받아도 깨지 않는다. 이 스레드가 CPU를 쓰지 않는데도 load average를 올리는 이유를 설명해 보자.", answerChecklist: ["D = TASK_UNINTERRUPTIBLE", "디스크 I/O 같은 커널 조건이 끝나길 기다리는 중", "loadavg는 R과 D를 함께 셈", "CPU 사용률이 낮아도 load가 오를 수 있음"], requiredConcepts: ["linux-task-states-rsdz"], sectionId: "states" },
     ],
     papers: [],
   },
   "cloud/linux-containers-cgroup-namespace": {
     entryNote:
-      "프로세스·스레드·시스템 콜이 무엇인지 알고 Kubernetes Pod에 requests·limits를 적어 본 정도를 전제합니다. CPU limit 500m인 컨테이너 하나와 Pod spec 한 장을 끝까지 따라가며 quota 멈춤, weight 변환, memory.high, PSI, namespace, capability bitmap을 직접 계산합니다.",
+      "프로세스·스레드·시스템 콜이 무엇인지 알고 Kubernetes Pod에 requests·limits를 적어 본 정도를 전제한다. CPU limit 500m인 컨테이너 하나와 Pod spec 한 장을 끝까지 따라가며 quota 멈춤, weight 변환, memory.high, PSI, namespace, capability bitmap을 직접 계산한다.",
     coreIdea:
-      "컨테이너는 커널 객체가 아니라 프로세스 묶음에 세 겹을 씌운 것입니다. 얼마나 쓸 수 있는지는 cgroup(cpu.max 상한·cpu.weight 비율·memory.high/max), 무엇이 보이는지는 namespace 8종, 무엇을 할 수 있는지는 capability 비트와 UID가 정하며, Kubernetes의 resources·securityContext는 이 세 축으로 번역됩니다.",
+      "컨테이너는 커널 객체가 아니라 프로세스 묶음에 세 겹을 씌운 것이다. 얼마나 쓸 수 있는지는 cgroup(cpu.max 상한·cpu.weight 비율·memory.high/max), 무엇이 보이는지는 namespace 8종, 무엇을 할 수 있는지는 capability 비트와 UID가 정하며, Kubernetes의 resources·securityContext는 이 세 축으로 번역된다.",
     assumedKnowledge: [
-      { id: "linux-cgroup-resource-budget", role: "cgroup이 프로세스 집합의 자원을 세고 제한한다는 정의를 CPU·메모리 파일 설명의 출발점으로 씁니다." },
-      { id: "linux-syscall-host-kernel-path", role: "bind()·clone() 같은 시스템 콜이 커널로 들어가는 경로를 capability 확인과 namespace 생성 설명에 씁니다." },
-      { id: "kubernetes-reconciliation-request-path", role: "Pod spec이 kubelet까지 전달된다는 흐름을 kubelet 변환식 설명에 씁니다." },
-      { id: "memcg-memory-max-oom", role: "memory.max의 청구·회수·OOM 경로를 이미 안다고 보고 memory.high와의 차이만 더합니다." },
+      { id: "linux-cgroup-resource-budget", role: "cgroup이 프로세스 집합의 자원을 세고 제한한다는 정의를 CPU·메모리 파일 설명의 출발점으로 쓴다." },
+      { id: "linux-syscall-host-kernel-path", role: "bind()·clone() 같은 시스템 콜이 커널로 들어가는 경로를 capability 확인과 namespace 생성 설명에 쓴다." },
+      { id: "kubernetes-reconciliation-request-path", role: "Pod spec이 kubelet까지 전달된다는 흐름을 kubelet 변환식 설명에 쓴다." },
+      { id: "memcg-memory-max-oom", role: "memory.max의 청구·회수·OOM 경로를 이미 안다고 보고 memory.high와의 차이만 더한다." },
     ],
     introducedHere: [
-      { id: "linux-cgroup-v2-cpu-quota-throttling", role: "0.5 CPU quota를 4 스레드가 12.5ms에 소진하고 87.5ms 멈추는 사례로 설명합니다." },
-      { id: "linux-cgroup-v2-cpu-weight-kubelet-conversion", role: "requests 500m·1000m·2000m이 weight 20·39·79와 quota 50000·없음·200000이 되는 변환을 계산합니다." },
-      { id: "linux-cgroup-memory-high-vs-max", role: "커널 문서 원문과 kubelet의 memory.high 처리 코드로 두 선의 차이를 설명합니다." },
-      { id: "linux-psi-pressure-stall", role: "some·full 정의와 트리거 형식, cpu.stat과의 역할 차이를 설명합니다." },
-      { id: "linux-namespaces-eight-kinds", role: "namespaces(7) 표와 struct nsproxy, CLONE_NEW* 플래그, Pod의 공유 범위를 설명합니다." },
-      { id: "linux-capabilities-bitmap-bounding", role: "CapEff 00000000a80425fb를 비트별로 풀고 bind()의 ns_capable 확인을 원문으로 보입니다." },
-      { id: "linux-cfs-bandwidth-period-timer", role: "fair.c의 account → slice → throttle → period timer 순서를 의사코드와 원문으로 추적합니다." },
+      { id: "linux-cgroup-v2-cpu-quota-throttling", role: "0.5 CPU quota를 4 스레드가 12.5ms에 소진하고 87.5ms 멈추는 사례로 설명한다." },
+      { id: "linux-cgroup-v2-cpu-weight-kubelet-conversion", role: "requests 500m·1000m·2000m이 weight 20·39·79와 quota 50000·없음·200000이 되는 변환을 계산한다." },
+      { id: "linux-cgroup-memory-high-vs-max", role: "커널 문서 원문과 kubelet의 memory.high 처리 코드로 두 선의 차이를 설명한다." },
+      { id: "linux-psi-pressure-stall", role: "some·full 정의와 트리거 형식, cpu.stat과의 역할 차이를 설명한다." },
+      { id: "linux-namespaces-eight-kinds", role: "namespaces(7) 표와 struct nsproxy, CLONE_NEW* 플래그, Pod의 공유 범위를 설명한다." },
+      { id: "linux-capabilities-bitmap-bounding", role: "CapEff 00000000a80425fb를 비트별로 풀고 bind()의 ns_capable 확인을 원문으로 보인다." },
+      { id: "linux-cfs-bandwidth-period-timer", role: "fair.c의 account → slice → throttle → period timer 순서를 의사코드와 원문으로 추적한다." },
     ],
     conceptExplanations: [
       {
         id: "linux-cgroup-v2-cpu-quota-throttling",
         sectionId: "small-case",
-        intuition: "limit은 평균이 아니라 100ms 창마다의 상한이라, 여러 스레드가 함께 쓰면 창의 앞부분에서 다 쓰고 나머지를 멈춥니다.",
-        workedExample: "cpu.max 50000 100000에서 4 스레드 × 15ms 요청은 12.5ms에 50ms를 소진하고 100ms까지 멈춘 뒤 102.5ms에 끝납니다. 1초에 두 번이면 사용률 12%입니다.",
-        boundary: "slice 5ms 단위 분배와 주기 중간 도착은 수 ms를 바꿉니다. cpu.weight는 이 멈춤에 관여하지 않습니다.",
+        intuition: "limit은 평균이 아니라 100ms 창마다의 상한이라, 여러 스레드가 함께 쓰면 창의 앞부분에서 다 쓰고 나머지를 멈춘다.",
+        workedExample: "cpu.max 50000 100000에서 4 스레드 × 15ms 요청은 12.5ms에 50ms를 소진하고 100ms까지 멈춘 뒤 102.5ms에 끝난다. 1초에 두 번이면 사용률 12%다.",
+        boundary: "slice 5ms 단위 분배와 주기 중간 도착은 수 ms를 바꾼다. cpu.weight는 이 멈춤에 관여하지 않는다.",
         causalTrace: {
-          answer: "CPU limit은 100ms 주기마다 quota만큼만 허용하는 상한이라 평균이 낮아도 요청마다 멈출 수 있습니다.",
-          followUpQuestion: "quota가 바닥난 스레드는 왜 노드 CPU가 놀아도 돌지 못합니까?",
-          bottleneck: "cgroup 공용 통(cfs_b->runtime)이 0이면 run queue가 slice를 받지 못합니다.",
-          mechanism: "__account_cfs_rq_runtime이 실행 시간을 빼고, assign이 실패하면 throttle_cfs_rq가 run queue를 dequeue하며, period timer가 100ms마다 통을 채워 unthrottle합니다.",
-          remainingCost: "요청 지연이 주기 길이만큼 늘고 cpu.stat nr_throttled·throttled_usec이 오릅니다.",
-          decisionRule: "스레드 수 × 요청당 CPU 시간이 한 주기 quota를 넘으면 limit을 올리거나 지우거나 스레드 수를 limit에 맞춥니다.",
+          answer: "CPU limit은 100ms 주기마다 quota만큼만 허용하는 상한이라 평균이 낮아도 요청마다 멈출 수 있다.",
+          followUpQuestion: "quota가 바닥난 스레드는 왜 노드 CPU가 놀아도 돌지 못할까?",
+          bottleneck: "cgroup 공용 통(cfs_b->runtime)이 0이면 run queue가 slice를 받지 못한다.",
+          mechanism: "__account_cfs_rq_runtime이 실행 시간을 빼고, assign이 실패하면 throttle_cfs_rq가 run queue를 dequeue하며, period timer가 100ms마다 통을 채워 unthrottle한다.",
+          remainingCost: "요청 지연이 주기 길이만큼 늘고 cpu.stat nr_throttled·throttled_usec이 오른다.",
+          decisionRule: "스레드 수 × 요청당 CPU 시간이 한 주기 quota를 넘으면 limit을 올리거나 지우거나 스레드 수를 limit에 맞춘다.",
         },
       },
       {
         id: "linux-cgroup-v2-cpu-weight-kubelet-conversion",
         sectionId: "kubelet-translation",
-        intuition: "requests는 경합 때 나누는 비율이고 limits는 상한이라, 같은 'CPU' 필드라도 커널 파일이 다릅니다.",
+        intuition: "requests는 경합 때 나누는 비율이고 limits는 상한이라, 같은 'CPU' 필드라도 커널 파일이 다르다.",
         workedExample: "500m → 512 shares → weight 1 + 510 × 9999 ÷ 262142 = 20. limit 500m → quota 500 × 100000 ÷ 1000 = 50000µs.",
-        boundary: "커널은 weight 100 = shares 1024 기준으로 다시 저장해 20 → 205가 되지만 Pod 간 비율은 보존됩니다. Static CPU Manager는 cpuset을 써 이 식 밖입니다.",
+        boundary: "커널은 weight 100 = shares 1024 기준으로 다시 저장해 20 → 205가 되지만 Pod 간 비율은 보존된다. Static CPU Manager는 cpuset을 써 이 식 밖이다.",
         causalTrace: {
-          answer: "kubelet은 requests를 cpu.weight 비율로, limits를 cpu.max 상한으로 두 번 변환해 씁니다.",
-          followUpQuestion: "shares를 weight로 바꾸는 선형식이 커널의 변환과 다른데 왜 문제가 없습니까?",
-          bottleneck: "weight는 형제 cgroup 사이의 비율만 의미가 있습니다.",
-          mechanism: "getCPUWeight가 [2, 262144]를 [1, 10000]에 선형으로 겹치고 커널은 그 weight를 다시 × 1024 ÷ 100으로 저장하므로 두 변환 모두 비율을 보존합니다.",
-          remainingCost: "정수 나눗셈으로 작은 request에서 반올림 오차가 생기지만 비율 차이는 1% 미만입니다.",
-          decisionRule: "경합 시 우선권만 필요하면 requests를, 상한이 필요하면 limits를 쓰고 limits는 3절의 멈춤 비용을 감수할 때만 둡니다.",
+          answer: "kubelet은 requests를 cpu.weight 비율로, limits를 cpu.max 상한으로 두 번 변환해 쓴다.",
+          followUpQuestion: "shares를 weight로 바꾸는 선형식이 커널의 변환과 다른데 왜 문제가 없을까?",
+          bottleneck: "weight는 형제 cgroup 사이의 비율만 의미가 있다.",
+          mechanism: "getCPUWeight가 [2, 262144]를 [1, 10000]에 선형으로 겹치고 커널은 그 weight를 다시 × 1024 ÷ 100으로 저장하므로 두 변환 모두 비율을 보존한다.",
+          remainingCost: "정수 나눗셈으로 작은 request에서 반올림 오차가 생기지만 비율 차이는 1% 미만이다.",
+          decisionRule: "경합 시 우선권만 필요하면 requests를, 상한이 필요하면 limits를 쓰고 limits는 3절의 멈춤 비용을 감수할 때만 둔다.",
         },
       },
       {
         id: "linux-cgroup-memory-high-vs-max",
         sectionId: "memory-high-max",
-        intuition: "high는 죽기 전에 느려지는 경고 구간을 만들고 max는 넘을 수 없는 벽입니다.",
-        workedExample: "memory.max 2 GiB · memory.high 1.8 GiB면 1.8 GiB부터 할당이 느려지고 memory.events high가 오르며 OOM은 2 GiB에서야 납니다.",
-        boundary: "Kubernetes 기본값은 MemoryQoS가 꺼져 memory.high = max이므로 경고 구간이 없습니다. 극단적으로는 high를 넘을 수 있습니다.",
+        intuition: "high는 죽기 전에 느려지는 경고 구간을 만들고 max는 넘을 수 없는 벽이다.",
+        workedExample: "memory.max 2 GiB · memory.high 1.8 GiB면 1.8 GiB부터 할당이 느려지고 memory.events high가 오르며 OOM은 2 GiB에서야 난다.",
+        boundary: "Kubernetes 기본값은 MemoryQoS가 꺼져 memory.high = max이므로 경고 구간이 없다. 극단적으로는 high를 넘을 수 있다.",
         causalTrace: {
-          answer: "memory.high는 OOM 없이 감속만 일으키고 memory.max는 회수 실패 시 cgroup OOM을 부릅니다.",
-          followUpQuestion: "기본 Kubernetes 컨테이너는 왜 느려지는 구간 없이 바로 137을 만납니까?",
-          bottleneck: "kubelet이 MemoryQoS 게이트가 꺼진 상태에서 memory.high에 \"max\"를 명시합니다.",
-          mechanism: "kuberuntime_container_linux.go가 게이트가 켜졌을 때만 requests + factor × (limits − requests)를 high로 계산하고 아니면 max로 되돌립니다.",
-          remainingCost: "경고 구간이 없어 애플리케이션 지표나 memory.events.max 증가로 경보를 대신해야 합니다.",
-          decisionRule: "느려지는 구간이 필요하면 MemoryQoS(alpha)를 켜거나 애플리케이션 수준 한도를 두고, 아니면 OOMKilled 재시작을 설계에 포함합니다.",
+          answer: "memory.high는 OOM 없이 감속만 일으키고 memory.max는 회수 실패 시 cgroup OOM을 부른다.",
+          followUpQuestion: "기본 Kubernetes 컨테이너는 왜 느려지는 구간 없이 바로 137을 만날까?",
+          bottleneck: "kubelet이 MemoryQoS 게이트가 꺼진 상태에서 memory.high에 \"max\"를 명시한다.",
+          mechanism: "kuberuntime_container_linux.go가 게이트가 켜졌을 때만 requests + factor × (limits − requests)를 high로 계산하고 아니면 max로 되돌린다.",
+          remainingCost: "경고 구간이 없어 애플리케이션 지표나 memory.events.max 증가로 경보를 대신해야 한다.",
+          decisionRule: "느려지는 구간이 필요하면 MemoryQoS(alpha)를 켜거나 애플리케이션 수준 한도를 두고, 아니면 OOMKilled 재시작을 설계에 포함한다.",
         },
       },
       {
         id: "linux-psi-pressure-stall",
         sectionId: "psi",
-        intuition: "사용률은 쓴 양만 세므로 못 쓰고 기다린 시간은 다른 지표로 세야 합니다.",
-        workedExample: "/proc/pressure/memory에 \"some 150000 1000000\"을 쓰면 1초 창에서 150ms 이상 멈출 때 poll()이 깨어납니다.",
-        boundary: "quota 멈춤은 cpu.stat throttled_usec으로 직접 세는 쪽이 정확하고, cpu.pressure는 노드 전체 경합을 봅니다. CPU full은 시스템 수준에서 정의되지 않습니다.",
+        intuition: "사용률은 쓴 양만 세므로 못 쓰고 기다린 시간은 다른 지표로 세야 한다.",
+        workedExample: "/proc/pressure/memory에 \"some 150000 1000000\"을 쓰면 1초 창에서 150ms 이상 멈출 때 poll()이 깨어난다.",
+        boundary: "quota 멈춤은 cpu.stat throttled_usec으로 직접 세는 쪽이 정확하고, cpu.pressure는 노드 전체 경합을 본다. CPU full은 시스템 수준에서 정의되지 않는다.",
         causalTrace: {
-          answer: "PSI는 자원 때문에 작업이 멈춘 시간의 비율을 some·full 두 줄로 셉니다.",
-          followUpQuestion: "available이 넉넉한데 서버가 느린 것을 어떤 숫자로 잡습니까?",
-          bottleneck: "남은 양 지표는 회수나 경합으로 멈춘 시간을 포함하지 않습니다.",
-          mechanism: "커널이 작업 상태 전이마다 멈춘 시간을 누적해 10·60·300초 평균과 total µs로 내고, 트리거는 창 안 누적이 문턱을 넘으면 알립니다.",
-          remainingCost: "비율 지표라 어느 프로세스가 원인인지는 따로 찾아야 합니다.",
-          decisionRule: "경보는 사용률 대신 PSI some·full과 cgroup *.events로 걸고, 컨테이너 CPU는 cpu.stat을 먼저 봅니다.",
+          answer: "PSI는 자원 때문에 작업이 멈춘 시간의 비율을 some·full 두 줄로 센다.",
+          followUpQuestion: "available이 넉넉한데 서버가 느린 것을 어떤 숫자로 잡을까?",
+          bottleneck: "남은 양 지표는 회수나 경합으로 멈춘 시간을 포함하지 않는다.",
+          mechanism: "커널이 작업 상태 전이마다 멈춘 시간을 누적해 10·60·300초 평균과 total µs로 내고, 트리거는 창 안 누적이 문턱을 넘으면 알린다.",
+          remainingCost: "비율 지표라 어느 프로세스가 원인인지는 따로 찾아야 한다.",
+          decisionRule: "경보는 사용률 대신 PSI some·full과 cgroup *.events로 걸고, 컨테이너 CPU는 cpu.stat을 먼저 본다.",
         },
       },
       {
         id: "linux-namespaces-eight-kinds",
         sectionId: "namespaces",
-        intuition: "namespace는 번호판과 표를 바꿔 다른 세계처럼 보이게 할 뿐 자원의 양은 바꾸지 않습니다.",
-        workedExample: "Pod sandbox가 CLONE_NEWNET·NEWUTS·NEWIPC로 만든 namespace를 컨테이너들이 공유하고, 컨테이너마다 CLONE_NEWNS·NEWPID를 더해 각자 PID 1을 갖습니다.",
-        boundary: "컨테이너 안 /proc/meminfo와 nproc은 노드 전체 값을 보입니다. 한도는 cgroup 파일에만 있습니다.",
+        intuition: "namespace는 번호판과 표를 바꿔 다른 세계처럼 보이게 할 뿐 자원의 양은 바꾸지 않는다.",
+        workedExample: "Pod sandbox가 CLONE_NEWNET·NEWUTS·NEWIPC로 만든 namespace를 컨테이너들이 공유하고, 컨테이너마다 CLONE_NEWNS·NEWPID를 더해 각자 PID 1을 갖는다.",
+        boundary: "컨테이너 안 /proc/meminfo와 nproc은 노드 전체 값을 보인다. 한도는 cgroup 파일에만 있다.",
         causalTrace: {
-          answer: "namespace는 mount·PID·network·UTS·IPC·user·cgroup·time 여덟 전역 자원을 프로세스마다 다른 벌로 보여 주는 장치입니다.",
-          followUpQuestion: "같은 Pod의 컨테이너는 왜 localhost를 공유하면서 PID는 따로 셉니까?",
-          bottleneck: "struct nsproxy의 포인터 가운데 어느 것을 새 객체로 바꾸느냐가 컨테이너마다 다릅니다.",
-          mechanism: "런타임이 sandbox의 nsproxy를 만들고 컨테이너는 그 net·uts·ipc 포인터를 물려받되 mnt·pid만 새로 만듭니다.",
-          remainingCost: "격리되지 않은 커널·시간·자원 양은 호스트와 공유되므로 보안 경계는 capability·seccomp로 보강해야 합니다.",
-          decisionRule: "컨테이너 안에서 노드 값을 읽는 런타임(JVM·Go)은 cgroup 파일로 한도를 읽도록 설정합니다.",
+          answer: "namespace는 mount·PID·network·UTS·IPC·user·cgroup·time 여덟 전역 자원을 프로세스마다 다른 벌로 보여 주는 장치다.",
+          followUpQuestion: "같은 Pod의 컨테이너는 왜 localhost를 공유하면서 PID는 따로 셀까?",
+          bottleneck: "struct nsproxy의 포인터 가운데 어느 것을 새 객체로 바꾸느냐가 컨테이너마다 다르다.",
+          mechanism: "런타임이 sandbox의 nsproxy를 만들고 컨테이너는 그 net·uts·ipc 포인터를 물려받되 mnt·pid만 새로 만든다.",
+          remainingCost: "격리되지 않은 커널·시간·자원 양은 호스트와 공유되므로 보안 경계는 capability·seccomp로 보강해야 한다.",
+          decisionRule: "컨테이너 안에서 노드 값을 읽는 런타임(JVM·Go)은 cgroup 파일로 한도를 읽도록 설정한다.",
         },
       },
       {
         id: "linux-capabilities-bitmap-bounding",
         sectionId: "capabilities",
-        intuition: "root의 '모든 것'을 41개 비트로 쪼개 필요한 하나만 줄 수 있고, 비트맵은 16진수 한 줄로 읽을 수 있습니다.",
-        workedExample: "0xa80425fb → fb(0,1,3,4,5,6,7)·25(8,10,13)·04(18)·a8(27,29,31) = 14개. 10번 NET_BIND_SERVICE가 있어 root 컨테이너는 80번에 bind됩니다.",
-        boundary: "runAsUser가 0이 아니면 execve 때 집합이 비므로 capabilities.add가 필요합니다. ns_capable은 그 network namespace를 소유한 user namespace 기준입니다.",
+        intuition: "root의 '모든 것'을 41개 비트로 쪼개 필요한 하나만 줄 수 있고, 비트맵은 16진수 한 줄로 읽을 수 있다.",
+        workedExample: "0xa80425fb → fb(0,1,3,4,5,6,7)·25(8,10,13)·04(18)·a8(27,29,31) = 14개. 10번 NET_BIND_SERVICE가 있어 root 컨테이너는 80번에 bind된다.",
+        boundary: "runAsUser가 0이 아니면 execve 때 집합이 비므로 capabilities.add가 필요하다. ns_capable은 그 network namespace를 소유한 user namespace 기준이다.",
         causalTrace: {
-          answer: "컨테이너의 권한은 UID와 capability bitmap으로 정해지고 기본 집합은 14개입니다.",
-          followUpQuestion: "root가 아닌 사용자로 80번 포트에 bind하려면 무엇이 필요합니까?",
-          bottleneck: "__inet_bind가 1024 미만 포트에 ns_capable(CAP_NET_BIND_SERVICE)를 요구합니다.",
-          mechanism: "런타임이 Bounding·Permitted·Effective·Ambient 집합에 비트 10을 넣어야 non-root execve 뒤에도 유지됩니다.",
-          remainingCost: "비트 하나를 더 주면 그 비트가 허용하는 다른 일도 함께 허용됩니다.",
-          decisionRule: "drop ALL에서 출발해 필요한 비트만 add하고 allowPrivilegeEscalation: false로 no_new_privs를 켭니다.",
+          answer: "컨테이너의 권한은 UID와 capability bitmap으로 정해지고 기본 집합은 14개다.",
+          followUpQuestion: "root가 아닌 사용자로 80번 포트에 bind하려면 무엇이 필요할까?",
+          bottleneck: "__inet_bind가 1024 미만 포트에 ns_capable(CAP_NET_BIND_SERVICE)를 요구한다.",
+          mechanism: "파일 capability가 없는 실행 파일은 런타임이 Ambient 집합(전제로 Permitted·Inheritable)까지 비트 10을 넣어야 non-root execve 뒤에도 쓸 수 있다. Kubernetes는 Ambient를 채우지 않아 Bounding에 10번을 남기고 실행 파일에 파일 capability를 붙인다.",
+          remainingCost: "비트 하나를 더 주면 그 비트가 허용하는 다른 일도 함께 허용된다.",
+          decisionRule: "drop ALL에서 출발해 필요한 비트만 add하고 allowPrivilegeEscalation: false로 no_new_privs를 켠다. 파일 capability를 쓰면 그 실행 파일을 셸 없이 컨테이너 명령으로 바로 실행한다.",
         },
       },
       {
         id: "linux-cfs-bandwidth-period-timer",
         sectionId: "kernel-source",
-        intuition: "quota는 cgroup 공용 통이고 각 CPU는 5ms씩 꺼내 쓰며, 통이 비면 run queue가 통째로 내려오고 100ms마다 통이 다시 찹니다.",
-        workedExample: "네 run queue가 5ms씩 두 번, 2.5ms씩 한 번 받아 통이 0이 되는 12.5ms에 throttle되고, 100ms에 period timer가 50ms를 채워 unthrottle합니다.",
-        boundary: "burst가 0이면 안 쓴 quota는 넘어가지 않습니다. 두 주기 연속 사용이 없으면 timer가 멈췄다가 다음 할당 때 다시 시작합니다.",
+        intuition: "quota는 cgroup 공용 통이고 각 CPU는 5ms씩 꺼내 쓰며, 통이 비면 run queue가 통째로 내려오고 100ms마다 통이 다시 찬다.",
+        workedExample: "네 run queue가 5ms씩 두 번, 2.5ms씩 한 번 받아 통이 0이 되는 12.5ms에 throttle되고, 100ms에 period timer가 50ms를 채워 unthrottle한다.",
+        boundary: "burst가 0이면 안 쓴 quota는 넘어가지 않는다. 두 주기 연속 사용이 없으면 timer가 멈췄다가 다음 할당 때 다시 시작한다.",
         causalTrace: {
-          answer: "fair.c는 실행 시간 차감 → slice 요청 → throttle → period timer refill → distribute 순서로 quota를 집행합니다.",
-          followUpQuestion: "nr_throttled은 왜 멈춘 스레드 수가 아니라 주기 수입니까?",
-          bottleneck: "throttle 여부는 cgroup의 run queue 단위로 결정되고 timer는 주기 단위로 돕니다.",
-          mechanism: "do_sched_cfs_period_timer가 throttled 목록이 비어 있지 않은 주기마다 nr_throttled += overrun을 하고 distribute_cfs_runtime으로 풉니다.",
-          remainingCost: "통계는 주기 단위라 한 주기 안의 여러 번 멈춤은 하나로 셉니다.",
-          decisionRule: "throttled_usec ÷ nr_throttled로 주기당 평균 멈춤을 구해 요청 지연 예산과 비교합니다.",
+          answer: "fair.c는 실행 시간 차감 → slice 요청 → throttle → period timer refill → distribute 순서로 quota를 집행한다.",
+          followUpQuestion: "nr_throttled은 왜 멈춘 스레드 수가 아니라 주기 수일까?",
+          bottleneck: "throttle 여부는 cgroup의 run queue 단위로 결정되고 timer는 주기 단위로 돈다.",
+          mechanism: "do_sched_cfs_period_timer가 throttled 목록이 비어 있지 않은 주기마다 nr_throttled += overrun을 하고 distribute_cfs_runtime으로 푼다.",
+          remainingCost: "통계는 주기 단위라 한 주기 안의 여러 번 멈춤은 하나로 센다.",
+          decisionRule: "throttled_usec ÷ nr_throttled는 주기당 멈춤을 CPU별 run queue에 걸쳐 합한 값이라, 요청 지연 예산과 견줄 때는 함께 멈춘 run queue 수를 감안한다.",
         },
       },
     ],
     conceptStages: [
-      { label: "01 상한과 멈춤", relation: "cpu.max quota가 주기마다 어떻게 소진되고 멈추는지 사례로 봅니다.", concepts: ["linux-cgroup-v2-cpu-quota-throttling"] },
-      { label: "02 Kubernetes 번역", relation: "requests·limits가 weight·max로 바뀌는 식과 memory.high의 기본값을 봅니다.", concepts: ["linux-cgroup-v2-cpu-weight-kubelet-conversion", "linux-cgroup-memory-high-vs-max", "linux-psi-pressure-stall"] },
-      { label: "03 보이는 것과 할 수 있는 것", relation: "namespace 8종과 capability bitmap으로 격리와 권한을 봅니다.", concepts: ["linux-namespaces-eight-kinds", "linux-capabilities-bitmap-bounding"] },
-      { label: "04 원문", relation: "fair.c의 bandwidth 경로를 함수 순서로 추적합니다.", concepts: ["linux-cfs-bandwidth-period-timer"] },
+      { label: "01 상한과 멈춤", relation: "cpu.max quota가 주기마다 어떻게 소진되고 멈추는지 사례로 본다.", concepts: ["linux-cgroup-v2-cpu-quota-throttling"] },
+      { label: "02 Kubernetes 번역", relation: "requests·limits가 weight·max로 바뀌는 식과 memory.high의 기본값을 본다.", concepts: ["linux-cgroup-v2-cpu-weight-kubelet-conversion", "linux-cgroup-memory-high-vs-max", "linux-psi-pressure-stall"] },
+      { label: "03 보이는 것과 할 수 있는 것", relation: "namespace 8종과 capability bitmap으로 격리와 권한을 본다.", concepts: ["linux-namespaces-eight-kinds", "linux-capabilities-bitmap-bounding"] },
+      { label: "04 원문", relation: "fair.c의 bandwidth 경로를 함수 순서로 추적한다.", concepts: ["linux-cfs-bandwidth-period-timer"] },
     ],
     exercises: [
-      { level: "basic", question: "cpu.max \"50000 100000\"에서 4 스레드가 각각 15ms씩 동시에 도는 요청은 몇 ms에 quota를 소진하고 몇 ms에 끝나나요?", answerChecklist: ["50 ÷ 4 = 12.5ms에 소진", "남은 2.5ms × 4 = 10ms", "100ms까지 대기", "102.5ms 완료"], requiredConcepts: ["linux-cgroup-v2-cpu-quota-throttling"], sectionId: "small-case" },
-      { level: "basic", question: "requests.cpu 1000m은 cgroup v2 cpu.weight 몇이 되고, limits.cpu 2000m은 cpu.max 어떤 값이 되나요?", answerChecklist: ["1024 shares", "1 + 1022 × 9999 ÷ 262142 = 39", "2000 × 100000 ÷ 1000 = 200000", "\"200000 100000\""], requiredConcepts: ["linux-cgroup-v2-cpu-weight-kubelet-conversion"], sectionId: "kubelet-translation" },
-      { level: "basic", question: "memory.high와 memory.max를 넘었을 때 각각 무슨 일이 생기고, 기본 Kubernetes 컨테이너는 둘 중 어느 쪽만 갖나요?", answerChecklist: ["high: 감속·강한 회수, OOM 없음", "max: 회수 실패 시 cgroup OOM", "MemoryQoS 꺼짐 → high = max", "max만 효과"], requiredConcepts: ["linux-cgroup-memory-high-vs-max"], sectionId: "memory-high-max" },
+      { level: "basic", question: "cpu.max \"50000 100000\"에서 4 스레드가 각각 15ms씩 동시에 도는 요청은 몇 ms에 quota를 소진하고 몇 ms에 끝날까?", answerChecklist: ["50 ÷ 4 = 12.5ms에 소진", "남은 2.5ms × 4 = 10ms", "100ms까지 대기", "102.5ms 완료"], requiredConcepts: ["linux-cgroup-v2-cpu-quota-throttling"], sectionId: "small-case" },
+      { level: "basic", question: "requests.cpu 1000m은 cgroup v2 cpu.weight 몇이 되고, limits.cpu 2000m은 cpu.max 어떤 값이 될까?", answerChecklist: ["1024 shares", "1 + 1022 × 9999 ÷ 262142 = 39", "2000 × 100000 ÷ 1000 = 200000", "\"200000 100000\""], requiredConcepts: ["linux-cgroup-v2-cpu-weight-kubelet-conversion"], sectionId: "kubelet-translation" },
+      { level: "basic", question: "memory.high와 memory.max를 넘었을 때 각각 무슨 일이 생기고, 기본 Kubernetes 컨테이너는 둘 중 어느 쪽만 가질까?", answerChecklist: ["high: 감속·강한 회수, OOM 없음", "max: 회수 실패 시 cgroup OOM", "MemoryQoS 꺼짐 → high = max", "max만 효과"], requiredConcepts: ["linux-cgroup-memory-high-vs-max"], sectionId: "memory-high-max" },
       { level: "basic", question: "PSI some과 full의 차이는 무엇이고, 컨테이너의 CPU quota 멈춤을 잴 때는 어느 파일이 더 직접적인가요?", answerChecklist: ["some: 한 작업 이상 멈춤", "full: 전부 멈춤", "cpu.stat throttled_usec", "cpu.pressure는 노드 경합"], requiredConcepts: ["linux-psi-pressure-stall", "linux-cgroup-v2-cpu-quota-throttling"], sectionId: "psi" },
-      { level: "basic", question: "Kubernetes Pod 안의 두 컨테이너가 공유하는 namespace와 따로 갖는 namespace를 나누세요.", answerChecklist: ["공유: network·UTS·IPC", "따로: mount·PID", "nsproxy 포인터 일부만 교체", "메모리·CPU 양은 어느 것도 격리 안 함"], requiredConcepts: ["linux-namespaces-eight-kinds"], sectionId: "namespaces" },
-      { level: "basic", question: "CapEff 00000000a80425fb에서 CAP_NET_BIND_SERVICE가 켜져 있는지 비트로 확인하세요.", answerChecklist: ["번호 10 → 0x400", "0x25 자리(비트 8~15) = 0010 0101", "비트 8·10·13 켜짐", "켜져 있음"], requiredConcepts: ["linux-capabilities-bitmap-bounding"], sectionId: "capabilities" },
-      { level: "advanced", question: "같은 앱이 스레드를 2개로 줄여 요청당 2 × 30ms를 쓴다면 quota 소진 시각과 요청 완료 시각은 어떻게 바뀌고, 이것이 GOMAXPROCS를 limit에 맞추라는 조언과 어떻게 이어지나요?", answerChecklist: ["50 ÷ 2 = 25ms에 소진", "남은 5ms × 2 = 10ms", "100 + 5 = 105ms 완료", "스레드 수 × 요청당 CPU가 quota를 넘지 않게 맞춤"], requiredConcepts: ["linux-cgroup-v2-cpu-quota-throttling", "linux-cfs-bandwidth-period-timer"], sectionId: "small-case" },
-      { level: "advanced", question: "kubelet의 weight 20·39·79가 커널 안에서 shares 205·399·809로 저장되는 이유와, 그래도 세 Pod의 CPU 배분 비율이 유지되는 이유를 설명하세요.", answerChecklist: ["커널은 weight 100 = shares 1024 기준", "sched_weight_from_cgroup = weight × 1024 ÷ 100", "두 변환 모두 선형", "비율 1:2:4 보존"], requiredConcepts: ["linux-cgroup-v2-cpu-weight-kubelet-conversion"], sectionId: "kubelet-translation" },
-      { level: "advanced", question: "runAsUser 1000 컨테이너가 80번 포트에 bind하려면 securityContext를 어떻게 적어야 하고, 커널의 어느 함수가 어느 user namespace 기준으로 확인하나요?", answerChecklist: ["capabilities.add: [NET_BIND_SERVICE]", "drop: [ALL] 권장", "__inet_bind의 ns_capable(net->user_ns, CAP_NET_BIND_SERVICE)", "allowPrivilegeEscalation: false → no_new_privs"], requiredConcepts: ["linux-capabilities-bitmap-bounding"], sectionId: "capabilities" },
-      { level: "advanced", question: "quota 멈춤이 liveness probe 재시작으로 번지는 경로를 cpu.stat·probe 기본값과 함께 설명하세요.", answerChecklist: ["throttled 구간에 응답 지연", "timeoutSeconds 기본 1초 초과", "failureThreshold 3 연속 → 재시작", "cpu.stat nr_throttled이 선행 증거"], requiredConcepts: ["linux-cgroup-v2-cpu-quota-throttling", "linux-cfs-bandwidth-period-timer"], sectionId: "boundary" },
+      { level: "basic", question: "Kubernetes Pod 안의 두 컨테이너가 공유하는 namespace와 따로 갖는 namespace는 무엇일까?", answerChecklist: ["공유: network·UTS·IPC", "따로: mount·PID", "nsproxy 포인터 일부만 교체", "메모리·CPU 양은 어느 것도 격리 안 함"], requiredConcepts: ["linux-namespaces-eight-kinds"], sectionId: "namespaces" },
+      { level: "basic", question: "CapEff 00000000a80425fb에서 CAP_NET_BIND_SERVICE가 켜져 있는지 비트로 어떻게 확인할까?", answerChecklist: ["번호 10 → 0x400", "0x25 자리(비트 8~15) = 0010 0101", "비트 8·10·13 켜짐", "켜져 있음"], requiredConcepts: ["linux-capabilities-bitmap-bounding"], sectionId: "capabilities" },
+      { level: "advanced", question: "같은 앱이 스레드를 2개로 줄여 요청당 2 × 30ms를 쓴다면 quota 소진 시각과 요청 완료 시각은 어떻게 바뀌고, 이것이 GOMAXPROCS를 limit에 맞추라는 조언과 어떻게 이어질까?", answerChecklist: ["50 ÷ 2 = 25ms에 소진", "남은 5ms × 2 = 10ms", "100 + 5 = 105ms 완료", "스레드 수 × 요청당 CPU가 quota를 넘지 않게 맞춤"], requiredConcepts: ["linux-cgroup-v2-cpu-quota-throttling", "linux-cfs-bandwidth-period-timer"], sectionId: "small-case" },
+      { level: "advanced", question: "kubelet의 weight 20·39·79가 커널 안에서 shares 205·399·809로 저장되는 이유는 무엇이고, 그래도 세 Pod의 CPU 배분 비율이 유지되는 까닭은 무엇일까?", answerChecklist: ["커널은 weight 100 = shares 1024 기준", "sched_weight_from_cgroup = weight × 1024 ÷ 100", "두 변환 모두 선형", "비율 1:2:4 보존"], requiredConcepts: ["linux-cgroup-v2-cpu-weight-kubelet-conversion"], sectionId: "kubelet-translation" },
+      { level: "advanced", question: "runAsUser 1000 컨테이너가 80번 포트에 bind하려면 securityContext를 어떻게 적어야 하고, 커널의 어느 함수가 어느 user namespace 기준으로 확인할까?", answerChecklist: ["capabilities.add: [NET_BIND_SERVICE]", "drop: [ALL] 권장", "__inet_bind의 ns_capable(net->user_ns, CAP_NET_BIND_SERVICE)", "allowPrivilegeEscalation: false → no_new_privs"], requiredConcepts: ["linux-capabilities-bitmap-bounding"], sectionId: "capabilities" },
+      { level: "advanced", question: "quota 멈춤이 liveness probe 재시작으로 번지는 경로는 cpu.stat·probe 기본값과 함께 어떻게 설명할 수 있을까?", answerChecklist: ["throttled 구간에 응답 지연", "timeoutSeconds 기본 1초 초과", "failureThreshold 3 연속 → 재시작", "cpu.stat nr_throttled이 선행 증거"], requiredConcepts: ["linux-cgroup-v2-cpu-quota-throttling", "linux-cfs-bandwidth-period-timer"], sectionId: "boundary" },
     ],
     papers: [],
   },
   "cloud/linux-vfs-mount-page-cache-fsync": {
     entryNote:
-      "파일을 열고 쓰며 컨테이너 볼륨을 붙여 본 정도를 알고 들어옵니다. 16 GiB 서버에서 100 MiB 로그를 쓰는 앱, 이미지 안 파일에 한 줄 덧붙이는 앱, 쓰기마다 멈추는 앱 세 사건을 VFS → mount → overlay → dirty page → fsync → 장치 순서로 Linux v6.12 원문과 함께 따라갑니다.",
+      "파일을 열고 쓰며 컨테이너 볼륨을 붙여 본 정도는 알고 들어온다고 본다. 16 GiB 서버에서 100 MiB 로그를 쓰는 앱, 이미지 안 파일에 한 줄 덧붙이는 앱, 쓰기마다 멈추는 앱의 세 사건을 VFS → mount → overlay → dirty page → fsync → 장치 순서로 Linux v6.12 원문과 함께 따라간다.",
     coreIdea:
-      "write()는 page cache에 적고 돌아오며 디스크에 닿는 때는 30초 만료·가용 메모리 10%·fsync뿐입니다. fsync는 데이터 writeback·저널 commit·장치 flush를 모두 기다립니다. 그 앞에는 이름을 inode로 바꾸는 VFS와 어느 파일시스템이 맡는지 정하는 mount 표가 있고, 컨테이너 이미지는 overlayfs가 lower 파일을 첫 쓰기에 통째로 복사합니다.",
+      "write()는 page cache에 적고 돌아오며, 디스크에 닿는 때는 30초 만료·가용 메모리 10%·fsync뿐이다. fsync는 데이터 writeback·저널 commit·장치 flush를 모두 기다린다. 그 앞에는 이름을 inode로 바꾸는 VFS와 어느 파일시스템이 맡는지 정하는 mount 표가 있고, 컨테이너 이미지는 overlayfs가 lower 파일을 첫 쓰기에 통째로 복사한다.",
     assumedKnowledge: [
-      { id: "linux-user-kernel-boundary-syscall", role: "open·write·fsync가 시스템 콜로 들어온다는 사실을 VFS 설명의 출발점으로 씁니다." },
-      { id: "linux-page-cache-available", role: "page cache가 메모리 장부에서 차지하는 자리를 알고 있다고 보고 dirty page 쪽만 봅니다." },
-      { id: "inode-link-count", role: "inode·링크·열린 참조 회계를 알고 있다고 보고 dentry→inode→file 관계로 연결합니다." },
+      { id: "linux-user-kernel-boundary-syscall", role: "open·write·fsync가 시스템 콜로 들어온다는 사실을 VFS 설명의 출발점으로 삼는다." },
+      { id: "linux-page-cache-available", role: "page cache가 메모리 장부에서 차지하는 자리는 안다고 보고 dirty page 쪽만 본다." },
+      { id: "inode-link-count", role: "inode·링크·열린 참조 회계는 안다고 보고 dentry→inode→file 관계로 잇는다." },
     ],
     introducedHere: [
-      { id: "linux-vfs-dentry-inode-file", role: "/var/log/app.log가 dentry 넷·파일 inode 하나·file 하나가 되는 과정과 lookup_fast/slow를 설명합니다." },
-      { id: "linux-mount-table-bind-propagation", role: "mount 표, bind mount(do_loopback), MS_REC, shared/private/slave 전파와 컨테이너 볼륨의 관계를 설명합니다." },
-      { id: "linux-overlayfs-copy-up", role: "lower 여러 장·upper·workdir 구조와 copy_up 순서를 이미지 layer 사례로 설명합니다." },
-      { id: "linux-dirty-page-writeback-thresholds", role: "세 계기와 두 한계선을 가용 12,288 MiB 사례로 정수화까지 계산합니다." },
-      { id: "linux-fsync-journal-flush", role: "ext4_sync_file의 세 단계, fdatasync 차이, data 모드와 commit=5를 의사코드로 펼칩니다." },
-      { id: "linux-iostat-block-layer-columns", role: "iostat -x 열의 정의와 %util 함정, Dirty/Writeback·PSI io로 읽는 법을 설명합니다." },
+      { id: "linux-vfs-dentry-inode-file", role: "/var/log/app.log가 dentry 넷·파일 inode 하나·file 하나가 되는 과정과 lookup_fast/slow를 설명한다." },
+      { id: "linux-mount-table-bind-propagation", role: "mount 표, bind mount(do_loopback), MS_REC, shared/private/slave 전파가 컨테이너 볼륨과 어떻게 이어지는지 설명한다." },
+      { id: "linux-overlayfs-copy-up", role: "lower 여러 장·upper·workdir 구조와 copy_up 순서를 이미지 layer 사례로 설명한다." },
+      { id: "linux-dirty-page-writeback-thresholds", role: "세 계기와 두 한계선을 가용 12,288 MiB 사례로 정수화까지 계산한다." },
+      { id: "linux-fsync-journal-flush", role: "ext4_sync_file의 세 단계, fdatasync와의 차이, data 모드와 commit=5를 의사코드로 펼친다." },
+      { id: "linux-iostat-block-layer-columns", role: "iostat -x 열의 정의와 %util 함정, Dirty/Writeback·PSI io를 읽는 법을 설명한다." },
     ],
     conceptExplanations: [
       {
         id: "linux-vfs-dentry-inode-file",
         sectionId: "vfs-objects",
-        intuition: "이름은 RAM 안의 cache에서 inode로 바뀌고, open()이 만든 file 구조가 어느 파일시스템의 함수 표를 부를지 미리 정해 둡니다.",
-        workedExample: "open(\"/var/log/app.log\")은 /, var, log, app.log 네 dentry를 lookup_fast로 cache에서 찾고, 없는 조각만 lookup_slow가 파일시스템에 묻습니다. 끝에 file 구조가 dentry와 ext4의 file_operations를 들고 fd 표에 들어갑니다.",
-        boundary: "dentry는 디스크에 저장되지 않고 성능을 위해서만 존재합니다. 파일이 수백만 개인 디렉터리는 lookup_slow가 자주 불려 느립니다. 열려 있는 동안 dentry·inode는 비워지지 않습니다.",
+        intuition: "이름은 RAM 안의 cache에서 inode로 바뀌고, open()이 만든 file 구조가 어느 파일시스템의 함수 표를 부를지 미리 정해 둔다.",
+        workedExample: "open(\"/var/log/app.log\")은 /, var, log, app.log 네 dentry를 lookup_fast로 cache에서 찾고, 없는 조각만 lookup_slow가 파일시스템에 묻는다. 끝에 file 구조가 dentry와 ext4의 file_operations를 들고 fd 표에 들어간다.",
+        boundary: "dentry는 디스크에 저장되지 않고 성능을 위해서만 존재한다. 파일이 수백만 개인 디렉터리는 lookup_slow가 자주 불려 느리다. 열려 있는 동안에는 dentry·inode가 비워지지 않는다.",
       },
       {
         id: "linux-mount-table-bind-propagation",
         sectionId: "mount",
-        intuition: "bind mount는 복사도 새 파일시스템도 아니고 같은 트리에 이름을 하나 더 붙이는 것이라 볼륨 쓰기는 호스트 속도 그대로입니다.",
-        workedExample: "mount --bind /data/logs /srv/app/logs는 do_loopback이 원본 mount를 clone_mnt로 복제해 graft_tree로 접붙입니다. MS_REC 없이는 서브마운트가 안 따라오고, private이면 호스트에서 새로 마운트한 것이 컨테이너에 안 보입니다.",
-        boundary: "전파 유형은 mount마다 다르고 컨테이너 런타임 기본은 private, Kubernetes HostToContainer는 slave, Bidirectional은 shared입니다. 컨테이너의 '/'는 새 mount namespace에서 pivot_root한 결과입니다.",
+        intuition: "bind mount는 복사도 새 파일시스템도 아니라 같은 트리에 이름을 하나 더 붙이는 것이어서, 볼륨 쓰기는 호스트 속도 그대로다.",
+        workedExample: "mount --bind /data/logs /srv/app/logs는 do_loopback이 원본 mount를 clone_mnt로 복제해 graft_tree로 접붙인다. MS_REC 없이는 서브마운트가 따라오지 않고, private이면 호스트에서 새로 마운트한 것이 컨테이너에 보이지 않는다.",
+        boundary: "전파 유형은 mount마다 다르며, 컨테이너 런타임의 기본은 private, Kubernetes HostToContainer는 slave, Bidirectional은 shared다. 컨테이너의 '/'는 새 mount namespace에서 pivot_root한 결과다.",
       },
       {
         id: "linux-overlayfs-copy-up",
         sectionId: "overlayfs",
-        intuition: "이미지 layer는 읽기 전용 lower이고 컨테이너의 모든 변경은 upper에만 적히므로, lower 파일을 처음 고치는 순간 통째로 복사됩니다.",
-        workedExample: "lowerdir=/l1:/l2:/l3,upperdir=/u에서 /l3의 100 MiB 로그에 한 줄 덧붙이면 copy_up이 부모 디렉터리 생성 → 빈 파일 생성 → 100 MiB 복사 → xattr 복사를 끝낸 뒤에야 한 줄을 적습니다. 두 번째 쓰기부터는 upper의 일반 파일입니다.",
-        boundary: "읽기 전용으로 열어 읽기만 하면 copy_up이 없습니다. 하드 링크 생성도 copy_up을 일으킵니다. 이미지 빌드에서 만든 뒤 지운 큰 파일은 아래 layer에 남습니다.",
+        intuition: "이미지 layer는 읽기 전용 lower이고 컨테이너의 변경은 모두 upper에만 적히므로, lower 파일을 처음 고치는 순간 통째로 복사된다.",
+        workedExample: "lowerdir=/l1:/l2:/l3,upperdir=/u에서 /l3의 100 MiB 로그에 한 줄을 덧붙이면, copy_up이 부모 디렉터리 생성 → 빈 파일 생성 → 100 MiB 복사 → xattr 복사를 끝낸 뒤에야 한 줄을 적는다. 두 번째 쓰기부터는 upper의 일반 파일이다.",
+        boundary: "읽기 전용으로 열어 읽기만 하면 copy_up이 없다. 하드 링크 생성도 copy_up을 일으킨다. 이미지 빌드에서 만들었다가 지운 큰 파일은 아래 layer에 남는다.",
       },
       {
         id: "linux-dirty-page-writeback-thresholds",
         sectionId: "dirty-pages",
-        intuition: "write()가 성공했다는 것은 RAM에 적혔다는 뜻이고, 디스크로 내려가는 시점은 나이(30초)와 양(10%·20%) 두 규칙이 정합니다.",
-        workedExample: "가용 12,288 MiB(3,145,728 page)에서 bg_thresh = ⌊10×4096÷100⌋ × 3,145,728 ÷ 4096 = 314,112 page ≈ 1,227 MiB, thresh = 819 × 768 = 628,992 page ≈ 2,457 MiB입니다. 100 MiB는 두 선 아래라 30~35초 뒤에야 써지고 그 사이 정전이면 전부 사라집니다.",
-        boundary: "분모는 RAM이 아니라 빈 page − 예약 + file LRU라 앱이 메모리를 많이 쓰면 작아집니다. 정수화 때문에 정확히 10%보다 조금 낮습니다. cgroup v2는 memcg마다 같은 식을 따로 적용합니다.",
+        intuition: "write()의 성공은 RAM에 적혔다는 뜻이고, 디스크로 내려가는 시점은 나이(30초)와 양(10%·20%) 두 규칙이 정한다.",
+        workedExample: "가용 12,288 MiB(3,145,728 page)에서 bg_thresh = ⌊10×4096÷100⌋ × 3,145,728 ÷ 4096 = 314,112 page ≈ 1,227 MiB, thresh = 819 × 768 = 628,992 page ≈ 2,457 MiB다. 100 MiB는 두 선 아래라 30~35초 뒤에야 써지고, 그 사이에 정전이 나면 전부 사라진다.",
+        boundary: "분모는 RAM이 아니라 빈 page − 예약 + file LRU라서 앱이 메모리를 많이 쓰면 작아진다. 정수화 때문에 정확히 10%보다 조금 낮다. cgroup v2는 memcg마다 같은 식을 따로 적용한다.",
       },
       {
         id: "linux-fsync-journal-flush",
         sectionId: "fsync",
-        intuition: "fsync가 느린 것은 데이터만이 아니라 저널 commit과 장치 캐시 flush까지 세 번 기다리기 때문이고, 그래서 호출 한 번이 장치 flush 한 번입니다.",
-        workedExample: "ext4 data=ordered에서 fsync(fd)는 file_write_and_wait_range로 100 MiB를 쓰고(500 MB/s면 약 0.2초) → ext4_fsync_journal로 i_sync_tid 트랜잭션 commit을 기다리고 → needs_barrier면 blkdev_issue_flush를 보낸 뒤 돌아옵니다. fdatasync는 i_datasync_tid만 기다려 mtime 갱신을 건너뜁니다.",
-        boundary: "디렉터리 항목은 디렉터리 fd에 따로 fsync해야 합니다. commit=5는 메타데이터 손실 상한일 뿐이고 delayed allocation 때문에 데이터는 30초 만료 전까지 쓰기 시작조차 안 합니다. fsync의 반환값에 writeback 중 I/O 오류가 처음 보고됩니다.",
+        intuition: "fsync가 느린 것은 데이터만이 아니라 저널 commit과 장치 캐시 flush까지 세 번 기다리기 때문이고, 그래서 호출 한 번이 장치 flush 한 번이 된다.",
+        workedExample: "ext4 data=ordered에서 fsync(fd)는 file_write_and_wait_range로 100 MiB를 쓰고(500 MB/s면 약 0.2초) → ext4_fsync_journal로 i_sync_tid 트랜잭션 commit을 기다리고 → needs_barrier면 blkdev_issue_flush를 보낸 뒤 돌아온다. fdatasync는 i_datasync_tid만 기다려 mtime 갱신을 건너뛴다.",
+        boundary: "디렉터리 항목은 디렉터리 fd에 따로 fsync해야 한다. commit=5는 메타데이터 손실 상한일 뿐이고, delayed allocation 때문에 데이터는 30초 만료 전까지 쓰기 시작조차 하지 않는다. writeback 중의 I/O 오류는 fsync의 반환값에 처음 보고된다.",
       },
       {
         id: "linux-iostat-block-layer-columns",
         sectionId: "block-iostat",
-        intuition: "await는 '장치가 얼마나 빠른가'가 아니라 '내 요청이 큐에서 기다린 시간까지 합쳐 얼마나 걸렸나'이고, %util은 병렬 장치에서 포화를 말해 주지 않습니다.",
-        workedExample: "flusher가 연속 dirty page를 모아 보내면 w/s는 낮고 wkB/s·wareq-sz는 큽니다. w_await와 aqu-sz가 함께 오르면 큐가 쌓이는 것이고 그 뒤에 선 fsync가 늦어집니다. f_await는 flush가 한 번에 하나만 실행돼 겹치면 두 배로 보일 수 있습니다.",
-        boundary: "NVMe에서 %util 100%는 포화가 아닙니다. 포화는 await·aqu-sz 상승과 /proc/pressure/io의 some으로 봅니다. 공간이 남는데 멈추는 사건의 진단 순서는 디스크 글이 맡습니다.",
+        intuition: "await는 '장치가 얼마나 빠른가'가 아니라 '내 요청이 큐에서 기다린 시간까지 합쳐 얼마나 걸렸나'이고, %util은 병렬 장치에서 포화를 말해 주지 않는다.",
+        workedExample: "flusher가 연속 dirty page를 모아 보내면 w/s는 낮고 wkB/s·wareq-sz는 크다. w_await와 aqu-sz가 함께 오르면 큐가 쌓이는 것이고 그 뒤에 선 fsync가 늦어진다. f_await는 flush가 한 번에 하나만 실행돼 겹치면 두 배로 보일 수 있다.",
+        boundary: "NVMe에서 %util 100%는 포화가 아니다. 포화는 await·aqu-sz의 상승과 /proc/pressure/io의 some으로 본다. 공간이 남는데 멈추는 사건의 진단 순서는 디스크 글이 맡는다.",
       },
     ],
     conceptStages: [
-      { label: "01 이름과 자리", relation: "경로가 inode가 되고 어느 파일시스템이 맡는지를 VFS와 mount 표로 봅니다.", concepts: ["linux-vfs-dentry-inode-file", "linux-mount-table-bind-propagation"] },
-      { label: "02 컨테이너 이미지", relation: "layer 겹침과 첫 쓰기의 copy_up 비용을 봅니다.", concepts: ["linux-overlayfs-copy-up"] },
-      { label: "03 RAM에서 디스크로", relation: "dirty page가 내려가는 세 계기와 두 선, 그리고 fsync의 세 단계를 계산합니다.", concepts: ["linux-dirty-page-writeback-thresholds", "linux-fsync-journal-flush"] },
-      { label: "04 장치 관측", relation: "블록 층 큐와 iostat 열로 각 단계의 시간을 읽습니다.", concepts: ["linux-iostat-block-layer-columns"] },
+      { label: "01 이름과 자리", relation: "경로가 inode가 되고 어느 파일시스템이 맡는지를 VFS와 mount 표로 본다.", concepts: ["linux-vfs-dentry-inode-file", "linux-mount-table-bind-propagation"] },
+      { label: "02 컨테이너 이미지", relation: "layer 겹침과 첫 쓰기의 copy_up 비용을 본다.", concepts: ["linux-overlayfs-copy-up"] },
+      { label: "03 RAM에서 디스크로", relation: "dirty page가 내려가는 세 계기와 두 선, 그리고 fsync의 세 단계를 계산한다.", concepts: ["linux-dirty-page-writeback-thresholds", "linux-fsync-journal-flush"] },
+      { label: "04 장치 관측", relation: "블록 층 큐와 iostat 열로 각 단계의 시간을 읽는다.", concepts: ["linux-iostat-block-layer-columns"] },
     ],
     exercises: [
-      { level: "basic", question: "open(\"/var/log/app.log\")에서 dentry·inode·file 구조는 각각 몇 개 만들어지거나 쓰이고, 어느 파일시스템의 write가 불릴지는 언제 정해지나요?", answerChecklist: ["dentry 넷(/, var, log, app.log)", "파일 inode 하나(디렉터리 조각의 dentry는 각자 디렉터리 inode를 가리킴)", "file 하나(fd 표에 들어감)", "open() 때 file_operations가 채워지며 정해짐"], requiredConcepts: ["linux-vfs-dentry-inode-file"], sectionId: "vfs-objects" },
-      { level: "basic", question: "mount --bind /data/logs /srv/app/logs를 하면 커널은 무엇을 만들고 무엇을 만들지 않나요? 호스트에서 /data/logs 아래에 새 디스크를 마운트하면 컨테이너에 보일까요(private일 때)?", answerChecklist: ["mount 구조를 clone_mnt로 복제해 graft_tree로 접붙임", "새 superblock·데이터 복사 없음", "서브마운트는 MS_REC 없이는 안 따라옴", "private이면 새 마운트가 전파되지 않음"], requiredConcepts: ["linux-mount-table-bind-propagation"], sectionId: "mount" },
-      { level: "basic", question: "lowerdir=/l1:/l2:/l3에서 가장 아래 layer는 어느 것이고, /l3에 있는 100 MiB 파일에 한 줄을 덧붙이면 무슨 일이 먼저 일어나나요?", answerChecklist: ["오른쪽 /l3가 가장 아래", "copy_up: 부모 디렉터리 → 빈 파일 → 100 MiB 데이터 복사 → xattr", "복사 뒤 한 줄 쓰기", "이후 접근은 upper 파일로 직행"], requiredConcepts: ["linux-overlayfs-copy-up"], sectionId: "overlayfs" },
-      { level: "basic", question: "가용 메모리 12,288 MiB, dirty_background_ratio 10, dirty_ratio 20일 때 두 한계선을 page 단위 정수화를 포함해 계산하세요.", answerChecklist: ["3,145,728 page", "⌊409.6⌋ = 409 → 409 × 768 = 314,112 page ≈ 1,227 MiB", "⌊819.2⌋ = 819 → 628,992 page ≈ 2,457 MiB", "정확히 10%·20%보다 조금 낮음"], requiredConcepts: ["linux-dirty-page-writeback-thresholds"], sectionId: "dirty-pages" },
-      { level: "basic", question: "fsync(fd)가 ext4 data=ordered에서 기다리는 세 단계를 순서대로 적고, fdatasync가 건너뛰는 것은 무엇인지 말하세요.", answerChecklist: ["dirty page writeback 완료", "저널 트랜잭션 commit", "장치 쓰기 캐시 flush", "fdatasync는 mtime 같은 비필수 메타데이터 commit 대기를 건너뜀"], requiredConcepts: ["linux-fsync-journal-flush"], sectionId: "fsync" },
-      { level: "basic", question: "iostat -x의 await와 %util은 각각 무엇을 재고, NVMe에서 %util 100%를 어떻게 읽어야 하나요?", answerChecklist: ["await = 큐 대기 + 처리 평균 ms", "%util = 요청이 나가 있던 시간 비율", "병렬 장치에서는 포화 아님", "포화는 await·aqu-sz 상승으로"], requiredConcepts: ["linux-iostat-block-layer-columns"], sectionId: "block-iostat" },
-      { level: "advanced", question: "앱이 anonymous 메모리를 6 GiB 더 써서 가용 메모리가 6,144 MiB가 되면 bg_thresh와 thresh는 얼마가 되고, 같은 2 GiB 쓰기는 어디서 멈추나요?", answerChecklist: ["1,572,864 page", "bg = 409 × 384 = 157,056 page ≈ 613 MiB", "thresh = 819 × 384 = 314,496 page ≈ 1,228 MiB", "2 GiB 쓰기는 약 1,228 MiB에서 앱이 멈춤"], requiredConcepts: ["linux-dirty-page-writeback-thresholds"], sectionId: "dirty-pages" },
-      { level: "advanced", question: "write() 뒤 20초에 정전이 났을 때 ext4 data=ordered·commit=5·delalloc에서 100 MiB가 전부 사라질 수 있는 이유를 commit과 dirty 만료의 역할 차이로 설명하세요.", answerChecklist: ["commit=5는 메타데이터 트랜잭션 간격", "delalloc이라 블록 미할당, 데이터 writeback은 30초 만료 뒤 시작", "ordered는 commit 전에 데이터를 먼저 쓰지만 쓸 데이터 자체가 아직 없음", "fsync/fdatasync만이 보장"], requiredConcepts: ["linux-fsync-journal-flush", "linux-dirty-page-writeback-thresholds"], sectionId: "fsync" },
-      { level: "advanced", question: "초당 2,000번 fsync하는 서비스에서 w_await는 낮은데 f_await가 높습니다. 블록 층의 flush 처리 방식으로 원인을 설명하고 두 가지 완화책을 제시하세요.", answerChecklist: ["블록 층은 flush를 합쳐 한 번에 하나만 실행", "앞 flush를 기다렸다가 자기 것 실행 → 두 배", "fsync를 묶거나(group commit) fdatasync로 전환", "장치 캐시가 비휘발이면 barrier 조정 검토"], requiredConcepts: ["linux-iostat-block-layer-columns", "linux-fsync-journal-flush"], sectionId: "block-iostat" },
-      { level: "advanced", question: "100 MiB를 write한 뒤 fsync 없이 두었고 dirty가 bg_thresh를 넘지 않았다면 데이터는 언제부터 디스크로 내려가나요? dirty_writeback_centisecs 500과 dirty_expire_centisecs 3000의 역할을 구분해 설명하세요.", answerChecklist: ["flusher는 5초(500cs)마다 깨어남", "30초(3000cs) 넘게 dirty였던 page만 만료 대상", "따라서 30~35초 사이에 writeback 시작", "bg_thresh 미달이면 만료가 유일한 계기"], requiredConcepts: ["linux-dirty-page-writeback-thresholds"], sectionId: "dirty-pages" },
+      { level: "basic", question: "open(\"/var/log/app.log\")에서 dentry·inode·file 구조는 각각 몇 개 만들어지거나 쓰이고, 어느 파일시스템의 write가 불릴지는 언제 정해질까?", answerChecklist: ["dentry 넷(/, var, log, app.log)", "파일 inode 하나(디렉터리 조각의 dentry는 각자 디렉터리 inode를 가리킴)", "file 하나(fd 표에 들어감)", "open() 때 file_operations가 채워지며 정해짐"], requiredConcepts: ["linux-vfs-dentry-inode-file"], sectionId: "vfs-objects" },
+      { level: "basic", question: "mount --bind /data/logs /srv/app/logs를 하면 커널은 무엇을 만들고 무엇을 만들지 않을까? 호스트에서 /data/logs 아래에 새 디스크를 마운트하면 컨테이너에 보일까(private일 때)?", answerChecklist: ["mount 구조를 clone_mnt로 복제해 graft_tree로 접붙임", "새 superblock·데이터 복사 없음", "서브마운트는 MS_REC 없이는 안 따라옴", "private이면 새 마운트가 전파되지 않음"], requiredConcepts: ["linux-mount-table-bind-propagation"], sectionId: "mount" },
+      { level: "basic", question: "lowerdir=/l1:/l2:/l3에서 가장 아래 layer는 어느 것이고, /l3에 있는 100 MiB 파일에 한 줄을 덧붙이면 무슨 일이 먼저 일어날까?", answerChecklist: ["오른쪽 /l3가 가장 아래", "copy_up: 부모 디렉터리 → 빈 파일 → 100 MiB 데이터 복사 → xattr", "복사 뒤 한 줄 쓰기", "이후 접근은 upper 파일로 직행"], requiredConcepts: ["linux-overlayfs-copy-up"], sectionId: "overlayfs" },
+      { level: "basic", question: "가용 메모리 12,288 MiB, dirty_background_ratio 10, dirty_ratio 20일 때 두 한계선을 page 단위 정수화까지 넣어 계산해 보자.", answerChecklist: ["3,145,728 page", "⌊409.6⌋ = 409 → 409 × 768 = 314,112 page ≈ 1,227 MiB", "⌊819.2⌋ = 819 → 628,992 page ≈ 2,457 MiB", "정확히 10%·20%보다 조금 낮음"], requiredConcepts: ["linux-dirty-page-writeback-thresholds"], sectionId: "dirty-pages" },
+      { level: "basic", question: "fsync(fd)가 ext4 data=ordered에서 기다리는 세 단계를 순서대로 적고, fdatasync가 건너뛰는 것은 무엇인지 말해 보자.", answerChecklist: ["dirty page writeback 완료", "저널 트랜잭션 commit", "장치 쓰기 캐시 flush", "fdatasync는 mtime 같은 비필수 메타데이터 commit 대기를 건너뜀"], requiredConcepts: ["linux-fsync-journal-flush"], sectionId: "fsync" },
+      { level: "basic", question: "iostat -x의 await와 %util은 각각 무엇을 재고, NVMe에서 %util 100%는 어떻게 읽어야 할까?", answerChecklist: ["await = 큐 대기 + 처리 평균 ms", "%util = 요청이 나가 있던 시간 비율", "병렬 장치에서는 포화 아님", "포화는 await·aqu-sz 상승으로"], requiredConcepts: ["linux-iostat-block-layer-columns"], sectionId: "block-iostat" },
+      { level: "advanced", question: "앱이 anonymous 메모리를 6 GiB 더 써서 가용 메모리가 6,144 MiB가 되면 bg_thresh와 thresh는 얼마가 되고, 같은 2 GiB 쓰기는 어디서 멈출까?", answerChecklist: ["1,572,864 page", "bg = 409 × 384 = 157,056 page ≈ 613 MiB", "thresh = 819 × 384 = 314,496 page ≈ 1,228 MiB", "2 GiB 쓰기는 약 1,228 MiB에서 앱이 멈춤"], requiredConcepts: ["linux-dirty-page-writeback-thresholds"], sectionId: "dirty-pages" },
+      { level: "advanced", question: "write() 뒤 20초에 정전이 났을 때 ext4 data=ordered·commit=5·delalloc에서 100 MiB가 전부 사라질 수 있는 이유를 commit과 dirty 만료의 역할 차이로 설명해 보자.", answerChecklist: ["commit=5는 메타데이터 트랜잭션 간격", "delalloc이라 블록 미할당, 데이터 writeback은 30초 만료 뒤 시작", "ordered는 commit 전에 데이터를 먼저 쓰지만 쓸 데이터 자체가 아직 없음", "fsync/fdatasync만이 보장"], requiredConcepts: ["linux-fsync-journal-flush", "linux-dirty-page-writeback-thresholds"], sectionId: "fsync" },
+      { level: "advanced", question: "초당 2,000번 fsync하는 서비스에서 w_await는 낮은데 f_await가 높다. 블록 층의 flush 처리 방식으로 원인을 설명하고 완화책 두 가지를 제시해 보자.", answerChecklist: ["블록 층은 flush를 합쳐 한 번에 하나만 실행", "앞 flush를 기다렸다가 자기 것 실행 → 두 배", "fsync를 묶거나(group commit) fdatasync로 전환", "장치 캐시가 비휘발이면 barrier 조정 검토"], requiredConcepts: ["linux-iostat-block-layer-columns", "linux-fsync-journal-flush"], sectionId: "block-iostat" },
+      { level: "advanced", question: "100 MiB를 write한 뒤 fsync 없이 두었고 dirty가 bg_thresh를 넘지 않았다면 데이터는 언제부터 디스크로 내려갈까? dirty_writeback_centisecs 500과 dirty_expire_centisecs 3000의 역할을 구분해 설명해 보자.", answerChecklist: ["flusher는 5초(500cs)마다 깨어남", "30초(3000cs) 넘게 dirty였던 page만 만료 대상", "따라서 30~35초 사이에 writeback 시작", "bg_thresh 미달이면 만료가 유일한 계기"], requiredConcepts: ["linux-dirty-page-writeback-thresholds"], sectionId: "dirty-pages" },
     ],
     papers: [],
   },
   "cloud/linux-network-interface-route-netfilter-dns": {
     entryNote:
-      "IP 주소·포트·TCP 연결이 무엇인지 알고 Kubernetes Pod가 IP를 하나씩 갖는다는 정도를 전제합니다. test 네임스페이스 Pod의 외부 이름 조회 하나와 SYN 패킷 하나를 끝까지 따라가며 질의 수, veth·bridge 전달, 라우팅 결정, 훅 자리, conntrack 상한을 직접 계산합니다.",
+      "IP 주소·포트·TCP 연결이 무엇인지 알고, Kubernetes Pod가 IP를 하나씩 갖는다는 정도를 전제한다. test 네임스페이스 Pod의 외부 이름 조회 하나와 SYN 패킷 하나를 끝까지 따라가면서 질의 수, veth·bridge 전달, 라우팅 결정, 훅 자리, conntrack 상한을 직접 계산한다.",
     coreIdea:
-      "패킷은 인터페이스 → 라우팅 결정 → netfilter 훅 셋 → 소켓 순서로 지나고 conntrack은 그 훅에 붙어 연결마다 항목을 둡니다. 이름은 resolv.conf의 search·ndots 규칙으로 여러 질의로 펼쳐지며, Kubernetes의 ndots:5는 짧은 Service 이름을 위해 외부 이름에 헛질의 비용을 치르게 합니다.",
+      "패킷은 인터페이스 → 라우팅 결정 → netfilter 훅 두세 곳 → 소켓 순서로 지나고, conntrack은 그 훅에 붙어 연결마다 항목을 둔다. 이름은 resolv.conf의 search·ndots 규칙에 따라 여러 질의로 펼쳐지는데, Kubernetes의 ndots:5는 짧은 Service 이름을 위한 값이라 외부 이름이 헛질의 비용을 치른다.",
     assumedKnowledge: [
-      { id: "linux-namespaces-eight-kinds", role: "network namespace가 장치·주소·라우팅 표·netfilter 규칙을 따로 갖는다는 정의를 veth 설명의 출발점으로 씁니다." },
-      { id: "tcp-active-close-time-wait", role: "TCP 연결과 소켓 상태를 안다고 보고 conntrack 항목의 상태·timeout만 더합니다." },
-      { id: "kubernetes-service-backend-translation", role: "Service가 EndpointSlice의 Pod로 DNAT된다는 사실을 알고 그 DNAT가 어느 훅에 걸리는지만 봅니다." },
+      { id: "linux-namespaces-eight-kinds", role: "network namespace가 장치·주소·라우팅 표·netfilter 규칙을 따로 갖는다는 정의에서 veth 설명을 시작한다." },
+      { id: "tcp-active-close-time-wait", role: "TCP 연결과 소켓 상태는 안다고 보고 conntrack 항목의 상태·timeout만 더한다." },
+      { id: "kubernetes-service-backend-translation", role: "Service가 EndpointSlice의 Pod로 DNAT된다는 사실은 안다고 보고, 그 DNAT가 어느 훅에 걸리는지만 본다." },
     ],
     introducedHere: [
-      { id: "linux-resolv-search-ndots", role: "api.example.com이 8질의, 끝점 FQDN이 2질의가 되는 과정을 glibc 분기로 계산합니다." },
-      { id: "linux-veth-bridge-fdb", role: "veth_xmit의 짝 전달과 br_handle_frame_finish의 FDB 조회, CNI bridge의 hairpin 설정을 원문으로 보입니다." },
-      { id: "linux-routing-rules-lpm-trie", role: "ip rule 기본 세 줄과 fib_table_lookup의 Step 1·2·3을 10.244.1.9 하나로 통과시킵니다." },
-      { id: "linux-netfilter-five-hooks", role: "enum nf_inet_hooks와 ip_rcv·ip_local_deliver·__ip_local_out·ip_output의 NF_HOOK 자리를 설명합니다." },
-      { id: "linux-conntrack-table-full", role: "16 GiB 노드의 버킷·상한 기본값과 5일 timeout으로 table full까지의 시간을 계산합니다." },
-      { id: "kubelet-pod-resolv-conf-ndots5", role: "GetPodDNS와 generateSearchesForDNSClusterFirst 원문, Zalando 장애의 기여 요인을 설명합니다." },
+      { id: "linux-resolv-search-ndots", role: "api.example.com이 8질의, 끝점 FQDN이 2질의가 되는 과정을 glibc 분기로 계산한다." },
+      { id: "linux-veth-bridge-fdb", role: "veth_xmit의 짝 전달과 br_handle_frame_finish의 FDB 조회, CNI bridge의 hairpin 설정을 원문으로 보인다." },
+      { id: "linux-routing-rules-lpm-trie", role: "ip rule 기본 세 줄과 fib_table_lookup의 Step 1·2·3을 10.244.1.9 하나로 통과시킨다." },
+      { id: "linux-netfilter-five-hooks", role: "enum nf_inet_hooks와 ip_rcv·ip_local_deliver·__ip_local_out·ip_output의 NF_HOOK 자리를 설명한다." },
+      { id: "linux-conntrack-table-full", role: "16 GiB 노드의 버킷·상한 기본값과 5일 timeout으로 table full까지 걸리는 시간을 계산한다." },
+      { id: "kubelet-pod-resolv-conf-ndots5", role: "GetPodDNS와 generateSearchesForDNSClusterFirst 원문, Zalando 장애의 기여 요인을 설명한다." },
     ],
     conceptExplanations: [
       {
         id: "linux-resolv-search-ndots",
         sectionId: "small-case",
-        intuition: "점이 적은 이름은 '우리 동네 이름'으로 먼저 보고, 동네 목록을 다 돌아본 뒤에야 바깥 이름으로 묻습니다.",
-        workedExample: "search 3개·ndots:5에서 api.example.com(점 2)은 search 3 + 그대로 1 = 4 이름 × A/AAAA 2 = 8질의. api.example.com.은 2질의, 같은 네임스페이스의 data는 첫 search에 맞아 2질의.",
-        boundary: "호스트 search가 더 있으면 질의가 늘고, musl은 병렬 질의 방식이 달라 숫자가 바뀝니다. UDP 유실 시 timeout(기본 5초)만큼 기다립니다.",
+        intuition: "점이 적은 이름은 '우리 동네 이름'으로 먼저 보고, 동네 목록을 다 돌아본 뒤에야 바깥 이름으로 묻는다.",
+        workedExample: "search 3개·ndots:5에서 api.example.com(점 2)은 search 3 + 그대로 1 = 4 이름 × A/AAAA 2 = 8질의다. api.example.com.은 2질의이고, 같은 네임스페이스의 data는 첫 search에 맞아 2질의다.",
+        boundary: "호스트 search가 더 있으면 질의가 늘고, musl은 병렬 질의 방식이 달라 숫자가 바뀐다. UDP가 유실되면 timeout(기본 5초)만큼 기다린다.",
         causalTrace: {
-          answer: "ndots보다 점이 적고 끝점이 없는 이름은 search 목록을 다 붙여 본 뒤에야 그대로 묻습니다.",
-          followUpQuestion: "같은 이름인데 끝에 점을 붙이면 왜 질의가 8에서 2로 줄어듭니까?",
-          bottleneck: "__res_context_search의 첫 분기 dots >= ndots || trailing_dot가 search 루프를 건너뛸지 정합니다.",
-          mechanism: "trailing_dot이면 __res_context_querydomain(name, NULL)로 바로 묻고 결과를 돌려주며, 아니면 search 목록 for 루프를 돌고 마지막에 tried_as_is가 0일 때 절대 이름을 묻습니다.",
-          remainingCost: "끝점을 붙이면 search 편의가 사라져 짧은 Service 이름을 더는 쓸 수 없습니다.",
-          decisionRule: "외부 호스트는 끝점 FQDN 또는 dnsConfig ndots 낮추기, 클러스터 Service는 FQDN으로 적어 두 방식 모두에서 안전하게 둡니다.",
+          answer: "ndots보다 점이 적고 끝점이 없는 이름은 search 목록을 다 붙여 본 뒤에야 그대로 묻는다.",
+          followUpQuestion: "같은 이름인데 끝에 점을 붙이면 왜 질의가 8에서 2로 줄어드는가?",
+          bottleneck: "__res_context_search의 첫 분기 dots >= ndots || trailing_dot가 search 루프를 건너뛸지 정한다.",
+          mechanism: "trailing_dot이면 __res_context_querydomain(name, NULL)로 바로 묻고 결과를 돌려준다. 아니면 search 목록의 for 루프를 돈 뒤, tried_as_is가 0일 때 마지막으로 절대 이름을 묻는다.",
+          remainingCost: "끝점을 붙이면 search 편의가 사라져 짧은 Service 이름을 더는 쓸 수 없다.",
+          decisionRule: "외부 호스트는 끝점 FQDN으로 적거나 dnsConfig의 ndots를 낮추고, 클러스터 Service는 FQDN으로 적어 두 방식 모두에서 안전하게 둔다.",
         },
       },
       {
         id: "linux-veth-bridge-fdb",
         sectionId: "veth-bridge",
-        intuition: "veth는 전선 없는 케이블 한 가닥이고 bridge는 MAC 표를 보는 스위치입니다.",
-        workedExample: "Pod eth0의 veth_xmit → 호스트 veth의 netif_rx → br_handle_frame_finish가 FDB에서 목적지 MAC을 찾아 같은 노드 Pod 포트로 전달하거나 cni0 자신이면 IP 계층에 올립니다.",
-        boundary: "Calico처럼 bridge 없는 CNI는 veth 짝에서 바로 호스트 라우팅으로 갑니다. hairpin이 꺼지면 들어온 포트로 되돌리지 않습니다.",
+        intuition: "veth는 전선 없는 케이블 한 가닥이고 bridge는 MAC 표를 보는 스위치다.",
+        workedExample: "Pod eth0의 veth_xmit → 호스트 veth의 netif_rx를 거치면 br_handle_frame_finish가 FDB에서 목적지 MAC을 찾아 같은 노드 Pod 포트로 전달하고, cni0 자신이면 IP 계층에 올린다.",
+        boundary: "Calico처럼 bridge 없는 CNI는 veth 짝에서 바로 호스트 라우팅으로 간다. hairpin이 꺼지면 들어온 포트로 되돌리지 않는다.",
         causalTrace: {
-          answer: "Pod 패킷은 veth 짝을 통해 호스트에 '수신'되고 bridge가 MAC 표로 다음 포트를 고릅니다.",
-          followUpQuestion: "Pod가 자기 자신의 Service IP로 보낸 요청은 왜 응답을 못 받습니까?",
-          bottleneck: "bridge는 프레임이 들어온 포트로는 기본적으로 되돌려 보내지 않습니다.",
-          mechanism: "DNAT 뒤 목적지가 같은 Pod가 되어 같은 포트로 나가야 하는데 hairpin 모드가 꺼져 있으면 br_forward가 그 포트를 제외합니다.",
-          remainingCost: "hairpin을 켜면 되돌아오는 프레임이 늘어 루프 방지 설정을 함께 봐야 합니다.",
-          decisionRule: "CNI 설정 hairpinMode: true를 켜거나 promiscuous 모드 가운데 하나만 선택합니다.",
+          answer: "Pod 패킷은 veth 짝을 통해 호스트에 '수신'되고, bridge가 MAC 표를 보고 다음 포트를 고른다.",
+          followUpQuestion: "Pod가 자기 자신의 Service IP로 보낸 요청은 왜 응답을 못 받는가?",
+          bottleneck: "bridge는 프레임이 들어온 포트로는 기본적으로 되돌려 보내지 않는다.",
+          mechanism: "DNAT 뒤 목적지가 같은 Pod가 되면 같은 포트로 나가야 하는데, hairpin 모드가 꺼져 있으면 br_forward가 그 포트를 제외한다.",
+          remainingCost: "hairpin을 켜면 되돌아오는 프레임이 늘므로 루프 방지 설정을 함께 봐야 한다.",
+          decisionRule: "CNI 설정 hairpinMode: true와 promiscuous 모드 가운데 하나만 선택해 켠다.",
         },
       },
       {
         id: "linux-routing-rules-lpm-trie",
         sectionId: "routing",
-        intuition: "먼저 어느 표를 볼지 규칙으로 고르고, 그 표에서 가장 구체적인(긴) 주소 범위를 고릅니다.",
-        workedExample: "10.244.1.0/24 dev cni0 · 10.244.0.0/16 dev tunl0 · default via 10.0.0.1에서 10.244.1.9는 /24, 10.244.3.5는 /16, 8.8.8.8은 /0을 고릅니다.",
-        boundary: "규칙 목록이 바뀌면 같은 표라도 결과가 달라집니다. 맞는 것이 없으면 -ENETUNREACH입니다.",
+        intuition: "어느 표를 볼지 규칙으로 먼저 고르고, 그 표에서 가장 구체적인(긴) 주소 범위를 고른다.",
+        workedExample: "10.244.1.0/24 dev cni0 · 10.244.0.0/16 dev tunl0 · default via 10.0.0.1에서 10.244.1.9는 /24, 10.244.3.5는 /16, 8.8.8.8은 /0을 고른다.",
+        boundary: "규칙 목록이 바뀌면 같은 표라도 결과가 달라지고, 맞는 것이 없으면 -ENETUNREACH다.",
         causalTrace: {
-          answer: "라우팅 결정은 규칙 → 표 → longest prefix match 두 단계입니다.",
-          followUpQuestion: "왜 더 긴 prefix가 이기고 커널은 그것을 어떻게 빨리 찾습니까?",
-          bottleneck: "표 하나에 수십만 경로가 있어도 패킷마다 한 번에 찾아야 합니다.",
-          mechanism: "fib_table_lookup이 목적지 32비트를 키로 LC-trie를 내려가 가장 깊은 리프를 보고, 맞지 않으면 backtrace로 부모의 더 짧은 prefix를 봅니다.",
-          remainingCost: "규칙 단계가 앞에 있어 ip rule 한 줄이 main 표 전체를 우회시킬 수 있습니다.",
-          decisionRule: "장애 시 ip route get으로 결정 결과를, ip rule로 끼어든 규칙을 먼저 확인합니다.",
+          answer: "라우팅 결정은 규칙 → 표 → longest prefix match의 두 단계다.",
+          followUpQuestion: "왜 더 긴 prefix가 이기며, 커널은 그것을 어떻게 빨리 찾는가?",
+          bottleneck: "표 하나에 수십만 경로가 있어도 패킷마다 한 번에 찾아야 한다.",
+          mechanism: "fib_table_lookup은 목적지 32비트를 키로 LC-trie를 내려가 가장 깊은 리프를 보고, 맞지 않으면 backtrace로 부모의 더 짧은 prefix를 본다.",
+          remainingCost: "규칙 단계가 앞에 있으므로 ip rule 한 줄이 main 표 전체를 우회시킬 수 있다.",
+          decisionRule: "장애가 나면 ip route get으로 결정 결과를, ip rule로 끼어든 규칙을 먼저 확인한다.",
         },
       },
       {
         id: "linux-netfilter-five-hooks",
         sectionId: "netfilter-hooks",
-        intuition: "훅은 고정된 다섯 정거장이고 패킷은 목적지에 따라 세 곳만 들릅니다.",
-        workedExample: "수신 로컬: PRE_ROUTING → LOCAL_IN. 포워딩: PRE_ROUTING → FORWARD → POST_ROUTING. 로컬 송신: LOCAL_OUT → POST_ROUTING. kube-proxy DNAT는 PRE_ROUTING과 LOCAL_OUT 둘 다에 걸립니다.",
-        boundary: "INGRESS 훅과 bridge 계층 netfilter는 생략했습니다. nftables 모드는 커널 5.13 이상이 필요합니다.",
+        intuition: "훅은 고정된 다섯 정거장이고, 패킷은 목적지에 따라 그중 두세 곳만 들른다.",
+        workedExample: "수신 로컬은 PRE_ROUTING → LOCAL_IN, 포워딩은 PRE_ROUTING → FORWARD → POST_ROUTING, 로컬 송신은 LOCAL_OUT → POST_ROUTING이다. kube-proxy DNAT는 PRE_ROUTING과 LOCAL_OUT 둘 다에 걸린다.",
+        boundary: "INGRESS 훅과 bridge 계층 netfilter는 생략했다. nftables 모드는 커널 5.13 이상이 필요하다.",
         causalTrace: {
-          answer: "패킷은 다섯 훅 가운데 라우팅 결정이 정한 셋을 지나고 DNAT·SNAT·필터는 각자 맞는 자리에 놓입니다.",
-          followUpQuestion: "노드 자신이 ClusterIP로 접속할 때 DNAT는 왜 PRE_ROUTING으로는 안 됩니까?",
-          bottleneck: "로컬에서 만든 패킷은 장치로 들어온 적이 없어 ip_rcv와 PRE_ROUTING을 지나지 않습니다.",
-          mechanism: "__ip_local_out이 LOCAL_OUT 훅을 부르므로 DNAT 규칙이 그 자리에도 있어야 하고, 바뀐 목적지로 라우팅이 다시 확인됩니다.",
-          remainingCost: "같은 규칙을 두 훅에 유지해야 해 규칙 수가 늘어납니다.",
-          decisionRule: "규칙을 읽을 때는 훅 이름부터 보고, 그 자리에서 라우팅 결정 전인지 후인지를 따집니다.",
+          answer: "패킷은 다섯 훅 가운데 라우팅 결정이 정한 두세 곳을 지나고, DNAT·SNAT·필터는 각자 맞는 자리에 놓인다.",
+          followUpQuestion: "노드 자신이 ClusterIP로 접속할 때의 DNAT는 왜 PRE_ROUTING으로는 안 되는가?",
+          bottleneck: "로컬에서 만든 패킷은 장치로 들어온 적이 없어 ip_rcv와 PRE_ROUTING을 지나지 않는다.",
+          mechanism: "__ip_local_out이 LOCAL_OUT 훅을 부르므로 DNAT 규칙은 그 자리에도 있어야 하며, 바뀐 목적지로 라우팅이 다시 확인된다.",
+          remainingCost: "같은 규칙을 두 훅에 유지해야 하므로 규칙 수가 늘어난다.",
+          decisionRule: "규칙을 읽을 때는 훅 이름부터 보고, 그 자리가 라우팅 결정 앞인지 뒤인지를 따진다.",
         },
       },
       {
         id: "linux-conntrack-table-full",
         sectionId: "conntrack",
-        intuition: "NAT가 응답을 되돌리려면 장부가 필요하고, 장부가 꽉 차면 새 손님만 못 들어옵니다.",
-        workedExample: "16 GiB → 1,048,576 → 262,144 버킷 = 상한. FIN 없이 사라지는 연결이 초당 100개면 262,144 ÷ 100 ≈ 44분 뒤 table full. 정상 종료면 120초 TIME_WAIT 뒤 사라져 12,000개 안팎.",
-        boundary: "gc 워커가 95%에서 만료 항목을 미리 지웁니다. kube-proxy는 상한을 max(CPU × 32768, 131072)로 올리고 established timeout을 24시간으로 낮춥니다.",
+        intuition: "NAT가 응답을 되돌리려면 장부가 필요하고, 장부가 꽉 차면 새 손님만 들어오지 못한다.",
+        workedExample: "16 GiB → 1,048,576 → 262,144 버킷 = 상한이다. FIN 없이 사라지는 연결이 초당 100개면 262,144 ÷ 100 ≈ 44분 뒤 table full이고, 정상 종료면 120초 TIME_WAIT 뒤 사라져 12,000개 안팎이다.",
+        boundary: "gc 워커가 95%에서 만료 항목을 미리 지운다. kube-proxy는 상한을 max(CPU × 32768, 131072)로 올리고 established timeout을 24시간으로 낮춘다.",
         causalTrace: {
-          answer: "conntrack 상한을 넘으면 새 연결의 첫 패킷이 버려지고 기존 연결은 멀쩡합니다.",
-          followUpQuestion: "트래픽이 많지 않은데 왜 표가 찹니까?",
-          bottleneck: "ESTABLISHED 항목은 기본 5일을 살아 FIN 없이 끊긴 연결이 빠지지 않습니다.",
-          mechanism: "init_conntrack이 ct_count > nf_conntrack_max면 early_drop을 시도하고 실패 시 -ENOMEM을 돌려 nf_conntrack_in이 NF_DROP합니다.",
-          remainingCost: "상한을 올리면 메모리를 더 쓰고, timeout을 줄이면 오래 조용한 정상 연결이 끊길 수 있습니다.",
-          decisionRule: "conntrack -S drop·early_drop과 상태별 항목 수를 먼저 세고, 수명 문제면 timeout·종료 처리를, 양 문제면 상한을 고칩니다.",
+          answer: "conntrack 상한을 넘으면 새 연결의 첫 패킷이 버려지고 기존 연결은 멀쩡하다.",
+          followUpQuestion: "트래픽이 많지 않은데 왜 표가 차는가?",
+          bottleneck: "ESTABLISHED 항목은 기본 5일을 살아서 FIN 없이 끊긴 연결이 빠지지 않는다.",
+          mechanism: "init_conntrack은 ct_count > nf_conntrack_max면 early_drop을 시도하고, 실패하면 -ENOMEM을 돌려 nf_conntrack_in이 NF_DROP한다.",
+          remainingCost: "상한을 올리면 메모리를 더 쓰고, timeout을 줄이면 오래 조용한 정상 연결이 끊길 수 있다.",
+          decisionRule: "conntrack -S의 drop·early_drop과 상태별 항목 수를 먼저 센 뒤, 수명 문제면 timeout·종료 처리를, 양 문제면 상한을 고친다.",
         },
       },
       {
         id: "kubelet-pod-resolv-conf-ndots5",
         sectionId: "resolver-trace",
-        intuition: "kubelet은 Service 짧은 이름이 한 번에 맞도록 search와 ndots를 크게 잡아 두었습니다.",
-        workedExample: "GetPodDNS가 Servers를 클러스터 DNS로, Searches를 test.svc.cluster.local · svc.cluster.local · cluster.local로, Options를 ndots:5로 씁니다.",
-        boundary: "Zalando 보고서의 근인은 CoreDNS memory limit 100Mi였고 ndots:5는 질의를 키운 기여 요인입니다. dnsConfig로 Pod별 조정이 가능합니다.",
+        intuition: "kubelet은 Service 짧은 이름이 한 번에 맞도록 search와 ndots를 크게 잡아 두었다.",
+        workedExample: "GetPodDNS는 Servers를 클러스터 DNS로, Searches를 test.svc.cluster.local · svc.cluster.local · cluster.local로, Options를 ndots:5로 쓴다.",
+        boundary: "Zalando 보고서의 근인은 CoreDNS memory limit 100Mi였고 ndots:5는 질의를 키운 기여 요인이다. dnsConfig로 Pod마다 조정할 수 있다.",
         causalTrace: {
-          answer: "kubelet의 ndots:5와 search 3개가 Pod의 모든 이름 조회 비용을 정합니다.",
-          followUpQuestion: "외부 이름 조회가 늘면 왜 클러스터 전체가 느려질 수 있습니까?",
-          bottleneck: "모든 Pod의 nameserver가 CoreDNS 하나(또는 몇 개)라 헛질의가 그곳에 모입니다.",
-          mechanism: "요청 급증 → 질의 8배 → CoreDNS 메모리 한도 초과 → OOMKill → 재시작 중 질의 실패가 재시도를 부릅니다.",
-          remainingCost: "ndots를 낮추면 짧은 Service 이름이 바깥으로 먼저 나가 외부 DNS에 내부 이름을 노출합니다.",
-          decisionRule: "노드 로컬 DNS 캐시와 FQDN 끝점을 기본으로 두고, CoreDNS 한도는 질의 수 기준으로 잡습니다.",
+          answer: "kubelet의 ndots:5와 search 3개가 Pod의 모든 이름 조회 비용을 정한다.",
+          followUpQuestion: "외부 이름 조회가 늘면 왜 클러스터 전체가 느려질 수 있는가?",
+          bottleneck: "모든 Pod의 nameserver가 CoreDNS 하나(또는 몇 개)라서 헛질의가 그곳에 모인다.",
+          mechanism: "요청 급증 → 질의 8배 → CoreDNS 메모리 한도 초과 → OOMKill로 이어지고, 재시작하는 동안 실패한 질의가 재시도를 부른다.",
+          remainingCost: "ndots를 낮추면 짧은 Service 이름이 바깥으로 먼저 나가 외부 DNS에 내부 이름이 노출된다.",
+          decisionRule: "노드 로컬 DNS 캐시와 FQDN 끝점을 기본으로 두고, CoreDNS 한도는 질의 수를 기준으로 잡는다.",
         },
       },
     ],
     conceptStages: [
-      { label: "01 이름 → 질의", relation: "resolv.conf 규칙으로 이름 하나가 몇 질의가 되는지 셉니다.", concepts: ["linux-resolv-search-ndots"] },
-      { label: "02 장치와 경로", relation: "veth·bridge를 지나 라우팅 결정이 장치와 next hop을 고르는 과정을 봅니다.", concepts: ["linux-veth-bridge-fdb", "linux-routing-rules-lpm-trie"] },
-      { label: "03 훅과 장부", relation: "다섯 훅 가운데 셋을 지나며 conntrack이 항목을 두는 자리를 봅니다.", concepts: ["linux-netfilter-five-hooks", "linux-conntrack-table-full"] },
-      { label: "04 Kubernetes가 쓴 값", relation: "kubelet의 resolv.conf 설정과 그 장애 사례를 봅니다.", concepts: ["kubelet-pod-resolv-conf-ndots5"] },
+      { label: "01 이름 → 질의", relation: "resolv.conf 규칙으로 이름 하나가 몇 질의가 되는지 센다.", concepts: ["linux-resolv-search-ndots"] },
+      { label: "02 장치와 경로", relation: "veth·bridge를 지나 라우팅 결정이 장치와 next hop을 고르는 과정을 본다.", concepts: ["linux-veth-bridge-fdb", "linux-routing-rules-lpm-trie"] },
+      { label: "03 훅과 장부", relation: "다섯 훅 가운데 두세 곳을 지나며 conntrack이 항목을 두는 자리를 본다.", concepts: ["linux-netfilter-five-hooks", "linux-conntrack-table-full"] },
+      { label: "04 Kubernetes가 쓴 값", relation: "kubelet의 resolv.conf 설정과 그 장애 사례를 본다.", concepts: ["kubelet-pod-resolv-conf-ndots5"] },
     ],
     exercises: [
-      { level: "basic", question: "search 3개·ndots:5인 Pod에서 api.example.com은 질의를 몇 개 보내고 그중 몇 개가 NXDOMAIN인가요?", answerChecklist: ["점 2 < 5", "search 3 + 그대로 1 = 4 이름", "× A/AAAA = 8", "6개 NXDOMAIN"], requiredConcepts: ["linux-resolv-search-ndots"], sectionId: "small-case" },
-      { level: "basic", question: "veth 한쪽에 보낸 프레임은 커널 안에서 어디로 가고, bridge는 그 프레임을 어떻게 다음 포트로 보내나요?", answerChecklist: ["veth_xmit → peer의 netif_rx", "br_handle_frame_finish", "FDB에서 목적지 MAC 조회", "없으면 flood, 자기 주소면 IP 계층"], requiredConcepts: ["linux-veth-bridge-fdb"], sectionId: "veth-bridge" },
-      { level: "basic", question: "ip rule 기본 세 줄의 우선순위와 표를 적고, 10.244.1.9가 /24·/16·/0 가운데 /24를 고르는 이유를 말하세요.", answerChecklist: ["0 local · 32766 main · 32767 default", "longest prefix match", "fib_table_lookup LC-trie", "맞는 것 없으면 -ENETUNREACH"], requiredConcepts: ["linux-routing-rules-lpm-trie"], sectionId: "routing" },
-      { level: "basic", question: "포워딩되는 Pod 패킷과 노드가 직접 만든 패킷은 각각 다섯 훅 가운데 어느 것을 지나나요?", answerChecklist: ["포워딩: PRE_ROUTING → FORWARD → POST_ROUTING", "로컬 송신: LOCAL_OUT → POST_ROUTING", "로컬 수신: PRE_ROUTING → LOCAL_IN", "DNAT는 라우팅 결정 앞"], requiredConcepts: ["linux-netfilter-five-hooks"], sectionId: "netfilter-hooks" },
-      { level: "basic", question: "16 GiB 노드의 nf_conntrack_buckets와 nf_conntrack_max 기본값은 얼마이고 왜 그 값인가요?", answerChecklist: ["16 GiB ÷ 16384 = 1,048,576", "상한 262,144로 잘림", "max = buckets = 262,144", "4 GiB 초과 노드는 모두 같음"], requiredConcepts: ["linux-conntrack-table-full"], sectionId: "conntrack" },
-      { level: "basic", question: "kubelet이 ClusterFirst Pod의 resolv.conf에 쓰는 nameserver·search·options는 각각 무엇인가요?", answerChecklist: ["클러스터 DNS IP 하나", "<ns>.svc.<domain> · svc.<domain> · <domain>", "호스트 search 뒤에 이어 붙임", "ndots:5"], requiredConcepts: ["kubelet-pod-resolv-conf-ndots5"], sectionId: "resolver-trace" },
-      { level: "advanced", question: "dnsConfig로 ndots를 2로 낮추면 api.example.com과 data(같은 네임스페이스), data.prod(다른 네임스페이스)의 질의 수는 각각 어떻게 되나요?", answerChecklist: ["api.example.com: 점 2 ≥ 2 → 그대로 먼저 → 2", "data: 점 0 → search → 2", "data.prod: 점 1 < 2 → search → 4(첫 항목 NXDOMAIN)", "ndots 1이면 data.prod는 바깥 먼저"], requiredConcepts: ["linux-resolv-search-ndots", "kubelet-pod-resolv-conf-ndots5"], sectionId: "small-case" },
-      { level: "advanced", question: "FIN 없이 사라지는 연결이 초당 100개인 16 GiB 노드가 table full까지 걸리는 시간을 구하고, kube-proxy가 도는 노드에서 이 시간이 어떻게 바뀌는지 설명하세요.", answerChecklist: ["262,144 ÷ 100 = 2,621초 ≈ 44분", "ESTABLISHED 432,000초라 빠지지 않음", "kube-proxy: max(CPU × 32768, 131072), established 24h", "early_drop·gc 95%로 조금 더 버팀"], requiredConcepts: ["linux-conntrack-table-full"], sectionId: "conntrack" },
-      { level: "advanced", question: "Pod가 자기 Service IP로 보낸 요청이 응답을 못 받는 현상을 veth·bridge·DNAT 순서로 설명하고 고치는 설정을 말하세요.", answerChecklist: ["PRE_ROUTING DNAT로 목적지가 자기 Pod IP", "bridge가 들어온 포트로 되돌리지 않음", "hairpin 모드 필요", "CNI hairpinMode: true"], requiredConcepts: ["linux-veth-bridge-fdb", "linux-netfilter-five-hooks"], sectionId: "veth-bridge" },
-      { level: "advanced", question: "main 표에 10.244.1.9/32 via 10.244.1.1 dev tunl0를 더하면 10.244.1.9와 10.244.1.8은 각각 어디로 가고, LC-trie 탐색에서 두 주소가 갈라지는 지점은 어디인가요?", answerChecklist: ["10.244.1.9 → /32 tunl0", "10.244.1.8 → /24 cni0", "같은 /24 리프 아래 /32 alias 또는 자식 리프", "index >= 1 << slen 검사로 /32 탈락 여부 결정"], requiredConcepts: ["linux-routing-rules-lpm-trie"], sectionId: "routing" },
+      { level: "basic", question: "search 3개·ndots:5인 Pod에서 api.example.com은 질의를 몇 개 보내고, 그중 몇 개가 NXDOMAIN인가?", answerChecklist: ["점 2 < 5", "search 3 + 그대로 1 = 4 이름", "× A/AAAA = 8", "6개 NXDOMAIN"], requiredConcepts: ["linux-resolv-search-ndots"], sectionId: "small-case" },
+      { level: "basic", question: "veth 한쪽에 보낸 프레임은 커널 안에서 어디로 가며, bridge는 그 프레임을 어떻게 다음 포트로 보내는가?", answerChecklist: ["veth_xmit → peer의 netif_rx", "br_handle_frame_finish", "FDB에서 목적지 MAC 조회", "없으면 flood, 자기 주소면 IP 계층"], requiredConcepts: ["linux-veth-bridge-fdb"], sectionId: "veth-bridge" },
+      { level: "basic", question: "ip rule 기본 세 줄의 우선순위와 표를 적고, 10.244.1.9가 /24·/16·/0 가운데 /24를 고르는 이유를 말해 보자.", answerChecklist: ["0 local · 32766 main · 32767 default", "longest prefix match", "fib_table_lookup LC-trie", "맞는 것 없으면 -ENETUNREACH"], requiredConcepts: ["linux-routing-rules-lpm-trie"], sectionId: "routing" },
+      { level: "basic", question: "포워딩되는 Pod 패킷과 노드가 직접 만든 패킷은 각각 다섯 훅 가운데 어느 것을 지나는가?", answerChecklist: ["포워딩: PRE_ROUTING → FORWARD → POST_ROUTING", "로컬 송신: LOCAL_OUT → POST_ROUTING", "로컬 수신: PRE_ROUTING → LOCAL_IN", "DNAT는 라우팅 결정 앞"], requiredConcepts: ["linux-netfilter-five-hooks"], sectionId: "netfilter-hooks" },
+      { level: "basic", question: "16 GiB 노드의 nf_conntrack_buckets와 nf_conntrack_max 기본값은 얼마이며 왜 그 값인가?", answerChecklist: ["16 GiB ÷ 16384 = 1,048,576", "상한 262,144로 잘림", "max = buckets = 262,144", "4 GiB 초과 노드는 모두 같음"], requiredConcepts: ["linux-conntrack-table-full"], sectionId: "conntrack" },
+      { level: "basic", question: "kubelet이 ClusterFirst Pod의 resolv.conf에 쓰는 nameserver·search·options는 각각 무엇인가?", answerChecklist: ["클러스터 DNS IP 하나", "<ns>.svc.<domain> · svc.<domain> · <domain>", "호스트 search 뒤에 이어 붙임", "ndots:5"], requiredConcepts: ["kubelet-pod-resolv-conf-ndots5"], sectionId: "resolver-trace" },
+      { level: "advanced", question: "dnsConfig로 ndots를 2로 낮추면 api.example.com과 data(같은 네임스페이스), data.prod(다른 네임스페이스)의 질의 수는 각각 어떻게 되는가?", answerChecklist: ["api.example.com: 점 2 ≥ 2 → 그대로 먼저 → 2", "data: 점 0 → search → 2", "data.prod: 점 1 < 2 → search → 4(첫 항목 NXDOMAIN)", "ndots 1이면 data.prod는 바깥 먼저"], requiredConcepts: ["linux-resolv-search-ndots", "kubelet-pod-resolv-conf-ndots5"], sectionId: "small-case" },
+      { level: "advanced", question: "FIN 없이 사라지는 연결이 초당 100개인 16 GiB 노드에서 table full까지 걸리는 시간을 구하고, kube-proxy가 도는 노드에서는 이 시간이 어떻게 바뀌는지 설명해 보자.", answerChecklist: ["262,144 ÷ 100 = 2,621초 ≈ 44분", "ESTABLISHED 432,000초라 빠지지 않음", "kube-proxy: max(CPU × 32768, 131072), established 24h", "early_drop·gc 95%로 조금 더 버팀"], requiredConcepts: ["linux-conntrack-table-full"], sectionId: "conntrack" },
+      { level: "advanced", question: "Pod가 자기 Service IP로 보낸 요청이 응답을 못 받는 현상을 veth·bridge·DNAT 순서로 설명하고, 고치는 설정을 말해 보자.", answerChecklist: ["PRE_ROUTING DNAT로 목적지가 자기 Pod IP", "bridge가 들어온 포트로 되돌리지 않음", "hairpin 모드 필요", "CNI hairpinMode: true"], requiredConcepts: ["linux-veth-bridge-fdb", "linux-netfilter-five-hooks"], sectionId: "veth-bridge" },
+      { level: "advanced", question: "main 표에 10.244.1.9/32 via 10.244.1.1 dev tunl0를 더하면 10.244.1.9와 10.244.1.8은 각각 어디로 가며, LC-trie 탐색에서 두 주소가 갈라지는 지점은 어디인가?", answerChecklist: ["10.244.1.9 → /32 tunl0", "10.244.1.8 → /24 cni0", "같은 /24 리프 아래 /32 alias 또는 자식 리프", "index >= 1 << slen 검사로 /32 탈락 여부 결정"], requiredConcepts: ["linux-routing-rules-lpm-trie"], sectionId: "routing" },
     ],
     papers: [],
   },
   "cloud/linux-observability-proc-psi-perf-ebpf": {
     entryNote:
-      "top·vmstat·iostat를 쳐 본 적이 있고 Prometheus 대시보드를 본 적이 있는 정도를 가정합니다. (가정) 4 vCPU 서버에서 CPU 사용률 40%인데 p99가 열 배로 튄 한 장면을 /proc/stat → /proc/pressure/cpu → USE 격자 → perf → bpftrace → node_exporter 순서로 끝까지 따라갑니다.",
+      "top·vmstat·iostat를 쳐 본 적이 있고 Prometheus 대시보드를 본 적이 있는 정도를 가정한다. (가정) 4 vCPU 서버에서 CPU 사용률 40%인데 p99가 열 배로 튄 한 장면을 /proc/stat → /proc/pressure/cpu → USE 격자 → perf → bpftrace → node_exporter 순서로 끝까지 따라간다.",
     coreIdea:
-      "사용률은 바쁜 시간의 평균이고 지연은 기다린 순간에서 나오므로, 리눅스는 기다린 시간을 PSI로 따로 셉니다. 자원마다 사용률·포화·오류 세 칸을 다 읽는 USE 격자로 병목 자원을 고르고, perf 표본으로 코드를, bpftrace 이벤트로 동작을 찾습니다. 대시보드의 노드 지표도 node_exporter가 같은 /proc 파일을 읽어 보낸 것입니다.",
+      "사용률은 바쁜 시간의 평균이고 지연은 기다린 순간에서 나오므로, 리눅스는 기다린 시간을 PSI로 따로 센다. 자원마다 사용률·포화·오류 세 칸을 다 읽는 USE 격자로 병목 자원을 고르고, perf 표본으로 코드를, bpftrace 이벤트로 동작을 찾는다. 대시보드의 노드 지표도 node_exporter가 같은 /proc 파일을 읽어 보낸 것이다.",
     assumedKnowledge: [
-      { id: "use-method-errors-saturation-first", role: "USE의 세 질문과 첫 60초 명령 목록을 안다고 보고 그 명령이 읽는 파일과 숫자의 뜻으로 내려갑니다." },
-      { id: "linux-memory-reclaim-pressure", role: "PSI memory의 some·full 정의를 이미 봤다고 보고 cpu 쪽 계산과 EMA 구조를 더합니다." },
-      { id: "linux-syscall-host-kernel-path", role: "tracepoint가 시스템 콜 진입 같은 커널 안 지점이라는 사실을 bpftrace 설명에 씁니다." },
+      { id: "use-method-errors-saturation-first", role: "USE의 세 질문과 첫 60초 명령 목록을 안다고 보고 그 명령이 읽는 파일과 숫자의 뜻으로 내려간다." },
+      { id: "linux-memory-reclaim-pressure", role: "PSI memory의 some·full 정의를 이미 봤다고 보고 cpu 쪽 계산과 EMA 구조를 더한다." },
+      { id: "linux-syscall-host-kernel-path", role: "tracepoint가 시스템 콜 진입 같은 커널 안 지점이라는 사실을 bpftrace 설명에 쓴다." },
     ],
     introducedHere: [
-      { id: "linux-proc-stat-cpu-utilization", role: "/proc/stat의 열 열과 두 번 읽어 빼는 사용률 계산을 4,000 tick 사례로 설명합니다." },
-      { id: "linux-psi-cpu-saturation", role: "SOME = min(기다리는 작업 ÷ threads, 1) 식으로 사용률 40%·PSI 25%가 공존하는 이유를 계산합니다." },
-      { id: "use-method-resource-grid", role: "네 자원 × 세 질문 열두 칸에 명령과 /proc 파일을 대응시키고 서버 사례로 채웁니다." },
-      { id: "linux-psi-ema-trigger", role: "calc_avgs의 2초 표본·EXP 계수·trigger 검증 규칙을 원문으로 설명합니다." },
-      { id: "linux-perf-sampling-profile", role: "perf top·record의 표본화와 -F 99 관례를 매뉴얼 원문으로 설명합니다." },
-      { id: "bpftrace-event-tracing", role: "openat tracepoint·profile probe 한 줄과 count()·hist() 집계를 매뉴얼 예제로 설명합니다." },
-      { id: "node-exporter-proc-metrics", role: "cpu·pressure 수집기 원문으로 대시보드 지표가 /proc에서 오는 경로를 설명합니다." },
+      { id: "linux-proc-stat-cpu-utilization", role: "/proc/stat의 열 열과 두 번 읽어 빼는 사용률 계산을 4,000 tick 사례로 설명한다." },
+      { id: "linux-psi-cpu-saturation", role: "SOME = min(기다리는 작업 ÷ threads, 1) 식으로 사용률 40%·PSI 25%가 공존하는 이유를 계산한다." },
+      { id: "use-method-resource-grid", role: "네 자원 × 세 질문 열두 칸에 명령과 /proc 파일을 대응시키고 서버 사례로 채운다." },
+      { id: "linux-psi-ema-trigger", role: "calc_avgs의 2초 표본·EXP 계수·trigger 검증 규칙을 원문으로 설명한다." },
+      { id: "linux-perf-sampling-profile", role: "perf top·record의 표본화와 -F 99 관례를 매뉴얼 원문으로 설명한다." },
+      { id: "bpftrace-event-tracing", role: "openat tracepoint·profile probe 한 줄과 count()·hist() 집계를 매뉴얼 예제로 설명한다." },
+      { id: "node-exporter-proc-metrics", role: "cpu·pressure 수집기 원문으로 대시보드 지표가 /proc에서 오는 경로를 설명한다." },
     ],
     conceptExplanations: [
       {
         id: "linux-proc-stat-cpu-utilization",
         sectionId: "small-case",
-        intuition: "커널은 CPU가 어떤 종류의 일에 쓴 시간을 부팅 뒤 누적으로만 세므로, 사용률은 두 시점의 차이에서 idle이 아닌 몫을 나눈 비율로만 얻을 수 있습니다.",
-        workedExample: "4 vCPU·10초면 쓸 수 있는 tick은 4 × 10 × 100 = 4,000입니다. 차이가 user 1,280·system 320·idle 2,400이면 바쁜 tick 1,600 ÷ 4,000 = 40%입니다.",
-        boundary: "iowait는 I/O를 기다리는 task가 있는 동안 CPU가 쉰 시간이라 다중 코어에서 정확하지 않고 줄어들 수도 있다고 커널 문서가 적습니다. steal은 하이퍼바이저가 가져간 시간입니다.",
+        intuition: "커널은 CPU가 어떤 종류의 일에 쓴 시간을 부팅 뒤 누적으로만 세므로, 사용률은 두 시점의 차이에서 idle이 아닌 몫을 나눈 비율로만 얻을 수 있다.",
+        workedExample: "4 vCPU·10초면 쓸 수 있는 tick은 4 × 10 × 100 = 4,000이다. 차이가 user 1,280·system 320·idle 2,400이면 바쁜 tick 1,600 ÷ 4,000 = 40%다.",
+        boundary: "iowait는 I/O를 기다리는 task가 있는 동안 CPU가 쉰 시간이라 다중 코어에서 정확하지 않고 줄어들 수도 있다고 커널 문서가 적는다. steal은 하이퍼바이저가 가져간 시간이다.",
       },
       {
         id: "linux-psi-cpu-saturation",
         sectionId: "pressure-case",
-        intuition: "사용률이 40%여도 폭주하는 1초 동안은 모든 CPU가 차 있어 작업이 줄을 서고, 그 줄 선 시간이 지연이므로 커널은 그 시간을 따로 셉니다.",
-        workedExample: "12스레드 폭주 1초 + 한가 3초가 반복되면 폭주 중 SOME = min(8 ÷ 4, 1) = 100%, 한가할 때 0%, 평균 25%입니다. total을 10초 간격으로 빼도 2,500,000 ÷ 10,000,000 = 25%입니다.",
-        boundary: "시스템 전체의 cpu full은 정의되지 않아 항상 0입니다. 폭주 중 기다리는 수는 밀리초마다 바뀌지만 비율 상한 1은 그대로입니다.",
+        intuition: "사용률이 40%여도 폭주하는 1초 동안은 모든 CPU가 차 있어 작업이 줄을 서고, 그 줄 선 시간이 지연이므로 커널은 그 시간을 따로 센다.",
+        workedExample: "12스레드 폭주 1초 + 한가 3초가 반복되면 폭주 중 SOME = min(8 ÷ 4, 1) = 100%, 한가할 때 0%, 평균 25%다. total을 10초 간격으로 빼도 2,500,000 ÷ 10,000,000 = 25%다.",
+        boundary: "시스템 전체의 cpu full은 정의되지 않아 항상 0이다. 폭주 중 기다리는 수는 밀리초마다 바뀌지만 비율 상한 1은 그대로다.",
       },
       {
         id: "use-method-resource-grid",
         sectionId: "use-grid",
-        intuition: "자원마다 세 질문을 빠짐없이 던지면 사용률 한 칸이 가리는 포화를 놓치지 않고, 조용한 아홉 칸이 '다른 자원이 아님'을 지워 줍니다.",
-        workedExample: "CPU U 40%(/proc/stat) · S some 25%, r 12(/proc/pressure/cpu, procs_running) · E MCE 0; 메모리 available 9.8 GiB·PSI 0·OOM 0; 디스크 %util 12·aqu-sz 0.3; 네트워크 6%·drop 0·재전송 3/s. 빨간 칸은 CPU S 하나입니다.",
-        boundary: "Gregg의 2012년 체크리스트에는 PSI가 없고(커널 4.20 추가) vmstat r·schedstat run_delay가 그 칸입니다. load average는 D 상태를 포함해 CPU 칸에서 뺍니다.",
+        intuition: "자원마다 세 질문을 빠짐없이 던지면 사용률 한 칸이 가리는 포화를 놓치지 않고, 조용한 아홉 칸이 '다른 자원이 아님'을 지워 준다.",
+        workedExample: "CPU U 40%(/proc/stat) · S some 25%, r 12(/proc/pressure/cpu, procs_running) · E MCE 0; 메모리 available 9.8 GiB·PSI 0·OOM 0; 디스크 %util 12·aqu-sz 0.3; 네트워크 6%·drop 0·재전송 3/s. 빨간 칸은 CPU S 하나다.",
+        boundary: "Gregg의 2012년 체크리스트에는 PSI가 없고(커널 4.20 추가) vmstat r·schedstat run_delay가 그 칸이다. load average는 D 상태를 포함해 CPU 칸에서 뺀다.",
       },
       {
         id: "linux-psi-ema-trigger",
         sectionId: "psi-mechanism",
-        intuition: "커널은 2초마다 멈춘 시간의 비율을 표본으로 만들어 옛 평균 82%에 새 표본 18%를 섞으므로, avg10은 폭주가 시작되면 늦게 오르고 끝나면 늦게 내려갑니다.",
-        workedExample: "표본 50·0·50·0이 번갈아 들면 avg10 = 0 → 9.06 → 7.42 → 15.13 → … 다섯 표본 뒤 19.2%, 30초 뒤 21~27% 진동, 수렴값 25%. avg60은 1분 뒤에도 16%입니다.",
-        boundary: "trigger 창은 500 ms~10 s, 권한 없는 사용자는 2초 배수, 임계 ≤ 창, 알림은 창마다 한 번입니다. 표본이 주기보다 크면 주기로 자르고 초과분을 다음 주기로 넘깁니다.",
+        intuition: "커널은 2초마다 멈춘 시간의 비율을 표본으로 만들어 옛 평균 82%에 새 표본 18%를 섞으므로, avg10은 폭주가 시작되면 늦게 오르고 끝나면 늦게 내려간다.",
+        workedExample: "표본 50·0·50·0이 번갈아 들면 avg10 = 0 → 9.06 → 7.42 → 15.13 → … 다섯 표본 뒤 19.2%, 30초 뒤 21~27% 진동, 수렴값 25%. avg60은 1분 뒤에도 16%다.",
+        boundary: "trigger 창은 500 ms~10 s, 권한 없는 사용자는 2초 배수, 임계 ≤ 창, 알림은 창마다 한 번이다. 표본이 주기보다 크면 주기로 자르고 초과분을 다음 주기로 넘긴다.",
       },
       {
         id: "linux-perf-sampling-profile",
         sectionId: "tools-trace",
-        intuition: "카운터는 '얼마나'만 말하므로 '어느 코드가'를 알려면 일정 빈도로 지금 CPU에 있는 함수를 찍어 세어야 합니다.",
-        workedExample: "perf top -F 99를 10초 돌리면 CPU당 990 표본이고, (가정) report-gen의 함수가 60%를 차지하며 그 표본은 폭주 1초에 몰립니다. perf record -a -g -F 99 -- sleep 30은 같은 표본을 perf.data에 남깁니다.",
-        boundary: "표본은 확률이라 1% 미만을 쓰는 함수는 잘 안 잡히고, 빈도를 올리면 오버헤드가 커지며 kernel.perf_event_max_sample_rate가 상한입니다.",
+        intuition: "카운터는 '얼마나'만 말하므로 '어느 코드가'를 알려면 일정 빈도로 지금 CPU에 있는 함수를 찍어 세어야 한다.",
+        workedExample: "perf top -F 99를 10초 돌리면 CPU당 990 표본이고, (가정) report-gen의 함수가 60%를 차지하며 그 표본은 폭주 1초에 몰린다. perf record -a -g -F 99 -- sleep 30은 같은 표본을 perf.data에 남긴다.",
+        boundary: "표본은 확률이라 1% 미만을 쓰는 함수는 잘 안 잡히고, 빈도를 올리면 오버헤드가 커지며 kernel.perf_event_max_sample_rate가 상한이다.",
       },
       {
         id: "bpftrace-event-tracing",
         sectionId: "tools-trace",
-        intuition: "표본이 코드를 가리키면 그 코드가 내는 이벤트를 하나도 빠뜨리지 않고 세어야 '무엇을 하느라'를 알 수 있고, 그 집계를 커널 안에서 해야 부하가 적습니다.",
-        workedExample: "bpftrace -e 'tracepoint:syscalls:sys_enter_openat /comm == \"report-gen\"/ { @[str(args.filename)] = count(); }'가 (가정) 폭주 1초마다 같은 CSV 수십 개를 다시 여는 것을 보여 줍니다. profile:hz:99 { @[comm] = count(); }는 perf top과 같은 질문입니다.",
-        boundary: "root 권한과 커널 디버그 정보가 필요하고, 초당 수십만 번 나는 이벤트에 printf를 걸면 그 자체가 부하라 매뉴얼 예제들이 count()·hist()로 집계합니다.",
+        intuition: "표본이 코드를 가리키면 그 코드가 내는 이벤트를 하나도 빠뜨리지 않고 세어야 '무엇을 하느라'를 알 수 있고, 그 집계를 커널 안에서 해야 부하가 적다.",
+        workedExample: "bpftrace -e 'tracepoint:syscalls:sys_enter_openat /comm == \"report-gen\"/ { @[str(args.filename)] = count(); }'가 (가정) 폭주 1초마다 같은 CSV 수십 개를 다시 여는 것을 보여 준다. profile:hz:99 { @[comm] = count(); }는 perf top과 같은 질문이다.",
+        boundary: "root 권한과 커널 디버그 정보가 필요하고, 초당 수십만 번 나는 이벤트에 printf를 걸면 그 자체가 부하라 매뉴얼 예제들이 count()·hist()로 집계한다.",
       },
       {
         id: "node-exporter-proc-metrics",
         sectionId: "node-exporter",
-        intuition: "대시보드와 명령이 다른 숫자를 보여 주는 것 같아도 둘 다 같은 /proc 파일을 읽으며, 차이는 뺄셈의 창과 단위에서만 납니다.",
+        intuition: "대시보드와 명령이 다른 숫자를 보여 주는 것 같아도 둘 다 같은 /proc 파일을 읽으며, 차이는 뺄셈의 창과 단위에서만 난다.",
         workedExample: "cpu 수집기가 /proc/stat → node_cpu_seconds_total{mode}, 1 − avg(rate(…{mode=\"idle\"}[1m])) = 0.4. pressure 수집기가 /proc/pressure/cpu total → node_pressure_cpu_waiting_seconds_total, rate(…[1m]) = 0.25.",
-        boundary: "avg 줄이 아니라 total을 보내므로 창은 Prometheus가 정하고 EMA 지연이 없습니다. dmesg를 읽는 오류 칸은 수집기 표 밖에 있습니다.",
+        boundary: "avg 줄이 아니라 total을 보내므로 창은 Prometheus가 정하고 EMA 지연이 없다. dmesg를 읽는 오류 칸은 수집기 표 밖에 있다.",
       },
     ],
     conceptStages: [
-      { label: "01 사용률 읽기", relation: "/proc/stat을 두 번 읽어 뺀 사용률이 평균이라는 점을 확인합니다.", concepts: ["linux-proc-stat-cpu-utilization"] },
-      { label: "02 포화 읽기", relation: "같은 10초를 PSI로 보면 기다린 시간이 따로 보이고, 그 숫자가 EMA로 찍힙니다.", concepts: ["linux-psi-cpu-saturation", "linux-psi-ema-trigger"] },
-      { label: "03 격자로 좁히기", relation: "네 자원 열두 칸을 다 읽어 병목 자원 하나를 고릅니다.", concepts: ["use-method-resource-grid"] },
-      { label: "04 코드와 이벤트로", relation: "perf 표본으로 코드를, bpftrace 이벤트로 동작을 찾고 대시보드 지표가 같은 파일임을 확인합니다.", concepts: ["linux-perf-sampling-profile", "bpftrace-event-tracing", "node-exporter-proc-metrics"] },
+      { label: "01 사용률 읽기", relation: "/proc/stat을 두 번 읽어 뺀 사용률이 평균이라는 점을 확인한다.", concepts: ["linux-proc-stat-cpu-utilization"] },
+      { label: "02 포화 읽기", relation: "같은 10초를 PSI로 보면 기다린 시간이 따로 보이고, 그 숫자가 EMA로 찍힌다.", concepts: ["linux-psi-cpu-saturation", "linux-psi-ema-trigger"] },
+      { label: "03 격자로 좁히기", relation: "네 자원 열두 칸을 다 읽어 병목 자원 하나를 고른다.", concepts: ["use-method-resource-grid"] },
+      { label: "04 코드와 이벤트로", relation: "perf 표본으로 코드를, bpftrace 이벤트로 동작을 찾고 대시보드 지표가 같은 파일임을 확인한다.", concepts: ["linux-perf-sampling-profile", "bpftrace-event-tracing", "node-exporter-proc-metrics"] },
     ],
     exercises: [
-      { level: "basic", question: "4 vCPU 서버에서 /proc/stat을 10초 간격으로 읽은 차이가 user 1,280·system 320·idle 2,400 tick일 때 CPU 사용률과 %usr·%sys를 구하세요.", answerChecklist: ["쓸 수 있는 tick 4 × 10 × 100 = 4,000", "바쁜 tick 4,000 − 2,400 = 1,600", "사용률 40%", "%usr 32, %sys 8"], requiredConcepts: ["linux-proc-stat-cpu-utilization"], sectionId: "small-case" },
-      { level: "basic", question: "12스레드 폭주 1초 + 한가 3초가 반복되는 4 vCPU 서버의 PSI cpu some은 왜 25%인가요? threads와 SOME 식으로 설명하세요.", answerChecklist: ["threads = min(12, 4) = 4", "폭주 중 SOME = min(8 ÷ 4, 1) = 100%", "한가할 때 0%", "(1 × 100 + 3 × 0) ÷ 4 = 25%"], requiredConcepts: ["linux-psi-cpu-saturation"], sectionId: "pressure-case" },
-      { level: "basic", question: "USE 격자의 CPU 포화 칸에 들어가는 명령과 /proc 파일을 두 가지 이상 적고, load average를 그 칸에서 빼는 이유를 말하세요.", answerChecklist: ["cat /proc/pressure/cpu (some)", "vmstat 1의 r = procs_running", "/proc/<pid>/schedstat 둘째 필드", "load는 D 상태(I/O 대기)를 포함"], requiredConcepts: ["use-method-resource-grid"], sectionId: "use-grid" },
-      { level: "basic", question: "avg10의 첫 두 값(표본 50% 뒤, 그다음 0% 뒤)을 EXP_10s = 1677로 계산하세요.", answerChecklist: ["새 표본 가중치 371/2048", "50 × 371 ÷ 2048 = 9.06", "9.06 × 1677 ÷ 2048 = 7.42", "산술 평균이 아니라 EMA"], requiredConcepts: ["linux-psi-ema-trigger"], sectionId: "psi-mechanism" },
-      { level: "basic", question: "perf top과 bpftrace의 profile:hz:99는 무엇이 같고 무엇이 다른가요?", answerChecklist: ["둘 다 perf_events 기반 일정 빈도 표본", "perf top은 화면에 실시간 집계", "bpftrace는 커널 안 map에 count()로 모아 끝날 때 출력", "99 Hz는 timer tick과 겹침 회피"], requiredConcepts: ["linux-perf-sampling-profile", "bpftrace-event-tracing"], sectionId: "tools-trace" },
-      { level: "basic", question: "Grafana의 CPU 사용률 패널은 어느 node_exporter 지표에 어떤 PromQL을 걸어 만드나요? 3절의 손 계산과 어디가 같나요?", answerChecklist: ["node_cpu_seconds_total{mode}", "1 − avg(rate(…{mode=\"idle\"}[1m]))", "rate()가 두 번 읽어 빼는 일을 대신함", "/proc/stat 같은 파일"], requiredConcepts: ["node-exporter-proc-metrics"], sectionId: "node-exporter" },
-      { level: "advanced", question: "같은 서버에서 배치 스레드가 12개가 아니라 6개라면 폭주 1초의 SOME과 avg10 수렴값은 어떻게 바뀌나요? 사용률은 바뀌나요?", answerChecklist: ["threads = min(6, 4) = 4", "기다리는 2 ÷ 4 = 50%", "수렴값 (50 + 0 + 0 + 0) ÷ 4 = 12.5%", "사용률은 폭주 중 4 CPU 모두 바쁘므로 그대로 40%"], requiredConcepts: ["linux-psi-cpu-saturation", "linux-psi-ema-trigger"], sectionId: "pressure-case" },
-      { level: "advanced", question: "폭주가 2초 주기(1초 폭주 + 1초 한가)로 바뀌면 2초 표본은 어떻게 들어오고 avg10은 어떻게 움직이나요? 주기 경계와 폭주 위상이 어긋나면요?", answerChecklist: ["주기마다 폭주 1초가 꼭 들어가 표본이 매번 50%", "진동 없이 50%로 수렴", "위상이 어긋나도 2초 창에 1초가 들어가 50%", "4초 주기의 50·0 진동과 대비"], requiredConcepts: ["linux-psi-ema-trigger"], sectionId: "psi-mechanism" },
-      { level: "advanced", question: "대시보드가 rate(…[5m])으로 그려져 있을 때 mpstat 1과 비교해 4초 주기 폭주가 어떻게 달리 보이며, PSI는 어느 지표의 rate로 봐야 EMA 지연 없이 보이나요?", answerChecklist: ["5분 평균은 40%로 평평, mpstat 1초는 100·20·20·20 반복", "폭주는 긴 창에서 사라짐", "node_pressure_cpu_waiting_seconds_total의 rate", "total은 counter라 창을 Prometheus가 정함"], requiredConcepts: ["node-exporter-proc-metrics", "linux-proc-stat-cpu-utilization"], sectionId: "node-exporter" },
-      { level: "advanced", question: "격자에서 CPU 포화를 확인한 뒤 perf top → bpftrace로 내려가는 진단 순서를 적고, 각 단계가 답하는 질문(어느 자원·어느 코드·어떤 이벤트)을 구분하세요.", answerChecklist: ["격자: 열두 칸 → CPU S만 빨강", "total 차분으로 EMA 지연 없이 확인", "perf top -F 99: report-gen 60% (어느 코드)", "openat tracepoint count(): 같은 CSV 재오픈 (어떤 이벤트)"], requiredConcepts: ["use-method-resource-grid", "linux-perf-sampling-profile", "bpftrace-event-tracing"], sectionId: "tools-trace" },
+      { level: "basic", question: "4 vCPU 서버에서 /proc/stat을 10초 간격으로 읽은 차이가 user 1,280·system 320·idle 2,400 tick일 때 CPU 사용률과 %usr·%sys는 각각 얼마일까?", answerChecklist: ["쓸 수 있는 tick 4 × 10 × 100 = 4,000", "바쁜 tick 4,000 − 2,400 = 1,600", "사용률 40%", "%usr 32, %sys 8"], requiredConcepts: ["linux-proc-stat-cpu-utilization"], sectionId: "small-case" },
+      { level: "basic", question: "12스레드 폭주 1초 + 한가 3초가 반복되는 4 vCPU 서버의 PSI cpu some은 왜 25%일까? threads와 SOME 식으로 설명해 보자.", answerChecklist: ["threads = min(12, 4) = 4", "폭주 중 SOME = min(8 ÷ 4, 1) = 100%", "한가할 때 0%", "(1 × 100 + 3 × 0) ÷ 4 = 25%"], requiredConcepts: ["linux-psi-cpu-saturation"], sectionId: "pressure-case" },
+      { level: "basic", question: "USE 격자의 CPU 포화 칸에 들어가는 명령과 /proc 파일을 두 가지 이상 적어 보자. load average를 그 칸에서 빼는 이유는 무엇일까?", answerChecklist: ["cat /proc/pressure/cpu (some)", "vmstat 1의 r = procs_running", "/proc/<pid>/schedstat 둘째 필드", "load는 D 상태(I/O 대기)를 포함"], requiredConcepts: ["use-method-resource-grid"], sectionId: "use-grid" },
+      { level: "basic", question: "avg10의 첫 두 값(표본 50% 뒤, 그다음 0% 뒤)을 EXP_10s = 1677로 계산하면 얼마일까?", answerChecklist: ["새 표본 가중치 371/2048", "50 × 371 ÷ 2048 = 9.06", "9.06 × 1677 ÷ 2048 = 7.42", "산술 평균이 아니라 EMA"], requiredConcepts: ["linux-psi-ema-trigger"], sectionId: "psi-mechanism" },
+      { level: "basic", question: "perf top과 bpftrace의 profile:hz:99는 무엇이 같고 무엇이 다를까?", answerChecklist: ["둘 다 perf_events 기반 일정 빈도 표본", "perf top은 화면에 실시간 집계", "bpftrace는 커널 안 map에 count()로 모아 끝날 때 출력", "99 Hz는 timer tick과 겹침 회피"], requiredConcepts: ["linux-perf-sampling-profile", "bpftrace-event-tracing"], sectionId: "tools-trace" },
+      { level: "basic", question: "Grafana의 CPU 사용률 패널은 어느 node_exporter 지표에 어떤 PromQL을 걸어 만들까? 3절의 손 계산과 어디가 같을까?", answerChecklist: ["node_cpu_seconds_total{mode}", "1 − avg(rate(…{mode=\"idle\"}[1m]))", "rate()가 두 번 읽어 빼는 일을 대신함", "/proc/stat 같은 파일"], requiredConcepts: ["node-exporter-proc-metrics"], sectionId: "node-exporter" },
+      { level: "advanced", question: "같은 서버에서 배치 스레드가 12개가 아니라 6개라면 폭주 1초의 SOME과 avg10 수렴값은 어떻게 바뀔까? 사용률도 바뀔까?", answerChecklist: ["threads = min(6, 4) = 4", "기다리는 2 ÷ 4 = 50%", "수렴값 (50 + 0 + 0 + 0) ÷ 4 = 12.5%", "사용률은 폭주 중 4 CPU 모두 바쁘므로 그대로 40%"], requiredConcepts: ["linux-psi-cpu-saturation", "linux-psi-ema-trigger"], sectionId: "pressure-case" },
+      { level: "advanced", question: "폭주가 2초 주기(1초 폭주 + 1초 한가)로 바뀌면 2초 표본은 어떻게 들어오고 avg10은 어떻게 움직일까? 주기 경계와 폭주 위상이 어긋나면 어떨까?", answerChecklist: ["주기마다 폭주 1초가 꼭 들어가 표본이 매번 50%", "진동 없이 50%로 수렴", "위상이 어긋나도 2초 창에 1초가 들어가 50%", "4초 주기의 50·0 진동과 대비"], requiredConcepts: ["linux-psi-ema-trigger"], sectionId: "psi-mechanism" },
+      { level: "advanced", question: "대시보드가 rate(…[5m])으로 그려져 있을 때 mpstat 1과 비교해 4초 주기 폭주가 어떻게 달리 보이고, PSI는 어느 지표의 rate로 봐야 EMA 지연 없이 보일까?", answerChecklist: ["5분 평균은 40%로 평평, mpstat 1초는 100·20·20·20 반복", "폭주는 긴 창에서 사라짐", "node_pressure_cpu_waiting_seconds_total의 rate", "total은 counter라 창을 Prometheus가 정함"], requiredConcepts: ["node-exporter-proc-metrics", "linux-proc-stat-cpu-utilization"], sectionId: "node-exporter" },
+      { level: "advanced", question: "격자에서 CPU 포화를 확인한 뒤 perf top → bpftrace로 내려가는 진단 순서를 적어 보고, 각 단계가 답하는 질문(어느 자원·어느 코드·어떤 이벤트)을 구분해 보자.", answerChecklist: ["격자: 열두 칸 → CPU S만 빨강", "total 차분으로 EMA 지연 없이 확인", "perf top -F 99: report-gen 60% (어느 코드)", "openat tracepoint count(): 같은 CSV 재오픈 (어떤 이벤트)"], requiredConcepts: ["use-method-resource-grid", "linux-perf-sampling-profile", "bpftrace-event-tracing"], sectionId: "tools-trace" },
     ],
     papers: [],
   },
   "cloud/linux-sre-metrics-slo-safe-change": {
     entryNote:
-      "서버 지표(CPU·디스크·PSI)를 읽을 줄 알고 SLO라는 말을 들어 본 정도를 가정합니다. (가정) 서버 100대 위의 API 하나와 Datadog 2023-03-08의 실제 타임라인으로 관측·변경·노동 세 고리를 따라갑니다.",
+      "서버 지표(CPU·디스크·PSI)를 읽을 줄 알고 SLO라는 말을 들어 본 정도를 가정한다. (가정) 서버 100대 위의 API 하나와 Datadog 2023-03-08의 실제 타임라인으로 관측·변경·노동 세 고리를 따라간다.",
     coreIdea:
-      "서버를 SRE로 운영한다는 것은 호출을 사용자 증상 지표의 소진율에 걸고 서버 원인 지표를 대시보드에 두는 것, 모든 변경을 한 경로에서 canary·control 비교라는 문을 거쳐 단계적으로 넣고 그 밖의 drift를 찾는 것, 반복 수작업을 50% 아래로 묶되 그 자동화도 같은 문을 거치게 하는 것입니다.",
+      "서버를 SRE로 운영한다는 것은 호출을 사용자 증상 지표의 소진율에 걸고 서버 원인 지표를 대시보드에 두는 것, 모든 변경을 한 경로에서 canary·control 비교라는 문을 거쳐 단계적으로 넣고 그 밖의 drift를 찾는 것, 반복 수작업을 50% 아래로 묶되 그 자동화도 같은 문을 거치게 하는 것이다.",
     assumedKnowledge: [
-      { id: "slo-error-budget-burn-rate", role: "SLI·SLO·오류 예산·소진율의 정의를 안다고 보고 서버 사례의 숫자로 계산합니다." },
-      { id: "use-method-resource-grid", role: "서버 지표가 어느 파일에서 오는지를 안다고 보고 그 지표의 자리(호출 vs 대시보드)를 정합니다." },
-      { id: "systemd-ordering-requirement-split", role: "Datadog 사건의 커널·systemd 쪽 메커니즘은 이미 봤다고 보고 변경 경로로 일반화합니다." },
+      { id: "slo-error-budget-burn-rate", role: "SLI·SLO·오류 예산·소진율의 정의를 안다고 보고 서버 사례의 숫자로 계산한다." },
+      { id: "use-method-resource-grid", role: "서버 지표가 어느 파일에서 오는지를 안다고 보고 그 지표의 자리(호출 vs 대시보드)를 정한다." },
+      { id: "systemd-ordering-requirement-split", role: "Datadog 사건의 커널·systemd 쪽 메커니즘은 이미 봤다고 보고 변경 경로로 일반화한다." },
     ],
     introducedHere: [
-      { id: "server-sli-error-budget-burn", role: "43.2분 예산과 한 노드 40분 장애의 소진 1.39%를 계산합니다." },
-      { id: "sre-symptom-vs-cause-alerting", role: "디스크 94%는 호출하지 않고 성공률 98.5%는 호출하는 이유를 SRE 책 6장으로 설명합니다." },
-      { id: "unattended-upgrade-change-path", role: "apt·dnf 타이머 원문과 Datadog 타임라인으로 문 없는 두 번째 변경 경로를 설명합니다." },
-      { id: "staged-rollout-canary-gate", role: "1% → 10% → 50% 단계와 canary·control 비교 문을 1,000대 사례로 설명합니다." },
-      { id: "configuration-drift-detection", role: "원하는 상태를 코드로 적고 실제와 비교하는 drift 감지와 세 가지 출처를 설명합니다." },
-      { id: "sre-toil-50-percent", role: "toil 여섯 특성·50% 상한과 '자동화도 변경'이라는 교훈을 설명합니다." },
+      { id: "server-sli-error-budget-burn", role: "43.2분 예산과 한 노드 40분 장애의 소진 1.39%를 계산한다." },
+      { id: "sre-symptom-vs-cause-alerting", role: "디스크 94%는 호출하지 않고 성공률 98.5%는 호출하는 이유를 SRE 책 6장으로 설명한다." },
+      { id: "unattended-upgrade-change-path", role: "apt·dnf 타이머 원문과 Datadog 타임라인으로 문 없는 두 번째 변경 경로를 설명한다." },
+      { id: "staged-rollout-canary-gate", role: "1% → 10% → 50% 단계와 canary·control 비교 문을 1,000대 사례로 설명한다." },
+      { id: "configuration-drift-detection", role: "원하는 상태를 코드로 적고 실제와 비교하는 drift 감지와 세 가지 출처를 설명한다." },
+      { id: "sre-toil-50-percent", role: "toil 여섯 특성·50% 상한과 '자동화도 변경'이라는 교훈을 설명한다." },
     ],
     conceptExplanations: [
       {
         id: "server-sli-error-budget-burn",
         sectionId: "small-case",
-        intuition: "SLO의 나머지가 한 달 동안 써도 되는 실패의 양이고, 지금 그 양을 얼마나 빨리 쓰는지가 호출의 기준입니다.",
+        intuition: "SLO의 나머지가 한 달 동안 써도 되는 실패의 양이고, 지금 그 양을 얼마나 빨리 쓰는지가 호출의 기준이다.",
         workedExample: "30일 99.9% → 예산 0.1% = 43.2분. 한 노드 장애로 오류율 1.5% → 소진율 15. 40분 동안 15 × (40 ÷ 60) ÷ 720 = 1.39%, 요청 수로 36,000 ÷ 2,592,000.",
-        boundary: "평소 오류율이 예산을 늘 많이 쓰면 SLO를 다시 봐야 하고, 저트래픽 서비스는 몇 건의 실패로 소진율이 튀어 최소 요청 수 조건이 필요합니다.",
+        boundary: "평소 오류율이 예산을 늘 많이 쓰면 SLO를 다시 봐야 하고, 저트래픽 서비스는 몇 건의 실패로 소진율이 튀어 최소 요청 수 조건이 필요하다.",
       },
       {
         id: "sre-symptom-vs-cause-alerting",
         sectionId: "symptom-cause",
-        intuition: "원인 지표는 사용자 영향 없이도 움직이므로 거기 호출을 걸면 할 일 없는 경보가 쌓이고, 증상은 사용자가 겪는 몇 가지로 좁혀지므로 거기 걸어야 합니다.",
-        workedExample: "T+5분 디스크 94% → 호출 없음(ticket), T+40분 성공률 98.5% → 호출, on-call이 원인 보드에서 디스크·재시작 빨강을 보고 디스크 글 진단으로. 플랫폼 팀에게는 그 디스크가 증상입니다.",
-        boundary: "예외는 '매우 확실하고 매우 임박한' 원인(4시간 뒤 가득 찰 디스크)뿐입니다. 지연 SLI는 성공 요청과 실패 요청을 나눠 재야 빠른 500이 평균을 속이지 않습니다.",
+        intuition: "원인 지표는 사용자 영향 없이도 움직이므로 거기 호출을 걸면 할 일 없는 경보가 쌓이고, 증상은 사용자가 겪는 몇 가지로 좁혀지므로 거기 걸어야 한다.",
+        workedExample: "T+5분 디스크 94% → 호출 없음(ticket), T+4시간 5분 성공률 98.5% → 호출, on-call이 원인 보드에서 디스크·재시작 빨강을 보고 디스크 글 진단으로 간다. 플랫폼 팀에게는 그 디스크가 증상이다.",
+        boundary: "예외는 '매우 확실하고 매우 임박한' 원인(4시간 뒤 가득 찰 디스크)뿐이다. 지연 SLI는 성공 요청과 실패 요청을 나눠 재야 빠른 500이 평균을 속이지 않는다.",
       },
       {
         id: "unattended-upgrade-change-path",
         sectionId: "change-path",
-        intuition: "노드 안의 타이머는 조직의 배포 절차를 모르므로, 켜 두면 전 fleet가 같은 창에서 비교 대상 없이 바뀌는 상관관계가 생깁니다.",
+        intuition: "노드 안의 타이머는 조직의 배포 절차를 모르므로, 켜 두면 전 fleet가 같은 창에서 비교 대상 없이 바뀌는 상관관계가 생긴다.",
         workedExample: "apt-daily-upgrade.timer OnCalendar 6:00 + RandomizedDelaySec 60m → 06:00~07:00 UTC 전 노드. 3월 7일 systemd 패치 → 3월 8일 06:00 적용, 3분 뒤 경보, 06:31 사용자 가시, AWS 한 지역 10분마다 8%+ 종료, 08:00까지 ~60% 교체.",
-        boundary: "dnf-automatic은 같은 창이지만 apply_updates 기본 no라 설치하지 않습니다. 18:00 다운로드를 18:50 전에 끝낸 노드는 새 패키지가 없어 무사했습니다.",
+        boundary: "dnf-automatic은 같은 창이지만 apply_updates 기본 no라 설치하지 않는다. 18:00 다운로드를 18:50 전에 끝낸 노드는 새 패키지가 없어 무사했다.",
       },
       {
         id: "staged-rollout-canary-gate",
         sectionId: "staged-rollout",
-        intuition: "작은 비율에 먼저 넣고 안 바뀐 쪽과 비교해야 '변경 때문인지'를 지표로 가를 수 있고, 문이 닫히면 영향이 그 비율에서 멈춥니다.",
-        workedExample: "1,000대에서 1%(10대) → 10%(100대) → 50%(500대). 1단계에서 끊기면 사용자 오류율 1%, 하루 방치해도 예산 33%. 3단계에서 20% vs 1%면 500대 롤백, 전체 평균 10.5%만 보면 묻힙니다.",
-        boundary: "비용은 시간(하루씩이면 사흘)이라 급한 패치는 bake를 줄이되 문은 유지합니다. 드문 결함은 큰 단계에서야 보이므로 단계마다 보는 지표가 다릅니다.",
+        intuition: "작은 비율에 먼저 넣고 안 바뀐 쪽과 비교해야 '변경 때문인지'를 지표로 가를 수 있고, 문이 닫히면 영향이 그 비율에서 멈춘다.",
+        workedExample: "1,000대에서 1%(10대) → 10%(100대) → 50%(500대). 1단계에서 끊기면 사용자 오류율 1%, 하루 방치해도 예산 33%다. 3단계에서 20% vs 1%면 500대 롤백이며, 전체 평균 10.5%만 보면 묻힌다.",
+        boundary: "비용은 시간(하루씩이면 사흘)이라 급한 패치는 bake를 줄이되 문은 유지한다. 드문 결함은 큰 단계에서야 보이므로 단계마다 보는 지표가 다르다.",
       },
       {
         id: "configuration-drift-detection",
         sectionId: "config-drift",
-        intuition: "적어 두지 않은 상태는 비교할 수 없고, 비교할 수 없는 어긋남은 사고가 날 때까지 보이지 않습니다.",
-        workedExample: "drift 출처 셋: SSH 수동 변경, 노드 안 자동화(apt 타이머), 재부팅으로 사라지는 메모리 설정. Datadog 노드들은 2년간 매일 06:00~07:00에 패키지가 바뀌고 있었고 그 건수를 셌다면 보였을 것입니다.",
-        boundary: "자동 수렴은 급한 수동 수정도 지우므로 되돌리기 전에 '왜 달라졌는가'를 기록합니다. 메모리에만 있는 sysctl·ip rule은 재부팅 뒤에야 드러납니다.",
+        intuition: "적어 두지 않은 상태는 비교할 수 없고, 비교할 수 없는 어긋남은 사고가 날 때까지 보이지 않는다.",
+        workedExample: "drift 출처 셋: SSH 수동 변경, 노드 안 자동화(apt 타이머), 재부팅으로 사라지는 메모리 설정. Datadog 노드들은 2년간 매일 06:00~07:00에 패키지가 바뀌고 있었고 그 건수를 셌다면 보였을 것이다.",
+        boundary: "자동 수렴은 급한 수동 수정도 지우므로 되돌리기 전에 '왜 달라졌는가'를 기록한다. 메모리에만 있는 sysctl·ip rule은 재부팅 뒤에야 드러난다.",
       },
       {
         id: "sre-toil-50-percent",
         sectionId: "toil",
-        intuition: "손으로 반복하는 일은 서버 수에 비례해 늘어 두면 시간을 다 채우므로 상한을 두고 자동화하되, 그 자동화는 변경이라 문을 거쳐야 합니다.",
-        workedExample: "패치·디스크 정리·데몬 재시작·인증서 갱신: 100대 10분 → 1,000대 100분. Google 목표 50% 미만, 설문 평균 약 33%. unattended-upgrades는 패치 toil을 없앴지만 시차를 한 시간 창으로 압축하고 문이 없었습니다.",
-        boundary: "스크립트를 손으로 돌리는 시간도 toil입니다. 회의·HR 같은 overhead와 장기 가치가 있는 grungy work는 toil이 아닙니다.",
+        intuition: "손으로 반복하는 일은 서버 수에 비례해 늘어 두면 시간을 다 채우므로 상한을 두고 자동화하되, 그 자동화는 변경이라 문을 거쳐야 한다.",
+        workedExample: "패치·디스크 정리·데몬 재시작·인증서 갱신: 100대 10분 → 1,000대 100분. Google 목표 50% 미만, 설문 평균 약 33%. unattended-upgrades는 패치 toil을 없앴지만 시차를 한 시간 창으로 압축하고 문이 없었다.",
+        boundary: "스크립트를 손으로 돌리는 시간도 toil이다. 회의·HR 같은 overhead와 장기 가치가 있는 grungy work는 toil이 아니다.",
       },
     ],
     conceptStages: [
-      { label: "01 예산 세기", relation: "SLI·SLO로 예산을 분으로 바꾸고 한 장애의 소진율을 계산합니다.", concepts: ["server-sli-error-budget-burn"] },
-      { label: "02 호출 자리 정하기", relation: "증상에 호출, 원인은 대시보드라는 규칙을 장애 타임라인으로 봅니다.", concepts: ["sre-symptom-vs-cause-alerting"] },
-      { label: "03 변경 경로 모으기", relation: "문 없는 타이머의 반례에서 단계적 롤아웃과 drift 감지로 갑니다.", concepts: ["unattended-upgrade-change-path", "staged-rollout-canary-gate", "configuration-drift-detection"] },
-      { label: "04 노동 세기", relation: "toil을 정의·측정하고 그 자동화를 변경 고리에 넣습니다.", concepts: ["sre-toil-50-percent"] },
+      { label: "01 예산 세기", relation: "SLI·SLO로 예산을 분으로 바꾸고 한 장애의 소진율을 계산한다.", concepts: ["server-sli-error-budget-burn"] },
+      { label: "02 호출 자리 정하기", relation: "증상에 호출, 원인은 대시보드라는 규칙을 장애 타임라인으로 본다.", concepts: ["sre-symptom-vs-cause-alerting"] },
+      { label: "03 변경 경로 모으기", relation: "문 없는 타이머의 반례에서 단계적 롤아웃과 drift 감지로 간다.", concepts: ["unattended-upgrade-change-path", "staged-rollout-canary-gate", "configuration-drift-detection"] },
+      { label: "04 노동 세기", relation: "toil을 정의·측정하고 그 자동화를 변경 고리에 넣는다.", concepts: ["sre-toil-50-percent"] },
     ],
     exercises: [
-      { level: "basic", question: "30일 SLO 99.9%의 오류 예산을 분으로 바꾸고, 초당 1,000 요청이면 요청 수로는 얼마인지 구하세요.", answerChecklist: ["허용 0.1%", "30 × 24 × 60 × 0.001 = 43.2분", "2,592,000,000 × 0.001", "2,592,000건"], requiredConcepts: ["server-sli-error-budget-burn"], sectionId: "small-case" },
-      { level: "basic", question: "오류율 1.5%가 40분 이어졌을 때 소진율과 예산 소진 비율을 구하고, 1시간 창 호출 임계 14.4와 비교하세요.", answerChecklist: ["1.5 ÷ 0.1 = 15", "15 × (40 ÷ 60) ÷ 720 = 1.39%", "15 > 14.4라 호출", "1시간 지속 시 2.08%"], requiredConcepts: ["server-sli-error-budget-burn"], sectionId: "small-case" },
-      { level: "basic", question: "디스크 94%에는 호출하지 않고 성공률 98.5%에는 호출하는 이유를 '무엇이 고장 났는가/왜'로 설명하세요.", answerChecklist: ["94%는 원인(why), 사용자 영향 없음", "98.5%는 증상(what)", "원인 경보는 할 일 없는 호출·경보 피로", "예외: 확실하고 임박한 원인은 ticket/호출"], requiredConcepts: ["sre-symptom-vs-cause-alerting"], sectionId: "symptom-cause" },
-      { level: "basic", question: "apt-daily-upgrade.timer의 세 줄이 Datadog에서 어떤 결과를 만들었는지 적으세요.", answerChecklist: ["OnCalendar 6:00", "RandomizedDelaySec 60m → 06:00~07:00 창", "Persistent=true", "다섯 지역 노드 60%+가 같은 창에 변경"], requiredConcepts: ["unattended-upgrade-change-path"], sectionId: "change-path" },
-      { level: "basic", question: "5% canary가 20% 오류를 내면 전체 오류율은 얼마이고, 왜 전체 지표만 보면 안 되나요?", answerChecklist: ["0.05 × 20% = 1%", "다른 잡음과 구분 안 됨", "canary vs control 분리", "예산 소모는 canary 크기에 비례"], requiredConcepts: ["staged-rollout-canary-gate"], sectionId: "staged-rollout" },
-      { level: "basic", question: "toil의 여섯 특성을 적고, 서버 운영의 예 두 가지를 대 보세요.", answerChecklist: ["manual·repetitive·automatable", "tactical·no enduring value·O(n)", "수동 패치, 디스크 정리", "스크립트 손 실행 시간도 toil"], requiredConcepts: ["sre-toil-50-percent"], sectionId: "toil" },
-      { level: "advanced", question: "SLO를 99.95%로 올리면 예산과 같은 40분 장애의 소진 비율은 어떻게 바뀌고, 임계 14.4로 호출이 울리나요?", answerChecklist: ["허용 0.05%, 예산 21.6분", "소진율 1.5 ÷ 0.05 = 30", "30 × (40 ÷ 60) ÷ 720 = 2.78%", "30 > 14.4 호출"], requiredConcepts: ["server-sli-error-budget-burn"], sectionId: "small-case" },
-      { level: "advanced", question: "1단계를 5%로 시작했고 패치가 그 노드를 모두 끊었다면 사용자 오류율과 1시간 예산 소진은 얼마인가요? 1%로 시작했을 때와 비교하세요.", answerChecklist: ["오류율 5% → 소진율 50", "50 × 1 ÷ 720 = 6.9%", "1%면 소진율 10, 1.4%", "canary 크기에 비례"], requiredConcepts: ["staged-rollout-canary-gate", "server-sli-error-budget-burn"], sectionId: "staged-rollout" },
-      { level: "advanced", question: "RHEL 계열에 dnf-automatic을 설치만 했을 때 Datadog과 같은 사건이 날 수 있나요? 어느 설정이 답을 정하고, Ubuntu와 무엇이 다른가요?", answerChecklist: ["apply_updates = no 기본", "내려받기만, 설치 안 함", "dnf-automatic-install.timer나 apply_updates=yes면 가능", "Ubuntu는 설치만 해도 -security 자동 적용"], requiredConcepts: ["unattended-upgrade-change-path"], sectionId: "source" },
-      { level: "advanced", question: "drift의 세 출처를 적고, Datadog에서 drift 건수를 지표로 뒀다면 언제부터 둘째 경로가 보였을지 설명하세요.", answerChecklist: ["SSH 수동 변경", "노드 안 자동화(apt 타이머)", "재부팅으로 사라지는 메모리 설정", "매일 06:00~07:00 패키지 변경이 2년간 보였을 것"], requiredConcepts: ["configuration-drift-detection", "unattended-upgrade-change-path"], sectionId: "config-drift" },
+      { level: "basic", question: "30일 SLO 99.9%의 오류 예산은 몇 분이며, 초당 1,000 요청이면 요청 수로는 얼마일까?", answerChecklist: ["허용 0.1%", "30 × 24 × 60 × 0.001 = 43.2분", "2,592,000,000 × 0.001", "2,592,000건"], requiredConcepts: ["server-sli-error-budget-burn"], sectionId: "small-case" },
+      { level: "basic", question: "오류율 1.5%가 40분 이어지면 소진율과 예산 소진 비율은 얼마이고, 1시간 창 호출 임계 14.4와 견주면 어떨까?", answerChecklist: ["1.5 ÷ 0.1 = 15", "15 × (40 ÷ 60) ÷ 720 = 1.39%", "15 > 14.4라 호출", "1시간 지속 시 2.08%"], requiredConcepts: ["server-sli-error-budget-burn"], sectionId: "small-case" },
+      { level: "basic", question: "디스크 94%에는 호출하지 않고 성공률 98.5%에는 호출하는 이유를 '무엇이 고장 났는가/왜'로 설명하면?", answerChecklist: ["94%는 원인(why), 사용자 영향 없음", "98.5%는 증상(what)", "원인 경보는 할 일 없는 호출·경보 피로", "예외: 확실하고 임박한 원인은 ticket/호출"], requiredConcepts: ["sre-symptom-vs-cause-alerting"], sectionId: "symptom-cause" },
+      { level: "basic", question: "apt-daily-upgrade.timer의 세 줄은 Datadog에서 어떤 결과를 만들었을까?", answerChecklist: ["OnCalendar 6:00", "RandomizedDelaySec 60m → 06:00~07:00 창", "Persistent=true", "다섯 지역 노드 60%+가 같은 창에 변경"], requiredConcepts: ["unattended-upgrade-change-path"], sectionId: "change-path" },
+      { level: "basic", question: "5% canary가 20% 오류를 내면 전체 오류율은 얼마이고, 왜 전체 지표만 보면 안 될까?", answerChecklist: ["0.05 × 20% = 1%", "다른 잡음과 구분 안 됨", "canary vs control 분리", "예산 소모는 canary 크기에 비례"], requiredConcepts: ["staged-rollout-canary-gate"], sectionId: "staged-rollout" },
+      { level: "basic", question: "toil의 여섯 특성은 무엇이며, 서버 운영의 예 두 가지는?", answerChecklist: ["manual·repetitive·automatable", "tactical·no enduring value·O(n)", "수동 패치, 디스크 정리", "스크립트 손 실행 시간도 toil"], requiredConcepts: ["sre-toil-50-percent"], sectionId: "toil" },
+      { level: "advanced", question: "SLO를 99.95%로 올리면 예산과 같은 40분 장애의 소진 비율은 어떻게 바뀌고, 임계 14.4로 호출이 울릴까?", answerChecklist: ["허용 0.05%, 예산 21.6분", "소진율 1.5 ÷ 0.05 = 30", "30 × (40 ÷ 60) ÷ 720 = 2.78%", "30 > 14.4 호출"], requiredConcepts: ["server-sli-error-budget-burn"], sectionId: "small-case" },
+      { level: "advanced", question: "1단계를 5%로 시작했고 패치가 그 노드를 모두 끊었다면 사용자 오류율과 1시간 예산 소진은 얼마이며, 1%로 시작했을 때와 견주면 어떨까?", answerChecklist: ["오류율 5% → 소진율 50", "50 × 1 ÷ 720 = 6.9%", "1%면 소진율 10, 1.4%", "canary 크기에 비례"], requiredConcepts: ["staged-rollout-canary-gate", "server-sli-error-budget-burn"], sectionId: "staged-rollout" },
+      { level: "advanced", question: "RHEL 계열에 dnf-automatic을 설치만 했을 때 Datadog과 같은 사건이 날 수 있을까? 어느 설정이 답을 정하고, Ubuntu와 무엇이 다를까?", answerChecklist: ["apply_updates = no 기본", "내려받기만, 설치 안 함", "dnf-automatic-install.timer나 apply_updates=yes면 가능", "Ubuntu는 설치만 해도 -security 자동 적용"], requiredConcepts: ["unattended-upgrade-change-path"], sectionId: "source" },
+      { level: "advanced", question: "drift의 세 출처는 무엇이며, Datadog에서 drift 건수를 지표로 뒀다면 언제부터 둘째 경로가 보였을까?", answerChecklist: ["SSH 수동 변경", "노드 안 자동화(apt 타이머)", "재부팅으로 사라지는 메모리 설정", "매일 06:00~07:00 패키지 변경이 2년간 보였을 것"], requiredConcepts: ["configuration-drift-detection", "unattended-upgrade-change-path"], sectionId: "config-drift" },
     ],
     papers: [],
   },

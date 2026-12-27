@@ -16,10 +16,10 @@ const OWN = [
 ] as const;
 
 const SCENES: readonly ShellScene[] = [
-  { label: "보통 프로세스", summary: "포인터 전부 호스트 객체", note: "프로세스는 struct nsproxy 하나를 가리키고, 그 안의 포인터가 어느 객체를 볼지 정합니다. 호스트 프로세스의 포인터는 호스트 객체를 가리킵니다." },
-  { label: "첫 컨테이너", summary: "CLONE_NEW*", note: "clone 플래그로 포인터 몇 개를 새 객체로 바꾼 프로세스입니다. net·uts·ipc는 같은 Pod의 컨테이너가 함께 쓰도록 Pod sandbox에서 만든 것을 물려받습니다." },
-  { label: "같은 Pod의 둘째", summary: "합친 칸 = 같은 객체", note: "둘째 컨테이너도 sandbox의 포인터를 물려받아 localhost를 공유합니다. mnt·pid는 각자 새로 받아 합쳐지지 않습니다." },
-  { label: "양을 나누는 칸은 없음", summary: "노드 전체가 보임", note: "어느 namespace도 CPU 시간이나 메모리 양을 격리하지 않습니다. /proc/meminfo와 nproc은 노드 전체를 보여 주고, 한도는 cgroup 파일에만 있습니다." },
+  { label: "보통 프로세스", summary: "포인터 전부 호스트 객체", note: "프로세스는 struct nsproxy 하나를 가리키고, 그 안의 포인터가 어느 객체를 볼지 정한다. 호스트 프로세스의 포인터는 호스트 객체를 가리킨다." },
+  { label: "첫 컨테이너", summary: "CLONE_NEW*", note: "clone 플래그로 포인터 몇 개를 새 객체로 바꾼 프로세스다. net·uts·ipc는 같은 Pod의 컨테이너가 함께 쓰도록 Pod sandbox에서 만든 것을 물려받는다." },
+  { label: "같은 Pod의 둘째", summary: "합친 칸 = 같은 객체", note: "둘째 컨테이너도 sandbox의 포인터를 물려받아 localhost를 함께 쓴다. mnt·pid는 각자 새로 받으니 합쳐지지 않는다." },
+  { label: "양을 나누는 칸은 없음", summary: "노드 전체가 보임", note: "어느 namespace도 CPU 시간이나 메모리 양을 격리하지 않는다. /proc/meminfo와 nproc은 노드 전체를 보여 주고, 한도는 cgroup 파일에만 있다." },
 ];
 
 function Cell({ tone, children, span = false }: { tone: "host" | "pod" | "own" | "empty"; children: string; span?: boolean }) {
@@ -38,8 +38,8 @@ export default function NsproxySlotsViz() {
   return (
     <SceneShell
       eyebrow="struct nsproxy"
-      title="namespace는 포인터 몇 칸만 새 객체로 바꿉니다"
-      description="줄 하나가 포인터 한 칸이고, 합쳐 그린 칸은 같은 객체입니다. time·cgroup 포인터는 생략했습니다."
+      title="namespace는 포인터 몇 칸만 새 객체로 바꾼다"
+      description="줄 하나가 포인터 한 칸이고, 합쳐 그린 칸은 같은 객체다. time·cgroup 포인터는 생략했다."
       ariaLabel="호스트 프로세스와 같은 Pod의 두 컨테이너가 가리키는 namespace 객체"
       scenes={SCENES}
       render={(active) => {

@@ -26,20 +26,20 @@ const ROWS: readonly { hex: string; bits: readonly number[] }[] = [
 ];
 
 const SCENES: readonly Scene[] = [
-  { label: "오른쪽 끝 fb", summary: "1111 1011 → 7개", lit: FB, warn: [], list: "CHOWN · DAC_OVERRIDE · FOWNER · FSETID · KILL · SETGID · SETUID", note: "16진수 두 자리는 비트 여덟 칸입니다. 줄의 왼쪽이 높은 번호입니다. fb를 2진수로 풀면 2번만 꺼져 있습니다." },
-  { label: "그다음 25", summary: "0010 0101 → 10번이 켜짐", lit: [...FB, ...X25], warn: [], list: "SETPCAP(8) · NET_BIND_SERVICE(10) · NET_RAW(13)", note: "10번이 1024 미만 포트에 bind하는 능력입니다. 이 비트가 있어 root로 도는 기본 컨테이너는 80번에 bind할 수 있습니다." },
-  { label: "남은 04와 a8", summary: "18 · 27 · 29 · 31", lit: ALL, warn: [12, 21], list: "SYS_CHROOT(18) · MKNOD(27) · AUDIT_WRITE(29) · SETFCAP(31)", note: "점선은 꺼져 있는 12번 NET_ADMIN과 21번 SYS_ADMIN입니다. 그래서 라우팅 표를 바꾸거나 mount할 수 없습니다." },
-  { label: "켜진 칸 세기", summary: "7 + 3 + 1 + 3 = 14 / 41", lit: ALL, warn: [], list: "켜짐 14개 · 꺼짐 27개", note: "32번 위쪽은 00000000이라 모두 꺼져 있습니다. 41칸 가운데 14칸이 켜져 있으며, Kubernetes 문서의 기본 컨테이너 예제 값입니다." },
-  { label: "runAsUser 1000", summary: "CapEff 비워짐 → bind EACCES", lit: [], warn: [BIND], list: "켜진 칸 없음", note: "UID가 0이 아니면 execve 때 Permitted·Effective가 비워집니다. 10번이 없어 bind()가 EACCES를 돌려주는 것이 1절의 실패입니다." },
-  { label: "10번 돌려주기", summary: "10번 하나만 → bind 가능", lit: [BIND], warn: [], list: "NET_BIND_SERVICE(10)", note: "drop: [ALL]과 capabilities.add로 Bounding에 10번만 남기고, 실행 파일에 setcap으로 파일 capability를 붙이면 execve 때 10번 하나만 돌아옵니다. Kubernetes는 Ambient를 채우지 않아 add만으로는 Effective에 남지 않습니다." },
+  { label: "오른쪽 끝 fb", summary: "1111 1011 → 7개", lit: FB, warn: [], list: "CHOWN · DAC_OVERRIDE · FOWNER · FSETID · KILL · SETGID · SETUID", note: "16진수 두 자리는 비트 여덟 칸이고 줄의 왼쪽이 높은 번호다. fb를 2진수로 풀면 2번만 꺼져 있다." },
+  { label: "그다음 25", summary: "0010 0101 → 10번이 켜짐", lit: [...FB, ...X25], warn: [], list: "SETPCAP(8) · NET_BIND_SERVICE(10) · NET_RAW(13)", note: "10번이 1024 미만 포트에 bind하는 능력이다. 이 비트가 있어 root로 도는 기본 컨테이너는 80번에 bind할 수 있다." },
+  { label: "남은 04와 a8", summary: "18 · 27 · 29 · 31", lit: ALL, warn: [12, 21], list: "SYS_CHROOT(18) · MKNOD(27) · AUDIT_WRITE(29) · SETFCAP(31)", note: "점선은 꺼져 있는 12번 NET_ADMIN과 21번 SYS_ADMIN이다. 그래서 라우팅 표를 바꾸거나 mount할 수 없다." },
+  { label: "켜진 칸 세기", summary: "7 + 3 + 1 + 3 = 14 / 41", lit: ALL, warn: [], list: "켜짐 14개 · 꺼짐 27개", note: "32번 위쪽은 00000000이라 모두 꺼져 있다. 41칸 가운데 14칸이 켜진 것이 Kubernetes 문서의 기본 컨테이너 예제 값이다." },
+  { label: "runAsUser 1000", summary: "CapEff 비워짐 → bind EACCES", lit: [], warn: [BIND], list: "켜진 칸 없음", note: "UID가 0이 아니면 execve 때 Permitted·Effective가 비워진다. 10번이 없어 bind()가 EACCES를 돌려주는 것이 1절의 실패다." },
+  { label: "10번 돌려주기", summary: "10번 하나만 → bind 가능", lit: [BIND], warn: [], list: "NET_BIND_SERVICE(10)", note: "drop: [ALL]과 capabilities.add로 Bounding에 10번만 남기고, 실행 파일에 setcap으로 파일 capability를 붙이면 execve 때 10번 하나만 돌아온다. Kubernetes는 Ambient를 채우지 않아 add만으로는 Effective에 남지 않는다." },
 ];
 
 export default function CapBitmapViz() {
   return (
     <SceneShell
       eyebrow="CapEff bitmap"
-      title="16진수 하나를 풀면 켜진 능력 칸이 보입니다"
-      description="칸 하나가 capability 번호 하나이고 진한 칸이 켜진 비트입니다. CapEff 00000000a80425fb를 오른쪽 두 자리부터 펼쳤습니다."
+      title="16진수 하나를 풀면 켜진 능력 칸이 보인다"
+      description="칸 하나가 capability 번호 하나이고 진한 칸이 켜진 비트다. CapEff 00000000a80425fb를 오른쪽 두 자리부터 펼쳤다."
       ariaLabel="capability 41개 칸에서 켜진 비트와 사용자 ID에 따른 변화"
       scenes={SCENES}
       render={(active) => {

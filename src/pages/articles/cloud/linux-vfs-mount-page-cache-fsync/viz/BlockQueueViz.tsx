@@ -6,11 +6,11 @@ import SceneShell from "./SceneShell";
  * 칸 개수와 막대 길이는 모두 설명용 가정이며 실측값이 아니다. 숫자는 글에 없으므로 적지 않는다.
  */
 const SCENES = [
-  { label: "요청 합치기", summary: "w/s 낮음 · wkB/s 높음", note: "6절의 flusher가 연속된 dirty page를 모아 보내면 큐에서 하나로 합쳐집니다(rqm/s). 초당 요청 수 w/s는 낮은데 양 wkB/s는 높고 평균 요청 크기 wareq-sz가 큽니다. 칸 수는 설명용입니다(가정)." },
-  { label: "await의 두 구간", summary: "await = 대기 + 처리", note: "await는 요청이 처리되기까지의 평균 ms이고 큐에서 기다린 시간과 실제 처리 시간을 합친 값입니다. 그래서 장치 자체가 빨라도 큐가 길면 커집니다. 막대 길이는 설명용입니다(가정)." },
-  { label: "큐가 쌓일 때", summary: "w_await↑ · aqu-sz↑", note: "쓰기 요청의 await인 w_await와 평균 대기열 길이 aqu-sz가 함께 오르면 장치가 못 따라가 큐가 쌓이는 것입니다. 그 큐 뒤에 선 fsync는 그만큼 늦게 돌아옵니다." },
-  { label: "flush는 한 번에 하나", summary: "f_await가 두 배로 보일 수 있음", note: "f_await는 장치 캐시를 비우는 flush 요청의 시간입니다. 블록 층이 flush를 한 번에 하나만 실행합니다. 두 프로세스가 동시에 fsync하면 뒤의 flush는 앞의 flush를 기다리므로 f_await가 두 배로 보일 수 있다고 man page가 적습니다." },
-  { label: "%util 100%의 두 얼굴", summary: "같은 100%, 다른 여유", note: "%util은 요청이 장치에 나가 있던 시간의 비율일 뿐입니다. 하나씩 처리하는 장치에서는 100% 근처가 포화이지만, 병렬로 처리하는 RAID·SSD에서는 처리 칸이 비어 있어도 100%가 나올 수 있어 성능 한계를 뜻하지 않습니다. 포화는 await와 aqu-sz의 상승으로 봅니다. 칸 수는 설명용입니다(가정)." },
+  { label: "요청 합치기", summary: "w/s 낮음 · wkB/s 높음", note: "6절의 flusher가 연속된 dirty page를 모아 보내면 큐에서 하나로 합쳐진다(rqm/s). 그래서 초당 요청 수 w/s는 낮은데 양 wkB/s는 높고 평균 요청 크기 wareq-sz가 크다. 칸 수는 설명용이다(가정)." },
+  { label: "await의 두 구간", summary: "await = 대기 + 처리", note: "await는 요청이 처리되기까지의 평균 ms로, 큐에서 기다린 시간과 실제 처리 시간을 합친 값이다. 장치 자체가 빨라도 큐가 길면 커지는 까닭이다. 막대 길이는 설명용이다(가정)." },
+  { label: "큐가 쌓일 때", summary: "w_await↑ · aqu-sz↑", note: "쓰기 요청의 await인 w_await와 평균 대기열 길이 aqu-sz가 함께 오르면 장치가 못 따라가 큐가 쌓이는 것이다. 그 큐 뒤에 선 fsync는 그만큼 늦게 돌아온다." },
+  { label: "flush는 한 번에 하나", summary: "f_await가 두 배로 보일 수 있음", note: "f_await는 장치 캐시를 비우는 flush 요청의 시간이다. 블록 층은 flush를 한 번에 하나만 실행하므로, 두 프로세스가 동시에 fsync하면 뒤의 flush가 앞의 것을 기다려 f_await가 두 배로 보일 수 있다고 man page가 적는다." },
+  { label: "%util 100%의 두 얼굴", summary: "같은 100%, 다른 여유", note: "%util은 요청이 장치에 나가 있던 시간의 비율일 뿐이다. 하나씩 처리하는 장치라면 100% 근처가 포화지만, 병렬로 처리하는 RAID·SSD에서는 처리 칸이 비어 있어도 100%가 나올 수 있어 성능 한계를 뜻하지 않는다. 포화는 await와 aqu-sz가 오르는지로 본다. 칸 수는 설명용이다(가정)." },
 ] as const;
 
 const INK = "#475569";
@@ -108,7 +108,7 @@ function Util() {
         </g>
       ))}
       <text x={342} y={106} textAnchor="end" fontSize={12} fontWeight={700} fill="#16a34a">%util 100</text>
-      <text x={10} y={136} fontSize={11} fill={MUTED}>요청 하나만 늘 나가 있어도 시간 비율은 100%입니다</text>
+      <text x={10} y={136} fontSize={11} fill={MUTED}>요청 하나만 늘 나가 있어도 시간 비율은 100%다</text>
     </>
   );
 }
@@ -118,7 +118,7 @@ export default function BlockQueueViz() {
     <SceneShell
       eyebrow="iostat -x"
       title="iostat의 열이 큐의 어디를 가리키는가"
-      description="장면마다 블록 층의 큐와 장치 일부를 그렸습니다. 숫자 없이 모양만 보며, 칸 수와 막대 길이는 설명용입니다(가정)."
+      description="장면마다 블록 층의 큐와 장치 일부를 그렸다. 숫자 없이 모양만 보며, 칸 수와 막대 길이는 설명용이다(가정)."
       ariaLabel="요청 합치기, await, 큐 누적, flush 직렬화, %util"
       scenes={SCENES}
       render={(active) => (

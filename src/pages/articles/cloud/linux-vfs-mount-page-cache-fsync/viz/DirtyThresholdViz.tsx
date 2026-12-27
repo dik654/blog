@@ -23,11 +23,11 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "100 MiB 썼을 때", dirty: 100, flusher: "잠듦 (5초마다 점검만)", writer: "전속력", writerColor: "#16a34a", note: "dirty 100 MiB는 bg_thresh 1,227 MiB 아래입니다. flusher는 5초마다 깨어나 30초 넘은 page가 있는지만 보고 다시 잡니다. 쓰는 쪽은 메모리 복사 속도로 돌아옵니다." },
-  { label: "1,227 MiB · bg_thresh", dirty: 1227, flusher: "배경 writeback 시작", writer: "전속력", writerColor: "#16a34a", note: "dirty가 가용 메모리의 10%에 닿자 wb_over_bg_thresh가 참이 되어 flusher가 for_background로 쓰기 시작합니다. 앱은 아직 아무 제한도 받지 않습니다. 장치가 앱보다 느리면 dirty는 계속 늡니다." },
-  { label: "1,842 MiB · freerun 상한", dirty: 1842, flusher: "쓰는 중", writer: "속도 제한 시작", writerColor: "#d97706", note: "bg_thresh와 thresh의 중간((1,227 + 2,457) ÷ 2)이 freerun 상한입니다. 여기부터 balance_dirty_pages가 쓰는 쪽에 짧은 멈춤을 끼워 넣어 장치 속도에 맞춥니다. 앱의 write()가 가끔 수 ms씩 길어집니다." },
-  { label: "2,457 MiB · thresh", dirty: 2457, flusher: "쓰는 중", writer: "멈춤 (직접 writeback 대기)", writerColor: "#dc2626", note: "가용 메모리의 20%입니다. 쓰는 프로세스가 balance_dirty_pages 안에서 dirty가 줄 때까지 기다립니다. ps에서 D 상태로 보이고 PSI io의 some이 오릅니다. '디스크 때문에 앱이 멈춘다'는 말의 정확한 지점입니다." },
-  { label: "writeback이 따라잡음", dirty: 900, flusher: "bg_thresh 아래로 → 잠듦", writer: "전속력", writerColor: "#16a34a", note: "장치가 dirty를 bg_thresh 아래로 내리면 flusher는 다시 잠들고 앱은 전속력으로 돌아옵니다. 이 톱니가 반복되는 동안 앱의 쓰기 속도는 결국 장치 속도로 수렴합니다." },
+  { label: "100 MiB 썼을 때", dirty: 100, flusher: "잠듦 (5초마다 점검만)", writer: "전속력", writerColor: "#16a34a", note: "dirty 100 MiB는 bg_thresh 1,227 MiB 아래다. flusher는 5초마다 깨어나 30초 넘은 page가 있는지만 보고 다시 잔다. 쓰는 쪽은 메모리 복사 속도로 돌아온다." },
+  { label: "1,227 MiB · bg_thresh", dirty: 1227, flusher: "배경 writeback 시작", writer: "전속력", writerColor: "#16a34a", note: "dirty가 가용 메모리의 10%에 닿자 wb_over_bg_thresh가 참이 되고, flusher가 for_background로 쓰기 시작한다. 앱은 아직 아무 제한도 받지 않는데, 장치가 앱보다 느리면 dirty는 계속 는다." },
+  { label: "1,842 MiB · freerun 상한", dirty: 1842, flusher: "쓰는 중", writer: "속도 제한 시작", writerColor: "#d97706", note: "freerun 상한은 bg_thresh와 thresh의 중간((1,227 + 2,457) ÷ 2)이다. 여기부터 balance_dirty_pages가 쓰는 쪽에 짧은 멈춤을 끼워 넣어 장치 속도에 맞추니, 앱의 write()가 가끔 수 ms씩 길어진다." },
+  { label: "2,457 MiB · thresh", dirty: 2457, flusher: "쓰는 중", writer: "멈춤 (직접 writeback 대기)", writerColor: "#dc2626", note: "가용 메모리의 20%다. 쓰는 프로세스가 balance_dirty_pages 안에서 dirty가 줄 때까지 기다리며, ps에는 D 상태로 보이고 PSI io의 some이 오른다. '디스크 때문에 앱이 멈춘다'는 말이 가리키는 정확한 지점이다." },
+  { label: "writeback이 따라잡음", dirty: 900, flusher: "bg_thresh 아래로 → 잠듦", writer: "전속력", writerColor: "#16a34a", note: "장치가 dirty를 bg_thresh 아래로 내리면 flusher는 다시 잠들고 앱은 전속력으로 돌아온다. 이 톱니가 반복되는 동안 앱의 쓰기 속도는 결국 장치 속도로 수렴한다." },
 ];
 
 const pct = (v: number) => `${(v / AXIS_MAX) * 100}%`;
@@ -40,9 +40,9 @@ export default function DirtyThresholdViz() {
   return (
     <VizFrame
       eyebrow="Dirty thresholds · dirtyable 12,288 MiB"
-      title="10%에서 flusher가 쓰기 시작하고, 20%에서 쓰는 쪽이 멈춥니다"
-      description="막대는 dirty page 합계(0~3,072 MiB)입니다. 세 세로선이 bg_thresh(10%), freerun 상한, thresh(20%)이고 막대 색이 쓰는 쪽의 상태입니다."
-      note="(가정) 빈 page − 예약 + file LRU = 12,288 MiB로 두고 dirty_background_ratio 10, dirty_ratio 20을 적용해 손으로 계산했습니다. 실제 서버는 이 분모가 page cache 크기에 따라 계속 움직입니다."
+      title="10%에서 flusher가 쓰기 시작하고, 20%에서 쓰는 쪽이 멈춘다"
+      description="막대는 dirty page 합계(0~3,072 MiB)다. 세 세로선이 bg_thresh(10%), freerun 상한, thresh(20%)이고 막대 색이 쓰는 쪽의 상태를 나타낸다."
+      note="(가정) 빈 page − 예약 + file LRU = 12,288 MiB로 두고 dirty_background_ratio 10, dirty_ratio 20을 적용해 손으로 계산했다. 실제 서버의 분모는 page cache 크기에 따라 계속 움직인다."
     >
       <div
         id={scenes.playbackId}

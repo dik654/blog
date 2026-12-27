@@ -23,9 +23,9 @@ const SHARE = (BATCH / BUSY) * 100;
 const EVENT_TICKS = Array.from({ length: 12 }, (_, i) => GX + 4 + i * 6);
 
 const SCENES = [
-  { label: "카운터는 얼마나까지만", summary: `바쁜 칸 ${BUSY} ÷ ${CELLS.length} = 40%`, note: "/proc/stat은 바쁜 양만 말하고 어느 프로세스인지 말하지 않습니다. 그래서 칸은 모두 같은 회색입니다. top은 1초 평균이라 1초 폭주를 다른 프로세스와 섞어 보여 줍니다." },
-  { label: "perf · 일정 간격으로 찍어 이름을 셉니다", summary: `report-gen ${BATCH} ÷ 바쁜 칸 ${BUSY} = ${SHARE}%`, note: "표본화는 일정 빈도로 그 순간 CPU에 있던 함수를 적는 일입니다. (가정) 폭주 작업의 프로세스가 report-gen입니다. 표본은 폭주 1초에 몰리고, 쉬는 칸을 빈 칸으로 두면 본문의 '60% 안팎(가정)'과 가까운 비율이 나옵니다." },
-  { label: "bpftrace · 이벤트가 날 때 셉니다", summary: "폭주 1초에 같은 CSV 재열기", note: "시간 간격이 아니라 파일을 여는 시스템 콜 openat이 불릴 때마다 셉니다. (가정) 폭주하는 1초마다 report-gen이 같은 CSV 파일 수십 개를 다시 여는 것이 보입니다. 눈금은 몰린 자리만 나타내며 실제 횟수가 아닙니다." },
+  { label: "카운터는 얼마나까지만", summary: `바쁜 칸 ${BUSY} ÷ ${CELLS.length} = 40%`, note: "/proc/stat은 바쁜 양만 말하고 어느 프로세스인지 말하지 않는다. 그래서 칸은 모두 같은 회색이다. top은 1초 평균이라 1초 폭주를 다른 프로세스와 섞어 보여 준다." },
+  { label: "perf · 일정 간격으로 찍어 이름을 센다", summary: `report-gen ${BATCH} ÷ 바쁜 칸 ${BUSY} = ${SHARE}%`, note: "표본화는 일정 빈도로 그 순간 CPU에 있던 함수를 적는 일이다. (가정) 폭주 작업의 프로세스가 report-gen이다. 표본은 폭주 1초에 몰리고, 쉬는 칸을 빈 칸으로 두면 본문의 '60% 안팎(가정)'과 가까운 비율이 나온다." },
+  { label: "bpftrace · 이벤트가 날 때 센다", summary: "폭주 1초에 같은 CSV 재열기", note: "시간 간격이 아니라 파일을 여는 시스템 콜 openat이 불릴 때마다 센다. (가정) 폭주하는 1초마다 report-gen이 같은 CSV 파일 수십 개를 다시 여는 것이 보인다. 눈금은 몰린 자리만 나타내며 실제 횟수가 아니다." },
 ] as const;
 
 function fillOf(kind: Kind, active: number) {
@@ -38,8 +38,8 @@ export default function SampleVsEventViz() {
   return (
     <SceneShell
       eyebrow="카운터 · 표본 · 이벤트"
-      title="같은 4초를 세 방법으로 읽으면 얻는 답이 다릅니다"
-      description="가로는 시간, 세로는 CPU입니다. 칸은 CPU마다 1초에 5번 찍은 것으로, 실제 99 Hz보다 성기게 그린 가정입니다. 웹 앱 칸의 위치도 그림용 가정입니다."
+      title="같은 4초, 세 가지 읽는 법과 세 가지 답"
+      description="가로는 시간, 세로는 CPU다. 칸은 CPU마다 1초에 5번 찍은 것으로, 실제 99 Hz보다 성기게 그린 가정이다. 웹 앱 칸의 위치도 그림용 가정이다."
       ariaLabel="네 CPU의 4초를 카운터, perf 표본, bpftrace 이벤트로 읽는 비교"
       scenes={SCENES}
       render={(active) => (

@@ -14,10 +14,10 @@ const ROW_A = 84;
 const ROW_B = 134;
 
 const SCENES = [
-  { label: "타이머 둘", summary: "다운로드 · 설치", note: "apt-daily.timer는 06:00과 18:00에 최대 12시간 지연으로 내려받습니다(18:00 회차만 그림). 설치는 apt-daily-upgrade.timer가 합니다." },
-  { label: "18:50 새 systemd", summary: "저장소에 올라옴", note: "새 systemd가 Google Cloud 저장소에 18:50 UTC에 올라왔습니다. 이 선 앞과 뒤에서 받은 내용이 갈립니다." },
-  { label: "선 앞에서 받은 노드", summary: "설치할 것 없음", note: "18:00 다운로드를 그 전에 끝낸 노드는 새 패키지를 받지 못했으므로, 다음 날 06:00 업그레이드 때 설치할 것이 없었습니다." },
-  { label: "선 뒤에서 받은 노드", summary: "다음 날 새 systemd 설치", note: "선 뒤에 받은 노드는 새 패키지를 들고 있다가 06:00 뒤에 설치합니다. 흩어진 다운로드가 Datadog의 피해 범위를 줄인 이유입니다." },
+  { label: "타이머 둘", summary: "다운로드 · 설치", note: "apt-daily.timer는 06:00과 18:00에 최대 12시간 지연으로 내려받는다(18:00 회차만 그림). 설치는 apt-daily-upgrade.timer의 몫이다." },
+  { label: "18:50 새 systemd", summary: "저장소에 올라옴", note: "새 systemd는 Google Cloud 저장소에 18:50 UTC에 올라왔다. 이 선 앞뒤로 받은 내용이 갈린다." },
+  { label: "선 앞에서 받은 노드", summary: "설치할 것 없음", note: "18:00 다운로드를 그 전에 끝낸 노드는 새 패키지를 받지 못했으니, 다음 날 06:00 업그레이드 때 설치할 것이 없었다." },
+  { label: "선 뒤에서 받은 노드", summary: "다음 날 새 systemd 설치", note: "선 뒤에 받은 노드는 새 패키지를 들고 있다가 06:00 뒤에 설치한다. 흩어진 다운로드가 Datadog의 피해 범위를 줄인 까닭이다." },
 ] as const;
 
 function Marker({ x, y, color, filled }: { x: number; y: number; color: string; filled: boolean }) {
@@ -28,9 +28,9 @@ export default function DownloadCutoffViz() {
   return (
     <SceneShell
       eyebrow="다운로드와 설치의 순서"
-      title="새 패키지가 올라오기 전에 내려받은 노드는 다음 날 설치할 것이 없었습니다"
-      description="가로축은 18:00 UTC부터 다음 날 07:00까지입니다. 파란 띠는 다운로드가 돌 수 있는 시간, 주황 띠는 업그레이드 창입니다."
-      note="노드 A·B의 18:20, 22:00, 06:20, 06:40은 설명용 가정입니다. 18:50은 Google Cloud 저장소 기준입니다."
+      title="새 패키지가 올라오기 전에 내려받은 노드는 다음 날 설치할 것이 없었다"
+      description="가로축은 18:00 UTC부터 다음 날 07:00까지다. 파란 띠는 다운로드가 돌 수 있는 시간, 주황 띠는 업그레이드 창이다."
+      note="노드 A·B의 18:20, 22:00, 06:20, 06:40은 설명용 가정이다. 18:50은 Google Cloud 저장소 기준이다."
       ariaLabel="18시 50분 패키지 공개 전후로 내려받은 노드의 다음 날 설치 결과 비교"
       scenes={SCENES}
       render={(active) => {

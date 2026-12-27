@@ -29,32 +29,32 @@ const BAR_MAX = DAILY_MIN;
 
 const SCENES = [
   {
-    label: "허용치를 시간축에 놓습니다",
+    label: "허용치를 시간축에 놓기",
     summary: "11:45 ← 12:00 장애 → 13:00",
     copyInterval: null,
     restore: false,
-    note: "12시 장애에서 주문 데이터는 11:45 이후 최대 15분치까지 잃을 수 있고(RPO), 서비스는 13:00까지 돌아와야 합니다(RTO). 두 숫자는 이 글의 가정입니다.",
+    note: "12시 장애에서 주문 데이터는 11:45 이후 최대 15분치까지 잃을 수 있고(RPO), 서비스는 13:00까지 돌아와야 한다(RTO). 두 숫자는 이 글의 가정이다.",
   },
   {
     label: "백업이 하루 한 번뿐이면",
     summary: "사본 간격 1,440분 = 15분의 96배",
     copyInterval: DAILY_MIN,
     restore: false,
-    note: "사본 사이 간격이 24시간이면 장애 직전 사본이 언제였는지에 따라 15분보다 많은 주문을 잃을 수 있습니다. 하루 한 번 백업으로는 15분 손실 목표를 만족할 수 없습니다.",
+    note: "사본 사이 간격이 24시간이면 장애 직전 사본이 언제였는지에 따라 15분보다 많은 주문을 잃을 수 있다. 하루 한 번 백업으로는 15분 손실 목표를 만족할 수 없는 셈이다.",
   },
   {
     label: "복원에 두 시간이 걸리면",
     summary: "12:00 + 2시간 = 14:00, 마감 13:00",
     copyInterval: null,
     restore: true,
-    note: "장애 즉시 복원을 시작해도 두 시간이 걸리면 14:00에야 끝납니다. 13:00 마감을 60분 넘기므로 중단 목표를 지키지 못합니다.",
+    note: "장애 즉시 복원을 시작해도 두 시간이 걸리면 14:00에야 끝난다. 13:00 마감을 60분 넘기므로 중단 목표를 지키지 못한다.",
   },
   {
     label: "15분마다 사본을 만들어도",
     summary: "간격은 맞지만 시험할 것이 남음",
     copyInterval: RPO_MIN,
     restore: false,
-    note: "15분 간격은 손실 목표와 맞지만 그것만으로 충분하지 않습니다. 사본이 같은 계정 침해와 삭제 정책에 묶였는지, 복원이 몇 분 걸리는지, 애플리케이션 연결을 어디로 바꿀지까지 시험해야 13:00 안에 들어오는지 알 수 있습니다.",
+    note: "15분 간격은 손실 목표와 맞지만 그것만으로는 모자란다. 사본이 같은 계정 침해와 삭제 정책에 묶였는지, 복원이 몇 분 걸리는지, 애플리케이션 연결을 어디로 바꿀지까지 시험해야 13:00 안에 들어오는지 알 수 있다.",
   },
 ] as const satisfies readonly { label: string; summary: string; copyInterval: number | null; restore: boolean; note: string }[];
 
@@ -76,7 +76,7 @@ export default function RecoveryTargetTimelineViz() {
     <SceneShell
       eyebrow="복구 목표 두 개"
       title="15분 손실과 60분 중단을 같은 시간축에 놓으면"
-      description="위는 11:30부터 14:15까지의 시간축이고, 아래 막대는 허용 손실과 사본 간격을 같은 축척(분)으로 비교합니다. RPO 15분·RTO 60분은 이 글의 가정입니다."
+      description="위는 11:30부터 14:15까지의 시간축이고, 아래 막대는 허용 손실과 사본 간격을 같은 축척(분)으로 비교한다. RPO 15분·RTO 60분은 이 글의 가정이다."
       ariaLabel="RPO 15분과 RTO 60분을 시간축에 놓고 백업 간격과 복원 시간을 비교"
       scenes={SCENES}
       render={(active) => {

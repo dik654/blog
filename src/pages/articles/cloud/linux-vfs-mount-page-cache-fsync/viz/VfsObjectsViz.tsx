@@ -19,11 +19,11 @@ const SCENES: readonly {
   file: boolean;
   note: string;
 }[] = [
-  { label: "경로가 네 조각으로", summary: "조각마다 dentry 하나", pieces: ["idle", "idle", "idle", "idle"], disk: "아직 안 봄", diskUsed: false, inode: false, link: false, file: false, note: "dentry(directory entry)는 이름 하나와 그 이름이 가리키는 inode의 쌍입니다. RAM에만 있고 디스크에 저장되지 않으며, 다음 조회를 빠르게 하려고 존재합니다. 이 dentry들의 모음이 dcache입니다." },
-  { label: "넷 다 cache에 있을 때", summary: "lookup_fast · 디스크 읽기 0번", pieces: ["hit", "hit", "hit", "hit"], disk: "읽기 0번", diskUsed: false, inode: true, link: false, file: false, note: "조각마다 lookup_fast가 먼저 dcache를 봅니다. 네 조각이 모두 있으면 디스크를 한 번도 읽지 않은 채 inode까지 이어집니다." },
-  { label: "없는 조각이 있을 때", summary: "lookup_slow · 그 조각만 디스크로", pieces: ["hit", "hit", "hit", "miss"], disk: "디렉터리 읽기", diskUsed: true, inode: true, link: false, file: false, note: "(가정) 마지막 조각만 cache에 없는 경우입니다. lookup_slow가 그 파일시스템의 lookup()을 불러 디스크에서 디렉터리를 읽은 뒤 새 dentry를 cache에 넣습니다. 파일이 수백만 개인 디렉터리의 ls가 느린 것은 이 경로가 이름마다 불리기 때문입니다." },
-  { label: "inode는 파일 자체", summary: "이름이 여럿이어도 파일은 하나", pieces: ["hit", "hit", "hit", "hit"], disk: "inode 원본", diskUsed: true, inode: true, link: true, file: false, note: "inode는 크기·권한·시각·데이터 블록 위치를 들고 있으며, 디스크의 것을 메모리로 복사해 쓰다가 바뀌면 되씁니다. 하드 링크처럼 여러 dentry가 한 inode를 가리킬 수 있고, 이름이 다 지워져도 누군가 열어 둔 동안에는 inode가 남습니다." },
-  { label: "file과 fd", summary: "write(fd) → file → 함수 표", pieces: ["hit", "hit", "hit", "hit"], disk: "아직 안 씀", diskUsed: false, inode: true, link: false, file: true, note: "open()은 마지막으로 file 구조를 만들어 dentry를 가리키게 하고, inode에서 가져온 file_operations(그 파일시스템의 read·write·fsync 함수 표)를 채운 뒤 fd 표에 넣습니다. 그 뒤 write(fd, …)는 fd로 file을 찾아 그 표의 write를 부르므로, 어느 파일시스템 코드가 실행될지는 이미 정해져 있습니다." },
+  { label: "경로가 네 조각으로", summary: "조각마다 dentry 하나", pieces: ["idle", "idle", "idle", "idle"], disk: "아직 안 봄", diskUsed: false, inode: false, link: false, file: false, note: "dentry(directory entry)는 이름 하나와 그 이름이 가리키는 inode의 쌍이다. RAM에만 있고 디스크에는 저장되지 않으며, 다음 조회를 빠르게 하려고 존재한다. 이 dentry들의 모음이 dcache다." },
+  { label: "넷 다 cache에 있을 때", summary: "lookup_fast · 디스크 읽기 0번", pieces: ["hit", "hit", "hit", "hit"], disk: "읽기 0번", diskUsed: false, inode: true, link: false, file: false, note: "조각마다 lookup_fast가 먼저 dcache를 본다. 네 조각이 모두 있으면 디스크를 한 번도 읽지 않고 inode까지 이어진다." },
+  { label: "없는 조각이 있을 때", summary: "lookup_slow · 그 조각만 디스크로", pieces: ["hit", "hit", "hit", "miss"], disk: "디렉터리 읽기", diskUsed: true, inode: true, link: false, file: false, note: "(가정) 마지막 조각만 cache에 없는 경우다. lookup_slow가 그 파일시스템의 lookup()을 불러 디스크에서 디렉터리를 읽고 새 dentry를 cache에 넣는다. 파일이 수백만 개인 디렉터리의 ls가 느린 것은 이 경로가 이름마다 불리기 때문이다." },
+  { label: "inode는 파일 자체", summary: "이름이 여럿이어도 파일은 하나", pieces: ["hit", "hit", "hit", "hit"], disk: "inode 원본", diskUsed: true, inode: true, link: true, file: false, note: "inode는 크기·권한·시각·데이터 블록 위치를 들고 있고, 디스크의 것을 메모리로 복사해 쓰다가 바뀌면 되쓴다. 하드 링크처럼 여러 dentry가 한 inode를 가리킬 수 있으며, 이름이 다 지워져도 누군가 열어 둔 동안에는 inode가 남는다." },
+  { label: "file과 fd", summary: "write(fd) → file → 함수 표", pieces: ["hit", "hit", "hit", "hit"], disk: "아직 안 씀", diskUsed: false, inode: true, link: false, file: true, note: "open()은 끝으로 file 구조를 만들어 dentry를 가리키게 하고, inode에서 가져온 file_operations(그 파일시스템의 read·write·fsync 함수 표)를 채워 fd 표에 넣는다. 이후의 write(fd, …)는 fd로 file을 찾아 그 표의 write를 부르니, 어느 파일시스템 코드가 실행될지는 이미 정해져 있다." },
 ];
 
 const PIECE_TEXT: Record<Piece, string> = { idle: "찾는 중", hit: "cache 있음", miss: "없음 → 추가", added: "추가됨" };
@@ -43,8 +43,8 @@ export default function VfsObjectsViz() {
   return (
     <SceneShell
       eyebrow="open() 한 번"
-      title="경로 하나가 dentry 넷, 파일 inode 하나, file 하나가 됩니다"
-      description="위에서 아래로 open()이 지나는 순서입니다. 네 칸이 경로 조각이고, 맨 아래 줄이 write(fd)가 함수를 찾는 길입니다."
+      title="경로 하나가 dentry 넷, 파일 inode 하나, file 하나가 된다"
+      description="위에서 아래가 open()이 지나는 순서다. 네 칸이 경로 조각이고 맨 아래 줄이 write(fd)가 함수를 찾는 길이다."
       ariaLabel="경로 조각별 dentry 조회와 inode, file, fd의 연결"
       scenes={SCENES}
       render={(active) => {

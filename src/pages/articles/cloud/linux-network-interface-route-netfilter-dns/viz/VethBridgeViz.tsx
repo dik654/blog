@@ -21,20 +21,20 @@ const BAR_H = 52;
 const IP_TOP = 206;
 
 const SCENES: readonly Scene[] = [
-  { label: "veth 쌍", summary: "Pod tx → 호스트 rx", paths: ["M68,54 L68,114"], tag: "veth", note: "veth는 한쪽에 보낸 프레임이 전선 없이 짝에서 수신되는 가상 장치입니다. veth_xmit가 짝의 수신 경로에 프레임을 넣으므로 통계는 Pod 쪽 tx(보냄), 호스트 쪽 rx(받음)에 쌓입니다." },
-  { label: "같은 노드의 다른 Pod", summary: "FDB 찾음 → 그 포트로만", paths: ["M68,54 L68,142 L180,142 L180,56"], note: "cni0 bridge는 MAC 주소로 프레임을 전달하는 소프트웨어 스위치입니다. 목적지 MAC을 FDB(MAC → 포트 표)에서 찾으면 그 포트로만 보내고 IP 계층을 거치지 않습니다." },
-  { label: "표에 없는 MAC", summary: "FDB 없음 → 모든 포트로", paths: ["M68,54 L68,142 L292,142 L292,56", "M180,142 L180,56"], note: "목적지 MAC이 FDB에 없으면 모든 포트에 뿌립니다. 그림에서는 프레임이 들어온 A 쪽을 빼고 B와 C로 나갑니다." },
-  { label: "bridge 자신의 MAC", summary: "호스트 IP 계층으로 올림", paths: ["M68,54 L68,142 L180,142 L180,204"], note: "다른 노드로 가는 패킷은 Pod의 기본 게이트웨이가 cni0 주소라 이 길을 탑니다. 호스트 IP 계층으로 올라간 뒤부터가 6절의 라우팅입니다." },
-  { label: "hairpin 꺼짐", summary: "들어온 포트로 못 돌아감", paths: ["M60,54 L60,150 L172,150 L172,204", "M188,204 L188,158 L76,158 L76,120"], blocked: true, note: "자기 Service IP로 보낸 패킷이 DNAT(목적지 주소 바꾸기) 뒤 A 자신에게 돌아와야 할 때, bridge는 들어온 포트로 되돌려 보내지 않아 버립니다. 1절의 '자기 Service 응답 없음'입니다." },
-  { label: "hairpin 켜짐", summary: "A로 돌아감", paths: ["M60,54 L60,150 L172,150 L172,204", "M188,204 L188,158 L76,158 L76,56"], note: "CNI bridge 플러그인이 veth를 붙일 때 hairpin 모드도 설정합니다. 켜져 있으면 들어온 포트로 되돌려 보낼 수 있어 A가 자기 Service의 응답을 받습니다." },
+  { label: "veth 쌍", summary: "Pod tx → 호스트 rx", paths: ["M68,54 L68,114"], tag: "veth", note: "veth는 한쪽에 보낸 프레임이 전선 없이 짝에서 수신되는 가상 장치다. veth_xmit가 짝의 수신 경로에 프레임을 넣으므로 통계는 Pod 쪽 tx(보냄)와 호스트 쪽 rx(받음)에 쌓인다." },
+  { label: "같은 노드의 다른 Pod", summary: "FDB 찾음 → 그 포트로만", paths: ["M68,54 L68,142 L180,142 L180,56"], note: "cni0 bridge는 MAC 주소로 프레임을 전달하는 소프트웨어 스위치다. 목적지 MAC을 FDB(MAC → 포트 표)에서 찾으면 IP 계층을 거치지 않고 그 포트로만 보낸다." },
+  { label: "표에 없는 MAC", summary: "FDB 없음 → 모든 포트로", paths: ["M68,54 L68,142 L292,142 L292,56", "M180,142 L180,56"], note: "목적지 MAC이 FDB에 없으면 모든 포트에 뿌린다. 그림에서는 프레임이 들어온 A 쪽을 빼고 B와 C로 나간다." },
+  { label: "bridge 자신의 MAC", summary: "호스트 IP 계층으로 올림", paths: ["M68,54 L68,142 L180,142 L180,204"], note: "다른 노드로 가는 패킷은 Pod의 기본 게이트웨이가 cni0 주소라 이 길을 탄다. 호스트 IP 계층으로 올라간 뒤부터가 6절의 라우팅이다." },
+  { label: "hairpin 꺼짐", summary: "들어온 포트로 못 돌아감", paths: ["M60,54 L60,150 L172,150 L172,204", "M188,204 L188,158 L76,158 L76,120"], blocked: true, note: "자기 Service IP로 보낸 패킷이 DNAT(목적지 주소 바꾸기) 뒤 A 자신에게 돌아와야 할 때, bridge는 들어온 포트로 되돌려 보내지 않으므로 버려진다. 1절의 '자기 Service 응답 없음'이 이것이다." },
+  { label: "hairpin 켜짐", summary: "A로 돌아감", paths: ["M60,54 L60,150 L172,150 L172,204", "M188,204 L188,158 L76,158 L76,56"], note: "CNI bridge 플러그인이 veth를 붙일 때 hairpin 모드도 설정한다. 켜져 있으면 들어온 포트로 되돌려 보낼 수 있어 A가 자기 Service의 응답을 받는다." },
 ];
 
 export default function VethBridgeViz() {
   return (
     <SceneShell
       eyebrow="veth · bridge"
-      title="veth는 짝에게 건네고, bridge는 표를 보고 갈 곳을 고릅니다"
-      description="Pod 하나에 veth 쌍 하나가 꽂힙니다. Pod를 셋으로 그린 것은 가정이며, 파란 선이 이번 장면의 프레임 경로입니다."
+      title="veth는 짝에게 건네고, bridge는 표를 보고 갈 곳을 고른다"
+      description="Pod 하나에 veth 쌍 하나가 꽂힌다. Pod를 셋으로 그린 것은 가정이며, 파란 선이 이번 장면의 프레임 경로다."
       ariaLabel="Pod와 cni0 bridge 사이의 프레임 전달 경로"
       scenes={SCENES}
       render={(active) => {

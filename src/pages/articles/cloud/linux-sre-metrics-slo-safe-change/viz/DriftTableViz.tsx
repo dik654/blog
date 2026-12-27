@@ -36,11 +36,11 @@ const ROWS_BY_SCENE: readonly (readonly Row[])[] = [
 ];
 
 const SCENES = [
-  { label: "맞춰 보기", summary: "drift 0건", table: 0, note: "drift_check는 적힌 두 줄만 노드와 비교합니다. 셋째 줄처럼 적지 않은 값은 비교할 대상이 없습니다." },
-  { label: "출처 1: 사람의 SSH", summary: "drift 1건", table: 1, note: "노드 A의 설정을 손으로 고쳤습니다. 다음 배포 때 덮이거나 영원히 남습니다." },
-  { label: "출처 2: 노드 안의 자동화", summary: "drift 2건", table: 2, note: "unattended-upgrades 같은 자동화가 파이프라인 모르게 노드 B의 패키지를 바꿨습니다." },
-  { label: "출처 3: 재부팅", summary: "건수는 그대로 2건", table: 3, note: "재부팅이 메모리에만 있던 값을 지웠습니다. 적지 않은 값이라 건수에 잡히지 않고 재부팅 뒤에야 드러납니다." },
-  { label: "감지한 뒤의 두 갈래", summary: "수렴 또는 기록", table: 3, note: "어느 쪽이든 건수를 지표로 두면 둘째 경로가 열려 있는지 사고 전에 알 수 있습니다." },
+  { label: "맞춰 보기", summary: "drift 0건", table: 0, note: "drift_check는 적힌 두 줄만 노드와 견준다. 셋째 줄처럼 적지 않은 값에는 비교할 대상이 없다." },
+  { label: "출처 1: 사람의 SSH", summary: "drift 1건", table: 1, note: "노드 A의 설정을 손으로 고쳤다. 이 값은 다음 배포 때 덮이거나 영원히 남는다." },
+  { label: "출처 2: 노드 안의 자동화", summary: "drift 2건", table: 2, note: "unattended-upgrades 같은 자동화가 파이프라인 모르게 노드 B의 패키지를 바꿨다." },
+  { label: "출처 3: 재부팅", summary: "건수는 그대로 2건", table: 3, note: "재부팅이 메모리에만 있던 값을 지웠다. 적지 않은 값이라 건수에 잡히지 않고 재부팅 뒤에야 드러난다." },
+  { label: "감지한 뒤의 두 갈래", summary: "수렴 또는 기록", table: 3, note: "어느 쪽이든 건수를 지표로 두면 둘째 경로가 열려 있는지 사고 전에 알 수 있다." },
 ] as const;
 
 const COUNTS = [0, 1, 2, 2, 2] as const;
@@ -57,9 +57,9 @@ export default function DriftTableViz() {
   return (
     <SceneShell
       eyebrow="원하는 상태와 실제 상태"
-      title="적어 둔 값과 다르면 건수로 잡히고, 적지 않은 값은 비교되지 않습니다"
-      description="원하는 상태는 코드로 적어 둔 값, 노드 열은 실제 상태입니다. 빨간 칸이 달라진 곳입니다."
-      note="(가정) 노드 셋과 v1·c1·s1 같은 값 이름은 설명용입니다. sysctl은 커널 설정값입니다."
+      title="적어 둔 값과 다르면 건수로 잡히고, 적지 않은 값은 비교되지 않는다"
+      description="원하는 상태는 코드로 적어 둔 값, 노드 열은 실제 상태다. 빨간 칸이 달라진 곳이다."
+      note="(가정) 노드 셋과 v1·c1·s1 같은 값 이름은 설명용이다. sysctl은 커널 설정값이다."
       ariaLabel="원하는 상태와 세 노드의 실제 상태 비교, drift 출처 세 가지와 감지 후 처리"
       scenes={SCENES}
       render={(active) => {

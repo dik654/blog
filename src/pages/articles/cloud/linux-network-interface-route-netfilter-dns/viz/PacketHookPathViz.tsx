@@ -49,25 +49,25 @@ const SCENES: readonly Scene[] = [
     label: "다섯 훅과 두 결정",
     path: [],
     stat: "enum nf_inet_hooks 0~4",
-    note: "netfilter 훅은 PRE_ROUTING(0)·LOCAL_IN(1)·FORWARD(2)·LOCAL_OUT(3)·POST_ROUTING(4) 다섯 자리뿐입니다. iptables의 nat·filter 같은 표와 nftables의 체인은 전부 이 다섯 자리 가운데 하나에 걸립니다. 라우팅 결정은 훅이 아니라 그 사이의 함수 호출입니다.",
+    note: "netfilter 훅은 PRE_ROUTING(0)·LOCAL_IN(1)·FORWARD(2)·LOCAL_OUT(3)·POST_ROUTING(4) 다섯 자리뿐이다. iptables의 nat·filter 같은 표와 nftables의 체인은 모두 이 다섯 자리 가운데 하나에 걸린다. 라우팅 결정은 훅이 아니라 그 사이의 함수 호출이다.",
   },
   {
     label: "이 호스트로 온 패킷",
     path: ["rx", "pre", "route1", "localin", "sock"],
     stat: "ip_rcv → ip_local_deliver",
-    note: "ip_rcv가 PRE_ROUTING 훅을 지나 ip_rcv_finish에서 ip_route_input_noref로 목적지를 조회합니다. 결과가 '내 주소'면 dst_input이 ip_local_deliver를 불러 LOCAL_IN 훅을 지난 뒤 소켓에 넣습니다. DNAT는 PRE_ROUTING에서 목적지를 바꿔야 라우팅 결정이 바뀐 주소로 이뤄집니다.",
+    note: "ip_rcv가 PRE_ROUTING 훅을 지나 ip_rcv_finish에서 ip_route_input_noref로 목적지를 조회한다. 결과가 '내 주소'면 dst_input이 ip_local_deliver를 부르고, LOCAL_IN 훅을 지난 패킷이 소켓에 담긴다. DNAT가 PRE_ROUTING에서 목적지를 바꿔야 라우팅 결정도 바뀐 주소로 내려진다.",
   },
   {
     label: "Pod에서 나가 노드를 지나는 패킷",
     path: ["rx", "pre", "route1", "fwd", "post", "tx"],
     stat: "ip_forward → ip_output",
-    note: "veth로 들어온 Pod 패킷은 PRE_ROUTING 뒤 라우팅 결정에서 '다른 곳으로'가 되어 FORWARD 훅을 지나고, 나가기 직전 POST_ROUTING에서 SNAT(MASQUERADE)를 받아 eth0으로 나갑니다. kube-proxy의 Service DNAT는 이 경로의 PRE_ROUTING에 걸립니다.",
+    note: "veth로 들어온 Pod 패킷은 PRE_ROUTING 뒤 라우팅 결정에서 '다른 곳으로'라는 답이 나오면 FORWARD 훅을 지나고, 나가기 직전 POST_ROUTING에서 SNAT(MASQUERADE)를 받아 eth0으로 나간다. kube-proxy의 Service DNAT는 이 경로의 PRE_ROUTING에 걸린다.",
   },
   {
     label: "이 호스트가 만든 패킷",
     path: ["proc", "out", "route2", "post", "tx"],
     stat: "__ip_local_out → ip_output",
-    note: "프로세스가 send()하면 ip_route_output으로 경로를 먼저 정한 뒤 __ip_local_out이 LOCAL_OUT 훅을, ip_output이 POST_ROUTING 훅을 지납니다. 노드 자신이 ClusterIP에 접속할 때의 DNAT가 LOCAL_OUT에 걸리는 이유가 이것입니다. 라우팅은 DNAT 뒤에 다시 확인됩니다.",
+    note: "프로세스가 send()하면 ip_route_output으로 경로를 먼저 정한 뒤 __ip_local_out이 LOCAL_OUT 훅을, ip_output이 POST_ROUTING 훅을 지난다. 노드 자신이 ClusterIP에 접속할 때의 DNAT가 LOCAL_OUT에 걸리는 까닭이 여기 있으며, 라우팅은 DNAT 뒤에 다시 확인된다.",
   },
 ];
 
@@ -87,9 +87,9 @@ export default function PacketHookPathViz() {
   return (
     <VizFrame
       eyebrow="netfilter hooks"
-      title="패킷은 다섯 훅 가운데 두세 개만 지나고, 어느 것인지는 라우팅 결정이 고릅니다"
-      description="파란 상자가 netfilter 훅, 주황 상자가 라우팅 결정, 회색이 장치와 소켓입니다. 켜진 경로가 이번 장면의 패킷이 지나는 길입니다."
-      note="Linux v6.12 include/uapi/linux/netfilter.h의 enum과 net/ipv4/ip_input.c·ip_output.c의 NF_HOOK 호출 위치를 그대로 옮겼습니다. INGRESS 훅과 bridge 계층은 생략했습니다."
+      title="패킷은 다섯 훅 중 두세 개만 지나고, 어느 것인지는 라우팅 결정이 고른다"
+      description="파란 상자가 netfilter 훅, 주황 상자가 라우팅 결정, 회색이 장치와 소켓이다. 켜진 경로가 이번 장면의 패킷이 지나는 길이다."
+      note="Linux v6.12 include/uapi/linux/netfilter.h의 enum과 net/ipv4/ip_input.c·ip_output.c의 NF_HOOK 호출 위치를 그대로 옮겼다. INGRESS 훅과 bridge 계층은 생략했다."
     >
       <div
         id={scenes.playbackId}

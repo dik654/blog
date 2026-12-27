@@ -7,11 +7,11 @@ import SceneShell from "./SceneShell";
 const STEPS = ["부모 디렉터리", "빈 파일", "데이터 100 MiB", "확장 속성", "한 줄 적기"] as const;
 
 const SCENES = [
-  { label: "쓰기 모드로 열면", summary: "upper에 아직 아무것도 없음", done: 0, now: -1, copied: 0, dir: false, file: false, line: false, note: "파일은 읽기 전용 lower에 있고 upper는 비어 있습니다. overlayfs는 한 줄을 적기 전에 먼저 그 파일을 upper로 복사합니다." },
-  { label: "자리 만들기", summary: "부모 디렉터리 → 빈 파일", done: 2, now: 1, copied: 0, dir: true, file: true, line: false, note: "upper에 부모 디렉터리를 만들고 같은 메타데이터로 빈 파일을 만듭니다. 아직 데이터는 없습니다." },
-  { label: "데이터 복사", summary: "시간은 여기서 듭니다", done: 3, now: 2, copied: 100, dir: true, file: true, line: false, note: "100 MiB를 통째로 복사합니다. 덧붙일 내용은 한 줄뿐이지만 복사량은 파일 전체입니다. 1절에서 걸린 1초는 그 한 줄이 아니라 이 복사였습니다." },
-  { label: "그제야 한 줄", summary: "확장 속성 → 한 줄", done: 5, now: 4, copied: 100, dir: true, file: true, line: true, note: "확장 속성까지 복사가 끝나야 한 줄이 적힙니다. lower의 원본은 그대로 남아 있고, 이제부터 /merged에는 upper의 것이 보입니다." },
-  { label: "그다음 쓰기", summary: "copy_up 없음 · 빠름", done: 5, now: -1, copied: 100, dir: true, file: true, line: true, note: "그다음부터는 upper의 일반 파일이라 빠릅니다. 파일마다 첫 쓰기에서 한 번씩 치르는 비용이므로, 로그·DB 파일·캐시가 이미지 layer 위에 있으면 첫 쓰기마다 copy_up이 나고 upper가 커집니다." },
+  { label: "쓰기 모드로 열면", summary: "upper에 아직 아무것도 없음", done: 0, now: -1, copied: 0, dir: false, file: false, line: false, note: "파일은 읽기 전용 lower에 있고 upper는 비어 있다. overlayfs는 한 줄을 적기 전에 그 파일부터 upper로 복사한다." },
+  { label: "자리 만들기", summary: "부모 디렉터리 → 빈 파일", done: 2, now: 1, copied: 0, dir: true, file: true, line: false, note: "upper에 부모 디렉터리를 만들고 같은 메타데이터로 빈 파일을 만든다. 데이터는 아직 없다." },
+  { label: "데이터 복사", summary: "시간은 여기서 든다", done: 3, now: 2, copied: 100, dir: true, file: true, line: false, note: "100 MiB를 통째로 복사한다. 덧붙일 것은 한 줄뿐인데 복사량은 파일 전체다. 1절에서 걸린 1초는 그 한 줄이 아니라 이 복사였다." },
+  { label: "그제야 한 줄", summary: "확장 속성 → 한 줄", done: 5, now: 4, copied: 100, dir: true, file: true, line: true, note: "확장 속성 복사까지 끝나야 한 줄이 적힌다. lower의 원본은 그대로 남고, 이제부터 /merged에는 upper의 것이 보인다." },
+  { label: "그다음 쓰기", summary: "copy_up 없음 · 빠름", done: 5, now: -1, copied: 100, dir: true, file: true, line: true, note: "그다음부터는 upper의 일반 파일이라 빠르다. 파일마다 첫 쓰기에서 한 번씩 치르는 비용이므로, 로그·DB 파일·캐시가 이미지 layer 위에 있으면 첫 쓰기마다 copy_up이 나고 upper가 커진다." },
 ] as const;
 
 function FileBar({ percent, color, label }: { percent: number; color: string; label: string }) {
@@ -29,8 +29,8 @@ export default function CopyUpViz() {
   return (
     <SceneShell
       eyebrow="copy_up"
-      title="한 줄을 쓰려다 100 MiB를 먼저 복사합니다"
-      description="위 띠의 1~4가 copy_up의 순서이고 5가 원래 하려던 쓰기입니다. 아래 두 칸이 lower와 upper에 있는 같은 파일입니다. 파일 크기 100 MiB는 1절의 가정입니다."
+      title="한 줄을 쓰려다 100 MiB를 먼저 복사한다"
+      description="위 띠의 1~4가 copy_up의 순서이고 5가 원래 하려던 쓰기다. 아래 두 칸은 lower와 upper에 있는 같은 파일이며, 파일 크기 100 MiB는 1절의 가정이다."
       ariaLabel="copy_up 순서와 upper로 복사되는 100 MiB"
       scenes={SCENES}
       render={(active) => {

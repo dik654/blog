@@ -18,24 +18,24 @@ const gaugeY = (value: number) => GAUGE_BASE - (value / 12) * (GAUGE_BASE - GAUG
 const COUNTER_POINTS = [[0, 0], [0.5, 0.5], [3.5, 0.5], [4.5, 1.5], [7.5, 1.5], [8.5, 2.5], [10, 2.5]] as const;
 const COUNTER_PATH = COUNTER_POINTS.map(([t, s], i) => `${i === 0 ? "M" : "L"}${X(t)},${counterY(s)}`).join(" ");
 
-/** 폭주 밖의 1·2 오감은 0.5초 단위로 그린 가정입니다. */
+/** 폭주 밖의 1·2 오감은 0.5초 단위로 그린 가정이다. */
 const gaugeAt = (t: number) => (inBurst(t) ? 12 : 1 + (Math.floor(t * 2) % 2));
 const HALF_STEPS = Array.from({ length: 20 }, (_, i) => i / 2);
 const GAUGE_PATH = HALF_STEPS.map((t, i) => `${i === 0 ? "M" : "L"}${X(t)},${gaugeY(gaugeAt(t))} L${X(t + 0.5)},${gaugeY(gaugeAt(t))}`).join(" ");
 const READS = [2, 4] as const;
 
 const SCENES = [
-  { label: "counter · 한 번 읽으면", summary: "부팅 뒤 누적값 X", note: "PSI total은 부팅 뒤 계속 늘어나는 counter입니다. 폭주 구간에서만 오르고 한가할 때는 평평합니다. /proc/stat의 cpu 줄도 counter이지만 이 곡선은 PSI total만 그렸습니다. 한 번 읽은 X에는 언제 쌓였는지가 없어 그 값만으로는 지금 상황을 알 수 없습니다." },
-  { label: "counter · 두 번 읽어 빼면", summary: "2,500,000 ÷ 10,000,000 = 25%", note: "10초 뒤의 값은 X + 2,500,000 µs이고, 이 차이를 간격 10,000,000 µs로 나누면 25%입니다. 그사이 오른 만큼은 누적값에 이미 들어 있습니다. 그림은 첫 읽기가 폭주 중간에 걸려 이 10초 안에 폭주가 정확히 2.5초 든다고 가정했습니다." },
-  { label: "gauge · 읽은 순간 그대로", summary: "2초에 1 · 4초에 12", note: "procs_running은 그 순간의 값이라 뺄셈 없이 그대로 읽고, 읽을 때마다 그 순간만 말해 줍니다. PSI의 avg 줄과 MemAvailable도 같은 gauge입니다." },
+  { label: "counter · 한 번 읽으면", summary: "부팅 뒤 누적값 X", note: "PSI total은 부팅 뒤 계속 늘어나는 counter다. 폭주 구간에서만 오르고 한가할 때는 평평하다. /proc/stat의 cpu 줄도 counter이지만 이 곡선은 PSI total만 그렸다. 한 번 읽은 X에는 언제 쌓였는지가 없어 그 값만으로는 지금 상황을 알 수 없다." },
+  { label: "counter · 두 번 읽어 빼면", summary: "2,500,000 ÷ 10,000,000 = 25%", note: "10초 뒤의 값은 X + 2,500,000 µs이고, 이 차이를 간격 10,000,000 µs로 나누면 25%다. 그사이 오른 만큼은 누적값에 이미 들어 있다. 그림은 첫 읽기가 폭주 중간에 걸려 이 10초 안에 폭주가 정확히 2.5초 든다고 가정했다." },
+  { label: "gauge · 읽은 순간 그대로", summary: "2초에 1 · 4초에 12", note: "procs_running은 그 순간의 값이라 뺄셈 없이 그대로 읽으며, 읽을 때마다 그 순간만 말해 준다. PSI의 avg 줄과 MemAvailable도 같은 gauge다." },
 ] as const;
 
 export default function CounterGaugeViz() {
   return (
     <SceneShell
       eyebrow="두 종류의 파일 값"
-      title="누적값은 두 번 읽어 빼고, 순간값은 읽은 그대로 씁니다"
-      description="4절 서버의 같은 10초입니다. 위는 쌓이는 값(counter), 아래는 그 순간의 값(gauge)입니다. 폭주 구간의 위치와 1·2 사이의 오감은 그림을 위한 가정입니다."
+      title="누적값은 두 번 읽어 빼고, 순간값은 읽은 그대로"
+      description="4절 서버의 같은 10초다. 위는 쌓이는 값(counter), 아래는 그 순간의 값(gauge)이다. 폭주 구간의 위치와 1·2 사이의 오감은 그림을 위한 가정이다."
       ariaLabel="PSI total 누적값을 두 번 읽어 빼는 계산과 procs_running 순간값을 읽는 방식 비교"
       scenes={SCENES}
       render={(active) => {

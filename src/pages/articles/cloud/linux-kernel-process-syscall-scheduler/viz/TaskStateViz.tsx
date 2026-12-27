@@ -34,31 +34,31 @@ const SCENES: readonly Scene[] = [
     label: "요청 처리 중",
     states: ["R", "S", "D", "R", "S"],
     onCpu: ["T1", "T4"],
-    note: "CPU 2개에 T1·T4가 올라가 있습니다. T2는 새 연결을 기다리는 S, T3는 디스크 응답을 기다리는 D입니다. load average에 들어가는 수는 R 2 + D 1 = 3입니다.",
+    note: "CPU 2개에 T1·T4가 올라가 있다. T2는 새 연결을 기다리는 S, T3는 디스크 응답을 기다리는 D다. load average에 들어가는 수는 R 2 + D 1 = 3.",
   },
   {
     label: "디스크 응답 도착",
     states: ["R", "S", "R", "R", "S"],
     onCpu: ["T1", "T4"],
-    note: "블록 장치 인터럽트가 T3를 깨워 R로 바꿉니다. CPU는 둘 다 차 있어 T3는 run queue에서 차례를 기다립니다. R이 셋이라 CPU 2개보다 많고 vmstat의 r 열은 3입니다.",
+    note: "블록 장치 인터럽트가 T3를 깨워 R로 바꾼다. CPU는 둘 다 차 있어 T3는 run queue에서 차례를 기다린다. R이 셋이라 CPU 2개보다 많고 vmstat의 r 열은 3이다.",
   },
   {
     label: "T1이 쓰기를 마치고 잠듦",
     states: ["S", "S", "R", "R", "S"],
     onCpu: ["T3", "T4"],
-    note: "T1이 응답을 다 보내고 다음 요청을 기다리며 S가 됩니다. 스케줄러가 run queue의 T3를 CPU에 올립니다. 이 교체 한 번이 /proc/stat의 ctxt를 1 올립니다.",
+    note: "T1이 응답을 다 보내고 다음 요청을 기다리며 S가 되고, 스케줄러는 run queue의 T3를 CPU에 올린다. 이 교체 한 번이 /proc/stat의 ctxt를 1 올린다.",
   },
   {
     label: "T4가 디스크를 기다림",
     states: ["S", "S", "R", "D", "S"],
     onCpu: ["T3"],
-    note: "T4의 read()가 page cache에 없는 블록을 요청해 D로 들어갑니다. SIGTERM을 보내도 디스크가 답할 때까지 깨어나지 않습니다. CPU 하나가 비었지만 R은 T3뿐입니다.",
+    note: "T4의 read()가 page cache에 없는 블록을 요청해 D로 들어간다. SIGTERM을 보내도 디스크가 답할 때까지 깨어나지 않는다. CPU 하나가 비었지만 R은 T3뿐이다.",
   },
   {
     label: "자식이 종료, 부모가 wait 안 함",
     states: ["S", "S", "R", "D", "Z"],
     onCpu: ["T3"],
-    note: "로그 수집 자식 C가 exit했지만 부모가 wait()로 거두지 않아 Z로 남습니다. 메모리는 이미 돌려줬고 PID와 종료 코드만 남아 있습니다. load에는 들어가지 않습니다.",
+    note: "로그 수집 자식 C가 exit했지만 부모가 wait()로 거두지 않아 Z로 남는다. 메모리는 이미 돌려줬고 PID와 종료 코드만 남아 있다. load에는 들어가지 않는다.",
   },
 ];
 
@@ -75,9 +75,9 @@ export default function TaskStateViz() {
   return (
     <VizFrame
       eyebrow="Task states · 5 tasks · 2 CPUs"
-      title="CPU에 올라가는 것은 R 가운데 뽑힌 것이고, load에 세는 것은 R과 D입니다"
-      description="왼쪽 다섯 줄이 task이고 글자가 /proc/PID/status의 State입니다. 오른쪽 위 두 칸이 CPU, 그 아래가 run queue입니다."
-      note="(가정) 스레드 네 개와 자식 프로세스 하나를 둔 웹 서버입니다. 상태 글자는 fs/proc/array.c의 task_state_array, 비트 값은 include/linux/sched.h를 따릅니다."
+      title="CPU에 올라가는 것은 R 가운데 뽑힌 것이고, load에 세는 것은 R과 D다"
+      description="왼쪽 다섯 줄이 task이고 글자가 /proc/PID/status의 State다. 오른쪽 위 두 칸이 CPU, 그 아래가 run queue."
+      note="(가정) 스레드 네 개와 자식 프로세스 하나를 둔 웹 서버다. 상태 글자는 fs/proc/array.c의 task_state_array, 비트 값은 include/linux/sched.h를 따른다."
     >
       <div
         id={scenes.playbackId}

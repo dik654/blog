@@ -5,9 +5,9 @@ import SceneShell from "./SceneShell";
  * shared 양방향, private 단절, slave 호스트→컨테이너 한 방향. 런타임 기본 private, HostToContainer가 slave.
  */
 const SCENES = [
-  { label: "shared", summary: "양방향", toContainer: true, toHost: true, note: "호스트에서 새로 마운트한 것이 컨테이너 안에도 나타나고, 컨테이너에서 새로 마운트한 것도 호스트에 나타납니다." },
-  { label: "private", summary: "단절 · 컨테이너 런타임의 기본", toContainer: false, toHost: false, note: "bind가 끝난 뒤에는 어느 쪽에서 새로 마운트해도 건너가지 않습니다. 컨테이너 런타임의 기본이 이것입니다." },
-  { label: "slave", summary: "호스트 → 컨테이너 한 방향", toContainer: true, toHost: false, note: "호스트의 새 mount는 컨테이너에 나타나지만 반대로는 가지 않습니다. Kubernetes volumeMount의 mountPropagation: HostToContainer가 이것입니다." },
+  { label: "shared", summary: "양방향", toContainer: true, toHost: true, note: "호스트에서 새로 마운트한 것이 컨테이너 안에도 나타나고, 컨테이너에서 새로 마운트한 것도 호스트에 나타난다." },
+  { label: "private", summary: "단절 · 컨테이너 런타임의 기본", toContainer: false, toHost: false, note: "bind가 끝난 뒤에는 어느 쪽에서 새로 마운트해도 건너가지 않는다. 컨테이너 런타임의 기본값이다." },
+  { label: "slave", summary: "호스트 → 컨테이너 한 방향", toContainer: true, toHost: false, note: "호스트의 새 mount는 컨테이너에 나타나지만 반대 방향으로는 가지 않는다. Kubernetes volumeMount의 mountPropagation: HostToContainer가 바로 이 유형이다." },
 ] as const;
 
 const OK = "#16a34a";
@@ -32,7 +32,7 @@ export default function MountPropagationViz() {
     <SceneShell
       eyebrow="전파 유형"
       title="나중에 만든 mount가 어느 쪽으로 건너가는가"
-      description="왼쪽이 호스트, 오른쪽이 컨테이너입니다. 실선은 건너감, 점선과 X는 건너가지 않음입니다."
+      description="왼쪽이 호스트, 오른쪽이 컨테이너다. 실선은 건너감, 점선과 X는 건너가지 않음을 뜻한다."
       ariaLabel="shared, private, slave 전파 방향"
       scenes={SCENES}
       render={(active) => {

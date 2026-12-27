@@ -5314,3 +5314,9 @@
 - 1장 4편(자격 로드맵, 책임·리전, ID·접근, 네트워크 요청 경로): 글 머리 큰 그림(장면=절), 절 머리 그림, 평서체.
 - 확인: 감사 21종, tsc, eslint, build, 큰 그림 실측·해시 이동(두 폭), cloud 글 4편·권 화면 4개·AI 표본 2편 렌더. AI 전편 렌더는 다시 돌리지 않았다.
 - 남김: 카탈로그 일부(`content/cloud/index.ts`, `articles.ts`, `category-reading-paths.ts`)는 DVA-C02, 글 데이터는 DVA-C03이다. AI-200 학습 안내 링크가 두 곳에서 다르다(`ab-200`/`ai-200`). 실서비스 실습은 하지 않았다.
+
+## 22차 (2026-12-27): cloud 2장·3장
+- 2장 3편(컴퓨트, 저장소·DB, 신뢰성·관측·IaC), 3장 6편(커널·프로세스, cgroup·namespace, VFS·fsync, 네트워크, 관측, SRE): 글 머리 큰 그림(장면=절), 절 머리 그림, 평서체.
+- 원문 대조로 고침: cgroup 글의 throttled_usec 값(CPU별 run queue 합이라 4배)·Ambient 조건·파일 capability 직접 실행 조건, SRE 글의 호출 시각·타이머 줄 수·조각 수. 증거 `.ops-logs/plain/*.left-check.md`. 파일 capability 조합은 원문 추적만 했고 런타임에서 실행해 보지는 않았다.
+- 판단 남김: SRE 글에서 "4시간 뒤 가득 찰 디스크"를 3·4절은 ticket, 11절은 호출 예외로 적는다. 원문으로 한쪽을 정할 수 없어 고치지 않았다.
+- 확인: 감사 21종, tsc, eslint, build, 큰 그림 실측·해시 이동(두 폭), 9편 렌더.

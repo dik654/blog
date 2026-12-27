@@ -9,11 +9,11 @@ type Code = "user" | "kernel";
 type Place = "cpu" | "sleep" | "queue";
 
 const SCENES: readonly { label: string; summary: string; note: string; code: Code; place: Place; other: Place }[] = [
-  { label: "1칸 · read()를 부릅니다", summary: "경계 앞", code: "user", place: "cpu", other: "queue", note: "프로그램이 파일을 읽고 싶어 read()를 부릅니다. 아직 자기 주소 공간 안에서 도는 사용자 코드입니다." },
-  { label: "2칸 · 문을 지납니다", summary: "경계 통과", code: "kernel", place: "cpu", other: "queue", note: "CPU의 특권 모드(하드웨어에 손댈 수 있는 실행 상태)를 바꾸는 명령 하나로 커널 코드에 들어갑니다. 첫 두 칸이 사용자 공간과 커널 공간의 경계입니다." },
-  { label: "3칸 · 잠재웁니다", summary: "상태 변화", code: "kernel", place: "sleep", other: "queue", note: "디스크를 기다려야 할 때 커널은 이 task를 잠재웁니다. CPU에서 내려왔으니 기다리는 동안 CPU를 쓰지 않습니다." },
-  { label: "4칸 · 다른 task를 올립니다", summary: "스케줄링", code: "kernel", place: "sleep", other: "cpu", note: "비어 있는 CPU에 차례를 기다리던 다른 task가 올라갑니다. 어느 task를 올릴지 고르는 규칙은 7절에서 다룹니다." },
-  { label: "5칸 · 깨워서 줄에 세웁니다", summary: "다시 대기", code: "kernel", place: "queue", other: "cpu", note: "디스크의 답이 오면 잠든 task를 깨워 다시 줄에 세웁니다. 차례가 와서 커널이 일을 마치면 들어온 길로 사용자 코드에 돌아옵니다." },
+  { label: "1칸 · read() 호출", summary: "경계 앞", code: "user", place: "cpu", other: "queue", note: "프로그램이 파일을 읽고 싶어 read()를 부른다. 아직 자기 주소 공간 안에서 도는 사용자 코드다." },
+  { label: "2칸 · 문 통과", summary: "경계 통과", code: "kernel", place: "cpu", other: "queue", note: "CPU의 특권 모드(하드웨어에 손댈 수 있는 실행 상태)를 바꾸는 명령 하나로 커널 코드에 들어간다. 첫 두 칸이 사용자 공간과 커널 공간의 경계." },
+  { label: "3칸 · 잠재우기", summary: "상태 변화", code: "kernel", place: "sleep", other: "queue", note: "디스크를 기다려야 할 때 커널은 이 task를 잠재운다. CPU에서 내려왔으니 기다리는 동안 CPU를 쓰지 않는다." },
+  { label: "4칸 · 다른 task 올리기", summary: "스케줄링", code: "kernel", place: "sleep", other: "cpu", note: "비어 있는 CPU에 차례를 기다리던 다른 task가 올라간다. 어느 task를 올릴지 고르는 규칙은 7절에서 다룬다." },
+  { label: "5칸 · 깨워서 줄 세우기", summary: "다시 대기", code: "kernel", place: "queue", other: "cpu", note: "디스크의 답이 오면 잠든 task를 깨워 다시 줄에 세운다. 차례가 와서 커널이 일을 마치면 들어온 길로 사용자 코드에 돌아온다." },
 ];
 
 function Token({ kind }: { kind: "self" | "other" }) {
@@ -38,8 +38,8 @@ export default function KernelFlowViz() {
   return (
     <SceneShell
       eyebrow="다섯 칸 지도"
-      title="read() 한 번은 문을 지나 잠들고, 깨어나 다시 줄에 섭니다"
-      description="위 줄은 read를 부른 task의 호출이 어느 쪽 코드에 와 있는지, 아래 줄은 그 task가 어디 있는지입니다. (가정) 그림을 줄이려고 CPU를 하나만 그렸습니다."
+      title="read() 한 번은 문을 지나 잠들고, 깨어나 다시 줄에 선다"
+      description="위 줄은 read를 부른 task의 호출이 어느 쪽 코드에 와 있는지, 아래 줄은 그 task가 어디 있는지를 보인다. (가정) 그림을 줄이려고 CPU를 하나만 그렸다."
       ariaLabel="read 호출이 사용자 코드, 커널 코드, 잠, 줄로 옮겨 가는 다섯 장면"
       scenes={SCENES}
       render={(active) => {

@@ -5,10 +5,10 @@ import SceneShell from "./SceneShell";
  * 뺄셈이 일어나는 자리가 경로마다 다르고, perf·bpftrace는 카운터 파일을 읽지 않는다.
  */
 const SCENES = [
-  { label: "1층 · 커널이 파일로 내놓습니다", summary: "읽을 때마다 그 순간의 값", on: ["file"], note: "누적 카운터는 CPU가 사용자 모드에서 보낸 tick(보통 1/100초), 작업이 CPU를 기다린 나노초처럼 계속 쌓이는 수입니다. /proc와 /sys의 파일은 디스크에 없는 가상 파일입니다." },
-  { label: "2층 · 명령이 두 번 읽어 뺍니다", summary: "(나중 값 − 처음 값) ÷ 간격", on: ["file", "cmd", "out"], note: "top·vmstat·mpstat·iostat는 파일을 읽고 간격만큼 기다렸다가 다시 읽어 뺀 뒤 간격으로 나눕니다. \"CPU 40%\"와 \"iostat %util\"이 이렇게 나온 비율이고, 뺄셈은 명령 안에서 끝납니다." },
-  { label: "3·4층 · 수집기는 빼지 않고 넘깁니다", summary: "뺄셈은 PromQL의 rate()", on: ["file", "exporter", "prom", "dash"], note: "node_exporter도 같은 파일을 읽지만 카운터를 그대로 지표 저장소 Prometheus에 넘깁니다. 뺄셈은 그 질의 언어 PromQL의 rate()가 합니다." },
-  { label: "결이 다른 둘 · perf와 bpftrace", summary: "카운터는 얼마나, 이 둘은 무엇이", on: ["inside", "perf", "bpf"], note: "perf는 일정 빈도로 \"지금 CPU에서 무엇이 실행 중인가\"를 표본화합니다. bpftrace는 시스템 콜 진입 같은 커널 안 지점에 작은 프로그램을 붙여 이벤트가 날 때마다 셉니다." },
+  { label: "1층 · 커널이 파일로 내놓는다", summary: "읽을 때마다 그 순간의 값", on: ["file"], note: "누적 카운터는 CPU가 사용자 모드에서 보낸 tick(보통 1/100초), 작업이 CPU를 기다린 나노초처럼 계속 쌓이는 수다. /proc와 /sys의 파일은 디스크에 없는 가상 파일이다." },
+  { label: "2층 · 명령이 두 번 읽어 뺀다", summary: "(나중 값 − 처음 값) ÷ 간격", on: ["file", "cmd", "out"], note: "top·vmstat·mpstat·iostat는 파일을 읽고 간격만큼 기다렸다가 다시 읽어 뺀 뒤 간격으로 나눈다. \"CPU 40%\"와 \"iostat %util\"이 이렇게 나온 비율이고, 뺄셈은 명령 안에서 끝난다." },
+  { label: "3·4층 · 수집기는 빼지 않고 넘긴다", summary: "뺄셈은 PromQL의 rate()", on: ["file", "exporter", "prom", "dash"], note: "node_exporter도 같은 파일을 읽지만 카운터를 그대로 지표 저장소 Prometheus에 넘긴다. 뺄셈은 그 질의 언어 PromQL의 rate()가 맡는다." },
+  { label: "결이 다른 둘 · perf와 bpftrace", summary: "카운터는 얼마나, 이 둘은 무엇이", on: ["inside", "perf", "bpf"], note: "perf는 일정 빈도로 \"지금 CPU에서 무엇이 실행 중인가\"를 표본화한다. bpftrace는 시스템 콜 진입 같은 커널 안 지점에 작은 프로그램을 붙여 이벤트가 날 때마다 센다." },
 ] as const;
 
 type NodeId = (typeof SCENES)[number]["on"][number];
@@ -37,8 +37,8 @@ export default function ObservabilityLayersViz() {
   return (
     <SceneShell
       eyebrow="관측의 네 층"
-      title="같은 카운터가 어느 길로 올라오는지, 뺄셈은 어디서 하는지"
-      description="아래에서 위로 읽습니다. 주황 글자가 뺄셈이 일어나는 자리이고, 오른쪽 두 도구는 파일을 거치지 않습니다."
+      title="같은 카운터가 올라오는 길과 뺄셈이 일어나는 곳"
+      description="아래에서 위로 읽는다. 주황 글자가 뺄셈이 일어나는 자리이고, 오른쪽 두 도구는 파일을 거치지 않는다."
       ariaLabel="커널 카운터에서 명령, 수집기, 대시보드로 올라가는 경로와 perf, bpftrace의 별도 경로"
       scenes={SCENES}
       render={(active) => {

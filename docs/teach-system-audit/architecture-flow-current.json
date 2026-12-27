@@ -10498,7 +10498,7 @@
     {
       "route": "cloud/cloud-compute-selection",
       "publicPath": "cs/cloud/cloud-compute-selection",
-      "title": "VM·컨테이너·PaaS·함수는 운영할 단위로 고릅니다",
+      "title": "VM·컨테이너·PaaS·함수는 운영할 단위로 고른다",
       "sourcePath": "src/pages/articles/cloud/cloud-compute-selection.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -10562,7 +10562,7 @@
     {
       "route": "cloud/cloud-reliability-observability-iac",
       "publicPath": "cs/cloud/cloud-reliability-observability-iac",
-      "title": "복구 목표에서 관측·IaC·백업·비용을 거꾸로 설계합니다",
+      "title": "복구 목표에서 관측·IaC·백업·비용까지 거꾸로 설계하기",
       "sourcePath": "src/pages/articles/cloud/cloud-reliability-observability-iac.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -10578,7 +10578,7 @@
     {
       "route": "cloud/cloud-storage-database-selection",
       "publicPath": "cs/cloud/cloud-storage-database-selection",
-      "title": "객체·블록·파일·데이터베이스는 접근 약속으로 고릅니다",
+      "title": "객체·블록·파일·데이터베이스는 접근 약속으로 고른다",
       "sourcePath": "src/pages/articles/cloud/cloud-storage-database-selection.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -10898,7 +10898,7 @@
     {
       "route": "cloud/linux-containers-cgroup-namespace",
       "publicPath": "cs/cloud/linux-containers-cgroup-namespace",
-      "title": "컨테이너는 cgroup과 namespace다: CPU quota·weight·memory.high·capability",
+      "title": "컨테이너는 cgroup과 namespace다",
       "sourcePath": "src/pages/articles/cloud/linux-containers-cgroup-namespace.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -11074,7 +11074,7 @@
     {
       "route": "cloud/linux-vfs-mount-page-cache-fsync",
       "publicPath": "cs/cloud/linux-vfs-mount-page-cache-fsync",
-      "title": "파일이 디스크에 닿기까지: VFS·mount·overlayfs·dirty page·fsync",
+      "title": "파일이 디스크에 닿기까지: VFS와 fsync",
       "sourcePath": "src/pages/articles/cloud/linux-vfs-mount-page-cache-fsync.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,

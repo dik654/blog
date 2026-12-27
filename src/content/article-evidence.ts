@@ -21469,13 +21469,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 가이드",
       label: "AWS · Choosing an AWS compute service",
       href: "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-compute-service.html",
-      note: "워크로드 요구에 따른 AWS 컴퓨팅 선택을 확인합니다.",
+      note: "워크로드 요구에 따른 AWS 컴퓨팅 선택을 확인한다.",
     },
     {
       kind: "공식 문서",
       label: "Microsoft Learn · Choose an Azure compute service",
       href: "https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/compute-decision-tree",
-      note: "Azure 컴퓨팅 의사결정 트리를 확인합니다.",
+      note: "Azure 컴퓨팅 의사결정 트리를 확인한다.",
     },
   ],
   "cloud/cloud-storage-database-selection": [
@@ -21483,13 +21483,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 가이드",
       label: "AWS database decision guide",
       href: "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/databases-on-aws-how-to-choose.html",
-      note: "접근 패턴과 운영 요구에 따른 AWS 데이터베이스 선택을 확인합니다.",
+      note: "접근 패턴과 운영 요구에 따른 AWS 데이터베이스 선택을 확인한다.",
     },
     {
       kind: "공식 문서",
       label: "Microsoft Learn · Data store models",
       href: "https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models",
-      note: "관계형·키값·문서·객체 저장 모델을 비교합니다.",
+      note: "관계형·키값·문서·객체 저장 모델을 비교한다.",
     },
   ],
   "cloud/cloud-reliability-observability-iac": [
@@ -21497,13 +21497,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 가이드",
       label: "AWS Well-Architected Framework pillars",
       href: "https://docs.aws.amazon.com/wellarchitected/2025-02-25/framework/the-pillars-of-the-framework.html",
-      note: "AWS의 여섯 설계 관점과 교환을 확인합니다.",
+      note: "AWS의 여섯 설계 관점과 교환을 확인한다.",
     },
     {
       kind: "공식 문서",
       label: "Azure Well-Architected Framework",
       href: "https://learn.microsoft.com/en-us/azure/well-architected/what-is-well-architected-framework",
-      note: "Azure의 다섯 설계 관점과 교환을 확인합니다.",
+      note: "Azure의 다섯 설계 관점과 교환을 확인한다.",
     },
   ],
   "cloud/aws-clf-c02-fast-study": [
