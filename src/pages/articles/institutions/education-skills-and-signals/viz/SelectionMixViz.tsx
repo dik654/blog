@@ -5,10 +5,10 @@ import SceneShell from "./SceneShell";
  * 점 하나가 한 사람입니다. 12명과 그 나뉨(학교 4+1, 그 밖 2+5)은 설명을 위한 가정입니다.
  */
 const SCENES = [
-  { label: "같은 사람의 전후", summary: "능력 변화를 볼 단서", note: "수업 전에는 못 풀던 작업을 수업 뒤에 풀면 실제 능력의 변화를 볼 단서가 됩니다. 비교 상대가 같은 사람이라 입학 전 능력 차이가 끼어들지 않습니다." },
-  { label: "입학 전의 사람들", summary: "(가정) 높음 6 · 낮음 6", note: "이제 여러 사람의 평균을 봅니다. 점이 채워진 사람은 수업을 듣기 전부터 능력이 높은 사람입니다. 12명이라는 숫자는 설명을 위해 정했습니다." },
-  { label: "더 많이 선발됐다면", summary: "수업 전에 이미 평균이 다름", note: "입학 전부터 능력이 높은 사람이 더 많이 선발됐다고 놓으면, 수업을 한 번도 듣기 전에 두 무리의 평균이 벌써 다릅니다. 선발이 이렇지 않다면 이 차이는 없습니다." },
-  { label: "졸업 뒤의 평균 임금", summary: "수업 효과만이 아닐 수 있음", note: "이렇게 선발됐다면 졸업자와 비졸업자의 평균 임금 차이에는 수업으로 달라진 몫에 입학 전부터 있던 차이도 섞입니다. 칸 크기는 양을 뜻하지 않으며 글은 그 비율을 정하지 않았습니다. 임금에 영향을 주는 다른 요인은 7절에서 봅니다." },
+  { label: "같은 사람의 전후", summary: "능력 변화를 볼 단서", note: "수업 전에 못 하던 일을 수업 뒤에 해내면 능력이 달라졌다는 단서가 된다. 같은 사람의 전후를 비교하므로 입학 전부터 사람마다 달랐던 능력 차이는 끼어들지 않는다." },
+  { label: "입학 전의 사람들", summary: "(가정) 높음 6 · 낮음 6", note: "이번에는 여러 사람의 평균을 본다. 채운 점은 수업 전부터 능력이 높은 사람이다. 12명은 설명을 위해 정한 숫자다." },
+  { label: "더 많이 선발됐다면", summary: "수업 전에 이미 평균이 다름", note: "입학 전부터 능력이 높은 사람을 더 많이 뽑았다고 하자. 수업을 한 번도 듣지 않았어도 두 집단의 평균은 이미 다르다. 이런 선발 차이가 없다면 여기서 생기는 격차도 없다." },
+  { label: "졸업 뒤의 평균 임금", summary: "수업 효과만이 아닐 수 있음", note: "이렇게 선발하면 졸업자와 비졸업자의 평균 임금 차이에 수업으로 달라진 몫과 입학 전부터 있던 차이가 섞인다. 두 몫의 비율을 정하지 않아 칸의 크기는 양을 뜻하지 않는다. 7절에서는 임금에 영향을 주는 다른 요인도 살핀다." },
 ] as const;
 
 const SCHOOL = [true, true, true, true, false] as const;
@@ -45,8 +45,8 @@ export default function SelectionMixViz() {
   return (
     <SceneShell
       eyebrow="학습과 선발"
-      title="졸업자 평균이 높아도 수업 효과만은 아닐 수 있습니다"
-      description="점 하나가 한 사람입니다. 사람 수와 나뉨은 설명을 위해 정한 값이며(가정), 어떤 학교나 학위의 실측이 아닙니다."
+      title="졸업자의 평균 임금이 높은 이유가 모두 수업에 있을까?"
+      description="한 점은 한 사람이다. 설명을 위해 사람 수와 집단 구성을 가정했다. 특정 학교나 학위에서 실제로 측정한 결과는 아니다."
       ariaLabel="같은 사람의 전후 비교와, 선발이 섞인 졸업자와 비졸업자 평균 비교"
       scenes={SCENES}
       render={(index) => (
@@ -65,7 +65,7 @@ export default function SelectionMixViz() {
                 <line x1={160} x2={200} y1={82} y2={82} />
                 <path d="M195 78L200 82L195 86" />
               </g>
-              <text x={180} y={158} textAnchor="middle" fontSize={12} fill="#64748b">같은 사람 한 명을 수업 앞뒤로 봅니다</text>
+              <text x={180} y={158} textAnchor="middle" fontSize={12} fill="#64748b">같은 사람의 수업 전후를 비교한다</text>
             </g>
           )}
           {index === 1 && (
@@ -73,7 +73,7 @@ export default function SelectionMixViz() {
               <Legend />
               <rect x={40} y={44} width={280} height={84} rx={8} fill="none" stroke="#94a3b8" strokeWidth={1} />
               {POOL.map((high, i) => <Person key={i} x={70 + (i % 6) * 44} y={68 + Math.floor(i / 6) * 34} high={high} />)}
-              <text x={180} y={158} textAnchor="middle" fontSize={12} fill="#64748b">아직 아무도 수업을 듣지 않았습니다</text>
+              <text x={180} y={158} textAnchor="middle" fontSize={12} fill="#64748b">아직 아무도 수업을 듣지 않았다</text>
             </g>
           )}
           {index >= 2 && <Legend />}
@@ -83,7 +83,7 @@ export default function SelectionMixViz() {
               <Group x={160} width={194} name="그 밖 7명" people={OTHER} />
               <text x={78} y={128} textAnchor="middle" fontSize={11} fill="currentColor">높음 4 · 낮음 1</text>
               <text x={257} y={128} textAnchor="middle" fontSize={11} fill="currentColor">높음 2 · 낮음 5</text>
-              <text x={180} y={158} textAnchor="middle" fontSize={12} fontWeight={700} fill="#b45309">수업 전인데 두 무리가 이미 다릅니다</text>
+              <text x={180} y={158} textAnchor="middle" fontSize={12} fontWeight={700} fill="#b45309">수업 전에 이미 두 집단이 다르다</text>
             </g>
           )}
           {index === 3 && (

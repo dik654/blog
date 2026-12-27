@@ -5,9 +5,9 @@ import SceneShell from "./SceneShell";
  * "?"는 글이 값을 주지 않은 칸입니다. 어떤 금액도 임의로 넣지 않았습니다.
  */
 const SCENES = [
-  { label: "아는 값은 200만 원뿐", summary: "상환액 계산 불가", path: "none", note: "사례의 연 임금 증가 200만 원만 알아서는 상환액을 계산할 수 없습니다. 증가 전 총소득, 해당 계획의 기준과 비율을 더 알아야 합니다." },
-  { label: "소득이 기준을 넘지 않으면", summary: "아직 상환 시작 전", path: "below", note: "영국 정부 안내는 소득이 최소 금액을 넘을 때 상환을 시작한다고 적습니다. 같은 200만 원이 늘어도 증가 전 소득과 계획의 기준에 따라 이쪽일 수 있습니다." },
-  { label: "소득이 기준을 넘으면", summary: "계획의 비율까지 필요", path: "above", note: "2026-10-04에 확인한 영국 해당 학자금의 규칙입니다. 다른 나라의 학비 대출이나 일반 대출에 같은 규칙을 적용할 수 없습니다." },
+  { label: "아는 값은 200만 원뿐", summary: "상환액 계산 불가", path: "none", note: "연 임금이 200만 원 늘었다는 사실만으로는 상환액을 계산할 수 없다. 임금이 오르기 전 총소득과 해당 계획의 기준, 비율이 더 필요하다." },
+  { label: "소득이 기준을 넘지 않으면", summary: "아직 상환 시작 전", path: "below", note: "영국 정부 안내에 따르면 소득이 최소 금액을 넘으면 상환을 시작한다. 소득 증가분이 같은 200만 원이어도 원래 소득과 계획의 기준에 따라 이 경로에 해당할 수 있다." },
+  { label: "소득이 기준을 넘으면", summary: "계획의 비율까지 필요", path: "above", note: "2026-10-04 확인한 영국의 해당 학자금 대출 규칙이다. 다른 나라의 학자금 대출이나 일반 대출에 그대로 적용할 수 없다." },
 ] as const;
 
 const SKY = "#2563eb";
@@ -38,8 +38,8 @@ export default function UkRepaymentBranchViz() {
   return (
     <SceneShell
       eyebrow="소득 연계 상환"
-      title="늘어난 소득 200만 원만으로는 어느 길인지 정해지지 않습니다"
-      description="소득 연계 상환은 대출 잔액만이 아니라 소득이 기준을 넘는지에 따라 현금 지급이 달라지는 방식입니다. 물음표는 글이 값을 주지 않은 칸입니다."
+      title="소득이 200만 원 늘었다고 상환액이 정해질까?"
+      description="소득 연계 상환에서는 대출 잔액과 함께 소득이 기준을 넘었는지에 따라 갚을 돈이 달라진다. 물음표는 본문에서 값을 정하지 않은 칸이다."
       ariaLabel="증가 전 총소득과 계획의 기준에 따라 상환 여부가 갈리는 분기"
       scenes={SCENES}
       render={(index) => {
@@ -55,7 +55,7 @@ export default function UkRepaymentBranchViz() {
             <Box x={240} y={4} w={118} h={44} lines={["총소득", "?"]} />
             <path d="M299 48V60H180" stroke="#94a3b8" strokeWidth={1} fill="none" />
             <Down x={180} y1={60} y2={74} on={false} />
-            <Box x={70} y={74} w={220} h={44} lines={["해당 계획의 소득 기준 ?", "총소득이 이 기준을 넘는지 봅니다"]} />
+            <Box x={70} y={74} w={220} h={44} lines={["해당 계획의 소득 기준 ?", "총소득이 기준을 넘는지 본다"]} />
             <path d={`M130 118V130H90`} stroke={below ? SKY : "#94a3b8"} strokeWidth={1} fill="none" />
             <Down x={90} y1={130} y2={150} on={below} />
             <path d={`M230 118V130H270`} stroke={above ? SKY : "#94a3b8"} strokeWidth={1} fill="none" />
@@ -65,7 +65,7 @@ export default function UkRepaymentBranchViz() {
             <Box x={2} y={150} w={172} h={44} lines={["아직 상환을", "시작하지 않음"]} on={below} />
             <Box x={186} y={150} w={172} h={44} lines={["상환 시작", "해당 계획의 비율 ?"]} on={above} />
             <text x={180} y={218} textAnchor="middle" fontSize={12} fontWeight={700} fill="currentColor">
-              {below ? "소득이 기준을 넘을 때 상환이 시작됩니다" : above ? "비율까지 알아야 상환액을 구합니다" : "지금은 어느 길인지 정할 수 없습니다"}
+              {below ? "소득이 기준을 넘으면 상환을 시작한다" : above ? "비율도 알아야 상환액을 구할 수 있다" : "지금은 어느 쪽인지 알 수 없다"}
             </text>
           </svg>
         );

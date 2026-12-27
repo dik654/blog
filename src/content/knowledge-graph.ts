@@ -35333,12 +35333,12 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
   "climate-risk-components": {"id": "climate-risk-components", "kind": "concept", "domain": "economics", "label": "기후 위험의 세 요소", "definition": "손실을 일으킬 수 있는 자연적·인위적 물리 사건이나 추세의 가능성인 위해(hazard), 그곳에 있는 사람·자산의 노출, 피해 민감성과 대응·적응 능력의 부족을 담는 취약성을 나누는 틀입니다(IPCC AR6 WGII 용어집).", "canonicalHref": "/economics/infrastructure/climate-risk-and-exposure#names"},
   "climate-financial-transmission": {"id": "climate-financial-transmission", "kind": "concept", "domain": "economics", "label": "기후 손실의 금융 전달", "definition": "재난 손실과 보험 조건 변화가 담보·대출·지방 재정에 전달되는 경로입니다.", "canonicalHref": "/economics/infrastructure/climate-risk-and-exposure#mechanism"},
   "climate-history-boundary": {"id": "climate-history-boundary", "kind": "concept", "domain": "economics", "label": "과거 재난 자료의 한계", "definition": "토지 이용과 기후·방재 상태가 바뀌면 과거 평균 피해로 미래 위험을 확정할 수 없다는 기준입니다.", "canonicalHref": "/economics/infrastructure/climate-risk-and-exposure#limits"},
-  "public-budget-flow": {"id": "public-budget-flow", "kind": "concept", "domain": "economics", "label": "공공 예산의 자금 흐름", "definition": "정부가 세금과 차입으로 조달해 서비스·투자·이자에 지불하는 현금과 결정권의 흐름입니다.", "canonicalHref": "/economics/institutions/public-budget-and-taxes#mechanism"},
-  "tax-incidence-public-benefit": {"id": "tax-incidence-public-benefit", "kind": "concept", "domain": "economics", "label": "조세 부담과 공공 편익", "definition": "법적으로 세금을 내는 주체와 실제 부담자, 서비스를 받는 사람이 다를 수 있음을 구분하는 장부입니다.", "canonicalHref": "/economics/institutions/public-budget-and-taxes#comparison"},
-  "fiscal-capacity-boundary": {"id": "fiscal-capacity-boundary", "kind": "concept", "domain": "economics", "label": "재정 여력의 경계", "definition": "적자 규모 외에 이자·성장·만기·통화·세입 능력을 살펴 채무 이행 가능성을 판단하는 기준입니다.", "canonicalHref": "/economics/institutions/public-budget-and-taxes#limits"},
-  "education-human-capital": {"id": "education-human-capital", "kind": "concept", "domain": "economics", "label": "교육의 능력 축적", "definition": "학습을 통해 실제 생산·판단 능력이 변하는 효과입니다.", "canonicalHref": "/economics/institutions/education-skills-and-signals#mechanism"},
-  "education-signal": {"id": "education-signal", "kind": "concept", "domain": "economics", "label": "자격의 신호 효과", "definition": "학위·자격이 능력 자체를 바꾸지 않아도 고용주에게 정보를 제공해 채용과 임금을 바꾸는 효과입니다.", "canonicalHref": "/economics/institutions/education-skills-and-signals#names"},
-  "education-return-boundary": {"id": "education-return-boundary", "kind": "concept", "domain": "economics", "label": "교육 수익 계산의 한계", "definition": "비용·취업 지연·세금·위험·비금전 편익과 대안 경로를 넣어 평균 임금 차이를 개인 수익으로 오해하지 않는 기준입니다.", "canonicalHref": "/economics/institutions/education-skills-and-signals#limits"},
+  "public-budget-flow": {"id": "public-budget-flow", "kind": "concept", "domain": "economics", "label": "공공 예산의 자금 흐름", "definition": "정부가 세금과 차입으로 마련한 돈을 서비스와 투자, 이자에 지출하기까지 누가 결정을 내리고 현금은 어디로 가는지 살핀다.", "canonicalHref": "/economics/institutions/public-budget-and-taxes#mechanism"},
+  "tax-incidence-public-benefit": {"id": "tax-incidence-public-benefit", "kind": "concept", "domain": "economics", "label": "조세 부담과 공공 편익", "definition": "법에 따라 세금을 내는 사람과 그 세금을 실제로 부담하는 사람, 서비스를 받는 사람이 다를 수 있어 나눠 기록한다.", "canonicalHref": "/economics/institutions/public-budget-and-taxes#comparison"},
+  "fiscal-capacity-boundary": {"id": "fiscal-capacity-boundary", "kind": "concept", "domain": "economics", "label": "재정 여력의 경계", "definition": "적자 규모와 함께 이자와 성장, 만기, 통화와 세입을 마련할 능력을 살펴 빚을 제때 갚을 수 있는지 판단한다.", "canonicalHref": "/economics/institutions/public-budget-and-taxes#limits"},
+  "education-human-capital": {"id": "education-human-capital", "kind": "concept", "domain": "economics", "label": "교육의 능력 축적", "definition": "배운 뒤 실제로 생산하고 판단하는 능력이 달라지는 효과다.", "canonicalHref": "/economics/institutions/education-skills-and-signals#mechanism"},
+  "education-signal": {"id": "education-signal", "kind": "concept", "domain": "economics", "label": "자격의 신호 효과", "definition": "실제 능력이 그대로여도 학위나 자격이 고용주에게 정보를 전해 채용과 임금을 바꾸는 효과다.", "canonicalHref": "/economics/institutions/education-skills-and-signals#names"},
+  "education-return-boundary": {"id": "education-return-boundary", "kind": "concept", "domain": "economics", "label": "교육 수익 계산의 한계", "definition": "비용과 취업 지연, 세금과 위험, 돈으로 세기 어려운 편익과 다른 선택지를 함께 살펴야 평균 임금 차이를 개인 수익으로 오해하지 않을 수 있다.", "canonicalHref": "/economics/institutions/education-skills-and-signals#limits"},
   "attention-allocation": {"id": "attention-allocation", "kind": "concept", "domain": "economics", "label": "주목의 배분", "definition": "많은 정보 중 플랫폼·편집자가 제한된 화면과 시간을 어떤 주장에 줄지 결정하는 과정입니다.", "canonicalHref": "/economics/institutions/media-attention-and-public-belief#mechanism"},
   "media-revenue-incentive": {"id": "media-revenue-incentive", "kind": "concept", "domain": "economics", "label": "정보 매체의 수익 유인", "definition": "취재·제작 비용을 구독·광고·후원으로 회수하는 방식이 콘텐츠 선택에 미치는 조건입니다.", "canonicalHref": "/economics/institutions/media-attention-and-public-belief#comparison"},
   "belief-causality-boundary": {"id": "belief-causality-boundary", "kind": "concept", "domain": "economics", "label": "인식 변화의 인과 경계", "definition": "노출·신뢰·행동의 순서를 관찰해 유행을 원인으로 오인하지 않는 검증 기준입니다.", "canonicalHref": "/economics/institutions/media-attention-and-public-belief#limits"},
@@ -35375,7 +35375,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "인구의 잔액과 출입",
     definition:
-      "같은 거주지와 기간에서 처음 인구에 출생·전입을 더하고 사망·전출을 빼 마지막 인구를 계산하는 장부입니다.",
+      "같은 거주지와 기간을 기준으로 처음 인구에 출생과 전입을 더하고 사망과 전출을 빼 마지막 인구를 구하는 장부다.",
     canonicalHref:
       "/economics/institutions/population-migration-and-care#mechanism",
   },
@@ -35385,7 +35385,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "연령 구성과 실제 고용의 구분",
     definition:
-      "특정 나이 구간의 인구와 실제 일하는 사람·시간을 분리해 부양 부담을 판단하는 조건입니다.",
+      "부양 부담을 살필 때 특정 나이대의 인구와 실제로 일하는 사람 수, 근무시간을 구별한다.",
     canonicalHref:
       "/economics/institutions/population-migration-and-care#names",
   },
@@ -35395,7 +35395,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "돌봄시간과 노동 참여",
     definition:
-      "유급·무급 돌봄의 필요시간과 공급을 고려해 가계의 유급 노동 가능시간과 서비스 부담을 계산하는 관점입니다.",
+      "유급과 무급 돌봄에 필요한 시간과 제공할 수 있는 시간을 비교해 가족이 돈을 받고 일할 시간과 서비스 비용을 따진다.",
     canonicalHref:
       "/economics/institutions/population-migration-and-care#comparison",
   },
@@ -35405,7 +35405,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "사회 규범과 서로의 기대",
     definition:
-      "다른 사람이 어떻게 행동하고 무엇을 해야 한다고 여길지에 대한 공유된 기대가 행동에 영향을 주는 구조입니다.",
+      "다른 사람이 어떻게 행동할지, 무엇을 해야 옳다고 여길지에 관해 함께 품은 기대가 행동에 영향을 준다.",
     canonicalHref:
       "/economics/institutions/culture-norms-and-coordination#names",
   },
@@ -35415,7 +35415,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "공동 행동의 관찰과 집행",
     definition:
-      "여러 사람이 함께 얻는 결과를 위해 분담·기록·의사결정·분쟁해결을 마련하는 과정입니다.",
+      "여럿이 함께 얻을 결과를 위해 분담과 기록, 의사결정과 분쟁 해결 절차를 마련한다.",
     canonicalHref:
       "/economics/institutions/culture-norms-and-coordination#mechanism",
   },
@@ -35425,7 +35425,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "문화의 다양성과 권리의 경계",
     definition:
-      "서로 다른 관행을 이해하되 문화라는 이유로 사람의 권리 침해를 정당화하지 않는 원칙입니다.",
+      "서로 다른 관행을 이해하되 문화라는 이유로 사람의 권리 침해를 정당화할 수 없다는 원칙이다.",
     canonicalHref:
       "/economics/institutions/culture-norms-and-coordination#comparison",
   },
@@ -35435,7 +35435,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "측정의 반복성과 불확실성",
     definition:
-      "같은 조건에서 수치가 비슷하게 나오는 성질과 결과의 가능한 차이를 평가하는 불확실성을 구분하는 기준입니다.",
+      "같은 조건에서 여러 번 잰 값이 비슷한 정도와 결과가 얼마나 달라질 수 있는지 평가하는 불확실성을 구분한다.",
     canonicalHref:
       "/economics/institutions/evidence-measurement-and-causality#source",
   },
@@ -35445,7 +35445,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "원인 판단을 위한 비교 설계",
     definition:
-      "개입한 집단이 개입 없이 어떻게 되었을지를 적절한 비교와 가정으로 평가하는 방법입니다. 두 집단의 전후 변화 차이를 빼는 이중차분(difference-in-differences)과 그 전제인 평행 추세(parallel trends) 가정이 대표 예입니다.",
+      "개입을 받은 집단이 개입 없이 어떤 결과를 얻었을지 비교와 가정으로 추정한다. 두 집단의 전후 변화 차이를 구하는 이중차분(difference-in-differences)과 그 전제인 평행 추세(parallel trends) 가정이 대표적인 예다.",
     canonicalHref:
       "/economics/institutions/evidence-measurement-and-causality#mechanism",
   },
@@ -35455,7 +35455,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "증거 범위와 재검증",
     definition:
-      "대상·기간·측정·분석을 공개하고 다른 조건에서 다시 확인해 주장의 적용 범위를 정하는 원칙입니다.",
+      "대상과 기간, 측정과 분석 방법을 공개하고 다른 조건에서 다시 확인해 주장을 적용할 범위를 정한다.",
     canonicalHref:
       "/economics/institutions/evidence-measurement-and-causality#limits",
   },
@@ -92257,11 +92257,11 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   {"to": "housing-affordability-distribution", "relation": "produces", "reason": "주택 공급의 허가 시간의 결과를 확인해야 주거비 부담의 분배가 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "housing-permit-lag"},
   {"to": "climate-financial-transmission", "relation": "produces", "reason": "기후 위험의 세 요소의 결과를 확인해야 기후 손실의 금융 전달이 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "climate-risk-components"},
   {"to": "climate-history-boundary", "relation": "produces", "reason": "기후 손실의 금융 전달의 결과를 확인해야 과거 재난 자료의 한계가 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "climate-financial-transmission"},
-  {"to": "tax-incidence-public-benefit", "relation": "produces", "reason": "공공 예산의 자금 흐름의 결과를 확인해야 조세 부담과 공공 편익이 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "public-budget-flow"},
-  {"to": "fiscal-capacity-boundary", "relation": "produces", "reason": "조세 부담과 공공 편익의 결과를 확인해야 재정 여력의 경계가 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "tax-incidence-public-benefit"},
-  {"to": "education-signal", "relation": "produces", "reason": "교육의 능력 축적의 결과를 확인해야 자격의 신호 효과가 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "education-human-capital"},
+  {"to": "tax-incidence-public-benefit", "relation": "produces", "reason": "세금을 걷고 정부가 어디에 썼는지 알면 세금을 부담한 쪽과 공공서비스의 혜택을 받은 쪽을 나눠 볼 수 있다.", "from": "public-budget-flow"},
+  {"to": "fiscal-capacity-boundary", "relation": "produces", "reason": "세금을 누가 부담하고 공공서비스가 누구에게 돌아가는지 확인한 뒤 그 지출과 갚을 빚을 계속 감당할 수 있을지 따져 본다.", "from": "tax-incidence-public-benefit"},
+  {"to": "education-signal", "relation": "produces", "reason": "배운 뒤 실제 능력이 얼마나 달라졌는지 알면 자격이 고용주에게 능력을 알리는 신호로 작용한 효과도 따로 살펴볼 수 있다.", "from": "education-human-capital"},
   {"to": "education-signal", "relation": "extends", "reason": "취득 비용이 능력에 따라 달라야 자격으로 능력을 구별할 수 있다는 조건을 자격의 신호 효과에 적용한다.", "from": "costly-signal-separation"},
-  {"to": "education-return-boundary", "relation": "produces", "reason": "자격의 신호 효과의 결과를 확인해야 교육 수익 계산의 한계가 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "education-signal"},
+  {"to": "education-return-boundary", "relation": "produces", "reason": "자격의 신호 효과가 임금에 반영될 수 있으므로 평균 임금 차이만으로 수업의 수익을 계산하기 어렵다.", "from": "education-signal"},
   {"to": "media-revenue-incentive", "relation": "produces", "reason": "주목의 배분의 결과를 확인해야 정보 매체의 수익 유인이 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "attention-allocation"},
   {"to": "belief-causality-boundary", "relation": "produces", "reason": "정보 매체의 수익 유인의 결과를 확인해야 인식 변화의 인과 경계가 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "media-revenue-incentive"},
   {
@@ -92308,50 +92308,50 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "population-stock-flow-account",
     to: "age-structure-employment-boundary",
     relation: "extends",
-    reason: "나이로 나눈 60명 모두가 같은 시간을 일한다고 가정하지 않습니다.",
+    reason: "나이로 묶은 60명이 모두 같은 시간만큼 일한다고 가정할 수는 없다.",
   },
   {
     from: "age-structure-employment-boundary",
     to: "care-time-labor-capacity",
     relation: "extends",
-    reason: "돈을 받지 않는 돌봄도 누군가의 시간과 일을 필요로 합니다.",
+    reason: "돈을 받지 않고 돌보는 일에도 누군가의 시간과 노동이 든다.",
   },
   {
     from: "age-structure-employment-boundary",
     to: "country-seven-ledgers",
     relation: "extends",
-    reason: "국가의 생활·생산 장부를 인구 구성과 실제 취업시간으로 채웁니다.",
+    reason: "한 나라의 생활과 생산을 설명하려면 인구 구성과 실제 일한 시간도 함께 살펴야 한다.",
   },
   {
     from: "social-norm-expectations",
     to: "collective-action-monitoring",
     relation: "extends",
-    reason: "깨끗한 시장의 혜택을 받는 것과 비용을 내는 것을 따로 관찰합니다.",
+    reason: "누가 깨끗한 시장의 혜택을 받고 누가 비용을 부담했는지 따로 확인한다.",
   },
   {
     from: "collective-action-monitoring",
     to: "cultural-rights-institution-boundary",
     relation: "extends",
-    reason: "협력을 잘 만든 규칙도 참여자의 권리를 따로 확인해야 합니다.",
+    reason: "규칙을 정해 협력이 잘 이뤄져도 참여자의 권리가 지켜지는지는 별도로 확인해야 한다.",
   },
   {
     from: "social-norm-expectations",
     to: "country-seven-ledgers",
     relation: "extends",
     reason:
-      "국가의 정보·기대 장부를 공동체의 구체적 관행과 관측으로 확장합니다.",
+      "나라의 경제를 살필 때 정보와 기대가 어떤 영향을 주는지 공동체의 관행과 실제로 관찰한 행동에서 찾는다.",
   },
   {
     from: "measurement-repeatability-boundary",
     to: "counterfactual-comparison-design",
     relation: "extends",
-    reason: "개입 뒤의 변화에서 개입 없이도 생겼을 변화를 구분합니다.",
+    reason: "개입 뒤에 나타난 변화 중 개입이 없었어도 생겼을 몫을 구별한다.",
   },
   {
     from: "counterfactual-comparison-design",
     to: "evidence-scope-and-replication",
     relation: "extends",
-    reason: "20가구의 결과가 공장과 모든 계절에서도 같을지는 별도 질문입니다.",
+    reason: "20가구에서 얻은 결과가 공장과 다른 모든 계절에도 같은지는 따로 검토해야 한다.",
   },
   {
     from: "counterfactual-comparison-design",
@@ -95075,7 +95075,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "demographic-transition-sequence",
     relation: "extends",
     reason:
-      "출생·사망·이주의 잔액 계산을 사망과 출생이 다른 시점에 낮아지는 장기 순서로 확장합니다.",
+      "출생과 사망, 이주를 더하고 뺀 뒤 오랜 기간 사망과 출생이 서로 다른 시점에 줄어드는 과정을 살펴본다.",
   },
   {
     from: "demographic-transition-sequence",

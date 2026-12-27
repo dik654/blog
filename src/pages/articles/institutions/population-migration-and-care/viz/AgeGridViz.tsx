@@ -5,8 +5,8 @@ import SceneShell from "./SceneShell";
  * 15–64세 60명 중 실제 유급 취업자 45, 나머지 15.
  */
 const SCENES = [
-  { label: "나이로 나누기", summary: "20 + 60 + 20 = 100명", note: "칸 하나가 한 사람입니다. 연초의 나이만 보면 15–64세가 60명입니다. 이 숫자만으로는 그 60명이 지금 무엇을 하는지 알 수 없습니다." },
-  { label: "실제 취업자 표시", summary: "60명 중 유급 취업자 45명 · 15명 차이", note: "60명 모두를 유급 취업자로 세면 실제 45명보다 15명을 더 셉니다. 이 15명에는 공부하거나 구직하는 사람, 건강상 일을 못 하는 사람, 가족을 돌보는 사람이 있을 수 있습니다." },
+  { label: "나이로 나누기", summary: "20 + 60 + 20 = 100명", note: "한 칸이 한 사람이다. 연초 나이가 15–64세인 사람은 60명이다. 나이만 봐서는 이 60명이 지금 무엇을 하는지 알 수 없다." },
+  { label: "실제 취업자 표시", summary: "60명 중 유급 취업자 45명 · 15명 차이", note: "60명을 모두 유급 취업자로 세면 실제 45명보다 15명을 더 세게 된다. 이 15명 중에는 공부하거나 일자리를 찾는 사람, 건강 때문에 일하지 못하는 사람, 가족을 돌보는 사람이 있을 수 있다." },
 ] as const;
 
 function Cells({ count, filled, tone }: { count: number; filled: number; tone: "plain" | "work" | "dim" }) {
@@ -32,8 +32,8 @@ export default function AgeGridViz() {
   return (
     <SceneShell
       eyebrow="A 마을 100명"
-      title="15–64세 60명이 모두 유급 취업자는 아닙니다"
-      description="한 줄에 스무 칸, 칸 하나가 한 사람입니다. 숫자는 모두 이 글이 놓은 가정이고 연초 기준입니다."
+      title="15–64세 60명 중 유급 취업자는 몇 명일까?"
+      description="한 줄에 스무 칸을 놓고 한 칸에 한 명씩 표시했다. 숫자는 모두 연초 인구를 가정한 값이다."
       ariaLabel="A 마을 100명의 나이 구성과 15에서 64세 중 실제 취업자"
       scenes={SCENES}
       render={(active) => (

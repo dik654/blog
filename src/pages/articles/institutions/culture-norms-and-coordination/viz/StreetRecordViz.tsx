@@ -8,11 +8,11 @@ import SceneShell from "./SceneShell";
 type Pay = "hidden" | "paid" | "unpaid" | "check";
 
 const SCENES = [
-  { label: "거리만 봅니다", summary: "가게 10곳 · 납부 여부는 안 보임", pay: 0, cleanLog: false, note: "A시장의 가게 10곳이 같은 거리를 씁니다. 청소된 거리를 아무리 봐도 어느 가게가 돈을 냈는지는 나타나지 않습니다." },
-  { label: "10곳이 모두 냈을 때", summary: "10×2만원 = 20만원", pay: 10, cleanLog: false, note: "납부 기록에는 10곳의 납부 여부가 남습니다. 청소비 16만원을 내고 거리가 청소됩니다." },
-  { label: "2곳이 안 냈을 때 (가정)", summary: "8×2만원 = 16만원", pay: 8, cleanLog: false, note: "16만원이면 청소비는 낼 수 있어 거리 모습은 앞 장면과 같을 수 있습니다. 결과만으로는 두 장면을 구분하지 못합니다." },
-  { label: "두 기록을 잇습니다", summary: "납부 기록 + 청소 기록", pay: 8, cleanLog: true, note: "납부 기록과 청소 기록을 연결해야 납부 약속과 구매한 서비스가 맞는지 볼 수 있습니다." },
-  { label: "미납이 곧 고의는 아닙니다", summary: "미납 2곳 → 사정 확인", pay: -8, cleanLog: true, note: "미납이 언제나 고의인 것은 아니므로 사정을 확인할 절차가 필요합니다." },
+  { label: "거리만 보고 판단할 수 있을까?", summary: "가게 10곳 · 납부 여부는 안 보임", pay: 0, cleanLog: false, note: "A시장의 가게 10곳이 같은 거리를 쓴다. 아무리 거리가 깨끗해도 어느 가게가 돈을 냈는지는 보이지 않는다." },
+  { label: "10곳이 모두 냈을 때", summary: "10×2만원 = 20만원", pay: 10, cleanLog: false, note: "납부 기록에는 10곳이 각각 돈을 냈는지 남는다. 청소비 16만 원을 내고 거리를 치운다." },
+  { label: "2곳이 안 냈을 때 (가정)", summary: "8×2만원 = 16만원", pay: 8, cleanLog: false, note: "16만 원이면 청소비를 낼 수 있다. 거리가 앞 장면과 똑같이 깨끗할 수 있어 결과만으로 두 장면을 구분하기 어렵다." },
+  { label: "두 기록을 맞춰 본다", summary: "납부 기록 + 청소 기록", pay: 8, cleanLog: true, note: "납부 기록과 청소 기록을 대조해야 약속한 돈을 걷고 그 돈으로 청소를 맡겼는지 알 수 있다." },
+  { label: "미납 사정을 먼저 확인한다", summary: "미납 2곳 → 사정 확인", pay: -8, cleanLog: true, note: "회비를 내지 않았어도 일부러 그랬다고 단정할 수 없다. 사정을 확인할 절차가 필요하다." },
 ] as const;
 
 const CELL: Record<Pay, { cls: string; text: string }> = {
@@ -35,8 +35,8 @@ export default function StreetRecordViz() {
   return (
     <SceneShell
       eyebrow="결과와 기여"
-      title="깨끗한 거리는 같아도 납부 기록은 다를 수 있습니다"
-      description="칸 하나가 가게 한 곳입니다. 금액은 글의 가정이고, 미납 2곳이 어느 가게인지는 의미가 없습니다."
+      title="똑같이 깨끗한 거리라도 누가 돈을 냈는지는 다를 수 있다"
+      description="한 칸이 가게 한 곳이다. 금액은 본문에서 가정한 값이다. 회비를 내지 않은 2곳을 어느 위치에 그렸는지는 의미가 없다."
       ariaLabel="청소된 거리와 납부 기록, 청소 기록의 관계"
       scenes={SCENES}
       render={(active) => {

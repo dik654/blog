@@ -17505,7 +17505,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       "kind": "핵심 논문",
       "label": "Michael Spence · Job Market Signaling (1973), A Critical Assumption, p.358",
       "href": "https://doi.org/10.2307/1882010",
-      "note": "The Quarterly Journal of Economics 87(3), 355–374. 신호 비용이 생산 능력과 음의 상관을 가지지 않으면 신호가 지원자를 구별하지 못한다는 358쪽 소절을 공개 사본 이미지로 대조했습니다(2026-10-09). 3절의 1,200만·600만·1,800만 원은 본문 가정입니다."
+      "note": "The Quarterly Journal of Economics 87(3), 355–374. 358쪽의 소절을 공개 사본 이미지와 대조했다(2026-10-09). 신호 비용이 생산 능력과 음의 상관을 갖지 않으면 신호로 지원자를 구별할 수 없다는 설명이다. 3절의 1,200만 원과 600만 원, 1,800만 원은 본문에서 가정한 금액이다."
     }
   ],
   "institutions/media-attention-and-public-belief": [
@@ -17601,7 +17601,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 문서",
       label: "UN DESA · WPP2024 Methodology, p.1–2 및 II.G",
       href: "https://population.un.org/wpp/assets/Files/WPP2024_Methodology.pdf",
-      note: "2024판은 연령·성별 출생·사망·국제이동으로 매년 인구를 전진시킵니다. 추정과 전망을 구분합니다.",
+      note: "2024판은 연령과 성별에 따라 출생과 사망, 국제이동을 적용해 다음 해의 인구를 계산한다. 추정과 전망을 구분한다.",
     },
     {
       kind: "공식 문서",
@@ -17613,7 +17613,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 문서",
       label: "ONS · National population projections methodology",
       href: "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationprojections/methodologies/methodologyusedtoproducethenationalpopulationprojections",
-      note: "출생·사망·이동의 가정에 따른 전망이라는 방법적 경계. 한국의 장기 전망이나 다른 나라의 실제 수치를 대신하지 않습니다.",
+      note: "출생과 사망, 이동을 가정해 내놓은 전망이다. 한국의 장기 전망이나 다른 나라의 실제 수치를 대신할 수 없다.",
     },
   ],
   "institutions/culture-norms-and-coordination": [
@@ -17621,25 +17621,25 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 문서",
       label: "UNESCO · 문화다양성 선언 제 1조",
       href: "https://www.unesco.org/en/legal-affairs/unesco-universal-declaration-cultural-diversity",
-      note: "2001-11-02 채택. 같은 선언의 두 짧은 인용은 8단어와 11단어로 합계 19단어입니다. 확인 2026-10-04, 단어 수 재확인 2026-10-09.",
+      note: "2001-11-02 채택한 선언에서 8단어와 11단어를 인용했다. 두 인용은 모두 19단어다. 2026-10-04 확인했고 2026-10-09 단어 수를 다시 확인했다.",
     },
     {
       kind: "공식 문서",
       label: "UNESCO · 문화다양성 선언 제 4조",
       href: "https://www.unesco.org/en/legal-affairs/unesco-universal-declaration-cultural-diversity",
-      note: "문화의 차이를 인권침해의 근거로 사용할 수 없다는 원칙. 선언과 국내법 구제 절차는 구분합니다.",
+      note: "문화의 차이로 인권침해를 정당화할 수 없다는 원칙이다. 선언과 국내법의 구제 절차는 구별한다.",
     },
     {
       kind: "공식 문서",
       label: "Elinor Ostrom · Nobel 인터뷰 원문",
       href: "https://www.nobelprize.org/prizes/economic-sciences/2009/ostrom/164465-ostrom-williamson-interview-transcript/",
-      note: "원문에서 장기간 유지된 제도의 공통 원리를 실제 적용할 방식은 체계마다 다르다고 설명합니다. 본문 10개 가게 계산은 연구 실측이 아닙니다.",
+      note: "오래 유지된 제도들의 공통 원리를 실제로 적용하는 방식은 체계마다 다르다고 설명한다. 본문에서 가게 10곳의 회비를 계산한 사례는 연구에서 실측한 결과가 아니다.",
     },
     {
       kind: "핵심 사료",
       label: "Elinor Ostrom · Governing the Commons (1990), Table 3.1, p.90",
       href: "https://doi.org/10.1017/CBO9780511807763",
-      note: "오래 유지된 공유자원 제도의 설계 원리 여덟 개. 본문의 분담 규칙·규칙 변경·관찰·단계적 대응·이의 절차를 원리 2·3·4·5·6에 짝지었습니다. 같은 쪽에서 저자는 목록이 추측 단계이며 필요조건이라고 주장하지 않는다고 밝힙니다. 공개 스캔의 89~90쪽 이미지로 2026-10-09 대조.",
+      note: "오래 유지된 공유자원 제도의 설계 원리 여덟 개 가운데 원리 2·3·4·5·6을 본문의 분담 규칙, 규칙 변경, 관찰, 단계적 대응, 이의 절차에 각각 연결했다. 같은 쪽에서 저자는 목록이 아직 추측 단계이며 필요조건이라고 주장하지 않는다고 밝혔다. 2026-10-09 공개 스캔의 89~90쪽 이미지와 대조했다.",
     },
   ],
   "institutions/evidence-measurement-and-causality": [
@@ -17647,19 +17647,19 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 문서",
       label: "NIST · TN1297 Appendix D1, §D.1.1.2",
       href: "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-d1-terminology",
-      note: "반복성의 측정 조건과 정확도·오차·불확실성을 구분합니다. 계기교체 사례는 설명용 가정입니다.",
+      note: "반복성을 판단하는 측정 조건과 정확도, 오차, 불확실성을 구분한다. 계기 교체는 설명을 위해 가정한 사례다.",
     },
     {
       kind: "공식 문서",
       label: "ICH · E9 Statistical Principles, §2.3.2 Randomisation",
       href: "https://database.ich.org/sites/default/files/E9_Guideline.pdf",
-      note: "임상시험 설계의 무작위 배정 원칙. 여기서는 비교 설계의 아이디어를 전력 실험에 적용하며 의학적 효과를 주장하지 않습니다.",
+      note: "임상시험 설계의 무작위 배정 원칙을 전력 실험의 비교 방법에 적용했다. 의학적 효과를 주장하지 않는다.",
     },
     {
       kind: "공식 문서",
       label: "ICH · E8(R1), §5.5·§5.6",
       href: "https://database.ich.org/sites/default/files/E8-R1_Guideline_Step4_2022_0204%20%281%29.pdf",
-      note: "§5.5 Methods to Reduce Bias(무작위 배정은 배정 시점의 차이만 다루고 연구 중 생기는 차이의 편향은 막지 못함)와 §5.6(가정의 영향을 보는 민감도 분석 계획). 배정 이후 탈락·측정·분석의 차이도 결과 해석에 영향을 준다는 설계 원칙. 절 번호는 2026-10-09 원문 PDF로 재확인했습니다(이전 표기 §5.3은 비교군 선택, §6은 시행·안전 모니터링 절).",
+      note: "§5.5 Methods to Reduce Bias에서는 무작위 배정이 배정 시점의 차이만 다루며 연구 중 생긴 차이에 따른 편향까지 막지 못한다고 설명한다. §5.6은 가정의 영향을 살피는 민감도 분석을 계획하도록 한다. 배정 뒤의 탈락과 측정, 분석 차이도 결과 해석에 영향을 준다는 원칙이다. 2026-10-09 원문 PDF에서 절 번호를 다시 확인했다. 이전에 적은 §5.3은 비교군 선택, §6은 시행과 안전 모니터링을 다룬다.",
     },
   ],
   "infrastructure/materials-waste-and-circularity": [

@@ -5,9 +5,9 @@ import SceneShell from "./SceneShell";
  * 금액 20은 #case의 차입 20·도로 20을 가져온 가정. 순자산 변화 = 현금 + 도로 − 부채.
  */
 const SCENES = [
-  { label: "채권을 팔았을 때", summary: "현금 +20 · 부채 +20", cash: 20, road: 0, debt: 20, debtName: "상환 약속", note: "현금이 20 늘었지만 같은 크기의 상환 약속도 생겼습니다. 그만큼 부유해진 것이 아닙니다." },
-  { label: "도로 대금을 치렀을 때", summary: "현금 −20 · 도로 +20", cash: 0, road: 20, debt: 20, debtName: "상환 약속", note: "현금 20이 도로 20으로 바뀌었습니다. 돈을 써서 무엇이 남았는지는 자산과 부채 장부가 보여 줍니다." },
-  { label: "채권을 못 팔았다면", summary: "도로 +20인데 현금 0", cash: 0, road: 20, debt: 20, debtName: "미지급 대금", note: "순자산 변화는 앞 장면과 똑같이 0입니다. 그래도 공사 대금을 낼 현금이 없으면 지급 문제가 생깁니다. 현금 장부만 답할 수 있는 질문입니다." },
+  { label: "채권을 팔았을 때", summary: "현금 +20 · 부채 +20", cash: 20, road: 0, debt: 20, debtName: "상환 약속", note: "현금이 20 늘었지만 같은 금액을 갚을 약속도 생겼다. 그만큼 나라가 부유해진 것은 아니다." },
+  { label: "도로 대금을 치렀을 때", summary: "현금 −20 · 도로 +20", cash: 0, road: 20, debt: 20, debtName: "상환 약속", note: "현금 20이 도로 20으로 바뀌었다. 자산과 부채 장부를 보면 돈을 쓰고 무엇이 남았는지 알 수 있다." },
+  { label: "채권을 못 팔았다면", summary: "도로 +20인데 현금 0", cash: 0, road: 20, debt: 20, debtName: "미지급 대금", note: "순자산 변화는 앞 장면처럼 0이다. 그래도 공사 대금을 낼 현금이 없으면 제때 지급할 수 없다. 이 문제는 현금 장부를 봐야 알 수 있다." },
 ] as const;
 
 const MAX = 24;
@@ -28,8 +28,8 @@ export default function CashVsNetWorthViz() {
   return (
     <SceneShell
       eyebrow="두 장부 (가정)"
-      title="현금과 순자산은 같은 거래에서 다르게 움직입니다"
-      description="막대는 이 거래들 전과 비교한 변화량입니다. 금액 20은 앞 절 사례의 차입 20·도로 20을 그대로 쓴 가정입니다."
+      title="같은 거래에서도 현금과 순자산은 다르게 움직인다"
+      description="막대는 거래 전과 비교한 변화량이다. 앞 절에서 차입 20과 도로 20으로 가정한 같은 금액 20을 썼다."
       ariaLabel="채권 판매, 대금 지급, 채권을 못 판 경우의 현금, 도로, 부채와 순자산 변화"
       scenes={SCENES}
       render={(active) => {

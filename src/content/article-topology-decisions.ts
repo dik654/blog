@@ -2097,16 +2097,16 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "institutions/public-budget-and-taxes": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-04",
-    "rationale": "공공 예산은 세입·차입으로 모은 돈을 서비스와 이전지출, 투자, 이자에 배분한 약속이며 부담자와 수혜자가 다른 시점과 집단에 걸칩니다.",
-    "sharedGate": "세금 80, 새로 빌린 돈 20이 들어온다고 놓습니다(가정). 의료 40, 교육 30, 도로 건설 20, 이자 10을 지급하면 총지출은 100입니다. 기존 빚의 원금 상환과 다른 수입은 없다고 단순화합니다. 이 사례를 4절에서 재사용하고 5·6절 원문에 적용했는지 확인합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "정부가 지출할 돈을 세금과 차입으로 마련한 사례에서 현금 장부를 작성한다. 자산 취득과 부채 잔액에 미치는 영향을 나누어 확인한다.",
+    "sharedGate": "세금 80과 차입 20으로 충당한 지출 100을 대조하고 빌려서 늘어난 부채와 재평가로 바뀐 금액을 구분한다."
   },
   "institutions/education-skills-and-signals": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-04",
-    "rationale": "교육비 지출은 학습자의 실제 능력 향상, 고용주가 믿는 자격 신호, 직업 연결과 기회 접근에 서로 다른 경로로 영향을 줍니다.",
-    "sharedGate": "교육비가 1천만 원이고 취업을 1년 늦추며 그동안 받을 수 있었던 소득이 2천만 원이라고 놓습니다(가정). 교육 뒤 연 임금이 200만 원 높아진다면 학비만 나눠 얻은 5년은 비용의 일부만 회수하는 계산입니다. 이 사례를 4절에서 재사용하고 5·6절 원문에 적용했는지 확인합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "학교에서 배운 기술과 채용할 때 보이는 정보를 나누어 살핀다. 같은 사람이 받은 교육의 비용과 이후 소득 변화를 표에 적는다.",
+    "sharedGate": "비용을 연간 소득 증가분으로 나눠 단순 회수 기간을 구하고 소득 차이에서 교육의 효과만 읽기 어려운 이유를 설명한다."
   },
   "institutions/media-attention-and-public-belief": {
     "action": "keep",
@@ -2122,9 +2122,9 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     "rationale": "하루 주문 20건을 결제 내역, 재고, 급여와 통장 기록에서 차례대로 확인한다. 같은 영업일의 기록을 함께 봐야 수량 차이와 지급일 차이가 생긴 원인을 구분할 수 있다.",
     "sharedGate": "20건에 8천 원씩 받은 16만 원에서 수수료 3,200원을 뺀 입금액은 15만 6,800원이다. 재료 25개는 판매 20개, 폐기 1개, 잔여 4개로 맞춘다. 근무 4시간과 실제 정산 시점을 그림과 의사코드에서 대조한다."
   },
-  "institutions/population-migration-and-care": {"action": "keep", "status": "reviewed", "reviewedAt": "2026-10-04", "rationale": "인구의 출입 장부, 연령 구성, 실제 취업과 돌봄시간을 구분해야 노동·소비·공공서비스의 변화를 읽을 수 있습니다.", "sharedGate": "(가정) 인구 100·출생 2·사망 1·전입 3·전출 2, 20/60/20의 연령 구성, 하루 8시간 중 돌봄 4시간의 숫자와 전제를 본문·그림·문제에서 함께 확인합니다."},
-  "institutions/culture-norms-and-coordination": {"action": "keep", "status": "reviewed", "reviewedAt": "2026-10-04", "rationale": "문화의 설명은 국적별 성격 분류가 아니라 공유한 기대·관측·규칙·권리가 실제 협력을 만드는 경로를 확인하는 일입니다.", "sharedGate": "(가정) 가게 10곳×월 2만원, 공동청소비 16만원, 잔액 4만원의 숫자와 전제를 본문·그림·문제에서 함께 확인합니다."},
-  "institutions/evidence-measurement-and-causality": {"action": "keep", "status": "reviewed", "reviewedAt": "2026-10-04", "rationale": "측정의 신뢰성, 비교 집단의 적절성, 결과를 일반화할 범위는 서로 다른 질문이며 각각의 근거가 필요합니다.", "sharedGate": "(가정) 각 10가구 A10→8·B10→9kWh/가구·일, 반복측정 8.0·8.1·7.9의 숫자와 전제를 본문·그림·문제에서 함께 확인합니다."},
+  "institutions/population-migration-and-care": {"action": "keep", "status": "reviewed", "reviewedAt": "2026-12-28", "rationale": "가구의 이주 전후에 달라지는 수입과 돌봄 시간을 비교한다. 같은 장소에 사는 사람 수를 셀 때와 한 가구의 일정을 따질 때 쓰는 단위를 구별한다.", "sharedGate": "인구 변화는 연간 인원으로 기록하고 가구가 부담하는 시간과 비용을 하루 기준으로 맞춰 순소득 변화를 계산한다."},
+  "institutions/culture-norms-and-coordination": {"action": "keep", "status": "reviewed", "reviewedAt": "2026-12-28", "rationale": "마을의 청소비를 여러 가게가 나눠 내는 상황에서 한 곳이 빠졌을 때 남은 금액을 구한다. 사정을 듣고 함께 정한 절차를 적용하는 경우도 같은 비용표에서 확인한다.", "sharedGate": "16만 원을 마련한 경우와 2만 원이 모자란 경우를 비교하고 납부 여부만으로 알 수 없는 사정을 구분한다."},
+  "institutions/evidence-measurement-and-causality": {"action": "keep", "status": "reviewed", "reviewedAt": "2026-12-28", "rationale": "두 집단의 전력 사용량을 같은 단위로 기록하고 각 집단의 변화량을 구한다. 정책을 시행하지 않았을 때의 추세를 어떻게 가정하는지도 표시한다.", "sharedGate": "사용량과 감소량으로 각각 구한 차이의 부호를 비교하고 두 집단의 원래 추세가 달랐다면 해석이 어떻게 바뀔지 짚는다."},
   "infrastructure/materials-waste-and-circularity": {"action": "keep", "status": "reviewed", "reviewedAt": "2026-10-04", "rationale": "수거율과 실제 회수량, 처리비용과 재원 이전, 재생재료와 새 원료 대체를 구분해야 순환의 효과를 계산할 수 있습니다.", "sharedGate": "(가정) 발생 100kg·수거 80kg·수율 75%·회수 60kg, 처리총비용 12만원·판매수입 6만원의 숫자와 전제를 본문·그림·문제에서 함께 확인합니다."},
   "gpu/amd-gpu-execution-and-hip": {
     "action": "keep",
@@ -6158,9 +6158,9 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "blockchain/crypto-theory": "fdc2d47a72dcdff4",
   "blockchain/evm-fundamentals": "e948f2dd4c765526",
   "crypto/discrete-log": "9e57abe2abb87a37",
-  "institutions/public-budget-and-taxes": "f057ae0657e01afb",
+  "institutions/public-budget-and-taxes": "850f4a141175777b",
   "institutions/media-attention-and-public-belief": "a8db6a4a4243c20e",
-  "institutions/education-skills-and-signals": "2d7c553371d3a556",
+  "institutions/education-skills-and-signals": "265486062833475f",
   "infrastructure/water-utility-and-tariffs": "8f522d582607caea",
   "infrastructure/transport-access-and-land-value": "79fb2232a3149902",
   "infrastructure/housing-land-and-supply": "9cb13385fac1eb29",
@@ -6444,9 +6444,9 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
 "gpu/gpu-memory-hierarchy-and-roofline":"e3714b6cf5c32627",
 "gpu/hbm-stack-and-memory-requests":"080612cf61eb9503",
 "infrastructure/materials-waste-and-circularity":"8a6be72c9a032cb5",
-"institutions/culture-norms-and-coordination":"2ad48e04575b67f7",
-"institutions/evidence-measurement-and-causality":"a5086ef79da68cfb",
-"institutions/population-migration-and-care":"26a92c7e070d653a",
+"institutions/culture-norms-and-coordination":"430229c24502a17b",
+"institutions/evidence-measurement-and-causality":"22492036b72ef779",
+"institutions/population-migration-and-care":"c0ade862b6955db3",
 "markets/covered-calls-and-income-funds":"2dd9fbd568f33a5b",
 "markets/financial-products-and-claims":"08628848329b380a",
 "markets/securitization-and-tranches":"67e6b1a1440da6e9",
