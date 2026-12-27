@@ -3,19 +3,19 @@ import StepViz from "@/components/ui/step-viz";
 const STEPS = [
   {
     label: "한 사건에서 재산 손실과 공적 규칙 위반이 함께 생김",
-    body: "H가 경보기를 끄고 물건을 가져간 가상 사건입니다. 물건값을 돌려주는 일은 손실을 메우지만, 조사·강제력·동일한 규칙 적용의 문제까지 자동으로 끝내지는 않습니다.",
+    body: "H가 경보기를 끄고 물건을 가져간 가상 사건이다. 물건값을 돌려주면 손실은 메워지지만 조사·강제력·동일한 규칙 적용의 문제까지 저절로 끝나지는 않는다.",
   },
   {
     label: "행위 전에 법이 금지와 가능한 제재를 정함",
-    body: "국가가 처벌하려면 먼저 접근 가능하고 예측 가능한 법적 근거가 있어야 합니다. 사건 뒤에 금지를 만들어 H에게 거꾸로 적용할 수 없습니다.",
+    body: "국가가 처벌하려면 접근 가능하고 예측 가능한 법적 근거가 먼저 있어야 한다. 사건 뒤에 금지를 만들어 H에게 거꾸로 적용할 수는 없다.",
   },
   {
     label: "절차가 행위·책임·항변을 증명함",
-    body: "공적 필요가 있다는 사실은 H의 유죄 증거가 아닙니다. 독립된 증명 문턱을 넘기 전에는 형벌 목적을 H에게 적용할 수 없습니다.",
+    body: "공적 필요가 있다는 사실은 H의 유죄 증거가 아니다. 독립된 증명 문턱을 넘기 전에는 H에게 형벌 목적을 적용할 수 없다.",
   },
   {
     label: "유죄 뒤에야 형벌 목적이 형의 종류와 정도를 이끎",
-    body: "응보·억제·무해화·재활은 유죄를 만드는 부품이 아니라, 유죄가 확인된 뒤 어떤 공적 반응이 정당한지 묻는 서로 다른 이유입니다.",
+    body: "응보·억제·무해화·재활은 유죄를 만드는 부품이 아니다. 유죄가 확인된 뒤 어떤 공적 반응이 정당한지 묻는 서로 다른 이유다.",
   },
 ] as const;
 
@@ -53,7 +53,7 @@ function MobileFlow({ step }: { step: number }) {
       })}
       <rect x="36" y="334" width="288" height="30" rx="8" fill={step === 0 ? "#64748b12" : `${rows[Math.max(0, step - 1)].color}12`} stroke={step === 0 ? COLORS.muted : rows[Math.max(0, step - 1)].color} strokeWidth="1.2" />
       <text x="180" y="353" textAnchor="middle" fontSize="9.5" fontWeight="700" fill={step === 0 ? COLORS.muted : rows[Math.max(0, step - 1)].color}>
-        {step === 0 ? "배상과 형사 절차는 서로 다른 질문입니다" : step === 1 ? "법이 먼저입니다" : step === 2 ? "공적 필요가 유죄 증거는 아닙니다" : "형벌 목적은 마지막에 작동합니다"}
+        {step === 0 ? "배상과 형사 절차는 서로 다른 질문" : step === 1 ? "법이 먼저다" : step === 2 ? "공적 필요는 유죄 증거가 아니다" : "형벌 목적은 마지막에 작동한다"}
       </text>
     </svg>
   );
@@ -103,7 +103,7 @@ export default function WhyStateProsecutesViz() {
               <text x="346" y="210" fontSize="9" fill="currentColor" opacity="0.65">응보 · 억제 · 무해화 · 재활은 이 단계에서 작동</text>
             </g>
             <text x="350" y="264" textAnchor="middle" fontSize="10" fontWeight="700" fill={step === 0 ? COLORS.event : step === 1 ? COLORS.law : step === 2 ? COLORS.proof : COLORS.sentence}>
-              {step === 0 ? "손실의 가격과 공적 반응은 같은 문제가 아닙니다" : step === 1 ? "처벌하려면 사건보다 법이 먼저 있어야 합니다" : step === 2 ? "공적 필요가 H의 유죄를 대신 증명하지 않습니다" : "형벌 목적은 유죄 뒤에야 형을 이끕니다"}
+              {step === 0 ? "손실의 가격과 공적 반응은 같은 문제가 아니다" : step === 1 ? "처벌하려면 사건보다 법이 먼저 있어야 한다" : step === 2 ? "공적 필요가 H의 유죄를 대신 증명하지 않는다" : "형벌 목적은 유죄 뒤에야 형을 이끈다"}
             </text>
           </svg>
         </>

@@ -5,9 +5,9 @@ import VizFrame from "@/components/viz/VizFrame";
 /** 본문 대응: how-much-care 의 ExplainedFormula — 예방 비용과 기대 손해의 합을 최소로 */
 const SCENES = [
   "아무것도 하지 않으면",
-  "한 단계 올리면 합이 내려간다",
-  "한 단계 더 올리면 다시 올라간다",
-  "한계로 보면 멈출 지점이 보인다",
+  "한 단계 올리면 합이 줄어든다",
+  "한 단계 더 올리면 다시 늘어난다",
+  "한계로 보는 멈출 지점",
 ] as const;
 
 const LOSS = 1000;
@@ -44,18 +44,18 @@ export default function CareLevelViz() {
   const shown = step === 3 ? LEVELS.length : step + 1;
 
   const NOTES = [
-    `사고가 나면 손해가 ${LOSS}입니다. 아무 조치도 하지 않으면 예방 비용은 0이지만 사고 확률이 ${pct(LEVELS[0].prob)}퍼센트라 기대 손해가 ${fmt(expected(0))}이고, 합은 ${fmt(total(0))}입니다.`,
-    `기본 조치에 ${LEVELS[1].burden}을 쓰면 확률이 ${pct(LEVELS[1].prob)}퍼센트로 내려가 기대 손해가 ${fmt(expected(1))}이 됩니다. 합이 ${fmt(total(1))}으로 줄었으므로 이 조치는 해야 합니다.`,
-    `한 단계 더 올려 ${LEVELS[2].burden}을 쓰면 기대 손해가 ${fmt(expected(2))}까지 내려가지만 합은 ${fmt(total(2))}으로 다시 올라갑니다. 줄인 손해보다 더 많은 비용을 쓴 것입니다.`,
-    `멈출 지점은 한계로 보면 바로 나옵니다. 조치 없음에서 기본 조치로 갈 때 ${LEVELS[1].burden - LEVELS[0].burden}을 써서 ${fmt(expected(0) - expected(1))}을 줄였으니 남는 장사이고, 한 단계 더 갈 때는 ${LEVELS[2].burden - LEVELS[1].burden}을 써서 ${fmt(expected(1) - expected(2))}밖에 못 줄이니 손해입니다. 맨 아래 과한 조치는 비교를 위해 덧붙인 단계로, ${LEVELS[3].burden}을 쓰면 합이 ${fmt(total(3))}까지 더 올라갑니다.`,
+    `사고가 나면 손해는 ${LOSS}이다. 아무 조치도 하지 않으면 예방 비용은 0이지만, 사고 확률이 ${pct(LEVELS[0].prob)}퍼센트라 기대 손해 ${fmt(expected(0))}이 그대로 남아 합도 ${fmt(total(0))}이다.`,
+    `기본 조치에 ${LEVELS[1].burden}을 쓰면 확률이 ${pct(LEVELS[1].prob)}퍼센트로 내려가 기대 손해가 ${fmt(expected(1))}이 된다. 합이 ${fmt(total(1))}으로 줄었으니 이 조치는 해야 한다.`,
+    `한 단계 더 올려 ${LEVELS[2].burden}을 쓰면 기대 손해가 ${fmt(expected(2))}까지 내려가지만 합은 ${fmt(total(2))}으로 다시 올라간다. 줄인 손해보다 비용을 더 쓴 셈이다.`,
+    `멈출 지점은 한계로 보면 바로 나온다. 조치 없음에서 기본 조치로 갈 때는 ${LEVELS[1].burden - LEVELS[0].burden}을 써서 ${fmt(expected(0) - expected(1))}을 줄였으니 남는 장사인데, 한 단계 더 갈 때는 ${LEVELS[2].burden - LEVELS[1].burden}을 써서 ${fmt(expected(1) - expected(2))}밖에 못 줄이니 손해다. 맨 아래 과한 조치는 비교를 위해 덧붙인 단계로, ${LEVELS[3].burden}을 쓰면 합이 ${fmt(total(3))}까지 더 올라간다.`,
   ] as const;
 
   return (
     <VizFrame
       eyebrow="얼마나 조심할 것인가"
-      title="예방에 쓴 돈과 남은 기대 손해의 합이 가장 작은 지점이 있습니다"
-      description="더 조심할수록 사고는 줄지만 조심하는 데 드는 비용은 늘어납니다."
-      note={`사고 손해를 ${LOSS}으로 고정하고 주의 수준을 네 단계로 줄인 예입니다. 실제로는 연속적이고 확률도 정확히 알 수 없습니다.`}
+      title="예방 비용과 남은 기대 손해의 합이 가장 작은 지점"
+      description="더 조심할수록 사고는 줄지만 조심하는 비용은 늘어난다."
+      note={`사고 손해를 ${LOSS}으로 고정하고 주의 수준을 네 단계로 줄인 예다. 실제로는 수준이 연속적이고 확률도 정확히 알 수 없다.`}
     >
       <div
         id={scenes.playbackId}
@@ -143,7 +143,7 @@ export default function CareLevelViz() {
                     사고 손해 {LOSS} · 사고 확률 {pct(LEVELS[step].prob)}퍼센트
                   </text>
                   <text x={BAR_X} y={188} fontSize={9} fontWeight={700} fill={step === 1 ? OK : MUTED}>
-                    지금까지 합이 가장 작은 것은 {fmt(Math.min(...LEVELS.slice(0, shown).map((_, i) => total(i))))}입니다
+                    지금까지 가장 작은 합은 {fmt(Math.min(...LEVELS.slice(0, shown).map((_, i) => total(i))))}
                   </text>
                 </g>
               )}

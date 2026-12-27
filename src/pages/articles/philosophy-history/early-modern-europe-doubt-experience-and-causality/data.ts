@@ -121,6 +121,14 @@ export const sources = [
     note: "근대 철학의 텍스트·질문·논증 훈련을 제시하는 공개 대학 강의다.",
   },
   {
+    source: "MIT OpenCourseWare · Classics of Western Philosophy Readings",
+    excerpt: "Descartes, Cavendish, Hume, and Kant",
+    application: "8절에서 말한 엘리자베스의 서신 선집과 캐번디시 발췌(125~149쪽)를 읽기 목록에서 확인할 수 있다.",
+    citation: "MIT 24.01 Classics of Western Philosophy, Readings",
+    href: "https://ocw.mit.edu/courses/24-01-classics-of-western-philosophy-spring-2016/pages/readings/",
+    note: "강의별 읽기 자료를 적은 공개 목록이다.",
+  },
+  {
     source: "Stanford Encyclopedia of Philosophy · Kant and Hume on Causality",
     excerpt: "interrupted my dogmatic slumber",
     application: "흄의 인과 비판과 칸트의 경험 조건을 영향 관계와 해석 논쟁 속에서 구분하게 된다.",

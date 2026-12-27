@@ -3,19 +3,19 @@ import StepViz from "@/components/ui/step-viz";
 const STEPS = [
   {
     label: "법과 증거가 재판 전망을 만듦",
-    body: "계약조항·판례·경보기 로그가 책임 가능성 p와 인정될 금액 J를 바꿉니다. 법이 곧바로 합의금을 명령하는 단계는 아닙니다.",
+    body: "계약조항·판례·경보기 로그에 따라 책임 가능성 p와 인정될 금액 J가 바뀐다. 법이 곧바로 합의금을 명령하는 단계는 아니다.",
   },
   {
     label: "시간과 비용을 넣어 대안값을 만듦",
-    body: "같은 법 규칙도 지연 d, 각자의 부담 C, 집행 가능성에 따라 협상을 깨고 재판할 때의 값이 달라집니다.",
+    body: "같은 법 규칙이라도 지연 d, 각자의 부담 C, 집행 가능성이 다르면 협상을 깨고 재판할 때의 값이 달라진다.",
   },
   {
     label: "대안값이 겹치면 합의, 안 겹치면 재판",
-    body: "M의 최저선과 V의 최고선이 겹치면 합의할 수 있습니다. 정보 차이로 전망이 크게 벌어지거나 비금전 목적이 크면 재판으로 갈 수 있습니다.",
+    body: "M의 최저선과 V의 최고선이 겹치면 합의할 수 있다. 정보 차이로 전망이 크게 벌어지거나 비금전 목적이 크면 재판으로 갈 수 있다.",
   },
   {
     label: "법원 접근이 막히면 청구가 기록 전에 사라짐",
-    body: "M의 부담이 300만원에서 800만원으로 오르면 대안값은 456만원에서 −44만원이 됩니다. 같은 권리가 있어도 법원을 실제 대안으로 쓰지 못하면 포기될 수 있습니다.",
+    body: "M의 부담이 300만원에서 800만원으로 오르면 대안값은 456만원에서 −44만원이 된다. 권리가 같아도 법원을 실제 대안으로 쓰지 못하면 청구를 포기할 수 있다.",
   },
 ] as const;
 
@@ -75,7 +75,7 @@ function MobileFlow({ step }: { step: number }) {
       )}
       {!blocked && <text x="180" y="450" textAnchor="middle" fontSize="9.7" fontWeight="700" fill={C.law}>법 → 전망 → 대안값 → 분쟁 경로</text>}
       <text x="180" y="508" textAnchor="middle" fontSize="9.4" fontWeight="700" fill={blocked ? C.trial : C.muted}>
-        {blocked ? "접근 가능성이 법의 그림자가 닿는 범위를 정합니다" : "판결이 없어도 법은 대안값을 통해 협상에 들어옵니다"}
+        {blocked ? "접근 가능성이 법의 그림자가 닿는 범위를 정한다" : "판결이 없어도 법은 대안값을 타고 협상에 들어온다"}
       </text>
     </svg>
   );
@@ -122,7 +122,7 @@ export default function ShadowOfJudgmentViz() {
 
               <rect x="76" y="206" width="548" height="76" rx="12" fill={blocked ? "#dc262612" : "#64748b0d"} stroke={blocked ? C.trial : "#cbd5e1"} strokeWidth="1.2" />
               <text x="350" y="232" textAnchor="middle" fontSize="10.5" fontWeight="700" fill={blocked ? C.trial : C.law}>
-                {blocked ? "M의 소송부담이 300만원 → 800만원" : "법은 재판 전망을 통해 협상에 들어옵니다"}
+                {blocked ? "M의 소송부담이 300만원 → 800만원" : "법은 재판 전망을 거쳐 협상에 들어온다"}
               </text>
               <text x="350" y="254" textAnchor="middle" fontSize="9.5" fill="currentColor">
                 {blocked ? "재판 대안값 456만원 → −44만원 · 소송 전에 포기될 수 있음" : "새 판결이 p나 J를 바꾸면 재판을 열지 않아도 합의 범위가 움직임"}
@@ -132,7 +132,7 @@ export default function ShadowOfJudgmentViz() {
               </text>
 
               <text x="350" y="318" textAnchor="middle" fontSize="10" fontWeight="700" fill={blocked ? C.trial : C.muted}>
-                {blocked ? "접근 가능성이 법의 그림자가 닿는 범위를 정합니다" : "법 → 전망 → 대안값 → 합의·재판·포기"}
+                {blocked ? "접근 가능성이 법의 그림자가 닿는 범위를 정한다" : "법 → 전망 → 대안값 → 합의·재판·포기"}
               </text>
             </svg>
           </>

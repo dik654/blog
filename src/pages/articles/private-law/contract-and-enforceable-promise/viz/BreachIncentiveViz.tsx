@@ -1,8 +1,9 @@
-import { AnimatedSceneControls } from "@/components/viz/AnimatedSceneControls";
+import { AnimatedSceneControls, StaticSceneList } from "@/components/viz/AnimatedSceneControls";
+import { StableSceneStack } from "@/components/viz/StableSceneStack";
 import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
 import VizFrame from "@/components/viz/VizFrame";
 
-/** 본문 대응: damages 의 ExplainedFormula — 배상액이 파기 결정을 어디로 옮기는가 */
+/** 본문 대응: damages 절 머리 그림이자 ExplainedFormula — 배상액이 파기 결정을 어디로 옮기는가 */
 const SCENES = [
   "배상이 상대의 이익과 같을 때",
   "배상이 작으면 안 해도 될 파기를 한다",
@@ -15,43 +16,99 @@ const V = 100;
 const DAMAGES = [100, 60, 150] as const;
 /** 각 장면에서 들여다볼 사례의 이행 비용 */
 const SAMPLE = [130, 80, 130] as const;
+const MAXC = 200;
 
-const ACCENT = "#6366f1";
 const OK = "#10b981";
 const WARN = "#ef4444";
-const MUTED = "#94a3b8";
+const ACCENT = "#6366f1";
 
-const X0 = 60;
-const SPAN = 360;
-const MAXC = 200;
-const toX = (c: number) => X0 + (c / MAXC) * SPAN;
+const NOTES = [
+  `배상액을 상대의 이익과 같은 ${DAMAGES[0]}으로 두면, 파기하는 쪽은 이행 비용이 ${DAMAGES[0]}을 넘을 때만 파기한다. 사회적으로 파기가 나은 조건도 이행 비용이 ${V}을 넘는 것이어서 두 경계가 정확히 겹친다.`,
+  `배상을 ${DAMAGES[1]}으로 낮추면 파기 경계도 ${DAMAGES[1]}으로 내려온다. 이행 비용이 ${SAMPLE[1]}인 사례에서는 파기하면 ${DAMAGES[1]}, 이행하면 ${SAMPLE[1]}이 드니 파기를 고른다. 사회로서는 ${SAMPLE[1]}을 들여 ${V}짜리를 만드는 편이 나았으므로 ${V - SAMPLE[1]}만큼 사라진다.`,
+  `배상을 ${DAMAGES[2]}으로 올리면 반대가 된다. 이행 비용이 ${SAMPLE[2]}인 사례에서 파기하면 ${DAMAGES[2]}, 이행하면 ${SAMPLE[2]}이 드니 이행을 고르는데, ${SAMPLE[2]}을 들여 ${V}짜리를 만드는 것은 ${SAMPLE[2] - V}만큼 손해다.`,
+  "배상이 상대의 이익과 같을 때만 두 경계가 겹친다. 낮으면 안 해도 될 파기가 일어나고 높으면 해야 할 파기가 막히는데, 어긋난 구간의 폭이 곧 배상액과 상대 이익의 차이다.",
+] as const;
 
-const fmt = (v: number) => `${v}`;
+const pct = (c: number) => `${(c / MAXC) * 100}%`;
 
-export default function BreachIncentiveViz() {
-  const scenes = useAnimatedScenes(SCENES.length, 3800);
-  const step = scenes.active;
-  const d = DAMAGES[Math.min(step, DAMAGES.length - 1)];
-  const c = SAMPLE[Math.min(step, SAMPLE.length - 1)];
+/** 0~200 눈금 위에서 from부터 끝까지 칠하는 막대 */
+function Row({ label, from, color }: { label: string; from: number; color: string }) {
+  return (
+    <div>
+      <p className="text-sm font-bold" style={{ color }}>{label}</p>
+      <div className="relative mt-1 h-4 rounded-sm bg-muted/40">
+        <div className="absolute inset-y-0 right-0 rounded-sm" style={{ left: pct(from), backgroundColor: color, opacity: 0.45 }} />
+      </div>
+    </div>
+  );
+}
+
+function Case({ i }: { i: 0 | 1 | 2 }) {
+  const d = DAMAGES[i];
+  const c = SAMPLE[i];
   const breaches = c > d;
   const shouldBreach = c > V;
   const aligned = breaches === shouldBreach;
-  const lossLow = Math.min(d, V);
-  const lossHigh = Math.max(d, V);
+  return (
+    <div className="min-w-0 space-y-3">
+      <Row label={`어기는 쪽: 비용이 배상 ${d}을 넘으면 파기`} from={d} color={WARN} />
+      <Row label={`사회: 비용이 상대 이익 ${V}을 넘으면 파기가 나음`} from={V} color={OK} />
+      <div>
+        <div className="relative h-6">
+          <span className="absolute -translate-x-1/2 whitespace-nowrap text-sm font-bold" style={{ left: pct(c), color: ACCENT }}>
+            ▼ 사례 {c}
+          </span>
+        </div>
+        <div className="flex justify-between border-t pt-1 text-xs text-muted-foreground">
+          <span>0</span>
+          <span>50</span>
+          <span>100</span>
+          <span>150</span>
+          <span>200</span>
+        </div>
+        <p className="mt-1 text-right text-xs text-muted-foreground">이행 비용</p>
+      </div>
+      <p className="text-sm font-bold" style={{ color: aligned ? OK : WARN }}>
+        {breaches ? "어기는 쪽은 파기를 고른다" : "어기는 쪽은 이행을 고른다"} · {shouldBreach ? "사회로서도 파기가 낫다" : "사회로서는 이행이 낫다"}
+      </p>
+      <p className="text-sm font-bold" style={{ color: aligned ? OK : WARN }}>
+        {aligned
+          ? "두 판단이 일치한다"
+          : `어긋나는 구간 ${Math.min(d, V)}~${Math.max(d, V)} · 사라지는 값 ${Math.abs(c - V)}`}
+      </p>
+    </div>
+  );
+}
 
-  const NOTES = [
-    `배상액을 상대의 이익과 같은 ${d}으로 두면, 파기하는 쪽은 이행 비용이 ${d}을 넘을 때만 파기합니다. 사회적으로 파기가 나은 조건도 이행 비용이 ${V}을 넘는 것이라 두 경계가 정확히 겹칩니다.`,
-    `배상을 ${d}으로 낮추면 파기 경계가 ${d}으로 내려옵니다. 이행 비용이 ${c}인 사례를 보면 파기하면 ${d}, 이행하면 ${c}이라 파기를 고르는데, 사회적으로는 ${c}을 들여 ${V}짜리를 만드는 편이 나았습니다. ${fmt(V - c)}만큼 사라집니다.`,
-    `배상을 ${d}으로 올리면 반대가 됩니다. 이행 비용이 ${c}인 사례에서 파기하면 ${d}, 이행하면 ${c}이라 이행을 고르는데, ${c}을 들여 ${V}짜리를 만드는 것은 ${fmt(c - V)}만큼 손해입니다.`,
-    "배상이 상대의 이익과 같을 때만 두 경계가 겹칩니다. 낮으면 안 해도 될 파기가 일어나고 높으면 해야 할 파기가 막히며, 어긋난 구간의 폭이 곧 배상액과 상대 이익의 차이입니다.",
-  ] as const;
+function Summary() {
+  const rows = [
+    { label: `배상 ${DAMAGES[1]} · 상대 이익보다 작음`, result: "안 해도 될 파기가 일어남", color: WARN },
+    { label: `배상 ${DAMAGES[0]} · 상대 이익과 같음`, result: "두 경계가 정확히 겹침", color: OK },
+    { label: `배상 ${DAMAGES[2]} · 상대 이익보다 큼`, result: "해야 할 파기가 막힘", color: WARN },
+  ];
+  return (
+    <div className="min-w-0 space-y-2">
+      {rows.map((row) => (
+        <div key={row.label} className="rounded-md border px-3 py-2 text-sm" style={{ borderColor: row.color }}>
+          <p className="font-bold" style={{ color: row.color }}>{row.label}</p>
+          <p>{row.result}</p>
+        </div>
+      ))}
+      <p className="text-sm font-bold" style={{ color: ACCENT }}>어긋난 구간의 폭 = 배상액과 상대 이익의 차이</p>
+    </div>
+  );
+}
+
+export default function BreachIncentiveViz() {
+  const scenes = useAnimatedScenes(SCENES.length, 3800);
 
   return (
     <VizFrame
+      documentFlow
       eyebrow="배상과 유인"
-      title="배상액을 어디에 두느냐가 파기할지 말지를 정합니다"
-      description="어기는 쪽은 배상액과 이행 비용을 견주고, 사회는 이행 비용과 상대의 이익을 견줍니다."
-      note={`상대가 이행으로 얻는 이익을 ${V}으로 고정하고 배상액만 바꾼 예입니다. 사정 변경이 사후에 드러난다고 두었고 소송 비용은 넣지 않았습니다.`}
+      title="배상액을 어디에 두느냐가 파기할지 말지를 정한다"
+      description="어기는 쪽은 배상액과 이행 비용을 견주고, 사회는 이행 비용과 상대의 이익을 견준다."
+      note={`상대가 이행으로 얻는 이익을 ${V}으로 고정하고 배상액만 바꾼 예다. 사정 변경은 사후에 드러난다고 두었고 소송 비용은 넣지 않았다.`}
     >
       <div
         id={scenes.playbackId}
@@ -60,119 +117,26 @@ export default function BreachIncentiveViz() {
         role="group"
         aria-label="배상액에 따른 파기 결정"
         onKeyDown={scenes.onKeyDown}
-        className="flex h-[min(30rem,calc(100svh-15rem))] min-h-[23rem] min-w-0 flex-col overflow-y-auto outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
+        className="min-w-0 outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >
-        <div className="flex min-h-0 flex-1 flex-col justify-center">
-          <p className="text-[11px] font-black text-primary">
-            Scene · {String(step + 1).padStart(2, "0")}
-          </p>
-          <h4 className="mt-2 text-base font-bold">{SCENES[step]}</h4>
-
-          <div className="mt-4 w-full min-w-0 overflow-x-auto">
-            <svg
-              viewBox="0 0 480 200"
-              role="img"
-              aria-label={SCENES[step]}
-              className="h-auto w-full min-w-[30rem] max-w-2xl"
-            >
-              {step < 3 ? (
-                <g>
-                  <text x={X0 - 8} y={48} textAnchor="end" fontSize={8.5} fontWeight={700} fill={WARN}>
-                    어기는 쪽
-                  </text>
-                  <rect x={toX(d)} y={36} width={toX(MAXC) - toX(d)} height={16} fill={WARN} fillOpacity={0.3} stroke={WARN} strokeWidth={1} />
-                  <text
-                    x={d > 120 ? toX(d) - 6 : toX(d) + 6}
-                    y={48}
-                    textAnchor={d > 120 ? "end" : "start"}
-                    fontSize={8.5}
-                    fontWeight={700}
-                    fill={WARN}
-                  >
-                    이행 비용이 배상 {d}을 넘으면 파기
-                  </text>
-
-                  <text x={X0 - 8} y={78} textAnchor="end" fontSize={8.5} fontWeight={700} fill={OK}>
-                    사회
-                  </text>
-                  <rect x={toX(V)} y={66} width={toX(MAXC) - toX(V)} height={16} fill={OK} fillOpacity={0.3} stroke={OK} strokeWidth={1} />
-                  <text x={toX(V) + 6} y={78} fontSize={8.5} fontWeight={700} fill={OK}>
-                    이행 비용이 상대 이익 {V}을 넘으면 파기가 나음
-                  </text>
-
-                  {d !== V && (
-                    <g>
-                      <rect x={toX(lossLow)} y={92} width={toX(lossHigh) - toX(lossLow)} height={14} fill={WARN} fillOpacity={0.5} stroke={WARN} strokeWidth={1} strokeDasharray="3 3" />
-                      <text x={toX(lossLow) + 4} y={103} fontSize={8} fontWeight={700} fill={WARN}>
-                        어긋나는 구간 {lossLow}~{lossHigh}
-                      </text>
-                    </g>
-                  )}
-
-                  <line x1={X0} y1={124} x2={X0 + SPAN} y2={124} stroke={MUTED} strokeWidth={1} />
-                  {[0, 50, 100, 150, 200].map((tick) => (
-                    <g key={tick}>
-                      <line x1={toX(tick)} y1={120} x2={toX(tick)} y2={128} stroke={MUTED} strokeWidth={1} />
-                      <text x={toX(tick)} y={140} textAnchor="middle" fontSize={8} fill={MUTED}>
-                        {tick}
-                      </text>
-                    </g>
-                  ))}
-                  <text x={X0 + SPAN} y={154} textAnchor="end" fontSize={8} fill={MUTED}>
-                    이행 비용
-                  </text>
-
-                  <circle cx={toX(c)} cy={124} r={4.5} fill={ACCENT} />
-                  <text x={toX(c)} y={116} textAnchor="middle" fontSize={8.5} fontWeight={700} fill={ACCENT}>
-                    사례 {c}
-                  </text>
-
-                  <text x={X0} y={172} fontSize={9.5} fontWeight={700} fill={aligned ? OK : WARN}>
-                    {breaches ? "어기는 쪽은 파기를 고릅니다" : "어기는 쪽은 이행을 고릅니다"} ·{" "}
-                    {shouldBreach ? "사회적으로도 파기가 낫습니다" : "사회적으로는 이행이 낫습니다"}
-                  </text>
-                  <text x={X0} y={190} fontSize={9} fontWeight={700} fill={aligned ? OK : WARN}>
-                    {aligned
-                      ? "두 판단이 일치합니다"
-                      : `어긋납니다 · 사라지는 값 ${Math.abs(c - V)}`}
-                  </text>
-                </g>
-              ) : (
-                <g>
-                  <text x={40} y={30} fontSize={9} fontWeight={700} fill={MUTED}>
-                    배상액을 어디에 두느냐에 따라
-                  </text>
-                  {[
-                    { label: `배상 ${DAMAGES[1]} · 상대 이익보다 작음`, result: "안 해도 될 파기가 일어남", color: WARN },
-                    { label: `배상 ${DAMAGES[0]} · 상대 이익과 같음`, result: "두 경계가 정확히 겹침", color: OK },
-                    { label: `배상 ${DAMAGES[2]} · 상대 이익보다 큼`, result: "해야 할 파기가 막힘", color: WARN },
-                  ].map((row, i) => (
-                    <g key={row.label}>
-                      <rect x={40} y={44 + i * 34} width={180} height={26} rx={4} fill={row.color} fillOpacity={0.1} stroke={row.color} strokeWidth={1} />
-                      <text x={130} y={61 + i * 34} textAnchor="middle" fontSize={9} fontWeight={700} fill={row.color}>
-                        {row.label}
-                      </text>
-                      <text x={236} y={61 + i * 34} fontSize={9.5} fontWeight={700} fill={row.color}>
-                        {row.result}
-                      </text>
-                    </g>
-                  ))}
-                  <text x={40} y={168} fontSize={9.5} fontWeight={700} fill={ACCENT}>
-                    어긋난 구간의 폭 = 배상액과 상대 이익의 차이
-                  </text>
-                  <text x={40} y={186} fontSize={9} fill={MUTED}>
-                    배상을 상대의 이익에 맞추면 그 폭이 0이 됩니다
-                  </text>
-                </g>
-              )}
-            </svg>
-          </div>
-
-          <p className="mt-5 border-l border-primary/50 pl-4 text-sm leading-7 text-muted-foreground">
-            {NOTES[step]}
-          </p>
-        </div>
+        <StableSceneStack
+          active={scenes.active}
+          scenes={SCENES.map((title, i) => (
+            <div key={title} className="min-w-0">
+              <h4 className="mb-4 text-base font-bold">{title}</h4>
+              {i < 3 ? <Case i={i as 0 | 1 | 2} /> : <Summary />}
+            </div>
+          ))}
+        />
+        <StableSceneStack
+          active={scenes.active}
+          className="mt-4"
+          scenes={NOTES.map((note) => (
+            <p key={note} className="border-l border-primary/50 pl-4 text-sm leading-7 text-muted-foreground">{note}</p>
+          ))}
+        />
         <AnimatedSceneControls {...scenes} labels={SCENES} />
+        <StaticSceneList labels={SCENES} notes={NOTES} />
       </div>
     </VizFrame>
   );

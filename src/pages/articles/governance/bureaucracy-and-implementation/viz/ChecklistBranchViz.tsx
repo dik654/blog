@@ -52,11 +52,11 @@ const SCENES: readonly {
   recheck: boolean;
   note: string;
 }[] = [
-  { label: "체크리스트만", summary: "B는 위험한데 통과", routes: [...BASE, B_PASS], record: false, recheck: false, note: "목록의 수치만 보면 A는 불합격, C는 통과입니다. B는 모든 수치를 통과하므로 위험한 흔적이 있어도 통과합니다." },
-  { label: "예외 통로를 둡니다", summary: "B → 정밀 점검", routes: [...BASE, B_DEEP], record: false, recheck: false, note: "목록 밖 징후를 보면 정밀 점검으로 넘길 수 있게 합니다. 이 통로가 없으면 검사관이 새 결함을 알아차려도 통과시킬 수밖에 없습니다." },
-  { label: "넘긴 이유를 남깁니다", summary: "사진·측정값·문장", routes: [...BASE, B_DEEP], record: true, recheck: false, note: "정밀 점검으로 넘긴 차량마다 이유를 기록합니다. 다른 검사관과 사후 검토자가 그 판단을 다시 볼 수 있습니다." },
-  { label: "재량이 넓어지면", summary: "검사관마다 갈림", routes: [...BASE, B_DEEP, C_MAYBE], record: true, recheck: false, note: "‘수상하면 더 보라’는 재량이 넓을수록 새 위험을 잡을 수 있지만, 검사관에 따라 이상 없는 C도 정밀 점검으로 보낼 수 있습니다(점선, 가정). 편견이 끼어들 여지도 커집니다." },
-  { label: "무작위로 다시 봅니다", summary: "두 오류를 따로 셈", routes: [...BASE, B_DEEP, C_MAYBE], record: true, recheck: true, note: "표본을 다시 검사해 위험한데 통과한 경우(통과 오류)와 이상 없는데 정밀 점검으로 간 경우(과잉 검사 오류)를 따로 셉니다. 그래야 어느 쪽 경계를 옮길지 알 수 있습니다." },
+  { label: "체크리스트만", summary: "B는 위험한데 통과", routes: [...BASE, B_PASS], record: false, recheck: false, note: "목록의 수치만 보면 A는 불합격, C는 통과다. B는 모든 수치를 통과하니 위험한 흔적이 있어도 그냥 지나간다." },
+  { label: "예외 통로를 둔다", summary: "B → 정밀 점검", routes: [...BASE, B_DEEP], record: false, recheck: false, note: "목록 밖 징후를 보면 정밀 점검으로 넘길 수 있게 한다. 이 통로가 없으면 검사관이 새 결함을 알아차려도 통과시킬 수밖에 없다." },
+  { label: "넘긴 이유를 남긴다", summary: "사진·측정값·문장", routes: [...BASE, B_DEEP], record: true, recheck: false, note: "정밀 점검으로 넘긴 차량마다 이유를 기록한다. 그러면 다른 검사관과 사후 검토자가 그 판단을 다시 볼 수 있다." },
+  { label: "재량이 넓어지면", summary: "검사관마다 갈림", routes: [...BASE, B_DEEP, C_MAYBE], record: true, recheck: false, note: "‘수상하면 더 보라’는 재량이 넓을수록 새 위험을 잡을 수 있지만, 검사관에 따라 이상 없는 C까지 정밀 점검으로 보낼 수 있다(점선, 가정). 편견이 끼어들 여지도 커진다." },
+  { label: "무작위로 다시 본다", summary: "두 오류를 따로 셈", routes: [...BASE, B_DEEP, C_MAYBE], record: true, recheck: true, note: "표본을 다시 검사해 위험한데 통과한 경우(통과 오류)와 이상 없는데 정밀 점검으로 간 경우(과잉 검사 오류)를 따로 센다. 그래야 어느 쪽 경계를 옮길지 알 수 있다." },
 ];
 
 const routeColor = (route: Route) =>
@@ -66,9 +66,9 @@ export default function ChecklistBranchViz() {
   return (
     <SceneShell
       eyebrow="체크리스트와 현장 판단의 경계"
-      title="목록 밖 결함은 어느 길로 가나요?"
-      description="차량 세 대를 같은 점검에 넣고 규칙을 하나씩 더합니다. 차량과 결함은 설명용 가정입니다. 실선은 판정 경로, 점선은 검사관에 따라 갈 수도 있는 경로입니다."
-      note="통과 오류는 위험한 차량이 통과한 경우, 과잉 검사 오류는 위험하지 않은 차량이 정밀 점검으로 넘어간 경우입니다. 차량 수와 오류 수는 정하지 않았습니다."
+      title="목록 밖 결함은 어느 길로 갈까?"
+      description="차량 세 대를 같은 점검에 넣고 규칙을 하나씩 더한다. 차량과 결함은 설명용 가정이다. 실선은 판정 경로, 점선은 검사관에 따라 갈 수도 있는 경로다."
+      note="통과 오류는 위험한 차량이 통과한 경우, 과잉 검사 오류는 위험하지 않은 차량이 정밀 점검으로 넘어간 경우다. 차량 수와 오류 수는 정하지 않았다."
       ariaLabel="체크리스트, 예외 통로, 근거 기록, 재량 확대, 무작위 재검사에 따라 차량 세 대의 판정 경로가 바뀌는 과정"
       scenes={SCENES}
       render={(active) => {

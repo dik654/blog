@@ -3,10 +3,10 @@ import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
 import VizFrame from "@/components/viz/VizFrame";
 
 const SCENES = [
-  "δ=0.3이면 한 번 어기는 값이 큽니다",
-  "δ=0.5에서 두 값이 같아집니다",
-  "δ=0.8이면 계속 지키는 값이 큽니다",
-  "배신 이익이 커지면 문턱도 올라갑니다",
+  "δ=0.3이면 한 번 어기는 값이 크다",
+  "δ=0.5에서 두 값이 같아진다",
+  "δ=0.8이면 계속 지키는 값이 크다",
+  "배신 이익이 커지면 올라가는 문턱",
 ] as const;
 
 const T = 5;
@@ -34,19 +34,19 @@ export default function ShadowOfFutureViz() {
   const maxValue = 16;
 
   const notes = [
-    "다음 만남의 가치가 작으면 먼 미래의 손실보다 올해 5를 받는 일이 중요합니다. 이 조건에서는 약속을 지키라고 말하는 것만으로 선택이 바뀌지 않습니다.",
-    "δ=0.5에서는 계속 지켜도 6, 한 번 어겨도 6입니다. (5−3)÷(5−1)=0.5가 협력의 경계라는 계산이 눈으로 확인됩니다.",
-    "δ=0.8이면 계속 지킬 때 15, 한 번 어길 때 9입니다. 미래 협력을 잃는 비용이 올해의 추가 이익보다 커집니다.",
-    "함께 지킬 때 3과 경쟁할 때 1을 고정하고, 혼자 어겨 얻는 값만 키웠습니다. 배신의 유혹이 커질수록 같은 관계를 유지하려면 미래를 더 크게 봐야 합니다.",
+    "다음 만남의 가치가 작으면 먼 미래의 손실보다 올해 5를 받는 일이 중요하다. 이런 조건에서는 약속을 지키라고 말하는 것만으로 선택이 바뀌지 않는다.",
+    "δ=0.5에서는 계속 지켜도 6, 한 번 어겨도 6이다. (5−3)÷(5−1)=0.5가 협력의 경계라는 계산을 눈으로 확인할 수 있다.",
+    "δ=0.8이면 계속 지킬 때 15, 한 번 어길 때 9다. 미래 협력을 잃는 비용이 올해의 추가 이익보다 커진 것이다.",
+    "함께 지킬 때 3과 경쟁할 때 1은 고정하고, 혼자 어겨 얻는 값만 키웠다. 배신의 유혹이 커질수록 같은 관계를 유지하려면 미래를 더 크게 봐야 한다.",
   ] as const;
 
   return (
     <VizFrame
       documentFlow
       eyebrow="수식을 눈으로 읽기"
-      title="다음 만남의 가치를 바꾸면 어느 선택이 커질까요?"
-      description="초록 막대는 매년 제한을 지킬 때의 합, 빨간 막대는 올해 어기고 다음 해부터 경쟁할 때의 합입니다."
-      note="R=3, T=5, P=1인 가상 사례입니다. 위반을 발견하고 대응할 수 있으며, 발각 뒤 경쟁 상태가 계속된다고 가정합니다."
+      title="다음 만남의 가치를 바꾸면 어느 선택이 커질까?"
+      description="초록 막대는 매년 제한을 지킬 때의 합, 빨간 막대는 올해 어기고 다음 해부터 경쟁할 때의 합이다."
+      note="R=3, T=5, P=1인 가상 사례다. 위반을 발견하고 대응할 수 있으며, 발각 뒤 경쟁 상태가 계속된다고 가정한다."
     >
       <div
         id={scenes.playbackId}
@@ -107,10 +107,10 @@ export default function ShadowOfFutureViz() {
 
                 <p className={"rounded-xl p-3 text-center text-sm font-bold leading-6 " + (cooperate > defect ? "bg-emerald-50 text-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-100" : cooperate === defect ? "bg-muted" : "bg-rose-50 text-rose-900 dark:bg-rose-950/30 dark:text-rose-100")}>
                   {cooperate > defect
-                    ? fmt(cooperate) + " > " + fmt(defect) + " · 제한을 지키는 편이 유리합니다"
+                    ? fmt(cooperate) + " > " + fmt(defect) + " · 제한을 지키는 편이 유리하다"
                     : cooperate === defect
-                      ? fmt(cooperate) + " = " + fmt(defect) + " · 두 선택이 같은 경계입니다"
-                      : fmt(cooperate) + " < " + fmt(defect) + " · 한 번 어기는 편이 유리합니다"}
+                      ? fmt(cooperate) + " = " + fmt(defect) + " · 두 선택이 같은 경계다"
+                      : fmt(cooperate) + " < " + fmt(defect) + " · 한 번 어기는 편이 유리하다"}
                 </p>
               </div>
             ) : (
@@ -135,8 +135,8 @@ export default function ShadowOfFutureViz() {
                   );
                 })}
                 <p className="rounded-xl bg-muted/60 p-3 text-sm leading-6">
-                  T=11이면 문턱이 1입니다. 다음 만남을 아무리 크게 봐도 이 단순한
-                  대응 아래에서는 협력이 엄격하게 더 유리해지지 않습니다.
+                  T=11이면 문턱이 (11−3)÷(11−1)=0.8까지 오른다. 혼자 어겨 얻는
+                  값이 클수록 다음 만남을 더 크게 봐야 협력이 유지된다.
                 </p>
               </div>
             )}

@@ -3,10 +3,10 @@ import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
 import VizFrame from "@/components/viz/VizFrame";
 
 const SCENES = [
-  "1. 위반을 볼 수 있는지 확인합니다",
-  "2. 위반 뒤 대응할 수 있는지 확인합니다",
-  "3. 협력에 필요한 문턱을 계산합니다",
-  "4. 실제 미래 가치와 문턱을 비교합니다",
+  "1. 위반을 볼 수 있는가",
+  "2. 위반 뒤 대응할 수 있는가",
+  "3. 협력에 필요한 문턱 계산",
+  "4. 실제 미래 가치와 문턱 비교",
 ] as const;
 
 const CODE = [
@@ -18,10 +18,10 @@ const CODE = [
 ] as const;
 
 const NOTES = [
-  "공동 위치 기록이 있어 몰래 늘린 순찰선을 확인할 수 있습니다. 국제 제도는 먼저 보이지 않던 행동을 보이게 만듭니다.",
-  "위반이 확인되면 항만 공동 사용을 멈추고 자체 순찰을 늘릴 수 있습니다. 조사기구가 직접 처벌하지 않아도 국가의 대응이 믿을 만하면 다음 계산으로 갈 수 있습니다.",
-  "가상 값 T=5, R=3, P=1을 넣으면 문턱은 (5−3)÷(5−1)=0.5입니다. 수식은 네 번째 단계에서 실제 관계의 미래 가치와 비교할 기준을 만듭니다.",
-  "연례 갱신과 여러 사안의 연계로 다음 만남의 가치를 0.8로 본다면 0.8≥0.5입니다. 이 조건 아래에서는 제한을 지키는 편이 유리하지만, 집행을 대신해 주는 세계 정부가 생긴 것은 아닙니다.",
+  "공동 위치 기록이 있으면 몰래 늘린 순찰선을 확인할 수 있다. 국제 제도는 먼저 보이지 않던 행동을 보이게 만든다.",
+  "위반이 확인되면 항만 공동 사용을 멈추고 자체 순찰을 늘릴 수 있다. 조사기구가 직접 처벌하지 않아도 국가의 대응이 믿을 만하면 다음 계산으로 넘어간다.",
+  "가상 값 T=5, R=3, P=1을 넣으면 문턱은 (5−3)÷(5−1)=0.5다. 네 번째 단계에서 실제 관계의 미래 가치와 견줄 기준을 수식이 만들어 준다.",
+  "연례 갱신과 여러 사안의 연계로 다음 만남의 가치를 0.8로 본다면 0.8≥0.5다. 이 조건에서는 제한을 지키는 편이 유리하지만, 집행을 대신해 주는 세계 정부가 생긴 것은 아니다.",
 ] as const;
 
 const STEP_STATE = [
@@ -40,9 +40,9 @@ export default function AgreementDecisionViz() {
     <VizFrame
       documentFlow
       eyebrow="절차와 의사코드를 함께 보기"
-      title="이 합의가 스스로 설 수 있는지 어떤 순서로 판단할까요?"
-      description="왼쪽 절차가 한 칸 움직일 때 오른쪽 의사코드의 같은 줄도 함께 강조됩니다."
-      note="이 화면은 학습용 판정 절차입니다. 실제 조약 분석에서는 탐지 오류, 대응 비용, 국내 비준, 힘의 격차를 추가로 조사해야 합니다."
+      title="이 합의가 스스로 설 수 있는지 어떤 순서로 판단할까?"
+      description="왼쪽 절차가 한 칸 움직일 때 오른쪽 의사코드의 같은 줄도 함께 강조된다."
+      note="이 화면은 학습용 판정 절차다. 실제 조약 분석에서는 탐지 오류, 대응 비용, 국내 비준, 힘의 격차를 더 조사해야 한다."
     >
       <div
         id={scenes.playbackId}
@@ -86,7 +86,7 @@ export default function AgreementDecisionViz() {
                       </span>
                     </div>
                     <p className="mt-1 text-xs leading-5 text-muted-foreground">
-                      {reached ? item.detail : "앞 조건을 통과한 뒤 확인합니다."}
+                      {reached ? item.detail : "앞 조건을 통과한 뒤 확인한다."}
                     </p>
                   </div>
                 );
@@ -116,10 +116,10 @@ export default function AgreementDecisionViz() {
               <div className="mt-3 rounded-xl border border-sky-200 bg-sky-50 p-3 text-sm leading-6 text-sky-950 dark:border-sky-900 dark:bg-sky-950/30 dark:text-sky-100">
                 <p className="text-xs font-black">이 단계에서 제도가 바꾸는 것</p>
                 <p className="mt-1">
-                  {step === 0 && "공동 기록과 검증이 observable을 거짓에서 참으로 바꿉니다."}
-                  {step === 1 && "사전에 합의한 대응 절차가 response를 믿을 만하게 만듭니다."}
-                  {step === 2 && "수치 장부가 막연한 신뢰를 0.5라는 비교 기준으로 바꿉니다."}
-                  {step === 3 && "정기 갱신과 사안 연계가 미래에 잃을 가치를 키워 0.8이 문턱을 넘게 합니다."}
+                  {step === 0 && "공동 기록과 검증이 observable을 거짓에서 참으로 바꾼다."}
+                  {step === 1 && "사전에 합의한 대응 절차가 response를 믿을 만하게 만든다."}
+                  {step === 2 && "수치 장부가 막연한 신뢰를 0.5라는 비교 기준으로 바꾼다."}
+                  {step === 3 && "정기 갱신과 사안 연계가 미래에 잃을 가치를 키워 0.8이 문턱을 넘게 한다."}
                 </p>
               </div>
             </div>

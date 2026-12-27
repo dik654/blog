@@ -3,19 +3,19 @@ import StepViz from "@/components/ui/step-viz";
 const STEPS = [
   {
     label: "네 문턱을 모두 통과할 확률은 0.30",
-    body: "적발 0.50 × 신원 확인 0.80 × 유죄 판단 0.75 × 집행 1.00을 차례로 곱합니다. 앞 단계를 통과해야 다음 단계로 가므로 더하지 않습니다.",
+    body: "적발 0.50 × 신원 확인 0.80 × 유죄 판단 0.75 × 집행 1.00을 차례로 곱한다. 앞 단계를 통과해야 다음 단계로 가므로 더하지 않는다.",
   },
   {
     label: "법정 제재 S를 같은 단위의 부담 D(S)=30으로 바꿈",
-    body: "징역 연수와 물건의 이익을 곧장 비교할 수 없습니다. 제재가 H에게 주는 부담을 이익과 같은 효용 단위로 바꿨다는 학습용 가정입니다.",
+    body: "징역 연수와 물건의 이익은 곧장 비교할 수 없다. 제재가 H에게 주는 부담을 이익과 같은 효용 단위로 바꿨다는 학습용 가정이다.",
   },
   {
     label: "기대 제재 9를 이익 8과 비교하면 기대효용은 -1",
-    body: "0.30 × 30 = 9이고 8 - 9 = -1입니다. 정확한 확률을 알고 위험에 중립적인 H라는 가정에서만 하지 않는 쪽이 낫다는 판정이 나옵니다.",
+    body: "0.30 × 30 = 9이고 8 - 9 = -1이다. 정확한 확률을 알고 위험에 중립적인 H라는 가정에서만 하지 않는 쪽이 낫다는 판정이 나온다.",
   },
   {
     label: "같은 기대 제재도 같은 정책은 아님",
-    body: "확률 0.30·부담 30과 확률 0.05·부담 180은 모두 기대 제재 9를 만듭니다. 그러나 인식, 오판 피해, 집행 비용, 비례성과 한계 억제가 달라 서로 바꿔 쓸 수 없습니다.",
+    body: "확률 0.30·부담 30과 확률 0.05·부담 180은 둘 다 기대 제재 9를 만든다. 그러나 인식, 오판 피해, 집행 비용, 비례성과 한계 억제가 달라 서로 바꿔 쓸 수 없다.",
   },
 ] as const;
 
@@ -81,7 +81,7 @@ function MobileDeterrence({ step }: { step: number }) {
         <rect x="186" y="324" width="146" height="50" rx="10" fill="#dc262612" stroke={C.cost} strokeWidth="1.2" />
         <text x="259" y="345" textAnchor="middle" fontSize="9.5" fontWeight="700" fill={C.cost}>0.05 × 180 = 9</text>
         <text x="259" y="363" textAnchor="middle" fontSize="9" fill="currentColor">낮은 확률 · 높은 부담</text>
-        <text x="180" y="392" textAnchor="middle" fontSize="9.5" fontWeight="700" fill={C.cost}>곱은 같아도 비용·오판·비례성은 다릅니다</text>
+        <text x="180" y="392" textAnchor="middle" fontSize="9.5" fontWeight="700" fill={C.cost}>곱은 같아도 비용·오판·비례성은 다르다</text>
       </g>
     </svg>
   );
@@ -137,7 +137,7 @@ export default function DeterrenceViz() {
               <rect x="376" y="240" width="212" height="42" rx="10" fill="#dc262612" stroke={C.cost} strokeWidth="1.2" />
               <text x="482" y="258" textAnchor="middle" fontSize="9.5" fontWeight="700" fill={C.cost}>확률 0.05 × 부담 180 = 9</text>
               <text x="482" y="274" textAnchor="middle" fontSize="8.8" fill="currentColor">오판·집행 비용과 비례성</text>
-              <text x="350" y="298" textAnchor="middle" fontSize="9.5" fontWeight="700" fill={C.cost}>같은 곱은 같은 정책을 뜻하지 않습니다</text>
+              <text x="350" y="298" textAnchor="middle" fontSize="9.5" fontWeight="700" fill={C.cost}>같은 곱이 같은 정책을 뜻하지는 않는다</text>
             </g>
           </svg>
         </>

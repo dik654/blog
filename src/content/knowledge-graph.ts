@@ -30939,7 +30939,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "집합적 결정",
     aliases: ["집합적 선택", "collective choice"],
     definition:
-      "한 사회에 하나만 존재할 수 있고 정해지면 반대한 사람에게도 적용되는 결정입니다. 각자 다른 답을 고를 수 있는 사적 선택과 달리 답이 하나로 수렴해야 하므로, 그 답을 정하는 절차와 강제할 힘이 별도로 필요해집니다.",
+      "한 사회에 하나만 존재할 수 있고 정해지면 반대한 사람에게도 적용되는 결정이다. 각자 다른 답을 고를 수 있는 사적 선택과 달리 답이 하나로 수렴해야 하므로, 그 답을 정하는 절차와 강제할 힘이 별도로 필요해진다.",
     canonicalHref: "/politics/polity/collective-choice-problem#overview",
   },
   "public-good": {
@@ -30949,7 +30949,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Public good · 공공재",
     aliases: ["비배제성", "비경합성", "공유자원", "클럽재"],
     definition:
-      "대가를 내지 않은 사람을 빼놓을 수 없고(비배제성) 한 사람이 더 누려도 남의 몫이 줄지 않는(비경합성) 재화입니다. 두 기준을 교차하면 사적재·공공재·공유자원·클럽재의 네 칸이 나오며, 배제 가능성은 기술에 따라 바뀌므로 고정된 분류가 아닙니다.",
+      "대가를 내지 않은 사람을 빼놓을 수 없고(비배제성) 한 사람이 더 누려도 남의 몫이 줄지 않는(비경합성) 재화다. 두 기준을 교차하면 사적재·공공재·공유자원·클럽재의 네 칸이 나오며, 배제 가능성은 기술에 따라 바뀌므로 고정된 분류가 아니다.",
     canonicalHref: "/politics/polity/collective-choice-problem#two-kinds-of-choice",
   },
   "free-rider-problem": {
@@ -30959,7 +30959,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Free rider problem · 무임승차",
     aliases: ["무임승차 문제"],
     definition:
-      "빼놓을 수 없는 재화에서는 기여하지 않아도 혜택을 받으므로 내지 않는 쪽이 개인에게 늘 유리해지는 구조입니다. 도덕의 문제가 아니라 유인 구조의 문제이며, 모두가 원하는 것이 아무도 내지 않아 만들어지지 않는 결과를 낳습니다.",
+      "빼놓을 수 없는 재화에서는 기여하지 않아도 혜택을 받으므로 내지 않는 쪽이 개인에게 늘 유리해지는 구조다. 도덕의 문제가 아니라 유인 구조의 문제이며, 모두가 원하는 것이 아무도 내지 않아 만들어지지 않는 결과를 낳는다.",
     canonicalHref: "/politics/polity/collective-choice-problem#free-riding",
   },
   "collective-action-scale": {
@@ -30969,7 +30969,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "집단 크기와 기여 유인",
     aliases: ["집합행동의 논리", "Olson"],
     definition:
-      "기여가 만든 혜택을 구성원 수로 나눈 몫이 개인이 실제로 회수하는 값이므로, 집단이 커질수록 기여 유인이 약해진다는 관계입니다. 사회 전체 기준의 판정(b > c)과 개인 기준의 판정(b/n > c)이 갈라지는 지점을 집단 크기가 정합니다.",
+      "기여가 만든 혜택을 구성원 수로 나눈 몫이 개인이 실제로 회수하는 값이므로, 집단이 커질수록 기여 유인이 약해진다는 관계다. 사회 전체 기준의 판정(b > c)과 개인 기준의 판정(b/n > c)이 갈라지는 지점을 집단 크기가 정한다.",
     canonicalHref: "/politics/polity/collective-choice-problem#free-riding",
   },
   "commons-self-governance": {
@@ -30979,7 +30979,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "공유자원의 자치 관리",
     aliases: ["Ostrom 설계 원칙", "자치 규칙"],
     definition:
-      "경계 확정·현지 조건에 맞는 규칙·이용자의 규칙 결정 참여·감시·단계적 제재·저렴한 분쟁 해결·조직할 권리 인정·중층 구조가 갖춰지면 외부 강제 없이도 공유자원이 오래 유지된다는 관찰입니다. 사례에서 반복된 공통점이지 성공의 충분조건은 아니며, 서로를 알아보고 계속 마주칠 수 있는 규모를 전제합니다.",
+      "경계 확정·현지 조건에 맞는 규칙·이용자의 규칙 결정 참여·감시·단계적 제재·저렴한 분쟁 해결·조직할 권리 인정·중층 구조가 갖춰지면 외부 강제 없이도 공유자원이 오래 유지된다는 관찰이다. 사례에서 반복된 공통점이지 성공의 충분조건은 아니며, 서로를 알아보고 계속 마주칠 수 있는 규모를 전제한다.",
     canonicalHref: "/politics/polity/collective-choice-problem#self-governance",
   },
   "coercion-as-provision": {
@@ -30989,7 +30989,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "강제를 통한 공급과 그 대가",
     aliases: ["강제 징수", "과세의 근거"],
     definition:
-      "내지 않는 사람에게서도 걷으면 무임승차 계산 자체가 사라져 공공재가 공급됩니다. 다만 그 힘은 공공재 이외의 용도로도 쓸 수 있으므로, 문제가 '어떻게 만드는가'에서 '누가 그 힘을 쥐고 어떻게 제어하는가'로 옮겨 갑니다.",
+      "내지 않는 사람에게서도 걷으면 무임승차 계산 자체가 사라져 공공재가 공급된다. 다만 그 힘은 공공재 이외의 용도로도 쓸 수 있으므로, 문제가 '어떻게 만드는가'에서 '누가 그 힘을 쥐고 어떻게 제어하는가'로 옮겨 간다.",
     canonicalHref: "/politics/polity/collective-choice-problem#coercion",
   },
   "coercion-monopoly": {
@@ -30999,7 +30999,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "강제력의 독점",
     aliases: ["폭력의 독점", "주권", "sovereignty"],
     definition:
-      "한 영토 안에서 강제할 수 있는 조직이 하나만 남고 그 조직의 판정이 최종이 되는 상태입니다. 좋은 배치여서가 아니라 다툼이 끝나려면 더 올라갈 데가 없는 자리가 있어야 하기 때문에 만들어지는 구조이며, 경쟁 부재·판정 승복·영토 범위 세 조건으로 성립 여부를 봅니다.",
+      "한 영토 안에서 강제할 수 있는 조직이 하나만 남고 그 조직의 판정이 최종이 되는 상태다. 좋은 배치여서가 아니라 다툼이 끝나려면 더 올라갈 데가 없는 자리가 있어야 하기 때문에 만들어지는 구조이며, 경쟁 부재·판정 승복·영토 범위 세 조건으로 성립 여부를 본다.",
     canonicalHref: "/politics/polity/state-and-legitimacy#why-monopoly",
   },
   "stationary-bandit-horizon": {
@@ -31009,7 +31009,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "시간지평과 약탈의 자제",
     aliases: ["정주형 약탈자", "stationary bandit"],
     definition:
-      "같은 곳에 계속 머물 작정인 지배자는 전부 빼앗으면 다음에 가져갈 것이 없어지므로 스스로 징수를 줄이고 생산을 늘려 주는 쪽을 택하게 된다는 논리입니다. 선의를 가정하지 않고도 최소한의 질서가 설명되지만, 시간지평이 짧아지면 같은 계산이 약탈 쪽으로 되돌아갑니다.",
+      "같은 곳에 계속 머물 작정인 지배자는 전부 빼앗으면 다음에 가져갈 것이 없어지므로 스스로 징수를 줄이고 생산을 늘려 주는 쪽을 택하게 된다는 논리다. 선의를 가정하지 않고도 최소한의 질서가 설명되지만, 시간지평이 짧아지면 같은 계산이 약탈 쪽으로 되돌아간다.",
     canonicalHref: "/politics/polity/state-and-legitimacy#protection-or-predation",
   },
   "political-legitimacy": {
@@ -31019,7 +31019,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "정당성",
     aliases: ["legitimacy", "정통성"],
     definition:
-      "사람들이 그 권위를 따르는 것이 마땅하다고 여겨 강제 없이도 순응하는 상태입니다. 전통·개인에 대한 믿음·정해진 절차 등 근거는 여러 가지이며, 어디까지나 '정당하다고 받아들여진다'는 사실 기술이지 그 권위가 옳다는 평가가 아닙니다.",
+      "사람들이 그 권위를 따르는 것이 마땅하다고 여겨 강제 없이도 순응하는 상태다. 전통·개인에 대한 믿음·정해진 절차 등 근거는 여러 가지이며, 어디까지나 '정당하다고 받아들여진다'는 사실 기술이지 그 권위가 옳다는 평가가 아니다.",
     canonicalHref: "/politics/polity/state-and-legitimacy#legitimacy",
   },
   "compliance-enforcement-threshold": {
@@ -31029,7 +31029,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "순응률과 집행 자원의 임계 관계",
     aliases: ["통치 비용", "집행 한계"],
     definition:
-      "필요한 집행 자원이 불응 비율에 비례해 늘어나므로, 가용 자원이 고정이면 유지 가능한 최소 순응률 1 − R̄/(Ne)이 존재한다는 관계입니다. 통치가 강제가 아니라 순응 위에 서 있고 강제는 나머지 소수를 다루는 장치임을 보여 줍니다.",
+      "필요한 집행 자원이 불응 비율에 비례해 늘어나므로, 가용 자원이 고정이면 유지 가능한 최소 순응률 1 − R̄/(Ne)이 존재한다는 관계다. 통치가 강제가 아니라 순응 위에 서 있고 강제는 나머지 소수를 다루는 장치임을 보여 준다.",
     canonicalHref: "/politics/polity/state-and-legitimacy#legitimacy",
   },
   "state-capacity": {
@@ -31039,7 +31039,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "국가 능력",
     aliases: ["state capacity", "징세 역량", "집행 역량"],
     definition:
-      "결정을 실제로 관철하는 실행 역량이며 정보·징세·집행 세 갈래로 나뉩니다. 세 갈래가 맞물려 있어 정보가 없으면 걷지 못하고 걷지 못하면 집행할 자원이 없으므로, 같은 법전을 가진 나라들이 전혀 다르게 굴러가는 이유가 됩니다.",
+      "결정을 실제로 관철하는 실행 역량이며 정보·징세·집행 세 갈래로 나뉜다. 세 갈래가 맞물려 있어 정보가 없으면 걷지 못하고 걷지 못하면 집행할 자원이 없으므로, 같은 법전을 가진 나라들이 전혀 다르게 굴러가는 이유가 된다.",
     canonicalHref: "/politics/polity/state-and-legitimacy#state-capacity",
   },
   "constitution-as-coordination": {
@@ -31049,7 +31049,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "조정 장치로서의 헌법",
     aliases: ["자기집행적 헌법", "self-enforcing constitution", "헌정주의"],
     definition:
-      "허용과 위반의 경계를 미리 공개해 흩어진 행위자들이 같은 사건을 위반 후보로 보고 대응을 조정하도록 돕는 장치입니다. 구속력은 종이 자체가 아니라 공통 신호와 독립 기관·정보·집행 능력의 결합에서 나오므로, 선이 모호하거나 위반이 알려지지 않거나 대응 능력이 없으면 같은 조문도 제약이 되지 못합니다.",
+      "허용과 위반의 경계를 미리 공개해 흩어진 행위자들이 같은 사건을 위반 후보로 보고 대응을 조정하도록 돕는 장치다. 구속력은 종이 자체가 아니라 공통 신호와 독립 기관·정보·집행 능력의 결합에서 나오므로, 선이 모호하거나 위반이 알려지지 않거나 대응 능력이 없으면 같은 조문도 제약이 되지 못한다.",
     canonicalHref: "/politics/constitution/constitutionalism-and-separation#why-paper-binds",
   },
   "separation-of-powers": {
@@ -31059,7 +31059,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "권력분립",
     aliases: ["삼권분립", "입법·행정·사법"],
     definition:
-      "일반 규칙을 정하는 일, 개별 사안에 적용해 실행하는 일, 규칙에 맞는지 최종 판정하는 일을 서로 다른 책임 경로에 배분해 한 행위자의 무제약 독점을 막는 원칙입니다. 체계에 따라 입법·행정의 인적 중첩은 있을 수 있으며, 모든 겸직을 금지하는 하나의 조직도를 뜻하지 않습니다.",
+      "일반 규칙을 정하는 일, 개별 사안에 적용해 실행하는 일, 규칙에 맞는지 최종 판정하는 일을 서로 다른 책임 경로에 배분해 한 행위자의 무제약 독점을 막는 원칙이다. 체계에 따라 입법·행정의 인적 중첩은 있을 수 있으며, 모든 겸직을 금지하는 하나의 조직도를 뜻하지 않는다.",
     canonicalHref: "/politics/constitution/constitutionalism-and-separation#separation",
   },
   "checks-and-balances": {
@@ -31069,7 +31069,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "견제와 균형",
     aliases: ["거부권", "탄핵", "동의 요건"],
     definition:
-      "갈라 둔 기관들이 서로의 결정에 끼어들 수단을 갖게 해 한쪽이 단독으로 관철하지 못하게 하는 장치입니다. 남용을 막는 것과 정상적인 변경을 막는 것이 같은 성질의 두 얼굴이라, 견제를 더할수록 바꿀 수 있는 범위가 함께 줄어듭니다.",
+      "갈라 둔 기관들이 서로의 결정에 끼어들 수단을 갖게 해 한쪽이 단독으로 관철하지 못하게 하는 장치다. 남용을 막는 것과 정상적인 변경을 막는 것이 같은 성질의 두 얼굴이라, 견제를 더할수록 바꿀 수 있는 범위가 함께 줄어든다.",
     canonicalHref: "/politics/constitution/constitutionalism-and-separation#checks",
   },
   "veto-player-winset": {
@@ -31079,7 +31079,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "거부권자와 통과 가능 영역",
     aliases: ["veto player", "winset", "교착"],
     definition:
-      "한 축·단봉 선호·만장일치의 단순 모형에서 각 거부권자는 현상유지보다 자기 이상점에 가까운 안에만 동의하므로 통과 가능한 정책은 승인 구간들의 교집합입니다. 거부권자를 더해도 교집합은 넓어질 수 없고, 현상유지가 양쪽 이상점 사이에 놓이면 교집합이 빌 수 있습니다.",
+      "한 축·단봉 선호·만장일치의 단순 모형에서 각 거부권자는 현상유지보다 자기 이상점에 가까운 안에만 동의하므로 통과 가능한 정책은 승인 구간들의 교집합이다. 거부권자를 더해도 교집합은 넓어질 수 없고, 현상유지가 양쪽 이상점 사이에 놓이면 교집합이 빌 수 있다.",
     canonicalHref: "/politics/constitution/constitutionalism-and-separation#checks",
   },
   "judicial-review": {
@@ -31089,7 +31089,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "위헌심사와 반다수결 난점",
     aliases: ["위헌법률심판", "judicial review"],
     definition:
-      "법률·공권력 행사가 헌법에 맞는지 심사하고 충돌하는 결정을 무효화하거나 적용하지 않는 제도입니다. 일반 법원의 분산 심사와 별도 기관의 집중 심사 등 형태가 다르며, 헌법 우위라는 정당화가 실제 제약이 되려면 심사 기관의 독립성과 판정 집행이 필요합니다.",
+      "법률·공권력 행사가 헌법에 맞는지 심사하고 충돌하는 결정을 무효화하거나 적용하지 않는 제도다. 일반 법원의 분산 심사와 별도 기관의 집중 심사 등 형태가 다르며, 헌법 우위라는 정당화가 실제 제약이 되려면 심사 기관의 독립성과 판정 집행이 필요하다.",
     canonicalHref: "/politics/constitution/constitutionalism-and-separation#judicial-review",
   },
   "constitutional-entrenchment": {
@@ -31099,7 +31099,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "헌법의 경성화",
     aliases: ["경성헌법", "개정 요건", "entrenchment"],
     definition:
-      "헌법 개정에 일반 법률보다 높은 문턱을 두어 제약을 먼저 없애는 우회로를 막는 장치입니다. 여러 동의 기관을 추가하는 방식과 한 집단의 특별다수를 요구하는 방식은 구별해야 하며, 문턱이 너무 낮으면 제약이 사라지고 너무 높으면 필요한 적응이 해석 변경이나 조문 무시로 우회할 수 있습니다.",
+      "헌법 개정에 일반 법률보다 높은 문턱을 두어 제약을 먼저 없애는 우회로를 막는 장치다. 여러 동의 기관을 추가하는 방식과 한 집단의 특별다수를 요구하는 방식은 구별해야 하며, 문턱이 너무 낮으면 제약이 사라지고 너무 높으면 필요한 적응이 해석 변경이나 조문 무시로 우회할 수 있다.",
     canonicalHref: "/politics/constitution/constitutionalism-and-separation#entrenchment",
   },
   "executive-survival-dependence": {
@@ -31109,7 +31109,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "행정부 생존의 의회 의존",
     aliases: ["생존의 분리", "separate survival", "신임 의존"],
     definition:
-      "정책 표결에서 졌다는 사실과 정부가 물러나는 일을 제도가 연결하는지를 묻습니다. 의회 신임을 잃어도 행정부가 독립된 임기를 유지하는지, 불신임으로 교체 경로가 열리는지가 정부 형태의 첫 갈림길입니다.",
+      "정책 표결에서 졌다는 사실과 정부가 물러나는 일을 제도가 연결하는지를 묻는다. 의회 신임을 잃어도 행정부가 독립된 임기를 유지하는지, 불신임으로 교체 경로가 열리는지가 정부 형태의 첫 갈림길이다.",
     canonicalHref: "/politics/constitution/government-forms#two-axes",
   },
   "dual-legitimacy": {
@@ -31119,7 +31119,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "이중 정통성",
     aliases: ["dual democratic legitimacy", "이중 정당성"],
     definition:
-      "별도의 선거 기원을 가진 대통령과 의회가 모두 국민의 위임을 주장할 수 있는 상태입니다. 헌법은 각 기관의 권한과 충돌 처리 절차를 정할 수 있지만 어느 쪽이 더 진짜 국민인지는 판정하지 않습니다.",
+      "별도의 선거 기원을 가진 대통령과 의회가 모두 국민의 위임을 주장할 수 있는 상태다. 헌법은 각 기관의 권한과 충돌 처리 절차를 정할 수 있지만 어느 쪽이 더 진짜 국민인지는 판정하지 않는다.",
     canonicalHref: "/politics/constitution/government-forms#presidential",
   },
   "fixed-term-rigidity": {
@@ -31129,7 +31129,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "고정 임기의 경직성",
     aliases: ["임기 경직성", "rigidity of fixed terms"],
     definition:
-      "행정부 수반의 임기가 미리 정해져 단순한 정책 반대만으로 교체되지 않는 성질입니다. 재직 기간을 예측 가능하게 하는 장점의 뒷면이며, 실제 중도 퇴진 경로는 탄핵·직무불능·소환·조기선거 등 각 헌법에서 따로 확인해야 합니다.",
+      "행정부 수반의 임기가 미리 정해져 단순한 정책 반대만으로는 교체되지 않는 성질이다. 재직 기간을 예측할 수 있게 하는 장점의 뒷면이며, 실제 중도 퇴진 경로는 탄핵·직무불능·소환·조기선거 등 각 헌법에서 따로 확인해야 한다.",
     canonicalHref: "/politics/constitution/government-forms#presidential",
   },
   "confidence-and-dissolution": {
@@ -31139,7 +31139,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "신임과 해산",
     aliases: ["불신임", "의회 해산", "vote of confidence"],
     definition:
-      "의회 다수가 정부를 교체하는 신임·불신임 절차와, 헌법이 정한 조건에서 총선으로 위임을 다시 묻는 해산 절차입니다. 불신임 요건, 후임 동시 선출 여부, 해산 주체와 시한에 따라 정부 안정성은 크게 달라집니다.",
+      "의회 다수가 정부를 교체하는 신임·불신임 절차와, 헌법이 정한 조건에서 총선으로 위임을 다시 묻는 해산 절차다. 불신임 요건, 후임 동시 선출 여부, 해산 주체와 시한에 따라 정부 안정성은 크게 달라진다.",
     canonicalHref: "/politics/constitution/government-forms#parliamentary",
   },
   "coalition-government": {
@@ -31149,7 +31149,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "연립정부",
     aliases: ["최소승리연합", "연정", "minimal winning coalition"],
     definition:
-      "단독 과반이 없을 때 여러 정당이 함께 과반을 만들어 세우는 정부입니다. 정부를 서게 하는 동시에 내각 안에 새 거부권자를 만들며, 빠져도 과반이 유지되는 참가자를 끼우면 나눌 몫만 늘어나므로 불필요한 참가자가 없는 조합이 우선 후보가 됩니다.",
+      "단독 과반이 없을 때 여러 정당이 함께 과반을 만들어 세우는 정부다. 정부를 서게 하는 동시에 내각 안에 새 거부권자를 만들며, 빠져도 과반이 유지되는 참가자를 끼우면 나눌 몫만 늘어나므로 불필요한 참가자가 없는 조합이 우선 후보가 된다.",
     canonicalHref: "/politics/constitution/government-forms#parliamentary",
   },
   "voting-power-index": {
@@ -31159,7 +31159,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "투표력 지수",
     aliases: ["Banzhaf 지수", "형식적 투표력", "결정적 연합"],
     definition:
-      "한 정당을 빼면 승리 연합이 패배로 바뀌는 경우의 수를 세어 정규화한 형식적 투표력 지표입니다. 의석 비율과 크게 어긋날 수 있지만 정책 거리·직위 배분·시간 압박을 반영하지 않으므로 실제 연립 협상력과 같다고 단정할 수 없습니다.",
+      "한 정당을 빼면 승리 연합이 패배로 바뀌는 경우의 수를 세어 정규화한 형식적 투표력 지표다. 의석 비율과 크게 어긋날 수 있지만 정책 거리·직위 배분·시간 압박을 반영하지 않으므로 실제 연립 협상력과 같다고 단정할 수 없다.",
     canonicalHref: "/politics/constitution/government-forms#power-index",
   },
   "semi-presidential-cohabitation": {
@@ -31169,7 +31169,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "준대통령제와 동거정부",
     aliases: ["이원집정부제", "cohabitation", "semi-presidentialism"],
     definition:
-      "별도 임기의 대통령과 의회에 책임지는 총리·내각이 함께 있는 이중 행정부입니다. 의회 다수가 대통령의 반대편이면 동거정부가 생길 수 있으며, 실제 권한 배분은 대통령·의회의 정부 해임권, 해산권, 정책 영역과 의석 분포를 함께 읽어야 알 수 있습니다.",
+      "별도 임기의 대통령과 의회에 책임지는 총리·내각이 함께 있는 이중 행정부다. 의회 다수가 대통령의 반대편이면 동거정부가 생길 수 있으며, 실제 권한 배분은 대통령·의회의 정부 해임권, 해산권, 정책 영역과 의석 분포를 함께 읽어야 알 수 있다.",
     canonicalHref: "/politics/constitution/government-forms#semi-presidential",
   },
   "district-magnitude": {
@@ -31179,7 +31179,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "선거구 크기",
     aliases: ["district magnitude", "선거구 정수", "소선거구·대선거구"],
     definition:
-      "한 선거구에서 뽑는 사람의 수입니다. 한 명만 뽑으면 한 자리를 여러 정당에 나눌 수 없지만, 여러 명을 뽑으면 득표율이 낮은 정당에도 의석이 돌아갈 여지가 생깁니다. 다만 여러 의석을 1등 정당에 모두 주는 방식도 있으므로, 선거구 크기만으로 비례성을 판단할 수는 없습니다.",
+      "한 선거구에서 뽑는 사람의 수다. 한 명만 뽑으면 한 자리를 여러 정당에 나눌 수 없지만, 여러 명을 뽑으면 득표율이 낮은 정당에도 의석이 돌아갈 여지가 생긴다. 다만 여러 의석을 1등 정당에 모두 주는 방식도 있으므로, 선거구 크기만으로 비례성을 판단할 수는 없다.",
     canonicalHref: "/politics/elections/electoral-systems#district-magnitude",
   },
   "electoral-threshold": {
@@ -31189,7 +31189,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "봉쇄조항",
     aliases: ["의석 배분 문턱", "electoral threshold", "저지조항"],
     definition:
-      "의석 배분에 참여하려면 넘어야 하는 최소 득표율이나 최소 지역구 의석 수입니다. 문턱을 넘지 못한 정당의 표가 다른 정당으로 직접 옮겨가지는 않습니다. 다만 남은 정당끼리 의석을 나누면서 상대적인 몫이 커지므로, 불비례가 오히려 커질 수 있습니다.",
+      "의석 배분에 참여하려면 넘어야 하는 최소 득표율이나 최소 지역구 의석 수다. 문턱을 넘지 못한 정당의 표가 다른 정당으로 직접 옮겨가지는 않는다. 다만 남은 정당끼리 의석을 나누면서 상대적인 몫이 커지므로, 불비례가 오히려 커질 수 있다.",
     canonicalHref: "/politics/elections/electoral-systems#district-magnitude",
   },
   "wasted-votes-and-duverger": {
@@ -31199,7 +31199,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "사표와 다수제의 두 효과",
     aliases: ["사표", "기계적 효과", "심리적 효과", "전략투표"],
     definition:
-      "한 선거구에서 한 명만 뽑는 제도에서 1등이 아닌 표가 의석으로 바뀌지 못하는 것이 첫째 효과이고, 그 사실을 아는 유권자가 당선 가능한 쪽으로 표를 옮기는 것이 둘째 효과입니다. 두 효과가 함께 정당 수를 줄이는 경향을 만들지만, 지지가 한 지역에 몰린 정당은 전국 득표가 작아도 계속 살아남습니다.",
+      "한 선거구에서 한 명만 뽑는 제도에서 1등이 아닌 표가 의석으로 바뀌지 못하는 것이 첫째 효과이고, 그 사실을 아는 유권자가 당선 가능한 쪽으로 표를 옮기는 것이 둘째 효과다. 두 효과가 함께 정당 수를 줄이는 경향을 만들지만, 지지가 한 지역에 몰린 정당은 전국 득표가 작아도 계속 살아남는다.",
     canonicalHref: "/politics/elections/electoral-systems#plurality",
   },
   "electoral-districting": {
@@ -31209,7 +31209,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "선거구 획정",
     aliases: ["게리맨더링", "경계 긋기", "몰아넣기와 흩기"],
     definition:
-      "선거구 경계를 어디에 긋는가이며, 다수제에서는 득표를 한 표도 바꾸지 않고 의석을 바꾸는 수단이 됩니다. 이기는 데 필요한 것이 1등이지 큰 표차가 아니므로 표가 몰려 있는 쪽이 손해를 보고, 그 성질을 의도적으로 쓰면 상대 지지자를 몇 곳에 몰아넣거나 여러 곳에 잘게 흩는 조작이 가능합니다.",
+      "선거구 경계를 어디에 긋는가이며, 다수제에서는 득표를 한 표도 바꾸지 않고 의석을 바꾸는 수단이 된다. 이기는 데 필요한 것이 1등이지 큰 표차가 아니므로 표가 몰려 있는 쪽이 손해를 보고, 그 성질을 의도적으로 쓰면 상대 지지자를 몇 곳에 몰아넣거나 여러 곳에 잘게 흩는 조작이 가능하다.",
     canonicalHref: "/politics/elections/electoral-systems#districting",
   },
   "highest-average-allocation": {
@@ -31219,7 +31219,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "최고평균 의석 배분",
     aliases: ["동트 방식", "생라그 방식", "제수 방식", "divisor method"],
     definition:
-      "각 정당의 득표를 1, 2, 3 …으로 나눈 몫을 큰 순서로 세우고, 의석 수만큼 고르는 방법입니다. 의석을 받은 정당은 다음 계산에서 더 큰 수로 득표를 나누므로 몫이 작아집니다. 그 몫이 충분히 줄어들면 아직 의석을 받지 못한 정당에도 차례가 옵니다.",
+      "각 정당의 득표를 1, 2, 3 …으로 나눈 몫을 큰 순서로 세우고, 의석 수만큼 고르는 방법이다. 의석을 받은 정당은 다음 계산에서 더 큰 수로 득표를 나누므로 몫이 작아진다. 그 몫이 충분히 줄어들면 아직 의석을 받지 못한 정당에도 차례가 온다.",
     canonicalHref: "/politics/elections/electoral-systems#proportional",
   },
   "disproportionality-index": {
@@ -31229,7 +31229,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "불비례 지수",
     aliases: ["최소제곱지수", "Gallagher 지수", "LSq"],
     definition:
-      "각 정당의 득표율과 의석률 차이를 제곱해 더한 뒤 반으로 나누고 제곱근을 취한 값이며, 0이면 득표와 의석이 완전히 일치합니다. 제곱하므로 큰 어긋남 하나가 작은 어긋남 여럿보다 무겁게 들어가고, 반으로 나누는 것은 하나의 왜곡이 더 받은 쪽과 덜 받은 쪽에서 두 번 세어지기 때문입니다.",
+      "각 정당의 득표율과 의석률 차이를 제곱해 더한 뒤 반으로 나누고 제곱근을 취한 값이며, 0이면 득표와 의석이 완전히 일치한다. 제곱하므로 큰 어긋남 하나가 작은 어긋남 여럿보다 무겁게 들어가고, 반으로 나누는 것은 하나의 왜곡이 더 받은 쪽과 덜 받은 쪽에서 두 번 세어지기 때문이다.",
     canonicalHref: "/politics/elections/electoral-systems#disproportionality",
   },
   "mixed-electoral-system": {
@@ -31239,7 +31239,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "혼합형 선거제",
     aliases: ["병립형", "연동형", "지역구와 비례대표"],
     definition:
-      "의석의 일부는 소선거구로, 나머지는 정당 득표에 따라 배분하는 제도입니다. 두 부분을 따로 계산해 더하면 지역구의 불비례가 그대로 남고, 정당 득표율로 전체를 먼저 정한 뒤 지역구에서 얻은 만큼을 빼서 채우면 전체가 비례에 가까워지므로, 같은 이름 아래 성격이 다른 두 제도가 있습니다.",
+      "의석의 일부는 소선거구로, 나머지는 정당 득표에 따라 배분하는 제도다. 두 부분을 따로 계산해 더하면 지역구의 불비례가 그대로 남고, 정당 득표율로 전체를 먼저 정한 뒤 지역구에서 얻은 만큼을 빼서 채우면 전체가 비례에 가까워지므로, 같은 이름 아래 성격이 다른 두 제도가 있다.",
     canonicalHref: "/politics/elections/electoral-systems#mixed",
   },
   "condorcet-cycle": {
@@ -31249,7 +31249,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "다수결의 순환",
     aliases: ["콩도르세 역설", "투표의 역설", "voting cycle"],
     definition:
-      "개인의 선호가 모두 이행적인데도 쌍별 다수결로 만든 집단의 순서가 앞뒤로 이어지지 않고 원을 그리는 현상입니다. 계산 착오나 유권자의 비합리성이 아니라 다수결이라는 연산 자체가 이행성을 보존하지 않는다는 사실이며, 콩도르세 승자가 없으면 반드시 이런 고리가 존재합니다.",
+      "개인의 선호가 모두 이행적인데도 쌍별 다수결로 만든 집단의 순서가 앞뒤로 이어지지 않고 원을 그리는 현상이다. 계산 착오나 유권자의 비합리성이 아니라 다수결이라는 연산 자체가 이행성을 보존하지 않는다는 사실이며, 모든 쌍의 승패가 무승부 없이 갈리는데 콩도르세 승자가 없으면 반드시 이런 고리가 존재한다.",
     canonicalHref: "/politics/elections/voting-paradoxes#cycle",
   },
   "agenda-control": {
@@ -31259,7 +31259,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "의사일정 통제",
     aliases: ["표결 순서", "상정권", "agenda setting"],
     definition:
-      "무엇을 언제 어떤 단위로 표결에 부칠지를 정하는 권한이며, 순환이 있을 때 우승자를 사실상 고르는 힘이 됩니다. 표를 한 장도 더 갖지 않고 결과를 바꾼다는 점에서 거부권과 짝을 이루지만, 결과를 막는 대신 후보 집합을 정한다는 점에서 방향이 반대입니다.",
+      "무엇을 언제 어떤 단위로 표결에 부칠지를 정하는 권한이며, 순환이 있을 때 우승자를 사실상 고르는 힘이 된다. 표를 한 장도 더 갖지 않고 결과를 바꾼다는 점에서 거부권과 짝을 이루지만, 결과를 막는 대신 후보 집합을 정한다는 점에서 방향이 반대다.",
     canonicalHref: "/politics/elections/voting-paradoxes#agenda",
   },
   "independence-of-irrelevant-alternatives": {
@@ -31269,7 +31269,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "무관한 대안으로부터의 독립",
     aliases: ["IIA", "제3안 독립성"],
     definition:
-      "두 선택지에 대한 사회의 판단이 그 둘에 대한 개인들의 판단에만 의존해야 한다는 조건입니다. 순위에 점수를 매겨 합산하는 방식은 아무도 두 안의 우열을 바꾸지 않았는데 셋째 안의 위치만 달라져도 승자가 뒤집히므로 이 조건을 어깁니다.",
+      "두 선택지에 대한 사회의 판단이 그 둘에 대한 개인들의 판단에만 의존해야 한다는 조건이다. 순위에 점수를 매겨 합산하는 방식은 아무도 두 안의 우열을 바꾸지 않았는데 셋째 안의 위치만 달라져도 승자가 뒤집히므로 이 조건을 어긴다.",
     canonicalHref: "/politics/elections/voting-paradoxes#other-rules",
   },
   "monotonicity-failure": {
@@ -31279,7 +31279,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "단조성 위반",
     aliases: ["지지가 늘어 지는 현상", "결선투표의 역설"],
     definition:
-      "어떤 후보가 이긴 상황에서 그 후보에 대한 지지가 늘었을 뿐인데 그 후보가 지게 되는 현상입니다. 중간 단계에서 후보를 떨어뜨리는 규칙에서 생기며, 1위 표가 늘어 탈락자가 바뀌면 결승에서 만나는 상대가 바뀌기 때문입니다.",
+      "어떤 후보가 이긴 상황에서 그 후보에 대한 지지가 늘었을 뿐인데 그 후보가 지게 되는 현상이다. 중간 단계에서 후보를 떨어뜨리는 규칙에서 생기며, 1위 표가 늘어 탈락자가 바뀌면 결승에서 만나는 상대가 바뀌기 때문이다.",
     canonicalHref: "/politics/elections/voting-paradoxes#other-rules",
   },
   "arrow-impossibility": {
@@ -31289,7 +31289,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "애로우 불가능성 정리",
     aliases: ["일반가능성정리", "Arrow's theorem"],
     definition:
-      "선택지가 셋 이상일 때 정의역의 무제한성·결과가 다시 순서일 것·전원일치 존중·무관한 대안으로부터의 독립·독재자 부재를 동시에 만족하는 집계 규칙은 없다는 정리입니다. 민주적 결정이 무의미하다는 뜻이 아니라, 어떤 선호 조합이 들어와도 저 조건들을 전부 지키라는 요구가 지나치다는 뜻입니다.",
+      "투표자가 유한하고 선택지가 셋 이상일 때 정의역의 무제한성·결과가 다시 순서일 것·전원일치 존중·무관한 대안으로부터의 독립·독재자 부재를 동시에 만족하는 집계 규칙은 없다는 정리다. 민주적 결정이 무의미하다는 뜻이 아니라, 어떤 선호 조합이 들어와도 저 조건들을 전부 지키라는 요구가 지나치다는 뜻이다.",
     canonicalHref: "/politics/elections/voting-paradoxes#arrow",
   },
   "single-peaked-preferences": {
@@ -31299,7 +31299,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "단일정점 선호",
     aliases: ["봉우리 하나", "single-peaked"],
     definition:
-      "선택지를 하나의 축 위에 늘어놓았을 때 각자가 자기 이상점에서 멀어질수록 단조롭게 싫어하는 선호의 모양입니다. 이 모양이 유지되면 다수결이 순환하지 않으므로, 순환을 막아 주는 것은 집계 규칙이 아니라 들어오는 선호의 구조입니다.",
+      "선택지를 하나의 축 위에 늘어놓았을 때 각자가 자기 이상점에서 멀어질수록 단조롭게 싫어하는 선호의 모양이다. 이 모양이 유지되면 다수결이 순환하지 않으므로, 순환을 막아 주는 것은 집계 규칙이 아니라 들어오는 선호의 구조다.",
     canonicalHref: "/politics/elections/voting-paradoxes#median-voter",
   },
   "median-voter-theorem": {
@@ -31309,7 +31309,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "중위 투표자 정리",
     aliases: ["중위 유권자", "median voter theorem"],
     definition:
-      "정책이 1차원이고 선호가 단일정점이면 이상점의 중위값이 어떤 다른 안과 붙어도 과반을 얻는다는 정리입니다. 왼쪽에서 도전하면 이상점이 중위 이상인 사람들이, 오른쪽에서 도전하면 이하인 사람들이 전부 중위를 택하고 그 집합에 중위 자신이 포함되기 때문입니다.",
+      "정책이 1차원이고 선호가 단일정점이면 이상점의 중위값이 어떤 다른 안과 붙어도 과반을 얻는다는 정리다. 왼쪽에서 도전하면 이상점이 중위 이상인 사람들이, 오른쪽에서 도전하면 이하인 사람들이 전부 중위를 택하고 그 집합에 중위 자신이 포함되기 때문이다.",
     canonicalHref: "/politics/elections/voting-paradoxes#median-voter",
   },
   "party-as-choice-reduction": {
@@ -31319,7 +31319,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "선택지 축소 장치로서의 정당",
     aliases: ["정당의 기능", "쟁점 차원 축소"],
     definition:
-      "여러 후보와 여러 쟁점을 몇 덩어리로 묶어 유권자의 탐색 비용과 입법부의 협상 비용을 줄이는 장치입니다. 쟁점이 몇 개의 축으로 압축될 수는 있지만 선호가 자동으로 단일정점이 되거나 순환이 사라지는 것은 아닙니다. 축에 올라타지 못한 쟁점은 표준 선택지에서 빠질 수 있습니다.",
+      "여러 후보와 여러 쟁점을 몇 덩어리로 묶어 유권자의 탐색 비용과 입법부의 협상 비용을 줄이는 장치다. 쟁점이 몇 개의 축으로 압축될 수는 있지만, 선호가 자동으로 단일정점이 되거나 순환이 사라지는 것은 아니다. 축에 올라타지 못한 쟁점은 표준 선택지에서 빠질 수 있다.",
     canonicalHref:
       "/politics/elections/parties-and-interest-groups#why-parties",
   },
@@ -31330,7 +31330,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "정당 표지의 정보 기능",
     aliases: ["정당 이름", "party label", "판단의 지름길"],
     definition:
-      "정당 이름 하나가 여러 쟁점의 입장을 한꺼번에 알려 주어 후보를 개별로 조사하지 않고도 판단이 서게 하는 기능입니다. 비용을 줄여 주는 만큼 표지와 실제 내용이 어긋나도 유권자가 알아채기 어렵다는 취약함을 함께 갖습니다.",
+      "정당 이름 하나가 여러 쟁점의 입장을 한꺼번에 알려 주어, 후보를 따로 조사하지 않고도 판단이 서게 하는 기능이다. 비용을 줄여 주는 만큼, 표지와 실제 내용이 어긋나도 유권자가 알아채기 어렵다는 취약함을 함께 갖는다.",
     canonicalHref:
       "/politics/elections/parties-and-interest-groups#why-parties",
   },
@@ -31341,7 +31341,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "정당 위치의 수렴과 그 한계",
     aliases: ["중앙 수렴", "공간 경쟁", "Downs 모형"],
     definition:
-      "정책이 한 축에 놓이고 두 정당이 표를 가장 많이 얻으려 하며 유권자가 가까운 정당을 고른다는 단순 모형에서, 상대보다 가운데에 가까운 쪽이 유리해 두 정당을 가운데로 미는 힘입니다. 기권, 정당 내부의 후보 선출, 여러 정책 축과 후보 신뢰가 들어오면 이 예측은 약해집니다.",
+      "정책이 한 축에 놓이고 두 정당이 표를 가장 많이 얻으려 하며 유권자가 가까운 정당을 고른다는 단순 모형에서, 상대보다 가운데에 가까운 쪽이 유리해 두 정당을 가운데로 미는 힘이다. 기권, 정당 내부의 후보 선출, 여러 정책 축과 후보 신뢰가 들어오면 이 예측은 약해진다.",
     canonicalHref:
       "/politics/elections/parties-and-interest-groups#competition",
   },
@@ -31352,7 +31352,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "집중된 이익과 분산된 비용",
     aliases: ["소수의 승리", "특혜의 비대칭"],
     definition:
-      "같은 총액이라도 혜택이 소수에게 몰리고 비용이 다수에게 흩어지면, 소수 한 사람의 행동 유인은 크고 다수 한 사람의 행동 유인은 작아집니다. 이 차이는 조직 가능성과 정치적 도달 가능성을 기울일 수 있지만, 요구가 옳은지나 실제 결정에서 이기는지를 그 자체로 정하지는 않습니다.",
+      "총액이 같아도 혜택이 소수에게 몰리고 비용이 다수에게 흩어지면, 소수 한 사람의 행동 유인은 크고 다수 한 사람의 행동 유인은 작아진다. 이 차이는 조직 가능성과 정치적 도달 가능성을 기울일 수 있지만, 요구가 옳은지나 실제 결정에서 이기는지를 그 자체로 정하지는 않는다.",
     canonicalHref:
       "/politics/elections/parties-and-interest-groups#who-organizes",
   },
@@ -31363,7 +31363,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "조직화 편향",
     aliases: ["대표되는 것과 되지 않는 것", "이익집단 편향"],
     definition:
-      "다른 목적으로 이미 모여 있는 집단은 새로 모일 비용을 다시 치르지 않으므로 같은 크기의 이해관계라도 더 쉽게 정치에 도달할 수 있다는 치우침입니다. 반대편에 기존 조직, 공론화, 제도적 대표가 있으면 차이는 줄어들 수 있습니다.",
+      "다른 목적으로 이미 모여 있는 집단은 새로 모일 비용을 다시 치르지 않으므로, 이해관계의 크기가 같아도 더 쉽게 정치에 도달할 수 있다는 치우침이다. 반대편에 기존 조직, 공론화, 제도적 대표가 있으면 차이는 줄어들 수 있다.",
     canonicalHref:
       "/politics/elections/parties-and-interest-groups#who-organizes",
   },
@@ -31374,7 +31374,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "지대 추구의 소모",
     aliases: ["지대 소모", "로비 경쟁", "rent dissipation"],
     definition:
-      "승리 확률이 자기 지출의 비중과 같고 경쟁자들의 조건이 같다는 단순 경합 모형에서, 특혜를 얻으려는 지출 합계가 경쟁자가 늘수록 특혜 가치 전체에 가까워진다는 결과입니다. 각자의 지출은 줄지만 합계는 (n−1)/n배로 늘어납니다. 실제 로비 지출을 그대로 예측하는 식은 아닙니다.",
+      "승리 확률이 자기 지출의 비중과 같고 경쟁자들의 조건이 같다는 단순 경합 모형에서, 특혜를 얻으려는 지출 합계가 경쟁자가 늘수록 특혜 가치 전체에 가까워진다는 결과다. 각자의 지출은 줄지만 합계는 (n−1)/n배로 늘어난다. 실제 로비 지출을 그대로 예측하는 식은 아니다.",
     canonicalHref:
       "/politics/elections/parties-and-interest-groups#rent-seeking",
   },
@@ -31385,7 +31385,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "규제 포획",
     aliases: ["포획", "회전문", "regulatory capture"],
     definition:
-      "규제 기관의 규칙과 결정이 규제 대상 산업의 이해관계에 지속적으로 치우치는 상태를 가리킵니다. 정보와 인력이 업계에서만 들어오는 구조는 그런 위험을 키우지만 그 사실만으로 포획이 입증되지는 않습니다. 반대 자료의 통로와 실제 결정의 방향까지 함께 확인해야 합니다.",
+      "규제 기관의 규칙과 결정이 규제 대상 산업의 이해관계에 지속적으로 치우치는 상태를 가리킨다. 정보와 인력이 업계에서만 들어오는 구조는 그런 위험을 키우지만, 그 사실만으로 포획이 입증되지는 않는다. 반대 자료의 통로와 실제 결정의 방향까지 함께 확인해야 한다.",
     canonicalHref: "/politics/elections/parties-and-interest-groups#capture",
   },
   "delegation-necessity": {
@@ -31395,7 +31395,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "위임의 불가피성",
     aliases: ["위임입법", "집행 위임"],
     definition:
-      "법률은 일반적인 문장이고 현실은 개별 사안이라, 사안의 양과 필요한 전문성과 변화의 속도 때문에 결정한 쪽이 직접 집행할 수 없다는 조건입니다. 그래서 문제는 맡길지 말지가 아니라 어떤 조건을 붙여 맡길지가 되며, 한국 헌법도 위임을 허용하되 범위를 구체적으로 정하도록 조건을 겁니다.",
+      "법률은 일반적인 문장이고 현실은 개별 사안이라, 사안의 양과 필요한 전문성과 변화의 속도 때문에 결정한 쪽이 직접 집행할 수 없다는 조건이다. 그래서 문제는 맡길지 말지가 아니라 어떤 조건을 붙여 맡길지가 되며, 한국 헌법도 위임을 허용하되 범위를 구체적으로 정하도록 조건을 건다.",
     canonicalHref:
       "/politics/governance/bureaucracy-and-implementation#why-delegate",
   },
@@ -31406,7 +31406,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "통치에서의 주인·대리인 어긋남",
     aliases: ["정보 비대칭", "숨은 정보", "숨은 행동"],
     definition:
-      "맡긴 쪽은 무엇을 원하는지 알고 맡은 쪽은 현장에서 무슨 일이 일어나는지 아는 상태이며, 가진 정보가 보이지 않는 갈래와 한 일이 보이지 않는 갈래로 나타납니다. 맡긴다는 것이 곧 자기가 하지 않는다는 뜻이므로 완전히 정직한 조직에서도 남습니다.",
+      "맡긴 쪽은 무엇을 원하는지 알고 맡은 쪽은 현장에서 무슨 일이 일어나는지 아는 상태이며, 가진 정보가 보이지 않는 갈래와 한 일이 보이지 않는 갈래로 나타난다. 맡긴다는 것이 곧 자기가 하지 않는다는 뜻이므로 완전히 정직한 조직에서도 남는다.",
     canonicalHref: "/politics/governance/bureaucracy-and-implementation#agency",
   },
   "rules-versus-discretion": {
@@ -31416,7 +31416,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "규칙과 재량의 맞바꿈",
     aliases: ["절차 통제", "행정 재량"],
     definition:
-      "미리 적어 둘수록 예측 가능성과 통제를 얻지만 규칙에 없는 사정에 대응할 여지를 잃고, 재량을 늘릴수록 예외 대응은 쉬워지지만 판정의 일관성과 사전 통제는 약해지는 관계입니다. 어느 한쪽을 고르는 문제가 아니라 사안의 정형성·결과 관찰 가능성·손해의 쏠림에 따라 경계를 정하는 문제입니다.",
+      "미리 적어 둘수록 예측 가능성과 통제를 얻지만 규칙에 없는 사정에 대응할 여지를 잃고, 재량을 늘릴수록 예외 대응은 쉬워지지만 판정의 일관성과 사전 통제는 약해지는 관계다. 어느 한쪽을 고르는 문제가 아니라 사안의 정형성·결과 관찰 가능성·손해의 쏠림에 따라 경계를 정하는 문제다.",
     canonicalHref:
       "/politics/governance/bureaucracy-and-implementation#rules-or-discretion",
   },
@@ -31427,7 +31427,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "일선의 재량",
     aliases: ["창구 재량", "현장 관행", "street-level bureaucracy"],
     definition:
-      "규칙이 모든 개별 사안과 처리 순서를 정해 주지 못하고 자원이 수요보다 부족할 때, 마지막 창구의 담당자가 만든 선별·순서·예외 처리 방식이 실제 정책의 일부가 되는 현상입니다. 규칙 위반과 같은 말이 아니며, 집행을 바꾸려면 법문뿐 아니라 이 자리의 사건 수·시간·정보 조건도 봐야 합니다.",
+      "규칙이 모든 개별 사안과 처리 순서를 정해 주지 못하고 자원이 수요보다 부족할 때, 마지막 창구의 담당자가 만든 선별·순서·예외 처리 방식이 실제 정책의 일부가 되는 현상이다. 규칙 위반과 같은 말이 아니며, 집행을 바꾸려면 법문뿐 아니라 이 자리의 사건 수·시간·정보 조건도 봐야 한다.",
     canonicalHref:
       "/politics/governance/bureaucracy-and-implementation#street-level",
   },
@@ -31438,7 +31438,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "측정 가능한 과업으로의 노력 쏠림",
     aliases: ["다중과업 왜곡", "지표 관리", "multitask distortion"],
     definition:
-      "한 사람이 맡은 일에 셀 수 있는 부분과 셀 수 없는 부분이 섞여 있고 둘이 같은 시간을 두고 다툴 때, 셀 수 있는 쪽에 건 보상을 올릴수록 셀 수 없는 쪽의 노력이 줄 수 있다는 결과입니다. 설명용 이차 비용 모형에서는 보상이 충분히 커지면 그 노력이 0에 닿고, 셀 수 없는 쪽의 가치가 더 크면 지표가 좋아지는 동안 전체 가치가 떨어질 수 있습니다.",
+      "한 사람이 맡은 일에 셀 수 있는 부분과 셀 수 없는 부분이 섞여 있고 둘이 같은 시간을 두고 다툴 때, 셀 수 있는 쪽에 건 보상을 올릴수록 셀 수 없는 쪽의 노력이 줄 수 있다는 결과다. 설명용 이차 비용 모형에서는 보상이 충분히 커지면 그 노력이 0에 닿고, 셀 수 없는 쪽의 가치가 더 크면 지표가 좋아지는 동안 전체 가치가 떨어질 수 있다.",
     canonicalHref:
       "/politics/governance/bureaucracy-and-implementation#measurement",
   },
@@ -31449,7 +31449,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "사전 통제와 사후 통제",
     aliases: ["감사", "국정조사", "조직 설계", "복수 기관"],
     definition:
-      "맡긴 쪽이 쓰는 네 가지 수단으로, 미리 조건을 거는 것·벌어진 뒤 확인하는 것·여럿에게 시켜 견주는 것·밖에서 보이게 하는 것입니다. 각각 규칙의 경직성, 높은 비용과 낮은 빈도, 중복과 기관 간 다툼, 감시하는 눈의 편중을 값으로 치릅니다.",
+      "맡긴 쪽이 쓰는 네 가지 수단으로, 미리 조건을 거는 것·벌어진 뒤 확인하는 것·여럿에게 시켜 견주는 것·밖에서 보이게 하는 것이다. 각각 규칙의 경직성, 높은 비용과 낮은 빈도, 중복과 기관 간 다툼, 감시하는 눈의 편중을 값으로 치른다.",
     canonicalHref:
       "/politics/governance/bureaucracy-and-implementation#control",
   },
@@ -31460,7 +31460,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "집행의 표류",
     aliases: ["결정과 결과의 간극", "implementation gap"],
     definition:
-      "결정문에 적힌 것과 실제로 일어난 것 사이에 남는 차이이며, 위임·재량·측정의 각 단계에서 조금씩 생긴 것이 쌓인 결과입니다. 누구의 태만이나 부패가 없어도 같은 차이가 남으므로, 태도 문제로 읽으면 실제로 고칠 수 있는 지점을 찾지 못합니다.",
+      "결정문에 적힌 것과 실제로 일어난 것 사이에 남는 차이이며, 위임·재량·측정의 각 단계에서 조금씩 생긴 것이 쌓인 결과다. 누구의 태만이나 부패가 없어도 같은 차이가 남으므로, 태도 문제로 읽으면 실제로 고칠 수 있는 지점을 찾지 못한다.",
     canonicalHref:
       "/politics/governance/bureaucracy-and-implementation#boundary",
   },
@@ -31471,7 +31471,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "국제 무정부",
     aliases: ["국제적 주권자의 부재", "anarchy"],
     definition:
-      "국가들 위에 국내 정부와 같은 자동적인 최종 판정·집행자가 없는 상태입니다. 질서·재판·중재가 전혀 없다는 뜻이 아니라, 그 권한과 집행 경로가 국가의 동의와 직접 대응에 기대므로 각국이 최악의 경우를 스스로 대비해야 한다는 뜻입니다.",
+      "국가들 위에 국내 정부와 같은 자동적인 최종 판정·집행자가 없는 상태다. 질서·재판·중재가 전혀 없다는 뜻이 아니라, 그 권한과 집행 경로가 국가의 동의와 직접 대응에 기대므로 각국이 최악의 경우를 스스로 대비해야 한다는 뜻이다.",
     canonicalHref: "/politics/governance/international-anarchy#no-sovereign",
   },
   "self-help-security": {
@@ -31481,7 +31481,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "자력구제",
     aliases: ["self-help", "스스로 지킴"],
     definition:
-      "최후에 기댈 곳이 자기 자신뿐인 상태이며, 언제나 싸운다는 뜻이 아니라 그 사실이 평시의 선택까지 바꾼다는 뜻입니다. 지금 아무도 공격할 뜻이 없어도 나중에 그럴 수 있다는 가능성만으로 대비에 자원을 쓰게 됩니다.",
+      "최후에 기댈 곳이 자기 자신뿐인 상태이며, 언제나 싸운다는 뜻이 아니라 그 사실이 평시의 선택까지 바꾼다는 뜻이다. 지금 아무도 공격할 뜻이 없어도 나중에 그럴 수 있다는 가능성만으로 대비에 자원을 쓰게 된다.",
     canonicalHref: "/politics/governance/international-anarchy#no-sovereign",
   },
   "security-dilemma": {
@@ -31491,7 +31491,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "안보 딜레마",
     aliases: ["security dilemma", "군비 경쟁의 구조"],
     definition:
-      "자기 안전을 높이려고 쓰는 수단의 상당수가 다른 나라의 안전을 떨어뜨려, 서로 나쁜 뜻이 없어도 양쪽이 자원을 더 쓰고 둘 다 덜 안전해지는 구조입니다. 상대의 의도를 정확히 알 수 없고 알더라도 그 의도가 유지된다는 보장이 없으므로 선의만으로는 벗어나지 못합니다.",
+      "자기 안전을 높이려고 쓰는 수단의 상당수가 다른 나라의 안전을 떨어뜨려, 서로 나쁜 뜻이 없어도 양쪽이 자원을 더 쓰고 둘 다 덜 안전해지는 구조다. 상대의 의도를 정확히 알 수 없고 알더라도 그 의도가 유지된다는 보장이 없으므로 선의만으로는 벗어나지 못한다.",
     canonicalHref:
       "/politics/governance/international-anarchy#security-dilemma",
   },
@@ -31502,7 +31502,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "미래의 그림자와 협력의 문턱",
     aliases: ["반복 게임", "할인인자 조건", "shadow of the future"],
     definition:
-      "같은 상대를 계속 만날 때 한 번 어겨서 얻는 것과 관계를 이어서 얻는 것을 견주면, 다음에 또 만날 몫이 (T−R)/(T−P)를 넘어야 협력이 스스로 선다는 결과입니다. 강제하는 자리 없이도 약속이 설 수 있지만, 관계가 짧거나 어겨서 얻는 것이 크면 같은 약속이라도 무너집니다.",
+      "같은 상대를 계속 만날 때 한 번 어겨서 얻는 것과 관계를 이어서 얻는 것을 견주면, 다음에 또 만날 몫이 (T−R)/(T−P)를 넘어야 협력이 스스로 선다는 결과다. 강제하는 자리 없이도 약속이 설 수 있지만, 관계가 짧거나 어겨서 얻는 것이 크면 같은 약속이라도 무너진다.",
     canonicalHref: "/politics/governance/international-anarchy#shadow",
   },
   "institutions-without-enforcement": {
@@ -31512,7 +31512,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "강제력 없는 국제 제도",
     aliases: ["국제기구", "검증 절차", "사안 연계"],
     definition:
-      "세계 정부처럼 약속을 대신 강제하기보다 약속을 지키는 계산을 바꾸는 장치입니다. 보고와 검증은 위반을 보이게 하고, 미리 정한 대응은 보복을 예측 가능하게 하며, 정기 회의와 사안 연계는 앞으로 잃을 가치를 키웁니다. 다만 이런 조건만으로 모든 합의의 준수가 보장되지는 않습니다.",
+      "세계 정부처럼 약속을 대신 강제하기보다 약속을 지키는 계산을 바꾸는 장치다. 보고와 검증은 위반을 보이게 하고, 미리 정한 대응은 보복을 예측 가능하게 하며, 정기 회의와 사안 연계는 앞으로 잃을 가치를 키운다. 다만 이런 조건만으로 모든 합의의 준수가 보장되지는 않는다.",
     canonicalHref: "/politics/governance/international-anarchy#institutions",
   },
   "relative-gains": {
@@ -31522,7 +31522,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "상대적 이득",
     aliases: ["누가 더 얻는가", "relative gains"],
     definition:
-      "둘 다 이익을 보는 합의라도 상대가 더 얻은 몫이 미래의 강압 능력으로 바뀔 수 있다고 보면 그 격차까지 따지는 판단입니다. 잠재적 위협 사이에서는 서로에게 이익인 거래도 막을 수 있지만, 이익 차이가 힘으로 바뀌기 어렵거나 상대의 힘이 자기 안전을 줄이지 않는 관계에서는 약해질 수 있습니다.",
+      "둘 다 이익을 보는 합의라도 상대가 더 얻은 몫이 미래의 강압 능력으로 바뀔 수 있다고 보면 그 격차까지 따지는 판단이다. 잠재적 위협 사이에서는 서로에게 이익인 거래도 막을 수 있지만, 이익 차이가 힘으로 바뀌기 어렵거나 상대의 힘이 자기 안전을 줄이지 않는 관계에서는 약해질 수 있다.",
     canonicalHref: "/politics/governance/international-anarchy#limits",
   },
   "two-level-game": {
@@ -31532,7 +31532,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "국내와 국제가 겹치는 협상",
     aliases: ["양면 게임", "비준 제약", "two-level game"],
     definition:
-      "협상 대표가 바깥에서는 상대국과 합의하고 안에서는 국내 비준을 얻어야 하는 구조입니다. 국내 통과 가능 범위가 좁으면 상대의 양보를 끌어낼 수도 있지만, 양국의 범위가 겹치지 않으면 합의 자체가 불가능하므로 좁을수록 언제나 유리한 것은 아닙니다.",
+      "협상 대표가 바깥에서는 상대국과 합의하고 안에서는 국내 비준을 얻어야 하는 구조다. 국내 통과 가능 범위가 좁으면 상대의 양보를 끌어낼 수도 있지만, 양국의 범위가 겹치지 않으면 합의 자체가 불가능하므로 좁을수록 언제나 유리한 것은 아니다.",
     canonicalHref: "/politics/governance/international-anarchy#limits",
   },
   "law-vs-command": {
@@ -31542,7 +31542,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "법적 권한과 개인적 요구의 구분",
     aliases: ["법과 협박의 구분", "권한을 확인할 수 있는 경로"],
     definition:
-      "법적 요구는 권한을 받은 기관이 앞서 마련된 기준과 절차 안에서 내리며, 요구하는 쪽도 그 범위에 묶이고 상대방은 근거를 다툴 수 있습니다. 모든 법적 결정이 일반 문장일 필요는 없지만 판결·허가·고지 같은 개별 결정도 일반 규칙이 부여한 권한과 기준에서 나와야 합니다.",
+      "법적 요구는 권한을 받은 기관이 앞서 마련된 기준과 절차 안에서 내리며, 요구하는 쪽도 그 범위에 묶이고 상대방은 근거를 다툴 수 있다. 모든 법적 결정이 일반 문장일 필요는 없지만 판결·허가·고지 같은 개별 결정도 일반 규칙이 부여한 권한과 기준에서 나와야 한다.",
     canonicalHref: "/law/legal-system/what-makes-law-law#command-vs-law",
   },
   "chain-of-validity": {
@@ -31552,7 +31552,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "효력의 사슬과 그 종결",
     aliases: ["효력 근거", "위임의 연쇄", "chain of validity"],
     definition:
-      "개별 처분과 하위 규칙은 상위 규칙이 준 권한과 정해진 절차 안에서 법적 효력을 얻습니다. 근거를 계속 거슬러 올라가면 더 높은 문서를 하나 더 찾는 대신, 공직자들이 무엇을 법의 최종 기준으로 실제 사용하는지 묻게 됩니다.",
+      "개별 처분과 하위 규칙은 상위 규칙이 준 권한과 정해진 절차 안에서 법적 효력을 얻는다. 근거를 계속 거슬러 올라가면 더 높은 문서를 하나 더 찾는 대신, 공직자들이 무엇을 법의 최종 기준으로 실제 사용하는지 묻게 된다.",
     canonicalHref: "/law/legal-system/what-makes-law-law#validity-chain",
   },
   "rule-of-recognition": {
@@ -31566,7 +31566,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "rule of recognition",
     ],
     definition:
-      "그 법체계에서 어떤 출처와 절차를 법의 기준으로 인정할지를 정하는 최종적인 사회적 규칙입니다. 헌법 위의 비밀 문서가 아니라 법원·의회·행정부의 공직자들이 헌법, 적법한 입법, 판례 등을 공통 기준으로 받아들여 실제 판단에 사용하는 관행입니다.",
+      "그 법체계에서 어떤 출처와 절차를 법의 기준으로 인정할지를 정하는 최종적인 사회적 규칙이다. 헌법 위의 비밀 문서가 아니라 법원·의회·행정부의 공직자들이 헌법, 적법한 입법, 판례 등을 공통 기준으로 받아들여 실제 판단에 사용하는 관행이다.",
     canonicalHref: "/law/legal-system/what-makes-law-law#validity-chain",
   },
   "formal-legality-conditions": {
@@ -31576,7 +31576,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "법치의 여덟 원칙",
     aliases: ["풀러의 여덟 원칙", "공개성", "명확성", "장래성"],
     definition:
-      "일반성·공개성·장래성·명확성·무모순·이행 가능성·안정성·집행 일치는 제정된 일반 규칙을 통해 통치하기 위한 풀러의 여덟 이상입니다. 순서대로 실행하는 알고리즘이나 모든 법의 보편적 필요충분조건이 아니라, 사람이 규칙을 보고 미리 행동을 맞출 수 있는지를 여러 방향에서 확인하는 법치의 원칙입니다.",
+      "일반성·공개성·장래성·명확성·무모순·이행 가능성·안정성·집행 일치는 제정된 일반 규칙을 통해 통치하기 위한 풀러의 여덟 이상이다. 순서대로 실행하는 알고리즘이나 모든 법의 보편적 필요충분조건이 아니라, 사람이 규칙을 보고 미리 행동을 맞출 수 있는지를 여러 방향에서 확인하는 법치의 원칙이다.",
     canonicalHref: "/law/legal-system/what-makes-law-law#form-conditions",
   },
   "congruence-of-text-and-enforcement": {
@@ -31586,7 +31586,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "조문과 집행의 일치",
     aliases: ["집행 일치", "관행이 규칙이 되는 현상"],
     definition:
-      "공식적으로 적어 둔 규칙과 공무원의 실제 집행이 서로 맞아야 한다는 법치의 원칙입니다. 둘이 계속 어긋나면 시민은 문서를 읽고도 결과를 예측하기 어려워지고, 공식 규칙보다 집행 관행을 눈치 보게 됩니다.",
+      "공식적으로 적어 둔 규칙과 공무원의 실제 집행이 서로 맞아야 한다는 법치의 원칙이다. 둘이 계속 어긋나면 시민은 문서를 읽고도 결과를 예측하기 어려워지고, 공식 규칙보다 집행 관행을 눈치 보게 된다.",
     canonicalHref: "/law/legal-system/what-makes-law-law#form-conditions",
   },
   "law-as-expectation-infrastructure": {
@@ -31596,7 +31596,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "예측을 떠받치는 장치로서의 법",
     aliases: ["예측 가능성", "행동 조정"],
     definition:
-      "공개되고 이해 가능하며 비교적 안정된 규칙은 시민과 기관이 서로의 행동을 예상하고 자기 선택을 조정하게 합니다. 이 기능은 법치의 중요한 가치이지만, 법적 효력이나 내용의 도덕적 정당성과 같은 판단은 아닙니다.",
+      "공개되고 이해 가능하며 비교적 안정된 규칙은 시민과 기관이 서로의 행동을 예상하고 자기 선택을 조정하게 한다. 이 기능은 법치의 중요한 가치이지만, 법적 효력이나 내용의 도덕적 정당성과 같은 판단은 아니다.",
     canonicalHref: "/law/legal-system/what-makes-law-law#why-form-matters",
   },
   "rules-versus-standards-timing": {
@@ -31606,7 +31606,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "규칙과 기준을 가르는 시점",
     aliases: ["사전과 사후", "ex ante · ex post"],
     definition:
-      "같은 목표를 담은 두 조문이 갈리는 지점은 내용이 아니라 법에 내용을 부여하는 작업이 개인의 행동 전에 이루어지는가 후에 이루어지는가입니다. 이 시점 하나에서 누가 비용을 치르는지, 언제 자기 위치를 알 수 있는지, 어긋남이 어디에 남는지가 전부 따라 나옵니다.",
+      "같은 목표를 담은 두 조문이 갈리는 지점은 내용이 아니라 법에 내용을 부여하는 작업이 개인의 행동 전에 이루어지는가 후에 이루어지는가다. 이 시점 하나에서 누가 비용을 치르는지, 언제 자기 위치를 알 수 있는지, 어긋남이 어디에 남는지가 전부 따라 나온다.",
     canonicalHref:
       "/law/legal-system/rules-standards-and-interpretation#two-timings",
   },
@@ -31617,7 +31617,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "규칙과 기준의 비용 갈림길",
     aliases: ["제정 비용과 적용 비용", "사안 수 문턱"],
     definition:
-      "미리 정해 두는 비용은 한 번이고 사건마다 판단하는 비용은 건수만큼 붙으므로, 사안 수가 c_R/(c_S − m)을 넘으면 미리 적어 두는 쪽이 싸집니다. 어긋남의 기대 손해가 판단 비용에 가까워지면 분모가 작아져 문턱이 크게 밀리고, 그 영역에서는 사안이 아무리 많아도 미리 적어 두면 손해입니다.",
+      "미리 정해 두는 비용은 한 번이고 사건마다 판단하는 비용은 건수만큼 붙으므로, 사안 수가 c_R/(c_S − m)을 넘으면 미리 적어 두는 쪽이 싸진다. 어긋남의 기대 손해가 판단 비용에 가까워지면 분모가 작아져 문턱이 크게 밀리고, 그 영역에서는 사안이 아무리 많아도 미리 적어 두면 손해다.",
     canonicalHref:
       "/law/legal-system/rules-standards-and-interpretation#cost-comparison",
   },
@@ -31628,7 +31628,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "확실한 구간과 회색 지대",
     aliases: ["핵심과 주변", "penumbra", "명확성의 실제 내용"],
     definition:
-      "같은 조문 안에 뜻이 정해진 두 구간과 그 사이의 정해지지 않은 구간이 함께 있습니다. 해석이 필요한지가 아니라 어디서부터 필요한지가 문제이며, 회색 구간의 넓이가 앞 글의 명확성 조건이 실제로 가리키는 것입니다.",
+      "같은 조문 안에 뜻이 정해진 두 구간과 그 사이의 정해지지 않은 구간이 함께 있다. 해석이 필요한지가 아니라 어디서부터 필요한지가 문제이며, 회색 구간의 넓이가 앞 글의 명확성 조건이 실제로 가리키는 것이다.",
     canonicalHref:
       "/law/legal-system/rules-standards-and-interpretation#interpretation",
   },
@@ -31639,7 +31639,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "법률 해석에 쓰는 근거",
     aliases: ["문언·체계·목적·입법 기록"],
     definition:
-      "문언의 통상적 의미를 출발점으로 삼고, 관련 조문과 법체계, 입법 목적과 연혁, 필요한 범위의 입법 자료를 함께 검토합니다. 어떤 근거를 허용하고 얼마나 무겁게 보는지는 나라의 법체계·해석 이론·사건에 따라 달라지므로 전 세계 공통의 고정 사다리로 다루면 안 됩니다.",
+      "문언의 통상적 의미를 출발점으로 삼고, 관련 조문과 법체계, 입법 목적과 연혁, 필요한 범위의 입법 자료를 함께 검토한다. 어떤 근거를 허용하고 얼마나 무겁게 보는지는 나라의 법체계·해석 이론·사건에 따라 달라지므로 전 세계 공통의 고정 사다리로 다루면 안 된다.",
     canonicalHref:
       "/law/legal-system/rules-standards-and-interpretation#interpretation",
   },
@@ -31650,7 +31650,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "흠결과 유추",
     aliases: ["법의 빈칸", "비슷한 조문 끌어오기"],
     definition:
-      "적용할 조문 자체가 없을 때 빠뜨린 것인지 일부러 두지 않은 것인지를 먼저 가르고, 빠뜨린 것이면 그 조문이 겨냥한 성질에서 같은 사안에 비슷한 조문을 끌어다 씁니다. 일부러 두지 않은 영역을 빈칸으로 보고 메우면 만드는 쪽이 정한 범위를 판단하는 쪽이 넓히는 일이 됩니다.",
+      "적용할 조문 자체가 없을 때 빠뜨린 것인지 일부러 두지 않은 것인지를 먼저 가르고, 빠뜨린 것이면 그 조문이 겨냥한 성질에서 같은 사안에 비슷한 조문을 끌어다 쓴다. 일부러 두지 않은 영역을 빈칸으로 보고 메우면 만드는 쪽이 정한 범위를 판단하는 쪽이 넓히는 일이 된다.",
     canonicalHref:
       "/law/legal-system/rules-standards-and-interpretation#gaps-and-analogy",
   },
@@ -31661,7 +31661,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "처벌을 넓히는 유추의 금지",
     aliases: ["죄형법정주의", "유추해석 금지"],
     definition:
-      "형벌 조항도 문언의 가능한 의미 안에서는 목적·연혁·관련 조문을 함께 볼 수 있지만, 그 범위를 넘어 피고인에게 불리한 새 처벌 근거를 유추로 만들 수는 없습니다. 침익적 행정처분과 조세처럼 명확한 법률상 근거가 필요한 영역에서도 불리한 확장과 유추가 엄격히 제한됩니다.",
+      "형벌 조항도 문언의 가능한 의미 안에서는 목적·연혁·관련 조문을 함께 볼 수 있지만, 그 범위를 넘어 피고인에게 불리한 새 처벌 근거를 유추로 만들 수는 없다. 침익적 행정처분과 조세처럼 명확한 법률상 근거가 필요한 영역에서도 불리한 확장과 유추가 엄격히 제한된다.",
     canonicalHref:
       "/law/legal-system/rules-standards-and-interpretation#gaps-and-analogy",
   },
@@ -31672,7 +31672,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "구속하는 이유와 곁들인 말",
     aliases: ["판결 이유", "방론", "ratio decidendi", "obiter dicta"],
     definition:
-      "영미법의 전형적인 설명에서는 결론에 필요했던 법적 이유와 중요한 사실이 다음 사건의 출발점이 되고, 결론에 필요하지 않았던 방론은 같은 구속력을 갖지 않습니다. 둘은 판결문에 이름표로 나뉘어 있지 않으므로 법적 질문·중요한 사실·결론을 지탱한 규칙을 함께 좁혀 읽어야 하며, 구분 방식과 효력은 법체계에 따라 달라집니다.",
+      "영미법의 전형적인 설명에서는 결론에 필요했던 법적 이유와 중요한 사실이 다음 사건의 출발점이 되고, 결론에 필요하지 않았던 방론은 같은 구속력을 갖지 않는다. 둘은 판결문에 이름표로 나뉘어 있지 않으므로 법적 질문·중요한 사실·결론을 지탱한 규칙을 함께 좁혀 읽어야 하며, 구분 방식과 효력은 법체계에 따라 달라진다.",
     canonicalHref: "/law/legal-system/precedent-and-legal-change#what-binds",
   },
   "reasons-for-precedent": {
@@ -31682,7 +31682,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "판례 효력의 체계별 차이",
     aliases: ["선례 구속", "stare decisis"],
     definition:
-      "판례의 힘은 나라, 관할, 심급, 같은 사건인지 다른 유사 사건인지에 따라 달라집니다. 한국은 해당 사건의 환송 기속력과 대법원 판례의 일반적 기준 기능을 구분하고, 미국 연방법원은 수직·수평 선례구속을 구분하며, 영국 대법원은 종전 결정을 보통 따르되 신중하게 이탈할 수 있습니다.",
+      "판례의 힘은 나라, 관할, 심급, 같은 사건인지 다른 유사 사건인지에 따라 달라진다. 한국은 해당 사건의 환송 기속력과 대법원 판례의 일반적 기준 기능을 구분하고, 미국 연방법원은 수직·수평 선례구속을 구분하며, 영국 대법원은 종전 결정을 보통 따르되 신중하게 이탈할 수 있다.",
     canonicalHref: "/law/legal-system/precedent-and-legal-change#why-follow",
   },
   distinguishing: {
@@ -31692,7 +31692,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "사실의 차이로 범위를 좁히기",
     aliases: ["구별", "선례의 사정거리"],
     definition:
-      "앞 사건에 없던 사정이 이 사건에 있고 그 사정이 앞 판단의 이유가 겨냥한 성질과 관련이 있으면, 앞 판단을 부정하지 않으면서 그 범위를 좁혀 적용하지 않는 방법입니다. 뒤집지 않고도 방향을 바꾸는 통로이지만, 반복되면 규칙이 예외의 목록으로 변해 예측이 다시 어려워집니다.",
+      "앞 사건에 없던 사정이 이 사건에 있고 그 사정이 앞 판단의 이유가 겨냥한 성질과 관련이 있으면, 앞 판단을 부정하지 않으면서 그 범위를 좁혀 적용하지 않는 방법이다. 뒤집지 않고도 방향을 바꾸는 통로이지만, 반복되면 규칙이 예외의 목록으로 변해 예측이 다시 어려워진다.",
     canonicalHref:
       "/law/legal-system/precedent-and-legal-change#distinguishing",
   },
@@ -31703,7 +31703,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "선례를 뒤집는 문턱",
     aliases: ["판례 변경", "stare decisis 요소"],
     definition:
-      "판례 변경은 현재 재판부가 다른 답을 선호한다는 이유만으로 정해지지 않습니다. 미국 연방대법원의 헌법 판례에서는 이유의 질, 적용 가능성, 관련 판결과의 일관성, 사실 이해의 변화, 신뢰 등을 비배타적으로 살피지만 고정된 점수나 가중치는 없습니다. 한국과 영국은 변경 권한과 절차를 별도로 확인해야 합니다.",
+      "판례 변경은 현재 재판부가 다른 답을 선호한다는 이유만으로 정해지지 않는다. 미국 연방대법원의 헌법 판례에서는 이유의 질, 적용 가능성, 관련 판결과의 일관성, 사실 이해의 변화, 신뢰 등을 비배타적으로 살피지만 고정된 점수나 가중치는 없다. 한국과 영국은 변경 권한과 절차를 별도로 확인해야 한다.",
     canonicalHref:
       "/law/legal-system/precedent-and-legal-change#when-to-overrule",
   },
@@ -31714,7 +31714,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "변경된 판단의 적용 시점",
     aliases: ["판례 변경의 소급효"],
     definition:
-      "판례를 바꾼 현재 사건, 아직 진행 중인 다른 사건, 이미 확정된 사건을 나눠 보아야 합니다. 새 판단이 각 묶음에 미치는 효과는 국가와 법 분야의 소급효·확정력·재심 규칙에 따라 달라지며, 판례 변경만으로 모든 확정판결이 자동 취소되는 것은 아닙니다.",
+      "판례를 바꾼 현재 사건, 아직 진행 중인 다른 사건, 이미 확정된 사건을 나눠 보아야 한다. 새 판단이 각 묶음에 미치는 효과는 국가와 법 분야의 소급효·확정력·재심 규칙에 따라 달라지며, 판례 변경만으로 모든 확정판결이 자동 취소되는 것은 아니다.",
     canonicalHref: "/law/legal-system/precedent-and-legal-change#retroactivity",
   },
   "enforceable-promise-filters": {
@@ -31724,7 +31724,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "법의 힘이 붙는 약속의 요건",
     aliases: ["계약의 성립", "합의·묶일 뜻·확정성·적법성"],
     definition:
-      "서로 같은 것을 말했는지, 법에 기대겠다는 뜻이 있었는지, 무엇을 언제 얼마에 할지가 정해졌는지, 금지된 것을 하기로 하지 않았는지를 차례로 거른 약속에만 법의 힘이 붙습니다. 전부에 힘을 붙이지 않는 이유는 약속의 값을 올리면 약속 자체가 줄어들기 때문입니다.",
+      "서로 같은 것을 말했는지, 법에 기대겠다는 뜻이 있었는지, 무엇을 언제 얼마에 할지가 정해졌는지, 금지된 것을 하기로 하지 않았는지를 차례로 거른 약속에만 법의 힘이 붙는다. 전부에 힘을 붙이지 않는 것은 약속의 값을 올리면 약속 자체가 줄어들기 때문이다.",
     canonicalHref:
       "/law/private-law/contract-and-enforceable-promise#which-promises",
   },
@@ -31735,7 +31735,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "시키는 것과 물리는 것",
     aliases: ["이행 강제", "손해배상", "구제 수단의 선택"],
     definition:
-      "약속을 어겼을 때 약속대로 하게 만들 것인지 하지 않은 대신 돈을 물릴 것인지의 선택입니다. 하게 만들려면 계속 감독해야 하고 사람에게 특정한 노동을 강제하는 문제가 붙으므로 돈이 기본이 되고, 돈으로 메울 수 없는 대상에 한해 이행을 시키는 쪽이 예외로 남습니다.",
+      "약속을 어겼을 때 약속대로 하게 만들 것인지 하지 않은 대신 돈을 물릴 것인지의 선택이다. 하게 만들려면 계속 감독해야 하고 사람에게 특정한 노동을 강제하는 문제가 붙으므로 영미법에서는 돈이 기본이 되며, 돈으로 메울 수 없는 대상에 한해 이행을 시키는 쪽이 예외로 남는다. 한국 민법은 채권자가 강제이행을 청구할 수 있게 한다.",
     canonicalHref:
       "/law/private-law/contract-and-enforceable-promise#remedy-choice",
   },
@@ -31746,7 +31746,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "배상액이 만드는 파기 유인",
     aliases: ["이행이익 배상", "효율적 계약파기"],
     definition:
-      "어기는 쪽은 이행 비용과 배상액을 견주고 사회는 이행 비용과 상대가 얻을 이익을 견주므로, 배상액을 상대 이익과 같게 두면 두 판정이 언제나 일치합니다. 배상이 작으면 안 해도 될 파기가 일어나고 크면 해야 할 파기가 막히며, 어긋나는 구간의 폭은 정확히 배상액과 상대 이익의 차이입니다.",
+      "어기는 쪽은 이행 비용과 배상액을 견주고 사회는 이행 비용과 상대가 얻을 이익을 견주므로, 배상액을 상대 이익과 같게 두면 두 판정이 언제나 일치한다. 배상이 작으면 안 해도 될 파기가 일어나고 크면 해야 할 파기가 막히며, 어긋나는 구간의 폭은 정확히 배상액과 상대 이익의 차이다.",
     canonicalHref: "/law/private-law/contract-and-enforceable-promise#damages",
   },
   "incomplete-contract": {
@@ -31756,7 +31756,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "다 적을 수 없는 계약",
     aliases: ["불완전계약", "계약의 빈칸"],
     definition:
-      "일어날 수 있는 일을 전부 떠올릴 수 없고 떠올려도 전부 적으면 협상이 끝나지 않으므로, 계약에는 반드시 빈칸이 남습니다. 당사자에게는 사안이 한 건뿐이라 미리 적어 두는 비용을 회수할 수 없다는 점이 앞 글의 계산으로 그대로 설명됩니다.",
+      "일어날 수 있는 일을 전부 떠올릴 수 없고 떠올려도 전부 적으면 협상이 끝나지 않으므로, 계약에는 반드시 빈칸이 남는다. 당사자에게는 사안이 한 건뿐이라 미리 적어 두는 비용을 회수할 수 없다는 점이 앞 글의 계산으로 그대로 설명된다.",
     canonicalHref: "/law/private-law/contract-and-enforceable-promise#incomplete",
   },
   "default-rules": {
@@ -31766,7 +31766,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "빈칸을 메우는 기본값",
     aliases: ["임의규정", "대체 가능한 초기값"],
     definition:
-      "법이 빈칸에 들어갈 내용을 미리 정해 두되 당사자가 다르게 적으면 그쪽을 따르는 장치입니다. 대부분의 당사자가 그 상황에서 합의했을 법한 내용으로 두면 예외적인 사람만 따로 적으면 되므로 전체가 치르는 비용이 가장 작아집니다.",
+      "법이 빈칸에 들어갈 내용을 미리 정해 두되 당사자가 다르게 적으면 그쪽을 따르는 장치다. 대부분의 당사자가 그 상황에서 합의했을 법한 내용으로 두면 예외적인 사람만 따로 적으면 되므로 전체가 치르는 비용이 가장 작아진다.",
     canonicalHref: "/law/private-law/contract-and-enforceable-promise#incomplete",
   },
   "information-forcing-default": {
@@ -31776,7 +31776,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "말하게 만드는 기본값",
     aliases: ["정보 유도형 임의규정"],
     definition:
-      "한쪽만 아는 사정이 있을 때 그쪽에 불리하게 기본값을 두어 먼저 알리고 따로 적게 만드는 설계입니다. 대부분이 원할 내용으로 두는 원칙과 목적이 다르며, 알리지 않으면 그 위험을 아는 쪽이 지게 하는 것이 요지입니다.",
+      "한쪽만 아는 사정이 있을 때 그쪽에 불리하게 기본값을 두어 먼저 알리고 따로 적게 만드는 설계다. 대부분이 원할 내용으로 두는 원칙과 목적이 다르며, 알리지 않으면 그 위험을 아는 쪽이 지게 하는 것이 요지다.",
     canonicalHref: "/law/private-law/contract-and-enforceable-promise#incomplete",
   },
   "erga-omnes-and-publicity": {
@@ -31786,7 +31786,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "누구에게나 미치는 힘과 공시",
     aliases: ["대세효", "점유와 등기", "물권의 공시"],
     definition:
-      "약속하지 않은 사람에게까지 의무를 지우려면 그 사람이 조금만 살펴보면 알 수 있는 상태여야 하므로, 누가 쥐고 있는지 또는 장부에 누구로 적혀 있는지로 밖에 드러나야 합니다. 도달 범위가 넓어지는 대가로 드러내는 비용과 거래 전 조사 부담이 함께 붙습니다.",
+      "약속하지 않은 사람에게까지 의무를 지우려면 그 사람이 조금만 살펴보면 알 수 있는 상태여야 하므로, 누가 쥐고 있는지 또는 장부에 누구로 적혀 있는지로 밖에 드러나야 한다. 도달 범위가 넓어지는 대가로 드러내는 비용과 거래 전 조사 부담이 함께 붙는다.",
     canonicalHref: "/law/private-law/property-and-entitlement#publicity",
   },
   "numerus-clausus": {
@@ -31796,7 +31796,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "권리 종류의 제한",
     aliases: ["물권법정주의", "목록 제한"],
     definition:
-      "누구에게나 주장할 수 있는 권리는 당사자가 새 종류를 만들 수 없고 미리 정해진 목록 안에서만 만들 수 있습니다. 종류가 열려 있으면 제삼자가 일일이 확인할 수 없어 알 수 있게 한다는 조건이 무너지기 때문이며, 목록이 좁으면 새로운 거래 방식이 막히므로 주기적으로 넓히는 입법이 필요해집니다.",
+      "누구에게나 주장할 수 있는 권리는 당사자가 새 종류를 만들 수 없고 미리 정해진 목록 안에서만 만들 수 있다. 종류가 열려 있으면 제삼자가 일일이 확인할 수 없어 알 수 있게 한다는 조건이 무너지기 때문이며, 목록이 좁으면 새로운 거래 방식이 막히므로 주기적으로 넓히는 입법이 필요해진다.",
     canonicalHref: "/law/private-law/property-and-entitlement#publicity",
   },
   "bundle-of-entitlements": {
@@ -31806,7 +31806,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "권능의 묶음으로서의 소유",
     aliases: ["사용·수익·처분·배제", "권능의 분리"],
     definition:
-      "소유는 하나의 덩어리가 아니라 쓰는 권능, 나오는 것을 가져가는 권능, 남을 배제하는 권능, 넘기거나 없앨 권능의 묶음이며 조각을 떼어 줄 수 있습니다. 세를 주는 것과 담보로 잡히는 것이 각각 다른 조각을 옮기는 일이고, 떼어 준 것을 빼고 남은 전부가 자기에게 돌아온다는 점이 소유의 강함입니다.",
+      "소유는 하나의 덩어리가 아니라 쓰는 권능, 나오는 것을 가져가는 권능, 남을 배제하는 권능, 넘기거나 없앨 권능의 묶음이며 조각을 떼어 줄 수 있다. 세를 주는 것과 담보로 잡히는 것이 각각 다른 조각을 옮기는 일이고, 떼어 준 것을 빼고 남은 전부가 자기에게 돌아온다는 점이 소유의 강함이다.",
     canonicalHref: "/law/private-law/property-and-entitlement#bundle",
   },
   "property-rule-vs-liability-rule": {
@@ -31816,7 +31816,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "사게 할 것인가 값을 매겨 옮길 것인가",
     aliases: ["재산규칙과 책임규칙", "보호 방식의 선택"],
     definition:
-      "협상 비용이 옮겨서 느는 값보다 작으면 당사자들이 사고팔 수 있으므로 동의를 요구하는 편이 낫고, 협상 비용이 더 크면 이득이 있는데도 옮겨 가지 못하므로 값을 매겨 옮기는 길이 대안이 됩니다. 다만 그 대안은 값을 잘못 잴 손해가 이득보다 작을 때만 성립합니다.",
+      "협상 비용이 옮겨서 느는 값보다 작으면 당사자들이 사고팔 수 있으므로 동의를 요구하는 편이 낫고, 협상 비용이 더 크면 이득이 있는데도 옮겨 가지 못하므로 값을 매겨 옮기는 길이 대안이 된다. 다만 그 대안은 값을 잘못 잴 손해가 이득보다 작을 때만 성립한다.",
     canonicalHref:
       "/law/private-law/property-and-entitlement#two-protections",
   },
@@ -31827,7 +31827,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "동의 없는 이전의 판정",
     aliases: ["공용수용", "긴급피난", "버티기 구조"],
     definition:
-      "한 사람이 버티면 전체가 멈추는 구조이거나 미리 동의를 받을 시간이 없어 협상이 구조적으로 막히는 구간에서, 값을 잴 수 있는 정도를 확인한 뒤 동의를 면제하고 값을 물어 주게 하는 판정입니다. 동의를 면제한 것이지 값을 면제한 것이 아니며, 그 길이 열려 있다는 사실 자체가 평소 협상의 상한을 누릅니다.",
+      "한 사람이 버티면 전체가 멈추는 구조이거나 미리 동의를 받을 시간이 없어 협상이 구조적으로 막히는 구간에서, 값을 잴 수 있는 정도를 확인한 뒤 동의를 면제하는 판정이다. 수용처럼 보상을 요구하는 제도는 값을 물어 주게 하는데, 동의를 면제한 것이지 값을 면제한 것이 아니며, 그 길이 열려 있다는 사실 자체가 평소 협상의 상한을 누른다.",
     canonicalHref:
       "/law/private-law/property-and-entitlement#forced-transfer",
   },
@@ -31838,7 +31838,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "손해는 난 자리에 남는다",
     aliases: ["기본값으로서의 무책임", "옮길 이유"],
     definition:
-      "법이 아무것도 하지 않으면 손해는 그것을 입은 사람에게 그대로 남으므로, 옮기려면 옮길 이유를 대야 합니다. 딱하다는 것만으로는 누구에게 옮길지가 정해지지 않고, 옮겨 받는 쪽이 그 사고를 막을 수 없었다면 옮겨서 얻는 것도 없습니다.",
+      "법이 아무것도 하지 않으면 손해는 입은 사람에게 그대로 남으므로, 옮기려면 옮길 이유를 대야 한다. 딱하다는 것만으로는 누구에게 옮길지가 정해지지 않고, 옮겨 받는 쪽이 그 사고를 막을 수 없었다면 옮겨서 얻는 것도 없다.",
     canonicalHref: "/law/private-law/tort-and-accident-cost#where-loss-sits",
   },
   "optimal-care-level": {
@@ -31848,7 +31848,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "멈출 자리로서의 주의 수준",
     aliases: ["한계 예방 비교", "B < PL", "Hand 공식"],
     definition:
-      "조치를 한 단계 올릴 때 드는 비용이 그 조치가 줄이는 기대 손해보다 작으면 해야 하고 크면 하지 않는 편이 낫습니다. 이 비교를 모든 단계에 적용하면 예방 비용과 남은 기대 손해의 합이 가장 작아지는 지점에 닿으며, 판정의 단위는 사람이 아니라 조치 하나입니다.",
+      "조치를 한 단계 올릴 때 드는 비용이 그 조치가 줄이는 기대 손해보다 작으면 해야 하고 크면 하지 않는 편이 낫다. 이 비교를 모든 단계에 적용하면 예방 비용과 남은 기대 손해의 합이 가장 작아지는 지점에 닿으며, 판정의 단위는 사람이 아니라 조치 하나다.",
     canonicalHref: "/law/private-law/tort-and-accident-cost#how-much-care",
   },
   "negligence-vs-strict-liability": {
@@ -31858,7 +31858,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "기준을 두는 책임과 결과만 보는 책임",
     aliases: ["과실 책임", "무과실 책임"],
     definition:
-      "정해진 만큼 조심했으면 면하게 하는 규칙과 결과만으로 물게 하는 규칙입니다. 앞쪽은 기준을 맞추려는 유인을 만들고 뒤쪽은 손해 전부를 자기 것으로 보게 만들며, 어느 쪽이 나은지는 누가 조심할 수 있는 사고인가에 달려 있습니다.",
+      "정해진 만큼 조심했으면 면하게 하는 규칙과 결과만으로 물게 하는 규칙이다. 앞쪽은 기준을 맞추려는 유인을 만들고 뒤쪽은 손해 전부를 자기 것으로 보게 만드는데, 어느 쪽이 나은지는 누가 조심할 수 있는 사고인가에 달려 있다.",
     canonicalHref: "/law/private-law/tort-and-accident-cost#which-rule",
   },
   "bilateral-care": {
@@ -31868,7 +31868,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "양쪽이 다 조심할 수 있는 사고",
     aliases: ["쌍방 주의", "유인의 배분"],
     definition:
-      "손해를 지게 될 쪽만 예방 계산을 하므로, 한쪽에 전부 지우는 규칙은 다른 쪽의 주의를 없앱니다. 기준을 두고 그 기준을 맞춘 사고의 손해를 당한 쪽에 남기면 양쪽이 모두 움직이지만, 이 결과는 기준이 옳게 잡혔을 때만 성립합니다.",
+      "손해를 지게 될 쪽만 예방 계산을 하므로, 한쪽에 전부 지우는 규칙은 다른 쪽의 주의를 없앤다. 기준을 두고 그 기준을 맞춘 사고의 손해를 당한 쪽에 남기면 양쪽이 모두 움직이지만, 이 결과는 기준이 옳게 잡혔을 때만 성립한다.",
     canonicalHref: "/law/private-law/tort-and-accident-cost#which-rule",
   },
   "scope-of-liability": {
@@ -31878,7 +31878,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "책임의 범위를 끊는 기준",
     aliases: ["상당인과관계", "예견 가능성", "보호 목적"],
     definition:
-      "사고에서 이어진 손해의 사슬을 어딘가에서 끊어야 하며, 기준은 빠뜨린 조치가 막으려던 종류의 위험인지와 그 손해가 예견할 수 있는 범위였는지입니다. 예견할 수 없던 것까지 물리면 예방 계산에 넣을 수 없었던 것을 부담하게 되어 조심하는 것과 무는 것의 연결이 끊어집니다.",
+      "사고에서 이어진 손해의 사슬은 어딘가에서 끊어야 하며, 기준은 빠뜨린 조치가 막으려던 종류의 위험인지와 그 손해가 예견할 수 있는 범위였는지다. 예견할 수 없던 것까지 물리면 예방 계산에 넣을 수 없었던 것을 떠안게 되어 조심하는 것과 무는 것의 연결이 끊어진다.",
     canonicalHref: "/law/private-law/tort-and-accident-cost#scope",
   },
   "hindsight-in-care-judgment": {
@@ -31888,7 +31888,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "사후에 재는 데서 오는 치우침",
     aliases: ["사후 판단 편향", "그때 알 수 있었던 정보"],
     definition:
-      "주의 판정에 들어가는 확률을 사고가 난 뒤에 재게 되므로, 그때는 아주 낮았던 확률이 지금 보면 충분히 높아 보입니다. 하지 않아도 됐을 조치를 했어야 한다고 판정하는 쪽으로 구조적으로 기울며, 그때 알 수 있었던 정보로 한정하는 절차가 이 치우침을 줄이는 장치입니다.",
+      "주의 판정에 들어가는 확률을 사고가 난 뒤에 재게 되므로, 그때는 아주 낮았던 확률이 지금 보면 충분히 높아 보인다. 하지 않아도 됐을 조치를 했어야 한다고 판정하는 쪽으로 구조적으로 기울며, 그때 알 수 있었던 정보로 한정하는 절차가 이 치우침을 줄이는 장치다.",
     canonicalHref: "/law/private-law/tort-and-accident-cost#scope",
   },
   "why-public-enforcement": {
@@ -31898,7 +31898,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "손실 회복과 공적 반응의 분리",
     aliases: ["공적 집행", "민사와 형사의 병존", "public enforcement"],
     definition:
-      "피해자의 손실을 되돌리는 일과 국가가 금지 위반을 조사·판단하고 강제력을 통제하는 일은 서로 다른 질문입니다. 배상과 반환이 가능해도 형사 절차가 자동으로 사라지지 않으며, 공적 필요가 있다는 사실만으로 피고인의 유죄가 증명되는 것도 아닙니다.",
+      "피해자의 손실을 되돌리는 일과 국가가 금지 위반을 조사·판단하고 강제력을 통제하는 일은 서로 다른 질문이다. 배상과 반환이 가능해도 형사 절차가 자동으로 사라지지 않으며, 공적 필요가 있다는 사실만으로 피고인의 유죄가 증명되는 것도 아니다.",
     canonicalHref: "/law/criminal-law/crime-and-punishment-purpose#overview",
   },
   "punishment-purposes": {
@@ -31908,7 +31908,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "형벌 목적의 네 묶음",
     aliases: ["응보", "억제", "무해화", "재활"],
     definition:
-      "응보는 형을 책임과 중대성에, 억제는 미래 행동 효과에, 무해화는 재범 기회 제한에, 재활은 행동을 바꾸는 처우에 맞춥니다. 대표적인 목적 묶음이지만 법제에 따라 비난의 표현·회복 등 다른 목적을 더하며, 이 목적들은 유죄를 증명하는 근거가 아니라 유죄 뒤 형의 종류와 정도를 정하는 근거입니다.",
+      "응보는 형을 책임과 중대성에, 억제는 미래 행동 효과에, 무해화는 재범 기회 제한에, 재활은 행동을 바꾸는 처우에 맞춘다. 대표적인 목적 묶음이지만 법제에 따라 비난의 표현·회복 등 다른 목적을 더하며, 이 목적들은 유죄를 증명하는 근거가 아니라 유죄 뒤 형의 종류와 정도를 정하는 근거다.",
     canonicalHref: "/law/criminal-law/crime-and-punishment-purpose#four-reasons",
   },
   "deterrence-product": {
@@ -31918,7 +31918,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "단위가 맞는 기대 제재 모형",
     aliases: ["기대효용 억제", "expected sanction", "제재 확률"],
     definition:
-      "행동의 기대효용을 U=G-pD(S)로 놓습니다. p는 적발·신원 확인·유죄·집행의 조건부 확률을 곱한 값이고, D(S)는 법정 제재를 이익 G와 같은 효용 단위의 부담으로 바꾼 함수입니다. 법정 형량과 이익을 그대로 빼는 공식이 아니며 위험 중립·정확한 확률 인식 같은 강한 가정 아래에서만 판정합니다.",
+      "행동의 기대효용을 U=G-pD(S)로 놓는다. p는 적발·신원 확인·유죄·집행의 조건부 확률을 곱한 값이고, D(S)는 법정 제재를 이익 G와 같은 효용 단위의 부담으로 바꾼 함수다. 법정 형량과 이익을 그대로 빼는 공식이 아니며 위험 중립·정확한 확률 인식 같은 강한 가정 아래에서만 판정한다.",
     canonicalHref: "/law/criminal-law/crime-and-punishment-purpose#deterrence",
   },
   "severity-substitution-limits": {
@@ -31928,7 +31928,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "확실성과 엄벌의 비대칭",
     aliases: ["엄벌의 한계", "certainty versus severity", "제재 인식"],
     definition:
-      "같은 pD(S)를 만드는 적발 가능성과 제재 부담은 인식, 비용, 오판 피해, 비례성에서 서로 다릅니다. 억제 실증 근거는 제재의 중함보다 검거 가능성에서 더 일관되지만, 이것도 모든 확률 단계와 범죄에 대한 보편 법칙이 아니라 측정 범위가 제한된 결론입니다.",
+      "같은 pD(S)를 만드는 적발 가능성과 제재 부담은 인식, 비용, 오판 피해, 비례성에서 서로 다르다. 억제 실증 근거는 제재의 중함보다 검거 가능성에서 더 일관되지만, 이것도 모든 확률 단계와 범죄에 대한 보편 법칙이 아니라 측정 범위가 제한된 결론이다.",
     canonicalHref: "/law/criminal-law/crime-and-punishment-purpose#why-severity-fails",
   },
   "marginal-deterrence": {
@@ -31938,7 +31938,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "한계 억제",
     aliases: ["형벌의 층", "marginal deterrence"],
     definition:
-      "덜 무거운 행위와 더 무거운 행위의 제재가 같으면 이미 앞쪽 행위를 한 사람이 더 큰 위해로 넘어가지 않을 추가 이유가 사라집니다. 제재 차이를 남겨 어디까지 할지도 억제한다는 생각이지만, 실제 형의 수준은 책임·비례·증거와 각 법제의 규칙을 함께 봐야 합니다.",
+      "덜 무거운 행위와 더 무거운 행위의 제재가 같으면 이미 앞쪽 행위를 한 사람이 더 큰 위해로 넘어가지 않을 추가 이유가 사라진다. 제재 차이를 남겨 어디까지 할지도 억제한다는 생각이지만, 실제 형의 수준은 책임·비례·증거와 각 법제의 규칙을 함께 봐야 한다.",
     canonicalHref: "/law/criminal-law/crime-and-punishment-purpose#marginal-deterrence",
   },
   "legality-in-criminal-law": {
@@ -31948,7 +31948,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "행위 전 법률과 예측 가능성",
     aliases: ["형벌 법률주의", "소급 처벌 금지", "nullum crimen sine lege"],
     definition:
-      "행위 당시 범죄와 처벌의 법적 근거가 있어야 하고, 법은 접근 가능하고 합리적으로 예측 가능해야 합니다. 이는 억제에 필요한 사전 고지뿐 아니라 자의적 기소·유죄·처벌을 막는 법치의 요구이며, 성문법과 판례의 구체적 관계는 법체계마다 다릅니다.",
+      "행위 당시 범죄와 처벌의 법적 근거가 있어야 하고, 법은 접근 가능하고 합리적으로 예측 가능해야 한다. 이는 억제에 필요한 사전 고지뿐 아니라 자의적 기소·유죄·처벌을 막는 법치의 요구이며, 성문법과 판례의 구체적 관계는 법체계마다 다르다.",
     canonicalHref: "/law/criminal-law/crime-and-punishment-purpose#legality",
   },
   "asymmetric-error-costs": {
@@ -31957,7 +31957,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "law",
     label: "오유죄와 오무죄의 두 방향",
     aliases: ["무고한 유죄", "잘못된 무죄", "two errors"],
-    definition: "하지 않은 사람을 유죄로 하는 오유죄와 실제로 한 사람을 무죄로 하는 오무죄는 서로 다른 권리·피해·안전 비용을 남깁니다. 어느 오류를 얼마나 경계할지는 자연법칙이 아니라 헌법·절차법·규범 판단이 정하며, 한쪽 오류가 다른 쪽보다 작다고 미리 가정할 수 없습니다.",
+    definition: "하지 않은 사람을 유죄로 하는 오유죄와 실제로 한 사람을 무죄로 하는 오무죄는 서로 다른 권리·피해·안전 비용을 남긴다. 어느 오류를 얼마나 경계할지는 자연법칙이 아니라 헌법·절차법·규범 판단이 정하며, 한쪽 오류가 다른 쪽보다 작다고 미리 가정할 수 없다.",
     canonicalHref: "/law/criminal-law/procedure-and-proof#two-errors",
   },
   "conviction-threshold": {
@@ -31966,7 +31966,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "law",
     label: "오류 비용의 장난감 문턱",
     aliases: ["결정이론 문턱", "stylized conviction threshold", "오류 비용 비"],
-    definition: "가상 사후확률 π와 두 오류를 같은 단위의 비용으로 표현할 수 있다고 두면 유죄 판정의 기대손실이 더 작은 조건은 π>r/(1+r)입니다. 오류 비용 비 r이 커질수록 문턱이 오르는 구조를 보이는 사고실험일 뿐, 합리적 의심 없는 증명을 백분율로 정의하거나 실제 법정 판정을 대신하지 않습니다.",
+    definition: "가상 사후확률 π와 두 오류를 같은 단위의 비용으로 표현할 수 있다고 두면 유죄 판정의 기대손실이 더 작은 조건은 π>r/(1+r)이다. 오류 비용 비 r이 커질수록 문턱이 오르는 구조를 보이는 사고실험일 뿐, 합리적 의심 없는 증명을 백분율로 정의하거나 실제 법정 판정을 대신하지 않는다.",
     canonicalHref: "/law/criminal-law/procedure-and-proof#threshold",
   },
   "burden-of-proof": {
@@ -31975,7 +31975,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "law",
     label: "무죄 추정·증명 책임·증명 기준",
     aliases: ["무죄 추정", "검사의 증명 책임", "합리적 의심 없는 증명"],
-    definition: "무죄 추정은 유죄 확정 전의 출발 상태, 증명 책임은 유죄를 주장하는 국가가 충분한 증거를 낼 의무, 증명 기준은 그 증거가 범죄사실을 합리적 의심 없이 뒷받침하는지의 문턱입니다. 서로 연결되지만 장난감 비용식에서 자동으로 나오는 규칙이 아니며 합리적 의심은 특정 백분율이 아닙니다.",
+    definition: "무죄 추정은 유죄 확정 전의 출발 상태, 증명 책임은 유죄를 주장하는 국가가 충분한 증거를 낼 의무, 증명 기준은 그 증거가 범죄사실을 합리적 의심 없이 뒷받침하는지의 문턱이다. 서로 연결되지만 장난감 비용식에서 자동으로 나오는 규칙이 아니며 합리적 의심은 특정 백분율이 아니다.",
     canonicalHref: "/law/criminal-law/procedure-and-proof#burden",
   },
   "evidence-exclusion": {
@@ -31984,7 +31984,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "law",
     label: "증거의 힘과 증거능력의 분리",
     aliases: ["위법수집증거", "강요된 자백", "증거능력"],
-    definition: "어떤 자료가 사실을 강하게 가리키는지와 법정에서 증거로 쓸 수 있는지는 별도 질문입니다. 강요된 자백에는 신뢰성과 권리·절차 문제가 함께 있고, 믿을 만해 보이는 물적 증거도 적법 절차를 위반해 수집했다면 법제의 배제 규칙이 적용될 수 있습니다.",
+    definition: "어떤 자료가 사실을 강하게 가리키는지와 법정에서 증거로 쓸 수 있는지는 별도 질문이다. 강요된 자백에는 신뢰성과 권리·절차 문제가 함께 있고, 믿을 만해 보이는 물적 증거도 적법 절차를 위반해 수집했다면 법제의 배제 규칙이 적용될 수 있다.",
     canonicalHref: "/law/criminal-law/procedure-and-proof#how-evidence",
   },
   "evidence-independence": {
@@ -31993,7 +31993,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "law",
     label: "증거의 공통 출처와 자백 보강",
     aliases: ["한 뿌리 증거", "증거 중복", "자백 보강 규칙"],
-    definition: "같은 CCTV에서 나온 두 보고서를 독립 관측처럼 세면 확신을 부풀릴 수 있다는 추론 문제와, 자백이 유일한 불리한 증거이면 유죄 증거로 삼지 못하게 하는 대한민국법의 보강 규칙은 구별해야 합니다. 후자는 모든 증거의 통계적 독립을 요구하는 일반 공식이 아닙니다.",
+    definition: "같은 CCTV에서 나온 두 보고서를 독립 관측처럼 세면 확신을 부풀릴 수 있다는 추론 문제와, 자백이 유일한 불리한 증거이면 유죄 증거로 삼지 못하게 하는 대한민국법의 보강 규칙은 구별해야 한다. 후자는 모든 증거의 통계적 독립을 요구하는 일반 공식이 아니다.",
     canonicalHref: "/law/criminal-law/procedure-and-proof#how-evidence",
   },
   "settlement-range": {
@@ -32003,7 +32003,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "재판 대안값이 만드는 합의 범위",
     aliases: ["합의 가능 범위", "협상 최저선과 최고선"],
     definition:
-      "청구인은 재판의 현재 기대가치에서 자기 부담을 뺀 값보다 낮은 제안을 거절하고, 상대방은 예상 지급액에 피할 자기 부담을 더한 값보다 높은 제안을 거절합니다. 두 대안값이 겹칠 때만 단순 금전 모형에서 합의 가능한 범위가 생깁니다.",
+      "청구인은 재판의 현재 기대가치에서 자기 부담을 뺀 값보다 낮은 제안을 거절하고, 상대방은 예상 지급액에 피할 자기 부담을 더한 값보다 높은 제안을 거절한다. 두 대안값이 겹칠 때만 단순 금전 모형에서 합의 가능한 범위가 생긴다.",
     canonicalHref: "/law/dispute-resolution/settlement-and-access#settlement-range",
   },
   "litigation-selection-effect": {
@@ -32013,7 +32013,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "재판 기록의 선택효과",
     aliases: ["소송 표본 편향", "판결 사건의 비무작위성"],
     definition:
-      "포기되거나 합의된 분쟁은 판결 기록에서 빠지므로 재판된 사건은 전체 분쟁의 무작위 표본이 아닙니다. 어떤 사건이 남는지는 비용, 정보 차이, 이해관계, 법적 불확실성과 전략에 따라 달라집니다.",
+      "포기되거나 합의된 분쟁은 판결 기록에서 빠지므로 재판된 사건은 전체 분쟁의 무작위 표본이 아니다. 어떤 사건이 남는지는 비용, 정보 차이, 이해관계, 법적 불확실성과 전략에 따라 달라진다.",
     canonicalHref: "/law/dispute-resolution/settlement-and-access#selection",
   },
   "shadow-of-judgment": {
@@ -32023,7 +32023,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "법적 대안이 협상에 드리우는 그림자",
     aliases: ["판결 대안의 그림자", "재판 전망을 통한 협상 영향"],
     definition:
-      "법 규칙과 증거가 예상 승소 가능성이나 인정 금액을 바꾸고, 그 값이 시간·비용·집행 가능성을 거쳐 재판 대안값이 되면서 실제 재판이 없어도 협상 범위를 움직이는 경로입니다.",
+      "법 규칙과 증거가 예상 승소 가능성이나 인정 금액을 바꾸고, 그 값이 시간·비용·집행 가능성을 거쳐 재판 대안값이 되면서 실제 재판이 없어도 협상 범위를 움직이는 경로다.",
     canonicalHref: "/law/dispute-resolution/settlement-and-access#shadow",
   },
   "access-and-cost": {
@@ -32033,7 +32033,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "법원 접근이 만드는 실질적 대안",
     aliases: ["재판 접근 비용", "권리의 실질적 사용 가능성"],
     definition:
-      "권리가 있어도 비용·시간·정보·언어·증거·집행 장벽이 크면 재판 대안값이 낮아져 더 불리한 합의를 하거나 청구를 포기할 수 있습니다. 소송구조와 간이 절차는 이 항목 중 일부를 바꾸지만 승소와 집행을 보장하지는 않습니다.",
+      "권리가 있어도 비용·시간·정보·언어·증거·집행 장벽이 크면 재판 대안값이 낮아져 더 불리한 합의를 하거나 청구를 포기할 수 있다. 소송구조와 간이 절차는 이 항목 중 일부를 바꾸지만 승소와 집행을 보장하지는 않는다.",
     canonicalHref: "/law/dispute-resolution/settlement-and-access#access",
   },
   "repeat-player": {
@@ -32043,7 +32043,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "여러 분쟁을 반복해서 상대하는 당사자",
     aliases: ["반복 소송 당사자", "미래 사건까지 계산하는 쪽"],
     definition:
-      "같은 유형의 분쟁을 반복해서 상대하는 쪽은 현재 사건의 금액뿐 아니라 정보 축적, 평판, 앞으로의 협상 기준과 판결 위험까지 계산할 수 있어 한 번만 참여하는 쪽과 다른 전략을 택할 수 있습니다.",
+      "같은 유형의 분쟁을 반복해서 상대하는 쪽은 현재 사건의 금액뿐 아니라 정보 축적, 평판, 앞으로의 협상 기준과 판결 위험까지 계산할 수 있어 한 번만 참여하는 쪽과 다른 전략을 택할 수 있다.",
     canonicalHref: "/law/dispute-resolution/settlement-and-access#boundary",
   },
   "scarcity-with-alternative-uses": {
@@ -39160,7 +39160,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "불교 인식론의 두 프라마나",
     aliases: ["Buddhist two pramāṇas"],
     definition:
-      "디그나가와 다르마키르티 계열이 지각과 추론을 두 기본 지식 수단으로 두고 말과 비교를 추론 관계 안에서 설명하는 분류다.",
+      "디그나가와 다르마키르티 계열이 지각과 추론을 두 기본 지식 수단으로 두고 말의 지식은 추론 관계 안에서 설명하며 비교는 따로 세우지 않는 분류다.",
     canonicalHref:
       "/philosophy/philosophy-history/classical-india-pramana-self-and-liberation#names",
   },
@@ -87985,98 +87985,98 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "public-good",
     relation: "prerequisite",
     reason:
-      "하나로 정해야 하는 결정이 왜 생기는지 알려면 대가를 안 낸 사람을 빼놓을 수 없는 재화의 성질부터 정의해야 합니다.",
+      "하나로 정해야 하는 결정이 왜 생기는지 알려면 대가를 안 낸 사람을 빼놓을 수 없는 재화의 성질부터 정의해야 한다.",
   },
   {
     from: "public-good",
     to: "free-rider-problem",
     relation: "produces",
     reason:
-      "빼놓을 수 없다는 성질에서 곧바로 내지 않는 쪽이 유리하다는 계산이 나오므로, 정의 자체가 문제를 만들어 냅니다.",
+      "빼놓을 수 없다는 성질에서 곧바로 내지 않는 쪽이 유리하다는 계산이 나오므로, 정의 자체가 문제를 만들어 낸다.",
   },
   {
     from: "free-rider-problem",
     to: "collective-action-scale",
     relation: "extends",
     reason:
-      "무임승차 유인이 집단 크기에 따라 얼마나 강해지는지를 수치로 표현한 것이 기여 조건 b/n > c입니다.",
+      "무임승차 유인이 집단 크기에 따라 얼마나 강해지는지를 수치로 표현한 것이 기여 조건 b/n > c다.",
   },
   {
     from: "commons-self-governance",
     to: "free-rider-problem",
     relation: "constrains",
     reason:
-      "기여 여부가 보이고 계속 마주치는 조건에서는 무임승차 계산의 전제가 깨져 자발적 유지가 성립합니다.",
+      "기여 여부가 보이고 계속 마주치는 조건에서는 무임승차 계산의 전제가 깨져 자발적 유지가 성립한다.",
   },
   {
     from: "collective-action-scale",
     to: "commons-self-governance",
     relation: "constrains",
     reason:
-      "자치 조건들이 모두 서로를 알아볼 수 있는 규모를 요구하므로, 집단이 커지면 그 조건 자체가 무너집니다.",
+      "자치 조건들이 모두 서로를 알아볼 수 있는 규모를 요구하므로, 집단이 커지면 그 조건 자체가 무너진다.",
   },
   {
     from: "collective-action-scale",
     to: "coercion-as-provision",
     relation: "produces",
     reason:
-      "규모가 커져 자발적 공급과 자치가 모두 어려워지면 내지 않는 사람에게서도 걷는 선택지만 남습니다.",
+      "규모가 커져 자발적 공급과 자치가 모두 어려워지면 내지 않는 사람에게서도 걷는 선택지만 남는다.",
   },
   {
     from: "coercion-as-provision",
     to: "collective-decision",
     relation: "constrains",
     reason:
-      "강제할 힘을 어디에 두고 누가 쓰는지가 다시 하나로 정해야 하는 결정이 되므로, 해법이 같은 종류의 문제를 한 층 위에서 되부릅니다.",
+      "강제할 힘을 어디에 두고 누가 쓰는지가 다시 하나로 정해야 하는 결정이 되므로, 해법이 같은 종류의 문제를 한 층 위에서 되부른다.",
   },
   {
     from: "public-good",
     to: "bank-failure-externality",
     relation: "contrasts",
     reason:
-      "둘 다 결정한 쪽과 비용을 치르는 쪽이 어긋나는 구조이지만, 한쪽은 혜택이 새어 과소 공급되고 다른 쪽은 손실이 새어 과소 대비된다는 점에서 방향이 반대입니다.",
+      "둘 다 결정한 쪽과 비용을 치르는 쪽이 어긋나는 구조이지만, 한쪽은 혜택이 새어 과소 공급되고 다른 쪽은 손실이 새어 과소 대비된다는 점에서 방향이 반대다.",
   },
   {
     from: "coercion-as-provision",
     to: "coercion-monopoly",
     relation: "prerequisite",
     reason:
-      "강제가 필요하다는 결론이 먼저 있어야 그 강제력을 어디에 두느냐는 질문이 성립합니다.",
+      "강제가 필요하다는 결론이 먼저 있어야 그 강제력을 어디에 두느냐는 질문이 성립한다.",
   },
   {
     from: "coercion-monopoly",
     to: "stationary-bandit-horizon",
     relation: "produces",
     reason:
-      "힘이 한 곳에 몰리면 그 조직이 머물지 떠날지에 따라 징수 수준이 달라지므로, 독점이 시간지평 문제를 만들어 냅니다.",
+      "힘이 한 곳에 몰리면 그 조직이 머물지 떠날지에 따라 징수 수준이 달라지므로, 독점이 시간지평 문제를 만들어 낸다.",
   },
   {
     from: "coercion-monopoly",
     to: "political-legitimacy",
     relation: "prerequisite",
     reason:
-      "따를 대상이 하나로 정해져야 그 권위를 마땅하다고 여기는지 아닌지를 물을 수 있습니다.",
+      "따를 대상이 하나로 정해져야 그 권위를 마땅하다고 여기는지 아닌지를 물을 수 있다.",
   },
   {
     from: "political-legitimacy",
     to: "compliance-enforcement-threshold",
     relation: "produces",
     reason:
-      "정당성이 자발적 순응률을 올리므로, 집행에 필요한 자원과 가용 자원의 부등식에 직접 들어갑니다.",
+      "정당성이 자발적 순응률을 올리므로, 집행에 필요한 자원과 가용 자원의 부등식에 직접 들어간다.",
   },
   {
     from: "state-capacity",
     to: "compliance-enforcement-threshold",
     relation: "constrains",
     reason:
-      "동원 가능한 집행 자원의 크기를 국가 능력이 정하므로, 같은 순응률에서도 능력이 낮으면 부등식이 깨집니다.",
+      "동원 가능한 집행 자원의 크기를 국가 능력이 정하므로, 같은 순응률에서도 능력이 낮으면 부등식이 깨진다.",
   },
   {
     from: "state-capacity",
     to: "coercion-monopoly",
     relation: "evaluates",
     reason:
-      "독점이 선언되었는지와 실제로 그 영토 전체에서 작동하는지는 다른 문제여서, 능력 지표로만 판정할 수 있습니다.",
+      "독점이 선언되었는지와 실제로 그 영토 전체에서 작동하는지는 다른 문제여서, 능력 지표로만 판정할 수 있다.",
   },
   {
     from: "settlement-finality",
@@ -88090,516 +88090,516 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "public-good",
     relation: "produces",
     reason:
-      "머물 작정인 지배자가 생산을 늘리려 도로와 치안을 제공하면, 자기 이익에서 출발한 선택이 결과적으로 공공재 공급이 됩니다.",
+      "머물 작정인 지배자가 생산을 늘리려 도로와 치안을 제공하면, 자기 이익에서 출발한 선택이 결과적으로 공공재 공급이 된다.",
   },
   {
     from: "compliance-enforcement-threshold",
     to: "constitution-as-coordination",
     relation: "prerequisite",
     reason:
-      "통치가 순응 위에 선다는 것을 알아야, 순응이 한꺼번에 무너질 가능성을 만드는 조정 장치가 왜 힘을 제약하는지 설명됩니다.",
+      "통치가 순응 위에 선다는 것을 알아야, 순응이 한꺼번에 무너질 가능성을 만드는 조정 장치가 왜 힘을 제약하는지 설명된다.",
   },
   {
     from: "constitution-as-coordination",
     to: "separation-of-powers",
     relation: "prerequisite",
     reason:
-      "행위자가 규칙 제정·집행·최종 판정을 독점하면 공통 신호가 실제 제동으로 이어지기 어려우므로 서로 다른 책임 경로가 필요합니다.",
+      "행위자가 규칙 제정·집행·최종 판정을 독점하면 공통 신호가 실제 제동으로 이어지기 어려우니 서로 다른 책임 경로가 필요하다.",
   },
   {
     from: "separation-of-powers",
     to: "checks-and-balances",
     relation: "extends",
     reason:
-      "기능만 갈라 두면 각자 자기 영역에서 마음대로 하게 되므로, 서로의 결정에 끼어들 수단을 더해야 실제 제약이 됩니다.",
+      "기능만 갈라 두면 각자 자기 영역에서 마음대로 하게 되므로, 서로의 결정에 끼어들 수단을 더해야 실제 제약이 된다.",
   },
   {
     from: "checks-and-balances",
     to: "veto-player-winset",
     relation: "produces",
     reason:
-      "승인이 필요한 사람이 늘어난다는 사실을 정책 축 위에 옮기면 통과 가능 영역이 교집합으로 줄어드는 관계가 나옵니다.",
+      "승인이 필요한 사람이 늘어난다는 사실을 정책 축 위에 옮기면 통과 가능 영역이 교집합으로 줄어드는 관계가 나온다.",
   },
   {
     from: "judicial-review",
     to: "checks-and-balances",
     relation: "extends",
     reason:
-      "위반 여부를 공적으로 선언하는 자리를 두어 조정 신호를 명확히 만들지만, 선출되지 않은 기관이라는 점에서 다른 견제 수단과 성격이 다릅니다.",
+      "위반 여부를 공적으로 선언하는 자리를 두어 조정 신호를 명확히 만들지만, 선출되지 않은 기관이라는 점에서 다른 견제 수단과 성격이 다르다.",
   },
   {
     from: "judicial-review",
     to: "constitution-as-coordination",
     relation: "constrains",
     reason:
-      "해석의 폭이 넓어지면 심사 기관이 선을 스스로 정하게 되어, 모두가 같은 판단을 공유한다는 조정 효과의 전제가 흐려집니다.",
+      "해석의 폭이 넓어지면 심사 기관이 선을 스스로 정하게 되어, 모두가 같은 판단을 공유한다는 조정 효과의 전제가 흐려진다.",
   },
   {
     from: "constitutional-entrenchment",
     to: "veto-player-winset",
     relation: "constrains",
     reason:
-      "개정 절차는 별도 동의 기관을 더하거나 집단 내부 정족수를 높여 현상유지 변경을 어렵게 하지만, 두 장치를 같은 변수로 취급해서는 안 됩니다.",
+      "개정 절차는 별도 동의 기관을 더하거나 집단 내부 정족수를 높여 현상유지 변경을 어렵게 하지만, 두 장치를 같은 변수로 취급해서는 안 된다.",
   },
   {
     from: "constitutional-entrenchment",
     to: "constitution-as-coordination",
     relation: "optimizes",
     reason:
-      "제약을 먼저 고치고 나서 행동하는 우회로를 막아, 문서에 그은 선이 실제로 선 역할을 하게 만듭니다.",
+      "제약을 먼저 고치고 나서 행동하는 우회로를 막아, 문서에 그은 선이 실제로 선 역할을 하게 만든다.",
   },
   {
     from: "state-capacity",
     to: "constitution-as-coordination",
     relation: "constrains",
     reason:
-      "정보와 집행이 닿지 않는 지역에서는 위반이 알려지지도 판정되지도 않으므로, 같은 조문이라도 조정 효과가 생기지 않습니다.",
+      "정보와 집행이 닿지 않는 지역에서는 위반이 알려지지도 판정되지도 않으므로, 같은 조문이라도 조정 효과가 생기지 않는다.",
   },
   {
     from: "separation-of-powers",
     to: "executive-survival-dependence",
     relation: "extends",
     reason:
-      "기능을 가른다는 같은 원칙 안에서, 가른 기관들의 생존을 서로 묶을지 말지가 체계를 실제로 갈라놓는 축입니다.",
+      "기능을 가른다는 같은 원칙 안에서, 가른 기관들의 생존을 서로 묶을지 말지가 체계를 실제로 갈라놓는 축이다.",
   },
   {
     from: "executive-survival-dependence",
     to: "dual-legitimacy",
     relation: "produces",
     reason:
-      "생존과 선거 기원이 분리되면 대통령과 의회가 각각 국민의 위임을 주장할 수 있게 됩니다.",
+      "생존과 선거 기원이 분리되면 대통령과 의회가 각각 국민의 위임을 주장할 수 있게 된다.",
   },
   {
     from: "executive-survival-dependence",
     to: "fixed-term-rigidity",
     relation: "produces",
     reason:
-      "신임과 무관하게 자리를 지킨다는 것은 임기가 미리 정해져 있고 중간에 바꿀 수 없다는 뜻입니다.",
+      "신임과 무관하게 자리를 지킨다는 것은 임기가 미리 정해져 있고 중간에 바꿀 수 없다는 뜻이다.",
   },
   {
     from: "executive-survival-dependence",
     to: "confidence-and-dissolution",
     relation: "produces",
     reason:
-      "생존이 의회에 매여 있으면 불신임과 해산이 교착을 푸는 일상적 절차가 됩니다.",
+      "생존이 의회에 매여 있으면 불신임과 해산이 교착을 푸는 일상적 절차가 된다.",
   },
   {
     from: "veto-player-winset",
     to: "dual-legitimacy",
     relation: "prerequisite",
     reason:
-      "거부권자가 둘이면 통과 가능 영역이 빌 수 있다는 계산을 알아야, 둘 다 물러나지 않는 상태가 왜 위험한지 설명됩니다.",
+      "거부권자가 둘이면 통과 가능 영역이 빌 수 있다는 계산을 알아야, 둘 다 물러나지 않는 상태가 왜 위험한지 설명된다.",
   },
   {
     from: "political-legitimacy",
     to: "dual-legitimacy",
     relation: "prerequisite",
     reason:
-      "정당성이 무엇을 낮추는 장치인지 알아야, 그 주장이 둘로 갈렸을 때 무엇이 사라지는지 볼 수 있습니다.",
+      "정당성이 무엇을 낮추는 장치인지 알아야, 그 주장이 둘로 갈렸을 때 무엇이 사라지는지 볼 수 있다.",
   },
   {
     from: "confidence-and-dissolution",
     to: "coalition-government",
     relation: "prerequisite",
     reason:
-      "정부가 과반의 신임 위에 서야 하므로, 단독 과반이 없으면 여러 정당이 함께 과반을 만들어야 합니다.",
+      "정부가 과반의 신임 위에 서야 하므로, 단독 과반이 없으면 여러 정당이 함께 과반을 만들어야 한다.",
   },
   {
     from: "coalition-government",
     to: "voting-power-index",
     relation: "produces",
     reason:
-      "어떤 조합이 과반을 만드는지를 전부 나열하면, 각 정당을 뺐을 때 승패가 뒤집히는 횟수라는 형식적 투표력 척도가 나옵니다.",
+      "어떤 조합이 과반을 만드는지를 전부 나열하면, 각 정당을 뺐을 때 승패가 뒤집히는 횟수라는 형식적 투표력 척도가 나온다.",
   },
   {
     from: "voting-power-index",
     to: "veto-player-winset",
     relation: "contrasts",
     reason:
-      "둘 다 누가 막을 수 있는가를 재지만, 하나는 정책 축 위의 위치로 재고 다른 하나는 정당 조합의 구조로 잽니다.",
+      "둘 다 누가 막을 수 있는가를 재지만, 하나는 정책 축 위의 위치로 재고 다른 하나는 정당 조합의 구조로 잰다.",
   },
   {
     from: "executive-survival-dependence",
     to: "semi-presidential-cohabitation",
     relation: "extends",
     reason:
-      "고정 임기 대통령과 의회 신임에 매인 총리의 생존 규칙을 따로 두면 이중 행정부가 만들어집니다.",
+      "고정 임기 대통령과 의회 신임에 매인 총리의 생존 규칙을 따로 두면 이중 행정부가 만들어진다.",
   },
   {
     from: "semi-presidential-cohabitation",
     to: "dual-legitimacy",
     relation: "extends",
     reason:
-      "기관 사이에 있던 이중 정통성이 행정부 내부로 들어와, 한 부서 안에서 두 위임이 맞서는 형태가 됩니다.",
+      "기관 사이에 있던 이중 정통성이 행정부 내부로 들어와, 한 부서 안에서 두 위임이 맞서는 형태가 된다.",
   },
   {
     from: "state-capacity",
     to: "semi-presidential-cohabitation",
     relation: "constrains",
     reason:
-      "조문이 같아도 실제 운용이 달라진다는 점이 여기서 다시 나타나며, 형태만으로 체제를 읽으면 안 되는 이유가 됩니다.",
+      "조문이 같아도 실제 운용이 달라진다는 점이 여기서 다시 나타나며, 형태만으로 체제를 읽으면 안 되는 이유가 된다.",
   },
   {
     from: "district-magnitude",
     to: "wasted-votes-and-duverger",
     relation: "constrains",
     reason:
-      "한 선거구에서 한 명만 뽑으면 의석을 여러 정당에 나눌 수 없고, 여기에 1등이 한 자리를 가져가는 단순다수 규칙이 결합하면 나머지 표가 의석으로 바뀌지 못합니다.",
+      "한 선거구에서 한 명만 뽑으면 의석을 여러 정당에 나눌 수 없고, 여기에 1등이 한 자리를 가져가는 단순다수 규칙이 결합하면 나머지 표가 의석으로 바뀌지 못한다.",
   },
   {
     from: "district-magnitude",
     to: "highest-average-allocation",
     relation: "prerequisite",
     reason:
-      "나눌 의석이 둘 이상일 때만 몫을 세워 배분하는 계산이 의미를 가지므로, 크기가 먼저 정해져야 합니다.",
+      "나눌 의석이 둘 이상일 때만 몫을 세워 배분하는 계산이 의미를 가지므로, 크기가 먼저 정해져야 한다.",
   },
   {
     from: "wasted-votes-and-duverger",
     to: "electoral-districting",
     relation: "produces",
     reason:
-      "1등만 의석을 가져가므로 표가 어디에 몰려 있는지가 의석을 바꾸고, 그 성질이 경계 긋기를 수단으로 만듭니다.",
+      "1등만 의석을 가져가므로 표가 어디에 몰려 있는지가 의석을 바꾸고, 그 성질이 경계 긋기를 수단으로 만든다.",
   },
   {
     from: "wasted-votes-and-duverger",
     to: "coalition-government",
     relation: "constrains",
     reason:
-      "1등이 아닌 표가 의석으로 이어지지 않으면 한 정당이 과반을 차지하기 쉬워지고, 연립정부를 협상할 가능성은 작아집니다.",
+      "1등이 아닌 표가 의석으로 이어지지 않으면 한 정당이 과반을 차지하기 쉬워지고, 연립정부를 협상할 가능성은 작아진다.",
   },
   {
     from: "electoral-threshold",
     to: "highest-average-allocation",
     relation: "constrains",
     reason:
-      "문턱을 넘지 못한 정당을 먼저 빼고 배분하므로, 같은 계산이라도 대상 집합이 달라집니다.",
+      "문턱을 넘지 못한 정당을 먼저 빼고 배분하므로, 같은 계산이라도 대상 집합이 달라진다.",
   },
   {
     from: "disproportionality-index",
     to: "wasted-votes-and-duverger",
     relation: "evaluates",
     reason:
-      "득표율과 의석률이 얼마나 어긋났는지를 하나의 수로 나타내 여러 제도를 같은 기준으로 비교합니다.",
+      "득표율과 의석률이 얼마나 어긋났는지를 하나의 수로 나타내 여러 제도를 같은 기준으로 비교한다.",
   },
   {
     from: "disproportionality-index",
     to: "highest-average-allocation",
     relation: "evaluates",
     reason:
-      "나누는 수를 무엇으로 두느냐에 따라 달라진 결과를 같은 척도 위에서 비교할 수 있게 합니다.",
+      "나누는 수를 무엇으로 두느냐에 따라 달라진 결과를 같은 척도 위에서 비교할 수 있게 한다.",
   },
   {
     from: "electoral-threshold",
     to: "disproportionality-index",
     relation: "constrains",
     reason:
-      "문턱 바로 아래에서 떨어진 표가 통째로 배분에서 빠지므로, 정당 수를 줄이려던 장치가 지수를 올리기도 합니다.",
+      "문턱 바로 아래에서 떨어진 표가 통째로 배분에서 빠지므로, 정당 수를 줄이려던 장치가 지수를 올리기도 한다.",
   },
   {
     from: "district-magnitude",
     to: "mixed-electoral-system",
     relation: "extends",
     reason:
-      "전체 의석을 지역구와 비례대표로 나누고 각각 다른 배분 규칙을 적용하면 혼합형 선거제가 됩니다.",
+      "전체 의석을 지역구와 비례대표로 나누고 각각 다른 배분 규칙을 적용하면 혼합형 선거제가 된다.",
   },
   {
     from: "constitutional-entrenchment",
     to: "mixed-electoral-system",
     relation: "constrains",
     reason:
-      "선거 제도를 헌법이 아니라 법률에 맡기면 개정 문턱이 낮아, 그 제도로 당선된 사람들이 과반으로 규칙을 고칠 수 있습니다.",
+      "선거 제도를 헌법이 아니라 법률에 맡기면 개정 문턱이 낮아, 그 제도로 당선된 사람들이 과반으로 규칙을 고칠 수 있다.",
   },
   {
     from: "voting-power-index",
     to: "district-magnitude",
     relation: "prerequisite",
     reason:
-      "의석이 협상력을 정한다는 것을 본 뒤에야, 그 의석을 만들어 내는 규칙을 따로 볼 이유가 생깁니다.",
+      "의석이 협상력을 정한다는 것을 본 뒤에야, 그 의석을 만들어 내는 규칙을 따로 볼 이유가 생긴다.",
   },
   {
     from: "disproportionality-index",
     to: "condorcet-cycle",
     relation: "contrasts",
     reason:
-      "앞 글은 규칙이 표를 얼마나 비트는지를 쟀고, 여기서는 규칙이 답을 내놓기는 하는지를 묻습니다.",
+      "앞 글은 규칙이 표를 얼마나 비트는지를 쟀고, 여기서는 규칙이 답을 내놓기는 하는지를 묻는다.",
   },
   {
     from: "condorcet-cycle",
     to: "agenda-control",
     relation: "produces",
     reason:
-      "모두를 이기는 안이 없으면 어느 둘을 먼저 붙이느냐가 우승자를 정하게 됩니다.",
+      "모두를 이기는 안이 없으면 어느 둘을 먼저 붙이느냐가 우승자를 정하게 된다.",
   },
   {
     from: "agenda-control",
     to: "veto-player-winset",
     relation: "contrasts",
     reason:
-      "둘 다 표를 더 갖지 않고 결과를 바꾸지만, 하나는 후보 집합을 정하고 다른 하나는 통과를 막습니다.",
+      "둘 다 표를 더 갖지 않고 결과를 바꾸지만, 하나는 후보 집합을 정하고 다른 하나는 통과를 막는다.",
   },
   {
     from: "condorcet-cycle",
     to: "independence-of-irrelevant-alternatives",
     relation: "prerequisite",
     reason:
-      "쌍별 다수결이 무너지는 것을 본 뒤에야 순위 점수제로 바꿔 보게 되고, 거기서 이 조건이 깨지는 것이 드러납니다.",
+      "쌍별 다수결이 무너지는 것을 본 뒤에야 순위 점수제로 바꿔 보게 되고, 거기서 이 조건이 깨지는 것이 드러난다.",
   },
   {
     from: "condorcet-cycle",
     to: "monotonicity-failure",
     relation: "prerequisite",
     reason:
-      "같은 이유로 결선투표로 바꿔 보게 되고, 중간 탈락이 있는 규칙에서 이 현상이 나옵니다.",
+      "같은 이유로 결선투표로 바꿔 보게 되고, 중간 탈락이 있는 규칙에서 이 현상이 나온다.",
   },
   {
     from: "independence-of-irrelevant-alternatives",
     to: "arrow-impossibility",
     relation: "prerequisite",
     reason:
-      "정리를 이루는 다섯 조건 가운데 실제 규칙들이 가장 자주 어기는 조건이라, 이것을 먼저 보아야 정리의 무게가 읽힙니다.",
+      "정리를 이루는 다섯 조건 가운데 실제 규칙들이 가장 자주 어기는 조건이라, 이것을 먼저 보아야 정리의 무게가 읽힌다.",
   },
   {
     from: "monotonicity-failure",
     to: "arrow-impossibility",
     relation: "prerequisite",
     reason:
-      "규칙을 바꿀 때마다 다른 것이 깨진다는 경험이 쌓여야 그것이 우연이 아니라는 결론이 필요해집니다.",
+      "규칙을 바꿀 때마다 다른 것이 깨진다는 경험이 쌓여야 그것이 우연이 아니라는 결론이 필요해진다.",
   },
   {
     from: "single-peaked-preferences",
     to: "arrow-impossibility",
     relation: "constrains",
     reason:
-      "정의역을 이 모양의 선호로 제한하면 정리의 전제 하나가 빠지므로 불가능성이 성립하지 않습니다.",
+      "정의역을 이 모양의 선호로 제한하면 정리의 전제 하나가 빠지므로 불가능성이 성립하지 않는다.",
   },
   {
     from: "single-peaked-preferences",
     to: "median-voter-theorem",
     relation: "prerequisite",
     reason:
-      "가까울수록 낫다는 말이 성립해야 거리 비교가 곧 선호 비교가 되어 중위의 승리를 증명할 수 있습니다.",
+      "가까울수록 낫다는 말이 성립해야 거리 비교가 곧 선호 비교가 되어 중위의 승리를 증명할 수 있다.",
   },
   {
     from: "median-voter-theorem",
     to: "condorcet-cycle",
     relation: "constrains",
     reason:
-      "중위가 모든 도전을 이긴다는 것은 콩도르세 승자가 존재한다는 뜻이므로 고리가 생길 수 없습니다.",
+      "중위가 모든 도전을 이긴다는 것은 콩도르세 승자가 존재한다는 뜻이므로 고리가 생길 수 없다.",
   },
   {
     from: "veto-player-winset",
     to: "median-voter-theorem",
     relation: "prerequisite",
     reason:
-      "정책을 하나의 축 위에 놓고 이상점과 거리로 선호를 다루는 방식을 앞 글에서 이미 세웠습니다.",
+      "정책을 하나의 축 위에 놓고 이상점과 거리로 선호를 다루는 방식을 앞 글에서 이미 세웠다.",
   },
   {
     from: "median-voter-theorem",
     to: "agenda-control",
     relation: "constrains",
     reason:
-      "콩도르세 승자가 있으면 어떤 순서로 붙여도 같은 안이 이기므로 순서를 쥔 힘이 사라집니다.",
+      "콩도르세 승자가 있으면 어떤 순서로 붙여도 같은 안이 이기므로 순서를 쥔 힘이 사라진다.",
   },
   {
     from: "single-peaked-preferences",
     to: "party-as-choice-reduction",
     relation: "prerequisite",
     reason:
-      "선호가 한 축 위의 한 봉우리여야 다수결이 답을 낸다는 것을 본 뒤에야, 그 모양을 누가 만드는지가 질문이 됩니다.",
+      "선호가 한 축 위의 한 봉우리여야 다수결이 답을 낸다는 것을 본 뒤에야, 그 모양을 누가 만드는지가 질문이 된다.",
   },
   {
     from: "party-as-choice-reduction",
     to: "single-peaked-preferences",
     relation: "produces",
     reason:
-      "여러 쟁점을 몇 개의 축으로 눌러 담으면 선호가 그 축 위에서 봉우리 하나 모양이 되기 쉬워집니다.",
+      "여러 쟁점을 몇 개의 축으로 눌러 담으면 선호가 그 축 위에서 봉우리 하나 모양이 되기 쉬워진다.",
   },
   {
     from: "party-as-choice-reduction",
     to: "party-label-shortcut",
     relation: "produces",
     reason:
-      "후보들을 묶어 두면 정당 이름 하나가 여러 쟁점의 입장을 한꺼번에 알려 주는 표지가 됩니다.",
+      "후보들을 묶어 두면 정당 이름 하나가 여러 쟁점의 입장을 한꺼번에 알려 주는 표지가 된다.",
   },
   {
     from: "party-as-choice-reduction",
     to: "coalition-government",
     relation: "optimizes",
     reason:
-      "여러 사안에 걸친 장기 연합을 미리 묶어 두면 사안마다 과반을 새로 만드는 협상 비용을 치르지 않아도 됩니다.",
+      "여러 사안에 걸친 장기 연합을 미리 묶어 두면 사안마다 과반을 새로 만드는 협상 비용을 치르지 않아도 된다.",
   },
   {
     from: "median-voter-theorem",
     to: "candidate-convergence",
     relation: "produces",
     reason:
-      "중위가 모든 도전을 이긴다는 계산을 정당의 위치 선택에 적용하면 둘 다 가운데로 밀려가는 힘이 나옵니다.",
+      "중위가 모든 도전을 이긴다는 계산을 정당의 위치 선택에 적용하면 둘 다 가운데로 밀려가는 힘이 나온다.",
   },
   {
     from: "wasted-votes-and-duverger",
     to: "candidate-convergence",
     relation: "constrains",
     reason:
-      "정당 수가 둘로 줄어드는 제도에서만 가운데를 두고 벌이는 일대일 경쟁이 성립합니다.",
+      "정당 수가 둘로 줄어드는 제도에서만 가운데를 두고 벌이는 일대일 경쟁이 성립한다.",
   },
   {
     from: "collective-action-scale",
     to: "concentrated-benefits-diffuse-costs",
     relation: "prerequisite",
     reason:
-      "혜택을 인원으로 나눈 몫이 개인의 판정 기준이라는 관계가 있어야, 같은 총액이 누구에게 흩어지느냐로 결과가 갈리는 것이 설명됩니다.",
+      "혜택을 인원으로 나눈 몫이 개인의 판정 기준이라는 관계가 있어야, 같은 총액이 누구에게 흩어지느냐로 결과가 갈리는 것이 설명된다.",
   },
   {
     from: "concentrated-benefits-diffuse-costs",
     to: "organizational-bias",
     relation: "produces",
     reason:
-      "한쪽만 조직될 수 있는 구조가 반복되면 정치에 도달하는 요구의 종류 자체가 치우칩니다.",
+      "한쪽만 조직될 수 있는 구조가 반복되면 정치에 도달하는 요구의 종류 자체가 치우친다.",
   },
   {
     from: "free-rider-problem",
     to: "organizational-bias",
     relation: "constrains",
     reason:
-      "기여하지 않은 사람을 혜택에서 뺄 수 없으면 조직 자체가 서지 않으므로, 별도의 이익을 따로 주는 조직만 살아남습니다.",
+      "기여하지 않은 사람을 혜택에서 뺄 수 없으면 조직 자체가 서지 않으므로, 별도의 이익을 따로 주는 조직만 살아남는다.",
   },
   {
     from: "concentrated-benefits-diffuse-costs",
     to: "rent-seeking-dissipation",
     relation: "produces",
     reason:
-      "집중된 이익을 놓고 여러 쪽이 다투기 시작하면 그 다툼에 쓰는 자원 자체가 별도의 손실이 됩니다.",
+      "집중된 이익을 놓고 여러 쪽이 다투기 시작하면, 그 다툼에 쓰는 자원 자체가 별도의 손실이 된다.",
   },
   {
     from: "organizational-bias",
     to: "regulatory-capture",
     relation: "produces",
     reason:
-      "정보와 사람이 한쪽에서만 오는 상태가 오래 유지되면 규제 기관의 시야가 그쪽과 비슷해집니다.",
+      "정보와 사람이 한쪽에서만 오는 상태가 오래 유지되면 규제 기관의 시야가 그쪽을 닮아 간다.",
   },
   {
     from: "state-capacity",
     to: "regulatory-capture",
     relation: "constrains",
     reason:
-      "기관이 스스로 정보를 모을 역량을 갖추면 규제받는 쪽에서 오는 자료에 덜 기대게 됩니다.",
+      "기관이 스스로 정보를 모을 역량을 갖추면 규제받는 쪽에서 오는 자료에 덜 기대게 된다.",
   },
   {
     from: "state-capacity",
     to: "delegation-necessity",
     relation: "prerequisite",
     reason:
-      "결정을 실제로 관철할 실행 역량이 따로 있다는 것을 본 뒤에야, 그 역량을 누구에게 맡기는지가 문제가 됩니다.",
+      "결정을 실제로 관철할 실행 역량이 따로 있다는 것을 본 뒤에야, 그 역량을 누구에게 맡기는지가 문제가 된다.",
   },
   {
     from: "delegation-necessity",
     to: "principal-agent-in-government",
     relation: "produces",
     reason:
-      "맡긴다는 것이 곧 자기가 하지 않는다는 뜻이므로, 맡기는 순간 아는 것이 갈립니다.",
+      "맡긴다는 것이 곧 자기가 하지 않는다는 뜻이므로, 맡기는 순간 아는 것이 갈린다.",
   },
   {
     from: "principal-agent-in-government",
     to: "rules-versus-discretion",
     relation: "produces",
     reason:
-      "보이지 않는 것을 통제하려는 첫 시도가 미리 적어 두는 것이고, 거기서 맞바꿈이 나옵니다.",
+      "보이지 않는 것을 통제하려는 첫 시도가 미리 적어 두는 것이고, 거기서 맞바꿈이 나온다.",
   },
   {
     from: "rules-versus-discretion",
     to: "street-level-discretion",
     relation: "produces",
     reason:
-      "규칙이 모든 순서를 정해 주지 못하므로 마지막 창구에서 누군가는 그 빈자리를 채워야 합니다.",
+      "규칙이 모든 순서를 정해 주지 못하므로 마지막 창구에서 누군가는 그 빈자리를 채워야 한다.",
   },
   {
     from: "principal-agent-in-government",
     to: "multitask-incentive-distortion",
     relation: "produces",
     reason:
-      "한 일이 보이지 않아 지표를 만들면, 셀 수 있는 것과 중요한 것이 다를 때 쏠림이 생깁니다.",
+      "한 일이 보이지 않아 지표를 만들면, 셀 수 있는 것과 중요한 것이 다를 때 쏠림이 생긴다.",
   },
   {
     from: "multitask-incentive-distortion",
     to: "ex-ante-and-ex-post-control",
     relation: "constrains",
     reason:
-      "결과로 평가하는 통제가 언제 해로운지를 정해 주므로, 어떤 수단을 쓸지의 선택을 좁힙니다.",
+      "결과로 평가하는 통제가 언제 해로운지를 정해 주므로, 어떤 수단을 쓸지의 선택을 좁힌다.",
   },
   {
     from: "rules-versus-discretion",
     to: "ex-ante-and-ex-post-control",
     relation: "extends",
     reason:
-      "미리 거는 조건과 뒤에 확인하는 절차를 짝으로 놓으면 통제 수단의 목록이 완성됩니다.",
+      "미리 거는 조건과 뒤에 확인하는 절차를 짝으로 놓으면 통제 수단의 목록이 완성된다.",
   },
   {
     from: "street-level-discretion",
     to: "bureaucratic-drift",
     relation: "produces",
-    reason: "창구마다 만들어진 요령이 쌓여 결정문과 다른 결과를 만듭니다.",
+    reason: "창구마다 만들어진 요령이 쌓여 결정문과 다른 결과를 만든다.",
   },
   {
     from: "multitask-incentive-distortion",
     to: "bureaucratic-drift",
     relation: "produces",
-    reason: "지표에 쏠린 노력이 결정이 의도한 것과 다른 결과를 남깁니다.",
+    reason: "지표에 쏠린 노력이 결정이 의도한 것과 다른 결과를 남긴다.",
   },
   {
     from: "organizational-bias",
     to: "ex-ante-and-ex-post-control",
     relation: "constrains",
     reason:
-      "공개해도 감시하는 눈이 조직된 쪽에 훨씬 많으므로, 투명성이라는 수단이 고르게 작동하지 않습니다.",
+      "공개해도 감시하는 눈이 조직된 쪽에 훨씬 많으므로, 투명성이라는 수단은 고르게 작동하지 않는다.",
   },
   {
     from: "separation-of-powers",
     to: "ex-ante-and-ex-post-control",
     relation: "prerequisite",
     reason:
-      "감사와 국정조사가 통제 수단이 되려면 확인하는 기관이 집행하는 기관과 갈라져 있어야 합니다.",
+      "감사와 국정조사가 통제 수단이 되려면 확인하는 기관이 집행하는 기관과 갈라져 있어야 한다.",
   },
   {
     from: "delegation-necessity",
     to: "regulatory-capture",
     relation: "constrains",
     reason:
-      "전문성 때문에 맡길 수밖에 없다는 조건이 정보를 규제받는 쪽에서 얻게 만드는 출발점이 됩니다.",
+      "전문성 때문에 맡길 수밖에 없다는 조건은 정보를 규제받는 쪽에서 얻게 만드는 출발점이 된다.",
   },
   {
     from: "coercion-monopoly",
     to: "international-anarchy",
     relation: "contrasts",
     reason:
-      "독점을 이루는 세 조건을 세워 두었기 때문에, 그 조건이 모두 깨진 상태를 정확히 규정할 수 있습니다.",
+      "독점을 이루는 세 조건을 세워 두었기 때문에, 그 조건이 모두 깨진 상태를 정확히 규정할 수 있다.",
   },
   {
     from: "international-anarchy",
     to: "self-help-security",
     relation: "produces",
     reason:
-      "다툼을 끝내 주는 자리와 약속을 집행해 주는 자리가 없으면 남는 것은 각자의 판단과 각자의 힘뿐입니다.",
+      "다툼을 끝내 주는 자리와 약속을 집행해 주는 자리가 없으면 남는 것은 각자의 판단과 각자의 힘뿐이다.",
   },
   {
     from: "self-help-security",
     to: "security-dilemma",
     relation: "produces",
     reason:
-      "스스로 지켜야 하는데 지키는 수단의 상당수가 남을 위협하는 수단과 같아서, 서로의 대비가 서로를 덜 안전하게 만듭니다.",
+      "스스로 지켜야 하는데 지키는 수단의 상당수가 남을 위협하는 수단과 같아서, 서로의 대비가 서로를 덜 안전하게 만든다.",
   },
   {
     from: "coercion-as-provision",
     to: "international-anarchy",
     relation: "constrains",
     reason:
-      "강제를 통한 공급이라는 해법은 강제할 자리가 있을 때만 쓸 수 있으므로, 그 자리가 없으면 1편의 문제가 그대로 돌아옵니다.",
+      "강제를 통한 공급이라는 해법은 강제할 자리가 있을 때만 쓸 수 있으므로, 그 자리가 없으면 1편의 문제가 그대로 돌아온다.",
   },
   {
     from: "security-dilemma",
     to: "shadow-of-the-future",
     relation: "prerequisite",
     reason:
-      "서로 원하는 결과조차 어렵다는 것을 본 뒤에야, 그런데도 협력이 서는 경우의 조건을 따질 이유가 생깁니다.",
+      "서로 원하는 결과조차 어렵다는 것을 본 뒤에야, 그런데도 협력이 서는 경우의 조건을 따질 이유가 생긴다.",
   },
   {
     from: "discount-factor",
@@ -88613,224 +88613,224 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "institutions-without-enforcement",
     relation: "produces",
     reason:
-      "문턱이 성립하려면 위반을 알아채고 다음에 또 만나야 하므로, 그 둘을 만드는 일이 기구의 실제 기능이 됩니다.",
+      "문턱이 성립하려면 위반을 알아채고 다음에 또 만나야 하므로, 그 둘을 만드는 일이 기구의 실제 기능이 된다.",
   },
   {
     from: "institutions-without-enforcement",
     to: "shadow-of-the-future",
     relation: "optimizes",
     reason:
-      "사안을 묶고 검증을 강화하고 갱신 주기를 줄이면 어겨서 잃는 값이 커져 문턱 자체가 내려갑니다.",
+      "사안을 묶고 검증을 강화하고 갱신 주기를 줄이면 어겨서 잃는 값이 커져 문턱 자체가 내려간다.",
   },
   {
     from: "relative-gains",
     to: "shadow-of-the-future",
     relation: "constrains",
     reason:
-      "각자가 자기 몫만 본다는 전제가 깨지면, 문턱을 넘는 합의도 상대가 더 얻는다는 이유로 거부될 수 있습니다.",
+      "각자가 자기 몫만 본다는 전제가 깨지면, 문턱을 넘는 합의도 상대가 더 얻는다는 이유로 거부될 수 있다.",
   },
   {
     from: "self-help-security",
     to: "relative-gains",
     relation: "produces",
     reason:
-      "최후에 기댈 곳이 자기 자신뿐이면 힘의 차이가 곧 안전의 차이가 되므로, 얼마를 얻는지뿐 아니라 누가 더 얻는지가 판단에 들어옵니다.",
+      "최후에 기댈 곳이 자기 자신뿐이면 힘의 차이가 곧 안전의 차이가 되므로, 얼마를 얻는지뿐 아니라 누가 더 얻는지가 판단에 들어온다.",
   },
   {
     from: "veto-player-winset",
     to: "two-level-game",
     relation: "prerequisite",
     reason:
-      "국내 거부권자가 통과 가능한 영역을 좁힌다는 계산이 그대로 협상 테이블 위의 제약이 됩니다.",
+      "국내 거부권자가 통과 가능한 영역을 좁힌다는 계산이 그대로 협상 테이블 위의 제약이 된다.",
   },
   {
     from: "two-level-game",
     to: "shadow-of-the-future",
     relation: "constrains",
     reason:
-      "정권이 바뀌면 상대가 달라지므로 다음에 또 만날 몫이 줄고, 그만큼 문턱을 넘기 어려워집니다.",
+      "정권이 바뀌면 상대가 달라지므로 다음에 또 만날 몫이 줄고, 그만큼 문턱을 넘기 어려워진다.",
   },
   {
     from: "coercion-monopoly",
     to: "law-vs-command",
     relation: "contrasts",
     reason:
-      "강제력이 한 곳에 몰려 있다는 사실만으로는 법과 협박이 갈리지 않으므로, 그 힘이 어떤 형태로 나오는지를 따로 물어야 합니다.",
+      "강제력이 한 곳에 몰려 있다는 사실만으로는 법과 협박이 갈리지 않으므로, 그 힘이 어떤 형태로 나오는지를 따로 물어야 한다.",
   },
   {
     from: "law-vs-command",
     to: "chain-of-validity",
     relation: "produces",
     reason:
-      "힘이 규칙을 통해서만 나온다면 그 규칙 자체의 근거를 물을 수 있게 되고, 그 물음이 사슬을 만듭니다.",
+      "힘이 규칙을 통해서만 나온다면 그 규칙 자체의 근거를 물을 수 있게 되고, 그 물음이 사슬을 만든다.",
   },
   {
     from: "chain-of-validity",
     to: "rule-of-recognition",
     relation: "produces",
     reason:
-      "재귀적 정의는 종결 조건을 요구하는데 그 자리에 규범을 놓으면 질문이 미뤄질 뿐이므로, 사실이 들어가야 합니다.",
+      "재귀적 정의는 종결 조건을 요구하는데 그 자리에 규범을 놓으면 질문이 미뤄질 뿐이므로, 사실이 들어가야 한다.",
   },
   {
     from: "delegation-necessity",
     to: "chain-of-validity",
     relation: "prerequisite",
     reason:
-      "법률이 뼈대만 정하고 나머지를 맡긴다는 구조가 사슬의 중간 칸을 실제로 만들어 냅니다.",
+      "법률이 뼈대만 정하고 나머지를 맡긴다는 구조가 사슬의 중간 칸을 실제로 만들어 낸다.",
   },
   {
     from: "rule-of-recognition",
     to: "constitutional-entrenchment",
     relation: "constrains",
     reason:
-      "개정 요건도 그 요건을 기준으로 삼는 관행 위에서만 의미를 가지므로, 관행이 바뀌면 문턱 자체가 새로 계산됩니다.",
+      "개정 요건도 그 요건을 기준으로 삼는 관행 위에서만 의미를 가지므로, 관행이 바뀌면 문턱 자체가 새로 계산된다.",
   },
   {
     from: "formal-legality-conditions",
     to: "law-as-expectation-infrastructure",
     relation: "produces",
     reason:
-      "여덟 항목은 전부 사람들이 서로의 행동을 미리 알 수 있게 하는 데 필요한 조건입니다.",
+      "여덟 항목은 전부 사람들이 서로의 행동을 미리 알 수 있게 하는 데 필요한 조건이다.",
   },
   {
     from: "constitution-as-coordination",
     to: "law-as-expectation-infrastructure",
     relation: "prerequisite",
     reason:
-      "선이 뚜렷하고 미리 알려져 있어야 판단이 한 점에 모인다는 구조를 앞 시리즈에서 세워 두었습니다.",
+      "선이 뚜렷하고 미리 알려져 있어야 판단이 한 점에 모인다는 구조를 앞 시리즈에서 세워 두었다.",
   },
   {
     from: "formal-legality-conditions",
     to: "congruence-of-text-and-enforcement",
     relation: "extends",
     reason:
-      "여덟 항목 가운데 이것만은 문서가 아니라 실제 집행을 봐야 판정되므로 따로 떼어 봅니다.",
+      "여덟 항목 가운데 이것만은 문서가 아니라 실제 집행을 봐야 판정되므로 따로 떼어 본다.",
   },
   {
     from: "street-level-discretion",
     to: "congruence-of-text-and-enforcement",
     relation: "constrains",
     reason:
-      "마지막 창구의 처리 요령이 쌓여 실제 정책이 되면 조문과 집행이 갈라지고, 이 조건이 그 지점에서 깨집니다.",
+      "마지막 창구의 처리 요령이 쌓여 실제 정책이 되면 조문과 집행이 갈라지고, 이 조건이 그 지점에서 깨진다.",
   },
   {
     from: "state-capacity",
     to: "formal-legality-conditions",
     relation: "constrains",
     reason:
-      "공포하고 일관되게 집행할 역량이 없으면 조문을 아무리 잘 써도 이 조건들을 충족할 수 없습니다.",
+      "공포하고 일관되게 집행할 역량이 없으면 조문을 아무리 잘 써도 이 조건들을 충족할 수 없다.",
   },
   {
     from: "law-as-expectation-infrastructure",
     to: "compliance-enforcement-threshold",
     relation: "optimizes",
     reason:
-      "행동을 미리 맞출 수 있게 만들면 강제로 다뤄야 할 위반이 줄어 같은 자원으로 더 넓은 순응을 유지합니다.",
+      "행동을 미리 맞출 수 있게 만들면 강제로 다뤄야 할 위반이 줄어 같은 자원으로 더 넓은 순응을 유지한다.",
   },
   {
     from: "formal-legality-conditions",
     to: "rules-versus-standards-timing",
     relation: "prerequisite",
     reason:
-      "명확성 조건이 회색 지대의 넓이를 묻는다는 것을 본 뒤에야, 그 회색을 언제 좁힐지가 선택으로 떠오릅니다.",
+      "명확성 조건이 회색 지대의 넓이를 묻는다는 것을 본 뒤에야, 그 회색을 언제 좁힐지가 선택으로 떠오른다.",
   },
   {
     from: "rules-versus-standards-timing",
     to: "rule-standard-cost-tradeoff",
     relation: "produces",
     reason:
-      "시점이 다르면 비용을 치르는 주체와 횟수가 달라지므로, 두 방식의 총비용을 사안 수로 적어 비교할 수 있게 됩니다.",
+      "시점이 다르면 비용을 치르는 주체와 횟수가 달라지므로, 두 방식의 총비용을 사안 수로 적어 비교할 수 있게 된다.",
   },
   {
     from: "rules-versus-standards-timing",
     to: "core-and-penumbra",
     relation: "constrains",
     reason:
-      "숫자로 적어 두어도 대상과 범위는 다시 말로 적어야 하므로, 어느 쪽을 택해도 정해지지 않는 구간이 남습니다.",
+      "숫자로 적어 두어도 대상과 범위는 다시 말로 적어야 하므로, 어느 쪽을 택해도 정해지지 않는 구간이 남는다.",
   },
   {
     from: "core-and-penumbra",
     to: "interpretive-canons",
     relation: "produces",
     reason:
-      "정해지지 않은 구간이 있다는 것이 그것을 메우는 도구와 순서를 필요하게 만듭니다.",
+      "정해지지 않은 구간이 있다는 것이 그것을 메우는 도구와 순서를 필요하게 만든다.",
   },
   {
     from: "core-and-penumbra",
     to: "statutory-gap-and-analogy",
     relation: "extends",
     reason:
-      "회색 지대보다 한 걸음 더 나가 적용할 조문 자체가 없는 경우를 따로 다뤄야 합니다.",
+      "회색 지대보다 한 걸음 더 나가 적용할 조문 자체가 없는 경우를 따로 다뤄야 한다.",
   },
   {
     from: "statutory-gap-and-analogy",
     to: "analogy-ban-in-criminal-law",
     relation: "constrains",
     reason:
-      "같은 도구가 처벌을 넓히는 방향으로 쓰이면 행위 시점에 조심할 방법이 없었던 사람을 벌하게 되므로 그 방향만 막힙니다.",
+      "같은 도구가 처벌을 넓히는 방향으로 쓰이면 행위 시점에 조심할 방법이 없었던 사람을 벌하게 되므로 그 방향만 막힌다.",
   },
   {
     from: "formal-legality-conditions",
     to: "analogy-ban-in-criminal-law",
     relation: "prerequisite",
     reason:
-      "소급 금지가 막으려던 것과 같은 일이 해석의 형태로 일어나는 것이라 같은 뿌리에서 나옵니다.",
+      "소급 금지가 막으려던 것과 같은 일이 해석의 형태로 일어나는 것이라 같은 뿌리에서 나온다.",
   },
   {
     from: "rules-versus-discretion",
     to: "rules-versus-standards-timing",
     relation: "contrasts",
     reason:
-      "앞 시리즈는 집행하는 조직에 얼마나 재량을 줄지를 물었고, 여기서는 조문 자체의 내용을 언제 정할지를 묻습니다.",
+      "앞 시리즈는 집행하는 조직에 얼마나 재량을 줄지를 물었고, 여기서는 조문 자체의 내용을 언제 정할지를 묻는다.",
   },
   {
     from: "rule-standard-cost-tradeoff",
     to: "multitask-incentive-distortion",
     relation: "contrasts",
     reason:
-      "둘 다 미리 정해 둔 것과 재는 것이 실제와 어긋날 때 생기는 손해를 다루지만, 하나는 조문의 형태를 다른 하나는 보상의 설계를 대상으로 합니다.",
+      "둘 다 미리 정해 둔 것과 재는 것이 실제와 어긋날 때 생기는 손해를 다루지만, 하나는 조문의 형태를 다른 하나는 보상의 설계를 대상으로 한다.",
   },
   {
     from: "interpretive-canons",
     to: "congruence-of-text-and-enforcement",
     relation: "constrains",
     reason:
-      "뒤쪽 도구에 기대는 비중이 커질수록 판단이 조문에서 멀어져, 조문을 읽고 맞춘 행동이 빗나갈 여지가 늘어납니다.",
+      "뒤쪽 도구에 기대는 비중이 커질수록 판단이 조문에서 멀어져, 조문을 읽고 맞춘 행동이 빗나갈 여지가 늘어난다.",
   },
   {
     from: "core-and-penumbra",
     to: "ratio-and-dicta",
     relation: "prerequisite",
     reason:
-      "회색을 메운 판단이 있어야 그 판단에서 무엇이 다음 사건으로 끌려오는지를 물을 수 있습니다.",
+      "회색을 메운 판단이 있어야 그 판단에서 무엇이 다음 사건으로 끌려오는지를 물을 수 있다.",
   },
   {
     from: "ratio-and-dicta",
     to: "reasons-for-precedent",
     relation: "prerequisite",
     reason:
-      "무엇이 끌려오는지를 정해야 그것을 왜 따라야 하는지를 따질 수 있습니다.",
+      "무엇이 끌려오는지를 정해야 그것을 왜 따라야 하는지를 따질 수 있다.",
   },
   {
     from: "reasons-for-precedent",
     to: "distinguishing",
     relation: "produces",
     reason:
-      "따를 이유가 넷이고 상황마다 무게가 다르므로, 따르지도 뒤집지도 않는 중간 통로가 필요해집니다.",
+      "따를 이유가 넷이고 상황마다 무게가 다르므로, 따르지도 뒤집지도 않는 중간 통로가 필요해진다.",
   },
   {
     from: "ratio-and-dicta",
     to: "distinguishing",
     relation: "prerequisite",
     reason:
-      "이유가 그 사건의 사실과 묶여 있고 덮는 범위가 정해져 있지 않다는 점이 좁히기를 가능하게 합니다.",
+      "이유가 그 사건의 사실과 묶여 있고 덮는 범위가 정해져 있지 않다는 점이 좁히기를 가능하게 한다.",
   },
   {
     from: "reasons-for-precedent",
     to: "overruling-threshold",
     relation: "produces",
     reason:
-      "따를 이유 가운데 이미 해 둔 것과 법을 개선한다는 것이 정면으로 맞서므로, 둘을 견주는 계산이 나옵니다.",
+      "따를 이유 가운데 이미 해 둔 것과 법을 개선한다는 것이 정면으로 맞서므로, 둘을 견주는 계산이 나온다.",
   },
   {
     from: "discount-factor",
@@ -88844,429 +88844,429 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "precedent-retroactivity",
     relation: "produces",
     reason:
-      "뒤집기로 정하고 나면 그 판단을 언제부터 적용할지가 곧바로 다음 문제가 됩니다.",
+      "뒤집기로 정하고 나면 그 판단을 언제부터 적용할지가 곧바로 다음 문제가 된다.",
   },
   {
     from: "analogy-ban-in-criminal-law",
     to: "precedent-retroactivity",
     relation: "constrains",
     reason:
-      "불리한 방향의 변경을 지난 행위에 대는 것이 막혀 있어, 형벌에서는 적용 시점을 고를 여지가 좁습니다.",
+      "불리한 방향의 변경을 지난 행위에 대는 것이 막혀 있어, 형벌에서는 적용 시점을 고를 여지가 좁다.",
   },
   {
     from: "distinguishing",
     to: "rule-standard-cost-tradeoff",
     relation: "constrains",
     reason:
-      "좁히기가 쌓이면 규칙이 예외의 목록이 되어, 앞 글에서 셈한 사건당 판단 비용이 다시 올라갑니다.",
+      "좁히기가 쌓이면 규칙이 예외의 목록이 되어, 앞 글에서 셈한 사건당 판단 비용이 다시 올라간다.",
   },
   {
     from: "reasons-for-precedent",
     to: "law-as-expectation-infrastructure",
     relation: "extends",
     reason:
-      "조문에 요구했던 예측 가능성을 판단의 층에서 다시 요구하는 것이 선례 구속의 한 축입니다.",
+      "조문에 요구했던 예측 가능성을 판단의 층에서 다시 요구하는 것이 선례 구속의 한 축이다.",
   },
   {
     from: "shadow-of-the-future",
     to: "enforceable-promise-filters",
     relation: "contrasts",
     reason:
-      "강제할 자리가 없을 때는 반복과 평판이 약속을 세웠지만, 있을 때는 어떤 약속에 그 힘을 붙일지가 대신 문제가 됩니다.",
+      "강제할 자리가 없을 때는 반복과 평판이 약속을 세웠지만, 있을 때는 어떤 약속에 그 힘을 붙일지가 대신 문제가 된다.",
   },
   {
     from: "law-as-expectation-infrastructure",
     to: "enforceable-promise-filters",
     relation: "prerequisite",
     reason:
-      "서로의 행동을 미리 알 수 있게 만드는 것이 법의 일이라면, 어떤 약속이 그 예측의 대상이 되는지부터 정해야 합니다.",
+      "서로의 행동을 미리 알 수 있게 만드는 것이 법의 일이라면, 어떤 약속이 그 예측의 대상이 되는지부터 정해야 한다.",
   },
   {
     from: "enforceable-promise-filters",
     to: "specific-performance-vs-damages",
     relation: "produces",
     reason:
-      "힘을 붙여 주기로 한 다음에야 그 힘을 어떤 형태로 쓸지가 선택으로 떠오릅니다.",
+      "힘을 붙여 주기로 한 다음에야 그 힘을 어떤 형태로 쓸지가 선택으로 떠오른다.",
   },
   {
     from: "specific-performance-vs-damages",
     to: "expectation-damages-incentive",
     relation: "produces",
     reason:
-      "돈으로 물리기로 정하고 나면 얼마를 물릴지가 남고, 그 숫자가 사전 행동을 정합니다.",
+      "돈으로 물리기로 정하고 나면 얼마를 물릴지가 남고, 그 숫자가 사전 행동을 정한다.",
   },
   {
     from: "expectation-damages-incentive",
     to: "incomplete-contract",
     relation: "constrains",
     reason:
-      "사정이 바뀌었을 때의 처리를 계약서에 적어 두면 이 계산이 필요 없지만, 적을 수 없다는 점이 배상 규칙을 필요하게 만듭니다.",
+      "사정이 바뀌었을 때의 처리를 계약서에 적어 두면 이 계산이 필요 없지만, 적을 수 없다는 점이 배상 규칙을 필요하게 만든다.",
   },
   {
     from: "rule-standard-cost-tradeoff",
     to: "incomplete-contract",
     relation: "prerequisite",
     reason:
-      "미리 적어 두는 비용과 그때 가서 정하는 비용을 견주는 계산이 계약 당사자에게 그대로 적용됩니다.",
+      "미리 적어 두는 비용과 그때 가서 정하는 비용을 견주는 계산이 계약 당사자에게 그대로 적용된다.",
   },
   {
     from: "incomplete-contract",
     to: "default-rules",
     relation: "produces",
     reason:
-      "빈칸이 반드시 남는다면 그 빈칸에 무엇이 들어갈지를 미리 정해 두는 장치가 필요해집니다.",
+      "빈칸이 반드시 남는다면 그 빈칸에 무엇이 들어갈지를 미리 정해 두는 장치가 필요해진다.",
   },
   {
     from: "default-rules",
     to: "information-forcing-default",
     relation: "extends",
     reason:
-      "대부분이 원할 내용으로 두는 원칙에서 벗어나 일부러 불편하게 두는 설계가 따로 있습니다.",
+      "대부분이 원할 내용으로 두는 원칙에서 벗어나 일부러 불편하게 두는 설계가 따로 있다.",
   },
   {
     from: "principal-agent-in-government",
     to: "information-forcing-default",
     relation: "contrasts",
     reason:
-      "한쪽만 아는 정보를 다루는 문제는 같지만, 하나는 감시와 유인으로 하나는 초기값의 설계로 접근합니다.",
+      "한쪽만 아는 정보를 다루는 문제는 같지만, 하나는 감시와 유인으로 하나는 초기값의 설계로 접근한다.",
   },
   {
     from: "reasons-for-precedent",
     to: "default-rules",
     relation: "optimizes",
     reason:
-      "판단이 쌓여 기본값이 무엇인지 예측 가능해지면 당사자가 따로 적어야 할 범위가 줄어듭니다.",
+      "판단이 쌓여 기본값이 무엇인지 예측 가능해지면 당사자가 따로 적어야 할 범위가 줄어든다.",
   },
   {
     from: "enforceable-promise-filters",
     to: "erga-omnes-and-publicity",
     relation: "contrasts",
     reason:
-      "약속에서 나온 힘이 두 사람만 묶는다는 것을 본 뒤에야, 그 범위를 넘는 힘이 무엇을 대가로 그렇게 되는지를 물을 수 있습니다.",
+      "약속에서 나온 힘이 두 사람만 묶는다는 것을 본 뒤에야, 그 범위를 넘는 힘이 무엇을 대가로 그렇게 되는지를 물을 수 있다.",
   },
   {
     from: "formal-legality-conditions",
     to: "erga-omnes-and-publicity",
     relation: "prerequisite",
     reason:
-      "모르는 사람에게까지 지키라고 하려면 미리 알 수 있어야 한다는 조건이 여기서 특정한 형태로 나타납니다.",
+      "모르는 사람에게까지 지키라고 하려면 미리 알 수 있어야 한다는 조건이 여기서 특정한 형태로 나타난다.",
   },
   {
     from: "erga-omnes-and-publicity",
     to: "numerus-clausus",
     relation: "produces",
     reason:
-      "종류가 열려 있으면 제삼자가 일일이 확인할 수 없어, 알 수 있게 한다는 조건이 권리 종류의 제한을 함께 요구합니다.",
+      "종류가 열려 있으면 제삼자가 일일이 확인할 수 없어, 알 수 있게 한다는 조건이 권리 종류의 제한을 함께 요구한다.",
   },
   {
     from: "erga-omnes-and-publicity",
     to: "bundle-of-entitlements",
     relation: "prerequisite",
     reason:
-      "밖으로 드러나는 단위가 정해져야 그 안의 권능을 떼어 옮기는 일도 밖에서 읽힐 수 있습니다.",
+      "밖으로 드러나는 단위가 정해져야 그 안의 권능을 떼어 옮기는 일도 밖에서 읽힐 수 있다.",
   },
   {
     from: "bundle-of-entitlements",
     to: "property-rule-vs-liability-rule",
     relation: "prerequisite",
     reason:
-      "무엇을 지킬지가 권능 단위로 정해져야 그것을 어떻게 지킬지를 따로 고를 수 있습니다.",
+      "무엇을 지킬지가 권능 단위로 정해져야 그것을 어떻게 지킬지를 따로 고를 수 있다.",
   },
   {
     from: "property-rule-vs-liability-rule",
     to: "forced-transfer-threshold",
     relation: "produces",
     reason:
-      "협상이 막히는 구간에서 값을 매겨 옮기는 길이 대안이 된다는 결론이 실제 판정 절차로 이어집니다.",
+      "협상이 막히는 구간에서 값을 매겨 옮기는 길이 대안이 된다는 결론이 실제 판정 절차로 이어진다.",
   },
   {
     from: "collective-action-scale",
     to: "forced-transfer-threshold",
     relation: "prerequisite",
     reason:
-      "인원이 늘수록 한 사람의 버티기가 전체를 멈추는 구조가 왜 생기는지를 앞 시리즈의 계산이 설명합니다.",
+      "인원이 늘수록 한 사람의 버티기가 전체를 멈추는 구조가 왜 생기는지를 앞 시리즈의 계산이 설명한다.",
   },
   {
     from: "coercion-as-provision",
     to: "forced-transfer-threshold",
     relation: "extends",
     reason:
-      "동의 없이 걷는 것이 공공재를 공급하는 길이었듯, 동의 없이 옮기는 것도 협상이 막힌 구간을 여는 같은 형태의 장치입니다.",
+      "동의 없이 걷는 것이 공공재를 공급하는 길이었듯, 동의 없이 옮기는 것도 협상이 막힌 구간을 여는 같은 형태의 장치다.",
   },
   {
     from: "expectation-damages-incentive",
     to: "property-rule-vs-liability-rule",
     relation: "contrasts",
     reason:
-      "둘 다 바깥에서 매긴 값이 당사자의 선택을 어떻게 바꾸는지를 다루지만, 하나는 약속을 어기는 결정에 다른 하나는 권리를 옮기는 결정에 걸립니다.",
+      "둘 다 바깥에서 매긴 값이 당사자의 선택을 어떻게 바꾸는지를 다루지만, 하나는 약속을 어기는 결정에 다른 하나는 권리를 옮기는 결정에 걸린다.",
   },
   {
     from: "numerus-clausus",
     to: "default-rules",
     relation: "contrasts",
     reason:
-      "계약은 기본값을 바꿔 내용을 자유롭게 짤 수 있지만, 누구에게나 주장할 권리는 목록 자체를 벗어날 수 없습니다.",
+      "계약은 기본값을 바꿔 내용을 자유롭게 짤 수 있지만, 누구에게나 주장할 권리는 목록 자체를 벗어날 수 없다.",
   },
   {
     from: "property-rule-vs-liability-rule",
     to: "loss-lies-where-it-falls",
     relation: "contrasts",
     reason:
-      "옮기려는 뜻이 있을 때의 보호 방식과 달리, 사고에서는 미리 협상할 상대를 특정할 수 없어 다른 출발점이 필요합니다.",
+      "옮기려는 뜻이 있을 때의 보호 방식과 달리, 사고에서는 미리 협상할 상대를 특정할 수 없어 다른 출발점이 필요하다.",
   },
   {
     from: "loss-lies-where-it-falls",
     to: "optimal-care-level",
     relation: "produces",
     reason:
-      "옮길 이유가 사고를 더 싸게 막을 수 있었다는 데 있다면, 얼마나 조심하는 것이 맞는지부터 재야 합니다.",
+      "옮길 이유가 사고를 더 싸게 막을 수 있었다는 데 있다면, 얼마나 조심해야 맞는지부터 재야 한다.",
   },
   {
     from: "optimal-care-level",
     to: "negligence-vs-strict-liability",
     relation: "produces",
     reason:
-      "멈출 자리를 계산할 수 있으면 그 자리를 기준으로 삼는 규칙과 기준 없이 결과만 보는 규칙을 갈라 볼 수 있습니다.",
+      "멈출 자리를 계산할 수 있으면 그 자리를 기준으로 삼는 규칙과, 기준 없이 결과만 보는 규칙을 갈라 볼 수 있다.",
   },
   {
     from: "negligence-vs-strict-liability",
     to: "bilateral-care",
     relation: "constrains",
     reason:
-      "한쪽에 전부 지우는 규칙은 다른 쪽의 주의를 없애므로, 양쪽이 다 조심할 수 있는 사고에서는 둘 다 부족합니다.",
+      "한쪽에 전부 지우는 규칙은 다른 쪽의 주의를 없애므로, 양쪽이 다 조심할 수 있는 사고에서는 둘 다 부족하다.",
   },
   {
     from: "optimal-care-level",
     to: "scope-of-liability",
     relation: "prerequisite",
     reason:
-      "빠뜨린 조치가 무엇을 막으려던 것인지가 정해져야 그 조치와 이어진 손해의 경계를 그을 수 있습니다.",
+      "빠뜨린 조치가 무엇을 막으려던 것인지가 정해져야 그 조치와 이어진 손해의 경계를 그을 수 있다.",
   },
   {
     from: "scope-of-liability",
     to: "optimal-care-level",
     relation: "constrains",
     reason:
-      "예견할 수 없던 손해까지 물리면 예방 계산에 넣을 수 없었던 것을 부담하게 되어 이 계산의 유인 효과가 사라집니다.",
+      "예견할 수 없던 손해까지 물리면 예방 계산에 넣을 수 없었던 것을 떠안게 되어 이 계산의 유인 효과가 사라진다.",
   },
   {
     from: "hindsight-in-care-judgment",
     to: "optimal-care-level",
     relation: "constrains",
     reason:
-      "확률을 사고가 난 뒤에 재게 되므로 같은 식이 실제보다 높은 주의를 요구하는 쪽으로 기웁니다",
+      "확률을 사고가 난 뒤에 재게 되므로 같은 식이 실제보다 높은 주의를 요구하는 쪽으로 기운다",
   },
   {
     from: "expectation-damages-incentive",
     to: "optimal-care-level",
     relation: "contrasts",
     reason:
-      "둘 다 물어야 할 값의 크기가 사전 행동을 정하는 구조이지만, 하나는 어길지의 결정에 다른 하나는 얼마나 조심할지의 결정에 걸립니다.",
+      "둘 다 물어야 할 값의 크기가 사전 행동을 정하는 구조이지만, 하나는 어길지의 결정에 다른 하나는 얼마나 조심할지의 결정에 걸린다.",
   },
   {
     from: "multitask-incentive-distortion",
     to: "scope-of-liability",
     relation: "contrasts",
     reason:
-      "잴 수 있는 것만 세면 못 재는 것이 밀려나듯, 금액으로 바꾸기 쉬운 손해만 남으면 전체가 실제보다 작아집니다.",
+      "잴 수 있는 것만 세면 못 재는 것이 밀려나듯, 금액으로 바꾸기 쉬운 손해만 남으면 전체가 실제보다 작아진다.",
   },
   {
     from: "bilateral-care",
     to: "law-as-expectation-infrastructure",
     relation: "extends",
     reason:
-      "책임 규칙이 양쪽의 행동을 미리 정해 주면 서로가 상대의 주의 수준을 예상하고 행동할 수 있게 됩니다.",
+      "책임 규칙이 양쪽의 행동을 미리 정해 주면 서로가 상대의 주의 수준을 예상하고 행동할 수 있게 된다.",
   },
   {
     from: "loss-lies-where-it-falls",
     to: "why-public-enforcement",
     relation: "constrains",
     reason:
-      "손해를 옮기는 장치가 작동하려면 상대를 특정하고 물릴 재산이 있어야 하는데, 그 조건이 빠지는 영역이 따로 있습니다.",
+      "손해를 옮기는 장치가 작동하려면 상대를 특정하고 물릴 재산이 있어야 하는데, 그 조건이 빠지는 영역이 따로 있다.",
   },
   {
     from: "property-rule-vs-liability-rule",
     to: "why-public-enforcement",
     relation: "prerequisite",
-    reason: "손실에 가격을 매기는 일과 동의 없이 침해할 수 없게 하는 일을 구별해야 배상과 공적 반응이 왜 병존하는지 볼 수 있습니다.",
+    reason: "손실에 가격을 매기는 일과 동의 없이 침해할 수 없게 하는 일을 구별해야 배상과 공적 반응이 왜 병존하는지 볼 수 있다.",
   },
   {
     from: "why-public-enforcement",
     to: "punishment-purposes",
     relation: "produces",
-    reason: "공적 절차가 유죄를 확인한 뒤에는 어떤 공적 반응을 왜 택할지가 다음 질문이 됩니다.",
+    reason: "공적 절차가 유죄를 확인한 뒤에는 어떤 공적 반응을 왜 택할지가 다음 질문이 된다.",
   },
   {
     from: "punishment-purposes",
     to: "deterrence-product",
     relation: "produces",
     reason:
-      "네 이유 가운데 앞으로 덜 일어나게 한다는 것만 사람의 선택에 대한 가정을 깔고 있어 계산으로 옮길 수 있습니다.",
+      "네 이유 가운데 앞으로 덜 일어나게 한다는 것만 사람의 선택에 대한 가정을 깔고 있어 계산으로 옮길 수 있다.",
   },
   {
     from: "deterrence-product",
     to: "severity-substitution-limits",
     relation: "constrains",
-    reason: "같은 기대 제재가 같은 행동 효과와 정책 비용을 뜻하지 않는다는 점이 단순 곱 모형의 적용을 제한합니다.",
+    reason: "같은 기대 제재가 같은 행동 효과와 정책 비용을 뜻하지 않는다는 점이 단순 곱 모형의 적용을 제한한다.",
   },
   {
     from: "deterrence-product",
     to: "marginal-deterrence",
     relation: "extends",
-    reason: "처음 행동할지뿐 아니라 이미 덜 무거운 행위를 한 뒤 더 큰 위해로 갈지도 선택 문제로 확장합니다.",
+    reason: "처음 행동할지뿐 아니라 이미 덜 무거운 행위를 한 뒤 더 큰 위해로 갈지도 선택 문제로 확장한다.",
   },
   {
     from: "punishment-purposes",
     to: "marginal-deterrence",
     relation: "optimizes",
     reason:
-      "형량을 죄의 무게에 묶는 첫째 답이 억제를 위해서도 필요해지는 드문 지점입니다.",
+      "형량을 죄의 무게에 묶는 첫째 답이 억제를 위해서도 필요해지는 드문 지점이다.",
   },
   {
     from: "formal-legality-conditions",
     to: "legality-in-criminal-law",
     relation: "prerequisite",
-    reason: "사전 고지와 예측 가능성이라는 일반 법치 조건이 형벌에서 소급 처벌 금지와 자의 방지로 강화됩니다.",
+    reason: "사전 고지와 예측 가능성이라는 일반 법치 조건이 형벌에서 소급 처벌 금지와 자의 방지로 강화된다.",
   },
   {
     from: "analogy-ban-in-criminal-law",
     to: "legality-in-criminal-law",
     relation: "extends",
     reason:
-      "문언을 넓혀 처벌 범위를 늘리는 것을 막는 규칙이 이 요구의 구체적인 적용입니다.",
+      "문언을 넓혀 처벌 범위를 늘리는 것을 막는 규칙이 이 요구의 구체적인 적용이다.",
   },
   {
     from: "deterrence-product",
     to: "legality-in-criminal-law",
     relation: "prerequisite",
     reason:
-      "무엇을 하면 무엇을 치르는지 미리 알 수 없으면 곱을 계산할 수 없고 억제도 생기지 않습니다.",
+      "무엇을 하면 무엇을 치르는지 미리 알 수 없으면 곱을 계산할 수 없고 억제도 생기지 않는다.",
   },
   {
     from: "optimal-care-level",
     to: "deterrence-product",
     relation: "contrasts",
     reason:
-      "둘 다 확률과 크기를 곱해 판단하지만, 하나는 얼마나 조심할지를 다른 하나는 아예 할지 말지를 정합니다.",
+      "둘 다 확률과 크기를 곱해 판단하지만, 하나는 얼마나 조심할지를, 다른 하나는 아예 할지 말지를 정한다.",
   },
   {
     from: "compliance-enforcement-threshold",
     to: "severity-substitution-limits",
     relation: "constrains",
     reason:
-      "잡을 수 있는 자원이 한정되어 있다는 사실이 확률을 올리는 쪽의 상한을 정하고, 그래서 형량으로 메우려는 유혹이 생깁니다.",
+      "잡을 수 있는 자원이 한정되어 있다는 사실이 확률을 올리는 쪽의 상한을 정하고, 그래서 형량으로 메우려는 유혹이 생긴다.",
   },
   {
     from: "deterrence-product",
     to: "asymmetric-error-costs",
     relation: "prerequisite",
     reason:
-      "막는 힘의 확률 안에 붙잡히는 것과 유죄로 인정되는 것이 함께 들어 있다는 점이 이 문제를 불러옵니다.",
+      "막는 힘의 확률 안에 붙잡히는 것과 유죄로 인정되는 것이 함께 들어 있다는 점이 이 문제를 불러온다.",
   },
-  { from: "asymmetric-error-costs", to: "conviction-threshold", relation: "produces", reason: "두 오류를 같은 단위의 가상 비용으로 표현해 보면 비용 비가 장난감 문턱을 움직이는 구조를 그릴 수 있습니다." },
+  { from: "asymmetric-error-costs", to: "conviction-threshold", relation: "produces", reason: "두 오류를 같은 단위의 가상 비용으로 표현해 보면 비용 비가 장난감 문턱을 움직이는 구조를 그릴 수 있다." },
   {
     from: "conviction-threshold",
     to: "burden-of-proof",
     relation: "produces",
     reason:
-      "문턱을 넘지 못한 상태의 기본값이 정해지면 증거가 부족할 때 누가 지는지도 함께 정해집니다.",
+      "문턱을 넘지 못한 상태의 기본값이 정해지면 증거가 부족할 때 누가 지는지도 함께 정해진다.",
   },
   {
     from: "burden-of-proof",
     to: "deterrence-product",
     relation: "constrains",
     reason:
-      "문턱이 높을수록 실제 유죄 확률이 내려가 같은 형량의 곱이 작아집니다.",
+      "문턱이 높을수록 실제 유죄 확률이 내려가 같은 형량의 곱이 작아진다.",
   },
   {
     from: "conviction-threshold",
     to: "evidence-exclusion",
     relation: "constrains",
     reason:
-      "확률을 올려 주지 않는 증거를 계산에 넣으면 문턱이 실제로는 지켜지지 않게 됩니다.",
+      "확률을 올려 주지 않는 증거를 계산에 넣으면 문턱이 실제로는 지켜지지 않게 된다.",
   },
-  { from: "evidence-exclusion", to: "evidence-independence", relation: "extends", reason: "법정에 들어올 자격을 통과한 뒤에도 같은 출처의 정보를 중복 계산하지 않고 자백 보강 규칙을 따로 확인해야 합니다." },
+  { from: "evidence-exclusion", to: "evidence-independence", relation: "extends", reason: "법정에 들어올 자격을 통과한 뒤에도 같은 출처의 정보를 중복 계산하지 않고 자백 보강 규칙을 따로 확인해야 한다." },
   {
     from: "evidence-independence",
     to: "conviction-threshold",
     relation: "constrains",
     reason:
-      "독립이 아닌 증거를 여럿으로 세면 확률이 실제보다 높게 나와 문턱을 넘은 것처럼 보입니다.",
+      "독립이 아닌 증거를 여럿으로 세면 확률이 실제보다 높게 나와 문턱을 넘은 것처럼 보인다.",
   },
   {
     from: "severity-substitution-limits",
     to: "conviction-threshold",
     relation: "prerequisite",
     reason:
-      "형량이 커질수록 판단하는 쪽이 유죄 인정에 신중해진다는 관찰이 이 문턱의 움직임으로 설명됩니다.",
+      "형량이 커질수록 판단하는 쪽이 유죄 인정에 신중해진다는 관찰이 이 문턱의 움직임으로 설명된다.",
   },
   {
     from: "hindsight-in-care-judgment",
     to: "conviction-threshold",
     relation: "contrasts",
     reason:
-      "둘 다 사후에 확률을 재는 데서 오는 어려움을 다루지만, 하나는 주의 판정을 다른 하나는 사실 인정을 대상으로 합니다",
+      "둘 다 사후에 확률을 재는 데서 오는 어려움을 다루지만, 하나는 주의 판정을, 다른 하나는 사실 인정을 대상으로 한다",
   },
-  { from: "legality-in-criminal-law", to: "burden-of-proof", relation: "extends", reason: "행위 당시 금지의 법적 근거를 요구하는 층 다음에 국가가 그 요건 충족을 충분히 증명해야 하는 절차적 층이 이어집니다." },
+  { from: "legality-in-criminal-law", to: "burden-of-proof", relation: "extends", reason: "행위 당시 금지의 법적 근거를 요구하는 층 다음에 국가가 그 요건 충족을 충분히 증명해야 하는 절차적 층이 이어진다." },
   {
     from: "conviction-threshold",
     to: "settlement-range",
     relation: "contrasts",
-    reason: "앞 글은 열린 형사재판 안의 판정 위험을 다뤘고, 이 글은 민사재판을 실제 대안으로 쓸 수 있는지가 협상을 어떻게 바꾸는지 봅니다.",
+    reason: "앞 글은 열린 형사재판 안의 판정 위험을 다뤘고, 이 글은 민사재판을 실제 대안으로 쓸 수 있는지가 협상을 어떻게 바꾸는지 본다.",
   },
   {
     from: "settlement-range",
     to: "litigation-selection-effect",
     relation: "produces",
-    reason: "대안값이 겹쳐 합의되거나 청구가 포기된 사건은 판결 기록에서 빠지므로 재판 표본이 선택됩니다.",
+    reason: "대안값이 겹쳐 합의되거나 청구가 포기된 사건은 판결 기록에서 빠지므로 재판 표본이 선택된다.",
   },
   {
     from: "settlement-range",
     to: "shadow-of-judgment",
     relation: "produces",
-    reason: "법 규칙이 재판 전망을 바꾸고 전망이 양측 대안값과 합의 범위를 바꾸는 경로를 드러냅니다.",
+    reason: "법 규칙이 재판 전망을 바꾸고 전망이 양측 대안값과 합의 범위를 바꾸는 경로를 드러낸다.",
   },
   {
     from: "settlement-range",
     to: "access-and-cost",
     relation: "constrains",
-    reason: "비용·시간·집행 장벽이 재판 대안값을 낮추면 법적 권리를 협상에서 실제로 사용하기 어려워집니다.",
+    reason: "비용·시간·집행 장벽이 재판 대안값을 낮추면 법적 권리를 협상에서 실제로 사용하기 어려워진다.",
   },
   {
     from: "access-and-cost",
     to: "shadow-of-judgment",
     relation: "constrains",
-    reason: "법원 접근이 불가능하면 재판이라는 대안이 믿을 만하지 않아 법 규칙이 협상에 미치는 힘도 약해집니다.",
+    reason: "법원 접근이 불가능하면 재판이라는 대안이 믿을 만하지 않아 법 규칙이 협상에 미치는 힘도 약해진다.",
   },
   {
     from: "repeat-player",
     to: "litigation-selection-effect",
     relation: "extends",
-    reason: "반복 당사자는 미래 분쟁과 판결 기록까지 고려해 합의 또는 재판을 선택하므로 재판 표본을 추가로 선택할 수 있습니다.",
+    reason: "반복 당사자는 미래 분쟁과 판결 기록까지 고려해 합의 또는 재판을 선택하므로 재판 표본을 추가로 선택할 수 있다.",
   },
   {
     from: "veto-player-winset",
     to: "settlement-range",
     relation: "contrasts",
-    reason: "둘 다 받아들일 수 있는 구간의 겹침을 보지만, 정책 통과 영역과 민사 합의 대안값은 입력과 제도가 다릅니다.",
+    reason: "둘 다 받아들일 수 있는 구간의 겹침을 보지만, 정책 통과 영역과 민사 합의 대안값은 입력과 제도가 다르다.",
   },
   {
     from: "reasons-for-precedent",
     to: "shadow-of-judgment",
     relation: "extends",
-    reason: "앞선 판단이 유사 사건의 승소 전망과 인정 금액을 바꾸면서 법정 밖 협상에도 영향을 줍니다.",
+    reason: "앞선 판단이 유사 사건의 승소 전망과 인정 금액을 바꾸면서 법정 밖 협상에도 영향을 준다.",
   },
   {
     from: "core-and-penumbra",
     to: "litigation-selection-effect",
     relation: "prerequisite",
-    reason: "법적 불확실성은 재판 선택의 한 요인이지만, 비용과 정보·전략도 함께 작동하므로 애매한 사건만 남는다고 단정하지 않습니다.",
+    reason: "법적 불확실성은 재판 선택의 한 요인이지만, 비용과 정보·전략도 함께 작동하므로 애매한 사건만 남는다고 단정하지 않는다.",
   },
   {
     from: "shadow-of-the-future",
     to: "repeat-player",
     relation: "prerequisite",
-    reason: "같은 유형의 분쟁을 계속 겪는 당사자는 한 사건이 미래 협상에 미치는 효과를 함께 계산합니다.",
+    reason: "같은 유형의 분쟁을 계속 겪는 당사자는 한 사건이 미래 협상에 미치는 효과를 함께 계산한다.",
   },
   {
     from: "scarcity-with-alternative-uses",
@@ -95054,7 +95054,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "common-land-use-right",
     relation: "extends",
     reason:
-      "공유자원의 공동 규칙을 실제 토지의 방목·채취·통행 권리로 확장합니다.",
+      "공유자원의 공동 규칙을 실제 토지의 방목·채취·통행 권리로 확장한다.",
   },
   {
     from: "common-land-use-right",
@@ -95243,7 +95243,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "pastoral-irrigation-complementarity",
     relation: "extends",
     reason:
-      "공유자원 규칙을 계절 목초 이동과 상·하류 관개수의 공동 사용 관계에 적용합니다.",
+      "공유자원 규칙을 계절 목초 이동과 상·하류 관개수의 공동 사용 관계에 적용한다.",
   },
   {
     from: "pastoral-irrigation-complementarity",
@@ -95285,7 +95285,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "wartime-resource-mobilization",
     relation: "extends",
     reason:
-      "평시의 과세·행정 능력이 전쟁 때 사람·물자·화폐·배급을 대규모로 옮기는 동원 능력으로 확장됩니다.",
+      "평시의 과세·행정 능력이 전쟁 때 사람·물자·화폐·배급을 대규모로 옮기는 동원 능력으로 확장된다.",
   },
   {
     from: "wartime-resource-mobilization",
@@ -95327,7 +95327,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cooperative-member-control",
     relation: "extends",
     reason:
-      "공동 자원 규칙을 참여자가 만드는 원리를 서비스를 이용하는 조합원의 기업 소유·표결과 경영 감시로 확장합니다.",
+      "공동 자원 규칙을 참여자가 만드는 원리를 서비스를 이용하는 조합원의 기업 소유·표결과 경영 감시로 확장한다.",
   },
   {
     from: "cooperative-member-control",
@@ -97148,30 +97148,30 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "wasted-votes-and-duverger",
     relation: "produces",
     reason:
-      "한 선거구에서 한 명만 뽑으면 그 의석을 나눌 수 없으므로 1등이 아닌 표가 전부 버려집니다.",
+      "한 선거구에서 한 명만 뽑으면 그 의석을 나눌 수 없으므로 1등이 아닌 표가 전부 버려진다.",
   },
   {
     from: "punishment-purposes",
     to: "deterrence-product",
     relation: "extends",
-    reason: "대표 목적 가운데 미래 행동 선택을 다루는 억제를 기대효용 모형으로 좁혀 계산합니다.",
+    reason: "대표 목적 가운데 미래 행동 선택을 다루는 억제를 기대효용 모형으로 좁혀 계산한다.",
   },
   {
     from: "legality-in-criminal-law",
     to: "deterrence-product",
     relation: "prerequisite",
-    reason: "어떤 행동에 어떤 제재가 따르는지 행위 전에 알 수 있어야 억제의 선택 모형도 성립합니다.",
+    reason: "어떤 행동에 어떤 제재가 따르는지 행위 전에 알 수 있어야 억제의 선택 모형도 성립한다.",
   },
   {
     from: "deterrence-product",
     to: "conviction-threshold",
     relation: "produces",
-    reason: "제재 확률을 적발과 신원 확인, 유죄 판단으로 분해하면 유죄 판단에 필요한 증명 문턱이 별도 문제로 드러납니다.",
+    reason: "제재 확률을 적발과 신원 확인, 유죄 판단으로 분해하면 유죄 판단에 필요한 증명 문턱이 별도 문제로 드러난다.",
   },
-  { from: "deterrence-product", to: "asymmetric-error-costs", relation: "extends", reason: "제재까지 갈 확률 안의 유죄 판단 단계를 열어 보면 잘못된 유죄와 잘못된 무죄라는 두 방향이 드러납니다." },
-  { from: "conviction-threshold", to: "burden-of-proof", relation: "contrasts", reason: "결정이론의 숫자 문턱은 실제 법의 무죄 추정·증명 책임·합리적 의심 기준을 설명하는 직관일 뿐 그 규칙을 산출하지 않습니다." },
-  { from: "burden-of-proof", to: "evidence-exclusion", relation: "constrains", reason: "국가가 높은 증명 기준을 넘으려 해도 적법 절차를 위반한 자료를 무조건 사용할 수 있는 것은 아닙니다." },
-  { from: "evidence-independence", to: "burden-of-proof", relation: "constrains", reason: "중복된 자료를 여러 독립 증거로 부풀리면 합리적 의심 없는 증명 판단의 근거가 왜곡됩니다." },
+  { from: "deterrence-product", to: "asymmetric-error-costs", relation: "extends", reason: "제재까지 갈 확률 안의 유죄 판단 단계를 열어 보면 잘못된 유죄와 잘못된 무죄라는 두 방향이 드러난다." },
+  { from: "conviction-threshold", to: "burden-of-proof", relation: "contrasts", reason: "결정이론의 숫자 문턱은 실제 법의 무죄 추정·증명 책임·합리적 의심 기준을 설명하는 직관일 뿐 그 규칙을 산출하지 않는다." },
+  { from: "burden-of-proof", to: "evidence-exclusion", relation: "constrains", reason: "국가가 높은 증명 기준을 넘으려 해도 적법 절차를 위반한 자료를 무조건 사용할 수 있는 것은 아니다." },
+  { from: "evidence-independence", to: "burden-of-proof", relation: "constrains", reason: "중복된 자료를 여러 독립 증거로 부풀리면 합리적 의심 없는 증명 판단의 근거가 왜곡된다." },
   { from: "accelerator-deployment-boundary", to: "accelerator-comparison-axes", relation: "prerequisite", reason: "실제로 확보할 수 없는 system·service는 메모리와 성능 비교에 들어갈 수 없습니다." },
   { from: "nvlink-device-fabric-boundary", to: "scale-up-scale-out-boundary", relation: "prerequisite", reason: "장치 link와 여러 장을 잇는 fabric의 차이를 알아야 촘촘한 domain의 범위를 읽을 수 있다." },
   { from: "module-form-factor-consequences", to: "accelerator-deployment-boundary", relation: "constrains", reason: "전력·냉각·OEM BOM과 site 준비 조건이 자체 랙에서 실제 조달할 수 있는 후보를 좁힙니다." },

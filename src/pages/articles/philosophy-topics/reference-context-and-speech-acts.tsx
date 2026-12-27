@@ -116,7 +116,7 @@ export default function ReferenceContextAndSpeechActsArticle() {
         <h2 className="mb-6 text-2xl font-bold">8. 없는 대상을 말하는 법: 러셀의 기술 이론</h2>
         <ShortExplainer spec={SOURCE_SPEC} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <p className="leading-8">러셀은 ‘현재 프랑스 왕’ 같은 기술구가 낯선 이름처럼 대상을 곧바로 붙잡는다고 보지 않았다. 문장 전체를 존재와 유일성의 조건으로 풀어 놓으면, 그런 왕이 없어도 그 문장이 무엇을 주장하며 왜 거짓인지 설명할 수 있다.</p>
+          <p className="leading-8">러셀은 ‘현재 프랑스 왕’ 같은 기술구가 낯선 이름처럼 대상을 곧바로 붙잡는다고 보지 않았다. ‘현재 프랑스 왕은 대머리다’라는 문장을 존재와 유일성의 조건으로 풀어 놓으면, 그런 왕이 없어도 그 문장이 무엇을 주장하며 왜 거짓인지 설명할 수 있다.</p>
           <p className="leading-8">이 접근은 ‘은행 앞’의 후보를 고르는 맥락 문제와 똑같지는 않다. 기술 이론이 다루는 것은 문장의 논리 구조와 지시 실패이고, 우리 사례가 보여 주는 것은 동음이의어와 상황 단서가 실제 대상을 정해 가는 과정이다.</p>
         </div>
         <SourceApplication source="Bertrand Russell · On Denoting" excerpt="A phrase may be denoting" application="기술구를 단순한 이름으로 보지 않고 문장 전체의 존재·유일성 조건으로 분석하는 까닭이 지시 실패에서 드러난다." />

@@ -4,17 +4,17 @@ import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
 import VizFrame from "@/components/viz/VizFrame";
 
 const SCENES = [
-  "국내 계약에는 마지막 집행자가 있습니다",
-  "국가 사이에는 그 자리가 비어 있습니다",
-  "그래서 각자 대비하고 서로 더 불안해집니다",
-  "협력에는 세 조건이 남습니다",
+  "국내 계약에는 마지막 집행자가 있다",
+  "국가 사이에는 그 자리가 비어 있다",
+  "그래서 각자 대비하고 서로 더 불안해진다",
+  "협력에 남는 세 조건",
 ] as const;
 
 const NOTES = [
-  "국내에서는 법원이 다툼을 판정하고 국가가 판결을 집행합니다. 당사자가 싫다고 해도 작동하는 마지막 자리가 있습니다.",
-  "A국과 B국 위에는 같은 방식의 세계 정부가 없습니다. 재판과 중재가 있어도 관할과 대응은 국가의 동의와 선택에 기대므로, 각국이 최악의 경우를 직접 대비합니다.",
-  "A국의 방어용 순찰선은 B국의 눈에는 항로를 막을 능력입니다. B국도 늘리면 양쪽 모두 비용을 더 쓰고도 상대 전력이 커져 더 불안해집니다.",
-  "그래도 협력은 가능합니다. 위반을 볼 수 있고, 대응할 수 있으며, 앞으로의 협력 가치가 한 번의 배신 이익보다 커야 합니다.",
+  "국내에서는 법원이 다툼을 판정하고 국가가 판결을 집행한다. 당사자가 싫다고 해도 작동하는 마지막 자리가 있는 것이다.",
+  "A국과 B국 위에는 같은 방식의 세계 정부가 없다. 재판과 중재가 있어도 관할과 대응은 국가의 동의와 선택에 기대므로, 각국이 최악의 경우를 직접 대비한다.",
+  "A국의 방어용 순찰선이 B국의 눈에는 항로를 막을 능력이다. B국도 늘리면 양쪽 모두 비용을 더 쓰고도 상대 전력이 커진 탓에 더 불안해진다.",
+  "그래도 협력의 길은 있다. 위반을 볼 수 있고, 대응할 수 있으며, 앞으로의 협력 가치가 한 번의 배신 이익보다 커야 한다.",
 ] as const;
 
 function Actor({ children, tone }: { children: ReactNode; tone: "blue" | "amber" }) {
@@ -37,9 +37,9 @@ export default function AnarchyStructureViz() {
     <VizFrame
       documentFlow
       eyebrow="먼저 볼 질문"
-      title="국내 계약과 국가 간 약속은 어디에서 갈라질까요?"
-      description="두 당사자 위에서 판정하고 집행하는 마지막 자리가 있는지만 먼저 보세요."
-      note="해협과 수치는 설명용 가상 사례입니다. 국제 제도 자체가 없다는 뜻이 아니라, 국내 정부와 같은 자동적인 최종 집행자가 없다는 비교입니다."
+      title="국내 계약과 국가 간 약속은 어디에서 갈라질까?"
+      description="두 당사자 위에서 판정하고 집행하는 마지막 자리가 있는지부터 보자."
+      note="해협과 수치는 설명용 가상 사례다. 국제 제도 자체가 없다는 뜻이 아니라, 국내 정부와 같은 자동적인 최종 집행자가 없다는 비교다."
     >
       <div
         id={scenes.playbackId}
@@ -71,7 +71,7 @@ export default function AnarchyStructureViz() {
                   <Actor tone="amber">계약 당사자 B</Actor>
                 </div>
                 <p className="mt-4 rounded-lg bg-muted/60 p-3 text-center text-sm leading-6">
-                  해석이 다르면 법원이 끝내고, 위반하면 국가가 집행합니다.
+                  해석이 다르면 법원이 끝내고, 위반하면 국가가 집행한다.
                 </p>
               </div>
             )}
@@ -88,7 +88,7 @@ export default function AnarchyStructureViz() {
                   <Actor tone="amber">해협의 B국</Actor>
                 </div>
                 <p className="mt-4 rounded-lg bg-rose-50 p-3 text-center text-sm leading-6 text-rose-900 dark:bg-rose-950/30 dark:text-rose-100">
-                  최악의 경우를 각자 대비합니다. 이것이 자력구제입니다.
+                  최악의 경우를 각자 대비한다. 이것이 자력구제다.
                 </p>
               </div>
             )}
@@ -131,7 +131,7 @@ export default function AnarchyStructureViz() {
                   </div>
                 ))}
                 <p className="rounded-xl bg-muted/60 p-3 text-center text-sm font-semibold leading-6 sm:col-span-3">
-                  세 조건이 모이면 강제 없이도 약속을 지키는 편이 유리해질 수 있습니다.
+                  세 조건이 모이면 강제 없이도 약속을 지키는 편이 유리해질 수 있다.
                 </p>
               </div>
             )}

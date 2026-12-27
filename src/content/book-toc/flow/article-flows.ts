@@ -31,6 +31,14 @@ import { PHILOSOPHY_OF_SCIENCE_ARTICLE_FLOW } from "./philosophy-of-science-arti
 import { PHILOSOPHY_TOPICS_ARTICLE_FLOW } from "./philosophy-topics-articles.ts";
 import { POLITICAL_PHILOSOPHY_ARTICLE_FLOW } from "./political-philosophy-articles.ts";
 import { REASONING_ARTICLE_FLOW } from "./reasoning-articles.ts";
+import { CONSTITUTION_ARTICLE_FLOW } from "./constitution-articles.ts";
+import { CRIMINAL_LAW_ARTICLE_FLOW } from "./criminal-law-articles.ts";
+import { DISPUTE_RESOLUTION_ARTICLE_FLOW } from "./dispute-resolution-articles.ts";
+import { ELECTIONS_ARTICLE_FLOW } from "./elections-articles.ts";
+import { GOVERNANCE_ARTICLE_FLOW } from "./governance-articles.ts";
+import { LEGAL_SYSTEM_ARTICLE_FLOW } from "./legal-system-articles.ts";
+import { POLITY_ARTICLE_FLOW } from "./polity-articles.ts";
+import { PRIVATE_LAW_ARTICLE_FLOW } from "./private-law-articles.ts";
 
 // 브라우저와 첫 화면 검사가 같은 목록을 쓴다. 그림 파일은 앱에서만 필요할 때 불러온다.
 export const ARTICLE_FLOWS: Readonly<Record<string, Readonly<Record<string, ArticleFlowEntry>>>> = {
@@ -67,4 +75,12 @@ export const ARTICLE_FLOWS: Readonly<Record<string, Readonly<Record<string, Arti
   "philosophy-topics": PHILOSOPHY_TOPICS_ARTICLE_FLOW,
   "political-philosophy": POLITICAL_PHILOSOPHY_ARTICLE_FLOW,
   reasoning: REASONING_ARTICLE_FLOW,
+  constitution: CONSTITUTION_ARTICLE_FLOW,
+  "criminal-law": CRIMINAL_LAW_ARTICLE_FLOW,
+  "dispute-resolution": DISPUTE_RESOLUTION_ARTICLE_FLOW,
+  elections: ELECTIONS_ARTICLE_FLOW,
+  governance: GOVERNANCE_ARTICLE_FLOW,
+  "legal-system": LEGAL_SYSTEM_ARTICLE_FLOW,
+  polity: POLITY_ARTICLE_FLOW,
+  "private-law": PRIVATE_LAW_ARTICLE_FLOW,
 };

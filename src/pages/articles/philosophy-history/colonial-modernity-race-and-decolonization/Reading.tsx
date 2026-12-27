@@ -68,7 +68,7 @@ export default function Reading() {
           questions={[
             "같은 시험을 본 100명 중 40명의 조건을 따로 기록해야 하는 이유는 무엇일까? (답: 3·7절)",
             "이중의식·식민 주체 형성·탈식민 실천은 각각 어느 층을 설명할까? (답: 6절)",
-            "정치 독립 뒤에도 탈식민 과제가 남는 이유는 무엇일까? (답: 9·10절)",
+            "정치 독립 뒤에도 탈식민 과제가 남는 이유는 무엇일까? (답: 9절)",
           ]}
         />
         <p data-stage-bridge="limits" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">

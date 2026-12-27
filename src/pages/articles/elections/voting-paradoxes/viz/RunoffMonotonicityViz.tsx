@@ -15,9 +15,9 @@ const SCENES: readonly (
   { label: string; summary: string; note: string; counts: Record<BallotKey, number>; rows: Row[] }
 )[] = [
   {
-    label: "1차: 1위 표만 셉니다",
+    label: "1차: 1위 표만 센다",
     summary: "가 40 · 나 31 · 다 29",
-    note: "막대 길이가 그 안을 1위로 둔 사람 수입니다. 가장 적은 다가 탈락합니다.",
+    note: "막대 길이가 그 안을 1위로 둔 사람 수다. 가장 적은 다가 탈락한다.",
     counts: { a: 40, b: 31, c: 29 },
     rows: [
       { option: "가", segments: [{ ballot: "a", n: 40 }], status: "40" },
@@ -28,7 +28,7 @@ const SCENES: readonly (
   {
     label: "결선: 다의 29명이 가로",
     summary: "가 69 : 나 31 → 가 승",
-    note: "다>가>나를 적은 29명은 다가 빠지면 가를 고릅니다. 가가 69대 31로 이깁니다.",
+    note: "다>가>나를 적은 29명은 다가 빠지면 가를 고른다. 가가 69대 31로 이긴다.",
     counts: { a: 40, b: 31, c: 29 },
     rows: [
       { option: "가", segments: [{ ballot: "a", n: 40 }, { ballot: "c", n: 29, moved: true }], status: "69 승", won: true },
@@ -37,9 +37,9 @@ const SCENES: readonly (
     ],
   },
   {
-    label: "네 명이 가를 더 좋아하게 됩니다",
+    label: "네 명이 가를 더 좋아하게 된다",
     summary: "가 44 · 나 27 · 다 29",
-    note: "나를 1위로 두었던 네 명이 가>나>다로 바꿉니다. 가는 늘었지만 나가 27로 줄어 이번에는 다가 아니라 나가 탈락합니다.",
+    note: "나를 1위로 두었던 네 명이 가>나>다로 바꾼다. 가는 늘었지만 나가 27로 줄어 이번에는 다가 아니라 나가 탈락한다.",
     counts: { a: 44, b: 27, c: 29 },
     rows: [
       { option: "가", segments: [{ ballot: "a", n: 40 }, { ballot: "a", n: 4, moved: true }], status: "40+4" },
@@ -50,7 +50,7 @@ const SCENES: readonly (
   {
     label: "결선: 나의 27명이 다로",
     summary: "다 56 : 가 44 → 가 패",
-    note: "나>다>가를 적은 27명은 나가 빠지면 다를 고릅니다. 가의 지지가 늘었는데 결과는 승리에서 패배로 바뀌었습니다. 이것이 단조성 위반입니다.",
+    note: "나>다>가를 적은 27명은 나가 빠지면 다를 고른다. 가의 지지가 늘었는데 결과는 승리에서 패배로 바뀌었다. 이것이 단조성 위반이다.",
     counts: { a: 44, b: 27, c: 29 },
     rows: [
       { option: "가", segments: [{ ballot: "a", n: 44 }], status: "44" },
@@ -64,9 +64,9 @@ export default function RunoffMonotonicityViz() {
   return (
     <SceneShell
       eyebrow="결선의 대가"
-      title="가를 더 좋아한 네 명 때문에 가가 질 수 있습니다"
-      description="유권자 100명의 예입니다(가정). 1차에서 한 안을 떨어뜨리고 남은 둘을 결선에 붙입니다. 글로 따라가는 설명은 바로 아래 펼침에 있습니다."
-      note="점선 테두리는 그 장면에서 옮겨 온 표입니다."
+      title="가를 더 좋아한 네 명 때문에 가가 질 수 있다"
+      description="유권자 100명의 예다(가정). 1차에서 한 안을 떨어뜨리고 남은 둘을 결선에 붙인다. 글로 따라가는 설명은 바로 아래 펼침에 있다."
+      note="점선 테두리는 그 장면에서 옮겨 온 표다."
       ariaLabel="결선 투표에서 네 명이 가로 옮겨 탈락자가 바뀌고 가가 패배하는 과정"
       scenes={SCENES}
       render={(active) => {

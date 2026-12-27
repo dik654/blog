@@ -85,7 +85,7 @@ export default function GitaActionResultsAndReleaseArticle() {
         <NoExitByStoppingViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="leading-8">살아 있는 동안 먹고 돌보고 말하고 선택하는 일을 완전히 멈출 수는 없다. 행동을 피하려는 선택도 가족·공동체와 자기 마음에 결과를 남긴다.</p>
-          <p className="leading-8">제목의 업(카르마)의 사슬은 이렇게 행위가 결과를 남기고 그 결과가 다시 행위를 부르는 이어짐을 가리킨다. 그래서 『기타』는 행위와 무행동을 단순히 선과 악으로 나누지 않는다.</p>
+          <p className="leading-8">여기서 업(카르마)의 사슬은 이렇게 행위가 결과를 남기고 그 결과가 다시 행위를 부르는 이어짐을 가리킨다. 그래서 『기타』는 행위와 무행동을 단순히 선과 악으로 나누지 않는다.</p>
           <p className="leading-8">문제는 행위 그 자체만이 아니라, 그 행위를 내가 보상받아야 할 성취로 붙잡는 동기와 동일시에 있다. 맡은 일을 공동 질서와 더 큰 목적에 바치며 수행하면 결과를 독점하려는 집착을 줄이면서도 책임 있는 행동을 계속할 수 있다는 길을 제시한다.</p>
         </div>
         <p data-stage-bridge="need" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">
@@ -99,7 +99,7 @@ export default function GitaActionResultsAndReleaseArticle() {
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="leading-8">다르마는 개인의 기분과 별개로 질서·관계·처지에서 요구되는 올바른 행위와 의무를 폭넓게 가리키는 말이다. 카르마 요가는 행위의 결과를 자기 보상으로 붙잡지 않고 행위를 수행하는 길이며, 결과 집착은 특정 성과를 반드시 내 뜻과 소유로 만들어야 한다는 매임이다.</p>
           <p className="leading-8">다르마는 오늘의 직무 기술서와 정확히 같지 않고, 카르마도 흔히 말하는 운명과 같지 않다. 세 개념의 뜻은 인도 사상 안에서도 문헌과 학파에 따라 달라지므로, 여기서는 『기타』 2·3장의 행위 문제를 읽는 최소 구분으로만 쓴다.</p>
-          <p className="leading-8">제목의 해탈(mokṣa)은 행위와 그 결과가 다시 행위를 낳는 되풀이(윤회)에서 풀려나는 궁극 목표를 가리킨다.</p>
+          <p className="leading-8">해탈(mokṣa)은 행위와 그 결과가 다시 행위를 낳는 되풀이(윤회)에서 풀려나는 궁극 목표를 가리킨다.</p>
         </div>
         <TermBreakdown title="『기타』의 행위 문제를 읽는 세 개념" items={[
           { term: "다르마", description: "질서·관계·삶의 처지에서 요구되는 올바른 행위와 의무를 폭넓게 가리키는 말이다.", example: "농부가 밭과 공동 수로를 돌보고 약속한 몫을 지킨다.", boundary: "현재 조직의 직무나 태어난 신분에 무조건 복종하라는 말로 고정할 수 없다." },

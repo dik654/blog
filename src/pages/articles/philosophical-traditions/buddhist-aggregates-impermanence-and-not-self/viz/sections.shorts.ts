@@ -61,7 +61,7 @@ export const NAMES_SPEC: ShortExplainerSpec = {
   question: "무상에서 곧장 무아?",
   scenes: [
     { label: "무상", title: "집합이 생기고 사라진다", subtitle: "팔리어 이름", diagram: chain(NAMES, 1), takeaway: "**다섯 집합**의 **무상**을 먼저 본다", narration: "다섯 집합은 팔리어로 khandha이고, 생기고 변하고 사라지는 성격인 무상은 anicca다.", mentions: ["다섯 집합", "무상"] },
-    { label: "괴로움", title: "그 사이에 하나를 더 묻는다", subtitle: "경의 순서", diagram: chain(NAMES, 2), takeaway: "**괴로움**을 건너뛰지 않는다", narration: "SN 22.59는 무상에서 곧바로 결론으로 가지 않고 괴로움, 곧 dukkha를 따로 묻는다.", mentions: ["괴로움", "무상"] },
+    { label: "괴로움", title: "그 사이에 하나를 더 묻는다", subtitle: "경의 순서", diagram: chain(NAMES, 2), takeaway: "**괴로움**을 건너뛰지 않는다", narration: "SN 22.59의 문답은 무상에서 곧바로 결론으로 가지 않고 괴로움, 곧 dukkha를 따로 묻는다.", mentions: ["괴로움", "무상"] },
     { label: "무아", title: "그것을 나라고 할까", subtitle: "동일시의 검사", diagram: chain(NAMES, 3), takeaway: "**무아**는 영원한 주인과의 동일시를 겨눈다", narration: "마지막에 무아, 곧 anattā를 두어 영원하고 완전히 통제되는 자기라고 할 수 있는지 검사한다.", mentions: ["무아"] },
   ],
 };

@@ -103,7 +103,7 @@ export default function ConsentLibertyAndLegitimatePowerArticle() {
         <CitationBlock source="John Stuart Mill, On Liberty" citeKey={2} href="https://www.gutenberg.org/files/34901/34901-h/34901-h.htm">사회적 강제가 허용되는 목적과 사상·생활 방식의 자유를 설명하는 공개 원문이다.</CitationBlock>
       </LessonSection>
 
-      <LessonSection id="limits" level="7" title="10. 실제 동의·불평등·공공재가 단순 표결을 어렵게 만든다" bridge="표 수, 권한, 피해, 대안, 수정 통로를 함께 보는 기준을 세웠다. 아래 질문으로 같은 규칙을 다시 판단해 보자.">
+      <LessonSection id="limits" level="7" title="10. 실제 동의와 불평등이 단순 표결을 어렵게 만든다" bridge="표 수, 권한, 피해, 대안, 수정 통로를 함께 보는 기준을 세웠다. 아래 질문으로 같은 규칙을 다시 판단해 보자.">
         <ShortExplainer spec={TACIT_SPEC} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="leading-8">현대 국가는 태어날 때 실제 계약서에 서명한 사람들만으로 만들어지지 않는다. 이사할 수 있다는 말도 비용·국적·가족 때문에 충분한 동의가 아닐 수 있고, 묵시적 동의를 너무 넓게 잡으면 어떤 권력도 사후에 정당화된다.</p>

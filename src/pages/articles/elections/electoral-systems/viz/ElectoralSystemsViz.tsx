@@ -82,18 +82,18 @@ export default function ElectoralSystemsViz() {
   const index = lsq(votes, seats);
 
   const NOTES = [
-    `아홉 선거구의 득표 분포가 모두 같습니다. 전국 득표율은 ${NAMES.map((n, i) => `${n} ${((votes[i] / voteSum) * 100).toFixed(0)}%`).join(" · ")}이며, 이 숫자는 네 장면 내내 바뀌지 않습니다.`,
-    `모든 선거구에서 가당이 1등이라 아홉 석을 전부 가져갑니다. ${((votes[0] / voteSum) * 100).toFixed(0)}%의 표가 100%의 의석이 되고, 나머지 ${((1 - votes[0] / voteSum) * 100).toFixed(0)}%의 표는 의석으로 전혀 바뀌지 않습니다.`,
-    `같은 표를 전국 단위로 나누면 ${NAMES.map((n, i) => `${n} ${pr[i]}석`).join(" · ")}입니다. 득표율과 의석률의 차이를 하나의 수로 잰 값이 ${lsq(votes, fptp).toFixed(1)}에서 ${index.toFixed(1)}로 내려갑니다.`,
-    `규칙과 전국 득표는 그대로 두고 선거구 경계만 다시 그었습니다. 가당의 표가 세 곳에 몰리자 의석은 아홉 석에서 세 석으로 줄었습니다. 큰 표차로 이긴 선거구에서는 승리에 쓰고 남는 표가 의석을 더 만들지 못합니다.`,
+    `아홉 선거구의 득표 분포가 모두 같다. 전국 득표율은 ${NAMES.map((n, i) => `${n} ${((votes[i] / voteSum) * 100).toFixed(0)}%`).join(" · ")}이며, 이 숫자는 네 장면 내내 바뀌지 않는다.`,
+    `모든 선거구에서 가당이 1등이라 아홉 석을 전부 가져간다. ${((votes[0] / voteSum) * 100).toFixed(0)}%의 표가 100%의 의석이 되고, 나머지 ${((1 - votes[0] / voteSum) * 100).toFixed(0)}%의 표는 의석으로 전혀 바뀌지 않는 셈이다.`,
+    `같은 표를 전국 단위로 나누면 ${NAMES.map((n, i) => `${n} ${pr[i]}석`).join(" · ")}이 된다. 득표율과 의석률의 차이를 하나의 수로 잰 값은 ${lsq(votes, fptp).toFixed(1)}에서 ${index.toFixed(1)}로 내려간다.`,
+    `규칙과 전국 득표는 그대로 두고 선거구 경계만 다시 그었더니, 가당의 표가 세 곳에 몰리면서 의석이 아홉 석에서 세 석으로 줄었다. 큰 표차로 이긴 선거구에서는 승리에 쓰고 남는 표가 의석을 더 만들지 못하기 때문이다.`,
   ] as const;
 
   return (
     <VizFrame
       eyebrow="표에서 의석으로"
-      title="같은 표가 규칙과 지도에 따라 전혀 다른 의석이 됩니다"
-      description="전국 득표율을 고정해 두고 계산 규칙과 선거구 경계만 바꿔 봅니다."
-      note="선거구 아홉 곳, 각 100표로 줄인 예입니다. 실제 선거에서는 유권자가 제도에 맞춰 투표를 바꾸므로 득표율 자체도 함께 움직입니다."
+      title="같은 표가 규칙과 지도에 따라 전혀 다른 의석이 된다"
+      description="전국 득표율을 고정해 두고 계산 규칙과 선거구 경계만 바꿔 본다."
+      note="선거구 아홉 곳, 각 100표로 줄인 예다. 실제 선거에서는 유권자가 제도에 맞춰 투표를 바꾸므로 득표율 자체도 함께 움직인다."
     >
       <div
         id={scenes.playbackId}
@@ -113,7 +113,7 @@ export default function ElectoralSystemsViz() {
           <div
             className="mt-4 space-y-2 sm:hidden"
             role="img"
-            aria-label={`${SCENES[step]}. 전국 득표는 같고, 선거구별 표와 의석 결과만 비교합니다.`}
+            aria-label={`${SCENES[step]}. 전국 득표는 같고, 선거구별 표와 의석 결과만 비교한다.`}
           >
             <section className="border border-border p-2">
               <div className="flex items-center justify-between gap-3">
@@ -214,13 +214,13 @@ export default function ElectoralSystemsViz() {
                     })}
                   </div>
                   <p className="mt-1.5 text-[10px] leading-4 text-muted-foreground">
-                    불비례 값은 0에 가까울수록 득표율과 의석률이 비슷합니다.
+                    불비례 값은 0에 가까울수록 득표율과 의석률이 비슷하다.
                   </p>
                 </>
               ) : (
                 <div className="flex min-h-[5rem] items-center justify-center text-center">
                   <p className="text-xs leading-5 text-muted-foreground">
-                    아직 의석을 계산하지 않았습니다.<br />다음 장면부터 같은 표를 서로 다른 규칙으로 셉니다.
+                    아직 의석을 계산하지 않았다.<br />다음 장면부터 같은 표를 서로 다른 규칙으로 센다.
                   </p>
                 </div>
               )}
@@ -268,7 +268,7 @@ export default function ElectoralSystemsViz() {
               })}
               {step === 2 && (
                 <text x={GX + 1.5 * CW} y={GY + 3 * CH + 10} textAnchor="middle" fontSize={8} fill={MUTED}>
-                  경계를 쓰지 않고 전국을 한 덩어리로 봅니다
+                  경계를 쓰지 않고 전국을 한 덩어리로 본다
                 </text>
               )}
 

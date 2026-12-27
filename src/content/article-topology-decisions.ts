@@ -30,6 +30,17 @@ const KEEP_2026_11_03 = (
   sharedGate,
 });
 
+const KEEP_2026_12_27 = (
+  rationale: string,
+  sharedGate: string,
+): ArticleTopologyDecision => ({
+  action: "keep",
+  status: "reviewed",
+  reviewedAt: "2026-12-27",
+  rationale,
+  sharedGate,
+});
+
 export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopologyDecision>> = {
   "ai/code-mode-runtime-contracts": {
     "action": "keep",
@@ -3348,7 +3359,7 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     "status": "reviewed",
     "reviewedAt": "2026-10-07",
     "rationale": "초기 불교의 다섯 집합·무상·무아는 사람을 없애는 선언이 아니라 변하고 통제되지 않는 경험을 영원한 나로 붙잡는 과정을 검사해 다음 반응의 여지를 찾는 도구입니다. 세 개념이 한 생활 사례의 판단 경로를 단계별로 엽니다.",
-    "sharedGate": "0~10초의 경험 구간은 설명용임을 밝히고 SN 22.59의 변화·통제 질문과 현대 해석 논쟁을 구분합니다."
+    "sharedGate": "0~10초의 경험 구간은 설명용임을 밝히고 SN 22.59의 통제 논증·변화 질문과 현대 해석 논쟁을 구분합니다."
   },
   "philosophical-traditions/gita-action-results-and-release": {
     "action": "keep",
@@ -3726,7 +3737,7 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     "status": "reviewed",
     "reviewedAt": "2026-10-07",
     "rationale": "고전 인도 인식론은 지각·추론·비교·말이 언제 지식을 만드는지를 학파별로 다르게 분류하고, 오류 검사와 자아·고통·해탈에 관한 더 큰 논쟁에 연결했습니다.",
-    "sharedGate": "시장 개장 정보를 직접 본 안내문·지난 일정에서 한 추론·다른 시장과의 비교·관리자의 증언이라는 네 기록으로 검사합니다."
+    "sharedGate": "시장 개장 정보를 직접 본 표지·짐 싣는 모습에서 한 추론·낯선 표식의 비교·상인의 증언이라는 네 기록으로 검사합니다."
   },
   "philosophy-history/islamic-philosophy-translation-illumination-and-being": {
     "action": "keep",
@@ -3747,7 +3758,7 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     "status": "reviewed",
     "reviewedAt": "2026-10-07",
     "rationale": "뒤부아와 파농은 인종·식민 질서가 자원과 권리만 배분하는 데 그치지 않고 타인의 시선을 통해 자기 이해와 행동 가능성을 만들며, 해방은 제도·문화·주체 형성을 함께 바꾸는 일이라고 분석했습니다.",
-    "sharedGate": "지원자 100명에게 같은 시험을 주지만 40명은 교육·언어·이동 조건에서 구조적 불이익을 겪었다고 놓고 형식적 동일성과 실제 조건을 나눕니다."
+    "sharedGate": "지원자 100명에게 같은 시험을 주지만 40명은 교육·언어 조건에서 구조적 불이익을 겪었다고 놓고 형식적 동일성과 실제 조건을 나눕니다."
   },
   "philosophy-history/medieval-translation-reason-and-revelation": {
     "action": "keep",
@@ -5825,6 +5836,18 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     sharedGate:
       "본문·장면·연습문제가 집기 60%·70%·80%와 3초·14초, 범위 5~10스텝과 시연 33, 92%에서 41%, 맥락 손실 0.30·0.15·0.10·0.55를 같은 값으로 쓰는지로 판정한다.",
   },
+  "elections/parties-and-interest-groups": KEEP_2026_12_27(
+    "열두 후보를 세 정당으로 묶는 한 사례가 입장 수렴, 빠진 쟁점, 이익집단의 비용과 정보 통로로 이어지므로 나누면 무엇이 빠졌는지 대조할 수 없습니다.",
+    "같은 후보 묶음과 면허 쟁점에서 묶기 전후에 남는 요구와 비용을 절마다 다시 확인합니다.",
+  ),
+  "governance/bureaucracy-and-implementation": KEEP_2026_12_27(
+    "차량 1,000대 점검 결정 하나를 위임, 정보 차이, 성과 보상, 감시까지 따라가는 사슬이므로 나누면 현장 결과의 원인을 잇지 못합니다.",
+    "같은 1,000대와 점검 시간 예산에서 보상 기준을 바꿨을 때 완료 건수와 정밀 조사가 어떻게 달라지는지 확인합니다.",
+  ),
+  "governance/international-anarchy": KEEP_2026_12_27(
+    "같은 두 나라의 순찰선 선택을 안보 딜레마, 반복 게임의 문턱, 국제 제도와 국내 비준으로 넓히는 한 질문이므로 분리하면 협력 조건이 끊깁니다.",
+    "같은 보수표와 δ에서 문턱을 직접 계산하고 관찰·대응·비준 조건을 바꿨을 때 결론이 달라지는지 확인합니다.",
+  ),
 };
 
 /**
@@ -5897,7 +5920,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/diffusion-models": "0c52a39fe715eccc",
   "gpu/warp-stall-reasons-and-issue-utilization": "52706f8169689e38",
   "gpu/megakernel-design-tradeoffs": "ad045d36df7e9177",
-  "constitution/government-forms": "b73e9bde12834099",
+  "constitution/government-forms": "d9759fcd0d5af24d",
   "ai/parallelism-strategy-and-placement": "b6247a0cfe9c002e",
   "ai/llm-monitoring-observability-and-drift": "349e59316d03ee95",
   "ai/llm-dataset-engineering-and-cleaning": "ea80854b17a32cf6",
@@ -6278,7 +6301,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "blockchain/commonware-simplex": "38dc68405f698c4e",
   "blockchain/berachain": "b40781e022657611",
   "blockchain/evmos": "f8cd4c222b72834b",
-  "elections/electoral-systems": "74dc4e2dedb9ba55",
+  "elections/electoral-systems": "c6ae57a3ba850261",
   "blockchain/commonware-broadcast": "f6af774b731edbba",
   "blockchain/commonware-crypto-p2p": "103f1da613c0b664",
   "blockchain/commonware-storage": "66530d3093cb0899",
@@ -6378,8 +6401,8 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "crypto/risc0": "fa8e4a81182ff7c5",
   "crypto/scroll-zkevm": "401d6a4781a4d9a6",
   "crypto/sp1": "d415533f46fa763a",
-  "dispute-resolution/settlement-and-access": "6a288f4c7e70134a",
-  "elections/voting-paradoxes": "e5d6d89900bd9dc8",
+  "dispute-resolution/settlement-and-access": "0c83920efc1e1f33",
+  "elections/voting-paradoxes": "960eb1cef67682fd",
   "gpu/ai-cluster-software-compatibility": "16a052c6bb5311a6",
   "gpu/ai-cluster-storage-io": "50c0063aef5cea5e",
   "gpu/ai-infrastructure-b300-128-blueprint": "a8c9cf1f5bf28aad",
@@ -6506,7 +6529,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
 "philosophy-history/ancient-mediterranean-inquiry-virtue-and-control":"eb2e316d9064e95b",
 "philosophy-history/classical-india-pramana-self-and-liberation":"45aba6c2475ae3e0",
 "philosophy-history/colonial-modernity-race-and-decolonization":"862122666a8a4d81",
-"philosophy-history/early-modern-europe-doubt-experience-and-causality":"e249155232810727",
+"philosophy-history/early-modern-europe-doubt-experience-and-causality":"2fe0235c8ff9600a",
 "philosophy-history/islamic-philosophy-translation-illumination-and-being":"d74165744191c057",
 "philosophy-history/warring-states-china-care-ritual-and-standards":"274b9d5dbe31e872",
 "economic-history/land-rights-enclosure-rent-and-urbanization":"68f9de9d46823a36",
@@ -6651,4 +6674,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/jepa-collapse-and-regularizers": "8e857889b1df3337",
   "ai/jepa-followups-and-open-questions": "616a8b28d3412229",
   "ai/jepa-predict-representations": "e482ac4e8465354f",
+  "elections/parties-and-interest-groups": "bb0927db7ca163e4",
+  "governance/bureaucracy-and-implementation": "016073dc63228146",
+  "governance/international-anarchy": "40c4350bcdf90d4b",
 };

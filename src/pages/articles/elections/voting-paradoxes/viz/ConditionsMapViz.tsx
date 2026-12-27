@@ -23,7 +23,7 @@ const SCENES: readonly (
   {
     label: "조건이 걸리는 자리",
     summary: "입력 1 · 판단 3 · 출력 1",
-    note: "규칙의 출력은 당선자 이름이 아니라 모든 안을 앞뒤로 세운 사회의 순서입니다.",
+    note: "규칙의 출력은 당선자 이름이 아니라 모든 안을 앞뒤로 세운 사회의 순서다.",
     inputValue: "개인들의 순서",
     outputValue: "사회의 순서",
     status: { input: "", unanimity: "", independence: "", dictator: "", output: "" },
@@ -31,7 +31,7 @@ const SCENES: readonly (
   {
     label: "쌍별 다수결: 입력과 판단",
     summary: "세 표 허용 · 판단 셋 지킴",
-    note: "처음의 세 표는 허용되는 입력이고, 쌍별 다수결은 판단의 세 제한을 지킵니다.",
+    note: "처음의 세 표는 허용되는 입력이고, 쌍별 다수결은 판단의 세 제한을 지킨다.",
     inputValue: "처음의 세 표",
     outputValue: "다음 장면에서 확인",
     status: { input: "keep", unanimity: "keep", independence: "keep", dictator: "keep", output: "" },
@@ -39,15 +39,15 @@ const SCENES: readonly (
   {
     label: "쌍별 다수결: 출력",
     summary: "가>나>다>가",
-    note: "같은 입력의 결과는 앞뒤로 세운 순서가 아니라 고리입니다. 모든 선호 조합을 받으면 사회적 순서가 무너집니다.",
+    note: "같은 입력의 결과는 앞뒤로 세운 순서가 아니라 고리다. 모든 선호 조합을 받으면 사회적 순서가 무너진다.",
     inputValue: "처음의 세 표",
     outputValue: "고리: 가>나>다>가",
     status: { input: "keep", unanimity: "keep", independence: "keep", dictator: "keep", output: "break" },
   },
   {
     label: "점수제로 바꾸면",
-    summary: "깨지는 자리가 옮겨 갑니다",
-    note: "3절의 예에서는 다의 위치만 달라졌는데 가와 나의 순서가 뒤집혔습니다. 나머지 네 조건은 그 예에서 따지지 않았습니다.",
+    summary: "깨지는 자리가 옮겨 간다",
+    note: "3절의 예에서는 다의 위치만 달라졌는데 가와 나의 순서가 뒤집혔다. 나머지 네 조건은 그 예에서 따지지 않았다.",
     inputValue: "3절의 다섯 명",
     outputValue: "3절에서 따지지 않음",
     status: { input: "unchecked", unanimity: "unchecked", independence: "break", dictator: "unchecked", output: "unchecked" },
@@ -85,8 +85,8 @@ export default function ConditionsMapViz() {
   return (
     <SceneShell
       eyebrow="다섯 조건의 자리"
-      title="다섯 조건은 규칙의 입력, 판단, 출력에 걸립니다"
-      description="규칙을 입력에서 출력으로 가는 상자로 펼치고, 처음의 세 표와 3절의 점수제 예를 차례로 넣어 봅니다."
+      title="다섯 조건은 규칙의 입력, 판단, 출력에 걸린다"
+      description="규칙을 입력에서 출력으로 가는 상자로 펼치고, 처음의 세 표와 3절의 점수제 예를 차례로 넣어 보자."
       ariaLabel="다섯 조건이 규칙의 입력 판단 출력에 걸리는 자리와 쌍별 다수결, 점수제가 깨는 조건"
       scenes={SCENES}
       render={(active) => {

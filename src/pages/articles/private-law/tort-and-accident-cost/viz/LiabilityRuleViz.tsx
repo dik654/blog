@@ -6,7 +6,7 @@ import VizFrame from "@/components/viz/VizFrame";
 const SCENES = [
   "아무도 책임지지 않게 두면",
   "일으킨 쪽이 무조건 물면",
-  "기준을 두고 그 기준을 넘겼을 때만 물면",
+  "기준을 넘겼을 때만 물면",
   "기준을 낮게 잡으면 거기서 멈춘다",
 ] as const;
 
@@ -29,21 +29,21 @@ const RULES: Array<{ title: string; detail: string } & Side> = [
     detail: "손해는 난 자리에 남는다",
     injurer: false,
     victim: true,
-    note: "일으킨 쪽은 물지 않으므로 조심할 이유가 없습니다",
+    note: "일으킨 쪽은 물지 않으니 조심할 이유가 없다",
   },
   {
     title: "무과실 책임",
     detail: "일으킨 쪽이 결과만으로 문다",
     injurer: true,
     victim: false,
-    note: "당한 쪽은 어차피 다 받으므로 조심할 이유가 없습니다",
+    note: "당한 쪽은 어차피 다 받으니 조심할 이유가 없다",
   },
   {
     title: "과실 책임",
     detail: "기준을 넘겼을 때만 문다",
     injurer: true,
     victim: true,
-    note: "기준을 맞추면 면하므로 맞추고, 남은 손해는 당한 쪽이 지므로 그쪽도 조심합니다",
+    note: "일으킨 쪽은 기준을 맞추고, 남는 손해를 지는 당한 쪽도 조심한다",
   },
   {
     title: "기준이 낮은 과실 책임",
@@ -52,7 +52,7 @@ const RULES: Array<{ title: string; detail: string } & Side> = [
     victim: true,
     injurerText: "낮은 기준까지만 조심한다",
     injurerWhy: "그 위로는 조심해도 면책이 달라지지 않음",
-    note: "기준만 맞추면 면하므로 그 낮은 기준에서 멈춥니다",
+    note: "기준만 맞추면 면하니 그 낮은 기준에서 멈춘다",
   },
 ];
 
@@ -66,18 +66,18 @@ export default function LiabilityRuleViz() {
   const both = rule.injurer && rule.victim;
 
   const NOTES = [
-    "손해를 난 자리에 그대로 두면 일으킨 쪽은 아무것도 물지 않습니다. 조심하는 데 드는 비용만 자기 몫이 되므로 조심할 이유가 없습니다. 당한 쪽만 혼자 조심합니다.",
-    "결과만으로 물게 하면 반대가 됩니다. 일으킨 쪽은 이제 사고 손해를 자기 것으로 보고 앞 절의 계산을 하지만, 당한 쪽은 어차피 다 받으므로 조심할 이유가 사라집니다.",
-    "기준을 두고 그 기준을 넘겼을 때만 물게 하면 둘 다 움직입니다. 일으킨 쪽은 기준을 맞춰 책임을 면하려 하고, 기준을 맞춘 사고의 손해는 당한 쪽에 남으므로 당한 쪽도 조심합니다.",
-    "다만 이 결과는 기준이 옳게 잡혔을 때의 이야기입니다. 기준이 최적보다 낮으면 일으킨 쪽은 그 낮은 기준까지만 조심하고 멈춥니다. 규칙의 이름이 아니라 기준의 위치가 결과를 정합니다.",
+    "손해를 난 자리에 그대로 두면 일으킨 쪽은 아무것도 물지 않는다. 조심해 봐야 비용만 자기 몫이라 조심할 이유가 없고, 당한 쪽 혼자 조심하게 된다.",
+    "결과만으로 물게 하면 거꾸로다. 일으킨 쪽은 이제 사고 손해를 자기 것으로 보고 앞 절의 계산을 하지만, 당한 쪽은 어차피 다 받으니 조심할 이유가 사라진다.",
+    "기준을 넘겼을 때만 물게 하면 둘 다 움직인다. 일으킨 쪽은 기준을 맞춰 책임을 면하려 하고, 기준을 맞춘 사고의 손해는 당한 쪽에 남으니 당한 쪽도 조심한다.",
+    "다만 기준이 옳게 잡혔을 때의 이야기다. 기준이 최적보다 낮으면 일으킨 쪽은 그 낮은 기준까지만 조심하고 멈춘다. 결과를 정하는 것은 규칙의 이름이 아니라 기준의 위치다.",
   ] as const;
 
   return (
     <VizFrame
       eyebrow="책임 규칙"
-      title="같은 사고라도 규칙에 따라 누가 조심하는지가 달라집니다"
-      description="손해를 지는 쪽만 앞 절의 계산을 하게 됩니다."
-      note="양쪽 모두 조심할 수 있는 사고를 전제한 비교입니다. 한쪽만 조심할 수 있는 사고에서는 그쪽에 손해를 지우는 것으로 충분합니다."
+      title="같은 사고, 규칙마다 다른 조심"
+      description="앞 절의 계산은 손해를 지는 쪽만 하게 된다."
+      note="양쪽 모두 조심할 수 있는 사고를 전제한 비교다. 한쪽만 조심할 수 있는 사고라면 그쪽에 손해를 지우는 것으로 충분하다."
     >
       <div
         id={scenes.playbackId}
@@ -138,7 +138,7 @@ export default function LiabilityRuleViz() {
 
               <rect x={30} y={104} width={420} height={28} rx={4} fill={both ? OK : WARN} fillOpacity={0.08} stroke={both ? OK : WARN} strokeWidth={1} />
               <text x={240} y={122} textAnchor="middle" fontSize={9.5} fontWeight={700} fill={both ? OK : WARN}>
-                {both ? "양쪽 다 조심합니다" : "한쪽의 주의가 모자랍니다"}
+                {both ? "양쪽 다 조심한다" : "한쪽의 주의가 모자란다"}
               </text>
 
               <text x={30} y={154} fontSize={9} fill={MUTED}>
@@ -147,12 +147,12 @@ export default function LiabilityRuleViz() {
 
               {step === 3 && (
                 <text x={30} y={178} fontSize={9} fontWeight={700} fill={WARN}>
-                  규칙의 이름이 아니라 기준의 위치가 결과를 정합니다
+                  결과를 정하는 것은 규칙 이름이 아니라 기준의 위치다
                 </text>
               )}
               {step === 2 && (
                 <text x={30} y={178} fontSize={9} fontWeight={700} fill={OK}>
-                  기준이 옳게 잡혔다는 전제에서만 이렇게 됩니다
+                  기준이 옳게 잡혔다는 전제에서만 이렇게 된다
                 </text>
               )}
             </svg>

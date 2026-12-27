@@ -281,7 +281,7 @@ export const philosophyHistoryArticles: Article[] = [
       {
         id: "picture",
         title:
-          "4. 1870년대 프래그머티즘에서 여러 20세기 분석 방법으로",
+          "4. 1870년대 이후의 프래그머티즘, 분석 방법, 현상학",
       },
       {
         id: "need",
@@ -430,7 +430,7 @@ export const philosophyHistoryArticles: Article[] = [
       { id: "overview", title: "1. 책상 하나, 혼자 자유롭다는 말만으로는" },
       { id: "black-box", title: "2. 네 갈래 물음: 경험의 조건·자기 활동·자연·상호 인정" },
       { id: "case", title: "3. 60 대 0과 30 대 30은 무엇이 다를까" },
-      { id: "picture", title: "4. 칸트 뒤 25년, 하나의 답으로 곧장 가지 않은 논쟁" },
+      { id: "picture", title: "4. 칸트 뒤, 하나의 답으로 곧장 가지 않은 논쟁" },
       { id: "need", title: "5. ‘모든 것은 생각이다’로 줄이면 사라지는 것" },
       { id: "names", title: "6. 초월론적 조건·자기 활동·상호 인정이라는 이름" },
       { id: "mechanism", title: "7. 주장에서 충돌, 규칙 수정, 제도화까지" },
@@ -519,7 +519,7 @@ export const philosophyHistoryArticles: Article[] = [
     sections: [
       { id: "overview", title: "1. ‘내일 할게’라는 같은 말이 약속·예측·거절이 된다" },
       { id: "black-box", title: "2. 문장 내용, 말의 힘, 상황 조건, 뒤따른 효과" },
-      { id: "case", title: "3. 같은 한 문장을 세 상황에 놓고 생긴 의무 세기" },
+      { id: "case", title: "3. 세 상황의 말에서 생긴 의무 세기" },
       { id: "picture", title: "4. Cambridge와 Oxford의 일상언어 작업은 서로 다른 문제를 다뤘다" },
       { id: "need", title: "5. 사전 뜻 하나로는 설명할 수 없는 의무와 실패" },
       { id: "names", title: "6. 쓰임과 문맥·발화행위·적정 조건이라는 이름" },

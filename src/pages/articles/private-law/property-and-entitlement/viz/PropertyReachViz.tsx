@@ -2,19 +2,19 @@ import { AnimatedSceneControls } from "@/components/viz/AnimatedSceneControls";
 import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
 import VizFrame from "@/components/viz/VizFrame";
 
-/** 본문 대응: overview·publicity — 계약은 두 사람만, 소유는 누구에게나 */
+/** 본문 대응: overview·publicity — 계약은 두 사람만, 소유는 약속 밖에도 */
 const SCENES = [
   "계약은 두 사람 사이에서만 통한다",
   "제삼자가 끼어들면 닿지 않는다",
-  "소유는 누구에게나 통한다",
+  "소유는 약속 밖에도 통한다",
   "그래서 보이게 만들어야 한다",
 ] as const;
 
 const NOTES = [
-  "물건을 넘기기로 한 약속은 약속한 두 사람을 묶습니다. 어기면 그 사람에게 물릴 수 있습니다.",
-  "그런데 다른 사람이 그 물건을 가져가면 이 약속으로는 아무것도 할 수 없습니다. 그 사람은 약속의 당사자가 아니기 때문입니다.",
-  "소유는 다릅니다. 내 물건이라는 주장은 가져간 사람이 누구든 통합니다. 약속하지 않은 사람에게까지 미치는 힘입니다.",
-  "대가가 있습니다. 모두에게 지키라고 하려면 모두가 알 수 있어야 하므로 점유나 등기로 밖에 드러나야 하고, 만들 수 있는 권리의 종류도 미리 정해진 목록으로 제한됩니다.",
+  "물건을 넘기기로 한 약속은 약속한 두 사람을 묶는다. 어기면 그 사람에게 책임을 물을 수 있다.",
+  "그런데 다른 사람이 그 물건을 가져가면 이 약속으로는 아무것도 할 수 없다. 그 사람은 약속의 당사자가 아니기 때문이다.",
+  "소유는 다르다. 내 물건이라는 주장은 약속하지 않은 사람에게도 통하니, 두 사람 밖까지 미치는 힘인 셈이다.",
+  "대가가 있다. 모두에게 지키라고 하려면 모두가 알 수 있어야 하므로 점유나 등기로 밖에 드러나야 하고, 만들 수 있는 권리의 종류도 미리 정해진 목록으로 제한된다.",
 ] as const;
 
 const ACCENT = "#6366f1";
@@ -41,9 +41,9 @@ export default function PropertyReachViz() {
   return (
     <VizFrame
       eyebrow="도달 범위"
-      title="두 사람만 묶는 힘과 누구에게나 미치는 힘은 다릅니다"
-      description="약속에서 나온 힘은 약속한 사람에게만 닿습니다."
-      note="사람을 다섯으로 줄인 그림입니다. 실제로는 채권을 제삼자에게 주장할 수 있게 만드는 별도의 장치들도 있습니다."
+      title="두 사람만 묶는 힘과 누구에게나 미치는 힘은 다르다"
+      description="약속에서 나온 힘은 약속한 사람에게만 닿는다."
+      note="사람을 다섯으로 줄인 그림이다. 실제로는 채권을 제삼자에게 주장할 수 있게 만드는 별도의 장치들도 있다."
     >
       <div
         id={scenes.playbackId}
@@ -117,23 +117,23 @@ export default function PropertyReachViz() {
 
               {step === 0 && (
                 <text x={40} y={160} fontSize={9.5} fill={MUTED}>
-                  어기면 상대에게 물릴 수 있습니다. 나머지 사람들과는 아무 관계가 없습니다.
+                  어기면 상대에게 책임을 묻는다. 나머지 사람들과는 아무 관계가 없다.
                 </text>
               )}
 
               {step === 1 && (
                 <text x={40} y={160} fontSize={9.5} fontWeight={700} fill={WARN}>
-                  가져간 사람은 약속의 당사자가 아니므로 이 약속으로는 아무것도 할 수 없습니다
+                  가져간 사람은 당사자가 아니라 이 약속이 닿지 않는다
                 </text>
               )}
 
               {step === 2 && (
                 <g>
                   <text x={40} y={160} fontSize={9.5} fontWeight={700} fill={OK}>
-                    내 물건이라는 주장은 가져간 사람이 누구든 통합니다
+                    내 물건이라는 주장은 약속하지 않은 사람에게도 통한다
                   </text>
                   <text x={40} y={178} fontSize={9} fill={MUTED}>
-                    약속하지 않은 사람에게까지 미치는 힘입니다
+                    약속하지 않은 사람에게까지 미치는 힘이다
                   </text>
                 </g>
               )}

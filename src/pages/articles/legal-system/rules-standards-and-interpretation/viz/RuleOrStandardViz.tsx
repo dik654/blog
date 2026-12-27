@@ -3,10 +3,10 @@ import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
 import VizFrame from "@/components/viz/VizFrame";
 
 const SCENES = [
-  "20건이면 사건별 판단이 쌉니다",
-  "100건에서 두 비용이 만납니다",
-  "500건이면 미리 정한 선이 쌉니다",
-  "어긋남이 커지면 결론이 바뀝니다",
+  "20건에서는 사건별 판단이 싸다",
+  "100건에서 만나는 두 비용",
+  "500건이면 미리 정한 선",
+  "어긋남이 커지면 바뀌는 결론",
 ] as const;
 
 const C_RULE = 1000;
@@ -69,19 +69,19 @@ export default function RuleOrStandardViz() {
   const equal = rule === standard;
 
   const notes = [
-    `한 해 ${n}건이면 미리 선을 정한 총비용은 ${fmt(rule)}이고, 사건별 판단은 ${fmt(standard)}입니다. 반복이 적어 제정 비용 ${C_RULE}을 회수하지 못합니다.`,
-    `${n}건에서는 두 값이 ${fmt(rule)}으로 같습니다. 사건 하나에서 아끼는 ${C_STANDARD - miss}을 ${n}번 모아 제정 비용 ${C_RULE}을 정확히 메웁니다.`,
-    `${n}건에서는 ${fmt(rule)} 대 ${fmt(standard)}입니다. 제정 비용은 한 번만 들지만 사건별 판단 비용은 계속 붙습니다.`,
-    `${n}건에서 어긋남 손해를 ${MISS_LOW}에서 ${miss}로 높이면 미리 정한 쪽이 ${fmt(ruleCost(n, MISS_LOW))}에서 ${fmt(rule)}으로 커집니다. 그래서 원래의 승자가 바뀝니다.`,
+    `한 해 ${n}건이면 총비용은 미리 선을 정한 쪽이 ${fmt(rule)}, 사건별 판단이 ${fmt(standard)}이다. 반복이 적어 제정 비용 ${C_RULE}을 회수하지 못한다.`,
+    `${n}건에서는 두 값이 ${fmt(rule)}으로 같다. 사건 하나에서 아끼는 ${C_STANDARD - miss}을 ${n}번 모으면 제정 비용 ${C_RULE}이 정확히 메워지기 때문이다.`,
+    `${n}건에서는 ${fmt(rule)} 대 ${fmt(standard)}. 제정 비용은 한 번만 드는데 사건별 판단 비용은 계속 붙는다.`,
+    `${n}건에서 어긋남 손해를 ${MISS_LOW}에서 ${miss}로 높이면 미리 정한 쪽의 비용이 ${fmt(ruleCost(n, MISS_LOW))}에서 ${fmt(rule)}으로 커져, 원래의 승자가 바뀐다.`,
   ] as const;
 
   return (
     <VizFrame
       documentFlow
       eyebrow="비용 장부"
-      title="사안 수와 어긋남을 바꾸면 더 싼 방식도 바뀝니다"
-      description="막대 길이는 두 방식의 총비용입니다. 초록색이 현재 장면에서 더 싼 쪽입니다."
-      note={`제정 비용 ${C_RULE}, 사건당 판단 비용 ${C_STANDARD}, 기본 어긋남 손해 ${MISS_LOW}을 둔 가상 단위입니다. 실제 금액이나 통계가 아닙니다.`}
+      title="사안 수와 어긋남에 따라 바뀌는 더 싼 방식"
+      description="막대 길이는 두 방식의 총비용이고, 초록색이 지금 장면에서 더 싼 쪽이다."
+      note={`제정 비용 ${C_RULE}, 사건당 판단 비용 ${C_STANDARD}, 기본 어긋남 손해 ${MISS_LOW}을 둔 가상 단위다. 실제 금액이나 통계가 아니다.`}
     >
       <div
         id={scenes.playbackId}
@@ -123,10 +123,10 @@ export default function RuleOrStandardViz() {
             <p className="text-xs font-bold text-muted-foreground">이 장면의 판정</p>
             <p className="mt-1 text-sm font-black text-primary">
               {equal
-                ? "두 방식의 총비용이 같습니다."
+                ? "두 방식의 총비용이 같다."
                 : ruleWins
-                  ? "미리 선을 정하는 쪽이 더 쌉니다."
-                  : "사건마다 판단하는 쪽이 더 쌉니다."}
+                  ? "미리 선을 정하는 쪽이 더 싸다."
+                  : "사건마다 판단하는 쪽이 더 싸다."}
             </p>
           </div>
 

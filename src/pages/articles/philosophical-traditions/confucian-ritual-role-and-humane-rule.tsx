@@ -20,7 +20,7 @@ import {
 
 const SOURCES = [
   { source: "Chinese Text Project · Analects, Wei Zheng (James Legge 역)", excerpt: "If they be led by virtue, and uniformity sought to be given them by the rules of propriety, they will have the sense of shame", application: "형벌을 피하는 행동과 부끄러움을 배운 행동을 곡물 100자루의 두 회의에 대입해 구분할 수 있다.", citation: "The Analects, Wei Zheng 2.1·2.3, Chinese Text Project", href: "https://ctext.org/analects/wei-zheng", note: "『논어』 위정편의 한문 원문, 판본 정보와 James Legge 영어 번역을 함께 제공하는 고전 원문 데이터베이스다. 사이트가 자동 조회를 막아 2019-06-24 Wayback 사본으로 Legge 번역 문장을 2차 확인했다(2026-10-09)." },
-  { source: "Chinese Text Project · Xunzi, 禮論 (한문 원문)", excerpt: "人生而有欲，欲而不得，则不能无求", application: "욕망의 총량과 곡물 100의 부족이 다툼을 만들 때 예가 배분 기준과 경계를 세우는 기능을 읽어 낼 수 있다.", citation: "Xunzi, Li Lun, Chinese Text Project", href: "https://ctext.org/xunzi/li-lun/ens", note: "욕망·물자 부족·다툼과 예의 기원을 잇는 『순자』 예론의 한문 원문과 판본 정보를 제공한다. 이 페이지에는 영어 번역이 없어 한문 원문을 그대로 인용했다(“사람은 나면서 욕망이 있고, 욕망을 얻지 못하면 구하지 않을 수 없다”). 사이트가 자동 조회를 막아 2023-06-10 Wayback 사본으로 2차 확인했다(2026-10-09). 영어 번역으로 대조하려면 Eric L. Hutton 역 『Xunzi: The Complete Text』(Princeton University Press, 2014) 19장 「Discourse on Ritual」(201–217쪽)을 보면 된다. 이 번역본은 서지만 Crossref DOI 기록(10.1515/9781400852550-022)으로 확인했고 본문 문장은 인용하지 않았다." },
+  { source: "Chinese Text Project · Xunzi, 禮論 (한문 원문)", excerpt: "人生而有欲，欲而不得，则不能无求", application: "곡물 100의 부족 앞에서 한도 없이 구해 다툼이 생길 때 예가 배분 기준과 경계를 세우는 기능을 읽어 낼 수 있다.", citation: "Xunzi, Li Lun, Chinese Text Project", href: "https://ctext.org/xunzi/li-lun/ens", note: "욕망·물자 부족·다툼과 예의 기원을 잇는 『순자』 예론의 한문 원문과 판본 정보를 제공한다. 이 페이지에는 영어 번역이 없어 한문 원문을 그대로 인용했다(“사람은 나면서 욕망이 있고, 욕망을 얻지 못하면 구하지 않을 수 없다”). 사이트가 자동 조회를 막아 2023-06-10 Wayback 사본으로 2차 확인했다(2026-10-09). 영어 번역으로 대조하려면 Eric L. Hutton 역 『Xunzi: The Complete Text』(Princeton University Press, 2014) 19장 「Discourse on Ritual」(201–217쪽)을 보면 된다. 이 번역본은 서지만 Crossref DOI 기록(10.1515/9781400852550-022)으로 확인했고 본문 문장은 인용하지 않았다." },
 ] as const;
 
 export default function ConfucianRitualRoleAndHumaneRuleArticle() {
@@ -186,7 +186,7 @@ export default function ConfucianRitualRoleAndHumaneRuleArticle() {
         <ScarcityBoundaryViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="leading-8">
-            『순자』 예론의 설명은 욕망에서 시작한다. 사람에게는 욕망이 있고 원하는 것을 다 얻지 못하면 다툼이 생기기 때문에, 옛 왕이 분배의 기준과 경계를 세워 욕망과 물자가 함께 자라게 했다는 것이다. 여기서 예는 이미 조화로운 마음에 덧붙이는 장식이 아니라 충돌을 다루는 제도적 형식이다.
+            『순자』 예론의 설명은 욕망에서 시작한다. 사람에게는 욕망이 있고 원하는 것을 다 얻지 못하면 구하게 되며, 구하는 데 한도와 경계가 없으면 다투게 되기 때문에, 옛 왕이 분배의 기준과 경계를 세워 욕망과 물자가 함께 자라게 했다는 것이다. 여기서 예는 이미 조화로운 마음에 덧붙이는 장식이 아니라 충돌을 다루는 제도적 형식이다.
           </p>
           <p className="leading-8">
             100자루로 채울 수 없는 요구가 몰렸을 때, 누가 얼마를 받고 왜 기다려야 하는지를 드러내는 기능이 이 설명에서 읽힌다. 그래도 『논어』와 『순자』를 유가의 공식 하나로 합치면 인간 본성과 교육, 정치 권력을 보는 차이를 놓치게 된다.

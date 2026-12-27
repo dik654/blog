@@ -49,7 +49,7 @@ export const philosophicalTraditionsArticles: Article[] = [
       { id: "need", title: "내 것이라는 붙잡음은 어디서 괴로움을 늘릴까" },
       { id: "names", title: "다섯 집합·무상·무아라는 이름" },
       { id: "mechanism", title: "느낌과 자동 반응 사이에 관찰 넣기" },
-      { id: "source", title: "SN 22.59의 변화·통제 질문을 다섯 집합에 대면" },
+      { id: "source", title: "SN 22.59의 통제 논증과 변화 질문을 다섯 집합에 대면" },
       { id: "comparison", title: "무아를 허무주의로 옮기면 생기는 문제" },
       { id: "limits", title: "한 논증이 모든 불교 전통의 완성된 답은 아니다" },
     ],

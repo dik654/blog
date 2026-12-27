@@ -117,9 +117,9 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
       label: "『순자』",
       title: "『순자』는 예가 왜 생기는지를 묻는다",
       subtitle: "9절 · 『순자』 예론",
-      diagram: diagram("예는 장식", [LEDGER, ["c", "lack", "욕망·부족", "다툼이 생김"], ["d", "line", "기준·경계", "누가 얼마"], ["e", "apart", "『논어』와", "합치지 않음", "warn"]], [["claim", "ledger"], ["ledger", "lack"], ["lack", "line"], ["line", "apart"]]),
+      diagram: diagram("예는 장식", [LEDGER, ["c", "lack", "욕망·부족", "한도 없이 구함"], ["d", "line", "기준·경계", "누가 얼마"], ["e", "apart", "『논어』와", "합치지 않음", "warn"]], [["claim", "ledger"], ["ledger", "lack"], ["lack", "line"], ["line", "apart"]]),
       takeaway: "**기준·경계**는 **욕망·부족**의 충돌을 다루는 장치다",
-      narration: "『순자』 예론에서는 욕망·부족이 다툼을 낳기에 옛 왕이 기준·경계를 세웠다고 설명한다. 이 설명을 『논어』와 하나의 공식으로 합치지는 않는다.",
+      narration: "『순자』 예론에서는 욕망·부족에 한도 없이 구하면 다투기에 옛 왕이 기준·경계를 세웠다고 설명한다. 이 설명을 『논어』와 하나의 공식으로 합치지는 않는다.",
       mentions: ["욕망·부족", "기준·경계", "『논어』와"],
     },
     {

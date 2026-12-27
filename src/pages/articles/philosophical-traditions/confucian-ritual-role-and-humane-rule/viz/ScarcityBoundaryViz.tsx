@@ -14,7 +14,7 @@ const GROUPS = [
 
 const SCENES = [
   { label: "곡물보다 큰 요구", summary: "요구 > 100자루", note: "칸 하나가 한 자루다. 사람에게는 욕망이 있는데 곡물은 100자루뿐이다. 점선은 100을 넘는 요구를 뜻하며, 얼마나 넘는지는 글이 정하지 않았으므로 끝을 닫지 않았다." },
-  { label: "기준이 없으면", summary: "다 얻지 못함 → 다툼", note: "『순자』 예론은 원하는 것을 다 얻지 못하면 다툼이 생긴다고 설명한다. 아직은 어느 칸이 누구 몫인지 정해지지 않았다." },
+  { label: "기준이 없으면", summary: "한도 없이 구함 → 다툼", note: "『순자』 예론은 원하는 것을 얻지 못하면 구하게 되고, 구함에 한도와 경계가 없으면 다툼이 생긴다고 설명한다. 아직은 어느 칸이 누구 몫인지 정해지지 않았다." },
   { label: "기준과 경계 세우기", summary: "누가 얼마, 왜 기다리는지 공개", note: "예론은 옛 왕이 분배의 기준과 경계를 세워 욕망과 물자가 함께 자라게 했다고 설명한다. 3절의 장부(가정)에 대입하면 예는 누가 얼마를 받고 왜 기다릴지를 공개하는 형식이 된다." },
   { label: "『논어』와 합치지 않기", summary: "같은 예, 다른 질문", note: "『순자』는 왜 예가 생기는지를, 『논어』는 덕과 예로 이끌 때의 효과를 말한다. 둘을 유가 공식 하나로 합치면 인간 본성과 교육, 정치 권력에 대한 차이를 놓치게 된다." },
 ] as const;
@@ -71,7 +71,7 @@ function SidePanel({ scene }: { scene: number }) {
     <ol className="space-y-1.5 text-xs leading-5">
       <li className={scene === 0 ? "font-bold" : "text-muted-foreground"}>1. 욕망이 있다</li>
       <li className={scene === 0 ? "font-bold" : "text-muted-foreground"}>2. 물자는 100자루다</li>
-      <li className={scene === 1 ? "font-bold text-red-700 dark:text-red-400" : "text-muted-foreground/60"}>3. 다 얻지 못하면 다툼</li>
+      <li className={scene === 1 ? "font-bold text-red-700 dark:text-red-400" : "text-muted-foreground/60"}>3. 한도 없이 구하면 다툼</li>
     </ol>
   );
 }

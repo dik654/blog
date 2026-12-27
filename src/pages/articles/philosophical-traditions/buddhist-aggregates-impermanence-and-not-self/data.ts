@@ -24,15 +24,15 @@ export const aggregatesData: TraditionArticleData = {
     ] },
     { id: "names", level: "3", title: "6. 다섯 집합·무상·무아라는 이름", bridge: "괴로움을 줄이려는 실제 목적과 사회적 조건을 함께 보았다. 이제 붙인 이름을 10초 사례에 다시 대어 볼 차례다.", paragraphs: [
       "몸·물질, 느낌, 지각, 의지적 형성, 의식으로 경험을 분석하는 틀이 다섯 집합이다. 무상은 조건 지어진 현상이 생기고 변하고 사라진다는 성격이고, 무아는 이 집합을 영원하고 독립적이며 완전히 통제되는 자기라고 동일시하기 어렵다는 가르침이다. 팔리어로는 집합을 khandha, 무상을 anicca, 무아를 anattā라고 부른다.",
-      "SN 22.59의 경명도 ‘무아의 특징 경(Anattalakkhaṇa Sutta)’이다. 다만 경은 무상(anicca)에서 곧바로 무아로 건너뛰지 않는다. 그 사이에 괴로움(고, dukkha)을 따로 묻는 3단계 검사를 쓴다.",
+      "SN 22.59의 경명도 ‘무아의 특징 경(Anattalakkhaṇa Sutta)’이다. 다만 경 뒷부분의 문답은 무상(anicca)에서 곧바로 무아로 건너뛰지 않는다. 그 사이에 괴로움(고, dukkha)을 따로 묻는 3단계 검사를 쓴다.",
       "무아를 ‘자아가 전혀 없다’는 현대의 문장과 무조건 같게 두면 원문의 수행 맥락도, 해석 논쟁도 놓친다. 그래서 ‘이것은 내 것이고 이것이 나다’라는 동일시를 각 집합에 대입해 검사하는 절차부터 본다.",
     ] },
     { id: "mechanism", level: "4", title: "7. 느낌과 자동 반응 사이에 관찰 넣기", bridge: "세 개념이 경험 검사로 돌아왔다. 관찰은 조건 사슬의 다음 부분을 어떻게 바꿀까?", paragraphs: [
       "불쾌한 느낌이 생긴 뒤 그것을 곧바로 ‘나를 공격한 증거’로 굳히면 지각과 반격 충동이 서로를 키운다. 느낌의 위치·강도·변화를 관찰해도 느낌은 여전히 있지만, 그것이 반드시 반격해야 하는 명령은 아니게 된다.",
       "물론 한 번의 관찰로 모든 습관이 없어지지는 않는다. 수행 전통은 반복된 주의와 윤리적 행동, 집중 훈련이 함께 필요하다고 주장한다. 10초 예는 그 전체 길을 증명하지 못하며, 분석이 처음 작동하는 모습만 보여 준다.",
     ] },
-    { id: "source", level: "5", title: "8. SN 22.59의 변화·통제 질문을 다섯 집합에 대면", bridge: "10초 예가 수행 전체를 대신하지 못한다면, 초기 경전은 실제로 어떤 순서로 논증할까?", paragraphs: [
-      "SN 22.59는 몸·느낌·지각·형성·의식 하나하나에 대해, 자기라면 괴로움을 낳지 않고 원하는 대로 되게 할 수 있어야 한다는 질문을 던진다. 이어서 각 집합이 항상한지 무상한지, 무상하다면 괴로움인지 즐거움인지를 차례로 묻는다. 마지막 물음은 무상하고 괴로우며 변하는 것을 ‘이것은 내 것, 이것이 나, 이것이 나의 자아’라고 보기에 알맞으냐는 것이다.",
+    { id: "source", level: "5", title: "8. SN 22.59의 통제 논증과 변화 질문을 다섯 집합에 대면", bridge: "10초 예가 수행 전체를 대신하지 못한다면, 초기 경전은 실제로 어떤 순서로 논증할까?", paragraphs: [
+      "SN 22.59는 몸·느낌·지각·형성·의식 하나하나를 두고, 자기라면 괴로움을 낳지 않고 원하는 대로 되게 할 수 있어야 하는데 그렇지 않으므로 자아가 아니라고 말한다. 이어서 각 집합이 항상한지 무상한지, 무상하다면 괴로움인지 즐거움인지를 차례로 묻는다. 마지막 물음은 무상하고 괴로우며 변하는 것을 ‘이것은 내 것, 이것이 나, 이것이 나의 자아’라고 보기에 알맞으냐는 것이다.",
       "이 순서는 ‘아무것도 없다’고 선언하기보다 통제와 변화의 검사를 되풀이하는 쪽이다. 다만 번역마다 not-self와 no-self 가운데 고른 말이 다르고, 이 경전 하나로 초기 불교 전체의 인격 동일성 논쟁이 끝나는 것도 아니다.",
     ] },
     { id: "comparison", level: "6", title: "9. 무아를 허무주의로 옮기면 생기는 문제", bridge: "원문의 되풀이되는 질문과 번역의 갈림길까지 왔다. 철학 연구는 어디까지 읽으면 안 된다고 경고할까?", paragraphs: [
@@ -62,7 +62,7 @@ export const aggregatesData: TraditionArticleData = {
     { term: "무아", description: "다섯 집합을 영원하고 독립적이며 완전히 통제되는 자기라고 동일시하기 어렵다는 가르침이다.", example: "느낌에게 사라지라고 명령해도 뜻대로 되지 않는다.", boundary: "행위의 책임·인과, 관습적으로 부르는 사람까지 모두 없다는 허무주의와는 다르다." },
   ] },
   sources: [
-    { source: "SuttaCentral · SN 22.59", excerpt: "is it fit to be regarded thus: ‘This is mine, I am this, this is my self’?", application: "다섯 집합마다 변화·고통·통제의 질문을 10초의 몸·느낌·지각·형성·의식에 되풀이해 대게 된다.", citation: "Saṁyutta Nikāya 22.59, translated by Bhikkhu Sujato", href: "https://suttacentral.net/SN22.59/en/sujato?reference=main", note: "팔리 경전과 번역, 문단 대응을 제공하는 SuttaCentral의 공개 원문 페이지다. 인용문은 Sujato 역 6.6–6.7 문단이며, 자바스크립트 앱이라 SuttaCentral bilara API로 전문을 대조했다(2026-10-09)." },
+    { source: "SuttaCentral · SN 22.59", excerpt: "is it fit to be regarded thus: ‘This is mine, I am this, this is my self’?", application: "다섯 집합마다 통제 논증과 변화·고통의 질문을 10초의 몸·느낌·지각·형성·의식에 되풀이해 대게 된다.", citation: "Saṁyutta Nikāya 22.59, translated by Bhikkhu Sujato", href: "https://suttacentral.net/SN22.59/en/sujato?reference=main", note: "팔리 경전과 번역, 문단 대응을 제공하는 SuttaCentral의 공개 원문 페이지다. 인용문은 Sujato 역 6.6–6.7 문단이며, 자바스크립트 앱이라 SuttaCentral bilara API로 전문을 대조했다(2026-10-09)." },
     { source: "Stanford Encyclopedia of Philosophy · Mind in Indian Buddhist Philosophy", excerpt: "five types of aggregates", application: "무아의 형이상학적 해석과 수행 목적, 인격 연속성 논쟁을 나눠 보게 되어 허무주의로 단순화하지 않는다.", citation: "Stanford Encyclopedia of Philosophy, Mind in Indian Buddhist Philosophy", href: "https://plato.stanford.edu/entries/mind-indian-buddhism/", note: "다섯 집합·무아·의존 발생과 후대 학파의 쟁점을 검토하는 동료 검토 철학 개관이다." },
   ],
   review: [

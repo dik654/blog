@@ -1,10 +1,10 @@
 import StepViz from "@/components/ui/step-viz";
 
 const STEPS = [
-  { label: "가상 증거 평가를 π=0.92라고 둠", body: "출입 기록·영상·발견 물건과 H의 설명을 본 뒤 92%라고 숫자로 표현할 수 있다고 가정합니다. 실제 법관이 이렇게 확률을 적는다는 뜻이 아닙니다." },
-  { label: "오류 비용이 같으면 장난감 문턱은 50%", body: "r=1이면 r/(1+r)=1/2입니다. π=0.92가 이를 넘으므로 이 모형은 유죄 쪽 기대손실이 작다고 말합니다." },
-  { label: "오유죄가 10배 무거우면 문턱은 약 90.9%", body: "r=10이면 10/11≈0.909입니다. 같은 π=0.92가 아주 조금 넘습니다. 이것은 계산 예이지 형사법의 숫자 기준이 아닙니다." },
-  { label: "100배면 99%라 판정이 바뀌지만 실제 법은 숫자를 쓰지 않음", body: "r=100이면 100/101≈0.990이라 π=0.92는 못 넘습니다. 실제 합리적 의심 없는 증명은 이 r이나 π를 정하지 않고 증거 전체와 남은 합리적 대안을 이유로 평가합니다." },
+  { label: "가상 증거 평가를 π=0.92라고 둠", body: "출입 기록·영상·발견 물건과 H의 설명을 본 뒤 92%라고 숫자로 표현할 수 있다고 가정한다. 실제 법관이 이렇게 확률을 적는다는 뜻은 아니다." },
+  { label: "오류 비용이 같으면 장난감 문턱은 50%", body: "r=1이면 r/(1+r)=1/2이다. π=0.92가 이를 넘으므로 이 모형은 유죄 쪽 기대손실이 작다고 말한다." },
+  { label: "오유죄가 10배 무거우면 문턱은 약 90.9%", body: "r=10이면 10/11≈0.909다. 같은 π=0.92가 아주 조금 넘는다. 이것은 계산 예이지 형사법의 숫자 기준이 아니다." },
+  { label: "100배면 99%라 판정이 바뀌지만 실제 법은 숫자를 쓰지 않음", body: "r=100이면 100/101≈0.990이라 π=0.92는 못 넘는다. 실제 합리적 의심 없는 증명은 이 r이나 π를 정하지 않고 증거 전체와 남은 합리적 대안을 이유로 평가한다." },
 ] as const;
 
 const C = { evidence: "#0284c7", threshold: "#4f46e5", convict: "#dc2626", acquit: "#059669", caution: "#d97706", muted: "#64748b" } as const;
@@ -46,9 +46,9 @@ function MobileThreshold({ step }: { step: number }) {
       <text x="180" y="271" textAnchor="middle" fontSize="9" fill="currentColor" opacity="0.68">같은 π여도 가정한 오류 비가 판정을 바꿈</text>
 
       <rect x="32" y="306" width="296" height="56" rx="11" fill="#d9770612" stroke={C.caution} strokeWidth="1.2" />
-      <text x="180" y="329" textAnchor="middle" fontSize="10" fontWeight="700" fill={C.caution}>{step === 3 ? "실제 법: 합리적 의심 없음 ≠ 99%" : "아직 법적 증명 기준을 계산한 것이 아닙니다"}</text>
+      <text x="180" y="329" textAnchor="middle" fontSize="10" fontWeight="700" fill={C.caution}>{step === 3 ? "실제 법: 합리적 의심 없음 ≠ 99%" : "아직 법적 증명 기준을 계산한 것이 아니다"}</text>
       <text x="180" y="348" textAnchor="middle" fontSize="9.2" fill="currentColor">{step === 3 ? "증거 전체·대안 설명·이유 제시로 판단" : "π와 r 모두 학습용 가정"}</text>
-      <text x="180" y="385" textAnchor="middle" fontSize="9.5" fontWeight="700" fill={C.caution}>구조를 이해하되 숫자를 법정 기준으로 읽지 않습니다</text>
+      <text x="180" y="385" textAnchor="middle" fontSize="9.5" fontWeight="700" fill={C.caution}>구조를 이해하되 숫자를 법정 기준으로 읽지 않는다</text>
     </svg>
   );
 }
@@ -90,7 +90,7 @@ export default function ProofThresholdViz() {
               <text x="501" y="201" textAnchor="middle" fontSize="10.5" fontWeight="700" fill={C.caution}>{step === 3 ? "실제 법: 합리적 의심 없음 ≠ 99%" : "법적 기준을 산출한 것이 아님"}</text>
               <text x="501" y="224" textAnchor="middle" fontSize="9.2" fill="currentColor">{step === 3 ? "증거 전체와 대안 설명을 이유로 평가" : "π와 r은 모두 사고실험의 가정"}</text>
               <text x="501" y="241" textAnchor="middle" fontSize="8.8" fill="currentColor" opacity="0.66">백분율을 판결 기준으로 옮기지 않음</text>
-              <text x="350" y="286" textAnchor="middle" fontSize="10" fontWeight="700" fill={C.caution}>숫자는 오류 배분의 구조를 보이고, 법은 실제 판단 규칙을 정합니다</text>
+              <text x="350" y="286" textAnchor="middle" fontSize="10" fontWeight="700" fill={C.caution}>숫자는 오류 배분의 구조를 보이고, 법은 실제 판단 규칙을 정한다</text>
             </svg>
           </>
         );

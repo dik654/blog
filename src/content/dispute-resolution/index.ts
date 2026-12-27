@@ -5,7 +5,7 @@ const disputeResolution: Category = {
   slug: "dispute-resolution",
   name: "분쟁이 끝나는 자리",
   description:
-    "대부분의 분쟁은 판결이 아니라 합의로 끝납니다. 그 계산과 거기서 걸러지는 것",
+    "많은 분쟁은 판결이 아니라 합의로 끝난다. 그 계산과 거기서 걸러지는 것",
   subcategories: [
     {
       slug: "disp-settlement",

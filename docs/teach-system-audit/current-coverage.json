@@ -10161,7 +10161,7 @@
     {
       "route": "polity/collective-choice-problem",
       "publicPath": "politics/polity/collective-choice-problem",
-      "title": "각자 고르면 되는 일과 하나로 정해야 하는 일은 다릅니다",
+      "title": "각자 고르면 되는 일과 하나로 정해야 하는 일",
       "catalogIndex": 1013,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -10171,7 +10171,7 @@
     {
       "route": "polity/state-and-legitimacy",
       "publicPath": "politics/polity/state-and-legitimacy",
-      "title": "강제력을 한 곳에 몰아주고 정당성으로 묶습니다",
+      "title": "강제력을 한 곳에 몰아주고 정당성으로 묶는다",
       "catalogIndex": 1014,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -10181,7 +10181,7 @@
     {
       "route": "constitution/constitutionalism-and-separation",
       "publicPath": "politics/constitution/constitutionalism-and-separation",
-      "title": "헌법은 종이인데 어떻게 힘을 묶습니까",
+      "title": "헌법은 종이인데 어떻게 힘을 묶을까",
       "catalogIndex": 1015,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -10191,7 +10191,7 @@
     {
       "route": "constitution/government-forms",
       "publicPath": "politics/constitution/government-forms",
-      "title": "같은 권력분립에서 왜 다른 체계가 나옵니까",
+      "title": "같은 권력분립에서 왜 다른 체계가 나올까?",
       "catalogIndex": 1016,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -10201,7 +10201,7 @@
     {
       "route": "elections/electoral-systems",
       "publicPath": "politics/elections/electoral-systems",
-      "title": "표를 의석으로 바꾸는 규칙이 결과를 정합니다",
+      "title": "표를 의석으로 바꾸는 규칙이 결과를 정한다",
       "catalogIndex": 1017,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -10211,7 +10211,7 @@
     {
       "route": "elections/voting-paradoxes",
       "publicPath": "politics/elections/voting-paradoxes",
-      "title": "세 번 모두 2대 1인데 왜 마지막 답은 없을까요?",
+      "title": "세 번 모두 2대 1인데 왜 마지막 답은 없을까?",
       "catalogIndex": 1018,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -10221,7 +10221,7 @@
     {
       "route": "elections/parties-and-interest-groups",
       "publicPath": "politics/elections/parties-and-interest-groups",
-      "title": "열두 후보가 세 정당이 되면 무엇이 쉬워지고 무엇이 사라질까요?",
+      "title": "열두 후보가 세 정당이 되면 무엇이 쉬워지고 무엇이 사라질까?",
       "catalogIndex": 1019,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -10231,7 +10231,7 @@
     {
       "route": "governance/bureaucracy-and-implementation",
       "publicPath": "politics/governance/bureaucracy-and-implementation",
-      "title": "차량 1,000대를 점검하라는 결정은 현장에서 어떻게 달라질까요?",
+      "title": "차량 1,000대를 점검하라는 결정은 현장에서 어떻게 달라질까?",
       "catalogIndex": 1020,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -10251,7 +10251,7 @@
     {
       "route": "legal-system/what-makes-law-law",
       "publicPath": "law/legal-system/what-makes-law-law",
-      "title": "같은 10만 원 요구인데 왜 하나는 법일까요",
+      "title": "같은 10만 원 요구인데 왜 하나만 법일까",
       "catalogIndex": 1022,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -10261,7 +10261,7 @@
     {
       "route": "legal-system/rules-standards-and-interpretation",
       "publicPath": "law/legal-system/rules-standards-and-interpretation",
-      "title": "법은 언제 구체적인 답을 정할까요?",
+      "title": "법은 언제 구체적인 답을 정할까?",
       "catalogIndex": 1023,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -10271,7 +10271,7 @@
     {
       "route": "legal-system/precedent-and-legal-change",
       "publicPath": "law/legal-system/precedent-and-legal-change",
-      "title": "판례는 왜 따르고 언제 바꿀까요?",
+      "title": "판례는 왜 따르고 언제 바꿀까?",
       "catalogIndex": 1024,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -10281,7 +10281,7 @@
     {
       "route": "private-law/contract-and-enforceable-promise",
       "publicPath": "law/private-law/contract-and-enforceable-promise",
-      "title": "어떤 약속을 법이 지켜 줍니까",
+      "title": "법이 지켜 주는 약속은 어떤 약속일까",
       "catalogIndex": 1025,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -10291,7 +10291,7 @@
     {
       "route": "private-law/property-and-entitlement",
       "publicPath": "law/private-law/property-and-entitlement",
-      "title": "소유는 무엇을 주고 무엇을 요구합니까",
+      "title": "소유는 무엇을 주고 무엇을 요구할까",
       "catalogIndex": 1026,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -10301,7 +10301,7 @@
     {
       "route": "private-law/tort-and-accident-cost",
       "publicPath": "law/private-law/tort-and-accident-cost",
-      "title": "사고의 비용을 누가 집니까",
+      "title": "사고의 비용은 누가 질까",
       "catalogIndex": 1027,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -10311,7 +10311,7 @@
     {
       "route": "criminal-law/crime-and-punishment-purpose",
       "publicPath": "law/criminal-law/crime-and-punishment-purpose",
-      "title": "왜 국가가 직접 벌합니까",
+      "title": "왜 국가가 직접 벌할까",
       "catalogIndex": 1028,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -10321,7 +10321,7 @@
     {
       "route": "criminal-law/procedure-and-proof",
       "publicPath": "law/criminal-law/procedure-and-proof",
-      "title": "얼마나 확실해야 벌할 수 있습니까",
+      "title": "얼마나 확실해야 벌할 수 있을까",
       "catalogIndex": 1029,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -10331,7 +10331,7 @@
     {
       "route": "dispute-resolution/settlement-and-access",
       "publicPath": "law/dispute-resolution/settlement-and-access",
-      "title": "법은 재판하지 않은 분쟁에도 어떻게 작동합니까",
+      "title": "재판하지 않은 분쟁에도 법은 어떻게 작동할까",
       "catalogIndex": 1030,
       "status": "reviewed",
       "provenance": "assignment:world_systems",

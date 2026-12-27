@@ -14,7 +14,7 @@ export const politicalPhilosophyArticles: Article[] = [{
     { id: "mechanism", title: "60대 40은 어떤 길을 거쳐 정당한 규칙이 되는가?" },
     { id: "source", title: "로크의 동의와 재산 보호를 원문에서 확인하기" },
     { id: "comparison", title: "밀의 해악 원칙이 다시 좁히는 다수의 간섭 범위" },
-    { id: "limits", title: "실제 동의·불평등·공공재가 단순 표결을 어렵게 만든다" },
+    { id: "limits", title: "실제 동의와 불평등이 단순 표결을 어렵게 만든다" },
   ],
   component: () => import("@/pages/articles/political-philosophy/consent-liberty-and-legitimate-power"),
 }];

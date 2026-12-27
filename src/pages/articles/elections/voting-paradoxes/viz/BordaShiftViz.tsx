@@ -17,10 +17,10 @@ const points = (group: { count: number; order: string[] }, option: string) =>
   group.count * (2 - group.order.indexOf(option));
 
 const SCENES = [
-  { label: "세 명의 표부터", summary: "가 6 · 나 3 · 다 0", note: "칸 하나가 1점입니다. 세 명만 세면 가는 3×2점, 나는 3×1점, 다는 0점입니다." },
-  { label: "두 명의 표를 더합니다", summary: "가 6 · 나 7 · 다 2", note: "두 명은 나에 2×2점, 다에 2×1점, 가에 0점을 줍니다. 나 7점이 가 6점을 앞섭니다." },
-  { label: "두 명이 다만 맨 아래로", summary: "가 8 · 나 7 · 다 0", note: "2위 자리가 다에서 가로 넘어가 가가 2×1점을 더 얻습니다. 나는 7점 그대로라 승자가 바뀝니다." },
-  { label: "가와 나만 따로 보면", summary: "전후 모두 가 3 : 나 2", note: "둘을 비교한 사람 수는 그대로인데 점수 승자만 뒤집혔습니다. 두 안의 우열은 그 둘의 비교만으로 정해져야 한다는 무관한 대안으로부터의 독립이 깨진 예입니다." },
+  { label: "세 명의 표부터", summary: "가 6 · 나 3 · 다 0", note: "칸 하나가 1점이다. 세 명만 세면 가는 3×2점, 나는 3×1점, 다는 0점이다." },
+  { label: "두 명의 표를 더한다", summary: "가 6 · 나 7 · 다 2", note: "두 명은 나에 2×2점, 다에 2×1점, 가에 0점을 준다. 나 7점이 가 6점을 앞선다." },
+  { label: "두 명이 다만 맨 아래로", summary: "가 8 · 나 7 · 다 0", note: "2위 자리가 다에서 가로 넘어가 가가 2×1점을 더 얻는다. 나는 7점 그대로라 승자가 바뀐다." },
+  { label: "가와 나만 따로 보면", summary: "전후 모두 가 3 : 나 2", note: "둘을 비교한 사람 수는 그대로인데 점수 승자만 뒤집혔다. 두 안의 우열은 그 둘의 비교만으로 정해져야 한다는 무관한 대안으로부터의 독립이 깨진 예다." },
 ] as const;
 
 function Ballot({ title, color, order, changed }: { title: string; color: string; order: string[]; changed: boolean }) {
@@ -80,8 +80,8 @@ export default function BordaShiftViz() {
   return (
     <SceneShell
       eyebrow="점수제의 대가"
-      title="셋째 안만 옮겼는데 가와 나의 승패가 뒤집힐 수 있습니다"
-      description="유권자 다섯 명의 예이며, 1위 2점·2위 1점·3위 0점으로 합칩니다(가정). 같은 계산을 글로 따라가는 설명은 바로 아래 펼침에 있습니다."
+      title="셋째 안만 옮겨도 가와 나의 승패가 뒤집힐 수 있다"
+      description="유권자 다섯 명의 예이며, 1위 2점·2위 1점·3위 0점으로 합친다(가정). 같은 계산을 글로 따라가는 설명은 바로 아래 펼침에 있다."
       ariaLabel="다섯 명의 순위를 점수로 합칠 때 다의 위치만 바뀌어 승자가 나에서 가로 바뀌는 과정"
       scenes={SCENES}
       render={(active) => {

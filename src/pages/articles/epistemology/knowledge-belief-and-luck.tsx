@@ -67,7 +67,7 @@ export default function KnowledgeBeliefAndLuckArticle() {
         </div>
       </LessonSection>
 
-      <LessonSection id="names" level="3" title="6. 네 개의 이름: 믿음·참·정당화·인식적 행운" bridge="세 조건과 그 틈에 남는 우연을 갈라 놓았다. 같은 4시 사례로 네 검사를 차례대로 해 본다.">
+      <LessonSection id="names" level="3" title="6. 네 개의 이름: 믿음·참·정당화·인식적 행운" bridge="세 조건과 그 틈에 남는 우연을 갈라 놓았다. 이제 사례를 12시 정각으로 바꿔 네 검사를 차례대로 해 본다.">
         <ShortExplainer spec={KBL_NAMES} />
         <TermBreakdown title="지식 후보를 읽는 네 이름" items={[
           { term: "믿음", description: "당사자가 어떤 문장을 참이라고 받아들이는 상태다.", example: "민아는 지금 4시라고 판단한다.", boundary: "입 밖에 내지 않아도 믿음일 수 있고, 말했다고 해서 실제로 믿는 것은 아닐 수 있다." },

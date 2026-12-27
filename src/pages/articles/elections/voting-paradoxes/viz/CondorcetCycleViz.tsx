@@ -34,10 +34,10 @@ const AGENDAS = [
 ] as const;
 
 const NOTES = [
-  "1번은 가>나>다, 2번은 나>다>가, 3번은 다>가>나입니다. 각 사람 안에서는 앞뒤가 모순되지 않습니다.",
-  "가-나, 나-다, 다-가를 각각 세면 매번 2대 1입니다. 무승부도 계산 착오도 없는데 세 번의 승자가 서로 이어지지 않습니다.",
-  "가가 나를, 나가 다를, 다가 가를 이깁니다. 가장 강한 안 하나가 남지 않고 출발점으로 돌아오는 고리가 생깁니다.",
-  "같은 세 표를 두고 먼저 붙일 쌍만 바꾸면 다·가·나가 차례로 우승합니다. 순서를 정하는 권한이 결과를 고르는 권한이 됩니다.",
+  "1번은 가>나>다, 2번은 나>다>가, 3번은 다>가>나다. 각 사람 안에서는 앞뒤가 모순되지 않는다.",
+  "가-나, 나-다, 다-가를 각각 세면 매번 2대 1이다. 무승부도 계산 착오도 없는데 세 번의 승자가 서로 이어지지 않는다.",
+  "가가 나를, 나가 다를, 다가 가를 이긴다. 가장 강한 안 하나가 남지 않고 출발점으로 돌아오는 고리가 생긴다.",
+  "같은 세 표를 두고 먼저 붙일 쌍만 바꾸면 다·가·나가 차례로 우승한다. 순서를 정하는 권한이 결과를 고르는 권한이 되는 셈이다.",
 ] as const;
 
 function PreferenceRows() {
@@ -84,9 +84,9 @@ export default function CondorcetCycleViz() {
     <VizFrame
       className="mobile-viz-stable-height"
       eyebrow="세 번의 2대 1"
-      title="표는 그대로인데 마지막 답이 사라집니다"
-      description="세 사람의 순서를 적고, 둘씩 비교한 뒤, 표결 순서만 바꿔 봅니다."
-      note="사람 수가 홀수이고 모두가 세 안을 빠짐없이 엄격하게 순위 매긴 경우입니다. 그래서 모든 쌍의 승패가 무승부 없이 정해집니다."
+      title="표는 그대로인데 마지막 답이 사라진다"
+      description="세 사람의 순서를 적고, 둘씩 비교한 뒤, 표결 순서만 바꿔 보자."
+      note="사람 수가 홀수이고 모두가 세 안을 빠짐없이 엄격하게 순위 매긴 경우다. 그래서 모든 쌍의 승패가 무승부 없이 정해진다."
     >
       <div
         data-viz-canvas
@@ -110,8 +110,8 @@ export default function CondorcetCycleViz() {
                 <div className="space-y-4">
                   <PreferenceRows />
                   <p className="border-l border-primary/50 pl-4 text-sm leading-7 text-muted-foreground">
-                    왼쪽일수록 더 원합니다. 각 행만 보면 세 사람 모두 일관된
-                    순서를 가집니다.
+                    왼쪽일수록 더 원한다. 각 행만 보면 세 사람 모두 일관된
+                    순서를 가진다.
                   </p>
                 </div>
               )}
@@ -219,7 +219,7 @@ export default function CondorcetCycleViz() {
                     </text>
                   </svg>
                   <p className="mt-2 text-center text-sm font-semibold text-primary">
-                    한 바퀴를 돌아 출발점으로 되돌아옵니다.
+                    한 바퀴를 돌아 출발점으로 되돌아온다.
                   </p>
                 </div>
               )}

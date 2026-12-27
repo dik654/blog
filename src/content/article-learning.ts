@@ -205892,34 +205892,34 @@ export const ARTICLE_LEARNING: Readonly<
   "polity/collective-choice-problem": {
     entryLevel: true,
     entryNote:
-      "정치학 용어를 하나도 모른다고 가정합니다. 점심 메뉴를 고르는 일과 세율을 정하는 일의 차이에서 시작해, 왜 강제가 들어올 수밖에 없는지까지만 갑니다.",
+      "정치학 용어를 하나도 모른다고 가정한다. 점심 메뉴를 고르는 일과 세율을 정하는 일의 차이에서 시작해, 왜 강제가 들어올 수밖에 없는지까지만 간다.",
     coreIdea:
-      "대가를 내지 않은 사람을 빼놓을 수 없는 일에서는 각자 합리적으로 판단할수록 아무도 기여하지 않게 되고, 그 유인은 집단이 커질수록 강해집니다. 작은 규모에서는 자치로 풀리지만 규모가 커지면 강제만 남으며, 그 순간 문제는 '누가 그 힘을 쥐는가'로 옮겨 갑니다.",
+      "대가를 내지 않은 사람을 빼놓을 수 없는 일에서는 각자 합리적으로 판단할수록 아무도 기여하지 않게 되고, 그 유인은 집단이 커질수록 강해진다. 작은 규모에서는 자치로 풀리지만 규모가 커지면 강제만 남으며, 그 순간 문제는 '누가 그 힘을 쥐는가'로 옮겨 간다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "collective-decision",
-        role: "정치가 다루는 문제의 범위를 사적 선택과 갈라 정의합니다.",
+        role: "정치가 다루는 문제의 범위를 사적 선택과 갈라 정의한다.",
       },
       {
         id: "public-good",
-        role: "그 범위를 배제 가능성과 경합성이라는 두 기준으로 확정합니다.",
+        role: "그 범위를 배제 가능성과 경합성이라는 두 기준으로 확정한다.",
       },
       {
         id: "free-rider-problem",
-        role: "그 성질에서 곧바로 따라 나오는 유인 구조를 드러냅니다.",
+        role: "그 성질에서 곧바로 따라 나오는 유인 구조를 드러낸다.",
       },
       {
         id: "collective-action-scale",
-        role: "그 유인이 집단 크기에 따라 어떻게 강해지는지를 계산으로 보입니다.",
+        role: "그 유인이 집단 크기에 따라 어떻게 강해지는지를 계산으로 보인다.",
       },
       {
         id: "commons-self-governance",
-        role: "강제 없이 풀리는 경우와 그 조건을 절차로 정리합니다.",
+        role: "강제 없이 풀리는 경우와 그 조건을 절차로 정리한다.",
       },
       {
         id: "coercion-as-provision",
-        role: "조건이 깨질 때 남는 선택지와 그것이 옮겨 놓는 문제를 세웁니다.",
+        role: "조건이 깨질 때 남는 선택지와 그것이 옮겨 놓는 문제를 세운다.",
       },
     ],
     conceptExplanations: [
@@ -205927,91 +205927,91 @@ export const ARTICLE_LEARNING: Readonly<
         id: "collective-decision",
         sectionId: "overview",
         intuition:
-          "점심 메뉴는 각자 달라도 되지만 통행 방향은 한 사회에 하나여야 합니다.",
+          "점심 메뉴는 각자 달라도 되지만 통행 방향은 한 사회에 하나여야 한다.",
         workedExample:
-          "세율을 20%로 정하면 반대한 사람도 20%를 냅니다. 각자 다른 세율을 고를 수 없습니다.",
+          "세율을 20%로 정하면 반대한 사람도 20%를 낸다. 각자 다른 세율을 고를 수 없다.",
         boundary:
-          "하나로 정해야 한다는 것이 어느 답이 옳은지를 말해 주지는 않습니다. 절차의 필요를 설명할 뿐 답을 고르는 기준은 따로 필요합니다.",
+          "하나로 정해야 한다는 것이 어느 답이 옳은지를 말해 주지는 않는다. 절차의 필요를 설명할 뿐 답을 고르는 기준은 따로 필요하다.",
       },
       {
         id: "public-good",
         sectionId: "two-kinds-of-choice",
         intuition:
-          "돈을 안 낸 사람만 골라 못 쓰게 막을 수 있는지, 한 사람이 쓰면 남은 몫이 주는지 두 가지를 묻습니다.",
+          "돈을 안 낸 사람만 골라 못 쓰게 막을 수 있는지, 한 사람이 쓰면 남은 몫이 주는지 두 가지를 묻는다.",
         workedExample:
-          "영화표는 막을 수 있고 경합적이라 사적재이고, 국방은 막을 수 없고 비경합적이라 공공재입니다.",
+          "영화표는 막을 수 있고 경합적이라 사적재이고, 국방은 막을 수 없고 비경합적이라 공공재다.",
         boundary:
-          "완벽한 공공재는 드물고 대부분 정도의 문제이며, 요금소처럼 기술이 배제 가능성을 바꾸면 같은 것이 다른 칸으로 옮겨 갑니다.",
+          "완벽한 공공재는 드물고 대부분 정도의 문제이며, 요금소처럼 기술이 배제 가능성을 바꾸면 같은 것이 다른 칸으로 옮겨 간다.",
       },
       {
         id: "free-rider-problem",
         sectionId: "free-riding",
         intuition:
-          "내가 내지 않아도 남들이 내면 나도 혜택을 받으니 내지 않는 편이 낫습니다.",
+          "내가 내지 않아도 남들이 내면 나도 혜택을 받으니 내지 않는 편이 낫다.",
         workedExample:
-          "모두가 가로등을 원해도 각자에게는 이웃이 내기를 기다리는 쪽이 유리해 아무도 내지 않습니다.",
+          "모두가 가로등을 원해도 각자에게는 이웃이 내기를 기다리는 쪽이 유리해 아무도 내지 않는다.",
         boundary:
-          "누군가의 못된 심성이 아니라 유인 구조의 결과이므로, 도덕을 호소하는 것만으로는 구조가 바뀌지 않습니다.",
+          "누군가의 못된 심성이 아니라 유인 구조의 결과이므로, 도덕을 호소하는 것만으로는 구조가 바뀌지 않는다.",
       },
       {
         id: "collective-action-scale",
         sectionId: "free-riding",
         intuition:
-          "내가 만든 혜택을 여럿이 나눠 가지므로 사람이 많을수록 내게 돌아오는 몫이 작아집니다.",
+          "내가 만든 혜택을 여럿이 나눠 가지므로 사람이 많을수록 내게 돌아오는 몫이 작아진다.",
         workedExample:
-          "혜택 100, 비용 10일 때 다섯 명이면 내 몫 20으로 이득이지만 백 명이면 1이라 손해가 됩니다.",
+          "혜택 100, 비용 10일 때 다섯 명이면 내 몫 20으로 이득이지만 백 명이면 1이라 손해가 된다.",
         proofIdea:
-          "기여로 생기는 혜택 b가 n명에게 균등하게 나뉜다면 개인이 회수하는 값은 b/n이고 비용은 c 그대로이므로, 개인의 기여 조건은 b/n > c입니다. n을 키우면 좌변만 줄어들어 부등식이 뒤집히는 n이 반드시 존재합니다.",
+          "기여로 생기는 혜택 b가 n명에게 균등하게 나뉜다면 개인이 회수하는 값은 b/n이고 비용은 c 그대로이므로, 개인의 기여 조건은 b/n > c다. n을 키우면 좌변만 줄어들어 부등식이 뒤집히는 n이 반드시 존재한다.",
         counterexample:
-          "혜택이 균등하지 않아 한 사람이 b의 대부분을 가져가는 경우에는 그 사람 혼자서도 c를 부담할 이유가 있어, n이 아무리 커도 공급이 일어납니다.",
+          "혜택이 균등하지 않아 한 사람이 b의 대부분을 가져가는 경우에는 그 사람 혼자서도 c를 부담할 이유가 있어, n이 아무리 커도 공급이 일어난다.",
         boundary:
-          "이 관계는 혜택이 균등하게 나뉘고 기여가 드러나지 않으며 한 번만 만난다는 전제 위에 있습니다. 세 전제가 깨지면 같은 n에서도 결론이 달라집니다.",
+          "이 관계는 혜택이 균등하게 나뉘고 기여가 드러나지 않으며 한 번만 만난다는 전제 위에 있다. 세 전제가 깨지면 같은 n에서도 결론이 달라진다.",
       },
       {
         id: "commons-self-governance",
         sectionId: "self-governance",
         intuition:
-          "서로를 알아보고 내년에도 마주쳐야 하는 사이라면 규칙을 만들고 지키는 것이 가능해집니다.",
+          "서로를 알아보고 내년에도 마주쳐야 하는 사이라면 규칙을 만들고 지키는 것이 가능해진다.",
         workedExample:
-          "같은 수로를 대대로 쓰는 마을에서는 누가 물을 더 가져갔는지 보이고, 다음 해에도 같은 사람들과 나눠 써야 합니다.",
+          "같은 수로를 대대로 쓰는 마을에서는 누가 물을 더 가져갔는지 보이고, 다음 해에도 같은 사람들과 나눠 써야 한다.",
         boundary:
-          "관찰된 공통 조건이지 성공의 충분조건이 아니며, 이용자들이 서로를 알아볼 수 있는 규모를 벗어나면 조건 자체가 성립하지 않습니다.",
+          "관찰된 공통 조건이지 성공의 충분조건이 아니며, 이용자들이 서로를 알아볼 수 있는 규모를 벗어나면 조건 자체가 성립하지 않는다.",
       },
       {
         id: "coercion-as-provision",
         sectionId: "coercion",
         intuition:
-          "내지 않으면 불이익이 오게 만들면 각자 합리적으로 판단해도 내는 쪽을 고르게 됩니다.",
+          "내지 않으면 불이익이 오게 만들면 각자 합리적으로 판단해도 내는 쪽을 고르게 된다.",
         workedExample:
-          "세금은 기여 여부를 개인 선택에 맡기지 않으므로 b/n과 c를 비교하는 계산 자체가 사라집니다.",
+          "세금은 기여 여부를 개인 선택에 맡기지 않으므로 b/n과 c를 비교하는 계산 자체가 사라진다.",
         boundary:
-          "그 힘은 공공재 공급 이외의 용도로도 쓸 수 있으므로, 문제를 없애는 것이 아니라 '누가 쥐고 어떻게 제어하는가'로 옮깁니다.",
+          "그 힘은 공공재 공급 이외의 용도로도 쓸 수 있으므로, 문제를 없애는 것이 아니라 '누가 쥐고 어떻게 제어하는가'로 옮긴다.",
       },
     ],
     conceptStages: [
       {
         label: "00 범위",
-        relation: "정치가 다루는 결정이 어떤 종류인지 가릅니다.",
+        relation: "정치가 다루는 결정이 어떤 종류인지 가른다.",
         concepts: ["collective-decision", "public-good"],
       },
       {
         label: "01 문제",
-        relation: "그 성질에서 기여하지 않을 유인이 따라 나옵니다.",
+        relation: "그 성질에서 기여하지 않을 유인이 따라 나온다.",
         concepts: ["free-rider-problem"],
       },
       {
         label: "02 크기",
-        relation: "집단이 커질수록 개인과 사회의 판정이 갈라집니다.",
+        relation: "집단이 커질수록 개인과 사회의 판정이 갈라진다.",
         concepts: ["collective-action-scale"],
       },
       {
         label: "03 예외",
-        relation: "전제가 깨지는 조건에서는 강제 없이도 유지됩니다.",
+        relation: "전제가 깨지는 조건에서는 강제 없이도 유지된다.",
         concepts: ["commons-self-governance"],
       },
       {
         label: "04 남는 길",
-        relation: "조건이 깨지면 강제가 남고, 문제가 한 층 위로 옮겨 갑니다.",
+        relation: "조건이 깨지면 강제가 남고, 문제가 한 층 위로 옮겨 간다.",
         concepts: ["coercion-as-provision"],
       },
     ],
@@ -206019,7 +206019,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "각자 고르면 되는 결정과 하나로 정해야 하는 결정을 각각 예로 들고, 둘을 가르는 기준을 쓰세요.",
+          "각자 고르면 되는 결정과 하나로 정해야 하는 결정의 예는 각각 무엇이며, 둘을 가르는 기준은 무엇인가?",
         answerChecklist: ["점심 메뉴 대 통행 방향", "대가 안 낸 사람 배제 가능 여부", "반대한 사람에게도 적용", "한 사회에 하나"],
         requiredConcepts: ["collective-decision"],
         sectionId: "overview",
@@ -206027,7 +206027,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "배제 가능성과 경합성 두 기준으로 사적재·공공재·공유자원·클럽재를 구분하고 각각 예를 드세요.",
+          "배제 가능성과 경합성 두 기준으로 사적재·공공재·공유자원·클럽재를 어떻게 구분하며, 각각의 예는 무엇인가?",
         answerChecklist: ["영화표는 사적재", "국방은 공공재", "어장은 공유자원", "유료 방송은 클럽재"],
         requiredConcepts: ["public-good"],
         sectionId: "two-kinds-of-choice",
@@ -206035,7 +206035,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "무임승차가 도덕의 문제가 아니라는 말이 무슨 뜻인지 설명하세요.",
+          "무임승차가 도덕의 문제가 아니라는 말은 무슨 뜻인가?",
         answerChecklist: ["유인 구조의 결과", "모두가 원해도 발생", "내지 않는 쪽이 개인에게 유리", "도덕 호소로는 구조가 안 바뀜"],
         requiredConcepts: ["free-rider-problem"],
         sectionId: "free-riding",
@@ -206043,7 +206043,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "혜택 60, 비용 5일 때 구성원이 4명인 경우와 20명인 경우의 개인 기여 판정을 각각 구하세요.",
+          "혜택 60, 비용 5일 때 구성원이 4명인 경우와 20명인 경우의 개인 기여 판정은 각각 어떻게 되는가?",
         answerChecklist: ["4명이면 몫 15 > 5", "20명이면 몫 3 < 5", "b/n과 c 비교", "사회 기준은 둘 다 이득"],
         requiredConcepts: ["collective-action-scale"],
         sectionId: "free-riding",
@@ -206051,7 +206051,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "자치로 공유자원이 유지되려면 반드시 먼저 있어야 하는 조건 하나를 쓰고 그 이유를 설명하세요.",
+          "자치로 공유자원이 유지되려면 반드시 먼저 있어야 하는 조건 하나는 무엇이며, 왜 그런가?",
         answerChecklist: ["경계 확정", "이용자 집합이 정해져야 함", "위반자를 가릴 수 있어야 함", "없으면 다른 조건도 무의미"],
         requiredConcepts: ["commons-self-governance"],
         sectionId: "self-governance",
@@ -206059,7 +206059,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "강제 징수가 무임승차 문제를 어떻게 없애는지, 그리고 대신 무엇을 새로 만드는지 쓰세요.",
+          "강제 징수는 무임승차 문제를 어떻게 없애며, 대신 무엇을 새로 만드는가?",
         answerChecklist: ["안 내면 불이익", "개인 계산 자체가 사라짐", "그 힘은 다른 용도로도 사용 가능", "누가 쥐는가라는 새 문제"],
         requiredConcepts: ["coercion-as-provision"],
         sectionId: "coercion",
@@ -206067,7 +206067,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "개인 기준 판정과 사회 기준 판정이 갈라지는 지점을 식으로 유도하고, 갈라지기 시작하는 집단 크기를 b와 c로 표현하세요.",
+          "개인 기준 판정과 사회 기준 판정이 갈라지는 지점을 식으로 유도하면 어떻게 되며, 갈라지기 시작하는 집단 크기는 b와 c로 어떻게 표현되는가?",
         answerChecklist: [
           "사회 기준은 b > c",
           "개인 기준은 b/n > c",
@@ -206080,7 +206080,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "공유자원이 반드시 고갈된다는 결론이 성립하지 않는 사례가 있다는 사실이, 앞의 계산이 틀렸다는 뜻이 아닌 이유를 설명하세요.",
+          "공유자원이 반드시 고갈된다는 결론이 성립하지 않는 사례가 있다는 사실이, 앞의 계산이 틀렸다는 뜻이 아닌 이유는 무엇인가?",
         answerChecklist: [
           "식의 전제가 깨진 것",
           "기여가 드러남",
@@ -206093,7 +206093,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "자치 조건들이 규모가 커지면 왜 대부분 깨지는지, 국방을 예로 항목별로 짚으세요.",
+          "자치 조건들은 규모가 커지면 왜 대부분 깨지는가? 국방을 예로 항목별로 짚어 보자.",
         answerChecklist: [
           "기여 여부를 서로 알 수 없음",
           "규칙 결정에 전원 참여 불가",
@@ -206106,7 +206106,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "'시장이 공공재를 과소 공급한다'에서 '그러므로 정부가 공급하면 된다'로 바로 넘어가면 무엇을 빠뜨리는지 설명하세요.",
+          "'시장이 공공재를 과소 공급한다'에서 '그러므로 정부가 공급하면 된다'로 바로 넘어가면 무엇을 빠뜨리는가?",
         answerChecklist: [
           "정부도 사람이 운영",
           "운영자에게도 각자의 유인",
@@ -206122,58 +206122,58 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Indiana University Ostrom Workshop · Ostrom Design Principles",
         href: "https://ostromworkshop.indiana.edu/courses-teaching/teaching-tools/ostrom-design/index.html",
         problem:
-          "공유자원은 각자 더 쓰려는 유인 때문에 반드시 고갈된다는 예측이, 수백 년 유지된 실제 관리 사례들과 맞지 않았습니다.",
+          "공유자원은 각자 더 쓰려는 유인 때문에 반드시 고갈된다는 예측이, 수백 년 유지된 실제 관리 사례들과 맞지 않았다.",
         contribution:
-          "오래 유지된 자치 관리 제도들에서 반복해 관찰되는 조건들을 설계 원칙으로 정리해, 자치의 가능 여부가 아니라 성립 조건을 묻도록 질문을 바꿨습니다.",
+          "오래 유지된 자치 관리 제도들에서 반복해 관찰되는 조건들을 설계 원칙으로 정리해, 자치의 가능 여부가 아니라 성립 조건을 묻도록 질문을 바꿨다.",
         assumptions:
-          "이용자들이 서로를 식별하고 반복해 상호작용할 수 있는 규모를 전제하며, 자원과 이용자 집합의 경계를 정할 수 있다고 둡니다.",
+          "이용자들이 서로를 식별하고 반복해 상호작용할 수 있는 규모를 전제하며, 자원과 이용자 집합의 경계를 정할 수 있다고 둔다.",
         evidenceScope:
-          "Elinor Ostrom의 1990년 저작에서 제시된 원칙을 인디애나대학교 Ostrom Workshop이 교육 자료로 정리한 페이지이며, 원칙의 목록과 성격에 한정됩니다. 원 저작은 출판사가 자동 조회를 막아 서지 사항만 확인했습니다.",
+          "Elinor Ostrom의 1990년 저작에서 제시된 원칙을 인디애나대학교 Ostrom Workshop이 교육 자료로 정리한 페이지이며, 원칙의 목록과 성격에 한정된다. 원 저작은 출판사가 자동 조회를 막아 서지 사항만 확인했다.",
         notClaim:
-          "이 조건들을 갖추면 반드시 성공한다는 충분조건이 아닙니다. 사례에서 관찰된 공통점이며, 실패한 사례가 왜 실패했는지까지 이 목록으로 설명되지는 않습니다.",
+          "이 조건들을 갖추면 반드시 성공한다는 충분조건이 아니다. 사례에서 관찰된 공통점이며, 실패한 사례가 왜 실패했는지까지 이 목록으로 설명되지는 않는다.",
         sectionId: "self-governance",
       },
     ],
   },
   "polity/state-and-legitimacy": {
     entryNote:
-      "앞 글에서 '강제가 필요하다'까지 왔다는 것만 알고 들어오면 됩니다. 여기서는 그 힘이 어디에 놓이고 무엇이 그것을 단순한 폭력과 가르는지를 봅니다.",
+      "앞 글에서 '강제가 필요하다'까지 왔다는 것만 알고 들어오면 된다. 여기서는 그 힘이 어디에 놓이고 무엇이 그것을 단순한 폭력과 가르는지를 본다.",
     coreIdea:
-      "다툼이 끝나려면 최종 판정자가 있어야 하므로 강제력은 한 곳으로 몰립니다. 몰린 힘은 보호와 약탈 양쪽에 쓰일 수 있고, 통치가 실제로 굴러가는 것은 대부분이 스스로 따르기 때문이며, 그 순응이 어느 선 아래로 떨어지면 집행 자체가 무너집니다.",
+      "다툼이 끝나려면 최종 판정자가 있어야 하므로 강제력은 한 곳으로 몰린다. 몰린 힘은 보호와 약탈 양쪽에 쓰일 수 있고, 통치가 실제로 굴러가는 것은 대부분이 스스로 따르기 때문이며, 그 순응이 어느 선 아래로 떨어지면 집행 자체가 무너진다.",
     assumedKnowledge: [
       {
         id: "coercion-as-provision",
-        role: "강제가 필요하다는 앞 글의 결론이 이 글의 출발점입니다.",
+        role: "강제가 필요하다는 앞 글의 결론이 이 글의 출발점이다.",
       },
       {
         id: "public-good",
-        role: "지배자가 공급하게 되는 것이 무엇인지 가리키는 데 씁니다.",
+        role: "지배자가 공급하게 되는 것이 무엇인지 가리키는 데 쓴다.",
       },
       {
         id: "settlement-finality",
-        role: "'여기서 끝난다'는 규칙이 불확실성을 없애는 구조를 대조해 씁니다.",
+        role: "'여기서 끝난다'는 규칙이 불확실성을 없애는 구조를 대조해 쓴다.",
       },
     ],
     introducedHere: [
       {
         id: "coercion-monopoly",
-        role: "힘이 한 곳에 몰리는 이유와 그 성립 조건을 세웁니다.",
+        role: "힘이 한 곳에 몰리는 이유와 그 성립 조건을 세운다.",
       },
       {
         id: "stationary-bandit-horizon",
-        role: "같은 힘이 보호와 약탈로 갈리는 조건을 시간지평으로 설명합니다.",
+        role: "같은 힘이 보호와 약탈로 갈리는 조건을 시간지평으로 설명한다.",
       },
       {
         id: "political-legitimacy",
-        role: "순응이 어디서 오는지를 정의하고 평가와 사실 기술을 구분합니다.",
+        role: "순응이 어디서 오는지를 정의하고 평가와 사실 기술을 구분한다.",
       },
       {
         id: "compliance-enforcement-threshold",
-        role: "순응률이 통치 가능성을 정하는 임계 관계를 식으로 세웁니다.",
+        role: "순응률이 통치 가능성을 정하는 임계 관계를 식으로 세운다.",
       },
       {
         id: "state-capacity",
-        role: "받아들여지는 것과 실행할 수 있는 것을 갈라 놓습니다.",
+        role: "받아들여지는 것과 실행할 수 있는 것을 갈라 놓는다.",
       },
     ],
     conceptExplanations: [
@@ -206181,76 +206181,76 @@ export const ARTICLE_LEARNING: Readonly<
         id: "coercion-monopoly",
         sectionId: "why-monopoly",
         intuition:
-          "다툼이 끝나려면 더 이상 올라갈 데가 없는 자리가 하나 있어야 합니다.",
+          "다툼이 끝나려면 더 이상 올라갈 데가 없는 자리가 하나 있어야 한다.",
         workedExample:
-          "한 지역에 강제 집단이 셋이면 같은 주민이 세 번 걷히고 규칙이 충돌해도 어느 쪽을 따를지 정해지지 않습니다.",
+          "한 지역에 강제 집단이 셋이면 같은 주민이 세 번 걷히고 규칙이 충돌해도 어느 쪽을 따를지 정해지지 않는다.",
         boundary:
-          "완전한 독점은 드물고 정도의 문제이며, 선언된 범위와 실제로 작동하는 범위는 다를 수 있습니다.",
+          "완전한 독점은 드물고 정도의 문제이며, 선언된 범위와 실제로 작동하는 범위는 다를 수 있다.",
       },
       {
         id: "stationary-bandit-horizon",
         sectionId: "protection-or-predation",
         intuition:
-          "내년에도 같은 곳에서 걷을 작정이면 올해 전부 빼앗는 것이 자기에게도 손해입니다.",
+          "내년에도 같은 곳에서 걷을 작정이면 올해 전부 빼앗는 것이 자기에게도 손해다.",
         workedExample:
-          "머물기로 한 지배자가 도로를 놓고 도둑을 막아 주면 생산이 늘어 다음 해 징수액이 커집니다.",
+          "머물기로 한 지배자가 도로를 놓고 도둑을 막아 주면 생산이 늘어 다음 해 징수액이 커진다.",
         boundary:
-          "통치자의 이익과 사회의 이익이 겹치는 구간이 있다는 것이지 둘이 일치한다는 뜻이 아니며, 시간지평이 짧아지면 같은 계산이 약탈로 되돌아갑니다.",
+          "통치자의 이익과 사회의 이익이 겹치는 구간이 있다는 것이지 둘이 일치한다는 뜻이 아니며, 시간지평이 짧아지면 같은 계산이 약탈로 되돌아간다.",
       },
       {
         id: "political-legitimacy",
         sectionId: "legitimacy",
         intuition:
-          "대부분의 사람이 대부분의 경우 시키지 않아도 따르기 때문에 통치가 굴러갑니다.",
+          "대부분의 사람이 대부분의 경우 시키지 않아도 따르기 때문에 통치가 굴러간다.",
         workedExample:
-          "늘 그래 왔다는 이유, 지도자 개인에 대한 믿음, 정해진 절차를 거쳤다는 이유가 각각 순응의 근거가 됩니다.",
+          "늘 그래 왔다는 이유, 지도자 개인에 대한 믿음, 정해진 절차를 거쳤다는 이유가 각각 순응의 근거가 된다.",
         boundary:
-          "'정당하다고 받아들여진다'는 사실 기술이므로, 나쁜 체제도 정당성을 가질 수 있고 좋은 제도도 정당성을 잃을 수 있습니다.",
+          "'정당하다고 받아들여진다'는 사실 기술이므로, 나쁜 체제도 정당성을 가질 수 있고 좋은 제도도 정당성을 잃을 수 있다.",
       },
       {
         id: "compliance-enforcement-threshold",
         sectionId: "legitimacy",
         intuition:
-          "따르지 않는 사람만 강제로 다뤄야 하므로, 불응이 늘면 필요한 자원이 그만큼 늘어납니다.",
+          "따르지 않는 사람만 강제로 다뤄야 하므로, 불응이 늘면 필요한 자원이 그만큼 늘어난다.",
         workedExample:
-          "인구 1,000만, 1인당 강제 비용 1, 가용 자원 50만이면 유지되는 최소 순응률은 95%입니다.",
+          "인구 1,000만, 1인당 강제 비용 1, 가용 자원 50만이면 유지되는 최소 순응률은 95%다.",
         proofIdea:
-          "불응자 수는 (1−p)N이고 각각에 e가 들므로 소요는 (1−p)Ne입니다. 이것이 가용 자원 R̄ 이하여야 하므로 부등식을 p에 대해 풀면 p ≥ 1 − R̄/(Ne)가 나옵니다.",
+          "불응자 수는 (1−p)N이고 각각에 e가 들므로 소요는 (1−p)Ne다. 이것이 가용 자원 R̄ 이하여야 하므로 부등식을 p에 대해 풀면 p ≥ 1 − R̄/(Ne)가 나온다.",
         counterexample:
-          "불응이 흩어지지 않고 한곳에 조직적으로 몰리면 1인당 비용 e가 함께 올라가므로, 같은 순응률에서도 부등식이 먼저 깨집니다.",
+          "불응이 흩어지지 않고 한곳에 조직적으로 몰리면 1인당 비용 e가 함께 올라가므로, 같은 순응률에서도 부등식이 먼저 깨진다.",
         boundary:
-          "체제가 유지되는 조건만 말하며, 그 순응이 동의에서 왔는지 체념이나 공포에서 왔는지는 구분하지 않습니다.",
+          "체제가 유지되는 조건만 말하며, 그 순응이 동의에서 왔는지 체념이나 공포에서 왔는지는 구분하지 않는다.",
       },
       {
         id: "state-capacity",
         sectionId: "state-capacity",
         intuition:
-          "세금을 걷으려면 누가 얼마를 버는지 알아야 하고, 법을 집행하려면 그 지역에 닿는 조직이 있어야 합니다.",
+          "세금을 걷으려면 누가 얼마를 버는지 알아야 하고, 법을 집행하려면 그 지역에 닿는 조직이 있어야 한다.",
         workedExample:
-          "법정 세액 대비 실제 징수액의 비율이 낮으면 재정이 없고, 재정이 없으면 집행 자원도 없습니다.",
+          "법정 세액 대비 실제 징수액의 비율이 낮으면 재정이 없고, 재정이 없으면 집행 자원도 없다.",
         boundary:
-          "수도에서는 작동하고 변방에서는 작동하지 않는 상태가 흔하므로, 전국 평균값은 지역 편차를 가립니다.",
+          "수도에서는 작동하고 변방에서는 작동하지 않는 상태가 흔하므로, 전국 평균값은 지역 편차를 가린다.",
       },
     ],
     conceptStages: [
       {
         label: "00 배치",
-        relation: "다툼이 끝나려면 힘이 한 곳에 몰려야 합니다.",
+        relation: "다툼이 끝나려면 힘이 한 곳에 몰려야 한다.",
         concepts: ["coercion-monopoly"],
       },
       {
         label: "01 두 얼굴",
-        relation: "몰린 힘은 보호와 약탈 양쪽에 쓰입니다.",
+        relation: "몰린 힘은 보호와 약탈 양쪽에 쓰인다.",
         concepts: ["coercion-monopoly", "stationary-bandit-horizon"],
       },
       {
         label: "02 순응",
-        relation: "통치는 강제가 아니라 자발적 순응 위에 섭니다.",
+        relation: "통치는 강제가 아니라 자발적 순응 위에 선다.",
         concepts: ["political-legitimacy", "compliance-enforcement-threshold"],
       },
       {
         label: "03 실행",
-        relation: "받아들여져도 실행할 수단이 없으면 결정은 종이에 머뭅니다.",
+        relation: "받아들여져도 실행할 수단이 없으면 결정은 종이에 머문다.",
         concepts: ["state-capacity"],
       },
     ],
@@ -206258,7 +206258,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "한 영토에 강제할 수 있는 집단이 여럿일 때 생기는 문제를 두 가지 쓰세요.",
+          "한 영토에 강제할 수 있는 집단이 여럿일 때 생기는 문제 두 가지는 무엇일까?",
         answerChecklist: ["중복 징수", "규칙 충돌", "최종 판정자 부재", "거래가 뒤집힐 불확실성"],
         requiredConcepts: ["coercion-monopoly"],
         sectionId: "why-monopoly",
@@ -206266,7 +206266,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "강제력 독점이 실제로 성립했는지 보는 세 조건을 쓰세요.",
+          "강제력 독점이 실제로 성립했는지 보는 세 조건은 무엇일까?",
         answerChecklist: ["경쟁하는 강제력 부재", "최종 판정의 승복", "영토 범위의 명확성", "정도의 문제"],
         requiredConcepts: ["coercion-monopoly"],
         sectionId: "why-monopoly",
@@ -206274,7 +206274,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "계속 머물 작정인 지배자가 전부 빼앗지 않는 이유를 설명하세요.",
+          "계속 머물 작정인 지배자가 전부 빼앗지 않는 이유는 무엇일까?",
         answerChecklist: ["다음에 가져갈 것이 없어짐", "생산을 늘리는 쪽이 이득", "시간지평", "선의 가정 불필요"],
         requiredConcepts: ["stationary-bandit-horizon"],
         sectionId: "protection-or-predation",
@@ -206282,7 +206282,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "정당성이 '정당함'과 다른 층위라는 말이 무슨 뜻인지 설명하세요.",
+          "정당성이 '정당함'과 다른 층위라는 말은 무슨 뜻일까?",
         answerChecklist: ["받아들여진다는 사실 기술", "옳다는 평가가 아님", "나쁜 체제도 가질 수 있음", "좋은 제도도 잃을 수 있음"],
         requiredConcepts: ["political-legitimacy"],
         sectionId: "legitimacy",
@@ -206290,7 +206290,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "인구 200만, 1인당 강제 비용 1, 가용 집행 자원 4만일 때 유지 가능한 최소 순응률을 구하세요.",
+          "인구 200만, 1인당 강제 비용 1, 가용 집행 자원 4만일 때 유지 가능한 최소 순응률은 얼마일까?",
         answerChecklist: ["1 − 4/200", "98%", "불응 2%까지 감당", "부등식에 대입"],
         requiredConcepts: ["compliance-enforcement-threshold"],
         sectionId: "legitimacy",
@@ -206298,7 +206298,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "국가 능력의 세 갈래를 쓰고 셋이 왜 서로 맞물려 있는지 설명하세요.",
+          "국가 능력의 세 갈래는 무엇이며, 셋은 왜 서로 맞물려 있을까?",
         answerChecklist: ["정보·징세·집행", "정보 없으면 못 걷음", "못 걷으면 집행 자원 없음", "법전이 같아도 결과가 다름"],
         requiredConcepts: ["state-capacity"],
         sectionId: "state-capacity",
@@ -206306,7 +206306,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "순응률이 임계점 아래로 내려갈 때 통치가 서서히가 아니라 급격히 무너지는 것처럼 보이는 이유를 설명하세요.",
+          "순응률이 임계점 아래로 내려갈 때 통치가 서서히가 아니라 급격히 무너지는 것처럼 보이는 이유는 무엇일까?",
         answerChecklist: [
           "필요 자원이 가용량을 넘음",
           "집행하지 못한 위반이 쌓임",
@@ -206319,7 +206319,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "정주형 약탈자 논리가 국가의 정당성을 증명하지 않는 이유를, 그 논증이 무엇까지만 보이는지로 설명하세요.",
+          "정주형 약탈자 논리가 국가의 정당성을 증명하지 않는 이유는 무엇일까? 그 논증이 무엇까지만 보이는지로 설명해 보자.",
         answerChecklist: [
           "최소한의 질서와 일부 공공재까지만",
           "얼마를 걷을지는 정해지지 않음",
@@ -206332,7 +206332,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "같은 법전을 가진 두 나라가 전혀 다르게 굴러갈 수 있는 이유를 국가 능력의 지역 편차로 설명하세요.",
+          "같은 법전을 가진 두 나라가 전혀 다르게 굴러갈 수 있는 이유를 국가 능력의 지역 편차로 설명해 보자.",
         answerChecklist: [
           "조문과 실제 적용 범위가 다름",
           "수도와 변방의 차이",
@@ -206345,7 +206345,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 글의 부등식이 폭정에서도 똑같이 성립한다는 사실이, 앞으로 어떤 장치를 필요로 하게 만드는지 설명하세요.",
+          "이 글의 부등식이 폭정에서도 똑같이 성립한다는 사실은 앞으로 어떤 장치를 필요로 하게 만들까?",
         answerChecklist: [
           "유지 조건과 정당함은 별개",
           "지배자의 계산에만 기대면 조건부",
@@ -206361,62 +206361,62 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Max Weber · Politics as a Vocation (1919년 강연, 1946년 영역본)",
         href: "https://archive.org/details/weber_max_1864_1920_politics_as_a_vocation",
         problem:
-          "국가를 목적이나 기능으로 정의하면 같은 일을 하는 다른 조직들과 구분되지 않아, 무엇이 국가인지 가릴 기준이 없었습니다.",
+          "국가를 목적이나 기능으로 정의하면 같은 일을 하는 다른 조직들과 구분되지 않아, 무엇이 국가인지 가릴 기준이 없었다.",
         contribution:
-          "국가를 일정한 영토 안에서 정당한 물리적 강제력의 독점을 관철한 조직으로 규정해, 수단과 범위로 정의하는 기준을 제시했습니다.",
+          "국가를 일정한 영토 안에서 정당한 물리적 강제력의 독점을 관철한 조직으로 규정해, 수단과 범위로 정의하는 기준을 제시했다.",
         assumptions:
-          "영토적 경계를 확정할 수 있고 그 안에서 강제력의 독점 여부를 관찰할 수 있다고 전제합니다.",
+          "영토적 경계를 확정할 수 있고 그 안에서 강제력의 독점 여부를 관찰할 수 있다고 전제한다.",
         evidenceScope:
-          "1919년 강연을 옮긴 영역본이며 Internet Archive에 전문이 공개되어 있습니다. 개념 규정의 범위에 한정됩니다.",
+          "1919년 강연을 옮긴 영역본이며 Internet Archive에 전문이 공개되어 있다. 개념 규정의 범위에 한정된다.",
         notClaim:
-          "국가가 왜 정당한지에 대한 논증이 아닙니다. 여기서의 정당성은 받아들여진다는 사실 기술이며 그 권위가 옳다는 평가와 다른 층위입니다.",
+          "국가가 왜 정당한지에 대한 논증이 아니다. 여기서의 정당성은 받아들여진다는 사실 기술이며 그 권위가 옳다는 평가와 다른 층위다.",
         sectionId: "legitimacy",
       },
     ],
   },
   "constitution/constitutionalism-and-separation": {
     entryNote:
-      "영장 없이 언론사를 90일 닫는 가상 행정명령 E를 고정하고, 공개된 헌법선·기능 배분·상호 견제·심사·개정 문턱이 어디에서 제동을 거는지 한 경로로 추적합니다.",
+      "영장 없이 언론사를 90일 닫는 가상 행정명령 E를 고정하고, 공개된 헌법선·기능 배분·상호 견제·심사·개정 문턱이 어디에서 제동을 거는지 한 경로로 추적한다.",
     coreIdea:
-      "헌법은 스스로 집행하는 종이가 아니라 위반의 공통 기준을 만들고 독립된 행위자의 대응을 조정하며 단독 관철 비용을 높이는 장치입니다. 기능 배분·견제·심사·개정 문턱은 남용을 막는 만큼 정책 변경과 적응도 어렵게 할 수 있습니다.",
+      "헌법은 스스로 집행하는 종이가 아니라 위반의 공통 기준을 만들고 독립된 행위자의 대응을 조정하며 단독 관철 비용을 높이는 장치다. 기능 배분·견제·심사·개정 문턱은 남용을 막는 만큼 정책 변경과 적응도 어렵게 할 수 있다.",
     assumedKnowledge: [
       {
         id: "compliance-enforcement-threshold",
-        role: "순응이 한꺼번에 무너지면 통치가 무너진다는 관계가 이 글의 출발점입니다.",
+        role: "순응이 한꺼번에 무너지면 통치가 무너진다는 관계가 이 글의 출발점이다.",
       },
       {
         id: "coercion-monopoly",
-        role: "묶으려는 대상인 강제력이 어디에 있는지를 가리킵니다.",
+        role: "묶으려는 대상인 강제력이 어디에 있는지를 가리킨다.",
       },
       {
         id: "state-capacity",
-        role: "조문이 같아도 실제 제약이 달라지는 이유를 설명하는 데 씁니다.",
+        role: "조문이 같아도 실제 제약이 달라지는 이유를 설명하는 데 쓴다.",
       },
     ],
     introducedHere: [
       {
         id: "constitution-as-coordination",
-        role: "집행력 없는 문서가 힘을 제약하는 경로를 세웁니다.",
+        role: "집행력 없는 문서가 힘을 제약하는 경로를 세운다.",
       },
       {
         id: "separation-of-powers",
-        role: "조정 신호가 생길 수 있도록 역할을 가르는 장치를 정의합니다.",
+        role: "조정 신호가 생길 수 있도록 역할을 가르는 장치를 정의한다.",
       },
       {
         id: "checks-and-balances",
-        role: "갈라 둔 기관들이 서로 막을 수단을 갖게 하는 장치를 정의합니다.",
+        role: "갈라 둔 기관들이 서로 막을 수단을 갖게 하는 장치를 정의한다.",
       },
       {
         id: "veto-player-winset",
-        role: "견제가 늘수록 바꿀 수 있는 것이 줄어드는 관계를 계산으로 보입니다.",
+        role: "견제가 늘수록 바꿀 수 있는 것이 줄어드는 관계를 계산으로 보인다.",
       },
       {
         id: "judicial-review",
-        role: "선을 공적으로 선언하는 자리와 그것이 안고 있는 긴장을 다룹니다.",
+        role: "선을 공적으로 선언하는 자리와 그것이 안고 있는 긴장을 다룬다.",
       },
       {
         id: "constitutional-entrenchment",
-        role: "제약을 먼저 없애는 우회로를 막는 장치와 그 대가를 정합니다.",
+        role: "제약을 먼저 없애는 우회로를 막는 장치와 그 대가를 정한다.",
       },
     ],
     conceptExplanations: [
@@ -206424,91 +206424,91 @@ export const ARTICLE_LEARNING: Readonly<
         id: "constitution-as-coordination",
         sectionId: "why-paper-binds",
         intuition:
-          "선을 미리 그어 두면 그 선을 넘는 순간 모두가 같은 시점에 같은 판단을 하게 됩니다.",
+          "선을 미리 그어 두면 그 선을 넘는 순간 모두가 같은 시점에 같은 판단을 하게 된다.",
         workedExample:
-          "헌법이 사전 영장을 요구하는데 행정부가 영장 없이 언론사 폐쇄 명령 E를 내면 법원·공무원·언론·야당이 같은 위반 후보를 가리킬 수 있습니다.",
+          "헌법이 사전 영장을 요구하는데 행정부가 영장 없이 언론사 폐쇄 명령 E를 내면 법원·공무원·언론·야당이 같은 위반 후보를 가리킬 수 있다.",
         boundary:
-          "조정이 가능해질 뿐 저항이 보장되는 것은 아니며, 위반이 알려지지 않으면 뚜렷한 조항도 작동하지 않습니다.",
+          "조정이 가능해질 뿐 저항이 보장되는 것은 아니며, 위반이 알려지지 않으면 뚜렷한 조항도 작동하지 않는다.",
       },
       {
         id: "separation-of-powers",
         sectionId: "separation",
         intuition:
-          "규칙을 만들고 집행한 행위자가 최종 위반 판정까지 독점하면 공통 신호가 실제 제동으로 이어지기 어렵습니다.",
+          "규칙을 만들고 집행한 행위자가 최종 위반 판정까지 독점하면 공통 신호가 실제 제동으로 이어지기 어렵다.",
         workedExample:
-          "E를 낸 행정부와 별도로 의회가 권한 근거를 정하고 법원이 영장 여부를 심사하면 단독 관철에 필요한 장악 범위가 넓어집니다.",
+          "E를 낸 행정부와 별도로 의회가 권한 근거를 정하고 법원이 영장 여부를 심사하면 단독 관철에 필요한 장악 범위가 넓어진다.",
         boundary:
-          "권력분립은 모든 체계의 엄격한 인적 겸직 금지를 뜻하지 않으며, 의원내각제처럼 입법·행정이 중첩되어도 독립 심사와 책임 경로를 둘 수 있습니다.",
+          "권력분립은 모든 체계의 엄격한 인적 겸직 금지를 뜻하지 않으며, 의원내각제처럼 입법·행정이 중첩되어도 독립 심사와 책임 경로를 둘 수 있다.",
       },
       {
         id: "checks-and-balances",
         sectionId: "checks",
         intuition:
-          "한쪽이 무언가를 하려면 다른 쪽의 승인이 필요하게 만듭니다.",
+          "한쪽이 무언가를 하려면 다른 쪽의 승인이 필요하게 만든다.",
         workedExample:
-          "E 사례에서 의회의 법적 권한 설정·예산·조사, 법원의 영장·위헌 심사, 정치적 책임 절차가 서로 다른 단계에서 단독 관철을 막습니다.",
+          "E 사례에서 의회의 법적 권한 설정·예산·조사, 법원의 영장·위헌 심사, 정치적 책임 절차가 서로 다른 단계에서 단독 관철을 막는다.",
         boundary:
-          "남용을 막는 것과 정상적인 변경을 막는 것이 같은 성질이므로, 견제를 늘리면 교착도 함께 늘어납니다.",
+          "남용을 막는 것과 정상적인 변경을 막는 것이 같은 성질이라, 견제를 늘리면 교착도 함께 늘어난다.",
       },
       {
         id: "veto-player-winset",
         sectionId: "checks",
         intuition:
-          "각자 현상유지보다 나은 안에만 동의하므로, 모두가 동의하는 곳은 구간들이 겹치는 자리뿐입니다.",
+          "저마다 현상유지보다 나은 안에만 동의하니, 모두가 동의하는 곳은 구간들이 겹치는 자리뿐이다.",
         workedExample:
-          "이상점이 5와 7이고 현상유지가 6이면 한쪽은 4~6을, 다른 쪽은 6~8을 원해 겹치는 곳이 없습니다.",
+          "이상점이 5와 7이고 현상유지가 6이면 한쪽은 4~6을, 다른 쪽은 6~8을 원해 겹치는 곳이 없다.",
         proofIdea:
-          "거부권자 i는 |x − x_i| < |q − x_i|인 x만 찬성하므로 승인 집합은 q와 반사점 2x_i − q 사이의 구간입니다. 통과하려면 모든 i가 찬성해야 하므로 전체 집합은 이 구간들의 교집합이고, 교집합은 원소를 더할수록 좁아지기만 합니다.",
+          "거부권자 i는 |x − x_i| < |q − x_i|인 x만 찬성하므로 승인 집합은 q와 반사점 2x_i − q 사이의 구간이다. 통과하려면 모든 i가 찬성해야 하므로 전체 집합은 이 구간들의 교집합이고, 교집합은 원소를 더할수록 좁아지기만 한다.",
         counterexample:
-          "현상유지가 모든 이상점의 바깥에 있으면 모든 승인 구간이 같은 방향으로 열려 있어, 거부권자가 아무리 많아도 교집합이 비지 않습니다.",
+          "현상유지가 모든 이상점의 바깥에 있으면 모든 승인 구간이 같은 방향으로 열려 있어, 거부권자가 아무리 많아도 교집합이 비지 않는다.",
         boundary:
-          "정책을 하나의 축으로 줄인 결과이며, 다른 사안과 묶어 주고받는 거래가 가능하면 여기서 막히는 안도 통과될 수 있습니다.",
+          "정책을 하나의 축으로 줄인 결과이며, 다른 사안과 묶어 주고받는 거래가 가능하면 여기서 막히는 안도 통과될 수 있다.",
       },
       {
         id: "judicial-review",
         sectionId: "judicial-review",
         intuition:
-          "선출되지 않은 소수가 다수의 대표가 만든 법을 무효로 만드는 것이 왜 허용되는지를 묻습니다.",
+          "선출되지 않은 소수가 다수의 대표가 만든 법을 무효로 만드는 것이 왜 허용되는지를 묻는다.",
         workedExample:
-          "법원이 E의 근거 법률을 무효화한다면 지금의 다수보다 상위인 헌법을 적용한다는 정당화와, 누가 그 판정을 집행하는가라는 후속 질문이 함께 생깁니다.",
+          "법원이 E의 근거 법률을 무효화한다면 지금의 다수보다 상위인 헌법을 적용한다는 정당화와, 누가 그 판정을 집행하는가라는 후속 질문이 함께 생긴다.",
         boundary:
-          "위헌심사는 일반 법원의 분산 심사·별도 기관의 집중 심사 등 형태가 다르며, 이 정당화는 법원 독립과 판정 집행이 실제로 가능할 때만 제약으로 이어집니다.",
+          "위헌심사는 일반 법원의 분산 심사·별도 기관의 집중 심사 등 형태가 다르며, 이 정당화는 법원 독립과 판정 집행이 실제로 가능할 때만 제약으로 이어진다.",
       },
       {
         id: "constitutional-entrenchment",
         sectionId: "entrenchment",
         intuition:
-          "바꾸기 쉬우면 힘을 쥔 쪽이 제약을 먼저 없애고 나서 원하는 것을 하면 됩니다.",
+          "바꾸기 쉬우면 힘을 쥔 쪽이 제약을 먼저 없애고 나서 원하는 것을 하면 된다.",
         workedExample:
-          "특별다수·여러 기관의 동의·국민투표·기간을 둔 재의결이 각각 문턱을 높이는 방식입니다.",
+          "특별다수·여러 기관의 동의·국민투표·기간을 둔 재의결이 각각 문턱을 높이는 방식이다.",
         boundary:
-          "여러 동의 기관을 더하는 것과 한 집단의 정족수를 높이는 것은 다른 장치입니다. 둘 다 지나치면 실제 운용이 조문과 따로 놀 수 있습니다.",
+          "여러 동의 기관을 더하는 것과 한 집단의 정족수를 높이는 것은 다른 장치다. 둘 다 지나치면 실제 운용이 조문과 따로 놀 수 있다.",
       },
     ],
     conceptStages: [
       {
         label: "00 수수께끼",
-        relation: "집행력 없는 문서가 어떻게 힘을 묶는지부터 답합니다.",
+        relation: "집행력 없는 문서가 어떻게 힘을 묶는지부터 답한다.",
         concepts: ["constitution-as-coordination"],
       },
       {
         label: "01 나누기",
-        relation: "규칙·집행·최종 판정의 무제약 독점을 막아 신호가 실제 제동으로 이어질 통로를 만듭니다.",
+        relation: "규칙·집행·최종 판정의 무제약 독점을 막아 신호가 실제 제동으로 이어질 통로를 만든다.",
         concepts: ["separation-of-powers"],
       },
       {
         label: "02 막기",
-        relation: "서로의 결정에 끼어들 수단을 줍니다.",
+        relation: "서로의 결정에 끼어들 수단을 준다.",
         concepts: ["checks-and-balances", "judicial-review"],
       },
       {
         label: "03 대가",
-        relation: "막을수록 바꿀 수 있는 것도 줄어듭니다.",
+        relation: "막을수록 바꿀 수 있는 것도 줄어든다.",
         concepts: ["veto-player-winset"],
       },
       {
         label: "04 굳히기",
-        relation: "우회로를 막는 대신 경직성을 얻습니다.",
+        relation: "우회로를 막는 대신 경직성을 얻는다.",
         concepts: ["constitutional-entrenchment"],
       },
     ],
@@ -206516,7 +206516,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "헌법이 집행력 없이도 힘을 제약하는 경로를 조정이라는 말로 설명하세요.",
+          "헌법이 집행력 없이도 힘을 제약하는 경로를 조정이라는 말로 설명하면?",
         answerChecklist: ["위반 경계를 미리 못 박음", "같은 시점에 같은 판단", "흩어진 저항이 조직될 위험", "문서 자체가 아니라 조정 효과"],
         requiredConcepts: ["constitution-as-coordination"],
         sectionId: "why-paper-binds",
@@ -206524,7 +206524,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "조항이 모호하면 구속력이 약해지는 이유를 쓰세요.",
+          "조항이 모호하면 구속력이 약해지는 이유는 무엇일까?",
         answerChecklist: ["읽는 사람마다 다르게 해석", "판단이 모이지 않음", "같은 시점에 신호가 안 켜짐", "넘어도 조용함"],
         requiredConcepts: ["constitution-as-coordination"],
         sectionId: "why-paper-binds",
@@ -206532,7 +206532,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "권력분립이 조직도를 나누는 것과 다른 목적을 갖는다는 말이 무슨 뜻인지 설명하세요.",
+          "권력분립이 조직도를 나누는 것과 다른 목적을 갖는다는 말은 무슨 뜻일까?",
         answerChecklist: ["규칙·집행·최종 판정 독점 방지", "책임 경로의 배분", "의원내각제의 인적 중첩 가능", "독립된 제약과 심사"],
         requiredConcepts: ["separation-of-powers"],
         sectionId: "separation",
@@ -206540,7 +206540,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "거부권자의 이상점이 4, 현상유지가 6일 때 그 사람의 승인 구간을 구하세요.",
+          "거부권자의 이상점이 4, 현상유지가 6일 때 그 사람의 승인 구간은?",
         answerChecklist: ["반사점 2×4−6 = 2", "구간 2~6", "현상유지보다 이상점에 가까운 곳", "경계는 포함하지 않음"],
         requiredConcepts: ["veto-player-winset"],
         sectionId: "checks",
@@ -206548,7 +206548,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "위헌심사가 안고 있는 긴장이 무엇이고 흔히 어떻게 정당화되는지 쓰세요.",
+          "위헌심사가 안고 있는 긴장은 무엇이고 흔히 어떻게 정당화될까?",
         answerChecklist: ["선출되지 않은 기관", "다수의 대표가 만든 법을 무효화", "더 앞선 시점의 더 큰 합의", "합의를 대신 읽는 자리"],
         requiredConcepts: ["judicial-review"],
         sectionId: "judicial-review",
@@ -206556,7 +206556,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "헌법 개정 문턱이 너무 낮을 때와 너무 높을 때 각각 어떤 문제가 생기는지 쓰세요.",
+          "헌법 개정 문턱이 너무 낮을 때와 너무 높을 때 각각 어떤 문제가 생길까?",
         answerChecklist: ["낮으면 제약을 먼저 고치고 행동", "일반 법률과 다를 바 없어짐", "높으면 현실과 어긋나도 못 고침", "조문 무시가 관행이 됨"],
         requiredConcepts: ["constitutional-entrenchment"],
         sectionId: "entrenchment",
@@ -206564,7 +206564,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "거부권자가 셋일 때 통과 가능 영역이 반드시 둘일 때보다 넓지 않은 이유를 교집합의 성질로 설명하세요.",
+          "거부권자가 셋일 때 통과 가능 영역이 둘일 때보다 결코 넓지 않은 이유를 교집합의 성질로 설명하면?",
         answerChecklist: [
           "한 명이라도 반대하면 부결",
           "합집합이 아니라 교집합",
@@ -206577,7 +206577,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "같은 거부권자들인데도 어떤 사안에서는 교착이고 다른 사안에서는 합의가 되는 이유를 현상유지의 위치로 설명하세요.",
+          "같은 거부권자들인데도 어떤 사안에서는 교착이고 다른 사안에서는 합의가 되는 이유를 현상유지의 위치로 설명하면?",
         answerChecklist: [
           "현상유지가 이상점들 사이면 방향이 엇갈림",
           "교집합이 빔",
@@ -206590,7 +206590,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "위헌심사 기관의 해석 폭이 넓어질수록 헌법의 조정 효과가 약해지는 경로를 설명하세요.",
+          "위헌심사 기관의 해석 폭이 넓어질수록 헌법의 조정 효과가 약해지는 경로는?",
         answerChecklist: [
           "선을 스스로 정하는 자리에 가까워짐",
           "무엇이 위반인지 예측 불가",
@@ -206603,7 +206603,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "개정 문턱이 높아 교착이 생겼을 때 압력이 빠져나갈 수 있는 통로를 두 가지 이상 들고, 그것이 왜 문제인지 쓰세요.",
+          "개정 문턱이 높아 교착이 생겼을 때 압력이 빠져나갈 수 있는 통로를 두 가지 이상 들면? 그것은 왜 문제일까?",
         answerChecklist: [
           "해석 변경",
           "조문 무시나 사안 묶기",
@@ -206618,111 +206618,111 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "Weingast · The Political Foundations of Democracy and the Rule of Law (1997)",
         href: "https://www.cambridge.org/core/journals/american-political-science-review/article/political-foundations-of-democracy-and-the-rule-of-the-law/564FB92EE1808897FD0041E25289CF1F",
-        problem: "강제력을 가진 국가가 스스로의 정치적·경제적 권리 한계를 왜 지키는지 설명해야 합니다.",
-        contribution: "시민의 권리 방어를 분산된 조정 문제로 모델링하고 정치적 한계가 self-enforcing equilibrium이어야 한다는 틀을 제시합니다.",
-        assumptions: "시민이 국가 행동을 허용·위반으로 분류하고 다른 사람의 대응 가능성을 고려할 수 있다고 둡니다.",
-        evidenceScope: "공개된 헌법선이 흩어진 판단의 공통 초점이 될 수 있다는 이론적 경로입니다.",
-        notClaim: "조항 하나가 자동으로 저항을 만들거나 모든 국가에서 같은 효과를 낸다고 입증하지 않습니다.",
+        problem: "강제력을 가진 국가가 스스로의 정치적·경제적 권리 한계를 왜 지키는지 설명해야 한다.",
+        contribution: "시민의 권리 방어를 분산된 조정 문제로 모델링하고 정치적 한계가 self-enforcing equilibrium이어야 한다는 틀을 제시한다.",
+        assumptions: "시민이 국가 행동을 허용·위반으로 분류하고 다른 사람의 대응 가능성을 고려할 수 있다고 둔다.",
+        evidenceScope: "공개된 헌법선이 흩어진 판단의 공통 초점이 될 수 있다는 이론적 경로다.",
+        notClaim: "조항 하나가 자동으로 저항을 만들거나 모든 국가에서 같은 효과를 낸다고 입증하지 않는다.",
         sectionId: "why-paper-binds",
       },
       {
         title: "Publius · The Federalist No. 51 (1788)",
         href: "https://avalon.law.yale.edu/18th_century/fed51.asp",
         problem:
-          "권력 집중을 막는 근거를 통치자의 덕성에서 찾으면, 덕성이 없는 사람이 자리에 앉는 순간 아무 보호도 남지 않습니다.",
+          "권력 집중을 막는 근거를 통치자의 덕성에서 찾으면, 덕성이 없는 사람이 자리에 앉는 순간 아무 보호도 남지 않는다.",
         contribution:
-          "각 부서를 맡은 사람에게 다른 부서의 침범에 저항할 헌법적 수단과 개인적 동기를 함께 주어, 야심이 야심을 막게 하는 구조적 안전장치를 제시했습니다.",
+          "각 부서를 맡은 사람에게 다른 부서의 침범에 저항할 헌법적 수단과 개인적 동기를 함께 주어, 야심이 야심을 막게 하는 구조적 안전장치를 제시했다.",
         assumptions:
-          "각 기관을 맡은 사람이 자기 자리의 권한을 지키려는 동기를 갖는다고 전제하며, 기관 사이의 이해가 실제로 갈린다고 둡니다.",
+          "각 기관을 맡은 사람이 자기 자리의 권한을 지키려는 동기를 갖는다고 전제하며, 기관 사이의 이해가 실제로 갈린다고 둔다.",
         evidenceScope:
-          "1788년 2월에 발표된 정치 문헌이며 Yale Avalon Project에 전문이 공개되어 있습니다. 설계 원리의 제시에 한정됩니다.",
+          "1788년 2월에 발표된 정치 문헌이며 Yale Avalon Project에 전문이 공개되어 있다. 설계 원리의 제시에 한정된다.",
         notClaim:
-          "특정 헌법안을 옹호하기 위해 쓰인 글이므로, 여기 제시된 설계가 실제로 권력 집중을 얼마나 막았는지에 대한 실증 근거로 쓸 수 없습니다. 기관들의 이해가 갈리지 않고 한 세력이 여러 기관을 함께 장악하면 이 논리의 전제부터 깨집니다.",
+          "특정 헌법안을 옹호하기 위해 쓰인 글이므로, 여기 제시된 설계가 실제로 권력 집중을 얼마나 막았는지에 대한 실증 근거로 쓸 수 없다. 기관들의 이해가 갈리지 않고 한 세력이 여러 기관을 함께 장악하면 이 논리의 전제부터 깨진다.",
         sectionId: "separation",
       },
       {
         title: "Tsebelis · Decision Making in Political Systems (1995)",
         href: "https://www.cambridge.org/core/journals/british-journal-of-political-science/article/abs/decision-making-in-political-systems-veto-players-in-presidentialism-parliamentarism-multicameralism-and-multipartyism/5E1E9DBFB4106517287328AEE1879A1E",
-        problem: "서로 다른 정부 형태를 정책 변경 능력이라는 같은 기준으로 비교해야 합니다.",
-        contribution: "현상유지 변경에 동의가 필요한 개인·집단을 거부권자로 정의하고 수·입장 차이·집단 내부 응집성과 정책 안정의 관계를 제시합니다.",
-        assumptions: "이 글의 계산은 한 정책 축, 단봉 선호, 사안 간 거래 없음과 나열된 행위자의 만장일치를 단순 가정합니다.",
-        evidenceScope: "승인 구간의 교집합이 새 거부권자를 더해도 넓어지지 않는다는 비교정태입니다.",
-        notClaim: "거부권자가 많으면 반드시 좋은 제도이거나 반드시 교착한다는 결론은 아닙니다.",
+        problem: "서로 다른 정부 형태를 정책 변경 능력이라는 같은 기준으로 비교해야 한다.",
+        contribution: "현상유지 변경에 동의가 필요한 개인·집단을 거부권자로 정의하고 수·입장 차이·집단 내부 응집성과 정책 안정의 관계를 제시한다.",
+        assumptions: "이 글의 계산은 한 정책 축, 단봉 선호, 사안 간 거래 없음과 나열된 행위자의 만장일치를 단순 가정한다.",
+        evidenceScope: "승인 구간의 교집합이 새 거부권자를 더해도 넓어지지 않는다는 비교정태다.",
+        notClaim: "거부권자가 많으면 반드시 좋은 제도이거나 반드시 교착한다는 결론은 아니다.",
         sectionId: "checks",
       },
       {
         title: "Hamilton · The Federalist No. 78 (1788)",
         href: "https://avalon.law.yale.edu/18th_century/fed78.asp",
-        problem: "법원이 입법부가 만든 법보다 헌법을 우선해 적용하는 일을 정당화합니다.",
-        contribution: "헌법을 상위의 선행 의사, 법률을 하위의 후행 의사로 놓고 충돌 시 전자를 적용해야 한다는 방어 논리를 제시합니다.",
-        assumptions: "법원이 정치적 의지가 아니라 법적 판단을 행사하고 다른 부문으로부터 독립적이라고 둡니다.",
-        evidenceScope: "미국 헌법 비준을 옹호한 18세기 정치 문헌의 위헌심사 정당화입니다.",
-        notClaim: "모든 국가의 심사 형태나 실제 법원 독립성을 실증한 연구가 아닙니다.",
+        problem: "법원이 입법부가 만든 법보다 헌법을 우선해 적용하는 일을 정당화한다.",
+        contribution: "헌법을 상위의 선행 의사, 법률을 하위의 후행 의사로 놓고 충돌 시 전자를 적용해야 한다는 방어 논리를 제시한다.",
+        assumptions: "법원이 정치적 의지가 아니라 법적 판단을 행사하고 다른 부문으로부터 독립적이라고 둔다.",
+        evidenceScope: "미국 헌법 비준을 옹호한 18세기 정치 문헌의 위헌심사 정당화다.",
+        notClaim: "모든 국가의 심사 형태나 실제 법원 독립성을 실증한 연구가 아니다.",
         sectionId: "judicial-review",
       },
       {
         title: "Venice Commission · Report on Constitutional Amendment (2010)",
         href: "https://www.venice.coe.int/webforms/documents/default.aspx?pdffile=CDL-AD%282010%29001-e",
-        problem: "헌법 안정성과 민주적 개정 가능성을 함께 확보하는 절차를 비교합니다.",
-        contribution: "특별다수, 반복 의결, 국민투표와 여러 기관 참여처럼 국가별 개정 장치 조합을 정리합니다.",
-        assumptions: "법문상의 개정 절차와 실제 정치 운용을 구분해 읽어야 합니다.",
-        evidenceScope: "개정 문턱이 하나의 보편 공식이 아니라 여러 절차의 조합이라는 비교 근거입니다.",
-        notClaim: "어느 한 문턱이 모든 국가와 모든 조항에 최적이라고 판정하지 않습니다.",
+        problem: "헌법 안정성과 민주적 개정 가능성을 함께 확보하는 절차를 비교한다.",
+        contribution: "특별다수, 반복 의결, 국민투표와 여러 기관 참여처럼 국가별 개정 장치 조합을 정리한다.",
+        assumptions: "법문상의 개정 절차와 실제 정치 운용을 구분해 읽어야 한다.",
+        evidenceScope: "개정 문턱이 하나의 보편 공식이 아니라 여러 절차의 조합이라는 비교 근거다.",
+        notClaim: "어느 한 문턱이 모든 국가와 모든 조항에 최적이라고 판정하지 않는다.",
         sectionId: "entrenchment",
       },
     ],
   },
   "constitution/government-forms": {
     entryNote:
-      "앞 글에서 권력을 나누고 서로 막는 장치를 봤습니다. 여기서는 300석 의회와 예산안 P를 고정해 두고, 정책 패배가 행정부 생존까지 번지는지를 체제별로 추적합니다.",
+      "앞 글에서 권력을 나누고 서로 막는 장치를 봤다. 여기서는 300석 의회와 예산안 P를 고정해 두고, 정책 패배가 행정부 생존까지 번지는지를 체제별로 추적한다.",
     coreIdea:
-      "대통령제는 정책 패배와 대통령 생존을 분리하고, 의원내각제는 정부 생존을 의회 신임에 연결하며, 준대통령제는 서로 다른 두 생존 규칙을 한 행정부 안에 둡니다. 연립의 Banzhaf 값은 의석과 다른 형식적 투표력을 보이지만 실제 협상 결과를 곧바로 예측하지는 않습니다.",
+      "대통령제는 정책 패배와 대통령 생존을 분리하고 의원내각제는 정부 생존을 의회 신임에 연결하며, 준대통령제는 서로 다른 두 생존 규칙을 한 행정부 안에 둔다. 연립의 Banzhaf 값은 의석과 다른 형식적 투표력을 보여 주지만 실제 협상 결과를 곧바로 예측하지는 않는다.",
     assumedKnowledge: [
       {
         id: "separation-of-powers",
-        role: "조립할 부품이 무엇인지를 앞 글에서 이미 정해 두었습니다.",
+        role: "조립할 부품이 무엇인지는 앞 글에서 이미 정해 두었다.",
       },
       {
         id: "veto-player-winset",
-        role: "거부권자가 늘면 통과 가능 영역이 좁아진다는 계산을 정부 형태 비교에 그대로 씁니다.",
+        role: "거부권자가 늘면 통과 가능 영역이 좁아진다는 계산을 정부 형태 비교에 그대로 쓴다.",
       },
       {
         id: "political-legitimacy",
-        role: "이중 정통성이 무엇을 둘로 쪼개는지 말하려면 정당성이 먼저 있어야 합니다.",
+        role: "이중 정통성이 무엇을 둘로 쪼개는지 말하려면 정당성이 먼저 있어야 한다.",
       },
       {
         id: "state-capacity",
-        role: "조문이 같아도 운용이 달라진다는 경계를 마지막 절에서 다시 씁니다.",
+        role: "조문이 같아도 운용이 달라진다는 경계를 마지막 절에서 다시 쓴다.",
       },
     ],
     introducedHere: [
       {
         id: "executive-survival-dependence",
-        role: "체계를 가르는 첫째 축을 세웁니다.",
+        role: "체계를 가르는 첫째 축을 세운다.",
       },
       {
         id: "dual-legitimacy",
-        role: "생존이 분리된 쪽이 치르는 첫째 대가를 정의합니다.",
+        role: "생존이 분리된 쪽이 치르는 첫째 대가를 정의한다.",
       },
       {
         id: "fixed-term-rigidity",
-        role: "같은 쪽이 치르는 둘째 대가를 정의합니다.",
+        role: "같은 쪽이 치르는 둘째 대가를 정의한다.",
       },
       {
         id: "confidence-and-dissolution",
-        role: "생존이 매인 쪽이 갖는 교착의 출구를 정의합니다.",
+        role: "생존이 매인 쪽이 갖는 교착의 출구를 정의한다.",
       },
       {
         id: "coalition-government",
-        role: "그 출구가 만들어 내는 정부 구성 문제를 정의합니다.",
+        role: "그 출구가 만들어 내는 정부 구성 문제를 정의한다.",
       },
       {
         id: "voting-power-index",
-        role: "의석과 형식적 투표력이 갈라지는 관계를 계산으로 보입니다.",
+        role: "의석과 형식적 투표력이 갈라지는 관계를 계산으로 보인다.",
       },
       {
         id: "semi-presidential-cohabitation",
-        role: "대통령과 총리의 생존 규칙을 따로 추적해야 하는 이유를 다룹니다.",
+        role: "대통령과 총리의 생존 규칙을 따로 추적해야 하는 이유를 다룬다.",
       },
     ],
     conceptExplanations: [
@@ -206730,101 +206730,101 @@ export const ARTICLE_LEARNING: Readonly<
         id: "executive-survival-dependence",
         sectionId: "two-axes",
         intuition:
-          "예산안 P가 졌을 때 정부도 물러나는지, 정책 패배와 생존 규칙을 분리해 묻습니다.",
+          "예산안 P가 졌을 때 정부도 물러나는지, 정책 패배와 생존 규칙을 분리해 묻는다.",
         workedExample:
-          "가당 대통령의 P가 나당·다당 160석에 막혀도 대통령은 남습니다. 의원내각제에서는 그 160석이 후임 정부까지 만들 수 있는지 이어서 봅니다.",
+          "가당 대통령의 P가 나당·다당 160석에 막혀도 대통령은 남는다. 의원내각제라면 그 160석이 후임 정부까지 만들 수 있는지를 이어서 본다.",
         boundary:
-          "정책안 패배가 언제나 불신임은 아니며, 불신임·후임 선출·해산의 요건은 헌법마다 다릅니다.",
+          "정책안 패배가 언제나 불신임은 아니며, 불신임·후임 선출·해산의 요건은 헌법마다 다르다.",
       },
       {
         id: "dual-legitimacy",
         sectionId: "presidential",
         intuition:
-          "대통령도 국민이 뽑았고 의회도 국민이 뽑았으니, 둘이 갈리면 가릴 기준이 없습니다.",
+          "대통령도 국민이 뽑았고 의회도 국민이 뽑았으니, 둘이 갈리면 가릴 기준이 없다.",
         workedExample:
-          "가당 대통령은 P가 자기 선거 공약이라고 하고, 나당·다당 160석은 의회 다수의 뜻이라고 할 수 있습니다. 헌법은 권한과 절차를 정하지만 어느 쪽이 진짜 국민인지는 말하지 않습니다.",
+          "가당 대통령은 P가 자기 선거 공약이라 하고, 나당·다당 160석은 의회 다수의 뜻이라 할 수 있다. 헌법은 권한과 절차를 정하지만 어느 쪽이 진짜 국민인지는 말하지 않는다.",
         boundary:
-          "대통령의 정당이 의회 과반을 잡고 있으면 이 문제는 임기 내내 드러나지 않습니다. 제도가 만드는 것은 위험이지 사건이 아닙니다.",
+          "대통령의 정당이 의회 과반을 잡고 있으면 이 문제는 임기 내내 드러나지 않는다. 제도가 만드는 것은 위험이지 사건이 아니다.",
       },
       {
         id: "fixed-term-rigidity",
         sectionId: "presidential",
         intuition:
-          "언제까지 누가 맡는지 미리 정해 두면 예측은 쉬워지고 대응은 어려워집니다.",
+          "언제까지 누가 맡는지 미리 정해 두면 예측은 쉬워지고 대응은 어려워진다.",
         workedExample:
-          "P가 거듭 부결되어도 정책 반대만으로 대통령 임기가 끝나지는 않습니다. 중도 퇴진 경로는 탄핵·소환·조기선거 등 각 헌법에서 따로 찾아야 합니다.",
+          "P가 거듭 부결되어도 정책 반대만으로 대통령 임기가 끝나지는 않는다. 중도 퇴진 경로는 탄핵·소환·조기선거 등 각 헌법에서 따로 찾아야 한다.",
         boundary:
-          "경직성은 그 자체로 결함이 아니라 예측 가능성과 같은 성질의 뒷면입니다. 어느 쪽이 더 필요한지는 상황이 정합니다.",
+          "경직성은 그 자체로 결함이 아니라 예측 가능성과 같은 성질의 뒷면이다. 어느 쪽이 더 필요한지는 상황이 정한다.",
       },
       {
         id: "confidence-and-dissolution",
         sectionId: "parliamentary",
         intuition:
-          "실패한 정부를 임기 때문에 붙잡아 두지 않겠다는 선택입니다.",
+          "실패한 정부를 임기 때문에 붙잡아 두지 않겠다는 선택이다.",
         workedExample:
-          "나당·다당 160석이 후임 총리를 함께 선출할 수 있다면 정부를 교체할 수 있습니다. 다른 과반이 없을 때 해산이 가능한지는 별도 요건을 확인합니다.",
+          "나당·다당 160석이 후임 총리를 함께 선출할 수 있다면 정부를 교체할 수 있다. 다른 과반이 없을 때 해산이 가능한지는 별도 요건을 확인한다.",
         boundary:
-          "독일처럼 후임을 동시에 선출해야 하는 건설적 불신임은 단순한 반대 과반만으로 정부를 무너뜨리지 못하게 합니다.",
+          "독일처럼 후임을 동시에 선출해야 하는 건설적 불신임은 단순한 반대 과반만으로는 정부를 무너뜨리지 못하게 한다.",
       },
       {
         id: "coalition-government",
         sectionId: "parliamentary",
         intuition:
-          "정부를 세우려고 손을 잡으면 정부 안에 막을 수 있는 사람이 새로 생깁니다.",
+          "정부를 세우려고 손을 잡으면 정부 안에 막을 수 있는 사람이 새로 생긴다.",
         workedExample:
-          "빠져도 과반이 유지되는 정당을 끼우면 나눌 몫만 늘어나므로, 불필요한 참가자가 없는 조합이 우선 후보가 됩니다.",
+          "빠져도 과반이 유지되는 정당을 끼우면 나눌 몫만 늘어나므로, 불필요한 참가자가 없는 조합이 우선 후보가 된다.",
         boundary:
-          "숫자상 가능한 조합이 정치적으로도 가능한 것은 아닙니다. 서로에 대한 거부 선언이 후보를 먼저 지웁니다.",
+          "숫자상 가능한 조합이 정치적으로도 가능한 것은 아니다. 서로에 대한 거부 선언이 후보를 먼저 지운다.",
       },
       {
         id: "voting-power-index",
         sectionId: "power-index",
         intuition:
-          "몇 석인지가 아니라 그 정당을 빼면 승패가 뒤집히는 조합이 몇 개인지 셉니다.",
+          "몇 석인지가 아니라 그 정당을 빼면 승패가 뒤집히는 조합이 몇 개인지를 센다.",
         workedExample:
-          "300석 의회에서 과반이 151석이고 의석이 140·140·20이면 결정적 횟수가 2·2·2라 정규화 Banzhaf 값은 각각 1/3입니다.",
+          "300석 의회에서 과반이 151석이고 의석이 140·140·20이면 결정적 횟수가 2·2·2라 정규화 Banzhaf 값은 각각 1/3이다.",
         proofIdea:
-          "연합 S에서 i가 결정적이라는 것은 v(S)=1이고 v(S∖{i})=0이라는 뜻입니다. 이런 연합의 수를 모든 정당에 대해 세어 합으로 나누면 합이 1인 비율이 됩니다. 의석수는 이 셈에 정족수를 넘는지 판정할 때만 들어오므로, 같은 의석이라도 정족수와의 관계가 달라지면 값이 크게 바뀝니다.",
+          "연합 S에서 i가 결정적이라는 것은 v(S)=1이고 v(S∖{i})=0이라는 뜻이다. 이런 연합의 수를 모든 정당에 대해 세어 합으로 나누면 합이 1인 비율이 된다. 의석수는 이 셈에서 정족수를 넘는지 판정할 때만 들어오므로, 같은 의석이라도 정족수와의 관계가 달라지면 값이 크게 바뀐다.",
         counterexample:
-          "같은 의회에서 20석만 옮겨 160·120·20이 되면 첫째 당이 단독 과반이 되어 Banzhaf 값은 1·0·0이 됩니다.",
+          "같은 의회에서 20석만 옮겨 160·120·20이 되면 첫째 당이 단독 과반이 되어 Banzhaf 값은 1·0·0이 된다.",
         boundary:
-          "모든 연합을 같은 가능성으로 보고 정책 거리·직위 배분·시간을 빼므로 실제 협상력이나 몫과 같은 값이 아닙니다.",
+          "모든 연합을 같은 가능성으로 보고 정책 거리·직위 배분·시간을 빼므로 실제 협상력이나 몫과 같은 값이 아니다.",
       },
       {
         id: "semi-presidential-cohabitation",
         sectionId: "semi-presidential",
         intuition:
-          "한 행정부 안에 고정 임기 대통령과 의회 신임에 의존하는 총리가 함께 있습니다.",
+          "한 행정부 안에 고정 임기 대통령과 의회 신임에 의존하는 총리가 함께 있다.",
         workedExample:
-          "가당 대통령은 남아도 나당·다당 160석이 총리를 지탱하면 동거정부가 생길 수 있습니다. 이때 예산안 P의 책임자를 조문에서 다시 찾아야 합니다.",
+          "가당 대통령은 남아도 나당·다당 160석이 총리를 지탱하면 동거정부가 생길 수 있다. 이때 예산안 P의 책임자를 조문에서 다시 찾아야 한다.",
         boundary:
-          "헌법과 의석 분포가 함께 작동합니다. 대통령·의회 중 누가 정부를 해임할 수 있는지와 정책 권한 배분에 따라 하위 유형도 달라집니다.",
+          "헌법과 의석 분포가 함께 작동한다. 대통령·의회 중 누가 정부를 해임할 수 있는지와 정책 권한 배분에 따라 하위 유형도 달라진다.",
       },
     ],
     conceptStages: [
       {
         label: "00 갈림길",
-        relation: "체계를 가르는 축 하나를 먼저 세웁니다.",
+        relation: "체계를 가르는 축 하나를 먼저 세운다.",
         concepts: ["executive-survival-dependence"],
       },
       {
         label: "01 분리 쪽",
-        relation: "생존을 분리했을 때 치르는 대가를 봅니다.",
+        relation: "생존을 분리했을 때 치르는 대가를 본다.",
         concepts: ["dual-legitimacy", "fixed-term-rigidity"],
       },
       {
         label: "02 매인 쪽",
-        relation: "생존을 매었을 때 얻는 출구와 그 비용을 봅니다.",
+        relation: "생존을 매었을 때 얻는 출구와 그 비용을 본다.",
         concepts: ["confidence-and-dissolution", "coalition-government"],
       },
       {
         label: "03 형식적 투표력",
-        relation: "연립 안에서 의석과 Banzhaf 값이 갈라지는 계산입니다.",
+        relation: "연립 안에서 의석과 Banzhaf 값이 갈라지는 계산이다.",
         concepts: ["voting-power-index"],
       },
       {
         label: "04 이중 행정부",
-        relation: "대통령과 총리의 생존·권한을 따로 추적합니다.",
+        relation: "대통령과 총리의 생존·권한을 따로 추적한다.",
         concepts: ["semi-presidential-cohabitation"],
       },
     ],
@@ -206832,7 +206832,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "같은 예산안 P가 졌을 때 정부 형태를 구별하려면 무엇을 차례로 물어야 하나요?",
+          "같은 예산안 P가 졌을 때 정부 형태를 구별하려면 무엇을 차례로 물어야 할까?",
         answerChecklist: [
           "정책 패배가 불신임과 같은 사건인지",
           "정부가 의회 신임 없이 생존하는지",
@@ -206845,7 +206845,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "생존이 분리된 체계에서 행정부와 의회의 선호가 갈리면 왜 교착이 유지되는지 설명하세요.",
+          "생존이 분리된 체계에서 행정부와 의회의 선호가 갈리면 왜 교착이 유지되는가?",
         answerChecklist: [
           "둘 다 독립된 거부권자",
           "통과 가능 영역이 좁아지거나 빔",
@@ -206858,7 +206858,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "이중 정통성이 무엇이고 왜 체계 안에서 판정되지 않는지 쓰세요.",
+          "이중 정통성은 무엇이고 왜 체계 안에서 판정되지 않는가?",
         answerChecklist: [
           "대통령과 의회 모두 국민이 뽑음",
           "둘 다 국민의 위임을 주장",
@@ -206871,7 +206871,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "대통령제에서 정책 교착의 출구를 확인할 때 왜 다음 선거와 탄핵만 적으면 부족한지 설명하세요.",
+          "대통령제에서 정책 교착의 출구를 확인할 때 왜 다음 선거와 탄핵만 적으면 부족한가?",
         answerChecklist: [
           "대통령과 의회의 생존이 분리됨",
           "타협·거부권·재의결·임시 예산 규칙 확인",
@@ -206884,7 +206884,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "연립을 만들 때 빠져도 과반이 유지되는 정당을 끼우는 것이 왜 불리한지 쓰세요.",
+          "연립을 만들 때 빠져도 과반이 유지되는 정당을 끼우는 것은 왜 불리한가?",
         answerChecklist: [
           "나눌 몫만 늘어남",
           "그 정당은 결정적이지 않음",
@@ -206897,7 +206897,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "300석 의회에서 과반이 151석이고 의석이 140·140·20일 때 세 정당의 정규화 Banzhaf 값을 구하세요.",
+          "300석 의회에서 과반이 151석이고 의석이 140·140·20일 때 세 정당의 정규화 Banzhaf 값은 얼마일까?",
         answerChecklist: [
           "과반을 넘는 연합은 네 개",
           "두 당짜리 셋에서는 양쪽 모두 결정적",
@@ -206910,7 +206910,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "같은 300석 의회에서 의석이 160·120·20으로 바뀌면 Banzhaf 값이 어떻게 되는지 계산하고, 무엇을 반증하는지 쓰세요.",
+          "같은 300석 의회에서 의석이 160·120·20으로 바뀌면 Banzhaf 값은 어떻게 되며, 그 결과는 무엇을 반증하는가?",
         answerChecklist: [
           "첫째 당이 단독 과반이라 모든 승리 연합에 필수",
           "둘째·셋째는 결정적인 연합이 없음",
@@ -206923,7 +206923,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Banzhaf 투표력과 앞 글의 통과 가능 영역이 같은 질문을 어떻게 다르게 묻는지 비교하세요.",
+          "Banzhaf 투표력과 앞 글의 통과 가능 영역은 같은 질문을 어떻게 다르게 묻는가?",
         answerChecklist: [
           "둘 다 누가 막을 수 있는가를 잼",
           "하나는 정책 축 위의 위치",
@@ -206936,7 +206936,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "준대통령제에서 같은 헌법이 시기마다 전혀 다르게 굴러가는 이유를 의석 분포로 설명하세요.",
+          "준대통령제에서 같은 헌법이 시기마다 전혀 다르게 굴러가는 이유는 의석 분포로 어떻게 설명되는가?",
         answerChecklist: [
           "대통령과 총리의 생존 규칙이 다름",
           "반대편 의회 다수가 총리를 지탱하면 동거정부 가능",
@@ -206949,7 +206949,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "정부 교체 횟수만으로 체제를 평가하면 어떤 두 상황을 구별하지 못하는지 쓰세요.",
+          "정부 교체 횟수만으로 체제를 평가하면 어떤 두 상황을 구별하지 못하는가?",
         answerChecklist: [
           "같은 사람들이 다른 조합으로 다시 서는 경우",
           "어떤 조합도 과반을 못 만드는 경우",
@@ -206965,81 +206965,81 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Juan J. Linz · The Perils of Presidentialism (1990)",
         href: "https://www.journalofdemocracy.org/articles/the-perils-of-presidentialism/",
         problem:
-          "민주화 이후 헌법을 새로 쓰는 나라들이 대통령제와 의원내각제를 고르면서, 선택의 근거를 주로 개별 사례의 인상에 두고 있었습니다.",
+          "민주화 이후 헌법을 새로 쓰는 나라들이 대통령제와 의원내각제를 고르면서, 선택의 근거를 주로 개별 사례의 인상에 두고 있었다.",
         contribution:
-          "두 체계를 제도 수준에서 비교해, 대통령제의 위험이 지도자의 자질이 아니라 이중 정당성·고정 임기의 경직성·승자독식이라는 구조에서 나온다고 정리했습니다.",
+          "두 체계를 제도 수준에서 비교해, 대통령제의 위험이 지도자의 자질이 아니라 이중 정당성·고정 임기의 경직성·승자독식이라는 구조에서 나온다고 정리했다.",
         assumptions:
-          "정당이 응집적이고 규율이 있을수록 이중 정당성의 충돌이 뚜렷해진다고 보며, 비교의 단위를 체제 유형으로 둡니다.",
+          "정당이 응집적이고 규율이 있을수록 이중 정당성의 충돌이 뚜렷해진다고 보며, 비교의 단위를 체제 유형으로 둔다.",
         evidenceScope:
-          "Journal of Democracy 1권 1호 51~69쪽에 실린 논문이며, 리스본대 ISEG 공개 사본으로 전문을 확인했습니다. 라틴아메리카·남유럽 사례에 대한 비교 논증이지 통제된 실증 연구가 아닙니다.",
+          "Journal of Democracy 1권 1호 51~69쪽에 실린 논문이며, 리스본대 ISEG 공개 사본으로 전문을 확인했다. 라틴아메리카·남유럽 사례에 대한 비교 논증이지 통제된 실증 연구가 아니다.",
         notClaim:
-          "대통령제를 택하면 민주주의가 무너진다는 주장이 아니며, 저자 자신도 결론을 '대체로'와 '균열이 깊고 정당이 많은 나라에 특히'라는 조건 안에 둡니다. 제도 유형과 체제 붕괴의 인과를 분리해 보이지 못한다는 반박이 발표 직후부터 이어진 논쟁적 문헌입니다.",
+          "대통령제를 택하면 민주주의가 무너진다는 주장이 아니며, 저자 자신도 결론을 '대체로'와 '균열이 깊고 정당이 많은 나라에 특히'라는 조건 안에 둔다. 제도 유형과 체제 붕괴의 인과를 분리해 보이지 못한다는 반박이 발표 직후부터 이어진 논쟁적 문헌이다.",
         sectionId: "presidential",
       },
       {
         title: "Scott Mainwaring · Matthew S. Shugart · Juan Linz, Presidentialism, and Democracy: A Critical Appraisal (1997)",
         href: "https://kellogg.nd.edu/sites/default/files/old_files/documents/200_0.pdf",
         problem:
-          "Linz의 비교는 대통령제를 하나의 유형으로 크게 묶어 내부 설계와 정당 체계의 차이를 충분히 설명하지 못했습니다.",
+          "Linz의 비교는 대통령제를 하나의 유형으로 크게 묶어 내부 설계와 정당 체계의 차이를 충분히 설명하지 못했다.",
         contribution:
-          "대통령의 입법 권한, 정당 규율, 정당 체계의 파편화처럼 제도 조합이 대통령제의 위험을 완화하거나 악화할 수 있다고 논증했습니다.",
+          "대통령의 입법 권한, 정당 규율, 정당 체계의 파편화처럼 제도 조합이 대통령제의 위험을 완화하거나 악화할 수 있다고 논증했다.",
         assumptions:
-          "체제 이름 하나보다 대통령 권한과 정당 체계의 조합을 비교 단위로 둡니다.",
+          "체제 이름 하나보다 대통령 권한과 정당 체계의 조합을 비교 단위로 둔다.",
         evidenceScope:
-          "Comparative Politics 29권 4호 449~471쪽의 비판 논문이며, Kellogg Institute의 저자 working paper 공개본으로 논지를 대조했습니다.",
+          "Comparative Politics 29권 4호 449~471쪽의 비판 논문이며, Kellogg Institute의 저자 working paper 공개본으로 논지를 대조했다.",
         notClaim:
-          "대통령제가 언제나 의원내각제보다 낫다는 결론이 아니라, 유형 하나만으로 결과를 결정할 수 없다는 반론입니다.",
+          "대통령제가 언제나 의원내각제보다 낫다는 결론이 아니라, 유형 하나만으로 결과를 결정할 수 없다는 반론이다.",
         sectionId: "presidential",
       },
     ],
   },
   "elections/electoral-systems": {
     entryNote:
-      "앞 글에서는 의석 분포가 정당의 협상력과 정부 구성에 어떤 영향을 주는지 살펴봤습니다. 이제 유권자의 표가 어떤 규칙을 거쳐 의석이 되는지 알아봅니다.",
+      "앞 글에서는 의석 분포가 정당의 협상력과 정부 구성에 어떤 영향을 주는지 살펴봤다. 이제 유권자의 표가 어떤 규칙을 거쳐 의석이 되는지 알아본다.",
     coreIdea:
-      "선거 규칙은 표를 의석으로 그대로 옮기지 않습니다. 한 선거구에서 몇 명을 뽑고 의석을 어떻게 나누느냐에 따라 같은 표도 다른 의석 분포를 만듭니다. 1등에게 의석을 주는 방식과 득표율에 맞춰 나누는 방식의 차이는 불비례 지수로 비교할 수 있습니다.",
+      "선거 규칙은 표를 의석으로 그대로 옮기지 않는다. 한 선거구에서 몇 명을 뽑고 의석을 어떻게 나누느냐에 따라 같은 표도 다른 의석 분포를 만든다. 1등에게 의석을 주는 방식과 득표율에 맞춰 나누는 방식의 차이는 불비례 지수로 비교할 수 있다.",
     assumedKnowledge: [
       {
         id: "voting-power-index",
-        role: "의석이 협상력을 정한다는 것을 앞 글에서 보았기에 의석의 출처를 따질 이유가 생깁니다.",
+        role: "의석이 협상력을 정한다는 것을 앞 글에서 보았기에 의석의 출처를 따질 이유가 생긴다.",
       },
       {
         id: "coalition-government",
-        role: "단독 과반 여부가 정부 구성 협상과 거부권자 수를 어떻게 바꾸는지 연결합니다.",
+        role: "단독 과반 여부가 정부 구성 협상과 거부권자 수를 어떻게 바꾸는지 연결한다.",
       },
       {
         id: "constitutional-entrenchment",
-        role: "선거 규칙을 헌법과 법률 중 어디에서 정하는지가 개정 절차에 어떤 차이를 만드는지 연결합니다.",
+        role: "선거 규칙을 헌법과 법률 중 어디에서 정하는지가 개정 절차에 어떤 차이를 만드는지 연결한다.",
       },
     ],
     introducedHere: [
       {
         id: "district-magnitude",
-        role: "한 선거구에서 뽑는 사람의 수가 의석을 나눌 수 있는 범위를 어떻게 바꾸는지 설명합니다.",
+        role: "한 선거구에서 뽑는 사람의 수가 의석을 나눌 수 있는 범위를 어떻게 바꾸는지 설명한다.",
       },
       {
         id: "electoral-threshold",
-        role: "어떤 정당이 의석 배분에 참여할 수 있는지 가르는 문턱과 그 영향을 설명합니다.",
+        role: "어떤 정당이 의석 배분에 참여할 수 있는지 가르는 문턱과 그 영향을 설명한다.",
       },
       {
         id: "wasted-votes-and-duverger",
-        role: "1등이 아닌 표가 의석으로 이어지지 않는 효과와 유권자가 표를 옮기는 효과를 구분합니다.",
+        role: "1등이 아닌 표가 의석으로 이어지지 않는 효과와 유권자가 표를 옮기는 효과를 구분한다.",
       },
       {
         id: "electoral-districting",
-        role: "전국 득표가 같아도 선거구 경계에 따라 의석이 달라지는 이유를 설명합니다.",
+        role: "전국 득표가 같아도 선거구 경계에 따라 의석이 달라지는 이유를 설명한다.",
       },
       {
         id: "highest-average-allocation",
-        role: "소수점으로 남는 의석을 큰 몫부터 하나씩 배분하는 절차를 설명합니다.",
+        role: "소수점으로 남는 의석을 큰 몫부터 하나씩 배분하는 절차를 설명한다.",
       },
       {
         id: "disproportionality-index",
-        role: "득표율과 의석률의 어긋남을 하나의 수로 비교하는 방법을 설명합니다.",
+        role: "득표율과 의석률의 어긋남을 하나의 수로 비교하는 방법을 설명한다.",
       },
       {
         id: "mixed-electoral-system",
-        role: "지역구와 비례대표를 함께 쓸 때 결과를 계산하는 두 방식을 구분합니다.",
+        role: "지역구와 비례대표를 함께 쓸 때 결과를 계산하는 두 방식을 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -207047,102 +207047,102 @@ export const ARTICLE_LEARNING: Readonly<
         id: "district-magnitude",
         sectionId: "district-magnitude",
         intuition:
-          "한 명만 뽑으면 한 자리를 여러 정당에 나눌 수 없습니다. 여러 명을 뽑아야 득표율이 낮은 정당에도 의석이 돌아갈 여지가 생깁니다.",
+          "한 명만 뽑으면 한 자리를 여러 정당에 나눌 수 없다. 여러 명을 뽑아야 득표율이 낮은 정당에도 의석이 돌아갈 여지가 생긴다.",
         workedExample:
-          "한 명만 뽑으면 1등 아닌 표가 전부 버려지고, 열 명을 뽑으면 10퍼센트 남짓으로도 한 자리를 얻습니다.",
+          "한 명만 뽑으면 1등 아닌 표가 전부 버려지고, 열 명을 뽑으면 10퍼센트 남짓으로도 한 자리를 얻는다.",
         boundary:
-          "비례 배분에서는 선거구가 클수록 대체로 비례성이 높아지지만, 여러 자리를 1등 정당이 모두 가져가는 블록 투표에서는 그렇지 않습니다.",
+          "비례 배분에서는 선거구가 클수록 대체로 비례성이 높아지지만, 여러 자리를 1등 정당이 모두 가져가는 블록 투표에서는 그렇지 않다.",
       },
       {
         id: "electoral-threshold",
         sectionId: "district-magnitude",
-        intuition: "너무 잘게 쪼개지는 것을 막으려고 배분 전에 한 번 거릅니다.",
+        intuition: "너무 잘게 쪼개지는 것을 막으려고 배분 전에 한 번 거른다.",
         workedExample:
-          "전국 득표 3퍼센트를 넘지 못한 정당을 배분에서 빼면 그 표가 다른 정당으로 직접 옮겨가지는 않습니다. 남은 정당끼리 의석을 나누므로 상대적인 몫이 커집니다.",
+          "전국 득표 3퍼센트를 넘지 못한 정당을 배분에서 빼도 그 표가 다른 정당으로 직접 옮겨가지는 않는다. 남은 정당끼리 의석을 나누므로 상대적인 몫이 커진다.",
         boundary:
-          "문턱 바로 아래의 표는 통째로 빠지므로, 정당 수를 줄이려던 장치가 불비례를 오히려 키울 수 있습니다.",
+          "문턱 바로 아래의 표는 통째로 빠지므로, 정당 수를 줄이려던 장치가 불비례를 오히려 키울 수 있다.",
       },
       {
         id: "wasted-votes-and-duverger",
         sectionId: "plurality",
         intuition:
-          "이길 수 없는 후보에게 던진 표가 아무 의석도 만들지 못한다는 것을 알면 표를 옮기게 됩니다.",
+          "이길 수 없는 후보에게 던진 표가 아무 의석도 만들지 못한다는 것을 알면 표를 옮기게 된다.",
         workedExample:
-          "계산 규칙이 표를 버리는 것이 첫째 효과이고, 그 사실을 안 유권자가 당선 가능한 쪽으로 옮기는 것이 둘째 효과입니다.",
+          "계산 규칙이 표를 버리는 것이 첫째 효과이고, 그 사실을 안 유권자가 당선 가능한 쪽으로 옮기는 것이 둘째 효과다.",
         boundary:
-          "경향이지 법칙이 아닙니다. 지지가 한 지역에 몰린 정당은 전국 득표가 작아도 그 지역에서 계속 1등을 하므로 사라지지 않습니다.",
+          "경향이지 법칙이 아니다. 지지가 한 지역에 몰린 정당은 전국 득표가 작아도 그 지역에서 계속 1등을 하므로 사라지지 않는다.",
       },
       {
         id: "electoral-districting",
         sectionId: "districting",
         intuition:
-          "이기는 데 필요한 것은 1등이지 큰 표차가 아니므로, 크게 이기면 남는 표가 버려집니다.",
+          "이기는 데 필요한 것은 1등이지 큰 표차가 아니므로, 크게 이기면 남는 표가 버려진다.",
         workedExample:
-          "같은 전국 득표 44·41·15퍼센트를 두고 경계만 바꾸면 아홉 석을 전부 가져가던 정당이 세 석만 가져갑니다.",
+          "같은 전국 득표 44·41·15퍼센트를 두고 경계만 바꾸면 아홉 석을 전부 가져가던 정당이 세 석만 가져간다.",
         boundary:
-          "경계를 그리는 일 자체가 조작인 것은 아닙니다. 인구 변화에 따라 다시 그어야 하므로, 문제는 경계의 존재가 아니라 누가 어떤 기준으로 긋는가입니다.",
+          "경계를 그리는 일 자체가 조작인 것은 아니다. 인구 변화에 따라 다시 그어야 하므로, 문제는 경계의 존재가 아니라 누가 어떤 기준으로 긋는가다.",
       },
       {
         id: "highest-average-allocation",
         sectionId: "proportional",
         intuition:
-          "의석을 받을 때마다 다음 몫이 작아지게 만들어 순서대로 하나씩 나눕니다.",
+          "의석을 받을 때마다 다음 몫이 작아지게 만들어 순서대로 하나씩 나눈다.",
         workedExample:
-          "득표 396·369·135를 1·2·3…으로 나눈 몫을 큰 순서로 세우면 396, 369, 198, 184.5, 135, 132, 123, 99, 92.25가 됩니다. 앞의 아홉 몫을 고르면 의석은 4·4·1로 나뉩니다.",
+          "득표 396·369·135를 1·2·3…으로 나눈 몫을 큰 순서로 세우면 396, 369, 198, 184.5, 135, 132, 123, 99, 92.25가 된다. 앞의 아홉 몫을 고르면 의석은 4·4·1로 나뉜다.",
         boundary:
-          "나누는 수를 1·3·5…로 바꾸면 작은 정당이 더 일찍 들어옵니다. 어느 쪽이 옳은 것이 아니라 비례를 무엇으로 볼지에 대한 답이 다른 것입니다.",
+          "나누는 수를 1·3·5…로 바꾸면 작은 정당이 더 일찍 들어온다. 어느 쪽이 옳은 것이 아니라 비례를 무엇으로 볼지에 대한 답이 다른 것이다.",
       },
       {
         id: "disproportionality-index",
         sectionId: "disproportionality",
         intuition:
-          "득표율과 의석률의 차이를 제곱해 더하면 남는 쪽과 모자라는 쪽이 상쇄되지 않습니다.",
+          "득표율과 의석률의 차이를 제곱해 더하면 남는 쪽과 모자라는 쪽이 상쇄되지 않는다.",
         workedExample:
-          "득표율 44·41·15에 의석률 100·0·0이면 제곱합이 5042이고 반으로 나눈 2521의 제곱근인 약 50.2가 됩니다. 같은 표가 4·4·1이 되면 약 3.7로 떨어집니다.",
+          "득표율 44·41·15에 의석률 100·0·0이면 제곱합이 5042이고 반으로 나눈 2521의 제곱근인 약 50.2가 된다. 같은 표가 4·4·1이 되면 약 3.7로 떨어진다.",
         proofIdea:
-          "합을 반으로 나누는 이유는 한 정당이 실제보다 많이 받으면 다른 정당들이 정확히 그만큼 적게 받기 때문입니다. 득표율의 합과 의석률의 합이 모두 100이므로 차이의 합은 언제나 0이고, 같은 왜곡이 더 받은 쪽과 덜 받은 쪽에서 한 번씩 제곱합에 들어갑니다. 이 인자가 없으면 값이 √2배 커질 뿐 제도 사이의 순서는 바뀌지 않습니다.",
+          "합을 반으로 나누는 이유는 한 정당이 실제보다 많이 받으면 다른 정당들이 정확히 그만큼 적게 받기 때문이다. 득표율의 합과 의석률의 합이 모두 100이므로 차이의 합은 언제나 0이고, 같은 왜곡이 더 받은 쪽과 덜 받은 쪽에서 한 번씩 제곱합에 들어간다. 이 인자가 없으면 값이 √2배 커질 뿐 제도 사이의 순서는 바뀌지 않는다.",
         counterexample:
-          "값이 작다고 더 나은 제도인 것은 아닙니다. 여러 정당이 의회에 들어오면 정부 구성 협상이 늘어날 수 있고, 불비례가 큰 다수제는 그 대신 단독 과반이 생길 가능성을 높입니다.",
+          "값이 작다고 더 나은 제도인 것은 아니다. 여러 정당이 의회에 들어오면 정부 구성 협상이 늘어날 수 있고, 불비례가 큰 다수제는 그 대신 단독 과반이 생길 가능성을 높인다.",
         boundary:
-          "정당을 분석의 단위로 두므로 무소속이 많으면 값이 흔들리고, 지역구와 비례를 따로 뽑는 제도에서는 어느 표를 기준으로 삼을지부터 정해야 합니다.",
+          "정당을 분석의 단위로 두므로 무소속이 많으면 값이 흔들리고, 지역구와 비례를 따로 뽑는 제도에서는 어느 표를 기준으로 삼을지부터 정해야 한다.",
       },
       {
         id: "mixed-electoral-system",
         sectionId: "mixed",
         intuition:
-          "지역과의 연결과 비례성을 둘 다 갖고 싶으면 의석을 갈라 각각 다른 규칙을 씁니다.",
+          "지역과의 연결과 비례성을 둘 다 갖고 싶으면 의석을 갈라 각각 다른 규칙을 쓴다.",
         workedExample:
-          "두 부분을 따로 계산해 더하면 지역구의 불비례가 그대로 남고, 정당 득표율로 전체를 먼저 정한 뒤 지역구에서 얻은 만큼을 빼면 전체가 비례에 가까워집니다.",
+          "두 부분을 따로 계산해 더하면 지역구의 불비례가 그대로 남고, 정당 득표율로 전체를 먼저 정한 뒤 지역구에서 얻은 만큼을 빼면 전체가 비례에 가까워진다.",
         boundary:
-          "한국 헌법은 선거구와 비례대표에 관한 사항을 법률에 맡깁니다. 따라서 일반 법률 절차로 규칙을 바꿀 수 있으며, 그 법률을 고치는 국회의원도 현재 규칙으로 당선된 사람들입니다.",
+          "한국 헌법은 선거구와 비례대표에 관한 사항을 법률에 맡긴다. 따라서 일반 법률 절차로 규칙을 바꿀 수 있으며, 그 법률을 고치는 국회의원도 현재 규칙으로 당선된 사람들이다.",
       },
     ],
     conceptStages: [
       {
         label: "00 하나의 숫자",
-        relation: "제도의 성격을 거의 다 정하는 선택지를 먼저 고릅니다.",
+        relation: "제도의 성격을 거의 다 정하는 선택지를 먼저 고른다.",
         concepts: ["district-magnitude", "electoral-threshold"],
       },
       {
         label: "01 1등에게 주는 방식",
         relation:
-          "1등이 아닌 표가 의석으로 이어지지 않을 때 생기는 효과를 살펴봅니다.",
+          "1등이 아닌 표가 의석으로 이어지지 않을 때 생기는 효과를 살펴본다.",
         concepts: ["wasted-votes-and-duverger", "electoral-districting"],
       },
       {
         label: "02 득표율대로 나누는 방식",
-        relation: "소수점으로 남는 의석을 큰 몫부터 하나씩 배분합니다.",
+        relation: "소수점으로 남는 의석을 큰 몫부터 하나씩 배분한다.",
         concepts: ["highest-average-allocation"],
       },
       {
         label: "03 차이 재기",
-        relation: "득표율과 의석률의 어긋남을 하나의 수로 비교합니다.",
+        relation: "득표율과 의석률의 어긋남을 하나의 수로 비교한다.",
         concepts: ["disproportionality-index"],
       },
       {
         label: "04 두 방식 섞기",
         relation:
-          "지역구와 비례대표를 함께 쓸 때 결과가 어떻게 달라지는지 비교합니다.",
+          "지역구와 비례대표를 함께 쓸 때 결과가 어떻게 달라지는지 비교한다.",
         concepts: ["mixed-electoral-system"],
       },
     ],
@@ -207150,7 +207150,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "선거구 크기가 왜 제도의 성격을 거의 다 정한다고 하는지 설명하세요.",
+          "선거구 크기가 왜 제도의 성격을 거의 다 정한다고 할까?",
         answerChecklist: [
           "의석을 나눌 수 있는 최소 단위를 정함",
           "한 명이면 1등 아닌 표가 전부 버려짐",
@@ -207162,7 +207162,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "다수제가 정당 수를 줄이는 두 경로를 구분해 쓰세요.",
+        question: "다수제가 정당 수를 줄이는 두 경로는 어떻게 구분될까?",
         answerChecklist: [
           "계산 규칙이 1등 아닌 표를 버림",
           "유권자가 그 사실을 알고 표를 옮김",
@@ -207175,7 +207175,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "같은 전국 득표에서 선거구 경계만 바꿔도 의석이 달라지는 이유를 쓰세요.",
+          "같은 전국 득표에서 선거구 경계만 바꿔도 의석이 달라지는 이유는 무엇일까?",
         answerChecklist: [
           "필요한 것은 1등이지 큰 표차가 아님",
           "크게 이기면 남는 표가 버려짐",
@@ -207188,7 +207188,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "득표가 396·369·135일 때 9석을 최고평균 방식으로 나누면 어떻게 되는지 절차와 함께 쓰세요.",
+          "득표가 396·369·135일 때 9석을 최고평균 방식으로 나누면 어떻게 될까? 절차도 함께 적어 보자.",
         answerChecklist: [
           "각 정당의 표를 1·2·3…으로 나눔",
           "몫을 전부 섞어 큰 순서로 한 줄",
@@ -207201,7 +207201,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "불비례 지수에서 차이를 그냥 더하지 않고 제곱해서 더하는 이유를 쓰세요.",
+          "불비례 지수에서 차이를 그냥 더하지 않고 제곱해서 더하는 이유는 무엇일까?",
         answerChecklist: [
           "남는 쪽과 모자라는 쪽이 상쇄됨",
           "그냥 더하면 언제나 0",
@@ -207213,7 +207213,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "혼합형 선거제의 두 방식이 어떻게 다른지 쓰세요.",
+        question: "혼합형 선거제의 두 방식은 어떻게 다를까?",
         answerChecklist: [
           "따로 계산해 더하는 방식",
           "정당 득표율로 전체를 먼저 정하는 방식",
@@ -207226,7 +207226,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "불비례 지수에서 제곱합을 반으로 나누는 이유를 득표율과 의석률의 합이라는 성질로 설명하세요.",
+          "불비례 지수에서 제곱합을 반으로 나누는 이유를 득표율과 의석률의 합이라는 성질로 설명해 보자.",
         answerChecklist: [
           "두 합이 모두 100",
           "차이의 합은 언제나 0",
@@ -207239,7 +207239,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "봉쇄조항이 불비례를 줄이려다 오히려 키울 수 있는 경로를 쓰세요.",
+          "봉쇄조항이 불비례를 줄이려다 오히려 키울 수 있는 경로는 무엇일까?",
         answerChecklist: [
           "문턱 아래 정당을 배분에서 제외",
           "그 표가 통째로 의석이 되지 못함",
@@ -207252,7 +207252,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "불비례 지수가 낮은 제도를 곧바로 더 나은 제도라고 말할 수 없는 이유를 앞 글의 정부 구성 문제와 함께 쓰세요.",
+          "불비례 지수가 낮은 제도를 곧바로 더 나은 제도라고 말할 수 없는 이유는 무엇일까? 앞 글의 정부 구성 문제와 함께 적어 보자.",
         answerChecklist: [
           "지수는 비례에서 벗어난 정도만 잼",
           "벗어남의 대가로 얻은 단독 과반을 세지 않음",
@@ -207265,7 +207265,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "선거 제도가 헌정 질서 가운데 특이한 위치에 있다는 말의 뜻을 개정 문턱과 개정 주체로 설명하세요.",
+          "선거 제도가 헌정 질서 가운데 특이한 위치에 있다는 말은 무슨 뜻일까? 개정 문턱과 개정 주체로 설명해 보자.",
         answerChecklist: [
           "헌법이 법률에 위임",
           "헌법 개정과 달리 과반으로 개정 가능",
@@ -207285,66 +207285,66 @@ export const ARTICLE_LEARNING: Readonly<
           "Michael Gallagher · Proportionality, disproportionality and electoral systems (1991)",
         href: "https://doi.org/10.1016/0261-3794(91)90004-C",
         problem:
-          "선거 제도를 비례적이라거나 덜 비례적이라고 말할 때 무엇을 기준으로 재는지가 정해져 있지 않아, 제도 사이의 비교가 인상에 머물렀습니다.",
+          "선거 제도를 비례적이라거나 덜 비례적이라고 말할 때 무엇을 기준으로 재는지가 정해져 있지 않아, 제도 사이의 비교가 인상에 머물렀다.",
         contribution:
-          "득표율과 의석률의 차이를 제곱해 더한 뒤 반으로 나누고 제곱근을 취하는 최소제곱지수를 제시해, 서로 다른 선거의 불비례를 하나의 척도 위에 놓을 수 있게 했습니다.",
+          "득표율과 의석률의 차이를 제곱해 더한 뒤 반으로 나누고 제곱근을 취하는 최소제곱지수를 제시해, 서로 다른 선거의 불비례를 하나의 척도 위에 놓을 수 있게 했다.",
         assumptions:
-          "정당을 분석의 단위로 두고, 비례에서 벗어난 정도만을 재며 그 벗어남이 정당한지는 판단하지 않습니다.",
+          "정당을 분석의 단위로 두고, 비례에서 벗어난 정도만을 재며 그 벗어남이 정당한지는 판단하지 않는다.",
         evidenceScope:
-          "Electoral Studies 10권 1호 33~51쪽에 실린 논문이며, 저자 본인이 정리한 'Election indices' 문서(공개 사본으로 전문 확인)가 이 지수의 출처를 이 논문으로 밝히고 있습니다. 출판사 쪽이 자동 조회를 막아 원 논문 자체는 열지 못했고 서지 사항과 지수의 귀속만 확인했습니다.",
+          "Electoral Studies 10권 1호 33~51쪽에 실린 논문이며, 저자 본인이 정리한 'Election indices' 문서(공개 사본으로 전문 확인)가 이 지수의 출처를 이 논문으로 밝히고 있다. 출판사 쪽이 자동 조회를 막아 원 논문 자체는 열지 못했고 서지 사항과 지수의 귀속만 확인했다.",
         notClaim:
-          "값이 낮은 제도가 더 나은 제도라는 주장이 아닙니다. 이 지수는 비례에서 벗어난 정도만 재고, 그 대가로 얻는 단독 과반이나 대표와 지역의 연결은 세지 않으므로 제도 선택의 기준으로 단독으로 쓸 수 없습니다.",
+          "값이 낮은 제도가 더 나은 제도라는 주장이 아니다. 이 지수는 비례에서 벗어난 정도만 재고, 그 대가로 얻는 단독 과반이나 대표와 지역의 연결은 세지 않으므로 제도 선택의 기준으로 단독으로 쓸 수 없다.",
         sectionId: "disproportionality",
       },
     ],
   },
   "elections/voting-paradoxes": {
     entryNote:
-      "1번 가>나>다, 2번 나>다>가, 3번 다>가>나라는 같은 세 표를 끝까지 추적합니다. 세 번 모두 2대 1인데 마지막 답이 사라지는 이유부터, 3번의 한 줄을 고쳐 가운데 안이 이기는 조건까지 이어 봅니다.",
+      "1번 가>나>다, 2번 나>다>가, 3번 다>가>나라는 같은 세 표를 끝까지 추적한다. 세 번 모두 2대 1인데 마지막 답이 사라지는 이유에서 출발해, 3번의 한 줄을 고쳐 가운데 안이 이기는 조건까지 이어 본다.",
     coreIdea:
-      "개인의 순서가 모두 일관돼도 쌍별 다수결은 가>나>다>가의 고리를 만들 수 있습니다. 그러면 표결 순서가 승자를 고르고, 규칙을 바꾸면 결함은 사라지지 않고 다른 조건으로 옮겨 갑니다. 다만 선호가 한 축에서 봉우리 하나를 이루도록 제한하면 가운데 안이 모든 상대를 이겨 안정성이 돌아옵니다.",
+      "개인의 순서가 모두 일관돼도 쌍별 다수결은 가>나>다>가의 고리를 만들 수 있다. 그러면 표결 순서가 승자를 고르고, 규칙을 바꾸면 결함은 사라지지 않고 다른 조건으로 옮겨 간다. 다만 선호가 한 축에서 봉우리 하나를 이루도록 제한하면 가운데 안이 모든 상대를 이겨 안정성이 돌아온다.",
     assumedKnowledge: [
       {
         id: "disproportionality-index",
-        role: "규칙마다 버리는 것이 다르다는 앞 글의 결론이 이 글의 출발점입니다.",
+        role: "규칙마다 버리는 것이 다르다는 앞 글의 결론이 이 글의 출발점이다.",
       },
       {
         id: "veto-player-winset",
-        role: "정책을 하나의 축에 놓고 이상점과 거리로 선호를 다루는 방식을 그대로 씁니다.",
+        role: "정책을 하나의 축에 놓고 이상점과 거리로 선호를 다루는 방식을 그대로 쓴다.",
       },
       {
         id: "district-magnitude",
-        role: "집계 규칙을 고르는 문제와 집계 자체의 한계를 구분하는 데 씁니다.",
+        role: "집계 규칙을 고르는 문제와 집계 자체의 한계를 구분하는 데 쓴다.",
       },
     ],
     introducedHere: [
       {
         id: "condorcet-cycle",
-        role: "세 사람과 세 선택지만으로도 집단의 선호가 고리를 만들 수 있음을 보여 줍니다.",
+        role: "세 사람과 세 선택지만으로도 집단의 선호가 고리를 만들 수 있음을 보여 준다.",
       },
       {
         id: "agenda-control",
-        role: "순환이 있을 때 표결 순서를 정하는 권한이 결과에 미치는 영향을 설명합니다.",
+        role: "순환이 있을 때 표결 순서를 정하는 권한이 결과에 미치는 영향을 설명한다.",
       },
       {
         id: "independence-of-irrelevant-alternatives",
-        role: "점수제로 규칙을 바꿀 때 지키지 못할 수 있는 조건을 설명합니다.",
+        role: "점수제로 규칙을 바꿀 때 지키지 못할 수 있는 조건을 설명한다.",
       },
       {
         id: "monotonicity-failure",
-        role: "후보의 지지가 늘었는데도 결선 결과가 불리해질 수 있는 이유를 설명합니다.",
+        role: "후보의 지지가 늘었는데도 결선 결과가 불리해질 수 있는 이유를 설명한다.",
       },
       {
         id: "arrow-impossibility",
-        role: "바람직한 조건을 모두 만족하는 집계 규칙이 없는 이유를 설명합니다.",
+        role: "바람직한 조건을 모두 만족하는 집계 규칙이 없는 이유를 설명한다.",
       },
       {
         id: "single-peaked-preferences",
-        role: "불가능성을 피해 가는 조건을 선호의 모양에서 찾습니다.",
+        role: "불가능성을 피해 가는 조건을 선호의 모양에서 찾는다.",
       },
       {
         id: "median-voter-theorem",
-        role: "그 조건 아래 다수결이 하나의 답을 낸다는 것을 계산으로 보입니다.",
+        role: "그 조건 아래 다수결이 하나의 답을 낸다는 것을 계산으로 보인다.",
       },
     ],
     conceptExplanations: [
@@ -207352,101 +207352,101 @@ export const ARTICLE_LEARNING: Readonly<
         id: "condorcet-cycle",
         sectionId: "cycle",
         intuition:
-          "각자의 순서는 앞뒤가 이어지는데 집단의 순서만 원을 그립니다.",
+          "각자의 순서는 앞뒤가 이어지는데 집단의 순서만 원을 그린다.",
         workedExample:
-          "세 사람이 가나다·나다가·다가나 순서를 가지면 가가 나를 2대 1로, 나가 다를 2대 1로, 다가 가를 2대 1로 이깁니다.",
+          "세 사람이 가나다·나다가·다가나 순서를 가지면 가가 나를 2대 1로, 나가 다를 2대 1로, 다가 가를 2대 1로 이긴다.",
         proofIdea:
-          "각 쌍의 비교는 서로 다른 두 사람의 다수로 결정되므로, 세 비교에서 이기는 쪽을 정하는 다수의 구성원이 매번 달라집니다. 개인의 이행성은 한 사람 안에서만 보장되고, 쌍마다 다른 사람들이 결정하면 그 보장이 집단으로 넘어가지 않습니다.",
+          "각 쌍의 비교는 서로 다른 두 사람의 다수로 결정되므로, 세 비교에서 이기는 쪽을 정하는 다수의 구성원이 매번 달라진다. 개인의 이행성은 한 사람 안에서만 보장되고, 쌍마다 다른 사람들이 결정하면 그 보장이 집단으로 넘어가지 않는다.",
         counterexample:
-          "세 사람의 선호를 하나의 축 위에 놓아 전부 봉우리가 하나가 되게 만들면 고리가 사라지고 한가운데 안이 모든 상대를 이깁니다.",
+          "세 사람의 선호를 하나의 축 위에 놓아 전부 봉우리가 하나가 되게 만들면 고리가 사라지고 한가운데 안이 모든 상대를 이긴다.",
         boundary:
-          "순환이 언제나 생긴다는 뜻이 아닙니다. 콩도르세 승자가 없으면 고리가 있다는 결론도 모든 쌍의 승패가 무승부 없이 정해지는 완전한 승패표에서만 성립합니다.",
+          "순환이 언제나 생긴다는 뜻이 아니다. 콩도르세 승자가 없으면 고리가 있다는 결론도 모든 쌍의 승패가 무승부 없이 정해지는 완전한 승패표에서만 성립한다.",
       },
       {
         id: "agenda-control",
         sectionId: "agenda",
         intuition:
-          "순환이 있으면 먼저 붙일 둘을 고르는 것이 곧 우승자를 고르는 것입니다.",
+          "순환이 있으면 먼저 붙일 둘을 고르는 것이 곧 우승자를 고르는 일이다.",
         workedExample:
-          "같은 세 사람의 선호에서 어느 둘을 먼저 붙이느냐에 따라 세 안 모두가 우승자가 될 수 있고, 표는 한 장도 바뀌지 않습니다.",
+          "같은 세 사람의 선호에서 어느 둘을 먼저 붙이느냐에 따라 세 안 모두가 우승자가 될 수 있고, 표는 한 장도 바뀌지 않는다.",
         boundary:
-          "콩도르세 승자가 있으면 이 힘은 사라집니다. 어떤 순서로 붙여도 같은 안이 이기기 때문입니다.",
+          "콩도르세 승자가 있으면 이 힘은 사라진다. 어떤 순서로 붙여도 같은 안이 이기기 때문이다.",
       },
       {
         id: "independence-of-irrelevant-alternatives",
         sectionId: "other-rules",
         intuition:
-          "가안과 나안 중 무엇이 나은지는 다안이 어디 있든 상관없어야 합니다.",
+          "가안과 나안 중 무엇이 나은지는 다안이 어디 있든 상관없어야 한다.",
         workedExample:
-          "세 명이 가·나·다, 두 명이 나·다·가 순서면 점수가 6대 7로 나안이 이깁니다. 뒤의 두 명이 다안만 맨 아래로 내리면 8대 7이 되어 가안이 이기는데, 아무도 가안과 나안의 우열을 바꾸지 않았습니다.",
+          "세 명이 가·나·다, 두 명이 나·다·가 순서면 점수가 6대 7로 나안이 이긴다. 뒤의 두 명이 다안만 맨 아래로 내리면 8대 7이 되어 가안이 이기는데, 아무도 가안과 나안의 우열을 바꾸지 않았다.",
         boundary:
-          "이 조건을 지키면 대신 개인들이 얼마나 강하게 선호하는지를 전혀 반영할 수 없게 됩니다. 조건을 버리는 규칙에도 이유가 있습니다.",
+          "이 조건을 지키면 대신 개인들이 얼마나 강하게 선호하는지를 전혀 반영할 수 없게 된다. 조건을 버리는 규칙에도 이유가 있다.",
       },
       {
         id: "monotonicity-failure",
         sectionId: "other-rules",
         intuition:
-          "1위 표가 늘어 탈락자가 바뀌면 결승에서 만나는 상대가 바뀝니다.",
+          "1위 표가 늘어 탈락자가 바뀌면 결승에서 만나는 상대가 바뀐다.",
         workedExample:
-          "100명이 40·31·29로 갈린 결선투표에서 가가 69대 31로 이기지만, 나를 1위로 두었던 네 명이 가로 옮기면 나 대신 다가 결승에 올라 가가 44대 56으로 집니다.",
+          "100명이 40·31·29로 갈린 결선투표에서 가가 69대 31로 이기지만, 나를 1위로 두었던 네 명이 가로 옮기면 나 대신 다가 결승에 올라 가가 44대 56으로 진다.",
         boundary:
-          "중간 탈락이 있는 규칙의 성질이며, 한 번에 순위를 합산하는 규칙에서는 이 형태로 나타나지 않습니다.",
+          "중간 탈락이 있는 규칙의 성질이며, 한 번에 순위를 합산하는 규칙에서는 이 형태로 나타나지 않는다.",
       },
       {
         id: "arrow-impossibility",
         sectionId: "arrow",
         intuition:
-          "하나하나는 지나치지 않아 보이는 요구 다섯 개를 동시에 지킬 수 없습니다.",
+          "하나하나는 지나치지 않아 보이는 요구 다섯 개를 동시에 지킬 수 없다.",
         workedExample:
-          "정의역의 무제한성, 결과가 다시 순서일 것, 전원일치 존중, 무관한 대안으로부터의 독립, 독재자 부재를 모두 만족하는 규칙은 선택지가 셋 이상일 때 존재하지 않습니다.",
+          "정의역의 무제한성, 결과가 다시 순서일 것, 전원일치 존중, 무관한 대안으로부터의 독립, 독재자 부재를 모두 만족하는 규칙은 투표자가 유한하고 선택지가 셋 이상일 때 존재하지 않는다.",
         proofIdea:
-          "어떤 두 안에 대해 나머지 전원이 반대해도 사회의 판단을 그대로 결정하는 사람들의 묶음을 결정적 집합이라고 부릅니다. 전원일치를 존중해야 하므로 유권자 전체는 결정적 집합입니다. 여기서 결정적 집합을 둘로 쪼개고 적당한 선호 조합을 넣어 보면, 두 조각 가운데 한쪽이 여전히 결정적임을 보일 수 있습니다. 이때 쓰이는 것이 무관한 대안으로부터의 독립과, 어떤 선호 조합이든 넣어 볼 수 있다는 정의역의 무제한성입니다. 쪼개기를 반복하면 결정적 집합의 크기가 계속 줄어 마지막에 한 명만 남고, 그 한 명의 결정력이 모든 안의 쌍으로 번집니다. 그 사람이 곧 독재자이므로 독재자 부재 조건과 충돌합니다.",
+          "어떤 두 안에 대해 나머지 전원이 반대해도 사회의 판단을 그대로 결정하는 사람들의 묶음을 결정적 집합이라고 부른다. 전원일치를 존중해야 하므로 유권자 전체는 결정적 집합이다. 여기서 결정적 집합을 둘로 쪼개고 적당한 선호 조합을 넣어 보면, 두 조각 가운데 한쪽이 여전히 결정적임을 보일 수 있다. 이때 쓰이는 것이 무관한 대안으로부터의 독립과, 어떤 선호 조합이든 넣어 볼 수 있다는 정의역의 무제한성이다. 쪼개기를 반복하면 결정적 집합의 크기가 계속 줄어 마지막에 한 명만 남고, 그 한 명의 결정력이 모든 안의 쌍으로 번진다. 그 사람이 곧 독재자이므로 독재자 부재 조건과 충돌한다.",
         counterexample:
-          "선택지가 둘뿐이면 다섯 조건을 전부 만족하는 규칙이 있습니다. 단순 다수결이 그렇습니다. 정리가 '셋 이상'을 요구하는 것이 이 때문입니다. 정의역을 단일정점 선호로 제한하는 경우도 마찬가지여서, 중위를 고르는 규칙이 나머지 조건을 모두 만족합니다.",
+          "선택지가 둘뿐이면 다섯 조건을 전부 만족하는 규칙이 있다. 단순 다수결이 그렇다. 정리가 '셋 이상'을 요구하는 것이 이 때문이다. 정의역을 단일정점 선호로 제한하고 투표자 수가 홀수일 때도 마찬가지여서, 중위를 고르는 규칙이 나머지 조건을 모두 만족한다.",
         boundary:
-          "민주적 결정이 무의미하다는 뜻이 아닙니다. 어떤 선호 조합이 들어와도 전부 지키라는 요구가 성립하지 않는다는 뜻이므로, 들어오는 조합이 제한되면 결론이 달라집니다.",
+          "민주적 결정이 무의미하다는 뜻이 아니다. 어떤 선호 조합이 들어와도 전부 지키라는 요구가 성립하지 않는다는 뜻이므로, 들어오는 조합이 제한되면 결론이 달라진다.",
       },
       {
         id: "single-peaked-preferences",
         sectionId: "median-voter",
         intuition:
-          "한 줄 위에서 자기 자리가 있고 멀어질수록 싫어지는 모양입니다.",
+          "한 줄 위에서 자기 자리가 있고 멀어질수록 싫어지는 모양이다.",
         workedExample:
-          "처음 사례에서 3번의 다>가>나를 다>나>가로 고치면, 가-나-다 축에서 세 사람 모두 단일정점이 됩니다. 나는 가와 다를 각각 2대 1로 이깁니다.",
+          "처음 사례에서 3번의 다>가>나를 다>나>가로 고치면, 가-나-다 축에서 세 사람 모두 단일정점이 된다. 나는 가와 다를 각각 2대 1로 이긴다.",
         boundary:
-          "한 사람만 축을 거슬러도 안정성의 보장은 사라지지만 반드시 순환한다는 뜻은 아닙니다. 실제 승패표를 다시 계산해야 하며, 처음의 정확한 세 표에서는 순환이 생깁니다.",
+          "한 사람만 축을 거슬러도 안정성의 보장은 사라지지만 반드시 순환한다는 뜻은 아니다. 실제 승패표를 다시 계산해야 하며, 처음의 정확한 세 표에서는 순환이 생긴다.",
       },
       {
         id: "median-voter-theorem",
         sectionId: "median-voter",
         intuition:
-          "한가운데는 어느 쪽에서 도전을 받아도 자기 편에 언제나 절반 넘는 사람을 갖습니다.",
+          "한가운데는 어느 쪽에서 도전을 받아도 자기 편에 언제나 절반 넘는 사람을 둔다.",
         workedExample:
-          "최고점이 가·나·다인 세 사람의 선호를 단일정점으로 고치면 가운데 최고점은 나입니다. 가가 도전하면 2번과 3번, 다가 도전하면 1번과 2번이 나를 골라 각각 2대 1입니다.",
+          "최고점이 가·나·다인 세 사람의 선호를 단일정점으로 고치면 가운데 최고점은 나다. 가가 도전하면 2번과 3번, 다가 도전하면 1번과 2번이 나를 골라 각각 2대 1이다.",
         proofIdea:
-          "도전안 y가 가운데 최고점 x_m보다 왼쪽이면, 최고점이 x_m 이상인 사람들은 단일정점성 때문에 모두 x_m을 y보다 선호합니다. 그런 사람은 가운데 사람을 포함해 (n+1)/2명 이상이므로 과반입니다. y가 오른쪽이면 최고점이 x_m 이하인 사람들에게 같은 논증이 성립합니다. 따라서 x_m은 어떤 y에도 지지 않고 콩도르세 승자가 됩니다.",
+          "도전안 y가 가운데 최고점 x_m보다 왼쪽이면, 최고점이 x_m 이상인 사람들은 단일정점성 때문에 모두 x_m을 y보다 선호한다. 그런 사람은 가운데 사람을 포함해 (n+1)/2명 이상이므로 과반이다. y가 오른쪽이면 최고점이 x_m 이하인 사람들에게 같은 논증이 성립한다. 따라서 x_m은 어떤 y에도 지지 않고 콩도르세 승자가 된다.",
         counterexample:
-          "정책 축이 둘 이상이면 각 축의 중위를 모은 점이 모든 도전을 이긴다는 보장이 사라지고 순환이 다시 나타납니다.",
+          "정책 축이 둘 이상이면 각 축의 중위를 모은 점이 모든 도전을 이긴다는 보장이 사라지고 순환이 다시 나타날 수 있다.",
         boundary:
-          "정치가 언제나 한가운데로 수렴한다는 뜻이 아닙니다. 축이 하나이고 봉우리가 하나이며 모두가 참여한다는 세 전제가 모두 필요합니다.",
+          "정치가 언제나 한가운데로 수렴한다는 뜻이 아니다. 축이 하나이고 봉우리가 하나이며 모두가 참여한다는 세 전제가 모두 필요하다.",
       },
     ],
     conceptStages: [
       {
         label: "00 승패 고리 찾기",
         relation:
-          "세 사람의 표에서 마지막 승자가 정해지지 않는 이유를 살펴봅니다.",
+          "세 사람의 표에서 마지막 승자가 정해지지 않는 이유를 살펴본다.",
         concepts: ["condorcet-cycle"],
       },
       {
         label: "01 표결 순서의 힘",
         relation:
-          "승자가 하나로 정해지지 않을 때 표결 순서가 결과를 어떻게 바꾸는지 봅니다.",
+          "승자가 하나로 정해지지 않을 때 표결 순서가 결과를 어떻게 바꾸는지 본다.",
         concepts: ["agenda-control"],
       },
       {
         label: "02 다른 규칙의 대가",
-        relation: "규칙을 바꿀 때 어떤 조건을 새로 포기하게 되는지 봅니다.",
+        relation: "규칙을 바꿀 때 어떤 조건을 새로 포기하게 되는지 본다.",
         concepts: [
           "independence-of-irrelevant-alternatives",
           "monotonicity-failure",
@@ -207454,13 +207454,13 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 불가능성 정리",
-        relation: "바람직한 조건을 모두 지키는 규칙이 없는 이유를 확인합니다.",
+        relation: "바람직한 조건을 모두 지키는 규칙이 없는 이유를 확인한다.",
         concepts: ["arrow-impossibility"],
       },
       {
         label: "04 안정성이 돌아오는 조건",
         relation:
-          "선호가 한 축에서 단일정점이면 가운데 안이 이기는 이유를 봅니다.",
+          "선호가 한 축에서 단일정점이면 가운데 안이 이기는 이유를 본다.",
         concepts: ["single-peaked-preferences", "median-voter-theorem"],
       },
     ],
@@ -207468,7 +207468,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "세 사람의 선호가 가나다·나다가·다가나일 때 세 번의 쌍별 다수결 결과를 구하고 무엇이 문제인지 쓰세요.",
+          "세 사람의 선호가 가나다·나다가·다가나일 때 세 번의 쌍별 다수결 결과는 어떻게 되며, 무엇이 문제일까?",
         answerChecklist: [
           "가가 나를 2대 1",
           "나가 다를 2대 1",
@@ -207481,7 +207481,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "순환이 있을 때 의사일정을 정하는 자리가 왜 힘을 갖는지 설명하세요.",
+          "순환이 있을 때 의사일정을 정하는 자리는 왜 힘을 가질까?",
         answerChecklist: [
           "둘씩 붙여 하나씩 떨어뜨림",
           "먼저 붙일 쌍에 따라 우승자가 달라짐",
@@ -207494,7 +207494,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "순위 점수제가 무관한 대안으로부터의 독립을 어긴다는 것을 예로 보이세요.",
+          "순위 점수제가 무관한 대안으로부터의 독립을 어긴다는 것은 어떤 예로 보일 수 있을까?",
         answerChecklist: [
           "세 명 가나다 · 두 명 나다가면 6대 7",
           "뒤 두 명이 다안만 맨 아래로",
@@ -207507,7 +207507,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "결선투표에서 지지가 늘었는데 지는 일이 생기는 구조적 이유를 쓰세요.",
+          "결선투표에서 지지가 늘었는데 지는 일이 생기는 구조적 이유는 무엇일까?",
         answerChecklist: [
           "중간 단계에서 후보를 떨어뜨림",
           "1위 표가 늘면 탈락자가 바뀜",
@@ -207519,7 +207519,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "애로우 정리가 요구하는 다섯 조건을 각각 한 줄로 쓰세요.",
+        question: "애로우 정리가 요구하는 다섯 조건은 각각 무엇인지 한 줄씩 말하면?",
         answerChecklist: [
           "어떤 선호 조합이 들어와도 답을 낼 것",
           "결과가 다시 하나의 순서일 것",
@@ -207533,7 +207533,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "처음 사례에서 3번의 순서를 다>나>가로 고친 뒤 나와 다가 붙으면 결과가 어떻게 되는지 계산하세요.",
+          "처음 사례에서 3번의 순서를 다>나>가로 고친 뒤 나와 다가 붙으면 결과는 어떻게 될까?",
         answerChecklist: [
           "가-나-다 축의 가운데 최고점은 나",
           "1번은 나를 다보다 선호",
@@ -207546,7 +207546,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "홀수 n명일 때 가운데 최고점이 어떤 도전안에도 지지 않는다는 것을 왼쪽과 오른쪽 두 경우로 나누어 증명하세요.",
+          "홀수 n명일 때 가운데 최고점이 어떤 도전안에도 지지 않는다는 것은 왼쪽과 오른쪽 두 경우로 나누어 어떻게 증명할까?",
         answerChecklist: [
           "y가 왼쪽이면 최고점이 가운데 이상인 사람은 전부 가운데 안을 선호",
           "그 집합에 가운데 사람 자신이 포함",
@@ -207559,7 +207559,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "단일정점 선호가 애로우 정리의 결론을 피해 가는 경로를 다섯 조건 가운데 어느 것과 관련지어 설명하세요.",
+          "단일정점 선호가 애로우 정리의 결론을 피해 가는 경로는 다섯 조건 가운데 어느 것과 관련될까?",
         answerChecklist: [
           "정의역의 무제한성을 포기하는 것",
           "들어올 수 있는 선호 조합을 제한",
@@ -207572,7 +207572,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "의사일정 통제와 거부권이 같은 점과 다른 점을 앞 글의 통과 가능 영역과 연결해 쓰세요.",
+          "의사일정 통제와 거부권이 같은 점과 다른 점은 앞 글의 통과 가능 영역과 어떻게 연결될까?",
         answerChecklist: [
           "둘 다 표를 더 갖지 않고 결과를 바꿈",
           "거부권은 통과를 막음",
@@ -207585,7 +207585,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "애로우 정리를 '민주적 결정은 무의미하다'로 읽으면 안 되는 이유를 정리의 조건 구조로 설명하세요.",
+          "애로우 정리를 '민주적 결정은 무의미하다'로 읽으면 안 되는 이유는 정리의 조건 구조에서 어떻게 드러날까?",
         answerChecklist: [
           "어떤 선호 조합이 들어와도라는 요구가 전제",
           "그 요구를 줄이면 성립하지 않음",
@@ -207602,15 +207602,15 @@ export const ARTICLE_LEARNING: Readonly<
           "Kenneth J. Arrow · A Difficulty in the Concept of Social Welfare (1950)",
         href: "https://doi.org/10.1086/256963",
         problem:
-          "개인의 선호에서 사회의 선호를 끌어내는 일이 가능한지가 분명하지 않았고, 서로 다른 집계 방식들이 왜 각각 다른 곳에서 이상해지는지도 정리되어 있지 않았습니다.",
+          "개인의 선호에서 사회의 선호를 끌어내는 일이 가능한지가 분명하지 않았고, 서로 다른 집계 방식들이 왜 각각 다른 곳에서 이상해지는지도 정리되어 있지 않았다.",
         contribution:
-          "집계 규칙이 만족해야 할 조건을 몇 개로 추려 적고, 선택지가 셋 이상이면 그 조건들을 동시에 만족하는 규칙이 존재하지 않음을 증명했습니다. 개별 규칙의 결함을 하나씩 고치는 탐색이 끝나지 않는 이유를 이 결과가 설명합니다.",
+          "집계 규칙이 만족해야 할 조건을 몇 개로 추려 적고, 투표자가 유한하고 선택지가 셋 이상이면 그 조건들을 동시에 만족하는 규칙이 존재하지 않음을 증명했다. 개별 규칙의 결함을 하나씩 고치는 탐색이 끝나지 않는 이유를 이 결과가 설명한다.",
         assumptions:
-          "개인의 선호를 순서로만 다루고 강도나 사람 사이의 비교를 쓰지 않으며, 규칙이 모든 선호 조합에 대해 정의되어야 한다고 둡니다.",
+          "개인의 선호를 순서로만 다루고 강도나 사람 사이의 비교를 쓰지 않으며, 규칙이 모든 선호 조합에 대해 정의되어야 한다고 둔다.",
         evidenceScope:
-          "Journal of Political Economy 58권 4호 328~346쪽에 실린 논문입니다. 출판사 서지와 University of Chicago 공개 스캔을 대조했고, 342쪽의 Possibility Theorem을 직접 확인했습니다. 현대의 표준 진술인 U·SO·WP·D·I 구분은 Stanford Encyclopedia of Philosophy의 'Arrow's Theorem' 항목(2025년 12월 7일 개정)과 대조했습니다.",
+          "Journal of Political Economy 58권 4호 328~346쪽에 실린 논문이다. 출판사 서지와 University of Chicago 공개 스캔을 대조했고, 342쪽의 Possibility Theorem을 직접 확인했다. 현대의 표준 진술인 U·SO·WP·D·I 구분은 Stanford Encyclopedia of Philosophy의 'Arrow's Theorem' 항목(2025년 12월 7일 개정)과 대조했다.",
         notClaim:
-          "민주적 결정이 무의미하다거나 어떤 제도가 다른 제도보다 낫다는 주장이 아닙니다. 정리는 정의역이 무제한이라는 요구까지 포함했을 때만 성립하므로, 들어오는 선호 조합이 제한되는 현실의 사안에는 그대로 적용되지 않습니다.",
+          "민주적 결정이 무의미하다거나 어떤 제도가 다른 제도보다 낫다는 주장이 아니다. 정리는 정의역이 무제한이라는 요구까지 포함했을 때만 성립하므로, 들어오는 선호 조합이 제한되는 현실의 사안에는 그대로 적용되지 않는다.",
         sectionId: "arrow",
       },
       {
@@ -207618,70 +207618,70 @@ export const ARTICLE_LEARNING: Readonly<
           "Duncan Black · On the Rationale of Group Decision-making (1948)",
         href: "https://doi.org/10.1086/256633",
         problem:
-          "쌍별 다수결이 고리를 만들 수 있다면 어떤 선호 구조에서 위원회의 결정이 다시 하나로 정해지는지 설명할 조건이 필요했습니다.",
+          "쌍별 다수결이 고리를 만들 수 있다면 어떤 선호 구조에서 위원회의 결정이 다시 하나로 정해지는지 설명할 조건이 필요했다.",
         contribution:
-          "선택지를 한 축에 놓고 모든 위원의 선호가 단일정점일 때, 홀수 n명의 가운데 최고점 O((n+1)/2)이 어떤 다른 안과 붙어도 적어도 (n+1)/2표를 얻는다는 논증을 제시했습니다.",
+          "선택지를 한 축에 놓고 모든 위원의 선호가 단일정점일 때, 홀수 n명의 가운데 최고점 O((n+1)/2)이 어떤 다른 안과 붙어도 적어도 (n+1)/2표를 얻는다는 논증을 제시했다.",
         assumptions:
-          "모든 안을 하나의 축에 놓을 수 있고, 각 위원의 선호가 그 축에서 단일정점이며, 위원들이 자기 선호대로 단순 다수결에 참여한다고 둡니다.",
+          "모든 안을 하나의 축에 놓을 수 있고, 각 위원의 선호가 그 축에서 단일정점이며, 위원들이 자기 선호대로 단순 다수결에 참여한다고 둔다.",
         evidenceScope:
-          "Journal of Political Economy 56권 1호 23~34쪽에 실린 논문입니다. 출판사 서지와 공개된 JSTOR 스캔을 대조했고, 27~28쪽의 홀수 n명 논증에 n=3을 넣어 본문의 2대 1 결과를 다시 계산했습니다.",
+          "Journal of Political Economy 56권 1호 23~34쪽에 실린 논문이다. 출판사 서지와 공개된 JSTOR 스캔을 대조했고, 27~28쪽의 홀수 n명 논증에 n=3을 넣어 본문의 2대 1 결과를 다시 계산했다.",
         notClaim:
-          "현실의 모든 쟁점이 한 축에 놓이거나 정치 경쟁이 언제나 가운데로 수렴한다는 주장이 아닙니다. 한 사람의 선호가 단일정점이 아니면 반드시 순환한다는 주장도 아닙니다.",
+          "현실의 모든 쟁점이 한 축에 놓이거나 정치 경쟁이 언제나 가운데로 수렴한다는 주장이 아니다. 한 사람의 선호가 단일정점이 아니면 반드시 순환한다는 주장도 아니다.",
         sectionId: "median-voter",
       },
     ],
   },
   "elections/parties-and-interest-groups": {
     entryNote:
-      "후보 12명과 쟁점 네 개의 48칸이 세 정당의 12칸으로 줄고, 묶음에서 빠진 운송 면허가 기업 10곳과 시민 5,000만 명의 조직 차이·면허 경쟁·규제기관의 정보 의존으로 이어지는 한 사례를 추적합니다.",
+      "후보 12명과 쟁점 네 개의 48칸이 세 정당의 12칸으로 줄고, 묶음에서 빠진 운송 면허가 기업 10곳과 시민 5,000만 명의 조직 차이·면허 경쟁·규제기관의 정보 의존으로 이어지는 한 사례를 추적한다.",
     coreIdea:
-      "정당과 이익집단은 의견을 그대로 전달하는 우편함이 아니라 선택지를 압축하는 장치입니다. 압축은 결정을 가능하게 하지만 빠진 요구를 만들고, 그 요구는 1인당 이해관계와 기존 조직의 차이에 따라 한쪽에서 먼저 돌아옵니다. 그 뒤의 경쟁 지출과 규제기관의 정보 의존은 면허 가치가 한 기업으로 옮겨가는 일과 별개의 비용·위험입니다.",
+      "정당과 이익집단은 의견을 그대로 전달하는 우편함이 아니라 선택지를 압축하는 장치다. 압축 덕분에 결정은 가능해지지만 빠진 요구가 생기고, 그 요구는 1인당 이해관계와 기존 조직의 차이에 따라 한쪽에서 먼저 돌아온다. 그 뒤의 경쟁 지출과 규제기관의 정보 의존은 면허 가치가 한 기업으로 옮겨 가는 일과는 별개의 비용·위험이다.",
     assumedKnowledge: [
       {
         id: "single-peaked-preferences",
-        role: "정당이 만들어 주는 것이 무엇인지 말하려면 이 조건이 먼저 있어야 합니다.",
+        role: "정당이 만들어 주는 것이 무엇인지 말하려면 이 조건부터 있어야 한다.",
       },
       {
         id: "median-voter-theorem",
-        role: "정당 위치가 가운데로 밀려가는 힘을 이 계산에서 그대로 가져옵니다.",
+        role: "정당 위치가 가운데로 밀려가는 힘은 이 계산에서 그대로 가져온다.",
       },
       {
         id: "collective-action-scale",
-        role: "같은 총액이 누구에게 흩어지느냐로 결과가 갈리는 이유를 여기서 가져옵니다.",
+        role: "같은 총액이 누구에게 흩어지느냐에 따라 결과가 갈리는 이유를 여기서 가져온다.",
       },
       {
         id: "free-rider-problem",
-        role: "조직이 서지 못하는 경우를 판정하는 데 씁니다.",
+        role: "조직이 서지 못하는 경우를 판정할 때 쓴다.",
       },
     ],
     introducedHere: [
       {
         id: "party-as-choice-reduction",
-        role: "정당을 대표 기구가 아니라 축소 장치로 세웁니다.",
+        role: "정당을 대표 기구가 아니라 축소 장치로 세운다.",
       },
       {
         id: "party-label-shortcut",
-        role: "그 축소가 유권자 쪽에서 어떤 형태로 나타나는지 정의합니다.",
+        role: "그 축소가 유권자 쪽에서 어떤 형태로 나타나는지 정의한다.",
       },
       {
         id: "candidate-convergence",
-        role: "축이 정리된 뒤의 경쟁이 어디로 가고 어디서 멈추는지 정의합니다.",
+        role: "축이 정리된 뒤의 경쟁이 어디로 가고 어디서 멈추는지 정의한다.",
       },
       {
         id: "concentrated-benefits-diffuse-costs",
-        role: "축 위에 무엇이 올라가는지를 정하는 비대칭을 정의합니다.",
+        role: "축 위에 무엇이 올라갈지를 정하는 비대칭을 정의한다.",
       },
       {
         id: "organizational-bias",
-        role: "그 비대칭이 굳어 요구의 종류 자체를 치우치게 하는 결과를 정의합니다.",
+        role: "그 비대칭이 굳어 요구의 종류 자체를 치우치게 하는 결과를 정의한다.",
       },
       {
         id: "rent-seeking-dissipation",
-        role: "다툼 자체가 만드는 손실을 계산으로 보입니다.",
+        role: "다툼 자체가 만드는 손실을 계산으로 보인다.",
       },
       {
         id: "regulatory-capture",
-        role: "비대칭이 오래 유지될 때 기관 쪽에서 생기는 상태를 정의합니다.",
+        role: "비대칭이 오래 유지될 때 기관 쪽에서 생기는 상태를 정의한다.",
       },
     ],
     conceptExplanations: [
@@ -207689,89 +207689,89 @@ export const ARTICLE_LEARNING: Readonly<
         id: "party-as-choice-reduction",
         sectionId: "why-parties",
         intuition:
-          "후보 하나하나를 조사하는 대신 몇 덩어리만 보면 되게 만듭니다.",
+          "후보를 하나하나 조사하는 대신 몇 덩어리만 보면 되게 만든다.",
         workedExample:
-          "후보 12명과 쟁점 네 개를 후보별로 보면 48칸이지만, 세 정당이 공약 묶음을 함께 쓰면 정당별로 확인할 칸은 12개가 됩니다.",
+          "후보 12명과 쟁점 네 개를 후보별로 보면 48칸이지만, 세 정당이 공약 묶음을 함께 쓰면 정당별로 확인할 칸은 12개가 된다.",
         boundary:
-          "쟁점을 몇 묶음으로 줄인다고 선호가 반드시 단일정점이 되거나 순환이 사라지는 것은 아닙니다. 묶음 밖 쟁점은 표준 선택지에 실리지 않는다는 대가도 있습니다.",
+          "쟁점을 몇 묶음으로 줄인다고 해서 선호가 반드시 단일정점이 되거나 순환이 사라지는 것은 아니다. 묶음 밖 쟁점은 표준 선택지에 실리지 않는다는 대가도 있다.",
       },
       {
         id: "party-label-shortcut",
         sectionId: "why-parties",
-        intuition: "이름 하나가 여러 쟁점의 입장을 한꺼번에 알려 줍니다.",
+        intuition: "이름 하나가 여러 쟁점의 입장을 한꺼번에 알려 준다.",
         workedExample:
-          "세 정당의 공약과 실제 행동이 잘 맞는다고 믿으면 12칸을 모두 다시 읽기 전에 가당·나당·다당이라는 세 이름으로 위치를 짐작할 수 있습니다.",
+          "세 정당의 공약과 실제 행동이 잘 맞는다고 믿으면, 12칸을 모두 다시 읽기 전에 가당·나당·다당이라는 세 이름만으로 위치를 짐작할 수 있다.",
         boundary:
-          "표지가 실제 내용과 어긋나도 유권자가 알아채기 어렵습니다. 탐색 비용을 줄여 주는 장치는 속이기도 쉬운 장치입니다.",
+          "표지가 실제 내용과 어긋나도 유권자가 알아채기 어렵다. 탐색 비용을 줄여 주는 장치는 속이기도 쉬운 장치다.",
       },
       {
         id: "candidate-convergence",
         sectionId: "competition",
         intuition:
-          "상대보다 가운데에 가까이 서면 이기므로 둘 다 가운데로 밀려갑니다.",
+          "상대보다 가운데에 가까이 서면 이기니 둘 다 가운데로 밀려간다.",
         workedExample:
-          "아홉 유권자 집단이 1~9 위치에 하나씩 있고 두 큰 정당이 4와 7에 있으면, 7의 정당은 6으로 옮길 때 가운데 5에 가까워져 표를 더 얻을 수 있습니다.",
+          "아홉 유권자 집단이 1~9 위치에 하나씩 있고 두 큰 정당이 4와 7에 있다면, 7의 정당은 6으로 옮겨 가운데 5에 다가가면서 표를 더 얻을 수 있다.",
         boundary:
-          "완전히 겹치지는 않습니다. 양극단의 기권, 본선 전에 후보를 고르는 단계, 축이 둘 이상인 사정이 각각 이 힘을 상쇄합니다.",
+          "완전히 겹치지는 않는다. 양극단의 기권, 본선 전에 후보를 고르는 단계, 축이 둘 이상인 사정이 각각 이 힘을 상쇄한다.",
       },
       {
         id: "concentrated-benefits-diffuse-costs",
         sectionId: "who-organizes",
         intuition:
-          "같은 총액이라도 몇 명이 나눠 갖느냐에 따라 한 명이 회수하는 몫이 완전히 달라집니다.",
+          "총액이 같아도 몇 명이 나눠 갖느냐에 따라 한 명이 회수하는 몫은 완전히 달라진다.",
         workedExample:
-          "가치 1,000억 원의 면허를 신청한 기업 10곳의 설명용 기대 몫은 한 곳당 100억 원이지만, 시민 5,000만 명이 같은 총액을 부담하면 한 사람당 2,000원입니다.",
+          "가치 1,000억 원의 면허를 신청한 기업 10곳의 설명용 기대 몫은 한 곳당 100억 원이지만, 시민 5,000만 명이 같은 총액을 부담하면 한 사람당 2,000원이다.",
         boundary:
-          "소수가 언제나 이긴다는 뜻이 아닙니다. 흩어진 쪽이 이미 다른 이유로 조직되어 있거나 사안이 크게 공론화되면 비대칭이 뒤집히기도 합니다.",
+          "소수가 언제나 이긴다는 뜻은 아니다. 흩어진 쪽이 이미 다른 이유로 조직되어 있거나 사안이 크게 공론화되면 비대칭이 뒤집히기도 한다.",
       },
       {
         id: "organizational-bias",
         sectionId: "who-organizes",
-        intuition: "이미 모여 있는 사람들은 새로 모을 비용을 치르지 않습니다.",
+        intuition: "이미 모여 있는 사람들은 새로 모을 비용을 치르지 않는다.",
         workedExample:
-          "면허 신청 기업에는 법인·협회·담당자·연락망이 이미 있지만, 2,000원씩 부담하는 시민들은 이 사안 때문에 처음 서로를 찾아야 합니다.",
+          "면허 신청 기업에는 법인·협회·담당자·연락망이 이미 있지만, 2,000원씩 부담하는 시민들은 이 사안 때문에 처음 서로를 찾아야 한다.",
         boundary:
-          "양쪽 모두 기존 조직이 없으면 결정이 안건이 되지 않을 수 있습니다. 다만 관찰되지 않은 안건의 빈도는 이 글의 자료로 측정할 수 없습니다.",
+          "양쪽 모두 기존 조직이 없으면 결정이 안건이 되지 않을 수 있다. 다만 관찰되지 않은 안건의 빈도는 이 글의 자료로 측정할 수 없다.",
       },
       {
         id: "rent-seeking-dissipation",
         sectionId: "rent-seeking",
         intuition:
-          "특혜가 누구에게 가느냐는 옮기는 문제지만, 가져가려고 쓴 돈은 사라지는 문제입니다.",
+          "특혜가 누구에게 가느냐는 옮기는 문제지만, 가져가려고 쓴 돈은 사라지는 문제다.",
         workedExample:
-          "가치 1000억짜리 특혜를 두 곳이 다투면 각자 250억을 써서 합계 500억, 네 곳이면 각자 187.5억에 합계 750억, 열 곳이면 각자 90억에 합계 900억이 됩니다.",
+          "가치 1000억짜리 특혜를 두 곳이 다투면 각자 250억을 써서 합계 500억, 네 곳이면 각자 187.5억에 합계 750억, 열 곳이면 각자 90억에 합계 900억이 된다.",
         proofIdea:
-          "한 곳의 기대 이득을 (자기 지출 ÷ 전체 지출) × V − 자기 지출로 두고, 더 써도 이득이 늘지 않는 지점을 찾습니다. 모두가 같은 조건이라 그 지점에서 전체 지출이 n×x가 되고, 정리하면 x = V(n−1)/n²이 나옵니다. 여기에 n을 곱한 합계가 V(n−1)/n이며, n이 커질수록 V에 가까워지되 넘지 않습니다.",
+          "한 곳의 기대 이득을 (자기 지출 ÷ 전체 지출) × V − 자기 지출로 두고, 더 써도 이득이 늘지 않는 지점을 찾는다. 모두가 같은 조건이라 그 지점에서 전체 지출은 n×x가 되고, 정리하면 x = V(n−1)/n²이 나온다. 여기에 n을 곱한 합계가 V(n−1)/n이며, n이 커질수록 V에 가까워지되 넘지 않는다.",
         counterexample:
-          "한 곳이 이미 크게 유리하면 나머지가 아예 참여하지 않아 지출 합계가 훨씬 작아집니다. 경쟁이 없는 독점적 접근은 소모를 줄이는 대신 특혜 자체를 고착시킵니다.",
+          "한 곳이 이미 크게 유리하면 나머지가 아예 참여하지 않아 지출 합계가 훨씬 작아진다. 경쟁이 없는 독점적 접근은 소모를 줄이는 대신 특혜 자체를 고착시킨다.",
         boundary:
-          "확률이 지출에 정확히 비례하고 조건이 모두 같을 때의 상한에 가까운 값이므로, 실제 로비 지출이 특혜 가치의 90퍼센트라는 결론으로 읽으면 안 됩니다.",
+          "확률이 지출에 정확히 비례하고 조건이 모두 같을 때의 상한에 가까운 값이므로, 실제 로비 지출이 특혜 가치의 90퍼센트라는 결론으로 읽으면 안 된다.",
       },
       {
         id: "regulatory-capture",
         sectionId: "capture",
         intuition:
-          "규제기관의 결정이 규제받는 산업의 이해관계에 계속 치우치는 상태입니다.",
+          "규제기관의 결정이 규제받는 산업의 이해관계에 계속 치우치는 상태다.",
         workedExample:
-          "규제기관이 운행 비용·안전 기록·수요 예측을 물으면 신청 기업 10곳은 자료를 갖고 있지만 시민 한 사람은 맞설 보고서를 만들기 어렵습니다.",
+          "규제기관이 운행 비용·안전 기록·수요 예측을 물으면, 신청 기업 10곳은 자료를 갖고 있지만 시민 한 사람은 맞설 보고서를 만들기 어렵다.",
         boundary:
-          "업계 자료를 참고한다는 사실만으로 포획이 입증되지는 않습니다. 반대 자료가 들어올 통로와 실제 결정의 방향까지 함께 확인해야 합니다.",
+          "업계 자료를 참고한다는 사실만으로 포획이 입증되지는 않는다. 반대 자료가 들어올 통로와 실제 결정의 방향까지 함께 확인해야 한다.",
       },
     ],
     conceptStages: [
       {
         label: "00 줄이기",
-        relation: "선호가 한 줄로 정리되는 것을 누가 하는지 찾습니다.",
+        relation: "선호를 한 줄로 정리하는 일을 누가 하는지 찾는다.",
         concepts: ["party-as-choice-reduction", "party-label-shortcut"],
       },
       {
         label: "01 경쟁",
-        relation: "정리된 축 위에서 위치를 고르는 힘과 그 한계입니다.",
+        relation: "정리된 축 위에서 위치를 고르는 힘과 그 한계다.",
         concepts: ["candidate-convergence"],
       },
       {
         label: "02 누가 올라타나",
-        relation: "축 위에 무엇이 올라가는지를 정하는 비대칭입니다.",
+        relation: "축 위에 무엇이 올라갈지를 정하는 비대칭이다.",
         concepts: [
           "concentrated-benefits-diffuse-costs",
           "organizational-bias",
@@ -207779,12 +207779,12 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 다툼의 값",
-        relation: "다투는 일 자체가 만들어 내는 손실입니다.",
+        relation: "다투는 일 자체가 만들어 내는 손실이다.",
         concepts: ["rent-seeking-dissipation"],
       },
       {
         label: "04 굳음",
-        relation: "비대칭이 오래 유지될 때 기관 쪽에서 생기는 상태입니다.",
+        relation: "비대칭이 오래 유지될 때 기관 쪽에서 생기는 상태다.",
         concepts: ["regulatory-capture"],
       },
     ],
@@ -207792,7 +207792,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "후보 12명과 쟁점 네 개를 후보별로 볼 때와 세 정당의 공약 묶음으로 볼 때 확인할 칸 수를 각각 구하고, 무엇이 줄어드는지 쓰세요.",
+          "후보 12명과 쟁점 네 개를 후보별로 볼 때와 세 정당의 공약 묶음으로 볼 때 확인할 칸은 각각 몇 개이며, 무엇이 줄어드는가?",
         answerChecklist: [
           "후보별로는 12×4=48칸",
           "정당별로는 3×4=12칸",
@@ -207805,7 +207805,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "정당 표지가 주는 편의와 그 취약함을 함께 쓰세요.",
+        question: "정당 표지가 주는 편의와 그 취약함은 각각 무엇인가?",
         answerChecklist: [
           "이름 하나가 여러 쟁점의 입장을 알려 줌",
           "후보를 개별 조사하지 않아도 됨",
@@ -207818,7 +207818,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "두 정당이 가운데로 밀려가는 이유와 완전히 겹치지 않는 이유를 각각 쓰세요.",
+          "두 정당이 가운데로 밀려가는 이유와 완전히 겹치지 않는 이유는 각각 무엇인가?",
         answerChecklist: [
           "상대보다 가운데에 가까우면 이김",
           "양극단의 기권",
@@ -207831,7 +207831,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "1,000억 원 면허를 신청한 기업 10곳의 설명용 기대 몫과 같은 총액을 부담하는 시민 5,000만 명의 1인당 값을 비교하세요.",
+          "1,000억 원 면허를 신청한 기업 10곳의 설명용 기대 몫과, 같은 총액을 부담하는 시민 5,000만 명의 1인당 값은 어떻게 다른가?",
         answerChecklist: [
           "기업은 한 곳당 100억",
           "뒤는 한 사람당 이천 원",
@@ -207844,7 +207844,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "이미 존재하는 조직이 있는지 여부가 왜 조직화 가능성을 크게 가르는지 쓰세요.",
+          "이미 존재하는 조직이 있는지가 왜 조직화 가능성을 크게 가를까?",
         answerChecklist: [
           "새로 모을 비용이 들지 않음",
           "업계 단체는 다른 목적으로 이미 존재",
@@ -207857,7 +207857,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "가치 1000억짜리 특혜를 네 곳이 다툴 때 한 곳의 지출과 합계를 구하세요.",
+          "가치 1000억짜리 특혜를 네 곳이 다툴 때 한 곳의 지출과 합계는 얼마일까?",
         answerChecklist: [
           "한 곳은 V(n−1)/n²",
           "1000 × 3 ÷ 16 = 187.5억",
@@ -207870,7 +207870,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "경쟁자가 늘수록 각자가 쓰는 돈은 줄어드는데 합계는 늘어나는 이유를 두 식으로 설명하세요.",
+          "경쟁자가 늘수록 각자가 쓰는 돈은 줄어드는데 합계가 늘어나는 이유를 두 식으로 어떻게 설명할 수 있을까?",
         answerChecklist: [
           "각자는 V(n−1)/n²로 n²가 분모",
           "합계는 V(n−1)/n로 n이 분모",
@@ -207883,7 +207883,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "정당의 압축이 앞 글의 순환 위험을 줄일 수 있는 경로와, 그것만으로 순환 소멸을 보장하지 못하는 이유를 쓰세요.",
+          "정당의 압축이 앞 글의 순환 위험을 줄일 수 있는 경로는 무엇이며, 그것만으로 순환 소멸이 보장되지 않는 이유는 무엇인가?",
         answerChecklist: [
           "여러 쟁점을 몇 개의 축으로 눌러 담음",
           "대안 수와 비교할 축이 줄어 순환이 나타날 기회가 줄 수 있음",
@@ -207899,7 +207899,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "규제 포획을 개별 부정의 문제로 다루면 왜 해결되지 않는지 설명하세요.",
+          "규제 포획을 개별 부정의 문제로만 다루면 왜 해결되지 않을까?",
         answerChecklist: [
           "정보와 사람의 흐름이 한쪽으로만 나 있는 상태",
           "반대편에는 자료를 만들 조직이 없음",
@@ -207912,7 +207912,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "정당과 이익집단을 없애면 잘려 나가는 것이 없어지는지 판단하고 근거를 쓰세요.",
+          "정당과 이익집단을 없애면 잘려 나가는 것도 없어질까? 근거는 무엇인가?",
         answerChecklist: [
           "줄이는 장치가 사라지면 조사와 반복 협상 부담이 다시 커짐",
           "대안이 늘면 순환과 의사일정 권력의 위험도 다시 커질 수 있음",
@@ -207932,30 +207932,30 @@ export const ARTICLE_LEARNING: Readonly<
           "Anthony Downs · An Economic Theory of Political Action in a Democracy (1957)",
         href: "https://doi.org/10.1086/257897",
         problem:
-          "정당과 유권자가 완전한 정보를 공짜로 얻는다고 두면 실제 정치에서 왜 정당 표지와 정보 비용이 중요한지 설명하기 어렵습니다.",
+          "정당과 유권자가 완전한 정보를 공짜로 얻는다고 두면, 실제 정치에서 왜 정당 표지와 정보 비용이 중요한지 설명하기 어렵다.",
         contribution:
-          "불완전한 정보와 정보 취득 비용을 포함한 민주주의의 경제적 모형을 제시하고, 정당이 표를 얻기 위해 위치를 고르는 경쟁을 분석했습니다.",
+          "불완전한 정보와 정보 취득 비용을 넣은 민주주의의 경제적 모형을 제시하고, 정당이 표를 얻으려고 위치를 고르는 경쟁을 분석했다.",
         assumptions:
-          "정당과 유권자가 목적에 맞게 선택하며 정책 위치를 비교할 수 있다고 단순화합니다. 본문의 두 정당·한 축 설명은 이 계열의 제한된 경우입니다.",
+          "정당과 유권자가 목적에 맞게 선택하며 정책 위치를 비교할 수 있다고 단순화한다. 본문의 두 정당·한 축 설명은 이 계열의 제한된 경우다.",
         evidenceScope:
-          "Journal of Political Economy 65권 2호 135~150쪽의 출판사 서지를 확인했습니다. 후보 12명·네 쟁점·아홉 유권자 집단은 원 논문의 자료가 아니라 이 글의 설명용 사례입니다.",
+          "Journal of Political Economy 65권 2호 135~150쪽의 출판사 서지를 확인했다. 후보 12명·네 쟁점·아홉 유권자 집단은 원 논문의 자료가 아니라 이 글의 설명용 사례다.",
         notClaim:
-          "실제 다당제와 다차원 선거에서 모든 정당이 가운데로 수렴한다거나 선거 문구와 집권 뒤 정책이 같다는 실증 결론이 아닙니다.",
+          "실제 다당제와 다차원 선거에서 모든 정당이 가운데로 수렴한다거나, 선거 문구와 집권 뒤 정책이 같다는 실증 결론은 아니다.",
         sectionId: "competition",
       },
       {
         title: "Mancur Olson · The Logic of Collective Action (1965)",
         href: "https://doi.org/10.4159/9780674041660",
         problem:
-          "공통 이해관계가 있으면 집단이 저절로 공동 행동에 나선다는 가정으로는 큰 집단에서 나타나는 무임승차와 조직 격차를 설명하기 어렵습니다.",
+          "공통 이해관계가 있으면 집단이 저절로 공동 행동에 나선다는 가정으로는, 큰 집단에서 나타나는 무임승차와 조직 격차를 설명하기 어렵다.",
         contribution:
-          "개인이 조직 비용을 부담할 유인, 집단 크기와 선택적 혜택을 따로 보아야 공동 행동의 성립 여부를 설명할 수 있다고 논증했습니다.",
+          "개인이 조직 비용을 부담할 유인, 집단 크기, 선택적 혜택을 따로 보아야 공동 행동이 성립하는지를 설명할 수 있다고 논증했다.",
         assumptions:
-          "개인이 공동 결과의 자기 몫과 참여 비용을 비교한다고 봅니다. 이미 존재하는 조직과 별도 혜택은 그 계산을 바꿀 수 있습니다.",
+          "개인이 공동 결과의 자기 몫과 참여 비용을 비교한다고 본다. 이미 존재하는 조직과 별도 혜택은 그 계산을 바꿀 수 있다.",
         evidenceScope:
-          "Harvard University Press의 저서 서지와 소개 범위를 확인했습니다. 기업 10곳의 100억 원과 시민 5,000만 명의 2,000원은 이 글의 가상 계산입니다.",
+          "Harvard University Press의 저서 서지와 소개 범위를 확인했다. 기업 10곳의 100억 원과 시민 5,000만 명의 2,000원은 이 글의 가상 계산이다.",
         notClaim:
-          "소수가 언제나 다수를 이긴다거나 흩어진 이해관계가 대표될 수 없다는 보편 법칙이 아닙니다.",
+          "소수가 언제나 다수를 이긴다거나 흩어진 이해관계는 대표될 수 없다는 보편 법칙은 아니다.",
         sectionId: "who-organizes",
       },
       {
@@ -207963,81 +207963,81 @@ export const ARTICLE_LEARNING: Readonly<
           "Gordon Tullock · The Welfare Costs of Tariffs, Monopolies, and Theft (1967)",
         href: "https://doi.org/10.1111/j.1465-7295.1967.tb01923.x",
         problem:
-          "관세와 독점의 후생 손실을 측정한 연구들이 한결같이 아주 작은 값을 내놓아, 경제학자들이 문제 삼는 관행이 실제로는 대수롭지 않다는 결론이 나오고 있었습니다.",
+          "관세와 독점의 후생 손실을 측정한 연구들이 한결같이 아주 작은 값을 내놓아, 경제학자들이 문제 삼는 관행이 실제로는 대수롭지 않다는 결론이 나오고 있었다.",
         contribution:
-          "그 계산에서 빠진 항목을 지적했습니다. 보호관세나 독점은 저절로 생기지 않고 정치 활동에 자원을 써야 얻어지므로, 부를 옮기거나 옮기는 것을 막으려는 지출 자체가 사회적 손실이라는 것입니다. 도둑질과 자물쇠의 예로 이전만 일어나는 활동에도 큰 자원이 들어간다는 것을 보였습니다.",
+          "그 계산에서 빠진 항목을 지적했다. 보호관세나 독점은 저절로 생기지 않고 정치 활동에 자원을 써야 얻어지므로, 부를 옮기거나 옮기는 것을 막으려는 지출 자체가 사회적 손실이라는 것이다. 도둑질과 자물쇠의 예로 이전만 일어나는 활동에도 큰 자원이 들어간다는 것을 보였다.",
         assumptions:
-          "옮기는 데 쓰인 자원이 다른 생산에 쓰일 수 있었다고 보며, 이전 자체는 사회 전체의 부를 바꾸지 않는다고 둡니다.",
+          "옮기는 데 쓰인 자원은 다른 생산에 쓰일 수 있었다고 보며, 이전 자체는 사회 전체의 부를 바꾸지 않는다고 둔다.",
         evidenceScope:
-          "Western Economic Journal 5권 3호 224~232쪽에 실린 논문이며, 대학 강의 자료로 공개된 사본에서 전문을 확인했습니다. 저자 자신이 '이 지출을 측정할 방법은 제시할 수 없다'고 명시했고, 실제 크기에 대한 추정치는 이 논문에 없습니다.",
+          "Western Economic Journal 5권 3호 224~232쪽에 실린 논문이며, 대학 강의 자료로 공개된 사본에서 전문을 확인했다. 저자 자신이 '이 지출을 측정할 방법은 제시할 수 없다'고 명시했고, 실제 크기에 대한 추정치는 이 논문에 없다.",
         notClaim:
-          "이 글의 지출 합계 식은 이 논문에 있는 것이 아니라 뒤에 표준이 된 경합 모형이며 본문에서 직접 전개했습니다. 또한 논문은 로비 지출이 얼마나 큰지를 측정하지 않았으므로, 특정 나라나 산업의 손실 규모를 이 글에 근거해 말할 수 없습니다.",
+          "이 글의 지출 합계 식은 이 논문에 있는 것이 아니라 뒤에 표준이 된 경합 모형이며 본문에서 직접 전개했다. 또한 논문은 로비 지출이 얼마나 큰지를 측정하지 않았으므로, 특정 나라나 산업의 손실 규모를 이 글에 근거해 말할 수 없다.",
         sectionId: "rent-seeking",
       },
       {
         title: "George J. Stigler · The Theory of Economic Regulation (1971)",
         href: "https://doi.org/10.2307/3003160",
         problem:
-          "규제가 누구에게 편익과 부담을 주고 어떤 형태로 공급되는지를 공익이라는 한 문장만으로 설명하기 어려웠습니다.",
+          "규제가 누구에게 편익과 부담을 주고 어떤 형태로 공급되는지를 공익이라는 한 문장만으로 설명하기는 어려웠다.",
         contribution:
-          "국가 권력이 산업에 주는 편익과 산업의 규제 수요를 연결해, 규제가 정치 과정에서 획득되고 산업 편익에 맞게 작동할 수 있다는 이론을 제시했습니다.",
+          "국가 권력이 산업에 주는 편익과 산업의 규제 수요를 연결해, 규제가 정치 과정에서 획득되고 산업 편익에 맞게 작동할 수 있다는 이론을 제시했다.",
         assumptions:
-          "정치 행위자와 산업의 이해관계를 중심에 둔 강한 이론적 관점이며, 정보·조직·규제 형태를 함께 봅니다.",
+          "정치 행위자와 산업의 이해관계를 중심에 둔 강한 이론적 관점이며, 정보·조직·규제 형태를 함께 본다.",
         evidenceScope:
-          "Bell Journal of Economics and Management Science 2권 1호 3~21쪽의 원문과 서지를 대조했습니다. 본문의 운송 면허 도시는 설명용 사례입니다.",
+          "Bell Journal of Economics and Management Science 2권 1호 3~21쪽의 원문과 서지를 대조했다. 본문의 운송 면허 도시는 설명용 사례다.",
         notClaim:
-          "산업 자료를 참고한 모든 규제가 포획됐다는 판정이나 모든 규제가 산업에 유리하다는 실증 결론이 아닙니다.",
+          "산업 자료를 참고한 모든 규제가 포획됐다는 판정이나, 모든 규제가 산업에 유리하다는 실증 결론은 아니다.",
         sectionId: "capture",
       },
     ],
   },
   "governance/bureaucracy-and-implementation": {
     entryNote:
-      "배달 차량 1,000대를 20일 안에 점검하라는 한 도시의 결정이 200 검사관·일의 한계, 선별 규칙, 마지막 검사관의 판단과 완료 건수 평가를 지나며 달라지는 경로를 추적합니다.",
+      "배달 차량 1,000대를 20일 안에 점검하라는 한 도시의 결정이 200 검사관·일의 한계, 선별 규칙, 마지막 검사관의 판단과 완료 건수 평가를 지나며 달라지는 경로를 추적한다.",
     coreIdea:
-      "결정문은 개별 차량을 누가 어떤 정보로 어디까지 살필지와 예외를 어떻게 처리할지까지 정하지 못합니다. 그래서 집행기관의 규칙과 마지막 검사관의 판단이 실제 정책을 다시 만들며, 완료 건수 같은 한 지표에 강하게 보상하면 잘 보이지 않는 정밀 조사가 밀릴 수 있습니다.",
+      "결정문은 개별 차량을 누가 어떤 정보로 어디까지 살필지와 예외를 어떻게 처리할지까지 정하지 못한다. 그래서 집행기관의 규칙과 마지막 검사관의 판단이 실제 정책을 다시 만들며, 완료 건수 같은 한 지표에 강하게 보상하면 잘 보이지 않는 정밀 조사가 밀릴 수 있다.",
     assumedKnowledge: [
       {
         id: "state-capacity",
-        role: "결정을 실제로 관철하는 역량이 따로 있다는 것을 여기서 가져옵니다.",
+        role: "결정을 실제로 관철하는 역량이 따로 있다는 것을 여기서 가져온다.",
       },
       {
         id: "separation-of-powers",
-        role: "확인하는 기관과 집행하는 기관이 갈라져 있어야 통제가 성립한다는 데 씁니다.",
+        role: "확인하는 기관과 집행하는 기관이 갈라져 있어야 통제가 성립한다는 데 쓴다.",
       },
       {
         id: "organizational-bias",
-        role: "투명성이라는 수단이 왜 고르게 작동하지 않는지를 설명하는 데 씁니다.",
+        role: "투명성이라는 수단이 왜 고르게 작동하지 않는지를 설명하는 데 쓴다.",
       },
     ],
     introducedHere: [
       {
         id: "delegation-necessity",
-        role: "맡기는 것이 선택이 아니라는 조건을 세웁니다.",
+        role: "맡기는 것이 선택이 아니라는 조건을 세운다.",
       },
       {
         id: "principal-agent-in-government",
-        role: "맡기는 순간 생기는 어긋남을 두 갈래로 정의합니다.",
+        role: "맡기는 순간 생기는 어긋남을 두 갈래로 정의한다.",
       },
       {
         id: "rules-versus-discretion",
-        role: "그 어긋남에 대한 첫 대응과 그 대가를 정의합니다.",
+        role: "그 어긋남에 대한 첫 대응과 그 대가를 정의한다.",
       },
       {
         id: "street-level-discretion",
-        role: "규칙이 비운 자리를 누가 채우는지 정의합니다.",
+        role: "규칙이 비운 자리를 누가 채우는지 정의한다.",
       },
       {
         id: "multitask-incentive-distortion",
-        role: "지표로 관리할 때 생기는 쏠림을 계산으로 보입니다.",
+        role: "지표로 관리할 때 생기는 쏠림을 계산으로 보인다.",
       },
       {
         id: "ex-ante-and-ex-post-control",
-        role: "맡긴 쪽이 쓸 수 있는 수단과 각각의 값을 정리합니다.",
+        role: "맡긴 쪽이 쓸 수 있는 수단과 각각의 값을 정리한다.",
       },
       {
         id: "bureaucratic-drift",
-        role: "이 모든 것이 쌓여 남는 간극을 이름 붙입니다.",
+        role: "이 모든 것이 쌓여 남는 간극에 이름을 붙인다.",
       },
     ],
     conceptExplanations: [
@@ -208045,101 +208045,101 @@ export const ARTICLE_LEARNING: Readonly<
         id: "delegation-necessity",
         sectionId: "why-delegate",
         intuition:
-          "법은 일반적인 문장이고 현실은 개별 사안이라 그 사이를 잇는 일이 따로 남습니다.",
+          "법은 일반적인 문장이고 현실은 개별 사안이라 그 사이를 잇는 일이 따로 남는다.",
         workedExample:
-          "검사관 10명이 20일 일하면 200 검사관·일입니다. 빠른 점검은 1,000대를 처리할 수 있지만 하루 한 대인 정밀 점검은 200대가 한계라, 의회가 모든 차량의 판정을 직접 내릴 수 없습니다.",
+          "검사관 10명이 20일 일하면 200 검사관·일이다. 빠른 점검은 1,000대를 처리할 수 있지만 하루 한 대인 정밀 점검은 200대가 한계라, 의회가 모든 차량의 판정을 직접 내릴 수 없다.",
         boundary:
-          "위임이 불가피하다는 것이 아무 조건 없이 맡겨도 된다는 뜻은 아닙니다. 한국 헌법은 범위를 구체적으로 정해 위임하도록 조건을 겁니다.",
+          "위임이 불가피하다는 것이 아무 조건 없이 맡겨도 된다는 뜻은 아니다. 한국 헌법은 범위를 구체적으로 정해 위임하도록 조건을 건다.",
       },
       {
         id: "principal-agent-in-government",
         sectionId: "agency",
         intuition:
-          "맡긴다는 것은 자기가 하지 않는다는 뜻이고, 하지 않으면 보이지 않습니다.",
+          "맡긴다는 것은 자기가 하지 않는다는 뜻이고, 하지 않으면 보이지 않는다.",
         workedExample:
-          "의회는 안전 목표를 알지만 어느 배터리 덮개가 수상한지는 모르고, 검사관은 개조 흔적을 보지만 도시 전체의 우선순위를 혼자 정할 수 없습니다. 완료 건수만으로는 체크리스트를 얼마나 꼼꼼히 봤는지도 알 수 없습니다.",
+          "의회는 안전 목표를 알지만 어느 배터리 덮개가 수상한지는 모르고, 검사관은 개조 흔적을 보지만 도시 전체의 우선순위를 혼자 정할 수 없다. 완료 건수만으로는 체크리스트를 얼마나 꼼꼼히 봤는지도 알 수 없다.",
         boundary:
-          "나쁜 사람 때문에 생기는 문제가 아니므로 사람을 바꾸어도 남습니다. 완전히 정직한 조직에서도 같은 어긋남이 있습니다.",
+          "나쁜 사람 때문에 생기는 문제가 아니므로 사람을 바꾸어도 남는다. 완전히 정직한 조직에서도 같은 어긋남이 있다.",
       },
       {
         id: "rules-versus-discretion",
         sectionId: "rules-or-discretion",
         intuition:
-          "미리 적어 두면 통제가 되지만 적어 두지 못한 사정에는 대응할 수 없습니다.",
+          "미리 적어 두면 통제가 되지만 적어 두지 못한 사정에는 대응할 수 없다.",
         workedExample:
-          "배터리 온도·배선 손상은 체크리스트로 같은 답을 만들 수 있지만, 목록에 없는 새 개조 흔적까지 규칙으로 막으면 위험 차량이 통과할 수 있습니다.",
+          "배터리 온도·배선 손상은 체크리스트로 같은 답을 만들 수 있지만, 목록에 없는 새 개조 흔적까지 규칙으로 막으면 위험 차량이 통과할 수 있다.",
         boundary:
-          "어느 한쪽을 고르는 문제가 아닙니다. 사안이 정형적인지, 결과에 운이 얼마나 섞였는지, 잘못의 손해가 한쪽으로 쏠리는지에 따라 경계가 달라집니다.",
+          "어느 한쪽을 고르는 문제가 아니다. 사안이 정형적인지, 결과에 운이 얼마나 섞였는지, 잘못의 손해가 한쪽으로 쏠리는지에 따라 경계가 달라진다.",
       },
       {
         id: "street-level-discretion",
         sectionId: "street-level",
         intuition:
-          "자원이 사안 수보다 적으면 무엇을 먼저 볼지 누군가 정해야 하는데, 그 순서는 규칙에 없습니다.",
+          "자원이 사안 수보다 적으면 무엇을 먼저 볼지 누군가 정해야 하는데, 그 순서는 규칙에 없다.",
         workedExample:
-          "정밀 점검에 쓸 수 있는 200 검사관·일을 신고 이력·개조 흔적·운행 거리 중 어떤 차량에 먼저 배분할지 마지막 검사관의 처리 요령이 정합니다.",
+          "정밀 점검에 쓸 수 있는 200 검사관·일을 신고 이력·개조 흔적·운행 거리 중 어떤 차량에 먼저 배분할지 마지막 검사관의 처리 요령이 정한다.",
         boundary:
-          "이 요령은 규칙 위반이 아니라 규칙이 비운 자리를 메우는 것이므로, 법문만 고쳐서는 집행이 바뀌지 않습니다.",
+          "이 요령은 규칙 위반이 아니라 규칙이 비운 자리를 메우는 것이므로, 법문만 고쳐서는 집행이 바뀌지 않는다.",
       },
       {
         id: "multitask-incentive-distortion",
         sectionId: "measurement",
         intuition:
-          "셀 수 있는 일과 셀 수 없는 일이 같은 시간을 두고 다투면, 한쪽에만 걸린 보상이 다른 쪽을 끌어내립니다.",
+          "셀 수 있는 일과 셀 수 없는 일이 같은 시간을 두고 다투면, 한쪽에만 걸린 보상이 다른 쪽을 끌어내린다.",
         workedExample:
-          "빠른 점검과 정밀 조사가 시간을 두고 다투는 정도를 0.5, 직업의식을 10으로 두면 완료 보상 5·10·15·20에서 두 노력은 (0,10)·(6.67,6.67)·(13.33,3.33)·(20,0)으로 바뀝니다.",
+          "빠른 점검과 정밀 조사가 시간을 두고 다투는 정도를 0.5, 직업의식을 10으로 두면 완료 보상 5·10·15·20에서 두 노력은 (0,10)·(6.67,6.67)·(13.33,3.33)·(20,0)으로 바뀐다.",
         proofIdea:
-          "담당자는 셀 수 있는 일에서 β, 셀 수 없는 일에서 μ를 얻고, 두 일이 서로 부담을 키우는 정도를 γ로 둡니다. 각 일에서 한 단위 더 했을 때 얻는 것과 드는 것이 같아지는 두 조건을 β = e₁ + γe₂, μ = e₂ + γe₁로 적고 함께 풀면 e₁ = (β − γμ)/(1 − γ²), e₂ = (μ − γβ)/(1 − γ²)가 나옵니다. 두 번째 식을 β로 미분하면 −γ/(1 − γ²)이며 γ가 0보다 크면 언제나 음수입니다.",
+          "담당자는 셀 수 있는 일에서 β, 셀 수 없는 일에서 μ를 얻고, 두 일이 서로 부담을 키우는 정도를 γ로 둔다. 각 일에서 한 단위 더 했을 때 얻는 것과 드는 것이 같아지는 두 조건을 β = e₁ + γe₂, μ = e₂ + γe₁로 적고 함께 풀면 e₁ = (β − γμ)/(1 − γ²), e₂ = (μ − γβ)/(1 − γ²)가 나온다. 두 번째 식을 β로 미분하면 −γ/(1 − γ²)이며 γ가 0보다 크면 언제나 음수다.",
         counterexample:
-          "두 일이 시간을 두고 다투지 않으면(γ = 0) 성과급을 아무리 올려도 셀 수 없는 일의 노력이 줄지 않습니다. 셀 수 없는 쪽의 가치가 작은 경우에도 같은 계산에서 성과급이 순이익을 냅니다.",
+          "두 일이 시간을 두고 다투지 않으면(γ = 0) 성과급을 아무리 올려도 셀 수 없는 일의 노력이 줄지 않는다. 셀 수 없는 쪽의 가치가 작은 경우에도 같은 계산에서 성과급이 순이익을 낸다.",
         boundary:
-          "성과급이 언제나 해롭다는 결론이 아닙니다. 계산이 가리키는 것은 셀 수 없는 쪽이 중요할수록 보상을 약하게 두거나 두 일을 다른 사람에게 나누라는 것입니다.",
+          "성과급이 언제나 해롭다는 결론이 아니다. 계산이 가리키는 것은 셀 수 없는 쪽이 중요할수록 보상을 약하게 두거나 두 일을 다른 사람에게 나누라는 것이다.",
       },
       {
         id: "ex-ante-and-ex-post-control",
         sectionId: "control",
         intuition:
-          "미리 조건을 걸거나, 뒤에 확인하거나, 여럿에게 시켜 견주거나, 밖에서 보이게 합니다.",
+          "미리 조건을 걸거나, 뒤에 확인하거나, 여럿에게 시켜 견주거나, 밖에서 보이게 한다.",
         workedExample:
-          "점검 항목을 미리 정하고, 통과 차량을 표본 재검사하고, 두 팀의 판정을 견주고, 익명 판정 근거와 오류율을 공개할 수 있습니다. 각각 경직성·추가 검사 시간·중복·감시 역량의 편중을 치릅니다.",
+          "점검 항목을 미리 정하고, 통과 차량을 표본 재검사하고, 두 팀의 판정을 견주고, 익명 판정 근거와 오류율을 공개할 수 있다. 각각 경직성·추가 검사 시간·중복·감시 역량의 편중을 치른다.",
         boundary:
-          "네 수단 모두 값을 치릅니다. 규칙의 경직성, 낮은 빈도, 중복과 기관 간 다툼, 감시하는 눈의 편중이 각각의 값입니다.",
+          "네 수단 모두 값을 치른다. 규칙의 경직성, 낮은 빈도, 중복과 기관 간 다툼, 감시하는 눈의 편중이 각각의 값이다.",
       },
       {
         id: "bureaucratic-drift",
         sectionId: "boundary",
         intuition:
-          "각 단계에서 조금씩 달라진 것이 쌓여 결정문과 다른 결과가 됩니다.",
+          "각 단계에서 조금씩 달라진 것이 쌓여 결정문과 다른 결과가 된다.",
         workedExample:
-          "1,000대와 위험 우선이라는 결정이 200 검사관·일의 한계, 위험 선별 규칙, 목록 밖 예외 판단과 완료 건수 평가를 지나며 실제 점검 방식으로 바뀝니다.",
+          "1,000대와 위험 우선이라는 결정이 200 검사관·일의 한계, 위험 선별 규칙, 목록 밖 예외 판단과 완료 건수 평가를 지나며 실제 점검 방식으로 바뀐다.",
         boundary:
-          "태도 문제로 읽으면 고칠 수 있는 지점을 찾지 못합니다. 물어야 할 것은 누가 게을렀는가가 아니라 어느 단계의 조건이 그 결과를 만들었는가입니다.",
+          "태도 문제로 읽으면 고칠 수 있는 지점을 찾지 못한다. 물어야 할 것은 누가 게을렀는가가 아니라 어느 단계의 조건이 그 결과를 만들었는가다.",
       },
     ],
     conceptStages: [
       {
         label: "00 맡김",
-        relation: "집행하려면 맡길 수밖에 없다는 조건입니다.",
+        relation: "집행하려면 맡길 수밖에 없다는 조건이다.",
         concepts: ["delegation-necessity"],
       },
       {
         label: "01 갈림",
-        relation: "맡기는 순간 아는 것이 갈립니다.",
+        relation: "맡기는 순간 아는 것이 갈린다.",
         concepts: ["principal-agent-in-government"],
       },
       {
         label: "02 묶기",
-        relation: "묶으면 통제를 얻고 대응을 잃습니다.",
+        relation: "묶으면 통제를 얻고 대응을 잃는다.",
         concepts: ["rules-versus-discretion", "street-level-discretion"],
       },
       {
         label: "03 재기",
-        relation: "재는 것이 하는 것을 정합니다.",
+        relation: "재는 것이 하는 것을 정한다.",
         concepts: ["multitask-incentive-distortion"],
       },
       {
         label: "04 남는 것",
-        relation: "수단들이 값을 치르고 나서도 간극이 남습니다.",
+        relation: "수단들이 값을 치르고 나서도 간극이 남는다.",
         concepts: ["ex-ante-and-ex-post-control", "bureaucratic-drift"],
       },
     ],
@@ -208147,7 +208147,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "검사관 10명이 20일 동안 일할 때 빠른 점검과 정밀 점검으로 각각 몇 대를 볼 수 있는지 계산하고, 왜 위임이 필요한지 쓰세요.",
+          "검사관 10명이 20일 동안 일하면 빠른 점검과 정밀 점검으로 각각 몇 대를 볼 수 있는지 계산하고, 왜 위임이 필요한지 써 보자.",
         answerChecklist: [
           "10×20=200 검사관·일",
           "빠른 점검은 200×5=1,000대",
@@ -208159,7 +208159,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "맡기는 순간 생기는 어긋남의 두 갈래를 구분해 쓰세요.",
+        question: "맡기는 순간 생기는 어긋남의 두 갈래를 구분하면?",
         answerChecklist: [
           "맡은 쪽만 아는 정보를 검증할 수 없음",
           "실제로 무엇을 했는지 보이지 않음",
@@ -208171,7 +208171,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "규칙으로 묶었을 때 얻는 것과 잃는 것을 각각 쓰세요.",
+        question: "규칙으로 묶었을 때 얻는 것과 잃는 것은 각각 무엇인가?",
         answerChecklist: [
           "누가 맡아도 같은 답이라 예측 가능",
           "이의를 제기할 근거가 생김",
@@ -208183,7 +208183,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "일선의 처리 요령이 규칙 위반이 아니라고 하는 이유를 쓰세요.",
+        question: "일선의 처리 요령이 규칙 위반이 아닌 까닭은?",
         answerChecklist: [
           "규칙이 모든 순서를 정해 주지 않음",
           "자원이 사안 수보다 적음",
@@ -208196,7 +208196,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "다투는 정도 0.5, 직업의식 10일 때 성과급 계수 15에서 두 노력을 구하세요.",
+          "다투는 정도 0.5, 직업의식 10일 때 성과급 계수 15에서 두 노력은 각각 얼마인가?",
         answerChecklist: [
           "e₁ = (15 − 5) ÷ 0.75",
           "e₁ = 13.33",
@@ -208209,7 +208209,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "맡긴 쪽이 쓸 수 있는 통제 수단 네 가지와 각각의 대가를 쓰세요.",
+          "맡긴 쪽이 쓸 수 있는 통제 수단 네 가지와 각각의 대가는?",
         answerChecklist: [
           "미리 조건 걸기 · 규칙의 경직성",
           "뒤에 확인하기 · 비용이 커서 드묾",
@@ -208222,7 +208222,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "성과급 계수를 올릴 때 셀 수 없는 일의 노력이 줄어든다는 것을 두 유인 조건에서 유도하세요.",
+          "성과급 계수를 올릴 때 셀 수 없는 일의 노력이 줄어든다는 것을 두 유인 조건에서 유도해 보자.",
         answerChecklist: [
           "β = e₁ + γe₂, μ = e₂ + γe₁",
           "e₂ = (μ − γβ)/(1 − γ²)",
@@ -208235,7 +208235,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "지표가 좋아지는 동안 전체 가치가 떨어질 수 있는 조건을 계산으로 설명하세요.",
+          "지표가 좋아지는 동안 전체 가치가 떨어질 수 있는 조건을 계산으로 설명해 보자.",
         answerChecklist: [
           "셀 수 없는 쪽의 단위당 가치가 더 큼",
           "성과급을 올리면 e₁은 늘고 e₂는 줌",
@@ -208251,7 +208251,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "지표를 없애는 것이 해법이 아닌 이유와, 계산이 실제로 가리키는 두 가지 처방을 쓰세요.",
+          "지표를 없애는 것이 해법이 아닌 이유는 무엇이고, 계산이 실제로 가리키는 두 가지 처방은 무엇인가?",
         answerChecklist: [
           "없애면 한 일이 다시 보이지 않음",
           "절차 준수만 남고 결과는 모름",
@@ -208267,7 +208267,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "집행이 잘 안 될 때 태도 대신 무엇을 물어야 하는지, 고칠 수 있는 지점을 세 곳 들어 쓰세요.",
+          "집행이 잘 안 될 때 태도 대신 무엇을 물어야 할까? 고칠 수 있는 지점을 세 곳 들어 보자.",
         answerChecklist: [
           "어느 단계의 조건이 그 결과를 만들었는가",
           "지표가 잘못 걸려 있는지",
@@ -208283,15 +208283,15 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Michael Lipsky · Street-Level Bureaucracy (1980)",
         href: "https://www.russellsage.org/publications/book/street-level-bureaucracy",
         problem:
-          "정책 연구가 법과 중앙기관의 결정에만 머물면 시민을 직접 만나는 교사·경찰·사회복지사 같은 일선 종사자의 선택이 실제 서비스의 양과 질을 어떻게 바꾸는지 놓칩니다.",
+          "정책 연구가 법과 중앙기관의 결정에만 머물면 시민을 직접 만나는 교사·경찰·사회복지사 같은 일선 종사자의 선택이 실제 서비스의 양과 질을 어떻게 바꾸는지 놓친다.",
         contribution:
-          "큰 사건 수, 모호한 목표, 부족한 시간과 자원, 상당한 재량이 함께 있을 때 일선 담당자가 선별·순서·일상화 방식으로 사실상의 정책을 만든다는 분석 틀을 제시했습니다.",
+          "큰 사건 수, 모호한 목표, 부족한 시간과 자원, 상당한 재량이 함께 있을 때 일선 담당자가 선별·순서·일상화 방식으로 사실상의 정책을 만든다는 분석 틀을 제시했다.",
         assumptions:
-          "일선 업무에는 개별 사안의 차이가 있고, 모든 사안을 같은 깊이로 처리할 자원이 없으며, 상급자가 모든 행동과 결과를 완전히 관찰할 수 없다고 봅니다.",
+          "일선 업무에는 개별 사안의 차이가 있고, 모든 사안을 같은 깊이로 처리할 자원이 없으며, 상급자가 모든 행동과 결과를 완전히 관찰할 수 없다고 본다.",
         evidenceScope:
-          "1980년에 처음 출간된 저서의 문제의식과 적용 범위를 Russell Sage Foundation의 공식 소개에서 확인했습니다. 이 글의 차량 점검 수치와 사례는 구조를 설명하기 위해 만든 예시입니다.",
+          "1980년에 처음 출간된 저서의 문제의식과 적용 범위를 Russell Sage Foundation의 공식 소개에서 확인했다. 이 글의 차량 점검 수치와 사례는 구조를 설명하려고 만든 예시다.",
         notClaim:
-          "일선의 모든 재량이 자의적이거나 해롭다는 뜻이 아니며, 특정 행정기관이 실제로 같은 관행을 쓴다는 실증 판정도 아닙니다.",
+          "일선의 모든 재량이 자의적이거나 해롭다는 뜻이 아니며, 특정 행정기관이 실제로 같은 관행을 쓴다는 실증 판정도 아니다.",
         sectionId: "street-level",
       },
       {
@@ -208299,15 +208299,15 @@ export const ARTICLE_LEARNING: Readonly<
           "Bengt Holmström · Paul Milgrom · Multitask Principal–Agent Analyses (1991)",
         href: "https://doi.org/10.1093/jleo/7.special_issue.24",
         problem:
-          "한 사람이 한 가지 일만 한다고 두는 기존 유인 모형으로는 고용 계약이 왜 그렇게 자주 고정급을 쓰는지, 조직 안의 유인이 왜 시장보다 훨씬 약한지가 설명되지 않았습니다.",
+          "한 사람이 한 가지 일만 한다고 두는 기존 유인 모형으로는 고용 계약이 왜 그렇게 자주 고정급을 쓰는지, 조직 안의 유인이 왜 시장보다 훨씬 약한지가 설명되지 않았다.",
         contribution:
-          "한 사람이 여러 일을 맡거나 한 일에 여러 측면이 있는 경우로 모형을 확장해, 한 과업의 보상을 올리면 다른 과업에서 주의가 옮겨 간다는 것을 보였습니다. 그 결과 어떤 활동에 유인을 거는 것의 바람직함이 다른 활동의 측정 난이도에 따라 낮아지고, 측정된 성과와 무관한 고정급이 최적일 수 있다는 결론이 나옵니다.",
+          "한 사람이 여러 일을 맡거나 한 일에 여러 측면이 있는 경우로 모형을 확장해, 한 과업의 보상을 올리면 다른 과업에서 주의가 옮겨 간다는 것을 보였다. 그 결과 어떤 활동에 유인을 거는 것의 바람직함이 다른 활동의 측정 난이도에 따라 낮아지고, 측정된 성과와 무관한 고정급이 최적일 수 있다는 결론이 나온다.",
         assumptions:
-          "담당자의 비용이 여러 일에 들인 총 노력에만 의존한다고 두어, 한 일의 보상 증가가 반드시 다른 일에서 주의를 빼 오게 만듭니다. 보수 계약이 선형이라고 둡니다.",
+          "담당자의 비용이 여러 일에 들인 총 노력에만 의존한다고 두어, 한 일의 보상 증가가 반드시 다른 일에서 주의를 빼 오게 만든다. 보수 계약이 선형이라고 둔다.",
         evidenceScope:
-          "Journal of Law, Economics, and Organization 7권 특별호 24~52쪽에 실린 이론 논문이며, 대학 서버에 공개된 사본에서 전문을 확인했습니다. 형식 모형과 그 함의에 한정되고 실제 조직의 성과 자료로 검증한 연구가 아닙니다.",
+          "Journal of Law, Economics, and Organization 7권 특별호 24~52쪽에 실린 이론 논문이며, 대학 서버에 공개된 사본에서 전문을 확인했다. 형식 모형과 그 함의에 한정되고 실제 조직의 성과 자료로 검증한 연구가 아니다.",
         notClaim:
-          "성과급이 언제나 해롭다는 주장이 아니며, 결론은 다른 활동의 측정이 어렵고 그 활동이 같은 시간을 두고 경쟁할 때로 한정됩니다. 또 이 글에 실린 식은 논문의 모형을 그대로 옮긴 것이 아니라 같은 결론을 짧게 보이려고 단순화해 전개한 것입니다.",
+          "성과급이 언제나 해롭다는 주장이 아니며, 결론은 다른 활동의 측정이 어렵고 그 활동이 같은 시간을 두고 경쟁할 때로 한정된다. 또 이 글에 실린 식은 논문의 모형을 그대로 옮긴 것이 아니라 같은 결론을 짧게 보이려고 단순화해 전개한 것이다.",
         sectionId: "measurement",
       },
       {
@@ -208315,70 +208315,70 @@ export const ARTICLE_LEARNING: Readonly<
           "McCubbins · Noll · Weingast · Administrative Procedures as Instruments of Political Control (1987)",
         href: "https://doi.org/10.1093/oxfordjournals.jleo.a036930",
         problem:
-          "선출된 행위자가 수많은 행정 결정을 직접 지켜볼 수 없다면, 이미 집행기관에 맡긴 뒤에도 원하는 정책 방향을 어떻게 유지할 수 있는지가 남습니다.",
+          "선출된 행위자가 수많은 행정 결정을 직접 지켜볼 수 없다면, 이미 집행기관에 맡긴 뒤에도 원하는 정책 방향을 어떻게 유지할 수 있는지가 남는다.",
         contribution:
-          "절차가 단순한 형식이 아니라 누가 참여하고 어떤 정보와 입증 책임이 결정에 들어오는지를 바꾸는 통제 장치가 될 수 있다는 이론을 제시했습니다.",
+          "절차가 단순한 형식이 아니라 누가 참여하고 어떤 정보와 입증 책임이 결정에 들어오는지를 바꾸는 통제 장치가 될 수 있다는 이론을 제시했다.",
         assumptions:
-          "정치 행위자와 행정기관의 선호가 어긋날 수 있고, 정치 행위자는 모든 결정을 직접 감시하기보다 절차를 미리 설계할 수 있다고 둡니다.",
+          "정치 행위자와 행정기관의 선호가 어긋날 수 있고, 정치 행위자는 모든 결정을 직접 감시하기보다 절차를 미리 설계할 수 있다고 둔다.",
         evidenceScope:
-          "Journal of Law, Economics, and Organization 3권 2호 243~277쪽에 실린 미국 의회 중심의 이론 논문입니다.",
+          "Journal of Law, Economics, and Organization 3권 2호 243~277쪽에 실린 미국 의회 중심의 이론 논문이다.",
         notClaim:
-          "행정 절차가 어느 나라에서나 같은 효과를 내거나, 절차를 늘릴수록 통제가 항상 좋아진다는 실증 결론이 아닙니다.",
+          "행정 절차가 어느 나라에서나 같은 효과를 내거나, 절차를 늘릴수록 통제가 항상 좋아진다는 실증 결론이 아니다.",
         sectionId: "control",
       },
     ],
   },
   "governance/international-anarchy": {
     entryNote:
-      "해협을 마주 본 두 나라가 순찰선 수를 제한하는 가상 합의를 따라갑니다. 같은 사례와 숫자로 최종 집행자의 부재, 안보 딜레마, 반복 협력, 국제 제도, 상대적 이득과 국내 비준을 차례로 봅니다.",
+      "해협을 마주 본 두 나라가 순찰선 수를 제한하는 가상 합의를 따라간다. 같은 사례와 숫자로 최종 집행자의 부재, 안보 딜레마, 반복 협력, 국제 제도, 상대적 이득과 국내 비준을 차례로 본다.",
     coreIdea:
-      "위반을 알아챌 수 있고 대응할 수 있으며 앞으로의 협력 가치가 한 번의 배신 이익보다 크면, 위에서 강제하지 않아도 국가 간 약속은 스스로 설 수 있습니다. 국제 제도는 세계 정부가 되는 대신 검증·대응·반복·사안 연계로 이 계산을 바꿉니다.",
+      "위반을 알아챌 수 있고 대응할 수 있으며 앞으로의 협력 가치가 한 번의 배신 이익보다 크면, 위에서 강제하지 않아도 국가 간 약속은 스스로 설 수 있다. 국제 제도는 세계 정부가 되는 대신 검증·대응·반복·사안 연계로 이 계산을 바꾼다.",
     assumedKnowledge: [
       {
         id: "coercion-monopoly",
-        role: "독점을 이루는 세 조건을 세워 두었기에 그것이 모두 깨진 상태를 정확히 규정할 수 있습니다.",
+        role: "독점을 이루는 세 조건을 세워 두었기에 그것이 모두 깨진 상태를 정확히 규정할 수 있다.",
       },
       {
         id: "coercion-as-provision",
-        role: "강제라는 해법이 언제 쓸 수 있는지를 확인하는 데 씁니다.",
+        role: "강제라는 해법을 언제 쓸 수 있는지 확인하는 데 쓴다.",
       },
       {
         id: "discount-factor",
-        role: "미래의 값을 오늘의 값으로 바꾸는 도구를 금융 쪽에서 그대로 가져옵니다.",
+        role: "미래의 값을 오늘의 값으로 바꾸는 도구를 금융 쪽에서 그대로 가져온다.",
       },
       {
         id: "veto-player-winset",
-        role: "국내 비준 제약이 협상 범위를 좁히는 계산에 그대로 씁니다.",
+        role: "국내 비준 제약이 협상 범위를 좁히는 계산에 그대로 쓴다.",
       },
     ],
     introducedHere: [
       {
         id: "international-anarchy",
-        role: "위가 비어 있다는 것의 정확한 뜻을 세웁니다.",
+        role: "위가 비어 있다는 것의 정확한 뜻을 세운다.",
       },
       {
         id: "self-help-security",
-        role: "그 상태에서 남는 것이 무엇인지 정의합니다.",
+        role: "그 상태에서 남는 것이 무엇인지 정의한다.",
       },
       {
         id: "security-dilemma",
-        role: "스스로 지키는 일이 만드는 역설을 정의합니다.",
+        role: "스스로 지키는 일이 만드는 역설을 정의한다.",
       },
       {
         id: "shadow-of-the-future",
-        role: "강제 없이 협력이 서는 조건을 계산으로 보입니다.",
+        role: "강제 없이 협력이 서는 조건을 계산으로 보인다.",
       },
       {
         id: "institutions-without-enforcement",
-        role: "강제력 없는 기구가 실제로 하는 일을 그 계산으로 설명합니다.",
+        role: "강제력 없는 기구가 실제로 하는 일을 그 계산으로 설명한다.",
       },
       {
         id: "relative-gains",
-        role: "계산의 전제가 깨지는 첫째 경우를 다룹니다.",
+        role: "계산의 전제가 깨지는 첫째 경우를 다룬다.",
       },
       {
         id: "two-level-game",
-        role: "국가를 하나의 행위자로 둔 단순화가 깨지는 지점을 다룹니다.",
+        role: "국가를 하나의 행위자로 둔 단순화가 깨지는 지점을 다룬다.",
       },
     ],
     conceptExplanations: [
@@ -208386,105 +208386,105 @@ export const ARTICLE_LEARNING: Readonly<
         id: "international-anarchy",
         sectionId: "no-sovereign",
         intuition:
-          "질서가 없는 것이 아니라 국내 정부와 같은 자동적인 최종 집행자가 없는 것입니다.",
+          "질서가 없는 것이 아니라 국내 정부와 같은 자동적인 최종 집행자가 없는 것이다.",
         workedExample:
-          "A국이 B국의 순찰선 제한 위반을 주장해도 사실과 조문을 최종 판정하고 순찰선을 대신 압류할 세계 정부는 없습니다.",
+          "A국이 B국의 순찰선 제한 위반을 주장해도 사실과 조문을 최종 판정하고 순찰선을 대신 압류할 세계 정부는 없다.",
         boundary:
-          "재판·중재·조사기구 자체가 없다는 뜻은 아닙니다. 그 권한과 집행 경로가 국가의 동의와 대응에 기대는 점이 국내 정부와 다릅니다.",
+          "재판·중재·조사기구 자체가 없다는 뜻은 아니다. 그 권한과 집행 경로가 국가의 동의와 대응에 기대는 점이 국내 정부와 다르다.",
       },
       {
         id: "self-help-security",
         sectionId: "no-sovereign",
         intuition:
-          "최후에 기댈 곳이 자기 자신뿐이라는 사실이 평시의 선택까지 바꿉니다.",
+          "최후에 기댈 곳이 자기 자신뿐이라는 사실이 평시의 선택까지 바꾼다.",
         workedExample:
-          "지금 아무도 공격할 뜻이 없어도 나중에 그럴 수 있다는 가능성만으로 대비에 자원을 쓰게 됩니다.",
+          "지금 아무도 공격할 뜻이 없어도 나중에 그럴 수 있다는 가능성만으로 대비에 자원을 쓰게 된다.",
         boundary:
-          "언제나 싸운다는 뜻이 아닙니다. 대부분의 시기에 대부분의 관계는 협력적이며, 문제는 그 협력이 무엇에 기대고 있는가입니다.",
+          "언제나 싸운다는 뜻이 아니다. 대부분의 시기에 대부분의 관계는 협력적이며, 문제는 그 협력이 무엇에 기대고 있는가다.",
       },
       {
         id: "security-dilemma",
         sectionId: "security-dilemma",
         intuition:
-          "자기를 지키는 수단과 남을 위협하는 수단이 같은 물건인 경우가 많습니다.",
+          "자기를 지키는 수단과 남을 위협하는 수단이 같은 물건인 경우가 많다.",
         workedExample:
-          "A국이 밀수 방지를 이유로 순찰선 두 척을 늘리면 B국은 항로 차단 능력이 커졌다고 보고 두 척을 더 늘립니다. 둘 다 더 쓰고 더 불안해집니다.",
+          "A국이 밀수 방지를 이유로 순찰선 두 척을 늘리면 B국은 항로 차단 능력이 커졌다고 보고 두 척을 더 늘린다. 둘 다 더 쓰고 더 불안해진다.",
         boundary:
-          "의도에서 나오는 결과가 아니므로 선의만으로는 벗어나지 못합니다. 상대의 의도를 알 수 없고 알더라도 유지된다는 보장이 없습니다.",
+          "의도에서 나오는 결과가 아니므로 선의만으로는 벗어나지 못한다. 상대의 의도를 알 수 없고 알더라도 유지된다는 보장이 없다.",
       },
       {
         id: "shadow-of-the-future",
         sectionId: "shadow",
         intuition:
-          "한 번 어겨서 얻는 것과 앞으로 잃을 것을 견주면 어기지 않는 쪽이 스스로에게 이익이 되는 구간이 있습니다.",
+          "한 번 어겨서 얻는 것과 앞으로 잃을 것을 견주면 어기지 않는 쪽이 스스로에게 이익이 되는 구간이 있다.",
         workedExample:
-          "어겨서 5, 함께 지켜 3, 함께 어겨 1이면 문턱은 0.5입니다. 다음에 또 만날 몫이 0.3이면 4.29 대 5.43으로 어기는 쪽이 낫고, 0.8이면 15 대 9로 지키는 쪽이 낫습니다.",
+          "어겨서 5, 함께 지켜 3, 함께 어겨 1이면 문턱은 0.5다. 다음에 또 만날 몫이 0.3이면 4.29 대 5.43으로 어기는 쪽이 낫고, 0.8이면 15 대 9로 지키는 쪽이 낫다.",
         proofIdea:
-          "계속 지키면 매 기간 R을 받으므로 합이 R/(1−δ)입니다. 한 번 어기면 그 기간에 T를 받고 그다음부터 서로 어기는 상태가 이어지므로 T + δP/(1−δ)입니다. 앞이 뒤보다 크거나 같다는 부등식을 정리하면 R ≥ (1−δ)T + δP가 되고, δ에 대해 풀면 δ ≥ (T−R)/(T−P)가 나옵니다. 분자는 한 번 어겨 더 얻는 몫이고 분모는 어김으로써 잃게 되는 매 기간의 몫입니다.",
+          "계속 지키면 매 기간 R을 받으므로 합이 R/(1−δ)다. 한 번 어기면 그 기간에 T를 받고 그다음부터 서로 어기는 상태가 이어지므로 T + δP/(1−δ)다. 앞이 뒤보다 크거나 같다는 부등식을 정리하면 R ≥ (1−δ)T + δP가 되고, δ에 대해 풀면 δ ≥ (T−R)/(T−P)가 나온다. 분자는 한 번 어겨 더 얻는 몫이고 분모는 어김으로써 잃게 되는 매 기간의 몫이다.",
         counterexample:
-          "관계가 끝나는 시점이 알려져 있으면 마지막 기간에는 미래가 없어 어기는 쪽이 낫고, 그것을 알면 그 앞 기간도 같은 이유로 무너져 협력이 처음부터 서지 않습니다. 문턱을 넘어도 그렇습니다.",
+          "관계가 끝나는 시점이 알려져 있으면 마지막 기간에는 미래가 없어 어기는 쪽이 낫고, 그것을 알면 그 앞 기간도 같은 이유로 무너져 협력이 처음부터 서지 않는다. 문턱을 넘어도 그렇다.",
         boundary:
-          "위반을 알아챌 수 있고 되갚을 수 있다는 것을 전제하므로, 둘 중 하나만 빠져도 문턱 자체가 의미를 잃습니다.",
+          "위반을 알아챌 수 있고 되갚을 수 있다는 것을 전제하므로, 둘 중 하나만 빠져도 문턱 자체가 의미를 잃는다.",
       },
       {
         id: "institutions-without-enforcement",
         sectionId: "institutions",
         intuition:
-          "기구는 세계 정부처럼 대신 처벌하기보다 약속을 지키는 계산을 바꿉니다.",
+          "기구는 세계 정부처럼 대신 처벌하기보다 약속을 지키는 계산을 바꾼다.",
         workedExample:
-          "공동 위치 기록은 순찰선 위반을 보이게 하고, 정기 점검은 다음 만남을 확실하게 하며, 항만·어업 협력을 묶으면 위반으로 잃을 것이 커집니다.",
+          "공동 위치 기록은 순찰선 위반을 보이게 하고, 정기 점검은 다음 만남을 확실하게 하며, 항만·어업 협력을 묶으면 위반으로 잃을 것이 커진다.",
         boundary:
-          "조사기구가 직접 순찰선을 압류하는 것은 아닙니다. 검증과 대응 절차가 있어도 모든 합의의 준수가 보장되지는 않습니다.",
+          "조사기구가 직접 순찰선을 압류하는 것은 아니다. 검증과 대응 절차가 있어도 모든 합의의 준수가 보장되지는 않는다.",
       },
       {
         id: "relative-gains",
         sectionId: "limits",
         intuition:
-          "이익이 얼마인지뿐 아니라 누가 더 얻는지가 판단에 들어옵니다.",
+          "이익이 얼마인지뿐 아니라 누가 더 얻는지가 판단에 들어온다.",
         workedExample:
-          "항만 공동 사용으로 A국이 4, B국이 8을 얻을 때 B국의 추가 몫이 미래 해군력으로 바뀐다고 보면 A국은 자기 이익이 있어도 합의를 망설일 수 있습니다.",
+          "항만 공동 사용으로 A국이 4, B국이 8을 얻을 때 B국의 추가 몫이 미래 해군력으로 바뀐다고 보면 A국은 자기 이익이 있어도 합의를 망설일 수 있다.",
         boundary:
-          "상대가 더 얻는 모든 거래가 안보 문제가 되는 것은 아닙니다. 이익 차이가 강압 능력으로 바뀌기 어렵거나 상대가 잠재적 위협이 아니면 약해질 수 있습니다.",
+          "상대가 더 얻는 모든 거래가 안보 문제가 되는 것은 아니다. 이익 차이가 강압 능력으로 바뀌기 어렵거나 상대가 잠재적 위협이 아니면 약해질 수 있다.",
       },
       {
         id: "two-level-game",
         sectionId: "limits",
-        intuition: "협상하는 사람은 자기 나라의 거부권자들 안에 있습니다.",
+        intuition: "협상하는 사람은 자기 나라의 거부권자들 안에 있다.",
         workedExample:
-          "A국은 순찰선 2~4척, B국은 3~5척만 국내에서 통과시킬 수 있으므로 실제 합의 가능한 상한은 겹치는 3~4척입니다.",
+          "A국은 순찰선 2~4척, B국은 3~5척만 국내에서 통과시킬 수 있으므로 실제 합의 가능한 상한은 겹치는 3~4척이다.",
         boundary:
-          "좁은 국내 범위가 양보를 끌어낼 수도 있지만, 양국 범위가 겹치지 않으면 합의 자체를 막으므로 좁을수록 언제나 유리하지는 않습니다.",
+          "좁은 국내 범위가 양보를 끌어낼 수도 있지만, 양국 범위가 겹치지 않으면 합의 자체를 막으므로 좁을수록 언제나 유리하지는 않다.",
       },
     ],
     conceptStages: [
       {
         label: "01 집행자의 부재",
         relation:
-          "순찰선 위반을 대신 판정·집행할 세계 정부가 없을 때 무엇이 달라지는지 봅니다.",
+          "순찰선 위반을 대신 판정·집행할 세계 정부가 없을 때 무엇이 달라지는지 본다.",
         concepts: ["international-anarchy", "self-help-security"],
       },
       {
         label: "02 안보 딜레마",
         relation:
-          "A국의 방어용 순찰선이 B국에는 공격 능력으로 보이는 경로를 봅니다.",
+          "A국의 방어용 순찰선이 B국에는 공격 능력으로 보이는 경로를 본다.",
         concepts: ["security-dilemma"],
       },
       {
         label: "03 반복의 문턱",
         relation:
-          "R=3, T=5, P=1인 같은 사례에서 δ=0.5가 나오는 과정을 계산합니다.",
+          "R=3, T=5, P=1인 같은 사례에서 δ=0.5가 나오는 과정을 계산한다.",
         concepts: ["shadow-of-the-future"],
       },
       {
         label: "04 제도가 바꾸는 값",
         relation:
-          "검증·대응·정기 갱신·사안 연계가 판정 절차의 어느 칸을 바꾸는지 연결합니다.",
+          "검증·대응·정기 갱신·사안 연계가 판정 절차의 어느 칸을 바꾸는지 연결한다.",
         concepts: ["institutions-without-enforcement"],
       },
       {
         label: "05 계산 뒤의 한계",
         relation:
-          "A국 4 대 B국 8의 이익 격차와 2~4 대 3~5척의 국내 비준 범위를 봅니다.",
+          "A국 4 대 B국 8의 이익 격차와 2~4 대 3~5척의 국내 비준 범위를 본다.",
         concepts: ["relative-gains", "two-level-game"],
       },
     ],
@@ -208492,7 +208492,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "국제 정치를 무정부라고 부를 때 없다고 하는 것이 정확히 무엇인지 두 가지로 쓰세요.",
+          "국제 정치를 무정부라고 부를 때 없다고 하는 것은 정확히 무엇인지 두 가지로 쓰면?",
         answerChecklist: [
           "다툼을 끝내 주는 최종 판정",
           "약속을 어겼을 때의 집행",
@@ -208504,7 +208504,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "안보 딜레마가 왜 선의만으로 해소되지 않는지 설명하세요.",
+        question: "안보 딜레마는 왜 선의만으로 해소되지 않을까?",
         answerChecklist: [
           "지키는 수단이 위협하는 수단과 같음",
           "상대의 의도를 정확히 알 수 없음",
@@ -208517,7 +208517,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "어겨서 5, 함께 지켜 3, 함께 어겨 1일 때 협력이 서는 문턱을 구하세요.",
+          "어겨서 5, 함께 지켜 3, 함께 어겨 1일 때 협력이 서는 문턱은 얼마일까?",
         answerChecklist: [
           "(T−R)÷(T−P)",
           "(5−3)÷(5−1)",
@@ -208530,7 +208530,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "강제력이 없는 국제기구가 협력에 기여하는 경로를 세 가지 쓰세요.",
+          "강제력이 없는 국제기구가 협력에 기여하는 경로 세 가지는 무엇일까?",
         answerChecklist: [
           "검증으로 위반을 보이게 함",
           "정기 회의와 갱신으로 다음 만남을 확정",
@@ -208542,7 +208542,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "상대적 이득 고려가 무엇이고 언제 약해지는지 쓰세요.",
+        question: "상대적 이득 고려란 무엇이고 언제 약해질까?",
         answerChecklist: [
           "둘 다 이익이라도 누가 더 얻는지를 봄",
           "이익 격차가 미래 강압 능력으로 바뀔 수 있음",
@@ -208555,7 +208555,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "A국의 국내 비준 범위가 2~4척, B국이 3~5척일 때 합의 가능 범위와 좁은 범위의 양면성을 쓰세요.",
+          "A국의 국내 비준 범위가 2~4척, B국이 3~5척일 때 합의 가능 범위는 얼마이고, 좁은 범위에는 어떤 양면성이 있을까?",
         answerChecklist: [
           "두 범위가 겹치는 3~4척",
           "부결될 것이 분명하면 상대가 통과 가능한 쪽으로 옮겨야 함",
@@ -208568,7 +208568,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "협력이 유지되는 조건 δ ≥ (T−R)/(T−P)를 두 합의 비교에서 유도하세요.",
+          "협력이 유지되는 조건 δ ≥ (T−R)/(T−P)는 두 합의 비교에서 어떻게 유도될까?",
         answerChecklist: [
           "계속 지키면 R/(1−δ)",
           "한 번 어기면 T + δP/(1−δ)",
@@ -208581,7 +208581,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "관계가 끝나는 시점이 정해져 있으면 문턱을 넘어도 협력이 서지 않는 이유를 설명하세요.",
+          "관계가 끝나는 시점이 정해져 있으면 문턱을 넘어도 협력이 서지 않는 이유는 무엇일까?",
         answerChecklist: [
           "마지막 기간에는 미래가 없음",
           "그 기간에는 어기는 쪽이 유리",
@@ -208594,7 +208594,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "합의가 지켜지지 않을 때 합의문 대신 무엇을 바꿔야 하는지 문턱 식의 각 항과 연결해 쓰세요.",
+          "합의가 지켜지지 않을 때 합의문 대신 무엇을 바꿔야 하는지 문턱 식의 각 항과 연결하면?",
         answerChecklist: [
           "검증을 강화해 위반을 보이게",
           "갱신 주기를 줄여 다음 만남의 몫을 키움",
@@ -208610,7 +208610,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "해협 순찰선 합의가 강제 없이 유지될 수 있는 조건과, 그 계산만으로 해결되지 않는 한계를 함께 쓰세요.",
+          "해협 순찰선 합의가 강제 없이 유지될 수 있는 조건과, 그 계산만으로 해결되지 않는 한계는 무엇일까?",
         answerChecklist: [
           "위반을 확인할 수 있음",
           "위반에 대응할 수 있음",
@@ -208631,15 +208631,15 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Robert Jervis · Cooperation Under the Security Dilemma (1978)",
         href: "https://www.cambridge.org/core/journals/world-politics/article/abs/cooperation-under-the-security-dilemma/C8907431CCEFEFE762BFCA32F091C526",
         problem:
-          "무정부 상태가 전쟁을 가능하게 한다는 것은 오래 지적되었지만, 현상에 만족하는 국가들끼리도 서로 인정하는 공동 이익에 이르지 못하는 이유는 정리되어 있지 않았습니다.",
+          "무정부 상태가 전쟁을 가능하게 한다는 점은 오래 지적되었지만, 현상에 만족하는 국가들끼리도 서로 인정하는 공동 이익에 이르지 못하는 이유는 정리되어 있지 않았다.",
         contribution:
-          "국제법을 만들고 집행할 기관이 없으므로 협력 정책이 상대의 선택에 따라 재앙이 될 수 있다는 구조를 사슴 사냥과 죄수의 딜레마로 정리하고, 국내 사회에는 없는 문제로 안보 딜레마를 규정했습니다. 협력 가능성을 높이는 조건으로 상호 협력의 이득을 키우는 것, 배신의 이득을 줄이고 상호 배신의 비용을 키우는 것, 상대가 협력하리라는 기대를 높이는 것 셋을 들었습니다.",
+          "국제법을 만들고 집행할 기관이 없으므로 협력 정책이 상대의 선택에 따라 재앙이 될 수 있다는 구조를 사슴 사냥과 죄수의 딜레마로 정리하고, 국내 사회에는 없는 문제로 안보 딜레마를 규정했다. 협력 가능성을 높이는 조건으로 상호 협력의 이득을 키우는 것, 배신의 이득을 줄이고 상호 배신의 비용을 키우는 것, 상대가 협력하리라는 기대를 높이는 것 셋을 들었다.",
         assumptions:
-          "국가를 하나의 행위자로 두고 선호를 순서로만 다루며, 방어 수단과 공격 수단이 구별되는 정도를 핵심 변수로 봅니다.",
+          "국가를 하나의 행위자로 두고 선호를 순서로만 다루며, 방어 수단과 공격 수단이 구별되는 정도를 핵심 변수로 본다.",
         evidenceScope:
-          "World Politics 30권 2호 167~214쪽에 실린 이론 논문입니다. 역사적 사례를 예시로 들지만 통제된 비교 연구가 아닙니다.",
+          "World Politics 30권 2호 167~214쪽에 실린 이론 논문이다. 역사적 사례를 예시로 들지만 통제된 비교 연구가 아니다.",
         notClaim:
-          "국제 협력이 불가능하다는 주장이 아니며 논문의 후반부가 오히려 협력을 쉽게 만드는 조건을 다룹니다. 또 이 글에 실린 문턱 식은 이 논문에 있는 것이 아니라 반복 게임의 표준 분석을 직접 전개한 것이며, 논문이 든 세 조건이 그 식의 비교정학과 대응한다는 점만 본문에서 지적했습니다.",
+          "국제 협력이 불가능하다는 주장이 아니며 논문의 후반부가 오히려 협력을 쉽게 만드는 조건을 다룬다. 또 이 글에 실린 문턱 식은 이 논문에 있는 것이 아니라 반복 게임의 표준 분석을 직접 전개한 것이며, 논문이 든 세 조건이 그 식의 비교정학과 대응한다는 점만 본문에서 지적했다.",
         sectionId: "security-dilemma",
       },
       {
@@ -208647,15 +208647,15 @@ export const ARTICLE_LEARNING: Readonly<
           "Robert Axelrod · Robert O. Keohane · Achieving Cooperation under Anarchy (1985)",
         href: "https://www.cambridge.org/core/journals/world-politics/article/abs/achieving-cooperation-under-anarchy-strategies-and-institutions/706B24B2FB4525D661BEB5E954D6DC49",
         problem:
-          "국가들 위에 강제자가 없을 때 반복 전략과 국제 제도가 어떤 조건에서 협력을 가능하게 하는지를 함께 설명해야 했습니다.",
+          "국가들 위에 강제자가 없을 때 반복 전략과 국제 제도가 어떤 조건에서 협력을 가능하게 하는지를 함께 설명해야 했다.",
         contribution:
-          "이해관계의 상호성, 미래의 그림자, 참여자 수를 핵심 조건으로 두고 인식·전략·사안 연계와 제도가 상호작용 맥락 자체를 바꿀 수 있다고 설명했습니다.",
+          "이해관계의 상호성, 미래의 그림자, 참여자 수를 핵심 조건으로 두고 인식·전략·사안 연계와 제도가 상호작용 맥락 자체를 바꿀 수 있다고 설명했다.",
         assumptions:
-          "행위자들이 장래 결과를 고려하고, 반복과 상호주의에 반응하며, 제도와 사안 연계를 전략적으로 만들 수 있다고 둡니다.",
+          "행위자들이 장래 결과를 고려하고, 반복과 상호주의에 반응하며, 제도와 사안 연계를 전략적으로 만들 수 있다고 둔다.",
         evidenceScope:
-          "World Politics 38권 1호 226~254쪽에 실린 이론 논문입니다. 본문의 네 단계 판정 화면은 논문 원문의 알고리즘이 아니라 학습용 재구성입니다.",
+          "World Politics 38권 1호 226~254쪽에 실린 이론 논문이다. 본문의 네 단계 판정 화면은 논문 원문의 알고리즘이 아니라 학습용 재구성이다.",
         notClaim:
-          "국제 제도가 세계 정부처럼 모든 약속을 강제한다거나, 제도가 존재하기만 하면 협력이 자동으로 생긴다는 주장이 아닙니다.",
+          "국제 제도가 세계 정부처럼 모든 약속을 강제한다거나, 제도가 존재하기만 하면 협력이 자동으로 생긴다는 주장이 아니다.",
         sectionId: "institutions",
       },
       {
@@ -208663,15 +208663,15 @@ export const ARTICLE_LEARNING: Readonly<
           "Joseph M. Grieco · Anarchy and the Limits of Cooperation (1988)",
         href: "https://doi.org/10.1017/S0020818300027715",
         problem:
-          "부정행위 감시와 반복만으로 국가 간 협력의 어려움을 모두 설명할 수 있는지가 쟁점이었습니다.",
+          "부정행위 감시와 반복만으로 국가 간 협력의 어려움을 모두 설명할 수 있는지가 쟁점이었다.",
         contribution:
-          "국가가 자기의 절대 이익뿐 아니라 상대가 더 얻는 몫과 그에 따른 힘의 변화를 걱정할 수 있다는 현실주의 비판을 제시했습니다.",
+          "국가가 자기의 절대 이익뿐 아니라 상대가 더 얻는 몫과 그에 따른 힘의 변화를 걱정할 수 있다는 현실주의 비판을 제시했다.",
         assumptions:
-          "국가가 생존과 자율성을 중시하고, 상대의 추가 이익이 미래의 상대적 능력으로 바뀔 가능성을 고려한다고 둡니다.",
+          "국가가 생존과 자율성을 중시하고, 상대의 추가 이익이 미래의 상대적 능력으로 바뀔 가능성을 고려한다고 둔다.",
         evidenceScope:
-          "International Organization 42권 3호 485~507쪽에 실린 이론 논문입니다. 본문의 A국 4, B국 8은 가상 값입니다.",
+          "International Organization 42권 3호 485~507쪽에 실린 이론 논문이다. 본문의 A국 4, B국 8은 가상 값이다.",
         notClaim:
-          "모든 이익 격차가 협력을 막는다는 확정적 실증 결론이 아닙니다. 상대적 이득의 범위와 중요성을 두고 이후 반론과 조건부 해석이 이어졌습니다.",
+          "모든 이익 격차가 협력을 막는다는 확정적 실증 결론이 아니다. 상대적 이득의 범위와 중요성을 두고 이후 반론과 조건부 해석이 이어졌다.",
         sectionId: "limits",
       },
       {
@@ -208679,62 +208679,62 @@ export const ARTICLE_LEARNING: Readonly<
           "Robert D. Putnam · Diplomacy and Domestic Politics: The Logic of Two-Level Games (1988)",
         href: "https://www.cambridge.org/core/journals/international-organization/article/abs/diplomacy-and-domestic-politics-the-logic-of-twolevel-games/B2E11FB757C4465C4097015BD421035F",
         problem:
-          "국제 협상 결과가 국내 선호·연합·제도와 얽히는 과정을 국가 중심 설명만으로는 충분히 다루기 어려웠습니다.",
+          "국제 협상 결과가 국내 선호·연합·제도와 얽히는 과정을 국가 중심 설명만으로는 충분히 다루기 어려웠다.",
         contribution:
-          "지도자가 국제 협상과 국내 비준이라는 두 게임을 동시에 치르며, 국내에서 통과 가능한 범위가 협상 전략과 결과를 바꾼다는 이론을 제시했습니다.",
+          "지도자가 국제 협상과 국내 비준이라는 두 게임을 동시에 치르며, 국내에서 통과 가능한 범위가 협상 전략과 결과를 바꾼다는 이론을 제시했다.",
         assumptions:
-          "국제 합의에 형식적 또는 비형식적 국내 비준이 필요하고, 협상 대표가 양쪽 제약을 함께 고려한다고 둡니다.",
+          "국제 합의에 형식적 또는 비형식적 국내 비준이 필요하고, 협상 대표가 양쪽 제약을 함께 고려한다고 둔다.",
         evidenceScope:
-          "International Organization 42권 3호 427~460쪽에 실린 이론 논문입니다. 본문의 2~4척과 3~5척은 가상 범위입니다.",
+          "International Organization 42권 3호 427~460쪽에 실린 이론 논문이다. 본문의 2~4척과 3~5척은 가상 범위다.",
         notClaim:
-          "국내 통과 가능 범위가 좁을수록 언제나 협상력이 커진다는 뜻이 아닙니다. 양국 범위가 겹치지 않으면 합의가 불가능해질 수 있습니다.",
+          "국내 통과 가능 범위가 좁을수록 언제나 협상력이 커진다는 뜻이 아니다. 양국 범위가 겹치지 않으면 합의가 불가능해질 수 있다.",
         sectionId: "limits",
       },
     ],
   },
   "legal-system/what-makes-law-law": {
     entryNote:
-      "가상 도시의 과속 고지서와 공무원의 개인 문자를 비교합니다. 같은 10만 원 요구를 법적 효력, 법치의 작동, 도덕적 정당성이라는 세 질문으로 나눕니다.",
+      "가상 도시의 과속 고지서와 공무원의 개인 문자를 나란히 놓고, 같은 10만 원 요구를 법적 효력, 법치의 작동, 도덕적 정당성이라는 세 질문으로 나눈다.",
     coreIdea:
-      "법적 요구인지 여부는 그 요구를 만들 권한과 절차가 법체계의 최종 기준까지 이어지는지에서 갈리고, 사람이 미리 행동을 맞출 수 있는지는 공개성·명확성·장래성·집행 일치 같은 법치의 조건에서 갈립니다. 두 판단을 통과해도 내용이 정당하고 복종할 이유가 있는지는 별도로 물어야 합니다.",
+      "법적 요구인지 여부는 그 요구를 만들 권한과 절차가 법체계의 최종 기준까지 이어지는지에서 갈리고, 사람이 미리 행동을 맞출 수 있는지는 공개성·명확성·장래성·집행 일치 같은 법치의 조건에서 갈린다. 두 판단을 통과해도 내용이 정당하고 복종할 이유가 있는지는 별도로 물어야 한다.",
     assumedKnowledge: [
       {
         id: "coercion-monopoly",
-        role: "힘이 한 곳에 몰려 있다는 사실에서 출발해 그 힘이 어떤 형태로 나오는지를 묻습니다.",
+        role: "힘이 한 곳에 몰려 있다는 사실에서 출발해 그 힘이 어떤 형태로 나오는지를 묻는다.",
       },
       {
         id: "constitution-as-coordination",
-        role: "선이 뚜렷하고 미리 알려져야 판단이 모인다는 구조를 형식 조건의 근거로 씁니다.",
+        role: "선이 뚜렷하고 미리 알려져야 판단이 모인다는 구조를 형식 조건의 근거로 쓴다.",
       },
       {
         id: "delegation-necessity",
-        role: "법률이 뼈대만 정하고 나머지를 맡긴다는 구조가 사슬의 중간 칸을 만듭니다.",
+        role: "법률이 뼈대만 정하고 나머지를 맡긴다는 구조가 사슬의 중간 칸을 만든다.",
       },
     ],
     introducedHere: [
       {
         id: "law-vs-command",
-        role: "힘의 크기가 아니라 공개된 권한과 절차의 경로로 두 요구를 구분합니다.",
+        role: "힘의 크기가 아니라 공개된 권한과 절차의 경로로 두 요구를 구분한다.",
       },
       {
         id: "chain-of-validity",
-        role: "개별 고지서에서 시 규칙·법률·헌법으로 권한의 근거를 거슬러 갑니다.",
+        role: "개별 고지서에서 시 규칙·법률·헌법으로 권한의 근거를 거슬러 간다.",
       },
       {
         id: "rule-of-recognition",
-        role: "헌법 위의 비밀 문서가 아니라 공직자들이 실제로 쓰는 공통 기준에서 근거 질문이 멈춘다고 설명합니다.",
+        role: "헌법 위의 비밀 문서가 아니라 공직자들이 실제로 쓰는 공통 기준에서 근거 질문이 멈춘다고 설명한다.",
       },
       {
         id: "formal-legality-conditions",
-        role: "풀러의 여덟 원칙을 순서 없는 법치 점검표로 적용합니다.",
+        role: "풀러의 여덟 원칙을 순서 없는 법치 점검표로 적용한다.",
       },
       {
         id: "congruence-of-text-and-enforcement",
-        role: "그 목록 가운데 문서가 아니라 집행을 봐야 판정되는 항목을 따로 다룹니다.",
+        role: "그 목록 가운데 문서가 아니라 집행을 봐야 판정되는 항목을 따로 다룬다.",
       },
       {
         id: "law-as-expectation-infrastructure",
-        role: "공개되고 안정된 규칙이 행동 예측을 가능하게 하면서도 도덕적 정당성을 자동으로 보증하지는 않는다고 구분합니다.",
+        role: "공개되고 안정된 규칙이 행동 예측을 가능하게 하면서도 도덕적 정당성을 자동으로 보증하지는 않는다고 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -208742,78 +208742,78 @@ export const ARTICLE_LEARNING: Readonly<
         id: "law-vs-command",
         sectionId: "command-vs-law",
         intuition:
-          "차이를 만드는 것은 불이익의 크기가 아니라 누가 어떤 공개된 권한과 절차 안에서 요구했는지입니다.",
+          "차이를 만드는 것은 불이익의 크기가 아니라 누가 어떤 공개된 권한과 절차 안에서 요구했는지다.",
         workedExample:
-          "시청 고지서는 앞서 공개된 규칙과 부과 권한을 가리키고 이의 절차를 열어 두지만, 공무원의 개인 계좌 요구는 그 경로가 없습니다.",
+          "시청 고지서는 앞서 공개된 규칙과 부과 권한을 가리키고 이의 절차를 열어 두지만, 공무원의 개인 계좌 요구에는 그 경로가 없다.",
         boundary:
-          "판결·허가·고지처럼 한 사람에게 향한 결정도 일반 규칙 아래 권한 있는 기관이 내렸다면 법적일 수 있으므로, 개별적이라는 이유만으로 협박과 같다고 볼 수 없습니다.",
+          "판결·허가·고지처럼 한 사람에게 향한 결정도 일반 규칙 아래 권한 있는 기관이 내렸다면 법적일 수 있으므로, 개별적이라는 이유만으로 협박과 같다고 볼 수 없다.",
       },
       {
         id: "chain-of-validity",
         sectionId: "validity-chain",
         intuition:
-          "개별 결정의 법적 효력을 확인하려면 그 결정을 만들 권한과 절차를 위로 거슬러 가야 합니다.",
+          "개별 결정의 법적 효력을 확인하려면 그 결정을 만들 권한과 절차를 위로 거슬러 가야 한다.",
         workedExample:
-          "10만 원 고지서에서 시 규칙, 법률, 헌법과 입법 절차로 올라가며 각 단계의 권한 범위와 절차 준수를 확인합니다.",
+          "10만 원 고지서에서 시 규칙, 법률, 헌법과 입법 절차로 올라가며 각 단계의 권한 범위와 절차 준수를 확인한다.",
         boundary:
-          "권한 경로가 이어진다는 사실은 법적 효력을 뒷받침하지만 금액과 내용이 공정하거나 복종할 도덕적 이유가 있다는 결론은 아닙니다.",
+          "권한 경로가 이어진다는 사실은 법적 효력을 뒷받침하지만 금액과 내용이 공정하거나 복종할 도덕적 이유가 있다는 결론은 아니다.",
       },
       {
         id: "rule-of-recognition",
         sectionId: "validity-chain",
         intuition:
-          "헌법 위의 비밀 문서를 찾는 대신 공직자들이 법을 가릴 때 공통으로 쓰는 기준을 봅니다.",
+          "헌법 위의 비밀 문서를 찾는 대신 공직자들이 법을 가릴 때 공통으로 쓰는 기준을 본다.",
         workedExample:
-          "법원·의회·행정부가 헌법과 적법한 입법을 실제 판단의 기준으로 받아들이고 쓰는 관행이 승인의 규칙을 이룹니다.",
+          "법원·의회·행정부가 헌법과 적법한 입법을 실제 판단의 기준으로 받아들이고 쓰는 관행이 승인의 규칙을 이룬다.",
         boundary:
-          "국가마다 최종 기준의 구성은 다를 수 있고 체제 전환기에는 어느 기준을 공통으로 받아들이는지 충돌할 수 있습니다.",
+          "국가마다 최종 기준의 구성은 다를 수 있고 체제 전환기에는 어느 기준을 공통으로 받아들이는지 충돌할 수 있다.",
       },
       {
         id: "formal-legality-conditions",
         sectionId: "form-conditions",
         intuition:
-          "절차를 다 밟아 만들어도 아무도 맞춰 행동할 수 없는 규범이 있습니다.",
+          "절차를 다 밟아 만들어도 아무도 맞춰 행동할 수 없는 규범이 있다.",
         workedExample:
-          "속도 규칙을 숨기거나, 뒤늦게 과거 운전에 적용하거나, '적당히 빠르면'이라고만 쓰거나, 문서와 다르게 단속하면 민은 행동을 미리 맞추기 어렵습니다.",
+          "속도 규칙을 숨기거나, 뒤늦게 과거 운전에 적용하거나, '적당히 빠르면'이라고만 쓰거나, 문서와 다르게 단속하면 민은 행동을 미리 맞추기 어렵다.",
         boundary:
-          "여덟 원칙은 순서대로 통과하는 알고리즘도 모든 법의 보편적 필요충분조건도 아닙니다. 특히 제정된 일반 규칙을 통해 통치하는 방식의 질을 평가합니다.",
+          "여덟 원칙은 순서대로 통과하는 알고리즘도 모든 법의 보편적 필요충분조건도 아니다. 특히 제정된 일반 규칙을 통해 통치하는 방식의 질을 평가한다.",
       },
       {
         id: "congruence-of-text-and-enforcement",
         sectionId: "form-conditions",
         intuition:
-          "조문을 읽고 맞춘 행동이 빗나가면 사람들은 조문 대신 집행을 읽습니다.",
+          "조문을 읽고 맞춘 행동이 빗나가면 사람들은 조문 대신 집행을 읽는다.",
         workedExample:
-          "문서에는 시속 50km라고 적고 실제로는 담당자의 기분에 따라 단속하면 운전자는 법문보다 단속 관행을 눈치 보게 됩니다.",
+          "문서에는 시속 50km라고 적고 실제로는 담당자의 기분에 따라 단속하면 운전자는 법문보다 단속 관행을 눈치 보게 된다.",
         boundary:
-          "모든 집행 차이가 곧 위법이라는 뜻은 아닙니다. 개별 사안을 판단하는 재량과 공식 규칙에 대한 지속적인 불일치를 구분해야 합니다.",
+          "모든 집행 차이가 곧 위법이라는 뜻은 아니다. 개별 사안을 판단하는 재량과 공식 규칙에 대한 지속적인 불일치를 구분해야 한다.",
       },
       {
         id: "law-as-expectation-infrastructure",
         sectionId: "why-form-matters",
         intuition:
-          "규칙을 미리 알고 이해할 수 있어야 사람은 벌을 피하거나 권리를 행사하는 선택을 할 수 있습니다.",
+          "규칙을 미리 알고 이해할 수 있어야 사람은 벌을 피하거나 권리를 행사하는 선택을 할 수 있다.",
         workedExample:
-          "1월 1일 공개된 시속 50km 기준이 2월 1일부터 적힌 대로 집행되면 민은 2월 10일의 속도를 미리 선택할 수 있습니다.",
+          "1월 1일 공개된 시속 50km 기준이 2월 1일부터 적힌 대로 집행되면 민은 2월 10일의 속도를 미리 선택할 수 있다.",
         boundary:
-          "예측 가능성은 법치의 중요한 가치지만, 형식 조건을 갖춘 부당한 규칙도 가능하므로 내용의 도덕적 정당성을 따로 물어야 합니다.",
+          "예측 가능성은 법치의 중요한 가치지만, 형식 조건을 갖춘 부당한 규칙도 가능하므로 내용의 도덕적 정당성을 따로 물어야 한다.",
       },
     ],
     conceptStages: [
       {
         label: "00 같은 요구",
-        relation: "시청 고지서와 개인 문자를 권한과 절차의 경로로 구분합니다.",
+        relation: "시청 고지서와 개인 문자를 권한과 절차의 경로로 구분한다.",
         concepts: ["law-vs-command"],
       },
       {
         label: "01 효력",
-        relation: "고지서에서 공직자의 공통 기준까지 근거를 따라갑니다.",
+        relation: "고지서에서 공직자의 공통 기준까지 근거를 따라간다.",
         concepts: ["chain-of-validity", "rule-of-recognition"],
       },
       {
         label: "02 법치",
         relation:
-          "효력 있는 규칙을 사람이 미리 따를 수 있는지 여덟 방향에서 확인합니다.",
+          "효력 있는 규칙을 사람이 미리 따를 수 있는지 여덟 방향에서 확인한다.",
         concepts: [
           "formal-legality-conditions",
           "congruence-of-text-and-enforcement",
@@ -208821,7 +208821,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 세 판단",
-        relation: "법적 효력·법치의 작동·도덕적 정당성을 서로 분리합니다.",
+        relation: "법적 효력·법치의 작동·도덕적 정당성을 서로 분리한다.",
         concepts: ["law-as-expectation-infrastructure"],
       },
     ],
@@ -208829,7 +208829,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "공무원의 개인 문자와 시청 고지서를 가르는 핵심을 설명하세요.",
+          "공무원의 개인 문자와 시청 고지서를 가르는 핵심은 무엇인가?",
         answerChecklist: [
           "고지서를 만들 공개된 권한과 기준이 있음",
           "담당 기관도 정해진 범위와 절차에 묶임",
@@ -208842,7 +208842,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "과태료 처분의 효력 근거를 위로 거슬러 올라가며 한 칸씩 쓰세요.",
+          "과태료 처분의 효력 근거를 위로 거슬러 올라가면 각 칸에는 무엇이 놓일까?",
         answerChecklist: [
           "고지서가 시 규칙의 부과 조건과 권한을 가리킴",
           "시 규칙이 법률의 위임 범위 안에 있어야 함",
@@ -208855,7 +208855,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "하트의 승인 규칙이 헌법 위의 비밀 문서가 아닌 이유를 설명하세요.",
+          "하트의 승인 규칙이 헌법 위의 비밀 문서가 아닌 이유는 무엇인가?",
         answerChecklist: [
           "법원·의회·행정부 공직자의 공통 기준임",
           "헌법과 적법한 입법을 실제 판단에 사용함",
@@ -208868,7 +208868,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "풀러의 여덟 원칙을 쓰고 이 목록을 알고리즘처럼 읽으면 안 되는 이유를 적으세요.",
+          "풀러의 여덟 원칙은 무엇이며, 이 목록을 알고리즘처럼 읽으면 안 되는 이유는 무엇인가?",
         answerChecklist: [
           "일반성·공개성·장래성·명확성",
           "무모순·이행 가능성·안정성·집행 일치",
@@ -208880,7 +208880,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "조문과 집행이 어긋나면 무슨 일이 생기는지 쓰세요.",
+        question: "조문과 집행이 어긋나면 무슨 일이 생길까?",
         answerChecklist: [
           "조문을 읽고 맞춘 행동이 빗나감",
           "사람들이 집행 관행을 읽게 됨",
@@ -208893,7 +208893,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "법적 효력과 법치의 작동과 도덕적 정당성을 각각 한 문장으로 구분하세요.",
+          "법적 효력, 법치의 작동, 도덕적 정당성을 각각 한 문장으로 어떻게 구분할까?",
         answerChecklist: [
           "법적 효력은 권한과 절차의 경로를 묻는 판단",
           "법치의 작동은 사람이 규칙을 보고 미리 행동을 맞출 수 있는지 묻는 판단",
@@ -208906,7 +208906,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "권한 없는 공무원이 공개적이고 명확한 규칙을 집행한 사례를 세 가지 판단으로 분석하세요.",
+          "권한 없는 공무원이 공개적이고 명확한 규칙을 집행했다면 세 가지 판단은 각각 어떻게 될까?",
         answerChecklist: [
           "공개성과 명확성만 보면 행동 안내 가능성은 있음",
           "권한과 절차의 경로가 없어 법적 효력은 인정하기 어려움",
@@ -208919,7 +208919,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "승인의 규칙이 체제 전환기에는 불분명해질 수 있는 이유를 설명하세요.",
+          "승인의 규칙이 체제 전환기에는 불분명해질 수 있는 이유는 무엇인가?",
         answerChecklist: [
           "승인의 규칙은 공직자들이 실제로 쓰는 공통 기준임",
           "서로 다른 헌법이나 기관을 기준으로 삼을 수 있음",
@@ -208932,7 +208932,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "개별 판결이나 허가도 법적일 수 있다는 점과 일반성 원칙을 함께 설명하세요.",
+          "개별 판결이나 허가도 법적일 수 있다는 점은 일반성 원칙과 어떻게 함께 설명될까?",
         answerChecklist: [
           "개별 결정 자체는 특정인을 향할 수 있음",
           "그 결정을 내릴 권한과 판단 기준은 일반 규칙에서 나옴",
@@ -208945,7 +208945,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "앞 시리즈의 일선 재량이 집행 일치 조건과 어떻게 만나는지 설명하세요.",
+          "앞 시리즈의 일선 재량은 집행 일치 조건과 어떻게 만날까?",
         answerChecklist: [
           "규칙이 모든 순서를 정해 주지 않음",
           "창구의 요령이 쌓여 실제 정책이 됨",
@@ -208961,15 +208961,15 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Stanford Encyclopedia of Philosophy · The Nature of Law",
         href: "https://plato.stanford.edu/entries/lawphil-nature/",
         problem:
-          "법을 주권자의 명령과 위협으로만 설명하면 계약·유언처럼 권한을 주는 규칙과 법을 만들고 판정하는 규칙을 충분히 설명하기 어렵습니다.",
+          "법을 주권자의 명령과 위협으로만 설명하면 계약·유언처럼 권한을 주는 규칙과 법을 만들고 판정하는 규칙을 충분히 설명하기 어렵다.",
         contribution:
-          "하트의 1차·2차 규칙 구분과 명령설의 한계를 정리해, 법적 요구를 불이익의 크기가 아니라 권한과 절차의 구조로 보게 합니다.",
+          "하트의 1차·2차 규칙 구분과 명령설의 한계를 정리해, 법적 요구를 불이익의 크기가 아니라 권한과 절차의 구조로 보게 한다.",
         assumptions:
-          "본문은 여러 법철학 이론 가운데 하트와 풀러의 구분을 입문용 지도에 사용합니다.",
+          "본문은 여러 법철학 이론 가운데 하트와 풀러의 구분을 입문용 지도에 사용한다.",
         evidenceScope:
-          "Stanford Encyclopedia of Philosophy의 법의 본성 항목을 확인했습니다. 특정 국가의 과태료 제도를 설명하는 자료는 아닙니다.",
+          "Stanford Encyclopedia of Philosophy의 법의 본성 항목을 확인했다. 특정 국가의 과태료 제도를 설명하는 자료는 아니다.",
         notClaim:
-          "모든 법적 결정이 일반 문장이어야 한다거나 강제가 법과 무관하다는 뜻이 아닙니다.",
+          "모든 법적 결정이 일반 문장이어야 한다거나 강제가 법과 무관하다는 뜻이 아니다.",
         sectionId: "command-vs-law",
       },
       {
@@ -208977,91 +208977,91 @@ export const ARTICLE_LEARNING: Readonly<
           "Stanford Encyclopedia of Philosophy · Legal Positivism (Leslie Green · Thomas Adams)",
         href: "https://plato.stanford.edu/entries/legal-positivism/",
         problem:
-          "무엇이 어떤 규범을 법으로 만드는지를 물을 때, 그 답이 규범의 내용에 대한 평가를 포함해야 하는지가 오래 다투어졌습니다.",
+          "무엇이 어떤 규범을 법으로 만드는지를 물을 때, 그 답이 규범의 내용에 대한 평가를 포함해야 하는지가 오래 다투어졌다.",
         contribution:
-          "효력의 근거를 사회적 사실에서 찾는 입장을 정리하고, 최상위 기준인 승인의 규칙이 공직자들의 관행으로만 존재한다는 구조를 설명합니다. 그래서 효력의 최종 기준은 법규범도 전제된 규범도 아니라 실제로 실행되고 있기 때문에만 존재하는 사회적 규칙이 됩니다.",
+          "효력의 근거를 사회적 사실에서 찾는 입장을 정리하고, 최상위 기준인 승인의 규칙이 공직자들의 관행으로만 존재한다는 구조를 설명한다. 그래서 효력의 최종 기준은 법규범도 전제된 규범도 아니라 실제로 실행되고 있기 때문에만 존재하는 사회적 규칙이 된다.",
         assumptions:
-          "법체계에 최상위 기준이 하나로 특정된다고 보며, 효력 판단과 내용에 대한 평가를 분리할 수 있다고 둡니다.",
+          "법체계에 최상위 기준이 하나로 특정된다고 보며, 효력 판단과 내용에 대한 평가를 분리할 수 있다고 둔다.",
         evidenceScope:
-          "2003년 초판, 2025년 10월 10일 개정된 백과사전 항목이며 공개 전문을 확인했습니다. 한 입장의 정리이며 반대 입장도 같은 항목 안에 소개되어 있습니다.",
+          "2003년 초판, 2025년 10월 10일 개정된 백과사전 항목이며 공개 전문을 확인했다. 한 입장의 정리이며 반대 입장도 같은 항목 안에 소개되어 있다.",
         notClaim:
-          "형식과 절차만 갖추면 어떤 내용이든 따라야 한다는 주장이 아닙니다. 효력의 근거를 사실에서 찾는 것과, 효력 있는 규범을 따라야 하는지를 판단하는 것은 다른 물음이며 이 항목도 둘을 구분합니다.",
+          "형식과 절차만 갖추면 어떤 내용이든 따라야 한다는 주장이 아니다. 효력의 근거를 사실에서 찾는 것과, 효력 있는 규범을 따라야 하는지를 판단하는 것은 다른 물음이며 이 항목도 둘을 구분한다.",
         sectionId: "validity-chain",
       },
       {
         title: "Stanford Encyclopedia of Philosophy · The Rule of Law",
         href: "https://plato.stanford.edu/entries/rule-of-law/",
         problem:
-          "권한과 절차를 거쳐 만든 규칙도 숨겨져 있거나 소급 적용되거나 자의적으로 집행되면 시민이 행동을 미리 맞추기 어렵습니다.",
+          "권한과 절차를 거쳐 만든 규칙도 숨겨져 있거나 소급 적용되거나 자의적으로 집행되면 시민이 행동을 미리 맞추기 어렵다.",
         contribution:
-          "풀러의 일반성·공개성·장래성·명확성·무모순·이행 가능성·안정성·집행 일치라는 여덟 원칙과 그 적용 범위를 정리합니다.",
+          "풀러의 일반성·공개성·장래성·명확성·무모순·이행 가능성·안정성·집행 일치라는 여덟 원칙과 그 적용 범위를 정리한다.",
         assumptions:
-          "여덟 원칙은 특히 제정된 일반 규칙을 통해 통치하는 방식에 적용합니다.",
+          "여덟 원칙은 특히 제정된 일반 규칙을 통해 통치하는 방식에 적용한다.",
         evidenceScope:
-          "2026년 개정된 백과사전 항목의 Rule by General Norms와 Formal Legality 절을 확인했습니다.",
+          "2026년 개정된 백과사전 항목의 Rule by General Norms와 Formal Legality 절을 확인했다.",
         notClaim:
-          "여덟 원칙이 모든 법의 보편적 필요충분조건이거나 항목 하나의 작은 결함이 법적 효력을 자동으로 없앤다는 뜻이 아닙니다.",
+          "여덟 원칙이 모든 법의 보편적 필요충분조건이거나 항목 하나의 작은 결함이 법적 효력을 자동으로 없앤다는 뜻이 아니다.",
         sectionId: "form-conditions",
       },
       {
         title: "Lon L. Fuller · The Morality of Law (Yale University Press)",
         href: "https://yalebooks.yale.edu/book/9780300010701/the-morality-of-law/",
         problem:
-          "풀러의 원칙을 예측 가능성을 높이는 행정 효율 목록으로만 읽으면 법과 도덕의 관계를 다룬 원래 논지를 놓칩니다.",
+          "풀러의 원칙을 예측 가능성을 높이는 행정 효율 목록으로만 읽으면 법과 도덕의 관계를 다룬 원래 논지를 놓친다.",
         contribution:
-          "공개된 규칙에 따라 사람을 다루는 방식을 법의 내적 도덕성이라는 문제 안에 놓습니다.",
+          "공개된 규칙에 따라 사람을 다루는 방식을 법의 내적 도덕성이라는 문제 안에 놓는다.",
         assumptions:
-          "출판사 서지는 책의 주제와 판본을 확인하는 용도로만 사용하고 세부 논증은 SEP 정리와 함께 읽습니다.",
-        evidenceScope: "Yale University Press의 책 소개와 서지 정보입니다.",
+          "출판사 서지는 책의 주제와 판본을 확인하는 용도로만 사용하고 세부 논증은 SEP 정리와 함께 읽는다.",
+        evidenceScope: "Yale University Press의 책 소개와 서지 정보다.",
         notClaim:
-          "여덟 원칙을 충족한 규칙의 내용이 곧 정의롭다는 뜻은 아닙니다.",
+          "여덟 원칙을 충족한 규칙의 내용이 곧 정의롭다는 뜻은 아니다.",
         sectionId: "why-form-matters",
       },
     ],
   },
   "legal-system/rules-standards-and-interpretation": {
     entryNote:
-      "앞 글이 명확성 조건을 두고 회색이 있느냐가 아니라 얼마나 넓으냐를 봐야 한다고 적었습니다. 여기서는 그 회색을 누가 언제 메우는지를 봅니다.",
+      "앞 글은 명확성 조건을 두고 회색이 있느냐가 아니라 얼마나 넓으냐를 봐야 한다고 적었다. 여기서는 그 회색을 누가 언제 메우는지를 본다.",
     coreIdea:
-      "법은 구체적인 답을 행동 전에 규칙으로 정하거나, 사건이 생긴 뒤 기준으로 정할 수 있습니다. 반복이 많고 고정선의 어긋남이 작으면 규칙이 유리하고, 사건마다 사정 차이가 크면 기준이 유리합니다. 어느 쪽을 택해도 해석은 남습니다.",
+      "법은 구체적인 답을 행동 전에 규칙으로 정하거나, 사건이 생긴 뒤 기준으로 정할 수 있다. 반복이 많고 고정선의 어긋남이 작으면 규칙이 유리하고, 사건마다 사정 차이가 크면 기준이 유리하다. 어느 쪽을 택해도 해석은 남는다.",
     assumedKnowledge: [
       {
         id: "formal-legality-conditions",
-        role: "명확성과 소급 금지 조건을 이 글의 출발점이자 유추 금지의 근거로 씁니다.",
+        role: "명확성과 소급 금지 조건을 이 글의 출발점이자 유추 금지의 근거로 쓴다.",
       },
       {
         id: "congruence-of-text-and-enforcement",
-        role: "해석이 조문에서 멀어질 때 무엇이 위태로워지는지를 재는 데 씁니다.",
+        role: "해석이 조문에서 멀어질 때 무엇이 위태로워지는지를 재는 데 쓴다.",
       },
       {
         id: "rules-versus-discretion",
-        role: "집행 조직의 재량 문제와 조문 형태의 문제를 구분하는 데 씁니다.",
+        role: "집행 조직의 재량 문제와 조문 형태의 문제를 구분하는 데 쓴다.",
       },
     ],
     introducedHere: [
       {
         id: "rules-versus-standards-timing",
-        role: "두 방식을 가르는 것이 시점 하나임을 세웁니다.",
+        role: "두 방식을 가르는 것이 시점 하나임을 세운다.",
       },
       {
         id: "rule-standard-cost-tradeoff",
-        role: "어느 쪽이 싼지를 사안 수로 계산합니다.",
+        role: "어느 쪽이 싼지를 사안 수로 계산한다.",
       },
       {
         id: "core-and-penumbra",
-        role: "어느 쪽을 택해도 남는 구간을 정의합니다.",
+        role: "어느 쪽을 택해도 남는 구간을 정의한다.",
       },
       {
         id: "interpretive-canons",
-        role: "그 구간을 메우는 도구와 순서를 정의합니다.",
+        role: "그 구간을 메우는 도구와 순서를 정의한다.",
       },
       {
         id: "statutory-gap-and-analogy",
-        role: "조문 자체가 없는 경우를 따로 다룹니다.",
+        role: "조문 자체가 없는 경우를 따로 다룬다.",
       },
       {
         id: "analogy-ban-in-criminal-law",
-        role: "같은 도구가 한 방향에서만 막히는 이유를 다룹니다.",
+        role: "같은 도구가 한 방향에서만 막히는 이유를 다룬다.",
       },
     ],
     conceptExplanations: [
@@ -209069,86 +209069,86 @@ export const ARTICLE_LEARNING: Readonly<
         id: "rules-versus-standards-timing",
         sectionId: "two-timings",
         intuition:
-          "시속 100킬로미터를 넘지 말라는 조문과 과도한 속도로 달리지 말라는 조문은 얼마가 과도한지를 언제 정하느냐만 다릅니다.",
+          "시속 100킬로미터를 넘지 말라는 조문과 과도한 속도로 달리지 말라는 조문은 얼마가 과도한지를 언제 정하느냐만 다르다.",
         workedExample:
-          "앞쪽은 운전자가 계기판만 보면 알고 판단하는 쪽은 속도만 재면 되지만, 뒤쪽은 운전자가 미리 알 수 없고 그날의 도로 상태를 놓고 정해야 합니다.",
+          "앞쪽은 운전자가 계기판만 보면 알고 판단하는 쪽은 속도만 재면 되지만, 뒤쪽은 운전자가 미리 알 수 없고 그날의 도로 상태를 놓고 정해야 한다.",
         boundary:
-          "미리 알 수 있다는 것은 선 바로 아래까지 마음 놓고 갈 수 있다는 뜻이기도 하므로, 선이 실제 위험과 어긋나는 구간에서는 그 안심이 위험해집니다.",
+          "미리 알 수 있다는 것은 선 바로 아래까지 마음 놓고 갈 수 있다는 뜻이기도 하므로, 선이 실제 위험과 어긋나는 구간에서는 그 안심이 위험해진다.",
       },
       {
         id: "rule-standard-cost-tradeoff",
         sectionId: "cost-comparison",
         intuition:
-          "한 번 치르는 비용은 사안이 많아질수록 얇아지고, 사건마다 붙는 비용은 그대로입니다.",
+          "한 번 치르는 비용은 사안이 많아질수록 얇아지고, 사건마다 붙는 비용은 그대로다.",
         workedExample:
-          "제정 비용 1000, 사건당 판단 비용 12, 어긋남 손해 2이면 문턱은 100건이고, 20건이면 1040 대 240으로 기준이, 500건이면 2000 대 6000으로 규칙이 싸집니다.",
+          "제정 비용 1000, 사건당 판단 비용 12, 어긋남 손해 2이면 문턱은 100건이고, 20건이면 1040 대 240으로 기준이, 500건이면 2000 대 6000으로 규칙이 싸진다.",
         proofIdea:
-          "미리 적어 두는 쪽의 총비용은 c_R + n·m이고 그때 판단하는 쪽은 n·c_S입니다. 앞이 뒤보다 작다는 부등식을 n에 대해 풀면 n > c_R/(c_S − m)이 나옵니다. 분모는 사건 하나를 미리 정해 둔 선으로 처리해서 절약되는 몫이므로, 절약분이 작을수록 같은 제정 비용을 회수하는 데 더 많은 사안이 필요합니다.",
+          "미리 적어 두는 쪽의 총비용은 c_R + n·m이고 그때 판단하는 쪽은 n·c_S다. 앞이 뒤보다 작다는 부등식을 n에 대해 풀면 n > c_R/(c_S − m)이 나온다. 분모는 사건 하나를 미리 정해 둔 선으로 처리해서 절약되는 몫이므로, 절약분이 작을수록 같은 제정 비용을 회수하는 데 더 많은 사안이 필요하다.",
         counterexample:
-          "어긋남의 손해 m이 판단 비용 c_S에 가까워지면 분모가 0에 가까워져 문턱이 무한히 커집니다. 그 영역에서는 사안이 아무리 많아도 미리 적어 두면 손해입니다.",
+          "어긋남의 손해 m이 판단 비용 c_S에 가까워지면 분모가 0에 가까워져 문턱이 무한히 커진다. 그 영역에서는 사안이 아무리 많아도 미리 적어 두면 손해다.",
         boundary:
-          "어긋남의 손해를 사건당 평균으로 잡으므로, 드물지만 아주 큰 손해가 섞여 있으면 평균이 실제 위험을 가립니다.",
+          "어긋남의 손해를 사건당 평균으로 잡으므로, 드물지만 아주 큰 손해가 섞여 있으면 평균이 실제 위험을 가린다.",
       },
       {
         id: "core-and-penumbra",
         sectionId: "interpretation",
-        intuition: "양쪽 끝에는 조문만 읽어도 답이 정해지는 구간이 있습니다.",
+        intuition: "양쪽 끝에는 조문만 읽어도 답이 정해지는 구간이 있다.",
         workedExample:
-          "공원에 차량을 들이지 말라는 조문에서 승용차는 확실히 걸리고 유모차는 확실히 걸리지 않으며, 자전거와 응급차와 기념 전차가 사이에 남습니다.",
+          "공원에 차량을 들이지 말라는 조문에서 승용차는 확실히 걸리고 유모차는 확실히 걸리지 않으며, 자전거와 응급차와 기념 전차가 사이에 남는다.",
         boundary:
-          "다투어져 기록에 남는 사건은 회색에 들어온 것들뿐이라, 법을 사건 기록으로만 배우면 회색이 실제보다 넓어 보입니다.",
+          "다투어져 기록에 남는 사건은 회색에 들어온 것들뿐이라, 법을 사건 기록으로만 배우면 회색이 실제보다 넓어 보인다.",
       },
       {
         id: "interpretive-canons",
         sectionId: "interpretation",
         intuition:
-          "문언의 통상적 의미를 출발점으로 삼고, 관련 조문·입법 목적과 연혁·입법 자료가 결론을 어떻게 바꾸는지 확인합니다.",
+          "문언의 통상적 의미를 출발점으로 삼고, 관련 조문·입법 목적과 연혁·입법 자료가 결론을 어떻게 바꾸는지 확인한다.",
         workedExample:
-          "공원 조문이 막으려던 것이 소음과 사고라면 기념물로 세워 둘 전차는 목적 단계에서 걸러집니다.",
+          "공원 조문이 막으려던 것이 소음과 사고라면 기념물로 세워 둘 전차는 목적 단계에서 걸러진다.",
         boundary:
-          "도구의 우선순위와 무게는 법체계·해석 이론·사건에 따라 달라집니다. 목적은 하나가 아닐 수 있고 입법 자료도 대표성이 서로 다르므로, 네 항목을 전 세계 공통의 고정 사다리로 쓰면 안 됩니다.",
+          "도구의 우선순위와 무게는 법체계·해석 이론·사건에 따라 달라진다. 목적은 하나가 아닐 수 있고 입법 자료도 대표성이 서로 다르므로, 네 항목을 전 세계 공통의 고정 사다리로 쓰면 안 된다.",
       },
       {
         id: "statutory-gap-and-analogy",
         sectionId: "gaps-and-analogy",
         intuition:
-          "적용할 조문이 없을 때 먼저 물어야 할 것은 빠뜨린 것인지 일부러 두지 않은 것인지입니다.",
+          "적용할 조문이 없을 때 먼저 물어야 할 것은 빠뜨린 것인지 일부러 두지 않은 것인지다.",
         workedExample:
-          "빠뜨린 것이라면 그 조문이 겨냥한 성질에서 같은 사안에 비슷한 조문을 끌어다 쓰는 것이 오히려 그 조문의 뜻에 맞습니다.",
+          "빠뜨린 것이라면 그 조문이 겨냥한 성질에서 같은 사안에 비슷한 조문을 끌어다 쓰는 것이 오히려 그 조문의 뜻에 맞다.",
         boundary:
-          "일부러 규율하지 않기로 한 영역을 빈칸으로 보고 메우면, 만드는 쪽이 정한 범위를 판단하는 쪽이 넓히는 일이 됩니다.",
+          "일부러 규율하지 않기로 한 영역을 빈칸으로 보고 메우면, 만드는 쪽이 정한 범위를 판단하는 쪽이 넓히는 일이 된다.",
       },
       {
         id: "analogy-ban-in-criminal-law",
         sectionId: "gaps-and-analogy",
         intuition:
-          "행위 시점에 처벌 대상이 아니었다면 조심할 방법이 애초에 없었습니다.",
+          "행위 시점에 처벌 대상이 아니었다면 조심할 방법이 애초에 없었던 것이다.",
         workedExample:
-          "형벌 조항은 문언의 가능한 의미 안에서 목적과 체계를 볼 수 있지만, 그 범위를 넘어 피고인에게 불리한 새 처벌 근거를 유추로 만들 수는 없습니다.",
+          "형벌 조항은 문언의 가능한 의미 안에서 목적과 체계를 볼 수 있지만, 그 범위를 넘어 피고인에게 불리한 새 처벌 근거를 유추로 만들 수는 없다.",
         boundary:
-          "침익적 행정처분과 조세처럼 법률상 근거가 엄격한 영역에서도 불리한 확장·유추가 제한됩니다. 조문의 가능한 의미를 밝히는 일과 없는 근거를 만드는 일의 경계는 여전히 다투어집니다.",
+          "침익적 행정처분과 조세처럼 법률상 근거가 엄격한 영역에서도 불리한 확장·유추가 제한된다. 조문의 가능한 의미를 밝히는 일과 없는 근거를 만드는 일의 경계는 여전히 다투어진다.",
       },
     ],
     conceptStages: [
       {
         label: "00 시점",
-        relation: "두 방식을 가르는 것이 시점 하나임을 봅니다.",
+        relation: "두 방식을 가르는 것이 시점 하나임을 본다.",
         concepts: ["rules-versus-standards-timing"],
       },
       {
         label: "01 계산",
-        relation: "어느 쪽이 싼지를 사안 수로 정합니다.",
+        relation: "어느 쪽이 싼지를 사안 수로 정한다.",
         concepts: ["rule-standard-cost-tradeoff"],
       },
       {
         label: "02 남는 것",
         relation:
-          "어느 쪽을 택해도 회색이 남고 법체계에 맞는 해석 근거가 필요합니다.",
+          "어느 쪽을 택해도 회색이 남고 법체계에 맞는 해석 근거가 필요하다.",
         concepts: ["core-and-penumbra", "interpretive-canons"],
       },
       {
         label: "03 빈칸",
-        relation: "조문 자체가 없을 때와 그때 막히는 한 방향입니다.",
+        relation: "조문 자체가 없을 때와 그때 막히는 한 방향을 본다.",
         concepts: ["statutory-gap-and-analogy", "analogy-ban-in-criminal-law"],
       },
     ],
@@ -209156,7 +209156,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "규칙과 기준을 가르는 것이 내용이 아니라 시점이라는 말을 예로 설명하세요.",
+          "규칙과 기준을 가르는 것이 내용이 아니라 시점이라는 말은 무슨 뜻일까? 예를 들어 설명해 보자.",
         answerChecklist: [
           "시속 100 초과 금지와 과도한 속도 금지",
           "막으려는 것은 같음",
@@ -209169,7 +209169,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "제정 비용 1000, 사건당 판단 비용 12, 어긋남 손해 2일 때 문턱 사안 수를 구하세요.",
+          "제정 비용 1000, 사건당 판단 비용 12, 어긋남 손해 2일 때 문턱 사안 수는 몇 건일까?",
         answerChecklist: [
           "c_R ÷ (c_S − m)",
           "1000 ÷ (12 − 2)",
@@ -209181,7 +209181,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "숫자로 적어 두어도 해석이 남는 이유를 쓰세요.",
+        question: "숫자로 적어 두어도 해석이 남는 이유는 무엇일까?",
         answerChecklist: [
           "속도는 숫자로 적을 수 있음",
           "차량이 무엇인지는 말로 적어야 함",
@@ -209194,7 +209194,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "이 글의 설명용 점검 순서가 전 세계 공통의 고정 사다리가 아닌 이유를 적으세요.",
+          "이 글의 설명용 점검 순서가 전 세계 공통의 고정 사다리가 아닌 이유는 무엇일까?",
         answerChecklist: [
           "문언 · 체계 · 목적 · 입법 기록",
           "한국은 문언의 통상적 의미를 원칙으로 관련 근거를 함께 봄",
@@ -209207,7 +209207,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "적용할 조문이 없을 때 가장 먼저 물어야 할 것과 그 이유를 쓰세요.",
+          "적용할 조문이 없을 때 가장 먼저 물어야 할 것은 무엇이고, 그 이유는 무엇일까?",
         answerChecklist: [
           "빠뜨린 것인지 일부러 두지 않은 것인지",
           "일부러 둔 빈칸을 메우면",
@@ -209219,7 +209219,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "처벌을 넓히는 방향의 유추가 막혀 있는 이유를 쓰세요.",
+        question: "처벌을 넓히는 방향의 유추가 막혀 있는 이유는 무엇일까?",
         answerChecklist: [
           "행위 시점에 처벌 대상이 아니었음",
           "조심할 방법이 애초에 없었음",
@@ -209232,7 +209232,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "문턱 식 n > c_R/(c_S − m)을 두 총비용의 비교에서 유도하고, 분모의 뜻을 설명하세요.",
+          "문턱 식 n > c_R/(c_S − m)을 두 총비용의 비교에서 어떻게 유도할까? 분모의 뜻도 설명해 보자.",
         answerChecklist: [
           "c_R + n·m < n·c_S",
           "n(c_S − m) > c_R",
@@ -209245,7 +209245,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "사안이 500건이나 되는데도 미리 적어 두면 손해인 경우가 있는 이유를 계산으로 보이세요.",
+          "사안이 500건이나 되는데도 미리 적어 두면 손해인 경우가 있는 이유를 계산으로 보일 수 있을까?",
         answerChecklist: [
           "어긋남 손해가 커지면 분모가 작아짐",
           "m이 8이면 문턱이 250건",
@@ -209258,7 +209258,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "법을 판결 기록으로만 배우면 회색 지대가 실제보다 넓어 보이는 이유를 설명하세요.",
+          "법을 판결 기록으로만 배우면 회색 지대가 실제보다 넓어 보이는 이유는 무엇일까?",
         answerChecklist: [
           "대부분의 사안은 문언 단계에서 끝남",
           "끝난 사안은 다투어지지 않음",
@@ -209271,7 +209271,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "해석이 뒤쪽 도구에 많이 기댈수록 앞 글의 어떤 조건이 위태로워지는지 설명하세요.",
+          "해석이 뒤쪽 도구에 많이 기댈수록 앞 글의 어떤 조건이 위태로워질까?",
         answerChecklist: [
           "판단 근거가 조문에서 멀어짐",
           "조문을 읽고 맞춘 행동이 빗나갈 수 있음",
@@ -209291,50 +209291,50 @@ export const ARTICLE_LEARNING: Readonly<
           "Louis Kaplow · Rules Versus Standards: An Economic Analysis (1992)",
         href: "https://hls.harvard.edu/bibliography/rules-versus-standards-an-economic-analysis/",
         problem:
-          "규칙과 기준의 차이가 여러 성질을 뭉뚱그려 논의되어, 어느 쪽이 나은지를 따질 공통의 축이 없었습니다.",
+          "규칙과 기준의 차이가 여러 성질을 뭉뚱그려 논의되어, 어느 쪽이 나은지를 따질 공통의 축이 없었다.",
         contribution:
-          "차이를 하나로 좁혔습니다. 법에 내용을 부여하는 작업이 개인이 행동하기 전에 이루어지는가 후에 이루어지는가입니다. 그 위에서 규칙은 만드는 데 비용이 더 들고 기준은 개인이 해석하고 판단하는 쪽이 적용하는 데 비용이 더 든다는 비대칭을 세워, 두 방식의 우열을 비용 문제로 다룰 수 있게 했습니다.",
+          "차이를 하나로 좁혔다. 법에 내용을 부여하는 작업이 개인이 행동하기 전에 이루어지는가 후에 이루어지는가다. 그 위에서 규칙은 만드는 데 비용이 더 들고 기준은 개인이 해석하고 판단하는 쪽이 적용하는 데 비용이 더 든다는 비대칭을 세워, 두 방식의 우열을 비용 문제로 다룰 수 있게 했다.",
         assumptions:
-          "두 방식이 같은 목표를 담을 수 있다고 보고, 비교의 축을 비용과 행동 유도 효과에 둡니다.",
+          "두 방식이 같은 목표를 담을 수 있다고 보고, 비교의 축을 비용과 행동 유도 효과에 둔다.",
         evidenceScope:
-          "Duke Law Journal 42권 3호 557~629쪽에 실린 이론 논문이며, 하버드 공개 저장소 사본에서 전문을 확인했습니다. 형식 모형과 그 함의에 한정되고 실제 입법 자료로 검증한 연구가 아닙니다.",
+          "Duke Law Journal 42권 3호 557~629쪽에 실린 이론 논문이며, 하버드 공개 저장소 사본에서 전문을 확인했다. 형식 모형과 그 함의에 한정되고 실제 입법 자료로 검증한 연구가 아니다.",
         notClaim:
-          "이 글에 실린 문턱 식은 논문의 모형이 아니라 위 두 문장을 가장 짧은 형태로 옮겨 직접 전개한 것입니다. 또 논문은 어느 쪽이 일반적으로 낫다고 말하지 않으며, 어떤 조건에서 어느 쪽이 나은지를 다룹니다.",
+          "이 글에 실린 문턱 식은 논문의 모형이 아니라 위 두 문장을 가장 짧은 형태로 옮겨 직접 전개한 것이다. 또 논문은 어느 쪽이 일반적으로 낫다고 말하지 않으며, 어떤 조건에서 어느 쪽이 나은지를 다룬다.",
         sectionId: "cost-comparison",
       },
     ],
   },
   "legal-system/precedent-and-legal-change": {
     entryNote:
-      "앞 글이 회색을 메우는 도구까지 다뤘습니다. 여기서는 메운 판단이 다음 사건에 갖는 힘과, 그것을 언제 거두는지를 봅니다.",
+      "앞 글에서는 회색을 메우는 도구까지 다뤘다. 여기서는 메운 판단이 다음 사건에 어떤 힘을 갖는지, 그 힘을 언제 거두는지를 본다.",
     coreIdea:
-      "판례는 지난 결론을 복사하는 장치가 아니라, 그 결론에 필요했던 이유가 새 사건까지 닿는지 확인하는 장치입니다. 중요한 사실이 같으면 따르고, 이유와 관련된 차이가 있으면 구별하며, 이유 자체를 버리려면 해당 법체계의 변경 권한과 문턱을 확인합니다.",
+      "판례는 지난 결론을 복사하는 장치가 아니라, 그 결론에 필요했던 이유가 새 사건까지 닿는지 확인하는 장치다. 중요한 사실이 같으면 따르고, 이유와 관련된 차이가 있으면 구별하며, 이유 자체를 버리려면 해당 법체계의 변경 권한과 문턱을 확인한다.",
     assumedKnowledge: [
       {
         id: "core-and-penumbra",
-        role: "메워야 할 회색이 있었다는 것이 이 글의 출발점입니다.",
+        role: "메워야 할 회색이 있었다는 데서 이 글이 출발한다.",
       },
     ],
     introducedHere: [
       {
         id: "ratio-and-dicta",
-        role: "앞 판단에서 무엇이 끌려오는지를 가릅니다.",
+        role: "앞 판단에서 무엇이 끌려오는지를 가른다.",
       },
       {
         id: "reasons-for-precedent",
-        role: "판례의 힘이 법체계와 법원 위계에 따라 어떻게 달라지는지 봅니다.",
+        role: "판례의 힘이 법체계와 법원 위계에 따라 어떻게 달라지는지 본다.",
       },
       {
         id: "distinguishing",
-        role: "따르지도 뒤집지도 않는 통로를 정의합니다.",
+        role: "따르지도 뒤집지도 않는 통로를 정의한다.",
       },
       {
         id: "overruling-threshold",
-        role: "판례 유지와 변경에서 빠뜨리지 말아야 할 요소와 변경 권한을 봅니다.",
+        role: "판례 유지와 변경에서 빠뜨리지 말아야 할 요소와 변경 권한을 본다.",
       },
       {
         id: "precedent-retroactivity",
-        role: "뒤집은 판단을 언제부터 적용할지의 문제를 다룹니다.",
+        role: "뒤집은 판단을 언제부터 적용할지의 문제를 다룬다.",
       },
     ],
     conceptExplanations: [
@@ -209342,74 +209342,74 @@ export const ARTICLE_LEARNING: Readonly<
         id: "ratio-and-dicta",
         sectionId: "what-binds",
         intuition:
-          "앞 사건의 결론만으로는 다음 사건에서 어디까지 따라야 할지 알 수 없습니다.",
+          "앞 사건의 결론만으로는 다음 사건에서 어디까지 따라야 할지 알 수 없다.",
         workedExample:
-          "전동 킥보드 금지라는 결론에서 법적 질문, 중요한 사실, 결론에 꼭 필요했던 이유를 함께 좁혀 읽습니다.",
+          "전동 킥보드 금지라는 결론에서 법적 질문, 중요한 사실, 결론에 꼭 필요했던 이유를 함께 좁혀 읽는다.",
         boundary:
-          "문장을 빼 보는 것은 첫 질문일 뿐 자동 판별식이 아니며, 판결 이유와 방론의 구분 방식도 법체계에 따라 달라집니다.",
+          "문장을 빼 보는 것은 첫 질문일 뿐 자동 판별식이 아니며, 판결 이유와 방론을 구분하는 방식도 법체계에 따라 달라진다.",
       },
       {
         id: "reasons-for-precedent",
         sectionId: "why-follow",
         intuition:
-          "판례의 힘을 알려면 어느 나라의 어느 법원이 어느 법원을 보는지 먼저 알아야 합니다.",
+          "판례의 힘을 알려면 어느 나라의 어느 법원이 어느 법원을 보는지부터 알아야 한다.",
         workedExample:
-          "한국은 같은 사건의 환송 기속력과 유사 사건에서 대법원 판례가 제시하는 일반 기준을 구분하고, 미국 연방법원은 수직·수평 선례구속을 구분하며, 영국 대법원은 종전 결정을 보통 따르되 신중하게 이탈할 수 있습니다.",
+          "한국은 같은 사건의 환송 기속력과 유사 사건에서 대법원 판례가 제시하는 일반 기준을 구분하고, 미국 연방법원은 수직·수평 선례구속을 구분하며, 영국 대법원은 종전 결정을 보통 따르되 신중하게 이탈할 수 있다.",
         boundary:
-          "세 나라의 규칙을 '판례는 모두 법원을 구속한다'는 한 문장으로 합치면 같은 사건, 관할, 심급, 변경 권한의 차이를 놓칩니다.",
+          "세 나라의 규칙을 '판례는 모두 법원을 구속한다'는 한 문장으로 합치면 같은 사건, 관할, 심급, 변경 권한의 차이를 놓친다.",
       },
       {
         id: "distinguishing",
         sectionId: "distinguishing",
         intuition:
-          "앞 판단의 이유가 닿지 않는 사실의 차이를 짚으면 부정하지 않고도 비켜 갈 수 있습니다.",
+          "앞 판단의 이유가 닿지 않는 사실의 차이를 짚으면 부정하지 않고도 비켜 갈 수 있다.",
         workedExample:
-          "앞 사건에 없던 사정이 이 사건에 있고 그것이 이유가 겨냥한 성질과 관련 있으면 범위를 좁혀 적용하지 않습니다.",
+          "앞 사건에 없던 사정이 이 사건에 있고 그것이 이유가 겨냥한 성질과 관련 있으면 범위를 좁혀 적용하지 않는다.",
         boundary:
-          "관련 없는 차이로 갈라 세우면 사실상 뒤집으면서 뒤집지 않은 것처럼 보이게 되고, 좁히기가 쌓이면 규칙이 예외의 목록이 됩니다.",
+          "관련 없는 차이로 갈라 세우면 사실상 뒤집으면서 뒤집지 않은 것처럼 보이게 되고, 좁히기가 쌓이면 규칙이 예외의 목록이 된다.",
       },
       {
         id: "overruling-threshold",
         sectionId: "when-to-overrule",
         intuition:
-          "현재 재판부가 다른 답을 선호하는 것과 판례를 바꿀 충분한 이유가 있는 것은 다릅니다.",
+          "현재 재판부가 다른 답을 선호하는 것과 판례를 바꿀 충분한 이유가 있는 것은 다르다.",
         workedExample:
-          "미국 연방대법원 자료는 이유의 질, 실제 적용 가능성, 관련 판결과의 일관성, 사실 이해의 변화, 신뢰를 비배타적 요소로 들지만 고정된 점수나 가중치는 제시하지 않습니다.",
+          "미국 연방대법원 자료는 이유의 질, 실제 적용 가능성, 관련 판결과의 일관성, 사실 이해의 변화, 신뢰를 비배타적 요소로 들지만 고정된 점수나 가중치는 제시하지 않는다.",
         counterexample:
-          "미국의 요소 목록을 한국 대법원이나 영국 대법원에 그대로 넣어 계산하면 변경 권한과 절차가 다른 점을 지우게 됩니다.",
+          "미국의 요소 목록을 한국 대법원이나 영국 대법원에 그대로 넣어 계산하면 변경 권한과 절차가 다르다는 점을 지우게 된다.",
         boundary:
-          "미국에서도 요소는 비배타적이며 가중치가 고정되어 있지 않아 결과 예측이 어렵습니다. 한국과 영국은 각자의 절차와 원칙을 따로 확인해야 합니다.",
+          "미국에서도 요소는 비배타적이며 가중치가 고정되어 있지 않아 결과를 예측하기 어렵다. 한국과 영국은 각자의 절차와 원칙을 따로 확인해야 한다.",
       },
       {
         id: "precedent-retroactivity",
         sectionId: "retroactivity",
         intuition:
-          "판례를 바꾼 현재 사건, 아직 진행 중인 사건, 이미 확정된 사건은 서로 다른 시간대입니다.",
+          "판례를 바꾼 현재 사건, 아직 진행 중인 사건, 이미 확정된 사건은 서로 다른 시간대다.",
         workedExample:
-          "새 판단은 현재 사건을 해결하지만, 진행 중인 다른 사건과 확정된 사건에 미치는 효과는 해당 국가와 법 분야의 소급효·재심 규칙을 따로 확인합니다.",
+          "새 판단은 현재 사건을 해결하지만, 진행 중인 다른 사건과 확정된 사건에 미치는 효과는 해당 국가와 법 분야의 소급효·재심 규칙을 따로 확인한다.",
         boundary:
-          "판례 변경만으로 확정판결이 자동 취소되는 것은 아니며, 형사·민사·헌법·조세의 규칙을 한 줄 공식으로 합칠 수 없습니다.",
+          "판례 변경만으로 확정판결이 자동 취소되는 것은 아니며, 형사·민사·헌법·조세의 규칙을 한 줄 공식으로 합칠 수 없다.",
       },
     ],
     conceptStages: [
       {
         label: "00 무엇이",
-        relation: "앞 판단에서 무엇이 끌려오는지 가릅니다.",
+        relation: "앞 판단에서 무엇이 끌려오는지 가른다.",
         concepts: ["ratio-and-dicta"],
       },
       {
         label: "01 왜",
-        relation: "그것을 따르는 이유를 넷으로 갈라 봅니다.",
+        relation: "그것을 따르는 이유를 넷으로 갈라 본다.",
         concepts: ["reasons-for-precedent"],
       },
       {
         label: "02 비켜 가기",
-        relation: "따르지도 뒤집지도 않는 통로입니다.",
+        relation: "따르지도 뒤집지도 않는 통로다.",
         concepts: ["distinguishing"],
       },
       {
         label: "03 거두기",
-        relation: "뒤집을 때와 그 뒤에 남는 문제입니다.",
+        relation: "뒤집을 때와 그 뒤에 남는 문제다.",
         concepts: ["overruling-threshold", "precedent-retroactivity"],
       },
     ],
@@ -209417,7 +209417,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "앞 판결문에서 다음 사건으로 가져올 이유를 찾을 때 확인할 세 가지를 쓰세요.",
+          "앞 판결문에서 다음 사건으로 가져올 이유를 찾을 때 확인할 세 가지는 무엇인가?",
         answerChecklist: [
           "판결이 답한 법적 질문",
           "결론에 중요했던 사실",
@@ -209430,7 +209430,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "한국·미국 연방법원·영국 대법원에서 판례의 힘을 한 문장으로 합치면 안 되는 이유를 쓰세요.",
+          "한국·미국 연방법원·영국 대법원에서 판례의 힘을 한 문장으로 합치면 안 되는 이유는 무엇인가?",
         answerChecklist: [
           "한국은 해당 사건의 환송 기속력을 별도로 규정",
           "미국은 수직·수평 선례구속을 구분",
@@ -209443,7 +209443,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "범위를 좁혀 적용하지 않는 것이 뒤집는 것과 어떻게 다른지 쓰세요.",
+          "범위를 좁혀 적용하지 않는 것은 뒤집는 것과 어떻게 다른가?",
         answerChecklist: [
           "앞 판단을 부정하지 않음",
           "사실의 차이를 짚어 범위만 좁힘",
@@ -209456,7 +209456,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "미국 연방대법원의 헌법 판례 변경에서 확인하는 비배타적 요소를 쓰세요.",
+          "미국 연방대법원의 헌법 판례 변경에서 확인하는 비배타적 요소는 무엇인가?",
         answerChecklist: [
           "이유의 질",
           "실제 적용 가능성",
@@ -209468,7 +209468,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "판례 변경의 시간 효과를 볼 때 사건을 세 묶음으로 나누세요.",
+        question: "판례 변경의 시간 효과를 볼 때 사건을 어떤 세 묶음으로 나누는가?",
         answerChecklist: [
           "판례를 바꾼 현재 사건",
           "아직 진행 중인 다른 사건",
@@ -209480,7 +209480,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "좁히기가 반복되면 무엇이 나빠지는지 쓰세요.",
+        question: "좁히기가 반복되면 무엇이 나빠지는가?",
         answerChecklist: [
           "규칙이 예외의 목록으로 변함",
           "예측이 다시 어려워짐",
@@ -209493,7 +209493,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "같은 전동 킥보드 판례를 한국·미국 연방법원·영국에서 검토할 때 먼저 달라지는 질문을 쓰세요.",
+          "같은 전동 킥보드 판례를 한국·미국 연방법원·영국에서 검토할 때 먼저 달라지는 질문은 무엇인가?",
         answerChecklist: [
           "같은 사건의 환송인지 다른 유사 사건인지",
           "어느 법원이 어느 법원을 보는지",
@@ -209506,7 +209506,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "판례를 유지할 이유와 바꿀 이유가 맞서는 사례를 하나 만드세요.",
+          "판례를 유지할 이유와 바꿀 이유가 맞서는 사례를 하나 만들면 어떤 모습일까?",
         answerChecklist: [
           "기존 판단에 맞춘 계약·투자·행정의 신뢰",
           "판례가 실제 적용하기 어렵거나 뒤 판결과 충돌",
@@ -209519,7 +209519,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "판례가 바뀌었는데 확정판결이 자동으로 다시 열리지 않는 이유를 설명하세요.",
+          "판례가 바뀌었는데도 확정판결이 자동으로 다시 열리지 않는 이유는 무엇인가?",
         answerChecklist: [
           "확정판결에는 법적 안정성을 위한 확정력이 생김",
           "판례 변경과 법정 재심 사유는 다름",
@@ -209531,7 +209531,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "판례를 구별하는 것과 뒤집는 것의 경계를 설명하세요.",
+        question: "판례를 구별하는 것과 뒤집는 것의 경계는 어디인가?",
         answerChecklist: [
           "구별은 앞 이유를 유지",
           "새 사건의 중요한 차이 때문에 적용 범위를 좁힘",
@@ -209548,62 +209548,62 @@ export const ARTICLE_LEARNING: Readonly<
           "Stanford Encyclopedia of Philosophy · Precedent and Analogy in Legal Reasoning (Grant Lamond)",
         href: "https://plato.stanford.edu/entries/legal-reas-prec/",
         problem:
-          "앞선 판단이 다음 사건을 구속한다고 할 때, 판결문의 어느 부분이 어떤 방식으로 구속하는지가 분명하지 않았습니다.",
+          "앞선 판단이 다음 사건을 구속한다고 할 때, 판결문의 어느 부분이 어떤 방식으로 구속하는지가 분명하지 않았다.",
         contribution:
-          "구속하는 부분을 그 사건이 근거가 되는 법명제로 규정하고 판결에서 표현된 다른 진술과 갈라 놓았습니다. 뒤의 법원이 구속력 있는 선례를 따르거나 구별하거나 둘 중 하나를 해야 하는 의무를 진다고 정리하고, 따르는 이유로 같은 사안의 같은 처리·예측 가능성·형성된 기대·법의 개선 넷을 듭니다.",
+          "구속하는 부분을 그 사건이 근거가 되는 법명제로 규정하고 판결에서 표현된 다른 진술과 갈라 놓았다. 뒤의 법원이 구속력 있는 선례를 따르거나 구별하거나 둘 중 하나를 해야 하는 의무를 진다고 정리하고, 따르는 이유로 같은 사안의 같은 처리·예측 가능성·형성된 기대·법의 개선 넷을 든다.",
         assumptions:
-          "선례를 규칙처럼 다루는 체계를 기준으로 논의하며, 구속의 방식이 체계마다 다를 수 있다는 점은 별도로 다룹니다.",
+          "선례를 규칙처럼 다루는 체계를 기준으로 논의하며, 구속의 방식이 체계마다 다를 수 있다는 점은 별도로 다룬다.",
         evidenceScope:
-          "2006년 6월 20일에 처음 공개된 백과사전 항목이며 공개 전문을 확인했습니다. 개념의 정리이며 특정 나라의 실무를 조사한 연구가 아닙니다.",
+          "2006년 6월 20일에 처음 공개된 백과사전 항목이며 공개 전문을 확인했다. 개념의 정리이며 특정 나라의 실무를 조사한 연구가 아니다.",
         notClaim:
-          "이 항목은 모든 나라에서 판례가 같은 방식으로 구속한다거나, 판례 변경 요소에 고정된 순서와 가중치가 있다고 주장하지 않습니다.",
+          "이 항목은 모든 나라에서 판례가 같은 방식으로 구속한다거나, 판례 변경 요소에 고정된 순서와 가중치가 있다고 주장하지 않는다.",
         sectionId: "what-binds",
       },
     ],
   },
   "private-law/contract-and-enforceable-promise": {
     entryNote:
-      "정치 시리즈의 마지막 글에서 강제할 자리가 없을 때 약속이 서는 조건을 봤습니다. 여기서는 그 자리가 있을 때 무엇이 달라지는지를 봅니다.",
+      "정치 시리즈의 마지막 글에서는 강제할 자리가 없을 때 약속이 서는 조건을 봤다. 여기서는 그 자리가 있으면 무엇이 달라지는지를 본다.",
     coreIdea:
-      "법은 모든 약속이 아니라 네 가지 체를 통과한 약속에만 힘을 붙이고, 그 힘은 대체로 시키는 것이 아니라 돈을 물리는 형태를 띱니다. 그 돈의 크기는 사후 정산이 아니라 사전 유인이어서 상대가 얻을 이익과 같게 두어야 파기 판정이 옳게 내려지며, 계약에 반드시 남는 빈칸은 대부분의 당사자가 합의했을 내용을 기본값으로 두어 메웁니다.",
+      "법은 모든 약속이 아니라 네 가지 체를 통과한 약속에만 힘을 붙이며, 영미법에서 그 힘은 대체로 시키는 것이 아니라 돈을 물리는 형태를 띤다. 그 돈의 크기는 사후 정산이 아니라 사전 유인이어서 상대가 얻을 이익과 같게 두어야 파기 판정이 옳게 내려지고, 계약에 반드시 남는 빈칸은 대부분의 당사자가 합의했을 내용을 기본값으로 두어 메운다.",
     assumedKnowledge: [
       {
         id: "shadow-of-the-future",
-        role: "강제할 자리가 없을 때의 조건과 대비해 이 글의 출발점을 세웁니다.",
+        role: "강제할 자리가 없을 때의 조건과 대비해 이 글의 출발점을 세운다.",
       },
       {
         id: "law-as-expectation-infrastructure",
-        role: "법이 하려는 일이 예측을 떠받치는 것이라는 규정을 그대로 씁니다.",
+        role: "법이 하려는 일은 예측을 떠받치는 것이라는 규정을 그대로 쓴다.",
       },
       {
         id: "rule-standard-cost-tradeoff",
-        role: "미리 적어 두는 비용과 그때 정하는 비용의 비교를 계약 당사자에게 적용합니다.",
+        role: "미리 적어 두는 비용과 그때 정하는 비용의 비교를 계약 당사자에게 적용한다.",
       },
     ],
     introducedHere: [
       {
         id: "enforceable-promise-filters",
-        role: "어떤 약속에 법의 힘이 붙는지를 정합니다.",
+        role: "어떤 약속에 법의 힘이 붙는지를 정한다.",
       },
       {
         id: "specific-performance-vs-damages",
-        role: "붙은 힘을 어떤 형태로 쓸지의 선택을 정의합니다.",
+        role: "붙은 힘을 어떤 형태로 쓸지의 선택을 정의한다.",
       },
       {
         id: "expectation-damages-incentive",
-        role: "배상액이 사전 행동을 정한다는 관계를 계산으로 보입니다.",
+        role: "배상액이 사전 행동을 정한다는 관계를 계산으로 보인다.",
       },
       {
         id: "incomplete-contract",
-        role: "계약에 빈칸이 반드시 남는 이유를 정의합니다.",
+        role: "계약에 빈칸이 반드시 남는 이유를 정의한다.",
       },
       {
         id: "default-rules",
-        role: "그 빈칸을 메우는 장치와 그 설계 기준을 정의합니다.",
+        role: "그 빈칸을 메우는 장치와 그 설계 기준을 정의한다.",
       },
       {
         id: "information-forcing-default",
-        role: "기본값을 일부러 불편하게 두는 반대 방향의 설계를 다룹니다.",
+        role: "기본값을 일부러 불편하게 두는 반대 방향의 설계를 다룬다.",
       },
     ],
     conceptExplanations: [
@@ -209611,86 +209611,86 @@ export const ARTICLE_LEARNING: Readonly<
         id: "enforceable-promise-filters",
         sectionId: "which-promises",
         intuition:
-          "모든 약속에 법의 힘을 붙이면 사람들이 가벼운 말조차 하지 못하게 됩니다.",
+          "모든 약속에 법의 힘을 붙이면 사람들이 가벼운 말조차 하지 못하게 된다.",
         workedExample:
-          "서로 다른 물건을 떠올렸다면 합의에서, 저녁을 사겠다는 말은 묶일 뜻에서, 값을 정하지 않았다면 확정성에서, 금지된 것을 하기로 했다면 적법성에서 걸립니다.",
+          "서로 다른 물건을 떠올렸다면 합의에서, 저녁을 사겠다는 말은 묶일 뜻에서, 값을 정하지 않았다면 확정성에서, 금지된 것을 하기로 했다면 적법성에서 걸린다.",
         boundary:
-          "묶일 뜻을 판정할 때 쓰는 대가와 형식은 뜻 자체가 아니라 뜻을 밖에서 읽는 단서이므로, 정황이 분명하면 결론이 달라질 수 있습니다.",
+          "묶일 뜻을 판정할 때 쓰는 대가와 형식은 뜻 자체가 아니라 뜻을 밖에서 읽는 단서이므로, 정황이 분명하면 결론이 달라질 수 있다.",
       },
       {
         id: "specific-performance-vs-damages",
         sectionId: "remedy-choice",
         intuition:
-          "약속했으면 지키게 하는 것이 자연스러워 보이지만 제도는 대체로 돈을 기본으로 둡니다.",
+          "약속했으면 지키게 하는 것이 자연스러워 보이지만 영미 계약법은 대체로 돈을 기본으로 둔다.",
         workedExample:
-          "몇 달에 걸쳐 어떤 품질로 일하게 하는 것은 법원이 감독할 수 없고, 사람에게 특정한 노동을 강제하는 것은 다른 문제를 부릅니다.",
+          "몇 달에 걸쳐 어떤 품질로 일하게 하는 것은 법원이 감독할 수 없고, 사람에게 특정한 노동을 강제하면 다른 문제가 생긴다.",
         boundary:
-          "돈으로 메울 수 없는 대상, 곧 세상에 하나뿐인 물건이나 대체할 곳이 없는 권리에서는 이행을 시키는 쪽이 남습니다.",
+          "돈으로 메울 수 없는 대상, 곧 세상에 하나뿐인 물건이나 대체할 곳이 없는 권리에서는 이행을 시키는 쪽이 남는다.",
       },
       {
         id: "expectation-damages-incentive",
         sectionId: "damages",
         intuition:
-          "어기는 쪽이 보는 것은 자기 비용과 배상액뿐이고, 상대가 얻을 이익은 거기 들어오지 않습니다.",
+          "어기는 쪽이 보는 것은 자기 비용과 배상액뿐이고, 상대가 얻을 이익은 거기 들어오지 않는다.",
         workedExample:
-          "상대 이익이 100일 때 배상을 100으로 맞추면 이행 비용 130에서 파기가, 80에서 이행이 선택되어 사회의 판정과 같아집니다.",
+          "상대 이익이 100일 때 배상을 100으로 맞추면 이행 비용 130에서는 파기가, 80에서는 이행이 선택되어 사회의 판정과 같아진다.",
         proofIdea:
-          "어기는 쪽은 C > D일 때 파기하고, 사회가 보기에 파기가 나은 것은 C > V일 때입니다. 두 조건은 왼쪽이 같고 오른쪽만 다르므로 D = V로 두면 동치가 됩니다. D < V이면 D와 V 사이의 C에서 파기를 고르는데 사회적으로는 이행이 나아 V − C만큼 사라지고, D > V이면 V와 D 사이의 C에서 이행을 고르는데 C − V만큼 사라집니다. 어긋나는 구간의 폭은 |D − V|입니다.",
+          "어기는 쪽은 C > D일 때 파기하고, 사회가 보기에 파기가 나은 것은 C > V일 때다. 두 조건은 왼쪽이 같고 오른쪽만 다르므로 D = V로 두면 동치가 된다. D < V이면 D와 V 사이의 C에서 파기를 고르는데 사회적으로는 이행이 나아 V − C만큼 사라지고, D > V이면 V와 D 사이의 C에서 이행을 고르는데 C − V만큼 사라진다. 어긋나는 구간의 폭은 |D − V|다.",
         counterexample:
-          "배상을 60으로 낮추면 이행 비용 80에서 파기를 고르는데 사회적으로는 이행이 나아 20이 사라지고, 150으로 올리면 이행 비용 130에서 이행을 고르는데 30이 사라집니다.",
+          "배상을 60으로 낮추면 이행 비용 80에서 파기를 고르는데 사회적으로는 이행이 나아 20이 사라지고, 150으로 올리면 이행 비용 130에서 이행을 고르는데 30이 사라진다.",
         boundary:
-          "상대가 얻을 이익을 온전히 물어 준다는 것을 전제하는데, 실제로는 그 값을 증명하기 어려워 덜 물어 주는 경우가 흔하고 그때는 과잉 파기가 그대로 일어납니다.",
+          "상대가 얻을 이익을 온전히 물어 준다는 것을 전제하는데, 실제로는 그 값을 증명하기 어려워 덜 물어 주는 경우가 흔하고 그때는 과잉 파기가 그대로 일어난다.",
       },
       {
         id: "incomplete-contract",
         sectionId: "incomplete",
         intuition:
-          "일어날 수 있는 일을 전부 떠올릴 수 없고, 떠올려도 전부 적으면 협상이 끝나지 않습니다.",
+          "일어날 수 있는 일을 전부 떠올릴 수 없고, 떠올려도 전부 적으면 협상이 끝나지 않는다.",
         workedExample:
-          "앞 글의 계산에서 당사자에게는 사안이 한 건뿐이라 미리 적어 두는 비용을 회수할 사안 수가 없습니다.",
+          "앞 글의 계산에 비춰 보면 당사자에게는 사안이 한 건뿐이라 미리 적어 두는 비용을 회수할 사안 수가 없다.",
         boundary:
-          "빈칸이 남는다는 것이 아무것도 적지 않아도 된다는 뜻은 아닙니다. 적을 수 있었는데 침묵한 것과 적을 수 없었던 것은 다르게 다뤄집니다.",
+          "빈칸이 남는다는 것이 아무것도 적지 않아도 된다는 뜻은 아니다. 적을 수 있었는데 침묵한 것과 적을 수 없었던 것은 다르게 다뤄진다.",
       },
       {
         id: "default-rules",
         sectionId: "incomplete",
         intuition:
-          "법이 미리 채워 두되 당사자가 다르게 적으면 그쪽을 따릅니다.",
+          "법이 미리 채워 두되 당사자가 다르게 적으면 그쪽을 따른다.",
         workedExample:
-          "대부분의 당사자가 합의했을 내용으로 두면 예외적인 사람만 따로 적으면 되므로 전체가 치르는 비용이 가장 작아집니다.",
+          "대부분의 당사자가 합의했을 내용으로 두면 예외적인 사람만 따로 적으면 되므로 전체가 치르는 비용이 가장 작아진다.",
         boundary:
-          "기본값은 대부분을 기준으로 만들어지므로 예외적인 거래에는 어긋납니다. 어긋남이 반복되면 그것이 기본값을 고칠 근거가 됩니다.",
+          "기본값은 대부분을 기준으로 만들어지므로 예외적인 거래에는 어긋난다. 어긋남이 반복되면 그것이 기본값을 고칠 근거가 된다.",
       },
       {
         id: "information-forcing-default",
         sectionId: "incomplete",
         intuition:
-          "정보를 가진 쪽에 불리하게 두면 그쪽이 먼저 말을 꺼내게 됩니다.",
+          "정보를 가진 쪽에 불리하게 두면 그쪽이 먼저 말을 꺼내게 된다.",
         workedExample:
-          "손해가 특별히 클 사정을 아는 쪽이 있을 때 기본값을 통상 손해까지만 물어 주는 것으로 두면, 그 사정을 미리 알리고 값을 조정하게 됩니다.",
+          "손해가 특별히 클 사정을 아는 쪽이 있을 때 기본값을 통상 손해까지만 물어 주는 것으로 두면, 그 사정을 미리 알리고 값을 조정하게 된다.",
         boundary:
-          "대부분이 원할 내용으로 두는 원칙과 목적이 반대이므로, 어느 설계를 쓸지는 그 영역에 정보 비대칭이 실제로 있는지에 달려 있습니다.",
+          "대부분이 원할 내용으로 두는 원칙과 목적이 반대이므로, 어느 설계를 쓸지는 그 영역에 정보 비대칭이 실제로 있는지에 달려 있다.",
       },
     ],
     conceptStages: [
       {
         label: "00 거르기",
-        relation: "어떤 약속에 힘이 붙는지 정합니다.",
+        relation: "어떤 약속에 힘이 붙는지 정한다.",
         concepts: ["enforceable-promise-filters"],
       },
       {
         label: "01 형태",
-        relation: "붙은 힘을 어떤 형태로 쓸지 고릅니다.",
+        relation: "붙은 힘을 어떤 형태로 쓸지 고른다.",
         concepts: ["specific-performance-vs-damages"],
       },
       {
         label: "02 크기",
-        relation: "그 크기가 사전 행동을 정합니다.",
+        relation: "그 크기가 사전 행동을 정한다.",
         concepts: ["expectation-damages-incentive"],
       },
       {
         label: "03 빈칸",
-        relation: "다 적을 수 없는 것을 무엇으로 메우는지 봅니다.",
+        relation: "다 적을 수 없는 것을 무엇으로 메우는지 본다.",
         concepts: [
           "incomplete-contract",
           "default-rules",
@@ -209702,7 +209702,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "모든 약속에 법의 힘을 붙이지 않는 이유를 쓰세요.",
+          "모든 약속에 법의 힘을 붙이지 않는 이유는 무엇인가?",
         answerChecklist: [
           "가벼운 말에도 법원이 움직여야 함",
           "약속의 값이 올라감",
@@ -209715,7 +209715,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "약속을 거르는 네 가지 체를 쓰고 각각 무엇을 막는지 적으세요.",
+          "약속을 거르는 네 가지 체를 쓰고 각각 무엇을 막는지 적어 보자.",
         answerChecklist: [
           "합의 · 서로 다른 것을 말한 경우",
           "묶일 뜻 · 법에 기댈 뜻이 없던 말",
@@ -209728,12 +209728,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "약속대로 하게 만드는 것이 기본 구제가 아닌 이유를 쓰세요.",
+          "약속대로 하게 만드는 것이 기본 구제가 아닌 이유는 무엇인가?",
         answerChecklist: [
           "계속 감독해야 함",
           "품질을 법원이 재기 어려움",
           "특정한 노동의 강제가 다른 문제를 부름",
-          "돈으로 메울 수 없을 때만 예외",
+          "영미법은 돈으로 메울 수 없을 때만 예외",
         ],
         requiredConcepts: ["specific-performance-vs-damages"],
         sectionId: "remedy-choice",
@@ -209741,7 +209741,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "상대 이익이 100이고 배상이 60일 때 이행 비용 80인 사례에서 무슨 일이 생기는지 쓰세요.",
+          "상대 이익이 100이고 배상이 60일 때 이행 비용 80인 사례에서는 무슨 일이 생기는가?",
         answerChecklist: [
           "파기하면 60, 이행하면 80",
           "어기는 쪽은 파기를 고름",
@@ -209754,7 +209754,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "계약에 빈칸이 반드시 남는 이유를 앞 글의 계산으로 설명하세요.",
+          "계약에 빈칸이 반드시 남는 이유를 앞 글의 계산으로 설명해 보자.",
         answerChecklist: [
           "일어날 일을 전부 떠올릴 수 없음",
           "전부 적으면 협상이 끝나지 않음",
@@ -209767,7 +209767,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "빈칸을 메우는 기본값을 무엇으로 두어야 전체 비용이 작아지는지 쓰세요.",
+          "빈칸을 메우는 기본값을 무엇으로 두어야 전체 비용이 작아지는가?",
         answerChecklist: [
           "대부분의 당사자가 합의했을 내용",
           "예외적인 사람만 따로 적으면 됨",
@@ -209780,7 +209780,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "배상액을 상대 이익과 같게 두면 두 판정이 일치한다는 것을 두 부등식으로 보이세요.",
+          "배상액을 상대 이익과 같게 두면 두 판정이 일치한다는 것을 두 부등식으로 보여 보자.",
         answerChecklist: [
           "어기는 쪽은 C > D",
           "사회는 C > V",
@@ -209793,7 +209793,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "배상이 상대 이익보다 클 때와 작을 때 각각 어떤 어긋남이 생기는지 구간과 함께 쓰세요.",
+          "배상이 상대 이익보다 클 때와 작을 때 각각 어떤 어긋남이 생기는지 구간과 함께 써 보자.",
         answerChecklist: [
           "작으면 D와 V 사이 C에서 과잉 파기",
           "그 구간의 손실은 V − C",
@@ -209806,7 +209806,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "실제 제도에서 과잉 파기가 흔히 일어난다면 그 원인이 어디에 있는지 모형의 전제로 설명하세요.",
+          "실제 제도에서 과잉 파기가 흔히 일어난다면 그 원인이 어디에 있는지 모형의 전제로 설명해 보자.",
         answerChecklist: [
           "상대 이익을 증명하기 어려움",
           "배상이 실제 이익보다 작게 정해짐",
@@ -209819,7 +209819,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "기본값을 일부러 불편하게 두는 설계가 어떤 상황에서 쓰이고 무엇을 끌어내는지 쓰세요.",
+          "기본값을 일부러 불편하게 두는 설계는 어떤 상황에서 쓰이며 무엇을 끌어내는가?",
         answerChecklist: [
           "한쪽만 아는 사정이 있을 때",
           "아는 쪽에 불리하게 초기값을 둠",
@@ -209835,58 +209835,58 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Oliver Wendell Holmes Jr. · The Path of the Law (1897)",
         href: "https://en.wikisource.org/wiki/The_Path_of_the_Law",
         problem:
-          "법을 도덕의 연장으로 설명하면 법이 실제로 무엇을 하는지가 흐려지고, 법을 공부하는 사람이 무엇을 알아야 하는지도 분명하지 않았습니다.",
+          "법을 도덕의 연장으로 설명하면 법이 실제로 무엇을 하는지가 흐려지고, 법을 공부하는 사람이 무엇을 알아야 하는지도 분명하지 않았다.",
         contribution:
-          "법을 결과의 예측으로 보자고 제안하고, 그 관점을 계약에 적용해 계약을 지킬 의무가 지키지 않으면 배상해야 한다는 예측을 뜻한다고 정리했습니다. 도덕적 언어를 걷어 내면 제도가 실제로 무엇을 정하고 있는지가 드러난다는 것이 요지입니다.",
+          "법을 결과의 예측으로 보자고 제안하고, 그 관점을 계약에 적용해 계약을 지킬 의무가 지키지 않으면 배상해야 한다는 예측을 뜻한다고 정리했다. 도덕적 언어를 걷어 내면 제도가 실제로 무엇을 정하고 있는지가 드러난다는 것이 요지다.",
         assumptions:
-          "법을 아는 목적을 결과의 예측에 두며, 도덕적 평가와 법적 판정을 분리할 수 있다고 봅니다.",
+          "법을 아는 목적을 결과의 예측에 두며, 도덕적 평가와 법적 판정을 분리할 수 있다고 본다.",
         evidenceScope:
-          "1897년 1월 보스턴대 법학대학원 헌정식 강연을 Harvard Law Review 10권 457~478쪽에 실은 글이며, 공개 전문을 확인했습니다. 관점의 제안이며 어느 나라 제도에 대한 조사가 아닙니다.",
+          "1897년 1월 보스턴대 법학대학원 헌정식 강연을 Harvard Law Review 10권 457~478쪽에 실은 글이며, 공개 전문을 확인했다. 관점의 제안이며 어느 나라 제도에 대한 조사가 아니다.",
         notClaim:
-          "약속을 어기는 것이 배상만 하면 괜찮다는 주장으로 읽을 수 없습니다. 이 글은 법이 무엇을 강제하는지를 기술한 것이고, 실제 제도에서 이행을 시키는 경우가 어디까지인지는 나라마다 다릅니다.",
+          "약속을 어기는 것이 배상만 하면 괜찮다는 주장으로 읽을 수 없다. 이 글은 법이 무엇을 강제하는지를 기술한 것이고, 실제 제도에서 이행을 시키는 경우가 어디까지인지는 나라마다 다르다.",
         sectionId: "remedy-choice",
       },
     ],
   },
   "private-law/property-and-entitlement": {
     entryNote:
-      "앞 글에서 본 힘은 약속한 두 사람 사이에만 미쳤습니다. 여기서는 그 범위를 넘어 누구에게나 미치는 권리를 봅니다.",
+      "앞 글에서 본 힘은 약속한 두 사람 사이에만 미쳤다. 여기서는 그 범위를 넘어 누구에게나 미치는 권리를 본다.",
     coreIdea:
-      "누구에게나 미치는 힘은 모두가 알 수 있어야 한다는 조건과 종류가 제한된다는 대가를 치르고 얻어집니다. 소유는 하나가 아니라 권능의 묶음이라 조각을 떼어 줄 수 있고, 그 권능을 지키는 방식은 사게 하는 쪽과 값을 매겨 옮기는 쪽 둘인데 협상 비용이 이득보다 큰 구간에서만 뒤쪽이 대안이 됩니다.",
+      "누구에게나 미치는 힘은 모두가 알 수 있어야 한다는 조건과 종류가 제한된다는 대가를 치르고 얻는다. 소유는 하나가 아니라 권능의 묶음이라 조각을 떼어 줄 수 있다. 그 권능을 지키는 방식은 사게 하는 쪽과 값을 매겨 옮기는 쪽 둘인데, 협상 비용이 이득보다 큰 구간에서만 뒤쪽이 대안이 된다.",
     assumedKnowledge: [
       {
         id: "enforceable-promise-filters",
-        role: "두 사람만 묶는 힘과 대비해 이 글의 질문을 세웁니다.",
+        role: "두 사람만 묶는 힘과 대비해 이 글의 질문을 세운다.",
       },
       {
         id: "formal-legality-conditions",
-        role: "미리 알 수 있어야 한다는 조건을 공시의 근거로 씁니다.",
+        role: "미리 알 수 있어야 한다는 조건을 공시의 근거로 쓴다.",
       },
       {
         id: "collective-action-scale",
-        role: "인원이 늘수록 버티기가 전체를 멈추는 구조를 설명하는 데 씁니다.",
+        role: "인원이 늘수록 버티기가 전체를 멈추는 구조를 설명하는 데 쓴다.",
       },
     ],
     introducedHere: [
       {
         id: "erga-omnes-and-publicity",
-        role: "도달 범위가 넓어지는 대가를 세웁니다.",
+        role: "도달 범위가 넓어지는 대가를 세운다.",
       },
       {
         id: "numerus-clausus",
-        role: "같은 조건에서 따라 나오는 두 번째 제한을 정의합니다.",
+        role: "같은 조건에서 따라 나오는 두 번째 제한을 정의한다.",
       },
       {
         id: "bundle-of-entitlements",
-        role: "소유가 여러 권능의 묶음이라는 것을 정의합니다.",
+        role: "소유가 여러 권능의 묶음이라는 것을 정의한다.",
       },
       {
         id: "property-rule-vs-liability-rule",
-        role: "권능을 지키는 두 방식과 고르는 기준을 계산으로 보입니다.",
+        role: "권능을 지키는 두 방식과 고르는 기준을 계산으로 보인다.",
       },
       {
         id: "forced-transfer-threshold",
-        role: "동의 없이 옮기는 제도들을 하나의 판정 절차로 모읍니다.",
+        role: "동의 없이 옮기는 제도들을 하나의 판정 절차로 모은다.",
       },
     ],
     conceptExplanations: [
@@ -209894,76 +209894,76 @@ export const ARTICLE_LEARNING: Readonly<
         id: "erga-omnes-and-publicity",
         sectionId: "publicity",
         intuition:
-          "나와 아무 관계도 없는 사람에게 의무를 지우려면 그 사람이 알 수 있어야 합니다.",
+          "나와 아무 관계도 없는 사람에게 의무를 지우려면 그 사람이 알 수 있어야 한다.",
         workedExample:
-          "움직이는 물건은 누가 쥐고 있는지로, 땅과 건물은 장부에 적어 두는 것으로 드러냅니다.",
+          "움직이는 물건은 누가 쥐고 있는지로, 땅과 건물은 장부에 적어 두는 것으로 드러낸다.",
         boundary:
-          "드러나는 방식이 완전하지는 않아, 장부와 실제가 어긋나는 경우를 다루는 별도의 규칙 덩어리가 필요합니다.",
+          "드러나는 방식이 완전하지는 않아, 장부와 실제가 어긋나는 경우를 다루는 별도의 규칙 덩어리가 필요하다.",
       },
       {
         id: "numerus-clausus",
         sectionId: "publicity",
         intuition:
-          "종류가 무한하면 확인하는 쪽이 감당할 수 없습니다.",
+          "종류가 무한하면 확인하는 쪽이 감당할 수 없다.",
         workedExample:
-          "계약은 내용을 자유롭게 짤 수 있지만, 누구에게나 주장할 권리는 목록에 있는 형태로만 만들 수 있습니다.",
+          "계약은 내용을 자유롭게 짤 수 있지만, 누구에게나 주장할 권리는 목록에 있는 형태로만 만들 수 있다.",
         boundary:
-          "목록이 좁으면 새로운 거래 방식이 막히므로 목록을 넓히는 입법이 주기적으로 필요합니다.",
+          "목록이 좁으면 새로운 거래 방식이 막히므로 목록을 넓히는 입법이 주기적으로 필요하다.",
       },
       {
         id: "bundle-of-entitlements",
         sectionId: "bundle",
         intuition:
-          "세를 준 집이 누구의 것인지 묻는 질문은 소유를 덩어리로 볼 때만 어렵습니다.",
+          "세를 준 집이 누구의 것인지 묻는 질문은 소유를 덩어리로 볼 때만 어렵다.",
         workedExample:
-          "세를 주는 것은 쓰는 권능을 기간을 정해 넘기는 것이고, 담보로 잡히는 것은 갚지 않을 때 팔아 값을 받을 권능을 넘기는 것입니다.",
+          "세를 주는 것은 쓰는 권능을 기간을 정해 넘기는 일이고, 담보로 잡히는 것은 갚지 않을 때 팔아 값을 받을 권능을 넘기는 일이다.",
         boundary:
-          "조각을 떼어 줄 수 있다는 것이 아무 형태로나 쪼갤 수 있다는 뜻은 아닙니다. 종류 제한이 여기서도 걸립니다.",
+          "조각을 떼어 줄 수 있다는 것이 아무 형태로나 쪼갤 수 있다는 뜻은 아니다. 종류 제한이 여기서도 걸린다.",
       },
       {
         id: "property-rule-vs-liability-rule",
         sectionId: "two-protections",
         intuition:
-          "사게 하면 값을 주인이 정하고, 값을 매겨 옮기면 바깥이 정합니다.",
+          "사게 하면 값을 주인이 정하고, 값을 매겨 옮기면 바깥이 정한다.",
         workedExample:
-          "이웃 한 명에게서 사는 경우 이득 60에 협상 비용 10이면 거래가 성사되지만, 200필지를 모아야 하면 이득 4,000에 협상 비용 5,000이라 막힙니다.",
+          "이웃 한 명에게서 사는 경우 이득 60에 협상 비용 10이면 거래가 성사되지만, 200필지를 모아야 하면 이득 4,000에 협상 비용 5,000이라 막힌다.",
         proofIdea:
-          "사게 하는 방식에서 이득이 실현되려면 협상이 성사되어야 하므로 T < G가 필요합니다. T > G이면 이득 G가 통째로 실현되지 못합니다. 값을 매겨 옮기는 방식은 이득을 실현하는 대신 평가 오차 E를 안고 가므로, 순이득이 G − E입니다. 이것이 막힌 채로 두는 것보다 나으려면 G − E > 0, 곧 E < G여야 합니다.",
+          "사게 하는 방식에서 이득이 실현되려면 협상이 성사되어야 하므로 T < G가 필요하다. T > G이면 이득 G가 통째로 실현되지 못한다. 값을 매겨 옮기는 방식은 이득을 실현하는 대신 평가 오차 E를 안고 가므로, 순이득이 G − E다. 이것이 막힌 채로 두는 것보다 나으려면 G − E > 0, 곧 E < G여야 한다.",
         counterexample:
-          "같은 이득 4,000이라도 값을 재기 어려워 오차가 4,600까지 커지면 옮기는 쪽이 오히려 손해이므로 동의를 받게 하는 편으로 되돌아갑니다.",
+          "같은 이득 4,000이라도 값을 재기 어려워 오차가 4,600까지 커지면 옮기는 쪽이 오히려 손해이므로 동의를 받게 하는 편으로 되돌아간다.",
         boundary:
-          "세 값 모두 사건 밖에서 관측되지 않는 어림이며, 값을 매겨 옮기는 길이 열려 있다는 사실 자체가 협상 태도를 바꾼다는 점은 이 비교에 들어 있지 않습니다.",
+          "세 값 모두 사건 밖에서 관측되지 않는 어림이며, 값을 매겨 옮기는 길이 열려 있다는 사실 자체가 협상 태도를 바꾼다는 점은 이 비교에 들어 있지 않다.",
       },
       {
         id: "forced-transfer-threshold",
         sectionId: "forced-transfer",
         intuition:
-          "협상이 구조적으로 막히는 구간을 다루는 장치들이 한 줄에 놓입니다.",
+          "협상이 구조적으로 막히는 구간을 다루는 장치들이 한 줄에 놓인다.",
         workedExample:
-          "도로를 놓으려고 많은 필지를 모으는 경우와 급박한 위험을 피하려 남의 부두에 배를 묶는 경우가 각각 인원과 시간 때문에 협상이 성립하지 않습니다.",
+          "도로를 놓으려고 많은 필지를 모으는 경우와 급박한 위험을 피하려 남의 부두에 배를 묶는 경우는 각각 인원과 시간 때문에 협상이 성립하지 않는다.",
         boundary:
-          "동의를 면제한 것이지 값을 면제한 것이 아닙니다. 이 구분이 흐려지면 협상이 막혔다는 이유만으로 그냥 가져가는 일이 생깁니다.",
+          "수용처럼 보상을 요구하는 제도는 동의를 면제한 것이지 값을 면제한 것이 아니다. 이 구분이 흐려지면 협상이 막혔다는 이유만으로 그냥 가져가는 일이 생긴다.",
       },
     ],
     conceptStages: [
       {
         label: "00 대가",
-        relation: "도달 범위가 넓어지는 대신 무엇을 치르는지 봅니다.",
+        relation: "도달 범위가 넓어지는 대신 무엇을 치르는지 본다.",
         concepts: ["erga-omnes-and-publicity", "numerus-clausus"],
       },
       {
         label: "01 묶음",
-        relation: "소유가 하나가 아니라 여러 권능임을 봅니다.",
+        relation: "소유가 하나가 아니라 여러 권능임을 본다.",
         concepts: ["bundle-of-entitlements"],
       },
       {
         label: "02 지키는 법",
-        relation: "두 방식과 고르는 기준입니다.",
+        relation: "두 방식과 고르는 기준이다.",
         concepts: ["property-rule-vs-liability-rule"],
       },
       {
         label: "03 예외의 자리",
-        relation: "동의 없이 옮기는 제도들을 한 줄에 놓습니다.",
+        relation: "동의 없이 옮기는 제도들을 한 줄에 놓는다.",
         concepts: ["forced-transfer-threshold"],
       },
     ],
@@ -209971,11 +209971,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "약속에서 나온 힘과 소유에서 나온 힘의 도달 범위가 어떻게 다른지 쓰세요.",
+          "약속에서 나온 힘과 소유에서 나온 힘은 도달 범위가 어떻게 다른가?",
         answerChecklist: [
           "약속은 약속한 두 사람만",
           "제삼자가 가져가면 닿지 않음",
-          "소유는 가져간 사람이 누구든 통함",
+          "소유는 약속하지 않은 사람에게도 통함",
           "약속하지 않은 사람에게까지 미침",
         ],
         requiredConcepts: ["erga-omnes-and-publicity"],
@@ -209984,7 +209984,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "누구에게나 미치는 권리가 치르는 대가를 세 가지로 쓰세요.",
+          "누구에게나 미치는 권리가 치르는 대가 세 가지는 무엇인가?",
         answerChecklist: [
           "밖으로 드러나야 함",
           "종류가 미리 정해진 목록으로 제한됨",
@@ -209997,7 +209997,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "세를 준 집이 누구의 것인지를 권능의 묶음으로 설명하세요.",
+          "세를 준 집이 누구의 것인지를 권능의 묶음으로 설명하면 어떻게 될까?",
         answerChecklist: [
           "쓰는 권능을 기간을 정해 넘김",
           "나머지 권능은 그대로 있음",
@@ -210010,7 +210010,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "이득 60, 협상 비용 10일 때 어떤 보호 방식이 나은지 판정하고 이유를 쓰세요.",
+          "이득 60, 협상 비용 10일 때는 어떤 보호 방식이 나으며 그 이유는 무엇인가?",
         answerChecklist: [
           "10 < 60이므로 협상이 성사",
           "당사자가 값을 정할 수 있음",
@@ -210023,7 +210023,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "협상 비용이 뛰는 이유가 인원수 자체가 아니라 무엇 때문인지 쓰세요.",
+          "협상 비용이 뛰는 것은 인원수 자체가 아니라 무엇 때문인가?",
         answerChecklist: [
           "한 사람이 버티면 전체가 멈춤",
           "그 사람이 자기 몫이 아니라 사업 전체 값을 요구",
@@ -210036,7 +210036,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "동의 없이 옮기는 제도에서 반드시 따라붙어야 하는 것과 그 이유를 쓰세요.",
+          "수용처럼 보상을 요구하는 제도에서 동의 없이 옮길 때 반드시 따라붙어야 하는 것은 무엇이며 왜 그런가?",
         answerChecklist: [
           "값을 물어 주는 절차",
           "동의를 면제한 것이지 값을 면제한 것이 아님",
@@ -210049,7 +210049,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 보호 방식을 고르는 조건 T < G와 E < G를 순이득 비교로 유도하세요.",
+          "두 보호 방식을 고르는 조건 T < G와 E < G는 순이득 비교에서 어떻게 유도될까?",
         answerChecklist: [
           "사게 하면 T < G여야 이득이 실현됨",
           "T > G이면 G가 통째로 실현되지 못함",
@@ -210062,7 +210062,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "같은 이득에서도 값을 매겨 옮기는 길이 손해가 되는 경우를 수치로 보이세요.",
+          "같은 이득에서도 값을 매겨 옮기는 길이 손해가 되는 경우는 수치로 어떻게 보일 수 있을까?",
         answerChecklist: [
           "이득 4,000, 협상 비용 5,000",
           "오차 800이면 옮기는 쪽이 나음",
@@ -210075,7 +210075,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "물어 주는 값이 구조적으로 실제 손실보다 작게 나오는 이유와 그 함의를 쓰세요.",
+          "물어 주는 값이 구조적으로 실제 손실보다 작게 나오는 이유는 무엇이고, 거기서 무엇이 따라 나오는가?",
         answerChecklist: [
           "시장에서 거래되는 가격을 기준으로 삼음",
           "그 사람에게만 있는 가치는 안 들어옴",
@@ -210091,7 +210091,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "값을 매겨 옮기는 길이 열려 있다는 사실이 실제 발동되지 않는 사건에도 영향을 주는 이유를 쓰세요.",
+          "값을 매겨 옮기는 길이 열려 있다는 사실이 실제 발동되지 않는 사건에도 영향을 주는 이유는 무엇인가?",
         answerChecklist: [
           "보유자가 요구할 수 있는 상한이 그 값으로 눌림",
           "협상 태도가 바뀜",
@@ -210108,62 +210108,62 @@ export const ARTICLE_LEARNING: Readonly<
           "Guido Calabresi · A. Douglas Melamed · Property Rules, Liability Rules, and Inalienability (1972)",
         href: "https://www.jstor.org/stable/1340059",
         problem:
-          "재산과 불법행위가 따로 논의되어, 권리를 누구에게 줄 것인가와 그 권리를 어떻게 지킬 것인가가 뒤섞여 다뤄졌습니다.",
+          "재산과 불법행위가 따로 논의되어, 권리를 누구에게 줄 것인가와 그 권리를 어떻게 지킬 것인가가 뒤섞여 다뤄졌다.",
         contribution:
-          "두 결정을 갈라 놓고 보호 방식을 세 가지로 정리했습니다. 떼어 가려면 보유자에게서 사야 하고 값은 파는 쪽이 동의해야 정해지는 방식, 객관적으로 정해진 값을 치르면 떼어 갈 수 있는 방식, 그리고 거래 자체가 허용되지 않는 방식입니다. 같은 대상이 상대에 따라 다른 방식으로 보호될 수 있다는 점도 함께 보였습니다.",
+          "두 결정을 갈라 놓고 보호 방식을 세 가지로 정리했다. 떼어 가려면 보유자에게서 사야 하고 값은 파는 쪽이 동의해야 정해지는 방식, 객관적으로 정해진 값을 치르면 떼어 갈 수 있는 방식, 그리고 거래 자체가 허용되지 않는 방식이다. 같은 대상이 상대에 따라 다른 방식으로 보호될 수 있다는 점도 함께 보였다.",
         assumptions:
-          "권리의 최초 배분이 이미 정해져 있다고 두고 그 뒤의 보호 방식만 다루며, 비교의 축을 집행 비용과 거래 비용에 둡니다.",
+          "권리의 최초 배분이 이미 정해져 있다고 두고 그 뒤의 보호 방식만 다루며, 비교의 축을 집행 비용과 거래 비용에 둔다.",
         evidenceScope:
-          "Harvard Law Review 85권 6호 1089~1128쪽에 실린 이론 논문이며, 대학 강의 자료로 공개된 사본에서 전문을 확인했습니다. 분석 틀의 제시이며 실제 판례를 조사한 연구가 아닙니다.",
+          "Harvard Law Review 85권 6호 1089~1128쪽에 실린 이론 논문이며, 대학 강의 자료로 공개된 사본에서 전문을 확인했다. 분석 틀의 제시이며 실제 판례를 조사한 연구가 아니다.",
         notClaim:
-          "협상이 막히면 언제든 값을 매겨 옮겨도 된다는 주장이 아닙니다. 이 글에 실린 조건식은 논문의 모형이 아니라 두 방식의 차이를 짧게 비교하려고 직접 전개한 것이며, 값을 재기 어려운 자원에서는 같은 조건이 반대 결론을 냅니다.",
+          "협상이 막히면 언제든 값을 매겨 옮겨도 된다는 주장이 아니다. 이 글에 실린 조건식은 논문의 모형이 아니라 두 방식의 차이를 짧게 비교하려고 직접 전개한 것이며, 값을 재기 어려운 자원에서는 같은 조건이 반대 결론을 낸다.",
         sectionId: "two-protections",
       },
     ],
   },
   "private-law/tort-and-accident-cost": {
     entryNote:
-      "앞 두 글은 옮기려는 뜻이 있을 때를 다뤘습니다. 여기서는 아무도 옮길 뜻이 없었는데 손해가 생기는 경우를 봅니다.",
+      "앞의 두 글은 옮기려는 뜻이 있을 때를 다뤘다. 여기서는 아무도 옮길 뜻이 없었는데 손해가 생기는 경우를 본다.",
     coreIdea:
-      "손해는 그냥 두면 난 자리에 남으므로 옮기려면 이유가 있어야 하고, 그 이유는 대개 옮겨 받는 쪽이 사고를 더 싸게 막을 수 있었다는 것입니다. 얼마나 조심하는 것이 맞는지는 한 단계 올릴 때의 비용과 줄어드는 기대 손해를 견주면 정해지며, 그 계산은 손해를 지게 될 쪽만 하므로 규칙의 선택이 곧 누가 조심할지의 선택이 됩니다.",
+      "손해는 그냥 두면 난 자리에 남으니 옮기려면 이유가 있어야 하는데, 그 이유는 대개 옮겨 받는 쪽이 사고를 더 싸게 막을 수 있었다는 것이다. 얼마나 조심해야 맞는지는 한 단계 올릴 때의 비용과 줄어드는 기대 손해를 견주면 정해진다. 그 계산은 손해를 지게 될 쪽만 하므로, 규칙을 고르는 일이 곧 누가 조심할지 고르는 일이 된다.",
     assumedKnowledge: [
       {
         id: "property-rule-vs-liability-rule",
-        role: "옮기려는 뜻이 있을 때의 보호 방식과 대비해 사고의 출발점을 세웁니다.",
+        role: "옮기려는 뜻이 있을 때의 보호 방식과 견주어 사고의 출발점을 세운다.",
       },
       {
         id: "expectation-damages-incentive",
-        role: "물어야 할 값의 크기가 사전 행동을 정한다는 구조를 그대로 가져옵니다.",
+        role: "물어야 할 값의 크기가 사전 행동을 정한다는 구조를 그대로 가져온다.",
       },
       {
         id: "erga-omnes-and-publicity",
-        role: "경계가 그어져 있다는 것을 전제로 그 경계를 뜻 없이 넘는 경우를 다룹니다.",
+        role: "경계가 그어져 있다는 것을 전제로, 그 경계를 뜻 없이 넘는 경우를 다룬다.",
       },
     ],
     introducedHere: [
       {
         id: "loss-lies-where-it-falls",
-        role: "손해의 기본 위치와 옮길 이유의 요건을 세웁니다.",
+        role: "손해의 기본 위치와 옮길 이유의 요건을 세운다.",
       },
       {
         id: "optimal-care-level",
-        role: "얼마나 조심하는 것이 맞는지를 계산으로 정합니다.",
+        role: "얼마나 조심해야 맞는지를 계산으로 정한다.",
       },
       {
         id: "negligence-vs-strict-liability",
-        role: "두 종류의 책임 규칙을 정의합니다.",
+        role: "두 종류의 책임 규칙을 정의한다.",
       },
       {
         id: "bilateral-care",
-        role: "양쪽이 다 조심할 수 있을 때 무엇이 필요한지 정의합니다.",
+        role: "양쪽이 다 조심할 수 있을 때 무엇이 필요한지 정의한다.",
       },
       {
         id: "scope-of-liability",
-        role: "이어진 손해를 어디서 끊는지의 기준을 정의합니다.",
+        role: "이어진 손해를 어디서 끊을지 그 기준을 정의한다.",
       },
       {
         id: "hindsight-in-care-judgment",
-        role: "이 판정이 구조적으로 기우는 방향을 다룹니다.",
+        role: "이 판정이 구조적으로 기우는 방향을 다룬다.",
       },
     ],
     conceptExplanations: [
@@ -210171,86 +210171,86 @@ export const ARTICLE_LEARNING: Readonly<
         id: "loss-lies-where-it-falls",
         sectionId: "where-loss-sits",
         intuition:
-          "법이 아무것도 하지 않으면 손해는 입은 사람에게 남습니다.",
+          "법이 아무것도 하지 않으면 손해는 입은 사람에게 남는다.",
         workedExample:
-          "옮기는 이유는 대개 옮겨 받는 쪽이 더 싸게 막을 수 있었다는 것이거나 그쪽이 위험을 더 잘 나눠 질 수 있다는 것입니다.",
+          "옮기는 이유는 대개, 옮겨 받는 쪽이 더 싸게 막을 수 있었다는 것이거나 그쪽이 위험을 더 잘 나눠 질 수 있다는 것이다.",
         boundary:
-          "딱하다는 것만으로는 누구에게 옮길지가 정해지지 않고, 막을 수 없었던 쪽에 옮기면 사고가 줄지도 않습니다.",
+          "딱하다는 것만으로는 누구에게 옮길지가 정해지지 않고, 막을 수 없었던 쪽에 옮기면 사고가 줄지도 않는다.",
       },
       {
         id: "optimal-care-level",
         sectionId: "how-much-care",
         intuition:
-          "조심하는 데도 돈이 들기 때문에 무조건 더 조심하는 것이 답일 수 없습니다.",
+          "조심에도 돈이 들기 때문에 무조건 더 조심하는 것이 답일 수는 없다.",
         workedExample:
-          "손해 1,000에 확률 10퍼센트일 때 20을 써서 6퍼센트로 낮추면 40을 줄이므로 하고, 30을 더 써서 3.5퍼센트로 낮추면 25만 줄이므로 하지 않습니다.",
+          "손해 1,000에 확률 10퍼센트일 때 20을 써서 6퍼센트로 낮추면 40을 줄이므로 한다. 30을 더 써서 3.5퍼센트로 낮추면 25만 줄이므로 하지 않는다.",
         proofIdea:
-          "주의 수준 x에서의 총비용을 B(x) + P(x)L로 두면, 한 단계 올릴 때 총비용의 변화는 ΔB − ΔP·L입니다. 이 값이 음수이면 올리는 편이 낫고 양수이면 올리지 않는 편이 낫습니다. 음수라는 조건이 곧 ΔB < ΔP·L이고, 이것을 모든 단계에 적용해 더 이상 음수가 아닌 지점에서 멈추면 총비용이 가장 작은 지점에 닿습니다.",
+          "주의 수준 x에서의 총비용을 B(x) + P(x)L로 두면, 한 단계 올릴 때 총비용의 변화는 ΔB − ΔP·L이다. 이 값이 음수이면 올리는 편이 낫고 양수이면 올리지 않는 편이 낫다. 음수라는 조건이 곧 ΔB < ΔP·L인데, 이것을 모든 단계에 적용해 더는 음수가 아닌 지점에서 멈추면 총비용이 가장 작은 지점에 닿는다.",
         counterexample:
-          "확률이 아주 낮아도 손해가 매우 크면 P·L이 커져 비싼 조치가 정당화됩니다. 확률만 보고 판단하면 이 경우를 놓칩니다.",
+          "확률이 아주 낮아도 손해가 매우 크면 P·L이 커져 비싼 조치가 정당화된다. 확률만 보고 판단하면 이 경우를 놓친다.",
         boundary:
-          "세 값 모두 사고가 난 뒤에 되짚어 재게 되고, 사람이 다치는 경우에는 잃는 값을 돈으로 재는 것 자체가 다투어집니다.",
+          "세 값 모두 사고가 난 뒤에 되짚어 재게 되고, 사람이 다치는 경우에는 잃는 값을 돈으로 재는 것 자체가 다툼거리가 된다.",
       },
       {
         id: "negligence-vs-strict-liability",
         sectionId: "which-rule",
         intuition:
-          "기준을 맞추면 면하게 할 것인지, 결과만으로 물게 할 것인지의 선택입니다.",
+          "기준을 맞추면 면하게 할지, 결과만으로 물게 할지 고르는 문제다.",
         workedExample:
-          "결과만으로 물게 하면 일으킨 쪽이 손해 전부를 자기 것으로 보고 최적으로 조심하지만, 당한 쪽은 어차피 다 받으므로 조심할 이유가 사라집니다.",
+          "결과만으로 물게 하면 일으킨 쪽은 손해 전부를 자기 것으로 보고 최적으로 조심하지만, 당한 쪽은 어차피 다 받으니 조심할 이유가 사라진다.",
         boundary:
-          "일으킨 쪽만 조심할 수 있거나 위험을 나눠 지는 것이 더 중요한 영역에서는 결과만 보는 쪽이 낫습니다.",
+          "일으킨 쪽만 조심할 수 있거나 위험을 나눠 지는 일이 더 중요한 영역에서는 결과만 보는 쪽이 낫다.",
       },
       {
         id: "bilateral-care",
         sectionId: "which-rule",
         intuition:
-          "조심해서 줄어드는 것이 자기 몫일 때만 조심할 이유가 생깁니다.",
+          "조심해서 줄어드는 것이 자기 몫일 때만 조심할 이유가 생긴다.",
         workedExample:
-          "기준을 두면 일으킨 쪽은 기준을 맞추려 하고, 기준을 맞춘 사고의 손해는 당한 쪽에 남으므로 당한 쪽도 조심합니다.",
+          "기준을 두면 일으킨 쪽은 기준을 맞추려 하고, 기준을 맞춘 사고의 손해는 당한 쪽에 남으니 당한 쪽도 조심한다.",
         boundary:
-          "기준이 최적보다 낮으면 일으킨 쪽은 그 낮은 기준에서 멈춥니다. 규칙의 이름이 아니라 기준의 위치가 결과를 정합니다.",
+          "기준이 최적보다 낮으면 일으킨 쪽은 그 낮은 기준에서 멈춘다. 결과를 정하는 것은 규칙의 이름이 아니라 기준의 위치다.",
       },
       {
         id: "scope-of-liability",
         sectionId: "scope",
         intuition:
-          "사고에서 이어진 사슬은 끊지 않으면 끝없이 이어집니다.",
+          "사고에서 이어진 사슬은 끊지 않으면 끝없이 이어진다.",
         workedExample:
-          "미끄러짐을 막으려던 조치를 빠뜨렸는데 그 때문에 늦게 출발해 다른 사고를 당했다면, 같은 사슬이어도 그 조치가 겨냥한 위험이 아닙니다.",
+          "미끄러짐을 막으려던 조치를 빠뜨렸는데 그 때문에 늦게 출발해 다른 사고를 당했다면, 같은 사슬이어도 그 조치가 겨냥한 위험은 아니다.",
         boundary:
-          "예견할 수 없던 것까지 물리면 예방 계산에 넣을 수 없었던 것을 부담하게 되어, 책임이 유인 장치가 아니라 복권이 됩니다.",
+          "예견할 수 없던 것까지 물리면 예방 계산에 넣을 수 없었던 것을 떠안게 되어, 책임이 유인 장치가 아니라 복권이 된다.",
       },
       {
         id: "hindsight-in-care-judgment",
         sectionId: "scope",
         intuition:
-          "이미 일어난 일을 놓고 보면 그 일이 일어날 법했다고 느껴집니다.",
+          "이미 벌어진 일을 놓고 보면 그 일이 일어날 법했다고 느껴진다.",
         workedExample:
-          "그때는 아주 낮았던 확률이 사고 뒤에 보면 충분히 높아 보여, 하지 않아도 됐을 조치를 했어야 한다고 판정하게 됩니다.",
+          "그때는 아주 낮았던 확률이 사고 뒤에 보면 충분히 높아 보여, 하지 않아도 됐을 조치를 했어야 한다고 판정하게 된다.",
         boundary:
-          "완전히 없앨 수는 없고 줄이는 장치만 있습니다. 그때 알 수 있었던 정보로 한정하고 그 분야의 당시 기준을 기준선으로 삼는 것이 그 장치입니다.",
+          "완전히 없앨 수는 없고 줄이는 장치만 있다. 그때 알 수 있었던 정보로 한정하고 그 분야의 당시 기준을 기준선으로 삼는 것이 그 장치다.",
       },
     ],
     conceptStages: [
       {
         label: "00 출발점",
-        relation: "손해의 기본 위치와 옮길 이유를 세웁니다.",
+        relation: "손해의 기본 위치와 옮길 이유를 세운다.",
         concepts: ["loss-lies-where-it-falls"],
       },
       {
         label: "01 얼마나",
-        relation: "조심하는 것이 어디까지 맞는지 계산합니다.",
+        relation: "조심이 어디까지 맞는지 계산한다.",
         concepts: ["optimal-care-level"],
       },
       {
         label: "02 누가",
-        relation: "규칙이 누구의 계산을 움직이는지 봅니다.",
+        relation: "규칙이 누구의 계산을 움직이는지 본다.",
         concepts: ["negligence-vs-strict-liability", "bilateral-care"],
       },
       {
         label: "03 어디까지",
-        relation: "이어진 손해를 끊는 기준과 판정의 치우침입니다.",
+        relation: "이어진 손해를 끊는 기준과 판정의 치우침을 다룬다.",
         concepts: ["scope-of-liability", "hindsight-in-care-judgment"],
       },
     ],
@@ -210258,7 +210258,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "손해를 옮기려면 어떤 이유가 필요한지, 딱함만으로는 왜 부족한지 쓰세요.",
+          "손해를 옮기려면 어떤 이유가 필요하며, 딱함만으로는 왜 부족한가?",
         answerChecklist: [
           "더 싸게 막을 수 있었다는 것",
           "위험을 더 잘 나눠 질 수 있다는 것",
@@ -210271,7 +210271,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "손해 1,000, 확률 10퍼센트에서 20을 써서 6퍼센트로 낮출 수 있다면 그 조치를 해야 하는지 계산하세요.",
+          "손해 1,000, 확률 10퍼센트에서 20을 써서 6퍼센트로 낮출 수 있다면 그 조치를 해야 할까? 계산해 보자.",
         answerChecklist: [
           "줄어드는 확률 4퍼센트",
           "줄어드는 기대 손해 40",
@@ -210284,7 +210284,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "결과만으로 물게 하는 규칙이 무엇을 얻고 무엇을 잃는지 쓰세요.",
+          "결과만으로 물게 하는 규칙은 무엇을 얻고 무엇을 잃는가?",
         answerChecklist: [
           "일으킨 쪽이 손해 전부를 자기 것으로 봄",
           "그쪽은 최적으로 조심함",
@@ -210297,7 +210297,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "기준을 두는 규칙에서 양쪽이 모두 조심하게 되는 경로를 쓰세요.",
+          "기준을 두는 규칙에서 양쪽이 모두 조심하게 되는 경로는 무엇인가?",
         answerChecklist: [
           "일으킨 쪽은 기준을 맞춰 면하려 함",
           "기준을 맞춘 사고의 손해는 당한 쪽에 남음",
@@ -210310,7 +210310,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "이어진 손해를 끊는 두 기준을 쓰세요.",
+          "이어진 손해를 끊는 두 기준은 무엇인가?",
         answerChecklist: [
           "빠뜨린 조치가 막으려던 종류의 위험인지",
           "예견할 수 있는 범위였는지",
@@ -210323,7 +210323,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "주의 판정이 사후에 이루어져 생기는 치우침의 방향과 줄이는 방법을 쓰세요.",
+          "주의 판정이 사후에 이루어져 생기는 치우침은 어느 쪽으로 기울며, 어떻게 줄이는가?",
         answerChecklist: [
           "낮았던 확률이 높아 보임",
           "과한 주의를 요구하는 쪽으로 기움",
@@ -210336,7 +210336,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "한 단계 비교 B < P·L과 총비용 최소화가 같은 것임을 유도하세요.",
+          "한 단계 비교 B < P·L과 총비용 최소화가 같은 것임을 유도해 보자.",
         answerChecklist: [
           "총비용은 B(x) + P(x)L",
           "한 단계 올릴 때 변화는 ΔB − ΔP·L",
@@ -210349,7 +210349,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "확률이 아주 낮은데도 비싼 예방이 정당화되는 경우를 식으로 설명하세요.",
+          "확률이 아주 낮은데도 비싼 예방이 정당화되는 경우를 식으로 설명해 보자.",
         answerChecklist: [
           "기대 손해는 P와 L의 곱",
           "L이 매우 크면 P가 작아도 곱이 큼",
@@ -210362,7 +210362,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "예견할 수 없던 손해까지 물리면 왜 책임이 유인 장치이기를 그치는지 설명하세요.",
+          "예견할 수 없던 손해까지 물리면 책임은 왜 유인 장치이기를 그칠까?",
         answerChecklist: [
           "예방 계산에 넣을 수 없었던 것을 부담",
           "조심해도 그 부분은 줄지 않음",
@@ -210375,7 +210375,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "손해를 금액으로 바꾸기 어려운 항목을 따로 표시해야 하는 이유를 앞 시리즈의 측정 문제와 연결해 쓰세요.",
+          "금액으로 바꾸기 어려운 손해 항목을 따로 표시해야 하는 이유를 앞 시리즈의 측정 문제와 연결해 설명해 보자.",
         answerChecklist: [
           "재기 쉬운 항목만 남음",
           "전체가 실제보다 작아짐",
@@ -210392,399 +210392,399 @@ export const ARTICLE_LEARNING: Readonly<
           "United States v. Carroll Towing Co., 159 F.2d 169 (2d Cir. 1947)",
         href: "https://www.courtlistener.com/opinion/1565896/united-states-v-carroll-towing-co/",
         problem:
-          "주의 의무를 다했는지를 판단할 때 상황마다 달라지는 사정을 어떤 공통의 축으로 볼지가 정리되어 있지 않았습니다.",
+          "주의 의무를 다했는지 판단할 때, 상황마다 달라지는 사정을 어떤 공통의 축으로 볼지가 정리되어 있지 않았다.",
         contribution:
-          "주의 의무를 세 변수의 함수로 적었습니다. 사고가 일어날 확률, 일어났을 때 생기는 손해의 크기, 그리고 적절한 예방 조치의 부담입니다. 앞의 둘을 곱한 값보다 부담이 작으면 그 조치를 하지 않은 것이 과실이라는 비교를 대수 형태로 제시했습니다.",
+          "주의 의무를 세 변수의 함수로 적었다. 세 변수는 사고가 일어날 확률, 일어났을 때 생기는 손해의 크기, 그리고 적절한 예방 조치의 부담이다. 앞의 둘을 곱한 값보다 부담이 작으면 그 조치를 하지 않은 것이 과실이라는 비교를 대수 형태로 제시했다.",
         assumptions:
-          "확률과 손해와 부담을 같은 단위로 견줄 수 있다고 보며, 판단의 단위를 개별 예방 조치에 둡니다.",
+          "확률과 손해와 부담을 같은 단위로 견줄 수 있다고 보며, 판단의 단위를 개별 예방 조치에 둔다.",
         evidenceScope:
-          "제2연방항소법원 1947년 1월 9일 판결이며, 사건의 존재와 서지는 CourtListener에서 확인했습니다. 판시 문장의 표현은 해당 부분을 그대로 옮겨 싣고 있는 참고 문헌으로 대조했고, 판결문 열람 페이지가 본문을 내주지 않아 원문 대조까지는 하지 못했습니다.",
+          "제2연방항소법원 1947년 1월 9일 판결이며, 사건의 존재와 서지는 CourtListener에서 확인했다. 판시 문장의 표현은 해당 부분을 그대로 옮겨 싣고 있는 참고 문헌으로 대조했고, 판결문 열람 페이지가 본문을 내주지 않아 원문 대조까지는 하지 못했다.",
         notClaim:
-          "이 비교가 모든 과실 판단을 대체한다는 뜻이 아닙니다. 세 값이 사후에 재어지고 사람이 다치는 경우 손해를 돈으로 재는 것 자체가 다투어지므로, 실제 판단에서 이 식은 고려의 틀이지 계산기가 아닙니다. 또 이 글에 실린 총비용 최소화 형태는 판결에 있는 것이 아니라 같은 비교를 모든 주의 수준에 적용해 전개한 것입니다.",
+          "이 비교가 모든 과실 판단을 대체한다는 뜻은 아니다. 세 값은 사후에 재어지고 사람이 다치는 경우에는 손해를 돈으로 재는 것 자체가 다투어지므로, 실제 판단에서 이 식은 고려의 틀이지 계산기가 아니다. 또 이 글에 실린 총비용 최소화 형태는 판결에 있는 것이 아니라 같은 비교를 모든 주의 수준에 적용해 전개한 것이다.",
         sectionId: "how-much-care",
       },
     ],
   },
   "criminal-law/crime-and-punishment-purpose": {
-    entryNote: "가상 H 절도 사건 하나를 법의 사전 정의, 유죄 판단, 형벌 목적, 억제 계산에 차례로 통과시킵니다.",
+    entryNote: "가상 H 절도 사건 하나를 법의 사전 정의, 유죄 판단, 형벌 목적, 억제 계산에 차례로 통과시킨다.",
     coreIdea:
-      "형벌은 손해의 가격표가 아니라 유죄가 확인된 뒤 정당한 공적 반응을 정하는 장치입니다. 형벌 목적과 유죄 증명을 분리한 뒤, 억제만 U=G-pD(S)라는 학습용 기대효용 모형으로 좁혀 보면 확률·제재·단위·가정과 엄벌의 한계가 드러납니다.",
+      "형벌은 손해의 가격표가 아니라 유죄가 확인된 뒤 정당한 공적 반응을 정하는 장치다. 형벌 목적과 유죄 증명을 분리한 뒤, 억제만 U=G-pD(S)라는 학습용 기대효용 모형으로 좁혀 보면 확률·제재·단위·가정과 엄벌의 한계가 드러난다.",
     assumedKnowledge: [
-      { id: "property-rule-vs-liability-rule", role: "손실에 가격을 매기는 일과 동의를 요구하는 보호를 구별합니다." },
-      { id: "formal-legality-conditions", role: "행위 전에 접근 가능하고 예측 가능한 규칙이 있어야 한다는 법치 조건을 가져옵니다." },
+      { id: "property-rule-vs-liability-rule", role: "손실에 가격을 매기는 일과 동의를 요구하는 보호를 구별한다." },
+      { id: "formal-legality-conditions", role: "행위 전에 접근 가능하고 예측 가능한 규칙이 있어야 한다는 법치 조건을 가져온다." },
     ],
     introducedHere: [
-      { id: "why-public-enforcement", role: "손실 회복과 공적 반응을 분리합니다." },
-      { id: "punishment-purposes", role: "유죄 뒤 형벌 목적 네 묶음을 비교합니다." },
-      { id: "deterrence-product", role: "제재 확률과 효용 부담의 단위를 맞춘 모형을 계산합니다." },
-      { id: "severity-substitution-limits", role: "같은 기대 제재가 같은 정책이 아닌 이유를 찾습니다." },
-      { id: "marginal-deterrence", role: "더 큰 위해로 넘어가지 않을 추가 이유를 설명합니다." },
-      { id: "legality-in-criminal-law", role: "행위 당시 법과 예측 가능성의 경계를 확인합니다." },
+      { id: "why-public-enforcement", role: "손실 회복과 공적 반응을 분리한다." },
+      { id: "punishment-purposes", role: "유죄 뒤 형벌 목적 네 묶음을 비교한다." },
+      { id: "deterrence-product", role: "제재 확률과 효용 부담의 단위를 맞춘 모형을 계산한다." },
+      { id: "severity-substitution-limits", role: "같은 기대 제재가 같은 정책이 아닌 이유를 찾는다." },
+      { id: "marginal-deterrence", role: "더 큰 위해로 넘어가지 않을 추가 이유를 설명한다." },
+      { id: "legality-in-criminal-law", role: "행위 당시 법과 예측 가능성의 경계를 확인한다." },
     ],
     conceptExplanations: [
       {
         id: "why-public-enforcement",
         sectionId: "overview",
-        intuition: "물건값을 돌려주는 질문과 누가 공적 강제력을 써도 되는지의 질문은 다릅니다.",
-        workedExample: "H가 물건을 돌려줘도 사인이 직접 수사·구금할 수는 없고, 동일한 금지와 절차가 별도로 작동합니다.",
-        boundary: "공적 필요는 H의 유죄 증거가 아니며 민사 구제와 형사 절차는 법제에 따라 병존하거나 조정됩니다.",
+        intuition: "물건값을 돌려주는 질문과 누가 공적 강제력을 써도 되는지의 질문은 다르다.",
+        workedExample: "H가 물건을 돌려줘도 사인이 직접 수사·구금할 수는 없고, 동일한 금지와 절차가 별도로 작동한다.",
+        boundary: "공적 필요는 H의 유죄 증거가 아니며 민사 구제와 형사 절차는 법제에 따라 병존하거나 조정된다.",
         causalTrace: {
-          answer: "형벌은 손실의 가격표가 아니라 유죄 뒤의 공적 반응입니다.",
-          followUpQuestion: "그렇다면 국가가 나선다는 이유만으로 H가 유죄입니까?",
-          bottleneck: "공적 필요와 개별 피고인의 유죄 증명이 섞이기 쉽습니다.",
-          mechanism: "사전 법률, 유죄 판단, 형벌 목적을 세 문턱으로 분리합니다.",
-          remainingCost: "강제력 행사에는 오판·절차·권리 제한 비용이 남습니다.",
-          decisionRule: "유죄 판단 전에는 형벌 목적을 개인에게 적용하지 않습니다.",
+          answer: "형벌은 손실의 가격표가 아니라 유죄 뒤의 공적 반응이다.",
+          followUpQuestion: "그렇다면 국가가 나선다는 이유만으로 H가 유죄일까?",
+          bottleneck: "공적 필요와 개별 피고인의 유죄 증명이 섞이기 쉽다.",
+          mechanism: "사전 법률, 유죄 판단, 형벌 목적을 세 문턱으로 분리한다.",
+          remainingCost: "강제력 행사에는 오판·절차·권리 제한 비용이 남는다.",
+          decisionRule: "유죄 판단 전에는 형벌 목적을 개인에게 적용하지 않는다.",
         },
       },
       {
         id: "punishment-purposes",
         sectionId: "four-reasons",
-        intuition: "왜 벌하는지에 따라 형을 맞추는 기준이 달라집니다.",
-        workedExample: "같은 H에게 응보는 책임과 중대성, 억제는 행동 효과, 무해화는 재범 기회, 재활은 처우 내용을 묻습니다.",
-        boundary: "네 묶음은 보편적 완결 목록이 아니며 각 법제가 채택한 목적과 상한을 확인해야 합니다.",
+        intuition: "왜 벌하는지에 따라 형을 맞추는 기준이 달라진다.",
+        workedExample: "같은 H에게 응보는 책임과 중대성, 억제는 행동 효과, 무해화는 재범 기회, 재활은 처우 내용을 묻는다.",
+        boundary: "네 묶음은 보편적 완결 목록이 아니며 각 법제가 채택한 목적과 상한을 확인해야 한다.",
         causalTrace: {
-          answer: "대표 목적은 응보·억제·무해화·재활입니다.",
-          followUpQuestion: "네 목적이 같은 형을 요구합니까?",
-          bottleneck: "책임, 미래 효과, 위험 예측, 처우 효과는 서로 다른 자료를 요구합니다.",
-          mechanism: "같은 H 사건을 목적별 질문에 각각 넣어 비교합니다.",
-          remainingCost: "목적들이 충돌할 때 우선순위와 비례 상한을 따로 정해야 합니다.",
-          decisionRule: "형을 제안할 때 목적과 필요한 근거를 함께 밝힙니다.",
+          answer: "대표 목적은 응보·억제·무해화·재활이다.",
+          followUpQuestion: "네 목적이 같은 형을 요구할까?",
+          bottleneck: "책임, 미래 효과, 위험 예측, 처우 효과는 서로 다른 자료를 요구한다.",
+          mechanism: "같은 H 사건을 목적별 질문에 각각 넣어 비교한다.",
+          remainingCost: "목적들이 충돌할 때 우선순위와 비례 상한을 따로 정해야 한다.",
+          decisionRule: "형을 제안할 때 목적과 필요한 근거를 함께 밝힌다.",
         },
       },
       {
         id: "deterrence-product",
         sectionId: "deterrence",
-        intuition: "최종 제재 확률은 여러 문턱의 곱이고, 제재는 이익과 같은 단위로 바꿔야 합니다.",
-        workedExample: "0.50×0.80×0.75×1.00=0.30, 0.30×30=9, 8-9=-1 순서로 계산합니다.",
-        proofIdea: "조건부 단계는 모두 통과해야 하므로 곱하고, 기대비용은 확률과 동일 단위 부담의 곱입니다. 이를 이익에서 빼 행동 기대효용을 얻습니다.",
-        counterexample: "징역 30년×30%=9년은 평균 기간일 뿐 이익 8효용과 비교할 기대 제재 9를 자동으로 뜻하지 않습니다.",
-        boundary: "위험 중립, 정확한 확률 인식, 효용 환산 가능성을 둔 학습용 모형이며 실제 양형 공식이 아닙니다.",
+        intuition: "최종 제재 확률은 여러 문턱의 곱이고, 제재는 이익과 같은 단위로 바꿔야 한다.",
+        workedExample: "0.50×0.80×0.75×1.00=0.30, 0.30×30=9, 8-9=-1 순서로 계산한다.",
+        proofIdea: "조건부 단계는 모두 통과해야 하므로 곱하고, 기대비용은 확률과 동일 단위 부담의 곱이다. 이를 이익에서 빼 행동 기대효용을 얻는다.",
+        counterexample: "징역 30년×30%=9년은 평균 기간일 뿐 이익 8효용과 비교할 기대 제재 9를 자동으로 뜻하지 않는다.",
+        boundary: "위험 중립, 정확한 확률 인식, 효용 환산 가능성을 둔 학습용 모형이며 실제 양형 공식이 아니다.",
         causalTrace: {
-          answer: "억제 모형은 U=G-pD(S)입니다.",
-          followUpQuestion: "왜 형량 S가 아니라 D(S)를 곱합니까?",
-          bottleneck: "돈·연수·효용의 단위가 달라 그대로 비교할 수 없습니다.",
-          mechanism: "제재를 같은 효용 단위의 부담으로 변환하고 단계별 확률을 곱합니다.",
-          remainingCost: "D(S)와 주관적 확률은 직접 관측하기 어렵습니다.",
-          decisionRule: "계산 전에 단위와 각 확률의 조건을 먼저 씁니다.",
+          answer: "억제 모형은 U=G-pD(S)이다.",
+          followUpQuestion: "왜 형량 S가 아니라 D(S)를 곱할까?",
+          bottleneck: "돈·연수·효용의 단위가 달라 그대로 비교할 수 없다.",
+          mechanism: "제재를 같은 효용 단위의 부담으로 변환하고 단계별 확률을 곱한다.",
+          remainingCost: "D(S)와 주관적 확률은 직접 관측하기 어렵다.",
+          decisionRule: "계산 전에 단위와 각 확률의 조건을 먼저 쓴다.",
         },
       },
       {
         id: "severity-substitution-limits",
         sectionId: "why-severity-fails",
-        intuition: "같은 곱을 만드는 두 정책도 사람들이 느끼고 사회가 치르는 비용은 다릅니다.",
-        workedExample: "0.30×30과 0.05×180은 모두 9지만 검거 자원, 오판 피해, 집행 비용과 비례성이 다릅니다.",
-        boundary: "검거 가능성의 근거가 더 일관된다는 연구를 모든 범죄와 모든 확률 단계의 보편 법칙으로 넓히지 않습니다.",
+        intuition: "같은 곱을 만드는 두 정책도 사람들이 느끼고 사회가 치르는 비용은 다르다.",
+        workedExample: "0.30×30과 0.05×180은 모두 9지만 검거 자원, 오판 피해, 집행 비용과 비례성이 다르다.",
+        boundary: "검거 가능성의 근거가 더 일관된다는 연구를 모든 범죄와 모든 확률 단계의 보편 법칙으로 넓히지 않는다.",
         causalTrace: {
-          answer: "엄벌과 높은 적발 가능성은 서로 대체 가능한 숫자가 아닙니다.",
-          followUpQuestion: "그런데 곱이 같으면 모형 판정도 같지 않습니까?",
-          bottleneck: "단순 모형이 인식·오판·비용·비례성과 제도 행태를 생략합니다.",
-          mechanism: "실제 인식과 검거 변화, 비용과 권리 침해를 함께 측정합니다.",
-          remainingCost: "정책 변화가 각 절차 단계의 행동을 함께 바꿀 수 있습니다.",
-          decisionRule: "법정형만 보고 억제 효과를 확정하지 않습니다.",
+          answer: "엄벌과 높은 적발 가능성은 서로 대체 가능한 숫자가 아니다.",
+          followUpQuestion: "그런데 곱이 같으면 모형 판정도 같지 않을까?",
+          bottleneck: "단순 모형이 인식·오판·비용·비례성과 제도 행태를 생략한다.",
+          mechanism: "실제 인식과 검거 변화, 비용과 권리 침해를 함께 측정한다.",
+          remainingCost: "정책 변화가 각 절차 단계의 행동을 함께 바꿀 수 있다.",
+          decisionRule: "법정형만 보고 억제 효과를 확정하지 않는다.",
         },
       },
       {
         id: "marginal-deterrence",
         sectionId: "marginal-deterrence",
-        intuition: "이미 덜 무거운 행위를 한 사람에게 더 큰 위해로 가지 않을 이유가 남아 있어야 합니다.",
-        workedExample: "H가 물건을 든 뒤 경비원을 만나도 두 행위의 제재가 같다면 추가 위해를 피할 제재상 이유가 없습니다.",
-        boundary: "가상 예가 법정형을 정하지 않으며 책임·비례·증거와 각 법제의 규칙이 경계를 정합니다.",
+        intuition: "이미 덜 무거운 행위를 한 사람에게 더 큰 위해로 가지 않을 이유가 남아 있어야 한다.",
+        workedExample: "H가 물건을 든 뒤 경비원을 만나도 두 행위의 제재가 같다면 추가 위해를 피할 제재상 이유가 없다.",
+        boundary: "가상 예가 법정형을 정하지 않으며 책임·비례·증거와 각 법제의 규칙이 경계를 정한다.",
         causalTrace: {
-          answer: "제재의 층은 어디까지 할지도 억제합니다.",
-          followUpQuestion: "왜 모든 행위에 최고 제재를 두면 더 강하게 막히지 않습니까?",
-          bottleneck: "첫 행위 뒤 추가 위해의 한계비용이 사라집니다.",
-          mechanism: "더 큰 위해에 추가 제재 차이를 남깁니다.",
-          remainingCost: "최대 제재와 비례 상한 안에서 층을 설계해야 합니다.",
-          decisionRule: "개별 제재가 아니라 관련 행위들의 상대적 구조도 봅니다.",
+          answer: "제재의 층은 어디까지 할지도 억제한다.",
+          followUpQuestion: "왜 모든 행위에 최고 제재를 두면 더 강하게 막히지 않을까?",
+          bottleneck: "첫 행위 뒤 추가 위해의 한계비용이 사라진다.",
+          mechanism: "더 큰 위해에 추가 제재 차이를 남긴다.",
+          remainingCost: "최대 제재와 비례 상한 안에서 층을 설계해야 한다.",
+          decisionRule: "개별 제재가 아니라 관련 행위들의 상대적 구조도 본다.",
         },
       },
       {
         id: "legality-in-criminal-law",
         sectionId: "legality",
-        intuition: "행동 뒤 금지를 만들어 거꾸로 적용하면 조심할 수도, 권력을 예측할 수도 없습니다.",
-        workedExample: "대한민국 형법 제1조와 유럽인권협약 제7조는 행위 당시의 법적 근거를 요구합니다.",
-        boundary: "성문법과 판례의 관계와 허용되는 해석 범위는 법체계마다 달라 비교법 자료를 서로의 해석 근거로 바꾸지 않습니다.",
+        intuition: "행동 뒤 금지를 만들어 거꾸로 적용하면 조심할 수도, 권력을 예측할 수도 없다.",
+        workedExample: "대한민국 형법 제1조와 유럽인권협약 제7조는 행위 당시의 법적 근거를 요구한다.",
+        boundary: "성문법과 판례의 관계와 허용되는 해석 범위는 법체계마다 달라 비교법 자료를 서로의 해석 근거로 바꾸지 않는다.",
         causalTrace: {
-          answer: "형벌에는 행위 당시 법적 근거와 예측 가능성이 필요합니다.",
-          followUpQuestion: "억제가 목적이 아니어도 왜 이 요구가 남습니까?",
-          bottleneck: "사전 고지가 없으면 국가가 사건 뒤 처벌 범위를 임의로 만들 수 있습니다.",
-          mechanism: "소급 처벌과 예측 불가능한 확장을 금지합니다.",
-          remainingCost: "새 사례에 법을 해석하는 일 자체는 피할 수 없습니다.",
-          decisionRule: "행위 당시 접근 가능하고 예측 가능한 근거가 있었는지 먼저 확인합니다.",
+          answer: "형벌에는 행위 당시 법적 근거와 예측 가능성이 필요하다.",
+          followUpQuestion: "억제가 목적이 아니어도 왜 이 요구가 남을까?",
+          bottleneck: "사전 고지가 없으면 국가가 사건 뒤 처벌 범위를 임의로 만들 수 있다.",
+          mechanism: "소급 처벌과 예측 불가능한 확장을 금지한다.",
+          remainingCost: "새 사례에 법을 해석하는 일 자체는 피할 수 없다.",
+          decisionRule: "행위 당시 접근 가능하고 예측 가능한 근거가 있었는지 먼저 확인한다.",
         },
       },
     ],
     conceptStages: [
-      { label: "00 사건", relation: "H 사건에서 손실 회복과 공적 반응을 분리합니다.", concepts: ["why-public-enforcement"] },
-      { label: "01 유죄 뒤", relation: "유죄가 확인되었다고 두고 형벌 목적 네 묶음을 비교합니다.", concepts: ["punishment-purposes"] },
-      { label: "02 계산", relation: "억제 하나를 단계별 확률과 같은 단위의 부담으로 계산합니다.", concepts: ["deterrence-product"] },
-      { label: "03 한계", relation: "같은 기대 제재가 같은 정책이 아닌 이유와 제재의 층을 봅니다.", concepts: ["severity-substitution-limits", "marginal-deterrence"] },
-      { label: "04 사전 경계", relation: "이 모든 판단보다 먼저 있어야 할 법적 근거를 확인합니다.", concepts: ["legality-in-criminal-law"] },
+      { label: "00 사건", relation: "H 사건에서 손실 회복과 공적 반응을 분리한다.", concepts: ["why-public-enforcement"] },
+      { label: "01 유죄 뒤", relation: "유죄가 확인되었다고 두고 형벌 목적 네 묶음을 비교한다.", concepts: ["punishment-purposes"] },
+      { label: "02 계산", relation: "억제 하나를 단계별 확률과 같은 단위의 부담으로 계산한다.", concepts: ["deterrence-product"] },
+      { label: "03 한계", relation: "같은 기대 제재가 같은 정책이 아닌 이유와 제재의 층을 본다.", concepts: ["severity-substitution-limits", "marginal-deterrence"] },
+      { label: "04 사전 경계", relation: "이 모든 판단보다 먼저 있어야 할 법적 근거를 확인한다.", concepts: ["legality-in-criminal-law"] },
     ],
     exercises: [
-      { level: "basic", question: "H가 물건값을 돌려줘도 형사 절차가 자동으로 끝나지 않는 이유와, 그 사실이 H의 유죄를 증명하지 않는 이유를 쓰세요.", answerChecklist: ["손실 회복과 공적 규칙 위반의 구분", "강제력의 공적 통제", "공적 필요와 개별 유죄 증명의 분리"], requiredConcepts: ["why-public-enforcement"], sectionId: "overview" },
-      { level: "basic", question: "같은 H 사건을 응보·억제·무해화·재활이 각각 어떤 질문으로 보는지 쓰세요.", answerChecklist: ["책임과 중대성", "미래 행동 효과", "재범 기회 제한", "처우와 행동 변화"], requiredConcepts: ["punishment-purposes"], sectionId: "four-reasons" },
-      { level: "basic", question: "0.50×0.80×0.75×1.00의 결과와, D(S)=30일 때 기대 제재를 차례로 계산하세요.", answerChecklist: ["최종 확률 0.30", "기대 제재 0.30×30", "9효용 단위", "8-9=-1"], requiredConcepts: ["deterrence-product"], sectionId: "deterrence" },
-      { level: "basic", question: "징역 30년×30%=9년을 이익 8과 바로 비교할 수 없는 이유를 설명하세요.", answerChecklist: ["연수와 효용의 단위가 다름", "S와 D(S)의 구분", "주관적 부담 환산 필요", "D(S)=30은 가정"], requiredConcepts: ["deterrence-product"], sectionId: "legality" },
-      { level: "basic", question: "0.30×30과 0.05×180이 모두 9여도 같은 정책이 아닌 이유를 쓰세요.", answerChecklist: ["위험 인식", "검거 자원", "오판 피해와 집행 비용", "비례성"], requiredConcepts: ["severity-substitution-limits"], sectionId: "why-severity-fails" },
-      { level: "basic", question: "H가 물건을 든 뒤 경비원을 만나는 예로 한계 억제를 설명하세요.", answerChecklist: ["이미 덜 무거운 행위가 발생", "추가 위해", "같은 제재면 추가 억제 사라짐", "제재 차이 필요"], requiredConcepts: ["marginal-deterrence"], sectionId: "marginal-deterrence" },
-      { level: "advanced", question: "적발 확률만 0.20으로 떨어지고 나머지 값이 같을 때 최종 p와 기대효용을 계산하고, 이 계산만으로 정책을 확정할 수 없는 이유를 쓰세요.", answerChecklist: ["0.20×0.80×0.75×1.00=0.12", "0.12×30=3.6", "8-3.6=4.4", "인식·위험 태도·D(S)·비례성 생략"], requiredConcepts: ["deterrence-product", "severity-substitution-limits"], sectionId: "deterrence" },
-      { level: "advanced", question: "형벌 목적과 유죄 증명을 섞으면 어떤 순환 논증이 생기는지 H 사건으로 설명하세요.", answerChecklist: ["예방 필요를 유죄 근거로 사용", "유죄를 전제로 형벌 목적 적용", "사전 법률과 독립 증명 문턱", "목적은 유죄 뒤에 작동"], requiredConcepts: ["why-public-enforcement", "punishment-purposes", "legality-in-criminal-law"], sectionId: "boundary" },
-      { level: "advanced", question: "같은 기대 제재 9를 만드는 두 정책을 억제 효과 이외의 기준으로 비교하는 검증표를 만드세요.", answerChecklist: ["주관적 검거 확률", "오판 피해", "집행 비용", "비례성과 한계 억제"], requiredConcepts: ["severity-substitution-limits", "marginal-deterrence"], sectionId: "why-severity-fails" },
-      { level: "advanced", question: "대한민국 형법 제1조와 유럽인권협약 제7조 자료를 한데 사용할 때 지켜야 할 비교법 경계를 설명하세요.", answerChecklist: ["각 자료의 법체계 구분", "행위 당시 법적 근거라는 공통점", "접근 가능성과 예측 가능성", "서로의 직접 해석 근거로 사용하지 않음"], requiredConcepts: ["legality-in-criminal-law"], sectionId: "legality" },
+      { level: "basic", question: "H가 물건값을 돌려줘도 형사 절차가 자동으로 끝나지 않는 이유는 무엇이며, 그 사실은 왜 H의 유죄를 증명하지 않을까?", answerChecklist: ["손실 회복과 공적 규칙 위반의 구분", "강제력의 공적 통제", "공적 필요와 개별 유죄 증명의 분리"], requiredConcepts: ["why-public-enforcement"], sectionId: "overview" },
+      { level: "basic", question: "응보·억제·무해화·재활은 같은 H 사건을 각각 어떤 질문으로 볼까?", answerChecklist: ["책임과 중대성", "미래 행동 효과", "재범 기회 제한", "처우와 행동 변화"], requiredConcepts: ["punishment-purposes"], sectionId: "four-reasons" },
+      { level: "basic", question: "0.50×0.80×0.75×1.00의 결과는 얼마이고, D(S)=30일 때 기대 제재는 얼마일까?", answerChecklist: ["최종 확률 0.30", "기대 제재 0.30×30", "9효용 단위", "8-9=-1"], requiredConcepts: ["deterrence-product"], sectionId: "deterrence" },
+      { level: "basic", question: "징역 30년×30%=9년을 이익 8과 바로 비교할 수 없는 이유는 무엇일까?", answerChecklist: ["연수와 효용의 단위가 다름", "S와 D(S)의 구분", "주관적 부담 환산 필요", "D(S)=30은 가정"], requiredConcepts: ["deterrence-product"], sectionId: "deterrence" },
+      { level: "basic", question: "0.30×30과 0.05×180이 모두 9여도 같은 정책이 아닌 이유는 무엇일까?", answerChecklist: ["위험 인식", "검거 자원", "오판 피해와 집행 비용", "비례성"], requiredConcepts: ["severity-substitution-limits"], sectionId: "why-severity-fails" },
+      { level: "basic", question: "H가 물건을 든 뒤 경비원을 만나는 예에서 한계 억제는 어떻게 작동할까?", answerChecklist: ["이미 덜 무거운 행위가 발생", "추가 위해", "같은 제재면 추가 억제 사라짐", "제재 차이 필요"], requiredConcepts: ["marginal-deterrence"], sectionId: "marginal-deterrence" },
+      { level: "advanced", question: "적발 확률만 0.20으로 떨어지고 나머지 값이 같으면 최종 p와 기대효용은 얼마이며, 이 계산만으로 정책을 확정할 수 없는 이유는 무엇일까?", answerChecklist: ["0.20×0.80×0.75×1.00=0.12", "0.12×30=3.6", "8-3.6=4.4", "인식·위험 태도·D(S)·비례성 생략"], requiredConcepts: ["deterrence-product", "severity-substitution-limits"], sectionId: "deterrence" },
+      { level: "advanced", question: "형벌 목적과 유죄 증명을 섞으면 H 사건에서 어떤 순환 논증이 생길까?", answerChecklist: ["예방 필요를 유죄 근거로 사용", "유죄를 전제로 형벌 목적 적용", "사전 법률과 독립 증명 문턱", "목적은 유죄 뒤에 작동"], requiredConcepts: ["why-public-enforcement", "punishment-purposes", "legality-in-criminal-law"], sectionId: "boundary" },
+      { level: "advanced", question: "같은 기대 제재 9를 만드는 두 정책을 억제 효과 이외의 기준으로 비교하는 검증표에는 무엇이 들어갈까?", answerChecklist: ["주관적 검거 확률", "오판 피해", "집행 비용", "비례성과 한계 억제"], requiredConcepts: ["severity-substitution-limits", "marginal-deterrence"], sectionId: "why-severity-fails" },
+      { level: "advanced", question: "대한민국 형법 제1조와 유럽인권협약 제7조 자료를 함께 쓸 때 지켜야 할 비교법 경계는 무엇일까?", answerChecklist: ["각 자료의 법체계 구분", "행위 당시 법적 근거라는 공통점", "접근 가능성과 예측 가능성", "서로의 직접 해석 근거로 사용하지 않음"], requiredConcepts: ["legality-in-criminal-law"], sectionId: "legality" },
     ],
     papers: [
       {
         title: "United States Code, 18 U.S.C. §3553(a)(2)",
         href: "https://uscode.house.gov/us/usc/119-124/t18/s3553/",
-        problem: "실제 양형법에서 서로 다른 형벌 목적이 어떻게 함께 명시되는지 확인합니다.",
-        contribution: "정당한 처벌, 억제, 대중 보호, 교육·의료·교정 처우를 양형 목적에 나란히 둡니다.",
-        assumptions: "미국 연방 형사 양형에 관한 조항이며 다른 국가나 주의 법을 대표하지 않습니다.",
-        evidenceScope: "미국 하원 법률개정실의 현행 공식 법전 문구입니다.",
-        notClaim: "네 목적이 모든 법제의 완결 목록이거나 같은 무게라는 주장은 아닙니다.",
+        problem: "실제 양형법에서 서로 다른 형벌 목적이 어떻게 함께 명시되는지 확인한다.",
+        contribution: "정당한 처벌, 억제, 대중 보호, 교육·의료·교정 처우를 양형 목적에 나란히 둔다.",
+        assumptions: "미국 연방 형사 양형에 관한 조항이며 다른 국가나 주의 법을 대표하지 않는다.",
+        evidenceScope: "미국 하원 법률개정실의 현행 공식 법전 문구다.",
+        notClaim: "네 목적이 모든 법제의 완결 목록이거나 같은 무게라는 주장은 아니다.",
         sectionId: "four-reasons",
       },
       {
         title: "Gary S. Becker · Crime and Punishment: An Economic Approach (1968)",
         href: "https://www.nber.org/system/files/chapters/c3625/c3625.pdf",
-        problem: "적발 확률과 제재를 행위 선택의 기대효용 안에서 함께 설명합니다.",
-        contribution: "유죄 확률과 제재가 기대효용을 바꾸며 위험 태도에 따라 두 수단의 효과가 달라질 수 있음을 이론화했습니다.",
-        assumptions: "행위자가 확률과 제재에 반응하는 기대효용 선택을 한다는 이론 모형입니다.",
-        evidenceScope: "1968년 이론 논문의 NBER 공개 사본이며 본문 숫자는 이 글이 만든 예입니다.",
-        notClaim: "형량을 늘리면 실제 범죄가 반드시 감소한다는 실증 결과가 아닙니다.",
+        problem: "적발 확률과 제재를 행위 선택의 기대효용 안에서 함께 설명한다.",
+        contribution: "유죄 확률과 제재가 기대효용을 바꾸며 위험 태도에 따라 두 수단의 효과가 달라질 수 있음을 이론화했다.",
+        assumptions: "행위자가 확률과 제재에 반응하는 기대효용 선택을 한다는 이론 모형이다.",
+        evidenceScope: "1968년 이론 논문의 NBER 공개 사본이며 본문 숫자는 이 글이 만든 예다.",
+        notClaim: "형량을 늘리면 실제 범죄가 반드시 감소한다는 실증 결과가 아니다.",
         sectionId: "deterrence",
       },
       {
         title: "Daniel S. Nagin · Deterrence in the Twenty-First Century (2013)",
         href: "https://www.journals.uchicago.edu/doi/10.1086/670398",
-        problem: "제재의 확실성과 중함에 관한 실증 근거가 얼마나 일관되는지 검토합니다.",
-        contribution: "중함보다 확실성의 근거가 더 일관되지만, 그 근거가 주로 검거 가능성에 집중된다고 범위를 좁혔습니다.",
-        assumptions: "기존 억제 연구를 종합한 검토이며 범죄·제도·측정 설계의 차이가 남습니다.",
-        evidenceScope: "Crime and Justice 42권의 연구 검토와 초록에 명시된 범위입니다.",
-        notClaim: "모든 확률 단계와 모든 범죄에서 확실성이 언제나 더 강하다는 보편 법칙이 아닙니다.",
+        problem: "제재의 확실성과 중함에 관한 실증 근거가 얼마나 일관되는지 검토한다.",
+        contribution: "중함보다 확실성의 근거가 더 일관되지만, 그 근거가 주로 검거 가능성에 집중된다고 범위를 좁혔다.",
+        assumptions: "기존 억제 연구를 종합한 검토이며 범죄·제도·측정 설계의 차이가 남는다.",
+        evidenceScope: "Crime and Justice 42권의 연구 검토와 초록에 명시된 범위다.",
+        notClaim: "모든 확률 단계와 모든 범죄에서 확실성이 언제나 더 강하다는 보편 법칙이 아니다.",
         sectionId: "why-severity-fails",
       },
       {
         title: "European Court of Human Rights · Guide on Article 7 (2026)",
         href: "https://ks.echr.coe.int/documents/d/echr-ks/guide_art_7_eng-pdf",
-        problem: "소급 처벌 금지와 형사법의 접근 가능성·예측 가능성 기준을 정리합니다.",
-        contribution: "유럽인권협약 제7조 판례의 적용 기준과 자의적 처벌 방지 경계를 제공합니다.",
-        assumptions: "유럽인권협약 체계의 공식 판례 가이드입니다.",
-        evidenceScope: "2026년 2월 28일 갱신된 유럽인권재판소 공식 가이드입니다.",
-        notClaim: "대한민국 형법의 해석 근거나 모든 국가의 성문법 요건을 직접 정하는 자료가 아닙니다.",
+        problem: "소급 처벌 금지와 형사법의 접근 가능성·예측 가능성 기준을 정리한다.",
+        contribution: "유럽인권협약 제7조 판례의 적용 기준과 자의적 처벌 방지 경계를 제공한다.",
+        assumptions: "유럽인권협약 체계의 공식 판례 가이드다.",
+        evidenceScope: "2026년 2월 28일 갱신된 유럽인권재판소 공식 가이드다.",
+        notClaim: "대한민국 형법의 해석 근거나 모든 국가의 성문법 요건을 직접 정하는 자료가 아니다.",
         sectionId: "legality",
       },
     ],
   },
   "criminal-law/procedure-and-proof": {
-    entryNote: "앞 글의 H 사건에 출입 기록·영상·발견 물건과 H의 대안 설명을 추가해 유죄 판단 단계만 확대합니다.",
-    coreIdea: "형사 증명 기준은 유죄 확률을 재는 온도계가 아니라 확신이 부족할 때 오류 위험을 배분하는 법적 규칙입니다. 비용 비로 문턱이 움직이는 장난감 모형은 직관만 제공하며, 실제 판단은 무죄 추정·국가의 증명 책임·합리적 의심 없는 증명·증거능력 규칙을 해당 법제에서 따릅니다.",
+    entryNote: "앞 글의 H 사건에 출입 기록·영상·발견 물건과 H의 대안 설명을 추가해 유죄 판단 단계만 확대한다.",
+    coreIdea: "형사 증명 기준은 유죄 확률을 재는 온도계가 아니라 확신이 부족할 때 오류 위험을 배분하는 법적 규칙이다. 비용 비로 문턱이 움직이는 장난감 모형은 직관만 제공하며, 실제 판단은 무죄 추정·국가의 증명 책임·합리적 의심 없는 증명·증거능력 규칙을 해당 법제에서 따른다.",
     assumedKnowledge: [
-      { id: "deterrence-product", role: "제재 확률에서 유죄 판단 단계를 분리합니다." },
-      { id: "legality-in-criminal-law", role: "행위 당시 법적 근거 다음에 개별 사실 증명이 이어진다는 순서를 가져옵니다." },
+      { id: "deterrence-product", role: "제재 확률에서 유죄 판단 단계를 분리한다." },
+      { id: "legality-in-criminal-law", role: "행위 당시 법적 근거 다음에 개별 사실 증명이 이어진다는 순서를 가져온다." },
     ],
     introducedHere: [
-      { id: "asymmetric-error-costs", role: "실제 사실과 판정이 만드는 두 오류를 구분합니다." },
-      { id: "conviction-threshold", role: "오류 비용 비가 숫자 문턱을 움직이는 장난감 모형을 유도합니다." },
-      { id: "burden-of-proof", role: "실제 법의 무죄 추정·증명 책임·증명 기준을 분리합니다." },
-      { id: "evidence-exclusion", role: "증거의 힘과 법정 사용 자격을 구별합니다." },
-      { id: "evidence-independence", role: "공통 출처 중복과 대한민국법의 자백 보강 규칙을 구별합니다." },
+      { id: "asymmetric-error-costs", role: "실제 사실과 판정이 만드는 두 오류를 구분한다." },
+      { id: "conviction-threshold", role: "오류 비용 비가 숫자 문턱을 움직이는 장난감 모형을 유도한다." },
+      { id: "burden-of-proof", role: "실제 법의 무죄 추정·증명 책임·증명 기준을 분리한다." },
+      { id: "evidence-exclusion", role: "증거의 힘과 법정 사용 자격을 구별한다." },
+      { id: "evidence-independence", role: "공통 출처 중복과 대한민국법의 자백 보강 규칙을 구별한다." },
     ],
     conceptExplanations: [
       {
         id: "asymmetric-error-costs", sectionId: "two-errors",
-        intuition: "실제 사실과 판정을 교차하면 맞은 판정 두 칸과 오류 두 칸이 생깁니다.",
-        workedExample: "하지 않은 H를 유죄로 하면 오유죄, 실제로 한 H를 무죄로 하면 오무죄이며 각각 권리 침해와 피해·안전 손실을 남깁니다.",
-        boundary: "오무죄가 작다는 뜻이 아니며 어느 위험을 어떻게 배분할지는 헌법과 절차법의 선택입니다.",
-        causalTrace: { answer: "판정 오류는 오유죄와 오무죄 두 방향입니다.", followUpQuestion: "왜 형사절차는 오유죄 위험을 특히 경계합니까?", bottleneck: "두 오류가 서로 다른 사람과 제도에 다른 피해를 남깁니다.", mechanism: "무죄 추정과 높은 증명 기준이 국가의 유죄 강제에 더 높은 부담을 둡니다.", remainingCost: "오무죄로 남는 피해·책임·안전 비용도 사라지지 않습니다.", decisionRule: "한쪽 오류를 0으로 만든다고 다른 쪽 비용을 지우지 않습니다." },
+        intuition: "실제 사실과 판정을 교차하면 맞은 판정 두 칸과 오류 두 칸이 생긴다.",
+        workedExample: "하지 않은 H를 유죄로 하면 오유죄, 실제로 한 H를 무죄로 하면 오무죄이며 각각 권리 침해와 피해·안전 손실을 남긴다.",
+        boundary: "오무죄가 작다는 뜻은 아니며 어느 위험을 어떻게 배분할지는 헌법과 절차법의 선택이다.",
+        causalTrace: { answer: "판정 오류는 오유죄와 오무죄 두 방향이다.", followUpQuestion: "왜 형사절차는 오유죄 위험을 특히 경계할까?", bottleneck: "두 오류가 서로 다른 사람과 제도에 다른 피해를 남긴다.", mechanism: "무죄 추정과 높은 증명 기준이 국가의 유죄 강제에 더 높은 부담을 둔다.", remainingCost: "오무죄로 남는 피해·책임·안전 비용도 사라지지 않는다.", decisionRule: "한쪽 오류를 0으로 만든다고 다른 쪽 비용을 지우지 않는다." },
       },
       {
         id: "conviction-threshold", sectionId: "threshold",
-        intuition: "오유죄의 가상 비용 비를 키우면 기대손실 모형의 숫자 문턱이 올라갑니다.",
-        workedExample: "가상 π=0.92에서 r=1의 문턱은 50%, r=10은 90.9%, r=100은 99.0%여서 마지막에만 모형 판정이 바뀝니다.",
-        proofIdea: "유죄의 기대손실 (1-π)C_오유죄와 무죄의 기대손실 πC_오무죄를 비교하고 r=C_오유죄/C_오무죄로 나누면 (1-π)r<π, 따라서 π>r/(1+r)입니다.",
-        counterexample: "실제 대한민국 형사소송법 제307조는 합리적 의심 없는 증명을 요구하지만 r이나 π의 숫자를 정하지 않으므로 90.9%를 법정 문턱으로 읽을 수 없습니다.",
-        boundary: "법적 확신과 오류 피해를 숫자로 환산할 수 있다는 강한 가정의 사고실험이며 실제 판정 공식이 아닙니다.",
-        causalTrace: { answer: "장난감 문턱은 r/(1+r)입니다.", followUpQuestion: "그러면 합리적 의심 없음은 몇 퍼센트입니까?", bottleneck: "실제 법은 확신과 오류 피해를 숫자 π와 r로 정하지 않습니다.", mechanism: "숫자 모형은 오류 배분 구조에만 쓰고 실제 법적 기준은 별도 공식 자료로 확인합니다.", remainingCost: "증거 전체와 대안 설명의 질적 평가와 이유 제시가 남습니다.", decisionRule: "장난감 문턱의 백분율을 법정 기준으로 옮기지 않습니다." },
+        intuition: "오유죄의 가상 비용 비를 키우면 기대손실 모형의 숫자 문턱이 올라간다.",
+        workedExample: "가상 π=0.92에서 r=1의 문턱은 50%, r=10은 90.9%, r=100은 99.0%여서 마지막에만 모형 판정이 바뀐다.",
+        proofIdea: "유죄의 기대손실 (1-π)C_오유죄와 무죄의 기대손실 πC_오무죄를 비교하고 r=C_오유죄/C_오무죄로 나누면 (1-π)r<π, 따라서 π>r/(1+r)이다.",
+        counterexample: "실제 대한민국 형사소송법 제307조는 합리적 의심 없는 증명을 요구하지만 r이나 π의 숫자를 정하지 않으므로 90.9%를 법정 문턱으로 읽을 수 없다.",
+        boundary: "법적 확신과 오류 피해를 숫자로 환산할 수 있다는 강한 가정의 사고실험이며 실제 판정 공식이 아니다.",
+        causalTrace: { answer: "장난감 문턱은 r/(1+r)이다.", followUpQuestion: "그러면 합리적 의심 없음은 몇 퍼센트일까?", bottleneck: "실제 법은 확신과 오류 피해를 숫자 π와 r로 정하지 않는다.", mechanism: "숫자 모형은 오류 배분 구조에만 쓰고 실제 법적 기준은 별도 공식 자료로 확인한다.", remainingCost: "증거 전체와 대안 설명의 질적 평가와 이유 제시가 남는다.", decisionRule: "장난감 문턱의 백분율을 법정 기준으로 옮기지 않는다." },
       },
       {
         id: "burden-of-proof", sectionId: "burden",
-        intuition: "출발 상태, 누가 증거를 내는지, 어느 정도 증명해야 하는지는 다른 규칙입니다.",
-        workedExample: "H는 유죄 확정 전 무죄로 추정되고, 국가는 H의 범죄사실을 증거로 합리적 의심 없이 증명해야 합니다.",
-        boundary: "무죄 추정은 모든 임시 조치를 금지하지 않고, 증명 책임에도 법제별 제한된 추정과 설명 요구가 있을 수 있습니다.",
-        causalTrace: { answer: "무죄 추정·증명 책임·증명 기준을 분리합니다.", followUpQuestion: "무죄 판결은 H가 하지 않았다는 인증입니까?", bottleneck: "법적 효과를 부과할 문턱과 역사적 사실의 완전한 확실성이 혼동됩니다.", mechanism: "문턱 미충족과 사실상 결백을 다른 문장으로 씁니다.", remainingCost: "오류 가능성이 남아 항소·재심·이유 제시가 필요합니다.", decisionRule: "무죄는 국가가 유죄 기준을 넘지 못했다는 판정으로 읽습니다." },
+        intuition: "출발 상태, 누가 증거를 내는지, 어느 정도 증명해야 하는지는 다른 규칙이다.",
+        workedExample: "H는 유죄 확정 전 무죄로 추정되고, 국가는 H의 범죄사실을 증거로 합리적 의심 없이 증명해야 한다.",
+        boundary: "무죄 추정은 모든 임시 조치를 금지하지 않고, 증명 책임에도 법제별 제한된 추정과 설명 요구가 있을 수 있다.",
+        causalTrace: { answer: "무죄 추정·증명 책임·증명 기준을 분리한다.", followUpQuestion: "무죄 판결은 H가 하지 않았다는 인증일까?", bottleneck: "법적 효과를 부과할 문턱과 역사적 사실의 완전한 확실성이 혼동된다.", mechanism: "문턱 미충족과 사실상 결백을 다른 문장으로 쓴다.", remainingCost: "오류 가능성이 남아 항소·재심·이유 제시가 필요하다.", decisionRule: "무죄는 국가가 유죄 기준을 넘지 못했다는 판정으로 읽는다." },
       },
       {
         id: "evidence-exclusion", sectionId: "how-evidence",
-        intuition: "사실을 가리키는 힘과 법정에서 사용할 자격은 별도 문턱입니다.",
-        workedExample: "강요된 자백은 신뢰성과 권리 문제가 함께 있고, 믿을 만해 보이는 물건도 적법 절차 위반 수집이면 대한민국법 제308조의2가 걸릴 수 있습니다.",
-        boundary: "배제의 정당화와 범위는 법체계마다 달라 위법 수사 억제 하나로 모든 제도를 설명하지 않습니다.",
-        causalTrace: { answer: "증명력이 있어 보여도 증거능력이 없을 수 있습니다.", followUpQuestion: "정보를 버리면 정확성이 떨어지지 않습니까?", bottleneck: "신뢰성 문제와 권리·절차 위반 문제가 한 문장에 섞입니다.", mechanism: "내용의 힘과 수집 절차를 별도 단계에서 심사합니다.", remainingCost: "믿을 만한 증거를 배제하면 개별 사건의 정보 손실이 생길 수 있습니다.", decisionRule: "확률 평가 전에 적용 법제의 증거능력 규칙을 확인합니다." },
+        intuition: "사실을 가리키는 힘과 법정에서 사용할 자격은 별도 문턱이다.",
+        workedExample: "강요된 자백은 신뢰성과 권리 문제가 함께 있고, 믿을 만해 보이는 물건도 적법 절차 위반 수집이면 대한민국법 제308조의2가 걸릴 수 있다.",
+        boundary: "배제의 정당화와 범위는 법체계마다 달라 위법 수사 억제 하나로 모든 제도를 설명하지 않는다.",
+        causalTrace: { answer: "증명력이 있어 보여도 증거능력이 없을 수 있다.", followUpQuestion: "정보를 버리면 정확성이 떨어지지 않을까?", bottleneck: "신뢰성 문제와 권리·절차 위반 문제가 한 문장에 섞인다.", mechanism: "내용의 힘과 수집 절차를 별도 단계에서 심사한다.", remainingCost: "믿을 만한 증거를 배제하면 개별 사건의 정보 손실이 생길 수 있다.", decisionRule: "확률 평가 전에 적용 법제의 증거능력 규칙을 확인한다." },
       },
       {
         id: "evidence-independence", sectionId: "how-evidence",
-        intuition: "같은 출처를 되풀이한 자료와 자백 하나를 보강하는 법 규칙은 구별해야 합니다.",
-        workedExample: "같은 CCTV를 본 두 보고서는 독립 관측 둘이 아닐 수 있고, 대한민국법은 자백이 유일한 불리한 증거이면 그것을 유죄 증거로 삼지 못하게 합니다.",
-        boundary: "제310조가 모든 증거의 통계적 독립을 요구하거나 독립 증거 수를 정한 규칙은 아닙니다.",
-        causalTrace: { answer: "공통 출처 중복과 자백 보강은 다른 문제입니다.", followUpQuestion: "증거가 두 개면 한 개보다 언제나 강합니까?", bottleneck: "두 자료가 같은 관측을 반복하면 새 정보가 거의 없습니다.", mechanism: "출처 계보를 그리고 법적 보강 규칙을 별도로 적용합니다.", remainingCost: "증거들이 부분적으로 의존하는 정도를 정확히 재기 어렵습니다.", decisionRule: "개수보다 출처와 뒷받침하는 요건을 확인합니다." },
+        intuition: "같은 출처를 되풀이한 자료와 자백 하나를 보강하는 법 규칙은 구별해야 한다.",
+        workedExample: "같은 CCTV를 본 두 보고서는 독립 관측 둘이 아닐 수 있고, 대한민국법은 자백이 유일한 불리한 증거이면 그것을 유죄 증거로 삼지 못하게 한다.",
+        boundary: "제310조가 모든 증거의 통계적 독립을 요구하거나 독립 증거 수를 정한 규칙은 아니다.",
+        causalTrace: { answer: "공통 출처 중복과 자백 보강은 다른 문제다.", followUpQuestion: "증거가 두 개면 한 개보다 언제나 강할까?", bottleneck: "두 자료가 같은 관측을 반복하면 새 정보가 거의 없다.", mechanism: "출처 계보를 그리고 법적 보강 규칙을 별도로 적용한다.", remainingCost: "증거들이 부분적으로 의존하는 정도를 정확히 재기 어렵다.", decisionRule: "개수보다 출처와 뒷받침하는 요건을 확인한다." },
       },
     ],
     conceptStages: [
-      { label: "00 두 오류", relation: "H의 실제 행동과 판정을 교차해 두 오류를 찾습니다.", concepts: ["asymmetric-error-costs"] },
-      { label: "01 사고실험", relation: "오류 비용 비가 숫자 문턱을 움직이는 구조만 계산합니다.", concepts: ["conviction-threshold"] },
-      { label: "02 실제 법", relation: "숫자 모형과 무죄 추정·증명 책임·증명 기준을 분리합니다.", concepts: ["burden-of-proof"] },
-      { label: "03 증거 문턱", relation: "증거의 힘·법정 사용 자격·공통 출처·자백 보강을 구분합니다.", concepts: ["evidence-exclusion", "evidence-independence"] },
+      { label: "00 두 오류", relation: "H의 실제 행동과 판정을 교차해 두 오류를 찾는다.", concepts: ["asymmetric-error-costs"] },
+      { label: "01 사고실험", relation: "오류 비용 비가 숫자 문턱을 움직이는 구조만 계산한다.", concepts: ["conviction-threshold"] },
+      { label: "02 실제 법", relation: "숫자 모형과 무죄 추정·증명 책임·증명 기준을 분리한다.", concepts: ["burden-of-proof"] },
+      { label: "03 증거 문턱", relation: "증거의 힘·법정 사용 자격·공통 출처·자백 보강을 구분한다.", concepts: ["evidence-exclusion", "evidence-independence"] },
     ],
     exercises: [
-      { level: "basic", question: "H 사건의 네 칸에서 오유죄와 오무죄가 각각 어느 사실·판정 조합인지 쓰세요.", answerChecklist: ["하지 않았는데 유죄", "실제로 했는데 무죄", "서로 다른 피해", "둘 다 오류"], requiredConcepts: ["asymmetric-error-costs"], sectionId: "two-errors" },
-      { level: "basic", question: "가상 π=0.92일 때 r=10과 r=100의 장난감 문턱 및 판정을 계산하세요.", answerChecklist: ["10/11≈90.9%", "92%가 넘음", "100/101≈99.0%", "92%가 못 넘음"], requiredConcepts: ["conviction-threshold"], sectionId: "threshold" },
-      { level: "basic", question: "장난감 문턱의 90.9%를 합리적 의심 없는 증명의 실제 숫자로 읽으면 안 되는 이유를 쓰세요.", answerChecklist: ["π와 r은 가정", "법은 백분율을 정하지 않음", "증거 전체와 대안 설명", "모형은 오류 배분 직관만 제공"], requiredConcepts: ["conviction-threshold", "burden-of-proof"], sectionId: "threshold" },
-      { level: "basic", question: "무죄 추정, 증명 책임, 증명 기준이 H 사건에서 각각 하는 일을 구분하세요.", answerChecklist: ["유죄 확정 전 출발 상태", "국가가 증거를 낼 부담", "합리적 의심 없는 증명", "서로 다른 규칙"], requiredConcepts: ["burden-of-proof"], sectionId: "burden" },
-      { level: "basic", question: "강요된 자백과 절차를 위반해 얻은 믿을 만한 물건이 각각 어떤 두 질문을 일으키는지 쓰세요.", answerChecklist: ["자백의 신뢰성", "자백의 권리·절차 문제", "물건의 증명력", "물건의 증거능력"], requiredConcepts: ["evidence-exclusion"], sectionId: "how-evidence" },
-      { level: "basic", question: "같은 CCTV에서 나온 두 보고서와 자백 보강 규칙을 같은 독립성 공식으로 묶으면 안 되는 이유를 쓰세요.", answerChecklist: ["보고서는 공통 출처 중복", "자백 보강은 법 규칙", "제310조는 통계 독립 일반식 아님", "출처와 법적 근거를 따로 확인"], requiredConcepts: ["evidence-independence"], sectionId: "how-evidence" },
-      { level: "advanced", question: "두 기대손실의 비교에서 π>r/(1+r)을 한 줄씩 유도하고 각 나눗셈의 의미를 설명하세요.", answerChecklist: ["(1-π)C오유죄<πC오무죄", "C오무죄로 나눔", "(1-π)r<π", "π>r/(1+r)"], requiredConcepts: ["conviction-threshold"], sectionId: "threshold" },
-      { level: "advanced", question: "오유죄 비용에 무엇을 넣느냐와 오무죄 비용에 무엇을 넣느냐가 문턱 모형을 어떻게 바꾸는지 반례를 만드세요.", answerChecklist: ["권리 침해 항목", "피해·재범 항목", "비용 비 변화", "규범 선택이 계산 밖에 있음"], requiredConcepts: ["asymmetric-error-costs", "conviction-threshold"], sectionId: "two-errors" },
-      { level: "advanced", question: "H 사건의 세 증거에 동일한 CCTV라는 공통 출처가 숨어 있다고 가정하고 잘못된 독립 계산의 위험을 설명하세요.", answerChecklist: ["공통 출처 표시", "독립 관측 아님", "확신 부풀림", "전체 증거 이유 평가"], requiredConcepts: ["evidence-independence", "burden-of-proof"], sectionId: "how-evidence" },
-      { level: "advanced", question: "대한민국·미국·유럽인권협약 자료를 비교할 때 서로 대신할 수 없는 법적 주장을 정리하세요.", answerChecklist: ["대한민국 형사소송법 조문", "미국 Winship 판결", "ECHR Article 6 판례 가이드", "각 법체계에 한정"], requiredConcepts: ["burden-of-proof", "evidence-exclusion"], sectionId: "boundary" },
+      { level: "basic", question: "H 사건의 네 칸에서 오유죄와 오무죄는 각각 어느 사실·판정 조합일까?", answerChecklist: ["하지 않았는데 유죄", "실제로 했는데 무죄", "서로 다른 피해", "둘 다 오류"], requiredConcepts: ["asymmetric-error-costs"], sectionId: "two-errors" },
+      { level: "basic", question: "가상 π=0.92일 때 r=10과 r=100의 장난감 문턱과 판정은 각각 어떻게 될까?", answerChecklist: ["10/11≈90.9%", "92%가 넘음", "100/101≈99.0%", "92%가 못 넘음"], requiredConcepts: ["conviction-threshold"], sectionId: "threshold" },
+      { level: "basic", question: "장난감 문턱의 90.9%를 합리적 의심 없는 증명의 실제 숫자로 읽으면 안 되는 이유는 무엇일까?", answerChecklist: ["π와 r은 가정", "법은 백분율을 정하지 않음", "증거 전체와 대안 설명", "모형은 오류 배분 직관만 제공"], requiredConcepts: ["conviction-threshold", "burden-of-proof"], sectionId: "threshold" },
+      { level: "basic", question: "무죄 추정, 증명 책임, 증명 기준은 H 사건에서 각각 어떤 일을 할까?", answerChecklist: ["유죄 확정 전 출발 상태", "국가가 증거를 낼 부담", "합리적 의심 없는 증명", "서로 다른 규칙"], requiredConcepts: ["burden-of-proof"], sectionId: "burden" },
+      { level: "basic", question: "강요된 자백과 절차를 위반해 얻은 믿을 만한 물건은 각각 어떤 두 질문을 일으킬까?", answerChecklist: ["자백의 신뢰성", "자백의 권리·절차 문제", "물건의 증명력", "물건의 증거능력"], requiredConcepts: ["evidence-exclusion"], sectionId: "how-evidence" },
+      { level: "basic", question: "같은 CCTV에서 나온 두 보고서와 자백 보강 규칙을 같은 독립성 공식으로 묶으면 안 되는 이유는 무엇일까?", answerChecklist: ["보고서는 공통 출처 중복", "자백 보강은 법 규칙", "제310조는 통계 독립 일반식 아님", "출처와 법적 근거를 따로 확인"], requiredConcepts: ["evidence-independence"], sectionId: "how-evidence" },
+      { level: "advanced", question: "두 기대손실의 비교에서 π>r/(1+r)을 한 줄씩 유도해 보자. 각 나눗셈은 무엇을 뜻할까?", answerChecklist: ["(1-π)C오유죄<πC오무죄", "C오무죄로 나눔", "(1-π)r<π", "π>r/(1+r)"], requiredConcepts: ["conviction-threshold"], sectionId: "threshold" },
+      { level: "advanced", question: "오유죄 비용과 오무죄 비용에 무엇을 넣느냐에 따라 문턱 모형은 어떻게 바뀔까? 반례를 만들어 보자.", answerChecklist: ["권리 침해 항목", "피해·재범 항목", "비용 비 변화", "규범 선택이 계산 밖에 있음"], requiredConcepts: ["asymmetric-error-costs", "conviction-threshold"], sectionId: "threshold" },
+      { level: "advanced", question: "H 사건의 세 증거에 동일한 CCTV라는 공통 출처가 숨어 있다고 가정하면, 잘못된 독립 계산은 어떤 위험을 만들까?", answerChecklist: ["공통 출처 표시", "독립 관측 아님", "확신 부풀림", "전체 증거 이유 평가"], requiredConcepts: ["evidence-independence", "burden-of-proof"], sectionId: "how-evidence" },
+      { level: "advanced", question: "대한민국·미국·유럽인권협약 자료를 비교할 때 서로 대신할 수 없는 법적 주장은 무엇일까?", answerChecklist: ["대한민국 형사소송법 조문", "미국 Winship 판결", "ECHR Article 6 판례 가이드", "각 법체계에 한정"], requiredConcepts: ["burden-of-proof", "evidence-exclusion"], sectionId: "burden" },
     ],
     papers: [
-      { title: "대한민국 형사소송법 제307조·제308조", href: "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1009267611", problem: "범죄사실을 어떤 자료와 어느 정도의 확신으로 인정할지 정합니다.", contribution: "사실 인정은 증거에 의하고 범죄사실은 합리적 의심 없이 증명되어야 하며 증명력은 법관이 자유롭게 판단한다고 규정합니다.", assumptions: "대한민국 형사재판에 적용되는 공식 법령입니다.", evidenceScope: "2026년 10월 2일 시행본의 국가법령정보센터 조문입니다.", notClaim: "합리적 의심을 특정 백분율이나 이 글의 장난감 비용식으로 정의하지 않습니다.", sectionId: "threshold" },
-      { title: "대한민국 형사소송법 제308조의2·제309조·제310조", href: "https://law.go.kr/LSW/lsInfoP.do?lsiSeq=183537&urlMode=engLsInfoR&viewCls=engLsInfoR", problem: "강한 정보처럼 보여도 수집 절차·자백 임의성·유일한 자백 때문에 쓸 수 없는 경우를 정합니다.", contribution: "위법수집증거, 강요 등으로 임의성이 의심되는 자백, 유일한 불리한 증거인 자백을 서로 다른 조항으로 제한합니다.", assumptions: "대한민국법의 증거능력 규정이며 다른 법제에 그대로 적용되지 않습니다.", evidenceScope: "국가법령정보센터 공식 영문 법령에서 조문을 대조했습니다.", notClaim: "세 조항이 모든 증거의 통계적 독립을 요구하는 하나의 일반 공식이라는 뜻이 아닙니다.", sectionId: "how-evidence" },
-      { title: "In re Winship, 397 U.S. 358 (1970)", href: "https://www.govinfo.gov/content/pkg/USREPORTS-397/pdf/USREPORTS-397-358.pdf", problem: "소년 비행 사실 판단에 증거의 우월만 적용할 수 있는지 다뤘습니다.", contribution: "미국 연방헌법상 형사적 사실 판단에 합리적 의심 없는 증명이 필요하다고 판시했습니다.", assumptions: "미국 헌법과 해당 판결의 범위에 관한 자료입니다.", evidenceScope: "U.S. Government Publishing Office의 United States Reports 공식 PDF입니다.", notClaim: "대한민국법의 해석 근거나 합리적 의심의 숫자 정의가 아닙니다.", sectionId: "threshold" },
-      { title: "ECHR Guide on Article 6, criminal limb (2026)", href: "https://ks.echr.coe.int/documents/d/echr-ks/guide_art_6_criminal_eng-pdf", problem: "무죄 추정 아래 증명 책임과 법률상 추정의 허용 범위를 정리합니다.", contribution: "검사가 충분한 증거를 내야 하고 부담 전환은 문제될 수 있으나 합리적 한계의 추정이 모두 금지되는 것은 아니라고 정리합니다.", assumptions: "유럽인권협약 제6조 판례에 관한 재판소 공식 가이드입니다.", evidenceScope: "2026년 2월 28일 갱신본입니다.", notClaim: "대한민국·미국의 국내법상 증명 책임을 직접 정하는 자료가 아닙니다.", sectionId: "burden" },
+      { title: "대한민국 형사소송법 제307조·제308조", href: "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1009267611", problem: "범죄사실을 어떤 자료와 어느 정도의 확신으로 인정할지 정한다.", contribution: "사실 인정은 증거에 의하고 범죄사실은 합리적 의심 없이 증명되어야 하며 증명력은 법관이 자유롭게 판단한다고 규정한다.", assumptions: "대한민국 형사재판에 적용되는 공식 법령이다.", evidenceScope: "2026년 10월 2일 시행본의 국가법령정보센터 조문이다.", notClaim: "합리적 의심을 특정 백분율이나 이 글의 장난감 비용식으로 정의하지 않는다.", sectionId: "threshold" },
+      { title: "대한민국 형사소송법 제308조의2·제309조·제310조", href: "https://law.go.kr/LSW/lsInfoP.do?lsiSeq=183537&urlMode=engLsInfoR&viewCls=engLsInfoR", problem: "강한 정보처럼 보여도 수집 절차·자백 임의성·유일한 자백 때문에 쓸 수 없는 경우를 정한다.", contribution: "위법수집증거, 강요 등으로 임의성이 의심되는 자백, 유일한 불리한 증거인 자백을 서로 다른 조항으로 제한한다.", assumptions: "대한민국법의 증거능력 규정이며 다른 법제에 그대로 적용되지 않는다.", evidenceScope: "국가법령정보센터 공식 영문 법령에서 조문을 대조했다.", notClaim: "세 조항이 모든 증거의 통계적 독립을 요구하는 하나의 일반 공식이라는 뜻은 아니다.", sectionId: "how-evidence" },
+      { title: "In re Winship, 397 U.S. 358 (1970)", href: "https://www.govinfo.gov/content/pkg/USREPORTS-397/pdf/USREPORTS-397-358.pdf", problem: "소년 비행 사실 판단에 증거의 우월만 적용할 수 있는지 다뤘다.", contribution: "미국 연방헌법상 형사적 사실 판단에 합리적 의심 없는 증명이 필요하다고 판시했다.", assumptions: "미국 헌법과 해당 판결의 범위에 관한 자료다.", evidenceScope: "U.S. Government Publishing Office의 United States Reports 공식 PDF다.", notClaim: "대한민국법의 해석 근거나 합리적 의심의 숫자 정의가 아니다.", sectionId: "threshold" },
+      { title: "ECHR Guide on Article 6, criminal limb (2026)", href: "https://ks.echr.coe.int/documents/d/echr-ks/guide_art_6_criminal_eng-pdf", problem: "무죄 추정 아래 증명 책임과 법률상 추정의 허용 범위를 정리한다.", contribution: "검사가 충분한 증거를 내야 하고 부담 전환은 문제될 수 있으나 합리적 한계의 추정이 모두 금지되는 것은 아니라고 정리한다.", assumptions: "유럽인권협약 제6조 판례에 관한 재판소 공식 가이드다.", evidenceScope: "2026년 2월 28일에 갱신한 판의 설명에 한정한다.", notClaim: "대한민국·미국의 국내법상 증명 책임을 직접 정하는 자료가 아니다.", sectionId: "burden" },
     ],
   },
   "dispute-resolution/settlement-and-access": {
     entryNote:
-      "H의 절도 뒤 가게 주인 M이 경보기 업체 V에 1,200만원을 청구하는 가상 분쟁 하나를 포기·합의·재판까지 따라갑니다.",
+      "H의 절도 뒤 가게 주인 M이 경보기 업체 V에 1,200만원을 청구하는 가상 분쟁 하나를 포기·합의·재판까지 따라간다.",
     coreIdea:
-      "법은 합의금을 직접 찍어 내는 가격표가 아니라 재판까지 갔을 때 각 당사자가 기대할 수 있는 대안값을 바꾸어 협상 범위를 움직이며, 비용·시간·정보·집행 장벽은 그 법적 대안을 실제로 쓸 수 있는지를 정합니다.",
+      "법은 합의금을 직접 찍어 내는 가격표가 아니라 재판까지 갔을 때 각 당사자가 기대할 수 있는 대안값을 바꾸어 협상 범위를 움직이며, 비용·시간·정보·집행 장벽은 그 법적 대안을 실제로 쓸 수 있는지를 정한다.",
     assumedKnowledge: [
-      { id: "conviction-threshold", role: "재판 안의 판정 기준과 재판에 접근할 수 있는지는 다른 문제라는 대비에 사용합니다." },
-      { id: "reasons-for-precedent", role: "앞선 판단이 유사 분쟁의 재판 전망을 바꾸는 경로에 사용합니다." },
-      { id: "veto-player-winset", role: "두 당사자가 받아들일 수 있는 구간의 겹침이라는 모양을 비교합니다." },
+      { id: "conviction-threshold", role: "재판 안의 판정 기준과 재판에 접근할 수 있는지는 다른 문제라는 대비에 사용한다." },
+      { id: "reasons-for-precedent", role: "앞선 판단이 유사 분쟁의 재판 전망을 바꾸는 경로에 사용한다." },
+      { id: "veto-player-winset", role: "두 당사자가 받아들일 수 있는 구간의 겹침이라는 모양을 비교한다." },
     ],
     introducedHere: [
-      { id: "settlement-range", role: "M의 최저선과 V의 최고선을 같은 사례에서 계산합니다." },
-      { id: "litigation-selection-effect", role: "판결 기록이 전체 분쟁의 무작위 표본이 아닌 이유와 과잉 일반화의 경계를 설명합니다." },
-      { id: "shadow-of-judgment", role: "법 규칙이 전망과 대안값을 거쳐 협상에 들어오는 경로를 추적합니다." },
-      { id: "access-and-cost", role: "비용·시간·정보·집행 장벽이 권리를 실질적 대안으로 만들거나 없애는 방식을 설명합니다." },
-      { id: "repeat-player", role: "한 번 참여하는 M과 반복적으로 분쟁을 상대하는 V의 전략 차이를 확인합니다." },
+      { id: "settlement-range", role: "M의 최저선과 V의 최고선을 같은 사례에서 계산한다." },
+      { id: "litigation-selection-effect", role: "판결 기록이 전체 분쟁의 무작위 표본이 아닌 이유와 과잉 일반화의 경계를 설명한다." },
+      { id: "shadow-of-judgment", role: "법 규칙이 전망과 대안값을 거쳐 협상에 들어오는 경로를 추적한다." },
+      { id: "access-and-cost", role: "비용·시간·정보·집행 장벽이 권리를 실질적 대안으로 만들거나 없애는 방식을 설명한다." },
+      { id: "repeat-player", role: "한 번 참여하는 M과 반복적으로 분쟁을 상대하는 V의 전략 차이를 확인한다." },
     ],
     conceptExplanations: [
       {
         id: "settlement-range",
         sectionId: "settlement-range",
-        intuition: "합의의 출발점은 청구액이 아니라 각자가 협상을 깨고 재판으로 갈 때의 대안값입니다.",
-        workedExample: "백만원 단위로 M은 0.90×0.70×12−3=4.56, V는 0.90×0.60×12+2=8.48이므로 456만~848만원이 겹칩니다.",
-        proofIdea: "M은 d p_M J−C_M보다 많이 받으면 합의하고 V는 d p_V J+C_V보다 적게 내면 합의하므로, 전자가 후자 이하일 때 합의 범위가 존재합니다.",
-        counterexample: "M이 90%, V가 30%로 보아 전망 차이가 커지면 두 대안값이 교차해 돈의 겹침이 사라질 수 있습니다.",
-        boundary: "위험 회피, 비용 전가, 항소, 비금전 목적과 집행 위험을 생략한 단순 금전 모형이며 공정한 합의금을 산출하지 않습니다.",
+        intuition: "합의의 출발점은 청구액이 아니라 각자가 협상을 깨고 재판으로 갈 때의 대안값이다.",
+        workedExample: "백만원 단위로 M은 0.90×0.70×12−3=4.56, V는 0.90×0.60×12+2=8.48이므로 456만~848만원이 겹친다.",
+        proofIdea: "M은 d p_M J−C_M보다 많이 받으면 합의하고 V는 d p_V J+C_V보다 적게 내면 합의하므로, 전자가 후자 이하일 때 합의 범위가 존재한다.",
+        counterexample: "M이 90%, V가 30%로 보아 전망 차이가 커지면 두 대안값이 교차해 돈의 겹침이 사라질 수 있다.",
+        boundary: "위험 회피, 비용 전가, 항소, 비금전 목적과 집행 위험을 생략한 단순 금전 모형이며 공정한 합의금을 산출하지 않는다.",
       },
       {
         id: "litigation-selection-effect",
         sectionId: "selection",
-        intuition: "포기되거나 합의된 분쟁은 판결 기록에서 보이지 않습니다.",
-        workedExample: "M의 부담이 너무 커 소송 전에 포기하면 이 권리 분쟁은 판결 승률과 판례집 어디에도 나타나지 않습니다.",
-        boundary: "재판 사건이 선택된 표본이라는 결론은 일반적이지만 승률이 반드시 50%가 된다는 예측은 제한된 가정에서만 나옵니다.",
+        intuition: "포기되거나 합의된 분쟁은 판결 기록에서 보이지 않는다.",
+        workedExample: "M의 부담이 너무 커 소송 전에 포기하면 이 권리 분쟁은 판결 승률과 판례집 어디에도 나타나지 않는다.",
+        boundary: "재판 사건이 선택된 표본이라는 결론은 일반적이지만 승률이 반드시 50%가 된다는 예측은 제한된 가정에서만 나온다.",
       },
       {
         id: "shadow-of-judgment",
         sectionId: "shadow",
-        intuition: "법은 각자가 법원에 갔을 때 무엇을 얻을 수 있는지를 바꾸어 협상에 들어옵니다.",
-        workedExample: "면책조항을 제한하는 새 판결이 M의 승소 전망이나 인정 금액을 올리면 새 재판 없이도 M과 V의 합의 범위가 이동합니다.",
-        boundary: "법이 실제 합의 결과를 단독으로 정한다는 뜻이 아니며 정보·위험 회피·협상력과 비금전 목적도 함께 작동합니다.",
+        intuition: "법은 각자가 법원에 갔을 때 무엇을 얻을 수 있는지를 바꾸어 협상에 들어온다.",
+        workedExample: "면책조항을 제한하는 새 판결이 M의 승소 전망이나 인정 금액을 올리면 새 재판 없이도 M과 V의 합의 범위가 이동한다.",
+        boundary: "법이 실제 합의 결과를 단독으로 정한다는 뜻이 아니며 정보·위험 회피·협상력과 비금전 목적도 함께 작동한다.",
       },
       {
         id: "access-and-cost",
         sectionId: "access",
-        intuition: "법원에 갈 수 있다는 말이 믿을 만해야 권리가 협상 대안이 됩니다.",
-        workedExample: "M의 부담이 300만원에서 800만원으로 늘면 단순 대안값은 456만원에서 −44만원으로 떨어져 청구가 시작되지 않을 수 있습니다.",
-        boundary: "소송구조와 간이 절차는 일부 장벽을 낮추지만 승소, 자료 확보, 시간과 판결 집행을 모두 보장하지 않습니다.",
+        intuition: "법원에 갈 수 있다는 말이 믿을 만해야 권리가 협상 대안이 된다.",
+        workedExample: "M의 부담이 300만원에서 800만원으로 늘면 단순 대안값은 456만원에서 −44만원으로 떨어져 청구가 시작되지 않을 수 있다.",
+        boundary: "소송구조와 간이 절차는 일부 장벽을 낮추지만 승소, 자료 확보, 시간과 판결 집행을 모두 보장하지 않는다.",
       },
       {
         id: "repeat-player",
         sectionId: "boundary",
-        intuition: "V는 이 사건 하나뿐 아니라 다음 경보기 분쟁의 기준도 생각할 수 있습니다.",
-        workedExample: "현재 사건만 보면 합의가 유리해도 불리한 공개 판단이나 반복 청구를 피하려는 전략이 합의금과 공개 조건을 바꿀 수 있습니다.",
-        boundary: "반복 참여가 항상 우위를 보장하지 않으며 규제, 평판 손실, 집단 청구와 상대방의 전문성에 따라 효과가 달라집니다.",
+        intuition: "V는 이 사건 하나뿐 아니라 다음 경보기 분쟁의 기준도 생각할 수 있다.",
+        workedExample: "현재 사건만 보면 합의가 유리해도 불리한 공개 판단이나 반복 청구를 피하려는 전략이 합의금과 공개 조건을 바꿀 수 있다.",
+        boundary: "반복 참여가 항상 우위를 보장하지 않으며 규제, 평판 손실, 집단 청구와 상대방의 전문성에 따라 효과가 달라진다.",
       },
     ],
     conceptStages: [
-      { label: "00 사건", relation: "M의 1,200만원 경보기 분쟁과 세 선택지를 고정합니다.", concepts: ["settlement-range"] },
-      { label: "01 대안값", relation: "시간·승소 전망·비용을 넣어 양측의 최저선과 최고선을 계산합니다.", concepts: ["settlement-range"] },
-      { label: "02 선택", relation: "합의·재판·포기가 어떤 사건을 기록에 남기는지 봅니다.", concepts: ["litigation-selection-effect"] },
-      { label: "03 그림자", relation: "법 규칙이 재판 전망과 대안값을 거쳐 협상에 들어오는 경로를 봅니다.", concepts: ["shadow-of-judgment"] },
-      { label: "04 접근", relation: "비용·정보·집행 장벽과 반복 당사자가 결과를 어떻게 바꾸는지 확인합니다.", concepts: ["access-and-cost", "repeat-player"] },
+      { label: "00 사건", relation: "M의 1,200만원 경보기 분쟁과 세 선택지를 고정한다.", concepts: ["settlement-range"] },
+      { label: "01 대안값", relation: "시간·승소 전망·비용을 넣어 양측의 최저선과 최고선을 계산한다.", concepts: ["settlement-range"] },
+      { label: "02 선택", relation: "합의·재판·포기가 어떤 사건을 기록에 남기는지 본다.", concepts: ["litigation-selection-effect"] },
+      { label: "03 그림자", relation: "법 규칙이 재판 전망과 대안값을 거쳐 협상에 들어오는 경로를 본다.", concepts: ["shadow-of-judgment"] },
+      { label: "04 접근", relation: "비용·정보·집행 장벽과 반복 당사자가 결과를 어떻게 바꾸는지 확인한다.", concepts: ["access-and-cost", "repeat-player"] },
     ],
     exercises: [
       {
         level: "basic",
-        question: "청구액, 예상 판결액, 재판 대안값, 합의금이 왜 서로 다른지 M 사건으로 설명하세요.",
+        question: "청구액, 예상 판결액, 재판 대안값, 합의금은 왜 서로 다를까? M 사건으로 설명해 보자.",
         answerChecklist: ["청구액 1,200만원", "승소 전망을 반영한 예상 판결액", "시간과 자기 부담을 넣은 대안값", "겹치는 범위에서 실제 선택한 합의금"],
         requiredConcepts: ["settlement-range"],
         sectionId: "settlement-range",
       },
       {
         level: "basic",
-        question: "M의 대안값 456만원이 나오는 계산과 각 항의 뜻을 쓰세요.",
+        question: "M의 대안값 456만원은 어떤 계산에서 나오고 각 항은 무슨 뜻일까?",
         answerChecklist: ["d=0.90", "p_M=0.70", "J=12백만원", "C_M=3백만원", "0.90×0.70×12−3=4.56"],
         requiredConcepts: ["settlement-range"],
         sectionId: "settlement-range",
       },
       {
         level: "basic",
-        question: "V의 최대 지급액 계산에서 p_V가 무엇을 뜻하는지 설명하세요.",
+        question: "V의 최대 지급액 계산에서 p_V는 무엇을 뜻할까?",
         answerChecklist: ["V 자신의 승소확률이 아님", "V가 보는 M 승소 가능성", "예상 지급액에 V가 피하는 소송부담을 더함", "0.90×0.60×12+2=8.48"],
         requiredConcepts: ["settlement-range"],
         sectionId: "settlement-range",
       },
       {
         level: "basic",
-        question: "재판 기록이 전체 분쟁의 무작위 표본이 아닌 이유를 쓰세요.",
+        question: "재판 기록이 전체 분쟁의 무작위 표본이 아닌 이유는 무엇일까?",
         answerChecklist: ["청구 전 포기", "판결 전 합의", "비용·정보·전략이 선택에 영향", "판결 사건만 남음"],
         requiredConcepts: ["litigation-selection-effect"],
         sectionId: "selection",
       },
       {
         level: "basic",
-        question: "새 판결이 M과 V의 실제 재판 없이 합의 범위를 움직이는 경로를 쓰세요.",
+        question: "새 판결은 어떤 경로로 M과 V의 실제 재판 없이 합의 범위를 움직일까?",
         answerChecklist: ["법 규칙 변화", "승소 전망 또는 인정 금액 변화", "재판 대안값 변화", "협상 범위 이동"],
         requiredConcepts: ["shadow-of-judgment"],
         sectionId: "shadow",
       },
       {
         level: "basic",
-        question: "M의 소송부담이 800만원이 될 때 접근 문제가 어떻게 드러나는지 설명하세요.",
+        question: "M의 소송부담이 800만원이 되면 접근 문제는 어떻게 드러날까?",
         answerChecklist: ["대안값 −44만원", "소송 전 포기 가능", "V의 낮은 제안 가능", "판결 통계에 나타나지 않음"],
         requiredConcepts: ["access-and-cost"],
         sectionId: "access",
       },
       {
         level: "advanced",
-        question: "R_M=d p_M J−C_M, R_V=d p_V J+C_V에서 합의 범위가 있을 조건을 유도하세요.",
+        question: "R_M=d p_M J−C_M, R_V=d p_V J+C_V에서 합의 범위가 있을 조건은 어떻게 유도할까?",
         answerChecklist: ["M은 R_M 이상 수락", "V는 R_V 이하 지급", "동시에 가능한 금액 필요", "R_M≤R_V"],
         requiredConcepts: ["settlement-range"],
         sectionId: "settlement-range",
       },
       {
         level: "advanced",
-        question: "소송비용이 늘면 합의 범위가 넓어질 수 있는데도 접근성이 나빠지는 이유를 설명하세요.",
+        question: "소송비용이 늘면 합의 범위가 넓어질 수 있는데도 접근성은 왜 나빠질까?",
         answerChecklist: ["M 최저선 하락", "겹침 폭 증가 가능", "대안값 음수면 청구 포기", "합의율만으로 접근성 평가 불가"],
         requiredConcepts: ["settlement-range", "access-and-cost"],
         sectionId: "access",
       },
       {
         level: "advanced",
-        question: "Priest–Klein 선택효과에서 일반화해도 되는 결론과 일반화하면 안 되는 결론을 구분하세요.",
+        question: "Priest–Klein 선택효과에서 일반화해도 되는 결론과 일반화하면 안 되는 결론은 각각 무엇일까?",
         answerChecklist: ["재판 표본은 비무작위", "선택 방향은 조건에 의존", "50% 승률은 제한된 가정", "전체 분쟁 승률로 역추론 금지"],
         requiredConcepts: ["litigation-selection-effect"],
         sectionId: "selection",
       },
       {
         level: "advanced",
-        question: "M과 V가 600만원에 합의했다는 사실만으로 공정성을 판단할 수 없는 이유를 쓰세요.",
+        question: "M과 V가 600만원에 합의했다는 사실만으로 공정성을 판단할 수 없는 이유는 무엇일까?",
         answerChecklist: ["범위 안이라는 것만 확인", "정보 접근 차이", "비금전 비용과 집행 위험", "반복 당사자의 전략", "자발성 확인 필요"],
         requiredConcepts: ["settlement-range", "access-and-cost", "repeat-player"],
         sectionId: "boundary",
@@ -210794,31 +210794,31 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "Robert H. Mnookin · Lewis A. Kornhauser · Bargaining in the Shadow of the Law: The Case of Divorce (1979)",
         href: "https://openyls.law.yale.edu/bitstream/handle/20.500.13051/15889/47_88YaleLJ950_April1979_.pdf?isAllowed=y&sequence=2",
-        problem: "법의 역할을 판결문만으로 보면 법정 밖에서 이루어지는 협상에 법이 어떤 틀을 제공하는지 놓칩니다.",
-        contribution: "이혼 사례에서 법적 권리와 재판 대안이 법정 밖 교섭의 틀을 만든다는 관점을 제시합니다.",
-        assumptions: "당사자들이 법적 대안을 어느 정도 예상하고, 그 대안이 협상에 의미 있는 선택지라고 봅니다.",
-        evidenceScope: "Yale Law School의 공개 원문 PDF로 서지와 본문을 확인했습니다.",
-        notClaim: "이혼에 관한 세부 결론이 모든 분쟁에 그대로 적용되거나 법이 합의금 전부를 결정한다는 뜻은 아닙니다.",
+        problem: "법의 역할을 판결문만으로 보면 법정 밖에서 이루어지는 협상에 법이 어떤 틀을 제공하는지 놓친다.",
+        contribution: "이혼 사례에서 법적 권리와 재판 대안이 법정 밖 교섭의 틀을 만든다는 관점을 제시한다.",
+        assumptions: "당사자들이 법적 대안을 어느 정도 예상하고, 그 대안이 협상에 의미 있는 선택지라고 본다.",
+        evidenceScope: "Yale Law School의 공개 원문 PDF로 서지와 본문을 확인했다.",
+        notClaim: "이혼에 관한 세부 결론이 모든 분쟁에 그대로 적용되거나 법이 합의금 전부를 결정한다는 뜻은 아니다.",
         sectionId: "shadow",
       },
       {
         title: "George L. Priest · Benjamin Klein · The Selection of Disputes for Litigation (1984)",
         href: "https://www.journals.uchicago.edu/doi/10.1086/467732",
-        problem: "재판된 사건을 전체 분쟁의 표본처럼 읽으면 법과 사회의 관계를 잘못 추론할 수 있습니다.",
-        contribution: "합의와 재판의 선택 과정이 관측되는 사건을 어떻게 걸러내는지 분석했습니다.",
-        assumptions: "유명한 50% 예측은 대칭적 이해관계와 오차 구조 등 특정 조건에 의존합니다.",
-        evidenceScope: "Journal of Legal Studies의 DOI 페이지와 논문 원문 정보를 확인했습니다.",
-        notClaim: "모든 법영역의 원고 승률이 50%로 수렴하거나 애매한 사건만 재판된다는 일반 법칙이 아닙니다.",
+        problem: "재판된 사건을 전체 분쟁의 표본처럼 읽으면 법과 사회의 관계를 잘못 추론할 수 있다.",
+        contribution: "합의와 재판의 선택 과정이 관측되는 사건을 어떻게 걸러내는지 분석했다.",
+        assumptions: "유명한 50% 예측은 대칭적 이해관계와 오차 구조 등 특정 조건에 의존한다.",
+        evidenceScope: "Journal of Legal Studies의 DOI 페이지와 논문 원문 정보를 확인했다.",
+        notClaim: "모든 법영역의 원고 승률이 50%로 수렴하거나 애매한 사건만 재판된다는 일반 법칙이 아니다.",
         sectionId: "selection",
       },
       {
         title: "Lucian A. Bebchuk · Litigation and Settlement under Imperfect Information (1984)",
         href: "https://hls.harvard.edu/bibliography/litigation-and-settlement-under-imperfect-information/",
-        problem: "당사자가 서로 다른 정보를 가질 때 소송비용을 아낄 수 있어도 합의가 왜 실패하는지 설명해야 합니다.",
-        contribution: "정보 비대칭이 소송·합의 결정, 합의 가능성과 금액에 미치는 영향을 모형화했습니다.",
-        assumptions: "전략적 제안과 사적 정보를 가진 당사자의 단순화된 경제 모형입니다.",
-        evidenceScope: "Harvard Law School 서지 페이지와 RAND Journal 초록 범위를 확인했습니다.",
-        notClaim: "이 글의 M·V 수치가 논문의 실증값이거나 실제 사건의 합의율을 예측한다는 뜻은 아닙니다.",
+        problem: "당사자가 서로 다른 정보를 가질 때 소송비용을 아낄 수 있어도 합의가 왜 실패하는지 설명해야 한다.",
+        contribution: "정보 비대칭이 소송·합의 결정, 합의 가능성과 금액에 미치는 영향을 모형화했다.",
+        assumptions: "전략적 제안과 사적 정보를 가진 당사자의 단순화된 경제 모형이다.",
+        evidenceScope: "Harvard Law School 서지 페이지와 RAND Journal 초록 범위를 확인했다.",
+        notClaim: "이 글의 M·V 수치가 논문의 실증값이거나 실제 사건의 합의율을 예측한다는 뜻은 아니다.",
         sectionId: "no-overlap",
       },
     ],
@@ -238343,7 +238343,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "배수 개선으로 사고 5건 감소를 예상할 때 필요한 두 가정은 무엇이며, 바꾸면 결과가 어떻게 달라질까?",
+          "배수 개선으로 사고 난 날이 약 5일 줄 것으로 예상할 때 필요한 두 가정은 무엇이며, 바꾸면 결과가 어떻게 달라질까?",
         answerChecklist: ["노면 경로 비중", "운전량·다른 경로 불변"],
         requiredConcepts: ["interventionist-causation"],
         sectionId: "mechanism",
@@ -242039,7 +242039,7 @@ export const ARTICLE_LEARNING: Readonly<
         title: "SuttaCentral · SN 22.59",
         href: "https://suttacentral.net/SN22.59/en/sujato?reference=main",
         problem:
-          "무아를 허무주의 문장으로 떼지 않고, 다섯 집합에 대한 변화·고통·통제 질문의 순서로 읽어야 한다.",
+          "무아를 허무주의 문장으로 떼지 않고, 다섯 집합에 대한 통제 논증과 변화·괴로움 질문의 순서로 읽어야 한다.",
         contribution:
           "팔리 경전과 번역을 문단별로 맞춰 다섯 집합의 반복 논증을 제공한다.",
         assumptions:
@@ -253465,7 +253465,7 @@ export const ARTICLE_LEARNING: Readonly<
         intuition:
           "믿음의 내용만이 아니라 그 믿음을 지식으로 만드는 신뢰할 만한 인식 통로와 오류 조건을 연구하는 인도 철학의 틀이다.",
         workedExample:
-          "시장 개장이라는 결론보다 안내문·추론·비교·증언이 각각 어떻게 작동했는지 본다.",
+          "시장 개장이라는 결론보다 표지·추론·비교·증언이 각각 어떻게 작동했는지 본다.",
         boundary:
           "모든 학파가 같은 프라마나 목록이나 지식 정의를 받아들인 것은 아니다.",
       },
@@ -253482,9 +253482,9 @@ export const ARTICLE_LEARNING: Readonly<
         id: "buddhist-two-pramanas",
         sectionId: "names",
         intuition:
-          "디그나가와 다르마키르티 계열이 지각과 추론을 두 기본 지식 수단으로 두고 말과 비교를 추론 관계 안에서 설명하는 분류다.",
+          "디그나가와 다르마키르티 계열이 지각과 추론을 두 기본 지식 수단으로 두고 말의 지식은 추론 관계 안에서 설명하며 비교는 따로 세우지 않는 분류다.",
         workedExample:
-          "관리자 증언도 말 자체의 별도 권위보다 말한 사람과 대상에 관한 추론으로 검사한다.",
+          "상인의 증언도 말 자체의 별도 권위보다 말한 사람과 대상에 관한 추론으로 검사한다.",
         boundary:
           "모든 불교 전통과 시대가 동일한 두 항목 이론을 썼다는 뜻은 아니다.",
       },
@@ -253514,7 +253514,7 @@ export const ARTICLE_LEARNING: Readonly<
         level: "basic",
         question: "본문의 수치 사례에서 입력과 판단 순서는 어떻게 될까?",
         answerChecklist: [
-          "시장 개장 정보를 직접 본 안내문·지난 일정에서 한 추론·다른 시장과의 비교·관리자의 증언이라는 네 기록으로 검사한다.",
+          "시장 개장 정보를 직접 본 표지·짐 싣는 모습에서 한 추론·낯선 표식의 비교·상인의 증언이라는 네 기록으로 검사한다.",
           "설명용 수치와 역사적 통계의 구분",
           "행동 또는 판단의 다음 단계",
         ],
@@ -253526,7 +253526,7 @@ export const ARTICLE_LEARNING: Readonly<
         question: "프라마나 인식론은 무엇을 뜻하며 사례에서 어떤 역할을 맡을까?",
         answerChecklist: [
           "프라마나 인식론",
-          "시장 개장이라는 결론보다 안내문·추론·비교·증언이 각각 어떻게 작동했는지 본다.",
+          "시장 개장이라는 결론보다 표지·추론·비교·증언이 각각 어떻게 작동했는지 본다.",
           "모든 학파가 같은 프라마나 목록이나 지식 정의를 받아들인 것은 아니다.",
         ],
         requiredConcepts: ["pramana-epistemology"],
@@ -253550,7 +253550,7 @@ export const ARTICLE_LEARNING: Readonly<
           "불교 인식론의 두 프라마나는 무엇을 뜻하며 사례에서 어떤 역할을 맡을까?",
         answerChecklist: [
           "불교 인식론의 두 프라마나",
-          "관리자 증언도 말 자체의 별도 권위보다 말한 사람과 대상에 관한 추론으로 검사한다.",
+          "상인의 증언도 말 자체의 별도 권위보다 말한 사람과 대상에 관한 추론으로 검사한다.",
           "모든 불교 전통과 시대가 동일한 두 항목 이론을 썼다는 뜻은 아니다.",
         ],
         requiredConcepts: ["buddhist-two-pramanas"],
@@ -254199,7 +254199,7 @@ export const ARTICLE_LEARNING: Readonly<
         level: "basic",
         question: "본문의 수치 사례에서 입력과 판단은 어떤 순서로 이어질까?",
         answerChecklist: [
-          "지원자 100명에게 같은 시험을 주지만 40명은 교육·언어·이동 조건에서 구조적 불이익을 겪었다고 놓고 형식적 동일성과 실제 조건을 나눈다.",
+          "지원자 100명에게 같은 시험을 주지만 40명은 교육·언어 조건에서 구조적 불이익을 겪었다고 놓고 형식적 동일성과 실제 조건을 나눈다.",
           "설명용 수치와 역사적 통계의 구분",
           "행동 또는 판단의 다음 단계",
         ],

@@ -24,8 +24,8 @@ export default function ComplianceThresholdViz() {
       </p>
       <p className="mt-1 text-xs leading-5 text-muted-foreground">
         인구 {POPULATION}만 명, 한 명을 강제하는 비용 {COST_PER_PERSON},
-        동원 가능한 집행 자원 {AVAILABLE}로 두었습니다. x는 따르지 않는 사람의
-        비율, y는 필요한 집행 자원이며 가로 점선이 가용 자원입니다.
+        동원 가능한 집행 자원 {AVAILABLE}로 두었다. x는 따르지 않는 사람의
+        비율, y는 필요한 집행 자원이고, 가로 점선은 가용 자원이다.
       </p>
       <div className="themed-mafs mt-4 min-w-0 overflow-x-auto">
         <Mafs
@@ -51,12 +51,12 @@ export default function ComplianceThresholdViz() {
       </div>
       <p className="mt-3 text-xs leading-5 text-muted-foreground">
         따르지 않는 사람이 {THRESHOLD}%를 넘으면, 곧 순응률이{" "}
-        {100 - THRESHOLD}% 아래로 내려가면 필요한 자원이 가용량을 넘어섭니다.
+        {100 - THRESHOLD}% 아래로 내려가면 필요한 자원이 가용량을 넘어선다.
         이 그림은 가용 자원을 고정으로 두지만, 실제로는 걷는 세금이 줄면 자원도
-        함께 줄어 악화가 빨라집니다. 통치가
-        서서히 나빠지다가 어느 지점에서 급격히 무너지는 것처럼 보이는 이유가
-        이 임계 구조입니다. 다만 이 계산은 불응이 흩어져 있다고 가정하므로,
-        조직적으로 몰리면 1인당 비용이 올라 한계가 더 앞당겨집니다.
+        함께 줄어 악화가 빨라진다. 통치가
+        서서히 나빠지다가 어느 지점에서 급격히 무너지는 것처럼 보이는 것은
+        이 임계 구조 때문이다. 다만 이 계산은 불응이 흩어져 있다고 가정하므로,
+        조직적으로 몰리면 1인당 비용이 올라 한계가 더 앞당겨진다.
       </p>
     </div>
   );

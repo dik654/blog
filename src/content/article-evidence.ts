@@ -15642,13 +15642,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "보충 읽기",
       label: "Linz, The Perils of Presidentialism (Journal of Democracy 1:1, 1990)",
       href: "https://www.journalofdemocracy.org/articles/the-perils-of-presidentialism/",
-      note: "대통령제·의원내각제 정의와 이중 정당성·경직성·승자독식 논의의 출처. 비교 논증이며 통제된 실증 연구가 아님",
+      note: "대통령제·의원내각제 정의와 이중 정당성·경직성·승자독식 논의의 출처. 비교 논증이며 통제된 실증 연구가 아니다",
     },
     {
       kind: "공식 문서",
       label: "대한민국헌법 제63조·제65조·제86조 (한국법제연구원 영문 번역본)",
       href: "https://elaw.klri.re.kr/eng_service/lawView.do?hseq=1&lang=ENG",
-      note: "국무총리 임명 동의·해임건의·탄핵소추 조문. 번역본은 참조용이며 법적 효력은 국문 원문에 있음",
+      note: "국무총리 임명 동의·해임건의·탄핵소추 조문. 번역본은 참조용이며 법적 효력은 국문 원문에 있다",
     },
     {
       kind: "공식 문서",
@@ -15666,7 +15666,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 문서",
       label: "스위스 연방헌법 제174조·제175조 (Fedlex 영문본)",
       href: "https://www.fedlex.admin.ch/redirect/rs/101/en",
-      note: "의회가 선출하지만 4년 임기를 갖는 7인 집단 행정부. 영문은 스위스의 공식 언어가 아님",
+      note: "의회가 선출하지만 4년 임기를 갖는 7인 집단 행정부. 영문은 스위스의 공식 언어가 아니다",
     },
     {
       kind: "보충 읽기",
@@ -15678,7 +15678,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "원 논문",
       label: "Banzhaf, Weighted Voting Doesn't Work: A Mathematical Analysis (1965)",
       href: "https://banzhaf.net/about/BanzhafIndexofVotingPower.html",
-      note: "저자의 투표력 지수 설명과 1965년 Rutgers Law Review 원 논문 서지. 실제 연립 협상 예측 모형은 아님",
+      note: "저자의 투표력 지수 설명과 1965년 Rutgers Law Review 원 논문 서지. 실제 연립 협상 예측 모형은 아니다",
     },
   ],
   "elections/electoral-systems": [
@@ -15702,13 +15702,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       label:
         "Kenneth J. Arrow · A Difficulty in the Concept of Social Welfare (1950)",
       href: "https://doi.org/10.1086/256963",
-      note: "Journal of Political Economy 58권 4호 328~346쪽. 출판사 서지와 University of Chicago 공개 스캔을 대조했으며, 342쪽의 Possibility Theorem을 본문의 다섯 조건과 연결함",
+      note: "Journal of Political Economy 58권 4호 328~346쪽. 출판사 서지와 University of Chicago 공개 스캔을 대조했고, 342쪽의 Possibility Theorem을 본문의 다섯 조건과 연결했다",
     },
     {
       kind: "핵심 논문",
       label: "Duncan Black · On the Rationale of Group Decision-making (1948)",
       href: "https://doi.org/10.1086/256633",
-      note: "Journal of Political Economy 56권 1호 23~34쪽. 27~28쪽에서 홀수 n의 가운데 최고점이 모든 다른 안을 과반으로 이기는 논증을 확인하고 n=3 사례에 대입함",
+      note: "Journal of Political Economy 56권 1호 23~34쪽. 27~28쪽에서 홀수 n의 가운데 최고점이 모든 다른 안을 과반으로 이기는 논증을 확인하고 n=3 사례에 대입했다",
     },
     {
       kind: "보충 읽기",
@@ -15779,7 +15779,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       label:
         "Jervis, Cooperation Under the Security Dilemma (World Politics 30:2, 1978)",
       href: "https://www.cambridge.org/core/journals/world-politics/article/abs/cooperation-under-the-security-dilemma/C8907431CCEFEFE762BFCA32F091C526",
-      note: "무정부·안보 딜레마와 방어 우위·공격/방어 구별 가능성의 출처. 해협 사례와 수치는 본문의 가상 예이며 논문의 실증 결과가 아님",
+      note: "무정부·안보 딜레마와 방어 우위·공격/방어 구별 가능성의 출처. 해협 사례와 수치는 본문의 가상 예이며 논문의 실증 결과가 아니다",
     },
     {
       kind: "핵심 논문",
@@ -15835,7 +15835,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       label:
         "Kaplow, Rules Versus Standards: An Economic Analysis (Duke L.J. 42:3, 1992)",
       href: "https://hls.harvard.edu/bibliography/rules-versus-standards-an-economic-analysis/",
-      note: "규칙과 기준의 차이를 시점 하나로 좁힌 정의와 비용 비대칭의 출처. 이론 논문이며 실증 검증은 아님",
+      note: "규칙과 기준의 차이를 시점 하나로 좁힌 정의와 비용 비대칭의 출처. 이론 논문이며 실증 검증은 아니다.",
     },
     {
       kind: "공식 문서",
@@ -19415,13 +19415,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "핵심 연구",
       label: "Stanford Encyclopedia of Philosophy · Consciousness",
       href: "https://plato.stanford.edu/entries/consciousness/",
-      note: "의식의 여러 개념과 1인칭·3인칭 접근을 정리한 동료 검토 연구다.",
+      note: "의식의 여러 개념과 1인칭·3인칭 접근을 정리한 동료 검토 백과 항목이다.",
     },
     {
       kind: "핵심 연구",
       label: "Stanford Encyclopedia of Philosophy · Other Minds",
       href: "https://plato.stanford.edu/entries/other-minds/",
-      note: "다른 사람의 경험을 아는 근거와 회의론의 답을 정리한 동료 검토 연구다.",
+      note: "다른 사람의 경험을 아는 근거와 회의론의 답을 정리한 동료 검토 백과 항목이다.",
     },
     {
       kind: "핵심 논문",

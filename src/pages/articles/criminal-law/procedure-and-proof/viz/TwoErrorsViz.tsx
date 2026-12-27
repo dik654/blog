@@ -1,10 +1,10 @@
 import StepViz from "@/components/ui/step-viz";
 
 const STEPS = [
-  { label: "사실과 판정을 교차하면 네 칸이 생김", body: "H가 실제로 했는지와 재판이 유죄로 판단했는지는 다른 축입니다. 두 축을 교차하면 맞은 판정 두 칸과 오류 두 칸이 보입니다." },
-  { label: "하지 않은 H를 유죄로 하면 오유죄", body: "국가가 무고한 사람의 자유·명예·생활을 침해하고 형사 절차의 신뢰도 해칩니다. 조심해서 피할 수 없는 국가 오류입니다." },
-  { label: "실제로 한 H를 무죄로 하면 오무죄", body: "피해 회복과 책임 추궁이 좌절되고 재범·억제·공공 안전의 비용이 남을 수 있습니다. 이 오류도 작다고 전제할 수 없습니다." },
-  { label: "법은 두 오류의 위험을 같은 자리에 두지 않음", body: "무죄 추정과 높은 증명 기준은 오유죄 위험을 특히 경계하는 법적 배분입니다. 다만 두 오류의 무게를 숫자로 넣어 법정 기준을 자동 계산하지는 않습니다." },
+  { label: "사실과 판정을 교차하면 네 칸이 생김", body: "H가 실제로 했는지와 재판이 유죄로 판단했는지는 다른 축이다. 두 축을 교차하면 맞은 판정 두 칸과 오류 두 칸이 보인다." },
+  { label: "하지 않은 H를 유죄로 하면 오유죄", body: "국가가 무고한 사람의 자유·명예·생활을 침해하고 형사 절차의 신뢰도 해친다. 당한 사람이 조심해도 피하기 어려운 국가의 오류다." },
+  { label: "실제로 한 H를 무죄로 하면 오무죄", body: "피해 회복과 책임 추궁이 좌절되고 재범·억제·공공 안전의 비용이 남을 수 있다. 이 오류도 작다고 전제할 수 없는 셈이다." },
+  { label: "법은 두 오류의 위험을 같은 자리에 두지 않음", body: "무죄 추정과 높은 증명 기준은 오유죄 위험을 특히 경계하는 법적 배분이다. 다만 두 오류의 무게를 숫자로 넣어 법정 기준을 자동 계산하지는 않는다." },
 ] as const;
 
 const C = { ok: "#059669", falseConviction: "#dc2626", falseAcquittal: "#d97706", accent: "#4f46e5", muted: "#64748b" } as const;
@@ -35,12 +35,12 @@ function MobileMatrix({ step }: { step: number }) {
         {step === 0 ? "대각선은 맞고 나머지 두 칸이 오류" : step === 1 ? "국가가 없던 형벌 피해를 만듦" : step === 2 ? "피해·책임·안전의 비용이 남음" : "오류 배분은 법적 선택"}
       </text>
       <text x="180" y="290" textAnchor="middle" fontSize="9.2" fill="currentColor">
-        {step === 0 ? "사실은 판정 순간 직접 보이지 않습니다" : step === 1 ? "자유·명예·생활과 절차 신뢰의 손실" : step === 2 ? "놓아주는 오류도 작다고 둘 수 없음" : "장난감 비용식이 법정 기준을 만들지는 않음"}
+        {step === 0 ? "사실은 판정 순간 직접 보이지 않는다" : step === 1 ? "자유·명예·생활과 절차 신뢰의 손실" : step === 2 ? "놓아주는 오류도 작다고 둘 수 없음" : "장난감 비용식이 법정 기준을 만들지는 않음"}
       </text>
       <text x="180" y="309" textAnchor="middle" fontSize="9.2" fill="currentColor" opacity="0.72">
         {step === 3 ? "무죄 추정과 높은 증명 기준이 위험을 배분" : "같은 H 사건의 서로 다른 잘못"}
       </text>
-      <text x="180" y="346" textAnchor="middle" fontSize="9.5" fontWeight="700" fill={C.accent}>의심의 크기보다 먼저, 틀릴 때 어느 칸으로 가는지 봅니다</text>
+      <text x="180" y="346" textAnchor="middle" fontSize="9.5" fontWeight="700" fill={C.accent}>의심의 크기보다 먼저, 틀릴 때 어느 칸으로 가는지 본다</text>
     </svg>
   );
 }
@@ -79,8 +79,8 @@ export default function TwoErrorsViz() {
             <line x1="136" y1="196" x2="470" y2="196" stroke={C.accent} strokeWidth="1.2" />
             <circle cx="132" cy="196" r="4" fill={C.accent} />
             <circle cx="474" cy="196" r="4" fill={C.accent} />
-            <text x="303" y="221" textAnchor="middle" fontSize="10" fontWeight="700" fill={C.accent}>의심의 크기보다 먼저 틀릴 때 어느 칸으로 가는지 봅니다</text>
-            <text x="303" y="245" textAnchor="middle" fontSize="9.5" fill="currentColor">{step === 0 ? "맞은 판정 두 칸과 오류 두 칸을 분리합니다" : step === 1 ? "오유죄는 국가가 무고한 H에게 직접 만드는 피해입니다" : step === 2 ? "오무죄도 피해자와 사회에 실제 비용을 남깁니다" : "법은 오유죄 위험을 특히 경계하지만 숫자 비로 기준을 정하지 않습니다"}</text>
+            <text x="303" y="221" textAnchor="middle" fontSize="10" fontWeight="700" fill={C.accent}>의심의 크기보다 먼저 틀릴 때 어느 칸으로 가는지 본다</text>
+            <text x="303" y="245" textAnchor="middle" fontSize="9.5" fill="currentColor">{step === 0 ? "맞은 판정 두 칸과 오류 두 칸을 분리한다" : step === 1 ? "오유죄는 국가가 무고한 H에게 직접 만드는 피해다" : step === 2 ? "오무죄도 피해자와 사회에 실제 비용을 남긴다" : "법은 오유죄 위험을 특히 경계하지만 숫자 비로 기준을 정하지 않는다"}</text>
           </svg>
         </>
       )}
