@@ -13,7 +13,6 @@ export default function SelfDistillationArticle() {
   return (
     <article>
       <section id="overview" className="mb-16 scroll-mt-20 space-y-7">
-        <DistillationPathLocator current="self" />
         <header>
           <p className="text-sm font-semibold text-primary">
             세대 경계부터 못 박는다
@@ -28,6 +27,7 @@ export default function SelfDistillationArticle() {
         Student가 teacher를 더 닮는 것과 ground truth에 더 가까워지는 것은 다른 일이어서, 세대별 artifact와 두 지표를 따로 둔다.
         </p>
         <ContentBoundary article="self-distillation" />
+        <DistillationPathLocator current="self" />
       </section>
       <section
         id="generation-contract"

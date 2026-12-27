@@ -52,7 +52,6 @@ export default function ContrastiveEvaluationArticle() {
         data-assumed-case="encoder-v8-release-audit"
         className="scroll-mt-20"
       >
-        <ContrastivePathLocator current="evaluation" />
         <h2 className="mb-5 text-2xl font-bold">
           1. 새 encoder의 출시는 두 근거를 모은 뒤에 정한다
         </h2>
@@ -80,6 +79,7 @@ export default function ContrastiveEvaluationArticle() {
           </p>
         </div>
         <ContentBoundary article="contrastive-evaluation" />
+        <ContrastivePathLocator current="evaluation" />
       </section>
 
       <section id="baseline" data-teach-level="practice-1" className="scroll-mt-20">

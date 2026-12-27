@@ -8,7 +8,6 @@ import PermutationCheckViz from "./viz/PermutationCheckViz";
 export default function Overview() {
   return (
     <section id="overview" className="mb-16 scroll-mt-20">
-      <MultiviewFusionLocator />
       <h2 className="mb-6 text-2xl font-bold">같은 상품을 찍은 파일, 왜 한 묶음부터인가</h2>
       <OverviewViz />
       <div className="prose prose-neutral dark:prose-invert max-w-none">
@@ -86,6 +85,7 @@ F_\theta(X_i')&=\underbrace{F_\theta(X_i)}_{\text{출력 불변}}\quad(\forall\p
         assumptions={["과제의 판정값이 카메라 자리 순서가 아니라 관측 집합 전체에 붙는다.", "카메라 ID·pose처럼 의미 있는 메타데이터는 해당 관측과 함께 이동한다.", "순서별 출력이 필요한 과제라면 불변성이 아니라 입력과 같은 방식으로 재배열되는 등변성이 필요하다."]}
         interpretation="평균 pooling은 순서를 바꿔도 합과 분모가 같으니 이 조건을 만족한다. 반면 표현을 [정면, 측면, 위쪽] 순서로 이어 붙이는 모델은 각 자리가 고정된 카메라를 뜻할 때만 올바르다."
       />
+      <MultiviewFusionLocator />
     </section>
   );
 }

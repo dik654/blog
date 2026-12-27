@@ -12,7 +12,6 @@ import { LABELS_SHORT } from "./viz/labels.shorts";
 export default function EmbeddingEvaluationArticle() {
   return <div className="space-y-16">
     <section id="overview" className="scroll-mt-20">
-      <EmbeddingPathLocator current="evaluation" />
       <h2 className="mb-6 text-2xl font-bold">Embedding 평가, 점수보다 먼저 “무엇이 정답인가”</h2>
       <EmbeddingEvaluationViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert"><p className="text-lg leading-8">
@@ -25,6 +24,7 @@ export default function EmbeddingEvaluationArticle() {
         { term: "Required slice", description: "한국어·장문·domain·query style처럼, 평균 속에 묻혀서는 안 되는 배포 조건이다." },
       ]} />
       <ContentBoundary article="embedding-evaluation" />
+      <EmbeddingPathLocator current="evaluation" />
     </section>
 
     <section id="labels" className="scroll-mt-20">

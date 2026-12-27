@@ -16,13 +16,6 @@ export default function CnnReceptiveArticle() {
   return (
     <div className="space-y-16">
       <section id="overview" className="scroll-mt-20">
-        <VisionFoundationLocator
-          current="receptive"
-          question="위쪽 feature 한 칸은 원본 이미지의 몇 칸을 읽을 수 있을까?"
-          fixture="Stride 1인 3×3 layer 세 개를 쌓으면 이론상 범위가 3→5→7로 커진다. 이 값을 계산한 뒤 실제 영향과 구분한다."
-          parentHref="/cs/ai/cnn#output-geometry"
-          parentLabel="CNN의 output 좌표와 크기"
-        />
         <h2 className="mb-6 text-2xl font-bold">
           Receptive field는 출력 하나에 연결된 입력 범위다
         </h2>
@@ -60,6 +53,13 @@ export default function CnnReceptiveArticle() {
           ]}
         />
         <ContentBoundary article="cnn-receptive-fields" />
+        <VisionFoundationLocator
+          current="receptive"
+          question="위쪽 feature 한 칸은 원본 이미지의 몇 칸을 읽을 수 있을까?"
+          fixture="Stride 1인 3×3 layer 세 개를 쌓으면 이론상 범위가 3→5→7로 커진다. 이 값을 계산한 뒤 실제 영향과 구분한다."
+          parentHref="/cs/ai/cnn#output-geometry"
+          parentLabel="CNN의 output 좌표와 크기"
+        />
       </section>
       <section id="theoretical" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">

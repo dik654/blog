@@ -12,7 +12,6 @@ import { RERANK_SHORT } from "./viz/rerank.shorts";
 export default function BiEncoderRetrievalArticle() {
   return <div className="space-y-16">
     <section id="overview" className="scroll-mt-20">
-      <EmbeddingPathLocator current="retrieval" />
       <h2 className="mb-6 text-2xl font-bold">Bi-encoder의 핵심은 작은 BERT가 아니라 document 계산의 재사용</h2>
       <BiEncoderFlowViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert"><p className="text-lg leading-8">
@@ -24,6 +23,7 @@ export default function BiEncoderRetrievalArticle() {
         { term: "ANN index", description: "저장한 vector를 전부 exact scan하지 않고 가까운 후보를 빠르게 찾아내는 검색 artifact다.", boundary: "Approximation과 설정에 따라 candidate recall이 달라진다." },
       ]} />
       <ContentBoundary article="bi-encoder-retrieval" />
+      <EmbeddingPathLocator current="retrieval" />
     </section>
 
     <section id="offline-index" className="scroll-mt-20">

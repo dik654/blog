@@ -14,7 +14,6 @@ export default function SequenceDistillationArticle() {
   return (
     <article>
       <section id="overview" className="mb-16 scroll-mt-20 space-y-7">
-        <DistillationPathLocator current="sequence" />
         <header>
           <p className="text-sm font-semibold text-primary">
             먼저 vocabulary가 다르다는 것부터
@@ -29,6 +28,7 @@ export default function SequenceDistillationArticle() {
           tokenizer로 다시 encode해 supervised target으로 삼는 대신, prompt source에서 filter까지를 dataset construction receipt로 남긴다.
         </p>
         <ContentBoundary article="sequence-distillation" />
+        <DistillationPathLocator current="sequence" />
       </section>
       <section id="sequence-loss" className="mb-16 scroll-mt-20 space-y-6">
         <header>

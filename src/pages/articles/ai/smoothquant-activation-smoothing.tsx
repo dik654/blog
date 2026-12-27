@@ -37,7 +37,6 @@ export default function SmoothquantActivationSmoothingArticle() {
     <>
       <div className="space-y-16">
         <section id="overview" data-teach-level="S" className="scroll-mt-20">
-          <QuantizationPathLocator current="activation-smoothing" />
           <h2 className="mb-6 text-2xl font-bold">1. weight만 8비트로 줄이면 곱셈은 여전히 16비트다</h2>
           <ShortExplainer spec={SQ_OVERVIEW} />
           <div className={prose}>
@@ -54,6 +53,7 @@ export default function SmoothquantActivationSmoothingArticle() {
               SmoothQuant가 내놓은 답은 무엇일까? 입력 채널마다 activation을 어떤 수로 나누고 같은 수를 weight의 그 행에 곱하면, 행렬곱 결과는 그대로인데 양자화의 난이도만 activation에서 weight로 옮겨 간다. 이 글에서는 token 2개·채널 4개짜리 작은 행렬로 그 수를 고르는 식과 실제 코드, 지금의 서빙 엔진이 이 방법을 쓰는 곳까지 따라가 본다.
             </p>
           </div>
+          <QuantizationPathLocator current="activation-smoothing" />
         </section>
 
         <section id="black-box" data-teach-level="B" className="scroll-mt-20">

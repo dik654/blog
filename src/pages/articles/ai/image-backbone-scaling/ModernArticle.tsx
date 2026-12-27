@@ -83,7 +83,6 @@ export default function ImageBackboneScalingArticle() {
   return (
     <div className="space-y-16">
       <section id="overview" className="scroll-mt-20">
-        <ImageClassificationPathLocator current="backbone-budget" />
         <h2 className="mb-6 text-2xl font-bold">같은 이미지, 다른 계산</h2>
         <ImageBackboneBudgetViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -124,6 +123,7 @@ export default function ImageBackboneScalingArticle() {
           ]}
         />
         <ContentBoundary article="image-backbone-scaling" />
+        <ImageClassificationPathLocator current="backbone-budget" />
       </section>
 
       <section id="resolution-cost" className="scroll-mt-20">

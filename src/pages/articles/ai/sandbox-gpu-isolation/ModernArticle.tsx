@@ -19,11 +19,11 @@ export default function SandboxGpuIsolationArticle() {
           number="00"
           eyebrow="새 장치 경로"
           title="GPU를 열면 드라이버와 DMA 경계가 함께 붙는다"
+          figure={<SandboxGpuIsolationViz />}
         >
           GPU 0을 배정받은 같은 CUDA 프로세스를 두 실행 경로로 보내 본다. 장치
           요청은 누가 검사하고, GPU의 메모리 접근은 어디서 제한될까?
         </LessonHeader>
-        <SandboxGpuIsolationViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
             앞 글의 샌드박스에서 이미지 생성 작업이 GPU 0을 배정받았다고 하자.
@@ -58,11 +58,11 @@ export default function SandboxGpuIsolationArticle() {
           number="01"
           eyebrow="호스트 드라이버 앞"
           title="nvproxy가 중개하는 것은 지원하는 ioctl뿐"
+          figure={<ShortExplainer spec={SBX_NVPROXY} />}
         >
           nvproxy가 만드는 경계와, 그 뒤에 여전히 남는 호스트 드라이버 의존을
           함께 본다.
         </LessonHeader>
-        <ShortExplainer spec={SBX_NVPROXY} />
         <TermLesson
           name="GPU ioctl 중개"
           oneLine="샌드박스가 GPU 장치 ioctl을 해석·검사·복사한 뒤, 지원하는 요청만 호스트 드라이버로 전달하는 경계다."
@@ -98,11 +98,11 @@ export default function SandboxGpuIsolationArticle() {
           number="02"
           eyebrow="VM에 장치 할당"
           title="VFIO와 IOMMU는 장치와 DMA 범위를 함께 묶는다"
+          figure={<ShortExplainer spec={SBX_VFIO} />}
         >
           중개와 passthrough는 다르다. 드라이버가 어디에 놓이고 장치의 메모리
           접근을 누가 제한하는지가 바뀐다.
         </LessonHeader>
-        <ShortExplainer spec={SBX_VFIO} />
         <TermLesson
           name="GPU VFIO 장치 할당"
           oneLine="호스트가 GPU를 VFIO 장치로 분리해 게스트 VM에 할당하고, IOMMU가 장치 DMA의 주소 변환과 접근 범위를 제한하는 방식이다."
@@ -148,11 +148,11 @@ export default function SandboxGpuIsolationArticle() {
           number="03"
           eyebrow="한 조합의 근거"
           title="고정할 것은 GPU 이름이 아니라 장치 경로 전체"
+          figure={<CombinationReceiptViz />}
         >
           GPU 이름이 같아도 드라이버·런타임·VMM·IOMMU·리셋 방식이 달라지면 다른
           경로다. 한 조합에서 확인한 결과는 그 조합의 근거로만 쓴다.
         </LessonHeader>
-        <CombinationReceiptViz />
         <TermLesson
           name="GPU 호환 조합의 검증 영수증"
           oneLine="GPU·드라이버·CUDA·샌드박스 런타임·VMM·IOMMU·topology와 금지 요청·리셋 결과를 한 묶음으로 남긴 근거다."

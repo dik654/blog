@@ -32,7 +32,6 @@ export default function ContinuedPretrainingArticle() {
         data-assumed-case="patent-corpus-training"
         className="scroll-mt-20"
       >
-        <DomainAdaptationPathLocator current="continued-pretraining" />
         <h2 className="mb-5 text-2xl font-bold">
           1. 전문 문서를 더 읽혀도 남길 checkpoint는 따로 고른다
         </h2>
@@ -82,6 +81,7 @@ export default function ContinuedPretrainingArticle() {
           ]}
         />
         <ContentBoundary article="continued-pretraining" />
+        <DomainAdaptationPathLocator current="continued-pretraining" />
       </section>
 
       <section id="corpus-mixture" data-teach-level="2" className="scroll-mt-20">

@@ -67,7 +67,6 @@ export default function TripletMetricLearningArticle() {
         data-assumed-case="sku-42-triplet-mining"
         className="scroll-mt-20"
       >
-        <ContrastivePathLocator current="triplet" />
         <h2 className="mb-5 text-2xl font-bold">
           같은 상품 한 장과 다른 상품 한 장을 anchor에서 비교한다
         </h2>
@@ -125,6 +124,7 @@ export default function TripletMetricLearningArticle() {
           ]}
         />
         <ContentBoundary article="triplet-metric-learning" />
+        <ContrastivePathLocator current="triplet" />
       </section>
 
       <section id="geometry" data-teach-level="2" className="scroll-mt-20">

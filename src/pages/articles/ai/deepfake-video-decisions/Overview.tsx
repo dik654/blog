@@ -5,7 +5,6 @@ import VideoDecisionMapViz from "./viz/VideoDecisionMapViz";
 export default function Overview() {
   return (
     <section id="overview" data-teach-level="1" className="mb-16 scroll-mt-20">
-      <DeepfakePathLocator current="video-decisions" />
       <h2 className="mb-6 text-2xl font-bold">프레임 점수 여섯 개에서 영상 판정 하나까지</h2>
       <VideoDecisionMapViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -17,6 +16,7 @@ export default function Overview() {
         </p>
       </div>
       <ContentBoundary article="deepfake-video-decisions" />
+      <DeepfakePathLocator current="video-decisions" />
     </section>
   );
 }

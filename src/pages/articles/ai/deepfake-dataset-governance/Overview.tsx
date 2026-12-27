@@ -5,7 +5,6 @@ import DatasetGovernanceMapViz from "./viz/DatasetGovernanceMapViz";
 export default function Overview() {
   return (
     <section id="overview" data-teach-level="1" className="mb-16 scroll-mt-20">
-      <DeepfakePathLocator current="dataset-governance" />
       <h2 className="mb-6 text-2xl font-bold">파일이 늘어도 근거는 저절로 늘지 않는다</h2>
       <DatasetGovernanceMapViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -17,6 +16,7 @@ export default function Overview() {
         </p>
       </div>
       <ContentBoundary article="deepfake-dataset-governance" />
+      <DeepfakePathLocator current="dataset-governance" />
     </section>
   );
 }

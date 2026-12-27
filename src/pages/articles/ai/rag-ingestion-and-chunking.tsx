@@ -22,7 +22,6 @@ export default function RagIngestionAndChunkingArticle() {
   return (
     <div id="overview" className="space-y-16">
       <section id="problem" className="scroll-mt-20">
-        <RagIngestionLocator />
         <h2 className="mb-6 text-2xl font-bold">
           문서 한 건이 검색 단위가 되기까지
         </h2>
@@ -40,6 +39,7 @@ export default function RagIngestionAndChunkingArticle() {
           </p>
         </div>
         <ContentBoundary article="rag-ingestion-and-chunking" />
+        <RagIngestionLocator />
       </section>
 
       <section id="parsing" className="scroll-mt-20">

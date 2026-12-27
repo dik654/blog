@@ -6,7 +6,6 @@ import SharedSpaceViz from "./viz/SharedSpaceViz";
 export default function Overview() {
   return (
     <section id="overview" className="scroll-mt-20">
-      <EmbeddingPathLocator current="image-text-relation" />
       <h2 className="mb-6 text-2xl font-bold">캡션을 정답 대신 쓴다</h2>
       <SharedSpaceViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -43,6 +42,7 @@ export default function Overview() {
           <Link to="/cs/ai/image-embedding-pipeline">이미지 임베딩 파이프라인</Link>으로 이어진다.
         </p>
       </div>
+      <EmbeddingPathLocator current="image-text-relation" />
     </section>
   );
 }

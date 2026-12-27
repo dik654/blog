@@ -6,7 +6,6 @@ import PipelineViz from "./viz/PipelineViz";
 export default function Overview() {
   return (
     <section id="overview" className="scroll-mt-20">
-      <DinoV3Locator />
       <h2 className="mb-4 text-2xl font-bold">사진 한 장이 학습 신호가 되기까지</h2>
       <PipelineViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -43,6 +42,7 @@ export default function Overview() {
           설명했으니, 여기서는 그 위에서 라벨 없는 학습에만 생기는 문제를 다룬다.
         </p>
       </div>
+      <DinoV3Locator />
     </section>
   );
 }

@@ -15,7 +15,6 @@ export default function StructuredPruningArticle() {
   return (
     <div className="space-y-16">
       <section id="overview" className="scroll-mt-20">
-        <PruningPathLocator current="structured" />
         <h2 className="mb-6 text-2xl font-bold">
           Structured pruning: 계산 graph의 dimension을 실제로 줄인다
         </h2>
@@ -58,6 +57,7 @@ export default function StructuredPruningArticle() {
             },
           ]}
         />
+        <PruningPathLocator current="structured" />
       </section>
       <CompressionTaxonomy />
       <section id="shape-propagation" className="scroll-mt-20">

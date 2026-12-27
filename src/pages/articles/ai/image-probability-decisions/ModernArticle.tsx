@@ -139,7 +139,6 @@ export default function ImageProbabilityDecisionsArticle() {
   return (
     <div className="space-y-16">
       <section id="overview" className="scroll-mt-20">
-        <ImageClassificationPathLocator current="probability-action" />
         <h2 className="mb-6 text-2xl font-bold">점수에서 행동까지</h2>
         <ProbabilityDecisionTraceViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -180,6 +179,7 @@ export default function ImageProbabilityDecisionsArticle() {
           ]}
         />
         <ContentBoundary article="image-probability-decisions" />
+        <ImageClassificationPathLocator current="probability-action" />
       </section>
 
       <section id="temperature" className="scroll-mt-20">

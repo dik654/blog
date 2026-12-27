@@ -24,7 +24,6 @@ export default function DomainDataGovernanceArticle() {
         data-assumed-case="patient-visit-governance"
         className="scroll-mt-20"
       >
-        <DomainAdaptationPathLocator current="data-governance" />
         <h2 className="mb-5 text-2xl font-bold">
           1. row는 열두 개, 독립된 환자는 네 명
         </h2>
@@ -66,6 +65,7 @@ export default function DomainDataGovernanceArticle() {
           ]}
         />
         <ContentBoundary article="domain-data-governance" />
+        <DomainAdaptationPathLocator current="data-governance" />
       </section>
 
       <section id="group-time-split" data-teach-level="2" className="scroll-mt-20">

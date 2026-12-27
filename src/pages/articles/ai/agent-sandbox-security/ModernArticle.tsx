@@ -18,11 +18,11 @@ export default function AgentSandboxSecurityArticle() {
           number="00"
           eyebrow="container보다 먼저"
           title="컨테이너는 별도 컴퓨터가 아니라 제한을 받은 Linux 프로세스다"
+          figure={<ContainerBoundaryViz />}
         >
           프로세스 하나를 놓고, 보이는 자원을 바꾸는 namespace와 사용량을 묶는
           cgroup을 한 층씩 올려 보자. root 권한과 공격 경로는 그다음 문제다.
         </LessonHeader>
-        <ContainerBoundaryViz />
         <TermLesson
           name="Process · container resource boundary"
           oneLine={
@@ -43,11 +43,11 @@ export default function AgentSandboxSecurityArticle() {
           number="01"
           eyebrow="보이는 이름"
           title="Namespace는 process가 볼 자원의 목록과 이름을 바꾼다"
+          figure={<NamespaceViewViz />}
         >
           PID·mount·network namespace를 한꺼번에 외울 필요는 없다. 같은 host
           자원을 서로 다른 view로 보여 준다는 역할 하나부터 잡는다.
         </LessonHeader>
-        <NamespaceViewViz />
         <TermLesson
           name="Linux namespace resource view"
           oneLine="Namespace는 process가 볼 PID·mount·network interface·hostname·user ID 같은 자원의 view를 분리한다."
@@ -78,11 +78,11 @@ export default function AgentSandboxSecurityArticle() {
           number="02"
           eyebrow="쓸 수 있는 양"
           title="Cgroup이 제한하는 것은 보이는 범위가 아니라 쓸 수 있는 양"
+          figure={<ShortExplainer spec={SBX_CGROUP} />}
         >
           Namespace가 문에 붙은 이름표라면 cgroup은 전기·수도 계량기에 가깝다.
           늘 함께 쓰이지만 하는 일은 다르다.
         </LessonHeader>
-        <ShortExplainer spec={SBX_CGROUP} />
         <TermLesson
           name="Linux cgroup resource budget"
           oneLine="Cgroup은 process 묶음의 CPU·memory·PID·I/O 사용량을 계층으로 재고 제한하는 kernel mechanism이다."
@@ -163,11 +163,11 @@ export default function AgentSandboxSecurityArticle() {
           number="03"
           eyebrow="신호에서 영향까지"
           title="경고 하나보다 열린 edge가 끝까지 이어지는지가 문제다"
+          figure={<AttackPathViz />}
         >
           파일 읽기나 port scan은 출발 신호일 뿐이다. Token·route·mount 같은
           capability를 만나 경계를 넘고 실제 write나 유출로 끝나야 impact가 된다.
         </LessonHeader>
-        <AttackPathViz />
         <TermLesson
           name="Agent attack-path completion"
           oneLine="Signal→execution→capability→boundary crossing→impact 경로의 모든 edge가 실제 배포에서 열려 있는지 확인해 우선순위를 매기는 방법이다."
@@ -237,11 +237,11 @@ export default function AgentSandboxSecurityArticle() {
           number="04"
           eyebrow="권한 경계"
           title="Container root는 host root가 아니지만, 열린 host 경계를 만나면 피해가 커진다"
+          figure={<ShortExplainer spec={SBX_ROOT} />}
         >
           UID 숫자 하나로 안전과 침해를 가를 수는 없다. user
           mapping·capability·mount와 runtime escape를 함께 본다.
         </LessonHeader>
-        <ShortExplainer spec={SBX_ROOT} />
         <TermLesson
           name="Container root · host root boundary"
           oneLine="Namespace 안 UID 0의 권한과 host 관리 권한을 구분하되, host 자원으로 이어지는 열린 edge가 blast radius를 키우는지 살피는 경계다."

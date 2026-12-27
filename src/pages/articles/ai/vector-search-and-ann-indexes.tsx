@@ -28,7 +28,6 @@ export default function VectorSearchAndAnnIndexesArticle() {
   return (
     <div className="space-y-16">
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
-        <EmbeddingPathLocator current="vector-index" />
         <h2 className="mb-6 text-2xl font-bold">100만 개를 다 보지 않고 가까운 문서 찾기</h2>
         <VectorSearchAndAnnIndexesViz />
         <div className="prose prose-neutral mt-8 max-w-none dark:prose-invert">
@@ -39,6 +38,7 @@ export default function VectorSearchAndAnnIndexesArticle() {
             정확 검색은 100만 개를 빠짐없이 비교한다. IVF는 가까워 보이는 구역만 열고 PQ는 긴 벡터를 짧은 번호 묶음으로 바꾸므로 비교와 저장이 줄지만, 어느 단계에서든 진짜 정답이 후보 밖으로 밀려날 수 있다. 이 맞바꿈에서 무엇을 얻고 무엇을 잃는지가 여기서 풀 질문이다.
           </p>
         </div>
+        <EmbeddingPathLocator current="vector-index" />
       </section>
 
       <section id="problem" data-teach-level="B" className="scroll-mt-20">

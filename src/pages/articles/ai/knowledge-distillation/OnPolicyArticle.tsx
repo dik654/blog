@@ -16,7 +16,6 @@ export default function OnPolicyDistillationArticle() {
   return (
     <article>
       <section id="overview" className="mb-16 scroll-mt-20 space-y-7">
-        <DistillationPathLocator current="on-policy" />
         <header>
           <p className="text-sm font-semibold text-primary">
             먼저 prefix를 누가 만들었는가
@@ -34,6 +33,7 @@ export default function OnPolicyDistillationArticle() {
           mismatch를 줄인다.
         </p>
         <ContentBoundary article="on-policy-distillation" />
+        <DistillationPathLocator current="on-policy" />
       </section>
       <section id="state-mismatch" className="mb-16 scroll-mt-20 space-y-6">
         <header>

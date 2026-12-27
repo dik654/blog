@@ -152,7 +152,6 @@ export default function ReconstructionAnomalyArticle() {
   return (
     <div className="space-y-16">
       <section id="overview" className="scroll-mt-20">
-        <AutoencoderSeriesLocator current="anomaly-decision" />
         <h2 className="mb-4 text-2xl font-bold">점수에서 경보까지</h2>
         <ReconstructionAnomalyViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -192,6 +191,7 @@ export default function ReconstructionAnomalyArticle() {
           ]}
         />
         <ContentBoundary article="reconstruction-anomaly-detection" />
+        <AutoencoderSeriesLocator current="anomaly-decision" />
       </section>
 
       <section id="threshold" className="scroll-mt-20">

@@ -15,7 +15,6 @@ export default function ReproducibleMlExecutionArticle() {
   return (
     <div className="space-y-16">
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
-        <ReproducibleMlExecutionLocator />
         <h2 className="mb-6 text-2xl font-bold">
           1. 승인한 v21을 다른 실행 환경에서도 같은 계약으로 검증하기</h2>
         <ReproducibleMlExecutionViz />
@@ -69,6 +68,7 @@ export default function ReproducibleMlExecutionArticle() {
           ]}
         />
         <ContentBoundary article="reproducible-ml-execution" />
+        <ReproducibleMlExecutionLocator />
       </section>
 
       <section id="equivalence-level" data-teach-level="0" className="scroll-mt-20">

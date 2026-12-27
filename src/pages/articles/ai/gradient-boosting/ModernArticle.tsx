@@ -22,10 +22,10 @@ export default function GradientBoostingArticle() {
           number="00"
           eyebrow="55㎡ 집 한 채부터"
           title="새 tree가 현재 4억인 예측을 4.48억으로 고친다"
+          figure={<BoostingFunctionViz />}
         >
           55㎡ 집의 목표값은 7억인데 지금 score는 4억이다. Squared loss에서 고칠 방향은 3이고, 새 tree는 이 방향을 2.4로 근사했다. Learning rate가 0.2라면 이번 round가 더하는 값은 0.48이라 새 score는 4.48이 된다.
         </LessonHeader>
-        <BoostingFunctionViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="font-semibold">
             그림을 넘기기 전에 세 가지를 먼저 예측해 보자.
@@ -104,10 +104,10 @@ export default function GradientBoostingArticle() {
           number="01"
           eyebrow="현재 함수를 고치는 방향"
           title="Gradient boosting은 parameter가 아니라 prediction function의 negative gradient를 tree로 근사한다"
+          figure={<ShortExplainer spec={GB_DIRECTION} />}
         >
           Round마다 현재 score에서 loss가 가장 빨리 줄어드는 방향을 sample별로 계산한 뒤, 새 tree에게 그 target을 근사하게 한다.
         </LessonHeader>
-        <ShortExplainer spec={GB_DIRECTION} />
         <TermLesson
           name="Functional gradient boosting"
           oneLine="현재 prediction score에서 loss의 negative derivative를 pseudo-target으로 만들고, weak tree를 stagewise additive function에 차례로 더해 가는 방법이다."
@@ -174,10 +174,10 @@ export default function GradientBoostingArticle() {
           number="02"
           eyebrow="Step 크기와 ensemble 길이"
           title="Learning rate와 early stopping은 따로 고를 수 없는 한 쌍이다"
+          figure={<ShrinkageRoundsViz />}
         >
           η가 작으면 tree 하나의 목소리가 낮아지니 보통 round가 더 필요하다. 그 조합에서 ensemble을 몇 개까지 쌓을지는 validation curve가 고른다.
         </LessonHeader>
-        <ShrinkageRoundsViz />
         <TermLesson
           name="Boosting shrinkage · early stopping"
           oneLine="새 tree update의 step size와 independent validation에서 고른 best round를 함께 관리하는 ensemble-length 계약이다."
@@ -191,10 +191,10 @@ export default function GradientBoostingArticle() {
           number="03"
           eyebrow="세 구현은 마지막에 비교"
           title="같은 parameter 이름보다 같은 data·search·hardware 예산을 맞춘다"
+          figure={<ShortExplainer spec={GB_COMPARISON} />}
         >
           XGBoost·LightGBM·CatBoost는 tree growth와 defaults가 서로 달라, depth와 round 숫자만 같게 두면 capacity는 여전히 다르다.
         </LessonHeader>
-        <ShortExplainer spec={GB_COMPARISON} />
         <TermLesson
           name="Comparable GBM experiment contract"
           oneLine="같은 split·feature artifact·metric·search budget·hardware 위에서, library마다 다른 parameter를 공통의 capacity·sampling·regularization 제약으로 맞춰 견주는 비교 원칙이다."

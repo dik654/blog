@@ -13,7 +13,6 @@ export default function QuantizationAwareTrainingArticle() {
   return (
     <div className="space-y-16">
       <section id="overview" className="scroll-mt-20">
-        <QuantizationPathLocator current="qat" />
         <h2 className="mb-6 text-2xl font-bold">
           QAT, 배포 때의 오차를 학습 중에 미리 겪는 재학습
         </h2>
@@ -72,6 +71,7 @@ export default function QuantizationAwareTrainingArticle() {
             },
           ]}
         />
+        <QuantizationPathLocator current="qat" />
       </section>
       <section id="fake-quant" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">

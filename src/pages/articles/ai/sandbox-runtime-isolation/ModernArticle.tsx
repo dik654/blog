@@ -19,11 +19,11 @@ export default function SandboxRuntimeIsolationArticle() {
           number="00"
           eyebrow="같은 호출"
           title="openat()을 누가 처리하는가"
+          figure={<SandboxRuntimeIsolationViz />}
         >
           Seccomp·gVisor·Kata를 보안 강도 한 줄로 세우지 않는다. 같은 파일 열기
           요청이 어디서 검사되고 어느 커널에서 처리되는지를 따라간다.
         </LessonHeader>
-        <SandboxRuntimeIsolationViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
             앞 글에 나온 보고서 요약 코드를 샌드박스에서 돌린다고 하자. 코드는
@@ -59,11 +59,11 @@ export default function SandboxRuntimeIsolationArticle() {
           number="01"
           eyebrow="필터"
           title="Seccomp는 호스트 커널 앞에서 호출을 거른다"
+          figure={<SeccompArgumentViz />}
         >
           필터와 별도 커널은 다르다. 필터가 허용한 호출은 여전히 호스트 커널이
           처리한다.
         </LessonHeader>
-        <SeccompArgumentViz />
         <TermLesson
           name="시스템 호출 필터"
           oneLine="Seccomp BPF는 호출 번호와 인자를 보고 실행·오류 반환·로그·프로세스 종료 같은 동작을 고른다."
@@ -108,11 +108,11 @@ export default function SandboxRuntimeIsolationArticle() {
           number="02"
           eyebrow="중개 커널"
           title="gVisor에서는 Sentry가 Linux API를 구현한다"
+          figure={<ShortExplainer spec={SBX_SENTRY} />}
         >
           Sentry는 Seccomp 프로필 하나가 아니다. 애플리케이션의 시스템 API를 누가
           구현하느냐가 바뀐다.
         </LessonHeader>
-        <ShortExplainer spec={SBX_SENTRY} />
         <TermLesson
           name="애플리케이션 커널 중개"
           oneLine="Sentry 같은 사용자 공간 애플리케이션 커널이 Linux API의 상당 부분을 구현하고, 제한된 호스트 인터페이스만 쓰게 하는 경계다."
@@ -142,11 +142,11 @@ export default function SandboxRuntimeIsolationArticle() {
           number="03"
           eyebrow="게스트 커널"
           title="Kata에서는 VM 안의 커널이 호출을 처리한다"
+          figure={<ShortExplainer spec={SBX_GUEST} />}
         >
           컨테이너 인터페이스는 그대로 두되 실행 경로에 게스트 커널과 VMM이
           더해진다. 경계가 하나 생기는 만큼 호환 조건도 새로 붙는다.
         </LessonHeader>
-        <ShortExplainer spec={SBX_GUEST} />
         <TermLesson
           name="게스트 커널 경계"
           oneLine="Pod 작업을 게스트 커널 안에 두고, VMM과 하드웨어 가상화로 호스트 커널과 분리하는 실행 경계다."
@@ -177,11 +177,11 @@ export default function SandboxRuntimeIsolationArticle() {
           number="04"
           eyebrow="한 줄 순위의 한계"
           title="경계와 호환 조건은 따로 확인한다"
+          figure={<ShortExplainer spec={SBX_GATE} />}
         >
           격리 경계가 다르면 얻는 보호도, 새로 생기는 제약도 다르다. 실제 선택에는
           같은 작업을 같은 조건에서 실행해 본 근거가 필요하다.
         </LessonHeader>
-        <ShortExplainer spec={SBX_GATE} />
         <TermLesson
           name="런타임 격리의 여러 축"
           oneLine="공유 커널 표면·시스템 API 중개·게스트 커널·호환성·기동·메모리를 서로 다른 축으로 보는 방법이다."

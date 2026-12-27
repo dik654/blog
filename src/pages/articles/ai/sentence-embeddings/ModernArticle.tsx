@@ -12,7 +12,6 @@ import { RELATION_SHORT } from "./viz/relation.shorts";
 export default function SentenceEmbeddingsArticle() {
   return <div className="space-y-16">
     <section id="overview" className="scroll-mt-20">
-      <EmbeddingPathLocator current="sentence-vector" />
       <h2 className="mb-6 text-2xl font-bold">문장 임베딩은 숫자로 옮기는 데서 끝나지 않고 비교할 관계를 vector 하나에 담는 일이다</h2>
       <SentenceVectorViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert"><p className="text-lg leading-8">
@@ -25,6 +24,7 @@ export default function SentenceEmbeddingsArticle() {
         { term: "Pooling", description: "Valid token state 여러 개를 mean·CLS·last-token 같은 규칙으로 vector 하나로 줄이는 연산이다.", boundary: "어떤 pooling이 맞는지는 checkpoint가 학습한 recipe에 달렸다." },
         { term: "Sentence embedding", description: "Pooling과 normalization을 거쳐 저장·비교할 수 있게 만든 고정 길이 vector artifact다.", boundary: "Vector가 있다는 사실만으로 cosine의 뜻까지 정해지지는 않는다." },
       ]} />
+      <EmbeddingPathLocator current="sentence-vector" />
     </section>
 
     <section id="pooling" className="scroll-mt-20">

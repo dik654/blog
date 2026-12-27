@@ -6,7 +6,6 @@ import EvaluationMapViz from "./viz/EvaluationMapViz";
 export default function Overview() {
   return (
     <section id="overview" data-teach-level="1" className="mb-16 scroll-mt-20">
-      <DeepfakePathLocator current="evaluation-map" />
       <h2 className="mb-6 text-2xl font-bold">파일 수보다 원본 영상의 경계가 먼저다</h2>
       <EvaluationMapViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -21,6 +20,7 @@ export default function Overview() {
         </p>
       </div>
       <ContentBoundary article="deepfake-detection" />
+      <DeepfakePathLocator current="evaluation-map" />
     </section>
   );
 }

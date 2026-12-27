@@ -13,7 +13,6 @@ export default function PruningRecoveryDeploymentArticle() {
   return (
     <div className="space-y-16">
       <section id="overview" className="scroll-mt-20">
-        <PruningPathLocator current="recovery-deployment" />
         <h2 className="mb-6 text-2xl font-bold">
           Recovery: 지운 연결은 두고 남은 연결만 다시 맞춘다
         </h2>
@@ -65,6 +64,7 @@ export default function PruningRecoveryDeploymentArticle() {
             },
           ]}
         />
+        <PruningPathLocator current="recovery-deployment" />
       </section>
       <section id="state-ownership" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">

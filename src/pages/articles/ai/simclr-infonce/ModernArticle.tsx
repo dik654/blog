@@ -51,7 +51,6 @@ export default function SimCLRInfoNCEArticle() {
         data-assumed-case="simclr-b3-six-view-batch"
         className="scroll-mt-20"
       >
-        <ContrastivePathLocator current="simclr" />
         <h2 className="mb-5 text-2xl font-bold">
           원본 세 개를 두 번씩 변환하면 분류 문제 여섯 개가 된다
         </h2>
@@ -83,6 +82,7 @@ export default function SimCLRInfoNCEArticle() {
           ]}
         />
         <ContentBoundary article="simclr-infonce" />
+        <ContrastivePathLocator current="simclr" />
       </section>
 
       <section id="batch" data-teach-level="2" className="scroll-mt-20">

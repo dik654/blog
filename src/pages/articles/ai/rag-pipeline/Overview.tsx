@@ -9,7 +9,6 @@ import RagPipelineFlowViz from "./viz/RagPipelineFlowViz";
 export default function Overview() {
   return (
     <section id="overview" className="scroll-mt-20">
-      <RagPipelineLocator />
       <h2 className="mb-6 text-2xl font-bold">답에서 원문까지</h2>
       <RagPipelineFlowViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -94,6 +93,7 @@ S(q)&=I_{\mathrm{source}}(q)\\
         </p>
         <a className="mt-3 inline-block text-sm font-medium text-primary hover:underline" href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noreferrer">문제 정의와 두 RAG formulation 보기</a>
       </div>
+      <RagPipelineLocator />
     </section>
   );
 }

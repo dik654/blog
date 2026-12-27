@@ -6,7 +6,6 @@ import AxesViz from "./viz/AxesViz";
 export default function Overview() {
   return (
     <section id="overview" className="scroll-mt-20">
-      <VisionBackboneSelectionLocator />
       <h2 className="mb-4 text-2xl font-bold">상품 사진 한 장에서 선택 과정을 시작한다</h2>
       <AxesViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -39,6 +38,7 @@ export default function Overview() {
           이제 같은 상품 사진 찾기라는 요청을 끝까지 붙들고 간다. 학습 신호가 만든 능력 차이로 후보를 줄이고, 작은 고정 조건 실측으로 두 후보를 비교한 뒤, 재색인과 임계값 조정 비용까지 더해 결정을 기록한다.
         </p>
       </div>
+      <VisionBackboneSelectionLocator />
     </section>
   );
 }

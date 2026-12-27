@@ -13,7 +13,6 @@ import QdrantOperations from "./QdrantOperations";
 export default function EmbeddingServingContractArticle() {
   return <div className="space-y-16">
     <section id="overview" className="scroll-mt-20">
-      <EmbeddingPathLocator current="serving-contract" />
       <h2 className="mb-6 text-2xl font-bold">Embedding model은 checkpoint 하나가 아니다</h2>
       <EmbeddingArtifactViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert"><p className="text-lg leading-8">
@@ -28,6 +27,7 @@ export default function EmbeddingServingContractArticle() {
         { term: "Index generation", description: "Corpus snapshot을 특정 encoder·serialization·pooling·dimension·dtype로 변환한 검색 artifact 세대다.", example: "g42 receipt가 corpus c17과 encoder e9를 함께 가리킨다." },
       ]} />
       <ContentBoundary article="embedding-serving-contract" />
+      <EmbeddingPathLocator current="serving-contract" />
     </section>
 
     <section id="serialization" className="scroll-mt-20">

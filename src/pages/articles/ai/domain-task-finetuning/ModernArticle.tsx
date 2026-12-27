@@ -24,7 +24,6 @@ export default function DomainTaskFinetuningArticle() {
         data-assumed-case="medical-json-behavior"
         className="scroll-mt-20"
       >
-        <DomainAdaptationPathLocator current="task-finetuning" />
         <h2 className="mb-5 text-2xl font-bold">
           1. 사실을 알아도 출력 행동은 demonstration으로 따로 배운다
         </h2>
@@ -78,6 +77,7 @@ export default function DomainTaskFinetuningArticle() {
           ]}
         />
         <ContentBoundary article="domain-task-finetuning" />
+        <DomainAdaptationPathLocator current="task-finetuning" />
       </section>
 
       <section id="demonstration" data-teach-level="2" className="scroll-mt-20">

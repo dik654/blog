@@ -13,7 +13,6 @@ import AutoencoderSeriesLocator from "./shared/AutoencoderSeriesLocator";
 export default function FoundationArticle() {
   return <div className="space-y-16">
     <section id="overview" className="scroll-mt-20">
-      <AutoencoderSeriesLocator current="autoencoder" />
       <h2 className="mb-4 text-2xl font-bold">네 숫자를 두 숫자로 줄였다가 되살려 본다</h2>
       <AutoencoderFoundationViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -35,6 +34,7 @@ export default function FoundationArticle() {
         { term: "Decoder · gφ", description: "Latent만 보고 input과 같은 shape의 reconstruction을 만드는 별도 함수이다.", example: "32 coordinates에서 784 pixel 값을 예측한다.", boundary: "Encoder의 수학적 inverse일 필요는 없다." },
       ]} />
       <ContentBoundary article="autoencoder" />
+      <AutoencoderSeriesLocator current="autoencoder" />
     </section>
 
     <section id="bottleneck" className="scroll-mt-20">

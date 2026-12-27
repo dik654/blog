@@ -30,7 +30,6 @@ export default function EmbeddingModelFineTuningArticle() {
   return (
     <div id="overview" className="space-y-16">
       <section id="problem" className="scroll-mt-20">
-        <EmbeddingPathLocator current="fine-tuning" />
         <h2 className="mb-4 break-keep text-2xl font-bold">
           정답 쌍은 어떻게 모델 가중치와 검색 순위를 바꿀까?
         </h2>
@@ -64,6 +63,7 @@ export default function EmbeddingModelFineTuningArticle() {
             다룬다. 여기서는 그 사이에서 정답 쌍이 encoder를 바꾸는 계산만 열어 본다.
           </p>
         </div>
+        <EmbeddingPathLocator current="fine-tuning" />
       </section>
 
       <section id="objective" className="scroll-mt-20">

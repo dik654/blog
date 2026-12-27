@@ -24,7 +24,6 @@ export default function KnowledgeGraphConstructionArticle() {
   return (
     <div id="overview" className="space-y-16">
       <section id="problem" className="scroll-mt-20">
-        <KnowledgeGraphConstructionLocator />
         <h2 className="mb-6 text-2xl font-bold">
           같은 대상은 하나로 묶되 원문은 잃지 않기
         </h2>
@@ -41,6 +40,7 @@ export default function KnowledgeGraphConstructionArticle() {
           </p>
         </div>
         <ContentBoundary article="knowledge-graph-construction" />
+        <KnowledgeGraphConstructionLocator />
       </section>
 
       <section id="extraction" className="scroll-mt-20">

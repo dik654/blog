@@ -12,7 +12,6 @@ import AutoencoderSeriesLocator, { AutoencoderMapReturn } from "./shared/Autoenc
 export default function LinearPcaArticle() {
   return <div className="space-y-16">
     <section id="overview" className="scroll-mt-20">
-      <AutoencoderSeriesLocator current="linear-pca" />
       <h2 className="mb-4 text-2xl font-bold">두 점과 한 직선</h2>
       <LinearPcaFlowViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert"><p className="text-lg leading-8">앞 글의 네 숫자를 두 점 <code>(1.0, 0.0)</code>과 <code>(0.8, 0.2)</code>로 묶는다. 두 점의 평균을 빼면 어느 직선이 두 점을 가장 적은 오차로 되살리는지 바로 보인다.</p></div>
@@ -24,6 +23,7 @@ export default function LinearPcaArticle() {
         { term: "Squared error", description: "모든 sample·feature residual의 제곱합을 최소화한다.", example: "Frobenius norm ||X-XM||²F를 쓴다.", boundary: "BCE·robust loss·weighted loss는 다른 최적 방향을 낼 수 있다." },
       ]} />
       <ContentBoundary article="linear-autoencoder-pca" />
+      <AutoencoderSeriesLocator current="linear-pca" />
     </section>
     <section id="rank-k" className="scroll-mt-20">
       <h2 className="mb-5 text-2xl font-bold">두 행렬을 하나로</h2>

@@ -556,7 +556,7 @@ export default function ShortExplainer({
 
   return (
     <figure data-viz="short-explainer" data-short-id={spec.id} data-viz-name={spec.question} className="not-prose my-10 min-w-0">
-      <div data-viz-canvas className={articleHead ? "min-w-0" : "min-w-0 overflow-hidden rounded-xl border border-border/70 bg-muted/15 p-1 sm:p-5"}>
+      <div data-viz-canvas className={articleHead ? "min-w-0" : "min-w-0 overflow-hidden rounded-xl border border-border/70 bg-muted/15 p-1 sm:px-5 sm:py-3"}>
         <div
           ref={rootRef}
           id={scene.playbackId}

@@ -56,7 +56,6 @@ export default function DomainAdaptationDecisionArticle() {
         data-assumed-case="current-policy-question"
         className="scroll-mt-20"
       >
-        <DomainAdaptationPathLocator current="decision-map" />
         <h2 className="mb-5 text-2xl font-bold">
           1. 도메인 실패는 틀린 상태의 위치부터
         </h2>
@@ -75,6 +74,7 @@ export default function DomainAdaptationDecisionArticle() {
           </p>
         </div>
         <ContentBoundary article="domain-finetuning" />
+        <DomainAdaptationPathLocator current="decision-map" />
       </section>
 
       <section id="diagnose" data-teach-level="2" className="scroll-mt-20">

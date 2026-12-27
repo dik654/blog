@@ -6,7 +6,6 @@ import PipelineViz from "./viz/PipelineViz";
 export default function Overview() {
   return (
     <section id="overview" className="scroll-mt-20">
-      <EmbeddingPathLocator current="image-vector" />
       <h2 className="mb-6 text-2xl font-bold">사진 한 장이 벡터가 되기까지 결정이 세 번 있다</h2>
       <PipelineViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -43,6 +42,7 @@ export default function Overview() {
           그 앞단, 곧 사진이 벡터가 되는 구간만 다룬다.
         </p>
       </div>
+      <EmbeddingPathLocator current="image-vector" />
     </section>
   );
 }

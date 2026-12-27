@@ -6,7 +6,6 @@ import VisionTransformerTraceViz from "./viz/VisionTransformerTraceViz";
 export default function Overview() {
   return (
     <section id="overview" data-calculation-explained className="mb-16 scroll-mt-20">
-      <VisionTransformerLocator />
       <h2 className="mb-6 text-2xl font-bold">전체 경로</h2>
       <VisionTransformerTraceViz />
       <div className="prose prose-neutral dark:prose-invert max-w-none">
@@ -45,6 +44,7 @@ export default function Overview() {
           Patch sequence와 pretraining 범위 보기
         </a>
       </div>
+      <VisionTransformerLocator />
     </section>
   );
 }

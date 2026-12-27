@@ -11,7 +11,6 @@ import AutoencoderSeriesLocator, { AutoencoderMapReturn } from "./shared/Autoenc
 export default function DenoisingMaskedArticle() {
   return <div className="space-y-16">
     <section id="overview" className="scroll-mt-20">
-      <AutoencoderSeriesLocator current="denoising-masked" />
       <h2 className="mb-4 text-2xl font-bold">입력과 정답을 다르게</h2>
       <ShortExplainer spec={OVERVIEW_HEAD_SHORT} />
       <div className="prose prose-neutral max-w-none dark:prose-invert"><p className="text-lg leading-8">원본 <code>[1.0, 0.0, 0.8, 0.2]</code>에서 셋째 값을 숨긴다. Encoder는 숨긴 입력만 보지만, 복원 결과는 값이 모두 남아 있는 원본과 비교한다.</p></div>
@@ -23,6 +22,7 @@ export default function DenoisingMaskedArticle() {
         { term: "Clean reconstruction", description: "Decoder output을 원본 x와 비교하는 학습 목표이다.", example: "가려진 pixel까지 원래 값에 가깝게 만든다.", boundary: "복원에 성공해도 모든 downstream robustness가 보장되지는 않는다." },
       ]} />
       <ContentBoundary article="denoising-masked-autoencoders" />
+      <AutoencoderSeriesLocator current="denoising-masked" />
     </section>
 
     <section id="denoising" className="scroll-mt-20">

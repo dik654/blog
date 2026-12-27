@@ -102,10 +102,10 @@ export default function LightGBMEfficientTreesArticle() {
           number="01"
           eyebrow="Sparse column 운반"
           title="EFB는 동시에 켜지지 않는 feature를 offset bin 하나에 묶는다"
+          figure={<EfbOffsetBundleViz />}
         >
           One-hot처럼 대부분이 0인 columns가 같은 row에서 겹치지 않는다면, 서로 다른 bin range를 주어 bundled coordinate 하나에 실어 나를 수 있다.
         </LessonHeader>
-        <EfbOffsetBundleViz />
         <TermLesson
           name="Exclusive Feature Bundling · EFB"
           oneLine="동시 non-zero 충돌이 드문 sparse features를 서로 다른 offset 범위에 배치해 effective column 수를 줄이는 방법이다."
@@ -119,10 +119,10 @@ export default function LightGBMEfficientTreesArticle() {
           number="02"
           eyebrow="다음 split 위치"
           title="Leaf-wise growth는 현재 gain이 가장 큰 terminal leaf 하나를 확장한다"
+          figure={<LeafGrowthViz />}
         >
           Level-wise처럼 같은 depth의 node를 모두 키우지는 않는다. 같은 leaf budget에서 training loss를 빨리 줄일 수 있는 대신, branch 하나가 깊어질 수 있다.
         </LessonHeader>
-        <LeafGrowthViz />
         <TermLesson
           name="Leaf-wise tree growth"
           oneLine="지금 estimated gain이 가장 큰 terminal leaf에 다음 split budget을 주는 비대칭 성장 규칙이다."
@@ -136,10 +136,10 @@ export default function LightGBMEfficientTreesArticle() {
           number="03"
           eyebrow="세 절약의 failure owner"
           title="Row variance·column collision·deep branch를 따로 측정한다"
+          figure={<ShortExplainer spec={LG_CHECKS} />}
         >
           ‘빠르다’는 숫자 하나로 뭉뚱그리지 않고 GOSS estimator, EFB conflict, leaf depth distribution을 따로 receipt로 남긴다.
         </LessonHeader>
-        <ShortExplainer spec={LG_CHECKS} />
         <div id="paper-lightgbm" className="scroll-mt-24">
           <CitationBlock
             source="LightGBM"

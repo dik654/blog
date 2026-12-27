@@ -5,7 +5,6 @@ import FrequencyMapViz from "./viz/FrequencyMapViz";
 export default function Overview() {
   return (
     <section id="overview" data-teach-level="1" className="mb-16 scroll-mt-20">
-      <DeepfakePathLocator current="frequency-evidence" />
       <h2 className="mb-6 text-2xl font-bold">입력 하나를 좌표·손상·오류 세 눈으로 보기</h2>
       <FrequencyMapViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -17,6 +16,7 @@ export default function Overview() {
         </p>
       </div>
       <ContentBoundary article="deepfake-frequency-evidence" />
+      <DeepfakePathLocator current="frequency-evidence" />
     </section>
   );
 }

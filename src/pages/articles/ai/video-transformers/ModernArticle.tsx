@@ -47,7 +47,6 @@ export default function VideoTransformersArticle() {
         data-assumed-case="30fps-source-stride-2-16frames"
         className="scroll-mt-20"
       >
-        <VideoPathLocator current="transformers" />
         <h2 className="mb-6 text-2xl font-bold">
           같은 16장도 token으로 바꾸면 계산 경계가 달라진다
         </h2>
@@ -87,6 +86,7 @@ export default function VideoTransformersArticle() {
             },
           ]}
         />
+        <VideoPathLocator current="transformers" />
       </section>
 
       <section id="tubelets" data-teach-level="2" className="scroll-mt-20">

@@ -11,7 +11,6 @@ export default function UnstructuredPruningArticle() {
   return (
     <div className="space-y-16">
       <section id="overview" className="scroll-mt-20">
-        <PruningPathLocator current="unstructured" />
         <h2 className="mb-6 text-2xl font-bold">
           Unstructured pruning: weight를 좌표 하나씩 고른다
         </h2>
@@ -56,6 +55,7 @@ export default function UnstructuredPruningArticle() {
             },
           ]}
         />
+        <PruningPathLocator current="unstructured" />
       </section>
       <section id="storage-break-even" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">

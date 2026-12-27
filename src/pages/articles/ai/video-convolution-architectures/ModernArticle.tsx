@@ -40,7 +40,6 @@ export default function VideoConvolutionArchitecturesArticle() {
         data-assumed-case="30fps-source-stride-2"
         className="scroll-mt-20"
       >
-        <VideoPathLocator current="convolution" />
         <h2 className="mb-6 text-2xl font-bold">
           같은 영상도 시간을 섞는 방식은 다르다
         </h2>
@@ -79,6 +78,7 @@ export default function VideoConvolutionArchitecturesArticle() {
             },
           ]}
         />
+        <VideoPathLocator current="convolution" />
       </section>
 
       <section

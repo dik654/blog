@@ -64,7 +64,6 @@ export default function LexicalRetrievalBm25InvertedIndexArticle() {
   return (
     <div className="space-y-16">
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
-        <EmbeddingPathLocator current="lexical-index" />
         <h2 className="mb-6 text-2xl font-bold">같은 term이 있는 문서만 후보가 되고, 그 안의 순서는 BM25가 정한다</h2>
         <LexicalRetrievalBm25InvertedIndexViz />
         <div className="prose prose-neutral mt-8 max-w-none dark:prose-invert">
@@ -75,6 +74,7 @@ export default function LexicalRetrievalBm25InvertedIndexArticle() {
             이 검색어는 앞으로 <code>q-18</code>이라 부른다. 그림과 계산에서 계속 쓰려고 붙인 설명용 식별자일 뿐 실제 요청 ID는 아니다. 짧은 D1은 <code>충전</code>이 두 번 나와 0.5539점, 더 긴 D3은 두 단어가 한 번씩 나와 0.3547점인데, 이 결과가 어디서 나오는지 한 단계씩 따라가 보자.
           </p>
         </div>
+        <EmbeddingPathLocator current="lexical-index" />
       </section>
 
       <section id="analyzer-output" data-teach-level="0" className="scroll-mt-20">

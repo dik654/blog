@@ -15,13 +15,6 @@ export default function VisionTaskArticle() {
   return (
     <div className="space-y-16">
       <section id="overview" className="scroll-mt-20">
-        <VisionFoundationLocator
-          current="tasks"
-          question="분류·탐지·분할은 같은 이미지에서 무엇을 하나의 답으로 볼까?"
-          fixture="하나의 feature tensor가 image별 class, object별 box, pixel별 mask로 바뀌는 출력 축을 비교한다."
-          parentHref="/cs/ai/cnn-receptive-fields"
-          parentLabel="CNN의 연결 범위와 공간 해상도"
-        />
         <h2 className="mb-6 text-2xl font-bold">
           Vision task는 image에서 무엇을 답해야 하느냐에 따라 보존할 공간 축이
           달라진다
@@ -59,6 +52,13 @@ export default function VisionTaskArticle() {
                 "Output image의 color·texture·geometry를 원 좌표에 맞춰 복원한다.",
             },
           ]}
+        />
+        <VisionFoundationLocator
+          current="tasks"
+          question="분류·탐지·분할은 같은 이미지에서 무엇을 하나의 답으로 볼까?"
+          fixture="하나의 feature tensor가 image별 class, object별 box, pixel별 mask로 바뀌는 출력 축을 비교한다."
+          parentHref="/cs/ai/cnn-receptive-fields"
+          parentLabel="CNN의 연결 범위와 공간 해상도"
         />
       </section>
       <section id="output-shapes" className="scroll-mt-20">

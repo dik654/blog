@@ -21,10 +21,10 @@ export default function XGBoostTreeObjectiveArticle() {
           number="00"
           eyebrow="한 leaf의 local objective"
           title="XGBoost는 gradient 합 G와 curvature 합 H로 leaf update를 계산한다"
+          figure={<XGBoostGainViz />}
         >
           Row를 하나씩 보지 않고 leaf 안의 first·second derivative를 합친다. Regularization λ는 H가 작을 때 leaf weight가 지나치게 커지는 것을 눌러 준다.
         </LessonHeader>
-        <XGBoostGainViz />
         <p className="font-semibold">
           그림을 보기 전에 세 가지를 먼저 예측해 보자.
         </p>
@@ -99,10 +99,10 @@ export default function XGBoostTreeObjectiveArticle() {
           number="01"
           eyebrow="Parent와 두 child 비교"
           title="Split gain은 child score 합에서 parent score와 split cost를 뺀 값이다"
+          figure={<ShortExplainer spec={XG_GAIN} />}
         >
           Candidate threshold가 rows를 두 집합으로 나누면, 집합마다 최적 leaf score를 계산해 split 전 장부와 견준다.
         </LessonHeader>
-        <ShortExplainer spec={XG_GAIN} />
         <TermLesson
           name="XGBoost second-order split gain"
           oneLine="Left·right child의 regularized local score를 더한 값이 parent 하나의 score보다 얼마나 나은지 재는 split criterion이다."
@@ -163,10 +163,10 @@ export default function XGBoostTreeObjectiveArticle() {
           number="02"
           eyebrow="Threshold 후보 줄이기"
           title="Histogram builder는 raw value를 bin별 G·H 장부로 접는다"
+          figure={<HistogramGainScanViz />}
         >
           고유값마다 threshold를 시험하는 대신, 가까운 값을 같은 bin에 모아 누적 통계를 prefix scan한다.
         </LessonHeader>
-        <HistogramGainScanViz />
         <TermLesson
           name="Histogram split approximation"
           oneLine="연속 feature 값을 유한한 bin으로 묶고 bin별 derivative statistics를 누적해 threshold 수와 row scan 비용을 줄이는 builder다."
@@ -180,10 +180,10 @@ export default function XGBoostTreeObjectiveArticle() {
           number="03"
           eyebrow="Objective와 system 경계"
           title="max_depth는 capacity, max_bin은 후보 해상도, device는 실행 경로다"
+          figure={<ShortExplainer spec={XG_OPTIONS} />}
         >
           같은 숫자형 option처럼 보여도 model function, search approximation, hardware path는 섞지 않는다.
         </LessonHeader>
-        <ShortExplainer spec={XG_OPTIONS} />
         <div id="paper-xgboost" className="scroll-mt-24">
           <CitationBlock
             source="XGBoost"

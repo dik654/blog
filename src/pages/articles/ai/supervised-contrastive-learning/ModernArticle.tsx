@@ -57,7 +57,6 @@ export default function SupervisedContrastiveArticle() {
         data-assumed-case="supcon-three-source-six-view-batch"
         className="scroll-mt-20"
       >
-        <ContrastivePathLocator current="supervised" />
         <h2 className="mb-5 text-2xl font-bold">
           1. 같은 class라면 다른 원본까지 가까워질 대상으로 본다
         </h2>
@@ -84,6 +83,7 @@ export default function SupervisedContrastiveArticle() {
           </p>
         </div>
         <ContentBoundary article="supervised-contrastive-learning" />
+        <ContrastivePathLocator current="supervised" />
       </section>
 
       <section id="positive-set" data-teach-level="2" className="scroll-mt-20">

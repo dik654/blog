@@ -20,13 +20,6 @@ export default function CnnFoundationArticle() {
   return (
     <div className="space-y-16">
       <section id="overview" className="scroll-mt-20">
-        <VisionFoundationLocator
-          current="cnn"
-          question="작은 숫자 창 하나가 어떻게 이미지 전체의 특징 지도가 될까?"
-          fixture="3×3 입력에서 2×2 patch [[1,2],[3,4]]와 kernel [[1,0],[0,−1]]의 첫 출력값 −3을 끝까지 추적한다."
-          parentHref="/cs/ai/neural-network"
-          parentLabel="신경망의 입력·가중치·출력"
-        />
         <h2 className="mb-6 text-2xl font-bold">
           CNN은 image를 긴 숫자 줄이 아니라 channel과 위치가 있는 측정 grid로
           읽는다
@@ -69,6 +62,13 @@ export default function CnnFoundationArticle() {
           ]}
         />
         <ContentBoundary article="cnn" />
+        <VisionFoundationLocator
+          current="cnn"
+          question="작은 숫자 창 하나가 어떻게 이미지 전체의 특징 지도가 될까?"
+          fixture="3×3 입력에서 2×2 patch [[1,2],[3,4]]와 kernel [[1,0],[0,−1]]의 첫 출력값 −3을 끝까지 추적한다."
+          parentHref="/cs/ai/neural-network"
+          parentLabel="신경망의 입력·가중치·출력"
+        />
       </section>
       <section id="local-operator" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">

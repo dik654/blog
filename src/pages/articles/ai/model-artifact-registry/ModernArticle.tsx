@@ -15,7 +15,6 @@ export default function ModelArtifactRegistryArticle() {
   return (
     <div className="space-y-16">
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
-        <ModelArtifactRegistryLocator />
         <h2 className="mb-6 text-2xl font-bold">
           1. 승인한 v21과 고객 요청을 받는 v21이 같은지 끝까지 따라간다</h2>
         <ModelArtifactRegistryViz />
@@ -70,6 +69,7 @@ export default function ModelArtifactRegistryArticle() {
           ]}
         />
         <ContentBoundary article="model-artifact-registry" />
+        <ModelArtifactRegistryLocator />
       </section>
 
       <section id="store-integrity" data-teach-level="0" className="scroll-mt-20">

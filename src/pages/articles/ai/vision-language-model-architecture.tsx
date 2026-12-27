@@ -25,7 +25,6 @@ export default function VisionLanguageModelArchitectureArticle() {
   return (
     <div className="space-y-16">
       <section id="overview" className="scroll-mt-20">
-        <MultimodalSeriesLocator current="vlm-assembly" />
         <h2 className="mb-6 text-2xl font-bold">
           이미지를 LLM이 읽는 입력으로 바꾼다
         </h2>
@@ -47,6 +46,7 @@ export default function VisionLanguageModelArchitectureArticle() {
           </p>
         </div>
         <ContentBoundary article="vision-language-model-architecture" />
+        <MultimodalSeriesLocator current="vlm-assembly" />
       </section>
 
       <section id="trace" className="scroll-mt-20">

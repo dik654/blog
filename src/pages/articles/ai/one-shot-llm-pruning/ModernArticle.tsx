@@ -11,7 +11,6 @@ export default function OneShotLlmPruningArticle() {
   return (
     <div className="space-y-16">
       <section id="overview" className="scroll-mt-20">
-        <PruningPathLocator current="one-shot" />
         <h2 className="mb-6 text-2xl font-bold">
           One-shot LLM pruning: 작은 prompt 표본으로 중요도를 잰다
         </h2>
@@ -55,6 +54,7 @@ export default function OneShotLlmPruningArticle() {
             },
           ]}
         />
+        <PruningPathLocator current="one-shot" />
       </section>
       <section id="calibration" className="scroll-mt-20">
         <h2 className="mb-5 text-2xl font-bold">

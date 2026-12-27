@@ -28,7 +28,6 @@ export default function RagContextAssemblyAndEvaluationArticle() {
   return (
     <div id="overview" className="space-y-16">
       <section id="problem" className="scroll-mt-20">
-        <RagContextAssemblyLocator />
         <h2 className="mb-6 text-2xl font-bold">
           검색된 근거가 있다고 답이 근거를 쓰는 것은 아니다
         </h2>
@@ -54,6 +53,7 @@ export default function RagContextAssemblyAndEvaluationArticle() {
           </p>
         </div>
         <ContentBoundary article="rag-context-assembly-and-evaluation" />
+        <RagContextAssemblyLocator />
       </section>
 
       <section id="context-assembly" className="scroll-mt-20">

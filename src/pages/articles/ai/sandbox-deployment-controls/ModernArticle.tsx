@@ -81,11 +81,11 @@ export default function SandboxDeploymentControlsArticle() {
           number="00"
           eyebrow="남은 효과 제한"
           title="런타임 밖의 권한과 흔적은 따로 닫는다"
+          figure={<SandboxDeploymentControlsViz />}
         >
           GPU를 격리한 이미지 생성 Pod 하나가 API를 읽고, 결과를 내보내고, 임시
           파일을 남긴 뒤 삭제되는 과정을 따라간다.
         </LessonHeader>
-        <SandboxDeploymentControlsViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
             <code>img-job-91</code>은 샌드박스 안에서 돌아도 바깥에 효과를 남길 수
@@ -120,11 +120,11 @@ export default function SandboxDeploymentControlsArticle() {
           number="01"
           eyebrow="신원과 API 권한"
           title="토큰을 확인한 다음, 요청한 동작을 다시 검사한다"
+          figure={<ShortExplainer spec={SBX_TOKEN} />}
         >
           같은 토큰으로 자기 Job 조회는 통과하고 Secret 조회는 거절된다. 두
           경로가 어디서 갈리는지 본다.
         </LessonHeader>
-        <ShortExplainer spec={SBX_TOKEN} />
         <TermLesson
           name="ServiceAccount projected token"
           oneLine="Pod의 ServiceAccount 신원을 audience·만료 시간·대상 객체에 묶어 파일로 건네고, kubelet이 갱신해 주는 토큰이다."
@@ -202,11 +202,10 @@ export default function SandboxDeploymentControlsArticle() {
       </section>
 
       <section id="egress" className="space-y-6">
-        <LessonHeader number="02" eyebrow="목적지 연결" title="외부 전송은 네트워크 경계가 따로 정한다">
+        <LessonHeader number="02" eyebrow="목적지 연결" title="외부 전송은 네트워크 경계가 따로 정한다" figure={<ShortExplainer spec={SBX_EGRESS} />}>
           object gateway 업로드는 허용하고 metadata IP는 막되, 표준 정책이 하는
           일과 FQDN 확장이 하는 일을 구분한다.
         </LessonHeader>
-        <ShortExplainer spec={SBX_EGRESS} />
         <TermLesson
           name="Egress 허용 경로"
           oneLine="선택된 Pod의 바깥 연결을 기본으로 막은 뒤, 필요한 peer·IP·port만 더해 주는 네트워크 집행 경로다."
@@ -239,11 +238,10 @@ export default function SandboxDeploymentControlsArticle() {
       </section>
 
       <section id="writable-surface" className="space-y-6">
-        <LessonHeader number="03" eyebrow="쓰기 공간과 수명" title="컨테이너 종료와 Pod 삭제는 다른 사건">
+        <LessonHeader number="03" eyebrow="쓰기 공간과 수명" title="컨테이너 종료와 Pod 삭제는 다른 사건" figure={<WorkVolumeLifetimeViz />}>
           루트 파일시스템은 읽기 전용으로 두고 필요한 임시 경로만 연다. 데이터가
           실제로 없어지는 시점은 Pod 삭제에 묶는다.
         </LessonHeader>
-        <WorkVolumeLifetimeViz />
         <TermLesson
           name="제한된 쓰기 표면"
           oneLine="루트 파일시스템은 읽기 전용으로 두고, 이름·크기·소유자·수명이 정해진 mount만 쓰기를 허용하는 저장 경계다."
@@ -283,11 +281,10 @@ export default function SandboxDeploymentControlsArticle() {
       </section>
 
       <section id="control-matrix" className="space-y-6">
-        <LessonHeader number="04" eyebrow="상태 소유권" title="효과마다 판단자와 종료 조건을 한 줄씩 남긴다">
+        <LessonHeader number="04" eyebrow="상태 소유권" title="효과마다 판단자와 종료 조건을 한 줄씩 남긴다" figure={<ShortExplainer spec={SBX_MATRIX} />}>
           제품 이름을 나열하기 전에, 누가 허용하고 무엇을 관측하며 언제 흔적이
           사라지는지부터 잇는다.
         </LessonHeader>
-        <ShortExplainer spec={SBX_MATRIX} />
         <div className="not-prose divide-y divide-border border-y border-border">
           {[
             ["Kubernetes API", "API server · RBAC authorizer", "요청별 200 또는 403", "token 만료·Pod 삭제"],

@@ -5,7 +5,6 @@ import PreprocessingMapViz from "./viz/PreprocessingMapViz";
 export default function Overview() {
   return (
     <section id="overview" data-teach-level="1" className="mb-16 scroll-mt-20">
-      <DeepfakePathLocator current="preprocessing-lineage" />
       <h2 className="mb-6 text-2xl font-bold">원본 시각부터 고정하고 얼굴 입력 만들기</h2>
       <PreprocessingMapViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -18,6 +17,7 @@ export default function Overview() {
         </p>
       </div>
       <ContentBoundary article="deepfake-preprocessing-lineage" />
+      <DeepfakePathLocator current="preprocessing-lineage" />
     </section>
   );
 }

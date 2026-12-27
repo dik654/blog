@@ -130,7 +130,6 @@ export default function ImageTrainingStagesArticle() {
   return (
     <div className="space-y-16">
       <section id="overview" className="scroll-mt-20">
-        <ImageClassificationPathLocator current="training-stages" />
         <h2 className="mb-6 text-2xl font-bold">한 run, 세 단계</h2>
         <ImageTrainingStageViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
@@ -170,6 +169,7 @@ export default function ImageTrainingStagesArticle() {
           ]}
         />
         <ContentBoundary article="image-training-stages" />
+        <ImageClassificationPathLocator current="training-stages" />
       </section>
 
       <section id="resolution-stage" className="scroll-mt-20">

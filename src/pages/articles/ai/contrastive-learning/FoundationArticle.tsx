@@ -38,7 +38,6 @@ export default function ContrastiveLearningFoundationArticle() {
         data-assumed-case="sku-42-product-search-pairs"
         className="scroll-mt-20"
       >
-        <ContrastivePathLocator current="pair-contract" />
         <h2 className="mb-5 text-2xl font-bold">
           두 사진을 당기기 전에 정할 것, 무엇이 같다는 뜻인가
         </h2>
@@ -77,6 +76,7 @@ export default function ContrastiveLearningFoundationArticle() {
           ]}
         />
         <ContentBoundary article="contrastive-learning" />
+        <ContrastivePathLocator current="pair-contract" />
       </section>
 
       <section id="pair-contract" data-teach-level="2" className="scroll-mt-20">

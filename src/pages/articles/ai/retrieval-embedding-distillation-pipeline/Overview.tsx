@@ -5,7 +5,6 @@ import PipelineViz from "./viz/PipelineViz";
 export default function Overview() {
   return (
     <section id="overview" className="mb-16 scroll-mt-20">
-      <EmbeddingPathLocator current="retrieval-pipeline" />
       <h2 className="mb-6 text-2xl font-bold">
         평균 점수 하나로는 견고한 검색 임베딩을 만들 수 없다
       </h2>
@@ -39,6 +38,7 @@ export default function Overview() {
           cache와 slice 평가 배치는 이 글이 그 기법들을 이어 붙인 설계다.
         </p>
       </div>
+      <EmbeddingPathLocator current="retrieval-pipeline" />
     </section>
   );
 }
