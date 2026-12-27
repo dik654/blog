@@ -13,25 +13,25 @@ const SCENES = [
     label: "AWS: 입구 하나, 역할 세 갈래",
     summary: "CLF-C02 → SAA · DVA · SOA",
     focus: "aws",
-    note: "기초 입구는 CLF-C02입니다. 그 뒤 맡을 결정에 따라 설계는 SAA-C03, 개발은 DVA-C02, 운영은 SOA-C03으로 갈립니다. 점선은 ‘이어진다’는 뜻이지 반드시 거쳐야 한다는 뜻이 아닙니다. 4절처럼 서버·네트워크를 운영해 봤다면 입구를 건너뛰고 관리·설계 시험으로 바로 갈 수 있습니다.",
+    note: "기초 입구인 CLF-C02를 지나면 맡을 결정에 따라 설계는 SAA-C03, 개발은 DVA-C02, 운영은 SOA-C03으로 갈린다. 점선은 ‘이어진다’는 뜻일 뿐 반드시 거쳐야 한다는 뜻은 아니어서, 4절처럼 서버·네트워크를 운영해 봤다면 입구를 건너뛰고 관리·설계 시험으로 바로 갈 수 있다.",
   },
   {
     label: "Azure: 입구 하나, 역할 네 갈래",
     summary: "AZ-900 → AZ-104 · AI-200 · Expert · AZ-400",
     focus: "azure",
-    note: "Azure의 기초 입구는 AZ-900, 관리 실무는 AZ-104입니다. AI 백엔드 개발은 AI-200, 설계는 Solutions Architect Expert, DevOps는 AZ-400으로 이어집니다.",
+    note: "Azure에서는 AZ-900이 기초 입구, AZ-104가 관리 실무다. 그 뒤는 AI 백엔드 개발의 AI-200, 설계의 Solutions Architect Expert, DevOps의 AZ-400으로 이어진다.",
   },
   {
-    label: "설계 Expert에는 시험 두 개가 필요합니다",
+    label: "설계 Expert에는 시험 두 개",
     summary: "AZ-104 자격 + AZ-305",
     focus: "expert",
-    note: "AZ-305에 합격해도 그것만으로 Solutions Architect Expert가 되지 않습니다. 공식 자격 페이지는 Azure Administrator Associate(AZ-104로 얻는 자격)를 선행 자격, 즉 먼저 갖고 있어야 하는 자격으로 요구합니다. DevOps Engineer Expert도 AZ-400만으로는 나오지 않고 Associate 자격(현재는 AZ-104가 현실적)이 선행 자격입니다. 시험 코드와 자격 취득 조건을 따로 확인해야 하는 이유입니다.",
+    note: "AZ-305에 합격해도 그것만으로는 Solutions Architect Expert가 되지 않는다. 공식 자격 페이지가 Azure Administrator Associate(AZ-104로 얻는 자격)를 선행 자격, 즉 먼저 갖고 있어야 하는 자격으로 요구하기 때문이다. DevOps Engineer Expert도 AZ-400만으로는 나오지 않고 Associate 자격(현재는 AZ-104가 현실적)이 선행 자격이라서, 시험 코드와 자격 취득 조건은 따로 확인해야 한다.",
   },
   {
     label: "날짜에 따라 바뀌는 칸",
     summary: "DVA-C02 → DVA-C03 · AZ-204 폐지",
     focus: "dates",
-    note: "DVA-C02는 2026년 11월 30일까지 응시할 수 있고 그 뒤는 DVA-C03입니다. AZ-204는 2026년 10월 기준 이미 폐지됐고, AI-200은 그 이름만 바꾼 시험이 아니라 컨테이너·벡터 데이터·메시징·보안·관측을 잇는 AI 백엔드 범위입니다. 접수 전에 시험 코드와 변경 날짜를 다시 확인합니다.",
+    note: "DVA-C02는 2026년 11월 30일까지 응시할 수 있고 그 뒤는 DVA-C03이다. AZ-204는 2026년 10월 기준으로 이미 폐지됐는데, AI-200은 그 이름만 바꾼 시험이 아니라 컨테이너·벡터 데이터·메시징·보안·관측을 잇는 AI 백엔드 범위다. 접수 전에 시험 코드와 변경 날짜를 다시 확인해야 한다.",
   },
 ] as const satisfies readonly { label: string; summary: string; focus: Focus; note: string }[];
 
@@ -76,7 +76,7 @@ export default function ExamPathViz() {
     <SceneShell
       eyebrow="시험 경로 지도"
       title="기초 입구에서 역할별 시험으로 갈라지는 길"
-      description="6절과 9절의 시험 이름을 맡을 결정(설계·개발·운영)에 붙인 지도입니다. 2026년 10월 기준이며, 응시 가능 날짜와 시험 코드는 바뀔 수 있습니다."
+      description="6절과 9절의 시험 이름을 맡을 결정(설계·개발·운영)에 붙인 지도다. 2026년 10월 기준이며, 응시 가능 날짜와 시험 코드는 바뀔 수 있다."
       ariaLabel="AWS와 Azure의 기초 시험에서 역할별 시험으로 이어지는 경로, 선행 자격과 날짜 변경"
       scenes={SCENES}
       render={(active) => {

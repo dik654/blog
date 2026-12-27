@@ -58,50 +58,50 @@ function lab(spec: LabSpec): EngineeringDepthData {
 }
 
 const awsIdentitySources = [
-  { label: "AWS IAM · Policy evaluation logic", href: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html", claim: "identity·resource policy의 합집합과 permissions boundary·SCP의 교집합, explicit deny 우선순위를 확인했습니다.", checkedAt },
-  { label: "AWS IAM · Access denied troubleshooting", href: "https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_access-denied.html", claim: "거부 메시지와 CloudTrail을 이용해 어느 정책 층에서 막혔는지 좁히는 절차를 확인했습니다.", checkedAt },
-  { label: "AWS CLI · STS get-caller-identity", href: "https://docs.aws.amazon.com/cli/latest/reference/sts/get-caller-identity.html", claim: "현재 요청 주체의 account·ARN·principal ID를 읽는 명령을 확인했습니다.", checkedAt },
+  { label: "AWS IAM · Policy evaluation logic", href: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html", claim: "identity·resource policy의 합집합과 permissions boundary·SCP의 교집합, explicit deny 우선순위를 확인했다.", checkedAt },
+  { label: "AWS IAM · Access denied troubleshooting", href: "https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_access-denied.html", claim: "거부 메시지와 CloudTrail로 어느 정책 층에서 막혔는지 좁혀 가는 절차를 확인했다.", checkedAt },
+  { label: "AWS CLI · STS get-caller-identity", href: "https://docs.aws.amazon.com/cli/latest/reference/sts/get-caller-identity.html", claim: "현재 요청 주체의 account·ARN·principal ID를 읽는 명령을 확인했다.", checkedAt },
 ] as const;
 
 const azureIdentitySources = [
-  { label: "Azure RBAC · Role assignments", href: "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments", claim: "role assignment가 principal·role definition·scope로 구성된다는 점을 확인했습니다.", checkedAt },
-  { label: "Azure RBAC · Deny assignments", href: "https://learn.microsoft.com/en-us/azure/role-based-access-control/deny-assignments", claim: "deny assignment가 role assignment와 별도이며 Azure가 만들고 관리하는 제약을 확인했습니다.", checkedAt },
-  { label: "Azure managed identities", href: "https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview", claim: "비밀을 직접 배포하지 않고 Azure resource identity로 token을 얻는 경계를 확인했습니다.", checkedAt },
+  { label: "Azure RBAC · Role assignments", href: "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments", claim: "role assignment가 principal·role definition·scope로 구성된다는 점을 확인했다.", checkedAt },
+  { label: "Azure RBAC · Deny assignments", href: "https://learn.microsoft.com/en-us/azure/role-based-access-control/deny-assignments", claim: "deny assignment는 role assignment와 별도이며 Azure가 만들고 관리한다는 제약을 확인했다.", checkedAt },
+  { label: "Azure managed identities", href: "https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview", claim: "비밀을 직접 배포하지 않고 Azure resource identity로 token을 얻는 경계를 확인했다.", checkedAt },
 ] as const;
 
 const awsNetworkSources = [
-  { label: "AWS VPC · Reachability Analyzer", href: "https://docs.aws.amazon.com/vpc/latest/reachability/what-is-reachability-analyzer.html", claim: "route table·security group·network ACL·load balancer를 포함한 구성 경로 분석 범위를 확인했습니다.", checkedAt },
-  { label: "AWS VPC · Flow Logs", href: "https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html", claim: "network interface를 드나드는 IP traffic의 accept·reject 기록 범위와 한계를 확인했습니다.", checkedAt },
-  { label: "AWS Route 53 · DNS concepts", href: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/route-53-concepts.html", claim: "resolver·hosted zone·record와 DNS 응답 경로의 역할을 확인했습니다.", checkedAt },
+  { label: "AWS VPC · Reachability Analyzer", href: "https://docs.aws.amazon.com/vpc/latest/reachability/what-is-reachability-analyzer.html", claim: "route table·security group·network ACL·load balancer를 포함한 구성 경로 분석 범위를 확인했다.", checkedAt },
+  { label: "AWS VPC · Flow Logs", href: "https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html", claim: "network interface를 드나드는 IP traffic의 accept·reject 기록 범위와 한계를 확인했다.", checkedAt },
+  { label: "AWS Route 53 · DNS concepts", href: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/route-53-concepts.html", claim: "resolver·hosted zone·record와 DNS 응답 경로의 역할을 확인했다.", checkedAt },
 ] as const;
 
 const azureNetworkSources = [
-  { label: "Azure Private Endpoint overview", href: "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview", claim: "private endpoint NIC·private IP와 service resource 연결의 경계를 확인했습니다.", checkedAt },
-  { label: "Azure Private Endpoint DNS", href: "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns", claim: "service별 private DNS zone과 VNet link가 이름 해석에 미치는 영향을 확인했습니다.", checkedAt },
-  { label: "Azure routing overview", href: "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview", claim: "longest-prefix match와 system·BGP·user-defined route 선택 원칙을 확인했습니다.", checkedAt },
+  { label: "Azure Private Endpoint overview", href: "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview", claim: "private endpoint NIC·private IP와 service resource 연결의 경계를 확인했다.", checkedAt },
+  { label: "Azure Private Endpoint DNS", href: "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns", claim: "service별 private DNS zone과 VNet link가 이름 해석에 미치는 영향을 확인했다.", checkedAt },
+  { label: "Azure routing overview", href: "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview", claim: "longest-prefix match와 system·BGP·user-defined route 선택 원칙을 확인했다.", checkedAt },
 ] as const;
 
 const reliabilitySources = [
-  { label: "AWS Well-Architected · Reliability", href: "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html", claim: "복구 절차의 자동화와 정기적인 복구 시험을 설계 검토 기준으로 확인했습니다.", checkedAt },
-  { label: "AWS CloudFormation · Drift detection", href: "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html", claim: "template의 기대 상태와 실제 resource property의 차이를 탐지하는 범위와 NOT_CHECKED 한계를 확인했습니다.", checkedAt },
-  { label: "Azure Bicep · What-if", href: "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/deploy-what-if", claim: "배포 전에 create·delete·modify·no-change를 미리 확인하는 명령과 결과를 확인했습니다.", checkedAt },
-  { label: "Azure reliability · BCDR", href: "https://learn.microsoft.com/en-us/azure/reliability/concept-business-continuity-high-availability-disaster-recovery", claim: "RTO·RPO를 business requirement에서 복구 설계로 연결하는 정의를 확인했습니다.", checkedAt },
+  { label: "AWS Well-Architected · Reliability", href: "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html", claim: "복구 절차의 자동화와 정기적인 복구 시험을 설계 검토 기준으로 확인했다.", checkedAt },
+  { label: "AWS CloudFormation · Drift detection", href: "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html", claim: "template의 기대 상태와 실제 resource property의 차이를 탐지하는 범위와 NOT_CHECKED 한계를 확인했다.", checkedAt },
+  { label: "Azure Bicep · What-if", href: "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/deploy-what-if", claim: "배포 전에 create·delete·modify·no-change를 미리 확인하는 명령과 결과를 확인했다.", checkedAt },
+  { label: "Azure reliability · BCDR", href: "https://learn.microsoft.com/en-us/azure/reliability/concept-business-continuity-high-availability-disaster-recovery", claim: "RTO·RPO를 business requirement에서 복구 설계로 연결하는 정의를 확인했다.", checkedAt },
 ] as const;
 
 export const certificationRoadmapDepth = lab({
   title: "자격증 한 개를 운영 증거 한 묶음으로 바꾸는 확인표",
-  question: "합격 지식이 실제 설계·진단 능력으로 이어졌다는 것을 무엇으로 보여줄 수 있습니까?",
+  question: "합격 지식이 실제 설계·진단 능력으로 이어졌다는 것을 무엇으로 보여 줄 수 있을까?",
   rows: [
     ["요청 주체", "CLI가 어느 AWS 계정·Azure 구독에서 어떤 사용자로 실행되는지", "STS·az account 출력", "권한 문제와 자원 문제를 분리"],
     ["요청 경로", "DNS→경로표→보안 정책→서비스 중 어디까지 갔는지", "dig·도달 가능성 분석·흐름 로그", "처음 실패한 구간부터 조사"],
     ["변경", "배포 전후에 무엇이 달라져야 하는지", "배포 계획·사전 변경 보기·배포 ID", "승인과 되돌리기 조건 결정"],
     ["복구", "백업이 있다는 사실보다 목표 시간 안에 다시 읽을 수 있는지", "복원 ID·검증 질의·소요 시간", "RTO·RPO 달성 여부"],
   ],
-  conclusion: "자격증은 용어의 지도를 주지만, 포트폴리오는 한 요청과 한 장애, 한 변경, 한 복구의 원문 증거로 완성됩니다.",
+  conclusion: "자격증은 용어의 지도를 주지만, 포트폴리오는 한 요청과 한 장애, 한 변경, 한 복구의 원문 증거로 완성된다.",
   eyebrow: "실습 · 시작점 고정",
-  evidenceTitle: "명령을 실행하기 전에 ‘나는 누구이며 어디를 보고 있는가’를 남깁니다",
-  evidenceQuestion: "계정과 지역을 잘못 본 상태에서 만든 진단 결과를 어떻게 막습니까?",
-  body: "AWS와 Azure 모두 자원 목록을 보기 전에 현재 사용자, 계정·구독, 지역을 확인합니다. 이 결과를 실습 폴더의 첫 파일로 저장하면 뒤의 실패가 권한 때문인지, 다른 환경을 본 것인지 되짚을 수 있습니다.",
+  evidenceTitle: "명령을 실행하기 전에 ‘나는 누구이며 어디를 보고 있는가’를 남긴다",
+  evidenceQuestion: "계정과 지역을 잘못 본 상태에서 만든 진단 결과를 어떻게 막을까?",
+  body: "AWS든 Azure든 자원 목록을 보기 전에 현재 사용자, 계정·구독, 지역부터 확인한다. 이 결과를 실습 폴더의 첫 파일로 저장해 두면 뒤에 난 실패가 권한 때문인지, 다른 환경을 본 탓인지 되짚을 수 있다.",
   command: [
     "aws sts get-caller-identity",
     "aws configure get region",
@@ -109,62 +109,62 @@ export const certificationRoadmapDepth = lab({
     "az configure --list-defaults -o table",
   ].join("\n"),
   normal: 'Account=111122223333, Arn=arn:aws:iam::111122223333:role/lab-reader\nsubscription=lab-subscription, tenant=expected-tenant',
-  normalReading: "예상한 사용자와 작업 범위가 맞은 뒤에만 실습을 진행합니다. 출력에는 시각과 실습 ID도 함께 남깁니다.",
+  normalReading: "예상한 사용자와 작업 범위가 맞는 것을 본 뒤에만 실습을 진행한다. 출력에는 시각과 실습 ID도 함께 남긴다.",
   failure: 'Account=999900001111\nsubscription=production-subscription',
-  failureReading: "다른 환경이면 즉시 중단합니다. 이 출력은 서비스 장애가 아니라 진단자가 잘못된 계정이나 구독을 보고 있다는 증거입니다.",
+  failureReading: "다른 환경이면 즉시 중단한다. 이 출력이 보여 주는 것은 서비스 장애가 아니라, 진단자가 잘못된 계정이나 구독을 보고 있다는 사실이다.",
   sources: [
     ...awsIdentitySources,
     ...azureIdentitySources,
-    { label: "AWS Certification Exam Guides", href: "https://docs.aws.amazon.com/aws-certification/latest/examguides/", claim: "시험별 target candidate·content outline·in-scope service를 최신 공식 목차에서 확인하도록 연결했습니다.", checkedAt },
-    { label: "Microsoft Credentials", href: "https://learn.microsoft.com/en-us/credentials/", claim: "role-based certification의 현재 시험·갱신·study guide 경로를 확인했습니다.", checkedAt },
+    { label: "AWS Certification Exam Guides", href: "https://docs.aws.amazon.com/aws-certification/latest/examguides/", claim: "시험별 target candidate·content outline·in-scope service를 최신 공식 목차에서 확인하도록 연결했다.", checkedAt },
+    { label: "Microsoft Credentials", href: "https://learn.microsoft.com/en-us/credentials/", claim: "role-based certification의 현재 시험·갱신·study guide 경로를 확인했다.", checkedAt },
   ],
 });
 
 export const cloudFoundationsDepth = lab({
   title: "장애 책임을 공급자 시설·클라우드 자원·고객 구성으로 나누는 확인표",
-  question: "한 VM이 응답하지 않을 때 공급자 책임이라고 단정하기 전에 무엇을 확인합니까?",
+  question: "VM 한 대가 응답하지 않을 때, 공급자 책임이라고 단정하기 전에 무엇을 확인해야 할까?",
   rows: [
     ["공급자 시설", "리전·가용 영역의 공식 서비스 상태", "공식 장애 event ID", "공급자 장애인지 판정"],
     ["클라우드 자원", "VM·디스크·네트워크 자원의 상태", "describe/show JSON", "자원 상태 이상인지 판정"],
     ["고객 구성", "운영체제·방화벽·애플리케이션 상태", "직렬 콘솔·부팅 로그·상태 확인 요청", "구성 또는 애플리케이션 복구"],
     ["사용자 서비스", "사용자가 실제 요청을 완료하는지", "시험 요청·trace ID", "서비스 목표 영향과 우회 결정"],
   ],
-  conclusion: "공동 책임은 사고 비용을 떠넘기는 문구가 아니라, 같은 증상을 증거가 생기는 층별로 나누는 조사 순서입니다.",
+  conclusion: "공동 책임은 사고 비용을 떠넘기는 문구가 아니라, 같은 증상을 증거가 생기는 층별로 나눠 조사하는 순서다.",
   eyebrow: "실습 · 위치와 상태",
-  evidenceTitle: "자원이 놓인 리전·가용 영역과 실제 상태를 한 번에 확인합니다",
-  evidenceQuestion: "‘리전 장애’라는 추측을 자원 목록과 공식 상태 기록으로 확인할 수 있습니까?",
-  body: "CLI의 running 표시는 사용자 서비스가 정상이라는 뜻이 아닙니다. 먼저 자원의 위치와 상태를 확인하고, 공급자 공지와 VM 내부·애플리케이션 기록을 같은 시간축에 놓습니다.",
+  evidenceTitle: "자원이 놓인 리전·가용 영역과 실제 상태를 한 번에 확인하기",
+  evidenceQuestion: "‘리전 장애’라는 추측을 자원 목록과 공식 상태 기록으로 확인할 수 있을까?",
+  body: "CLI에 running이라고 뜬다고 해서 사용자 서비스가 정상인 것은 아니다. 자원의 위치와 상태를 먼저 확인한 다음, 공급자 공지와 VM 내부·애플리케이션 기록을 같은 시간축에 놓는다.",
   command: [
     "aws ec2 describe-instances --instance-ids <id> --query 'Reservations[].Instances[].{State:State.Name,AZ:Placement.AvailabilityZone,Vpc:VpcId}'",
     "az vm get-instance-view -g <rg> -n <vm> --query '{location:location,statuses:instanceView.statuses[].displayStatus}' -o json",
   ].join("\n"),
   normal: 'State=running, AZ=ap-southeast-1a\nPowerState/running, ProvisioningState/succeeded',
-  normalReading: "클라우드 관리 화면의 running은 애플리케이션 정상과 다릅니다. 다음으로 상태 확인 요청과 VM 내부 로그를 봅니다.",
+  normalReading: "클라우드 관리 화면의 running과 애플리케이션 정상은 다른 말이다. 이어서 상태 확인 요청과 VM 내부 로그를 본다.",
   failure: 'State=running\nHTTP synthetic check: timeout',
-  failureReading: "공급자 화면에서 VM이 running인데 사용자 요청이 실패하면 VM 내부 네트워크·운영체제·애플리케이션을 차례로 봅니다.",
+  failureReading: "공급자 화면에서는 VM이 running인데 사용자 요청이 실패한다면 VM 내부 네트워크·운영체제·애플리케이션을 차례로 본다.",
   sources: [
-    { label: "AWS · Shared responsibility model", href: "https://aws.amazon.com/compliance/shared-responsibility-model/", claim: "cloud 자체의 보안과 cloud 안의 고객 구성 책임을 구분하는 공식 경계를 확인했습니다.", checkedAt },
-    { label: "Azure · Shared responsibility", href: "https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility", claim: "IaaS·PaaS·SaaS에 따라 고객과 Microsoft 책임이 어떻게 달라지는지 확인했습니다.", checkedAt },
-    { label: "AWS Regions and Availability Zones", href: "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html", claim: "region과 Availability Zone의 물리·논리 격리 관계를 확인했습니다.", checkedAt },
-    { label: "Azure regions and availability zones", href: "https://learn.microsoft.com/en-us/azure/reliability/regions-overview", claim: "region·availability zone과 zone 지원 resource의 경계를 확인했습니다.", checkedAt },
+    { label: "AWS · Shared responsibility model", href: "https://aws.amazon.com/compliance/shared-responsibility-model/", claim: "cloud 자체의 보안과 cloud 안의 고객 구성 책임을 구분하는 공식 경계를 확인했다.", checkedAt },
+    { label: "Azure · Shared responsibility", href: "https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility", claim: "IaaS·PaaS·SaaS에 따라 고객과 Microsoft 책임이 어떻게 달라지는지 확인했다.", checkedAt },
+    { label: "AWS Regions and Availability Zones", href: "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html", claim: "region과 Availability Zone의 물리·논리 격리 관계를 확인했다.", checkedAt },
+    { label: "Azure regions and availability zones", href: "https://learn.microsoft.com/en-us/azure/reliability/regions-overview", claim: "region·availability zone과 zone 지원 resource의 경계를 확인했다.", checkedAt },
     ...reliabilitySources,
   ],
 });
 
 export const identityHierarchyDepth = lab({
   title: "한 API 요청의 권한 판정 확인표",
-  question: "403을 ‘권한이 없다’로 끝내지 않고 어느 정책 문장이 막았는지 찾을 수 있습니까?",
+  question: "403을 ‘권한이 없다’로 끝내지 않고, 어느 정책 문장이 막았는지까지 찾을 수 있을까?",
   rows: [
     ["요청한 사용자", "사람·역할(role)·관리 ID 중 실제 token 주체", "caller identity·object ID", "잘못된 로그인 정보인지 확인"],
     ["행동과 대상", "정확한 API 행동과 자원 ID", "CloudTrail·Activity Log의 요청", "대상 범위와 자원 이름 규칙 확인"],
     ["허용 정책", "사용자·자원 정책이 그 행동을 허용하는지", "정책 모의 실행·역할 할당", "조건과 적용 범위 확인"],
     ["상위 제한과 명시적 거부", "SCP·permissions boundary·deny assignment가 막는지", "조직·상한·거부 정책 원문", "해당 정책 관리자에게 수정 요청"],
   ],
-  conclusion: "역할 이름만 보지 말고 요청한 사용자·행동·대상·조건·상위 제한을 차례로 확인하면 AWS와 Azure에서 같은 순서로 조사할 수 있습니다.",
+  conclusion: "역할 이름만 보고 끝내지 않는다. 요청한 사용자·행동·대상·조건·상위 제한을 차례로 확인하면 AWS든 Azure든 같은 순서로 조사할 수 있다.",
   eyebrow: "실습 · 403 한 건",
-  evidenceTitle: "현재 사용자와 실제 역할 할당을 먼저 대조합니다",
-  evidenceQuestion: "관리자처럼 보이는 역할 이름만 보고 허용을 단정하지 않을 수 있습니까?",
-  body: "아래 명령은 쓰기 권한을 바꾸지 않는 조회입니다. 실패한 요청의 API 행동과 자원 ID를 확보한 뒤 현재 사용자와 적용 범위가 맞는지부터 대조합니다.",
+  evidenceTitle: "현재 사용자와 실제 역할 할당부터 대조하기",
+  evidenceQuestion: "관리자처럼 보이는 역할 이름만 믿고 허용이라 단정하는 일을 어떻게 피할까?",
+  body: "아래 명령은 모두 조회라서 쓰기 권한을 바꾸지 않는다. 실패한 요청의 API 행동과 자원 ID를 먼저 확보하고, 현재 사용자와 적용 범위가 맞는지부터 대조한다.",
   command: [
     "aws sts get-caller-identity",
     "aws iam simulate-principal-policy --policy-source-arn <role-arn> --action-names s3:GetObject --resource-arns <object-arn>",
@@ -172,26 +172,26 @@ export const identityHierarchyDepth = lab({
     "az role assignment list --assignee <object-id> --all --include-inherited -o table",
   ].join("\n"),
   normal: 'EvalDecision=allowed\nRole=Storage Blob Data Reader, Scope=/subscriptions/.../storageAccounts/lab',
-  normalReading: "정책 모의 실행이 허용이어도 실제 API는 실패할 수 있습니다. 자원 정책·SCP·네트워크 제한과 token 갱신 여부를 계속 확인합니다.",
+  normalReading: "정책 모의 실행에서 허용이 나와도 실제 API는 실패할 수 있다. 그래서 자원 정책·SCP·네트워크 제한과 token 갱신 여부까지 이어서 확인한다.",
   failure: 'EvalDecision=implicitDeny\nroleAssignments=[]',
-  failureReading: "먼저 적용 범위와 사용자 ID를 다시 확인합니다. 곧바로 Owner를 부여하지 말고 필요한 API 행동만 가장 좁은 범위에 추가합니다.",
+  failureReading: "적용 범위와 사용자 ID를 다시 보는 것이 먼저다. 곧바로 Owner를 부여하지 않고, 필요한 API 행동만 가장 좁은 범위에 추가한다.",
   sources: [...awsIdentitySources, ...azureIdentitySources],
 });
 
 export const networkingRequestPathDepth = lab({
   title: "HTTPS 요청 하나를 구간별로 확인하는 표",
-  question: "시간 초과가 났을 때 DNS·경로·방화벽·수신 포트·애플리케이션 중 처음 실패한 구간을 찾을 수 있습니까?",
+  question: "시간 초과가 났을 때 DNS·경로·방화벽·수신 포트·애플리케이션 중 처음 실패한 구간을 찾을 수 있는가?",
   rows: [
     ["이름 해석", "클라이언트가 받은 A/CNAME과 TTL", "dig +trace·Resolve-DnsName", "공개·사설 DNS 영역이 갈리는지 확인"],
     ["경로", "출발지에서 목적지까지 고른 경로", "Reachability Analyzer·실제 적용 경로", "다음 장비와 가장 구체적인 경로 확인"],
     ["보안 규칙", "연결 상태를 기억하는 SG/NSG와 기억하지 않는 NACL", "규칙·흐름 로그", "방향·포트·응답 경로 확인"],
     ["서비스", "수신 포트·대상 상태·애플리케이션 응답", "curl 단계별 시간·상태·trace ID", "네트워크와 애플리케이션 문제 분리"],
   ],
-  conclusion: "‘네트워크 문제’는 결론이 아니라 넓은 범위입니다. 클라이언트에서 서버까지 구간별 증거를 잇고 처음 어긋난 곳을 찾습니다.",
+  conclusion: "‘네트워크 문제’는 결론이 아니라 넓은 범위를 가리키는 말이다. 클라이언트에서 서버까지 구간별 증거를 이어 가며 처음 어긋난 곳을 찾는다.",
   eyebrow: "실습 · 요청 한 번",
-  evidenceTitle: "DNS 응답과 TCP/TLS/HTTP 시간을 같은 요청 ID로 묶습니다",
-  evidenceQuestion: "이름은 풀리지만 연결이 안 되는 상태와, 연결은 되지만 애플리케이션이 늦는 상태를 구분할 수 있습니까?",
-  body: "`curl`의 단계별 시간만으로 패킷 경로 전체를 증명할 수는 없지만 첫 조사 지점을 고르는 데 유용합니다. Private Endpoint라면 클라이언트가 사설 IP를 받았는지 먼저 확인합니다.",
+  evidenceTitle: "DNS 응답과 TCP/TLS/HTTP 시간을 같은 요청 ID로 묶기",
+  evidenceQuestion: "이름은 풀리는데 연결이 안 되는 상태와, 연결은 되는데 애플리케이션이 늦는 상태를 구분할 수 있는가?",
+  body: "`curl`의 단계별 시간만으로 패킷 경로 전체를 증명할 수는 없지만, 첫 조사 지점을 고르는 데는 쓸모가 있다. Private Endpoint라면 클라이언트가 사설 IP를 받았는지부터 확인한다.",
   command: [
     "dig +noall +answer <service-fqdn>",
     "curl -sS -o /dev/null -w 'dns=%{time_namelookup} connect=%{time_connect} tls=%{time_appconnect} first=%{time_starttransfer} total=%{time_total}\\n' https://<service-fqdn>/health",
@@ -199,10 +199,10 @@ export const networkingRequestPathDepth = lab({
     "az network nic show-effective-route-table -g <rg> -n <nic> -o table",
   ].join("\n"),
   normal: '<service-fqdn> 30 IN A 10.20.1.7\ndns=0.012 connect=0.021 tls=0.047 first=0.083 total=0.084',
-  normalReading: "사설 IP 응답과 각 단계의 평소 시간을 함께 저장합니다. 빠르다는 말 대신 이전 정상값과 비교합니다.",
+  normalReading: "사설 IP 응답과 각 단계의 평소 시간을 함께 저장해 둔다. 빠르다는 말 대신 이전 정상값과 비교한다.",
   failure: '<service-fqdn> 30 IN A 52.1.2.3\ndns=0.010 connect=5.001 tls=0.000 first=0.000 total=5.001',
-  failureReading: "Private Endpoint를 기대했는데 공개 IP를 받았다면 방화벽부터 바꾸지 않습니다. Private DNS Zone·VNet 연결·DNS 전달 설정을 먼저 확인합니다.",
-  sources: [...awsNetworkSources, ...azureNetworkSources, { label: "Azure · Private endpoint DNS troubleshooting", href: "https://learn.microsoft.com/en-us/troubleshoot/azure/private-link/troubleshoot-private-endpoint-dns-resolution", claim: "private endpoint의 대표적인 DNS 오구성과 확인 순서를 점검했습니다.", checkedAt }],
+  failureReading: "Private Endpoint를 기대했는데 공개 IP를 받았다면 방화벽부터 바꾸지 않는다. Private DNS Zone·VNet 연결·DNS 전달 설정이 먼저 확인할 곳이다.",
+  sources: [...awsNetworkSources, ...azureNetworkSources, { label: "Azure · Private endpoint DNS troubleshooting", href: "https://learn.microsoft.com/en-us/troubleshoot/azure/private-link/troubleshoot-private-endpoint-dns-resolution", claim: "private endpoint의 대표적인 DNS 오구성과 확인 순서를 점검했다.", checkedAt }],
 });
 
 export const computeSelectionDepth = lab({

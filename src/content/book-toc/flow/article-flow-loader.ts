@@ -1,5 +1,6 @@
 import type { ShortExplainerSpec } from "../../../components/viz/short-explainer-types.ts";
 import { AI_ARTICLE_FLOW, type ArticleFlowEntry } from "./ai-articles.ts";
+import { CLOUD_ARTICLE_FLOW } from "./cloud-articles.ts";
 import { GPU_ARTICLE_FLOW } from "./gpu-articles.ts";
 
 /**
@@ -11,6 +12,7 @@ const SPEC_MODULES = import.meta.glob("./*/articles/*.shorts.ts") as Record<stri
 export const ARTICLE_FLOWS: Readonly<Record<string, Readonly<Record<string, ArticleFlowEntry>>>> = {
   ai: AI_ARTICLE_FLOW,
   gpu: GPU_ARTICLE_FLOW,
+  cloud: CLOUD_ARTICLE_FLOW,
 };
 
 /** route("ai/tokenizer")로 원장 항목을 찾는다. 없으면 undefined(기존 글). */

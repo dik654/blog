@@ -31,28 +31,28 @@ const kubernetesNetworkSections: Article["sections"] = [
 export const cloudArticles: Article[] = [
   {
     slug: "cloud-certification-roadmap-2026",
-    title: "취업용 AWS·Azure 자격증은 목표 직무에서 거꾸로 고릅니다",
+    title: "취업용 AWS·Azure 자격증은 목표 직무에서 거꾸로 고른다",
     subcategory: "cloud-roadmap",
     sections,
     component: () => import("@/pages/articles/cloud/cloud-certification-roadmap-2026"),
   },
   {
     slug: "cloud-foundations-responsibility-regions",
-    title: "클라우드는 서버보다 책임·위치·용량의 경계를 바꿉니다",
+    title: "클라우드는 서버보다 책임·위치·용량의 경계를 바꾼다",
     subcategory: "cloud-foundations",
     sections,
     component: () => import("@/pages/articles/cloud/cloud-foundations-responsibility-regions"),
   },
   {
     slug: "cloud-identity-access-hierarchy",
-    title: "클라우드 권한은 주체·행동·대상·범위를 함께 판정합니다",
+    title: "클라우드 권한은 주체·행동·대상·범위를 함께 판정한다",
     subcategory: "cloud-foundations",
     sections,
     component: () => import("@/pages/articles/cloud/cloud-identity-access-hierarchy"),
   },
   {
     slug: "cloud-networking-request-path",
-    title: "DNS에서 사설 데이터까지 요청 경로를 한 칸씩 추적합니다",
+    title: "DNS에서 사설 데이터까지, 요청 경로 한 칸씩 추적하기",
     subcategory: "cloud-foundations",
     sections,
     component: () => import("@/pages/articles/cloud/cloud-networking-request-path"),

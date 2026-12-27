@@ -262613,19 +262613,19 @@ export const ARTICLE_LEARNING: Readonly<
   "cloud/cloud-certification-roadmap-2026": {
     entryLevel: true,
     entryNote:
-      "공고 20개와 4주 40시간을 공통 원리 10시간, 시험 범위 14시간, 실습 10시간, 오답 6시간으로 나눕니다.",
+      "공고 20개를 보고, 4주 40시간은 공통 원리 10시간, 시험 범위 14시간, 실습 10시간, 오답 6시간으로 나눈다.",
     recursiveTeaching: true,
     coreIdea:
-      "클라우드 자격증은 쉬운 시험 순서가 아니라 목표 직무가 내리는 결정을 먼저 정하고, 그 결정을 묻는 현행 시험 하나와 실습 두 개를 고를 때 취업 증거로 이어집니다.",
+      "클라우드 자격증은 쉬운 시험 순서로 고를 것이 아니다. 목표 직무가 내리는 결정부터 정하고, 그 결정을 묻는 현행 시험 하나와 실습 두 개를 골라야 취업 증거로 이어진다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "role-aligned-cloud-certification",
-        role: "공고 20개의 반복 업무와 현재 역량 차이를 가장 많이 덮는 현행 시험을 첫 시험으로 고릅니다.",
+        role: "공고 20개의 반복 업무와 현재 역량 차이를 가장 많이 덮는 현행 시험을 첫 시험으로 고른다.",
       },
       {
         id: "cloud-portfolio-evidence-loop",
-        role: "4주 40시간 가운데 실습 10시간·오답 6시간을 구축·장애·복구 기록으로 남겨 다음 학습에 되먹입니다.",
+        role: "4주 40시간 가운데 실습 10시간·오답 6시간은 구축·장애·복구 기록으로 남겨 다음 학습에 되먹인다.",
       },
     ],
     conceptExplanations: [
@@ -262633,57 +262633,57 @@ export const ARTICLE_LEARNING: Readonly<
         id: "role-aligned-cloud-certification",
         sectionId: "names",
         intuition:
-          "목표 직무의 반복 업무와 현재 역량의 차이를 가장 많이 덮는 현행 시험을 먼저 고르는 경로입니다.",
+          "목표 직무의 반복 업무와 현재 역량의 차이를 가장 많이 덮는 현행 시험을 먼저 고르는 경로.",
         workedExample:
-          "공고 20개에서 설계·개발·운영 동사를 세어 첫 시험을 정합니다.",
-        boundary: "시험 배지는 실제 구축·복구 경험을 대신하지 않습니다.",
+          "공고 20개에서 설계·개발·운영 동사를 세어 첫 시험을 정한다.",
+        boundary: "시험 배지는 실제 구축·복구 경험을 대신하지 않는다.",
         causalTrace: {
           answer:
-            "Role-aligned cloud certification path은 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶습니다.",
+            "Role-aligned cloud certification path은 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶은 것이다.",
           followUpQuestion:
-            "그 판단을 실제 요청이나 변경에 어느 순서로 적용해야 하나요?",
+            "그 판단은 실제 요청이나 변경에 어느 순서로 적용해야 할까?",
           bottleneck:
-            "서비스 이름과 설정을 나열하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵습니다.",
+            "서비스 이름과 설정을 나열하기만 하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵다.",
           mechanism:
-            "공고 20개에서 설계·개발·운영 동사를 세어 첫 시험을 정합니다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록합니다.",
-          remainingCost: "시험 배지는 실제 구축·복구 경험을 대신하지 않습니다.",
+            "공고 20개에서 설계·개발·운영 동사를 세어 첫 시험을 정한다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록한다.",
+          remainingCost: "시험 배지는 실제 구축·복구 경험을 대신하지 않는다.",
           decisionRule:
-            "공식 범위와 실제 요구를 모두 만족하고 남는 운영 비용을 설명할 수 있는 선택만 남깁니다.",
+            "공식 범위와 실제 요구를 모두 만족하고, 남는 운영 비용을 설명할 수 있는 선택만 남긴다.",
         },
       },
       {
         id: "cloud-portfolio-evidence-loop",
         sectionId: "names",
         intuition:
-          "시험에서 배운 판단을 구축·장애·복구·비용 기록으로 남기고 오답을 다시 학습에 넣는 반복 과정입니다.",
-        workedExample: "시험 1개와 작은 실습 2개를 같은 네 주 일정에 넣습니다.",
+          "시험에서 배운 판단을 구축·장애·복구·비용 기록으로 남기고 오답을 다시 학습에 넣는 반복 과정.",
+        workedExample: "시험 1개와 작은 실습 2개를 같은 네 주 일정에 넣는다.",
         boundary:
-          "화면 갈무리만으로 선택 이유와 재현 가능성을 증명하기 어렵습니다.",
+          "화면 갈무리만으로는 선택 이유와 재현 가능성을 증명하기 어렵다.",
         causalTrace: {
           answer:
-            "Cloud portfolio evidence loop은 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶습니다.",
+            "Cloud portfolio evidence loop는 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶은 것이다.",
           followUpQuestion:
-            "그 판단을 실제 요청이나 변경에 어느 순서로 적용해야 하나요?",
+            "그 판단은 실제 요청이나 변경에 어느 순서로 적용해야 할까?",
           bottleneck:
-            "서비스 이름과 설정을 나열하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵습니다.",
+            "서비스 이름과 설정을 나열하기만 하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵다.",
           mechanism:
-            "시험 1개와 작은 실습 2개를 같은 네 주 일정에 넣습니다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록합니다.",
+            "시험 1개와 작은 실습 2개를 같은 네 주 일정에 넣는다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록한다.",
           remainingCost:
-            "화면 갈무리만으로 선택 이유와 재현 가능성을 증명하기 어렵습니다.",
+            "화면 갈무리만으로는 선택 이유와 재현 가능성을 증명하기 어렵다.",
           decisionRule:
-            "공식 범위와 실제 요구를 모두 만족하고 남는 운영 비용을 설명할 수 있는 선택만 남깁니다.",
+            "공식 범위와 실제 요구를 모두 만족하고, 남는 운영 비용을 설명할 수 있는 선택만 남긴다.",
         },
       },
     ],
     conceptStages: [
       {
         label: "요구와 작은 사례",
-        relation: "요구를 수치와 행동으로 고정합니다.",
+        relation: "요구를 수치와 행동으로 고정한다.",
         concepts: ["role-aligned-cloud-certification"],
       },
       {
         label: "판단 절차",
-        relation: "서비스 이름 전에 역할·범위·실패 경계를 순서대로 적용합니다.",
+        relation: "서비스 이름보다 먼저 역할·범위·실패 경계를 순서대로 적용한다.",
         concepts: [
           "role-aligned-cloud-certification",
           "cloud-portfolio-evidence-loop",
@@ -262691,7 +262691,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "공식 범위와 검증",
-        relation: "공식 가이드와 실제 실습 결과로 선택을 다시 확인합니다.",
+        relation: "공식 가이드와 실제 실습 결과로 선택을 다시 확인한다.",
         concepts: [
           "role-aligned-cloud-certification",
           "cloud-portfolio-evidence-loop",
@@ -262702,9 +262702,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "공고 20개와 4주 40시간을 공통 원리 10시간, 시험 범위 14시간, 실습 10시간, 오답 6시간으로 나눕니다. 계산이나 순서를 다시 쓰고 각 수의 뜻을 설명하세요.",
+          "공고 20개를 보고, 4주 40시간은 공통 원리 10시간, 시험 범위 14시간, 실습 10시간, 오답 6시간으로 나눈다. 계산이나 순서를 다시 쓰고 각 수의 뜻을 설명해 보자.",
         answerChecklist: [
-          "공고 20개와 4주 40시간을 공통 원리 10시간, 시험 범위 14시간, 실습 10시간, 오답 6시간으로 나눕니다.",
+          "공고 20개를 보고, 4주 40시간은 공통 원리 10시간, 시험 범위 14시간, 실습 10시간, 오답 6시간으로 나눈다.",
           "설명용 가정과 공식 시험 수치 구분",
           "입력과 출력 단위",
         ],
@@ -262714,10 +262714,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Role-aligned cloud certification path의 역할을 본문 사례로 설명하세요.",
+          "Role-aligned cloud certification path의 역할은 무엇인지 본문 사례로 설명해 보자.",
         answerChecklist: [
-          "목표 직무의 반복 업무와 현재 역량의 차이를 가장 많이 덮는 현행 시험을 먼저 고르는 경로입니다.",
-          "공고 20개에서 설계·개발·운영 동사를 세어 첫 시험을 정합니다.",
+          "목표 직무의 반복 업무와 현재 역량의 차이를 가장 많이 덮는 현행 시험을 먼저 고르는 경로.",
+          "공고 20개에서 설계·개발·운영 동사를 세어 첫 시험을 정한다.",
         ],
         requiredConcepts: ["role-aligned-cloud-certification"],
         sectionId: "names",
@@ -262725,10 +262725,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Cloud portfolio evidence loop이 앞 단계의 결과를 어떻게 이어받는지 설명하세요.",
+          "Cloud portfolio evidence loop는 앞 단계의 결과를 어떻게 이어받는가?",
         answerChecklist: [
-          "시험에서 배운 판단을 구축·장애·복구·비용 기록으로 남기고 오답을 다시 학습에 넣는 반복 과정입니다.",
-          "시험 1개와 작은 실습 2개를 같은 네 주 일정에 넣습니다.",
+          "시험에서 배운 판단을 구축·장애·복구·비용 기록으로 남기고 오답을 다시 학습에 넣는 반복 과정.",
+          "시험 1개와 작은 실습 2개를 같은 네 주 일정에 넣는다.",
         ],
         requiredConcepts: [
           "role-aligned-cloud-certification",
@@ -262739,9 +262739,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "AWS Certification Exam Guides이 이 글에서 직접 뒷받침하는 범위를 설명하세요.",
+          "AWS Certification Exam Guides가 이 글에서 직접 뒷받침하는 범위는 어디까지인가?",
         answerChecklist: [
-          "현행 AWS 시험 코드와 역할별 공식 범위를 확인합니다.",
+          "현행 AWS 시험 코드와 역할별 공식 범위를 확인한다.",
           "공식 문서의 현재 범위",
           "설명용 가정과 분리",
         ],
@@ -262751,9 +262751,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Microsoft Learn · AI-200 study guide를 첫 자료와 함께 읽어야 하는 이유를 설명하세요.",
+          "Microsoft Learn · AI-200 study guide를 첫 자료와 함께 읽어야 하는 이유는 무엇일까?",
         answerChecklist: [
-          "현행 AI-200의 개발자 역할과 네 영역을 확인합니다.",
+          "현행 AI-200의 개발자 역할과 네 영역을 확인한다.",
           "공급자 또는 역할 비교",
           "최신 날짜 재확인",
         ],
@@ -262762,9 +262762,9 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Cloud portfolio evidence loop의 적용 경계를 한 가지 쓰세요.",
+        question: "Cloud portfolio evidence loop의 적용 경계를 한 가지 써 보자.",
         answerChecklist: [
-          "화면 갈무리만으로 선택 이유와 재현 가능성을 증명하기 어렵습니다.",
+          "화면 갈무리만으로는 선택 이유와 재현 가능성을 증명하기 어렵다.",
           "요구 조건 확인",
           "운영 결과 측정",
         ],
@@ -262774,7 +262774,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "본문의 수요·시간·자원 수를 두 배로 바꾸고 선택 절차를 다시 실행하세요.",
+          "본문의 수요·시간·자원 수를 두 배로 바꾸고 선택 절차를 다시 실행해 보자.",
         answerChecklist: [
           "바꾼 값과 단위",
           "후보 재평가",
@@ -262790,7 +262790,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "본문 경로에서 한 권한·네트워크·배포 실패를 넣고 첫 실패 관문을 찾는 진단 순서를 쓰세요.",
+          "본문 경로에 권한·네트워크·배포 실패 하나를 넣고 첫 실패 관문을 찾는 진단 순서를 써 보자.",
         answerChecklist: [
           "실패 가정",
           "관문 순서",
@@ -262806,7 +262806,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "공식 가이드의 변경일이 갱신됐을 때 이 글에서 다시 확인할 주장과 자료를 적으세요.",
+          "공식 가이드의 변경일이 갱신되면 이 글에서 다시 확인할 주장과 자료는 무엇인가?",
         answerChecklist: [
           "시험 코드와 상태",
           "영역 비중",
@@ -262822,7 +262822,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 글의 판단을 보여 주는 취업용 실습 하나를 설계하고 성공·실패 증거를 정하세요.",
+          "이 글의 판단을 보여 주는 취업용 실습 하나를 설계하고 성공·실패 증거를 정해 보자.",
         answerChecklist: [
           "요구 조건",
           "IaC 또는 재현 절차",
@@ -262841,28 +262841,28 @@ export const ARTICLE_LEARNING: Readonly<
         title: "AWS Certification Exam Guides",
         href: "https://docs.aws.amazon.com/aws-certification/latest/examguides/",
         problem:
-          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 합니다.",
-        contribution: "현행 AWS 시험 코드와 역할별 공식 범위를 확인합니다.",
+          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 한다.",
+        contribution: "현행 AWS 시험 코드와 역할별 공식 범위를 확인한다.",
         assumptions:
-          "공식 가이드도 비포괄적일 수 있으며 시험 접수 전 현재 버전과 변경일을 다시 확인합니다.",
+          "공식 가이드도 비포괄적일 수 있으며, 시험 접수 전에 현재 버전과 변경일을 다시 확인한다.",
         evidenceScope:
-          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 사용합니다.",
+          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 사용한다.",
         notClaim:
-          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻이 아닙니다.",
+          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻이 아니다.",
         sectionId: "source",
       },
       {
         title: "Microsoft Learn · AI-200 study guide",
         href: "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-200",
         problem:
-          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 합니다.",
-        contribution: "현행 AI-200의 개발자 역할과 네 영역을 확인합니다.",
+          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 한다.",
+        contribution: "현행 AI-200의 개발자 역할과 네 영역을 확인한다.",
         assumptions:
-          "공식 가이드도 비포괄적일 수 있으며 시험 접수 전 현재 버전과 변경일을 다시 확인합니다.",
+          "공식 가이드도 비포괄적일 수 있으며, 시험 접수 전에 현재 버전과 변경일을 다시 확인한다.",
         evidenceScope:
-          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 사용합니다.",
+          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 사용한다.",
         notClaim:
-          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻이 아닙니다.",
+          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻이 아니다.",
         sectionId: "comparison",
       },
     ],
@@ -263588,19 +263588,19 @@ export const ARTICLE_LEARNING: Readonly<
   "cloud/cloud-foundations-responsibility-regions": {
     entryLevel: true,
     entryNote:
-      "대당 초당 50건인 서버가 평소 80건에는 2대, 점심 260건에는 6대 필요합니다.",
+      "대당 초당 50건인 서버는 평소 80건에 2대, 점심 260건에 6대가 필요하다.",
     recursiveTeaching: true,
     coreIdea:
-      "클라우드는 하드웨어부터 데이터까지의 운영 책임을 서비스 유형에 따라 공급자와 고객이 나누고, 장애 범위와 수요에 맞춰 위치와 용량을 조절하는 방식입니다.",
+      "클라우드는 하드웨어부터 데이터까지의 운영 책임을 서비스 유형에 따라 공급자와 고객이 나눠 지고, 장애 범위와 수요에 맞춰 위치와 용량을 조절하는 방식이다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "cloud-shared-responsibility-boundary",
-        role: "서버 2대·6대를 VM·PaaS·SaaS로 운영할 때 공급자와 고객이 각각 맡는 층을 나눕니다.",
+        role: "서버 2대·6대를 VM·PaaS·SaaS로 운영할 때 공급자와 고객이 각각 맡는 층을 나눈다.",
       },
       {
         id: "cloud-failure-scope-elasticity",
-        role: "점심 260건에 6대를 가용 영역에 나눠 둘 때 견디는 장애 범위와 늘리고 줄이는 범위를 함께 정합니다.",
+        role: "점심 260건에 쓸 6대를 가용 영역에 나눠 둘 때, 견디는 장애 범위와 늘리고 줄이는 범위를 함께 정한다.",
       },
     ],
     conceptExplanations: [
@@ -263608,60 +263608,60 @@ export const ARTICLE_LEARNING: Readonly<
         id: "cloud-shared-responsibility-boundary",
         sectionId: "names",
         intuition:
-          "서비스 유형에 따라 공급자와 고객이 보호하고 운영할 기술 층을 나누되 데이터·계정·설정 책임은 고객에게 남기는 경계입니다.",
+          "서비스 유형에 따라 공급자와 고객이 보호하고 운영할 기술 층을 나누되 데이터·계정·설정 책임은 고객에게 남기는 경계다.",
         workedExample:
-          "가상 서버의 운영체제 패치는 고객이, 물리 호스트는 공급자가 맡습니다.",
+          "가상 서버의 운영체제 패치는 고객이, 물리 호스트는 공급자가 맡는다.",
         boundary:
-          "계약과 법적 책임을 한 기술 그림만으로 모두 판단할 수 없습니다.",
+          "계약과 법적 책임을 기술 그림 하나로 모두 판단할 수는 없다.",
         causalTrace: {
           answer:
-            "Cloud shared-responsibility boundary은 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶습니다.",
+            "Cloud shared-responsibility boundary는 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶은 것이다.",
           followUpQuestion:
-            "그 판단을 실제 요청이나 변경에 어느 순서로 적용해야 하나요?",
+            "그 판단을 실제 요청이나 변경에 어떤 순서로 적용해야 할까?",
           bottleneck:
-            "서비스 이름과 설정을 나열하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵습니다.",
+            "서비스 이름과 설정을 나열하기만 하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵다.",
           mechanism:
-            "가상 서버의 운영체제 패치는 고객이, 물리 호스트는 공급자가 맡습니다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록합니다.",
+            "가상 서버의 운영체제 패치는 고객이, 물리 호스트는 공급자가 맡는다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록한다.",
           remainingCost:
-            "계약과 법적 책임을 한 기술 그림만으로 모두 판단할 수 없습니다.",
+            "계약과 법적 책임을 기술 그림 하나로 모두 판단할 수는 없다.",
           decisionRule:
-            "공식 범위와 실제 요구를 모두 만족하고 남는 운영 비용을 설명할 수 있는 선택만 남깁니다.",
+            "공식 범위와 실제 요구를 모두 만족하고, 남는 운영 비용까지 설명할 수 있는 선택만 남긴다.",
         },
       },
       {
         id: "cloud-failure-scope-elasticity",
         sectionId: "names",
         intuition:
-          "건물·가용 영역·리전처럼 장애 범위를 나누고 수요에 따라 자원 수를 늘리고 줄이는 설계입니다.",
+          "건물·가용 영역·리전처럼 장애 범위를 나누고 수요에 따라 자원 수를 늘리고 줄이는 설계다.",
         workedExample:
-          "평소 2대에서 점심 6대로 늘리고 두 장애 단위에 나눕니다.",
+          "평소 2대에서 점심 6대로 늘리고 두 장애 단위에 나눈다.",
         boundary:
-          "자동 확장과 다중 배치만 켜도 상태·데이터 병목이 저절로 해결되지는 않습니다.",
+          "자동 확장과 다중 배치를 켜는 것만으로는 상태·데이터 병목이 저절로 해결되지 않는다.",
         causalTrace: {
           answer:
-            "Cloud failure scope and elasticity은 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶습니다.",
+            "Cloud failure scope and elasticity는 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶은 것이다.",
           followUpQuestion:
-            "그 판단을 실제 요청이나 변경에 어느 순서로 적용해야 하나요?",
+            "그 판단을 실제 요청이나 변경에 어떤 순서로 적용해야 할까?",
           bottleneck:
-            "서비스 이름과 설정을 나열하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵습니다.",
+            "서비스 이름과 설정을 나열하기만 하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵다.",
           mechanism:
-            "평소 2대에서 점심 6대로 늘리고 두 장애 단위에 나눕니다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록합니다.",
+            "평소 2대에서 점심 6대로 늘리고 두 장애 단위에 나눈다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록한다.",
           remainingCost:
-            "자동 확장과 다중 배치만 켜도 상태·데이터 병목이 저절로 해결되지는 않습니다.",
+            "자동 확장과 다중 배치를 켜는 것만으로는 상태·데이터 병목이 저절로 해결되지 않는다.",
           decisionRule:
-            "공식 범위와 실제 요구를 모두 만족하고 남는 운영 비용을 설명할 수 있는 선택만 남깁니다.",
+            "공식 범위와 실제 요구를 모두 만족하고, 남는 운영 비용까지 설명할 수 있는 선택만 남긴다.",
         },
       },
     ],
     conceptStages: [
       {
         label: "요구와 작은 사례",
-        relation: "요구를 수치와 행동으로 고정합니다.",
+        relation: "요구를 수치와 행동으로 고정한다.",
         concepts: ["cloud-shared-responsibility-boundary"],
       },
       {
         label: "판단 절차",
-        relation: "서비스 이름 전에 역할·범위·실패 경계를 순서대로 적용합니다.",
+        relation: "서비스 이름을 고르기 전에 역할·범위·실패 경계를 순서대로 적용한다.",
         concepts: [
           "cloud-shared-responsibility-boundary",
           "cloud-failure-scope-elasticity",
@@ -263669,7 +263669,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "공식 범위와 검증",
-        relation: "공식 가이드와 실제 실습 결과로 선택을 다시 확인합니다.",
+        relation: "공식 가이드와 실제 실습 결과로 선택을 다시 확인한다.",
         concepts: [
           "cloud-shared-responsibility-boundary",
           "cloud-failure-scope-elasticity",
@@ -263680,9 +263680,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "대당 초당 50건인 서버가 평소 80건에는 2대, 점심 260건에는 6대 필요합니다. 계산이나 순서를 다시 쓰고 각 수의 뜻을 설명하세요.",
+          "대당 초당 50건인 서버는 평소 80건에 2대, 점심 260건에 6대가 필요하다. 계산이나 순서를 다시 쓰고 각 수의 뜻을 설명해 보자.",
         answerChecklist: [
-          "대당 초당 50건인 서버가 평소 80건에는 2대, 점심 260건에는 6대 필요합니다.",
+          "대당 초당 50건인 서버는 평소 80건에 2대, 점심 260건에 6대가 필요하다.",
           "설명용 가정과 공식 시험 수치 구분",
           "입력과 출력 단위",
         ],
@@ -263692,10 +263692,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Cloud shared-responsibility boundary의 역할을 본문 사례로 설명하세요.",
+          "Cloud shared-responsibility boundary의 역할을 본문 사례로 설명해 보자.",
         answerChecklist: [
-          "서비스 유형에 따라 공급자와 고객이 보호하고 운영할 기술 층을 나누되 데이터·계정·설정 책임은 고객에게 남기는 경계입니다.",
-          "가상 서버의 운영체제 패치는 고객이, 물리 호스트는 공급자가 맡습니다.",
+          "서비스 유형에 따라 공급자와 고객이 보호하고 운영할 기술 층을 나누되 데이터·계정·설정 책임은 고객에게 남기는 경계다.",
+          "가상 서버의 운영체제 패치는 고객이, 물리 호스트는 공급자가 맡는다.",
         ],
         requiredConcepts: ["cloud-shared-responsibility-boundary"],
         sectionId: "names",
@@ -263703,10 +263703,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Cloud failure scope and elasticity이 앞 단계의 결과를 어떻게 이어받는지 설명하세요.",
+          "Cloud failure scope and elasticity는 앞 단계의 결과를 어떻게 이어받을까?",
         answerChecklist: [
-          "건물·가용 영역·리전처럼 장애 범위를 나누고 수요에 따라 자원 수를 늘리고 줄이는 설계입니다.",
-          "평소 2대에서 점심 6대로 늘리고 두 장애 단위에 나눕니다.",
+          "건물·가용 영역·리전처럼 장애 범위를 나누고 수요에 따라 자원 수를 늘리고 줄이는 설계다.",
+          "평소 2대에서 점심 6대로 늘리고 두 장애 단위에 나눈다.",
         ],
         requiredConcepts: [
           "cloud-shared-responsibility-boundary",
@@ -263717,9 +263717,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "AWS Shared Security Responsibility Model이 이 글에서 직접 뒷받침하는 범위를 설명하세요.",
+          "AWS Shared Security Responsibility Model이 이 글에서 직접 뒷받침하는 범위는 어디까지일까?",
         answerChecklist: [
-          "클라우드 자체와 클라우드 안의 보안 책임을 구분합니다.",
+          "클라우드 자체와 클라우드 안의 보안 책임을 구분한다.",
           "공식 문서의 현재 범위",
           "설명용 가정과 분리",
         ],
@@ -263729,9 +263729,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Microsoft Learn · Shared responsibility in the cloud을 첫 자료와 함께 읽어야 하는 이유를 설명하세요.",
+          "Microsoft Learn · Shared responsibility in the cloud를 첫 자료와 함께 읽어야 하는 이유는 무엇일까?",
         answerChecklist: [
-          "IaaS·PaaS·SaaS에 따라 책임 층이 이동하는 표를 확인합니다.",
+          "IaaS·PaaS·SaaS에 따라 책임 층이 이동하는 표를 확인한다.",
           "공급자 또는 역할 비교",
           "최신 날짜 재확인",
         ],
@@ -263741,9 +263741,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Cloud failure scope and elasticity의 적용 경계를 한 가지 쓰세요.",
+          "Cloud failure scope and elasticity의 적용 경계를 한 가지 써 보자.",
         answerChecklist: [
-          "자동 확장과 다중 배치만 켜도 상태·데이터 병목이 저절로 해결되지는 않습니다.",
+          "자동 확장과 다중 배치를 켜는 것만으로는 상태·데이터 병목이 저절로 해결되지 않는다.",
           "요구 조건 확인",
           "운영 결과 측정",
         ],
@@ -263753,7 +263753,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "본문의 수요·시간·자원 수를 두 배로 바꾸고 선택 절차를 다시 실행하세요.",
+          "본문의 수요·시간·자원 수를 두 배로 바꾸고 선택 절차를 다시 실행해 보자.",
         answerChecklist: [
           "바꾼 값과 단위",
           "후보 재평가",
@@ -263769,7 +263769,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "본문 경로에서 한 권한·네트워크·배포 실패를 넣고 첫 실패 관문을 찾는 진단 순서를 쓰세요.",
+          "본문 경로에 권한·네트워크·배포 실패 하나를 넣고 첫 실패 관문을 찾는 진단 순서를 써 보자.",
         answerChecklist: [
           "실패 가정",
           "관문 순서",
@@ -263785,7 +263785,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "공식 가이드의 변경일이 갱신됐을 때 이 글에서 다시 확인할 주장과 자료를 적으세요.",
+          "공식 가이드의 변경일이 갱신되면 이 글에서 다시 확인할 주장과 자료는 무엇인지 적어 보자.",
         answerChecklist: [
           "시험 코드와 상태",
           "영역 비중",
@@ -263801,7 +263801,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 글의 판단을 보여 주는 취업용 실습 하나를 설계하고 성공·실패 증거를 정하세요.",
+          "이 글의 판단을 보여 주는 취업용 실습 하나를 설계하고 성공·실패 증거를 정해 보자.",
         answerChecklist: [
           "요구 조건",
           "IaC 또는 재현 절차",
@@ -263820,29 +263820,29 @@ export const ARTICLE_LEARNING: Readonly<
         title: "AWS Shared Security Responsibility Model",
         href: "https://docs.aws.amazon.com/whitepapers/latest/navigating-gdpr-compliance/shared-security-responsibility-model.html",
         problem:
-          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 합니다.",
-        contribution: "클라우드 자체와 클라우드 안의 보안 책임을 구분합니다.",
+          "바뀔 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정해서는 안 된다.",
+        contribution: "클라우드 자체와 클라우드 안의 보안 책임을 구분한다.",
         assumptions:
-          "공식 가이드도 비포괄적일 수 있으며 시험 접수 전 현재 버전과 변경일을 다시 확인합니다.",
+          "공식 가이드도 비포괄적일 수 있으니 시험 접수 전에 현재 버전과 변경일을 다시 확인한다.",
         evidenceScope:
-          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 사용합니다.",
+          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 쓴다.",
         notClaim:
-          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻이 아닙니다.",
+          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻은 아니다.",
         sectionId: "source",
       },
       {
         title: "Microsoft Learn · Shared responsibility in the cloud",
         href: "https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility",
         problem:
-          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 합니다.",
+          "바뀔 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정해서는 안 된다.",
         contribution:
-          "IaaS·PaaS·SaaS에 따라 책임 층이 이동하는 표를 확인합니다.",
+          "IaaS·PaaS·SaaS에 따라 책임 층이 이동하는 표를 확인한다.",
         assumptions:
-          "공식 가이드도 비포괄적일 수 있으며 시험 접수 전 현재 버전과 변경일을 다시 확인합니다.",
+          "공식 가이드도 비포괄적일 수 있으니 시험 접수 전에 현재 버전과 변경일을 다시 확인한다.",
         evidenceScope:
-          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 사용합니다.",
+          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 쓴다.",
         notClaim:
-          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻이 아닙니다.",
+          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻은 아니다.",
         sectionId: "comparison",
       },
     ],
@@ -263850,24 +263850,24 @@ export const ARTICLE_LEARNING: Readonly<
   "cloud/cloud-identity-access-hierarchy": {
     entryLevel: false,
     entryNote:
-      "3명에게 12개 행동을 따로 붙이는 36개 결정을 읽기·배포·감사 역할 3개로 묶습니다.",
+      "3명에게 12개 행동을 따로 붙이면 36개 결정인데, 이를 읽기·배포·감사 역할 3개로 묶는다.",
     recursiveTeaching: true,
     coreIdea:
-      "클라우드 권한은 확인된 주체가 특정 조건에서 특정 자원에 특정 행동을 해도 되는지를 상하위 정책과 실제 범위로 판정하고 감사 기록을 남기는 구조입니다.",
+      "클라우드 권한은 확인된 주체가 특정 조건에서 특정 자원에 특정 행동을 해도 되는지를 상하위 정책과 실제 범위로 판정하고 감사 기록을 남기는 구조다.",
     assumedKnowledge: [
       {
         id: "cloud-shared-responsibility-boundary",
-        role: "계정과 데이터 접근은 관리형 서비스에서도 고객에게 남는 책임이라는 출발점",
+        role: "계정과 데이터 접근은 관리형 서비스를 써도 고객에게 남는 책임이라는 출발점",
       },
     ],
     introducedHere: [
       {
         id: "cloud-policy-evaluation",
-        role: "명시적 거부·허용과 상하위 정책을 합쳐 36개 개별 권한 결정이 실제로 허용·거부되는 결과를 냅니다.",
+        role: "명시적 거부·허용을 상하위 정책과 합치면 36개 개별 권한 결정이 실제로 허용인지 거부인지 결과가 나온다.",
       },
       {
         id: "cloud-resource-hierarchy-scope",
-        role: "읽기·배포·감사 역할 3개를 어느 계층에 붙일 때 어디까지 상속되는지 범위를 정합니다.",
+        role: "읽기·배포·감사 역할 3개를 어느 계층에 붙이느냐에 따라 어디까지 상속되는지, 그 범위를 정한다.",
       },
     ],
     conceptExplanations: [
@@ -263875,54 +263875,54 @@ export const ARTICLE_LEARNING: Readonly<
         id: "cloud-policy-evaluation",
         sectionId: "names",
         intuition:
-          "주체·행동·대상·조건과 상하위 정책의 명시적 거부·허용을 합쳐 실제 접근 결과를 내는 과정입니다.",
+          "주체·행동·대상·조건에 상하위 정책의 명시적 거부·허용을 합쳐 실제 접근 결과를 내는 과정이다.",
         workedExample:
-          "운영 저장소 삭제 요청은 상위 거부나 허용 부재 때문에 거절될 수 있습니다.",
+          "운영 저장소 삭제 요청은 상위 거부가 있거나 허용이 없으면 거절될 수 있다.",
         boundary:
-          "기술적 허용이 조직 정책과 데이터 분류상 허용을 자동 뜻하지 않습니다.",
+          "기술적으로 허용된다고 해서 조직 정책과 데이터 분류상으로도 허용된다는 뜻은 아니다.",
         causalTrace: {
           answer:
-            "Cloud policy evaluation은 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶습니다.",
+            "Cloud policy evaluation은 이 글의 작은 사례에서 반복하는 판단을 한 이름으로 묶은 것이다.",
           followUpQuestion:
-            "그 판단을 실제 요청이나 변경에 어느 순서로 적용해야 하나요?",
+            "그 판단은 실제 요청이나 변경에 어떤 순서로 적용해야 할까?",
           bottleneck:
-            "서비스 이름과 설정을 나열하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵습니다.",
+            "서비스 이름과 설정만 나열하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵다.",
           mechanism:
-            "운영 저장소 삭제 요청은 상위 거부나 허용 부재 때문에 거절될 수 있습니다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록합니다.",
+            "운영 저장소 삭제 요청은 상위 거부가 있거나 허용이 없으면 거절될 수 있다. 입력에서 조건을 하나씩 확인하며 첫 실패 또는 선택 지점을 적는다.",
           remainingCost:
-            "기술적 허용이 조직 정책과 데이터 분류상 허용을 자동 뜻하지 않습니다.",
+            "기술적으로 허용된다고 해서 조직 정책과 데이터 분류상으로도 허용된다는 뜻은 아니다.",
           decisionRule:
-            "공식 범위와 실제 요구를 모두 만족하고 남는 운영 비용을 설명할 수 있는 선택만 남깁니다.",
+            "공식 범위와 실제 요구를 모두 만족하면서 남는 운영 비용까지 설명할 수 있는 선택만 남긴다.",
         },
       },
       {
         id: "cloud-resource-hierarchy-scope",
         sectionId: "names",
         intuition:
-          "조직·계정 또는 테넌트·관리 그룹·구독·리소스 그룹·자원 계층에 정책과 역할이 미치는 범위를 정하는 구조입니다.",
-        workedExample: "여러 구독의 허용 리전을 관리 그룹 범위에서 제한합니다.",
+          "조직·계정 또는 테넌트·관리 그룹·구독·리소스 그룹·자원 계층에서 정책과 역할이 미치는 범위를 정하는 구조다.",
+        workedExample: "여러 구독의 허용 리전을 관리 그룹 범위에서 제한한다.",
         boundary:
-          "상위 범위 정책은 편하지만 잘못 설정하면 영향 범위도 넓습니다.",
+          "상위 범위 정책은 편하지만 잘못 설정하면 영향 범위도 넓다.",
         causalTrace: {
           answer:
-            "Cloud resource hierarchy and scope은 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶습니다.",
+            "Cloud resource hierarchy and scope는 이 글의 작은 사례에서 반복하는 판단을 한 이름으로 묶은 것이다.",
           followUpQuestion:
-            "그 판단을 실제 요청이나 변경에 어느 순서로 적용해야 하나요?",
+            "그 판단은 실제 요청이나 변경에 어떤 순서로 적용해야 할까?",
           bottleneck:
-            "서비스 이름과 설정을 나열하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵습니다.",
+            "서비스 이름과 설정만 나열하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵다.",
           mechanism:
-            "여러 구독의 허용 리전을 관리 그룹 범위에서 제한합니다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록합니다.",
+            "여러 구독의 허용 리전을 관리 그룹 범위에서 제한한다. 입력에서 조건을 하나씩 확인하며 첫 실패 또는 선택 지점을 적는다.",
           remainingCost:
-            "상위 범위 정책은 편하지만 잘못 설정하면 영향 범위도 넓습니다.",
+            "상위 범위 정책은 편하지만 잘못 설정하면 영향 범위도 넓다.",
           decisionRule:
-            "공식 범위와 실제 요구를 모두 만족하고 남는 운영 비용을 설명할 수 있는 선택만 남깁니다.",
+            "공식 범위와 실제 요구를 모두 만족하면서 남는 운영 비용까지 설명할 수 있는 선택만 남긴다.",
         },
       },
     ],
     conceptStages: [
       {
         label: "요구와 작은 사례",
-        relation: "요구를 수치와 행동으로 고정합니다.",
+        relation: "요구를 수치와 행동으로 고정한다.",
         concepts: [
           "cloud-shared-responsibility-boundary",
           "cloud-policy-evaluation",
@@ -263930,12 +263930,12 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "판단 절차",
-        relation: "서비스 이름 전에 역할·범위·실패 경계를 순서대로 적용합니다.",
+        relation: "서비스 이름을 고르기 전에 역할·범위·실패 경계를 차례로 적용한다.",
         concepts: ["cloud-policy-evaluation", "cloud-resource-hierarchy-scope"],
       },
       {
         label: "공식 범위와 검증",
-        relation: "공식 가이드와 실제 실습 결과로 선택을 다시 확인합니다.",
+        relation: "공식 가이드와 실제 실습 결과로 선택을 다시 확인한다.",
         concepts: ["cloud-policy-evaluation", "cloud-resource-hierarchy-scope"],
       },
     ],
@@ -263943,9 +263943,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "3명에게 12개 행동을 따로 붙이는 36개 결정을 읽기·배포·감사 역할 3개로 묶습니다. 계산이나 순서를 다시 쓰고 각 수의 뜻을 설명하세요.",
+          "3명에게 12개 행동을 따로 붙이면 36개 결정인데, 이를 읽기·배포·감사 역할 3개로 묶는다. 계산이나 순서를 다시 쓰고 각 수가 무엇을 뜻하는지 설명해 보자.",
         answerChecklist: [
-          "3명에게 12개 행동을 따로 붙이는 36개 결정을 읽기·배포·감사 역할 3개로 묶습니다.",
+          "3명에게 12개 행동을 따로 붙이면 36개 결정인데, 이를 읽기·배포·감사 역할 3개로 묶는다.",
           "설명용 가정과 공식 시험 수치 구분",
           "입력과 출력 단위",
         ],
@@ -263954,10 +263954,10 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Cloud policy evaluation의 역할을 본문 사례로 설명하세요.",
+        question: "Cloud policy evaluation이 맡는 역할을 본문 사례로 설명해 보자.",
         answerChecklist: [
-          "주체·행동·대상·조건과 상하위 정책의 명시적 거부·허용을 합쳐 실제 접근 결과를 내는 과정입니다.",
-          "운영 저장소 삭제 요청은 상위 거부나 허용 부재 때문에 거절될 수 있습니다.",
+          "주체·행동·대상·조건에 상하위 정책의 명시적 거부·허용을 합쳐 실제 접근 결과를 내는 과정이다.",
+          "운영 저장소 삭제 요청은 상위 거부가 있거나 허용이 없으면 거절될 수 있다.",
         ],
         requiredConcepts: ["cloud-policy-evaluation"],
         sectionId: "names",
@@ -263965,10 +263965,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Cloud resource hierarchy and scope이 앞 단계의 결과를 어떻게 이어받는지 설명하세요.",
+          "Cloud resource hierarchy and scope는 앞 단계의 결과를 어떻게 이어받을까?",
         answerChecklist: [
-          "조직·계정 또는 테넌트·관리 그룹·구독·리소스 그룹·자원 계층에 정책과 역할이 미치는 범위를 정하는 구조입니다.",
-          "여러 구독의 허용 리전을 관리 그룹 범위에서 제한합니다.",
+          "조직·계정 또는 테넌트·관리 그룹·구독·리소스 그룹·자원 계층에서 정책과 역할이 미치는 범위를 정하는 구조다.",
+          "여러 구독의 허용 리전을 관리 그룹 범위에서 제한한다.",
         ],
         requiredConcepts: [
           "cloud-policy-evaluation",
@@ -263979,9 +263979,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "AWS IAM security best practices이 이 글에서 직접 뒷받침하는 범위를 설명하세요.",
+          "AWS IAM security best practices는 이 글에서 어디까지를 직접 뒷받침할까?",
         answerChecklist: [
-          "임시 자격·최소 권한·다중 인증과 접근 검토 원칙을 확인합니다.",
+          "임시 자격·최소 권한·다중 인증과 접근 검토 원칙을 확인한다.",
           "공식 문서의 현재 범위",
           "설명용 가정과 분리",
         ],
@@ -263991,9 +263991,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Microsoft Learn · Azure RBAC overview을 첫 자료와 함께 읽어야 하는 이유를 설명하세요.",
+          "Microsoft Learn · Azure RBAC overview를 첫 자료와 함께 읽어야 하는 이유는 무엇일까?",
         answerChecklist: [
-          "보안 주체·역할 정의·범위의 조합을 확인합니다.",
+          "보안 주체·역할 정의·범위의 조합을 확인한다.",
           "공급자 또는 역할 비교",
           "최신 날짜 재확인",
         ],
@@ -264003,9 +264003,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Cloud resource hierarchy and scope의 적용 경계를 한 가지 쓰세요.",
+          "Cloud resource hierarchy and scope의 적용 경계를 한 가지 써 보자.",
         answerChecklist: [
-          "상위 범위 정책은 편하지만 잘못 설정하면 영향 범위도 넓습니다.",
+          "상위 범위 정책은 편하지만 잘못 설정하면 영향 범위도 넓다.",
           "요구 조건 확인",
           "운영 결과 측정",
         ],
@@ -264015,7 +264015,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "본문의 수요·시간·자원 수를 두 배로 바꾸고 선택 절차를 다시 실행하세요.",
+          "본문의 수요·시간·자원 수를 두 배로 바꾸고 선택 절차를 다시 실행해 보자.",
         answerChecklist: [
           "바꾼 값과 단위",
           "후보 재평가",
@@ -264031,7 +264031,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "본문 경로에서 한 권한·네트워크·배포 실패를 넣고 첫 실패 관문을 찾는 진단 순서를 쓰세요.",
+          "본문 경로에 권한·네트워크·배포 실패 하나를 넣고, 첫 실패 관문을 찾는 진단 순서를 써 보자.",
         answerChecklist: [
           "실패 가정",
           "관문 순서",
@@ -264047,7 +264047,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "공식 가이드의 변경일이 갱신됐을 때 이 글에서 다시 확인할 주장과 자료를 적으세요.",
+          "공식 가이드의 변경일이 갱신되면 이 글에서 어떤 주장과 자료를 다시 확인해야 할까?",
         answerChecklist: [
           "시험 코드와 상태",
           "영역 비중",
@@ -264063,7 +264063,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 글의 판단을 보여 주는 취업용 실습 하나를 설계하고 성공·실패 증거를 정하세요.",
+          "이 글의 판단을 보여 주는 취업용 실습 하나를 설계하고 성공·실패 증거를 정해 보자.",
         answerChecklist: [
           "요구 조건",
           "IaC 또는 재현 절차",
@@ -264082,29 +264082,29 @@ export const ARTICLE_LEARNING: Readonly<
         title: "AWS IAM security best practices",
         href: "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
         problem:
-          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 합니다.",
+          "바뀔 수 있는 시험·서비스 범위는 기억이나 비공식 요약으로 고정하지 않아야 한다.",
         contribution:
-          "임시 자격·최소 권한·다중 인증과 접근 검토 원칙을 확인합니다.",
+          "임시 자격·최소 권한·다중 인증과 접근 검토 원칙을 확인한다.",
         assumptions:
-          "공식 가이드도 비포괄적일 수 있으며 시험 접수 전 현재 버전과 변경일을 다시 확인합니다.",
+          "공식 가이드도 모든 것을 담지는 않을 수 있으며, 시험 접수 전에 현재 버전과 변경일을 다시 확인한다.",
         evidenceScope:
-          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 사용합니다.",
+          "공식 기관이 밝힌 현재 시험 범위나 서비스 역할에만 근거로 쓴다.",
         notClaim:
-          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻이 아닙니다.",
+          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻은 아니다.",
         sectionId: "source",
       },
       {
         title: "Microsoft Learn · Azure RBAC overview",
         href: "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview",
         problem:
-          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 합니다.",
-        contribution: "보안 주체·역할 정의·범위의 조합을 확인합니다.",
+          "바뀔 수 있는 시험·서비스 범위는 기억이나 비공식 요약으로 고정하지 않아야 한다.",
+        contribution: "보안 주체·역할 정의·범위의 조합을 확인한다.",
         assumptions:
-          "공식 가이드도 비포괄적일 수 있으며 시험 접수 전 현재 버전과 변경일을 다시 확인합니다.",
+          "공식 가이드도 모든 것을 담지는 않을 수 있으며, 시험 접수 전에 현재 버전과 변경일을 다시 확인한다.",
         evidenceScope:
-          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 사용합니다.",
+          "공식 기관이 밝힌 현재 시험 범위나 서비스 역할에만 근거로 쓴다.",
         notClaim:
-          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻이 아닙니다.",
+          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻은 아니다.",
         sectionId: "comparison",
       },
     ],
@@ -264112,10 +264112,10 @@ export const ARTICLE_LEARNING: Readonly<
   "cloud/cloud-networking-request-path": {
     entryLevel: false,
     entryNote:
-      "10.0.0.0/24의 256개 주소를 공개 앞 구역 128개와 사설 뒤 구역 128개로 나눕니다.",
+      "10.0.0.0/24의 256개 주소를 공개 앞 구역 128개와 사설 뒤 구역 128개로 나눈다.",
     recursiveTeaching: true,
     coreIdea:
-      "클라우드 네트워크는 DNS가 찾은 주소의 패킷이 목적지별 경로와 보안 규칙, 상태 검사와 사설 연결을 차례로 지나 응답이 돌아오는 규칙의 묶음입니다.",
+      "클라우드 네트워크는 DNS가 찾은 주소의 패킷이 목적지별 경로와 보안 규칙, 상태 검사와 사설 연결을 차례로 지나 응답이 돌아오는 규칙의 묶음이다.",
     assumedKnowledge: [
       {
         id: "cloud-shared-responsibility-boundary",
@@ -264125,11 +264125,11 @@ export const ARTICLE_LEARNING: Readonly<
     introducedHere: [
       {
         id: "cloud-request-path",
-        role: "이름 해석부터 경로표·방화벽·부하 분산·백엔드까지 요청 한 건이 지나는 칸을 순서대로 확인합니다.",
+        role: "이름 해석부터 경로표·방화벽·부하 분산·백엔드까지 요청 한 건이 지나는 칸을 순서대로 확인한다.",
       },
       {
         id: "cloud-ingress-egress-separation",
-        role: "공개 128개·사설 128개 주소 구역에서 밖에서 들어오는 연결과 안에서 나가는 연결을 다른 경로와 정책으로 나눕니다.",
+        role: "공개 128개·사설 128개 주소 구역에서 밖에서 들어오는 연결과 안에서 나가는 연결을 다른 경로와 정책으로 나눈다.",
       },
     ],
     conceptExplanations: [
@@ -264137,55 +264137,55 @@ export const ARTICLE_LEARNING: Readonly<
         id: "cloud-request-path",
         sectionId: "names",
         intuition:
-          "이름 해석부터 경로표·방화벽·부하 분산·백엔드·응답 경로까지 요청 한 건이 지나는 연결 사슬입니다.",
+          "이름 해석부터 경로표·방화벽·부하 분산·백엔드·응답 경로까지 요청 한 건이 지나는 연결 사슬이다.",
         workedExample:
-          "443 접속 실패를 DNS에서 백엔드 상태까지 첫 막힌 관문 순서로 찾습니다.",
+          "443 접속 실패를 DNS에서 백엔드 상태까지 첫 막힌 관문 순서로 찾는다.",
         boundary:
-          "접속 성공만으로 최소 노출이나 성능 목표를 만족했다는 뜻은 아닙니다.",
+          "접속 성공만으로 최소 노출이나 성능 목표를 만족했다는 뜻은 아니다.",
         causalTrace: {
           answer:
-            "Cloud request path은 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶습니다.",
+            "Cloud request path는 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶는다.",
           followUpQuestion:
-            "그 판단을 실제 요청이나 변경에 어느 순서로 적용해야 하나요?",
+            "그 판단을 실제 요청이나 변경에 어느 순서로 적용해야 할까?",
           bottleneck:
-            "서비스 이름과 설정을 나열하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵습니다.",
+            "서비스 이름과 설정을 나열하기만 하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵다.",
           mechanism:
-            "443 접속 실패를 DNS에서 백엔드 상태까지 첫 막힌 관문 순서로 찾습니다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록합니다.",
+            "443 접속 실패를 DNS에서 백엔드 상태까지 첫 막힌 관문 순서로 찾는다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록한다.",
           remainingCost:
-            "접속 성공만으로 최소 노출이나 성능 목표를 만족했다는 뜻은 아닙니다.",
+            "접속 성공만으로 최소 노출이나 성능 목표를 만족했다는 뜻은 아니다.",
           decisionRule:
-            "공식 범위와 실제 요구를 모두 만족하고 남는 운영 비용을 설명할 수 있는 선택만 남깁니다.",
+            "공식 범위와 실제 요구를 모두 만족하고 남는 운영 비용을 설명할 수 있는 선택만 남긴다.",
         },
       },
       {
         id: "cloud-ingress-egress-separation",
         sectionId: "names",
         intuition:
-          "외부에서 시작한 연결을 받는 입구와 사설 자원이 외부로 시작하는 출구를 별도 경로와 정책으로 다루는 원칙입니다.",
+          "외부에서 시작한 연결을 받는 입구와 사설 자원이 외부로 시작하는 출구를 별도 경로와 정책으로 다루는 원칙이다.",
         workedExample:
-          "사설 앱은 NAT 출구로 업데이트를 받지만 인터넷에서 직접 들어올 수 없습니다.",
+          "사설 앱은 NAT 출구로 업데이트를 받지만 인터넷에서 직접 들어올 수 없다.",
         boundary:
-          "주소 변환 하나가 애플리케이션 권한이나 데이터 접근 통제를 대신하지 않습니다.",
+          "주소 변환 하나가 애플리케이션 권한이나 데이터 접근 통제를 대신하지 않는다.",
         causalTrace: {
           answer:
-            "Cloud ingress–egress separation은 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶습니다.",
+            "Cloud ingress–egress separation은 이 글의 작은 사례에서 반복할 판단을 한 이름으로 묶는다.",
           followUpQuestion:
-            "그 판단을 실제 요청이나 변경에 어느 순서로 적용해야 하나요?",
+            "그 판단을 실제 요청이나 변경에 어느 순서로 적용해야 할까?",
           bottleneck:
-            "서비스 이름과 설정을 나열하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵습니다.",
+            "서비스 이름과 설정을 나열하기만 하면 비슷한 보기의 역할·범위·실패 경계를 구분하기 어렵다.",
           mechanism:
-            "사설 앱은 NAT 출구로 업데이트를 받지만 인터넷에서 직접 들어올 수 없습니다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록합니다.",
+            "사설 앱은 NAT 출구로 업데이트를 받지만 인터넷에서 직접 들어올 수 없다. 입력에서 조건을 하나씩 확인하고 첫 실패 또는 선택 지점을 기록한다.",
           remainingCost:
-            "주소 변환 하나가 애플리케이션 권한이나 데이터 접근 통제를 대신하지 않습니다.",
+            "주소 변환 하나가 애플리케이션 권한이나 데이터 접근 통제를 대신하지 않는다.",
           decisionRule:
-            "공식 범위와 실제 요구를 모두 만족하고 남는 운영 비용을 설명할 수 있는 선택만 남깁니다.",
+            "공식 범위와 실제 요구를 모두 만족하고 남는 운영 비용을 설명할 수 있는 선택만 남긴다.",
         },
       },
     ],
     conceptStages: [
       {
         label: "요구와 작은 사례",
-        relation: "요구를 수치와 행동으로 고정합니다.",
+        relation: "요구를 수치와 행동으로 고정한다.",
         concepts: [
           "cloud-shared-responsibility-boundary",
           "cloud-request-path",
@@ -264193,12 +264193,12 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "판단 절차",
-        relation: "서비스 이름 전에 역할·범위·실패 경계를 순서대로 적용합니다.",
+        relation: "서비스 이름을 고르기 전에 역할·범위·실패 경계를 순서대로 적용한다.",
         concepts: ["cloud-request-path", "cloud-ingress-egress-separation"],
       },
       {
         label: "공식 범위와 검증",
-        relation: "공식 가이드와 실제 실습 결과로 선택을 다시 확인합니다.",
+        relation: "공식 가이드와 실제 실습 결과로 선택을 다시 확인한다.",
         concepts: ["cloud-request-path", "cloud-ingress-egress-separation"],
       },
     ],
@@ -264206,9 +264206,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "10.0.0.0/24의 256개 주소를 공개 앞 구역 128개와 사설 뒤 구역 128개로 나눕니다. 계산이나 순서를 다시 쓰고 각 수의 뜻을 설명하세요.",
+          "10.0.0.0/24의 256개 주소를 공개 앞 구역 128개와 사설 뒤 구역 128개로 나눈다. 계산이나 순서를 다시 쓴다면 각 수는 무엇을 뜻할까?",
         answerChecklist: [
-          "10.0.0.0/24의 256개 주소를 공개 앞 구역 128개와 사설 뒤 구역 128개로 나눕니다.",
+          "10.0.0.0/24의 256개 주소를 공개 앞 구역 128개와 사설 뒤 구역 128개로 나눈다.",
           "설명용 가정과 공식 시험 수치 구분",
           "입력과 출력 단위",
         ],
@@ -264217,10 +264217,10 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Cloud request path의 역할을 본문 사례로 설명하세요.",
+        question: "Cloud request path의 역할을 본문 사례로 설명하면 어떻게 될까?",
         answerChecklist: [
-          "이름 해석부터 경로표·방화벽·부하 분산·백엔드·응답 경로까지 요청 한 건이 지나는 연결 사슬입니다.",
-          "443 접속 실패를 DNS에서 백엔드 상태까지 첫 막힌 관문 순서로 찾습니다.",
+          "이름 해석부터 경로표·방화벽·부하 분산·백엔드·응답 경로까지 요청 한 건이 지나는 연결 사슬이다.",
+          "443 접속 실패를 DNS에서 백엔드 상태까지 첫 막힌 관문 순서로 찾는다.",
         ],
         requiredConcepts: ["cloud-request-path"],
         sectionId: "names",
@@ -264228,10 +264228,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Cloud ingress–egress separation이 앞 단계의 결과를 어떻게 이어받는지 설명하세요.",
+          "Cloud ingress–egress separation은 앞 단계의 결과를 어떻게 이어받을까?",
         answerChecklist: [
-          "외부에서 시작한 연결을 받는 입구와 사설 자원이 외부로 시작하는 출구를 별도 경로와 정책으로 다루는 원칙입니다.",
-          "사설 앱은 NAT 출구로 업데이트를 받지만 인터넷에서 직접 들어올 수 없습니다.",
+          "외부에서 시작한 연결을 받는 입구와 사설 자원이 외부로 시작하는 출구를 별도 경로와 정책으로 다루는 원칙이다.",
+          "사설 앱은 NAT 출구로 업데이트를 받지만 인터넷에서 직접 들어올 수 없다.",
         ],
         requiredConcepts: [
           "cloud-request-path",
@@ -264242,9 +264242,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "AWS · Route tables for your VPC이 이 글에서 직접 뒷받침하는 범위를 설명하세요.",
+          "AWS · Route tables for your VPC가 이 글에서 직접 뒷받침하는 범위는 어디까지일까?",
         answerChecklist: [
-          "목적지 주소에 따른 다음 경로 선택을 확인합니다.",
+          "목적지 주소에 따른 다음 경로 선택을 확인한다.",
           "공식 문서의 현재 범위",
           "설명용 가정과 분리",
         ],
@@ -264254,9 +264254,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Microsoft Learn · Virtual network traffic routing을 첫 자료와 함께 읽어야 하는 이유를 설명하세요.",
+          "Microsoft Learn · Virtual network traffic routing을 첫 자료와 함께 읽어야 하는 이유는 무엇일까?",
         answerChecklist: [
-          "시스템·사용자 정의 경로와 다음 홉을 확인합니다.",
+          "시스템·사용자 정의 경로와 다음 홉을 확인한다.",
           "공급자 또는 역할 비교",
           "최신 날짜 재확인",
         ],
@@ -264266,9 +264266,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Cloud ingress–egress separation의 적용 경계를 한 가지 쓰세요.",
+          "Cloud ingress–egress separation의 적용 경계를 한 가지 든다면 무엇일까?",
         answerChecklist: [
-          "주소 변환 하나가 애플리케이션 권한이나 데이터 접근 통제를 대신하지 않습니다.",
+          "주소 변환 하나가 애플리케이션 권한이나 데이터 접근 통제를 대신하지 않는다.",
           "요구 조건 확인",
           "운영 결과 측정",
         ],
@@ -264278,7 +264278,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "본문의 수요·시간·자원 수를 두 배로 바꾸고 선택 절차를 다시 실행하세요.",
+          "본문의 수요·시간·자원 수를 두 배로 바꾸고 선택 절차를 다시 실행하면 어떻게 될까?",
         answerChecklist: [
           "바꾼 값과 단위",
           "후보 재평가",
@@ -264294,7 +264294,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "본문 경로에서 한 권한·네트워크·배포 실패를 넣고 첫 실패 관문을 찾는 진단 순서를 쓰세요.",
+          "본문 경로에 권한·네트워크·배포 실패 하나를 넣는다면, 첫 실패 관문을 찾는 진단 순서는 어떻게 될까?",
         answerChecklist: [
           "실패 가정",
           "관문 순서",
@@ -264310,7 +264310,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "공식 가이드의 변경일이 갱신됐을 때 이 글에서 다시 확인할 주장과 자료를 적으세요.",
+          "공식 가이드의 변경일이 갱신됐을 때 이 글에서 다시 확인할 주장과 자료는 무엇일까?",
         answerChecklist: [
           "시험 코드와 상태",
           "영역 비중",
@@ -264326,7 +264326,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 글의 판단을 보여 주는 취업용 실습 하나를 설계하고 성공·실패 증거를 정하세요.",
+          "이 글의 판단을 보여 주는 취업용 실습 하나를 설계한다면 성공·실패 증거는 무엇으로 정할까?",
         answerChecklist: [
           "요구 조건",
           "IaC 또는 재현 절차",
@@ -264345,28 +264345,28 @@ export const ARTICLE_LEARNING: Readonly<
         title: "AWS · Route tables for your VPC",
         href: "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html",
         problem:
-          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 합니다.",
-        contribution: "목적지 주소에 따른 다음 경로 선택을 확인합니다.",
+          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 한다.",
+        contribution: "목적지 주소에 따른 다음 경로 선택을 확인한다.",
         assumptions:
-          "공식 가이드도 비포괄적일 수 있으며 시험 접수 전 현재 버전과 변경일을 다시 확인합니다.",
+          "공식 가이드도 비포괄적일 수 있으며 시험 접수 전 현재 버전과 변경일을 다시 확인한다.",
         evidenceScope:
-          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 사용합니다.",
+          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 사용한다.",
         notClaim:
-          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻이 아닙니다.",
+          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻이 아니다.",
         sectionId: "source",
       },
       {
         title: "Microsoft Learn · Virtual network traffic routing",
         href: "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview",
         problem:
-          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 합니다.",
-        contribution: "시스템·사용자 정의 경로와 다음 홉을 확인합니다.",
+          "변경될 수 있는 시험·서비스 범위를 기억이나 비공식 요약으로 고정하지 않아야 한다.",
+        contribution: "시스템·사용자 정의 경로와 다음 홉을 확인한다.",
         assumptions:
-          "공식 가이드도 비포괄적일 수 있으며 시험 접수 전 현재 버전과 변경일을 다시 확인합니다.",
+          "공식 가이드도 비포괄적일 수 있으며 시험 접수 전 현재 버전과 변경일을 다시 확인한다.",
         evidenceScope:
-          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 사용합니다.",
+          "공식 기관이 밝힌 현재 시험 범위 또는 서비스 역할에만 근거로 사용한다.",
         notClaim:
-          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻이 아닙니다.",
+          "실제 시험 문항의 정확한 출제 횟수나 합격·취업을 보장한다는 뜻이 아니다.",
         sectionId: "comparison",
       },
     ],

@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { getBookFlow } from "@/content/book-toc/flow";
 import { bookVolumeHref, findBookNeighbors } from "@/content/book-toc/resolve";
-import { AI_BRANCHES } from "@/content/book-toc/flow/ai-branches";
+import { BOOK_BRANCHES } from "@/content/book-toc/flow/branches";
 
 // 장의 읽기 순서와 실제 데이터가 흐르는 방향은 다를 수 있다.
 // 위쪽 링크는 목차 순서로, 아래쪽 화살표는 지금 읽는 글의 입력과 출력 사이에만 놓는다.
@@ -19,7 +19,7 @@ export default function ChapterPosition({ route }: { route: string }) {
   const { book, volume, part, chapter, section } = found;
   const entry = getBookFlow(book.category, "chapter", chapter.id);
   const scene = entry?.scenes.find(({ target }) => target === route || (book.category === section.category && target === section.slug));
-  const branch = scene ? undefined : AI_BRANCHES[route];
+  const branch = scene ? undefined : BOOK_BRANCHES[route];
   const step = scene?.position ?? branch?.position;
   if (!step) return null;
   const index = chapter.main.findIndex((s) => s.route === route);

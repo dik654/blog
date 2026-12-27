@@ -9,28 +9,28 @@ type Tone = "ok" | "block" | "idle";
 
 const SCENES = [
   {
-    label: "사설 끝점을 만듭니다",
+    label: "사설 끝점 만들기",
     summary: "서비스 접점이 VNet 안 사설 주소로",
     edges: { clientDns: "idle", dnsPrivate: "idle", dnsPublic: "idle" },
     focus: "private",
     output: ["이름 조회 전", ""],
-    note: "사설 끝점은 관리형 서비스의 접점을 소비자 네트워크(VNet) 안의 사설 주소로 보이게 하는 연결 방식입니다. 여기서는 8절 실습 예시의 10.20.1.7을 그 주소로 씁니다.",
+    note: "사설 끝점은 관리형 서비스의 접점을 소비자 네트워크(VNet) 안의 사설 주소로 보이게 하는 연결 방식이다. 여기서는 8절 실습 예시의 10.20.1.7이 그 주소다.",
   },
   {
-    label: "이름이 사설 주소로 풀립니다",
+    label: "이름이 사설 주소로 풀림",
     summary: "이름 → 10.20.1.7 → 의도한 사설 경로",
     edges: { clientDns: "ok", dnsPrivate: "ok", dnsPublic: "idle" },
     focus: "private",
     output: ["A 10.20.1.7", "connect=0.021 total=0.084"],
-    note: "사설 DNS가 서비스 이름을 사설 주소로 대응시키면 VNet 안의 클라이언트는 사설 끝점으로 갑니다. 이름과 주소가 같은 사설 경로를 가리킵니다.",
+    note: "사설 DNS가 서비스 이름을 사설 주소로 대응시키면 VNet 안의 클라이언트는 사설 끝점으로 간다. 이름과 주소가 같은 사설 경로를 가리키는 상태다.",
   },
   {
-    label: "이름이 여전히 공개 주소를 가리킵니다",
+    label: "이름이 여전히 공개 주소를 가리킴",
     summary: "이름 → 52.1.2.3 → 의도하지 않은 길",
     edges: { clientDns: "ok", dnsPrivate: "idle", dnsPublic: "block" },
     focus: "public",
     output: ["A 52.1.2.3", "connect=5.001 total=5.001"],
-    note: "주소만 사설로 만들고 이름이 여전히 공개 주소를 가리키면 의도한 경로를 쓰지 않습니다. 8절 실패 예시처럼 공개 주소를 받았다면 방화벽부터 바꾸지 말고 사설 DNS 영역·VNet 연결·DNS 전달 설정을 먼저 확인합니다.",
+    note: "주소만 사설로 만들고 이름이 여전히 공개 주소를 가리키면 의도한 경로를 쓰지 않는다. 8절 실패 예시처럼 공개 주소를 받았다면 방화벽부터 바꾸지 말고 사설 DNS 영역·VNet 연결·DNS 전달 설정을 먼저 확인한다.",
   },
 ] as const satisfies readonly {
   label: string;
@@ -74,8 +74,8 @@ export default function PrivateEndpointDnsViz() {
   return (
     <SceneShell
       eyebrow="사설 끝점과 사설 DNS"
-      title="주소를 사설로 만들어도 이름이 공개 주소를 가리키면 그 길로 갑니다"
-      description="왼쪽 클라이언트는 VNet 안에 있습니다. 주소와 시간 값은 8절 실습 블록의 예시 출력이며 실측이 아닙니다."
+      title="주소를 사설로 만들어도 이름이 공개 주소를 가리키면 그 길로 간다"
+      description="왼쪽 클라이언트는 VNet 안에 있다. 주소와 시간 값은 8절 실습 블록의 예시 출력이며 실측이 아니다."
       ariaLabel="서비스 이름이 사설 주소로 풀릴 때와 공개 주소로 풀릴 때의 경로 차이"
       scenes={SCENES}
       render={(active) => {

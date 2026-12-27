@@ -8281,7 +8281,7 @@
     {
       "route": "cloud/cloud-certification-roadmap-2026",
       "publicPath": "cs/cloud/cloud-certification-roadmap-2026",
-      "title": "취업용 AWS·Azure 자격증은 목표 직무에서 거꾸로 고릅니다",
+      "title": "취업용 AWS·Azure 자격증은 목표 직무에서 거꾸로 고른다",
       "catalogIndex": 825,
       "status": "reviewed",
       "provenance": "post-checkpoint-registry",
@@ -8291,7 +8291,7 @@
     {
       "route": "cloud/cloud-foundations-responsibility-regions",
       "publicPath": "cs/cloud/cloud-foundations-responsibility-regions",
-      "title": "클라우드는 서버보다 책임·위치·용량의 경계를 바꿉니다",
+      "title": "클라우드는 서버보다 책임·위치·용량의 경계를 바꾼다",
       "catalogIndex": 826,
       "status": "reviewed",
       "provenance": "post-checkpoint-registry",
@@ -8301,7 +8301,7 @@
     {
       "route": "cloud/cloud-identity-access-hierarchy",
       "publicPath": "cs/cloud/cloud-identity-access-hierarchy",
-      "title": "클라우드 권한은 주체·행동·대상·범위를 함께 판정합니다",
+      "title": "클라우드 권한은 주체·행동·대상·범위를 함께 판정한다",
       "catalogIndex": 827,
       "status": "reviewed",
       "provenance": "post-checkpoint-registry",
@@ -8311,7 +8311,7 @@
     {
       "route": "cloud/cloud-networking-request-path",
       "publicPath": "cs/cloud/cloud-networking-request-path",
-      "title": "DNS에서 사설 데이터까지 요청 경로를 한 칸씩 추적합니다",
+      "title": "DNS에서 사설 데이터까지, 요청 경로 한 칸씩 추적하기",
       "catalogIndex": 828,
       "status": "reviewed",
       "provenance": "post-checkpoint-registry",

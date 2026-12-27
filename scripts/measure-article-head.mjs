@@ -18,6 +18,7 @@ import fs from "node:fs";
 import { chromium } from "playwright";
 import { AI_ARTICLE_FLOW } from "../src/content/book-toc/flow/ai-articles.ts";
 import { GPU_ARTICLE_FLOW } from "../src/content/book-toc/flow/gpu-articles.ts";
+import { CLOUD_ARTICLE_FLOW } from "../src/content/book-toc/flow/cloud-articles.ts";
 
 const args = process.argv.slice(2);
 const opt = (name, fallback) => {
@@ -33,6 +34,7 @@ const progress = args.includes("--progress");
 const ledger = new Map([
   ...Object.entries(AI_ARTICLE_FLOW).map(([slug, entry]) => [`ai/${slug}`, entry.scenes]),
   ...Object.entries(GPU_ARTICLE_FLOW).map(([slug, entry]) => [`gpu/${slug}`, entry.scenes]),
+  ...Object.entries(CLOUD_ARTICLE_FLOW).map(([slug, entry]) => [`cloud/${slug}`, entry.scenes]),
 ]);
 if (args.includes("--ledger")) routes = [...ledger.keys()];
 if (!routes.length) {

@@ -99,7 +99,7 @@ let sceneCount = 0;
 try {
   const { ARTICLE_FLOWS, loadArticleSpec } = await server.ssrLoadModule(ledgerModule);
   const { BOOK_FLOWS } = await server.ssrLoadModule("/src/content/book-toc/flow/index.ts");
-  const { AI_BRANCHES: branches } = await server.ssrLoadModule("/src/content/book-toc/flow/ai-branches.ts");
+  const { BOOK_BRANCHES: branches } = await server.ssrLoadModule("/src/content/book-toc/flow/branches.ts");
   const { findBookNeighbors } = await server.ssrLoadModule("/src/content/book-toc/resolve.ts");
   const bookSpecIds = new Set(Object.values(BOOK_FLOWS).flatMap((entries) => Object.values(entries).map((e) => e.spec.id)));
   const seen = new Map();

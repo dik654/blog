@@ -40458,7 +40458,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Role-aligned cloud certification path",
     definition:
-      "목표 직무의 반복 업무와 현재 역량의 차이를 가장 많이 덮는 현행 시험을 먼저 고르는 경로입니다.",
+      "목표 직무의 반복 업무와 현재 역량의 차이를 가장 많이 덮는 현행 시험을 먼저 고르는 경로.",
     canonicalHref: "/cs/cloud/cloud-certification-roadmap-2026#names",
   },
   "cloud-portfolio-evidence-loop": {
@@ -40467,7 +40467,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Cloud portfolio evidence loop",
     definition:
-      "시험에서 배운 판단을 구축·장애·복구·비용 기록으로 남기고 오답을 다시 학습에 넣는 반복 과정입니다.",
+      "시험에서 배운 판단을 구축·장애·복구·비용 기록으로 남기고 오답을 다시 학습에 넣는 반복 과정.",
     canonicalHref: "/cs/cloud/cloud-certification-roadmap-2026#names",
   },
   "cloud-shared-responsibility-boundary": {
@@ -40476,7 +40476,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Cloud shared-responsibility boundary",
     definition:
-      "서비스 유형에 따라 공급자와 고객이 보호하고 운영할 기술 층을 나누되 데이터·계정·설정 책임은 고객에게 남기는 경계입니다.",
+      "서비스 유형에 따라 공급자와 고객이 보호하고 운영할 기술 층을 나누되 데이터·계정·설정 책임은 고객에게 남기는 경계다.",
     canonicalHref: "/cs/cloud/cloud-foundations-responsibility-regions#names",
   },
   "cloud-failure-scope-elasticity": {
@@ -40485,7 +40485,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Cloud failure scope and elasticity",
     definition:
-      "건물·가용 영역·리전처럼 장애 범위를 나누고 수요에 따라 자원 수를 늘리고 줄이는 설계입니다.",
+      "건물·가용 영역·리전처럼 장애 범위를 나누고 수요에 따라 자원 수를 늘리고 줄이는 설계다.",
     canonicalHref: "/cs/cloud/cloud-foundations-responsibility-regions#names",
   },
   "cloud-policy-evaluation": {
@@ -40494,7 +40494,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Cloud policy evaluation",
     definition:
-      "주체·행동·대상·조건과 상하위 정책의 명시적 거부·허용을 합쳐 실제 접근 결과를 내는 과정입니다.",
+      "주체·행동·대상·조건에 상하위 정책의 명시적 거부·허용을 합쳐 실제 접근 결과를 내는 과정이다.",
     canonicalHref: "/cs/cloud/cloud-identity-access-hierarchy#names",
   },
   "cloud-resource-hierarchy-scope": {
@@ -40503,7 +40503,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Cloud resource hierarchy and scope",
     definition:
-      "조직·계정 또는 테넌트·관리 그룹·구독·리소스 그룹·자원 계층에 정책과 역할이 미치는 범위를 정하는 구조입니다.",
+      "조직·계정 또는 테넌트·관리 그룹·구독·리소스 그룹·자원 계층에서 정책과 역할이 미치는 범위를 정하는 구조다.",
     canonicalHref: "/cs/cloud/cloud-identity-access-hierarchy#names",
   },
   "cloud-request-path": {
@@ -40512,7 +40512,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Cloud request path",
     definition:
-      "이름 해석부터 경로표·방화벽·부하 분산·백엔드·응답 경로까지 요청 한 건이 지나는 연결 사슬입니다.",
+      "이름 해석부터 경로표·방화벽·부하 분산·백엔드·응답 경로까지 요청 한 건이 지나는 연결 사슬이다.",
     canonicalHref: "/cs/cloud/cloud-networking-request-path#names",
   },
   "cloud-ingress-egress-separation": {
@@ -40521,7 +40521,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Cloud ingress–egress separation",
     definition:
-      "외부에서 시작한 연결을 받는 입구와 사설 자원이 외부로 시작하는 출구를 별도 경로와 정책으로 다루는 원칙입니다.",
+      "외부에서 시작한 연결을 받는 입구와 사설 자원이 외부로 시작하는 출구를 별도 경로와 정책으로 다루는 원칙이다.",
     canonicalHref: "/cs/cloud/cloud-networking-request-path#names",
   },
   "cloud-compute-unit-selection": {
@@ -95807,49 +95807,49 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cloud-portfolio-evidence-loop",
     relation: "produces",
     reason:
-      "Role-aligned cloud certification path의 결과를 실제 학습·운영 절차로 이어 가면 Cloud portfolio evidence loop이 됩니다.",
+      "Role-aligned cloud certification path의 결과를 실제 학습·운영 절차로 이어 가면 Cloud portfolio evidence loop이 된다.",
   },
   {
     from: "cloud-shared-responsibility-boundary",
     to: "cloud-failure-scope-elasticity",
     relation: "produces",
     reason:
-      "Cloud shared-responsibility boundary의 결과를 실제 학습·운영 절차로 이어 가면 Cloud failure scope and elasticity이 됩니다.",
+      "Cloud shared-responsibility boundary의 결과를 실제 학습·운영 절차로 이어 가면 Cloud failure scope and elasticity가 된다.",
   },
   {
     from: "cloud-shared-responsibility-boundary",
     to: "cloud-policy-evaluation",
     relation: "prerequisite",
     reason:
-      "계정과 데이터 접근은 관리형 서비스에서도 고객에게 남는 책임이라는 출발점을 알아야 Cloud policy evaluation 판단을 같은 요청 경로에 적용할 수 있습니다.",
+      "계정과 데이터 접근은 관리형 서비스에서도 고객에게 남는 책임이다. 이 출발점을 알아야 Cloud policy evaluation 판단을 같은 요청 경로에 적용할 수 있다.",
   },
   {
     from: "cloud-policy-evaluation",
     to: "cloud-resource-hierarchy-scope",
     relation: "produces",
     reason:
-      "Cloud policy evaluation의 결과를 실제 학습·운영 절차로 이어 가면 Cloud resource hierarchy and scope이 됩니다.",
+      "Cloud policy evaluation의 결과를 실제 학습·운영 절차로 이어 가면 Cloud resource hierarchy and scope이 된다.",
   },
   {
     from: "cloud-shared-responsibility-boundary",
     to: "cloud-request-path",
     relation: "prerequisite",
     reason:
-      "고객이 네트워크 경로와 접근 설정을 관리해야 한다는 책임 경계을 알아야 Cloud request path 판단을 같은 요청 경로에 적용할 수 있습니다.",
+      "네트워크 경로와 접근 설정은 고객이 관리해야 한다는 책임 경계를 알아야 Cloud request path 판단을 같은 요청 경로에 적용할 수 있다.",
   },
   {
     from: "cloud-request-path",
     to: "cloud-ingress-egress-separation",
     relation: "produces",
     reason:
-      "Cloud request path의 결과를 실제 학습·운영 절차로 이어 가면 Cloud ingress–egress separation이 됩니다.",
+      "Cloud request path의 결과를 실제 학습·운영 절차로 이어 가면 Cloud ingress–egress separation이 된다.",
   },
   {
     from: "cloud-failure-scope-elasticity",
     to: "cloud-compute-unit-selection",
     relation: "prerequisite",
     reason:
-      "수요와 장애 범위에 맞춰 실행 자원을 늘리고 나누는 기초을 알아야 Cloud compute unit selection 판단을 같은 요청 경로에 적용할 수 있습니다.",
+      "수요와 장애 범위에 맞춰 실행 자원을 늘리고 나누는 기초를 알아야 Cloud compute unit selection 판단을 같은 요청 경로에 적용할 수 있다.",
   },
   {
     from: "cloud-compute-unit-selection",
@@ -95863,7 +95863,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cloud-data-access-pattern",
     relation: "prerequisite",
     reason:
-      "저장 데이터의 복제 위치와 장애 범위를 구분하는 기초을 알아야 Cloud data access pattern 판단을 같은 요청 경로에 적용할 수 있습니다.",
+      "저장 데이터의 복제 위치와 장애 범위를 구분하는 기초를 알아야 Cloud data access pattern 판단을 같은 요청 경로에 적용할 수 있다.",
   },
   {
     from: "cloud-data-access-pattern",
@@ -95891,7 +95891,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "aws-clf-role-map",
     relation: "prerequisite",
     reason:
-      "CLF-C02 보안과 서비스 유형 문제의 공통 출발점을 알아야 AWS CLF-C02 role map 판단을 같은 요청 경로에 적용할 수 있습니다.",
+      "CLF-C02 보안과 서비스 유형 문제의 공통 출발점을 알아야 AWS CLF-C02 role map 판단을 같은 요청 경로에 적용할 수 있다.",
   },
   {
     from: "aws-clf-role-map",
@@ -95905,7 +95905,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "constraint-first-cloud-architecture",
     relation: "prerequisite",
     reason:
-      "한 사용자 요청이 DNS·입구·앱·데이터를 지나는 공통 경로을 알아야 Constraint-first cloud architecture 판단을 같은 요청 경로에 적용할 수 있습니다.",
+      "한 사용자 요청이 DNS·입구·앱·데이터를 지나는 공통 경로를 알아야 Constraint-first cloud architecture 판단을 같은 요청 경로에 적용할 수 있다.",
   },
   {
     from: "constraint-first-cloud-architecture",
@@ -95933,7 +95933,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "azure-resource-governance-map",
     relation: "prerequisite",
     reason:
-      "AZ-900 클라우드 개념과 서비스 유형의 공통 출발점을 알아야 Azure resource governance map 판단을 같은 요청 경로에 적용할 수 있습니다.",
+      "AZ-900 클라우드 개념과 서비스 유형의 공통 출발점을 알아야 Azure resource governance map 판단을 같은 요청 경로에 적용할 수 있다.",
   },
   {
     from: "azure-resource-governance-map",
@@ -96929,7 +96929,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "kubernetes-reconciliation-request-path", to: "kubelet-qos-oom-score-adj", relation: "prerequisite", reason: "Pod spec의 requests·limits가 QoS class를 정하고 kubelet이 그 class로 adj를 씁니다." },
   { from: "kubelet-qos-oom-score-adj", to: "linux-oom-badness-score", relation: "extends", reason: "커널 점수 식의 adj 항을 Kubernetes가 QoS class로 채워 노드 OOM의 희생 순서를 정합니다." },
   { from: "linux-uninterruptible-sleep-d-state", to: "disk-write-stall-signals", relation: "prerequisite", reason: "느린 디스크를 기다리는 프로세스가 D 상태로 load average에 잡힌다는 정의가 있어야 공간 밖의 쓰기 정지를 읽을 수 있습니다." },
-  { from: "cloud-request-path", to: "tcp-active-close-time-wait", relation: "prerequisite", reason: "이름·경로·허용 규칙을 지난 요청이 TCP 연결 하나로 열린다는 그림 위에서 연결을 닫는 단계를 봅니다." },
+  { from: "cloud-request-path", to: "tcp-active-close-time-wait", relation: "prerequisite", reason: "이름·경로·허용 규칙을 지난 요청이 TCP 연결 하나로 열린다는 그림 위에서 연결을 닫는 단계를 본다." },
   { from: "tcp-active-close-time-wait", to: "ephemeral-port-exhaustion", relation: "produces", reason: "먼저 끊은 클라이언트가 4-tuple을 60초 붙잡으므로 짧은 연결을 많이 열면 출발 포트가 바닥납니다." },
   { from: "little-law-stable-system", to: "ephemeral-port-exhaustion", relation: "prerequisite", reason: "묶인 포트 수 = 초당 새 연결 × TIME_WAIT 60초는 Little 법칙을 TIME_WAIT 상태에 적용한 것이다." },
   { from: "ephemeral-port-exhaustion", to: "tcp-connect-source-port-selection", relation: "extends", reason: "고갈이 실제로 EADDRNOTAVAIL이 되는 지점은 connect()의 포트 순회입니다." },

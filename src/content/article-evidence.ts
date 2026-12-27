@@ -21227,13 +21227,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 가이드",
       label: "AWS Certification Exam Guides",
       href: "https://docs.aws.amazon.com/aws-certification/latest/examguides/",
-      note: "현행 AWS 시험 코드와 역할별 공식 범위를 확인합니다.",
+      note: "현행 AWS 시험 코드와 역할별 공식 범위를 확인한다.",
     },
     {
       kind: "공식 문서",
       label: "Microsoft Learn · AI-200 study guide",
       href: "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-200",
-      note: "현행 AI-200의 개발자 역할과 네 영역을 확인합니다.",
+      note: "현행 AI-200의 개발자 역할과 네 영역을 확인한다.",
     },
   ],
   "cloud/cloud-foundations-responsibility-regions": [
@@ -21241,13 +21241,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 가이드",
       label: "AWS Shared Security Responsibility Model",
       href: "https://docs.aws.amazon.com/whitepapers/latest/navigating-gdpr-compliance/shared-security-responsibility-model.html",
-      note: "클라우드 자체와 클라우드 안의 보안 책임을 구분합니다.",
+      note: "클라우드 자체와 클라우드 안의 보안 책임을 구분한다.",
     },
     {
       kind: "공식 문서",
       label: "Microsoft Learn · Shared responsibility in the cloud",
       href: "https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility",
-      note: "IaaS·PaaS·SaaS에 따라 책임 층이 이동하는 표를 확인합니다.",
+      note: "IaaS·PaaS·SaaS에 따라 책임 층이 이동하는 표를 확인한다.",
     },
   ],
   "cloud/kubernetes-network-packet-path": [
@@ -21441,13 +21441,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 가이드",
       label: "AWS IAM security best practices",
       href: "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
-      note: "임시 자격·최소 권한·다중 인증과 접근 검토 원칙을 확인합니다.",
+      note: "임시 자격·최소 권한·다중 인증과 접근 검토 원칙을 확인한다.",
     },
     {
       kind: "공식 문서",
       label: "Microsoft Learn · Azure RBAC overview",
       href: "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview",
-      note: "보안 주체·역할 정의·범위의 조합을 확인합니다.",
+      note: "보안 주체·역할 정의·범위의 조합을 확인한다.",
     },
   ],
   "cloud/cloud-networking-request-path": [
@@ -21455,13 +21455,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 가이드",
       label: "AWS · Route tables for your VPC",
       href: "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html",
-      note: "목적지 주소에 따른 다음 경로 선택을 확인합니다.",
+      note: "목적지 주소에 따른 다음 경로 선택을 확인한다.",
     },
     {
       kind: "공식 문서",
       label: "Microsoft Learn · Virtual network traffic routing",
       href: "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview",
-      note: "시스템·사용자 정의 경로와 다음 홉을 확인합니다.",
+      note: "시스템·사용자 정의 경로와 다음 홉을 확인한다.",
     },
   ],
   "cloud/cloud-compute-selection": [
