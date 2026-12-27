@@ -8,6 +8,7 @@ import { LAW_BOOK_FLOW } from "./law.ts";
 import { ECONOMICS_BOOK_FLOW } from "./economics.ts";
 import { GPU_BOOK_FLOW } from "./gpu.ts";
 import { FINANCE_BOOK_FLOW } from "./finance.ts";
+import { P2P_BOOK_FLOW } from "./p2p.ts";
 import { flowKey, type BookFlowEntry, type FlowLayer } from "./types.ts";
 
 export * from "./types.ts";
@@ -23,6 +24,7 @@ export const BOOK_FLOWS: Readonly<Record<string, Readonly<Record<string, BookFlo
   scarcity: ECONOMICS_BOOK_FLOW,
   gpu: GPU_BOOK_FLOW,
   markets: FINANCE_BOOK_FLOW,
+  p2p: P2P_BOOK_FLOW,
 };
 
 export function getBookFlow(category: string, layer: FlowLayer, id: string): BookFlowEntry | undefined {

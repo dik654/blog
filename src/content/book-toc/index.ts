@@ -8,6 +8,7 @@ import { LAW_BOOK } from "./law";
 import { ECONOMICS_BOOK } from "./economics";
 import { GPU_BOOK } from "./gpu";
 import { FINANCE_BOOK } from "./finance";
+import { P2P_BOOK } from "./p2p";
 import type { CategoryBook } from "./types";
 
 /** 책 목차로 첫 화면을 여는 카테고리. 원장은 이 폴더 한 곳입니다. */
@@ -22,6 +23,7 @@ export const CATEGORY_BOOKS: Readonly<Partial<Record<string, CategoryBook>>> = {
   scarcity: ECONOMICS_BOOK,
   gpu: GPU_BOOK,
   markets: FINANCE_BOOK,
+  p2p: P2P_BOOK,
 };
 
 export function getCategoryBook(category: string): CategoryBook | undefined {
