@@ -3,9 +3,9 @@
   "note": "이 파일은 전수 개편의 작업 목록입니다. 실제 import closure 안의 전용 viz 파일과 inline SVG·canvas, 코드 발췌, 외부 근거를 서로 나눠 셉니다. 각 신호는 검토 우선순위를 정할 뿐 설명 품질이나 애니메이션 필요 여부를 자동 판정하지 않습니다.",
   "summary": {
     "publicArticles": 1150,
-    "architectureCandidates": 181,
+    "architectureCandidates": 180,
     "dedicatedVisuals": 1150,
-    "inlineVisuals": 882,
+    "inlineVisuals": 881,
     "customVisuals": 1150,
     "animatedMechanisms": 1037,
     "architectureWithoutAnimation": 10,
@@ -13330,7 +13330,7 @@
     {
       "route": "gpu/cuda-compilation-and-isa-analysis",
       "publicPath": "cs/gpu/cuda-compilation-and-isa-analysis",
-      "title": "CUDA 컴파일: 덧셈 하나가 GPU 명령이 되는 과정",
+      "title": "CUDA에서 덧셈 하나가 GPU 명령이 되는 과정",
       "sourcePath": "src/pages/articles/gpu/cuda-compilation-and-isa-analysis.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -13362,7 +13362,7 @@
     {
       "route": "gpu/cuda-matrix-multiply",
       "publicPath": "cs/gpu/cuda-matrix-multiply",
-      "title": "CUDA 행렬곱: C[1,2]=70에서 tiled GEMM release까지",
+      "title": "CUDA 행렬곱에서 한 번 읽은 값을 여러 칸에 쓰는 법",
       "sourcePath": "src/pages/articles/gpu/cuda-matrix-multiply.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -13410,7 +13410,7 @@
     {
       "route": "gpu/cuda-register-pressure",
       "publicPath": "cs/gpu/cuda-register-pressure",
-      "title": "GPU 레지스터: 보존할 값이 실행 자리와 시간을 바꾸는 과정",
+      "title": "GPU 레지스터에 보관할 값이 늘면 실행 시간은 어떻게 달라질까?",
       "sourcePath": "src/pages/articles/gpu/cuda-register-pressure.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -13442,7 +13442,7 @@
     {
       "route": "gpu/cuda-sync-streams",
       "publicPath": "cs/gpu/cuda-sync-streams",
-      "title": "CUDA 동기화와 스트림: 같은 값을 안전하게 넘기며 작업 겹치기",
+      "title": "CUDA 스트림으로 복사와 계산을 안전하게 겹치는 법",
       "sourcePath": "src/pages/articles/gpu/cuda-sync-streams.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -13922,10 +13922,10 @@
     {
       "route": "gpu/gpu-arch-hopper",
       "publicPath": "cs/gpu/gpu-arch-hopper",
-      "title": "Hopper 아키텍처: SM, TMA, Cluster",
+      "title": "호퍼 GPU에서 행렬 조각을 옮기고 함께 계산하는 과정",
       "sourcePath": "src/pages/articles/gpu/gpu-arch-hopper.tsx",
       "locationMap": "global:ArticleOnboarding",
-      "architectureCandidate": true,
+      "architectureCandidate": false,
       "hasDedicatedVisual": true,
       "hasInlineVisual": true,
       "hasCustomVisual": true,
@@ -14018,7 +14018,7 @@
     {
       "route": "gpu/gpu-memory-hierarchy-and-roofline",
       "publicPath": "cs/gpu/gpu-memory-hierarchy-and-roofline",
-      "title": "GPU memory hierarchy 와 roofline: 네 가지 bound",
+      "title": "GPU 메모리 계층과 루프라인으로 구별하는 네 가지 병목",
       "sourcePath": "src/pages/articles/gpu/gpu-memory-hierarchy-and-roofline.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -14098,7 +14098,7 @@
     {
       "route": "gpu/hbm-stack-and-memory-requests",
       "publicPath": "cs/gpu/hbm-stack-and-memory-requests",
-      "title": "HBM 적층 구조에서 코드의 메모리 요청까지",
+      "title": "HBM에서 배열의 값을 읽는 과정",
       "sourcePath": "src/pages/articles/gpu/hbm-stack-and-memory-requests.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -14562,7 +14562,7 @@
     {
       "route": "gpu/sm-warp-scheduling-and-issue",
       "publicPath": "cs/gpu/sm-warp-scheduling-and-issue",
-      "title": "GPU 명령 발행: 배치된 일과 지금 시작할 수 있는 일",
+      "title": "워프가 명령을 내보낼 수 있는 세 가지 조건",
       "sourcePath": "src/pages/articles/gpu/sm-warp-scheduling-and-issue.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -14610,7 +14610,7 @@
     {
       "route": "gpu/warp-stall-reasons-and-issue-utilization",
       "publicPath": "cs/gpu/warp-stall-reasons-and-issue-utilization",
-      "title": "Warp stall reason 읽기: scoreboard, barrier, not selected, issue slot",
+      "title": "워프 대기 표본과 명령 발행률로 병목을 찾는 법",
       "sourcePath": "src/pages/articles/gpu/warp-stall-reasons-and-issue-utilization.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -15730,7 +15730,7 @@
     {
       "route": "markets/credit-event-auction-orders-and-base-correlation-history",
       "publicPath": "finance/markets/credit-event-auction-orders-and-base-correlation-history",
-      "title": "1억200만 달러 주문이 91.5를 만든 법: CDS 경매·베이스 상관 이력",
+      "title": "DISH DBS 경매에서 매도 잔량 1억 200만 달러를 채운 가격 91.5",
       "sourcePath": "src/pages/articles/markets/derivatives/credit-event-auction-orders-and-base-correlation-history.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -15970,7 +15970,7 @@
     {
       "route": "markets/equity-dispersion-pnl-attribution-and-rebalancing-costs",
       "publicPath": "finance/markets/equity-dispersion-pnl-attribution-and-rebalancing-costs",
-      "title": "디스퍼전 하루 손익을 해부한다: 베가·감마·리밸런싱 비용",
+      "title": "디스퍼전 거래의 하루 손익을 베가와 감마, 집행비용으로 설명한다",
       "sourcePath": "src/pages/articles/markets/derivatives/equity-dispersion-pnl-attribution-and-rebalancing-costs.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -16178,7 +16178,7 @@
     {
       "route": "markets/livestock-futures-live-delivery-and-cash-settlement",
       "publicPath": "finance/markets/livestock-futures-live-delivery-and-cash-settlement",
-      "title": "소 4만 파운드와 5만 파운드 계약: 축산 선물의 실물·현금정산",
+      "title": "생우 4만 파운드의 실물인도와 비육우 5만 파운드의 현금정산",
       "sourcePath": "src/pages/articles/markets/derivatives/livestock-futures-live-delivery-and-cash-settlement.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -16194,7 +16194,7 @@
     {
       "route": "markets/lme-metals-warrants-quality-storage-and-load-out",
       "publicPath": "finance/markets/lme-metals-warrants-quality-storage-and-load-out",
-      "title": "아연 25톤을 꺼내는 법: LME 워런트·보관료·출고",
+      "title": "아연 25톤의 전자 워런트와 창고 출고 절차",
       "sourcePath": "src/pages/articles/markets/derivatives/lme-metals-warrants-quality-storage-and-load-out.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -16450,7 +16450,7 @@
     {
       "route": "markets/singapore-derivatives-records-complaints-and-tax-ledger",
       "publicPath": "finance/markets/singapore-derivatives-records-complaints-and-tax-ledger",
-      "title": "거래가 끝난 뒤 남는 일: 싱가포르 파생상품 기록·민원·GST",
+      "title": "싱가포르 파생상품 거래 뒤에 남는 기록과 민원, GST 신고",
       "sourcePath": "src/pages/articles/markets/derivatives/singapore-derivatives-records-complaints-and-tax-ledger.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -16562,7 +16562,7 @@
     {
       "route": "markets/wti-crude-oil-cushing-storage-pipeline-and-delivery",
       "publicPath": "finance/markets/wti-crude-oil-cushing-storage-pipeline-and-delivery",
-      "title": "1천 배럴이 쿠싱에서 움직이는 법: WTI 저장·송유관·실물인도",
+      "title": "WTI 원유 1천 배럴을 쿠싱에서 인도하는 절차",
       "sourcePath": "src/pages/articles/markets/derivatives/wti-crude-oil-cushing-storage-pipeline-and-delivery.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": true,
@@ -16674,12 +16674,12 @@
     {
       "route": "p2p/content-addressing",
       "publicPath": "cs/p2p/content-addressing",
-      "title": "Content Addressing: hello에서 최신 project root까지",
+      "title": "hello의 내용 주소에서 프로젝트의 최신 버전까지",
       "sourcePath": "src/pages/articles/p2p/content-addressing.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
       "hasDedicatedVisual": true,
-      "hasInlineVisual": true,
+      "hasInlineVisual": false,
       "hasCustomVisual": true,
       "hasAnimatedMechanism": true,
       "hasRecursiveLocator": false,
@@ -17618,7 +17618,7 @@
     {
       "route": "property/commercial-lease-and-rent",
       "publicPath": "economics/property/commercial-lease-and-rent",
-      "title": "상가 임대는 공간만이 아니라 기간과 나갈 때의 상태를 사는 계약이다",
+      "title": "상가 임대차에서 월세와 보증금, 원상복구를 구분하는 법",
       "sourcePath": "src/pages/articles/property/commercial-lease-and-rent.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -17634,7 +17634,7 @@
     {
       "route": "property/land-development-residual",
       "publicPath": "economics/property/land-development-residual",
-      "title": "땅값은 허가 뒤 팔 수 있는 것에서 공사비와 시간을 거꾸로 뺀다",
+      "title": "완공 뒤 받을 돈에서 땅값과 취득 비용을 거꾸로 구하는 법",
       "sourcePath": "src/pages/articles/property/land-development-residual.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -17650,7 +17650,7 @@
     {
       "route": "property/shop-closure-and-restoration",
       "publicPath": "economics/property/shop-closure-and-restoration",
-      "title": "폐업은 문을 닫는 날이 아니라 보증금과 채무를 정산하는 과정이다",
+      "title": "가게를 닫은 뒤 보증금과 남은 채무를 정산하는 법",
       "sourcePath": "src/pages/articles/property/shop-closure-and-restoration.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -17666,7 +17666,7 @@
     {
       "route": "property/shop-transfer-and-goodwill",
       "publicPath": "economics/property/shop-transfer-and-goodwill",
-      "title": "가게를 양도할 때 넘기는 것은 하나의 가게가 아니라 서로 다른 권리들이다",
+      "title": "가게를 넘길 때 시설과 재고, 공간을 쓸 권리를 따로 보는 이유",
       "sourcePath": "src/pages/articles/property/shop-transfer-and-goodwill.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -17906,7 +17906,7 @@
     {
       "route": "risk/capital-requirements-and-systemic-risk",
       "publicPath": "finance/risk/capital-requirements-and-systemic-risk",
-      "title": "은행에만 미리 자본을 쌓으라고 하는 이유는 손실이 번지기 때문입니다",
+      "title": "은행에 자본을 미리 쌓게 하는 이유와 손실이 번지는 경로",
       "sourcePath": "src/pages/articles/risk/capital-requirements-and-systemic-risk.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -17922,7 +17922,7 @@
     {
       "route": "risk/margin-collateral-and-leverage",
       "publicPath": "finance/risk/margin-collateral-and-leverage",
-      "title": "담보와 증거금은 최종 손익보다 먼저 현금을 요구한다",
+      "title": "담보와 증거금 때문에 최종 손익을 알기 전에 현금이 필요한 이유",
       "sourcePath": "src/pages/articles/risk/margin-collateral-and-leverage.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
@@ -17938,7 +17938,7 @@
     {
       "route": "risk/risk-diversification-and-pricing",
       "publicPath": "finance/risk/risk-diversification-and-pricing",
-      "title": "나눠서 없앨 수 있는 위험에는 아무도 대가를 주지 않습니다",
+      "title": "분산투자로 줄어드는 위험과 요구 수익률을 정하는 위험",
       "sourcePath": "src/pages/articles/risk/risk-diversification-and-pricing.tsx",
       "locationMap": "global:ArticleOnboarding",
       "architectureCandidate": false,
