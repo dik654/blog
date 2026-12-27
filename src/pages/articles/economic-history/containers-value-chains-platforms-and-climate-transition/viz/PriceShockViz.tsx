@@ -19,10 +19,10 @@ const AXIS = 112;
 const SHOCK_FREIGHT = 16;
 
 const SCENES = [
-  { label: "기준 장부", summary: "35+8+15+12+20+10 = 100", freight: 8, price: 100, note: "판매가 100이 여섯 몫으로 나뉩니다. 여러 나라와 기업이 한 가격 안에서 서로 다른 몫을 가집니다. 숫자는 실제 상품 통계가 아니라 설명용 가정입니다." },
-  { label: "운송·보험이 16이 됩니다", summary: "총비용 108 · 가격 100", freight: SHOCK_FREIGHT, price: 100, note: "항로 우회와 보험료 상승으로 운송·보험만 8에서 16이 되고 다른 몫은 그대로 둡니다. 비용 막대가 판매가 100 선을 8만큼 넘습니다." },
-  { label: "판매가를 100으로 지키면", summary: "누군가 8을 줄이거나 떠안음", freight: SHOCK_FREIGHT, price: 100, note: "누군가의 몫을 8 줄이거나 그만큼 손실을 떠안아야 합니다. 글은 그게 누구인지 정하지 않습니다. 점선 칸은 넘친 자리일 뿐, 그 밑의 초록 몫을 줄인다는 뜻이 아닙니다." },
-  { label: "판매가를 108로 올리면", summary: "소비자가 8을 더 냄", freight: SHOCK_FREIGHT, price: 108, note: "소비자가 8을 부담합니다. 다만 수요가 줄 수 있습니다. 얼마나 줄지는 글에 수치가 없어 그리지 않았습니다." },
+  { label: "기준 장부", summary: "35+8+15+12+20+10 = 100", freight: 8, price: 100, note: "판매가 100이 여섯 몫으로 나뉘어, 여러 나라와 기업이 한 가격 안에서 서로 다른 몫을 가진다. 숫자는 실제 상품 통계가 아니라 설명용 가정이다." },
+  { label: "운송·보험이 16이 된다", summary: "총비용 108 · 가격 100", freight: SHOCK_FREIGHT, price: 100, note: "항로 우회와 보험료 상승으로 운송·보험만 8에서 16이 되고 다른 몫은 그대로 둔다. 그러면 비용 막대가 판매가 100 선을 8만큼 넘는다." },
+  { label: "판매가를 100으로 지키면", summary: "누군가 8을 줄이거나 떠안음", freight: SHOCK_FREIGHT, price: 100, note: "누군가의 몫을 8 줄이거나 그만큼 손실을 떠안아야 한다. 그게 누구인지는 이 글이 정하지 않는다. 점선 칸은 넘친 자리일 뿐, 그 밑의 초록 몫을 줄인다는 뜻이 아니다." },
+  { label: "판매가를 108로 올리면", summary: "소비자가 8을 더 냄", freight: SHOCK_FREIGHT, price: 108, note: "소비자가 8을 부담한다. 다만 수요가 줄 수 있는데, 얼마나 줄지는 글에 수치가 없어 그리지 않았다." },
 ] as const;
 
 const pct = (value: number) => `${(value / AXIS) * 100}%`;
@@ -31,8 +31,8 @@ export default function PriceShockViz() {
   return (
     <SceneShell
       eyebrow="판매가 100의 장부"
-      title="운송비 8이 16이 되면 막대가 가격선을 넘습니다"
-      description="막대 길이는 금액에 비례하고 세로 점선이 판매가입니다. 3절의 설명용 가정 숫자를 그대로 썼습니다."
+      title="운송비 8이 16이 되면 막대가 가격선을 넘는다"
+      description="막대 길이는 금액에 비례하고 세로 점선이 판매가다. 3절의 설명용 가정 숫자를 그대로 썼다."
       ariaLabel="판매가 100의 여섯 몫, 운송·보험 8에서 16 충격, 가격 유지와 인상 두 갈래"
       scenes={SCENES}
       render={(active) => {

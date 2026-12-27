@@ -17,13 +17,13 @@ const CELLS = PARTS.flatMap((part, partIndex) => Array.from({ length: part.value
 const RECORDED = 30;
 
 const SCENES = [
-  { label: "창고에 곡물 100바구니", summary: "100", shown: 0, gap: false, note: "칸 하나가 곡물 한 바구니입니다. 다섯 몫은 설명용 가정이고 특정 도시의 실측 배급표가 아닙니다." },
-  { label: "농민·노동자 배급", summary: "40", shown: 1, gap: false, note: "가장 큰 몫 40이 농민과 노동자에게 갑니다." },
-  { label: "장인", summary: "40 + 20 = 60", shown: 2, gap: false, note: "농사 밖의 일을 하는 장인에게 20을 배급합니다." },
-  { label: "사원·의례", summary: "60 + 15 = 75", shown: 3, gap: false, note: "사원과 의례에 15가 갑니다." },
-  { label: "관리·전령", summary: "75 + 10 = 85", shown: 4, gap: false, note: "관리와 전령(소식과 문서를 나르는 사람)에게 10이 갑니다." },
-  { label: "흉년과 파종 비축", summary: "85 + 15 = 100", shown: 5, gap: false, note: "남은 15는 흉년과 다음 파종을 위해 비축합니다. 합은 100이지만 오늘 먹는 양, 공공 의무, 다음 계절의 권리가 섞여 있습니다." },
-  { label: "노동자 배급을 30으로 적으면", summary: "40 − 30 = 10", shown: 5, gap: true, note: "서기관이 40이 아니라 30으로 기록하면 점선 칸 10이 장부에는 남은 것으로 보이고, 노동자에게는 부족으로 돌아옵니다. 잘못인지 횡령인지 단위 차이인지 가리려면 계량 표준·인장·다른 증인·재판 절차가 필요합니다." },
+  { label: "창고에 곡물 100바구니", summary: "100", shown: 0, gap: false, note: "칸 하나가 곡물 한 바구니다. 다섯 몫은 설명용 가정이고 특정 도시의 실측 배급표가 아니다." },
+  { label: "농민·노동자 배급", summary: "40", shown: 1, gap: false, note: "가장 큰 몫 40은 농민과 노동자에게 간다." },
+  { label: "장인", summary: "40 + 20 = 60", shown: 2, gap: false, note: "농사 밖의 일을 하는 장인에게 20을 배급한다." },
+  { label: "사원·의례", summary: "60 + 15 = 75", shown: 3, gap: false, note: "사원과 의례에는 15가 간다." },
+  { label: "관리·전령", summary: "75 + 10 = 85", shown: 4, gap: false, note: "관리와 전령(소식과 문서를 나르는 사람)의 몫은 10이다." },
+  { label: "흉년과 파종 비축", summary: "85 + 15 = 100", shown: 5, gap: false, note: "남은 15는 흉년과 다음 파종을 위해 비축한다. 합은 100이지만 오늘 먹는 양, 공공 의무, 다음 계절의 권리가 섞여 있다." },
+  { label: "노동자 배급을 30으로 적으면", summary: "40 − 30 = 10", shown: 5, gap: true, note: "서기관이 40이 아니라 30으로 기록하면 점선 칸 10이 장부에는 남은 것으로 보이고, 노동자에게는 부족으로 돌아온다. 잘못인지 횡령인지 단위 차이인지 가리려면 계량 표준·인장·다른 증인·재판 절차가 필요하다." },
 ] as const;
 
 const COLS = 10;
@@ -35,8 +35,8 @@ export default function RationSplitViz() {
   return (
     <SceneShell
       eyebrow="설명용 배급 장부"
-      title="곡물 100바구니를 다섯 몫으로 나눕니다"
-      description="칸 하나가 한 바구니입니다. 몫의 크기는 설명용 가정이며, 칸 안 글자는 아래 목록 왼쪽 표시와 같습니다."
+      title="곡물 100바구니를 나누는 다섯 몫"
+      description="칸 하나가 한 바구니다. 몫의 크기는 설명용 가정이며, 칸 안 글자는 아래 목록 왼쪽 표시와 같다."
       ariaLabel="곡물 100바구니가 노동자, 장인, 사원, 관리와 전령, 비축으로 나뉘고 노동자 배급이 30으로 잘못 기록될 때 생기는 차이"
       scenes={SCENES}
       render={(active) => {

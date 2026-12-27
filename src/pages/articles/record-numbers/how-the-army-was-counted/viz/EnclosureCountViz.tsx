@@ -7,7 +7,7 @@ const SCENES = [
   "1만 명 모으기",
   "담 쌓기",
   "채우고 비우기",
-  "170번",
+  "170개",
 ] as const;
 
 const PEN = "#0ea5e9";
@@ -20,10 +20,10 @@ export default function EnclosureCountViz() {
   const s = scenes.active;
 
   const NOTES = [
-    `첫 단계는 1만 명을 한곳에 모으고 할 수 있는 만큼 빽빽하게 세우는 것입니다. 이 1만 명을 어떻게 세었는지는 사료에 적혀 있지 않습니다. 절차의 출발점이 이미 다른 방법으로 얻은 수라는 뜻입니다.`,
-    `모인 사람들 바깥으로 원을 두르고, 1만 명을 나가게 한 뒤 그 원의 둘레에 거친 돌로 담을 쌓습니다. 담의 높이는 사람의 배꼽까지입니다. 여기서 눈금 하나가 만들어집니다. 이 담 안의 공간이 곧 1만 명이라는 단위가 됩니다.`,
-    `다음부터는 사람을 세지 않습니다. 다른 사람들을 그 안으로 들여보내 공간을 채우고, 다 차면 내보내고 다시 채웁니다. 세는 사람이 하는 일은 사람을 헤아리는 것이 아니라 채움이 몇 번이었는지를 헤아리는 것입니다.`,
-    `육군 전체가 170만으로 나왔습니다. 눈금이 1만이므로 이 수는 채움 170번을 뜻합니다. 그러니까 기록된 것은 사람 1,700,000명을 헤아린 결과가 아니라 1만 단위를 170번 적용한 결과이고, 두 가지는 정확도가 다릅니다.`,
+    `첫 단계에서는 1만 명을 한곳에 모아 할 수 있는 만큼 빽빽하게 세운다. 이 1만 명을 어떻게 세었는지는 사료에 없으니, 절차의 출발점은 이미 다른 방법으로 얻은 수인 셈이다.`,
+    `모인 사람들 바깥으로 원을 두르고, 1만 명을 내보낸 뒤 원의 둘레에 거친 돌로 배꼽 높이의 담을 쌓는다. 여기서 눈금 하나가 만들어져, 담 안의 공간이 곧 1만 명이라는 단위가 된다.`,
+    `다음부터는 사람을 세지 않는다. 다른 사람들을 그 안으로 들여보내 채우고, 다 차면 내보내고 다시 채운다. 사료는 채우기를 되풀이해 모두 셌다고 적을 뿐 채운 횟수는 적지 않는다.`,
+    `육군 전체는 170만으로 나왔다. 눈금이 1만이니 이 글의 나눗셈으로는 1만 단위 170개다. 170만은 사람 1,700,000명을 하나씩 헤아린 결과가 아니라 1만 단위로 된 수여서, 두 가지는 정확도가 다르다.`,
   ] as const;
 
   // 담 안을 채운 사람들. 원(cx 118, cy 92, r 56) 안에 들어가도록 가운데 정렬합니다.
@@ -35,16 +35,16 @@ export default function EnclosureCountViz() {
   return (
     <VizFrame
       eyebrow="세는 절차"
-      title="사람을 헤아리는 대신 1만 명이 들어가는 공간을 만들어 몇 번 찼는지를 헤아렸습니다"
-      description="1만 명을 빽빽하게 세우고 그 둘레에 배꼽 높이의 담을 쌓아 눈금을 만든 뒤, 남은 사람들을 그 안에 넣고 비우기를 반복했습니다."
-      note="절차와 170만이라는 수는 헤로도토스 『역사』 7권 60절의 것입니다. Macaulay 영역본으로 읽었습니다."
+      title="사람을 하나씩 세는 대신, 1만 명이 들어가는 공간을 채워 가며 셌다"
+      description="1만 명을 빽빽하게 세우고 그 둘레에 배꼽 높이의 담을 쌓아 눈금을 만든 뒤, 남은 사람들을 넣고 비우기를 되풀이했다."
+      note="절차와 170만이라는 수는 헤로도토스 『역사』 7권 60절에 있다. Macaulay 영역본으로 읽었다."
     >
       <div
         id={scenes.playbackId}
         data-viz-canvas
         tabIndex={0}
         role="group"
-        aria-label="1만 명이 들어가는 담을 만들어 채움 횟수를 헤아리는 절차를 보이는 그림"
+        aria-label="1만 명이 들어가는 담을 만들어 채워 가며 세는 절차를 보이는 그림"
         onKeyDown={scenes.onKeyDown}
         className="flex h-[min(30rem,calc(100svh-15rem))] min-h-[23rem] min-w-0 flex-col overflow-y-auto outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >
@@ -110,7 +110,7 @@ export default function EnclosureCountViz() {
                     ? "둘레에 담을 쌓아 눈금을 고정"
                     : s === 2
                       ? "채우고 내보내고 다시 채움"
-                      : "채움 횟수가 수가 됨"}
+                      : "1만 단위가 수가 됨"}
               </text>
 
               {/* 오른쪽 설명 */}
@@ -124,7 +124,7 @@ export default function EnclosureCountViz() {
                     이 1만 명을 무엇으로 세었는지
                   </text>
                   <text x={216} y={92} fontSize={7.5} fill={MUTED}>
-                    절차의 출발점이 다른 방법에서 옵니다
+                    출발점은 다른 방법에서 온다
                   </text>
                 </g>
               )}
@@ -133,13 +133,13 @@ export default function EnclosureCountViz() {
                 <g>
                   <rect x={204} y={46} width={256} height={56} rx={4} fill={WALL} opacity={0.12} stroke={WALL} strokeWidth={1.25} />
                   <text x={216} y={62} fontSize={8} fontWeight={700} fill={INK}>
-                    여기서 단위가 만들어집니다
+                    여기서 단위가 생긴다
                   </text>
                   <text x={216} y={78} fontSize={7.5} fill={INK}>
                     담 안의 공간 = 1만 명
                   </text>
                   <text x={216} y={92} fontSize={7.5} fill={INK}>
-                    한 번 쌓은 뒤로는 바뀌지 않습니다
+                    한 번 쌓은 뒤로는 그대로다
                   </text>
                 </g>
               )}
@@ -158,7 +158,7 @@ export default function EnclosureCountViz() {
                     …
                   </text>
                   <text x={214} y={96} fontSize={8} fill={INK}>
-                    세는 대상이 사람에서 채움으로 바뀝니다
+                    세는 대상이 사람에서 채움으로 바뀐다
                   </text>
                 </g>
               )}
@@ -170,25 +170,25 @@ export default function EnclosureCountViz() {
                     적힌 수 · 육군 전체 170만
                   </text>
                   <text x={216} y={78} fontSize={7.5} fill={INK}>
-                    1만 × 170번 = 1,700,000
+                    1만 × 170개 = 1,700,000
                   </text>
                   <text x={216} y={92} fontSize={7.5} fill={INK}>
-                    사람을 하나하나 헤아린 수가 아닙니다
+                    사람을 하나하나 헤아린 수는 아니다
                   </text>
                   <text x={216} y={105} fontSize={7.5} fill={MUTED}>
-                    세어진 것은 채움의 횟수입니다
+                    170은 이 글의 나눗셈이다
                   </text>
                 </g>
               )}
 
               <text x={204} y={184} fontSize={8} fontWeight={700} fill={INK}>
                 {s === 0
-                  ? "출발점의 1만은 다른 방법으로 얻은 수입니다"
+                  ? "출발점의 1만은 다른 방법으로 얻었다"
                   : s === 1
-                    ? "눈금을 만드는 일과 세는 일이 분리됩니다"
+                    ? "눈금 만들기와 세기가 나뉜다"
                     : s === 2
-                      ? "반복할 때 드는 품이 사람 수에 비례하지 않습니다"
-                      : "기록된 수의 해상도는 1만입니다"}
+                      ? "한 번 채우는 품은 전체 인원과 무관하다"
+                      : "기록된 수의 해상도는 1만이다"}
               </text>
             </svg>
           </div>

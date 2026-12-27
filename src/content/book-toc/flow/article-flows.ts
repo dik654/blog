@@ -5,6 +5,11 @@ import { MARKET_FAILURE_ARTICLE_FLOW } from "./market-failure-articles.ts";
 import { PRICES_ARTICLE_FLOW } from "./prices-articles.ts";
 import { SCARCITY_ARTICLE_FLOW } from "./scarcity-articles.ts";
 import { SAAS_ARTICLE_FLOW } from "./saas-articles.ts";
+import { TESTIMONY_ARTICLE_FLOW } from "./testimony-articles.ts";
+import { RECORD_NUMBERS_ARTICLE_FLOW } from "./record-numbers-articles.ts";
+import { INFERENCE_FROM_SOURCES_ARTICLE_FLOW } from "./inference-from-sources-articles.ts";
+import { GLOBAL_HISTORY_ARTICLE_FLOW } from "./global-history-articles.ts";
+import { ECONOMIC_HISTORY_ARTICLE_FLOW } from "./economic-history-articles.ts";
 import { AI_ARTICLE_FLOW, type ArticleFlowEntry } from "./ai-articles.ts";
 import { CLOUD_ARTICLE_FLOW } from "./cloud-articles.ts";
 import { GPU_ARTICLE_FLOW } from "./gpu-articles.ts";
@@ -29,4 +34,9 @@ export const ARTICLE_FLOWS: Readonly<Record<string, Readonly<Record<string, Arti
   money: MONEY_ARTICLE_FLOW,
   banking: BANKING_ARTICLE_FLOW,
   p2p: P2P_ARTICLE_FLOW,
+  testimony: TESTIMONY_ARTICLE_FLOW,
+  "record-numbers": RECORD_NUMBERS_ARTICLE_FLOW,
+  "inference-from-sources": INFERENCE_FROM_SOURCES_ARTICLE_FLOW,
+  "global-history": GLOBAL_HISTORY_ARTICLE_FLOW,
+  "economic-history": ECONOMIC_HISTORY_ARTICLE_FLOW,
 };

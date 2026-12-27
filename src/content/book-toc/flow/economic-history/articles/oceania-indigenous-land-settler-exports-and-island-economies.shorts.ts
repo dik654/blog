@@ -1,0 +1,191 @@
+// 장면 1 overview, 2 black-box, 3 case, 4 picture, 5 need, 6 names,
+// 장면 7 mechanism, 8 source, 9 comparison, 10 limits
+import type { ShortExplainerSpec } from "../../../../../components/viz/short-explainer-types.ts";
+
+/** 글 머리 큰 그림. 장 그림(8장 교역과 생계)의 "오세아니아" 칸(66,99)을 확대한다. 주인공은 "기록 한 줄", 100과 75는 글의 가정이다. */
+export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
+  id: "hi-oce-art",
+  tag: "오세아니아",
+  question: "줄어든 25는 어디서 왔나?",
+  scenes: [
+    {
+      label: "두 감소",
+      title: "관광객과 송금이 함께 줄어들면",
+      subtitle: "1절 · 섬 가구의 100",
+      diagram: {
+        nodes: [
+          { id: "rec", label: "기록 한 줄", role: "수입 100→75", x: 2, y: 2, tone: "accent" },
+          { id: "L1", label: "관광", role: "30→10", x: 2, y: 76, tone: "accent" },
+          { id: "R1", label: "송금", role: "25→20", x: 158, y: 76, tone: "accent" },
+        ],
+        highlight: ["L1", "R1"],
+        zoom: { path: ["3권 경제사", "교역과 생계", "오세아니아"], origin: { x: 66, y: 99 } },
+      },
+      takeaway: "**관광**과 **송금**이 줄어 합계가 75가 된다",
+      narration: "(가정) 기록 한 줄에 섬의 수입 100이 적혀 있다. 관광이 30에서 10으로, 송금이 25에서 20으로 줄고 나머지가 같으면 합계는 75다.",
+      mentions: ["기록 한 줄", "관광", "송금"],
+    },
+    {
+      label: "세 갈래",
+      title: "돈이 오기 전에도 경제는 있었다",
+      subtitle: "2절 · 권리와 소유",
+      diagram: {
+        nodes: [
+          { id: "rec", label: "기록 한 줄", role: "세 갈래", x: 2, y: 2, tone: "accent" },
+          { id: "L1", label: "관광", role: "외부소득", x: 2, y: 76, tone: "muted" },
+          { id: "R1", label: "송금", role: "외부소득", x: 158, y: 76, tone: "muted" },
+          { id: "L2", label: "친족 교환", role: "토지·바다", x: 2, y: 150, tone: "accent" },
+          { id: "R2", label: "정착민 소유", role: "수출", x: 158, y: 150, tone: "accent" },
+        ],
+        highlight: ["L2", "R2"],
+      },
+      takeaway: "**친족 교환**과 **정착민 소유**는 권리의 규칙이 다르다",
+      narration: "원주민 공동체의 친족 교환은 토지와 바다, 의무를 함께 조직했다. 정착민 소유는 땅을 수출 기반으로 바꿨고, 작은 섬은 외부소득에 더 기댈 수 있다.",
+      mentions: ["친족 교환", "정착민 소유", "외부소득"],
+    },
+    {
+      label: "계산",
+      title: "줄어든 25가 나온 자리를 가른다",
+      subtitle: "3절 · 설명용 장부",
+      diagram: {
+        nodes: [
+          { id: "rec", label: "기록 한 줄", role: "100−25=75", x: 2, y: 2, tone: "accent" },
+          { id: "L1", label: "관광", role: "30→10", x: 2, y: 76, tone: "accent" },
+          { id: "R1", label: "송금", role: "25→20", x: 158, y: 76, tone: "accent" },
+          { id: "L2", label: "현지 생산", role: "35 그대로", x: 2, y: 150, tone: "base" },
+          { id: "R2", label: "지원금", role: "10 그대로", x: 158, y: 150, tone: "base" },
+        ],
+        highlight: ["L2", "R2"],
+      },
+      takeaway: "**현지 생산**과 **지원금**이 그대로여도 합계는 75다",
+      narration: "(가정) 35+25+30+10=100에서 관광이 20, 송금이 5 줄어든다. 현지 생산 35와 지원금 10은 그대로인데 합계는 35+20+10+10=75가 된다.",
+      mentions: ["관광", "송금", "현지 생산", "지원금"],
+    },
+    {
+      label: "긴 시간",
+      title: "교환망 위에 토지 전환이 겹친다",
+      subtitle: "4절 · 정착 전과 뒤",
+      diagram: {
+        nodes: [
+          { id: "rec", label: "기록 한 줄", role: "긴 시간", x: 2, y: 2, tone: "accent" },
+          { id: "L1", label: "교환망", role: "정착 이전", x: 2, y: 76, tone: "base" },
+          { id: "R1", label: "토지 전환", role: "목장·광산", x: 158, y: 76, tone: "accent" },
+          { id: "R2", label: "양모와 금", role: "수출", x: 158, y: 150, tone: "accent" },
+          { id: "L2", label: "자치와 섬", role: "20세기", x: 2, y: 150, tone: "base" },
+        ],
+        edges: [{ from: "L1", to: "R1" }, { from: "R1", to: "R2" }, { from: "R2", to: "L2" }],
+        highlight: ["R2", "L2"],
+      },
+      takeaway: "**교환망**은 **토지 전환**보다 먼저 있었다",
+      narration: "정착 이전의 교환망 위에 정착민 정부의 토지 전환이 겹쳤고 양모와 금이 수출됐다. 20세기에는 자치와 섬 국가의 경로가 갈라진다.",
+      mentions: ["교환망", "토지 전환", "양모와 금", "자치와 섬"],
+    },
+    {
+      label: "두 장부",
+      title: "새 자산과 잃은 권리를 따로 적는다",
+      subtitle: "5절 · 국부 하나로 안 합치기",
+      diagram: {
+        nodes: [
+          { id: "rec", label: "기록 한 줄", role: "토지 전환", x: 2, y: 2, tone: "accent" },
+          { id: "L1", label: "자산 증가", role: "새 소유자", x: 2, y: 76, tone: "store" },
+          { id: "R1", label: "권리 손실", role: "이전 권리자", x: 158, y: 76, tone: "warn" },
+          { id: "R2", label: "1840·1992", role: "조약·판결", x: 158, y: 150, tone: "base" },
+        ],
+        edges: [{ from: "L1", to: "R1", dir: "none" }, { from: "R1", to: "R2", dir: "none" }],
+        highlight: ["R1", "R2"],
+      },
+      takeaway: "**자산 증가**가 **권리 손실**을 지우지 않는다",
+      narration: "보상 없는 토지 전환은 새 소유자의 자산 증가와 이전 권리자의 권리 손실을 함께 만든다. 이 권리 문제는 1840·1992 같은 법의 연표에도 남았다.",
+      mentions: ["자산 증가", "권리 손실", "1840·1992"],
+    },
+    {
+      label: "이름",
+      title: "세 가지 구조에 이름을 붙인다",
+      subtitle: "6절 · 용어",
+      diagram: {
+        nodes: [
+          { id: "rec", label: "기록 한 줄", role: "세 이름", x: 2, y: 2, tone: "accent" },
+          { id: "L1", label: "친족경제", role: "원주민", x: 2, y: 76, tone: "accent" },
+          { id: "R1", label: "토지 전환", role: "수출용", x: 158, y: 76, tone: "accent" },
+          { id: "R2", label: "외부소득 조합", role: "관광·어업권", x: 158, y: 150, tone: "accent" },
+        ],
+        highlight: ["L1", "R1", "R2"],
+      },
+      takeaway: "**친족경제**, **토지 전환**, **외부소득 조합**은 다른 구조다",
+      narration: "원주민 친족경제, 정착민 수출 토지 전환, 섬 외부소득 조합을 구분한다. 외부소득 조합은 MIRAB 모형에 관광과 어업권을 더해 넓혀 쓴 말이다.",
+      mentions: ["친족경제", "토지 전환", "외부소득 조합"],
+    },
+    {
+      label: "길",
+      title: "권리가 현금흐름으로 바뀐다",
+      subtitle: "7절 · 대륙과 섬",
+      diagram: {
+        nodes: [
+          { id: "rec", label: "기록 한 줄", role: "권리→현금", x: 2, y: 2, tone: "accent" },
+          { id: "L1", label: "토지·바다", role: "권리", x: 2, y: 76, tone: "base" },
+          { id: "R1", label: "호주·NZ", role: "임대→수출", x: 158, y: 76, tone: "accent" },
+          { id: "R2", label: "태평양 섬", role: "어업권·송금", x: 158, y: 150, tone: "accent" },
+          { id: "L2", label: "충격", role: "재난·항공", x: 2, y: 150, tone: "warn" },
+        ],
+        edges: [{ from: "L1", to: "R1" }, { from: "R2", to: "L2" }],
+        highlight: ["R2", "L2"],
+      },
+      takeaway: "**충격**은 **태평양 섬**의 여러 흐름을 함께 흔들 수 있다",
+      narration: "토지·바다의 권리는 호주·NZ에서 임대와 수출의 기반이 됐다. 태평양 섬에서는 어업권과 송금 같은 흐름이 되는데, 사이클론이나 항공 중단 같은 충격이 겹칠 수 있다.",
+      mentions: ["토지·바다", "호주·NZ", "태평양 섬", "충격"],
+    },
+    {
+      label: "원문",
+      title: "식민 이전의 교환을 기록에서 읽는다",
+      subtitle: "8절 · NSW Treasury",
+      diagram: {
+        nodes: [
+          { id: "rec", label: "기록 한 줄", role: "원문 대조", x: 2, y: 2, tone: "accent" },
+          { id: "L1", label: "NSW 기록", role: "정부 개관", x: 2, y: 76, tone: "accent" },
+          { id: "R1", label: "교환 품목", role: "식량·노래", x: 158, y: 76, tone: "base" },
+          { id: "L2", label: "말하는 범위", role: "NSW 중심", x: 2, y: 150, tone: "warn" },
+        ],
+        edges: [{ from: "L1", to: "R1" }, { from: "L1", to: "L2", dir: "none" }],
+        highlight: ["L1", "L2"],
+      },
+      takeaway: "**NSW 기록**의 **말하는 범위**는 대륙 전체가 아니다",
+      narration: "NSW 기록은 식량과 원료뿐 아니라 지식과 노래까지 오갔다고 설명한다. 다만 NSW 중심의 개관이라 마오리 같은 다른 공동체를 대신하지 않는다.",
+      mentions: ["NSW 기록", "말하는 범위", "NSW 중심"],
+    },
+    {
+      label: "대조",
+      title: "어업 수입은 날을 파는 장부다",
+      subtitle: "9절 · 세계은행과 PNA",
+      diagram: {
+        nodes: [
+          { id: "rec", label: "기록 한 줄", role: "두 유형", x: 2, y: 2, tone: "accent" },
+          { id: "L1", label: "관광·송금", role: "중심 경제", x: 2, y: 76, tone: "base" },
+          { id: "R1", label: "주권 수입", role: "어업권 등", x: 158, y: 76, tone: "accent" },
+          { id: "R2", label: "조업일", role: "45,033일", x: 158, y: 150, tone: "accent" },
+        ],
+        edges: [{ from: "R1", to: "R2" }],
+        highlight: ["R1", "R2"],
+      },
+      takeaway: "**주권 수입**의 어업권은 **조업일**로 팔린다",
+      narration: "세계은행은 관광·송금 중심 경제와 주권 수입 중심 경제를 가른다. 2021년 선망 어선의 전체 조업일 상한은 토켈라우 몫까지 45,033일이다.",
+      mentions: ["관광·송금", "주권 수입", "조업일", "45,033일"],
+    },
+    {
+      label: "한계",
+      title: "평균 하나로는 보이지 않는 것",
+      subtitle: "10절 · 남는 차이",
+      diagram: {
+        nodes: [
+          { id: "rec", label: "기록 한 줄", role: "평균 밖", x: 2, y: 2, tone: "accent" },
+          { id: "L1", label: "규모·제도", role: "나라마다", x: 2, y: 76, tone: "base" },
+          { id: "R1", label: "나라 안", role: "원주민·이주자", x: 158, y: 76, tone: "warn" },
+          { id: "R2", label: "빠지는 것", role: "돌봄·자급", x: 158, y: 150, tone: "warn" },
+        ],
+        highlight: ["R1", "R2"],
+      },
+      takeaway: "**나라 안**의 차이와 **빠지는 것**까지 함께 적어야 한다",
+      narration: "호주와 섬 국가는 규모·제도가 다르고, 나라 안에서도 원주민과 이주자의 결과가 갈린다. 100에서 75가 되는 장부에는 비공식 돌봄과 자급 생산 같은 빠지는 것이 남는다.",
+      mentions: ["규모·제도", "나라 안", "빠지는 것", "원주민", "돌봄"],
+    },
+  ],
+};

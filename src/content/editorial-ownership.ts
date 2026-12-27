@@ -24435,7 +24435,7 @@ export const EDITORIAL_BOUNDARIES = {
     title: "세는 절차가 적힌 숫자를 읽는 글이 소유하는 범위",
     owns: [
       "전문에서 온 수와 절차에서 온 수의 구분",
-      "단위 공간을 만들어 채움 횟수를 세는 방법의 단계",
+      "단위 공간을 만들어 채워 가며 세는 방법의 단계",
       "눈금보다 작은 자리에 정보가 없다는 것과 끝자리 0의 뜻",
       "눈금이 치우치면 오차가 개수만큼 곱해진다는 것",
       "절차를 아는 일과 결과를 신뢰하는 일의 분리",
@@ -24468,7 +24468,7 @@ export const EDITORIAL_BOUNDARIES = {
     ],
     reuses: [
       {
-        label: "단위 공간을 만들어 채움 횟수를 세는 절차와 그 수의 해상도",
+        label: "단위 공간을 만들어 채워 가며 세는 절차와 그 수의 해상도",
         href: "/history/record-numbers/how-the-army-was-counted#what-was-counted",
       },
       {
@@ -26093,7 +26093,7 @@ export const EDITORIAL_BOUNDARIES = {
     title: "냉전·탈식민·세계화 글이 소유하는 범위",
     owns: [
       "신생국 예산 100과 외부 지원 조건",
-      "반둥 비동맹의 적극적 공동 의제",
+      "반둥과 비동맹의 적극적 공동 의제",
       "WTO 규칙과 국가별 정책 공간",
     ],
     reuses: [],

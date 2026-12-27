@@ -1,15 +1,15 @@
 import SceneShell from "./SceneShell";
 
 /**
- * 본문 대응: #black-box — 계절풍이 떠날 수 있는 달을 정하고, 바람을 놓치면 몇 달을 기다립니다.
+ * 본문 대응: #black-box — 계절풍이 떠날 수 있는 달을 정하고, 바람을 놓치면 몇 달을 기다린다.
  * 위 칸 = 두 항구 사이의 바람과 배. 아래 칸 = 계절별로 배가 하는 일.
- * 계절을 둘로 줄이고 길이를 같게 그린 도식입니다. 몇 달인지는 글이 정하지 않았습니다.
+ * 계절을 둘로 줄이고 길이를 같게 그린 도식이다. 몇 달인지는 글이 정하지 않았다.
  */
 const SCENES = [
-  { label: "바람이 한쪽으로 붑니다", summary: "이 계절에 출항", wind: 1, shipX: 200, sailing: 1, note: "계절풍은 배가 떠날 수 있는 달을 정합니다. 바람이 도착 항구 쪽으로 부는 동안 배가 떠납니다." },
-  { label: "바람 방향이 바뀝니다", summary: "다음 계절에 귀환", wind: -1, shipX: 160, sailing: -1, note: "계절이 바뀌면 바람도 반대로 붑니다. 이번에는 이 바람을 이용해 돌아옵니다. 출항과 귀환의 시기가 함께 정해지는 셈입니다." },
-  { label: "바람을 놓치면", summary: "출발 항구에서 대기", wind: -1, shipX: 88, sailing: 0, note: "한 방향의 바람을 놓치면 몇 달을 기다립니다. 지금 부는 바람은 반대 방향이라 그 방향의 바람이 다시 불 때까지입니다." },
-  { label: "바람이 돌아오면 떠납니다", summary: "같은 배, 늦은 출항", wind: 1, shipX: 200, sailing: 1, note: "바람이 다시 돌아와야 떠납니다. 다만 바람을 안다고 안전한 항해까지 보장되는 것은 아닙니다." },
+  { label: "바람이 한쪽으로 분다", summary: "이 계절에 출항", wind: 1, shipX: 200, sailing: 1, note: "계절풍은 배가 떠날 수 있는 달을 정한다. 바람이 도착 항구 쪽으로 부는 동안 배가 떠난다." },
+  { label: "바람 방향이 바뀐다", summary: "다음 계절에 귀환", wind: -1, shipX: 160, sailing: -1, note: "계절이 바뀌면 바람도 반대로 불고, 배는 이번에 그 바람을 타고 돌아온다. 출항과 귀환의 시기가 함께 정해지는 셈이다." },
+  { label: "바람을 놓치면", summary: "출발 항구에서 대기", wind: -1, shipX: 88, sailing: 0, note: "한 방향의 바람을 놓치면 몇 달을 기다려야 한다. 지금 부는 바람은 반대 방향이라, 필요한 방향의 바람이 다시 불 때까지다." },
+  { label: "바람이 돌아오면 떠난다", summary: "같은 배, 늦은 출항", wind: 1, shipX: 200, sailing: 1, note: "바람이 다시 돌아와야 떠난다. 다만 바람을 안다고 안전한 항해까지 보장되는 것은 아니다." },
 ] as const;
 
 const COLS = [46, 151, 256] as const;
@@ -51,8 +51,8 @@ export default function MonsoonWindowViz() {
   return (
     <SceneShell
       eyebrow="계절풍과 출항 시기"
-      title="바람의 방향이 배가 떠날 달을 정합니다"
-      description="계절풍은 계절에 따라 방향이 바뀌는 바람입니다. 계절을 둘로 줄이고 길이를 같게 그린 도식이며(가정), 몇 달인지와 실제 방위는 적지 않았습니다."
+      title="바람의 방향이 배가 떠날 달을 정한다"
+      description="계절풍은 계절에 따라 방향이 바뀌는 바람이다. 계절을 둘로 줄이고 길이를 같게 그린 도식이며(가정), 몇 달인지와 실제 방위는 적지 않았다."
       ariaLabel="계절풍 방향에 따른 출항과 귀환, 바람을 놓친 배의 대기"
       scenes={SCENES}
       render={(index) => {
@@ -97,7 +97,7 @@ export default function MonsoonWindowViz() {
             <Cell col={0} y={150} text="바람 놓침" on={missed} tone="#d97706" />
             <Cell col={1} y={150} text="대기" on={missed} tone="#d97706" />
             <Cell col={2} y={150} text="출항 →" on={index === 3} />
-            <text x={180} y={204} textAnchor="middle" fontSize={11} fill="#64748b">칸 길이는 실제 기간이 아닙니다</text>
+            <text x={180} y={204} textAnchor="middle" fontSize={11} fill="#64748b">칸 길이는 실제 기간이 아니다</text>
           </svg>
         );
       }}

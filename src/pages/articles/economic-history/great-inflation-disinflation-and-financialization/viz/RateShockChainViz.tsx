@@ -19,11 +19,11 @@ const NODES: Record<NodeId, { who: string; what: string }> = {
 };
 
 const SCENES = [
-  { label: "물가 기대가 금리 요구로", summary: "기대 ↑ → 요구 금리 ↑", lit: ["expect"], loop: false, note: "명목금리는 물가를 빼지 않은 금리 숫자 그대로입니다. 다음 물가가 높을 것으로 보면 대출자와 채권 투자자는 더 높은 명목금리를 요구할 수 있습니다." },
-  { label: "정책금리가 두 갈래로 퍼집니다", summary: "새 대출 ↑ · 기존 채권 ↓", lit: ["expect", "policy", "loan", "bond"], loop: false, note: "정책금리는 중앙은행이 정해 시중 금리의 기준으로 삼는 단기 금리입니다. 중앙은행이 정책금리를 올리면 새 대출 비용은 커지고, 이미 발행된 고정금리 채권의 시장가격은 내려갑니다. 같은 인상이 빌리는 쪽과 들고 있는 쪽에 다른 방향으로 닿습니다." },
-  { label: "금융기관이 장부를 맞춥니다", summary: "은행 · 펀드·보험사", lit: ["expect", "policy", "loan", "bond", "bank", "fund"], loop: false, note: "만기는 빌린 돈을 갚기로 한 날까지의 기간입니다. 은행은 예금과 대출의 금리·만기 차이를 관리하고, 펀드와 보험사는 보유 채권의 가격과 환매 요구를 맞춰야 합니다. 환매는 투자자가 펀드에 돈을 돌려 달라고 하는 것입니다." },
-  { label: "담보가 줄면 현금이 필요합니다", summary: "담보 ↓ → 현금 → 매각", lit: ["expect", "policy", "loan", "bond", "bank", "fund", "collateral", "sale"], loop: false, note: "담보는 빌린 돈을 못 갚을 때를 대비해 맡긴 자산입니다. 담보가치가 떨어져 추가 현금이 필요해지면 자산을 팔게 됩니다." },
-  { label: "매각이 하락을 다시 키울 수 있습니다", summary: "매각 ↺ 가격 하락", lit: ["expect", "policy", "loan", "bond", "bank", "fund", "collateral", "sale"], loop: true, note: "자산 매각이 가격 하락을 더 키울 수 있습니다. 떨어진 가격이 담보로 맡긴 자산에도 미치면 담보가치가 다시 줄어드는 고리가 될 수 있습니다. 이 고리는 반드시 생기는 것이 아니며, 그 크기는 이 글이 다루지 않습니다." },
+  { label: "물가 기대가 금리 요구로", summary: "기대 ↑ → 요구 금리 ↑", lit: ["expect"], loop: false, note: "명목금리는 물가를 빼지 않은 금리 숫자 그대로다. 다음 물가가 높으리라 보면 대출자와 채권 투자자는 더 높은 명목금리를 요구할 수 있다." },
+  { label: "두 갈래로 퍼지는 정책금리", summary: "새 대출 ↑ · 기존 채권 ↓", lit: ["expect", "policy", "loan", "bond"], loop: false, note: "정책금리는 중앙은행이 정해 시중 금리의 기준으로 삼는 단기 금리다. 중앙은행이 이를 올리면 새 대출 비용은 커지고 이미 발행된 고정금리 채권의 시장가격은 내려가니, 같은 인상이 빌리는 쪽과 들고 있는 쪽에 다르게 닿는다." },
+  { label: "장부를 맞추는 금융기관", summary: "은행 · 펀드·보험사", lit: ["expect", "policy", "loan", "bond", "bank", "fund"], loop: false, note: "만기는 빌린 돈을 갚기로 한 날까지의 기간이다. 은행은 예금과 대출의 금리·만기 차이를 관리해야 하고, 펀드와 보험사는 보유 채권의 가격과 환매 요구를 맞춰야 한다. 환매란 투자자가 펀드에 돈을 돌려 달라고 하는 일이다." },
+  { label: "담보가 줄면 필요한 현금", summary: "담보 ↓ → 현금 → 매각", lit: ["expect", "policy", "loan", "bond", "bank", "fund", "collateral", "sale"], loop: false, note: "담보는 빌린 돈을 못 갚을 때를 대비해 맡긴 자산이다. 담보가치가 떨어져 추가 현금이 필요해지면 자산을 팔게 된다." },
+  { label: "매각이 키울 수 있는 하락", summary: "매각 ↺ 가격 하락", lit: ["expect", "policy", "loan", "bond", "bank", "fund", "collateral", "sale"], loop: true, note: "자산 매각은 가격 하락을 더 키울 수 있다. 떨어진 가격이 담보로 맡긴 자산에까지 미치면 담보가치가 다시 줄어드는 고리가 될 수 있는데, 반드시 생기는 고리는 아니고 그 크기는 이 글에서 다루지 않는다." },
 ] as const;
 
 function Box({ id, lit, accent = false }: { id: NodeId; lit: boolean; accent?: boolean }) {
@@ -53,7 +53,7 @@ export default function RateShockChainViz() {
     <SceneShell
       eyebrow="금리에서 급매까지"
       title="물가 기대가 채권가격과 펀드 환매로 이어지는 길"
-      description="상자는 본문이 든 주체와 변화입니다. 화살표는 순서만 뜻하고, 각 단계의 크기는 본문이 주지 않아 그리지 않았습니다."
+      description="상자는 본문이 든 주체와 변화다. 화살표는 순서만 뜻하며, 각 단계의 크기는 본문에 없어 그리지 않았다."
       ariaLabel="물가 기대와 정책금리 인상이 대출 비용, 채권가격, 금융기관 장부, 담보와 자산 매각으로 이어지는 경로"
       scenes={SCENES}
       render={(active) => {

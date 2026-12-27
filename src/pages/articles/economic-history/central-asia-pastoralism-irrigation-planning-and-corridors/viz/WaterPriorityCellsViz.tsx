@@ -19,11 +19,11 @@ const BASE: Amounts = [60, 25, 15];
 const DRY: Amounts = [55, 10, 5];
 
 const SCENES = [
-  { label: "기준 장부", summary: "60 + 25 + 15 = 100", total: 100, amounts: BASE, compare: false, note: "칸 하나가 물 1입니다. 강과 저수지에서 쓸 수 있는 물 100을 면화 60, 식량작물 25, 가정과 생태계 15로 나눈 설명용 가정이며 실제 유역 배분표가 아닙니다." },
-  { label: "총량이 70으로 줄어듭니다", summary: "100 → 70", total: 70, amounts: null, compare: false, note: "가뭄과 상류 사용을 합쳐 쓸 수 있는 물이 70이 됐다고 가정합니다. 점선 칸 30은 사라진 물입니다. 아직 누구 몫에서 줄일지는 정하지 않았습니다." },
-  { label: "면화에 55를 먼저 줍니다", summary: "70 − 55 = 15", total: 70, amounts: [55, 0, 0] as Amounts, compare: false, note: "생산 목표를 지키려고 면화 할당을 55로 유지합니다. 면화는 5만 줄었고, 나머지 사용자에게 남은 물은 15뿐입니다." },
-  { label: "남은 15를 나눕니다", summary: "10 + 5 = 15", total: 70, amounts: DRY, compare: false, note: "남은 15를 식량 10과 가정·생태계 5로 나눕니다. 처음 장부의 식량 25, 가정·생태계 15와 비교해 보세요." },
-  { label: "누가 줄어든 30을 떠안았나", summary: "면화 −5 · 나머지 −25", total: 70, amounts: DRY, compare: true, note: "사라진 30 가운데 면화가 떠안은 것은 5이고, 식량과 가정·생태계가 25를 떠안았습니다. 나머지 몫은 40에서 15로 줄었습니다. 실제 물은 품질과 시점이 달라 이렇게 칸처럼 완전히 바꿔 쓸 수는 없습니다." },
+  { label: "기준 장부", summary: "60 + 25 + 15 = 100", total: 100, amounts: BASE, compare: false, note: "칸 하나가 물 1이다. 강과 저수지에서 쓸 수 있는 물 100을 면화 60, 식량작물 25, 가정과 생태계 15로 나눈 설명용 가정이며 실제 유역 배분표가 아니다." },
+  { label: "총량이 70으로 준다", summary: "100 → 70", total: 70, amounts: null, compare: false, note: "가뭄과 상류 사용을 합쳐 쓸 수 있는 물이 70이 됐다고 가정한다. 점선 칸 30은 사라진 물이고, 누구 몫에서 줄일지는 아직 정하지 않았다." },
+  { label: "면화에 55를 먼저 준다", summary: "70 − 55 = 15", total: 70, amounts: [55, 0, 0] as Amounts, compare: false, note: "생산 목표를 지키려고 면화 할당을 55로 유지한다. 면화는 5만 줄었고, 나머지 사용자에게 남은 물은 15뿐이다." },
+  { label: "남은 15를 나눈다", summary: "10 + 5 = 15", total: 70, amounts: DRY, compare: false, note: "남은 15를 식량 10과 가정·생태계 5로 나눈다. 처음 장부의 식량 25, 가정·생태계 15와 견줘 보자." },
+  { label: "누가 줄어든 30을 떠안았나", summary: "면화 −5 · 나머지 −25", total: 70, amounts: DRY, compare: true, note: "사라진 30 가운데 면화가 떠안은 것은 5이고, 식량과 가정·생태계가 25를 떠안아 나머지 몫이 40에서 15로 줄었다. 실제 물은 품질과 시점이 달라 이렇게 칸처럼 완전히 바꿔 쓸 수는 없다." },
 ] as const;
 
 const COLS = 20;
@@ -46,8 +46,8 @@ export default function WaterPriorityCellsViz() {
   return (
     <SceneShell
       eyebrow="물 장부"
-      title="물이 30 줄 때 면화는 5만, 나머지는 25를 잃습니다"
-      description="칸 하나가 설명용 물 1입니다. 칸 안 글자는 아래 목록 왼쪽 표시와 같습니다. 숫자는 모두 1·3절의 가정입니다."
+      title="물이 30 줄 때 면화는 5만, 나머지는 25를 잃는다"
+      description="칸 하나가 설명용 물 1이다. 칸 안 글자는 아래 목록 왼쪽 표시와 같고, 숫자는 모두 1·3절의 가정이다."
       ariaLabel="물 100에서 70으로 줄 때 면화 우선 할당이 식량과 가정·생태계 몫에 주는 충격"
       scenes={SCENES}
       render={(active) => {

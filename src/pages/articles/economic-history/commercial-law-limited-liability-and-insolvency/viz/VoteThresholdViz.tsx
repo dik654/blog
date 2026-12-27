@@ -19,9 +19,9 @@ const TOTAL = CREDITORS.reduce<number>((sum, c) => sum + c.amount, 0);
 const COUNT = CREDITORS.length;
 
 const SCENES = [
-  { label: "큰 채권자 하나만 찬성", summary: "금액 통과 · 인원 미달 → 불수락", yes: ["A"], note: "A 혼자 34를 가져 금액은 34÷50=68%로 3분의 2(약 66.7%)를 넘습니다. 그러나 다섯 명 중 한 명이라 인원 과반에 못 미쳐, 이 등급은 수락한 것으로 보지 않습니다." },
-  { label: "작은 채권자 넷이 찬성", summary: "인원 통과 · 금액 미달 → 불수락", yes: ["B", "C", "D", "E"], note: "다섯 명 중 넷이라 인원은 과반을 넘지만, 금액은 16÷50=32%로 3분의 2에 한참 못 미칩니다. 머릿수만으로는 수락이 되지 않습니다." },
-  { label: "둘 다 넘을 때", summary: "금액 84% · 인원 60% → 수락", yes: ["A", "B", "C"], note: "A·B·C가 찬성하면 금액 42÷50=84%, 인원 3÷5=60%로 두 문턱을 모두 넘어 수락입니다. 다만 수락 문턱을 넘었다고 회수율이 정해지지는 않습니다." },
+  { label: "큰 채권자 하나만 찬성", summary: "금액 통과 · 인원 미달 → 불수락", yes: ["A"], note: "A 혼자 34를 가져 금액은 34÷50=68%로 3분의 2(약 66.7%)를 넘는다. 그러나 다섯 명 중 한 명이라 인원 과반에 못 미쳐, 이 등급은 수락한 것으로 보지 않는다." },
+  { label: "작은 채권자 넷이 찬성", summary: "인원 통과 · 금액 미달 → 불수락", yes: ["B", "C", "D", "E"], note: "다섯 명 중 넷이라 인원은 과반을 넘지만, 금액은 16÷50=32%로 3분의 2에 한참 못 미친다. 머릿수만으로는 수락이 되지 않는다." },
+  { label: "둘 다 넘을 때", summary: "금액 84% · 인원 60% → 수락", yes: ["A", "B", "C"], note: "A·B·C가 찬성하면 금액 42÷50=84%, 인원 3÷5=60%로 두 문턱을 모두 넘어 수락이다. 다만 수락 문턱을 넘었다고 회수율이 정해지지는 않는다." },
 ] as const;
 
 function Gauge({ label, ratio, threshold, thresholdLabel, valueText }: { label: string; ratio: number; threshold: number; thresholdLabel: string; valueText: string }) {
@@ -51,8 +51,8 @@ export default function VoteThresholdViz() {
   return (
     <SceneShell
       eyebrow="수락 문턱"
-      title="금액 3분의 2와 인원 과반, 둘 중 하나만 넘으면 수락이 아닙니다"
-      description="손상된 채권 등급은 계획이 채권자의 법적·형평법상·계약상 권리를 그대로 두지 않는 등급입니다. 칸 하나가 채권자 한 명이고 칸 너비가 허용 청구액입니다. 다섯 명이 50을 34·4·4·4·4로 나눠 갖고 모두 찬성 또는 반대로 투표한 등급은 설명용 가정입니다."
+      title="금액 3분의 2와 인원 과반, 하나만 넘으면 수락이 아니다"
+      description="손상된 채권 등급은 계획이 채권자의 법적·형평법상·계약상 권리를 그대로 두지 않는 등급이다. 칸 하나가 채권자 한 명이고 칸 너비가 허용 청구액이다. 다섯 명이 50을 34·4·4·4·4로 나눠 갖고 모두 찬성 또는 반대로 투표한 등급은 설명용 가정이다."
       ariaLabel="가정한 채권자 다섯 명의 찬성 조합별로 금액 3분의 2와 인원 과반 문턱 통과 여부"
       scenes={SCENES}
       render={(active) => {

@@ -1,0 +1,643 @@
+// 아프리카 글의 절 첫 그림. 확인한 값과 가정 표시는 본문과 같다.
+import type { ShortExplainerSpec, ShortNode } from "../../../../../components/viz/short-explainer-types.ts";
+import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
+
+const N = (id: string, label: string, role: string, col: 0 | 1, row: 0 | 1 | 2 | 3, tone: NonNullable<ShortNode["tone"]> = "base"): ShortNode => ({ id, label, role, x: C[col], y: R[row], tone });
+
+export const AFR_OVERVIEW_SHORT: ShortExplainerSpec = {
+  id: "hi-afr-overview",
+  tag: "한 농가의 장부",
+  question: "현금세 10은 무엇을 바꾸나?",
+  scenes: [
+    {
+      label: "수확",
+      title: "한 해 수확을 둘로 나눈다",
+      subtitle: "(가정) 농가 한 집",
+      diagram: {
+        nodes: [
+          N("rec", "기록 한 줄", "(가정) 100자루", 0, 0, "accent"),
+          N("food", "식량 80자루", "60자루를 먹음", 0, 1, "accent"),
+          N("cash", "현금작물", "20자루", 1, 0, "accent"),
+        ],
+        edges: [{ from: "rec", to: "food" }, { from: "rec", to: "cash" }],
+        pulses: [{ from: "rec", to: "food", kind: "payload" }],
+        highlight: ["rec", "food", "cash"],
+      },
+      takeaway: "**식량 80자루**와 **현금작물** 20자루에서 시작한다",
+      narration: "(가정) 기록 한 줄에 농가의 수확이 적혀 있다. 식량 80자루와 현금작물 20자루를 거두고 식량 60자루를 먹는다.",
+      mentions: ["기록 한 줄", "식량 80자루", "현금작물", "20자루", "60자루"],
+    },
+    {
+      label: "세금",
+      title: "현금으로만 내는 세금이 생긴다",
+      subtitle: "현금세 10 (가정)",
+      diagram: {
+        nodes: [
+          N("rec", "기록 한 줄", "(가정) 100자루", 0, 0, "base"),
+          N("food", "식량 80자루", "60자루를 먹음", 0, 1, "base"),
+          N("cash", "현금작물", "20자루", 1, 0, "store"),
+          N("tax", "현금세 10", "현금으로만", 1, 1, "accent"),
+          N("way", "메울 방법", "판매·임금·가축", 1, 2, "accent"),
+        ],
+        edges: [{ from: "rec", to: "food" }, { from: "rec", to: "cash" }, { from: "tax", to: "way" }],
+        pulses: [{ from: "tax", to: "way", kind: "request" }],
+        highlight: ["tax", "way"],
+      },
+      takeaway: "**현금세 10**을 내려면 **메울 방법**을 찾아야 한다",
+      narration: "현금으로만 내는 현금세 10이 생긴다. 농가는 작물 판매·임금 노동·가축 처분 가운데 가능한 메울 방법을 찾아야 한다.",
+      mentions: ["현금세 10", "메울 방법"],
+    },
+    {
+      label: "행위자",
+      title: "대응은 한 가지가 아니었다",
+      subtitle: "교역·통치·정책 앞에서",
+      diagram: {
+        nodes: [
+          N("rec", "기록 한 줄", "(가정) 100자루", 0, 0, "base"),
+          N("food", "식량 80자루", "60자루를 먹음", 0, 1, "base"),
+          N("cash", "현금작물", "20자루", 1, 0, "store"),
+          N("tax", "현금세 10", "현금으로만", 1, 1, "warn"),
+          N("way", "메울 방법", "판매·임금·가축", 1, 2, "base"),
+          N("who", "여러 사람", "국가·상인·농민", 0, 2, "accent"),
+        ],
+        edges: [{ from: "rec", to: "food" }, { from: "rec", to: "cash" }, { from: "tax", to: "way" }],
+        highlight: ["who"],
+      },
+      takeaway: "**국가·상인·농민**과 노동자는 저마다 다르게 대응했다",
+      narration: "아프리카 경제사는 수동적으로 끌려간 대륙의 이야기가 아니다. 여러 사람, 곧 국가·상인·농민과 노동자의 대응이 서로 달랐다.",
+      mentions: ["여러 사람", "국가·상인·농민"],
+    },
+  ],
+};
+
+export const AFR_BLACKBOX_SHORT: ShortExplainerSpec = {
+  id: "hi-afr-blackbox",
+  tag: "누가 무엇을 고르나",
+  question: "무엇을 따로 적어야 하나?",
+  scenes: [
+    {
+      label: "식량",
+      title: "식량 80은 한 덩어리가 아니다",
+      subtitle: "가족 소비와 대비",
+      diagram: {
+        nodes: [
+          N("rec", "기록 한 줄", "식량 80", 0, 0, "accent"),
+          N("need", "생활 몫", "60", 0, 1, "accent"),
+          N("store", "저장·교환", "20", 1, 1, "accent"),
+        ],
+        edges: [{ from: "rec", to: "need" }, { from: "rec", to: "store" }],
+        pulses: [{ from: "rec", to: "need", kind: "payload" }],
+        highlight: ["rec", "need", "store"],
+      },
+      takeaway: "**생활 몫** 60과 **저장·교환** 20은 쓰임이 다르다",
+      narration: "기록 한 줄의 식량 80 가운데 생활 몫은 60이다. 남는 20은 흉작을 견딜 저장·교환 몫일 수 있다.",
+      mentions: ["기록 한 줄", "생활 몫", "저장·교환"],
+    },
+    {
+      label: "시장",
+      title: "현금작물 쪽은 항목을 나눠 적는다",
+      subtitle: "가격 · 세금 · 운송 · 상인",
+      diagram: {
+        nodes: [
+          N("rec", "기록 한 줄", "식량 80", 0, 0, "base"),
+          N("need", "생활 몫", "60", 0, 1, "base"),
+          N("store", "저장·교환", "20", 1, 1, "store"),
+          N("crop", "작물 장부", "가격 20·세금 10", 1, 0, "accent"),
+          N("fee", "상인의 몫", "운송도 따로", 1, 2, "accent"),
+        ],
+        edges: [{ from: "rec", to: "need" }, { from: "rec", to: "crop" }, { from: "rec", to: "store" }],
+        pulses: [{ from: "rec", to: "crop", kind: "request" }],
+        highlight: ["crop", "fee"],
+      },
+      takeaway: "**작물 장부**에 **상인의 몫**까지 적어야 남는 값이 보인다",
+      narration: "작물 장부에는 현금작물 20의 가격과 세금 10을 적고, 운송과 상인의 몫도 따로 적는다. 그래야 농가에 남는 값을 안다.",
+      mentions: ["작물 장부", "상인의 몫"],
+    },
+    {
+      label: "강제",
+      title: "높은 가격과 세금 압박은 다르다",
+      subtitle: "강제력",
+      diagram: {
+        nodes: [
+          N("rec", "기록 한 줄", "식량 80", 0, 0, "base"),
+          N("need", "생활 몫", "60", 0, 1, "base"),
+          N("store", "저장·교환", "20", 1, 1, "store"),
+          N("crop", "작물 장부", "가격 20·세금 10", 1, 0, "base"),
+          N("fee", "상인의 몫", "운송도 따로", 1, 2, "base"),
+          N("force", "강제력", "몰수·강제노동", 0, 2, "accent"),
+        ],
+        edges: [{ from: "rec", to: "need" }, { from: "rec", to: "crop" }, { from: "rec", to: "store" }],
+        highlight: ["force"],
+      },
+      takeaway: "**강제력**이 있었다면 가격 반응만으로 설명할 수 없다",
+      narration: "세금을 내려 시장에 간 경우와 높은 가격을 보고 작물을 바꾼 경우는 다르다. 토지 몰수·강제 노동·이동 제한 같은 강제력도 따져야 한다.",
+      mentions: ["강제력"],
+    },
+  ],
+};
+
+export const AFR_PICTURE_SHORT: ShortExplainerSpec = {
+  id: "hi-afr-picture",
+  tag: "1500~2000년",
+  question: "500년은 한 시기일까?",
+  scenes: [
+    {
+      label: "노예무역",
+      title: "바다와 사막 너머의 노예무역",
+      subtitle: "대서양·사하라·홍해·인도양",
+      diagram: {
+        nodes: [
+          N("rec", "기록 한 줄", "1500~2000년", 0, 0, "accent"),
+          N("slave", "노예무역", "네 방면", 0, 1, "accent"),
+        ],
+        edges: [{ from: "rec", to: "slave" }],
+        pulses: [{ from: "rec", to: "slave", kind: "payload" }],
+        highlight: ["rec", "slave"],
+      },
+      takeaway: "**노예무역**은 인구·신뢰·정치 질서를 훼손했다",
+      narration: "기록 한 줄을 1500~2000년에 걸쳐 따라간다. 대서양·사하라·홍해·인도양의 노예무역은 시기와 규모가 지역마다 달랐다.",
+      mentions: ["기록 한 줄", "노예무역", "1500~2000년"],
+    },
+    {
+      label: "식민기",
+      title: "식민 국가가 세금과 노동을 걷는다",
+      subtitle: "19~20세기",
+      diagram: {
+        nodes: [
+          N("rec", "기록 한 줄", "1500~2000년", 0, 0, "base"),
+          N("slave", "노예무역", "네 방면", 0, 1, "warn"),
+          N("col", "식민 국가", "19~20세기", 1, 1, "accent"),
+          N("tax", "세금·노동", "수출 기반", 1, 0, "accent"),
+        ],
+        edges: [{ from: "rec", to: "slave" }, { from: "col", to: "tax" }],
+        pulses: [{ from: "col", to: "tax", kind: "request" }],
+        highlight: ["col", "tax"],
+      },
+      takeaway: "**식민 국가**는 **세금·노동**으로 행정과 수출 기반을 만들었다",
+      narration: "19~20세기 식민 국가는 인두세·오두막세·관세 같은 세금·노동 요구로 행정과 수출 기반을 만들었다.",
+      mentions: ["식민 국가", "세금·노동", "19~20세기"],
+    },
+    {
+      label: "독립",
+      title: "넓히려는 일과 가로막는 것",
+      subtitle: "독립 뒤 국가",
+      diagram: {
+        nodes: [
+          N("rec", "기록 한 줄", "1500~2000년", 0, 0, "base"),
+          N("slave", "노예무역", "네 방면", 0, 1, "warn"),
+          N("col", "식민 국가", "19~20세기", 1, 1, "base"),
+          N("tax", "세금·노동", "수출 기반", 1, 0, "base"),
+          N("indep", "독립 뒤", "교육·산업 확대", 0, 2, "accent"),
+          N("limit", "제약", "가격·부채·냉전", 1, 2, "accent"),
+        ],
+        edges: [{ from: "rec", to: "slave" }, { from: "col", to: "tax" }, { from: "slave", to: "indep" }, { from: "limit", to: "indep" }],
+        pulses: [{ from: "limit", to: "indep", kind: "request" }],
+        highlight: ["indep", "limit"],
+      },
+      takeaway: "**독립 뒤** 확대는 여러 **제약** 속에서 이뤄졌다",
+      narration: "독립 뒤 국가는 교육·보건·산업과 지역 통합을 넓히려 했다. 원자재 가격·부채·냉전과 국내 정치가 제약이 됐다.",
+      mentions: ["독립 뒤", "제약"],
+    },
+    {
+      label: "이후",
+      title: "구조조정과 중국 교역",
+      subtitle: "1980년대 · 2000년대",
+      diagram: {
+        nodes: [
+          N("rec", "기록 한 줄", "1500~2000년", 0, 0, "base"),
+          N("slave", "노예무역", "네 방면", 0, 1, "warn"),
+          N("col", "식민 국가", "19~20세기", 1, 1, "base"),
+          N("tax", "세금·노동", "수출 기반", 1, 0, "base"),
+          N("indep", "독립 뒤", "교육·산업 확대", 0, 2, "base"),
+          N("limit", "제약", "가격·부채·냉전", 1, 2, "warn"),
+          N("adj", "구조조정", "1980년대", 0, 3, "accent"),
+          N("china", "중국 교역", "2000년대", 1, 3, "accent"),
+        ],
+        edges: [{ from: "rec", to: "slave" }, { from: "col", to: "tax" }, { from: "slave", to: "indep" }, { from: "limit", to: "indep" }, { from: "indep", to: "adj" }, { from: "adj", to: "china" }],
+        pulses: [{ from: "adj", to: "china", kind: "payload" }],
+        highlight: ["adj", "china"],
+      },
+      takeaway: "**구조조정**과 **중국 교역**의 결과는 나라마다 달랐다",
+      narration: "1980년대 구조조정과 2000년대 중국 교역도 국가마다 다른 결과를 냈다.",
+      mentions: ["구조조정", "중국 교역", "1980년대", "2000년대"],
+    },
+  ],
+};
+
+export const AFR_NEED_SHORT: ShortExplainerSpec = {
+  id: "hi-afr-need",
+  tag: "철도와 현금작물",
+  question: "철도는 무엇을 이었나?",
+  scenes: [
+    {
+      label: "철도",
+      title: "항구로 가는 길이 놓인다",
+      subtitle: "시장에 닿는 길",
+      diagram: {
+        nodes: [
+          N("rec", "기록 한 줄", "작물 20", 0, 0, "accent"),
+          N("rail", "철도", "항구로", 1, 0, "accent"),
+          N("market", "시장 접근", "넓어질 수 있음", 1, 1, "accent"),
+        ],
+        edges: [{ from: "rec", to: "rail" }, { from: "rail", to: "market" }],
+        pulses: [{ from: "rec", to: "rail", kind: "payload" }],
+        highlight: ["rec", "rail", "market"],
+      },
+      takeaway: "**철도**는 생산자의 **시장 접근**을 넓힐 수 있다",
+      narration: "기록 한 줄의 작물 20이 항구로 간다. 항구로 향한 철도는 생산자의 시장 접근을 넓힐 수 있다.",
+      mentions: ["기록 한 줄", "철도", "시장 접근"],
+    },
+    {
+      label: "집중",
+      title: "그 길은 어디와 어디를 잇나",
+      subtitle: "지역끼리보다 항구와",
+      diagram: {
+        nodes: [
+          N("rec", "기록 한 줄", "작물 20", 0, 0, "base"),
+          N("rail", "철도", "항구로", 1, 0, "base"),
+          N("market", "시장 접근", "넓어질 수 있음", 1, 1, "store"),
+          N("mine", "광산·농장", "길이 몰림", 1, 2, "accent"),
+        ],
+        edges: [{ from: "rec", to: "rail" }, { from: "rail", to: "market" }, { from: "market", to: "mine" }],
+        pulses: [{ from: "market", to: "mine", kind: "request" }],
+        highlight: ["mine"],
+      },
+      takeaway: "길은 **광산·농장**을 항구와 잇는 데 몰릴 수 있다",
+      narration: "지역끼리 잇는 길보다 광산·농장을 항구와 잇는 길에 철도가 집중될 수 있다.",
+      mentions: ["광산·농장", "철도"],
+    },
+    {
+      label: "작물",
+      title: "현금작물에도 두 얼굴이 있다",
+      subtitle: "소득과 식량·토지 위험",
+      diagram: {
+        nodes: [
+          N("rec", "기록 한 줄", "작물 20", 0, 0, "base"),
+          N("rail", "철도", "항구로", 1, 0, "base"),
+          N("market", "시장 접근", "넓어질 수 있음", 1, 1, "store"),
+          N("mine", "광산·농장", "길이 몰림", 1, 2, "warn"),
+          N("crop", "현금작물", "소득 또는 위험", 0, 1, "accent"),
+        ],
+        edges: [{ from: "rec", to: "rail" }, { from: "rail", to: "market" }, { from: "market", to: "mine" }, { from: "rec", to: "crop" }],
+        pulses: [{ from: "rec", to: "crop", kind: "request" }],
+        highlight: ["crop"],
+      },
+      takeaway: "**현금작물**은 소득을 늘릴 수도 위험을 키울 수도 있다",
+      narration: "현금작물은 농가 소득을 늘리기도 하고 식량·토지 위험을 키우기도 한다.",
+      mentions: ["현금작물", "소득"],
+    },
+    {
+      label: "농민",
+      title: "농민도 계산하고 맞섰다",
+      subtitle: "작물 · 노동 · 이주",
+      diagram: {
+        nodes: [
+          N("rec", "기록 한 줄", "작물 20", 0, 0, "base"),
+          N("rail", "철도", "항구로", 1, 0, "base"),
+          N("market", "시장 접근", "넓어질 수 있음", 1, 1, "store"),
+          N("mine", "광산·농장", "길이 몰림", 1, 2, "warn"),
+          N("crop", "현금작물", "소득 또는 위험", 0, 1, "base"),
+          N("farmer", "농민", "협상·저항", 0, 2, "accent"),
+        ],
+        edges: [{ from: "rec", to: "rail" }, { from: "rail", to: "market" }, { from: "market", to: "mine" }, { from: "rec", to: "crop" }, { from: "crop", to: "farmer" }],
+        pulses: [{ from: "crop", to: "farmer", kind: "request" }],
+        highlight: ["farmer"],
+      },
+      takeaway: "**농민**은 식민 규칙을 두고 **협상·저항**했다",
+      narration: "아프리카 농민은 작물·노동·이주를 계산하고 식민 규칙을 협상·저항했다. 강제를 지우지 않되 수동적 피해자로만 보지 않는다.",
+      mentions: ["농민", "협상·저항"],
+    },
+  ],
+};
+
+export const AFR_NAMES_SHORT: ShortExplainerSpec = {
+  id: "hi-afr-names",
+  tag: "세 가지 흔적",
+  question: "세 흔적을 어떻게 가르나?",
+  scenes: [
+    {
+      label: "사람",
+      title: "사람이 빠져나간 흔적",
+      subtitle: "노예무역",
+      diagram: {
+        nodes: [
+          N("rec", "기록 한 줄", "흔적 셋", 0, 0, "accent"),
+          N("slave", "장기 손상", "노예무역", 0, 1, "accent"),
+        ],
+        edges: [{ from: "rec", to: "slave" }],
+        pulses: [{ from: "rec", to: "slave", kind: "payload" }],
+        highlight: ["rec", "slave"],
+      },
+      takeaway: "**장기 손상**은 인구를 넘어 신뢰와 국가 형성까지 남는다",
+      narration: "기록 한 줄에서 첫 흔적은 노예무역의 장기 손상이다. 납치와 전쟁이 인구·신뢰·국가 형성·지역 관계에 남긴 지속 효과다.",
+      mentions: ["기록 한 줄", "노예무역", "장기 손상"],
+    },
+    {
+      label: "세금",
+      title: "세금과 노동을 걷는 흔적",
+      subtitle: "식민 재정",
+      diagram: {
+        nodes: [
+          N("rec", "기록 한 줄", "흔적 셋", 0, 0, "base"),
+          N("slave", "장기 손상", "노예무역", 0, 1, "warn"),
+          N("fisc", "재정 추출", "현금세·노동", 1, 1, "accent"),
+        ],
+        edges: [{ from: "rec", to: "slave" }],
+        highlight: ["fisc"],
+      },
+      takeaway: "**재정 추출**은 낮은 행정비용으로 통치와 수출을 떠받쳤다",
+      narration: "식민 재정 추출은 주민에게 현금세·노동을 요구해 낮은 행정비용으로 통치·수출을 유지한 구조다.",
+      mentions: ["재정 추출", "현금세·노동"],
+    },
+    {
+      label: "가격",
+      title: "수출 구조에 묶인 흔적",
+      subtitle: "원자재 의존",
+      diagram: {
+        nodes: [
+          N("rec", "기록 한 줄", "흔적 셋", 0, 0, "base"),
+          N("slave", "장기 손상", "노예무역", 0, 1, "warn"),
+          N("fisc", "재정 추출", "현금세·노동", 1, 1, "base"),
+          N("raw", "원자재 의존", "외화·세입·고용", 0, 2, "accent"),
+        ],
+        edges: [{ from: "rec", to: "slave" }],
+        highlight: ["raw"],
+      },
+      takeaway: "**원자재 의존**은 소수 원자재 가격에 크게 묶인 상태다",
+      narration: "원자재 의존은 외화·세입·고용이 소수 원자재 가격에 크게 묶인 상태다. 가치사슬·계약·세금·투자 구조가 취약성을 만든다.",
+      mentions: ["원자재 의존", "외화·세입·고용"],
+    },
+    {
+      label: "보드",
+      title: "값을 정하는 손도 있다",
+      subtitle: "가나의 사례",
+      diagram: {
+        nodes: [
+          N("rec", "기록 한 줄", "흔적 셋", 0, 0, "base"),
+          N("slave", "장기 손상", "노예무역", 0, 1, "warn"),
+          N("fisc", "재정 추출", "현금세·노동", 1, 1, "base"),
+          N("raw", "원자재 의존", "외화·세입·고용", 0, 2, "base"),
+          N("price", "가격 결정", "코코아보드", 1, 2, "accent"),
+        ],
+        edges: [{ from: "rec", to: "slave" }, { from: "fisc", to: "price" }, { from: "raw", to: "price" }],
+        pulses: [{ from: "price", to: "fisc", kind: "request" }],
+        highlight: ["price"],
+      },
+      takeaway: "**가격 결정**의 자리에도 추출 경로가 있다",
+      narration: "수출 작물의 가격 결정도 추출 경로의 한 부분이다. 가나 코코아보드는 수출 관문을 쥐고 생산자가격이 정해지는 구조 안에 있다.",
+      mentions: ["가격 결정", "코코아보드"],
+    },
+  ],
+};
+
+export const AFR_SOURCE_SHORT: ShortExplainerSpec = {
+  id: "hi-afr-source",
+  tag: "Nunn의 연구",
+  question: "노출을 어떻게 재나?",
+  scenes: [
+    {
+      label: "자료",
+      title: "두 자료를 맞붙인다",
+      subtitle: "선적 기록 + 출신",
+      diagram: {
+        nodes: [
+          N("rec", "기록 한 줄", "선적 기록", 0, 0, "accent"),
+          N("origin", "출신 자료", "노예가 된 사람", 1, 1, "accent"),
+        ],
+        edges: [{ from: "origin", to: "rec" }],
+        pulses: [{ from: "origin", to: "rec", kind: "payload" }],
+        highlight: ["rec", "origin"],
+      },
+      takeaway: "**출신 자료**를 선적 기록에 결합한다",
+      narration: "기록 한 줄은 여기서 선적 기록이다. 노예가 된 사람들의 출신 자료를 선적 기록과 결합한다.",
+      mentions: ["기록 한 줄", "선적 기록", "출신 자료"],
+    },
+    {
+      label: "노출",
+      title: "오늘의 나라별 노출로 바꾼다",
+      subtitle: "국가별 노예 수출",
+      diagram: {
+        nodes: [
+          N("rec", "기록 한 줄", "선적 기록", 0, 0, "base"),
+          N("origin", "출신 자료", "노예가 된 사람", 1, 1, "base"),
+          N("expo", "노출 추정", "국가별 수출", 0, 1, "accent"),
+        ],
+        edges: [{ from: "rec", to: "expo" }, { from: "origin", to: "rec" }],
+        pulses: [{ from: "rec", to: "expo", kind: "payload" }],
+        highlight: ["expo"],
+      },
+      takeaway: "**노출 추정**은 오늘의 국가별 노예 수출 값이다",
+      narration: "결합한 자료로 오늘날 국가별 노예 수출 노출 추정을 만든다.",
+      mentions: ["노출 추정"],
+    },
+    {
+      label: "관계",
+      title: "현재 성과와 나란히 놓는다",
+      subtitle: "관계를 분석",
+      diagram: {
+        nodes: [
+          N("rec", "기록 한 줄", "선적 기록", 0, 0, "base"),
+          N("origin", "출신 자료", "노예가 된 사람", 1, 1, "base"),
+          N("expo", "노출 추정", "국가별 수출", 0, 1, "store"),
+          N("perf", "경제성과", "오늘의 값", 1, 0, "accent"),
+          N("rel", "관계", "노출 크면 낮음", 1, 2, "accent"),
+        ],
+        edges: [{ from: "rec", to: "expo" }, { from: "origin", to: "rec" }, { from: "expo", to: "perf" }],
+        pulses: [{ from: "expo", to: "perf", kind: "request" }],
+        highlight: ["perf", "rel"],
+      },
+      takeaway: "노출이 클수록 낮은 **경제성과**와 연결됐다",
+      narration: "국가별 노출과 현재 경제성과의 관계를 분석하면, 노출이 큰 쪽이 낮은 성과와 연결됐다.",
+      mentions: ["경제성과", "노출"],
+    },
+    {
+      label: "한계",
+      title: "한 숫자로 고정하지 않는다",
+      subtitle: "가정과 측정",
+      diagram: {
+        nodes: [
+          N("rec", "기록 한 줄", "선적 기록", 0, 0, "base"),
+          N("origin", "출신 자료", "노예가 된 사람", 1, 1, "base"),
+          N("expo", "노출 추정", "국가별 수출", 0, 1, "store"),
+          N("perf", "경제성과", "오늘의 값", 1, 0, "base"),
+          N("rel", "관계", "노출 크면 낮음", 1, 2, "accent"),
+          N("caveat", "식별 가정", "국경·누락", 0, 2, "accent"),
+        ],
+        edges: [{ from: "rec", to: "expo" }, { from: "origin", to: "rec" }, { from: "expo", to: "perf" }, { from: "caveat", to: "expo" }],
+        pulses: [{ from: "caveat", to: "expo", kind: "request" }],
+        highlight: ["caveat"],
+      },
+      takeaway: "**식별 가정**과 기록의 빈틈을 함께 봐야 한다",
+      narration: "모든 국가 차이를 설명한다는 뜻은 아니다. 국경 환산, 기록 누락, 식민 경험의 차이와 식별 가정을 함께 본다.",
+      mentions: ["식별 가정", "국경"],
+    },
+  ],
+};
+
+export const AFR_COMPARE_SHORT: ShortExplainerSpec = {
+  id: "hi-afr-compare",
+  tag: "식민 조세 교재",
+  question: "세금은 모두 같았나?",
+  scenes: [
+    {
+      label: "질문",
+      title: "누구에게 무엇을 걷었나",
+      subtitle: "1900년 이후",
+      diagram: {
+        nodes: [
+          N("rec", "기록 한 줄", "1900년 이후", 0, 0, "accent"),
+          N("who", "누구에게", "주민·정착민", 1, 1, "accent"),
+        ],
+        edges: [{ from: "rec", to: "who" }],
+        pulses: [{ from: "rec", to: "who", kind: "request" }],
+        highlight: ["rec", "who"],
+      },
+      takeaway: "**누구에게** 걷었는지가 세금마다 달랐다",
+      narration: "기록 한 줄을 1900년 이후에 둔다. 교재는 어떤 세금을 누구에게 걷었는지 묻고, 유럽 정착민과 아프리카 주민의 부담을 비교한다.",
+      mentions: ["기록 한 줄", "누구에게", "1900년 이후"],
+    },
+    {
+      label: "영수증",
+      title: "한 장의 영수증을 읽는다",
+      subtitle: "북동로디지아",
+      diagram: {
+        nodes: [
+          N("rec", "기록 한 줄", "1900년 이후", 0, 0, "base"),
+          N("who", "누구에게", "주민·정착민", 1, 1, "base"),
+          N("receipt", "영수증", "1902년 3실링", 0, 1, "accent"),
+        ],
+        edges: [{ from: "rec", to: "who" }, { from: "rec", to: "receipt" }],
+        pulses: [{ from: "rec", to: "receipt", kind: "payload" }],
+        highlight: ["receipt"],
+      },
+      takeaway: "**영수증**에는 1902년분 오두막세 3실링이 적혀 있다",
+      narration: "1902년 북동로디지아의 영수증에는 영국남아프리카회사 행정부가 한 주민에게서 3실링을 받았다고 적혀 있다.",
+      mentions: ["영수증", "3실링", "1902년"],
+    },
+    {
+      label: "기원",
+      title: "오두막세는 어디서 시작했나",
+      subtitle: "교재 본문",
+      diagram: {
+        nodes: [
+          N("rec", "기록 한 줄", "1900년 이후", 0, 0, "base"),
+          N("who", "누구에게", "주민·정착민", 1, 1, "base"),
+          N("receipt", "영수증", "1902년 3실링", 0, 1, "store"),
+          N("natal", "나탈 기원", "1849년 도입", 0, 2, "accent"),
+          N("share", "세입 비중", "75%까지", 1, 2, "accent"),
+        ],
+        edges: [{ from: "rec", to: "who" }, { from: "rec", to: "receipt" }, { from: "natal", to: "share" }],
+        pulses: [{ from: "natal", to: "share", kind: "payload" }],
+        highlight: ["natal", "share"],
+      },
+      takeaway: "**나탈 기원**: 오두막세는 1849년에 처음 도입됐다",
+      narration: "오두막세는 아프리카인 집터의 오두막마다 매긴 세금이다. 1849년 나탈 식민지에서 도입돼 나탈 세입 비중이 75%까지 됐다.",
+      mentions: ["나탈 기원", "세입 비중", "75%"],
+    },
+    {
+      label: "이후",
+      title: "독립 뒤의 세원",
+      subtitle: "시기마다 다름",
+      diagram: {
+        nodes: [
+          N("rec", "기록 한 줄", "1900년 이후", 0, 0, "base"),
+          N("who", "누구에게", "주민·정착민", 1, 1, "base"),
+          N("receipt", "영수증", "1902년 3실링", 0, 1, "store"),
+          N("natal", "나탈 기원", "1849년 도입", 0, 2, "base"),
+          N("share", "세입 비중", "75%까지", 1, 2, "base"),
+          N("after", "소비세", "독립 뒤 커짐", 0, 3, "accent"),
+        ],
+        edges: [{ from: "rec", to: "who" }, { from: "rec", to: "receipt" }, { from: "natal", to: "share" }],
+        highlight: ["after"],
+      },
+      takeaway: "**소비세**는 독립 뒤 지배적인 세원으로 커졌다",
+      narration: "교재는 독립 뒤에 소비세가 지배적인 세원이 됐다고 정리한다. 세목의 비중은 시기와 나라에 따라 달랐다.",
+      mentions: ["소비세"],
+    },
+    {
+      label: "한계",
+      title: "3실링으로 알 수 없는 것",
+      subtitle: "기록 한 건",
+      diagram: {
+        nodes: [
+          N("rec", "기록 한 줄", "1900년 이후", 0, 0, "base"),
+          N("who", "누구에게", "주민·정착민", 1, 1, "base"),
+          N("receipt", "영수증", "1902년 3실링", 0, 1, "store"),
+          N("natal", "나탈 기원", "1849년 도입", 0, 2, "base"),
+          N("share", "세입 비중", "75%까지", 1, 2, "base"),
+          N("after", "소비세", "독립 뒤 커짐", 0, 3, "base"),
+          N("unknown", "알 수 없음", "현금소득 몇 %", 1, 3, "accent"),
+        ],
+        edges: [{ from: "rec", to: "who" }, { from: "rec", to: "receipt" }, { from: "natal", to: "share" }],
+        highlight: ["unknown"],
+      },
+      takeaway: "한 건의 영수증만으로 소득 대비 비율은 **알 수 없음**",
+      narration: "3실링은 한 가구가 한 해에 낸 한 건이다. 그 가구 현금소득의 몇 %였는지는 이 자료만으로 알 수 없음을 기억한다.",
+      mentions: ["3실링", "알 수 없음"],
+    },
+  ],
+};
+
+export const AFR_LIMITS_SHORT: ShortExplainerSpec = {
+  id: "hi-afr-limits",
+  tag: "대륙 평균의 함정",
+  question: "한 문장으로 묶을 수 있나?",
+  scenes: [
+    {
+      label: "유형",
+      title: "나라마다 경제의 중심이 다르다",
+      subtitle: "코코아·구리·석유·서비스",
+      diagram: {
+        nodes: [
+          N("rec", "기록 한 줄", "50여 개 국가", 0, 0, "accent"),
+          N("types", "다른 경제", "코코아·구리", 1, 0, "accent"),
+          N("oil", "또 다른 경로", "석유·서비스", 1, 1, "accent"),
+        ],
+        edges: [{ from: "rec", to: "types" }, { from: "types", to: "oil" }],
+        pulses: [{ from: "rec", to: "types", kind: "request" }],
+        highlight: ["rec", "types", "oil"],
+      },
+      takeaway: "**다른 경제**를 원자재 의존 한 문장으로 묶지 않는다",
+      narration: "기록 한 줄에 50여 개 국가를 다 담을 수는 없다. 코코아 농가, 구리 광산, 석유 수출국, 제조·관광·디지털 서비스 경제는 다른 경제다.",
+      mentions: ["기록 한 줄", "50여 개 국가", "다른 경제"],
+    },
+    {
+      label: "제국",
+      title: "같은 제국 안에서도 갈렸다",
+      subtitle: "토지·교육·세금",
+      diagram: {
+        nodes: [
+          N("rec", "기록 한 줄", "50여 개 국가", 0, 0, "base"),
+          N("types", "다른 경제", "코코아·구리", 1, 0, "base"),
+          N("oil", "또 다른 경로", "석유·서비스", 1, 1, "base"),
+          N("empire", "같은 제국", "결합은 달랐음", 0, 1, "accent"),
+        ],
+        edges: [{ from: "rec", to: "types" }, { from: "types", to: "oil" }, { from: "rec", to: "empire" }],
+        highlight: ["empire"],
+      },
+      takeaway: "**같은 제국** 안에서도 현지 정치와의 결합은 달랐다",
+      narration: "같은 제국 안에서도 토지·교육·세금이 현지 정치와 결합하는 방식이 달랐다.",
+      mentions: ["같은 제국"],
+    },
+    {
+      label: "흔적",
+      title: "흔적은 인정하고 선택은 남긴다",
+      subtitle: "인과를 닫지 않기",
+      diagram: {
+        nodes: [
+          N("rec", "기록 한 줄", "50여 개 국가", 0, 0, "base"),
+          N("types", "다른 경제", "코코아·구리", 1, 0, "base"),
+          N("oil", "또 다른 경로", "석유·서비스", 1, 1, "base"),
+          N("empire", "같은 제국", "결합은 달랐음", 0, 1, "base"),
+          N("trace", "장기 흔적", "인정한다", 0, 2, "accent"),
+          N("choice", "뒤의 선택", "지우지 않는다", 1, 2, "accent"),
+        ],
+        edges: [{ from: "rec", to: "types" }, { from: "types", to: "oil" }, { from: "rec", to: "empire" }],
+        highlight: ["trace", "choice"],
+      },
+      takeaway: "**장기 흔적**을 인정해도 **뒤의 선택**은 남는다",
+      narration: "노예무역·식민주의의 장기 흔적을 인정하되, 독립 뒤 정책·사회운동·기업·농민이 내린 뒤의 선택을 지우지 않는다.",
+      mentions: ["장기 흔적", "뒤의 선택"],
+    },
+  ],
+};

@@ -16,11 +16,11 @@ const PARTS = [
 type Key = (typeof PARTS)[number]["key"];
 
 const SCENES = [
-  { label: "평소 장부", summary: "45 + 20 + 15 + 15 + 5 = 100", budget: 100, cut: [] as readonly Key[], defer: false, note: "학습 공동체의 운영 자원 100을 다섯 칸에 나눈다고 가정합니다. 어느 기관의 실제 예산이 아니며, 어느 칸도 지식 내용 자체와 같지 않습니다." },
-  { label: "후원이 70으로 줄어듭니다", summary: "70 − 45 = 25 · 나머지 계획 55", budget: 70, cut: [] as readonly Key[], defer: false, note: "후원이 30 줄었는데 숙식 45를 유지하면 남는 것은 25입니다. 수업·필사·건물·여행의 계획 55가 세로선 밖으로 30만큼 넘칩니다." },
-  { label: "필사와 여행을 없앱니다", summary: "45 + 20 + 15 = 80 · 아직 10 초과", budget: 70, cut: ["copy", "travel"] as readonly Key[], defer: false, note: "필사 15와 여행 5를 없애도 계획은 80이라 10이 더 모자랍니다." },
-  { label: "건물 수리까지 미룹니다", summary: "80 − 70 = 10 이상 미룸", budget: 70, cut: ["copy", "travel"] as readonly Key[], defer: true, note: "건물 수리까지 미루면 지역 안 수업은 잠시 유지할 수 있습니다. 70 안에 들려면 건물·보관에서 최소 10을 미뤄야 한다는 것은 계산이고, 실제로 얼마를 미루는지는 글에 없어 넘친 부분만 점선으로 표시했습니다." },
-  { label: "지금과 다음 세대의 결과", summary: "수업은 이어지고, 사본은 줄 수 있음", budget: 70, cut: ["copy", "travel"] as readonly Key[], defer: true, note: "같은 30의 감소가 지금의 수업과 다음 세대의 전승을 다르게 흔듭니다. 수치는 실제 기관 예산이 아닙니다." },
+  { label: "평소 장부", summary: "45 + 20 + 15 + 15 + 5 = 100", budget: 100, cut: [] as readonly Key[], defer: false, note: "학습 공동체가 운영 자원 100을 다섯 칸에 나눈다고 가정한다. 어느 기관의 실제 예산이 아니며, 어느 칸도 지식 내용 자체와 같지 않다." },
+  { label: "70으로 줄어든 후원", summary: "70 − 45 = 25 · 나머지 계획 55", budget: 70, cut: [] as readonly Key[], defer: false, note: "후원이 30 줄었는데 숙식 45를 유지하면 25만 남는다. 수업·필사·건물·여행의 계획 55는 세로선 밖으로 30만큼 넘친다." },
+  { label: "필사와 여행을 없애면", summary: "45 + 20 + 15 = 80 · 아직 10 초과", budget: 70, cut: ["copy", "travel"] as readonly Key[], defer: false, note: "필사 15와 여행 5를 없애도 계획은 80이라 아직 10이 모자란다." },
+  { label: "건물 수리까지 미루면", summary: "80 − 70 = 10 이상 미룸", budget: 70, cut: ["copy", "travel"] as readonly Key[], defer: true, note: "건물 수리까지 미루면 지역 안 수업은 잠시 유지할 수 있다. 70 안에 들려면 건물·보관에서 최소 10을 미뤄야 한다는 것은 계산이고, 실제로 얼마를 미루는지는 글에 없어 넘친 부분만 점선으로 표시했다." },
+  { label: "지금과 다음 세대의 결과", summary: "수업은 이어지고, 사본은 줄 수 있음", budget: 70, cut: ["copy", "travel"] as readonly Key[], defer: true, note: "같은 30의 감소라도 지금의 수업과 다음 세대의 전승은 다르게 흔들린다. 수치는 실제 기관 예산이 아니다." },
 ] as const;
 
 const W = 360;
@@ -41,8 +41,8 @@ export default function PatronageCutViz() {
   return (
     <SceneShell
       eyebrow="운영 자원 100 (가정)"
-      title="후원이 30 줄 때 어느 칸부터 비는가"
-      description="막대 전체 폭이 원래 장부 100입니다. 세로선은 들어오는 후원, 선 밖으로 나간 부분은 돈이 모자란 계획입니다. 숫자는 설명용 가정입니다."
+      title="후원이 30 줄 때 먼저 비는 칸은?"
+      description="막대 전체 폭이 원래 장부 100이다. 세로선은 들어오는 후원이고, 선 밖으로 나간 부분은 돈이 모자란 계획이다. 숫자는 설명용 가정이다."
       ariaLabel="운영 자원 100이 70으로 줄 때 숙식을 지키고 필사·여행을 없앤 뒤 건물 수리를 미루는 순서"
       scenes={SCENES}
       render={(active) => {

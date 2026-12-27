@@ -32,10 +32,10 @@ const after: readonly Part[] = [
 ];
 
 const SCENES = [
-  { label: "두 시장의 가격", summary: "16 − 10 = 6", parts: 1, note: "내륙 A시장의 곡물 가격을 10, 항구 B시장을 16으로 놓습니다(가정). 차이 6이 그대로 상인의 몫이 되는 것은 아닙니다. 옮기는 데 드는 값이 먼저 이 사이를 채웁니다." },
-  { label: "운송비 2를 더합니다", summary: "10 + 2 = 12", parts: 2, note: "A에서 산 곡물을 B로 보내는 운송비 2를 더하면 B에 닿을 때 12입니다." },
-  { label: "세금 1과 손실 1까지", summary: "도착 14 · 여지 2", parts: 4, note: "세금 1과 보관·운송 중 손실 1을 더하면 도착 비용은 14, B 가격 16과의 단순 매매 여지는 2입니다. 세금 1은 국가 수입이 되고, 여지 2는 경쟁·독점·신용 조건에 따라 달라집니다." },
-  { label: "철도로 운송비가 1이 되면", summary: "도착 13 · 여지 3", parts: 4, note: "운송비가 2에서 1로 줄고 다른 조건이 같다면 도착 비용은 13, 여지는 3입니다. 철도 자료의 방향을 설명하는 가정이며 실제 지역·연도별 가격과 운임은 아닙니다." },
+  { label: "두 시장의 가격", summary: "16 − 10 = 6", parts: 1, note: "내륙 A시장의 곡물 가격을 10, 항구 B시장을 16으로 놓는다(가정). 차이 6이 그대로 상인의 몫이 되지는 않는데, 옮기는 데 드는 값이 먼저 이 사이를 채우기 때문이다." },
+  { label: "운송비 2 더하기", summary: "10 + 2 = 12", parts: 2, note: "A에서 산 곡물을 B로 보내는 운송비 2를 더하면 B에 닿을 때 12가 된다." },
+  { label: "세금 1과 손실 1까지", summary: "도착 14 · 여지 2", parts: 4, note: "세금 1과 보관·운송 중 손실 1을 더하면 도착 비용은 14, B 가격 16과의 단순 매매 여지는 2다. 세금 1은 국가 수입이 되지만 여지 2가 어떻게 될지는 경쟁·독점·신용 조건에 달렸다." },
+  { label: "철도로 운송비 1", summary: "도착 13 · 여지 3", parts: 4, note: "운송비가 2에서 1로 줄고 다른 조건이 같다면 도착 비용은 13, 여지는 3이다. 철도 자료의 방향을 설명하는 가정일 뿐 실제 지역·연도별 가격과 운임은 아니다." },
 ] as const;
 
 function Row({ parts, shown, top, title, room, on }: { parts: readonly Part[]; shown: number; top: number; title: string; room: boolean; on: boolean }) {
@@ -46,7 +46,7 @@ function Row({ parts, shown, top, title, room, on }: { parts: readonly Part[]; s
     return (
       <g>
         <rect x={x(0) + 0.5} y={top + 0.5} width={x(B_PRICE) - LEFT - 1} height={27} rx={3} fill="none" stroke="#94a3b8" strokeWidth={1} strokeDasharray="4 3" />
-        <text x={x(0) + 8} y={top + 18} fontSize={11} fill="#64748b">철도 후 · 마지막 장면에서 채웁니다</text>
+        <text x={x(0) + 8} y={top + 18} fontSize={11} fill="#64748b">철도 후 · 마지막 장면에서 채운다</text>
       </g>
     );
   }
@@ -85,8 +85,8 @@ export default function PriceGapLadderViz() {
   return (
     <SceneShell
       eyebrow="가격 차이 6의 내역"
-      title="운송비·세금·손실이 가격 차이를 먼저 채웁니다"
-      description="가로축은 곡물 한 단위의 가격이고, 세로 실선이 B시장 가격 16입니다. 숫자는 모두 글의 설명용 가정입니다."
+      title="운송비·세금·손실이 먼저 채우는 가격 차이"
+      description="가로축은 곡물 한 단위의 가격이고, 세로 실선이 B시장 가격 16이다. 숫자는 모두 글의 설명용 가정이다."
       ariaLabel="A시장 가격 10에 운송비, 세금, 손실을 더한 B 도착 비용과 B시장 가격 16의 차이, 철도로 운송비가 줄 때의 변화"
       scenes={SCENES}
       render={(active) => {

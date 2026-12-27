@@ -46,20 +46,20 @@ const STATUS: readonly (readonly [string, string, string])[] = [
 ];
 
 const SCENES = [
-  { label: "1826년 이후", summary: "런던 밖 주식은행 허용", note: "런던 밖 주식은행은 허용됐지만 제한된 책임은 곧바로 허용되지 않았습니다." },
-  { label: "1857년 법", summary: "허가 없이 유한책임 법인화", note: "은행이 개별 허가 없이 유한책임으로 법인화할 수 있게 됐습니다." },
-  { label: "1862년 법", summary: "주식 최소 액면 하한 폐지", note: "주식 최소 액면 하한을 없앤 뒤에야 유한책임 은행이 늘기 시작했습니다." },
-  { label: "1875년", summary: `유한 ${LIMITED} · 무한 ${UNLIMITED}`, note: `영국과 아일랜드에 유한 ${LIMITED}곳, 무한 ${UNLIMITED}곳, 합쳐 ${BANKS}곳이 공존했습니다.` },
-  { label: "1878년", summary: "글래스고 시티 은행 파산", note: "글래스고 시티 은행 파산으로 공존이 갑자기 끝났습니다. 이후 수는 글에 없습니다." },
-  { label: "1879년 회사법", summary: "유보책임 도입", note: "파산 때에만 추가 납입 의무를 지는 유보책임(reserve liability)이 새로 들어왔습니다." },
+  { label: "1826년 이후", summary: "런던 밖 주식은행 허용", note: "런던 밖 주식은행은 허용됐지만 제한된 책임은 곧바로 허용되지 않았다." },
+  { label: "1857년 법", summary: "허가 없이 유한책임 법인화", note: "은행이 개별 허가 없이 유한책임으로 법인화할 수 있게 됐다." },
+  { label: "1862년 법", summary: "주식 최소 액면 하한 폐지", note: "주식 최소 액면 하한을 없앤 뒤에야 유한책임 은행이 늘기 시작했다." },
+  { label: "1875년", summary: `유한 ${LIMITED} · 무한 ${UNLIMITED}`, note: `영국과 아일랜드에 유한 ${LIMITED}곳, 무한 ${UNLIMITED}곳, 합쳐 ${BANKS}곳이 공존했다.` },
+  { label: "1878년", summary: "글래스고 시티 은행 파산", note: "글래스고 시티 은행 파산으로 공존이 갑자기 끝났다. 이후의 은행 수는 글에 없다." },
+  { label: "1879년 회사법", summary: "유보책임 도입", note: "파산 때에만 추가 납입 의무를 지는 유보책임(reserve liability)이 새로 들어왔다." },
 ] as const;
 
 export default function BankLiabilityTimelineViz() {
   return (
     <SceneShell
       eyebrow="영국 은행 주주의 책임"
-      title="무한책임에서 유보책임까지 반세기가 걸렸습니다"
-      description="위 선의 간격은 실제 연도 차이에 비례합니다. 아래 세 칸은 은행이 망했을 때 주주가 어디까지 물어내는지에 따른 책임 방식입니다. 영란은행 연구(Staff Working Paper 755)가 정리한 19세기 영국 사례입니다."
+      title="무한책임에서 유보책임까지 걸린 반세기"
+      description="위 선의 간격은 실제 연도 차이에 비례한다. 아래 세 칸은 은행이 망했을 때 주주가 어디까지 물어내는지에 따라 나눈 책임 방식이다. 영란은행 연구(Staff Working Paper 755)가 정리한 19세기 영국 사례다."
       ariaLabel="1826년부터 1879년까지 영국 은행 주주 책임 방식의 변화 연표"
       scenes={SCENES}
       render={(active) => {

@@ -27,7 +27,7 @@ export const HISTORY_CHAPTER_COUNTS_SHORT: ShortExplainerSpec = {
       title: "1만 명이 섰던 자리를 다시 채운다",
       subtitle: "2.1 · 세는 절차",
       diagram: draw(1, "공간을 채움", ["첫 무리", "1만 명"], ["170만 명", "170번 분량"]),
-      takeaway: "**1만 명**을 세운 뒤에는 몇 번 채웠는지를 셌다",
+      takeaway: "**1만 명**을 세운 뒤에는 같은 자리를 채워 가며 셌다",
       narration: "처음 1만 명이 빽빽이 선 자리에 담을 쌓았다. 170만 명이면 그 자리를 170번 채운 분량이다. 무리마다 얼마나 빽빽이 섰는지에 따라 오차가 쌓인다.",
       mentions: ["1만 명", "170번"],
     },

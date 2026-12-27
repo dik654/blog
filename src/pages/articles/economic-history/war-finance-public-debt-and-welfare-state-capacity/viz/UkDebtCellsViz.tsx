@@ -13,9 +13,9 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "1688년", summary: "약 100만 파운드 = 1칸", cells: 1, note: "House of Commons Library는 영국 국채가 1688년 약 100만 파운드였다고 정리합니다. 칸 하나가 100만 파운드이므로 한 칸입니다." },
-  { label: "10년 뒤", summary: "1,500만 파운드 = 15칸", cells: 15, note: "10년 뒤에는 1,500만 파운드, 곧 15칸입니다. 1688년의 약 15배입니다." },
-  { label: "1800년 무렵", summary: "약 5억 파운드 = 500칸", cells: 500, note: "1800년 무렵에는 약 5억 파운드, 곧 500칸입니다. 1688년의 약 500배, 10년 뒤 1,500만의 약 33배(500 ÷ 15)이며 명목 금액이라 물가 상승분이 섞여 있습니다." },
+  { label: "1688년", summary: "약 100만 파운드 = 1칸", cells: 1, note: "House of Commons Library는 영국 국채가 1688년 약 100만 파운드였다고 정리한다. 칸 하나가 100만 파운드이니 한 칸이다." },
+  { label: "10년 뒤", summary: "1,500만 파운드 = 15칸", cells: 15, note: "10년 뒤에는 1,500만 파운드, 곧 15칸이 된다. 1688년의 약 15배다." },
+  { label: "1800년 무렵", summary: "약 5억 파운드 = 500칸", cells: 500, note: "1800년 무렵에는 약 5억 파운드, 곧 500칸이다. 1688년의 약 500배, 10년 뒤 1,500만의 약 33배(500 ÷ 15)인데 명목 금액이라 물가 상승분이 섞여 있다." },
 ];
 
 const COLS = 25;
@@ -27,8 +27,8 @@ export default function UkDebtCellsViz() {
   return (
     <SceneShell
       eyebrow="국채 규모"
-      title="영국 국채는 100만 파운드에서 약 5억 파운드로 불었습니다"
-      description="칸 하나가 100만 파운드입니다. 숫자는 9절이 인용한 House of Commons Library 브리핑의 정리이고 물가를 반영하지 않은 명목 금액이며, 빈 칸은 1800년 무렵 규모의 자리를 미리 보인 것입니다."
+      title="영국 국채는 100만 파운드에서 약 5억 파운드로 불었다"
+      description="칸 하나가 100만 파운드다. 숫자는 9절이 인용한 House of Commons Library 브리핑의 정리로, 물가를 반영하지 않은 명목 금액이다. 빈 칸은 1800년 무렵 규모의 자리를 미리 보인 것이다."
       ariaLabel="영국 국채 1688년 약 100만 파운드, 10년 뒤 1,500만 파운드, 1800년 무렵 약 5억 파운드를 100만 파운드 칸으로 비교"
       scenes={SCENES}
       render={(active) => {

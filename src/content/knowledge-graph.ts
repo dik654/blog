@@ -34455,7 +34455,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "사료는 지난 일이 아니라 지난 일에 대한 기록이다",
     aliases: ["사료의 성격", "기록과 사건의 구분"],
     definition:
-      "남아 있는 글은 일어난 일이 아니라 일어난 일에 대해 누군가 적은 것입니다. 그래서 그 글을 읽는 일은 사건을 보는 일이 아니라 적은 사람의 기록을 보는 일이고, 적은 사람이 무엇을 할 수 있었고 무엇을 할 수 없었는지가 적힌 것의 모양을 정합니다. 이 구분을 세워 두지 않으면 기록의 한계를 사건의 성질로 착각하게 됩니다.",
+      "남아 있는 글은 일어난 일이 아니라 일어난 일에 대해 누군가 적은 것이다. 그래서 그 글을 읽는 일은 사건을 보는 일이 아니라 적은 사람의 기록을 보는 일이고, 적은 사람이 무엇을 할 수 있었고 무엇을 할 수 없었는지가 적힌 것의 모양을 정한다. 이 구분을 세워 두지 않으면 기록의 한계를 사건의 성질로 착각하게 된다.",
     canonicalHref:
       "/history/testimony/speeches-were-reconstructed#overview",
   },
@@ -34466,7 +34466,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "한 사료 안에 만들어진 방법이 다른 부분이 섞여 있다",
     aliases: ["사료 내부의 두 칸", "연설과 사건의 구분"],
     definition:
-      "같은 책 안에서도 어떤 부분은 저자가 판단해 다시 쓴 것이고 어떤 부분은 여러 보고를 대어 본 것일 수 있습니다. 활자로는 구분되지 않으므로 읽는 쪽이 문장마다 어느 쪽에서 왔는지를 따로 물어야 하며, 두 부분에 같은 신뢰를 주면 한쪽은 과하게 믿고 다른 쪽은 헐하게 믿게 됩니다.",
+      "같은 책 안에서도 어떤 부분은 저자가 판단해 다시 쓴 것이고 어떤 부분은 여러 보고를 대어 본 것일 수 있다. 활자로는 구분되지 않으므로 읽는 쪽이 문장마다 어느 쪽에서 왔는지를 따로 물어야 하며, 두 부분에 같은 신뢰를 주면 한쪽은 과하게 믿고 다른 쪽은 헐하게 믿게 된다.",
     canonicalHref:
       "/history/testimony/speeches-were-reconstructed#two-kinds",
   },
@@ -34477,7 +34477,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "저자가 자기 방법을 적어 둔 진술",
     aliases: ["방법 진술", "기록 방식의 자기 공개"],
     definition:
-      "사료 안에서 저자가 이 책을 어떻게 만들었는지 직접 밝힌 대목입니다. 이것이 있으면 독자는 신뢰의 범위를 추측하지 않고 저자가 적은 범위에서 잡을 수 있고, 없으면 그 사실 자체를 결론의 한계에 적어야 합니다. 방법 진술은 사건에 대한 정보가 아니라 기록에 대한 정보이므로 사건 서술과 따로 읽습니다.",
+      "사료 안에서 저자가 이 책을 어떻게 만들었는지 직접 밝힌 대목이다. 이것이 있으면 독자는 신뢰의 범위를 추측하지 않고 저자가 적은 범위에서 잡을 수 있고, 없으면 그 사실 자체를 결론의 한계에 적어야 한다. 방법 진술은 사건에 대한 정보가 아니라 기록에 대한 정보이므로 사건 서술과 따로 읽는다.",
     canonicalHref:
       "/history/testimony/speeches-were-reconstructed#speeches",
   },
@@ -34488,7 +34488,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "보고를 서로 대어 보는 절차",
     aliases: ["교차 확인", "증언 대조"],
     definition:
-      "손에 닿는 첫 이야기를 그대로 옮기지 않고, 자기가 본 것까지 하나의 보고로 취급해 둘 이상의 보고를 서로 대어 보는 절차입니다. 맞지 않는 곳이 드러나는 것이 이 절차의 성과이고, 그 어긋남을 메우는 데 품이 듭니다. 거쳤다는 것이 틀림이 없다는 뜻은 아니며 어긋남의 원인은 절차 뒤에도 남습니다.",
+      "손에 닿는 첫 이야기를 그대로 옮기지 않고, 자기가 본 것까지 하나의 보고로 취급해 둘 이상의 보고를 서로 대어 보는 절차다. 맞지 않는 곳이 드러나는 것이 이 절차의 성과이고, 그 어긋남을 메우는 데 품이 든다. 거쳤다는 것이 틀림이 없다는 뜻은 아니며 어긋남의 원인은 절차 뒤에도 남는다.",
     canonicalHref:
       "/history/testimony/speeches-were-reconstructed#events",
   },
@@ -34499,7 +34499,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "흐린 기억은 모으면 줄고 편든 기억은 모으면 굳는다",
     aliases: ["흩어짐과 쏠림", "증언 어긋남의 두 성질"],
     definition:
-      "목격자들의 말이 갈리는 원인이 온전하지 않은 기억이면 어긋남의 방향에 규칙이 없어 여러 증언을 모을 때 상쇄되지만, 원인이 한쪽을 편드는 마음이면 방향이 같아 모을수록 같은 쪽으로 더 확실해집니다. 그래서 증언의 수는 둘째 경우에 아무 보장을 주지 않고, 증언한 사람이 어디에 서 있었는지를 따로 물어야 합니다.",
+      "목격자들의 말이 갈리는 원인이 온전하지 않은 기억이면 어긋남의 방향에 규칙이 없어 여러 증언을 모을 때 상쇄되지만, 원인이 한쪽을 편드는 마음이면 방향이 같아 모을수록 같은 쪽으로 더 확실해진다. 그래서 증언의 수는 둘째 경우에 아무 보장을 주지 않고, 증언한 사람이 어디에 서 있었는지를 따로 물어야 한다.",
     canonicalHref:
       "/history/testimony/speeches-were-reconstructed#why-they-diverge",
   },
@@ -34510,7 +34510,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "서로 부정하는 설명을 지우지 않고 함께 남긴다",
     aliases: ["경합하는 설명", "세 이야기 병치"],
     definition:
-      "같은 일에 대해 서로를 부정하는 설명이 여럿 전해질 때, 하나를 골라 남기면 판정이 되지만 그 판정의 근거는 사라지고, 모두 남기면 판정은 미뤄지지만 뒷사람이 같은 자료로 다시 따질 수 있습니다. 설명이 갈렸다는 사실 자체가 기록할 내용이 된다는 점이 이 선택의 근거입니다.",
+      "같은 일에 대해 서로를 부정하는 설명이 여럿 전해질 때, 하나를 골라 남기면 판정이 되지만 그 판정의 근거는 사라지고, 모두 남기면 판정은 미뤄지지만 뒷사람이 같은 자료로 다시 따질 수 있다. 설명이 갈렸다는 사실 자체가 기록할 내용이 된다는 점이 이 선택의 근거다.",
     canonicalHref: "/history/testimony/told-but-not-believed#three-accounts",
   },
   "attribution-tag": {
@@ -34520,7 +34520,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "문장에 붙은 출처 꼬리표",
     aliases: ["누구의 말인지 적기", "전문 표지"],
     definition:
-      "'그들은 말한다', '이런 이야기가 전해진다'처럼 각 서술이 누구의 보고인지를 그 자리에 적어 두는 장치입니다. 꼬리표가 유지되면 서로를 부정하는 설명들이 한 저자의 모순이 아니라 여러 보고의 차이로 읽히고, 독자는 한 문단 안에서도 어디까지가 누구의 주장인지를 잃지 않습니다.",
+      "'그들은 말한다', '이런 이야기가 전해진다'처럼 각 서술이 누구의 보고인지를 그 자리에 적어 두는 장치다. 꼬리표가 유지되면 서로를 부정하는 설명들이 한 저자의 모순이 아니라 여러 보고의 차이로 읽히고, 독자는 한 문단 안에서도 어디까지가 누구의 주장인지를 잃지 않는다.",
     canonicalHref: "/history/testimony/told-but-not-believed#tags",
   },
   "reporting-apart-from-believing": {
@@ -34530,7 +34530,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "전할 의무와 믿을 의무를 가른다",
     aliases: ["적는 일과 믿는 일", "보고와 신뢰의 분리"],
     definition:
-      "전해지는 것을 전할 의무는 지되 그것을 다 믿을 의무는 지지 않는다는 원칙입니다. 두 일이 하나로 묶여 있으면 믿지 못하는 이야기가 책에 들어오지 못하고 버렸다는 사실까지 사라지지만, 갈라 두면 이야기와 저자의 유보가 함께 남아 읽는 쪽이 판정에 필요한 재료를 얻습니다.",
+      "전해지는 것을 전할 의무는 지되 그것을 다 믿을 의무는 지지 않는다는 원칙이다. 두 일이 하나로 묶여 있으면 믿지 못하는 이야기가 책에 들어오지 못하고 버렸다는 사실까지 사라지지만, 갈라 두면 이야기와 저자의 유보가 함께 남아 읽는 쪽이 판정에 필요한 재료를 얻는다.",
     canonicalHref: "/history/testimony/told-but-not-believed#two-duties",
   },
   "declared-scope-of-a-method": {
@@ -34540,7 +34540,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "방법이 어디까지 걸리는지를 선언한다",
     aliases: ["규칙의 범위", "책 전체 적용 선언"],
     definition:
-      "저자가 자기 방법을 밝힐 때 그것이 한 대목의 예외인지 책 전체의 규칙인지를 함께 적는 것입니다. 범위가 선언되어 있으면 독자는 어느 대목에서든 같은 기준으로 읽을 수 있고, 어긋난 서술을 저자의 모순이 아니라 당대 보고의 차이로 읽습니다. 범위가 없으면 그 방법은 그 자리의 변명과 구별되지 않습니다.",
+      "저자가 자기 방법을 밝힐 때 그것이 한 대목의 예외인지 책 전체의 규칙인지를 함께 적는 것이다. 범위가 선언되어 있으면 독자는 어느 대목에서든 같은 기준으로 읽을 수 있고, 어긋난 서술을 저자의 모순이 아니라 당대 보고의 차이로 읽는다. 범위가 없으면 그 방법은 그 자리의 변명과 구별되지 않는다.",
     canonicalHref: "/history/testimony/told-but-not-believed#scope",
   },
   "presence-is-not-credibility": {
@@ -34550,7 +34550,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "그 자리에 있었다는 것이 신뢰의 근거는 아니다",
     aliases: ["목격의 한계", "두 묶음의 실패"],
     definition:
-      "관여하지 않은 사람은 들은 말을 모아 서로 어긋나는 이야기를 적고, 자리에 있던 사람은 아첨이나 증오 때문에 거짓을 적습니다. 두 실패의 원인이 다르므로 고치는 방법도 다르며, 앞쪽은 자리에 가면 줄지만 뒤쪽은 자리에 가도 줄지 않습니다. 그래서 목격은 따져야 할 조건이고 혼자서는 아무것도 보증하지 않습니다.",
+      "관여하지 않은 사람은 들은 말을 모아 서로 어긋나는 이야기를 적고, 자리에 있던 사람은 아첨이나 증오 때문에 거짓을 적는다. 두 실패는 원인이 다르므로 고치는 방법도 달라서, 앞쪽은 자리에 가면 줄지만 뒤쪽은 자리에 가도 줄지 않는다. 그래서 목격은 따져야 할 조건이고 혼자서는 아무것도 보증하지 않는다.",
     canonicalHref: "/history/testimony/the-writer-was-there#not-enough",
   },
   "disclosed-partiality": {
@@ -34560,7 +34560,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "저자가 자기 치우침의 자리를 먼저 적는다",
     aliases: ["자기 자리 공개", "저자에게 붙은 꼬리표"],
     definition:
-      "이름·혈통·신분과 사건에서 자기가 어느 편에 있었는지를 글머리에 적어, 독자가 어느 주장에 더 의심을 걸어야 하는지를 정할 수 있게 하는 방식입니다. 꼬리표가 각 보고에 붙는 대신 저자 자신에게 붙으므로, 모든 문장에 같은 무게의 의심을 걸지 않고 주장의 방향에 따라 다르게 걸게 됩니다.",
+      "이름·혈통·신분과 사건에서 자기가 어느 편에 있었는지를 글머리에 적어, 독자가 어느 주장에 더 의심을 걸어야 하는지를 정할 수 있게 하는 방식이다. 꼬리표가 각 보고에 붙는 대신 저자 자신에게 붙으므로, 모든 문장에 같은 무게의 의심을 걸지 않고 주장의 방향에 따라 다르게 걸게 된다.",
     canonicalHref: "/history/testimony/the-writer-was-there#own-position",
   },
   "reader-side-separation": {
@@ -34570,7 +34570,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "나누는 일을 독자에게 맡기고 섞였다는 사실만 공개한다",
     aliases: ["사실과 애도의 분리", "독자 쪽 분리"],
     definition:
-      "저자가 사실 서술과 감정 표현을 직접 구분해 두지 않고, 그런 것이 섞여 있다고 밝힌 뒤 사실은 역사 부분으로 애도는 글쓴이에게 돌려 읽어 달라고 요청하는 방식입니다. 공개가 있어야 사실 서술이 감정과 함께 깎이지 않지만, 나누는 기준이 주어지지 않으므로 문장별 경계는 독자마다 달라집니다.",
+      "저자가 사실 서술과 감정 표현을 직접 구분해 두지 않고, 그런 것이 섞여 있다고 밝힌 뒤 사실은 역사 부분으로 애도는 글쓴이에게 돌려 읽어 달라고 요청하는 방식이다. 공개가 있어야 사실 서술이 감정과 함께 깎이지 않지만, 나누는 기준이 주어지지 않으므로 문장별 경계는 독자마다 달라진다.",
     canonicalHref: "/history/testimony/the-writer-was-there#split",
   },
   "witness-direction-of-interest": {
@@ -34580,7 +34580,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "증인의 값은 신분이 아니라 이해의 방향으로 정해진다",
     aliases: ["적대 증인", "증인의 이해 방향"],
     definition:
-      "적국의 사령관처럼 보기에 적대적인 증인을 세우면 같은 편의 증언에서 생기는 쏠림을 피할 수 있습니다. 그러나 그 증언이 떠받치는 주장의 방향이 증인에게도 유리하면, 적이라는 신분만으로 그 증언을 적대 증언으로 셀 수 없습니다. 증인을 셀 때 보아야 할 것은 누구인지가 아니라 그 주장이 누구에게 유리한지입니다.",
+      "적국의 사령관처럼 보기에 적대적인 증인을 세우면 같은 편의 증언에서 생기는 쏠림을 피할 수 있다. 그러나 그 증언이 떠받치는 주장의 방향이 증인에게도 유리하면, 적이라는 신분만으로 그 증언을 적대 증언으로 셀 수 없다. 증인을 셀 때 보아야 할 것은 누구인지가 아니라 그 주장이 누구에게 유리한지다.",
     canonicalHref: "/history/testimony/the-writer-was-there#hostile-witness",
   },
   "audience-as-a-constraint": {
@@ -34590,7 +34590,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "겪어 아는 사람을 독자로 두어 글에 제약을 건다",
     aliases: ["독자라는 검증 장치", "걸릴 상대를 두기"],
     definition:
-      "그 일을 직접 겪어 진실을 아는 사람들을 독자로 선언하면, 거짓을 적었을 때 걸릴 상대가 글 바깥에 생깁니다. 이 제약은 저자의 성실성에 기대지 않고 독자의 구성에 기대므로 확인할 수 있는 종류이며, 반대로 그런 독자가 사라진 시대의 기록에는 이 제약이 걸리지 않습니다.",
+      "그 일을 직접 겪어 진실을 아는 사람들을 독자로 선언하면, 거짓을 적었을 때 걸릴 상대가 글 바깥에 생긴다. 이 제약은 저자의 성실성에 기대지 않고 독자의 구성에 기대므로 확인할 수 있는 종류이며, 반대로 그런 독자가 사라진 시대의 기록에는 이 제약이 걸리지 않는다.",
     canonicalHref: "/history/testimony/the-writer-was-there#audience",
   },
   "provenance-of-a-recorded-number": {
@@ -34600,17 +34600,17 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "적힌 숫자의 출처가 전문인지 절차인지",
     aliases: ["숫자의 출처", "전해 들은 수와 절차에서 나온 수"],
     definition:
-      "같은 꼴로 적힌 숫자라도 누군가 보고한 것을 옮긴 것과 저자가 아는 절차에서 나온 것은 다른 종류입니다. 보고가 없으면 수를 적지 않는 저자라면 적힌 수와 적히지 않은 수의 차이 자체가 정보가 되고, 읽는 쪽은 숫자의 모양이 아니라 그 옆에 적힌 말로 두 종류를 가릅니다.",
+      "같은 꼴로 적힌 숫자라도 누군가 보고한 것을 옮긴 것과 저자가 아는 절차에서 나온 것은 다른 종류다. 보고가 없으면 수를 적지 않는 저자라면 적힌 수와 적히지 않은 수의 차이 자체가 정보가 되고, 읽는 쪽은 숫자의 모양이 아니라 그 옆에 적힌 말로 두 종류를 가른다.",
     canonicalHref: "/history/record-numbers/how-the-army-was-counted#two-numbers",
   },
   "counting-by-unit-enclosure": {
     id: "counting-by-unit-enclosure",
     kind: "method",
     domain: "history",
-    label: "단위 공간을 만들어 채움 횟수를 센다",
+    label: "단위 공간을 만들어 채워 가며 센다",
     aliases: ["담으로 세기", "눈금 만들어 세기"],
     definition:
-      "먼저 정해진 인원을 빽빽하게 세워 그들이 차지하는 면적을 담으로 고정해 눈금을 만들고, 그 뒤로는 사람을 헤아리지 않고 그 공간이 몇 번 찼는지만 헤아리는 방법입니다. 한 번 채우는 데 드는 품이 전체 인원과 무관하게 일정하므로 큰 집단에서 실행 가능성을 얻고, 그 대가로 눈금보다 작은 차이를 잃습니다.",
+      "먼저 정해진 인원을 빽빽하게 세워 그들이 차지하는 면적을 담으로 고정해 눈금을 만들고, 그 뒤로는 사람을 헤아리지 않고 그 공간을 채워 가며 세는 방법이다. 한 번 채우는 데 드는 품이 전체 인원과 무관하게 일정하므로 큰 집단에서 실행 가능성을 얻고, 그 대가로 눈금보다 작은 차이를 잃는다.",
     canonicalHref: "/history/record-numbers/how-the-army-was-counted#procedure",
   },
   "resolution-of-a-number": {
@@ -34620,7 +34620,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "눈금으로 센 수는 눈금보다 작은 자리에 정보가 없다",
     aliases: ["수의 해상도", "끝자리 0의 뜻"],
     definition:
-      "단위를 정해 그 단위의 개수를 센 수는 단위보다 작은 차이를 표현하지 못합니다. 그래서 그런 수의 끝자리 0들은 그만큼이었다는 주장이 아니라 그 자리에 정보가 없다는 표시이며, 두 수의 끝자리를 맞춰 보는 비교나 하나 단위의 진술은 이 수로 할 수 없습니다.",
+      "단위를 정해 그 단위의 개수를 센 수는 단위보다 작은 차이를 표현하지 못한다. 그래서 그런 수의 끝자리 0들은 그만큼이었다는 주장이 아니라 그 자리에 정보가 없다는 표시이며, 두 수의 끝자리를 맞춰 보는 비교나 하나 단위의 진술은 이 수로 할 수 없다.",
     canonicalHref:
       "/history/record-numbers/how-the-army-was-counted#what-was-counted",
   },
@@ -34631,7 +34631,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "단위가 틀리면 오차가 단위 개수만큼 곱해진다",
     aliases: ["눈금 오차의 증폭", "단위 오차"],
     definition:
-      "단위의 개수를 세는 방법에서 단위 자체가 실제와 다르면 그 차이는 상쇄되지 않고 개수만큼 곱해집니다. 그래서 절차를 알면 수의 해상도를 계산할 수 있지만 그것이 결과가 실제에 가깝다는 보증은 아니며, 절차를 아는 일과 결과를 신뢰하는 일은 따로 판단해야 합니다.",
+      "단위의 개수를 세는 방법에서 단위 자체가 실제와 다르면 그 차이는 상쇄되지 않고 개수만큼 곱해진다. 그래서 절차를 알면 수의 해상도를 계산할 수 있지만 그것이 결과가 실제에 가깝다는 보증은 아니며, 절차를 아는 일과 결과를 신뢰하는 일은 따로 판단해야 한다.",
     canonicalHref:
       "/history/record-numbers/how-the-army-was-counted#where-it-slips",
   },
@@ -34642,7 +34642,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "총계는 성격이 다른 수들을 더해 만든 것이다",
     aliases: ["합산된 총계", "총계의 재료"],
     definition:
-      "큰 총계는 보통 한 번에 센 결과가 아니라 그대로 적힌 수, 비율을 곱해 만든 수, 어림하거나 가정한 수를 차례로 더해 만들어집니다. 더해진 뒤에는 세 종류가 같은 꼴의 한 숫자가 되므로, 어느 재료가 어디서 왔는지는 계산이 함께 적혀 있을 때만 알 수 있습니다.",
+      "큰 총계는 보통 한 번에 센 결과가 아니라 그대로 적힌 수, 비율을 곱해 만든 수, 어림하거나 가정한 수를 차례로 더해 만들어진다. 더해진 뒤에는 세 종류가 같은 꼴의 한 숫자가 되므로, 어느 재료가 어디서 왔는지는 계산이 함께 적혀 있을 때만 알 수 있다.",
     canonicalHref:
       "/history/record-numbers/what-the-total-cannot-tell#ingredients",
   },
@@ -34653,7 +34653,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "숫자에 종류를 적어 두는 표시",
     aliases: ["숫자의 꼬리표", "가정 표시"],
     definition:
-      "이렇게 치면 이렇게 된다, 여든 남짓이다, 어림을 내놓아야 한다처럼 그 수가 어떤 종류인지를 수 옆에 적는 방식입니다. 서술에서 누구의 보고인지를 밝히던 꼬리표가 숫자에 적용된 꼴이고, 받는 쪽이 결과의 근거를 재료마다 다르게 잡게 해 줍니다.",
+      "이렇게 치면 이렇게 된다, 여든 남짓이다, 어림을 내놓아야 한다처럼 그 수가 어떤 종류인지를 수 옆에 적는 방식이다. 서술에서 누구의 보고인지를 밝히던 꼬리표가 숫자에 적용된 꼴이고, 받는 쪽이 결과의 근거를 재료마다 다르게 잡게 해 준다.",
     canonicalHref: "/history/record-numbers/what-the-total-cannot-tell#tags",
   },
   "precision-of-a-sum": {
@@ -34663,7 +34663,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "합계의 끝자리는 가장 거친 재료보다 정밀해 보인다",
     aliases: ["합산의 겉보기 정밀도", "끝자리의 출처"],
     definition:
-      "여러 수를 더하면 결과의 믿을 수 있는 자리는 가장 거친 재료에 맞춰져야 하지만 표기는 그렇게 되지 않습니다. 이 총계의 끝자리는 1,207척에 곱한 두 비율과 유럽 배의 수를 더하고 두 배로 만드는 과정에서 생겼습니다. 출처를 따질 수 있는 끝자리를 전체 총계의 측정 정밀도로 읽으면 다른 재료의 어림과 가정이 가려집니다.",
+      "여러 수를 더하면 결과의 믿을 수 있는 자리는 가장 거친 재료에 맞춰져야 하지만 표기는 그렇게 되지 않는다. 이 총계의 끝자리는 1,207척에 곱한 두 비율과 유럽 배의 수를 더하고 두 배로 만드는 과정에서 생겼다. 출처를 따질 수 있는 끝자리를 전체 총계의 측정 정밀도로 읽으면 다른 재료의 어림과 가정이 가려진다.",
     canonicalHref:
       "/history/record-numbers/what-the-total-cannot-tell#last-digits",
   },
@@ -34674,7 +34674,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "계산을 적어 두면 뒷사람이 틀림을 찾을 수 있다",
     aliases: ["검산 가능성", "유도를 남기기"],
     definition:
-      "결과만 적힌 수는 확인할 길이 없지만, 수와 그 수를 끌어낸 규칙이 함께 적혀 있으면 뒷사람이 같은 계산을 다시 해 어긋남을 찾을 수 있습니다. 계산을 적는 일은 틀릴 위험을 늘리는 대신 틀림을 드러낼 수 있게 만드는 교환이며, 그래서 틀린 계산이 남아 있는 기록은 아무 계산도 남기지 않은 기록보다 쓸모가 큽니다.",
+      "결과만 적힌 수는 확인할 길이 없지만, 수와 그 수를 끌어낸 규칙이 함께 적혀 있으면 뒷사람이 같은 계산을 다시 해 어긋남을 찾을 수 있다. 계산을 적는 일은 틀릴 위험을 늘리는 대신 틀림을 드러낼 수 있게 만드는 교환이며, 그래서 틀린 계산이 남아 있는 기록은 아무 계산도 남기지 않은 기록보다 쓸모가 크다.",
     canonicalHref:
       "/history/record-numbers/what-the-total-cannot-tell#the-check",
   },
@@ -34685,7 +34685,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "시키려고 적은 숫자와 재려고 적은 숫자",
     aliases: ["명령 숫자", "규범 숫자와 관찰 숫자"],
     definition:
-      "사료의 숫자에는 무엇이 얼마나 있었는지를 재서 적은 것과 무엇을 얼마로 하라고 정해서 적은 것이 섞여 있습니다. 앞쪽에는 세는 절차와 해상도와 검산을 물을 수 있지만 뒤쪽에는 물을 것이 없고, 대신 무엇을 어느 칸에 두었는지와 어떤 꼴의 답을 골랐는지를 묻게 됩니다.",
+      "사료의 숫자에는 무엇이 얼마나 있었는지를 재서 적은 것과 무엇을 얼마로 하라고 정해서 적은 것이 섞여 있다. 앞쪽에는 세는 절차와 해상도와 검산을 물을 수 있지만 뒤쪽에는 물을 것이 없고, 대신 무엇을 어느 칸에 두었는지와 어떤 꼴의 답을 골랐는지를 묻게 된다.",
     canonicalHref: "/history/record-numbers/numbers-that-command#overview",
   },
   "answer-kind-changes-by-rung": {
@@ -34695,7 +34695,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "같은 사안에서 상대에 따라 답의 꼴이 바뀐다",
     aliases: ["사다리 안의 종류 변화", "되갚기와 금액"],
     definition:
-      "한 사안을 상대의 신분별로 나눠 적을 때 금액만 달라지는 것이 아니라 처분의 종류가 달라집니다. 신사에게 입힌 해에는 같은 해를 돌려주고, 가난한 사람에게 입힌 해에는 정액을, 종에게 입힌 해에는 종 값의 비율을 적습니다. 왜 이런 차이를 두었는지는 이 조항들만으로 확정할 수 없습니다.",
+      "한 사안을 상대의 신분별로 나눠 적을 때 금액만 달라지는 것이 아니라 처분의 종류가 달라진다. 신사에게 입힌 해에는 같은 해를 돌려주고, 가난한 사람에게 입힌 해에는 정액을, 종에게 입힌 해에는 종 값의 비율을 적는다. 왜 이런 차이를 두었는지는 이 조항들만으로 확정할 수 없다.",
     canonicalHref: "/history/record-numbers/numbers-that-command#rungs",
   },
   "amount-encodes-standing": {
@@ -34705,7 +34705,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "두 조항에서 금액은 상대의 신분에 따라 나뉜다",
     aliases: ["금액이 담는 것", "같은 사다리의 재사용"],
     definition:
-      "배상과 치료 사례금이라는 서로 다른 두 조항에 10·5·2세켈이 쓰입니다. 두 조항에서 금액을 나누는 공통 기준은 상대의 신분입니다. 부러진 뼈의 치료 사례금은 5·3·2세켈이므로, 비교한 조항들에서 칸의 순서는 같지만 간격이 일정하지 않습니다. 같은 금액만으로 두 사안을 같은 가치로 평가했다고 볼 수 없습니다.",
+      "배상과 치료 사례금이라는 서로 다른 두 조항에 10·5·2세켈이 쓰인다. 두 조항에서 금액을 나누는 공통 기준은 상대의 신분이다. 부러진 뼈의 치료 사례금은 5·3·2세켈이므로, 비교한 조항들에서 칸의 순서는 같지만 간격이 일정하지 않다. 같은 금액만으로 두 사안을 같은 가치로 평가했다고 볼 수 없다.",
     canonicalHref: "/history/record-numbers/numbers-that-command#same-ladder",
   },
   "form-of-a-prescribed-amount": {
@@ -34715,7 +34715,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "정해 둔 답의 꼴마다 기준이 다르다",
     aliases: ["명령 숫자의 네 꼴", "고정액과 비율과 횟수"],
     definition:
-      "명령하는 답은 숫자 없는 되갚기, 정액, 대상 값의 비율, 횟수의 네 꼴로 나타납니다. 각각 상해의 종류, 정해 둔 은의 무게, 대상에게 매긴 값, 정해 둔 행동의 수를 기준으로 삼습니다. 이 분류로 해당 조항의 처분을 비교할 수 있지만 당시 사회 전체의 가치 판단이나 실제 집행을 알 수는 없습니다.",
+      "명령하는 답은 숫자 없는 되갚기, 정액, 대상 값의 비율, 횟수의 네 꼴로 나타난다. 각각 상해의 종류, 정해 둔 은의 무게, 대상에게 매긴 값, 정해 둔 행동의 수를 기준으로 삼는다. 이 분류로 해당 조항의 처분을 비교할 수 있지만 당시 사회 전체의 가치 판단이나 실제 집행을 알 수는 없다.",
     canonicalHref: "/history/record-numbers/numbers-that-command#four-kinds",
   },
   "prescribed-price-is-not-observed-price": {
@@ -34725,7 +34725,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "정해진 값에서 치러진 값을 꺼낼 수 없다",
     aliases: ["법정 가격의 한계", "명령 숫자로 물가 읽기"],
     definition:
-      "법이 정한 품삯이나 임차료는 그 값에 거래가 이루어졌다는 관찰이 아니라 그렇게 하라는 명령입니다. 법전 안에서는 소 20카와 나귀 10카처럼 정해 둔 값의 2:1 비율을 읽을 수 있습니다. 실제 거래의 값이나 준수 빈도, 시장의 비율을 알려면 다른 기록이 필요합니다.",
+      "법이 정한 품삯이나 임차료는 그 값에 거래가 이루어졌다는 관찰이 아니라 그렇게 하라는 명령이다. 법전 안에서는 소 20카와 나귀 10카처럼 정해 둔 값의 2:1 비율을 읽을 수 있다. 실제 거래의 값이나 준수 빈도, 시장의 비율을 알려면 다른 기록이 필요하다.",
     canonicalHref:
       "/history/record-numbers/numbers-that-command#reading-prices",
   },
@@ -34736,7 +34736,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "남는 과정이 종류를 가려서 남긴다",
     aliases: ["남은 것의 치우침", "생존 편향"],
     definition:
-      "같은 재난을 겪어도 재료와 만듦새에 따라 남는 것이 달라집니다. 돌로 크게 지은 것은 기초가 남고 흩어진 마을이나 사람의 수나 바깥의 동맹은 남지 않으므로, 손에 들어온 자료는 그 시대의 표본이 아니라 걸러진 결과입니다. 그래서 자료를 아무리 정확하게 읽어도 걸러진 방향만큼은 틀립니다.",
+      "같은 재난을 겪어도 재료와 만듦새에 따라 남는 것이 달라진다. 돌로 크게 지은 것은 기초가 남고 흩어진 마을이나 사람의 수나 바깥의 동맹은 남지 않으므로, 손에 들어온 자료는 그 시대의 표본이 아니라 걸러진 결과다. 그래서 자료를 아무리 정확하게 읽어도 걸러진 방향만큼은 틀린다.",
     canonicalHref: "/history/inference-from-sources/ruins-mislead#what-remains",
   },
   "bias-direction-differs-by-case": {
@@ -34746,7 +34746,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "같은 걸름이 대상에 따라 반대 방향의 오해를 만든다",
     aliases: ["치우침의 방향", "과대와 과소"],
     definition:
-      "남는 것이 힘의 표시와 닮아 있는 대상은 과대평가되고 닮지 않은 대상은 과소평가됩니다. 그래서 한 방향으로만 보정하는 규칙은 반대쪽 대상에서 더 크게 틀리며, 보정하려면 먼저 그 자료가 어느 쪽으로 기울어 있는지를 정해야 합니다.",
+      "남는 것이 힘의 표시와 닮아 있는 대상은 과대평가되고 닮지 않은 대상은 과소평가된다. 그래서 한 방향으로만 보정하는 규칙은 반대쪽 대상에서 더 크게 틀리며, 보정하려면 먼저 그 자료가 어느 쪽으로 기울어 있는지를 정해야 한다.",
     canonicalHref: "/history/inference-from-sources/ruins-mislead#two-cities",
   },
   "appearance-apart-from-power": {
@@ -34756,7 +34756,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "겉모습을 보되 힘은 따로 따진다",
     aliases: ["겉모습과 힘의 분리", "폐허 읽기 규칙"],
     definition:
-      "작아 보인다고 전해지는 규모를 물리치지 않고 커 보인다고 그대로 받지도 않으며, 눈에 보이는 것과 그 대상의 힘을 따로 따지는 읽기입니다. 양쪽을 모두 막을 수 있는 것은 오차의 원인을 추정자의 부주의가 아니라 자료의 치우침으로 잡았기 때문입니다.",
+      "작아 보인다고 전해지는 규모를 물리치지 않고 커 보인다고 그대로 받지도 않으며, 눈에 보이는 것과 그 대상의 힘을 따로 따지는 읽기다. 양쪽을 모두 막을 수 있는 것은 오차의 원인을 추정자의 부주의가 아니라 자료의 치우침으로 잡았기 때문이다.",
     canonicalHref: "/history/inference-from-sources/ruins-mislead#the-rule",
   },
   "absence-as-evidence": {
@@ -34766,7 +34766,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "적히지 않았다는 사실을 단서로 쓴다",
     aliases: ["공백의 단서", "적지 않은 것 읽기"],
     definition:
-      "어떤 항목만 적히고 나머지가 적히지 않았을 때, 공백을 자료의 부족으로만 두지 않고 적힌 항목이 왜 골라졌는지의 단서로 읽는 방법입니다. 목록의 다른 배에 인원이 없다는 사실에서 적힌 두 수를 최대와 최소로 읽어 내는 것이 그 예이며, 이런 읽기는 추측이므로 다른 설명을 완전히 막지는 못합니다.",
+      "어떤 항목만 적히고 나머지가 적히지 않았을 때, 공백을 자료의 부족으로만 두지 않고 적힌 항목이 왜 골라졌는지의 단서로 읽는 방법이다. 목록의 다른 배에 인원이 없다는 사실에서 적힌 두 수를 최대와 최소로 읽어 내는 것이 그 예인데, 이런 읽기는 추측이므로 다른 설명을 완전히 막지는 못한다.",
     canonicalHref:
       "/history/inference-from-sources/ruins-mislead#using-the-rule",
   },
@@ -34777,7 +34777,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "자료가 버틸 수 있는 꼴로만 결론을 적는다",
     aliases: ["결론의 꼴 맞추기", "한 점과 방향"],
     definition:
-      "자료가 한 점의 값을 받치지 못하면 한 점을 적지 않고 방향이나 범위로 적는 것입니다. 평균을 잡아 놓고도 곱한 수를 적지 않고 대단치 않다고만 쓰는 것이 그 꼴이며, 결론의 정밀도를 자료의 정밀도에 맞추는 일이 추론의 마지막 단계가 됩니다.",
+      "자료가 한 점의 값을 받치지 못하면 한 점을 적지 않고 방향이나 범위로 적는 것이다. 평균을 잡아 놓고도 곱한 수를 적지 않고 대단치 않다고만 쓰는 것이 그 꼴이며, 결론의 정밀도를 자료의 정밀도에 맞추는 일이 추론의 마지막 단계가 된다.",
     canonicalHref:
       "/history/inference-from-sources/ruins-mislead#using-the-rule",
   },
@@ -34788,7 +34788,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "지워진 공백은 소실된 공백과 다르다",
     aliases: ["의도된 삭제", "긁어낸 자리"],
     definition:
-      "글을 없애고 면을 다시 다듬은 자리는 깨지거나 닳아 흐려진 자리와 구별됩니다. 작업의 목적이 면을 얻는 데 있었음을 그 상태가 알려 주고, 거기서 공백의 종류가 정해집니다. 지운 자가 새 글을 남기지 않았다면 지운 자리 자체에서는 그 사람의 이름을 읽을 수 없습니다.",
+      "글을 없애고 면을 다시 다듬은 자리는 깨지거나 닳아 흐려진 자리와 구별된다. 작업의 목적이 면을 얻는 데 있었음을 그 상태가 알려 주고, 거기서 공백의 종류가 정해진다. 지운 자가 새 글을 남기지 않았다면 지운 자리 자체에서는 그 사람의 이름을 읽을 수 없다.",
     canonicalHref:
       "/history/inference-from-sources/the-gap-was-made#how-it-vanished",
   },
@@ -34799,7 +34799,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "사료를 가리키는 번호가 복원 판단에서 올 수 있다",
     aliases: ["조항 번호의 출처", "추정이 실린 이름표"],
     definition:
-      "사라진 분량을 몇 개로 보느냐에 따라 뒤따르는 조항의 번호가 달라집니다. 그러면 번호는 사료에 새겨진 것이 아니라 복원 과정에서 붙은 이름표이고, 그것을 인용하면 다른 사람의 추정도 함께 인용됩니다. 그래서 어느 판을 따랐는지를 함께 적어야 합니다.",
+      "사라진 분량을 몇 개로 보느냐에 따라 뒤따르는 조항의 번호가 달라진다. 그러면 번호는 사료에 새겨진 것이 아니라 복원 과정에서 붙은 이름표이고, 그것을 인용하면 다른 사람의 추정도 함께 인용된다. 그래서 어느 판을 따랐는지를 함께 적어야 한다.",
     canonicalHref:
       "/history/inference-from-sources/the-gap-was-made#the-numbering",
   },
@@ -34810,7 +34810,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "공백의 모양은 알 수 있고 내용은 알 수 없다",
     aliases: ["공백의 주제와 내용", "끊긴 자리의 앞뒤"],
     definition:
-      "끊긴 자리의 앞과 뒤가 남아 있으면 그 사이에 어떤 주제가 있었는지와 분량이 얼마쯤인지는 추정할 수 있습니다. 그러나 그 안의 조항이 무엇을 정했는지는 앞뒤에서 나오지 않으므로, 같은 공백에서 나오는 주장들 사이에 받쳐지는 것과 받쳐지지 않는 것의 선이 그어집니다.",
+      "끊긴 자리의 앞과 뒤가 남아 있으면 그 사이에 어떤 주제가 있었는지와 분량이 얼마쯤인지는 추정할 수 있다. 그러나 그 안의 조항이 무엇을 정했는지는 앞뒤에서 나오지 않으므로, 같은 공백에서 나오는 주장들 사이에 받쳐지는 것과 받쳐지지 않는 것의 선이 그어진다.",
     canonicalHref:
       "/history/inference-from-sources/the-gap-was-made#what-was-lost",
   },
@@ -34821,7 +34821,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "같은 내용이라도 전해진 경로에 따라 무게가 다르다",
     aliases: ["사본을 통한 회수", "경로에 붙는 꼬리표"],
     definition:
-      "원본에서 직접 읽은 것과 뒷날의 사본에서 읽은 것은 전해지는 단계가 다릅니다. 사본은 베끼는 동안 달라질 수 있고 그 달라짐을 확인할 원본이 바로 그 부분에서 사라졌다면 대조할 길이 없으므로, 내용은 나란히 읽되 근거의 무게는 다르게 잡고 그 차이를 표시로 남깁니다.",
+      "원본에서 직접 읽은 것과 뒷날의 사본에서 읽은 것은 전해지는 단계가 다르다. 사본은 베끼는 동안 달라질 수 있고 그 달라짐을 확인할 원본이 바로 그 부분에서 사라졌다면 대조할 길이 없으므로, 내용은 나란히 읽되 근거의 무게는 다르게 잡고 그 차이를 표시로 남긴다.",
     canonicalHref: "/history/inference-from-sources/the-gap-was-made#copies",
   },
   "names-accumulate-on-a-source": {
@@ -34831,7 +34831,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "한 사료가 전해지는 맥락마다 다른 이름으로 불린다",
     aliases: ["사료의 여러 이름", "자기 이름과 붙은 이름"],
     definition:
-      "오래 전해진 기록에는 글 자체가 자기를 부르는 이름과, 읽는 쪽이 다른 맥락에서 붙인 이름들이 함께 있습니다. 지금 널리 쓰이는 이름도 그 여러 이름 가운데 하나이므로, 각 이름이 어디서 왔는지 먼저 구분해야 합니다. 이 글에서 네 이름을 놓은 순서는 연대순이 아니라 설명 순서입니다.",
+      "오래 전해진 기록에는 글 자체가 자기를 부르는 이름과, 읽는 쪽이 다른 맥락에서 붙인 이름들이 함께 있다. 지금 널리 쓰이는 이름도 그 여러 이름 가운데 하나이므로, 각 이름이 어디서 왔는지 먼저 구분해야 한다. 이 글에서 네 이름을 놓은 순서는 연대순이 아니라 설명 순서다.",
     canonicalHref: "/history/inference-from-sources/naming-the-past#four-names",
   },
   "a-name-carries-claims": {
@@ -34841,7 +34841,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "이름에서 떠오른 기대는 사료로 따로 확인한다",
     aliases: ["이름의 함의", "범주의 수입"],
     definition:
-      "오늘의 범주로 과거의 대상을 부르면 독자가 그 범주에서 기대하는 성질을 떠올릴 수 있습니다. 그 성질들은 단어의 필수 뜻이 아니라 점검할 질문입니다. 결론에 쓰려는 성질마다 사료의 어느 문장이 받치는지 확인해야 하며, 이름만으로 사실이라고 단정할 수 없습니다.",
+      "오늘의 범주로 과거의 대상을 부르면 독자가 그 범주에서 기대하는 성질을 떠올릴 수 있다. 그 성질들은 단어의 필수 뜻이 아니라 점검할 질문이다. 결론에 쓰려는 성질마다 사료의 어느 문장이 받치는지 확인해야 하며, 이름만으로 사실이라고 단정할 수 없다.",
     canonicalHref:
       "/history/inference-from-sources/naming-the-past#what-the-name-adds",
   },
@@ -34852,7 +34852,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "뒤에 붙은 구조는 자료처럼 보인다",
     aliases: ["장과 번호", "편집된 꼴"],
     definition:
-      "장 구분이나 조항 번호처럼 읽기 좋게 더해진 구조는 말이 아니라 체계의 꼴을 하고 있어 사료의 일부처럼 보입니다. 1번부터 끝 번호까지 매겨져 있으면 전체가 그만큼으로 이루어진 하나의 덩어리라는 인상이 따라옵니다. 그 인상이 완전성을 기대하게 할 수 있지만 돌 자체의 증거는 아닙니다.",
+      "장 구분이나 조항 번호처럼 읽기 좋게 더해진 구조는 말이 아니라 체계의 꼴을 하고 있어 사료의 일부처럼 보인다. 1번부터 끝 번호까지 매겨져 있으면 전체가 그만큼으로 이루어진 하나의 덩어리라는 인상이 따라온다. 그 인상이 완전성을 기대하게 할 수 있지만 돌 자체의 증거는 아니다.",
     canonicalHref:
       "/history/inference-from-sources/naming-the-past#imposed-structure",
   },
@@ -34863,7 +34863,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "번역어의 선택은 본문 안에 녹아 남는다",
     aliases: ["번역어의 몫", "거쳐 온 판 적기"],
     definition:
-      "원문을 읽지 못하는 쪽이 사료를 보려면 번역자의 낱말 선택을 통과해야 하고, 통과한 뒤에는 그 선택이 본문의 말과 구별되지 않습니다. 표제와 달리 본문 안의 낱말은 사료의 말처럼 읽히므로 알아채기가 더 어렵고, 할 수 있는 일은 번역을 피하는 것이 아니라 어느 판을 거쳤는지를 적어 두는 것입니다.",
+      "원문을 읽지 못하는 쪽이 사료를 보려면 번역자의 낱말 선택을 통과해야 하고, 통과한 뒤에는 그 선택이 본문의 말과 구별되지 않는다. 표제와 달리 본문 안의 낱말은 사료의 말처럼 읽히므로 알아채기가 더 어렵고, 할 수 있는 일은 번역을 피하는 것이 아니라 어느 판을 거쳤는지를 적어 두는 것이다.",
     canonicalHref:
       "/history/inference-from-sources/naming-the-past#translated-words",
   },
@@ -36171,7 +36171,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "농업 잉여",
     aliases: ["agrarian surplus"],
     definition:
-      "현재 소비와 다음 생산에 필요한 몫을 뺀 뒤 다른 목적에 돌릴 수 있는 농업 생산물입니다. 필요량과 배분 규칙에 따라 크기가 달라집니다.",
+      "현재 소비와 다음 생산에 필요한 몫을 뺀 뒤 다른 목적에 돌릴 수 있는 농업 생산물이다. 필요량과 배분 규칙에 따라 크기가 달라진다.",
     canonicalHref: "/history/economic-history/agrarian-surplus-and-state#names",
   },
   "proto-cuneiform-accounting": {
@@ -36181,7 +36181,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "원시 설형문자 회계",
     aliases: ["proto-cuneiform accounting"],
     definition:
-      "기원전 4천년기 말~3천년기 초(우루크 III·젬데트 나스르기) 남부 메소포타미아에서 수 표시와 그림 문자를 점토판에 적어 곡물·제품·거래를 분류하고 합산한 행정 기록 방식입니다.",
+      "기원전 4천년기 말~3천년기 초(우루크 III·젬데트 나스르기) 남부 메소포타미아에서 수 표시와 그림 문자를 점토판에 적어 곡물·제품·거래를 분류하고 합산한 행정 기록 방식이다.",
     canonicalHref:
       "/history/economic-history/agrarian-surplus-and-state#source",
   },
@@ -36192,7 +36192,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "배분 권한",
     aliases: ["distribution authority"],
     definition:
-      "저장한 자원에서 누가 무엇을 얼마나 받을지 정하고 그 결정을 집행하며 차이를 책임지게 하는 사회적 힘입니다.",
+      "저장한 자원에서 누가 무엇을 얼마나 받을지 정하고 그 결정을 집행하며 차이를 책임지게 하는 사회적 힘이다.",
     canonicalHref: "/history/economic-history/agrarian-surplus-and-state#names",
   },
   "factor-price-induced-innovation": {
@@ -36202,7 +36202,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "요소 가격과 유발된 기술 선택",
     aliases: ["induced innovation", "factor prices"],
     definition:
-      "노동·에너지·자본의 상대 가격이 어떤 기술을 발명하고 채택하면 비용이 줄어드는지를 바꾼다는 경제사 가설입니다.",
+      "노동·에너지·자본의 상대 가격에 따라 어떤 기술을 발명하고 채택해야 비용이 줄어드는지가 달라진다는 경제사 가설이다.",
     canonicalHref:
       "/history/economic-history/industrial-revolution-wages-and-energy#source",
   },
@@ -36213,7 +36213,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "노동 절약 기술",
     aliases: ["labour-saving technology"],
     definition:
-      "같은 산출량을 만드는 데 직접 노동 시간을 덜 쓰도록 투입 조합을 바꾸는 기술입니다. 전체 고용의 증감은 상품 수요와 새 직무를 함께 봐야 합니다.",
+      "같은 산출량을 만드는 데 직접 노동 시간을 덜 쓰도록 투입 조합을 바꾸는 기술이다. 전체 고용의 증감은 상품 수요와 새 직무를 함께 봐야 한다.",
     canonicalHref:
       "/history/economic-history/industrial-revolution-wages-and-energy#names",
   },
@@ -36224,7 +36224,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "생산성과 임금의 시차",
     aliases: ["Engels' pause", "productivity-wage gap"],
     definition:
-      "노동자당 생산이 늘어나는 속도와 노동자가 실제 살 수 있는 임금이 늘어나는 속도가 일정 기간 벌어지는 현상입니다. 측정 계열과 분배 제도를 함께 봐야 합니다.",
+      "노동자당 생산이 늘어나는 속도와 노동자가 실제 살 수 있는 임금이 늘어나는 속도가 일정 기간 벌어지는 현상이다. 측정 계열과 분배 제도를 함께 봐야 한다.",
     canonicalHref:
       "/history/economic-history/industrial-revolution-wages-and-energy#comparison",
   },
@@ -36235,7 +36235,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "금본위제의 조정",
     aliases: ["gold standard adjustment"],
     definition:
-      "통화와 금의 고정 교환 비율을 지키는 동안 국외 지급 부족을 준비자산 유출, 금리·신용·임금·물가·수입의 변화로 맞추는 과정입니다.",
+      "통화와 금의 고정 교환 비율을 지키는 동안 국외 지급 부족을 준비자산 유출, 금리·신용·임금·물가·수입의 변화로 맞추는 과정이다.",
     canonicalHref:
       "/history/economic-history/gold-standard-depression-bretton-woods#names",
   },
@@ -36246,7 +36246,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "국제수지 조정",
     aliases: ["balance of payments adjustment"],
     definition:
-      "국외에서 받을 돈과 지급할 돈의 불균형을 환율·국제대출·준비자산·국내 수요·자본 이동 규칙 가운데 가능한 수단으로 줄이는 과정입니다.",
+      "국외에서 받을 돈과 지급할 돈의 불균형을 환율·국제대출·준비자산·국내 수요·자본 이동 규칙 가운데 가능한 수단으로 줄이는 과정이다.",
     canonicalHref:
       "/history/economic-history/gold-standard-depression-bretton-woods#mechanism",
   },
@@ -36257,7 +36257,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "브레턴우즈의 조정 가능한 고정환율",
     aliases: ["adjustable peg", "Bretton Woods system"],
     definition:
-      "달러를 금에, 다른 통화를 달러에 연결하되 일시적 지급 부족에는 국제 지원을 제공하고 지속적 불균형에는 공식 환율 조정을 허용한 전후 국제 통화 제도입니다.",
+      "달러를 금에, 다른 통화를 달러에 연결하되 일시적 지급 부족에는 국제 지원을 제공하고 지속적 불균형에는 공식 환율 조정을 허용한 전후 국제 통화 제도다.",
     canonicalHref:
       "/history/economic-history/gold-standard-depression-bretton-woods#comparison",
   },
@@ -36356,7 +36356,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "상업 신용",
     aliases: ["commercial credit"],
     definition:
-      "상품이나 자금을 먼저 넘기고 정한 시점에 대금을 받는 약속으로, 먼 거래의 생산·운송 시간과 결제 시간을 연결합니다.",
+      "상품이나 자금을 먼저 넘기고 정한 시점에 대금을 받는 약속으로, 먼 거래의 생산·운송 시간과 결제 시간을 연결한다.",
     canonicalHref:
       "/history/economic-history/trade-credit-and-long-distance-networks#names",
   },
@@ -36367,7 +36367,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "상업 중개",
     aliases: ["trade intermediation"],
     definition:
-      "서로 직접 만나기 어려운 생산자·운송인·구매자 사이에서 정보·언어·품질·물류·자금을 연결하는 활동입니다.",
+      "서로 직접 만나기 어려운 생산자·운송인·구매자 사이에서 정보·언어·품질·물류·자금을 연결하는 활동이다.",
     canonicalHref:
       "/history/economic-history/trade-credit-and-long-distance-networks#names",
   },
@@ -36378,7 +36378,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "결제와 표준화",
     aliases: ["settlement", "standardization"],
     definition:
-      "거래의 지급 의무를 실제 자산 이전으로 끝내고, 양·무게·순도·단위를 낯선 거래자도 비교할 수 있게 맞추는 장치입니다.",
+      "거래의 지급 의무를 실제 자산 이전으로 끝내고, 양·무게·순도·단위를 낯선 거래자도 비교할 수 있게 맞추는 장치다.",
     canonicalHref:
       "/history/economic-history/trade-credit-and-long-distance-networks#names",
   },
@@ -36389,7 +36389,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "플랜테이션 복합체",
     aliases: ["plantation complex"],
     definition:
-      "수출용 작물의 대규모 토지·강제 노동·상업·운송·금융·제국 규칙이 결합한 생산과 권력의 체계입니다.",
+      "수출용 작물의 대규모 토지·강제 노동·상업·운송·금융·제국 규칙이 결합한 생산과 권력의 체계다.",
     canonicalHref:
       "/history/economic-history/colonial-plantations-slavery-and-extraction#names",
   },
@@ -36400,7 +36400,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "동산 노예제",
     aliases: ["chattel slavery"],
     definition:
-      "사람을 매매·상속 가능한 재산으로 취급하고 이동·가족·노동 거부의 권리를 빼앗는 법적·사회적 지배 제도입니다.",
+      "사람을 매매·상속 가능한 재산으로 취급하고 이동·가족·노동 거부의 권리를 빼앗는 법적·사회적 지배 제도다.",
     canonicalHref:
       "/history/economic-history/colonial-plantations-slavery-and-extraction#names",
   },
@@ -36411,7 +36411,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "식민 수탈",
     aliases: ["colonial extraction"],
     definition:
-      "식민 정치 권력을 이용해 토지·노동·세금·교역 이익을 지배 중심과 그 협력 집단으로 이전하는 과정입니다.",
+      "식민 정치 권력을 이용해 토지·노동·세금·교역 이익을 지배 중심과 그 협력 집단으로 이전하는 과정이다.",
     canonicalHref:
       "/history/economic-history/colonial-plantations-slavery-and-extraction#names",
   },
@@ -36422,7 +36422,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "탈식민",
     aliases: ["decolonization"],
     definition:
-      "식민 지배를 끝내고 정치적 자결·독립 국가·새 법과 제도를 세우는 과정입니다. 경제 구조와 권력 관계는 서로 다른 속도로 바뀔 수 있습니다.",
+      "식민 지배를 끝내고 정치적 자결·독립 국가·새 법과 제도를 세우는 과정이다. 경제 구조와 권력 관계는 서로 다른 속도로 바뀔 수 있다.",
     canonicalHref:
       "/history/economic-history/decolonization-oil-shocks-and-debt#names",
   },
@@ -36433,7 +36433,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "페트로달러 재순환",
     aliases: ["petrodollar recycling"],
     definition:
-      "산유국의 늘어난 달러 수입이 국제 은행 예금과 대출을 거쳐 석유 수입국과 다른 차입자에게 다시 흐르는 과정입니다.",
+      "산유국의 늘어난 달러 수입이 국제 은행 예금과 대출을 거쳐 석유 수입국과 다른 차입자에게 다시 흐르는 과정이다.",
     canonicalHref:
       "/history/economic-history/decolonization-oil-shocks-and-debt#names",
   },
@@ -36455,7 +36455,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "수출입 가격비",
     aliases: ["export-import price ratio"],
     definition:
-      "수출 가격을 수입 가격과 비교한 비율로, 같은 수출량으로 살 수 있는 수입량이 어떻게 바뀌는지 보여 줍니다. 이 글에서는 교역조건의 가격 효과만 따로 읽는 데 씁니다.",
+      "수출 가격을 수입 가격과 견준 비율로, 같은 수출량으로 살 수 있는 수입량이 어떻게 바뀌는지 보여 준다. 이 글에서는 교역조건의 가격 효과만 따로 읽는 데 쓴다.",
     canonicalHref:
       "/history/economic-history/decolonization-oil-shocks-and-debt#names",
   },
@@ -36466,7 +36466,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "제국 물류",
     aliases: ["imperial logistics"],
     definition:
-      "먼 지방의 곡물·병력·명령·정보를 도로·수로·역참과 창고로 옮겨 넓은 영토를 유지하는 체계입니다.",
+      "먼 지방의 곡물·병력·명령·정보를 도로·수로·역참과 창고로 옮겨 넓은 영토를 유지하는 체계다.",
     canonicalHref: "/history/global-history/empires-roads-taxes-and-law#names",
   },
   "fiscal-legibility": {
@@ -36476,7 +36476,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "재정 가시성",
     aliases: ["fiscal legibility"],
     definition:
-      "국가가 토지·가구·생산물을 세금과 동원 대상으로 셀 수 있게 명부·단위·보고 형식으로 바꾸는 능력입니다.",
+      "국가가 토지·가구·생산물을 세금과 동원 대상으로 셀 수 있게 명부·단위·보고 형식으로 바꾸는 능력이다.",
     canonicalHref: "/history/global-history/empires-roads-taxes-and-law#names",
   },
   "legal-pluralism": {
@@ -36486,7 +36486,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "법의 중첩",
     aliases: ["legal pluralism"],
     definition:
-      "한 영토에서 제국 명령·도시법·종교 규칙·지역 관습이 서로 다른 사람과 사건에 함께 적용되는 상태입니다.",
+      "한 영토에서 제국 명령·도시법·종교 규칙·지역 관습이 서로 다른 사람과 사건에 함께 적용되는 상태다.",
     canonicalHref: "/history/global-history/empires-roads-taxes-and-law#names",
   },
   "monsoon-navigation": {
@@ -36496,7 +36496,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "계절풍 항해",
     aliases: ["monsoon navigation"],
     definition:
-      "계절에 따라 방향이 바뀌는 바람을 이용해 인도양의 출항·귀항 시기와 항로를 계획하는 항해 방식입니다.",
+      "계절에 따라 방향이 바뀌는 바람을 이용해 인도양의 출항·귀항 시기와 항로를 계획하는 항해 방식이다.",
     canonicalHref:
       "/history/global-history/trade-religion-and-translation-networks#names",
   },
@@ -36507,7 +36507,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "종교 디아스포라",
     aliases: ["religious diaspora"],
     definition:
-      "고향 밖 여러 도시에 정착한 공동체가 신앙·친족·상업 신뢰를 유지하며 사람과 정보를 잇는 망입니다.",
+      "고향 밖 여러 도시에 정착한 공동체가 신앙·친족·상업 신뢰를 유지하며 사람과 정보를 잇는 망이다.",
     canonicalHref:
       "/history/global-history/trade-religion-and-translation-networks#names",
   },
@@ -36518,7 +36518,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "번역 기관",
     aliases: ["translation institution"],
     definition:
-      "서로 다른 언어의 문서와 개념을 옮기기 위해 후원·필사·교육과 해석 규칙을 모은 조직과 관행입니다.",
+      "서로 다른 언어의 문서와 개념을 옮기기 위해 후원·필사·교육과 해석 규칙을 모은 조직과 관행이다.",
     canonicalHref:
       "/history/global-history/trade-religion-and-translation-networks#names",
   },
@@ -36529,7 +36529,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "생물 교환",
     aliases: ["biological exchange", "Columbian exchange"],
     definition:
-      "대양 연결 뒤 작물·가축·병원체와 사람이 생태계 사이를 이동해 인구와 생산 조건을 바꾼 과정입니다.",
+      "대양 연결 뒤 작물·가축·병원체와 사람이 생태계 사이를 이동해 인구와 생산 조건을 바꾼 과정이다.",
     canonicalHref:
       "/history/global-history/conquest-disease-silver-and-oceanic-exchange#names",
   },
@@ -36540,7 +36540,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "은 회로",
     aliases: ["bullion circuit"],
     definition:
-      "광산에서 나온 은이 세금·전쟁비·무역 결제를 거쳐 아메리카·유럽·아시아 사이를 순환한 경로입니다.",
+      "광산에서 나온 은이 세금·전쟁비·무역 결제를 거쳐 아메리카·유럽·아시아 사이를 순환한 경로다.",
     canonicalHref:
       "/history/global-history/conquest-disease-silver-and-oceanic-exchange#names",
   },
@@ -36551,7 +36551,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "강제 광산 노동",
     aliases: ["coerced mine labor", "mita"],
     definition:
-      "식민 권력이 법·공납·폭력으로 주민을 광산과 운송에 동원해 생산 비용을 노동자와 공동체에 떠넘긴 제도입니다.",
+      "식민 권력이 법·공납·폭력으로 주민을 광산과 운송에 동원해 생산 비용을 노동자와 공동체에 떠넘긴 제도다.",
     canonicalHref:
       "/history/global-history/conquest-disease-silver-and-oceanic-exchange#names",
   },
@@ -36562,7 +36562,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "혁명적 국민 주권",
     aliases: ["popular sovereignty"],
     definition:
-      "왕조나 신분이 아니라 국민이 정치 권력의 근원이라고 주장하며 정부와 헌법의 정당성을 다시 세우는 원리입니다.",
+      "왕조나 신분이 아니라 국민이 정치 권력의 근원이라고 주장하며, 정부와 헌법의 정당성을 다시 세우는 원리다.",
     canonicalHref:
       "/history/global-history/revolutions-citizenship-and-industrial-empires#names",
   },
@@ -36573,7 +36573,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "시민권 경계",
     aliases: ["citizenship boundary"],
     definition:
-      "투표·거주·소유·복지와 병역의 권리·의무를 누구에게 줄지 법과 명부가 가르는 선입니다.",
+      "투표·거주·소유·복지와 병역의 권리·의무를 누구에게 줄지 법과 명부가 가르는 선이다.",
     canonicalHref:
       "/history/global-history/revolutions-citizenship-and-industrial-empires#names",
   },
@@ -36584,7 +36584,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "제국적 민족주의",
     aliases: ["imperial nationalism"],
     definition:
-      "자국 국민의 결속과 우월성을 외부 영토 지배·자원·시장 확보의 근거로 잇는 정치입니다.",
+      "자국 국민의 결속과 우월성을 외부 영토 지배·자원·시장 확보의 근거로 잇는 정치다.",
     canonicalHref:
       "/history/global-history/revolutions-citizenship-and-industrial-empires#names",
   },
@@ -36595,7 +36595,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "총력전 동원",
     aliases: ["total war mobilization"],
     definition:
-      "병력뿐 아니라 생산·금융·정보와 민간의 일상까지 전쟁 목표에 맞추는 과정입니다.",
+      "병력뿐 아니라 생산·금융·정보와 민간의 일상까지 전쟁 목표에 맞추는 과정이다.",
     canonicalHref:
       "/history/global-history/world-wars-depression-and-mass-states#names",
   },
@@ -36606,7 +36606,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "전간기 불황",
     aliases: ["interwar depression", "Great Depression"],
     definition:
-      "두 세계대전 사이의 금융 불안과 1929년 뒤 무역·생산·고용의 세계적 수축을 함께 보는 개념입니다.",
+      "두 세계대전 사이의 금융 불안과 1929년 뒤 무역·생산·고용의 세계적 수축을 함께 보는 개념이다.",
     canonicalHref:
       "/history/global-history/world-wars-depression-and-mass-states#names",
   },
@@ -36617,7 +36617,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "위임통치",
     aliases: ["mandate system"],
     definition:
-      "국제연맹의 감독을 내세워 승전국이 패전국의 옛 식민지를 맡아 통치한 제도입니다.",
+      "국제연맹의 감독을 내세워 승전국이 패전국의 옛 식민지를 맡아 통치한 제도다.",
     canonicalHref:
       "/history/global-history/world-wars-depression-and-mass-states#names",
   },
@@ -36628,7 +36628,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "양극 질서",
     aliases: ["bipolar order"],
     definition:
-      "미국과 소련이 군사 동맹·핵 억지·원조의 두 큰 중심을 이룬 국제 구조입니다.",
+      "미국과 소련이 군사 동맹·핵 억지·원조의 두 큰 중심을 이룬 국제 구조다.",
     canonicalHref:
       "/history/global-history/cold-war-decolonization-and-globalization#names",
   },
@@ -36636,10 +36636,10 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     id: "nonalignment-bandung",
     kind: "concept",
     domain: "history",
-    label: "반둥 비동맹",
+    label: "반둥과 비동맹",
     aliases: ["Bandung nonalignment"],
     definition:
-      "아시아·아프리카 국가들이 식민주의 반대·주권·평화와 경제 협력을 공동 의제로 만든 정치 흐름입니다.",
+      "아시아·아프리카 국가들이 식민주의 반대·주권·평화와 경제 협력을 공동 의제로 만든 정치 흐름이다.",
     canonicalHref:
       "/history/global-history/cold-war-decolonization-and-globalization#names",
   },
@@ -36650,7 +36650,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "탈식민 개발 질서",
     aliases: ["postcolonial development order"],
     definition:
-      "독립국이 식민지기의 생산 구조와 국제 자금·무역 규칙 속에서 산업·복지와 자치를 넓히려 한 제도와 갈등입니다.",
+      "독립국이 식민지기의 생산 구조와 국제 자금·무역 규칙 속에서 산업·복지와 자치를 넓히려 한 제도와 갈등이다.",
     canonicalHref:
       "/history/global-history/cold-war-decolonization-and-globalization#names",
   },
@@ -40261,7 +40261,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "계절 이동",
     aliases: ["seasonal mobility"],
     definition:
-      "먹이·물·날씨의 주기에 맞춰 익숙한 여러 장소를 반복해서 오가는 생활 방식입니다.",
+      "먹이·물·날씨의 주기에 맞춰 익숙한 여러 장소를 반복해서 오가는 생활 방식이다.",
     canonicalHref:
       "/history/global-history/human-dispersal-foraging-and-social-networks#names",
   },
@@ -40272,7 +40272,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "위험 분담망",
     aliases: ["risk-sharing network"],
     definition:
-      "집단 사이의 교환과 의무로 한 장소의 식량 부족을 여러 관계와 시기에 나누는 구조입니다.",
+      "집단 사이의 교환과 의무로 한 장소의 식량 부족을 여러 관계와 시기에 나누는 구조다.",
     canonicalHref:
       "/history/global-history/human-dispersal-foraging-and-social-networks#names",
   },
@@ -40283,7 +40283,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "고고학적 대리 지표",
     aliases: ["archaeological proxy"],
     definition:
-      "직접 남지 않은 행동을 물건·퇴적층·뼈에 남은 화학 성분으로 추정할 때 쓰는 간접 자료입니다.",
+      "직접 남지 않은 행동을 물건·퇴적층·뼈에 남은 화학 성분으로 추정할 때 쓰는 간접 자료다.",
     canonicalHref:
       "/history/global-history/human-dispersal-foraging-and-social-networks#names",
   },
@@ -40294,7 +40294,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "작물화·가축화 과정",
     aliases: ["domestication process"],
     definition:
-      "사람이 번식과 환경을 여러 세대에 걸쳐 바꾸면서 식물과 동물의 특성이 달라지는 과정입니다.",
+      "사람이 번식과 환경을 여러 세대에 걸쳐 바꾸면서 식물과 동물의 특성이 달라지는 과정이다.",
     canonicalHref:
       "/history/global-history/agriculture-settlement-and-neolithic-tradeoffs#names",
   },
@@ -40305,7 +40305,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "정착 의존",
     aliases: ["sedentary dependence"],
     definition:
-      "집·밭·창고에 투자할수록 그 장소를 떠날 때 드는 비용이 커지는 상태입니다.",
+      "집·밭·창고에 투자할수록 그 장소를 떠날 때 드는 비용이 커지는 상태다.",
     canonicalHref:
       "/history/global-history/agriculture-settlement-and-neolithic-tradeoffs#names",
   },
@@ -40316,7 +40316,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "농경 전환의 손익",
     aliases: ["Neolithic transition trade-off"],
     definition:
-      "농경이 생산·저장·인구를 늘리는 동안 노동·질병·격차와 흉작 의존도 함께 바꾼 결과입니다.",
+      "농경이 생산·저장·인구를 늘리는 동안 노동·질병·격차와 흉작 의존도 함께 바꾼 결과다.",
     canonicalHref:
       "/history/global-history/agriculture-settlement-and-neolithic-tradeoffs#names",
   },
@@ -40327,7 +40327,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "행정 문자",
     aliases: ["administrative writing"],
     definition:
-      "배급·빚·인수·날짜처럼 조직이 기억하고 맞춰야 할 정보를 표식과 문서로 남기는 기록 체계입니다.",
+      "배급·빚·인수·날짜처럼 조직이 기억하고 맞춰야 할 정보를 표식과 문서로 남기는 기록 체계다.",
     canonicalHref:
       "/history/global-history/cities-writing-rations-and-early-law#names",
   },
@@ -40338,7 +40338,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "도시 분업",
     aliases: ["urban labor specialization"],
     definition:
-      "농민·장인·관리·상인·종교 담당자가 서로 다른 일을 맡고 생산물과 권리를 교환하는 구조입니다.",
+      "농민·장인·관리·상인·종교 담당자가 서로 다른 일을 맡고 생산물과 권리를 교환하는 구조다.",
     canonicalHref:
       "/history/global-history/cities-writing-rations-and-early-law#names",
   },
@@ -40349,7 +40349,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "사례형 법 모음",
     aliases: ["casuistic law collection"],
     definition:
-      "구체적인 사건의 조건과 판단을 ‘만약 이러면 이렇게 한다’는 형식으로 모은 법문입니다.",
+      "구체적인 사건의 조건과 판단을 ‘만약 이러면 이렇게 한다’는 형식으로 모은 법문이다.",
     canonicalHref:
       "/history/global-history/cities-writing-rations-and-early-law#names",
   },
@@ -40360,7 +40360,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "제도화된 학습",
     aliases: ["institutionalized learning"],
     definition:
-      "사람·장소·시간표·생활비와 교육 규칙을 꾸준히 묶어 지식을 세대 사이에 가르치는 체계입니다.",
+      "사람·장소·시간표·생활비와 교육 규칙을 꾸준히 묶어 지식을 세대 사이에 가르치는 체계다.",
     canonicalHref:
       "/history/global-history/monasteries-schools-manuscripts-and-knowledge-transmission#names",
   },
@@ -40371,7 +40371,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "문헌 전승",
     aliases: ["manuscript transmission"],
     definition:
-      "필사·번역·보관·판매·여행을 거치며 문헌이 다른 장소와 세대로 이어지는 과정입니다.",
+      "필사·번역·보관·판매·여행을 거치며 문헌이 다른 장소와 세대로 이어지는 과정이다.",
     canonicalHref:
       "/history/global-history/monasteries-schools-manuscripts-and-knowledge-transmission#names",
   },
@@ -40382,7 +40382,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "학술 후원",
     aliases: ["scholarly patronage"],
     definition:
-      "통치자·종교 재단·상인·공동체가 교사·학생·필사와 건물의 비용을 대는 관계입니다.",
+      "통치자·종교 재단·상인·공동체가 교사·학생·필사와 건물의 비용을 대는 관계다.",
     canonicalHref:
       "/history/global-history/monasteries-schools-manuscripts-and-knowledge-transmission#names",
   },
@@ -40393,7 +40393,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "계절 이동목축",
     aliases: ["seasonal transhumance", "mobile pastoralism"],
     definition:
-      "풀과 물의 계절 변화에 맞춰 가축과 거처를 정해진 경로로 옮기는 생활 방식입니다.",
+      "풀과 물의 계절 변화에 맞춰 가축과 거처를 정해진 경로로 옮기는 생활 방식이다.",
     canonicalHref:
       "/history/global-history/pastoral-mobility-steppe-empires-and-settled-frontiers#names",
   },
@@ -40404,7 +40404,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "목초지와 도시의 상호 의존",
     aliases: ["pastoral-settled interdependence"],
     definition:
-      "이동 가구와 정착 지역이 목초·곡물·가축·통행을 주고받으며 서로 기대는 관계입니다.",
+      "이동 가구와 정착 지역이 목초·곡물·가축·통행을 주고받으며 서로 기대는 관계다.",
     canonicalHref:
       "/history/global-history/pastoral-mobility-steppe-empires-and-settled-frontiers#names",
   },
@@ -40415,7 +40415,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "이동 사회의 제국 행정",
     aliases: ["mobile imperial administration"],
     definition:
-      "움직이는 군사·가구와 도시의 서기관·세금·역참을 함께 조직하는 통치 방식입니다.",
+      "움직이는 군사·가구와 도시의 서기관·세금·역참을 함께 조직하는 통치 방식이다.",
     canonicalHref:
       "/history/global-history/pastoral-mobility-steppe-empires-and-settled-frontiers#names",
   },
@@ -40426,7 +40426,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "열린 웹 구조",
     aliases: ["open web architecture"],
     definition:
-      "공개 표준과 링크를 이용해 서로 다른 주체가 문서를 만들고 연결할 수 있게 한 설계입니다.",
+      "공개 표준과 링크를 이용해 서로 다른 주체가 문서를 만들고 연결할 수 있게 한 설계다.",
     canonicalHref:
       "/history/global-history/open-web-platform-curation-and-digital-divides#names",
   },
@@ -40437,7 +40437,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "알고리즘 선별",
     aliases: ["algorithmic content curation"],
     definition:
-      "규칙과 예측 모형이 검색·추천·차단에서 콘텐츠의 순서와 노출을 정하는 과정입니다.",
+      "규칙과 예측 모형이 검색·추천·차단에서 콘텐츠의 순서와 노출을 정하는 과정이다.",
     canonicalHref:
       "/history/global-history/open-web-platform-curation-and-digital-divides#names",
   },
@@ -40448,7 +40448,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "디지털 격차",
     aliases: ["multi-level digital divide"],
     definition:
-      "접속 여부뿐 아니라 품질·가격·기기·기술과 실제 활용 결과에서 생기는 차이입니다.",
+      "접속 여부뿐 아니라 품질·가격·기기·기술과 실제 활용 결과에서 생기는 차이다.",
     canonicalHref:
       "/history/global-history/open-web-platform-curation-and-digital-divides#names",
   },
@@ -91582,420 +91582,420 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "two-kinds-in-one-source",
     relation: "produces",
     reason:
-      "기록과 사건을 가르고 나면 한 기록 안에서도 만들어진 방법이 갈릴 수 있다는 물음이 생깁니다.",
+      "기록과 사건을 가르고 나면 한 기록 안에서도 만들어진 방법이 갈릴 수 있다는 물음이 생긴다.",
   },
   {
     from: "two-kinds-in-one-source",
     to: "authorial-method-statement",
     relation: "prerequisite",
     reason:
-      "두 칸을 가르는 근거가 독자의 추측이 아니라 저자의 진술이어야 하므로 그 진술의 자리를 먼저 세웁니다.",
+      "두 칸을 가르는 근거가 독자의 추측이 아니라 저자의 진술이어야 하므로 그 진술의 자리를 먼저 세운다.",
   },
   {
     from: "authorial-method-statement",
     to: "cross-checking-reports",
     relation: "produces",
     reason:
-      "저자가 사건 쪽에 썼다고 밝힌 절차가 교차 확인이고, 그 절차의 내용이 진술 안에 적혀 있습니다.",
+      "저자가 사건 쪽에 썼다고 밝힌 절차가 교차 확인이고, 그 절차의 내용이 진술 안에 적혀 있다.",
   },
   {
     from: "cross-checking-reports",
     to: "scatter-versus-shift-in-testimony",
     relation: "constrains",
     reason:
-      "교차 확인이 무엇을 걸러 내고 무엇을 걸러 내지 못하는지가 어긋남의 두 성질에서 갈립니다.",
+      "교차 확인이 무엇을 걸러 내고 무엇을 걸러 내지 못하는지가 어긋남의 두 성질에서 갈린다.",
   },
   {
     from: "scatter-versus-shift-in-testimony",
     to: "two-kinds-in-one-source",
     relation: "evaluates",
     reason:
-      "두 칸을 가른 뒤에도 사건 칸이 어디까지 믿을 만한지를 판정하려면 어긋남의 성질로 되돌아가야 합니다.",
+      "두 칸을 가른 뒤에도 사건 칸이 어디까지 믿을 만한지를 판정하려면 어긋남의 성질로 되돌아가야 한다.",
   },
   {
     from: "source-is-a-record-not-the-past",
     to: "competing-accounts-kept-side-by-side",
     relation: "prerequisite",
     reason:
-      "적힌 것이 기록이라는 구분이 서 있어야, 설명이 갈렸다는 사실이 기록할 내용이 된다는 말이 성립합니다.",
+      "적힌 것이 기록이라는 구분이 서 있어야, 설명이 갈렸다는 사실이 기록할 내용이 된다는 말이 성립한다.",
   },
   {
     from: "competing-accounts-kept-side-by-side",
     to: "attribution-tag",
     relation: "produces",
     reason:
-      "서로를 부정하는 설명을 함께 남기려면 각각이 누구의 말인지 적는 장치가 필요해집니다.",
+      "서로를 부정하는 설명을 함께 남기려면 각각이 누구의 말인지 적는 장치가 필요해진다.",
   },
   {
     from: "attribution-tag",
     to: "reporting-apart-from-believing",
     relation: "prerequisite",
     reason:
-      "꼬리표가 유지되어야 믿지 않는 이야기를 적어도 저자의 주장으로 읽히지 않습니다.",
+      "꼬리표가 유지되어야 믿지 않는 이야기를 적어도 저자의 주장으로 읽히지 않는다.",
   },
   {
     from: "reporting-apart-from-believing",
     to: "declared-scope-of-a-method",
     relation: "constrains",
     reason:
-      "두 의무를 가른 원칙이 한 대목의 예외인지 책 전체의 규칙인지가 그 원칙의 쓸모를 정합니다.",
+      "두 의무를 가른 원칙이 한 대목의 예외인지 책 전체의 규칙인지가 그 원칙의 쓸모를 정한다.",
   },
   {
     from: "authorial-method-statement",
     to: "declared-scope-of-a-method",
     relation: "extends",
     reason:
-      "저자가 방법을 적어 두는 일에 그 방법이 어디까지 걸리는지를 적는 일이 더해집니다.",
+      "저자가 방법을 적어 두는 일에 그 방법이 어디까지 걸리는지를 적는 일이 더해진다.",
   },
   {
     from: "scatter-versus-shift-in-testimony",
     to: "attribution-tag",
     relation: "evaluates",
     reason:
-      "어느 설명이 어느 편에서 나온 보고인지를 꼬리표가 남겨 두어야 쏠림을 의심할 수 있습니다.",
+      "어느 설명이 어느 편에서 나온 보고인지를 꼬리표가 남겨 두어야 쏠림을 의심할 수 있다.",
   },
   {
     from: "source-is-a-record-not-the-past",
     to: "presence-is-not-credibility",
     relation: "prerequisite",
     reason:
-      "적힌 것이 기록이라는 구분이 있어야 목격자의 기록도 따져야 할 기록으로 읽힙니다.",
+      "적힌 것이 기록이라는 구분이 있어야 목격자의 기록도 따져야 할 기록으로 읽힌다.",
   },
   {
     from: "scatter-versus-shift-in-testimony",
     to: "presence-is-not-credibility",
     relation: "produces",
     reason:
-      "편드는 마음에서 온 어긋남이 모으기로 지워지지 않는다는 결과가, 자리에 있던 사람의 실패를 설명합니다.",
+      "편드는 마음에서 온 어긋남이 모으기로 지워지지 않는다는 결과가, 자리에 있던 사람의 실패를 설명한다.",
   },
   {
     from: "presence-is-not-credibility",
     to: "disclosed-partiality",
     relation: "produces",
     reason:
-      "목격으로 신뢰를 세울 수 없으니 저자가 자기 자리를 적는 쪽으로 넘어갑니다.",
+      "목격으로 신뢰를 세울 수 없으니 저자가 자기 자리를 적는 쪽으로 넘어간다.",
   },
   {
     from: "attribution-tag",
     to: "disclosed-partiality",
     relation: "extends",
     reason:
-      "각 보고에 붙던 꼬리표를 저자 자신에게 붙이는 쪽으로 넓힌 것입니다.",
+      "각 보고에 붙던 꼬리표를 저자 자신에게 붙이는 쪽으로 넓힌 것이다.",
   },
   {
     from: "disclosed-partiality",
     to: "reader-side-separation",
     relation: "prerequisite",
     reason:
-      "치우침이 공개되어 있어야 사실과 애도를 나눠 읽으라는 요청이 받아들여집니다.",
+      "치우침이 공개되어 있어야 사실과 애도를 나눠 읽으라는 요청이 받아들여진다.",
   },
   {
     from: "reader-side-separation",
     to: "witness-direction-of-interest",
     relation: "constrains",
     reason:
-      "나누는 기준이 독자에게 넘어가 경계가 흐려지므로 글 바깥의 고정점이 필요해집니다.",
+      "나누는 기준이 독자에게 넘어가 경계가 흐려지므로 글 바깥의 고정점이 필요해진다.",
   },
   {
     from: "witness-direction-of-interest",
     to: "audience-as-a-constraint",
     relation: "contrasts",
     reason:
-      "한쪽은 사람 하나를 증인으로 세우는 일이고 다른 쪽은 독자의 구성으로 제약을 거는 일이어서, 확인할 수 있는 정도가 다릅니다.",
+      "한쪽은 사람 하나를 증인으로 세우는 일이고 다른 쪽은 독자의 구성으로 제약을 거는 일이어서, 확인할 수 있는 정도가 다르다.",
   },
   {
     from: "two-kinds-in-one-source",
     to: "reader-side-separation",
     relation: "contrasts",
     reason:
-      "저자가 두 칸을 나눠 만든 경우와 나누는 일을 독자에게 넘긴 경우가 대조됩니다.",
+      "저자가 두 칸을 나눠 만든 경우와 나누는 일을 독자에게 넘긴 경우가 대조된다.",
   },
   {
     from: "source-is-a-record-not-the-past",
     to: "provenance-of-a-recorded-number",
     relation: "prerequisite",
     reason:
-      "적힌 것이 기록이라는 구분이 서 있어야 숫자도 누군가 만든 것으로 읽힙니다.",
+      "적힌 것이 기록이라는 구분이 서 있어야 숫자도 누군가 만든 것으로 읽힌다.",
   },
   {
     from: "authorial-method-statement",
     to: "counting-by-unit-enclosure",
     relation: "produces",
     reason:
-      "저자가 방법을 적어 두는 관행이 숫자에 적용되었을 때 세는 절차가 남습니다.",
+      "저자가 방법을 적어 두는 관행이 숫자에 적용되었을 때 세는 절차가 남는다.",
   },
   {
     from: "provenance-of-a-recorded-number",
     to: "counting-by-unit-enclosure",
     relation: "produces",
     reason:
-      "절차에서 나온 수라는 것이 확인되면 그 절차의 내부를 열어 보게 됩니다.",
+      "절차에서 나온 수라는 것이 확인되면 그 절차의 내부를 열어 보게 된다.",
   },
   {
     from: "counting-by-unit-enclosure",
     to: "resolution-of-a-number",
     relation: "constrains",
     reason:
-      "세는 대상이 사람이 아니라 채움이므로 수가 표현할 수 있는 자리가 정해집니다.",
+      "세는 대상이 사람이 아니라 채움이므로 수가 표현할 수 있는 자리가 정해진다.",
   },
   {
     from: "counting-by-unit-enclosure",
     to: "unit-error-multiplies",
     relation: "constrains",
     reason:
-      "눈금을 한 번만 만들고 되풀어 쓰는 구조에서 눈금의 오차가 곱해집니다.",
+      "눈금을 한 번만 만들고 되풀어 쓰는 구조에서 눈금의 오차가 곱해진다.",
   },
   {
     from: "resolution-of-a-number",
     to: "unit-error-multiplies",
     relation: "contrasts",
     reason:
-      "해상도는 수가 말할 수 있는 자리의 문제이고 단위 오차는 수가 가리키는 값의 문제여서, 하나를 알아도 다른 하나는 남습니다.",
+      "해상도는 수가 말할 수 있는 자리의 문제이고 단위 오차는 수가 가리키는 값의 문제여서, 하나를 알아도 다른 하나는 남는다.",
   },
   {
     from: "counting-by-unit-enclosure",
     to: "total-built-from-mixed-sources",
     relation: "prerequisite",
     reason:
-      "절차에서 나온 보병 수가 이 총계의 한 재료로 그대로 들어오므로, 그 수의 성격을 먼저 알아야 합니다.",
+      "절차에서 나온 보병 수가 이 총계의 한 재료로 그대로 들어오므로, 그 수의 성격을 먼저 알아야 한다.",
   },
   {
     from: "attribution-tag",
     to: "number-kind-tag",
     relation: "extends",
     reason:
-      "서술에 붙던 출처 꼬리표를 숫자에 붙이는 쪽으로 넓힌 것입니다.",
+      "서술에 붙던 출처 꼬리표를 숫자에 붙이는 쪽으로 넓힌 것이다.",
   },
   {
     from: "total-built-from-mixed-sources",
     to: "number-kind-tag",
     relation: "produces",
     reason:
-      "성격이 다른 수가 섞이면 어느 것이 어떤 종류인지를 표시할 필요가 생깁니다.",
+      "성격이 다른 수가 섞이면 어느 것이 어떤 종류인지를 표시할 필요가 생긴다.",
   },
   {
     from: "total-built-from-mixed-sources",
     to: "precision-of-a-sum",
     relation: "produces",
     reason:
-      "서로 다른 거칠기의 재료를 더한 결과에서 표기와 실제 해상도가 갈립니다.",
+      "서로 다른 거칠기의 재료를 더한 결과에서 표기와 실제 해상도가 갈린다.",
   },
   {
     from: "resolution-of-a-number",
     to: "precision-of-a-sum",
     relation: "extends",
     reason:
-      "한 수의 해상도를 묻던 물음을 여러 수를 더한 결과로 넓힙니다.",
+      "한 수의 해상도를 묻던 물음을 여러 수를 더한 결과로 넓힌다.",
   },
   {
     from: "unit-error-multiplies",
     to: "precision-of-a-sum",
     relation: "constrains",
     reason:
-      "배의 수에 곱한 두 비율이 끝자리에 기여하므로, 비율을 정할 때의 오차도 척수만큼 곱해집니다.",
+      "배의 수에 곱한 두 비율이 끝자리에 기여하므로, 비율을 정할 때의 오차도 척수만큼 곱해진다.",
   },
   {
     from: "precision-of-a-sum",
     to: "recorded-derivation-enables-audit",
     relation: "produces",
     reason:
-      "끝자리의 출처를 되짚을 수 있는 것도 계산이 적혀 있기 때문입니다.",
+      "끝자리의 출처를 되짚을 수 있는 것도 계산이 적혀 있기 때문이다.",
   },
   {
     from: "authorial-method-statement",
     to: "recorded-derivation-enables-audit",
     relation: "extends",
     reason:
-      "방법을 적어 두는 관행이 숫자에서는 계산을 적어 두는 일로 나타납니다.",
+      "방법을 적어 두는 관행이 숫자에서는 계산을 적어 두는 일로 나타난다.",
   },
   {
     from: "provenance-of-a-recorded-number",
     to: "prescriptive-versus-measured-number",
     relation: "extends",
     reason:
-      "숫자의 출처를 묻던 물음을 전해 들음과 절차 밖의 셋째 종류로 넓힙니다.",
+      "숫자의 출처를 묻던 물음을 전해 들음과 절차 밖의 셋째 종류로 넓힌다.",
   },
   {
     from: "resolution-of-a-number",
     to: "prescriptive-versus-measured-number",
     relation: "contrasts",
     reason:
-      "해상도를 물을 수 있는 수와 물을 수 없는 수를 가르는 데서 이 구분이 필요해집니다.",
+      "해상도를 물을 수 있는 수와 물을 수 없는 수를 가르는 데서 이 구분이 필요해진다.",
   },
   {
     from: "prescriptive-versus-measured-number",
     to: "answer-kind-changes-by-rung",
     relation: "produces",
     reason:
-      "센 결과가 아니라 정한 결과라면 왜 그렇게 정했는지를 묻게 되고, 답의 꼴이 먼저 눈에 들어옵니다.",
+      "센 결과가 아니라 정한 결과라면 왜 그렇게 정했는지를 묻게 되고, 답의 꼴이 먼저 눈에 들어온다.",
   },
   {
     from: "answer-kind-changes-by-rung",
     to: "amount-encodes-standing",
     relation: "produces",
     reason:
-      "금액이 들어간 칸들만 따로 보면 그 금액이 무엇을 담고 있는지를 물을 수 있습니다.",
+      "금액이 들어간 칸들만 따로 보면 그 금액이 무엇을 담고 있는지를 물을 수 있다.",
   },
   {
     from: "amount-encodes-standing",
     to: "form-of-a-prescribed-amount",
     relation: "extends",
     reason:
-      "금액이 담는 것을 본 뒤 금액 아닌 답의 꼴들까지 함께 놓고 봅니다.",
+      "금액이 담는 것을 본 뒤 금액 아닌 답의 꼴들까지 함께 놓고 본다.",
   },
   {
     from: "form-of-a-prescribed-amount",
     to: "prescribed-price-is-not-observed-price",
     relation: "constrains",
     reason:
-      "답의 꼴과 기준은 조항에 드러나지만 실제 거래 관찰을 전하지 않는다는 것이 물가 읽기의 한계를 정합니다.",
+      "답의 꼴과 기준은 조항에 드러나지만 실제 거래 관찰을 전하지 않는다는 것이 물가 읽기의 한계를 정한다.",
   },
   {
     from: "disclosed-partiality",
     to: "form-of-a-prescribed-amount",
     relation: "evaluates",
     reason:
-      "정한 쪽이 누구인지를 묻는 일이 명령하는 기록에서도 그대로 걸립니다.",
+      "정한 쪽이 누구인지를 묻는 일이 명령하는 기록에서도 그대로 걸린다.",
   },
   {
     from: "source-is-a-record-not-the-past",
     to: "survival-is-selective",
     relation: "prerequisite",
     reason:
-      "적힌 것이 기록이라는 구분 위에, 그 기록이 남는 과정도 따로 보아야 한다는 층이 올라갑니다.",
+      "적힌 것이 기록이라는 구분 위에, 그 기록이 남는 과정도 따로 보아야 한다는 층이 올라간다.",
   },
   {
     from: "survival-is-selective",
     to: "bias-direction-differs-by-case",
     relation: "produces",
     reason:
-      "걸러진다는 사실만으로는 보정할 수 없고 어느 쪽으로 걸러지는지가 필요해집니다.",
+      "걸러진다는 사실만으로는 보정할 수 없고 어느 쪽으로 걸러지는지가 필요해진다.",
   },
   {
     from: "bias-direction-differs-by-case",
     to: "appearance-apart-from-power",
     relation: "produces",
     reason:
-      "방향이 대상마다 다르므로 한쪽만 막는 규칙 대신 둘을 분리해 따지는 규칙이 나옵니다.",
+      "방향이 대상마다 다르므로 한쪽만 막는 규칙 대신 둘을 분리해 따지는 규칙이 나온다.",
   },
   {
     from: "appearance-apart-from-power",
     to: "absence-as-evidence",
     relation: "extends",
     reason:
-      "남은 것만으로 모자랄 때 남지 않은 것까지 단서로 끌어오는 쪽으로 넓어집니다.",
+      "남은 것만으로 모자랄 때 남지 않은 것까지 단서로 끌어오는 쪽으로 넓어진다.",
   },
   {
     from: "absence-as-evidence",
     to: "conclusion-sized-to-the-evidence",
     relation: "constrains",
     reason:
-      "공백에서 끌어낸 단서는 추측이므로 결론의 꼴을 그만큼 느슨하게 잡게 합니다.",
+      "공백에서 끌어낸 단서는 추측이므로 결론의 꼴을 그만큼 느슨하게 잡게 한다.",
   },
   {
     from: "scatter-versus-shift-in-testimony",
     to: "bias-direction-differs-by-case",
     relation: "extends",
     reason:
-      "증언의 쏠림에서 보던 방향 있는 어긋남을 자료가 남는 과정으로 옮긴 것입니다.",
+      "증언의 쏠림에서 보던 방향 있는 어긋남을 자료가 남는 과정으로 옮긴 것이다.",
   },
   {
     from: "precision-of-a-sum",
     to: "conclusion-sized-to-the-evidence",
     relation: "produces",
     reason:
-      "표기된 자릿수가 실제 해상도를 넘어선다는 문제의 해법이 결론의 꼴을 자료에 맞추는 일입니다.",
+      "표기된 자릿수가 실제 해상도를 넘어선다는 문제의 해법이 결론의 꼴을 자료에 맞추는 일이다.",
   },
   {
     from: "survival-is-selective",
     to: "deliberate-erasure",
     relation: "extends",
     reason:
-      "재료와 세월이 만드는 걸름에 사람이 만드는 삭제를 더합니다.",
+      "재료와 세월이 만드는 걸름에 사람이 만드는 삭제를 더한다.",
   },
   {
     from: "deliberate-erasure",
     to: "editorial-numbering-carries-an-estimate",
     relation: "produces",
     reason:
-      "사라진 분량을 메우지 않고는 뒤의 조항에 번호를 붙일 수 없으므로 추정이 번호에 들어옵니다.",
+      "사라진 분량을 메우지 않고는 뒤의 조항에 번호를 붙일 수 없으므로 추정이 번호에 들어온다.",
   },
   {
     from: "deliberate-erasure",
     to: "shape-of-a-gap-versus-its-content",
     relation: "constrains",
     reason:
-      "삭제된 자리의 앞뒤가 남아 있다는 조건이 공백에서 말할 수 있는 범위를 정합니다.",
+      "삭제된 자리의 앞뒤가 남아 있다는 조건이 공백에서 말할 수 있는 범위를 정한다.",
   },
   {
     from: "conclusion-sized-to-the-evidence",
     to: "shape-of-a-gap-versus-its-content",
     relation: "evaluates",
     reason:
-      "자료가 받치는 만큼만 적는다는 기준으로 공백에서 나온 주장들을 가릅니다.",
+      "자료가 받치는 만큼만 적는다는 기준으로 공백에서 나온 주장들을 가른다.",
   },
   {
     from: "shape-of-a-gap-versus-its-content",
     to: "transmission-path-changes-weight",
     relation: "produces",
     reason:
-      "공백의 일부가 다른 경로로 돌아왔을 때 그 조각을 어떻게 다룰지가 바로 다음 물음이 됩니다.",
+      "공백의 일부가 다른 경로로 돌아왔을 때 그 조각을 어떻게 다룰지가 바로 다음 물음이 된다.",
   },
   {
     from: "attribution-tag",
     to: "transmission-path-changes-weight",
     relation: "extends",
     reason:
-      "내용에 붙이던 출처 꼬리표를 전해진 경로에 붙이는 쪽으로 넓힌 것입니다.",
+      "내용에 붙이던 출처 꼬리표를 전해진 경로에 붙이는 쪽으로 넓힌 것이다.",
   },
   {
     from: "survival-is-selective",
     to: "names-accumulate-on-a-source",
     relation: "contrasts",
     reason:
-      "앞의 걸름은 자료 쪽에서 들어오고 이름은 읽는 쪽에서 들어오므로, 두 경로를 갈라 두어야 합니다.",
+      "앞의 걸름은 자료 쪽에서 들어오고 이름은 읽는 쪽에서 들어오므로, 두 경로를 갈라 두어야 한다.",
   },
   {
     from: "names-accumulate-on-a-source",
     to: "a-name-carries-claims",
     relation: "produces",
     reason:
-      "이름이 여럿이라는 것을 보고 나면 지금 쓰는 이름이 무엇을 더하는지를 묻게 됩니다.",
+      "이름이 여럿이라는 것을 보고 나면 지금 쓰는 이름이 무엇을 더하는지를 묻게 된다.",
   },
   {
     from: "a-name-carries-claims",
     to: "imposed-structure-looks-like-data",
     relation: "extends",
     reason:
-      "이름이 더해지는 일을 보고 나면 구조가 더해지는 일도 같은 자리에 놓입니다.",
+      "이름이 더해지는 일을 보고 나면 구조가 더해지는 일도 같은 자리에 놓인다.",
   },
   {
     from: "imposed-structure-looks-like-data",
     to: "translation-is-a-choice-in-the-text",
     relation: "extends",
     reason:
-      "구조보다 더 조용히 들어오는 것이 본문 안의 낱말입니다.",
+      "구조보다 더 조용히 들어오는 것이 본문 안의 낱말이다.",
   },
   {
     from: "editorial-numbering-carries-an-estimate",
     to: "imposed-structure-looks-like-data",
     relation: "prerequisite",
     reason:
-      "조항 번호가 복원 판단에서 왔다는 앞 글의 결과가 번호 체계 전체를 뒤에 붙은 것으로 보게 합니다.",
+      "조항 번호가 복원 판단에서 왔다는 앞 글의 결과가 번호 체계 전체를 뒤에 붙은 것으로 보게 한다.",
   },
   {
     from: "authorial-method-statement",
     to: "translation-is-a-choice-in-the-text",
     relation: "evaluates",
     reason:
-      "방법을 적어 두라는 첫 글의 기준이 읽는 쪽에도 그대로 걸려, 어느 판을 거쳤는지를 적게 합니다.",
+      "방법을 적어 두라는 첫 글의 기준이 읽는 쪽에도 그대로 걸려, 어느 판을 거쳤는지를 적게 한다.",
   },
   {
     from: "prescriptive-versus-measured-number",
     to: "a-name-carries-claims",
     relation: "evaluates",
     reason:
-      "법전의 숫자를 다룰 때 썼던 구분이 그 대상을 법전이라 부를 때 독자가 떠올릴 기대와 다시 만납니다.",
+      "법전의 숫자를 다룰 때 썼던 구분이 그 대상을 법전이라 부를 때 독자가 떠올릴 기대와 다시 만난다.",
   },
   {
     to: "gross-net-revenue",
@@ -93041,63 +93041,63 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "proto-cuneiform-accounting",
     relation: "produces",
     reason:
-      "여러 시점과 사람 사이에 남은 생산물을 모아 나누려면 양·종류·이동을 기억 밖에 기록할 필요가 생깁니다.",
+      "여러 시점과 사람 사이에 남은 생산물을 모아 나누려면 양·종류·이동을 기억 밖에 기록할 필요가 생긴다.",
   },
   {
     from: "proto-cuneiform-accounting",
     to: "allocation-authority",
     relation: "extends",
     reason:
-      "기록은 받을 몫과 낼 의무를 오래 유지하고 차이를 드러내 배분 결정을 더 넓은 규모에서 집행하게 합니다.",
+      "기록은 받을 몫과 낼 의무를 오래 유지하고 차이를 드러내 배분 결정을 더 넓은 규모에서 집행하게 한다.",
   },
   {
     from: "allocation-authority",
     to: "agrarian-surplus",
     relation: "constrains",
     reason:
-      "무엇을 필요량과 남는 몫으로 분류하고 누구에게 먼저 줄지는 자연량이 아니라 배분 규칙과 권한이 정합니다.",
+      "무엇을 필요량과 남는 몫으로 분류하고 누구에게 먼저 줄지는 자연량이 아니라 배분 규칙과 권한이 정한다.",
   },
   {
     from: "factor-price-induced-innovation",
     to: "labor-saving-technology",
     relation: "produces",
     reason:
-      "상대적으로 비싼 노동과 싼 에너지·자본은 노동을 덜 쓰는 기술의 절감액과 채택 유인을 키웁니다.",
+      "상대적으로 비싼 노동과 싼 에너지·자본은 노동을 덜 쓰는 기술의 절감액과 채택 유인을 키운다.",
   },
   {
     from: "labor-saving-technology",
     to: "productivity-wage-gap",
     relation: "produces",
     reason:
-      "기계화로 생산성이 먼저 늘어도 소유·노동시장·물가 조건 때문에 노동자의 실질임금 전달은 늦을 수 있습니다.",
+      "기계화로 생산성이 먼저 늘어도 소유·노동시장·물가 조건 때문에 노동자의 실질임금으로 전달되는 일은 늦을 수 있다.",
   },
   {
     from: "productivity-wage-gap",
     to: "factor-price-induced-innovation",
     relation: "constrains",
     reason:
-      "생산과 임금의 시차는 가격 가설만으로 생활 수준과 산업화의 전체 결과를 설명할 수 없음을 제한합니다.",
+      "생산과 임금의 시차는 가격 가설만으로 생활 수준과 산업화의 전체 결과를 설명할 수 없다는 한계를 긋는다.",
   },
   {
     from: "gold-standard-adjustment",
     to: "balance-of-payments-adjustment",
     relation: "extends",
     reason:
-      "금 교환 약속 아래의 준비자산 유출과 국내 긴축은 국제수지 불균형을 다루는 여러 조정 경로 중 하나입니다.",
+      "금 교환 약속 아래의 준비자산 유출과 국내 긴축은 국제수지 불균형을 다루는 여러 조정 경로 중 하나다.",
   },
   {
     from: "balance-of-payments-adjustment",
     to: "bretton-woods-adjustable-peg",
     relation: "produces",
     reason:
-      "전간기의 긴축·평가절하·지급 제한 경험은 대출과 공식 환율 조정을 포함하는 새 체제 설계의 문제를 만들었습니다.",
+      "전간기의 긴축·평가절하·지급 제한 경험은 대출과 공식 환율 조정을 포함하는 새 체제 설계의 문제를 만들었다.",
   },
   {
     from: "bretton-woods-adjustable-peg",
     to: "gold-standard-adjustment",
     relation: "contrasts",
     reason:
-      "둘 다 환율 기준을 고정하지만 브레턴우즈는 국제 지원·자본통제·공식 조정의 여지를 더 넓게 두었습니다.",
+      "둘 다 환율 기준을 고정하지만 브레턴우즈는 국제 지원·자본통제·공식 조정의 여지를 더 넓게 두었다.",
   },
   {
     from: "empirical-evidence",
@@ -93146,49 +93146,49 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "commercial-credit",
     relation: "produces",
     reason:
-      "중개인은 물건과 대금의 시차를 관리하며 외상·대리·상환 약속을 실제 거래에 연결합니다.",
+      "중개인은 물건과 대금의 시차를 관리하며 외상·대리·상환 약속을 실제 거래에 연결한다.",
   },
   {
     from: "settlement-standardization",
     to: "commercial-credit",
     relation: "constrains",
     reason:
-      "채무 단위와 최종 지급 자산이 정해져야 먼 곳의 신용 약속을 비교하고 끝낼 수 있습니다.",
+      "채무 단위와 최종 지급 자산이 정해져야 먼 곳의 신용 약속을 비교하고 끝낼 수 있다.",
   },
   {
     from: "commercial-credit",
     to: "trade-intermediation",
     relation: "extends",
     reason:
-      "미래 대금의 청구권은 중개인이 한 구간을 넘어 다음 생산과 운송을 이어 갈 수 있게 합니다.",
+      "미래 대금의 청구권이 있으면 중개인은 한 구간을 넘어 다음 생산과 운송을 이어 갈 수 있다.",
   },
   {
     from: "chattel-slavery",
     to: "plantation-complex",
     relation: "produces",
     reason:
-      "사람의 이동과 노동 거부를 막는 법적 강제가 플랜테이션의 낮은 임금 비용과 노동 공급을 만듭니다.",
+      "사람의 이동과 노동 거부를 막는 법적 강제가 플랜테이션의 낮은 임금 비용과 노동 공급을 만든다.",
   },
   {
     from: "plantation-complex",
     to: "colonial-extraction",
     relation: "extends",
     reason:
-      "플랜테이션의 상품 수입은 운송·금융·세금을 거쳐 식민 지배 중심으로 이전되는 더 넓은 경로에 들어갑니다.",
+      "플랜테이션의 상품 수입은 운송·금융·세금을 거쳐 식민 지배 중심으로 이전되는 더 넓은 경로에 들어간다.",
   },
   {
     from: "colonial-extraction",
     to: "chattel-slavery",
     relation: "constrains",
     reason:
-      "누가 토지·노동·생산물의 권리를 잃었는지 묻는 수탈 분석이 시장 장부에서 지워진 강제를 드러냅니다.",
+      "누가 토지·노동·생산물의 권리를 잃었는지 묻는 수탈 분석이 시장 장부에서 지워진 강제를 드러낸다.",
   },
   {
     from: "petrodollar-recycling",
     to: "decolonization",
     relation: "constrains",
     reason:
-      "새 국가의 개발 자금을 공급한 외화 대출은 이후 금리·환율·채무 조건을 통해 정책 공간을 다시 제한했습니다.",
+      "새 국가의 개발 자금을 댄 외화 대출은 이후 금리·환율·채무 조건을 통해 정책 공간을 다시 제한했다.",
   },
   {
     from: "consent-of-governed",
@@ -93216,21 +93216,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "trade-price-ratio",
     relation: "constrains",
     reason:
-      "정치적 독립 뒤 정책 권한이 생겨도 기존 수출 품목과 세계 가격은 가능한 개발 선택의 외화 범위를 제한합니다.",
+      "정치적 독립 뒤 정책 권한이 생겨도 기존 수출 품목과 세계 가격은 가능한 개발 선택의 외화 범위를 제한한다.",
   },
   {
     from: "trade-price-ratio",
     to: "petrodollar-recycling",
     relation: "produces",
     reason:
-      "석유 수입 가격 급등으로 생긴 외화 부족과 산유국 흑자가 국제 은행을 통한 대출 흐름을 키웠습니다.",
+      "석유 수입 가격 급등으로 생긴 외화 부족과 산유국 흑자가 국제 은행을 통한 대출 흐름을 키웠다.",
   },
   {
     from: "agrarian-surplus",
     to: "household-responsibility-residual-claim",
     relation: "extends",
     reason:
-      "남는 생산물의 양을 재는 데서 더 나아가 의무를 채운 뒤 그 몫을 누가 쓰고 팔 수 있는지가 농가의 생산 유인을 바꿉니다.",
+      "남는 생산물의 양을 재는 데서 더 나아가 의무를 채운 뒤 그 몫을 누가 쓰고 팔 수 있는지가 농가의 생산 유인을 바꾼다.",
   },
   {
     from: "household-responsibility-residual-claim",
@@ -93251,7 +93251,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "meiji-monetary-unification",
     relation: "constrains",
     reason:
-      "기술 선택의 상대 가격을 전국에서 비교하고 장기 대출로 조달하려면 통화 단위와 지급 규칙이 안정돼야 하지만 접근 조건은 여전히 달랐습니다.",
+      "기술 선택의 상대 가격을 전국에서 비교하고 장기 대출로 조달하려면 통화 단위와 지급 규칙이 안정돼야 하지만 접근 조건은 여전히 달랐다.",
   },
   {
     from: "meiji-monetary-unification",
@@ -93272,7 +93272,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "colonial-market-integration",
     relation: "extends",
     reason:
-      "상인과 신용이 잇던 지역 거래는 철도·공통 법·통화로 더 넓어졌지만 노선과 요금에는 식민 수출과 조세 목적이 함께 들어갔습니다.",
+      "상인과 신용이 잇던 지역 거래는 철도·공통 법·통화로 더 넓어졌지만 노선과 요금에는 식민 수출과 조세 목적이 함께 들어갔다.",
   },
   {
     from: "colonial-market-integration",
@@ -93293,7 +93293,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "slave-trade-long-run-damage",
     relation: "extends",
     reason:
-      "식민기의 토지·세금 이전을 이해하려면 그보다 앞선 여러 노예무역이 인구·신뢰·정치 조직에 남긴 장기 손상도 함께 추적해야 합니다.",
+      "식민기의 토지·세금 이전을 이해하려면 그보다 앞선 여러 노예무역이 인구·신뢰·정치 조직에 남긴 장기 손상도 함께 추적해야 한다.",
   },
   {
     from: "slave-trade-long-run-damage",
@@ -93314,7 +93314,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "oil-concession-contract",
     relation: "prerequisite",
     reason:
-      "석유 달러가 국제금융으로 흐르기 전에 판매 수입을 기업·국가·비용으로 나누는 생산권과 가격 계약을 먼저 확인해야 합니다.",
+      "석유 달러가 국제금융으로 흐르기 전에, 판매 수입을 기업·국가·비용으로 나누는 생산권과 가격 계약을 먼저 확인해야 한다.",
   },
   {
     from: "oil-concession-contract",
@@ -93335,7 +93335,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "export-led-growth-latin-america",
     relation: "extends",
     reason:
-      "외화 부족을 조정하는 선택지는 어떤 상품을 세계시장에 팔아 외화를 벌고 수입·이자와 나누는지에 따라 달라집니다.",
+      "외화 부족을 조정하는 선택지는 어떤 상품을 세계시장에 팔아 외화를 벌고 수입·이자와 나누는지에 따라 달라진다.",
   },
   {
     from: "export-led-growth-latin-america",
@@ -93356,126 +93356,126 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "imperial-logistics",
     relation: "prerequisite",
     reason:
-      "어디서 무엇을 거둘지 알아야 곡물·병력과 급료의 이동을 계획할 수 있습니다.",
+      "어디서 무엇을 거둘지 알아야 곡물·병력과 급료의 이동을 계획할 수 있다.",
   },
   {
     from: "imperial-logistics",
     to: "legal-pluralism",
     relation: "constrains",
     reason:
-      "넓은 영토의 이동·보고 한계 때문에 중앙 명령은 지역 법과 중개 권력을 거쳐 적용됩니다.",
+      "넓은 영토의 이동·보고 한계 때문에 중앙 명령은 지역 법과 중개 권력을 거쳐 적용된다.",
   },
   {
     from: "legal-pluralism",
     to: "fiscal-legibility",
     relation: "constrains",
     reason:
-      "서로 다른 토지·신분 규칙은 하나의 세금 명부로 주민을 읽는 범위를 제한합니다.",
+      "서로 다른 토지·신분 규칙은 하나의 세금 명부로 주민을 읽는 범위를 제한한다.",
   },
   {
     from: "monsoon-navigation",
     to: "religious-diaspora",
     relation: "produces",
     reason:
-      "계절에 맞춰 항구에 오래 머무는 항해가 정착 공동체와 반복 거래의 조건을 만듭니다.",
+      "계절에 맞춰 항구에 오래 머무는 항해가 정착 공동체와 반복 거래의 조건을 만든다.",
   },
   {
     from: "religious-diaspora",
     to: "translation-institution",
     relation: "produces",
     reason:
-      "여러 언어권을 잇는 공동체가 문서·교리·계약을 옮길 사람과 후원을 만듭니다.",
+      "여러 언어권을 잇는 공동체가 문서·교리·계약을 옮길 사람과 후원을 만든다.",
   },
   {
     from: "translation-institution",
     to: "religious-diaspora",
     relation: "extends",
     reason:
-      "번역된 경전과 지식은 공동체의 경계를 넘어 새로운 독자와 교육망으로 퍼집니다.",
+      "번역된 경전과 지식은 공동체의 경계를 넘어 새로운 독자와 교육망으로 퍼진다.",
   },
   {
     from: "coerced-mine-labor",
     to: "bullion-circuit",
     relation: "produces",
     reason:
-      "식민 노동 동원이 포토시 같은 광산의 대량 은 생산과 세계 결제 흐름을 뒷받침했습니다.",
+      "식민 노동 동원이 포토시 같은 광산의 대량 은 생산과 세계 결제 흐름을 뒷받침했다.",
   },
   {
     from: "biological-exchange",
     to: "coerced-mine-labor",
     relation: "constrains",
     reason:
-      "질병과 인구 손실이 노동 공동체와 식량 생산을 흔들며 동원 방식과 부담을 바꿨습니다.",
+      "질병과 인구 손실이 노동 공동체와 식량 생산을 흔들며 동원 방식과 부담을 바꿨다.",
   },
   {
     from: "bullion-circuit",
     to: "coerced-mine-labor",
     relation: "extends",
     reason:
-      "세계의 은 수요와 세입 경쟁이 광산·운송 노동 동원을 더 오래 유지했습니다.",
+      "세계의 은 수요와 세입 경쟁이 광산·운송 노동 동원을 더 오래 유지했다.",
   },
   {
     from: "popular-sovereignty-revolution",
     to: "citizenship-boundary",
     relation: "produces",
     reason:
-      "국민이 권력의 근원이라는 선언은 실제 국민을 법과 선거 명부로 가르는 문제를 만듭니다.",
+      "국민이 권력의 근원이라는 선언은 실제 국민을 법과 선거 명부로 가르는 문제를 만든다.",
   },
   {
     from: "citizenship-boundary",
     to: "imperial-nationalism",
     relation: "constrains",
     reason:
-      "본국 시민과 식민지 신민의 다른 권리가 국민 결속의 범위와 제국 지배의 위계를 드러냅니다.",
+      "본국 시민과 식민지 신민의 다른 권리가 국민 결속의 범위와 제국 지배의 위계를 드러낸다.",
   },
   {
     from: "imperial-nationalism",
     to: "popular-sovereignty-revolution",
     relation: "contrasts",
     reason:
-      "국민의 자기결정 원리가 다른 민족의 외부 지배를 정당화할 때 보편 권리와 충돌합니다.",
+      "국민의 자기결정 원리는 다른 민족의 외부 지배를 정당화할 때 보편 권리와 충돌한다.",
   },
   {
     from: "interwar-depression",
     to: "total-war-mobilization",
     relation: "produces",
     reason:
-      "실업·무역 수축·정치 위기와 재무장이 국가 통제와 군수 생산 확대의 조건을 만들었습니다.",
+      "실업·무역 수축·정치 위기와 재무장이 국가 통제와 군수 생산 확대의 조건을 만들었다.",
   },
   {
     from: "mandate-system",
     to: "total-war-mobilization",
     relation: "extends",
     reason:
-      "전후 식민 통치의 재편은 다음 전쟁에도 식민지 병력·노동·원료를 끌어오는 구조를 남겼습니다.",
+      "전후 식민 통치의 재편은 다음 전쟁에도 식민지 병력·노동·원료를 끌어오는 구조를 남겼다.",
   },
   {
     from: "total-war-mobilization",
     to: "mandate-system",
     relation: "contrasts",
     reason:
-      "전쟁에서 동등한 희생을 요구하면서 평화 뒤 정치적 동등성을 미룬 모순이 독립 요구를 키웠습니다.",
+      "전쟁에서 동등한 희생을 요구하면서 평화 뒤 정치적 동등성을 미룬 모순이 독립 요구를 키웠다.",
   },
   {
     from: "bipolar-order",
     to: "postcolonial-development-order",
     relation: "constrains",
     reason:
-      "동맹·원조·제재 조건은 신생 국가의 국방·산업·복지 예산과 시장 선택을 제한했습니다.",
+      "동맹·원조·제재 조건은 신생 국가의 국방·산업·복지 예산과 시장 선택을 제한했다.",
   },
   {
     from: "nonalignment-bandung",
     to: "bipolar-order",
     relation: "contrasts",
     reason:
-      "반둥 국가들은 두 진영 선택만이 아닌 반식민·평화·경제 협력의 공동 의제를 만들었습니다.",
+      "반둥 국가들은 두 진영 선택에 그치지 않고 반식민·평화·경제 협력의 공동 의제를 만들었다.",
   },
   {
     from: "nonalignment-bandung",
     to: "postcolonial-development-order",
     relation: "extends",
     reason:
-      "공동 협상과 지역 협력은 독립국이 자금·기술·무역의 대안을 늘리는 통로가 됐습니다.",
+      "공동 협상과 지역 협력은 독립국이 자금·기술·무역의 대안을 늘리는 통로가 됐다.",
   },
   {
     from: "confucian-ren",
@@ -95222,7 +95222,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "port-polity-trade-tax",
     relation: "contrasts",
     reason:
-      "식민 플랜테이션 이전에도 항구국가가 교역 접근과 상인 보호를 대가로 조세를 거둔 별도의 시장 질서가 있었습니다.",
+      "식민 플랜테이션 이전에도 항구국가가 교역 접근과 상인 보호를 대가로 조세를 거둔 별도의 시장 질서가 있었다.",
   },
   {
     from: "port-polity-trade-tax",
@@ -95684,123 +95684,123 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "seasonal-mobility-foraging",
     relation: "evaluates",
     reason:
-      "물건의 산지·퇴적층·동위원소를 대조해 이동 장소와 시기를 추정합니다.",
+      "물건의 산지·퇴적층·동위원소를 대조해 이동 장소와 시기를 추정한다.",
   },
   {
     from: "seasonal-mobility-foraging",
     to: "prehistoric-risk-sharing-network",
     relation: "prerequisite",
     reason:
-      "여러 장소와 집단을 오갈 수 있어야 한곳의 식량 부족을 다른 관계로 나눌 수 있습니다.",
+      "여러 장소와 집단을 오갈 수 있어야 한곳의 식량 부족을 다른 관계로 나눌 수 있다.",
   },
   {
     from: "archaeological-proxy-evidence",
     to: "prehistoric-risk-sharing-network",
     relation: "constrains",
     reason:
-      "먼 물건 하나가 교환 주체·횟수·의무까지 확정하지 못하므로 사회망 주장의 범위를 제한합니다.",
+      "먼 물건 하나가 교환 주체·횟수·의무까지 확정하지 못하므로 사회망 주장의 범위를 제한한다.",
   },
   {
     from: "domestication-process-history",
     to: "neolithic-transition-tradeoff",
     relation: "produces",
-    reason: "여러 세대의 선택이 생산량과 노동·생태 조건을 함께 바꿉니다.",
+    reason: "여러 세대의 선택이 생산량과 노동·생태 조건을 함께 바꾼다.",
   },
   {
     from: "sedentary-settlement-dependence",
     to: "neolithic-transition-tradeoff",
     relation: "constrains",
     reason:
-      "집·밭·창고에 묶인 비용이 농경의 저장 이익과 이동 제약을 함께 만듭니다.",
+      "집·밭·창고에 묶인 비용이 농경의 저장 이익과 이동 제약을 함께 만든다.",
   },
   {
     from: "domestication-process-history",
     to: "sedentary-settlement-dependence",
     relation: "extends",
     reason:
-      "생물의 변화에서 밭·저장·거주지에 쌓인 투자의 생활 조건으로 분석을 넓힙니다.",
+      "생물의 변화에서 밭·저장·거주지에 쌓인 투자의 생활 조건으로 분석을 넓힌다.",
   },
   {
     from: "urban-labor-specialization",
     to: "administrative-writing-system",
     relation: "produces",
     reason:
-      "서로 다른 노동과 배급 몫을 맞추려는 필요가 장부·인장·단위 기록을 늘립니다.",
+      "서로 다른 노동과 배급 몫을 맞추려는 필요가 장부·인장·단위 기록을 늘린다.",
   },
   {
     from: "administrative-writing-system",
     to: "casuistic-law-collection",
     relation: "extends",
     reason:
-      "배급과 빚을 남기는 기록을 분쟁의 조건과 판단을 공개하는 법문으로 넓힙니다.",
+      "배급과 빚을 남기는 기록을 분쟁의 조건과 판단을 공개하는 법문으로 넓힌다.",
   },
   {
     from: "urban-labor-specialization",
     to: "casuistic-law-collection",
     relation: "prerequisite",
     reason:
-      "직업·신분·재산별 관계가 늘면서 구체적인 분쟁 조건과 판단을 남길 필요가 커집니다.",
+      "직업·신분·재산별 관계가 늘면서 구체적인 분쟁 조건과 판단을 남길 필요가 커진다.",
   },
   {
     from: "scholarly-patronage-system",
     to: "institutionalized-learning-history",
     relation: "constrains",
     reason:
-      "숙식·교사·건물 비용을 누가 대는지가 교육의 규모와 입학 범위를 정합니다.",
+      "숙식·교사·건물 비용을 누가 대는지가 교육의 규모와 입학 범위를 정한다.",
   },
   {
     from: "institutionalized-learning-history",
     to: "manuscript-transmission-chain",
     relation: "produces",
     reason:
-      "교사와 학습자가 모인 곳에서 필사·주석·번역과 보관 수요가 생깁니다.",
+      "교사와 학습자가 모인 곳에서 필사·주석·번역과 보관 수요가 생긴다.",
   },
   {
     from: "scholarly-patronage-system",
     to: "manuscript-transmission-chain",
     relation: "constrains",
-    reason: "종이·필경사·여행 비용이 줄면 사본 수와 이동 속도도 떨어집니다.",
+    reason: "종이·필경사·여행 비용이 줄면 사본 수와 이동 속도도 떨어진다.",
   },
   {
     from: "seasonal-transhumant-pastoralism",
     to: "pasture-settled-reciprocity",
     relation: "produces",
     reason:
-      "계절별 목초지와 이동 경로가 곡물·가축·통행을 주고받는 관계를 만듭니다.",
+      "계절별 목초지와 이동 경로가 곡물·가축·통행을 주고받는 관계를 만든다.",
   },
   {
     from: "pasture-settled-reciprocity",
     to: "mobile-imperial-administration",
     relation: "prerequisite",
-    reason: "가축·곡물·말·정보의 교환망이 공납·역참·군사 조직의 기반이 됩니다.",
+    reason: "가축·곡물·말·정보의 교환망이 공납·역참·군사 조직의 기반이 된다.",
   },
   {
     from: "seasonal-transhumant-pastoralism",
     to: "mobile-imperial-administration",
     relation: "constrains",
     reason:
-      "풀과 물의 계절 조건이 군사와 행정 중심이 움직일 수 있는 범위를 정합니다.",
+      "풀과 물의 계절 조건이 군사와 행정 중심이 움직일 수 있는 범위를 정한다.",
   },
   {
     from: "open-web-architecture-history",
     to: "algorithmic-content-curation",
     relation: "produces",
     reason:
-      "발행할 수 있는 문서가 크게 늘면서 이용자에게 보일 순서를 정하는 검색과 추천의 역할이 커졌습니다.",
+      "발행할 수 있는 문서가 크게 늘면서 이용자에게 보일 순서를 정하는 검색과 추천의 역할이 커졌다.",
   },
   {
     from: "algorithmic-content-curation",
     to: "multi-level-digital-divide",
     relation: "constrains",
     reason:
-      "접속한 뒤에도 추천·차단·언어 규칙이 발견과 참여 기회를 다르게 만듭니다.",
+      "접속한 뒤에도 추천·차단·언어 규칙이 발견과 참여 기회를 다르게 만든다.",
   },
   {
     from: "open-web-architecture-history",
     to: "multi-level-digital-divide",
     relation: "contrasts",
     reason:
-      "공개 표준이 준 발행 가능성과 기기·가격·기술·노출에서 남은 격차를 구분합니다.",
+      "공개 표준이 준 발행 가능성과 기기·가격·기술·노출에서 남은 격차를 구분한다.",
   },
   {
     from: "role-aligned-cloud-certification",

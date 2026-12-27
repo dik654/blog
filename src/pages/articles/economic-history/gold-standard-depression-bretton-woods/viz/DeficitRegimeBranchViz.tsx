@@ -5,7 +5,7 @@ import VizFrame from "@/components/viz/VizFrame";
 
 /**
  * 본문 대응: #mechanism — 같은 국외 순지급 20이 제도에 따라 어느 자리로 가는지.
- * 위 상자는 고정, 세 갈래 가운데 실선 화살표가 그 제도에서 먼저 받는 자리입니다.
+ * 위 상자는 고정, 세 갈래 가운데 실선 화살표가 그 제도에서 먼저 받는 자리다.
  */
 type Slot = { value: string; on: boolean };
 
@@ -77,9 +77,9 @@ export default function DeficitRegimeBranchViz() {
   return (
     <VizFrame
       eyebrow="세 갈래"
-      title="같은 적자 20이 제도마다 다른 자리로 갑니다"
-      description="금·대출·환율 가운데 무엇이 먼저 20을 받을까요? 실선 화살표가 그 제도에서 먼저 움직이는 자리입니다."
-      note="금 100, 통화 500, 약속 5:1의 설명용 가정을 그대로 넣었습니다. 어느 제도도 20의 실물 자원 차이를 공짜로 없애지 않습니다."
+      title="같은 적자 20이 제도마다 다른 자리로 간다"
+      description="금·대출·환율 가운데 무엇이 먼저 20을 받을까? 실선 화살표가 그 제도에서 먼저 움직이는 자리다."
+      note="금 100, 통화 500, 약속 5:1의 설명용 가정을 그대로 넣었다. 어느 제도도 20의 실물 자원 차이를 공짜로 없애지 않는다."
     >
       <div
         id={scenes.playbackId}

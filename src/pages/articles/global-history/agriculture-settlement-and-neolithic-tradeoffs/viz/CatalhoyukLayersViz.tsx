@@ -19,18 +19,18 @@ const WALL_XS = [...HOUSE_XS, HOUSE_X0 + HOUSE_WIDTHS.reduce<number>((sum, width
 const LAYER_INDEXES = Array.from({ length: LAYERS }, (_, index) => index);
 
 const SCENES = [
-  { label: "한 언덕에 거주 층 18개", summary: "기원전 7400~6200년 사이", walls: false, houses: false, caveat: false, note: "단면을 옆에서 본 도식입니다. 띠 하나가 거주 층 하나이고, 층위에서는 아래 층이 먼저 쌓입니다. UNESCO가 설명하는 동쪽 언덕의 18개 층은 기원전 7400~6200년 사이에 쌓였습니다. 띠 두께는 실제 비율이 아닙니다." },
-  { label: "같은 자리에 다시 짓습니다", summary: "18개 층이 한 장소에", walls: true, houses: false, caveat: false, note: "세로 짧은 선은 각 층의 벽 자리를 뜻하는 도식입니다(위치는 가정). 사람들이 다른 곳으로 옮기지 않고 같은 장소를 오래 다시 지었기에 층이 위로 겹칩니다. 이 반복이 정착 생활의 증거입니다." },
-  { label: "붙어 있는 집, 지붕으로 출입", summary: "벽을 맞댄 집들", walls: true, houses: true, caveat: false, note: "맨 위에 한 시점의 집들을 키워 그렸습니다. 집이 벽을 맞대고 붙어 있고, 화살표처럼 지붕으로 드나들었습니다. 집 개수와 폭은 도식입니다(가정)." },
-  { label: "배치가 말하지 않는 것", summary: "평등의 증명은 아님", walls: true, houses: true, caveat: true, note: "붙어 있는 배치는 그 시점의 공간 구성을 보여 줄 뿐, 재산·성별·의례 권력이 모두 같았다는 증명이 아닙니다. 묘지·식생활·도구·인체 자료를 함께 보고, 점선처럼 발굴되지 않은 부분과 보존 편향을 남겨 둬야 합니다." },
+  { label: "한 언덕에 거주 층 18개", summary: "기원전 7400~6200년 사이", walls: false, houses: false, caveat: false, note: "단면을 옆에서 본 도식이다. 띠 하나가 거주 층 하나이고, 층위에서는 아래 층이 먼저 쌓인다. UNESCO가 설명하는 동쪽 언덕의 18개 층은 기원전 7400~6200년 사이에 쌓였다. 띠 두께는 실제 비율이 아니다." },
+  { label: "같은 자리에 다시 짓기", summary: "18개 층이 한 장소에", walls: true, houses: false, caveat: false, note: "세로 짧은 선은 각 층의 벽 자리를 뜻하는 도식이다(위치는 가정). 사람들이 다른 곳으로 옮기지 않고 같은 장소에 오래 다시 지었기에 층이 위로 겹친다. 이 반복이 정착 생활의 증거다." },
+  { label: "붙어 있는 집, 지붕으로 출입", summary: "벽을 맞댄 집들", walls: true, houses: true, caveat: false, note: "맨 위에는 한 시점의 집들을 키워 그렸다. 집들은 벽을 맞대고 붙어 있었고, 사람들은 화살표처럼 지붕으로 드나들었다. 집 개수와 폭은 도식이다(가정)." },
+  { label: "배치가 말하지 않는 것", summary: "평등의 증명은 아님", walls: true, houses: true, caveat: true, note: "붙어 있는 배치가 보여 주는 것은 그 시점의 공간 구성일 뿐, 재산·성별·의례 권력이 모두 같았다는 증명은 아니다. 묘지·식생활·도구·인체 자료를 함께 보고, 점선처럼 발굴되지 않은 부분과 보존 편향을 남겨 둬야 한다." },
 ] as const;
 
 export default function CatalhoyukLayersViz() {
   return (
     <SceneShell
       eyebrow="정착의 단면"
-      title="차탈회위크의 층과 붙어 있는 집을 단면으로 봅니다"
-      description="언덕을 세로로 잘라 옆에서 본 도식입니다. 층 수와 연대는 UNESCO 설명을 따르고, 집 개수·폭·벽 위치는 가정입니다."
+      title="단면으로 본 차탈회위크의 층과 붙어 있는 집"
+      description="언덕을 세로로 잘라 옆에서 본 도식이다. 층 수와 연대는 UNESCO 설명을 따랐고, 집 개수·폭·벽 위치는 가정이다."
       ariaLabel="차탈회위크 18개 거주 층의 단면, 같은 자리 재건축, 지붕 출입의 붙어 있는 집, 배치 해석의 한계"
       scenes={SCENES}
       render={(active) => {

@@ -33,9 +33,9 @@ const MARKET: readonly Part[] = [
 const total = (parts: readonly Part[]) => parts.reduce<number>((sum, part) => sum + part.value, 0);
 
 const SCENES = [
-  { label: "의무 장부: 수확 100", summary: "100 − 30 − 10 − 40 = 20", note: "영주 의무 30과 국가 세금 10을 내고 다음 해 종자·생계 40을 남기면 20이 남습니다." },
-  { label: "시장 장부: 생산 110", summary: "110 − 25 − 15 − 20 − 35 = 15", note: "법적 강제는 줄었지만 임대료·세금·투입비 60을 현금으로 먼저 냅니다." },
-  { label: "같은 축에서 나란히", summary: "생산 +10 · 잔여 −5", note: "생산은 10 늘고 잔여는 5 줄었습니다. 이동·투자 선택이 넓어지는 장기 효과는 이 막대 밖에 있습니다." },
+  { label: "의무 장부: 수확 100", summary: "100 − 30 − 10 − 40 = 20", note: "영주 의무 30과 국가 세금 10을 내고 다음 해 종자·생계 40을 남기면 20이 남는다." },
+  { label: "시장 장부: 생산 110", summary: "110 − 25 − 15 − 20 − 35 = 15", note: "법적 강제는 줄었지만 임대료·세금·투입비 60을 현금으로 먼저 낸다." },
+  { label: "같은 축에서 나란히", summary: "생산 +10 · 잔여 −5", note: "생산은 10 늘고 잔여는 5 줄었다. 이동·투자 선택이 넓어지는 장기 효과는 이 막대 밖에 있다." },
 ] as const;
 
 function Ledger({ title, parts, faded, restOnly }: { title: string; parts: readonly Part[]; faded: boolean; restOnly: boolean }) {
@@ -79,8 +79,8 @@ export default function HarvestLedgerSplitViz() {
   return (
     <SceneShell
       eyebrow="농가 장부 두 개"
-      title="생산이 늘어도 남는 몫은 줄 수 있습니다"
-      description="막대 하나가 한 해의 생산이고, 칸은 그 생산이 어디로 나가는지입니다. 두 막대는 같은 눈금이라 길이를 바로 비교할 수 있습니다. 숫자는 실제 영지 통계가 아닌 설명용 장부입니다."
+      title="생산이 늘어도 남는 몫은 줄 수 있다"
+      description="막대 하나가 한 해의 생산이고, 칸은 그 생산이 어디로 나가는지를 나타낸다. 두 막대는 눈금이 같아 길이를 바로 비교할 수 있다. 숫자는 실제 영지 통계가 아니라 설명용 장부다."
       ariaLabel="수확 100의 의무 장부와 생산 110의 시장 장부에서 잔여 20과 15 비교"
       scenes={SCENES}
       render={(active) => {

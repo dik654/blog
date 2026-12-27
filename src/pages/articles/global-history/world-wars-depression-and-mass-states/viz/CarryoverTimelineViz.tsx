@@ -22,18 +22,18 @@ const TICKS = [1914, 1918, 1929, 1939, 1945];
 const TOOLS = ["식량 관리", "실업 통계", "사회보험", "중앙은행의 위기 대응"];
 
 const SCENES = [
-  { label: "전쟁 중", summary: "민간 생산까지 조절", from: 1914, to: 1918, note: "석탄·철강·화학·철도·해운·농업과 가계 소비를 함께 조절해야 했고, 국가는 기업·노동조합·지방정부와 협상하거나 명령했습니다." },
-  { label: "전쟁 뒤", summary: "모두 사라지지는 않음", from: 1918, to: 1939, note: "전간기는 두 세계대전 사이(1918~1939)입니다. 무역·신용·고용이 불안정한 이 시기에도 전시 조직이 모두 사라지지는 않았습니다." },
-  { label: "불황과 재무장 속에서", summary: "네 수단이 확대됨", from: 1918, to: 1939, note: "수단별 확대 연도는 이 글에 없습니다. 1929년 뒤 수축이 깊어졌지만, 모든 나라가 같은 해에 같은 깊이로 겪은 것은 아닙니다." },
-  { label: "같은 수단, 다른 쓰임", summary: "권리와 강제가 달랐습니다", from: 1918, to: 1939, note: "복지국가·독재국가·식민 국가는 같은 행정 수단을 서로 다른 권리와 강제 아래 사용했습니다." },
+  { label: "전쟁 중", summary: "민간 생산까지 조절", from: 1914, to: 1918, note: "석탄·철강·화학·철도·해운·농업과 가계 소비를 함께 조절해야 했으며, 국가는 기업·노동조합·지방정부와 협상하거나 명령했다." },
+  { label: "전쟁 뒤", summary: "모두 사라지지는 않음", from: 1918, to: 1939, note: "전간기란 두 세계대전 사이(1918~1939)를 말한다. 무역·신용·고용이 불안정한 이 시기에도 전시 조직이 모두 사라지지는 않았다." },
+  { label: "불황과 재무장 속에서", summary: "네 수단이 확대됨", from: 1918, to: 1939, note: "수단별 확대 연도는 이 글에 없다. 1929년 뒤 수축이 깊어졌지만, 모든 나라가 같은 해에 같은 깊이로 겪은 것은 아니다." },
+  { label: "같은 수단, 다른 쓰임", summary: "다른 권리와 강제", from: 1918, to: 1939, note: "복지국가·독재국가·식민 국가는 같은 행정 수단을 서로 다른 권리와 강제 아래 사용했다." },
 ] as const;
 
 export default function CarryoverTimelineViz() {
   return (
     <SceneShell
       eyebrow="전쟁이 끝난 뒤"
-      title="전쟁이 끝나도 동원의 조직은 다음 시기로 넘어갔습니다"
-      description="가로축은 연도에 비례합니다. 막대 위의 파란 선이 지금 보는 시기입니다."
+      title="전쟁이 끝나도 다음 시기로 넘어간 동원의 조직"
+      description="가로축은 연도에 비례한다. 막대 위의 파란 선이 지금 보는 시기다."
       ariaLabel="1914년부터 1945년까지의 시간축 위에서 전시 조직과 행정 수단이 이어지는 과정"
       scenes={SCENES}
       render={(active) => {
@@ -62,7 +62,7 @@ export default function CarryoverTimelineViz() {
                   {["석탄", "철강", "화학", "철도·해운", "농업", "가계 소비"].map((item) => (
                     <span key={item} className="rounded-lg border border-border bg-background px-1 py-2">{item}</span>
                   ))}
-                  <span className="col-span-3 mt-1 text-muted-foreground sm:col-span-6">모두 군사 목표에 묶입니다</span>
+                  <span className="col-span-3 mt-1 text-muted-foreground sm:col-span-6">모두 군사 목표에 묶인다</span>
                 </div>
               )}
               {active === 1 && (

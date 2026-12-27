@@ -9,12 +9,12 @@ import SceneShell from "./SceneShell";
 const STEPS: readonly string[] = ["계량", "기록", "배급", "대조", "판단"];
 
 const SCENES = [
-  { label: "계량하고 적고 봉인합니다", summary: "100 → 점토판 → 인장", steps: [0, 1], alert: false, note: "창고에서 100을 계량한 뒤 각 몫을 점토판에 적고 인장으로 봉인합니다. 몫은 3절의 설명용 가정을 그대로 씁니다." },
-  { label: "받는 사람과 주는 사람이 확인합니다", summary: "확인 + 인수 표시", steps: [2], alert: false, note: "배급 때 노동자는 받을 양을 확인하고, 담당자는 인수(물건을 넘겨받았다는 확인)를 표시합니다." },
-  { label: "40 대신 30만 받았습니다", summary: "40 − 30 = 10", steps: [2], alert: true, note: "40을 받을 집단이 30만 받았습니다. 빠진 10이 어디로 갔는지는 아직 모릅니다." },
-  { label: "네 가지를 맞대어 봅니다", summary: "곡물·판·인장·증언", steps: [3], alert: true, note: "남은 곡물, 판의 수정 흔적, 인장과 증언을 서로 대조합니다." },
-  { label: "오류인가 고의 누락인가", summary: "보충 배급이나 처벌", steps: [4], alert: true, note: "판단자는 단순 계산 오류인지 고의 누락인지 가르고 보충 배급이나 처벌을 정합니다." },
-  { label: "같은 절차, 다른 무게", summary: "기록 ≠ 동등한 권리", steps: [4], alert: true, note: "이 절차가 있어도 신분에 따라 증언의 무게와 벌이 다를 수 있습니다. 기록할 수 있다는 것과 권리가 같다는 것은 별개의 성취입니다." },
+  { label: "계량하고, 적고, 봉인한다", summary: "100 → 점토판 → 인장", steps: [0, 1], alert: false, note: "창고에서 100을 계량한 뒤 각 몫을 점토판에 적고 인장으로 봉인한다. 몫은 3절의 설명용 가정 그대로다." },
+  { label: "받는 쪽과 주는 쪽의 확인", summary: "확인 + 인수 표시", steps: [2], alert: false, note: "배급 때 노동자는 받을 양을 확인하고, 담당자는 인수(물건을 넘겨받았다는 확인)를 표시한다." },
+  { label: "40 대신 30만 받았다", summary: "40 − 30 = 10", steps: [2], alert: true, note: "40을 받을 집단이 30만 받았다. 빠진 10이 어디로 갔는지는 아직 모른다." },
+  { label: "네 가지를 맞대어 본다", summary: "곡물·판·인장·증언", steps: [3], alert: true, note: "남은 곡물, 판의 수정 흔적, 인장과 증언을 서로 대조한다." },
+  { label: "오류인가 고의 누락인가", summary: "보충 배급이나 처벌", steps: [4], alert: true, note: "판단자는 단순 계산 오류인지 고의 누락인지 가른 다음 보충 배급이나 처벌을 정한다." },
+  { label: "같은 절차, 다른 무게", summary: "기록 ≠ 동등한 권리", steps: [4], alert: true, note: "이 절차가 있어도 신분에 따라 증언의 무게와 벌이 다를 수 있다. 기록할 수 있다는 것과 권리가 같다는 것은 별개의 성취다." },
 ] as const;
 
 function Box({ title, children, tone = "plain" }: { title: string; children: ReactNode; tone?: "plain" | "alert" }) {
@@ -90,7 +90,7 @@ export default function MissingTenTraceViz() {
     <SceneShell
       eyebrow="빠진 곡물 10의 경로"
       title="빠진 10이 측정에서 판단까지 가는 길"
-      description="위 띠는 절차의 다섯 단계이고 진하게 표시된 칸이 현재 단계입니다. 노·장·사·관·비는 3절 장부의 노동자·장인·사원·관리와 전령·비축 몫이며, 수치는 설명용 가정입니다."
+      description="위 띠는 절차의 다섯 단계이고 진하게 표시된 칸이 현재 단계다. 노·장·사·관·비는 3절 장부의 노동자·장인·사원·관리와 전령·비축 몫이며, 수치는 설명용 가정이다."
       ariaLabel="창고 계량부터 점토판 기록, 배급, 대조, 판단까지 빠진 곡물 10을 추적하는 절차"
       scenes={SCENES}
       render={(active) => {

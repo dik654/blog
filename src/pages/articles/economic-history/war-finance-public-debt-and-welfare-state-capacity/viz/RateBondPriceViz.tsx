@@ -25,9 +25,9 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "기존 채권: 금리 3%", summary: "오늘 100 → 1년 뒤 103", rows: [{ label: "기존 3% 채권", today: 100, later: OLD_PAY }, { label: "새 5% 채권", today: null, later: null }], hot: 0, note: "정부가 액면 100, 고정금리 3%, 만기 1년인 채권을 냈다고 합시다(가정). 오늘 100을 내면 1년 뒤 103을 받습니다." },
-  { label: "금리가 5%로 오릅니다", summary: "새 채권: 100 → 105", rows: [{ label: "기존 3% 채권", today: 100, later: OLD_PAY }, { label: "새 5% 채권", today: 100, later: NEW_PAY }], hot: 1, note: "시장 금리가 5%로 올랐다고 합시다(가정). 이제 정부가 새로 100을 빌리려면 1년 뒤 105를 약속해야 합니다. 같은 100을 빌리는 이자가 3에서 5로 늘어나는 것이 '신규 차입비용 증가'입니다." },
-  { label: "기존 채권 가격이 내려갑니다", summary: "103 ÷ 1.05 ≈ 98.1", rows: [{ label: "기존 3% 채권", today: OLD_PRICE, later: OLD_PAY }, { label: "새 5% 채권", today: 100, later: NEW_PAY }], hot: 0, note: "100을 내면 105를 주는 새 채권이 있으니, 103만 주는 기존 채권에 100을 내려는 사람은 찾기 어렵습니다. 기존 채권이 새 채권과 같은 5%를 벌어 주려면 가격이 103 ÷ 1.05 ≈ 98.1로 내려가야 합니다. 그래서 글은 정부·은행·연금의 장부를 함께 봐야 한다고 씁니다." },
+  { label: "기존 채권: 금리 3%", summary: "오늘 100 → 1년 뒤 103", rows: [{ label: "기존 3% 채권", today: 100, later: OLD_PAY }, { label: "새 5% 채권", today: null, later: null }], hot: 0, note: "정부가 액면 100, 고정금리 3%, 만기 1년인 채권을 냈다고 하자(가정). 오늘 100을 내면 1년 뒤 103을 받는다." },
+  { label: "금리가 5%로 오를 때", summary: "새 채권: 100 → 105", rows: [{ label: "기존 3% 채권", today: 100, later: OLD_PAY }, { label: "새 5% 채권", today: 100, later: NEW_PAY }], hot: 1, note: "시장 금리가 5%로 올랐다고 하자(가정). 이제 정부가 새로 100을 빌리려면 1년 뒤 105를 약속해야 한다. 같은 100을 빌리는 이자가 3에서 5로 늘어나는 것, 이것이 '신규 차입비용 증가'다." },
+  { label: "기존 채권의 가격 하락", summary: "103 ÷ 1.05 ≈ 98.1", rows: [{ label: "기존 3% 채권", today: OLD_PRICE, later: OLD_PAY }, { label: "새 5% 채권", today: 100, later: NEW_PAY }], hot: 0, note: "100을 내면 105를 주는 새 채권이 있으니, 103만 주는 기존 채권에 100을 내려는 사람은 찾기 어렵다. 기존 채권이 새 채권과 같은 5%를 벌어 주려면 가격이 103 ÷ 1.05 ≈ 98.1로 내려가야 한다. 정부·은행·연금의 장부를 함께 봐야 하는 까닭이다." },
 ];
 
 const SCALE = 110;
@@ -66,8 +66,8 @@ export default function RateBondPriceViz() {
   return (
     <SceneShell
       eyebrow="금리와 채권 가격"
-      title="금리가 오르면 이미 산 고정금리 채권의 값이 내려갑니다"
-      description="고정금리 채권은 처음 정한 이자를 만기까지 그대로 주는 채권입니다. 액면 100, 금리 3%와 5%, 만기 1년은 모두 설명용 가정입니다."
+      title="금리가 오르면 이미 산 고정금리 채권의 값이 내려간다"
+      description="고정금리 채권은 처음 정한 이자를 만기까지 그대로 주는 채권이다. 액면 100, 금리 3%와 5%, 만기 1년은 모두 설명용 가정이다."
       ariaLabel="금리가 3퍼센트에서 5퍼센트로 오를 때 신규 차입비용이 늘고 기존 3퍼센트 채권 가격이 약 98.1로 내려가는 계산"
       scenes={SCENES}
       render={(active) => <StableSceneStack active={active} scenes={SCENES.map((scene) => <Body key={scene.label} scene={scene} />)} />}

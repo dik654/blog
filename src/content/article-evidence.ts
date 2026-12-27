@@ -16664,21 +16664,21 @@ export const ARTICLE_EVIDENCE: Readonly<
       label:
         "Herodotus, 『The History of Herodotus』, G. C. Macaulay 영역, 7권 148~152절",
       href: "https://www.gutenberg.org/ebooks/2456",
-      note: "아르고스에 대한 세 설명, 각 설명에 붙은 출처 표시, 전할 의무와 믿을 의무를 가른 문장과 그 범위 선언의 출처. Project Gutenberg 전사본(eBook 2456)으로 7권 148~153절을 읽음. facsimile이 아니어서 쪽 이미지 대조는 하지 못했고 쪽수 대신 권·절 번호만 적음",
+      note: "아르고스에 대한 세 설명, 각 설명에 붙은 출처 표시, 전할 의무와 믿을 의무를 가른 문장과 그 범위 선언의 출처. Project Gutenberg 전사본(eBook 2456)으로 7권 148~153절을 읽었다. facsimile이 아니어서 쪽 이미지 대조는 하지 못했고 쪽수 대신 권·절 번호만 적는다",
     },
     {
       kind: "비교 사료",
       label:
         "Thucydides, 『History of the Peloponnesian War』, Richard Crawley 영역, 1권 22절",
       href: "https://www.gutenberg.org/ebooks/7142",
-      note: "같은 시대의 다른 저자가 방법을 밝힌 방식과 비교하는 데 썼음. 두 칸의 만듦새를 밝히는 것과 믿음의 범위를 밝히는 것이 어떻게 다른지의 대조 근거",
+      note: "같은 시대의 다른 저자가 방법을 밝힌 방식과 비교하는 데 썼다. 두 칸의 만듦새를 밝히는 것과 믿음의 범위를 밝히는 것이 어떻게 다른지의 대조 근거",
     },
   ],
   "testimony/the-writer-was-there": [
     {
       kind: "핵심 사료",
       label:
-        "Flavius Josephus, 『The Wars of the Jews』, William Whiston 영역, 서문 1·4·8·12절",
+        "Flavius Josephus, 『The Wars of the Jews』, William Whiston 영역, 서문 1·4·8·11·12절",
       href: "https://www.gutenberg.org/ebooks/2850",
       note: "두 묶음의 실패와 그 동기, 저자의 자기 소개, 사실과 애도를 나눠 읽으라는 요청, 티투스를 증인으로 댄 대목, 겪어 아는 사람을 독자로 둔 대목의 출처. Project Gutenberg 전사본(eBook 2850)으로 서문 1~12절을 읽음. facsimile이 아니어서 쪽 이미지 대조는 하지 못했고 쪽수 대신 절 번호만 적음",
     },
@@ -16705,7 +16705,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       label:
         "Herodotus, 『The History of Herodotus』, G. C. Macaulay 영역, 7권 184~187절과 영역자 주석",
       href: "https://www.gutenberg.org/ebooks/2456",
-      note: "총계 5,283,220과 그것을 만든 재료, 각 재료에 붙은 가정 표시, 셀 수 없다고 적은 것들, 하루치 식량 계산의 출처. 영역자 주석이 각 소계를 아라비아 숫자로 풀고 1 메딤노스 = 48 코이닉스를 밝히며 110,340이라는 값이 틀렸다고 지적함. Project Gutenberg 전사본(eBook 2456)으로 읽음",
+      note: "총계 5,283,220과 그것을 만든 재료, 각 재료에 붙은 가정 표시, 셀 수 없다고 적은 것들, 하루치 식량 계산의 출처. 영역자 주석이 각 소계를 아라비아 숫자로 풀고 1 메딤노스 = 48 코이닉스를 밝히며 110,340이라는 값이 틀렸다고 지적한다. Project Gutenberg 전사본(eBook 2456)으로 읽었다.",
     },
   ],
   "record-numbers/numbers-that-command": [
@@ -16723,7 +16723,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       label:
         "Thucydides, 『History of the Peloponnesian War』, Richard Crawley 영역, 1권 10절",
       href: "https://www.gutenberg.org/ebooks/7142",
-      note: "두 도시가 폐허가 되는 사고실험과 '두 배'라는 표현, 겉모습과 힘을 따로 따지라는 규칙, 배 1,200척·120명·50명과 평균을 잡으면 대단치 않다는 결론의 출처. Project Gutenberg 전사본(eBook 7142)으로 읽었고 쪽수 대신 권·절 번호만 적음",
+      note: "두 도시가 폐허가 되는 사고실험과 '두 배'라는 표현, 겉모습과 힘을 따로 따지라는 규칙, 배 1,200척·120명·50명과 평균을 잡으면 대단치 않다는 결론의 출처. Project Gutenberg 전사본(eBook 7142)으로 읽었고 쪽수 대신 권·절 번호만 적었다",
     },
   ],
   "inference-from-sources/the-gap-was-made": [
@@ -18818,14 +18818,14 @@ export const ARTICLE_EVIDENCE: Readonly<
       label:
         "Bert Hofman · Reflections on Forty Years of China’s Reforms (Fudan FISF speech, Jan. 2018)",
       href: "https://thedocs.worldbank.org/en/doc/934911517472447837-0070022018/original/Reflectionson40yearsofreformsfinal.pdf",
-      note: "저자 개인 의견이며 세계은행에 귀속하지 말라는 각주가 있는 강연문. Annex 1 연표: 1978 3중전회, 1979 가구책임제 공식 용인(비공식 1976)·대외 개방, 1980 첫 네 특구. 원 주소 404라 현재 주소. 확인 2026-10-09.",
+      note: "저자 개인 의견이며 세계은행에 귀속하지 말라는 각주가 있는 강연문. Annex 1 연표: 1978 3중전회, 1979 가구책임제 공식 용인(비공식 1976)·대외 개방, 1980 첫 네 특구. 원 주소가 404라 현재 주소를 쓴다. 확인 2026-10-09.",
     },
     {
       kind: "공개 강의",
       label:
         "LSE EH218 · Chinese Economic History since 1800: Economic Growth in a Historical Perspective",
       href: "https://www.lse.ac.uk/resources/calendar2026-2027/courseGuides/EH/2026_EH218.htm",
-      note: "지리·국가·제도·성별·인적 자본·이동·교역·재난을 지역 경제사의 누락 검사표로 사용합니다.",
+      note: "지리·국가·제도·성별·인적 자본·이동·교역·재난을 지역 경제사의 누락 검사표로 사용한다.",
     },
   ],
   "economic-history/japan-money-banks-industry-and-catchup": [
@@ -18833,14 +18833,14 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 문서",
       label: "Bank of Japan Currency Museum · Modern Currency History",
       href: "https://www.imes.boj.or.jp/cm/english/history/content/",
-      note: "근대 화폐법·엔·일본은행·은행권으로 이어지는 통화 제도 연표를 확인합니다.",
+      note: "근대 화폐법·엔·일본은행·은행권으로 이어지는 통화 제도 연표를 확인한다.",
     },
     {
       kind: "공식 연구",
       label:
         "Okazaki Tetsuji · Industrial Policy in Japan: 70-Year History since World War II (Japan SPOTLIGHT 2017, RIETI 전재)",
       href: "https://www.rieti.go.jp/en/papers/contribution/okazaki/06.html",
-      note: "전후 산업정책의 시기 구분, 우선생산의 불확실한 효과와 섬유 감산·인플레이션 부작용을 읽습니다.",
+      note: "전후 산업정책의 시기 구분, 우선생산의 불확실한 효과와 섬유 감산·인플레이션 부작용을 읽는다.",
     },
   ],
   "economic-history/south-asia-markets-colonial-railways-and-development-state":
@@ -18850,13 +18850,13 @@ export const ARTICLE_EVIDENCE: Readonly<
         label:
           "Donaldson · Railroads of the Raj (NBER WP 16487; AER 108(4-5), 2018)",
         href: "https://www.nber.org/papers/w16487",
-        note: "식민 인도의 철도 접근성·교역비용·지역 가격·실질소득을 계량적으로 대조합니다. 평균 디스트릭트 실질 농업소득 +16%, 교역 이득 통계량이 관측된 실질소득 효과의 '거의 전부(virtually all)'를 설명. WP PDF로 확인 2026-10-10.",
+        note: "식민 인도의 철도 접근성·교역비용·지역 가격·실질소득을 계량적으로 대조한다. 평균 디스트릭트 실질 농업소득 +16%, 교역 이득 통계량이 관측된 실질소득 효과의 '거의 전부(virtually all)'를 설명. WP PDF로 확인 2026-10-10.",
       },
       {
         kind: "공식 문서",
         label: "Reserve Bank of India · Chronology of Indian Monetary History",
         href: "https://www.rbi.org.in/scripts/His_Choronological.aspx",
-        note: "식민 통화에서 독립 뒤 계획금융과 1991년 외환 전환까지의 공식 연표를 확인합니다.",
+        note: "식민 통화에서 독립 뒤 계획금융과 1991년 외환 전환까지의 공식 연표를 확인한다.",
       },
       {
         kind: "공식 문서",
@@ -18886,20 +18886,20 @@ export const ARTICLE_EVIDENCE: Readonly<
         label:
           "Nunn · The Long-Term Effects of Africa’s Slave Trades (NBER WP 13367; QJE 123(1), 2008)",
         href: "https://www.nber.org/papers/w13367",
-        note: "노예무역 노출과 장기 발전 결과의 관계, 자료와 식별 한계를 함께 검토합니다.",
+        note: "노예무역 노출과 장기 발전 결과의 관계, 자료와 식별 한계를 함께 검토한다.",
       },
       {
         kind: "보충 읽기",
         label:
           "African Economic History Network · Taxation in Africa since Colonial Times",
         href: "https://www.aehnetwork.org/textbook/taxation-in-africa-since-colonial-times/",
-        note: "현금세·강제 집행·독립 뒤 세수 구조를 지역과 시기별로 비교합니다. 대표 이미지 1902년 북동로디지아 오두막세 영수증의 세액은 3실링, 본문은 나탈 1849년 도입·세입 75%. 확인 2026-10-09.",
+        note: "현금세·강제 집행·독립 뒤 세수 구조를 지역과 시기별로 비교한다. 대표 이미지 1902년 북동로디지아 오두막세 영수증의 세액은 3실링, 본문은 나탈 1849년 도입·세입 75%. 확인 2026-10-09.",
       },
       {
         kind: "공식 문서",
         label: "Ghana Cocoa Board · About Us (Who We Are)",
         href: "https://cocobod.gh/about-us",
-        note: "1947년 식민지 법령(ordinance)으로 설립, West African Produce Control Board 순이익의 가나 몫 2,700만 세디가 초기 운영자금. 기관 자체 연혁, 확인 2026-10-10.",
+        note: "1947년 식민지 법령(ordinance)으로 설립, West African Produce Control Board 순이익의 가나 몫이 초기 운영자금이며, 기관 연혁은 이를 '¢ 27 million'으로 적는다. 세디는 1965년에 도입됐으므로(Bank of Ghana 화폐 연혁) 1947년 당시의 통화 금액은 아니다. 기관 자체 연혁, 확인 2026-10-10.",
       },
       {
         kind: "공식 문서",
@@ -18927,14 +18927,14 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공개 강의",
       label: "LSE · Economic History of the Middle East and North Africa",
       href: "https://www.lse.ac.uk/resources/calendar2026-2027/courseGuides/EH/2026_EH222.htm",
-      note: "토지·노동 권리와 주민 생활, 지역 문서·고고학을 포함하는 아래로부터의 질문 지도를 사용합니다. 2026/27 휴강(Suspended) 표시, 강의 설명은 2025/26 판과 동일. 2025/26 주소는 301 리다이렉트. 확인 2026-10-09.",
+      note: "토지·노동 권리와 주민 생활, 지역 문서·고고학을 아우르는 아래로부터의 질문 지도를 쓴다. 2026/27 휴강(Suspended) 표시, 강의 설명은 2025/26 판과 동일. 2025/26 주소는 301 리다이렉트. 확인 2026-10-09.",
     },
     {
       kind: "공식 연구",
       label:
         "Okogu · The Middle East and North Africa in a Changing Oil Market (IMF, 2003)",
       href: "https://www.imf.org/external/pubs/ft/med/2003/eng/okogu/okogu.htm",
-      note: "게시가격 협상과 소유권 이전이 산유국의 몫과 예산에 들어온 순서를 확인합니다.",
+      note: "게시가격 협상과 소유권 이전이 산유국의 몫과 예산에 들어온 순서를 확인한다.",
     },
     {
       kind: "공식 문서",
@@ -18977,21 +18977,21 @@ export const ARTICLE_EVIDENCE: Readonly<
       label:
         "Bértola & Williamson · Globalization in Latin America Before 1940",
       href: "https://www.nber.org/papers/w9687",
-      note: "19세기 말 수출 호황·운송비·관세와 불평등을 장기 비교합니다.",
+      note: "19세기 말의 수출 호황·운송비·관세·불평등을 길게 비교한다.",
     },
     {
       kind: "공식 문서",
       label:
         "Humphreys · Historical Dictionary of the IMF (2000), Introduction: The debt crisis",
       href: "https://www.elibrary.imf.org/abstract/book/9781475507249/ch01.xml",
-      note: "1970년대 대출 증가에서 1982년 가격·금리·자금 중단으로 이어진 제도적 순서를 확인합니다. Boughton의 Silent Revolution과는 다른 책.",
+      note: "1970년대의 대출 증가에서 1982년의 가격·금리·자금 중단으로 이어진 제도적 순서를 확인한다. Boughton의 Silent Revolution과는 다른 책.",
     },
     {
       kind: "핵심 사료",
       label:
         "Prebisch · The economic development of Latin America and its principal problems (ECLA, 1950)",
       href: "https://repositorio.cepal.org/handle/11362/29973",
-      note: "E/CN.12/89/REV.1. 수입대체 전략의 출발점으로 인용. 표 1(1876~80=100 → 1936~38=64.1)과 '1860년대 대비 63%' 서술을 PDF 원문에서 확인 2026-10-09.",
+      note: "E/CN.12/89/REV.1. 수입대체 전략의 출발점으로 인용한다. 표 1(1876~80=100 → 1936~38=64.1)과 '1860년대 대비 63%' 서술은 PDF 원문에서 확인했다 2026-10-09.",
     },
     {
       kind: "공식 문서",
@@ -19005,7 +19005,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       label:
         "Eichengreen & Hausmann · Exchange Rates and Financial Fragility (NBER WP 7418, 1999)",
       href: "https://www.nber.org/papers/w7418",
-      note: "'original sin' 정의: 자국 통화로 해외 차입·국내 장기 차입이 불가능한 상태, 통화·만기 불일치로 금융 취약성 불가피. PDF 원문 확인 2026-10-10.",
+      note: "'original sin' 정의: 자국 통화로는 해외 차입도 국내 장기 차입도 할 수 없는 상태이며, 통화·만기 불일치로 금융 취약성이 불가피하다. PDF 원문 확인 2026-10-10.",
     },
   ],
   "economic-history/land-rights-enclosure-rent-and-urbanization": [
@@ -19013,13 +19013,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 문서",
       label: "UK Parliament · Enclosing the land",
       href: "https://www.parliament.uk/about/living-heritage/transformingsociety/towncountry/landscape/overview/enclosingland/",
-      note: "1604~1914년 의회 인클로저의 규모와 생산성·농업 노동자 이주 논쟁을 함께 확인합니다.",
+      note: "1604~1914년 의회 인클로저의 규모와 생산성·농업 노동자 이주 논쟁을 함께 확인한다.",
     },
     {
       kind: "공개 강의",
       label: "LSE EH308 · Historical Economic Geography",
       href: "https://www.lse.ac.uk/resources/calendar2026-2027/courseGuides/EH/2026_EH308.htm",
-      note: "도시·국가 시장·제조업 집적·지역 불평등으로 토지와 위치의 장기 변화를 점검합니다.",
+      note: "도시·국가 시장·제조업 집적·지역 불평등으로 토지와 위치의 장기 변화를 점검한다.",
     },
     {
       kind: "핵심 사료",
@@ -19047,13 +19047,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 연구",
       label: "UN DESA · Global Population Growth and Sustainable Development",
       href: "https://desapublications.un.org/publications/global-population-growth-and-sustainable-development",
-      note: "사망과 출생이 다른 속도로 낮아지는 인구 전환과 개발·환경의 연결을 확인합니다.",
+      note: "사망과 출생이 다른 속도로 낮아지는 인구 전환과 개발·환경의 연결을 확인한다.",
     },
     {
       kind: "공개 강의",
       label: "LSE EH209 · The Family Economy in History",
       href: "https://www.lse.ac.uk/resources/calendar2026-2027/courseGuides/EH/2026_EH209.htm",
-      note: "결혼·가구 형성·여성·아동 노동과 교육·보건을 가족경제의 장기 질문으로 사용합니다.",
+      note: "결혼·가구 형성·여성·아동 노동과 교육·보건을 가족경제의 장기 질문으로 사용한다.",
     },
     {
       kind: "공식 연구",
@@ -19075,14 +19075,14 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 연구",
       label: "Bank of England · Were banks special?",
       href: "https://www.bankofengland.co.uk/-/media/boe/files/working-paper/2018/were-banks-special-contrasting-viewpoints-in-mid-nineteenth-century-britain.pdf",
-      note: "19세기 영국 은행의 무한책임과 유한책임 논쟁을 확인합니다.",
+      note: "19세기 영국 은행의 무한책임과 유한책임 논쟁을 확인한다.",
     },
     {
       kind: "공개 강의",
       label:
         "LSE EH449 · History of Corporate Finance and Institutional Investment",
       href: "https://www.lse.ac.uk/resources/calendar2026-2027/courseGuides/EH/2026_EH449.htm",
-      note: "기업의 자본시장 이용과 기관투자자 발전을 19세기 이후 흐름으로 봅니다.",
+      note: "기업의 자본시장 이용과 기관투자자 발전을 19세기 이후 흐름으로 본다.",
     },
   ],
   "economic-history/labor-bargaining-social-insurance-and-welfare-state": [
@@ -19090,13 +19090,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공개 강의",
       label: "LSE EH442 · Labour Markets in Historical Perspective",
       href: "https://www.lse.ac.uk/resources/calendar2026-2027/courseGuides/EH/2026_EH442.htm",
-      note: "임금 수준·생산성·신기술 채택, 이주, 지역·성별·인종 격차를 네 부분으로 다루는 범위를 확인합니다.",
+      note: "임금 수준·생산성·신기술 채택, 이주, 지역·성별·인종 격차를 네 부분으로 다루는 범위를 확인한다.",
     },
     {
       kind: "공식 문서",
       label: "ILO · Convention No. 102 FAQ",
       href: "https://www.ilo.org/frequently-asked-questions-social-security-minimum-standards-convention",
-      note: "1952년 채택된 협약 102호의 아홉 사회 위험과 보장 대상·급여·조건·기간의 최저기준을 확인합니다.",
+      note: "1952년 채택된 협약 102호의 아홉 사회 위험과 보장 대상·급여·조건·기간의 최저기준을 확인한다.",
     },
     {
       kind: "공식 문서",
@@ -19122,7 +19122,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 연구",
       label: "Federal Reserve History · The Great Inflation",
       href: "https://www.federalreservehistory.org/essays/great-inflation",
-      note: "1965~1982년 미국의 정책·에너지·기대와 긴축 비용을 한 연표에서 확인합니다. 침체 1981-07~1982-11, 실업 약 11%.",
+      note: "1965~1982년 미국의 정책·에너지·기대와 긴축 비용을 한 연표에서 확인한다. 침체 1981-07~1982-11, 실업 약 11%.",
     },
     {
       kind: "공식 문서",
@@ -19134,7 +19134,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 연구",
       label: "BIS · Seven decades of international banking",
       href: "https://www.bis.org/publications/qr-202109/seven-decades-international-banking",
-      note: "국제 은행 성장과 채권·비은행 금융의 확대를 장기 구조로 확인합니다.",
+      note: "국제 은행 성장과 채권·비은행 금융의 확대를 장기 구조로 확인한다.",
     },
   ],
   "economic-history/containers-value-chains-platforms-and-climate-transition": [
@@ -19142,25 +19142,25 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 연구",
       label: "World Bank · World Development Report 2020",
       href: "https://www.worldbank.org/en/publication/wdr2020",
-      note: "세계 가치사슬의 성장·정체와 개발·분배 조건을 확인합니다.",
+      note: "세계 가치사슬의 성장·정체와 개발·분배 조건을 확인한다.",
     },
     {
       kind: "공식 연구",
       label: "UNCTAD · Review of Maritime Transport 2024",
       href: "https://unctad.org/publication/review-maritime-transport-2024",
-      note: "항로 병목과 우회가 운송비·시간·소비자 가격에 닿는 경로를 확인합니다.",
+      note: "항로 병목과 우회가 운송비·시간·소비자 가격에 닿는 경로를 확인한다.",
     },
     {
       kind: "공식 연구",
       label: "ILO · World Employment and Social Outlook 2021",
       href: "https://researchrepository.ilo.org/esploro/outputs/report/World-Employment-and-Social-Outlook-2021/995218610802676",
-      note: "온라인형·지역 기반 플랫폼의 사업모형과 노동조건을 비교합니다.",
+      note: "온라인형·지역 기반 플랫폼의 사업모형과 노동조건을 비교한다.",
     },
     {
       kind: "공식 연구",
       label: "IPCC AR6 WGIII · Chapter 11 Industry",
       href: "https://www.ipcc.ch/report/ar6/wg3/chapter/chapter-11/",
-      note: "재료 효율·순환·전기화·저탄소 원료를 산업 가치사슬 전환과 함께 봅니다.",
+      note: "재료 효율·순환·전기화·저탄소 원료를 산업 가치사슬 전환과 함께 본다.",
     },
     {
       kind: "공식 문서",
@@ -19173,7 +19173,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       label:
         "ISO · ISO 668:2020 Series 1 freight containers — Classification, dimensions and ratings",
       href: "https://www.iso.org/standard/76912.html",
-      note: "7판 2020-01. ISO 온라인 열람 플랫폼(OBP, https://www.iso.org/obp/ui/#iso:std:iso:668:ed-7:v1:en)에서 2026-10-12 직접 확인: 1절 범위 “establishes a classification of series 1 freight containers based on external dimensions, and specifies the associated ratings”, “These containers are intended for intercontinental traffic.”, 내부 치수는 ISO 1496이 기준 문서라는 문장, 머리말의 “This seventh edition cancels and replaces the sixth edition (ISO 668:2013)”(2016년 수정 1·2 통합). OBP 무료 미리보기는 1~3절까지만 열려 5.2절 외부 치수 표는 확인하지 못했습니다.",
+      note: "7판 2020-01. ISO 온라인 열람 플랫폼(OBP, https://www.iso.org/obp/ui/#iso:std:iso:668:ed-7:v1:en)에서 2026-10-12 직접 확인: 1절 범위 “establishes a classification of series 1 freight containers based on external dimensions, and specifies the associated ratings”, “These containers are intended for intercontinental traffic.”, 내부 치수는 ISO 1496이 기준 문서라는 문장, 머리말의 “This seventh edition cancels and replaces the sixth edition (ISO 668:2013)”(2016년 수정 1·2 통합). OBP 무료 미리보기는 1~3절까지만 열려 5.2절 외부 치수 표는 확인하지 못했다.",
     },
   ],
   "global-history/empires-roads-taxes-and-law": [
@@ -19210,6 +19210,12 @@ export const ARTICLE_EVIDENCE: Readonly<
       label: "Smithsonian · The Potosí mita, 1573–1700",
       href: "https://www.si.edu/object/potosi-mita-1573-1700-compulsory-indian-labor-andes-jeffrey-cole%3Asiris_sil_707155",
       note: "포토시 은 생산을 떠받친 안데스 강제 노동 연구의 공식 서지",
+    },
+    {
+      kind: "선행·비교 논문",
+      label: "International Review of Social History · Shifts in Labour Relations in the Potosí Mines, 1680–1812",
+      href: "https://www.cambridge.org/core/journals/international-review-of-social-history/article/dynamics-of-continuity-and-change-shifts-in-labour-relations-in-the-potosi-mines-16801812/D71140DC3C8D3AB2D160B89264812FA0",
+      note: "미타의 도입(1574~1575년)과 1812년 10월 21일 공식 폐지를 적은 논문",
     },
     {
       kind: "선행·비교 논문",
@@ -19257,9 +19263,9 @@ export const ARTICLE_EVIDENCE: Readonly<
     },
     {
       kind: "공식 문서",
-      label: "WTO · Marrakesh Declaration",
-      href: "https://www.wto.org/English/docs_e/legal_e/marrakesh_decl_e.htm",
-      note: "우루과이라운드 종료와 WTO 출범의 목표·범위를 밝힌 공식 선언",
+      label: "WTO · Marrakesh Agreement Establishing the WTO (전문)",
+      href: "https://www.wto.org/english/docs_e/legal_e/04-wto_e.htm",
+      note: "WTO를 세운 협정의 전문",
     },
   ],
   "philosophical-traditions/confucian-ritual-role-and-humane-rule": [
@@ -20517,13 +20523,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공개 강의",
       label: "LSE EH304 · The Economic History of North America",
       href: "https://www.lse.ac.uk/resources/calendar2026-2027/courseGuides/EH/2026_EH304.htm",
-      note: "식민 정착·노예제·서부 확장·철도·은행·대공황과 전후 경제를 잇는 1600~2000년의 질문 범위를 확인합니다.",
+      note: "식민 정착·노예제·서부 확장·철도·은행·대공황과 전후 경제를 잇는 1600~2000년의 질문 범위를 확인한다.",
     },
     {
       kind: "공식 문서",
       label: "Federal Reserve History · Federal Reserve History",
       href: "https://www.federalreservehistory.org/essays/federal-reserve-history",
-      note: "분산 준비제도의 공황과 1913년 연준 설립, 대공황·전시 금융의 제도 변화를 확인합니다.",
+      note: "분산 준비제도의 공황과 1913년 연준 설립, 대공황·전시 금융의 제도 변화를 확인한다.",
     },
     {
       kind: "공식 문서",
@@ -20570,13 +20576,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공개 강의",
       label: "LSE EH314 · Political economy and economic policies",
       href: "https://www.lse.ac.uk/resources/calendar2026-2027/courseGuides/EH/2026_EH314.htm",
-      note: "봉건제·국가 형성·전쟁·의회·화폐와 과세를 비교하는 정치경제 범위를 확인합니다.",
+      note: "봉건제·국가 형성·전쟁·의회·화폐와 과세를 비교하는 정치경제 범위를 확인한다.",
     },
     {
       kind: "공개 강의",
       label: "LSE EH204 · Money and Finance",
       href: "https://www.lse.ac.uk/resources/calendar2026-2027/courseGuides/EH/2026_EH204.htm",
-      note: "800년 이후 영국·스페인·이탈리아·프랑스·독일의 다른 화폐·금융 경로를 확인합니다.",
+      note: "800년 이후 영국·스페인·이탈리아·프랑스·독일이 걸은 서로 다른 화폐·금융 경로를 확인한다.",
     },
     {
       kind: "공식 문서",
@@ -20611,14 +20617,14 @@ export const ARTICLE_EVIDENCE: Readonly<
         kind: "공개 강의",
         label: "LSE EH434 · Economic Development of East and Southeast Asia",
         href: "https://www.lse.ac.uk/resources/calendar2026-2027/courseGuides/EH/2026_EH434.htm",
-        note: "식민지 이전 교역에서 식민화·독립·ASEAN과 현대 성장까지의 비교 범위를 확인합니다.",
+        note: "식민지 이전 교역에서 식민화·독립·ASEAN과 현대 성장까지의 비교 범위를 확인한다.",
       },
       {
         kind: "공식 연구",
         label:
           "Hayami · An ecological and historical perspective on agricultural development in Southeast Asia (Akiyama & Larson eds., World Bank 2004, ch. 2)",
         href: "https://documents1.worldbank.org/curated/en/361941468140660327/pdf/431190WP0NO0PR10Box327349B01PUBLIC1.pdf",
-        note: "증기선과 수에즈 운하가 원자재 수출과 서구 공산품 수입 경쟁을 함께 키운 경로를 확인합니다. 같은 책 pp.25–26 1855 보링 조약·관세 3% 고정, 6장(Kawagoe) 표 6.4 강제재배제도 1830~70. 확인 2026-10-09.",
+        note: "증기선과 수에즈 운하가 원자재 수출과 서구 공산품 수입 경쟁을 함께 키운 경로를 확인한다. 같은 책 pp.25–26 1855 보링 조약·관세 3% 고정, 6장(Kawagoe) 표 6.4 강제재배제도 1830~70. 확인 2026-10-09.",
       },
       {
         kind: "보충 읽기",
@@ -20635,13 +20641,13 @@ export const ARTICLE_EVIDENCE: Readonly<
         label:
           "World Bank · Water Energy Nexus in Central Asia: Improving Regional Cooperation in the Syr Darya Basin (2004)",
         href: "https://documents1.worldbank.org/curated/en/122241468232522184/pdf/338780ENGLISH0Water1Energy1Nexus.pdf",
-        note: "시르다리야 유역 물·전력 협력 보고서. 소련기 관개·하천 전환과 아랄해 비용은 Box 1 요약에서 확인합니다.",
+        note: "시르다리야 유역 물·전력 협력 보고서. 소련기 관개·하천 전환과 아랄해 비용은 Box 1 요약에서 확인한다.",
       },
       {
         kind: "공식 연구",
         label: "ADB · Trade Corridors in the Caspian Region",
         href: "https://www.adb.org/publications/trade-corridors-caspian-region-present-future",
-        note: "해상 교역 우위와 러시아·소련의 북향 연결, 현대 철도·관로 회랑을 비교합니다.",
+        note: "해상 교역 우위와 러시아·소련의 북향 연결, 현대 철도·관로 회랑을 비교한다.",
       },
     ],
   "economic-history/oceania-indigenous-land-settler-exports-and-island-economies":
@@ -20650,13 +20656,13 @@ export const ARTICLE_EVIDENCE: Readonly<
         kind: "공식 문서",
         label: "NSW Treasury · Aboriginal economies",
         href: "https://www.nsw.gov.au/departments-and-agencies/nsw-treasury/about-us/nsw-treasury-bicentenary/walking-a-tightrope/milestones/aboriginal-economies",
-        note: "원주민 공동체의 식량·자원·지식·노래 교환과 친족·의례의 역할을 확인합니다.",
+        note: "원주민 공동체의 식량·자원·지식·노래 교환과 친족·의례의 역할을 확인한다.",
       },
       {
         kind: "공식 연구",
         label: "World Bank · Pacific Economic Update, May 2026",
         href: "https://thedocs.worldbank.org/en/doc/a04d2954d291f783c8a729d0a7342f51-0070062026/original/Pacific-Economic-Update-May-2026-Full-report.pdf",
-        note: "관광·송금 중심 경제(팔라우·사모아·통가·바누아투)와 주권 수입 중심 경제(FSM·RMI·키리바시·나우루·투발루)를 구분하고 피지·솔로몬은 따로 다룹니다.",
+        note: "관광·송금 중심 경제(팔라우·사모아·통가·바누아투)와 주권 수입 중심 경제(FSM·RMI·키리바시·나우루·투발루)를 구분하고 피지·솔로몬은 따로 다룬다.",
       },
       {
         kind: "공식 문서",
@@ -20708,14 +20714,14 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공개 강의",
       label: "LSE EH450 · Topics in the Economic History of War in Europe",
       href: "https://www.lse.ac.uk/resources/calendar2026-2027/courseGuides/EH/2026_EH450.htm",
-      note: "전쟁의 재정·물자·인력 동원과 생산·소비·인명 결과를 함께 다루는 범위를 확인합니다.",
+      note: "전쟁의 재정·물자·인력 동원과 생산·소비·인명 결과를 함께 다루는 범위를 확인한다.",
     },
     {
       kind: "공식 문서",
       label:
         "House of Commons Library · The public finances: a historical overview (Brien & Keep, 2018)",
       href: "https://commonslibrary.parliament.uk/research-briefings/cbp-8265/",
-      note: "1688년 이후 영국의 전쟁·장기부채·세입과 20세기 공공지출 변화, 제2차 세계대전 뒤 복지국가 창설을 확인합니다. 자동 조회 403이라 사본으로 확인 2026-10-09.",
+      note: "1688년 이후 영국의 전쟁·장기부채·세입과 20세기 공공지출 변화, 제2차 세계대전 뒤 복지국가 창설을 확인한다. 자동 조회 403이라 사본으로 확인 2026-10-09.",
     },
     {
       kind: "핵심 사료",
@@ -20735,13 +20741,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 가이드",
       label: "UNCITRAL · Legislative Guide on Insolvency Law",
       href: "https://uncitral.un.org/en/texts/insolvency/legislativeguides/insolvency_law",
-      note: "개시·중지·절차 중 새 자금·채권자 참여·재조정과 청산 전환을 한 제도 안에서 확인합니다.",
+      note: "개시·중지·절차 중 새 자금·채권자 참여·재조정과 청산 전환을 한 제도 안에서 확인한다.",
     },
     {
       kind: "공식 문서",
       label: "United States Courts · Chapter 11 Bankruptcy Basics",
       href: "https://www.uscourts.gov/court-programs/bankruptcy/bankruptcy-basics/chapter-11-bankruptcy-basics",
-      note: "채권 등급과 손상된 등급의 금액·인원 수락 문턱, 계획 확인 절차를 확인합니다.",
+      note: "채권 등급과 손상된 등급의 금액·인원 수락 문턱, 계획 확인 절차를 확인한다.",
     },
     {
       kind: "핵심 사료",
@@ -20773,7 +20779,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 문서",
       label: "International Cooperative Alliance · Cooperative identity",
       href: "https://ica.coop/en/cooperatives/cooperative-identity",
-      note: "공동 소유·민주 통제와 조합원 경제 참여, 1차 협동조합의 1인 1표 원칙을 확인합니다.",
+      note: "공동 소유·민주 통제와 조합원 경제 참여, 1차 협동조합의 1인 1표 원칙을 확인한다.",
     },
     {
       kind: "공식 문서",
@@ -20785,7 +20791,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 가이드",
       label: "ILO · Guide to Recommendation No. 193 (R193 para. 1 인용)",
       href: "https://www.ilo.org/sites/default/files/wcmsp5/groups/public/@ed_emp/@emp_ent/@coop/documents/publication/wcms_311447.pdf",
-      note: "협동조합의 자율성과 모든 경제 부문에서의 법·정책·교육·금융 지원 범위를 확인합니다.",
+      note: "협동조합의 자율성과 모든 경제 부문에서의 법·정책·교육·금융 지원 범위를 확인한다.",
     },
     {
       kind: "공식 문서",
@@ -20819,13 +20825,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       label:
         "World Bank · 2017 Survey of National Development Banks (64개 기관 응답, 되돌림 41%)",
       href: "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/977821525438071799",
-      note: "금융위기 때 국가개발은행의 대출·보증 확대와 이후 되돌림, 기관별 운영 차이를 확인합니다.",
+      note: "금융위기 때 국가개발은행이 대출·보증을 늘리고 뒤에 되돌린 과정과 기관별 운영 차이를 확인한다.",
     },
     {
       kind: "공식 가이드",
       label: "World Bank · Role of Development Financial Institutions",
       href: "https://blogs.worldbank.org/en/eastasiapacific/the-role-of-development-financial-institutions-in-the-new-millennium",
-      note: "시장 신용 공백·경기대응 역할을 분명한 임무와 건전한 지배구조 조건에 연결합니다.",
+      note: "시장 신용 공백을 메우고 경기에 대응하는 역할을 분명한 임무와 건전한 지배구조라는 조건에 연결한다.",
     },
   ],
   "economic-history/pay-as-you-go-pensions-demography-and-fiscal-balance": [
@@ -20834,13 +20840,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       label:
         "OECD · Pensions at a Glance 2025: Gross pension replacement rates",
       href: "https://www.oecd.org/en/publications/pensions-at-a-glance-2025_e40274c1-en/full-report/gross-pension-replacement-rates_95e3eed6.html",
-      note: "완전 경력·평균임금 가정에서 계산한 미래 총대체율과 나라별 차이를 확인합니다.",
+      note: "완전 경력·평균임금 가정에서 계산한 미래 총대체율과 나라별 차이를 확인한다.",
     },
     {
       kind: "공식 연구",
       label: "OECD · Automatic adjustment mechanisms in pension systems",
       href: "https://www.oecd.org/en/publications/pensions-at-a-glance-2021_ca401ebd-en/full-report/component-6.html",
-      note: "기대수명·재정수지·가입자와 수급자 비율을 급여·보험료에 연결한 제도를 비교하고, 순수 부과식의 '가입자/수급자 × 보험료율 = 평균 대체율' 항등식을 적습니다.",
+      note: "기대수명·재정수지·가입자와 수급자 비율을 급여·보험료에 연결한 제도를 비교하고, 순수 부과식의 '가입자/수급자 × 보험료율 = 평균 대체율' 항등식을 적는다.",
     },
     {
       kind: "공식 연구",
@@ -20856,13 +20862,13 @@ export const ARTICLE_EVIDENCE: Readonly<
         kind: "공식 문서",
         label: "Eurostat · Regional economic accounts metadata",
         href: "https://ec.europa.eu/eurostat/cache/metadata/EN/reg_eco10_esms.htm",
-        note: "지역 GDP의 생산 장소 기준, 지역 간 흐름 자료와 국가 PPP 사용에서 생기는 비교 한계를 확인합니다.",
+        note: "지역 GDP의 생산 장소 기준, 지역 간 흐름 자료와 국가 PPP 사용에서 생기는 비교 한계를 확인한다.",
       },
       {
         kind: "공식 문서",
         label: "Eurostat · Regions in Europe 2026: Economy",
         href: "https://ec.europa.eu/eurostat/web/interactive-publications/regions-2026",
-        note: "다국적기업 자산과 국경 통근이 1인당 지역 GDP와 주민 생활의 차이를 키울 수 있음을 확인합니다.",
+        note: "다국적기업 자산과 국경 통근이 1인당 지역 GDP와 주민 생활의 차이를 키울 수 있음을 확인한다.",
       },
       {
         kind: "공식 문서",
@@ -20898,13 +20904,13 @@ export const ARTICLE_EVIDENCE: Readonly<
         kind: "공식 문서",
         label: "OECD · Trade in Value-Added (2025 edition)",
         href: "https://www.oecd.org/en/topics/sub-issues/trade-in-value-added.html",
-        note: "총수출의 국내·외국 부가가치와 서비스 기여·최종수요를 국가 간 투입산출표로 나누는 지표를 확인합니다. 현행 2025년 판은 81개 경제·50개 업종·1995~2022년, 2023년 판(76개·1995~2020)은 보관판. 확인 2026-10-09.",
+        note: "총수출의 국내·외국 부가가치와 서비스 기여·최종수요를 국가 간 투입산출표로 나누는 지표를 확인한다. 현행 2025년 판은 81개 경제·50개 업종·1995~2022년, 2023년 판(76개·1995~2020)은 보관판. 확인 2026-10-09.",
       },
       {
         kind: "공식 연구",
         label: "WTO · Global Value Chain Development Report 2025",
         href: "https://www.wto.org/english/res_e/publications_e/gvcreport2025_e.htm",
-        note: "기술 변화·녹색전환·지정학 속 가치사슬 재편과 새 지역 허브·산업정책을 확인합니다.",
+        note: "기술 변화·녹색전환·지정학 속 가치사슬 재편과 새 지역 허브·산업정책을 확인한다.",
       },
       {
         kind: "공식 문서",
@@ -21137,13 +21143,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 연구",
       label: "Smithsonian Human Origins · Social Life",
       href: "https://humanorigins.si.edu/human-characteristics/social-life",
-      note: "약 13만 년 전 장거리 자원 교환을 초기 사회망의 물질 단서로 확인합니다.",
+      note: "약 13만 년 전 장거리 자원 교환을 초기 사회망의 물질 단서로 확인한다.",
     },
     {
       kind: "공식 문서",
       label: "UNESCO · Willandra Lakes Region",
       href: "https://whc.unesco.org/en/list/167/",
-      note: "1만8천 년보다 앞선 야생 풀씨 가공과 맷돌 흔적을 확인합니다.",
+      note: "1만8천 년보다 앞선 야생 풀씨 가공과 맷돌 흔적을 확인한다.",
     },
   ],
   "global-history/agriculture-settlement-and-neolithic-tradeoffs": [
@@ -21151,13 +21157,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 문서",
       label: "UNESCO · Neolithic Site of Çatalhöyük",
       href: "https://whc.unesco.org/en/list/1405/",
-      note: "기원전 7400~6200년의 장기 정착·밀집 주거·지붕 출입 흔적을 확인합니다.",
+      note: "기원전 7400~6200년의 장기 정착·밀집 주거·지붕 출입 흔적을 확인한다.",
     },
     {
       kind: "공개 강의",
       label: "MIT OpenCourseWare · The Neolithic Revolution",
       href: "https://ocw.mit.edu/courses/sts-007-technology-in-history-fall-2010/ae9b46872b750c4e7274489b59090aa9_MITSTS_007F10_lec06_notes.pdf",
-      note: "농경의 결과 크기와 변화 속도를 나누는 기술사 교과 질문을 확인합니다.",
+      note: "농경의 결과 크기와 변화 속도를 나누는 기술사 교과 질문을 확인한다.",
     },
   ],
   "global-history/cities-writing-rations-and-early-law": [
@@ -21165,13 +21171,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "핵심 사료",
       label: "The Met · Cuneiform tablet: record of rations",
       href: "https://www.metmuseum.org/art/collection/search/327069",
-      note: "기원전 2028년 무렵 전령의 맥주·빵·기름·양파 배급 점토판을 확인합니다.",
+      note: "기원전 2028년 무렵 전령의 맥주·빵·기름·양파 배급 점토판을 확인한다.",
     },
     {
       kind: "핵심 사료",
       label: "Musée du Louvre · The Code of Hammurabi",
       href: "https://www.louvre.fr/en/the-code-of-hammurabi",
-      note: "282개 판단과 왕권 표현이 새겨진 함무라비 비문의 성격을 확인합니다.",
+      note: "282개 판단과 왕권 표현이 새겨진 함무라비 비문의 성격을 확인한다.",
     },
   ],
   "global-history/monasteries-schools-manuscripts-and-knowledge-transmission": [
@@ -21179,13 +21185,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 문서",
       label: "UNESCO · Archaeological Site of Nalanda Mahavihara",
       href: "https://whc.unesco.org/en/list/1502/",
-      note: "약 800년에 걸친 주거·교육·종교 건물과 조직된 지식 전달을 확인합니다.",
+      note: "약 800년에 걸친 주거·교육·종교 건물과 조직된 지식 전달을 확인한다.",
     },
     {
       kind: "공식 문서",
       label: "UNESCO · Timbuktu",
       href: "https://whc.unesco.org/en/list/119/",
-      note: "산코레·코란 학교와 원고 거래·상업도시의 관계를 확인합니다.",
+      note: "산코레·코란 학교와 원고 거래·상업도시의 관계를 확인한다.",
     },
   ],
   "global-history/pastoral-mobility-steppe-empires-and-settled-frontiers": [
@@ -21193,13 +21199,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 문서",
       label: "UNESCO · Orkhon Valley Cultural Landscape",
       href: "https://whc.unesco.org/en/list/1081",
-      note: "목축 사회와 행정·종교 중심의 공생 관계를 확인합니다.",
+      note: "목축 사회와 행정·종교 중심의 공생 관계를 확인한다.",
     },
     {
       kind: "공식 문서",
       label: "UNESCO · Petroglyphic Complexes of the Mongolian Altai",
       href: "https://whc.unesco.org/en/list/1382",
-      note: "약 1만2천 년의 암각화에서 사냥·목축·말 중심 이동의 변화를 확인합니다.",
+      note: "약 1만2천 년의 암각화에서 사냥·목축·말 중심 이동의 변화를 확인한다.",
     },
   ],
   "global-history/open-web-platform-curation-and-digital-divides": [
@@ -21207,19 +21213,19 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 프로젝트 기록",
       label: "CERN · Where the web was born",
       href: "https://home.cern/science/computing/the-birth-of-the-web/where-web-was-born/",
-      note: "1989년 웹 제안과 1993년 퍼블릭 도메인 공개 결정을 확인합니다.",
+      note: "1989년 웹 제안과 1993년 퍼블릭 도메인 공개 결정을 확인한다.",
     },
     {
       kind: "공식 문서",
       label: "UNESCO · Guidelines for the Governance of Digital Platforms",
       href: "https://unesdoc.unesco.org/ark:/48223/pf0000387339",
-      note: "플랫폼 설계·콘텐츠 조정·선별의 인권·투명성·책임 원칙을 확인합니다.",
+      note: "플랫폼 설계·콘텐츠 조정·선별의 인권·투명성·책임 원칙을 확인한다.",
     },
     {
       kind: "공식 연구",
       label: "ITU · Facts and Figures 2025",
       href: "https://www.itu.int/en/ITU-D/Statistics/Pages/facts/default.aspx",
-      note: "온라인 약 60억 명·오프라인 22억 명과 소득·성별·도농 격차의 2025년 추계를 확인합니다.",
+      note: "온라인 약 60억 명·오프라인 22억 명과 소득·성별·도농 격차의 2025년 추계를 확인한다.",
     },
   ],
   "cloud/cloud-certification-roadmap-2026": [

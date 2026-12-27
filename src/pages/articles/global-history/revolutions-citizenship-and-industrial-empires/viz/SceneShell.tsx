@@ -10,7 +10,7 @@ export interface ShellScene {
   note: string;
 }
 
-/** 이 글의 장면형 Viz 틀입니다. 그림도 StableSceneStack에 겹쳐 장면마다 조작부가 움직이지 않습니다. */
+/** 이 글의 장면형 Viz 틀이다. 그림도 StableSceneStack에 겹쳐 장면마다 조작부가 움직이지 않는다. */
 export default function SceneShell({
   eyebrow,
   title,

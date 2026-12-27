@@ -24,19 +24,19 @@ const GENERAL_REORG: Segment = { key: "general", label: "일반", value: 35, col
 const REST_LIQ: Segment = { key: "rest", label: "남은 65", value: 65, color: "#cbd5e1" };
 
 const SCENES = [
-  { label: "청산 1 · 팔아서 남는 돈", summary: "70 − 5 = 65", pool: 70, segments: [COST, REST_LIQ], received: null, note: "회사를 닫고 자산 70을 팔면 먼저 청산비용 5가 빠집니다. 채권자에게 나눌 수 있는 돈은 65입니다." },
-  { label: "청산 2 · 선순위 먼저", summary: "65 − 40 − 10 = 15", pool: 70, segments: [COST, SECURED, PRIORITY, GENERAL_LIQ], received: null, note: "담보채권 40과 임금·세금 같은 우선청구 10이 먼저 받습니다. 일반채권자 몫으로 15가 남습니다." },
-  { label: "청산 3 · 일반채권 회수율", summary: "15 ÷ 50 = 30%", pool: 70, segments: [COST, SECURED, PRIORITY, GENERAL_LIQ], received: 15, note: "일반채권 50 가운데 15만 돌아와 단순 회수율은 30%입니다. 이 장부에서 주주의 잔여는 0입니다." },
-  { label: "재조정 1 · 계속기업가치 95", summary: "95 − 10 − 40 − 10 = 35", pool: 95, segments: [NEW_MONEY, SECURED, PRIORITY, GENERAL_REORG], received: null, note: "주문과 기술을 살려 계속 운영한 가치가 95라고 놓습니다. 절차 중 새 자금 10, 담보 40, 우선청구 10을 지급하면 일반채권자에게 35가 남습니다." },
-  { label: "재조정 2 · 일반채권 회수율", summary: "35 ÷ 50 = 70%", pool: 95, segments: [NEW_MONEY, SECURED, PRIORITY, GENERAL_REORG], received: 35, note: "같은 일반채권 50에 35가 돌아와 회수율은 70%입니다. 다만 95가 실현된다는 가정 위의 숫자라, 95가 실현되지 않으면 이 비교도 무너집니다." },
+  { label: "청산 1 · 팔아서 남는 돈", summary: "70 − 5 = 65", pool: 70, segments: [COST, REST_LIQ], received: null, note: "회사를 닫고 자산 70을 팔면 먼저 청산비용 5가 빠진다. 채권자에게 나눌 수 있는 돈은 65다." },
+  { label: "청산 2 · 선순위 먼저", summary: "65 − 40 − 10 = 15", pool: 70, segments: [COST, SECURED, PRIORITY, GENERAL_LIQ], received: null, note: "담보채권 40과 임금·세금 같은 우선청구 10이 먼저 받는다. 일반채권자 몫으로 15가 남는다." },
+  { label: "청산 3 · 일반채권 회수율", summary: "15 ÷ 50 = 30%", pool: 70, segments: [COST, SECURED, PRIORITY, GENERAL_LIQ], received: 15, note: "일반채권 50 가운데 15만 돌아와 단순 회수율은 30%다. 이 장부에서 주주의 잔여는 0이다." },
+  { label: "재조정 1 · 계속기업가치 95", summary: "95 − 10 − 40 − 10 = 35", pool: 95, segments: [NEW_MONEY, SECURED, PRIORITY, GENERAL_REORG], received: null, note: "주문과 기술을 살려 계속 운영한 가치가 95라고 놓는다. 절차 중 새 자금 10, 담보 40, 우선청구 10을 지급하면 일반채권자에게 35가 남는다." },
+  { label: "재조정 2 · 일반채권 회수율", summary: "35 ÷ 50 = 70%", pool: 95, segments: [NEW_MONEY, SECURED, PRIORITY, GENERAL_REORG], received: 35, note: "같은 일반채권 50에 35가 돌아와 회수율은 70%다. 다만 95가 실현된다는 가정 위의 숫자라, 95가 실현되지 않으면 이 비교도 무너진다." },
 ] as const;
 
 export default function RecoveryWaterfallViz() {
   return (
     <SceneShell
       eyebrow="배분 순서"
-      title="같은 일반채권 50이 청산에서는 15, 재조정에서는 35를 받습니다"
-      description="막대 길이는 0~100 같은 눈금입니다. 위 막대는 나눌 돈이 누구에게 먼저 가는지, 아래 막대는 일반채권 50 가운데 돌아오는 몫입니다. 숫자는 모두 이 글의 설명용 장부(가정)이며 실제 법률 결론이 아닙니다."
+      title="같은 일반채권 50인데 청산에서는 15, 재조정에서는 35"
+      description="두 막대는 0~100의 같은 눈금을 쓴다. 위 막대는 나눌 돈이 누구에게 먼저 가는지, 아래 막대는 일반채권 50 가운데 돌아오는 몫이다. 숫자는 모두 이 글의 설명용 장부(가정)이며 실제 법률 결론이 아니다."
       ariaLabel="청산과 재조정에서 담보, 우선, 일반채권 순서로 나뉘는 배분과 일반채권 회수율"
       scenes={SCENES}
       render={(active) => {
@@ -82,7 +82,7 @@ export default function RecoveryWaterfallViz() {
                   style={{ width: `${(fill / SCALE) * 100}%`, backgroundColor: "#2563eb" }}
                 />
               </div>
-              <p className="mt-1 text-xs leading-5 text-muted-foreground">점선 칸이 받아야 할 50, 채운 칸이 실제로 받는 몫입니다.</p>
+              <p className="mt-1 text-xs leading-5 text-muted-foreground">점선 칸이 받아야 할 50, 채운 칸이 실제로 받는 몫이다.</p>
             </div>
           </div>
         );

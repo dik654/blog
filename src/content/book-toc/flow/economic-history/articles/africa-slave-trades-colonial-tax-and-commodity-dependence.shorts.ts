@@ -1,0 +1,232 @@
+// 장면 1 overview, 2 black-box, 3 case, 4 picture, 5 need, 6 names,
+// 장면 7 mechanism, 8 source, 9 comparison, 10 limits
+import type { ShortExplainerSpec, ShortNode } from "../../../../../components/viz/short-explainer-types.ts";
+import { SHORT_COL as C, SHORT_ROW as R } from "../../../../../components/viz/short-explainer-types.ts";
+
+/**
+ * 글 머리 큰 그림: economic-history/africa-slave-trades-colonial-tax-and-commodity-dependence. 장 그림(4장 수출과 세금)의 "아프리카 농가" 칸(222,25)을 확대한다.
+ * 주인공은 "기록 한 줄". 80·20자루와 매출 20 사례의 수는 글의 가정이다.
+ */
+const ZOOM = { path: ["3권 경제사", "수출과 세금", "아프리카 농가"], origin: { x: 222, y: 25 } } as const;
+
+const N = (id: string, label: string, role: string, col: 0 | 1, row: 0 | 1 | 2 | 3, tone: NonNullable<ShortNode["tone"]> = "base"): ShortNode => ({ id, label, role, x: C[col], y: R[row], tone });
+
+export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
+  id: "hi-afr-art",
+  tag: "아프리카 농가",
+  question: "세금 10은 어디로 이어지나?",
+  scenes: [
+    {
+      label: "세금",
+      title: "현금세 10이 생기면 무엇을 팔까",
+      subtitle: "1절 · 농가 한 집 (가정)",
+      diagram: {
+        nodes: [
+          N("rec", "기록 한 줄", "(가정) 80·20", 0, 0, "accent"),
+          N("tax", "현금세 10", "현금으로 냄", 1, 1, "accent"),
+        ],
+        edges: [{ from: "rec", to: "tax" }],
+        pulses: [{ from: "rec", to: "tax", kind: "request" }],
+        highlight: ["rec", "tax"],
+        zoom: ZOOM,
+      },
+      takeaway: "**현금세 10**이 농가의 선택을 바꾼다",
+      narration: "(가정) 농가의 수확을 적은 기록 한 줄에 식량 80자루와 현금작물 20자루가 있다. 여기에 현금세 10이 생긴다.",
+      mentions: ["기록 한 줄", "현금세 10"],
+    },
+    {
+      label: "강제",
+      title: "가족 소비와 시장과 강제를 나눈다",
+      subtitle: "2절 · 강제력",
+      diagram: {
+        nodes: [
+          N("rec", "기록 한 줄", "(가정) 80·20", 0, 0, "base"),
+          N("tax", "현금세 10", "현금으로 냄", 1, 1, "base"),
+          N("force", "강제력", "몰수·강제노동", 0, 2, "accent"),
+        ],
+        edges: [{ from: "rec", to: "tax" }, { from: "force", to: "tax" }],
+        highlight: ["force"],
+        zoom: ZOOM,
+      },
+      takeaway: "**강제력**이 있으면 가격만으로 설명할 수 없다",
+      narration: "세금을 내려 시장에 간 것과 높은 가격을 보고 작물을 바꾼 것은 다르다. 몰수·강제노동 같은 강제력을 따로 적는다.",
+      mentions: ["강제력", "몰수·강제노동"],
+    },
+    {
+      label: "계산",
+      title: "20에서 4와 10을 빼면 6",
+      subtitle: "3절 · 매출 장부 (가정)",
+      diagram: {
+        nodes: [
+          N("rec", "기록 한 줄", "(가정) 80·20", 0, 0, "base"),
+          N("tax", "현금세 10", "현금으로 냄", 1, 1, "base"),
+          N("force", "강제력", "몰수·강제노동", 0, 2, "base"),
+          N("rest", "농가 잔여", "20−4−10=6", 1, 0, "accent"),
+        ],
+        edges: [{ from: "rec", to: "tax" }, { from: "rec", to: "rest" }, { from: "force", to: "tax" }],
+        pulses: [{ from: "rec", to: "rest", kind: "payload" }],
+        highlight: ["rest"],
+        zoom: ZOOM,
+      },
+      takeaway: "**농가 잔여**는 20−4−10=6이다",
+      narration: "(가정) 현금작물 매출 20에서 운송·중개 4와 현금세 10을 빼면 농가 잔여는 6이다. 매출이 10이면 둘을 낼 수 없다.",
+      mentions: ["농가 잔여", "현금세 10"],
+    },
+    {
+      label: "긴 시간",
+      title: "노예무역에서 구조조정까지",
+      subtitle: "4절 · 1500~2000년",
+      diagram: {
+        nodes: [
+          N("rec", "기록 한 줄", "(가정) 80·20", 0, 0, "base"),
+          N("tax", "현금세 10", "현금으로 냄", 1, 1, "base"),
+          N("force", "강제력", "몰수·강제노동", 0, 2, "base"),
+          N("rest", "농가 잔여", "20−4−10=6", 1, 0, "base"),
+          N("long", "긴 시간", "1500~2000년", 0, 3, "accent"),
+        ],
+        edges: [{ from: "rec", to: "tax" }, { from: "rec", to: "rest" }, { from: "force", to: "tax" }],
+        highlight: ["long"],
+        zoom: ZOOM,
+      },
+      takeaway: "**긴 시간**을 하나의 식민기로 접지 않는다",
+      narration: "이 장부는 긴 시간 위에 놓인다. 여러 노예무역, 식민 조세, 독립 뒤 정책, 1980년대 구조조정, 2000년대 중국 교역이 있었다.",
+      mentions: ["긴 시간"],
+    },
+    {
+      label: "철도",
+      title: "철도와 현금작물의 두 얼굴",
+      subtitle: "5절 · 연결과 추출",
+      diagram: {
+        nodes: [
+          N("rec", "기록 한 줄", "(가정) 80·20", 0, 0, "base"),
+          N("tax", "현금세 10", "현금으로 냄", 1, 1, "base"),
+          N("force", "강제력", "몰수·강제노동", 0, 2, "base"),
+          N("rest", "농가 잔여", "20−4−10=6", 1, 0, "base"),
+          N("long", "긴 시간", "1500~2000년", 0, 3, "base"),
+          N("rail", "철도·작물", "연결과 추출", 1, 2, "accent"),
+        ],
+        edges: [{ from: "rec", to: "tax" }, { from: "rec", to: "rest" }, { from: "force", to: "tax" }],
+        highlight: ["rail"],
+        zoom: ZOOM,
+      },
+      takeaway: "**철도·작물**은 **연결과 추출**을 함께 만들 수 있다",
+      narration: "항구로 향한 철도와 현금작물은 시장을 넓히는 동시에 식량·토지 위험을 키울 수 있다.",
+      mentions: ["철도·작물", "연결과 추출"],
+    },
+    {
+      label: "이름",
+      title: "흔적 셋에 이름을 붙인다",
+      subtitle: "6절 · 손상·추출·의존",
+      diagram: {
+        nodes: [
+          N("rec", "기록 한 줄", "(가정) 80·20", 0, 0, "base"),
+          N("tax", "현금세 10", "현금으로 냄", 1, 1, "base"),
+          N("force", "강제력", "몰수·강제노동", 0, 2, "base"),
+          N("rest", "농가 잔여", "20−4−10=6", 1, 0, "base"),
+          N("long", "긴 시간", "1500~2000년", 0, 3, "base"),
+          N("rail", "철도·작물", "연결과 추출", 1, 2, "base"),
+          N("names", "세 이름", "손상·추출·의존", 1, 3, "accent"),
+        ],
+        edges: [{ from: "rec", to: "tax" }, { from: "rec", to: "rest" }, { from: "force", to: "tax" }],
+        highlight: ["names"],
+        zoom: ZOOM,
+      },
+      takeaway: "**세 이름**은 사람·세금·수출 구조의 흔적이다",
+      narration: "노예무역의 장기 손상, 식민 재정 추출, 원자재 의존이라는 세 이름을 붙인다.",
+      mentions: ["세 이름"],
+    },
+    {
+      label: "가격",
+      title: "국제 가격이 절반이 되면",
+      subtitle: "7절 · 국가 장부",
+      diagram: {
+        nodes: [
+          N("rec", "기록 한 줄", "(가정) 80·20", 0, 0, "base"),
+          N("tax", "현금세 10", "현금으로 냄", 1, 1, "base"),
+          N("force", "강제력", "몰수·강제노동", 0, 2, "base"),
+          N("rest", "농가 잔여", "20−4−10=6", 1, 0, "base"),
+          N("long", "긴 시간", "1500~2000년", 0, 3, "base"),
+          N("rail", "철도·작물", "연결과 추출", 1, 2, "base"),
+          N("names", "세 이름", "손상·추출·의존", 1, 3, "base"),
+          N("price", "국제 가격", "절반이면?", 0, 1, "accent"),
+        ],
+        edges: [{ from: "rec", to: "tax" }, { from: "rec", to: "rest" }, { from: "price", to: "rest" }, { from: "force", to: "tax" }],
+        pulses: [{ from: "price", to: "rest", kind: "request" }],
+        highlight: ["price"],
+        zoom: ZOOM,
+      },
+      takeaway: "**국제 가격**이 절반이면 농가와 재정이 함께 흔들린다",
+      narration: "국제 가격이 절반이면 농가 잔여만이 아니라 관세·수출세, 정부 예산, 외채 상환 여력도 함께 줄 수 있다.",
+      mentions: ["국제 가격", "농가 잔여"],
+    },
+    {
+      label: "자료",
+      title: "선적 기록으로 노출을 추정한다",
+      subtitle: "8절 · Nunn의 연구",
+      diagram: {
+        nodes: [
+          N("rec", "기록 한 줄", "(가정) 80·20", 0, 0, "base"),
+          N("tax", "현금세 10", "현금으로 냄", 1, 1, "base"),
+          N("force", "강제력", "몰수·강제노동", 0, 2, "base"),
+          N("rest", "농가 잔여", "20−4−10=6", 1, 0, "base"),
+          N("rail", "철도·작물", "연결과 추출", 1, 2, "base"),
+          N("names", "세 이름", "손상·추출·의존", 1, 3, "base"),
+          N("price", "국제 가격", "절반이면?", 0, 1, "base"),
+          N("ship", "선적 기록", "출신 자료 결합", 0, 3, "accent"),
+        ],
+        edges: [{ from: "rec", to: "tax" }, { from: "rec", to: "rest" }, { from: "price", to: "rest" }, { from: "force", to: "tax" }],
+        highlight: ["ship"],
+        zoom: ZOOM,
+      },
+      takeaway: "**선적 기록**과 출신 자료로 국가별 노출을 추정한다",
+      narration: "Nunn의 연구는 선적 기록에 출신 자료를 결합해 국가별 노예 수출 노출을 추정하고 현재 성과와의 관계를 본다.",
+      mentions: ["선적 기록", "출신 자료"],
+    },
+    {
+      label: "조세",
+      title: "영수증 한 장이 말하는 것",
+      subtitle: "9절 · 1902년 오두막세",
+      diagram: {
+        nodes: [
+          N("rec", "기록 한 줄", "(가정) 80·20", 0, 0, "base"),
+          N("tax", "현금세 10", "현금으로 냄", 1, 1, "base"),
+          N("force", "강제력", "몰수·강제노동", 0, 2, "base"),
+          N("rest", "농가 잔여", "20−4−10=6", 1, 0, "base"),
+          N("names", "세 이름", "손상·추출·의존", 1, 3, "base"),
+          N("price", "국제 가격", "절반이면?", 0, 1, "base"),
+          N("ship", "선적 기록", "출신 자료 결합", 0, 3, "base"),
+          N("receipt", "영수증", "1902년 3실링", 1, 2, "accent"),
+        ],
+        edges: [{ from: "rec", to: "tax" }, { from: "rec", to: "rest" }, { from: "price", to: "rest" }, { from: "force", to: "tax" }],
+        highlight: ["receipt"],
+        zoom: ZOOM,
+      },
+      takeaway: "**영수증**의 3실링은 한 건의 기록이다",
+      narration: "1902년 북동로디지아의 영수증에는 오두막세 3실링이 적혀 있다. 그 가구 현금소득의 몇 %였는지는 알 수 없다.",
+      mentions: ["영수증", "3실링", "1902년"],
+    },
+    {
+      label: "한계",
+      title: "50여 나라를 한 문장으로 묶지 않는다",
+      subtitle: "10절 · 대륙 평균의 한계",
+      diagram: {
+        nodes: [
+          N("rec", "기록 한 줄", "(가정) 80·20", 0, 0, "base"),
+          N("tax", "현금세 10", "현금으로 냄", 1, 1, "base"),
+          N("force", "강제력", "몰수·강제노동", 0, 2, "base"),
+          N("rest", "농가 잔여", "20−4−10=6", 1, 0, "base"),
+          N("price", "국제 가격", "절반이면?", 0, 1, "base"),
+          N("ship", "선적 기록", "출신 자료 결합", 0, 3, "base"),
+          N("receipt", "영수증", "1902년 3실링", 1, 2, "base"),
+          N("many", "50여 나라", "경로가 다름", 1, 3, "accent"),
+        ],
+        edges: [{ from: "rec", to: "tax" }, { from: "rec", to: "rest" }, { from: "price", to: "rest" }, { from: "force", to: "tax" }],
+        highlight: ["many"],
+        zoom: ZOOM,
+      },
+      takeaway: "**50여 나라**의 경로는 저마다 다르다",
+      narration: "마지막으로 50여 나라를 원자재 의존 한 문장에 묶지 않는다. 코코아, 구리, 석유, 서비스가 중심인 경제는 서로 다르다.",
+      mentions: ["50여 나라"],
+    },
+  ],
+};

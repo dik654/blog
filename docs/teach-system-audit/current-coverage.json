@@ -6811,7 +6811,7 @@
     {
       "route": "p2p/kademlia",
       "publicPath": "cs/p2p/kademlia",
-      "title": "Kademlia: XOR 거리에서 연락처 교체까지",
+      "title": "Kademlia에서 XOR 거리로 연락처를 고르고 바꾸는 법",
       "catalogIndex": 678,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -6821,7 +6821,7 @@
     {
       "route": "p2p/kad-lookup",
       "publicPath": "cs/p2p/kad-lookup",
-      "title": "Kademlia 탐색: α개 질문과 거리순 후보표",
+      "title": "Kademlia에서 동시에 α곳에 묻고 후보 목록을 갱신하는 법",
       "catalogIndex": 679,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -6831,7 +6831,7 @@
     {
       "route": "p2p/discv4",
       "publicPath": "cs/p2p/discv4",
-      "title": "Ethereum discv4: UDP 주소 확인에서 dial 후보까지",
+      "title": "이더리움 discv4에서 UDP 주소를 확인하고 연결 후보를 찾는 법",
       "catalogIndex": 680,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -6841,7 +6841,7 @@
     {
       "route": "p2p/discv5",
       "publicPath": "cs/p2p/discv5",
-      "title": "Ethereum discv5: WHOAREYOU에서 암호화된 노드 목록까지",
+      "title": "이더리움 discv5에서 WHOAREYOU로 시작해 노드 목록을 받는 법",
       "catalogIndex": 681,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -6851,7 +6851,7 @@
     {
       "route": "p2p/dht-security",
       "publicPath": "cs/p2p/dht-security",
-      "title": "DHT 보안: 한 운영자의 여러 ID가 피해자 시야를 가두는 과정",
+      "title": "DHT 보안에서 연락처와 운영자의 독립성을 확인하는 법",
       "catalogIndex": 682,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -8821,7 +8821,7 @@
     {
       "route": "scarcity/scarcity-and-opportunity-cost",
       "publicPath": "economics/scarcity/scarcity-and-opportunity-cost",
-      "title": "무엇을 포기할지부터 정해야 합니다",
+      "title": "무엇을 고르면 무엇을 포기할까?",
       "catalogIndex": 879,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -8831,7 +8831,7 @@
     {
       "route": "scarcity/gains-from-trade",
       "publicPath": "economics/scarcity/gains-from-trade",
-      "title": "더 잘하는 쪽이 다 하지 않는 것이 낫습니다",
+      "title": "두 가지를 다 잘해도 일을 나누는 까닭",
       "catalogIndex": 880,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -8841,7 +8841,7 @@
     {
       "route": "prices/supply-demand-and-equilibrium",
       "publicPath": "economics/prices/supply-demand-and-equilibrium",
-      "title": "아무도 정하지 않은 숫자가 정해집니다",
+      "title": "서로의 사정을 몰라도 가격이 정해지는 이유",
       "catalogIndex": 881,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -8851,7 +8851,7 @@
     {
       "route": "prices/surplus-and-efficiency",
       "publicPath": "economics/prices/surplus-and-efficiency",
-      "title": "거래가 만든 값은 누구에게 갑니까",
+      "title": "거래에서 생긴 이득은 누구에게 돌아갈까?",
       "catalogIndex": 882,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -8861,7 +8861,7 @@
     {
       "route": "prices/prices-as-information",
       "publicPath": "economics/prices/prices-as-information",
-      "title": "가격은 아무도 갖지 않은 지식을 옮깁니다",
+      "title": "가격 하나로 열두 사람이 결정하는 법",
       "catalogIndex": 883,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -8871,7 +8871,7 @@
     {
       "route": "market-failure/externalities-and-social-cost",
       "publicPath": "economics/market-failure/externalities-and-social-cost",
-      "title": "장부에 적히지 않은 비용은 누가 냅니까",
+      "title": "생산자가 적지 않은 비용은 누가 낼까?",
       "catalogIndex": 884,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -8881,7 +8881,7 @@
     {
       "route": "market-failure/public-goods-and-commons",
       "publicPath": "economics/market-failure/public-goods-and-commons",
-      "title": "빼놓을 수 없으면 아무도 내지 않고, 줄어드는 것이면 너무 빨리 씁니다",
+      "title": "가로등은 모자라고 호수에 배는 넘치는 이유",
       "catalogIndex": 885,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -8891,7 +8891,7 @@
     {
       "route": "market-failure/information-asymmetry",
       "publicPath": "economics/market-failure/information-asymmetry",
-      "title": "한쪽만 아는 것이 있으면 값이 평균을 말합니다",
+      "title": "좋은 중고차가 시장에서 사라지는 이유",
       "catalogIndex": 886,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -9381,7 +9381,7 @@
     {
       "route": "money/money-as-a-claim",
       "publicPath": "finance/money/money-as-a-claim",
-      "title": "돈은 물건이 아니라 남이 갚아야 할 약속입니다",
+      "title": "통장에 든 돈은 누구의 빚일까?",
       "catalogIndex": 935,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -9391,7 +9391,7 @@
     {
       "route": "money/time-value-and-discounting",
       "publicPath": "finance/money/time-value-and-discounting",
-      "title": "지금의 1만 원과 1년 뒤의 1만 원은 다른 값입니다",
+      "title": "지금 받는 1만 원과 1년 뒤 받는 1만 원은 왜 다를까?",
       "catalogIndex": 936,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -9401,7 +9401,7 @@
     {
       "route": "banking/bank-balance-sheet-and-deposit-creation",
       "publicPath": "finance/banking/bank-balance-sheet-and-deposit-creation",
-      "title": "은행 장부: 대출·송금·상환이 돈과 위험을 바꾸는 과정",
+      "title": "은행 장부에서 대출과 송금, 원금 상환을 구별하는 법",
       "catalogIndex": 937,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -9411,7 +9411,7 @@
     {
       "route": "banking/central-bank-and-policy-transmission",
       "publicPath": "finance/banking/central-bank-and-policy-transmission",
-      "title": "중앙은행: 오늘의 거래 조건이 미래 금리와 지출에 닿는 과정",
+      "title": "중앙은행의 하루 거래가 공장의 대출과 지출에 미치는 영향",
       "catalogIndex": 938,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -9421,7 +9421,7 @@
     {
       "route": "banking/payment-clearing-settlement",
       "publicPath": "finance/banking/payment-clearing-settlement",
-      "title": "지급·청산·결제: 같은 여섯 거래를 끝내는 돈과 규칙",
+      "title": "지급 여섯 건을 청산하고 결제하려면 돈이 얼마나 필요할까?",
       "catalogIndex": 939,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -9431,7 +9431,7 @@
     {
       "route": "banking/repo-and-collateral-funding",
       "publicPath": "finance/banking/repo-and-collateral-funding",
-      "title": "레포는 증권을 맡겨 짧은 돈을 구하고 만기마다 다시 연결한다",
+      "title": "레포로 하루 빌린 돈은 만기에 어떻게 갚을까?",
       "catalogIndex": 940,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -10341,7 +10341,7 @@
     {
       "route": "testimony/speeches-were-reconstructed",
       "publicPath": "history/testimony/speeches-were-reconstructed",
-      "title": "연설문은 그가 지어 적은 것이라고 본인이 밝혔습니다",
+      "title": "연설문은 그가 지어 적은 것이라고 본인이 밝혔다",
       "catalogIndex": 1031,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -10351,7 +10351,7 @@
     {
       "route": "testimony/told-but-not-believed",
       "publicPath": "history/testimony/told-but-not-believed",
-      "title": "믿지 않는 이야기도 적는다고 그는 규칙으로 적었습니다",
+      "title": "믿지 않는 이야기도 적는다고 그는 규칙으로 적었다",
       "catalogIndex": 1032,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -10371,7 +10371,7 @@
     {
       "route": "record-numbers/how-the-army-was-counted",
       "publicPath": "history/record-numbers/how-the-army-was-counted",
-      "title": "170만이라는 수가 어떤 절차로 나왔는지 적혀 있습니다",
+      "title": "170만이라는 수가 어떤 절차로 나왔는지 적혀 있다",
       "catalogIndex": 1034,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -10381,7 +10381,7 @@
     {
       "route": "record-numbers/what-the-total-cannot-tell",
       "publicPath": "history/record-numbers/what-the-total-cannot-tell",
-      "title": "총계는 센 수가 아니라 계산한 수입니다",
+      "title": "총계는 센 수가 아니라 계산한 수다",
       "catalogIndex": 1035,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -10401,7 +10401,7 @@
     {
       "route": "inference-from-sources/ruins-mislead",
       "publicPath": "history/inference-from-sources/ruins-mislead",
-      "title": "폐허는 두 방향으로 잘못 말합니다",
+      "title": "폐허는 두 방향으로 잘못 말한다",
       "catalogIndex": 1037,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -10411,7 +10411,7 @@
     {
       "route": "inference-from-sources/the-gap-was-made",
       "publicPath": "history/inference-from-sources/the-gap-was-made",
-      "title": "조항 번호가 65에서 100으로 건너뜁니다",
+      "title": "조항 번호가 65에서 100으로 건너뛴다",
       "catalogIndex": 1038,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -10431,7 +10431,7 @@
     {
       "route": "global-history/human-dispersal-foraging-and-social-networks",
       "publicPath": "history/global-history/human-dispersal-foraging-and-social-networks",
-      "title": "농경 이전의 이동과 사회망은 환경 위험을 여러 장소와 관계에 나눴습니다",
+      "title": "농경 이전의 이동과 사회망은 환경 위험을 여러 장소와 관계에 나눴다",
       "catalogIndex": 1040,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -10441,7 +10441,7 @@
     {
       "route": "global-history/agriculture-settlement-and-neolithic-tradeoffs",
       "publicPath": "history/global-history/agriculture-settlement-and-neolithic-tradeoffs",
-      "title": "농경과 정착은 생산·저장·질병·권력의 손익을 함께 바꿨습니다",
+      "title": "농경과 정착은 생산·저장·질병·권력의 손익을 함께 바꿨다",
       "catalogIndex": 1041,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -10451,7 +10451,7 @@
     {
       "route": "global-history/cities-writing-rations-and-early-law",
       "publicPath": "history/global-history/cities-writing-rations-and-early-law",
-      "title": "초기 도시의 곡물 장부와 법문은 낯선 사람의 일과 권리를 맞췄습니다",
+      "title": "초기 도시의 곡물 장부와 법문은 낯선 사람의 일과 권리를 맞췄다",
       "catalogIndex": 1042,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -10461,7 +10461,7 @@
     {
       "route": "global-history/empires-roads-taxes-and-law",
       "publicPath": "history/global-history/empires-roads-taxes-and-law",
-      "title": "제국은 넓은 땅을 도로·세금·여러 법의 겹침으로 묶었습니다",
+      "title": "제국은 넓은 땅을 도로·세금·여러 법의 겹침으로 묶었다",
       "catalogIndex": 1043,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -10471,7 +10471,7 @@
     {
       "route": "global-history/trade-religion-and-translation-networks",
       "publicPath": "history/global-history/trade-religion-and-translation-networks",
-      "title": "중세의 연결망은 물건과 함께 종교·언어·지식을 옮겼습니다",
+      "title": "중세의 연결망은 물건과 함께 종교·언어·지식을 옮겼다",
       "catalogIndex": 1044,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -10481,7 +10481,7 @@
     {
       "route": "global-history/conquest-disease-silver-and-oceanic-exchange",
       "publicPath": "history/global-history/conquest-disease-silver-and-oceanic-exchange",
-      "title": "대양 정복은 질병·은·강제 노동을 한 세계 장부에 묶었습니다",
+      "title": "대양 정복은 질병·은·강제 노동을 한 세계 장부에 묶었다",
       "catalogIndex": 1045,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -10491,7 +10491,7 @@
     {
       "route": "global-history/revolutions-citizenship-and-industrial-empires",
       "publicPath": "history/global-history/revolutions-citizenship-and-industrial-empires",
-      "title": "혁명의 보편 권리는 시민의 경계와 산업 제국의 팽창 속에서 충돌했습니다",
+      "title": "혁명의 보편 권리는 시민의 경계와 산업 제국의 팽창 속에서 충돌했다",
       "catalogIndex": 1046,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -10501,7 +10501,7 @@
     {
       "route": "global-history/world-wars-depression-and-mass-states",
       "publicPath": "history/global-history/world-wars-depression-and-mass-states",
-      "title": "세계대전과 대공황은 국가가 사람·생산·정보를 동원하는 범위를 넓혔습니다",
+      "title": "세계대전과 대공황은 국가가 사람·생산·정보를 동원하는 범위를 넓혔다",
       "catalogIndex": 1047,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -10511,7 +10511,7 @@
     {
       "route": "global-history/cold-war-decolonization-and-globalization",
       "publicPath": "history/global-history/cold-war-decolonization-and-globalization",
-      "title": "탈식민의 새 국가들은 냉전 양극과 세계 규칙 사이에서 선택지를 만들었습니다",
+      "title": "탈식민의 새 국가들은 냉전 양극과 세계 규칙 사이에서 선택지를 만들었다",
       "catalogIndex": 1048,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -10521,7 +10521,7 @@
     {
       "route": "global-history/monasteries-schools-manuscripts-and-knowledge-transmission",
       "publicPath": "history/global-history/monasteries-schools-manuscripts-and-knowledge-transmission",
-      "title": "사원·수도원·학교와 원고망은 지식의 생활 기반을 세대 사이에 옮겼습니다",
+      "title": "사원·수도원·학교와 원고망이 세대 사이에 옮긴 지식의 생활 기반",
       "catalogIndex": 1049,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -10531,7 +10531,7 @@
     {
       "route": "global-history/pastoral-mobility-steppe-empires-and-settled-frontiers",
       "publicPath": "history/global-history/pastoral-mobility-steppe-empires-and-settled-frontiers",
-      "title": "이동 목축과 초원 제국은 목초지·시장·도시를 한 정치 공간으로 이었습니다",
+      "title": "이동 목축과 초원 제국은 목초지·시장·도시를 한 정치 공간으로 이었다",
       "catalogIndex": 1050,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -10541,7 +10541,7 @@
     {
       "route": "global-history/open-web-platform-curation-and-digital-divides",
       "publicPath": "history/global-history/open-web-platform-curation-and-digital-divides",
-      "title": "열린 웹 뒤의 플랫폼은 연결된 정보에서 실제로 보이는 순서를 다시 정했습니다",
+      "title": "열린 웹 뒤의 플랫폼은 연결된 정보에서 실제로 보이는 순서를 다시 정했다",
       "catalogIndex": 1051,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -10551,7 +10551,7 @@
     {
       "route": "economic-history/agrarian-surplus-and-state",
       "publicPath": "history/economic-history/agrarian-surplus-and-state",
-      "title": "곡물을 모아 나누는 순간 측정·장부·권한이 함께 생깁니다",
+      "title": "곡물을 모아 나누는 순간 측정·장부·권한이 함께 생긴다",
       "catalogIndex": 1052,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -10561,7 +10561,7 @@
     {
       "route": "economic-history/trade-credit-and-long-distance-networks",
       "publicPath": "history/economic-history/trade-credit-and-long-distance-networks",
-      "title": "먼 거리의 교역은 물건보다 약속과 위험을 함께 옮깁니다",
+      "title": "먼 거리의 교역은 물건보다 약속과 위험을 함께 옮긴다",
       "catalogIndex": 1053,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -10571,7 +10571,7 @@
     {
       "route": "economic-history/colonial-plantations-slavery-and-extraction",
       "publicPath": "history/economic-history/colonial-plantations-slavery-and-extraction",
-      "title": "식민 상품망의 수익은 강제로 빼앗은 노동과 권리를 비용 밖에 숨겼습니다",
+      "title": "식민 상품망의 수익은 강제로 빼앗은 노동과 권리를 비용 밖에 숨겼다",
       "catalogIndex": 1054,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -10581,7 +10581,7 @@
     {
       "route": "economic-history/industrial-revolution-wages-and-energy",
       "publicPath": "history/economic-history/industrial-revolution-wages-and-energy",
-      "title": "비싼 노동과 싼 에너지가 기계를 유리하게 만들었습니다",
+      "title": "비싼 노동과 싼 에너지가 기계를 유리하게 만들었다",
       "catalogIndex": 1055,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -10591,7 +10591,7 @@
     {
       "route": "economic-history/gold-standard-depression-bretton-woods",
       "publicPath": "history/economic-history/gold-standard-depression-bretton-woods",
-      "title": "고정 환율의 약속은 위기 때 조정 비용을 누구에게 지울지 정합니다",
+      "title": "고정 환율의 약속은 위기 때 조정 비용을 누구에게 지울지 정한다",
       "catalogIndex": 1056,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -10601,7 +10601,7 @@
     {
       "route": "economic-history/decolonization-oil-shocks-and-debt",
       "publicPath": "history/economic-history/decolonization-oil-shocks-and-debt",
-      "title": "정치적 독립 뒤에도 수출 구조와 외화 부채는 선택지를 제한했습니다",
+      "title": "정치적 독립 뒤에도 수출 구조와 외화 부채는 선택지를 제한했다",
       "catalogIndex": 1057,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -10611,7 +10611,7 @@
     {
       "route": "economic-history/china-since-1800-households-markets-and-reform",
       "publicPath": "history/economic-history/china-since-1800-households-markets-and-reform",
-      "title": "중국의 성장은 가구의 남는 몫에서 지역 실험과 세계 무역까지 이어졌습니다",
+      "title": "중국의 성장, 가구에 남는 몫에서 지역 실험과 세계 무역까지",
       "catalogIndex": 1058,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -10621,7 +10621,7 @@
     {
       "route": "economic-history/japan-money-banks-industry-and-catchup",
       "publicPath": "history/economic-history/japan-money-banks-industry-and-catchup",
-      "title": "일본 산업화는 엔·은행·공장·수출이 맞물린 결과였습니다",
+      "title": "일본 산업화는 엔·은행·공장·수출이 맞물린 결과였다",
       "catalogIndex": 1059,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -10631,7 +10631,7 @@
     {
       "route": "economic-history/south-asia-markets-colonial-railways-and-development-state",
       "publicPath": "history/economic-history/south-asia-markets-colonial-railways-and-development-state",
-      "title": "남아시아의 시장은 식민 철도와 독립 뒤 국가 계획을 모두 거쳤습니다",
+      "title": "남아시아 시장이 지나온 식민 철도와 국가 계획",
       "catalogIndex": 1060,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -10641,7 +10641,7 @@
     {
       "route": "economic-history/africa-slave-trades-colonial-tax-and-commodity-dependence",
       "publicPath": "history/economic-history/africa-slave-trades-colonial-tax-and-commodity-dependence",
-      "title": "아프리카와 세계경제의 연결은 노예무역·세금·원자재 가격에 서로 다른 흔적을 남겼습니다",
+      "title": "아프리카와 세계경제의 연결은 노예무역·세금·원자재 가격에 서로 다른 흔적을 남겼다",
       "catalogIndex": 1061,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -10651,7 +10651,7 @@
     {
       "route": "economic-history/mena-land-debt-oil-and-diversification",
       "publicPath": "history/economic-history/mena-land-debt-oil-and-diversification",
-      "title": "중동·북아프리카 경제는 토지와 외채 위에 석유 계약과 국가 예산이 겹쳤습니다",
+      "title": "중동·북아프리카, 토지와 외채 위에 겹친 석유 계약과 국가 예산",
       "catalogIndex": 1062,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -10661,7 +10661,7 @@
     {
       "route": "economic-history/latin-america-exports-import-substitution-and-debt",
       "publicPath": "history/economic-history/latin-america-exports-import-substitution-and-debt",
-      "title": "라틴아메리카는 수출 호황·수입대체·외채 위기를 같은 세계시장 안에서 겪었습니다",
+      "title": "라틴아메리카는 수출 호황·수입대체·외채 위기를 같은 세계시장 안에서 겪었다",
       "catalogIndex": 1063,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -10671,7 +10671,7 @@
     {
       "route": "economic-history/land-rights-enclosure-rent-and-urbanization",
       "publicPath": "history/economic-history/land-rights-enclosure-rent-and-urbanization",
-      "title": "울타리 하나는 생산성·임대료·생계권을 동시에 바꿨습니다",
+      "title": "울타리 하나가 생산성·임대료·생계권을 함께 바꿨다",
       "catalogIndex": 1064,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -10681,7 +10681,7 @@
     {
       "route": "economic-history/demography-family-economy-and-care",
       "publicPath": "history/economic-history/demography-family-economy-and-care",
-      "title": "출생·사망의 시차는 가족의 일과 국가의 부담을 함께 바꿨습니다",
+      "title": "출생·사망의 시차는 가족의 일과 국가의 부담을 함께 바꿨다",
       "catalogIndex": 1065,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -10691,7 +10691,7 @@
     {
       "route": "economic-history/firms-banks-insurance-and-institutional-investors",
       "publicPath": "history/economic-history/firms-banks-insurance-and-institutional-investors",
-      "title": "회사·은행·보험은 큰돈과 위험을 서로 다른 계약으로 모았습니다",
+      "title": "회사·은행·보험은 큰돈과 위험을 서로 다른 계약으로 모았다",
       "catalogIndex": 1066,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -10701,7 +10701,7 @@
     {
       "route": "economic-history/labor-bargaining-social-insurance-and-welfare-state",
       "publicPath": "history/economic-history/labor-bargaining-social-insurance-and-welfare-state",
-      "title": "임금 노동의 위험은 교섭·사회보험·복지국가로 나눠 감당했습니다",
+      "title": "임금 노동의 위험은 교섭·사회보험·복지국가로 나눠 감당했다",
       "catalogIndex": 1067,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -10711,7 +10711,7 @@
     {
       "route": "economic-history/great-inflation-disinflation-and-financialization",
       "publicPath": "history/economic-history/great-inflation-disinflation-and-financialization",
-      "title": "1970년대 물가 충격과 긴축 뒤 돈은 더 많은 시장과 계약을 거쳤습니다",
+      "title": "1970년대 물가 충격과 긴축 뒤 돈은 더 많은 시장과 계약을 거쳤다",
       "catalogIndex": 1068,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -10721,7 +10721,7 @@
     {
       "route": "economic-history/containers-value-chains-platforms-and-climate-transition",
       "publicPath": "history/economic-history/containers-value-chains-platforms-and-climate-transition",
-      "title": "컨테이너·가치사슬·플랫폼은 비용을 멀리 옮겼고 기후 위험은 경로를 다시 드러냈습니다",
+      "title": "컨테이너·가치사슬·플랫폼은 비용을 멀리 옮겼고 기후 위험은 경로를 다시 드러냈다",
       "catalogIndex": 1069,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -10731,7 +10731,7 @@
     {
       "route": "economic-history/north-america-land-slavery-railroads-and-mass-production",
       "publicPath": "history/economic-history/north-america-land-slavery-railroads-and-mass-production",
-      "title": "북아메리카의 성장은 빼앗긴 땅·강제 노동·대륙 시장 위에서 서로 다른 몫을 만들었습니다",
+      "title": "북아메리카의 성장은 빼앗긴 땅·강제 노동·대륙 시장 위에서 서로 다른 몫을 만들었다",
       "catalogIndex": 1070,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -10741,7 +10741,7 @@
     {
       "route": "economic-history/europe-serfdom-states-industrialization-and-integration",
       "publicPath": "history/economic-history/europe-serfdom-states-industrialization-and-integration",
-      "title": "유럽의 농촌 의무·국가 경쟁·산업화는 지역마다 다른 잔여와 격차를 만들었습니다",
+      "title": "유럽의 농촌 의무·국가 경쟁·산업화는 지역마다 다른 잔여와 격차를 만들었다",
       "catalogIndex": 1071,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -10751,7 +10751,7 @@
     {
       "route": "economic-history/southeast-asia-ports-plantations-and-export-industrialization",
       "publicPath": "history/economic-history/southeast-asia-ports-plantations-and-export-industrialization",
-      "title": "동남아시아의 항구·식민 수출·제조업은 판매액과 현지 몫을 다르게 바꿨습니다",
+      "title": "동남아시아의 항구·식민 수출·제조업은 판매액과 현지 몫을 다르게 바꿨다",
       "catalogIndex": 1072,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -10761,7 +10761,7 @@
     {
       "route": "economic-history/central-asia-pastoralism-irrigation-planning-and-corridors",
       "publicPath": "history/economic-history/central-asia-pastoralism-irrigation-planning-and-corridors",
-      "title": "중앙아시아의 목축·관개·계획경제·회랑은 물과 이동권을 다시 나눴습니다",
+      "title": "중앙아시아의 목축·관개·계획경제·회랑은 물과 이동권을 다시 나눴다",
       "catalogIndex": 1073,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -10771,7 +10771,7 @@
     {
       "route": "economic-history/oceania-indigenous-land-settler-exports-and-island-economies",
       "publicPath": "history/economic-history/oceania-indigenous-land-settler-exports-and-island-economies",
-      "title": "오세아니아의 토지·수출·송금·관광은 서로 다른 권리와 외부소득에 기대고 있습니다",
+      "title": "오세아니아의 토지·수출·송금·관광은 서로 다른 권리와 외부소득에 기대고 있다",
       "catalogIndex": 1074,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -10781,7 +10781,7 @@
     {
       "route": "economic-history/war-finance-public-debt-and-welfare-state-capacity",
       "publicPath": "history/economic-history/war-finance-public-debt-and-welfare-state-capacity",
-      "title": "전쟁의 세금·국채·배급은 전후 부채와 복지국가의 재정 약속으로 이어졌습니다",
+      "title": "전쟁의 세금·국채·배급은 전후 부채와 복지국가의 재정 약속으로 이어졌다",
       "catalogIndex": 1075,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -10791,7 +10791,7 @@
     {
       "route": "economic-history/commercial-law-limited-liability-and-insolvency",
       "publicPath": "history/economic-history/commercial-law-limited-liability-and-insolvency",
-      "title": "상법과 도산법은 회사의 실패 뒤 자산·청구권·통제권을 다시 나눕니다",
+      "title": "회사가 실패한 뒤 자산·청구권·통제권을 다시 나누는 상법과 도산법",
       "catalogIndex": 1076,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -10801,7 +10801,7 @@
     {
       "route": "economic-history/cooperatives-member-governance-and-surplus",
       "publicPath": "history/economic-history/cooperatives-member-governance-and-surplus",
-      "title": "협동조합은 이용자가 소유하고 표결하며 잉여의 쓰임을 정합니다",
+      "title": "협동조합은 이용자가 소유하고 표결하며 잉여의 쓰임을 정한다",
       "catalogIndex": 1077,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -10811,7 +10811,7 @@
     {
       "route": "economic-history/development-banks-mandates-credit-and-governance",
       "publicPath": "history/economic-history/development-banks-mandates-credit-and-governance",
-      "title": "개발은행은 시장의 신용 빈칸을 메우지만 손실과 통제도 공공 장부에 남깁니다",
+      "title": "개발은행은 시장의 신용 빈칸을 메우지만 손실과 통제도 공공 장부에 남긴다",
       "catalogIndex": 1078,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -10821,7 +10821,7 @@
     {
       "route": "economic-history/pay-as-you-go-pensions-demography-and-fiscal-balance",
       "publicPath": "history/economic-history/pay-as-you-go-pensions-demography-and-fiscal-balance",
-      "title": "부과방식 연금은 현재 노동자의 보험료를 현재 급여와 미래 약속으로 바꿉니다",
+      "title": "부과방식 연금은 현재 노동자의 보험료를 현재 급여와 미래 약속으로 바꾼다",
       "catalogIndex": 1079,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -10831,7 +10831,7 @@
     {
       "route": "economic-history/regional-gdp-household-income-and-within-country-inequality",
       "publicPath": "history/economic-history/regional-gdp-household-income-and-within-country-inequality",
-      "title": "지역 GDP와 주민소득을 나누면 국가 평균 아래의 격차가 보입니다",
+      "title": "지역 GDP와 주민소득을 나누면 보이는 국가 평균 아래의 격차",
       "catalogIndex": 1080,
       "status": "reviewed",
       "provenance": "checkpoint",
@@ -10841,7 +10841,7 @@
     {
       "route": "economic-history/gross-exports-domestic-value-added-and-supply-chain-rewiring",
       "publicPath": "history/economic-history/gross-exports-domestic-value-added-and-supply-chain-rewiring",
-      "title": "총수출 100을 국내·외국 부가가치로 나누면 공급망의 실제 몫이 보입니다",
+      "title": "총수출 100을 국내·외국 부가가치로 나누면 공급망의 실제 몫이 보인다",
       "catalogIndex": 1081,
       "status": "reviewed",
       "provenance": "checkpoint",

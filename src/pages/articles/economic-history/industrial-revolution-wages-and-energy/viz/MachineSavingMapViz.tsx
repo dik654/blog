@@ -53,7 +53,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "주급만 올림",
     summary: "석탄 15: 주급 1당 +6",
-    note: "석탄 15에 머문 채 오른쪽으로 갑니다. 주급 6은 −14, 주급 10은 +10입니다. 주급 1당 10명분과 4명분의 차이 6씩 오릅니다.",
+    note: "석탄 15에 머문 채 오른쪽으로 가 보면 주급 6은 −14, 주급 10은 +10이다. 주급이 1 오를 때마다 10명분과 4명분의 차이인 6씩 커진다.",
     pins: [
       { w: 6, c: 15, text: "주급 6: −14", anchor: "start", dy: -9 },
       { w: 10, c: 15, text: "주급 10: +10", anchor: "start", dy: -9 },
@@ -63,7 +63,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "석탄비만 올림",
     summary: "주급 10: 석탄 1당 −1",
-    note: "주급 10에 머문 채 위로 갑니다. 같은 주급도 석탄비가 35로 오르면 +10에서 −10으로, 손익 0 선을 넘어 사람이 싼 쪽으로 갑니다.",
+    note: "주급 10에 머문 채 위로 가면, 같은 주급도 석탄비가 35로 오르면 +10에서 −10으로, 손익 0 선을 넘어 사람이 싼 쪽으로 넘어간다.",
     pins: [
       { w: 10, c: 15, text: "석탄 15: +10", anchor: "start", dy: 4 },
       { w: 10, c: 35, text: "석탄 35: −10", anchor: "end", dy: 4 },
@@ -73,7 +73,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "손익이 0인 선",
     summary: "(35 + 석탄비) ÷ 6",
-    note: "굵은 선 위에서 두 방식의 비용이 같고, 이 선이 문턱입니다. 주급이 높고 석탄이 쌀수록 오른쪽 아래, 곧 기계가 싼 쪽으로 갑니다.",
+    note: "굵은 선 위에서 두 방식의 비용이 같으니 이 선이 곧 문턱이다. 주급이 높고 석탄이 쌀수록 오른쪽 아래, 다시 말해 기계가 싼 쪽에 놓인다.",
     pins: [
       { w: THRESHOLD_15, c: 15, text: "문턱 8.33", anchor: "start", dy: 4 },
       { w: THRESHOLD_35, c: 35, text: "문턱 11.67", anchor: "end", dy: 4 },
@@ -171,9 +171,9 @@ export default function MachineSavingMapViz() {
   return (
     <SceneShell
       eyebrow="두 값이 만드는 지도"
-      title="주급과 석탄비가 함께 기계의 손익을 가릅니다"
-      description="임금과 에너지는 왜 함께 말할까요? 가로는 주급, 세로는 석탄비입니다. 곧은 선의 숫자는 그 선 위에서 기계가 주당 아끼는 돈이고, 0 선이 손익 문턱입니다."
-      note="7절의 설명용 모델을 편 그림이며 영국의 실측값이 아닙니다."
+      title="주급과 석탄비가 함께 가르는 기계의 손익"
+      description="임금과 에너지는 왜 함께 말할까? 가로는 주급, 세로는 석탄비다. 곧은 선의 숫자는 그 선 위에서 기계가 주당 아끼는 돈이고, 0 선이 손익 문턱이다."
+      note="7절의 설명용 모델을 편 그림이며 영국의 실측값이 아니다."
       ariaLabel="주급과 석탄비에 따른 기계의 주당 손익 지도"
       scenes={SCENES}
       render={(index) => <SavingMap scene={SCENES[index]} zeroBold={index === 2} />}

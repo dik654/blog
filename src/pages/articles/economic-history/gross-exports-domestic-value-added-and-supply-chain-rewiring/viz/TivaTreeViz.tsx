@@ -3,7 +3,7 @@ import SceneShell from "./SceneShell";
 /**
  * 본문 대응: #source — 『TiVA 지표 안내서 2025년 판』의 분해를 이 글의 장부에 대응.
  * EXGR 100 = EXGR_DVA 60 + EXGR_FVA 40, EXGR_DVA 60 = EXGR_DDC 20 + EXGR_IDC 40 + EXGR_RIM 0.
- * 재수입분 0은 이 글의 장부일 뿐이고 안내서는 0을 가정하지 않습니다.
+ * 재수입분 0은 이 글의 장부일 뿐이고 안내서는 0을 가정하지 않는다.
  */
 type NodeId = "exgr" | "dva" | "fva" | "ddc" | "idc" | "rim";
 
@@ -19,10 +19,10 @@ const NODES: Record<NodeId, { code: string; name: string; value: string; meaning
 const ORDER: readonly NodeId[] = ["exgr", "dva", "ddc", "idc", "rim", "fva"];
 
 const SCENES = [
-  { label: "맨 위는 총수출입니다", summary: "EXGR 100", lit: ["exgr"], rimNote: false, note: "EXGR은 OECD TiVA 자료에서 총수출을 가리키는 이름입니다. 이 글의 장부에서는 100입니다." },
-  { label: "국내와 외국으로 한 번 나눕니다", summary: "60 + 40 = 100", lit: ["exgr", "dva", "fva"], rimNote: false, note: "총수출은 국내 부가가치 EXGR_DVA 60과 외국 부가가치 EXGR_FVA 40으로 나뉩니다. 3절의 국내 60·외국 40과 같은 갈림입니다." },
-  { label: "국내 몫을 다시 셋으로 나눕니다", summary: "20 + 40 + 0 = 60", lit: ["exgr", "dva", "fva", "ddc", "idc", "rim"], rimNote: false, note: "국내 부가가치는 직접(EXGR_DDC) 20, 간접(EXGR_IDC) 40, 재수입(EXGR_RIM) 0으로 나뉩니다. 2절의 국내 직접가치·국내 간접가치가 앞의 두 칸입니다." },
-  { label: "재수입 칸은 이 장부에서만 0입니다", summary: "실제 자료는 따로 확인", lit: ["exgr", "dva", "fva", "ddc", "idc", "rim"], rimNote: true, note: "재수입분은 국내 가치가 나라 밖을 한 바퀴 돌아 다시 수출에 쓰인 몫입니다. 이 글의 장부는 0으로 두었지만 안내서는 0을 가정하지 않으므로 실제 자료에서는 EXGR_RIM도 따로 확인해야 합니다." },
+  { label: "맨 위는 총수출이다", summary: "EXGR 100", lit: ["exgr"], rimNote: false, note: "OECD TiVA 자료에서 총수출을 가리키는 이름이 EXGR이고, 이 글의 장부에서는 100이다." },
+  { label: "국내와 외국으로 한 번 나눈다", summary: "60 + 40 = 100", lit: ["exgr", "dva", "fva"], rimNote: false, note: "총수출은 국내 부가가치 EXGR_DVA 60과 외국 부가가치 EXGR_FVA 40으로 나뉜다. 3절의 국내 60·외국 40과 같은 갈림이다." },
+  { label: "국내 몫을 다시 셋으로 나눈다", summary: "20 + 40 + 0 = 60", lit: ["exgr", "dva", "fva", "ddc", "idc", "rim"], rimNote: false, note: "국내 부가가치는 직접(EXGR_DDC) 20, 간접(EXGR_IDC) 40, 재수입(EXGR_RIM) 0으로 갈린다. 앞의 두 칸이 2절의 국내 직접가치·국내 간접가치다." },
+  { label: "재수입 칸은 이 장부에서만 0이다", summary: "실제 자료는 따로 확인", lit: ["exgr", "dva", "fva", "ddc", "idc", "rim"], rimNote: true, note: "재수입분은 국내 가치가 나라 밖을 한 바퀴 돌아 다시 수출에 쓰인 몫이다. 이 글의 장부는 0으로 두었지만 안내서는 0을 가정하지 않으므로, 실제 자료에서는 EXGR_RIM도 따로 확인해야 한다." },
 ] as const;
 
 export default function TivaTreeViz() {
@@ -30,7 +30,7 @@ export default function TivaTreeViz() {
     <SceneShell
       eyebrow="지표 이름 대응"
       title="총수출 100이 TiVA 지표 이름으로 갈라지는 모양"
-      description="들여쓴 칸은 그보다 덜 들여쓴 가장 가까운 위 칸을 나눈 부분입니다(EXGR_FVA는 EXGR_RIM이 아니라 EXGR을 나눈 칸). 값은 이 글의 설명용 장부이고, 지표 이름과 뜻은 본문이 인용한 OECD 안내서의 것입니다."
+      description="들여쓴 칸은 그보다 덜 들여쓴 가장 가까운 위 칸을 나눈 부분이다(EXGR_FVA는 EXGR_RIM이 아니라 EXGR을 나눈 칸). 값은 이 글의 설명용 장부이고, 지표 이름과 뜻은 본문이 인용한 OECD 안내서의 것이다."
       ariaLabel="EXGR 100이 EXGR_DVA 60과 EXGR_FVA 40으로, EXGR_DVA가 EXGR_DDC 20, EXGR_IDC 40, EXGR_RIM 0으로 나뉘는 구조"
       scenes={SCENES}
       render={(active) => {

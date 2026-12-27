@@ -67,17 +67,20 @@ export function mainSectionIds(articleFile) {
       ? blocks.find((b) => b.name === name)
       : blocks.find((b) => b.isDefault || b.name === defaultName);
     const text = block?.text ?? source;
-    for (const m of text.matchAll(/<section\b[^>]*\bid=["{`']+([^"'`}]+)["'`}]|<([A-Z]\w*)\b/g)) {
-      if (m[1]) {
+    for (const m of text.matchAll(/<section\b[^>]*\bid=["{`']+([^"'`}]+)["'`}]|<LessonSection\s+id="([\w-]+)"|<([A-Z]\w*)\b/g)) {
+      // LessonSection은 받은 id로 <section>과 h2를 그린다.
+      if (m[2]) {
+        if (!COMMON_END.test(m[2]) && !ids.includes(m[2])) ids.push(m[2]);
+      } else if (m[1]) {
         const after = text.slice(m.index + m[0].length, m.index + m[0].length + 600);
         const nextSection = after.search(/<section\b/);
         // 절 제목을 h2 대신 글 안의 머리 컴포넌트(SectionHead, Header 등)가 그리기도 한다.
         const heading = after.search(/<(?:h2|[A-Za-z]*Head(?:er)?)\b/);
         if (heading >= 0 && (nextSection < 0 || heading < nextSection) && !COMMON_END.test(m[1]) && !ids.includes(m[1])) ids.push(m[1]);
-      } else if (blocks.some((b) => b.name === m[2])) {
-        visit(file, m[2]);
-      } else if (imports.has(m[2])) {
-        const next = resolveFile(file, imports.get(m[2]));
+      } else if (blocks.some((b) => b.name === m[3])) {
+        visit(file, m[3]);
+      } else if (imports.has(m[3])) {
+        const next = resolveFile(file, imports.get(m[3]));
         if (next) visit(next);
       }
     }
@@ -136,8 +139,8 @@ try {
       let sections = mainSectionIds(articleFile);
       // 절을 data.sections로 그리는 글은 글 파일에 <section id>가 없어 데이터에서 읽는다.
       if (!sections.length) sections = await dataSectionIds(server, articleFile);
-      // 공용 템플릿의 데이터 절 뒤에 글 파일이 절을 덧붙이는 글은 둘을 이어 읽는다.
-      else if (/<CloudCertificationArticle\b/.test(fs.readFileSync(articleFile, "utf8"))) {
+      // 데이터 절 뒤에 글 파일이 절을 덧붙이는 글(공용 템플릿, data.sections.map)은 둘을 이어 읽는다.
+      else if (/<CloudCertificationArticle\b|\bdata\.sections\.map\(/.test(fs.readFileSync(articleFile, "utf8"))) {
         const fromData = await dataSectionIds(server, articleFile);
         if (!sections.some((id) => fromData.includes(id))) sections = [...fromData, ...sections];
       }
@@ -206,11 +209,19 @@ function findArticleFile(category, slug) {
 }
 async function dataSectionIds(server, articleFile) {
   const source = fs.readFileSync(articleFile, "utf8");
-  let name = source.match(/\bdata=\{(\w+)\}/)?.[1];
+  // `data={{ ...원본, figures }}`처럼 펼쳐 넘기는 글은 원본 이름을 읽는다.
+  let name = source.match(/\bdata=\{(\w+)\}/)?.[1] ?? source.match(/\bdata=\{\{\s*\.\.\.(\w+)\s*,/)?.[1];
   // `const { 일부, ...data } = 원본;`처럼 나눠 넘기면 원본 이름을 따라간다.
   name = (name && source.match(new RegExp(`const\\s*\\{[^}]*\\.\\.\\.${name}\\s*\\}\\s*=\\s*(\\w+)`))?.[1]) || name;
+  // `const data = { ...원본, figures }`도 원본을 따라간다.
+  name = (name && source.match(new RegExp(`const\\s+${name}(?:\\s*:\\s*\\w+)?\\s*=\\s*\\{\\s*\\.\\.\\.(\\w+)`))?.[1]) || name;
   const target = name && source.match(new RegExp(`import\\s*\\{[^}]*\\b${name}\\b[^}]*\\}\\s*from\\s*["'](\\.[^"']+)["']`))?.[1];
-  if (!target) return [];
+  if (!name && /\bdata\.sections\.map\(/.test(source)) name = "data";
+  // 글 파일 안에 `const data = { sections: [...] }`로 둔 글은 그 자리의 절 id를 읽는다.
+  if (!target) {
+    if (!name || !new RegExp(`const\\s+${name}\\b`).test(source)) return [];
+    return [...source.matchAll(/\{\s*id:\s*["']([\w-]+)["'],\s*level:/g)].map((m) => m[1]).filter((id) => !COMMON_END.test(id));
+  }
   const module = await server.ssrLoadModule(`/${path.relative(".", path.resolve(path.dirname(articleFile), target))}.ts`);
   return (module[name]?.sections ?? []).map((section) => section.id).filter((id) => !COMMON_END.test(id));
 }
