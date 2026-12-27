@@ -244091,7 +244091,7 @@ export const ARTICLE_LEARNING: Readonly<
         intuition:
           "의미의 결합 관점을 일상어로 먼저 구분한 뒤 사례의 어느 판단이 달라지는지 본다.",
         workedExample:
-          "가르칠 관심이 실제 관계와 도움 속에서 능력과 약속으로 자란다.",
+          "가르치는 일에 대한 관심이 실제 관계와 도움 속에서 능력과 약속으로 자란다.",
         boundary:
           "끌림과 가치를 숫자로 더하면 의미 점수가 나온다는 이론은 아니다.",
       },
@@ -244149,7 +244149,7 @@ export const ARTICLE_LEARNING: Readonly<
           "지역 과학 수업 사례에 의미의 결합 관점을 적용하면 끌림과 가치의 관계는 어떻게 설명될까?",
         answerChecklist: [
           "의미의 결합 관점",
-          "가르칠 관심이 실제 관계와 도움 속에서 능력과 약속으로 자란다.",
+          "가르치는 일에 대한 관심이 실제 관계와 도움 속에서 능력과 약속으로 자란다.",
           "적용 범위",
         ],
         requiredConcepts: ["subjective-attraction-meaning"],
