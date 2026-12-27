@@ -4,10 +4,10 @@ import VizFrame from "@/components/viz/VizFrame";
 
 /** 본문 대응: spending-is-income·thrift 절 — 다 같이 아끼면 아껴지지 않는다 */
 const SCENES = [
-  "처음에는 이만큼이 돕니다",
-  "모두가 10씩 덜 쓰기로 합니다",
-  "그 10은 누군가의 소득이었습니다",
-  "소득은 50 줄고 저축은 그대로입니다",
+  "처음 소득에서 소비를 빼 보자",
+  "모두 합쳐 10을 덜 쓰기로 한다",
+  "그 10은 누군가의 소득이었다",
+  "소득은 50 줄고 저축은 그대로다",
 ] as const;
 
 /** 소득이 1 늘 때 다시 쓰는 몫 */
@@ -49,18 +49,18 @@ export default function ThriftParadoxViz() {
   const s = scenes.active;
 
   const NOTES = [
-    `한 해 동안 도는 돈을 ${n(BEFORE.income)}이라 하겠습니다. 그중 ${n(BEFORE.spend)}이 다시 쓰이고 ${n(BEFORE.save)}이 남습니다. 남은 ${n(BEFORE.save)}은 투자로 쓰이는 ${INVEST}과 같은데, 쓰이지 않은 것이 갈 곳은 그것뿐이기 때문입니다.`,
-    `이제 모두가 앞날이 걱정되어 ${CUT}씩 덜 쓰기로 합니다. 각자에게는 옳은 판단입니다. 덜 쓰면 더 남으니까요. 그런데 이 시장에는 앞 글들에 없던 것이 하나 있습니다. 내가 쓰지 않은 ${CUT}은 누군가가 받지 못한 ${CUT}입니다.`,
-    `그래서 첫 바퀴에 ${n(ROUNDS[0])}이 빠지고, 그만큼 소득이 준 사람이 다음 바퀴에 ${n(ROUNDS[1])}을 덜 씁니다. 그다음이 ${n(ROUNDS[2])}, ${n(ROUNDS[3])}입니다. 바퀴가 다 돌면 ${n(TOTAL)}이 빠집니다.`,
-    `결과는 소득 ${n(BEFORE.income)}이 ${n(AFTER.income)}으로 줄어든 것입니다. 그런데 남는 것은 ${n(BEFORE.save)}에서 ${n(AFTER.save)}으로 하나도 달라지지 않았습니다. 비율로는 ${pct(BEFORE.save / BEFORE.income)}에서 ${pct(AFTER.save / AFTER.income)}으로 올랐는데 금액은 그대로입니다.`,
+    `한 해 소득은 ${n(BEFORE.income)}이다. 그중 ${n(BEFORE.spend)}을 소비하고 ${n(BEFORE.save)}을 남긴다. 정부와 나라 밖 거래를 뺀 이 예에서 저축 ${n(BEFORE.save)}은 투자 ${INVEST}과 같다. 소비하지 않은 생산물은 투자로 잡힌다.`,
+    `앞날이 걱정돼 모두 합쳐 ${CUT}을 덜 쓰기로 한다. 각자 소득이 그대로라면 덜 쓴 만큼 더 남는다. 그런데 내가 쓰지 않은 ${CUT}은 누군가가 받지 못한 ${CUT}이다.`,
+    `처음 ${n(ROUNDS[0])}이 빠진다. 그만큼 덜 번 사람들이 다음에 ${n(ROUNDS[1])}을 덜 쓴다. 이어서 ${n(ROUNDS[2])}와 ${n(ROUNDS[3])}가 줄어든다. 전부 더하면 소득이 ${n(TOTAL)} 줄어든다.`,
+    `소득은 ${n(BEFORE.income)}에서 ${n(AFTER.income)}으로 줄었다. 남은 돈은 처음 ${n(BEFORE.save)}에서 나중에도 ${n(AFTER.save)}으로 변함없다. 저축률은 ${pct(BEFORE.save / BEFORE.income)}에서 ${pct(AFTER.save / AFTER.income)}로 올랐는데 금액은 그대로다.`,
   ] as const;
 
   return (
     <VizFrame
       eyebrow="전부 합치면"
-      title="각자 아끼면 남지만 다 같이 아끼면 소득이 줄어듭니다"
-      description="내가 쓰지 않은 만큼이 남이 받지 못한 만큼이라, 모두가 동시에 아끼면 아껴지는 대신 소득이 줄어듭니다."
-      note="소득이 1 늘 때 0.8을 다시 쓰고 투자가 소득과 무관하게 정해진다고 둔 계산입니다. 값과 이자율은 움직이지 않는다고 두었습니다."
+      title="다 같이 아끼면 소득이 줄어 저축액이 그대로일 수 있다"
+      description="내가 쓰지 않은 돈을 다른 사람은 받지 못한다. 투자가 고정된 이 예에서 모두가 아끼면 소득이 줄고 저축액은 늘지 않는다."
+      note="소득이 1 늘면 0.8을 더 쓰고 투자는 소득과 무관하다고 가정했다. 가격과 이자율도 고정했다."
     >
       <div
         id={scenes.playbackId}
@@ -201,10 +201,10 @@ export default function ThriftParadoxViz() {
                   />
 
                   <text x={14} y={126} fontSize={9} fontWeight={700} fill={WARN}>
-                    바퀴가 다 돌면 {n(TOTAL)}이 빠집니다 · 처음 줄인 것은 {CUT}뿐이었습니다
+                    소득은 모두 {n(TOTAL)} 줄었다. 처음 줄인 지출은 {CUT}이었다
                   </text>
                   <text x={14} y={150} fontSize={8.5} fill={MUTED}>
-                    한 바퀴마다 {C_RATE}씩 작아지므로 {CUT}을 {n(1 - C_RATE)}로 나눈 만큼에서 멈춥니다
+                    매번 {C_RATE}배가 되므로 합은 {CUT}을 {n(1 - C_RATE)}로 나눈 값이다
                   </text>
                 </>
               )}
@@ -217,18 +217,18 @@ export default function ThriftParadoxViz() {
                 fill={s === 3 ? WARN : s === 2 ? MUTED : OK}
               >
                 {s === 3
-                  ? `소득은 ${n(TOTAL)} 줄었는데 남는 것은 ${n(BEFORE.save)} 그대로입니다`
+                  ? `소득은 ${n(TOTAL)} 줄었지만 저축은 ${n(BEFORE.save)} 그대로다`
                   : s === 2
-                    ? "내가 쓰지 않은 만큼이 남이 받지 못한 만큼입니다"
+                    ? "내가 쓰지 않은 만큼 남이 덜 번다"
                     : s === 1
-                      ? `각자에게는 옳은 판단입니다 · 덜 쓰면 더 남습니다`
-                      : `남는 것 ${n(BEFORE.save)}은 투자로 쓰이는 ${INVEST}과 같습니다`}
+                      ? `혼자 덜 쓰면 소득이 그대로라 더 남는다`
+                      : `저축 ${n(BEFORE.save)}은 투자 ${INVEST}과 같다`}
               </text>
 
               <text x={14} y={194} fontSize={8.5} fill={MUTED}>
                 {s === 3
-                  ? `비율로는 ${pct(BEFORE.save / BEFORE.income)}에서 ${pct(AFTER.save / AFTER.income)}으로 올랐습니다`
-                  : "쓰이지 않은 것이 갈 곳은 투자뿐입니다"}
+                  ? `저축률은 ${pct(BEFORE.save / BEFORE.income)}에서 ${pct(AFTER.save / AFTER.income)}로 올랐다`
+                  : "소비하지 않은 생산물은 투자로 잡힌다"}
               </text>
             </svg>
           </div>

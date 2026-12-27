@@ -2,20 +2,20 @@ import StepViz from "@/components/ui/step-viz";
 
 const STEPS = [
   {
-    label: "같은 외부 주소를 재사용합니다",
-    body: "Alice의 10.0.0.5:5000은 STUN과 Bob에게 보낼 때 모두 203.0.113.5:40000으로 보입니다. 이것이 endpoint-independent mapping입니다.",
+    label: "같은 외부 주소를 다시 쓴다",
+    body: "Alice의 10.0.0.5:5000은 STUN 서버와 Bob에게 모두 203.0.113.5:40000으로 보인다. 목적지에 관계없이 같은 주소를 쓰는 경우다.",
   },
   {
-    label: "목적지 IP가 바뀌면 mapping도 바뀔 수 있습니다",
-    body: "STUN server에는 :40000, Bob의 IP에는 :40001로 보입니다. 이것이 address-dependent mapping입니다.",
+    label: "목적지 IP에 따라 주소가 바뀐다",
+    body: "STUN 서버에는 포트 40000으로, Bob의 IP에는 포트 40001로 보인다. 목적지 IP에 따라 주소 대응이 달라지는 경우다.",
   },
   {
-    label: "목적지 port까지 바뀌면 mapping이 달라질 수 있습니다",
-    body: "같은 remote IP라도 port가 다르면 새 외부 port를 쓸 수 있습니다. 이것이 address-and-port-dependent mapping입니다.",
+    label: "목적지 포트도 영향을 줄 수 있다",
+    body: "상대 IP가 같아도 포트가 다르면 새 외부 포트를 쓸 수 있다. 목적지 IP와 포트에 모두 의존하는 경우다.",
   },
   {
-    label: "누가 들어올 수 있는지는 별도 규칙입니다",
-    body: "Mapping은 밖에서 보이는 주소를 정합니다. Filtering은 그 주소로 들어오는 Bob의 packet을 허용할지 정합니다. 둘은 따로 관찰해야 합니다.",
+    label: "수신 허용 규칙을 따로 본다",
+    body: "주소 대응은 밖에서 보이는 주소를 정한다. Bob이 그 주소로 보낸 패킷을 받을지는 수신 허용 규칙으로 따로 정한다.",
   },
 ] as const;
 

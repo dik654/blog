@@ -4,10 +4,10 @@ import VizFrame from "@/components/viz/VizFrame";
 
 /** 본문 대응: overview·two-sides·velocity 절. 숫자는 Fisher 개정판 16~18쪽 */
 const SCENES = [
-  "거래 하나는 양쪽이 같은 값입니다",
-  "한 해를 다 더해도 양쪽이 같습니다",
-  "돈 쪽은 가진 돈에 몇 번 썼는지를 곱합니다",
-  "물건 쪽은 값과 수량을 곱해 더합니다",
+  "같은 거래를 양쪽에서 센다",
+  "한 해를 합쳐도 두 금액이 같다",
+  "돈의 양에 쓰인 횟수를 곱한다",
+  "물건별로 단가와 수량을 곱해 더한다",
 ] as const;
 
 /** Fisher 16쪽의 한 거래 */
@@ -39,18 +39,18 @@ export default function ExchangeBalanceViz() {
   const s = scenes.active;
 
   const NOTES = [
-    `설탕 ${SUGAR_LB}파운드를 파운드당 ${SUGAR_CENT}센트에 사면 ${SUGAR_LB * SUGAR_CENT}센트가 건너가고 설탕 ${SUGAR_LB}파운드가 건너옵니다. 이 거래에서 양쪽은 같은 값입니다. 같다는 것은 발견이 아니라 거래의 정의입니다.`,
-    `한 해 동안 일어난 모든 거래를 이렇게 적어 전부 더합니다. 하나하나가 같은 값이었으므로 다 더해도 같습니다. 한 나라에서 한 해 동안 건너간 돈과 건너온 물건은 값으로 같습니다.`,
-    `돈 쪽을 셀 때 가진 돈만 세면 모자랍니다. 같은 지폐가 한 해에 여러 번 쓰이기 때문입니다. 가진 돈 ${won(MONEY)} 달러에 한 해 동안 ${TURNS}번 손을 바꾼다는 수를 곱하면 ${won(mv)} 달러가 됩니다.`,
-    `물건 쪽은 종류마다 값에 수량을 곱해 더합니다. 빵 ${GOODS[0].qty / 100_000_000}억 개에 ${GOODS[0].price}달러, 석탄 ${GOODS[1].qty / 10_000}만 톤에 ${GOODS[1].price}달러, 옷감 ${GOODS[2].qty / 10_000}만 야드에 ${GOODS[2].price}달러를 곱해 더하면 ${won(total)} 달러입니다. 돈 쪽과 같습니다.`,
+    `설탕 ${SUGAR_LB}파운드를 파운드당 ${SUGAR_CENT}센트에 샀다. ${SUGAR_LB * SUGAR_CENT}센트를 내고 설탕 ${SUGAR_LB}파운드를 받았다. 같은 거래를 양쪽에서 적었으므로 금액은 정의상 같다.`,
+    `한 해 동안 일어난 모든 거래를 같은 방식으로 적어 더한다. 하나씩 셌을 때 같았으니 합계도 같다. 한 나라에서 한 해 동안 낸 돈과 사들인 물건의 거래액이 같다.`,
+    `같은 지폐가 한 해에 여러 번 쓰이므로 나라에 있는 돈만 세면 모자란다. 돈 ${won(MONEY)} 달러에 한 해 평균 ${TURNS}번을 곱하면 ${won(mv)} 달러가 된다.`,
+    `물건은 종류마다 단가와 수량을 곱해 더한다. 빵 ${GOODS[0].qty / 100_000_000}억 개에 ${GOODS[0].price}달러, 석탄 ${GOODS[1].qty / 10_000}만 톤에 ${GOODS[1].price}달러, 옷감 ${GOODS[2].qty / 10_000}만 야드에 ${GOODS[2].price}달러를 각각 곱해 더하면 ${won(total)} 달러다. 낸 돈과 같다.`,
   ] as const;
 
   return (
     <VizFrame
       eyebrow="양쪽이 같다"
-      title="한 해 동안 건너간 돈과 건너온 물건은 값으로 같습니다"
-      description="거래 하나가 양쪽 같은 값이므로 전부 더해도 같습니다. 이 등식은 관찰이 아니라 셈의 결과입니다."
-      note="숫자는 Fisher 『The Purchasing Power of Money』 개정판 16~18쪽의 예시 그대로입니다."
+      title="한 해 동안 낸 돈과 사들인 물건의 거래액은 같다"
+      description="거래마다 두 금액이 같으므로 전부 더해도 같다. 같은 거래를 두 번 세어 얻은 등식이다."
+      note="피셔(Fisher)의 『The Purchasing Power of Money』 개정판 16~18쪽에 나오는 숫자 예시다."
     >
       <div
         id={scenes.playbackId}
@@ -131,15 +131,15 @@ export default function ExchangeBalanceViz() {
 
               <text x={14} y={178} fontSize={8.5} fontWeight={700} fill={INK}>
                 {s === 0
-                  ? `${SUGAR_LB}파운드 × ${SUGAR_CENT}센트 = ${SUGAR_LB * SUGAR_CENT}센트. 이 거래의 양쪽입니다`
+                  ? `${SUGAR_LB}파운드 × ${SUGAR_CENT}센트 = ${SUGAR_LB * SUGAR_CENT}센트. 같은 거래의 양쪽이다`
                   : s === 1
-                    ? "거래마다 같았으므로 전부 더해도 같습니다"
+                    ? "거래마다 같으니 전부 더해도 같다"
                     : s === 2
-                      ? `가진 돈과 손 바뀐 횟수를 곱해야 건너간 돈이 나옵니다`
-                      : `${won(mv)} 달러와 ${won(total)} 달러가 같습니다`}
+                      ? `돈의 양에 쓰인 횟수를 곱하면 거래액이 나온다`
+                      : `${won(mv)} 달러와 ${won(total)} 달러가 같다`}
               </text>
               <text x={14} y={192} fontSize={7.5} fill={MUTED}>
-                한 해에 오간 물건 종류를 셋으로 줄인 예입니다
+                한 해에 거래한 물건을 세 종류로 줄인 예다
               </text>
             </svg>
           </div>

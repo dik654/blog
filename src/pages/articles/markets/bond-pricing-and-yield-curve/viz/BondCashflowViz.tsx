@@ -26,10 +26,10 @@ const BASE_PRICE = price(COUPON_RATE);
 const HIGH_PRICE = price(0.05);
 
 const NOTES = [
-  `액면 ${FACE}, 표면금리 ${COUPON_RATE * 100}%, 만기 ${YEARS.length}년이면 받을 금액이 날짜까지 정해집니다.`,
-  "각 금액에 그 시점의 할인계수를 곱해 오늘 값으로 바꿉니다. 늦은 금액일수록 많이 깎입니다.",
-  `할인율이 표면금리와 같으면 합이 정확히 액면 ${FACE}이 됩니다.`,
-  `할인율을 5%로 올리면 같은 약속의 값이 약 ${HIGH_PRICE.toFixed(1)}로 내려갑니다.`,
+  `액면 ${FACE}, 표면금리 ${COUPON_RATE * 100}%, 만기 ${YEARS.length}년이면 받을 금액이 날짜까지 정해진다.`,
+  "각 금액에 그 시점의 할인계수를 곱해 오늘 값으로 바꾼다. 늦은 금액일수록 많이 깎인다.",
+  `할인율이 표면금리와 같으면 합이 정확히 액면 ${FACE}이 된다.`,
+  `할인율을 5%로 올리면 같은 약속의 값이 약 ${HIGH_PRICE.toFixed(1)}로 내려간다.`,
 ] as const;
 
 const ACCENT = "#6366f1";
@@ -46,9 +46,9 @@ export default function BondCashflowViz() {
   return (
     <VizFrame
       eyebrow="채권 가격"
-      title="적혀 있는 현금흐름을 오늘로 모으면 그것이 가격입니다"
-      description="채권은 할인 계산을 실제 청구권에 처음 적용하는 자리입니다."
-      note="단위는 액면을 100으로 둔 상대값이며, 이자 지급 시점이 정확히 1년 간격이라고 두었습니다."
+      title="해마다 들어올 돈을 오늘 값으로 더하면 얼마일까?"
+      description="채권은 할인 계산을 실제 청구권에 처음 적용하는 자리이다."
+      note="단위는 액면을 100으로 둔 상대값이며, 이자 지급 시점이 정확히 1년 간격이라고 두었다."
     >
       <div
         id={scenes.playbackId}

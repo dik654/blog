@@ -22,7 +22,7 @@ export default function GordonSensitivityViz() {
       </p>
       <p className="mt-1 text-xs leading-5 text-muted-foreground">
         1년 뒤 배당 {D1.toLocaleString("ko-KR")}원, 요구 수익률 {R * 100}%로
-        고정하고 성장률만 움직인 결과입니다. x는 영구 성장률, y는 주당 가치입니다.
+        고정하고 성장률만 움직인 결과이다. x는 영구 성장률, y는 주당 가치이다.
       </p>
       <div className="themed-mafs mt-4 min-w-0 overflow-x-auto">
         <Mafs
@@ -52,11 +52,11 @@ export default function GordonSensitivityViz() {
       <p className="mt-3 text-xs leading-5 text-muted-foreground">
         성장률을 3%에서 4%로 1%포인트만 올려도 값이{" "}
         {Math.round((value(4) / value(3) - 1) * 100)}% 오르고, 6%로 올리면{" "}
-        {(value(6) / value(3)).toFixed(1)}배가 됩니다. 요구 수익률 {R * 100}%에
-        가까워질수록 곡선이 수직으로 치솟기 때문입니다. 그래서 이 모형으로 나온
+        {(value(6) / value(3)).toFixed(1)}배가 된다. 요구 수익률 {R * 100}%에
+        가까워질수록 곡선이 수직으로 치솟기 때문이다. 그래서 이 모형으로 나온
         숫자는 언제나 &ldquo;어떤 g를 썼는가&rdquo;와 함께 읽어야 하며, 영구
         성장률이 경제 전체의 장기 성장률을 넘지 않는다는 제약을 같이 걸지 않으면
-        원하는 답을 만들어 내는 도구가 됩니다.
+        원하는 답을 만들어 내는 도구가 된다.
       </p>
     </div>
   );

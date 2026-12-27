@@ -1,3 +1,5 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { LOSS_TIME, LOSS_LEFT, LOSS_RISK, LOSS_TIER, LOSS_TOTAL } from "./securitization-and-tranches/viz/sectionHeads.shorts";
 import { Link } from "react-router-dom";
 import { CitationBlock } from "@/components/ui/citation";
 import FlowRail from "../world-systems/FlowRail";
@@ -10,111 +12,117 @@ import SpvMoneyFlowViz from "./securitization-and-tranches/viz/SpvMoneyFlowViz";
 import TrancheLossStackViz from "./securitization-and-tranches/viz/TrancheLossStackViz";
 import TriggerWaterfallViz from "./securitization-and-tranches/viz/TriggerWaterfallViz";
 
-/** 공식 자료 확인: 2026-10-04. 별도 표시한 숫자 사례는 설명용 가정입니다. */
+/** 공식 자료 확인: 2026-10-04. 별도 표시한 숫자 사례는 설명용 가정이다. */
 export default function Article() {
   return (
     <div className="space-y-16">
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">1. 미래에 들어올 대출 상환액을 오늘의 자금으로 바꿉니다</h2>
+        <h2 className="mb-6 text-2xl font-bold">1. 앞으로 받을 대출 상환금으로 지금 자금을 마련하는 법</h2>
+        <ShortExplainer spec={LOSS_TIME} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-<p className="leading-8">은행은 대출을 실행한 뒤 오랫동안 조금씩 돈을 돌려받습니다. 이 미래 상환액을 기다릴 투자자에게 넘기면 은행은 지금 쓸 자금을 얻을 수 있습니다. 투자자는 개별 대출자를 직접 찾아다니지 않고 여러 대출의 돈을 받을 수 있습니다.</p>
-<p className="leading-8">하지만 대출을 한데 모았다는 이유만으로 못 갚는 사람이 사라지지는 않습니다. 이 글은 누가 돈을 받을 권리를 갖는지, 부족한 돈을 누구부터 부담하는지 같은 장부로 계산합니다.</p>
+<p className="leading-8">은행이 대출한 돈은 오랜 기간 조금씩 돌아온다. 은행이 앞으로 받을 상환금을 기다려 줄 투자자에게 그 권리를 넘기면 지금 쓸 돈을 마련할 수 있다. 투자자도 돈을 빌린 사람들을 직접 찾아다니지 않고 여러 대출에서 나오는 돈을 받는다.</p>
+<p className="leading-8">대출을 한데 묶어도 빚을 갚지 못하는 사람이 생길 수 있다. 누가 상환금을 먼저 받고 돈이 모자라면 누구 몫부터 줄어드는지 같은 장부에서 계산해 보자.</p>
         </div>
 
-        <p data-stage-bridge="overview" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">미래 상환액을 오늘 자금과 바꾸는 이유를 잡았습니다. 대출자에서 투자자까지 돈을 연결합니다.</p>
+        <p data-stage-bridge="overview" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">은행에 지금 들어오는 돈과 나중에 투자자에게 돌아갈 돈은 각각 어디에서 올까?</p>
       </section>
       <section id="black-box" data-teach-level="B" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">2. 돈을 빌린 사람과 최종 투자자 사이에 별도 장부가 놓입니다</h2>
+        <h2 className="mb-6 text-2xl font-bold">2. 대출을 갚는 사람과 투자자 사이에서 누가 돈을 받을까?</h2>
         <SpvMoneyFlowViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-<p className="leading-8">원래 대출을 만든 곳이 받을 권리를 별도 기구로 넘깁니다. 별도 기구는 투자자에게 그 권리를 바탕으로 지급할 증권을 팔고, 받은 돈으로 대출 자산을 삽니다. 돈을 실제로 수금하는 업무는 원래 금융회사 등이 계속 맡을 수 있습니다.</p>
-<p className="leading-8">따라서 돈을 받는 창구와 그 돈의 최종 소유자가 다를 수 있습니다. 별도 기구에 어떤 권리가 유효하게 넘어갔는지가 투자자의 출발점입니다.</p>
+<p className="leading-8">은행이 대출금을 돌려받을 권리를 별도 기구에 넘긴다. 이 기구는 그 권리를 바탕으로 투자자에게 증권을 팔고, 받은 돈으로 은행에서 대출 자산을 산다. 상환금은 원래 은행 등이 계속 걷을 수도 있다.</p>
+<p className="leading-8">원리금을 걷는 창구와 그 돈을 최종적으로 받을 주체가 다를 수 있다. 투자자는 어떤 권리가 법적으로 유효하게 넘어갔는지부터 확인해야 한다.</p>
         </div>
-<FlowRail title="미래 대출 상환액의 이동" steps={[{"actor": "돈을 빌린 사람들", "movement": "약속한 원리금을 갚습니다.", "receives": "대출 잔액 감소"}, {"actor": "별도 보유 기구", "movement": "넘겨받은 대출에서 돈을 모읍니다.", "receives": "정해진 순서로 지급"}, {"actor": "투자자들", "movement": "처음에 증권 매수대금을 냅니다.", "receives": "미래 지급 청구권"}]} />
-        <p data-stage-bridge="black-box" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">대출·권리 이전·투자자 지급의 경로가 보입니다. 총 100억 원을 세 순서로 나눕니다.</p>
+<FlowRail title="미래 대출 상환액의 이동" steps={[{"actor": "돈을 빌린 사람들", "movement": "약속한 원리금을 갚는다.", "receives": "대출 잔액 감소"}, {"actor": "별도 보유 기구", "movement": "넘겨받은 대출에서 돈을 모은다.", "receives": "정해진 순서로 지급"}, {"actor": "투자자들", "movement": "처음에 증권 매수대금을 낸다.", "receives": "미래 지급 청구권"}]} />
+        <p data-stage-bridge="black-box" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">별도 기구가 사들인 대출 원금이 총 100억 원이라면 세 순위의 투자자는 얼마씩 받을까?</p>
       </section>
       <section id="case" data-teach-level="0" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">3. 100억 원을 70·20·10으로 나눕니다</h2>
+        <h2 className="mb-6 text-2xl font-bold">3. 원금 100억 원을 70·20·10으로 나누면 누가 먼저 잃을까?</h2>
+        <ShortExplainer spec={LOSS_LEFT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-<p className="leading-8">대출 원금 합계 100억 원을 별도 기구에 넘겼다고 합시다. 먼저 받을 투자자의 원금 몫은 70억 원, 그다음 20억 원, 마지막 10억 원입니다. 수수료·이자·시점은 제외하고 최종 원금 손실만 보는 가정입니다.</p>
-<p className="leading-8">대출에서 8억 원을 회수하지 못하면 마지막 몫 10억 원이 먼저 8억 원을 잃고 2억 원만 남습니다. 앞의 70억 원과 20억 원은 그대로입니다. 손실 총합은 여전히 8억 원입니다.</p>
+<p className="leading-8">은행이 원금 합계 100억 원인 대출을 별도 기구에 넘겼다. 먼저 받을 투자자 몫을 70억 원, 그다음을 20억 원, 마지막을 10억 원으로 정했다고 하자. 수수료와 이자, 지급 시점은 생략하고 최종 원금 손실만 계산하는 가정이다.</p>
+<p className="leading-8">대출에서 8억 원을 회수하지 못했다. 마지막 몫 10억 원에서 8억 원을 빼면 2억 원만 남는다. 앞의 70억 원과 20억 원은 그대로이므로 전체 손실은 여전히 8억 원이다.</p>
         </div>
 
-        <p data-stage-bridge="case" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">손실이 없어지지 않고 마지막 몫에 먼저 모였습니다. 지급 순서 안의 조건을 엽니다.</p>
+        <p data-stage-bridge="case" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">마지막 투자자가 손실을 모두 떠안은 이유는 무엇일까? 돈을 나누는 계약 조건을 확인해 보자.</p>
       </section>
       <section id="picture" data-teach-level="1" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">4. 권리의 이전과 지급 순서를 따로 확인합니다</h2>
+        <h2 className="mb-6 text-2xl font-bold">4. 돈을 받을 권리와 지급 순서는 서로 다른 계약 조건이다</h2>
+        <TriggerWaterfallViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-<p className="leading-8">첫 칸은 대출을 원래 금융회사의 재산에서 유효하게 분리했는지입니다. 둘째는 모인 돈에서 수금 비용과 이자를 처리하는 순서입니다. 셋째는 원금이 부족할 때 누구의 몫을 먼저 줄이는지입니다.</p>
+<p className="leading-8">우선 대출을 원래 금융회사 재산에서 법적으로 분리했는지 살핀다. 다음은 들어온 돈에서 수금 비용과 이자를 어떤 순서로 처리하는지 볼 차례다. 끝으로 원금이 모자라면 누구 몫부터 줄일지 확인한다.</p>
 </div>
-<TriggerWaterfallViz />
+
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-<p className="leading-8">실제 계약은 일정 조건을 넘으면 뒤 순서 지급을 멈추고 앞 순서 원금부터 갚도록 할 수 있습니다. 원금 손실 모형 하나만으로 매달 분배 현금을 설명할 수 없는 이유입니다.</p>
+<p className="leading-8">실제 계약은 일정 조건을 넘으면 뒤 순서 지급을 멈추고 앞 순서 원금부터 갚도록 할 수 있다. 원금 손실 모형 하나만으로 매달 분배 현금을 설명할 수 없는 이유이다.</p>
         </div>
-<FlowRail title="묶음 안에서 확인할 질문" steps={[{"actor": "누구 재산인가?", "movement": "대출 권리의 이전을 확인합니다.", "receives": "원래 회사 부도와 분리"}, {"actor": "어떤 순서로 주나?", "movement": "70 다음 20 다음 10을 적습니다.", "receives": "지급 우선순위"}, {"actor": "부족하면 누가 잃나?", "movement": "10부터 손실을 흡수합니다.", "receives": "8 손실 후 마지막 몫 2"}]} />
-        <p data-stage-bridge="picture" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">재산 이전과 현금 배분이 별개의 계약임을 확인했습니다. 순서를 나누는 이유를 살핍니다.</p>
+<FlowRail title="묶음 안에서 확인할 질문" steps={[{"actor": "누구 재산인가?", "movement": "대출 권리의 이전을 확인한다.", "receives": "원래 회사 부도와 분리"}, {"actor": "어떤 순서로 주나?", "movement": "70 다음 20 다음 10을 적는다.", "receives": "지급 우선순위"}, {"actor": "부족하면 누가 잃나?", "movement": "10부터 손실을 흡수한다.", "receives": "8 손실 후 마지막 몫 2"}]} />
+        <p data-stage-bridge="picture" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">재산을 넘기는 계약과 현금을 나누는 계약은 별개다. 투자자는 왜 뒤로 밀리는 조건을 받아들일까?</p>
       </section>
       <section id="need" data-teach-level="2" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">5. 안전한 몫을 원하는 사람과 먼저 손실을 받을 사람이 만납니다</h2>
+        <h2 className="mb-6 text-2xl font-bold">5. 먼저 손실을 감수하는 쪽이 더 높은 수익을 기대하는 이유</h2>
+        <ShortExplainer spec={LOSS_RISK} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-<p className="leading-8">모든 투자자가 같은 위험을 원하지는 않습니다. 먼저 지급받는 사람은 더 낮은 수익을 받아들일 수 있습니다. 마지막 사람은 먼저 손실을 받는 대가로 더 높은 기대 수익을 요구합니다.</p>
-<p className="leading-8">원래 대출을 만든 곳이 위험을 전부 넘기고 수수료만 받으면 대출 심사를 느슨하게 할 유인이 생길 수 있습니다. 그래서 누가 어떤 위험을 계속 보유하는지와 대출 심사 자료가 중요합니다.</p>
+<p className="leading-8">먼저 돈을 받는 투자자는 기대 수익이 낮아도 받아들일 수 있다. 마지막에 받는 쪽은 손실을 먼저 감수하는 대가로 더 높은 수익을 기대한다.</p>
+<p className="leading-8">원래 대출을 만든 곳이 위험을 전부 넘기고 수수료만 받으면 대출 심사를 느슨하게 할 유인이 생길 수 있다. 그래서 누가 어떤 위험을 계속 보유하는지와 대출 심사 자료가 중요하다.</p>
         </div>
 
-        <p data-stage-bridge="need" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">지급 순서와 심사 유인의 관계를 확인했습니다. 이 구조에 쓰는 이름을 붙입니다.</p>
+        <p data-stage-bridge="need" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">누가 먼저 받고 누가 먼저 잃는지가 대출 심사에도 영향을 준다. 이때 재산과 지급 순위를 계약서에서 어떤 이름으로 구별할까?</p>
       </section>
       <section id="names" data-teach-level="3" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">6. 유동화와 트랜치는 재산과 순서를 가리킵니다</h2>
+        <h2 className="mb-6 text-2xl font-bold">6. 대출을 증권으로 바꾸는 유동화와 순위별 몫인 트랜치</h2>
+        <ShortExplainer spec={LOSS_TIER} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-<p className="leading-8">미래 현금흐름을 기초로 거래 가능한 증권을 만드는 것이 유동화입니다. 자산을 별도로 보유하는 기구는 특수목적기구, SPV라고 합니다. 원래 대출을 만든 곳은 자산보유자 또는 기초자산을 만든 주체입니다.</p>
-<p className="leading-8">지급·손실 순서로 나눈 몫이 트랜치입니다. 먼저 받는 것은 선순위, 중간은 중순위, 마지막은 후순위라고 부릅니다. 계약에 따른 현금 배분 순서를 워터폴이라고 합니다.</p>
-<p className="leading-8">대출 원금과 이자를 수금하는 곳은 자산관리자, servicer입니다. 기초자산이 주택담보대출이면 MBS, 다른 대출·채권 등이면 구조에 따라 ABS 등의 이름을 씁니다. 이 명칭만으로 보증이나 손실 순서를 알 수는 없습니다.</p>
+<p className="leading-8">미래에 들어올 돈을 바탕으로 거래할 수 있는 증권을 만드는 일을 유동화라고 한다. 자산을 따로 보유하는 기구는 특수목적기구(SPV)다. 처음에 대출을 내준 곳을 자산보유자 또는 기초자산을 만든 주체라고 부른다.</p>
+<p className="leading-8">지급 순서와 손실 부담 순서에 따라 나눈 몫이 트랜치다. 먼저 받는 쪽을 선순위, 중간을 중순위, 마지막을 후순위라고 한다. 계약에 정해 둔 현금 배분 순서를 워터폴이라고 부른다.</p>
+<p className="leading-8">대출 원금과 이자를 걷는 곳은 자산관리자(servicer)다. 기초자산이 주택담보대출이면 MBS, 다른 대출·채권 등이면 구조에 따라 ABS 등의 이름을 쓴다. 이 명칭만으로 보증이나 손실 순서를 알 수는 없다.</p>
         </div>
 
-        <p data-stage-bridge="names" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">자산 이전과 위험 순서의 이름을 나눴습니다. 같은 100억 원에서 손실을 단계별로 키워 봅니다.</p>
+        <p data-stage-bridge="names" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">같은 100억 원에서 대출 손실이 늘어날 때 어느 트랜치부터 얼마나 잃을까?</p>
       </section>
       <section id="mechanism" data-teach-level="4" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">7. 손실 15억 원과 35억 원이 어디에 닿는지 계산합니다</h2>
+        <h2 className="mb-6 text-2xl font-bold">7. 손실이 15억 원에서 35억 원으로 늘면 누가 더 잃을까?</h2>
         <TrancheLossStackViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-<p className="leading-8">손실 8억 원은 후순위 10억 원 안에서 끝납니다. 손실이 15억 원이면 후순위 10억 원이 전부 사라지고 중순위가 5억 원을 잃습니다. 선순위 70억 원은 손실이 없고, 남는 원금 합계는 85억 원입니다.</p>
-<p className="leading-8">손실 35억 원이면 후순위 10억 원과 중순위 20억 원을 모두 쓰고 선순위도 5억 원을 잃습니다. 선순위 회수는 65억 원이며 손실률은 5÷70≈7.14%입니다. 선순위는 손실 시작점이 늦을 뿐 무손실이 아닙니다.</p>
-<p className="leading-8">대출자들이 빚을 일찍 갚으면 원금 손실이 없어도 받을 이자와 재투자 시점이 달라집니다. 가격 위험, 조기상환, 실제 지급 순서와 최종 원금 손실을 구분해야 합니다.</p>
+<p className="leading-8">손실 8억 원은 후순위 10억 원 안에서 감당할 수 있다. 손실이 15억 원으로 늘면 후순위 10억 원을 모두 잃고 중순위에서도 5억 원을 잃는다. 선순위 70억 원은 그대로여서 남는 원금은 모두 85억 원이다.</p>
+<p className="leading-8">손실이 35억 원이면 후순위 10억 원과 중순위 20억 원을 모두 잃고도 5억 원이 모자란다. 선순위는 65억 원을 회수한다. 손실률은 5÷70≈7.14%다. 선순위는 앞선 손실을 다른 몫에서 다 감당하지 못할 때부터 손실을 입는다.</p>
+<p className="leading-8">대출자들이 빚을 일찍 갚으면 원금 손실이 없어도 받을 이자와 재투자 시점이 달라진다. 가격 위험, 조기상환, 실제 지급 순서와 최종 원금 손실을 구분해야 한다.</p>
         </div>
 <AlgorithmBlock title="최종 원금 손실을 나누는 절차 (의사코드)" input={["총손실 L, 후순위 10, 중순위 20, 선순위 70 (억원)"]} steps={[{code:"후순위손실 ← min(L, 10)"},{code:"남은손실 ← max(L − 10, 0)"},{code:"중순위손실 ← min(남은손실, 20)"},{code:"선순위손실 ← min(max(L − 30, 0), 70)"}]} output="각 원금에서 해당 손실을 빼 회수액 계산; 총손실 합계는 min(L, 100)" />
-        <p data-stage-bridge="mechanism" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">같은 손실을 세 번 더하지 않고 순서대로 분배했습니다. 공식 설명에서 그 순서를 대조합니다.</p>
+        <p data-stage-bridge="mechanism" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">세 순위가 잃은 돈을 더하면 대출에서 생긴 손실과 같다. 국제통화기금(IMF)이 설명한 순서에도 같은 계산을 적용해 보자.</p>
       </section>
       <section id="source" data-teach-level="5" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">8. 원문은 세 지급 순서를 실제 구조로 설명합니다</h2>
+        <h2 className="mb-6 text-2xl font-bold">8. IMF가 설명한 세 순위에 손실을 나눠 본다</h2>
+        <ShortExplainer spec={LOSS_TOTAL} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-<p className="leading-8">IMF의 유동화 해설은 아래처럼 후순위·중순위·선순위의 구조를 설명합니다. 이 글은 그 지급 순서를 원금 70·20·10으로 단순화했습니다. 원문의 특정 실제 상품 손실률을 인용한 것은 아닙니다.</p>
-<p className="leading-8">설계가 순서를 바꾸어도 100억 원 자산에서 발생한 35억 원 손실은 총 35억 원으로 남습니다. 계약 안에 외부 보증이나 초과 담보가 있으면 손실 부담 주체를 추가해 다시 계산해야 합니다.</p>
+<p className="leading-8">IMF는 유동화 구조를 후순위와 중순위, 선순위로 나눠 설명한다. 앞에서는 이 지급 순서에 따라 원금을 70·20·10으로 나눴다. 계산에 쓴 손실률은 설명용 가정이다. IMF가 실제 상품에서 관측한 손실률을 인용한 값으로 볼 수 없다.</p>
+<p className="leading-8">설계가 순서를 바꾸어도 100억 원 자산에서 발생한 35억 원 손실은 총 35억 원으로 남는다. 계약 안에 외부 보증이나 초과 담보가 있으면 손실 부담 주체를 추가해 다시 계산해야 한다.</p>
         </div>
-<SourceApplication source="IMF F&D · What Is Securitization?, three-tier structure" excerpt="junior, mezzanine, and senior tranches" application="가정한 70·20·10 구조의 손실 35억 원은 후순위 10, 중순위 20, 선순위 5로 배분됩니다. 순서를 나누어도 총손실은 줄지 않습니다." />
-<CitationBlock source="IMF F&D · What Is Securitization?, three-tier structure" citeKey={1} href="https://www.imf.org/external/pubs/ft/fandd/2008/09/basics.htm">원문 위치: IMF F&amp;D · What Is Securitization?, three-tier structure · 2026-10-04 확인. 예시의 금액은 별도 가정입니다.</CitationBlock>
-        <p data-stage-bridge="source" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">원문 구조를 35억 원 손실에 적용했습니다. 다음에는 위험을 만든 사람이 일부를 남기는 규칙을 비교합니다.</p>
+<SourceApplication source="IMF F&D · What Is Securitization?, three-tier structure" excerpt="junior, mezzanine, and senior tranches" application="가정한 70·20·10 구조의 손실 35억 원은 후순위 10, 중순위 20, 선순위 5로 배분된다. 순서를 나누어도 총손실은 줄지 않는다." />
+<CitationBlock source="IMF F&D · What Is Securitization?, three-tier structure" citeKey={1} href="https://www.imf.org/external/pubs/ft/fandd/2008/09/basics.htm">원문 위치: IMF F&amp;D · What Is Securitization?, three-tier structure · 2026-10-04 확인. 예시의 금액은 별도 가정이다.</CitationBlock>
+        <p data-stage-bridge="source" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">35억 원을 누가 잃는지 살펴봤다. 처음 대출을 만든 회사도 그 위험을 일부 남겨 둬야 한다면 어떤 방식으로 나눠 가질까?</p>
       </section>
       <section id="comparison" data-teach-level="6" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">9. 위험 보유 규칙은 지급 보증과 다릅니다</h2>
+        <h2 className="mb-6 text-2xl font-bold">9. 위험을 일부 보유하면 투자자의 원금도 보장될까?</h2>
         <RiskRetentionShapeViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-<p className="leading-8">EU 유동화 규정 Article 6의 적용 대상은 경제적 이해관계를 원칙적으로 최소 5% 계속 보유해야 합니다. 조문은 그 보유 방식도 정합니다. 100억 원 사례에서 각 트랜치의 5%를 남기는 방식이라면 70의 3.5, 20의 1, 10의 0.5로 합계 5억 원입니다. 모두 후순위로 남기는 경우와 손실 모양이 다릅니다.</p>
-<p className="leading-8">한국의 개정 자산유동화법 시행 자료도 원칙적인 5% 위험보유와 예외 대상을 설명합니다. 국가별 면제·공시·진정한 자산 이전 요건이 다르므로 EU의 한 조문을 모든 나라 계약의 의무로 복사하지 않습니다. 위험보유가 있어도 투자자 전액을 보상하는 보증은 아닙니다.</p>
+<p className="leading-8">EU 유동화 규정 Article 6은 적용 대상자가 경제적 이해관계를 원칙적으로 최소 5% 계속 보유하도록 하고 보유 방식도 정한다. 100억 원 사례에서 각 트랜치의 5%를 남기면 70억 원 중 3.5억 원, 20억 원 중 1억 원, 10억 원 중 0.5억 원으로 합계 5억 원이다. 같은 금액을 후순위로만 보유하면 손실을 입는 양상이 달라진다.</p>
+<p className="leading-8">한국 금융위원회의 개정 자산유동화법 시행 자료도 원칙적으로 유동화증권 발행잔액의 5%를 보유할 의무와 예외 대상을 설명한다. 면제와 공시, 자산이 실제로 넘어갔다고 인정할 조건은 나라마다 달라 EU 조문을 그대로 적용할 수 없다. 일부 위험을 보유해도 투자자의 손실을 전부 보상한다는 보장은 없다.</p>
         </div>
-<SourceApplication source="ESMA · Securitisation Regulation Article 6(3)(a)" excerpt="not less than 5 % of the nominal value of each of the tranches" application="100억 원의 70·20·10 각 몫을 5%씩 보유하면 3.5+1+0.5=5억 원입니다. 후순위 5억 원 보유와는 손실 노출이 다릅니다." />
-<CitationBlock source="ESMA · Securitisation Regulation Article 6(3)(a)" citeKey={2} href="https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/secr/article-6-risk-retention">원문 위치: ESMA · Securitisation Regulation Article 6(3)(a) · 2026-10-04 확인. 예시의 금액은 별도 가정입니다.</CitationBlock><CitationBlock source="금융위원회 · 개정 자산유동화법 시행" citeKey={3} href="https://www.fsc.go.kr/po010102/81349">금융위원회 · 개정 자산유동화법 시행</CitationBlock>
-        <p data-stage-bridge="comparison" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">위험을 남기는 규칙과 보증의 차이를 확인했습니다. 마지막으로 한꺼번에 부도가 날 때를 봅니다.</p>
+<SourceApplication source="ESMA · Securitisation Regulation Article 6(3)(a)" excerpt="not less than 5 % of the nominal value of each of the tranches" application="100억 원의 70·20·10 각 몫을 5%씩 보유하면 3.5+1+0.5=5억 원이다. 후순위 5억 원 보유와는 손실 노출이 다르다." />
+<CitationBlock source="ESMA · Securitisation Regulation Article 6(3)(a)" citeKey={2} href="https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/secr/article-6-risk-retention">원문 위치: ESMA · Securitisation Regulation Article 6(3)(a) · 2026-10-04 확인. 예시의 금액은 별도 가정이다.</CitationBlock><CitationBlock source="금융위원회 · 개정 자산유동화법 시행" citeKey={3} href="https://www.fsc.go.kr/po010102/81349">금융위원회 · 개정 자산유동화법 시행</CitationBlock>
+        <p data-stage-bridge="comparison" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">위험을 나눠 갖는다고 원금이 보장되지는 않는다. 많은 사람이 한꺼번에 대출금을 못 갚으면 누가 손실을 떠안을까?</p>
       </section>
       <section id="limits" data-teach-level="7" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">10. 많이 묶어도 같은 충격에 함께 무너지면 선순위까지 닿습니다</h2>
+        <h2 className="mb-6 text-2xl font-bold">10. 여러 대출이 동시에 부실해지면 선순위도 손실을 본다</h2>
         <CorrelatedDefaultViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-<p className="leading-8">100개 대출이 서로 다른 산업과 지역에서 독립적으로 흔들리면 손실이 흩어질 수 있습니다. 모두 같은 주택 가격과 고용시장에 의존하면 경기 충격에 함께 못 갚을 수 있습니다. 평상시 평균 부도율만 보고 30억 원의 완충이 충분하다고 결론내릴 수 없습니다.</p>
-<p className="leading-8">법적 자산 이전이 무효일 수 있고 수금자가 받은 돈을 따로 보관하지 않을 수도 있습니다. 이때는 원래 회사의 부도가 현금 회수에 영향을 줄 수 있습니다. 기초대출 자료·동시 부도·회수율·지급 조건을 함께 검토해야 합니다. 유동화증권을 다시 단기 차입으로 사면 <Link to="/finance/banking/repo-and-collateral-funding">레포 조달</Link>의 만기 위험도 추가됩니다.</p>
+<p className="leading-8">100개 대출이 산업과 지역에 따라 서로 독립적으로 영향을 받는다면 손실이 흩어질 수 있다. 반면 빌린 사람들이 같은 지역의 집값과 고용 사정에 의존한다면 어떨까? 불황에 여럿이 함께 빚을 못 갚을 수 있어 평소의 평균 부도율만 보고 30억 원이면 손실을 충분히 감당한다고 단정하기 어렵다.</p>
+<p className="leading-8">법적 자산 이전이 무효일 수 있고 수금자가 받은 돈을 따로 보관하지 않을 수도 있다. 이때는 원래 회사의 부도가 현금 회수에 영향을 줄 수 있다. 기초대출 자료·동시 부도·회수율·지급 조건을 함께 검토해야 한다. 유동화증권을 다시 단기 차입으로 사면 <Link to="/finance/banking/repo-and-collateral-funding">레포 조달</Link>의 만기 위험도 추가된다.</p>
         </div>
 
-        <p data-stage-bridge="limits" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">재산 분리·손실 순서·동시 부도를 한 장부에서 확인했습니다. 아래 질문으로 선순위의 경계를 다시 계산합니다.</p>
-        <ReviewPrompts questions={["100억 원을 70·20·10으로 나눴을 때 손실 15억 원은 누구에게 얼마씩 갑니까? (답: 7절)", "손실 35억 원이면 선순위 원금 손실률은 얼마인가요? (답: 7절)", "각 트랜치 5% 보유와 후순위 5억 원 보유를 같은 위험으로 볼 수 있나요? (답: 9절)"]} />
+        <p data-stage-bridge="limits" className="mt-5 text-sm leading-7 text-neutral-600 dark:text-neutral-400">누구의 재산인지, 어느 순위에서 먼저 손실을 보는지, 대출이 한꺼번에 부실해질 수 있는지 살펴봤다. 아래 질문에서 선순위까지 손실을 입는 조건을 다시 계산해 보자.</p>
+        <ReviewPrompts questions={["100억 원을 70·20·10으로 나눴을 때 손실 15억 원은 누가 얼마씩 감당할까? (답: 7절)", "손실 35억 원이면 선순위 원금 손실률은 얼마일까? (답: 7절)", "각 트랜치 5% 보유와 후순위 5억 원 보유를 같은 위험으로 볼 수 있을까? (답: 9절)"]} />
       </section>
     </div>
   );

@@ -79092,29 +79092,29 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "p2p/tls-fundamentals": {
     coreIdea:
-      "TLS 1.3은 handshake에서 identity·협상 transcript·shared secret을 하나로 묶고 HKDF로 용도별 key를 분리한 뒤, record마다 고유 nonce를 써 AEAD로 application bytes를 보호합니다.",
+      "TLS 1.3은 핸드셰이크에서 상대의 신원과 협상 기록, 공유 비밀값을 함께 확인한다. HKDF로 키를 용도별로 나누고 레코드마다 다른 논스를 써서 AEAD로 애플리케이션 데이터를 보호한다.",
     assumedKnowledge: [
       {
         id: "bit-byte",
-        role: "Handshake message와 record가 순서와 길이를 가진 byte sequence라는 출발점을 제공합니다.",
+        role: "핸드셰이크 메시지와 레코드는 길이와 순서가 정해진 바이트열이다.",
       },
     ],
     introducedHere: [
       {
         id: "tls13-secure-channel",
-        role: "Handshake와 record protocol의 서로 다른 책임을 하나의 secure-channel 흐름으로 연결합니다.",
+        role: "핸드셰이크에서 합의한 내용을 레코드 프로토콜이 어떻게 쓰는지 설명한다.",
       },
       {
         id: "tls13-transcript-authentication",
-        role: "CertificateVerify·Finished가 identity와 협상 message를 묶는 이유를 설명합니다.",
+        role: "CertificateVerify와 Finished가 상대의 신원과 협상 메시지를 어떻게 연결하는지 설명한다.",
       },
       {
         id: "tls13-aead-record-nonce",
-        role: "Traffic key 아래 record sequence와 nonce의 수명 불변식을 계산합니다.",
+        role: "한 키를 쓰는 동안 레코드 순번에 따라 논스가 어떻게 달라지는지 계산한다.",
       },
       {
         id: "tls13-hkdf-key-schedule",
-        role: "PSK·ECDHE에서 방향·시점·용도별 secret과 key가 갈라지는 tree를 해석합니다.",
+        role: "PSK와 ECDHE로부터 방향과 시점, 용도에 따라 어떤 비밀값과 키가 나오는지 알아본다.",
       },
     ],
     conceptExplanations: [
@@ -79122,29 +79122,29 @@ export const ARTICLE_LEARNING: Readonly<
         id: "tls13-secure-channel",
         sectionId: "overview",
         intuition:
-          "낯선 배달망을 지나도 봉투를 읽거나 바꾸지 못하게 하고, 봉투가 의도한 가게에서 왔는지 확인하는 통신 계약입니다.",
+          "낯선 배달망을 거쳐 온 봉투를 남이 읽거나 바꾸지 못하도록 보호하고, 내가 주문한 가게에서 보낸 봉투가 맞는지 확인하는 셈이다.",
         workedExample:
-          "브라우저가 api.example의 새 연결에서 X25519·AES-128-GCM/SHA-256을 고르고 DNS-ID·CertificateVerify·Finished를 검증한 뒤 방향별 application key로 HTTP record를 보호합니다.",
+          "브라우저와 api.example 서버가 새 연결에서 X25519와 AES-128-GCM/SHA-256을 고른다. 브라우저가 DNS-ID, CertificateVerify, Finished를 확인한 뒤 양쪽은 방향별 애플리케이션 키로 HTTP 레코드를 보호한다.",
         boundary:
-          "TLS는 endpoint 사이 confidentiality·integrity·인증을 다루지만 hostname 정책, endpoint malware, traffic timing 은닉과 application authorization을 자동 해결하지 않습니다.",
+          "TLS는 두 끝점 사이에서 기밀성과 무결성을 지키고 상대를 인증한다. 호스트 이름 확인 정책과 끝점의 악성코드 대응, 전송 시각 숨기기, 애플리케이션의 권한 확인은 별도로 다뤄야 한다.",
       },
       {
         id: "tls13-transcript-authentication",
         sectionId: "handshake",
         intuition:
-          "계약서 모든 페이지의 순서와 내용을 한 fingerprint로 만들고 권한 있는 key로 서명해 한 글자 변경도 드러내는 방식입니다.",
+          "계약서의 모든 쪽을 순서대로 모아 지문 하나를 만들고 권한이 있는 사람이 서명한다고 생각해 보자. 한 글자만 달라져도 확인할 수 있다.",
         workedExample:
-          "ClientHello의 ALPN 한 byte가 바뀌면 transcript hash와 CertificateVerify·Finished 입력이 달라져 client 검증이 실패합니다.",
+          "ClientHello의 ALPN 한 바이트가 달라지면 협상 기록의 해시가 달라진다. CertificateVerify와 Finished에 들어가는 값도 달라져 클라이언트의 검증에 실패한다.",
         boundary:
-          "유효한 signature는 private-key 소유를 증명하지만 certificate chain·hostname·시간 정책이 맞는지는 client가 별도로 확인합니다.",
+          "서명이 맞으면 상대가 개인 키를 가졌음을 확인할 수 있다. 인증서 경로와 호스트 이름, 유효 기간에 관한 정책은 클라이언트가 따로 확인한다.",
       },
       {
         id: "tls13-aead-record-nonce",
         sectionId: "record-protocol",
         intuition:
-          "같은 열쇠를 여러 봉투에 쓰되 봉투마다 절대 겹치지 않는 번호를 섞어 동일 nonce 재사용을 막습니다.",
+          "같은 열쇠로 여러 봉투를 잠그되 봉투마다 다른 번호를 섞어 논스가 겹치지 않게 한다.",
         workedExample:
-          "AES-GCM의 12-byte static IV와 64-bit sequence i=5를 왼쪽 0으로 채운 값을 XOR해 여섯 번째 record nonce를 만들고 header를 associated data로 인증합니다.",
+          "64비트 순번 i=5의 왼쪽에 0을 채워 12바이트로 맞춘 뒤 AES-GCM의 고정 IV와 XOR한다. 이렇게 여섯 번째 레코드의 논스를 구하고 헤더는 추가 데이터로 인증한다.",
         boundary:
           "Counter reset과 같은 key 재사용은 위험하며 padding도 packet length·timing·endpoint metadata를 완전히 숨기지 않습니다.",
       },
@@ -79152,9 +79152,9 @@ export const ARTICLE_LEARNING: Readonly<
         id: "tls13-hkdf-key-schedule",
         sectionId: "key-schedule",
         intuition:
-          "하나의 원재료 secret에 용도 label을 붙여 client/server·handshake/application용 열쇠를 서로 다른 서랍에 나누는 절차입니다.",
+          "한 비밀값에서 키를 만들 때 용도 이름을 붙인다. 클라이언트와 서버, 핸드셰이크와 애플리케이션에 쓸 열쇠를 서랍마다 나누어 두는 셈이다.",
         workedExample:
-          "같은 PRK에서 c hs traffic과 s ap traffic label·transcript context를 사용하면 별도 secret과 AEAD key가 나옵니다.",
+          "같은 PRK를 넣어도 c hs traffic과 s ap traffic처럼 용도 이름과 협상 기록을 구분하면 서로 다른 비밀값과 AEAD 키가 나온다.",
         boundary:
           "Key separation은 약한 PSK나 endpoint memory 노출을 고치지 않습니다. KeyUpdate 뒤 이전 키를 지우면 과거는 보호하지만 현재 traffic secret 노출 뒤의 미래는 새 비대칭 handshake 없이는 회복하지 못합니다.",
       },
@@ -79162,22 +79162,22 @@ export const ARTICLE_LEARNING: Readonly<
     conceptStages: [
       {
         label: "00 Byte 경계",
-        relation: "Wire message와 transcript의 실제 hash 입력을 확정",
+        relation: "전송할 메시지와 협상 기록의 해시에 들어가는 바이트를 정한다.",
         concepts: ["bit-byte"],
       },
       {
         label: "01 Channel 합의",
-        relation: "Identity·parameter·shared secret을 transcript에 결합",
+        relation: "협상 기록으로 상대의 신원과 연결 조건, 공유 비밀값을 함께 확인한다.",
         concepts: ["tls13-secure-channel", "tls13-transcript-authentication"],
       },
       {
         label: "02 Key 분리",
-        relation: "PSK·ECDHE에서 역할·시점별 traffic secret을 파생",
+        relation: "PSK와 ECDHE 결과로부터 역할과 시점에 맞는 비밀값을 얻는다.",
         concepts: ["tls13-hkdf-key-schedule"],
       },
       {
         label: "03 Record 보호",
-        relation: "방향별 key·IV·sequence로 AEAD record를 보호",
+        relation: "방향별 키와 IV, 순번을 써서 AEAD로 레코드를 보호한다.",
         concepts: ["tls13-aead-record-nonce"],
       },
     ],
@@ -79185,7 +79185,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "TLS 1.3에서 handshake protocol과 record protocol이 각각 맡는 책임과 어느 순서로 연결되는지 설명하세요.",
+          "TLS 1.3의 핸드셰이크와 레코드 프로토콜은 각자 무엇을 맡고 어떤 순서로 이어지는가?",
         answerChecklist: [
           "handshake authentication·negotiation",
           "shared keying material",
@@ -79213,7 +79213,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "ClientHello의 ALPN 한 byte가 바뀌었을 때 transcript hash, CertificateVerify와 Finished 검증이 어떻게 반응하는지 추적하세요.",
+          "ClientHello에서 ALPN 한 바이트가 달라지면 협상 기록의 해시와 CertificateVerify, Finished의 검증 결과는 각각 어떻게 달라지는가?",
         answerChecklist: [
           "serialized bytes change",
           "transcript hash changes",
@@ -79227,9 +79227,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "같은 traffic IV에서 record sequence 5와 6의 nonce가 달라지는 계산과 nonce 재사용이 위험한 이유를 설명하세요.",
+          "같은 IV에 순번 5와 6을 적용하면 논스는 어떻게 달라지는가? 같은 키로 논스를 다시 쓰면 안 되는 이유는 무엇인가?",
         answerChecklist: [
-          "64-bit sequence를 IV 길이로 왼쪽 0 채움",
+          "64비트 순번의 왼쪽에 0을 채워 IV와 길이를 맞춘다.",
           "IV XOR",
           "distinct counters",
           "same-key nonce uniqueness",
@@ -79241,7 +79241,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "HKDF-Extract와 HKDF-Expand-Label이 각각 무엇을 만들며 label과 transcript context가 필요한 이유를 설명하세요.",
+          "HKDF-Extract와 HKDF-Expand-Label은 각각 무엇을 만드는가? 용도 이름과 협상 기록은 왜 필요한가?",
         answerChecklist: [
           "IKM and salt",
           "PRK",
@@ -79255,7 +79255,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "TLS record padding을 적용해도 외부 관찰자에게 남는 정보와 줄일 수 있는 정보를 구분하세요.",
+          "TLS 레코드에 패딩을 넣으면 어떤 정보를 줄일 수 있고 어떤 정보는 여전히 밖에서 보이는가?",
         answerChecklist: [
           "content hidden",
           "inner type hidden",
@@ -79347,42 +79347,42 @@ export const ARTICLE_LEARNING: Readonly<
         title: "RFC 9846 — TLS 1.3",
         href: "https://www.rfc-editor.org/rfc/rfc9846.html",
         problem:
-          "신뢰할 수 없는 network 위에서 낮은 handshake latency와 현대적인 authenticated secure channel을 함께 정의하는 문제",
+          "신뢰할 수 없는 네트워크에서 핸드셰이크 지연을 줄이면서 상대를 인증하고 통신을 보호하려면 어떻게 해야 하는가?",
         contribution:
-          "Handshake state machine, transcript authentication, AEAD-only record protection, HKDF key schedule과 0-RTT mode를 표준화",
+          "핸드셰이크의 상태 변화, 협상 기록 인증, AEAD만 쓰는 레코드 보호 방식, HKDF 키 스케줄과 0-RTT 동작을 표준으로 정했다.",
         assumptions:
-          "Reliable ordered transport, 지원 cipher·signature·group, certificate 또는 PSK trust와 endpoint key 보호가 있다는 전제",
+          "전송 계층이 순서와 신뢰성을 보장하고 양쪽이 암호와 서명, 그룹을 지원해야 한다. 신뢰할 인증서 또는 PSK가 있어야 하며 끝점에서 키를 보호해야 한다.",
         evidenceScope:
-          "TLS 1.3 wire protocol과 security considerations의 normative 범위",
+          "TLS 1.3의 전송 규칙과 보안상 고려 사항을 다룬다.",
         notClaim:
-          "모든 application의 hostname·authorization·replay policy나 traffic-analysis 저항을 자동 보장한다는 뜻은 아님",
+          "애플리케이션별 호스트 이름과 권한, 재전송 처리 정책을 모두 정하거나 트래픽 분석을 막아 주지는 않는다.",
         sectionId: "paper-rfc9846",
       },
       {
         title: "RFC 9525 — Service Identity in TLS",
         href: "https://www.rfc-editor.org/rfc/rfc9525.html",
         problem:
-          "서버가 제시한 인증서 이름에 끌려가지 않고 클라이언트가 의도한 application service를 검증하는 문제",
+          "클라이언트가 처음 접속하려던 서비스와 인증서에 적힌 이름이 일치하는지 어떻게 확인할까?",
         contribution:
-          "참조 식별자를 독립적으로 만들고 subjectAltName의 DNS-ID·IP-ID 등 제시 식별자와 비교하는 규칙을 정의",
+          "클라이언트가 참조 식별자를 독립적으로 만들고 인증서 subjectAltName의 DNS-ID나 IP-ID 등과 대조하는 규칙을 정한다.",
         assumptions:
-          "Application protocol이 URL·설정 등 신뢰할 입력에서 적절한 참조 식별자를 만든다는 전제",
+          "애플리케이션 프로토콜이 URL이나 설정 등 신뢰할 수 있는 입력으로 적절한 참조 식별자를 만든다고 가정한다.",
         evidenceScope:
-          "PKIX 인증서를 쓰는 TLS application service identity 검증 범위",
+          "PKIX 인증서를 쓰는 TLS 애플리케이션에서 서비스의 신원을 확인하는 방법을 다룬다.",
         notClaim:
-          "인증서 경로·폐기·application authorization의 모든 정책을 이 문서 하나가 정의한다는 뜻은 아님",
+          "인증서 경로와 폐기, 애플리케이션 권한에 관한 모든 정책을 이 문서 하나로 정할 수는 없다.",
         sectionId: "paper-rfc9525",
       },
       {
         title: "RFC 5869 — HKDF",
         href: "https://www.rfc-editor.org/rfc/rfc5869.html",
         problem:
-          "다양한 input key material에서 context별 output keying material을 안전하게 파생하는 공통 primitive가 필요한 문제",
+          "여러 종류의 입력 재료에서 용도에 맞는 키 재료를 안전하게 얻으려면 어떤 공통 연산이 필요한가?",
         contribution:
-          "HMAC 기반 Extract와 Expand의 입력·길이·info 계약을 표준화",
+          "HMAC을 이용하는 Extract와 Expand에 넣을 값과 길이, 부가 정보인 info의 규칙을 정한다.",
         assumptions:
-          "안전한 hash/HMAC과 적절한 salt·entropy·output length를 사용한다는 전제",
-        evidenceScope: "Generic HKDF primitive와 test vector 범위",
+          "안전한 해시와 HMAC을 쓰고 솔트와 엔트로피, 출력 길이가 적절하다고 가정한다.",
+        evidenceScope: "범용 HKDF의 연산과 시험 벡터를 다룬다.",
         notClaim:
           "TLS-specific label tree나 약한 PSK의 entropy, endpoint compromise를 HKDF 자체가 해결한다는 뜻은 아님",
         sectionId: "paper-rfc5869",
@@ -79391,33 +79391,33 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "p2p/quic-fundamentals": {
     coreIdea:
-      "QUIC은 UDP 위에서 connection·packet·stream·recovery·flow/congestion state를 userspace가 소유하고 TLS 1.3 secret으로 packet을 보호해 handshake, multiplexing과 migration을 한 transport에 결합합니다.",
+      "QUIC은 UDP 위에 연결과 패킷, 스트림을 만들고 사용자 공간에서 손실 복구와 흐름·혼잡 제어를 맡는다. TLS 1.3에서 얻은 비밀값으로 패킷을 보호하고 핸드셰이크와 다중 전송, 경로 이동을 한 연결에서 처리한다.",
     assumedKnowledge: [
       {
         id: "bit-byte",
-        role: "Packet field와 stream offset을 byte sequence와 integer encoding으로 읽습니다.",
+        role: "패킷 항목과 스트림 안의 위치를 바이트열과 정수 표기로 읽는다.",
       },
       {
         id: "tls13-secure-channel",
-        role: "QUIC이 재사용하는 TLS handshake authentication과 traffic-secret 경계를 제공합니다.",
+        role: "QUIC이 쓰는 TLS 핸드셰이크 인증과 통신용 비밀값의 역할을 설명한다.",
       },
     ],
     introducedHere: [
       {
         id: "quic-transport-state",
-        role: "UDP가 제공하지 않는 reliability·recovery·congestion·security 상태의 owner를 설명합니다.",
+        role: "UDP가 맡지 않는 안정성 확보와 손실 복구, 혼잡 제어와 보안을 누가 관리하는지 구분한다.",
       },
       {
         id: "quic-packet-number-space",
-        role: "Initial·Handshake·Application Data의 ACK와 key stage를 분리합니다.",
+        role: "Initial과 Handshake, Application Data에서 ACK와 키 적용 단계를 나눈다.",
       },
       {
         id: "quic-stream-flow-control",
-        role: "Stream offset 재조립과 stream/connection receive credit을 계산합니다.",
+        role: "스트림에서 바이트를 제자리에 놓고 스트림과 연결 전체의 수신 허용량을 계산한다.",
       },
       {
         id: "quic-connection-id-path-validation",
-        role: "주소 변경 뒤 state lookup과 새 path reachability 검증을 구분합니다.",
+        role: "주소가 바뀔 때 연결 상태를 찾는 일과 새 경로에서 응답을 확인하는 일을 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -79425,62 +79425,62 @@ export const ARTICLE_LEARNING: Readonly<
         id: "quic-transport-state",
         sectionId: "overview",
         intuition:
-          "UDP 봉투를 쓰되 도착 확인·재전송·혼잡 조절·여러 대화방과 암호화를 application 가까운 userspace가 모두 관리하는 운송 체계입니다.",
+          "UDP로 데이터를 보내되 앱 가까이에 있는 사용자 공간에서 도착 확인과 재전송, 혼잡 조절, 여러 대화와 암호화를 관리한다.",
         workedExample:
-          "모바일 앱의 stream 0 offset 100–199를 packet 18에 넣어 보낸 뒤 ACK range에서 빠지면 같은 frame bytes를 새 packet 25에 싣고 congestion window를 조정합니다.",
+          "앱의 스트림 0에서 100~199번을 패킷 18에 담아 보냈는데 ACK 범위에서 빠졌다. 손실로 판단하면 같은 프레임 정보를 새 패킷 25에 담고 혼잡 윈도를 조정한다.",
         boundary:
-          "UDP라는 이유만으로 빠르지 않으며 userspace crypto·packet processing 비용, shared congestion와 network 차단이 남습니다.",
+          "UDP를 쓴다고 항상 빠르지는 않다. 사용자 공간의 암호 연산과 패킷 처리 비용, 공유하는 혼잡 제어와 네트워크 차단이 남는다.",
       },
       {
         id: "quic-packet-number-space",
         sectionId: "handshake",
         intuition:
-          "아직 열쇠가 다른 준비 단계의 송장 번호를 본 운송 단계의 송장 번호와 섞지 않는 별도 장부입니다.",
+          "준비 단계와 본 전송에서 서로 다른 키를 쓸 때 수신 확인을 혼동하지 않도록 번호를 따로 매긴다.",
         workedExample:
-          "api.example 새 연결의 Initial packet 2와 Handshake packet 2는 서로 다른 space이므로 ACK와 loss state도 독립적으로 해석합니다. 0-RTT와 1-RTT는 Application Data space를 공유합니다.",
+          "api.example에 처음 연결할 때 Initial 2번과 Handshake 2번은 서로 다른 번호 공간에 있어 ACK와 손실도 따로 판단한다. 0-RTT와 1-RTT는 Application Data의 번호 공간을 공유한다.",
         boundary:
-          "Packet-number space는 stream ordering과 다르며 Initial protection은 공개 input으로 파생돼 server authentication을 주지 않습니다.",
+          "패킷 번호와 스트림 안의 순서는 다르다. Initial 단계의 키는 공개 입력에서 나오므로 서버 인증을 제공하지 않는다.",
       },
       {
         id: "quic-stream-flow-control",
         sectionId: "streams",
         intuition:
-          "여러 대화방의 빠진 문장만 그 방에서 기다리고, receiver가 방별·전체 수용 가능한 byte와 방 개수를 credit으로 알립니다.",
+          "한 대화에서 빠진 내용은 그 대화에서만 기다린다. 수신자는 대화별·전체 바이트 한도와 열 수 있는 대화 수를 알린다.",
         workedExample:
-          "Stream 0의 credit 1000 byte, connection credit 300 byte가 남으면 sender가 새로 보낼 수 있는 대화 텍스트는 최대 300 byte입니다.",
+          "스트림 0에 1000바이트, 연결 전체에 300바이트가 남았다면 새로 보낼 대화 내용은 최대 300바이트다.",
         boundary:
-          "Flow control은 receiver memory를 보호하고 congestion control은 network를 보호합니다. 독립 stream도 connection congestion·CPU·MAX_DATA를 공유합니다.",
+          "흐름 제어는 수신자의 메모리를 보호하고 혼잡 제어는 네트워크를 보호한다. 별도 스트림도 혼잡 제어와 CPU, MAX_DATA를 공유한다.",
       },
       {
         id: "quic-connection-id-path-validation",
         sectionId: "migration",
         intuition:
-          "전화번호가 바뀌어도 대화 ID로 상태를 찾되 새 주소로 challenge가 돌아오는지 확인한 뒤 그 길을 신뢰합니다.",
+          "주소가 바뀌면 연결 ID로 상태를 찾고 새 주소로 보낸 확인 요청에 맞는 답이 돌아오는지 검사한다.",
         workedExample:
-          "Wi-Fi 주소 192.0.2.10:51000에서 LTE 주소 198.51.100.20:62000으로 바뀌면 CID로 같은 state를 찾고 8-byte PATH_CHALLENGE의 동일 response를 받은 뒤 path를 validated로 전환합니다.",
+          "와이파이 주소 192.0.2.10:51000에서 LTE 주소 198.51.100.20:62000으로 바뀌면 CID로 같은 연결을 찾는다. PATH_CHALLENGE의 8바이트와 같은 답을 받은 뒤 경로를 확인한 것으로 표시한다.",
         boundary:
-          "Path validation은 return reachability이지 user identity 인증이 아니며 CID 재사용은 서로 다른 path를 link할 privacy risk가 있습니다.",
+          "경로를 확인해도 사용자의 신원은 따로 인증해야 한다. 같은 CID를 계속 쓰면 다른 경로의 통신이 같은 사용자와 연결될 위험이 있다.",
       },
     ],
     conceptStages: [
       {
         label: "00 선수 경계",
-        relation: "Wire bytes와 TLS secure-channel 속성을 준비",
+        relation: "전송 바이트와 TLS 보안 채널의 특성을 살핀다.",
         concepts: ["bit-byte", "tls13-secure-channel"],
       },
       {
         label: "01 Packet 상태",
-        relation: "UDP 위 packet·frame·ACK·encryption stage를 구성",
+        relation: "UDP 위에서 패킷과 프레임, ACK, 암호화 단계를 구성한다.",
         concepts: ["quic-transport-state", "quic-packet-number-space"],
       },
       {
         label: "02 Stream 제어",
-        relation: "Offset ordering과 receiver credit으로 multiplexing을 제한",
+        relation: "바이트 순서와 수신 허용량으로 여러 스트림의 전송을 조절한다.",
         concepts: ["quic-stream-flow-control"],
       },
       {
         label: "03 Path 변화",
-        relation: "Connection identity를 주소에서 분리하고 새 path를 검증",
+        relation: "연결의 식별자와 주소를 구분하고 새 경로를 검증한다.",
         concepts: ["quic-connection-id-path-validation"],
       },
     ],
@@ -79488,7 +79488,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "UDP가 QUIC에 제공하는 기능과 QUIC endpoint가 직접 구현해야 하는 기능을 packet 한 개의 흐름으로 구분하세요.",
+          "한 패킷의 흐름에서 UDP와 양쪽 QUIC 구현은 각각 무엇을 맡을까?",
         answerChecklist: [
           "UDP datagram demux/checksum",
           "QUIC packet number",
@@ -79503,7 +79503,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Stream A의 중간 frame이 유실되어도 Stream B가 진행할 수 있는 이유와 여전히 공유하는 자원을 설명하세요.",
+          "스트림 A에서 중간 프레임을 잃어도 스트림 B를 전달할 수 있는 이유와 여전히 공유하는 자원은 무엇일까?",
         answerChecklist: [
           "stream ID and offset",
           "per-stream ordered delivery",
@@ -79517,7 +79517,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Initial·Handshake·Application Data packet-number space가 분리되는 이유와 같은 packet number 2가 충돌하지 않는 이유를 설명하세요.",
+          "Initial과 Handshake, Application Data에서 번호를 따로 매기는 이유는 무엇일까? 두 공간에 2번이 있어도 왜 구분할 수 있을까?",
         answerChecklist: [
           "independent spaces",
           "encryption levels",
@@ -79531,7 +79531,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Stream credit 1,000 byte와 connection credit 300 byte가 남았을 때 보낼 수 있는 새 data를 계산하고 retransmission 처리 차이를 말하세요.",
+          "스트림에 1,000바이트, 연결에 300바이트가 남았을 때 새 데이터와 재전송은 각각 어떻게 셀까?",
         answerChecklist: [
           "minimum credit",
           "300 bytes",
@@ -79545,7 +79545,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Wi-Fi에서 LTE로 바뀐 뒤 connection ID와 PATH_CHALLENGE/RESPONSE가 각각 맡는 책임을 설명하세요.",
+          "와이파이에서 LTE로 바뀌면 연결 ID와 PATH_CHALLENGE·PATH_RESPONSE가 각각 무엇을 확인할까?",
         answerChecklist: [
           "state lookup",
           "4-tuple change",
@@ -79559,7 +79559,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "QUIC Initial packet protection이 server 인증이나 진짜 기밀성을 제공하지 않는 이유를 설명하세요.",
+          "QUIC의 Initial 패킷 보호가 서버 인증이나 실질적인 기밀성을 보장하지 못하는 이유는 무엇일까?",
         answerChecklist: [
           "public version salt",
           "client-chosen DCID",
@@ -79573,7 +79573,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "한 stream이 receive credit을 모두 점유하는 slow-consumer workload에서 memory·fairness·throughput release gate를 설계하세요.",
+          "한 스트림의 느린 수신자가 허용량을 다 쓸 때 배포 전에 메모리와 공정성, 처리량을 어떻게 시험할까?",
         answerChecklist: [
           "per-stream credit",
           "connection MAX_DATA",
@@ -79589,7 +79589,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "NAT rebinding과 active migration을 구분하면서 address spoofing·CID linkability를 막는 path 정책을 작성하세요.",
+          "NAT의 주소 재할당과 사용자의 경로 이동을 구분하면서 잘못된 주소와 CID 재사용으로 생기는 개인정보 노출을 어떻게 줄일까?",
         answerChecklist: [
           "4-tuple observation",
           "CID state lookup",
@@ -79605,7 +79605,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "QUIC 0-RTT API에서 TLS replay, transport parameter 변화와 anti-amplification을 함께 다루는 정책을 설계하세요.",
+          "0-RTT API에서 같은 요청을 다시 받는 문제와 전송 설정 변화, 주소 확인 전 응답량 제한을 어떻게 함께 다룰까?",
         answerChecklist: [
           "PSK early data",
           "replay boundary",
@@ -79625,7 +79625,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "TCP+TLS와 QUIC을 공정하게 비교하는 mobile benchmark를 handshake·loss·migration·CPU·fallback 조건까지 설계하세요.",
+          "모바일 환경에서 TCP와 TLS의 조합을 QUIC과 비교하려면 핸드셰이크, 손실, 이동, CPU와 대체 경로 조건을 어떻게 맞출까?",
         answerChecklist: [
           "same application payload",
           "cold/resumed split",
@@ -79649,43 +79649,43 @@ export const ARTICLE_LEARNING: Readonly<
         title: "RFC 9000 — QUIC Transport",
         href: "https://www.rfc-editor.org/rfc/rfc9000.html",
         problem:
-          "낮은 handshake latency, multiplexed streams와 address migration을 UDP 위 secure transport로 표준화하는 문제",
+          "짧은 핸드셰이크와 여러 스트림, 주소 이동을 지원하는 안전한 전송 방식을 UDP 위에 표준화해야 한다.",
         contribution:
-          "Connection·packet/frame·stream·flow control·connection ID와 migration state machine을 정의",
+          "연결과 패킷, 프레임, 스트림, 흐름 제어, 연결 ID와 이동에 따른 상태 변화를 정한다.",
         assumptions:
-          "UDP datagram path, TLS 1.3 integration, endpoint state와 network congestion feedback가 있다는 전제",
+          "UDP 데이터그램 경로와 TLS 1.3 연동, 양쪽의 연결 상태와 혼잡 피드백을 전제로 한다.",
         evidenceScope: "QUIC version 1 transport wire and state semantics",
         notClaim:
-          "모든 network·implementation에서 TCP보다 빠르거나 UDP 차단·CPU 비용이 없다는 뜻은 아님",
+          "모든 환경에서 TCP보다 빠르거나 UDP 차단과 CPU 비용이 없다는 뜻은 아니다.",
         sectionId: "paper-rfc9000",
       },
       {
         title: "RFC 9001 — Using TLS to Secure QUIC",
         href: "https://www.rfc-editor.org/rfc/rfc9001.html",
         problem:
-          "TLS 1.3 handshake를 QUIC packet·encryption level과 결합하면서 record layer 중복을 피하는 문제",
+          "TLS 1.3 핸드셰이크와 QUIC 패킷의 암호화 단계를 맞추되 레코드 계층이 중복되지 않아야 한다.",
         contribution:
-          "CRYPTO frames, Initial/Handshake/0-RTT/1-RTT key derivation과 packet/header protection을 정의",
+          "CRYPTO 프레임과 Initial·Handshake·0-RTT·1-RTT의 키 유도, 패킷 및 헤더 보호를 정의한다.",
         assumptions:
-          "RFC 9001의 TLS-to-QUIC mapping, 현재 TLS 1.3 규격 RFC 9846과 RFC 9000 transport state를 정확히 구현한다는 전제",
+          "RFC 9001의 TLS 연동과 현재 TLS 1.3 규격인 RFC 9846, RFC 9000의 전송 상태를 정확히 구현한다고 가정한다.",
         evidenceScope:
-          "TLS-to-QUIC mapping과 packet protection의 normative 범위",
+          "TLS 연동과 패킷 보호에 관한 표준 규칙으로 범위를 한정한다.",
         notClaim:
-          "Initial protection이 server authentication이거나 traffic metadata까지 숨긴다는 뜻은 아님",
+          "Initial 단계에서 서버를 인증하거나 통신의 부가 정보까지 숨긴다는 뜻은 아니다.",
         sectionId: "paper-rfc9001",
       },
       {
         title: "RFC 9002 — QUIC Loss Detection and Congestion Control",
         href: "https://www.rfc-editor.org/rfc/rfc9002.html",
         problem:
-          "QUIC ACK와 packet-number semantics에 맞는 loss recovery와 network-friendly congestion control 기준이 필요한 문제",
+          "QUIC의 ACK와 패킷 번호에 맞춰 손실을 복구하고 네트워크 혼잡을 줄이는 기준이 필요하다.",
         contribution:
-          "RTT estimation, packet/time threshold loss, PTO와 NewReno-like controller를 정의",
+          "왕복 시간 추정과 패킷·시간 임계값에 따른 손실 판단, PTO와 NewReno 계열 제어를 정의한다.",
         assumptions:
-          "ACK feedback와 timer·packet state를 유지하고 adversarial input을 방어한다는 전제",
-        evidenceScope: "QUIC recovery와 congestion-control reference algorithm",
+          "ACK 피드백과 타이머, 패킷 상태를 유지하고 잘못된 입력을 방어한다고 가정한다.",
+        evidenceScope: "QUIC 복구와 혼잡 제어의 기준 알고리즘을 확인한다.",
         notClaim:
-          "특정 workload throughput이나 모든 alternative controller 대비 우월성을 보장하는 benchmark가 아님",
+          "특정 작업의 처리량이나 다른 모든 제어 방식에 대한 우위를 보장하는 성능 시험은 아니다.",
         sectionId: "paper-rfc9002",
       },
     ],
@@ -124787,26 +124787,26 @@ export const ARTICLE_LEARNING: Readonly<
   "p2p/gossip-fundamentals": {
     entryLevel: true,
     entryNote:
-      "Broadcast·membership·mesh를 안다고 가정하지 않습니다. P0가 여덟 node의 blocks topic에 m42 하나를 보내는 사례를 끝까지 따라갑니다.",
+      "여덟 노드가 참여한 blocks 주제에 P0가 m42라는 메시지를 낸다. 이 소식이 퍼지는 과정을 따라가며 전파와 구성원 관리, 연결망의 역할을 익힌다.",
     coreIdea:
-      "Gossip은 중복을 없애는 기술이 아니라 중복 경로로 한 경로의 실패를 견디는 기술입니다. GossipSub은 mesh의 full-message 경로와 바깥의 IHAVE/IWANT 복구 경로를 검증·로컬 점수와 함께 운영합니다.",
+      "가십은 같은 소식을 여러 길로 보내 한 경로가 끊겨도 다른 길을 남긴다. GossipSub은 연결망에 본문을 보내고 바깥에서는 IHAVE와 IWANT로 누락을 복구한다. 검증 결과와 노드별 점수도 함께 관리한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "epidemic-dissemination-model",
-        role: "Push·pull의 확률적 전파와 분석 전제를 구분합니다.",
+        role: "소식을 보내거나 요청할 때 퍼질 확률과 이를 분석하는 전제를 구분한다.",
       },
       {
         id: "gossip-role-separation",
-        role: "Membership·overlay·broadcast protocol의 책임을 나눕니다.",
+        role: "구성원 관리와 연결망 복구, 소식 전달의 역할을 구분한다.",
       },
       {
         id: "gossipsub-dual-path",
-        role: "Topic mesh full message와 IHAVE/IWANT 경로를 연결합니다.",
+        role: "주제별 연결망의 본문 전달과 IHAVE·IWANT의 역할을 연결한다.",
       },
       {
         id: "gossipsub-validation-score",
-        role: "Message validation·dedup·peer score와 action을 추적합니다.",
+        role: "메시지 검증과 중복 제거, 이웃별 점수와 그에 따른 조치를 추적한다.",
       },
     ],
     conceptExplanations: [
@@ -124814,62 +124814,62 @@ export const ARTICLE_LEARNING: Readonly<
         id: "epidemic-dissemination-model",
         sectionId: "overview",
         intuition:
-          "소식을 들은 사람이 일부 이웃에게 반복해 전하면 중복이 생겨도 여러 길로 퍼집니다.",
+          "소식을 들은 사람이 몇몇 이웃에게 계속 전하면 중복이 생기더라도 여러 길로 소식이 퍼진다.",
         workedExample:
-          "P0만 m42를 아는 i0=1/8, fanout 2를 평균장 식에 넣으면 i1≈0.3186, i2≈0.6396입니다. 이는 실제 node 2.55개가 있다는 뜻이 아니라 여러 무작위 실행의 평균입니다.",
+          "P0만 m42를 아니까 i₀=1/8이다. 이웃을 두 곳씩 고른다고 두면 평균장 근사는 i₁≈0.3185, i₂≈0.6396이다. 2.55개는 여러 번 실행한 평균을 어림한 결과다. 실제 한 번의 실행에서는 정수 개의 노드가 안다.",
         boundary:
-          "Uniform random·동기 round 근사를 실제 WAN delivery SLO나 보장된 O(log N)으로 확대하지 않습니다.",
+          "균등하게 무작위로 이웃을 고르고 동시에 진행한다고 가정했다. 광역망에서 목표 전달 시간을 지키거나 O(log N) 시간에 전파된다는 보장은 없다.",
       },
       {
         id: "gossip-role-separation",
         sectionId: "protocols",
         intuition:
-          "누가 살아 있는지, 누구와 연결할지, 어떤 소식을 보낼지는 서로 다른 장부입니다.",
+          "누가 응답하는지, 누구와 연결할지, 어떤 소식을 보낼지는 따로 관리한다.",
         workedExample:
-          "P3가 느릴 때 SWIM은 suspect evidence를 만들고, HyParView는 끊긴 active 연결을 passive peer로 복구하며, Plumtree는 빠진 m42를 lazy IHAVE와 GRAFT로 복구합니다.",
+          "P3가 느릴 때 SWIM은 장애를 의심할 근거를 남긴다. HyParView는 예비 후보로 끊긴 연결을 복구한다. Plumtree는 IHAVE로 누락을 발견하고 GRAFT로 m42를 복구한다.",
         boundary:
-          "세 protocol을 하나로 합치거나 suspect를 node 사망의 증명으로 해석하지 않습니다.",
+          "세 프로토콜은 역할이 다르다. 응답 지연으로 장애를 의심해도 노드가 중단됐다고 단정할 수 없다.",
       },
       {
         id: "gossipsub-dual-path",
         sectionId: "gossipsub",
         intuition:
-          "가까운 배달망에는 본문을 보내고 바깥에는 물건 번호를 알려 필요할 때 요청하게 합니다.",
+          "연결망 안에는 본문을 보내고 바깥에는 메시지 번호를 알려 필요한 쪽이 요청하게 한다.",
         workedExample:
-          "P0는 mesh의 P1·P2·P3에 full m42를 보내고, non-mesh P4·P5에는 IHAVE(m42)를 보냅니다. P4는 처음 본 ID라면 IWANT(m42)으로 본문을 요청합니다.",
+          "P0는 P1·P2·P3에 m42 본문을 보낸다. 그림에서는 P1과 P3이 각각 P4와 P5에 IHAVE(m42)를 보낸다. 처음 보는 ID라면 P4가 IWANT(m42)로 본문을 요청한다.",
         boundary:
-          "IHAVE 수신이 본문 availability·remote response·완전 전달을 보장하지 않습니다.",
+          "IHAVE를 받아도 본문을 구할 수 있을지, 상대가 답할지, 모두에게 전달될지는 알 수 없다.",
       },
       {
         id: "gossipsub-validation-score",
         sectionId: "reliability",
         intuition:
-          "메시지 검사 결과와 peer 행동 기록으로 다음 연결 action을 정하지만 사람의 정직 확률로 읽지 않습니다.",
+          "메시지 검사 결과와 이웃의 행동 기록으로 다음 조치를 정한다. 이 점수가 사람이 정직할 확률을 나타내지는 않는다.",
         workedExample:
-          "P4는 m42의 크기·topic과 중복 여부를 먼저 보고, signature·application 검증이 실패하면 전파 전에 reject해 P1의 해당 score component와 이유를 기록합니다.",
+          "P4는 m42의 크기와 주제, 중복을 먼저 확인한다. 서명이나 응용 규칙 검증에 실패하면 전파하기 전에 거절하고 P1의 관련 점수 항목과 판단 이유를 기록한다.",
         boundary:
-          "Score 하나는 Sybil 방지 증명이나 application validity를 대신하지 않으며 false positive를 측정해야 합니다.",
+          "점수 하나로 시빌 방어나 메시지 유효성을 증명할 수 없다. 정상인데 잘못 배제한 경우도 측정해야 한다.",
       },
     ],
     conceptStages: [
       {
         label: "01 spread",
-        relation: "확률적 중복과 여러 전달 경로를 봅니다.",
+        relation: "무작위 전파에서 중복과 여러 전달 경로가 생기는 과정을 본다.",
         concepts: ["epidemic-dissemination-model"],
       },
       {
         label: "02 separate",
-        relation: "Membership·overlay·broadcast 책임을 나눕니다.",
+        relation: "구성원 관리와 연결망 유지, 소식 전달을 구분한다.",
         concepts: ["gossip-role-separation"],
       },
       {
         label: "03 deliver",
-        relation: "Mesh와 gossip path로 message를 전달합니다.",
+        relation: "연결망 안팎의 경로로 메시지를 전달한다.",
         concepts: ["gossipsub-dual-path"],
       },
       {
         label: "04 operate",
-        relation: "Validation·score·resource를 함께 운영합니다.",
+        relation: "검증 결과와 점수, 자원 사용을 함께 관리한다.",
         concepts: ["gossipsub-validation-score"],
       },
     ],
@@ -124877,11 +124877,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Flooding·spanning tree·gossip의 전달 경로와 비용 차이를 설명하세요.",
+          "플러딩과 전체를 잇는 트리, 가십은 전달 경로와 비용이 어떻게 다를까?",
         answerChecklist: [
-          "flooding 중복",
-          "tree 링크 취약",
-          "gossip 일부 peer",
+          "플러딩의 중복 전송",
+          "트리 연결이 끊길 때의 영향",
+          "가십에서 일부 이웃 선택",
           "확률적 중복",
           "복구 경로",
           "중앙 방송자 없음",
@@ -124892,14 +124892,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Push·pull·push-pull이 정보를 교환하는 방향과 보완 관계를 구분하세요.",
+          "push와 pull은 각각 어느 쪽이 먼저 연락하며 두 방식을 합치면 어떻게 보완할 수 있을까?",
         answerChecklist: [
-          "push informed 송신",
-          "pull uninformed 질의",
+          "push는 소식을 아는 쪽에서 전송",
+          "pull은 모르는 쪽에서 요청",
           "push-pull 결합",
           "중복",
           "peer sampling",
-          "loss·partition 한계",
+          "손실과 네트워크 단절의 한계",
         ],
         requiredConcepts: ["epidemic-dissemination-model"],
         sectionId: "overview",
@@ -124907,7 +124907,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "SWIM·HyParView·Plumtree가 각각 해결하는 문제를 한 줄씩 설명하세요.",
+          "SWIM과 HyParView, Plumtree는 각각 어떤 문제를 다룰까?",
         answerChecklist: [
           "SWIM failure suspicion",
           "membership dissemination",
@@ -124922,7 +124922,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "GossipSub publish에서 full message와 IHAVE/IWANT의 흐름을 추적하세요.",
+          "GossipSub에서 발행한 본문과 IHAVE·IWANT는 각각 어떤 길로 오갈까?",
         answerChecklist: [
           "topic mesh",
           "full message",
@@ -124937,7 +124937,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "GRAFT·PRUNE과 D·Dlo·Dhi가 mesh를 어떻게 조정하는지 설명하세요.",
+          "GRAFT와 PRUNE, D·Dlo·Dhi는 주제별 연결망을 어떻게 조정할까?",
         answerChecklist: [
           "heartbeat",
           "degree lower bound",
@@ -124952,7 +124952,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "수신 message의 제한·dedup·validation·score action 순서를 작성하세요.",
+          "받은 메시지에 대한 제한 검사와 중복 제거, 유효성 검증과 점수에 따른 처리는 어떤 순서로 진행될까?",
         answerChecklist: [
           "frame·size·topic",
           "message ID dedup",
@@ -124967,14 +124967,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "단순 epidemic 식을 partition과 degree-limited overlay에 적용할 수 없는 이유를 분석하세요.",
+          "네트워크가 갈라지거나 연결 수가 제한돼 있을 때 단순한 전파 모형을 그대로 쓰기 어려운 이유는 무엇일까?",
         answerChecklist: [
-          "uniform sampling 위반",
-          "independence 위반",
-          "동기 round 위반",
+          "균등 선택 가정 위반",
+          "독립성 가정 위반",
+          "동시 진행 가정 위반",
           "partition unreachable",
-          "degree 제한",
-          "실측 delivery 필요",
+          "연결 수 제한",
+          "실제 전달률 측정",
         ],
         requiredConcepts: ["epidemic-dissemination-model"],
         sectionId: "overview",
@@ -124982,9 +124982,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Mesh degree를 높일 때 delivery와 resource trade-off를 paired 실험으로 설계하세요.",
+          "연결 수를 늘릴 때 전파 효과와 자원 사용량을 같은 조건에서 어떻게 비교할까?",
         answerChecklist: [
-          "같은 topology·traffic",
+          "같은 연결 구조와 통신량",
           "delivery p95/p99",
           "미전달률",
           "full bytes",
@@ -124999,7 +124999,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Low-volume honest peer가 score decay로 배제되는 false positive를 완화하세요.",
+          "전송량이 적은 정상 노드가 시간이 지나면서 점수가 낮아져 잘못 배제되는 일을 어떻게 줄일까?",
         answerChecklist: [
           "score components",
           "decay",
@@ -125015,9 +125015,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Partition·slow validator·ID collision·spam·Sybil-colocation release matrix를 설계하세요.",
+          "네트워크 단절과 느린 검증, ID 충돌, 스팸과 시빌 노드 쏠림에 대비해 배포 전 어떤 방어 시험을 구성할까?",
         answerChecklist: [
-          "다섯 failure class",
+          "다섯 가지 장애 유형",
           "typed validation outcome",
           "delivery·duplicate",
           "bounded memory",
@@ -125036,75 +125036,75 @@ export const ARTICLE_LEARNING: Readonly<
           "Demers et al. — Epidemic Algorithms for Replicated Database Maintenance",
         href: "https://www.cs.cornell.edu/home/rvr/papers/flowgossip.pdf",
         problem:
-          "분산 replica의 update를 중앙 coordinator 없이 결국 수렴시켜야 합니다.",
+          "중앙에서 조정하는 주체 없이 분산된 복제본의 갱신 결과가 결국 같아져야 한다.",
         contribution:
-          "Anti-entropy와 rumor mongering의 epidemic dissemination 구조를 분석합니다.",
+          "복제본의 차이를 맞추는 방식과 소문처럼 갱신을 전하는 방식의 확산 구조를 분석한다.",
         assumptions:
-          "논문의 replica·peer sampling·failure model과 평가 환경을 따릅니다.",
+          "논문의 복제본과 이웃 선택, 장애 모형과 평가 환경을 전제로 한다.",
         evidenceScope:
-          "Gossip 전파의 역사적 모델과 확률적 직관에만 사용합니다.",
+          "가십 전파의 초기 모형과 확률적 직관을 설명하는 데만 쓴다.",
         notClaim:
-          "Modern pub/sub의 exact parameter·보안·delivery latency SLO를 보장하지 않습니다.",
+          "현대 발행·구독 시스템의 정확한 설정값과 보안, 목표 전달 시간까지 보장하지 않는다.",
         sectionId: "paper-epidemic",
       },
       {
         title: "Das, Gupta & Motivala — SWIM",
         href: "https://www.cs.cornell.edu/projects/Quicksilver/public_pdfs/SWIM.pdf",
         problem:
-          "큰 process group에서 scalable failure detection과 membership 전파가 필요합니다.",
+          "큰 프로세스 집단에서도 장애를 감지하고 구성원 정보를 퍼뜨려야 한다.",
         contribution:
-          "Random probe·indirect ping과 infection-style dissemination을 분리해 설계합니다.",
+          "무작위 확인과 간접 질의를 구성원 정보의 전파와 나눠 설계한다.",
         assumptions:
-          "논문의 cluster network·timeout·failure model과 실험 범위를 따릅니다.",
+          "논문에서 쓴 클러스터 네트워크와 응답 기한, 장애 모형과 실험 범위를 따른다.",
         evidenceScope:
-          "SWIM membership과 failure-suspicion 역할을 설명하는 데만 사용합니다.",
+          "SWIM의 구성원 관리와 장애 의심 판단을 설명하는 데만 쓴다.",
         notClaim:
-          "Permissionless WAN이나 GossipSub message delivery를 그대로 보장하지 않습니다.",
+          "누구나 참여하는 광역망이나 GossipSub에서 메시지 전달을 그대로 보장하지는 않는다.",
         sectionId: "paper-swim",
       },
       {
         title: "Leitão, Pereira & Rodrigues — HyParView",
         href: "https://joaoleitao.org/pdf/HyParView.pdf",
         problem:
-          "대규모 failure 뒤에도 적은 연결 수로 broadcast가 쓸 overlay를 복구해야 합니다.",
+          "대규모 장애 뒤에도 적은 수의 연결로 소식을 퍼뜨릴 연결망을 복구해야 한다.",
         contribution:
-          "Small active view와 larger passive view를 나누고 끊긴 active peer를 승격으로 대체합니다.",
+          "작은 활성 목록과 더 큰 예비 목록을 두고 활성 연결이 끊기면 예비 후보를 올린다.",
         assumptions:
-          "논문의 partial-view protocol과 failure·network 실험 조건을 따릅니다.",
+          "논문의 부분 목록 기반 프로토콜과 장애·네트워크 실험 조건을 따른다.",
         evidenceScope:
-          "Membership 위에 구성하는 overlay의 연결 복구 역할을 설명하는 데만 사용합니다.",
+          "구성원 목록을 바탕으로 연결망을 복구하는 역할만 설명한다.",
         notClaim:
-          "Message validity·GossipSub delivery SLO·모든 WAN에서의 회복 시간을 보장하지 않습니다.",
+          "메시지의 유효성이나 GossipSub의 전달 목표, 모든 광역망에서의 회복 시간을 보장하지 않는다.",
         sectionId: "paper-hyparview",
       },
       {
         title: "libp2p Specifications — Episub·Plumtree",
         href: "https://github.com/libp2p/specs/blob/master/pubsub/gossipsub/episub.md",
         problem:
-          "빠른 eager broadcast 경로가 끊겼을 때 lazy 요약으로 누락을 발견하고 복구해야 합니다.",
+          "본문 전달 경로가 끊겼을 때 다른 경로의 요약으로 누락을 발견하고 복구해야 한다.",
         contribution:
-          "Eager full message·lazy IHAVE와 missing message를 고치는 GRAFT 흐름을 설명합니다.",
+          "본문을 즉시 보내는 경로와 IHAVE로 요약을 보내는 경로, GRAFT로 누락을 고치는 과정을 설명한다.",
         assumptions:
-          "Episub 문서의 Plumtree 문맥과 message cache·peer 상태를 따릅니다.",
+          "Episub 문서의 Plumtree 동작과 메시지 저장 상태, 이웃 상태를 전제로 한다.",
         evidenceScope:
-          "Plumtree broadcast의 eager/lazy 복구 흐름에만 사용합니다.",
+          "Plumtree가 본문과 요약 경로를 활용해 복구하는 과정에만 쓴다.",
         notClaim:
-          "Plumtree GRAFT를 GossipSub mesh GRAFT와 같은 state transition으로 취급하지 않습니다.",
+          "Plumtree의 GRAFT와 GossipSub의 GRAFT는 서로 다른 상태를 바꾼다.",
         sectionId: "paper-plumtree",
       },
       {
         title: "libp2p GossipSub v1.1 Specification",
         href: "https://github.com/libp2p/specs/blob/master/pubsub/gossipsub/gossipsub-v1.1.md",
         problem:
-          "Topic pub/sub에서 scalable mesh와 공격 완화가 가능한 interoperable protocol이 필요합니다.",
+          "주제별 발행·구독에서 참여자가 늘어도 연결망을 유지하고 공격 영향을 줄이면서 서로 호환되는 프로토콜이 필요하다.",
         contribution:
-          "Mesh maintenance·IHAVE/IWANT·peer scoring과 threshold action을 규정합니다.",
+          "연결망 유지와 IHAVE·IWANT, 이웃별 점수와 임계값에 따른 조치를 정한다.",
         assumptions:
-          "Active candidate recommendation r8과 network별 parameter·message validator를 고정합니다.",
+          "후보 권고안 r8과 네트워크별 설정, 메시지 검증기를 고정한다.",
         evidenceScope:
-          "GossipSub v1.1 control flow와 scoring semantics에만 사용합니다.",
+          "GossipSub v1.1의 제어 흐름과 점수의 의미만 살펴본다.",
         notClaim:
-          "기본값이 모든 network에 최적이거나 peer score가 Sybil을 제거한다고 보장하지 않습니다.",
+          "기본값이 모든 네트워크에 최적이거나 점수만으로 시빌 문제를 없앤다는 보장은 없다.",
         sectionId: "paper-gossipsub",
       },
     ],
@@ -126099,30 +126099,30 @@ export const ARTICLE_LEARNING: Readonly<
   "p2p/nat-traversal": {
     entryLevel: true,
     entryNote:
-      "NAT·STUN·TURN·ICE를 안다고 가정하지 않고 Alice 10.0.0.5:5000과 Bob 192.168.1.10:6000이 서로 다른 router 뒤에서 연결하는 한 사례로 끝까지 추적합니다.",
+      "Alice의 주소는 10.0.0.5:5000, Bob의 주소는 192.168.1.10:6000이다. 서로 다른 공유기 뒤에서 연결하는 사례로 NAT와 STUN, TURN, ICE를 살펴본다.",
     coreIdea:
-      "STUN은 관측 주소를 만들고 TURN은 relay 후보를 준비하며 ICE는 실제 connectivity check와 nomination으로 경로를 고릅니다. Hole punching은 별도 마지막 프로토콜이 아니라 direct check가 NAT state를 여는 현상입니다.",
+      "STUN으로 외부에서 보이는 주소를 알아내고 TURN으로 중계 주소를 빌린다. ICE는 실제 연결을 검사하고 유효한 주소 쌍을 지명한다. 홀 펀칭은 직접 연결을 검사할 때 양쪽 NAT에 통신을 허용하는 상태가 생기는 현상이다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "nat-mapping-filtering-separation",
-        role: "주소 변환과 inbound 허용 behavior를 분리합니다.",
+        role: "주소 변환과 수신 허용을 따로 살핀다.",
       },
       {
         id: "stun-reflexive-address-discovery",
-        role: "STUN server가 관측한 transport address의 증거 범위를 설명합니다.",
+        role: "STUN 서버가 관측한 주소로 어디까지 알 수 있는지 살핀다.",
       },
       {
         id: "turn-relay-allocation-lifecycle",
-        role: "Relay address·permission·refresh·expiry state를 추적합니다.",
+        role: "중계 주소와 허가가 언제 갱신되고 만료되는지 추적한다.",
       },
       {
         id: "ice-candidate-pair-nomination",
-        role: "Candidate pair priority·connectivity check·nomination을 연결합니다.",
+        role: "후보 쌍의 우선순위와 연결 검사, 지명을 연결한다.",
       },
       {
         id: "libp2p-dcutr-hole-punch",
-        role: "Relay stream에서 simultaneous direct dial과 migration을 설명합니다.",
+        role: "중계 스트림에서 양쪽의 직접 연결 시점을 맞추고 경로를 옮기는 과정을 살펴본다.",
       },
     ],
     conceptExplanations: [
@@ -126130,57 +126130,57 @@ export const ARTICLE_LEARNING: Readonly<
         id: "nat-mapping-filtering-separation",
         sectionId: "overview",
         intuition:
-          "밖으로 보낼 때 붙는 임시 반송 주소와 그 주소로 누가 들어올 수 있는지는 서로 다른 문지기 규칙입니다.",
+          "나갈 때 붙는 반송 주소와 그 주소로 누가 들어올 수 있는지는 서로 다른 규칙으로 정한다.",
         workedExample:
-          "Alice 10.0.0.5:5000이 STUN으로 나갈 때 203.0.113.5:40000으로 mapping되고, 같은 주소로 들어오는 Bob packet은 별도의 remote endpoint filtering을 통과해야 합니다.",
+          "Alice가 10.0.0.5:5000에서 STUN 서버에 요청을 보내면 외부 주소가 203.0.113.5:40000으로 바뀐다. Bob이 그 주소로 보낸 패킷은 별도의 수신 허용 검사를 거쳐야 한다.",
         boundary:
-          "Cone·symmetric 이름 하나나 한 번의 STUN 결과만으로 모든 destination의 mapping·filtering·success를 일반화하지 않습니다.",
+          "cone이나 symmetric이라는 이름이나 STUN 결과 한 번만으로 모든 목적지에서의 주소 대응과 수신 허용, 연결 성공을 판단할 수 없다.",
       },
       {
         id: "stun-reflexive-address-discovery",
         sectionId: "stun",
         intuition:
-          "외부 관찰자에게 엽서를 보내 그 관찰자가 본 source 주소를 돌려받습니다.",
+          "외부의 관찰자에게 엽서를 보내 발신 주소가 어떻게 보이는지 묻는다.",
         workedExample:
-          "Binding request의 96-bit transaction ID와 response를 맞추고 XOR-MAPPED-ADDRESS 203.0.113.5:40000을 Alice의 server-reflexive candidate로 저장합니다.",
+          "Alice는 Binding 요청의 96비트 트랜잭션 ID로 답을 맞춘다. XOR-MAPPED-ADDRESS에 담긴 203.0.113.5:40000을 서버 반사 후보로 저장한다.",
         boundary:
-          "Basic STUN은 peer identity·relay·hole 유지·NAT type 완전 판별·direct connectivity를 보장하지 않습니다.",
+          "기본 STUN만으로 상대 신원 확인과 중계, 통신 허용 상태 유지, NAT 동작의 완전한 판별이나 직접 연결을 보장할 수 없다.",
       },
       {
         id: "turn-relay-allocation-lifecycle",
         sectionId: "turn",
         intuition:
-          "직접 배달이 막히면 중계소의 임시 사서함을 빌리고 허용한 상대의 packet만 전달받습니다.",
+          "직접 배달이 어려우면 중계소에서 임시 사서함을 빌려 허용한 상대의 패킷만 받는다.",
         workedExample:
-          "Authenticated Allocate로 Alice relay 192.0.2.44:55000의 기본 600초 allocation을 만들고 Bob IP 198.51.100.10 permission을 300초 안에 갱신합니다.",
+          "Alice는 인증을 거친 Allocate로 중계 주소 192.0.2.44:55000을 기본 600초 동안 빌린다. Bob의 IP 198.51.100.10에 대한 허가는 300초 안에 갱신한다.",
         boundary:
-          "Data 송신만으로 allocation이 refresh되지 않으며 relay latency·bandwidth·E2E identity는 별도 측정·보호가 필요합니다.",
+          "데이터 전송만으로 할당은 갱신되지 않는다. 중계 지연과 대역폭을 측정하고 양쪽의 신원을 별도로 확인해야 한다.",
       },
       {
         id: "ice-candidate-pair-nomination",
         sectionId: "ice",
         intuition:
-          "주소 후보를 점수순으로 시험하되 실제 왕복한 pair만 최종 통로로 선택합니다.",
+          "주소 쌍을 우선순위대로 검사해 실제로 패킷이 오간 쌍만 경로로 고른다.",
         workedExample:
-          "Alice·Bob의 host·server-reflexive·relay pair를 RFC priority로 정렬하고 203.0.113.5:40000↔198.51.100.10:50000 STUN check 성공 뒤 controlling agent가 nominate합니다.",
+          "Alice와 Bob의 기기 주소, 반사 주소, 중계 주소를 짝지어 RFC의 우선순위로 정렬한다. 203.0.113.5:40000과 198.51.100.10:50000의 STUN 검사가 성공하면 선택 권한을 가진 쪽이 이 쌍을 지명한다.",
         boundary:
-          "높은 pair priority는 검사 순서일 뿐 NAT 통과·낮은 RTT·영구 reachability를 보장하지 않습니다.",
+          "높은 우선순위로 먼저 검사해도 NAT를 통과하거나 왕복 시간이 짧거나 계속 응답할 수 있다는 보장은 없다.",
       },
       {
         id: "libp2p-dcutr-hole-punch",
         sectionId: "hole-punching",
         intuition:
-          "이미 연결된 relay 전화로 서로의 번호와 박자를 맞춘 뒤 동시에 직접 전화를 겁니다.",
+          "이미 연결된 중계 전화로 서로의 번호와 시점을 맞춘 뒤 양쪽이 함께 직접 전화를 건다.",
         workedExample:
-          "Connect로 observed address를 교환하고 Sync와 relay RTT 절반 timer로 TCP/QUIC simultaneous dial을 시도해 성공 connection으로 stream을 옮깁니다.",
+          "Connect로 관측한 주소를 교환하고 Sync와 중계 왕복 시간의 절반을 이용해 TCP·QUIC 직접 연결 시점을 맞춘다. 성공하면 그 연결로 스트림을 옮긴다.",
         boundary:
-          "DCUtR은 모든 NAT 성공·application authentication·relay-free liveness를 보장하지 않으며 실패 시 relay를 유지합니다.",
+          "DCUtR은 모든 NAT에서의 성공이나 응용 계층의 인증, 중계 없이 연결이 유지되는 것까지 보장하지 않는다. 실패하면 중계를 유지한다.",
       },
     ],
     conceptStages: [
       {
         label: "01 observe",
-        relation: "NAT mapping·filtering과 reflexive address를 구분합니다.",
+        relation: "NAT의 주소 대응과 수신 허용, 외부에 보이는 주소를 구분한다.",
         concepts: [
           "nat-mapping-filtering-separation",
           "stun-reflexive-address-discovery",
@@ -126188,17 +126188,17 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 fallback",
-        relation: "TURN relay allocation을 준비합니다.",
+        relation: "TURN에서 중계 주소를 빌린다.",
         concepts: ["turn-relay-allocation-lifecycle"],
       },
       {
         label: "03 select",
-        relation: "ICE check와 nomination으로 data path를 고릅니다.",
+        relation: "ICE의 연결 검사와 지명으로 데이터 경로를 고른다.",
         concepts: ["ice-candidate-pair-nomination"],
       },
       {
         label: "04 upgrade",
-        relation: "DCUtR로 relay에서 direct path를 시도합니다.",
+        relation: "DCUtR로 중계에서 직접 연결로 옮겨 본다.",
         concepts: ["libp2p-dcutr-hole-punch"],
       },
     ],
@@ -126206,7 +126206,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "두 NAT 뒤 Alice와 Bob이 candidate를 얻어 direct 또는 relay path를 선택하는 순서를 설명하세요.",
+          "서로 다른 NAT 뒤에서 Alice와 Bob은 어떤 순서로 주소 후보를 얻고 직접 경로나 중계 경로를 고를까?",
         answerChecklist: [
           "mapping/filtering",
           "STUN observed address",
@@ -126228,7 +126228,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "NAT mapping과 filtering이 답하는 질문과 cone 이름만으로 판단할 수 없는 이유를 설명하세요.",
+          "NAT의 주소 대응과 수신 허용은 무엇을 각각 정하며 cone이라는 이름만으로는 왜 부족할까?",
         answerChecklist: [
           "private-to-public mapping",
           "destination dependence",
@@ -126244,7 +126244,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "STUN Binding request/response에서 transaction과 XOR-MAPPED-ADDRESS의 증거 범위를 설명하세요.",
+          "STUN Binding 요청과 답을 어떻게 맞추고 XOR-MAPPED-ADDRESS에서 무엇을 알 수 있을까?",
         answerChecklist: [
           "Binding request",
           "96-bit transaction ID",
@@ -126261,7 +126261,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "TURN allocation·permission·refresh·expiry가 relay traffic을 어떻게 제한하는지 설명하세요.",
+          "TURN 주소 할당과 허가, 갱신과 만료는 중계할 수 있는 통신을 어떻게 제한할까?",
         answerChecklist: [
           "authenticated Allocate",
           "relayed address",
@@ -126278,7 +126278,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "G와 D가 주어진 ICE pair priority 식의 정렬 의미와 비보장 범위를 설명하세요.",
+          "G와 D로 구한 ICE 주소 쌍의 우선순위는 어떤 순서를 정하며 무엇을 보장하지 않을까?",
         answerChecklist: [
           "2^32 min",
           "2 max",
@@ -126295,7 +126295,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Libp2p DCUtR의 Connect·Sync·RTT timer·direct migration과 실패 fallback을 설명하세요.",
+          "libp2p DCUtR에서 Connect와 Sync, 왕복 시간으로 직접 연결 시점을 맞춘 뒤 성공과 실패에 따라 어느 경로를 쓸까?",
         answerChecklist: [
           "existing relay",
           "observed addresses",
@@ -126312,7 +126312,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Destination-dependent mapping·strict filtering·stale address·packet loss를 분리하는 hole-punch fixture를 설계하세요.",
+          "목적지별 주소 차이와 엄격한 수신 제한, 낡은 주소와 패킷 손실을 구분하려면 어떤 모의 연결 조건을 만들까?",
         answerChecklist: [
           "mapping matrix",
           "filtering matrix",
@@ -126333,7 +126333,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Direct와 TURN path를 correctness·latency·bandwidth·lifecycle 축으로 paired 비교하세요.",
+          "같은 조건에서 직접 경로와 TURN 경로의 정상 전달 여부, 지연, 대역폭과 유지 기간을 어떻게 비교할까?",
         answerChecklist: [
           "same peers/payload",
           "connection time",
@@ -126354,7 +126354,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Network change와 stale selected pair 뒤 ICE restart·relay continuity·direct migration을 설계하세요.",
+          "네트워크가 바뀌어 선택한 쌍이 유효하지 않다면 ICE를 다시 시작하고 중계를 유지하면서 직접 연결로 옮기려면 어떻게 해야 할까?",
         answerChecklist: [
           "detect path failure",
           "new candidates",
@@ -126375,7 +126375,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "STUN·TURN·ICE·DCUtR를 version-pinned NAT traversal release gate로 검증하세요.",
+          "STUN·TURN·ICE·DCUtR의 버전을 고정한 뒤 배포 전에 어떤 NAT 연결 조건을 검사할까?",
         answerChecklist: [
           "RFC/spec revisions",
           "client SHA/config",
@@ -126402,60 +126402,60 @@ export const ARTICLE_LEARNING: Readonly<
         title: "RFC 8489 — Session Traversal Utilities for NAT",
         href: "https://www.rfc-editor.org/rfc/rfc8489.html",
         problem:
-          "Endpoint가 NAT가 바꾼 reflexive transport address를 알아야 합니다.",
+          "단말은 NAT를 거친 뒤 밖에 보이는 자기 주소를 알아야 한다.",
         contribution:
-          "STUN message, transaction과 XOR-MAPPED-ADDRESS processing을 표준화합니다.",
+          "STUN 메시지와 요청·응답의 대응, XOR-MAPPED-ADDRESS 처리 규칙을 표준화한다.",
         assumptions:
-          "RFC 8489 base protocol과 사용하는 authentication·transport usage를 명시합니다.",
+          "RFC 8489의 기본 규격과 적용한 인증·전송 방식을 명시한다.",
         evidenceScope:
-          "Binding request/response와 observed address semantics에 한정합니다.",
+          "Binding 요청과 응답, 관측한 주소의 의미로 범위를 한정한다.",
         notClaim:
-          "STUN 단독이 NAT traversal·identity·relay·고정 mapping lifetime을 보장하지 않습니다.",
+          "STUN만으로 NAT 통과나 신원 확인, 중계 또는 일정한 주소 유지 시간을 보장하지 않는다.",
         sectionId: "paper-stun",
       },
       {
         title: "RFC 8656 — Traversal Using Relays around NAT",
         href: "https://www.rfc-editor.org/rfc/rfc8656.html",
         problem:
-          "Direct candidate가 실패해도 peer 사이에 reachable path가 필요합니다.",
+          "직접 연결에 실패해도 상대에게 닿는 경로가 필요하다.",
         contribution:
-          "TURN allocation, authentication, permission, channel과 refresh lifecycle을 규정합니다.",
+          "TURN의 할당과 인증, 허가, 채널, 갱신 절차를 정한다.",
         assumptions:
-          "RFC 8656·RFC 8489와 선택한 client-server transport를 함께 적용합니다.",
+          "RFC 8656과 RFC 8489, 선택한 클라이언트와 서버 간 전송 방식을 함께 적용한다.",
         evidenceScope:
-          "Relay address·allocation state·기본 lifetime semantics에 한정합니다.",
+          "중계 주소와 할당 상태, 기본 유효 기간의 의미만 다룬다.",
         notClaim:
-          "낮은 latency·무제한 bandwidth·application E2E 보안을 보장하지 않습니다.",
+          "낮은 지연 시간과 무제한 대역폭, 응용 계층의 종단 간 보안을 보장하지 않는다.",
         sectionId: "paper-turn",
       },
       {
         title: "RFC 8445 — Interactive Connectivity Establishment",
         href: "https://www.rfc-editor.org/rfc/rfc8445.html",
         problem:
-          "여러 local·remote candidate 조합 중 실제 data path를 골라야 합니다.",
+          "양쪽의 여러 주소 조합 중 실제로 데이터를 보낼 경로를 골라야 한다.",
         contribution:
-          "Candidate gathering, checklist, paced checks, nomination과 restart를 정의합니다.",
+          "후보 수집과 검사 목록, 간격을 둔 검사와 지명, 재시작을 정의한다.",
         assumptions:
-          "Full ICE와 signaling·role·credential exchange가 정상 수행된다고 둡니다.",
+          "양쪽에서 전체 ICE 절차를 지원하고 신호와 역할, 인증 정보를 정상적으로 교환한다고 가정한다.",
         evidenceScope:
-          "Pair priority, connectivity check와 nomination semantics에 한정합니다.",
+          "주소 쌍의 우선순위와 연결 검사, 지명의 의미를 다룬다.",
         notClaim:
-          "높은 priority·STUN address·고정 timeout이 direct connectivity를 보장하지 않습니다.",
+          "높은 우선순위나 STUN에서 얻은 주소, 고정한 응답 기한만으로는 직접 연결을 보장하지 않는다.",
         sectionId: "paper-ice",
       },
       {
         title: "libp2p Specification — DCUtR",
         href: "https://github.com/libp2p/specs/blob/master/relay/DCUtR.md",
         problem:
-          "Relay로 연결된 NAT peer를 가능한 경우 direct path로 옮겨야 합니다.",
+          "중계로 연결된 NAT 뒤의 두 노드를 가능할 때 직접 경로로 옮겨야 한다.",
         contribution:
-          "Active revision r1의 Connect·Sync, RTT timer와 simultaneous TCP/QUIC dial을 규정합니다.",
+          "활성 버전 r1의 Connect와 Sync, 왕복 시간 측정과 동시 TCP·QUIC 연결 시도를 정한다.",
         assumptions:
-          "Circuit Relay connection, Identify observed address와 지원 transport가 존재합니다.",
+          "Circuit Relay 연결과 Identify에서 관측한 주소, 지원하는 전송 방식이 있어야 한다.",
         evidenceScope:
-          "DCUtR coordination·retry·successful migration semantics에 한정합니다.",
+          "DCUtR의 시점 조정과 재시도, 성공한 뒤의 경로 전환에 한정한다.",
         notClaim:
-          "모든 NAT의 hole punch 성공·application authentication·relay-free liveness를 보장하지 않습니다.",
+          "모든 NAT에서의 홀 펀칭 성공이나 응용 계층의 인증, 중계 없이 계속 연결할 수 있다는 보장은 없다.",
         sectionId: "paper-dcutr",
       },
     ],
@@ -204784,51 +204784,51 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "markets/bond-pricing-and-yield-curve": {
     entryNote:
-      "현재가치와 순현재가치 계산을 할 수 있으면 됩니다. 여기서는 그 식의 현금흐름 자리에 실제 청구권을 처음 꽂아 넣고, 마지막에 할인율이 어디서 오는지를 절반 닫습니다.",
+      "현재가치와 순현재가치를 구할 수 있으면 된다. 그 식에 채권의 실제 지급 약속을 처음 넣어 보고 만기별 할인율을 어디서 구할지 살핀다.",
     coreIdea:
-      "채권 가격과 수익률은 같은 식을 어느 쪽에서 읽느냐의 차이이므로 반대로 움직입니다. 금리가 움직일 때 가격이 얼마나 흔들리는지는 현금흐름의 무게중심이 정하고, 만기마다 다른 금리가 이루는 곡선이 할인율의 출처가 됩니다.",
+      "받는 금액과 날짜가 정해진 채권에서는 가격과 수익률이 같은 식에서 반대로 움직인다. 가격 변화 폭은 현금흐름의 무게중심에 달려 있다. 만기별로 그린 곡선에서 할인율을 찾는다.",
     assumedKnowledge: [
       {
         id: "net-present-value",
-        role: "채권 가격을 흩어진 현금흐름의 현재가치 합으로 세우는 데 씁니다.",
+        role: "채권 가격을 흩어진 현금흐름의 현재가치 합으로 세우는 데 쓴다.",
       },
       {
         id: "internal-rate-of-return",
-        role: "가격에서 수익률을 되묻는 문제가 같은 형태임을 확인하는 데 씁니다.",
+        role: "시장 가격을 넣어 수익률을 구하는 문제도 같은 식으로 풀 수 있다.",
       },
       {
         id: "expectations-hypothesis-of-rates",
-        role: "곡선의 모양을 기대 평균과 프리미엄으로 읽는 배경이 됩니다.",
+        role: "곡선의 모양을 기대 평균과 프리미엄으로 읽는 배경이 된다.",
       },
     ],
     introducedHere: [
       {
         id: "bond-cashflow-pricing",
-        role: "적혀 있는 현금흐름에서 가격이 계산되는 경로를 세웁니다.",
+        role: "지급 날짜마다 정해진 금액을 할인해 가격을 계산한다.",
       },
       {
         id: "yield-to-maturity",
-        role: "관측된 가격을 하나의 수익률로 되읽는 방법을 정의합니다.",
+        role: "시장에서 관측한 채권 가격에 맞는 수익률을 구한다.",
       },
       {
         id: "ytm-reinvestment-assumption",
-        role: "그 수익률을 실현 수익률로 읽으면 안 되는 이유를 밝힙니다.",
+        role: "그 수익률을 실현 수익률로 읽으면 안 되는 이유를 밝힌다.",
       },
       {
         id: "macaulay-duration",
-        role: "가격 민감도의 근원인 현금흐름 무게중심을 정의합니다.",
+        role: "가격 민감도의 근원인 현금흐름 무게중심을 정의한다.",
       },
       {
         id: "modified-duration",
-        role: "무게중심을 실제 가격 변화율로 바꿔 위험의 척도로 만듭니다.",
+        role: "무게중심을 실제 가격 변화율로 바꿔 위험의 척도로 만든다.",
       },
       {
         id: "bond-convexity",
-        role: "직선 근사가 벗어나는 방향과 크기를 설명합니다.",
+        role: "직선 근사가 벗어나는 방향과 크기를 설명한다.",
       },
       {
         id: "yield-curve",
-        role: "만기별 금리 구조를 세워 할인율의 출처를 절반 닫습니다.",
+        role: "만기별로 다른 금리에서 할인율을 어떻게 얻는지 살펴본다.",
       },
     ],
     conceptExplanations: [
@@ -204836,97 +204836,97 @@ export const ARTICLE_LEARNING: Readonly<
         id: "bond-cashflow-pricing",
         sectionId: "cashflow-to-price",
         intuition:
-          "받을 금액과 날짜가 적혀 있으므로 각각을 오늘로 되돌려 더하기만 하면 값이 나옵니다.",
+          "받을 금액과 날짜가 적혀 있으므로 각각을 오늘로 되돌려 더하기만 하면 값이 나온다.",
         workedExample:
-          "액면 100만 원, 표면금리 3%, 만기 3년 채권은 할인율 3%에서 100만 원, 5%에서 약 94만 5,000원입니다.",
+          "액면 100만 원, 표면금리 3%, 만기 3년 채권이 해마다 이자를 지급한다. 할인율이 3%면 현재가치는 100만 원이고 5%면 천 원 단위로 반올림해 약 94만 6,000원이다.",
         boundary:
-          "약속된 금액이 전부 들어온다는 가정 위에서만 성립하며, 발행자가 갚지 못할 가능성은 이 식에 들어 있지 않습니다.",
+          "약속한 돈을 전부 받는다고 가정한다. 발행자가 빚을 갚지 못할 위험은 이 식에 넣지 않았다.",
       },
       {
         id: "yield-to-maturity",
         sectionId: "ytm",
         intuition:
-          "가격이 먼저 보이면 그 가격이 되려면 할인율이 얼마여야 하는지를 거꾸로 묻습니다.",
+          "가격이 먼저 보이면 그 가격이 되려면 할인율이 얼마여야 하는지를 거꾸로 묻는다.",
         workedExample:
-          "액면 100만 원, 표면금리 3%, 만기 3년 채권이 94만 5,000원에 거래되면 만기수익률은 약 5%입니다.",
+          "액면 100만 원, 표면금리 3%, 만기 3년인 채권이 해마다 이자를 지급하고 거래 가격이 약 94만 6,000원이면 만기수익률은 약 5%다.",
         boundary:
-          "채권은 부호가 한 번만 바뀌어 해가 하나지만, 부호가 여러 번 바뀌는 현금흐름에서는 같은 방법이 여러 해를 낼 수 있습니다.",
+          "채권은 부호가 한 번만 바뀌어 해가 하나지만, 부호가 여러 번 바뀌는 현금흐름에서는 같은 방법이 여러 해를 낼 수 있다.",
       },
       {
         id: "ytm-reinvestment-assumption",
         sectionId: "ytm-assumption",
         intuition:
-          "모든 항에 같은 할인율을 쓴다는 것은 받은 이자를 같은 금리로 다시 굴린다고 두는 것과 같습니다.",
+          "만기수익률만큼 실제로 벌려면 중간에 받은 이자도 같은 수익률로 다시 굴릴 수 있어야 한다.",
         workedExample:
-          "만기수익률 5%인 채권을 만기까지 들고 있어도 이자를 3%로만 굴리면 실현 수익률은 5%에 못 미칩니다.",
+          "만기수익률 5%인 채권을 만기까지 들고 있어도 이자를 3%로만 굴리면 실현 수익률은 5%에 못 미친다.",
         boundary:
-          "예측값이 아니라 서로 다른 만기·표면금리의 채권을 한 숫자로 줄 세우기 위한 비교 척도로만 써야 합니다.",
+          "만기와 표면금리가 서로 다른 채권을 비교하는 지표다. 이 값으로 실제 수익률을 예측할 수는 없다.",
       },
       {
         id: "macaulay-duration",
         sectionId: "duration",
         intuition:
-          "돈이 언제 들어오는지를 금액 비중으로 가중평균하면 이 채권의 실질적인 기간이 나옵니다.",
+          "지급 시점마다 받을 돈의 현재가치가 전체 가격에서 차지하는 비중만큼 가중해 평균을 내면 채권의 실질적인 기간을 구할 수 있다.",
         workedExample:
-          "이자를 전혀 주지 않는 채권은 모든 돈이 만기에 한 번 들어오므로 듀레이션이 만기와 같습니다.",
+          "이자를 전혀 주지 않는 채권은 모든 돈이 만기에 한 번 들어오므로 듀레이션이 만기와 같다.",
         boundary:
-          "중도상환 권리가 붙으면 금리 변화에 따라 현금흐름 자체가 바뀌므로 고정 현금흐름 가정이 깨집니다.",
+          "중도상환 권리가 붙으면 금리 변화에 따라 현금흐름 자체가 바뀌므로 고정 현금흐름 가정이 깨진다.",
       },
       {
         id: "modified-duration",
         sectionId: "duration",
         intuition:
-          "무게중심을 가격 변화율 단위로 바꾸면 금리 1%포인트당 몇 퍼센트 움직이는지가 바로 읽힙니다.",
+          "무게중심을 가격 변화율로 바꾸면 금리가 1%포인트 오를 때 채권 가격이 몇 퍼센트 움직일지 추정할 수 있다.",
         workedExample:
-          "수정 듀레이션이 8이면 금리가 1%포인트 오를 때 가격이 약 8% 떨어집니다.",
+          "수정 듀레이션이 8이면 금리가 1%포인트 오를 때 가격이 약 8% 떨어진다.",
         boundary:
-          "한 점에서의 접선이므로 변화가 클수록 실제 가격과 벌어지며, 모든 만기가 같은 폭으로 움직인다는 가정도 필요합니다.",
+          "한 점에서의 접선이므로 변화가 클수록 실제 가격과 벌어지며, 모든 만기가 같은 폭으로 움직인다는 가정도 필요하다.",
       },
       {
         id: "bond-convexity",
         sectionId: "duration",
         intuition:
-          "가격 곡선이 아래로 휘어 있어서 직선 근사보다 실제 가격이 늘 위에 있습니다.",
+          "가격 곡선이 아래로 볼록해서 이 사례의 실제 가격은 접선으로 구한 근삿값보다 위에 있다.",
         workedExample:
-          "금리가 4%포인트 오를 때 직선 근사는 실제보다 낮은 가격을 가리키며, 그 차이가 볼록성이 되돌려 준 몫입니다.",
+          "금리가 4%포인트 오르면 직선으로 근사한 가격이 실제 가격보다 낮다. 채권 가격 곡선의 볼록성을 반영하면 그 차이가 줄어든다.",
         boundary:
-          "2차 항까지만 쓴 근사이므로 변화가 아주 크면 남은 오차가 있고, 중도상환 권리가 붙은 채권에서는 볼록성이 음수가 되기도 합니다.",
+          "2차 항까지만 쓴 근사이므로 변화가 아주 크면 남은 오차가 있고, 중도상환 권리가 붙은 채권에서는 볼록성이 음수가 되기도 한다.",
       },
       {
         id: "yield-curve",
         sectionId: "yield-curve",
         intuition:
-          "만기를 가로축에 놓고 금리를 이으면 시장이 앞으로를 어떻게 보는지가 한 줄로 나타납니다.",
+          "만기를 가로축에 놓고 금리를 이으면 시장이 앞으로를 어떻게 보는지가 한 줄로 나타난다.",
         workedExample:
-          "1년물이 2.6%, 10년물이 3.8%면 우상향 곡선이고, 1년물이 4.2%, 10년물이 3.3%면 뒤집힌 곡선입니다.",
+          "1년물이 2.6%, 10년물이 3.8%면 우상향 곡선이고, 1년물이 4.2%, 10년물이 3.3%면 뒤집힌 곡선이다.",
         boundary:
-          "곡선은 기대 평균과 기간 프리미엄의 합이므로, 뒤집힘이 기대 때문인지 프리미엄 때문인지는 곡선만으로 가를 수 없습니다.",
+          "곡선은 기대 평균과 기간 프리미엄의 합이므로, 뒤집힘이 기대 때문인지 프리미엄 때문인지는 곡선만으로 가를 수 없다.",
       },
     ],
     conceptStages: [
       {
         label: "00 적용",
-        relation: "할인 식에 실제 현금흐름을 꽂습니다.",
+        relation: "채권에서 받을 금액을 날짜별로 할인 식에 넣는다.",
         concepts: ["bond-cashflow-pricing"],
       },
       {
         label: "01 역방향",
-        relation: "가격에서 수익률을 되묻고 그 한계를 확인합니다.",
+        relation: "가격에서 수익률을 되묻고 그 한계를 확인한다.",
         concepts: ["yield-to-maturity", "ytm-reinvestment-assumption"],
       },
       {
         label: "02 민감도",
-        relation: "무게중심이 가격이 흔들리는 폭을 정합니다.",
+        relation: "무게중심이 가격이 흔들리는 폭을 정한다.",
         concepts: ["macaulay-duration", "modified-duration"],
       },
       {
         label: "03 보정",
-        relation: "직선 근사가 벗어나는 방향을 2차 항이 설명합니다.",
+        relation: "직선 근사가 벗어나는 방향을 2차 항이 설명한다.",
         concepts: ["modified-duration", "bond-convexity"],
       },
       {
         label: "04 구조",
-        relation: "만기별 금리가 곡선을 이루어 할인율의 출처가 됩니다.",
+        relation: "만기별 금리가 곡선을 이루어 할인율의 출처가 된다.",
         concepts: ["yield-curve"],
       },
     ],
@@ -204934,15 +204934,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "액면 100만 원, 표면금리 3%, 만기 3년 채권의 현금흐름을 연도별로 쓰고, 할인율 3%에서의 가격을 구하세요.",
-        answerChecklist: ["1년 3만", "2년 3만", "3년 103만", "가격 100만 원"],
+          "액면 100만 원, 표면금리 3%, 만기 3년 채권의 현금흐름을 연도별로 쓰고, 할인율 3%에서의 가격을 구해 보자.",
+        answerChecklist: ["1년 뒤 3만 원", "2년 뒤 3만 원", "3년 뒤 103만 원", "가격 100만 원"],
         requiredConcepts: ["bond-cashflow-pricing"],
         sectionId: "cashflow-to-price",
       },
       {
         level: "basic",
         question:
-          "금리가 오르면 채권 가격이 떨어지는 이유를 식의 구조로 설명하세요.",
+          "금리가 오르면 채권 가격이 떨어지는 이유를 식의 구조로 설명해 보자.",
         answerChecklist: ["할인율이 분모", "할인계수가 작아짐", "모든 항이 줄어듦", "심리가 아니라 구조"],
         requiredConcepts: ["bond-cashflow-pricing"],
         sectionId: "cashflow-to-price",
@@ -204950,7 +204950,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "만기수익률의 정의를 쓰고, 그것이 2편의 어떤 개념과 같은 문제인지 밝히세요.",
+          "만기수익률의 정의를 쓰고, 그것이 2편의 어떤 개념과 같은 문제인지 밝혀 보자.",
         answerChecklist: ["시장 가격을 설명하는 할인율", "내부수익률과 같은 형태", "수치 해법 필요", "부호가 한 번만 바뀜"],
         requiredConcepts: ["yield-to-maturity"],
         sectionId: "ytm",
@@ -204958,7 +204958,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "만기까지 보유해도 실현 수익률이 만기수익률과 달라질 수 있는 이유를 쓰세요.",
+          "만기까지 보유해도 실현 수익률이 만기수익률과 달라질 수 있는 이유를 적어 보자.",
         answerChecklist: ["재투자 가정", "받은 이자를 같은 금리로 굴려야 함", "금리가 움직임", "비교용 척도"],
         requiredConcepts: ["ytm-reinvestment-assumption"],
         sectionId: "ytm-assumption",
@@ -204966,7 +204966,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "만기가 같은 두 채권의 듀레이션이 다를 수 있는 이유를 표면금리로 설명하세요.",
+          "만기가 같은 두 채권의 듀레이션이 다를 수 있는 이유를 표면금리로 설명해 보자.",
         answerChecklist: ["표면금리가 높으면 앞쪽 비중 증가", "무게중심 앞당겨짐", "듀레이션 짧아짐", "무이표채는 만기와 같음"],
         requiredConcepts: ["macaulay-duration"],
         sectionId: "duration-use",
@@ -204974,7 +204974,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "수정 듀레이션이 6인 채권의 금리가 0.5%포인트 오를 때 예상되는 가격 변화율을 구하고, 이 값이 근사인 이유를 쓰세요.",
+          "수정 듀레이션이 6인 채권의 금리가 0.5%포인트 오를 때 예상되는 가격 변화율을 구하고, 이 값이 근사인 이유를 적어 보자.",
         answerChecklist: ["약 -3%", "접선 기울기", "곡선을 직선으로 근사", "변화가 클수록 오차"],
         requiredConcepts: ["modified-duration"],
         sectionId: "duration",
@@ -204982,7 +204982,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "듀레이션이 왜 시점의 단순 평균이 아니라 현재가치 비중으로 가중한 평균이어야 하는지, 가격 식의 미분과 연결해 설명하세요.",
+          "듀레이션이 왜 시점의 단순 평균이 아니라 현재가치 비중으로 가중한 평균이어야 하는지, 가격 식의 미분과 연결해 설명해 보자.",
         answerChecklist: [
           "각 항의 금리 민감도가 t에 비례",
           "항마다 크기가 다름",
@@ -204995,7 +204995,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "볼록성 항이 제곱이라는 사실에서, 금리가 오를 때와 내릴 때 투자자에게 어떤 비대칭이 생기는지 설명하세요.",
+          "볼록성 항이 제곱이라는 사실에서, 금리가 오를 때와 내릴 때 투자자에게 어떤 비대칭이 생기는지 설명해 보자.",
         answerChecklist: [
           "제곱이라 항상 양수",
           "오를 때 손실은 근사보다 작음",
@@ -205008,7 +205008,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "수익률 곡선이 뒤집혔다는 사실만으로 '시장이 금리 인하를 예상한다'고 단정할 수 없는 이유를 두 항으로 설명하세요.",
+          "수익률 곡선이 뒤집혔다는 사실만으로 '시장이 금리 인하를 예상한다'고 단정할 수 없는 이유를 두 항으로 설명해 보자.",
         answerChecklist: [
           "곡선은 기대 평균 더하기 프리미엄",
           "프리미엄은 추정값",
@@ -205021,7 +205021,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "모든 시점에 같은 할인율을 쓰는 것이 정확하지 않은 이유를 쓰고, 정확히 하려면 무엇이 필요한지 설명하세요.",
+          "모든 시점에 같은 할인율을 쓰는 것이 정확하지 않은 이유를 쓰고, 정확히 하려면 무엇이 필요한지 설명해 보자.",
         answerChecklist: [
           "만기별 금리가 다름",
           "곡선에서 시점별로 읽어야 함",
@@ -205038,70 +205038,70 @@ export const ARTICLE_LEARNING: Readonly<
           "Frederick R. Macaulay · Some Theoretical Problems Suggested by the Movements of Interest Rates, Bond Yields and Stock Prices in the United States since 1856 (NBER, 1938)",
         href: "https://www.nber.org/books-and-chapters/some-theoretical-problems-suggested-movements-interest-rates-bond-yields-and-stock-prices-united",
         problem:
-          "채권의 만기만으로는 금리 변화에 대한 가격 민감도를 설명할 수 없어, 서로 다른 표면금리의 채권을 같은 자로 비교할 방법이 없었습니다.",
+          "만기가 같아도 표면금리가 다르면 금리가 변할 때 가격이 움직이는 폭도 다르다. 만기만으로는 두 채권을 비교하기 어려웠다.",
         contribution:
-          "현금흐름 시점을 현재가치 비중으로 가중평균한 값을 채권의 실질적 기간 척도로 제시해, 이후 금리 위험 관리의 기본 도구가 되었습니다.",
+          "현금흐름의 지급 시점을 현재가치 비중으로 가중평균해 채권의 실질적인 기간을 구했다. 이 기간이 이후 금리 위험을 관리하는 기본 척도가 됐다.",
         assumptions:
-          "현금흐름이 고정되어 있고 모든 만기의 금리가 함께 움직인다는 단순화를 전제로 합니다.",
+          "현금흐름이 고정되어 있고 모든 만기의 금리가 함께 움직인다는 단순화를 전제로 한다.",
         evidenceScope:
-          "1938년 NBER에서 발간된 저작으로, 미국의 장기 금리·채권 수익률·주가 시계열을 다루는 이론적 문제 제기의 범위에 있습니다.",
+          "NBER가 1938년 펴낸 저작으로 미국의 장기 금리와 채권 수익률, 주가의 시계열에서 이론적인 문제를 제기했다.",
         notClaim:
-          "이 저작이 제시한 것은 가중평균 개념이며, 오늘 실무에서 쓰는 수정 듀레이션과 볼록성 보정은 이후에 덧붙은 것이므로 같은 출처로 인용하면 안 됩니다.",
+          "이 저작이 제시한 것은 가중평균 개념이며, 오늘 실무에서 쓰는 수정 듀레이션과 볼록성 보정은 이후에 덧붙은 것이므로 같은 출처로 인용하면 안 된다.",
         sectionId: "yield-curve",
       },
     ],
   },
   "markets/equity-claims-and-valuation": {
     entryNote:
-      "채권처럼 현금흐름이 적혀 있는 청구권을 할인해 본 뒤에 읽습니다. 여기서는 적혀 있지 않은 쪽을 다루며, 위험에 얼마를 요구해야 하는지는 다음 글로 넘깁니다.",
+      "정해진 현금흐름을 할인해 채권에 값을 매긴 뒤 이번에는 받을 돈이 정해지지 않은 주식을 비교한다. 위험을 감수하는 대가를 얼마로 정할지는 뒤에서 다룬다.",
     coreIdea:
-      "주식은 앞 순위가 다 받고 남는 것을 갖는 잔여청구권이며, 유한책임 때문에 아래가 막히고 위가 열린 비대칭 구조를 가집니다. 같은 할인 식을 쓰지만 분자를 가정해야 하고 분모도 함께 커지므로, 평가액은 언제나 가정과 함께 읽어야 합니다.",
+      "주식은 앞순위에 지급하고 남은 몫을 받는 잔여청구권이다. 유한책임으로 손실에는 한도가 있지만 이익에는 상한이 없다. 할인할 때 분자의 현금흐름을 추정해야 하고 위험이 커지면 분모도 커지므로 평가액에 어떤 가정이 들어갔는지 따져야 한다.",
     assumedKnowledge: [
       {
         id: "bond-cashflow-pricing",
-        role: "현금흐름이 적혀 있는 경우와 대조해 주식의 성격을 드러내는 데 씁니다.",
+        role: "받을 금액과 날짜가 정해진 채권과 비교해 주식의 성격을 살핀다.",
       },
       {
         id: "net-present-value",
-        role: "만기 없는 배당 흐름을 한 시점으로 모으는 계산의 바탕이 됩니다.",
+        role: "만기 없이 이어지는 배당을 한 시점의 값으로 모으는 계산에 쓴다.",
       },
       {
         id: "discount-factor",
-        role: "등비급수의 각 항을 이루는 할인계수로 씁니다.",
+        role: "등비급수의 각 항을 이루는 할인계수로 쓴다.",
       },
       {
         id: "bank-balance-sheet",
-        role: "자산과 부채, 자기자본의 자리를 이미 알고 있다고 두고 레버리지를 설명합니다.",
+        role: "자산과 부채, 자기자본의 자리를 이미 알고 있다고 두고 레버리지를 설명한다.",
       },
     ],
     introducedHere: [
       {
         id: "residual-claim",
-        role: "주식이 무엇에 대한 권리인지를 순위로 정의합니다.",
+        role: "회사가 돈을 지급하는 순서를 보면 주주가 어느 몫을 청구할 수 있는지 알 수 있다.",
       },
       {
         id: "limited-liability-payoff",
-        role: "손실 하한이 만드는 비대칭과 그 행동적 결과를 설명합니다.",
+        role: "손실 하한이 만드는 비대칭과 그 행동적 결과를 설명한다.",
       },
       {
         id: "financial-leverage",
-        role: "자본구조가 주주 수익률의 기대값과 진폭을 함께 바꾸는 구조를 세웁니다.",
+        role: "자본구조가 주주 수익률의 기대값과 진폭을 함께 바꾸는 구조를 세운다.",
       },
       {
         id: "capital-structure-irrelevance",
-        role: "레버리지만으로 가치가 커지지 않는 조건을 정해 경계를 긋습니다.",
+        role: "레버리지만으로 가치가 커지지 않는 조건을 정해 경계를 긋는다.",
       },
       {
         id: "dividend-discount-model",
-        role: "적혀 있지 않은 현금흐름을 가정으로 닫는 표준 평가식을 세웁니다.",
+        role: "적혀 있지 않은 현금흐름을 가정으로 닫는 표준 평가식을 세운다.",
       },
       {
         id: "terminal-growth-sensitivity",
-        role: "그 식이 가정 하나에 얼마나 크게 흔들리는지를 드러냅니다.",
+        role: "그 식이 가정 하나에 얼마나 크게 흔들리는지를 드러낸다.",
       },
       {
         id: "valuation-multiple",
-        role: "실무의 우회로와 그것이 옮겨 놓는 가정을 설명합니다.",
+        role: "실무의 우회로와 그것이 옮겨 놓는 가정을 설명한다.",
       },
     ],
     conceptExplanations: [
@@ -205109,101 +205109,101 @@ export const ARTICLE_LEARNING: Readonly<
         id: "residual-claim",
         sectionId: "residual-claim",
         intuition:
-          "앞 순위가 먼저 받고 남는 것을 갖는 자리이며, 남지 않으면 못 받습니다.",
+          "앞 순위가 먼저 받고 남는 것을 갖는 자리이며, 남지 않으면 못 받는다.",
         workedExample:
-          "회사 가치가 100이고 선순위 청구액이 60이면 주주 몫은 40이고, 가치가 75로 줄면 주주 몫은 15가 됩니다.",
+          "회사 가치가 100이고 선순위 청구액이 60이면 주주 몫은 40이고, 가치가 75로 줄면 주주 몫은 15가 된다.",
         boundary:
-          "약속된 금액이 없다는 것은 상방에 한도가 없다는 뜻이자 하방에 보장이 없다는 뜻이므로, 한쪽만 떼어 읽으면 안 됩니다.",
+          "주주가 받을 금액에는 상한이 없다. 대신 회사에 남는 돈이 없으면 아무것도 받지 못한다.",
       },
       {
         id: "limited-liability-payoff",
         sectionId: "residual-claim",
         intuition:
-          "회사가 아무리 큰 빚을 남기고 무너져도 주주는 넣은 돈을 잃는 데서 멈춥니다.",
+          "회사가 아무리 큰 빚을 남기고 무너져도 주주는 넣은 돈을 잃는 데서 멈춘다.",
         workedExample:
-          "회사 가치가 40이고 부채가 60이면 주주 몫은 음수가 아니라 0입니다.",
+          "회사 가치가 40이고 부채가 60이면 부채를 모두 갚기에 부족하다. 주주 몫은 음수가 되지 않고 0에서 멈춘다.",
         boundary:
-          "손실이 0에서 멈춘다는 성질이 곧 위험한 선택을 선호하게 만드는 유인이 되므로, 보호 장치이면서 동시에 갈등의 원인입니다.",
+          "주주 몫이 0 아래로 내려가지는 않는다. 주주를 보호하는 이 장치가 때로는 위험한 선택을 부추겨 채권자와의 갈등을 낳는다.",
       },
       {
         id: "financial-leverage",
         sectionId: "leverage",
         intuition:
-          "번 것에서 이자를 먼저 떼고 남는 것이 주주 몫이므로, 빌린 비중이 클수록 남은 차이가 크게 얹힙니다.",
+          "회사가 번 돈에서 이자를 먼저 내고 나면 주주 몫이 남는다. 빌린 돈의 비중이 클수록 사업 수익률과 차입 금리 차이가 주주 수익률에 크게 반영된다.",
         workedExample:
-          "자산 수익률 8%, 차입 금리 5%, 부채와 자기자본이 같으면 자기자본 수익률은 11%이고, 자산 수익률이 3%로 떨어지면 1%가 됩니다.",
+          "자산 수익률 8%, 차입 금리 5%, 부채와 자기자본이 같으면 자기자본 수익률은 11%이고, 자산 수익률이 3%로 떨어지면 1%가 된다.",
         boundary:
-          "차입 금리가 부채 비중과 무관하게 고정이라고 두었으므로, 빚이 늘어 조달 금리가 오르는 효과는 이 식에 없습니다.",
+          "차입 금리가 부채 비중과 무관하게 고정이라고 두었으므로, 빚이 늘어 조달 금리가 오르는 효과는 이 식에 없다.",
       },
       {
         id: "capital-structure-irrelevance",
         sectionId: "structure-neutrality",
         intuition:
-          "투자자가 스스로 돈을 빌릴 수 있다면 회사가 대신 빌려 주는 것에 웃돈을 낼 이유가 없습니다.",
+          "투자자가 스스로 돈을 빌릴 수 있다면 회사가 대신 빌려 주는 것에 웃돈을 낼 이유가 없다.",
         workedExample:
-          "부채를 늘려 기대 수익률이 오르면 위험도 함께 올라 주주의 요구 수익률이 같은 폭으로 올라 상쇄됩니다.",
+          "부채를 늘려 기대 수익률이 오르면 위험도 함께 올라 주주의 요구 수익률이 같은 폭으로 올라 상쇄된다.",
         proofIdea:
-          "자본구조가 다른 두 회사의 가치가 다르면, 비싼 쪽을 팔고 싼 쪽을 사면서 개인 차입으로 같은 손익 구조를 복제해 차익을 얻을 수 있습니다. 그 거래가 사라질 때까지 두 가치가 같아집니다.",
+          "자본구조가 다른 두 회사의 가치가 다르면, 비싼 쪽을 팔고 싼 쪽을 사면서 개인 차입으로 같은 손익 구조를 복제해 차익을 얻을 수 있다. 그 거래가 사라질 때까지 두 가치가 같아진다.",
         counterexample:
-          "이자비용이 세금에서 공제되거나 파산에 비용이 든다면 복제가 정확하지 않아 자본구조가 실제로 가치를 바꿉니다.",
+          "이자비용이 세금에서 공제되거나 파산에 비용이 든다면 복제가 정확하지 않아 자본구조가 실제로 가치를 바꾼다.",
         boundary:
-          "이 명제는 자본구조가 중요하지 않다는 뜻이 아니라, 현실에서 중요하다면 그 이유가 배제된 마찰 가운데 무엇인지 물으라는 안내입니다.",
+          "이 명제만으로 현실에서 자본구조가 중요하지 않다고 결론 내릴 수는 없다. 실제 가치가 달라진다면 모형에서 뺀 조건 가운데 무엇이 영향을 줬는지 살펴야 한다.",
       },
       {
         id: "dividend-discount-model",
         sectionId: "ddm",
         intuition:
-          "회사에 만기가 없으니 배당을 영원히 더해야 하고, 일정 비율로 늘어난다고 두면 그 합이 짧은 식으로 닫힙니다.",
+          "회사에 만기가 없다고 가정하면 앞으로 받을 모든 배당을 할인해 더해야 한다. 배당이 일정 비율로 늘면 등비급수 합으로 계산할 수 있다.",
         workedExample:
-          "1년 뒤 배당 1,000원, 요구 수익률 8%, 성장률 3%면 주당 가치는 1,000 ÷ 0.05 = 20,000원입니다.",
+          "1년 뒤 배당 1,000원, 요구 수익률 8%, 성장률 3%면 주당 가치는 1,000 ÷ 0.05 = 20,000원이다.",
         boundary:
-          "요구 수익률이 성장률보다 커야 합이 수렴하므로, 두 값이 뒤집히면 식 자체가 성립하지 않습니다.",
+          "요구 수익률이 성장률보다 커야 합이 수렴하므로, 두 값이 뒤집히면 식 자체가 성립하지 않는다.",
       },
       {
         id: "terminal-growth-sensitivity",
         sectionId: "ddm",
         intuition:
-          "분모가 작은 수라서 그 수를 조금만 줄여도 결과가 크게 커집니다.",
+          "분모가 작은 수라서 그 수를 조금만 줄여도 결과가 크게 커진다.",
         workedExample:
-          "같은 조건에서 성장률만 3%에서 4%로 올리면 20,000원이 25,000원이 되어 25% 오르고, 6%로 올리면 2.5배가 됩니다.",
+          "같은 조건에서 성장률만 3%에서 4%로 올리면 20,000원이 25,000원이 되어 25% 오르고, 6%로 올리면 2.5배가 된다.",
         boundary:
-          "영구 성장률이 경제 전체의 장기 성장률을 넘으면 그 회사가 언젠가 경제보다 커진다는 뜻이라 성립하지 않습니다.",
+          "영구 성장률이 경제 전체의 장기 성장률을 넘으면 그 회사가 언젠가 경제보다 커진다는 뜻이라 성립하지 않는다.",
       },
       {
         id: "valuation-multiple",
         sectionId: "multiples",
         intuition:
-          "비슷한 회사가 이익의 몇 배에 거래되는지를 보고 그 배수를 가져다 씁니다.",
+          "비슷한 회사가 이익의 몇 배에 거래되는지를 보고 그 배수를 가져다 쓴다.",
         workedExample:
-          "이익의 30배에 거래되는 회사라면, 그 가격이 성립하려면 성장률과 요구 수익률이 어떤 조합이어야 하는지 역산할 수 있습니다.",
+          "이익의 30배에 거래되는 회사라면, 그 가격이 성립하려면 성장률과 요구 수익률이 어떤 조합이어야 하는지 역산할 수 있다.",
         boundary:
-          "분자가 주주 몫인데 분모가 이자 차감 전 이익이면 빚이 많은 회사가 자동으로 싸 보이므로, 두 항의 청구권 범위를 맞추지 않은 비교는 무효입니다.",
+          "분자가 주주 몫인데 분모가 이자 차감 전 이익이면 빚이 많은 회사가 자동으로 싸 보이므로, 두 항의 청구권 범위를 맞추지 않은 비교는 무효이다.",
       },
     ],
     conceptStages: [
       {
         label: "00 위치",
-        relation: "주식이 어느 순위의 어떤 권리인지 정합니다.",
+        relation: "주식이 어느 순위의 어떤 권리인지 정한다.",
         concepts: ["residual-claim", "limited-liability-payoff"],
       },
       {
         label: "01 증폭",
-        relation: "자본구조가 주주 몫의 진폭을 바꿉니다.",
+        relation: "자본구조가 주주 몫의 진폭을 바꾼다.",
         concepts: ["financial-leverage"],
       },
       {
         label: "02 경계",
-        relation: "레버리지만으로는 가치가 생기지 않는 조건을 확인합니다.",
+        relation: "레버리지만으로는 가치가 생기지 않는 조건을 확인한다.",
         concepts: ["financial-leverage", "capital-structure-irrelevance"],
       },
       {
         label: "03 평가",
-        relation: "적혀 있지 않은 현금흐름을 가정으로 닫습니다.",
+        relation: "적혀 있지 않은 현금흐름을 가정으로 닫는다.",
         concepts: ["dividend-discount-model", "terminal-growth-sensitivity"],
       },
       {
         label: "04 우회로",
-        relation: "배수는 가정을 없애지 않고 옮깁니다.",
+        relation: "배수는 가정을 없애지 않고 옮긴다.",
         concepts: ["valuation-multiple"],
       },
     ],
@@ -205211,7 +205211,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "회사 가치가 100, 선순위 청구액이 60일 때와 가치가 75로 줄었을 때 주주 몫을 각각 구하고 변화율을 비교하세요.",
+          "회사 가치가 100, 선순위 청구액이 60일 때와 가치가 75로 줄었을 때 주주 몫을 각각 구하고 변화율을 비교해 보자.",
         answerChecklist: ["40과 15", "회사는 25% 감소", "주주 몫은 62.5% 감소", "마지막 순위라서 증폭"],
         requiredConcepts: ["residual-claim"],
         sectionId: "residual-claim",
@@ -205219,15 +205219,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "유한책임이 주주의 손익 그래프를 어떤 모양으로 만드는지 설명하고, 그 모양이 만드는 행동 유인을 한 가지 쓰세요.",
-        answerChecklist: ["아래가 0에서 막힘", "위는 한도 없음", "꺾인 선", "어려울수록 위험 선호"],
+          "유한책임이 주주의 손익 그래프를 어떤 모양으로 만드는지 설명하고, 그 모양이 만드는 행동 유인을 한 가지 적어 보자.",
+        answerChecklist: ["주주 몫이 0 아래로 내려가지 않는다.", "위는 한도 없음", "꺾인 선", "어려울수록 위험 선호"],
         requiredConcepts: ["limited-liability-payoff"],
         sectionId: "residual-claim",
       },
       {
         level: "basic",
         question:
-          "자산 수익률 10%, 차입 금리 6%, 부채와 자기자본이 1대1일 때 자기자본 수익률을 구하세요.",
+          "자산 수익률 10%, 차입 금리 6%, 부채와 자기자본이 1대1일 때 자기자본 수익률을 구해 보자.",
         answerChecklist: ["10 + 1×(10−6)", "14%", "차이가 증폭됨", "부채 비율이 배수"],
         requiredConcepts: ["financial-leverage"],
         sectionId: "leverage",
@@ -205235,7 +205235,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "1년 뒤 배당 2,000원, 요구 수익률 10%, 성장률 4%일 때 주당 가치를 구하고 식의 수렴 조건을 쓰세요.",
+          "1년 뒤 배당 2,000원, 요구 수익률 10%, 성장률 4%일 때 주당 가치를 구하고 식의 수렴 조건을 적어 보자.",
         answerChecklist: ["2000 ÷ 0.06", "약 33,333원", "r > g", "수렴하지 않으면 식 무효"],
         requiredConcepts: ["dividend-discount-model"],
         sectionId: "ddm",
@@ -205243,7 +205243,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "배당할인모형에서 성장률을 1%포인트 올렸을 때 평가액이 크게 오르는 이유를 식의 구조로 설명하세요.",
+          "배당할인모형에서 성장률을 1%포인트 올렸을 때 평가액이 크게 오르는 이유를 식의 구조로 설명해 보자.",
         answerChecklist: ["분모가 r−g", "작은 수", "분모가 줄면 결과 급증", "가정과 함께 읽어야 함"],
         requiredConcepts: ["terminal-growth-sensitivity"],
         sectionId: "ddm",
@@ -205251,7 +205251,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "평가 배수가 가정을 없애 주지 않는다는 말이 무슨 뜻인지 설명하세요.",
+          "평가 배수가 가정을 없애 주지 않는다는 말이 무슨 뜻인지 설명해 보자.",
         answerChecklist: ["비교 대상이 제대로 평가됐다는 가정", "시장이 비싸면 배수도 비쌈", "가정을 옮길 뿐", "역산 도구로 유용"],
         requiredConcepts: ["valuation-multiple"],
         sectionId: "multiples",
@@ -205259,7 +205259,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "자본구조 무관 명제가 성립하는 논리를 복제 논증으로 설명하고, 현실에서 자본구조가 가치를 바꾼다면 어떤 조건이 깨진 것인지 쓰세요.",
+          "자본구조 무관 명제가 성립하는 논리를 복제 논증으로 설명하고, 현실에서 자본구조가 가치를 바꾼다면 어떤 조건이 깨진 것인지 적어 보자.",
         answerChecklist: [
           "투자자가 개인 차입으로 복제 가능",
           "차익거래가 두 가치를 같게 만듦",
@@ -205272,7 +205272,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "ROE가 높은 회사가 반드시 좋은 회사는 아닌 이유를, 레버리지 식에서 드러나지 않는 것이 무엇인지와 함께 설명하세요.",
+          "ROE가 높은 회사가 반드시 좋은 회사는 아닌 이유를, 레버리지 식에서 드러나지 않는 것이 무엇인지와 함께 설명해 보자.",
         answerChecklist: [
           "레버리지로 만든 ROE일 수 있음",
           "기대값과 함께 변동폭도 커짐",
@@ -205285,7 +205285,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "영구 성장률이 경제 전체의 장기 성장률을 넘을 수 없는 이유를 설명하고, 그 제약을 빠뜨린 평가가 왜 위험한지 쓰세요.",
+          "영구 성장률이 경제 전체의 장기 성장률을 넘을 수 없는 이유를 설명하고, 그 제약을 빠뜨린 평가가 왜 위험한지 적어 보자.",
         answerChecklist: [
           "영원히 더 빨리 자라면 경제보다 커짐",
           "지속 불가능한 가정",
@@ -205298,7 +205298,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "자본구조가 다른 두 회사를 주가수익비율로 비교할 때 생기는 왜곡과, 그것을 피하려면 분자·분모를 어떻게 맞춰야 하는지 설명하세요.",
+          "자본구조가 다른 두 회사를 주가수익비율로 비교할 때 생기는 왜곡과, 그것을 피하려면 분자·분모를 어떻게 맞춰야 하는지 설명해 보자.",
         answerChecklist: [
           "주가는 주주 몫만 반영",
           "이자 차감 전 이익과 짝이 안 맞음",
@@ -205315,15 +205315,15 @@ export const ARTICLE_LEARNING: Readonly<
           "Modigliani · Miller · The Cost of Capital, Corporation Finance and the Theory of Investment (American Economic Review 48(3), 1958)",
         href: "https://www.aeaweb.org/aer/top20/48.3.261-297.pdf",
         problem:
-          "부채를 섞으면 주주 수익률이 올라가므로 자본구조를 바꾸는 것만으로 기업 가치를 키울 수 있는지가 정리되어 있지 않았습니다.",
+          "부채를 섞으면 주주 수익률이 올라가므로 자본구조를 바꾸는 것만으로 기업 가치를 키울 수 있는지가 정리되어 있지 않았다.",
         contribution:
-          "증권을 사는 쪽이 스스로 차입·대출할 수 있어 어떤 자본구조의 회사에서든 같은 손익을 복제할 수 있으므로, 기업의 시장가치가 자본구조와 무관하다는 명제를 제시했습니다.",
+          "증권을 사는 쪽이 스스로 차입·대출할 수 있어 어떤 자본구조의 회사에서든 같은 손익을 복제할 수 있으므로, 기업의 시장가치가 자본구조와 무관하다는 명제를 제시했다.",
         assumptions:
-          "세금과 파산 비용이 없고 정보가 대칭이며 개인과 기업이 같은 조건으로 차입할 수 있는 시장을 전제합니다.",
+          "세금과 파산 비용이 없고 정보가 대칭이며 개인과 기업이 같은 조건으로 차입할 수 있는 시장을 전제한다.",
         evidenceScope:
-          "1958년 American Economic Review에 실린 이론 논문으로, 전제가 성립하는 범위 안의 결과입니다.",
+          "1958년 American Economic Review에 실린 이론 논문이다. 논문에서 가정한 조건이 성립하는 범위에서 해석해야 한다.",
         notClaim:
-          "현실의 자본구조 선택을 정당화하거나 부정하는 근거가 아닙니다. 오히려 배제된 마찰 가운데 무엇이 실제로 작동하는지를 묻는 출발점으로 읽어야 합니다.",
+          "현실의 자본구조 선택을 정당화하거나 부정하는 근거가 아니다. 오히려 배제된 마찰 가운데 무엇이 실제로 작동하는지를 묻는 출발점으로 읽어야 한다.",
         sectionId: "structure-neutrality",
       },
     ],
@@ -214449,39 +214449,39 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "macro/aggregation-and-composition": {
     entryNote:
-      "앞 여덟 편은 한 사람의 소득이 그 사람의 결정에 따라 움직이지 않는다고 두었습니다. 여기서 그 전제를 풉니다.",
+      "앞 여덟 편에서 한 사람의 선택은 자기 소득을 바꾸지 않았다. 이제 그 가정을 풀어 보자.",
     coreIdea:
-      "전체를 합치면 내가 쓴 것이 남이 받은 것이라는 관계가 살아나서 한 사람의 결정이 자기 소득까지 되돌아옵니다. 그래서 각자에게 옳은 판단인 절약을 모두가 동시에 하면 소득만 줄고 남는 금액은 새로 만드는 데 쓰이는 것과 같은 자리에 머뭅니다. 한 번의 지출이 멈추는 자리는 다시 쓰이지 않고 빠지는 몫이 정하고, 그 몫은 총액 하나로는 보이지 않는 분포에 달려 있습니다.",
+      "한 사람이 쓴 돈이 다른 사람의 소득이 된다. 그 사람이 다시 쓰면 내 소득까지 달라질 수 있다. 투자를 고정하면 각자에게 옳은 절약을 다 같이 해도 소득만 줄고 전체 저축은 투자와 같은 금액에 머문다. 한 번의 지출로 소득이 얼마나 늘지는 국내에서 다시 쓰지 않는 몫이 정한다. 이 몫은 합계에 보이지 않는 소득 분포에 달려 있다.",
     assumedKnowledge: [
       {
         id: "marginal-decision-rule",
-        role: "한 단계씩 견주는 판정이 서 있던 전제를 드러내고 그 전제가 깨지는 자리를 짚습니다.",
+        role: "한 단위씩 더 살지 정할 때 둔 가정이 무엇이고 어디에서 깨지는지 살핀다.",
       },
       {
         id: "efficiency-is-not-fairness",
-        role: "총량이 같아도 누구에게 갔는지가 다르다는 지적을 총량을 읽는 쪽으로 옮깁니다.",
+        role: "합계가 같아도 누가 받았는지에 따라 달라진다는 점을 전체 소득에 적용한다.",
       },
       {
         id: "preference-revelation-problem",
-        role: "숫자를 모으는 단계의 문제와 더하는 단계의 문제를 가릅니다.",
+        role: "숫자를 얻을 때 생기는 문제와 더할 때 생기는 문제를 구별한다.",
       },
     ],
     introducedHere: [
       {
         id: "spending-is-income-identity",
-        role: "전체를 합칠 때만 살아나는 관계를 세웁니다.",
+        role: "모든 거래를 합쳐야 보이는 지출과 소득의 관계를 살핀다.",
       },
       {
         id: "paradox-of-thrift",
-        role: "그 관계 때문에 각자의 옳은 판단이 뒤집히는 것을 셉니다.",
+        role: "그 관계가 개인의 계산을 어떻게 뒤집는지 따져 본다.",
       },
       {
         id: "spending-multiplier",
-        role: "한 번의 지출이 멈추는 자리와 그것을 정하는 것을 세웁니다.",
+        role: "지출 한 번이 소득을 얼마나 늘리는지, 그 크기는 무엇이 정하는지 구한다.",
       },
       {
         id: "aggregate-hides-distribution",
-        role: "합친 숫자가 무엇을 지우고 그것이 왜 되돌아오는지를 정합니다.",
+        role: "소득을 더할 때 놓친 정보가 다음 소비에 어떻게 영향을 미치는지 살핀다.",
       },
     ],
     conceptExplanations: [
@@ -214489,70 +214489,70 @@ export const ARTICLE_LEARNING: Readonly<
         id: "spending-is-income-identity",
         sectionId: "spending-is-income",
         intuition:
-          "내가 쓰지 않은 만큼은 누군가가 받지 못한 만큼입니다.",
+          "내가 쓰지 않은 만큼 다른 사람이 덜 번다.",
         workedExample:
-          "한 해 도는 소득이 250이고 220이 다시 쓰이면 남는 것이 30이며, 그 30이 새로 만드는 데 쓰이는 30과 같습니다.",
+          "한 해 소득 250에서 소비 220을 빼면 30이 남는다. 이 저축 30이 투자 30과 같다.",
         boundary:
-          "한 사람에게는 전혀 성립하지 않습니다. 내가 얼마를 남기느냐와 내가 얼마를 새로 만드느냐 사이에는 아무 관계도 없습니다.",
+          "한 사람에게는 이 관계가 성립하지 않는다. 개인이 남긴 돈과 그 사람이 새로 만드는 데 쓴 돈이 같아야 할 이유가 없다.",
       },
       {
         id: "paradox-of-thrift",
         sectionId: "thrift",
         intuition:
-          "각자 아끼면 남지만 다 같이 아끼면 소득이 줄어듭니다.",
+          "혼자 아끼면 더 남겠지만 다 같이 아끼면 소득이 줄어든다.",
         workedExample:
-          "소득과 무관하게 쓰는 몫을 20에서 10으로 줄이면 소득이 250에서 200으로 내려가는데 남는 것은 30 그대로입니다.",
+          "소득과 무관하게 쓰는 돈을 20에서 10으로 줄이면 소득은 250에서 200으로 내려가고 저축은 30 그대로다.",
         proofIdea:
-          "소득은 다시 쓰이는 것과 새로 만드는 것의 합과 같으므로 Y = cY + a + I이고, 풀면 Y가 a와 I의 합을 1에서 c를 뺀 것으로 나눈 값이 됩니다. 남는 것은 Y에서 다시 쓰이는 것을 뺀 (1−c)Y − a인데 여기에 위의 Y를 넣으면 a가 상쇄되어 I만 남습니다. 그래서 얼마나 아끼기로 하든 남는 금액이 움직이지 않습니다.",
+          "소득은 소비와 투자의 합이라 Y = cY + a + I다. 풀면 Y는 a와 I의 합을 1에서 c를 뺀 값으로 나눈 결과다. 저축은 소득에서 소비를 뺀 (1−c)Y − a다. 여기에 앞에서 구한 Y를 넣으면 a가 상쇄돼 I만 남는다. 그래서 투자를 고정하면 절약하려는 금액이 달라져도 저축은 변하지 않는다.",
         counterexample:
-          "새로 만드는 데 쓰이는 것이 고정되어 있지 않고 아낀 만큼 늘어난다면 I가 커져 남는 금액도 같이 커집니다.",
+          "투자가 고정되지 않고 아끼는 만큼 늘어난다면 I가 커져 저축도 늘어난다.",
         boundary:
-          "비율로는 12퍼센트에서 15퍼센트로 올랐습니다. 더 아끼기는 했는데 더 남지는 않았다는 뜻입니다.",
+          "저축률은 12퍼센트에서 15퍼센트로 올랐다. 소득에서 더 큰 몫을 남겼어도 금액은 같다.",
       },
       {
         id: "spending-multiplier",
         sectionId: "multiplier",
         intuition:
-          "한 바퀴마다 같은 비율로 작아지므로 합이 유한한 자리에서 멈춥니다.",
+          "매번 같은 비율로 작아지므로 합은 유한하다.",
         workedExample:
-          "10을 새로 쓰면 다음 바퀴가 8, 그다음이 6.4, 5.12로 이어져 10을 0.2로 나눈 50에서 멈춥니다.",
+          "10을 더 쓰면 다음 지출은 8, 그다음은 6.4, 5.12로 이어진다. 모두 더하면 10을 0.2로 나눈 50이다.",
         proofIdea:
-          "첫 바퀴가 A이고 다음 바퀴마다 c배가 되므로 합은 첫 항이 A이고 비가 c인 등비급수입니다. c가 1보다 작으면 그 합이 A를 1에서 c를 뺀 값으로 나눈 것으로 수렴하고, 그 분모가 한 바퀴마다 다시 쓰이지 않고 빠지는 몫입니다.",
+          "처음 지출이 A이고 이후 매번 c배가 된다. 합은 첫 항이 A이고 공비가 c인 등비급수다. 다시 쓰는 비율 c가 1보다 작으면 합은 A를 1에서 c를 뺀 값으로 나눈 결과에 수렴한다. 이 분모는 매번 다시 쓰지 않는 몫이다.",
         counterexample:
-          "쓰는 것의 20퍼센트가 밖에서 만든 물건이면 안에서 도는 몫이 0.64가 되어 크기가 5배에서 2.8배로 내려갑니다.",
+          "소비의 20퍼센트를 수입품에 쓰면 국내에 도는 몫은 0.64다. 승수는 5배에서 약 2.8배로 낮아진다.",
         boundary:
-          "이 크기는 불어나는 속도가 아니라 멈추는 자리입니다. 여섯 바퀴에 이미 36.9까지 가고 나머지는 천천히 채워집니다.",
+          "승수는 소득이 모두 얼마나 늘어날지 나타낸다. 얼마나 빨리 늘지는 알 수 없다. 여섯 번까지 이미 36.9가 쌓이고 나머지는 천천히 채워진다.",
       },
       {
         id: "aggregate-hides-distribution",
         sectionId: "aggregates-hide",
         intuition:
-          "평균이 같아도 가운데 사람이 절반일 수 있습니다.",
+          "평균이 같은 두 집단에서 가운데 사람의 소득은 한쪽이 다른 쪽의 절반일 수 있다.",
         workedExample:
-          "20씩 다섯과 60·20·10·5·5는 총액도 평균도 같은데 가운데가 20과 10이고, 10까지 다 쓰고 그 위로 절반만 쓰면 다시 쓰이는 것이 75와 70으로 갈립니다.",
+          "다섯 명이 20씩 받을 때와 60·20·10·5·5로 받을 때 합계와 평균은 같다. 가운데 사람은 각각 20과 10을 받는다. 10까지 모두 쓰고 나머지의 절반을 쓴다면 소비는 각각 75와 70이다.",
         boundary:
-          "공평의 문제로만 읽으면 안 됩니다. 나뉜 모양이 도는 비율을 바꾸므로 총액이 얼마가 될지 자체가 거기에 달려 있습니다.",
+          "공평한지만 따져서는 안 된다. 분포에 따라 다시 쓰는 비율이 달라질 수 있어 다음 지출이 얼마나 될지도 그 영향을 받는다.",
       },
     ],
     conceptStages: [
       {
         label: "00 합쳐야 보이는 관계",
-        relation: "전체에서만 살아나는 되먹임을 세웁니다.",
+        relation: "지출의 변화가 소득을 거쳐 지출에 미치는 영향을 살핀다.",
         concepts: ["spending-is-income-identity"],
       },
       {
         label: "01 뒤집히는 판단",
-        relation: "각자에게 옳은 것이 모두에게 옳지 않은 경우를 셉니다.",
+        relation: "각자에게 옳은 판단이 모두에게 같은 결과를 주지 않는 예를 계산한다.",
         concepts: ["paradox-of-thrift"],
       },
       {
         label: "02 멈추는 자리",
-        relation: "한 번의 지출이 어디까지 가는지를 정합니다.",
+        relation: "처음 쓴 돈이 소득을 얼마나 늘리는지 구한다.",
         concepts: ["spending-multiplier"],
       },
       {
         label: "03 지워진 쪽",
-        relation: "합친 숫자가 무엇을 못 보는지를 봅니다.",
+        relation: "합계로는 볼 수 없는 정보를 살핀다.",
         concepts: ["aggregate-hides-distribution"],
       },
     ],
@@ -214560,7 +214560,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "전체로는 남는 것과 새로 만드는 데 쓰이는 것이 같은데 한 사람에게는 그렇지 않은 이유를 쓰세요.",
+          "전체 저축과 투자는 같은데 왜 한 사람이 저축한 돈과 투자한 돈은 달라도 될까?",
         answerChecklist: [
           "받는 모든 돈은 누군가가 쓴 돈",
           "쓰이지 않고 남은 것이 갈 곳은 새로 만드는 것뿐",
@@ -214573,7 +214573,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "다시 쓰는 몫이 0.8일 때 모두가 10씩 덜 쓰면 소득이 얼마나 줄어드는지 바퀴별로 구하세요.",
+          "다시 쓰는 비율이 0.8일 때 모두 합쳐 처음에 10을 덜 쓰면 소득은 매번 얼마나 줄어들까?",
         answerChecklist: [
           "첫 바퀴 10",
           "다음이 8, 6.4, 5.12",
@@ -214586,7 +214586,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "같은 예에서 남는 금액과 남기는 비율이 각각 어떻게 되는지 구하세요.",
+          "같은 예에서 저축액과 저축률은 각각 어떻게 달라질까?",
         answerChecklist: [
           "소득이 250에서 200으로 줄어듦",
           "남는 금액은 30에서 30으로 그대로",
@@ -214599,7 +214599,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "다시 쓰는 몫이 0.5, 0.8, 0.9일 때 불어나는 크기를 각각 구하고 그 규칙을 쓰세요.",
+          "다시 쓰는 비율이 0.5, 0.8, 0.9라면 승수는 각각 얼마일까? 어떤 규칙이 있을까?",
         answerChecklist: [
           "2배, 5배, 10배",
           "안 도는 몫의 역수",
@@ -214612,7 +214612,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "쓰는 것의 20퍼센트가 밖에서 만든 물건일 때 크기가 어떻게 달라지는지 계산하세요.",
+          "소비의 20퍼센트를 수입품에 쓰면 승수는 어떻게 달라질까?",
         answerChecklist: [
           "안에서 도는 몫이 0.8 곱하기 0.8인 0.64",
           "크기가 1에서 0.64를 뺀 값의 역수",
@@ -214625,7 +214625,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "20씩 다섯과 60·20·10·5·5를 견줘 총액·평균·가운데 사람을 각각 쓰세요.",
+          "다섯 사람이 20씩 받는 경우와 60·20·10·5·5로 나눠 받는 경우에 합계와 평균, 가운데 사람의 소득은 각각 얼마일까?",
         answerChecklist: [
           "총액 둘 다 100",
           "평균 둘 다 20",
@@ -214638,7 +214638,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "남는 금액이 얼마나 아끼기로 하든 움직이지 않는다는 것을 식으로 유도하세요.",
+          "지출을 얼마나 줄이든 저축은 변하지 않는다는 결론을 이 모형의 식에서 어떻게 구할까?",
         answerChecklist: [
           "Y = cY + a + I에서 Y를 구함",
           "Y가 a와 I의 합을 1−c로 나눈 값",
@@ -214651,7 +214651,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "한 번의 지출이 유한한 자리에서 멈추는 이유를 설명하세요.",
+          "처음 지출이 여러 번 이어져도 왜 합은 유한할까?",
         answerChecklist: [
           "첫 항이 처음 금액이고 비가 다시 쓰는 몫인 등비급수",
           "그 몫이 1보다 작음",
@@ -214664,7 +214664,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "10까지 다 쓰고 그 위로 절반만 쓴다고 할 때 두 분포의 총지출을 구하고 그것이 무엇을 바꾸는지 쓰세요.",
+          "10까지 다 쓰고 나머지의 절반을 쓴다면 두 분포의 총지출은 각각 얼마일까? 이 차이는 무엇을 바꿀까?",
         answerChecklist: [
           "고른 쪽은 각자 15씩 75",
           "치우친 쪽은 35·15·10·5·5로 70",
@@ -214680,7 +214680,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 글의 계산이 값과 이자율을 세워 둔 것이라는 점이 결론을 어느 방향으로 바꿀 수 있는지 양쪽 다 쓰세요.",
+          "가격과 이자율을 고정한 가정을 풀면 결과가 어떻게 달라질까? 두 방향을 모두 생각해 보자.",
         answerChecklist: [
           "값이 내려가면 같은 돈으로 더 살 수 있어 일부가 되돌아옴",
           "이자율이 내려가면 새로 만드는 것이 늘어 고정 전제가 풀림",
@@ -214697,15 +214697,15 @@ export const ARTICLE_LEARNING: Readonly<
           "John Maynard Keynes, The General Theory of Employment, Interest and Money (Macmillan, 1936)",
         href: "https://gutenberg.net.au/ebooks03/0300071h/printall.html",
         problem:
-          "한 시장이나 한 사람에 대해 옳게 얻은 결론을 경제 전체로 그대로 옮기면서 생긴 오류들이 있었고, 특히 남기는 것과 새로 만드는 것의 관계가 개인과 전체에서 다르다는 점이 정리되어 있지 않았습니다.",
+          "한 사람이나 한 시장에 대해 얻은 옳은 결론을 경제 전체에 적용하면서 오류가 생겼다. 특히 개인과 전체에서 저축과 투자의 관계가 다르다는 점이 정리되지 않았다.",
         contribution:
-          "전체에서는 남는 것과 새로 만드는 것이 반드시 같아야 하는데 한 사람에게는 둘 사이에 아무 관계도 없다는 것을 갈라 놓고, 그 차이가 생기는 이유를 한 사람의 소비가 다른 사람의 소득이 된다는 데서 찾습니다. 그 위에서 소비를 줄여 더 남기려는 시도가 소득을 움직여 스스로를 무너뜨린다는 결론을 냅니다. 그리고 한 번의 투자가 몇 배가 되는지를 다시 쓰는 몫으로 정의해 이름을 붙이고, 밖과의 거래처럼 새는 자리가 그 크기를 깎는다는 것도 같은 장에서 짚습니다.",
+          "저자는 전체 저축과 투자는 같아야 해도 한 사람이 저축하고 투자하는 금액에는 그런 관계가 없다고 구별한다. 한 사람의 소비가 다른 사람의 소득이 되기 때문이다. 그래서 모두 소비를 줄여 저축을 늘리려는 시도는 소득을 바꿔 뜻대로 되지 않는다. 한 번의 투자가 소득을 몇 배 늘릴지도 다시 쓰는 비율로 정의하고 이름을 붙였다. 같은 장에서 수입처럼 국내 소비에서 빠지는 몫이 이 배수를 낮춘다고 설명한다.",
         assumptions:
-          "다시 쓰는 몫이 대체로 안정적이고 새로 만드는 데 쓰이는 것이 소득과 별개로 정해진다고 둡니다. 값과 임금이 아래로 잘 움직이지 않는다는 전제도 함께 깔려 있습니다.",
+          "다시 쓰는 비율이 대체로 안정적이고 투자는 소득과 별개로 정해진다고 본다. 가격과 임금이 잘 내려가지 않는다는 가정도 깔려 있다.",
         evidenceScope:
-          "호주 구텐베르크가 공개한 전문으로 프랑스어판 서문의 부분과 전체 대목, 제7장의 절약이 스스로를 무너뜨린다는 문장, 제10장의 승수 정의와 누출 대목, 그리고 다시 쓰는 몫 80퍼센트에 크기 5라는 예시를 직접 대조했습니다.",
+          "호주 구텐베르크가 공개한 전문에서 프랑스어판 서문의 부분과 전체 대목, 제7장의 절약이 뜻대로 되지 않는다는 문장, 제10장의 승수 정의와 누출 대목을 직접 대조했다. 다시 쓰는 몫 80퍼센트에 승수 5인 예시도 확인했다.",
         notClaim:
-          "이 글의 숫자와 계수는 책의 것이 아니라 같은 관계를 풀어 계산한 것입니다. 다만 제10장의 예시가 다시 쓰는 몫 80퍼센트에 크기 5로 이 글과 겹치는데, 책이 밖과의 거래를 넣어 2나 3까지 내려간다고 할 때는 실업 급여라는 두 번째 새는 자리를 함께 넣은 것이고 이 글의 2.8은 밖과의 거래 하나만 넣어 다시 계산한 값입니다. 또 이 글은 돈과 이자율과 물가를 다루지 않으므로 책의 결론 가운데 그쪽에 걸린 것은 가져오지 않았습니다.",
+          "수치와 계수는 책에서 설명한 관계에 맞춰 따로 계산했다. 제10장의 예시에서 다시 쓰는 비율이 80퍼센트일 때 승수가 5인 점은 같다. 다만 책에서 2나 3까지 내려간다고 할 때는 수입에 실업 급여까지 넣었다. 여기서는 수입만 넣어 약 2.8이 나왔다. 돈과 이자율, 물가에 관한 책의 결론은 여기서 다루지 않았다.",
         sectionId: "spending-is-income",
       },
     ],
@@ -222944,47 +222944,47 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "macro/why-per-head-stalls": {
     entryNote:
-      "앞 다섯 편은 한 가게와 한 사람의 이야기였습니다. 여기서부터는 그것들을 전부 더한 숫자를 다루고, 더한 숫자를 읽는 첫 번째 규칙을 세웁니다.",
+      "앞의 다섯 편에서는 가게와 개인의 선택을 살폈다. 이제 그 선택을 더한 수를 어떻게 읽을지 살펴본다. 첫 질문은 무엇으로 나눌지다.",
     coreIdea:
-      "총량 두 줄이 서로 다른 방식으로 늘어나면 둘 다 커지는데도 나눈 값은 내려갈 수 있으므로, 살림이 나아졌는지를 물을 때는 사람 수로 나눈 값을 봐야 합니다. 거기에 더해 줄어든 몫이 사람 수를 도로 누르는 고리가 닫히면 한 사람 몫은 긴 눈으로 제자리에 묶이는데, 실제 역사는 그렇게 되지 않았으므로 고리를 버리는 대신 어느 가정이 깨졌는지를 짚어야 합니다.",
+      "두 수가 다른 속도로 늘면 둘 다 커져도 하나를 다른 하나로 나눈 값은 내려갈 수 있다. 살림이 나아졌는지 보려면 총량을 인구로 나눠야 한다. 한 사람 몫이 줄어 인구 증가를 억제하면 그 몫은 장기적으로 제자리 근처에 머문다. 실제 역사는 달랐으니 어떤 가정이 맞지 않았는지 짚어 보자.",
     assumedKnowledge: [
       {
         id: "paradox-of-thrift",
-        role: "개별에서 참인 것이 전체에서 뒤집히는 구조를 가져와, 총량과 한 사람 몫 사이에서 다시 씁니다.",
+        role: "개인에게 맞던 결론이 전체에서 달라지듯 합계로 얻은 결론도 한 사람 몫에서는 달라질 수 있다.",
       },
       {
         id: "cumulative-share-curve",
-        role: "평균 하나로는 벌어진 정도를 말할 수 없다는 제약을 그대로 가져옵니다.",
+        role: "평균만으로는 사람마다 몫이 얼마나 벌어졌는지 알 수 없다.",
       },
       {
         id: "minimum-market-for-a-detour",
-        role: "수량이 커지면 더 돌아가는 방법이 열린다는 조건을 사람이 느는 쪽의 다른 효과로 씁니다.",
+        role: "인구가 늘어 수요가 커지면 공정을 더 거치는 생산 방법도 쓸 수 있다는 점을 살핀다.",
       },
       {
         id: "minimum-wage-prediction-split",
-        role: "같은 셈이 조건에 따라 반대 결론을 낸다는 경험을 빗나간 예측을 읽는 방법으로 잇습니다.",
+        role: "조건이 다르면 반대 결과를 예측할 수 있다는 점에서 출발해 왜 예측이 빗나갔는지 살핀다.",
       },
     ],
     introducedHere: [
       {
         id: "multiplicative-vs-additive-growth",
-        role: "두 줄이 늘어나는 방식의 차이를 정의합니다.",
+        role: "인구와 식량이 각각 어떻게 늘어나는지 구별한다.",
       },
       {
         id: "per-head-division",
-        role: "총량에서 살림으로 넘어가는 나눗셈을 정의합니다.",
+        role: "수확량을 인구로 나눠 살림이 나아졌는지 살핀다.",
       },
       {
         id: "subsistence-check-loop",
-        role: "그 값이 한자리에 묶이는 조건을 고리로 적습니다.",
+        role: "한 사람 몫이 인구를 통해 제자리로 돌아오는 조건을 살핀다.",
       },
       {
         id: "broken-assumption-diagnosis",
-        role: "빗나간 예측을 다루는 방법을 세웁니다.",
+        role: "예측이 왜 빗나갔는지 알아보는 방법을 익힌다.",
       },
       {
         id: "population-as-two-sided-force",
-        role: "그 진단이 드러낸 반대 방향의 힘을 정의합니다.",
+        role: "인구가 늘 때 반대 방향으로 작용할 수 있는 힘을 찾는다.",
       },
     ],
     conceptExplanations: [
@@ -222992,76 +222992,76 @@ export const ARTICLE_LEARNING: Readonly<
         id: "multiplicative-vs-additive-growth",
         sectionId: "two-ratios",
         intuition:
-          "매번 두 배가 되는 줄은 뒤로 갈수록 한 번에 늘어나는 양이 커지고, 매번 같은 양을 더하는 줄은 끝까지 같은 양만 늘어납니다.",
+          "매번 두 배가 되면 한 번에 늘어나는 양도 점점 커진다. 같은 양을 매번 더하면 한 번에 늘어나는 양은 끝까지 같다.",
         workedExample:
-          "700만에서 두 배씩 가면 1,400만·2,800만·5,600만·1억 1,200만이고, 700만씩 더하면 1,400만·2,100만·2,800만·3,500만입니다. 첫 25년에는 둘 다 1,400만으로 같습니다.",
+          "700만부터 두 배씩 늘면 1,400만·2,800만·5,600만·1억 1,200만이다. 700만씩 더하면 1,400만·2,100만·2,800만·3,500만이다. 첫 25년 뒤에는 둘 다 1,400만으로 같다.",
         boundary:
-          "더해서 느는 쪽도 총량은 계속 커집니다. 느리게 느는 것과 늘지 않는 것을 섞으면 안 됩니다.",
+          "같은 양을 더하는 쪽도 총량은 계속 늘어난다. 다만 늘어나는 속도가 더 느리다.",
       },
       {
         id: "per-head-division",
         sectionId: "per-head",
         intuition:
-          "둘 다 늘었다는 말로는 살림이 나아졌는지 알 수 없습니다. 나눠 가질 사람 수로 나눠 봐야 합니다.",
+          "두 수가 모두 늘었다는 것만으로는 살림이 나아졌는지 알 수 없다. 나눠 가질 사람 수로 나눠야 한다.",
         workedExample:
-          "100년 뒤 거두는 양은 다섯 배가 되었는데 사람은 열여섯 배가 되어, 한 사람 몫은 1에서 0.31로 내려갑니다.",
+          "100년 뒤 수확량은 다섯 배가 되지만 인구는 열여섯 배가 된다. 한 사람 몫은 1에서 약 0.31로 줄어든다.",
         boundary:
-          "모두가 똑같이 나눠 가진다고 두고 계산한 값입니다. 한 사람 몫이 올라가도 아래쪽 사람의 몫은 내려갈 수 있습니다.",
+          "모두가 똑같이 나눠 갖는다고 보고 구한 값이다. 평균이 올라도 적게 받는 사람의 몫은 줄 수 있다.",
       },
       {
         id: "subsistence-check-loop",
         sectionId: "the-check",
         intuition:
-          "몫이 줄면 먹고살기 어려워지고, 어려워지면 사람 수가 눌리고, 눌리면 몫이 다시 올라갑니다.",
+          "한 사람 몫이 줄면 먹고살기 어려워진다. 인구 증가가 억제되면 한 사람 몫은 다시 커진다.",
         workedExample:
-          "100년 뒤 7,700만 명분이 비어 있다는 것은 그만큼이 태어나 굶는다는 뜻이 아니라 애초에 그만큼이 늘지 못한다는 뜻입니다.",
+          "100년 뒤 7,700만 명분이 부족하다는 계산은 그만큼 인구가 늘어 굶는다는 예측과 다르다. 모형에서는 인구가 애초에 그만큼 늘지 못한다.",
         proofIdea:
-          "사람 수가 늘어나는 배수를 한 사람 몫의 함수 g(y)로 두면, g가 y에 대해 증가하고 거두는 양이 사람 수와 무관하게 늘 때 y는 g(y)=1인 값으로 끌려갑니다. y가 그보다 크면 사람이 늘어 분모가 커지므로 y가 내려가고, 작으면 사람이 줄어 y가 올라가므로, 양쪽에서 같은 자리로 되돌아옵니다.",
+          "인구가 변하는 배수를 한 사람 몫의 함수 g(y)로 둔다. g가 y에 따라 커지고 수확량은 인구와 무관하게 일정량씩 는다고 하자. g(y)=1인 기준보다 y가 크면 인구가 늘어 분모가 커지므로 y를 낮추는 힘이 생긴다. 작으면 인구가 줄어 y를 높이는 힘이 생긴다. 양쪽에서 같은 자리로 돌아가려는 힘이 작용한다.",
         counterexample:
-          "g가 y와 무관하게 1이면 사람 수가 몫에 반응하지 않아 고리가 끊기고, y는 거두는 양이 늘어나는 대로 올라갑니다. 고리를 닫는 것은 인구 자체가 아니라 인구가 몫에 반응한다는 가정입니다.",
+          "y와 무관하게 g가 1이면 인구가 한 사람 몫에 반응하지 않는다. 그때는 수확량이 늘어나는 대로 y가 오른다. 인구가 한 사람 몫에 반응한다는 가정이 핵심이다.",
         boundary:
-          "묶이는 것은 한 사람 몫이지 총량이 아닙니다. 총량은 이 고리 안에서도 계속 커집니다.",
+          "한 사람 몫이 제자리 근처에 머물러도 총량은 계속 커진다.",
       },
       {
         id: "broken-assumption-diagnosis",
         sectionId: "what-broke",
         intuition:
-          "예측이 틀렸다고 셈까지 버릴 필요는 없습니다. 셈에 들어간 가정을 하나씩 대어 보면 어디가 어긋났는지 나옵니다.",
+          "예측이 빗나갔다고 계산을 버릴 필요는 없다. 가정을 하나씩 실제와 견주면 어디서 어긋났는지 드러난다.",
         workedExample:
-          "거두는 양이 더하기로만 늘지 않았다는 것과, 몫이 늘어도 사람 수가 그만큼 늘지 않았다는 것 둘이 깨졌습니다. 땅이 늘지 않는다는 셋째 가정은 깨지지 않았습니다.",
+          "수확량이 일정한 양씩만 늘지 않았고 한 사람 몫이 늘어도 인구가 그만큼 늘지 않았다. 땅이 늘지 않는다는 세 번째 가정은 그대로다.",
         boundary:
-          "가정을 짚는 것과 결론을 지지하거나 기각하는 것은 다릅니다. 이 방법의 결과물은 조건 목록이지 판정이 아닙니다.",
+          "가정을 짚어 보면 결론이 성립하는 조건이 남는다. 결론 전체를 지지하거나 기각하는 일과는 다르다.",
       },
       {
         id: "population-as-two-sided-force",
         sectionId: "what-it-leaves",
         intuition:
-          "사람이 늘면 나눌 몫이 줄지만, 동시에 그 사람들이 사 가는 양이 늘어 더 돌아가는 방법이 열립니다.",
+          "사람이 늘면 같은 양을 나누는 몫은 줄어든다. 한편 그 사람들이 물건을 더 사면 공정을 더 거치는 생산 방법을 쓸 수도 있다.",
         workedExample:
-          "앞 글의 식에서 먼저 들이는 몫을 나눠 질 수량이 커지면 그 전까지 열리지 않던 방법이 열립니다. 같은 인구 증가가 두 방향으로 동시에 작용합니다.",
+          "미리 들인 비용을 나눠 부담할 수량이 많아지면 전에는 쓸 수 없던 생산 방법을 쓸 수 있다. 같은 인구 증가가 두 방향으로 작용한다.",
         boundary:
-          "어느 쪽이 이기는지는 이 글이 답하지 않습니다. 한쪽을 0으로 두면 결론이 정해진다는 것까지가 여기서 말할 수 있는 것입니다.",
+          "어느 힘이 더 클지는 여기서 알 수 없다. 한쪽을 0으로 놓으면 결과가 정해진다는 점까지 살핀다.",
       },
     ],
     conceptStages: [
       {
         label: "00 늘어나는 방식",
-        relation: "두 줄이 어떻게 갈라지는지 봅니다.",
+        relation: "인구와 수확량이 어떻게 벌어지는지 본다.",
         concepts: ["multiplicative-vs-additive-growth"],
       },
       {
         label: "01 나누기",
-        relation: "총량에서 한 사람 몫으로 넘어갑니다.",
+        relation: "총량을 한 사람 몫으로 바꾼다.",
         concepts: ["per-head-division"],
       },
       {
         label: "02 묶이는 조건",
-        relation: "되먹임이 닫히면 그 값이 제자리에 묶입니다.",
+        relation: "한 사람 몫이 인구에 영향을 주면 그 값이 제자리로 돌아가는 과정을 살핀다.",
         concepts: ["subsistence-check-loop"],
       },
       {
         label: "03 빗나간 뒤",
-        relation: "어느 가정이 깨졌는지 짚고, 거기서 드러난 힘을 봅니다.",
+        relation: "어느 가정이 맞지 않았는지 짚고 원래 계산이 놓친 힘을 본다.",
         concepts: ["broken-assumption-diagnosis", "population-as-two-sided-force"],
       },
     ],
@@ -223069,7 +223069,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "곱으로 느는 줄과 더해서 느는 줄에서 한 번에 늘어나는 양이 각각 어떻게 되는지 쓰고, 두 줄의 차이가 언제 보이기 시작하는지 쓰세요.",
+          "곱하는 쪽과 더하는 쪽은 한 번에 늘어나는 양이 어떻게 다를까? 두 수의 차이는 언제부터 보일까?",
         answerChecklist: [
           "곱으로 느는 쪽은 늘어나는 양 자체가 커짐",
           "더해서 느는 쪽은 늘어나는 양이 일정",
@@ -223082,7 +223082,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "섬의 100년 셈에서 거두는 양과 사람 수가 각각 몇 배가 되었는지 구하고, 한 사람 몫이 어떻게 변했는지 쓰세요.",
+          "섬의 100년 계산에서 식량과 인구는 각각 몇 배가 됐을까? 한 사람 몫은 어떻게 달라졌을까?",
         answerChecklist: [
           "거두는 양은 700만분에서 3,500만분으로 다섯 배",
           "사람은 700만에서 1억 1,200만으로 열여섯 배",
@@ -223095,7 +223095,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "총량이 늘었다는 사실만으로 살림이 나아졌다고 말할 수 없는 이유를 쓰세요.",
+          "총량이 늘었다고 해서 살림도 나아졌다고 볼 수 없는 이유는 무엇일까?",
         answerChecklist: [
           "분모인 사람 수도 함께 늘 수 있음",
           "분모가 더 빨리 늘면 나눈 값은 내려감",
@@ -223108,7 +223108,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "줄어든 몫이 사람 수를 누르는 고리를 네 단계로 적고, 그 고리가 닫히면 한 사람 몫이 어떻게 되는지 쓰세요.",
+          "줄어든 몫이 인구 증가를 억제하는 과정을 네 단계로 설명하면 어떻게 될까? 그 관계가 이어지면 한 사람 몫은 어떻게 될까?",
         answerChecklist: [
           "사람이 늘면 한 사람 몫이 줆",
           "몫이 줄면 먹고살기 어려워짐",
@@ -223121,7 +223121,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "이 셈의 예측이 빗나간 뒤에 깨진 가정 두 개와 깨지지 않은 가정 하나를 각각 쓰세요.",
+          "예측이 빗나갔을 때 맞지 않았던 가정 두 개와 그대로였던 가정 하나는 무엇일까?",
         answerChecklist: [
           "거두는 양이 더하기로만 늘지 않음",
           "몫이 늘어도 사람 수가 그만큼 늘지 않음",
@@ -223134,7 +223134,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "사람이 느는 것이 한 사람 몫에 미치는 두 가지 반대 방향의 작용을 쓰세요.",
+          "인구가 늘면 한 사람 몫에 어떤 두 힘이 반대 방향으로 작용할까?",
         answerChecklist: [
           "같은 총량을 더 많이 나눠야 해서 몫을 낮춤",
           "수량이 커져 더 돌아가는 방법이 열림",
@@ -223147,7 +223147,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "사람 수가 늘어나는 배수를 한 사람 몫의 함수로 두었을 때 그 몫이 한자리로 끌려가는 이유를 유도하세요.",
+          "인구가 변하는 배수를 한 사람 몫의 함수로 놓으면 왜 한 사람 몫이 제자리로 돌아가려 할까?",
         answerChecklist: [
           "배수 g가 몫 y에 대해 증가한다고 둠",
           "y가 크면 사람이 늘어 분모가 커지고 y가 내려감",
@@ -223160,7 +223160,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "고리를 닫는 것이 인구 자체가 아니라 어떤 가정인지 밝히고, 그 가정이 사라지면 한 사람 몫이 어떻게 움직이는지 쓰세요.",
+          "어떤 가정이 인구와 한 사람 몫을 연결할까? 그 가정을 빼면 한 사람 몫은 어떻게 움직일까?",
         answerChecklist: [
           "닫는 것은 인구가 몫에 반응한다는 가정",
           "g가 y와 무관하면 고리가 끊김",
@@ -223173,7 +223173,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "빗나간 예측을 버리는 것과 가정을 짚는 것이 어떻게 다른지 쓰고, 뒤쪽이 남기는 결과물이 무엇인지 쓰세요.",
+          "예측이 빗나가서 계산을 버리는 것과 가정을 짚는 것은 어떻게 다를까? 가정을 짚고 나면 무엇이 남을까?",
         answerChecklist: [
           "버리면 구조까지 함께 사라짐",
           "짚으면 어떤 조건에서 성립하는지가 남음",
@@ -223186,7 +223186,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "한 사람 몫이 올랐다는 사실만으로 모두의 살림이 나아졌다고 말할 수 없는 이유를, 앞 글의 곡선과 함께 쓰세요.",
+          "한 사람 몫이 올라도 모두의 살림이 나아졌다고 할 수 없는 이유를 분포를 나타내는 곡선으로 어떻게 설명할까?",
         answerChecklist: [
           "평균은 똑같이 나눠 가진다고 두고 계산한 값",
           "벌어진 정도는 이 나눗셈에 담기지 않음",
@@ -223203,62 +223203,62 @@ export const ARTICLE_LEARNING: Readonly<
           "T. R. Malthus, 『An Essay on the Principle of Population』 (1798) 초판",
         href: "https://archive.org/details/essayonprincipl00malt",
         problem:
-          "사회가 끝없이 나아질 수 있다는 당대의 주장에 맞서, 늘어나는 생산이 왜 반드시 살림의 개선으로 이어지지는 않는지를 셈으로 보일 필요가 있었습니다.",
+          "사회가 끝없이 나아질 수 있다는 당대의 주장에 맞서 생산이 늘어도 살림이 꼭 나아지지는 않는 이유를 계산으로 보일 필요가 있었다.",
         contribution:
-          "사람과 먹을 것이 서로 다른 방식으로 늘어난다고 두고, 두 줄을 100년에 걸쳐 숫자로 적어 나눈 값이 내려가는 것을 보였습니다. 이어서 모자람이 사람 수를 도로 누르는 되먹임을 세워, 총량이 커져도 한 사람 몫이 한자리에 묶이는 구조를 만들었습니다. 결론보다 중요한 것은 총량의 변화와 한 사람 몫의 변화를 분리해 적은 형식입니다.",
+          "저자는 인구와 식량이 다른 방식으로 늘어난다고 가정했다. 두 수를 100년에 걸쳐 적어 한 사람 몫이 줄어드는 과정을 보였다. 식량 부족이 다시 인구 증가를 막으면 수확량이 늘어도 한 사람 몫은 제자리 근처에 머문다고 설명했다. 총량의 변화와 한 사람 몫의 변화를 구별해 적은 점이 중요하다.",
         assumptions:
-          "먹을 것이 25년마다 지금 거두는 양만큼씩만 더 늘 수 있다고 두고, 사람 수는 제약이 없으면 25년마다 두 배가 된다고 둡니다. 뒤쪽 비율은 당시 미국의 관찰에서 가져왔습니다. 땅이 늘지 않는다는 것과 사람 수가 먹을 것의 넉넉함에 반응한다는 것도 전제입니다.",
+          "식량은 25년마다 처음 거둔 양만큼만 더 늘고, 인구는 제약이 없으면 25년마다 두 배가 된다고 가정한다. 인구가 늘어나는 비율은 당시 미국의 관찰에서 가져왔다. 땅이 늘지 않고 인구가 식량의 넉넉함에 반응한다는 가정도 들어간다.",
         evidenceScope:
-          "Internet Archive의 1798년 초판 스캔(430쪽)을 내려받아 해당 장을 읽었습니다. 두 비율 선언은 14쪽, 미국 25년 배가는 20~21쪽, 100년 셈은 24쪽, 세계 수열은 25쪽, 512 대 10은 26쪽 첫 줄이며, 쪽수는 같은 스캔 OCR 본문의 쪽 머리글로 확인했습니다(2026-10-09 재대조, 쪽 이미지로 따로 대조하지는 않음). 이후 판본에서 저자가 논지를 상당히 수정했으나 이 글은 초판만 읽었습니다.",
+          "Internet Archive의 1798년 초판 스캔(430쪽)을 내려받아 해당 장을 읽었다. 두 비율은 14쪽, 미국 인구가 25년에 두 배가 된 이야기는 20~21쪽, 100년 계산은 24쪽, 세계 수열은 25쪽, 512 대 10은 26쪽 첫 줄에 있다. 같은 스캔의 OCR 쪽 머리글로 쪽수를 확인했다(2026-10-09 재대조, 쪽 이미지와 따로 대조하지는 않음). 저자는 이후 판본에서 논지를 상당히 고쳤지만 이 글은 초판만 읽었다.",
         notClaim:
-          "이 글은 저자의 결론을 지지하지도 기각하지도 않습니다. 실제로 지난 두 세기 동안 사람과 한 사람 몫이 함께 올랐으므로 예측 자체는 빗나갔고, 이 글이 하는 일은 어느 가정이 깨졌는지를 짚는 데까지입니다. 또 되먹임 고리의 네 단계는 저자의 서술을 이 글이 그림으로 정리한 것이고, 한 사람 몫의 시간 경로와 g(y) 표기도 원문에 없습니다.",
+          "저자의 결론을 통째로 지지하거나 기각하지 않는다. 지난 두 세기에 인구와 한 사람 몫이 함께 올라 예측은 빗나갔다. 이 글은 어느 가정이 맞지 않았는지 짚는다. 네 단계로 된 그림은 저자의 설명을 이 글에서 정리했다. 한 사람 몫이 시간에 따라 바뀌는 경로와 g(y) 표기도 원문에 없다.",
         sectionId: "the-check",
       },
     ],
   },
   "macro/what-the-price-level-hides": {
     entryNote:
-      "앞 글에서 총량을 사람 수로 나눴습니다. 여러 해를 견주려면 그 앞에 값이 변한 몫을 걷어내는 일이 하나 더 있고, 그러려면 값이 무엇과 묶여 있는지부터 봐야 합니다.",
+      "앞 글에서 총량을 사람 수로 나눴다. 여러 해를 비교할 때는 그보다 먼저 가격이 변한 몫을 걷어 내야 한다. 그러려면 가격이 어떤 수와 연결되는지 알아야 한다.",
     coreIdea:
-      "거래 하나가 양쪽 같은 값이므로 한 해를 다 더해도 같고, 돈 쪽을 세려면 가진 돈에 손 바뀐 횟수를 곱해야 합니다. 그래서 가진 돈·손 바뀜·오간 물량·값 수준 네 자리가 한 등식에 묶이고 셋이 정해지면 나머지가 따라오는데, 이 등식은 더하기의 결과라 틀릴 수가 없으므로 어느 자리가 먼저 움직였는지는 말하지 못합니다. 쓸모는 답이 아니라 값이 올랐다는 말 앞에서 무엇을 더 물어야 하는지를 빠짐없이 적어 준다는 데 있습니다.",
+      "같은 거래를 양쪽에서 센 금액은 한 해를 더해도 같다. 돈의 양에 쓰인 횟수를 곱하면 오간 금액이 나온다. 돈의 양과 쓰인 횟수, 거래한 물량, 물가가 식 하나로 연결돼 셋이 정해지면 나머지도 정해진다. 같은 금액을 더해 만든 등식이라 반드시 맞지만 어느 수가 먼저 움직였는지는 알 수 없다. 물가가 올랐을 때 무엇을 더 물어야 하는지는 알 수 있다.",
     assumedKnowledge: [
       {
         id: "per-head-division",
-        role: "총량을 나눠서 읽는다는 앞 글의 규칙에 값으로 나누는 단계를 하나 더 앞세웁니다.",
+        role: "앞 글에서 총량을 인구로 나눴다. 그 전에 물가로 나누는 단계를 더한다.",
       },
       {
         id: "crossing-curves-incomparability",
-        role: "여럿을 한 숫자로 줄일 때 비중 선택이 결과를 바꾼다는 문제를 값 수준에 그대로 가져옵니다.",
+        role: "여럿을 한 수로 줄일 때 각 항목에 둔 비중이 결과를 바꾼다는 점을 물가에도 적용한다.",
       },
       {
         id: "neither-model-fits",
-        role: "증거가 무엇을 세우고 무엇을 세우지 못하는지 가르는 규율을 식에도 적용합니다.",
+        role: "근거를 보고 무엇까지 말할 수 있는지 구별하듯이 식에서 알 수 있는 범위를 살핀다.",
       },
       {
         id: "money-multiplier-ceiling",
-        role: "돈의 양이 어떻게 늘어나는지를 다룬 자리와, 그 돈이 얼마나 자주 쓰이는지를 다루는 이 글의 자리를 구분합니다.",
+        role: "돈의 양이 어떻게 늘어나는지와 그 돈을 얼마나 자주 쓰는지를 구별한다.",
       },
     ],
     introducedHere: [
       {
         id: "exchange-identity",
-        role: "양변이 반드시 같은 이유와 그것이 발견이 아니라는 점을 세웁니다.",
+        role: "양변이 같은 이유를 거래를 더하는 방식에서 찾는다.",
       },
       {
         id: "velocity-of-circulation",
-        role: "돈 쪽을 세는 데 필요한 둘째 수를 정의합니다.",
+        role: "돈으로 거래액을 셀 때 필요한 둘째 수를 정한다.",
       },
       {
         id: "four-way-constraint",
-        role: "네 자리의 묶임을 식으로 적습니다.",
+        role: "네 수의 관계를 식으로 적는다.",
       },
       {
         id: "identity-is-not-causation",
-        role: "그 식이 말하지 않는 것을 명시합니다.",
+        role: "그 식으로 알 수 없는 것을 구별한다.",
       },
       {
         id: "deflating-before-comparing",
-        role: "그럼에도 남는 쓸모를 다음 단계와 잇습니다.",
+        role: "이 식이 어디에 쓸모가 있는지 다음 단계와 연결한다.",
       },
     ],
     conceptExplanations: [
@@ -223266,76 +223266,76 @@ export const ARTICLE_LEARNING: Readonly<
         id: "exchange-identity",
         sectionId: "two-sides",
         intuition:
-          "70센트를 주고 설탕 10파운드를 받았으면 그 둘은 서로 바꿔진 것입니다. 같다는 것은 재 본 결과가 아닙니다.",
+          "70센트를 주고 설탕 10파운드를 받았다. 관측으로 두 금액이 같음을 발견한 게 아니다. 같은 거래를 두 쪽에서 적어 금액이 같다.",
         workedExample:
-          "한 해에 빵 2억 개가 0.1달러에, 석탄 1,000만 톤이 5달러에, 옷감 3,000만 야드가 1달러에 팔리면 1억 달러어치입니다. 건너간 돈도 1억 달러입니다.",
+          "빵 2억 개가 개당 0.1달러에, 석탄 1,000만 톤이 톤당 5달러에, 옷감 3,000만 야드가 야드당 1달러에 팔렸다. 한 해에 1억 달러어치다. 오간 돈도 1억 달러다.",
         boundary:
-          "틀릴 수 없는 등식이라 어떤 자료로도 반증되지 않습니다. 반증될 수 없다는 것이 이 등식의 한계이기도 합니다.",
+          "정의상 늘 맞는 등식이라 어떤 자료로도 등식 자체를 반증할 수 없다. 그 점이 이 등식의 한계이기도 하다.",
       },
       {
         id: "velocity-of-circulation",
         sectionId: "velocity",
         intuition:
-          "나라에 500만 달러뿐인데 한 해에 1억 달러어치가 오갔다면 같은 돈이 여러 번 쓰인 것입니다.",
+          "가진 돈이 500만 달러뿐인데 한 해에 1억 달러어치가 오갔다면 같은 돈을 여러 번 쓴 것이다.",
         workedExample:
-          "500만 달러가 한 해에 스무 번 손을 바꾸면 건너간 돈은 1억 달러입니다. 각자가 한 해에 쓴 돈을 평소 지니는 돈으로 나누면 자기 횟수가 나옵니다.",
+          "500만 달러가 한 해에 스무 번씩 쓰이면 오간 돈은 1억 달러다. 개인은 한 해 동안 쓴 금액을 평소 지닌 돈으로 나눠 자기 횟수를 구한다.",
         boundary:
-          "가진 돈은 한 시점의 값이고 이 수는 기간이 있어야 뜻이 생깁니다. 둘을 같은 종류의 수로 다루면 안 됩니다.",
+          "돈의 양은 한 시점에 잴 수 있지만 횟수는 기간을 정해야 뜻이 생긴다. 두 수를 같은 종류로 다뤄서는 안 된다.",
       },
       {
         id: "four-way-constraint",
         sectionId: "four-knobs",
         intuition:
-          "네 자리가 한 줄로 묶여 있어 셋을 정하면 나머지는 고를 수 없습니다.",
+          "네 수가 한 식에 묶여 있어 셋을 정하면 나머지를 마음대로 고를 수 없다.",
         workedExample:
-          "돈과 물량이 그대로인데 손 바뀜이 두 배가 되면 빵은 0.1에서 0.2달러, 석탄은 5에서 10달러가 됩니다. 물량이 두 배가 되면 반대로 0.05달러와 2.5달러가 됩니다.",
+          "돈과 물량이 같고 돈을 두 배 자주 쓰면 빵은 0.1에서 0.2달러, 석탄은 5에서 10달러가 된다. 물량만 두 배로 늘면 0.05달러와 2.5달러가 된다.",
         proofIdea:
-          "왼쪽은 가진 돈과 손 바뀜의 곱이고 오른쪽은 종류마다 값과 수량을 곱해 더한 것인데, 둘이 같다는 것이 이미 성립합니다. 한 자리를 k배 하면 등식을 유지하기 위해 같은 변의 다른 자리가 1/k배가 되거나 반대 변의 어느 자리가 k배가 되어야 하므로, 셋을 고정하면 넷째는 비율이 하나로 정해집니다.",
+          "왼쪽은 돈의 양과 쓰인 횟수의 곱이고 오른쪽은 품목별 가격과 수량을 곱해 더한 값이다. 두 값은 원래 같다. 물가와 물량을 한 수씩으로 나타내면 한 수를 k배로 바꾸고 다른 한 수만 조정할 때 같은 변의 수라면 1/k배, 반대 변의 수라면 k배가 돼야 한다. 셋이 고정돼 있으면 넷째 수는 하나로 정해진다.",
         counterexample:
-          "가진 돈이 두 배가 되고 손 바뀜이 절반이 되면 왼쪽이 그대로여서 값이 전혀 움직이지 않습니다. 한 자리가 움직였다고 값이 반드시 따라 움직이는 것은 아닙니다.",
+          "돈이 두 배로 늘어도 쓰인 횟수가 절반이면 왼쪽은 그대로다. 물량도 그대로라면 가격은 달라지지 않는다. 한 수가 바뀌었다고 물가도 꼭 따라 변하지는 않는다.",
         boundary:
-          "오른쪽을 값 하나와 물량 하나로 줄이려면 무엇을 얼마의 비중으로 평균할지 정해야 합니다. 그 선택은 식 안에 들어 있지 않습니다.",
+          "오른쪽을 물가 하나와 물량 하나로 줄이려면 어떤 가격에 얼마씩 비중을 둬 평균할지 정해야 한다. 식은 그 선택을 정해 주지 않는다.",
       },
       {
         id: "identity-is-not-causation",
         sectionId: "not-a-cause",
         intuition:
-          "값이 두 배가 되었다는 사실은 네 자리 중 어디가 움직였는지에 대해 여러 답을 동시에 허용합니다.",
+          "물가가 두 배가 됐어도 어떤 수가 변했는지에 대해서는 여러 설명이 가능하다.",
         workedExample:
-          "넷 중 셋을 세고 손 바뀜을 나머지로 역산하면 식은 반드시 맞습니다. 맞았다는 것이 어떤 설명도 지지하지 않습니다.",
+          "네 수 중 셋을 재고 횟수를 역산하면 식은 반드시 맞는다. 식이 맞는다는 사실만으로 어느 설명도 뒷받침할 수 없다.",
         boundary:
-          "돈과 값의 관계를 주장하는 것이 틀렸다는 뜻이 아니라, 그 주장을 이 식만으로 세울 수 없다는 뜻입니다. 자료가 따로 있어야 합니다.",
+          "돈과 물가에 관계가 있다는 말이 틀렸다는 뜻은 아니다. 그 주장을 하려면 식 외에 자료가 더 있어야 한다.",
       },
       {
         id: "deflating-before-comparing",
         sectionId: "what-to-ask",
         intuition:
-          "두 해의 총량을 그대로 견주면 물량이 늘어난 몫과 값이 오른 몫이 섞여 있습니다.",
+          "두 해의 합계를 그대로 견주면 물량 증가와 가격 상승이 섞여 있다.",
         workedExample:
-          "오른쪽 항을 값과 물량으로 가르면 물량 쪽만 남겨 견줄 수 있습니다. 사람 수로 나누는 일은 그다음입니다.",
+          "오른쪽을 물가와 물량으로 나누면 물량만 남겨 비교할 수 있다. 인구로 나누는 일은 그다음이다.",
         boundary:
-          "값 수준 하나를 만드는 데 비중 선택이 들어가므로, 걷어낸 뒤의 숫자도 그 선택에 달려 있습니다. 중립적인 걷어내기는 없습니다.",
+          "물가를 구하려면 비중을 정해야 한다. 가격 변화를 걷어 낸 결과에도 그 선택이 남으므로 완전히 중립적인 방법은 없다.",
       },
     ],
     conceptStages: [
       {
         label: "00 왜 같은가",
-        relation: "양변이 같은 것은 더하기의 결과입니다.",
+        relation: "같은 거래를 양쪽에서 더하니 양변이 같다.",
         concepts: ["exchange-identity"],
       },
       {
         label: "01 어떻게 세는가",
-        relation: "돈 쪽을 세려면 수가 하나 더 필요합니다.",
+        relation: "돈으로 거래액을 세려면 수가 하나 더 필요하다.",
         concepts: ["velocity-of-circulation"],
       },
       {
         label: "02 네 자리의 묶임",
-        relation: "셋이 정해지면 나머지가 따라옵니다.",
+        relation: "셋이 정해지면 나머지도 정해진다.",
         concepts: ["four-way-constraint"],
       },
       {
         label: "03 말하지 않는 것과 남는 쓸모",
-        relation: "원인은 담기지 않고, 물어야 할 목록이 남습니다.",
+        relation: "원인까지 알 수 없지만 더 물어야 할 것은 알 수 있다.",
         concepts: ["identity-is-not-causation", "deflating-before-comparing"],
       },
     ],
@@ -223343,7 +223343,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "거래 하나에서 양쪽이 같은 값인 이유와, 그 사실에서 한 해 전체의 등식이 어떻게 나오는지 쓰세요.",
+          "같은 거래를 양쪽에서 센 금액은 왜 같을까? 한 해 전체의 등식은 여기서 어떻게 나올까?",
         answerChecklist: [
           "주고받은 둘이 같다는 것은 거래의 정의",
           "재 본 결과가 아니라 정의",
@@ -223356,7 +223356,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "나라에 500만 달러뿐인데 한 해에 1억 달러어치가 오갈 수 있는 이유를 쓰고, 건너간 돈을 구하는 식을 쓰세요.",
+          "가진 돈이 500만 달러인데 한 해에 1억 달러어치가 오갈 수 있는 이유는 무엇일까? 오간 돈을 구하는 식은 어떻게 쓸까?",
         answerChecklist: [
           "같은 돈이 여러 번 쓰임",
           "가진 돈만으로는 셀 수 없음",
@@ -223369,7 +223369,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "가진 돈과 손 바뀐 횟수가 서로 다른 것을 잰다는 점을, 기간이라는 말을 써서 설명하세요.",
+          "돈의 양과 쓰인 횟수가 서로 다른 것을 잰다는 점을 기간이라는 말로 어떻게 설명할까?",
         answerChecklist: [
           "가진 돈은 어느 시점의 값",
           "손 바뀜은 기간이 있어야 뜻이 생김",
@@ -223382,7 +223382,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "돈과 물량이 그대로인데 손 바뀜이 두 배가 되면 값이 어떻게 되는지, 물량이 두 배가 되면 어떻게 되는지 각각 쓰세요.",
+          "돈과 물량이 같고 횟수만 두 배로 늘면 가격은 어떻게 될까? 물량만 두 배로 늘면 어떻게 될까?",
         answerChecklist: [
           "손 바뀜 두 배면 값이 두 배",
           "빵 0.1에서 0.2달러",
@@ -223395,7 +223395,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "가진 돈이 두 배가 되었는데 값이 그대로일 수 있는 경우를 두 가지 쓰세요.",
+          "돈이 두 배가 돼도 물가가 그대로일 수 있는 두 경우는 무엇일까?",
         answerChecklist: [
           "손 바뀜이 절반이 된 경우",
           "오간 물량이 두 배가 된 경우",
@@ -223408,7 +223408,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "두 해의 총량을 견주기 전에 무엇을 먼저 해야 하는지와, 그 일이 사람 수로 나누는 일과 어떤 순서인지 쓰세요.",
+          "두 해의 총량을 비교하기 전에 무엇부터 해야 할까? 사람 수로 나누는 일과 어느 쪽이 먼저일까?",
         answerChecklist: [
           "값이 변한 몫을 먼저 걷어냄",
           "오른쪽 항을 값과 물량으로 가름",
@@ -223421,7 +223421,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "네 자리 중 셋을 고정하면 넷째가 하나로 정해지는 이유를 등식의 성질로 유도하세요.",
+          "등식의 성질로 네 수 중 셋을 고정하면 나머지 하나가 정해진다는 점을 어떻게 보일까?",
         answerChecklist: [
           "왼쪽은 두 수의 곱, 오른쪽은 곱의 합",
           "둘이 같다는 것이 이미 성립",
@@ -223434,7 +223434,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "넷 중 셋을 세고 하나를 역산했을 때 식이 맞았다는 사실이 왜 아무것도 증명하지 못하는지 쓰세요.",
+          "셋을 재고 하나를 역산한 뒤 식이 맞았다고 해도 왜 아무것도 증명할 수 없을까?",
         answerChecklist: [
           "역산한 값은 식을 맞추도록 정해짐",
           "독립된 관찰이 아님",
@@ -223447,7 +223447,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "돈을 크게 늘린 곳에서 값이 크게 올랐다는 주장을 세우려면 무엇이 더 필요한지, 그리고 이 식이 그 주장에 어떤 조건을 거는지 쓰세요.",
+          "돈을 크게 늘린 곳에서 물가가 크게 올랐다고 주장하려면 어떤 자료가 더 필요할까? 이 식은 그 주장에 어떤 조건을 붙일까?",
         answerChecklist: [
           "식 밖에서 자료를 따로 모아야 함",
           "주장을 떠받치는 것은 식이 아니라 자료",
@@ -223460,7 +223460,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "값이 변한 몫을 걷어낸 숫자도 중립적이지 않은 이유를, 앞 글에서 본 한 숫자의 한계와 이어 쓰세요.",
+          "가격 변화를 걷어 낸 값에도 왜 선택이 들어갈까? 앞 글에서 본 평균의 한계와 연결해 보자.",
         answerChecklist: [
           "값 수준 하나를 만들려면 비중을 정해야 함",
           "무엇을 얼마로 칠지가 결과를 바꿈",
@@ -223480,62 +223480,62 @@ export const ARTICLE_LEARNING: Readonly<
           "Irving Fisher, 『The Purchasing Power of Money』 개정판, 2장",
         href: "https://archive.org/details/purchasingpower00fish",
         problem:
-          "값이 전반적으로 오르내리는 일을 설명하려면 먼저 값 수준이 무엇과 묶여 있는지를 빠짐없이 적어야 하는데, 돈의 양 하나만 보는 설명이 그 자리를 대신하고 있었습니다.",
+          "물가가 전반적으로 오르내리는 일을 설명하려면 먼저 물가와 연결된 요인을 빠짐없이 적어야 했다. 그런데 돈의 양 하나에만 주목하는 설명이 그 자리를 차지하고 있었다.",
         contribution:
-          "거래 하나의 등식을 한 해 전체로 더해 교환방정식을 세우고, 돈 쪽을 가진 돈과 손 바뀐 횟수의 곱으로 갈라 적었습니다. 그 위에서 가진 돈·손 바뀜·오간 물량 셋이 모두 값 수준을 정하는 데 똑같이 들어간다는 것을 세 가지 숫자 예시로 보였습니다. 돈을 두 배로 만들어도 값이 그대로일 수 있는 경우를 직접 들어, 돈의 양 하나로 값을 설명하는 읽기를 저자 스스로 막아 두었습니다.",
+          "피셔는 거래마다 적은 등식을 한 해 전체로 더해 교환방정식을 세웠다. 오간 돈은 가진 돈에 쓰인 횟수를 곱해 나타냈다. 세 가지 숫자 예시를 통해 돈의 양과 쓰인 횟수, 물량이 모두 물가를 정하는 데 똑같이 중요하다고 설명했다. 돈이 두 배가 돼도 물가가 그대로인 경우를 직접 들어 돈의 양 하나로 물가를 설명하기 어렵다고 짚었다.",
         assumptions:
-          "한 해라는 기간을 먼저 정하고, 이 장에서는 수표와 예금을 뺀 현금만 셉니다. 오른쪽을 값 하나와 물량 하나로 줄이려면 평균의 비중을 정해야 한다는 것도 전제이며, 저자는 각 단계의 결론이 그 단계에서 둔 가정 위에서만 참이라고 적습니다.",
+          "한 해라는 기간을 먼저 정한다. 이 장에서는 수표와 예금을 빼고 현금만 센다. 오른쪽을 물가 하나와 물량 하나로 줄이려면 평균에 쓸 비중을 정해야 한다. 피셔는 단계별 결론이 그 단계에서 둔 가정에서만 참이라고 적었다.",
         evidenceScope:
-          "Internet Archive 공개본의 2장을 읽었습니다. 16~18쪽의 설탕 예시와 빵·석탄·옷감 세 줄, 19~21쪽의 세 가지 변형, 21쪽의 경고 문장이 근거이며 21쪽 문장은 쪽 이미지로 대조했습니다. 이 사본은 1911년 초판이 아니라 저자가 수정한 개정판이므로 쪽수는 개정판 기준입니다.",
+          "Internet Archive 공개본의 2장을 읽었다. 16~18쪽의 설탕 예시와 빵·석탄·옷감 세 줄, 19~21쪽의 세 가지 변형, 21쪽의 경고 문장이 근거다. 21쪽 문장은 쪽 이미지로 대조했다. 저자가 1911년 초판을 수정한 개정판 사본이라 쪽수는 개정판 기준이다.",
         notClaim:
-          "교환방정식은 돈이 값을 움직인다는 것을 증명하지 않습니다. 저자 자신이 돈의 양은 세 요인 가운데 하나일 뿐이라고 적었고, 이 글은 그 경계까지만 다룹니다. 또 저자가 뒤 장들에서 전개한 인과 논의와 수표·예금으로의 확장은 이 글에 싣지 않았습니다. 본문의 역산 절차와 '틀릴 수 없는 식은 반증하지 못한다'는 정리도 원문에 그 꼴로 있지 않고 이 글이 적은 것입니다.",
+          "교환방정식은 돈이 물가를 움직인다고 증명하지 않는다. 저자도 돈의 양은 세 요인 가운데 하나라고 썼다. 여기서는 그 범위만 다뤘다. 뒤 장들의 인과 논의와 수표·예금을 포함한 식은 싣지 않았다. 역산 절차와 ‘틀릴 수 없는 식은 반증하지 못한다’는 정리는 이 글에서 썼다. 원문에 그대로 나오는 표현은 아니다.",
         sectionId: "four-knobs",
       },
     ],
   },
   "macro/who-counts-as-unemployed": {
     entryNote:
-      "앞 두 편은 더한 숫자를 무엇으로 나눌지를 다뤘습니다. 여기서는 그보다 앞 단계인, 세기 전에 누구를 셀지 정하는 자리를 봅니다.",
+      "앞 두 편에서는 합계를 무엇으로 나눌지 살폈다. 이번에는 그에 앞서 누구를 셀지부터 정한다.",
     coreIdea:
-      "실업자는 기준 주에 일하지 않았고 최근에 일을 찾았으며 당장 일할 수 있는 사람으로 정의되므로, 셋 중 하나만 통과하지 못해도 숫자에서 빠집니다. 분모가 일하는 사람과 실업자의 합이라 빠진 사람은 분자와 분모에서 동시에 사라지고, 그래서 찾기를 그만둔 사람이 늘면 실업률이 오히려 내려갑니다. 기준 문서가 넓이가 다른 지표를 넷 두고 둘 이상을 보라고 한 것이 이 성질에 대한 답입니다.",
+      "기준 주에 취업하지 않았고 최근 구직 활동을 했으며 당장 일할 수 있어야 실업자로 센다. 하나라도 맞지 않으면 실업자에서 빠진다. 실업률의 분모는 취업자와 실업자를 더한 수다. 취업하지 못한 실업자가 구직을 그만두면 분자와 분모에서 모두 빠져 이 예에서는 실업률이 내려간다. 국제 기준은 범위가 다른 네 지표 가운데 둘 이상을 보라고 한다.",
     assumedKnowledge: [
       {
         id: "deflating-before-comparing",
-        role: "숫자를 만들 때 중립적인 기본값이 없다는 경험을 사람을 세는 쪽으로 옮깁니다.",
+        role: "통계를 만들려면 어떤 기준을 쓸지 선택해야 한다. 사람을 셀 때도 그렇다.",
       },
       {
         id: "crossing-curves-incomparability",
-        role: "한 숫자로 줄일 때 잃는 것이 있다는 구조를 지표가 여럿인 이유와 잇습니다.",
+        role: "한 숫자로 줄이면 잃는 정보가 생긴다는 점에서 여러 지표가 필요한 이유를 살핀다.",
       },
       {
         id: "value-of-marginal-product",
-        role: "가게가 사람을 쓸지 정하는 셈과 통계가 사람을 분류하는 규칙이 다른 자리임을 가릅니다.",
+        role: "가게가 고용을 결정하는 계산과 통계에서 취업자를 가리는 기준을 구별한다.",
       },
       {
         id: "neither-model-fits",
-        role: "한 숫자가 답을 주지 못할 때 무엇을 더 봐야 하는지 정하는 규율을 가져옵니다.",
+        role: "통계 하나로 답할 수 없을 때 무엇을 더 봐야 하는지 정한다.",
       },
     ],
     introducedHere: [
       {
         id: "definition-before-counting",
-        role: "측정 이전에 정의가 있다는 자리를 세웁니다.",
+        role: "수를 세기 전에 정의부터 필요하다.",
       },
       {
         id: "three-unemployment-conditions",
-        role: "그 정의의 내용을 조항 그대로 적습니다.",
+        role: "조건을 정의한 조항을 그대로 살핀다.",
       },
       {
         id: "labour-force-denominator",
-        role: "분모의 성질과 거기서 나오는 뒤집힌 움직임을 보입니다.",
+        role: "분모가 바뀌면 일자리가 늘지 않아도 실업률이 낮아지는 이유를 보인다.",
       },
       {
         id: "underutilization-measures",
-        role: "넓이가 다른 네 지표와 분모를 함께 넓혀야 한다는 규칙을 정의합니다.",
+        role: "네 지표의 범위를 나누고 잠재 노동력을 더할 때 분모도 넓혀야 하는 이유를 살핀다.",
       },
       {
         id: "comparability-versus-coverage",
-        role: "좁은 정의와 넓은 정의의 맞바꿈을 정리합니다.",
+        role: "좁게 정의할 때와 넓게 정의할 때 각각 얻는 것과 잃는 것을 비교한다.",
       },
     ],
     conceptExplanations: [
@@ -223543,76 +223543,76 @@ export const ARTICLE_LEARNING: Readonly<
         id: "definition-before-counting",
         sectionId: "three-conditions",
         intuition:
-          "실업자가 몇 명인지는 세어 보면 나오는 것 같지만, 세기 전에 누구를 셀지가 먼저 정해져 있습니다.",
+          "실업자가 몇 명인지 세기 전에 누구를 실업자로 셀지 먼저 정한다.",
         workedExample:
-          "일했다고 보는 선이 한 시간, 찾았다고 보는 기간이 넉 주, 당장 가능의 창이 기준 주입니다. 셋 다 숫자로 적혀 있습니다.",
+          "취업자로 보는 시간은 한 시간, 구직 활동을 보는 기간은 넉 주, 당장 시작할 수 있는지 보는 기간은 기준 주다. 모두 숫자로 정한 기준이다.",
         boundary:
-          "정의가 있다는 것이 숫자가 임의라는 뜻은 아닙니다. 같은 정의로 재면 변화는 의미가 있습니다.",
+          "정의가 있다고 해서 숫자를 마음대로 정할 수 있다는 뜻은 아니다. 같은 정의로 잰 변화는 의미가 있다.",
       },
       {
         id: "three-unemployment-conditions",
         sectionId: "three-conditions",
         intuition:
-          "일하지 않았고, 찾았고, 당장 할 수 있어야 합니다. 셋을 다 통과해야 실업자입니다.",
+          "기준 주에 취업하지 않았고 최근에 일을 찾았으며 당장 시작할 수 있어야 한다. 세 조건을 모두 충족해야 실업자다.",
         workedExample:
-          "반년 찾다 지난달 그만둔 사람은 첫째와 셋째는 통과하지만 둘째에서 걸려 실업자가 아닙니다. 주말에 세 시간 일한 사람은 첫째에서 걸립니다.",
+          "반년 동안 구직하다 지난달부터 멈춘 사람은 첫째와 셋째에 맞아도 둘째가 맞지 않아 실업자로 세지 않는다. 주말에 세 시간 일한 사람은 첫째 조건이 맞지 않는다.",
         boundary:
-          "일하고 싶다는 마음은 조건이 아닙니다. 찾는 활동이 있었는지로 판정합니다.",
+          "일하고 싶은 마음만으로는 충분하지 않다. 구직 활동을 실제로 했는지 본다.",
       },
       {
         id: "labour-force-denominator",
         sectionId: "denominator",
         intuition:
-          "분모가 전체 인구가 아니라 일하는 사람과 실업자의 합이라, 조건에서 빠진 사람은 아예 셈에서 사라집니다.",
+          "분모는 전체 인구와 다르다. 취업자와 실업자를 더한 수다. 어느 쪽에도 속하지 않으면 계산에서 빠진다.",
         workedExample:
-          "실업자 9명·일하는 사람 60명이면 13.0%입니다. 한 사람이 찾기를 그만두면 8 ÷ 68이 되어 11.8%로 내려갑니다. 일자리를 얻은 사람은 없습니다.",
+          "실업자 9명과 취업자 60명이면 실업률은 13.0%다. 한 명이 구직을 그만두면 8 ÷ 68로 11.8%가 된다. 일자리를 얻은 사람은 없다.",
         proofIdea:
-          "분자를 U, 분모를 E+U로 두면 한 사람이 조건에서 빠질 때 분자와 분모가 모두 1씩 줄어 (U−1)/(E+U−1)이 됩니다. E가 0보다 크면 이 값은 U/(E+U)보다 작습니다. 분자에서 빠진 비중이 분모에서 빠진 비중보다 크기 때문이며, E가 클수록 이 내려감이 커집니다.",
+          "분자가 U, 분모가 E+U일 때 실업자 한 명이 취업하지 않고 구직을 멈추면 둘 다 1씩 줄어 (U−1)/(E+U−1)이 된다. E가 0보다 크면 분자에서 빠지는 비중이 더 크므로 이 값은 U/(E+U)보다 작다. 두 비율의 차이는 E/[(E+U)(E+U−1)]이다. 처음 노동력 E+U가 같을 때는 E가 클수록 하락 폭이 크다.",
         counterexample:
-          "같은 사람이 일자리를 얻어 일하는 쪽으로 옮기면 분자만 1 줄고 분모는 그대로여서 역시 내려갑니다. 두 경우가 같은 방향으로 이 숫자를 움직이므로 숫자만으로는 구분되지 않습니다.",
+          "같은 사람이 취업하면 분자는 1 줄고 분모는 그대로라 실업률이 역시 내려간다. 어느 쪽이든 실업률이 내려가므로 그 방향만 봐서는 구별할 수 없다.",
         boundary:
-          "숫자가 거짓인 것이 아니라 그 숫자가 재도록 정의된 것이 그것입니다. 읽는 쪽이 둘을 가를 다른 지표를 함께 봐야 합니다.",
+          "실업률은 정의한 범위 안의 사람을 센다. 두 경우를 가리려면 다른 지표도 함께 봐야 한다.",
       },
       {
         id: "underutilization-measures",
         sectionId: "four-measures",
         intuition:
-          "좁은 숫자 하나로는 일손이 어떻게 남는지를 담지 못하므로 넓이가 다른 숫자를 여럿 둡니다.",
+          "좁은 지표 하나만으로는 일손이 어떻게 남는지 알기 어려워 범위가 다른 지표를 여럿 둔다.",
         workedExample:
-          "실업자만 세면 13.0%, 시간이 모자란 사람을 더하면 23.2%, 찾기를 그만둔 사람까지 더하면 분모도 넓어져 다른 값이 나옵니다.",
+          "실업자만 분자에 넣으면 13.0%, 일하는 시간이 모자란 사람을 더하면 23.2%다. 구직을 그만둔 사람 등 잠재 노동력을 더하면 분모도 넓어져 결과가 달라진다.",
         boundary:
-          "분자를 넓히면 분모도 함께 넓혀야 합니다. 분자만 넓히고 분모를 두면 다른 지표가 아니라 잘못 계산한 값입니다.",
+          "잠재 노동력을 분자에 더할 때는 분모에도 더해야 한다. 분모를 그대로 두면 지표를 잘못 계산한 것이다.",
       },
       {
         id: "comparability-versus-coverage",
         sectionId: "moving-the-line",
         intuition:
-          "조건을 좁히면 응답에 덜 좌우되어 견주기 쉬워지고, 넓히면 실제로 일손이 남는 사람을 덜 놓칩니다.",
+          "조건을 좁히면 응답에 덜 좌우돼 비교하기 쉬워진다. 넓히면 일할 여력이 있는데도 못 하는 사람을 덜 놓친다.",
         workedExample:
-          "찾는 기간을 넉 주에서 석 달로 늘리면 두 달 전에 찾고 쉰 사람이 들어와 실업자가 늘고, 나라 사이 비교는 어려워집니다.",
+          "구직 기간을 넉 주에서 석 달로 늘린다고 가정하면 두 달 전에 구직하고 쉰 사람도 들어올 수 있다. 실업자가 늘고 다른 기준을 쓴 나라와 비교하기 어려워진다.",
         boundary:
-          "둘 중 하나가 옳은 것이 아닙니다. 어느 쪽을 보고 있는지 알고 보는 것이 이 구분의 쓸모입니다.",
+          "두 지표에 각각 쓸모가 있다. 어느 범위의 지표를 보고 있는지 알아야 한다.",
       },
     ],
     conceptStages: [
       {
         label: "00 세기 전에",
-        relation: "정의가 먼저 있습니다.",
+        relation: "정의를 먼저 정한다.",
         concepts: ["definition-before-counting", "three-unemployment-conditions"],
       },
       {
         label: "01 분모의 성질",
-        relation: "빠진 사람은 양쪽에서 사라집니다.",
+        relation: "취업하지 않은 채 구직을 멈추면 분자와 분모에서 모두 빠진다.",
         concepts: ["labour-force-denominator"],
       },
       {
         label: "02 지표를 여럿 두기",
-        relation: "넓이가 다른 숫자를 함께 봅니다.",
+        relation: "범위가 다른 지표를 함께 본다.",
         concepts: ["underutilization-measures"],
       },
       {
         label: "03 무엇을 맞바꾸는가",
-        relation: "좁게 정의하는 것과 넓게 정의하는 것의 값을 적습니다.",
+        relation: "좁게 정의할 때와 넓게 정의할 때 무엇을 놓치는지 살핀다.",
         concepts: ["comparability-versus-coverage"],
       },
     ],
@@ -223620,7 +223620,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "실업자로 세어지기 위해 통과해야 하는 세 조건을 쓰고, 셋 중 하나만 통과하지 못하면 어떻게 되는지 쓰세요.",
+          "실업자로 셀 때 확인하는 세 조건은 무엇일까? 그중 하나가 맞지 않으면 어떻게 될까?",
         answerChecklist: [
           "기준 주에 한 시간도 일하지 않았을 것",
           "최근 넉 주 안에 일을 찾는 활동을 했을 것",
@@ -223633,7 +223633,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "주말에만 세 시간 일하면서 평일 내내 다른 자리를 찾는 사람이 어느 쪽으로 세어지는지와 그 이유를 쓰세요.",
+          "주말에만 세 시간 일하고 평일 내내 다른 일자리를 찾은 사람은 어디에 들어갈까? 왜 그럴까?",
         answerChecklist: [
           "일하는 사람으로 세어짐",
           "일했다고 보는 선이 한 시간",
@@ -223646,12 +223646,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "실업률의 분모에 들어가는 사람이 누구인지 쓰고, 전체 인구가 아닌 이유를 쓰세요.",
+          "실업률의 분모에는 누가 들어갈까? 왜 전체 인구로 나누지 않을까?",
         answerChecklist: [
           "일하는 사람과 실업자의 합",
           "노동력이라고 부름",
           "일할 나이 전체가 아님",
-          "조건에서 빠진 사람은 분모에도 없음",
+          "취업하지 않았고 실업자 조건도 맞지 않는 사람은 분모에서 제외",
         ],
         requiredConcepts: ["labour-force-denominator"],
         sectionId: "denominator",
@@ -223659,7 +223659,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "일자리를 구하다 지쳐 찾기를 그만둔 사람이 늘면 실업률이 어느 쪽으로 움직이는지와 그 이유를 쓰세요.",
+          "일자리를 찾다 지쳐 구직을 멈춘 사람이 늘면 실업률은 왜, 어느 쪽으로 움직일까?",
         answerChecklist: [
           "내려감",
           "분자와 분모에서 동시에 빠짐",
@@ -223672,7 +223672,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "기준 문서가 쓰이지 않는 일손을 재는 지표를 넷 두고 둘 이상을 보라고 한 이유를 쓰세요.",
+          "국제 기준은 왜 일손이 충분히 쓰이지 않는 정도를 네 지표로 나누고 둘 이상을 함께 보도록 할까?",
         answerChecklist: [
           "좁은 지표는 사정이 나빠질 때도 내려갈 수 있음",
           "나라와 경기 국면에 따라 남는 모습이 다름",
@@ -223685,7 +223685,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "찾기를 그만둔 사람을 분자에 더할 때 분모를 어떻게 해야 하는지와, 그렇게 하지 않으면 무엇이 되는지 쓰세요.",
+          "구직을 멈춘 사람 등 잠재 노동력을 분자에 더할 때 분모는 어떻게 할까? 바꾸지 않으면 어떤 문제가 생길까?",
         answerChecklist: [
           "분모도 함께 넓혀야 함",
           "넓어진 분모를 확장 노동력이라 부름",
@@ -223698,12 +223698,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "한 사람이 조건에서 빠질 때 실업률이 내려감을 분자와 분모의 변화로 유도하고, 그 내려감이 언제 커지는지 쓰세요.",
+          "실업자 한 사람이 구직을 멈추면 왜 실업률이 내릴까? 분자와 분모의 변화를 이용해 보자. 처음 노동력이 같은 경우에는 언제 하락 폭이 더 클까?",
         answerChecklist: [
           "분자 U와 분모 E+U가 모두 1씩 줄어듦",
           "(U−1)/(E+U−1)이 U/(E+U)보다 작음",
           "분자에서 빠진 비중이 더 크기 때문",
-          "E가 클수록 내려감이 커짐",
+          "처음 노동력 E+U가 같으면 E가 클수록 하락 폭이 커짐",
         ],
         requiredConcepts: ["labour-force-denominator"],
         sectionId: "denominator",
@@ -223711,7 +223711,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "실업률이 내려간 두 가지 경우를 가르고, 숫자 하나만으로는 왜 가릴 수 없는지 쓰세요.",
+          "실업률이 내려가는 두 경우는 무엇일까? 하락했다는 사실만으로 왜 구별할 수 없을까?",
         answerChecklist: [
           "일자리를 얻어 분자만 줄어든 경우",
           "찾기를 그만둬 분자와 분모가 함께 줄어든 경우",
@@ -223724,7 +223724,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "찾는 기간을 넉 주에서 석 달로 늘렸을 때 분자와 분모가 어떻게 움직이고 나라 사이 비교에 무슨 일이 생기는지 쓰세요.",
+          "구직 기간을 넉 주에서 석 달로 늘린다고 가정하면 분자와 분모는 어떻게 달라질까? 나라별 비교에는 어떤 문제가 생길까?",
         answerChecklist: [
           "두 달 전에 찾고 쉰 사람이 들어옴",
           "분자와 분모가 함께 늘어남",
@@ -223737,7 +223737,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "좁은 정의와 넓은 정의가 각각 무엇을 얻고 무엇을 잃는지 쓰고, 기준 문서가 그 사이에서 택한 방법을 쓰세요.",
+          "좁은 정의와 넓은 정의는 각각 무엇을 얻고 무엇을 잃을까? 국제 기준은 어떤 방법을 택했을까?",
         answerChecklist: [
           "좁은 정의는 응답에 덜 좌우되어 견주기 쉬움",
           "대신 일손이 남는 사람을 놓침",
@@ -223754,15 +223754,15 @@ export const ARTICLE_LEARNING: Readonly<
           "ICLS, 「Resolution concerning statistics of work, employment and labour underutilization」 (19차 2013, 2023년 개정 통합본 ICLS/21/2023/RES. II)",
         href: "https://www.ilo.org/sites/default/files/wcmsp5/groups/public/@dgreports/@stat/documents/normativeinstrument/wcms_230304.pdf",
         problem:
-          "나라마다 다르게 세던 일과 일자리 통계를 견줄 수 있게 하려면 누구를 무엇으로 세는지를 조항으로 고정해야 했고, 동시에 노동시장의 모습이 나라마다 다르다는 사정도 담아야 했습니다.",
+          "나라마다 다르게 세던 일과 일자리 통계를 비교하려면 누구를 어떤 집단으로 셀지 조항으로 정할 필요가 있었다. 나라별 노동시장의 차이도 고려해야 했다.",
         contribution:
-          "실업을 세 조건의 결합으로 정의하고 각 조건의 눈금을 숫자로 적었습니다. 그 위에 잠재 노동력과 시간 관련 불완전취업을 따로 정의해, 넓이가 다른 네 지표를 식으로 제시하고 그중 둘 이상을 함께 쓰라고 못 박았습니다. 분자를 넓힐 때 쓸 분모도 확장 노동력으로 따로 정의해 두어, 넓은 지표를 계산할 때 분모를 그대로 두는 오류를 막았습니다.",
+          "기준 문서는 세 조건을 합쳐 실업을 정의하고 조건마다 숫자로 기준을 정했다. 잠재 노동력과 시간 관련 불완전취업을 따로 정의해 범위가 다른 네 지표를 식으로 제시하고 그중 둘 이상을 함께 쓰도록 했다. 잠재 노동력을 분자에 더할 때 쓸 확장 노동력도 따로 정의해 분모를 그대로 두는 오류를 막았다.",
         assumptions:
-          "세 조건의 판정이 설문 응답으로 이루어진다고 보고, 찾는 활동과 당장 가능이라는 관찰 가능한 행동으로 일하려는 상태를 대신 잽니다. 눈금에는 나라 사정에 따른 재량의 범위를 두었습니다.",
+          "세 조건은 설문 응답으로 판단한다고 본다. 구직 활동과 당장 일할 수 있는지를 확인해 일하려는 상태를 파악한다. 나라에 따라 기준을 조정할 수 있는 범위도 정했다.",
         evidenceScope:
-          "ILO 공개 PDF(27쪽)를 내려받아 읽었고, 47항의 정의와 (b)(d)의 단서, 51·55항의 잠재 노동력과 확장 노동력, 73항 (c)의 네 지표 식이 근거입니다. 47항은 쪽 이미지를 직접 열어 대조했습니다. 이 문서는 통계 기준이지 노동시장을 설명하는 이론이 아닙니다.",
+          "ILO가 공개한 PDF(27쪽)를 내려받아 읽었다. 근거는 47항의 정의와 (b)(d)의 단서, 51·55항의 잠재 노동력과 확장 노동력, 73항 (c)의 네 지표 식이다. 47항은 쪽 이미지를 직접 열어 대조했다. 이 문서는 통계를 작성하는 기준이다. 노동시장을 설명하는 이론까지 제시하지는 않는다.",
         notClaim:
-          "이 문서는 실업률이 얼마인지, 어떤 정책이 옳은지를 말하지 않습니다. 본문의 100명 보기와 거기서 나온 13.0%·23.2% 같은 수치는 전부 이 글이 설명을 위해 만든 것이고 어떤 나라의 통계도 아닙니다. 조건의 눈금을 옮길 때 숫자가 어디로 가는지를 적은 절차도 이 글이 조항에서 추론한 것이지 문서에 그 꼴로 있지 않습니다. 한국어 조건 서술도 이 글이 옮긴 것이고 공식 번역이 아닙니다.",
+          "이 문서는 실업률이 얼마인지, 어떤 정책이 옳은지 말하지 않는다. 100명 예시와 13.0%·23.2% 등은 이 글의 설명을 위해 만든 수치로 어떤 나라의 실제 통계도 아니다. 조건을 바꿨을 때의 결과도 이 글에서 조항을 바탕으로 추론했다. 문서에 그 절차가 그대로 나오지 않는다. 한국어는 이 글이 옮겼고 공식 번역은 아니다.",
         sectionId: "three-conditions",
       },
     ],
@@ -229136,8 +229136,8 @@ export const ARTICLE_LEARNING: Readonly<
     ],
   },
   "markets/funds-etfs-and-etns": {
-    "coreIdea": "펀드·ETF는 자산 묶음에 대한 지분이고 ETN은 발행자에 대한 채무 청구권이므로 지수 이름보다 법적 소유, NAV와 거래가격, 발행자 신용과 비용을 먼저 구분해야 합니다.",
-    "entryNote": "본문의 금액·수량은 (가정)이며, 원문 제도는 2026-10-04 확인했습니다. 1~10절에서 사례·계약·정산·국가 차이를 순서대로 설명합니다.",
+    "coreIdea": "펀드와 ETF를 사면 자산 묶음의 지분을 갖는다. ETN을 사면 발행자에게 돈을 청구할 수 있다. 법적 소유권과 NAV, 거래가격, 발행자의 신용과 비용을 구별해야 수익을 비교할 수 있다.",
+    "entryNote": "본문의 금액과 수량은 (가정)이다. 제도의 근거는 2026-10-04에 확인했다. 1~10절에서 사례와 계약, 정산 방식, 국가별 차이를 차례로 살펴본다.",
     "assumedKnowledge": [
       {
         "id": "residual-claim",
@@ -229147,76 +229147,76 @@ export const ARTICLE_LEARNING: Readonly<
     "introducedHere": [
       {
         "id": "fund-share-vs-note",
-        "role": "펀드·ETF 투자자는 보유 자산 묶음의 지분을 갖지만 ETN 보유자는 발행자의 계약상 지급 청구권을 갖는 차이입니다."
+        "role": "펀드와 ETF의 투자자는 펀드 재산의 지분을 갖는다. ETN 보유자는 발행자에게 계약대로 지급을 요구할 권리가 있다."
       },
       {
         "id": "etf-nav-market-gap",
-        "role": "거래소 체결 가격과 펀드 한 좌의 순자산가치 사이에 생기는 차이로, 설정·환매와 시장 유동성이 크기에 영향을 줍니다."
+        "role": "거래소에서 체결한 가격과 펀드 한 좌의 순자산가치 사이에 생긴 차이다. 설정과 환매, 시장 유동성에 따라 크기가 달라진다."
       },
       {
         "id": "leveraged-etf-reset",
-        "role": "일일 목표 배수를 맞추는 구조가 여러 날 보유 수익을 기초지수 누적 수익의 단순 배수와 다르게 만드는 조건입니다."
+        "role": "목표 배수를 매일 다시 맞추면 여러 날의 수익률이 기초지수 누적 수익률에 배수를 곱한 값과 달라질 수 있다."
       },
       {
         "id": "synthetic-etf-counterparty",
-        "role": "펀드 지분을 소유하되 내부에서 스왑 등으로 지수 성과를 받으면 펀드 자산에 계약 상대방의 지급 위험이 포함되는 구조입니다."
+        "role": "펀드가 스왑 등으로 지수 성과를 받으면 펀드 지분 보유자도 계약 상대방이 돈을 주지 못할 위험을 진다."
       }
     ],
     "conceptExplanations": [
       {
         "id": "fund-share-vs-note",
         "sectionId": "mechanism",
-        "intuition": "같은 지수 이름을 붙여도 누구에게 청구하는지가 다릅니다.",
-        "workedExample": "ETF는 자산 묶음 지분, ETN은 발행자 약속을 보유합니다.",
-        "boundary": "구체적인 담보·상환 구조는 상품설명서로 확인해야 합니다."
+        "intuition": "같은 지수 이름을 붙여도 누구에게 청구하는지가 다르다.",
+        "workedExample": "ETF 투자자는 펀드 재산의 지분을 갖고 ETN 투자자는 발행자가 약속한 돈을 청구할 권리를 갖는다.",
+        "boundary": "구체적인 담보·상환 구조는 상품설명서로 확인해야 한다."
       },
       {
         "id": "etf-nav-market-gap",
         "sectionId": "mechanism",
-        "intuition": "ETF를 살 때 화면 가격이 보유 자산값과 다를 수 있습니다.",
-        "workedExample": "1만100원에 사서1만1000원에 팔면900원/1만100원≈8.91%; AP비용60이면 차익40, 비용130이면 손실30입니다.",
-        "boundary": "거래시간과 해외 기초시장 휴장 때 괴리 해석이 더 어렵습니다."
+        "intuition": "ETF를 살 때 화면 가격이 보유 자산값과 다를 수 있다.",
+        "workedExample": "1만100원에 사서 1만1000원에 팔면 수익률은 900원/1만100원≈8.91%다. AP의 비용이 60원이면 차익 40원이 남고 비용이 130원이면 30원을 잃는다.",
+        "boundary": "거래시간이 다르거나 해외 기초시장이 쉬는 날에는 가격 차이를 해석하기가 더 어렵다."
       },
       {
         "id": "leveraged-etf-reset",
         "sectionId": "comparison",
-        "intuition": "하루 2배가 한 달 2배를 뜻하지 않습니다.",
-        "workedExample": "지수100→110→100에서 일일2배 상품100→120→98.18로 내려갑니다.",
-        "boundary": "상품별 목표 기간과 재설정 방식은 설명서로 확인합니다."
+        "intuition": "하루 2배가 한 달 2배를 뜻하지 않는다.",
+        "workedExample": "지수가 100→110→100으로 움직이면 일일 2배 상품의 가치는 100→120→98.18로 바뀐다.",
+        "boundary": "상품별 목표 기간과 재설정 방식은 설명서로 확인한다."
       },
       {
         "id": "synthetic-etf-counterparty",
         "sectionId": "limits",
-        "intuition": "펀드 지분을 소유하되 내부에서 스왑 등으로 지수 성과를 받으면 펀드 자산에 계약 상대방의 지급 위험이 포함되는 구조입니다.",
-        "workedExample": "자산 풀의 지분이라는 ETF의 권리는 유지되지만 약정 성과의 지급 실패는 NAV를 줄일 수 있습니다. ETN의 발행자 직접 채무와 구별합니다.",
-        "boundary": "담보·위험 한도·준거법에 따라 손실 범위가 다르며 미국 QYLD와 유럽 UCITS의 이름만으로 보유구조를 동일시하지 않습니다."
+        "intuition": "펀드가 스왑 등으로 지수 성과를 받으면 펀드 지분 보유자도 계약 상대방이 돈을 주지 못할 위험을 진다.",
+        "workedExample": "ETF 투자자는 펀드 재산의 지분을 갖는다. 다만 계약 상대방이 약속한 성과를 지급하지 못하면 NAV가 줄어들 수 있다. ETN은 발행자가 투자자에게 직접 빚을 진다.",
+        "boundary": "담보와 위험 한도, 준거법에 따라 손실 범위가 달라진다. 미국 QYLD와 유럽 UCITS가 이름만으로 같은 자산을 같은 방식으로 보유한다고 단정할 수 없다."
       }
     ],
     "conceptStages": [
       {
         "label": "01 · 펀드 지분과 발행자 채무",
-        "relation": "작은 사례의 지급·손실 계산 뒤 공식 원문과 적용 경계를 대조합니다.",
+        "relation": "간단한 예로 지급액과 손실을 계산하고 공식 자료에서 그 조건이 어디까지 적용되는지 확인한다.",
         "concepts": [
           "fund-share-vs-note"
         ]
       },
       {
         "label": "02 · ETF 시장가격과 순자산가치 괴리",
-        "relation": "작은 사례의 지급·손실 계산 뒤 공식 원문과 적용 경계를 대조합니다.",
+        "relation": "간단한 예로 지급액과 손실을 계산하고 공식 자료에서 그 조건이 어디까지 적용되는지 확인한다.",
         "concepts": [
           "etf-nav-market-gap"
         ]
       },
       {
         "label": "03 · 레버리지 ETF의 일일 재설정",
-        "relation": "작은 사례의 지급·손실 계산 뒤 공식 원문과 적용 경계를 대조합니다.",
+        "relation": "간단한 예로 지급액과 손실을 계산하고 공식 자료에서 그 조건이 어디까지 적용되는지 확인한다.",
         "concepts": [
           "leveraged-etf-reset"
         ]
       },
       {
         "label": "04 · 합성 ETF의 계약 상대방 위험",
-        "relation": "자산 풀의 지분이라는 ETF의 권리는 유지되지만 약정 성과의 지급 실패는 NAV를 줄일 수 있습니다. ETN의 발행자 직접 채무와 구별합니다.",
+        "relation": "ETF 투자자는 펀드 재산의 지분을 갖는다. 다만 계약 상대방이 약속한 성과를 지급하지 못하면 NAV가 줄어들 수 있다. ETN은 발행자가 투자자에게 직접 빚을 진다.",
         "concepts": [
           "synthetic-etf-counterparty"
         ]
@@ -229225,7 +229225,7 @@ export const ARTICLE_LEARNING: Readonly<
     "exercises": [
       {
         "level": "basic",
-        "question": "비용과 부채를 뺀 순자산1억 원을1만 좌로 나눌 때 한 좌의 가치는 얼마인가요?",
+        "question": "비용과 부채를 뺀 순자산 1억 원을 1만 좌로 나누면 한 좌의 가치는 얼마일까?",
         "answerChecklist": [
           "1억 원÷1만 좌",
           "1만 원"
@@ -229237,11 +229237,11 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "1만100원에 사서 1만1000원에 팔면 수익률은 얼마인가요?",
+        "question": "1만100원에 사서 1만1000원에 팔면 수익률은 얼마일까?",
         "answerChecklist": [
           "900원",
           "900÷10100≈8.91%",
-          "자산수익10%와 구별"
+          "자산 수익률 10%와 구별한다."
         ],
         "sectionId": "case",
         "requiredConcepts": [
@@ -229250,10 +229250,10 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "ETF와 ETN의 청구 대상을 구별하세요.",
+        "question": "ETF와 ETN의 청구 대상을 구별해 보자.",
         "answerChecklist": [
-          "ETF 자산 풀 지분",
-          "ETN 발행자 채무"
+          "ETF는 펀드 지분이다.",
+          "ETN은 발행자의 채무다."
         ],
         "sectionId": "names",
         "requiredConcepts": [
@@ -229262,9 +229262,9 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "AP 비용60원일 때 괴리100원의 차익을 계산하세요.",
+        "question": "AP의 거래비용이 60원이라면 100원의 가격 차이에서 차익이 얼마 남을까?",
         "answerChecklist": [
-          "좌당40원",
+          "한 좌에 40원",
           "자산 조달과 설정이 가능하다는 조건"
         ],
         "sectionId": "mechanism",
@@ -229274,7 +229274,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "AP 비용130원일 때 괴리가 바로 사라지지 않는 이유를 설명하세요.",
+        "question": "AP의 비용이 130원이면 왜 가격 차이가 바로 사라지지 않을까?",
         "answerChecklist": [
           "100−130<0",
           "거래 유인 없음",
@@ -229287,10 +229287,10 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "ETN 청구액11000원의 회수율40% 사례를 계산하세요.",
+        "question": "ETN 청구액 11000원의 40%를 회수하면 얼마를 받을까?",
         "answerChecklist": [
           "4400원 회수",
-          "10100원 투자 대비5700원 손실"
+          "투자액 10100원에서 5700원 손실"
         ],
         "sectionId": "mechanism",
         "requiredConcepts": [
@@ -229299,11 +229299,11 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "지수100→110→100에서 일일2배 상품을 계산하세요.",
+        "question": "지수가 100→110→100으로 움직이면 일일 2배 상품의 가치는 어떻게 될까?",
         "answerChecklist": [
           "100→120",
-          "둘째 날 지수−9.09%",
-          "최종98.18"
+          "둘째 날 지수 수익률 −9.09%",
+          "최종 가치 98.18"
         ],
         "sectionId": "comparison",
         "requiredConcepts": [
@@ -229312,10 +229312,10 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "NAV가 같아도 즉시 매도 손익이 달라지는 이유를 설명하세요.",
+        "question": "NAV가 같아도 즉시 매도 손익이 달라지는 이유를 설명해 보자.",
         "answerChecklist": [
-          "매수10100",
-          "매도호가10000",
+          "처음에 산 가격 10100원",
+          "즉시 팔 수 있는 매수 호가 10000원",
           "100원 손실",
           "호가 차이"
         ],
@@ -229326,12 +229326,12 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "같은 ETF 이름의 미국 실물 구조와 유럽 합성 구조, ETN의 법적 청구권을 비교하세요.",
+        "question": "같은 ETF 이름의 미국 실물 구조와 유럽 합성 구조, ETN의 법적 청구권을 비교해 보자.",
         "answerChecklist": [
-          "ETF 재산지분",
-          "합성 내부 계약상대 위험",
-          "ETN 발행자 직접채무",
-          "관할·담보 확인"
+          "ETF 보유자는 펀드 재산의 지분을 갖는다.",
+          "합성 ETF는 펀드 안에서 계약 상대방의 지급 위험을 진다.",
+          "ETN은 발행자가 직접 진 빚이다.",
+          "관할과 담보를 확인한다."
         ],
         "sectionId": "limits",
         "requiredConcepts": [
@@ -229341,14 +229341,14 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "지수100→110→100에서 일일2배·3배·−3배와 수량 고정 차입 투자의 결과를 비교하세요.",
+        "question": "지수가 100→110→100으로 움직인다. 일일 2배와 3배, −3배 상품을 차입한 뒤 수량을 고정한 투자와 비교해 보자.",
         "answerChecklist": [
           "98.18",
           "94.55",
           "89.09",
-          "차입 고정수량 자기몫100→120→100",
-          "일일재설정 기준금액 차이",
-          "비용제외"
+          "차입 후 수량을 고정한 경우 자기 몫은 100→120→100이다.",
+          "매일 목표를 다시 맞추면 기준 금액이 달라진다.",
+          "비용은 제외한다."
         ],
         "sectionId": "comparison",
         "requiredConcepts": [
@@ -234284,41 +234284,41 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "markets/financial-products-and-claims": {
     coreIdea:
-      "상품 이름보다 지급 청구권과 돈의 재원, 갚는 상대방과 손실 조건을 읽어야 예금·대출·펀드·보험·연금을 같은 기준으로 비교할 수 있습니다.",
+      "예금과 대출, 펀드와 보험, 연금을 같은 기준으로 비교하려면 누가 누구에게 돈을 청구하는지부터 살핀다. 지급할 돈이 어디서 나오는지, 누가 갚고 어떤 조건에서 손실이 생기는지도 확인한다.",
     assumedKnowledge: [
       {
         id: "deposit-insurance",
-        role: "예금 보호의 기본 목적을 이어받아 실제 합산 범위를 비교합니다.",
+        role: "예금 보호의 목적을 생각하며 어떤 예금을 한데 묶어 한도를 적용하는지 비교한다.",
       },
     ],
     introducedHere: [
       {
         id: "financial-product-claim-map",
-        role: "금융상품을 판매 창구 대신 법적 지급자·지급 조건·손실 부담·중도 인출 조건으로 구분하는 방법입니다.",
+        role: "누가 팔았느냐와 별개로 법적 지급자가 누구인지, 어떤 조건으로 돈을 받고 손실을 부담하는지, 만기 전에 인출할 수 있는지로 금융상품을 구분한다.",
       },
       {
         id: "loan-repayment-schedule",
-        role: "동일한 연이율에서도 남은 원금이 줄어드는 시점에 따라 이자와 월별 현금 부담이 달라지는 구조입니다.",
+        role: "연이율이 같아도 원금을 언제부터 얼마나 갚느냐에 따라 이자와 달마다 낼 돈이 달라진다.",
       },
       {
         id: "retirement-wrapper-risk",
-        role: "급여 산식을 약속하는 DB와 적립액·운용 결과가 급여에 반영되는 DC 및 개인 계좌의 법적 포장을 구별하는 틀입니다.",
+        role: "DB는 급여 산식을 약속한다. DC 급여에는 적립액과 운용 결과가 반영된다. 이 차이를 개인 계좌의 법적 성격과 구별한다.",
       },
       {
         id: "structured-note-conditional-payoff",
-        role: "발행자의 채무에 참여율·수익 상한·가격 문턱 등 파생 조건을 결합해 만기 지급액을 바꾸는 구조입니다.",
+        role: "발행자의 채무에 참여율과 수익 상한, 가격 문턱 같은 파생 조건을 붙이면 만기에 받을 돈이 달라진다.",
       },
       {
         id: "money-market-fund-claim",
-        role: "단기 금융자산 수익을 받는 펀드 지분으로서 예금 지급 약속과 다른 손실·현금화 조건을 가지는 구조입니다.",
+        role: "단기 금융자산에서 수익이 나는 펀드 지분이다. 손실과 현금화 조건은 은행 예금의 지급 약속과 다르다.",
       },
       {
         id: "target-date-glide-path",
-        role: "목표 연도에 맞춰 주식과 채권 등 자산 배분을 바꾸는 펀드 운용 경로입니다.",
+        role: "펀드가 목표 연도에 맞춰 주식과 채권 등의 비중을 조정하는 과정이다.",
       },
       {
         id: "reit-cashflow-claim",
-        role: "부동산과 관련 금융에서 생긴 수입으로 부채·운영·투자를 지출한 뒤 주주에게 현금을 분배하는 구조입니다.",
+        role: "부동산과 관련 금융에서 얻은 수입으로 빚을 갚고 운영비와 투자비를 낸 뒤 주주에게 현금을 나눠 준다.",
       },
     ],
     conceptExplanations: [
@@ -234326,197 +234326,197 @@ export const ARTICLE_LEARNING: Readonly<
         id: "financial-product-claim-map",
         sectionId: "names",
         intuition:
-          "금융상품을 판매 창구 대신 법적 지급자·지급 조건·손실 부담·중도 인출 조건으로 구분하는 방법입니다.",
+          "누가 팔았느냐와 별개로 법적 지급자가 누구인지, 어떤 조건으로 돈을 받고 손실을 부담하는지, 만기 전에 인출할 수 있는지로 금융상품을 구분한다.",
         workedExample:
-          "같은 1000만 원이라도 예금 1040만 원 약속과 자산 운용 결과 900만 원은 다른 권리입니다.",
+          "같은 1000만 원이어도 은행이 1040만 원을 지급하기로 한 예금과 운용 결과로 900만 원을 돌려받는 상품은 돈을 청구하는 근거가 다르다.",
         boundary:
-          "예금·채권·주식·펀드의 세부 정본을 대체하지 않으며 실제 상품은 설명서와 관할법으로 확인합니다.",
+          "예금과 채권, 주식, 펀드의 세부 구조는 각 상품을 다룬 글에서 살핀다. 실제 계약은 설명서와 적용되는 법을 확인해야 한다.",
       },
       {
         id: "loan-repayment-schedule",
         sectionId: "mechanism",
         intuition:
-          "동일한 연이율에서도 남은 원금이 줄어드는 시점에 따라 이자와 월별 현금 부담이 달라지는 구조입니다.",
+          "연이율이 같아도 원금을 언제부터 얼마나 갚느냐에 따라 이자와 달마다 낼 돈이 달라진다.",
         workedExample:
-          "1000만 원 연6%를 1년 만기상환하면 이자60만 원, 월원금균등·월0.5% 가정이면 32만5000원입니다.",
+          "1000만 원을 연 6%로 빌려 1년 만기에 갚을 때 이자는 60만 원이다. 월 0.5%로 가정하고 매달 원금을 같은 액수로 갚으면 총이자는 32만5000원이다.",
         boundary:
-          "월별 날짜·수수료·변동금리 재설정·중도상환 비용을 생략한 계산입니다.",
+          "월별 날짜·수수료·변동금리 재설정·중도상환 비용을 생략한 계산이다.",
       },
       {
         id: "retirement-wrapper-risk",
         sectionId: "source",
         intuition:
-          "급여 산식을 약속하는 DB와 적립액·운용 결과가 급여에 반영되는 DC 및 개인 계좌의 법적 포장을 구별하는 틀입니다.",
+          "DB는 급여 산식을 약속한다. DC 급여에는 적립액과 운용 결과가 반영된다. 이 차이를 개인 계좌의 법적 성격과 구별한다.",
         workedExample:
-          "DC 적립금1000만 원이900만 원이면 지급재원이 줄지만 DB의 약정급여는 같은 손실만큼 자동 감소하지 않습니다.",
+          "DC 적립금이 1000만 원에서 900만 원으로 줄면 지급 재원도 줄어든다. DB는 약속한 급여가 같은 손실만큼 자동으로 줄지는 않는다.",
         boundary:
-          "DB도 지급자 건전성과 적립 부족 위험이 있고 국가별 보장·인출·세금 규칙이 다릅니다.",
+          "DB도 지급자 건전성과 적립 부족 위험이 있고 국가별 보장·인출·세금 규칙이 다르다.",
       },
       {
         id: "structured-note-conditional-payoff",
         sectionId: "source",
         intuition:
-          "발행자의 채무에 참여율·수익 상한·가격 문턱 등 파생 조건을 결합해 만기 지급액을 바꾸는 구조입니다.",
+          "발행자의 채무에 참여율과 수익 상한, 가격 문턱 같은 파생 조건을 붙이면 만기에 받을 돈이 달라진다.",
         workedExample:
-          "1000만 원·50%참여·10%상한에서 지수+30%여도1100만 원입니다. 별도60%문턱 가정에서는61%→1060만,59%→590만입니다.",
+          "원금 1000만 원, 참여율 50%, 상한 10%라면 지수가 +30%여도 지급액은 1100만 원이다. 별도 계약에서 기준을 60%로 가정하면 61%에서는 1060만 원, 59%에서는 590만 원을 받는다.",
         boundary:
-          "ELS/DLS와 ELB/DLB의 약정·발행자 부도·중도매각을 구분하고 예시는 실제 발행 조건으로 취급하지 않습니다.",
+          "ELS/DLS와 ELB/DLB의 약정·발행자 부도·중도매각을 구분하고 예시는 실제 발행 조건으로 취급하지 않는다.",
       },
       {
         id: "money-market-fund-claim",
         sectionId: "limits",
         intuition:
-          "단기 금융자산 수익을 받는 펀드 지분으로서 예금 지급 약속과 다른 손실·현금화 조건을 가지는 구조입니다.",
+          "단기 금융자산에서 수익이 나는 펀드 지분이다. 손실과 현금화 조건은 은행 예금의 지급 약속과 다르다.",
         workedExample:
-          "1000만 원의 MMF 지분이995만 원이 되면5만 원 손실이며 같은 판매 창구의 예금보호로 메우지 않습니다.",
+          "MMF 지분이 1000만 원에서 995만 원으로 줄면 5만 원을 잃는다. 같은 창구에서 판 예금에 적용하는 예금보호로 이 손실을 메울 수 없다.",
         boundary:
-          "고정·변동 NAV와 유동성 수수료는 유형과 관할에 따라 다르며 짧은 만기가 원금 보증은 아닙니다.",
+          "고정·변동 NAV와 유동성 수수료는 유형과 관할에 따라 다르며 짧은 만기가 원금 보증은 아니다.",
       },
       {
         id: "target-date-glide-path",
         sectionId: "source",
         intuition:
-          "목표 연도에 맞춰 주식과 채권 등 자산 배분을 바꾸는 펀드 운용 경로입니다.",
+          "펀드가 목표 연도에 맞춰 주식과 채권 등의 비중을 조정하는 과정이다.",
         workedExample:
-          "주식비중80%와40%에서 주가−20%·채권0%를 가정하면 손실은 각각16%와8%입니다.",
+          "주식 비중이 각각 80%와 40%인 펀드를 비교하자. 주식 수익률을 −20%, 채권 수익률을 0%로 가정하면 두 펀드의 손실률은 16%와 8%다.",
         boundary:
-          "동일 목표 연도라도 배분과 보수가 다르고 은퇴소득·원금을 보장하지 않으며 연금계좌의 제도와 구별합니다.",
+          "동일 목표 연도라도 배분과 보수가 다르고 은퇴소득·원금을 보장하지 않으며 연금계좌의 제도와 구별한다.",
       },
       {
         id: "reit-cashflow-claim",
         sectionId: "limits",
         intuition:
-          "부동산과 관련 금융에서 생긴 수입으로 부채·운영·투자를 지출한 뒤 주주에게 현금을 분배하는 구조입니다.",
+          "부동산과 관련 금융에서 얻은 수입으로 빚을 갚고 운영비와 투자비를 낸 뒤 주주에게 현금을 나눠 준다.",
         workedExample:
-          "가정한 임대료100−운영30−이자20−수선25=잔여현금25입니다.",
+          "임대료 100에서 운영비 30, 이자 20, 수선 지출 25를 빼면 현금 25가 남는다고 가정한다.",
         boundary:
-          "배당의 법적 기준과 세무상 이익은 단순 현금 잔여와 다르며 차입·자산매각으로 보충한 지급의 지속성을 따로 검토합니다.",
+          "배당의 법적 기준과 세무상 이익은 단순 현금 잔여와 다르며 차입·자산매각으로 보충한 지급의 지속성을 따로 검토한다.",
       },
     ],
     conceptStages: [
       {
         label: "01 · 금융상품의 지급 청구권 지도",
         relation:
-          "작은 사례의 지급·손실 계산 뒤 공식 원문과 적용 경계를 대조합니다.",
+          "간단한 예로 지급액과 손실을 계산하고 공식 자료에서 그 조건이 어디까지 적용되는지 확인한다.",
         concepts: ["financial-product-claim-map"],
       },
       {
         label: "02 · 대출의 상환 일정과 총이자",
         relation:
-          "작은 사례의 지급·손실 계산 뒤 공식 원문과 적용 경계를 대조합니다.",
+          "간단한 예로 지급액과 손실을 계산하고 공식 자료에서 그 조건이 어디까지 적용되는지 확인한다.",
         concepts: ["loan-repayment-schedule"],
       },
       {
         label: "03 · 연금의 지급 약속과 계좌 자산 위험",
         relation:
-          "작은 사례의 지급·손실 계산 뒤 공식 원문과 적용 경계를 대조합니다.",
+          "간단한 예로 지급액과 손실을 계산하고 공식 자료에서 그 조건이 어디까지 적용되는지 확인한다.",
         concepts: ["retirement-wrapper-risk"],
       },
       {
         label: "04 · 구조화증권의 조건부 지급과 발행자 위험",
         relation:
-          "1000만 원·50%참여·10%상한에서 지수+30%여도1100만 원입니다. 별도60%문턱 가정에서는61%→1060만,59%→590만입니다.",
+          "원금 1000만 원, 참여율 50%, 상한 10%라면 지수가 +30%여도 지급액은 1100만 원이다. 별도 계약에서 기준을 60%로 가정하면 61%에서는 1060만 원, 59%에서는 590만 원을 받는다.",
         concepts: ["structured-note-conditional-payoff"],
       },
       {
         label: "05 · MMF의 단기자산 지분과 환매 위험",
         relation:
-          "1000만 원의 MMF 지분이995만 원이 되면5만 원 손실이며 같은 판매 창구의 예금보호로 메우지 않습니다.",
+          "MMF 지분이 1000만 원에서 995만 원으로 줄면 5만 원을 잃는다. 같은 창구에서 판 예금에 적용하는 예금보호로 이 손실을 메울 수 없다.",
         concepts: ["money-market-fund-claim"],
       },
       {
         label: "06 · 타깃데이트펀드의 배분 변화",
         relation:
-          "주식비중80%와40%에서 주가−20%·채권0%를 가정하면 손실은 각각16%와8%입니다.",
+          "주식 비중이 각각 80%와 40%인 펀드를 비교하자. 주식 수익률을 −20%, 채권 수익률을 0%로 가정하면 두 펀드의 손실률은 16%와 8%다.",
         concepts: ["target-date-glide-path"],
       },
       {
         label: "07 · 리츠의 비용 이후 지급 재원",
-        relation: "가정한 임대료100−운영30−이자20−수선25=잔여현금25입니다.",
+        relation: "임대료 100에서 운영비 30, 이자 20, 수선 지출 25를 빼면 현금 25가 남는다고 가정한다.",
         concepts: ["reit-cashflow-claim"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "1000만 원 연4% 1년 예금의 세전 지급은?",
-        answerChecklist: ["1040만 원", "지급이행 조건"],
+        question: "연 4%로 1000만 원을 1년 동안 예금하면 세금을 떼기 전 얼마를 받을까?",
+        answerChecklist: ["1040만 원", "약속대로 지급한다는 조건"],
         sectionId: "case",
         requiredConcepts: ["financial-product-claim-map"],
       },
       {
         level: "basic",
-        question: "만기상환1000만 원 연6%의 원리금은?",
-        answerChecklist: ["1060만 원", "이자60만"],
+        question: "1000만 원을 연 6%로 빌려 만기에 한꺼번에 갚는다면 원리금은 얼마일까?",
+        answerChecklist: ["1060만 원", "이자 60만 원"],
         sectionId: "case",
         requiredConcepts: ["loan-repayment-schedule"],
       },
       {
         level: "basic",
-        question: "창구와 실제 지급자를 구별해야 하는 이유는?",
-        answerChecklist: ["판매수수료", "법적청구대상", "실제 자산 보관"],
+        question: "상품을 판 곳과 돈을 지급하는 곳을 구별해야 하는 이유는 무엇일까?",
+        answerChecklist: ["판매 수수료", "법적으로 돈을 청구할 상대", "자산을 실제로 보관하는 곳"],
         sectionId: "black-box",
         requiredConcepts: ["financial-product-claim-map"],
       },
       {
         level: "basic",
         question:
-          "연금계좌 안의 TDF에서 주식80%와40%, 주가−20%·채권0%의 손실을 비교하세요.",
+          "연금계좌 안에 주식 비중이 80%와 40%인 TDF가 있다. 주식 수익률이 −20%, 채권 수익률이 0%라면 두 펀드의 손실은 어떻게 다를까?",
         answerChecklist: [
-          "−16%와−8%",
+          "−16%와 −8%",
           "배분 변화 경로",
           "계좌와 상품 구분",
-          "목표일 원금보장 아님",
+          "목표일에 원금을 보장하지 않는다.",
         ],
         sectionId: "source",
         requiredConcepts: ["retirement-wrapper-risk", "target-date-glide-path"],
       },
       {
         level: "basic",
-        question: "리츠 임대료100·비용30·이자20·수선25의 잔여현금은?",
-        answerChecklist: ["25", "세무이익과 구별"],
+        question: "리츠가 임대료 100에서 비용 30, 이자 20, 수선 지출 25를 내면 현금은 얼마 남을까?",
+        answerChecklist: ["25", "세무상 이익과 구별한다."],
         sectionId: "limits",
         requiredConcepts: ["reit-cashflow-claim"],
       },
       {
         level: "basic",
-        question: "DB와 DC의1000→900 운용손실을 비교하세요.",
+        question: "운용 결과로 적립금이 1000에서 900으로 줄면 DB와 DC는 각각 어떤 영향을 받을까?",
         answerChecklist: [
-          "DC 지급재원 감소",
-          "DB 급여가 자동동액감소 아님",
-          "지급자건전성",
+          "DC에서 지급 재원이 줄어든다.",
+          "DB 급여가 손실액만큼 자동으로 줄지는 않는다.",
+          "돈을 지급할 곳의 재무 건전성",
         ],
         sectionId: "source",
         requiredConcepts: ["retirement-wrapper-risk"],
       },
       {
         level: "advanced",
-        question: "월원금균등1000만·연6%의1년총이자를 계산하세요.",
-        answerChecklist: ["월0.5%", "12+…+1=78", "32만5000원"],
+        question: "연 6%로 빌린 1000만 원을 매달 원금균등 방식으로 갚을 때 1년간 총이자를 계산해 보자.",
+        answerChecklist: ["월 이율 0.5%", "12+…+1=78", "32만5000원"],
         sectionId: "mechanism",
         requiredConcepts: ["loan-repayment-schedule"],
       },
       {
         level: "advanced",
-        question: "같은 은행의 예금9900만과 이자400만을 합산하세요.",
-        answerChecklist: ["1억300만", "기본한도초과300만", "적격예금 조건"],
+        question: "같은 은행에 든 예금 9900만 원과 이자 400만 원을 합쳐 보자.",
+        answerChecklist: ["1억300만 원", "기본 한도보다 300만 원 많다.", "보호 대상 예금이어야 한다."],
         sectionId: "comparison",
         requiredConcepts: ["financial-product-claim-map"],
       },
       {
         level: "advanced",
-        question: "지수30% 상승·참여50%·상한10%·원금1000만의 지급은?",
-        answerChecklist: ["계산15%", "상한10%", "1100만", "발행자신용 별도"],
+        question: "지수 상승률 30%, 참여율 50%, 상한 10%, 원금 1000만 원이라면 얼마를 받을까?",
+        answerChecklist: ["상한을 적용하기 전 수익률 15%", "수익률 상한 10%", "1100만 원", "발행자의 신용은 따로 확인한다."],
         sectionId: "mechanism",
         requiredConcepts: ["structured-note-conditional-payoff"],
       },
       {
         level: "advanced",
         question:
-          "1000만 원 MMF가995만 원이 되면 같은 은행 예금보호로 메울 수 있나요? 한국·미국·EU의 보호 기준과 구별하세요.",
+          "1000만 원짜리 MMF 지분이 995만 원이 되면 같은 은행의 예금보호로 손실을 메울 수 있을까? 한국과 미국, EU의 보호 기준을 비교해 보자.",
         answerChecklist: [
-          "5만 원 시장손실",
-          "펀드 지분은 적격예금과 다름",
+          "시장에서 생긴 손실 5만 원",
+          "펀드 지분은 보호 대상 예금과 다르다.",
           "각국 한도와 합산 단위",
           "실제 상품 법적 분류",
         ],
@@ -234530,25 +234530,25 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "markets/securitization-and-tranches": {
     coreIdea:
-      "유동화는 대출 현금흐름을 이전하고 손실을 받는 순서를 나누며, 전체 대출 손실 자체를 없애지는 않습니다.",
+      "유동화로 대출에서 받을 돈의 권리를 옮기고 손실을 부담할 순서를 정할 수 있다. 대출 전체에서 발생한 손실은 그대로 남는다.",
     assumedKnowledge: [
       {
         id: "residual-claim",
-        role: "지급 우선순위 뒤 남는 몫을 이어받아 대출 손실의 순서를 비교합니다.",
+        role: "앞 순위에 지급한 뒤 남는 돈이 누구 몫인지를 바탕으로 대출 손실을 떠안는 순서도 비교한다.",
       },
     ],
     introducedHere: [
       {
         id: "securitization-asset-transfer",
-        role: "대출 등에서 받을 현금흐름의 권리를 별도 기구로 이전하고 그 권리를 바탕으로 증권을 발행하는 구조입니다.",
+        role: "별도 기구가 대출 등에서 돈을 받을 권리를 넘겨받고 그 권리를 바탕으로 증권을 발행한다.",
       },
       {
         id: "securitization-loss-waterfall",
-        role: "동일 자산에서 발생한 손실을 후순위에서 선순위로 정해진 순서에 따라 배분하는 구조입니다.",
+        role: "같은 자산에서 발생한 손실을 정해진 순서에 따라 후순위부터 선순위까지 나눠 부담한다.",
       },
       {
         id: "securitization-correlation-risk",
-        role: "여러 대출이 공통 경기·가격 충격에 의존하면 함께 부도나서 후순위 완충을 넘어 선순위까지 손실이 닿을 수 있는 위험입니다.",
+        role: "같은 불황이나 가격 하락으로 여러 대출이 함께 부실해지면 뒤 순위 몫을 모두 잃고 선순위까지 손실을 입을 수 있다.",
       },
     ],
     conceptExplanations: [
@@ -234556,87 +234556,87 @@ export const ARTICLE_LEARNING: Readonly<
         id: "securitization-asset-transfer",
         sectionId: "names",
         intuition:
-          "대출 등에서 받을 현금흐름의 권리를 별도 기구로 이전하고 그 권리를 바탕으로 증권을 발행하는 구조입니다.",
+          "별도 기구가 대출 등에서 돈을 받을 권리를 넘겨받고 그 권리를 바탕으로 증권을 발행한다.",
         workedExample:
-          "대출100억 원을 별도 기구에 넘기고 투자자의 매수대금으로 원래 보유자에게 지급합니다.",
+          "대출 100억 원을 넘겨받은 별도 기구가 투자자의 증권 매수대금을 원래 자산보유자에게 지급한다.",
         boundary:
-          "수금 업무와 법적 소유는 다르며 진정한 이전·도산격리의 효력은 계약과 준거법에 따릅니다.",
+          "상환금을 걷는 업무와 법적 소유권은 별개다. 자산 이전과 도산격리의 효력은 계약과 준거법에 따라 달라진다.",
       },
       {
         id: "securitization-loss-waterfall",
         sectionId: "mechanism",
         intuition:
-          "동일 자산에서 발생한 손실을 후순위에서 선순위로 정해진 순서에 따라 배분하는 구조입니다.",
+          "같은 자산에서 발생한 손실을 정해진 순서에 따라 후순위부터 선순위까지 나눠 부담한다.",
         workedExample:
-          "70·20·10억 원 구조에서 손실35억 원은 후순위10·중순위20·선순위5로 분배됩니다.",
+          "70·20·10억 원으로 나눈 구조에서 35억 원을 잃으면 후순위 10억 원, 중순위 20억 원, 선순위 5억 원씩 손실을 본다.",
         boundary:
-          "이자·비용·조기상환·지급중단 조건을 제외한 최종 원금 모형이며 총손실은 줄지 않습니다.",
+          "이자와 비용, 조기상환과 지급 중단 조건을 뺀 최종 원금 모형이다. 총손실은 줄지 않는다.",
       },
       {
         id: "securitization-correlation-risk",
         sectionId: "limits",
         intuition:
-          "여러 대출이 공통 경기·가격 충격에 의존하면 함께 부도나서 후순위 완충을 넘어 선순위까지 손실이 닿을 수 있는 위험입니다.",
+          "같은 불황이나 가격 하락으로 여러 대출이 함께 부실해지면 뒤 순위 몫을 모두 잃고 선순위까지 손실을 입을 수 있다.",
         workedExample:
-          "손실35억 원이 완충30억 원을 넘어 선순위70억 원에5억 원 손실을 만듭니다.",
+          "손실 35억 원에서 앞서 감당한 30억 원을 빼면 선순위 70억 원에서도 5억 원을 잃는다.",
         boundary:
-          "대출 수가 많다는 사실만으로 독립 손실이나 분산 효과를 보장할 수 없습니다.",
+          "대출 수가 많아도 손실이 서로 독립적이거나 위험이 분산된다고 단정할 수 없다.",
       },
     ],
     conceptStages: [
       {
         label: "01 · 유동화의 자산 이전",
         relation:
-          "작은 사례의 지급·손실 계산 뒤 공식 원문과 적용 경계를 대조합니다.",
+          "간단한 예로 지급액과 손실을 계산하고 공식 자료에서 그 조건이 어디까지 적용되는지 확인한다.",
         concepts: ["securitization-asset-transfer"],
       },
       {
         label: "02 · 유동화의 손실 배분 순서",
         relation:
-          "작은 사례의 지급·손실 계산 뒤 공식 원문과 적용 경계를 대조합니다.",
+          "간단한 예로 지급액과 손실을 계산하고 공식 자료에서 그 조건이 어디까지 적용되는지 확인한다.",
         concepts: ["securitization-loss-waterfall"],
       },
       {
         label: "03 · 유동화의 동시 부도 위험",
         relation:
-          "작은 사례의 지급·손실 계산 뒤 공식 원문과 적용 경계를 대조합니다.",
+          "간단한 예로 지급액과 손실을 계산하고 공식 자료에서 그 조건이 어디까지 적용되는지 확인한다.",
         concepts: ["securitization-correlation-risk"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "대출100억 원 유동화에서 자산과 매수대금 방향은?",
+        question: "대출 100억 원을 유동화할 때 자산과 증권 매수대금은 어느 쪽으로 갈까?",
         answerChecklist: [
-          "대출권리 별도기구",
-          "투자자대금 원보유자",
-          "수금업무 구별",
+          "상환금을 받을 권리를 별도 기구로 넘긴다.",
+          "투자자가 낸 대금은 원래 자산보유자에게 돌아간다.",
+          "수금 업무와 권리 이전을 구분한다.",
         ],
         sectionId: "black-box",
         requiredConcepts: ["securitization-asset-transfer"],
       },
       {
         level: "basic",
-        question: "70·20·10의 지급 순서와 손실 순서는?",
-        answerChecklist: ["지급70부터", "손실10부터"],
+        question: "70·20·10으로 나눈 구조에서 지급 순서와 손실 순서는 어떻게 다를까?",
+        answerChecklist: ["70부터 지급한다.", "10부터 손실을 부담한다."],
         sectionId: "names",
         requiredConcepts: ["securitization-loss-waterfall"],
       },
       {
         level: "basic",
         question:
-          "대출100억 원을 선순위70·중순위20·후순위10으로 나눴을 때 손실8억 원을 배분하세요.",
-        answerChecklist: ["후순위8", "후순위잔여2", "총손실8"],
+          "대출 100억 원을 선순위 70억 원, 중순위 20억 원, 후순위 10억 원으로 나눴다. 손실 8억 원은 누가 부담할까?",
+        answerChecklist: ["후순위가 8억 원을 잃는다.", "후순위에 2억 원이 남는다.", "총손실은 8억 원이다."],
         sectionId: "case",
         requiredConcepts: ["securitization-loss-waterfall"],
       },
       {
         level: "basic",
         question:
-          "같은70·20·10 구조에서 손실15억 원이 나면 각 순위의 손실과 남은 원금은 얼마인가요?",
+          "같은 70·20·10 구조에서 15억 원을 잃으면 각 순위의 손실과 남은 원금은 얼마일까?",
         answerChecklist: [
-          "후순위10억 원을 모두 잃어 남은 원금은0입니다.",
-          "중순위가 다음5억 원을 잃어15억 원이 남고 선순위70억 원은 이 가정에서 손실이 없습니다.",
+          "후순위는 10억 원을 모두 잃어 남은 원금이 0원이다.",
+          "중순위는 5억 원을 잃고 15억 원이 남는다. 이 가정에서 선순위 70억 원은 손실이 없다.",
         ],
         sectionId: "mechanism",
         requiredConcepts: ["securitization-loss-waterfall"],
@@ -234644,46 +234644,46 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "대출권리를 별도 기구에 넘긴 뒤 원래 은행이 수금한다면 수금업무와 자산소유권은 어떻게 다른가요?",
-        answerChecklist: ["관리업무", "법적권리", "수금돈 별도보관"],
+          "대출금을 받을 권리를 넘긴 뒤에도 원래 은행이 상환금을 걷는다. 수금 업무는 자산 소유권과 어떻게 다를까?",
+        answerChecklist: ["상환금을 걷고 관리하는 업무", "법적으로 돈을 받을 권리", "걷은 돈을 따로 보관하는지 여부"],
         sectionId: "names",
         requiredConcepts: ["securitization-asset-transfer"],
       },
       {
         level: "basic",
-        question: "조기상환은 원금손실 없이 무엇을 바꾸나요?",
-        answerChecklist: ["이자수취", "재투자 시점"],
+        question: "조기상환으로 원금 손실이 없어도 무엇이 달라질까?",
+        answerChecklist: ["받을 이자", "재투자 시점"],
         sectionId: "mechanism",
         requiredConcepts: ["securitization-loss-waterfall"],
       },
       {
         level: "advanced",
-        question: "손실35억 원일 때 선순위 손실률을 구하세요.",
+        question: "35억 원을 잃었을 때 선순위의 손실률을 계산해 보자.",
         answerChecklist: ["10+20+5", "5/70=7.14%"],
         sectionId: "mechanism",
         requiredConcepts: ["securitization-loss-waterfall"],
       },
       {
         level: "advanced",
-        question: "100개 대출을 묶어도 분산이 약한 반례는?",
-        answerChecklist: ["같은 집값·고용", "동시부도", "공통요인"],
+        question: "대출을 100개 묶어도 위험이 잘 분산되지 않는 예를 들어 보자.",
+        answerChecklist: ["같은 지역의 집값과 고용 사정", "동시 부도", "공통 위험 요인"],
         sectionId: "limits",
         requiredConcepts: ["securitization-correlation-risk"],
       },
       {
         level: "advanced",
-        question: "각 트랜치5% 보유를 계산하고 후순위5억과 비교하세요.",
-        answerChecklist: ["3.5+1+0.5=5", "다른 손실모양", "보증아님"],
+        question: "각 트랜치의 5%를 보유할 때의 금액을 구하고 후순위 5억 원만 보유할 때와 비교해 보자.",
+        answerChecklist: ["3.5+1+0.5=5", "손실을 부담하는 방식이 다르다.", "지급을 보증하지 않는다."],
         sectionId: "comparison",
         requiredConcepts: ["securitization-loss-waterfall"],
       },
       {
         level: "advanced",
-        question: "법적이전과 동시부도를 함께 검토해야 하는 이유는?",
+        question: "자산이 법적으로 넘어갔는지와 여러 대출이 함께 부실해질 위험을 모두 살펴야 하는 이유는 무엇일까?",
         answerChecklist: [
-          "원보유자도산 분리",
-          "자산손실은 남음",
-          "처분·수금권 확인",
+          "원래 자산보유자가 도산해도 자산을 분리할 수 있는지 살핀다.",
+          "자산 자체의 손실 위험은 남는다.",
+          "자산을 처분할 권리와 상환금을 걷을 권리를 확인한다.",
         ],
         sectionId: "limits",
         requiredConcepts: ["securitization-asset-transfer"],

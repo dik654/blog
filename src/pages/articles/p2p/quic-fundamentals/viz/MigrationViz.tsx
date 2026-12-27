@@ -3,20 +3,20 @@ import StepViz from "@/components/ui/step-viz";
 
 const STEPS = [
   {
-    label: "Wi‑Fi path에서 연결 상태를 사용합니다",
-    body: "Source address는 192.0.2.10:51000이고 peer가 준 CID-A로 server의 기존 connection state를 찾습니다.",
+    label: "와이파이에서 연결을 쓴다",
+    body: "발신 주소는 192.0.2.10:51000이다. 상대가 준 CID-A로 서버의 기존 연결 상태를 찾는다.",
   },
   {
-    label: "LTE 전환으로 4-tuple이 바뀝니다",
-    body: "Source address가 198.51.100.20:62000으로 바뀌어도 CID로 같은 connection을 찾을 수 있습니다. 새 주소를 아직 신뢰한 것은 아닙니다.",
+    label: "LTE로 바꾸면 발신 IP와 포트가 달라진다",
+    body: "발신 주소가 198.51.100.20:62000으로 바뀌어도 CID로 같은 연결을 찾을 수 있다. 새 주소는 따로 확인해야 한다.",
   },
   {
-    label: "PATH_CHALLENGE가 새 path의 왕복 가능성을 묻습니다",
-    body: "예측하기 어려운 8-byte 값을 보내고 동일한 PATH_RESPONSE가 돌아오는지 확인합니다. Identity가 아니라 return reachability 검사입니다.",
+    label: "PATH_CHALLENGE로 새 경로에서 응답을 확인한다",
+    body: "예측하기 어려운 8바이트 값을 보내 PATH_RESPONSE에 같은 값이 돌아오는지 확인한다. 이때 확인한 것은 경로의 왕복 가능성이다. 신원은 별도로 확인한다.",
   },
   {
-    label: "검증 뒤 새 CID와 path 상태로 전환합니다",
-    body: "연결과 stream state는 이어지지만 전환 시간 0을 보장하지 않습니다. 새 RTT·congestion 상태와 CID rotation을 함께 관리합니다.",
+    label: "새 경로를 확인하고 CID를 바꾼다",
+    body: "연결과 스트림의 상태는 이어져도 전환에 시간이 들 수 있다. 새 왕복 시간과 혼잡 상태, CID 교체를 함께 관리한다.",
   },
 ] as const;
 

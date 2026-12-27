@@ -2,20 +2,20 @@ import StepViz from "@/components/ui/step-viz";
 
 const STEPS = [
   {
-    label: "P0가 topic mesh를 유지합니다",
-    body: "설명용으로 P0의 blocks topic mesh를 P1·P2·P3 세 peer로 둡니다. D=3은 이 사례의 값이지 specification의 보편 최적값이 아닙니다.",
+    label: "P0의 주제별 연결망",
+    body: "P0의 blocks 연결망에 P1·P2·P3이 있다고 하자. D=3은 설명을 위한 값이다. 모든 곳에서 가장 좋은 값은 아니다.",
   },
   {
-    label: "새 m42 본문을 mesh peer에게 보냅니다",
-    body: "P0가 유효한 full message m42를 P1·P2·P3에 push합니다. 각 peer는 message ID로 duplicate를 막고 validation 뒤에 전달합니다.",
+    label: "연결망에 m42 본문을 보낸다",
+    body: "P0가 유효한 m42의 본문을 P1·P2·P3에 보낸다. 각 노드는 메시지 ID로 중복을 거른 뒤 검증하고 전달한다.",
   },
   {
-    label: "Mesh 밖에는 message ID를 gossip합니다",
-    body: "Heartbeat 때 선택된 non-mesh peer P4·P5에는 full body 대신 IHAVE(m42)를 보냅니다. Advertisement는 본문 보유·응답을 보장하지 않습니다.",
+    label: "바깥에는 메시지 ID를 알린다",
+    body: "주기적으로 점검할 때 P1이 P4에, P3이 P5에 IHAVE(m42)를 보낸다. 이 알림을 받았다고 해서 상대가 계속 본문을 갖고 있거나 요청에 답한다는 보장은 없다.",
   },
   {
-    label: "P4가 IWANT으로 누락 본문을 요청합니다",
-    body: "P4가 m42를 본 적 없으면 IWANT(m42)을 보냅니다. P1이 허용된 범위에서 full m42를 응답하면 보조 경로가 완성됩니다.",
+    label: "P4가 빠진 본문을 요청한다",
+    body: "P4가 m42를 본 적이 없으면 P1에 IWANT(m42)를 보낸다. P1이 허용된 범위에서 본문을 돌려주면 P4도 m42를 읽을 수 있다.",
   },
 ] as const;
 

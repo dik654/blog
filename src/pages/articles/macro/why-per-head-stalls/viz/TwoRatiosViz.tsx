@@ -4,17 +4,17 @@ import VizFrame from "@/components/viz/VizFrame";
 
 /** 본문 대응: overview·two-ratios·per-head 절. 숫자는 Malthus(1798) 초판 24~26쪽 */
 const SCENES = [
-  "섬 하나를 100년 동안 따라갑니다",
-  "한쪽은 곱으로, 다른 쪽은 더하기로 늡니다",
-  "두 줄을 나누면 한 사람 몫이 나옵니다",
-  "더 멀리 가면 차이가 벌어집니다",
+  "섬의 100년을 따라가 보자",
+  "인구에는 곱하고 식량에는 더한다",
+  "식량을 인구로 나눠 한 사람 몫을 구한다",
+  "시간이 지날수록 차이가 벌어진다",
 ] as const;
 
 /** Malthus 21~24쪽: 섬 인구 700만에서 시작해 25년마다 두 배(100년 뒤 숫자는 24쪽) */
 const START = 7;
 const STEPS = [0, 25, 50, 75, 100] as const;
 const people = (i: number) => START * 2 ** i;
-/** 식량은 25년마다 지금 생산량만큼씩 더해집니다 */
+/** 식량은 25년마다 처음 거둔 양을 더한다 */
 const food = (i: number) => START * (i + 1);
 
 /** Malthus 25쪽("512 to 10"은 26쪽 첫 줄): 세계로 넓혔을 때의 두 수열 */
@@ -27,7 +27,7 @@ const SHORT = "#ef4444";
 const MUTED = "#94a3b8";
 const INK = "#334155";
 
-/** 100만 단위의 수를 한국어 자릿수로 적습니다. 112 → 1억 1,200만 */
+/** 100만 단위의 수를 한국어 자릿수로 적는다. 112 → 1억 1,200만 */
 const man = (n: number) =>
   n >= 100
     ? `${Math.floor(n / 100)}억 ${((n % 100) * 100).toLocaleString("ko-KR")}만`
@@ -45,18 +45,18 @@ export default function TwoRatiosViz() {
   const SHORTFALL = people(last) - food(last);
 
   const NOTES = [
-    `섬 인구가 ${man(START)}이고 지금 거두는 양이 딱 그만큼을 먹여 살린다고 둡니다. 시작점에서는 모자람이 없습니다. 이 한 줄이 이후 100년 셈의 출발점입니다.`,
-    `인구는 25년마다 두 배가 되어 ${man(people(1))}, ${man(people(2))}, ${man(people(3))}, ${man(people(4))}이 됩니다. 식량은 25년마다 지금 거두는 양만큼씩 더해져 ${man(food(1))}분, ${man(food(2))}분, ${man(food(3))}분, ${man(food(4))}분이 됩니다. 두 줄이 늘어나는 방식이 다릅니다.`,
-    `100년 뒤 인구는 ${man(people(last))}인데 먹일 수 있는 것은 ${man(food(last))}분입니다. ${man(SHORTFALL)} 명분이 비어 있습니다. 총량은 양쪽 다 늘었는데 한 사람에게 돌아가는 몫은 1에서 ${(food(last) / people(last)).toFixed(2)}로 내려갔습니다.`,
-    `같은 셈을 세계로 넓히면 인구가 1·2·4·8로 가는 동안 식량은 1·2·3·4로 갑니다. 225년 뒤에는 ${WORLD_P[9]} 대 ${WORLD_F[9]}입니다. 곱으로 느는 것과 더해서 느는 것의 차이는 시간이 갈수록 좁혀지지 않습니다.`,
+    `섬에 ${man(START)} 명이 살고 지금 거두는 식량이 모두를 먹이기에 딱 맞는다고 가정한다. 처음에는 모자라지 않는다. 여기서 100년을 계산한다.`,
+    `인구는 25년마다 두 배가 돼 ${man(people(1))}, ${man(people(2))}, ${man(people(3))}, ${man(people(4))} 명으로 늘어난다. 식량은 25년마다 처음 거둔 양을 더해 ${man(food(1))}, ${man(food(2))}, ${man(food(3))}, ${man(food(4))} 명분으로 늘어난다. 두 수가 늘어나는 방식이 다르다.`,
+    `100년 뒤 인구는 ${man(people(last))} 명인데 식량은 ${man(food(last))} 명분이다. ${man(SHORTFALL)} 명분이 모자란다. 둘 다 늘었지만 한 사람 몫은 1에서 약 ${(food(last) / people(last)).toFixed(2)}로 줄었다.`,
+    `범위를 세계로 넓히면 인구가 1·2·4·8로 늘 때 식량은 1·2·3·4로 늘어난다. 225년 뒤에는 ${WORLD_P[9]} 대 ${WORLD_F[9]}이다. 이 규칙이 이어지면 두 수의 차이는 좁혀지지 않는다.`,
   ] as const;
 
   return (
     <VizFrame
       eyebrow="두 줄의 늘어남"
-      title="총량은 둘 다 늘어나는데 한 사람 몫은 내려갑니다"
-      description="늘어나는 방식이 곱이냐 더하기냐가 다르면, 두 줄을 나눈 값은 시간이 갈수록 한쪽으로 기웁니다."
-      note="숫자는 Malthus(1798) 초판 21~26쪽의 예시 그대로입니다. 단위는 그가 쓴 100만 명입니다."
+      title="인구와 식량은 모두 늘었지만 한 사람 몫은 줄었다"
+      description="인구에 같은 배수를 곱하고 식량에는 같은 양을 더한다. 이 예에서는 인구가 식량보다 빠르게 늘어 두 수를 나눈 값이 작아진다."
+      note="Malthus(1798) 초판 21~26쪽의 예시다. 단위는 원문처럼 100만 명이다."
     >
       <div
         id={scenes.playbackId}
@@ -186,15 +186,15 @@ export default function TwoRatiosViz() {
 
               <text x={14} y={186} fontSize={8.5} fontWeight={700} fill={INK}>
                 {s === 0
-                  ? `시작점에서는 ${man(START)}과 ${man(START)}분이 딱 맞습니다`
+                  ? `처음에는 ${man(START)} 명과 ${man(START)} 명분이 딱 맞는다`
                   : s === 1
-                    ? "두 줄 다 늘어나지만 늘어나는 방식이 다릅니다"
+                    ? "둘 다 늘지만 늘어나는 방식이 다르다"
                     : s === 2
-                      ? `한 사람 몫이 1에서 ${(food(last) / people(last)).toFixed(2)}로 내려갔습니다`
-                      : "곱과 더하기의 차이는 시간이 갈수록 벌어집니다"}
+                      ? `한 사람 몫이 1에서 약 ${(food(last) / people(last)).toFixed(2)}로 줄었다`
+                      : "곱하고 더하는 두 방식의 차이가 점점 커진다"}
               </text>
               <text x={14} y={196} fontSize={7.5} fill={MUTED}>
-                단위는 100만 명과 100만 명분입니다
+                단위는 100만 명과 100만 명분이다
               </text>
             </svg>
           </div>

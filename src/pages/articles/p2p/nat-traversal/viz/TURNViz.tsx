@@ -2,20 +2,20 @@ import StepViz from "@/components/ui/step-viz";
 
 const STEPS = [
   {
-    label: "인증한 Alice가 relay address를 빌립니다",
-    body: "Allocate 성공 response는 192.0.2.44:55000 같은 relayed transport address와 실제 lifetime을 돌려줍니다. 기본 lifetime은 600초입니다.",
+    label: "인증을 마친 Alice가 중계 주소를 빌린다",
+    body: "Allocate 성공 응답에는 192.0.2.44:55000 같은 중계 주소와 실제 할당 시간이 담긴다. 기본값은 600초다.",
   },
   {
-    label: "Bob의 IP에 permission을 만듭니다",
-    body: "CreatePermission 또는 ChannelBind로 198.51.100.10을 허용합니다. Permission은 port가 아니라 peer IP 단위이며 lifetime은 300초입니다.",
+    label: "Bob의 IP에 허가를 내준다",
+    body: "CreatePermission이나 ChannelBind로 198.51.100.10을 허용한다. 허가는 상대 IP별로 관리하고 포트와 무관하게 300초간 유지한다.",
   },
   {
-    label: "직접 경로 대신 relay가 packet을 전달합니다",
-    body: "Alice의 application data는 TURN server를 거쳐 Bob에게 갑니다. 경로가 하나 더 생기므로 지연과 server bandwidth를 실제 topology에서 측정해야 합니다.",
+    label: "중계 서버가 패킷을 전달한다",
+    body: "Alice의 데이터가 TURN 서버를 거쳐 Bob에게 간다. 경로가 늘어나므로 실제 연결 구조에서 지연 시간과 서버 대역폭을 측정해야 한다.",
   },
   {
-    label: "Allocation과 permission을 따로 갱신합니다",
-    body: "Data를 보냈다고 allocation timer가 자동 갱신되지는 않습니다. Alice는 Refresh와 permission 갱신을 제때 보내고, 필요 없으면 lifetime 0으로 allocation을 지웁니다.",
+    label: "주소 할당과 허가를 따로 갱신한다",
+    body: "데이터를 보내도 할당 시간이 자동으로 늘지 않는다. Alice는 Refresh로 할당을 갱신하고 허가도 제때 갱신한다. 필요 없으면 할당 시간을 0으로 지정해 지운다.",
   },
 ] as const;
 

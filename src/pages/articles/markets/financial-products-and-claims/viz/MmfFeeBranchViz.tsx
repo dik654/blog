@@ -3,13 +3,13 @@ import { Arrow, Box } from "./SvgParts";
 
 /**
  * 본문 대응: #limits — 미국 MMF 유형별 NAV와 2023-07-12 채택 개정의 수수료 갈림.
- * 5%는 본문의 기준입니다. 순환매 3%와 6%는 기준 양쪽을 보이려는 예시입니다.
+ * 5%는 본문의 기준이다. 순환매 3%와 6%는 기준 양쪽을 보이려는 예시이다.
  */
 const SCENES = [
-  { label: "유형이 NAV를 가릅니다", summary: "고정 목표 대 변동", note: "개인용·정부 MMF 대부분은 좌당 1.00달러의 고정 NAV를 목표로 하고, 기관용 prime·tax-exempt MMF는 NAV를 변동시켜야 합니다." },
-  { label: "하루 순환매 3%(예시)", summary: "5% 이하 → 의무 수수료 아님", note: "기관용 prime·tax-exempt MMF의 의무 수수료는 하루 순환매가 순자산의 5%를 넘어야 작동합니다. 3%는 예시입니다." },
-  { label: "하루 순환매 6%(예시)", summary: "5% 초과 → 유동성 수수료 의무", note: "5%를 넘으면 유동성 수수료를 물려야 합니다. 유동성 비용이 미미한 경우는 제외입니다. 6%는 예시입니다." },
-  { label: "이사회 재량", summary: "정부 MMF 아닌 펀드", note: "정부 MMF가 아닌 펀드는 이사회가 판단하면 재량 수수료를 물릴 수 있습니다. 환매를 멈추던 게이트 조항은 없어졌습니다." },
+  { label: "유형이 NAV를 가른다", summary: "고정 목표 대 변동", note: "개인용·정부 MMF 대부분은 좌당 1.00달러의 고정 NAV를 목표로 하고, 기관용 prime·tax-exempt MMF는 NAV를 변동시켜야 한다." },
+  { label: "하루 순환매 3%(예시)", summary: "5% 이하 → 의무 수수료 아님", note: "기관용 prime·tax-exempt MMF의 의무 수수료는 하루 순환매가 순자산의 5%를 넘어야 작동한다. 3%는 예시이다." },
+  { label: "하루 순환매 6%(예시)", summary: "5% 초과 → 유동성 수수료 의무", note: "5%를 넘으면 유동성 수수료를 물려야 한다. 유동성 비용이 미미한 경우는 제외이다. 6%는 예시이다." },
+  { label: "이사회 재량", summary: "정부 MMF 아닌 펀드", note: "정부 MMF가 아닌 펀드는 이사회가 판단하면 재량 수수료를 물릴 수 있다. 환매를 멈추던 게이트 조항은 없어졌다." },
 ] as const;
 
 const ACCENT = "#2563eb";
@@ -39,9 +39,9 @@ export default function MmfFeeBranchViz() {
   return (
     <SceneShell
       eyebrow="미국 MMF의 갈림"
-      title="MMF 유형과 하루 순환매에 따라 NAV와 수수료가 갈립니다"
-      description="기관용 prime·tax-exempt는 변동 NAV와 5% 의무 수수료가 걸리는 미국 MMF 유형입니다. 순자산 대비 하루 순환매는 그날 나간 돈에서 들어온 돈을 뺀 비율입니다."
-      note="미국 관할이며 SEC가 2023년 7월 12일 채택한 개정 기준입니다. 환매 조건은 유형마다 다릅니다."
+      title="MMF 유형과 하루 순환매에 따라 NAV와 수수료가 갈린다"
+      description="기관용 prime·tax-exempt는 변동 NAV와 5% 의무 수수료가 걸리는 미국 MMF 유형이다. 순자산 대비 하루 순환매는 그날 나간 돈에서 들어온 돈을 뺀 비율이다."
+      note="미국 관할이며 SEC가 2023년 7월 12일 채택한 개정 기준이다. 환매 조건은 유형마다 다르다."
       ariaLabel="미국 MMF의 유형별 NAV와 하루 순환매 5퍼센트 기준의 유동성 수수료"
       scenes={SCENES}
       render={(active) => (

@@ -9477,7 +9477,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "TLS 1.3 secure-channel contract",
     definition:
-      "신뢰할 수 없는 network 위에서 handshake가 peer authentication·parameter negotiation·shared keying material을 만들고 record protocol이 그 합의로 application bytes의 confidentiality와 integrity를 보호하는 protocol 계약입니다.",
+      "신뢰할 수 없는 네트워크에서 핸드셰이크로 상대를 인증하고 연결 조건을 정한 뒤 키를 만들 재료를 공유한다. 레코드 프로토콜은 이 합의로 애플리케이션 데이터의 기밀성과 무결성을 지킨다.",
     canonicalHref: "/cs/p2p/tls-fundamentals#overview",
   },
   "tls13-transcript-authentication": {
@@ -9486,7 +9486,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "TLS 1.3 transcript authentication",
     definition:
-      "URL 등에서 만든 참조 서비스 이름을 인증서 subjectAltName과 맞추고, 순서대로 직렬화한 handshake message hash를 CertificateVerify signature와 Finished MAC에 넣어 identity·협상 내용·계산한 secret을 하나의 연결 상태로 묶는 방법입니다.",
+      "URL 등에서 얻은 서비스 이름을 인증서의 subjectAltName과 대조한다. 순서대로 직렬화한 핸드셰이크 메시지의 해시를 CertificateVerify의 서명과 Finished의 메시지 인증 코드(MAC)에 반영한다. 이렇게 상대의 신원과 협상 내용, 양쪽이 계산한 비밀값을 한 연결에서 확인한다.",
     canonicalHref: "/cs/p2p/tls-fundamentals#handshake",
   },
   "tls13-aead-record-nonce": {
@@ -9495,7 +9495,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "TLS 1.3 AEAD record nonce",
     definition:
-      "방향별 traffic key와 IV 아래 64-bit record sequence number를 IV 길이로 왼쪽 0 채움해 XOR하고, header를 associated data로 인증하며 content·inner type·zero padding 전체를 암호화하는 record protection 계약입니다.",
+      "방향별 키와 IV를 준비한다. 64비트 레코드 순번의 왼쪽을 0으로 채워 IV와 길이를 맞추고 XOR한다. 헤더는 추가 데이터로 인증하고 내용과 실제 유형, 0으로 채운 패딩을 함께 암호화한다.",
     canonicalHref: "/cs/p2p/tls-fundamentals#record-protocol",
   },
   "tls13-hkdf-key-schedule": {
@@ -9504,7 +9504,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "TLS 1.3 HKDF key schedule",
     definition:
-      "PSK·ECDHE input을 HKDF-Extract와 labeled Expand에 단계적으로 넣어 client/server, handshake/application, resumption 용도의 secret과 key를 분리하는 파생 tree입니다.",
+      "PSK와 ECDHE 입력을 HKDF-Extract와 이름을 붙인 Expand에 단계별로 넣는다. 클라이언트와 서버, 핸드셰이크와 애플리케이션, 연결 재개에 쓸 비밀값과 키를 나눈다.",
     canonicalHref: "/cs/p2p/tls-fundamentals#key-schedule",
   },
   "quic-transport-state": {
@@ -9513,7 +9513,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "QUIC transport state",
     definition:
-      "UDP datagram 위 userspace endpoint가 connection identity·packet/frame·ACK·loss recovery·congestion·flow control과 TLS-derived packet protection을 함께 유지하는 secure transport 상태입니다.",
+      "QUIC은 UDP 위에서 사용자 공간의 양쪽 구현이 연결을 식별하고 패킷과 프레임, ACK, 손실 복구와 혼잡·흐름 제어를 관리한다. TLS에서 얻은 값으로 패킷을 보호한다.",
     canonicalHref: "/cs/p2p/quic-fundamentals#overview",
   },
   "quic-packet-number-space": {
@@ -9522,7 +9522,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "QUIC packet-number space",
     definition:
-      "Initial·Handshake·Application Data encryption stage별로 packet number와 ACK·loss-recovery state를 독립적으로 유지해 아직 사용할 수 없는 key phase와 recovery 신호를 섞지 않는 구획입니다.",
+      "Initial, Handshake, Application Data에서 패킷 번호와 ACK, 복구 상태를 따로 관리한다. 각 단계의 키를 쓸 수 있는 시점과 복구 신호를 구분하기 위해서다.",
     canonicalHref: "/cs/p2p/quic-fundamentals#handshake",
   },
   "quic-stream-flow-control": {
@@ -9531,7 +9531,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "QUIC stream and connection flow control",
     definition:
-      "Stream ID와 byte offset으로 ordered data를 독립 재조립하고 MAX_STREAM_DATA·MAX_DATA·MAX_STREAMS credit으로 receiver memory와 concurrency를 제한하는 mechanism입니다.",
+      "스트림 ID와 바이트 위치로 데이터를 독립적으로 재조립한다. MAX_STREAM_DATA와 MAX_DATA, MAX_STREAMS로 수신 메모리와 동시 스트림 수를 제한한다.",
     canonicalHref: "/cs/p2p/quic-fundamentals#streams",
   },
   "quic-connection-id-path-validation": {
@@ -9540,7 +9540,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "QUIC connection ID and path validation",
     definition:
-      "IP·port가 바뀌어도 opaque connection ID로 state를 찾고 PATH_CHALLENGE/RESPONSE로 새 address의 return reachability를 확인하되 identity authentication과 구분하는 migration 계약입니다.",
+      "IP와 포트가 바뀌면 CID로 상태를 찾고 PATH_CHALLENGE와 PATH_RESPONSE로 새 주소에서 답이 오는지 확인한다. 신원 인증은 별개다.",
     canonicalHref: "/cs/p2p/quic-fundamentals#migration",
   },
   "content-address-integrity": {
@@ -14100,7 +14100,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Epidemic dissemination model",
     definition:
-      "각 node가 일부 peer와 push·pull을 반복해 중복을 허용하면서 여러 경로로 정보를 확산시키는 확률적 전파 모델입니다.",
+      "각 노드가 일부 이웃에게 소식을 보내거나 요청하는 일을 반복한다. 같은 소식이 여러 길로 퍼져 중복이 생기는 확률적 전파 모형이다.",
     canonicalHref: "/cs/p2p/gossip-fundamentals#overview",
   },
   "gossip-role-separation": {
@@ -14108,7 +14108,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Gossip protocol role separation",
     definition:
-      "Failure membership, active/passive overlay와 message broadcast를 서로 다른 상태·오류·지표를 가진 protocol 책임으로 나누는 경계입니다.",
+      "장애와 구성원 관리, 활성·예비 연결 목록, 메시지 전파는 상태와 오류, 운영 지표가 서로 다르다.",
     canonicalHref: "/cs/p2p/gossip-fundamentals#protocols",
   },
   "gossipsub-dual-path": {
@@ -14116,7 +14116,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "GossipSub mesh and gossip paths",
     definition:
-      "Topic mesh에는 full message를 보내고 mesh 밖 selected peer에는 IHAVE를 보내 IWANT으로 누락 본문을 요청하게 하는 이중 전달 경로입니다.",
+      "주제별 연결망에는 본문을 보내고 바깥의 일부 이웃에게는 IHAVE를 보낸다. 본문이 빠진 쪽은 IWANT로 요청한다.",
     canonicalHref: "/cs/p2p/gossip-fundamentals#gossipsub",
   },
   "gossipsub-validation-score": {
@@ -14124,7 +14124,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "GossipSub validation and peer score",
     definition:
-      "Message 제한·중복·application validation 결과와 peer 행동 component를 decay·threshold action으로 연결하는 local 운영 정책입니다.",
+      "각 노드는 메시지 제한과 중복, 응용 규칙을 검사한다. 이웃별 행동의 영향은 시간이 지나면 줄이고 임계값에 따라 조치를 정한다.",
     canonicalHref: "/cs/p2p/gossip-fundamentals#reliability",
   },
   "torrent-metainfo-integrity": {
@@ -14236,7 +14236,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "NAT mapping and filtering separation",
     definition:
-      "Outbound private address를 public transport address로 바꾸는 mapping과 어떤 remote inbound packet을 허용할지 정하는 filtering을 별도 behavior로 추적하는 경계입니다.",
+      "밖으로 나가는 사설 주소를 공인 주소로 바꾸는 규칙과 외부에서 들어오는 패킷을 허용하는 규칙을 구분한다.",
     canonicalHref: "/cs/p2p/nat-traversal#overview",
   },
   "stun-reflexive-address-discovery": {
@@ -14244,7 +14244,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "STUN reflexive address discovery",
     definition:
-      "STUN Binding transaction의 XOR-MAPPED-ADDRESS로 server가 관측한 source transport address를 얻되 identity·relay·connectivity 보장과 분리하는 절차입니다.",
+      "STUN Binding 응답의 XOR-MAPPED-ADDRESS로 서버에서 본 발신 주소를 얻는다. 신원 확인과 중계, 연결 성공 여부는 따로 살핀다.",
     canonicalHref: "/cs/p2p/nat-traversal#stun",
   },
   "turn-relay-allocation-lifecycle": {
@@ -14252,7 +14252,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "TURN relay allocation lifecycle",
     definition:
-      "Authenticated Allocate로 relay address와 server state를 만들고 permission·channel·refresh·expiry를 관리해 direct path 실패 시 relay를 유지하는 절차입니다.",
+      "인증을 거친 Allocate로 중계 주소를 빌리고 서버에 상태를 만든다. 허가와 채널, 갱신과 만료를 관리해 직접 연결에 실패해도 중계를 유지한다.",
     canonicalHref: "/cs/p2p/nat-traversal#turn",
   },
   "ice-candidate-pair-nomination": {
@@ -14260,7 +14260,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "ICE candidate-pair checks and nomination",
     definition:
-      "Host·server-reflexive·relay candidate pair를 priority로 정렬하고 STUN connectivity check 뒤 controlling agent가 successful valid pair를 nominate하는 절차입니다.",
+      "기기 주소와 서버 반사 주소, 중계 주소 후보를 짝지어 우선순위로 정렬한다. STUN 검사에 성공한 쌍 중에서 선택 권한을 가진 쪽이 경로를 지명한다.",
     canonicalHref: "/cs/p2p/nat-traversal#ice",
   },
   "libp2p-dcutr-hole-punch": {
@@ -14268,7 +14268,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "libp2p DCUtR hole punch",
     definition:
-      "기존 relay stream에서 observed address와 measured RTT를 Connect·Sync로 교환해 simultaneous TCP/QUIC dial을 시도하고 성공 시 direct connection으로 이동하는 절차입니다.",
+      "기존 중계 스트림에서 Connect와 Sync로 관측한 주소를 주고받고 왕복 시간을 잰다. 양쪽의 동시 TCP·QUIC 연결 시도가 성공하면 직접 연결로 옮긴다.",
     canonicalHref: "/cs/p2p/nat-traversal#hole-punching",
   },
   "rollup-execution-da-settlement-separation": {
@@ -30659,7 +30659,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Bond pricing · 채권 현금흐름 할인",
     aliases: ["채권 가격", "액면", "표면금리", "coupon"],
     definition:
-      "액면과 표면금리로 정해진 이자와 만기 원금을 각 시점의 할인계수로 되돌려 더한 값이 채권 가격이라는 관계입니다. 할인율이 분모에 있으므로 가격과 금리가 반대로 움직이며, 이는 시장 심리가 아니라 식의 구조입니다.",
+      "액면과 표면금리로 정해진 이자와 만기 원금에 각각 지급 시점의 할인계수를 곱해 더한 값이다. 할인율이 분모에 들어가므로 금리가 오르면 가격이 내린다. 시장 심리를 가정하지 않아도 식에서 나오는 결과다.",
     canonicalHref: "/finance/markets/bond-pricing-and-yield-curve#cashflow-to-price",
   },
   "yield-to-maturity": {
@@ -30669,7 +30669,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Yield to maturity · 만기수익률",
     aliases: ["YTM", "채권 수익률"],
     definition:
-      "관측된 시장 가격을 설명하는 단일 할인율이며, 순현재가치를 0으로 만드는 할인율을 되묻는 내부수익률 문제와 같은 형태입니다. 채권의 현금흐름은 부호가 한 번만 바뀌므로 해가 하나로 정해집니다.",
+      "시장 가격을 설명하는 하나의 할인율이다. 순현재가치가 0이 되는 내부수익률을 구할 때와 같은 식을 쓴다. 이 채권의 현금흐름은 부호가 한 번만 바뀌므로 해가 하나다.",
     canonicalHref: "/finance/markets/bond-pricing-and-yield-curve#ytm",
   },
   "ytm-reinvestment-assumption": {
@@ -30679,7 +30679,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "만기수익률의 재투자 가정",
     aliases: ["재투자 위험", "reinvestment risk"],
     definition:
-      "모든 항에 같은 할인율을 쓴다는 것은 중간에 받는 이자를 같은 수익률로 다시 굴릴 수 있다고 두는 것과 같습니다. 금리가 움직이면 만기까지 보유해도 실현 수익률이 만기수익률과 달라지므로, 이 값은 예측이 아니라 비교용 척도입니다.",
+      "만기까지 보유한 뒤 만기수익률만큼 벌려면 중간에 받은 이자도 같은 금리로 다시 굴릴 수 있어야 한다. 금리가 달라지면 실제 수익률도 달라질 수 있어 만기수익률은 비교할 때 쓰고 실제 수익률로 단정하지 않는다.",
     canonicalHref: "/finance/markets/bond-pricing-and-yield-curve#ytm-assumption",
   },
   "macaulay-duration": {
@@ -30689,7 +30689,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Macaulay duration · 듀레이션",
     aliases: ["듀레이션", "현금흐름 무게중심"],
     definition:
-      "각 현금흐름의 현재가치 비중을 가중치로 삼아 구한 시점의 평균이며 단위는 기간입니다. 만기가 길수록 커지고 표면금리가 높을수록 작아져, 같은 만기라도 실질적인 기간이 다를 수 있음을 드러냅니다.",
+      "각 현금흐름의 현재가치 비중을 가중치로 삼아 구한 시점의 평균이며 단위는 기간이다. 만기가 길수록 커지고 표면금리가 높을수록 작아져, 같은 만기라도 실질적인 기간이 다를 수 있음을 드러낸다.",
     canonicalHref: "/finance/markets/bond-pricing-and-yield-curve#duration",
   },
   "modified-duration": {
@@ -30699,7 +30699,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Modified duration · 수정 듀레이션",
     aliases: ["금리 민감도", "가격 민감도"],
     definition:
-      "듀레이션을 한 기간 할인 배율로 나눠 금리 1단위 변화당 가격 변화율로 바꾼 값입니다. 가격-수익률 곡선의 한 점에서의 접선 기울기에 해당하므로, 변화가 클수록 실제 가격과 어긋납니다.",
+      "듀레이션을 한 기간 할인 배율로 나눠 금리 1단위 변화당 가격 변화율로 바꾼 값이다. 가격-수익률 곡선의 한 점에서의 접선 기울기에 해당하므로, 변화가 클수록 실제 가격과 어긋난다.",
     canonicalHref: "/finance/markets/bond-pricing-and-yield-curve#duration",
   },
   "bond-convexity": {
@@ -30709,7 +30709,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Convexity · 볼록성",
     aliases: ["볼록성 보정", "2차 항"],
     definition:
-      "가격-수익률 관계가 아래로 볼록하게 휘어 있는 정도를 나타내는 2차 항의 계수입니다. 제곱 항이라 방향과 무관하게 양수여서, 실제 손실은 직선 근사보다 작고 이익은 더 큽니다.",
+      "가격-수익률 관계가 아래로 볼록하게 휘어 있는 정도를 나타내는 2차 항의 계수다. 제곱 항이라 방향과 무관하게 양수여서, 실제 손실은 직선 근사보다 작고 이익은 더 크다.",
     canonicalHref: "/finance/markets/bond-pricing-and-yield-curve#duration",
   },
   "yield-curve": {
@@ -30719,7 +30719,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Yield curve · 수익률 곡선",
     aliases: ["기간구조", "term structure", "장단기 금리차"],
     definition:
-      "같은 발행자의 채권을 만기별로 늘어놓았을 때 금리가 이루는 곡선입니다. 앞으로의 단기금리 기대 평균과 기간 프리미엄의 합이므로 정책 경로에 대한 예상을 담지만, 둘의 기여를 곡선만으로는 가를 수 없습니다.",
+      "같은 발행자의 채권을 만기별로 늘어놓았을 때 금리가 이루는 곡선이다. 앞으로의 단기금리 기대 평균과 기간 프리미엄의 합이므로 정책 경로에 대한 예상을 담지만, 둘의 기여를 곡선만으로는 가를 수 없다.",
     canonicalHref: "/finance/markets/bond-pricing-and-yield-curve#yield-curve",
   },
   "residual-claim": {
@@ -30729,7 +30729,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Residual claim · 잔여청구권",
     aliases: ["보통주", "청구권 순위", "seniority"],
     definition:
-      "앞선 순위의 청구권이 모두 받은 뒤 남는 것을 갖는 권리입니다. 금액과 시점이 적혀 있지 않아 상방에 한도가 없는 대신, 남지 않으면 아무것도 받지 못합니다.",
+      "앞 순위의 청구권자가 모두 받은 뒤 남는 돈을 받을 권리다. 지급 시점과 금액이 정해져 있지 않아 받을 수 있는 돈에 상한이 없지만 남는 돈이 없으면 아무것도 받지 못한다.",
     canonicalHref: "/finance/markets/equity-claims-and-valuation#residual-claim",
   },
   "limited-liability-payoff": {
@@ -30739,7 +30739,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "유한책임의 비대칭 손익",
     aliases: ["유한책임", "limited liability"],
     definition:
-      "회사 가치가 부채에 못 미쳐도 주주 손실이 투자 원금에서 멈추는 성질입니다. 아래가 막히고 위가 열린 꺾인 모양이 되며, 그래서 어려워진 회사의 주주일수록 위험한 선택을 선호하게 됩니다.",
+      "회사 가치가 부채보다 작아져도 주주가 잃는 돈은 투자 원금을 넘지 않는다. 반대로 주주 몫이 늘어나는 데에는 상한이 없어 회사가 어려울수록 주주가 위험한 선택을 선호할 유인이 생긴다.",
     canonicalHref: "/finance/markets/equity-claims-and-valuation#residual-claim",
   },
   "financial-leverage": {
@@ -30749,7 +30749,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Financial leverage · 재무레버리지",
     aliases: ["레버리지", "ROE", "자기자본수익률"],
     definition:
-      "자산 수익률과 차입 금리의 차이를 부채 대 자기자본 비율만큼 증폭해 주주 수익률에 얹는 구조입니다. 수익률을 만들어 내는 것이 아니라 이미 있는 차이를 확대하므로 기대값과 변동폭이 함께 커집니다.",
+      "자산 수익률에 자산 수익률과 차입 금리의 차이를 부채 대 자기자본 비율만큼 곱해 더한다. 차입 금리보다 기대 자산 수익률이 높으면 차입 비중을 높일수록 자기자본의 기대 수익률과 변동 폭이 함께 커진다.",
     canonicalHref: "/finance/markets/equity-claims-and-valuation#leverage",
   },
   "capital-structure-irrelevance": {
@@ -30759,7 +30759,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "자본구조 무관 명제",
     aliases: ["MM 명제", "Modigliani-Miller", "Proposition I"],
     definition:
-      "세금·파산 비용·정보 비대칭이 없는 조건에서는 기업의 시장가치가 자본구조와 무관하다는 결과입니다. 투자자가 스스로 차입·대출할 수 있어 회사가 대신 해 주는 조달 구조에 웃돈을 낼 이유가 없다는 논리에서 나옵니다.",
+      "세금·파산 비용·정보 비대칭이 없는 조건에서는 기업의 시장가치가 자본구조와 무관하다는 결과이다. 투자자가 스스로 차입·대출할 수 있어 회사가 대신 해 주는 조달 구조에 웃돈을 낼 이유가 없다는 논리에서 나온다.",
     canonicalHref: "/finance/markets/equity-claims-and-valuation#structure-neutrality",
   },
   "dividend-discount-model": {
@@ -30769,7 +30769,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Dividend discount model · 배당할인모형",
     aliases: ["고든 성장모형", "Gordon growth model"],
     definition:
-      "만기가 없는 배당 흐름을 일정 성장률로 가정해 등비급수로 닫은 평가식 D1/(r−g)입니다. 무한합이 수렴하려면 요구 수익률이 성장률보다 커야 하며, 그 조건이 곧 이 식의 사용 범위입니다.",
+      "배당이 일정한 비율로 끝없이 늘어난다고 가정하면 할인한 배당의 등비급수 합은 D1/(r−g)다. 요구 수익률이 성장률보다 커야 합이 수렴하고 이 식을 쓸 수 있다.",
     canonicalHref: "/finance/markets/equity-claims-and-valuation#ddm",
   },
   "terminal-growth-sensitivity": {
@@ -30779,7 +30779,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "영구 성장률 가정의 민감도",
     aliases: ["g 민감도", "terminal value"],
     definition:
-      "평가식의 분모가 요구 수익률에서 성장률을 뺀 작은 수여서, 성장률을 조금만 올려도 평가액이 급격히 커지는 성질입니다. 영구 성장률이 경제 전체의 장기 성장률을 넘을 수 없다는 제약을 걸지 않으면 원하는 값을 만들어 낼 수 있습니다.",
+      "평가식의 분모가 요구 수익률에서 성장률을 뺀 작은 수여서, 성장률을 조금만 올려도 평가액이 급격히 커지는 성질이다. 영구 성장률이 경제 전체의 장기 성장률을 넘을 수 없다는 제약을 걸지 않으면 원하는 값을 만들어 낼 수 있다.",
     canonicalHref: "/finance/markets/equity-claims-and-valuation#ddm",
   },
   "valuation-multiple": {
@@ -30789,7 +30789,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Valuation multiple · 평가 배수",
     aliases: ["PER", "주가수익비율", "EV/EBITDA"],
     definition:
-      "가격을 이익 같은 기준량으로 나눠 비교 대상과 견주는 지표입니다. 가정을 없애는 것이 아니라 비교 대상이 제대로 평가되어 있다는 가정으로 바꾸는 것이며, 분자와 분모가 같은 청구권 범위를 가리켜야 비교가 성립합니다.",
+      "주가를 이익 같은 기준값으로 나누어 다른 회사와 비교하는 지표다. 비교할 회사의 가격이 적정하다고 가정한다. 분자와 분모가 같은 범위의 청구권을 가리켜야 비교할 수 있다.",
     canonicalHref: "/finance/markets/equity-claims-and-valuation#multiples",
   },
   "variance-as-risk-proxy": {
@@ -32697,7 +32697,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "내가 쓴 것이 남이 받은 것이다",
     aliases: ["지출과 소득의 항등", "순환"],
     definition:
-      "누군가가 받는 모든 돈은 누군가가 쓴 돈이므로 전체의 지출과 전체의 소득은 같은 것을 양쪽에서 부른 이름입니다. 그래서 한 해에 쓰이지 않고 남은 것은 새로 만드는 데 쓰인 것과 반드시 같아지는데, 한 사람에게는 자기가 남기는 것과 자기가 새로 만드는 것 사이에 아무 관계도 없습니다.",
+      "한 사람이 쓴 돈을 다른 사람이 받는다. 전체 지출과 전체 소득은 같은 거래를 양쪽에서 본 금액이다. 정부와 나라 밖 거래를 빼면 한 해 소득에서 소비를 뺀 저축은 투자와 같다. 한 사람이 저축한 금액과 투자한 금액에는 그런 관계가 없다.",
     canonicalHref:
       "/economics/macro/aggregation-and-composition#spending-is-income",
   },
@@ -32708,7 +32708,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "다 같이 아끼면 아껴지지 않는다",
     aliases: ["절약의 역설", "구성의 오류"],
     definition:
-      "덜 쓰기로 하면 그만큼이 남의 소득에서 빠지고 그 사람도 덜 쓰므로 소득 자체가 줄어듭니다. 남는 금액은 소득에서 다시 쓰이는 것을 뺀 나머지인데 두 줄어듦이 상쇄되어 새로 만드는 데 쓰이는 것과 같은 자리에 그대로 머물고, 달라지는 것은 그 자리에 닿는 소득의 크기뿐입니다.",
+      "지출을 줄이면 그만큼 덜 번 다른 사람도 덜 써서 소득이 줄어든다. 소득에서 소비를 빼면 저축인데 두 금액이 똑같이 줄어든다. 투자액을 고정했으니 저축은 여전히 투자와 같고 그 금액을 남길 때의 소득만 달라진다.",
     canonicalHref: "/economics/macro/aggregation-and-composition#thrift",
   },
   "spending-multiplier": {
@@ -32718,7 +32718,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "한 번의 지출이 멈추는 자리",
     aliases: ["승수", "누출"],
     definition:
-      "한 번의 지출이 다음 바퀴에 다시 쓰이는 몫만큼 이어지므로 합이 처음 금액을 다시 쓰이지 않고 빠지는 몫으로 나눈 값에서 멈춥니다. 그 분모는 남기는 몫과 밖에서 만든 물건을 사는 몫과 걷히는 몫의 합이라, 새는 자리가 어디에 얼마나 있는지를 모르면 이 크기를 낼 수 없습니다.",
+      "지출은 다음 사람이 다시 쓰는 비율만큼 이어진다. 합은 처음 금액을 다시 쓰지 않는 몫으로 나눈 값에 수렴한다. 분모에는 저축, 수입품에 쓴 돈, 세금처럼 국내 소비에서 빠진 몫이 들어간다. 어디로 얼마나 빠지는지 알아야 승수를 구할 수 있다.",
     canonicalHref: "/economics/macro/aggregation-and-composition#multiplier",
   },
   "aggregate-hides-distribution": {
@@ -32728,7 +32728,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "합친 숫자는 그 숫자를 정한 것을 지운다",
     aliases: ["총량의 한계", "평균과 분포"],
     definition:
-      "총액과 평균이 같아도 나뉜 모양이 다르면 가운데 사람이 절반일 수 있고, 구간마다 다시 쓰는 몫이 다르므로 같은 총액에서 다른 지출이 나옵니다. 그래서 합친 숫자가 얼마가 될지를 정하는 것이 합치면서 지워진 쪽이 되고, 총액 하나로는 답할 수 없는 물음이 생깁니다.",
+      "합계와 평균이 같은 두 집단에서 가운데 사람의 소득은 한쪽이 다른 쪽의 절반일 수 있다. 소득 구간마다 다시 쓰는 비율이 다르면 같은 총소득에서도 소비가 달라진다. 소득을 합치며 잃은 분포가 다음 지출을 정하므로 합계만으로 답할 수 없는 질문이 생긴다.",
     canonicalHref:
       "/economics/macro/aggregation-and-composition#aggregates-hide",
   },
@@ -34265,7 +34265,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "곱으로 느는 것과 더해서 느는 것",
     aliases: ["기하급수와 산술급수", "늘어나는 방식의 차이"],
     definition:
-      "매번 직전 값에 일정한 배수를 곱하는 늘어남은 한 번에 늘어나는 양 자체가 함께 커지지만, 매번 같은 양을 더하는 늘어남은 한 번에 늘어나는 양이 처음부터 끝까지 같습니다. 처음 몇 기간은 두 줄의 차이가 거의 보이지 않다가 시간이 지나면 벌어지고, 한번 벌어지면 좁혀지지 않습니다. 배수가 1보다 크기만 하면 어떤 더하기도 결국 따라잡히므로, 둘 중 어느 쪽인지가 긴 눈으로 보는 결론을 정합니다.",
+      "직전 값에 같은 배수를 곱해 키우면 매번 늘어나는 양도 커진다. 일정한 양을 더하면 증가분은 처음부터 끝까지 같다. 처음에는 차이가 잘 보이지 않아도 시간이 지나면 벌어진다. 배수가 1보다 크면 결국 일정량씩 더하는 쪽을 따라잡고 앞지른 뒤에는 차이가 좁혀지지 않는다.",
     canonicalHref: "/economics/macro/why-per-head-stalls#two-ratios",
   },
   "per-head-division": {
@@ -34275,7 +34275,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "총량을 사람 수로 나누면 다른 이야기가 된다",
     aliases: ["1인당", "한 사람 몫"],
     definition:
-      "더한 숫자 두 줄을 따로 보면 둘 다 늘었다는 말밖에 할 수 없으므로, 살림이 나아졌는지를 물으려면 거두는 양을 사람 수로 나눠야 합니다. 분자와 분모가 늘어나는 방식이 다르면 총량의 방향과 이 값의 방향이 갈려, 총량이 다섯 배가 되는 동안 한 사람 몫이 3분의 1로 내려가는 일이 같은 셈에서 나옵니다. 모두가 똑같이 나눠 가진다고 두고 계산한 값이므로 벌어진 정도는 여기 담기지 않습니다.",
+      "수확량과 인구가 다 늘었다고 해도 살림이 나아졌는지는 수확량을 인구로 나눠 봐야 한다. 두 수가 서로 다른 속도로 늘면 총량이 다섯 배가 되는 동안 한 사람 몫은 약 3분의 1로 줄어들 수도 있다. 똑같이 나눈 평균이므로 실제 몫이 얼마나 벌어졌는지는 담기지 않는다.",
     canonicalHref: "/economics/macro/why-per-head-stalls#per-head",
   },
   "subsistence-check-loop": {
@@ -34285,7 +34285,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "줄어든 몫이 사람 수를 도로 누르면 한 사람 몫이 한자리에 묶인다",
     aliases: ["맬서스의 되먹임", "생계 수준 고정"],
     definition:
-      "사람이 늘면 한 사람 몫이 줄고, 몫이 줄면 사람 수가 눌리고, 눌리면 몫이 다시 올라가는 고리가 닫히면, 늘어난 것이 그 늘어남을 막는 쪽으로 돌아옵니다. 그러면 총량은 얼마든지 커질 수 있는데 한 사람 몫은 오르내리기만 하고 긴 눈으로는 제자리에 머뭅니다. 사람 수가 늘어나는 배수가 한 사람 몫의 함수라는 한 줄이 이 고리를 닫는 자리입니다.",
+      "인구가 늘면 한 사람 몫이 줄고, 몫이 줄면 인구 증가가 억제돼 몫이 다시 커진다. 인구가 늘어난 결과가 다시 인구 증가를 억제한다. 이 관계가 계속되면 총량은 커져도 한 사람 몫은 오르내리며 장기적으로 제자리 근처에 머문다. 인구가 늘어나는 배수가 한 사람 몫에 달렸다는 가정이 핵심이다.",
     canonicalHref: "/economics/macro/why-per-head-stalls#the-check",
   },
   "broken-assumption-diagnosis": {
@@ -34295,7 +34295,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "빗나간 예측에서 어느 가정이 깨졌는지 짚기",
     aliases: ["조건부 명제로 읽기", "반증 뒤의 진단"],
     definition:
-      "예측이 빗나갔을 때 결론을 버리는 것과 어느 가정이 깨졌는지 짚는 것은 다른 작업입니다. 구조가 옳고 입력이 틀린 경우에는 가정을 하나씩 대어 보면 어떤 조건에서 그 결론이 여전히 성립하는지가 남고, 그 조건 목록이 원래 결론보다 쓸모 있습니다. 결론을 조건부 명제로 되돌려 적는 것이 이 방법의 결과물입니다.",
+      "빗나간 예측을 버리는 일과 어느 가정이 어긋났는지 짚는 일은 다르다. 계산의 관계가 맞는데 가정이 실제와 다르다면 하나씩 견줘 어떤 조건에서 결론이 성립하는지 알 수 있다. 결론을 조건과 함께 적어 두면 다른 상황에도 적용해 볼 수 있다.",
     canonicalHref: "/economics/macro/why-per-head-stalls#what-broke",
   },
   "population-as-two-sided-force": {
@@ -34305,7 +34305,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "사람이 느는 것은 나눌 것을 줄이면서 동시에 수량을 키운다",
     aliases: ["인구의 양면", "분모이자 시장"],
     definition:
-      "사람이 늘면 같은 총량을 더 많이 나눠야 하므로 한 사람 몫을 낮추는 쪽으로 작용하지만, 동시에 수량이 커져 먼저 들이는 몫을 나눠 질 수 있는 돌아가는 방법이 열리는 쪽으로도 작용합니다. 두 힘이 반대 방향이므로 어느 쪽이 이기는지는 미리 정해져 있지 않으며, 뒤쪽 힘을 0으로 두면 한 사람 몫이 반드시 내려간다는 결론이 나옵니다.",
+      "사람이 늘면 같은 총량을 더 많은 사람이 나누므로 한 사람 몫이 줄어든다. 한편 수량도 늘면 미리 들인 비용을 나눠 부담해 공정이 더 긴 생산 방법을 쓸 수도 있다. 어느 힘이 더 큰지는 미리 정해져 있지 않다. 뒤쪽 힘을 0으로 두고 이 예의 인구 증가율을 적용하면 한 사람 몫이 줄어든다.",
     canonicalHref: "/economics/macro/why-per-head-stalls#what-it-leaves",
   },
   "exchange-identity": {
@@ -34315,7 +34315,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "한 해에 건너간 돈과 건너온 물건은 값으로 같다",
     aliases: ["교환방정식", "양변이 같은 등식"],
     definition:
-      "거래 하나에서 주고받은 두 쪽이 같은 값이라는 것은 발견이 아니라 거래의 정의이므로, 한 해의 모든 거래를 더해도 양쪽은 반드시 같습니다. 자료로 확인한 법칙이 아니라 더하기의 결과이기 때문에 틀릴 수가 없고, 그 틀릴 수 없음이 이 등식의 쓸모와 한계를 동시에 정합니다.",
+      "거래 한 건에서 주고받은 두 쪽은 정의상 같은 금액이다. 그래서 한 해의 모든 거래를 더해도 두 금액이 같다. 같은 거래를 합산한 결과라 언제나 맞는다. 자료로 검증한 법칙과 다른 이 성질이 등식의 쓸모와 한계를 함께 정한다.",
     canonicalHref: "/economics/macro/what-the-price-level-hides#two-sides",
   },
   "velocity-of-circulation": {
@@ -34325,7 +34325,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "같은 돈이 한 해에 몇 번 손을 바꾸는지",
     aliases: ["화폐의 유통 속도", "손 바뀐 횟수"],
     definition:
-      "가진 돈은 어느 시점에 세어 본 양이라 한 해 동안 얼마가 오갔는지를 말하지 못합니다. 같은 돈이 여러 번 쓰이므로 건너간 돈을 세려면 가진 돈에 한 해 동안 손을 바꾼 횟수를 곱해야 하며, 이 횟수는 각자가 한 해에 쓴 돈을 평소 지니는 돈으로 나눈 값의 평균 같은 것입니다. 가진 돈과 전혀 다른 것을 재므로 따로 움직일 수 있고, 사람들이 돈을 쥐고 있으려 하면 가진 돈이 그대로여도 이 수가 내려갑니다.",
+      "가진 돈은 한 시점의 양이다. 한 해 오간 금액을 구하려면 같은 돈이 평균 몇 번 쓰였는지 곱해야 한다. 개인이 한 해 쓴 돈을 평소 가진 돈으로 나눈 횟수를 평균한 값에 가깝다. 돈의 양과 다른 수라 따로 움직일 수 있다. 사람들이 돈을 쥐고 안 쓰면 돈의 양은 그대로여도 횟수는 줄어든다.",
     canonicalHref: "/economics/macro/what-the-price-level-hides#velocity",
   },
   "four-way-constraint": {
@@ -34335,7 +34335,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "네 자리 가운데 셋이 정해지면 나머지 하나가 따라온다",
     aliases: ["MV = ΣpQ", "네 자리의 묶임"],
     definition:
-      "가진 돈·손 바뀐 횟수·오간 물량·값 수준이 한 등식에 묶여 있어 어느 셋이 정해지든 나머지 하나는 선택의 여지가 없습니다. 돈의 양이 그대로여도 손 바뀜이 두 배면 값이 두 배가 되고, 돈이 두 배여도 손 바뀜이 절반이면 값이 움직이지 않습니다. 오른쪽을 값 하나와 물량 하나로 줄이려면 무엇을 얼마의 비중으로 평균할지 먼저 정해야 하므로, 그 선택이 결과의 일부가 됩니다.",
+      "돈의 양, 쓰인 횟수, 물량, 물가를 연결한 식에서 셋이 정해지면 나머지도 정해진다. 물량이 같을 때 돈은 그대로인데 횟수가 두 배면 물가도 두 배다. 돈이 두 배여도 횟수가 절반이면 물가는 그대로다. 물가와 물량을 한 수씩으로 표시하려면 어떤 가격을 얼마씩 반영할지 정해야 해서 그 선택이 결과에도 영향을 준다.",
     canonicalHref: "/economics/macro/what-the-price-level-hides#four-knobs",
   },
   "identity-is-not-causation": {
@@ -34345,7 +34345,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "틀릴 수 없는 식은 아무것도 반증하지 못한다",
     aliases: ["항등식과 인과", "역산된 나머지"],
     definition:
-      "항등식은 네 자리가 서로를 제약한다는 것만 말하고 어느 자리가 먼저 움직였는지는 담지 않으므로, 관찰된 값 하나로는 원인을 좁힐 수 없습니다. 더구나 넷 중 셋을 세고 하나를 역산하면 식은 반드시 맞으므로 맞았다는 사실 자체가 증거가 되지 못합니다. 돈과 값 사이의 규칙적인 관계를 주장하려면 식 밖에서 자료를 따로 모아야 하고, 그때 그 주장을 떠받치는 것은 식이 아니라 자료입니다.",
+      "항등식은 네 수의 관계만 보여 준다. 어느 수가 먼저 움직였는지 알 수 없어 물가만으로 원인을 가릴 수 없다. 셋을 재고 하나를 역산하면 식은 반드시 맞으므로 그 일치만으로는 증거가 되지 못한다. 돈과 물가의 규칙적인 관계를 주장하려면 따로 모은 관측 자료가 근거가 돼야 한다.",
     canonicalHref: "/economics/macro/what-the-price-level-hides#not-a-cause",
   },
   "deflating-before-comparing": {
@@ -34355,7 +34355,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "두 해를 견주기 전에 값이 변한 몫을 걷어낸다",
     aliases: ["실질로 바꾸기", "값으로 나누기"],
     definition:
-      "서로 다른 해의 총량을 그대로 견주면 물량이 늘어난 몫과 값이 오른 몫이 섞여 있으므로, 먼저 오른쪽 항을 값과 물량으로 갈라 값이 변한 몫을 걷어내야 합니다. 사람 수로 나누는 일보다 앞에 오는 나눗셈이며, 값 수준 하나를 만들 때 무엇을 얼마의 비중으로 평균할지 정해야 한다는 선택이 그대로 따라붙습니다.",
+      "두 해의 합계에는 물량이 늘어난 몫과 가격이 오른 몫이 섞였다. 오른쪽을 물가와 물량으로 나눠 가격 변화의 몫을 걷어 낸 다음 사람 수로 나눈다. 이때도 어떤 가격에 얼마나 비중을 둘지 선택해야 한다.",
     canonicalHref: "/economics/macro/what-the-price-level-hides#what-to-ask",
   },
   "definition-before-counting": {
@@ -34365,7 +34365,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "세기 전에 누구를 셀지 정하는 자리가 있다",
     aliases: ["측정 이전의 정의", "통계 기준"],
     definition:
-      "실업률 같은 숫자는 관찰로 모아지는 것이 아니라 먼저 정의된 조건을 통과한 사람만 세어 만들어집니다. 그 조건은 국제 통계 기준 문서에 조항으로 적혀 있고 각 조건에는 시간·기간·창의 눈금이 숫자로 붙어 있어, 눈금을 옮기면 같은 조사 자료에서 다른 값이 나옵니다. 그래서 숫자가 틀렸는지를 묻기 전에 어떤 정의로 만들어졌는지를 물어야 합니다.",
+      "실업률을 구하려면 먼저 실업자의 조건을 정하고 그에 맞는 사람을 센다. 국제 통계 기준 문서의 조항은 근로 시간과 구직 기간, 일을 시작할 수 있어야 하는 기간을 숫자로 정한다. 기준을 바꾸면 조사 자료가 같아도 값이 달라진다. 수치가 틀렸는지 따지기 전에 어떤 정의를 썼는지 묻는 이유다.",
     canonicalHref: "/economics/macro/who-counts-as-unemployed#three-conditions",
   },
   "three-unemployment-conditions": {
@@ -34375,7 +34375,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "일하지 않음·찾음·당장 가능의 세 조건",
     aliases: ["실업의 정의", "ICLS 47항"],
     definition:
-      "실업자는 기준 주에 한 시간도 일하지 않았고, 최근 넉 주 안에 실제로 일을 찾는 활동을 했으며, 자리가 생기면 당장 일할 수 있는 사람으로 정의됩니다. 일했다고 보는 선이 한 시간이라 아주 짧게 일한 사람도 일하는 쪽으로 가고, 찾는 활동을 요구하므로 일하고 싶다는 마음만으로는 들어오지 않습니다. 세 조건은 함께 걸리므로 하나만 통과하지 못해도 실업자가 아닙니다.",
+      "이 예에서 실업자는 기준 주에 한 시간도 일하지 않았고 최근 넉 주 안에 구직 활동을 했으며 자리가 나면 당장 일할 수 있는 사람이다. 한 시간만 일해도 취업자다. 일하고 싶다는 말만으로 구직 활동을 대신할 수 없다. 셋 중 하나만 맞지 않아도 실업자로 세지 않는다.",
     canonicalHref: "/economics/macro/who-counts-as-unemployed#three-conditions",
   },
   "labour-force-denominator": {
@@ -34385,7 +34385,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "조건에서 빠지면 분자와 분모에서 동시에 사라진다",
     aliases: ["노동력 분모", "실망실업의 역설"],
     definition:
-      "실업률의 분모는 전체 인구나 일할 나이의 사람 전체가 아니라 일하는 사람과 실업자를 더한 노동력입니다. 어느 조건에서든 빠진 사람은 분자에서도 분모에서도 함께 빠지므로, 일자리를 구하다 지쳐 찾기를 그만두면 실업률이 올라가는 것이 아니라 내려갑니다. 나빠진 사정이 좋아 보이는 숫자로 나타나는 이 성질이 이 지표를 혼자 읽으면 안 되는 이유입니다.",
+      "실업률의 분모는 취업자와 실업자를 더한 노동력이다. 전체 인구나 일할 나이의 인구보다 좁다. 실업자가 취업하지 못한 채 구직을 멈추면 분자와 분모에서 동시에 빠진다. 이 예에서는 실업률이 내려간다. 사정이 나빠져도 좋아 보일 수 있어 다른 지표도 함께 봐야 한다.",
     canonicalHref: "/economics/macro/who-counts-as-unemployed#denominator",
   },
   "underutilization-measures": {
@@ -34395,7 +34395,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "같은 사람들에서 넓이가 다른 네 지표가 나온다",
     aliases: ["LU1~LU4", "쓰이지 않는 일손"],
     definition:
-      "기준 문서는 쓰이지 않는 일손을 재는 지표를 넷으로 정의하고 그중 둘 이상을 함께 쓰라고 적습니다. 가장 좁은 것은 실업자만 세고, 넓은 것은 시간이 모자란 사람과 찾기를 그만둔 사람까지 더합니다. 분자를 넓힐 때 분모도 함께 넓혀야 하며, 분자만 넓히고 분모를 두면 다른 지표가 아니라 잘못 계산한 값이 됩니다.",
+      "국제 기준은 일손이 충분히 쓰이지 않는 정도를 네 지표로 나누고 둘 이상을 함께 보도록 한다. 가장 좁은 지표는 실업자만 분자에 넣는다. 가장 넓은 지표는 일하는 시간이 모자란 사람과 구직을 그만둔 사람 등 잠재 노동력도 넣는다. 잠재 노동력을 분자에 더하면서 분모를 그대로 두면 잘못 계산한 값이다.",
     canonicalHref: "/economics/macro/who-counts-as-unemployed#four-measures",
   },
   "comparability-versus-coverage": {
@@ -34405,7 +34405,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "좁게 정의하면 견주기 쉽고 넓게 정의하면 덜 놓친다",
     aliases: ["비교 가능성과 포괄성의 맞바꿈"],
     definition:
-      "찾는 활동과 당장 가능을 요구하는 좁은 정의는 응답에 좌우되는 부분을 줄여 나라와 해를 견주기 쉽게 만들지만 실제로 일손이 남는 사람을 놓칩니다. 넓은 정의는 반대로 덜 놓치는 대신 눈금 선택에 더 민감해져 견주기 어려워집니다. 둘 중 하나를 고르는 문제가 아니라 어느 쪽을 보고 있는지 알고 보는 문제이며, 기준 문서가 둘을 함께 두고 둘 이상을 보라고 한 이유가 여기 있습니다.",
+      "구직 활동과 일을 바로 시작할 수 있는지를 묻는 좁은 정의는 응답의 영향을 줄여 나라별·연도별로 견주기 쉽지만 일할 여력이 남는 사람을 놓칠 수 있다. 넓은 정의는 덜 놓치는 대신 기준 선택에 민감해 비교하기가 어렵다. 어느 쪽을 보는지 알아야 한다. 국제 기준이 둘을 함께 두고 지표를 둘 이상 보도록 한 이유다.",
     canonicalHref: "/economics/macro/who-counts-as-unemployed#moving-the-line",
   },
   "exchange-ratio-only-across-borders": {
@@ -35143,7 +35143,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     "kind": "concept",
     "domain": "economics",
     "label": "펀드 지분과 발행자 채무",
-    "definition": "펀드·ETF 투자자는 보유 자산 묶음의 지분을 갖지만 ETN 보유자는 발행자의 계약상 지급 청구권을 갖는 차이입니다.",
+    "definition": "펀드와 ETF의 투자자는 펀드 재산의 지분을 갖는다. ETN 보유자는 발행자에게 계약대로 지급을 요구할 권리가 있다.",
     "canonicalHref": "/finance/markets/funds-etfs-and-etns#mechanism"
   },
   "etf-nav-market-gap": {
@@ -35151,7 +35151,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     "kind": "concept",
     "domain": "economics",
     "label": "ETF 시장가격과 순자산가치 괴리",
-    "definition": "거래소 체결 가격과 펀드 한 좌의 순자산가치 사이에 생기는 차이로, 설정·환매와 시장 유동성이 크기에 영향을 줍니다.",
+    "definition": "거래소에서 체결한 가격과 펀드 한 좌의 순자산가치 사이에 생긴 차이다. 설정과 환매, 시장 유동성에 따라 크기가 달라진다.",
     "canonicalHref": "/finance/markets/funds-etfs-and-etns#mechanism"
   },
   "leveraged-etf-reset": {
@@ -35159,7 +35159,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     "kind": "concept",
     "domain": "economics",
     "label": "레버리지 ETF의 일일 재설정",
-    "definition": "일일 목표 배수를 맞추는 구조가 여러 날 보유 수익을 기초지수 누적 수익의 단순 배수와 다르게 만드는 조건입니다.",
+    "definition": "목표 배수를 매일 다시 맞추면 여러 날의 수익률이 기초지수 누적 수익률에 배수를 곱한 값과 달라질 수 있다.",
     "canonicalHref": "/finance/markets/funds-etfs-and-etns#comparison"
   },
   "forward-futures-symmetric-payoff": {
@@ -35558,7 +35558,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "금융상품의 지급 청구권 지도",
     definition:
-      "금융상품을 판매 창구 대신 법적 지급자·지급 조건·손실 부담·중도 인출 조건으로 구분하는 방법입니다.",
+      "누가 팔았느냐와 별개로 법적 지급자가 누구인지, 어떤 조건으로 돈을 받고 손실을 부담하는지, 만기 전에 인출할 수 있는지로 금융상품을 구분한다.",
     canonicalHref: "/finance/markets/financial-products-and-claims#names",
   },
   "loan-repayment-schedule": {
@@ -35567,7 +35567,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "대출의 상환 일정과 총이자",
     definition:
-      "동일한 연이율에서도 남은 원금이 줄어드는 시점에 따라 이자와 월별 현금 부담이 달라지는 구조입니다.",
+      "연이율이 같아도 원금을 언제부터 얼마나 갚느냐에 따라 이자와 달마다 낼 돈이 달라진다.",
     canonicalHref: "/finance/markets/financial-products-and-claims#mechanism",
   },
   "retirement-wrapper-risk": {
@@ -35576,7 +35576,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "연금의 지급 약속과 계좌 자산 위험",
     definition:
-      "급여 산식을 약속하는 DB와 적립액·운용 결과가 급여에 반영되는 DC 및 개인 계좌의 법적 포장을 구별하는 틀입니다.",
+      "DB는 급여 산식을 약속한다. DC 급여에는 적립액과 운용 결과가 반영된다. 이 차이를 개인 계좌의 법적 성격과 구별한다.",
     canonicalHref: "/finance/markets/financial-products-and-claims#source",
   },
   "securitization-asset-transfer": {
@@ -35585,7 +35585,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "유동화의 자산 이전",
     definition:
-      "대출 등에서 받을 현금흐름의 권리를 별도 기구로 이전하고 그 권리를 바탕으로 증권을 발행하는 구조입니다.",
+      "별도 기구가 대출 등에서 돈을 받을 권리를 넘겨받고 그 권리를 바탕으로 증권을 발행한다.",
     canonicalHref: "/finance/markets/securitization-and-tranches#names",
   },
   "securitization-loss-waterfall": {
@@ -35594,7 +35594,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "유동화의 손실 배분 순서",
     definition:
-      "동일 자산에서 발생한 손실을 후순위에서 선순위로 정해진 순서에 따라 배분하는 구조입니다.",
+      "같은 자산에서 발생한 손실을 정해진 순서에 따라 후순위부터 선순위까지 나눠 부담한다.",
     canonicalHref: "/finance/markets/securitization-and-tranches#mechanism",
   },
   "securitization-correlation-risk": {
@@ -35603,7 +35603,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "유동화의 동시 부도 위험",
     definition:
-      "여러 대출이 공통 경기·가격 충격에 의존하면 함께 부도나서 후순위 완충을 넘어 선순위까지 손실이 닿을 수 있는 위험입니다.",
+      "같은 불황이나 가격 하락으로 여러 대출이 함께 부실해지면 뒤 순위 몫을 모두 잃고 선순위까지 손실을 입을 수 있다.",
     canonicalHref: "/finance/markets/securitization-and-tranches#limits",
   },
   "repo-repurchase-cashflow": {
@@ -35675,7 +35675,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "합성 ETF의 계약 상대방 위험",
     definition:
-      "펀드 지분을 소유하되 내부에서 스왑 등으로 지수 성과를 받으면 펀드 자산에 계약 상대방의 지급 위험이 포함되는 구조입니다.",
+      "펀드가 스왑 등으로 지수 성과를 받으면 펀드 지분 보유자도 계약 상대방이 돈을 주지 못할 위험을 진다.",
     canonicalHref: "/finance/markets/funds-etfs-and-etns#limits",
   },
   "structured-note-conditional-payoff": {
@@ -35684,7 +35684,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "구조화증권의 조건부 지급과 발행자 위험",
     definition:
-      "발행자의 채무에 참여율·수익 상한·가격 문턱 등 파생 조건을 결합해 만기 지급액을 바꾸는 구조입니다.",
+      "발행자의 채무에 참여율과 수익 상한, 가격 문턱 같은 파생 조건을 붙이면 만기에 받을 돈이 달라진다.",
     canonicalHref: "/finance/markets/financial-products-and-claims#source",
   },
   "money-market-fund-claim": {
@@ -35693,7 +35693,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "MMF의 단기자산 지분과 환매 위험",
     definition:
-      "단기 금융자산 수익을 받는 펀드 지분으로서 예금 지급 약속과 다른 손실·현금화 조건을 가지는 구조입니다.",
+      "단기 금융자산에서 수익이 나는 펀드 지분이다. 손실과 현금화 조건은 은행 예금의 지급 약속과 다르다.",
     canonicalHref: "/finance/markets/financial-products-and-claims#limits",
   },
   "target-date-glide-path": {
@@ -35702,7 +35702,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "타깃데이트펀드의 배분 변화",
     definition:
-      "목표 연도에 맞춰 주식과 채권 등 자산 배분을 바꾸는 펀드 운용 경로입니다.",
+      "펀드가 목표 연도에 맞춰 주식과 채권 등의 비중을 조정하는 과정이다.",
     canonicalHref: "/finance/markets/financial-products-and-claims#source",
   },
   "reit-cashflow-claim": {
@@ -35711,7 +35711,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "리츠의 비용 이후 지급 재원",
     definition:
-      "부동산과 관련 금융에서 생긴 수입으로 부채·운영·투자를 지출한 뒤 주주에게 현금을 분배하는 구조입니다.",
+      "부동산과 관련 금융에서 얻은 수입으로 빚을 갚고 운영비와 투자비를 낸 뒤 주주에게 현금을 나눠 준다.",
     canonicalHref: "/finance/markets/financial-products-and-claims#limits",
   },
   "robinhood-staged-finality": {
@@ -65205,63 +65205,63 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "tls13-secure-channel",
     relation: "prerequisite",
     reason:
-      "TLS handshake와 record는 길이와 순서가 정해진 byte serialization을 transcript와 AEAD 입력으로 사용한다.",
+      "TLS는 길이와 순서를 정해 핸드셰이크 메시지와 레코드를 바이트로 옮긴다. 이 바이트를 협상 기록과 AEAD의 입력에 쓴다.",
   },
   {
     from: "tls13-secure-channel",
     to: "tls13-transcript-authentication",
     relation: "produces",
     reason:
-      "Secure channel의 peer·parameter 합의를 transcript signature와 Finished 검증으로 구체화합니다.",
+      "협상 기록의 서명과 Finished를 검증해 통신 상대와 합의한 조건을 확인한다.",
   },
   {
     from: "tls13-hkdf-key-schedule",
     to: "tls13-aead-record-nonce",
     relation: "produces",
     reason:
-      "방향별 application traffic secret에서 record protection에 사용할 AEAD key와 static IV를 파생합니다.",
+      "방향별 애플리케이션 비밀값에서 레코드 보호에 필요한 AEAD 키와 고정 IV를 얻는다.",
   },
   {
     from: "tls13-transcript-authentication",
     to: "tls13-hkdf-key-schedule",
     relation: "constrains",
     reason:
-      "Transcript hash를 labeled derivation context에 넣어 협상 단계와 traffic secret을 같은 handshake에 묶습니다.",
+      "용도 이름과 함께 협상 기록의 해시를 넣어 그 핸드셰이크의 협상 단계에 맞는 비밀값을 만든다.",
   },
   {
     from: "tls13-secure-channel",
     to: "quic-transport-state",
     relation: "prerequisite",
     reason:
-      "QUIC은 TLS 1.3 handshake와 traffic secret을 재사용하되 record layer 대신 packet protection에 연결합니다.",
+      "QUIC은 TLS 1.3의 핸드셰이크와 비밀값을 쓰고, 이 비밀값을 패킷 보호에 연결한다. TLS 레코드 계층은 쓰지 않는다.",
   },
   {
     from: "bit-byte",
     to: "quic-packet-number-space",
     relation: "prerequisite",
     reason:
-      "Packet number와 frame field는 variable-length integer와 byte offset으로 wire에 직렬화된다.",
+      "패킷 번호와 프레임 필드를 정수로 인코딩한다. 프레임에는 가변 길이 정수로 바이트 위치 등을 표시한다.",
   },
   {
     from: "quic-packet-number-space",
     to: "quic-transport-state",
     relation: "constrains",
     reason:
-      "Encryption stage별 ACK와 loss-recovery state를 분리해 key availability와 packet lifecycle을 섞지 않습니다.",
+      "단계별로 ACK와 복구 상태를 분리해 키 사용 시점과 패킷 수명을 구분한다.",
   },
   {
     from: "quic-stream-flow-control",
     to: "quic-transport-state",
     relation: "constrains",
     reason:
-      "Stream별 offset과 connection 전체 receive credit이 sender의 새 byte 전송 가능 범위를 제한합니다.",
+      "스트림별 위치 한도와 연결 전체 수신 허용량이 새로 보낼 수 있는 바이트 수를 제한한다.",
   },
   {
     from: "quic-connection-id-path-validation",
     to: "quic-transport-state",
     relation: "extends",
     reason:
-      "4-tuple 변화 뒤에도 connection state를 이어가되 새 path의 return reachability와 amplification limit을 검증합니다.",
+      "양쪽 IP와 포트의 조합이 달라져도 연결 상태를 이어 가며 새 경로의 왕복 가능성과 전송량 한도를 확인한다.",
   },
   {
     from: "bit-byte",
@@ -65555,14 +65555,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "libp2p-connection-upgrade-pipeline",
     relation: "prerequisite",
     reason:
-      "Libp2p connection은 raw transport를 peer-authenticated secure channel로 바꾼 뒤 multiplexer를 인계합니다.",
+      "libp2p는 전송 연결에서 상대를 인증하고 통신을 보호할 준비를 마친 뒤 다중화 계층에 연결을 넘긴다.",
   },
   {
     from: "quic-transport-state",
     to: "libp2p-connection-upgrade-pipeline",
     relation: "contrasts",
     reason:
-      "QUIC은 security와 multiplexing을 transport 안에 내장해 TCP의 외부 upgrade chain과 다른 조립 위치를 가집니다.",
+      "QUIC은 보안과 다중 전송을 전송 계층에 통합한다. TCP에서는 이 기능을 외부의 연결 전환 절차에서 조합한다.",
   },
   {
     from: "libp2p-connection-upgrade-pipeline",
@@ -65590,7 +65590,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "noise-xx-handshake-state",
     relation: "contrasts",
     reason:
-      "둘 다 authenticated secure channel을 만들지만 Noise XX는 token pattern과 별도 libp2p identity payload를 사용합니다.",
+      "두 방식 모두 상대를 인증하고 통신을 보호한다. Noise XX는 토큰을 주고받는 순서가 정해져 있고 libp2p의 신원 정보는 별도 데이터에 담는다.",
   },
   {
     from: "noise-xx-handshake-state",
@@ -69305,21 +69305,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "gossip-role-separation",
     relation: "prerequisite",
     reason:
-      "확률적 전파 원리를 membership detection·overlay repair·message broadcast 중 어느 역할에 쓸지 분리해야 합니다.",
+      "확률적 전파를 구성원 확인과 연결 복구, 소식 전달 중 어디에 쓰는지 구분해야 한다.",
   },
   {
     from: "gossip-role-separation",
     to: "gossipsub-dual-path",
     relation: "extends",
     reason:
-      "GossipSub은 membership 자체가 아니라 topic overlay와 full-message·metadata broadcast 경로를 구체화합니다.",
+      "GossipSub은 주제별 연결망과 본문·요약 전달 경로를 정한다. 구성원 확인은 별개다.",
   },
   {
     from: "gossipsub-dual-path",
     to: "gossipsub-validation-score",
     relation: "constrains",
     reason:
-      "Mesh와 IHAVE/IWANT 양쪽에서 받은 message를 deduplicate·validate하고 peer별 action에 반영해야 합니다.",
+      "두 경로에서 받은 메시지 모두 중복을 거르고 검증한 뒤 이웃별 조치에 반영한다.",
   },
   {
     from: "sybil-identity-independence",
@@ -69431,35 +69431,35 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "stun-reflexive-address-discovery",
     relation: "prerequisite",
     reason:
-      "STUN server가 관측한 reflexive address를 이해하려면 outbound mapping 관찰과 inbound filtering 판정을 분리해야 합니다.",
+      "STUN 서버에 비친 주소를 이해하려면 발신 주소의 변환과 수신 허용 여부를 구분해야 한다.",
   },
   {
     from: "stun-reflexive-address-discovery",
     to: "ice-candidate-pair-nomination",
     relation: "produces",
     reason:
-      "XOR-MAPPED-ADDRESS에서 얻은 server-reflexive candidate가 host·relay candidate와 함께 checklist 입력이 됩니다.",
+      "XOR-MAPPED-ADDRESS에서 얻은 서버 반사 주소가 기기 주소와 중계 주소와 함께 검사 목록에 들어간다.",
   },
   {
     from: "turn-relay-allocation-lifecycle",
     to: "ice-candidate-pair-nomination",
     relation: "produces",
     reason:
-      "TURN allocation의 relayed transport address와 permission이 direct pair 실패 시 검사·nominate할 relay candidate를 제공합니다.",
+      "TURN에서 빌린 주소와 상대별 허가가 있으면 직접 연결 실패 시 중계 후보를 검사하고 지명할 수 있다.",
   },
   {
     from: "nat-mapping-filtering-separation",
     to: "libp2p-dcutr-hole-punch",
     relation: "constrains",
     reason:
-      "Observed address와 simultaneous dial의 성공 가능성은 두 NAT의 mapping·filtering behavior와 packet timing에 제한됩니다.",
+      "관측한 주소로 양쪽이 같은 시점에 연결을 시도해도 두 NAT의 주소 대응과 수신 허용, 패킷 시점에 따라 결과가 달라진다.",
   },
   {
     from: "ice-candidate-pair-nomination",
     to: "libp2p-dcutr-hole-punch",
     relation: "contrasts",
     reason:
-      "ICE는 candidate checklist와 nomination을 표준화하고 DCUtR은 기존 libp2p relay stream 위에서 direct upgrade를 조정합니다.",
+      "ICE는 후보 검사 목록과 지명을 표준화한다. DCUtR은 기존 libp2p 중계 스트림에서 직접 연결 시점을 조정한다.",
   },
   {
     from: "rollup-execution-da-settlement-separation",
@@ -73759,7 +73759,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "iroh-direct-relay-path-selection",
     relation: "extends",
     reason:
-      "Generic QUIC connection/path 상태를 Iroh의 direct·relay tier와 biased RTT selector로 구체화합니다.",
+      "QUIC의 연결 상태와 경로 관리를 Iroh의 직접·중계 경로 구분과 가중치를 둔 왕복 시간 기반 선택에 적용한다.",
   },
   {
     from: "iroh-direct-relay-path-selection",
@@ -73808,7 +73808,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "rust-gossipsub-publish-cache-receipt",
     relation: "extends",
     reason:
-      "Generic full-message/IHAVE 경로를 v0.57.1 flood/mesh/fanout publish ID·cache admission으로 구체화합니다.",
+      "본문과 IHAVE를 나누는 원리를 v0.57.1의 flood·mesh·fanout 발행과 ID·캐시 등록 기준에 적용한다.",
   },
   {
     from: "rust-gossipsub-publish-cache-receipt",
@@ -73822,7 +73822,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "rust-gossipsub-score-threshold-action",
     relation: "extends",
     reason:
-      "Generic validation/score 원리를 rust-libp2p weighted state와 configured actions로 구체화합니다.",
+      "검증과 점수의 원리를 rust-libp2p의 가중치와 상태, 설정별 조치에 적용한다.",
   },
   {
     from: "rust-gossipsub-heartbeat-mesh-maintenance",
@@ -73836,7 +73836,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "rust-libp2p-quic-peerid-tls-binding",
     relation: "extends",
     reason:
-      "Generic QUIC handshake를 libp2p expected PeerId certificate binding으로 구체화합니다.",
+      "libp2p에서는 QUIC 핸드셰이크의 인증서를 예상한 PeerId와 연결해 확인한다.",
   },
   {
     from: "libp2p-noise-identity-binding",
@@ -73857,14 +73857,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "rust-libp2p-quic-socket-reuse-holepunch",
     relation: "extends",
     reason:
-      "Generic direct-connect coordination을 QUIC listener socket reuse와 timeout attempt로 구체화합니다.",
+      "직접 연결 시점 조정을 QUIC 수신 소켓의 재사용과 시도별 기한 설정에 적용한다.",
   },
   {
     from: "quic-stream-flow-control",
     to: "rust-libp2p-quic-stream-release-gate",
     relation: "prerequisite",
     reason:
-      "Stream·connection credits와 congestion budget이 write progress와 failure scope를 제한합니다.",
+      "스트림과 연결의 허용량, 혼잡 윈도가 쓰기 진행과 실패의 영향을 제한한다.",
   },
   {
     from: "rust-libp2p-quic-native-stream-mux",
@@ -74808,7 +74808,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "gpbft-partial-synchrony-rebroadcast",
     relation: "prerequisite",
     reason:
-      "GPBFT vote·justification은 best-effort mesh와 IHAVE/IWANT dissemination 위에서 재전파됩니다.",
+      "GPBFT의 투표와 근거는 전달을 보장하지 않는 연결망과 IHAVE·IWANT 경로로 다시 전파된다.",
   },
   {
     from: "partial-synchrony-gst",
@@ -86565,7 +86565,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "tls13-secure-channel",
     to: "client-handshake-fingerprint",
     relation: "prerequisite",
-    reason: "첫 협상 메시지에 무엇을 담는지 알아야 구현마다 조합이 다른 이유를 이해할 수 있다.",
+    reason: "첫 협상 메시지의 제안을 비교하면 구현마다 지원하는 조합이 어떻게 다른지 알 수 있다.",
   },
   {
     from: "rate-limiting-algorithms",
@@ -86583,7 +86583,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "nat-mapping-filtering-separation",
     to: "origin-exposure-closure",
     relation: "produces",
-    reason: "같은 원리로 안에서 바깥으로 먼저 연결하면 왜 인바운드 포트를 열 필요가 없는지 설명할 수 있다.",
+    reason: "안에서 먼저 연결을 맺는 구조에서는 바깥에서 새 연결을 받을 때와 필요한 접근 규칙이 다르다.",
   },
   {
     from: "attack-fingerprint-rule-synthesis",
@@ -86715,7 +86715,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "nat-mapping-filtering-separation",
     to: "outbound-initiated-connector",
     relation: "prerequisite",
-    reason: "이 구분을 알아야 나가는 연결에 왜 들어오는 규칙이 필요 없는지 이해할 수 있다.",
+    reason: "연결 상태를 기록하는 장비는 먼저 보낸 요청에 대한 응답과 외부에서 새로 시작한 연결을 구분한다.",
   },
   {
     from: "blast-radius-least-privilege-boundary",
@@ -87677,7 +87677,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "bond-cashflow-pricing",
     relation: "prerequisite",
     reason:
-      "흩어진 현금흐름을 한 시점으로 모아 더하는 계산이 먼저 있어야, 채권의 이자와 원금을 그 식에 꽂아 넣을 수 있다.",
+      "채권의 이자와 원금은 받을 날짜가 다르다. 각각을 오늘의 가치로 바꾼 뒤 더한다.",
   },
   {
     from: "discount-factor",
@@ -87691,7 +87691,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "yield-to-maturity",
     relation: "produces",
     reason:
-      "같은 식에서 미지수를 가격이 아니라 할인율로 바꿔 풀면 만기수익률이 나옵니다.",
+      "시장에서 채권 가격을 관찰했다면 그 가격이 나오도록 할인율을 거꾸로 계산해 만기수익률을 구한다.",
   },
   {
     from: "internal-rate-of-return",
@@ -87705,28 +87705,28 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "yield-to-maturity",
     relation: "constrains",
     reason:
-      "모든 항에 같은 할인율을 쓴다는 구조가 곧 재투자 가정이므로, 이 가정이 깨지면 만기 보유해도 실현 수익률이 달라집니다.",
+      "중간에 받은 이자를 만기수익률로 다시 굴린다고 가정한다. 이 조건이 깨지면 만기까지 보유해도 실제 수익률이 달라진다.",
   },
   {
     from: "bond-cashflow-pricing",
     to: "macaulay-duration",
     relation: "produces",
     reason:
-      "각 현금흐름이 가격에서 차지하는 비중을 가중치로 삼으려면 가격 식이 먼저 있어야 합니다.",
+      "각 현금흐름이 가격에서 차지하는 비중을 가중치로 삼으려면 가격 식이 먼저 있어야 한다.",
   },
   {
     from: "macaulay-duration",
     to: "modified-duration",
     relation: "produces",
     reason:
-      "시간 단위의 무게중심을 한 기간 할인 배율로 나누면 가격 변화율 단위의 민감도가 됩니다.",
+      "시간 단위의 무게중심을 한 기간 할인 배율로 나누면 가격 변화율 단위의 민감도가 된다.",
   },
   {
     from: "bond-convexity",
     to: "modified-duration",
     relation: "constrains",
     reason:
-      "직선 근사가 실제 곡선과 벌어지는 폭을 2차 항이 설명하므로, 변화가 클 때 민감도만으로 판단하면 안 되는 범위를 정합니다.",
+      "직선 근사가 실제 곡선과 벌어지는 폭을 2차 항이 설명하므로, 변화가 클 때 민감도만으로 판단하면 안 되는 범위를 정한다.",
   },
   {
     from: "expectations-hypothesis-of-rates",
@@ -87740,7 +87740,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "discount-factor",
     relation: "constrains",
     reason:
-      "정확한 할인은 모든 시점에 같은 r을 쓰는 것이 아니라 곡선에서 만기별 금리를 읽어 오는 것이므로, 곡선이 할인계수의 값을 정한다.",
+      "만기별 금리가 다르면 시점마다 할인계수도 달라진다. 각 현금흐름의 만기에 해당하는 현물금리로 할인한다.",
   },
   {
     from: "monetary-transmission",
@@ -87754,28 +87754,28 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "residual-claim",
     relation: "contrasts",
     reason:
-      "채권은 금액과 시점이 적혀 있고 상방이 막혀 있는 반면 잔여청구권은 적힌 것이 없고 상방이 열려 있어, 같은 회사에 걸린 두 계약의 성격이 정반대입니다.",
+      "채권자는 회사가 정한 날짜에 약속한 금액을 받는다. 주주가 받을 금액과 시점은 정해지지 않는다. 앞선 청구권자가 모두 받은 뒤 남는 몫에는 상한이 없다.",
   },
   {
     from: "residual-claim",
     to: "limited-liability-payoff",
     relation: "produces",
     reason:
-      "마지막 순위라는 위치에 손실 하한이 결합되면서 아래가 막히고 위가 열린 비대칭 손익 구조가 만들어집니다.",
+      "마지막 순위라는 위치에 손실 하한이 결합되면서 아래가 막히고 위가 열린 비대칭 손익 구조가 만들어진다.",
   },
   {
     from: "limited-liability-payoff",
     to: "financial-leverage",
     relation: "constrains",
     reason:
-      "손실이 0에서 멈추므로 부채를 늘릴수록 주주 몫은 아래가 막힌 채 진폭만 커지는 모양에 가까워집니다.",
+      "주주 몫은 0 아래로 내려가지 않는다. 부채가 늘면 이 한계는 그대로인 채 주주 몫의 변동 폭이 커진다.",
   },
   {
     from: "capital-structure-irrelevance",
     to: "financial-leverage",
     relation: "constrains",
     reason:
-      "레버리지가 기대 수익률과 함께 위험도 올리므로, 마찰이 없는 조건에서는 두 효과가 상쇄되어 기업 가치가 바뀌지 않는다는 경계를 정합니다.",
+      "레버리지가 기대 수익률과 함께 위험도 올리므로, 마찰이 없는 조건에서는 두 효과가 상쇄되어 기업 가치가 바뀌지 않는다는 경계를 정한다.",
   },
   {
     from: "net-present-value",
@@ -87789,21 +87789,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "terminal-growth-sensitivity",
     relation: "produces",
     reason:
-      "분모가 요구 수익률에서 성장률을 뺀 작은 수라는 식의 구조 자체가 극단적인 민감도를 만듭니다.",
+      "분모가 요구 수익률에서 성장률을 뺀 작은 수라는 식의 구조 자체가 극단적인 민감도를 만든다.",
   },
   {
     from: "valuation-multiple",
     to: "dividend-discount-model",
     relation: "contrasts",
     reason:
-      "한쪽은 가정을 명시적으로 적고 다른 쪽은 비교 대상의 가격에 그 가정을 맡기므로, 가정을 없애는 것이 아니라 옮기는 차이입니다.",
+      "배당을 할인할 때는 성장률과 요구 수익률을 어떻게 가정했는지 명시한다. 배수를 비교할 때도 가정이 사라지지 않는다. 비교할 회사의 가격이 적정하다고 전제한다.",
   },
   {
     from: "residual-claim",
     to: "dividend-discount-model",
     relation: "prerequisite",
     reason:
-      "주주가 받을 현금이 무엇인지 정해져야 할인할 대상이 생기므로, 잔여청구권의 정의가 평가식의 분자를 규정합니다.",
+      "주주가 받을 현금이 무엇인지 정해져야 할인할 대상이 생기므로, 잔여청구권의 정의가 평가식의 분자를 규정한다.",
   },
   {
     from: "discount-factor",
@@ -87880,21 +87880,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "dividend-discount-model",
     relation: "constrains",
     reason:
-      "배당할인모형의 분모에 들어갈 요구 수익률을 이 관계가 정하므로, 평가액의 신뢰도가 이 추정의 신뢰도에 묶입니다.",
+      "배당할인모형의 분모에는 요구 수익률이 들어간다. 이를 얼마나 정확하게 추정했느냐에 따라 평가액을 얼마나 믿을 수 있는지도 달라진다.",
   },
   {
     from: "yield-curve",
     to: "capm-required-return",
     relation: "constrains",
     reason:
-      "무위험 수익률을 현금흐름 기간에 맞춰 곡선에서 읽어야 하므로, 만기 구조가 이 식의 바닥값을 정합니다.",
+      "무위험 수익률을 현금흐름 기간에 맞춰 곡선에서 읽어야 하므로, 만기 구조가 이 식의 바닥값을 정한다.",
   },
   {
     from: "variance-as-risk-proxy",
     to: "financial-leverage",
     relation: "evaluates",
     reason:
-      "레버리지가 기대 수익률과 함께 키우는 변동폭을 재려면 분산·표준편차라는 척도가 필요합니다.",
+      "레버리지가 기대 수익률과 함께 키우는 변동폭을 재려면 분산·표준편차라는 척도가 필요하다.",
   },
   {
     from: "self-fulfilling-bank-run",
@@ -87929,7 +87929,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "loss-absorbing-capital",
     relation: "prerequisite",
     reason:
-      "손실이 청구권 순위의 역순으로 배분된다는 것을 알아야, 어떤 항목이 진짜 완충재로 인정되는지를 가릴 수 있습니다.",
+      "손실이 청구권 순위의 역순으로 배분된다는 것을 알아야, 어떤 항목이 진짜 완충재로 인정되는지를 가릴 수 있다.",
   },
   {
     from: "bank-balance-sheet",
@@ -90063,28 +90063,28 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "spending-multiplier",
     relation: "produces",
     reason:
-      "내가 쓴 것이 남의 소득이 되고 그 사람이 다시 쓰므로 한 번의 지출이 여러 바퀴를 돕니다.",
+      "내가 쓴 돈을 다른 사람이 벌고 그 사람이 다시 써서 처음 지출이 여러 번 이어진다.",
   },
   {
     from: "spending-multiplier",
     to: "paradox-of-thrift",
     relation: "produces",
     reason:
-      "덜 쓰기로 한 금액이 같은 바퀴를 돌아 소득 자체를 그 몫으로 나눈 만큼 끌어내립니다.",
+      "줄인 지출도 같은 과정을 거친다. 소득은 처음 줄인 금액을 다시 쓰지 않는 몫으로 나눈 만큼 줄어든다.",
   },
   {
     from: "spending-is-income-identity",
     to: "paradox-of-thrift",
     relation: "prerequisite",
     reason:
-      "남는 것이 새로 만드는 것과 같아야 한다는 관계가 저축 총액이 움직이지 못하는 이유입니다.",
+      "이 모형에서 저축은 투자와 같아야 하므로 투자액이 고정되면 저축 총액도 그대로다.",
   },
   {
     from: "paradox-of-thrift",
     to: "bank-failure-externality",
     relation: "contrasts",
     reason:
-      "한 곳에 옳은 자산 매각이 모두가 동시에 하면 값을 떨어뜨리는 급매가 되는 것도 같은 모양입니다.",
+      "한 곳에서 자산을 파는 판단은 옳아도 모두 동시에 팔면 가격을 떨어뜨리는 급매가 되는 사례도 같은 구조다.",
   },
   {
     from: "efficiency-is-not-fairness",
@@ -90098,7 +90098,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "spending-multiplier",
     relation: "constrains",
     reason:
-      "구간마다 다시 쓰는 몫이 다르면 같은 총액에서 다른 분모가 나와 크기가 달라집니다.",
+      "구간마다 다시 쓰는 몫이 다르면 같은 총소득에서도 분모와 승수가 달라질 수 있다.",
   },
   {
     from: "preference-revelation-problem",
@@ -90112,7 +90112,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "collective-decision",
     relation: "contrasts",
     reason:
-      "여기서는 더하는 일이 잘 정의되어 있고 더한 뒤가 문제인데, 뜻을 모으는 쪽에서는 더하는 방법 자체가 여럿입니다.",
+      "소득은 더하는 방법이 정해져 있어 합친 뒤 무엇을 잃는지가 문제다. 의견은 합치는 방법부터 여럿이다.",
   },
   {
     from: "transaction-cost",
@@ -91370,163 +91370,163 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "per-head-division",
     relation: "produces",
     reason:
-      "두 줄이 다른 방식으로 늘어날 때에만 나눈 값의 방향이 총량의 방향과 갈립니다.",
+      "두 수가 서로 다른 비율로 늘면 나눈 값이 총량과 반대 방향으로 움직일 수 있다.",
   },
   {
     from: "per-head-division",
     to: "subsistence-check-loop",
     relation: "prerequisite",
     reason:
-      "사람 수가 늘어나는 배수가 한 사람 몫에 달려 있다고 두려면 그 몫이 먼저 정의되어야 합니다.",
+      "인구가 변하는 배수가 한 사람 몫에 달렸다고 놓으려면 한 사람 몫을 먼저 정해야 한다.",
   },
   {
     from: "subsistence-check-loop",
     to: "broken-assumption-diagnosis",
     relation: "evaluates",
     reason:
-      "고리가 말한 결론이 실제와 어긋났을 때, 고리를 버리는 대신 들어가는 가정을 하나씩 대어 보게 됩니다.",
+      "예측과 실제가 어긋나면 모형에 쓴 가정을 하나씩 확인한다.",
   },
   {
     from: "broken-assumption-diagnosis",
     to: "population-as-two-sided-force",
     relation: "produces",
     reason:
-      "깨진 가정을 짚고 나면 그 자리에 원래 0으로 두었던 반대 방향의 힘이 드러납니다.",
+      "맞지 않은 가정을 짚으면 처음에 0으로 뒀던 반대 방향의 힘이 드러난다.",
   },
   {
     "from": "minimum-market-for-a-detour",
     "to": "population-as-two-sided-force",
     "relation": "produces",
-    "reason": "인구 증가가 실제 주문과 구매력 증가로 이어지면 준비 비용을 나누고 생산 방법을 바꿀 가능성이 생깁니다. 인구 수만으로 유효 수요나 비용 절약을 보장하지 않습니다."
+    "reason": "인구 증가가 실제 주문과 구매력 증가로 이어지면 준비 비용을 나누고 생산 방법을 바꿀 수도 있다. 인구만 늘었다고 유효 수요나 비용 절약이 보장되지는 않는다."
   },
   {
     from: "paradox-of-thrift",
     to: "per-head-division",
     relation: "contrasts",
     reason:
-      "개별로 참인 것이 전체에서 뒤집히는 자리와, 총량으로 참인 것이 한 사람 몫에서 뒤집히는 자리가 같은 종류의 함정입니다.",
+      "개인에게 맞던 판단이 전체에서 뒤집힐 수 있듯이 총량으로 얻은 결론도 한 사람 몫으로 보면 달라질 수 있다.",
   },
   {
     from: "cumulative-share-curve",
     to: "per-head-division",
     relation: "constrains",
     reason:
-      "모두가 똑같이 나눠 가진다고 두고 계산한 평균이므로, 벌어진 정도는 이 값에 담기지 않습니다.",
+      "모두가 똑같이 나눠 갖는다고 보고 구한 평균이라 실제로 몫이 벌어진 정도는 알 수 없다.",
   },
   {
     "from": "minimum-wage-prediction-split",
     "to": "broken-assumption-diagnosis",
     "relation": "extends",
-    "reason": "서로 다른 전제가 다른 예측을 낳을 때 실제로 어느 조건이 바뀌었는지 확인하는 절차를 확장합니다."
+    "reason": "가정이 달라 예측이 다를 때 어느 조건이 실제로 달라졌는지 확인하는 절차를 넓혀 쓴다."
   },
   {
     from: "exchange-identity",
     to: "velocity-of-circulation",
     relation: "produces",
     reason:
-      "양변이 같다는 것을 실제로 세려면 돈 쪽에 가진 돈 말고 한 수가 더 필요하다는 것이 바로 드러납니다.",
+      "양쪽에서 거래액을 실제로 세어 보려면 가진 돈 외에 한 수가 더 필요하다.",
   },
   {
     from: "velocity-of-circulation",
     to: "four-way-constraint",
     relation: "prerequisite",
     reason:
-      "손 바뀐 횟수가 독립된 자리로 들어가야 네 자리의 묶임이 성립합니다.",
+      "돈이 손을 바꾼 횟수를 따로 세야 네 수의 관계를 식으로 나타낼 수 있다.",
   },
   {
     from: "four-way-constraint",
     to: "identity-is-not-causation",
     relation: "constrains",
     reason:
-      "셋이 정해지면 하나가 따라온다는 성질 자체가 어느 자리가 먼저 움직였는지를 식 안에서 가릴 수 없게 만듭니다.",
+      "셋을 알면 하나가 정해지지만 식만으로는 무엇이 먼저 달라졌는지 가릴 수 없다.",
   },
   {
     from: "four-way-constraint",
     to: "deflating-before-comparing",
     relation: "produces",
     reason:
-      "오른쪽 항을 값과 물량으로 가를 수 있어야 두 해의 총량을 견줄 수 있습니다.",
+      "물가와 물량을 구분해야 두 해의 합계를 견줄 수 있다.",
   },
   {
     from: "deflating-before-comparing",
     to: "per-head-division",
     relation: "prerequisite",
     reason:
-      "사람 수로 나누기 전에 값이 변한 몫을 먼저 걷어내지 않으면 두 해의 한 사람 몫이 같은 자로 잰 값이 아닙니다.",
+      "두 해의 한 사람 몫을 같은 기준으로 보려면 인구로 나누기 전에 가격이 바뀐 몫을 먼저 걷어 내야 한다.",
   },
   {
     from: "crossing-curves-incomparability",
     to: "deflating-before-comparing",
     relation: "extends",
     reason:
-      "여럿을 한 숫자로 줄일 때 무엇을 얼마의 비중으로 평균할지가 결과를 바꾼다는 문제가 값 수준에서도 똑같이 나타납니다.",
+      "여럿을 한 숫자로 줄일 때 비중 선택이 결과를 바꾸는 문제는 물가에서도 나타난다.",
   },
   {
     "from": "neither-model-fits",
     "to": "identity-is-not-causation",
     "relation": "extends",
-    "reason": "식의 성립과 인과 설명의 식별을 구분합니다. 관측이나 항등식 하나가 경쟁하는 설명 중 하나를 자동으로 입증하지 않습니다."
+    "reason": "등식이 맞는지와 어떤 원인으로 설명할 수 있는지를 구별한다. 관측이나 항등식 하나로 여러 설명 중 하나가 저절로 입증되지는 않는다."
   },
   {
     from: "money-multiplier-ceiling",
     to: "velocity-of-circulation",
     relation: "contrasts",
     reason:
-      "돈의 양이 늘어나는 경로를 다루는 설명과, 같은 돈이 얼마나 자주 쓰이는지를 다루는 설명이 서로 다른 자리를 본다.",
+      "돈이 얼마나 늘었는지와 같은 돈을 얼마나 자주 주고받는지는 따로 살펴야 한다.",
   },
   {
     from: "definition-before-counting",
     to: "three-unemployment-conditions",
     relation: "produces",
     reason:
-      "세기 전에 정하는 자리가 있다면 실제로 무엇이 정해져 있는지를 조항에서 읽게 됩니다.",
+      "세기 전에 기준이 있어야 한다면 실제로 무엇을 정했는지 조항을 읽어 볼 수 있다.",
   },
   {
     from: "three-unemployment-conditions",
     to: "labour-force-denominator",
     relation: "produces",
     reason:
-      "조건을 통과한 사람만 분자에 들어가고 그 분자가 분모에도 들어가므로, 조건에서 빠지면 양쪽에서 동시에 사라집니다.",
+      "분자에 들어가는 실업자는 분모에도 들어간다. 취업하지 못하고 구직을 멈추면 양쪽에서 함께 빠진다.",
   },
   {
     from: "labour-force-denominator",
     to: "underutilization-measures",
     relation: "constrains",
     reason:
-      "좁은 지표가 사정이 나빠질 때 내려갈 수 있으므로 넓이가 다른 지표를 함께 두어야 합니다.",
+      "좁은 지표는 사정이 나빠져도 내릴 수 있어 범위가 다른 지표를 함께 둬야 한다.",
   },
   {
     from: "definition-before-counting",
     to: "comparability-versus-coverage",
     relation: "produces",
     reason:
-      "눈금을 어디에 두느냐가 선택이라면 그 선택이 무엇을 얻고 무엇을 잃는지가 바로 따라옵니다.",
+      "어느 기준을 택할지 정할 때 각각 무엇을 얻고 무엇을 잃을지도 살핀다.",
   },
   {
     from: "deflating-before-comparing",
     to: "definition-before-counting",
     relation: "extends",
     reason:
-      "값 수준을 만들 때 비중을 정해야 했던 것처럼, 사람을 셀 때도 중립적인 기본값이 없습니다.",
+      "물가를 만들 때 비중을 정해야 하듯 사람을 셀 때도 선택을 피할 수 없다.",
   },
   {
     from: "underutilization-measures",
     to: "crossing-curves-incomparability",
     relation: "contrasts",
     reason:
-      "여럿을 한 숫자로 줄일 때 생기는 문제를, 숫자를 여러 개 두어 푸는 쪽이 어떤 것인지 보입니다.",
+      "한 수로 줄이며 놓친 정보를 여러 지표로 살피는 방법을 보인다.",
   },
   {
     "from": "value-of-marginal-product",
     "to": "three-unemployment-conditions",
     "relation": "contrasts",
-    "reason": "고용주가 노동시간을 선택하는 모형과 개인을 고용·실업 통계로 분류하는 규칙을 구분합니다."
+    "reason": "고용주가 노동시간을 선택하는 모형과 개인을 취업자나 실업자로 분류하는 통계 기준을 구별한다."
   },
   {
     "from": "neither-model-fits",
     "to": "comparability-versus-coverage",
     "relation": "extends",
-    "reason": "측정 단위와 표본·범위가 달라지면 결과의 비교 가능성도 다시 확인해야 한다는 원칙을 연결합니다."
+    "reason": "측정 단위와 표본, 범위가 달라지면 결과를 비교할 수 있는지 다시 확인해야 한다."
   },
   {
     from: "absolute-vs-comparative-advantage",
@@ -91568,7 +91568,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "premise-grounded-in-sentiment",
     relation: "extends",
     reason:
-      "빗나간 예측에서 가정을 짚던 방법을, 아직 빗나가지 않은 결론의 전제를 미리 짚는 쪽으로 넓힌 것입니다.",
+      "빗나간 예측의 가정을 확인했듯이 아직 결과가 나오지 않은 결론도 어떤 가정을 뒀는지 미리 살핀다.",
   },
   {
     from: "terms-of-trade-range",
@@ -92207,16 +92207,16 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
       "공급망의 협상력 지점의 결과를 확인해야 정책의 공급망 전달이 어디서 생기는지 같은 사례로 추적할 수 있습니다.",
     from: "supply-chain-bargaining-node",
   },
-  {"to": "fund-share-vs-note", "relation": "extends", "reason": "주식의 잔여청구권을 이 글의 펀드 지분과 발행자 채무 사례로 확장해 장부를 연결합니다.", "from": "residual-claim"},
-  {"to": "etf-nav-market-gap", "relation": "produces", "reason": "펀드 지분과 발행자 채무의 결과를 확인해야 ETF 시장가격과 순자산가치 괴리가 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "fund-share-vs-note"},
+  {"to": "fund-share-vs-note", "relation": "extends", "reason": "주주가 앞 순위에 돈을 지급한 뒤 남는 몫을 받는다는 점을 펀드 지분이나 발행자의 채무를 가진 투자자의 권리와 비교한다.", "from": "residual-claim"},
+  {"to": "etf-nav-market-gap", "relation": "produces", "reason": "ETF 보유자와 ETN 보유자의 권리를 구분하면 같은 거래에서 ETF 시장가격과 순자산가치가 얼마나 벌어지는지 살필 수 있다.", "from": "fund-share-vs-note"},
   {
     from: "etf-nav-market-gap",
     to: "leveraged-etf-reset",
     relation: "contrasts",
     reason:
-      "NAV 대비 체결가 차이와 일일 노출 재설정은 ETF의 서로 다른 수익 경로이며 하나가 다른 하나를 발생시키지 않습니다.",
+      "NAV와 체결가의 차이, 날마다 조정하는 노출 규모는 ETF 수익에 각각 영향을 준다. 하나가 다른 하나의 원인은 아니다.",
   },
-  {"to": "forward-futures-symmetric-payoff", "relation": "extends", "reason": "미래 현금흐름과 현재 가격의 관계를 이 글의 선도·선물의 대칭 손익 사례로 확장해 장부를 연결합니다.", "from": "bond-cashflow-pricing"},
+  {"to": "forward-futures-symmetric-payoff", "relation": "extends", "reason": "미래에 오갈 돈과 오늘 가격의 관계를 선도와 선물에서 한쪽의 이익이 상대편의 손실이 되는 사례에 적용한다.", "from": "bond-cashflow-pricing"},
   {"to": "futures-daily-settlement", "relation": "produces", "reason": "선도·선물의 대칭 손익의 결과를 확인해야 선물의 일별 정산이 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "forward-futures-symmetric-payoff"},
   {"to": "basis-risk-in-hedging", "relation": "produces", "reason": "선물의 일별 정산의 결과를 확인해야 헤지의 베이시스 위험이 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "futures-daily-settlement"},
   {"to": "option-right-obligation", "relation": "extends", "reason": "선도·선물의 대칭 손익을 이 글의 옵션의 권리와 의무 사례로 확장해 장부를 연결합니다.", "from": "forward-futures-symmetric-payoff"},
@@ -92243,7 +92243,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   {"to": "country-seven-ledgers", "relation": "extends", "reason": "국가의 외화 조달 경로를 이 글의 국가의 일곱 장부 사례로 확장해 장부를 연결합니다.", "from": "global-funding-transmission"},
   {"to": "country-data-comparability", "relation": "produces", "reason": "국가의 일곱 장부의 결과를 확인해야 국가 통계의 비교 가능성이 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "country-seven-ledgers"},
   {"to": "country-hypothesis-test", "relation": "produces", "reason": "국가 통계의 비교 가능성의 결과를 확인해야 국가 이야기의 검증 질문이 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "country-data-comparability"},
-  {"to": "collateral-headroom", "relation": "extends", "reason": "차입이 자기자본 손익을 증폭하는 원리를 이 글의 담보 여력 사례로 확장해 장부를 연결합니다.", "from": "financial-leverage"},
+  {"to": "collateral-headroom", "relation": "extends", "reason": "빌린 돈이 자기자본의 손익을 키우는 원리로 담보 여력이 바뀌는 과정을 설명한다.", "from": "financial-leverage"},
   {"to": "margin-liquidity-timing", "relation": "produces", "reason": "담보 여력의 결과를 확인해야 증거금의 현금 시점이 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "collateral-headroom"},
   {"to": "electricity-system-cost", "relation": "produces", "reason": "전력망 접속 제약의 결과를 확인해야 전력 시스템 비용이 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "grid-connection-constraint"},
   {"to": "power-price-reliability-boundary", "relation": "produces", "reason": "전력 시스템 비용의 결과를 확인해야 전력 가격과 공급 안정성의 경계가 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "electricity-system-cost"},
@@ -92439,35 +92439,35 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "loan-repayment-schedule",
     relation: "extends",
     reason:
-      "기존 지급 권리와 장부를 금융상품은 누가 언제 무엇을 지급하는지로 구별한다의 같은 수치 사례로 확장합니다.",
+      "금융상품마다 돈을 주고받을 권리가 장부에 어떻게 남는지 같은 금액을 넣어 비교한다.",
   },
   {
     from: "loan-repayment-schedule",
     to: "retirement-wrapper-risk",
     relation: "extends",
     reason:
-      "기존 지급 권리와 장부를 금융상품은 누가 언제 무엇을 지급하는지로 구별한다의 같은 수치 사례로 확장합니다.",
+      "금융상품마다 돈을 주고받을 권리가 장부에 어떻게 남는지 같은 금액을 넣어 비교한다.",
   },
   {
     from: "residual-claim",
     to: "securitization-asset-transfer",
     relation: "extends",
     reason:
-      "기존 지급 권리와 장부를 유동화는 대출의 현금흐름을 옮기고 손실을 받는 순서를 나눈다의 같은 수치 사례로 확장합니다.",
+      "대출에서 받을 돈의 권리를 옮긴 뒤에는 누구 몫부터 줄어드는지 같은 장부에서 금액을 넣어 계산한다.",
   },
   {
     from: "securitization-asset-transfer",
     to: "securitization-loss-waterfall",
     relation: "extends",
     reason:
-      "기존 지급 권리와 장부를 유동화는 대출의 현금흐름을 옮기고 손실을 받는 순서를 나눈다의 같은 수치 사례로 확장합니다.",
+      "대출에서 받을 돈의 권리를 옮긴 뒤에는 누구 몫부터 줄어드는지 같은 장부에서 금액을 넣어 계산한다.",
   },
   {
     from: "securitization-loss-waterfall",
     to: "securitization-correlation-risk",
     relation: "extends",
     reason:
-      "기존 지급 권리와 장부를 유동화는 대출의 현금흐름을 옮기고 손실을 받는 순서를 나눈다의 같은 수치 사례로 확장합니다.",
+      "대출에서 받을 돈의 권리를 옮긴 뒤에는 누구 몫부터 줄어드는지 같은 장부에서 금액을 넣어 계산한다.",
   },
   {
     from: "bank-balance-sheet",
@@ -92523,34 +92523,34 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "synthetic-etf-counterparty",
     relation: "extends",
     reason:
-      "자산 풀의 지분이라는 ETF의 권리는 유지되지만 약정 성과의 지급 실패는 NAV를 줄일 수 있습니다. ETN의 발행자 직접 채무와 구별합니다.",
+      "ETF 투자자는 펀드 재산의 지분을 갖는다. 다만 계약 상대방이 약속한 성과를 지급하지 못하면 NAV가 줄어들 수 있다. ETN은 발행자가 투자자에게 직접 빚을 진다.",
   },
   {
     from: "financial-product-claim-map",
     to: "structured-note-conditional-payoff",
     relation: "extends",
     reason:
-      "1000만 원·50%참여·10%상한에서 지수+30%여도1100만 원입니다. 별도60%문턱 가정에서는61%→1060만,59%→590만입니다.",
+      "원금 1000만 원, 참여율 50%, 상한 10%라면 지수가 +30%여도 지급액은 1100만 원이다. 별도 계약에서 기준을 60%로 가정하면 61%에서는 1060만 원, 59%에서는 590만 원을 받는다.",
   },
   {
     from: "fund-share-vs-note",
     to: "money-market-fund-claim",
     relation: "extends",
     reason:
-      "1000만 원의 MMF 지분이995만 원이 되면5만 원 손실이며 같은 판매 창구의 예금보호로 메우지 않습니다.",
+      "MMF 지분이 1000만 원에서 995만 원으로 줄면 5만 원을 잃는다. 같은 창구에서 판 예금에 적용하는 예금보호로 이 손실을 메울 수 없다.",
   },
   {
     from: "retirement-wrapper-risk",
     to: "target-date-glide-path",
     relation: "extends",
     reason:
-      "주식비중80%와40%에서 주가−20%·채권0%를 가정하면 손실은 각각16%와8%입니다.",
+      "주식 비중이 각각 80%와 40%인 펀드를 비교하자. 주식 수익률을 −20%, 채권 수익률을 0%로 가정하면 두 펀드의 손실률은 16%와 8%다.",
   },
   {
     from: "residual-claim",
     to: "reit-cashflow-claim",
     relation: "extends",
-    reason: "가정한 임대료100−운영30−이자20−수선25=잔여현금25입니다.",
+    reason: "임대료 100에서 운영비 30, 이자 20, 수선 지출 25를 빼면 현금 25가 남는다고 가정한다.",
   },
   {
     to: "robinhood-canonical-withdrawal",
@@ -94354,7 +94354,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "derivatives-tax-character",
     relation: "prerequisite",
     reason:
-      "financial-product-claim-map에서 derivatives-tax-character로 파생상품의 실제 업무 판단을 확장합니다.",
+      "금융상품에서 누구에게 얼마를 청구할 수 있는지 구분한 뒤 파생상품의 세무상 성격을 실무에서 어떻게 판단하는지 살핀다.",
   },
   {
     from: "derivatives-tax-character",
@@ -95033,7 +95033,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "fractional-security-substance-test",
     relation: "extends",
     reason:
-      "금융상품 청구권 지도의 기존 구분을 조각투자 증권성 실질판단의 수치·계약·운영 판단으로 확장합니다.",
+      "금융상품의 청구권을 구분한 기준으로 조각투자의 수치와 계약, 운영 실태를 살펴 실제로 증권에 해당하는지 판단한다.",
   },
   {
     from: "fractional-security-substance-test",
@@ -97739,7 +97739,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "tls13-secure-channel",
     to: "expiry-lifetime-relative-renewal",
     relation: "prerequisite",
-    reason: "인증서가 연결 상대를 보증하는 원리를 알아야 그 인증서의 수명과 갱신 시점이 왜 서비스 가용성을 정하는지 보인다.",
+    reason: "상대의 신원을 확인하는 데 쓰는 인증서가 갱신되지 않으면 만료 뒤에 새 연결이 실패할 수 있다.",
   },
   {
     from: "expiry-lifetime-relative-renewal",
@@ -97985,7 +97985,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "residual-claim",
     to: "biz-equity-nonparticipating-preference",
     relation: "prerequisite",
-    reason: "보통주가 앞선 순위가 받은 뒤 남는 몫이라는 잔여청구권을 알아야 우선 회수가 보통주 몫을 먼저 줄이는 이유가 보입니다.",
+    reason: "보통주가 앞선 순위가 받은 뒤 남는 몫이라는 잔여청구권을 알아야 우선 회수가 보통주 몫을 먼저 줄이는 이유가 보인다.",
   },
   {
     from: "biz-equity-instrument-shapes",
@@ -98374,7 +98374,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "firewall-first-match-shadowed-rule", to: "stateful-session-return-pass", relation: "prerequisite", reason: "규칙표를 읽는 순서를 알아야 세션 표가 규칙표보다 먼저 맞춰진다는 차이를 읽을 수 있다." },
   { from: "linux-conntrack-table-full", to: "stateful-session-return-pass", relation: "enables", reason: "conntrack 표에 연결마다 항목이 생긴다는 사실이 응답을 규칙 없이 통과시키는 동작의 바탕이다." },
   { from: "stateful-session-return-pass", to: "udp-session-idle-expiry", relation: "extends", reason: "연결 기억을 끝 표시가 없는 UDP로 넓히면 시간으로만 지우는 규칙이 필요해진다." },
-  { from: "nat-mapping-filtering-separation", to: "udp-session-idle-expiry", relation: "contrasts", reason: "NAT 통과는 매핑과 필터링이 어떻게 만들어지는지를 보고, 여기서는 그 항목이 언제 지워지는지를 본다." },
+  { from: "nat-mapping-filtering-separation", to: "udp-session-idle-expiry", relation: "contrasts", reason: "한 글에서는 주소 대응과 수신 허용 상태가 생기는 과정을, 다른 글에서는 그 상태가 사라지는 시점을 살핀다." },
   { from: "stateful-session-return-pass", to: "asymmetric-path-session-miss", relation: "constrains", reason: "세션 표의 줄은 첫 패킷을 본 장비에만 있으므로 오가는 길이 같은 장비를 지나야 한다는 제약이 생긴다." },
   { from: "linux-netfilter-five-hooks", to: "nat-rewrite-separate-from-permit", relation: "enables", reason: "변환과 필터가 서로 다른 훅에 걸린다는 사실이 두 규칙을 따로 만들어야 하는 까닭을 설명한다." },
   { from: "nat-rewrite-separate-from-permit", to: "pat-port-budget-per-destination", relation: "extends", reason: "출발지 변환이 포트까지 바꿀 때 생기는 수량 한도를 변환 규칙의 구분 위에 더한다." },
@@ -98388,7 +98388,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "virtual-ip-backend-indirection", to: "l4-connection-vs-l7-request-balancing", relation: "prerequisite", reason: "VIP로 온 것을 누가 받는지 알아야 그 장비가 연결을 넘기는지 요청을 읽는지를 구분할 수 있다." },
   { from: "kubernetes-service-backend-translation", to: "l4-connection-vs-l7-request-balancing", relation: "contrasts", reason: "Service의 주소 변환은 L4 연결 단위 분산의 한 구현이고, 요청 단위 분기는 그 앞의 L7이 맡는다." },
   { from: "l4-connection-vs-l7-request-balancing", to: "tls-termination-client-address-forwarding", relation: "enables", reason: "L7이 연결을 직접 받아 새 연결을 연다는 사실이 서버가 원래 주소를 잃는 이유다." },
-  { from: "tls13-secure-channel", to: "tls-termination-client-address-forwarding", relation: "prerequisite", reason: "TLS가 두 끝 사이의 보안 채널이라는 점을 알아야 어디서 끝내는지가 왜 문제인지 읽을 수 있다." },
+  { from: "tls13-secure-channel", to: "tls-termination-client-address-forwarding", relation: "prerequisite", reason: "TLS가 보호하는 두 끝점을 찾으면 그 연결이 어디까지 데이터를 보호하는지 알 수 있다." },
   { from: "l4-connection-vs-l7-request-balancing", to: "modulo-versus-consistent-hash-remap", relation: "enables", reason: "분산기가 볼 수 있는 값(주소·포트 또는 경로·쿠키)이 해시의 키로 쓸 수 있는 것을 정한다." },
   { from: "cache-aware-load-balancing", to: "modulo-versus-consistent-hash-remap", relation: "contrasts", reason: "캐시를 고려한 추론 라우팅은 서버 상태를 보고 고르고, 일관 해시는 상태 없이 키만으로 같은 서버를 고른다." },
   { from: "modulo-versus-consistent-hash-remap", to: "session-affinity-tradeoff", relation: "enables", reason: "출발지 주소 해시로 고정하는 방식과 서버 수가 바뀔 때 고정이 깨지는 범위가 해시 방식에서 나온다." },
@@ -98807,7 +98807,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "hybrid-kex-concatenated-secrets", to: "ssh-hybrid-kex-default-and-warning", relation: "extends", reason: "같은 결합 원리를 SSH가 해시 방식으로 적용해 기본값과 경고까지 갔습니다." },
   { from: "hybrid-kex-concatenated-secrets", to: "hybrid-protects-key-exchange-only", relation: "constrains", reason: "결합은 키 교환의 기밀성만 보장하므로 인증 쪽 경계가 따로 남습니다." },
   { from: "post-quantum-signature-deployment", to: "pq-handshake-signature-count", relation: "prerequisite", reason: "서명이 어떤 크기로 나오고 어디에 검증되는지를 알아야 핸드셰이크에서 몇 개가 실리는지 셀 수 있습니다." },
-  { from: "tls13-transcript-authentication", to: "pq-handshake-signature-count", relation: "prerequisite", reason: "TLS 1.3의 핸드셰이크 서명(CertificateVerify)과 인증서 사슬이 서명 개수의 기준입니다." },
+  { from: "tls13-transcript-authentication", to: "pq-handshake-signature-count", relation: "prerequisite", reason: "TLS 1.3의 핸드셰이크 서명(CertificateVerify)과 인증서 사슬이 서명 개수의 기준이다." },
   { from: "pq-handshake-signature-count", to: "pq-chain-byte-budget", relation: "produces", reason: "개수에 알고리즘별 서명·공개키 크기를 곱해 합계를 얻습니다." },
   { from: "hybrid-key-share-byte-budget", to: "pq-chain-byte-budget", relation: "contrasts", reason: "키 교환 쪽 증가는 1,216바이트대이고 인증 쪽 증가는 그 열 배 넘는 14,724바이트라는 크기 차이가 인증 전환이 느린 한 이유입니다." },
   { from: "pq-chain-byte-budget", to: "tcp-quic-first-flight-limits", relation: "constrains", reason: "합계가 전송의 시작 규칙(초기 창, QUIC 3배 한도)과 부딪히는 지점을 정합니다." },

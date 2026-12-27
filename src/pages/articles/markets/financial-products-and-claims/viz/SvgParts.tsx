@@ -1,4 +1,4 @@
-/** 이 글의 SVG Viz가 함께 쓰는 상자와 화살표입니다. */
+/** 이 글의 SVG Viz가 함께 쓰는 상자와 화살표이다. */
 export function Box({
   x,
   y,

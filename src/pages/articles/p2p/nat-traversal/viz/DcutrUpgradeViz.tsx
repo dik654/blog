@@ -7,34 +7,34 @@ import SceneShell from "./SceneShell";
  */
 const SCENES = [
   {
-    label: "Relay로 이미 연결돼 있습니다",
+    label: "이미 중계로 연결된 두 노드",
     summary: "A ↔ relay ↔ B",
-    note: "DCUtR은 처음부터 경로를 찾지 않습니다. 두 NAT peer가 Circuit Relay를 거쳐 이미 통하는 상태에서 출발합니다.",
+    note: "DCUtR은 NAT 뒤의 두 노드가 Circuit Relay로 통신하는 상태에서 시작한다.",
   },
   {
-    label: "Relay stream으로 주소를 주고받습니다",
+    label: "중계 스트림으로 주소를 교환한다",
     summary: "observed address 교환",
-    note: "Observed address는 밖에서 관찰된 자기 주소입니다. 두 peer는 이 주소를 이미 열린 relay stream 위에서 교환합니다.",
+    note: "외부에서 관측한 각자의 주소를 이미 열린 중계 스트림으로 주고받는다.",
   },
   {
-    label: "Relay RTT로 시점을 맞춥니다",
+    label: "중계 왕복 시간으로 시점을 맞춘다",
     summary: "Connect·Sync + 측정 RTT",
-    note: "Connect·Sync 메시지와 측정한 relay RTT를 이용해 두 쪽 direct dial이 비슷한 시점에 나가도록 조정합니다. RTT는 relay를 거쳐 한 번 오가는 데 걸린 시간입니다.",
+    note: "중계를 거쳐 한 번 오가는 시간(RTT)을 측정한다. Connect와 Sync 메시지로 양쪽의 직접 연결 시점을 맞춘다.",
   },
   {
     label: "양쪽이 서로에게 direct dial",
     summary: "비슷한 시점의 dial",
-    note: "두 peer가 상대의 observed address로 비슷한 시점에 dial합니다. 양쪽 NAT에 상대 방향 state가 겹쳐야 direct path가 열릴 수 있다는 점은 ICE의 hole punching과 같습니다.",
+    note: "두 노드가 거의 같은 시각에 상대가 알려 준 주소로 연결을 시도한다. 양쪽 NAT의 허용 상태가 겹쳐야 직접 통신할 수 있다는 점은 ICE의 홀 펀칭과 같다.",
   },
   {
     label: "성공하면 direct를 우선",
     summary: "새 direct connection",
-    note: "Direct dial이 성공하면 새 direct connection을 우선합니다. 경로가 direct로 바뀌어도 peer identity와 암호화가 같은지는 따로 확인해야 합니다.",
+    note: "성공하면 새 직접 연결을 우선한다. 상대의 신원과 암호화 조건이 같은지도 따로 확인한다.",
   },
   {
     label: "실패하면 relay를 유지",
     summary: "기존 relay connection",
-    note: "Direct dial이 실패하면 끊기는 것이 아니라 이미 쓰던 relay connection을 그대로 씁니다. 모든 NAT에서 upgrade가 성공한다는 보장은 없습니다.",
+    note: "직접 연결에 실패해도 기존 중계를 계속 쓴다. 모든 NAT에서 직접 연결로 전환할 수 있다는 보장은 없다.",
   },
 ] as const;
 
@@ -58,8 +58,8 @@ export default function DcutrUpgradeViz() {
   return (
     <SceneShell
       eyebrow="libp2p DCUtR"
-      title="Relay 위에서 약속하고 direct로 옮겨 갑니다"
-      description="위쪽 꺾인 선이 relay를 거치는 기존 연결, 아래 직선이 새로 시도하는 direct 경로입니다. ICE가 정의하는 candidate checklist·nomination과 달리, 이미 연결된 relay stream을 조정 채널로 씁니다."
+      title="중계로 시점을 맞춰 직접 연결을 시도한다"
+      description="위의 꺾인 선은 기존 중계 연결이고 아래 직선은 새로 시도하는 직접 연결이다. ICE는 검사 목록과 지명을 정하고 DCUtR은 이미 열린 중계 스트림에서 시점을 조율한다."
       ariaLabel="DCUtR이 relay 연결에서 direct 연결로 업그레이드하거나 relay를 유지하는 과정"
       scenes={SCENES}
       render={(active) => {

@@ -8054,19 +8054,19 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 규격",
       label: "IETF RFC 9846 — TLS 1.3",
       href: "https://www.rfc-editor.org/rfc/rfc9846.html",
-      note: "Handshake·record protocol·key schedule·0-RTT security의 normative 정본",
+      note: "핸드셰이크와 레코드 프로토콜, 키 스케줄, 0-RTT의 보안 조건을 정한 규격이다.",
     },
     {
       kind: "공식 규격",
       label: "IETF RFC 9525 — Service Identity in TLS",
       href: "https://www.rfc-editor.org/rfc/rfc9525.html",
-      note: "참조 식별자 생성, subjectAltName의 제시 식별자 비교와 Common Name 배제 규칙",
+      note: "참조 식별자를 만들고 subjectAltName의 식별자와 대조하는 방법, Common Name을 제외하는 규칙을 확인한다.",
     },
     {
       kind: "공식 규격",
       label: "IETF RFC 5869 — HKDF",
       href: "https://www.rfc-editor.org/rfc/rfc5869.html",
-      note: "Extract·Expand primitive와 input/output keying material의 범위",
+      note: "Extract와 Expand가 맡는 역할, 각각의 입력과 출력에 해당하는 키 재료를 구분한다.",
     },
   ],
   "p2p/quic-fundamentals": [
@@ -8074,19 +8074,19 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 규격",
       label: "IETF RFC 9000 — QUIC transport",
       href: "https://www.rfc-editor.org/rfc/rfc9000.html",
-      note: "Connection·packet·stream·flow control·migration의 normative 정본",
+      note: "연결과 패킷, 스트림, 흐름 제어와 이동에 관한 규격",
     },
     {
       kind: "공식 규격",
       label: "IETF RFC 9001 — TLS in QUIC",
       href: "https://www.rfc-editor.org/rfc/rfc9001.html",
-      note: "TLS CRYPTO mapping과 encryption level별 packet protection",
+      note: "TLS와 CRYPTO 프레임의 대응 및 단계별 패킷 보호",
     },
     {
       kind: "공식 규격",
       label: "IETF RFC 9002 — QUIC recovery",
       href: "https://www.rfc-editor.org/rfc/rfc9002.html",
-      note: "Loss detection·PTO·congestion control의 기준 algorithm",
+      note: "손실 감지와 PTO, 혼잡 제어의 기준 알고리즘",
     },
   ],
   "p2p/content-addressing": [
@@ -8841,31 +8841,31 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "핵심 논문",
       label: "Demers et al. — Epidemic Algorithms",
       href: "https://www.cs.cornell.edu/home/rvr/papers/flowgossip.pdf",
-      note: "Anti-entropy·rumor mongering의 확률적 dissemination 원 모델",
+      note: "복제본 간 차이를 줄이는 방식과 소문처럼 전달하는 방식의 확률적 전파 모형",
     },
     {
       kind: "핵심 논문",
       label: "Das, Gupta & Motivala — SWIM",
       href: "https://www.cs.cornell.edu/projects/Quicksilver/public_pdfs/SWIM.pdf",
-      note: "Failure detection과 infection-style membership dissemination의 분리",
+      note: "장애 감지와 구성원 정보 전파의 분리",
     },
     {
       kind: "핵심 논문",
       label: "Leitão, Pereira & Rodrigues — HyParView",
       href: "https://joaoleitao.org/pdf/HyParView.pdf",
-      note: "Small active view·larger passive view로 partial-view overlay를 복구하는 설계",
+      note: "작은 활성 목록과 더 큰 예비 목록으로 연결망을 복구하는 설계",
     },
     {
       kind: "공식 규격",
       label: "libp2p Specifications — Episub·Plumtree",
       href: "https://github.com/libp2p/specs/blob/master/pubsub/gossipsub/episub.md",
-      note: "Eager full-message·lazy IHAVE와 missing message GRAFT 복구의 protocol 문맥",
+      note: "Plumtree의 본문 전달과 IHAVE 알림, GRAFT 복구 절차",
     },
     {
       kind: "공식 규격",
       label: "libp2p GossipSub v1.1 Specification",
       href: "https://github.com/libp2p/specs/blob/master/pubsub/gossipsub/gossipsub-v1.1.md",
-      note: "Active candidate recommendation r8의 mesh maintenance·IHAVE/IWANT·peer score와 threshold action",
+      note: "후보 권고안 r8의 연결망 유지와 IHAVE·IWANT, 이웃 점수와 임계값에 따른 조치",
     },
   ],
   "p2p/bittorrent": [
@@ -8927,37 +8927,37 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 규격",
       label: "RFC 4787 — UDP NAT Behavioral Requirements",
       href: "https://www.rfc-editor.org/rfc/rfc4787.html",
-      note: "NAT mapping과 filtering behavior를 분리해 설명하는 Best Current Practice",
+      note: "NAT의 주소 대응과 수신 허용을 구분한 권고 지침",
     },
     {
       kind: "공식 규격",
       label: "RFC 8489 — STUN",
       href: "https://www.rfc-editor.org/rfc/rfc8489.html",
-      note: "Binding transaction과 XOR-MAPPED-ADDRESS의 current Standards Track semantics",
+      note: "Binding 요청·응답과 XOR-MAPPED-ADDRESS에 대한 표준 규칙",
     },
     {
       kind: "공식 규격",
       label: "RFC 8656 — TURN",
       href: "https://www.rfc-editor.org/rfc/rfc8656.html",
-      note: "Allocation·authentication·permission·channel·refresh·expiry relay lifecycle 정본",
+      note: "중계 주소 할당과 인증, 허가와 채널, 갱신 및 만료 규격",
     },
     {
       kind: "공식 규격",
       label: "RFC 8445 — ICE",
       href: "https://www.rfc-editor.org/rfc/rfc8445.html",
-      note: "Candidate checklist·pair priority·connectivity check·nomination·restart 정본",
+      note: "후보 검사 목록과 주소 쌍의 우선순위, 연결 검사와 지명, 재시작 규격",
     },
     {
       kind: "공식 규격",
       label: "RFC 8838 — Trickle ICE",
       href: "https://www.rfc-editor.org/rfc/rfc8838.html",
-      note: "ICE 실행 중 candidate를 점진적으로 공급하는 절차 정본",
+      note: "ICE를 실행하는 동안 후보를 점진적으로 보태는 절차",
     },
     {
       kind: "공식 규격",
       label: "libp2p Specification — DCUtR",
       href: "https://github.com/libp2p/specs/blob/master/relay/DCUtR.md",
-      note: "Active revision r1 Connect·Sync·relay RTT·simultaneous TCP/QUIC direct upgrade 경계",
+      note: "활성 버전 r1의 Connect와 Sync, 중계 왕복 시간과 동시 TCP·QUIC 직접 연결",
     },
   ],
   "blockchain/rollup-fundamentals": [
@@ -17154,31 +17154,31 @@ export const ARTICLE_EVIDENCE: Readonly<
       "kind": "공식 문서",
       "label": "SEC ETF Bulletin · How are ETFs similar to mutual funds?",
       "href": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-24",
-      "note": "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했습니다."
+      "note": "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했다."
     },
     {
       "kind": "공식 문서",
       "label": "SEC ETN Bulletin · What is an ETN?",
       "href": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-50",
-      "note": "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했습니다."
+      "note": "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했다."
     },
     {
       "kind": "공식 문서",
       "label": "SEC · Updated Investor Bulletin: Leveraged and Inverse ETFs",
       "href": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-alerts/sec",
-      "note": "2026-10-09 원문 확인(“Most leveraged and inverse ETFs “reset” daily…”). 이전 주소 investor-bulletins-12는 다른 게시물(Professional Honors)로 연결되어 교체했습니다."
+      "note": "2026-10-09 원문 확인(“Most leveraged and inverse ETFs “reset” daily…”). 이전 주소 investor-bulletins-12는 다른 게시물(Professional Honors)로 연결되어 교체했다."
     },
     {
       "kind": "공식 문서",
       "label": "ProShares · TQQQ Summary Prospectus, 2026-09-28",
       "href": "https://prod.proshares.com/globalassets/proshares/prospectuses/tqqq_summary_prospectus.pdf",
-      "note": "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했습니다."
+      "note": "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했다."
     },
     {
       "kind": "공식 문서",
       "label": "ProShares · SQQQ Summary Prospectus, 2026-09-28",
       "href": "https://prod.proshares.com/globalassets/proshares/prospectuses/sqqq_summary_prospectus.pdf",
-      "note": "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했습니다."
+      "note": "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했다."
     },
     {
       "kind": "공식 문서",
@@ -17208,7 +17208,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       "kind": "공식 문서",
       "label": "Global X Europe · QYLD UCITS synthetic structure",
       "href": "https://globalxetfs.eu/funds/qyld",
-      "note": "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했습니다."
+      "note": "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했다."
     }
   ],
   "markets/forwards-and-futures": [
@@ -17769,44 +17769,44 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 문서",
       label: "CFPB · How does paying down a mortgage work?",
       href: "https://www.consumerfinance.gov/ask-cfpb/how-does-paying-down-a-mortgage-work-en-1943/",
-      note: "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했습니다.",
+      note: "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했다.",
     },
     {
       kind: "공식 문서",
       label:
         "SEC · Investor Bulletin: Structured Notes, What are Structured Notes?",
       href: "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-76",
-      note: "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했습니다.",
+      note: "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했다.",
     },
     {
       kind: "공식 문서",
       label: "US DOL · Types of Retirement Plans",
       href: "https://www.dol.gov/general/topic/retirement/typesofplans",
-      note: "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했습니다.",
+      note: "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했다.",
     },
     {
       kind: "공식 문서",
       label: "DB증권 · 제92회 ELB 투자설명서, 2026-07-30",
       href: "https://kind.krx.co.kr/external/2026/07/30/000632/20260730001461/10603.htm",
-      note: "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했습니다.",
+      note: "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했다.",
     },
     {
       kind: "공식 문서",
       label: "SEC · Target Date Funds, 2025-03-25",
       href: "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/target-date-funds-investor-bulletin",
-      note: "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했습니다.",
+      note: "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했다.",
     },
     {
       kind: "공식 문서",
       label: "신한투자증권 · ELS/DLS 기초자산 분류",
       href: "https://www.shinhansec.com/wts/wealth-management/els/els_guide_invest_tab1/contents.do",
-      note: "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했습니다.",
+      note: "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했다.",
     },
     {
       kind: "공식 문서",
       label: "금융위원회 · 2025-09-01 예금보호한도 시행",
       href: "https://www.fsc.go.kr/po010105/85200",
-      note: "2026-10-09 원문 확인. 한도 1억원(원금 및 이자 포함)과 2025-09-01 시행만 뒷받침합니다. 합산 단위와 별도 한도는 다음 항목이 근거입니다.",
+      note: "2026-10-09에 원문을 확인했다. 이 자료에서는 한도 1억 원에 원금과 이자가 포함된다는 점과 2025-09-01 시행일만 확인할 수 있다. 합산 단위와 별도 한도는 다음 자료에서 확인한다.",
     },
     {
       kind: "공식 문서",
@@ -17819,25 +17819,25 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 문서",
       label: "FDIC · Deposit insurance calculator rules",
       href: "https://edie.fdic.gov/print.html",
-      note: "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했습니다.",
+      note: "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했다.",
     },
     {
       kind: "공식 문서",
       label: "EBA · Deposit Guarantee Schemes data",
       href: "https://www.eba.europa.eu/activities/single-rulebook/regulatory-activities/depositor-protection/deposit-guarantee-schemes-data",
-      note: "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했습니다.",
+      note: "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했다.",
     },
     {
       kind: "공식 문서",
       label: "SEC · Publicly Traded REITs",
       href: "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-65",
-      note: "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했습니다.",
+      note: "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했다.",
     },
     {
       kind: "공식 문서",
       label: "SEC · Money Market Funds",
       href: "https://www.investor.gov/introduction-investing/investing-basics/investment-products/mutual-funds-and-exchange-traded-5",
-      note: "2026-10-09 원문 확인. 고정 NAV(stable $1.00)와 기관용 prime·tax-exempt MMF의 변동 NAV만 뒷받침합니다. 유동성 수수료는 다음 항목이 근거입니다.",
+      note: "2026-10-09에 원문을 확인했다. 고정 NAV(stable $1.00)와 기관용 prime·tax-exempt MMF의 변동 NAV만 뒷받침한다. 유동성 수수료의 근거는 다음 자료에 있다.",
     },
     {
       kind: "공식 문서",
@@ -17852,19 +17852,19 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 문서",
       label: "IMF F&D · What Is Securitization?, three-tier structure",
       href: "https://www.imf.org/external/pubs/ft/fandd/2008/09/basics.htm",
-      note: "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했습니다.",
+      note: "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했다.",
     },
     {
       kind: "공식 문서",
       label: "ESMA · Securitisation Regulation Article 6(3)(a)",
       href: "https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/secr/article-6-risk-retention",
-      note: "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했습니다.",
+      note: "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했다.",
     },
     {
       kind: "공식 문서",
       label: "금융위원회 · 개정 자산유동화법 시행",
       href: "https://www.fsc.go.kr/po010102/81349",
-      note: "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했습니다.",
+      note: "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했다.",
     },
   ],
   "banking/repo-and-collateral-funding": [

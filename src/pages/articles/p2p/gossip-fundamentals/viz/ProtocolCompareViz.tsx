@@ -2,16 +2,16 @@ import StepViz from "@/components/ui/step-viz";
 
 const STEPS = [
   {
-    label: "SWIM은 누가 응답하는지 관찰합니다",
-    body: "P0의 direct PING이 timeout이면 다른 node에 indirect PING_REQ를 부탁합니다. 그래도 확인되지 않으면 P3를 suspect로 표시하지만, timeout 자체는 사망 증명이 아닙니다.",
+    label: "SWIM은 응답 여부를 확인한다",
+    body: "P0가 PING에 답을 받지 못하면 다른 노드에 PING_REQ로 간접 확인을 부탁한다. 그래도 확인할 수 없으면 P3의 장애를 의심한다. 시간 초과만으로 중단을 단정하지 않는다.",
   },
   {
-    label: "HyParView는 누구와 연결할지 관리합니다",
-    body: "작은 active view에는 실제 연결을, 더 큰 passive view에는 backup 후보를 둡니다. Active peer가 끊기면 passive 후보를 승격해 overlay를 복구합니다.",
+    label: "HyParView는 연결할 대상을 관리한다",
+    body: "작은 활성 목록에는 현재 연결을, 더 큰 예비 목록에는 후보를 둔다. 연결이 끊기면 예비 후보를 올려 복구한다.",
   },
   {
-    label: "Plumtree는 어떤 message를 어떻게 퍼뜨릴지 정합니다",
-    body: "Eager link에는 full m42를 보내고 lazy link에는 IHAVE 요약을 보냅니다. 누락을 발견한 peer는 GRAFT로 eager 경로를 복구합니다. GossipSub의 IWANT과는 다른 protocol입니다.",
+    label: "Plumtree는 메시지를 퍼뜨리는 방식을 정한다",
+    body: "한쪽(eager)에는 m42의 본문을 보내고 다른 쪽(lazy)에는 IHAVE로 요약만 보낸다. 빠진 메시지를 발견하면 GRAFT로 본문을 받는 경로를 복구한다. GossipSub의 IWANT와 구분한다.",
   },
 ] as const;
 

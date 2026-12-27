@@ -17,19 +17,19 @@ const NUMBERS = [0, 1, 2] as const;
 
 const SCENES = [
   {
-    label: "Initial 장부부터 씁니다",
+    label: "Initial 단계의 번호",
     summary: "Initial key만 있음",
-    note: "ClientHello와 ServerHello가 실리는 Initial packet은 Initial 장부에 번호를 매깁니다. 이 단계에는 아직 Handshake key가 없고, Initial key는 공개 salt와 client가 고른 destination connection ID에서 누구나 계산할 수 있습니다.",
+    note: "ClientHello와 ServerHello를 실은 Initial 패킷은 Initial 번호 공간에서 센다. 아직 Handshake 키가 없다. Initial 키의 입력인 버전별 salt와 클라이언트가 고른 목적지 연결 ID는 공개된 값이다.",
   },
   {
-    label: "Handshake 장부는 따로 셉니다",
+    label: "Handshake 번호는 따로 센다",
     summary: "Initial 2 ≠ Handshake 2",
-    note: "인증서와 Finished가 실리는 Handshake packet은 별도 장부에 번호를 매깁니다. 그래서 Initial packet 2와 Handshake packet 2는 같은 숫자여도 다른 장부의 항목입니다. 숫자 2만으로는 어느 packet인지 정해지지 않고, 장부와 함께 읽어야 한 항목이 됩니다.",
+    note: "인증서와 Finished를 담은 Handshake 패킷은 독립된 번호 공간을 쓴다. Initial의 2번과 Handshake의 2번은 별개의 패킷이다. 숫자와 번호 공간을 같이 읽어야 패킷을 식별할 수 있다.",
   },
   {
-    label: "0‑RTT와 1‑RTT는 한 장부를 나눕니다",
+    label: "0-RTT와 1-RTT는 번호를 함께 쓴다",
     summary: "Application Data 장부 1개",
-    note: "1‑RTT packet은 Application Data 장부를 씁니다. 재연결 변형에서 보내는 0‑RTT packet도 같은 장부를 공유합니다. 이 글의 사례는 0‑RTT를 쓰지 않는 새 연결이므로 1‑RTT packet만 이 장부에 들어갑니다.",
+    note: "1-RTT 패킷과 재연결 때 쓰는 0-RTT 패킷은 Application Data의 번호 공간을 공유한다. 이 글의 예시는 새 연결이라 여기에 1-RTT 패킷만 있다.",
   },
 ] as const;
 
@@ -39,8 +39,8 @@ export default function PacketNumberSpaceViz() {
   return (
     <SceneShell
       eyebrow="Packet-number space"
-      title="번호 장부 세 권이 따로 셉니다"
-      description="세로 칸 하나가 packet-number space 하나, 즉 독립된 번호 장부입니다. 칸마다 적은 PN 0·1·2(packet number)는 같은 숫자가 장부마다 다시 나올 수 있음을 보이려는 예시입니다(가정)."
+      title="패킷 번호를 세 공간에서 따로 센다"
+      description="세로 칸 하나가 독립된 패킷 번호 공간 하나다. PN 0·1·2는 같은 번호가 다른 칸에 다시 나타날 수 있음을 보여 주는 예다."
       ariaLabel="Initial, Handshake, Application Data 세 packet-number space와 같은 번호 2의 구분"
       scenes={SCENES}
       render={(active) => (

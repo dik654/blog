@@ -1,9 +1,9 @@
 import SceneShell from "./SceneShell";
 
 /**
- * 본문 대응: #comparison — FDIC 기본 한도는 예금자·가입 은행·소유권 범주를 기준으로 적용합니다.
- * 칸 하나 = 기준 셋의 한 조합 = 한도 25만 달러 하나. 예금자마다 판을 나눠 평면으로 그립니다.
- * 축의 은행 1·2, 범주 1·2, 예금자 A·B는 칸을 보이려는 자리 이름입니다.
+ * 본문 대응: #comparison — FDIC 기본 한도는 예금자·가입 은행·소유권 범주를 기준으로 적용한다.
+ * 칸 하나 = 기준 셋의 한 조합 = 한도 25만 달러 하나. 예금자마다 판을 나눠 평면으로 그린다.
+ * 축의 은행 1·2, 범주 1·2, 예금자 A·B는 칸을 보이려는 자리 이름이다.
  */
 type Cell = readonly [bank: 0 | 1, category: 0 | 1, depositor: 0 | 1];
 
@@ -18,12 +18,12 @@ interface Scene {
 }
 
 const SCENES: readonly Scene[] = [
-  { label: "칸 하나가 한도 하나", summary: "예금자 × 은행 × 범주", note: "미국 FDIC의 기본 한도 25만 달러는 예금자, 가입 은행, 소유권 범주를 기준으로 적용합니다. 그 한 조합이 칸 하나입니다.", base: [0, 0, 0], next: null, layout: "us" },
-  { label: "은행을 바꾸면", summary: "가로로 옮겨 새 칸", note: "예금자와 범주가 같아도 가입 은행이 다르면 옆 칸입니다.", base: [0, 0, 0], next: [1, 0, 0], layout: "us" },
-  { label: "소유권 범주를 바꾸면", summary: "위로 옮겨 새 칸", note: "같은 은행, 같은 예금자라도 소유권 범주가 다르면 위 칸입니다.", base: [0, 0, 0], next: [0, 1, 0], layout: "us" },
-  { label: "예금자가 다르면", summary: "옆 판으로 옮겨 새 칸", note: "같은 은행, 같은 범주라도 예금자가 다르면 오른쪽 판의 같은 자리입니다.", base: [0, 0, 0], next: [0, 0, 1], layout: "us" },
-  { label: "EU의 기준", summary: "예금자 × 은행 · 10만 유로", note: "EU의 10만 유로 보호도 해당 예금자와 은행을 기준으로 따집니다. 본문이 드는 기준이 둘이라 판마다 칸이 한 줄입니다.", base: [0, 0, 0], next: null, layout: "eu" },
-  { label: "칸 밖의 손실", summary: "펀드·주식·구조화증권", note: "자격을 갖춘 예금에 적용하는 제도라 같은 은행에서 산 펀드나 주식, 구조화증권의 시장 손실은 어느 칸에도 없습니다.", base: null, next: null, layout: "us", outside: true },
+  { label: "칸 하나가 한도 하나", summary: "예금자 × 은행 × 범주", note: "미국 FDIC의 기본 한도 25만 달러는 예금자, 가입 은행, 소유권 범주를 기준으로 적용한다. 그 한 조합이 칸 하나이다.", base: [0, 0, 0], next: null, layout: "us" },
+  { label: "은행을 바꾸면", summary: "가로로 옮겨 새 칸", note: "예금자와 범주가 같아도 가입 은행이 다르면 옆 칸이다.", base: [0, 0, 0], next: [1, 0, 0], layout: "us" },
+  { label: "소유권 범주를 바꾸면", summary: "위로 옮겨 새 칸", note: "같은 은행, 같은 예금자라도 소유권 범주가 다르면 위 칸이다.", base: [0, 0, 0], next: [0, 1, 0], layout: "us" },
+  { label: "예금자가 다르면", summary: "옆 판으로 옮겨 새 칸", note: "같은 은행, 같은 범주라도 예금자가 다르면 오른쪽 판의 같은 자리이다.", base: [0, 0, 0], next: [0, 0, 1], layout: "us" },
+  { label: "EU의 기준", summary: "예금자 × 은행 · 10만 유로", note: "EU의 10만 유로 보호도 해당 예금자와 은행을 기준으로 따진다. 본문이 드는 기준이 둘이라 판마다 칸이 한 줄인다.", base: [0, 0, 0], next: null, layout: "eu" },
+  { label: "칸 밖의 손실", summary: "펀드·주식·구조화증권", note: "자격을 갖춘 예금에 적용하는 제도라 같은 은행에서 산 펀드나 주식, 구조화증권의 시장 손실은 어느 칸에도 없다.", base: null, next: null, layout: "us", outside: true },
 ];
 
 const ACCENT = "#2563eb";
@@ -87,9 +87,9 @@ export default function DepositLatticeViz() {
   return (
     <SceneShell
       eyebrow="한도를 세는 칸"
-      title="기준 하나만 달라져도 한도를 세는 칸이 달라집니다"
-      description="왼쪽 판은 예금자 A, 오른쪽 판은 예금자 B입니다. 판 안의 가로는 은행, 세로는 소유권 범주입니다. 파란 칸이 처음 칸, 주황 칸이 옮겨 간 칸입니다."
-      note="은행 1·2, 범주 1·2, 예금자 A·B는 칸을 보이려는 자리 이름입니다. 소유권 범주의 실제 종류와 합산 세부는 제도 자료에서 확인해야 합니다."
+      title="어떤 기준에 따라 한도를 따로 계산할까?"
+      description="왼쪽 판은 예금자 A, 오른쪽 판은 예금자 B이다. 판 안의 가로는 은행, 세로는 소유권 범주이다. 파란 칸이 처음 칸, 주황 칸이 옮겨 간 칸이다."
+      note="은행 1·2, 범주 1·2, 예금자 A·B는 칸을 보이려는 자리 이름이다. 소유권 범주의 실제 종류와 합산 세부는 제도 자료에서 확인해야 한다."
       ariaLabel="예금자, 은행, 소유권 범주 세 기준이 만드는 한도 칸과 EU 기준, 칸 밖의 시장 손실"
       scenes={SCENES}
       render={(active) => {

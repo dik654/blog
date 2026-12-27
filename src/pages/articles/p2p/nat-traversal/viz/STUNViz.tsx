@@ -2,20 +2,20 @@ import StepViz from "@/components/ui/step-viz";
 
 const STEPS = [
   {
-    label: "Alice가 Binding Request를 보냅니다",
-    body: "10.0.0.5:5000에서 STUN server로 UDP request를 보냅니다. 96-bit transaction ID는 나중에 response를 이 request와 맞추는 표식입니다.",
+    label: "Alice가 Binding 요청을 보낸다",
+    body: "10.0.0.5:5000에서 STUN 서버로 UDP 요청을 보낸다. 응답을 이 요청과 맞출 때 96비트 트랜잭션 ID를 쓴다.",
   },
   {
-    label: "NAT가 source transport address를 바꿉니다",
-    body: "NAT A는 내부 주소를 203.0.113.5:40000으로 바꾸고 mapping state를 남깁니다. STUN server는 바뀐 source만 볼 수 있습니다.",
+    label: "NAT가 발신 주소를 바꾼다",
+    body: "NAT A는 내부 주소를 203.0.113.5:40000으로 바꾸고 대응 관계를 기록한다. STUN 서버에는 바뀐 발신 주소만 보인다.",
   },
   {
-    label: "Server가 관측한 주소를 돌려줍니다",
-    body: "Binding success response의 XOR-MAPPED-ADDRESS에는 203.0.113.5:40000이 들어갑니다. XOR는 주소를 비밀로 하는 암호가 아닙니다.",
+    label: "서버가 관측한 주소를 알려 준다",
+    body: "성공 응답의 XOR-MAPPED-ADDRESS에 203.0.113.5:40000이 들어간다. XOR 인코딩으로 주소를 숨길 수는 없다.",
   },
   {
-    label: "Alice가 server-reflexive candidate로 저장합니다",
-    body: "이 값은 그 STUN 목적지에서 본 관찰값입니다. Bob에게도 같은 mapping이 쓰이는지, Bob packet이 들어오는지는 아직 증명되지 않았습니다.",
+    label: "Alice가 서버 반사 후보로 기록한다",
+    body: "이 값은 해당 STUN 서버에서 관측한 주소다. Bob에게도 같은 주소로 보일지, Bob의 패킷이 들어올지는 아직 모른다.",
   },
 ] as const;
 

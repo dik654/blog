@@ -32,12 +32,12 @@ export default function PriceYieldCurveViz() {
   return (
     <div className="not-prose rounded-lg border border-border/70 bg-background p-4 sm:p-6">
       <p className="text-xs font-bold text-primary">
-        듀레이션은 접선이고, 실제 가격은 그 접선 위에 있습니다
+        듀레이션은 접선이고, 실제 가격은 그 접선 위에 있다
       </p>
       <p className="mt-1 text-xs leading-5 text-muted-foreground">
-        액면 {FACE}, 표면금리 {COUPON}%, 만기 {YEARS}년 채권의 가격입니다. x는
+        액면 {FACE}, 표면금리 {COUPON}%, 만기 {YEARS}년 채권의 가격이다. x는
         수익률, y는 가격이며 직선이 수익률 {BASE_Y * 100}% 지점의 듀레이션 근사,
-        곡선이 실제 가격입니다.
+        곡선이 실제 가격이다.
       </p>
       <div className="themed-mafs mt-4 min-w-0 overflow-x-auto">
         <Mafs height={240} preserveAspectRatio={false} viewBox={{ x: [-0.4, 13.2], y: [-22, 168], padding: 0 }}>
@@ -64,11 +64,11 @@ export default function PriceYieldCurveViz() {
       <p className="mt-3 text-xs leading-5 text-muted-foreground">
         이 채권의 수정 듀레이션은 약 {MODIFIED_DURATION.toFixed(1)}이므로 금리가
         1%포인트 오르면 가격이 약 {MODIFIED_DURATION.toFixed(1)}% 떨어진다고
-        읽습니다. 그런데 4%포인트가 오르면 직선 근사는{" "}
+        읽는다. 그런데 4%포인트가 오르면 직선 근사는{" "}
         {tangent(jumpY).toFixed(1)}을 가리키는데 실제 가격은{" "}
-        {price(jumpY).toFixed(1)}로 그보다 높습니다. 곡선이 아래로 볼록해서
+        {price(jumpY).toFixed(1)}로 그보다 높다. 곡선이 아래로 볼록해서
         생기는 이 차이를 볼록성이라 부르며, 손실은 근사보다 작고 이익은 더
-        크다는 방향으로 항상 유리하게 작용합니다.
+        크다는 방향으로 항상 유리하게 작용한다.
       </p>
     </div>
   );

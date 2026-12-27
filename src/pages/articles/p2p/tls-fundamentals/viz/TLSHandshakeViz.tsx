@@ -6,20 +6,20 @@ const C = ["#2563eb", "#059669", "#7c3aed", "#d97706"];
 
 const STEPS = [
   {
-    label: "브라우저가 이 연결에서 가능한 조건을 제안합니다",
-    body: "api.example 새 연결 사례입니다. TLS 1.3, AES-128-GCM/SHA-256, X25519 공개값, 서명 알고리즘을 ClientHello에 넣습니다.",
+    label: "브라우저가 연결 조건을 제안한다",
+    body: "api.example에 새로 연결한다. 브라우저가 ClientHello에 TLS 1.3, AES-128-GCM/SHA-256, X25519 공개값과 서명 알고리즘을 담아 보낸다.",
   },
   {
-    label: "서버가 하나를 고르고 같은 shared secret을 만듭니다",
-    body: "ServerHello가 AES-128-GCM/SHA-256과 X25519 공개값을 돌려줍니다. 양쪽은 공개값을 보내되 각자의 개인값은 보내지 않습니다.",
+    label: "양쪽이 같은 비밀값을 계산한다",
+    body: "서버가 ServerHello에 선택한 AES-128-GCM/SHA-256과 X25519 공개값을 담아 보낸다. 양쪽은 공개값만 주고받고 각자의 개인값은 보내지 않는다.",
   },
   {
-    label: "인증서 이름과 CertificateVerify를 따로 확인합니다",
-    body: "브라우저가 URL에서 만든 api.example과 subjectAltName의 DNS-ID를 맞춥니다. 이어서 인증서 공개키로 transcript 서명을 검증합니다.",
+    label: "서버 이름과 서명을 따로 확인한다",
+    body: "브라우저가 URL에서 얻은 api.example을 인증서 subjectAltName에 담긴 DNS-ID와 대조한다. 이어서 인증서 공개 키로 협상 기록의 서명인 CertificateVerify를 검증한다.",
   },
   {
-    label: "Finished가 같은 비밀과 같은 대화 상태를 확인합니다",
-    body: "서버 Finished를 검증하고 브라우저 Finished를 보냅니다. 이 확인이 끝난 뒤 application traffic secret으로 HTTP 레코드를 보호합니다.",
+    label: "Finished로 협상 결과를 확인한다",
+    body: "브라우저가 서버의 Finished를 검증한 뒤 자신의 Finished를 보낸다. 이렇게 비밀값과 협상 기록이 일치하는지 확인한 뒤 애플리케이션용 비밀값으로 HTTP 레코드를 보호한다.",
   },
 ] as const;
 

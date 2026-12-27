@@ -6,16 +6,16 @@ const C = ["#d97706", "#2563eb", "#059669", "#7c3aed"];
 
 const STEPS = [
   {
-    label: "PSK가 없는 새 연결도 Early Secret에서 시작합니다",
-    body: "이 사례에는 PSK가 없으므로 Hash.length만큼의 0을 입력합니다. Early Secret이 있다는 말이 곧 0-RTT를 쓴다는 뜻은 아닙니다.",
+    label: "PSK가 없어도 Early Secret을 만든다",
+    body: "이 예시는 PSK가 없으므로 해시 길이(Hash.length)만큼 0으로 채운 바이트를 입력한다. Early Secret은 0-RTT를 쓰지 않을 때도 만든다.",
   },
   {
-    label: "X25519 shared secret을 섞어 Handshake Secret을 만듭니다",
-    body: "Early Secret에서 만든 derived salt와 X25519 결과를 Extract합니다. 여기서 client/server handshake traffic secret이 갈라집니다.",
+    label: "X25519 결과로 Handshake Secret을 만든다",
+    body: "Early Secret에서 얻은 솔트와 X25519 공유 비밀값으로 Extract를 실행한다. 여기서 클라이언트와 서버의 핸드셰이크용 비밀값을 따로 만든다.",
   },
   {
-    label: "Master Secret에서 방향별 application secret을 가릅니다",
-    body: "c ap traffic과 s ap traffic은 서로 다른 label과 transcript를 사용합니다. 각 secret에서 다시 AEAD key와 IV를 따로 만듭니다.",
+    label: "전송 방향에 따라 비밀값을 나눈다",
+    body: "Master Secret에서 처음 만드는 두 비밀값에는 서버 Finished까지 같은 기록을 쓴다. 방향에 따라 c ap traffic과 s ap traffic으로 이름을 구분한다. 각 비밀값에서 다시 AEAD 키와 IV를 따로 만든다.",
   },
   {
     label: "KeyUpdate는 과거 키를 지우지만 현재 노출을 치료하지 못합니다",

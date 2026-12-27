@@ -3,82 +3,82 @@ import type { Article } from "../types";
 export const marketsArticles: Article[] = [
   {
     slug: "bond-pricing-and-yield-curve",
-    title: "채권 가격과 수익률은 같은 정보를 반대 방향으로 적은 것입니다",
+    title: "채권 가격과 수익률은 왜 반대로 움직일까?",
     subcategory: "markets-bond",
     sections: [
       {
         id: "overview",
-        title: "채권은 2편의 할인 식에 현금흐름을 꽂아 넣은 첫 사례입니다",
+        title: "2편에서 배운 할인으로 채권의 이자와 원금을 더한다",
       },
       {
         id: "cashflow-to-price",
-        title: "부품 1. 현금흐름이 적혀 있으면 가격은 계산의 결과입니다",
+        title: "1. 지급 날짜와 금액으로 오늘의 채권 가격을 구한다",
       },
       {
         id: "ytm",
-        title: "부품 2. 시장 가격을 식에 거꾸로 넣으면 수익률 하나가 나옵니다",
+        title: "2. 시장 가격에서 만기수익률을 거꾸로 찾는다",
         subsections: [
-          { id: "ytm-assumption", title: "만기수익률은 실제로 얻게 될 수익률이 아닙니다" },
+          { id: "ytm-assumption", title: "만기까지 보유해도 실현 수익률이 달라지는 이유" },
         ],
       },
       {
         id: "duration",
-        title: "부품 3. 가격이 얼마나 흔들릴지는 현금흐름의 무게중심이 정합니다",
+        title: "3. 금리가 움직일 때 어떤 채권의 값이 더 크게 바뀔까?",
         subsections: [
-          { id: "duration-use", title: "같은 만기라도 듀레이션은 다를 수 있습니다" },
+          { id: "duration-use", title: "만기가 같아도 듀레이션이 다른 채권" },
         ],
       },
       {
         id: "yield-curve",
-        title: "부품 4. 만기마다 금리가 다르므로 하나의 y로는 부족합니다",
+        title: "4. 만기가 다른 돈을 하나의 y로 할인해도 될까?",
         subsections: [
-          { id: "curve-shapes", title: "곡선이 뒤집히면 무엇을 읽어야 하는가" },
+          { id: "curve-shapes", title: "수익률 곡선이 뒤집히면 무엇을 알 수 있을까?" },
         ],
       },
       {
         id: "boundary",
-        title: "현금흐름이 적혀 있지 않은 청구권은 어떻게 값을 매길까요",
+        title: "받을 돈이 미리 정해지지 않은 주식의 값은 어떻게 구할까?",
       },
     ],
     component: () => import("@/pages/articles/markets/bond-pricing-and-yield-curve"),
   },
   {
     slug: "equity-claims-and-valuation",
-    title: "주주는 아무것도 약속받지 못한 대신 남는 것을 전부 갖습니다",
+    title: "보통주 주주는 마지막에 남은 몫을 받는다",
     subcategory: "markets-equity",
     sections: [
       {
         id: "overview",
-        title: "같은 회사에 걸린 청구권들이 순위대로 줄을 서 있습니다",
+        title: "같은 회사에 돈을 댄 사람들은 어떤 순서로 받을까?",
       },
       {
         id: "residual-claim",
-        title: "부품 1. 마지막 순위이면서 아래가 막혀 있다는 것이 핵심입니다",
+        title: "1. 주주 몫은 마지막에 정해지고 손실은 투자액에서 멈춘다",
       },
       {
         id: "leverage",
-        title: "부품 2. 같은 사업이라도 빚을 섞으면 주주 몫의 진폭이 커집니다",
+        title: "2. 빚을 내면 주주 수익률이 더 크게 움직이는 이유",
         subsections: [
           {
             id: "structure-neutrality",
-            title: "그렇다면 빚을 늘리는 것만으로 회사가 더 가치 있어질까요",
+            title: "빚만 늘려도 회사 가치가 높아질까?",
           },
         ],
       },
       {
         id: "ddm",
-        title: "부품 3. 적혀 있지 않은 현금흐름은 모양을 가정해야 합니다",
+        title: "3. 미리 정해지지 않은 배당을 할인하려면",
       },
       {
         id: "multiples",
-        title: "부품 4. 실무는 가정을 줄이는 대신 비교 대상을 빌려 씁니다",
+        title: "4. 비슷한 회사의 주가와 이익을 빌려 비교한다",
         subsections: [
-          { id: "multiple-traps", title: "배수를 비교할 때 자주 어긋나는 지점" },
+          { id: "multiple-traps", title: "주가와 이익은 누구의 몫이며 어느 시점의 값일까?" },
         ],
       },
       {
         id: "boundary",
-        title: "분자를 다뤘으니 남은 것은 분모입니다",
+        title: "배당을 추정해도 요구 수익률은 따로 구해야 한다",
       },
     ],
     component: () => import("@/pages/articles/markets/equity-claims-and-valuation"),
@@ -87,21 +87,21 @@ export const marketsArticles: Article[] = [
     slug: "financial-products-and-claims",
     title: "금융상품은 누가 언제 무엇을 지급하는지로 구별한다",
     subcategory: "markets-products",
-    sections: [{"id": "overview", "title": "1. 상품 이름보다 내가 받을 권리부터 읽습니다"}, {"id": "black-box", "title": "2. 판매한 사람과 실제로 갚는 사람이 다를 수 있습니다"}, {"id": "case", "title": "3. 1000만 원을 맡긴 경우와 1000만 원을 빌린 경우를 비교합니다"}, {"id": "picture", "title": "4. 계약에서 지급 조건과 출구를 찾습니다"}, {"id": "need", "title": "5. 돈이 필요한 시점과 떠안을 위험이 다르기 때문에 상품이 갈립니다"}, {"id": "names", "title": "6. 상품 이름을 지급 구조에 대응시킵니다"}, {"id": "mechanism", "title": "7. 같은 연 6%라도 갚는 일정에 따라 총이자가 다릅니다"}, {"id": "source", "title": "8. 원금 보장이라는 문구도 지급자의 약속입니다"}, {"id": "comparison", "title": "9. 예금 보호는 같은 창구의 모든 상품에 붙지 않습니다"}, {"id": "limits", "title": "10. 배당률과 약정금리만으로 위험을 줄 세울 수 없습니다"}],
+    sections: [{"id": "overview", "title": "1. 같은 창구에서 가입해도 받을 권리는 다르다"}, {"id": "black-box", "title": "2. 상품을 판 곳이 돈도 갚을까?"}, {"id": "case", "title": "3. 1000만 원을 맡길 때와 1000만 원을 빌릴 때"}, {"id": "picture", "title": "4. 계약서에서 만기와 중도 해지 조건을 찾는다"}, {"id": "need", "title": "5. 생활비와 사고 비용은 언제 필요할까?"}, {"id": "names", "title": "6. 예금부터 연금까지 돈을 지급하는 조건"}, {"id": "mechanism", "title": "7. 연 6%로 빌려도 갚는 일정에 따라 총이자가 달라진다"}, {"id": "source", "title": "8. 원금을 주겠다는 약속은 누가 지킬까?"}, {"id": "comparison", "title": "9. 예금보호 한도를 적용할 때 합쳐서 세는 돈"}, {"id": "limits", "title": "10. 배당률이나 약정금리만으로 위험을 비교하기 어려운 이유"}],
     component: () => import("@/pages/articles/markets/financial-products-and-claims"),
   },
   {
     slug: "funds-etfs-and-etns",
-    title: "ETF와 ETN은 거래 화면이 비슷해도 손에 쥔 청구권이 다르다",
+    title: "ETF 한 좌와 ETN 한 장을 사면 각각 어떤 권리가 생길까?",
     subcategory: "markets-products",
-    sections: [{"id": "overview", "title": "1. 같은 숫자를 따라가는 상품도 받을 돈의 근거가 다릅니다"}, {"id": "black-box", "title": "2. 돈을 내는 사람과 돈을 보관하는 곳을 나눕니다"}, {"id": "case", "title": "3. 1만 원어치 자산을 1만100원에 삽니다"}, {"id": "picture", "title": "4. 한 좌의 가치와 체결 가격은 서로 다른 곳에서 정해집니다"}, {"id": "need", "title": "5. 보관과 거래를 분리해야 작은 돈도 여러 자산에 닿습니다"}, {"id": "names", "title": "6. 모은 재산의 지분과 발행자의 채무를 구별합니다"}, {"id": "mechanism", "title": "7. 100원의 괴리는 거래할 수 있을 때 줄어듭니다"}, {"id": "source", "title": "8. 공식 ETF 설명은 보유 자산의 지분을 말합니다"}, {"id": "comparison", "title": "9. 발행자 약속과 일일 목표를 원문에서 읽습니다"}, {"id": "limits", "title": "10. 좋은 지수라도 비싼 체결과 급한 환매는 수익을 깎습니다"}],
+    sections: [{"id": "overview", "title": "1. 같은 지수를 따라가도 돌려받을 돈은 다를 수 있다"}, {"id": "black-box", "title": "2. 자산을 나눠 갖는 경우와 지급을 약속받는 경우"}, {"id": "case", "title": "3. 1만 원어치 자산을 1만100원에 사면 수익률은 얼마일까?"}, {"id": "picture", "title": "4. 한 좌의 자산 가치와 거래가격은 어디에서 정해질까?"}, {"id": "need", "title": "5. 여러 회사의 주식을 한꺼번에 담는 이유"}, {"id": "names", "title": "6. ETF의 지분과 ETN의 지급 청구권"}, {"id": "mechanism", "title": "7. 100원의 가격 차이는 언제 줄어들까?"}, {"id": "source", "title": "8. 미국 SEC가 설명하는 ETF 한 좌의 의미"}, {"id": "comparison", "title": "9. ETN의 발행자와 레버리지 ETF의 하루 목표"}, {"id": "limits", "title": "10. 지수가 그대로여도 매매 가격과 비용이 수익을 바꾼다"}],
     component: () => import("@/pages/articles/markets/funds-etfs-and-etns"),
   },
   {
     slug: "securitization-and-tranches",
-    title: "유동화는 대출의 현금흐름을 옮기고 손실을 받는 순서를 나눈다",
+    title: "대출을 유동화하면 누가 먼저 돈을 받고 누가 먼저 잃을까?",
     subcategory: "markets-products",
-    sections: [{"id": "overview", "title": "1. 미래에 들어올 대출 상환액을 오늘의 자금으로 바꿉니다"}, {"id": "black-box", "title": "2. 돈을 빌린 사람과 최종 투자자 사이에 별도 장부가 놓입니다"}, {"id": "case", "title": "3. 100억 원을 70·20·10으로 나눕니다"}, {"id": "picture", "title": "4. 권리의 이전과 지급 순서를 따로 확인합니다"}, {"id": "need", "title": "5. 안전한 몫을 원하는 사람과 먼저 손실을 받을 사람이 만납니다"}, {"id": "names", "title": "6. 유동화와 트랜치는 재산과 순서를 가리킵니다"}, {"id": "mechanism", "title": "7. 손실 15억 원과 35억 원이 어디에 닿는지 계산합니다"}, {"id": "source", "title": "8. 원문은 세 지급 순서를 실제 구조로 설명합니다"}, {"id": "comparison", "title": "9. 위험 보유 규칙은 지급 보증과 다릅니다"}, {"id": "limits", "title": "10. 많이 묶어도 같은 충격에 함께 무너지면 선순위까지 닿습니다"}],
+    sections: [{"id": "overview", "title": "1. 앞으로 받을 대출 상환금으로 지금 자금을 마련하는 법"}, {"id": "black-box", "title": "2. 대출을 갚는 사람과 투자자 사이에서 누가 돈을 받을까?"}, {"id": "case", "title": "3. 원금 100억 원을 70·20·10으로 나누면 누가 먼저 잃을까?"}, {"id": "picture", "title": "4. 돈을 받을 권리와 지급 순서는 서로 다른 계약 조건이다"}, {"id": "need", "title": "5. 먼저 손실을 감수하는 쪽이 더 높은 수익을 기대하는 이유"}, {"id": "names", "title": "6. 대출을 증권으로 바꾸는 유동화와 순위별 몫인 트랜치"}, {"id": "mechanism", "title": "7. 손실이 15억 원에서 35억 원으로 늘면 누가 더 잃을까?"}, {"id": "source", "title": "8. IMF가 설명한 세 순위에 손실을 나눠 본다"}, {"id": "comparison", "title": "9. 위험을 일부 보유하면 투자자의 원금도 보장될까?"}, {"id": "limits", "title": "10. 여러 대출이 동시에 부실해지면 선순위도 손실을 본다"}],
     component: () => import("@/pages/articles/markets/securitization-and-tranches"),
   },
   {

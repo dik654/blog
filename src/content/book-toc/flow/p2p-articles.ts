@@ -47,4 +47,38 @@ export const P2P_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>> = {
       { target: "limits" },
     ],
   },
+  "nat-traversal": {
+    scenes: [
+      { target: "overview" },
+      { target: "stun" },
+      { target: "turn" },
+      { target: "ice" },
+      { target: "hole-punching" },
+    ],
+  },
+  "tls-fundamentals": {
+    scenes: [
+      { target: "overview" },
+      { target: "handshake" },
+      { target: "key-schedule" },
+      { target: "record-protocol" },
+    ],
+  },
+  "quic-fundamentals": {
+    scenes: [
+      { target: "overview" },
+      { target: "handshake" },
+      { target: "streams" },
+      { target: "migration" },
+      { target: "security" },
+    ],
+  },
+  "gossip-fundamentals": {
+    scenes: [
+      { target: "overview" },
+      { target: "protocols" },
+      { target: "gossipsub" },
+      { target: "reliability" },
+    ],
+  },
 };

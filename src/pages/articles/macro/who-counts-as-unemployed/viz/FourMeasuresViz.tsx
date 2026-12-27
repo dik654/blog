@@ -4,10 +4,10 @@ import VizFrame from "@/components/viz/VizFrame";
 
 /** 본문 대응: four-measures 절 — LU1~LU4. 정의는 19차 ICLS 결의 73항 (c) */
 const SCENES = [
-  "LU1은 실업자만 셉니다",
-  "LU2는 더 일하고 싶은 사람을 더합니다",
-  "LU3은 찾기를 그만둔 사람을 더합니다",
-  "LU4는 셋을 다 더합니다",
+  "LU1은 분자에 실업자만 넣는다",
+  "LU2는 일하는 시간이 모자란 사람도 센다",
+  "LU3은 잠재 노동력도 센다",
+  "LU4는 세 집단을 모두 더한다",
 ] as const;
 
 /** 앞 그림과 같은 100명 보기 */
@@ -51,18 +51,18 @@ export default function FourMeasuresViz() {
   const pct = (m.num / m.den) * 100;
 
   const NOTES = [
-    `가장 널리 쓰이는 숫자입니다. 세 조건을 다 통과한 ${UNEMPLOYED}명을, 일하는 사람 ${EMPLOYED}명과 더한 ${LF}명으로 나눕니다. ${pct.toFixed(1)}%입니다.`,
-    `일은 하고 있지만 시간이 모자라 더 일하고 싶은 ${UNDER_HOURS}명을 분자에 더합니다. 이 사람들은 LU1에서는 일하는 사람으로만 세어졌습니다. 분모는 그대로여서 ${pct.toFixed(1)}%가 됩니다.`,
-    `일하고 싶지만 찾기를 그만두었거나 당장은 어려운 ${POTENTIAL}명을 더합니다. 이들은 LU1의 세 문 가운데 하나에서 빠졌던 사람들입니다. 분모도 함께 늘어 ${EXT_LF}명이 되고 ${pct.toFixed(1)}%가 됩니다.`,
-    `셋을 다 더하면 ${pct.toFixed(1)}%입니다. 같은 사람들을 같은 주에 세었는데 숫자가 ${((MEASURES[0].num / MEASURES[0].den) * 100).toFixed(1)}%에서 ${pct.toFixed(1)}%까지 벌어집니다. 어느 것이 맞는 숫자냐가 아니라 무엇을 묻고 있느냐의 문제입니다.`,
+    `가장 널리 쓰이는 지표다. 세 조건에 맞는 실업자 ${UNEMPLOYED}명을 취업자 ${EMPLOYED}명과 합친 ${LF}명으로 나누면 ${pct.toFixed(1)}%다.`,
+    `취업자 중 시간이 모자라 더 일하고 싶은 사람 ${UNDER_HOURS}명을 분자에 더한다. 이 사람들은 LU1에서는 취업자로만 집계됐다. 분모는 그대로라 ${pct.toFixed(1)}%가 된다.`,
+    `구직을 멈췄지만 일하고 싶고 지금 가능한 사람이나 구직했어도 당장 시작하기 어려운 사람 ${POTENTIAL}명을 더한다. 실업자의 세 조건 중 하나가 맞지 않은 집단이다. 분모도 ${EXT_LF}명으로 늘어 ${pct.toFixed(1)}%다.`,
+    `세 집단을 모두 더하면 ${pct.toFixed(1)}%다. 같은 사람들을 같은 주에 세어도 ${((MEASURES[0].num / MEASURES[0].den) * 100).toFixed(1)}%에서 ${pct.toFixed(1)}%까지 차이가 난다. 어느 지표를 읽을지는 무엇이 궁금한지에 달렸다.`,
   ] as const;
 
   return (
     <VizFrame
       eyebrow="네 가지 숫자"
-      title="같은 주의 같은 사람들에서 네 가지 숫자가 나옵니다"
-      description="분자에 누구를 넣고 분모를 무엇으로 두느냐에 따라 달라지며, 국제 기준은 넷 중 하나만 쓰지 말라고 적어 두었습니다."
-      note="LU1~LU4의 정의는 19차 ICLS 결의 73항 (c)입니다. 100명 보기는 설명을 위해 만든 것입니다."
+      title="같은 주에 같은 사람들을 세어도 네 지표는 다르다"
+      description="분자와 분모에 누구를 넣는지가 다르다. 국제 기준은 넷 중 둘 이상을 함께 보도록 한다."
+      note="LU1~LU4의 정의는 19차 ICLS 결의 73항 (c)에 있다. 100명은 설명을 위해 만든 예다."
     >
       <div
         id={scenes.playbackId}
@@ -134,7 +134,7 @@ export default function FourMeasuresViz() {
                 {m.id} = {m.num} ÷ {m.den} = {pct.toFixed(1)}%
               </text>
               <text x={20} y={192} fontSize={7.5} fill={MUTED}>
-                어느 것이 맞느냐가 아니라 무엇을 묻고 있느냐의 문제입니다
+                무엇이 궁금한지에 따라 읽을 지표를 고른다
               </text>
             </svg>
           </div>

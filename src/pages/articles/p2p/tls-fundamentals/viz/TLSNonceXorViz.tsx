@@ -17,19 +17,19 @@ const hex = (value: number) => value.toString(16).padStart(2, "0");
 
 const SCENES = [
   {
-    label: "방향별 고정 IV는 12바이트입니다",
+    label: "서버가 쓰는 고정 IV는 12바이트다",
     summary: "IV = 12B (값은 가정)",
-    note: "서버 쓰기 방향 traffic secret에서 파생한 IV입니다. 16진수 값은 설명용 가정이며, 같은 traffic key 아래에서는 레코드마다 바뀌지 않습니다.",
+    note: "서버에서 클라이언트로 보내는 방향의 비밀값에서 얻은 IV다. 16진수 값은 설명을 위한 예시다. 같은 키를 쓰는 동안에는 레코드가 바뀌어도 IV는 그대로다.",
   },
   {
-    label: "순번 5를 64비트로 쓰고 왼쪽을 0으로 채웁니다",
+    label: "순번 5의 왼쪽을 0으로 채운다",
     summary: "4B 0 채움 + 8B 순번",
-    note: "순번은 64비트(8바이트) network byte order로 쓰고, IV가 12바이트이므로 왼쪽에 0 바이트 4개를 붙입니다. i=5는 0부터 센 여섯 번째 레코드입니다.",
+    note: "순번은 네트워크 바이트 순서로 64비트(8바이트)에 적는다. 12바이트 IV와 길이를 맞추려면 왼쪽에 0 바이트 4개를 붙인다. 순번은 0부터 세므로 i=5가 여섯 번째 레코드다.",
   },
   {
-    label: "XOR하면 순번이 닿는 바이트만 바뀝니다",
+    label: "이 예시에서 XOR하면 끝 바이트만 바뀐다",
     summary: `0x${hex(IV[IV_LEN - 1])} ⊕ 0x05 = 0x${hex(NONCE[IV_LEN - 1])}`,
-    note: "0과 XOR한 바이트는 IV 그대로이고 마지막 바이트만 바뀝니다. 아래 줄처럼 레코드마다 다른 nonce가 나오며, i=0의 nonce는 IV 자체입니다.",
+    note: "0과 XOR한 바이트는 IV와 같고 마지막 바이트만 바뀐다. 레코드마다 다른 논스가 나오고 순번 i=0에서는 IV 자체가 논스다.",
   },
   {
     label: "순번만 되돌리고 같은 키를 쓰면 nonce가 겹칩니다",
@@ -70,8 +70,8 @@ export default function TLSNonceXorViz() {
   return (
     <SceneShell
       eyebrow="레코드 nonce"
-      title="여섯 번째 레코드의 nonce를 바이트 단위로 만들어 봅니다"
-      description="칸 하나가 1바이트(16진수 두 자리)입니다. IV 값은 설명용 가정이고, 순번 5와 12바이트 길이는 본문의 사례입니다. nonce는 같은 key 아래에서 반복되면 안 되는 레코드별 입력값입니다."
+      title="여섯 번째 레코드의 논스를 구한다"
+      description="한 칸은 1바이트로 16진수 두 자리에 해당한다. IV의 값은 설명을 위해 정했다. 순번 5와 길이 12바이트는 본문과 같다. 논스는 같은 키를 쓸 때 레코드마다 달라야 하는 값이다."
       ariaLabel="12바이트 IV와 왼쪽 0 채움한 순번 5를 XOR해 nonce를 만드는 과정"
       scenes={SCENES}
       render={(active) => {

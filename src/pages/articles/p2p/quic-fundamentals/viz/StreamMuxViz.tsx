@@ -3,16 +3,16 @@ import StepViz from "@/components/ui/step-viz";
 
 const STEPS = [
   {
-    label: "두 stream은 각자 offset 장부를 가집니다",
-    body: "Stream 0은 대화 텍스트, stream 4는 미리보기 데이터입니다. 각 stream 안에서는 순서를 지키지만 두 stream 사이의 전달 순서는 독립적입니다.",
+    label: "스트림마다 바이트 위치를 따로 센다",
+    body: "스트림 0은 대화 내용, 스트림 4는 미리보기다. 각 스트림 안에서는 순서를 지키고 두 스트림 사이의 전달 순서는 독립적으로 정한다.",
   },
   {
-    label: "Packet 18 손실은 stream 0에 빈 구간을 만듭니다",
-    body: "Stream 0의 offset 100–199만 비어 있습니다. Stream 4의 연속된 0–299 bytes는 application에 전달할 수 있습니다.",
+    label: "패킷 18이 사라져 스트림 0의 한 구간이 빈다",
+    body: "스트림 0의 100~199번만 비어 있다. 스트림 4에서 연속으로 온 0~299번 바이트는 앱에 바로 넘길 수 있다.",
   },
   {
-    label: "Packet 25가 빈 offset을 채우면 stream 0도 이어집니다",
-    body: "같은 stream bytes를 새 packet number에 실어 보냅니다. 두 stream은 독립 전달되지만 congestion window와 MAX_DATA는 공유합니다.",
+    label: "패킷 25가 빈 구간을 채우면 스트림 0도 이어진다",
+    body: "같은 위치의 바이트를 새 패킷 번호로 보낸다. 스트림별 전달은 독립적이어도 혼잡 윈도와 MAX_DATA는 공유한다.",
   },
 ] as const;
 

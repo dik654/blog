@@ -3,20 +3,20 @@ import StepViz from "@/components/ui/step-viz";
 
 const STEPS = [
   {
-    label: "Initial protection은 공개 입력에서 나옵니다",
-    body: "Version salt와 client DCID를 아는 누구나 Initial key를 계산할 수 있습니다. Wire obfuscation은 되지만 서버 인증이나 비밀 통신의 근거는 아닙니다.",
+    label: "Initial 단계의 보호에는 공개된 입력을 쓴다",
+    body: "버전별 salt와 클라이언트의 목적지 연결 ID는 공개된 값이다. Initial 패킷의 형식을 가릴 수 있지만 서버 인증이나 비밀 통신의 근거로 삼을 수는 없다.",
   },
   {
-    label: "Handshake protection이 인증서와 Finished를 운반합니다",
-    body: "TLS shared secret에서 나온 key로 보호합니다. 인증서 이름·서명·Finished 검증이 끝나야 peer와 transcript가 인증됩니다.",
+    label: "Handshake 패킷으로 인증서와 Finished를 받는다",
+    body: "TLS 공유 비밀에서 얻은 키를 쓴다. 인증서 이름과 서명, Finished 검증을 마쳐야 상대와 핸드셰이크 기록을 인증할 수 있다.",
   },
   {
-    label: "1-RTT protection이 application frame을 보호합니다",
-    body: "Payload는 AEAD로, packet number와 선택된 header bit는 별도 header-protection key로 가립니다. Tag 실패는 fail closed입니다.",
+    label: "1-RTT 단계에서 응용 프레임을 보호한다",
+    body: "내용은 AEAD로 보호하고 패킷 번호와 헤더 일부는 별도 헤더 보호 키로 가린다. 태그 검증에 실패하면 앱에 넘기지 않는다.",
   },
   {
-    label: "길이·시각·IP path는 여전히 관측됩니다",
-    body: "Header protection은 traffic-analysis 방어 전체가 아닙니다. Observer는 datagram size와 timing, endpoint address 변화를 계속 볼 수 있습니다.",
+    label: "길이와 전송 시각, IP 경로는 남는다",
+    body: "헤더를 보호해도 데이터그램 크기와 전송 시점, 접속 주소 변화까지 숨길 수는 없다.",
   },
 ] as const;
 

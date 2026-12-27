@@ -1,4 +1,4 @@
-/** 꺾인 선과 끝 화살촉을 함께 그립니다. 마지막 구간의 방향으로 촉을 돌립니다. */
+/** 꺾인 선과 끝 화살촉을 함께 그린다. 마지막 구간의 방향으로 촉을 돌린다. */
 export default function ArrowPath({
   points,
   color,

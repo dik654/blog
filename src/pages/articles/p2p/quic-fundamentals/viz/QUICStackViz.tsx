@@ -3,20 +3,20 @@ import StepViz from "@/components/ui/step-viz";
 
 const STEPS = [
   {
-    label: "앱의 바이트를 STREAM frame으로 자릅니다",
-    body: "대화 텍스트의 stream 0 · offset 100–199를 STREAM frame에 넣습니다. Stream 위치는 packet 번호와 별개의 좌표입니다.",
+    label: "앱의 바이트를 STREAM 프레임에 담는다",
+    body: "대화 내용을 담은 스트림 0에서 100~199번을 프레임에 넣는다. 스트림 안에서의 위치는 패킷 번호와 별개다.",
   },
   {
-    label: "Frame을 packet 18에 넣고 보호합니다",
-    body: "Packet number 18과 control frame을 묶고 TLS에서 파생한 key로 payload와 선택된 header bit를 보호합니다.",
+    label: "프레임을 패킷 18에 넣고 보호한다",
+    body: "패킷 번호 18을 붙이고 제어 프레임을 함께 담는다. TLS에서 얻은 키로 패킷 내용과 헤더 일부를 보호한다.",
   },
   {
-    label: "UDP는 완성된 datagram을 전달할 뿐입니다",
-    body: "Kernel의 UDP는 IP·port demultiplexing과 checksum 경계를 제공합니다. ACK·재조립·loss 판단은 QUIC endpoint의 상태입니다.",
+    label: "UDP가 데이터그램을 전달한다",
+    body: "커널의 UDP는 IP와 포트로 수신 대상을 구분하고 체크섬을 검사한다. ACK와 재조립, 손실 판단은 QUIC이 맡는다.",
   },
   {
-    label: "손실된 frame은 새 packet 25에 다시 싣습니다",
-    body: "Packet 18의 암호문과 번호를 재사용하지 않습니다. ACK와 timer로 손실을 판단한 뒤 필요한 stream bytes를 새로운 packet number로 보냅니다.",
+    label: "손실된 정보를 새 패킷 25에 싣는다",
+    body: "ACK와 타이머로 손실을 판단한 뒤 필요한 바이트를 새 번호로 보낸다. 패킷 18의 암호문과 번호는 다시 쓰지 않는다.",
   },
 ] as const;
 

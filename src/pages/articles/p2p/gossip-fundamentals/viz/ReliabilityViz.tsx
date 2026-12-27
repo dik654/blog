@@ -2,20 +2,20 @@ import StepViz from "@/components/ui/step-viz";
 
 const STEPS = [
   {
-    label: "먼저 값싼 frame·size·topic 제한을 확인합니다",
-    body: "너무 큰 RPC, 모르는 topic, 허용 범위를 넘은 IHAVE 같은 입력은 비싼 signature·application validation 전에 거절합니다.",
+    label: "먼저 프레임과 크기, 주제 제한을 확인한다",
+    body: "너무 큰 RPC와 모르는 주제, 한도를 넘은 IHAVE를 먼저 거절한다. 서명과 응용 규칙 검사는 그 뒤에 한다.",
   },
   {
-    label: "Message ID가 seen cache에 있는지 확인합니다",
-    body: "m42를 이미 처리했다면 duplicate로 끝냅니다. Cache 보존 기간은 local memory와 duplicate work를 맞바꾸는 정책이지 network-wide TTL 보장이 아닙니다.",
+    label: "이미 처리한 메시지 ID인지 확인한다",
+    body: "m42를 이미 처리했다면 중복으로 판단하고 끝낸다. ID를 기억할 기간은 노드마다 메모리와 중복 처리 비용을 고려해 정한다. 네트워크 전체에 적용하는 유효 기간과는 다르다.",
   },
   {
-    label: "Signature와 application rule로 본문을 검증합니다",
-    body: "처음 본 m42라도 유효하다는 뜻은 아닙니다. Invalid outcome은 전파 전에 거절하고 validator reason·CPU·queue time을 기록합니다.",
+    label: "서명과 응용 규칙으로 본문을 검사한다",
+    body: "m42를 처음 봐도 검증해야 한다. 검증에 실패하면 전파하지 않는다. 거절 이유와 CPU 시간, 대기 시간을 기록한다.",
   },
   {
-    label: "관측 결과를 score component와 action으로 연결합니다",
-    body: "Invalid delivery 같은 component가 decay·weight를 거쳐 local peer score에 반영됩니다. Mesh prune, gossip 차단, graylist는 서로 다른 threshold action입니다.",
+    label: "관측한 행동을 점수와 조치에 반영한다",
+    body: "유효하지 않은 메시지를 보낸 기록 등에 가중치와 시간에 따른 감소율을 적용한다. 연결망에서 제외할 때와 소식 전달을 막을 때, 메시지를 무시할 때의 임계값이 다르다.",
   },
 ] as const;
 

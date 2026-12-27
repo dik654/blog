@@ -12,67 +12,55 @@ export default function GossipFundamentalsArticle() {
     <>
       <section id="overview" className="mb-16 scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Gossip은 중복을 없애는 기술이 아니라 중복을 써서 단일 경로 의존을
-          줄이는 기술입니다
+          같은 소식이 여러 길로 오면 무엇이 좋을까?
         </h2>
-        <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <p>
-            <strong>
-              각 node가 일부 peer에게 반복해서 소식을 넘기면 같은 message가 겹쳐
-              도착하는 대신, 한 연결이 끊겨도 다른 길이 남습니다.
-            </strong>{" "}
-            모든 peer에게 곧바로 보내는 flooding은 빠르지만 송신량과 중복이
-            큽니다. 하나의 spanning tree는 효율적이지만 tree link가 끊기면 하위
-            경로가 막힙니다. Gossip은 두 극단 사이에서 fanout·round·복구 경로를
-            조절하는 protocol family입니다.
-          </p>
-          <p>
-            이 글에서는 여덟 node <code>P0…P7</code>의 <code>blocks</code>{" "}
-            topic에 message ID <code>m42</code> 하나가 퍼지는 사례만 따라갑니다.
-            P0가 publisher이고 설명용 fanout은 2입니다. GossipSub 장면에서는
-            P0의 mesh를 P1·P2·P3, non-mesh peer를 P4·P5로 둡니다. 이 숫자는
-            이해를 위한 fixture이지 권장 default가 아닙니다.
-          </p>
-          <p>
-            먼저 push의 확률적 전파를 보고, 누가 살아 있는지
-            <em>membership</em>, 누구와 연결할지 <em>overlay</em>, 어떤
-            message를 보낼지 <em>broadcast</em>의 책임을 나눕니다. 그 뒤
-            GossipSub의 full-message mesh path와 IHAVE/IWANT 보조 path,
-            validation·peer scoring을 같은 m42로 추적합니다.
-          </p>
-        </div>
         <div className="not-prose my-8">
           <EpidemicViz />
         </div>
+        <div className="prose prose-neutral max-w-none dark:prose-invert">
+          <p>
+            <strong>
+              파일 한 조각을 받을 수 있다는 소식을 누가 알려 줄까? 가십(gossip) 방식에서는 각 노드가 일부 이웃에게 거듭 소식을 전한다. 같은 메시지를 두 번 받을 수도 있지만 한 연결이 끊겨도 다른 길이 남는다.
+            </strong>{" "}
+            아는 이웃 모두에게 바로 보내는 플러딩(flooding)은 빠른 만큼 송신량과 중복이 많다. 모두를 잇는 트리 하나를 쓰면 효율적이지만 중간 연결이 끊기면 그 아래로 소식이 가지 않는다. 가십 계열 프로토콜은 한 번에 알릴 이웃 수와 반복 횟수, 누락을 복구할 경로를 조절한다.
+          </p>
+          <p>
+            여덟 노드 P0부터 P7까지가 <code>blocks</code>라는 주제를 구독한다. P0가 발행한 메시지의 ID는 <code>m42</code>다. 예시에서는 한 번에 고르는 이웃 수(fanout)를 2로 정한다. 뒤의 GossipSub 예시에서는 P0와 본문을 직접 주고받는 연결망(mesh)에 P1·P2·P3을 두고 P4·P5는 바깥에 둔다. 모두 설명용 값이다.
+          </p>
+          <p>
+            먼저 소식을 아는 쪽이 먼저 보내는 방식(push)에서 소식이 어떻게 퍼지는지 살핀다. 이어 누가 응답하는지 확인하는 일과 누구와 연결할지 정하는 일, 메시지를 퍼뜨리는 일을 구분한다. 마지막으로 GossipSub에서 m42의 본문을 직접 보내거나 IHAVE와 IWANT로 빠진 본문을 요청하는 과정, 메시지 검증과 이웃별 점수 계산을 살펴본다.
+          </p>
+        </div>
         <ExplainedFormula
-          question="Fanout f인 random-contact push 모델에서 다음 round의 informed 비율을 어떻게 근사할까?"
-          idea="현재 informed node가 각각 f명을 균등하게 고른다고 두고, 아직 모르는 node 가운데 한 번도 선택되지 않을 몫을 평균장으로 근사합니다."
+          question="이웃을 f곳씩 고르면 다음 차례에는 얼마나 많은 노드가 소식을 알까?"
+          idea="소식을 아는 노드가 각각 f곳을 균등하게 고른다고 가정한다. 소식을 모르는 노드 중 한 번도 선택받지 못할 비율을 평균장 모형으로 어림한다."
           formula={String.raw`i_{t+1}\approx 1-(1-i_t)e^{-f i_t}`}
+          mobileFormula={String.raw`\begin{gathered}p_t=e^{-f i_t}\\i_{t+1}\approx1-(1-i_t)p_t\end{gathered}`}
           annotatedFormula={String.raw`i_{t+1}\approx 1-\underbrace{(1-i_t)}_{\text{아직 모르는 비율}}\underbrace{e^{-f i_t}}_{\text{f번 push를 모두 못 받을 근사 확률}}`}
           operations={[
             {
               expression: String.raw`(1-i_t)`,
-              annotation: ["round t에 아직 m42를 모르는", "node의 비율"],
+              annotation: ["t번째에 아직 m42를 모르는 노드의 비율이다"],
             },
             {
               expression: String.raw`f i_t`,
               annotation: [
-                "informed 비율에 node당 fanout을 곱해",
-                "한 node가 받는 평균 접촉 강도를 만듭니다",
+                "소식을 아는 비율에 한 노드가 고르는 이웃 수를 곱한다",
+                "노드 하나가 평균 몇 번 연락을 받는지 나타낸다",
               ],
             },
             {
               expression: String.raw`e^{-f i_t}`,
               annotation: [
-                "큰 균등 모집단에서 특정 uninformed node가",
-                "한 번도 선택되지 않을 확률의 평균장 근사",
+                "큰 집단에서 이웃을 고르게 고른다고 가정한다",
+                "모르는 노드 하나가 한 번도 선택되지 않을 확률을 어림한다",
               ],
             },
             {
               expression: String.raw`1-(1-i_t)e^{-f i_t}`,
               annotation: [
-                "여전히 모르는 비율을 1에서 빼",
-                "다음 round informed 비율을 얻습니다",
+                "여전히 모르는 비율을 1에서 뺀다",
+                "다음 차례에 소식을 아는 비율을 얻는다",
               ],
             },
           ]}
@@ -80,55 +68,52 @@ export default function GossipFundamentalsArticle() {
             {
               symbol: "i_t",
               name: "Informed fraction",
-              description: "round t에 m42를 아는 node의 비율",
+              description: "t번째에 m42를 아는 노드의 비율이다.",
             },
             {
               symbol: "f",
               name: "Fanout",
-              description: "각 informed node가 한 round에 고르는 peer 수",
+              description: "소식을 아는 각 노드가 한 차례에 고르는 이웃 수다.",
             },
             {
               symbol: "1-i_t",
               name: "Uninformed fraction",
-              description: "아직 m42를 모르는 node의 비율",
+              description: "아직 m42를 모르는 노드의 비율이다.",
             },
             {
               symbol: "e^{-f i_t}",
               name: "No-push approximation",
               description:
-                "큰 균등 모집단에서 한 uninformed node가 push를 못 받을 확률의 근사",
+                "큰 집단에서 균등하게 고를 때 소식을 모르던 노드가 한 번도 연락을 받지 못할 확률의 근삿값이다.",
             },
           ]}
           assumptions={[
-            "충분히 큰 모집단, 균등하고 독립적인 peer 선택, 고정 fanout, 동기 round를 가정합니다.",
-            "Loss·partition·degree 제한·중복 선택·adversary·validator 지연은 이 단순식에 들어 있지 않습니다.",
+            "집단이 충분히 크고 이웃을 균등하고 독립적으로 고른다고 가정한다. 매번 같은 수의 이웃을 고르고 모든 노드가 같은 시점에 단계를 진행한다.",
+            "패킷 손실과 네트워크 단절, 연결 수 제한, 중복 선택의 세부 규칙, 악의적인 참여자와 검증 지연은 따로 반영하지 않는다.",
           ]}
-          interpretation="초기에는 informed 비율이 빠르게 늘 수 있다는 직관을 줍니다. 실제 GossipSub의 도착시간·완전 전달률이나 O(log N)을 이 식 하나로 보장하지 않습니다."
+          interpretation="처음에는 소식을 아는 비율이 빠르게 늘 수 있다. 이 식만으로 실제 GossipSub의 도착 시간이나 완전한 전달률, O(log N) 규모의 전파 시간을 보장할 수는 없다."
         />
         <div className="not-prose my-8">
           <MeanFieldRoundsViz />
         </div>
         <div className="not-prose my-6 rounded-xl border border-border/70 bg-muted/20 p-4 text-sm leading-6">
-          <p className="font-semibold">여덟 node·fanout 2를 식에 넣어 보기</p>
+          <p className="font-semibold">여덟 노드에서 이웃을 두 곳씩 고르는 예</p>
           <ol className="mt-2 list-decimal space-y-1 pl-5 text-foreground/75">
             <li>
-              처음에는 P0만 아니까 <code>i₀=1/8=0.125</code>입니다.
+              처음에는 P0만 m42를 아니까 <code>i₀=1/8=0.125</code>다.
             </li>
             <li>
-              <code>e^(−2×0.125)=e^(−0.25)≈0.7788</code>입니다.
+              <code>e^(−2×0.125)=e^(−0.25)≈0.7788</code>이다.
             </li>
             <li>
-              <code>i₁≈1−0.875×0.7788≈0.3185</code>, 즉 평균적으로 약 2.55개
-              node가 아는 상태입니다.
+              <code>i₁≈1−0.875×0.7788≈0.3185</code>이므로 평균 약 2.55개 노드가 소식을 안다.
             </li>
             <li>
-              같은 계산을 한 번 더 하면 <code>i₂≈0.6396</code>, 약 5.12개입니다.
+              같은 계산을 한 번 더 하면 <code>i₂≈0.6396</code>, 약 5.12개다.
             </li>
           </ol>
           <p className="mt-3 text-xs text-muted-foreground">
-            Node 수가 소수일 때 2.55개가 실제로 존재한다는 뜻은 아닙니다. 많은
-            무작위 실행의 평균을 설명하는 근사이므로, 위 시각화의 정수 표본과
-            구분합니다.
+            한 번의 실행에서 2.55개가 소식을 들을 수는 없다. 이 값은 많은 무작위 실행의 평균을 어림한 값이다. 첫 그림처럼 한 번 실행해 센 정수와 구분해야 한다.
           </p>
         </div>
         <CitationBlock
@@ -137,42 +122,27 @@ export default function GossipFundamentalsArticle() {
           href="https://www.cs.cornell.edu/home/rvr/papers/flowgossip.pdf"
         >
           <p id="paper-epidemic" className="text-sm leading-6">
-            초기 epidemic replication 연구는 anti-entropy와 rumor mongering으로
-            replica inconsistency를 수렴시키는 설계를 분석했다. 당시 database
-            model의 결과를 modern pub/sub의 exact parameter나 latency SLO로
-            일반화하지 않는다.
+            초기 연구는 복제본 사이의 차이를 줄이는 방법으로 복제본을 서로 비교해 맞추는 방식(anti-entropy)과 소문을 퍼뜨리듯 갱신하는 방식(rumor mongering)을 분석했다. 당시 데이터베이스 모형의 결과가 오늘날 발행·구독 시스템의 정확한 설정값이나 지연 시간 목표까지 정해 주지는 않는다.
           </p>
         </CitationBlock>
       </section>
 
       <section id="protocols" className="mb-16 scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          누가 살아 있는지, 누구와 연결할지, 무엇을 보낼지는 다른 문제입니다
+          응답 확인과 연결 복구, 소식 전달은 어떻게 다를까?
         </h2>
-        <div className="not-prose mb-8">
+        <div className="not-prose my-8">
           <ProtocolCompareViz />
         </div>
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            P3가 느려졌다고 해 봅시다. SWIM은 P0의 direct probe와 다른 node를
-            통한 indirect probe가 모두 timeout이면 P3를 <em>suspect</em>로
-            표시하고 membership update를 기존 message에 piggyback합니다. 이
-            결과는 “응답을 확인하지 못했다”는 failure-detector evidence이지 P3가
-            죽었다는 증명은 아닙니다.
+            P3의 응답이 늦어졌다고 하자. SWIM에서는 P0가 직접 물어본 뒤 다른 노드를 통해서도 확인한다. 둘 다 기한 안에 답이 없으면 P3에 장애가 의심된다고 표시하고 구성원 정보의 변화를 기존 메시지에 덧붙인다. 응답을 확인하지 못했다는 증거만으로 P3가 멈췄다고 단정할 수는 없다.
           </p>
           <p>
-            HyParView는 small active view의 연결이 끊겼을 때 larger passive
-            view에서 backup peer를 승격해 overlay를 복구합니다. Plumtree는 그
-            overlay 위에서 eager link로 full m42를 보내고 lazy link로 IHAVE
-            요약을 보내 누락 경로를 GRAFT로 고칩니다. 세 protocol은 함께 조합할
-            수 있지만 같은 state machine의 세 단계는 아닙니다.
+            HyParView는 소수의 활성 연결을 관리한다. 하나가 끊기면 더 큰 예비 목록에서 후보 하나를 골라 연결망을 복구한다. Plumtree는 이런 연결망 위에서 본문을 바로 보낼 경로(eager)와 IHAVE 요약만 보낼 경로(lazy)를 나눈다. 빠진 m42는 GRAFT로 복구한다. 세 프로토콜은 함께 쓸 수 있지만 각기 독립된 역할을 맡는다.
           </p>
           <p>
-            Timeout은 load와 partition에서도 생깁니다. Overlay diversity는
-            broadcast가 쓸 연결 후보를 만들 뿐 message validity를 판정하지
-            않습니다. 구현을 비교할 때 membership false positive, active
-            connection budget, broadcast delivery latency·duplicate bytes를 같은
-            지표처럼 섞지 않습니다.
+            부하가 크거나 네트워크가 갈라져도 응답 기한이 지날 수 있다. 다양한 연결 후보를 확보해도 메시지의 유효성은 별도로 검증해야 한다. 정상 노드를 장애로 잘못 판단한 비율, 유지할 수 있는 연결 수, 전달 지연과 중복 바이트 수를 따로 비교한다.
           </p>
         </div>
         <CitationBlock
@@ -181,10 +151,7 @@ export default function GossipFundamentalsArticle() {
           href="https://www.cs.cornell.edu/projects/Quicksilver/public_pdfs/SWIM.pdf"
         >
           <p id="paper-swim" className="text-sm leading-6">
-            SWIM은 failure detection과 membership dissemination을 분리하고
-            random probing·indirect ping·infection-style update를 평가한다.
-            논문의 cluster 환경과 평가 수치를 permissionless WAN이나 GossipSub
-            delivery guarantee로 옮기지 않는다.
+            SWIM은 장애 감지와 구성원 정보 전파를 분리하고 무작위 확인과 간접 질의, 소식이 퍼지듯 갱신 정보를 전달하는 방식을 평가했다. 논문의 클러스터 실험 수치를 누구나 참여하는 광역망이나 GossipSub의 전달 보장에 그대로 적용할 수 없다.
           </p>
         </CitationBlock>
         <CitationBlock
@@ -193,10 +160,7 @@ export default function GossipFundamentalsArticle() {
           href="https://joaoleitao.org/pdf/HyParView.pdf"
         >
           <p id="paper-hyparview" className="text-sm leading-6">
-            HyParView는 small active view와 larger passive view를 서로 다른
-            전략으로 관리해 partial-view overlay가 대규모 failure 뒤 복구하도록
-            설계합니다. 논문의 실험 조건과 회복 수치를 모든 WAN 배포의 보장으로
-            옮기지 않습니다.
+            HyParView는 작은 활성 목록과 더 큰 예비 목록을 서로 다르게 관리한다. 전체 참여자의 일부만 알아도 대규모 장애 뒤에 연결을 복구하도록 설계했다. 논문에서 측정한 회복 시간이 모든 광역망에서 보장되지는 않는다.
           </p>
         </CitationBlock>
         <CitationBlock
@@ -205,48 +169,35 @@ export default function GossipFundamentalsArticle() {
           href="https://github.com/libp2p/specs/blob/master/pubsub/gossipsub/episub.md"
         >
           <p id="paper-plumtree" className="text-sm leading-6">
-            Episub 문서는 Plumtree의 eager full-message 경로와 lazy IHAVE,
-            missing message를 고치는 GRAFT 동작을 설명합니다. 여기의 GRAFT는
-            GossipSub mesh membership의 GRAFT와 이름이 같아도 해당 protocol
-            문맥에서 읽어야 합니다.
+            Episub 문서에서 Plumtree가 본문을 바로 보내는 경로와 IHAVE로 요약만 알리는 경로, GRAFT로 빠진 메시지를 복구하는 과정을 확인할 수 있다. GossipSub에서 연결망에 참여할 때 쓰는 GRAFT와는 이름이 같아도 역할이 다르다.
           </p>
         </CitationBlock>
       </section>
 
       <section id="gossipsub" className="mb-16 scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          GossipSub은 full-message 고속 경로와 ID-only 복구 경로를 함께 둡니다
+          P4가 빠진 메시지 m42를 요청하는 법
         </h2>
-        <div className="not-prose mb-8">
+        <div className="not-prose my-8">
           <GossipSubMeshViz />
         </div>
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <ol>
             <li>
-              P0는 <code>blocks</code> topic의 mesh peer P1·P2·P3을
-              heartbeat마다 관리합니다.
+              P0는 주기적으로(heartbeat) <code>blocks</code>의 연결망에 있는 P1·P2·P3과의 연결을 관리한다.
             </li>
             <li>
-              P0가 발행한 full message m42는 mesh peer에게 먼저 전달됩니다. 각
-              peer는 message ID로 duplicate를 거르고 validation 뒤에 전파합니다.
+              P0가 발행한 m42의 본문은 P1·P2·P3에 먼저 전달된다. 각 노드는 메시지 ID로 중복을 거르고 검증을 마친 뒤 다른 곳으로 전달한다.
             </li>
             <li>
-              Mesh 밖의 P4·P5에는 선택적으로 <code>IHAVE(m42)</code>를 보냅니다.
-              P4가 m42를 본 적 없으면 <code>IWANT(m42)</code>으로 full body를
-              요청합니다.
+              이 그림에서는 P1이 P4에, P3이 P5에 <code>IHAVE(m42)</code>를 보내 본문이 있음을 알린다. P4는 처음 보는 ID라면 P1에 <code>IWANT(m42)</code>를 보내 본문을 요청한다.
             </li>
             <li>
-              <code>GRAFT</code>는 topic mesh 참여, <code>PRUNE</code>은 이탈을
-              조정합니다. Backoff·score·outbound quota가 재참여와 peer 선택을
-              제한할 수 있습니다.
+              <code>GRAFT</code>는 해당 주제의 연결망에 참여할 때, <code>PRUNE</code>은 빠질 때 쓴다. 대기 시간과 점수, 밖으로 연결할 수 있는 수의 제한에 따라 다시 참여할 시점과 이웃 선택이 달라진다.
             </li>
           </ol>
           <p>
-            시각화의 <code>D=3</code>은 설명용입니다. 실제 D·Dlo·Dhi, heartbeat,
-            history length, gossip factor는 network profile의 parameter입니다.
-            Degree를 키우면 path diversity와 함께 outbound bytes·validation
-            load도 늘어납니다. IHAVE는 “ID를 안다”는 광고일 뿐 full body
-            availability나 IWANT 응답을 보장하지 않습니다.
+            그림의 <code>D=3</code>은 예시다. 실제로는 네트워크마다 목표 연결 수 D와 하한 Dlo, 상한 Dhi, 점검 주기와 기록 보존 기간, 전파 비율을 정한다. 연결을 늘리면 경로가 다양해지는 만큼 송신량과 검증 부담도 늘어난다. IHAVE를 받아도 상대가 여전히 본문을 갖고 있을지, IWANT에 답할지는 알 수 없다.
           </p>
         </div>
         <CitationBlock
@@ -255,41 +206,30 @@ export default function GossipFundamentalsArticle() {
           href="https://github.com/libp2p/specs/blob/master/pubsub/gossipsub/gossipsub-v1.1.md"
         >
           <p id="paper-gossipsub" className="text-sm leading-6">
-            Active candidate recommendation r8은 mesh maintenance, adaptive
-            gossip, IHAVE/IWANT 제한, peer score와 threshold action을
-            정의합니다. Peer score는 각 node가 관찰해 계산하는 local policy
-            signal이며 identity 비용이나 Sybil 불가능성을 증명하지 않습니다.
+            후보 권고안 r8은 연결망 유지와 상황에 따른 전파량 조절, IHAVE·IWANT 제한, 이웃 점수와 기준값에 따른 동작을 정한다. 각 노드가 관측한 행동으로 계산한 점수만으로는 신원을 만드는 비용이나 시빌 위협이 없다는 사실을 증명할 수 없다.
           </p>
         </CitationBlock>
       </section>
 
       <section id="reliability" className="mb-16 scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Message를 싸게 거른 뒤 검증 결과를 score action에 연결합니다
+          P4는 받은 메시지를 언제 전달할까?
         </h2>
-        <div className="not-prose mb-8">
+        <div className="not-prose my-8">
           <ReliabilityViz />
         </div>
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            수신 pipeline은 frame·size·topic limit를 먼저 확인하고, message ID가
-            seen cache에 있는지 본 뒤 signature·application validator를
-            실행합니다. Invalid message는 전파 전에 거절하고 reason을 score
-            component와 metric에 연결합니다.
+            받은 프레임의 형식과 크기, 주제 제한부터 확인한다. 이어 최근에 처리한 메시지 ID인지 살핀 뒤 서명과 응용 계층의 규칙을 검사한다. 검증에 실패하면 전파하기 전에 거절한다. 거절 이유는 점수 항목과 운영 지표에 남긴다.
           </p>
           <p>
-            Seen cache 보존 기간은 network-wide TTL이 아닙니다. 한 node가 일정
-            기간 같은 ID를 기억하는 local memory·duplicate-work trade-off입니다.
+            한 노드가 처리한 ID를 기억하는 시간은 그 노드가 정한다. 오래 기억할수록 메모리를 더 쓰고 중복 처리는 줄일 수 있다. 네트워크 전체의 유효 기간(TTL)과 구분해야 한다.
           </p>
           <p>
-            Score는 mesh time, first delivery, mesh delivery deficit, invalid
-            message, IP colocation 같은 항목을 weight와 decay로 조합합니다.
-            Baseline 0과 여러 threshold는 서로 다른 action을 일으킵니다.
+            연결망에 머문 시간과 최초 전달, 기대보다 적은 전달량, 유효하지 않은 메시지와 IP 쏠림 같은 항목에 가중치를 주고 시간이 지나면 영향이 줄어들게 한다. 기준점 0과 각 임계값에 따라 동작이 달라진다.
           </p>
           <p>
-            예를 들어 GossipThreshold, PublishThreshold, GraylistThreshold의
-            역할은 같지 않습니다. 점수 하나를 “정직할 확률”로 해석하지 말고
-            component·threshold·action reason을 함께 기록합니다.
+            GossipThreshold와 PublishThreshold, GraylistThreshold는 각각 다른 동작에 쓰인다. 점수를 정직할 확률로 해석할 수는 없다. 어떤 항목과 임계값 때문에 어떤 조치를 했는지 함께 남긴다.
           </p>
           <AlgorithmBlock
             title="P4가 m42를 받았을 때 처리하는 순서"
@@ -300,50 +240,44 @@ export default function GossipFundamentalsArticle() {
             steps={[
               {
                 code: "enforce_frame_size_topic_limits(message)",
-                note: "비싼 검증 전에 값싼 구조·자원 제한을 적용합니다.",
+                note: "비용이 큰 검증보다 먼저 구조와 자원 한도를 확인한다.",
               },
               {
                 code: "if seen.contains(m42): return DUPLICATE",
-                note: "같은 ID를 이미 처리했다면 재검증·재전파하지 않습니다.",
+                note: "이미 처리한 ID는 다시 검증하거나 전파하지 않는다.",
               },
               {
                 code: "outcome = validate_signature_and_application(payload)",
-                note: "처음 본 ID라도 유효하다고 가정하지 않습니다.",
+                note: "처음 본 ID도 검증해야 한다.",
               },
               {
                 code: "if invalid: update_score_component(P1, reason); return REJECT",
-                note: "Invalid reason과 자원 사용량을 기록하고 전파 전에 끝냅니다.",
+                note: "거절 이유와 자원 사용량을 기록하고 전파하지 않는다.",
               },
               {
                 code: "seen.add(m42); forward_to_eligible_peers(message)",
-                note: "Accept한 message만 mesh와 gossip 정책에 따라 전달합니다.",
+                note: "수락한 메시지만 연결망과 전파 정책에 따라 전달한다.",
               },
             ]}
-            output="ACCEPT·DUPLICATE·REJECT 중 하나 + reason·bytes·CPU·queue metric"
+            output="ACCEPT·DUPLICATE·REJECT 중 하나와 판단 이유, 바이트 수, CPU와 대기열 지표"
           />
-          <h3>Release와 운영 체크</h3>
+          <h3>배포 전과 운영 중에 확인할 항목</h3>
           <ul>
             <li>
-              같은 topology·traffic·loss·churn·version에서 delivery
-              p50/p95/p99와 미전달률을 잰다.
+              네트워크 구조와 통신량, 패킷 손실, 접속과 이탈 빈도, 버전이 같은 조건에서 전달 시간의 p50·p95·p99와 미전달률을 잰다.
             </li>
             <li>
-              Full bytes, IHAVE/IWANT bytes, duplicate·invalid 수, validator
-              CPU와 queue depth를 분리한다.
+              본문과 IHAVE·IWANT에 쓴 바이트 수, 중복과 무효 메시지 수, 검증에 쓴 CPU 시간과 대기열 길이를 따로 센다.
             </li>
             <li>
-              Partition 복구, slow validator, ID collision, spam,
-              Sybil-colocation fixture에서 bounded memory와 recovery를 확인한다.
+              네트워크 단절에서 복구할 때나 검증 지연, ID 중복 충돌, 스팸과 시빌 노드의 쏠림이 있을 때도 메모리 한도를 지키고 정상 상태로 돌아오는지 확인한다.
             </li>
             <li>
-              정상 low-volume peer가 score decay로 배제되는 false positive와
-              rollback parameter를 준비한다.
+              전송량이 적은 정상 노드가 시간이 지나면서 점수가 낮아져 잘못 배제되는지도 살피고, 필요하면 이전 설정으로 복구할 수 있게 준비한다.
             </li>
           </ul>
           <p>
-            선택은 “가장 빠른 gossip”이 아니라 목표 delivery SLO를 만족하면서
-            duplicate bytes·validation CPU·adversarial work를 감당할 수 있는
-            profile을 고르는 일이다.
+            목표 전달 시간과 전달률을 지키면서 중복 바이트와 검증에 드는 CPU 시간, 비정상 입력 처리량도 감당할 수 있는 설정을 고른다.
           </p>
         </div>
       </section>

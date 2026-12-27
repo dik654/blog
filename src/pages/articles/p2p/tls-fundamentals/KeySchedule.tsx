@@ -7,32 +7,25 @@ export default function KeySchedule() {
   return (
     <section id="key-schedule" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        Key schedule은 하나의 secret을 용도·방향·시점별 key로 분리합니다
+        키 스케줄은 방향과 시점, 용도에 따라 키를 나눈다
       </h2>
+      <div className="not-prose my-8">
+        <TLSKeyScheduleViz />
+      </div>
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p>
           사례의 X25519 output을 그대로 모든 암호 연산에 쓰면 한 용도의 key
           노출이나 protocol confusion이 다른 용도까지 번질 수 있습니다.
         </p>
         <p>
-          HKDF(HMAC-based Extract-and-Expand Key Derivation Function)는 입력 key
-          material을 먼저 균일한 pseudorandom key로 추출합니다. 여기에 label과
-          transcript context를 넣어 client/server handshake와 application,
-          resumption secret을 따로 확장합니다. 같은 재료를 쓰더라도
-          <code>c hs traffic</code>과 <code>s ap traffic</code>이 서로 다른
-          열쇠가 되는 이유입니다.
+          HKDF(HMAC-based Extract-and-Expand Key Derivation Function)는 입력 재료에서 고르게 분포하는 의사 난수 키를 추출한다. 이어서 용도를 나타내는 이름과 협상 기록을 반영해 비밀값을 따로 만든다. 클라이언트와 서버, 핸드셰이크와 애플리케이션 데이터에 쓸 비밀값이 각각 다르고 연결 재개용도 따로 있다. 예를 들어 <code>c hs traffic</code>은 클라이언트의 핸드셰이크용이고 <code>s ap traffic</code>은 서버의 애플리케이션 데이터용이다.
         </p>
       </div>
-      <div className="not-prose my-8">
-        <TLSKeyScheduleViz />
-      </div>
       <ExplainedFormula
-        question="같은 ECDHE secret에서 나온 key가 서로 다른 용도로 재사용되지 않게 하려면 어떻게 할까요?"
+        question="같은 ECDHE 비밀값에서 용도별 키를 어떻게 나눌까?"
         idea={
           <>
-            HKDF-Extract가 salt와 input key material을 PRK로 압축하고,
-            HKDF-Expand-Label이 protocol label·용도 label·transcript hash를 넣어
-            서로 다른 output을 만듭니다.
+            HKDF-Extract는 솔트(salt)와 입력 재료를 받아 의사 난수 키(PRK)를 만든다. HKDF-Expand-Label은 여기에 프로토콜과 용도를 나타내는 이름, 협상 기록의 해시를 반영해 필요한 길이의 값을 만든다.
           </>
         }
         formula={String.raw`\begin{aligned}
@@ -41,6 +34,14 @@ S_{role,phase} &= \operatorname{HKDF\!\text{-}Expand\!\text{-}Label}
 (PRK,label,H(T),L),\\
 K &= \operatorname{ExpandLabel}(S_{role,phase},\text{"key"},\varnothing,L_K).
 \end{aligned}`}
+        mobileFormula={String.raw`\begin{gathered}
+PRK = \operatorname{HKDF\!\text{-}Extract}\\
+(salt,IKM),\\
+S_{role,phase} = \operatorname{HKDF\!\text{-}Expand\!\text{-}Label}\\
+  \quad(PRK,label,H(T),L),\\
+K = \operatorname{ExpandLabel}\\
+  \quad(S_{role,phase},\text{"key"},\varnothing,L_K).
+\end{gathered}`}
         annotatedFormula={String.raw`\begin{aligned}
 PRK &= \underbrace{\operatorname{HKDF\!\text{-}Extract}(salt,IKM)}_{\text{균일한 PRK로 압축}},\\
 S_{role,phase} &= \operatorname{HKDF\!\text{-}Expand\!\text{-}Label}
@@ -51,26 +52,26 @@ K &= \underbrace{\operatorname{ExpandLabel}(S_{role,phase},\text{"key"},\varnoth
           {
             expression: String.raw`\operatorname{HKDF\!\text{-}Extract}(salt,IKM)`,
             annotation: [
-              "PSK·ECDHE shared secret·0 중 하나를",
-              "salt와 HMAC해 균일한 pseudorandom key로",
-              "raw ECDHE output을 바로 쓰지 않음",
+              "입력은 PSK, ECDHE 공유 비밀값 또는 0",
+              "솔트와 HMAC을 써서 의사 난수 키 추출",
+              "ECDHE 결과를 곧바로 키로 쓰지 않음",
             ],
           },
           {
             expression: String.raw`\operatorname{HKDF\!\text{-}Expand\!\text{-}Label}
 (PRK,label,H(T),L)`,
             annotation: [
-              "같은 PRK라도 label이 c hs traffic과",
-              "s ap traffic으로 다르면 별도 secret",
-              "H(T)가 이번 handshake에 결속",
+              "같은 PRK로도 용도별 이름에 따라",
+              "c hs traffic과 s ap traffic 구분",
+              "H(T)는 이번 핸드셰이크의 기록을 반영",
             ],
           },
           {
             expression: String.raw`\operatorname{ExpandLabel}(S_{role,phase},\text{"key"},\varnothing,L_K)`,
             annotation: [
-              '방향·단계별 secret에서 다시 "key"',
-              "label로 AEAD가 요구하는 길이 L_K의 key",
-              "iv는 같은 secret에서 다른 label로",
+              '방향과 단계에 맞는 비밀값에서 출발',
+              "“key”로 AEAD 키를 L_K 바이트만큼 생성",
+              "“iv”로 같은 비밀값에서 별도 IV 생성",
             ],
           },
         ]}
@@ -79,44 +80,41 @@ K &= \underbrace{\operatorname{ExpandLabel}(S_{role,phase},\text{"key"},\varnoth
             symbol: "IKM",
             name: "input keying material",
             description:
-              "단계에 따라 PSK, ECDHE shared secret 또는 0이 들어갑니다.",
+              "단계에 따라 PSK, ECDHE 공유 비밀값 또는 0을 넣는다.",
           },
           {
             symbol: "PRK",
             name: "pseudorandom key",
-            description: "Extract 결과로, 다음 단계 Expand의 key가 됩니다.",
+            description: "Extract의 결과다. 다음 단계인 Expand에서 키로 쓴다.",
           },
           {
             symbol: "label",
             name: "domain-separation label",
             description:
-              "client/server와 handshake/application 같은 용도를 구분합니다.",
+              "클라이언트와 서버, 핸드셰이크와 애플리케이션 데이터 등 방향과 용도를 구분한다.",
           },
           {
             symbol: "H(T)",
             name: "transcript context",
-            description: "현재 단계까지 합의한 handshake message hash입니다.",
+            description: "지금까지 주고받은 핸드셰이크 메시지의 해시다.",
           },
           {
             symbol: "L, L_K",
             name: "output lengths",
-            description: "선택한 hash와 AEAD가 요구하는 byte 길이입니다.",
+            description: "선택한 해시와 AEAD에 필요한 바이트 수다.",
           },
         ]}
         assumptions={[
-          "HMAC과 선택한 hash가 안전하고 label·context·length encoding이 RFC 9846과 정확히 일치해야 합니다.",
+          "HMAC과 선택한 해시가 안전하고 이름, 문맥, 길이를 RFC 9846에 맞춰 인코딩해야 한다.",
           "Forward secrecy는 fresh (EC)DHE를 실제로 사용하고 ephemeral private key를 보호·폐기한 handshake에서만 기대할 수 있습니다.",
           "PSK-only mode와 0-RTT early data는 full (EC)DHE handshake와 같은 forward-secrecy·anti-replay 속성을 주지 않습니다.",
         ]}
         interpretation="같은 PRK라도 label이 c hs traffic과 s ap traffic으로 다르면 별도 secret이 나옵니다. 이 분리는 키가 우연히 같지 않게 하는 encoding 계약이며, 약한 PSK나 유출된 endpoint memory를 자동으로 복구해 주는 장치는 아닙니다."
       />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>세 단계와 운영 경계를 함께 봅니다</h3>
+        <h3>비밀값은 세 단계를 거쳐 나뉜다</h3>
         <p>
-          Early secret은 PSK 또는 0에서 시작합니다. Handshake secret은 ECDHE
-          input을 섞어 handshake traffic key를 만듭니다. Master secret에서는
-          application traffic secret과 exporter, resumption master secret이
-          갈라집니다.
+          Early Secret은 PSK 또는 0에서 출발한다. 이 예시에서는 ECDHE 결과를 반영해 Handshake Secret을 얻고 여기서 핸드셰이크 키를 만든다. 이어서 Master Secret에서 애플리케이션 데이터용 비밀값과 외부 제공용(exporter), 연결 재개용(resumption master secret) 비밀값이 갈라진다.
         </p>
       </div>
       <div className="not-prose my-8">
@@ -136,17 +134,14 @@ K &= \underbrace{\operatorname{ExpandLabel}(S_{role,phase},\text{"key"},\varnoth
         >
           <p className="text-xs font-bold text-primary">명세 읽기 · RFC 5869</p>
           <p>
-            RFC 5869은 generic HKDF의 Extract와 Expand를 정의합니다. TLS 1.3의
-            labeled tree는 RFC 9846이 그 primitive 위에 추가한 protocol-specific
-            구조입니다. 두 문서가 지는 책임은 여기서 갈립니다.
+            RFC 5869는 HKDF의 기본 연산인 Extract와 Expand를 정의한다. TLS 1.3에서 각 단계의 이름을 붙여 키를 나누는 구조는 RFC 9846이 이 연산을 바탕으로 정한다.
           </p>
           <CitationBlock
             source="IETF RFC 5869 — HMAC-based Extract-and-Expand Key Derivation Function"
             citeKey={3}
             href="https://www.rfc-editor.org/rfc/rfc5869.html"
           >
-            Extract가 input key material을 PRK로 만들고 Expand가 context별
-            output keying material을 만드는 primitive 경계를 확인합니다.
+            Extract는 입력 재료로 PRK를 만들고 Expand는 이를 바탕으로 문맥에 맞는 키 재료를 만든다.
           </CitationBlock>
         </div>
       </div>

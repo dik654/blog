@@ -29,9 +29,9 @@ const SCENES = RATES.map((r, i) => {
   const o = outcome(r);
   const tag = i === 0 ? "" : " (가정)";
   const notes = [
-    `받은 이자를 만기수익률과 같은 3%로 굴리면 3년 뒤 합계가 ${o.total.toFixed(2)}이고, 100이 연 3%로 3년 불어난 값과 같습니다. 이 경우 실현 수익률이 만기수익률과 일치합니다.`,
-    `금리가 내려 1%로만 굴릴 수 있으면 이자가 이자를 낳는 몫이 ${o.extra.toFixed(2)}로 줄어 합계가 ${o.total.toFixed(2)}입니다. 만기까지 들고 있어도 연 ${pctText(o.realized)}로 만기수익률 3%보다 낮습니다.`,
-    `금리가 올라 5%로 굴리면 그 몫이 ${o.extra.toFixed(2)}로 늘어 합계 ${o.total.toFixed(2)}, 연 ${pctText(o.realized)}입니다. 같은 채권을 같은 값에 샀어도 결과가 달라집니다.`,
+    `받은 이자를 만기수익률과 같은 3%로 굴리면 3년 뒤 합계가 ${o.total.toFixed(2)}이고, 100이 연 3%로 3년 불어난 값과 같다. 이 경우 실현 수익률이 만기수익률과 일치한다.`,
+    `금리가 내려 1%로만 굴릴 수 있으면 이자가 이자를 낳는 몫이 ${o.extra.toFixed(2)}로 줄어 합계가 ${o.total.toFixed(2)}이다. 만기까지 들고 있어도 연 ${pctText(o.realized)}로 만기수익률 3%보다 낮다.`,
+    `금리가 올라 5%로 굴리면 그 몫이 ${o.extra.toFixed(2)}로 늘어 합계 ${o.total.toFixed(2)}, 연 ${pctText(o.realized)}이다. 같은 채권을 같은 값에 샀어도 결과가 달라진다.`,
   ];
   return {
     label: `받은 이자를 ${Math.round(r * 100)}%로 굴리면${tag}`,
@@ -50,9 +50,9 @@ export default function ReinvestmentViz() {
   return (
     <BondSceneShell
       eyebrow="재투자 가정"
-      title="중간에 받은 이자를 몇 %로 굴리느냐가 실현 수익률을 바꿉니다"
-      description="부품 1의 채권(액면 100, 표면금리 3%, 3년)을 100에 사서 만기까지 들고 있습니다. 이 가격의 만기수익률은 3%입니다. 실현 수익률은 100이 3년 뒤 합계가 되는 연 복리율입니다."
-      note="재투자 금리 1%·5%는 방향을 보이기 위한 가정이며, 굴리는 동안 그대로라고 둡니다."
+      title="중간에 받은 이자를 몇 %로 다시 굴릴까?"
+      description="부품 1의 채권(액면 100, 표면금리 3%, 3년)을 100에 사서 만기까지 들고 있다. 이 가격의 만기수익률은 3%이다. 실현 수익률은 100이 3년 뒤 합계가 되는 연 복리율이다."
+      note="재투자 금리 1%·5%는 방향을 보이기 위한 가정이며, 굴리는 동안 그대로라고 둔다."
       ariaLabel="중간 이자의 재투자 금리에 따라 달라지는 실현 수익률"
       scenes={SCENES}
       render={(active) => {

@@ -238,10 +238,10 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   },
   "markets/bond-pricing-and-yield-curve": {
     "action": "keep",
-    "rationale": "본문은 그대로 두고 읽기를 돕는 Viz만 더해 파일 줄 수가 검토 기준을 넘었습니다. 글의 질문과 학습 단위는 바뀌지 않았습니다. 질문: 채권 가격과 수익률은 같은 정보를 반대 방향으로 적은 것입니다",
-    "sharedGate": "본문의 사례 숫자와 새 Viz의 숫자가 같은 계산으로 일치하는지 대조합니다.",
+    "rationale": "이자를 세 번 받는 채권 한 장의 미래 현금흐름에서 출발한다. 가격과 만기수익률을 서로 바꿔 구하고 금리가 움직일 때 같은 채권의 가격이 얼마나 변하는지 본다.",
+    "sharedGate": "액면 100만 원에 매년 3만 원을 받고 3년 뒤 원금을 돌려받는 사례를 연 5%로 할인해 약 94만 6천 원인지 확인한다.",
     "status": "reviewed",
-    "reviewedAt": "2026-11-07"
+    "reviewedAt": "2026-12-27"
   },
   "blockchain/cometbft-types": {
     "action": "keep",
@@ -1780,29 +1780,29 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "macro/why-per-head-stalls": {
     action: "keep" as const,
     status: "reviewed" as const,
-    reviewedAt: "2026-10-03",
+    reviewedAt: "2026-12-27",
     rationale:
-      "두 줄의 늘어남·나눗셈·되먹임·깨진 가정·남는 힘까지가 총량과 살림이 왜 갈리는가라는 하나의 질문을 푸는 한 묶음이다. 되먹임을 떼면 나눗셈이 왜 중요한지가 남지 않고, 깨진 가정을 떼면 빗나간 예측을 그대로 결론처럼 읽게 된다.",
+      "인구와 식량이 늘어나는 속도를 비교하고 한 사람에게 돌아가는 몫을 계산한다. 뒤의 절은 같은 예에서 어느 가정이 바뀌면 결과가 달라지는지 묻는다.",
     sharedGate:
-      "Malthus 초판의 같은 숫자 묶음(700만 시작, 25년마다 두 배, 25년마다 700만분 추가)에서 100년 뒤 인구·식량·한 사람 몫과 7,700만이라는 모자람이 본문·식·Viz·연습문제에서 일치하는지로 판정한다.",
+      "인구와 식량을 각각 700만 명과 700만 명분으로 시작한다. 25년마다 인구가 두 배, 식량은 700만 명분씩 늘면 100년 뒤 한 사람 몫이 처음의 5/16이 되는지 계산한다.",
   },
   "macro/what-the-price-level-hides": {
     action: "keep" as const,
     status: "reviewed" as const,
-    reviewedAt: "2026-10-03",
+    reviewedAt: "2026-12-27",
     rationale:
-      "등식의 성립·돈 쪽을 세는 법·네 자리의 묶임·원인을 말하지 못함·남는 쓸모까지가 값이 올랐다는 말을 어떻게 읽어야 하는가라는 하나의 질문을 푸는 한 묶음이다. 경고를 떼면 항등식이 인과처럼 읽히고, 등식을 떼면 경고가 설 자리가 없다.",
+      "같은 거래를 돈이 쓰인 횟수와 상품별 거래액으로 각각 더한다. 두 합계가 같아도 물가 변화의 원인을 하나로 정할 수 없는 이유를 살핀다.",
     sharedGate:
-      "Fisher 개정판 2장의 같은 숫자 묶음(가진 돈 500만·손 바뀜 20·빵 2억×0.1·석탄 1,000만×5·옷감 3,000만×1)에서 양변 1억 달러와 세 가지 변형의 값이 본문·식·Viz·연습문제에서 일치하는지로 판정한다.",
+      "500만 달러에 연 20회를 곱한 결과와 빵·석탄·옷감 거래액을 합한 결과가 모두 1억 달러인지 확인한다.",
   },
   "macro/who-counts-as-unemployed": {
     action: "keep" as const,
     status: "reviewed" as const,
-    reviewedAt: "2026-10-03",
+    reviewedAt: "2026-12-27",
     rationale:
-      "세 조건·분모의 성질·네 지표·눈금 이동·읽는 법까지가 실업률이라는 숫자가 어떻게 만들어지는가라는 하나의 질문을 푸는 한 묶음이다. 분모의 성질을 떼면 왜 지표가 넷인지가 남지 않고, 지표를 떼면 분모의 성질이 경고로만 끝난다.",
+      "한 사람이 구직을 멈추면 인원수와 비율이 어떻게 달라지는지 살핀다. 같은 사례에 네 지표를 적용해야 각 분모에 누가 들어가는지 비교할 수 있다.",
     sharedGate:
-      "같은 100명 보기(일하는 사람 60·실업자 9·시간 모자람 7·잠재 8)에서 LU1~LU4의 분자·분모·백분율과 세 조건에서 걸러지는 인원이 본문·식·Viz·연습문제에서 일치하는지로 판정한다.",
+      "취업자 60명과 실업자 9명에 취업자 중 시간 관련 불완전취업 7명, 잠재 노동력 8명을 표시한다. LU1과 LU2의 분모는 69명, LU3과 LU4의 분모는 77명인지 확인한다.",
   },
   "macro/what-ricardo-assumed": {
     action: "keep" as const,
@@ -1965,10 +1965,10 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     "sharedGate": "3절의 가정 금액과 단위가 7절의 경로와 8·9절 원문 적용, 연습문제에서 일치하는지 확인합니다. 최종소비100달러와 조립국출하60달러를 구분하고,60 안의 수입부품40을 빼 국내20달러를 계산합니다."
   },
   "markets/funds-etfs-and-etns": {
-    "rationale": "하나의 수치 사례에서 ETF와 ETN은 거래 화면이 비슷해도 손에 쥔 청구권이 다르다의 지급·조건·한계를 순서대로 추적합니다.",
-    "reviewedAt": "2026-10-04",
+    "rationale": "순자산을 나눈 값과 거래소에서 사고판 값을 구분한다. 가격이 비슷해 보여도 투자자가 가진 권리와 지급을 책임지는 주체가 어떻게 다른지 비교한다.",
+    "reviewedAt": "2026-12-27",
     "status": "implemented",
-    "sharedGate": "층위0의 숫자를 층위4와 원문 적용5·6 및 연습문제에서 같은 단위로 계산하고, 손익·현금시점·국가별 범위를 일치시킵니다.",
+    "sharedGate": "순자산 1억 원을 1만 좌로 나눈 값은 1만 원이다. 매수가 1만 100원과 매도가 1만 1천 원을 기준으로 비용 차감 전 이익이 900원, 수익률이 약 8.91%인지 계산한다.",
     "action": "keep"
   },
   "markets/forwards-and-futures": {
@@ -2124,17 +2124,17 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     "sharedGate": "기초6·심화4답anchor대조,고정원문SHA,28수치검산,390/1440코드패널및화면실제검수.실측성능을주장하지않습니다."
   },
   "markets/financial-products-and-claims": {
-    "rationale": "하나의 수치 사례에서 금융상품은 누가 언제 무엇을 지급하는지로 구별한다의 지급·조건·한계를 순서대로 추적합니다.",
-    "reviewedAt": "2026-10-04",
+    "rationale": "거래 상대와 지급 시점을 표시한 장부로 예금과 대출, 투자상품을 읽는다. 원리금과 상환 조건이 달라져 실제 지급액이 달라지는 과정을 같은 원금으로 비교한다.",
+    "reviewedAt": "2026-12-27",
     "status": "implemented",
-    "sharedGate": "층위0의 숫자를 층위4와 원문 적용5·6 및 연습문제에서 같은 단위로 계산하고, 손익·현금시점·국가별 범위를 일치시킵니다.",
+    "sharedGate": "원금 1천만 원을 1년간 연 6%에 빌려 만기에 한 번에 갚으면 이자는 60만 원이다. 매월 말 원금을 균등하게 갚고 월 0.5%로 계산할 때 이자가 32만 5천 원인지 대조한다.",
     "action": "keep"
   },
   "markets/securitization-and-tranches": {
-    "rationale": "하나의 수치 사례에서 유동화는 대출의 현금흐름을 옮기고 손실을 받는 순서를 나눈다의 지급·조건·한계를 순서대로 추적합니다.",
-    "reviewedAt": "2026-10-04",
+    "rationale": "대출에서 나온 돈을 누가 받을 수 있는지와 손실을 누가 먼저 떠안는지를 같은 장부로 추적한다. 손실이 커질 때 어느 순위까지 영향을 받는지 비교한다.",
+    "reviewedAt": "2026-12-27",
     "status": "implemented",
-    "sharedGate": "층위0의 숫자를 층위4와 원문 적용5·6 및 연습문제에서 같은 단위로 계산하고, 손익·현금시점·국가별 범위를 일치시킵니다.",
+    "sharedGate": "선순위 70억 원, 중순위 20억 원, 후순위 10억 원의 예에서 원금 손실을 8억 원, 15억 원, 35억 원으로 바꾼다. 손실 합계가 보존되고 마지막 경우 선순위 손실도 5억 원인지 확인한다.",
     "action": "keep"
   },
   "banking/repo-and-collateral-funding": {
@@ -5883,7 +5883,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/mixture-of-experts": "7459e3a7d0786592",
   "ai/motif-3-architecture": "1649251b2c144d9e",
   "ai/attention-theory": "e78c6057a89789f1",
-  "markets/bond-pricing-and-yield-curve": "e526c263f0405b10",
+  "markets/bond-pricing-and-yield-curve": "8b472878a0e8a878",
   "blockchain/cometbft-types": "165c90c7858627e2",
   "ai/serving-benchmark-methodology": "47ba8862fc098af8",
   "ai/inference-runtime-anatomy": "e95f49aba4c973d0",
@@ -6142,7 +6142,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "macro/global-capital-and-policy": "3e09f68f9b86936d",
   "macro/narratives-and-market-regimes": "9f44abcadca6f364",
   "markets/forwards-and-futures": "e4627b0680a11fa8",
-  "markets/funds-etfs-and-etns": "dbfb52b25ded4387",
+  "markets/funds-etfs-and-etns": "7c876b9644933873",
   "markets/options-and-asymmetric-payoffs": "f2b728373a3f4e50",
   "markets/swaps-and-credit-risk": "7ba35af430b78b55",
   "property/commercial-lease-and-rent": "7f8082d915544a1d",
@@ -6151,9 +6151,9 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "property/shop-transfer-and-goodwill": "d240aad064e785e2",
   "risk/margin-collateral-and-leverage": "c0dd5ad58657788a",
   "macro/what-ricardo-assumed": "78450c8633f9fa39",
-  "macro/who-counts-as-unemployed": "3b83680b7c77288d",
-  "macro/what-the-price-level-hides": "52e5e9f9f9e8b72c",
-  "macro/why-per-head-stalls": "ab99f42bb65bd1a1",
+  "macro/who-counts-as-unemployed": "b6b5e0c895e36049",
+  "macro/what-the-price-level-hides": "2e7c2cd757d3392a",
+  "macro/why-per-head-stalls": "a6afdaa6103a0e4c",
   "labor/measuring-the-spread": "27c467b6d5484cee",
   "labor/wage-floor-natural-experiment": "515f4bc470879ea0",
   "embedded/firmware-update-and-recovery": "5e1a94f3a503feb2",
@@ -6411,8 +6411,8 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
 "institutions/evidence-measurement-and-causality":"a5086ef79da68cfb",
 "institutions/population-migration-and-care":"26a92c7e070d653a",
 "markets/covered-calls-and-income-funds":"d28cb027150c9f24",
-"markets/financial-products-and-claims":"3c12b3e099ad0604",
-"markets/securitization-and-tranches":"ae781eaa68849b0e",
+"markets/financial-products-and-claims":"08628848329b380a",
+"markets/securitization-and-tranches":"67e6b1a1440da6e9",
 "reasoning/argument-and-counterexample":"27fcbb922d11f242",
 "epistemology/knowledge-belief-and-luck":"370d4d2c1ae0f3a7",
 "ethics/consequence-duty-and-character":"ee673462a0328c82",

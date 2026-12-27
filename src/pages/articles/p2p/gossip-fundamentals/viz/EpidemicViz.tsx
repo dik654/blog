@@ -2,20 +2,20 @@ import StepViz from "@/components/ui/step-viz";
 
 const STEPS = [
   {
-    label: "P0만 message m42를 알고 있습니다",
-    body: "여덟 node 중 publisher P0만 topic=blocks의 m42를 알고 있습니다. 이 장면은 fanout 2를 쓴 한 번의 표본입니다.",
+    label: "P0만 m42를 안다",
+    body: "여덟 노드 중 발행자 P0만 blocks 주제의 m42를 안다. 한 번에 두 곳을 고르는 조건에서 한 번 실행한 예다.",
   },
   {
-    label: "P0가 무작위 두 peer에게 push합니다",
-    body: "이 표본에서는 P1과 P2가 받았습니다. 다음 실행에서는 다른 peer가 선택되거나 packet이 손실될 수 있습니다.",
+    label: "P0가 두 곳을 무작위로 고른다",
+    body: "이번에는 P1과 P2가 받았다. 다시 실행하면 다른 노드가 뽑힐 수도 있고 패킷이 사라질 수도 있다.",
   },
   {
-    label: "새로 안 peer도 push하고 중복이 생깁니다",
-    body: "P1과 P2가 각각 두 peer를 고릅니다. P4가 두 번 선택돼 duplicate가 생기므로 message ID dedup이 필요합니다.",
+    label: "두 이웃이 같은 곳에 소식을 전한다",
+    body: "P1과 P2가 각각 두 곳을 골랐다. 둘 다 P4를 골랐으므로 P4에서 메시지 ID를 살펴 중복을 걸러야 한다.",
   },
   {
-    label: "여러 경로가 남은 peer까지 닿습니다",
-    body: "이 표본은 P7까지 도달했지만 매 round 정확히 두 배가 되거나 모든 node에 도달한다는 보장은 아닙니다. Partition 안의 node는 계속 못 받습니다.",
+    label: "여러 경로로 남은 노드에 닿는다",
+    body: "이번에는 P7까지 닿았지만 매번 정확히 두 배가 되거나 모든 노드가 소식을 듣는다는 보장은 없다. 다른 곳과 연결이 끊긴 노드는 계속 받지 못한다.",
   },
 ] as const;
 

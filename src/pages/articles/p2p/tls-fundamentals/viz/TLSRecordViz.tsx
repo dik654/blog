@@ -3,16 +3,16 @@ import StepViz from "@/components/ui/step-viz";
 
 const STEPS = [
   {
-    label: "먼저 숨길 평문을 한 덩어리로 만듭니다",
-    body: "HTTP content 뒤에 실제 content type과 선택한 수의 0 패딩을 붙입니다. 패딩은 인증 태그 뒤가 아니라 암호화될 TLSInnerPlaintext 안에 있습니다.",
+    label: "보호할 평문을 만든다",
+    body: "HTTP 내용 뒤에 실제 내용 유형을 넣고 필요하면 0으로 채운 패딩을 붙인다. 패딩은 암호화할 평문인 TLSInnerPlaintext 안에 들어가며 인증 태그보다 앞에 온다.",
   },
   {
-    label: "평문 전체를 AEAD로 보호합니다",
-    body: "방향별 key와 여섯 번째 nonce를 쓰고, 공개 헤더는 additional data로 인증합니다. encrypted_record에는 암호문과 AEAD 확장분이 함께 들어갑니다.",
+    label: "AEAD가 평문 전체를 보호한다",
+    body: "서버가 보내는 방향의 키와 여섯 번째 논스를 쓴다. 밖에서 보이는 헤더는 추가 데이터로 인증한다. encrypted_record에는 암호문과 AEAD가 붙인 인증 태그가 들어간다.",
   },
   {
-    label: "네트워크에서는 헤더와 encrypted_record만 보입니다",
-    body: "outer type은 application_data, legacy version은 0x0303입니다. 실제 type과 패딩은 암호문 안에 있지만 전체 길이와 전송 시각은 보입니다.",
+    label: "밖에서는 헤더와 암호문, 태그가 보인다",
+    body: "바깥쪽 유형은 application_data이고 이전 버전과 호환하기 위한 값은 0x0303이다. 실제 내용 유형과 패딩은 암호문 안에 들어간다. 전체 길이와 전송 시각은 여전히 보인다.",
   },
 ] as const;
 

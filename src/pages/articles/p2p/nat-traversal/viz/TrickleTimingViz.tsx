@@ -25,28 +25,28 @@ const TRICKLE: readonly Cell[] = [
 
 const SCENES = [
   {
-    label: "후보는 하나씩 생깁니다",
+    label: "후보를 하나씩 찾는다",
     summary: "host → srflx → relay (순서 가정)",
     reveal: 0,
-    note: "Host candidate는 내 interface에 있고, srflx는 STUN 응답이, relay는 TURN Allocate가 와야 생깁니다. 여기서는 이 순서로 하나씩 생긴다고 둡니다(가정).",
+    note: "기기 주소는 내 네트워크 인터페이스에 있다. 반사 주소는 STUN 응답을 받고 중계 주소는 TURN 할당을 받아야 알 수 있다. 예시에서는 이 순서로 후보를 얻는다고 가정한다.",
   },
   {
     label: "모두 모은 뒤 보내면",
     summary: "마지막 후보까지 기다림",
     reveal: 1,
-    note: "모든 후보를 모은 뒤 signaling으로 보내면 마지막 후보가 생길 때까지 상대에게 아무것도 가지 않고, 첫 connectivity check도 그 뒤로 밀립니다.",
+    note: "후보를 모아서 한꺼번에 보내면 마지막 후보가 생길 때까지 상대가 아무것도 받지 못해 첫 연결 검사도 늦어진다.",
   },
   {
-    label: "Trickle은 찾는 즉시 보냅니다",
+    label: "트리클 ICE는 찾는 즉시 보낸다",
     summary: "check가 더 이른 칸에서 시작",
     reveal: 2,
-    note: "Trickle ICE는 새 candidate를 찾는 즉시 상대에게 추가합니다. 먼저 도착한 후보로 pair를 만들 수 있으니 나머지 후보를 모으는 동안에도 checks를 시작할 수 있습니다.",
+    note: "트리클 ICE는 새 후보를 찾는 즉시 알린다. 먼저 도착한 후보로 쌍을 만들면 나머지를 모으면서 검사할 수 있다.",
   },
   {
     label: "판정 기준은 그대로",
     summary: "STUN check → valid → nominate",
     reveal: 3,
-    note: "두 줄 모두 pair를 STUN check로 검사하고, 성공한 valid pair를 controlling agent가 nominate합니다. Trickle이 바꾸는 것은 후보 공급 시점뿐이며 direct path 성공이나 고정된 연결 시간을 보장하지 않습니다.",
+    note: "두 경우 모두 STUN 검사에 성공한 쌍 중에서 경로를 고른다. 후보를 일찍 보내도 직접 연결 성공이나 일정한 연결 시간까지 보장되지는 않는다.",
   },
 ] as const;
 
@@ -70,8 +70,8 @@ export default function TrickleTimingViz() {
   return (
     <SceneShell
       eyebrow="Trickle ICE"
-      title="후보를 보내는 시점만 앞당깁니다"
-      description="위에서 아래로 한 칸이 한 사건이며, 칸 높이는 시간 길이가 아니라 순서만 뜻합니다. 파란 칸은 후보를 보내기만 하는 때, 초록 칸은 connectivity check가 돌 수 있는 때입니다. Trickle 쪽 초록 칸은 후보를 보내면서 check도 함께 돕니다."
+      title="후보를 보낼 때가 달라진다"
+      description="위에서 아래로 한 칸이 한 사건이다. 높이는 순서만 나타낸다. 파란 칸에서는 후보만 보내고 초록 칸에서는 검사도 할 수 있다. 트리클 ICE의 초록 칸에서는 전송과 검사가 겹친다."
       ariaLabel="모든 후보를 모은 뒤 보내는 방식과 trickle 방식의 check 시작 시점 비교"
       scenes={SCENES}
       render={(active) => {

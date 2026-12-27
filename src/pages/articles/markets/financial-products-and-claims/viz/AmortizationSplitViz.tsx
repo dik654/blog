@@ -2,8 +2,8 @@ import SceneShell from "./SceneShell";
 
 /**
  * 본문 대응: #mechanism — 매달 원금과 이자를 합친 지급액을 같게 만드는 방식.
- * 본문의 가정(1000만 원, 12개월, 월 0.5%)에 표준 상환 공식 지급액 = P×r÷(1−(1+r)^−n)을 적용한 계산입니다.
- * 지급액 860,664원, 이자는 남은 원금×0.5%, 나머지가 원금을 줄입니다.
+ * 본문의 가정(1000만 원, 12개월, 월 0.5%)에 표준 상환 공식 지급액 = P×r÷(1−(1+r)^−n)을 적용한 계산이다.
+ * 지급액 860,664원, 이자는 남은 원금×0.5%, 나머지가 원금을 줄인다.
  */
 const PRINCIPAL = 10_000_000;
 const RATE = 0.005;
@@ -29,10 +29,10 @@ const won = (value: number) => {
 };
 
 const SCENES = [
-  { label: "첫 달", summary: `이자 ${won(SCHEDULE[0].interest)} · 원금 ${won(SCHEDULE[0].principal)}`, note: `같은 지급액 ${won(PAYMENT)}에서 남은 원금 1000만 원의 이자 5만 원을 먼저 뺍니다. 나머지만 원금을 줄입니다.` },
-  { label: "둘째 달", summary: `이자 ${won(SCHEDULE[1].interest)} · 원금 ${won(SCHEDULE[1].principal)}`, note: `원금이 줄어 이자가 작아지고, 지급액은 같으니 원금 몫이 그만큼 커집니다. 이자를 매길 원금은 ${won(SCHEDULE[0].after)}입니다.` },
-  { label: "마지막 달", summary: `이자 ${won(SCHEDULE[11].interest)} · 원금 ${won(SCHEDULE[11].principal)}`, note: "지급액은 처음과 같지만 거의 전부가 원금으로 갑니다. 이자 띠가 달마다 얇아지는 것이 이 방식의 모양입니다." },
-  { label: "세 방식의 총이자", summary: `60만 · ${won(TOTAL_INTEREST).replace("원", "")} · 32만5000원`, note: "같은 월 0.5%에서 원금이 천천히 줄수록 총이자가 커집니다. 원리금균등은 초반 원금 몫이 원금균등보다 작아 총이자가 조금 큽니다." },
+  { label: "첫 달", summary: `이자 ${won(SCHEDULE[0].interest)} · 원금 ${won(SCHEDULE[0].principal)}`, note: `같은 지급액 ${won(PAYMENT)}에서 남은 원금 1000만 원의 이자 5만 원을 먼저 뺀다. 나머지만 원금을 줄인다.` },
+  { label: "둘째 달", summary: `이자 ${won(SCHEDULE[1].interest)} · 원금 ${won(SCHEDULE[1].principal)}`, note: `원금이 줄어 이자가 작아지고, 지급액은 같으니 원금 몫이 그만큼 커진다. 이자를 매길 원금은 ${won(SCHEDULE[0].after)}이다.` },
+  { label: "마지막 달", summary: `이자 ${won(SCHEDULE[11].interest)} · 원금 ${won(SCHEDULE[11].principal)}`, note: "지급액은 처음과 같지만 거의 전부가 원금으로 간다. 이자 띠가 달마다 얇아지는 것이 이 방식의 모양이다." },
+  { label: "세 방식의 총이자", summary: `60만 · ${won(TOTAL_INTEREST).replace("원", "")} · 32만5000원`, note: "같은 월 0.5%에서 원금이 천천히 줄수록 총이자가 커진다. 원리금균등은 초반 원금 몫이 원금균등보다 작아 총이자가 조금 크다." },
 ] as const;
 
 const ACCENT = "#2563eb";
@@ -72,9 +72,9 @@ export default function AmortizationSplitViz() {
   return (
     <SceneShell
       eyebrow="원리금균등"
-      title="매달 같은 돈을 내도 이자와 원금의 몫은 달마다 바뀝니다"
-      description="기둥 하나가 한 달의 지급액입니다. 윗부분 주황이 이자, 아랫부분 파랑이 원금을 줄이는 돈입니다."
-      note={`본문의 1000만 원·12개월·월 0.5%에 표준 상환 공식을 적용해 계산한 값이며 지급액은 ${won(PAYMENT)}입니다. 중도상환 비용과 변동금리 재설정은 넣지 않았습니다.`}
+      title="매달 같은 돈을 내면 이자와 원금의 비중은 어떻게 바뀔까?"
+      description="기둥 하나가 한 달의 지급액이다. 윗부분 주황이 이자, 아랫부분 파랑이 원금을 줄이는 돈이다."
+      note={`본문의 1000만 원·12개월·월 0.5%에 표준 상환 공식을 적용해 계산한 값이며 지급액은 ${won(PAYMENT)}이다. 중도상환 비용과 변동금리 재설정은 넣지 않았다.`}
       ariaLabel="원리금균등 상환의 달별 이자와 원금 구성, 세 상환 방식의 총이자"
       scenes={SCENES}
       render={(active) => {

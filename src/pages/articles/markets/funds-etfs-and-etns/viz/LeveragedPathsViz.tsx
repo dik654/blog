@@ -5,7 +5,7 @@ import VizFrame from "@/components/viz/VizFrame";
 
 /**
  * 본문 대응: #comparison — 각 날 지수 수익률에 배수를 곱해 전날 가치에 적용한 경로.
- * 왕복 100→110→100과 연속 상승 100→110→121을 같은 축에 그립니다. 비용과 추적 오차는 제외한 가정입니다.
+ * 왕복 100→110→100과 연속 상승 100→110→121을 같은 축에 그린다. 비용과 추적 오차는 제외한 가정이다.
  */
 type Series = { name: string; tone: string; values: [number, number, number]; endText: string; labelOffset: number };
 
@@ -15,7 +15,7 @@ const SCENES: readonly { label: string; summary: string; note: string; series: r
   {
     label: "왕복 · 같은 방향",
     summary: "+2배 98.18 · +3배 94.55",
-    note: "지수는 100으로 돌아왔지만 첫날 커진 금액으로 둘째 날 하락을 맞습니다. 배수가 클수록 100에서 더 멀어집니다.",
+    note: "지수는 100으로 돌아왔지만 첫날 커진 금액으로 둘째 날 하락을 맞는다. 배수가 클수록 100에서 더 멀어진다.",
     series: [
       { name: "지수", tone: INDEX_TONE, values: [100, 110, 100], endText: "지수 100", labelOffset: -8 },
       { name: "+2배", tone: "#2563eb", values: [100, 120, 98.18], endText: "+2배 98.18", labelOffset: 4 },
@@ -25,7 +25,7 @@ const SCENES: readonly { label: string; summary: string; note: string; series: r
   {
     label: "왕복 · 반대 방향",
     summary: "−1배 98.18 · −3배 89.09",
-    note: "지수와 반대 방향을 목표로 하는 인버스는 줄어든 금액으로 둘째 날 반등을 받습니다. +3배 94.55도 −3배 89.09도 100 아래이므로 반대 상품이 둘 다 손실입니다.",
+    note: "지수와 반대 방향을 목표로 하는 인버스는 줄어든 금액으로 둘째 날 반등을 받는다. +3배 94.55도 −3배 89.09도 100 아래이므로 반대 상품이 둘 다 손실이다.",
     series: [
       { name: "지수", tone: INDEX_TONE, values: [100, 110, 100], endText: "지수 100", labelOffset: -8 },
       { name: "−1배", tone: "#2563eb", values: [100, 90, 98.18], endText: "−1배 98.18", labelOffset: 4 },
@@ -36,7 +36,7 @@ const SCENES: readonly { label: string; summary: string; note: string; series: r
   {
     label: "연속 상승",
     summary: "+2배 144 > 두 배 142",
-    note: "지수가 100→110→121이면 누적 21%의 두 배인 42%보다 +2배 상품의 44%가 큽니다. 여러 날 보유가 언제나 손실인 것은 아닙니다.",
+    note: "지수가 100→110→121이면 누적 21%의 두 배인 42%보다 +2배 상품의 44%가 크다. 여러 날 보유가 언제나 손실인 것은 아니다.",
     series: [
       { name: "지수", tone: INDEX_TONE, values: [100, 110, 121], endText: "지수 121", labelOffset: 4 },
       { name: "+2배", tone: "#2563eb", values: [100, 120, 144], endText: "+2배 144", labelOffset: -7 },
@@ -63,9 +63,9 @@ export default function LeveragedPathsViz() {
   return (
     <VizFrame
       eyebrow="여러 날의 경로"
-      title="같은 지수 경로에서 배수별로 어디에 도착하는지 봅니다"
-      description="가로는 날짜, 세로는 처음을 100으로 둔 가치입니다. 모든 장면이 같은 축을 씁니다."
-      note="비용과 추적 오차를 뺀 가정입니다."
+      title="지수가 같은 경로를 거칠 때 목표 배수에 따른 최종 금액"
+      description="가로는 날짜, 세로는 처음을 100으로 둔 가치이다. 모든 장면이 같은 축을 쓴다."
+      note="비용과 추적 오차를 뺀 가정이다."
     >
       <div
         id={scenes.playbackId}

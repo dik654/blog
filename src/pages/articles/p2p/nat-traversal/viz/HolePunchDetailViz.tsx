@@ -2,20 +2,20 @@ import StepViz from "@/components/ui/step-viz";
 
 const STEPS = [
   {
-    label: "Alice의 check가 Bob의 관측 주소로 나갑니다",
-    body: "Alice가 보내는 STUN connectivity check는 NAT A에 Bob 방향의 mapping·filtering state를 만듭니다. Bob 쪽 state가 아직 없으면 첫 packet은 버려질 수 있습니다.",
+    label: "Alice가 Bob의 외부 주소로 연결을 확인한다",
+    body: "Alice가 STUN 요청을 보내면 NAT A에 Bob 쪽의 주소 대응과 수신 허용 상태가 생긴다. Bob 쪽에 아직 상태가 없으면 첫 패킷은 버려질 수 있다.",
   },
   {
-    label: "Bob도 Alice의 관측 주소로 check를 보냅니다",
-    body: "Bob의 outbound check가 NAT B의 state를 만듭니다. 이제 양쪽 NAT가 이 remote endpoint의 왕복을 허용할 조건이 갖춰질 수 있습니다.",
+    label: "Bob도 Alice의 외부 주소로 연결을 확인한다",
+    body: "Bob이 보낸 요청으로 NAT B에도 상태가 생긴다. 이때 양쪽 NAT가 상대 주소와의 통신을 허용할 조건이 갖춰질 수 있다.",
   },
   {
-    label: "Request와 response가 왕복하면 valid pair가 됩니다",
-    body: "한쪽 request 성공만으로 끝나지 않습니다. Ordinary·triggered check가 성공해 두 agent가 양방향 reachability를 확인해야 합니다.",
+    label: "양쪽의 응답을 확인한다",
+    body: "한쪽 요청의 성공만으로는 부족하다. 일반 검사와 상대의 요청으로 시작한 검사에서 두 방향의 통신이 모두 가능한지 확인한다.",
   },
   {
-    label: "성공하면 direct, 실패하면 relay를 유지합니다",
-    body: "Controlling agent가 성공 pair를 nominate하면 direct path를 씁니다. Timeout·stale address·strict filtering이면 pair를 실패 처리하고 TURN relay를 선택합니다.",
+    label: "성공하면 직접 연결하고 실패하면 중계를 쓴다",
+    body: "경로를 고르는 쪽이 성공한 쌍을 지명하면 직접 통신한다. 기한이 지났거나 주소가 낡았거나 수신 제한이 엄격해 실패하면 TURN 중계 경로를 선택한다.",
   },
 ] as const;
 

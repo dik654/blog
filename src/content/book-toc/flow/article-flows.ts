@@ -1,3 +1,5 @@
+import { MARKETS_ARTICLE_FLOW } from "./markets-articles.ts";
+import { MACRO_ARTICLE_FLOW } from "./macro-articles.ts";
 import { P2P_ARTICLE_FLOW } from "./p2p-articles.ts";
 import { BANKING_ARTICLE_FLOW } from "./banking-articles.ts";
 import { MONEY_ARTICLE_FLOW } from "./money-articles.ts";
@@ -39,4 +41,6 @@ export const ARTICLE_FLOWS: Readonly<Record<string, Readonly<Record<string, Arti
   "inference-from-sources": INFERENCE_FROM_SOURCES_ARTICLE_FLOW,
   "global-history": GLOBAL_HISTORY_ARTICLE_FLOW,
   "economic-history": ECONOMIC_HISTORY_ARTICLE_FLOW,
+  macro: MACRO_ARTICLE_FLOW,
+  markets: MARKETS_ARTICLE_FLOW,
 };

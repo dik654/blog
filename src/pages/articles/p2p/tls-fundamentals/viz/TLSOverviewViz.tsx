@@ -3,20 +3,20 @@ import StepViz from "@/components/ui/step-viz";
 
 const STEPS = [
   {
-    label: "브라우저가 먼저 기대 이름을 정합니다",
-    body: "URL https://api.example/login에서 DNS-ID api.example을 만듭니다. 서버가 보낼 인증서를 보고 기대 이름을 바꾸지 않습니다.",
+    label: "브라우저가 접속할 이름을 정한다",
+    body: "브라우저는 https://api.example/login에서 기준이 될 DNS-ID인 api.example을 얻는다. 서버가 제시한 인증서에 따라 이 이름을 바꾸지 않는다.",
   },
   {
-    label: "공개 조건과 X25519 공개값을 교환합니다",
-    body: "이 사례에서는 TLS 1.3 · AES-128-GCM/SHA-256 · X25519를 선택합니다. 공개값은 보여도 개인값과 shared secret은 보이지 않습니다.",
+    label: "양쪽이 X25519 공개값을 교환한다",
+    body: "이 예시에서는 TLS 1.3과 AES-128-GCM/SHA-256, X25519를 고른다. 공개값은 밖에서 보여도 개인값과 공유 비밀값은 보이지 않는다.",
   },
   {
-    label: "서버 이름과 지금까지의 대화를 검증합니다",
-    body: "브라우저가 인증서의 DNS-ID, CertificateVerify 서명, Finished MAC을 확인합니다. 셋은 서로 대신할 수 없습니다.",
+    label: "서버 이름과 협상 기록을 확인한다",
+    body: "브라우저는 인증서의 DNS-ID, CertificateVerify 서명, Finished의 메시지 인증 코드(MAC)를 각각 확인한다. 어느 하나도 생략할 수 없다.",
   },
   {
-    label: "검증이 끝난 뒤 HTTP 바이트를 보호합니다",
-    body: "방향별 application key와 레코드별 nonce로 /login 요청과 응답을 AEAD 보호합니다. 길이와 전송 시각까지 숨기는 것은 아닙니다.",
+    label: "로그인 요청과 응답을 보호한다",
+    body: "방향별 키와 레코드별 논스를 사용해 AEAD로 /login 요청과 응답을 보호한다. 길이와 전송 시각은 여전히 보인다.",
   },
 ] as const;
 

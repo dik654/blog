@@ -2,20 +2,20 @@ import StepViz from "@/components/ui/step-viz";
 
 const STEPS = [
   {
-    label: "두 agent가 후보를 모읍니다",
-    body: "Alice와 Bob은 host, STUN으로 얻은 server-reflexive, TURN으로 얻은 relay candidate를 준비합니다. Relay는 direct check가 실패할 때 쓸 보험입니다.",
+    label: "두 기기가 주소 후보를 모은다",
+    body: "Alice와 Bob은 기기 주소, STUN 서버에 비친 주소, TURN에서 빌린 중계 주소를 준비한다. 직접 연결에 실패하면 중계 주소를 쓸 수 있다.",
   },
   {
-    label: "후보와 ICE credential을 교환합니다",
-    body: "Signaling channel은 ICE가 정하지 않습니다. 애플리케이션은 후보와 ufrag·password를 상대에게 전달하고, trickle을 쓰면 새 후보가 생길 때마다 추가합니다.",
+    label: "후보와 ICE 인증 정보를 교환한다",
+    body: "응용 프로그램이 신호 채널을 정해 후보와 ufrag, 비밀번호를 전달한다. 트리클 ICE에서는 후보를 찾을 때마다 추가로 알린다.",
   },
   {
-    label: "정렬·가지치기한 pair를 실제 packet으로 검사합니다",
-    body: "Pair priority는 검사 순서일 뿐 성공 확률이 아닙니다. Scheduled pair에서 STUN Binding request가 왕복해야 valid pair가 됩니다.",
+    label: "후보 쌍의 검사 순서를 정하고 패킷을 보낸다",
+    body: "우선순위는 검사 순서만 정한다. 실제로 STUN Binding 요청에 답이 돌아와야 유효한 쌍이 된다.",
   },
   {
-    label: "Controlling agent가 성공 pair를 nominate합니다",
-    body: "이 사례에서는 srflx↔srflx가 성공해 direct path가 선택됩니다. 실패했다면 relay pair를 선택할 수 있습니다.",
+    label: "검사를 통과한 주소 쌍을 지명한다",
+    body: "여기서는 양쪽의 반사 주소(srflx)로 검사에 성공해 직접 연결을 선택한다. 실패했다면 중계 주소를 쓰는 쌍을 선택할 수 있다.",
   },
 ] as const;
 

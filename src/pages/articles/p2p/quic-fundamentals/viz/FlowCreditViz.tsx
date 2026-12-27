@@ -16,22 +16,22 @@ const SCENES = [
   {
     label: "Stream credit",
     summary: "stream 한도까지 1,000 B",
-    note: "Receiver가 이 stream에 허용한 최대 offset(MAX_STREAM_DATA)에서 지금 보낼 위치를 빼면, 이 stream 하나만 볼 때 새로 보낼 수 있는 양이 1,000 byte 남았습니다.",
+    note: "수신자가 스트림에 허용한 최대 위치(MAX_STREAM_DATA)에서 지금 보낼 위치를 뺀다. 이 스트림에는 1,000바이트가 남는다.",
   },
   {
     label: "Connection credit",
     summary: "연결 한도까지 300 B",
-    note: "Connection 전체 한도(MAX_DATA)는 stream 0과 stream 4가 함께 씁니다. 이미 쓴 새 byte를 빼면 연결 전체에 남은 양은 300 byte입니다.",
+    note: "연결 전체의 한도(MAX_DATA)는 스트림 0과 4가 함께 쓴다. 이미 보낸 새 바이트를 빼면 연결 전체에 300바이트가 남는다.",
   },
   {
     label: "작은 쪽까지만",
     summary: "min(1,000, 300) = 300 B",
-    note: "두 제한을 동시에 지켜야 하므로 이번에 보낼 새 data는 300 byte까지입니다. Congestion window와 pacing은 이 식 밖의 별도 제한이라 실제 전송량은 더 작을 수 있습니다.",
+    note: "두 한도를 모두 지켜야 하므로 이번에는 최대 300바이트를 새로 보낼 수 있다. 혼잡 윈도와 전송 간격에도 제한이 있어 실제 전송량은 더 작을 수 있다.",
   },
   {
     label: "재전송은 다시 세지 않음",
     summary: "offset 100–199 → 새 byte 0",
-    note: "Packet 25가 stream 0의 offset 100–199를 다시 실어도 이 100 byte는 새 application byte가 아니므로 connection credit을 다시 깎지 않습니다. 다만 구현은 겹친 구간과 final size가 맞는지 검증해야 합니다. 이 장면은 앞 장면의 숫자를 사례의 재전송과 겹쳐 본 예시입니다(가정).",
+    note: "패킷 25가 스트림 0의 100~199번을 다시 실어도 이미 셌던 100바이트라 연결의 남은 양을 다시 줄이지 않는다. 겹친 구간과 최종 크기가 맞는지는 따로 검사한다. 앞의 예에 재전송 조건을 더한 가정이다.",
   },
 ] as const;
 
@@ -65,8 +65,8 @@ export default function FlowCreditViz() {
   return (
     <SceneShell
       eyebrow="Flow control"
-      title="두 credit 중 작은 쪽이 이번 전송량입니다"
-      description="막대 길이는 남은 byte 수이며 1,000 byte를 막대 전체 폭으로 그렸습니다. Stream credit은 stream 하나의 한도, connection credit은 모든 stream이 함께 쓰는 한도입니다. 숫자는 아래 식의 해석에 나오는 예입니다."
+      title="남은 두 한도 중 작은 쪽까지 보낼 수 있다"
+      description="막대의 전체 폭이 1,000바이트다. 남은 양을 스트림 하나와 연결 전체로 나눠 비교한다. 아래 계산에 쓰는 예시 값이다."
       ariaLabel="stream credit 1000 byte와 connection credit 300 byte 중 작은 300 byte만 새로 보낼 수 있음"
       scenes={SCENES}
       render={(active) => (
