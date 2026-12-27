@@ -8094,25 +8094,25 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 규격",
       label: "IPFS Standards — CID",
       href: "https://specs.ipfs.tech/cid/",
-      note: "2026-06-26 current CIDv1 binary·string form, raw hello vector와 strict decoding 규칙",
+      note: "2026-06-26자 CID 규격에서 CIDv1의 이진 형식과 문자열 표현, raw 형식의 hello 예시, 엄격한 해석 규칙을 확인했다.",
     },
     {
       kind: "공식 규격",
       label: "IPFS Standards — IPNS Record and Protocol",
       href: "https://specs.ipfs.tech/ipns/ipns-record/",
-      note: "Mutable name record의 key·signature·sequence·validity·verification 정본",
+      note: "이름이 가리키는 경로를 바꿀 때 레코드의 키, 서명, 순번, 유효 기간을 어떻게 검증하는지 IPNS 규격에서 확인했다.",
     },
     {
       kind: "공식 문서",
       label: "IPLD — A Terse, Quick Primer for the Engineer",
       href: "https://ipld.io/docs/intro/primer/",
-      note: "IPLD Block·Node·Codec·Link의 구분과 CID link가 graph를 연결하는 의미",
+      note: "IPLD에서 블록, 노드, 코덱, 링크를 구별하는 기준과 CID 링크가 그래프를 연결하는 방식을 확인했다.",
     },
     {
       kind: "공식 규격",
       label: "IPFS Standards — DNSLink Gateway Specification",
       href: "https://specs.ipfs.tech/http-gateways/dnslink-gateway/",
-      note: "DNSLink의 recursive resolution·path preservation·recursion limit 정본",
+      note: "DNSLink에서 이름을 반복해 해석할 때 경로를 보존하고 횟수에 한도를 두는 규칙을 확인했다.",
     },
   ],
   "blockchain/uniswap-v2": [
@@ -17276,25 +17276,25 @@ export const ARTICLE_EVIDENCE: Readonly<
       "kind": "공식 문서",
       "label": "FINRA · Guidance on Margin, risks",
       "href": "https://www.finra.org/sites/default/files/InvestorDocument/p005895.pdf",
-      "note": "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했습니다."
+      "note": "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했다."
     },
     {
       "kind": "공식 문서",
       "label": "CME · Performance Bonds/Margins FAQ",
       "href": "https://www.cmegroup.com/solutions/risk-management/performance-bonds-margins/faq-performance-bonds-margins.html",
-      "note": "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했습니다."
+      "note": "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했다."
     },
     {
       "kind": "공식 문서",
       "label": "CPMI-IOSCO · Principles for Financial Market Infrastructures",
       "href": "https://www.iosco.org/library/pubdocs/pdf/ioscopd377-pfmi.pdf",
-      "note": "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했습니다."
+      "note": "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했다."
     },
     {
       "kind": "공식 문서",
       "label": "BIS · Market and funding liquidity, overview",
       "href": "https://www.bis.org/speeches/20160502-market-and-funding-liquidity-overview",
-      "note": "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했습니다."
+      "note": "2026-10-04 원문 확인. 본문의 제도 적용 범위와 가정 계산을 구분했다."
     }
   ],
   "macro/global-capital-and-policy": [
@@ -17342,7 +17342,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       "kind": "공식 문서",
       "label": "US NFIP · Eligibility, frequently asked questions",
       "href": "https://www.floodsmart.gov/get-insured/eligibility",
-      "note": "미국 일반 주택보험과 홍수보험의 구분. 2026-10-04 확인. 2026-10-09 재확인 때는 자동 조회 불가(403, Cloudflare 차단)로 원문을 다시 대조하지 못했고, 같은 문구가 FEMA/NFIP 공식 자료 제목에 있다는 것만 검색으로 2차 확인했습니다."
+      "note": "미국의 일반 주택보험과 홍수보험의 차이를 2026-10-04 확인했다. 2026-10-09에는 자동 조회를 할 수 없어(403, Cloudflare 차단) 원문을 다시 대조하지 못했다. 2차 확인 때는 검색에서 FEMA/NFIP 공식 자료 제목에 같은 문구가 있다는 점만 확인했다."
     }
   ],
   "institutions/healthcare-payment-systems": [
@@ -17356,7 +17356,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       "kind": "공식 문서",
       "label": "US CMS · Fee Schedules, General Information",
       "href": "https://www.cms.gov/medicare/payment/fee-schedules",
-      "note": "미국 Original Medicare의 해당 서비스 지급표. 모든 보험에 같은 가격을 적용하지 않습니다."
+      "note": "미국 Original Medicare의 해당 서비스 지급표다. 모든 보험에 같은 가격을 적용하지 않는다."
     },
     {
       "kind": "공식 문서",

@@ -164,4 +164,12 @@ export const P2P_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>> = {
       { target: "release" },
     ],
   },
+  "content-addressing": {
+    scenes: [
+      { target: "overview" },
+      { target: "cid" },
+      { target: "merkle-dag" },
+      { target: "resolution" },
+    ],
+  },
 };

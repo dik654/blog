@@ -1,3 +1,5 @@
+import { INSTITUTIONS_ARTICLE_FLOW } from "./institutions-articles.ts";
+import { RISK_ARTICLE_FLOW } from "./risk-articles.ts";
 import { PROPERTY_ARTICLE_FLOW } from "./property-articles.ts";
 import { BUSINESS_ARTICLE_FLOW } from "./business-articles.ts";
 import { LABOR_ARTICLE_FLOW } from "./labor-articles.ts";
@@ -87,4 +89,6 @@ export const ARTICLE_FLOWS: Readonly<Record<string, Readonly<Record<string, Arti
   polity: POLITY_ARTICLE_FLOW,
   "private-law": PRIVATE_LAW_ARTICLE_FLOW,
   property: PROPERTY_ARTICLE_FLOW,
+  institutions: INSTITUTIONS_ARTICLE_FLOW,
+  risk: RISK_ARTICLE_FLOW,
 };

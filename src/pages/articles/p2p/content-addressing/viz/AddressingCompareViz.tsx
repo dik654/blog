@@ -2,261 +2,55 @@ import StepViz from "@/components/ui/step-viz";
 
 const STEPS = [
   {
-    label: "URL은 받을 곳을 정합니다",
-    body: "https://files.example/readme.txt는 서버 위치를 알려 줍니다. 같은 URL이 오늘은 hello, 내일은 hello!를 돌려줘도 URL 자체는 바뀌지 않습니다.",
+    label: "URL로 파일을 요청한다",
+    body: "https://files.example/readme.txt에 요청하면 오늘은 hello, 내일은 hello!가 올 수 있다. 서버의 주소는 그대로여도 응답은 바뀐다.",
   },
   {
-    label: "CID는 기대하는 bytes를 고정합니다",
-    body: "이 사례의 raw bytes는 정확히 hello 다섯 글자입니다. CID 안의 SHA-256 digest가 기대값을 고정합니다.",
+    label: "CID로 받을 내용을 정한다",
+    body: "이 예에서 원본은 hello 다섯 글자를 담은 raw 바이트다. CID에 들어 있는 SHA-256 해시값이 비교 기준이다.",
   },
   {
-    label: "어느 provider에서든 bytes를 받습니다",
-    body: "Provider A와 B는 위치 후보일 뿐입니다. CID가 있다고 provider가 존재하거나 응답한다는 보장은 없습니다.",
+    label: "두 제공자의 응답을 나란히 놓는다",
+    body: "제공자 A와 B가 각각 응답했다고 하자. CID를 알아도 제공자를 찾을 수 있는지, 실제로 응답하는지는 별개의 문제다.",
   },
   {
-    label: "받은 bytes를 다시 hash해 판정합니다",
-    body: "SHA-256(received)가 CID의 digest와 같으면 bytes를 수락합니다. 이 검사는 작성자·내용의 진실성·malware 안전성을 증명하지 않습니다.",
+    label: "받은 바이트를 CID와 대조한다",
+    body: "받은 바이트의 SHA-256 해시값이 CID에 든 값과 같을 때만 받아들인다. 이 검사로 작성자, 내용의 진실성, 악성 코드 유무까지 확인할 수는 없다.",
   },
-] as const;
-
-const COLORS = {
-  location: "#dc2626",
-  cid: "#4f46e5",
-  provider: "#0284c7",
-  accept: "#059669",
-};
-
-function ArrowDefs() {
-  return (
-    <defs>
-      <marker
-        id="addressing-arrow"
-        viewBox="0 0 8 8"
-        markerWidth="8"
-        markerHeight="8"
-        refX="6"
-        refY="4"
-        orient="auto"
-        markerUnits="userSpaceOnUse"
-      >
-        <path d="M0 0 L8 4 L0 8 Z" fill="context-stroke" />
-      </marker>
-    </defs>
-  );
-}
-
-function Arrow({
-  x1,
-  y1,
-  x2,
-  y2,
-  color,
-  dashed,
-}: {
-  x1: number;
-  y1: number;
-  x2: number;
-  y2: number;
-  color: string;
-  dashed?: boolean;
-}) {
-  return (
-    <line
-      x1={x1}
-      y1={y1}
-      x2={x2}
-      y2={y2}
-      stroke={color}
-      strokeWidth="1.2"
-      strokeDasharray={dashed ? "4 3" : undefined}
-      markerEnd="url(#addressing-arrow)"
-    />
-  );
-}
+];
 
 export default function AddressingCompareViz() {
   return (
     <StepViz steps={STEPS}>
       {(step) => (
-        <svg
-          viewBox="0 0 500 210"
-          aria-label="hello bytes를 URL로 찾고 CID로 검증하는 과정"
-        >
-          <ArrowDefs />
-
-          <rect
-            x="18"
-            y="22"
-            width="190"
-            height="54"
-            rx="7"
-            fill={`${COLORS.location}0d`}
-            stroke={COLORS.location}
-          />
-          <text
-            x="113"
-            y="43"
-            textAnchor="middle"
-            fontSize="10"
-            fontWeight="700"
-            fill={COLORS.location}
-          >
-            files.example/readme.txt
-          </text>
-          <text
-            x="113"
-            y="61"
-            textAnchor="middle"
-            fontSize="9"
-            fill={COLORS.location}
-          >
-            위치는 같아도 응답 bytes는 바뀔 수 있음
-          </text>
-
-          <rect
-            x="292"
-            y="22"
-            width="190"
-            height="54"
-            rx="7"
-            fill={`${COLORS.cid}0d`}
-            stroke={COLORS.cid}
-            opacity={step >= 1 ? 1 : 0.28}
-          />
-          <text
-            x="387"
-            y="43"
-            textAnchor="middle"
-            fontSize="10"
-            fontWeight="700"
-            fill={COLORS.cid}
-            opacity={step >= 1 ? 1 : 0.45}
-          >
-            raw CIDv1 · bafk…4yeq
-          </text>
-          <text
-            x="387"
-            y="61"
-            textAnchor="middle"
-            fontSize="9"
-            fill={COLORS.cid}
-            opacity={step >= 1 ? 1 : 0.45}
-          >
-            기대 bytes = UTF-8 “hello”
-          </text>
-
-          {step >= 2 && (
-            <>
-              <rect
-                x="48"
-                y="112"
-                width="112"
-                height="38"
-                rx="7"
-                fill={`${COLORS.provider}0d`}
-                stroke={COLORS.provider}
-              />
-              <text
-                x="104"
-                y="135"
-                textAnchor="middle"
-                fontSize="9.5"
-                fontWeight="700"
-                fill={COLORS.provider}
-              >
-                Provider A · “hello”
-              </text>
-              <rect
-                x="196"
-                y="112"
-                width="112"
-                height="38"
-                rx="7"
-                fill={`${COLORS.provider}0d`}
-                stroke={COLORS.provider}
-              />
-              <text
-                x="252"
-                y="135"
-                textAnchor="middle"
-                fontSize="9.5"
-                fontWeight="700"
-                fill={COLORS.provider}
-              >
-                Provider B · “hello!”
-              </text>
-              <Arrow
-                x1={104}
-                y1={106}
-                x2={335}
-                y2={80}
-                color={COLORS.provider}
-                dashed
-              />
-              <Arrow
-                x1={252}
-                y1={106}
-                x2={367}
-                y2={80}
-                color={COLORS.provider}
-                dashed
-              />
-            </>
-          )}
-
-          {step >= 3 && (
-            <>
-              <rect
-                x="336"
-                y="110"
-                width="146"
-                height="76"
-                rx="7"
-                fill={`${COLORS.accept}0d`}
-                stroke={COLORS.accept}
-              />
-              <text
-                x="409"
-                y="131"
-                textAnchor="middle"
-                fontSize="9.5"
-                fontWeight="700"
-                fill={COLORS.accept}
-              >
-                SHA-256(received) = digest?
-              </text>
-              <text
-                x="409"
-                y="151"
-                textAnchor="middle"
-                fontSize="9"
-                fill={COLORS.accept}
-              >
-                “hello” → ACCEPT
-              </text>
-              <text
-                x="409"
-                y="168"
-                textAnchor="middle"
-                fontSize="9"
-                fill={COLORS.location}
-              >
-                “hello!” → REJECT
-              </text>
-              <Arrow x1={387} y1={82} x2={405} y2={104} color={COLORS.accept} />
-            </>
-          )}
-
-          <text
-            x="250"
-            y="204"
-            textAnchor="middle"
-            fontSize="8.5"
-            fill="var(--muted-foreground)"
-          >
-            CID는 검증 기준입니다 · provider 발견과 availability는 별도입니다
-          </text>
-        </svg>
+        <div role="group" aria-label="같은 파일을 요청해 받은 두 응답을 CID와 대조하는 과정" className="w-full max-w-md space-y-2 text-center text-sm leading-6">
+          <div className="rounded-lg border bg-muted/30 py-2">
+            <p className="font-mono [overflow-wrap:anywhere]">files.example/readme.txt</p>
+            <p className="text-xs">같은 위치에서도 응답은 바뀔 수 있다</p>
+          </div>
+          <div className={step >= 1 ? "rounded-lg border border-primary bg-primary/5 py-2" : "rounded-lg border border-dashed py-2 text-muted-foreground"}>
+            <div>raw CIDv1 · <code>bafk…4yeq</code></div>
+            <b>기댓값은 UTF-8로 쓴 hello의 해시값</b>
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            {["hello", "hello!"].map((reply, i) => (
+              <div key={reply} className="min-w-0">
+                <p>제공자 {i ? "B" : "A"}</p>
+                <p className="rounded-lg border bg-muted/30 py-1 font-mono text-base">
+                  {step < 2 ? "응답 전" : "hello"}{i && step >= 2 ? <strong className="text-rose-700 dark:text-rose-300">!</strong> : null}
+                </p>
+                <div className={step >= 3 ? "" : "text-muted-foreground"}>
+                  <p aria-hidden="true">↓</p>
+                  <p className="text-xs">SHA-256 대조</p>
+                  <p className={step < 3 ? "border-t pt-1" : i ? "border-t-2 border-dashed border-rose-600 pt-1" : "border-t-2 border-emerald-600 pt-1"}>
+                    <b>{step < 3 ? "확인 전" : i ? "불일치 · 거부" : "일치 · 수락"}</b>
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <p className="text-xs text-muted-foreground">CID는 검증 기준이고 파일을 찾고 받는 과정은 별도다.</p>
+        </div>
       )}
     </StepViz>
   );

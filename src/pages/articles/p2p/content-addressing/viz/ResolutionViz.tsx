@@ -2,265 +2,61 @@ import StepViz from "@/components/ui/step-viz";
 
 const STEPS = [
   {
-    label: "수정하면 새 root CID가 생깁니다",
-    body: "Project v1의 C_root1은 사라지지 않습니다. lib.rs를 고친 v2는 C_root2라는 새 immutable root를 만듭니다.",
+    label: "lib.rs를 고치면 새 루트가 생긴다",
+    body: "프로젝트 v1의 주소 C_root1은 그대로다. lib.rs를 고친 v2에는 새 주소 C_root2가 붙는다. 두 주소는 각각 한 버전을 가리킨다.",
   },
   {
-    label: "IPNS resolver가 서명된 최신 record를 고릅니다",
-    body: "같은 public-key name 아래 seq 7과 seq 8을 받으면 signature·validity를 검증하고 유효한 후보 중 더 높은 sequence를 고릅니다.",
+    label: "IPNS에서 유효한 레코드를 고른다",
+    body: "같은 공개 키에서 나온 이름으로 seq 7과 seq 8을 찾았다. 서명과 유효 기간을 확인하고 통과한 후보 중 순번이 높은 쪽을 고른다.",
   },
   {
-    label: "DNSLink는 DNS 이름에서 content path를 얻습니다",
-    body: "_dnslink.docs.example TXT가 /ipfs/C_root2를 가리킵니다. 권한의 뿌리는 IPNS key가 아니라 DNS zone 운영과 DNS 보안 설정입니다.",
+    label: "DNSLink에서 같은 경로를 얻는다",
+    body: "_dnslink.docs.example의 TXT 레코드가 /ipfs/C_root2를 가리킨다. 경로를 정할 권한은 DNS 영역 운영자에게 있고 DNS 보안 설정도 따로 확인해야 한다.",
   },
   {
-    label: "이름 해석 뒤에도 CID 검증은 다시 합니다",
-    body: "IPNS든 DNSLink든 결과는 content path입니다. Provider에서 block을 받은 뒤 C_root2와 맞는지 hash 검증해야 합니다.",
+    label: "블록을 받아 CID와 대조한다",
+    body: "IPNS나 DNSLink로 얻은 결과는 파일을 가리키는 경로다. 제공자에게서 받은 루트는 C_root2와 대조하고, 하위 블록도 각각의 CID와 대조한다.",
   },
-] as const;
-
-const COLORS = {
-  old: "#94a3b8",
-  current: "#d97706",
-  ipns: "#4f46e5",
-  dns: "#0284c7",
-  verify: "#059669",
-};
-
-function ArrowDefs() {
-  return (
-    <defs>
-      <marker
-        id="resolution-arrow"
-        viewBox="0 0 8 8"
-        markerWidth="8"
-        markerHeight="8"
-        refX="6"
-        refY="4"
-        orient="auto"
-        markerUnits="userSpaceOnUse"
-      >
-        <path d="M0 0 L8 4 L0 8 Z" fill="context-stroke" />
-      </marker>
-    </defs>
-  );
-}
-
-function Arrow({
-  x1,
-  y1,
-  x2,
-  y2,
-  color,
-  dashed,
-}: {
-  x1: number;
-  y1: number;
-  x2: number;
-  y2: number;
-  color: string;
-  dashed?: boolean;
-}) {
-  return (
-    <line
-      x1={x1}
-      y1={y1}
-      x2={x2}
-      y2={y2}
-      stroke={color}
-      strokeWidth="1.2"
-      strokeDasharray={dashed ? "4 3" : undefined}
-      markerEnd="url(#resolution-arrow)"
-    />
-  );
-}
-
-function Box({
-  x,
-  y,
-  w,
-  title,
-  sub,
-  color,
-  opacity = 1,
-}: {
-  x: number;
-  y: number;
-  w: number;
-  title: string;
-  sub: string;
-  color: string;
-  opacity?: number;
-}) {
-  return (
-    <g opacity={opacity}>
-      <rect
-        x={x}
-        y={y}
-        width={w}
-        height="44"
-        rx="7"
-        fill={`${color}0d`}
-        stroke={color}
-      />
-      <text
-        x={x + w / 2}
-        y={y + 18}
-        textAnchor="middle"
-        fontSize="9.5"
-        fontWeight="700"
-        fill={color}
-      >
-        {title}
-      </text>
-      <text
-        x={x + w / 2}
-        y={y + 34}
-        textAnchor="middle"
-        fontSize="8.5"
-        fill={color}
-      >
-        {sub}
-      </text>
-    </g>
-  );
-}
+];
 
 export default function ResolutionViz() {
   return (
     <StepViz steps={STEPS}>
       {(step) => (
-        <svg
-          viewBox="0 0 520 248"
-          aria-label="새 Merkle DAG root를 IPNS와 DNSLink로 가리키고 CID로 검증"
-        >
-          <ArrowDefs />
-
-          <Box
-            x={360}
-            y={14}
-            w={140}
-            title="project v1"
-            sub="C_root1 · immutable"
-            color={COLORS.old}
-            opacity={step === 0 ? 1 : 0.28}
-          />
-          <Box
-            x={360}
-            y={72}
-            w={140}
-            title="project v2"
-            sub="C_root2 · current"
-            color={COLORS.current}
-          />
-
-          {step >= 1 && (
-            <>
-              <Box
-                x={20}
-                y={14}
-                w={150}
-                title="/ipns/k51…"
-                sub="public-key name"
-                color={COLORS.ipns}
-              />
-              <Box
-                x={190}
-                y={14}
-                w={140}
-                title="candidate records"
-                sub="seq 7 · seq 8"
-                color={COLORS.ipns}
-              />
-              <Arrow x1={176} y1={36} x2={184} y2={36} color={COLORS.ipns} />
-              <Arrow x1={336} y1={36} x2={382} y2={66} color={COLORS.ipns} />
-              <text
-                x="260"
-                y="69"
-                textAnchor="middle"
-                fontSize="8.3"
-                fill={COLORS.ipns}
-              >
-                signature + validity + sequence
-              </text>
-            </>
-          )}
-
-          {step >= 2 && (
-            <>
-              <Box
-                x={20}
-                y={92}
-                w={150}
-                title="docs.example"
-                sub="_dnslink TXT"
-                color={COLORS.dns}
-              />
-              <Arrow
-                x1={176}
-                y1={114}
-                x2={354}
-                y2={96}
-                color={COLORS.dns}
-                dashed
-              />
-              <text
-                x="256"
-                y="103"
-                textAnchor="middle"
-                fontSize="8.3"
-                fill={COLORS.dns}
-              >
-                dnslink=/ipfs/C_root2
-              </text>
-            </>
-          )}
-
-          {step >= 3 && (
-            <>
-              <Box
-                x={188}
-                y={164}
-                w={144}
-                title="Provider에서 fetch"
-                sub="root와 child blocks"
-                color={COLORS.verify}
-              />
-              <Box
-                x={360}
-                y={184}
-                w={140}
-                title="CID 재검증"
-                sub="hash(bytes) = digest"
-                color={COLORS.verify}
-              />
-              <Arrow
-                x1={404}
-                y1={122}
-                x2={316}
-                y2={158}
-                color={COLORS.verify}
-              />
-              <Arrow
-                x1={338}
-                y1={190}
-                x2={354}
-                y2={199}
-                color={COLORS.verify}
-              />
-            </>
-          )}
-
-          <text
-            x="260"
-            y="241"
-            textAnchor="middle"
-            fontSize="8.5"
-            fill="var(--muted-foreground)"
-          >
-            이름은 최신 pointer를 고르고 · CID는 최종 bytes를 검증합니다
-          </text>
-        </svg>
+        <div role="group" aria-label="IPNS와 DNSLink에서 같은 루트로 가는 두 경로와 검증 절차" className="w-full max-w-md space-y-2 text-center text-sm leading-6 [overflow-wrap:anywhere]">
+          <div className="grid grid-cols-2 gap-2">
+            {["C_root1", "C_root2"].map((root, i) => (
+              <div key={root} className={i ? "rounded-lg border border-primary bg-primary/5 py-1" : "rounded-lg border py-1"}>
+                <p>프로젝트 v{i + 1}</p>
+                <code>{root}</code>
+                <p className="text-xs">{i ? "새 주소" : "기존 주소"}</p>
+              </div>
+            ))}
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            <div className={`rounded-lg border px-1 py-2 ${step === 1 ? "border-primary bg-primary/10" : ""}`}>
+              <b>IPNS</b>
+              <p className="font-mono">/ipns/k51…</p>
+              <p className="text-xs">공개 키로 만든 이름</p>
+              <p className="mt-1">seq 7 · seq 8</p>
+              <p className="text-xs">{step > 0 ? "서명과 만료 확인 후 8 선택" : "두 후보 확인 전"}</p>
+            </div>
+            <div className={`rounded-lg border px-1 py-2 ${step === 2 ? "border-primary bg-primary/10" : ""}`}>
+              <b>DNSLink</b>
+              <p className="font-mono">docs.example</p>
+              <p className="text-xs">_dnslink TXT</p>
+              <p className="mt-1 font-mono text-xs">{step >= 2 ? "dnslink=/ipfs/C_root2" : "조회 전"}</p>
+            </div>
+          </div>
+          <div className="grid grid-cols-2" aria-hidden="true">
+            <span>{step > 0 ? "↘" : "·"}</span><span>{step >= 2 ? "↙" : "·"}</span>
+          </div>
+          <p className="font-mono font-bold">{step ? "/ipfs/C_root2" : "경로 확인 전"}</p>
+          <div className={`rounded-lg border p-2 ${step === 3 ? "border-primary bg-primary/10" : ""}`}>
+            <p>{step === 3 ? "루트와 하위 블록 수신 → CID 검증" : "제공자에게 요청하기 전"}</p>
+            <p className="text-xs">각 블록의 해시값이 CID와 맞는지 확인한다.</p>
+          </div>
+        </div>
       )}
     </StepViz>
   );

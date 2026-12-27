@@ -21,12 +21,12 @@ export default function DiversificationCurveViz() {
   return (
     <div className="not-prose rounded-lg border border-border/70 bg-background p-4 sm:p-6">
       <p className="text-xs font-bold text-primary">
-        종목을 늘리면 위험은 어디까지 내려가는가
+        종목을 늘리면 변동성이 어디까지 낮아질까?
       </p>
       <p className="mt-1 text-xs leading-5 text-muted-foreground">
-        평균 표준편차 {AVG_SD * 100}%인 자산을 균등하게 담았을 때입니다. x는
+        표준편차가 모두 {AVG_SD * 100}%인 종목을 같은 비중으로 담았다. x는
         담은 종목 수, y는 포트폴리오 표준편차이며 위 곡선이 평균 상관 0.3,
-        아래 곡선이 0.1입니다.
+        아래 곡선이 0.1이다.
       </p>
       <div className="themed-mafs mt-4 min-w-0 overflow-x-auto">
         <Mafs
@@ -54,9 +54,8 @@ export default function DiversificationCurveViz() {
       <p className="mt-3 text-xs leading-5 text-muted-foreground">
         상관이 0.3이면 종목을 무한히 늘려도 {FLOOR_MID.toFixed(1)}% 아래로는
         내려가지 않고, 스무 개만 담아도 이미 {portfolioSd(20, 0.3).toFixed(1)}%로
-        바닥에 거의 닿습니다. 그 뒤로 종목을 더 늘리는 것은 거의 소용이
-        없습니다. 바닥 자체를 낮추려면 개수가 아니라 상관을 낮춰야 하며, 상관을
-        0.1로 내리면 바닥이 {FLOOR_LOW.toFixed(1)}%로 떨어집니다.
+        한계값에 가까워진다. 그 뒤에는 종목을 더 늘려도 변동성이 조금씩 줄어든다.
+        상관을 0.1로 낮추면 한계값은 {FLOOR_LOW.toFixed(1)}%가 된다.
       </p>
     </div>
   );

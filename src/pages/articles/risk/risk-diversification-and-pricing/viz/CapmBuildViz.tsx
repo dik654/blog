@@ -15,22 +15,22 @@ const SCENES = [
   {
     label: "β = 0 · 시장과 따로 움직임",
     summary: `${RF} + 0×${PREMIUM} = ${fmt(required(0))}%`,
-    note: `시장이 어떻게 움직이든 따라 움직이지 않으면 피할 수 없는 위험을 지지 않습니다. 얹히는 몫이 0이라 요구 수익률은 무위험 수익률 ${RF}%에 머뭅니다(β 값은 예시).`,
+    note: `시장과의 공분산이 없으면 이 모형에서 시장 위험을 감수한 대가는 0이다. 요구 수익률은 무위험 수익률 ${RF}%와 같다(β 값은 예시).`,
   },
   {
     label: "β = 1 · 시장과 같은 만큼",
     summary: `${RF} + 1×${PREMIUM} = ${fmt(required(1))}%`,
-    note: `베타가 1이면 시장과 같은 만큼 움직입니다. ${RF} + 1×${PREMIUM} = ${fmt(required(1))}%로, 시장 전체를 들고 있을 때의 기대 수익률(${RF} + ${PREMIUM})과 같습니다.`,
+    note: `베타가 1이면 시장 수익률과 같은 폭으로 움직이는 경향이 있다. ${RF} + 1×${PREMIUM} = ${fmt(required(1))}%로, 시장 전체를 들고 있을 때의 기대 수익률(${RF} + ${PREMIUM})과 같다.`,
   },
   {
     label: "β = 1.2 · 본문 예시",
     summary: `${RF} + 1.2×${PREMIUM} = ${fmt(required(1.2))}%`,
-    note: `시장이 1%포인트 움직일 때 평균 1.2%포인트 움직이는 자산입니다. 위험 한 단위의 값 ${PREMIUM}%에 1.2를 곱한 ${fmt(1.2 * PREMIUM)}%가 바닥 ${RF}% 위에 얹혀 ${fmt(required(1.2))}%입니다.`,
+    note: `시장이 1%포인트 움직일 때 평균 1.2%포인트 움직이는 자산이다. 시장 위험 프리미엄 ${PREMIUM}%에 1.2를 곱하면 ${fmt(1.2 * PREMIUM)}%다. 여기에 무위험 수익률 ${RF}%를 더하면 ${fmt(required(1.2))}%다.`,
   },
   {
     label: "β = 2 · 두 배로",
     summary: `${RF} + 2×${PREMIUM} = ${fmt(required(2))}%`,
-    note: `두 배로 움직이면 얹히는 몫도 두 배인 ${2 * PREMIUM}%가 되어 ${fmt(required(2))}%입니다(β 값은 예시). 곱해지는 것은 총 변동성이 아니라 시장과 겹치는 양뿐입니다.`,
+    note: `시장 민감도가 두 배면 위험 프리미엄도 두 배인 ${2 * PREMIUM}%가 되어 ${fmt(required(2))}%이다(β 값은 예시). 총변동성 중 시장과 함께 움직이는 부분만 반영한다.`,
   },
 ];
 
@@ -45,10 +45,10 @@ const ARROW_PX = 40; // 1%p 움직임 → 40px
 export default function CapmBuildViz() {
   return (
     <StackedSceneShell
-      eyebrow="요구 수익률 조립"
-      title="바닥 위에 '위험의 양 × 한 단위의 값'을 얹습니다"
-      description="베타는 시장이 1%포인트 움직일 때 이 자산이 평균적으로 몇 %포인트 움직이는지입니다. 무위험 수익률 3%와 시장 초과 수익률 5%는 본문 식의 예시 값입니다."
-      note="균형에서 성립할 관계를 말하는 모형이며 실제 수익률을 예측하지 않습니다. 본문은 실무에서 이 값을 정답이 아니라 출발점으로 쓴다고 적습니다."
+      eyebrow="요구 수익률 계산"
+      title="무위험 수익률에 시장 위험을 감수한 대가를 더한다"
+      description="베타는 시장 수익률이 1%포인트 변할 때 자산 수익률이 평균적으로 몇 %포인트 변하는지 나타낸다. 무위험 수익률 3%와 시장 초과 수익률 5%는 본문 식의 예시 값이다."
+      note="이 모형은 시장이 균형일 때의 관계를 설명하며 실제 수익률을 예측하지 않는다. 실무에서는 이 값에 다른 요인도 반영한다."
       ariaLabel="베타에 따라 무위험 수익률 위에 얹히는 위험 보상"
       scenes={SCENES}
       render={(s) => {
@@ -88,7 +88,7 @@ export default function CapmBuildViz() {
                 </text>
               </>
             )}
-            <text x={X0} y={122} fontSize={10} fill={INK}>바닥: 무위험 수익률</text>
+            <text x={X0} y={122} fontSize={10} fill={INK}>무위험 수익률</text>
             {extra > 0 && (
               <text x={X0 + RF * PX_PER_PCT + 4} y={136} fontSize={10} fill={ACCENT}>베타 × 위험 한 단위의 값</text>
             )}

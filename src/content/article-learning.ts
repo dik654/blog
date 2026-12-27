@@ -79693,26 +79693,26 @@ export const ARTICLE_LEARNING: Readonly<
   "p2p/content-addressing": {
     entryLevel: true,
     entryNote:
-      "Hash·CID·Merkle DAG를 안다고 가정하지 않습니다. Raw hello 다섯 글자를 CID로 만들고 project DAG에 넣은 뒤, lib.rs 수정으로 생긴 새 root를 IPNS·DNSLink가 가리키는 흐름을 끝까지 따라갑니다.",
+      "해시, 내용 식별자(CID), 머클 DAG를 처음 접해도 따라갈 수 있다. hello 다섯 글자의 원본 바이트로 CID를 만들고 프로젝트의 DAG에 넣어 보자. lib.rs를 고친 뒤 IPNS와 DNSLink가 새 루트를 가리키는 과정까지 살펴본다.",
     coreIdea:
-      "Content address는 provider 위치가 아니라 기대 bytes를 고정합니다. CIDv1은 codec·hash metadata를 함께 운반하고, Merkle DAG는 child CID를 root에 묶으며, IPNS·DNSLink는 immutable root 앞에 최신 pointer를 더합니다.",
+      "내용 주소는 제공자가 바뀌어도 어떤 바이트를 받아야 하는지 알려 준다. CIDv1은 코덱과 해시 정보를 함께 담는다. 머클 DAG에서는 하위 블록의 CID를 따라 루트 아래 구조를 확인할 수 있다. IPNS와 DNSLink를 쓰면 같은 이름으로 최신 루트를 찾을 수 있다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "content-address-integrity",
-        role: "Digest equality가 보장하는 byte integrity와 보장하지 않는 availability·identity를 나눕니다.",
+        role: "해시값이 일치할 때 확인할 수 있는 바이트의 무결성과 따로 확인해야 하는 가용성, 게시자의 신원을 구별한다.",
       },
       {
         id: "cidv1-self-describing-format",
-        role: "Version·codec·hash algorithm·digest length·multibase 표현을 parse합니다.",
+        role: "버전, 코덱, 해시 알고리즘과 해시값 길이를 읽고 멀티베이스가 문자열 표현에 쓰이는 방식을 확인한다.",
       },
       {
         id: "merkle-dag-root-commitment",
-        role: "Child CID가 parent bytes와 root identity에 전파되는 계산을 설명합니다.",
+        role: "하위 블록의 CID가 상위 블록의 바이트와 루트 주소까지 어떻게 바꾸는지 설명한다.",
       },
       {
         id: "mutable-content-name-resolution",
-        role: "IPNS·DNSLink가 immutable CID 위에 authority·freshness가 있는 pointer를 더하는 방식을 구분합니다.",
+        role: "IPNS와 DNSLink로 고정된 CID를 가리키는 경로를 바꿀 때 각각 누가 권한을 갖고 최신 여부는 어떻게 확인하는지 비교한다.",
       },
     ],
     conceptExplanations: [
@@ -79720,58 +79720,58 @@ export const ARTICLE_LEARNING: Readonly<
         id: "content-address-integrity",
         sectionId: "overview",
         intuition:
-          "택배 창고 주소 대신 물건 자체의 정교한 fingerprint를 주문서에 적어 어느 창고에서 받아도 내용이 같은지 검사합니다.",
+          "주문서에 물건의 특징을 정밀하게 적어 두면 어느 창고에서 받아도 같은 물건인지 확인할 수 있다.",
         workedExample:
-          "UTF-8 hello(68 65 6c 6c 6f)를 SHA-256으로 hash한 2cf24dba…38b9824를 주소에 넣습니다. Provider A의 hello는 accept하고 Provider B의 hello!는 reject합니다.",
+          "UTF-8로 쓴 hello(68 65 6c 6c 6f)의 SHA-256 해시값 2cf24dba…38b9824를 주소에 넣는다. 제공자 A의 hello는 받아들이고 제공자 B의 hello!는 거부한다.",
         boundary:
-          "Hash 일치는 bytes 무결성이지 availability, 작성자 identity, content 진실성·malware safety나 semantic equality의 보장이 아닙니다.",
+          "해시값이 일치하면 바이트의 무결성을 확인할 수 있다. 파일의 가용성, 작성자의 신원, 내용의 진실성, 악성 코드 유무나 의미가 같은지까지 보장하지는 않는다.",
       },
       {
         id: "cidv1-self-describing-format",
         sectionId: "cid",
         intuition:
-          "Fingerprint 옆에 이 주소의 version, bytes를 읽는 format과 fingerprint algorithm·길이를 같이 적어 decoder가 추측하지 않게 합니다.",
+          "물건의 특징 옆에 주소의 버전, 바이트를 읽는 형식, 특징을 구한 방식과 길이를 함께 적어 두면 받는 사람이 추측할 필요가 없다.",
         workedExample:
-          "Raw hello CIDv1 bafkreibm…hc4yeq는 01(version), 55(raw), 12(sha2-256), 20(32 bytes), digest 순서로 parse합니다. Binary 전체는 4+32=36 bytes입니다.",
+          "raw 형식의 hello에 붙인 CIDv1 bafkreibm…hc4yeq를 읽으면 01(버전), 55(raw), 12(sha2-256), 20(32바이트), 해시값 순서다. 이진 CID의 길이는 4+32=36바이트다.",
         boundary:
-          "Multibase prefix는 text encoding이며 binary CID 일부가 아닙니다. CIDv0은 implicit dag-pb·sha2-256인 제한된 legacy form입니다.",
+          "멀티베이스 접두사는 문자열 표기 방법을 알려 주며 이진 CID에는 들어 있지 않다. 이전 형식인 CIDv0의 코덱은 따로 적지 않아도 dag-pb이며 해시 함수는 sha2-256으로 고정된다.",
       },
       {
         id: "merkle-dag-root-commitment",
         sectionId: "merkle-dag",
         intuition:
-          "폴더 목록에 각 파일 fingerprint를 적고 그 목록도 hash하면 root fingerprint 하나가 아래 구조 전체를 묶습니다.",
+          "폴더 목록에 각 파일의 해시값을 적고 그 목록의 해시값까지 구하면 루트 하나로 아래 구조 전체를 확인할 수 있다.",
         workedExample:
-          "lib.rs v1→v2 수정으로 C_lib1→C_lib2, C_src1→C_src2, C_root1→C_root2가 차례로 생깁니다. Raw hello readme CID는 두 root에서 재사용됩니다.",
+          "lib.rs를 v1→v2로 고치면 C_lib1→C_lib2, C_src1→C_src2, C_root1→C_root2 순서로 주소가 바뀐다. 두 루트 모두 raw 형식의 hello가 든 readme의 CID를 그대로 쓴다.",
         boundary:
-          "Chunking·codec·metadata order가 다르면 같은 사용자-visible file도 다른 root가 되며 root는 missing block availability를 보장하지 않습니다.",
+          "같은 파일도 나누는 방식, 코덱, 메타데이터 순서에 따라 루트가 달라질 수 있다. 루트 주소를 알아도 누락된 블록을 받을 수 있다는 보장은 없다.",
       },
       {
         id: "mutable-content-name-resolution",
         sectionId: "resolution",
         intuition:
-          "매 version마다 바뀌는 fingerprint 대신 서명 가능한 고정 이름이 최신 fingerprint를 가리키고 sequence·expiry로 오래된 pointer를 가립니다.",
+          "같은 이름 아래 최신 해시값을 가리키는 레코드에 서명하고 순번과 만료 시각으로 오래된 레코드를 걸러 낸다.",
         workedExample:
-          "IPNS resolver가 /ipns/k51… 아래 seq 7→C_root1과 seq 8→C_root2 후보의 signature·validity를 먼저 확인한 뒤 유효한 최고 sequence를 고릅니다. DNSLink는 _dnslink.docs.example TXT에서 C_root2 path를 얻습니다.",
+          "IPNS 해석기는 /ipns/k51…로 찾은 seq 7→C_root1과 seq 8→C_root2의 서명과 유효 기간을 먼저 확인한다. 유효한 후보 중 순번이 가장 높은 것을 고른다. DNSLink에서는 _dnslink.docs.example의 TXT 레코드에서 C_root2 경로를 얻는다.",
         boundary:
-          "DHT는 배포 수단이지 신뢰 근거가 아니며 key 탈취, stale cache와 availability 문제는 signature만으로 해결되지 않습니다.",
+          "분산 해시 테이블(DHT)은 레코드를 전달할 뿐 그 내용을 보증하지 않는다. 서명만으로 키 유출, 오래된 캐시, 파일을 받을 수 없는 문제까지 해결할 수는 없다.",
       },
     ],
     conceptStages: [
       {
         label: "01 Bytes와 integrity",
-        relation: "논리 값을 bytes로 확정하고 받은 bytes의 digest를 주소와 대조",
+        relation: "값을 바이트로 인코딩한 뒤 받은 바이트의 해시값을 주소와 대조한다.",
         concepts: ["content-address-integrity"],
       },
       {
         label: "02 Typed identifier",
-        relation: "Version·codec·multihash로 검증 정보를 self-describe",
+        relation: "버전, 코덱, 멀티해시를 주소에 넣어 주소만 읽어도 검증 방법을 알 수 있게 한다.",
         concepts: ["cidv1-self-describing-format"],
       },
       {
         label: "03 Graph와 이름",
         relation:
-          "Child link를 root에 커밋하고 최신 pointer는 별도 layer로 해석",
+          "하위 블록의 링크를 루트까지 반영하고 최신 루트를 가리키는 이름은 별도로 해석한다.",
         concepts: [
           "merkle-dag-root-commitment",
           "mutable-content-name-resolution",
@@ -79782,7 +79782,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Location address와 content address가 각각 답하는 질문과 provider가 악성 bytes를 보냈을 때 검증 흐름을 설명하세요.",
+          "위치 주소와 내용 주소로 각각 무엇을 알 수 있을까? 제공자가 일부러 다른 바이트를 보냈을 때 검증하는 순서를 설명해 보자.",
         answerChecklist: [
           "where to fetch",
           "what bytes expected",
@@ -79797,7 +79797,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "같은 logical object라도 codec·key order·newline이 달라지면 CID가 바뀔 수 있는 이유를 hash 입력까지 추적하세요.",
+          "논리적으로 같은 값도 코덱, 키 순서, 줄바꿈에 따라 CID가 바뀔 수 있다. 해시 함수에 어떤 바이트가 들어가는지 따라가 보자.",
         answerChecklist: [
           "logical value",
           "canonical encoding",
@@ -79815,7 +79815,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "CIDv1 raw hello 예의 01 55 12 20 digest bytes에서 각 field를 해석하고 multibase prefix의 위치를 설명하세요.",
+          "raw 형식의 hello에 붙인 CIDv1에서 01 55 12 20과 뒤에 오는 해시값이 각각 무엇인지 풀어 보자. 멀티베이스 접두사는 어디에 붙을까?",
         answerChecklist: [
           "version 1",
           "raw codec",
@@ -79830,7 +79830,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "CID decoder가 overlong varint, truncated digest와 trailing bytes를 거부해야 하는 이유를 canonical identity 관점에서 설명하세요.",
+          "CID를 읽을 때 너무 길게 적은 가변 길이 정수, 잘린 해시값, 뒤에 남은 바이트를 거부하는 이유를 한 식별자의 표준 표현과 연결해 설명해 보자.",
         answerChecklist: [
           "minimal varint",
           "exact digest length",
@@ -79844,7 +79844,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Leaf file 하나를 수정했을 때 leaf, parent와 root CID가 바뀌고 sibling block은 재사용되는 과정을 설명하세요.",
+          "맨 아래 파일을 하나 고치면 파일, 상위 블록, 루트의 CID가 어떻게 바뀔까? 다른 가지의 블록을 다시 쓰는 과정도 설명해 보자.",
         answerChecklist: [
           "leaf bytes change",
           "leaf CID changes",
@@ -79858,7 +79858,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "IPNS record를 해석할 때 signature, sequence, validity와 TTL을 각각 확인하고 DHT 조회 자체가 신뢰가 아닌 이유를 설명하세요.",
+          "IPNS 레코드에서 서명, 순번, 유효 기간과 TTL을 각각 확인하는 이유는 무엇일까? DHT에서 읽었다는 사실만으로 내용을 믿을 수 없는 이유도 짚어 보자.",
         answerChecklist: [
           "public-key authority",
           "signature",
@@ -79873,7 +79873,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "같은 1 GiB file에 fixed-size와 content-defined chunking을 적용할 때 root CID·deduplication·random read trade-off를 비교 실험하세요.",
+          "같은 1 GiB 파일을 고정 크기로 나눌 때와 내용에 따라 나눌 때를 비교하는 실험을 해 보자. 루트 CID, 중복 제거 효과, 임의 위치를 읽는 비용이 어떻게 달라질까?",
         answerChecklist: [
           "same source bytes",
           "versioned chunkers",
@@ -79892,7 +79892,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Malicious provider, unavailable provider와 compromised publisher key를 구분하는 fetch·resolution threat model을 작성하세요.",
+          "파일을 요청하고 이름을 해석하는 과정에서 엉뚱한 내용을 보내는 제공자, 응답하지 않는 제공자, 게시자의 키가 유출된 경우를 구분해 각 위험과 확인 방법을 적어 보자.",
         answerChecklist: [
           "digest rejects wrong bytes",
           "availability not solved",
@@ -79911,7 +79911,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "CIDv0·CIDv1과 base32·base58btc 표현을 normalize하는 gateway의 strict parser release gate를 설계하세요.",
+          "CIDv0·CIDv1과 base32·base58btc 표기를 정규화하는 게이트웨이를 가정한다. 규격에 맞지 않는 입력을 거부하는지 출시 전에 어떤 기준으로 점검할까?",
         answerChecklist: [
           "Qm 46-char v0 rule",
           "34-byte 12 20",
@@ -79928,7 +79928,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "IPNS와 DNSLink로 website 최신 version을 제공할 때 authority·freshness·rollback·cache·content verification을 비교 설계하세요.",
+          "IPNS와 DNSLink로 웹사이트의 최신 버전을 제공하는 두 방식을 설계해 보자. 갱신 권한, 최신 여부, 이전 버전 복원, 캐시, 내용 검증을 어떻게 처리하는지 비교한다.",
         answerChecklist: [
           "IPNS key authority",
           "signed sequence/validity",
@@ -79951,58 +79951,58 @@ export const ARTICLE_LEARNING: Readonly<
         title: "CID (Content Identifier) Specification",
         href: "https://specs.ipfs.tech/cid/",
         problem:
-          "Bare digest만으로는 content codec·hash algorithm·identifier version을 안전하게 해석하고 진화시키기 어려운 문제",
+          "해시값만으로는 코덱과 해시 알고리즘, 식별자의 버전을 구별하기 어렵고 형식이 바뀔 때도 대응하기 어렵다.",
         contribution:
-          "CIDv1 binary version·content multicodec·multihash와 optional string multibase, strict decoder를 정의",
+          "CIDv1의 이진 버전 필드, 내용 형식 코드, 멀티해시와 선택적인 문자열 표기인 멀티베이스, 엄격한 해석 규칙을 정의한다.",
         assumptions:
-          "Registered codec·hash code와 canonical byte encoding을 구현하고 malformed input을 거부한다는 전제",
-        evidenceScope: "CIDv0/v1 identifier format과 decoding의 normative 범위",
+          "등록된 코덱과 해시 코드, 표준 바이트 표현을 따르며 형식에 맞지 않는 입력을 거부한다고 가정한다.",
+        evidenceScope: "CIDv0과 CIDv1의 식별자 형식과 이를 읽을 때 지켜야 할 규칙에 한해 적용한다.",
         notClaim:
-          "CID가 content availability·publisher identity·semantic validity나 특정 routing 성능을 보장한다는 뜻은 아님",
+          "CID가 파일의 가용성, 게시자 신원, 내용의 의미상 유효성이나 특정 경로 탐색 성능을 보장하지는 않는다.",
         sectionId: "paper-cid-spec",
       },
       {
         title: "IPLD — A Terse, Quick Primer for the Engineer",
         href: "https://ipld.io/docs/intro/primer/",
         problem:
-          "Serialized block과 data-model node·CID link를 구분해 큰 graph를 interoperable하게 연결해야 하는 문제",
+          "큰 그래프를 여러 구현에서 함께 쓰려면 직렬화한 블록, 데이터 모델의 노드, CID 링크를 구분하고 일관되게 연결해야 한다.",
         contribution:
-          "Block·Node·Codec·Link의 역할과 CID link가 block을 가리키는 IPLD model을 설명",
+          "IPLD에서 블록, 노드, 코덱, 링크가 각각 하는 일과 CID 링크가 블록을 가리키는 방식을 설명한다.",
         assumptions:
-          "선택한 codec이 IPLD data model과 canonical serialized form을 제공한다는 전제",
+          "선택한 코덱이 IPLD 데이터 모델과 표준 직렬화 형식을 지원한다고 가정한다.",
         evidenceScope:
-          "Merkle DAG에서 child CID가 parent block bytes에 들어가는 link 의미",
+          "머클 DAG에서 하위 블록의 CID가 상위 블록의 바이트에 링크로 들어가는 원리를 설명하는 데 쓴다.",
         notClaim:
-          "특정 codec·chunker의 성능 우위나 block availability를 보장한다는 뜻은 아님",
+          "특정 코덱이나 분할 방식이 속도 면에서 더 낫거나 블록을 언제나 받을 수 있다고 보장하지는 않는다.",
         sectionId: "paper-ipld-primer",
       },
       {
         title: "IPNS Record and Protocol",
         href: "https://specs.ipfs.tech/ipns/ipns-record/",
         problem:
-          "Content change 때 CID가 바뀌는 immutable addressing 위에서 stable mutable name을 검증 가능하게 제공하는 문제",
+          "내용이 바뀔 때마다 새 CID가 생겨도 같은 이름으로 최신 경로를 찾고 그 경로가 올바른지 검증할 수 있어야 한다.",
         contribution:
-          "Public-key name, signed record fields, sequence·validity·TTL, creation과 verification 절차를 정의",
+          "공개 키로 만든 이름, 서명한 레코드의 항목, 순번, 유효 기간, TTL과 레코드를 만들고 검증하는 절차를 정의한다.",
         assumptions:
-          "Private-key authority와 supported signature algorithm, routing 배포와 resolver clock·cache가 있다는 전제",
-        evidenceScope: "IPNS name과 signed record protocol의 normative 범위",
+          "개인 키 소유자의 권한, 지원하는 서명 알고리즘, 레코드를 배포할 경로, 해석기의 시계와 캐시가 있다고 가정한다.",
+        evidenceScope: "IPNS 이름을 만들고 서명된 레코드를 주고받을 때 따라야 할 규칙까지 적용한다.",
         notClaim:
-          "DHT가 항상 최신 record를 빠르게 반환하거나 key compromise·availability를 자동 해결한다는 뜻은 아님",
+          "DHT가 늘 최신 레코드를 빠르게 돌려준다는 뜻은 아니다. 키 유출이나 블록을 받지 못하는 문제도 따로 해결해야 한다.",
         sectionId: "paper-ipns-spec",
       },
       {
         title: "DNSLink Gateway Specification",
         href: "https://specs.ipfs.tech/http-gateways/dnslink-gateway/",
         problem:
-          "DNS name에서 mutable content path와 하위 path를 안전하게 해석해야 하는 문제",
+          "DNS 이름에서 바뀔 수 있는 콘텐츠 경로를 찾고 그 아래 경로까지 정확히 이어야 한다.",
         contribution:
-          "_dnslink record의 recursive resolution, path preservation과 recursion limit을 정의",
+          "_dnslink 레코드를 따라 다음 이름을 반복해서 해석하는 방법과 경로 보존 규칙, 반복 횟수 한도를 정한다.",
         assumptions:
-          "DNS zone authority와 resolver·gateway의 DNSLink 지원 및 cache 정책이 있다는 전제",
+          "DNS 영역 운영자가 권한을 갖고 해석기와 게이트웨이가 DNSLink를 지원하며 캐시 정책이 있다고 가정한다.",
         evidenceScope:
-          "DNSLink gateway가 immutable content root까지 path를 해석하는 범위",
+          "DNSLink 게이트웨이가 이름을 따라 바뀌지 않는 콘텐츠 루트까지 경로를 해석하는 과정에 적용한다.",
         notClaim:
-          "DNSSEC 사용·domain recovery·provider availability가 자동 보장된다는 뜻은 아님",
+          "DNSSEC 사용, 도메인 복구나 제공자가 응답할 수 있는지까지 자동으로 보장하지는 않는다.",
         sectionId: "paper-dnslink-spec",
       },
     ],
@@ -205488,59 +205488,59 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "risk/risk-diversification-and-pricing": {
     entryNote:
-      "앞의 글들이 할인율 r을 비워 둔 채로 왔다는 것을 알고 들어옵니다. 확률·통계를 따로 배우지 않았어도 되도록 흩어짐을 재는 법부터 세웁니다.",
+      "미래 현금흐름을 현재 가치로 바꾸는 할인율 r에 어떤 위험을 반영할까? 확률과 통계를 따로 배우지 않아도 따라갈 수 있도록 수익률이 흩어진 정도부터 잰다.",
     coreIdea:
-      "위험은 자산을 나눠 담으면 사라지는 조각과 끝내 남는 조각으로 갈리고, 없앨 수 있는 것을 지는 것은 선택이므로 보상은 남는 조각에만 붙습니다. 그 남는 양을 베타로 재면 앞선 글들이 비워 둔 할인율이 채워집니다.",
+      "여러 종목을 담으면 줄어드는 위험이 있고 시장과 함께 움직여 끝내 남는 위험이 있다. CAPM에서는 분산할 수 있는 위험을 스스로 지더라도 추가 보상이 없다. 시장 위험을 베타로 재면 할인율을 구할 수 있다.",
     assumedKnowledge: [
       {
         id: "discount-factor",
-        role: "이 글이 채우려는 값 r이 들어갈 자리를 제공합니다.",
+        role: "현금흐름의 현재 가치 계산에서 할인율 r이 어디에 쓰이는지 보여 준다.",
       },
       {
         id: "dividend-discount-model",
-        role: "요구 수익률이 실제로 쓰이는 평가식의 예로 씁니다.",
+        role: "요구 수익률이 실제로 쓰이는 평가식의 예로 쓴다.",
       },
       {
         id: "yield-curve",
-        role: "무위험 수익률을 기간에 맞춰 읽어 오는 출처가 됩니다.",
+        role: "현금흐름의 기간과 맞는 무위험 수익률을 읽어 낸다.",
       },
       {
         id: "expectation",
-        role: "기대 수익률을 분포의 중심으로 읽는 데 씁니다.",
+        role: "기대 수익률을 분포의 중심으로 읽는 데 쓴다.",
       },
       {
         id: "variance",
-        role: "흩어짐을 재는 통계량 자체는 여기서 정의하지 않고 가져다 씁니다.",
+        role: "분산과 표준편차의 통계적 정의를 수익률에 적용한다.",
       },
     ],
     introducedHere: [
       {
         id: "variance-as-risk-proxy",
-        role: "위험을 숫자로 만드는 첫 도구와 그 도구의 한계를 함께 세웁니다.",
+        role: "수익률의 변동성이 위험을 어떻게 나타내며 무엇을 놓치는지 밝힌다.",
       },
       {
         id: "covariance-correlation",
-        role: "두 자산이 함께 움직이는 정도를 재서 줄어드는 몫을 설명합니다.",
+        role: "두 자산이 함께 움직이는 정도를 재서 줄어드는 몫을 설명한다.",
       },
       {
         id: "portfolio-variance",
-        role: "자산 수를 늘릴 때 무엇이 사라지고 무엇이 남는지를 분해합니다.",
+        role: "종목 수를 늘리면 줄어드는 부분과 남는 부분을 따로 구한다.",
       },
       {
         id: "diversifiable-risk",
-        role: "사라지는 조각에 이름을 붙이고 보상이 없는 이유를 밝힙니다.",
+        role: "분산할 수 있는 위험을 정의하고 추가 보상이 없는 이유를 설명한다.",
       },
       {
         id: "systematic-risk",
-        role: "남는 조각에 이름을 붙이고 보상이 붙는 이유를 밝힙니다.",
+        role: "시장 위험에 보상을 매기는 이유를 설명한다.",
       },
       {
         id: "beta-coefficient",
-        role: "남는 위험의 양을 자산별로 재는 척도를 정의합니다.",
+        role: "남는 위험의 양을 자산별로 재는 척도를 정의한다.",
       },
       {
         id: "capm-required-return",
-        role: "그 양에 값을 매겨 할인율을 만들고 이 시리즈의 빈칸을 닫습니다.",
+        role: "베타와 시장 위험 프리미엄으로 할인율을 구한다.",
       },
     ],
     conceptExplanations: [
@@ -205548,101 +205548,101 @@ export const ARTICLE_LEARNING: Readonly<
         id: "variance-as-risk-proxy",
         sectionId: "measuring-risk",
         intuition:
-          "평균에서 얼마나 흩어져 있는지를 제곱해 재면 위아래가 상쇄되지 않고 큰 이탈에 더 무게가 실립니다.",
+          "평균에서 얼마나 흩어져 있는지를 제곱해 재면 위아래가 상쇄되지 않고 큰 이탈에 더 무게가 실린다.",
         workedExample:
-          "수익률이 10%, 0%, −10%면 평균은 0이고 분산은 약 0.0067, 표준편차는 약 8.2%포인트입니다.",
+          "수익률이 10%, 0%, −10%면 평균은 0이고 분산은 약 0.0067, 표준편차는 약 8.2%포인트이다.",
         boundary:
-          "위로 벗어난 것과 아래로 벗어난 것을 같은 위험으로 세므로, 손실만 두려워하는 판단에는 그대로 맞지 않습니다.",
+          "위로 벗어난 것과 아래로 벗어난 것을 같은 위험으로 세므로, 손실만 두려워하는 판단에는 그대로 맞지 않는다.",
       },
       {
         id: "covariance-correlation",
         sectionId: "covariance",
         intuition:
-          "두 자산이 같은 방향으로 움직이는 경향이 클수록 섞어도 서로 상쇄되는 몫이 작습니다.",
+          "두 자산이 같은 방향으로 움직이는 경향이 클수록 섞어도 서로 상쇄되는 몫이 작다.",
         workedExample:
-          "표준편차가 각각 20%인 두 자산을 반씩 담으면 상관이 1일 때 20%, 0일 때 약 14.1%, −1일 때 0이 됩니다.",
+          "표준편차가 각각 20%인 두 자산을 반씩 담으면 상관이 1일 때 20%, 0일 때 약 14.1%, −1일 때 0이 된다.",
         boundary:
-          "과거 자료로 추정한 상관이 앞으로도 유지된다는 보장이 없으며, 시장이 급락할 때 함께 올라가는 경향이 관측됩니다.",
+          "과거 자료로 추정한 상관이 앞으로도 유지된다는 보장이 없으며, 시장이 급락할 때 함께 올라가는 경향이 관측된다.",
       },
       {
         id: "portfolio-variance",
         sectionId: "many-assets",
         intuition:
-          "비중을 제곱해 곱하므로 개별 변동은 자산 수에 반비례해 줄지만, 쌍의 개수가 함께 늘어 공분산 몫은 남습니다.",
+          "비중을 제곱해 곱하므로 개별 변동은 자산 수에 반비례해 줄지만, 쌍의 개수가 함께 늘어 공분산 몫은 남는다.",
         workedExample:
-          "평균 표준편차 30%, 평균 상관 0.3이면 20개만 담아도 약 17.4%가 되고 무한히 늘려도 16.4% 아래로 내려가지 않습니다.",
+          "각 표준편차가 30%, 평균 상관이 0.3이면 같은 비중으로 20개를 담을 때 표준편차는 약 17.4%다. 무한히 늘리면 약 16.4%에 가까워진다.",
         boundary:
-          "균등 비중과 안정적인 평균 공분산을 가정하므로, 성격이 비슷한 자산만 더하면 평균 공분산이 올라 바닥 자체가 높아집니다.",
+          "균등 비중과 안정적인 평균 공분산을 가정하므로, 성격이 비슷한 자산만 더하면 평균 공분산이 올라 바닥 자체가 높아진다.",
       },
       {
         id: "diversifiable-risk",
         sectionId: "systematic-risk",
         intuition:
-          "그 회사에만 생기는 일은 다른 회사들에도 각자 다르게 생기므로 여럿을 담으면 서로 지워집니다.",
+          "그 회사에만 생기는 일은 다른 회사들에도 각자 다르게 생기므로 여럿을 담으면 서로 지워진다.",
         workedExample:
-          "한 종목만 들고 있을 때의 표준편차 30%가 다섯 종목으로 나누면 약 20%까지 떨어집니다.",
+          "한 종목의 표준편차가 30%일 때 앞의 상관과 같은 비중을 가정하면 다섯 종목의 표준편차는 약 20%다.",
         boundary:
-          "없앨 수 있다는 것이 실제로 없앴다는 뜻은 아니며, 한 종목에 쏠려 있으면 그 위험을 그대로 지되 보상은 받지 못합니다.",
+          "없앨 수 있다는 것이 실제로 없앴다는 뜻은 아니며, 한 종목에 쏠려 있으면 그 위험을 그대로 지되 보상은 받지 못한다.",
       },
       {
         id: "systematic-risk",
         sectionId: "systematic-risk",
         intuition:
-          "모두에게 함께 오는 일은 어떤 조합으로도 피할 수 없으므로 그것을 지는 대가가 지불됩니다.",
+          "여러 종목에 나눠도 시장 공통의 위험은 남으므로 CAPM은 이 위험에 기대 보상을 매긴다.",
         workedExample:
-          "평균 상관 0.3인 시장에서는 아무리 분산해도 표준편차가 약 16.4%에서 멈춥니다.",
+          "앞과 같은 표준편차에 평균 상관이 0.3이면 같은 비중으로 종목 수를 늘려도 표준편차는 약 16.4%에 가까워진다.",
         boundary:
-          "변동성이 큰 자산이 반드시 기대 수익률이 높은 것은 아닙니다. 총 변동성 가운데 시장과 겹치는 부분만 값이 매겨집니다.",
+          "변동성이 큰 자산이 반드시 기대 수익률이 높은 것은 아니다. 총 변동성 가운데 시장과 겹치는 부분만 값이 매겨진다.",
       },
       {
         id: "beta-coefficient",
         sectionId: "capm",
         intuition:
-          "시장이 1%포인트 움직일 때 이 자산이 평균적으로 몇 %포인트 움직이는지를 숫자 하나로 요약합니다.",
+          "시장이 1%포인트 움직일 때 이 자산이 평균적으로 몇 %포인트 움직이는지를 숫자 하나로 요약한다.",
         workedExample:
-          "베타가 1.2면 시장이 10% 오를 때 평균적으로 12% 오르는 경향을 뜻합니다.",
+          "베타가 1.2이고 회귀식의 절편을 무시하면 시장 수익률 10%에 대응하는 개별 자산 수익률의 추정치는 12%다.",
         boundary:
-          "추정 기간·지수·수익률 주기를 바꾸면 값이 달라지는 추정값이므로, 하나의 숫자로 보고하면 그 불확실성이 사라집니다.",
+          "추정 기간·지수·수익률 주기를 바꾸면 값이 달라지는 추정값이므로, 하나의 숫자로 보고하면 그 불확실성이 사라진다.",
       },
       {
         id: "capm-required-return",
         sectionId: "capm",
         intuition:
-          "위험을 전혀 지지 않을 때의 수익률 위에, 피할 수 없는 위험을 진 양만큼의 대가를 얹습니다.",
+          "무위험 수익률에 시장 위험을 감수하는 대가를 더한다.",
         workedExample:
-          "무위험 수익률 3%, 시장 초과 수익률 5%, 베타 1.2면 요구 수익률은 3 + 1.2×5 = 9%입니다.",
+          "무위험 수익률 3%, 시장 초과 수익률 5%, 베타 1.2면 요구 수익률은 3 + 1.2×5 = 9%이다.",
         proofIdea:
-          "모든 투자자가 평균과 분산만 보고 판단하면 위험 자산 보유 비중이 모두 같은 조합이 되고, 그 조합이 시장 전체와 일치합니다. 균형에서는 어떤 자산을 조금 더 담았을 때 늘어나는 위험 대비 늘어나는 기대 수익률이 모든 자산에서 같아야 하므로, 그 비율이 일정하다는 조건에서 이 관계가 나옵니다.",
+          "모든 투자자가 기대 수익률과 공분산을 같게 보고 평균과 분산으로 판단하며 무위험 금리로 자유롭게 빌리고 빌려준다고 가정한다. 위험 자산의 조합은 같아지고 균형에서는 시장 전체의 조합과 일치한다. 자산을 조금 더 담을 때 늘어나는 위험에 대한 기대 초과수익의 비율이 같아야 한다는 조건에서 이 관계가 나온다.",
         counterexample:
-          "투자자가 서로 다른 정보를 보거나 무위험 금리로 자유롭게 빌릴 수 없으면 모두가 같은 위험 조합을 들 이유가 없어져 이 관계가 성립하지 않습니다.",
+          "정보가 다르거나 무위험 금리로 자유롭게 빌릴 수 없으면 투자자마다 위험 자산 조합이 달라질 수 있어 이 관계를 보장할 수 없다.",
         boundary:
-          "균형에서 성립할 관계이지 실제 수익률의 예측이 아니며, 실증적으로 잘 맞지 않는 구간이 보고되어 왔으므로 정답이 아니라 출발점으로 씁니다.",
+          "균형에서 성립할 관계이지 실제 수익률의 예측이 아니며, 실증적으로 잘 맞지 않는 구간이 보고되어 왔으므로 정답이 아니라 출발점으로 쓴다.",
       },
     ],
     conceptStages: [
       {
         label: "00 척도",
-        relation: "흩어진 정도를 숫자로 만듭니다.",
+        relation: "흩어진 정도를 숫자로 만든다.",
         concepts: ["variance-as-risk-proxy"],
       },
       {
         label: "01 관계",
-        relation: "두 자산이 함께 움직이는 정도를 잽니다.",
+        relation: "두 자산이 함께 움직이는 정도를 잰다.",
         concepts: ["covariance-correlation"],
       },
       {
         label: "02 분해",
-        relation: "자산을 늘릴 때 무엇이 사라지고 무엇이 남는지 가릅니다.",
+        relation: "자산을 늘릴 때 무엇이 사라지고 무엇이 남는지 가른다.",
         concepts: ["portfolio-variance", "diversifiable-risk", "systematic-risk"],
       },
       {
         label: "03 수량",
-        relation: "남는 위험을 자산별로 얼마나 지는지 잽니다.",
+        relation: "남는 위험을 자산별로 얼마나 지는지 잰다.",
         concepts: ["beta-coefficient"],
       },
       {
         label: "04 가격",
-        relation: "그 양에 값을 매겨 할인율을 만듭니다.",
+        relation: "그 양에 값을 매겨 할인율을 만든다.",
         concepts: ["capm-required-return"],
       },
     ],
@@ -205650,7 +205650,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "위험을 잴 때 평균에서 벗어난 정도를 그냥 더하지 않고 제곱하는 이유를 두 가지 쓰세요.",
+          "평균에서 벗어난 정도를 그대로 더하지 않고 제곱하는 두 가지 이유는 무엇일까?",
         answerChecklist: ["위아래가 상쇄되지 않게", "큰 이탈에 더 큰 무게", "제곱근으로 단위 복원", "표준편차"],
         requiredConcepts: ["variance-as-risk-proxy"],
         sectionId: "measuring-risk",
@@ -205658,7 +205658,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "표준편차가 각각 20%인 두 자산을 반씩 담았을 때 상관이 1, 0, −1인 경우의 포트폴리오 표준편차를 각각 구하세요.",
+          "표준편차가 각각 20%인 두 자산을 반씩 담았다. 상관이 1, 0, −1일 때 포트폴리오 표준편차는 각각 얼마일까?",
         answerChecklist: ["상관 1이면 20%", "상관 0이면 약 14.1%", "상관 −1이면 0", "공분산 항이 결정"],
         requiredConcepts: ["covariance-correlation", "portfolio-variance"],
         sectionId: "covariance",
@@ -205666,15 +205666,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "자산 수를 늘릴 때 사라지는 항과 남는 항이 각각 무엇인지 쓰고, 남는 값이 무엇으로 수렴하는지 답하세요.",
-        answerChecklist: ["개별 분산 항은 1/N", "공분산 항은 (N−1)/N", "평균 공분산으로 수렴", "0이 되지 않음"],
+          "자산을 같은 비중으로 담고 수를 늘리면 어느 항이 작아지고 어느 항이 남을까? 남는 항은 어떤 값에 가까워질까?",
+        answerChecklist: ["개별 분산 항은 1/N", "공분산 항은 (N−1)/N", "평균 공분산으로 수렴", "평균 공분산이 양수라면 0이 되지 않음"],
         requiredConcepts: ["portfolio-variance"],
         sectionId: "many-assets",
       },
       {
         level: "basic",
         question:
-          "분산 가능한 위험에 보상이 붙지 않는 이유를 한 문장으로 설명하세요.",
+          "CAPM에서 분산할 수 있는 위험에 별도 보상이 붙지 않는 이유는 무엇일까?",
         answerChecklist: ["조합으로 없앨 수 있음", "지는 것은 선택", "필연이 아님", "시장이 대가를 줄 이유 없음"],
         requiredConcepts: ["diversifiable-risk", "systematic-risk"],
         sectionId: "systematic-risk",
@@ -205682,7 +205682,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "베타의 정의를 쓰고 시장 자신의 베타가 왜 1인지 설명하세요.",
+          "베타를 어떻게 구할까? 시장 자체의 베타는 왜 1일까?",
         answerChecklist: ["시장과의 공분산", "시장 분산으로 나눔", "자기 자신과의 공분산은 분산", "따라서 1"],
         requiredConcepts: ["beta-coefficient"],
         sectionId: "capm",
@@ -205690,7 +205690,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "무위험 수익률 2%, 시장 초과 수익률 6%, 베타 0.8일 때 요구 수익률을 구하세요.",
+          "무위험 수익률 2%, 시장 초과수익률 6%, 베타 0.8이면 요구 수익률은 얼마일까?",
         answerChecklist: ["2 + 0.8×6", "6.8%", "베타가 1보다 작아 시장보다 낮음", "총 변동성이 아니라 겹치는 부분"],
         requiredConcepts: ["capm-required-return", "beta-coefficient"],
         sectionId: "capm",
@@ -205698,7 +205698,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "종목을 50개에서 100개로 늘려도 위험이 거의 줄지 않는 이유를 분해식으로 설명하고, 바닥을 낮추려면 무엇을 바꿔야 하는지 쓰세요.",
+          "종목을 50개에서 100개로 늘려도 왜 위험이 거의 줄지 않을까? 분해식에서 변동성의 한계값을 낮추려면 무엇을 바꿔야 할까?",
         answerChecklist: [
           "1/N 항이 이미 매우 작음",
           "(N−1)/N이 이미 1에 근접",
@@ -205711,7 +205711,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "변동성이 아주 큰 자산인데도 기대 수익률이 낮을 수 있는 경우를 베타로 설명하세요.",
+          "변동성이 큰 자산의 기대 수익률이 낮을 수 있는 이유를 베타로 어떻게 설명할까?",
         answerChecklist: [
           "총 변동성에는 고유 위험이 포함",
           "시장과 겹치는 부분만 가격이 매겨짐",
@@ -205724,7 +205724,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "평가에 쓸 할인율을 고를 때 현금흐름의 귀속과 기간, 명목·실질을 맞춰야 하는 이유를 각각 한 문장씩 설명하세요.",
+          "할인율을 고를 때 현금흐름의 귀속과 기간, 명목·실질을 맞추는 이유를 한 문장씩 설명해 보자.",
         answerChecklist: [
           "주주 몫이면 자기자본 비용",
           "기간은 수익률 곡선에서 맞춤",
@@ -205737,7 +205737,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "위기에 자산 간 상관이 함께 올라가면 이 글의 계산 가운데 무엇이 무효가 되는지, 그리고 그것이 위험 관리에 어떤 문제를 일으키는지 설명하세요.",
+          "위기에 상관이 함께 오르면 앞의 계산에서 어떤 가정이 어긋날까? 위험 관리에는 어떤 문제가 생길까?",
         answerChecklist: [
           "평균 공분산이 커져 바닥이 올라감",
           "같은 조합의 위험이 크게 증가",
@@ -205753,74 +205753,74 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Harry Markowitz · Portfolio Selection (The Journal of Finance 7(1), 1952, 77–91)",
         href: "https://onlinelibrary.wiley.com/doi/10.1111/j.1540-6261.1952.tb01525.x",
         problem:
-          "자산을 하나씩 좋고 나쁨으로 고르면 조합 전체의 위험이 어떻게 되는지가 설명되지 않아, 분산투자가 왜 유리한지를 정량적으로 말할 수 없었습니다.",
+          "자산을 하나씩 좋고 나쁨으로 고르면 조합 전체의 위험이 어떻게 되는지가 설명되지 않아, 분산투자가 왜 유리한지를 정량적으로 말할 수 없었다.",
         contribution:
-          "조합의 기대 수익률과 분산을 함께 보는 틀을 세우고, 자산 간 공분산 때문에 조합의 위험이 개별 위험의 평균보다 작아질 수 있음을 정식화했습니다.",
+          "조합의 기대 수익률과 분산을 함께 보는 틀을 세우고, 자산 간 공분산 때문에 조합의 위험이 개별 위험의 평균보다 작아질 수 있음을 정식화했다.",
         assumptions:
-          "수익률 분포를 평균과 분산만으로 요약할 수 있고 투자자가 그 둘만 보고 판단한다고 전제합니다.",
+          "수익률 분포를 평균과 분산만으로 요약할 수 있고 투자자가 그 둘만 보고 판단한다고 전제한다.",
         evidenceScope:
-          "1952년 Journal of Finance에 실린 이론 논문으로, 조합을 고르는 틀의 범위에 있습니다. 출판사 사이트가 자동 조회를 차단해 서지 사항은 발행처 목록으로 확인했습니다.",
+          "1952년 Journal of Finance에 실린 이론 논문으로, 조합을 고르는 틀의 범위에 있다. 출판사 사이트가 자동 조회를 차단해 서지 사항은 발행처 목록으로 확인했다.",
         notClaim:
-          "균형에서 기대 수익률이 어떻게 정해지는지에 대한 결과는 이 논문이 아니라 이후의 별도 연구에서 나왔으므로, 요구 수익률 식을 이 출처로 인용할 수 없습니다.",
+          "균형에서 기대 수익률이 어떻게 정해지는지에 대한 결과는 이 논문이 아니라 이후의 별도 연구에서 나왔으므로, 요구 수익률 식을 이 출처로 인용할 수 없다.",
         sectionId: "systematic-risk",
       },
     ],
   },
   "risk/capital-requirements-and-systemic-risk": {
     entryNote:
-      "은행 장부와 뱅크런, 지급결제의 미결제 익스포저, 그리고 위험을 재는 법까지 보고 들어옵니다. 여기서는 그 조각들이 왜 규제로 이어지는지를 닫습니다.",
+      "은행 장부와 뱅크런, 지급결제에서 정산 전까지 남는 금액, 위험을 재는 법을 살폈다. 이제 한 은행의 손실이 다른 은행으로 번질 수 있어 자본과 유동성을 규제하는 이유를 알아본다.",
     coreIdea:
-      "은행의 손실은 그 은행에서 멈추지 않고 세 경로로 번지므로 자본 결정을 자율에 맡길 수 없습니다. 그래서 규제는 먼저 깎일 층을 미리 쌓게 하되 그 양을 자산 크기가 아니라 위험으로 환산한 분모에 비례시키고, 자본으로 막지 못하는 지급 능력은 별도의 축으로 다룹니다.",
+      "은행에서 난 손실은 미결제 대금과 급매, 예금자들의 예상을 통해 다른 기관에 번질 수 있다. 은행이 손실을 먼저 흡수할 수 있도록 자산의 위험에 따라 자본을 갖추게 한다. 제때 현금을 지급할 능력은 유동성 규제로 따로 살핀다.",
     assumedKnowledge: [
       {
         id: "bank-balance-sheet",
-        role: "자본을 자산에서 부채를 뺀 차액으로 읽는 데 씁니다.",
+        role: "자본을 자산에서 부채를 뺀 차액으로 읽는 데 쓴다.",
       },
       {
         id: "self-fulfilling-bank-run",
-        role: "예상을 통해 번지는 경로의 성질을 이미 안다고 두고 씁니다.",
+        role: "한 은행에서 시작한 인출이 다른 은행까지 번지는 이유를 설명한다.",
       },
       {
         id: "netting-efficiency",
-        role: "정산 전까지 남는 미결제 익스포저가 직접 전염 경로임을 연결합니다.",
+        role: "정산 전까지 거래 상대에게서 받지 못한 금액이 어떤 손실로 이어지는지 살핀다.",
       },
       {
         id: "residual-claim",
-        role: "손실이 청구권 순위의 역순으로 배분된다는 규칙을 가져다 씁니다.",
+        role: "손실이 청구권 순위의 역순으로 배분된다는 규칙을 가져다 쓴다.",
       },
       {
         id: "covariance-correlation",
-        role: "위기에 상관이 올라가면 위험 환산이 과소평가된다는 점을 잇습니다.",
+        role: "위기에 자산 간 상관이 높아지면 평상시의 가중치로 위험을 작게 평가할 수 있다.",
       },
     ],
     introducedHere: [
       {
         id: "bank-failure-externality",
-        role: "왜 자율에 맡길 수 없는지를 세 경로로 설명합니다.",
+        role: "은행이 스스로 정한 자본만으로 충분하지 않을 수 있는 이유를 손실이 번지는 세 경로로 설명한다.",
       },
       {
         id: "loss-absorbing-capital",
-        role: "자본이 현금이 아니라 손실을 받는 순서임을 정합니다.",
+        role: "자본이 먼저 손실을 흡수한다는 의미를 현금 보유와 구별한다.",
       },
       {
         id: "risk-weighted-assets",
-        role: "요구 자본을 크기가 아니라 위험에 비례시키는 분모를 만듭니다.",
+        role: "자산의 위험에 따라 요구 자본을 계산할 수 있도록 위험가중자산을 분모로 쓴다.",
       },
       {
         id: "capital-adequacy-ratio",
-        role: "규제의 주된 판정 기준과 그 해석의 한계를 세웁니다.",
+        role: "규제의 주된 판정 기준과 그 해석의 한계를 세운다.",
       },
       {
         id: "leverage-ratio-backstop",
-        role: "가중치 우회를 막는 바닥 기준의 역할을 설명합니다.",
+        role: "위험 가중치가 실제 위험을 작게 나타낼 때를 대비한 보완 기준을 설명한다.",
       },
       {
         id: "liquidity-requirement",
-        role: "자본으로 막지 못하는 지급 능력을 별도 축으로 분리합니다.",
+        role: "손실을 견디는 능력과 현금을 지급하는 능력을 따로 살핀다.",
       },
       {
         id: "regulatory-procyclicality",
-        role: "규제 자체가 만들어 내는 되먹임과 그 대응 장치를 드러냅니다.",
+        role: "규제 자체가 만들어 내는 되먹임과 그 대응 장치를 드러낸다.",
       },
     ],
     conceptExplanations: [
@@ -205828,102 +205828,102 @@ export const ARTICLE_LEARNING: Readonly<
         id: "bank-failure-externality",
         sectionId: "why-regulate",
         intuition:
-          "한 은행이 무너지면 그 은행에 받을 것이 있던 곳, 같은 자산을 들고 있던 곳, 비슷해 보이는 곳까지 함께 흔들립니다.",
+          "한 은행이 무너지면 그 은행에 받을 것이 있던 곳, 같은 자산을 들고 있던 곳, 비슷해 보이는 곳까지 함께 흔들린다.",
         workedExample:
-          "정산 시각 전에 상대가 무너지면 이미 넘긴 금액을 회수하지 못하고, 급매로 자산 가격이 내려가면 같은 자산을 보유한 기관의 장부도 깎입니다.",
+          "정산 전에 상대가 무너지면 이미 넘긴 돈을 회수하지 못할 수 있다. 급매로 자산 가격이 내리면 같은 자산을 보유한 기관의 평가액도 줄어든다.",
         boundary:
-          "번짐의 크기는 개별 기관의 건전성만 봐서는 알 수 없습니다. 서로 무엇을 얼마나 겹쳐 들고 있는지가 함께 필요합니다.",
+          "번짐의 크기는 개별 기관의 건전성만 봐서는 알 수 없다. 서로 무엇을 얼마나 겹쳐 들고 있는지가 함께 필요하다.",
       },
       {
         id: "loss-absorbing-capital",
         sectionId: "loss-absorption",
         intuition:
-          "자본을 쌓으라는 것은 금고에 돈을 넣으라는 뜻이 아니라 먼저 깎일 층을 두껍게 하라는 뜻입니다.",
+          "자기자본을 늘리면 주주가 먼저 손실을 흡수할 수 있는 금액이 커진다. 은행이 금고에 쌓아 둔 현금과 구분한다.",
         workedExample:
-          "자산 100, 부채 92면 자본은 8이고 자산이 8% 깎일 때까지는 손실이 전부 주주에게 갑니다.",
+          "자산 100, 부채 92면 자본은 8이고 자산이 8% 깎일 때까지는 손실이 전부 주주에게 간다.",
         boundary:
-          "먼저 깎이기로 설계되지 않은 항목은 완충재가 아니므로, 자본의 총액보다 그 구성과 순위가 중요합니다.",
+          "먼저 깎이기로 설계되지 않은 항목은 완충재가 아니므로, 자본의 총액보다 그 구성과 순위가 중요하다.",
       },
       {
         id: "risk-weighted-assets",
         sectionId: "rwa",
         intuition:
-          "국채 100억과 신용대출 100억을 같은 100억으로 세면 위험의 차이가 사라집니다.",
+          "국채 100억과 신용대출 100억을 같은 100억으로 세면 위험의 차이가 사라진다.",
         workedExample:
-          "국채 50(가중치 0)과 기업대출 50(가중치 100%)이면 위험가중자산은 50이고, 전부 기업대출이면 100이 됩니다.",
+          "국채 50(가중치 0)과 기업대출 50(가중치 100%)이면 위험가중자산은 50이고, 전부 기업대출이면 100이 된다.",
         boundary:
-          "가중치가 실제 손실 가능성보다 낮게 매겨지면 분모가 작아져 비율만 올라가며, 자산 간 상관도 명시적으로 반영되지 않습니다.",
+          "가중치가 실제 손실 가능성보다 낮게 매겨지면 분모가 작아져 비율만 올라가며, 자산 간 상관도 명시적으로 반영되지 않는다.",
       },
       {
         id: "capital-adequacy-ratio",
         sectionId: "rwa",
         intuition:
-          "완충재를 위험 크기로 나눠 규모가 다른 은행을 같은 자로 견줍니다.",
+          "규제 자본을 위험가중자산으로 나눠 규모가 다른 은행을 비교한다.",
         workedExample:
-          "자본 8에 위험가중자산이 50이면 16%, 100이면 8%로 같은 자본이 두 배 차이로 평가됩니다.",
+          "자본 8에 위험가중자산이 50이면 16%, 100이면 8%로 같은 자본이 두 배 차이로 평가된다.",
         boundary:
-          "자산 대비가 아니라 위험 대비 비율이므로, 값이 높다는 것과 안전하다는 것은 가중치가 옳을 때만 같은 말입니다.",
+          "이 비율은 위험가중자산을 기준으로 한다. 가중치가 실제 위험을 작게 나타내면 위험이 줄지 않아도 비율만 높아질 수 있다.",
       },
       {
         id: "leverage-ratio-backstop",
         sectionId: "gaming-the-weights",
         intuition:
-          "가중치가 낮은 자산으로 옮기면 실제 위험이 그대로여도 비율이 올라가므로, 가중치를 아예 쓰지 않는 기준을 하나 더 둡니다.",
+          "가중치가 낮은 자산으로 옮기면 실제 위험이 그대로여도 비율이 올라가므로, 가중치를 아예 쓰지 않는 기준을 하나 더 둔다.",
         workedExample:
-          "위험 기준 비율은 넉넉해도 총 익스포저 대비 자본이 얇으면 단순 비율 쪽에서 걸립니다.",
+          "위험 기준 비율은 넉넉해도 총 익스포저 대비 자본이 얇으면 단순 비율 쪽에서 걸린다.",
         boundary:
-          "단순 비율은 위험을 구분하지 못하므로 단독으로 쓰면 안전한 자산을 담을 유인을 없앱니다. 바닥으로만 쓰는 이유입니다.",
+          "단순 비율만 쓰면 자산별 위험 차이를 반영하기 어렵다. 그래서 위험 기준을 보완할 때 쓴다.",
       },
       {
         id: "liquidity-requirement",
         sectionId: "two-axes",
         intuition:
-          "손실을 견딜 수 있는 것과 오늘 돈을 내줄 수 있는 것은 다른 능력입니다.",
+          "손실을 견딜 수 있는 것과 오늘 돈을 내줄 수 있는 것은 다른 능력이다.",
         workedExample:
-          "한 달 치 순유출 추정액만큼 바로 현금화되는 자산을 보유하게 해 급매 없이 인출에 응하게 합니다.",
+          "한 달 치 순유출 추정액만큼 바로 현금화되는 자산을 보유하게 해 급매 없이 인출에 응하게 한다.",
         boundary:
-          "손실 자체를 막지는 못하므로, 자산이 실제로 부실해졌다면 유동성이 아무리 많아도 결국 자본이 깎입니다.",
+          "손실 자체를 막지는 못하므로, 자산이 실제로 부실해졌다면 유동성이 아무리 많아도 결국 자본이 깎인다.",
       },
       {
         id: "regulatory-procyclicality",
         sectionId: "boundary",
         intuition:
-          "나쁠 때 자본이 줄고 가중치가 올라 비율이 양쪽에서 나빠지므로, 규제가 나쁠 때 더 세게 조입니다.",
+          "경기가 나빠질 때 손실로 자본이 줄고 가중치 상승으로 위험가중자산이 커지면 비율이 더 내려간다.",
         workedExample:
-          "비율을 맞추려 대출을 줄이면 경기가 더 나빠지고 그 결과 비율이 또 나빠집니다.",
+          "비율을 맞추려 대출을 줄이면 경기가 더 나빠지고 그 결과 비율이 또 나빠진다.",
         boundary:
-          "좋을 때 더 쌓게 했다가 나쁠 때 풀어 주는 장치로 완화할 수 있지만, 언제가 좋은 때인지 판정하는 문제가 남습니다.",
+          "신용이 팽창할 때 완충자본을 더 쌓게 하고 어려울 때 추가 요건을 낮추면 악순환을 완화할 수 있다. 언제 개입할지 판단하는 문제가 남는다.",
       },
     ],
     conceptStages: [
       {
         label: "00 이유",
-        relation: "결정과 비용이 어긋나므로 자율에 맡길 수 없습니다.",
+        relation: "은행이 내린 결정에 다른 기관도 비용을 치르는 경우를 살핀다.",
         concepts: ["bank-failure-externality"],
       },
       {
         label: "01 수단",
-        relation: "먼저 깎일 층을 미리 두껍게 만듭니다.",
+        relation: "자기자본을 확보해 주주가 먼저 손실을 부담할 수 있게 한다.",
         concepts: ["loss-absorbing-capital"],
       },
       {
         label: "02 기준",
-        relation: "요구량을 크기가 아니라 위험에 비례시킵니다.",
+        relation: "자산별 위험에 따라 필요한 자본을 계산한다.",
         concepts: ["risk-weighted-assets", "capital-adequacy-ratio"],
       },
       {
         label: "03 우회 방어",
-        relation: "가중치를 쓰지 않는 바닥을 함께 둡니다.",
+        relation: "위험 가중치를 쓰지 않는 비율에도 최저 기준을 둔다.",
         concepts: ["leverage-ratio-backstop"],
       },
       {
         label: "04 다른 축",
-        relation: "자본으로 막지 못하는 지급 능력을 따로 다룹니다.",
+        relation: "은행이 제때 현금을 지급할 수 있는지 따로 확인한다.",
         concepts: ["liquidity-requirement"],
       },
       {
         label: "05 되먹임",
-        relation: "규제 자체가 만드는 문제로 닫습니다.",
+        relation: "자본비율 규제와 경기순응성의 관계를 살핀다.",
         concepts: ["regulatory-procyclicality"],
       },
     ],
@@ -205931,7 +205931,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "은행의 손실이 그 은행 밖으로 나가는 세 경로를 각각 한 문장으로 쓰세요.",
+          "은행의 손실이 다른 기관으로 퍼지는 세 경로를 한 문장씩 설명해 보자.",
         answerChecklist: ["직접 미결제 익스포저", "급매로 인한 가격 하락", "예상을 통한 인출 확산", "외부효과"],
         requiredConcepts: ["bank-failure-externality"],
         sectionId: "why-regulate",
@@ -205939,7 +205939,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "자본을 쌓으라는 규제가 금고에 현금을 넣으라는 뜻이 아닌 이유를 장부 관계로 설명하세요.",
+          "은행이 자본을 쌓는 일과 금고에 현금을 넣는 일은 어떻게 다를까? 장부의 자산과 부채를 비교해 보자.",
         answerChecklist: ["자산에서 부채를 뺀 차액", "손실을 먼저 받는 순서", "특정 자산 보유가 아님", "자본의 질"],
         requiredConcepts: ["loss-absorbing-capital"],
         sectionId: "loss-absorption",
@@ -205947,15 +205947,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "자산 200, 부채 186인 은행이 감당할 수 있는 자산 손실률을 구하세요.",
-        answerChecklist: ["자본 14", "14 ÷ 200", "7%", "그 선을 넘으면 예금자 몫 감소"],
+          "자산 200, 부채 186인 은행이 자기자본으로 감당할 수 있는 자산 손실률은 얼마일까?",
+        answerChecklist: ["자본 14", "14 ÷ 200", "7%", "자본 초과 손실은 예금 등 채무의 상환 부족으로 이어질 수 있음"],
         requiredConcepts: ["loss-absorbing-capital"],
         sectionId: "loss-absorption",
       },
       {
         level: "basic",
         question:
-          "자본 8, 국채 50(가중치 0)과 기업대출 50(가중치 100%)일 때 자기자본비율을 구하고, 전부 기업대출인 경우와 비교하세요.",
+          "자본 8에 국채 50(가중치 0)과 기업대출 50(가중치 100%)을 보유하면 위험 기준 자본비율은 얼마일까? 전부 기업대출일 때와 비교해 보자.",
         answerChecklist: ["위험가중자산 50", "비율 16%", "전부 대출이면 100", "비율 8%"],
         requiredConcepts: ["risk-weighted-assets", "capital-adequacy-ratio"],
         sectionId: "rwa",
@@ -205963,7 +205963,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "가중치를 쓰지 않는 단순 비율을 함께 두는 이유를 쓰세요.",
+          "위험 가중치를 쓰지 않는 단순 비율에도 최저 기준을 두는 이유는 무엇일까?",
         answerChecklist: ["가중치가 낮은 자산으로 이동 가능", "실제 위험은 그대로", "분모만 줄어듦", "더 까다로운 쪽이 제약"],
         requiredConcepts: ["leverage-ratio-backstop"],
         sectionId: "gaming-the-weights",
@@ -205971,7 +205971,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "자본 규제와 유동성 규제가 각각 막는 실패를 구분해 쓰세요.",
+          "자본 규제와 유동성 규제는 각각 어떤 위험을 줄일까?",
         answerChecklist: ["자본은 지급 불능", "유동성은 지급 정지와 급매", "손실 흡수와 현금 지급은 다름", "둘 다 필요"],
         requiredConcepts: ["liquidity-requirement", "loss-absorbing-capital"],
         sectionId: "two-axes",
@@ -205979,11 +205979,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "예금보험이 있는데도 자본 규제가 따로 필요한 이유를, 보험이 바꾸는 유인과 연결해 설명하세요.",
+          "예금보험으로 예금자의 행동이 어떻게 달라질까? 그 변화가 은행에 자본을 요구하는 이유와 어떻게 연결될까?",
         answerChecklist: [
-          "예금자가 건전성을 감시하지 않게 됨",
-          "조달 비용이 위험을 반영하지 않음",
-          "이익은 주주 손실은 보험",
+          "예금자가 은행 건전성을 감시할 유인이 약해짐",
+          "자금 조달 비용이 위험을 충분히 반영하지 않을 수 있음",
+          "이익은 주주에게 돌아가고 큰 손실의 일부는 예금보험도 부담",
           "규제가 감시 기능을 대신",
         ],
         requiredConcepts: ["bank-failure-externality", "loss-absorbing-capital"],
@@ -205992,7 +205992,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "자기자본비율이 높은데도 안전하지 않을 수 있는 경우를 두 가지 들고 각각 어디가 문제인지 설명하세요.",
+          "자기자본비율이 높아도 은행이 안전하지 않을 수 있는 사례를 두 가지 들고 각각 이유를 설명해 보자.",
         answerChecklist: [
           "가중치가 실제 위험보다 낮음",
           "부외 익스포저가 분모에서 빠짐",
@@ -206005,7 +206005,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "평상시 숫자로 계산한 자본비율이 정확히 필요한 순간에 모자랄 수 있는 이유를, 앞 글의 상관 성질과 연결해 설명하세요.",
+          "위기에 자산 간 상관이 오르면 평상시 수치를 적용해 계산한 자본이 왜 부족할 수 있을까?",
         answerChecklist: [
           "위기에 상관이 함께 상승",
           "손실이 여러 자산에서 동시에",
@@ -206018,7 +206018,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "자본비율 규제가 경기를 더 나쁘게 만들 수 있는 경로를 분자와 분모로 나눠 설명하고, 그에 대한 대응 장치를 쓰세요.",
+          "분자와 분모가 어떻게 달라지면 자본비율 규제가 경기를 더 악화시킬 수 있을까? 이를 완화할 장치도 살펴보자.",
         answerChecklist: [
           "분자인 자본이 손실로 감소",
           "분모인 위험가중자산이 증가",
@@ -206034,15 +206034,15 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Basel Committee on Banking Supervision · Basel III (BIS)",
         href: "https://www.bis.org/bcbs/basel3.htm",
         problem:
-          "2007~09년 위기에서 은행의 자본이 손실을 받아 내기에 얇았고 단기 자금 조달에 지나치게 의존해 한 기관의 실패가 전체로 번졌습니다.",
+          "2007~09년 위기에서 은행의 자본이 손실을 받아 내기에 얇았고 단기 자금 조달에 지나치게 의존해 한 기관의 실패가 전체로 번졌다.",
         contribution:
-          "위험 기준 자본 요건에 더해 가중치를 쓰지 않는 레버리지 비율, 단기 인출에 대비하는 유동성커버리지비율, 조달 안정성을 요구하는 순안정자금조달비율, 경기대응 완충자본과 시스템적 중요 은행 체계를 하나의 국제 합의로 묶었습니다.",
+          "위험 기준 자본 요건에 더해 가중치를 쓰지 않는 레버리지 비율, 단기 인출에 대비하는 유동성커버리지비율, 조달 안정성을 요구하는 순안정자금조달비율, 경기대응 완충자본과 시스템적 중요 은행 체계를 하나의 국제 합의로 묶었다.",
         assumptions:
-          "국제적으로 활동하는 은행을 대상으로 하며, 각국이 자국 법제 안에서 최저 요건 이상으로 시행한다고 전제합니다.",
+          "국제적으로 활동하는 은행을 대상으로 하며, 각국이 자국 법제 안에서 최저 요건 이상으로 시행한다고 전제한다.",
         evidenceScope:
-          "바젤은행감독위원회가 마련하고 중앙은행 총재·감독기구 수장 그룹이 승인한 국제 최저 기준이며, 요건의 구성과 범위에 한정됩니다.",
+          "바젤은행감독위원회가 마련하고 중앙은행 총재·감독기구 수장 그룹이 승인한 국제 최저 기준이며, 요건의 구성과 범위에 한정된다.",
         notClaim:
-          "적용 시기와 세부 수치는 나라마다 다르게 정하므로 특정 국가의 규제 수준을 이 문서로 인용할 수 없으며, 이 기준이 위기를 막았다는 효과에 대한 실증 근거도 아닙니다.",
+          "적용 시기와 세부 수치는 나라마다 다르게 정하므로 특정 국가의 규제 수준을 이 문서로 인용할 수 없으며, 이 기준이 위기를 막았다는 효과에 대한 실증 근거도 아니다.",
         sectionId: "liquidity",
       },
     ],
@@ -230131,8 +230131,8 @@ export const ARTICLE_LEARNING: Readonly<
     ]
   },
   "risk/margin-collateral-and-leverage": {
-    "coreIdea": "레버리지 거래와 파생상품은 시가 하락 때 증거금을 추가하고 담보 가치를 다시 매기므로 만기의 수익 전망과 별개로 오늘의 현금 부족이 강제 매도를 만들 수 있습니다.",
-    "entryNote": "본문의 금액·수량은 (가정)이며, 원문 제도는 2026-10-04 확인했습니다. 1~10절에서 사례·계약·정산·국가 차이를 순서대로 설명합니다.",
+    "coreIdea": "레버리지 거래에서는 가격이 하락하면 담보 가치가 줄어 자금을 더 내야 할 수 있다. 선물에서도 증거금 추가 납입이 필요할 수 있다. 만기 수익을 기대해도 오늘 쓸 돈이 없으면 강제로 자산을 팔아야 할 수 있다.",
+    "entryNote": "본문의 금액과 수량은 (가정)이다. 제도의 근거는 2026-10-04에 확인했다. 1~10절에서 사례와 계약, 정산 방식, 국가별 차이를 차례로 살펴본다.",
     "assumedKnowledge": [
       {
         "id": "financial-leverage",
@@ -230146,58 +230146,58 @@ export const ARTICLE_LEARNING: Readonly<
     "introducedHere": [
       {
         "id": "collateral-headroom",
-        "role": "시가로 평가한 담보 가치에서 계약이 요구하는 유지 담보를 뺀 여유이며, 가격 하락이나 담보 할인율 변경 때 먼저 소진됩니다."
+        "role": "계약에서 인정한 담보 가치와 유지해야 할 담보액의 차이다. 가격이 내리거나 담보 할인율이 오르면 여유가 줄어든다."
       },
       {
         "id": "margin-liquidity-timing",
-        "role": "최종 헤지 손익을 실현하기 전에 시가 변동으로 현금이나 담보를 먼저 요구받는 시간차입니다."
+        "role": "최종 헤지 손익을 실현하기 전에 가격 변동으로 현금이나 담보를 먼저 내야 하는 시간 차이다."
       },
       {
         "id": "funding-market-liquidity-loop",
-        "role": "자금 부족으로 자산을 팔면 거래가격이 떨어지고 담보 가치가 줄어 다시 자금 부족이 심해지는 연결입니다."
+        "role": "자금 부족으로 자산을 급히 팔아 가격이 떨어지면 담보 가치도 줄어 자금 부족이 더 심해질 수 있다."
       }
     ],
     "conceptExplanations": [
       {
         "id": "collateral-headroom",
         "sectionId": "mechanism",
-        "intuition": "자산값이 내려가면 추가 납입 전까지 남은 담보 여력이 줄어듭니다.",
-        "workedExample": "자산90억·빚80억·80% 한도에서 현금상환8억, 담보추가10억, 내부매각40억이 각각 필요합니다.",
-        "boundary": "실제 유지 기준과 담보 인정 비율은 계약·청산기관마다 다릅니다."
+        "intuition": "자산값이 내려가면 추가 납입 전까지 남은 담보 여력이 줄어든다.",
+        "workedExample": "자산 90억 원, 빚 80억 원, 한도 80%라면 현금으로는 8억 원을 갚거나 담보를 10억 원 더 맡긴다. 보유 자산만 팔아 갚으려면 40억 원어치를 팔아야 한다.",
+        "boundary": "실제 유지 기준과 담보 인정 비율은 계약·청산기관마다 다르다."
       },
       {
         "id": "margin-liquidity-timing",
         "sectionId": "comparison",
-        "intuition": "만기에 이겨도 오늘 돈이 없으면 계약을 접을 수 있습니다.",
-        "workedExample": "선물잔액6억·유지7억·초기복원10억 가정이면4억을 추가해야 합니다.",
-        "boundary": "거래소·청산기관·장외 계약의 기준이 다릅니다."
+        "intuition": "만기 이익을 기대해도 지금 현금이 모자라면 계약을 끝내야 할 수 있다.",
+        "workedExample": "선물 계좌 잔액이 6억 원, 유지 기준이 7억 원이고 처음 맡긴 10억 원까지 채우기로 가정하면 4억 원을 더 내야 한다.",
+        "boundary": "거래소·청산기관·장외 계약의 기준이 다르다."
       },
       {
         "id": "funding-market-liquidity-loop",
         "sectionId": "limits",
-        "intuition": "같은 자산을 여러 사람이 동시에 팔면 한 명의 손실보다 큰 파장이 생깁니다.",
-        "workedExample": "100억 원 자산의 가격이 내려 90억 원이 되자 매물이 늘고 호가가 더 낮아질 수 있습니다.",
-        "boundary": "항상 발생하는 법칙은 아니며 매수 유동성과 중앙은행·규제 대응이 완충할 수 있습니다."
+        "intuition": "같은 자산을 여러 사람이 동시에 팔면 한 명의 손실보다 큰 파장이 생긴다.",
+        "workedExample": "100억 원 자산의 가격이 내려 90억 원이 되자 매물이 늘고 호가가 더 낮아질 수 있다.",
+        "boundary": "항상 발생하는 법칙은 아니며 매수 유동성과 중앙은행·규제 대응이 완충할 수 있다."
       }
     ],
     "conceptStages": [
       {
         "label": "01 · 담보 여력",
-        "relation": "작은 사례의 지급·손실 계산 뒤 공식 원문과 적용 경계를 대조합니다.",
+        "relation": "간단한 예로 지급액과 손실을 계산하고 공식 자료에서 그 조건이 어디까지 적용되는지 확인한다.",
         "concepts": [
           "collateral-headroom"
         ]
       },
       {
         "label": "02 · 증거금의 현금 시점",
-        "relation": "작은 사례의 지급·손실 계산 뒤 공식 원문과 적용 경계를 대조합니다.",
+        "relation": "간단한 예로 지급액과 손실을 계산하고 공식 자료에서 그 조건이 어디까지 적용되는지 확인한다.",
         "concepts": [
           "margin-liquidity-timing"
         ]
       },
       {
         "label": "03 · 자금·시장 유동성의 되먹임",
-        "relation": "작은 사례의 지급·손실 계산 뒤 공식 원문과 적용 경계를 대조합니다.",
+        "relation": "간단한 예로 지급액과 손실을 계산하고 공식 자료에서 그 조건이 어디까지 적용되는지 확인한다.",
         "concepts": [
           "funding-market-liquidity-loop"
         ]
@@ -230206,11 +230206,11 @@ export const ARTICLE_LEARNING: Readonly<
     "exercises": [
       {
         "level": "basic",
-        "question": "100억 자산·80억 빚이 자산90억으로 바뀌면 자기 몫은?",
+        "question": "자산 100억 원에 빚 80억 원이 있다. 자산 가치가 90억 원이 되면 자기 몫은 얼마일까?",
         "answerChecklist": [
-          "20억→10억",
-          "자산−10%",
-          "자기몫−50%"
+          "20억 원에서 10억 원으로 감소",
+          "자산 가치 −10%",
+          "자기 몫 −50%"
         ],
         "sectionId": "case",
         "requiredConcepts": [
@@ -230219,7 +230219,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "80% 한도에서90억 담보의 허용차입과 부족액은?",
+        "question": "대출 한도가 80%라면 담보 90억 원에 허용하는 대출액과 부족액은 각각 얼마일까?",
         "answerChecklist": [
           "72억",
           "8억"
@@ -230231,10 +230231,10 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "외부현금으로 빚을 갚으면 얼마가 필요한가요?",
+        "question": "외부에서 현금을 마련해 빚을 줄인다면 얼마를 갚아야 할까?",
         "answerChecklist": [
           "8억 상환",
-          "빚72억"
+          "남은 빚 72억 원"
         ],
         "sectionId": "mechanism",
         "requiredConcepts": [
@@ -230243,10 +230243,10 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "같은 인정률의 담보를 추가하면 얼마가 필요한가요?",
+        "question": "같은 인정률의 담보를 더 맡긴다면 얼마가 필요할까?",
         "answerChecklist": [
           "10억 추가",
-          "총100억×80%=80억"
+          "총담보 100억 원×80%=80억 원"
         ],
         "sectionId": "mechanism",
         "requiredConcepts": [
@@ -230255,10 +230255,10 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "증거금과 자산 매수 계약금을 구별하세요.",
+        "question": "선물 증거금과 자산 매수 계약금은 어떻게 다를까?",
         "answerChecklist": [
           "이행담보",
-          "정산현금 별도",
+          "정산할 현금은 별도",
           "자산 선납 아님"
         ],
         "sectionId": "names",
@@ -230268,7 +230268,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "자금 유동성과 시장 유동성을 구별하세요.",
+        "question": "자금 유동성과 시장 유동성은 어떻게 다를까?",
         "answerChecklist": [
           "현금조달 능력",
           "가격충격 없이 거래"
@@ -230280,11 +230280,11 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "내부매각으로80% 비율을 맞추는 금액을 계산하세요.",
+        "question": "보유 자산만 팔아 대출 비율을 80%로 맞추려면 얼마어치를 팔아야 할까?",
         "answerChecklist": [
           "80−x=0.8(90−x)",
           "x=40",
-          "자산50 빚40"
+          "자산 50억 원과 빚 40억 원"
         ],
         "sectionId": "mechanism",
         "requiredConcepts": [
@@ -230293,11 +230293,11 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "허용비율70%에서 외부현금과 내부매각을 비교하세요.",
+        "question": "허용 비율이 70%일 때 외부 현금으로 갚는 금액과 보유 자산을 파는 금액은 각각 얼마일까?",
         "answerChecklist": [
-          "현금17억",
-          "내부매각56.67억",
-          "비용제외"
+          "현금 17억 원",
+          "보유 자산 약 56.67억 원 매각",
+          "비용은 제외한다."
         ],
         "sectionId": "mechanism",
         "requiredConcepts": [
@@ -230306,10 +230306,10 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "증거금6·유지7·복원10이면 추가액은?",
+        "question": "증거금 잔액 6억 원, 유지 기준 7억 원, 복원 목표 10억 원이면 추가 납입액은 얼마일까?",
         "answerChecklist": [
           "4억",
-          "유지까지1억 아님",
+          "유지 기준까지 1억 원만 내면 부족함",
           "가정 규칙"
         ],
         "sectionId": "comparison",
@@ -230319,12 +230319,12 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "강제매각이 다른 투자자에게 번지는 과정을 설명하세요.",
+        "question": "강제 매각은 어떤 과정을 거쳐 다른 투자자에게 번질까?",
         "answerChecklist": [
-          "매물증가",
-          "가격하락",
-          "다른 담보부족",
-          "추가매각"
+          "매물 증가",
+          "가격 하락",
+          "다른 투자자도 담보 부족",
+          "추가 매각"
         ],
         "sectionId": "limits",
         "requiredConcepts": [
@@ -230736,8 +230736,8 @@ export const ARTICLE_LEARNING: Readonly<
     ]
   },
   "institutions/insurance-risk-pooling": {
-    "coreIdea": "보험은 많은 가입자의 보험료를 모아 일부의 약정 손실을 지급하는 위험 풀이고, 가격에는 예상 사고액뿐 아니라 운영비·자본·불확실성이 포함되며 대형 공통 충격은 다시 밖으로 넘겨야 합니다.",
-    "entryNote": "숫자는 설명용 (가정)이며, 같은 사례를 0절에서 7절까지 추적합니다. 국가별 문서의 적용 범위와 확인일을 본문에서 구분합니다.",
+    "coreIdea": "보험은 여러 가입자의 보험료를 모아 계약에서 보장한 사고를 당한 사람에게 돈을 지급하는 위험 풀이다. 보험료에는 예상 사고액과 운영비, 자본과 불확실성이 반영된다. 여럿이 한꺼번에 입는 큰 손실은 위험 풀 밖과도 나눠야 한다.",
+    "entryNote": "0절부터 7절까지 같은 사례를 따라간다. 수치는 설명을 위한 가정이다. 나라별 문서는 적용 범위와 확인 날짜를 나눠 표시했다.",
     "assumedKnowledge": [
       {
         "id": "portfolio-variance",
@@ -230747,58 +230747,58 @@ export const ARTICLE_LEARNING: Readonly<
     "introducedHere": [
       {
         "id": "insurance-risk-pool",
-        "role": "보험 위험 풀이 (가정) 1천 명이 각 10만 원 보험료, 20명이 평균 300만 원 손해에서 하는 역할을 설명합니다."
+        "role": "1천 명이 보험료로 10만 원씩 내고 20명이 평균 300만 원의 손해를 입었다고 하자(가정). 보험 위험 풀에서 이들이 나눠 받을 돈을 계산한다."
       },
       {
         "id": "insurance-exclusion-limit",
-        "role": "보험의 면책과 한도가 (가정) 1천 명이 각 10만 원 보험료, 20명이 평균 300만 원 손해에서 하는 역할을 설명합니다."
+        "role": "1천 명이 보험료를 10만 원씩 냈고 20명이 평균 300만 원의 손해를 입었다고 가정한다. 면책과 한도에 따라 누가 얼마를 받을지 살펴보자."
       },
       {
         "id": "correlated-insurance-loss",
-        "role": "동시 사고의 위험이 (가정) 1천 명이 각 10만 원 보험료, 20명이 평균 300만 원 손해에서 하는 역할을 설명합니다."
+        "role": "보험료 10만 원씩을 낸 1천 명 가운데 20명이 평균 300만 원의 손해를 본 경우를 가정한다. 한꺼번에 더 많은 사람이 손해를 입을 때 필요한 돈과 비교한다."
       }
     ],
     "conceptExplanations": [
       {
         "id": "insurance-risk-pool",
         "sectionId": "mechanism",
-        "intuition": "첫 사례의 300만 원은 보험금으로 약정된 금액이었습니다. 이제 같은 크기의 실제 손실에 다른 계약을 적용해 봅니다(가정). 자기부담금 20만 원을 먼저 빼고 지급 한도 230만 원을 적용하면, 280만 원 중 230만 원만 지급됩니다. 가입자에게 남는 손실은 70만 원입니다.",
-        "workedExample": "첫 사례의 300만 원은 보험금으로 약정된 금액이었습니다. 이제 같은 크기의 실제 손실에 다른 계약을 적용해 봅니다(가정). 자기부담금 20만 원을 먼저 빼고 지급 한도 230만 원을 적용하면, 280만 원 중 230만 원만 지급됩니다. 가입자에게 남는 손실은 70만 원입니다.",
-        "boundary": "최초 조건처럼 1인당 300만 원을 지급하는 사고가 500명에게 생기면 총 15억 원이 필요합니다(가정). 보험료 1억 원만으로는 부족합니다. 계약상 지급 약속을 지키려면 자본과 미리 쌓은 준비, 다른 보험자와 나누는 계약이 필요합니다."
+        "intuition": "첫 사례의 300만 원은 지급하기로 약속한 보험금이었다. 이번에는 실제 손실이 300만 원인 사람에게 다른 계약을 적용한다(가정). 자기부담금 20만 원을 먼저 빼면 280만 원이 남는다. 지급 한도가 230만 원이므로 이 중 230만 원만 지급한다. 가입자가 떠안는 손실은 70만 원이다.",
+        "workedExample": "첫 사례의 300만 원은 지급하기로 약속한 보험금이었다. 이번에는 실제 손실이 300만 원인 사람에게 다른 계약을 적용한다(가정). 자기부담금 20만 원을 먼저 빼면 280만 원이 남는다. 지급 한도가 230만 원이므로 이 중 230만 원만 지급한다. 가입자가 떠안는 손실은 70만 원이다.",
+        "boundary": "첫 사례처럼 1인당 300만 원을 지급하기로 했는데 500명이 함께 사고를 당했다고 하자(가정). 총 15억 원이 필요하다. 보험료 1억 원만으로는 모자란다. 약속대로 지급하려면 자본과 미리 쌓아 둔 돈, 다른 보험자와 손실을 나누는 계약이 필요하다."
       },
       {
         "id": "insurance-exclusion-limit",
         "sectionId": "comparison",
-        "intuition": "미국 NFIP의 공식 안내는 일반적인 주택보험 대부분이 홍수 피해를 보장하지 않는다고 설명합니다. 사례의 300만 원 손실이 홍수 때문이라면 총손실부터 보기 전에 그 사고가 계약에 포함되는지 확인해야 합니다.",
-        "workedExample": "20명이 이 조건의 사고를 겪으면 지급액은 4,600만 원입니다. 최초의 6천만 원보다 1,400만 원 적지만 가입자에게 그만큼 손실이 더 남습니다. 낮은 보험료만으로 유리한 계약인지 판단하기 어려운 이유입니다.",
-        "boundary": "독립적인 작은 사고를 모을 때의 효과를 지역 전체 재난에 그대로 적용하면 안 됩니다. 가입 지역과 사고 원인의 집중, 지급 능력과 보장 중단 가능성을 함께 봅니다."
+        "intuition": "미국 NFIP의 공식 안내에 따르면 일반적인 주택보험 대부분은 홍수 피해를 보장하지 않는다. 사례의 300만 원 손실이 홍수 때문이라면 손실액을 따지기 전에 계약이 홍수 피해를 보장하는지부터 확인한다.",
+        "workedExample": "20명이 같은 사고를 겪으면 보험사가 지급하는 돈은 4,600만 원이다. 첫 사례의 6천만 원보다 1,400만 원 적다. 그만큼 손실이 가입자에게 더 남기 때문에 보험료가 낮다는 이유만으로 유리한 계약이라고 판단하기 어렵다.",
+        "boundary": "독립적인 작은 사고를 모을 때의 효과를 한 지역 전체가 겪는 재난에 그대로 적용할 수 없다. 가입 지역과 사고 원인이 얼마나 한쪽에 쏠렸는지, 보험금을 지급할 능력이 있는지, 보장이 끊길 수 있는지 함께 살핀다."
       },
       {
         "id": "correlated-insurance-loss",
         "sectionId": "limits",
-        "intuition": "최초 조건처럼 1인당 300만 원을 지급하는 사고가 500명에게 생기면 총 15억 원이 필요합니다(가정). 보험료 1억 원만으로는 부족합니다. 계약상 지급 약속을 지키려면 자본과 미리 쌓은 준비, 다른 보험자와 나누는 계약이 필요합니다.",
-        "workedExample": "계약별로 자기부담금과 한도를 적용하는 순서가 다를 수 있으므로 이 순서는 설명용입니다. 실제로는 약관의 계산 순서와 보장 대상을 읽습니다.",
-        "boundary": "남는 4천만 원을 이익으로 판단하려면 운영비와 미래 지급 의무를 확인해야 합니다. 보험은 약정된 재정 부담을 옮기는 장치이며 실제 안전과 모든 손실을 보장하지는 않습니다."
+        "intuition": "첫 사례처럼 1인당 300만 원을 지급하기로 했는데 500명이 함께 사고를 당했다고 하자(가정). 총 15억 원이 필요하다. 보험료 1억 원만으로는 모자란다. 약속대로 지급하려면 자본과 미리 쌓아 둔 돈, 다른 보험자와 손실을 나누는 계약이 필요하다.",
+        "workedExample": "자기부담금과 한도를 적용하는 순서는 계약마다 다를 수 있다. 여기서는 계산을 설명하려고 순서를 정했다. 실제 보장 대상과 계산 순서는 약관에서 확인한다.",
+        "boundary": "처음에 남은 4천만 원이 이익인지 알려면 운영비와 앞으로 지급할 돈을 확인해야 한다. 보험은 계약에서 약속한 만큼 재정 부담을 옮기는 장치다. 사고를 막아 주거나 모든 손실을 보장하지는 않는다."
       }
     ],
     "conceptStages": [
       {
         "label": "01 · 보험 위험 풀",
-        "relation": "(가정) 1천 명이 각 10만 원 보험료, 20명이 평균 300만 원 손해에서 이 단계의 돈·권리·위험을 확인합니다.",
+        "relation": "1천 명이 보험료를 10만 원씩 내고 20명이 평균 300만 원을 잃었다고 가정한다. 누가 보험금을 받을 권리가 있고 손실이 얼마나 남는지 계산한다.",
         "concepts": [
           "insurance-risk-pool"
         ]
       },
       {
         "label": "02 · 보험의 면책과 한도",
-        "relation": "(가정) 1천 명이 각 10만 원 보험료, 20명이 평균 300만 원 손해에서 이 단계의 돈·권리·위험을 확인합니다.",
+        "relation": "1천 명이 보험료를 10만 원씩 내고 20명이 평균 300만 원을 잃었다고 가정한다. 누가 보험금을 받을 권리가 있고 손실이 얼마나 남는지 계산한다.",
         "concepts": [
           "insurance-exclusion-limit"
         ]
       },
       {
         "label": "03 · 동시 사고의 위험",
-        "relation": "(가정) 1천 명이 각 10만 원 보험료, 20명이 평균 300만 원 손해에서 이 단계의 돈·권리·위험을 확인합니다.",
+        "relation": "1천 명이 보험료를 10만 원씩 내고 20명이 평균 300만 원을 잃었다고 가정한다. 누가 보험금을 받을 권리가 있고 손실이 얼마나 남는지 계산한다.",
         "concepts": [
           "correlated-insurance-loss"
         ]
@@ -230807,7 +230807,7 @@ export const ARTICLE_LEARNING: Readonly<
     "exercises": [
       {
         "level": "basic",
-        "question": "1천 명이10만 원씩 내면 얼마가 모이나요?",
+        "question": "1천 명이 보험료를 10만 원씩 내면 얼마가 모일까?",
         "answerChecklist": [
           "1억 원",
           "연간 가정"
@@ -230819,7 +230819,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "20명에게300만 원씩 지급하면 차액은 얼마인가요?",
+        "question": "20명에게 300만 원씩 지급하면 모은 돈과 지급한 돈의 차이는 얼마일까?",
         "answerChecklist": [
           "지급6000만 원",
           "차액4000만 원"
@@ -230831,7 +230831,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "차액4000만 원이 바로 순이익인가요?",
+        "question": "지급 후 남은 차액 4000만 원을 모두 순이익으로 볼 수 있을까?",
         "answerChecklist": [
           "운영·사고 조사비",
           "미보고 지급 의무 차감 전"
@@ -230843,7 +230843,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "손실 300만 원인 보험 사례에서 면책과 지급 한도는 어떤 서로 다른 질문에 답하나요? 자기부담금과도 구별하세요.",
+        "question": "손실 300만 원을 입은 사례에서 면책과 지급 한도는 각각 무엇을 정할까? 자기부담금과도 구별해 보자.",
         "answerChecklist": [
           "면책은 그 사건이나 조건이 보장 대상인지 정한다. 면책이면 한도 이내 손실도 지급되지 않을 수 있다.",
           "한도는 보장되는 사건에 지급할 최대 금액이다. 자기부담금은 그 안에서 가입자가 먼저 부담하는 금액으로 별도 계산한다."
@@ -230855,7 +230855,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "손실300·공제20·한도230이면 지급과 잔여손실은 얼마인가요?",
+        "question": "손실이 300만 원이다. 20만 원을 공제하고 한도 230만 원을 적용하면 지급액과 남은 손실은 각각 얼마일까?",
         "answerChecklist": [
           "지급230만 원",
           "가입자잔여70만 원"
@@ -230867,7 +230867,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "20명에 지급230만 원이면 총지급은 얼마인가요?",
+        "question": "20명에게 230만 원씩 지급하면 총지급액은 얼마일까?",
         "answerChecklist": [
           "4600만 원",
           "최초6000만보다1400만 감소"
@@ -230879,7 +230879,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "동시에500명이 최초 약정 사고를 당하면 필요한 지급액은 얼마인가요?",
+        "question": "처음 약정한 사고가 500명에게 동시에 일어나면 보험금이 얼마나 필요할까?",
         "answerChecklist": [
           "15억 원",
           "보험료1억 원만으로 부족",
@@ -230892,7 +230892,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "미국 주택보험의 홍수 안내를 다른 나라에 그대로 적용하면 안 되는 이유는 무엇인가요?",
+        "question": "미국 주택보험의 홍수 피해 안내를 다른 나라에 그대로 적용할 수 없는 이유는 무엇일까?",
         "answerChecklist": [
           "현지 약관과 특별약정의 보장 범위",
           "감독기관 관할 차이"
@@ -230904,7 +230904,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "가입자가 많아도 공동 장부가 부족해지는 조건은 무엇인가요?",
+        "question": "가입자가 많아도 모아 둔 돈이 모자라는 경우는 언제일까?",
         "answerChecklist": [
           "같은 재난으로 동시 손실",
           "지역·원인 집중",
@@ -230917,7 +230917,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "보험료만으로 계약을 비교할 수 있나요?",
+        "question": "보험료만 보고 어떤 계약이 유리한지 알 수 있을까?",
         "answerChecklist": [
           "면책·한도·자기부담금",
           "남은 손실과 지급 능력"
@@ -230930,8 +230930,8 @@ export const ARTICLE_LEARNING: Readonly<
     ]
   },
   "institutions/healthcare-payment-systems": {
-    "coreIdea": "의료제도는 재원을 누가 모으고 위험을 누가 묶으며 어떤 가격표로 의료기관에 지급하는지를 분리해야 비교할 수 있고, 환자의 진료비 지불액만으로 의료 서비스의 총비용을 알 수 없습니다.",
-    "entryNote": "숫자는 설명용 (가정)이며, 같은 사례를 0절에서 7절까지 추적합니다. 국가별 문서의 적용 범위와 확인일을 본문에서 구분합니다.",
+    "coreIdea": "의료제도를 비교할 때는 누가 돈을 모으고 위험을 나누며 어떤 가격표에 따라 의료기관에 지급하는지 따로 본다. 환자가 창구에서 낸 돈만으로는 진료에 든 총비용을 알 수 없다.",
+    "entryNote": "0절부터 7절까지 같은 사례를 따라간다. 수치는 설명을 위한 가정이다. 나라별 문서는 적용 범위와 확인 날짜를 나눠 표시했다.",
     "assumedKnowledge": [
       {
         "id": "insurance-risk-pool",
@@ -230941,58 +230941,58 @@ export const ARTICLE_LEARNING: Readonly<
     "introducedHere": [
       {
         "id": "health-financing-three-functions",
-        "role": "의료 재정의 세 기능이 (가정) 진료 총지급 10만 원, 환자 2만 원, 보험자 8만 원에서 하는 역할을 설명합니다."
+        "role": "진료비 10만 원 중 환자가 2만 원, 보험자가 8만 원을 냈다고 가정한다. 이때 재원 조달과 위험 풀 형성, 구매가 각각 어떤 역할을 하는지 살펴본다."
       },
       {
         "id": "provider-payment-incentive",
-        "role": "의료기관 지급 방식의 유인이 (가정) 진료 총지급 10만 원, 환자 2만 원, 보험자 8만 원에서 하는 역할을 설명합니다."
+        "role": "진료비 10만 원을 환자 2만 원과 보험자 8만 원으로 나눴다고 하자(가정). 진료 건별로 지급할 때와 치료 과정별로 지급할 때 병원이 어떤 선택을 할지 비교한다."
       },
       {
         "id": "patient-price-vs-system-cost",
-        "role": "환자 부담과 전체 의료비가 (가정) 진료 총지급 10만 원, 환자 2만 원, 보험자 8만 원에서 하는 역할을 설명합니다."
+        "role": "환자가 2만 원을 내고 보험자가 8만 원을 지급한 사례에서 환자의 부담과 전체 진료비 10만 원을 구별한다. 금액은 가정이다."
       }
     ],
     "conceptExplanations": [
       {
         "id": "health-financing-three-functions",
         "sectionId": "mechanism",
-        "intuition": "같은 조건의 진료를 두 번 제공하고 각각 10만 원을 받으면 병원 수입은 20만 원입니다. 환자 몫은 합계 4만 원, 공동 재원 지급은 16만 원입니다(가정). 진료 한 건마다 지급하는 방식을 건별 지급이라고 부릅니다.",
-        "workedExample": "같은 조건의 진료를 두 번 제공하고 각각 10만 원을 받으면 병원 수입은 20만 원입니다. 환자 몫은 합계 4만 원, 공동 재원 지급은 16만 원입니다(가정). 진료 한 건마다 지급하는 방식을 건별 지급이라고 부릅니다.",
-        "boundary": "환자 부담과 전체 의료비를 비교하려면 창구 지출 2만 원과 공동 지급 8만 원을 합쳐 10만 원으로 봅니다. 이미 모은 보험료를 같은 진료비에 또 더하면 지급과 재원을 중복해 셉니다."
+        "intuition": "같은 조건의 진료를 두 번 하고 한 번에 10만 원씩 받으면 병원 수입은 20만 원이다. 환자가 모두 4만 원을 내고 공동 재원에서 16만 원을 지급한다(가정). 진료 한 건마다 돈을 주는 방식을 건별 지급이라고 한다.",
+        "workedExample": "같은 조건의 진료를 두 번 하고 한 번에 10만 원씩 받으면 병원 수입은 20만 원이다. 환자가 모두 4만 원을 내고 공동 재원에서 16만 원을 지급한다(가정). 진료 한 건마다 돈을 주는 방식을 건별 지급이라고 한다.",
+        "boundary": "창구에서 낸 2만 원에 공동 재원에서 보낸 8만 원을 합하면 10만 원이다. 환자의 부담을 전체 의료비와 비교할 때 쓰는 총액이다. 이미 모아 둔 보험료를 여기에 다시 더하면 돈을 마련할 때와 쓸 때 같은 돈을 두 번 세게 된다."
       },
       {
         "id": "provider-payment-incentive",
         "sectionId": "comparison",
-        "intuition": "한국 국민건강보험공단은 급여 항목과 비용 부담을 구분해 안내합니다. 사례의 20%를 실제 진료에 일괄 적용할 수 없고 급여 여부와 진료 종류 등을 확인해야 합니다.",
-        "workedExample": "반대로 치료 과정 전체에 총 10만 원을 주기로 정하면 두 번 진료해도 수입이 20만 원으로 늘지 않습니다(가정). 이를 묶음 지급이라고 합니다. 정해진 사람을 돌보는 기간에 따라 금액을 주는 인두제도 있으며 지급 단위가 다릅니다.",
-        "boundary": "총지급을 줄였어도 필요한 진료를 못 받거나 대기가 길어졌다면 비용 절감만으로 좋은 제도라고 할 수 없습니다. 반대로 같은 건강 결과를 더 적은 자원으로 얻었다면 효율이 좋아졌을 수 있습니다."
+        "intuition": "한국 국민건강보험공단은 급여 항목과 비용 부담을 구분해 안내한다. 사례의 20%를 모든 진료에 적용할 수는 없다. 급여 대상인지와 어떤 진료를 받았는지 등을 확인해야 한다.",
+        "workedExample": "치료 과정 전체에 10만 원을 지급하는 방식도 있다(가정). 같은 과정에서 진료를 두 번 해도 수입이 20만 원으로 늘지는 않는다. 이런 방식을 묶음 지급이라고 한다. 인두제에서는 정해진 사람을 돌보는 기간에 따라 돈을 주므로 지급 단위가 또 다르다.",
+        "boundary": "전체 지급액이 줄어도 필요한 진료를 받지 못하거나 대기가 길어졌다면 비용을 아꼈다는 이유만으로 제도가 좋다고 말하기 어렵다. 같은 건강 결과를 더 적은 자원으로 얻었다면 효율이 좋아졌을 수 있다."
       },
       {
         "id": "patient-price-vs-system-cost",
         "sectionId": "limits",
-        "intuition": "환자 부담과 전체 의료비를 비교하려면 창구 지출 2만 원과 공동 지급 8만 원을 합쳐 10만 원으로 봅니다. 이미 모은 보험료를 같은 진료비에 또 더하면 지급과 재원을 중복해 셉니다.",
-        "workedExample": "건별 지급은 필요한 진료를 늘릴 수 있지만 과잉 진료 유인도 있습니다. 정액 성격의 지급은 비용을 아끼게 하지만 필요한 진료를 줄이거나 위험한 환자를 피할 유인이 생길 수 있습니다. 진료의 질과 환자 구성을 함께 평가해야 합니다.",
-        "boundary": "국가 비교에서는 나이와 질병 구성, 미충족 의료, 치료 결과와 가계 부담을 함께 맞춥니다. 10만 원 사례는 지불 경로를 보여 주며 어떤 치료를 받아야 할지 판단하는 의료 지침은 아닙니다."
+        "intuition": "창구에서 낸 2만 원에 공동 재원에서 보낸 8만 원을 합하면 10만 원이다. 환자의 부담을 전체 의료비와 비교할 때 쓰는 총액이다. 이미 모아 둔 보험료를 여기에 다시 더하면 돈을 마련할 때와 쓸 때 같은 돈을 두 번 세게 된다.",
+        "workedExample": "건별 지급은 필요한 진료를 늘리는 데 도움이 될 수 있지만 과잉 진료를 부추길 수도 있다. 정액으로 받으면 병원은 비용을 아끼려고 한다. 그러다 필요한 진료까지 줄이거나 위험이 큰 환자를 피할 수 있다. 진료의 질과 환자 구성을 함께 평가하는 이유다.",
+        "boundary": "나라별로 비교할 때는 나이와 질병 구성, 필요한데도 받지 못한 진료, 치료 결과와 가계 부담을 함께 살핀다. 10만 원 사례는 돈을 지급하는 과정을 보여 주는 예다. 어떤 치료를 받아야 하는지 판단하는 의료 지침으로 쓸 수는 없다."
       }
     ],
     "conceptStages": [
       {
         "label": "01 · 의료 재정의 세 기능",
-        "relation": "(가정) 진료 총지급 10만 원, 환자 2만 원, 보험자 8만 원에서 이 단계의 돈·권리·위험을 확인합니다.",
+        "relation": "진료비 10만 원을 환자 2만 원과 보험자 8만 원으로 나눴다고 가정한다. 누가 어떤 진료를 보장받고 누가 위험을 나눠 부담하는지 살펴본다.",
         "concepts": [
           "health-financing-three-functions"
         ]
       },
       {
         "label": "02 · 의료기관 지급 방식의 유인",
-        "relation": "(가정) 진료 총지급 10만 원, 환자 2만 원, 보험자 8만 원에서 이 단계의 돈·권리·위험을 확인합니다.",
+        "relation": "진료비 10만 원을 환자 2만 원과 보험자 8만 원으로 나눴다고 가정한다. 누가 어떤 진료를 보장받고 누가 위험을 나눠 부담하는지 살펴본다.",
         "concepts": [
           "provider-payment-incentive"
         ]
       },
       {
         "label": "03 · 환자 부담과 전체 의료비",
-        "relation": "(가정) 진료 총지급 10만 원, 환자 2만 원, 보험자 8만 원에서 이 단계의 돈·권리·위험을 확인합니다.",
+        "relation": "진료비 10만 원을 환자 2만 원과 보험자 8만 원으로 나눴다고 가정한다. 누가 어떤 진료를 보장받고 누가 위험을 나눠 부담하는지 살펴본다.",
         "concepts": [
           "patient-price-vs-system-cost"
         ]
@@ -231001,7 +231001,7 @@ export const ARTICLE_LEARNING: Readonly<
     "exercises": [
       {
         "level": "basic",
-        "question": "환자2만과 공동8만의 총지급은 얼마인가요?",
+        "question": "환자가 2만 원을 내고 공동 재원에서 8만 원을 내면 병원이 받는 돈은 얼마일까?",
         "answerChecklist": [
           "10만 원",
           "특정 국가 부담률 아님"
@@ -231013,7 +231013,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "병원비용7만이면 총수입10만과 차액은 얼마인가요?",
+        "question": "병원이 한 번 진료하는 데 7만 원을 쓰고 10만 원을 받았다면 차액은 얼마일까?",
         "answerChecklist": [
           "3만 원",
           "공통 비용 포함 범위 확인"
@@ -231025,7 +231025,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "의료 재정의 세 기능을 역할로 설명하세요.",
+        "question": "의료 재정의 세 기능은 각각 어떤 역할을 할까?",
         "answerChecklist": [
           "재원 조달",
           "위험 풀",
@@ -231038,7 +231038,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "같은 진료2회에10만 원씩 지급하면 각 부담은 얼마인가요?",
+        "question": "같은 조건으로 진료를 2회 받고 한 번에 10만 원씩 지급했다. 환자와 공동 재원은 각각 얼마를 냈을까?",
         "answerChecklist": [
           "총20만 원",
           "환자4만 원",
@@ -231051,7 +231051,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "과정 전체를10만 원에 사면2회 진료의 수입은 얼마인가요?",
+        "question": "치료 과정 전체에 10만 원을 지급하면 그 과정에서 2회 진료한 병원의 수입은 얼마일까?",
         "answerChecklist": [
           "총10만 원",
           "진료 건수와 별도 지급단위"
@@ -231063,7 +231063,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "NHS England 지급 규칙을 영국 전체 예산으로 볼 수 있나요?",
+        "question": "NHS England의 지급 규칙을 영국 전체의 예산으로 볼 수 있을까?",
         "answerChecklist": [
           "잉글랜드 대상 서비스 규칙",
           "총재원과 다른 관할의 규칙 아님"
@@ -231075,7 +231075,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "건별 지급과 묶음 지급이 서로 다른 행동을 유도하는 이유는 무엇인가요?",
+        "question": "건별 지급과 묶음 지급이 의료기관의 선택에 서로 다른 영향을 주는 까닭은 무엇일까?",
         "answerChecklist": [
           "추가 진료의 수입 차이",
           "과잉 진료와 과소 진료 유인",
@@ -231088,7 +231088,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "총진료비10만에 이미 모은 보험료를 더하면 왜 문제인가요?",
+        "question": "총진료비 10만 원에 미리 모은 보험료를 다시 더하면 어떤 문제가 생길까?",
         "answerChecklist": [
           "조달 재원과 최종 지급의 중복",
           "환자2+공동8로 총지급 계산"
@@ -231100,7 +231100,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "의료비 감소를 좋은 결과로 해석하려면 무엇을 확인하나요?",
+        "question": "의료비가 줄었다는 사실을 좋은 결과로 해석하려면 무엇을 확인해야 할까?",
         "answerChecklist": [
           "미충족 의료·대기시간",
           "치료 결과",
@@ -231113,7 +231113,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "CMS 지급표를 한국 또는 미국 민간보험에 그대로 적용할 수 있나요?",
+        "question": "미국 CMS의 지급표를 한국이나 미국 민간보험에도 그대로 적용할 수 있을까?",
         "answerChecklist": [
           "Original Medicare 해당 서비스 범위",
           "각 제도의 급여·계약 가격 별도"

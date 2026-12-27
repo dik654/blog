@@ -6,134 +6,131 @@ export default function CID() {
   return (
     <section id="cid" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        CID는 hash만 적은 문자열이 아니라 bytes를 검증하고 읽는 방법까지 담은
-        주소입니다
+        hello의 CID에서 01 55 12 20은 무엇을 뜻할까?
       </h2>
-      <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <p>
-          <strong>
-            Raw hello CID의 <code>01 55 12 20</code>은 각각 CIDv1, raw codec,
-            sha2-256, 32-byte digest length를 뜻합니다.
-          </strong>{" "}
-          그 뒤에 실제 digest 32 bytes가 옵니다. 그래서 decoder는 format과 hash
-          algorithm을 바깥 설정으로 추측하지 않아도 됩니다.
-        </p>
-        <p>
-          문자열 맨 앞의 <code>b</code>는 binary CID를 base32로 표현했다는
-          multibase prefix입니다. Binary CID의 첫 field는 <code>0x01</code>이지
-          <code>b</code>가 아닙니다. 같은 binary CID를 다른 허용 multibase로
-          표현하면 문자열은 달라도 content address의 binary 값은 같습니다.
-        </p>
-      </div>
       <div className="not-prose my-8">
         <CIDStructViz />
       </div>
+      <div className="prose prose-neutral max-w-none dark:prose-invert">
+        <p>
+          <strong>raw 형식의 hello에 붙인 CID를 열면 <code>01 55 12 20</code>이 나온다. 차례로 버전 CIDv1, 코덱 raw, 알고리즘 sha2-256, 해시값 길이 32바이트를 뜻한다.</strong>{" "}
+          그 뒤에 실제 해시값 32바이트가 이어진다. 이 정보를 읽으면 외부 설정 없이도 바이트의 형식과 해시 알고리즘을 알 수 있다.
+        </p>
+        <p>
+          문자열 첫 글자 <code>b</code>는 이진 CID를 base32로 표현했다는 멀티베이스(multibase) 접두사다. 이진 CID 자체는 <code>0x01</code>로 시작한다. 같은 이진 CID를 허용된 다른 멀티베이스로 적으면 문자열은 달라져도 주소의 이진 값은 같다.
+        </p>
+      </div>
       <ExplainedFormula
-        question="Binary CIDv1 안에서 codec과 hash 정보는 어떻게 이어질까요?"
-        idea="작은 정수 field는 minimal unsigned varint로 쓰고, multihash는 hash algorithm code·digest byte 수·digest를 연달아 둡니다."
+        question="이진 CIDv1에서 코덱과 해시 정보는 어떤 순서로 나올까?"
+        idea="작은 정수는 부호 없는 가변 길이 정수(varint)로 최대한 짧게 적는다. 멀티해시는 해시 알고리즘 코드, 해시값의 바이트 수, 해시값 순서로 이어진다."
         formula={String.raw`\begin{aligned}
 \mathrm{CIDv1}_{bin} &= \operatorname{varint}(1)\,\|\,\operatorname{varint}(codec)\,\|\,mh,\\
 mh &= \operatorname{varint}(hcode)\,\|\,\operatorname{varint}(|d|)\,\|\,d.
 \end{aligned}`}
+        mobileFormula={String.raw`\begin{aligned}
+\mathrm{CIDv1}_{bin}&=\operatorname{varint}(1)\\
+&\quad\|\,\operatorname{varint}(codec)\\
+&\quad\|\,mh,\\
+mh&=\operatorname{varint}(hcode)\\
+&\quad\|\,\operatorname{varint}(|d|)\\
+&\quad\|\,d.
+\end{aligned}`}
         annotatedFormula={String.raw`\begin{aligned}
-\mathrm{CIDv1}_{bin} &= \underbrace{\operatorname{varint}(1)}_{\text{CIDv1}}\,\|\,\underbrace{\operatorname{varint}(codec)}_{\text{content 형식}}\,\|\,\underbrace{mh}_{\text{self-describing hash}},\\
-mh &= \underbrace{\operatorname{varint}(hcode)}_{\text{hash algorithm}}\,\|\,\underbrace{\operatorname{varint}(|d|)}_{\text{digest byte 수}}\,\|\,\underbrace{d}_{\text{digest bytes}}.
+\mathrm{CIDv1}_{bin} &= \underbrace{\operatorname{varint}(1)}_{\text{CIDv1}}\,\|\,\underbrace{\operatorname{varint}(codec)}_{\text{내용 형식}}\\ &\quad\|\,\underbrace{mh}_{\text{멀티해시}},\\
+mh &= \underbrace{\operatorname{varint}(hcode)}_{\text{알고리즘}}\,\|\,\underbrace{\operatorname{varint}(|d|)}_{\text{길이}}\\ &\quad\|\,\underbrace{d}_{\text{해시값}}.
 \end{aligned}`}
         operations={[
           {
             expression: String.raw`\operatorname{varint}(1)`,
             annotation: [
-              "첫 minimal varint가 1이면 CIDv1입니다",
-              "raw hello에서는 한 byte 0x01입니다",
+              "최소 길이로 적은 첫 정수가 1이면 CIDv1이다",
+              "raw 형식의 hello에서는 한 바이트인 0x01이다",
             ],
           },
           {
             expression: String.raw`\operatorname{varint}(codec)`,
             annotation: [
-              "Digest가 가리키는 content 형식을 식별합니다",
-              "raw codec code는 0x55입니다",
+              "해시값이 가리키는 내용의 형식을 읽는다",
+              "raw 코덱의 코드는 0x55다",
             ],
           },
           {
             expression: String.raw`\operatorname{varint}(hcode)\,\|\,\operatorname{varint}(|d|)`,
             annotation: [
-              "0x12는 sha2-256 algorithm code입니다",
-              "0x20은 뒤 digest가 32 bytes라는 뜻입니다",
+              "0x12는 sha2-256 알고리즘의 코드다",
+              "0x20은 뒤에 해시값 32바이트가 온다는 뜻이다",
             ],
           },
           {
             expression: String.raw`\operatorname{varint}(|d|)\,\|\,d`,
             annotation: [
-              "선언한 길이만큼 digest를 정확히 읽습니다",
-              "Truncated input이나 남는 trailing bytes를 거부합니다",
+              "지정한 길이만큼 해시값을 읽는다",
+              "바이트가 모자라거나 뒤에 남으면 거부한다",
             ],
           },
         ]}
         terms={[
           {
             symbol: "codec",
-            name: "Content multicodec",
-            description: "raw·dag-pb·dag-cbor처럼 bytes의 해석 format입니다.",
+            name: "내용 형식 코드",
+            description: "raw, dag-pb, dag-cbor 등 바이트를 읽는 형식이다.",
           },
           {
             symbol: "hcode",
-            name: "Hash function code",
-            description: "sha2-256 등 digest를 계산한 algorithm의 code입니다.",
+            name: "해시 함수 코드",
+            description: "sha2-256처럼 해시값을 구할 때 쓴 알고리즘의 코드다.",
           },
           {
             symbol: "|d|",
-            name: "Digest length",
-            description: "뒤따르는 digest의 정확한 byte 수입니다.",
+            name: "해시값 길이",
+            description: "뒤따르는 해시값의 바이트 수다.",
           },
           {
             symbol: "d",
-            name: "Digest bytes",
-            description: "Content bytes를 hash한 실제 결과입니다.",
+            name: "해시값",
+            description: "원본 바이트를 해시 함수에 넣어 얻은 값이다.",
           },
         ]}
         assumptions={[
-          "각 varint는 최소 길이로 인코딩해야 하며 overlong representation은 거부합니다.",
-          "Content codec은 bytes의 형식을 식별하지만 그 schema의 의미상 유효성까지 보장하지 않습니다.",
-          "CIDv0은 정확한 34-byte sha2-256 multihash와 implicit dag-pb를 쓰는 제한된 legacy form입니다.",
+          "각 가변 길이 정수는 최소 길이로 적어야 한다. 더 길게 적은 값은 거부한다.",
+          "코덱으로 바이트의 형식을 알 수 있지만 내용이 스키마가 정한 의미에 맞는지까지 보장하지는 않는다.",
+          "이전 버전인 CIDv0은 길이가 정확히 34바이트인 sha2-256 멀티해시를 쓰며 코덱은 따로 적지 않아도 dag-pb로 정해져 있다.",
         ]}
-        interpretation="Raw hello는 01 | 55 | 12 | 20 | 2cf24dba…38b9824로 분해됩니다. 즉 앞 네 표지는 4 bytes이고 뒤 digest는 32 bytes여서 binary CIDv1 전체는 36 bytes입니다."
+        interpretation="raw 형식의 hello에 붙인 주소를 나누면 01 | 55 | 12 | 20 | 2cf24dba…38b9824다. 앞의 네 표지 4바이트와 뒤의 해시값 32바이트를 더하면 이진 CIDv1 전체는 36바이트다."
       />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <AlgorithmBlock
-          title="bafk…4yeq를 strict하게 읽는 순서"
+          title="bafk…4yeq를 규격에 맞게 읽는 순서"
           input={[
-            "CID string bafkreibm6jg3…hc4yeq",
-            "multibase·multicodec·multihash registry",
+            "CID 문자열 bafkreibm6jg3…hc4yeq",
+            "multibase·multicodec·multihash 등록표",
           ]}
           steps={[
             {
               code: "prefix 'b' → base32_decode(rest)",
-              note: "Multibase는 문자열을 binary CID로 되돌리는 바깥 표현입니다.",
+              note: "멀티베이스 접두사로 문자열을 이진 CID로 되돌리는 방법을 정한다.",
             },
             {
               code: "read_minimal_varint() == 0x01",
-              note: "CIDv1만 허용하고 예약 version·overlong varint를 거부합니다.",
+              note: "이 예에서는 CIDv1만 받는다. 예약된 버전과 필요 이상으로 길게 적은 정수는 거부한다.",
             },
             {
               code: "codec = read_minimal_varint()  // 0x55 raw",
-              note: "Hash 대상 bytes를 어떤 content format으로 읽을지 정합니다.",
+              note: "해시 함수에 넣은 바이트를 어떤 형식으로 읽을지 정한다.",
             },
             {
               code: "hcode=0x12; digest_len=0x20",
-              note: "Sha2-256 digest 32 bytes가 이어져야 합니다.",
+              note: "sha2-256 해시값 32바이트가 이어져야 한다.",
             },
             {
               code: "digest = read_exact(32); require_eof()",
-              note: "부족한 digest와 뒤에 남은 bytes를 모두 거부합니다.",
+              note: "해시값이 짧거나 읽은 뒤에 바이트가 남으면 거부한다.",
             },
           ]}
           output="CIDv1(raw, sha2-256, 2cf24dba…38b9824)"
         />
         <p>
-          Strict decoding이 필요한 이유는 같은 identifier를 여러 byte 표현으로
-          만들지 않기 위해서입니다. Decoder가 overlong varint나 trailing bytes를
-          눈감아 주면 cache key, signature 대상, equality 판정이 구현마다 달라질
-          수 있습니다.
+          한 식별자의 바이트 표현을 하나로 정하려면 해석 규칙을 엄격히 지켜야 한다. 필요 이상으로 긴 가변 길이 정수나 끝에 남는 바이트까지 허용하면 구현에 따라 캐시 키나 서명할 데이터가 달라질 수 있다. 두 주소가 같은지 판단한 결과도 달라진다.
         </p>
       </div>
     </section>

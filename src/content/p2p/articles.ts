@@ -53,13 +53,13 @@ export const p2pArticles: Article[] = [
   },
   {
     slug: "content-addressing",
-    title: "Content Addressing: hello에서 최신 project root까지",
+    title: "hello의 내용 주소에서 프로젝트의 최신 버전까지",
     subcategory: "p2p-ipfs",
     sections: [
-      { id: "overview", title: "어디가 아니라 어떤 bytes인가" },
-      { id: "cid", title: "hello CID를 field로 읽기" },
-      { id: "merkle-dag", title: "수정이 root까지 올라가는 길" },
-      { id: "resolution", title: "최신 root를 가리키는 이름" },
+      { id: "overview", title: "받은 파일이 요청한 hello와 같은지 어떻게 알까?" },
+      { id: "cid", title: "hello의 CID에서 01 55 12 20은 무엇을 뜻할까?" },
+      { id: "merkle-dag", title: "lib.rs를 고치면 왜 프로젝트의 주소까지 바뀔까?" },
+      { id: "resolution", title: "프로젝트 이름은 그대로 두고 새 루트는 어떻게 찾을까?" },
     ],
     component: () => import("@/pages/articles/p2p/content-addressing"),
   },

@@ -5,14 +5,14 @@ export const institutionsArticles: Article[] = [
     slug: "insurance-risk-pooling",
     title: "보험은 작은 보험료를 모아 큰 손실을 나누지만 모든 위험을 없애지는 못한다",
     subcategory: "institutions-risk",
-    sections: [{"id": "overview", "title": "S · 혼자 감당하기 어려운 손실을 어떻게 나눌까요"}, {"id": "black-box", "title": "B · 가입자가 내고 운영자가 모아 사고를 당한 사람에게 줍니다"}, {"id": "case", "title": "0 · 1천 명의 10만 원이 20명의 300만 원을 지급합니다"}, {"id": "picture", "title": "1 · 손실이 생겼다는 사실과 계약이 지급한다는 판단은 다릅니다"}, {"id": "need", "title": "2 · 모든 비용을 대신 내주면 가입과 행동도 바뀝니다"}, {"id": "names", "title": "3 · 위험 풀·면책·한도를 구분합니다"}, {"id": "mechanism", "title": "4 · 300만 원 손실에서 지급 230만 원과 부담 70만 원이 갈립니다"}, {"id": "source", "title": "5 · NAIC의 계약 설명은 보장된 사건을 기준으로 지급합니다"}, {"id": "comparison", "title": "6 · 미국의 일반 주택보험과 홍수보험은 보장 범위가 다릅니다"}, {"id": "limits", "title": "7 · 동시에 500명이 손해를 입으면 인원수만으로 버틸 수 없습니다"}],
+    sections: [{"id": "overview", "title": "S · 혼자 감당하기 어려운 손실을 어떻게 나눌까?"}, {"id": "black-box", "title": "B · 가입자가 낸 돈을 모아 사고가 났을 때 지급한다"}, {"id": "case", "title": "0 · 1천 명이 10만 원씩 내고 20명이 300만 원씩 받는다"}, {"id": "picture", "title": "1 · 사고가 나면 어떤 계약에서 돈을 받을 수 있을까?"}, {"id": "need", "title": "2 · 보장 범위가 달라지면 가입할 사람과 가입 뒤 행동도 바뀐다"}, {"id": "names", "title": "3 · 보험료와 보험금, 면책과 한도, 자기부담금"}, {"id": "mechanism", "title": "4 · 손실 300만 원을 보험금 230만 원과 본인 부담 70만 원으로 나눈다"}, {"id": "source", "title": "5 · NAIC가 설명하는 보험의 출발점은 계약이다"}, {"id": "comparison", "title": "6 · 미국의 일반 주택보험과 홍수보험이 보장하는 범위"}, {"id": "limits", "title": "7 · 500명이 동시에 손해를 입으면 모은 돈으로 충분할까?"}],
     component: () => import("@/pages/articles/institutions/insurance-risk-pooling"),
   },
   {
     slug: "healthcare-payment-systems",
     title: "의료비는 환자·보험자·정부·병원 사이를 돌아서 움직인다",
     subcategory: "institutions-risk",
-    sections: [{"id": "overview", "title": "S · 진료실에서 낸 돈 밖에도 비용을 낸 사람이 있습니다"}, {"id": "black-box", "title": "B · 미리 모은 돈과 창구에서 낸 돈이 병원에서 합쳐집니다"}, {"id": "case", "title": "0 · 10만 원 진료에서 환자 2만 원과 다른 지급 8만 원이 합쳐집니다"}, {"id": "picture", "title": "1 · 지급자는 보장 대상과 가격을 확인합니다"}, {"id": "need", "title": "2 · 아픈 시점의 소득만으로 치료비를 감당하기 어렵습니다"}, {"id": "names", "title": "3 · 재원 조달·위험 풀·구매라는 세 기능입니다"}, {"id": "mechanism", "title": "4 · 건수로 주는 돈과 묶어서 주는 돈은 다른 선택을 만듭니다"}, {"id": "source", "title": "5 · WHO의 위험 공유 목적을 8만 원에 적용합니다"}, {"id": "comparison", "title": "6 · 한국·잉글랜드·미국의 지급 규칙은 적용 범위부터 다릅니다"}, {"id": "limits", "title": "7 · 비용을 줄였을 때 대기와 건강 결과도 확인합니다"}],
+    sections: [{"id": "overview", "title": "S · 창구에서 2만 원을 냈다면 병원은 얼마를 받았을까?"}, {"id": "black-box", "title": "B · 미리 모은 돈과 창구에서 낸 돈이 병원에서 합쳐진다"}, {"id": "case", "title": "0 · 진료비 10만 원 중 환자가 2만 원, 공동 재원이 8만 원을 낸다"}, {"id": "picture", "title": "1 · 청구를 받으면 자격과 보장 대상, 가격을 확인한다"}, {"id": "need", "title": "2 · 아프면 치료비가 늘고 일해서 버는 돈은 줄 수 있다"}, {"id": "names", "title": "3 · 의료 재정의 세 가지 기능은 재원 조달, 위험 풀 형성, 구매다"}, {"id": "mechanism", "title": "4 · 건별 지급과 묶음 지급은 같은 두 번의 진료를 어떻게 셀까?"}, {"id": "source", "title": "5 · WHO가 말하는 위험 공유와 진료비 8만 원의 출처"}, {"id": "comparison", "title": "6 · 한국과 잉글랜드, 미국에서 지급 규칙을 적용하는 범위"}, {"id": "limits", "title": "7 · 비용이 줄었을 때 대기 시간과 건강은 어떻게 달라졌을까?"}],
     component: () => import("@/pages/articles/institutions/healthcare-payment-systems"),
   },
   {

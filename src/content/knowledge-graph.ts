@@ -9549,7 +9549,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Content-address integrity",
     definition:
-      "Canonical encoded bytes의 cryptographic digest를 주소로 삼고 수신 bytes를 다시 hash해 같은 digest인지 확인하는 무결성 방법이며 availability·publisher identity·semantic safety는 별도 문제입니다.",
+      "표준 방식으로 인코딩한 바이트의 암호학적 해시값을 주소에 넣는다. 받은 바이트의 해시값을 다시 구해 무결성을 확인하되 가용성, 게시자 신원, 내용의 안전성은 따로 확인한다.",
     canonicalHref: "/cs/p2p/content-addressing#overview",
   },
   "cidv1-self-describing-format": {
@@ -9558,7 +9558,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "CIDv1 self-describing format",
     definition:
-      "Version·content multicodec·hash algorithm code·digest length·digest를 minimal varint와 multihash로 담고 text 표현에는 multibase prefix를 더하는 typed content-address format입니다.",
+      "버전, 내용 형식 코드, 해시 알고리즘 코드, 해시값 길이와 해시값을 담은 내용 주소 형식이다. 정수는 최소 길이로 적고 해시 정보는 멀티해시로 묶는다. 문자열에는 멀티베이스 접두사를 붙인다.",
     canonicalHref: "/cs/p2p/content-addressing#cid",
   },
   "merkle-dag-root-commitment": {
@@ -9567,7 +9567,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Merkle DAG root commitment",
     definition:
-      "Child CID를 parent의 canonical bytes에 link로 넣고 다시 CID를 계산해 leaf 변경이 ancestor와 root까지 전파되도록 하는 content-addressed DAG 구조입니다.",
+      "상위 블록을 표준 방식으로 인코딩할 때 하위 블록의 CID를 링크로 넣어 다시 주소를 구하는 방향성 비순환 그래프다. 맨 아래 블록이 바뀌면 그 위의 블록을 거쳐 루트의 주소까지 바뀐다.",
     canonicalHref: "/cs/p2p/content-addressing#merkle-dag",
   },
   "mutable-content-name-resolution": {
@@ -9576,7 +9576,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Mutable content-name resolution",
     definition:
-      "변경 때마다 새 CID가 생기는 immutable content 위에 signed IPNS record나 DNSLink를 두어 안정된 name을 최신 path로 해석하고 authority·sequence·validity·cache freshness를 검증하는 방법입니다.",
+      "내용이 바뀔 때마다 새 CID가 생겨도 서명한 IPNS 레코드나 DNSLink를 통해 같은 이름으로 최신 경로를 찾는 방법이다. 갱신 권한과 캐시의 최신 여부를 확인하고 IPNS에서는 순번과 유효 기간도 살핀다.",
     canonicalHref: "/cs/p2p/content-addressing#resolution",
   },
   "smr-deterministic-transition": {
@@ -30799,7 +30799,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "분산을 위험의 대리 지표로 쓰는 선택",
     aliases: ["변동성", "volatility"],
     definition:
-      "수익률의 흩어짐을 재는 통계량인 분산·표준편차를 그대로 투자 위험의 척도로 삼는 선택입니다. 계산이 단순하고 조합할 때 더해진다는 장점이 있지만, 투자자가 실제로 두려워하는 하방과 반가운 상방을 같은 위험으로 센다는 한계를 처음부터 안고 갑니다.",
+      "분산과 표준편차로 수익률의 변동을 재면 비중과 공분산을 이용해 조합의 위험을 계산할 수 있다. 다만 평균보다 높을 때와 낮을 때를 같은 위험으로 세므로 손실에만 관심이 있을 때에는 한계가 있다.",
     canonicalHref: "/finance/risk/risk-diversification-and-pricing#measuring-risk",
   },
   "covariance-correlation": {
@@ -30809,7 +30809,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "공분산과 상관계수",
     aliases: ["상관", "correlation", "covariance"],
     definition:
-      "두 자산이 평균에서 같은 방향으로 벗어나는 경향을 잰 값이며, 두 표준편차로 정규화해 −1에서 1 사이로 만든 것이 상관계수입니다. 분산투자로 줄일 수 있는 몫의 크기를 이 값이 정합니다.",
+      "두 자산이 평균에서 같은 방향으로 벗어나는 경향을 잰 값이며, 두 표준편차로 정규화해 −1에서 1 사이로 만든 것이 상관계수다. 분산투자로 줄일 수 있는 몫의 크기를 이 값이 정한다.",
     canonicalHref: "/finance/risk/risk-diversification-and-pricing#covariance",
   },
   "portfolio-variance": {
@@ -30819,7 +30819,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "포트폴리오 분산",
     aliases: ["분산투자", "diversification"],
     definition:
-      "각 자산의 분산이 비중 제곱만큼 기여하고 쌍마다 공분산 항이 더해지는 합입니다. 자산 수를 균등하게 늘리면 개별 분산 항은 1/N로 사라지고 평균 공분산만 남으므로, 분산투자의 이익은 개수가 아니라 상관에서 나옵니다.",
+      "각 자산의 분산에 비중의 제곱을 곱하고 자산 쌍마다 공분산에 두 비중을 곱해 더한 값이다. 같은 비중으로 담으면 개별 분산 항의 합은 평균 분산의 1/N이다. 평균 공분산이 안정적이면 자산 수를 늘릴 때 전체 분산은 그 값에 가까워진다.",
     canonicalHref: "/finance/risk/risk-diversification-and-pricing#many-assets",
   },
   "diversifiable-risk": {
@@ -30829,7 +30829,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "분산 가능 위험 · 비체계적 위험",
     aliases: ["고유 위험", "idiosyncratic risk"],
     definition:
-      "그 자산에만 생기는 일에서 오는 변동으로, 서로 다른 자산을 담으면 방향이 엇갈려 상쇄됩니다. 없앨 수 있는 위험을 계속 지는 것은 선택이므로 시장이 대가를 지불하지 않습니다.",
+      "한 회사에만 생기는 사건처럼 서로 다른 자산을 섞으면 줄어드는 변동이다. 비용 없이 분산할 수 있다고 보는 CAPM에서는 이 위험에 따로 대가를 매기지 않는다.",
     canonicalHref: "/finance/risk/risk-diversification-and-pricing#systematic-risk",
   },
   "systematic-risk": {
@@ -30839,7 +30839,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "체계적 위험",
     aliases: ["시장 위험", "systematic risk", "분산 불가능 위험"],
     definition:
-      "모든 자산에 함께 오는 변동으로, 자산 수를 아무리 늘려도 평균 공분산만큼 남습니다. 누구도 피할 수 없으므로 이 부분에만 보상이 붙고, 기대 수익률은 총 변동성이 아니라 이 몫에 비례합니다.",
+      "시장 전체와 함께 움직여 분산한 뒤에도 남는 위험이다. 균등 비중 사례에서 평균 공분산이 안정적이면 포트폴리오 분산은 그 값에 가까워진다. CAPM의 기대 초과수익률은 시장 위험에 대한 민감도에 비례한다.",
     canonicalHref: "/finance/risk/risk-diversification-and-pricing#systematic-risk",
   },
   "beta-coefficient": {
@@ -30849,7 +30849,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Beta · 베타",
     aliases: ["시장 민감도", "β"],
     definition:
-      "자산 수익률과 시장 수익률의 공분산을 시장 분산으로 나눈 값으로, 시장이 움직일 때 이 자산이 함께 움직이는 정도입니다. 정의상 시장의 베타가 1이 되며, 관측값이 아니라 기간·지수·주기에 따라 달라지는 추정값입니다.",
+      "자산 수익률과 시장 수익률의 공분산을 시장 분산으로 나눈 값으로, 시장이 움직일 때 이 자산이 함께 움직이는 정도이다. 정의상 시장의 베타가 1이 되며, 관측값이 아니라 기간·지수·주기에 따라 달라지는 추정값이다.",
     canonicalHref: "/finance/risk/risk-diversification-and-pricing#capm",
   },
   "capm-required-return": {
@@ -30859,7 +30859,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "CAPM 요구 수익률",
     aliases: ["자본자산가격결정모형", "CAPM", "증권시장선"],
     definition:
-      "무위험 수익률에 베타만큼의 시장 위험 프리미엄을 더해 요구 수익률을 정하는 관계입니다. 개별 자산의 총 변동이 아니라 시장과 겹치는 부분만 값이 매겨진다는 점이 핵심이며, 균형에서 성립할 관계이지 실제 수익률의 예측이 아닙니다.",
+      "무위험 수익률에 베타만큼의 시장 위험 프리미엄을 더해 요구 수익률을 정하는 관계이다. 개별 자산의 총 변동이 아니라 시장과 겹치는 부분만 값이 매겨진다는 점이 핵심이며, 균형에서 성립할 관계이지 실제 수익률의 예측이 아니다.",
     canonicalHref: "/finance/risk/risk-diversification-and-pricing#capm",
   },
   "bank-failure-externality": {
@@ -30869,7 +30869,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "은행 실패의 외부효과",
     aliases: ["전염", "contagion", "시스템 리스크"],
     definition:
-      "한 은행의 손실이 미결제 익스포저·급매·예상이라는 세 경로로 다른 기관에 옮겨 가는 성질입니다. 결정은 그 은행이 하는데 비용의 일부를 다른 곳이 치르므로, 각자에게 맡기면 사회가 원하는 만큼 자본이 쌓이지 않습니다.",
+      "한 은행의 손실이 미결제 익스포저·급매·예상이라는 세 경로로 다른 기관에 옮겨 가는 성질이다. 결정은 그 은행이 하는데 비용의 일부를 다른 곳이 치르므로, 각자에게 맡기면 사회가 원하는 만큼 자본이 쌓이지 않는다.",
     canonicalHref: "/finance/risk/capital-requirements-and-systemic-risk#why-regulate",
   },
   "loss-absorbing-capital": {
@@ -30879,7 +30879,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "손실흡수 자본",
     aliases: ["규제 자본", "자본의 질", "완충자본"],
     definition:
-      "자산 가치가 깎일 때 예금자보다 먼저 깎이기로 되어 있는 층입니다. 쌓아 둔 현금이 아니라 손실을 받는 순서이므로, 먼저 깎이도록 설계된 항목만 완충재로 인정됩니다.",
+      "자산 가치가 깎일 때 예금자보다 먼저 깎이기로 되어 있는 층이다. 쌓아 둔 현금이 아니라 손실을 받는 순서이므로, 먼저 깎이도록 설계된 항목만 완충재로 인정된다.",
     canonicalHref: "/finance/risk/capital-requirements-and-systemic-risk#loss-absorption",
   },
   "risk-weighted-assets": {
@@ -30889,7 +30889,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Risk-weighted assets · 위험가중자산",
     aliases: ["RWA", "위험 가중치"],
     definition:
-      "자산마다 위험 가중치를 곱해 더한 값으로, 자본 요구를 규모가 아니라 위험에 비례하게 만드는 분모입니다. 가중치가 실제 위험보다 낮게 매겨지면 분모가 작아져 비율만 높아진다는 취약점을 함께 갖습니다.",
+      "자산별 금액에 위험 가중치를 곱해 더한 값으로 위험 기준 자본비율의 분모다. 가중치가 실제 위험을 작게 나타내면 분모가 줄어 비율만 높아 보일 수 있다.",
     canonicalHref: "/finance/risk/capital-requirements-and-systemic-risk#rwa",
   },
   "capital-adequacy-ratio": {
@@ -30899,7 +30899,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Capital adequacy ratio · 자기자본비율",
     aliases: ["BIS 비율", "CAR"],
     definition:
-      "손실흡수 자본을 위험가중자산으로 나눈 비율이며 규제의 주된 판정 기준입니다. 자산 대비가 아니라 위험 대비 비율이므로, 값이 높다는 것과 안전하다는 것은 가중치가 옳을 때만 같은 말입니다.",
+      "규제 자본을 위험가중자산으로 나눈 비율이다. 가중치가 실제 위험을 낮게 나타내는 경우가 있어 이 값만으로는 은행의 안전을 보장할 수 없다.",
     canonicalHref: "/finance/risk/capital-requirements-and-systemic-risk#rwa",
   },
   "leverage-ratio-backstop": {
@@ -30909,7 +30909,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "단순 레버리지 비율 바닥",
     aliases: ["레버리지 비율", "leverage ratio"],
     definition:
-      "위험 가중치를 전혀 쓰지 않고 자본을 총 익스포저로 나눈 비율을 최저 기준으로 함께 두는 장치입니다. 가중치를 낮은 쪽으로 옮겨 분모를 줄이는 우회를 막으려는 설계이며, 두 기준 가운데 더 까다로운 쪽이 실제 제약이 됩니다.",
+      "위험 가중치를 쓰지 않고 기본자본을 총 익스포저로 나눈 레버리지 비율에도 최저 기준을 두는 장치다. 위험 가중치가 낮아져도 총 익스포저가 같으면 기준이 그대로여서 위험 기준 자본비율을 보완한다.",
     canonicalHref: "/finance/risk/capital-requirements-and-systemic-risk#gaming-the-weights",
   },
   "liquidity-requirement": {
@@ -30919,7 +30919,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "유동성 규제",
     aliases: ["유동성커버리지비율", "LCR", "순안정자금조달비율", "NSFR"],
     definition:
-      "짧은 기간에 빠져나갈 자금을 추정해 그만큼 빨리 현금화되는 자산을 보유하게 하고 조달이 단기에 쏠리지 않게 하는 요건입니다. 손실을 견디는 자본 규제와 달리 오늘 지급할 수 있는지를 다루므로 막는 실패가 다릅니다.",
+      "짧은 기간에 빠져나갈 자금을 추정해 그만큼 빨리 현금화되는 자산을 보유하게 하고 조달이 단기에 쏠리지 않게 하는 요건이다. 손실을 견디는 자본 규제와 달리 오늘 지급할 수 있는지를 다루므로 막는 실패가 다르다.",
     canonicalHref: "/finance/risk/capital-requirements-and-systemic-risk#two-axes",
   },
   "regulatory-procyclicality": {
@@ -30929,7 +30929,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "규제의 경기순응성",
     aliases: ["경기순응성", "procyclicality", "경기대응 완충자본"],
     definition:
-      "경기가 나빠지면 자본이 줄고 위험 가중치가 올라 비율이 양쪽에서 나빠지므로, 대출을 줄이거나 자산을 팔아 경기를 더 악화시키는 되먹임입니다. 좋을 때 완충자본을 더 쌓게 했다가 나쁠 때 풀어 주는 장치가 이 되먹임에 대응합니다.",
+      "불황에 은행의 자본이 줄고 위험가중자산이 늘어나면 자본비율을 맞추려는 대출 축소와 자산 매각이 경기를 더 위축시킬 수 있다. 경기대응 완충자본을 더 쌓게 하거나 추가 요건을 낮추는 방식으로 이를 완화한다.",
     canonicalHref: "/finance/risk/capital-requirements-and-systemic-risk#boundary",
   },
   "collective-decision": {
@@ -35239,7 +35239,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     "kind": "concept",
     "domain": "economics",
     "label": "증거금의 현금 시점",
-    "definition": "최종 헤지 손익을 실현하기 전에 시가 변동으로 현금이나 담보를 먼저 요구받는 시간차입니다.",
+    "definition": "최종 헤지 손익을 실현하기 전에 가격 변동으로 현금이나 담보를 먼저 내야 하는 시간 차이다.",
     "canonicalHref": "/finance/risk/margin-collateral-and-leverage#comparison"
   },
   "funding-market-liquidity-loop": {
@@ -35247,7 +35247,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     "kind": "concept",
     "domain": "economics",
     "label": "자금·시장 유동성의 되먹임",
-    "definition": "자금 부족으로 자산을 팔면 거래가격이 떨어지고 담보 가치가 줄어 다시 자금 부족이 심해지는 연결입니다.",
+    "definition": "자금 부족으로 자산을 급히 팔아 가격이 떨어지면 담보 가치도 줄어 자금 부족이 더 심해질 수 있다.",
     "canonicalHref": "/finance/risk/margin-collateral-and-leverage#limits"
   },
   "currency-mismatch-balance-sheet": {
@@ -35298,12 +35298,12 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     "definition": "가격과 별도로 확인할 기록을 미리 정한다. 이야기가 맞으려면 매출과 실제 회수한 돈, 예산 집행액, 제품을 쓰기 시작한 고객 수가 어떻게 달라져야 할까?",
     "canonicalHref": "/finance/macro/narratives-and-market-regimes#limits"
   },
-  "insurance-risk-pool": {"id": "insurance-risk-pool", "kind": "concept", "domain": "economics", "label": "보험 위험 풀", "definition": "다수의 보험료를 모아 약정한 사고가 생긴 일부 가입자에게 지급하는 공동 장부입니다.", "canonicalHref": "/economics/institutions/insurance-risk-pooling#mechanism"},
-  "insurance-exclusion-limit": {"id": "insurance-exclusion-limit", "kind": "concept", "domain": "economics", "label": "보험의 면책과 한도", "definition": "보험 계약이 어떤 사건에 얼마까지 언제 지급하는지 정하는 경계로, 가입자의 잔여 위험을 결정합니다.", "canonicalHref": "/economics/institutions/insurance-risk-pooling#comparison"},
-  "correlated-insurance-loss": {"id": "correlated-insurance-loss", "kind": "concept", "domain": "economics", "label": "동시 사고의 위험", "definition": "많은 가입자가 같은 충격으로 함께 손해를 입어 위험을 풀 안에서 나누는 효과가 약해지는 상황입니다.", "canonicalHref": "/economics/institutions/insurance-risk-pooling#limits"},
-  "health-financing-three-functions": {"id": "health-financing-three-functions", "kind": "concept", "domain": "economics", "label": "의료 재정의 세 기능", "definition": "재원 조달, 위험 풀 형성, 의료 서비스 구매를 서로 다른 결정으로 나누어 의료제도를 비교하는 틀입니다.", "canonicalHref": "/economics/institutions/healthcare-payment-systems#names"},
-  "provider-payment-incentive": {"id": "provider-payment-incentive", "kind": "concept", "domain": "economics", "label": "의료기관 지급 방식의 유인", "definition": "건별·정액·인두 등 지급 단위가 의료기관의 진료량·서비스 선택에 미치는 조건을 살피는 관점입니다.", "canonicalHref": "/economics/institutions/healthcare-payment-systems#comparison"},
-  "patient-price-vs-system-cost": {"id": "patient-price-vs-system-cost", "kind": "concept", "domain": "economics", "label": "환자 부담과 전체 의료비", "definition": "창구에서 환자가 낸 금액과 보험자·정부를 포함한 사회의 총지급액을 분리하는 장부입니다.", "canonicalHref": "/economics/institutions/healthcare-payment-systems#limits"},
+  "insurance-risk-pool": {"id": "insurance-risk-pool", "kind": "concept", "domain": "economics", "label": "보험 위험 풀", "definition": "여러 사람이 낸 보험료를 모아 약속한 사고를 당한 가입자에게 지급하는 공동 장부다.", "canonicalHref": "/economics/institutions/insurance-risk-pooling#mechanism"},
+  "insurance-exclusion-limit": {"id": "insurance-exclusion-limit", "kind": "concept", "domain": "economics", "label": "보험의 면책과 한도", "definition": "어떤 사건에 언제 얼마까지 지급하는지 정하는 계약 조건이다. 이 조건에 따라 가입자에게 남는 위험이 달라진다.", "canonicalHref": "/economics/institutions/insurance-risk-pooling#comparison"},
+  "correlated-insurance-loss": {"id": "correlated-insurance-loss", "kind": "concept", "domain": "economics", "label": "동시 사고의 위험", "definition": "한꺼번에 같은 충격을 받아 많은 가입자가 손해를 입으면 위험 풀 안에서 손실을 나누는 효과가 약해진다.", "canonicalHref": "/economics/institutions/insurance-risk-pooling#limits"},
+  "health-financing-three-functions": {"id": "health-financing-three-functions", "kind": "concept", "domain": "economics", "label": "의료 재정의 세 기능", "definition": "의료제도를 비교할 때 재원 조달과 위험 풀 형성, 의료 서비스 구매를 각각 다른 결정으로 나눠 본다.", "canonicalHref": "/economics/institutions/healthcare-payment-systems#names"},
+  "provider-payment-incentive": {"id": "provider-payment-incentive", "kind": "concept", "domain": "economics", "label": "의료기관 지급 방식의 유인", "definition": "건별 지급과 정액 지급, 인두제 등 지급 단위에 따라 의료기관이 진료량과 서비스를 어떻게 선택할지 살핀다.", "canonicalHref": "/economics/institutions/healthcare-payment-systems#comparison"},
+  "patient-price-vs-system-cost": {"id": "patient-price-vs-system-cost", "kind": "concept", "domain": "economics", "label": "환자 부담과 전체 의료비", "definition": "환자가 창구에서 내는 돈과 보험자나 정부의 몫까지 합한 총지급액을 구분하는 장부다.", "canonicalHref": "/economics/institutions/healthcare-payment-systems#limits"},
   "country-seven-ledgers": {"id": "country-seven-ledgers", "kind": "concept", "domain": "economics", "label": "국가의 일곱 장부", "definition": "정치·법, 예산, 생산, 대외 거래, 생활 서비스, 정보, 기대를 나눈 뒤 결정권·돈·위험을 잇는 비교 틀입니다.", "canonicalHref": "/economics/institutions/how-to-read-a-country#mechanism"},
   "country-data-comparability": {"id": "country-data-comparability", "kind": "concept", "domain": "economics", "label": "국가 통계의 비교 가능성", "definition": "관측 시점·가격 기준·통화·포함 지역이 같은지 확인한 뒤 숫자를 비교하는 조건입니다.", "canonicalHref": "/economics/institutions/how-to-read-a-country#comparison"},
   "country-hypothesis-test": {"id": "country-hypothesis-test", "kind": "concept", "domain": "economics", "label": "국가 이야기의 검증 질문", "definition": "나라에 관한 주장을 구체적 관측값과 대안 설명으로 바꾸어 검증하는 방법입니다.", "canonicalHref": "/economics/institutions/how-to-read-a-country#limits"},
@@ -35312,7 +35312,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     "kind": "concept",
     "domain": "economics",
     "label": "담보 여력",
-    "definition": "시가로 평가한 담보 가치에서 계약이 요구하는 유지 담보를 뺀 여유이며, 가격 하락이나 담보 할인율 변경 때 먼저 소진됩니다.",
+    "definition": "계약에서 인정한 담보 가치와 유지해야 할 담보액의 차이다. 가격이 내리거나 담보 할인율이 오르면 여유가 줄어든다.",
     "canonicalHref": "/finance/risk/margin-collateral-and-leverage#mechanism"
   },
   "grid-connection-constraint": {"id": "grid-connection-constraint", "kind": "concept", "domain": "economics", "label": "전력망 접속 제약", "definition": "발전이나 수요 설비가 있어도 연결 가능한 송배전 용량과 인허가가 부족하면 전기를 주고받지 못하는 조건입니다.", "canonicalHref": "/economics/infrastructure/electricity-grid-and-power#names"},
@@ -65268,28 +65268,28 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "content-address-integrity",
     relation: "prerequisite",
     reason:
-      "Content address가 가리키는 대상과 hash 입력은 codec으로 확정한 byte sequence다.",
+      "내용 주소가 가리키는 대상이자 해시 함수의 입력은 코덱으로 인코딩한 바이트열이다.",
   },
   {
     from: "content-address-integrity",
     to: "cidv1-self-describing-format",
     relation: "produces",
     reason:
-      "Digest만 저장하지 않고 version·codec·hash algorithm·length를 붙여 검증 가능한 typed identifier를 만듭니다.",
+      "해시값에 버전, 코덱, 해시 알고리즘과 길이를 붙이면 식별자에서 형식과 검증 방법을 알 수 있다.",
   },
   {
     from: "cidv1-self-describing-format",
     to: "merkle-dag-root-commitment",
     relation: "produces",
     reason:
-      "Child CID를 parent bytes에 포함해 leaf content 변경이 ancestor address와 root까지 전파되게 합니다.",
+      "상위 블록의 바이트에 하위 블록의 CID가 들어가므로 맨 아래 블록의 내용이 바뀌면 상위 블록과 루트의 주소까지 바뀐다.",
   },
   {
     from: "merkle-dag-root-commitment",
     to: "mutable-content-name-resolution",
     relation: "extends",
     reason:
-      "변경 때 새로 생기는 immutable root CID 위에 authority와 freshness가 있는 mutable pointer를 추가합니다.",
+      "내용이 바뀌면 새 루트 CID가 생긴다. 같은 이름이 가리키는 경로를 갱신할 때는 누가 바꿀 수 있는지와 어떤 경로가 최신인지 확인한다.",
   },
   {
     from: "distributed-process-message-execution",
@@ -65785,7 +65785,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "storage-proof-claim-decomposition",
     relation: "prerequisite",
     reason:
-      "Content digest가 byte identity를 고정해야 그 다음에 retrievability·replication·time-window 보관 주장을 분리할 수 있습니다.",
+      "해시값으로 바이트를 식별한 뒤에는 실제로 받을 수 있는지, 복제본이 있는지, 정해진 기간 동안 보관했다는 주장이 맞는지를 따로 살핀다.",
   },
   {
     from: "storage-proof-claim-decomposition",
@@ -65939,7 +65939,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cometbft-header-commitment-lag",
     relation: "prerequisite",
     reason:
-      "Canonical encoded field의 Merkle commitment로 block payload와 state receipt identity를 고정합니다.",
+      "표준 방식으로 인코딩한 필드들을 머클 구조로 묶어 블록의 내용과 상태 영수증을 식별한다.",
   },
   {
     from: "cometbft-wire-state-evidence-boundary",
@@ -76891,7 +76891,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "storacha-space-capability-receipt",
     relation: "prerequisite",
     reason:
-      "Authorized resource와 invocation이 다룰 content identity를 먼저 고정합니다.",
+      "권한을 부여한 자원과 그 권한을 행사할 때 다룰 내용을 먼저 식별한다.",
   },
   {
     from: "storacha-space-capability-receipt",
@@ -76926,7 +76926,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "ipfs-filecoin-identity-map-artifact",
     relation: "prerequisite",
     reason:
-      "UnixFS root·block identities가 CAR·piece mapping manifest의 content side를 구성합니다.",
+      "UnixFS 루트와 블록의 식별자는 CAR와 조각(piece)의 대응표에서 내용을 식별하는 데 쓰인다.",
   },
   {
     from: "kubo-provider-candidate-boundary",
@@ -87824,49 +87824,49 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "covariance-correlation",
     relation: "prerequisite",
     reason:
-      "한 자산이 자기 자신과 갖는 공분산이 곧 분산이므로, 분산을 먼저 정의해야 두 자산 사이의 공분산을 정규화할 수 있습니다.",
+      "한 자산이 자기 자신과 갖는 공분산이 곧 분산이므로, 분산을 먼저 정의해야 두 자산 사이의 공분산을 정규화할 수 있다.",
   },
   {
     from: "covariance-correlation",
     to: "portfolio-variance",
     relation: "prerequisite",
     reason:
-      "합친 것의 변동에서 각자의 몫 다음에 더해지는 항이 공분산이므로, 그 값이 있어야 포트폴리오 분산을 계산할 수 있습니다.",
+      "합친 것의 변동에서 각자의 몫 다음에 더해지는 항이 공분산이므로, 그 값이 있어야 포트폴리오 분산을 계산할 수 있다.",
   },
   {
     from: "portfolio-variance",
     to: "diversifiable-risk",
     relation: "produces",
     reason:
-      "자산 수를 늘릴 때 1/N로 줄어드는 항이 곧 분산 가능 위험이므로, 분해 자체가 이 개념을 만들어 냅니다.",
+      "같은 비중으로 종목 수를 늘리면 평균 분산에 곱하는 비율이 1/N로 작아진다. 분산 가능한 위험이 줄어드는 원리를 이 식으로 살핀다.",
   },
   {
     from: "portfolio-variance",
     to: "systematic-risk",
     relation: "produces",
     reason:
-      "같은 분해에서 평균 공분산으로 수렴해 남는 항이 체계적 위험의 정의가 됩니다.",
+      "평균 공분산이 안정적인 경우 포트폴리오 분산이 그 값에 가까워지는 예로 시장과 함께 움직이는 위험을 설명한다.",
   },
   {
     from: "diversifiable-risk",
     to: "systematic-risk",
     relation: "contrasts",
     reason:
-      "하나는 조합으로 없앨 수 있어 보상이 없고 다른 하나는 피할 수 없어 보상이 붙으므로, 가격이 매겨지는지 여부가 정반대입니다.",
+      "CAPM은 투자자가 나눠서 없앨 수 있는 위험과 시장에 공통으로 남는 위험을 구분해 후자에만 보상을 매긴다.",
   },
   {
     from: "systematic-risk",
     to: "beta-coefficient",
     relation: "produces",
     reason:
-      "피할 수 없는 위험에만 보상이 붙는다면 자산마다 그 위험을 얼마나 지고 있는지 재야 하고, 그 척도가 베타입니다.",
+      "피할 수 없는 위험에만 보상이 붙는다면 자산마다 그 위험을 얼마나 지고 있는지 재야 하고, 그 척도가 베타이다.",
   },
   {
     from: "beta-coefficient",
     to: "capm-required-return",
     relation: "prerequisite",
     reason:
-      "위험 한 단위의 가격에 곱할 수량이 베타이므로, 베타가 정의되어야 요구 수익률 식이 완성됩니다.",
+      "위험 한 단위의 가격에 곱할 수량이 베타이므로, 베타가 정의되어야 요구 수익률 식이 완성된다.",
   },
   {
     from: "capm-required-return",
@@ -87922,7 +87922,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "loss-absorbing-capital",
     relation: "produces",
     reason:
-      "비용의 일부를 남이 치르는 구조에서는 자율에 맡길 수 없으므로, 먼저 깎일 층을 미리 두껍게 쌓게 하는 요구가 나옵니다.",
+      "은행이 결정하고 다른 기관도 비용을 치르는 상황에 대비해 은행이 먼저 손실을 부담할 수 있도록 자본을 확보하게 한다.",
   },
   {
     from: "residual-claim",
@@ -87943,14 +87943,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "capital-adequacy-ratio",
     relation: "prerequisite",
     reason:
-      "분모가 위험으로 환산되어야 같은 비율을 요구해도 위험한 자산을 담은 은행이 더 많은 자본을 쌓게 됩니다.",
+      "분모가 위험으로 환산되어야 같은 비율을 요구해도 위험한 자산을 담은 은행이 더 많은 자본을 쌓게 된다.",
   },
   {
     from: "leverage-ratio-backstop",
     to: "risk-weighted-assets",
     relation: "constrains",
     reason:
-      "가중치를 낮은 쪽으로 옮겨 분모를 줄이는 우회가 가능하므로, 가중치를 쓰지 않는 바닥을 함께 두어 그 여지를 제한합니다.",
+      "위험가중자산의 가중치가 낮아져도 총 익스포저가 그대로라면 레버리지 비율의 기준은 달라지지 않는다.",
   },
   {
     from: "liquidity-requirement",
@@ -87964,21 +87964,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "loss-absorbing-capital",
     relation: "contrasts",
     reason:
-      "하나는 오늘 지급할 수 있는지를 다루고 다른 하나는 손실을 견딜 수 있는지를 다루므로, 막는 실패의 종류가 서로 다릅니다.",
+      "하나는 오늘 지급할 수 있는지를 다루고 다른 하나는 손실을 견딜 수 있는지를 다루므로, 막는 실패의 종류가 서로 다르다.",
   },
   {
     from: "capital-adequacy-ratio",
     to: "regulatory-procyclicality",
     relation: "produces",
     reason:
-      "분자와 분모가 경기에 같은 방향으로 반응하므로, 비율을 지키라는 요구 자체가 나쁠 때 더 강하게 조이는 되먹임을 만듭니다.",
+      "불황에는 분자인 자본이 줄고 분모인 위험가중자산이 커질 수 있다. 비율을 맞추려 대출을 줄이면 경기가 더 악화될 수 있다.",
   },
   {
     from: "covariance-correlation",
     to: "risk-weighted-assets",
     relation: "constrains",
     reason:
-      "가중치를 단순히 더하는 방식은 자산 간 상관을 명시적으로 다루지 않으므로, 위기에 상관이 올라가면 분모가 실제 위험을 과소평가합니다.",
+      "가중치를 단순 합산하면 자산 간 상관을 직접 반영하기 어렵다. 위기에 상관이 높아지면 자본비율의 분모가 실제 위험을 작게 나타낼 수 있다.",
   },
   {
     from: "collective-decision",
@@ -88034,7 +88034,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "bank-failure-externality",
     relation: "contrasts",
     reason:
-      "둘 다 결정한 쪽과 비용을 치르는 쪽이 어긋나는 구조이지만, 한쪽은 혜택이 새어 과소 공급되고 다른 쪽은 손실이 새어 과소 대비된다는 점에서 방향이 반대다.",
+      "한쪽에서는 혜택을 다른 사람도 누려 공급이 부족해지고 다른 쪽에서는 손실을 다른 기관도 부담해 대비가 부족해진다. 둘 다 결정을 내리는 쪽과 그 결과를 부담하는 쪽이 다르다.",
   },
   {
     from: "coercion-as-provision",
@@ -90084,7 +90084,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "bank-failure-externality",
     relation: "contrasts",
     reason:
-      "한 곳에서 자산을 파는 판단은 옳아도 모두 동시에 팔면 가격을 떨어뜨리는 급매가 되는 사례도 같은 구조다.",
+      "개별 은행이 자금을 마련하려 자산을 파는 행동도 여러 은행이 동시에 하면 가격이 내려가 모두의 손실을 키울 수 있다.",
   },
   {
     from: "efficiency-is-not-fairness",
@@ -92225,26 +92225,26 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   {"to": "swap-cashflow-exchange", "relation": "extends", "reason": "선도 계약에서 두 당사자가 주고받는 금액을 먼저 계산한 다음 스왑에서 여러 차례 현금이 오가는 경우로 넓힌다.", "from": "forward-futures-symmetric-payoff"},
   {"to": "cds-credit-protection", "relation": "produces", "reason": "스왑에서 주고받는 현금의 조건을 살펴보면 CDS에서 신용 사건이 왜 보상 지급의 기준인지 알 수 있다.", "from": "swap-cashflow-exchange"},
   {"to": "derivatives-notional-vs-exposure", "relation": "produces", "reason": "CDS에서 보상받을 금액을 구하면 명목원금과 실제 위험에 노출된 금액을 구분할 수 있다.", "from": "cds-credit-protection"},
-  {"to": "funding-market-liquidity-loop", "relation": "produces", "reason": "증거금의 현금 시점의 결과를 확인해야 자금·시장 유동성의 되먹임이 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "margin-liquidity-timing"},
+  {"to": "funding-market-liquidity-loop", "relation": "produces", "reason": "증거금 납부에 쓸 현금이 부족하면 자산을 급히 팔아야 할 수 있다. 그로 인한 가격 하락은 다른 투자자의 추가 납입 부담을 키운다.", "from": "margin-liquidity-timing"},
   {"to": "currency-mismatch-balance-sheet", "relation": "extends", "reason": "중앙은행의 대차대조표를 살핀 뒤 수입과 지출의 통화가 달라진 회사의 장부에 어떤 부담이 생기는지 본다.", "from": "central-bank-balance-sheet"},
   {"to": "global-funding-transmission", "relation": "produces", "reason": "통화가 달라 생긴 부담을 확인하면 국제 자금을 통해 정책이 회사에 어떤 영향을 줬는지 같은 사례에서 추적할 수 있다.", "from": "currency-mismatch-balance-sheet"},
   {"to": "policy-price-causality-boundary", "relation": "produces", "reason": "해외의 정책이 회사에 어떻게 전달되는지 추적한 뒤 가격 변화 중 어디까지 정책으로 설명할 수 있는지 살핀다.", "from": "global-funding-transmission"},
   {"to": "narrative-order-channel", "relation": "extends", "reason": "국제 자금을 통해 정책이 전달되는 사례에 이어 미래에 관한 이야기가 매매 주문으로 바뀌는 과정을 살핀다.", "from": "global-funding-transmission"},
   {"to": "reflexive-financing-loop", "relation": "produces", "reason": "투자자의 주문으로 가격이 달라지면 기업이 새 지분을 발행해 사업비를 모으는 조건도 달라질 수 있다.", "from": "narrative-order-channel"},
   {"to": "narrative-falsification-metrics", "relation": "produces", "reason": "모은 돈으로 사업을 벌인 뒤 실제로 들어온 현금을 조사하면 가격 밖에서 처음 전망을 점검할 수 있다.", "from": "reflexive-financing-loop"},
-  {"to": "insurance-risk-pool", "relation": "extends", "reason": "여러 위험의 합에서 분산을 보는 기준을 이 글의 보험 위험 풀 사례로 확장해 장부를 연결합니다.", "from": "portfolio-variance"},
-  {"to": "insurance-exclusion-limit", "relation": "produces", "reason": "보험 위험 풀의 결과를 확인해야 보험의 면책과 한도가 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "insurance-risk-pool"},
+  {"to": "insurance-risk-pool", "relation": "extends", "reason": "여러 보험 계약에서 생긴 손실을 합쳐 분산을 구할 때는 계약별 손실의 분산과 계약 간 손실의 공분산을 함께 본다.", "from": "portfolio-variance"},
+  {"to": "insurance-exclusion-limit", "relation": "produces", "reason": "모은 보험료 중 얼마를 누구에게 지급할지 알려면 면책 조건과 지급 한도를 확인해야 한다.", "from": "insurance-risk-pool"},
   {"to": "insurance-risk-pool", "relation": "extends", "reason": "보험 위험을 함께 지는 집단에 위험이 큰 사람이 더 많이 가입하면 20명으로 예상한 사고 인원이 왜 늘어나는지 본다.", "from": "adverse-selection-unravelling"},
   {"to": "insurance-risk-pool", "relation": "extends", "reason": "보험 위험을 함께 지는 집단에서 가입 뒤 예방을 줄이는 행동과 자기부담금의 역할을 살핀다.", "from": "hidden-action-and-retained-share"},
-  {"to": "correlated-insurance-loss", "relation": "produces", "reason": "보험의 면책과 한도의 결과를 확인해야 동시 사고의 위험이 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "insurance-exclusion-limit"},
-  {"to": "health-financing-three-functions", "relation": "extends", "reason": "보험료를 모으는 위험 풀을 이 글의 의료 재정의 세 기능 사례로 확장해 장부를 연결합니다.", "from": "insurance-risk-pool"},
-  {"to": "provider-payment-incentive", "relation": "produces", "reason": "의료 재정의 세 기능의 결과를 확인해야 의료기관 지급 방식의 유인이 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "health-financing-three-functions"},
-  {"to": "patient-price-vs-system-cost", "relation": "produces", "reason": "의료기관 지급 방식의 유인의 결과를 확인해야 환자 부담과 전체 의료비가 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "provider-payment-incentive"},
+  {"to": "correlated-insurance-loss", "relation": "produces", "reason": "계약에 따라 한 사람에게 지급할 돈을 구한 뒤 여러 명이 한꺼번에 사고를 당해도 지급할 수 있을지 계산한다.", "from": "insurance-exclusion-limit"},
+  {"to": "health-financing-three-functions", "relation": "extends", "reason": "보험료를 모아 손실을 나누는 구조를 진료비에 적용해 누가 돈을 모으고 위험을 나누며 의료기관에 지급하는지 본다.", "from": "insurance-risk-pool"},
+  {"to": "provider-payment-incentive", "relation": "produces", "reason": "의료 서비스 구매를 맡는 곳에서 지급 단위를 어떻게 정하느냐에 따라 병원이 진료를 늘릴 유인이 달라질 수 있다.", "from": "health-financing-three-functions"},
+  {"to": "patient-price-vs-system-cost", "relation": "produces", "reason": "진료 한 건에 지급하는지 치료 과정 전체에 지급하는지 확인한 뒤 병원이 받는 총액과 환자가 직접 내는 몫을 나눠 본다.", "from": "provider-payment-incentive"},
   {"to": "country-seven-ledgers", "relation": "extends", "reason": "나라가 외화를 구하는 과정을 보고 국가의 일곱 장부에서 그 돈이 어디에 기록되는지 찾는다.", "from": "global-funding-transmission"},
   {"to": "country-data-comparability", "relation": "produces", "reason": "국가의 일곱 장부의 결과를 확인해야 국가 통계의 비교 가능성이 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "country-seven-ledgers"},
   {"to": "country-hypothesis-test", "relation": "produces", "reason": "국가 통계의 비교 가능성의 결과를 확인해야 국가 이야기의 검증 질문이 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "country-data-comparability"},
   {"to": "collateral-headroom", "relation": "extends", "reason": "빌린 돈이 자기자본의 손익을 키우는 원리로 담보 여력이 바뀌는 과정을 설명한다.", "from": "financial-leverage"},
-  {"to": "margin-liquidity-timing", "relation": "produces", "reason": "담보 여력의 결과를 확인해야 증거금의 현금 시점이 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "collateral-headroom"},
+  {"to": "margin-liquidity-timing", "relation": "produces", "reason": "담보 여력이 바닥나면 만기 손익을 알기 전이라도 현금이나 추가 담보를 언제까지 마련해야 하는지 확인한다.", "from": "collateral-headroom"},
   {"to": "electricity-system-cost", "relation": "produces", "reason": "전력망 접속 제약의 결과를 확인해야 전력 시스템 비용이 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "grid-connection-constraint"},
   {"to": "power-price-reliability-boundary", "relation": "produces", "reason": "전력 시스템 비용의 결과를 확인해야 전력 가격과 공급 안정성의 경계가 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "electricity-system-cost"},
   {"to": "perishable-bargaining-power", "relation": "produces", "reason": "식품 가치사슬의 가격 간격의 결과를 확인해야 부패성과 협상력이 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "food-value-chain-gap"},

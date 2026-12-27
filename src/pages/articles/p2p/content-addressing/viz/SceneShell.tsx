@@ -10,7 +10,7 @@ export interface ShellScene {
   note: string;
 }
 
-/** 이 글의 장면형 Viz가 함께 쓰는 틀입니다. 그림 부분만 render로 받습니다. */
+/** 이 글의 장면형 Viz가 함께 쓰는 틀이다. 그림 부분만 render로 받는다. */
 export default function SceneShell({
   eyebrow,
   title,
@@ -47,7 +47,7 @@ export default function SceneShell({
           scenes={items.map((item) => (
             <div key={item.label} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
               <h4 className="text-base font-bold">{item.label}</h4>
-              <span className="font-mono text-sm font-bold text-primary">{item.summary}</span>
+              <span className="min-w-0 [overflow-wrap:anywhere] font-mono text-sm font-bold text-primary">{item.summary}</span>
             </div>
           ))}
         />

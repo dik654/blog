@@ -296,12 +296,19 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     "status": "reviewed",
     "reviewedAt": "2026-11-07"
   },
+  "risk/capital-requirements-and-systemic-risk": {
+    "action": "keep",
+    "rationale": "은행의 자산에서 생긴 손실이 자본비율에 미치는 영향을 계산한다. 손실을 줄이려고 자산을 팔 때 다른 은행의 장부에 생길 변화도 이어서 확인한다.",
+    "sharedGate": "자본이 줄어든 경우와 지급할 현금이 모자란 경우를 구분하고 여러 은행이 동시에 자산을 팔 때 생기는 영향을 설명한다.",
+    "status": "reviewed",
+    "reviewedAt": "2026-12-28"
+  },
   "risk/risk-diversification-and-pricing": {
     "action": "keep",
-    "rationale": "본문은 그대로 두고 읽기를 돕는 Viz만 더해 파일 줄 수가 검토 기준을 넘었습니다. 글의 질문과 학습 단위는 바뀌지 않았습니다. 질문: 나눠서 없앨 수 있는 위험에는 아무도 대가를 주지 않습니다",
-    "sharedGate": "본문의 사례 숫자와 새 Viz의 숫자가 같은 계산으로 일치하는지 대조합니다.",
+    "rationale": "두 자산을 같은 비중으로 담고 함께 움직이는 정도만 바꾼다. 자산 수를 늘려도 남는 위험이 무엇인지 짚고 시장의 움직임에 따른 보상과 연결한다.",
+    "sharedGate": "두 자산의 표준편차가 같을 때 상관에 따른 변동성을 비교하고 자산 수만으로 분산 효과를 판단할 수 없는 이유를 설명한다.",
     "status": "reviewed",
-    "reviewedAt": "2026-11-07"
+    "reviewedAt": "2026-12-28"
   },
   "money/money-as-a-claim": {
     "action": "keep",
@@ -2004,10 +2011,10 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     "action": "keep"
   },
   "risk/margin-collateral-and-leverage": {
-    "rationale": "하나의 수치 사례에서 담보와 증거금은 최종 손익보다 먼저 현금을 요구한다의 지급·조건·한계를 순서대로 추적합니다.",
-    "reviewedAt": "2026-10-04",
+    "rationale": "거래 금액에 비해 얼마를 맡겼는지 확인한다. 가격 변동으로 그중 일부를 잃었을 때 계좌에 남은 돈과 다시 채울 금액을 계산한다.",
+    "reviewedAt": "2026-12-28",
     "status": "implemented",
-    "sharedGate": "층위0의 숫자를 층위4와 원문 적용5·6 및 연습문제에서 같은 단위로 계산하고, 손익·현금시점·국가별 범위를 일치시킵니다.",
+    "sharedGate": "증거금 잔액을 목표와 비교해 추가로 낼 돈을 구하고 자산 매각이 다른 계좌의 부족분으로 이어지는 경로를 짚는다.",
     "action": "keep"
   },
   "macro/global-capital-and-policy": {
@@ -2027,16 +2034,16 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "institutions/insurance-risk-pooling": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-04",
-    "rationale": "보험은 많은 가입자의 보험료를 모아 일부의 약정 손실을 지급하는 위험 풀이고, 가격에는 예상 사고액뿐 아니라 운영비·자본·불확실성이 포함되며 대형 공통 충격은 다시 밖으로 넘겨야 합니다.",
-    "sharedGate": "1천 명이 한 해 10만 원씩 내면 총 1억 원입니다(가정). 그해 20명에게 각 300만 원을 지급한다면 총 6천만 원이 나갑니다. 돈의 차이는 4천만 원입니다. 이 사례를 4절에서 재사용하고 5·6절 원문에 적용했는지 확인합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "여러 사람이 보험료를 모아 일부에게 생긴 손실을 나누는 과정을 본다. 사람들의 손실이 한꺼번에 생기는 경우와 보험 계약에서 각자가 부담하는 금액도 구분한다.",
+    "sharedGate": "정한 금액을 지급하는 사례와 실제 손실의 일부를 지급하는 사례에서 가입자가 받는 금액을 각각 계산한다."
   },
   "institutions/healthcare-payment-systems": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-04",
-    "rationale": "의료제도는 재원을 누가 모으고 위험을 누가 묶으며 어떤 가격표로 의료기관에 지급하는지를 분리해야 비교할 수 있고, 환자의 진료비 지불액만으로 의료 서비스의 총비용을 알 수 없습니다.",
-    "sharedGate": "한 번의 진료에 의료기관이 받는 총액을 10만 원, 환자가 내는 금액을 2만 원, 공동 재원에서 지급하는 금액을 8만 원으로 놓습니다(가정). 이는 특정 국가의 본인부담률이 아닙니다. 이 사례를 4절에서 재사용하고 5·6절 원문에 적용했는지 확인합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "진료 한 번에 든 돈을 환자가 낸 금액과 공동 재원에서 나간 금액으로 나눈다. 같은 치료 과정을 두 번에 나눠 받았을 때 의료기관이 받는 금액도 계산한다.",
+    "sharedGate": "창구에서 낸 돈과 진료비 전체를 구별하고 방문마다 주는 경우와 치료 과정에 묶어 주는 경우를 같은 예로 비교한다."
   },
   "institutions/how-to-read-a-country": {"action": "keep", "status": "reviewed", "reviewedAt": "2026-10-04", "rationale": "국가의 생산·자금·생활·권력·정보를 같은 질문으로 추적하고, 통계의 지역 범위와 시점을 확인한 뒤 이야기를 검증합니다.", "sharedGate": "(가정) 수출 100·수입 중간재 60·외화 부채 30·정부 적자 5의 숫자와 전제를 본문·그림·문제에서 함께 확인합니다."},
   "infrastructure/electricity-grid-and-power": {
@@ -5913,7 +5920,8 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "gpu/warp-specialization-and-async-pipelines": "dfd03ebb48bc4166",
   "ai/vla-embodiment-gap": "b62ba54a07dc57df",
   "ai/in-context-lora": "74a8dba89451bdc5",
-  "risk/risk-diversification-and-pricing": "e03d7dc0812fca9c",
+  "risk/capital-requirements-and-systemic-risk": "976b559f399582ae",
+  "risk/risk-diversification-and-pricing": "91f2aba20c0ff520",
   "money/money-as-a-claim": "bceaf0a5966b1182",
   "money/time-value-and-discounting": "1443cba1158d2bc8",
   "gpu/gpu-data-movement-optimization": "4d1b8809422d8e47",
@@ -6159,9 +6167,9 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "business/shop-site-selection": "9be75fd22c3c23e5",
   "business/shop-unit-economics": "3effe649835e32e6",
   "business/supply-chain-bargaining": "81c834049a2c2ea5",
-  "institutions/healthcare-payment-systems": "d183056646d3796a",
+  "institutions/healthcare-payment-systems": "b75b950cad7dfc3c",
   "institutions/how-to-read-a-country": "229cc31657351a1d",
-  "institutions/insurance-risk-pooling": "1681897b484fcdbe",
+  "institutions/insurance-risk-pooling": "41ce5f80fbe014b8",
   "macro/global-capital-and-policy": "f30f824cd37dd4ef",
   "macro/narratives-and-market-regimes": "cfa1188dd2c8df5a",
   "markets/forwards-and-futures": "693118521bd17f10",
@@ -6172,7 +6180,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "property/land-development-residual": "88f94389e896b8c7",
   "property/shop-closure-and-restoration": "89d9a01b6cc26a34",
   "property/shop-transfer-and-goodwill": "0be316456a795d65",
-  "risk/margin-collateral-and-leverage": "c0dd5ad58657788a",
+  "risk/margin-collateral-and-leverage": "b88d90478a7c84a2",
   "macro/what-ricardo-assumed": "560065204b7c4a3c",
   "macro/who-counts-as-unemployed": "b6b5e0c895e36049",
   "macro/what-the-price-level-hides": "2e7c2cd757d3392a",

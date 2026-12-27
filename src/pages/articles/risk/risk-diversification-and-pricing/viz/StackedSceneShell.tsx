@@ -11,9 +11,9 @@ export interface StackedScene {
 }
 
 /**
- * 이 글의 장면형 Viz가 함께 쓰는 틀입니다.
+ * 이 글의 장면형 Viz가 함께 쓰는 틀이다.
  * 제목줄·그림·설명 세 칸을 모두 StableSceneStack에 겹쳐 두어, 어느 장면의 그림이 더 커도
- * 칸 높이가 가장 큰 장면에 맞춰지고 아래 조작부가 움직이지 않습니다.
+ * 칸 높이가 가장 큰 장면에 맞춰지고 아래 조작부가 움직이지 않는다.
  */
 export default function StackedSceneShell({
   eyebrow,
