@@ -241,84 +241,84 @@ const gpu: Category = {
     },
     {
       slug: "cuda-compilation-and-isa-analysis",
-      title: "CUDA 컴파일: 덧셈 하나가 GPU 명령이 되는 과정",
+      title: "CUDA에서 덧셈 하나가 GPU 명령이 되는 과정",
       subcategory: "gpu-fundamentals",
       sections: [
     {
     "id": "overview",
-    "title": "1 · 같은 계산도 실행할 장치에 맞는 명령으로 바꿔야 합니다"
+    "title": "1. 7과 5를 더하는 식이 어떻게 GPU 명령이 될까?"
     },
     {
     "id": "black-box",
-    "title": "2 · 계산 방법과 실행 대상을 받아 배포 파일을 만듭니다"
+    "title": "2. 계산할 내용과 실행할 장치를 정해 파일을 만든다"
     },
     {
     "id": "case",
-    "title": "3 · 여덟 자리 중 3번에서 7과 5를 더합니다"
+    "title": "3. 여덟 자리 가운데 3번에서 두 수를 더한다"
     },
     {
     "id": "picture",
-    "title": "4 · 번역 표현이 바뀌어도 값의 이동은 유지됩니다"
+    "title": "4. 명령이 달라져도 읽고 쓰는 위치는 같다"
     },
     {
     "id": "why",
-    "title": "5 · 중간 표현과 장치용 결과를 함께 두는 이유가 있습니다"
+    "title": "5. 미리 만든 명령과 중간 표현을 함께 담는 이유"
     },
     {
     "id": "names",
-    "title": "6 · 계산을 옮기는 단계와 결과물에 이름을 붙입니다"
+    "title": "6. 소스와 GPU 사이에 어떤 파일과 도구가 있을까?"
     },
     {
     "id": "trace",
-    "title": "7 · 0번 block의 3번 thread가 같은 12를 기록합니다"
+    "title": "7. 0번 블록의 3번 스레드가 12를 기록한다"
     },
     {
     "id": "pipeline",
-    "title": "8 · 실제 소스에서 역할을 확인하고 공개된 컴파일 단계로 읽습니다"
+    "title": "8. vectorAdd 함수는 배열 길이를 먼저 확인한다"
     },
     {
     "id": "ptx-and-sass",
-    "title": "9 · 공식 PTX 출력에서 위치 3과 합 12를 찾습니다"
+    "title": "9. 문서의 PTX에서 위치 3과 합 12를 찾는다"
     },
     {
     "id": "sass-trace",
-    "title": "10 · 같은 문서의 SASS에서 FADD의 입력과 출력을 따라갑니다"
+    "title": "10. SASS에서 FADD가 더할 두 값과 합을 찾는다"
     },
     {
     "id": "ptxas-optimizations",
-    "title": "11 · 다 쓴 주소 자리를 값이 다시 쓰면 저장 공간을 아낍니다"
+    "title": "11. 다 쓴 주소 자리에 읽어 온 값을 놓는다"
     },
     {
     "id": "fatbin-and-jit",
-    "title": "12 · A100과 H100은 같은 묶음에서 다른 이미지를 고릅니다"
+    "title": "12. 같은 파일에서 A100과 H100이 서로 다른 이미지를 고른다"
     },
     {
     "id": "capabilities",
-    "title": "13 · 대상의 저장 한도와 명령 지원을 따로 확인합니다"
+    "title": "13. 장치별 저장 한도와 명령 지원을 따로 확인한다"
     },
     {
     "id": "unrolling",
-    "title": "14 · 반복을 네 개씩 묶으면 제어는 줄고 동시에 든 값은 늘 수 있습니다"
+    "title": "14. 네 번씩 묶으면 제어 명령을 얼마나 아낄까?"
     },
     {
     "id": "classic-optimizations",
-    "title": "15 · 반복 계산과 쓰이지 않는 값을 줄이는 원리도 적용됩니다"
+    "title": "15. 중복된 계산과 쓰이지 않는 값은 언제 없앨 수 있을까?"
     },
     {
     "id": "floating-options",
-    "title": "16 · 수학적으로 같은 식도 반올림 횟수가 바뀌면 결과가 달라집니다"
+    "title": "16. 반올림을 한 번 할 때와 두 번 할 때 결과가 다르다"
     },
     {
     "id": "isa-analysis",
-    "title": "17 · 배포 이미지와 자원 보고를 확인한 뒤 시간을 잽니다"
+    "title": "17. 실행할 이미지와 자원 보고를 맞춰 보고 시간을 잰다"
     },
     {
     "id": "evidence",
-    "title": "18 · 고정 문서의 역할을 나눠 원문과 사례를 대조합니다"
+    "title": "18. 덧셈 함수와 명령 출력의 출처를 대조한다"
     },
     {
     "id": "limits",
-    "title": "19 · 번역 결과와 실행 결과를 구별하며 다시 예측합니다"
+    "title": "19. 명령만 보고 알 수 있는 것과 시간을 재야 아는 것"
     }
     ],
       component: () => import("@/pages/articles/gpu/cuda-compilation-and-isa-analysis"),
@@ -461,14 +461,14 @@ const gpu: Category = {
     },
     {
       slug: "cuda-matrix-multiply",
-      title: "CUDA 행렬곱: C[1,2]=70에서 tiled GEMM release까지",
+      title: "CUDA 행렬곱에서 한 번 읽은 값을 여러 칸에 쓰는 법",
       subcategory: "gpu-fundamentals",
       sections: [
-        { id: "overview", title: "한 output과 repeated-load 문제" },
-        { id: "naive", title: "4×4 output-thread mapping" },
-        { id: "tiled", title: "128-byte tile load·barrier·reuse·edge" },
-        { id: "performance", title: "Parity·warm-up·event·achieved ledger" },
-        { id: "release-gate", title: "Naive·tiled·cuBLAS release gate" },
+        { id: "overview", title: "결과 한 칸을 채운 뒤 어디에 같은 수를 다시 쓸까?" },
+        { id: "naive", title: "스레드마다 한 칸씩 계산하면 같은 수를 몇 번 읽을까?" },
+        { id: "tiled", title: "한 조각을 함께 읽고 다음 조각으로 넘어간다" },
+        { id: "performance", title: "답을 확인한 다음 같은 구간에서 시간과 전송량을 잰다" },
+        { id: "release-gate", title: "실제 입력에서 빠른 타일 크기를 고른다" },
       ],
       component: () => import("@/pages/articles/gpu/cuda-matrix-multiply"),
     },
@@ -690,15 +690,15 @@ const gpu: Category = {
     },
     {
       slug: "gpu-arch-hopper",
-      title: "Hopper 아키텍처: SM, TMA, Cluster",
+      title: "호퍼 GPU에서 행렬 조각을 옮기고 함께 계산하는 과정",
       subcategory: "gpu-fundamentals",
       sections: [
-        { id: "overview", title: "Hopper data pipeline" },
-        { id: "sm-structure", title: "SM과 latency hiding" },
-        { id: "tma", title: "TMA producer–consumer" },
-        { id: "cluster", title: "Cluster와 DSM" },
-        { id: "transformer-engine", title: "FP8 precision contract" },
-        { id: "release-gate", title: "Feature compatibility gate" },
+        { id: "overview", title: "다음 조각을 옮기는 동안 지금 조각을 계산한다" },
+        { id: "sm-structure", title: "워프가 어떤 값을 기다리는지 확인한다" },
+        { id: "tma", title: "한 스레드가 복사를 맡기고 네 워프가 계산한다" },
+        { id: "cluster", title: "여러 블록이 공유 메모리를 나눠 쓸 때는 범위가 정해져 있다" },
+        { id: "transformer-engine", title: "FP8로 바꿀 때 수치 범위와 모델 품질을 함께 확인한다" },
+        { id: "release-gate", title: "지원하지 않는 장치의 대체 경로까지 확인한 뒤 채택한다" },
       ],
       component: () => import("@/pages/articles/gpu/gpu-arch-hopper"),
     },
@@ -771,21 +771,21 @@ const gpu: Category = {
     },
     {
       slug: "warp-stall-reasons-and-issue-utilization",
-      title: "Warp stall reason 읽기: scoreboard, barrier, not selected, issue slot",
+      title: "워프 대기 표본과 명령 발행률로 병목을 찾는 법",
       subcategory: "gpu-fundamentals",
       sections: [
-        { id: "sampling", title: "Counter 와 warp state sampling" },
-        { id: "stall-taxonomy", title: "Stall reason 의 분류와 수치 예" },
-        { id: "scoreboard-barrier", title: "Long·short scoreboard 와 barrier" },
-        { id: "eligible-issue-slot", title: "Eligible warp 와 issue slot utilization" },
-        { id: "sm-utilization", title: "SM utilization 의 세 층위" },
-        { id: "reading-procedure", title: "Stall 에서 처방까지의 판독 절차" },
+        { id: "sampling", title: "워프가 8개인데 왜 명령을 내보내지 못할까?" },
+        { id: "stall-taxonomy", title: "표본 100개를 워프가 기다린 대상에 따라 나눈다" },
+        { id: "scoreboard-barrier", title: "읽은 값을 기다릴 때와 다른 워프를 기다릴 때" },
+        { id: "eligible-issue-slot", title: "발행 후보가 평균 한 개여도 절반의 클록이 빌 수 있다" },
+        { id: "sm-utilization", title: "SM에서 일한 시간과 명령을 낸 시간을 구분한다" },
+        { id: "reading-procedure", title: "발행 기회가 빈 까닭을 찾고 명령 하나를 바꿔 다시 잰다" },
         {
           id: "evidence",
-          title: "Nsight Compute·Best Practices 근거",
+          title: "표본을 수집하는 방법과 예제에 둔 가정",
           subsections: [
-            { id: "paper-nsight-compute-warp-sampling", title: "Nsight Compute 의 warp sampling 과 stall reason" },
-            { id: "paper-cuda-best-practices-profiling", title: "Best Practices Guide 의 profiling 지침" },
+            { id: "paper-nsight-compute-warp-sampling", title: "Nsight Compute의 워프 표본과 상태 분류" },
+            { id: "paper-cuda-best-practices-profiling", title: "CUDA 권장 지침의 측정 순서" },
           ],
         },
       ],

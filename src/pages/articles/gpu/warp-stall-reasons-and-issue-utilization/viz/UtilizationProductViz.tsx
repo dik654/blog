@@ -11,9 +11,9 @@ const CASES = [
 ] as const;
 
 const SCENES = [
-  { label: "SM 이 절반만 active", summary: "50% × 80% = 40%", note: "Active 안에서 issue active 는 80%로 높지만 elapsed 기준으로는 40%입니다. 기준이 다른 숫자를 곱해야 전체가 보이므로 metric 이 active 기준과 elapsed 기준을 따로 둡니다." },
-  { label: "SM 은 찼지만 scheduler 가 쉼", summary: "98% × 40% = 39.2%", note: "Elapsed 기준 값은 앞 장면과 거의 같지만 비는 자리가 다릅니다. 이쪽은 SM 이 찬 채 scheduler 가 쉬었으니, 이때 비로소 stall reason 을 읽을 차례입니다." },
-  { label: "셋째 층", summary: "SM throughput · 예시 값 없음", note: "SM throughput 은 issue 된 instruction 이 실행 pipe 의 peak 를 얼마나 채웠는지입니다. 곱셈 예에는 이 값이 없어 길이를 주지 않고 빈 점선 틀로만 표시했습니다." },
+  { label: "SM이 절반만 활동", summary: "50% × 80% = 40%", note: "SM이 활동한 시간 중 80%에서 명령을 냈다. SM의 활동 비율 50%를 곱하면 전체 시간 중 명령을 낸 비율은 40%다." },
+  { label: "SM 활동 중 발행 부족", summary: "98% × 40% = 39.2%", note: "전체 비율은 앞 장면과 비슷하다. 이번에는 SM에 워프가 있어도 명령을 자주 내지 못했다. 대기 표본을 살필 차례다." },
+  { label: "SM 처리량", summary: "실측값 없음", note: "SM 처리량은 실행 파이프가 최대 처리량에 얼마나 가까운지 보여 준다. 앞의 두 비율을 곱해도 이 값은 알 수 없어 점선으로 비워 두었다." },
 ] as const;
 
 const LEFT = 0;
@@ -35,20 +35,20 @@ export default function UtilizationProductViz() {
   return (
     <SceneShell
       eyebrow="이용률의 층"
-      title="SM active 와 issue active 를 곱하면 elapsed 기준 비율이 나옵니다"
-      description="막대 전체 길이가 kernel 의 elapsed 입니다. Active 와 issue 된 clock 은 실제로는 흩어져 있어도 길이만 왼쪽으로 모아 그렸습니다."
-      ariaLabel="SM active 비율과 issue active 비율의 곱으로 얻는 elapsed 기준 issue 비율"
+      title="SM 활동 비율에 발행률을 곱하면 전체 클록 중 명령을 낸 비율이 나온다"
+      description="막대 전체가 커널 실행 시간이다. SM이 활동한 클록과 명령을 낸 클록을 따로 모아 왼쪽부터 채웠다."
+      ariaLabel="SM 활동 비율과 발행률을 곱해 전체 클록 중 명령을 낸 비율을 구하는 예"
       scenes={SCENES}
       render={(active) => {
         const item = CASES[active];
         const product = (item.active * item.issue) / 100;
         return (
           <svg viewBox="0 0 360 188" className="mx-auto h-auto w-full max-w-[560px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>
-            <Row y={22} label="elapsed" value="100%" percent={100} color="#94a3b8" />
-            <Row y={68} label="SM active" value={`${item.active}%`} percent={item.active} color="#64748b" />
-            <Row y={114} label={`그 안의 issue active ${item.issue}%`} value={`elapsed 의 ${product}%`} percent={product} color="#2563eb" />
+            <Row y={22} label="전체" value="100%" percent={100} color="#94a3b8" />
+            <Row y={68} label="SM 활동" value={`${item.active}%`} percent={item.active} color="#64748b" />
+            <Row y={114} label={`그중 발행률 ${item.issue}%`} value={`전체의 ${product}%`} percent={product} color="#2563eb" />
             {active === 2 && (
-              <Row y={160} label="pipe 를 얼마나 채웠나 (SM throughput)" value="값 없음" percent={0} color="#d97706" dashed />
+              <Row y={160} label="SM 처리량" value="값 없음" percent={0} color="#d97706" dashed />
             )}
           </svg>
         );

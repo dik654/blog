@@ -8,12 +8,12 @@ import SceneShell from "./SceneShell";
 type Status = "pass" | "stop" | "skip";
 
 const GATES = [
-  "SM active 80% 미만?",
-  "Issue active 90% 이상?",
-  "Not selected 비율 높음?",
-  "가장 큰 stall·몰린 instruction",
-  "Long 이면 DRAM throughput",
-  "변경 하나 뒤 profiler 없이 elapsed 재측정",
+  "SM 활동이 80% 미만인가?",
+  "발행률이 90% 이상인가?",
+  "차례를 자주 양보했나?",
+  "가장 잦은 대기와 명령 주소",
+  "long이면 DRAM 처리량",
+  "한 가지를 바꾸고 따로 시간 측정",
 ] as const;
 
 const PASS_TO_STALL: readonly (readonly [Status, string])[] = [["pass", "아니요, 98%"], ["pass", "아니요, 40%"], ["pass", "아니요 (가정)"], ["pass", "long scoreboard 60%"]];
@@ -21,34 +21,34 @@ const NOT_READ: readonly [Status, string] = ["skip", "읽지 않음"];
 
 const CASES: readonly { label: string; summary: string; note: string; rows: readonly (readonly [Status, string])[] }[] = [
   {
-    label: "SM 절반이 빈 kernel",
-    summary: "첫 문에서 멈춤",
-    note: "Tail 로 SM 절반이 놀던 kernel 에서 stall 을 고쳐도 chip 의 절반은 여전히 비어 있습니다.",
-    rows: [["stop", "예, 약 50% → grid·tail·launch 간격"], NOT_READ, NOT_READ, NOT_READ, NOT_READ, NOT_READ],
+    label: "SM 절반이 빈 경우",
+    summary: "첫 단계에서 중단",
+    note: "마지막 차례에 SM 절반이 비었다. 워프가 기다리는 시간을 줄여도 빈 SM에 일이 생기지는 않는다.",
+    rows: [["stop", "약 50% → 블록 수와 실행 간격"], NOT_READ, NOT_READ, NOT_READ, NOT_READ, NOT_READ],
   },
   {
-    label: "Issue active 95%",
-    summary: "long 60% 여도",
-    note: "이미 매 clock 일하고 있었으므로 memory 를 고쳐도 elapsed 는 줄지 않습니다.",
-    rows: [["pass", "아니요 (가정)"], ["stop", "예, 95% → roofline 의 pipe utilization"], NOT_READ, NOT_READ, NOT_READ, NOT_READ],
+    label: "발행률 95%",
+    summary: "long 60% 관측",
+    note: "명령을 거의 매 클록 냈다. 메모리 대기 표본이 많아도 그 대기를 줄여 시간을 단축할 수 있는지 확인해야 한다.",
+    rows: [["pass", "80% 이상 가정"], ["stop", "95% → 실행 파이프 확인"], NOT_READ, NOT_READ, NOT_READ, NOT_READ],
   },
   {
-    label: "DRAM 높음",
-    summary: "bandwidth → byte 절감",
-    note: "Bandwidth 에 묶인 kernel 입니다. 재사용을 늘려 HBM 을 지나는 byte 를 줄입니다.",
-    rows: [...PASS_TO_STALL, ["stop", "peak 80% 이상 → byte 절감"], ["skip", "처방 적용 뒤"]],
+    label: "DRAM 처리량이 높음",
+    summary: "전송량 줄이기",
+    note: "대역폭이 한계라고 가정한다. 데이터를 다시 써 HBM을 오가는 바이트 수를 줄여 본다.",
+    rows: [...PASS_TO_STALL, ["stop", "최대치의 80% 이상 → 전송량 절감"], ["skip", "변경 뒤"]],
   },
   {
-    label: "DRAM 낮음",
-    summary: "latency → MLP",
-    note: "Outstanding 요청이 부족한 경우입니다. 20%와 80% 사이의 기준은 이 글에 없습니다.",
-    rows: [...PASS_TO_STALL, ["stop", "peak 20% 아래 → warp 당 독립 load"], ["skip", "처방 적용 뒤"]],
+    label: "DRAM 처리량이 낮음",
+    summary: "동시 읽기 늘리기",
+    note: "동시에 처리하는 요청이 부족한 경우다. 최대치의 20% 이상 80% 미만인 구간은 이 예로 판정하지 않는다.",
+    rows: [...PASS_TO_STALL, ["stop", "20% 미만 → 독립 읽기 늘리기"], ["skip", "변경 뒤"]],
   },
   {
     label: "다시 재기",
     summary: "세 값의 방향을 함께",
-    note: "Stall 비율이 줄었는데 elapsed 가 그대로면 그 stall 은 병목이 아니었던 것입니다.",
-    rows: [...PASS_TO_STALL, ["pass", "처방 하나 적용"], ["stop", "stall 비율·issue active·elapsed 기록"]],
+    note: "대기 비율이 줄어도 실행 시간이 그대로면 이 변경으로 빨라졌다고 볼 수 없다.",
+    rows: [...PASS_TO_STALL, ["pass", "한 가지 변경"], ["stop", "대기 비율과 발행률, 시간 기록"]],
   },
 ];
 
@@ -65,8 +65,8 @@ export default function ReadingGateViz() {
   return (
     <SceneShell
       eyebrow="읽는 순서"
-      title="위의 문을 통과한 kernel 만 stall 처방에 닿습니다"
-      description="한 줄이 문 하나이고 위에서 아래로 읽습니다. 수치는 글의 가정 사례입니다."
+      title="SM 활동과 발행률부터 보고 대기 원인을 좁힌다"
+      description="한 줄씩 위에서 아래로 읽는다. 예시 기준으로 판단한 뒤 프로파일러를 끄고 같은 조건에서 실행 시간을 잰다."
       ariaLabel="사례별로 판정 순서를 따라가며 어디서 멈추는지 보여 주는 그림"
       scenes={SCENES}
       render={(active) => (

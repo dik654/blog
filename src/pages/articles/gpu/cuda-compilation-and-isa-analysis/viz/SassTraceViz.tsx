@@ -8,10 +8,10 @@ const SCENES = [
   {
     label: "위치 찾기",
     summary: "R0×UR6 + R9 = 3",
-    note: "R9는 thread 번호 3을 받은 뒤 IMAD의 결과인 위치 3으로 덮입니다. R0은 이 식에서 block 크기 4에 해당합니다.",
+    note: "R9는 스레드 번호 3을 먼저 받는다. IMAD가 위치 3을 같은 R9에 쓴다. 이 계산에서 R0은 블록 크기 4에 해당한다.",
     lines: [
-      { code: "0010 S2R R9, SR_TID.X", hint: "thread 번호" },
-      { code: "0020 S2UR UR6, SR_CTAID.X", hint: "block 번호" },
+      { code: "0010 S2R R9, SR_TID.X", hint: "스레드 번호" },
+      { code: "0020 S2UR UR6, SR_CTAID.X", hint: "블록 번호" },
       { code: "0070 IMAD R9, R0, UR6, R9", hint: "4×0 + 3" },
     ],
     cells: [
@@ -23,7 +23,7 @@ const SCENES = [
   {
     label: "두 입력 읽기",
     summary: "R2 = 7, R5 = 5",
-    note: "주소를 담았던 쌍의 한쪽이 읽어 온 값의 목적지가 됩니다. A 쪽은 R2에 7이, B 쪽은 R5에 5가 놓입니다.",
+    note: "주소를 담았던 두 자리 중 하나에 읽은 값을 쓴다. A에서 읽은 7은 R2에, B에서 읽은 5는 R5에 놓인다.",
     lines: [
       { code: "0090 IMAD.WIDE R2, R9, 0x4, R2", hint: "A 주소 + 3×4" },
       { code: "00a0 LDG.E R2, …[R2.64]", hint: "A[3] 읽기" },
@@ -39,7 +39,7 @@ const SCENES = [
   {
     label: "더하기",
     summary: "R9 = 12",
-    note: "C의 주소를 만드는 00d0이 R9의 위치 3을 먼저 읽습니다. 그 뒤 00e0의 FADD가 같은 R9에 합 12를 씁니다.",
+    note: "C의 주소를 구하는 00d0에서 R9의 위치 3을 읽는다. 그 뒤 00e0에서 FADD가 같은 R9에 합 12를 쓴다.",
     lines: [
       { code: "00d0 IMAD.WIDE R6, R9, 0x4, R6", hint: "C 주소 + 3×4" },
       { code: "00e0 FADD R9, R2, R5", hint: "7 + 5" },
@@ -54,7 +54,7 @@ const SCENES = [
   {
     label: "결과 쓰기",
     summary: "C[3] = 12",
-    note: "R6 쌍의 주소에 R9의 12를 씁니다. 컴파일하거나 실행한 결과가 아니라 문서 출력의 명령 의미에 숫자를 넣어 읽은 것입니다.",
+    note: "R6 쌍에 든 주소에 R9의 값 12를 쓴다. 문서의 출력에 숫자를 대입해 읽은 예다. 직접 컴파일하거나 실행하지 않았다.",
     lines: [{ code: "00f0 STG.E …[R6.64], R9", hint: "합 쓰기" }],
     cells: [
       { name: "R6.64", value: "C 주소+12" },
@@ -68,8 +68,8 @@ export default function SassTraceViz() {
   return (
     <RegisterTrace
       eyebrow="SASS 출력에 사례 대입"
-      title="SASS에서는 같은 번호의 자리에 다른 값이 차례로 놓입니다"
-      description="네 자리 숫자는 문서 출력의 명령 주소입니다. 숫자는 사례를 대입한 값이고 일부 명령과 인자는 줄였습니다."
+      title="SASS에서 R9에 위치 3을 넣고 나중에 같은 자리에 합 12를 넣는다"
+      description="네 자리 숫자는 문서에 실린 명령 주소다. 계산에는 사례의 숫자를 대입했다. 일부 명령과 인자는 생략했다."
       ariaLabel="SASS 명령이 R9, R2, R5, R6 자리를 차례로 쓰며 위치 3, 값 7과 5, 합 12를 만드는 순서"
       scenes={SCENES}
     />

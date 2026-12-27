@@ -1,14 +1,14 @@
 import SceneShell from "./SceneShell";
 
 /**
- * 본문 대응: #pipeline — NVCC 문서 §3의 기본 경로. device 코드 → PTX → ptxas → 장치 코드, host 코드 → host compiler,
+ * 본문 대응: #pipeline — NVCC 문서 §3의 기본 경로. device 코드 → PTX → ptxas → 장치 코드, host 코드 → 호스트 컴파일러,
  * 필요한 장치 이미지가 배포 결과에 포함된다. 내부 도구 이름과 호출 순서는 일부러 그리지 않는다.
  */
 const SCENES = [
-  { label: "둘로 갈라짐", summary: "소스 → device · host", note: "한 소스에 GPU에서 돌 device 코드와 CPU에서 돌 host 코드가 함께 있습니다. 기본 경로는 두 부분을 서로 다른 길로 보냅니다." },
-  { label: "device 경로", summary: "PTX → ptxas → 장치 코드", note: "device 코드는 PTX로 변환되고, 지정한 실제 대상에 대해 ptxas가 장치 코드를 만듭니다." },
-  { label: "host 경로", summary: "host compiler", note: "Host 쪽 코드는 host compiler가 처리합니다. 장치 코드를 만드는 길과 따로 움직입니다." },
-  { label: "배포 결과", summary: "주 프로그램 + 장치 이미지", note: "필요한 장치 이미지가 배포 결과에 포함됩니다. 분리 컴파일과 device link의 추가 단계는 그림 밖입니다." },
+  { label: "소스 나누기", summary: "장치 코드와 호스트 코드", note: "한 소스에 GPU에서 실행할 장치 코드와 CPU에서 실행할 호스트 코드가 함께 있다. 기본 경로에서는 두 부분을 나눠 처리한다." },
+  { label: "장치 경로", summary: "PTX → ptxas → 장치 코드", note: "장치 코드를 PTX로 바꾼다. ptxas가 지정한 GPU에서 실행할 코드를 만든다." },
+  { label: "호스트 경로", summary: "호스트 컴파일러", note: "호스트 컴파일러가 CPU 쪽 코드를 처리한다. 장치 코드를 만드는 단계와 구분한다." },
+  { label: "배포 파일", summary: "주 프로그램 + 장치 이미지", note: "필요한 장치 이미지를 주 프로그램과 함께 담는다. 분리 컴파일과 장치 코드 연결에 필요한 추가 단계는 생략했다." },
 ] as const;
 
 function Box({ text, on, dim = false }: { text: string; on: boolean; dim?: boolean }) {
@@ -38,18 +38,18 @@ export default function CompilePathViz() {
   return (
     <SceneShell
       eyebrow="공개된 컴파일 단계"
-      title="소스 하나가 두 길로 갈라졌다가 배포 결과에서 다시 만납니다"
-      description="NVCC 문서 §3의 기본 경로입니다. 릴리스마다 달라질 수 있는 내부 단계는 넣지 않았습니다."
-      ariaLabel="소스가 device 경로와 host 경로로 갈라져 배포 결과로 합쳐지는 기본 컴파일 경로"
+      title="하나의 소스를 두 경로에서 컴파일해 배포 파일에 담는다"
+      description="NVCC 문서 3절의 기본 경로다. 버전에 따라 달라질 수 있는 내부 단계는 생략했다."
+      ariaLabel="소스를 장치 코드와 호스트 코드로 나눈 뒤 결과를 배포 파일에 묶는 과정"
       scenes={SCENES}
       render={(active) => (
         <div className="min-w-0 space-y-1.5">
           <Box text="소스 파일" on={active === 0} />
           <Join on={active === 0} text="두 길로 갈라짐" />
           <div>
-            <p className="mb-1 text-xs font-semibold text-muted-foreground">device 쪽</p>
+            <p className="mb-1 text-xs font-semibold text-muted-foreground">장치 쪽</p>
             <div className="grid grid-cols-[minmax(0,1fr)_0.75rem_minmax(0,1fr)_0.75rem_minmax(0,1fr)_0.75rem_minmax(0,1fr)] gap-1">
-              <Box text="device 코드" on={active <= 1} dim={active === 2} />
+              <Box text="장치 소스" on={active <= 1} dim={active === 2} />
               <Arrow on={active === 1} />
               <Box text="PTX" on={active === 1} dim={active !== 1 && active !== 3} />
               <Arrow on={active === 1} />
@@ -59,11 +59,11 @@ export default function CompilePathViz() {
             </div>
           </div>
           <div>
-            <p className="mb-1 text-xs font-semibold text-muted-foreground">host 쪽</p>
+            <p className="mb-1 text-xs font-semibold text-muted-foreground">호스트 쪽</p>
             <div className="grid grid-cols-[minmax(0,1fr)_0.75rem_minmax(0,1fr)_0.75rem_minmax(0,1fr)] gap-1">
-              <Box text="host 코드" on={active === 0 || active === 2} dim={active === 1} />
+              <Box text="호스트 소스" on={active === 0 || active === 2} dim={active === 1} />
               <Arrow on={active === 2} />
-              <Box text="host compiler" on={active === 2} dim={active !== 2 && active !== 3} />
+              <Box text="호스트 컴파일러" on={active === 2} dim={active !== 2 && active !== 3} />
               <Arrow on={active === 2} />
               <Box text="주 프로그램 부분" on={active === 2 || active === 3} dim={active < 2} />
             </div>

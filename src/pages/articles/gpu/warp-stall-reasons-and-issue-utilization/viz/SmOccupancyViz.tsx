@@ -10,9 +10,9 @@ const CELL = 12;
 const FILLED = "#2563eb";
 
 const SCENES = [
-  { label: "Block 66개", summary: "66 / 132 = 50%", note: "SM 하나에 block 하나를 얹는다고 하면(가정) 절반의 SM 은 처음부터 끝까지 비어 있습니다. SM utilization 은 50%를 넘지 못하고, 이 낮음의 원인은 stall 이 아닙니다." },
-  { label: "배수가 아닌 block", summary: "block 198개 (가정) → tail", note: "Wave 는 한 번에 함께 SM 에 올라가는 block 묶음입니다. Block 198개는 132의 배수가 아니라 마지막 wave 에서 66개만 일하는 tail 이 생기고, 두 wave 길이가 같다면(가정) 평균은 75%입니다." },
-  { label: "높은 issue active 의 함정", summary: "빈 SM 은 분모에 없음", note: "Issue active 는 warp 가 있던 active clock 안에서만 셉니다. 일하는 66개의 값이 높게 나와도 나머지 66개는 비어 있으니, issue active 가 높아도 chip 은 놀고 있을 수 있습니다." },
+  { label: "블록 66개", summary: "66 / 132 = 50%", note: "SM 하나에 블록 하나씩 배치하면 SM의 절반이 처음부터 끝까지 빈다. SM 이용률이 50%를 넘을 수 없는 이유는 블록 수에 있다." },
+  { label: "마지막 차례", summary: "블록 198개 가정", note: "처음에 블록 132개를 한꺼번에 실행하면 마지막 차례에는 66개만 남는다. 두 차례의 길이가 같다면 SM 이용률은 평균 75%다." },
+  { label: "높은 발행률", summary: "빈 SM은 제외", note: "발행률은 워프가 있던 클록을 기준으로 계산한다. 일하는 66개의 발행률이 아무리 높아도 나머지 66개는 빈 채로 남는다." },
 ] as const;
 
 function SmGrid({ x, y, filled, tint = FILLED }: { x: number; y: number; filled: number; tint?: string }) {
@@ -44,17 +44,17 @@ export default function SmOccupancyViz() {
   return (
     <SceneShell
       eyebrow="SM 지도"
-      title="SM 132개에 block 66개를 띄우면 절반은 처음부터 비어 있습니다"
-      description="네모 하나가 SM 하나입니다. 채운 칸은 warp 가 있는 SM, 점선 칸은 빈 SM 입니다. SM 132개와 block 66개는 글의 가정값입니다."
-      ariaLabel="SM 132개 위의 block 배치, tail, 빈 SM 과 issue active 의 관계"
+      title="SM 132개에 블록 66개를 배치하면 처음부터 절반이 빈다"
+      description="네모 한 칸은 SM 하나다. 워프가 있으면 칸을 채우고 비면 점선으로 표시했다. SM 132개와 블록 66개는 가정값이다."
+      ariaLabel="SM 132개에 블록을 배치했을 때 마지막 차례의 빈자리와 발행률의 관계"
       scenes={SCENES}
       render={(active) => (
         <svg viewBox="0 0 360 172" className="mx-auto h-auto w-full max-w-[560px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>
           {active === 1 ? (
             <g>
-              <text x={0} y={14} fontSize={12} fontWeight={700} fill="currentColor">wave 1 · 132개</text>
+              <text x={0} y={14} fontSize={12} fontWeight={700} fill="currentColor">첫 차례 132개</text>
               <SmGrid x={0} y={24} filled={132} />
-              <text x={200} y={14} fontSize={12} fontWeight={700} fill="currentColor">wave 2 · 66개 (tail)</text>
+              <text x={200} y={14} fontSize={12} fontWeight={700} fill="currentColor">마지막 66개</text>
               <SmGrid x={200} y={24} filled={66} />
               <text x={162} y={90} textAnchor="middle" fontSize={15} fill="currentColor">→</text>
             </g>
@@ -66,15 +66,15 @@ export default function SmOccupancyViz() {
                 <g fontSize={13} fill="currentColor">
                   <text x={170} y={52}>일하는 SM 66개</text>
                   <text x={170} y={76}>빈 SM 66개</text>
-                  <text x={170} y={110} fontWeight={700}>SM utilization</text>
+                  <text x={170} y={110} fontWeight={700}>SM 이용률</text>
                   <text x={170} y={130} fontWeight={700}>상한 50%</text>
                 </g>
               ) : (
                 <g fontSize={13} fill="currentColor">
-                  <text x={170} y={52} fontWeight={700}>issue active 의 분모</text>
-                  <text x={170} y={72}>= 채운 66개의 clock</text>
+                  <text x={170} y={52} fontWeight={700}>발행률의 분모</text>
+                  <text x={170} y={72}>일한 66개의 클록</text>
                   <text x={170} y={110} fontWeight={700}>점선 66개</text>
-                  <text x={170} y={130}>= SM utilization 만 낮춤</text>
+                  <text x={170} y={130}>SM 이용률 하락</text>
                 </g>
               )}
             </g>

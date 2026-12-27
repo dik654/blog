@@ -15,18 +15,18 @@ const GROUPS = [
 ] as const;
 
 const SCENES = [
-  { label: "48 KB 경계", summary: "넘으면 설정 확인", note: "Block당 48 KB를 넘는 shared memory는 동적 할당과 해당 함수의 opt-in 설정(따로 켜는 설정)을 확인해야 합니다. 이 선은 상한이 아니라 추가 확인이 시작되는 자리입니다.", on: null },
-  { label: "8.0에 196 KB", summary: "196 > 163 → 한도 초과", note: "196 KB를 한 block에 쓰면 8.0의 block당 opt-in 상한 163 KB를 넘습니다. SM 전체 164 KB를 block 하나의 허용량으로 읽지 않습니다.", on: 0 },
-  { label: "9.0에 196 KB", summary: "196 ≤ 227 → 이 한도 안", note: "9.0의 block당 상한 227 KB 안에 들어갑니다. 이 자원 한도 하나를 통과했을 뿐이며 다른 launch 조건까지 통과했다는 뜻은 아닙니다.", on: 1 },
+  { label: "48KB 경계", summary: "넘으면 설정 확인", note: "한 블록에서 공유 메모리를 48KB 넘게 쓰려면 동적 할당과 별도 설정을 확인한다. 이 선은 확인을 시작하는 기준이다.", on: null },
+  { label: "8.0에서 196KB", summary: "196 > 163, 초과", note: "블록에 필요한 196KB가 8.0의 블록당 상한 163KB를 넘는다. SM 전체 상한은 164KB다.", on: 0 },
+  { label: "9.0에서 196KB", summary: "196 ≤ 227, 통과", note: "9.0의 블록당 상한은 227KB이므로 196KB가 들어간다. 나머지 실행 조건은 따로 확인한다.", on: 1 },
 ] as const;
 
 export default function SharedMemoryLimitViz() {
   return (
     <SceneShell
       eyebrow="같은 축의 세 숫자"
-      title="196 KB 한 block은 8.0에서 넘치고 9.0에서는 이 한도 안에 듭니다"
-      description="가로축은 shared memory 용량(KB, 1 KB=1024바이트)입니다. SM 전체 상한, block 하나의 opt-in 상한, 48 KB 경계는 서로 다른 숫자입니다."
-      ariaLabel="compute capability 8.0과 9.0의 SM 상한과 block 상한을 196 KB 사례 및 48 KB 경계와 비교"
+      title="블록당 196KB는 8.0의 공유 메모리 한도를 넘고 9.0의 한도에는 들어간다"
+      description="가로축은 공유 메모리 용량이다. 여기서 1KB는 1,024바이트다. SM 전체 상한과 블록당 상한, 48KB 경계를 각각 표시했다."
+      ariaLabel="연산 능력 등급 8.0과 9.0의 SM과 블록별 상한을 196KB 사례와 48KB 경계에 견준 그림"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
@@ -40,7 +40,7 @@ export default function SharedMemoryLimitViz() {
                   <rect x={LEFT} y={group.top} width={px(group.sm) - LEFT} height={16} rx={2} fill="#94a3b8" />
                   <text x={px(48) + 5} y={group.top + 12} fontSize={10.5} fill="#0f172a">SM 상한 {group.sm}</text>
                   <rect x={LEFT} y={group.top + 20} width={px(group.block) - LEFT} height={16} rx={2} fill="#2563eb" />
-                  <text x={px(48) + 5} y={group.top + 32} fontSize={10.5} fill="#ffffff">block 상한 {group.block}</text>
+                  <text x={px(48) + 5} y={group.top + 32} fontSize={10.5} fill="#ffffff">블록 상한 {group.block}</text>
                 </g>
               );
             })}

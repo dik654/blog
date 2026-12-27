@@ -32,18 +32,18 @@ const TOP = 8;
 const x = (at: number) => LEFT + (at - 1) * STEP + STEP / 2;
 
 const SCENES = [
-  { label: "A 주소가 차지한 자리", summary: "R2·R3 = R2.64", note: "R2.64는 인접한 32비트 자리 두 개로 주소 하나를 나타냅니다. 막대는 값을 쓴 명령부터 마지막으로 읽은 명령까지, 곧 live range입니다.", groups: [0], mark: null },
-  { label: "주소가 끝난 자리", summary: "00a0: R2 ← 7", note: "00a0의 LDG.E가 주소를 마지막으로 읽는 바로 그 명령에서 R2가 값 7을 받습니다. 두 막대가 겹치지 않아 한 자리를 나눠 쓸 수 있습니다.", groups: [0, 1], mark: 10 },
-  { label: "B 쪽도 같은 방식", summary: "00c0: R5 ← 5", note: "B의 주소 쌍 R4·R5에서는 R5가 값 5를 받습니다. 이번에는 쌍의 위쪽 번호가 목적지로 쓰였습니다. 두 값은 00e0의 FADD가 읽을 때까지 함께 살아 있습니다.", groups: [1, 2, 5], mark: 12 },
-  { label: "번호만으로는 셀 수 없음", summary: "R9만으로 10개 확정 불가", note: "R9 한 자리에 번호 3, 위치 3, 합 12가 차례로 놓입니다. R9가 등장한다는 사실만으로 실제 할당량이 10개라고 확정할 수 없고, 장치의 배정 단위와 자원 보고를 함께 봐야 합니다.", groups: [4], mark: null },
+  { label: "A의 주소", summary: "R2·R3 = R2.64", note: "R2.64는 나란한 32비트 두 자리로 주소 하나를 나타낸다. 막대는 값을 쓴 명령부터 마지막으로 읽은 명령까지의 생존 구간이다.", groups: [0], mark: null },
+  { label: "주소를 다 쓴 자리", summary: "00a0: R2 ← 7", note: "00a0의 LDG.E가 주소를 마지막으로 읽고 같은 R2에 값 7을 쓴다. 두 값이 필요할 때가 겹치지 않아 한 자리를 나눠 쓸 수 있다.", groups: [0, 1], mark: 10 },
+  { label: "B의 주소와 값", summary: "00c0: R5 ← 5", note: "B의 주소를 담은 R4와 R5 중 이번에는 번호가 큰 R5에 5가 들어간다. 7과 5는 00e0의 FADD에서 읽을 때까지 함께 있어야 한다.", groups: [1, 2, 5], mark: 12 },
+  { label: "배정량 확인", summary: "R9만으로는 부족", note: "R9에 스레드 번호 3과 위치 3, 합 12가 차례로 놓인다. R9가 보인다고 10개를 배정했다고 단정할 수 없다. 배정 단위와 자원 보고도 확인한다.", groups: [4], mark: null },
 ] as const;
 
 export default function LiveRangeViz() {
   return (
     <SceneShell
       eyebrow="저장 자리의 재사용"
-      title="앞 값의 막대가 끝난 자리에서 다음 값의 막대가 시작합니다"
-      description="가로는 문서 SASS의 명령 순서이고 세로는 저장 자리입니다. 가로 길이는 명령 순서만 나타내며 clock이나 시간이 아닙니다. R1·UR 계열은 생략했습니다."
+      title="앞 값을 마지막으로 읽은 자리에 다음 값을 담는다"
+      description="가로는 SASS 명령 순서고 세로는 저장 자리다. 막대의 길이는 실행 시간이나 클록 수를 나타내지 않는다. R1과 UR 계열은 생략했다."
       ariaLabel="SASS 예시에서 R0부터 R9까지 각 저장 자리에 어떤 값이 어느 명령 구간 동안 살아 있는지 그린 막대"
       scenes={SCENES}
       render={(active) => {

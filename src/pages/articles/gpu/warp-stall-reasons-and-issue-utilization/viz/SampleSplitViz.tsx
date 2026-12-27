@@ -25,9 +25,9 @@ const Y0 = 26;
 const CELL = 17;
 
 const SCENES = [
-  { label: "표본 100개", summary: "60 + 15 + 10 + 10 + 5 = 100", note: "칸 하나가 warp 상태 표본 하나입니다. 같은 이름끼리 모으면 long scoreboard 가 60칸으로 가장 크고, 실제 issue 된 selected 는 5칸입니다." },
-  { label: "Issue 한 번 사이", summary: "100 ÷ 5 = 20 · 60 ÷ 5 = 12", note: "selected 5칸을 다섯 줄의 맨 앞에 놓고 나머지를 고르게 나눕니다. 평균적으로 issue 한 번 사이에 표본이 20개 있었고 그중 12개가량이 long scoreboard, 즉 global·local·texture memory 의 결과를 기다리는 표본입니다." },
-  { label: "60 clock 이 아닙니다", summary: "겹침 → 먼저 issue activity", note: "여러 warp 의 기다림은 서로 겹치므로 “100 clock 중 60 clock 을 HBM 에서 기다렸다”로 읽으면 안 됩니다. Scheduler Statistics 에서 issue activity 가 낮은지 먼저 확인한 뒤에만 이 분포를 원인 후보로 씁니다." },
+  { label: "표본 100개", summary: "60 + 15 + 10 + 10 + 5 = 100", note: "한 칸이 워프 상태 표본 하나다. 같은 상태끼리 모으면 long scoreboard가 60칸으로 가장 많다. 명령을 낸 selected는 5칸이다." },
+  { label: "다섯 줄로 나누기", summary: "100 ÷ 5 = 20 · 60 ÷ 5 = 12", note: "selected 5칸을 한 줄에 하나씩 놓고 나머지를 고르게 나눈다. 한 줄의 20칸 중 12칸은 전역·로컬·표면·텍스처 메모리의 결과를 기다린 표본이다." },
+  { label: "대기가 겹칠 때", summary: "발행률 먼저 확인", note: "여러 워프가 한 클록에 함께 기다릴 수 있다. 60칸만 보고 HBM에서 60클록을 기다렸다고 할 수는 없다. Scheduler Statistics에서 발행률이 낮을 때 이 분포를 살핀다." },
 ] as const;
 
 const OVERLAP_ROWS = ["W0", "W1", "W2"] as const;
@@ -36,15 +36,15 @@ export default function SampleSplitViz() {
   return (
     <SceneShell
       eyebrow="표본 분포 읽기"
-      title="표본 100개를 issue 한 번 단위로 다시 나누면 20개 중 12개가 됩니다"
-      description="active warp 표본 100개의 분포는 글이 셈을 보이려고 둔 가정값입니다. 셋째 장면의 warp 3개·clock 6칸도 겹침을 보이려는 가정입니다."
-      ariaLabel="stall 표본 100개의 구성과 issue 한 번 사이 표본 20개로 나눈 결과"
+      title="표본 100개를 다섯 줄로 나누면 한 줄에 20개, 그중 읽기 대기는 12개다"
+      description="워프 표본 100개의 분포와 마지막 장면의 워프 3개, 6클록은 대기가 겹치는 상황을 보이기 위해 정한 값이다."
+      ariaLabel="표본 100개를 발행 표본 하나당 20개씩 다섯 줄로 나눈 결과"
       scenes={SCENES}
       render={(active) => {
         const cells = active === 1 ? BY_ISSUE : ALL;
         return (
           <svg viewBox="0 0 360 232" className="mx-auto h-auto w-full max-w-[560px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>
-            <text x={X0} y={15} fontSize={12} fill="currentColor">{active === 1 ? "한 줄 = issue 한 번 사이 (평균)" : "칸 하나 = warp 상태 표본 하나"}</text>
+            <text x={X0} y={15} fontSize={12} fill="currentColor">{active === 1 ? "한 줄에 발행 표본 한 개" : "한 칸에 상태 표본 한 개"}</text>
             {cells.map((kind, index) => {
               const col = index % 20;
               const row = Math.floor(index / 20);
@@ -68,7 +68,7 @@ export default function SampleSplitViz() {
             ))}
             {active === 2 && (
               <g>
-                <text x={X0} y={128} fontSize={12} fill="currentColor">같은 clock 에 셋이 함께 기다리는 경우 (가정)</text>
+                <text x={X0} y={128} fontSize={12} fill="currentColor">한 클록에 셋이 함께 기다리는 경우</text>
                 {OVERLAP_ROWS.map((name, row) => (
                   <g key={name}>
                     <text x={X0} y={152 + row * 20} fontSize={11} fill="currentColor">{name}</text>
@@ -81,7 +81,7 @@ export default function SampleSplitViz() {
                   </g>
                 ))}
                 <rect x={40 + 2 * 34 - 2} y={136} width={36} height={64} fill="none" stroke="#2563eb" strokeWidth={1.25} />
-                <text x={X0} y={218} fontSize={12} fontWeight={700} fill="currentColor">clock 1칸인데 기다림 표본 후보는 3칸</text>
+                <text x={X0} y={218} fontSize={12} fontWeight={700} fill="currentColor">한 클록에 대기 중인 워프는 세 개</text>
               </g>
             )}
           </svg>

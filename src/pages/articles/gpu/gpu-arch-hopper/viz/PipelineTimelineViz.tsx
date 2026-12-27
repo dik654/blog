@@ -30,9 +30,9 @@ const OVERLAP_COMPUTE: Bar[] = [
 ];
 
 const SCENES = [
-  { label: "겹치지 않으면", summary: "4 × (3 + 5) = 32µs", mode: "serial", note: "한 tile을 다 옮긴 뒤 계산하고, 계산이 끝나야 다음 tile을 옮기면 매 tile마다 3µs와 5µs를 더합니다. 겹침이 막힌 경우가 이 합에 가깝습니다." },
-  { label: "두 buffer로 겹치면", summary: "3 + 3 × 5 + 5 = 23µs", mode: "overlap", note: "tile 1을 계산하는 동안 다른 buffer에 tile 2를 옮깁니다. 첫 copy 3µs가 지나면 compute가 쉬지 않고 5µs마다 tile 하나를 끝냅니다. 느린 compute가 간격을 정하므로 3µs copy는 그 밑에 숨습니다. 처음 채우기(fill, 첫 copy 3µs)와 마지막 비우기(drain, 마지막 compute 5µs)가 남아 4 × 5 = 20µs보다 깁니다." },
-  { label: "덮어쓰기를 막는 기다림", summary: "tile 3 copy는 8µs까지 대기", mode: "hazard", note: "tile 3은 tile 1과 같은 buffer 0을 씁니다. tile 2의 copy가 6µs에 끝났다고 바로 시작하면 아직 tile 1을 읽고 있는 buffer 0을 덮어씁니다. barrier phase로 tile 1 계산이 끝났음을 확인한 8µs에 시작합니다. compute가 더 느려서 이 기다림이 전체 시간을 늘리지는 않습니다." },
+  { label: "차례로 처리하면", summary: "4 × (3 + 5) = 32µs", mode: "serial", note: "타일 하나를 옮기고 계산한 뒤에 다음 타일을 옮긴다. 타일마다 3 µs와 5 µs를 더하면 네 타일에 32 µs가 걸린다. 두 단계를 겹치기 어려우면 이 합에 가까워진다." },
+  { label: "버퍼 두 벌로 겹치면", summary: "3 + 3 × 5 + 5 = 23µs", mode: "overlap", note: "1번을 계산하면서 다른 버퍼에 2번을 옮긴다. 처음 3 µs가 지나면 더 긴 계산 단계가 쉬지 않고 5 µs마다 타일 하나를 끝낸다. 처음 3 µs와 마지막 계산 5 µs를 따로 세면 3 + 3 × 5 + 5 = 23 µs다. 단순히 4 × 5로 구한 20 µs보다 길다." },
+  { label: "덮어쓰기를 막으려면", summary: "3번의 복사는 8 µs에 시작", mode: "hazard", note: "1번과 3번 타일은 같은 0번 버퍼를 쓴다. 2번 복사가 끝난 6 µs에 3번 복사를 시작하면 1번을 덮어쓴다. 배리어의 회차를 보고 1번 계산이 끝난 8 µs에 시작한다. 이 예에서는 계산이 더 오래 걸려 이 대기가 전체 시간을 늘리지는 않는다." },
 ] as const;
 
 const W = 360;
@@ -49,9 +49,9 @@ const fill = (buffer: 0 | 1) => (buffer === 0 ? "#2563eb" : "#0d9488");
 const ticks = [0, 8, 16, 23, 32];
 /** 두 buffer 경우를 식의 세 항으로 나눈 구간(가정): 첫 copy, 3번의 5µs 간격, 마지막 compute. */
 const SPANS = [
-  { from: 0, to: 3, label: "fill 3" },
+  { from: 0, to: 3, label: "처음 3" },
   { from: 3, to: 18, label: "(4−1) × 5 = 15" },
-  { from: 18, to: 23, label: "drain 5" },
+  { from: 18, to: 23, label: "끝 5" },
 ] as const;
 
 function Bars({ bars, y, dim, mono }: { bars: Bar[]; y: number; dim?: number; mono: boolean }) {
@@ -70,15 +70,15 @@ function Bars({ bars, y, dim, mono }: { bars: Bar[]; y: number; dim?: number; mo
 export default function PipelineTimelineViz() {
   return (
     <SceneShell
-      eyebrow="Copy와 compute 겹치기"
-      title="느린 단계가 간격을 정하고, 처음과 끝은 따로 남습니다"
-      description="가로축은 시간(µs)입니다. 위 줄은 TMA가 tile을 shared memory로 옮기는 copy, 아래 줄은 warpgroup이 그 tile을 계산하는 compute입니다. copy 3µs·compute 5µs는 본문 예이고, tile 4개(t1–t4)와 buffer 2개는 그림을 위한 가정입니다."
+      eyebrow="복사와 계산"
+      title="긴 단계가 간격을 정하고 처음과 끝에는 시간이 더 든다"
+      description="가로축은 시간(µs)이다. 위는 TMA가 공유 메모리로 타일을 옮기는 구간, 아래는 워프 그룹이 계산하는 구간이다. 타일 네 개(t1~t4)와 버퍼 두 벌로 복사 3 µs, 계산 5 µs를 가정한다."
       note={
         <>
-          색은 tile이 놓인 shared buffer입니다. <span className="font-semibold text-[#2563eb]">파랑</span> = buffer 0, <span className="font-semibold text-[#0d9488]">청록</span> = buffer 1, 회색 = 겹침 없는 경우.
+          색으로 버퍼를 구별한다. <span className="font-semibold text-[#2563eb]">파랑</span>은 0번, <span className="font-semibold text-[#0d9488]">청록</span>은 1번이다. 회색은 겹침이 없는 경우다.
         </>
       }
-      ariaLabel="tile 네 개의 copy와 compute를 겹치지 않으면 32마이크로초, 두 buffer로 겹치면 23마이크로초가 걸리는 시간표"
+      ariaLabel="타일 네 개를 차례로 복사하고 계산하면 32마이크로초, 버퍼 두 벌로 두 단계를 겹치면 23마이크로초가 걸리는 시간표"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
@@ -87,16 +87,16 @@ export default function PipelineTimelineViz() {
         const end = serial ? 32 : 23;
         return (
           <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto h-auto w-full max-w-[600px]" role="img" aria-label={`${scene.label}: ${scene.summary}`}>
-            <text x={LEFT - 8} y={COPY_Y + 19} textAnchor="end" fontSize={12} fontWeight={700} fill="#64748b">copy</text>
-            <text x={LEFT - 8} y={COMPUTE_Y + 19} textAnchor="end" fontSize={12} fontWeight={700} fill="#64748b">compute</text>
+            <text x={LEFT - 8} y={COPY_Y + 19} textAnchor="end" fontSize={12} fontWeight={700} fill="#64748b">복사</text>
+            <text x={LEFT - 8} y={COMPUTE_Y + 19} textAnchor="end" fontSize={12} fontWeight={700} fill="#64748b">계산</text>
             <Bars bars={serial ? SERIAL_COPY : OVERLAP_COPY} y={COPY_Y} mono={serial} dim={hazard ? 3 : undefined} />
             <Bars bars={serial ? SERIAL_COMPUTE : OVERLAP_COMPUTE} y={COMPUTE_Y} mono={serial} dim={hazard ? 1 : undefined} />
             {hazard && (
               <g>
                 <rect x={tx(6)} y={COPY_Y - 1} width={tx(9) - tx(6)} height={BAR_H + 2} rx={3} fill="none" stroke="#dc2626" strokeWidth={1.25} strokeDasharray="3 2" />
-                <text x={tx(7.6)} y={COPY_Y - 6} textAnchor="end" fontSize={12} fontWeight={700} fill="#dc2626">6µs 시작 ✗</text>
+                <text x={tx(7.6)} y={COPY_Y - 6} textAnchor="end" fontSize={12} fontWeight={700} fill="#dc2626">6 µs 시작 ✗</text>
                 <line x1={tx(8)} x2={tx(8)} y1={COPY_Y - 4} y2={COMPUTE_Y + BAR_H + 4} stroke="#dc2626" strokeWidth={1} />
-                <text x={tx(8.4)} y={COPY_Y - 6} textAnchor="start" fontSize={12} fontWeight={700} fill="#2563eb">8µs 시작 ✓</text>
+                <text x={tx(8.4)} y={COPY_Y - 6} textAnchor="start" fontSize={12} fontWeight={700} fill="#2563eb">8 µs 시작 ✓</text>
               </g>
             )}
             {!serial && !hazard && (

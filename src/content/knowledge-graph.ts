@@ -17156,10 +17156,10 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "입력과 정밀도, 컴파일러, 드라이버, GPU를 고정하고 CPU 기준값과 경계 사례에서 결과가 일치하는 구현만 비교한다. 입력 복사와 커널, 출력 복사와 동기화의 시간표를 보고 실제 대역폭과 워프 대기, 점유율, 전체 지연 시간과 처리량을 함께 확인한다.",
     canonicalHref: "/cs/gpu/cuda-basics#release-gate",
   },
-  "cuda-gemm-output-mapping": { id: "cuda-gemm-output-mapping", kind: "method", domain: "computer-science", label: "CUDA GEMM output-thread mapping", aliases: ["One thread per GEMM output"], definition: "M×N output의 각 원소를 2D global thread에 배정하고 A row와 B column의 K reduction을 boundary-safe하게 수행하는 CUDA matrix-multiplication mapping입니다.", canonicalHref: "/cs/gpu/cuda-matrix-multiply#naive" },
-  "cuda-gemm-tile-reuse-budget": { id: "cuda-gemm-tile-reuse-budget", kind: "method", domain: "computer-science", label: "CUDA GEMM shared-tile reuse budget", aliases: ["Tiled GEMM reuse"], definition: "A·B tile을 global memory에서 block shared memory로 한 번 stage한 뒤 여러 output threads가 재사용해 requested byte당 FLOPs를 높이고 barrier·shared capacity·register 비용과 맞바꾸는 GEMM budget입니다.", canonicalHref: "/cs/gpu/cuda-matrix-multiply#tiled" },
-  "cuda-gemm-edge-predication": { id: "cuda-gemm-edge-predication", kind: "method", domain: "computer-science", label: "CUDA GEMM edge predication", aliases: ["Partial GEMM tile zero fill"], definition: "M·N·K가 tile 배수가 아닐 때 out-of-range tile load를 zero-fill하고 모든 threads가 block barrier에 참여한 뒤 유효 row·column만 store하는 partial-tile correctness contract입니다.", canonicalHref: "/cs/gpu/cuda-matrix-multiply#tiled" },
-  "cuda-gemm-kernel-measurement-gate": { id: "cuda-gemm-kernel-measurement-gate", kind: "method", domain: "computer-science", label: "CUDA GEMM kernel measurement gate", aliases: ["GEMM performance release gate"], definition: "Edge shape의 reference parity 뒤 동일 GPU·software·precision에서 warm-up과 CUDA-event 구간을 고정하고 achieved FLOP/s·bandwidth·actual traffic·resources와 end-to-end median·p95를 비교하는 채택 절차입니다.", canonicalHref: "/cs/gpu/cuda-matrix-multiply#performance" },
+  "cuda-gemm-output-mapping": { id: "cuda-gemm-output-mapping", kind: "method", domain: "computer-science", label: "CUDA GEMM output-thread mapping", aliases: ["One thread per GEMM output"], definition: "M×N 결과의 한 칸을 스레드 하나에 맡긴다. 범위를 확인하고 A의 행과 B의 열에서 K개씩 같은 순번끼리 곱해 더한다.", canonicalHref: "/cs/gpu/cuda-matrix-multiply#naive" },
+  "cuda-gemm-tile-reuse-budget": { id: "cuda-gemm-tile-reuse-budget", kind: "method", domain: "computer-science", label: "CUDA GEMM shared-tile reuse budget", aliases: ["Tiled GEMM reuse"], definition: "A와 B의 타일을 한 번씩 공유 메모리에 올려 같은 블록에서 여러 번 쓴다. 입력 요청 바이트당 연산 수가 늘어나는 대신 동기화와 공유 메모리, 레지스터 비용이 든다.", canonicalHref: "/cs/gpu/cuda-matrix-multiply#tiled" },
+  "cuda-gemm-edge-predication": { id: "cuda-gemm-edge-predication", kind: "method", domain: "computer-science", label: "CUDA GEMM edge predication", aliases: ["Partial GEMM tile zero fill"], definition: "M과 N, K가 타일 크기의 배수가 아니면 범위를 벗어난 입력은 0으로 채운다. 스레드가 모두 기다린 뒤 유효한 행과 열에만 결과를 쓴다.", canonicalHref: "/cs/gpu/cuda-matrix-multiply#tiled" },
+  "cuda-gemm-kernel-measurement-gate": { id: "cuda-gemm-kernel-measurement-gate", kind: "method", domain: "computer-science", label: "CUDA GEMM kernel measurement gate", aliases: ["GEMM performance release gate"], definition: "가장자리까지 정답을 확인한 뒤 같은 GPU와 소프트웨어, 정밀도에서 예열과 이벤트 구간을 고정한다. 처리량과 대역폭, 실제 전송량과 자원, 전체 시간의 중앙값과 p95를 비교한다.", canonicalHref: "/cs/gpu/cuda-matrix-multiply#performance" },
   "cuda-kernel-timing-protocol": {
     id: "cuda-kernel-timing-protocol",
     kind: "method",
@@ -17289,7 +17289,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Hopper TMA producer–consumer pipeline",
     definition:
-      "한 producer thread가 tensor map과 tile 좌표로 global→shared TMA transfer를 발행하고 transaction barrier가 도착 byte를 확인한 뒤 네 warp의 WGMMA consumer가 shared operand를 읽어 register accumulator에 결과를 쌓으며, ping/pong buffer로 다음 copy와 현재 compute를 겹치는 Hopper asynchronous pipeline입니다.",
+      "대표 스레드가 텐서 맵과 타일 좌표를 지정하면 TMA가 전역 메모리에서 공유 메모리로 타일을 옮긴다. 배리어로 바이트 도착을 확인한 뒤 네 워프가 WGMMA로 계산해 결과를 레지스터에 누적한다. 버퍼 두 벌을 번갈아 쓰면 다음 복사와 현재 계산을 겹칠 수 있다.",
     canonicalHref: "/cs/gpu/gpu-arch-hopper#tma",
   },
   "hopper-thread-block-cluster-dsm": {
@@ -17298,7 +17298,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Hopper thread block cluster · DSM",
     definition:
-      "같은 cluster로 scheduling된 blocks가 rank-mapped remote shared memory와 cluster synchronization을 사용하되 cluster lifetime·capacity·residency 안에서만 협력하는 Hopper execution scope입니다.",
+      "같은 클러스터에 함께 배치한 블록이 번호로 다른 블록의 공유 메모리를 찾고 동기화한다. 클러스터가 유지되는 기간과 공유 메모리의 합산 용량, 함께 배치할 수 있는 블록 수가 협력 범위를 제한한다.",
     canonicalHref: "/cs/gpu/gpu-arch-hopper#cluster",
   },
   "hopper-transformer-engine-precision-contract": {
@@ -17307,7 +17307,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Hopper Transformer Engine precision contract",
     definition:
-      "FP8 format·tensor scale·accumulation precision·dense/sparse instruction path와 model quality를 함께 고정해 Tensor Core peak와 achieved application result를 구분하는 precision 계약입니다.",
+      "FP8 형식과 텐서별 배율, 누산 정밀도와 밀집 및 희소 행렬의 명령 경로, 모델 품질을 함께 확인한다. 텐서 코어의 이론상 최고 처리량과 프로그램에서 얻은 성능을 구별한다.",
     canonicalHref: "/cs/gpu/gpu-arch-hopper#transformer-engine",
   },
   "hopper-feature-compatibility-gate": {
@@ -17316,7 +17316,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Hopper feature compatibility release gate",
     definition:
-      "Compute capability·architecture target·GPU·driver·Toolkit·compiler와 resolved TMA/WGMMA/cluster/precision path를 고정하고 unsupported fallback·edge parity·quality·achieved metrics를 비교하는 Hopper feature 채택 절차입니다.",
+      "연산 능력 등급과 컴파일 대상, GPU와 드라이버, 툴킷과 컴파일러, 실제로 선택한 TMA와 WGMMA, 클러스터와 정밀도 설정을 고정한다. 미지원 대상의 대체 경로와 경계 입력의 결과, 품질과 실측 지표를 비교한다.",
     canonicalHref: "/cs/gpu/gpu-arch-hopper#release-gate",
   },
   "gpu-comparison-workload-envelope": {
@@ -22896,7 +22896,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "NVVM",
     ],
     definition:
-      "NVCC가 소스와 실행 대상을 받아 device 코드의 PTX·장치 이미지와 host 결과를 만드는 공개 컴파일 단계입니다. 내부 cudafe++·cicc 호출 순서는 안정된 빌드 인터페이스와 구별합니다.",
+      "nvcc는 소스와 대상을 받아 장치용 PTX와 이미지, 호스트 쪽 결과를 만든다. cudafe++와 cicc의 호출 순서는 공개 단계와 달리 버전별로 바뀔 수 있다.",
     canonicalHref: "/cs/gpu/cuda-compilation-and-isa-analysis#pipeline",
   },
   "ptx-virtual-isa": {
@@ -22912,7 +22912,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "compute_XX",
     ],
     definition:
-      "PTX는 계산을 가상 이름과 연산으로 적은 중간 표현입니다. r<5>·f<4>·rd<11>은 폭이 다른 가상 이름 묶음입니다. 선언 수는 최종 물리 배정량이 아니며 PTX 버전과 target 조건도 확인합니다.",
+      "PTX는 가상 이름과 연산으로 계산을 적는다. r<5>, f<4>, rd<11>은 서로 다른 자료형과 폭의 이름 묶음이다. 실제 배정량과 PTX 판본, 대상 조건은 따로 확인한다.",
     canonicalHref: "/cs/gpu/cuda-compilation-and-isa-analysis#ptx-and-sass",
   },
   "sass-machine-isa": {
@@ -22922,7 +22922,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "SASS · GPU 세대별 기계 ISA",
     aliases: ["SASS", "Machine ISA", "cubin", "sm_XX"],
     definition:
-      "SASS에서는 target이 실행하는 명령과 물리 저장 자리로 같은 계산을 읽습니다. 문서 출력이며 직접 컴파일하거나 실행한 결과가 아닙니다. FFMA와 길이 검사 분기가 없고 명령 간격은 latency가 아닙니다.",
+      "문서의 SASS에 나타난 실제 장치 명령과 물리 저장 자리로 계산을 읽는다. 실행하지 않았고 이 예에는 FFMA와 길이 검사 분기가 없다. 명령 간격으로 지연을 알 수 없다.",
     canonicalHref: "/cs/gpu/cuda-compilation-and-isa-analysis#sass-trace",
   },
   "fatbin-jit-compute-capability": {
@@ -22940,7 +22940,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "cudaErrorNoKernelImageForDevice",
     ],
     definition:
-      "배포한 fatbinary에서 대상 GPU가 사용할 cubin을 선택하거나 지원되는 PTX를 JIT하는 경로입니다. 일반 대상의 호환과 a·f 대상의 제한, driver의 PTX ISA 지원·강제 JIT 설정·cache 상태를 구별합니다.",
+      "팻바이너리에서 GPU가 쓸 cubin을 고르거나 PTX를 JIT로 변환한다. 일반 대상과 a, f 전용 대상의 제약을 구분하고 드라이버의 PTX 지원과 JIT 설정, 캐시 상태를 확인한다.",
     canonicalHref: "/cs/gpu/cuda-compilation-and-isa-analysis#fatbin-and-jit",
   },
   "ptxas-register-allocation-scheduling": {
@@ -22956,7 +22956,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "-maxrregcount",
     ],
     definition:
-      "마지막으로 사용한 값의 자리를 다음 값이 재사용하며, 미리 읽은 값은 더 오래 머뭅니다. Register 제한은 재배치·재계산·spill을 유도할 수 있으며 spill이 항상 같은 방식으로 생기지는 않습니다. ABI 최소치와 실제 보고를 확인합니다.",
+      "마지막으로 쓴 자리를 다시 쓸 수 있고 읽기를 앞당기면 값을 오래 보관할 수 있다. 레지스터를 제한하면 순서 변경과 재계산, 스필도 가능하다. 호출 규약의 최소치와 실제 배정량을 본다.",
     canonicalHref:
       "/cs/gpu/cuda-compilation-and-isa-analysis#ptxas-optimizations",
   },
@@ -22972,7 +22972,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Loop Unrolling",
     ],
     definition:
-      "반복을 묶으면 제어 비용을 나누지만 동시에 살아 있는 값이 늘 수 있습니다. 입력 n이 U로 나뉘는 명령 수 모형이며 꼬리 반복은 별도입니다. 동시 생존·자원 배정과 실제 성능은 compiler 출력과 측정으로 확인합니다.",
+      "반복을 묶으면 원소당 제어 비용이 줄지만 함께 보관할 값은 늘 수 있다. 입력 n이 U의 배수일 때를 계산하고 남은 반복은 따로 센다. 배정량과 성능은 출력과 측정으로 확인한다.",
     canonicalHref: "/cs/gpu/cuda-compilation-and-isa-analysis#unrolling",
   },
   "classic-compiler-optimizations-cuda": {
@@ -22992,7 +22992,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "-fmad",
     ],
     definition:
-      "중복 계산과 쓰이지 않는 값을 줄이고 target에 맞는 연산을 고릅니다. PTX와 SASS 양쪽을 봅니다. 부동소수 반올림·overflow와 메모리 변경 조건을 보존해야 하며 특정 내부 도구가 모든 최적화를 독점하지 않습니다.",
+      "중복 계산과 쓰지 않는 값을 줄이고 장치의 연산을 고른다. 반올림과 범위 초과, 메모리 변경 조건을 보존해야 한다. 최적화가 특정 단계에만 한정되지는 않아 PTX와 SASS를 모두 본다.",
     canonicalHref:
       "/cs/gpu/cuda-compilation-and-isa-analysis#classic-optimizations",
   },
@@ -23011,7 +23011,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "-cfg",
     ],
     definition:
-      "실제 배포 이미지와 최종 명령을 확인하고 시간이 달라진 원인을 측정합니다. Opcode 몇 개의 개수나 SASS 일치만으로 실행 시간 차이를 설명할 수 없습니다. Host·launch·메모리 배치·cache·반복 측정을 함께 봅니다.",
+      "실제 배포 이미지와 명령을 확인한다. 일부 명령 수나 SASS가 같아도 실행 시간이 다를 수 있다. CPU 쪽 실행 조건, 메모리 배치와 캐시를 확인하고 반복해서 잰다.",
     canonicalHref: "/cs/gpu/cuda-compilation-and-isa-analysis#isa-analysis",
   },
   "triton-program-instance-grid": {
@@ -24501,7 +24501,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Hardware performance counter · warp state sampling",
     aliases: ["Hardware Performance Counter", "PM counter", "performance monitor counter", "Warp Sampling", "PC sampling", "warp state sampling", "kernel replay"],
     definition:
-      "SM 안의 hardware counter 가 issue 된 instruction 수나 이동한 byte 수를 사건마다 세는 방식과, sampler 가 SM 마다 고정 간격(32~2048 clock)으로 active warp 하나를 골라 program counter 와 scheduler 상태를 기록하는 방식을 합친 profiler 의 두 측정 원리로, counter 는 양을 주고 sampling 은 기다린 이유의 통계를 줍니다.",
+      "하드웨어 카운터는 발행한 명령 수와 이동한 바이트 수를 센다. 표본 수집기는 SM마다 일정한 간격으로 워프 하나의 명령 주소와 상태를 뽑는다. 간격의 예는 32클록과 2,048클록이다.",
     canonicalHref: "/cs/gpu/warp-stall-reasons-and-issue-utilization#sampling",
   },
   "warp-stall-reason-taxonomy": {
@@ -24511,7 +24511,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Warp stall reason taxonomy",
     aliases: ["Warp Stall Reasons", "stall reason taxonomy", "warp scheduler state", "Wait stall", "Math Pipe Throttle", "MIO Throttle", "LG Throttle", "No Instruction stall", "Membar stall", "warp state statistics"],
     definition:
-      "Sampler 가 본 순간 warp 가 issue 됐는지(selected), 준비됐지만 밀렸는지(not selected), 무엇을 기다렸는지(long·short scoreboard, barrier, wait, math pipe·MIO·LG throttle, no instruction 등)로 나눈 Nsight Compute 의 상태 분류로, 각 이름은 기다린 대상을 말하고 처방은 그 대상을 줄이는 쪽입니다.",
+      "selected는 명령을 냈고 not selected는 차례를 양보했다. 대기는 스코어보드, 동기화, 고정 지연, 계산 파이프나 MIO·LG 대기열, 명령을 가져오지 못한 경우 등으로 나눈다.",
     canonicalHref: "/cs/gpu/warp-stall-reasons-and-issue-utilization#stall-taxonomy",
   },
   "long-vs-short-scoreboard-stall": {
@@ -24521,7 +24521,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Long scoreboard stall · short scoreboard stall",
     aliases: ["Long Scoreboard Stall", "Short Scoreboard Stall", "L1TEX dependency stall", "MIO dependency stall"],
     definition:
-      "Scoreboard 표시가 남아 warp 가 issue 하지 못한 clock 을 기다린 경로로 나눈 두 stall 로, L1TEX 를 지나는 global·local·surface·texture 결과를 기다리면 long scoreboard, MIO queue 를 지나는 shared memory·특수 함수·dynamic branch 결과를 기다리면 short scoreboard 이며 처방은 각각 access pattern·cache hit 와 bank conflict·load 폭입니다.",
+      "전역·로컬·표면·텍스처 메모리 등 L1TEX 경로는 long scoreboard로 분류해 접근 방식과 캐시 적중률을 본다. 공유 메모리와 특수 함수, 동적 분기 등 MIO 경로는 short scoreboard로 분류해 뱅크 충돌과 읽기 폭을 살핀다.",
     canonicalHref: "/cs/gpu/warp-stall-reasons-and-issue-utilization#scoreboard-barrier",
   },
   "barrier-stall": {
@@ -24531,7 +24531,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Barrier stall · CTA barrier wait",
     aliases: ["Barrier Stall", "CTA barrier stall", "__syncthreads stall", "sibling warp wait"],
     definition:
-      "같은 block 의 warp 가 __syncthreads() 같은 CTA barrier 에 먼저 도착해 형제 warp 가 모두 올 때까지 issue 할 instruction 이 없는 상태로, barrier 앞의 갈라진 경로가 주 원인이며 처방은 barrier 앞 일의 균등화와 block 축소이되 shared memory 가 새 occupancy 한도가 될 수 있습니다.",
+      "__syncthreads()에 먼저 온 워프는 같은 블록의 다른 워프가 올 때까지 기다린다. 분기 전후에 일을 고르게 나누고 블록을 줄일 때 공유 메모리 한도를 확인한다.",
     canonicalHref: "/cs/gpu/warp-stall-reasons-and-issue-utilization#scoreboard-barrier",
   },
   "eligible-warps-per-scheduler": {
@@ -24541,7 +24541,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Eligible warps per scheduler · not selected",
     aliases: ["Eligible Warps per Scheduler", "Not Selected", "not selected warp", "One or More Eligible", "Active Warps Per Scheduler"],
     definition:
-      "매 clock scheduler 가 고를 수 있었던 warp 수의 평균으로, clock 당 issue 는 하나뿐이라 eligible 이 2 이상인 clock 마다 not selected warp 가 생기므로 not selected 표본이 많다는 것은 warp 가 부족한 것이 아니라 충분하다는 뜻이고, 평균이 1 아래면 slot 이 비는 clock 이 반드시 있습니다.",
+      "한 번에 하나만 고르면 후보가 둘 이상인 클록에 차례를 양보하는 워프가 생긴다. 후보가 평균 한 개보다 적으면 기회가 빈 클록이 있다.",
     canonicalHref: "/cs/gpu/warp-stall-reasons-and-issue-utilization#eligible-issue-slot",
   },
   "issue-slot-utilization": {
@@ -24551,7 +24551,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Issue slot utilization · issue active",
     aliases: ["Issue Slot Utilization", "Issued Warp Per Scheduler", "issued cycles / active cycles", "issue active ratio"],
     definition:
-      "Scheduler 가 살아 있던 active clock 가운데 실제로 instruction 을 낸 clock 의 비율(C_issued / C_active)로, eligible 이 하나 이상인 clock 의 비율과 같고 평균 eligible 수 Ē 를 상한으로 가지며, 이 값이 낮을 때만 stall reason 이 처방으로 이어집니다.",
+      "발행률은 단순 모형에서 활동한 클록 중 명령을 낸 비율이다. 후보가 있으면 항상 발행한다고 두면 후보가 있는 클록의 비율과 같고 평균 후보 수를 넘지 못한다.",
     canonicalHref: "/cs/gpu/warp-stall-reasons-and-issue-utilization#eligible-issue-slot",
   },
   "sm-utilization-vs-issue-active": {
@@ -24561,7 +24561,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "SM utilization · issue active · SM throughput",
     aliases: ["SM Utilization", "SM Active Cycles", "SM Busy", "SM active / elapsed"],
     definition:
-      "Elapsed 가운데 SM 에 warp 가 하나라도 있던 clock 의 비율(SM utilization)과, 그 active clock 가운데 issue 한 비율(issue active), issue 된 instruction 이 pipe peak 를 채운 비율(SM throughput)을 곱으로 잇는 세 층위의 이용률로, 첫 층이 낮으면 grid 크기·tail 의 문제이고 둘째 층이 낮을 때만 stall 을 읽습니다.",
+      "전체 클록 중 SM에 워프가 있던 비율과 그중 발행한 비율을 곱한다. 파이프 처리량은 따로 확인한다. 앞 비율이 낮으면 블록 수를 보고 두 번째 비율이 낮으면 대기 원인을 살핀다.",
     canonicalHref: "/cs/gpu/warp-stall-reasons-and-issue-utilization#sm-utilization",
   },
   "batch-1-megakernel-optimization": {
@@ -52229,13 +52229,13 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     reason:
       "Weight·bias gradient와 앞 layer input gradient를 만들어 network reverse flow를 이어간다.",
   },
-  { from: "matrix-multiplication", to: "cuda-gemm-output-mapping", relation: "prerequisite", reason: "Row–column reduction의 수학 의미를 output thread에 배치한다." },
+  { from: "matrix-multiplication", to: "cuda-gemm-output-mapping", relation: "prerequisite", reason: "행과 열의 같은 순번끼리 곱해 더하는 계산을 결과를 맡은 스레드에 배정한다." },
   { from: "cuda-global-index", to: "cuda-gemm-output-mapping", relation: "prerequisite", reason: "전체 배열의 행과 열 번호로 결과를 쓸 스레드를 정한다." },
-  { from: "cuda-gemm-output-mapping", to: "cuda-gemm-tile-reuse-budget", relation: "optimizes", reason: "같은 계산의 반복 A·B global load를 block reuse로 줄입니다." },
+  { from: "cuda-gemm-output-mapping", to: "cuda-gemm-tile-reuse-budget", relation: "optimizes", reason: "같은 블록에서 입력을 나눠 쓰면 같은 행렬곱에 필요한 전역 메모리 읽기 요청이 줄어든다." },
   { from: "cuda-shared-scratchpad", to: "cuda-gemm-tile-reuse-budget", relation: "prerequisite", reason: "한 블록의 공유 메모리에 둔 타일은 같은 블록 안에서 다시 쓸 수 있다." },
   { from: "cuda-synchronization-scope", to: "cuda-gemm-edge-predication", relation: "prerequisite", reason: "일부만 채운 타일도 블록의 모든 참여 스레드가 읽기와 덮어쓰기 배리어를 지나야 한다." },
-  { from: "cuda-gemm-tile-reuse-budget", to: "cuda-gemm-kernel-measurement-gate", relation: "evaluates", reason: "요청 traffic 감소가 actual bytes와 elapsed 개선으로 나타나는지 검사합니다." },
-  { from: "cuda-gemm-edge-predication", to: "cuda-gemm-kernel-measurement-gate", relation: "evaluates", reason: "Odd·non-multiple shape의 reference parity를 먼저 검사합니다." },
+  { from: "cuda-gemm-tile-reuse-budget", to: "cuda-gemm-kernel-measurement-gate", relation: "evaluates", reason: "요청량을 줄인 뒤 실제 전송량과 경과 시간도 줄었는지 확인한다." },
+  { from: "cuda-gemm-edge-predication", to: "cuda-gemm-kernel-measurement-gate", relation: "evaluates", reason: "홀수이거나 타일 크기의 배수가 아닌 입력에서 기준 결과와 먼저 비교한다." },
   { from: "gpu-roofline-peak-achieved", to: "cuda-gemm-kernel-measurement-gate", relation: "prerequisite", reason: "측정한 초당 연산 수와 대역폭을 사양상 상한과 구별한다." },
   {
     from: "cuda-host-device-kernel-lifecycle",
@@ -52475,32 +52475,32 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "hopper-tma-producer-consumer-pipeline",
     relation: "extends",
     reason:
-      "TMA destination과 consumer scope를 cluster DSM까지 넓힐 수 있습니다.",
+      "TMA가 데이터를 보내고 워프가 값을 읽는 범위를 클러스터의 DSM까지 넓힐 수 있다.",
   },
   {
     from: "hopper-tma-producer-consumer-pipeline",
     to: "hopper-transformer-engine-precision-contract",
     relation: "optimizes",
     reason:
-      "Matrix consumer가 기다리지 않도록 precision-specific tiles를 공급합니다.",
+      "행렬 계산이 입력을 기다리지 않도록 정밀도에 맞는 형식으로 타일을 준비한다.",
   },
   {
     from: "hopper-tma-producer-consumer-pipeline",
     to: "hopper-feature-compatibility-gate",
     relation: "evaluates",
-    reason: "TMA path와 fallback의 parity·traffic·latency를 검사합니다.",
+    reason: "TMA와 대체 경로에서 결과가 같은지 확인하고 전송량과 지연을 비교한다.",
   },
   {
     from: "hopper-thread-block-cluster-dsm",
     to: "hopper-feature-compatibility-gate",
     relation: "evaluates",
-    reason: "Cluster support·residency·DSM 결과를 baseline과 비교합니다.",
+    reason: "클러스터 지원 여부와 동시 배치 수를 확인하고 DSM의 결과를 기본 경로와 비교한다.",
   },
   {
     from: "hopper-transformer-engine-precision-contract",
     to: "hopper-feature-compatibility-gate",
     relation: "evaluates",
-    reason: "FP8 quality와 achieved performance를 함께 검사합니다.",
+    reason: "FP8을 쓸 때의 모델 품질과 실제 처리 속도를 함께 확인한다.",
   },
   {
     from: "gpu-roofline-peak-achieved",
@@ -78208,7 +78208,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "attention-tiling",
     relation: "prerequisite",
     reason:
-      "GEMM에서 shared-memory tile을 재사용해 global 접근을 줄이던 원리를 attention의 두 matmul과 softmax로 넓힌다.",
+      "공유 메모리에 행렬 조각을 올려 다시 쓰는 아이디어를 어텐션의 두 행렬곱과 소프트맥스에 적용한다.",
   },
   {
     from: "softmax-max-shift-invariance",
@@ -79200,14 +79200,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "ptx-virtual-isa",
     relation: "produces",
     reason:
-      "cicc 단계의 출력이 PTX 이며 pipeline 의 앞단이 세대 무관한 이유가 PTX 의 가상성입니다.",
+      "일부 버전에서는 cicc가 PTX를 출력한다. PTX가 계산을 가상 명령으로 표현하므로 여러 대상에서 같은 중간 표현을 활용할 수 있다.",
   },
   {
     from: "ptx-virtual-isa",
     to: "sass-machine-isa",
     relation: "prerequisite",
     reason:
-      "SASS 는 항상 PTX 를 ptxas 나 driver JIT 가 번역한 결과이므로 PTX 가 먼저 있어야 합니다.",
+      "이 예의 기본 컴파일 경로에서는 PTX를 ptxas나 드라이버가 번역해 대상 GPU의 SASS를 만든다.",
   },
   {
     from: "cuda-warp-simt",
@@ -79221,21 +79221,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "fatbin-jit-compute-capability",
     relation: "constrains",
     reason:
-      "SASS 가 세대별 기계어라서 같은 major 안에서만 호환되고, 그 제약 때문에 fatbin 에 PTX 를 함께 넣는 JIT 경로가 필요합니다.",
+      "일반 cubin은 등급 앞자리가 달라지면 바로 쓸 수 없다. 팻바이너리에 PTX를 담으면 지원하는 다른 GPU에서 JIT로 변환할 여지가 있다.",
   },
   {
     from: "fatbin-jit-compute-capability",
     to: "hopper-feature-compatibility-gate",
     relation: "constrains",
     reason:
-      "compute_80 PTX 를 H100 에서 JIT 하면 Hopper 전용 instruction 이 나오지 않으므로 feature 사용 여부는 fatbin 구성에 묶입니다.",
+      "H100에서 compute_80용 PTX를 실행 시점에 컴파일해도 소스에 호퍼 전용 명령이 자동으로 생기지는 않는다. 어떤 대상을 실행 파일에 담았는지 확인한다.",
   },
   {
     from: "ptx-virtual-isa",
     to: "ptxas-register-allocation-scheduling",
     relation: "prerequisite",
     reason:
-      "가상 register 가 수에 제한이 없기 때문에 물리 register 로 줄이는 allocation 이 별도 단계로 필요합니다.",
+      "PTX의 가상 이름을 실제 장치가 가진 유한한 레지스터에 배정하는 단계가 필요하다.",
   },
   {
     from: "ptxas-register-allocation-scheduling",
@@ -79249,7 +79249,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "loop-unrolling-tradeoff",
     relation: "constrains",
     reason:
-      "Unroll 의 이득은 scheduler 가 load 를 얼마나 앞당기느냐에, 비용은 allocator 가 그 값을 얼마나 오래 살리느냐에 묶입니다.",
+      "반복문을 풀어 읽기를 앞당기면 기다림을 줄일 수 있지만 읽은 값을 오래 보관할 수 있다.",
   },
   {
     from: "gpu-latency-hiding-occupancy",
@@ -79263,21 +79263,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "classic-compiler-optimizations-cuda",
     relation: "constrains",
     reason:
-      "어느 최적화가 cicc 에서 일어나고 어느 것이 ptxas 에서 일어나는지는 pipeline 의 단계 구분에서 정해집니다.",
+      "컴파일 단계별 출력을 비교하면 어느 시점에 계산이 바뀌었는지 좁힐 수 있다. 내부 도구별 최적화 순서는 버전에 따라 달라진다.",
   },
   {
     from: "classic-compiler-optimizations-cuda",
     to: "ptx-sass-gap-isa-analysis",
     relation: "produces",
     reason:
-      "Instruction selection 과 ptxas 의 재최적화가 PTX 와 SASS 의 수를 다르게 만드는 원인입니다.",
+      "기계 명령을 고르고 ptxas가 다시 최적화하는 과정에서 PTX와 SASS의 명령 수가 달라질 수 있다.",
   },
   {
     from: "sass-machine-isa",
     to: "ptx-sass-gap-isa-analysis",
     relation: "prerequisite",
     reason:
-      "SASS 가 실제 실행되는 코드이므로 분석 도구가 열어야 하는 대상도 SASS 입니다.",
+      "실제 장치가 실행할 이미지에 든 기계 명령을 분석하려면 그 이미지의 SASS를 확인한다.",
   },
   {
     from: "ptx-sass-gap-isa-analysis",
@@ -79289,11 +79289,11 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "triton-block-programming-model", to: "triton-program-instance-grid", relation: "prerequisite", reason: "Program 이 thread 가 아니라 value block 을 다룬다는 모델이 있어야 instance·pid·BLOCK_SIZE 의 역할이 정해집니다." },
   { from: "cuda-global-index", to: "triton-program-instance-grid", relation: "contrasts", reason: "CUDA는 blockIdx와 threadIdx로 원소 하나의 번호를 만든다. Triton은 pid와 arange로 블록 전체의 위치를 구한다." },
   { from: "triton-program-instance-grid", to: "triton-masked-block-memory-access", relation: "prerequisite", reason: "Block 모양의 offsets 가 있어야 같은 모양의 mask 를 만들어 load·store 에 넘길 수 있습니다." },
-  { from: "cuda-gemm-edge-predication", to: "triton-masked-block-memory-access", relation: "contrasts", reason: "CUDA GEMM 이 thread 별 predicate 분기로 하는 경계 처리를 Triton 은 block 연산의 mask 인자로 대신합니다." },
+  { from: "cuda-gemm-edge-predication", to: "triton-masked-block-memory-access", relation: "contrasts", reason: "CUDA 행렬곱에서 스레드마다 검사하던 범위를 트라이튼에서는 블록 연산의 마스크로 지정할 수 있다." },
   { from: "cuda-warp-simt", to: "triton-launch-meta-parameters", relation: "prerequisite", reason: "NVIDIA의 워프가 스레드 32개로 이뤄진다는 점을 알아야 num_warps로 인스턴스당 스레드 수를 구할 수 있다." },
   { from: "cuda-shared-scratchpad", to: "triton-launch-meta-parameters", relation: "constrains", reason: "num_stages를 늘리면 파이프라인 버퍼가 더 많은 공유 메모리를 차지해 SM당 실행 인스턴스 수가 제한될 수 있다." },
   { from: "triton-launch-meta-parameters", to: "triton-autotune-search-space", relation: "prerequisite", reason: "Autotune 의 config 하나가 constexpr 값과 num_warps·num_stages 의 묶음이므로 meta-parameter 의 의미가 먼저 필요합니다." },
-  { from: "cuda-gemm-tile-reuse-budget", to: "triton-autotune-search-space", relation: "constrains", reason: "Tile 크기별 register·shared memory 예산이 config 가 실제로 실행 가능한지와 어느 것이 빠른지를 정합니다." },
+  { from: "cuda-gemm-tile-reuse-budget", to: "triton-autotune-search-space", relation: "constrains", reason: "타일별로 레지스터와 공유 메모리가 얼마나 필요한지 보고 실행 가능한 설정을 추린 뒤 속도를 잰다." },
   { from: "triton-autotune-search-space", to: "triton-jit-specialization", relation: "produces", reason: "선택된 config 의 constexpr 값과 launch option 이 JIT cache key 의 두 층을 채워 variant 컴파일을 일으킵니다." },
   { from: "triton-program-instance-grid", to: "triton-jit-specialization", relation: "prerequisite", reason: "BLOCK_SIZE 가 tl.constexpr 이라는 사실이 compile-time constant specialization 의 출발점입니다." },
   { from: "triton-jit-specialization", to: "triton-compiler-pipeline", relation: "prerequisite", reason: "Cache miss 가 난 key 의 인자 성질과 constexpr 값을 입력으로 compiler pipeline 이 한 variant 를 만듭니다." },
@@ -79301,11 +79301,11 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "cuda-global-coalescing", to: "triton-automatic-vectorization-coalescing", relation: "prerequisite", reason: "컴파일러는 워프가 연속된 주소를 받아 메모리 요청을 모을 수 있도록 배치를 고른다." },
   { from: "triton-jit-specialization", to: "triton-automatic-vectorization-coalescing", relation: "constrains", reason: "16 배수·정렬 specialization 이 있어야 128-bit load 로 합칠 수 있고 do_not_specialize 는 그 기회를 없앱니다." },
   { from: "triton-launch-meta-parameters", to: "triton-compiler-pipeline", relation: "constrains", reason: "num_warps 는 layout 의 warp 배분을, num_stages 는 pipeline pass 의 단계 수를 정합니다." },
-  { from: "hopper-tma-producer-consumer-pipeline", to: "cuda-vs-triton-tradeoff", relation: "constrains", reason: "TMA·warp specialization 을 손으로 발행할 수 있는가가 CUDA 와 Triton 의 제어 범위 축을 가릅니다." },
+  { from: "hopper-tma-producer-consumer-pipeline", to: "cuda-vs-triton-tradeoff", relation: "constrains", reason: "TMA 전송을 직접 요청하고 워프별 역할을 지정할 수 있는지는 CUDA와 트라이톤에서 제어할 수 있는 범위를 비교하는 기준이다." },
   { from: "triton-compiler-pipeline", to: "cuda-vs-triton-tradeoff", relation: "constrains", reason: "Compiler pass 가 인식하는 패턴 범위가 Triton 쪽 제어 범위와 성능 재현 조건의 상한입니다." },
   { from: "cuda-vs-triton-tradeoff", to: "gpu-kernel-abstraction-release-gate", relation: "prerequisite", reason: "세 축의 비교 결과가 있어야 library·DSL·custom CUDA 후보를 target matrix 에서 채택하는 gate 를 돌릴 수 있습니다." },
   { from: "triton-jit-specialization", to: "cuda-vs-triton-tradeoff", relation: "constrains", reason: "Variant 수가 첫 호출 컴파일 시간과 cache 크기로 나타나므로 컴파일 시점 축의 비용을 정합니다." },
-  { from: "cuda-gemm-tile-reuse-budget", to: "cutlass-gemm-tile-hierarchy", relation: "prerequisite", reason: "Shared tile 재사용 예산의 산수가 있어야 세 층으로 자르는 이유를 memory 계층별 재사용 거리로 설명할 수 있습니다." },
+  { from: "cuda-gemm-tile-reuse-budget", to: "cutlass-gemm-tile-hierarchy", relation: "prerequisite", reason: "공유 메모리에 올린 값을 몇 번 쓰는지 계산하면 메모리 계층마다 값을 다시 쓸 거리가 달라 세 단계로 나누는 이유가 보인다." },
   { from: "cuda-warp-simt", to: "tensor-core-mma-instruction", relation: "prerequisite", reason: "워프 전체가 함께 발행하는 MMA 명령을 이해하려면 워프와 레인을 먼저 구별해야 한다." },
   { from: "tensor-core-mma-instruction", to: "cutlass-gemm-tile-hierarchy", relation: "constrains", reason: "명령의 M×N×K 모양이 가장 안쪽 tile 을 정하고 warp tile 이 그 배수가 되어야 합니다." },
   { from: "cutlass-gemm-tile-hierarchy", to: "gemm-mainloop-and-epilogue", relation: "prerequisite", reason: "Mainloop 한 k-iteration 은 세 tile 층을 한 칸씩 내려가는 순서이며 epilogue 는 fragment 모양의 accumulator 를 되돌립니다." },
@@ -79318,7 +79318,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "cute-copy-and-mma-atoms", to: "gemm-mainloop-and-epilogue", relation: "produces", reason: "Mainloop 의 copy·gemm 호출이 받는 인자가 TiledCopy·TiledMMA 입니다." },
   { from: "cuda-shared-bank-conflict", to: "shared-memory-swizzle-layout", relation: "prerequisite", reason: "ldmatrix가 여덟 행을 읽을 때 생기는 뱅크 충돌을 줄이기 위해 주소 배치를 재배열한다." },
   { from: "cute-layout-composition-tiling", to: "shared-memory-swizzle-layout", relation: "prerequisite", reason: "Swizzle 은 offset→offset bijection 을 shape·stride layout 바깥에 합성한 것입니다." },
-  { from: "shared-memory-swizzle-layout", to: "hopper-tma-producer-consumer-pipeline", relation: "constrains", reason: "TMA 가 올리는 tile 은 descriptor 에 같은 swizzle 모드를 적어야 ldmatrix·wgmma 가 읽는 layout 과 맞습니다." },
+  { from: "shared-memory-swizzle-layout", to: "hopper-tma-producer-consumer-pipeline", relation: "constrains", reason: "TMA로 옮긴 타일을 ldmatrix와 wgmma가 읽을 때는 디스크립터의 주소 재배열 방식과 실제 데이터 배치가 맞아야 한다." },
   { from: "gemm-mainloop-and-epilogue", to: "cutlass-collective-gemm-composition", relation: "prerequisite", reason: "Collective mainloop·epilogue 는 이 두 구간을 tile·copy·MMA policy 로 조립한 상위 단위입니다." },
   {
     from: "gpu-memory-traffic-hierarchy",
@@ -79462,7 +79462,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   },
   { from: "gemm-mainloop-and-epilogue", to: "cutlass-collective-mainloop-epilogue", relation: "prerequisite", reason: "Collective 는 한 k-iteration 의 copy→mma 순서를 K 전체의 stage pipeline 으로 고정한 class 입니다." },
   { from: "cutlass-collective-gemm-composition", to: "cutlass-collective-mainloop-epilogue", relation: "extends", reason: "선택 층의 지도에서 collective 를 조합한다고만 말한 것을 template 인자와 producer·consumer 계약으로 확장합니다." },
-  { from: "hopper-tma-producer-consumer-pipeline", to: "cutlass-collective-mainloop-epilogue", relation: "prerequisite", reason: "Warp-specialized mainloop 의 producer·consumer 와 barrier phase 가 이 hardware pipeline 위에 놓입니다." },
+  { from: "hopper-tma-producer-consumer-pipeline", to: "cutlass-collective-mainloop-epilogue", relation: "prerequisite", reason: "워프별 역할을 나눈 주 반복문에서는 이 경로를 바탕으로 전송과 계산 담당을 정하고 배리어 회차를 맞춘다." },
   { from: "shared-memory-swizzle-layout", to: "cutlass-collective-mainloop-epilogue", relation: "constrains", reason: "SmemLayoutAtom 의 swizzle 모드가 TMA descriptor 와 일치해야 collective 가 컴파일·동작합니다." },
   { from: "gpu-latency-hiding-occupancy", to: "gemm-pipeline-stage-count", relation: "prerequisite", reason: "다음 단계의 읽기를 미리 요청하면 전역 메모리에서 값을 기다리는 동안 계산할 수 있다." },
   { from: "cuda-shared-scratchpad", to: "gemm-pipeline-stage-count", relation: "constrains", reason: "블록에서 쓸 수 있는 공유 메모리 용량과 캐시와의 배분 설정에 따라 한 번에 둘 수 있는 단계 수가 제한된다." },
@@ -79474,7 +79474,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "gemm-wave-quantization", to: "stream-k-decomposition", relation: "prerequisite", reason: "Stream-K 가 없애려는 낭비의 정의와 효율식이 wave quantization 입니다." },
   { from: "split-k-shape-parallelism", to: "stream-k-decomposition", relation: "contrasts", reason: "Split-K 는 모든 tile 의 K 를 같은 수로 잘라 threadblock 을 늘리고, Stream-K 는 grid 를 고정하고 경계 tile 만 자른다." },
   { from: "persistent-tile-scheduler-loop", to: "stream-k-decomposition", relation: "prerequisite", reason: "Stream-K 는 persistent grid 위에서 각 threadblock 의 iteration 구간을 정하는 scheduler 입니다." },
-  { from: "hopper-thread-block-cluster-dsm", to: "cutlass-cluster-launch-multicast", relation: "prerequisite", reason: "Cluster 와 DSM 의 hardware 정의가 있어야 CUTLASS 의 ClusterShape 와 multicast 를 설명할 수 있습니다." },
+  { from: "hopper-thread-block-cluster-dsm", to: "cutlass-cluster-launch-multicast", relation: "prerequisite", reason: "클러스터와 DSM이 어떻게 동작하는지 알아야 CUTLASS의 ClusterShape와 여러 블록으로 동시에 보내는 전송을 설명할 수 있다." },
   { from: "cutlass-cluster-launch-multicast", to: "cutlass-collective-mainloop-epilogue", relation: "constrains", reason: "ClusterShape 는 DispatchPolicy 의 인자이며 multicast 가 A·B 의 copy 방식을 바꿉니다." },
   { from: "cutlass-cluster-launch-multicast", to: "persistent-tile-scheduler-loop", relation: "constrains", reason: "Cluster 를 쓰면 grid 와 tile 번호를 cluster 단위로 세야 합니다." },
   { from: "cutlass-collective-mainloop-epilogue", to: "cutlass-profiler-autotuning", relation: "produces", reason: "Collective 의 template 인자 공간이 profiler 가 실측하는 후보 공간입니다." },
@@ -80902,19 +80902,19 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
       "이론 점유율과 실측 점유율의 차이를 보면 레지스터나 일 분배 중 어디를 살필지 판단하는 데 도움이 된다.",
   },
   { from: "cuda-bottleneck-hypothesis-loop", to: "hardware-performance-counter-sampling", relation: "prerequisite", reason: "시간축에서 오래 걸린 커널을 고른 뒤 하드웨어 지표 중 무엇을 어떻게 잴지 정한다." },
-  { from: "hardware-performance-counter-sampling", to: "warp-stall-reason-taxonomy", relation: "produces", reason: "Sampler 가 뽑은 warp 상태 표본을 원인별로 나눈 것이 stall reason 분포입니다." },
+  { from: "hardware-performance-counter-sampling", to: "warp-stall-reason-taxonomy", relation: "produces", reason: "수집한 워프 표본을 각 상태에 따라 나누면 대기의 분포가 보인다." },
   { from: "warp-scoreboard-ready-stalled", to: "warp-stall-reason-taxonomy", relation: "prerequisite", reason: "워프가 명령을 낼 수 있는지, 기다린다면 무엇 때문인지 프로파일러의 항목별로 살핀다." },
-  { from: "warp-stall-reason-taxonomy", to: "long-vs-short-scoreboard-stall", relation: "extends", reason: "Taxonomy 의 두 scoreboard 항목을 기다린 경로(L1TEX·MIO)로 나눠 처방을 갈라 놓습니다." },
-  { from: "warp-stall-reason-taxonomy", to: "barrier-stall", relation: "extends", reason: "Taxonomy 의 barrier 항목을 형제 warp 대기와 block 크기의 처방으로 풀어 놓습니다." },
+  { from: "warp-stall-reason-taxonomy", to: "long-vs-short-scoreboard-stall", relation: "extends", reason: "L1TEX와 MIO 중 어느 경로의 값을 기다렸는지에 따라 확인할 항목을 나눈다." },
+  { from: "warp-stall-reason-taxonomy", to: "barrier-stall", relation: "extends", reason: "동기화에 먼저 도착한 워프가 얼마나 기다리는지 보고 블록 크기를 줄일지 정한다." },
   { from: "gpu-memory-transaction-sector", to: "long-vs-short-scoreboard-stall", relation: "constrains", reason: "주소가 흩어져 섹터 수가 늘고 long scoreboard 대기가 많아진다면 접근 패턴부터 바꿔 본다." },
   { from: "cuda-shared-bank-conflict", to: "long-vs-short-scoreboard-stall", relation: "produces", reason: "뱅크 충돌로 공유 메모리 요청을 여러 번에 나눠 처리하면 short scoreboard 대기 표본이 늘 수 있다." },
   { from: "cuda-synchronization-scope", to: "barrier-stall", relation: "prerequisite", reason: "블록 배리어의 보장을 알아야 그 지점에서 기다린 시간이 실행 정지로 잡히는 이유를 읽을 수 있다." },
   { from: "warp-scoreboard-ready-stalled", to: "eligible-warps-per-scheduler", relation: "produces", reason: "스코어보드에서 입력 대기가 끝나고 나머지 조건도 만족해 발행 가능한 워프를 클록마다 세어 평균을 낸다." },
-  { from: "eligible-warps-per-scheduler", to: "issue-slot-utilization", relation: "constrains", reason: "Clock 당 issue 는 하나뿐이라 평균 eligible 수가 issue slot utilization 의 상한이 됩니다." },
+  { from: "eligible-warps-per-scheduler", to: "issue-slot-utilization", relation: "constrains", reason: "한 클록에 한 번만 명령을 내는 모형에서는 평균 후보 수로 발행률의 상한을 구할 수 있다." },
   { from: "gpu-issue-pipeline-bubble", to: "issue-slot-utilization", relation: "contrasts", reason: "슬롯 하나인 모형에서 빈 이유가 모두 후보 없음이라면 발행 사용률은 1에서 해당 비율을 뺀 값이다. 실측에서는 두 지표의 분모와 미발행 사유를 확인한다." },
   { from: "warp-instruction-issue-dispatch", to: "issue-slot-utilization", relation: "prerequisite", reason: "한 스케줄러가 클록마다 명령을 하나씩 발행하는 모형에서 명령을 낸 클록 수를 센다." },
   { from: "tlp-ilp-mlp-latency-hiding", to: "issue-slot-utilization", relation: "optimizes", reason: "준비된 워프와 독립 명령을 늘려 후보가 없는 클록을 줄이면 발행 사용률을 높일 수 있다." },
-  { from: "issue-slot-utilization", to: "sm-utilization-vs-issue-active", relation: "extends", reason: "Issue active 는 세 층위 이용률의 가운데 층이며 SM active 비율과 곱해 elapsed 기준 issue 비율이 됩니다." },
+  { from: "issue-slot-utilization", to: "sm-utilization-vs-issue-active", relation: "extends", reason: "SM이 활동한 비율과 그중 명령을 낸 비율을 곱하면 전체 클록에서 명령을 낸 비율이 된다." },
   { from: "gpu-execution-pipe-utilization", to: "sm-utilization-vs-issue-active", relation: "contrasts", reason: "발행이 잦아도 실제 처리량은 낮을 수 있다. 세 단계 중 마지막으로 실행 경로별 처리량을 최댓값에 견줘 본다." },
   { from: "sm-utilization-vs-issue-active", to: "latency-launch-bound-kernel", relation: "evaluates", reason: "SM이 활성화된 시간 비율이 낮으면 워프 대기로 단정하기 전에 그리드 크기와 마지막 블록의 실행 시간, 커널 호출 간격부터 확인한다." },
   { from: "warp-stall-reason-taxonomy", to: "cuda-bottleneck-hypothesis-loop", relation: "evaluates", reason: "가장 흔한 대기 이유를 보고 병목의 원인 후보와 시험할 변경 한 가지를 고른다." },
@@ -80925,7 +80925,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "gpu-persistent-kernel-work-queue", to: "megakernel-global-scheduling", relation: "prerequisite", reason: "Worker 가 queue 에서 task 를 꺼내는 persistent 실행 모델 위에 여러 operator 의 task 를 올린 것이 megakernel 입니다." },
   { from: "megakernel-global-scheduling", to: "intra-kernel-vs-inter-kernel-synchronization", relation: "produces", reason: "Kernel 경계를 지우면 경계가 공짜로 주던 의존 보장을 counter 와 barrier 로 kernel 안에서 다시 만들어야 합니다." },
   { from: "cuda-synchronization-scope", to: "intra-kernel-vs-inter-kernel-synchronization", relation: "prerequisite", reason: "스트림 안의 커널 실행 순서와 메모리 접근 결과가 보이는 범위를 함께 봐야 커널 사이의 동기화를 설명할 수 있다." },
-  { from: "hopper-tma-producer-consumer-pipeline", to: "intra-kernel-vs-inter-kernel-synchronization", relation: "prerequisite", reason: "Block 안의 producer·consumer warpgroup 동기화가 intra-kernel synchronization 의 block 층입니다." },
+  { from: "hopper-tma-producer-consumer-pipeline", to: "intra-kernel-vs-inter-kernel-synchronization", relation: "prerequisite", reason: "블록 안에서 값을 준비하는 워프 그룹과 쓰는 워프 그룹이 동기화하는 과정도 커널 내부의 블록 단위 동기화에 해당한다." },
   { from: "kernel-resource-lifetime", to: "cross-operator-resource-sharing", relation: "produces", reason: "Register 와 shared memory 가 launch 때 고정되므로 여러 operator 가 그 하나의 예산을 나눠 써야 합니다." },
   { from: "gpu-register-residency-budget", to: "cross-operator-resource-sharing", relation: "prerequisite", reason: "작업별 최대치로 레지스터를 고정해서 잃는 점유율은 스레드당 레지스터 수를 배치 가능한 워프 수로 바꿔 계산한다." },
   { from: "cross-operator-resource-sharing", to: "gpu-register-spill-memory-path", relation: "produces", reason: "한 작업에 여러 단계를 합쳐 스레드당 수요가 255개를 넘으면 초과한 값을 레지스터에 다 둘 수 없어 스필이 생길 수 있다." },
@@ -80937,7 +80937,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "cross-operator-resource-sharing", to: "gpu-megakernel-resource-tradeoff", relation: "produces", reason: "Fusion 글의 trade-off 장부에 들어가는 occupancy·spill 비용 항이 어디서 생기는지의 mechanism 입니다." },
   { from: "intra-kernel-vs-inter-kernel-synchronization", to: "gpu-megakernel-resource-tradeoff", relation: "produces", reason: "Trade-off 장부의 synchronization 비용 항이 counter 대기와 barrier 에서 생깁니다." },
   { from: "cuda-graph-vs-megakernel", to: "gpu-fusion-roi-boundary", relation: "evaluates", reason: "Kernel 당 일의 크기로 graph 와 megakernel 중 무엇을 고를지가 fusion 범위 채택 판단의 입력입니다." },
-  { from: "hopper-tma-producer-consumer-pipeline", to: "warp-specialization-producer-consumer", relation: "extends", reason: "Hopper 개요가 그림 한 장으로 말한 producer·consumer 를 warpgroup 역할 배정과 register 반납의 명령 단위로 확장합니다." },
+  { from: "hopper-tma-producer-consumer-pipeline", to: "warp-specialization-producer-consumer", relation: "extends", reason: "호퍼에서 전송과 계산을 나눈 예를 바탕으로 워프 그룹의 역할을 정하고 레지스터를 반납하는 명령까지 살핀다." },
   { from: "cuda-warp-simt", to: "warp-specialization-producer-consumer", relation: "prerequisite", reason: "워프 번호에 따라 역할을 나눌 때는 워프가 한 명령을 함께 실행하는 단위라는 점부터 살핀다." },
   { from: "warpgroup-wgmma", to: "warp-specialization-producer-consumer", relation: "constrains", reason: "setmaxnreg 는 warpgroup 단위로만 실행되므로 producer·consumer 의 register 재분배가 warpgroup 경계를 따릅니다." },
   { from: "cuda-shared-scratchpad", to: "cp-async-and-async-proxy", relation: "prerequisite", reason: "비동기 복사로 값을 옮길 목적지가 같은 블록의 스레드들이 함께 쓰는 공유 메모리다." },
@@ -85724,7 +85724,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
       "Gap의 원인이 진짜 overfitting이라고 확인된 뒤에야 regularizer를 골라 ablation으로 비교하는 것이 의미가 있다.",
   },
   { from: "roofline-arithmetic-intensity", to: "systolic-dataflow-arithmetic-reuse", relation: "prerequisite", reason: "Intensity가 왜 병목을 가르는지 알아야 그것을 회로로 굳힌 systolic 재사용의 의미를 이해할 수 있다." },
-  { from: "cuda-gemm-tile-reuse-budget", to: "systolic-dataflow-arithmetic-reuse", relation: "contrasts", reason: "GPU는 shared memory에 소프트웨어로 tile을 올려 재사용하지만 PE는 레지스터 배선 자체로 재사용을 고정합니다." },
+  { from: "cuda-gemm-tile-reuse-budget", to: "systolic-dataflow-arithmetic-reuse", relation: "contrasts", reason: "GPU는 프로그램이 타일을 공유 메모리에 올려 다시 쓴다. 처리 소자에서는 레지스터를 잇는 배선으로 값의 재사용 경로를 정할 수 있다." },
   { from: "gemmini-pe-mac-atom", to: "weight-stationary-dataflow", relation: "prerequisite", reason: "MAC 하나가 있어야 그 MAC이 무엇을 고정할지 정하는 dataflow 선택이 의미를 가집니다." },
   { from: "gemmini-pe-mac-atom", to: "output-stationary-dataflow", relation: "prerequisite", reason: "같은 MacUnit을 공유하므로 OS도 MAC 원자 연산의 존재를 전제로 배선만 바꿉니다." },
   { from: "weight-stationary-dataflow", to: "systolic-dataflow-arithmetic-reuse", relation: "produces", reason: "Weight를 고정하면 같은 B[k,j]가 여러 output rows의 activation과 곱해지며 다시 읽지 않고 재사용됩니다." },
@@ -96996,7 +96996,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "linux-memory-reclaim-pressure", to: "linux-psi-ema-trigger", relation: "extends", reason: "메모리 글의 PSI memory some·full과 같은 calc_avgs 식이 cpu·io·irq에도 쓰인다." },
   { from: "use-method-resource-grid", to: "linux-perf-sampling-profile", relation: "prerequisite", reason: "격자가 병목 자원을 고른 뒤에 perf로 그 자원 안의 코드를 찾는다." },
   { from: "linux-perf-sampling-profile", to: "bpftrace-event-tracing", relation: "extends", reason: "표본이 '어느 코드'를 가리키면 bpftrace가 그 코드가 내는 이벤트(어떤 파일을 여는지)를 센다." },
-  { from: "hardware-performance-counter-sampling", to: "linux-perf-sampling-profile", relation: "extends", reason: "GPU warp 표본화와 같은 '일정 빈도로 지금 실행 중인 것을 찍는' 방법이 perf_events다." },
+  { from: "hardware-performance-counter-sampling", to: "linux-perf-sampling-profile", relation: "extends", reason: "perf_events도 GPU 워프 표본을 뽑듯이 일정한 빈도로 실행 중인 작업을 기록할 수 있다." },
   { from: "linux-proc-stat-cpu-utilization", to: "node-exporter-proc-metrics", relation: "produces", reason: "/proc/stat의 cpu 줄이 node_cpu_seconds_total{mode}가 되고 rate()가 뺄셈을 대신한다." },
   { from: "linux-psi-ema-trigger", to: "node-exporter-proc-metrics", relation: "produces", reason: "pressure 수집기는 avg 줄 대신 total을 counter로 보내 EMA 지연 없이 창을 고를 수 있게 한다." },
   { from: "slo-error-budget-burn-rate", to: "server-sli-error-budget-burn", relation: "extends", reason: "LLM 서빙 글의 소진율 정의를 서버 100대 위 API의 43.2분 예산과 노드 하나의 장애 계산으로 구체화한다." },

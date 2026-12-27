@@ -11,7 +11,7 @@ const SCENES: readonly { label: string; summary: string; note: string; rows: rea
   {
     label: "정확한 곱",
     summary: "1 + 2⁻²² + 2⁻⁴⁶",
-    note: "A×A를 전개하면 세 항이 나옵니다. 마지막 항 2⁻⁴⁶은 1 뒤로 소수 23자리까지 담는 단정도의 경계 밖에 있습니다.",
+    note: "A × A를 전개하면 세 항이 나온다. 1 근처에서 단정도로 담을 수 있는 소수 부분은 이진수 23자리다. 맨 끝 항 2⁻⁴⁶은 이 경계를 벗어난다.",
     rows: [
       { name: "A×A", digits: ["1", "1", "0", "", "1"], strong: true },
       { name: "B", digits: ["", "", "", "", ""] },
@@ -21,7 +21,7 @@ const SCENES: readonly { label: string; summary: string; note: string; rows: rea
   {
     label: "곱을 먼저 반올림",
     summary: "최종값 0",
-    note: "곱을 먼저 단정도로 반올림하면 경계 밖의 2⁻⁴⁶을 잃습니다. 남은 1+2⁻²²에 B를 더하면 모두 지워져 0이 됩니다. 반올림을 두 번 하는 경로입니다.",
+    note: "곱을 먼저 단정도로 반올림하면 2⁻⁴⁶이 사라진다. 남은 1 + 2⁻²²에 B를 더하면 서로 지워져 0이 된다. 반올림을 두 번 하는 경로다.",
     rows: [
       { name: "반올림한 곱", digits: ["1", "1", "0", "", "✕"], lost: true },
       { name: "B", digits: ["−1", "−1", "0", "", ""] },
@@ -31,7 +31,7 @@ const SCENES: readonly { label: string; summary: string; note: string; rows: rea
   {
     label: "더한 뒤 한 번 반올림",
     summary: "최종값 2⁻⁴⁶",
-    note: "FMA는 곱을 정확한 채로 B와 더한 뒤 한 번만 반올림합니다. 큰 항이 먼저 지워지고 남은 2⁻⁴⁶은 단독으로 표현할 수 있어 그대로 남습니다. 이 사례만으로 다른 kernel의 결과까지 판단할 수는 없습니다.",
+    note: "FMA는 정확한 곱에 B를 더한 뒤 한 번 반올림한다. 큰 항이 먼저 지워지고 2⁻⁴⁶만 남는다. 이 값은 단독으로 표현할 수 있다. 다른 커널의 결과는 따로 확인해야 한다.",
     rows: [
       { name: "정확한 곱", digits: ["1", "1", "0", "", "1"] },
       { name: "B", digits: ["−1", "−1", "0", "", ""] },
@@ -44,8 +44,8 @@ export default function FmaRoundingViz() {
   return (
     <SceneShell
       eyebrow="반올림 횟수"
-      title="곱을 먼저 반올림하면 맨 끝 자리가 사라집니다"
-      description="A=1+2⁻²³, B=−(1+2⁻²²)로 A×A+B를 계산합니다. 칸은 값의 자릿수이고 2⁻²³ 오른쪽의 진한 세로선이 1 근처 크기의 수를 단정도로 담을 때의 경계입니다. 가운데 ⋯는 자리를 줄인 표시입니다."
+      title="곱을 먼저 반올림하면 맨 끝 항이 사라진다"
+      description="A = 1 + 2⁻²³, B = −(1 + 2⁻²²)일 때 A × A + B를 계산한다. 한 칸이 이진수 한 자리다. 2⁻²³ 오른쪽 진한 선은 1 근처에서 단정도로 담을 수 있는 경계다. 가운데 몇 자리는 줄여 표시했다."
       ariaLabel="A 곱하기 A 더하기 B를 두 번 반올림하면 0, 한 번 반올림하면 2의 마이너스 46승이 되는 자릿수 그림"
       scenes={SCENES}
       render={(active) => {

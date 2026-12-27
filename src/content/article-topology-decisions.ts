@@ -340,10 +340,10 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   },
   "gpu/warp-stall-reasons-and-issue-utilization": {
     "action": "keep",
-    "rationale": "본문은 그대로 두고 읽기를 돕는 Viz만 더해 파일 줄 수가 검토 기준을 넘었습니다. 글의 질문과 학습 단위는 바뀌지 않았습니다. 질문: Warp stall reason 읽기: scoreboard, barrier, not selected, issue slot",
-    "sharedGate": "본문의 사례 숫자와 새 Viz의 숫자가 같은 계산으로 일치하는지 대조합니다.",
+    "rationale": "한 실행에서 수집한 대기 표본을 명령 발행 기록과 대조한다. 실행할 수 있는 묶음이 없었던 때와 실행할 곳이 없었던 때를 나눈다.",
+    "sharedGate": "표본 수와 대기한 클록 수를 구별하고 명령을 낼 수 있었던 기회 중 실제로 사용한 비율을 계산한다.",
     "status": "reviewed",
-    "reviewedAt": "2026-11-07"
+    "reviewedAt": "2026-12-28"
   },
   "gpu/megakernel-design-tradeoffs": {
     "action": "keep",
@@ -1308,7 +1308,13 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     "rationale": "길이 64인 두 배열을 장치에 복사하고 계산을 요청한 뒤 결과를 가져온다. 코드의 범위 검사와 완료 대기가 이 순서에서 각기 어떤 일을 하는지 살핀다.",
     "sharedGate": "37번을 맡는 스레드를 찾아 두 입력을 더한 값이 호스트에 돌아온 시점을 설명한다."
   },
-  "gpu/gpu-arch-hopper": KEEP("TMA·cluster·precision feature를 같은 Hopper compatibility gate 아래 비교하는 generation overview입니다."),
+  "gpu/gpu-arch-hopper": {
+    "action": "keep",
+    "rationale": "같은 커널을 Hopper에서 실행할 때 자료를 옮기고 블록 사이에 나누는 방법과 계산에 쓰는 정밀도를 살핀다. 기능마다 어떤 장치와 실행 조건을 전제로 하는지 찾는다.",
+    "sharedGate": "자료 이동, 블록 협력, 정밀도 선택을 한 실행에서 대조하고 기능을 켰을 때의 정확도와 속도를 따로 확인한다.",
+    "status": "reviewed",
+    "reviewedAt": "2026-12-28"
+  },
   "gpu/hw-gpu-comparison": {
     action: "keep",
     status: "reviewed",
@@ -2936,10 +2942,10 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   },
   "gpu/cuda-compilation-and-isa-analysis": {
     "action": "keep",
-    "rationale": "같은 덧셈의 소스·PTX·SASS를 실제 문서에서 추적하고 배포 이미지 선택·배정·최적화 확인을 이어 갑니다. 자원에 따른 동시 실행 한도와 성능 측정의 상세는 각 정본으로 연결합니다.",
-    "sharedGate": "0×4+3=3, 주소+12바이트, 7+5=12를 실제 함수와 별도 문서 출력에 대입합니다. U2/4/8의13/19/31, FMA2^-46 대0, sm80 cubin+compute90 PTX의선택을 검산하며 모든 실제 실행·성능 주장을 구별합니다.",
+    "rationale": "벡터를 더하는 커널 하나를 원문과 중간 표현, 장치가 실행할 명령에서 차례로 찾는다. 같은 계산에서 반올림과 레지스터 사용량을 따로 읽는다.",
+    "sharedGate": "컴파일러가 남긴 명령과 보고 수치를 해당 실행 조건에 연결하고 속도를 비교하려면 무엇을 재야 할지 설명한다.",
     "status": "implemented",
-    "reviewedAt": "2026-10-04"
+    "reviewedAt": "2026-12-28"
   },
   "crypto/field-arithmetic": {
     "action": "keep",
@@ -4460,9 +4466,9 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "gpu/cuda-matrix-multiply": {
     action: "keep" as const,
     status: "reviewed" as const,
-    reviewedAt: "2026-11-02",
-    rationale: "Output mapping, shared reuse, partial edge와 measurement gate는 같은 GEMM candidate의 correctness와 traffic 이익을 차례로 검증하는 종속 단계입니다.",
-    sharedGate: "C[1,2]=70, 4×4 전체 128 FLOPs, FP32 A·B tile 128-byte load·128-FLOP reuse를 검산하고 edge parity·actual traffic·kernel/end-to-end median·p95를 통과합니다.",
+    reviewedAt: "2026-12-28",
+    rationale: "같은 두 행렬로 한 행과 한 열의 곱을 매번 읽어 구하는 방식과 조각으로 나누어 계산하는 방식을 비교한다. 중간에 불러온 값을 어디까지 다시 쓰는지 짚는다.",
+    sharedGate: "결과가 같은지 먼저 확인한 뒤 같은 크기와 자료형에서 준비 시간과 반복 실행 시간을 나누어 비교한다.",
   },
   "blockchain/prysm": KEEP_2026_11_03(
     "Beacon node의 부트, peer 연결, 동기화, fork choice와 validator duty가 하나의 상태 전이 경로를 이룹니다. 각 구현 세부 글은 별도로 연결하되 이 글은 전체 요청 경계를 소유합니다.",
@@ -5926,7 +5932,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "money/time-value-and-discounting": "1443cba1158d2bc8",
   "gpu/gpu-data-movement-optimization": "4d1b8809422d8e47",
   "ai/diffusion-models": "0c52a39fe715eccc",
-  "gpu/warp-stall-reasons-and-issue-utilization": "52706f8169689e38",
+  "gpu/warp-stall-reasons-and-issue-utilization": "cfab9d6e8f5a7c11",
   "gpu/megakernel-design-tradeoffs": "ad045d36df7e9177",
   "constitution/government-forms": "d9759fcd0d5af24d",
   "ai/parallelism-strategy-and-placement": "b6247a0cfe9c002e",
@@ -6071,7 +6077,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "crypto/fft": "999e02ef65ed0392",
   "crypto/field-arithmetic": "a05e0de11caad929",
   "crypto/karatsuba": "7986483cb134f409",
-  "gpu/cuda-compilation-and-isa-analysis": "8183226709a3b192",
+  "gpu/cuda-compilation-and-isa-analysis": "a14054c59e062a2b",
   "gpu/cuda-shared-memory": "841318e44649b84c",
   "gpu/sm-warp-scheduling-and-issue": "dfb2afd3f14272ec",
   "ai/continuous-batching-step-anatomy": "2856ff6dc9176ca2",
@@ -6354,7 +6360,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "blockchain/reth-txpool-validation": "24da39c5ebf75b4c",
   "crypto/mpc": "7c625399710605d7",
   "gpu/cuda-basics": "cad50326c3a86f05",
-  "gpu/gpu-arch-hopper": "6d8e8dc5a7fe4e61",
+  "gpu/gpu-arch-hopper": "178ef203ae455409",
   "gpu/cuda-persistent-kernels": "ac071d156a1c6dc9",
   "gpu/cuda-register-pressure": "e82ea73e41e545b2",
   "isms-aml/isms-security-infra": "d551fbdec8983e70",
@@ -6420,7 +6426,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "gpu/kubernetes-vs-slurm-gpu-scheduling": "9bdc7dd299f69afc",
   "gpu/cfd-finite-volume-gpu": "f276483d53f7b462",
   "gpu/cuda-kernel-fusion": "6771c890ad4a3ef1",
-  "gpu/cuda-matrix-multiply": "7327f1d888279ef1",
+  "gpu/cuda-matrix-multiply": "920ad1de7362140d",
 "crypto/constraint-systems":"b3ce138e3d7cbb75",
 "crypto/fri":"d9be983c448939d6",
 "crypto/jolt":"0e98ef8a30646896",

@@ -13,10 +13,10 @@ const perElement = (u: number) => B + O / u;
 const registers = (u: number) => R0 + (u - 1) * L;
 
 const SCENES = [
-  { label: "U = 1", summary: "7명령 · register 10", note: "원소당 본문 4개와 제어 3개로 7개입니다. 저장 자리는 기존 10개입니다." },
-  { label: "U = 2", summary: "5.5명령 · register 13", note: "11/2=5.5개입니다. 묶음마다 값 하나와 64비트 주소(자리 둘)가 더 산다고 가정해 3칸이 늡니다." },
-  { label: "U = 4", summary: "4.75명령 · register 19", note: "19/4=4.75개로 U=1보다 약 32.1% 적습니다. 나눠 떨어지지 않는 입력의 마지막 원소는 별도 처리해야 합니다." },
-  { label: "U = 8", summary: "4.375명령 · register 31", note: "U가 두 배가 될 때 명령 감소는 1.5, 0.75, 0.375로 작아지고 register 증가는 3, 6, 12칸으로 커집니다. 실제 배정은 다를 수 있습니다." },
+  { label: "U = 1", summary: "명령 7개, 레지스터 10개", note: "원소마다 본문 4개와 제어 3개로 명령 7개를 쓴다. 저장 공간은 처음에 10칸이다." },
+  { label: "U = 2", summary: "명령 5.5개, 레지스터 13개", note: "명령 11개를 두 원소로 나누면 원소당 5.5개다. 값 하나와 64비트 주소를 더 보관하면 3칸이 늘어난다." },
+  { label: "U = 4", summary: "명령 4.75개, 레지스터 19개", note: "원소당 19 ÷ 4 = 4.75개로 U = 1보다 약 32.1% 적다. 네 개씩 나누어떨어지지 않는다면 남은 원소도 처리한다." },
+  { label: "U = 8", summary: "명령 4.375개, 레지스터 31개", note: "U를 두 배씩 늘릴 때마다 명령은 원소당 1.5개, 0.75개, 0.375개씩 줄어든다. 레지스터는 3칸, 6칸, 12칸씩 늘어난다. 실제 배정은 달라질 수 있다." },
 ] as const;
 
 function Cells({ count, className }: { count: number; className: string }) {
@@ -45,9 +45,9 @@ export default function UnrollCostViz() {
   return (
     <SceneShell
       eyebrow="U = 반복 한 번에 처리하는 원소 수"
-      title="제어 칸은 나눠 내지만 저장 칸은 계속 쌓입니다"
-      description="칸은 명령(파랑 본문, 주황 제어) 또는 32비트 저장 자리(회색 기존, 빨강 추가)입니다. 실제 add의 수가 아닙니다(가정)."
-      ariaLabel="반복 묶음 크기 1, 2, 4, 8에서 반복 한 번의 명령 칸과 저장 자리 칸, 원소당 명령 수와 register 모델값"
+      title="원소당 제어 명령은 줄어도 동시에 보관할 값은 늘어난다"
+      description="파랑과 주황은 각각 본문과 제어 명령이다. 회색과 빨강은 기존 32비트 저장 자리와 추가한 자리다. 실제 add에서 센 값과 구분한다."
+      ariaLabel="원소를 한 번에 1개, 2개, 4개, 8개 처리할 때 명령 수와 저장 자리 수를 계산한 예"
       scenes={SCENES}
       render={(active) => {
         const unit = UNITS[active];
@@ -55,7 +55,7 @@ export default function UnrollCostViz() {
           <div className="min-w-0 space-y-3">
             <div className="grid min-w-0 gap-3 sm:grid-cols-2">
               <div className="min-w-0 rounded border border-border p-2.5">
-                <p className="mb-1.5 text-xs font-semibold">반복 한 번의 명령: {B}×{unit} + {O} = {B * unit + O}개</p>
+                <p className="mb-1.5 text-xs font-semibold">반복 한 번의 명령 {B}×{unit} + {O} = {B * unit + O}개</p>
                 <div className="flex flex-wrap gap-x-3 gap-y-1.5">
                   {Array.from({ length: unit }, (_, index) => (
                     <span key={index} className="flex items-center gap-1">
@@ -68,7 +68,7 @@ export default function UnrollCostViz() {
                 </div>
               </div>
               <div className="min-w-0 rounded border border-border p-2.5">
-                <p className="mb-1.5 text-xs font-semibold">저장 자리: {R0} + {unit - 1}×{L} = {registers(unit)}개</p>
+                <p className="mb-1.5 text-xs font-semibold">저장 자리 {R0} + {unit - 1}×{L} = {registers(unit)}개</p>
                 <div className="flex flex-wrap gap-[2px]">
                   <Cells count={R0} className="bg-[#94a3b8]" />
                   <Cells count={registers(unit) - R0} className="bg-[#dc2626]" />
@@ -77,7 +77,7 @@ export default function UnrollCostViz() {
             </div>
             <div className="space-y-1.5">
               <Meter label="원소당 명령" value={perElement(unit)} max={perElement(1)} color="#2563eb" />
-              <Meter label="register 모델값" value={registers(unit)} max={registers(8)} color="#dc2626" />
+              <Meter label="레지스터 추정량" value={registers(unit)} max={registers(8)} color="#dc2626" />
             </div>
           </div>
         );

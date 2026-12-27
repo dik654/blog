@@ -11,19 +11,19 @@ const TARGET_BIN = 9;
 const TARGET_RANK = Math.floor(TARGET_BIN / BINS_PER_BLOCK);
 
 const SCENES = [
-  { label: "block 하나만으로는", summary: "bin 16개 > 칸 4개", mode: "single", note: "block의 shared memory는 그 block만 씁니다. bin 16개를 모두 담아야 하는데 이 block의 shared memory에는 4개만 들어간다고 가정하면 나머지 12개를 둘 곳이 없습니다." },
-  { label: "cluster로 함께 배치", summary: "4 blocks · rank 0–3 · 같은 GPC", mode: "cluster", note: "네 block을 한 cluster로 묶으면 같은 GPC 안에서 함께 scheduling됩니다. 각 block의 shared memory를 합치면 16칸이 되어 rank마다 bin 4개씩 나눠 맡을 수 있습니다. 이 합쳐진 주소 공간이 DSM입니다." },
-  { label: "다른 rank의 bin 갱신", summary: `rank 0 → rank ${TARGET_RANK}의 bin ${TARGET_BIN}`, mode: "remote", note: `rank 0이 처리한 값이 bin ${TARGET_BIN}에 속하면, bin ${TARGET_BIN}을 맡은 rank ${TARGET_RANK} block의 shared memory 주소를 rank로 찾아가 갱신합니다. 이런 remote DSM access와 cluster synchronization은 자기 shared memory 접근보다 비쌉니다.` },
-  { label: "협력 범위의 끝", summary: "정해진 cluster · lifetime 안에서만", mode: "scope", note: "DSM은 chip 전체가 공유하는 cache가 아닙니다. 이 cluster 밖의 block은 rank 주소로 이 shared memory를 찾아오지 못하고, 정해진 cluster의 lifetime 안에서만 쓰는 범위입니다. cluster residency가 scheduling을 제한할 수도 있으므로 global-memory baseline과 함께 비교합니다." },
+  { label: "블록 하나만 쓰면", summary: "16칸 필요, 4칸 보유", mode: "single", note: "클러스터를 쓰지 않으면 블록은 자기 공유 메모리만 쓴다. 빈도를 세려면 16칸이 필요한데 네 칸만 들어간다고 가정했다. 나머지 열두 칸을 둘 곳이 없다." },
+  { label: "클러스터로 함께 배치", summary: "같은 GPC에 블록 0~3", mode: "cluster", note: "블록 네 개를 한 클러스터로 묶으면 같은 GPC 안에서 함께 배치된다. 공유 메모리를 더하면 16칸이 돼 번호마다 네 칸씩 나눠 맡을 수 있다. 이 주소 공간을 DSM이라고 한다." },
+  { label: "다른 블록의 칸 갱신", summary: `0번 → ${TARGET_RANK}번의 ${TARGET_BIN}번 칸`, mode: "remote", note: `0번 블록이 읽은 값이 ${TARGET_BIN}번 칸에 속하면 그 칸을 맡은 ${TARGET_RANK}번 블록의 공유 메모리 주소를 찾아 갱신한다. 원격 접근과 클러스터 동기화에는 자기 메모리를 읽을 때보다 비용이 더 들 수 있다.` },
+  { label: "협력 범위의 끝", summary: "같은 클러스터가 함께 있는 동안", mode: "scope", note: "DSM은 같은 클러스터에 속한 블록들이 함께 있는 동안 쓴다. 다른 클러스터에서는 이 번호로 접근할 수 없다. 함께 배치할 조건에 따라 일정도 달라지므로 전역 메모리를 쓸 때와 비교한다." },
 ] as const;
 
 export default function ClusterDsmViz() {
   return (
     <SceneShell
       eyebrow="Distributed shared memory"
-      title="큰 histogram을 네 block의 shared memory에 나눠 담습니다"
-      description="큰 칸 하나가 thread block 하나이고, 그 안의 작은 칸이 그 block의 shared memory에 둔 histogram bin입니다. rank는 cluster 안에서 block을 가리키는 번호, GPC는 GPU 안의 SM 묶음입니다. block 4개, bin 16개, block당 bin 4개는 그림을 위한 가정이며 실제 크기를 뜻하지 않습니다."
-      ariaLabel="histogram bin 16개를 네 block의 shared memory에 rank별로 나누고 다른 rank의 bin을 원격으로 갱신하는 과정"
+      title="히스토그램을 블록 네 개의 공유 메모리에 나눠 담는다"
+      description="큰 칸이 블록이고 작은 칸에서 각 구간의 빈도를 센다. 클러스터 안의 블록 번호를 순위(rank)라고 부른다. GPC는 GPU 안의 SM 묶음이다. 블록 네 개와 총 16칸, 블록당 네 칸은 모형에서 정한 값이다."
+      ariaLabel="16칸을 네 블록에 나누고 다른 번호의 블록이 맡은 칸을 원격으로 갱신하는 과정"
       scenes={SCENES}
       render={(active) => {
         const mode = SCENES[active].mode;
@@ -34,8 +34,8 @@ export default function ClusterDsmViz() {
           <div className="min-w-0">
             <div className={`rounded-lg border p-2 sm:p-3 ${single ? "border-dashed border-border/50" : "border-[#2563eb]"}`}>
               <div className="mb-2 flex flex-wrap items-center justify-between gap-1 text-xs">
-                <span className={`font-semibold ${single ? "text-muted-foreground/60" : "text-[#2563eb]"}`}>{single ? "cluster 없음" : "thread block cluster (같은 GPC)"}</span>
-                <span className={`font-mono ${single ? "text-muted-foreground/60" : "text-muted-foreground"}`}>{single ? "block 0만 사용" : "DSM = 4 blocks의 shared memory"}</span>
+                <span className={`font-semibold ${single ? "text-muted-foreground/60" : "text-[#2563eb]"}`}>{single ? "클러스터 없음" : "블록 클러스터 (같은 GPC)"}</span>
+                <span className={`font-mono ${single ? "text-muted-foreground/60" : "text-muted-foreground"}`}>{single ? "0번 블록만 사용" : "블록 네 개의 공유 메모리"}</span>
               </div>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                 {RANKS.map((rank) => {
@@ -47,7 +47,7 @@ export default function ClusterDsmViz() {
                       key={rank}
                       className={`rounded-md border px-2 py-2 text-xs ${on ? "bg-background" : "bg-transparent"} ${isTarget ? "border-[#d97706]" : isSource ? "border-[#2563eb]" : on ? "border-border" : "border-dashed border-border/40"}`}
                     >
-                      <span className={`block font-bold ${on ? "" : "text-muted-foreground/50"}`}>{single ? `block ${rank}` : `block · rank ${rank}`}</span>
+                      <span className={`block font-bold ${on ? "" : "text-muted-foreground/50"}`}>{single ? `${rank}번 블록` : `블록 번호 ${rank}`}</span>
                       <div className="mt-1 grid grid-cols-4 gap-1">
                         {Array.from({ length: BINS_PER_BLOCK }, (_, i) => {
                           const bin = rank * BINS_PER_BLOCK + i;
@@ -64,7 +64,7 @@ export default function ClusterDsmViz() {
                         })}
                       </div>
                       <span className={`mt-1 block text-[11px] ${isTarget ? "font-semibold text-[#d97706]" : isSource ? "font-semibold text-[#2563eb]" : "text-muted-foreground"}`}>
-                        {isTarget ? `bin ${TARGET_BIN} 원격 갱신` : isSource ? `값 → bin ${TARGET_BIN}` : on ? "shared memory" : "공유 안 됨"}
+                        {isTarget ? `${TARGET_BIN}번 칸 원격 갱신` : isSource ? `값 → ${TARGET_BIN}번 칸` : on ? "공유 메모리" : "공유 안 됨"}
                       </span>
                     </div>
                   );
@@ -72,10 +72,10 @@ export default function ClusterDsmViz() {
               </div>
             </div>
             <div className={`mt-3 rounded-lg border px-3 py-2 text-xs leading-5 ${single ? "border-dashed border-[#dc2626]" : scope ? "border-dashed border-border" : "border-border"}`}>
-              {single && <span className="text-[#dc2626]">bin 4–15 (12개): block 0의 shared memory에 들어가지 않음</span>}
-              {mode === "cluster" && <span className="text-muted-foreground">bin 0–15가 rank별로 4개씩 나뉘어 모두 들어감</span>}
-              {remote && <span className="text-muted-foreground">자기 bin(0–3)은 local shared 접근, 그 밖의 bin은 다른 rank로 가는 remote DSM 접근</span>}
-              {scope && <span className="text-muted-foreground">다른 cluster의 block: 이 rank 주소로 접근 못 함 · 비교 기준: global memory로 같은 histogram을 만드는 baseline</span>}
+              {single && <span className="text-[#dc2626]">0번 블록에 4~15번 열두 칸은 들어가지 않는다.</span>}
+              {mode === "cluster" && <span className="text-muted-foreground">0~15번을 네 칸씩 나누면 모두 들어간다.</span>}
+              {remote && <span className="text-muted-foreground">0~3번 칸은 자기 공유 메모리에 있고 나머지는 DSM을 거쳐 다른 블록에서 찾는다.</span>}
+              {scope && <span className="text-muted-foreground">다른 클러스터에서는 이 번호로 접근할 수 없다. 같은 히스토그램을 전역 메모리로 만들 때와 비교한다.</span>}
             </div>
           </div>
         );
