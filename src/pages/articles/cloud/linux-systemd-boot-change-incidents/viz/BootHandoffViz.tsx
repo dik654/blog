@@ -18,12 +18,12 @@ const PSEUDOCODE = [
   "systemd: default.target 의존 그래프를 병렬 시작",
 ] as const;
 const STATES = [
-  { result: "제어권: 펌웨어", note: "전원이 들어오면 펌웨어(BIOS·UEFI)가 메모리와 장치를 최소한으로 깨우고 디스크의 boot loader를 실행합니다. EFI에서는 펌웨어가 커널을 직접 올릴 수도 있습니다." },
-  { result: "메모리: 커널 + initramfs", note: "boot loader(GRUB, systemd-boot)는 커널과 initramfs 두 이미지를 메모리에 올리고 root=, init= 같은 커널 명령행을 넘깁니다. initramfs를 파일 시스템으로 풀어 읽는 쪽은 커널입니다." },
-  { result: "PID 1 = initramfs의 /init", note: "커널은 장치 초기화를 마친 뒤 kernel_init에서 initramfs의 /init을 먼저 실행합니다. 이 프로세스가 사용자 공간의 첫 프로세스이고 번호는 1입니다." },
-  { result: "진짜 root 파일 시스템 mount", note: "initramfs 안의 프로그램이 디스크의 root 파일 시스템을 찾아 mount합니다. 디스크 암호 해제나 RAID 조립도 여기서 합니다. 그다음 root를 디스크 쪽으로 바꿉니다." },
-  { result: "PID 1 = 디스크의 systemd", note: "디스크의 /sbin/init이 같은 PID 1 자리를 이어받습니다. 대부분의 배포판에서 이것이 systemd이고, 이후 모든 서비스는 이 프로세스가 시작합니다." },
-  { result: "multi-user.target 도달", note: "systemd는 default.target에서 Wants·Requires를 따라 시작할 unit을 모으고, After·Before가 막지 않는 unit은 동시에 시작합니다. 시작 순서는 이 그래프가 정합니다." },
+  { result: "제어권: 펌웨어", note: "전원이 들어오면 펌웨어(BIOS·UEFI)가 메모리와 장치를 최소한으로 깨운 뒤 디스크의 boot loader를 실행한다. EFI에서는 펌웨어가 커널을 직접 올릴 수도 있다." },
+  { result: "메모리: 커널 + initramfs", note: "boot loader(GRUB, systemd-boot)는 커널과 initramfs 두 이미지를 메모리에 올리고 root=, init= 같은 커널 명령행을 넘긴다. initramfs를 파일 시스템으로 풀어 읽는 쪽은 커널이다." },
+  { result: "PID 1 = initramfs의 /init", note: "장치 초기화를 마친 커널은 kernel_init에서 initramfs의 /init을 먼저 실행한다. 이것이 사용자 공간의 첫 프로세스이며 번호는 1이다." },
+  { result: "진짜 root 파일 시스템 mount", note: "initramfs 안의 프로그램이 디스크의 root 파일 시스템을 찾아 mount한다. 디스크 암호 해제나 RAID 조립도 여기서 하고, 그다음 root를 디스크 쪽으로 바꾼다." },
+  { result: "PID 1 = 디스크의 systemd", note: "디스크의 /sbin/init이 같은 PID 1 자리를 이어받는다. 대부분의 배포판에서는 이것이 systemd이고, 이후의 모든 서비스를 이 프로세스가 시작한다." },
+  { result: "multi-user.target 도달", note: "systemd는 default.target에서 Wants·Requires를 따라 시작할 unit을 모으고, After·Before가 막지 않는 unit은 동시에 시작한다. 시작 순서를 정하는 것은 이 그래프다." },
 ] as const;
 
 function Stack({ items, active, className = "" }: { items: readonly ReactNode[]; active: number; className?: string }) {
@@ -45,9 +45,9 @@ export default function BootHandoffViz() {
   return (
     <VizFrame
       eyebrow="Boot handoff"
-      title="전원에서 PID 1까지 네 번 넘기고, 그다음은 unit 그래프입니다"
-      description="칸 하나가 그 순간 CPU를 쥔 프로그램입니다. 아래 의사코드의 진한 줄이 지금 실행되는 단계입니다."
-      note="initramfs를 쓰는 일반적인 x86 서버 경로입니다. 커널의 /init 선택 순서는 Linux v6.12 init/main.c를 따릅니다."
+      title="전원에서 PID 1까지 네 번의 인계, 그다음은 unit 그래프"
+      description="칸 하나가 그 순간 CPU를 쥔 프로그램이다. 아래 의사코드에서 진한 줄이 지금 실행되는 단계다."
+      note="initramfs를 쓰는 일반적인 x86 서버 경로다. 커널의 /init 선택 순서는 Linux v6.12 init/main.c를 따른다."
     >
       <div
         id={scenes.playbackId}

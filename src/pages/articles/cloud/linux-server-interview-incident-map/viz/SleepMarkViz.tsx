@@ -28,7 +28,7 @@ const SCENES: readonly Scene[] = [
     load: "+1",
     blocked: "+1",
     ps: "D",
-    note: "두 표시를 모두 받습니다. 그래서 load에도 b에도 나타납니다. 깨어나면 core.c 3665–3666행이 nr_uninterruptible을 다시 내립니다.",
+    note: "두 표시를 모두 받으므로 load에도 b에도 나타난다. 깨어나면 core.c 3665–3666행이 nr_uninterruptible을 다시 내린다.",
   },
   {
     label: "lock을 기다리는 잠",
@@ -39,7 +39,7 @@ const SCENES: readonly Scene[] = [
     load: "+1",
     blocked: "0",
     ps: "D",
-    note: "첫 표시만 받고 둘째 표시는 받지 않습니다. 그래서 load에는 들어가도 b에는 없고, D 전체는 ps로 세어야 합니다.",
+    note: "첫 표시만 받고 둘째 표시는 받지 않는다. 그래서 load에는 들어가도 b에는 없고, D 전체는 ps로 세어야 한다.",
   },
   {
     label: "TASK_IDLE로 자는 잠",
@@ -50,7 +50,7 @@ const SCENES: readonly Scene[] = [
     load: "0",
     blocked: "−",
     ps: "I",
-    note: "신호로 깨지 않는 잠이라도 모두 load에 들어가는 것은 아닙니다. (가정) 3절의 22개가 이렇게 잤다면 load는 8이고, 조건을 보이려고 꾸민 반사실입니다. 실제 디스크 대기는 보통 UNINTERRUPTIBLE로 잡니다.",
+    note: "신호로 깨지 않는 잠이라도 모두 load에 들어가는 것은 아니다. (가정) 3절의 22개가 이렇게 잤다면 load는 8인데, 조건을 보이려고 꾸민 반사실이다. 실제 디스크 대기는 보통 UNINTERRUPTIBLE로 잔다.",
   },
   {
     label: "16 vCPU · 디스크 대기 22개",
@@ -61,7 +61,7 @@ const SCENES: readonly Scene[] = [
     load: "30",
     blocked: "22",
     ps: "D 22개",
-    note: "(가정) 돌고 있는 8개와 합쳐 calc_load_tasks는 30이 됩니다. 5초마다 30 × 2048 = 61,440이 calc_load에 들어가고, 3절의 r 8, b 22 장면과 같은 값이 나옵니다.",
+    note: "(가정) 돌고 있는 8개와 합쳐 calc_load_tasks는 30이 된다. 5초마다 30 × 2048 = 61,440이 calc_load에 들어가고, 3절의 r 8, b 22 장면과 같은 값이 나온다.",
   },
 ];
 
@@ -90,8 +90,8 @@ export default function SleepMarkViz() {
   return (
     <SceneShell
       eyebrow="잠드는 순간의 두 표시"
-      title="잠드는 task는 표시 두 개를 따로 받고, 그 표시가 load와 b를 가릅니다"
-      description="NOLOAD는 load에 세지 말라는 표시, FROZEN은 커널이 얼려 둔 task의 상태, in_iowait는 I/O 완료를 기다린다는 표시입니다. 줄 번호는 리눅스 v6.12 기준입니다."
+      title="잠드는 task는 표시 두 개를 따로 받고, 그 표시가 load와 b를 가른다"
+      description="NOLOAD는 load에 세지 말라는 표시, FROZEN은 커널이 얼려 둔 task의 상태, in_iowait는 I/O 완료를 기다린다는 표시다. 줄 번호는 리눅스 v6.12 기준이다."
       ariaLabel="잠드는 task의 종류에 따라 load, vmstat b, ps 상태가 달라지는 과정"
       scenes={SCENES}
       render={(active) => {

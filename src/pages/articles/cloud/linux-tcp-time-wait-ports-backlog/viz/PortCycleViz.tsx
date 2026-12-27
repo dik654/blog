@@ -25,11 +25,11 @@ function opened(second: number) {
 const SHOW_UNTIL: readonly number[] = [47, 48, 60, 120, 120];
 
 const SCENES = [
-  { label: "1~47초", summary: "600개 모두 포트를 받음", note: "아직 풀린 칸이 없지만 풀에 남은 칸이 있으므로 초당 600개가 모두 열립니다. 47초까지 28,200칸이 묶입니다." },
-  { label: "48번째 초", summary: "32개 성공 · 568개 실패", note: "남은 32칸이 먼저 나가고 나머지 connect()는 EADDRNOTAVAIL을 받습니다." },
-  { label: "49~60번째 초", summary: "12초 동안 전부 실패", note: "어느 초에 열 수 있는 수는 60초 전 그 초에 연 수와 같습니다. 이 구간의 60초 전에는 아직 연결을 열기 전이라 풀리는 칸이 없습니다." },
-  { label: "61번째 초부터", summary: "같은 모양이 60초마다 되풀이", note: "첫 초에 묶인 600칸이 풀리면서 다시 47초 동안 600개씩 열립니다. 요청률을 낮추기 전까지 이 주기가 계속됩니다." },
-  { label: "평균과 실제 모습", summary: "평균 ≈ 470개/초 · 약 13초 막힘", note: "점선이 평균입니다. 평균으로는 초당 약 470개가 열리고 약 130개가 실패하지만, 실패는 매 60초 가운데 약 13초에 몰립니다." },
+  { label: "1~47초", summary: "600개 모두 포트를 받음", note: "아직 풀린 칸이 없지만 풀에 남은 칸이 있으므로 초당 600개가 모두 열린다. 47초까지 28,200칸이 묶인다." },
+  { label: "48번째 초", summary: "32개 성공 · 568개 실패", note: "남은 32칸이 먼저 나가고 나머지 connect()는 EADDRNOTAVAIL을 받는다." },
+  { label: "49~60번째 초", summary: "12초 동안 전부 실패", note: "어느 초에 열 수 있는 수는 60초 전 그 초에 연 수와 같다. 이 구간의 60초 전은 연결을 열기 전이라 풀리는 칸이 없다." },
+  { label: "61번째 초부터", summary: "같은 모양이 60초마다 되풀이", note: "첫 초에 묶인 600칸이 풀리면서 다시 47초 동안 600개씩 열린다. 요청률을 낮추기 전까지 이 주기가 계속된다." },
+  { label: "평균과 실제 모습", summary: "평균 ≈ 470개/초 · 약 13초 막힘", note: "점선이 평균이다. 평균으로는 초당 약 470개가 열리고 약 130개가 실패하지만, 실패는 매 60초 가운데 약 13초에 몰린다." },
 ] as const;
 
 const X_TICKS: readonly number[] = [1, 48, 61, 108];
@@ -38,9 +38,9 @@ export default function PortCycleViz() {
   return (
     <SceneShell
       eyebrow="초별 connect 결과"
-      title="평균은 470개지만 실제로는 47초 열리고 약 13초 막힙니다"
-      description="가로축은 초, 막대 높이는 그 초에 포트를 받은 연결 수입니다. 채운 막대가 성공이고, 막대 위 600까지의 빈 구간이 그 초의 실패입니다."
-      note="이 절의 가정(같은 목적지, 초당 600개, 클라이언트가 먼저 끊음, TIME_WAIT 60초, TIME_WAIT 소켓 총수 상한이 28,232보다 큰 호스트)에서 나온 계산이며 측정값이 아닙니다."
+      title="평균은 470개지만 실제로는 47초 열리고 약 13초 막힌다"
+      description="가로축은 초, 막대 높이는 그 초에 포트를 받은 연결 수다. 채운 막대가 성공이고, 막대 위로 600까지 빈 구간이 그 초의 실패다."
+      note="이 절의 가정(같은 목적지, 초당 600개, 클라이언트가 먼저 끊음, TIME_WAIT 60초, TIME_WAIT 소켓 총수 상한이 28,232보다 큰 호스트)에서 나온 계산이며 측정값이 아니다."
       ariaLabel="120초 동안 초별로 포트를 받은 연결 수"
       scenes={SCENES}
       render={(active) => {
@@ -71,7 +71,7 @@ export default function PortCycleViz() {
             })}
 
             {until < SECONDS && (
-              <text x={(px(until + 1) + RIGHT) / 2} y={(TOP + BASE) / 2 + 4} textAnchor="middle" fontSize={11} fill="#64748b">다음 장면에서 그립니다</text>
+              <text x={(px(until + 1) + RIGHT) / 2} y={(TOP + BASE) / 2 + 4} textAnchor="middle" fontSize={11} fill="#64748b">다음 장면에서 그린다</text>
             )}
 
             {active === 4 && (

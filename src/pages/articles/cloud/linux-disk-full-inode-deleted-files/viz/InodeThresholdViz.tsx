@@ -16,9 +16,9 @@ const STATES = [
 ];
 
 const SCENES = [
-  { label: "평균 6.4KiB", summary: "inode 100% · 블록 40%", note: "inode가 끝나는 순간 블록은 6,553,600 × 6.4KiB = 40GiB입니다. 9절 사례 B의 평균 크기이며, df의 Use%는 분모가 달라 43%로 나옵니다(8·9절)." },
-  { label: "평균 16KiB", summary: "inode 100% · 블록 100%", note: "6,553,600 × 16KiB = 100GiB입니다. 두 막대가 같은 파일 수에서 끝나므로 이 크기가 손익분기입니다." },
-  { label: "평균 32KiB (가정)", summary: "inode 50% · 블록 100%", note: "100GiB ÷ 32KiB = 3,276,800개에서 블록이 먼저 끝납니다. 그때 inode는 절반이 남아 있습니다. 32KiB는 손익분기의 반대쪽을 보이려고 고른 값입니다." },
+  { label: "평균 6.4KiB", summary: "inode 100% · 블록 40%", note: "inode가 끝나는 순간 블록은 6,553,600 × 6.4KiB = 40GiB다. 9절 사례 B의 평균 크기인데, df의 Use%는 분모가 달라 43%로 나온다(8·9절)." },
+  { label: "평균 16KiB", summary: "inode 100% · 블록 100%", note: "6,553,600 × 16KiB = 100GiB다. 두 막대가 같은 파일 수에서 끝나니 이 크기가 손익분기다." },
+  { label: "평균 32KiB (가정)", summary: "inode 50% · 블록 100%", note: "100GiB ÷ 32KiB = 3,276,800개에서 블록이 먼저 끝나고, 그때 inode는 절반이 남는다. 32KiB는 손익분기 반대쪽을 보이려고 고른 값이다." },
 ];
 
 function Meter({ label, pct, color, text }: { label: string; pct: number; color: string; text: string }) {
@@ -39,8 +39,8 @@ export default function InodeThresholdViz() {
   return (
     <SceneShell
       eyebrow="먼저 끝나는 장부"
-      title="평균 파일 크기가 어느 장부가 먼저 끝나는지 정합니다"
-      description="위 눈금은 평균 파일 크기이고, 아래 두 막대는 파일이 쌓이다가 먼저 한쪽이 다 찬 순간의 사용량입니다. 앞 문단의 가정대로 메타데이터는 0으로 두고, 예약 5%도 빼지 않은 100GiB 전체로 계산합니다."
+      title="평균 파일 크기가 먼저 끝나는 장부를 정한다"
+      description="위 눈금은 평균 파일 크기, 아래 두 막대는 파일이 쌓이다가 한쪽이 먼저 다 찬 순간의 사용량이다. 앞 문단의 가정대로 메타데이터는 0으로 두고, 예약 5%도 빼지 않은 100GiB 전체로 계산한다."
       ariaLabel="평균 파일 크기에 따라 inode와 블록 중 먼저 바닥나는 쪽"
       scenes={SCENES}
       render={(active) => {

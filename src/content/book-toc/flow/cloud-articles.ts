@@ -44,4 +44,22 @@ export const CLOUD_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>> = {
   "linux-sre-metrics-slo-safe-change": {
     scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "symptom-cause" }, { target: "names" }, { target: "change-path" }, { target: "staged-rollout" }, { target: "config-drift" }, { target: "source" }, { target: "toil" }, { target: "boundary" }, { target: "review-questions" }],
   },
+  "linux-server-interview-incident-map": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "picture" }, { target: "need" }, { target: "names" }, { target: "mechanism" }, { target: "source" }, { target: "interview" }, { target: "limits" }, { target: "review-questions" }],
+  },
+  "linux-memory-page-cache-oom": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "pressure" }, { target: "names" }, { target: "virtual-overcommit" }, { target: "oom-score" }, { target: "reclaim-path" }, { target: "kernel-source" }, { target: "exit-137" }, { target: "kubernetes-qos" }, { target: "boundary" }, { target: "review-questions" }],
+  },
+  "linux-disk-full-inode-deleted-files": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "deleted-open" }, { target: "names" }, { target: "free-rule" }, { target: "unlink-trace" }, { target: "reserved" }, { target: "inode-exhaustion" }, { target: "diagnose" }, { target: "read-only-latency" }, { target: "boundary" }, { target: "review-questions" }],
+  },
+  "linux-process-signals-pid1-fds": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "case" }, { target: "lifecycle" }, { target: "signals" }, { target: "names" }, { target: "pid1-trace" }, { target: "kernel-signal" }, { target: "reaper" }, { target: "fixes" }, { target: "fd-limits" }, { target: "evidence" }, { target: "boundary" }, { target: "review-questions" }],
+  },
+  "linux-tcp-time-wait-ports-backlog": {
+    scenes: [{ target: "overview" }, { target: "black-box" }, { target: "small-case" }, { target: "close-states" }, { target: "why-time-wait" }, { target: "names" }, { target: "port-search" }, { target: "kernel-timers" }, { target: "listen-queues" }, { target: "fixes" }, { target: "conntrack" }, { target: "triage" }, { target: "review-questions" }],
+  },
+  "linux-systemd-boot-change-incidents": {
+    scenes: [{ target: "overview" }, { target: "boot-chain" }, { target: "rule-case" }, { target: "boot-vs-restart" }, { target: "ordering" }, { target: "restart-limit" }, { target: "timeline" }, { target: "networkd-source" }, { target: "unit-source" }, { target: "diagnose" }, { target: "change-path" }, { target: "boundary" }, { target: "review-questions" }],
+  },
 };

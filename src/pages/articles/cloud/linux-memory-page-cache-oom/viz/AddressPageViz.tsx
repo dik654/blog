@@ -8,11 +8,11 @@ const ADDRESS_COUNT = 10;
 const RAM_COUNT = 8;
 
 const SCENES = [
-  { label: "1. 주소 범위만 받습니다", summary: "VSZ 10칸 · RSS 0칸", written: 0, file: 0, over: false, note: "요청하면 커널은 먼저 주소 범위만 내줍니다. 주소는 10칸 생겼지만 RAM page는 하나도 붙지 않아 RSS는 0입니다." },
-  { label: "2. 처음 쓸 때 page가 붙습니다", summary: "VSZ 10칸 · RSS 2칸", written: 2, file: 0, over: false, note: "주소 1과 2에 처음 값을 쓰는 순간 물리 page가 하나씩 붙습니다. 잡아 둔 주소는 그대로 10칸입니다." },
-  { label: "3. 남는 RAM은 파일을 담습니다", summary: "파일 page 6칸 · 빈 칸 0", written: 2, file: 6, over: false, note: "아무도 쓰지 않는 RAM을 놀리지 않고 최근 읽은 파일 내용을 담아 둡니다. 이 칸들이 page cache입니다." },
-  { label: "4. 모자라면 파일 page부터 비웁니다", summary: "RSS 5칸 · 파일 page 3칸", written: 5, file: 3, over: false, note: "앱이 주소 3~5까지 쓰자 빈 칸이 없어 파일 page 3칸을 비워 넘겨줍니다. 아직 프로세스를 죽이지는 않습니다." },
-  { label: "5. 비울 것이 없으면 하나를 죽입니다", summary: "주소 9 → 줄 page 없음", written: 8, file: 0, over: true, note: "주소 9를 쓰려는데 비울 파일 칸이 없으면 커널은 프로세스 하나를 죽입니다. 어느 프로세스인지는 7절에서 계산합니다." },
+  { label: "1. 주소 범위만 받기", summary: "VSZ 10칸 · RSS 0칸", written: 0, file: 0, over: false, note: "요청하면 커널은 먼저 주소 범위만 내준다. 주소는 10칸 생겼지만 RAM page는 하나도 붙지 않아 RSS는 0이다." },
+  { label: "2. 처음 쓸 때 붙는 page", summary: "VSZ 10칸 · RSS 2칸", written: 2, file: 0, over: false, note: "주소 1과 2에 처음 값을 쓰는 순간 물리 page가 하나씩 붙는다. 잡아 둔 주소는 그대로 10칸이다." },
+  { label: "3. 남는 RAM에는 파일", summary: "파일 page 6칸 · 빈 칸 0", written: 2, file: 6, over: false, note: "아무도 쓰지 않는 RAM을 놀리지 않고 최근 읽은 파일 내용을 담아 둔다. 이 칸들이 page cache다." },
+  { label: "4. 모자라면 파일 page부터", summary: "RSS 5칸 · 파일 page 3칸", written: 5, file: 3, over: false, note: "앱이 주소 3~5까지 쓰자 빈 칸이 없어 파일 page 3칸을 비워 넘겨준다. 아직 프로세스를 죽이지는 않는다." },
+  { label: "5. 비울 것이 없으면 하나 죽이기", summary: "주소 9 → 줄 page 없음", written: 8, file: 0, over: true, note: "주소 9를 쓰려는데 비울 파일 칸이 없으면 커널은 프로세스 하나를 죽인다. 어느 프로세스인지는 7절에서 계산한다." },
 ] as const;
 
 const TEN_COLUMNS = { gridTemplateColumns: `repeat(${ADDRESS_COUNT}, minmax(0, 1fr))` };
@@ -21,9 +21,9 @@ export default function AddressPageViz() {
   return (
     <SceneShell
       eyebrow="주소와 page"
-      title="주소는 먼저 받고, RAM page는 쓸 때 붙습니다"
-      description="page는 커널이 RAM을 나눠 다루는 칸입니다. VSZ는 잡은 주소 공간의 크기, RSS는 실제로 RAM에 올라온 크기이고, RAM 칸의 숫자는 그 주소에 붙은 page입니다."
-      note="(가정) 주소 10칸과 RAM 8칸은 설명용입니다."
+      title="주소는 먼저, RAM page는 쓸 때"
+      description="page는 커널이 RAM을 나눠 다루는 칸이다. VSZ는 잡은 주소 공간의 크기, RSS는 실제로 RAM에 올라온 크기이고, RAM 칸의 숫자는 그 주소에 붙은 page다."
+      note="(가정) 주소 10칸과 RAM 8칸은 설명용이다."
       ariaLabel="주소 범위와 RAM page가 쓰기에 따라 달라지는 다섯 단계"
       scenes={SCENES}
       render={(active) => {

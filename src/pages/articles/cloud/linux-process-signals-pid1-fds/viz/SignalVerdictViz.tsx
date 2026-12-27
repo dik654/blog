@@ -32,7 +32,7 @@ const CASES: readonly Case[] = [
     forcedKernelOnly: "no",
     result: "버림",
     dropped: true,
-    note: "세 조건이 모두 버리는 쪽입니다. force는 true지만 SIGTERM이 SIGKILL·SIGSTOP이 아니라서 예외가 되지 못합니다.",
+    note: "세 조건이 모두 버리는 쪽이다. force는 true지만 SIGTERM이 SIGKILL·SIGSTOP이 아니라서 예외가 되지 못한다.",
   },
   {
     target: "PID 1 (sh, trap + wait $child)",
@@ -43,7 +43,7 @@ const CASES: readonly Case[] = [
     forcedKernelOnly: "no",
     result: "처리기 실행",
     dropped: false,
-    note: "처리기를 등록하면 SIG_DFL 조건이 깨집니다. 커널은 신호를 넘기고, 자식을 &로 띄운 뒤 wait 중이던 셸이 곧바로 trap을 실행해 자식에게 SIGTERM을 다시 보냅니다.",
+    note: "처리기를 등록하면 SIG_DFL 조건이 깨진다. 커널은 신호를 넘기고, 자식을 &로 띄운 뒤 wait 중이던 셸이 곧바로 trap을 실행해 자식에게 SIGTERM을 다시 보낸다.",
   },
   {
     target: "PID 1 (sh)",
@@ -54,7 +54,7 @@ const CASES: readonly Case[] = [
     forcedKernelOnly: "yes",
     result: "전달 → 종료",
     dropped: false,
-    note: "조상 namespace에서 온 SIGKILL만 예외입니다. docker stop의 10초 뒤 신호와 docker kill이 이 경로입니다.",
+    note: "조상 namespace에서 온 SIGKILL만 예외다. docker stop의 10초 뒤 신호와 docker kill이 이 경로다.",
   },
   {
     target: "PID 1 (sh)",
@@ -65,7 +65,7 @@ const CASES: readonly Case[] = [
     forcedKernelOnly: "no",
     result: "버림",
     dropped: true,
-    note: "docker exec로 들어가 kill -9 1을 쳐도 같은 namespace라 force가 false입니다. 컨테이너 init은 안에서 죽일 수 없습니다.",
+    note: "docker exec로 들어가 kill -9 1을 쳐도 같은 namespace라 force가 false다. 컨테이너 init은 안에서 죽일 수 없다.",
   },
   {
     target: "PID 7 (python)",
@@ -76,7 +76,7 @@ const CASES: readonly Case[] = [
     forcedKernelOnly: "no",
     result: "기본 동작 Term → 143",
     dropped: false,
-    note: "PID 1이 아니면 UNKILLABLE 표시가 없습니다. 처리기가 없어도 기본 동작으로 종료되고 종료 코드는 128 + 15 = 143입니다.",
+    note: "PID 1이 아니면 UNKILLABLE 표시가 없다. 처리기가 없어도 기본 동작으로 종료되고 종료 코드는 128 + 15 = 143이다.",
   },
 ];
 
@@ -94,9 +94,9 @@ export default function SignalVerdictViz() {
   return (
     <VizFrame
       eyebrow="sig_task_ignored verdict"
-      title="같은 kill이라도 대상·신호·보낸 쪽에 따라 버려지거나 전달됩니다"
-      description="한 장면이 한 경우입니다. 세 줄은 커널이 순서대로 보는 조건이고, 앞의 두 줄이 예이고 셋째 줄이 아니오이면 신호를 버립니다."
-      note="kernel/signal.c v6.12의 sig_task_ignored를 그대로 따랐습니다. ptrace 중인 경우와 신호를 막아 둔(blocked) 경우는 뺐습니다."
+      title="같은 kill이라도 대상·신호·보낸 쪽에 따라 버려지거나 전달된다"
+      description="한 장면이 한 경우다. 세 줄은 커널이 순서대로 보는 조건인데, 앞의 두 줄이 예이고 셋째 줄이 아니오이면 신호를 버린다."
+      note="kernel/signal.c v6.12의 sig_task_ignored를 그대로 따랐다. ptrace 중인 경우와 신호를 막아 둔(blocked) 경우는 뺐다."
     >
       <div
         id={scenes.playbackId}

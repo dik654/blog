@@ -28,7 +28,7 @@ const STATES: readonly Scene[] = [
     blocks: "held",
     symlink: false,
     lsof: "lsof → java 812 FD 7w /var/log/app.log",
-    note: "java(PID 812)가 fd 7로 app.log를 열어 30GiB를 썼습니다. 이름 하나, 열린 참조 하나입니다.",
+    note: "java(PID 812)가 fd 7로 app.log를 열어 30GiB를 썼다. 이름 하나에 열린 참조 하나다.",
   },
   {
     names: ["app.log", "app.log.1"],
@@ -37,7 +37,7 @@ const STATES: readonly Scene[] = [
     blocks: "held",
     symlink: false,
     lsof: "lsof → java 812 FD 7w /var/log/app.log",
-    note: "hard link는 같은 inode 번호를 가리키는 두 번째 이름입니다. 블록은 복사되지 않아 30GiB 그대로이고 링크 수만 2가 됩니다.",
+    note: "hard link는 같은 inode 번호를 가리키는 두 번째 이름이다. 블록은 복사되지 않아 30GiB 그대로이고 링크 수만 2가 된다.",
   },
   {
     names: ["app.log"],
@@ -46,7 +46,7 @@ const STATES: readonly Scene[] = [
     blocks: "held",
     symlink: false,
     lsof: "lsof → java 812 FD 7w /var/log/app.log",
-    note: "이름 하나를 지우면 링크 수가 1 줄어듭니다. 다른 이름이 남아 있으므로 블록은 움직이지 않습니다.",
+    note: "이름 하나를 지우면 링크 수가 1 줄어든다. 다른 이름이 남아 있어 블록은 움직이지 않는다.",
   },
   {
     names: [],
@@ -55,7 +55,7 @@ const STATES: readonly Scene[] = [
     blocks: "held",
     symlink: false,
     lsof: "lsof +L1 → java 812 FD 7w NLINK 0 /var/log/app.log (deleted)",
-    note: "마지막 이름이 사라져 링크 수는 0입니다. 그래도 fd 7이 inode를 붙잡고 있어 블록 30GiB는 그대로입니다. lsof +L1이 찾는 상태입니다.",
+    note: "마지막 이름이 사라져 링크 수는 0이다. 그래도 fd 7이 inode를 붙잡고 있어 블록 30GiB는 그대로인데, lsof +L1이 찾는 것이 바로 이 상태다.",
   },
   {
     names: [],
@@ -64,7 +64,7 @@ const STATES: readonly Scene[] = [
     blocks: "freed",
     symlink: false,
     lsof: "lsof +L1 → (출력 없음)",
-    note: "프로세스가 fd를 닫거나 끝나면 마지막 참조가 놓입니다. 링크 수 0, 참조 0이라 inode가 evict되고 블록이 빈칸으로 돌아옵니다.",
+    note: "프로세스가 fd를 닫거나 끝나면 마지막 참조가 놓인다. 링크 수 0, 참조 0이 되니 inode가 evict되고 블록이 빈칸으로 돌아온다.",
   },
   {
     names: ["app.log"],
@@ -73,7 +73,7 @@ const STATES: readonly Scene[] = [
     blocks: "held",
     symlink: true,
     lsof: "current.log → \"app.log\"",
-    note: "ln -s app.log current.log는 경로 문자열 app.log를 담은 새 inode 2001을 만듭니다. inode 1311의 링크 수는 1 그대로이고, 나중에 app.log를 지우면 current.log는 없는 경로를 가리키는 끊긴 링크가 됩니다.",
+    note: "ln -s app.log current.log는 경로 문자열 app.log를 담은 새 inode 2001을 만든다. inode 1311의 링크 수는 1 그대로이며, 나중에 app.log를 지우면 current.log는 없는 경로를 가리키는 끊긴 링크가 된다.",
   },
 ];
 
@@ -97,9 +97,9 @@ export default function LinkCountViz() {
   return (
     <VizFrame
       eyebrow="Name · inode · blocks"
-      title="이름과 열린 fd가 모두 사라져야 블록이 풀립니다"
-      description="왼쪽은 디렉터리에 적힌 이름, 가운데는 inode의 두 카운터, 오른쪽은 데이터 블록입니다. 화살표 대신 같은 inode 번호 1311로 연결을 표시했습니다."
-      note="inode 번호 1311, PID 812, fd 7, 30GiB는 설명용 가정입니다. 열린 참조 수는 커널의 i_count를 단순화한 값입니다."
+      title="이름과 열린 fd가 모두 사라져야 블록이 풀린다"
+      description="왼쪽은 디렉터리에 적힌 이름, 가운데는 inode의 두 카운터, 오른쪽은 데이터 블록이다. 화살표 대신 같은 inode 번호 1311로 연결을 표시했다."
+      note="inode 번호 1311, PID 812, fd 7, 30GiB는 설명용 가정이다. 열린 참조 수는 커널의 i_count를 단순화한 값이다."
     >
       <div
         id={scenes.playbackId}

@@ -36,37 +36,37 @@ const SCENE_DATA: readonly Scene[] = [
     marks: RULES.map(() => "idle"),
     packet: "패킷 없음",
     verdict: "규칙 7줄, 우선순위 작은 것부터 검사",
-    note: "Cilium이 돌고 있는 노드의 IPv4 규칙입니다. 커널은 작은 번호부터 맞춰 보고 처음 맞는 규칙의 표로 길을 찾습니다. 0번 local은 Cilium이 100번으로 옮겼습니다.",
+    note: "Cilium이 돌고 있는 노드의 IPv4 규칙이다. 커널은 작은 번호부터 맞춰 보고 처음 맞는 규칙의 표로 길을 찾는다. 0번 local은 Cilium이 100번으로 옮겨 놓았다.",
   },
   {
     marks: ["skip", "skip", "hit", "idle", "idle", "idle", "idle"],
     packet: "8.8.8.8 → 10.128.123.85 (ens5로 들어옴)",
     verdict: "100번 local 표에서 노드 주소 발견 → lo로 전달",
-    note: "노드가 보낸 요청의 응답입니다. 9번과 20번은 맞지 않고, 100번 local 표에서 노드 자신의 주소를 찾아 노드 안으로 배달됩니다.",
+    note: "노드가 보낸 요청의 응답이다. 9번과 20번은 맞지 않고, 100번 local 표에서 노드 자신의 주소를 찾아 노드 안으로 배달된다.",
   },
   {
     marks: RULES.map((r) => (KERNEL(r.pri) ? "kernel" : "foreign")),
     packet: "networkd 시작: 규칙 목록 읽기",
     verdict: "커널이 만든 줄 2개, 남의 규칙 5개",
-    note: "재시작한 networkd가 7줄을 읽고 커널이 함께 보낸 protocol 값을 봅니다. kernel이 붙은 줄은 32766과 32767뿐이고, 100번 local은 같은 local 표를 보지만 Cilium이 만든 줄이라 나머지 넷과 함께 5줄이 rules_foreign에 들어갑니다.",
+    note: "재시작한 networkd가 7줄을 읽고 커널이 함께 보낸 protocol 값을 본다. kernel이 붙은 줄은 32766과 32767뿐이다. 100번 local은 같은 local 표를 보지만 Cilium이 만든 줄이라, 나머지 넷과 함께 5줄이 rules_foreign에 들어간다.",
   },
   {
     marks: RULES.map((r) => (KERNEL(r.pri) ? "kernel" : "gone")),
     packet: "networkd: RTM_DELRULE × 5",
     verdict: "7 − 5 = 2줄만 남음",
-    note: ".network 파일에 없는 5줄을 networkd가 하나씩 지웁니다. 0번 local은 Cilium이 이미 옮겨 없었으므로 되살릴 줄이 없고, 두 줄만 남습니다.",
+    note: ".network 파일에 없는 5줄을 networkd가 하나씩 지운다. 0번 local은 Cilium이 이미 옮겨 없었으므로 되살릴 줄이 없고, 두 줄만 남는다.",
   },
   {
     marks: RULES.map((r) => (r.pri === 32766 ? "hit" : KERNEL(r.pri) ? "kernel" : "gone")),
     packet: "8.8.8.8 → 10.128.123.85 (ens5로 들어옴)",
     verdict: "main 표의 기본 경로 → ens5로 다시 내보냄 → 클라우드 망이 버림",
-    note: "같은 응답이 local 표를 못 만나 32766번 main으로 떨어집니다. 기본 경로가 ens5 밖이라 자기 주소로 온 패킷을 다시 내보내고, 노드 연결이 통째로 끊깁니다.",
+    note: "같은 응답이 이번에는 local 표를 못 만나 32766번 main으로 떨어진다. 기본 경로가 ens5 밖이라 자기 주소로 온 패킷을 다시 내보내고, 노드 연결이 통째로 끊긴다.",
   },
   {
     marks: RULES.map((r) => (r.pri === 32766 ? "hit" : KERNEL(r.pri) ? "kernel" : "gone")),
     packet: "10.132.126.226 → 8.8.8.8 (pod에서 나감)",
     verdict: "ens6 대신 ens5 → AWS·Azure 망이 버림",
-    note: "pod 패킷은 111번 규칙으로 ens6에 나가야 합니다. 그 줄이 없으니 main을 따라 ens5로 나가고 AWS·Azure 가상 망이 버립니다. Google Cloud에는 이 줄이 원래 없습니다.",
+    note: "pod 패킷은 111번 규칙을 따라 ens6로 나가야 한다. 그 줄이 없으니 main을 따라 ens5로 나가고 AWS·Azure 가상 망이 버린다. Google Cloud에는 이 줄이 원래 없다.",
   },
 ];
 
@@ -108,9 +108,9 @@ export default function RuleFlushViz() {
   return (
     <VizFrame
       eyebrow="Policy routing rules"
-      title="규칙 7줄 중 커널이 만든 2줄만 남았습니다"
-      description="Datadog이 예로 든 pod 하나짜리 노드의 IPv4 규칙입니다. 행 하나가 ip rule 한 줄입니다. 왼쪽 숫자가 우선순위이고, 패킷은 위에서부터 처음 맞는 줄에서 멈춥니다."
-      note="규칙과 주소는 Datadog 2023-03-08 사후 보고서의 AWS 노드 예시입니다. 109번 규칙의 역할 설명은 이 글의 해석입니다."
+      title="규칙 7줄 중 남은 것은 커널이 만든 2줄"
+      description="Datadog이 예로 든 pod 하나짜리 노드의 IPv4 규칙이며 행 하나가 ip rule 한 줄이다. 왼쪽 숫자가 우선순위이고, 패킷은 위에서부터 처음 맞는 줄에서 멈춘다."
+      note="규칙과 주소는 Datadog 2023-03-08 사후 보고서의 AWS 노드 예시다. 109번 규칙의 역할 설명은 이 글의 해석이다."
     >
       <div
         id={scenes.playbackId}

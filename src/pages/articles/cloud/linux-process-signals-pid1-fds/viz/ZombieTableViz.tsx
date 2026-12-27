@@ -5,7 +5,7 @@ import VizFrame from "@/components/viz/VizFrame";
 /**
  * 부모가 wait하지 않는 helper가 PID 칸을 하나씩 붙잡아 pid_max 32,768칸을 채우는 과정을 그린다.
  * 한 mechanism: 남은 PID = pid_max − (wait되지 않은 좀비 수). 칸 하나 = PID 512개.
- * 다른 프로세스가 쓰는 PID는 설명을 위해 빼고 셉니다.
+ * 다른 프로세스가 쓰는 PID는 설명을 위해 빼고 센다.
  */
 const PID_MAX = 32768;
 const PER_CELL = 512;
@@ -24,31 +24,31 @@ const STATES: readonly Scene[] = [
     zombies: 0,
     clock: "0초",
     fork: "성공",
-    note: "server.py가 썸네일 요청마다 helper를 하나 fork합니다. helper는 0.2초 만에 끝나지만 server.py는 wait를 부르지 않습니다.",
+    note: "server.py가 썸네일 요청마다 helper를 하나 fork한다. helper는 0.2초 만에 끝나지만 server.py는 wait를 부르지 않는다.",
   },
   {
     zombies: 180,
     clock: "60초",
     fork: "성공",
-    note: "초당 3개씩 60초면 180개입니다. 끝난 helper는 메모리를 거의 돌려주지만 PID와 종료 상태 칸은 부모가 읽을 때까지 남습니다.",
+    note: "초당 3개씩 60초면 180개다. 끝난 helper는 메모리를 거의 돌려주지만 PID와 종료 상태 칸은 부모가 읽을 때까지 남는다.",
   },
   {
     zombies: 10800,
     clock: "1시간",
     fork: "성공",
-    note: "3 × 3,600 = 10,800개입니다. ps에서 STAT이 Z인 줄이 이만큼 보이고 모두 같은 PPID(server.py)를 가리킵니다.",
+    note: "3 × 3,600 = 10,800개다. ps에서 STAT이 Z인 줄이 이만큼 보이고 모두 같은 PPID(server.py)를 가리킨다.",
   },
   {
     zombies: 32768,
     clock: "3시간 2분",
     fork: "EAGAIN",
-    note: "32,768 ÷ 3 = 10,923초에 칸이 모두 찹니다. 이제 fork가 EAGAIN으로 실패해 새 helper도, 운영자가 들어가 실행할 셸도 만들 수 없습니다.",
+    note: "32,768 ÷ 3 = 10,923초에 칸이 모두 찬다. 이제 fork가 EAGAIN으로 실패해 새 helper도, 운영자가 들어가 실행할 셸도 만들 수 없다.",
   },
   {
     zombies: 0,
     clock: "고친 뒤",
     fork: "성공",
-    note: "server.py가 helper를 wait하거나 SIGCHLD를 SIG_IGN으로 두면 helper는 끝나는 즉시 칸을 돌려줍니다. 좀비 자체는 kill로 지울 수 없고 부모를 고치거나 끝내야 사라집니다.",
+    note: "server.py가 helper를 wait하거나 SIGCHLD를 SIG_IGN으로 두면 helper는 끝나는 즉시 칸을 돌려준다. 좀비 자체는 kill로 지울 수 없고 부모를 고치거나 끝내야 사라진다.",
   },
 ];
 
@@ -66,9 +66,9 @@ export default function ZombieTableViz() {
   return (
     <VizFrame
       eyebrow="PID table"
-      title="wait되지 않은 helper가 PID 칸을 하나씩 붙잡습니다"
-      description="네모 하나가 PID 512개입니다. 진한 부분은 이미 끝났지만 부모가 종료 상태를 읽지 않은 좀비가 잡고 있는 칸입니다."
-      note="16 CPU 서버의 pid_max 기본값 32,768과 초당 3개의 helper는 설명용 가정입니다. 실제 번호는 1~32,767이고 한 바퀴 돈 뒤에는 300 미만을 다시 쓰지 않으므로 좀비가 채울 수 있는 칸은 이보다 조금 적습니다."
+      title="wait되지 않은 helper가 PID 칸을 하나씩 붙잡는다"
+      description="네모 하나가 PID 512개다. 진한 부분은 이미 끝났지만 부모가 종료 상태를 읽지 않은 좀비가 잡고 있는 칸이다."
+      note="16 CPU 서버의 pid_max 기본값 32,768과 초당 3개의 helper는 설명용 가정이다. 실제 번호는 1~32,767이고 한 바퀴 돈 뒤에는 300 미만을 다시 쓰지 않으므로 좀비가 채울 수 있는 칸은 이보다 조금 적다."
     >
       <div
         id={scenes.playbackId}

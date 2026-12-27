@@ -45,11 +45,11 @@ const STATES: readonly FixState[] = [
 ];
 
 const SCENES = [
-  { label: "지금", summary: "λ 600 > 상한 470", note: "막대 끝이 상한, 세로 선이 초당 여는 수 λ입니다. 선이 막대 밖에 있으니 포트가 모자랍니다." },
-  { label: "연결 재사용: λ를 줄입니다", summary: "λ 600 → 한 자릿수 (가정)", note: "keep-alive는 연결 하나로 요청을 여러 번 보내는 재사용입니다. pool에 연결 32개를 열어 두면 새 연결이 드물게만 생겨 상한은 그대로이고 선이 움직입니다." },
-  { label: "목적지 늘리기: k를 키웁니다", summary: "4 × 28,232 ÷ 60 ≈ 1,882", note: "IP 4개로 고르게 나누면 포트를 따로 셉니다. load balancer 뒤의 VIP 하나만 부른다면 k는 1이라 통하지 않습니다." },
-  { label: "범위 넓히기: P를 키웁니다", summary: "64,512 ÷ 60 ≈ 1,075", note: "1024–65535로 잡으면 65535 − 1024 + 1 = 64,512개입니다. 나중에 listen할 포트는 자동 배정에서 빼 두어야 합니다." },
-  { label: "tcp_tw_reuse = 1: 실질 T를 줄입니다", summary: "28,232 ÷ 1 → 28,232 이상", note: "같은 4-tuple의 TIME_WAIT를 넘겨받습니다. timestamp가 있을 때만 길어야 1초, 없으면 60초 그대로입니다. 커널 문서는 전문가 조언 없이 바꾸지 말라고 적습니다." },
+  { label: "지금", summary: "λ 600 > 상한 470", note: "막대 끝이 상한, 세로 선이 초당 여는 수 λ다. 선이 막대 밖에 있으니 포트가 모자란다." },
+  { label: "연결 재사용: λ를 줄인다", summary: "λ 600 → 한 자릿수 (가정)", note: "keep-alive는 연결 하나로 요청을 여러 번 보내는 재사용이다. pool에 연결 32개를 열어 두면 새 연결이 드물게만 생겨, 상한은 그대로이고 선이 움직인다." },
+  { label: "목적지 늘리기: k를 키운다", summary: "4 × 28,232 ÷ 60 ≈ 1,882", note: "IP 4개로 고르게 나누면 포트를 따로 센다. load balancer 뒤의 VIP 하나만 부른다면 k는 1이라 통하지 않는다." },
+  { label: "범위 넓히기: P를 키운다", summary: "64,512 ÷ 60 ≈ 1,075", note: "1024–65535로 잡으면 65535 − 1024 + 1 = 64,512개다. 나중에 listen할 포트는 자동 배정에서 빼 두어야 한다." },
+  { label: "tcp_tw_reuse = 1: 실질 T를 줄인다", summary: "28,232 ÷ 1 → 28,232 이상", note: "같은 4-tuple의 TIME_WAIT를 넘겨받는다. timestamp가 있으면 길어야 1초, 없으면 60초 그대로다. 커널 문서는 전문가 조언 없이 바꾸지 말라고 적는다." },
 ] as const;
 
 const SLOT_CELLS: readonly { key: Slot; label: string; field: "lambda" | "k" | "P" | "T" }[] = [
@@ -63,9 +63,9 @@ export default function FixSlotsViz() {
   return (
     <SceneShell
       eyebrow="식의 어느 자리인가"
-      title="해법마다 움직이는 자리가 다릅니다"
-      description="파란 막대는 상한 k × P ÷ T, 세로 선은 초당 여는 수 λ입니다. 선이 막대 안쪽에 있어야 포트가 모자라지 않습니다. 눈금은 로그라서 한 칸마다 10배입니다."
-      note="설명용 계산이며 측정값이 아닙니다."
+      title="해법마다 움직이는 자리가 다르다"
+      description="파란 막대는 상한 k × P ÷ T, 세로 선은 초당 여는 수 λ다. 선이 막대 안쪽에 있어야 포트가 모자라지 않는다. 눈금은 로그라서 한 칸마다 10배다."
+      note="설명용 계산이며 측정값이 아니다."
       ariaLabel="해법별로 도착률과 포트 상한이 어떻게 달라지는지 로그 축 비교"
       scenes={SCENES}
       render={(active) => {

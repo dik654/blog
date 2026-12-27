@@ -11,18 +11,18 @@ const STATES = [
 ];
 
 const SCENES = [
-  { label: "mount 전", summary: "du와 df가 같은 파일을 셈", note: "(가정) /var/log는 아직 루트 파일시스템의 디렉터리입니다. 여기에 쌓인 옛 파일은 du에도 df에도 잡힙니다." },
-  { label: "별도 디스크를 mount", summary: "du에서 사라지고 블록은 남음", note: "옛 파일은 mount에 가려 du가 보지 못하지만 루트 파일시스템의 블록은 차지합니다. lsof +L1은 링크 수가 1보다 작은 열린 파일만 보여 주므로 여기에도 나오지 않습니다." },
-  { label: "다른 경로에 bind mount", summary: "가려진 아래를 직접 셈", note: "같은 파일시스템을 다른 경로에도 붙이는 것이 bind mount입니다. 그 경로의 /var/log 아래에는 별도 디스크가 아니라 원래 내용이 보입니다. 거기서 직접 세어 차이의 정체를 확인합니다." },
+  { label: "mount 전", summary: "du와 df가 같은 파일을 셈", note: "(가정) /var/log는 아직 루트 파일시스템의 디렉터리다. 여기에 쌓인 옛 파일은 du에도 df에도 잡힌다." },
+  { label: "별도 디스크를 mount", summary: "du에서 사라지고 블록은 남음", note: "옛 파일은 mount에 가려 du가 보지 못하지만 루트 파일시스템의 블록은 차지한다. lsof +L1은 링크 수가 1보다 작은 열린 파일만 보여 주므로 여기에도 나오지 않는다." },
+  { label: "다른 경로에 bind mount", summary: "가려진 아래를 직접 셈", note: "같은 파일시스템을 다른 경로에도 붙이는 것이 bind mount다. 그 경로의 /var/log 아래에는 별도 디스크가 아니라 원래 내용이 보이니, 거기서 직접 세어 차이의 정체를 확인한다." },
 ];
 
 export default function MountHiddenViz() {
   return (
     <SceneShell
       eyebrow="가려진 파일"
-      title="mount가 덮은 파일은 du에서 사라지지만 블록은 남습니다"
-      description="큰 상자가 루트 파일시스템이고 그 안의 칸이 원래 /var/log입니다. 파란 상자가 그 위에 덮이는 별도 디스크입니다."
-      note="옛 파일의 크기는 정하지 않았습니다. 상자 크기는 용량을 나타내지 않습니다."
+      title="mount가 덮은 파일은 du에서 사라지지만 블록은 남는다"
+      description="큰 상자가 루트 파일시스템, 그 안의 칸이 원래 /var/log다. 파란 상자가 그 위에 덮이는 별도 디스크다."
+      note="옛 파일의 크기는 정하지 않았다. 상자 크기는 용량을 나타내지 않는다."
       ariaLabel="mount에 가려진 파일과 du, df, lsof의 결과"
       scenes={SCENES}
       render={(active) => {

@@ -35,7 +35,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "After=b · 둘 다 시작",
     summary: "b가 시작을 마친 뒤 a",
-    note: "After=는 순서만 정합니다. a와 b를 둘 다 시작할 때 b가 시작을 마친 다음 a를 시작합니다.",
+    note: "After=는 순서만 정한다. a와 b를 둘 다 시작할 때 b가 시작을 마친 다음 a를 시작한다.",
     lines: ["After=b.service"],
     request: "a와 b를 함께 시작",
     b: { name: B, segments: [{ from: 0, to: 3, kind: "starting" }, { from: 3, to: 10, kind: "up" }] },
@@ -45,7 +45,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "After=b · 둘 다 멈춤",
     summary: "멈출 때는 a 먼저",
-    note: "멈출 때는 순서가 거꾸로입니다. 같은 After=b 한 줄 때문에 a를 먼저 멈추고 그다음 b를 멈춥니다.",
+    note: "멈출 때는 순서가 거꾸로다. 같은 After=b 한 줄 때문에 a를 먼저 멈추고 그다음 b를 멈춘다.",
     lines: ["After=b.service"],
     request: "a와 b를 함께 멈춤",
     b: { name: B, segments: [{ from: 0, to: 5, kind: "up" }, { from: 5, to: 7, kind: "stopping" }] },
@@ -55,7 +55,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "After=b · a만 시작",
     summary: "b는 꺼진 채로",
-    note: "순서 관계는 둘 다 시작하는 경우에만 의미가 있고 b를 시작시키지 않습니다. a만 시작하면 b는 그대로 꺼져 있습니다.",
+    note: "순서 관계는 둘 다 시작하는 경우에만 의미가 있고 b를 시작시키지 않는다. a만 시작하면 b는 그대로 꺼져 있다.",
     lines: ["After=b.service"],
     request: "a만 시작",
     b: { name: B, segments: [], end: "idle", endAt: 0 },
@@ -64,7 +64,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "Wants=b · b 실패",
     summary: "동시에 시작, a는 계속",
-    note: "Wants=는 a를 시작할 때 b도 시작합니다. 순서는 정하지 않으므로 둘이 동시에 시작하고, b가 실패해도 a는 시작합니다.",
+    note: "Wants=를 적으면 a를 시작할 때 b도 시작한다. 순서는 정하지 않으므로 둘이 동시에 시작하고, b가 실패해도 a는 시작한다.",
     lines: ["Wants=b.service"],
     request: "a만 시작",
     b: { name: B, segments: [{ from: 0, to: 3, kind: "starting" }], end: "fail", endAt: 3 },
@@ -73,7 +73,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "Requires=b · After 없음",
     summary: "b의 실패를 기다리지 않음",
-    note: "Requires=는 더 강한 요구지만 순서를 정하지 않습니다. After=가 없으면 a와 b가 동시에 시작하고 a는 b의 실패를 기다리지 않습니다.",
+    note: "Requires=는 더 강한 요구지만 순서는 정하지 않는다. After=가 없으면 a와 b가 동시에 시작하고, a는 b의 실패를 기다리지 않는다.",
     lines: ["Requires=b.service"],
     request: "a만 시작",
     b: { name: B, segments: [{ from: 0, to: 3, kind: "starting" }], end: "fail", endAt: 3 },
@@ -82,7 +82,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "Requires=b + After=b",
     summary: "b 실패 → a 시작 안 함",
-    note: "After=b도 함께 적어야 a가 b의 결과를 기다립니다. b가 실패하면 a를 시작하지 않습니다.",
+    note: "After=b도 함께 적어야 a가 b의 결과를 기다린다. 이때는 b가 실패하면 a를 시작하지 않는다.",
     lines: ["Requires=b.service", "After=b.service"],
     request: "a만 시작",
     b: { name: B, segments: [{ from: 0, to: 3, kind: "starting" }], end: "fail", endAt: 3 },
@@ -92,7 +92,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "네트워크 뒤에 설 서비스",
     summary: "online target 뒤에 api",
-    note: "네트워크가 실제로 설정된 뒤에 떠야 하는 서비스는 두 줄을 함께 적습니다. Wants=로 network-online.target을 끌어오고 After=로 그 뒤에 섭니다.",
+    note: "네트워크가 실제로 설정된 뒤에 떠야 하는 서비스라면 두 줄을 함께 적는다. Wants=로 network-online.target을 끌어오고 After=로 그 뒤에 선다.",
     lines: ["Wants=network-online.target", "After=network-online.target"],
     request: "api.service 시작",
     b: { name: "network-online.target", segments: [{ from: 0, to: 4, kind: "starting" }, { from: 4, to: 10, kind: "up" }] },
@@ -151,8 +151,8 @@ export default function OrderingRequirementViz() {
   return (
     <SceneShell
       eyebrow="After= / Wants= / Requires="
-      title="순서 줄과 요구 줄은 따로 움직입니다"
-      description="a.service 파일에 적은 줄에 따라 두 unit이 시작하고 멈추는 순서입니다. After=는 순서를, Wants=·Requires=는 요구를 적는 줄이고 b는 a가 가리키는 다른 unit입니다. 가로축은 순서만 보이며 막대 길이는 가정입니다."
+      title="따로 움직이는 순서 줄과 요구 줄"
+      description="a.service 파일에 적은 줄에 따라 두 unit이 시작하고 멈추는 순서다. After=는 순서를, Wants=·Requires=는 요구를 적는 줄이며 b는 a가 가리키는 다른 unit이다. 가로축은 순서만 보이고 막대 길이는 가정이다."
       ariaLabel="After, Wants, Requires 조합별로 두 unit이 시작하고 멈추는 순서"
       scenes={SCENES}
       render={(active) => {

@@ -27,10 +27,10 @@ const LOGS: readonly Step[] = [
 ];
 
 const SCENES = [
-  { label: "첫 갈림길", summary: "오류인가, 지연인가", note: "먼저 어느 쪽의 장부가 찼는지 가릅니다. 클라이언트에서 connect()가 오류로 끝나는지, 서버에서 응답이 늦는지가 첫 갈림길입니다." },
-  { label: "클라이언트의 오류", summary: "EADDRNOTAVAIL → TIME_WAIT 분포", note: "EADDRNOTAVAIL이 보이면 TIME_WAIT 소켓의 목적지 분포부터 봅니다." },
-  { label: "서버의 꼬리 지연", summary: "LISTEN 줄 → 누적 counter", note: "연결된 소켓 줄에서는 Recv-Q와 Send-Q의 뜻이 다르니 섞어 읽지 않습니다. nstat 값은 누적이라 두 번 찍어 차이를 봅니다." },
-  { label: "함께 보는 dmesg", summary: "두 메시지가 가리키는 장부", note: "두 메시지가 있는지도 함께 봅니다." },
+  { label: "첫 갈림길", summary: "오류인가, 지연인가", note: "먼저 어느 쪽의 장부가 찼는지 가른다. 클라이언트에서 connect()가 오류로 끝나는가, 서버에서 응답이 늦는가가 첫 갈림길이다." },
+  { label: "클라이언트의 오류", summary: "EADDRNOTAVAIL → TIME_WAIT 분포", note: "EADDRNOTAVAIL이 보이면 TIME_WAIT 소켓의 목적지 분포부터 본다." },
+  { label: "서버의 꼬리 지연", summary: "LISTEN 줄 → 누적 counter", note: "연결된 소켓 줄에서는 Recv-Q와 Send-Q의 뜻이 다르니 섞어 읽지 않는다. nstat 값은 누적이라 두 번 찍어 차이를 본다." },
+  { label: "함께 보는 dmesg", summary: "두 메시지가 가리키는 장부", note: "두 메시지가 있는지도 함께 확인한다." },
 ] as const;
 
 function StepList({ steps }: { steps: readonly Step[] }) {
@@ -67,8 +67,8 @@ export default function TriageTreeViz() {
   return (
     <SceneShell
       eyebrow="어느 장부가 찼나"
-      title="오류인지 지연인지에서 시작해 어느 장부가 찼는지 가립니다"
-      description="첫 장면이 갈림길이고, 다음 장면부터 각 갈래에서 치는 명령과 읽는 값을 차례로 봅니다."
+      title="오류인지 지연인지에서 시작해 어느 장부가 찼는지 가린다"
+      description="첫 장면이 갈림길이고, 다음 장면부터는 각 갈래에서 치는 명령과 읽는 값을 차례로 본다."
       ariaLabel="증상에서 포트 풀, accept 대기열, conntrack 장부로 내려가는 판단 경로"
       scenes={SCENES}
       render={(active) => (

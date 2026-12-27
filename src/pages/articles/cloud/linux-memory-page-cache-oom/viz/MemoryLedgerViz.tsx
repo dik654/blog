@@ -37,7 +37,7 @@ const PHASES: readonly Phase[] = [
     available: "10,976 MiB",
     naiveUsed: "90.6%",
     signal: "major fault 거의 없음",
-    note: "빈 칸은 1,536 MiB뿐이라 (total − free) ÷ total은 90.6%입니다. 그러나 9,216 MiB의 page cache는 필요하면 비울 수 있어 available은 10,976 MiB입니다.",
+    note: "빈 칸은 1,536 MiB뿐이라 (total − free) ÷ total은 90.6%다. 그러나 9,216 MiB의 page cache는 필요하면 비울 수 있어 available은 10,976 MiB다.",
   },
   {
     segments: [
@@ -50,7 +50,7 @@ const PHASES: readonly Phase[] = [
     available: "4,832 MiB",
     naiveUsed: "98.4%",
     signal: "kswapd가 cache를 회수",
-    note: "앱이 6 GiB를 더 쓰자 커널이 page cache 4,864 MiB를 비워 자리를 내줬습니다. free는 256 MiB 안팎에 머물고 available이 줄어든 만큼이 실제로 쓴 몫입니다.",
+    note: "앱이 6 GiB를 더 쓰자 커널이 page cache 4,864 MiB를 비워 자리를 내줬다. free는 256 MiB 안팎에 머물고, 실제로 쓴 몫은 available이 줄어든 만큼이다.",
   },
   {
     segments: [
@@ -63,7 +63,7 @@ const PHASES: readonly Phase[] = [
     available: "1,248 MiB",
     naiveUsed: "98.4%",
     signal: "major fault·PSI some 상승",
-    note: "page cache가 768 MiB로 줄어 앱이 자주 읽는 파일 1,024 MiB(가정)보다 작아졌습니다. 방금 비운 page를 다시 디스크에서 읽는 major fault가 늘고 PSI memory 수치가 오릅니다.",
+    note: "page cache가 768 MiB로 줄어 앱이 자주 읽는 파일 1,024 MiB(가정)보다 작아졌다. 방금 비운 page를 다시 디스크에서 읽는 major fault가 늘고 PSI memory 수치가 오른다.",
   },
   {
     segments: [
@@ -75,7 +75,7 @@ const PHASES: readonly Phase[] = [
     available: "0에 가까움",
     naiveUsed: "99.0%",
     signal: "OOM killer 호출",
-    note: "앱이 available 1,248 MiB보다 많은 1,536 MiB를 더 원합니다. cache 768 MiB, slab 448 MiB, 예약선 위 빈 page 96 MiB를 다 넘겨 1,312 MiB를 받아도 224 MiB가 모자랍니다. swap이 없어 anon page는 내보낼 곳이 없으니 회수가 진전 없이 끝나고 OOM killer가 불립니다.",
+    note: "앱이 available 1,248 MiB보다 많은 1,536 MiB를 더 원한다. cache 768 MiB, slab 448 MiB, 예약선 위 빈 page 96 MiB를 다 넘겨 1,312 MiB를 받아도 224 MiB가 모자란다. swap이 없어 anon page는 내보낼 곳이 없으니 회수가 진전 없이 끝나고 OOM killer가 불린다.",
   },
 ];
 
@@ -105,9 +105,9 @@ export default function MemoryLedgerViz() {
   return (
     <VizFrame
       eyebrow="Memory ledger · 16 GiB"
-      title="앱이 커지면 page cache가 비켜 주고, 비켜 줄 cache가 없으면 OOM입니다"
-      description="막대 하나가 서버의 RAM 16,384 MiB입니다. 빨강은 앱이 직접 쓰는 메모리, 파랑은 파일을 담아 둔 page cache, 가장 옅은 칸은 아직 아무도 쓰지 않은 page입니다."
-      note="swap이 없는 서버를 가정했습니다. 커널 예약 160 MiB, zone low watermark 합 64 MiB, 앱이 자주 읽는 파일 1,024 MiB는 설명용 값입니다."
+      title="앱이 커지면 page cache가 비켜 주고, 비켜 줄 cache가 없으면 OOM"
+      description="막대 하나가 서버의 RAM 16,384 MiB다. 빨강은 앱이 직접 쓰는 메모리, 파랑은 파일을 담아 둔 page cache, 가장 옅은 칸은 아직 아무도 쓰지 않은 page다."
+      note="swap이 없는 서버를 가정했다. 커널 예약 160 MiB, zone low watermark 합 64 MiB, 앱이 자주 읽는 파일 1,024 MiB는 설명용 값이다."
     >
       <div
         id={scenes.playbackId}

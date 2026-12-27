@@ -20,12 +20,12 @@ interface Scene {
 }
 
 const STATES: readonly Scene[] = [
-  { queued: 3, dropped: 0, label: "accept() 동작 중", note: "handshake가 끝난 연결은 accept 대기열에 잠깐 섰다가 프로그램의 accept()가 곧바로 꺼내 갑니다. 줄은 거의 비어 있습니다." },
-  { queued: 300, dropped: 0, label: "accept() 멈춤", note: "프로그램이 1초 동안 accept()를 부르지 못한다고 합시다. (가정) 0.5초 동안 끝난 handshake 300개가 줄에 쌓입니다." },
-  { queued: 512, dropped: 0, label: "줄 가득", note: "512 ÷ 600 ≈ 0.85초에 512개가 찹니다. backlog는 511이지만 판정이 > 라서 512번째까지 들어갑니다." },
-  { queued: 512, dropped: 88, label: "SYN 버림", note: "남은 0.15초에 온 SYN 88개는 대기열 검사에서 버려지고 ListenOverflows와 ListenDrops가 88씩 늘어납니다. 서버는 응답하지 않으므로 클라이언트에는 오류도 보이지 않습니다." },
-  { queued: 0, dropped: 88, label: "1초 늦은 재전송", note: "accept()가 돌아오면 줄이 비지만, 버려진 88개는 첫 재전송 시간인 1초가 지나서야 SYN을 다시 보냅니다. 이 요청들의 응답 시간에 1초가 그대로 더해집니다." },
-  { queued: 512, dropped: 88, label: "ss -lnt", note: "LISTEN 줄의 Recv-Q는 지금 서 있는 연결 수, Send-Q는 상한입니다. 0.85~1초 사이에 찍었다면 Recv-Q 512, Send-Q 511이 보입니다." },
+  { queued: 3, dropped: 0, label: "accept() 동작 중", note: "handshake가 끝난 연결은 accept 대기열에 잠깐 섰다가 프로그램의 accept()가 곧바로 꺼내 간다. 줄은 거의 비어 있다." },
+  { queued: 300, dropped: 0, label: "accept() 멈춤", note: "프로그램이 1초 동안 accept()를 부르지 못한다고 하자. (가정) 0.5초 동안 끝난 handshake 300개가 줄에 쌓인다." },
+  { queued: 512, dropped: 0, label: "줄 가득", note: "512 ÷ 600 ≈ 0.85초에 512개가 찬다. backlog는 511이지만 판정이 > 라서 512번째까지 들어간다." },
+  { queued: 512, dropped: 88, label: "SYN 버림", note: "남은 0.15초에 온 SYN 88개는 대기열 검사에서 버려지고 ListenOverflows와 ListenDrops가 88씩 늘어난다. 서버가 응답하지 않으니 클라이언트에는 오류도 보이지 않는다." },
+  { queued: 0, dropped: 88, label: "1초 늦은 재전송", note: "accept()가 돌아오면 줄이 비지만, 버려진 88개는 첫 재전송 시간인 1초가 지나서야 SYN을 다시 보낸다. 이 요청들의 응답 시간에 1초가 그대로 더해진다." },
+  { queued: 512, dropped: 88, label: "ss -lnt", note: "LISTEN 줄의 Recv-Q는 지금 서 있는 연결 수, Send-Q는 상한이다. 0.85~1초 사이에 찍었다면 Recv-Q 512, Send-Q 511이 보인다." },
 ];
 
 export default function AcceptQueueViz() {
@@ -38,9 +38,9 @@ export default function AcceptQueueViz() {
   return (
     <VizFrame
       eyebrow="Listen backlog"
-      title="accept()가 멈춘 1초 동안 512개만 줄을 섭니다"
-      description="막대 하나가 listen(fd, 511) 소켓의 accept 대기열 512칸이고, 칸 하나는 연결 32개입니다. 오른쪽 수는 대기열이 차서 버려진 SYN입니다."
-      note="초당 600개 도착과 1초 정지는 설명용 가정입니다. 실제로는 handshake 마지막 ACK 단계에서 버려지는 연결도 섞일 수 있습니다."
+      title="accept()가 멈춘 1초 동안 512개만 줄을 선다"
+      description="막대 하나가 listen(fd, 511) 소켓의 accept 대기열 512칸이고, 칸 하나는 연결 32개다. 오른쪽 수는 대기열이 차서 버려진 SYN이다."
+      note="초당 600개 도착과 1초 정지는 설명용 가정이다. 실제로는 handshake 마지막 ACK 단계에서 버려지는 연결도 섞일 수 있다."
     >
       <div
         id={scenes.playbackId}

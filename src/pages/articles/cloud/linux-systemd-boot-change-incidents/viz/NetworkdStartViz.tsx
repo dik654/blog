@@ -41,12 +41,12 @@ const RUNTIME: readonly Column[] = [
   { seen: "IPv4 2줄", foreign: "0줄", removed: "5, 노드 연결 끊김" },
 ];
 const NOTES = [
-  "두 노드 모두 같은 v249 바이너리와 같은 기본 설정을 씁니다. 설정 파일이 비어 있으면 남이 만든 규칙도 networkd가 관리합니다(기본 yes).",
-  "부팅 직후에는 Cilium agent가 아직 뜨지 않아 커널이 처음부터 가진 IPv4 규칙 3줄만 있습니다(IPv6 기본 규칙도 함께 오지만 여기서는 IPv4만 셉니다). 실행 중인 노드에는 Cilium이 깐 5줄과, 0번을 잃고 남은 커널 규칙 2줄이 있습니다.",
-  "커널이 함께 보낸 protocol 값이 kernel인 줄만 kernel입니다. 부팅 노드는 셋 다 커널이 만든 줄이고, 실행 중인 노드는 Cilium이 만든 5줄(100번 local 포함)이 남의 규칙으로 기억됩니다.",
-  "열거를 마치면 networkd는 곧바로 준비 완료를 알립니다. 아직 아무 규칙도 지우지 않았으므로 systemd는 이 시점에 서비스가 정상이라고 봅니다.",
-  "이벤트 루프에서 link 정보가 도착할 때마다 관리하는 인터페이스(.network 파일이 맞는 link)를 설정합니다. 이 함수가 남의 설정을 먼저 정리합니다.",
-  "규칙은 link 단위가 아니라 노드 전체 목록에서 지웁니다. 부팅 노드는 지울 줄이 없고 그 뒤 Cilium이 규칙을 깔아 정상이 됩니다. 재시작한 노드는 준비 완료를 보고한 다음 5줄을 지워 규칙 2줄만 남습니다.",
+  "두 노드 모두 같은 v249 바이너리와 같은 기본 설정을 쓴다. 설정 파일이 비어 있으면 남이 만든 규칙도 networkd가 관리한다(기본 yes).",
+  "부팅 직후에는 Cilium agent가 아직 뜨지 않아 커널이 처음부터 가진 IPv4 규칙 3줄만 있다(IPv6 기본 규칙도 함께 오지만 여기서는 IPv4만 센다). 실행 중인 노드에는 Cilium이 깐 5줄과, 0번을 잃고 남은 커널 규칙 2줄이 있다.",
+  "커널이 함께 보낸 protocol 값이 kernel인 줄만 kernel이다. 부팅 노드는 셋 다 커널이 만든 줄인 반면, 실행 중인 노드는 Cilium이 만든 5줄(100번 local 포함)이 남의 규칙으로 기억된다.",
+  "열거를 마치면 networkd는 곧바로 준비 완료를 알린다. 아직 아무 규칙도 지우지 않았으므로 systemd는 이 시점의 서비스를 정상으로 본다.",
+  "이벤트 루프에서 link 정보가 도착할 때마다 관리하는 인터페이스(.network 파일이 맞는 link)를 설정하는데, 이 함수가 남의 설정부터 정리한다.",
+  "규칙은 link 단위가 아니라 노드 전체 목록에서 지운다. 부팅 노드는 지울 줄이 없고 그 뒤 Cilium이 규칙을 깔아 정상이 된다. 재시작한 노드는 준비 완료를 보고한 다음 5줄을 지워 규칙 2줄만 남는다.",
 ] as const;
 
 function ColumnCard({ title, data }: { title: string; data: Column }) {
@@ -90,9 +90,9 @@ export default function NetworkdStartViz() {
   return (
     <VizFrame
       eyebrow="systemd-networkd start-up"
-      title="같은 시작 코드가 부팅 때는 0줄, 재시작 때는 5줄을 지웁니다"
-      description="진한 의사코드 줄이 지금 실행되는 단계입니다. 아래 두 칸은 같은 줄을 부팅 직후 노드와 실행 중 노드에서 실행한 결과입니다."
-      note="networkd.c 84–100행, networkd-manager.c 664–679행, networkd-routing-policy-rule.c 644–668·982–987·1025–1043행, networkd-link.c 997–1022·1326–1420행을 줄인 의사코드입니다."
+      title="같은 시작 코드가 부팅 때는 0줄, 재시작 때는 5줄 삭제"
+      description="진한 의사코드 줄이 지금 실행되는 단계다. 아래 두 칸은 같은 줄을 부팅 직후 노드와 실행 중 노드에서 실행한 결과다."
+      note="networkd.c 84–100행, networkd-manager.c 664–679행, networkd-routing-policy-rule.c 644–668·982–987·1025–1043행, networkd-link.c 997–1022·1326–1420행을 줄인 의사코드다."
     >
       <div
         id={scenes.playbackId}

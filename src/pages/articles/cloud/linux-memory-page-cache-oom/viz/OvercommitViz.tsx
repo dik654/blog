@@ -28,12 +28,12 @@ const SCENES: readonly {
   result: string;
   note: string;
 }[] = [
-  { label: "모드 0(기본): 약속은 RAM을 넘어도 됩니다", summary: "약속 18,432 MiB > RAM", promises: THREE, used: 3072, short: 0, limit: false, result: "malloc 셋 모두 성공", note: "6 GiB 요청 하나는 RAM과 swap의 합보다 명백히 크지 않아 통과합니다. 약속 총량이 RAM을 넘는 이 상태가 overcommit입니다." },
-  { label: "모드 0·1: 쓰기 시작해야 드러납니다", summary: "쓴 page가 RAM에 닿음 → OOM killer", promises: THREE, used: RAM, short: 2048, limit: false, result: "RAM 부족 → OOM killer", note: "약속한 프로세스들이 실제로 page를 써 RAM이 모자랄 때 비로소 문제가 드러나고, 그때 해결책이 OOM killer입니다." },
-  { label: "모드 0: 32 GiB 요청", summary: "명백히 큰 요청 → 거절", promises: [{ size: 32768, text: "32 GiB", ok: false }], used: 0, short: 0, limit: false, result: "malloc 거절", note: "기본값 0은 RAM과 swap의 합보다 명백히 큰 요청만 거절합니다. swap 없는 16 GiB 서버에 32 GiB를 요구한 경우입니다." },
-  { label: "모드 1: 같은 32 GiB 요청", summary: "무조건 약속", promises: [{ size: 32768, text: "32 GiB", ok: true }], used: 0, short: 0, limit: false, result: "malloc 성공", note: "1이면 크기를 따지지 않고 약속합니다. 실제로 써서 RAM이 모자라면 그때 해결책이 OOM killer입니다." },
+  { label: "모드 0(기본): RAM을 넘는 약속", summary: "약속 18,432 MiB > RAM", promises: THREE, used: 3072, short: 0, limit: false, result: "malloc 셋 모두 성공", note: "6 GiB 요청 하나는 RAM과 swap의 합보다 명백히 크지 않아 통과한다. 약속 총량이 RAM을 넘는 이 상태가 overcommit이다." },
+  { label: "모드 0·1: 쓰기 시작해야 드러남", summary: "쓴 page가 RAM에 닿음 → OOM killer", promises: THREE, used: RAM, short: 2048, limit: false, result: "RAM 부족 → OOM killer", note: "약속한 프로세스들이 실제로 page를 써 RAM이 모자랄 때 비로소 문제가 드러나고, 그때의 해결책이 OOM killer다." },
+  { label: "모드 0: 32 GiB 요청", summary: "명백히 큰 요청 → 거절", promises: [{ size: 32768, text: "32 GiB", ok: false }], used: 0, short: 0, limit: false, result: "malloc 거절", note: "기본값 0은 RAM과 swap의 합보다 명백히 큰 요청만 거절한다. swap 없는 16 GiB 서버에 32 GiB를 요구한 경우다." },
+  { label: "모드 1: 같은 32 GiB 요청", summary: "무조건 약속", promises: [{ size: 32768, text: "32 GiB", ok: true }], used: 0, short: 0, limit: false, result: "malloc 성공", note: "1이면 크기를 따지지 않고 약속한다. 실제로 써서 RAM이 모자라면 그때의 해결책이 OOM killer다." },
   {
-    label: "모드 2: 약속 자체를 제한합니다",
+    label: "모드 2: 약속 자체의 제한",
     summary: "상한 8,192 MiB → 둘째부터 NULL",
     promises: [
       { size: 6144, text: "6 GiB", ok: true },
@@ -44,7 +44,7 @@ const SCENES: readonly {
     short: 0,
     limit: true,
     result: "초과 malloc은 NULL",
-    note: "상한 CommitLimit은 16,384 × 50 ÷ 100 = 8,192 MiB입니다. SIGKILL 대신 할당 순간 오류를 받지만 RAM 절반만 약속할 수 있습니다.",
+    note: "상한 CommitLimit은 16,384 × 50 ÷ 100 = 8,192 MiB다. SIGKILL 대신 할당 순간 오류를 받지만 RAM 절반만 약속할 수 있다.",
   },
 ];
 
@@ -52,9 +52,9 @@ export default function OvercommitViz() {
   return (
     <SceneShell
       eyebrow="overcommit 세 모드"
-      title="모드에 따라 약속을 거절하는 때와 죽는 때가 갈립니다"
-      description="위 줄은 malloc으로 받은 약속(주소 범위), 아래 줄은 실제로 쓴 page, 점선은 받지 못한 몫입니다. 단위는 MiB입니다."
-      note="swap·huge page 없는 16 GiB 서버입니다. (가정) 요청 6 GiB·32 GiB, 프로세스마다 먼저 쓰는 1 GiB(둘째 장면은 6 GiB 전부), 다른 약속 없음."
+      title="모드에 따라 갈리는 약속 거절과 죽는 때"
+      description="위 줄은 malloc으로 받은 약속(주소 범위), 아래 줄은 실제로 쓴 page, 점선은 받지 못한 몫이며 단위는 MiB다."
+      note="swap·huge page 없는 16 GiB 서버다. (가정) 요청 6 GiB·32 GiB, 프로세스마다 먼저 쓰는 1 GiB(둘째 장면은 6 GiB 전부), 다른 약속 없음."
       ariaLabel="overcommit 모드 0, 1, 2에서 malloc과 OOM의 차이"
       scenes={SCENES}
       render={(active) => {

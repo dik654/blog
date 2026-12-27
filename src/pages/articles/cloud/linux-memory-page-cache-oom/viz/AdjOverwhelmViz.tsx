@@ -18,9 +18,9 @@ const CANDIDATES = [
 const UNIT = 4194;
 
 const SCENES = [
-  { label: "크기만 보면 Y가 가장 큽니다", summary: "Y 1,572,864 page", mode: "base", note: "붙잡은 page 수만 비교하면 6 GiB를 쓰는 Y가 1등입니다. 이 막대가 점수의 크기 항입니다." },
-  { label: "adj 항이 크기 항보다 큽니다", summary: "adj 한 칸 = 4,194 page", mode: "adj", note: "전역 OOM의 adj 한 칸은 4,194 page입니다. kubelet이 준 adj 938, −997, 1000을 곱하면 400만 안팎이 되어 크기 항을 압도합니다." },
-  { label: "합하면 순서가 뒤집힙니다", summary: "X 4,720,404 → 먼저 죽음", mode: "sum", note: "X가 Z보다 395,332점 높아 먼저 죽습니다. Y는 6 GiB를 쓰고도 음수입니다. Burstable이라도 request보다 많이 쓰면 BestEffort보다 앞설 수 있습니다." },
+  { label: "크기만 보면 Y가 최대", summary: "Y 1,572,864 page", mode: "base", note: "붙잡은 page 수만 비교하면 6 GiB를 쓰는 Y가 1등이다. 이 막대가 점수의 크기 항이다." },
+  { label: "크기 항보다 큰 adj 항", summary: "adj 한 칸 = 4,194 page", mode: "adj", note: "전역 OOM의 adj 한 칸은 4,194 page다. kubelet이 준 adj 938, −997, 1000을 곱하면 400만 안팎이 되어 크기 항을 압도한다." },
+  { label: "합하면 뒤집히는 순서", summary: "X 4,720,404 → 먼저 죽음", mode: "sum", note: "X가 Z보다 395,332점 높아 먼저 죽는다. Y는 6 GiB를 쓰고도 음수다. Burstable이라도 request보다 많이 쓰면 BestEffort보다 앞설 수 있다." },
 ] as const;
 
 const format = (value: number) => `${value > 0 ? "+" : value < 0 ? "−" : ""}${Math.abs(value).toLocaleString("en-US")}`;
@@ -29,9 +29,9 @@ export default function AdjOverwhelmViz() {
   return (
     <SceneShell
       eyebrow="전역 OOM의 세 후보"
-      title="adj 항이 크기 항을 압도해 순서가 뒤집힙니다"
-      description="세로선이 0점이고 가로 길이는 page 수입니다. 세 장면의 축척이 같아 막대끼리 바로 비교할 수 있습니다."
-      note="swap 없는 16 GiB 노드, page table 무시, X의 memory request 1 GiB입니다. kubelet의 eviction이 제때 메모리를 되찾으면 이 OOM은 일어나지 않습니다."
+      title="adj 항이 크기 항을 압도해 뒤집히는 순서"
+      description="세로선이 0점이고 가로 길이는 page 수다. 세 장면의 축척이 같아 막대끼리 바로 비교할 수 있다."
+      note="swap 없는 16 GiB 노드, page table 무시, X의 memory request 1 GiB다. kubelet의 eviction이 제때 메모리를 되찾으면 이 OOM은 일어나지 않는다."
       ariaLabel="세 컨테이너의 크기 항, adj 항, 합계 점수 비교"
       scenes={SCENES}
       render={(active) => {

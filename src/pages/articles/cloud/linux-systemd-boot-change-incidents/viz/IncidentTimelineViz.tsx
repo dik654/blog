@@ -15,43 +15,43 @@ const EVENTS: readonly { when: string; title: string; path: Path; note: string }
     when: "2020-12",
     title: "networkd가 시작할 때 모르는 IP 규칙을 지우기 시작",
     path: "변경",
-    note: "systemd v248에서 systemd-networkd가 시작할 때 자기가 모르는 IP 규칙을 지우도록 바뀌었습니다. 이 변경은 v247까지 backport됐습니다.",
+    note: "systemd v248에서 systemd-networkd가 시작할 때 자기가 모르는 IP 규칙을 지우도록 바뀌었고, 이 변경은 v247까지 backport됐다.",
   },
   {
     when: "2021 (v249)",
     title: "ManageForeignRoutingPolicyRules= 추가, 기본 yes",
     path: "변경",
-    note: "약 다섯 달 뒤 v249에서 이 동작을 끌 수 있는 설정이 생겼습니다. 기본값은 계속 지우는 쪽(yes)입니다.",
+    note: "약 다섯 달 뒤 v249에서 이 동작을 끌 수 있는 설정이 생겼지만, 기본값은 계속 지우는 쪽(yes)이다.",
   },
   {
     when: "2022-04 ~ 11",
     title: "Ubuntu 22.04(systemd 249) 시험 뒤 운영 배포",
     path: "부팅 경로",
-    note: "22.04는 2022년 4월에 나왔고 Datadog은 6월에 시험, 11월에 운영 배포를 시작했습니다. 새 노드는 networkd가 Cilium보다 먼저 떠서 지울 규칙이 없었습니다. 2023-03-08에는 22.04가 함대의 90% 이상이었습니다.",
+    note: "22.04는 2022년 4월에 나왔고 Datadog은 6월에 시험, 11월에 운영 배포를 시작했다. 새 노드는 networkd가 Cilium보다 먼저 떠서 지울 규칙이 없었다. 2023-03-08에는 22.04가 함대의 90% 이상이었다.",
   },
   {
     when: "2023-03-07",
     title: "USN-5928-1, systemd 249.11-0ubuntu3.7 공개",
     path: "변경",
-    note: "systemd CVE 패치가 Ubuntu 저장소에 올라왔습니다. apt-daily.timer가 06·18시에 최대 12시간 무작위 지연으로 내려받습니다. Google Cloud 노드에는 18:50 UTC쯤 보였을 것으로 Datadog은 추정합니다.",
+    note: "systemd CVE 패치가 Ubuntu 저장소에 올라왔고, apt-daily.timer가 06·18시에 최대 12시간 무작위 지연으로 내려받는다. Google Cloud 노드에는 18:50 UTC쯤 보였을 것으로 Datadog은 추정한다.",
   },
   {
     when: "2023-03-08 06:00–07:00",
     title: "unattended-upgrade가 패치 설치 → networkd 재시작",
     path: "재시작 경로",
-    note: "apt-daily-upgrade.timer는 매일 06:00 UTC에 최대 60분 무작위 지연으로 실행됩니다. 패치 설치가 systemd 구성 요소를 재시작했고 networkd가 Cilium 규칙을 지웠습니다. 내부 모니터링이 3분 뒤 알렸고 06:31에 공개 장애가 됐습니다.",
+    note: "apt-daily-upgrade.timer는 매일 06:00 UTC에 최대 60분 무작위 지연으로 실행된다. 패치 설치가 systemd 구성 요소를 재시작했고 networkd가 Cilium 규칙을 지웠다. 내부 모니터링이 3분 뒤 알렸고 06:31에 공개 장애가 됐다.",
   },
   {
     when: "06:00–08:00",
     title: "AWS는 노드를 교체, GCP·Azure는 그대로 둠",
     path: "재시작 경로",
-    note: "AWS는 상태 검사에 실패한 인스턴스를 종료하고 교체해 06–07시에 10분마다 8% 넘게, 08:00까지 US1 지역 인스턴스의 약 60%를 바꿨습니다. 로컬 디스크 데이터도 함께 사라졌습니다. GCP·Azure는 망만 끊긴 인스턴스를 그대로 둬 재부팅으로 복구했습니다.",
+    note: "AWS는 상태 검사에 실패한 인스턴스를 종료하고 교체해 06–07시에 10분마다 8% 넘게, 08:00까지 US1 지역 인스턴스의 약 60%를 바꿨다. 로컬 디스크 데이터도 함께 사라졌다. GCP·Azure는 망만 끊긴 인스턴스를 그대로 둬 재부팅으로 복구했다.",
   },
   {
     when: "03-08 09:13 → 03-10 06:25",
     title: "웹 접속 → 첫 주요 서비스 → 전 서비스 → backfill",
     path: "복구",
-    note: "09:13 UTC에 웹 접속이 돌아왔고 16:44에 첫 주요 서비스, 3월 9일 08:58에 모든 지역의 모든 서비스가 정상화됐습니다. 과거 데이터 backfill까지 끝난 것은 3월 10일 06:25입니다.",
+    note: "09:13 UTC에 웹 접속이 돌아왔고 16:44에 첫 주요 서비스, 3월 9일 08:58에 모든 지역의 모든 서비스가 정상화됐다. 과거 데이터 backfill까지 끝난 것은 3월 10일 06:25다.",
   },
 ];
 
@@ -70,9 +70,9 @@ export default function IncidentTimelineViz() {
   return (
     <VizFrame
       eyebrow="Incident timeline"
-      title="부팅 경로로는 넉 달 무사했고 재시작 경로는 한 시간 만에 터졌습니다"
-      description="행 하나가 사건 하나입니다. 테두리는 그 사건이 바꾼 코드, 부팅 때 실행된 경로, 실행 중 재시작 경로, 복구 중 무엇에 속하는지 나타냅니다."
-      note="날짜·시각은 Datadog 사후 보고서 두 편(2023-05-16, 2023-05-24)과 Ubuntu USN-5928-1에서 옮겼습니다. 시각은 모두 UTC입니다."
+      title="부팅 경로로는 넉 달 무사, 재시작 경로는 한 시간 만에 장애"
+      description="행 하나가 사건 하나다. 테두리는 그 사건이 바꾼 코드, 부팅 때 실행된 경로, 실행 중 재시작 경로, 복구 중 어디에 속하는지 나타낸다."
+      note="날짜·시각은 Datadog 사후 보고서 두 편(2023-05-16, 2023-05-24)과 Ubuntu USN-5928-1에서 옮겼다. 시각은 모두 UTC다."
     >
       <div
         id={scenes.playbackId}

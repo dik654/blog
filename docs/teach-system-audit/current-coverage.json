@@ -8411,7 +8411,7 @@
     {
       "route": "cloud/linux-server-interview-incident-map",
       "publicPath": "cs/cloud/linux-server-interview-incident-map",
-      "title": "리눅스 서버 면접과 장애는 증상을 자원 하나로 좁히는 순서를 묻습니다",
+      "title": "리눅스 서버 장애는 증상을 자원 하나로 좁히는 순서로 푼다",
       "catalogIndex": 838,
       "status": "reviewed",
       "provenance": "post-checkpoint-registry",
@@ -8431,7 +8431,7 @@
     {
       "route": "cloud/linux-disk-full-inode-deleted-files",
       "publicPath": "cs/cloud/linux-disk-full-inode-deleted-files",
-      "title": "디스크가 찼다는 말은 네 계정 중 하나가 바닥났다는 뜻입니다",
+      "title": "디스크가 찼다는 말은 네 계정 중 하나가 바닥났다는 뜻이다",
       "catalogIndex": 840,
       "status": "reviewed",
       "provenance": "post-checkpoint-registry",

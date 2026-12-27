@@ -24,11 +24,11 @@ const ROWS: readonly (readonly (readonly string[])[])[] = [
 ];
 
 const SCENES = [
-  { label: "연결 하나는 네 값입니다", summary: "출발 IP·포트 + 목적 IP·포트", note: "커널은 연결마다 이 네 값을 묶어 table에 넣고, 들어온 packet이 어느 연결의 것인지 이 네 값으로 찾습니다. 이 묶음을 4-tuple이라고 부릅니다." },
-  { label: "누가 무엇을 정합니까", summary: "클라이언트가 고르는 값은 하나", note: "출발 IP는 나가는 인터페이스가, 목적지는 호출 대상이 정합니다. 클라이언트가 고르는 값은 출발 포트 하나뿐입니다." },
-  { label: "같은 upstream으로 여러 개", summary: "구분할 수 있는 칸은 출발 포트뿐", note: "세 값이 모두 같으니 연결끼리는 출발 포트로만 서로를 구분합니다. 포트를 다른 연결이 아직 쥐고 있으면 그 번호는 쓸 수 없습니다." },
-  { label: "목적지가 다르면", summary: "같은 41022도 다른 연결", note: "네 값 전체가 달라지므로 목적지가 다르면 같은 출발 포트를 다시 쓸 수 있습니다. 그래서 포트 수는 목적지 묶음마다 따로 셉니다." },
-  { label: "서버 쪽은 모양이 다릅니다", summary: "listen 소켓 하나 + 줄 둘", note: "listen() 중인 소켓 하나가 포트 8080을 지키고 두 줄을 세웁니다. 연결이 끝나도 서버의 8080은 그대로라서 서버는 포트가 바닥나지 않습니다." },
+  { label: "연결 하나는 네 값이다", summary: "출발 IP·포트 + 목적 IP·포트", note: "커널은 연결마다 이 네 값을 묶어 table에 넣고, 들어온 packet이 어느 연결의 것인지도 이 네 값으로 찾는다. 이 묶음이 4-tuple이다." },
+  { label: "누가 무엇을 정할까", summary: "클라이언트가 고르는 값은 하나", note: "출발 IP는 나가는 인터페이스가, 목적지는 호출 대상이 정한다. 클라이언트가 고르는 값은 출발 포트 하나뿐이다." },
+  { label: "같은 upstream으로 여러 개", summary: "구분할 수 있는 칸은 출발 포트뿐", note: "세 값이 모두 같으니 연결끼리는 출발 포트로만 서로를 구분한다. 다른 연결이 아직 쥐고 있는 번호는 쓸 수 없다." },
+  { label: "목적지가 다르면", summary: "같은 41022도 다른 연결", note: "네 값 전체가 달라지므로 목적지가 다르면 같은 출발 포트를 다시 쓸 수 있다. 그래서 포트 수는 목적지 묶음마다 따로 센다." },
+  { label: "서버 쪽은 모양이 다르다", summary: "listen 소켓 하나 + 줄 둘", note: "listen() 중인 소켓 하나가 포트 8080을 지키며 두 줄을 세운다. 연결이 끝나도 서버의 8080은 그대로라 서버의 포트는 바닥나지 않는다." },
 ] as const;
 
 function TupleTable({ active }: { active: number }) {
@@ -102,8 +102,8 @@ export default function FourTupleViz() {
   return (
     <SceneShell
       eyebrow="연결의 이름표"
-      title="연결은 네 값으로 찾고, 클라이언트가 고르는 값은 출발 포트뿐입니다"
-      description="칸 한 줄이 연결 하나입니다. handshake는 연결을 여는 인사 절차입니다. 주소는 3절의 사례이고 포트 번호와 10.0.0.12는 예시입니다(가정)."
+      title="연결은 네 값으로 찾고, 클라이언트가 고르는 값은 출발 포트뿐이다"
+      description="칸 한 줄이 연결 하나다. handshake는 연결을 여는 인사 절차다. 주소는 3절의 사례이고 포트 번호와 10.0.0.12는 예시다(가정)."
       ariaLabel="4-tuple의 네 값과 클라이언트, 서버의 포트 사용 차이"
       scenes={SCENES}
       render={(active) => <StableSceneStack active={active === 4 ? 1 : 0} scenes={[<TupleTable key="table" active={active} />, <ServerSide key="server" />]} />}

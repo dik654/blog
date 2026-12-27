@@ -14,7 +14,7 @@ const SCENES = [
   {
     label: "1. host → tini",
     summary: "SIGTERM이 PID 1인 tini에 도착",
-    note: "docker stop의 SIGTERM은 PID 1인 tini에 갑니다. tini는 처리기를 두는 대신 신호를 막아 두고 꺼내 읽으므로(아래에서 설명) 이 SIGTERM은 버려지지 않습니다.",
+    note: "docker stop의 SIGTERM은 PID 1인 tini에 간다. tini는 처리기를 두는 대신 신호를 막아 두고 꺼내 읽으므로(아래에서 설명) 이 SIGTERM은 버려지지 않는다.",
     slots: [
       { name: "tini", pid: "PID 1", state: "SIGTERM 받음", tone: "signal" },
       {
@@ -34,7 +34,7 @@ const SCENES = [
   {
     label: "2. tini → sh",
     summary: "직계 자식 하나에만 전달",
-    note: "tini.c 533행은 기본으로 직계 자식 하나에만 kill을 보냅니다. 직계 자식은 sh이므로 SIGTERM은 sh가 받고, 그 아래의 python에는 아무 신호도 가지 않습니다.",
+    note: "tini.c 533행은 기본으로 직계 자식 하나에만 kill을 보낸다. 직계 자식은 sh이므로 SIGTERM은 sh가 받고, 그 아래의 python에는 아무 신호도 가지 않는다.",
     slots: [
       {
         name: "tini",
@@ -59,7 +59,7 @@ const SCENES = [
   {
     label: "3. sh 종료",
     summary: "sh는 기본 동작으로 죽음",
-    note: "sh는 PID 1이 아니라 UNKILLABLE 보호가 없습니다. 처리기가 없으니 기본 동작대로 끝납니다. 부모를 잃은 python은 tini에 입양되지만 여전히 SIGTERM을 받은 적이 없습니다.",
+    note: "sh는 PID 1이 아니라 UNKILLABLE 보호가 없어서, 처리기가 없으니 기본 동작대로 끝난다. 부모를 잃은 python은 tini에 입양되지만 여전히 SIGTERM을 받은 적이 없다.",
     slots: [
       { name: "tini", pid: "PID 1", state: "python을 입양", tone: "idle" },
       {
@@ -79,7 +79,7 @@ const SCENES = [
   {
     label: "4. tini 종료",
     summary: "Exited (143), python은 SIGKILL",
-    note: "tini는 143을 기록하고 끝납니다. PID 1이 끝나면 커널이 namespace의 나머지를 SIGKILL로 정리하므로 python은 SIGTERM 없이 죽습니다. 종료가 빨라져 고친 것처럼 보이지만 python에게 정리할 기회는 없었습니다.",
+    note: "tini는 143을 기록하고 끝난다. PID 1이 끝나면 커널이 namespace의 나머지를 SIGKILL로 정리하므로 python은 SIGTERM 없이 죽는다. 종료가 빨라져 고친 것처럼 보이지만 python에게 정리할 기회는 없었다.",
     slots: [
       { name: "tini", pid: "PID 1", state: "143 기록하고 종료", tone: "dead" },
       { name: "sh start.sh", pid: "PID 2", state: "이미 종료", tone: "dead" },
@@ -94,7 +94,7 @@ const SCENES = [
   {
     label: "비교: tini + exec",
     summary: "SIGTERM이 python에 닿음 (143)",
-    note: "start.sh 마지막 줄에 exec를 쓰면 트리가 tini → python이 됩니다. SIGTERM이 python에 닿고, python은 PID 2라서 처리기가 없어도 기본 동작으로 끝나며 tini는 143을 돌려줍니다. 다만 처리기가 없으면 진행 중인 요청은 여전히 마무리되지 않습니다.",
+    note: "start.sh 마지막 줄에 exec를 쓰면 트리가 tini → python이 된다. SIGTERM이 python에 닿고, python은 PID 2라서 처리기가 없어도 기본 동작으로 끝나며 tini는 143을 돌려준다. 다만 처리기가 없으면 진행 중인 요청은 여전히 마무리되지 않는다.",
     slots: [
       {
         name: "tini",
@@ -135,8 +135,8 @@ export default function TiniTreeViz() {
   return (
     <SceneShell
       eyebrow="tini · start.sh 그대로"
-      title="tini를 붙여도 start.sh를 그대로 두면 SIGTERM은 sh에서 멈춥니다"
-      description="위에서 아래로 부모 → 자식입니다. 파란 칸은 그 순간 SIGTERM이 도착한 프로세스, 빨간 점선 칸은 끝난 프로세스입니다."
+      title="tini를 붙여도 start.sh를 그대로 두면 SIGTERM은 sh에서 멈춘다"
+      description="위에서 아래로 부모 → 자식이다. 파란 칸은 그 순간 SIGTERM이 도착한 프로세스, 빨간 점선 칸은 끝난 프로세스다."
       ariaLabel="tini 아래에 start.sh를 그대로 둘 때 SIGTERM이 전달되는 순서와 tini + exec 비교"
       scenes={SCENES}
       render={(active) => (

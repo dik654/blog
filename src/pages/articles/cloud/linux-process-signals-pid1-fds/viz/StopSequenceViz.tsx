@@ -35,7 +35,7 @@ const STATES: readonly State[] = [
     pid7: "python server.py 실행 중",
     verdict: "—",
     exit: "—",
-    note: "운영자가 docker stop을 부릅니다. 기본 유예는 Linux 컨테이너에서 10초이고, 신호는 컨테이너의 PID 1 하나에게만 갑니다.",
+    note: "운영자가 docker stop을 부른다. 기본 유예는 Linux 컨테이너에서 10초이고, 신호는 컨테이너의 PID 1 하나에게만 간다.",
   },
   {
     clock: "0.0초",
@@ -43,7 +43,7 @@ const STATES: readonly State[] = [
     pid7: "python server.py 실행 중",
     verdict: "보낸 쪽이 host라 force = true",
     exit: "—",
-    note: "kill은 host의 PID namespace에서 옵니다. 컨테이너 namespace의 조상이므로 send_signal_locked가 force를 true로 둡니다.",
+    note: "kill은 host의 PID namespace에서 온다. 컨테이너 namespace의 조상이므로 send_signal_locked가 force를 true로 둔다.",
   },
   {
     clock: "0.0초",
@@ -51,7 +51,7 @@ const STATES: readonly State[] = [
     pid7: "python server.py 실행 중",
     verdict: "SIGTERM 버림",
     exit: "—",
-    note: "start.sh에는 trap이 없어 SIGTERM 처리기가 SIG_DFL입니다. SIGTERM은 SIGKILL·SIGSTOP이 아니므로 force가 있어도 버려지고 pending 목록에도 남지 않습니다.",
+    note: "start.sh에는 trap이 없어 SIGTERM 처리기가 SIG_DFL이다. SIGTERM은 SIGKILL·SIGSTOP이 아니므로 force가 있어도 버려지고 pending 목록에도 남지 않는다.",
   },
   {
     clock: "10.0초",
@@ -59,7 +59,7 @@ const STATES: readonly State[] = [
     pid7: "python server.py 실행 중",
     verdict: "아무 일도 없음",
     exit: "—",
-    note: "python은 SIGTERM을 받은 적이 없으므로 요청 정리나 연결 닫기를 시작하지 않았습니다. 10초는 그냥 지나갑니다.",
+    note: "python은 SIGTERM을 받은 적이 없으므로 요청 정리나 연결 닫기를 시작하지 않았다. 10초는 그냥 지나간다.",
   },
   {
     clock: "10.0초",
@@ -67,7 +67,7 @@ const STATES: readonly State[] = [
     pid7: "python server.py 실행 중",
     verdict: "force ∧ kernel_only → 전달",
     exit: "—",
-    note: "SIGKILL은 kernel_only 신호이고 조상 namespace에서 왔으므로 UNKILLABLE 검사를 통과합니다. 처리기를 둘 수 없으니 바로 종료됩니다.",
+    note: "SIGKILL은 kernel_only 신호이고 조상 namespace에서 왔으므로 UNKILLABLE 검사를 통과한다. 처리기를 둘 수 없으니 바로 종료된다.",
   },
   {
     clock: "10.0초",
@@ -75,7 +75,7 @@ const STATES: readonly State[] = [
     pid7: "SIGKILL로 종료",
     verdict: "namespace 정리",
     exit: "—",
-    note: "PID namespace의 init이 끝나면 커널이 그 namespace의 나머지 프로세스에 SIGKILL을 보냅니다. python도 정리할 기회 없이 끝납니다.",
+    note: "PID namespace의 init이 끝나면 커널이 그 namespace의 나머지 프로세스에 SIGKILL을 보낸다. python도 정리할 기회 없이 끝난다.",
   },
   {
     clock: "10.0초",
@@ -83,7 +83,7 @@ const STATES: readonly State[] = [
     pid7: "종료",
     verdict: "신호 9로 죽음",
     exit: "137",
-    note: "PID 1을 거둔 containerd-shim이 runc와 같은 128 + 신호 번호 규칙으로 종료 코드를 남깁니다. 그래서 docker ps에 Exited (137)이 보입니다.",
+    note: "PID 1을 거둔 containerd-shim이 runc와 같은 128 + 신호 번호 규칙으로 종료 코드를 남긴다. 그래서 docker ps에 Exited (137)이 보인다.",
   },
 ];
 
@@ -95,9 +95,9 @@ export default function StopSequenceViz() {
   return (
     <VizFrame
       eyebrow="docker stop step-through"
-      title="처리기 없는 PID 1은 SIGTERM을 버리고 10초 뒤 SIGKILL로 끝납니다"
-      description="줄 목록은 본문 절차의 일곱 줄입니다. 진한 줄이 지금 실행 중인 줄이고, 상태 칸은 그 줄이 바꾼 값입니다."
-      note="shop-api 컨테이너, start.sh가 PID 1이고 python server.py가 PID 7이라는 구성은 설명용 가정입니다."
+      title="처리기 없는 PID 1은 SIGTERM을 버리고 10초 뒤 SIGKILL로 끝난다"
+      description="줄 목록은 본문 절차의 일곱 줄이다. 진한 줄이 지금 실행 중인 줄이고, 상태 칸은 그 줄이 바꾼 값이다."
+      note="shop-api 컨테이너, start.sh가 PID 1이고 python server.py가 PID 7이라는 구성은 설명용 가정이다."
     >
       <div
         id={scenes.playbackId}

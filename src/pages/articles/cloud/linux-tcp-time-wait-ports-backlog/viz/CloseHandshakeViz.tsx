@@ -18,13 +18,13 @@ interface Scene {
 }
 
 const STATES: readonly Scene[] = [
-  { client: "ESTABLISHED", server: "ESTABLISHED", arrow: "none", segment: "응답 수신 완료", note: "HTTP 응답을 다 받았습니다. 이 사례에서는 클라이언트 라이브러리가 먼저 close()를 부릅니다. (가정)" },
-  { client: "FIN_WAIT_1", server: "CLOSE_WAIT", arrow: "right", segment: "FIN", note: "클라이언트가 FIN을 보내고 FIN_WAIT_1이 됩니다. 서버 커널은 FIN을 받고 CLOSE_WAIT가 되어 서버 프로그램이 close()를 부르기를 기다립니다." },
-  { client: "FIN_WAIT_2", server: "CLOSE_WAIT", arrow: "left", segment: "ACK", note: "서버가 FIN을 확인합니다. 클라이언트는 FIN_WAIT_2에서 상대의 FIN을 기다립니다. tcp_fin_timeout이 정하는 것은 이 단계의 길이입니다." },
-  { client: "FIN_WAIT_2", server: "LAST_ACK", arrow: "left", segment: "FIN", note: "서버 프로그램이 close()를 부르면 서버도 FIN을 보냅니다. 서버 프로그램이 close()를 빠뜨리면 이 단계가 오지 않고 CLOSE_WAIT가 쌓입니다." },
-  { client: "TIME_WAIT", server: "CLOSED", arrow: "right", segment: "ACK", note: "클라이언트가 마지막 ACK를 보내고 TIME_WAIT에 들어갑니다. 서버는 ACK를 받자마자 CLOSED입니다. 4-tuple을 계속 붙잡는 쪽은 먼저 끊은 클라이언트뿐입니다." },
-  { client: "TIME_WAIT", server: "LAST_ACK", arrow: "left", segment: "FIN 다시", lost: true, note: "마지막 ACK가 사라졌다면 서버는 FIN을 다시 보냅니다. TIME_WAIT 소켓이 남아 있어야 ACK를 다시 보내고 60초 타이머를 새로 겁니다. 소켓이 없었다면 RST가 갔을 것입니다." },
-  { client: "CLOSED", server: "CLOSED", arrow: "none", segment: "타이머 만료", note: "60초 동안 같은 4-tuple의 옛 segment가 새 연결에 섞일 기회도 사라집니다. 그제야 출발 포트가 풀로 돌아갑니다." },
+  { client: "ESTABLISHED", server: "ESTABLISHED", arrow: "none", segment: "응답 수신 완료", note: "HTTP 응답을 다 받았다. 이 사례에서는 클라이언트 라이브러리가 먼저 close()를 부른다. (가정)" },
+  { client: "FIN_WAIT_1", server: "CLOSE_WAIT", arrow: "right", segment: "FIN", note: "클라이언트가 FIN을 보내고 FIN_WAIT_1이 된다. 서버 커널은 FIN을 받고 CLOSE_WAIT가 되어 서버 프로그램이 close()를 부르기를 기다린다." },
+  { client: "FIN_WAIT_2", server: "CLOSE_WAIT", arrow: "left", segment: "ACK", note: "서버가 FIN을 확인하면 클라이언트는 FIN_WAIT_2에서 상대의 FIN을 기다린다. tcp_fin_timeout이 정하는 것은 이 단계의 길이다." },
+  { client: "FIN_WAIT_2", server: "LAST_ACK", arrow: "left", segment: "FIN", note: "서버 프로그램이 close()를 부르면 서버도 FIN을 보낸다. close()를 빠뜨리면 이 단계가 오지 않고 CLOSE_WAIT가 쌓인다." },
+  { client: "TIME_WAIT", server: "CLOSED", arrow: "right", segment: "ACK", note: "클라이언트가 마지막 ACK를 보내고 TIME_WAIT에 들어간다. 서버는 ACK를 받자마자 CLOSED다. 4-tuple을 계속 붙잡는 쪽은 먼저 끊은 클라이언트뿐이다." },
+  { client: "TIME_WAIT", server: "LAST_ACK", arrow: "left", segment: "FIN 다시", lost: true, note: "마지막 ACK가 사라졌다면 서버는 FIN을 다시 보낸다. TIME_WAIT 소켓이 남아 있어야 ACK를 다시 보내고 60초 타이머를 새로 건다. 소켓이 없었다면 RST가 갔을 것이다." },
+  { client: "CLOSED", server: "CLOSED", arrow: "none", segment: "타이머 만료", note: "60초가 지나면 같은 4-tuple의 옛 segment가 새 연결에 섞일 기회도 사라진다. 그제야 출발 포트가 풀로 돌아간다." },
 ];
 
 function StateBadge({ label, active }: { label: string; active: boolean }) {
@@ -50,9 +50,9 @@ export default function CloseHandshakeViz() {
   return (
     <VizFrame
       eyebrow="Active close"
-      title="FIN을 먼저 보낸 쪽만 TIME_WAIT를 지납니다"
-      description="왼쪽이 먼저 끊는 클라이언트, 오른쪽이 서버입니다. 가운데 화살표가 이번 장면에 오가는 segment입니다."
-      note="상태 이름은 커널 이름입니다. ss -tan의 State 열에는 ESTAB, FIN-WAIT-1, TIME-WAIT처럼 줄표로 찍힙니다. TIME_WAIT 60초는 Linux 상수 TCP_TIMEWAIT_LEN입니다."
+      title="FIN을 먼저 보낸 쪽만 TIME_WAIT를 지난다"
+      description="왼쪽이 먼저 끊는 클라이언트, 오른쪽이 서버다. 가운데 화살표가 이번 장면에 오가는 segment다."
+      note="상태 이름은 커널 이름이다. ss -tan의 State 열에는 ESTAB, FIN-WAIT-1, TIME-WAIT처럼 줄표로 찍힌다. TIME_WAIT 60초는 Linux 상수 TCP_TIMEWAIT_LEN이다."
     >
       <div
         id={scenes.playbackId}

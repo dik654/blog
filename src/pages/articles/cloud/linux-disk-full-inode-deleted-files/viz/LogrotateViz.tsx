@@ -23,12 +23,12 @@ const STATES: readonly State[] = [
 ];
 
 const SCENES = [
-  { label: "회전 전", summary: "이름 1개 · fd는 inode A", note: "프로세스의 fd는 이름이 아니라 inode를 쥐고 있습니다. 앞으로 이름이 바뀌어도 fd는 저절로 따라가지 않습니다." },
-  { label: "create · 이름 바꾸고 새 파일", summary: "이름은 옮겨도 fd는 A", note: "logrotate의 create 방식은 로그 파일 이름을 바꾸고 같은 이름으로 새 파일을 만듭니다. 새 app.log는 새 inode이고, fd는 아직 옛 inode를 쥡니다." },
-  { label: "갈래 1 · 신호 받고 다시 엶", summary: "fd → B", note: "애플리케이션이 postrotate의 신호를 받아 새 파일을 다시 열면 fd가 B로 옮겨 갑니다. 옛 A는 나중에 이름이 지워지면 쥔 fd가 없으니 6절의 규칙대로 블록이 돌아옵니다." },
-  { label: "갈래 2 · 다시 안 엶", summary: "fd는 A에 그대로", note: "다시 열지 않으면 계속 옛 inode에 씁니다. 이름 app.log를 봐도 로그가 늘지 않고 app.log.1 쪽 inode가 자랍니다." },
-  { label: "보관 개수를 넘어 삭제", summary: "링크 0 · fd 남음", note: "보관 개수를 넘은 옛 파일이 지워지는 순간 A는 이름이 없고 fd만 남습니다. 열린 채 지워진 파일이고 사례 A의 상태입니다." },
-  { label: "copytruncate", summary: "복사 뒤 같은 inode를 자름", note: "복사본을 만든 뒤 원래 파일을 제자리에서 0으로 자르므로 fd는 같은 A를 계속 씁니다. 지운 파일이 블록을 붙잡는 문제는 생기지 않습니다. 다만 복사와 자르기 사이에 쓴 로그는 사라질 수 있고, O_APPEND 없이 연 로그면 sparse 파일이 생깁니다." },
+  { label: "회전 전", summary: "이름 1개 · fd는 inode A", note: "프로세스의 fd는 이름이 아니라 inode를 쥐고 있다. 그래서 앞으로 이름이 바뀌어도 fd는 저절로 따라가지 않는다." },
+  { label: "create · 이름 바꾸고 새 파일", summary: "이름은 옮겨도 fd는 A", note: "logrotate의 create 방식은 로그 파일 이름을 바꾸고 같은 이름으로 새 파일을 만든다. 새 app.log는 새 inode인데 fd는 아직 옛 inode를 쥔다." },
+  { label: "갈래 1 · 신호 받고 다시 엶", summary: "fd → B", note: "애플리케이션이 postrotate의 신호를 받아 새 파일을 다시 열면 fd가 B로 옮겨 간다. 옛 A는 나중에 이름이 지워져도 쥔 fd가 없으니 6절의 규칙대로 블록이 돌아온다." },
+  { label: "갈래 2 · 다시 안 엶", summary: "fd는 A에 그대로", note: "다시 열지 않으면 계속 옛 inode에 쓴다. 이름 app.log를 봐도 로그는 늘지 않고 app.log.1 쪽 inode가 자란다." },
+  { label: "보관 개수를 넘어 삭제", summary: "링크 0 · fd 남음", note: "보관 개수를 넘은 옛 파일이 지워지는 순간 A는 이름 없이 fd만 남는다. 열린 채 지워진 파일, 곧 사례 A의 상태다." },
+  { label: "copytruncate", summary: "복사 뒤 같은 inode를 자름", note: "복사본을 만든 뒤 원래 파일을 제자리에서 0으로 자르므로 fd는 같은 A를 계속 쓰고, 지운 파일이 블록을 붙잡는 문제는 생기지 않는다. 다만 복사와 자르기 사이에 쓴 로그는 사라질 수 있고, O_APPEND 없이 연 로그면 sparse 파일이 생긴다." },
 ];
 
 const ROW_Y: readonly number[] = [52, 118];
@@ -43,9 +43,9 @@ export default function LogrotateViz() {
   return (
     <SceneShell
       eyebrow="로그 회전"
-      title="회전 뒤에도 프로세스는 이름이 아니라 inode를 쥐고 있습니다"
-      description="왼쪽은 디렉터리의 이름, 가운데는 inode, 오른쪽은 프로세스의 fd입니다. 선이 무엇을 가리키는지가 이 그림의 내용입니다. 사례 A가 생기는 근본 원인은 대개 이 설정에 있습니다."
-      note="inode A·B·C와 app.log.1은 설명용 이름입니다(가정)."
+      title="회전 뒤에도 프로세스는 이름이 아니라 inode를 쥐고 있다"
+      description="왼쪽은 디렉터리의 이름, 가운데는 inode, 오른쪽은 프로세스의 fd다. 선이 무엇을 가리키는지를 보면 된다. 사례 A가 생기는 근본 원인은 대개 이 설정에 있다."
+      note="inode A·B·C와 app.log.1은 설명용 이름이다(가정)."
       ariaLabel="logrotate create와 copytruncate에서 이름, inode, fd의 연결"
       scenes={SCENES}
       render={(active) => {

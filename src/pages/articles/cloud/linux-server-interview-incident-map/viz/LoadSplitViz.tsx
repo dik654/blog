@@ -27,7 +27,7 @@ const STATES: readonly Scene[] = [
     dState: 0,
     idleWait: 0,
     verdict: "CPU 수요",
-    note: "Gregg 글의 vmstat는 r이 32~34, b가 0입니다. CPU 32개가 모두 차고 한두 개가 줄을 섭니다. us가 96~99%라 사용자 코드가 CPU를 씁니다.",
+    note: "Gregg 글의 vmstat는 r이 32~34, b가 0이다. CPU 32개가 모두 차고 한두 개가 줄을 서며, us가 96~99%라 사용자 코드가 CPU를 쓴다.",
   },
   {
     cpus: 16,
@@ -36,7 +36,7 @@ const STATES: readonly Scene[] = [
     dState: 0,
     idleWait: 0,
     verdict: "CPU 포화",
-    note: "(가정) 같은 30이라도 16 vCPU에서 r이 30이면 14개가 CPU를 기다립니다. 요청 하나가 CPU를 다시 얻을 때까지 기다리는 시간이 지연으로 나타납니다.",
+    note: "(가정) 같은 30이라도 16 vCPU에서 r이 30이면 14개가 CPU를 기다린다. 요청 하나가 CPU를 다시 얻을 때까지 기다리는 시간이 지연으로 나타난다.",
   },
   {
     cpus: 16,
@@ -45,7 +45,7 @@ const STATES: readonly Scene[] = [
     dState: 22,
     idleWait: 0,
     verdict: "디스크 대기",
-    note: "(가정) r은 8이고 D 상태 22개가 모두 디스크 I/O를 기다려 b도 22입니다. CPU 절반이 비어 있는데 load는 30이므로 다음 명령은 iostat입니다.",
+    note: "(가정) r은 8이고 D 상태 22개가 모두 디스크 I/O를 기다려 b도 22다. CPU 절반이 비어 있는데 load는 30이므로 다음 명령은 iostat이다.",
   },
   {
     cpus: 16,
@@ -54,7 +54,7 @@ const STATES: readonly Scene[] = [
     dState: 0,
     idleWait: 22,
     verdict: "세지 않음",
-    note: "(가정) 22개가 TASK_IDLE로 잔다면 load는 8입니다. TASK_IDLE은 UNINTERRUPTIBLE에 NOLOAD 표시를 더한 상태라 core.c가 load에서 뺍니다. 조건을 보이려는 반사실 장면이고 ps에는 I로 보입니다.",
+    note: "(가정) 22개가 TASK_IDLE로 잔다면 load는 8이다. TASK_IDLE은 UNINTERRUPTIBLE에 NOLOAD 표시를 더한 상태라 core.c가 load에서 뺀다. 조건을 보이려는 반사실 장면이며 ps에는 I로 보인다.",
   },
 ];
 
@@ -81,9 +81,9 @@ export default function LoadSplitViz() {
   return (
     <VizFrame
       eyebrow="Load average split"
-      title="같은 30이 CPU 줄에서 오는지 D 줄에서 오는지 셉니다"
-      description="파란 칸은 CPU 위에서 도는 task, 하늘색 칸은 CPU를 기다리는 task, 주황 칸은 디스크 등을 끊김 없이 기다리는 task입니다. 회색 칸은 잠들어 있지만 load에 더하지 않는 task입니다."
-      note="32 CPU 장면은 Gregg 글의 vmstat 출력입니다. 16 vCPU 세 장면의 task 수는 설명용 가정입니다."
+      title="같은 30이 CPU 줄에서 오는지 D 줄에서 오는지 센다"
+      description="파란 칸은 CPU 위에서 도는 task, 하늘색 칸은 CPU를 기다리는 task, 주황 칸은 디스크 등을 끊김 없이 기다리는 task다. 회색 칸은 잠들어 있지만 load에 더하지 않는 task를 나타낸다."
+      note="32 CPU 장면은 Gregg 글의 vmstat 출력이다. 16 vCPU 세 장면의 task 수는 설명용 가정이다."
     >
       <div
         id={scenes.playbackId}

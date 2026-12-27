@@ -24,19 +24,19 @@ function Bar({ x, y, w, color, label, dashed = false }: { x: number; y: number; 
 }
 
 const SCENES = [
-  { label: "옛 연결이 끝날 때", summary: "segment 하나가 아직 네트워크에", note: "연결은 닫혔는데 그 연결의 segment 하나가 네트워크 어딘가에 남아 늦게 도착할 수 있습니다." },
-  { label: "바로 같은 4-tuple로 다시 열면", summary: "새 연결 데이터로 잘못 받을 수 있음", note: "주소 네 값이 같으니 늦게 온 segment는 새 연결의 것과 구별되지 않을 수 있습니다. 그러면 옛 데이터가 새 연결의 데이터로 잘못 받아들여질 수 있습니다." },
-  { label: "TIME_WAIT로 재사용을 늦추면", summary: "늦은 segment가 올 때 새 연결 없음", note: "RFC 9293의 표현대로 TIME_WAIT는 같은 연결의 재사용 속도를 제한합니다. 이 그림처럼 늦은 segment가 대기 중에 오면 새 연결의 데이터로 섞일 일이 없습니다." },
-  { label: "기다리는 길이", summary: "RFC 4분 · Linux 60초", note: "MSL은 segment가 네트워크에 살아 있을 수 있다고 보는 최대 시간이고 RFC는 이를 2분으로 둡니다. Linux는 4분 대신 60초 상수를 씁니다." },
+  { label: "옛 연결이 끝날 때", summary: "segment 하나가 아직 네트워크에", note: "연결은 닫혔는데 그 연결의 segment 하나가 네트워크 어딘가에 남아 늦게 도착할 수 있다." },
+  { label: "바로 같은 4-tuple로 다시 열면", summary: "새 연결 데이터로 잘못 받을 수 있음", note: "주소 네 값이 같으니 늦게 온 segment는 새 연결의 것과 구별되지 않을 수 있다. 그러면 옛 데이터가 새 연결의 데이터로 잘못 받아들여질 수 있다." },
+  { label: "TIME_WAIT로 재사용을 늦추면", summary: "늦은 segment가 올 때 새 연결 없음", note: "RFC 9293의 표현대로 TIME_WAIT는 같은 연결의 재사용 속도를 제한한다. 이 그림처럼 늦은 segment가 대기 중에 오면 새 연결의 데이터로 섞일 일이 없다." },
+  { label: "기다리는 길이", summary: "RFC 4분 · Linux 60초", note: "MSL은 segment가 네트워크에 살아 있을 수 있다고 보는 최대 시간이고 RFC는 이를 2분으로 둔다. Linux는 4분 대신 60초 상수를 쓴다." },
 ] as const;
 
 export default function LateSegmentViz() {
   return (
     <SceneShell
       eyebrow="옛 연결과 새 연결"
-      title="주소 네 값이 같으면 옛 연결의 늦은 segment가 새 연결에 섞일 수 있습니다"
-      description="가로로 시간이 흐릅니다. 위 줄이 옛 연결, 가운데 줄이 네트워크, 아래 줄이 같은 4-tuple(출발·목적 주소 네 값)로 새로 여는 연결입니다."
-      note="앞의 세 장면에서 막대 길이와 도착 시각은 그림용입니다(가정). 마지막 장면만 4분과 60초의 길이 비율을 맞췄습니다."
+      title="주소 네 값이 같으면 옛 연결의 늦은 segment가 새 연결에 섞일 수 있다"
+      description="가로로 시간이 흐른다. 위 줄이 옛 연결, 가운데 줄이 네트워크, 아래 줄이 같은 4-tuple(출발·목적 주소 네 값)로 새로 여는 연결이다."
+      note="앞의 세 장면에서 막대 길이와 도착 시각은 그림용이다(가정). 마지막 장면만 4분과 60초의 길이 비율을 맞췄다."
       ariaLabel="늦게 도착한 옛 segment가 새 연결에 섞이는 경우와 TIME_WAIT가 재사용을 늦추는 경우"
       scenes={SCENES}
       render={(active) => {

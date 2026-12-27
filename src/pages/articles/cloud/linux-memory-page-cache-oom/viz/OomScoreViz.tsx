@@ -37,7 +37,7 @@ const STATES: readonly State[] = [
     ],
     victim: 0,
     unit: "page (memcg 기준)",
-    note: "adj가 0이면 점수는 쓰는 page 수 그대로입니다. RSS 1,536 MiB에 page table 3 MiB인 A가 393,984점으로 B의 세 배라 A가 죽습니다.",
+    note: "adj가 0이면 점수는 쓰는 page 수 그대로다. RSS 1,536 MiB에 page table 3 MiB인 A가 393,984점으로 B의 세 배라 A가 죽는다.",
   },
   {
     rows: [
@@ -46,7 +46,7 @@ const STATES: readonly State[] = [
     ],
     victim: 0,
     unit: "page (memcg 기준)",
-    note: "−500 × 524 = −262,000 page를 빼도 A는 131,984점으로 B보다 656점 높습니다. 656 page는 약 2.6 MiB라 A는 여전히 희생자입니다.",
+    note: "−500 × 524 = −262,000 page를 빼도 A는 131,984점으로 B보다 656점 높다. 656 page는 약 2.6 MiB라 A는 여전히 희생자다.",
   },
   {
     rows: [
@@ -55,7 +55,7 @@ const STATES: readonly State[] = [
     ],
     victim: 1,
     unit: "page (memcg 기준)",
-    note: "−502 × 524 = −263,048이면 A가 130,936점으로 내려가 처음으로 B보다 낮아집니다. 이제 B가 죽고 A는 살아남습니다.",
+    note: "−502 × 524 = −263,048이면 A가 130,936점으로 내려가 처음으로 B보다 낮아진다. 이제 B가 죽고 A는 살아남는다.",
   },
   {
     rows: [
@@ -64,7 +64,7 @@ const STATES: readonly State[] = [
     ],
     victim: 1,
     unit: "page (memcg 기준)",
-    note: "−1000은 곱셈을 하지 않습니다. oom_badness가 LONG_MIN을 돌려 A를 후보에서 지우므로 B만 남습니다. B까지 −1000이면 이 cgroup에는 죽일 대상이 없습니다.",
+    note: "−1000은 곱셈을 하지 않는다. oom_badness가 LONG_MIN을 돌려 A를 후보에서 지우므로 B만 남는다. B까지 −1000이면 이 cgroup에는 죽일 대상이 없다.",
   },
   {
     rows: [
@@ -73,7 +73,7 @@ const STATES: readonly State[] = [
     ],
     victim: 0,
     unit: "/proc/<pid>/oom_score",
-    note: "oom_score 파일은 totalpages를 노드 RAM 4,194,304 page로 계산해 A 396, B 687을 보여 줍니다. 이 숫자로는 B가 먼저 죽을 것 같지만, 2 GiB cgroup의 OOM에서는 둘째 장면처럼 A가 죽습니다.",
+    note: "oom_score 파일은 totalpages를 노드 RAM 4,194,304 page로 계산해 A 396, B 687을 보여 준다. 이 숫자로는 B가 먼저 죽을 것 같지만, 2 GiB cgroup의 OOM에서는 둘째 장면처럼 A가 죽는다.",
   },
 ];
 
@@ -86,9 +86,9 @@ export default function OomScoreViz() {
   return (
     <VizFrame
       eyebrow="oom_badness · memory.max 2 GiB"
-      title="adj 한 칸은 cgroup 상한의 0.1%만큼 점수를 옮깁니다"
-      description="한 줄이 cgroup 안의 프로세스 하나입니다. 연한 막대는 쓰는 page 수, 진한 막대는 adj를 더한 최종 점수이고, 테두리가 있는 줄이 OOM killer가 고르는 희생자입니다."
-      note="A는 RSS 1,536 MiB와 page table 3 MiB, B는 RSS 512 MiB와 page table 1 MiB라고 가정했습니다. swap은 없습니다. 마지막 장면의 숫자는 fs/proc/base.c 식으로 환산한 값입니다."
+      title="adj 한 칸이 옮기는 점수는 cgroup 상한의 0.1%"
+      description="한 줄이 cgroup 안의 프로세스 하나다. 연한 막대는 쓰는 page 수, 진한 막대는 adj를 더한 최종 점수이고, 테두리가 있는 줄이 OOM killer가 고르는 희생자다."
+      note="A는 RSS 1,536 MiB와 page table 3 MiB, B는 RSS 512 MiB와 page table 1 MiB라고 가정했다. swap은 없다. 마지막 장면의 숫자는 fs/proc/base.c 식으로 환산한 값이다."
     >
       <div
         id={scenes.playbackId}

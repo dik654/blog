@@ -41433,7 +41433,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Linux load average · CPU 줄과 D 줄을 함께 센 수요",
     aliases: ["Load Average", "uptime load", "/proc/loadavg", "System load average"],
     definition:
-      "리눅스가 5초마다 nr_running과 nr_uninterruptible의 합을 1·5·15분 감쇠 상수로 섞은 세 값입니다. 1993년부터 끊김 없는 잠으로 디스크 등을 기다리는 task도 세므로 CPU 부하가 아니라 시스템 수요이며, vmstat의 r과 b, ps의 D 상태 수로 갈라야 어느 자원인지 알 수 있습니다.",
+      "리눅스가 5초마다 nr_running과 nr_uninterruptible의 합을 1·5·15분 감쇠 상수로 섞은 세 값이다. 1993년부터 끊김 없는 잠으로 디스크 등을 기다리는 task도 세므로 CPU 부하가 아니라 시스템 수요이며, vmstat의 r과 b, ps의 D 상태 수로 갈라야 어느 자원인지 알 수 있다.",
     canonicalHref: "/cs/cloud/linux-server-interview-incident-map#names",
   },
   "linux-uninterruptible-sleep-d-state": {
@@ -41443,7 +41443,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Uninterruptible sleep · D state와 TASK_IDLE 예외",
     aliases: ["D state", "TASK_UNINTERRUPTIBLE", "nr_uninterruptible"],
     definition:
-      "신호로 깨지 않고 디스크 응답이나 일부 lock 같은 사건만 기다리는 task 상태입니다. 커널은 잠드는 순간 UNINTERRUPTIBLE이면서 NOLOAD·FROZEN이 아닐 때만 nr_uninterruptible을 올려 load에 보태므로, TASK_IDLE로 자는 kernel thread는 load에 들어가지 않습니다. vmstat b(procs_blocked)는 이 가운데 in_iowait인 task만 세므로 lock을 기다리는 D task는 load에만 들어갑니다.",
+      "신호로 깨지 않고 디스크 응답이나 일부 lock 같은 사건만 기다리는 task 상태다. 커널은 잠드는 순간 UNINTERRUPTIBLE이면서 NOLOAD·FROZEN이 아닐 때만 nr_uninterruptible을 올려 load에 보태므로, TASK_IDLE로 자는 kernel thread는 load에 들어가지 않는다. vmstat b(procs_blocked)는 이 가운데 in_iowait인 task만 세므로 lock을 기다리는 D task는 load에만 들어간다.",
     canonicalHref: "/cs/cloud/linux-server-interview-incident-map#source",
   },
   "load-average-fixed-point-decay": {
@@ -41453,7 +41453,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Load average fixed-point decay · EXP_1 1884와 FIXED_1 2048",
     aliases: ["calc_load", "EXP_1", "FIXED_1", "avenrun"],
     definition:
-      "load 1.0을 정수 2048로 두고 5초마다 이전 값 × EXP + 지금 수 × (2048 − EXP)를 2048로 나누는 계산입니다. EXP_1 1884는 e^(−5/60)이라 수요 1이 60초 이어져도 1분 값은 0.63에 머물고, 세 값의 간격이 수요가 바뀐 시점을 알려 줍니다.",
+      "load 1.0을 정수 2048로 두고 5초마다 이전 값 × EXP + 지금 수 × (2048 − EXP)를 2048로 나누는 계산이다. EXP_1 1884는 e^(−5/60)이라 수요 1이 60초 이어져도 1분 값은 0.63에 머물고, 세 값의 간격이 수요가 바뀐 시점을 알려 준다.",
     canonicalHref: "/cs/cloud/linux-server-interview-incident-map#mechanism",
   },
   "use-method-errors-saturation-first": {
@@ -41463,7 +41463,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "USE Method · 자원마다 사용률·포화·오류 확인",
     aliases: ["USE Method", "Utilization Saturation Errors"],
     definition:
-      "CPU·메모리·디스크·네트워크 같은 모든 자원마다 사용률, 포화(줄 길이나 대기 시간), 오류를 확인하는 성능 분석 방법입니다. 해석이 쉬운 오류와 포화를 먼저 보고, 확인해 풀어 준 자원을 기록해 남은 후보를 좁힙니다.",
+      "CPU·메모리·디스크·네트워크 같은 모든 자원마다 사용률, 포화(줄 길이나 대기 시간), 오류를 확인하는 성능 분석 방법이다. 해석이 쉬운 오류와 포화를 먼저 보고, 확인해 풀어 준 자원을 기록해 남은 후보를 좁힌다.",
     canonicalHref: "/cs/cloud/linux-server-interview-incident-map#names",
   },
   "linux-60-second-triage": {
@@ -41473,7 +41473,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Linux 첫 60초 점검 · uptime부터 top까지 열 명령",
     aliases: ["Linux Performance Analysis in 60,000 Milliseconds", "60-second checklist"],
     definition:
-      "uptime, dmesg | tail, vmstat 1, mpstat -P ALL 1, pidstat 1, iostat -xz 1, free -m, sar -n DEV 1, sar -n TCP,ETCP 1, top을 차례로 실행해 어느 자원이 원인인지 고르는 Netflix 성능 팀의 점검 순서입니다. 자원 안의 원인은 profile·추적으로 이어서 찾습니다.",
+      "uptime, dmesg | tail, vmstat 1, mpstat -P ALL 1, pidstat 1, iostat -xz 1, free -m, sar -n DEV 1, sar -n TCP,ETCP 1, top을 차례로 실행해 어느 자원이 원인인지 고르는 Netflix 성능 팀의 점검 순서다. 자원 안의 원인은 profile·추적으로 이어서 찾는다.",
     canonicalHref: "/cs/cloud/linux-server-interview-incident-map#picture",
   },
   "linux-troubleshooting-interview-loop": {
@@ -41483,7 +41483,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "장애 추적 면접 답변 · 확인 질문 → 첫 명령 → 가설 → 단기·장기 조치",
     aliases: ["SRE troubleshooting interview", "Production troubleshooting round"],
     definition:
-      "가상의 장애를 받았을 때 영향 범위와 변경 시점을 묻고, 바깥에서 안으로 첫 실패 관문을 고르는 명령을 친 뒤, 가설을 세워 확인하고, 영향을 멈추는 단기 조치와 재발을 막는 장기 조치를 나눠 답하는 구조입니다. 공개 SRE 면접 가이드가 평가 항목으로 적습니다.",
+      "가상의 장애를 받았을 때 영향 범위와 변경 시점을 묻고, 바깥에서 안으로 첫 실패 관문을 고르는 명령을 친 뒤, 가설을 세워 확인하고, 영향을 멈추는 단기 조치와 재발을 막는 장기 조치를 나눠 답하는 구조다. 공개 SRE 면접 가이드가 평가 항목으로 적는다.",
     canonicalHref: "/cs/cloud/linux-server-interview-incident-map#interview",
   },
   "linux-disk-space-four-accounts": {
@@ -41493,7 +41493,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Disk full four accounts · 블록·inode·예약 블록·열린 채 지워진 파일",
     aliases: ["No space left on device", "ENOSPC", "Disk full", "df du mismatch"],
     definition:
-      "리눅스에서 '디스크가 찼다'는 블록, inode, root용 예약 블록, 이름 없이 열린 파일이 쥔 블록이라는 네 계정 중 하나가 바닥난 상태입니다. 넷 모두 같은 ENOSPC로 보이므로 df -h·df -i·du·lsof +L1로 어느 계정인지 먼저 가릅니다.",
+      "리눅스에서 '디스크가 찼다'는 블록, inode, root용 예약 블록, 이름 없이 열린 파일이 쥔 블록이라는 네 계정 중 하나가 바닥난 상태다. 넷 모두 같은 ENOSPC로 보이므로 df -h·df -i·du·lsof +L1로 어느 계정인지부터 가른다.",
     canonicalHref: "/cs/cloud/linux-disk-full-inode-deleted-files#black-box",
   },
   "inode-link-count": {
@@ -41503,7 +41503,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Inode and link count · 이름은 inode 번호를 가리키는 링크",
     aliases: ["inode", "i_nlink", "Hard link", "Symbolic link", "Soft link", "Dangling link"],
     definition:
-      "디렉터리는 이름과 inode 번호의 짝이고, 이 짝 하나가 hard link입니다. inode의 링크 수는 이름 개수를 세며 hard link는 같은 inode를 가리켜 블록을 복사하지 않습니다. symbolic link는 경로 문자열을 담은 별도 inode라 대상의 링크 수를 바꾸지 않고, 대상이 사라지면 끊긴 링크가 됩니다.",
+      "디렉터리는 이름과 inode 번호의 짝이고, 이 짝 하나가 hard link다. inode의 링크 수는 이름 개수를 세며, hard link는 같은 inode를 가리키므로 블록을 복사하지 않는다. symbolic link는 경로 문자열을 담은 별도 inode라 대상의 링크 수를 바꾸지 않고, 대상이 사라지면 끊긴 링크가 된다.",
     canonicalHref: "/cs/cloud/linux-disk-full-inode-deleted-files#names",
   },
   "unlinked-open-file": {
@@ -41513,7 +41513,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Unlinked open file · 링크 수 0, 참조 남은 파일",
     aliases: ["Deleted but open file", "lsof +L1", "(deleted) file", "orphan inode"],
     definition:
-      "마지막 이름을 지웠지만 프로세스가 열어 두어 참조 수가 남은 파일입니다. 블록은 링크 수와 참조 수가 모두 0일 때만 풀리므로 du에는 안 보이고 df에는 계속 잡힙니다. 마지막 fd가 닫혀 iput이 참조를 0으로 만들 때 evict되어 공간이 돌아옵니다.",
+      "마지막 이름을 지웠지만 프로세스가 열어 두어 참조 수가 남은 파일이다. 블록은 링크 수와 참조 수가 모두 0일 때만 풀리므로 du에는 안 보이고 df에는 계속 잡힌다. 마지막 fd가 닫혀 iput이 참조를 0으로 만들 때 evict되어 공간이 돌아온다.",
     canonicalHref: "/cs/cloud/linux-disk-full-inode-deleted-files#free-rule",
   },
   "ext4-reserved-blocks": {
@@ -41523,7 +41523,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "ext4 reserved blocks · f_bfree와 f_bavail의 차이",
     aliases: ["Reserved blocks percentage", "tune2fs -m", "resuid", "f_bavail"],
     definition:
-      "ext4가 root·resuid·resgid·CAP_SYS_RESOURCE만 쓰도록 떼어 둔 블록입니다(기본 5%). statfs의 f_bavail은 빈칸에서 이 몫을 뺀 값이라 df Avail이 0이어도 root 데몬은 계속 쓰고, Use%의 분모는 Used + Avail이라 100%가 먼저 찍힙니다.",
+      "ext4가 root·resuid·resgid·CAP_SYS_RESOURCE만 쓰도록 떼어 둔 블록이다(기본 5%). statfs의 f_bavail은 빈칸에서 이 몫을 뺀 값이라 df Avail이 0이어도 root 데몬은 계속 쓰고, Use%의 분모는 Used + Avail이라 100%가 먼저 찍힌다.",
     canonicalHref: "/cs/cloud/linux-disk-full-inode-deleted-files#reserved",
   },
   "inode-exhaustion": {
@@ -41533,7 +41533,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Inode exhaustion · 블록이 남아도 새 파일 ENOSPC",
     aliases: ["df -i", "IUse%", "bytes-per-inode", "inode_ratio"],
     definition:
-      "ext4는 포맷 때 공간 bytes-per-inode마다 inode 하나를 만들고 이 비율을 바꿀 수 없습니다. 평균 파일 크기가 그 비율보다 작으면 블록보다 inode가 먼저 바닥나 새 파일 생성만 ENOSPC로 실패하고, 기존 파일 덧붙이기는 계속 됩니다.",
+      "ext4는 포맷 때 공간 bytes-per-inode마다 inode 하나를 만들며 이 비율은 바꿀 수 없다. 평균 파일 크기가 그 비율보다 작으면 블록보다 inode가 먼저 바닥나 새 파일 생성만 ENOSPC로 실패하고, 기존 파일 덧붙이기는 계속 된다.",
     canonicalHref: "/cs/cloud/linux-disk-full-inode-deleted-files#inode-exhaustion",
   },
   "disk-full-diagnosis-procedure": {
@@ -41543,7 +41543,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Disk full diagnosis · df -h → df -i → 예약 → du 차이 → lsof +L1",
     aliases: ["df vs du", "lsof +aL1", "/proc/PID/fd truncate", "copytruncate"],
     definition:
-      "쓰기 실패를 받은 mount에서 Avail, IUse%, Used + Avail과 Size의 차이, df Used와 du의 차이를 차례로 보고 lsof +L1로 열린 채 지워진 파일을 찾는 순서입니다. 조치는 프로세스 재시작이나 /proc/PID/fd 자르기이고 재발 방지는 로그 회전 방식입니다.",
+      "쓰기 실패를 받은 mount에서 Avail, IUse%, Used + Avail과 Size의 차이, df Used와 du의 차이를 차례로 보고 lsof +L1로 열린 채 지워진 파일을 찾는 순서다. 조치는 프로세스 재시작이나 /proc/PID/fd 자르기이고, 재발 방지는 로그 회전 방식에 달려 있다.",
     canonicalHref: "/cs/cloud/linux-disk-full-inode-deleted-files#diagnose",
   },
   "disk-write-stall-signals": {
@@ -41553,7 +41553,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Disk write stall signals · 읽기 전용 전환, D 상태, await·aqu-sz",
     aliases: ["errors=remount-ro", "iostat await", "aqu-sz", "%util", "%iowait"],
     definition:
-      "공간이 남아도 쓰기가 멈추는 두 경우입니다. ext4 메타데이터 오류 뒤 errors=remount-ro로 수정이 막히면 dmesg에 기록이 남고, 디스크가 느리면 프로세스가 D 상태로 기다립니다. NVMe처럼 병렬 장치에서는 %util보다 await와 aqu-sz를 보고, %iowait는 CPU 유휴 시간의 일부라 디스크 지표가 아닙니다.",
+      "공간이 남아도 쓰기가 멈추는 두 경우다. ext4 메타데이터 오류 뒤 errors=remount-ro로 수정이 막히면 dmesg에 기록이 남고, 디스크가 느리면 프로세스가 D 상태로 기다린다. NVMe처럼 병렬로 처리하는 장치에서는 %util보다 await와 aqu-sz를 보며, %iowait는 CPU 유휴 시간의 일부라 디스크 지표가 아니다.",
     canonicalHref: "/cs/cloud/linux-disk-full-inode-deleted-files#read-only-latency",
   },
   "linux-page-cache-available": {
@@ -41563,7 +41563,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Linux page cache · MemAvailable",
     aliases: ["Page Cache", "MemAvailable", "free available", "buff/cache", "si_mem_available"],
     definition:
-      "리눅스가 남는 RAM에 파일 내용을 담아 두는 page cache와, 그 cache·회수 가능 slab 가운데 일부를 빈 page에 더해 swap 없이 새 프로그램이 받을 수 있는 양을 추정한 MemAvailable입니다. free의 used는 procps-ng 3.3.17과 4.0.1 이후 정의가 다르며, 경보는 available로 겁니다.",
+      "리눅스가 남는 RAM에 파일 내용을 담아 두는 page cache와, 그 cache·회수 가능 slab 가운데 일부를 빈 page에 더해 swap 없이 새 프로그램이 받을 수 있는 양을 추정한 MemAvailable이다. free의 used는 procps-ng 3.3.17과 4.0.1 이후 정의가 다르며, 경보는 available로 건다.",
     canonicalHref: "/cs/cloud/linux-memory-page-cache-oom#small-case",
   },
   "linux-memory-reclaim-pressure": {
@@ -41573,7 +41573,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Linux memory reclaim · kswapd · direct reclaim · PSI",
     aliases: ["Memory Reclaim", "kswapd", "Direct Reclaim", "PSI", "Pressure Stall Information", "major fault", "thrashing"],
     definition:
-      "빈 page가 watermark 아래로 내려가면 kswapd가 백그라운드에서, 그래도 모자라면 할당한 프로세스가 직접 page cache와 swap 가능한 page를 비우는 과정입니다. 회수 때문에 작업이 멈춘 시간의 비율은 /proc/pressure/memory의 some·full로 측정합니다.",
+      "빈 page가 watermark 아래로 내려가면 kswapd가 백그라운드에서, 그래도 모자라면 할당한 프로세스가 직접 page cache와 swap 가능한 page를 비우는 과정이다. 회수 때문에 작업이 멈춘 시간의 비율은 /proc/pressure/memory의 some·full로 측정한다.",
     canonicalHref: "/cs/cloud/linux-memory-page-cache-oom#names",
   },
   "linux-memory-overcommit": {
@@ -41583,7 +41583,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Linux memory overcommit · CommitLimit",
     aliases: ["vm.overcommit_memory", "overcommit_ratio", "CommitLimit", "Committed_AS", "VSZ vs RSS"],
     definition:
-      "물리 page를 처음 쓸 때 붙이므로 커널이 RAM보다 큰 주소 공간을 약속하는 정책입니다. 모드 0은 명백한 과다 요청만 거절하고 1은 항상 약속하며, 2는 RAM × overcommit_ratio ÷ 100 + swap을 넘는 commit을 할당 순간에 거절합니다.",
+      "물리 page를 처음 쓸 때 붙이므로 커널이 RAM보다 큰 주소 공간을 약속하는 정책이다. 모드 0은 명백한 과다 요청만 거절하고 1은 항상 약속하며, 2는 RAM × overcommit_ratio ÷ 100 + swap을 넘는 commit을 할당 순간에 거절한다.",
     canonicalHref: "/cs/cloud/linux-memory-page-cache-oom#virtual-overcommit",
   },
   "linux-oom-badness-score": {
@@ -41593,7 +41593,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "OOM killer · oom_badness · oom_score_adj",
     aliases: ["OOM Killer", "oom_badness", "oom_score_adj", "oom_score", "Out of memory: Killed process"],
     definition:
-      "회수로도 할당을 채우지 못할 때 커널이 후보마다 RSS + swap 항목 + page table page에 oom_score_adj × ⌊totalpages ÷ 1000⌋을 더한 점수를 매겨 최댓값에 SIGKILL을 보내는 선택 규칙입니다. totalpages는 cgroup OOM이면 memory.max, 전역 OOM이면 RAM + swap입니다.",
+      "회수로도 할당을 채우지 못할 때 커널이 후보마다 RSS + swap 항목 + page table page에 oom_score_adj × ⌊totalpages ÷ 1000⌋을 더한 점수를 매겨 최댓값에 SIGKILL을 보내는 선택 규칙이다. totalpages는 cgroup OOM이면 memory.max, 전역 OOM이면 RAM + swap이다.",
     canonicalHref: "/cs/cloud/linux-memory-page-cache-oom#oom-score",
   },
   "memcg-memory-max-oom": {
@@ -41603,7 +41603,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "cgroup v2 memory.max · memory.high · memcg OOM",
     aliases: ["memory.max", "memory.high", "memory.oom.group", "memory.events", "memcg OOM", "try_charge_memcg"],
     definition:
-      "cgroup에 page를 청구하다 memory.max를 넘으면 그 cgroup의 page만 회수하고 16번 재시도 뒤 그 cgroup 안에서만 희생자를 고르는 한도입니다. memory.high는 감속과 회수만 일으키고 OOM killer를 부르지 않으며, oom.group은 cgroup 전체를 함께 죽입니다.",
+      "cgroup에 page를 청구하다 memory.max를 넘으면 그 cgroup의 page만 회수하고 16번 재시도 뒤 그 cgroup 안에서만 희생자를 고르는 한도다. memory.high는 감속과 회수만 일으키고 OOM killer를 부르지 않으며, oom.group은 cgroup 전체를 함께 죽인다.",
     canonicalHref: "/cs/cloud/linux-memory-page-cache-oom#reclaim-path",
   },
   "oom-kill-exit-137-evidence": {
@@ -41613,7 +41613,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Exit code 137 · OOMKilled evidence",
     aliases: ["exit code 137", "OOMKilled", "128+N exit status"],
     definition:
-      "SIGKILL(9)로 끝난 프로세스는 셸과 런타임에서 128 + 9 = 137로 보고되지만 보낸 주체는 알려 주지 않으므로, memory.events의 oom_kill, dmesg의 Killed process 줄, 컨테이너 reason OOMKilled로 OOM을 확인하는 진단 규칙입니다. /proc/<pid>/oom_score는 노드 기준이라 cgroup 안 순서를 예측하지 못합니다.",
+      "SIGKILL(9)로 끝난 프로세스는 셸과 런타임에서 128 + 9 = 137로 보고되지만 보낸 주체는 알려 주지 않으므로, memory.events의 oom_kill, dmesg의 Killed process 줄, 컨테이너 reason OOMKilled로 OOM을 확인하는 진단 규칙이다. /proc/<pid>/oom_score는 노드 기준이라 cgroup 안 순서를 예측하지 못한다.",
     canonicalHref: "/cs/cloud/linux-memory-page-cache-oom#exit-137",
   },
   "kubelet-qos-oom-score-adj": {
@@ -41623,7 +41623,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Kubernetes QoS class · kubelet oom_score_adj",
     aliases: ["Guaranteed -997", "BestEffort 1000", "Burstable oom_score_adj", "GetContainerOOMScoreAdjust"],
     definition:
-      "kubelet이 QoS class에 따라 컨테이너 프로세스의 oom_score_adj를 Guaranteed −997, BestEffort 1000, Burstable 1000 − 1000 × request ÷ 노드 메모리(3~999)로 정하는 규칙입니다. 노드 전역 OOM에서는 이 adj가 크기 차이를 압도해 request보다 많이 쓰는 Burstable이 먼저 죽을 수 있습니다.",
+      "kubelet이 QoS class에 따라 컨테이너 프로세스의 oom_score_adj를 Guaranteed −997, BestEffort 1000, Burstable 1000 − 1000 × request ÷ 노드 메모리(3~999)로 정하는 규칙이다. 노드 전역 OOM에서는 이 adj가 크기 차이를 압도해 request보다 많이 쓰는 Burstable이 먼저 죽을 수 있다.",
     canonicalHref: "/cs/cloud/linux-memory-page-cache-oom#kubernetes-qos",
   },
   "tcp-active-close-time-wait": {
@@ -41633,7 +41633,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "TCP TIME_WAIT · 먼저 끊은 쪽이 남는 60초",
     aliases: ["TIME_WAIT", "TIME-WAIT", "TCP_TIMEWAIT_LEN", "Active Close", "CLOSE_WAIT", "TCP 4-way handshake", "Half-open connection"],
     definition:
-      "연결을 먼저 끊은 쪽이 마지막 ACK 뒤 같은 4-tuple을 붙잡고 머무는 상태입니다. 잃어버린 마지막 ACK를 다시 보내고 옛 연결의 늦은 segment가 새 연결에 섞이지 않게 합니다. RFC는 2 × MSL을 요구하고 Linux는 60초 상수 TCP_TIMEWAIT_LEN을 씁니다.",
+      "연결을 먼저 끊은 쪽이 마지막 ACK 뒤 같은 4-tuple을 붙잡고 머무는 상태다. 잃어버린 마지막 ACK를 다시 보내고 옛 연결의 늦은 segment가 새 연결에 섞이지 않게 한다. RFC는 2 × MSL을 요구하고 Linux는 60초 상수 TCP_TIMEWAIT_LEN을 쓴다.",
     canonicalHref: "/cs/cloud/linux-tcp-time-wait-ports-backlog#why-time-wait",
   },
   "ephemeral-port-exhaustion": {
@@ -41643,7 +41643,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Ephemeral port exhaustion · 같은 목적지 포트 고갈",
     aliases: ["ip_local_port_range", "EADDRNOTAVAIL", "Cannot assign requested address", "Ephemeral Port", "출발 포트 고갈"],
     definition:
-      "같은 출발 IP·목적 IP·목적 포트로 초당 λ개를 열고 먼저 끊는 클라이언트에는 λ × 60개의 TIME_WAIT가 쌓입니다. 이 수가 포트 범위(기본 28,232개)를 넘으면 connect()가 EADDRNOTAVAIL로 실패하고, 지속 상한은 목적지 수 × 범위 ÷ 60입니다.",
+      "같은 출발 IP·목적 IP·목적 포트로 초당 λ개를 열고 먼저 끊는 클라이언트에는 λ × 60개의 TIME_WAIT가 쌓인다. 이 수가 포트 범위(기본 28,232개)를 넘으면 connect()가 EADDRNOTAVAIL로 실패하고, 지속 상한은 목적지 수 × 범위 ÷ 60이다.",
     canonicalHref: "/cs/cloud/linux-tcp-time-wait-ports-backlog#names",
   },
   "tcp-connect-source-port-selection": {
@@ -41653,7 +41653,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "connect() source port selection · __inet_hash_connect",
     aliases: ["__inet_hash_connect", "__inet_check_established", "IP_BIND_ADDRESS_NO_PORT"],
     definition:
-      "출발 포트를 정하지 않은 connect()가 목적지 hash로 시작 위치를 정하고 짝수, 홀수 순으로 범위를 훑으며 bind된 포트를 건너뛰고 4-tuple이 겹치지 않는 첫 포트를 고르는 절차입니다. 같은 4-tuple의 TIME_WAIT는 tcp_tw_reuse 판정을 통과할 때만 넘겨받습니다.",
+      "출발 포트를 정하지 않은 connect()가 목적지 hash로 시작 위치를 정하고 짝수, 홀수 순으로 범위를 훑으며 bind된 포트를 건너뛰고 4-tuple이 겹치지 않는 첫 포트를 고르는 절차다. 같은 4-tuple의 TIME_WAIT는 tcp_tw_reuse 판정을 통과할 때만 넘겨받는다.",
     canonicalHref: "/cs/cloud/linux-tcp-time-wait-ports-backlog#port-search",
   },
   "tcp-fin-timeout-fin-wait2": {
@@ -41663,7 +41663,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "tcp_fin_timeout · FIN_WAIT_2 고아 연결 시간",
     aliases: ["tcp_fin_timeout", "FIN_WAIT_2", "TCP_LINGER2", "tcp_fin_time"],
     definition:
-      "close()한 뒤 상대의 FIN을 기다리는 고아 연결이 FIN_WAIT_2에 머물 시간입니다. TIME_WAIT 길이와는 별개라 값을 낮춰도 FIN이 오는 순간 TIME_WAIT 타이머는 60초로 다시 걸립니다.",
+      "close()한 뒤 상대의 FIN을 기다리는 고아 연결이 FIN_WAIT_2에 머물 시간이다. TIME_WAIT 길이와는 별개라 값을 낮춰도 FIN이 오는 순간 TIME_WAIT 타이머는 60초로 다시 걸린다.",
     canonicalHref: "/cs/cloud/linux-tcp-time-wait-ports-backlog#kernel-timers",
   },
   "tcp-listen-backlog-queues": {
@@ -41673,7 +41673,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "TCP listen backlog · SYN 대기열과 accept 대기열",
     aliases: ["somaxconn", "listen backlog", "accept queue", "SYN queue", "ListenOverflows", "ListenDrops", "SYN cookies", "tcp_syncookies", "tcp_max_syn_backlog"],
     definition:
-      "listener는 handshake 중인 요청과 accept()를 기다리는 연결을 두 줄에 세우고, 줄 길이는 min(listen backlog, somaxconn)입니다. accept 대기열이 차면 SYN을 조용히 버려 클라이언트가 1초 뒤 재전송하고, SYN 대기열이 차면 기본값에서는 SYN cookie로 응답합니다.",
+      "listener는 handshake 중인 요청과 accept()를 기다리는 연결을 두 줄에 세우고, 줄 길이는 min(listen backlog, somaxconn)이다. accept 대기열이 차면 SYN을 조용히 버려 클라이언트가 1초 뒤 재전송하고, SYN 대기열이 차면 기본값에서는 SYN cookie로 응답한다.",
     canonicalHref: "/cs/cloud/linux-tcp-time-wait-ports-backlog#listen-queues",
   },
   "time-wait-reuse-tradeoff": {
@@ -41683,7 +41683,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "TIME_WAIT 대응 선택 · keep-alive·목적지·범위·tw_reuse",
     aliases: ["tcp_tw_reuse", "tcp_tw_recycle", "connection pool keep-alive", "SO_LINGER 0"],
     definition:
-      "포트 고갈은 도착률을 줄이는 연결 재사용, 4-tuple 묶음을 늘리는 목적지 분산, 포트 범위 확장, timestamp를 조건으로 TIME_WAIT를 넘겨받는 tcp_tw_reuse로 풉니다. tcp_tw_recycle은 4.12에서 삭제되었고 SO_LINGER 0은 TIME_WAIT의 보호를 함께 없앱니다.",
+      "포트 고갈은 도착률을 줄이는 연결 재사용, 4-tuple 묶음을 늘리는 목적지 분산, 포트 범위 확장, timestamp를 조건으로 TIME_WAIT를 넘겨받는 tcp_tw_reuse로 푼다. tcp_tw_recycle은 4.12에서 삭제되었고 SO_LINGER 0은 TIME_WAIT의 보호를 함께 없앤다.",
     canonicalHref: "/cs/cloud/linux-tcp-time-wait-ports-backlog#fixes",
   },
   "conntrack-table-capacity": {
@@ -41693,7 +41693,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "conntrack table capacity · nf_conntrack_max",
     aliases: ["nf_conntrack_max", "nf_conntrack: table full, dropping packet", "nf_conntrack_tcp_timeout_time_wait"],
     definition:
-      "netfilter NAT 호스트가 연결마다 남기는 conntrack 항목의 상한입니다. 4GiB 넘는 64비트 호스트의 기본 상한은 262,144이고 TCP TIME_WAIT 항목은 120초 남아, 초당 약 2,184개를 넘는 새 연결이 이어지면 상한에 닿아 새 packet이 버려지기 시작합니다. gc가 끝나 가는 TCP 항목을 지워 자리를 만들므로 TIME_WAIT가 대부분이면 버려짐은 짧게 몰렸다 풀립니다.",
+      "netfilter NAT 호스트가 연결마다 남기는 conntrack 항목의 상한이다. 4GiB 넘는 64비트 호스트의 기본 상한은 262,144이고 TCP TIME_WAIT 항목은 120초 남아, 초당 약 2,184개를 넘는 새 연결이 이어지면 상한에 닿아 새 packet이 버려지기 시작한다. gc가 끝나 가는 TCP 항목을 지워 자리를 만들므로 TIME_WAIT가 대부분이면 버려짐은 짧게 몰렸다 풀린다.",
     canonicalHref: "/cs/cloud/linux-tcp-time-wait-ports-backlog#conntrack",
   },
   "process-zombie-wait-reaping": {
@@ -41703,7 +41703,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Zombie process · wait reaping",
     aliases: ["Zombie Process", "좀비 프로세스", "defunct", "EXIT_ZOMBIE", "waitpid"],
     definition:
-      "끝났지만 부모가 wait로 종료 상태를 읽지 않아 PID·종료 상태·자원 사용량 칸이 남은 프로세스와, 그 칸을 돌려받는 거두기(reaping) 절차입니다. 좀비는 kill로 지울 수 없고 부모가 wait하거나 SIGCHLD를 SIG_IGN으로 두거나, 부모가 끝나 reaper에게 입양되어야 사라집니다.",
+      "끝났지만 부모가 wait로 종료 상태를 읽지 않아 PID·종료 상태·자원 사용량 칸이 남은 프로세스와, 그 칸을 돌려받는 거두기(reaping) 절차다. 좀비는 kill로 지울 수 없고 부모가 wait하거나 SIGCHLD를 SIG_IGN으로 두거나, 부모가 끝나 reaper에게 입양되어야 사라진다.",
     canonicalHref: "/cs/cloud/linux-process-signals-pid1-fds#lifecycle",
   },
   "signal-disposition-sigterm-sigkill": {
@@ -41713,7 +41713,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Signal disposition · SIGTERM vs SIGKILL · signal mask",
     aliases: ["Signal Handler", "Signal Mask", "SIGTERM", "SIGKILL", "Pending Signal", "시그널 마스킹"],
     definition:
-      "신호마다 기본 동작·무시·처리기 중 하나를 정해 두는 처리 방식과, 처리기 실행을 미루는 신호 마스크입니다. SIGTERM은 처리기를 둘 수 있어 정리할 기회를 주고 SIGKILL·SIGSTOP은 잡거나 막거나 무시할 수 없습니다. 막힌 신호는 버려지지 않고 pending으로 남습니다.",
+      "신호마다 기본 동작·무시·처리기 중 하나를 정해 두는 처리 방식과, 처리기 실행을 미루는 신호 마스크다. SIGTERM은 처리기를 둘 수 있어 정리할 기회를 주고 SIGKILL·SIGSTOP은 잡거나 막거나 무시할 수 없다. 막힌 신호는 버려지지 않고 pending으로 남는다.",
     canonicalHref: "/cs/cloud/linux-process-signals-pid1-fds#signals",
   },
   "container-pid1-signal-drop": {
@@ -41723,7 +41723,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Container PID 1 signal drop · SIGNAL_UNKILLABLE",
     aliases: ["PID 1 Signal Handling", "SIGNAL_UNKILLABLE", "docker stop exit 137", "Container init"],
     definition:
-      "PID namespace의 첫 프로세스에 붙는 SIGNAL_UNKILLABLE 때문에, 처리기를 등록하지 않은 신호는 같은 namespace에서든 host에서든 버려지고 조상 namespace에서 온 SIGKILL·SIGSTOP과 커널이 만든 신호만 전달되는 규칙입니다. trap 없는 셸이 PID 1이면 docker stop의 SIGTERM이 버려져 10초 뒤 SIGKILL과 종료 코드 137로 끝납니다.",
+      "PID namespace의 첫 프로세스에 붙는 SIGNAL_UNKILLABLE 때문에, 처리기를 등록하지 않은 신호는 같은 namespace에서든 host에서든 버려지고 조상 namespace에서 온 SIGKILL·SIGSTOP과 커널이 만든 신호만 전달되는 규칙이다. trap 없는 셸이 PID 1이면 docker stop의 SIGTERM이 버려져 10초 뒤 SIGKILL과 종료 코드 137로 끝난다.",
     canonicalHref: "/cs/cloud/linux-process-signals-pid1-fds#pid1-trace",
   },
   "init-reaper-signal-forwarding": {
@@ -41733,7 +41733,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Container init · reaper and signal forwarding (tini)",
     aliases: ["tini", "docker run --init", "Child Subreaper", "PR_SET_CHILD_SUBREAPER", "dumb-init"],
     definition:
-      "작은 init을 PID 1로 두어 신호를 막아 두었다가 꺼내 자식에게 다시 보내고, waitpid(-1)로 입양된 고아 좀비를 거두는 방법입니다. 자식은 PID 1이 아니므로 처리기가 없어도 SIGTERM 기본 동작으로 끝납니다. 살아 있는 부모가 wait하지 않는 자식 좀비와 앱의 정리 로직은 고치지 못합니다.",
+      "작은 init을 PID 1로 두어 신호를 막아 두었다가 꺼내 자식에게 다시 보내고, waitpid(-1)로 입양된 고아 좀비를 거두는 방법이다. 자식은 PID 1이 아니므로 처리기가 없어도 SIGTERM 기본 동작으로 끝난다. 살아 있는 부모가 wait하지 않는 자식 좀비와 앱의 정리 로직은 고치지 못한다.",
     canonicalHref: "/cs/cloud/linux-process-signals-pid1-fds#fixes",
   },
   "fd-limit-emfile-enfile": {
@@ -41743,7 +41743,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "File descriptor limits · RLIMIT_NOFILE (EMFILE) vs file-max (ENFILE)",
     aliases: ["Too many open files", "RLIMIT_NOFILE", "ulimit -n", "LimitNOFILE", "EMFILE", "ENFILE", "file-max"],
     definition:
-      "fd는 프로세스의 열린 파일 표 칸 번호이고 비어 있는 가장 낮은 번호부터 쓰입니다. 그 번호가 프로세스의 RLIMIT_NOFILE soft 값 이상이면 EMFILE, 서버 전체의 열린 파일 수가 file-max에 닿으면 ENFILE입니다. 한도는 fork로 물려받으므로 셸의 ulimit은 systemd 서비스에 닿지 않습니다.",
+      "fd는 프로세스의 열린 파일 표 칸 번호이고 비어 있는 가장 낮은 번호부터 쓰인다. 그 번호가 프로세스의 RLIMIT_NOFILE soft 값 이상이면 EMFILE, 서버 전체의 열린 파일 수가 file-max에 닿으면 ENFILE이다. 한도는 fork로 물려받으므로 셸의 ulimit은 systemd 서비스에 닿지 않는다.",
     canonicalHref: "/cs/cloud/linux-process-signals-pid1-fds#fd-limits",
   },
   "linux-boot-handoff-pid1": {
@@ -41753,7 +41753,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Linux boot handoff · 펌웨어에서 PID 1과 unit 그래프까지",
     aliases: ["Linux Boot Process", "initramfs", "PID 1", "kernel_init", "default.target"],
     definition:
-      "펌웨어가 boot loader를, boot loader가 커널과 initramfs를 올리고, 커널이 initramfs의 /init을 PID 1로 실행한 뒤 root를 바꿔 디스크의 init(대개 systemd)에 같은 자리를 넘기는 순서입니다. 그 뒤의 시작 순서는 스크립트가 아니라 systemd unit 그래프가 정합니다.",
+      "펌웨어가 boot loader를, boot loader가 커널과 initramfs를 올리고, 커널이 initramfs의 /init을 PID 1로 실행한 뒤 root를 바꿔 디스크의 init(대개 systemd)에 같은 자리를 넘기는 순서다. 그 뒤의 시작 순서는 스크립트가 아니라 systemd unit 그래프가 정한다.",
     canonicalHref: "/cs/cloud/linux-systemd-boot-change-incidents#boot-chain",
   },
   "linux-policy-routing-rule-order": {
@@ -41763,7 +41763,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Linux policy routing rule order · ip rule 우선순위와 표 선택",
     aliases: ["ip rule", "Policy Routing", "Routing Policy Rule", "lookup local", "source routing"],
     definition:
-      "커널은 패킷마다 번호가 작은 정책 라우팅 규칙부터 맞춰 보고 처음 맞는 규칙이 가리키는 라우팅 표에서 길을 찾습니다. 기본은 0번 local, 32766번 main, 32767번 default 세 줄이고, CNI가 pod용 규칙을 앞에 끼웁니다. 한 줄이 사라지면 패킷은 더 아래 규칙으로 떨어집니다.",
+      "커널은 패킷마다 번호가 작은 정책 라우팅 규칙부터 맞춰 보고 처음 맞는 규칙이 가리키는 라우팅 표에서 길을 찾는다. 기본은 0번 local, 32766번 main, 32767번 default 세 줄이고, CNI가 pod용 규칙을 앞에 끼운다. 한 줄이 사라지면 패킷은 더 아래 규칙으로 떨어진다.",
     canonicalHref: "/cs/cloud/linux-systemd-boot-change-incidents#rule-case",
   },
   "networkd-foreign-rule-flush": {
@@ -41773,7 +41773,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "systemd-networkd foreign rule flush · 시작할 때 남의 규칙 지우기",
     aliases: ["ManageForeignRoutingPolicyRules", "ManageForeignRoutes", "rules_foreign", "systemd-networkd restart"],
     definition:
-      "systemd-networkd v248 이후는 시작할 때 커널 규칙을 모두 읽고, 커널이 만든 규칙(protocol kernel)도 .network 파일의 규칙도 아닌 줄을 남의 규칙으로 보고 지웁니다. 커널 규칙 표는 protocol을 보내지 않는 옛 커널에서만 쓰는 대체 수단입니다. v249의 ManageForeignRoutingPolicyRules= 기본값은 yes입니다. 코드는 같아도 부팅 직후에는 지울 것이 없고 실행 중 재시작 때는 CNI 규칙을 지웁니다.",
+      "systemd-networkd v248 이후는 시작할 때 커널 규칙을 모두 읽고, 커널이 만든 규칙(protocol kernel)도 .network 파일의 규칙도 아닌 줄을 남의 규칙으로 보고 지운다. 커널 규칙 표는 protocol을 보내지 않는 옛 커널에서만 쓰는 대체 수단이다. v249의 ManageForeignRoutingPolicyRules= 기본값은 yes다. 코드는 같아도 부팅 직후에는 지울 것이 없고 실행 중 재시작 때는 CNI 규칙을 지운다.",
     canonicalHref: "/cs/cloud/linux-systemd-boot-change-incidents#networkd-source",
   },
   "systemd-ordering-requirement-split": {
@@ -41783,7 +41783,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "systemd ordering vs requirement · After·Before와 Wants·Requires",
     aliases: ["After=", "Before=", "Wants=", "Requires=", "network-online.target", "network.target"],
     definition:
-      "systemd unit 사이의 순서(After·Before)와 요구(Wants·Requires)는 서로 독립입니다. 요구는 함께 시작할 unit을 끌어오고 순서는 둘 다 시작할 때 누가 먼저인지만 정합니다. 네트워크 설정을 기다릴 서비스는 network-online.target을 Wants와 After에 함께 적습니다.",
+      "systemd unit 사이의 순서(After·Before)와 요구(Wants·Requires)는 서로 독립이다. 요구는 함께 시작할 unit을 끌어오고 순서는 둘 다 시작할 때 누가 먼저인지만 정한다. 네트워크 설정을 기다릴 서비스는 network-online.target을 Wants와 After에 함께 적는다.",
     canonicalHref: "/cs/cloud/linux-systemd-boot-change-incidents#ordering",
   },
   "systemd-start-rate-limit": {
@@ -41793,7 +41793,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "systemd start rate limit · Restart와 StartLimit의 고정 창 카운터",
     aliases: ["StartLimitBurst", "StartLimitIntervalSec", "RestartSec", "Restart=on-failure", "start-limit-hit"],
     definition:
-      "Restart=로 다시 시작하는 요청도 시작 요청이므로, 첫 시작부터 StartLimitIntervalSec(기본 10초) 창 안에서 StartLimitBurst(기본 5)번을 넘으면 거절하고 start-limit-hit로 멈춥니다. 한 바퀴 p에 대해 B·p ≤ T이면 B번 실패 뒤 failed로 멈춰 수동 시작이나 reset-failed 전까지 자동 재시작하지 않고, 그보다 늦으면 창이 새로 열려 계속 재시작합니다.",
+      "Restart=로 다시 시작하는 요청도 시작 요청이므로, 첫 시작부터 StartLimitIntervalSec(기본 10초) 창 안에서 StartLimitBurst(기본 5)번을 넘으면 거절하고 start-limit-hit로 멈춘다. 한 바퀴 p에 대해 B·p ≤ T이면 B번 실패 뒤 failed로 멈춰 수동 시작이나 reset-failed 전까지 자동 재시작하지 않고, 그보다 늦으면 창이 새로 열려 계속 재시작한다.",
     canonicalHref: "/cs/cloud/linux-systemd-boot-change-incidents#restart-limit",
   },
   "unattended-upgrade-restart-path": {
@@ -41803,7 +41803,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Unattended upgrade restart path · 배포 도구 밖의 데몬 재시작",
     aliases: ["unattended-upgrades", "apt-daily-upgrade.timer", "needrestart", "security update channel"],
     definition:
-      "자동 보안 업데이트는 패키지를 설치하면서 실행 중인 데몬을 재시작하므로, 단계적 배포 도구를 거치지 않는 두 번째 배포 경로가 됩니다. 기본 타이머가 같으면 연결이 없는 지역도 같은 시각에 바뀌고, 부팅 시험이 지나가지 않는 재시작 경로를 엽니다.",
+      "자동 보안 업데이트는 패키지를 설치하면서 실행 중인 데몬을 재시작하므로, 단계적 배포 도구를 거치지 않는 두 번째 배포 경로가 된다. 기본 타이머가 같으면 연결이 없는 지역도 같은 시각에 바뀌고, 부팅 시험이 지나가지 않는 재시작 경로를 연다.",
     canonicalHref: "/cs/cloud/linux-systemd-boot-change-incidents#change-path",
   },
   "linux-user-kernel-boundary-syscall": {
@@ -96903,58 +96903,58 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
       "어느 encoder가 상태 글을 읽을지 정해야 head의 점수가 뜻을 가진다.",
   },
   { from: "exponential-moving-average", to: "load-average-fixed-point-decay", relation: "prerequisite", reason: "시스템 부하를 계산할 때도 이전 값을 일정 비율만 남기고 새 값을 섞는 지수 이동 평균의 식을 쓴다." },
-  { from: "load-average-fixed-point-decay", to: "linux-load-average-system-demand", relation: "produces", reason: "5초마다의 정수 감쇠 계산이 uptime의 세 숫자를 만듭니다." },
-  { from: "linux-uninterruptible-sleep-d-state", to: "linux-load-average-system-demand", relation: "constrains", reason: "D 상태 task가 load에 더해지므로 load만으로는 CPU 부족과 I/O 대기를 구별하지 못합니다." },
+  { from: "load-average-fixed-point-decay", to: "linux-load-average-system-demand", relation: "produces", reason: "5초마다의 정수 감쇠 계산이 uptime의 세 숫자를 만든다." },
+  { from: "linux-uninterruptible-sleep-d-state", to: "linux-load-average-system-demand", relation: "constrains", reason: "D 상태 task가 load에 더해지므로 load만으로는 CPU 부족과 I/O 대기를 구별하지 못한다." },
   { from: "offered-load-saturation-point", to: "use-method-errors-saturation-first", relation: "prerequisite", reason: "처리율을 넘는 요청이 줄로 쌓인다는 포화의 정의가 USE의 S 항목이다." },
-  { from: "use-method-errors-saturation-first", to: "linux-60-second-triage", relation: "produces", reason: "자원마다 오류·포화·사용률을 보는 원칙을 리눅스 명령 열 개의 순서로 옮긴 것이 60초 점검입니다." },
-  { from: "linux-load-average-system-demand", to: "linux-60-second-triage", relation: "prerequisite", reason: "첫 명령 uptime의 숫자를 r과 b로 갈라야 다음 명령이 정해집니다." },
-  { from: "linux-60-second-triage", to: "linux-troubleshooting-interview-loop", relation: "extends", reason: "면접 답변의 첫 명령과 가설 단계가 60초 점검의 순서를 그대로 씁니다." },
+  { from: "use-method-errors-saturation-first", to: "linux-60-second-triage", relation: "produces", reason: "자원마다 오류·포화·사용률을 보는 원칙을 리눅스 명령 열 개의 순서로 옮긴 것이 60초 점검이다." },
+  { from: "linux-load-average-system-demand", to: "linux-60-second-triage", relation: "prerequisite", reason: "첫 명령 uptime의 숫자를 r과 b로 갈라야 다음 명령이 정해진다." },
+  { from: "linux-60-second-triage", to: "linux-troubleshooting-interview-loop", relation: "extends", reason: "장애 답의 첫 명령과 가설 단계가 60초 점검의 순서를 그대로 쓴다." },
   { from: "process-container-resource-boundary", to: "linux-load-average-system-demand", relation: "constrains", reason: "/proc/loadavg는 전역 값이라 container의 CPU 몫과 무관한 host 전체 load를 보여 줄 수 있다." },
   { from: "linux-syscall-host-kernel-path", to: "linux-disk-space-four-accounts", relation: "prerequisite", reason: "쓰기와 unlink가 시스템 콜로 커널 파일시스템 코드에 닿는다는 경로가 있어야 ENOSPC가 어디서 나는지 추적할 수 있다." },
-  { from: "linux-disk-space-four-accounts", to: "inode-link-count", relation: "produces", reason: "블록 장부와 inode 장부를 나누면 이름·inode·블록의 세 층을 따로 봐야 합니다." },
-  { from: "inode-link-count", to: "unlinked-open-file", relation: "prerequisite", reason: "링크 수가 이름 개수라는 정의가 있어야 링크 수 0인데 블록이 남는 상태를 설명할 수 있습니다." },
-  { from: "linux-disk-space-four-accounts", to: "ext4-reserved-blocks", relation: "produces", reason: "일반 사용자와 root의 빈칸이 다른 이유가 예약 블록 계정입니다." },
-  { from: "linux-disk-space-four-accounts", to: "inode-exhaustion", relation: "produces", reason: "inode 장부가 블록 장부와 독립이라 먼저 바닥날 수 있습니다." },
-  { from: "unlinked-open-file", to: "disk-full-diagnosis-procedure", relation: "prerequisite", reason: "df와 du의 차이가 열린 채 지워진 파일을 가리킨다는 해석이 진단 순서의 넷째 줄입니다." },
-  { from: "ext4-reserved-blocks", to: "disk-full-diagnosis-procedure", relation: "prerequisite", reason: "Used + Avail이 Size보다 작은 차이를 예약 블록으로 읽어야 원인 찾기를 계속합니다." },
-  { from: "inode-exhaustion", to: "disk-full-diagnosis-procedure", relation: "prerequisite", reason: "df -i로 inode 계정을 먼저 배제하는 줄이 필요합니다." },
-  { from: "disk-full-diagnosis-procedure", to: "disk-write-stall-signals", relation: "extends", reason: "네 계정으로 설명되지 않는 쓰기 실패와 지연을 읽기 전용 전환과 I/O 대기로 이어서 가릅니다." },
+  { from: "linux-disk-space-four-accounts", to: "inode-link-count", relation: "produces", reason: "블록 장부와 inode 장부를 나누면 이름·inode·블록의 세 층을 따로 봐야 한다." },
+  { from: "inode-link-count", to: "unlinked-open-file", relation: "prerequisite", reason: "링크 수가 이름 개수라는 정의가 있어야 링크 수 0인데 블록이 남는 상태를 설명할 수 있다." },
+  { from: "linux-disk-space-four-accounts", to: "ext4-reserved-blocks", relation: "produces", reason: "일반 사용자와 root의 빈칸이 다른 이유가 예약 블록 계정이다." },
+  { from: "linux-disk-space-four-accounts", to: "inode-exhaustion", relation: "produces", reason: "inode 장부는 블록 장부와 독립이라 먼저 바닥날 수 있다." },
+  { from: "unlinked-open-file", to: "disk-full-diagnosis-procedure", relation: "prerequisite", reason: "df와 du의 차이가 열린 채 지워진 파일을 가리킨다는 해석이 진단 순서의 넷째 줄이다." },
+  { from: "ext4-reserved-blocks", to: "disk-full-diagnosis-procedure", relation: "prerequisite", reason: "Used + Avail이 Size보다 작은 차이를 예약 블록으로 읽어야 원인 찾기를 이어 갈 수 있다." },
+  { from: "inode-exhaustion", to: "disk-full-diagnosis-procedure", relation: "prerequisite", reason: "df -i로 inode 계정을 먼저 배제하는 줄이 필요하다." },
+  { from: "disk-full-diagnosis-procedure", to: "disk-write-stall-signals", relation: "extends", reason: "네 계정으로 설명되지 않는 쓰기 실패와 지연은 읽기 전용 전환과 I/O 대기로 이어서 가른다." },
   { from: "linux-cgroup-resource-budget", to: "memcg-memory-max-oom", relation: "prerequisite", reason: "cgroup이 프로세스 집합의 자원을 세고 제한한다는 정의가 있어야 memory.max 청구와 cgroup 안 OOM을 설명할 수 있다." },
   { from: "linux-syscall-host-kernel-path", to: "linux-memory-overcommit", relation: "prerequisite", reason: "malloc이 결국 커널에 주소 공간을 요청하는 경로라는 사실이, 약속과 실제 page 할당을 나누는 출발점이다." },
-  { from: "linux-page-cache-available", to: "linux-memory-reclaim-pressure", relation: "produces", reason: "남는 RAM을 page cache로 채우기 때문에 앱이 커질 때 cache를 비우는 회수가 생깁니다." },
-  { from: "linux-memory-overcommit", to: "linux-oom-badness-score", relation: "produces", reason: "실제 RAM보다 많이 약속한 상태에서 page가 실제로 쓰이면 회수로 못 채우는 순간이 생기고 OOM killer가 해결책이 됩니다." },
-  { from: "linux-memory-reclaim-pressure", to: "linux-oom-badness-score", relation: "prerequisite", reason: "OOM killer는 회수가 진전 없이 끝난 뒤에만 불리므로 회수 순서를 알아야 언제 OOM이 나는지 압니다." },
-  { from: "memcg-memory-max-oom", to: "linux-oom-badness-score", relation: "constrains", reason: "cgroup OOM은 totalpages를 memory.max로 바꾸고 후보를 그 cgroup의 작업으로 한정합니다." },
-  { from: "linux-oom-badness-score", to: "oom-kill-exit-137-evidence", relation: "produces", reason: "OOM killer가 보내는 SIGKILL이 128 + 9 = 137 종료와 dmesg·memory.events 증거를 남깁니다." },
-  { from: "kubernetes-reconciliation-request-path", to: "kubelet-qos-oom-score-adj", relation: "prerequisite", reason: "Pod spec의 requests·limits가 QoS class를 정하고 kubelet이 그 class로 adj를 씁니다." },
-  { from: "kubelet-qos-oom-score-adj", to: "linux-oom-badness-score", relation: "extends", reason: "커널 점수 식의 adj 항을 Kubernetes가 QoS class로 채워 노드 OOM의 희생 순서를 정합니다." },
-  { from: "linux-uninterruptible-sleep-d-state", to: "disk-write-stall-signals", relation: "prerequisite", reason: "느린 디스크를 기다리는 프로세스가 D 상태로 load average에 잡힌다는 정의가 있어야 공간 밖의 쓰기 정지를 읽을 수 있습니다." },
+  { from: "linux-page-cache-available", to: "linux-memory-reclaim-pressure", relation: "produces", reason: "남는 RAM을 page cache로 채우기 때문에 앱이 커질 때 cache를 비우는 회수가 생긴다." },
+  { from: "linux-memory-overcommit", to: "linux-oom-badness-score", relation: "produces", reason: "실제 RAM보다 많이 약속한 상태에서 page가 실제로 쓰이면 회수로 못 채우는 순간이 생기고 OOM killer가 해결책이 된다." },
+  { from: "linux-memory-reclaim-pressure", to: "linux-oom-badness-score", relation: "prerequisite", reason: "OOM killer는 회수가 진전 없이 끝난 뒤에만 불리므로 회수 순서를 알아야 언제 OOM이 나는지 안다." },
+  { from: "memcg-memory-max-oom", to: "linux-oom-badness-score", relation: "constrains", reason: "cgroup OOM은 totalpages를 memory.max로 바꾸고 후보를 그 cgroup의 작업으로 한정한다." },
+  { from: "linux-oom-badness-score", to: "oom-kill-exit-137-evidence", relation: "produces", reason: "OOM killer가 보내는 SIGKILL이 128 + 9 = 137 종료와 dmesg·memory.events 증거를 남긴다." },
+  { from: "kubernetes-reconciliation-request-path", to: "kubelet-qos-oom-score-adj", relation: "prerequisite", reason: "Pod spec의 requests·limits가 QoS class를 정하고 kubelet이 그 class로 adj를 쓴다." },
+  { from: "kubelet-qos-oom-score-adj", to: "linux-oom-badness-score", relation: "extends", reason: "커널 점수 식의 adj 항을 Kubernetes가 QoS class로 채워 노드 OOM의 희생 순서를 정한다." },
+  { from: "linux-uninterruptible-sleep-d-state", to: "disk-write-stall-signals", relation: "prerequisite", reason: "느린 디스크를 기다리는 프로세스가 D 상태로 load average에 잡힌다는 정의가 있어야 공간 밖의 쓰기 정지를 읽을 수 있다." },
   { from: "cloud-request-path", to: "tcp-active-close-time-wait", relation: "prerequisite", reason: "이름·경로·허용 규칙을 지난 요청이 TCP 연결 하나로 열린다는 그림 위에서 연결을 닫는 단계를 본다." },
-  { from: "tcp-active-close-time-wait", to: "ephemeral-port-exhaustion", relation: "produces", reason: "먼저 끊은 클라이언트가 4-tuple을 60초 붙잡으므로 짧은 연결을 많이 열면 출발 포트가 바닥납니다." },
+  { from: "tcp-active-close-time-wait", to: "ephemeral-port-exhaustion", relation: "produces", reason: "먼저 끊은 클라이언트가 4-tuple을 60초 붙잡으므로 짧은 연결을 많이 열면 출발 포트가 바닥난다." },
   { from: "little-law-stable-system", to: "ephemeral-port-exhaustion", relation: "prerequisite", reason: "묶인 포트 수 = 초당 새 연결 × TIME_WAIT 60초는 Little 법칙을 TIME_WAIT 상태에 적용한 것이다." },
-  { from: "ephemeral-port-exhaustion", to: "tcp-connect-source-port-selection", relation: "extends", reason: "고갈이 실제로 EADDRNOTAVAIL이 되는 지점은 connect()의 포트 순회입니다." },
-  { from: "tcp-active-close-time-wait", to: "tcp-fin-timeout-fin-wait2", relation: "contrasts", reason: "FIN_WAIT_2 시간과 TIME_WAIT 시간은 다른 상태의 다른 타이머라 흔한 처방이 빗나갑니다." },
+  { from: "ephemeral-port-exhaustion", to: "tcp-connect-source-port-selection", relation: "extends", reason: "고갈이 실제로 EADDRNOTAVAIL이 되는 지점은 connect()의 포트 순회다." },
+  { from: "tcp-active-close-time-wait", to: "tcp-fin-timeout-fin-wait2", relation: "contrasts", reason: "FIN_WAIT_2 시간과 TIME_WAIT 시간은 다른 상태의 다른 타이머라 흔한 처방이 빗나간다." },
   { from: "offered-load-saturation-point", to: "tcp-listen-backlog-queues", relation: "prerequisite", reason: "도착률이 accept 처리율을 넘으면 줄이 차고 넘친 요청이 버려진다는 포화의 일반형을 listener에 적용한다." },
-  { from: "ephemeral-port-exhaustion", to: "time-wait-reuse-tradeoff", relation: "produces", reason: "상한 식의 λ·k·P·T 중 어느 자리를 바꾸느냐가 해법을 가릅니다." },
-  { from: "tcp-connect-source-port-selection", to: "time-wait-reuse-tradeoff", relation: "constrains", reason: "tcp_tw_reuse는 포트 순회 안의 TIME_WAIT 넘겨받기 판정을 바꾸는 방식으로만 작동합니다." },
-  { from: "kubernetes-service-backend-translation", to: "conntrack-table-capacity", relation: "prerequisite", reason: "Service 주소 변환이 conntrack 항목에 기대므로 그 table의 상한이 새 연결 수를 제한합니다." },
-  { from: "tcp-active-close-time-wait", to: "conntrack-table-capacity", relation: "constrains", reason: "conntrack도 TCP TIME_WAIT 항목을 120초 남겨 같은 Little 법칙 계산으로 상한을 셉니다." },
+  { from: "ephemeral-port-exhaustion", to: "time-wait-reuse-tradeoff", relation: "produces", reason: "상한 식의 λ·k·P·T 중 어느 자리를 바꾸느냐가 해법을 가른다." },
+  { from: "tcp-connect-source-port-selection", to: "time-wait-reuse-tradeoff", relation: "constrains", reason: "tcp_tw_reuse는 포트 순회 안의 TIME_WAIT 넘겨받기 판정을 바꾸는 방식으로만 작동한다." },
+  { from: "kubernetes-service-backend-translation", to: "conntrack-table-capacity", relation: "prerequisite", reason: "Service 주소 변환이 conntrack 항목에 기대므로 그 table의 상한이 새 연결 수를 제한한다." },
+  { from: "tcp-active-close-time-wait", to: "conntrack-table-capacity", relation: "constrains", reason: "conntrack도 TCP TIME_WAIT 항목을 120초 남기므로 같은 Little 법칙 계산으로 상한을 센다." },
   { from: "linux-syscall-host-kernel-path", to: "process-zombie-wait-reaping", relation: "prerequisite", reason: "fork·execve·wait가 커널에 요청하는 시스템 콜이라는 사실이 좀비 칸의 소유자를 정한다." },
-  { from: "process-zombie-wait-reaping", to: "signal-disposition-sigterm-sigkill", relation: "produces", reason: "자식이 끝날 때 부모에게 SIGCHLD가 가고, 그 처리 방식이 좀비를 남길지 정합니다." },
+  { from: "process-zombie-wait-reaping", to: "signal-disposition-sigterm-sigkill", relation: "produces", reason: "자식이 끝날 때 부모에게 SIGCHLD가 가고, 그 처리 방식이 좀비를 남길지 정한다." },
   { from: "linux-namespace-resource-view", to: "container-pid1-signal-drop", relation: "prerequisite", reason: "컨테이너가 자기 PID 번호 공간을 가져야 그 안의 첫 프로세스가 PID 1이 된다." },
-  { from: "signal-disposition-sigterm-sigkill", to: "container-pid1-signal-drop", relation: "constrains", reason: "처리기가 SIG_DFL인지와 신호가 SIGKILL·SIGSTOP인지가 PID 1 판정의 두 조건입니다." },
-  { from: "container-pid1-signal-drop", to: "init-reaper-signal-forwarding", relation: "produces", reason: "PID 1이 신호를 버리고 고아를 넘겨받는다는 두 문제가 작은 init을 두는 이유입니다." },
-  { from: "process-zombie-wait-reaping", to: "init-reaper-signal-forwarding", relation: "prerequisite", reason: "고아 좀비가 PID 1에게 입양된다는 규칙이 있어야 init이 waitpid(-1)로 거두는 이유가 섭니다." },
+  { from: "signal-disposition-sigterm-sigkill", to: "container-pid1-signal-drop", relation: "constrains", reason: "처리기가 SIG_DFL인지와 신호가 SIGKILL·SIGSTOP인지가 PID 1 판정의 두 조건이다." },
+  { from: "container-pid1-signal-drop", to: "init-reaper-signal-forwarding", relation: "produces", reason: "PID 1이 신호를 버리고 고아를 넘겨받는다는 두 문제가 작은 init을 두는 이유다." },
+  { from: "process-zombie-wait-reaping", to: "init-reaper-signal-forwarding", relation: "prerequisite", reason: "고아 좀비가 PID 1에게 입양된다는 규칙이 있어야 init이 waitpid(-1)로 거두는 이유가 선다." },
   { from: "linux-syscall-host-kernel-path", to: "fd-limit-emfile-enfile", relation: "prerequisite", reason: "open·accept·pipe가 커널의 fd 할당을 거친다는 사실이 한도를 검사하는 위치를 정한다." },
   { from: "process-container-resource-boundary", to: "fd-limit-emfile-enfile", relation: "extends", reason: "프로세스 단위 자원 경계를 fd 표와 시스템 전체 파일 객체 한도로 구체화한다." },
-  { from: "linux-boot-handoff-pid1", to: "systemd-ordering-requirement-split", relation: "prerequisite", reason: "systemd가 PID 1이 된 뒤부터 시작 순서가 unit 그래프의 간선으로 정해집니다." },
-  { from: "systemd-ordering-requirement-split", to: "systemd-start-rate-limit", relation: "constrains", reason: "기다림을 순서 관계로 적지 않으면 재시작 반복이 그 기다림을 대신하다 시작 한도에 걸립니다." },
-  { from: "linux-policy-routing-rule-order", to: "networkd-foreign-rule-flush", relation: "prerequisite", reason: "규칙 목록과 우선순위를 알아야 어떤 줄이 지워졌을 때 패킷이 어디로 떨어지는지 셀 수 있습니다." },
-  { from: "kubernetes-packet-boundary-ledger", to: "linux-policy-routing-rule-order", relation: "prerequisite", reason: "CNI가 pod 패킷을 위해 노드에 route와 규칙을 깐다는 경계가 규칙 7줄의 출처입니다." },
-  { from: "networkd-foreign-rule-flush", to: "linux-policy-routing-rule-order", relation: "constrains", reason: "기본 설정의 networkd는 커널 기본 세 줄과 .network 파일의 규칙만 재시작 뒤에도 남깁니다." },
-  { from: "systemd-ordering-requirement-split", to: "networkd-foreign-rule-flush", relation: "constrains", reason: "부팅 때 networkd가 CNI보다 먼저 뜨는 순서는 선언이 아니라 흐름의 결과라, 실행 중 재시작에서는 그 순서가 보장되지 않습니다." },
-  { from: "unattended-upgrade-restart-path", to: "networkd-foreign-rule-flush", relation: "produces", reason: "패키지 설치가 실행 중 노드에서 networkd를 재시작시켜 부팅 때 지나가지 않던 정리 경로를 엽니다." },
-  { from: "unattended-upgrade-restart-path", to: "secure-change-release-gate", relation: "contrasts", reason: "단계적 배포 게이트를 거치는 변경과 달리 자동 업데이트는 모든 노드에서 같은 시각에 적용됩니다." },
+  { from: "linux-boot-handoff-pid1", to: "systemd-ordering-requirement-split", relation: "prerequisite", reason: "systemd가 PID 1이 된 뒤부터 시작 순서가 unit 그래프의 간선으로 정해진다." },
+  { from: "systemd-ordering-requirement-split", to: "systemd-start-rate-limit", relation: "constrains", reason: "기다림을 순서 관계로 적지 않으면 재시작 반복이 그 기다림을 대신하다 시작 한도에 걸린다." },
+  { from: "linux-policy-routing-rule-order", to: "networkd-foreign-rule-flush", relation: "prerequisite", reason: "규칙 목록과 우선순위를 알아야 어떤 줄이 지워졌을 때 패킷이 어디로 떨어지는지 셀 수 있다." },
+  { from: "kubernetes-packet-boundary-ledger", to: "linux-policy-routing-rule-order", relation: "prerequisite", reason: "CNI가 pod 패킷을 위해 노드에 route와 규칙을 깐다는 경계가 규칙 7줄의 출처다." },
+  { from: "networkd-foreign-rule-flush", to: "linux-policy-routing-rule-order", relation: "constrains", reason: "기본 설정의 networkd는 커널 기본 세 줄과 .network 파일의 규칙만 재시작 뒤에도 남긴다." },
+  { from: "systemd-ordering-requirement-split", to: "networkd-foreign-rule-flush", relation: "constrains", reason: "부팅 때 networkd가 CNI보다 먼저 뜨는 순서는 선언이 아니라 흐름의 결과라, 실행 중 재시작에서는 그 순서가 보장되지 않는다." },
+  { from: "unattended-upgrade-restart-path", to: "networkd-foreign-rule-flush", relation: "produces", reason: "패키지 설치가 실행 중 노드에서 networkd를 재시작시켜 부팅 때 지나가지 않던 정리 경로를 연다." },
+  { from: "unattended-upgrade-restart-path", to: "secure-change-release-gate", relation: "contrasts", reason: "단계적 배포 게이트를 거치는 변경과 달리 자동 업데이트는 모든 노드에서 같은 시각에 적용된다." },
   { from: "linux-syscall-host-kernel-path", to: "linux-user-kernel-boundary-syscall", relation: "extends", reason: "샌드박스 글이 '모든 시스템 콜이 호스트 커널로 간다'고 한 경로를 x86-64 입구 코드와 레지스터 규약으로 펼친다." },
   { from: "linux-user-kernel-boundary-syscall", to: "linux-thread-vs-process-clone-flags", relation: "prerequisite", reason: "clone()도 시스템 콜이고, 어떤 비트를 주느냐가 스레드와 프로세스를 가른다." },
   { from: "linux-thread-vs-process-clone-flags", to: "process-zombie-wait-reaping", relation: "prerequisite", reason: "fork가 CLONE_* 비트를 모두 끈 clone이라는 사실 위에서 fork·exec·wait의 생애가 이어진다." },
@@ -97058,9 +97058,9 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "kubernetes-reconciliation-request-path", to: "scheduler-requests-sum-fit", relation: "prerequisite", reason: "Pod spec의 requests가 API 서버를 거쳐 scheduler에 닿는 경로를 알아야 fit 판정의 입력이 보입니다." },
   { from: "kubernetes-node-allocatable", to: "scheduler-requests-sum-fit", relation: "prerequisite", reason: "fit 판정의 상한이 Allocatable이므로 Capacity − 예약 − eviction 하한을 먼저 계산해야 합니다." },
   { from: "linux-cgroup-resource-budget", to: "cpu-limit-cfs-quota-throttling", relation: "prerequisite", reason: "cgroup이 프로세스 집합의 CPU·메모리를 세고 제한한다는 바닥 위에서 kubelet이 cpu.max·memory.max를 쓴다." },
-  { from: "kubernetes-qos-class-rules", to: "kubelet-qos-oom-score-adj", relation: "produces", reason: "QoS class가 kubelet이 쓰는 oom_score_adj(−997·Burstable 식·1000)의 입력입니다." },
-  { from: "memory-limit-reactive-oom", to: "memcg-memory-max-oom", relation: "extends", reason: "limit이 memory.max가 된 뒤의 청구·회수·16회 재시도·cgroup OOM은 리눅스 메모리 글이 끝까지 계산합니다." },
-  { from: "memory-limit-reactive-oom", to: "oom-kill-exit-137-evidence", relation: "produces", reason: "OOMKilled·137의 뜻과 증거 세 곳은 같은 SIGKILL 종료의 기록입니다." },
+  { from: "kubernetes-qos-class-rules", to: "kubelet-qos-oom-score-adj", relation: "produces", reason: "QoS class가 kubelet이 쓰는 oom_score_adj(−997·Burstable 식·1000)의 입력이다." },
+  { from: "memory-limit-reactive-oom", to: "memcg-memory-max-oom", relation: "extends", reason: "limit이 memory.max가 된 뒤의 청구·회수·16회 재시도·cgroup OOM은 리눅스 메모리 글이 끝까지 계산한다." },
+  { from: "memory-limit-reactive-oom", to: "oom-kill-exit-137-evidence", relation: "produces", reason: "OOMKilled·137의 뜻과 증거 세 곳은 같은 SIGKILL 종료의 기록이다." },
   { from: "node-pressure-eviction-order", to: "kubernetes-node-allocatable", relation: "extends", reason: "eviction 하한이 Allocatable에서 빠지는 몫이자 eviction을 시작하는 기준입니다." },
   { from: "cpu-limit-cfs-quota-throttling", to: "kubelet-probe-defaults-restart-window", relation: "produces", reason: "100ms 주기의 87.5ms 멈춤이 겹치면 probe timeoutSeconds 1초를 넘겨 재시작으로 이어집니다." },
   { from: "limitrange-resourcequota-admission", to: "kubernetes-event-ttl-aggregation", relation: "produces", reason: "quota 거절은 Pod가 아니라 ReplicaSet의 FailedCreate event에 남으므로 소유자 사슬별 event 읽기가 필요합니다." },
@@ -97070,7 +97070,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "kubernetes-probe-semantics", to: "kubelet-probe-defaults-restart-window", relation: "prerequisite", reason: "세 probe의 질문과 action 구분 위에 기본값 1·10·1·3이 만드는 시간 창을 얹는다." },
   { from: "kubelet-probe-defaults-restart-window", to: "liveness-dependency-restart-storm", relation: "produces", reason: "10초 × 3회 창이 공용 의존성 장애를 전 replica 동시 재시작으로 바꿉니다." },
   { from: "crashloopbackoff-exponential-clock", to: "liveness-dependency-restart-storm", relation: "constrains", reason: "재시작마다 적용되는 backoff가 의존성 복구 뒤의 회복 속도를 정합니다." },
-  { from: "oom-kill-exit-137-evidence", to: "pod-status-reason-vs-phase", relation: "produces", reason: "커널 OOM의 137이 Terminated reason OOMKilled로 옮겨 적혀 STATUS 열에 나타납니다." },
+  { from: "oom-kill-exit-137-evidence", to: "pod-status-reason-vs-phase", relation: "produces", reason: "커널 OOM의 137이 Terminated reason OOMKilled로 옮겨 적혀 STATUS 열에 나타난다." },
   { from: "kubernetes-event-ttl-aggregation", to: "kubernetes-first-failed-transition-diagnosis", relation: "constrains", reason: "1시간 TTL·집계·spam filter가 event로 첫 실패를 찾을 수 있는 시간과 해상도를 제한합니다." },
   { from: "kubernetes-pvc-pv-binding", to: "kubernetes-wait-for-first-consumer", relation: "prerequisite", reason: "두 포인터로 묶는다는 정의가 있어야 '언제 묶는가'를 정하는 바인딩 모드가 의미를 가집니다." },
   { from: "kubernetes-pvc-pv-binding", to: "kubernetes-csi-attach-stage-publish", relation: "prerequisite", reason: "PVC가 PV에 묶인 뒤에야 attach·stage·publish 계단이 시작됩니다." },
@@ -98378,7 +98378,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "stateful-session-return-pass", to: "asymmetric-path-session-miss", relation: "constrains", reason: "세션 표의 줄은 첫 패킷을 본 장비에만 있으므로 오가는 길이 같은 장비를 지나야 한다는 제약이 생깁니다." },
   { from: "linux-netfilter-five-hooks", to: "nat-rewrite-separate-from-permit", relation: "enables", reason: "변환과 필터가 서로 다른 훅에 걸린다는 사실이 두 규칙을 따로 만들어야 하는 까닭을 설명한다." },
   { from: "nat-rewrite-separate-from-permit", to: "pat-port-budget-per-destination", relation: "extends", reason: "출발지 변환이 포트까지 바꿀 때 생기는 수량 한도를 변환 규칙의 구분 위에 더합니다." },
-  { from: "ephemeral-port-exhaustion", to: "pat-port-budget-per-destination", relation: "contrasts", reason: "서버 한 대의 임시 포트 고갈과 변환 장비의 공인 주소 포트 고갈은 같은 구조지만 막히는 장비가 다릅니다." },
+  { from: "ephemeral-port-exhaustion", to: "pat-port-budget-per-destination", relation: "contrasts", reason: "서버 한 대의 임시 포트 고갈과 변환 장비의 공인 주소 포트 고갈은 같은 구조지만 막히는 장비가 다르다." },
   { from: "asymmetric-path-session-miss", to: "allowed-but-failing-five-checks", relation: "enables", reason: "돌아오는 길을 따로 확인해야 하는 이유가 비대칭 경로의 세션 없음 폐기에서 나옵니다." },
   { from: "nat-rewrite-separate-from-permit", to: "allowed-but-failing-five-checks", relation: "enables", reason: "허용 기록 다음에 변환을 따로 확인하는 순서는 두 규칙이 별개라는 구분에서 나옵니다." },
   { from: "asymmetric-path-session-miss", to: "firewall-failover-session-continuity", relation: "extends", reason: "전환 뒤 새 장비가 모르는 연결을 버리는 것은 비대칭 경로와 같은 원리이고 세션 복사가 그 해법입니다." },
@@ -98432,7 +98432,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "linux-resolv-search-ndots", to: "reachability-boundary-remaining-candidates", relation: "prerequisite", reason: "숫자 주소는 되고 이름만 안 될 때는, 서버가 해석기에 무엇을 어떤 순서로 묻는지 알아야 판독할 수 있다." },
   { from: "network-fault-bottom-up-ladder", to: "icmp-echo-success-coverage-limit", relation: "constrains", reason: "칸의 통과를 ping으로 판정하는 범위를 IP 도달까지로 묶어 위 칸의 오진을 막습니다." },
   { from: "network-fault-bottom-up-ladder", to: "link-up-forwarding-precondition-checks", relation: "extends", reason: "물리 칸은 통과했는데 주소·이웃 칸이 실패할 때 그 사이를 일곱 점검으로 펼칩니다." },
-  { from: "tcp-listen-backlog-queues", to: "tcp-refused-versus-syn-timeout", relation: "prerequisite", reason: "서버가 SYN을 받고도 답하지 못하는 경우를 읽으려면 listen 대기열이 차는 조건을 알아야 합니다." },
+  { from: "tcp-listen-backlog-queues", to: "tcp-refused-versus-syn-timeout", relation: "prerequisite", reason: "서버가 SYN을 받고도 답하지 못하는 경우를 읽으려면 listen 대기열이 차는 조건을 알아야 한다." },
   { from: "icmp-echo-success-coverage-limit", to: "pmtud-black-hole-mss-clamp", relation: "extends", reason: "작은 ping이 통과해도 큰 패킷은 모른다는 한계를 경로 MTU와 막힌 ICMP로 구체화합니다." },
   { from: "tcp-refused-versus-syn-timeout", to: "packet-capture-point-bisection", relation: "enables", reason: "SYN과 RST·SYN-ACK의 모양을 알아야 캡처에서 어디까지 갔는지를 판독할 수 있습니다." },
   { from: "packet-capture-point-bisection", to: "traceroute-ttl-hop-loss-reading", relation: "contrasts", reason: "캡처는 들어갈 수 있는 장비에서 직접 보고, 경로 추적은 들어갈 수 없는 구간을 밖에서 더듬습니다." },

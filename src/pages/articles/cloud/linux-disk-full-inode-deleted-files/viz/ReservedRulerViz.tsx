@@ -14,8 +14,8 @@ const STATES = [
 const RESERVED = 5;
 
 const SCENES = [
-  { label: "사례 A · rm 직후", summary: "95 + 0 ≠ 100 · Use% 100%", note: "빈 5GiB가 전부 예약이라 일반 사용자 빈칸은 0입니다. Use%의 분모는 100이 아니라 일반 사용자 기준 전체 95라서 100%가 됩니다. root 기준으로는 5GiB가 비어 있습니다." },
-  { label: "fd를 닫은 뒤", summary: "65 + 30 ≠ 100 · Use% 69%", note: "예약 칸은 그대로이고 돌아온 30GiB가 일반 사용자 빈칸이 됩니다. Used와 Avail을 더하면 여전히 95라서 빠진 5GiB가 예약 몫으로 보입니다." },
+  { label: "사례 A · rm 직후", summary: "95 + 0 ≠ 100 · Use% 100%", note: "빈 5GiB가 전부 예약이라 일반 사용자 빈칸은 0이다. Use%의 분모가 100이 아니라 일반 사용자 기준 전체 95여서 100%가 되지만, root 기준으로는 5GiB가 비어 있다." },
+  { label: "fd를 닫은 뒤", summary: "65 + 30 ≠ 100 · Use% 69%", note: "예약 칸은 그대로이고 돌아온 30GiB가 일반 사용자 빈칸이 된다. Used와 Avail을 더하면 여전히 95이니, 빠진 5GiB가 예약 몫으로 드러난다." },
 ];
 
 function Span({ label, start, length, color, value }: { label: string; start: number; length: number; color: string; value: string }) {
@@ -34,9 +34,9 @@ export default function ReservedRulerViz() {
   return (
     <SceneShell
       eyebrow="같은 막대, 다른 구간"
-      title="Used·Avail·Use%는 100GiB 막대의 서로 다른 구간을 잽니다"
-      description="맨 위 막대가 블록 전체이고 아래 줄이 각 값이 재는 구간입니다. statfs가 돌려주는 f_bfree는 예약을 포함한 root 기준 빈칸, f_bavail은 예약을 뺀 일반 사용자 기준 빈칸입니다."
-      note="사례의 100GiB 가정을 GiB 단위로 바꿔 계산했고 ext4 내부 예약은 0으로 두었습니다."
+      title="Used·Avail·Use%는 100GiB 막대의 서로 다른 구간을 잰다"
+      description="맨 위 막대가 블록 전체이고 아래 줄이 각 값이 재는 구간이다. statfs가 돌려주는 f_bfree는 예약을 포함한 root 기준 빈칸, f_bavail은 예약을 뺀 일반 사용자 기준 빈칸이다."
+      note="사례의 100GiB 가정을 GiB 단위로 바꿔 계산했고 ext4 내부 예약은 0으로 두었다."
       ariaLabel="df의 Used, f_bfree, 예약, f_bavail이 재는 막대 구간"
       scenes={SCENES}
       render={(active) => {

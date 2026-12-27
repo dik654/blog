@@ -24,10 +24,10 @@ const RANGES: readonly Range[] = [
 ];
 
 const SCENES = [
-  { label: "r", summary: "r = 8", note: "CPU를 쓰거나 차례를 기다리는 task의 줄, 곧 실행 대기열(run queue)의 길이입니다. 디스크나 lock을 기다리는 task는 여기에 없습니다." },
-  { label: "ps의 D", summary: "18 + 4 = 22", note: "디스크 응답이나 일부 lock 같은 사건만 기다리는 끊김 없는 잠입니다. 무엇을 기다리든 ps의 상태 열에는 D로 찍히므로 세면 22입니다." },
-  { label: "vmstat b", summary: "b = 18 · lock 4개 빠짐", note: "b는 /proc/stat의 procs_blocked, 곧 I/O 완료를 기다리는 수입니다. 디스크를 기다리는 D는 대개 여기에 들어가고(이 그림은 18개 모두로 가정) lock을 기다리는 4개는 나오지 않습니다." },
-  { label: "load", summary: "8 + 22 = 30", note: "load는 D를 모두 셉니다. r과 b만 더하면 26이라 4가 모자랍니다. 화면의 load는 이 수의 지수 감쇠 평균이라 순간 합과 대략만 맞습니다." },
+  { label: "r", summary: "r = 8", note: "CPU를 쓰거나 차례를 기다리는 task의 줄, 곧 실행 대기열(run queue)의 길이다. 디스크나 lock을 기다리는 task는 여기에 없다." },
+  { label: "ps의 D", summary: "18 + 4 = 22", note: "디스크 응답이나 일부 lock 같은 사건만 기다리는 끊김 없는 잠이다. 무엇을 기다리든 ps의 상태 열에는 D로 찍히므로 세면 22다." },
+  { label: "vmstat b", summary: "b = 18 · lock 4개 빠짐", note: "b는 /proc/stat의 procs_blocked, 곧 I/O 완료를 기다리는 수다. 디스크를 기다리는 D는 대개 여기에 들어가고(이 그림은 18개 모두로 가정) lock을 기다리는 4개는 나오지 않는다." },
+  { label: "load", summary: "8 + 22 = 30", note: "load는 D를 모두 세므로, r과 b만 더하면 26이라 4가 모자란다. 화면의 load는 이 수의 지수 감쇠 평균이라 순간 합과 대략만 맞는다." },
 ];
 
 const TONE = ["#2563eb", "#f59e0b", "#b45309"];
@@ -37,8 +37,8 @@ export default function LoadCounterScopeViz() {
   return (
     <SceneShell
       eyebrow="네 숫자의 범위"
-      title="r, D, b, load는 같은 task를 서로 다른 범위로 셉니다"
-      description="칸 하나가 task입니다. 파랑은 CPU 줄, 주황은 디스크를 기다리는 D, 진한 갈색은 lock을 기다리는 D입니다. 아래 막대가 각 숫자가 세는 칸입니다. 칸 30개와 그 배분은 설명용 가정입니다(가정)."
+      title="r, D, b, load는 같은 task를 서로 다른 범위로 센다"
+      description="칸 하나가 task다. 파랑은 CPU 줄, 주황은 디스크를 기다리는 D, 진한 갈색은 lock을 기다리는 D를 나타낸다. 아래 막대는 각 숫자가 세는 칸이다. 칸 30개와 그 배분은 설명용 가정이다(가정)."
       ariaLabel="task 30개 중 r, ps D, vmstat b, load가 세는 범위"
       scenes={SCENES}
       render={(active) => (

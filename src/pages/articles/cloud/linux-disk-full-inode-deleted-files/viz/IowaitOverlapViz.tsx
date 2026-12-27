@@ -14,8 +14,8 @@ const CPU_BUSY: readonly (readonly number[])[] = [
 ];
 
 const SCENES = [
-  { label: "CPU가 한가할 때", summary: "겹침 16칸 ÷ 20 = 80%", note: "디스크 요청이 걸린 동안 CPU가 대부분 놉니다. 겹치는 칸이 많으니 iowait가 높게 나옵니다." },
-  { label: "CPU가 다른 일로 바쁠 때", summary: "겹침 2칸 ÷ 20 = 10%", note: "디스크 요청 칸은 그대로입니다. CPU가 놀던 시간이 줄어서 겹침만 줄었습니다. 디스크가 빨라진 것이 아니므로 디스크 판단은 장치별 await와 aqu-sz로 합니다." },
+  { label: "CPU가 한가할 때", summary: "겹침 16칸 ÷ 20 = 80%", note: "디스크 요청이 걸린 동안 CPU는 대부분 논다. 겹치는 칸이 많으니 iowait가 높게 나온다." },
+  { label: "CPU가 다른 일로 바쁠 때", summary: "겹침 2칸 ÷ 20 = 10%", note: "디스크 요청 칸은 그대로인데 CPU가 노는 시간이 줄어 겹침만 줄었다. 디스크가 빨라진 것이 아니니 디스크는 장치별 await와 aqu-sz로 판단한다." },
 ];
 
 function Strip({ label, on, color }: { label: string; on: (slot: number) => boolean; color: string }) {
@@ -35,9 +35,9 @@ export default function IowaitOverlapViz() {
   return (
     <SceneShell
       eyebrow="겹치는 시간"
-      title="디스크가 똑같이 느려도 CPU가 바쁘면 iowait는 낮게 나올 수 있습니다"
-      description="왼쪽에서 오른쪽으로 흐르는 시간을 20칸으로 나눴습니다(가정). %iowait는 위 두 줄이 겹친 칸, 곧 CPU가 노는 동안 처리되지 않은 디스크 요청이 있던 시간의 비율입니다."
-      note="칸 수와 패턴은 정의를 보이려고 고른 설명용 가정이며 측정값이 아닙니다."
+      title="디스크가 똑같이 느려도 CPU가 바쁘면 iowait는 낮게 나올 수 있다"
+      description="왼쪽에서 오른쪽으로 흐르는 시간을 20칸으로 나눴다(가정). %iowait는 위 두 줄이 겹친 칸, 곧 CPU가 노는 동안 처리되지 않은 디스크 요청이 있던 시간의 비율이다."
+      note="칸 수와 패턴은 정의를 보이려고 고른 설명용 가정이며 측정값이 아니다."
       ariaLabel="CPU 유휴 시간과 디스크 대기의 겹침으로 정해지는 iowait"
       scenes={SCENES}
       render={(active) => {

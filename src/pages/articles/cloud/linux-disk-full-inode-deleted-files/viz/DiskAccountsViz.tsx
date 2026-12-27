@@ -40,7 +40,7 @@ const STATES: readonly Scene[] = [
     iusePct: 4,
     userWrite: "ENOSPC",
     rootWrite: "5GiB까지 됨",
-    note: "이름이 있는 파일이 95GiB입니다. 빈 5GiB는 전부 예약 블록이라 일반 사용자의 Avail은 0이고, Use%는 95 ÷ (95 + 0)이라 100%입니다.",
+    note: "이름 있는 파일이 95GiB다. 빈 5GiB는 전부 예약 블록이어서 일반 사용자의 Avail은 0이고, Use%는 95 ÷ (95 + 0), 곧 100%다.",
   },
   {
     named: 65,
@@ -53,7 +53,7 @@ const STATES: readonly Scene[] = [
     iusePct: 4,
     userWrite: "ENOSPC",
     rootWrite: "5GiB까지 됨",
-    note: "이름은 사라져 du는 65GiB를 셉니다. 로그를 쓰던 프로세스가 fd를 열어 두었으므로 30GiB 블록은 그대로라 df는 여전히 95GiB입니다.",
+    note: "이름이 사라졌으니 du는 65GiB를 센다. 하지만 로그를 쓰던 프로세스가 fd를 열어 두어 30GiB 블록은 그대로이고, df는 여전히 95GiB다.",
   },
   {
     named: 65,
@@ -66,7 +66,7 @@ const STATES: readonly Scene[] = [
     iusePct: 4,
     userWrite: "됨",
     rootWrite: "됨",
-    note: "마지막 fd가 닫히는 순간 inode가 evict되고 30GiB가 빈칸으로 돌아옵니다. Use%는 65 ÷ 95를 올림해 69%입니다.",
+    note: "마지막 fd가 닫히는 순간 inode가 evict되고 30GiB가 빈칸으로 돌아온다. Use%는 65 ÷ 95를 올림해 69%다.",
   },
   {
     named: 40,
@@ -79,7 +79,7 @@ const STATES: readonly Scene[] = [
     iusePct: 100,
     userWrite: "새 파일 ENOSPC",
     rootWrite: "새 파일 ENOSPC",
-    note: "작은 세션 파일 수백만 개가 inode 6,553,600개를 다 썼습니다. 블록은 43%뿐이지만 새 파일에 줄 inode 번호가 없어 root도 새 파일을 못 만듭니다. 기존 파일에 덧붙이기는 됩니다.",
+    note: "작은 세션 파일 수백만 개가 inode 6,553,600개를 다 써 버렸다. 블록은 43%뿐인데도 새 파일에 줄 inode 번호가 없어 root조차 새 파일을 못 만들고, 기존 파일에 덧붙이기만 된다.",
   },
 ];
 
@@ -115,9 +115,9 @@ export default function DiskAccountsViz() {
   return (
     <VizFrame
       eyebrow="Four accounts"
-      title="같은 100GiB에서 블록과 inode는 따로 바닥납니다"
-      description="위 막대는 블록 100칸(칸 하나 1GiB), 아래 막대는 inode 100칸(칸 하나 65,536개)입니다. 아래 표는 같은 순간 df·du가 보여 주는 값입니다."
-      note="100GiB ext4, 블록 4KiB, 예약 5%, inode 비율 16,384 byte는 설명용 가정입니다. 파일시스템 메타데이터 몫은 0으로 두었습니다."
+      title="같은 100GiB에서 블록과 inode는 따로 바닥난다"
+      description="위 막대는 블록 100칸(칸 하나 1GiB), 아래 막대는 inode 100칸(칸 하나 65,536개)이다. 아래 표는 같은 순간 df·du가 보여 주는 값이다."
+      note="100GiB ext4, 블록 4KiB, 예약 5%, inode 비율 16,384 byte는 설명용 가정이다. 파일시스템 메타데이터 몫은 0으로 두었다."
     >
       <div
         id={scenes.playbackId}

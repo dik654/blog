@@ -21,11 +21,11 @@ const SETTING: readonly number[] = [60, 10, 60, 10, 10];
 const ACTIVE_ROW: readonly number[] = [0, 0, 1, 1, 2];
 
 const SCENES = [
-  { label: "사례의 연결 · 설정 60", summary: "FIN_WAIT_2 수 ms → TIME_WAIT 60초", note: "FIN이 곧바로 오므로 FIN_WAIT_2는 아주 짧게 지나갑니다. 포트를 붙잡는 시간은 거의 전부 TIME_WAIT입니다." },
-  { label: "사례의 연결 · 설정 10", summary: "그림이 그대로입니다", note: "설정을 10으로 내려도 TIME_WAIT 타이머는 TCP_TIMEWAIT_LEN 상수 60초입니다. 3절의 사례에서는 TIME_WAIT 수가 달라지지 않습니다." },
-  { label: "FIN이 안 오는 연결 · 설정 60", summary: "FIN_WAIT_2로 60초", note: "프로그램이 close()한 뒤 상대가 FIN을 끝내 보내지 않는 고아 연결입니다. tcp_fin_timeout은 이 기다림의 길이입니다." },
-  { label: "FIN이 안 오는 연결 · 설정 10", summary: "60초 → 10초로 줄어듦", note: "이 설정이 실제로 줄이는 것입니다. 고아 연결이 더 빨리 정리됩니다." },
-  { label: "늦게라도 FIN이 오면", summary: "그 순간 TIME_WAIT · 다시 60초", note: "상대가 FIN을 보내면 그 순간 진짜 TIME_WAIT로 바뀌고 타이머는 다시 60초로 걸립니다. 넘겨받은 시간을 쓰다가도 상태가 TIME_WAIT이면 상수로 덮어씁니다." },
+  { label: "사례의 연결 · 설정 60", summary: "FIN_WAIT_2 수 ms → TIME_WAIT 60초", note: "FIN이 곧바로 오므로 FIN_WAIT_2는 아주 짧게 지나간다. 포트를 붙잡는 시간은 거의 전부 TIME_WAIT다." },
+  { label: "사례의 연결 · 설정 10", summary: "그림이 그대로다", note: "설정을 10으로 내려도 TIME_WAIT 타이머는 TCP_TIMEWAIT_LEN 상수 60초다. 3절의 사례에서는 TIME_WAIT 수가 달라지지 않는다." },
+  { label: "FIN이 안 오는 연결 · 설정 60", summary: "FIN_WAIT_2로 60초", note: "프로그램이 close()한 뒤 상대가 FIN을 끝내 보내지 않는 고아 연결이다. tcp_fin_timeout은 이 기다림의 길이다." },
+  { label: "FIN이 안 오는 연결 · 설정 10", summary: "60초 → 10초로 줄어듦", note: "이 설정이 실제로 줄이는 것이다. 고아 연결이 더 빨리 정리된다." },
+  { label: "늦게라도 FIN이 오면", summary: "그 순간 TIME_WAIT · 다시 60초", note: "상대가 FIN을 보내면 그 순간 진짜 TIME_WAIT로 바뀌고 타이머는 다시 60초로 걸린다. 넘겨받은 시간을 쓰다가도 상태가 TIME_WAIT이면 상수로 덮어쓴다." },
 ] as const;
 
 interface Segment {
@@ -44,9 +44,9 @@ export default function FinTimeoutViz() {
   return (
     <SceneShell
       eyebrow="타이머 두 개"
-      title="tcp_fin_timeout을 낮춰도 TIME_WAIT 막대는 짧아지지 않습니다"
-      description="가로축은 close() 뒤의 초입니다. 주황 막대가 FIN_WAIT_2, 파란 막대가 TIME_WAIT이고, 세로 점선이 지금의 tcp_fin_timeout 값입니다."
-      note="첫 줄의 수 ms는 보이도록 조금 넓혀 그렸습니다."
+      title="tcp_fin_timeout을 낮춰도 TIME_WAIT 막대는 짧아지지 않는다"
+      description="가로축은 close() 뒤의 초다. 주황 막대가 FIN_WAIT_2, 파란 막대가 TIME_WAIT이고, 세로 점선이 지금의 tcp_fin_timeout 값이다."
+      note="첫 줄의 수 ms는 보이도록 조금 넓혀 그렸다."
       ariaLabel="tcp_fin_timeout 값에 따른 FIN_WAIT_2와 TIME_WAIT 길이"
       scenes={SCENES}
       render={(active) => {

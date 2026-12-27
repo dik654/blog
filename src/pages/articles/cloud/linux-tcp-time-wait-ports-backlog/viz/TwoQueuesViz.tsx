@@ -71,10 +71,10 @@ const STATES: readonly QueueScene[] = [
 ];
 
 const SCENES = [
-  { label: "정상 경로", summary: "SYN 줄 → accept 줄 → 프로그램", note: "SYN을 받으면 SYN-ACK로 답하고 handshake가 끝나면 연결은 accept 대기열로 옮겨 프로그램이 꺼낼 때까지 섭니다. v6.12는 두 줄 모두 같은 backlog와 비교합니다." },
-  { label: "SYN 대기열 가득", summary: "저장 없이 cookie로 답함", note: "syncookies(기본 1)가 켜져 있으면 연결 상태를 저장하지 않고 순서 번호에 정보를 담아 SYN-ACK로 답합니다. dmesg에 'Possible SYN flooding on port'가 찍힙니다." },
-  { label: "SYN 때 accept 대기열 가득", summary: "SYN을 버림 · 응답 없음", note: "cookie 여부와 상관없이 버립니다. 서버가 답하지 않으므로 클라이언트는 오류 없이 1초 뒤에 SYN을 다시 보냅니다." },
-  { label: "마지막 ACK 때 accept 대기열 가득", summary: "ACK를 버림 · 짧은 half-open", note: "클라이언트는 연결됐다고 믿지만 서버의 요청 소켓은 SYN 대기열에 남습니다. tcp_abort_on_overflow가 기본값 0이면 SYN-ACK를 다시 보내 회복할 기회를 줍니다." },
+  { label: "정상 경로", summary: "SYN 줄 → accept 줄 → 프로그램", note: "SYN을 받으면 SYN-ACK로 답하고, handshake가 끝난 연결은 accept 대기열로 옮겨 프로그램이 꺼낼 때까지 선다. v6.12는 두 줄 모두 같은 backlog와 비교한다." },
+  { label: "SYN 대기열 가득", summary: "저장 없이 cookie로 답함", note: "syncookies(기본 1)가 켜져 있으면 연결 상태를 저장하지 않고 순서 번호에 정보를 담아 SYN-ACK로 답한다. dmesg에는 'Possible SYN flooding on port'가 찍힌다." },
+  { label: "SYN 때 accept 대기열 가득", summary: "SYN을 버림 · 응답 없음", note: "cookie 여부와 상관없이 버린다. 서버가 답하지 않으므로 클라이언트는 오류 없이 1초 뒤에 SYN을 다시 보낸다." },
+  { label: "마지막 ACK 때 accept 대기열 가득", summary: "ACK를 버림 · 짧은 half-open", note: "클라이언트는 연결됐다고 믿지만 서버의 요청 소켓은 SYN 대기열에 남는다. tcp_abort_on_overflow가 기본값 0이면 SYN-ACK를 다시 보내 회복할 기회를 준다." },
 ] as const;
 
 function Box({ x, title, status, full }: { x: number; title: readonly string[]; status?: string; full?: boolean }) {
@@ -118,8 +118,8 @@ export default function TwoQueuesViz() {
   return (
     <SceneShell
       eyebrow="두 줄의 세 갈래"
-      title="어느 줄이 언제 찼는지에 따라 답장, 버림, 재전송이 갈립니다"
-      description="SYN 대기열은 handshake 중인 연결, accept 대기열은 마친 연결의 줄입니다. ✕는 버려진 자리, 점선은 재전송이나 상태를 저장하지 않은 답장입니다."
+      title="어느 줄이 언제 찼는지에 따라 답장, 버림, 재전송이 갈린다"
+      description="SYN 대기열은 handshake 중인 연결의 줄, accept 대기열은 handshake를 마친 연결의 줄이다. ✕는 버려진 자리, 점선은 재전송이나 상태를 저장하지 않은 답장이다."
       ariaLabel="SYN 대기열과 accept 대기열 상태에 따른 handshake 경로 네 가지"
       scenes={SCENES}
       render={(active) => {
