@@ -15,9 +15,9 @@ const ROWS = [
 ] as const;
 
 const SCENES = [
-  { label: "증권시장 마감 기준", summary: "16시 − 1시간 = 15시", rows: 1, joined: false, note: "증권시장이 16시에 마감한다고 가정하면 마감 1시간 전은 15시입니다. 증권 담보라면 늦어도 이 시각까지 응답을 받으라는 권고입니다." },
-  { label: "현금 마감 기준", summary: "17시 − 2시간 = 15시", rows: 2, joined: false, note: "현금 마감이 17시라고 가정하면 2시간 전인 15시가 한계입니다. 마감은 한 시간 늦지만 앞당기는 폭도 한 시간 더 깁니다." },
-  { label: "두 기준이 같은 시각에 닿습니다", summary: "응답 한계 15시(가정)", rows: 2, joined: true, note: "이 가정에서는 두 기준 모두 15시가 응답 한계입니다. 권고는 호출을 받은 뒤 가능한 한 빨리 답하라는 것이고, 15시는 늦어도 지킬 선입니다." },
+  { label: "증권시장 마감 기준", summary: "16시 − 1시간 = 15시", rows: 1, joined: false, note: "증권시장이 16시에 마감한다고 가정하면 마감 1시간 전은 15시다. 증권 담보라면 늦어도 이 시각까지 응답을 받으라는 권고다." },
+  { label: "현금 마감 기준", summary: "17시 − 2시간 = 15시", rows: 2, joined: false, note: "현금 마감이 17시라고 가정하면 2시간 전인 15시가 한계다. 마감은 한 시간 늦지만 그만큼 더 일찍 답을 받아야 한다." },
+  { label: "두 기준이 같은 시각에 닿는다", summary: "응답 한계 15시(가정)", rows: 2, joined: true, note: "이 가정에서는 두 기준 모두 15시가 응답 시한이다. 권고는 호출을 받은 뒤 가능한 한 빨리 답하라는 것이고, 15시는 권고하는 마지막 시각이다." },
 ] as const;
 
 const x = (hour: number) => `${((hour - START) / (END - START)) * 100}%`;
@@ -26,8 +26,8 @@ export default function ResponseDeadlineViz() {
   return (
     <SceneShell
       eyebrow="응답 마감 계산"
-      title="마감 시각에서 거꾸로 세면 응답 한계가 나옵니다"
-      description="가로축은 같은 날의 시각입니다. 증권시장 16시·현금 17시 마감은 글이 든 가정입니다."
+      title="결제 마감 시각에서 거꾸로 세어 응답 시한을 구한다"
+      description="가로축은 같은 날의 시각이다. 증권시장 16시·현금 17시 마감은 계산을 위해 가정한 시각이다."
       ariaLabel="증권시장 마감 16시에서 1시간, 현금 마감 17시에서 2시간을 거꾸로 세어 응답 한계 15시를 구하는 시간축"
       scenes={SCENES}
       render={(active) => {

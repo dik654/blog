@@ -344,234 +344,234 @@ export const marketsArticles: Article[] = [
   },
   {
     slug: "bank-irrbb-alm-and-derivatives-hedging",
-    title: "은행의 금리 위험은 EVE·NII와 ALM 헤지를 함께 봐야 한다",
+    title: "예금금리가 오르면 은행의 이자이익과 경제가치는 어떻게 바뀔까?",
     subcategory: "markets-derivatives",
-    sections: [{"id":"overview","title":"1. 예금금리만 오르면 은행의 이자마진이 줄어듭니다"},{"id":"black-box","title":"2. 경제가치와 앞으로 벌 이자를 다른 장부로 엽니다"},{"id":"case","title":"3. 금리 1%포인트 상승으로 연 이자 차이가 0.8 줄어듭니다"},{"id":"picture","title":"4. 만기 틈·기준금리 차이·고객 선택을 함께 봅니다"},{"id":"need","title":"5. ALCO는 대출·예금·채권·헤지를 한 표에서 결정합니다"},{"id":"names","title":"6. EVE·NII와 갭·베이시스·옵션 위험에 이름을 붙입니다"},{"id":"mechanism","title":"7. 예금 비용 0.8 증가를 헤지 결정까지 따라갑니다"},{"id":"source","title":"8. 바젤 기준은 경제가치와 이익 측정을 함께 요구합니다"},{"id":"comparison","title":"9. 은행 FP의 고객 재무설계와 은행 ALM을 구분합니다"},{"id":"limits","title":"10. 스왑으로 이자 0.8을 맞춰도 다른 위험은 남습니다"}],
+    sections: [{"id":"overview","title":"1. 대출금리는 고정인데 예금금리가 오르면 은행의 이자이익이 줄어든다"},{"id":"black-box","title":"2. 경제가치와 앞으로 벌 이자를 따로 계산한다"},{"id":"case","title":"3. 예금금리가 1%포인트 오르면 연간 이자 차액이 0.8 줄어든다"},{"id":"picture","title":"4. 금리 변경 시점과 기준금리, 고객의 선택이 위험을 바꾼다"},{"id":"need","title":"5. ALCO는 대출과 예금, 채권과 헤지를 함께 검토한다"},{"id":"names","title":"6. EVE와 NII로 갭·베이시스·옵션 위험의 영향을 살핀다"},{"id":"mechanism","title":"7. 예금 이자비용이 0.8 늘었을 때 헤지 효과를 확인한다"},{"id":"source","title":"8. 바젤 기준은 경제가치와 이익을 함께 측정하도록 한다"},{"id":"comparison","title":"9. 고객의 재무설계와 은행의 자산부채관리는 무엇이 다를까?"},{"id":"limits","title":"10. 스왑으로 이자비용 증가분 0.8을 상쇄해도 위험은 남는다"}],
     component: () => import("@/pages/articles/markets/derivatives/bank-irrbb-alm-and-derivatives-hedging"),
   },
   {
     slug: "hedge-accounting-designation-effectiveness-and-rebalancing",
-    title: "경제적 헤지를 재무제표에 잇는다: 지정·효과·재조정",
+    title: "스왑으로 이자 부담을 줄인 기업은 헤지회계를 어떻게 적용할까?",
     subcategory: "markets-derivatives",
-    sections: [{"id":"overview","title":"1. 경제적 헤지와 회계상 헤지는 같은 기록이 아닙니다"},{"id":"black-box","title":"2. 위험항목·헤지수단·비율·손익 표시를 따로 엽니다"},{"id":"case","title":"3. 차입 100억 중 80억을 지정하면 헤지비율은 80%입니다"},{"id":"picture","title":"4. 위험관리 목적과 회계 지정이 한 줄로 이어집니다"},{"id":"need","title":"5. 차입금이 줄면 스왑을 그대로 두지 않고 관계를 다시 맞춥니다"},{"id":"names","title":"6. 지정·효과·재조정에 이름을 붙입니다"},{"id":"mechanism","title":"7. 80% 지정에서 160% 불일치까지 따라갑니다"},{"id":"source","title":"8. IFRS 9는 시작 시점의 공식 지정과 문서를 요구합니다"},{"id":"comparison","title":"9. 재조정은 목적을 유지하며 지정 수량을 고치는 절차입니다"},{"id":"limits","title":"10. 회계상 통과가 현금 손실을 없애 주지는 않습니다"}],
+    sections: [{"id":"overview","title":"1. 이자 부담을 줄인 거래가 곧바로 헤지회계로 이어지지는 않는다"},{"id":"black-box","title":"2. 어떤 위험을 어느 수단으로 줄이는지 기록한다"},{"id":"case","title":"3. 차입 100억 원 중 80억 원을 지정하면 전체의 80%다"},{"id":"picture","title":"4. 위험관리 목적을 정하고 헤지관계를 문서에 남긴다"},{"id":"need","title":"5. 조기상환으로 차입금이 줄면 무엇을 다시 확인해야 할까?"},{"id":"names","title":"6. 헤지 지정과 효과 평가, 재조정을 구분한다"},{"id":"mechanism","title":"7. 차입 잔액에 대한 스왑 금액의 비중이 80%에서 160%로 바뀐다"},{"id":"source","title":"8. IFRS 9는 헤지관계를 시작할 때 공식 지정과 문서화를 요구한다"},{"id":"comparison","title":"9. 재조정은 위험관리 목적을 유지하며 회계상 헤지비율을 바로잡는 절차다"},{"id":"limits","title":"10. 헤지회계를 적용해도 현금흐름의 위험은 남는다"}],
     component: () => import("@/pages/articles/markets/derivatives/hedge-accounting-designation-effectiveness-and-rebalancing"),
   },
   {
     slug: "derivatives-tax-character-timing-and-jurisdiction",
-    title: "파생상품 세금은 계약 성격·인식 시점·거주지에서 갈린다",
+    title: "파생상품 손익에 어느 나라가 언제 과세할까?",
     subcategory: "markets-derivatives",
-    sections: [{"id":"overview","title":"1. 같은 파생상품 이익도 나라와 계약에 따라 세금 시점이 다릅니다"},{"id":"black-box","title":"2. 사람·계약·시점·통산 범위의 네 칸을 엽니다"},{"id":"case","title":"3. 이익 12와 손실 5를 합치면 과세 전 순손익은 7입니다"},{"id":"picture","title":"4. 거래 화면의 손익에서 세금 신고 숫자까지 내려갑니다"},{"id":"need","title":"5. 헤지의 경제적 상쇄와 세금의 상쇄 시점이 어긋날 수 있습니다"},{"id":"names","title":"6. 소득 성격·인식 시점·거주지 관할에 이름을 붙입니다"},{"id":"mechanism","title":"7. 계약 한 건을 체결일부터 신고일까지 따라갑니다"},{"id":"source","title":"8. 한국은 과세대상 파생상품 손익을 별도 장부에서 계산합니다"},{"id":"comparison","title":"9. 미국 Section 1256은 연말 평가와 60·40 분류를 함께 둡니다"},{"id":"limits","title":"10. 세전 수익률과 세율 하나로 거래를 비교하지 않습니다"}],
+    sections: [{"id":"overview","title":"1. 같은 파생상품 이익도 국가와 계약에 따라 과세 시점이 다르다"},{"id":"black-box","title":"2. 납세자와 계약을 확인한 뒤 손익을 언제 어디까지 합칠지 정한다"},{"id":"case","title":"3. 이익 12와 손실 5를 합치면 세전 순손익은 7이다"},{"id":"picture","title":"4. 거래 화면의 손익과 세금 신고액은 어떻게 다를까?"},{"id":"need","title":"5. 헤지로 상쇄한 손익이 같은 기간의 과세소득에 반영될까?"},{"id":"names","title":"6. 소득의 성격과 손익 인식 시점, 과세 관할을 구별한다"},{"id":"mechanism","title":"7. 한 계약의 체결부터 신고까지 어떤 자료가 필요할까?"},{"id":"source","title":"8. 한국에서는 과세대상 파생상품의 양도손익을 별도로 계산한다"},{"id":"comparison","title":"9. 미국의 Section 1256은 연말 시가평가와 60·40 분류를 함께 적용한다"},{"id":"limits","title":"10. 세전 수익률과 세율만으로 세후 손익을 알 수 없다"}],
     component: () => import("@/pages/articles/markets/derivatives/derivatives-tax-character-timing-and-jurisdiction"),
   },
   {
     slug: "derivatives-market-abuse-position-limits-and-surveillance",
-    title: "관련 계좌 600계약을 함께 본다: 한도·헤지 예외·시장감시",
+    title: "관련 계좌 600계약을 합산해 한도와 헤지 예외를 따진다",
     subcategory: "markets-derivatives",
-    sections: [{"id":"overview","title":"1. 계좌 둘로 나눠도 같은 사람이 잡은 포지션은 합쳐질 수 있습니다"},{"id":"black-box","title":"2. 포지션 크기·지배관계·주문 의도를 따로 엽니다"},{"id":"case","title":"3. 400과 200을 합친 600은 한도 500보다 100 큽니다"},{"id":"picture","title":"4. 거래소와 감독기관은 주문부터 실물인도까지 이어 봅니다"},{"id":"need","title":"5. 큰 헤지와 시장지배는 숫자만 보면 비슷할 수 있습니다"},{"id":"names","title":"6. 포지션 한도·선의의 헤지·시장감시에 이름을 붙입니다"},{"id":"mechanism","title":"7. 600계약을 사전 통제에서 조사 기록까지 따라갑니다"},{"id":"source","title":"8. CFTC 한도는 핵심 계약과 연결 계약을 함께 봅니다"},{"id":"comparison","title":"9. 일일 시장감시는 포지션과 주문의 이야기를 다시 만듭니다"},{"id":"limits","title":"10. 경보와 큰 수익을 조작의 증거로 단정하지 않습니다"}],
+    sections: [{"id":"overview","title":"1. 한 사람이 지배하는 두 계좌의 포지션을 합산한다"},{"id":"black-box","title":"2. 주문을 취소한 기록만으로 의도를 알 수 있을까?"},{"id":"case","title":"3. 400과 200을 더한 600은 한도 500을 100만큼 넘는다"},{"id":"picture","title":"4. 주문부터 실물인도까지 어떤 자료가 남을까?"},{"id":"need","title":"5. 정유사가 큰 포지션을 보유하는 두 가지 이유"},{"id":"names","title":"6. 포지션 한도와 선의의 헤지 예외, 시장감시는 어떻게 다를까?"},{"id":"mechanism","title":"7. 600계약을 주문 전부터 조사까지 추적한다"},{"id":"source","title":"8. 미국은 어떤 계약에 연방 한도를 적용할까?"},{"id":"comparison","title":"9. 실물인도와 현금결제에 따라 매일 점검하는 자료가 다르다"},{"id":"limits","title":"10. 경보가 울리면 어떤 증거가 더 필요할까?"}],
     component: () => import("@/pages/articles/markets/derivatives/derivatives-market-abuse-position-limits-and-surveillance"),
   },
   {
     slug: "derivatives-aml-kyc-and-suspicious-transaction-monitoring",
-    title: "자금 1,000의 경로를 잇는다: 파생상품 KYC·거래감시·STR",
+    title: "자금 1,000의 경로를 추적해 고객확인과 의심거래보고를 연결한다",
     subcategory: "markets-derivatives",
-    sections: [{"id":"overview","title":"1. 1,000이 들어와 980이 나간 거래를 손실 20으로만 보지 않습니다"},{"id":"black-box","title":"2. 고객·실소유자·자금·거래 목적을 한 사건으로 묶습니다"},{"id":"case","title":"3. 예상 100보다 900 큰 자금이 들어온 경로를 확인합니다"},{"id":"picture","title":"4. 은행 송금과 파생상품 주문을 같은 시간줄에 놓습니다"},{"id":"need","title":"5. 빠른 국경 간 거래와 복잡한 법인 구조가 확인 비용을 키웁니다"},{"id":"names","title":"6. 파생상품 자금경로와 거래·자금 연결에 이름을 붙입니다"},{"id":"mechanism","title":"7. 1,000 입금부터 담당자의 신고 판단까지 따라갑니다"},{"id":"source","title":"8. FATF는 증권 부문 위험에 선물·옵션·스왑을 포함합니다"},{"id":"comparison","title":"9. 한국 과정은 고객확인과 STR·CTR을 파생상품 영업과 함께 둡니다"},{"id":"limits","title":"10. 경보를 범죄 판정이나 자동 계좌정지로 바꾸지 않습니다"}],
+    sections: [{"id":"overview","title":"1. 1,000을 입금하고 980을 출금했다면 손실 20 외에 무엇을 볼까?"},{"id":"black-box","title":"2. 고객과 실소유자, 자금 출처와 거래 목적을 대조한다"},{"id":"case","title":"3. 예상한 100보다 900이 더 들어온 이유를 찾는다"},{"id":"picture","title":"4. 은행 송금과 파생상품 주문을 시간순으로 맞춰 본다"},{"id":"need","title":"5. 국경을 넘나드는 거래는 왜 확인하기 어려울까?"},{"id":"names","title":"6. 계약 내용과 실제 자금 이동을 대조한다"},{"id":"mechanism","title":"7. 1,000 입금부터 의심거래보고 판단까지 누가 무엇을 할까?"},{"id":"source","title":"8. FATF 증권 부문 지침은 선물·옵션·스왑에도 적용된다"},{"id":"comparison","title":"9. 한국의 파생상품 교육에서는 왜 STR과 CTR을 배울까?"},{"id":"limits","title":"10. 경보가 울리면 어떤 근거를 남길까?"}],
     component: () => import("@/pages/articles/markets/derivatives/derivatives-aml-kyc-and-suspicious-transaction-monitoring"),
   },
   {
     slug: "derivatives-complaints-dispute-resolution-and-evidence",
-    title: "손실 30의 책임은 시간줄로 가린다: 파생상품 민원과 증거",
+    title: "손실 30의 책임을 가리려면 판매부터 청산까지 기록을 살핀다",
     subcategory: "markets-derivatives",
-    sections: [{"id":"overview","title":"1. 증거금 부족 10이 생기면 가격·시간·설명을 함께 되짚습니다"},{"id":"black-box","title":"2. 판매·체결·증거금·민원 기록을 네 묶음으로 엽니다"},{"id":"case","title":"3. 자금 70에서 필요액 80을 빼면 10이 부족합니다"},{"id":"picture","title":"4. 주문 전 설명부터 최종 답변까지 한 시간줄을 만듭니다"},{"id":"need","title":"5. 판매가 맞았어도 체결이 잘못될 수 있고 그 반대도 가능합니다"},{"id":"names","title":"6. 증거 꾸러미와 분쟁 구제 경로에 이름을 붙입니다"},{"id":"mechanism","title":"7. 부족액 10 사건을 접수부터 재발 방지까지 따라갑니다"},{"id":"source","title":"8. 영국 옴부즈맨은 약관과 가격·헤지 자료까지 요구할 수 있습니다"},{"id":"comparison","title":"9. 국내 자격 과정은 분쟁 예방과 주요 사례를 별도 과목으로 둡니다"},{"id":"limits","title":"10. 손실이 컸다는 사실도 서명했다는 사실도 결론은 아닙니다"}],
+    sections: [{"id":"overview","title":"1. 증거금이 10 부족할 때 가격과 통지 시각을 되짚는다"},{"id":"black-box","title":"2. 판매·체결·증거금·민원 기록을 나눠 본다"},{"id":"case","title":"3. 계좌자금 70은 필요 증거금 80보다 10 부족하다"},{"id":"picture","title":"4. 주문 전 설명부터 회사 답변까지 기록을 시간순으로 맞춘다"},{"id":"need","title":"5. 판매와 체결 중 어디서 문제가 생겼을까?"},{"id":"names","title":"6. 어떤 증거를 모으고 어디에 구제를 신청할까?"},{"id":"mechanism","title":"7. 부족액 10에 관한 민원을 접수하고 재발을 막기까지"},{"id":"source","title":"8. 영국 옴부즈맨은 왜 회사의 헤지 기록을 요구할까?"},{"id":"comparison","title":"9. 국내 자격 과정은 분쟁조정 절차와 사례를 따로 다룬다"},{"id":"limits","title":"10. 손실 규모와 고객 서명만으로는 책임을 가리기 어렵다"}],
     component: () => import("@/pages/articles/markets/derivatives/derivatives-complaints-dispute-resolution-and-evidence"),
   },
   {
       slug: "uncleared-initial-margin-simm-and-model-governance",
-      title: "비청산 개시증거금은 부도 뒤의 빈 시간을 막는다: SIMM과 모형 통제",
+      title: "비청산 개시증거금으로 부도 후의 추가 손실에 대비한다",
       subcategory: "markets-derivatives",
       sections: [
     {
       "id": "overview",
-      "title": "1. 개시증거금은 오늘 손실보다 부도 뒤의 빈 시간을 막습니다"
+      "title": "1. 부도 후 계약을 바꿀 때까지 추가 손실에 대비한다"
     },
     {
       "id": "black-box",
-      "title": "2. 대상·계산·보관·모형 통제의 네 칸을 엽니다"
+      "title": "2. 개시증거금은 누가 계산하고 어디에 보관할까?"
     },
     {
       "id": "case",
-      "title": "3. 가중 민감도 6과 4는 단순 합 10보다 작은 8로 묶입니다"
+      "title": "3. 민감도 6과 4를 더하면 10인데 상관을 반영하면 왜 8일까?"
     },
     {
       "id": "picture",
-      "title": "4. 현재 노출 2.5와 잠재 노출 8은 다른 통로로 움직입니다"
+      "title": "4. 현재 노출 2.5와 잠재 노출 8에 각각 담보를 둔다"
     },
     {
       "id": "need",
-      "title": "5. 공통 모형은 분쟁을 줄이지만 같은 결과를 보장하지 않습니다"
+      "title": "5. 같은 모형을 쓰고도 계산이 달라지는 이유"
     },
     {
       "id": "names",
-      "title": "6. 잠재 미래 노출·양방향 IM·SIMM 통제에 이름을 붙입니다"
+      "title": "6. 잠재 미래 노출과 양방향 담보, SIMM 관리를 구분한다"
     },
     {
       "id": "mechanism",
-      "title": "7. 거래 분류에서 담보 결제와 모형 검증까지 따라갑니다"
+      "title": "7. 거래 분류부터 담보 결제와 모형 검증까지"
     },
     {
       "id": "source",
-      "title": "8. 국제 기준은 99% 한쪽 꼬리와 10일을 출발점으로 둡니다"
+      "title": "8. 국제 기준은 한쪽 꼬리 99%와 10일을 출발점으로 삼는다"
     },
     {
       "id": "comparison",
-      "title": "9. 최신 SIMM 버전과 회사별 승인 기록을 함께 봅니다"
+      "title": "9. SIMM 적용일과 회사별 승인 기록을 함께 살핀다"
     },
     {
       "id": "limits",
-      "title": "10. 개시증거금 8은 가격 위험과 유동성 위험을 함께 만듭니다"
+      "title": "10. 개시증거금 8을 맡긴 뒤에도 가격과 유동성 위험은 남는다"
     }
   ],
       component: () => import("@/pages/articles/markets/derivatives/uncleared-initial-margin-simm-and-model-governance"),
     },
   {
       slug: "derivatives-trade-lifecycle-confirmation-settlement-and-reconciliation",
-      title: "체결 뒤가 더 길다: 파생상품 확인·결제·대사와 예외 처리",
+      title: "스왑 체결 뒤 두 장부의 금리와 실제 지급액을 맞춘다",
       subcategory: "markets-derivatives",
       sections: [
     {
       "id": "overview",
-      "title": "1. 체결된 거래도 확인·결제·대사를 지나야 살아 있는 장부가 됩니다"
+      "title": "1. 스왑 금리를 서로 다르게 적으면 지급액도 달라진다"
     },
     {
       "id": "black-box",
-      "title": "2. 경제조건·법률조건·현금·장부 상태를 따로 엽니다"
+      "title": "2. 한 거래를 여러 시스템에서 어떻게 기록할까?"
     },
     {
       "id": "case",
-      "title": "3. 3.00%와 3.05%의 차이는 해마다 0.05를 만듭니다"
+      "title": "3. 3.00%와 3.05%로 각각 계산하면 연 지급액이 0.05 차이 난다"
     },
     {
       "id": "picture",
-      "title": "4. 주문 한 건은 체결 뒤 여러 운영 사건으로 이어집니다"
+      "title": "4. 거래가 바뀌어도 처음 체결한 조건을 남긴다"
     },
     {
       "id": "need",
-      "title": "5. 확인과 대사는 같은 오류를 다른 시점에 잡습니다"
+      "title": "5. 거래 확인과 포트폴리오 대사는 시점과 범위가 다르다"
     },
     {
       "id": "names",
-      "title": "6. 거래 확인·결제 완결·포트폴리오 대사에 이름을 붙입니다"
+      "title": "6. 거래 확인과 결제 완결, 대사는 언제 끝날까?"
     },
     {
       "id": "mechanism",
-      "title": "7. 5bp 오류를 발견하고 고친 뒤 현금까지 확인합니다"
+      "title": "7. 5bp 오류를 고친 뒤 실제 입금액까지 확인한다"
     },
     {
       "id": "source",
-      "title": "8. CFTC 규칙은 확인·대사·압축·문서를 한 통제군으로 둡니다"
+      "title": "8. 미국 스왑 규칙은 확인과 대사, 압축과 문서화를 함께 다룬다"
     },
     {
       "id": "comparison",
-      "title": "9. 오래된 운영 보고서도 자동화와 수동 예외의 경계를 보여 줍니다"
+      "title": "9. 결제를 자동화해도 사람이 확인할 일이 남는다"
     },
     {
       "id": "limits",
-      "title": "10. 거래가 맞아도 결제 실패와 보고 오류는 따로 남습니다"
+      "title": "10. 결제가 끝나도 보고 오류가 남을 수 있다"
     }
   ],
       component: () => import("@/pages/articles/markets/derivatives/derivatives-trade-lifecycle-confirmation-settlement-and-reconciliation"),
     },
   {
       slug: "collateral-operations-margin-calls-disputes-and-substitution",
-      title: "호출액 5가 실제 담보가 되기까지: 대사·분쟁·교체·결제",
+      title: "담보 5를 요구한 뒤 실제 결제와 교체까지 확인한다",
       subcategory: "markets-derivatives",
       sections: [
     {
       "id": "overview",
-      "title": "1. 노출 12가 생겨도 담보 호출액은 계약 조건을 거쳐 5가 됩니다"
+      "title": "1. 노출 12에 계약 조건을 적용하면 추가 담보는 5다"
     },
     {
       "id": "black-box",
-      "title": "2. 노출·계약 조건·자산 가치·결제 상태를 따로 엽니다"
+      "title": "2. 담보 요구액을 정하려면 어떤 기록이 필요할까?"
     },
     {
       "id": "case",
-      "title": "3. 시장가 6인 채권도 10%를 깎으면 담보가치는 5.4입니다"
+      "title": "3. 시장가 6인 채권을 10% 할인하면 담보 가치는 5.4다"
     },
     {
       "id": "picture",
-      "title": "4. 계산·합의·배정·결제·대사가 하루 안에 이어집니다"
+      "title": "4. 담보를 배정한 뒤 실제 결제와 잔액을 확인한다"
     },
     {
       "id": "need",
-      "title": "5. 담보 교체는 새 자산을 받은 뒤 옛 자산을 돌려줘야 안전합니다"
+      "title": "5. 담보를 바꿀 때 어느 자산부터 넘길까?"
     },
     {
       "id": "names",
-      "title": "6. 담보 호출·할인 가치·교체 동시성에 이름을 붙입니다"
+      "title": "6. 담보 호출과 할인 가치, 교체 동시성을 구분한다"
     },
     {
       "id": "mechanism",
-      "title": "7. 호출액 5의 합의와 5.4 채권의 결제를 끝까지 따라갑니다"
+      "title": "7. 호출액 5를 합의하고 인정 가치 5.4인 채권을 결제한다"
     },
     {
       "id": "source",
-      "title": "8. ISDA 운영 지침은 호출 데이터와 응답 시간을 구체적으로 잇습니다"
+      "title": "8. ISDA는 담보 요청에 언제까지 답하도록 권할까?"
     },
     {
       "id": "comparison",
-      "title": "9. 개시증거금 대사와 변동증거금 대사는 계산 성질이 다릅니다"
+      "title": "9. 개시증거금과 변동증거금의 차이를 조사하는 방법"
     },
     {
       "id": "limits",
-      "title": "10. 담보가 충분해도 결제·보관·집중 위험은 남습니다"
+      "title": "10. 담보가 충분해도 결제와 보관, 집중 위험은 남는다"
     }
   ],
       component: () => import("@/pages/articles/markets/derivatives/collateral-operations-margin-calls-disputes-and-substitution"),
     },
   {
       slug: "derivatives-product-approval-target-market-and-post-sale-monitoring",
-      title: "수익 8보다 손실 40을 먼저 본다: 상품 승인·목표시장·사후 점검",
+      title: "상품을 승인하기 전에 이익 8과 손실 40을 비교한다",
       subcategory: "markets-derivatives",
       sections: [
     {
       "id": "overview",
-      "title": "1. 상품 승인은 수익식보다 누구에게 어떤 손실이 생기는지 먼저 묻습니다"
+      "title": "1. 이 상품은 누가 어떤 조건에서 손실을 볼까?"
     },
     {
       "id": "black-box",
-      "title": "2. 설계자·목표 고객·판매 채널·사후 자료의 네 칸을 엽니다"
+      "title": "2. 설계와 판매, 사후 점검은 누가 맡을까?"
     },
     {
       "id": "case",
-      "title": "3. 지수가 60이면 고객은 40을 잃지만 표시 수익은 8에 멈춥니다"
+      "title": "3. 지수가 60일 때 손실 40은 표시 수익 8의 다섯 배다"
     },
     {
       "id": "picture",
-      "title": "4. 아이디어가 고객 결과 자료를 거쳐 다시 승인표로 돌아옵니다"
+      "title": "4. 고객이 실제로 겪은 결과를 다음 심사에 반영한다"
     },
     {
       "id": "need",
-      "title": "5. 개별 고객 적합성만으로 상품 설계의 결함을 고칠 수 없습니다"
+      "title": "5. 상품 설계와 개별 고객의 적합성을 따로 판단한다"
     },
     {
       "id": "names",
-      "title": "6. 목표시장·반대시장·사후 검토에 이름을 붙입니다"
+      "title": "6. 목표시장과 반대시장을 정하고 판매 후 다시 검토한다"
     },
     {
       "id": "mechanism",
-      "title": "7. 손실 40 시나리오에서 판매 중단 판단까지 따라갑니다"
+      "title": "7. 손실 40을 가정해 심사한 상품은 언제 판매를 멈출까?"
     },
     {
       "id": "source",
-      "title": "8. FCA는 출시 전 승인과 중요한 사건 뒤의 재검토를 요구합니다"
+      "title": "8. 영국에서는 출시 전 승인과 위험 변화 후 검토를 요구한다"
     },
     {
       "id": "comparison",
-      "title": "9. 제조자와 판매자는 같은 고객을 다른 자료로 봅니다"
+      "title": "9. 제조자와 판매자는 서로 어떤 정보를 주고받을까?"
     },
     {
       "id": "limits",
-      "title": "10. 민원 8건은 경보이지 상품 결함의 자동 판정은 아닙니다"
+      "title": "10. 민원 8건이 모두 같은 원인 때문일까?"
     }
   ],
       component: () => import("@/pages/articles/markets/derivatives/derivatives-product-approval-target-market-and-post-sale-monitoring"),

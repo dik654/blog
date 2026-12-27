@@ -22,10 +22,10 @@ const WRONG_FAIL: readonly Holding[] = [BEFORE, { bond: false, cash: false, capt
 const SAFE_FAIL: readonly Holding[] = [BEFORE, { bond: true, cash: false, caption: "현금 결제 실패" }, { bond: true, cash: false, caption: "채권 반환 보류" }];
 
 const SCENES = [
-  { label: "교체 전", summary: "받은 쪽이 채권(인정 5.4)을 보유", shown: 1, fail: false, note: "받은 쪽은 시장가 6인 채권을 할인 가치 5.4로 인정해 들고 있습니다. 제공자는 이 채권을 되찾고 현금 5.4로 바꾸고 싶어 합니다." },
-  { label: "1단계에서 갈립니다", summary: "먼저 반환하면 이 몫이 0", shown: 2, fail: false, note: "옛 채권을 먼저 돌려주면 새 현금이 도착하기 전까지 이 몫을 덮던 담보가 받은 쪽 손에 없습니다. 반대로 현금부터 받으면 잠시 두 자산을 함께 들고 있습니다." },
-  { label: "2단계 뒤에는 같아 보입니다", summary: "두 순서 모두 현금 5.4", shown: 3, fail: false, note: "결제가 정상이면 두 순서 모두 현금 5.4로 끝납니다. 끝 상태는 같아도 중간에 무담보 구간이 있었는지가 다릅니다." },
-  { label: "현금 결제가 실패하면", summary: "먼저 반환한 쪽만 무담보", shown: 3, fail: true, note: "현금이 도착하지 않으면 채권을 먼저 돌려준 쪽은 채권이 덮던 몫을 담보 없이 떠안습니다. 새 담보를 받은 뒤 반환하기로 했다면 채권을 아직 들고 있습니다." },
+  { label: "교체 전", summary: "받은 쪽이 채권(인정 5.4)을 보유", shown: 1, fail: false, note: "받은 쪽은 시장가 6인 채권을 할인 가치 5.4로 인정해 들고 있다. 제공자는 이 채권을 되찾고 현금 5.4로 바꾸고 싶어 한다." },
+  { label: "1단계에서 갈린다", summary: "먼저 반환하면 이 몫이 0", shown: 2, fail: false, note: "옛 채권을 먼저 돌려주면 새 현금이 도착하기 전까지 이 금액을 보전할 담보가 없다. 반대로 현금부터 받으면 잠시 두 자산을 함께 들고 있다." },
+  { label: "2단계 뒤에는 같아 보인다", summary: "두 순서 모두 현금 5.4", shown: 3, fail: false, note: "결제가 정상이면 두 순서 모두 현금 5.4로 끝난다. 차이는 교체 도중에 담보가 비는 시간이 있었는지다." },
+  { label: "현금 결제가 실패하면", summary: "먼저 반환한 쪽만 무담보", shown: 3, fail: true, note: "현금이 도착하지 않으면 채권을 먼저 돌려준 쪽은 채권이 덮던 몫을 담보 없이 떠안는다. 새 담보를 받은 뒤 반환하기로 했다면 채권을 아직 들고 있다." },
 ] as const;
 
 function Slot({ holding, visible }: { holding: Holding; visible: boolean }) {
@@ -67,8 +67,8 @@ export default function SubstitutionOrderViz() {
   return (
     <SceneShell
       eyebrow="담보 교체 순서"
-      title="옛 채권을 언제 돌려주느냐가 무담보 구간을 만듭니다"
-      description="칸 하나가 한 시점에서 받은 쪽이 교체 대상 몫으로 들고 있는 담보이고, 막대 높이는 인정 가치입니다. 그 전에 받아 둔 담보 5는 그대로라 그리지 않았습니다. 주황 점선은 이 채권이 채우던 호출액 5입니다."
+      title="새 현금을 받기 전에 채권을 돌려주면 담보가 빈다"
+      description="칸 하나가 한 시점에서 받은 쪽이 교체 대상 몫으로 들고 있는 담보이고, 막대 높이는 인정 가치다. 그 전에 받아 둔 담보 5는 그대로라 그리지 않았다. 주황 점선은 이 채권이 채우던 호출액 5이다."
       ariaLabel="담보 교체 때 옛 채권을 먼저 반환하는 순서와 새 현금을 먼저 받는 순서의 보유 담보 비교"
       scenes={SCENES}
       render={(active) => {

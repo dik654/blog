@@ -22,10 +22,10 @@ const WRONG: readonly Cell[] = [
 ];
 
 const SCENES = [
-  { label: "입력 한 칸이 다릅니다", summary: "3.05 − 3.00 = 0.05", rows: 2, fixed: false, years: false, note: "명목 100에 A는 3.00%, B는 3.05%를 적었습니다. 연 고정액은 100×3.00%=3.00과 100×3.05%=3.05로 갈라지고 0.05가 남습니다." },
-  { label: "확인에서 못 고치면", summary: "평가·증거금·지급까지 갈라짐", rows: 5, fixed: false, years: false, note: "같은 입력에서 계산하는 현재가치, 변동증거금, 실제 지급일의 결제 지시가 모두 다른 숫자가 됩니다. 이 글은 각 금액을 계산하지 않으므로 어느 쪽이 얼마나 다른지는 적지 않았습니다." },
-  { label: "해마다 반복됩니다", summary: `0.05 × ${YEARS}년 = ${CUMULATIVE[YEARS - 1].toFixed(2)}`, rows: 5, fixed: false, years: true, note: "고정금리 차이는 지급일마다 다시 나타납니다. 남은 기간을 5년으로 놓으면(가정) 한 거래에서만 0.05가 다섯 번 쌓입니다. 거래 수가 늘면 같은 차이가 그만큼 반복됩니다." },
-  { label: "확인 단계에서 고치면", summary: "양쪽 3.00 · 이후 계산 일치", rows: 5, fixed: true, years: false, note: "체결 직후 확인에서 합의값 3.00%로 맞추면 뒤에 이어지는 평가·증거금·결제 지시가 같은 입력에서 출발합니다." },
+  { label: "입력 한 칸이 다르다", summary: "3.05 − 3.00 = 0.05", rows: 2, fixed: false, years: false, note: "명목 100에 A는 3.00%, B는 3.05%를 적었다. 연 고정액은 100×3.00%=3.00과 100×3.05%=3.05로 갈라지고 0.05가 남는다." },
+  { label: "확인에서 못 고치면", summary: "평가·증거금·지급까지 갈라짐", rows: 5, fixed: false, years: false, note: "같은 입력에서 계산하는 현재가치, 변동증거금, 실제 지급일의 결제 지시가 모두 다른 숫자가 된다. 구체적인 차이는 평가와 담보 조건에 따라 달라져 여기서는 금액을 표시하지 않았다." },
+  { label: "해마다 반복된다", summary: `0.05 × ${YEARS}년 = ${CUMULATIVE[YEARS - 1].toFixed(2)}`, rows: 5, fixed: false, years: true, note: "고정금리 차이는 지급일마다 다시 나타난다. 남은 기간을 5년으로 놓으면(가정) 한 거래에서만 0.05가 다섯 번 쌓인다. 거래 수가 늘면 같은 차이가 그만큼 반복된다." },
+  { label: "확인 단계에서 고치면", summary: "양쪽 3.00 · 이후 계산 일치", rows: 5, fixed: true, years: false, note: "체결 직후 확인에서 합의값 3.00%로 맞추면 뒤에 이어지는 평가·증거금·결제 지시가 같은 입력에서 출발한다." },
 ] as const;
 
 function cellFor(row: number, fixed: boolean): Cell {
@@ -38,8 +38,8 @@ export default function ErrorSpreadViz() {
   return (
     <SceneShell
       eyebrow="5bp 오류가 번지는 길"
-      title="금리 한 칸의 차이가 뒤의 모든 금액으로 번집니다"
-      description="아래 네 줄은 모두 맨 위 고정금리 입력에서 출발하는 계산이라, 그 한 칸이 다르면 함께 달라집니다. 명목 100과 3.00%·3.05%는 글의 설명용 숫자입니다."
+      title="금리가 다르면 평가액과 증거금, 지급액이 달라질 수 있다"
+      description="아래 네 줄은 모두 맨 위 고정금리 입력에서 출발하는 계산이라, 그 한 칸이 다르면 함께 달라진다. 명목 100과 3.00%·3.05%는 글의 설명용 숫자다."
       ariaLabel="A 장부 3.00퍼센트와 B 장부 3.05퍼센트의 차이가 연 고정액, 현재가치, 변동증거금, 결제 지시로 번지고 해마다 반복되는 과정"
       scenes={SCENES}
       render={(active) => {

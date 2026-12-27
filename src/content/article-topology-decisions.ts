@@ -3637,72 +3637,72 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "markets/bank-irrbb-alm-and-derivatives-hedging": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "은행 장부의 금리 위험은 EVE와 NII를 함께 측정하고 갭·베이시스·옵션 위험을 찾아 ALCO가 조달과 파생상품 헤지를 함께 조정해야 합니다.",
-    "sharedGate": "대출 100·예금 80에서 NII 감소 0.8을 계산하고 EVE와 NII, 고객 FP와 은행 ALM을 구분합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "같은 금리 변동을 은행의 이자이익과 순자산의 경제가치 두 측면에서 본다. 예금 비용과 스왑 현금흐름을 먼저 계산해야 두 값의 차이를 해석할 수 있다.",
+    "sharedGate": "이자비용 증가분 0.8의 부호와 재산정 시점, 이익을 관찰한 기간과 현재가치의 기준일을 확인한다."
   },
   "markets/hedge-accounting-designation-effectiveness-and-rebalancing": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "헤지회계는 경제적 헤지를 자동 반영하는 장치가 아니라 시작 시 지정·문서화하고 효과를 계속 평가하며 위험관리 목적이 유지될 때 비율을 재조정하는 절차입니다.",
-    "sharedGate": "100억 차입·80억 스왑의 80% 지정과 차입 50억 뒤 160% 불일치를 계산하고 경제적 헤지와 회계 표시를 구분합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "차입 100억 원 중 80억 원을 지정하고 스왑과 연결한 뒤 기록과 재조정이 필요한 경우를 따라간다. 같은 사례에서 위험관리 목적과 회계상 판단을 함께 확인한다.",
+    "sharedGate": "차입 중 지정한 80%와 헤지 수단과 대상 사이의 비율을 구분하고 지정일과 재조정 근거를 확인한다."
   },
   "markets/derivatives-tax-character-timing-and-jurisdiction": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "파생상품 세금은 세율보다 먼저 납세자와 계약의 소득 성격, 실현·연말평가 시점, 손익 통산 범위와 거주지 관할을 차례로 확인해야 합니다.",
-    "sharedGate": "12−5=7과 Section 1256의 10→6+4를 계산하고 계약 범위·연도·거주지 확인 전에는 실제 세액으로 쓰지 않습니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "한 계약의 체결과 손익 인식에서 신고까지 따라가며 관할이 달라질 때 과세 기준과 시점을 비교한다.",
+    "sharedGate": "거주지와 상품 분류, 귀속 시기, 국세와 지방세의 신고 기한을 각 근거에 맞춰 따로 확인한다."
   },
   "markets/derivatives-market-abuse-position-limits-and-surveillance": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "파생상품 시장질서는 관련 계좌의 포지션을 합산하고 선의의 헤지 예외를 문서로 확인하며 주문·포지션·현물 자료를 조사해 경보와 위반 판정을 구분해야 합니다.",
-    "sharedGate": "400+200=600과 한도 500의 초과 100을 계산하고 헤지 예외, 감시 경보와 법적 위반을 각각 구분합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "관련 계좌의 600계약을 어디까지 합산하는지 정한 뒤 적용할 한도와 헤지 예외를 같은 사례에서 비교한다.",
+    "sharedGate": "계좌 간 관계와 기준일, 합산 단위, 예외가 적용되는 조건과 근거를 분리해 확인한다."
   },
   "markets/derivatives-aml-kyc-and-suspicious-transaction-monitoring": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "파생상품 AML은 고객·실소유자와 예상 거래를 확인한 뒤 입출금·주문·손익을 한 사건으로 연결하고 경보·조사·STR 결정을 서로 다른 책임 단계로 남겨야 합니다.",
-    "sharedGate": "100·1,000·20·980의 자금 경로를 잇고 큰 금액 경보, 조사 사건, 합리적 의심과 STR 제출을 구분합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "입금액 1,000의 출처와 거래 목적을 확인하고 경보를 검토한 뒤 보고 여부를 판단하는 과정이다. 같은 고객과 거래에 대한 검토 근거를 이어서 본다.",
+    "sharedGate": "고객확인과 경보 판단, 보고 여부를 구분하고 지침의 관할과 확인 시점을 밝힌다."
   },
   "markets/derivatives-complaints-dispute-resolution-and-evidence": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "파생상품 분쟁은 손실 결과나 서명 하나로 판단하지 않고 판매·체결·가격·증거금·통지 기록을 시간순으로 묶어 책임과 손해를 가린 뒤 계약 관할의 구제 경로로 이어야 합니다.",
-    "sharedGate": "100−30=70과 필요액 80의 부족 10을 계산하고 손실 결과, 고객 서명, 절차 준수와 인과관계를 따로 판단합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "손실 30을 놓고 판매 당시의 설명과 주문, 증거금, 청산 내역을 같은 시간 순서로 살핀다. 분쟁의 쟁점은 단계별로 보존한 자료에 달려 있다.",
+    "sharedGate": "거래 손익과 부족액을 구분하고 판단에 사용한 자료의 작성 시점과 검토 주체를 확인한다."
   },
   "markets/uncleared-initial-margin-simm-and-model-governance": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "비청산 개시증거금은 현재 평가손실이 아니라 상대방 부도 뒤 계약을 닫고 바꾸는 동안의 잠재 미래 노출을 막으며, 공통 SIMM을 써도 범위·민감도·버전·보정·승인과 분리 보관을 계속 통제해야 합니다.",
-    "sharedGate": "가중 민감도 6과 4, 상관 0.25에서 √(6²+4²+2×0.25×6×4)=8을 구하고 현재 노출 2.5와 나눕니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "한 비청산 거래에서 상대방 부도 뒤 부담할 추가 손실을 추정하고 개시증거금을 정한다. 모형 검토에서 실제 담보 결제까지 같은 계약을 따른다.",
+    "sharedGate": "변동증거금과 개시증거금, 적용 기준과 모형 버전, 실제 맡긴 금액과 남은 위험을 구분한다."
   },
   "markets/derivatives-trade-lifecycle-confirmation-settlement-and-reconciliation": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "파생상품 거래는 체결 뒤 경제·법률조건을 확인하고 평가·담보·지급을 처리하며 상대방 장부와 주기적으로 대사해 수정·결제·보고 예외를 만기까지 해결해야 완전한 운영 기록이 됩니다.",
-    "sharedGate": "명목 100에서 3.00%와 3.05%를 각각 계산해 연 지급액 3.00과 3.05, 차이 0.05를 찾습니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "스왑의 금리 차이 5bp를 두 장부에서 고친 다음 실제 입금 내역과 보고 상태가 맞는지 확인한다. 체결부터 결제 후 점검까지 거래 식별자를 유지한다.",
+    "sharedGate": "계약 확인과 장부 대사, 지급 지시, 입금 확인, 결제의 법적 완결과 보고를 구별한다."
   },
   "markets/collateral-operations-margin-calls-disputes-and-substitution": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "담보 운영은 계약식으로 호출액을 구한 뒤 양쪽 자료를 맞추고 적격 자산의 할인 가치를 확인해 실제 결제하며, 분쟁 합의분과 교체 자산을 무담보 틈 없이 처리해야 신용보호가 됩니다.",
-    "sharedGate": "노출 12−문턱 2−기존 담보 5=호출액 5를 구하고, 시장가 6 채권의 10% 할인 가치 5.4를 계산합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "담보 5를 요청한 다음 합의와 결제, 보관과 교체가 어떻게 이어지는지 한 거래의 기록으로 확인한다.",
+    "sharedGate": "요청 금액과 인정 가치, 분쟁이 없는 몫, 결제 시각과 실제 보관 기록을 대조한다."
   },
   "markets/derivatives-product-approval-target-market-and-post-sale-monitoring": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "파생상품 지배구조는 지급식과 나쁜 고객 결과를 출시 전에 시험해 목표·반대시장과 유통 채널을 정하고, 실제 판매·손실·민원 자료가 가정을 벗어나면 설명·채널·판매 여부를 다시 결정하는 생애주기 통제입니다.",
-    "sharedGate": "원금 100이 조건 충족 때 108로 늘어 이익 8, 지수 60의 나쁜 경로에서 손실 40이 되는 비대칭을 비교합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "이익 8과 손실 40을 가정한 같은 상품을 심사해 적합한 고객 범위를 정한다. 판매 뒤에 들어온 민원은 처음 정한 조건을 다시 살피는 자료다.",
+    "sharedGate": "제조자와 판매자의 확인 범위, 적용한 기준의 시점, 민원 건수와 원인 판단을 구분한다."
   },
   "markets/multi-asset-options-correlation-and-rare-event-simulation": {
     "action": "keep",
@@ -4693,29 +4693,29 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "business/tips-program-flow": {
     action: "keep",
     status: "reviewed",
-    reviewedAt: "2026-12-12",
+    reviewedAt: "2026-12-28",
     rationale:
-      "정부 연구비 8억 원을 받으면 회사에 무엇이 생기는가라는 질문 하나를 투자, 추천, 평가, 협약, 정산, 기술료 순서로 따라가는 글이다. 지분표, 다섯 개의 문, 2년 장부, 원문, 점검표가 같은 회사와 같은 숫자를 쓰므로 나누면 사례를 다시 세워야 한다.",
+      "한 회사가 민간 투자금 2억 원과 연구비 8억 원을 받는 과정을 한 번에 따라간다. 출자와 출연에 따라 지분과 사용할 수 있는 자금이 달라진다.",
     sharedGate:
-      "본문·Viz·연습문제가 900,000주, 18억 원·2억 원 → 2,000원·100,000주·10%/90%, 8억 원 → 0%와 28.6%/64.3%, 10.67억·2.67억·0.27억 원, 30.8%, 2,300만 원, 1,500만·8,000만 원을 같은 값으로 쓰는지로 판정한다.",
+      "공고의 신청 자격과 협약 조건, 투자 전에 정한 지분, 탈락했을 때 남는 계약을 구분한다.",
   },
   "business/equity-round-dilution": {
     action: "keep",
     status: "reviewed",
-    reviewedAt: "2026-12-12",
+    reviewedAt: "2026-12-28",
     rationale:
-      "투자 20억 원을 받으면 지분표가 어떻게 바뀌는가라는 질문 하나를 한 라운드의 가격 계산, 돈의 모양, 매각 대금 순서, 직원 몫 풀, 원문, 마감 점검표 순서로 따라가는 글이다. 모든 절이 같은 1,000,000주 회사와 80억 원·20억 원을 쓰므로 나누면 사례를 다시 세워야 한다.",
+      "20억 원이 회사로 들어오는 신주와 기존 주주에게 가는 구주를 같은 지분표에서 비교한다. 주식 수를 계산한 뒤 돈의 귀속을 확인해야 희석의 의미를 알 수 있다.",
     sharedGate:
-      "본문·Viz·연습문제가 1,000,000주, 80억 원·20억 원 → 8,000원·250,000주·100억 원·20%, 창업자 36%·엔젤 8%, 구주 25%·현금 0원, 3억 원 → 4,000원·6,400원·75,000주, 60억 원 → 20억 원·18억 원, 150억 원 → 30억 원·54억 원, 갈림점 100억 원, 풀 142,857주·7,000원·285,714주·31.5%·70억 원, 63% → 약 42.8%를 같은 값으로 쓰는지로 판정한다.",
+      "투자 전후 기업가치와 주식 수, 주주별 보유 비율을 같은 시점에 대조한다.",
   },
   "business/investment-terms-stock-options": {
     action: "keep",
     status: "reviewed",
-    reviewedAt: "2026-12-12",
+    reviewedAt: "2026-12-28",
     rationale:
-      "투자를 받은 회사가 계약서와 스톡옵션 때문에 무엇을 할 수 없고 무엇을 치르는가라는 질문 하나를 같은 지분표(창업팀 80%, 투자자 20%)로 따라가는 글이다. 조항의 이유, 법의 선, 스톡옵션과 베스팅이 모두 동의권과 지분표로 이어져 나누면 사례를 다시 세워야 한다.",
+      "투자자의 동의권과 직원에게 주는 스톡옵션을 같은 투자 계약의 승인 순서와 연결한다. 계약 조건에서 권리가 생기는 때와 실제 지급의 차이까지 이어진다.",
     sharedGate:
-      "본문·Viz·연습문제가 800,000주·200,000주·10,000원, 26.45억·6.45억·2억·28.45억 원, 8,000원·100,000주 → 250,000주·69.6%와 약 9,818원·약 203,704주·72.5%·72.7%, 20,000주·2억·4억·비과세 2억·1.96%, 250,000주 할인 한도, 150,000주·250,000주·2,500만 원·65%를 같은 값으로 쓰는지로 판정한다.",
+      "주주총회와 후속 승인, 전환가와 주식 수를 확인하고 중간값 반올림을 최종 주식 수 계산과 구별한다.",
   },
   "business/government-rnd-consortium-vouchers": {
     action: "keep",
@@ -5864,12 +5864,12 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "business/b2b-contract-to-cash": "b90d22229d85f633",
   "business/corporate-governance-filings": "e5b3ba67be253b2c",
   "business/corporate-tax-calendar-credits": "715b7472c9a7eb71",
-  "business/equity-round-dilution": "121034b3c8e01f5f",
+  "business/equity-round-dilution": "9b882aacfb858edd",
   "business/government-rnd-consortium-vouchers": "6ea8a6936b32744b",
-  "business/investment-terms-stock-options": "252462a195324d94",
+  "business/investment-terms-stock-options": "f23ca12987bad71e",
   "business/policy-finance-runway": "a99e2276a48c77d7",
   "business/public-procurement-flow": "04e5e14f4839f769",
-  "business/tips-program-flow": "43528e8a7dd9d175",
+  "business/tips-program-flow": "b1a5054efb6b14a7",
   "cloud/ai-security-operations": "80cd8cb00b89316d",
   "cloud/aiops-incident-automation": "64e36458a296b56d",
   "cloud/deploy-change-management": "51b82a1face34e4c",
@@ -6502,16 +6502,16 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
 "markets/local-stochastic-volatility-jumps-and-calibration":"c49d60e78e9ccc57",
 "markets/monte-carlo-path-dependent-pricing-and-variance-reduction":"30833b8f08aaf002",
 "markets/short-rate-hjm-and-interest-rate-model-risk":"caf87ab3119743c1",
-"markets/bank-irrbb-alm-and-derivatives-hedging":"8d1c105df23b656d",
-"markets/hedge-accounting-designation-effectiveness-and-rebalancing":"df06bd587a361041",
-"markets/derivatives-tax-character-timing-and-jurisdiction":"c9a3d2a1e1be27bb",
-"markets/derivatives-market-abuse-position-limits-and-surveillance":"6356fe11928210dc",
-"markets/derivatives-aml-kyc-and-suspicious-transaction-monitoring":"8790fb0e723d53c9",
-"markets/derivatives-complaints-dispute-resolution-and-evidence":"f51171cf0eb26bf1",
-"markets/uncleared-initial-margin-simm-and-model-governance":"f144bbbf8140d800",
-"markets/derivatives-trade-lifecycle-confirmation-settlement-and-reconciliation":"5858d04536152b15",
-"markets/collateral-operations-margin-calls-disputes-and-substitution":"01fccf50ec1644d8",
-"markets/derivatives-product-approval-target-market-and-post-sale-monitoring":"a8111e82a50a1ad6",
+"markets/bank-irrbb-alm-and-derivatives-hedging":"b3e1d3b7b05e2249",
+"markets/hedge-accounting-designation-effectiveness-and-rebalancing":"629dda30a3469089",
+"markets/derivatives-tax-character-timing-and-jurisdiction":"719db30677559e09",
+"markets/derivatives-market-abuse-position-limits-and-surveillance":"bcc5802a0978b503",
+"markets/derivatives-aml-kyc-and-suspicious-transaction-monitoring":"7acb8e3977110b42",
+"markets/derivatives-complaints-dispute-resolution-and-evidence":"ab5b0bf19e3c285c",
+"markets/uncleared-initial-margin-simm-and-model-governance":"e520d039b7e7af38",
+"markets/derivatives-trade-lifecycle-confirmation-settlement-and-reconciliation":"7d12786e96ccc9e2",
+"markets/collateral-operations-margin-calls-disputes-and-substitution":"cf836a4b30103b08",
+"markets/derivatives-product-approval-target-market-and-post-sale-monitoring":"577ae34ca9808ad9",
 "markets/multi-asset-options-correlation-and-rare-event-simulation":"db711aef393a2083",
 "markets/canada-hong-kong-switzerland-retail-derivatives-and-market-rules":"48f4177c48679a32",
 "markets/krx-derivatives-contract-orders-and-daily-settlement":"49abc8a7a5119fc0",

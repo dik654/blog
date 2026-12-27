@@ -12,10 +12,10 @@ const CALL = EXPOSURE - THRESHOLD - HELD;
 const MTA = 1;
 
 const SCENES = [
-  { label: "평가상 노출 12", summary: "상대방이 부도나면 잃을 수 있는 평가액", shown: 1, note: "상계 묶음 전체의 현재 노출이 12입니다. 이 숫자가 그대로 송금액이 되지는 않고, 계약 조건을 차례로 거칩니다." },
-  { label: "문턱 2를 뺍니다", summary: "12 − 2", shown: 2, note: "문턱은 계약상 담보 없이 허용하기로 한 노출입니다. 노출 가운데 2까지는 담보를 요구하지 않습니다." },
-  { label: "이미 받은 담보 5를 뺍니다", summary: "12 − 2 − 5 = 5", shown: 3, note: "이미 받아 둔 담보 5가 노출의 다른 부분을 덮고 있으므로 다시 요구하지 않습니다. 남은 빈칸이 추가 필요액 5입니다." },
-  { label: "최소이체금액 1과 비교", summary: "5 ≥ 1 → 호출을 보냅니다", shown: 4, note: "최소이체금액은 이보다 작은 금액은 옮기지 않기로 정한 하한입니다. 추가 필요액 5가 1 이상이므로 이 호출은 실제로 보낼 대상입니다." },
+  { label: "평가상 노출 12", summary: "상대방이 부도나면 잃을 수 있는 평가액", shown: 1, note: "상계 묶음 전체의 현재 노출이 12이다. 이 숫자가 그대로 송금액이 되지는 않고, 계약 조건을 차례로 거친다." },
+  { label: "문턱 2를 뺀다", summary: "12 − 2", shown: 2, note: "문턱은 계약상 담보 없이 허용하기로 한 노출이다. 노출 가운데 2까지는 담보를 요구하지 않는다." },
+  { label: "이미 받은 담보 5를 뺀다", summary: "12 − 2 − 5 = 5", shown: 3, note: "이미 받아 둔 담보 5가 노출의 다른 부분을 덮고 있으므로 다시 요구하지 않는다. 남은 빈칸이 추가 필요액 5이다." },
+  { label: "최소이체금액 1과 비교", summary: "5 ≥ 1 → 호출을 보낸다", shown: 4, note: "최소이체금액은 담보를 옮기기로 한 최소 금액이다. 추가 필요액 5가 1 이상이므로 이 호출은 실제로 보낼 대상이다." },
 ] as const;
 
 const pct = (value: number) => `${(value / EXPOSURE) * 100}%`;
@@ -24,8 +24,8 @@ export default function MarginCallWaterfallViz() {
   return (
     <SceneShell
       eyebrow="담보 호출 계산"
-      title="노출 12가 호출액 5가 되기까지"
-      description="막대 전체가 평가상 노출 12입니다. 위에서 아래로 계약 조건을 하나씩 빼며 남는 칸을 봅니다."
+      title="노출 12에서 추가 담보 5를 구한다"
+      description="막대 전체가 평가상 노출 12이다. 위에서 아래로 계약 조건을 하나씩 빼며 남는 칸을 본다."
       ariaLabel="노출 12에서 문턱 2와 기존 담보 5를 빼 호출액 5를 구하고 최소이체금액 1과 비교하는 과정"
       scenes={SCENES}
       render={(active) => {
@@ -71,7 +71,7 @@ export default function MarginCallWaterfallViz() {
               <span className="text-right font-mono font-bold">{shown >= 3 ? CALL : "?"}</span>
               <span />
               <span className="text-xs" style={{ color: "#b45309", opacity: shown >= 4 ? 1 : 0 }}>
-                점선 = 최소이체금액 {MTA} · 막대가 점선을 넘으면 보냅니다
+                점선 = 최소이체금액 {MTA} · 막대가 점선을 넘으면 보낸다
               </span>
               <span />
             </div>

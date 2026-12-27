@@ -11,10 +11,10 @@ const ISSUES = ["가격이 이상했다", "알림을 못 받았다"] as const;
 const OWNERS = ["판매", "가격", "증거금", "통지"] as const;
 
 const SCENES = [
-  { label: "쟁점별로 나눠 접수", summary: "주장 2개 · 원본 로그 보존", note: "1절의 고객 주장 두 가지를 하나의 불만으로 뭉치지 않고 쟁점별로 접수합니다. 조사가 끝나기 전에 원본 로그가 지워지거나 바뀌지 않도록 보존부터 걸어 둡니다." },
-  { label: "담당자 자료 → 독립 담당자", summary: "자료 4곳 → 비교 1곳", note: "판매, 가격, 증거금, 통지 담당자가 각자 자료를 내고, 독립된 민원 담당자가 약관·법규와 실제 시간줄을 나란히 비교합니다." },
-  { label: "최종 답변에 적는 것", summary: "근거 · 인정/거절 · 보상 · 외부 경로", note: "판단과 계산 근거(70 − 80 = −10), 쟁점별로 인정하거나 거절한 항목, 보상액, 외부 구제기관과 기한을 적습니다. 어느 쟁점이 인정될지는 조사 결과에 달려 있어 여기서는 정하지 않았습니다." },
-  { label: "반복된 원인인가", summary: "예 → 같은 계좌·시스템까지", note: "같은 원인이 반복됐다면 고객 한 명의 보상에서 끝내지 않고 같은 원인에 걸린 계좌와 시스템을 찾아 고칩니다. 고객 답변과 내부 통제가 같은 조사 결과에서 나옵니다." },
+  { label: "쟁점별로 나눠 접수", summary: "주장 2개 · 원본 로그 보존", note: "1절의 고객 주장 두 가지를 하나의 불만으로 뭉치지 않고 쟁점별로 접수한다. 조사가 끝나기 전에 원본 로그가 지워지거나 바뀌지 않도록 먼저 원본을 보존한다." },
+  { label: "담당자 자료 → 독립 담당자", summary: "자료 4곳 → 비교 1곳", note: "판매, 가격, 증거금, 통지 담당자가 각자 자료를 내고, 독립된 민원 담당자가 약관·법규와 실제 사건 경과을 나란히 비교한다." },
+  { label: "최종 답변에 적는 것", summary: "근거 · 인정/거절 · 보상 · 외부 경로", note: "판단과 계산 근거(70 − 80 = −10), 쟁점별로 인정하거나 거절한 항목, 보상액, 외부 구제기관과 기한을 적는다. 어느 쟁점이 인정될지는 조사 결과에 달려 있어 여기서는 정하지 않았다." },
+  { label: "반복된 원인인가", summary: "예 → 같은 계좌·시스템까지", note: "같은 원인이 반복됐다면 고객 한 명의 보상에서 끝내지 않고 같은 문제가 생긴 계좌와 시스템을 찾아 고친다. 고객 답변과 내부 통제가 같은 조사 결과에서 나온다." },
 ] as const;
 
 function Box({ title, children, on = false, dashed = false }: { title: string; children?: ReactNode; on?: boolean; dashed?: boolean }) {
@@ -66,7 +66,7 @@ function Review() {
         <div className="mt-1 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 text-xs leading-5">
           <span className="rounded border border-[#cbd5e1] px-2 py-1 text-center">약관 · 법규</span>
           <span className="font-mono" style={{ color: ACCENT }}>↔</span>
-          <span className="rounded border border-[#cbd5e1] px-2 py-1 text-center">실제 시간줄</span>
+          <span className="rounded border border-[#cbd5e1] px-2 py-1 text-center">실제 사건 경과</span>
         </div>
       </Box>
     </div>
@@ -92,7 +92,7 @@ function Answer() {
           </li>
         ))}
       </ul>
-      <p className="mt-2 text-[11px] leading-5 text-muted-foreground">외부 경로의 관할과 기한은 국가·상품·계약 법인에 따라 달라집니다.</p>
+      <p className="mt-2 text-[11px] leading-5 text-muted-foreground">외부 경로의 관할과 기한은 국가·상품·계약 법인에 따라 달라진다.</p>
     </div>
   );
 }
@@ -118,8 +118,8 @@ export default function ComplaintHandlingViz() {
   return (
     <SceneShell
       eyebrow="민원 처리 경로"
-      title="부족액 10 사건이 접수에서 재발 방지까지 가는 길"
-      description="1·3절의 사례를 이 절의 순서대로 따라갑니다. 고객 주장 두 가지는 1절에서 가져왔고, 어느 쪽이 인정될지는 정하지 않았습니다."
+      title="부족액 10에 관한 민원을 처리하는 과정"
+      description="1·3절의 사례를 이 절의 순서대로 따라간다. 고객 주장 두 가지는 1절에서 가져왔고, 어느 쪽이 인정될지는 정하지 않았다."
       ariaLabel="쟁점별 접수와 보존, 담당자 자료와 독립 검토, 최종 답변 항목, 반복 원인 분기를 차례로 보이는 장면"
       scenes={SCENES}
       render={(active) => {

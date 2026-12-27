@@ -99,4 +99,43 @@ export const BUSINESS_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>> =
       { target: "limits" },
     ],
   },
+  "equity-round-dilution": {
+    scenes: [
+      { target: "overview" },
+      { target: "black-box" },
+      { target: "small-case" },
+      { target: "why-two" },
+      { target: "names" },
+      { target: "trace" },
+      { target: "source" },
+      { target: "operations" },
+      { target: "limits" },
+    ],
+  },
+  "tips-program-flow": {
+    scenes: [
+      { target: "overview" },
+      { target: "black-box" },
+      { target: "small-case" },
+      { target: "why-two" },
+      { target: "names" },
+      { target: "trace" },
+      { target: "source" },
+      { target: "operations" },
+      { target: "limits" },
+    ],
+  },
+  "investment-terms-stock-options": {
+    scenes: [
+      { target: "overview" },
+      { target: "black-box" },
+      { target: "small-case" },
+      { target: "why-two" },
+      { target: "names" },
+      { target: "trace" },
+      { target: "source" },
+      { target: "operations" },
+      { target: "limits" },
+    ],
+  },
 };

@@ -12,10 +12,10 @@ const COLS = 20;
 const ROWS = SOLD / COLS;
 
 const SCENES = [
-  { label: "예상: 200명 중 2명", summary: `${EXPECTED} ÷ ${SOLD} = 1%`, note: "출시 전에는 같은 조건을 잘못 이해해 민원을 낼 고객을 200명 중 2명으로 예상했다고 놓습니다. 칸 하나가 고객 한 명입니다." },
-  { label: "실제: 8명", summary: `${ACTUAL} ÷ ${SOLD} = 4% · 예상의 ${ACTUAL / EXPECTED}배`, note: "실제 민원은 8명으로 예상보다 6명 많습니다. 이 차이가 원인 조사를 시작하게 합니다." },
-  { label: "8건은 경보입니다", summary: "원인 후보를 비교 자료로 가립니다", note: "민원 증가는 설명 실패, 잘못된 대상 판매, 시장 급변이나 단순 문의 증가에서도 생길 수 있습니다. 판매량, 고객 유형, 손실 원인과 이전 기간을 함께 비교합니다." },
-  { label: "행동은 자료에 맞춰", summary: "자동으로 하나를 고르지 않음", note: "설명 수정, 채널 제한, 신규 판매 중단과 기존 고객 안내 가운데 무엇을 할지는 조사 자료에 맞춰 결정합니다. 민원 8건이 상품 결함의 자동 판정은 아닙니다." },
+  { label: "예상: 200명 중 2명", summary: `${EXPECTED} ÷ ${SOLD} = 1%`, note: "출시 전에는 같은 조건을 잘못 이해해 민원을 낼 고객을 200명 중 2명으로 예상했다고 하자. 칸 하나가 고객 한 명이다." },
+  { label: "실제: 8명", summary: `${ACTUAL} ÷ ${SOLD} = 4% · 예상의 ${ACTUAL / EXPECTED}배`, note: "실제로 민원을 낸 고객은 8명으로 예상보다 6명 많다. 이 차이가 원인 조사를 시작하게 한다." },
+  { label: "8건은 경보인다", summary: "원인 후보를 비교 자료로 가린다", note: "민원 증가는 설명 실패, 잘못된 대상 판매, 시장 급변이나 단순 문의 증가에서도 생길 수 있다. 판매량, 고객 유형, 손실 원인과 이전 기간을 함께 비교한다." },
+  { label: "조사 결과에 따른 조치", summary: "상황에 맞춰 조치 결정", note: "설명 수정, 채널 제한, 신규 판매 중단과 기존 고객 안내 가운데 무엇을 할지는 조사 자료에 맞춰 결정한다. 민원 8건만으로 상품 결함을 단정할 수는 없다." },
 ] as const;
 
 const CAUSES = ["설명 실패", "잘못된 대상 판매", "시장 급변", "단순 문의 증가"] as const;
@@ -26,21 +26,21 @@ const CELL = 15;
 const GAP = 2;
 const W = COLS * (CELL + GAP) - GAP;
 const H = ROWS * (CELL + GAP) - GAP;
-/** 민원 칸 위치(가정): 실제 고객 순서를 뜻하지 않고 흩어 놓기만 했습니다. */
+/** 민원 칸 위치(가정): 실제 고객 순서를 뜻하지 않고 흩어 놓기만 했다. */
 const MARKED: readonly number[] = [23, 57, 88, 104, 131, 146, 172, 195];
 
 export default function ComplaintAlertViz() {
   return (
     <SceneShell
       eyebrow="사후 검토"
-      title="민원 2명 예상이 8명이 되면 조사가 시작됩니다"
-      description="사후 검토는 실제 판매·손실·민원 자료가 승인 때의 가정에서 벗어났는지 확인하고 행동하는 절차입니다. 칸 하나가 판매된 고객 한 명이며, 민원 칸의 위치는 흩어 놓은 예시입니다(가정)."
+      title="민원을 낼 고객을 2명으로 예상했는데 8명이었다"
+      description="사후 검토는 실제 판매·손실·민원 자료가 승인 때의 가정에서 벗어났는지 확인하고 행동하는 절차이다. 칸 하나가 상품을 산 고객 한 명이며, 민원 칸의 위치는 흩어 놓은 예시이다(가정)."
       ariaLabel="판매 200명 중 민원 예상 2명과 실제 8명, 원인 후보와 행동 선택지"
       scenes={SCENES}
       render={(active) => {
         const shown = active === 0 ? EXPECTED : ACTUAL;
         const marked = new Set(MARKED.slice(0, shown));
-        /** 예상했던 2칸은 계속 주황, 실제로 더 나온 6칸만 빨강으로 칠해 8−2=6을 셀 수 있게 합니다. */
+        /** 예상했던 2칸은 계속 주황, 실제로 더 나온 6칸만 빨강으로 칠해 8−2=6을 셀 수 있게 한다. */
         const expectedCells = new Set(MARKED.slice(0, EXPECTED));
         const colorOf = (cell: number) => (expectedCells.has(cell) ? "#d97706" : "#dc2626");
         return (
@@ -72,7 +72,7 @@ export default function ComplaintAlertViz() {
               <div className={`rounded-lg border px-3 py-2 text-xs leading-5 ${active === 3 ? "border-primary/60 bg-background" : "border-border/50 text-muted-foreground/70"}`}>
                 <span className="block font-semibold">행동 선택지 (7절)</span>
                 <span className="block">{ACTIONS.join(" · ")}</span>
-                <span className="mt-1 block text-muted-foreground">자료에 맞춰 고릅니다</span>
+                <span className="mt-1 block text-muted-foreground">자료에 맞춰 고른다</span>
               </div>
             </div>
           </div>

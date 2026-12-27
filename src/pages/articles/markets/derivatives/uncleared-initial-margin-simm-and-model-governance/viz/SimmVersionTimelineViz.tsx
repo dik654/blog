@@ -15,18 +15,18 @@ const INDUSTRY = [
 const COMPANY = ["새 버전의 금액 변화", "구현 단위시험", "승인 관할", "계약·담보 운영 준비"] as const;
 
 const SCENES = [
-  { label: "자료가 먼저 끝납니다", summary: "보정 자료: 2025년 말까지", industry: 1, company: false, note: "2.8+2512는 2025년 말까지의 자료로 다시 보정됐습니다. 모형이 보는 시장 자료는 공개일보다 앞서 끝납니다." },
-  { label: "공개와 적용일", summary: "2026년 6월 공개 → 7월 11일 적용", industry: 3, company: false, note: "ISDA는 2026년 6월 새 버전을 공개하고 7월 11일을 적용일로 정했습니다." },
-  { label: "보정 주기의 원칙", summary: "적어도 반기마다 보정", industry: 4, company: false, note: "2026년 9월에는 적어도 반기마다 보정하는 원칙을 반영한 지배구조 문서를 갱신했습니다. 보정이 한 번으로 끝나지 않고 정기적으로 돌아온다는 원칙입니다." },
-  { label: "회사 줄은 따로 확인합니다", summary: "파일을 받음 ≠ 사용 승인", industry: 4, company: true, note: "회사는 새 버전의 금액 변화, 구현 단위시험, 승인 관할, 계약과 담보 운영의 준비 상태를 따로 확인해야 합니다. 최신 파일을 내려받았다는 사실만으로 실제 사용 승인이 끝나지 않습니다." },
+  { label: "자료가 먼저 끝난다", summary: "보정 자료: 2025년 말까지", industry: 1, company: false, note: "2.8+2512는 2025년 말까지의 자료로 다시 보정됐다. 모형이 보는 시장 자료는 공개일보다 앞서 끝난다." },
+  { label: "공개와 적용일", summary: "2026년 6월 공개 → 7월 11일 적용", industry: 3, company: false, note: "ISDA는 2026년 6월 새 버전을 공개하고 7월 11일을 적용일로 정했다." },
+  { label: "보정 주기의 원칙", summary: "적어도 반기마다 보정", industry: 4, company: false, note: "2026년 9월에는 적어도 반기마다 보정하는 원칙을 반영한 지배구조 문서를 갱신했다. 시장 자료의 변화를 반영하려고 주기적으로 다시 보정한다." },
+  { label: "회사 줄은 따로 확인한다", summary: "파일을 받음 ≠ 사용 승인", industry: 4, company: true, note: "회사는 새 버전의 금액 변화, 구현 단위시험, 승인 관할, 계약과 담보 운영의 준비 상태를 따로 확인해야 한다. 최신 파일을 내려받았다는 사실만으로 실제 사용 승인이 끝나지 않는다." },
 ] as const;
 
 export default function SimmVersionTimelineViz() {
   return (
     <SceneShell
       eyebrow="SIMM 버전의 순서"
-      title="업계 표준의 날짜와 회사의 사용 승인은 다른 줄에 있습니다"
-      description="위 줄은 ISDA가 정한 날짜이고 칸 간격은 실제 기간이 아닙니다. 아래 줄의 확인 시점은 본문에 없어 위 줄의 날짜와 맞추지 않았습니다."
+      title="표준 적용일과 회사의 사용 승인일은 따로 확인한다"
+      description="위 줄은 ISDA가 정한 날짜이고 칸 간격은 실제 기간이 아니다. 아래쪽 회사별 확인 시점은 주어지지 않아 위쪽 날짜와 맞추지 않았다."
       ariaLabel="SIMM 2.8+2512의 보정 자료 종료, 공개, 적용일, 지배구조 문서 갱신 순서와 회사별 확인 항목"
       scenes={SCENES}
       render={(active) => {

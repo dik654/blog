@@ -12,14 +12,14 @@ const PERIODS = ["기간 1", "기간 2"] as const;
 
 const SCENES = [
   {
-    label: "경제적으로는 0입니다",
+    label: "경제적으로는 0이다",
     summary: "+10 − 10 = 0",
     items: [
       { name: "선물 이익", value: 10, period: 0, group: "A" },
       { name: "재고 손실", value: -10, period: 0, group: "A" },
     ] as readonly Item[],
     showGroup: false,
-    note: "재고에서 10을 잃고 선물에서 10을 벌었습니다. 두 항목이 같은 기간에 잡히고 서로 합칠 수 있다면 그 기간의 과세소득도 0입니다(가정).",
+    note: "재고에서 10을 잃고 선물에서 10을 벌었다. 두 항목이 같은 기간에 잡히고 서로 합칠 수 있다면 그 기간의 과세소득도 0이다(가정).",
   },
   {
     label: "인식 시점이 갈리면",
@@ -29,7 +29,7 @@ const SCENES = [
       { name: "재고 손실", value: -10, period: 1, group: "A" },
     ] as readonly Item[],
     showGroup: false,
-    note: "선물 이익은 기간 1에, 재고 손실은 기간 2에 잡힌다고 놓았습니다(가정). 두 기간을 합치면 여전히 0이지만 기간 1만 보면 과세소득이 +10입니다.",
+    note: "선물 이익은 기간 1에, 재고 손실은 기간 2에 잡힌다고 놓았다(가정). 두 기간을 합치면 여전히 0이지만 기간 1만 보면 과세소득이 +10이다.",
   },
   {
     label: "소득 성격이 갈리면",
@@ -39,7 +39,7 @@ const SCENES = [
       { name: "재고 손실", value: -10, period: 0, group: "B" },
     ] as readonly Item[],
     showGroup: true,
-    note: "같은 기간에 잡혀도 두 항목이 서로 다른 소득 범주에 들어가고 그 범주끼리 합칠 수 없다면(가정) 범주 A의 +10은 그대로 남을 수 있습니다. 소득 성격은 손익을 어느 소득 범주에 놓는지 정하는 세법상 분류입니다.",
+    note: "같은 기간에 잡혀도 두 항목이 서로 다른 소득 범주에 들어가고 그 범주끼리 합칠 수 없다면(가정) 범주 A의 +10은 그대로 남을 수 있다. 소득 성격은 손익을 어느 소득 범주에 놓는지 정하는 세법상 분류이다.",
   },
 ] as const;
 
@@ -117,8 +117,8 @@ export default function HedgeTimingViz() {
   return (
     <SceneShell
       eyebrow="헤지와 세금 시점"
-      title="경제적으로 0인 헤지도 한 기간의 세금 장부에는 숫자가 남을 수 있습니다"
-      description="막대는 손익 크기 10을 기준으로 그렸습니다. 어느 항목이 어느 기간·범주에 들어가는지는 설명용 가정이며 특정 나라의 규칙이 아닙니다."
+      title="헤지로 순손익이 0이 돼도 한 과세기간에 이익이 남을 수 있다"
+      description="막대는 손익 크기 10을 기준으로 그렸다. 어느 항목이 어느 기간·범주에 들어가는지는 설명용 가정이며 특정 나라의 규칙이 아니다."
       ariaLabel="재고 손실 10과 선물 이익 10이 같은 기간, 다른 기간, 다른 소득 범주에 잡힐 때 기간별 과세소득 비교"
       scenes={SCENES}
       render={(active) => <StableSceneStack active={active} scenes={SCENES.map((scene, index) => <Figure key={scene.label} index={index} />)} />}

@@ -393,7 +393,7 @@ const entries: readonly BookFlowEntry[] = [
     scenes: [
       { target: null },
       { target: "bank-irrbb-alm-and-derivatives-hedging", position: { input: "예금금리 2%에서 3%", label: "은행 이자", output: "연 이자 차액 0.8 감소" } },
-      { target: "hedge-accounting-designation-effectiveness-and-rebalancing", position: { input: "변동금리 차입 100억 원", label: "헤지 지정", output: "80억 원 지정과 비율 80%" } },
+      { target: "hedge-accounting-designation-effectiveness-and-rebalancing", position: { input: "변동금리 차입 100억 원", label: "헤지 지정", output: "80억 원 지정, 차입의 80%" } },
       { target: "derivatives-tax-character-timing-and-jurisdiction", position: { input: "이익 12와 손실 5", label: "손익 시점", output: "세전 순손익 7" } },
     ],
   },

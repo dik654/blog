@@ -25,11 +25,11 @@ const LONG = [
 const MISMATCH = ["거래 집합·누락", "민감도 산출법", "계약 묶음", "환율·통화 변환", "버전 적용일"] as const;
 
 const SCENES = [
-  { label: "대상과 상계 묶음", summary: "누구의 어떤 거래인가", from: 0, daily: 2, long: 0, note: "법인·관할·평균명목액과 거래 유형으로 규칙 적용 대상을 정하고, 법적으로 집행 가능한 상계 묶음에 거래를 넣습니다. 묶음이 달라지면 뒤의 모든 숫자가 달라집니다." },
-  { label: "민감도와 집계", summary: "SIMM 형식 → IM 금액", from: 2, daily: 4, long: 0, note: "각 거래의 위험 민감도를 현재 SIMM 형식으로 만들고 집계해 개시증거금 금액을 얻습니다. 3절의 6·4 → 8은 이 집계를 단순화한 교육용 예이며 실제 SIMM 공식은 아닙니다." },
-  { label: "상대방과 대사", summary: "같은 SIMM이어도 어긋날 수 있음", from: 4, daily: 5, long: 0, note: "집계한 금액을 상대방 계산과 맞춥니다. 같은 SIMM을 써도 거래 집합, 민감도 산출법, 계약 묶음, 환율 변환, 버전 적용일이 다르면 금액이 어긋나 분쟁이 날 수 있습니다." },
-  { label: "수탁 계좌와 결제", summary: "합의한 IM → 수탁 계좌", from: 5, daily: 7, long: 0, note: "합의한 개시증거금을 수탁 계좌로 보내고 결제를 확인합니다. 여기까지가 하루 계산 줄입니다." },
-  { label: "장기 통제", summary: "검증 → 보정 승인 → 다음 계산", from: 7, daily: 7, long: 3, note: "이후 실제 손익과 모형 예측을 비교하고 새 상품 누락, 집중 위험, 버전 변경을 검토해 필요한 보정을 승인받습니다. 그림에서는 승인된 보정이 이후의 하루 계산(새 상품 누락이면 대상·묶음, 보정이면 민감도·집계)에 반영되는 것으로 이었습니다." },
+  { label: "대상과 상계 묶음", summary: "누구의 어떤 거래인가", from: 0, daily: 2, long: 0, note: "법인·관할·평균명목액과 거래 유형으로 규칙 적용 대상을 정하고, 법적으로 집행 가능한 상계 묶음에 거래를 넣는다. 묶음이 달라지면 뒤의 모든 숫자가 달라진다." },
+  { label: "민감도와 집계", summary: "SIMM 형식 → IM 금액", from: 2, daily: 4, long: 0, note: "각 거래의 위험 민감도를 현재 SIMM 형식으로 만들고 집계해 개시증거금 금액을 얻는다. 3절의 6·4 → 8은 이 집계를 단순화한 교육용 예이며 실제 SIMM 공식은 아니다." },
+  { label: "상대방과 대사", summary: "같은 SIMM이어도 어긋날 수 있음", from: 4, daily: 5, long: 0, note: "집계한 금액을 상대방 계산과 맞춘다. 같은 SIMM을 써도 거래 집합, 민감도 산출법, 계약 묶음, 환율 변환, 버전 적용일이 다르면 금액이 어긋나 분쟁이 날 수 있다." },
+  { label: "수탁 계좌와 결제", summary: "합의한 IM → 수탁 계좌", from: 5, daily: 7, long: 0, note: "합의한 개시증거금을 수탁 계좌로 보내고 결제를 확인한다. 여기까지가 하루치 계산과 결제 과정이다." },
+  { label: "장기 통제", summary: "검증 → 보정 승인 → 다음 계산", from: 7, daily: 7, long: 3, note: "이후 실제 손익과 모형 예측을 비교하고 새 상품 누락, 집중 위험, 버전 변경을 검토해 필요한 보정을 승인받는다. 새 상품이 빠졌다면 거래 목록을 바로잡고 보정이 승인되면 민감도 집계에 반영해 다음 날 계산에 쓴다." },
 ] as const;
 
 function Step({ index, name, detail, done, current, showDetail }: { index: string; name: string; detail: string; done: boolean; current: boolean; showDetail: boolean }) {
@@ -46,8 +46,8 @@ export default function SimmControlLoopViz() {
   return (
     <SceneShell
       eyebrow="하루 계산과 장기 통제"
-      title="하루 계산 줄이 끝나면 검증 줄이 필요한 보정을 승인받습니다"
-      description="번호 순서대로 진행합니다. 칸 너비는 시간이 아닙니다. 대사는 두 회사가 각자 계산한 금액과 입력을 서로 맞춰 보는 일이고, 수탁 계좌는 제3자가 담보를 따로 보관하는 계좌입니다."
+      title="하루치 금액을 맞춘 뒤 모형을 검증하고 보정을 승인받는다"
+      description="번호 순서대로 진행한다. 칸 너비는 시간이 아니다. 대사는 두 회사가 각자 계산한 금액과 입력을 서로 맞춰 보는 일이고, 수탁 계좌는 제3자가 담보를 따로 보관하는 계좌다."
       ariaLabel="적용 대상부터 결제 확인까지 일곱 단계의 하루 계산과, 손익 비교·검토·보정 승인의 장기 통제가 다음 계산으로 이어지는 순서"
       scenes={SCENES}
       render={(active) => {

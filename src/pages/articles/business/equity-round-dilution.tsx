@@ -4,7 +4,7 @@ import Field from "./equity-round-dilution/Field";
 import Limits from "./equity-round-dilution/Limits";
 
 /**
- * 투자 20억 원을 받으면 지분표는 어떻게 바뀌는가
+ * 투자금 20억 원을 받으면 지분표가 어떻게 바뀔까?
  *
  * 근거: docs/company-operations-research-2026-12-12/01-capital-equity-funding.md 1절(투자 단계·프리/포스트머니·희석·옵션 풀),
  *       2절(보통주·RCPS·CB·BW·조건부지분인수계약·조건부지분전환계약·구주), 8.1절의 우선청산 계산, 노트 끝 "확인 결과" 절.

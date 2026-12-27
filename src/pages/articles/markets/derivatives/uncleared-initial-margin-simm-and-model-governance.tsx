@@ -1,3 +1,5 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { SIMM_BLACK, SIMM_NEED, SIMM_NAMES, SIMM_SOURCE, SIMM_LIMITS } from "./uncleared-initial-margin-simm-and-model-governance/viz/sectionHeads.shorts";
 import DerivativeDeepArticle from "./DerivativeDeepArticle";
 import { unclearedInitialMarginData } from "./derivative-operations-and-governance-data";
 import CloseOutGapViz from "./uncleared-initial-margin-simm-and-model-governance/viz/CloseOutGapViz";
@@ -11,11 +13,16 @@ export default function UnclearedInitialMarginArticle() {
     <DerivativeDeepArticle
       data={unclearedInitialMarginData}
       vizBefore={{
-        overview: { 0: <CloseOutGapViz /> },
-        case: { 0: <CorrelationAggregationViz /> },
-        picture: { 0: <VmImFlowViz /> },
-        mechanism: { 0: <SimmControlLoopViz /> },
-        comparison: { 0: <SimmVersionTimelineViz /> },
+        "overview": { 0: <CloseOutGapViz /> },
+        "black-box": { 0: <ShortExplainer spec={SIMM_BLACK} /> },
+        "case": { 0: <CorrelationAggregationViz /> },
+        "picture": { 0: <VmImFlowViz /> },
+        "need": { 0: <ShortExplainer spec={SIMM_NEED} /> },
+        "names": { 0: <ShortExplainer spec={SIMM_NAMES} /> },
+        "mechanism": { 0: <SimmControlLoopViz /> },
+        "source": { 0: <ShortExplainer spec={SIMM_SOURCE} /> },
+        "comparison": { 0: <SimmVersionTimelineViz /> },
+        "limits": { 0: <ShortExplainer spec={SIMM_LIMITS} /> },
       }}
     />
   );

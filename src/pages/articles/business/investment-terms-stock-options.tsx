@@ -4,7 +4,7 @@ import Field from "./investment-terms-stock-options/Field";
 import Limits from "./investment-terms-stock-options/Limits";
 
 /**
- * 투자계약서의 무서운 조항들과 스톡옵션 한 장의 일생
+ * 투자 계약의 동의권과 직원의 스톡옵션
  *
  * 근거: docs/company-operations-research-2026-12-12/01-capital-equity-funding.md 3절(투자계약·주주간계약 조항,
  *       법으로 막힌 것)과 4절(스톡옵션·창업자 베스팅·캡테이블), 노트 끝 "확인 결과" 절.

@@ -4,7 +4,7 @@ import Field from "./tips-program-flow/Field";
 import Limits from "./tips-program-flow/Limits";
 
 /**
- * TIPS 8억을 받으면 회사에 실제로 생기는 일
+ * TIPS 투자금 2억 원과 연구비 8억 원은 어떻게 다를까?
  *
  * 근거: docs/company-operations-research-2026-12-12/01-capital-equity-funding.md 5절(TIPS 2026 공고)과
  *       02-revenue-contracts-public.md 5절(국가연구개발혁신법 정산·회수·기술료), 각 노트 끝의 "확인 결과" 절.

@@ -38709,7 +38709,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "은행 장부의 EVE·NII",
     aliases: ["IRRBB economic value and earnings measures"],
     definition:
-      "금리 충격이 미래 현금흐름의 현재가치와 일정 기간 순이자이익에 미치는 영향을 따로 재는 두 관점입니다.",
+      "금리 충격이 미래 현금흐름의 현재가치와 일정 기간 순이자이익에 미치는 영향을 따로 재는 두 관점이다.",
     canonicalHref:
       "/finance/markets/bank-irrbb-alm-and-derivatives-hedging#names",
   },
@@ -38720,7 +38720,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "IRRBB 갭·베이시스·옵션 위험",
     aliases: ["IRRBB gap basis and option risk"],
     definition:
-      "자산과 부채의 금리 변경 시점, 기준금리 움직임과 고객 선택에서 생기는 은행 장부의 세 금리 위험입니다.",
+      "자산과 부채의 금리 변경 시점, 기준금리 움직임과 고객 선택에서 생기는 은행 장부의 세 금리 위험이다.",
     canonicalHref:
       "/finance/markets/bank-irrbb-alm-and-derivatives-hedging#names",
   },
@@ -38731,7 +38731,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "은행 ALM 파생상품 헤지",
     aliases: ["bank derivatives ALM hedge"],
     definition:
-      "은행 전체 자산·부채의 EVE와 NII 한도에 맞춰 조달 조건과 파생상품 수량을 함께 조정하는 일입니다.",
+      "은행 전체 자산·부채의 EVE와 NII 한도에 맞춰 조달 조건과 파생상품 수량을 함께 조정하는 일이다.",
     canonicalHref:
       "/finance/markets/bank-irrbb-alm-and-derivatives-hedging#names",
   },
@@ -38742,7 +38742,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "헤지회계 지정",
     aliases: ["hedge accounting designation"],
     definition:
-      "헤지대상·위험·수단·비율과 효과 평가 방법을 헤지관계 시작 시점에 공식 문서로 연결하는 일입니다.",
+      "헤지대상·위험·수단·비율과 효과 평가 방법을 헤지관계 시작 시점에 공식 문서로 연결하는 일이다.",
     canonicalHref:
       "/finance/markets/hedge-accounting-designation-effectiveness-and-rebalancing#names",
   },
@@ -38753,7 +38753,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "헤지회계 효과 요건",
     aliases: ["hedge accounting effectiveness requirements"],
     definition:
-      "헤지대상과 수단의 경제적 관계, 신용위험의 지배 여부와 실제 수량에 따른 헤지비율을 평가하는 요건입니다.",
+      "헤지대상과 수단의 경제적 관계, 신용위험의 지배 여부와 실제 수량에 따른 헤지비율을 평가하는 요건이다.",
     canonicalHref:
       "/finance/markets/hedge-accounting-designation-effectiveness-and-rebalancing#names",
   },
@@ -38764,7 +38764,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "헤지회계 재조정",
     aliases: ["hedge accounting rebalancing"],
     definition:
-      "위험관리 목적이 유지되는 동안 헤지대상 또는 수단의 지정 수량을 바꿔 헤지비율을 다시 맞추는 절차입니다.",
+      "위험관리 목적이 유지되는 동안 헤지대상 또는 수단의 지정 수량을 바꿔 헤지비율을 다시 맞추는 절차이다.",
     canonicalHref:
       "/finance/markets/hedge-accounting-designation-effectiveness-and-rebalancing#names",
   },
@@ -38775,7 +38775,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "파생상품 소득 성격",
     aliases: ["derivatives tax character"],
     definition:
-      "파생상품 손익을 자본이득·사업소득 등 어느 과세 범주에 넣을지 정하는 세법상 계약 분류입니다.",
+      "파생상품 손익을 자본이득·사업소득 등 어느 과세 범주에 넣을지 정하는 세법상 계약 분류이다.",
     canonicalHref:
       "/finance/markets/derivatives-tax-character-timing-and-jurisdiction#names",
   },
@@ -38786,7 +38786,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "파생상품 세금 인식 시점",
     aliases: ["derivatives tax timing"],
     definition:
-      "매도·만기 같은 실현 시점 또는 연말 시가평가 중 언제 계약 손익을 과세 장부에 넣을지 정하는 규칙입니다.",
+      "매도·만기 같은 실현 시점 또는 연말 시가평가 중 언제 계약 손익을 과세 장부에 넣을지 정하는 규칙이다.",
     canonicalHref:
       "/finance/markets/derivatives-tax-character-timing-and-jurisdiction#names",
   },
@@ -38797,7 +38797,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "파생상품 세금의 거주지·관할",
     aliases: ["derivatives tax residency and jurisdiction"],
     definition:
-      "납세자 거주지와 거래 원천·조약을 바탕으로 어느 국가가 파생상품 소득에 과세할지 정하는 법적 연결입니다.",
+      "납세자 거주지와 거래 원천·조약을 바탕으로 어느 국가가 파생상품 소득에 과세할지 정하는 법적 연결이다.",
     canonicalHref:
       "/finance/markets/derivatives-tax-character-timing-and-jurisdiction#names",
   },
@@ -38808,7 +38808,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "파생상품 포지션 한도",
     aliases: ["derivatives position limit"],
     definition:
-      "관련 계좌를 합쳐 특정 파생상품 계약에서 한 사람이 보유할 수 있는 최대 수량을 정하는 규칙입니다.",
+      "관련 계좌를 합쳐 특정 파생상품 계약에서 한 사람이 보유할 수 있는 최대 수량을 정하는 규칙이다.",
     canonicalHref:
       "/finance/markets/derivatives-market-abuse-position-limits-and-surveillance#names",
   },
@@ -38819,7 +38819,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "파생상품 선의의 헤지 예외",
     aliases: ["derivatives bona fide hedge exemption"],
     definition:
-      "실제 또는 예상되는 상업 위험을 줄이는 포지션에 정의·수량·시점·절차 요건 아래 허용되는 한도 예외입니다.",
+      "실제 또는 예상되는 상업 위험을 줄이는 포지션에 정의·수량·시점·절차 요건 아래 허용되는 한도 예외이다.",
     canonicalHref:
       "/finance/markets/derivatives-market-abuse-position-limits-and-surveillance#names",
   },
@@ -38830,7 +38830,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "파생상품 시장감시",
     aliases: ["derivatives market surveillance"],
     definition:
-      "주문·정정·취소·체결·포지션과 현물 자료를 이어 조작과 한도 위반 징후를 찾는 운영입니다.",
+      "주문·정정·취소·체결과 포지션 기록을 현물 자료와 대조해 조작과 한도 위반 징후를 찾는 일이다.",
     canonicalHref:
       "/finance/markets/derivatives-market-abuse-position-limits-and-surveillance#names",
   },
@@ -38841,7 +38841,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "파생상품 자금세탁 위험경로",
     aliases: ["derivatives AML risk path"],
     definition:
-      "자금이 증거금·프리미엄·정산 손익과 출금을 거치며 출처나 목적을 흐릴 수 있는 전체 이동 과정입니다.",
+      "자금이 증거금·프리미엄·정산 손익과 출금을 거치며 출처나 목적을 흐릴 수 있는 전체 이동 과정이다.",
     canonicalHref:
       "/finance/markets/derivatives-aml-kyc-and-suspicious-transaction-monitoring#names",
   },
@@ -38852,7 +38852,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "파생상품 거래·자금 연결",
     aliases: ["derivatives trade funding lineage"],
     definition:
-      "고객·실소유자, 은행 입출금, 주문·포지션·손익과 최종 수취인을 같은 사건 기록으로 잇는 방법입니다.",
+      "고객·실소유자, 은행 입출금, 주문·포지션·손익과 최종 수취인을 같은 사건 기록으로 잇는 방법이다.",
     canonicalHref:
       "/finance/markets/derivatives-aml-kyc-and-suspicious-transaction-monitoring#names",
   },
@@ -38863,7 +38863,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "파생상품 민원 증거 꾸러미",
     aliases: ["derivatives complaint evidence pack"],
     definition:
-      "고객 정보·설명·약관·주문·호가·체결·증거금·알림·가격 원천과 통신을 사건 시간순으로 묶은 자료입니다.",
+      "고객 정보와 설명 자료, 약관, 주문·호가·체결 내역, 증거금 알림, 가격 출처와 통신 기록을 시간순으로 모은 자료다.",
     canonicalHref:
       "/finance/markets/derivatives-complaints-dispute-resolution-and-evidence#names",
   },
@@ -38874,7 +38874,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "파생상품 분쟁 구제 경로",
     aliases: ["derivatives dispute redress path"],
     definition:
-      "회사 민원 접수와 최종 답변에서 외부 조정·중재·법원으로 이어지는 관할별 해결 절차입니다.",
+      "회사 민원 접수와 최종 답변에서 외부 조정·중재·법원으로 이어지는 관할별 해결 절차이다.",
     canonicalHref:
       "/finance/markets/derivatives-complaints-dispute-resolution-and-evidence#names",
   },
@@ -38885,7 +38885,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "비청산 개시증거금의 잠재 미래 노출",
     aliases: ["uncleared-initial-margin-pfe"],
     definition:
-      "상대방 부도 뒤 계약을 닫고 새 거래로 바꾸는 기간에 시장이 더 움직여 생길 수 있는 손실을 담보로 미리 막는 측정입니다.",
+      "부도 뒤 계약을 정리하고 대체하는 동안 시장이 더 불리하게 움직여 생길 수 있는 손실을 뜻한다. 이를 추정해 담보를 미리 확보한다.",
     canonicalHref:
       "/finance/markets/uncleared-initial-margin-simm-and-model-governance#names",
   },
@@ -38896,7 +38896,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "양방향 개시증거금 분리 보관",
     aliases: ["bilateral-initial-margin-segregation"],
     definition:
-      "비청산 거래의 두 당사자가 개시증거금을 각각 제공하고 제공자와 수취자 부도에서 보호되도록 떼어 두는 구조입니다.",
+      "비청산 거래의 두 당사자가 서로 개시증거금을 제공하고 담보를 낸 쪽과 받은 쪽의 부도에 대비해 분리 보관하는 방식이다.",
     canonicalHref:
       "/finance/markets/uncleared-initial-margin-simm-and-model-governance#names",
   },
@@ -38907,7 +38907,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "SIMM 모형 통제",
     aliases: ["simm-model-governance"],
     definition:
-      "SIMM의 현재 버전·거래 범위·민감도·보정·백테스트·독립 검증과 관할별 승인을 이어 관리하는 절차입니다.",
+      "SIMM의 현재 버전·거래 범위·민감도·보정·백테스트·독립 검증과 관할별 승인을 이어 관리하는 절차이다.",
     canonicalHref:
       "/finance/markets/uncleared-initial-margin-simm-and-model-governance#names",
   },
@@ -38918,7 +38918,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "파생상품 거래 확인",
     aliases: ["derivatives-trade-confirmation"],
     definition:
-      "거래 양쪽이 명목금액·금리·통화·날짜와 지배 계약 등 핵심 조건을 같은 내용으로 확정하는 절차입니다.",
+      "거래 양쪽이 명목금액·금리·통화·날짜와 지배 계약 등 핵심 조건을 같은 내용으로 확정하는 절차이다.",
     canonicalHref:
       "/finance/markets/derivatives-trade-lifecycle-confirmation-settlement-and-reconciliation#names",
   },
@@ -38929,7 +38929,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "파생상품 포트폴리오 대사",
     aliases: ["derivatives-portfolio-reconciliation"],
     definition:
-      "살아 있는 거래 전체의 존재·주요 조건·평가를 상대방 장부와 맞춰 차이와 원인을 찾는 절차입니다.",
+      "유효한 거래 목록과 주요 조건, 평가액을 상대방 장부와 대조해 차이와 원인을 찾는 절차다.",
     canonicalHref:
       "/finance/markets/derivatives-trade-lifecycle-confirmation-settlement-and-reconciliation#names",
   },
@@ -38940,7 +38940,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "파생상품 결제 예외",
     aliases: ["derivatives-settlement-exception"],
     definition:
-      "예정 현금이나 자산이 계좌·금액·날짜·통화 문제로 도착하지 않아 조사와 재지시가 필요한 상태입니다.",
+      "예정 현금이나 자산이 계좌·금액·날짜·통화 문제로 도착하지 않아 조사와 재지시가 필요한 상태이다.",
     canonicalHref:
       "/finance/markets/derivatives-trade-lifecycle-confirmation-settlement-and-reconciliation#names",
   },
@@ -38951,7 +38951,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "파생상품 담보 호출",
     aliases: ["collateral-margin-call"],
     definition:
-      "상계 노출에서 계약상 문턱과 기존·이동 중 담보를 반영해 추가 이전을 요구하는 운영 메시지와 절차입니다.",
+      "상계 노출에서 계약상 문턱과 기존·이동 중 담보를 반영해 추가 이전을 요구하는 운영 메시지와 절차이다.",
     canonicalHref:
       "/finance/markets/collateral-operations-margin-calls-disputes-and-substitution#names",
   },
@@ -38962,7 +38962,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "담보 할인 가치",
     aliases: ["collateral-haircut-value"],
     definition:
-      "가격 변동과 현금화 위험을 반영해 담보의 시장가보다 낮게 인정하는 계약상 가치입니다.",
+      "가격 변동과 현금화 위험을 반영해 담보의 시장가보다 낮게 인정하는 계약상 가치다.",
     canonicalHref:
       "/finance/markets/collateral-operations-margin-calls-disputes-and-substitution#names",
   },
@@ -38973,7 +38973,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "담보 교체 순서 통제",
     aliases: ["collateral-substitution-sequencing"],
     definition:
-      "새 담보의 승인·수취와 기존 담보 반환 사이에 무담보 구간이 생기지 않도록 순서와 실패 처리를 정하는 통제입니다.",
+      "새 담보의 승인·수취와 기존 담보 반환 사이에 무담보 구간이 생기지 않도록 순서와 실패 처리를 정하는 통제이다.",
     canonicalHref:
       "/finance/markets/collateral-operations-margin-calls-disputes-and-substitution#names",
   },
@@ -38984,7 +38984,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "파생상품 반대시장",
     aliases: ["derivatives-negative-target-market"],
     definition:
-      "상품의 위험·복잡성·기간과 고객의 필요·지식·손실 감당력이 맞지 않아 유통 대상에서 빼야 할 고객 집단입니다.",
+      "상품의 위험과 복잡성, 투자 기간이 고객의 필요나 지식, 손실 감당력과 맞지 않아 판매 대상에서 제외해야 하는 집단이다.",
     canonicalHref:
       "/finance/markets/derivatives-product-approval-target-market-and-post-sale-monitoring#names",
   },
@@ -38995,7 +38995,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "파생상품 사후 상품 검토",
     aliases: ["derivatives-post-sale-product-review"],
     definition:
-      "출시 뒤 실제 판매 대상·손실·중도해지·민원과 시장 사건을 승인 가정과 비교해 상품과 유통전략을 고치는 절차입니다.",
+      "출시 뒤 실제 판매 대상·손실·중도해지·민원과 시장 사건을 승인 가정과 비교해 상품과 유통전략을 고치는 절차이다.",
     canonicalHref:
       "/finance/markets/derivatives-product-approval-target-market-and-post-sale-monitoring#names",
   },
@@ -43736,7 +43736,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "지분을 내주지 않는 정부 출연금",
     aliases: ["Government grant versus equity dilution"],
     definition:
-      "지분 투자는 새 주식을 발행해 기존 주주 몫을 줄이는 대가로 돈을 받고, 정부 출연금은 주식을 발행하지 않는 대신 계획대로 쓰고 정산한다는 규칙을 받는다는 구분입니다.",
+      "지분 투자를 받으면 회사가 새 주식을 주면서 기존 주주들의 지분율이 낮아진다. 정부 출연금을 받으면 주식을 발행하지 않고 계획대로 돈을 쓴 뒤 정산한다.",
     canonicalHref: "/economics/business/tips-program-flow#small-case",
   },
   "biz-tips-private-first-screening": {
@@ -43746,7 +43746,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "민간 선투자 뒤 정부 연구비 매칭",
     aliases: ["Private-first screening for government R&D"],
     definition:
-      "정부가 지정한 민간 투자사가 먼저 자기 돈을 투자하고 추천한 회사만 정부 평가에 올리는 구조입니다. 정부는 잃을 돈이 있는 쪽의 판단을 첫 거름망으로 빌리고, 그 투자가 취소되면 지원 근거도 사라집니다.",
+      "정부가 지정한 민간 투자사가 먼저 자기 돈을 넣고 추천한 회사를 정부가 평가한다. 정부는 손실을 감수한 투자사의 판단을 먼저 참고한다. 투자가 취소되면 지원 근거도 사라진다.",
     canonicalHref: "/economics/business/tips-program-flow#why-two",
   },
   "biz-tips-ownership-floor-ceiling": {
@@ -43756,7 +43756,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "창업팀 지분 하한과 투자사 지분 상한",
     aliases: ["Founder ownership floor and operator ownership cap"],
     definition:
-      "창업팀 구성원이 60% 이상을 갖고 추천 투자사 합계가 30% 이하여야 한다는 지분 조건을 추천 마감일부터 협약일까지 유지하게 하는 규칙입니다. 투자사의 사실상 지배를 막고 창업팀의 동기를 지킵니다.",
+      "추천 마감일부터 협약일까지 창업팀은 지분 60% 이상을, 추천 투자사는 합계 30% 이하를 유지해야 한다. 투자사의 사실상 지배를 막고 창업팀이 일할 동기를 지키기 위한 조건이다.",
     canonicalHref: "/economics/business/tips-program-flow#why-two",
   },
   "biz-tips-matching-share-budget": {
@@ -43766,7 +43766,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "정부 몫 75%와 회사 몫 25%의 연구비 계산",
     aliases: ["Government and company R&D cost share"],
     definition:
-      "정부 몫이 총 연구개발비의 75% 이내라는 조건에서 받고 싶은 정부 금액을 0.75로 나눠 총액을 정하고, 그 차이를 회사가 현금과 현물로 채우는 계산입니다. 현물 인건비도 회사 통장에서 나갑니다.",
+      "정부 몫이 총연구개발비의 75% 이내이므로 받을 금액을 0.75로 나눠 최소 총액을 구한다. 차액은 회사가 현금과 현물로 채운다. 현물로 잡은 인건비도 회사 통장에서 나간다.",
     canonicalHref: "/economics/business/tips-program-flow#trace",
   },
   "biz-tips-rnd-settlement-recovery": {
@@ -43776,7 +43776,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "국가연구개발비 정산과 회수 대상",
     aliases: ["National R&D settlement and recovery"],
     definition:
-      "과제 단계가 끝나면 쓴 돈을 계획과 증빙에 맞춰 확인하고 직접비 잔액, 기준 밖 사용액, 영리기관의 간접비 잔액, 내지 않은 회사 몫 상당액을 돌려받는 국가연구개발혁신법 시행령의 절차입니다.",
+      "과제의 각 단계가 끝나면 지출을 계획과 증빙에 맞춰 본다. 국가연구개발혁신법 시행령에 따라 직접비 잔액과 기준 밖 사용액, 영리기관의 간접비 잔액과 내지 않은 회사 몫에 해당하는 돈을 회수한다.",
     canonicalHref: "/economics/business/tips-program-flow#trace",
   },
   "biz-tips-government-royalty-cap": {
@@ -43786,7 +43786,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "정부납부기술료와 상한",
     aliases: ["Government technology fee cap"],
     definition:
-      "정부 연구비로 만든 성과가 수익을 내면 실시 수익에 기술기여도를 곱한 값의 일정 비율(중소기업 2.5%)을 내되, 정부 몫의 일정 비율(중소기업 10%)을 상한으로 두고 정해진 기간에만 내는 금액입니다.",
+      "정부 연구비로 만든 성과에서 수익이 나면 실시 수익에 기술기여도를 곱한 값의 일정 비율을 정한 기간에만 낸다. 중소기업은 2.5%를 내고 상한은 정부 몫의 10%다.",
     canonicalHref: "/economics/business/tips-program-flow#trace",
   },
   "biz-tips-rejection-cancellation-outcome": {
@@ -43796,7 +43796,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "미선정과 투자 취소 때 남는 것",
     aliases: ["Outcome after rejection versus investment cancellation"],
     definition:
-      "정부 평가에서 떨어지면 이미 맺은 투자 계약의 돈과 지분이 남고, 선정 뒤 투자 계약이 취소되면 정부 연구비 지급이 멈추고 선정이 취소된다는 구분입니다. 계약서의 별도 조항이 남는 것을 바꿉니다.",
+      "평가에서 떨어져도 이미 맺은 투자 계약의 돈과 지분은 남는다. 선정 후 투자 계약이 취소되면 정부 연구비 지급이 멈추고 선정도 취소된다. 계약서에 다른 조건이 있다면 결과가 바뀔 수 있다.",
     canonicalHref: "/economics/business/tips-program-flow#limits",
   },
   "biz-equity-pre-post-money-pricing": {
@@ -43806,7 +43806,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "프리머니로 정하는 라운드 한 주 값",
     aliases: ["Pre-money and post-money share pricing"],
     definition:
-      "투자 직전 회사 가치(프리머니)를 투자 직전 주식 수로 나눠 새 주식의 한 주 값을 정하고, 투자금을 그 값으로 나눠 발행 주식 수를, 투자금을 투자 직후 회사 가치(포스트머니)로 나눠 투자자 지분을 구하는 계산입니다.",
+      "투자 직전 회사 가치인 프리머니를 투자 전 주식 수로 나누면 신주 한 주 값이 나온다. 투자금을 이 값으로 나누면 발행할 주식 수가 된다. 투자금을 투자 직후 회사 가치인 포스트머니로 나누면 투자자 지분율을 구할 수 있다.",
     canonicalHref: "/economics/business/equity-round-dilution#small-case",
   },
   "biz-equity-proportional-dilution": {
@@ -43816,7 +43816,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "새 주식이 기존 주주 모두를 같은 비율로 줄이는 희석",
     aliases: ["Proportional dilution across funding rounds"],
     definition:
-      "신주가 발행되면 기존 주주 모두의 지분율이 같은 배수로 줄고, 라운드가 이어지면 그 배수가 곱해져 누적됩니다. 지분율이 줄어도 회사 가치가 커지면 지분의 금액은 유지될 수 있습니다.",
+      "신주를 발행하면 기존 주주들의 지분율은 모두 같은 배수로 줄어든다. 투자를 여러 번 받으면 그 배수를 곱한다. 지분율이 줄어도 회사 가치가 커지면 보유한 주식의 값은 그대로일 수 있다.",
     canonicalHref: "/economics/business/equity-round-dilution#small-case",
   },
   "biz-equity-primary-secondary-cash": {
@@ -43826,7 +43826,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "신주 대금과 구주 대금이 가는 곳",
     aliases: ["Primary versus secondary share sale proceeds"],
     definition:
-      "신주를 발행하면 투자금이 회사로 들어가고 기존 주주 모두가 희석되지만, 구주를 사고팔면 주식 수가 그대로라 판 주주만 지분이 줄고 대금은 회사가 아니라 판 주주에게 간다는 구분입니다.",
+      "신주를 발행하면 기존 주주들의 지분이 함께 희석되고 투자금이 회사로 들어간다. 구주를 거래하면 전체 수량이 그대로여서 판 주주의 지분만 줄어든다. 돈은 회사에 들어가지 않고 판 주주에게 간다.",
     canonicalHref: "/economics/business/equity-round-dilution#small-case",
   },
   "biz-equity-instrument-shapes": {
@@ -43836,7 +43836,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "보통주·우선주·사채·조건부지분의 투자 모양 비교",
     aliases: ["Startup financing instrument comparison"],
     definition:
-      "같은 투자금을 보통주, 상환전환우선주, 전환사채, 신주인수권부사채, 조건부지분 계약으로 받을 때 지금 지분표에 생기는 주식, 회사가 갚을 의무, 투자자의 하방 보호가 각각 다르다는 비교입니다.",
+      "보통주와 상환전환우선주, 전환사채와 신주인수권부사채, 조건부지분 계약을 비교한다. 같은 돈을 받아도 지금 지분표에 생기는 주식과 상환 의무, 투자자의 손실을 줄일 보호 조건이 다르다.",
     canonicalHref: "/economics/business/equity-round-dilution#why-two",
   },
   "biz-equity-conditional-equity-conversion": {
@@ -43846,7 +43846,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "조건부지분인수계약의 상한과 할인 전환",
     aliases: ["Korean SAFE valuation cap and discount conversion"],
     definition:
-      "만기와 이자 없이 먼저 받은 투자금을 다음 가격 라운드에서 상한으로 본 한 주 값과 할인으로 본 한 주 값 가운데 낮은 값으로 나눠 주식 수를 정하는 계산입니다. 회사 당사자와 주주 전원 동의, 이후 상대방 고지가 요건입니다.",
+      "만기와 이자 없이 받은 돈을 다음 라운드에서 상한과 할인으로 정한 주당 가격 중 낮은 값으로 나누면 줄 주식 수가 나온다. 회사가 계약 당사자가 되고 주주 전원이 동의해야 한다. 이후 자본 변동 계약의 상대방에게도 알려야 한다.",
     canonicalHref: "/economics/business/equity-round-dilution#why-two",
   },
   "biz-equity-nonparticipating-preference": {
@@ -43856,7 +43856,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "1배 비참가 우선청산의 매각 대금 분배",
     aliases: ["One-times non-participating liquidation preference"],
     definition:
-      "매각이나 청산 때 우선주 투자자가 원금 1배를 먼저 받는 길과 보통주로 바꿔 지분율대로 받는 길 가운데 큰 쪽 하나를 고르고, 남은 대금을 보통주가 나누는 순서입니다. 두 길은 투자 직후 회사 가치에서 만납니다.",
+      "매각이나 청산 때 우선주 투자자는 원금 1배를 먼저 받는 쪽과 보통주로 전환해 지분율대로 받는 쪽 중 큰 금액 하나를 고른다. 남은 돈은 보통주가 나눠 갖는다. 두 금액은 투자 직후 회사 가치에 팔릴 때 같다.",
     canonicalHref: "/economics/business/equity-round-dilution#why-two",
   },
   "biz-equity-option-pool-shuffle": {
@@ -43866,7 +43866,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "직원 몫 풀을 투자 전 주식 수에 넣는 계산",
     aliases: ["Option pool shuffle"],
     definition:
-      "투자 뒤 기준으로 정한 직원 주식 보상 풀을 투자 전 주식 수에 미리 넣어 한 주 값을 낮추는 계산입니다. 투자자 지분은 그대로이고 풀의 희석은 기존 주주가 모두 지며, 기존 주식에 매겨진 실질 프리머니가 표시된 값보다 낮아집니다.",
+      "투자 뒤 기준으로 정한 직원 보상 몫을 투자 전 주식 수에 넣으면 한 주 값이 낮아진다. 투자자 지분은 그대로여서 기존 주주가 이 희석을 전부 부담한다. 기존 주식에 매겨진 실질 프리머니도 표시 금액보다 작다.",
     canonicalHref: "/economics/business/equity-round-dilution#trace",
   },
   "biz-terms-consent-right": {
@@ -43876,7 +43876,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "투자자 동의권과 협의권",
     aliases: ["Investor consent and consultation rights"],
     definition:
-      "정관 변경, 신주·전환사채 발행, 스톡옵션, 합병, 일정 금액 이상 차입 같은 일을 하기 전에 투자자의 서면 동의를 받거나 미리 협의하게 하는 계약상 권리입니다. 주주총회에서 막을 수 없는 소수 주주가 계약으로 희석과 자산 유출을 막습니다.",
+      "회사가 정관 변경, 신주·전환사채 발행, 스톡옵션 부여, 합병, 일정 금액 이상 차입 등에 앞서 투자자의 서면 동의를 받거나 의견을 듣도록 하는 계약상 권리다. 소수 주주는 주주총회 표결로 막기 힘든 희석과 자산 유출을 이렇게 막는다.",
     canonicalHref: "/economics/business/investment-terms-stock-options#why-two",
   },
   "biz-terms-share-transfer-rights": {
@@ -43886,7 +43886,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "우선매수권·공동매도권·동반매도청구권",
     aliases: ["ROFR, tag-along and drag-along rights"],
     definition:
-      "창업자가 주식을 팔 때 투자자가 먼저 사거나(우선매수권) 함께 팔 수 있게 하고(공동매도권), 정한 조건에서 투자자가 창업자 주식까지 함께 팔라고 요구하게 하는(동반매도청구권) 주주간 약정입니다.",
+      "창업자가 주식을 팔 때 투자자가 먼저 사거나(우선매수권) 함께 팔 수 있게 한 약정이다(공동매도권). 조건을 충족하면 투자자가 창업자에게 주식을 함께 팔라고 요구할 수도 있다(동반매도청구권).",
     canonicalHref: "/economics/business/investment-terms-stock-options#why-two",
   },
   "biz-terms-refixing-method": {
@@ -43896,7 +43896,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "리픽싱 방식별 전환 주식 수",
     aliases: ["Conversion price refixing: full ratchet versus weighted average"],
     definition:
-      "더 낮은 단가의 후속 투자가 오면 먼저 들어온 투자자의 전환 가격을 낮추는 조항에서, 새 단가로 바로 내리는 풀 래칫과 새 투자 규모로 가중하는 가중평균이 전환 주식 수와 창업팀 몫을 얼마나 다르게 바꾸는지 계산하는 방법입니다.",
+      "다음 투자의 단가가 더 낮으면 앞선 투자자의 전환 가격을 낮춘다. 새 단가까지 한 번에 내리는 풀 래칫과 새 투자 규모를 반영하는 가중평균에서 전환 주식 수와 창업팀 몫이 얼마나 달라지는지 계산한다.",
     canonicalHref: "/economics/business/investment-terms-stock-options#why-two",
   },
   "biz-terms-put-penalty-claim": {
@@ -43906,7 +43906,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "계약상 되사기 청구와 위약벌",
     aliases: ["Contractual put option and penalty claim"],
     definition:
-      "계약 위반 시 투자자가 회사나 창업자에게 주식을 원금과 이자로 사 가라고 청구하는 계약상 권리와, 손해 증명 없이 정한 금액을 내게 하는 위약벌입니다. 상법의 반대주주 주식매수청구권과는 다른 권리입니다.",
+      "약속을 어기면 투자자는 회사나 창업자에게 원금과 이자를 합친 값에 주식을 되사라고 청구할 수 있다. 계약상 청구권이므로 상법상 반대주주의 주식매수청구권과는 다르다. 위약벌은 손해를 증명하지 않아도 약속한 금액을 내는 조항이다.",
     canonicalHref: "/economics/business/investment-terms-stock-options#small-case",
   },
   "biz-terms-statutory-term-limits": {
@@ -43916,7 +43916,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "법으로 막힌 벤처투자 계약 조항",
     aliases: ["Statutory limits on venture investment terms"],
     definition:
-      "벤처투자법이 펀드 형태 투자자에게 회사 의무를 창업자 같은 제3자에게 연대시키는 행위를 예외 다섯 가지 외에 금지하고, 2027년 3월 30일부터 조기 상환 강제·상장 실패 가격 조정 같은 불공정 조건을 그 부분만 무효로 하는 선입니다.",
+      "벤처투자법은 다섯 가지 예외를 제외하고 펀드 형태 투자자가 회사의 의무를 창업자 같은 제3자에게 함께 지우지 못하게 한다. 2027년 3월 30일부터는 조기 상환 강제나 상장 실패에 따른 가격 조정 등 불공정한 조건의 해당 부분만 무효로 한다.",
     canonicalHref: "/economics/business/investment-terms-stock-options#source",
   },
   "biz-terms-option-grant-limits": {
@@ -43926,7 +43926,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "스톡옵션 부여 한도와 행사가 규칙",
     aliases: ["Stock option grant limits and strike price rules"],
     definition:
-      "일반 회사는 상법에 따라 발행주식 10%까지 부여일 실질가액 이상으로, 벤처기업은 벤처기업법에 따라 50%까지 시가 이상(임직원 신주형은 1인 할인액 20억 원 안에서 시가 미만 허용)으로 주고, 2년 재직 뒤 행사하게 하는 규칙입니다.",
+      "상법상 일반 회사는 발행주식의 10%까지 부여일 실질가액 이상으로, 벤처기업법상 벤처기업은 50%까지 시가 이상으로 준다. 임직원에게 신주로 주는 벤처기업은 1인 할인액 20억 원 안에서 시가보다 낮게 정할 수 있다. 2년 이상 재직한 뒤 행사한다.",
     canonicalHref: "/economics/business/investment-terms-stock-options#trace",
   },
   "biz-terms-option-exercise-tax": {
@@ -43936,7 +43936,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "스톡옵션 행사이익 과세 경로",
     aliases: ["Stock option exercise income tax paths"],
     definition:
-      "행사일 시가와 행사가의 차이를 행사 때 근로·기타소득으로 과세하는 원칙에, 벤처기업 임직원의 연 2억 원·누적 5억 원 비과세, 초과분 세액 분할납부, 적격 요건을 갖춘 경우 팔 때 양도소득세로 미루는 과세이연을 대입하는 계산입니다.",
+      "행사일 시가와 행사가의 차이는 행사할 때 근로소득이나 기타소득으로 과세한다. 벤처기업 임직원은 연 2억 원·누적 5억 원 비과세와 초과분 세액 분할납부를 적용할 수 있다. 적격 요건을 갖추면 과세를 미뤄 팔 때 양도소득세로 낼 수도 있다.",
     canonicalHref: "/economics/business/investment-terms-stock-options#trace",
   },
   "biz-terms-founder-vesting-buyback": {
@@ -43946,7 +43946,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "창업자 베스팅과 미베스팅 지분 되사기",
     aliases: ["Founder vesting through unvested share buyback"],
     definition:
-      "이미 주식을 가진 창업자가 일찍 떠나면 시간이 차지 않은 몫을 다른 창업자나 회사가 정한 값에 되사도록 하는 주주간 약정입니다. 클리프와 월별 비율로 남길 몫을 셉니다.",
+      "이미 주식을 가진 창업자가 일찍 떠나면 근무 기간을 채우지 못한 몫을 다른 창업자나 회사가 정한 값에 되사기로 한 주주간 약정이다. 클리프와 월별 비율을 적용해 남는 주식 수를 계산한다.",
     canonicalHref: "/economics/business/investment-terms-stock-options#trace",
   },
   "biz-rnd-consortium-roles": {
@@ -94319,35 +94319,35 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "irrbb-gap-basis-option-risk",
     relation: "extends",
     reason:
-      "irrbb-economic-value-earnings에서 irrbb-gap-basis-option-risk로 파생상품의 실제 업무 판단을 확장합니다.",
+      "은행의 경제가치와 이자이익이 달라지는 원인을 금리 변경 시점, 기준금리와 선택권으로 나눠 살핀다.",
   },
   {
     from: "irrbb-gap-basis-option-risk",
     to: "bank-derivatives-alm-hedge",
     relation: "produces",
     reason:
-      "irrbb-gap-basis-option-risk에서 bank-derivatives-alm-hedge로 파생상품의 실제 업무 판단을 확장합니다.",
+      "은행의 금리 위험을 원인별로 파악한 뒤 자산과 부채에 맞춰 파생상품 헤지를 조정한다.",
   },
   {
     from: "bank-derivatives-alm-hedge",
     to: "hedge-accounting-designation",
     relation: "prerequisite",
     reason:
-      "bank-derivatives-alm-hedge에서 hedge-accounting-designation로 파생상품의 실제 업무 판단을 확장합니다.",
+      "은행이 금리 위험을 줄이려는 거래를 헤지회계에 어떻게 지정할지 확인한다.",
   },
   {
     from: "hedge-accounting-designation",
     to: "hedge-accounting-effectiveness",
     relation: "evaluates",
     reason:
-      "hedge-accounting-designation에서 hedge-accounting-effectiveness로 파생상품의 실제 업무 판단을 확장합니다.",
+      "위험관리 목적과 대상, 수단을 지정한 뒤 실제 수량에 따른 헤지비율과 효과 요건을 확인한다.",
   },
   {
     from: "hedge-accounting-effectiveness",
     to: "hedge-accounting-rebalancing",
     relation: "produces",
     reason:
-      "hedge-accounting-effectiveness에서 hedge-accounting-rebalancing로 파생상품의 실제 업무 판단을 확장합니다.",
+      "효과를 평가하다가 헤지비율이 요건을 충족하지 못하면 목적이 그대로인지 확인해 재조정 여부를 판단한다.",
   },
   {
     from: "financial-product-claim-map",
@@ -94361,56 +94361,56 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "derivatives-tax-timing",
     relation: "constrains",
     reason:
-      "derivatives-tax-character에서 derivatives-tax-timing로 파생상품의 실제 업무 판단을 확장합니다.",
+      "파생상품 손익이 속할 소득 유형을 정한 뒤 어느 과세기간에 반영할지 확인한다.",
   },
   {
     from: "derivatives-tax-timing",
     to: "derivatives-tax-residency-jurisdiction",
     relation: "constrains",
     reason:
-      "derivatives-tax-timing에서 derivatives-tax-residency-jurisdiction로 파생상품의 실제 업무 판단을 확장합니다.",
+      "손익 인식 시점을 정하려면 거주지와 소득 원천에 따라 어느 국가의 규칙이 적용되는지도 확인한다.",
   },
   {
     from: "market-surveillance-case-decision",
     to: "derivatives-market-surveillance",
     relation: "extends",
     reason:
-      "market-surveillance-case-decision에서 derivatives-market-surveillance로 파생상품의 실제 업무 판단을 확장합니다.",
+      "감시 경보에서 위반 여부를 판단하기까지의 절차를 파생상품 주문과 포지션 조사에 적용한다.",
   },
   {
     from: "derivatives-position-limit",
     to: "derivatives-bona-fide-hedge-exemption",
     relation: "constrains",
     reason:
-      "derivatives-position-limit에서 derivatives-bona-fide-hedge-exemption로 파생상품의 실제 업무 판단을 확장합니다.",
+      "합산한 포지션이 한도를 넘으면 선의의 헤지 예외를 인정할 근거를 확인한다.",
   },
   {
     from: "derivatives-market-surveillance",
     to: "derivatives-position-limit",
     relation: "evaluates",
     reason:
-      "derivatives-market-surveillance에서 derivatives-position-limit로 파생상품의 실제 업무 판단을 확장합니다.",
+      "시장감시 자료에서 관련 계좌를 찾아 보유 수량과 포지션 한도를 비교한다.",
   },
   {
     from: "cdd-purpose-source-risk-profile",
     to: "derivatives-aml-risk-path",
     relation: "prerequisite",
     reason:
-      "cdd-purpose-source-risk-profile에서 derivatives-aml-risk-path로 파생상품의 실제 업무 판단을 확장합니다.",
+      "고객확인 때 파악한 거래 목적과 자금 출처를 기준으로 파생상품 거래의 자금 경로를 살핀다.",
   },
   {
     from: "derivatives-aml-risk-path",
     to: "derivatives-trade-funding-lineage",
     relation: "produces",
     reason:
-      "derivatives-aml-risk-path에서 derivatives-trade-funding-lineage로 파생상품의 실제 업무 판단을 확장합니다.",
+      "자금이 이동한 경로를 파악하려고 파생상품 주문과 입출금 내역을 대조한다.",
   },
   {
     from: "derivatives-trade-funding-lineage",
     to: "str-alert-case-decision-boundary",
     relation: "evaluates",
     reason:
-      "derivatives-trade-funding-lineage에서 str-alert-case-decision-boundary로 파생상품의 실제 업무 판단을 확장합니다.",
+      "주문과 자금 이동 내역을 연결한 자료로 경보를 조사하고 의심거래보고 근거를 검토한다.",
   },
   {
     from: "sales-practice-evidence",
@@ -94424,7 +94424,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "derivatives-dispute-redress-path",
     relation: "produces",
     reason:
-      "derivatives-complaint-evidence-pack에서 derivatives-dispute-redress-path로 파생상품의 실제 업무 판단을 확장합니다.",
+      "파생상품 민원 증거를 바탕으로 회사의 답변을 검토하고 외부 구제 절차를 확인한다.",
   },
   {
     from: "uncleared-derivatives-risk-mitigation",
@@ -94438,14 +94438,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "bilateral-initial-margin-segregation",
     relation: "produces",
     reason:
-      "uncleared-initial-margin-pfe의 판단을 bilateral-initial-margin-segregation의 수치·계약·운영 조건으로 확장합니다.",
+      "잠재 미래 노출을 계산한 뒤 두 회사가 각각 제공할 개시증거금과 보관 방식을 확인한다.",
   },
   {
     from: "bilateral-initial-margin-segregation",
     to: "simm-model-governance",
     relation: "produces",
     reason:
-      "bilateral-initial-margin-segregation의 판단을 simm-model-governance의 수치·계약·운영 조건으로 확장합니다.",
+      "두 회사가 따로 보관할 금액을 정하려면 SIMM의 버전과 입력 자료, 검증 내역을 대조해야 한다.",
   },
   {
     from: "uncleared-derivatives-risk-mitigation",
@@ -94459,35 +94459,35 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "derivatives-portfolio-reconciliation",
     relation: "produces",
     reason:
-      "derivatives-trade-confirmation의 판단을 derivatives-portfolio-reconciliation의 수치·계약·운영 조건으로 확장합니다.",
+      "체결 직후 조건을 확인한 거래도 이후에 수정이 생기면 양쪽 장부를 정기적으로 대사해야 한다.",
   },
   {
     from: "derivatives-portfolio-reconciliation",
     to: "derivatives-settlement-exception",
     relation: "produces",
     reason:
-      "derivatives-portfolio-reconciliation의 판단을 derivatives-settlement-exception의 수치·계약·운영 조건으로 확장합니다.",
+      "양쪽 장부를 대조해 지급액이나 결제 조건에서 차이가 발견되면 실제 입금 상태와 결제 실패 원인을 조사한다.",
   },
   {
     from: "margin-liquidity-timing",
     to: "collateral-margin-call",
     relation: "extends",
     reason:
-      "margin-liquidity-timing의 판단을 collateral-margin-call의 수치·계약·운영 조건으로 확장합니다.",
+      "증거금이 필요한 시점에 맞춰 계약상 추가 담보를 얼마나 언제 보낼지 정한다.",
   },
   {
     from: "collateral-margin-call",
     to: "collateral-haircut-value",
     relation: "produces",
     reason:
-      "collateral-margin-call의 판단을 collateral-haircut-value의 수치·계약·운영 조건으로 확장합니다.",
+      "추가 담보 요구액을 채우려면 자산의 시장가에 할인율을 적용한 뒤 인정 가치를 비교한다.",
   },
   {
     from: "collateral-haircut-value",
     to: "collateral-substitution-sequencing",
     relation: "produces",
     reason:
-      "collateral-haircut-value의 판단을 collateral-substitution-sequencing의 수치·계약·운영 조건으로 확장합니다.",
+      "새 자산의 할인 가치가 충분해도 기존 담보를 반환하기 전에 결제 순서를 확인한다.",
   },
   {
     from: "target-market-determination",
@@ -94501,7 +94501,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "derivatives-post-sale-product-review",
     relation: "produces",
     reason:
-      "derivatives-negative-target-market의 판단을 derivatives-post-sale-product-review의 수치·계약·운영 조건으로 확장합니다.",
+      "반대시장에 해당하는 고객에게 상품이 팔렸는지 확인한 뒤 판매 전략이나 상품을 바꿀지 검토한다.",
   },
   {
     from: "monte-carlo-derivative-pricing",
@@ -94823,7 +94823,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "portfolio-compression-cycle",
     relation: "extends",
     reason:
-      "derivatives-portfolio-reconciliation의 기존 구분을 포트폴리오 압축 주기의 수치·계약·운영 판단으로 확장합니다.",
+      "포트폴리오를 대사할 때 맞춘 거래 조건과 평가액은 압축 대상을 정하고 압축 뒤에 남은 거래를 확인할 때 쓴다.",
   },
   {
     from: "portfolio-compression-cycle",
@@ -94844,7 +94844,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cheapest-to-deliver-collateral",
     relation: "extends",
     reason:
-      "collateral-haircut-value의 기존 구분을 최소비용 담보 배정의 수치·계약·운영 판단으로 확장합니다.",
+      "적격 자산의 할인 가치를 먼저 구한 뒤 같은 요구액을 채우는 조합 가운데 조달비용이 낮은 조합을 찾는다.",
   },
   {
     from: "cheapest-to-deliver-collateral",
@@ -95012,7 +95012,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "section-1256-year-end-mark-ledger",
     relation: "extends",
     reason:
-      "파생상품 세금 인식 시점의 기존 구분을 Section 1256 연말 시가평가 장부의 수치·계약·운영 판단으로 확장합니다.",
+      "미국 세법의 Section 1256에 해당하는 계약은 연말까지 보유해도 시가평가로 손익이 생길 수 있다.",
   },
   {
     from: "section-1256-year-end-mark-ledger",
@@ -95538,7 +95538,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "singapore-derivatives-book-retention",
     relation: "extends",
     reason:
-      "derivatives-complaint-evidence-pack의 기존 구분을 싱가포르 파생상품 장부 보존기간의 실제 장부와 절차로 확장합니다.",
+      "민원에 필요한 자료를 기준으로 싱가포르 파생상품 거래 장부의 보존 기간과 절차를 확인한다.",
   },
   {
     from: "singapore-derivatives-book-retention",
@@ -97913,49 +97913,49 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "biz-tips-grant-without-dilution",
     to: "biz-tips-private-first-screening",
     relation: "prerequisite",
-    reason: "투자사가 지분을 받고 먼저 돈을 넣는 이유를 보려면 지분 투자와 출연금이 서로 다른 대가를 치른다는 구분이 먼저 필요합니다.",
+    reason: "투자금에는 지분이 따르고 출연금에는 사용 조건이 붙는다. 이 차이로 민간 투자사가 먼저 지분을 받고 투자하는 이유를 이해할 수 있다.",
   },
   {
     from: "biz-tips-private-first-screening",
     to: "biz-tips-ownership-floor-ceiling",
     relation: "constrains",
-    reason: "민간 투자사가 먼저 지분을 받는 구조라서 그 지분이 회사를 지배하지 못하도록 상한과 창업팀 하한이 붙습니다.",
+    reason: "먼저 투자한 쪽이 회사를 지배하지 못하도록 투자사 지분의 상한과 창업팀 지분의 하한을 둔다.",
   },
   {
     from: "biz-tips-grant-without-dilution",
     to: "biz-tips-matching-share-budget",
     relation: "extends",
-    reason: "지분을 내주지 않는 대가 가운데 하나가 회사도 총액의 25% 이상을 함께 걸어야 한다는 매칭 조건입니다.",
+    reason: "회사는 정부 연구비에 지분을 내주지 않지만 총연구비의 25% 이상을 직접 부담해야 한다.",
   },
   {
     from: "biz-tips-matching-share-budget",
     to: "biz-tips-rnd-settlement-recovery",
     relation: "prerequisite",
-    reason: "정산은 계획서의 총액과 회사 몫을 기준으로 남은 돈과 내지 않은 몫을 찾으므로 매칭 계산이 먼저 서야 합니다.",
+    reason: "계획서의 총액과 회사 몫을 알아야 정산할 때 남은 돈과 내지 않은 돈을 찾을 수 있다.",
   },
   {
     from: "biz-tips-rnd-settlement-recovery",
     to: "biz-tips-government-royalty-cap",
     relation: "contrasts",
-    reason: "정산은 과제 기간의 지출을 되돌리는 절차이고 기술료는 과제 뒤 성과의 수익 일부를 내는 의무라 시점과 기준이 다릅니다.",
+    reason: "정산할 때는 과제 기간 중 쓴 돈을 확인하고 남은 돈과 잘못 쓴 돈을 돌려준다. 기술료는 성과에서 수익이 난 뒤 일부를 내는 의무라 시점과 기준이 다르다.",
   },
   {
     from: "biz-tips-private-first-screening",
     to: "biz-tips-rejection-cancellation-outcome",
     relation: "produces",
-    reason: "투자 계약이 정부 평가보다 먼저 맺어지므로 미선정이면 투자가 남고, 선정 뒤 투자가 취소되면 정부 지원의 전제가 사라집니다.",
+    reason: "투자 계약은 정부 평가보다 먼저 맺는다. 선정되지 않으면 투자가 남지만 선정 뒤 계약이 취소되면 정부 지원의 전제가 사라진다.",
   },
   {
     from: "biz-equity-pre-post-money-pricing",
     to: "biz-equity-proportional-dilution",
     relation: "produces",
-    reason: "한 주 값과 발행 주식 수가 정해지면 기존 주주 모두의 지분율이 같은 배수로 줄어드는 결과가 나옵니다.",
+    reason: "새 주식의 가격과 발행 수량을 정하면 기존 주주 모두의 지분율이 몇 배로 줄어드는지 알 수 있다.",
   },
   {
     from: "biz-equity-proportional-dilution",
     to: "biz-equity-primary-secondary-cash",
     relation: "contrasts",
-    reason: "신주는 모두를 같은 비율로 희석하며 회사에 돈을 남기지만, 구주 거래는 판 주주만 줄이고 회사 현금을 바꾸지 않습니다.",
+    reason: "신주를 발행하면 기존 주주 모두 같은 비율로 희석되고 회사가 돈을 받는다. 구주 거래는 판 주주의 지분만 줄고 회사 현금은 그대로다.",
   },
   {
     from: "working-capital-gap",
@@ -97967,19 +97967,19 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "biz-equity-pre-post-money-pricing",
     to: "biz-equity-instrument-shapes",
     relation: "extends",
-    reason: "보통주 한 라운드의 가격 계산을 지분이 나중에 생기거나 갚을 의무가 붙는 다른 투자 모양으로 넓힙니다.",
+    reason: "보통주의 주당 가격을 계산한 뒤 나중에 지분을 정하거나 회사가 갚을 의무를 지는 방식과 비교한다.",
   },
   {
     from: "biz-equity-instrument-shapes",
     to: "biz-equity-conditional-equity-conversion",
     relation: "prerequisite",
-    reason: "조건부지분 계약이 지금 주식도 만기도 없는 모양이라는 비교가 먼저 서야 다음 라운드 전환 계산을 읽을 수 있습니다.",
+    reason: "조건부지분인수계약은 당장 주식을 주지 않고 만기도 없다. 이 조건을 알아야 다음 라운드에서 몇 주로 바뀌는지 계산할 수 있다.",
   },
   {
     from: "biz-equity-pre-post-money-pricing",
     to: "biz-equity-conditional-equity-conversion",
     relation: "prerequisite",
-    reason: "상한 가격과 할인 가격 모두 다음 라운드의 프리머니와 한 주 값에서 출발합니다.",
+    reason: "다음 라운드의 프리머니와 한 주 값을 확인한 뒤 상한과 할인을 적용한 주당 가격을 비교한다.",
   },
   {
     from: "residual-claim",
@@ -97991,73 +97991,73 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "biz-equity-instrument-shapes",
     to: "biz-equity-nonparticipating-preference",
     relation: "produces",
-    reason: "상환전환우선주라는 모양을 고르면 매각 때 원금 우선 회수와 전환 가운데 큰 쪽을 고르는 분배 순서가 생깁니다.",
+    reason: "사례의 상환전환우선주는 회사가 팔릴 때 원금을 먼저 받는 쪽과 보통주로 바꾸는 쪽 중 금액이 더 큰 쪽을 고를 수 있다.",
   },
   {
     from: "biz-equity-pre-post-money-pricing",
     to: "biz-equity-option-pool-shuffle",
     relation: "extends",
-    reason: "프리머니를 나누는 투자 전 주식 수에 직원 몫 풀을 넣으면 같은 프리머니에서 한 주 값이 내려갑니다.",
+    reason: "투자 전 주식 수에 직원 몫을 더하면 같은 프리머니를 더 많은 주식으로 나눠야 해 한 주 값이 내려간다.",
   },
   {
     from: "biz-equity-option-pool-shuffle",
     to: "biz-equity-proportional-dilution",
     relation: "constrains",
-    reason: "풀을 투자 전에 넣으면 그 희석이 투자자가 아니라 기존 주주에게만 몰려 비례 희석의 배분이 달라집니다.",
+    reason: "투자 전 주식 수에 직원 몫을 미리 넣으면 기존 주주가 그만큼의 희석을 모두 부담하고 새 투자자는 원래 지분율을 유지한다.",
   },
   {
     from: "biz-tips-ownership-floor-ceiling",
     to: "biz-terms-founder-vesting-buyback",
     relation: "constrains",
-    reason: "정부 연구비 매칭의 추천에서 협약 사이에 베스팅으로 창업자 지분이 옮겨지면 창업팀 하한과 투자사 상한을 다시 계산해야 합니다.",
+    reason: "정부 연구비 추천과 협약 사이에 베스팅으로 창업자 지분이 옮겨 가면 창업팀 하한과 투자사 상한을 다시 계산해야 한다.",
   },
   {
     from: "biz-tips-rejection-cancellation-outcome",
     to: "biz-terms-statutory-term-limits",
     relation: "prerequisite",
-    reason: "미선정 시 상환 조항처럼 계약서가 남는 것을 바꾼다는 점을 알아야, 법이 그런 조항 가운데 어떤 부분을 무효로 하는지 읽을 수 있습니다.",
+    reason: "선정되지 않을 때 돈을 돌려주는 조항처럼 계약이 결과를 바꾸는 경우에는 법에서 어떤 부분을 무효로 정하는지 살핀다.",
   },
   {
     from: "biz-terms-consent-right",
     to: "biz-terms-put-penalty-claim",
     relation: "produces",
-    reason: "동의권을 어기면 계약의 제재 조항인 되사기 청구와 위약벌이 깨어납니다.",
+    reason: "사전 동의를 받지 않으면 투자자는 계약의 제재 조항에 따라 주식을 되사라고 요구하고 위약벌을 청구할 수 있다.",
   },
   {
     from: "biz-terms-consent-right",
     to: "biz-terms-option-grant-limits",
     relation: "constrains",
-    reason: "스톡옵션 부여는 대개 동의권 항목이라 법의 한도 안이어도 투자자 서면 동의가 먼저입니다.",
+    reason: "스톡옵션 부여에는 대개 투자자 동의가 필요하다. 법정 한도 안에서 주더라도 서면 동의를 먼저 받는다.",
   },
   {
     from: "biz-terms-share-transfer-rights",
     to: "biz-terms-founder-vesting-buyback",
     relation: "contrasts",
-    reason: "처분 제한 약정은 창업자가 팔 때 투자자를 지키고, 베스팅은 창업자가 떠날 때 남은 창업자를 지킵니다.",
+    reason: "창업자가 주식을 팔 때 처분 제한 약정은 투자자를 보호한다. 창업자가 떠날 때 베스팅은 남은 창업자를 보호한다.",
   },
   {
     from: "biz-terms-refixing-method",
     to: "biz-terms-statutory-term-limits",
     relation: "constrains",
-    reason: "상장 실패를 이유로 대통령령 범위를 넘어 가격을 조정하는 리픽싱은 2027년 3월 30일부터 그 부분만 무효가 됩니다.",
+    reason: "2027년 3월 30일부터는 상장 실패를 이유로 대통령령 범위를 넘어 가격을 조정하는 리픽싱 조항 중 그 부분만 무효가 된다.",
   },
   {
     from: "biz-terms-put-penalty-claim",
     to: "biz-terms-statutory-term-limits",
     relation: "constrains",
-    reason: "되사기 청구와 위약벌을 창업자 개인에게 연대시키는 조항은 펀드 형태 투자자라면 예외 사유가 아닌 한 금지됩니다.",
+    reason: "펀드 형태의 투자자가 창업자 개인에게 되사기 청구와 위약벌의 연대책임을 지우는 조항은 예외 사유가 없으면 금지된다.",
   },
   {
     from: "biz-terms-option-grant-limits",
     to: "biz-terms-option-exercise-tax",
     relation: "prerequisite",
-    reason: "벤처기업법에 따른 부여인지, 시가 미만 할인인지가 비과세와 과세이연을 받을 수 있는지를 정합니다.",
+    reason: "벤처기업법에 따라 스톡옵션을 줬는지, 시가보다 싸게 줬는지에 따라 비과세와 과세이연을 적용할 수 있는지가 달라진다.",
   },
   {
     from: "biz-tips-matching-share-budget",
     to: "biz-rnd-size-tiered-cost-share",
     relation: "extends",
-    reason: "정부 몫에서 거꾸로 총액과 회사 몫을 세는 계산을 기업 규모별로 다른 비율과 현금 하한으로 넓힙니다.",
+    reason: "정부 몫에서 총액과 회사 몫을 거꾸로 구하는 방식에 기업 규모별 부담 비율과 현금 하한을 적용한다.",
   },
   {
     from: "biz-rnd-consortium-roles",
@@ -98069,7 +98069,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "biz-rnd-cost-category-evidence",
     to: "biz-tips-rnd-settlement-recovery",
     relation: "produces",
-    reason: "항목별 집행과 증빙이 정산의 입력이 되고, 증빙 없는 지출은 기준 밖 사용으로 회수 대상이 됩니다.",
+    reason: "항목별 지출과 증빙으로 정산한다. 증빙이 없는 지출은 기준 밖 사용으로 보아 회수 대상에 넣는다.",
   },
   {
     from: "biz-rnd-concurrent-project-limit",
@@ -98081,7 +98081,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "biz-tips-rnd-settlement-recovery",
     to: "biz-rnd-sanction-escalation",
     relation: "enables",
-    reason: "회수금을 기한 안에 내지 않으면 그 자체가 참여 제한과 제재부가금 사유가 되어 회수에 강제력이 붙습니다.",
+    reason: "회수금을 기한 안에 내지 않은 사실 자체가 참여 제한과 제재부가금 사유가 될 수 있어 회수에 강제력이 생긴다.",
   },
   {
     from: "biz-rnd-research-notebook-duty",
@@ -98093,13 +98093,13 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "biz-tips-matching-share-budget",
     to: "biz-rnd-voucher-demand-supply",
     relation: "contrasts",
-    reason: "연구비는 연구하는 기관에 돈을 주고 나중에 정산하지만, 바우처는 사는 쪽에 현금을 주지 않고 납품 확인 뒤 파는 쪽에 보냅니다.",
+    reason: "연구비는 연구기관에 주고 나중에 정산한다. 바우처는 사는 쪽에 현금을 주지 않고 납품을 확인한 뒤 파는 쪽에 지급한다.",
   },
   {
     from: "biz-tips-government-royalty-cap",
     to: "biz-rnd-size-tiered-cost-share",
     relation: "contrasts",
-    reason: "자기 몫은 과제 기간에 미리 거는 돈이고 기술료는 성과가 팔린 뒤 정부 몫에 비례한 상한까지 내는 돈이라 시점과 기준이 다릅니다.",
+    reason: "회사 부담금은 과제를 진행하는 동안 내고 기술료는 성과가 팔린 뒤 정부 몫에 비례한 상한까지 낸다. 두 돈은 시점과 기준이 다르다.",
   },
   {
     from: "working-capital-gap",
@@ -98111,7 +98111,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "biz-tips-private-first-screening",
     to: "biz-runway-public-lp-matching",
     relation: "extends",
-    reason: "정부가 민간의 판단과 돈을 먼저 세우고 자기 돈을 얹는 방식을 연구비 매칭에서 펀드 출자 매칭으로 넓힙니다.",
+    reason: "정부가 민간의 판단과 투자를 보고 돈을 보태는 방식을 연구비 분담에 이어 펀드 출자에도 적용해 본다.",
   },
   {
     from: "biz-runway-public-lp-matching",
@@ -98135,7 +98135,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "biz-tips-grant-without-dilution",
     to: "biz-runway-guaranteed-bank-loan",
     relation: "contrasts",
-    reason: "출연금은 지분도 상환도 없이 쓰는 규칙을 받고, 보증 대출은 지분을 지키는 대신 이자와 원금 상환을 받습니다.",
+    reason: "출연금은 지분을 내주거나 원금을 갚는 대신 사용 규칙을 지킨다. 보증 대출은 지분은 유지하지만 이자와 원금을 갚아야 한다.",
   },
   {
     from: "biz-runway-guaranteed-bank-loan",
@@ -98249,7 +98249,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "biz-tips-grant-without-dilution",
     to: "biz-gov-minutes-authority-chain",
     relation: "prerequisite",
-    reason: "투자가 새 주식을 발행하는 일이라는 구분이 서야, 그 발행이 왜 정관 근거와 결의와 등기를 요구하는지 따라갈 수 있습니다.",
+    reason: "지분 투자를 받을 때 새 주식을 발행한다는 점에서 출발해 정관의 근거와 결의, 등기가 왜 필요한지 살펴본다.",
   },
   {
     from: "biz-gov-par-capital-vs-cash",
@@ -98339,7 +98339,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "biz-tips-matching-share-budget",
     to: "biz-tax-rnd-credit-carryforward",
     relation: "contrasts",
-    reason: "정부 연구비는 계획대로 쓰고 정산하는 돈이고 세액공제는 회사가 쓴 연구비 일부를 세금으로 돌려받는 일이라 같은 해 현금으로 더하지 않습니다.",
+    reason: "정부 연구비는 계획대로 쓰고 정산하는 돈이다. 세액공제는 회사가 쓴 연구비 일부를 세금에서 빼는 일이라 같은 해에 들어온 현금으로 더하지 않는다.",
   },
   { from: "time-to-first-token", to: "first-token-wait-composition", relation: "extends", reason: "클라이언트 기준 첫 토큰 지연을 대기·토큰화·prefill·전송 구간으로 나눠, 어느 칸이 늘었는지 읽게 한다." },
   { from: "transformer-block", to: "layer-output-updated-vector", relation: "extends", reason: "같은 모양의 블록을 쌓는 구조에서 각 블록의 출력이 토큰이 아니라 같은 자리 벡터라는 점을 분명히 한다." },

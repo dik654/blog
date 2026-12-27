@@ -21,10 +21,10 @@ const EVENTS: readonly { name: string; detail: string; bundles: readonly Bundle[
 const ACCENT = "#2563eb";
 
 const SCENES = [
-  { label: "네 묶음에 흩어진 기록", summary: "판매 · 체결 · 증거금 · 민원", note: "2절의 네 묶음은 따로 쌓입니다. 묶음 안에서만 보면 손실 30 앞에 어떤 설명과 가격이 있었고, 그 뒤에 통지와 청산이 어떤 순서로 왔는지 알 수 없습니다." },
-  { label: "사건 순서로 한 줄에 놓기", summary: "개설 → … → 답변", note: "일곱 사건을 일어난 순서대로 한 줄에 놓고, 각 시각이 어느 표준시간대이고 어느 시스템 원본에서 왔는지 함께 적습니다. 칸 간격은 순서만 보여 주며 실제 시간 비율이 아닙니다." },
-  { label: "고객 캡처를 원본과 맞춰 보기", summary: "캡처 = 단서, 결론 아님", note: "고객 화면 캡처는 중요한 단서지만 서버 로그, 가격 원천, 전화·채팅 녹취와 맞춰 봅니다. 회사 내부 정책도 실제 약관과 고객에게 준 문서에 들어 있었는지 확인합니다." },
-  { label: "통지와 청산, 어느 쪽이 먼저였나", summary: "같은 부족액 10, 다른 순서", note: "부족액 10은 두 경우 모두 같습니다. 3절은 고객 통지 전에 청산했는지도 보라고 합니다. 이 순서는 약관, 가격 원천, 급격한 가격 틈에서의 집행과 함께 판단할 사실 하나이며 그것만으로 결론을 내리지 않습니다." },
+  { label: "네 묶음에 흩어진 기록", summary: "판매 · 체결 · 증거금 · 민원", note: "2절의 네 묶음은 따로 쌓인다. 묶음 안에서만 보면 손실 30 앞에 어떤 설명과 가격이 있었고, 그 뒤에 통지와 청산이 어떤 순서로 왔는지 알 수 없다." },
+  { label: "사건 순서로 한 줄에 놓기", summary: "개설 → … → 답변", note: "일곱 사건을 일어난 순서대로 한 줄에 놓고, 각 시각이 어느 표준시간대이고 어느 시스템 원본에서 왔는지 함께 적는다. 칸 간격은 순서만 보여 주며 실제 시간 비율이 아니다." },
+  { label: "고객 캡처를 원본과 맞춰 보기", summary: "캡처 = 단서, 결론 아님", note: "고객 화면 캡처는 중요한 단서지만 서버 로그, 가격 출처, 전화·채팅 녹취와 맞춰 본다. 회사 내부 정책도 실제 약관과 고객에게 준 문서에 들어 있었는지 확인한다." },
+  { label: "통지와 청산, 어느 쪽이 먼저였나", summary: "같은 부족액 10, 다른 순서", note: "부족액 10은 두 경우 모두 같다. 3절에서처럼 고객에게 알리기 전에 청산했는지도 살핀다. 이 순서는 약관, 가격 출처, 가격이 급변했을 때의 주문 집행과 함께 판단할 사실 하나이며 그것만으로 결론을 내리지 않는다." },
 ] as const;
 
 function Tag({ label, strong = false }: { label: string; strong?: boolean }) {
@@ -89,7 +89,7 @@ function Ordered() {
 }
 
 function CrossCheck() {
-  const sources = ["서버 로그", "가격 원천", "전화·채팅 녹취"];
+  const sources = ["서버 로그", "가격 출처", "전화·채팅 녹취"];
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       <div className="rounded-lg border border-dashed p-3" style={{ borderColor: "#d97706" }}>
@@ -146,7 +146,7 @@ function NoticeOrder() {
     <div className="space-y-2">
       <Order title="순서 가: 통지가 먼저" steps={["손실 · 자금 70", "통지", "청산"]} />
       <Order title="순서 나: 청산이 먼저" steps={["손실 · 자금 70", "청산", "통지"]} />
-      <p className="text-xs leading-5 text-muted-foreground">어느 순서였는지는 증거금 기록의 통지 시각과 체결 기록의 청산 시각을 같은 시간대로 맞춰야 보입니다.</p>
+      <p className="text-xs leading-5 text-muted-foreground">어느 순서였는지는 증거금 기록의 통지 시각과 체결 기록의 청산 시각을 같은 시간대로 맞춰야 보인다.</p>
     </div>
   );
 }
@@ -155,8 +155,8 @@ export default function EvidenceTimelineViz() {
   return (
     <SceneShell
       eyebrow="사건 시간줄"
-      title="네 묶음의 기록을 한 줄의 시간 순서로"
-      description="1·3절의 사례(자금 100, 손실 30, 필요 증거금 80, 부족 10)를 2절의 네 기록 묶음과 이 절의 일곱 사건으로 다시 놓습니다. 각 사건의 실제 시각은 본문에 없어 순서만 표시합니다."
+      title="네 종류의 기록을 시간순으로 비교한다"
+      description="1·3절의 사례(자금 100, 손실 30, 필요 증거금 80, 부족 10)를 2절의 네 기록 묶음과 이 절의 일곱 사건으로 다시 놓는다. 각 사건이 일어난 정확한 시각은 주어지지 않아 순서만 표시했다."
       ariaLabel="판매, 체결, 증거금, 민원 기록을 일곱 사건의 시간줄로 합치고 통지와 청산의 순서를 비교하는 장면"
       scenes={SCENES}
       render={(active) => {
