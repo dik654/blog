@@ -1497,7 +1497,7 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "saas/edge-request-defense-pipeline": {
     action: "keep" as const,
     status: "reviewed" as const,
-    reviewedAt: "2026-09-11",
+    reviewedAt: "2026-12-27",
     rationale:
       "본문은 6 section·concept 7개로 keep 범위다. 층별 비용 기울기가 글 전체의 단일 논지라 층을 나누면 각 글이 같은 비용 논증을 다시 세워야 한다.",
     sharedGate:
@@ -1506,7 +1506,7 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "saas/anycast-delivery-continuity": {
     action: "keep" as const,
     status: "reviewed" as const,
-    reviewedAt: "2026-09-11",
+    reviewedAt: "2026-12-27",
     rationale:
       "본문은 6 section·concept 7개로 keep 범위다. 경로·서버·판정·변경 네 층이 하나의 장애 시간 합을 나눠 갖는 구조라 나누면 각 글이 같은 시간 분해를 다시 세워야 한다.",
     sharedGate:
@@ -1515,7 +1515,7 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "saas/private-access-inbound-closure": {
     action: "keep" as const,
     status: "reviewed" as const,
-    reviewedAt: "2026-09-11",
+    reviewedAt: "2026-12-27",
     rationale:
       "본문은 6 section·concept 7개로 keep 범위다. 두 축이 서로를 보완해야 결론이 서는 구조라 나누면 각 글이 나머지 축을 다시 세워야 한다.",
     sharedGate:
@@ -6326,9 +6326,9 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/regression-metrics": "0c3a39775019b2fa",
   "ai/ranking-metrics": "12c4699ed385643c",
   "ai/metric-selection-protocol": "97cf27230e82d607",
-  "saas/edge-request-defense-pipeline": "a9eae6e8794a8db7",
-  "saas/anycast-delivery-continuity": "bf7d458bca60a072",
-  "saas/private-access-inbound-closure": "807d95d325f8c9b4",
+  "saas/edge-request-defense-pipeline": "8d0bedd5ec504fb0",
+  "saas/anycast-delivery-continuity": "7b42710acde815ed",
+  "saas/private-access-inbound-closure": "5aedb020e57c75bb",
   "ai/onprem-k8s-inference-platform": "bf941b3968ac3646",
   "firms/why-firms-exist": "74307b7506a7aab2",
   "firms/scale-and-cost-structure": "5910a5740b342225",
