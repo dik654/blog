@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import type { Category } from "@/content";
+import { getCategoryBySlug, type Category } from "@/content";
 import {
   bookVolumeHref,
   locateInBook,
@@ -52,7 +52,7 @@ function FlowSlot({ book, layer, id }: { book: ResolvedBook; layer: FlowLayer; i
   const entry = getBookFlow(book.category, layer, id);
   if (!entry) return null;
   return (
-    <div data-book-flow={`${layer}:${id}`} className={layer === "book" ? "mt-2 [&_[data-flow-figure]>figure]:mt-2" : "mt-4"}>
+    <div data-book-flow={`${layer}:${id}`} className="mt-2">
       <FlowFigure entry={entry} book={book} />
     </div>
   );
@@ -91,7 +91,7 @@ function VolumeList({ book }: { book: ResolvedBook }) {
         {book.title}
       </h2>
       <FlowSlot book={book} layer="book" id={book.category} />
-      <p className="mt-2 max-w-3xl break-keep text-[0.9375rem] leading-6 text-foreground/70 sm:text-sm">
+      <p className="mt-2 max-w-3xl break-keep text-base leading-6 text-foreground/70 sm:text-sm">
         {book.description}
       </p>
       <RelatedChapterLinks volumes={related.volumes} />
@@ -110,7 +110,7 @@ function VolumeList({ book }: { book: ResolvedBook }) {
                 <Link
                   to={bookVolumeHref(book.category, volume.id)}
                   data-book-goal={volume.id}
-                  className="flex min-h-11 items-center justify-between gap-3 border-b border-border/50 py-2 text-[0.9375rem] leading-6 text-foreground hover:text-primary sm:text-sm"
+                  className="flex min-h-11 items-center justify-between gap-3 border-b border-border/50 py-2 text-base leading-6 text-foreground hover:text-primary sm:text-sm"
                 >
                   <span className="break-keep">{goal.goal}</span>
                   <span className="shrink-0 text-sm font-bold text-primary sm:text-xs">
@@ -154,7 +154,7 @@ function VolumeList({ book }: { book: ResolvedBook }) {
                   <li
                     key={part.id}
                     data-volume-part
-                    className="flex gap-2 text-[0.9375rem] leading-6 text-foreground/85 sm:text-sm"
+                    className="flex gap-2 text-base leading-6 text-foreground/85 sm:text-sm"
                   >
                     <span className="w-9 shrink-0 font-bold tabular-nums text-muted-foreground">
                       {part.number}부
@@ -174,7 +174,7 @@ function VolumeList({ book }: { book: ResolvedBook }) {
                   key={guide.href}
                   to={guide.href}
                   data-book-guide
-                  className="mx-4 mb-4 inline-flex min-h-11 items-center rounded-lg border border-primary/40 bg-primary/5 px-3 py-2 text-[0.9375rem] font-bold leading-6 text-primary hover:border-primary sm:mx-5 sm:mb-5 sm:text-sm"
+                  className="mx-4 mb-4 inline-flex min-h-11 items-center rounded-lg border border-primary/40 bg-primary/5 px-3 py-2 text-base font-bold leading-6 text-primary hover:border-primary sm:mx-5 sm:mb-5 sm:text-sm"
                 >
                   <span className="break-keep">{guide.label} →</span>
                 </Link>
@@ -199,7 +199,7 @@ function SectionLink({
       to={section.href}
       data-book-section={section.level}
       onClick={() => writeStorage(lastReadKey(categorySlug), section.route)}
-      className="group flex min-h-11 items-start gap-3 rounded-md px-2 py-2.5 text-[0.9375rem] leading-6 text-foreground hover:bg-primary/[0.05] hover:text-primary sm:min-h-0 sm:py-1.5 sm:text-sm"
+      className="group flex min-h-11 items-start gap-3 rounded-md px-2 py-2.5 text-base leading-6 text-foreground hover:bg-primary/[0.05] hover:text-primary sm:min-h-0 sm:py-1.5 sm:text-sm"
     >
       <span className="w-10 shrink-0 font-semibold tabular-nums text-muted-foreground group-hover:text-primary">
         {section.number ?? "·"}
@@ -207,8 +207,8 @@ function SectionLink({
       <span className="min-w-0 break-keep">
         {section.title}
         {section.category !== categorySlug && (
-          <span className="ml-2 whitespace-nowrap rounded border border-border px-1.5 py-0.5 text-sm font-semibold uppercase text-muted-foreground sm:text-xs">
-            {section.category}
+          <span className="ml-2 inline-block max-w-[calc(100%-0.5rem)] rounded border border-border px-1.5 py-0.5 align-baseline text-sm font-semibold leading-5 text-muted-foreground [overflow-wrap:anywhere] sm:text-xs">
+            {getCategoryBySlug(section.category)?.name ?? section.category}
           </span>
         )}
       </span>
@@ -261,6 +261,37 @@ function ChapterBlock({
   open: boolean;
   onToggle: () => void;
 }) {
+  const summary = (
+    <span data-chapter-summary className="mt-0.5 block break-keep text-base leading-6 text-foreground/70 sm:text-sm">
+      {chapter.summary}
+    </span>
+  );
+  const readingNotes = (chapter.requires.length > 0 || chapter.skipIf) && (
+    <div className="mb-2 space-y-1 pl-[3.75rem] text-sm leading-6 text-muted-foreground sm:text-xs sm:leading-5">
+      {chapter.requires.length > 0 && (
+        <p data-chapter-requires className="flex flex-wrap items-center gap-x-1">
+          <span>이 장을 읽기 전에:</span>
+          {chapter.requires.map((required, index) => (
+            <span key={required.id} className="inline-flex items-center">
+              <Link
+                to={bookVolumeHref(categorySlug, required.volumeId, required.id)}
+                className="inline-flex min-h-11 items-center px-1 font-bold text-primary underline-offset-2 hover:underline sm:min-h-0"
+              >
+                {required.label}
+              </Link>
+              {index < chapter.requires.length - 1 && <span>,</span>}
+            </span>
+          ))}
+        </p>
+      )}
+      {chapter.skipIf && (
+        <p data-chapter-skip className="break-keep">
+          이미 안다면: {chapter.skipIf}
+        </p>
+      )}
+    </div>
+  );
+
   const panelId = `book-chapter-${chapter.id}-sections`;
   const flow = getBookFlow(book.category, "chapter", chapter.id);
   return (
@@ -290,12 +321,7 @@ function ChapterBlock({
           >
             {chapter.title}
           </span>
-          <span
-            data-chapter-summary
-            className="mt-0.5 block break-keep text-[0.9375rem] leading-6 text-foreground/70 sm:text-sm"
-          >
-            {chapter.summary}
-          </span>
+          {!open && summary}
         </span>
         <span
           aria-hidden="true"
@@ -305,32 +331,7 @@ function ChapterBlock({
         </span>
       </button>
 
-      {(chapter.requires.length > 0 || chapter.skipIf) && (
-        <div className="mb-2 space-y-1 pl-[3.75rem] text-sm leading-6 text-muted-foreground sm:text-xs sm:leading-5">
-          {chapter.requires.length > 0 && (
-            <p data-chapter-requires className="flex flex-wrap items-center gap-x-1">
-              <span>이 장을 읽기 전에:</span>
-              {chapter.requires.map((required, index) => (
-                <span key={required.id} className="inline-flex items-center">
-                  <Link
-                    to={bookVolumeHref(categorySlug, required.volumeId, required.id)}
-                    className="inline-flex min-h-11 items-center px-1 font-bold text-primary underline-offset-2 hover:underline sm:min-h-0"
-                  >
-                    {required.label}
-                  </Link>
-                  {index < chapter.requires.length - 1 && <span>,</span>}
-                </span>
-              ))}
-            </p>
-          )}
-          {chapter.skipIf && (
-            <p data-chapter-skip className="break-keep">
-              이미 안다면: {chapter.skipIf}
-            </p>
-          )}
-        </div>
-      )}
-
+      {!open && readingNotes}
       {open && (
         <div id={panelId} className="pb-3 pl-0 sm:pl-[3rem]">
           {flow && (
@@ -338,6 +339,8 @@ function ChapterBlock({
               <FlowFigure entry={flow} book={book} />
             </div>
           )}
+          {summary}
+          {readingNotes}
           <ol>
             {chapter.main.map((section) => (
               <li key={section.route}>
@@ -426,22 +429,20 @@ function VolumeToc({
       >
         ← 권 목록
       </Link>
-      <p className="mt-1 text-sm font-black tracking-wide text-primary">
-        {volume.number}권
-      </p>
       <h2
         data-volume-title
-        className="text-2xl font-bold tracking-tight text-foreground"
+        className="mt-1 break-keep text-2xl font-bold tracking-tight text-foreground"
       >
+        <span className="mr-2 text-primary">{volume.number}권</span>
         {volume.title}
       </h2>
+      <FlowSlot book={book} layer="volume" id={volume.id} />
       <p
         data-volume-question
         className="mt-1 break-keep text-base leading-7 text-foreground/75"
       >
         {volume.question}
       </p>
-      <FlowSlot book={book} layer="volume" id={volume.id} />
 
       <div
         data-book-how-to-read
@@ -450,7 +451,7 @@ function VolumeToc({
         <h3 className="text-base font-bold text-foreground sm:text-sm">
           이 권을 읽는 법
         </h3>
-        <ul className="mt-2 list-disc space-y-1.5 pl-5 text-[0.9375rem] leading-6 text-foreground/80 sm:text-sm">
+        <ul className="mt-2 list-disc space-y-1.5 pl-5 text-base leading-6 text-foreground/80 sm:text-sm">
           {volume.howToRead.map((line) => (
             <li key={line} className="break-keep">
               {line}
@@ -463,7 +464,7 @@ function VolumeToc({
               key={guide.href}
               to={guide.href}
               data-book-guide
-              className="inline-flex min-h-11 items-center rounded-lg border border-primary/40 bg-background px-3 py-2 text-[0.9375rem] font-bold leading-6 text-primary hover:border-primary sm:text-sm"
+              className="inline-flex min-h-11 items-center rounded-lg border border-primary/40 bg-background px-3 py-2 text-base font-bold leading-6 text-primary hover:border-primary sm:text-sm"
             >
               <span className="break-keep">{guide.label} →</span>
             </Link>
@@ -494,10 +495,10 @@ function VolumeToc({
             <span className="mr-2 text-primary">{part.number}부</span>
             {part.title}
           </h3>
-          <p className="mt-2 break-keep text-[0.9375rem] leading-6 text-foreground/70 sm:text-sm">
+          <FlowSlot book={book} layer="part" id={part.id} />
+          <p className="mt-2 break-keep text-base leading-6 text-foreground/70 sm:text-sm">
             {part.summary}
           </p>
-          <FlowSlot book={book} layer="part" id={part.id} />
           <ol className="mt-1">
             {part.chapters.map((chapter) => (
               <ChapterBlock

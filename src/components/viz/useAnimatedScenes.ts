@@ -66,12 +66,15 @@ export function useAnimatedScenes(
     playbackId?: string;
     /** 처음 보일 장면 번호. 생략하면 0입니다(기존 동작). */
     initialActive?: number;
+    /** 모든 장면이 같은 격자에 있으면 가장 큰 장면이 높이를 정한다. */
+    scenesStacked?: boolean;
   } = {},
 ) {
   const {
     loop = true,
     autoPlay = false,
     keyboardPlayback = true,
+    scenesStacked = false,
   } = options;
   const [active, setActiveState] = useState(() =>
     Math.max(0, Math.min(length - 1, options.initialActive ?? 0)),
@@ -85,6 +88,7 @@ export function useAnimatedScenes(
 
   /** 현재 장면이 짧아도 조작부와 frame이 가장 큰 장면의 자리에 머물도록 빈 공간을 예약합니다. */
   const reserveStage = useCallback(() => {
+    if (scenesStacked) return;
     const stage = findStableStage(document.getElementById(playbackId));
     if (!stage) return;
     const { root, controls } = stage;
@@ -106,7 +110,7 @@ export function useAnimatedScenes(
       controls.style.position = "";
     }
     root.style.minHeight = `${reserved.height}px`;
-  }, [playbackId]);
+  }, [playbackId, scenesStacked]);
 
   useEffect(() => {
     activeRef.current = active;
@@ -115,6 +119,8 @@ export function useAnimatedScenes(
   useLayoutEffect(reserveStage, [active, reserveStage]);
 
   useEffect(() => {
+    // 겹쳐 놓은 장면을 실측하려고 순회하면 독자가 고르지 않은 장면의 링크가 잠깐 활성화된다.
+    if (scenesStacked) return;
     const root = document.getElementById(playbackId);
     const stage = findStableStage(root);
     if (!root || !stage || length < 2 || typeof IntersectionObserver === "undefined") return;
@@ -167,7 +173,7 @@ export function useAnimatedScenes(
       nearViewport.disconnect();
       resize.disconnect();
     };
-  }, [length, playbackId, reserveStage]);
+  }, [length, playbackId, reserveStage, scenesStacked]);
 
   const setPlaying = useCallback((value: boolean) => {
     if (value && !loop && active >= length - 1) setActiveState(0);

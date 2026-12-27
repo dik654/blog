@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useParams } from "react-router-dom";
 import { pulseLegend } from "./short-explainer-legend.ts";
 import { motion, useInView, useReducedMotion } from "framer-motion";
@@ -328,7 +328,7 @@ function SceneCard({
             {scene.subtitle}
           </p>
         </div>
-        {hasZoom && !articleHead && (
+        {hasZoom && (
           <p data-se-text="small" className="flex min-h-5 flex-wrap items-center gap-1 text-[14px] font-bold" aria-label={zoom ? `확대 위치: ${zoom.path.join(" 안의 ")}` : undefined}>
             {zoom ? (
               <>
@@ -392,7 +392,11 @@ async function copyText(text: string) {
  * 대화에서 "이 장면을 더 쉽게 그려줘"처럼 장면을 바로 지목할 수 있게 합니다.
  * "복사됨"은 칩 아래에 겹쳐 띄우므로 칩 폭과 카드 높이가 변하지 않습니다.
  */
-function SceneRefChip({ refCode, copyLine }: { refCode: string; copyLine: string }) {
+function SceneRefChip({ refCode, copyLine, reserveDigits }: {
+  refCode: string;
+  copyLine: string;
+  reserveDigits: number;
+}) {
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
   const timer = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(timer.current), []);
@@ -412,7 +416,11 @@ function SceneRefChip({ refCode, copyLine }: { refCode: string; copyLine: string
         }}
         data-se-text="small"
         className="h-11 min-w-11 rounded-md border px-2 text-[14px] font-semibold leading-none tabular-nums"
-        style={{ borderColor: "#1e293b", color: COLOR.muted }}
+        style={{
+          borderColor: "#1e293b",
+          color: COLOR.muted,
+          paddingInline: `calc(0.5rem + ${reserveDigits / 2}ch)`,
+        }}
       >
         {refCode}
       </button>
@@ -459,6 +467,7 @@ export default function ShortExplainer({
   spec,
   autoPlay = true,
   articleHead = false,
+  showZoomPath = !articleHead,
   initialScene = 0,
   onSceneChange,
 }: {
@@ -467,6 +476,8 @@ export default function ShortExplainer({
   autoPlay?: boolean;
   /** 글 머리에서는 모든 장면의 그림이 같은 높이에서 시작하도록 질문과 그림을 먼저 둔다. */
   articleHead?: boolean;
+  /** 글 머리는 위의 위치 띠를 쓰고, 목차 그림은 펼친 권·부·장의 경로를 남긴다. */
+  showZoomPath?: boolean;
   /** 처음 보일 장면 번호(생략하면 첫 장면). 책 목차의 "지금 위치"가 쓴다. */
   initialScene?: number;
   /** 보이는 장면이 바뀔 때 부르는 알림. 카드 밖에서 장면마다 다른 줄(예: 이 장면의 글 링크)을 그릴 때 쓴다. */
@@ -474,7 +485,7 @@ export default function ShortExplainer({
 }) {
   const durations = spec.scenes.map(sceneDurationMs);
   const [interval, setIntervalMs] = useState(durations[0]);
-  const scene = useAnimatedScenes(spec.scenes.length, interval, { loop: false, initialActive: initialScene });
+  const scene = useAnimatedScenes(spec.scenes.length, interval, { loop: false, initialActive: initialScene, scenesStacked: true });
   const { active, playing, reducedMotion, setPlaying } = scene;
   const prefersReduced = useReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -489,7 +500,7 @@ export default function ShortExplainer({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     onSceneChange?.(active);
     // 알림 함수가 매번 새로 만들어져도 장면이 바뀔 때만 부른다.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -517,9 +528,11 @@ export default function ShortExplainer({
 
   const animate = inView && !reducedMotion && !prefersReduced;
   const refCode = shortSceneRef(spec.id, active);
+  // 9→10처럼 자릿수가 늘어도 장면 번호와 참조 코드가 읽기 버튼을 다음 줄로 밀지 않게 한다.
+  const reserveDigits = String(spec.scenes.length).length - String(active + 1).length;
   const labels = spec.scenes.map((s) => s.label);
   const legendKinds = new Set<ShortPulseKind>(spec.scenes.flatMap((s) => (s.diagram.pulses ?? []).map((p) => p.kind)));
-  const hasZoom = spec.scenes.some((s) => s.diagram.zoom);
+  const hasZoom = showZoomPath && spec.scenes.some((s) => s.diagram.zoom);
   const notes = spec.scenes.map(
     (s) => `${s.title} — ${s.narration} 결론: ${s.takeaway.replace(/\*\*/g, "")}`,
   );
@@ -550,8 +563,8 @@ export default function ShortExplainer({
         </span>
       )}
       <div className="ml-auto flex shrink-0 items-center gap-1.5">
-        <SceneRefChip refCode={refCode} copyLine={`[쇼츠 ${refCode}] ${spec.scenes[active].title}`} />
-        <span data-se-text="small" className="text-[14px] tabular-nums" style={{ color: COLOR.faint }}>
+        <SceneRefChip refCode={refCode} reserveDigits={reserveDigits} copyLine={`[쇼츠 ${refCode}] ${spec.scenes[active].title}`} />
+        <span data-se-text="small" className="text-[14px] tabular-nums" style={{ color: COLOR.faint, paddingInlineStart: `${reserveDigits}ch` }}>
           {active + 1}/{spec.scenes.length}
         </span>
       </div>

@@ -1,0 +1,137 @@
+// 책·권·부·장 그림이 첫 화면에 온전히 들어오고, 장면과 아래층 링크가 일치하는지 확인한다.
+// node scripts/check-book-heads.mjs --base http://127.0.0.1:4173/blog
+// 글 머리 전수 검사(measure-article-head.mjs --ledger)에서도 같은 검사를 실행한다.
+import { pathToFileURL } from "node:url";
+import { chromium } from "playwright";
+import { createServer } from "vite";
+import { articleHref } from "./lib/route-href.mjs";
+
+async function readCatalog() {
+  const server = await createServer({ appType: "custom", logLevel: "silent", server: { middlewareMode: true } });
+  try {
+    const { categories } = await server.ssrLoadModule("/src/content/index.ts");
+    const { resolveCategoryBook, relatedBookForCategory } = await server.ssrLoadModule("/src/content/book-toc/resolve.ts");
+    const { BOOK_FLOWS } = await server.ssrLoadModule("/src/content/book-toc/flow/index.ts");
+    const books = [];
+    const pages = [];
+    for (const category of categories) {
+      const book = resolveCategoryBook(category.slug);
+      const related = book ? null : relatedBookForCategory(category);
+      const owner = book?.category ?? related?.book.category;
+      if (!owner) continue;
+      const flow = BOOK_FLOWS[owner]?.["book:" + owner];
+      if (!flow) throw new Error(owner + " 책의 흐름 그림이 없다");
+      const index = related ? flow.scenes.findIndex(s => s.target === related.volume.id) : 0;
+      if (index < 0) throw new Error(category.slug + " 분류에서 출발할 권이 없다");
+      pages.push({ path: articleHref(category.slug), owner, index });
+      if (book) books.push(book);
+    }
+    if (!books.length) throw new Error("검사할 책이 없다");
+    return { books, pages, flows: BOOK_FLOWS };
+  } finally {
+    await server.close();
+  }
+}
+
+// 부·장은 제목이 보이도록 정렬한 직후 잰다. 책·권은 주소를 열었을 때의 위치를 그대로 쓴다.
+function inspect({ key, index, sceneId, links, layer }) {
+  const problems = [];
+  const fig = document.querySelector('#root main [data-flow-figure="' + key + '"]');
+  if (!fig) return ["그림이 없다"];
+  const block = layer === "part" || layer === "chapter" ? fig.closest("[data-book-" + layer + "]") : null;
+  if (block) block.scrollIntoView({ behavior: "instant", block: "start" });
+  const visible = element => element.getBoundingClientRect().height > 0 && getComputedStyle(element).visibility === "visible";
+  const drawings = [...fig.querySelectorAll("svg[role=img]")];
+  const active = drawings.filter(visible);
+  const header = document.querySelector("#root header")?.getBoundingClientRect().bottom ?? 0;
+  if (drawings.length !== links.length || active.length !== 1 || drawings[index] !== active[0]) {
+    problems.push("그림 수 또는 현재 장면이 다르다");
+  }
+  const bounds = active[0]?.getBoundingClientRect();
+  if (!bounds || bounds.width <= 0 || bounds.top < header - 0.5 || bounds.bottom > innerHeight + 0.5 ||
+      bounds.left < -0.5 || bounds.right > innerWidth + 0.5) {
+    problems.push("그림이 화면 밖에 있다 " + JSON.stringify(bounds));
+  }
+  if (document.documentElement.scrollWidth > innerWidth + 1) problems.push("문서가 가로로 넘친다");
+  if (fig.querySelector("button[data-scene-ref]")?.dataset.sceneRef !== sceneId) problems.push("장면 참조가 맞지 않는다");
+  const targets = [...fig.querySelector("[data-flow-targets]").children];
+  if (targets.length !== links.length) problems.push("장면 수와 이동 영역 수가 다르다");
+  for (const [i, expected] of links.entries()) {
+    const holder = targets[i];
+    const dest = holder?.querySelector("[data-flow-target]");
+    const actual = !dest ? null : dest.tagName === "BUTTON" ? "button" : dest.getAttribute("href");
+    if (actual !== expected || Boolean(dest) !== Boolean(expected)) problems.push((i + 1) + "번 장면 목적지가 다르다");
+    if (holder?.inert !== (i !== index) || (dest && visible(dest) !== (i === index))) {
+      problems.push((i + 1) + "번 장면의 링크 표시가 다르다");
+    }
+  }
+  return problems;
+}
+
+export async function checkBookHeads(browser, base) {
+  const { books, pages, flows } = await readCatalog();
+  const prefix = new URL(base).pathname.replace(/\/$/, "");
+  const failures = [];
+  for (const [width, height] of [[390, 800], [1440, 900], [320, 700]]) {
+    const page = await browser.newPage({ viewport: { width, height }, reducedMotion: "reduce" });
+    let checked = 0;
+    page.on("pageerror", error => failures.push(width + " " + page.url() + " " + error.message));
+    const visit = async (path, key) => {
+      await page.goto(base + path, { waitUntil: "domcontentloaded" });
+      await page.locator('#root main [data-flow-figure="' + key + '"] svg[role=img]:visible').first().waitFor();
+      await page.evaluate(() => document.fonts.ready);
+    };
+    const check = async (owner, layer, id, volumeId, index = 0) => {
+      const key = layer + ":" + id;
+      const entry = flows[owner]?.[key];
+      if (!entry) throw new Error(owner + " " + key + "의 원장이 없다");
+      const links = entry.scenes.map(({ target }) => {
+        if (!target) return null;
+        if (layer === "volume") return "button";
+        if (layer === "book") return prefix + articleHref(owner + "?vol=" + target);
+        if (layer === "part") return prefix + articleHref(owner + "?vol=" + volumeId + "&ch=" + target);
+        return prefix + articleHref(target.includes("/") ? target : owner + "/" + target);
+      });
+      const sceneId = "S-" + entry.spec.id + "-" + (index + 1);
+      const issues = await page.evaluate(inspect, { key, index, sceneId, links, layer });
+      for (const issue of issues) failures.push(width + " " + page.url() + " " + key + " " + issue);
+      checked++;
+    };
+    try {
+      for (const { path, owner, index } of pages) {
+        await visit(path, "book:" + owner);
+        await check(owner, "book", owner, null, index);
+      }
+      for (const { category, volumes } of books) {
+        for (const volume of volumes) {
+          await visit(articleHref(category + "?vol=" + volume.id), "volume:" + volume.id);
+          await check(category, "volume", volume.id);
+          const toggle = page.locator("#root main [data-book-toggle-all]");
+          if ((await toggle.innerText()).includes("펼치기")) await toggle.click();
+          await page.waitForFunction(count =>
+            document.querySelectorAll('#root main [data-flow-figure^="chapter:"]').length === count, volume.chapterCount);
+          for (const part of volume.parts) {
+            await check(category, "part", part.id, volume.id);
+            for (const chapter of part.chapters) await check(category, "chapter", chapter.id, volume.id);
+          }
+        }
+      }
+    } finally {
+      await page.close();
+    }
+    console.log(width + "px 첫 화면에서 책·권·부·장 그림 " + checked + "곳 확인");
+  }
+  for (const failure of failures) console.error(failure);
+  return failures;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const opt = process.argv.indexOf("--base");
+  const base = (opt === -1 ? "http://127.0.0.1:4291/blog" : process.argv[opt + 1]).replace(/\/$/, "");
+  const browser = await chromium.launch();
+  try {
+    if ((await checkBookHeads(browser, base)).length) process.exitCode = 1;
+  } finally {
+    await browser.close();
+  }
+}

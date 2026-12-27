@@ -228,6 +228,10 @@ for (const route of routes) {
   console.log(`${route}${result.processed ? " [처리]" : ""}: 1440 큰 그림 ${w1.stage ? `${w1.stage.top}-${w1.stage.bottom}` : "없음"}, 390 ${w2.stage ? `${w2.stage.top}-${w2.stage.bottom}` : "없음"}, 글자 구간 최장 ${w2.longestTextRunPx}px, 절 머리 그림 없는 절 ${w2.sectionsWithoutHeadViz}/${w2.sections}, 그림 svg ${w2.vizCount.svg}·HTML ${w2.vizCount.html}`);
   for (const f of result.failures) console.log(`  실패 ${f}`);
 }
+if (args.includes("--ledger")) {
+  const { checkBookHeads } = await import("./check-book-heads.mjs");
+  if ((await checkBookHeads(browser, base)).length) failed = true;
+}
 await browser.close();
 
 if (progress) {

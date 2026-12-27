@@ -1,5 +1,5 @@
 import { useParams, useSearchParams, Link, Navigate } from "react-router-dom";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { getCategoryBySlug } from "@/content";
 import SubcategoryCard from "./category/SubcategoryCard";
 import {
@@ -24,6 +24,7 @@ import StandalonePageLink from "@/components/StandalonePageLink";
 export default function CategoryPage({ domain }: { domain: string }) {
   const { category } = useParams<{ category: string }>();
   const [searchParams] = useSearchParams();
+  const reducedMotion = useReducedMotion();
   const subSlug = searchParams.get("sub");
   const cat = getCategoryBySlug(category ?? "");
   if (!cat)
@@ -49,11 +50,11 @@ export default function CategoryPage({ domain }: { domain: string }) {
       <div className="max-w-4xl">
         <motion.div
           className={book ? "mb-4" : "mb-8"}
-          initial={{ opacity: 0, y: 16 }}
+          initial={reducedMotion ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
         >
           <h1 className="text-2xl font-bold tracking-tight mb-1">{cat.name}</h1>
-          <p className="text-sm text-muted-foreground">{cat.description}</p>
+          {!openVolume && <p className="text-sm text-muted-foreground">{cat.description}</p>}
         </motion.div>
         {!book && <RelatedBook category={cat} />}
         {/* 책 목차가 있으면 지도 링크는 해당 권 카드와 권 머리에 있으므로 맨 위 카드를 두지 않습니다. */}
@@ -76,7 +77,7 @@ export default function CategoryPage({ domain }: { domain: string }) {
               {sortSubcategoriesForReading(cat, cat.subcategories).map((sub, i) => (
                 <motion.div
                   key={sub.slug}
-                  initial={{ opacity: 0, y: 12 }}
+                  initial={reducedMotion ? false : { opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.04 }}
                 >
@@ -126,7 +127,7 @@ export default function CategoryPage({ domain }: { domain: string }) {
     <div className="max-w-4xl">
       <motion.div
         className="mb-10"
-        initial={{ opacity: 0, y: 16 }}
+        initial={reducedMotion ? false : { opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
       >
         <Link
@@ -172,7 +173,7 @@ export default function CategoryPage({ domain }: { domain: string }) {
           {activeSub.children.map((child, i) => (
             <motion.div
               key={child.slug}
-              initial={{ opacity: 0, y: 12 }}
+              initial={reducedMotion ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.04 }}
             >

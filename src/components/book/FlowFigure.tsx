@@ -85,10 +85,11 @@ export default function FlowFigure({
   const targets = resolveFlowTargets(book, entry);
   const [active, setActive] = useState(initialScene);
   return (
-    <div data-flow-figure={`${entry.layer}:${entry.id}`} className="min-w-0 [&>figure]:mb-3">
+    <div data-flow-figure={`${entry.layer}:${entry.id}`} className="min-w-0 [&>figure]:mb-3 [&>figure]:mt-2">
       <ShortExplainer
         spec={entry.spec}
-        articleHead={entry.layer === "book"}
+        articleHead
+        showZoomPath
         autoPlay={autoPlay}
         initialScene={initialScene}
         onSceneChange={setActive}
