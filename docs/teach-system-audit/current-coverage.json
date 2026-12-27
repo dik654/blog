@@ -8251,7 +8251,7 @@
     {
       "route": "saas/edge-request-defense-pipeline",
       "publicPath": "cs/saas/edge-request-defense-pipeline",
-      "title": "요청 하나가 오리진까지 여러 관문을 지납니다",
+      "title": "요청 하나가 원 서버에 닿기까지",
       "catalogIndex": 822,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -8261,7 +8261,7 @@
     {
       "route": "saas/anycast-delivery-continuity",
       "publicPath": "cs/saas/anycast-delivery-continuity",
-      "title": "무중단은 고장이 없는 상태가 아니라 고장이 짧은 상태입니다",
+      "title": "서버가 멈춰도 요청이 끊기지 않으려면",
       "catalogIndex": 823,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
@@ -8271,7 +8271,7 @@
     {
       "route": "saas/private-access-inbound-closure",
       "publicPath": "cs/saas/private-access-inbound-closure",
-      "title": "안쪽 자원을 열지 않고 닿게 하는 방법은 방향을 뒤집는 것입니다",
+      "title": "사내 도구를 인터넷에 열지 않고 쓰려면",
       "catalogIndex": 824,
       "status": "reviewed",
       "provenance": "assignment:world_systems",
