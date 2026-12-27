@@ -23,9 +23,9 @@ const WARN = "#ef4444";
 const MUTED = "#94a3b8";
 
 const OUTSIDERS = [
-  { x: 92, label: "제삼자 가" },
-  { x: 240, label: "제삼자 나" },
-  { x: 388, label: "제삼자 다" },
+  { x: 54, label: "제삼자 가" },
+  { x: 150, label: "제삼자 나" },
+  { x: 246, label: "제삼자 다" },
 ] as const;
 
 const COSTS = [
@@ -62,21 +62,21 @@ export default function PropertyReachViz() {
 
           <div className="mt-4 w-full min-w-0 overflow-x-auto">
             <svg
-              viewBox="0 0 480 200"
+              viewBox="0 0 300 222"
               role="img"
               aria-label={SCENES[step]}
-              className="h-auto w-full min-w-[30rem] max-w-2xl"
+              className="mx-auto block h-auto w-full max-w-[24rem]"
             >
-              <rect x={130} y={34} width={90} height={32} rx={4} fill={ACCENT} fillOpacity={0.14} stroke={ACCENT} strokeWidth={1} />
-              <text x={175} y={54} textAnchor="middle" fontSize={10} fontWeight={700} fill={ACCENT}>
+              <rect x={50} y={6} width={76} height={32} rx={4} fill={ACCENT} fillOpacity={0.14} stroke={ACCENT} strokeWidth={1} />
+              <text x={88} y={26} textAnchor="middle" fontSize={11} fontWeight={700} fill={ACCENT}>
                 나
               </text>
-              <rect x={260} y={34} width={90} height={32} rx={4} fill={ACCENT} fillOpacity={0.14} stroke={ACCENT} strokeWidth={1} />
-              <text x={305} y={54} textAnchor="middle" fontSize={10} fontWeight={700} fill={ACCENT}>
+              <rect x={174} y={6} width={76} height={32} rx={4} fill={ACCENT} fillOpacity={0.14} stroke={ACCENT} strokeWidth={1} />
+              <text x={212} y={26} textAnchor="middle" fontSize={11} fontWeight={700} fill={ACCENT}>
                 상대
               </text>
-              <line x1={220} y1={50} x2={260} y2={50} stroke={step >= 2 ? MUTED : ACCENT} strokeWidth={1} />
-              <text x={240} y={44} textAnchor="middle" fontSize={7.5} fontWeight={700} fill={step >= 2 ? MUTED : ACCENT}>
+              <line x1={126} y1={22} x2={174} y2={22} stroke={step >= 2 ? MUTED : ACCENT} strokeWidth={1} />
+              <text x={150} y={16} textAnchor="middle" fontSize={9} fontWeight={700} fill={step >= 2 ? MUTED : ACCENT}>
                 약속
               </text>
 
@@ -87,9 +87,9 @@ export default function PropertyReachViz() {
                   <g key={o.label}>
                     <rect
                       x={o.x - 44}
-                      y={104}
+                      y={82}
                       width={88}
-                      height={28}
+                      height={30}
                       rx={4}
                       fill={color}
                       fillOpacity={step === 0 ? 0.05 : 0.12}
@@ -97,16 +97,16 @@ export default function PropertyReachViz() {
                       strokeWidth={1}
                       strokeDasharray={step === 0 ? "3 3" : undefined}
                     />
-                    <text x={o.x} y={122} textAnchor="middle" fontSize={9} fontWeight={700} fill={color}>
+                    <text x={o.x} y={101} textAnchor="middle" fontSize={10} fontWeight={700} fill={color}>
                       {o.label}
                     </text>
                     {reached && (
-                      <line x1={240} y1={70} x2={o.x} y2={102} stroke={OK} strokeWidth={1} />
+                      <line x1={150} y1={42} x2={o.x} y2={80} stroke={OK} strokeWidth={1} />
                     )}
                     {step === 1 && i === 1 && (
                       <g>
-                        <line x1={240} y1={70} x2={240} y2={102} stroke={WARN} strokeWidth={1} strokeDasharray="3 3" />
-                        <text x={250} y={90} fontSize={8.5} fontWeight={700} fill={WARN}>
+                        <line x1={150} y1={42} x2={150} y2={80} stroke={WARN} strokeWidth={1} strokeDasharray="3 3" />
+                        <text x={158} y={65} fontSize={9.5} fontWeight={700} fill={WARN}>
                           약속이 닿지 않음
                         </text>
                       </g>
@@ -116,23 +116,36 @@ export default function PropertyReachViz() {
               })}
 
               {step === 0 && (
-                <text x={40} y={160} fontSize={9.5} fill={MUTED}>
-                  어기면 상대에게 책임을 묻는다. 나머지 사람들과는 아무 관계가 없다.
-                </text>
+                <g>
+                  <text x={150} y={140} textAnchor="middle" fontSize={9.5} fill={MUTED}>
+                    어기면 상대에게 책임을 묻는다.
+                  </text>
+                  <text x={150} y={155} textAnchor="middle" fontSize={9.5} fill={MUTED}>
+                    나머지 사람들과는 아무 관계가 없다.
+                  </text>
+                </g>
               )}
 
               {step === 1 && (
-                <text x={40} y={160} fontSize={9.5} fontWeight={700} fill={WARN}>
-                  가져간 사람은 당사자가 아니라 이 약속이 닿지 않는다
-                </text>
+                <g>
+                  <text x={150} y={140} textAnchor="middle" fontSize={9.5} fontWeight={700} fill={WARN}>
+                    가져간 사람은 당사자가 아니라
+                  </text>
+                  <text x={150} y={155} textAnchor="middle" fontSize={9.5} fontWeight={700} fill={WARN}>
+                    이 약속이 닿지 않는다
+                  </text>
+                </g>
               )}
 
               {step === 2 && (
                 <g>
-                  <text x={40} y={160} fontSize={9.5} fontWeight={700} fill={OK}>
-                    내 물건이라는 주장은 약속하지 않은 사람에게도 통한다
+                  <text x={150} y={140} textAnchor="middle" fontSize={9.5} fontWeight={700} fill={OK}>
+                    내 물건이라는 주장은
                   </text>
-                  <text x={40} y={178} fontSize={9} fill={MUTED}>
+                  <text x={150} y={155} textAnchor="middle" fontSize={9.5} fontWeight={700} fill={OK}>
+                    약속하지 않은 사람에게도 통한다
+                  </text>
+                  <text x={150} y={176} textAnchor="middle" fontSize={9} fill={MUTED}>
                     약속하지 않은 사람에게까지 미치는 힘이다
                   </text>
                 </g>
@@ -142,11 +155,11 @@ export default function PropertyReachViz() {
                 <g>
                   {COSTS.map((c, i) => (
                     <g key={c.label}>
-                      <rect x={34 + i * 142} y={146} width={132} height={34} rx={4} fill={WARN} fillOpacity={0.08} stroke={WARN} strokeWidth={1} strokeDasharray="3 3" />
-                      <text x={100 + i * 142} y={161} textAnchor="middle" fontSize={9} fontWeight={700} fill={WARN}>
+                      <rect x={10} y={124 + i * 34} width={280} height={28} rx={4} fill={WARN} fillOpacity={0.08} stroke={WARN} strokeWidth={1} strokeDasharray="3 3" />
+                      <text x={22} y={141 + i * 34} fontSize={10} fontWeight={700} fill={WARN}>
                         {c.label}
                       </text>
-                      <text x={100 + i * 142} y={173} textAnchor="middle" fontSize={7} fill={MUTED}>
+                      <text x={278} y={141 + i * 34} textAnchor="end" fontSize={9} fill={MUTED}>
                         {c.detail}
                       </text>
                     </g>

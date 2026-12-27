@@ -18,9 +18,10 @@ const MUTED = "#94a3b8";
 type Side = {
   injurer: boolean;
   victim: boolean;
-  note: string;
+  /** 좁은 그림에 맞춰 줄을 나눈 한 문장 */
+  note: readonly string[];
   injurerText?: string;
-  injurerWhy?: string;
+  injurerWhy?: readonly string[];
 };
 
 const RULES: Array<{ title: string; detail: string } & Side> = [
@@ -29,21 +30,21 @@ const RULES: Array<{ title: string; detail: string } & Side> = [
     detail: "손해는 난 자리에 남는다",
     injurer: false,
     victim: true,
-    note: "일으킨 쪽은 물지 않으니 조심할 이유가 없다",
+    note: ["일으킨 쪽은 물지 않으니 조심할 이유가 없다"],
   },
   {
     title: "무과실 책임",
     detail: "일으킨 쪽이 결과만으로 문다",
     injurer: true,
     victim: false,
-    note: "당한 쪽은 어차피 다 받으니 조심할 이유가 없다",
+    note: ["당한 쪽은 어차피 다 받으니 조심할 이유가 없다"],
   },
   {
     title: "과실 책임",
     detail: "기준을 넘겼을 때만 문다",
     injurer: true,
     victim: true,
-    note: "일으킨 쪽은 기준을 맞추고, 남는 손해를 지는 당한 쪽도 조심한다",
+    note: ["일으킨 쪽은 기준을 맞추고,", "남는 손해를 지는 당한 쪽도 조심한다"],
   },
   {
     title: "기준이 낮은 과실 책임",
@@ -51,13 +52,13 @@ const RULES: Array<{ title: string; detail: string } & Side> = [
     injurer: false,
     victim: true,
     injurerText: "낮은 기준까지만 조심한다",
-    injurerWhy: "그 위로는 조심해도 면책이 달라지지 않음",
-    note: "기준만 맞추면 면하니 그 낮은 기준에서 멈춘다",
+    injurerWhy: ["그 위로는 조심해도", "면책이 달라지지 않음"],
+    note: ["기준만 맞추면 면하니 그 낮은 기준에서 멈춘다"],
   },
 ];
 
-const CX = 150;
-const CW = 130;
+const CX = 10;
+const CW = 136;
 
 export default function LiabilityRuleViz() {
   const scenes = useAnimatedScenes(SCENES.length, 3800);
@@ -96,16 +97,16 @@ export default function LiabilityRuleViz() {
 
           <div className="mt-4 w-full min-w-0 overflow-x-auto">
             <svg
-              viewBox="0 0 480 200"
+              viewBox="0 0 300 228"
               role="img"
               aria-label={SCENES[step]}
-              className="h-auto w-full min-w-[30rem] max-w-2xl"
+              className="mx-auto block h-auto w-full max-w-[24rem]"
             >
-              <rect x={30} y={26} width={104} height={44} rx={4} fill={ACCENT} fillOpacity={0.12} stroke={ACCENT} strokeWidth={1} />
-              <text x={82} y={44} textAnchor="middle" fontSize={10} fontWeight={700} fill={ACCENT}>
+              <rect x={10} y={4} width={280} height={40} rx={4} fill={ACCENT} fillOpacity={0.12} stroke={ACCENT} strokeWidth={1} />
+              <text x={150} y={21} textAnchor="middle" fontSize={11} fontWeight={700} fill={ACCENT}>
                 {rule.title}
               </text>
-              <text x={82} y={58} textAnchor="middle" fontSize={7} fill={MUTED}>
+              <text x={150} y={36} textAnchor="middle" fontSize={9} fill={MUTED}>
                 {rule.detail}
               </text>
 
@@ -118,40 +119,44 @@ export default function LiabilityRuleViz() {
                 },
                 { label: "당한 쪽", takes: rule.victim, text: undefined, why: undefined },
               ].map((side, i) => {
-                const x = CX + i * (CW + 20);
+                const x = CX + i * (CW + 8);
                 const color = side.takes ? OK : WARN;
                 return (
                   <g key={side.label}>
-                    <rect x={x} y={26} width={CW} height={62} rx={4} fill={color} fillOpacity={0.1} stroke={color} strokeWidth={1} />
-                    <text x={x + CW / 2} y={45} textAnchor="middle" fontSize={10} fontWeight={700} fill={color}>
+                    <rect x={x} y={52} width={CW} height={78} rx={4} fill={color} fillOpacity={0.1} stroke={color} strokeWidth={1} />
+                    <text x={x + CW / 2} y={70} textAnchor="middle" fontSize={10} fontWeight={700} fill={color}>
                       {side.label}
                     </text>
-                    <text x={x + CW / 2} y={64} textAnchor="middle" fontSize={11} fontWeight={700} fill={color}>
+                    <text x={x + CW / 2} y={90} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={color}>
                       {side.text ?? (side.takes ? "조심한다" : "조심하지 않는다")}
                     </text>
-                    <text x={x + CW / 2} y={79} textAnchor="middle" fontSize={7.5} fill={MUTED}>
-                      {side.why ?? (side.takes ? "손해가 자기 몫이 됨" : "조심해도 얻는 것이 없음")}
-                    </text>
+                    {(side.why ?? [side.takes ? "손해가 자기 몫이 됨" : "조심해도 얻는 것이 없음"]).map((line, row) => (
+                      <text key={line} x={x + CW / 2} y={108 + row * 13} textAnchor="middle" fontSize={9} fill={MUTED}>
+                        {line}
+                      </text>
+                    ))}
                   </g>
                 );
               })}
 
-              <rect x={30} y={104} width={420} height={28} rx={4} fill={both ? OK : WARN} fillOpacity={0.08} stroke={both ? OK : WARN} strokeWidth={1} />
-              <text x={240} y={122} textAnchor="middle" fontSize={9.5} fontWeight={700} fill={both ? OK : WARN}>
+              <rect x={10} y={138} width={280} height={28} rx={4} fill={both ? OK : WARN} fillOpacity={0.08} stroke={both ? OK : WARN} strokeWidth={1} />
+              <text x={150} y={156} textAnchor="middle" fontSize={10} fontWeight={700} fill={both ? OK : WARN}>
                 {both ? "양쪽 다 조심한다" : "한쪽의 주의가 모자란다"}
               </text>
 
-              <text x={30} y={154} fontSize={9} fill={MUTED}>
-                {rule.note}
-              </text>
+              {rule.note.map((line, row) => (
+                <text key={line} x={150} y={186 + row * 14} textAnchor="middle" fontSize={9} fill={MUTED}>
+                  {line}
+                </text>
+              ))}
 
               {step === 3 && (
-                <text x={30} y={178} fontSize={9} fontWeight={700} fill={WARN}>
+                <text x={150} y={220} textAnchor="middle" fontSize={9} fontWeight={700} fill={WARN}>
                   결과를 정하는 것은 규칙 이름이 아니라 기준의 위치다
                 </text>
               )}
               {step === 2 && (
-                <text x={30} y={178} fontSize={9} fontWeight={700} fill={OK}>
+                <text x={150} y={220} textAnchor="middle" fontSize={9} fontWeight={700} fill={OK}>
                   기준이 옳게 잡혔다는 전제에서만 이렇게 된다
                 </text>
               )}

@@ -59,7 +59,8 @@ export default function VetoPlayerViz() {
                   <circle cx={toX(start)} cy={y + 14} r="4.5" fill="var(--background)" stroke={COLORS[index]} strokeWidth="1.25" />
                   <circle cx={toX(end)} cy={y + 14} r="4.5" fill="var(--background)" stroke={COLORS[index]} strokeWidth="1.25" />
                   <circle cx={toX(ideals[index])} cy={y + 14} r="4" fill={COLORS[index]} />
-                  <text x={Math.min(toX(end) - 4, 326)} y={y + 33} textAnchor="end" fontSize="11" fill={COLORS[index]}>
+                  {/* 현상유지선이 구간 왼쪽 끝이면 라벨을 선 오른쪽에서 시작한다 */}
+                  <text x={start === q ? toX(start) + 8 : Math.min(toX(end) - 4, 326)} y={y + 33} textAnchor={start === q ? "start" : "end"} fontSize="11" fill={COLORS[index]}>
                     이상점 {ideals[index]} · {start}&lt;x&lt;{end}
                   </text>
                 </g>
@@ -69,7 +70,7 @@ export default function VetoPlayerViz() {
             {[0, 2, 4, 6, 8, 10].map((tick) => (
               <g key={tick}>
                 <line x1={toX(tick)} y1="201" x2={toX(tick)} y2="211" stroke="#94a3b8" strokeWidth="1.25" />
-                <text x={toX(tick)} y="225" textAnchor="middle" fontSize="11" fill="currentColor" opacity="0.6">{tick}</text>
+                <text x={toX(tick)} y="225" textAnchor="middle" fontSize="11" fill="currentColor" fillOpacity="0.6">{tick}</text>
               </g>
             ))}
             <line x1={toX(q)} y1="40" x2={toX(q)} y2="206" stroke="#64748b" strokeWidth="1.25" strokeDasharray="4 4" />
@@ -79,7 +80,7 @@ export default function VetoPlayerViz() {
                 <rect x={toX(low)} y="238" width={toX(high) - toX(low)} height="12" rx="6" fill="#059669" fillOpacity="0.24" />
                 <circle cx={toX(low)} cy="244" r="5.5" fill="var(--background)" stroke="#059669" strokeWidth="1.25" />
                 <circle cx={toX(high)} cy="244" r="5.5" fill="var(--background)" stroke="#059669" strokeWidth="1.25" />
-                <text x={(toX(low) + toX(high)) / 2} y="267" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#059669">
+                <text x={Math.min((toX(low) + toX(high)) / 2, 278)} y="267" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#059669">
                   모두 승인: {low}&lt;x&lt;{high}
                 </text>
               </g>

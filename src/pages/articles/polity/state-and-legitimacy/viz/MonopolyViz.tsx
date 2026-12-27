@@ -23,9 +23,9 @@ const WARN = "#ef4444";
 const MUTED = "#94a3b8";
 
 const RIVALS = [
-  { label: "무장집단 A", x: 40, y: 44 },
-  { label: "무장집단 B", x: 40, y: 92 },
-  { label: "무장집단 C", x: 40, y: 140 },
+  { label: "무장집단 A", x: 6, y: 16 },
+  { label: "무장집단 B", x: 6, y: 58 },
+  { label: "무장집단 C", x: 6, y: 100 },
 ];
 
 export default function MonopolyViz() {
@@ -56,36 +56,36 @@ export default function MonopolyViz() {
 
           <div className="mt-4 w-full min-w-0 overflow-x-auto">
             <svg
-              viewBox="0 0 480 200"
+              viewBox="0 0 300 224"
               role="img"
               aria-label={SCENES[step]}
-              className="h-auto w-full min-w-[30rem] max-w-2xl"
+              className="mx-auto block h-auto w-full max-w-[24rem]"
             >
               {step === 0 && (
                 <g>
                   {RIVALS.map((rival) => (
                     <g key={rival.label}>
-                      <rect x={rival.x} y={rival.y} width={96} height={32} fill={WARN} fillOpacity={0.1} stroke={WARN} strokeWidth={1} />
-                      <text x={rival.x + 48} y={rival.y + 20} textAnchor="middle" fontSize={9} fontWeight={700} fill={WARN}>
+                      <rect x={rival.x} y={rival.y} width={84} height={32} fill={WARN} fillOpacity={0.1} stroke={WARN} strokeWidth={1} />
+                      <text x={rival.x + 42} y={rival.y + 20} textAnchor="middle" fontSize={9.5} fontWeight={700} fill={WARN}>
                         {rival.label}
                       </text>
-                      <line x1={rival.x + 96} y1={rival.y + 16} x2={252} y2={92} stroke={WARN} strokeWidth={1} strokeDasharray="4 3" />
+                      <line x1={rival.x + 84} y1={rival.y + 16} x2={132} y2={74} stroke={WARN} strokeWidth={1} strokeDasharray="4 3" />
                     </g>
                   ))}
-                  <rect x={254} y={76} width={96} height={32} fill={MUTED} fillOpacity={0.1} stroke={MUTED} strokeWidth={1} />
-                  <text x={302} y={96} textAnchor="middle" fontSize={9} fill={MUTED}>
+                  <rect x={134} y={58} width={72} height={32} fill={MUTED} fillOpacity={0.1} stroke={MUTED} strokeWidth={1} />
+                  <text x={170} y={78} textAnchor="middle" fontSize={9.5} fill={MUTED}>
                     같은 주민
                   </text>
-                  <text x={362} y={72} fontSize={9} fontWeight={700} fill={WARN}>
+                  <text x={220} y={56} fontSize={9.5} fontWeight={700} fill={WARN}>
                     세 번 걷힘
                   </text>
-                  <text x={362} y={92} fontSize={9} fontWeight={700} fill={WARN}>
+                  <text x={220} y={77} fontSize={9.5} fontWeight={700} fill={WARN}>
                     규칙 충돌
                   </text>
-                  <text x={362} y={112} fontSize={9} fontWeight={700} fill={WARN}>
+                  <text x={220} y={98} fontSize={9.5} fontWeight={700} fill={WARN}>
                     최종 판정 없음
                   </text>
-                  <text x={40} y={184} fontSize={9} fill={MUTED}>
+                  <text x={150} y={164} textAnchor="middle" fontSize={9} fill={MUTED}>
                     다툼이 끝나지 않으면 모든 거래가 뒤집힐 위험을 안는다
                   </text>
                 </g>
@@ -93,11 +93,11 @@ export default function MonopolyViz() {
 
               {step >= 1 && (
                 <g>
-                  <rect x={40} y={76} width={120} height={36} fill={ACCENT} fillOpacity={0.16} stroke={ACCENT} strokeWidth={1.25} />
-                  <text x={100} y={92} textAnchor="middle" fontSize={10} fontWeight={700} fill={ACCENT}>
+                  <rect x={6} y={56} width={104} height={38} fill={ACCENT} fillOpacity={0.16} stroke={ACCENT} strokeWidth={1.25} />
+                  <text x={58} y={73} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={ACCENT}>
                     독점된 강제력
                   </text>
-                  <text x={100} y={106} textAnchor="middle" fontSize={8} fill={MUTED}>
+                  <text x={58} y={87} textAnchor="middle" fontSize={9} fill={MUTED}>
                     최종 판정자
                   </text>
                 </g>
@@ -105,41 +105,44 @@ export default function MonopolyViz() {
 
               {step === 1 && (
                 <g>
-                  <line x1={160} y1={94} x2={232} y2={94} stroke={ACCENT} strokeWidth={1} />
-                  <rect x={234} y={76} width={110} height={36} fill={MUTED} fillOpacity={0.08} stroke={MUTED} strokeWidth={1} />
-                  <text x={289} y={98} textAnchor="middle" fontSize={9} fill={MUTED}>
+                  <line x1={110} y1={75} x2={152} y2={75} stroke={ACCENT} strokeWidth={1} />
+                  <rect x={154} y={57} width={140} height={36} fill={MUTED} fillOpacity={0.08} stroke={MUTED} strokeWidth={1} />
+                  <text x={224} y={79} textAnchor="middle" fontSize={9.5} fill={MUTED}>
                     분쟁이 여기서 끝남
                   </text>
-                  <text x={40} y={150} fontSize={9} fill={MUTED}>
-                    경쟁 부재 · 판정 승복 · 영토 범위, 셋이 함께 있어야 성립한다
+                  <text x={150} y={140} textAnchor="middle" fontSize={9} fill={MUTED}>
+                    경쟁 부재 · 판정 승복 · 영토 범위,
+                  </text>
+                  <text x={150} y={154} textAnchor="middle" fontSize={9} fill={MUTED}>
+                    셋이 함께 있어야 성립한다
                   </text>
                 </g>
               )}
 
               {step >= 2 && (
                 <g>
-                  <line x1={160} y1={86} x2={222} y2={56} stroke={OK} strokeWidth={1} />
-                  <rect x={224} y={38} width={112} height={34} fill={OK} fillOpacity={0.12} stroke={OK} strokeWidth={1} />
-                  <text x={280} y={52} textAnchor="middle" fontSize={9} fontWeight={700} fill={OK}>
+                  <line x1={110} y1={66} x2={148} y2={42} stroke={OK} strokeWidth={1} />
+                  <rect x={150} y={22} width={144} height={38} fill={OK} fillOpacity={0.12} stroke={OK} strokeWidth={1} />
+                  <text x={222} y={38} textAnchor="middle" fontSize={9.5} fontWeight={700} fill={OK}>
                     보호·공공재
                   </text>
-                  <text x={280} y={65} textAnchor="middle" fontSize={8} fill={MUTED}>
+                  <text x={222} y={52} textAnchor="middle" fontSize={9} fill={MUTED}>
                     내년에 걷을 것이 늘어남
                   </text>
 
-                  <line x1={160} y1={102} x2={222} y2={134} stroke={WARN} strokeWidth={1} />
-                  <rect x={224} y={118} width={112} height={34} fill={WARN} fillOpacity={0.12} stroke={WARN} strokeWidth={1} />
-                  <text x={280} y={132} textAnchor="middle" fontSize={9} fontWeight={700} fill={WARN}>
+                  <line x1={110} y1={84} x2={148} y2={108} stroke={WARN} strokeWidth={1} />
+                  <rect x={150} y={90} width={144} height={38} fill={WARN} fillOpacity={0.12} stroke={WARN} strokeWidth={1} />
+                  <text x={222} y={106} textAnchor="middle" fontSize={9.5} fontWeight={700} fill={WARN}>
                     약탈
                   </text>
-                  <text x={280} y={145} textAnchor="middle" fontSize={8} fill={MUTED}>
+                  <text x={222} y={120} textAnchor="middle" fontSize={9} fill={MUTED}>
                     오늘 다 가져가고 끝
                   </text>
 
-                  <text x={348} y={60} fontSize={8} fill={MUTED}>
+                  <text x={222} y={15} textAnchor="middle" fontSize={9} fill={MUTED}>
                     머물 작정일수록
                   </text>
-                  <text x={348} y={140} fontSize={8} fill={MUTED}>
+                  <text x={222} y={141} textAnchor="middle" fontSize={9} fill={MUTED}>
                     떠날 작정일수록
                   </text>
                 </g>
@@ -147,20 +150,31 @@ export default function MonopolyViz() {
 
               {step === 3 && (
                 <g>
-                  <rect x={40} y={140} width={396} height={44} fill={OK} fillOpacity={0.08} stroke={OK} strokeWidth={1} />
-                  <text x={238} y={158} textAnchor="middle" fontSize={9} fontWeight={700} fill={OK}>
-                    자발적으로 따르는 비율이 높을수록 강제에 드는 자원이 줄어든다
+                  <rect x={6} y={150} width={288} height={70} fill={OK} fillOpacity={0.08} stroke={OK} strokeWidth={1} />
+                  <text x={150} y={165} textAnchor="middle" fontSize={9} fontWeight={700} fill={OK}>
+                    자발적으로 따르는 비율이 높을수록
                   </text>
-                  <text x={238} y={174} textAnchor="middle" fontSize={8} fill={MUTED}>
-                    다만 그 순응이 동의에서 왔는지 공포에서 왔는지는 이 구조가 구분하지 않는다
+                  <text x={150} y={179} textAnchor="middle" fontSize={9} fontWeight={700} fill={OK}>
+                    강제에 드는 자원이 줄어든다
+                  </text>
+                  <text x={150} y={197} textAnchor="middle" fontSize={9} fill={MUTED}>
+                    다만 그 순응이 동의에서 왔는지 공포에서 왔는지는
+                  </text>
+                  <text x={150} y={211} textAnchor="middle" fontSize={9} fill={MUTED}>
+                    이 구조가 구분하지 않는다
                   </text>
                 </g>
               )}
 
               {step === 2 && (
-                <text x={40} y={184} fontSize={9} fill={MUTED}>
-                  자기 이익만으로도 최소한의 질서가 나오지만, 그 구간은 조건부다
-                </text>
+                <g>
+                  <text x={150} y={165} textAnchor="middle" fontSize={9} fill={MUTED}>
+                    자기 이익만으로도 최소한의 질서가 나오지만,
+                  </text>
+                  <text x={150} y={179} textAnchor="middle" fontSize={9} fill={MUTED}>
+                    그 구간은 조건부다
+                  </text>
+                </g>
               )}
             </svg>
           </div>

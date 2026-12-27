@@ -25,8 +25,8 @@ const MUTED = "#94a3b8";
 
 const fmt = (v: number) => v.toLocaleString("ko-KR");
 
-const BAR_X = 152;
-const BAR_W = 236;
+const BAR_X = 12;
+const BAR_W = 230;
 
 export default function PropertyOrLiabilityViz() {
   const scenes = useAnimatedScenes(SCENES.length, 3800);
@@ -67,59 +67,61 @@ export default function PropertyOrLiabilityViz() {
 
           <div className="mt-4 w-full min-w-0 overflow-x-auto">
             <svg
-              viewBox="0 0 480 200"
+              viewBox="0 0 300 202"
               role="img"
               aria-label={SCENES[step]}
-              className="h-auto w-full min-w-[30rem] max-w-2xl"
+              className="mx-auto block h-auto w-full max-w-[24rem]"
             >
-              <text x={BAR_X - 10} y={30} textAnchor="end" fontSize={9} fontWeight={700} fill={MUTED}>
+              <text x={BAR_X} y={14} fontSize={9.5} fontWeight={700} fill={MUTED}>
                 상황
               </text>
-              <text x={BAR_X} y={30} fontSize={9.5} fontWeight={700} fill={ACCENT}>
+              <text x={BAR_X + 32} y={14} fontSize={10} fontWeight={700} fill={ACCENT}>
                 {label}
               </text>
 
-              <text x={BAR_X - 10} y={62} textAnchor="end" fontSize={9} fontWeight={700} fill={OK}>
+              <text x={BAR_X} y={37} fontSize={9.5} fontWeight={700} fill={OK}>
                 옮겨서 느는 값
               </text>
-              <rect x={BAR_X} y={50} width={Math.max((gain / max) * BAR_W, 1)} height={16} fill={OK} fillOpacity={0.45} stroke={OK} strokeWidth={1} />
-              <text x={BAR_X + Math.max((gain / max) * BAR_W, 1) + 8} y={62} fontSize={9.5} fontWeight={700} fill={OK}>
+              <rect x={BAR_X} y={43} width={Math.max((gain / max) * BAR_W, 1)} height={14} fill={OK} fillOpacity={0.45} stroke={OK} strokeWidth={1} />
+              <text x={BAR_X + Math.max((gain / max) * BAR_W, 1) + 8} y={54} fontSize={10} fontWeight={700} fill={OK}>
                 {fmt(gain)}
               </text>
 
-              <text x={BAR_X - 10} y={96} textAnchor="end" fontSize={9} fontWeight={700} fill={dealHappens ? MUTED : WARN}>
+              <text x={BAR_X} y={77} fontSize={9.5} fontWeight={700} fill={dealHappens ? MUTED : WARN}>
                 협상에 드는 비용
               </text>
-              <rect x={BAR_X} y={84} width={Math.max((cost / max) * BAR_W, 1)} height={16} fill={WARN} fillOpacity={0.4} stroke={WARN} strokeWidth={1} />
-              <text x={BAR_X + Math.max((cost / max) * BAR_W, 1) + 8} y={96} fontSize={9.5} fontWeight={700} fill={WARN}>
+              <rect x={BAR_X} y={83} width={Math.max((cost / max) * BAR_W, 1)} height={14} fill={WARN} fillOpacity={0.4} stroke={WARN} strokeWidth={1} />
+              <text x={BAR_X + Math.max((cost / max) * BAR_W, 1) + 8} y={94} fontSize={10} fontWeight={700} fill={WARN}>
                 {fmt(cost)}
               </text>
 
               {step >= 2 && (
                 <g>
-                  <text x={BAR_X - 10} y={130} textAnchor="end" fontSize={9} fontWeight={700} fill={liabilityBetter ? OK : WARN}>
+                  <text x={BAR_X} y={117} fontSize={9.5} fontWeight={700} fill={liabilityBetter ? OK : WARN}>
                     값을 잘못 매길 손해
                   </text>
-                  <rect x={BAR_X} y={118} width={Math.max((error / max) * BAR_W, 1)} height={16} fill={liabilityBetter ? OK : WARN} fillOpacity={0.4} stroke={liabilityBetter ? OK : WARN} strokeWidth={1} />
-                  <text x={BAR_X + Math.max((error / max) * BAR_W, 1) + 8} y={130} fontSize={9.5} fontWeight={700} fill={liabilityBetter ? OK : WARN}>
+                  <rect x={BAR_X} y={123} width={Math.max((error / max) * BAR_W, 1)} height={14} fill={liabilityBetter ? OK : WARN} fillOpacity={0.4} stroke={liabilityBetter ? OK : WARN} strokeWidth={1} />
+                  <text x={BAR_X + Math.max((error / max) * BAR_W, 1) + 8} y={134} fontSize={10} fontWeight={700} fill={liabilityBetter ? OK : WARN}>
                     {fmt(error)}
                   </text>
                 </g>
               )}
 
-              <line x1={BAR_X} y1={44} x2={BAR_X} y2={step >= 2 ? 138 : 104} stroke={MUTED} strokeWidth={1} />
+              {[43, 83, ...(step >= 2 ? [123] : [])].map((y) => (
+                <line key={y} x1={BAR_X} y1={y - 2} x2={BAR_X} y2={y + 16} stroke={MUTED} strokeWidth={1} />
+              ))}
 
-              <text x={BAR_X - 10} y={166} textAnchor="end" fontSize={9} fontWeight={700} fill={MUTED}>
+              <text x={BAR_X} y={160} fontSize={9.5} fontWeight={700} fill={MUTED}>
                 판정
               </text>
-              <text x={BAR_X} y={166} fontSize={10} fontWeight={700} fill={dealHappens || !liabilityBetter ? ACCENT : OK}>
+              <text x={BAR_X} y={177} fontSize={11} fontWeight={700} fill={dealHappens || !liabilityBetter ? ACCENT : OK}>
                 {dealHappens
                   ? "동의 없이는 못 가져가게 둔다"
                   : liabilityBetter
                     ? "값을 매겨 옮기고 물어 주게 한다"
                     : "동의 없이는 못 가져가게 둔다"}
               </text>
-              <text x={BAR_X} y={186} fontSize={9} fill={MUTED}>
+              <text x={BAR_X} y={194} fontSize={9.5} fill={MUTED}>
                 {dealHappens
                   ? "협상 비용이 이득보다 작아 거래가 성사된다"
                   : liabilityBetter

@@ -34,8 +34,9 @@ const pct = (p: number) => `${Math.round(p * 1000) / 10}`;
 const fmt = (v: number) =>
   Math.abs(v - Math.round(v)) < 1e-9 ? `${Math.round(v)}` : v.toFixed(1);
 
-const BAR_X = 132;
-const BAR_W = 250;
+const BAR_X = 68;
+const BAR_W = 170;
+const SUM_X = 242;
 const MAX = 140;
 
 export default function CareLevelViz() {
@@ -74,30 +75,30 @@ export default function CareLevelViz() {
 
           <div className="mt-4 w-full min-w-0 overflow-x-auto">
             <svg
-              viewBox="0 0 480 200"
+              viewBox="0 0 300 196"
               role="img"
               aria-label={SCENES[step]}
-              className="h-auto w-full min-w-[30rem] max-w-2xl"
+              className="mx-auto block h-auto w-full max-w-[24rem]"
             >
-              <text x={BAR_X - 10} y={24} textAnchor="end" fontSize={8.5} fontWeight={700} fill={MUTED}>
+              <text x={BAR_X - 8} y={14} textAnchor="end" fontSize={9} fontWeight={700} fill={MUTED}>
                 주의 수준
               </text>
-              <text x={BAR_X} y={24} fontSize={8} fill={MUTED}>
+              <text x={BAR_X} y={14} fontSize={9} fill={MUTED}>
                 예방 비용
               </text>
-              <text x={BAR_X + 96} y={24} fontSize={8} fill={MUTED}>
+              <text x={BAR_X + 76} y={14} fontSize={9} fill={MUTED}>
                 남은 기대 손해
               </text>
-              <text x={BAR_X + BAR_W + 12} y={24} fontSize={8} fontWeight={700} fill={MUTED}>
+              <text x={SUM_X} y={14} fontSize={9} fontWeight={700} fill={MUTED}>
                 합
               </text>
 
               {LEVELS.map((lv, i) => {
-                const y = 36 + i * 30;
+                const y = 24 + i * 30;
                 if (i >= shown) {
                   return (
                     <g key={lv.label}>
-                      <text x={BAR_X - 10} y={y + 13} textAnchor="end" fontSize={8.5} fill={MUTED} fillOpacity={0.4}>
+                      <text x={BAR_X - 8} y={y + 12} textAnchor="end" fontSize={9.5} fill={MUTED} fillOpacity={0.4}>
                         {lv.label}
                       </text>
                     </g>
@@ -108,16 +109,16 @@ export default function CareLevelViz() {
                 const isBest = step === 3 && i === best;
                 return (
                   <g key={lv.label}>
-                    <text x={BAR_X - 10} y={y + 13} textAnchor="end" fontSize={8.5} fontWeight={isBest ? 700 : 400} fill={isBest ? OK : MUTED}>
+                    <text x={BAR_X - 8} y={y + 12} textAnchor="end" fontSize={9.5} fontWeight={isBest ? 700 : 400} fill={isBest ? OK : MUTED}>
                       {lv.label}
                     </text>
                     <rect x={BAR_X} y={y} width={Math.max(bw, 0.6)} height={16} fill={ACCENT} fillOpacity={0.45} stroke={ACCENT} strokeWidth={1} />
                     <rect x={BAR_X + bw} y={y} width={Math.max(ew, 0.6)} height={16} fill={WARN} fillOpacity={0.4} stroke={WARN} strokeWidth={1} />
-                    <text x={BAR_X + BAR_W + 12} y={y + 13} fontSize={9.5} fontWeight={700} fill={isBest ? OK : MUTED}>
+                    <text x={SUM_X} y={y + 12} fontSize={10} fontWeight={700} fill={isBest ? OK : MUTED}>
                       {fmt(total(i))}
                     </text>
                     {isBest && (
-                      <text x={BAR_X + BAR_W + 46} y={y + 13} fontSize={8.5} fontWeight={700} fill={OK}>
+                      <text x={SUM_X + 28} y={y + 12} fontSize={9.5} fontWeight={700} fill={OK}>
                         최소
                       </text>
                     )}
@@ -127,22 +128,22 @@ export default function CareLevelViz() {
 
               {step === 3 ? (
                 <g>
-                  <text x={BAR_X - 10} y={172} textAnchor="end" fontSize={8.5} fontWeight={700} fill={MUTED}>
+                  <text x={10} y={154} fontSize={9.5} fontWeight={700} fill={MUTED}>
                     한계 비교
                   </text>
-                  <text x={BAR_X} y={172} fontSize={9} fontWeight={700} fill={OK}>
+                  <text x={10} y={171} fontSize={9.5} fontWeight={700} fill={OK}>
                     0→1 · {LEVELS[1].burden}을 써서 {fmt(expected(0) - expected(1))}을 줄임 · 한다
                   </text>
-                  <text x={BAR_X} y={188} fontSize={9} fontWeight={700} fill={WARN}>
+                  <text x={10} y={188} fontSize={9.5} fontWeight={700} fill={WARN}>
                     1→2 · {LEVELS[2].burden - LEVELS[1].burden}을 써서 {fmt(expected(1) - expected(2))}만 줄임 · 하지 않는다
                   </text>
                 </g>
               ) : (
                 <g>
-                  <text x={BAR_X} y={172} fontSize={9} fill={MUTED}>
+                  <text x={10} y={154} fontSize={9.5} fill={MUTED}>
                     사고 손해 {LOSS} · 사고 확률 {pct(LEVELS[step].prob)}퍼센트
                   </text>
-                  <text x={BAR_X} y={188} fontSize={9} fontWeight={700} fill={step === 1 ? OK : MUTED}>
+                  <text x={10} y={171} fontSize={9.5} fontWeight={700} fill={step === 1 ? OK : MUTED}>
                     지금까지 가장 작은 합은 {fmt(Math.min(...LEVELS.slice(0, shown).map((_, i) => total(i))))}
                   </text>
                 </g>
