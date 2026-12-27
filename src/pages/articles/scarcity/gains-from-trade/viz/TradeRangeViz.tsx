@@ -4,10 +4,10 @@ import VizFrame from "@/components/viz/VizFrame";
 
 /** 본문 대응: trade-range 절의 ExplainedFormula — 두 기회비용 사이에서만 교환이 성립한다 */
 const SCENES = [
-  "1.5면 둘 다 남습니다",
-  "0.8이면 나루가 거부합니다",
-  "2.4면 가온이 거부합니다",
-  "옮기는 값이 붙으면 구간이 줍니다",
+  "1.5면 둘 다 이득이다",
+  "0.8이면 나루가 거부한다",
+  "2.4면 가온이 거부한다",
+  "거래비용을 내면 구간이 좁아진다",
 ] as const;
 
 /** 케이크 한 개의 기회비용(빵 판) — 가온이 비싸고 나루가 싸다 */
@@ -53,18 +53,18 @@ export default function TradeRangeViz() {
   const ok = gH > 0 && gL > 0;
 
   const NOTES = [
-    `케이크 한 개를 빵 ${num(CASES[0].x)}판에 바꾸면 가온은 ${signed(gainHigh(CASES[0].x, 0))}판, 나루는 ${signed(gainLow(CASES[0].x))}판어치가 남습니다. 둘을 더한 ${num(Q * (C_HIGH - C_LOW))}판은 비율을 어디에 두든 변하지 않습니다. 비율은 이득의 크기가 아니라 나누는 몫만 정합니다.`,
-    `빵 ${num(CASES[1].x)}판은 나루가 직접 만들 때의 값 ${num(C_LOW)}판보다 적습니다. 그 값에 넘기면 ${signed(gainLow(CASES[1].x))}판이라 직접 만드는 편이 나으므로 나루가 거부합니다. 가온에게는 더 좋은 조건이지만 성립하지 않습니다.`,
-    `빵 ${num(CASES[2].x)}판은 가온이 직접 만들 때의 값 ${num(C_HIGH)}판을 넘습니다. 그 값에 사면 ${signed(gainHigh(CASES[2].x, 0))}판이라 직접 만드는 편이 나으므로 이번에는 가온이 거부합니다. 구간은 양쪽에서 막혀 있습니다.`,
-    `옮기고 재고 지키는 데 케이크 한 개당 빵 ${num(CASES[3].t)}판이 든다고 하면 가온이 받아들일 수 있는 상한이 ${num(upper)}판으로 내려와 구간이 절반으로 줍니다. 이 값이 ${num(C_HIGH - C_LOW)}판을 넘으면 구간 자체가 사라집니다.`,
+    `한 개에 빵 ${num(CASES[0].x)}판씩 케이크 두 개를 바꾸면 가온의 이득은 ${signed(gainHigh(CASES[0].x, 0))}판, 나루의 이득은 ${signed(gainLow(CASES[0].x))}판이다. 같은 두 개를 바꾼다면 둘을 합친 ${num(Q * (C_HIGH - C_LOW))}판은 그대로고 비율에 따라 각자의 몫만 달라진다.`,
+    `빵 ${num(CASES[1].x)}판은 나루가 직접 구울 수 있는 ${num(C_LOW)}판보다 적다. 이 비율로 두 개를 넘기면 나루의 이득은 ${signed(gainLow(CASES[1].x))}판이다. 가온에게는 더 좋은 조건이지만 나루가 거부해 거래가 이뤄지지 않는다.`,
+    `빵 ${num(CASES[2].x)}판은 가온이 직접 만들 때 포기할 ${num(C_HIGH)}판을 넘는다. 이 비율로 두 개를 사면 가온의 이득은 ${signed(gainHigh(CASES[2].x, 0))}판이다. 가온은 직접 만드는 편이 나아서 거부한다. 이처럼 비율에는 상한도 있다.`,
+    `가온이 운반과 품질 확인, 약속 이행에 케이크 한 개당 빵 ${num(CASES[3].t)}판을 쓴다고 하자. 상한이 ${num(upper)}판으로 내려가면서 구간의 폭이 절반이 된다. 이 비용이 ${num(C_HIGH - C_LOW)}판을 넘으면 구간이 사라진다.`,
   ] as const;
 
   return (
     <VizFrame
       eyebrow="어떤 비율에서 교환이 성립하는가"
-      title="두 사람의 기회비용 사이에서만 교환이 성립합니다"
-      description="그 구간 밖의 비율은 한쪽이 직접 만드는 편이 나아서 거부합니다."
-      note="케이크 두 개를 한 번에 주고받는 경우로 고정한 예입니다."
+      title="둘 다 이득을 보는 교환 비율"
+      description="두 기회비용 사이를 벗어나면 한쪽이 직접 만드는 편을 택한다."
+      note="한 번에 케이크 두 개를 바꾼다고 가정했다."
     >
       <div
         id={scenes.playbackId}
@@ -171,15 +171,15 @@ export default function TradeRangeViz() {
                       fontWeight={700}
                       fill={row.g > 0 ? OK : WARN}
                     >
-                      {row.g > 0 ? "받아들입니다" : "거부합니다"}
+                      {row.g > 0 ? "수락" : "거절"}
                     </text>
                   </g>
                 );
               })}
               <text x={AX0} y={182} fontSize={9} fontWeight={700} fill={ok ? ACCENT : WARN}>
                 {ok
-                  ? `둘을 더하면 ${num(gH + gL)}판이고, 이 값은 ${num(Q)} × (${num(C_HIGH)} − ${num(C_LOW)}${t > 0 ? ` − ${num(t)}` : ""})로 비율과 무관합니다`
-                  : "한쪽이 거부하므로 교환이 일어나지 않습니다"}
+                  ? `둘을 더하면 ${num(gH + gL)}판이고, 이 값은 ${num(Q)} × (${num(C_HIGH)} − ${num(C_LOW)}${t > 0 ? ` − ${num(t)}` : ""})로 비율과 무관하다`
+                  : "한쪽이 거부해 거래가 이뤄지지 않는다"}
               </text>
             </svg>
           </div>

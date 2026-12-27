@@ -15,24 +15,24 @@ const C = {
 
 const STEPS = [
   {
-    label: "1 · 열쇠가 없으면 해독 가능한 FINDNODE를 보내지 못합니다",
-    body: "Alice는 FINDNODE 요청을 로컬에 보관하고 nonce N₀인 ordinary packet을 보냅니다. 세션이 없으므로 wire body는 무작위 probe입니다. Bob은 Alice의 node ID는 읽지만 body는 인증·복호화할 수 없습니다.",
+    label: "1 · Alice가 첫 질문을 보류한다",
+    body: "Alice는 FINDNODE 요청을 보관하고 N₀를 붙인 일반 패킷을 보낸다. 아직 키가 없어 본문은 무작위 값이다. Bob은 Alice의 노드 ID를 읽을 수 있지만 본문을 인증하거나 복호화할 수 없다.",
   },
   {
-    label: "2 · Bob은 N₀를 가리키는 WHOAREYOU를 보냅니다",
-    body: "Bob은 N₀를 그대로 돌려주고, 16-byte id-nonce C와 자신이 보관한 Alice ENR sequence 7을 붙입니다. 이 packet에는 암호화된 message body가 없습니다.",
+    label: "2 · Bob이 N₀를 가리키는 WHOAREYOU를 보낸다",
+    body: "Bob은 N₀에 16바이트 확인 값 C와 보관 중인 Alice의 ENR 일련번호 7을 붙인다. 이 패킷에는 암호화된 본문이 없다.",
   },
   {
-    label: "3 · Alice는 challenge에 신원과 새 열쇠 재료를 묶습니다",
-    body: "Alice의 현재 ENR sequence는 8입니다. 따라서 서명된 ENR 8, 64-byte ID signature, 33-byte ephemeral public key를 handshake authdata에 넣고 두 방향 16-byte key를 유도합니다.",
+    label: "3 · Alice가 신원을 증명할 정보를 보낸다",
+    body: "Alice는 서명한 최신 ENR 8번과 64바이트 ID 서명, 33바이트 임시 공개 키를 핸드셰이크의 인증 데이터에 넣는다. 양방향에 쓸 16바이트 키를 하나씩 얻는다.",
   },
   {
-    label: "4 · 원래 FINDNODE가 handshake body로 다시 갑니다",
-    body: "처음 probe에 실리지 못한 FINDNODE를 initiator key로 AES-GCM 암호화해 보냅니다. Bob은 ENR→ID signature→ECDH/HKDF→GCM tag 순으로 검증한 뒤에만 요청을 처리합니다.",
+    label: "4 · 처음에 보류한 FINDNODE를 본문에 넣는다",
+    body: "Alice는 요청자 키로 FINDNODE를 AES-GCM 방식으로 암호화해 보낸다. Bob은 ENR과 ID 서명을 검증하고 ECDH와 HKDF로 키를 얻어 GCM 태그까지 확인한 뒤 요청을 처리한다.",
   },
   {
-    label: "5 · 이후에는 같은 endpoint의 session key를 바로 씁니다",
-    body: "Bob은 recipient key로 NODES를 돌려줍니다. 다음 요청은 handshake 없이 ordinary packet으로 갈 수 있습니다. 다만 node ID가 같아도 IP·UDP port가 바뀌면 새 session이 필요합니다.",
+    label: "5 · 같은 주소에 저장한 세션 키를 쓴다",
+    body: "Bob은 응답자 키로 NODES를 보낸다. 다음 요청은 핸드셰이크 없이 일반 패킷으로 보낼 수 있다. 노드 ID가 같아도 IP나 UDP 포트가 바뀌면 새 세션이 필요하다.",
   },
 ];
 
@@ -204,7 +204,7 @@ export default function HandshakeFlowViz() {
             fontWeight={800}
             fill={C.line}
           >
-            같은 Alice·Bob 사례를 끝까지 따라갑니다
+            Alice와 Bob이 세션을 여는 과정
           </text>
           <Peer x={18} name="Alice" subtitle="현재 ENR seq 8" color={C.alice} />
           <Peer
@@ -220,14 +220,14 @@ export default function HandshakeFlowViz() {
                 y={140}
                 color={C.alice}
                 label="ordinary · nonce N₀"
-                detail="body는 random probe"
+                detail="본문은 무작위 값"
               />
               <StateCard
                 y={188}
                 title="Bob의 판단"
                 lines={[
-                  "src-id는 Alice지만 session key가 없음",
-                  "복호화 실패 → FINDNODE를 아직 실행하지 않음",
+                  "발신 ID는 Alice · 아직 세션 키가 없음",
+                  "복호화 실패 → FINDNODE 실행 보류",
                 ]}
                 color={C.alice}
               />
@@ -253,10 +253,10 @@ export default function HandshakeFlowViz() {
               />
               <StateCard
                 y={188}
-                title="Challenge가 말하는 세 가지"
+                title="확인 요청의 세 항목"
                 lines={[
-                  "N₀: 어떤 보류 요청의 답인지",
-                  "C(16B): 서명·키 유도에 묶을 새 challenge",
+                  "N₀로 보류 중인 요청 확인",
+                  "C(16B)를 서명과 키 유도에 사용",
                 ]}
                 color={C.challenge}
               />
@@ -265,7 +265,7 @@ export default function HandshakeFlowViz() {
                 title="ENR sequence 7"
                 lines={[
                   "Bob이 가진 Alice 기록의 버전",
-                  "Alice는 현재 seq 8이므로 새 ENR를 넣어야 함",
+                  "Alice는 현재 8번이므로 새 ENR을 넣음",
                 ]}
                 color={C.challenge}
               />
@@ -275,7 +275,7 @@ export default function HandshakeFlowViz() {
             <>
               <StateCard
                 y={124}
-                title="Alice가 만드는 handshake authdata"
+                title="Alice가 만드는 인증 데이터"
                 lines={[
                   "ID signature 64B · ephemeral public key 33B",
                   "signed ENR seq 8 · src-id와 길이 필드",
@@ -284,7 +284,7 @@ export default function HandshakeFlowViz() {
               />
               <StateCard
                 y={211}
-                title="같은 재료에서 두 방향 key를 만듦"
+                title="두 방향의 키를 따로 만든다"
                 lines={[
                   "ECDH shared point 33B + challenge-data",
                   "HKDF 32B → Kₐ→ᵦ 16B + Kᵦ→ₐ 16B",
@@ -293,10 +293,10 @@ export default function HandshakeFlowViz() {
               />
               <StateCard
                 y={298}
-                title="왜 ephemeral key와 signature가 둘 다 필요한가"
+                title="임시 키와 서명을 함께 쓰는 이유"
                 lines={[
-                  "ephemeral key는 새 공유 비밀을 만들고",
-                  "signature는 그 재료를 Alice의 ENR identity에 결속",
+                  "임시 키로 새 공유 비밀을 얻음",
+                  "서명으로 임시 키와 Alice의 신원을 연결",
                 ]}
                 color={C.session}
               />
@@ -316,7 +316,7 @@ export default function HandshakeFlowViz() {
                 title="Bob의 검증 순서"
                 lines={[
                   "ENR seq 8 서명 → ID signature → ECDH·HKDF",
-                  "GCM tag와 request body가 맞아야 session 수락",
+                  "GCM 태그와 요청 본문 확인 후 세션 수락",
                 ]}
                 color={C.bob}
               />
@@ -324,8 +324,8 @@ export default function HandshakeFlowViz() {
                 y={275}
                 title="여기서 ‘다시 보낸다’의 정확한 뜻"
                 lines={[
-                  "무응답 packet을 똑같이 retry하는 것이 아님",
-                  "보류했던 R₁을 새 handshake packet 안에 처음으로 암호화",
+                  "무응답 패킷의 단순 재시도와 구분",
+                  "보류한 R₁을 새 패킷 본문에 암호화",
                 ]}
                 color={C.session}
               />
@@ -342,10 +342,10 @@ export default function HandshakeFlowViz() {
               />
               <StateCard
                 y={188}
-                title="세션 cache key"
+                title="세션을 찾을 때 쓰는 값"
                 lines={[
                   "Alice node ID + Alice IP:UDP endpoint",
-                  "같은 node ID라도 endpoint가 바뀌면 다시 handshake",
+                  "같은 ID라도 주소가 바뀌면 다시 확인",
                 ]}
                 color={C.bob}
               />
@@ -353,8 +353,8 @@ export default function HandshakeFlowViz() {
                 y={275}
                 title="이제 빨라지는 부분"
                 lines={[
-                  "다음 ordinary packet은 WHOAREYOU 없이 복호화",
-                  "각 방향 nonce는 같은 key 아래에서 절대 재사용 금지",
+                  "다음 일반 패킷은 WHOAREYOU 없이 처리",
+                  "같은 방향의 키에서 일회용 값 중복 금지",
                 ]}
                 color={C.session}
               />

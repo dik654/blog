@@ -4,8 +4,8 @@ import VizFrame from "@/components/viz/VizFrame";
 
 /** 본문 대응: shift-vs-move 절 — 곡선이 옮겨 간 것과 곡선 위에서 움직인 것은 다르다 */
 const SCENES = [
-  "기준 · 값 7에 네 개가 거래됩니다",
-  "값만 8로 올리면 둘이 남습니다",
+  "처음에는 가격 7에 네 개가 거래된다",
+  "가격만 8로 올리면 두 개가 남는다",
   "사려는 마음이 커지면 값 8에 다섯 개",
   "만드는 값이 싸지면 값 6에 다섯 개",
 ] as const;
@@ -53,10 +53,10 @@ export default function ShiftVsMoveViz() {
   const supplyPts = BASE_MC.map((m, i) => ({ q: i + 1, v: m + c.mcShift }));
 
   const NOTES = [
-    `사는 쪽 여섯과 파는 쪽 여섯을 값 순서로 세우면 두 계단이 값 ${CASES[0].price}, 수량 ${qd(CASES[0].price, 0)}에서 만납니다. 앞 그림에서 두 줄의 길이가 같아졌던 그 자리입니다.`,
-    `사정은 그대로 두고 값만 ${CASES[1].price}으로 올려 보겠습니다. 점은 같은 계단 위를 미끄러져 사려는 쪽이 ${qd(CASES[1].price, 0)}명으로 줄고 팔려는 쪽은 ${qs(CASES[1].price, 0)}명으로 늡니다. ${qs(CASES[1].price, 0) - qd(CASES[1].price, 0)}명이 못 팔아 값이 다시 내려오므로 이 값은 유지되지 않습니다.`,
-    `이번에는 모두가 ${CASES[2].wtpShift}씩 더 낼 뜻이 생겼다고 하겠습니다. 계단 자체가 위로 옮겨 가고 새 만남은 값 ${CASES[2].price}, 수량 ${qd(CASES[2].price, CASES[2].wtpShift)}입니다. 값도 양도 올랐습니다.`,
-    `반대로 만드는 값이 ${-CASES[3].mcShift}씩 싸지면 파는 계단이 내려가 값 ${CASES[3].price}, 수량 ${qd(CASES[3].price, 0)}이 됩니다. 앞 장면과 수량은 ${qd(CASES[2].price, CASES[2].wtpShift)}으로 같은데 값은 ${CASES[2].price}과 ${CASES[3].price}으로 반대입니다. 그래서 거래량만 보고는 무엇이 움직였는지 알 수 없습니다.`,
+    `사는 쪽 여섯 명과 파는 쪽 여섯 명을 금액에 따라 나열했다. 두 계단이 만나는 곳은 가격 ${CASES[0].price}, 수량 ${qd(CASES[0].price, 0)}다. 첫 절 그림에서 두 줄의 길이가 같았던 자리다.`,
+    `다른 조건은 두고 가격만 ${CASES[1].price}로 올리면 같은 계단 위에서 점이 움직인다. 사려는 쪽은 ${qd(CASES[1].price, 0)}명으로 줄고 팔려는 쪽은 ${qs(CASES[1].price, 0)}명으로 는다. ${qs(CASES[1].price, 0) - qd(CASES[1].price, 0)}명이 팔지 못해 가격이 다시 내려간다.`,
+    `이번에는 모두가 ${CASES[2].wtpShift}씩 더 낼 뜻이 생긴다. 사는 쪽 계단 전체가 위로 옮겨 간다. 새로 만나는 곳은 가격 ${CASES[2].price}, 수량 ${qd(CASES[2].price, CASES[2].wtpShift)}다. 가격도 수량도 올랐다.`,
+    `만드는 비용이 ${-CASES[3].mcShift}씩 줄면 파는 쪽 계단이 내려간다. 새 균형은 가격 ${CASES[3].price}, 수량 ${qd(CASES[3].price, 0)}다. 앞 장면과 수량은 ${qd(CASES[2].price, CASES[2].wtpShift)}로 같지만 가격은 ${CASES[2].price}과 ${CASES[3].price}으로 반대 방향으로 움직였다. 거래량만 봐서는 무엇이 움직였는지 알 수 없다.`,
   ] as const;
 
   const steps = (pts: { q: number; v: number }[], color: string) =>
@@ -81,9 +81,9 @@ export default function ShiftVsMoveViz() {
   return (
     <VizFrame
       eyebrow="무엇이 움직였는가"
-      title="계단 위를 미끄러지는 것과 계단 자체가 옮겨 가는 것은 다릅니다"
-      description="값만 바꾸면 같은 계단 위를 움직이고, 사정이 바뀌면 계단이 통째로 옮겨 갑니다."
-      note="사는 쪽과 파는 쪽이 여섯씩인 같은 예를 계단으로 옮긴 것입니다."
+      title="점이 움직일까, 계단이 움직일까?"
+      description="가격만 바뀌면 같은 계단 위에서 점이 움직인다. 최대 금액이나 비용이 바뀌면 계단 전체가 옮겨 간다."
+      note="여섯 명씩 사고파는 같은 예를 계단으로 나타냈다."
     >
       <div
         id={scenes.playbackId}
@@ -171,7 +171,7 @@ export default function ShiftVsMoveViz() {
                 fontWeight={700}
                 fill={cleared ? OK : WARN}
               >
-                {cleared ? "만납니다" : "어긋납니다"}
+                {cleared ? "균형" : "불균형"}
               </text>
               {cleared && (
                 <text x={X0 + XW + 40} y={104} fontSize={8.5} fontWeight={700} fill={MUTED}>

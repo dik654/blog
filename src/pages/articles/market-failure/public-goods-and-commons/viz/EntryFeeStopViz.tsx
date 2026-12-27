@@ -26,18 +26,18 @@ const SLATE = "#94a3b8";
 const LABEL = "#64748b";
 
 const SCENES = [
-  { label: "입어료가 없으면", summary: "문턱 4 → 여덟 척", threshold: BOAT_COST, entered: 8, note: "배 값 4가 문턱입니다. 4 이상을 건지는 한 들어올 이유가 있으므로 여덟 척까지 옵니다." },
-  { label: "한 척에 4를 받으면", summary: "문턱 4 + 4 = 8 → 네 척", threshold: BOAT_COST + FEE, entered: 4, note: "한 척이 건지는 값에서 배 값 4와 입어료 4를 빼고 남아야 들어옵니다. 네 척이면 8 − 8 = 0이고, 다섯 척이면 7이라 모자라 멈춥니다. 맞는 척수와 같습니다." },
-  { label: "걷힌 입어료", summary: "4척 × 4 = 16", threshold: BOAT_COST + FEE, entered: 4, note: "걷힌 16은 호수가 네 척일 때 남기던 16, 여덟 척까지 가면서 사라졌던 그 16입니다." },
+  { label: "입어료가 없으면", summary: "문턱 4 → 여덟 척", threshold: BOAT_COST, entered: 8, note: "배 비용이 4다. 4 이상을 건지면 들어온다고 가정하니 여덟 척까지 온다." },
+  { label: "한 척에 4를 받으면", summary: "문턱 4 + 4 = 8 → 네 척", threshold: BOAT_COST + FEE, entered: 4, note: "한 척이 건지는 값에서 배 비용 4와 입어료 4를 빼도 손해가 없어야 들어온다. 네 척이면 8 − 8 = 0이고 다섯 척이면 7밖에 못 건진다. 전체 이득이 가장 큰 네 척에서 멈춘다." },
+  { label: "걷힌 입어료", summary: "4척 × 4 = 16", threshold: BOAT_COST + FEE, entered: 4, note: "입어료로 걷은 16은 네 척이던 호수에 남았던 16이다. 여덟 척이 되면서 사라졌던 바로 그 16이다." },
 ] as const;
 
 export default function EntryFeeStopViz() {
   return (
     <SceneShell
       eyebrow="빼놓을 수 있게 되면"
-      title="입어료는 들어오는 문턱을 8로 올려 네 척에서 멈추게 합니다"
-      description="입어료는 호수 주인이 배 한 척을 들여보내며 받는 값입니다. 막대는 배가 그 척수일 때 한 척이 건지는 값이고, 문턱은 들어오려면 건져야 하는 값입니다. 막대가 문턱 이상이면 그 척수까지 들어옵니다."
-      note="본문의 예대로 주인을 정하고 배 한 척에 4씩 받는다고 둔 계산입니다."
+      title="입어료를 받으면 8 이상을 건질 네 척만 들어온다"
+      description="입어료는 호수 주인이 배 한 척을 들이면서 받는 돈이다. 막대는 그만큼의 배가 있을 때 한 척이 잡는 물고기의 가치다. 막대가 들어오는 데 드는 비용 이상인 곳까지 배가 들어온다."
+      note="본문처럼 호수 주인이 배 한 척에 4씩 받는다고 가정했다."
       ariaLabel="입어료 유무에 따른 들어오는 배의 수와 걷힌 입어료"
       scenes={SCENES}
       render={(scene) => {

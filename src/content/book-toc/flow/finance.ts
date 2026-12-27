@@ -249,7 +249,7 @@ const entries: readonly BookFlowEntry[] = [
     spec: FINANCE_VALUE_FLOW_SHORT,
     scenes: [
       { target: null },
-      { target: "bond-pricing-and-yield-curve", position: { input: "3년간 3·3·103만 원", label: "채권 가격", output: "할인율 5%에 약 94만 5천 원" } },
+      { target: "bond-pricing-and-yield-curve", position: { input: "3년간 3·3·103만 원", label: "채권 가격", output: "할인율 5%에 약 94만 6천 원" } },
       { target: "equity-claims-and-valuation", position: { input: "자산수익률 8%", label: "주주 몫", output: "자기자본 수익률 11%" } },
     ],
   },

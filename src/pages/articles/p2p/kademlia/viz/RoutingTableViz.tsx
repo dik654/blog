@@ -2,20 +2,20 @@ import StepViz from "@/components/ui/step-viz";
 
 const STEPS = [
   {
-    label: "연락처를 LogDist 구간에 나눕니다",
-    body: "Self S 기준으로 P2는 LD2, P1은 LD4, P4는 LD7, P3은 LD8입니다. 이는 물리적 위치가 아니라 XOR ID 구간입니다.",
+    label: "연락처를 거리 구간별로 나눈다",
+    body: "S를 기준으로 P2는 LD2, P1은 LD4, P4는 LD7, P3은 LD8이다. ID 사이의 XOR 거리로 나눈 구간이다. 물리적 위치는 알 수 없다.",
   },
   {
-    label: "각 bucket은 bounded live entry만 둡니다",
-    body: "설명용 LD4 bucket의 k는 3입니다. P1·N188·N189 세 연락처가 차면 더 넣을 live slot이 없습니다.",
+    label: "버킷마다 보관할 연락처 수를 제한한다",
+    body: "예시의 LD4 버킷은 k=3이다. P1·N188·N189로 세 자리가 다 찼다.",
   },
   {
-    label: "새 N190은 replacement에 대기합니다",
-    body: "Full bucket에 왔다고 기존 live entry를 즉시 밀어내지 않습니다. IP policy를 통과한 N190을 bounded replacement list에 둡니다.",
+    label: "N190을 대기 명단에 올린다",
+    body: "기존 연락처는 그대로 둔다. IP 제한을 통과한 N190을 대기 명단에 넣는다. 대기 인원에도 상한이 있다.",
   },
   {
-    label: "P1 재검증 실패 뒤 N190을 승격합니다",
-    body: "P1이 재검증에 실패하면 제거하고 replacement N190을 live slot으로 옮깁니다. 후보가 여러 개일 때 선택 규칙은 구현에 귀속됩니다.",
+    label: "P1을 다시 확인해 실패하면 N190을 올린다",
+    body: "재확인에 실패한 P1을 지우고 빈자리에 N190을 넣는다. 대기 후보가 여럿일 때의 선택 규칙은 구현마다 다르다.",
   },
 ] as const;
 
@@ -125,7 +125,7 @@ export default function RoutingTableViz() {
         return (
           <svg
             viewBox="0 0 500 226"
-            aria-label="LogDist별 bucket과 full bucket replacement 승격"
+            aria-label="거리 구간별 버킷과 빈자리에 대기 후보를 올리는 과정"
           >
             <ArrowDefs />
             <SmallRow
@@ -229,7 +229,7 @@ export default function RoutingTableViz() {
               fontSize="8.5"
               fill="var(--muted-foreground)"
             >
-              Toy k=3은 절차 설명용 · geth v1.17.8 bucketSize는 16입니다
+              예시에서는 k=3이고 Geth v1.17.8의 bucketSize는 16이다
             </text>
           </svg>
         );

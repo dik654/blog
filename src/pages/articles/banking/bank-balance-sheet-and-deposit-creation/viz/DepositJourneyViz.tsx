@@ -2,10 +2,10 @@ import { AnimatedSceneControls } from "@/components/viz/AnimatedSceneControls";
 import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
 
 const states = [
-  { label: "출발", a: [20,80,92,8], b: [0,0], customer: [0,0], total: 0, note: "A은행은 오늘 보낼 수 있는 20과 나중에 받을 80을 갖고 있습니다. 고객에게 갚을 92를 빼면 8이 남습니다." },
-  { label: "10 빌리기", a: [20,90,102,8], b: [0,0], customer: [10,10], total: 10, note: "차주의 통장에 10을 적고, 나중에 돌려받을 10도 적습니다. 기존 고객의 92와 오늘 보낼 20은 줄지 않습니다." },
-  { label: "6 보내기", a: [14,90,96,8], b: [6,6], customer: [4,10], total: 10, note: "차주가 B은행 판매자에게 6을 보냅니다. A의 두 칸에서 6이 나가 B의 두 칸에 붙고, 두 은행을 합친 새 통장 잔액은 여전히 10입니다." },
-  { label: "4 갚기", a: [14,86,92,8], b: [6,6], customer: [0,6], total: 6, note: "차주가 남은 4로 원금을 갚습니다. A가 받을 돈과 차주의 통장 잔액이 함께 4 줄고, 판매자에게 간 6은 남습니다." },
+  { label: "출발", a: [20,80,92,8], b: [0,0], customer: [0,0], total: 0, note: "A은행은 오늘 보낼 수 있는 20과 나중에 받을 80을 갖고 있다. 고객에게 갚을 92를 빼면 8이 남는다." },
+  { label: "10 빌리기", a: [20,90,102,8], b: [0,0], customer: [10,10], total: 10, note: "차주의 통장에 10을 적고, 나중에 돌려받을 10도 적는다. 기존 고객의 92와 오늘 보낼 20은 줄지 않는다." },
+  { label: "6 보내기", a: [14,90,96,8], b: [6,6], customer: [4,10], total: 10, note: "차주가 B은행 판매자에게 6을 보낸다. A의 두 칸에서 6이 나가 B의 두 칸에 붙고, 두 은행을 합친 새 통장 잔액은 여전히 10이다." },
+  { label: "4 갚기", a: [14,86,92,8], b: [6,6], customer: [0,6], total: 6, note: "차주가 남은 4로 원금을 갚는다. A가 받을 돈과 차주의 통장 잔액이 함께 4 줄고, 판매자에게 간 6은 남는다." },
 ];
 const names = ["오늘 보낼 수 있는 돈", "나중에 받을 돈", "고객에게 갚을 돈", "둘을 뺀 주주 몫"];
 
@@ -13,7 +13,7 @@ export default function DepositJourneyViz() {
   const scene = useAnimatedScenes(states.length, 4000);
   const s = states[scene.active];
   return <figure data-viz="deposit-journey" className="my-8 border-y border-border py-4">
-    <figcaption className="mb-3 text-sm leading-6">단위는 모두 억 원입니다. B은행은 기존 장부를 생략하고 이 거래로 달라진 두 칸만 보입니다.</figcaption>
+    <figcaption className="mb-3 text-sm leading-6">단위는 모두 억 원이다. B은행은 기존 장부를 생략하고 이 거래로 달라진 두 칸만 보인다.</figcaption>
     <div id={scene.playbackId} data-viz-canvas tabIndex={0} role="group" aria-label="빌리고 보내고 갚는 네 장면" onKeyDown={scene.onKeyDown} className="flex h-[min(600px,calc(100svh-150px))] flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
       <div className="min-h-0 flex-1 overflow-y-auto px-1 py-3">
         <h3 className="mb-3 font-semibold">A은행 · 같은 네 칸</h3>

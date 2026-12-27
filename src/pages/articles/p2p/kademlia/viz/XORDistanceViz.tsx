@@ -2,20 +2,20 @@ import StepViz from "@/components/ui/step-viz";
 
 const STEPS = [
   {
-    label: "Self S와 연락처 P1의 8-bit ID를 맞춥니다",
-    body: "S=10110100(180), P1=10111001(185)입니다. XOR는 같은 길이의 같은 bit 위치끼리 계산합니다.",
+    label: "내 ID인 S와 P1의 8비트 ID를 나란히 둔다",
+    body: "S=10110100(180), P1=10111001(185)이다. 같은 길이의 두 ID에서 같은 자리의 비트끼리 비교한다.",
   },
   {
-    label: "같은 bit는 0, 다른 bit는 1로 바꿉니다",
-    body: "앞 네 bit는 같고 뒤에서 차이가 생겨 XOR 결과가 00001101이 됩니다.",
+    label: "같은 비트는 0, 다른 비트는 1로 표시한다",
+    body: "앞 네 비트는 같다. 뒤쪽에서 다른 자리에만 1을 쓰면 00001101이 된다.",
   },
   {
-    label: "XOR를 정수 13과 LogDist 4로 읽습니다",
-    body: "00001101은 정수 13이고 가장 높은 1의 위치가 3이므로 LogDist는 3+1=4입니다.",
+    label: "XOR 거리는 13, 구간 번호는 4다",
+    body: "00001101을 십진수로 읽으면 13이다. 가장 왼쪽 1이 3번 자리에 있으므로 구간 번호는 3+1=4다.",
   },
   {
-    label: "다른 연락처도 같은 self 기준으로 정렬합니다",
-    body: "P2의 거리는 2, P1은 13, P4는 64, P3은 128입니다. 이 순서는 RTT나 지리적 가까움이 아닙니다.",
+    label: "S를 기준으로 다른 연락처까지의 거리도 잰다",
+    body: "P2의 거리는 2, P1은 13, P4는 64, P3은 128이다. 이 순서로는 통신 왕복 시간(RTT)이나 지리적 위치를 알 수 없다.",
   },
 ] as const;
 
@@ -77,7 +77,7 @@ export default function XORDistanceViz() {
       {(step) => (
         <svg
           viewBox="0 0 450 230"
-          aria-label="Self S와 P1의 XOR 거리와 다른 연락처 정렬"
+          aria-label="S와 P1의 XOR 거리 계산과 거리순으로 정렬한 다른 연락처"
         >
           <BitRow y={20} label="S" bits={A} color="#4f46e5" active />
           <BitRow y={62} label="P1" bits={B} color="#059669" active />
@@ -173,7 +173,7 @@ export default function XORDistanceViz() {
               fontSize="8.5"
               fill="var(--muted-foreground)"
             >
-              8-bit fixture · 실제 protocol은 더 긴 고정 길이 ID를 씁니다
+              예시는 8비트이고 실제 프로토콜은 더 긴 고정 길이 ID를 쓴다
             </text>
           )}
         </svg>

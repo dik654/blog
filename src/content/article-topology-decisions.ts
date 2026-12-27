@@ -292,12 +292,19 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     "status": "reviewed",
     "reviewedAt": "2026-11-07"
   },
+  "money/money-as-a-claim": {
+    "action": "keep",
+    "rationale": "같은 1만 원도 지급을 약속한 주체가 누구인지에 따라 장부에 다르게 남는다. 물물교환에서 공통 단위가 하는 일을 먼저 알아야 은행 예금이 거래에 쓰이는 이유를 설명할 수 있다. 두 그래프의 공통 코드를 더했지만 여섯 절이 답하는 질문은 같다.",
+    "sharedGate": "물건 10종과 100종의 교환 비율 수를 각각 45개와 9개, 4,950개와 99개로 대조한다. 통장 잔액은 예금자에게 자산이고 은행에는 부채라는 관계를 결제 전후에도 확인한다.",
+    "status": "reviewed",
+    "reviewedAt": "2026-12-27"
+  },
   "money/time-value-and-discounting": {
     "action": "keep",
-    "rationale": "본문은 그대로 두고 읽기를 돕는 Viz만 더해 파일 줄 수가 검토 기준을 넘었습니다. 글의 질문과 학습 단위는 바뀌지 않았습니다. 질문: 지금의 1만 원과 1년 뒤의 1만 원은 다른 값입니다",
-    "sharedGate": "본문의 사례 숫자와 새 Viz의 숫자가 같은 계산으로 일치하는지 대조합니다.",
+    "rationale": "지금 받는 금액과 나중에 받는 금액을 같은 시점에서 비교한다. 단리와 복리의 차이를 계산하고 그 계산을 거꾸로 따라가며 할인과 현재가치를 설명한다.",
+    "sharedGate": "100만 원을 연 5%로 3년 굴린 예에서 단리와 복리의 차이가 7,625원인지 계산한다. 10년 뒤 1억 원의 현재가치를 3%와 8%로 할인한 예도 대조한다.",
     "status": "reviewed",
-    "reviewedAt": "2026-11-07"
+    "reviewedAt": "2026-12-27"
   },
   "gpu/gpu-data-movement-optimization": {
     "action": "keep",
@@ -2131,10 +2138,10 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     "action": "keep"
   },
   "banking/repo-and-collateral-funding": {
-    "rationale": "하나의 수치 사례에서 레포는 증권을 맡겨 짧은 돈을 구하고 만기마다 다시 연결한다의 지급·조건·한계를 순서대로 추적합니다.",
-    "reviewedAt": "2026-10-04",
+    "rationale": "증권을 맡겨 자금을 조달하고 이튿날 되사는 거래를 추적한다. 담보 가격이 떨어지거나 만기를 연장하지 못하면 같은 거래에 현금이 얼마나 더 필요한지 계산한다.",
+    "reviewedAt": "2026-12-27",
     "status": "implemented",
-    "sharedGate": "층위0의 숫자를 층위4와 원문 적용5·6 및 연습문제에서 같은 단위로 계산하고, 손익·현금시점·국가별 범위를 일치시킵니다.",
+    "sharedGate": "담보 100억 원, 공제율 5%, 연 3.65%의 조건에서 하루 이자와 환매금을 대조한다. 담보 가격이 90억 원으로 떨어지면 현금과 추가 담보의 필요액을 구분한다.",
     "action": "keep"
   },
   "markets/covered-calls-and-income-funds": {
@@ -3024,7 +3031,7 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "banking/bank-balance-sheet-and-deposit-creation": {
     "action": "keep",
     "status": "implemented",
-    "reviewedAt": "2026-10-04",
+    "reviewedAt": "2026-12-27",
     "rationale": "대출로 생긴 지급 의무를 송금·상환하고 이후 지급 부족·손실을 다루는 한 은행의 연속 사례입니다. 별도 분기를 명시해 손실과 상환, 보험과 유동성 공급을 구분합니다.",
     "sharedGate": "같은 장부의 네 상태와 급매·차입 두 분기, 6+4 답 경로 및 공식 PDF 그림을 대조합니다. 시점·대상·제도 조건을 생략하지 않습니다."
   },
@@ -3052,7 +3059,7 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "banking/central-bank-and-policy-transmission": {
     "action": "keep",
     "status": "implemented",
-    "reviewedAt": "2026-10-04",
+    "reviewedAt": "2026-12-27",
     "rationale": "같은 은행의 지급 부족에서 자금 조달 조건을 바꾸고 그 의미를 공장의 장기 계약과 지출까지 이어야 현재 금리·미래 기대·장부의 관계를 구분할 수 있습니다. 국가별 틀은 이 연결의 조건을 비교합니다.",
     "sharedGate": "6억의 하루 이자와 거래 상대별 장부, 4.3→4.05%의 기대 경로, 6+4 답 경로와 실제 운영 문서의 조건을 대조합니다."
   },
@@ -3066,7 +3073,7 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "banking/payment-clearing-settlement": {
     "action": "keep",
     "status": "implemented",
-    "reviewedAt": "2026-10-04",
+    "reviewedAt": "2026-12-27",
     "rationale": "같은 여섯 지시를 접수·대조·이행·실패와 두 통화 교환으로 이어야 지급량·유동성·신용노출·최종성을 구분할 수 있습니다. 분리 대신 같은 수치의 변화를 유지합니다.",
     "sharedGate": "260·10·120/100·원자적10을 독립 검산하고 실제 문서의 최종성·반환/PvP 조건 및 기초6·심화4를 대조합니다."
   },
@@ -5884,7 +5891,8 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/vla-embodiment-gap": "b62ba54a07dc57df",
   "ai/in-context-lora": "74a8dba89451bdc5",
   "risk/risk-diversification-and-pricing": "e03d7dc0812fca9c",
-  "money/time-value-and-discounting": "0df948b48f735a53",
+  "money/money-as-a-claim": "bceaf0a5966b1182",
+  "money/time-value-and-discounting": "1443cba1158d2bc8",
   "gpu/gpu-data-movement-optimization": "4d1b8809422d8e47",
   "ai/diffusion-models": "0c52a39fe715eccc",
   "gpu/warp-stall-reasons-and-issue-utilization": "52706f8169689e38",
@@ -6007,13 +6015,13 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/math-probability-expectation-variance": "00042590dbdab929",
   "ai/math-random-variables-expectation": "494199c13eba6cec",
   "ai/math-variance-sampling": "179f9f1f08e14c0a",
-  "banking/central-bank-and-policy-transmission": "db661868bac7c17e",
-  "banking/payment-clearing-settlement": "cb9143498f8ad5ff",
+  "banking/central-bank-and-policy-transmission": "12097d3a60658a63",
+  "banking/payment-clearing-settlement": "7ae564f60e7a1ae4",
   "crypto/elliptic-curves": "a9466e70b824ce50",
   "crypto/pairing": "30eea9d7dbc223e2",
   "ai/math-numerical-precision-stability": "44e0eba56cbce438",
   "ai/prefix-caching-radix-attention": "e981e70ad3d3cfa5",
-  "banking/bank-balance-sheet-and-deposit-creation": "a6ab92c1ed964b91",
+  "banking/bank-balance-sheet-and-deposit-creation": "380b65a639df46f5",
   "crypto/sparse-multiplication": "bda95f27f8227025",
   "ai/disaggregated-prefill-decode-serving": "f56e409f8d86f6cc",
   "ai/inference-cost-and-capacity-planning": "5e5d48eacefe5a49",
@@ -6350,7 +6358,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
 "ai/flash-attention-io-aware-kernel":"b75d56ac45fc96e8",
 "ai/reward-design-for-verifiable-rl":"920d3943d84a69d7",
 "ai/world-model-latent-planning":"354a6ea6475aad0c",
-"banking/repo-and-collateral-funding":"701b606480b7f0b1",
+"banking/repo-and-collateral-funding":"d36348da85f972d1",
 "blockchain/ethereum-future-roadmap":"4f620bfba15699ff",
 "blockchain/glamsterdam-block-execution":"d4a7145b9bb8afa4",
 "blockchain/hyperliquid":"1abc93d64a2a635a",

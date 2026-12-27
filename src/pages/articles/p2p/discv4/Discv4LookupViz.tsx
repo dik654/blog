@@ -2,28 +2,28 @@ import StepViz from "@/components/ui/step-viz";
 
 const STEPS = [
   {
-    label: "Alice는 Bob의 identity와 UDP 주소 하나만 압니다",
-    body: "Bootnode는 첫 연락처입니다. 아직 Bob의 endpoint proof도, 다른 후보도, RLPx 연결도 없습니다.",
+    label: "Alice는 Bob의 공개 키와 UDP 주소 하나만 안다",
+    body: "Bob은 첫 연락처다. 아직 그 주소에서 답할 수 있는지 확인하지 않았고 다른 후보도 RLPx 연결도 없다.",
   },
   {
-    label: "Alice가 Bob의 UDP 응답 경로를 확인합니다",
-    body: "Alice의 PING hash H_A를 Bob이 PONG reply-token으로 돌려줍니다. Alice 입장에서 Bob의 endpoint가 응답한다는 증거입니다.",
+    label: "Alice가 Bob의 UDP 주소를 확인한다",
+    body: "Alice가 보낸 PING의 해시 H_A를 Bob이 PONG의 응답 토큰으로 돌려준다. Alice는 Bob이 해당 주소에서 응답한 것을 확인한다.",
   },
   {
-    label: "Bob도 Alice의 UDP 응답 경로를 확인합니다",
-    body: "Bob이 PING H_B를 보내고 Alice가 H_B를 PONG으로 돌려줍니다. 이 반대 방향 proof가 있어야 Bob이 큰 NEIGHBORS 응답을 Alice에게 보냅니다.",
+    label: "Bob도 Alice의 UDP 주소를 확인한다",
+    body: "Bob이 PING H_B를 보내면 Alice가 H_B를 PONG에 담아 돌려준다. 반대 방향도 확인해야 Bob이 Alice에게 큰 NEIGHBORS 응답을 보낸다.",
   },
   {
-    label: "FINDNODE 하나에 NEIGHBORS 두 packet이 옵니다",
-    body: "Alice가 64-byte target public key K를 보냅니다. Bob은 가까운 16개를 골라 geth v1.17.8 기준 12개와 4개로 나눠 답합니다.",
+    label: "FINDNODE 하나에 NEIGHBORS 두 개가 온다",
+    body: "Alice가 64바이트 목표 공개 키 K를 보낸다. Bob은 가까운 16개를 고른다. Geth v1.17.8에서는 12개와 4개로 나눠 답한다.",
   },
   {
-    label: "더 높은 ENR sequence는 record를 다시 가져오라는 신호입니다",
-    body: "Alice는 ENRREQUEST hash H_R과 맞는 ENRRESPONSE만 받고, record signature·node ID·sequence·relay address를 검증합니다.",
+    label: "ENR 일련번호가 더 크면 새 기록을 요청한다",
+    body: "Alice는 C에게 보낸 ENRREQUEST의 해시 H_R과 토큰이 맞는 ENRRESPONSE를 받는다. 기록의 서명과 노드 ID, 일련번호와 주소 전달 규칙을 확인한다.",
   },
   {
-    label: "검증한 endpoint를 별도 transport에 넘깁니다",
-    body: "Discv4의 출력은 dial 후보입니다. RLPx/TCP 연결과 capability·chain 확인은 discovery 다음 계층에서 따로 수행합니다.",
+    label: "확인한 주소를 전송 계층에 넘긴다",
+    body: "discv4의 결과는 연결을 시도할 후보다. RLPx/TCP 연결과 지원 기능, 체인 확인은 탐색 다음 계층에서 따로 진행한다.",
   },
 ] as const;
 
@@ -149,7 +149,7 @@ function Envelope() {
         fontWeight="800"
         fill="var(--foreground)"
       >
-        모든 discv4 packet · 비율은 설명용
+        discv4 패킷의 공통 형식 · 비율은 예시
       </text>
       <rect
         x="22"
@@ -235,7 +235,7 @@ export default function Discv4LookupViz() {
       {(step) => (
         <svg
           viewBox="0 0 440 284"
-          aria-label="Alice와 Bob 사이 discv4 packet과 transport 인계"
+          aria-label="Alice가 Bob의 주소를 확인하고 후보 C의 기록을 받아 전송 계층에 넘기는 과정"
         >
           <ArrowDefs />
           <Envelope />
@@ -243,9 +243,9 @@ export default function Discv4LookupViz() {
             x={58}
             label="Alice"
             color={COLORS.alice}
-            detail="새 node"
+            detail="새 노드"
           />
-          <Endpoint x={382} label="Bob" color={COLORS.bob} detail="bootnode" />
+          <Endpoint x={382} label={step === 4 ? "C" : "Bob"} color={COLORS.bob} detail={step === 4 ? "후보" : "bootnode"} />
 
           {step === 0 && (
             <g>
@@ -264,7 +264,7 @@ export default function Discv4LookupViz() {
                 fontSize="8.5"
                 fill="var(--muted-foreground)"
               >
-                알려진 identity + UDP endpoint
+                알려진 공개 키와 UDP 주소
               </text>
             </g>
           )}
@@ -357,7 +357,7 @@ export default function Discv4LookupViz() {
             fontWeight="800"
             fill={COLORS.candidate}
           >
-            검증한 dial 후보
+            검증한 연결 후보
           </text>
           <text
             x="220"
@@ -406,7 +406,7 @@ export default function Discv4LookupViz() {
             fontWeight="800"
             fill={COLORS.transport}
           >
-            별도 RLPx/TCP dial · capability 확인
+            별도 RLPx/TCP 연결 · 지원 기능 확인
           </text>
           {step === 5 && (
             <line
@@ -421,7 +421,7 @@ export default function Discv4LookupViz() {
           )}
 
           <text x="22" y="239" fontSize="7.5" fill="var(--muted-foreground)">
-            discovery 출력 ≠ transport 연결 성공
+            주소를 찾은 뒤 실제로 연결을 시도한다
           </text>
         </svg>
       )}

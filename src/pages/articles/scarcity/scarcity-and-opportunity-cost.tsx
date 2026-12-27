@@ -5,13 +5,15 @@ import TermBreakdown from "@/components/articles/term-breakdown";
 import AlgorithmBlock from "@/components/ui/algorithm-block";
 import { CitationBlock } from "@/components/ui/citation";
 import ExplainedFormula from "@/components/ui/explained-formula";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { CHOICE_CONDITIONS, CHOICE_EXCHANGE } from "./scarcity-and-opportunity-cost/viz/sectionHeads.shorts";
 import OpportunityCostViz from "./scarcity-and-opportunity-cost/viz/OpportunityCostViz";
 import MarginalStopViz from "./scarcity-and-opportunity-cost/viz/MarginalStopViz";
 import PpfSlopeViz from "./scarcity-and-opportunity-cost/viz/PpfSlopeViz";
 import SunkCostLedgerViz from "./scarcity-and-opportunity-cost/viz/SunkCostLedgerViz";
 
 /**
- * 무엇을 포기할지부터 정해야 합니다
+ * 무엇을 고르면 무엇을 포기할까?
  *
  * 경제 시리즈의 1편. 바깥 선수 지식 없이 닫힌다. 고르는 일이 왜 생기는지,
  * 무엇으로 값을 재는지, 얼마나 할지를 어떻게 정하는지, 무엇을 계산에서
@@ -23,81 +25,60 @@ export default function ScarcityAndOpportunityCostArticle() {
     <div className="space-y-16">
       <section id="overview" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          무엇을 할지 정하는 일은 무엇을 안 할지 정하는 일과 같습니다
+          토요일 오후 세 시간을 어디에 쓸까
         </h2>
+        <OpportunityCostViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
-            오늘 오후에 무엇을 할지 정했다면 같은 시간에 할 수 있었던 다른 일을
-            전부 정하지 않은 것입니다. 한쪽을 고르는 행동과 다른 쪽을 버리는
-            행동은 두 개가 아니라 하나입니다.
+            토요일 오후 세 시간을 자격증 공부에 쓰기로 했다. 그 시간에 친구를 만나거나 아르바이트를 할 기회도 함께 사라진다. 무언가를 고르는 순간 같은 시간에 할 수 있던 다른 일을 포기한 셈이다.
           </p>
 
           <p className="leading-7">
-            이것이 사소해 보이는 이유는 개인의 하루에서는 티가 안 나기
-            때문입니다. 그런데 같은 일이 한 나라의 한 해에서도 일어납니다.
-            무엇을 짓기로 하면 같은 사람과 같은 자재로 지을 수 있었던 다른 것을
-            짓지 않기로 한 것입니다.
+            한 사람의 하루에서는 이 비용이 눈에 잘 띄지 않지만 한 나라가 한 해 동안 무엇을 지을지 정할 때도 같은 문제가 생긴다. 한곳에 사람과 자재를 쓰면 그만큼 다른 곳에 쓸 수 없기 때문이다.
           </p>
 
           <p className="leading-7">
-            그래서 첫 질문은 무엇을 만들까가 아니라 무엇을 안 만들까입니다.
-            아래 그림이 그 셈을 한 번 보여 줍니다.
+            빵집에서도 케이크를 하나 더 굽기로 했다면 먼저 물어볼 게 있다. 그 시간에 구울 수 있었던 빵은 몇 판일까?
           </p>
         </div>
-
-        <OpportunityCostViz />
 
         <ContentBoundary article="scarcity-and-opportunity-cost" />
 
         <div className="prose prose-neutral mt-8 max-w-none dark:prose-invert">
           <p className="leading-7">
-            이 글이 푸는 질문은 하나입니다.{" "}
-            <strong>
-              모자란 것 앞에서 무엇을 기준으로 고르고, 그 선택이 잘한 것인지를
-              무엇으로 재는가
-            </strong>
-            입니다.
+            <strong>시간과 자재가 모자랄 때 무엇을 기준으로 고르고, 얼마나 잘 골랐는지는 무엇으로 잴까?</strong>
           </p>
 
           <p className="leading-7">
-            순서는 고르는 일이 왜 생기는지, 값을 무엇으로 재는지, 얼마나 할지는
-            어떻게 정하는지, 그리고 무엇을 계산에서 빼야 하는지입니다.
+            왜 꼭 골라야 하는지 알면 포기한 것의 값을 잴 수 있다. 그 값으로 얼마나 더 할지 정하려면 계산에서 미리 빼야 할 비용도 있다.
           </p>
 
           <p className="leading-7">
-            혼자 고를 때만 다룹니다. 여럿이 서로의 사정을 모르는 채 고르는 일은 이 글의 계산으로는 닫히지 않고 다음 글부터의 몫입니다.
+            우선 혼자서 고를 때를 생각해 보자. 서로의 사정을 모르는 여러 사람이 각자 고를 때는 이 계산만으로 답을 낼 수 없어 다음 글부터는 서로의 선택을 함께 살핀다.
           </p>
         </div>
       </section>
 
       <section id="why-choose" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          부품 1. 모자란 것만으로는 고르는 일이 생기지 않습니다
+          1. 부족하면 언제나 골라야 할까?
         </h2>
+        <ShortExplainer spec={CHOICE_CONDITIONS} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
-            흔히 경제를 자원이 모자라서 생기는 문제라고 말하지만 모자람 하나로는
-            부족합니다. 조건이 둘 다 필요합니다.
+            흔히 경제 문제가 생기는 이유를 자원이 모자라기 때문이라고 설명한다. 그런데 고를 일이 생기려면 한 가지 조건이 더 필요하다.
           </p>
 
           <p className="leading-7">
-            하고 싶은 것이 여럿이어도 시간과 수단이 넉넉하면 고를 일이
-            없습니다. 둘 다 하면 그만입니다. 반대로 수단이 모자라도 그것을 다른
-            데 쓸 수 없으면 역시 고를 일이 없습니다. 쓸 데가 하나뿐인 것은 아껴
-            봐야 돌아올 것이 없습니다.
+            하고 싶은 일이 여럿이어도 시간과 수단이 넉넉하면 둘 다 할 수 있으니 굳이 고를 필요가 없다. 반대로 수단이 모자라도 쓸 곳이 하나뿐이면 선택의 여지가 없다. 아껴 봐야 다른 일을 하는 데 보탤 수 없기 때문이다.
           </p>
 
           <p className="leading-7">
-            그래서 고르는 일은 <strong>모자라면서 동시에 쓸 데가 여럿일 때</strong>{" "}
-            생깁니다. 공기는 모자라지 않아서 고를 일이 없고, 어제 지나간 시간은
-            모자라지만 이제 쓸 데가 없어서 역시 고를 일이 없습니다.
+            선택은 <strong>모자라는 것을 여러 곳에 쓸 수 있을 때</strong> 생긴다. 넉넉한 공기는 어디에 쓸지 고를 필요가 없고, 어제 지나간 시간은 아무리 아쉬워도 이제 쓸 데가 없어 고를 수 없다.
           </p>
 
           <p className="leading-7">
-            이 구분이 실제로 쓸모가 있는 이유는, 무언가가 문제가 되는지를 묻기
-            전에 그것이 어느 쪽 조건에 걸리는지부터 갈라 주기 때문입니다.
-            모자라지 않은 것을 아끼자는 말과 쓸 데가 하나뿐인 것을 아끼자는 말은
-            둘 다 셈이 되지 않습니다.
+            무언가를 아끼자는 말이 나오면 먼저 어느 조건에 걸리는지 살펴보자. 모자라지 않은 것을 아껴도, 달리 쓸 곳이 전혀 없는 것을 아껴도 다른 일을 더 할 수 있게 되지는 않는다.
           </p>
         </div>
 
@@ -106,119 +87,88 @@ export default function ScarcityAndOpportunityCostArticle() {
           citeKey={1}
           href="https://archive.org/details/1932RobbinsEssayOnTheNatureAndSignificanceOfEconomicScienceOCRe"
         >
-          두 조건을 따로 떼어 적은 자리입니다. 목적이 여럿인 것만으로는
-          부족하다는 대목에서 &ldquo;If I want to do two things, and I have ample
-          time and ample means with which to do them, &hellip; then my conduct
-          assumes none of those forms which are the subject of economic
-          science&rdquo;라고 적고, 수단이 모자란 것만으로도 부족하다는 대목에서
-          &ldquo;If means of satisfaction have no alternative use, then they may
-          be scarce, but they cannot be economised&rdquo;라고 적습니다. 둘을
-          합쳐 &ldquo;But when time and the means for achieving ends are limited
-          and capable of alternative application, then behaviour necessarily
-          assumes the form of choice&rdquo;로 맺고, 15면에서 &ldquo;Economics is
-          the science which studies human behaviour as a relationship between
-          ends and scarce means which have alternative uses&rdquo;라는 정의를
-          내놓습니다. 공기를 자유재의 예로 드는 대목도 같은 쪽입니다. 1932년
-          초판 본문을 Internet Archive의 스캔 전문으로 직접 대조했습니다. 이
-          글이 쓰는 것은 위 두 조건까지이며, 로빈스가 같은 책에서 이어 가는
-          가치판단과 경제학의 관계에 대한 논의는 다루지 않습니다.
+          로빈스는 두 조건을 따로 설명했다. 목적이 여럿인 것만으로는 부족하다는 대목에서 &ldquo;If I want to do two things, and I have ample time and ample means with which to do them, &hellip; then my conduct assumes none of those forms which are the subject of economic science&rdquo;라고 적고, 수단이 모자란 것만으로도 부족하다는 대목에서 &ldquo;If means of satisfaction have no alternative use, then they may be scarce, but they cannot be economised&rdquo;라고 썼다. 둘을 합쳐 &ldquo;But when time and the means for achieving ends are limited and capable of alternative application, then behaviour necessarily assumes the form of choice&rdquo;로 맺고, 15면에서 &ldquo;Economics is the science which studies human behaviour as a relationship between ends and scarce means which have alternative uses&rdquo;라는 정의를 내놓았다. 공기를 자유재의 예로 드는 대목도 같은 쪽에 나온다. 1932년 초판 본문을 Internet Archive의 스캔 전문으로 직접 대조했다. 여기서는 선택에 필요한 두 조건만 짚었다. 로빈스가 같은 책에서 이어서 논한 가치판단과 경제학의 관계는 다루지 않는다.
         </CitationBlock>
       </section>
 
       <section id="opportunity-cost" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          부품 2. 값은 치른 돈이 아니라 포기한 최선입니다
+          2. 케이크 하나를 구울 때 포기한 빵
         </h2>
+        <PpfSlopeViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
-            고를 일이 생겼으면 이제 무엇으로 잴지가 남습니다. 치른 돈으로 재면
-            돈이 안 드는 선택은 전부 공짜가 되어 버립니다. 하루를 통째로 쓰는
-            일에 0원을 적을 수는 없습니다.
+            무엇을 고를지 정하려면 각 선택에 얼마가 드는지부터 재야 한다. 지갑에서 나간 돈으로만 재면 하루를 통째로 쓰고도 지출이 없었다는 이유로 비용을 0원이라 적게 된다.
           </p>
 
           <p className="leading-7">
-            그래서 값은 포기한 것으로 잽니다. 무언가를 하기로 한 값은 그 때문에
-            하지 못한 것 가운데 가장 좋은 하나입니다. 이것을 기회비용이라고
-            부릅니다.
+            하루를 다른 일에 썼다면 무엇을 얻었을까? 선택 때문에 하지 못한 일 가운데 가장 나은 하나를 골라 그 가치를 비용으로 센다. 이게 기회비용이다.
           </p>
 
           <p className="leading-7">
-            여기서 자주 틀리는 자리가 있습니다. 포기한 것이 여럿일 때 그것을
-            전부 더하면 안 됩니다. 어차피 하나만 할 수 있었으므로 실제로 잃은
-            것도 하나뿐입니다. 위 그림의 세 번째 장면이 그 자리입니다.
+            포기한 일이 여럿이어도 그 값을 전부 더하면 안 된다. 토요일 오후 세 시간을 공부하지 않고 보냈더라도 친구 만나기와 아르바이트 중 하나만 할 수 있었다. 첫 절 그림의 세 번째 장면이 그 차이를 보여 준다.
           </p>
 
           <p className="leading-7">
-            그리고 기회비용은 사람마다 다릅니다. 같은 세 시간이라도 그 시간에
-            할 수 있는 최선이 다르면 값이 다릅니다. 이 사실이 다음 글에서
-            교환의 이득이 생기는 근원이 됩니다.
+            같은 세 시간이라도 그 시간에 할 수 있는 가장 좋은 일이 사람마다 다르니 기회비용도 다르다. 다음 글에서는 바로 그 차이 덕분에 두 사람 모두 교환으로 이득을 얻는다.
           </p>
         </div>
 
         <TermBreakdown
           title="값을 재는 세 가지 방식"
-          description="같은 선택을 두고 무엇을 값으로 칠지에 따라 결론이 갈립니다."
+          description="똑같은 선택이라도 무엇을 비용으로 세느냐에 따라 결론이 갈린다."
           items={[
             {
               term: "치른 돈",
               description:
-                "실제로 지갑에서 나간 금액만 셉니다. 회계가 쓰는 방식입니다.",
+                "실제로 지갑에서 빠져나간 금액만 세는 회계상의 계산이다.",
               example:
-                "석 달 동안 일을 쉬고 시험을 준비했다면 교재값 30만 원만 값으로 칩니다.",
+                "석 달 동안 일을 쉬고 시험을 준비하면 교재값으로 쓴 30만 원만 비용에 넣는다.",
               boundary:
-                "돈이 들지 않는 선택을 전부 공짜로 만들어, 시간을 쓰는 결정을 비교할 수 없게 합니다.",
+                "시간이 얼마나 들어도 돈을 쓰지 않으면 공짜로 보이므로 시간을 쓰는 선택끼리는 비교할 수 없다.",
             },
             {
               term: "포기한 최선",
               description:
-                "그 선택 때문에 하지 못한 것 가운데 가장 좋은 하나를 값으로 칩니다.",
+                "선택 때문에 하지 못한 일 가운데 가장 나은 하나의 가치를 비용에 넣는다.",
               example:
-                "같은 석 달에 일했다면 벌었을 600만 원이 있으면 값은 630만 원입니다.",
+                "그 석 달에 일해서 600만 원을 벌 수 있었다면 교재값까지 합한 비용은 630만 원이다.",
               boundary:
-                "포기한 것들의 값을 같은 자로 잴 수 있다고 가정합니다. 실제로는 그 자가 사람마다 다르고 본인도 정확히 모릅니다.",
+                "포기한 것들의 가치를 같은 기준으로 잴 수 있다고 가정한다. 실제로는 그 기준이 사람마다 다르고 본인도 정확히 모를 수 있다.",
             },
             {
               term: "포기한 것 전부의 합",
               description:
-                "하지 못하게 된 모든 선택지의 값을 더합니다. 흔한 오해입니다.",
+                "할 수 없게 된 일을 모두 적고 그 가치를 더하는 흔한 오해다.",
               example:
-                "교재값 30만 원에 일할 기회 600만 원과 여행 200만 원을 더해 830만 원으로 칩니다.",
+                "교재값 30만 원에 일해서 벌 수 있던 600만 원과 여행의 가치 200만 원을 모두 더해 830만 원으로 잡는다.",
               boundary:
-                "둘을 동시에 할 수 없었으므로 실제로 잃은 것은 하나뿐입니다. 더하면 값이 부풀어 어떤 선택도 밑지는 것으로 보입니다.",
+                "일과 여행을 동시에 할 수 없으니 실제로 잃은 기회는 하나뿐이다. 둘을 더하면 비용이 부풀어 어떤 선택도 밑지는 것처럼 보인다.",
             },
           ]}
         />
 
         <ProgressiveDetail
-          title="포기한 최선을 그림으로 옮기면 경계선이 하나 나옵니다"
-          preview="가진 것을 다 쓴 조합들을 이으면 선이 되고, 그 선의 기울기가 곧 기회비용입니다."
+          title="빵집에서 시간을 다 쓰는 조합을 이으면"
+          preview="가진 시간을 남김없이 쓴 조합들이 한 선을 이룬다. 그 선의 기울기에서 케이크 한 개에 포기한 빵이 몇 판인지 읽을 수 있다."
         >
           <div className="prose prose-neutral max-w-none dark:prose-invert">
             <p className="leading-7">
-              빵집이 하루에 쓸 수 있는 시간이 8시간이고 빵 한 판에 1시간,
-              케이크 하나에 2시간이 든다고 하겠습니다. 시간을 남김없이 쓰는
-              조합은 빵 8판과 케이크 0개에서 시작해 빵 0판과 케이크 4개까지
-              이어집니다.
+              빵집이 하루에 쓸 수 있는 시간은 8시간이다. 빵 한 판에 1시간, 케이크 하나에 2시간이 든다고 하자. 시간을 남김없이 쓰는 조합은 빵 8판과 케이크 0개에서 빵 0판과 케이크 4개까지 이어진다.
             </p>
           </div>
 
-          <PpfSlopeViz />
-
           <div className="prose prose-neutral max-w-none dark:prose-invert">
             <p className="leading-7">
-              이 조합들을 이은 선을 생산가능곡선이라고 부릅니다. 선 안쪽은 시간을
-              남긴 것이라 아깝고, 선 바깥쪽은 8시간으로는 닿지 않습니다.
+              이 조합들을 이은 선이 생산가능곡선이다. 선 안쪽의 점을 고르면 쓸 수 있는 시간이 남고, 선 바깥쪽의 조합에는 8시간으로 닿을 수 없다.
             </p>
 
             <p className="leading-7">
-              이 선에서 읽어야 할 것은 위치가 아니라 기울기입니다. 케이크를
-              하나 더 만들려면 빵 두 판을 포기해야 하므로 케이크 한 개의
-              기회비용이 빵 두 판입니다. 기울기가 곧 값입니다.
+              선 위에서 케이크를 하나 더 만드는 쪽으로 옮겨 보자. 빵을 두 판 줄여야 시간이 맞는다. 케이크 한 개의 기회비용이 빵 두 판이라는 사실을 선의 기울기에서 읽을 수 있다.
             </p>
 
             <p className="leading-7">
-              실제 생산가능곡선은 직선이 아니라 바깥으로 휩니다. 사람도 장비도 잘 맞는 일이 따로 있어서 빵을 많이 만들던 곳에서 케이크로 옮길수록 포기해야 하는 빵이 점점 늘어납니다.
-              그래서 어느 한쪽으로 완전히 몰아가는 것이 대개 손해입니다.
+              사람마다 잘하는 일이 다르고 장비마다 알맞은 용도도 달라 실제 생산가능곡선은 바깥으로 휜다. 빵을 주로 굽다가 케이크로 옮겨 갈수록 하나를 더 만들기 위해 포기하는 빵이 늘어나므로 어느 한쪽에 전부 몰아주는 편이 대개 손해다.
             </p>
           </div>
         </ProgressiveDetail>
@@ -226,58 +176,53 @@ export default function ScarcityAndOpportunityCostArticle() {
 
       <section id="margin" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          부품 3. 전부냐 아니냐가 아니라 한 단위 더냐를 묻습니다
+          3. 빵을 한 판 더 구울까?
         </h2>
+        <MarginalStopViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
-            실제 결정은 대개 할지 말지가 아니라 얼마나 할지입니다. 빵을 구울지
-            말지가 아니라 몇 판을 구울지이고, 공부를 할지 말지가 아니라 몇
-            시간을 할지입니다.
+            빵을 굽기로 했다면 이제 몇 판을 구울지 정해야 한다. 공부도 할지 말지를 정하고 나면 몇 시간을 쓸지가 남는다. 실제로 결정해야 할 일은 대개 이처럼 양에 달려 있다.
           </p>
 
           <p className="leading-7">
-            그런데 얼마나 할지를 총액으로 따지면 답이 안 나옵니다. 빵집 전체가
-            남는 장사인지를 물으면 굽는 편이 낫다는 답만 나오고 몇 판인지는
-            나오지 않습니다.
+            빵집 전체로 보면 남는 장사라는 답을 얻었다고 하자. 그럼 한 판을 더 구워도 이익일까? 총액만 봐서는 몇 판에서 멈춰야 하는지 알 수 없다.
           </p>
 
           <p className="leading-7">
-            그래서 질문을 한 단위로 좁힙니다. 한 판을 더 구우면 더 들어오는
-            것과 더 나가는 것만 견줍니다. 들어오는 쪽이 크면 굽고 작으면
-            멈춥니다.
+            그 한 판 때문에 더 들어오는 돈과 더 나가는 돈만 견줘 보자. 들어오는 쪽이 크면 한 판 더 굽고, 작으면 그만 굽는 편이 낫다.
           </p>
 
           <p className="leading-7">
-            이 방식이 통하는 이유는 대개 한 단위 더 얻는 것이 점점 줄고 한 단위 더 드는 것이 점점 늘기 때문입니다. 두 값이 반대로 움직이므로 어딘가 한 번 교차하고 그 자리가 멈출
-            곳입니다.
+            대개 한 단위 더 할 때 얻는 값은 차츰 줄고, 드는 값은 점점 커진다. 두 값이 이런 방향으로 계속 움직이면 크기가 한 번 뒤집힌다. 그 지점을 알면 어디서 멈출지도 정할 수 있다.
           </p>
         </div>
 
         <ExplainedFormula
-          question="몇 개까지 하는 것이 맞습니까?"
-          idea="한 단위를 더 했을 때 더 들어오는 것과 더 나가는 것만 견줍니다. 들어오는 쪽이 크면 그 한 단위는 하는 것이 낫고, 작으면 하지 않는 것이 낫습니다. 이 판정을 한 단위씩 계속 적용하면 두 값이 뒤집히는 자리에서 멈추게 되고, 그 지점이 전체 순이득이 가장 큰 곳과 같습니다."
+          question="몇 판까지 굽는 게 좋을까?"
+          idea="한 단위를 더 할 때 얻는 값과 드는 값만 견준다. 얻는 쪽이 크면 그 단위까지 하는 편이 낫고, 작으면 하지 않는 편이 낫다. 한 단위씩 비교해 두 값의 크기가 뒤집히기 직전에 멈추면 전체 순이득도 그 자리에서 가장 커진다."
           formula={String.raw`MB(q) > MC(q) \;\Rightarrow\; q\text{번째를 한다}, \qquad q^{*} = \max\{\, q : MB(q) > MC(q) \,\}`}
-          annotatedFormula={String.raw`\underbrace{MB(q) > MC(q)}_{q\text{번째 하나에 대한 판정}} \;\Rightarrow\; \text{한다}, \qquad q^{*} = \max\{\, q : \underbrace{MB(q) > MC(q)}_{\text{뒤집히기 직전까지}} \,\}`}
+          annotatedFormula={String.raw`\begin{gathered}\underbrace{MB(q) > MC(q)}_{q\text{번째 하나에 대한 판정}} \;\Rightarrow\; \text{한다}\\[5pt]q^{*} = \max\{\, q : \underbrace{MB(q) > MC(q)}_{\text{뒤집히기 직전까지}} \,\}\end{gathered}`}
+          mobileFormula={String.raw`\begin{gathered}MB(q)>MC(q)\\\Rightarrow q\text{번째를 한다}\\[3pt]q^*=\max_{MB(q)>MC(q)}q\end{gathered}`}
           operations={[
             {
               expression: String.raw`MB(q) > MC(q)`,
               annotation: [
-                "q번째 하나가 더 벌어 주는 것과 그 하나에 더 드는 것을 견줍니다.",
-                "판정의 대상은 q번째 하나이지 전체가 아닙니다. 1번째가 남는다고 5번째도 남는 것은 아닙니다.",
+                "q번째 하나로 더 버는 값과 그 하나에 더 드는 비용을 견준다.",
+                "이번에 따지는 대상은 q번째 하나다. 1번째에 이득을 봤다고 5번째까지 이익이라는 뜻은 아니다.",
               ],
             },
             {
               expression: String.raw`\max\{\, q : MB(q) > MC(q) \,\}`,
               annotation: [
-                "판정을 통과하는 마지막 단위까지 하고 멈춥니다.",
-                "MB가 줄고 MC가 느는 경우에만 이 집합이 1부터 이어지는 한 덩어리가 되어 max가 뜻을 갖습니다. 두 값이 오르내리면 남는 구간이 여럿으로 쪼개져 한 번 뒤집힌 곳에서 멈추면 안 됩니다.",
+                "얻는 값이 비용보다 큰 마지막 단위까지 하고 멈춘다.",
+                "MB가 줄고 MC가 늘어야 이 집합이 1부터 이어진 한 덩어리가 되어 max로 멈출 곳을 찾을 수 있다. 두 값이 오르내리면 이득인 구간이 여럿으로 나뉘므로 한 번 뒤집혔다고 바로 멈추면 안 된다.",
               ],
             },
             {
               expression: String.raw`\sum_{j=1}^{q} \bigl[\, MB(j) - MC(j) \,\bigr]`,
               annotation: [
-                "1번째부터 q번째까지의 한 단위 순이득을 더한 값이며, q까지 했을 때의 전체 순이득입니다.",
-                "이 합은 각 항이 양수인 동안 커지고 음수로 바뀌는 순간부터 작아집니다. 그래서 한 단위 판정만으로 전체의 최댓값에 닿습니다.",
+                "1번째부터 q번째까지 단위마다 남긴 값을 더하면 q개를 했을 때의 전체 순이득이 나온다.",
+                "양수인 항을 더하는 동안에는 합이 커지다가 음수인 항을 더하기 시작하면 작아진다. 한 단위씩 비교해도 전체 순이득의 최댓값을 찾는 까닭이다.",
               ],
             },
           ]}
@@ -286,30 +231,28 @@ export default function ScarcityAndOpportunityCostArticle() {
               symbol: String.raw`q`,
               name: "몇 번째 단위인가",
               description:
-                "총량이 아니라 순번입니다. q번째 하나를 할지 말지가 판정의 대상입니다.",
+                "q는 순번이다. 지금까지의 총량을 재는 게 아니라 q번째 하나를 더 할지 묻는다.",
             },
             {
               symbol: String.raw`MB(q)`,
               name: "그 하나가 더 벌어 주는 것",
               description:
-                "q번째를 함으로써 늘어나는 값이며, 앞의 q−1개가 이미 벌어 둔 것은 들어가지 않습니다.",
+                "q번째를 더 해서 얻는 값이다. 앞의 q−1개에서 이미 번 돈은 포함하지 않는다.",
             },
             {
               symbol: String.raw`MC(q)`,
               name: "그 하나에 더 드는 것",
               description:
-                "q번째를 하는 데 추가로 드는 값이며, 이미 나간 것은 들어가지 않습니다.",
+                "q번째 하나에 추가로 드는 비용이다. 이미 나간 돈은 들어가지 않는다.",
             },
           ]}
           assumptions={[
-            "q번째 하나의 값을 앞뒤와 따로 잴 수 있다고 둡니다. 묶어서만 팔리거나 설비를 통째로 늘려야 하면 한 단위씩 쪼개는 것 자체가 안 됩니다.",
-            "MB가 줄고 MC가 느는 방향을 가정합니다. 규모가 커질수록 단가가 내려가는 경우에는 처음 몇 단위가 밑지고 그 뒤부터 남아서, 처음 뒤집힌 곳에서 멈추면 답을 놓칩니다.",
-            "들어오는 것과 나가는 것을 같은 자로 잴 수 있다고 둡니다. 시간과 돈이 섞이면 이 전제가 먼저 깨집니다.",
+            "q번째 하나의 값을 앞뒤와 따로 잴 수 있다고 둔다. 묶음으로만 팔리거나 설비를 통째로 늘려야 하면 한 단위씩 나눠 볼 수 없다.",
+            "MB는 줄고 MC는 는다고 가정한다. 규모가 커질수록 단가가 내려가면 처음 몇 단위에서는 밑지고 나중에 이득을 볼 수 있어 처음 뒤집힌 곳에서 멈추면 답을 놓친다.",
+            "더 버는 값과 더 드는 값을 같은 기준으로 잴 수 있어야 한다. 시간과 돈이 섞이면 이 전제부터 깨진다.",
           ]}
-          interpretation="빵 한 판이 더 벌어 주는 것이 48에서 시작해 판마다 5씩 줄고, 한 판에 더 드는 것이 12에서 시작해 판마다 3씩 는다고 하겠습니다. 첫 판은 43을 벌어 주고 15가 들어 28이 남고, 네 판째는 28과 24라 겨우 4가 남습니다. 다섯 판째는 23을 벌어 주는데 27이 들어 4를 밑집니다. 그래서 네 판에서 멈춥니다. 누적 순이득을 따로 계산해 보면 28, 48, 60, 64, 60으로 네 판에서 가장 크므로 한 단위 판정과 전체 최댓값이 같은 곳을 가리킵니다. 여기서 읽어야 할 것은 네 판째가 겨우 4밖에 남지 않아도 하는 편이 낫다는 점입니다. 적게 남는 것과 밑지는 것은 다릅니다. 읽으면 안 되는 것은 이 규칙이 언제나 통한다는 결론입니다. 규모가 커질수록 단가가 내려가는 일에서는 처음 몇 단위가 밑지고 그 뒤부터 남으므로, 처음 뒤집힌 자리에서 멈추면 가장 좋은 답을 지나쳐 버립니다."
+          interpretation="빵 한 판을 더 구울 때 벌어들이는 값은 48에서 판마다 5씩 줄고, 드는 값은 12에서 판마다 3씩 는다고 하자. 첫 판은 43을 벌고 15가 들어 28이 남는다. 네 판째는 28을 벌고 24가 들어 겨우 4가 남지만 다섯 판째는 23을 벌고도 27이 들어 4를 밑진다. 그러니 네 판에서 멈춘다. 누적 순이득도 28, 48, 60, 64, 60으로 네 판에서 가장 크다. 네 판째처럼 적게 남아도 굽는 편이 더 낫고, 다섯 판째처럼 손해가 나야 멈춘다. 다만 한 단위씩 비교하는 규칙이 언제나 통하지는 않는다. 규모가 커지면서 단가가 내려가는 일에서는 처음 몇 단위에서 밑지고 그 뒤부터 이득을 보므로 첫 손해에서 멈추면 가장 좋은 답을 놓친다."
         />
-
-        <MarginalStopViz />
 
         <AlgorithmBlock
           title="얼마나 할지 정하는 절차"
@@ -321,23 +264,23 @@ export default function ScarcityAndOpportunityCostArticle() {
           steps={[
             {
               code: "q ← 1; 누적 ← 0",
-              note: "총액이 아니라 순번에서 시작합니다.",
+              note: "처음에는 총액 대신 판의 순번을 1로 둔다.",
             },
             {
               code: "이미 나간 것과 이미 들어온 것을 MB·MC에서 제외한다",
-              note: "되돌릴 수 없는 값은 어느 쪽 선택에도 똑같이 들어 있어 비교를 바꾸지 못합니다.",
+              note: "되돌릴 수 없는 돈은 어느 쪽을 고르든 똑같이 들어가므로 두 선택의 차이를 바꾸지 못한다.",
             },
             {
               code: "if MB(q) ≤ MC(q): return q - 1",
-              note: "판정을 통과하지 못한 첫 단위 직전까지가 답입니다.",
+              note: "처음으로 이득이 남지 않는 단위가 나오면 그 직전까지가 답이다.",
             },
             {
               code: "누적 ← 누적 + (MB(q) - MC(q)); q ← q + 1",
-              note: "누적은 판정에 쓰이지 않고 결과를 확인하는 데만 씁니다.",
+              note: "누적값은 결과를 확인하는 데만 쓰고 한 단위 더 할지 정할 때는 쓰지 않는다.",
             },
             {
               code: "MB가 줄고 MC가 느는지 확인한다",
-              note: "이 방향이 아니면 위의 조기 종료가 틀립니다. 그때는 모든 q에 대해 누적을 계산해 최댓값을 찾아야 합니다.",
+              note: "두 값이 이 방향으로 움직이지 않으면 위에서 일찍 멈춘 답은 틀릴 수 있다. 이때는 모든 q의 누적값을 계산해 가장 큰 곳을 찾아야 한다.",
             },
           ]}
           output="멈출 수량 q*와 그때의 누적 순이득"
@@ -347,61 +290,48 @@ export default function ScarcityAndOpportunityCostArticle() {
 
       <section id="sunk" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          부품 4. 이미 사라진 것은 계산에 넣지 않습니다
+          4. 이미 낸 재료비는 어디에 적을까?
         </h2>
+        <SunkCostLedgerViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
-            앞 절의 판정에는 지금부터 들어오고 나가는 것만 들어갔습니다. 이미
-            나간 돈이 빠진 것은 실수가 아니라 규칙입니다.
+            앞 절에서 한 판을 더 구울지 정할 때는 지금부터 더 벌고 더 쓸 돈만 비교했다. 이미 쓴 돈은 왜 셈에서 뺐을까?
           </p>
 
           <p className="leading-7">
-            이유는 부품 2로 돌아가면 바로 나옵니다. 값은 포기한 것으로 재는데 이미 나가서 돌려받을 수 없는 돈은 어느 쪽을 골라도 똑같이 사라져 있습니다. 양쪽에 같은 값이 있으면 그
-            값은 둘을 가르지 못합니다.
+            기회비용은 선택에 따라 포기하는 것으로 잰다. 이미 냈고 돌려받을 수도 없는 돈은 무엇을 고르든 똑같이 사라진다. 양쪽에 같은 금액을 적으면 두 선택의 차이는 그대로다.
           </p>
 
           <p className="leading-7">
-            작은 예로 보겠습니다. 재료비 30을 이미 치렀고 돌려받을 수
-            없습니다. 지금 굽는다면 5가 더 들고 20을 받습니다. 굽지 않으면 아무
-            일도 일어나지 않습니다.
+            재료비 30을 이미 냈고 돌려받을 수 없다고 하자. 지금 구우면 5가 더 들고 20을 받는다. 굽지 않으면 이제부터 오가는 돈은 없다.
           </p>
         </div>
 
-        <SunkCostLedgerViz />
-
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="leading-7">
-            굽는 쪽이 15만큼 낫습니다. 전체로 보면 −30 + 15라 여전히 손해지만 굽지 않으면 −30이므로 손해가 더 큽니다. 30은 두 줄 모두에 적혀 있어 비교에서 지워집니다.
+            굽는 쪽이 15만큼 낫다. 재료비까지 합치면 −30 + 15라 여전히 손해지만 굽지 않으면 −30이라 손해가 더 크다. 양쪽에 적힌 30을 지워도 차이는 같다.
           </p>
 
           <p className="leading-7">
-            이것이 실제로 어려운 이유는 셈이 어려워서가 아닙니다. 이미 쓴 것을
-            지우면 그 결정이 틀렸다고 인정하는 셈이 되기 때문입니다. 셈은 쉬운데
-            지우는 일이 어렵습니다.
+            이미 쓴 돈을 셈에서 빼기가 어려운 이유는 따로 있다. 그 돈을 빼고 나면 애초에 돈을 쓰기로 한 판단이 틀렸다고 인정하는 기분이 들기 때문이다. 계산은 쉬워도 그 결정을 받아들이기는 어렵다.
           </p>
         </div>
 
         <ProgressiveDetail
-          title="그래도 이미 쓴 것을 봐야 하는 경우가 있습니다"
-          preview="지운다는 규칙이 적용되는 것은 그 값이 양쪽에 똑같이 들어 있을 때뿐입니다."
+          title="이미 쓴 돈에서 살펴야 할 것"
+          preview="두 선택에 같은 금액이 남을 때만 그 금액을 비교에서 지울 수 있다."
         >
           <div className="prose prose-neutral max-w-none dark:prose-invert">
             <p className="leading-7">
-              일부라도 돌려받을 수 있으면 그만큼은 이미 사라진 것이 아닙니다.
-              30을 썼는데 그만두면 10을 돌려받는다면, 계속하는 쪽은 그 10을
-              포기하는 것이므로 10이 계속하는 쪽의 비용으로 들어갑니다.
+              일부라도 돌려받을 수 있다면 그 몫은 아직 사라지지 않았다. 이미 30을 썼어도 그만두면 10을 돌려받는다면, 계속하는 쪽은 10을 포기하므로 그 10이 계속하는 비용에 들어간다.
             </p>
 
             <p className="leading-7">
-              이미 쓴 것이 앞으로 들어올 것의 크기를 알려 주는 경우도 있습니다.
-              같은 일에 세 번 돈을 넣었는데 세 번 다 결과가 나쁘면, 그 지출
-              자체는 지우더라도 앞으로의 성공 확률을 다시 잡아야 합니다. 지워야
-              하는 것은 값이지 그 값이 남긴 정보가 아닙니다.
+              과거 지출에서 앞으로의 성과를 짐작할 수도 있다. 같은 일에 세 번 돈을 넣었는데 세 번 다 결과가 나빴다면 그 지출 자체를 빼더라도 앞으로의 성공 확률은 다시 따져야 한다. 지출이 남긴 정보까지 지워서는 안 된다.
             </p>
 
             <p className="leading-7">
-              이 두 경우를 빼면 규칙은 그대로입니다. 되돌릴 수 없고 어느 쪽을
-              골라도 똑같이 사라지는 값은 비교에서 뺍니다.
+              이 두 경우를 구분하고 나면 처음 규칙은 그대로다. 되돌릴 수 없고 어느 쪽을 골라도 똑같이 사라지는 금액은 비교에서 뺀다.
             </p>
           </div>
         </ProgressiveDetail>
@@ -409,46 +339,28 @@ export default function ScarcityAndOpportunityCostArticle() {
 
       <section id="boundary" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          여기까지는 혼자 고를 때입니다
+          혼자 고른 뒤에 남는 질문
         </h2>
+        <ShortExplainer spec={CHOICE_EXCHANGE} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
-            네 부품을 합치면 하나가 나옵니다. 모자라면서 쓸 데가 여럿일 때 고를
-            일이 생기고, 값은 포기한 최선으로 재고, 얼마나 할지는 한 단위씩
-            묻고, 이미 사라진 것은 지웁니다.
+            모자라는 것을 여러 곳에 쓸 수 있을 때 선택이 생긴다. 포기한 최선으로 비용을 재고 한 단위 더 할 때의 득실로 수량을 정하되, 어느 쪽이든 이미 사라진 금액은 뺀다.
           </p>
 
           <p className="leading-7">
-            이 계산은 한 사람이 자기 기회비용을 알 때만 돌아갑니다. 그런데 앞
-            절에서 확인했듯 기회비용은 사람마다 다릅니다. 그러면 남이 무엇을
-            포기하는지는 내가 모릅니다.
+            이 계산이 통하려면 자기가 포기한 기회가 얼마나 값진지 알고 있어야 한다. 그런데 같은 시간의 기회비용도 사람마다 다르다. 내 사정을 안다고 남이 무엇을 포기할지까지 알 수는 없다.
           </p>
 
           <p className="leading-7">
-            그래서 빈칸이 하나 남습니다. 서로의 사정을 모르는 사람들이 각자
-            고르는데 그 선택들이 어떻게 맞물리느냐입니다. 다음 글은 이 빈칸의
-            첫 조각을 채웁니다. 기회비용이 서로 다르다는 사실 하나에서 왜 혼자
-            다 하지 않는 편이 나은지가 나옵니다.
+            서로의 사정을 모른 채 저마다 고른 결과가 어떻게 맞물릴까? 다음 글에서는 두 빵집이 케이크를 만들면서 각각 빵을 몇 판 포기해야 하는지 비교한다. 그 차이 때문에 혼자 전부 만드는 것보다 나눠 만드는 편이 이득이 될 수 있다.
           </p>
 
           <p className="leading-7">
-            한 단위씩 견주는 이 판정은 경제 바깥에서도 같은 모양으로
-            나타납니다. 얼마나 조심하는 것이 맞는지를 따지는{" "}
-            <Link to="/law/private-law/tort-and-accident-cost#how-much-care">
-              사고의 비용
-            </Link>
-            이 바로 이 셈이고, 형벌의 크기를 정하는{" "}
-            <Link to="/law/criminal-law/crime-and-punishment-purpose">
-              범죄와 형벌
-            </Link>
-            도 같은 자리를 씁니다. 그 글들은 이 판정을 쓰는 쪽이고, 이 글은 그
-            판정 자체를 소유합니다.
+            한 단위씩 비교하는 방법은 경제 밖에서도 쓰인다. <Link to="/law/private-law/tort-and-accident-cost#how-much-care">사고의 비용</Link>에서는 얼마나 더 조심할지 따질 때, <Link to="/law/criminal-law/crime-and-punishment-purpose">범죄와 형벌</Link>에서는 형벌의 크기를 정할 때 같은 계산을 한다. 여기서 익힌 판단 기준을 두 글이 각각 다른 문제에 쓰는 셈이다.
           </p>
 
           <p className="leading-7">
-            다루지 않은 것을 밝혀 둡니다. 무엇을 얼마나 원하는지가 어떻게
-            정해지는지는 이 글의 범위 밖입니다. 이 글은 원하는 정도가 이미
-            정해져 있다고 두고 그것을 어떻게 재고 어디서 멈추는지만 다룹니다.
+            무엇을 얼마나 원하게 됐는지는 아직 설명하지 않았다. 원하는 정도가 이미 주어졌다고 놓고 그 가치를 어떻게 재며 어디서 멈출지까지만 살폈다.
           </p>
         </div>
       </section>

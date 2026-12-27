@@ -26,23 +26,23 @@ const SCENES = [
     received: 0,
     total: 16,
     status: "다음 NEIGHBORS를 기다림",
-    note: "Alice는 같은 Bob identity·source IP의 pending FINDNODE에 매칭되는 NEIGHBORS만 받습니다. 아직 도착한 contact가 없습니다.",
+    note: "Alice는 Bob의 신원과 발신 IP가 대기 중인 FINDNODE 요청에 맞는 NEIGHBORS만 받는다. 아직 도착한 연락처가 없다.",
   },
   {
-    label: "첫 NEIGHBORS: 12개",
+    label: "첫 NEIGHBORS 12개",
     summary: "raw 12 · valid 11",
     received: 12,
     total: 16,
     status: "raw 12 < 16 → 계속 기다림",
-    note: "Alice는 expiration과 각 node의 IP·UDP·TCP·public key를 검사합니다. 하나가 검사에 실패했다고 하면(가정) 결과에는 11개만 들어가지만 raw 수는 12입니다.",
+    note: "Alice는 만료 시각과 각 노드의 IP, UDP·TCP 포트, 공개 키를 검사한다. 한 개가 검사에 실패했다고 가정하자. 수신 수는 12개이고 결과에는 11개가 들어간다.",
   },
   {
-    label: "둘째 NEIGHBORS: 4개",
+    label: "둘째 NEIGHBORS 4개",
     summary: "raw 16 · valid 15",
     received: 16,
     total: 16,
     status: "raw 16 도달 → request 끝",
-    note: "raw 수가 16에 이르면 v1.17.8 matcher가 request를 끝냅니다. 검사에 실패한 1개도 raw 16 안에 들어 있으므로 결과는 15개입니다.",
+    note: "받은 수가 16개에 이르면 v1.17.8은 요청을 끝낸다. 검사에 실패한 한 개도 수신 수에 포함하므로 유효한 결과는 15개다.",
   },
   {
     label: "Bob에게 9개뿐이라면 (가정)",
@@ -50,7 +50,7 @@ const SCENES = [
     received: 9,
     total: 9,
     status: "다음 packet 없음 → timeout, 오류 아님",
-    note: "첫 NEIGHBORS 뒤 matcher가 다음 packet을 기다리다 timeout됩니다. 이 release는 packet을 하나라도 받았다면 timeout을 오류로 반환하지 않고 지금까지 모은 valid nodes를 씁니다. 응답 성공과 16개 수신은 다른 metric입니다.",
+    note: "첫 NEIGHBORS 뒤 다음 패킷을 기다리다 응답 기한이 지난다. 이 버전은 패킷을 하나라도 받았다면 시간 초과를 오류로 반환하지 않고 유효한 노드를 쓴다. 응답을 받은 경우와 16개를 다 받은 경우를 따로 센다.",
   },
 ] as const;
 
@@ -114,8 +114,8 @@ export default function NeighborsMatcherViz() {
   return (
     <SceneShell
       eyebrow="NEIGHBORS 수신"
-      title="받은 수와 쓸 수 있는 수를 따로 셉니다"
-      description="칸 하나가 contact 하나입니다. ✓는 검사를 통과해 결과에 들어간 contact, ✗는 검사에 실패했지만 받은 수(raw)에는 세는 contact, –는 오지 않는 칸입니다. go-ethereum v1.17.8 기준입니다."
+      title="받은 수와 쓸 수 있는 수를 따로 센다"
+      description="칸 하나가 연락처 하나다. ✓는 검사를 통과해 결과에 들어간 연락처다. ✗는 검사에 실패했지만 수신 수(raw)에는 포함한다. –는 도착하지 않은 칸이다. go-ethereum v1.17.8을 기준으로 한다."
       ariaLabel="NEIGHBORS 두 packet을 받으며 raw 수와 valid 수가 달라지는 과정"
       scenes={SCENES}
       render={(active) => (

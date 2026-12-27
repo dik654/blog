@@ -2,24 +2,24 @@ import StepViz from "@/components/ui/step-viz";
 
 const STEPS = [
   {
-    label: "가까운 seed 세 개로 시작합니다",
-    body: "Target T와의 XOR 거리가 A=40, B=52, C=77인 연락처를 result에 넣습니다. 아직 누구에게도 묻지 않았습니다.",
+    label: "목표에 가까운 세 곳에서 시작한다",
+    body: "목표 T까지의 XOR 거리가 A=40, B=52, C=77인 연락처를 목록에 넣는다. 아직 누구에게도 묻지 않았다.",
   },
   {
-    label: "α=3개 query slot을 채웁니다",
-    body: "가까운 미조회 후보 A·B·C를 동시에 묻습니다. 후보를 하나씩 따라가는 경로가 아니라 최대 세 질문을 함께 유지합니다.",
+    label: "요청 세 자리를 채운다",
+    body: "가까운 미조회 후보 A·B·C에 동시에 묻는다. 이 예에서는 최대 세 곳(α=3)에 동시에 물을 수 있다.",
   },
   {
-    label: "A의 답이 오면 D를 즉시 묻습니다",
-    body: "A가 D=11·E=65·중복 B=52를 돌려줍니다. 중복을 빼고 가까운 네 개를 남긴 뒤, 빈 slot에는 가장 가까운 미조회 D를 바로 넣습니다.",
+    label: "A가 답하면 D에 바로 묻는다",
+    body: "A가 D=11과 E=65, 이미 아는 B=52를 알려 준다. 중복을 빼고 가까운 네 곳을 남긴 뒤, 아직 묻지 않은 가장 가까운 D를 고른다.",
   },
   {
-    label: "늦은 C의 답과 D의 답도 합칩니다",
-    body: "C는 result에서 밀려났어도 이미 보낸 query의 답 F=18은 받습니다. 이어 D가 G=3을 알려 주면 result는 G·D·F·A가 됩니다.",
+    label: "늦게 온 C의 답과 D의 답도 합친다",
+    body: "C가 목록에서 빠져도 이미 물어본 C의 답 F=18은 받는다. 이어 D가 G=3을 알려 주면 G·D·F·A가 남는다.",
   },
   {
-    label: "미조회와 진행 중 query가 모두 0이면 끝냅니다",
-    body: "최종 result G=3·D=11·F=18·A=40은 모두 한 번 이상 물었습니다. in-flight도 0이므로 geth식 event loop가 종료됩니다.",
+    label: "아직 묻지 않은 곳과 진행 중인 요청이 모두 0이면 끝난다",
+    body: "마지막에 남은 G=3·D=11·F=18·A=40은 모두 한 번 이상 물어본 곳이다. 진행 중인 요청도 0이므로 Geth는 탐색을 끝낸다.",
   },
 ] as const;
 
@@ -204,7 +204,7 @@ export default function KadIterativeLookupViz() {
         return (
           <svg
             viewBox="0 0 420 232"
-            aria-label="Kademlia lookup의 query slot과 거리순 result 변화"
+            aria-label="Kademlia 탐색 중 진행하는 요청과 거리순 후보 목록의 변화"
           >
             <ArrowDefs />
             <text
@@ -231,7 +231,7 @@ export default function KadIterativeLookupViz() {
                   d={directionDown ? "M210 76 L210 115" : "M210 126 L210 80"}
                   fill="none"
                   stroke={directionDown ? COLORS.found : COLORS.active}
-                  strokeWidth="1.4"
+                  strokeWidth="1"
                   markerEnd="url(#lookup-arrow)"
                 />
                 <text
@@ -241,7 +241,7 @@ export default function KadIterativeLookupViz() {
                   fontWeight="700"
                   fill={directionDown ? COLORS.found : COLORS.active}
                 >
-                  {directionDown ? "응답 merge" : "가까운 미조회 선택"}
+                  {directionDown ? "응답 합치기" : "가까운 미조회 선택"}
                 </text>
               </g>
             )}
@@ -253,7 +253,7 @@ export default function KadIterativeLookupViz() {
               fontWeight="800"
               fill="var(--foreground)"
             >
-              target 거리순 result · toy k=4
+              목표까지의 거리순 · 예시 k=4
             </text>
             {result.map((candidate, index) => (
               <CandidateCard

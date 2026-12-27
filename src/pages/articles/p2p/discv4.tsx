@@ -1,3 +1,5 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { V4_PROOF, V4_RECORD } from "./discv4/viz/sectionHeads.shorts";
 import { Link } from "react-router-dom";
 import AlgorithmBlock from "@/components/ui/algorithm-block";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
@@ -13,117 +15,96 @@ export default function Discv4Article() {
     <>
       <section id="overview" className="mb-16 scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Discv4는 Ethereum 연결이 아니라, 연결해 볼 주소를 찾는 UDP 절차입니다
+          Bob의 주소 하나로 다음 연락처를 찾는 법
         </h2>
-        <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <p className="text-lg leading-8">
-            <strong>
-              Node Discovery Protocol v4는 서명된 평문 UDP packet으로 상대
-              주소를 확인하고, target에 가까운 node 연락처를 받아 별도
-              transport가 시도할 dial 후보를 만듭니다.
-            </strong>{" "}
-            여기서 후보를 찾았다는 말은 RLPx 연결이나 같은 chain 확인까지
-            끝났다는 뜻이 아닙니다.
-          </p>
-          <p>
-            Alice가 Bob의 identity public key와 UDP endpoint 하나만 알고
-            시작한다고 하겠습니다. Alice의 첫 PING packet hash를
-            <code>H_A</code>, Bob의 반대 방향 PING hash를
-            <code>H_B</code>라 부릅니다. Alice는 64-byte target public key
-            <code>K</code>와 가까운 연락처를 Bob에게 묻습니다.
-          </p>
-          <p>
-            Bob의 table에는 target-near contact가 16개 있습니다. geth v1.17.8은
-            한 NEIGHBORS datagram에 최대 12개만 담으므로 답은 12개와 4개로
-            나뉩니다. 그중 후보 C의 cached ENR sequence가 7인데 packet이 8을
-            알리면 Alice는 hash <code>H_R</code>인 ENRREQUEST로 sequence 8
-            record를 다시 가져옵니다. 아래 여섯 장면은 이 fixture 하나를 끝까지
-            보여 줍니다.
-          </p>
-        </div>
-
         <div className="not-prose my-8">
           <Discv4LookupViz />
         </div>
+        <div className="prose prose-neutral max-w-none dark:prose-invert">
+          <p className="text-lg leading-8">
+            <strong>
+              Alice가 파일 한 조각을 요청하려는데 아는 연락처가 Bob 하나뿐이다. 이더리움의 노드 탐색 규약인 discv4(Node Discovery Protocol v4)를 쓰면 서명한 평문 UDP 패킷으로 상대 주소를 확인하고 목표에 가까운 노드의 연락처를 받을 수 있다.
+            </strong>{" "}
+            이렇게 얻은 주소는 연결을 시도할 후보다. 실제 RLPx 연결과 같은 체인을 쓰는지 확인하는 일은 그다음 단계에 남는다.
+          </p>
+          <p>
+            Alice는 Bob을 식별하는 공개 키와 UDP 주소 하나만 안다. 주소에는 IP와 포트가 들어 있다. Alice가 먼저 보낸 PING 패킷의 해시를 <code>H_A</code>, Bob이 반대 방향으로 보낸 PING의 해시를 <code>H_B</code>라고 하자. 주소를 확인한 뒤 Alice는 목표로 삼은 64바이트 공개 키 <code>K</code>에 가까운 연락처를 Bob에게 묻는다.
+          </p>
+          <p>
+            Bob의 경로표에는 목표에 가까운 연락처가 16개 있다. Geth v1.17.8은 NEIGHBORS 패킷 하나에 최대 12개를 담는다. 그래서 12개와 4개로 나눠 답한다. 그중 후보 C의 노드 기록(ENR)을 Alice가 일련번호 7까지 갖고 있다고 하자. C가 8을 알리면 Alice는 해시가 <code>H_R</code>인 ENRREQUEST를 보내 8번 기록을 가져온다. 앞의 여섯 장면은 이 예를 따라간다.
+          </p>
+        </div>
+
 
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            순서를 먼저 보면 이름도 덜 헷갈립니다. PING/PONG은 양쪽 UDP endpoint
-            proof, FINDNODE/NEIGHBORS는 다음 후보 수집, ENRREQUEST/ENRRESPONSE는
-            서명된 주소 카드 갱신입니다. 여섯 packet type 모두 같은 signed
-            plaintext envelope를 씁니다.
+            PING과 PONG으로 양쪽 UDP 주소에서 응답을 받을 수 있는지 확인한다. FINDNODE와 NEIGHBORS로 다음 후보를 모은다. ENRREQUEST와 ENRRESPONSE로 서명된 주소 기록을 갱신한다. 여섯 종류 모두 서명을 붙인 평문 패킷이다.
           </p>
           <p>
-            Discv4가 내놓는 것은 identity와 UDP·TCP endpoint입니다. 그 다음
-            RLPx/TCP dial, 암호화 session, capability 협상, ETH Status와 chain
-            호환성 확인은 별도 계층의 일입니다. Packet signature도 그 node가
-            정직하거나 Sybil이 아니라는 증명은 아닙니다.
+            discv4에서 얻는 것은 노드를 식별할 정보와 UDP·TCP 접속 주소다. 이후 RLPx/TCP 연결과 암호화 세션 설정, 지원 기능 협상, ETH Status와 체인 호환성 확인은 다른 계층에서 맡는다. 패킷의 서명만으로 상대의 정직함이나 다른 운영자와의 독립성을 확인할 수는 없다.
           </p>
         </div>
       </section>
 
       <section id="wire" className="mb-16 scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Packet은 98-byte 고정 envelope 뒤에 type별 RLP data를 붙입니다
+          패킷 앞의 98바이트에는 무엇이 들어갈까?
         </h2>
+        <div className="not-prose my-8">
+          <PacketLayoutViz />
+        </div>
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            모든 packet의 byte 순서는
-            <code>hash || signature || packet-type || packet-data</code>입니다.
-            Hash는 32 byte, recoverable secp256k1 signature는 65 byte, type은 1
-            byte입니다. 이 세 필드만 더하면 RLP data 앞에 98 byte가 이미
-            놓입니다.
+            모든 패킷의 바이트 순서는 <code>hash || signature || packet-type || packet-data</code>다. 해시 32바이트 뒤에 공개 키를 복원할 수 있는 secp256k1 서명 65바이트와 종류 표시 1바이트가 온다. 세 부분을 합치면 종류별 RLP 데이터 앞에 고정된 부분이 98바이트다.
           </p>
         </div>
 
         <CalculationWalkthrough
-          title="Discv4 packet byte 장부"
-          question="1280-byte UDP packet에서 type별 data가 쓸 수 있는 최대 자리는 얼마일까요?"
-          scope="IP·UDP header가 아니라 discv4 packet 자체의 1280-byte 상한과 내부 field만 계산합니다."
+          title="discv4 패킷의 크기 계산"
+          question="패킷 1280바이트 중 데이터는 최대 몇 바이트일까?"
+          scope="discv4 패킷 자체의 상한인 1280바이트에서 내부 항목의 길이만 뺀다. IP·UDP 헤더는 제외한다."
           steps={[
             {
-              label: "Packet hash 길이를 적습니다",
+              label: "패킷 해시의 길이부터 센다",
               expression: "hash = 32 B",
               result: "32 B",
-              reason: "Keccak-256 결과가 packet 맨 앞에 옵니다.",
+              reason: "Keccak-256 결과가 맨 앞에 온다.",
             },
             {
-              label: "Recoverable signature를 더합니다",
+              label: "공개 키를 복원할 수 있는 서명의 길이를 더한다",
               expression: "32 + 65",
               result: "97 B",
-              reason: "r·s와 recovery ID를 합친 65-byte signature입니다.",
+              reason: "r·s와 복원 ID를 합쳐 65바이트다.",
             },
             {
-              label: "Packet type 한 byte를 더합니다",
+              label: "종류 표시 1바이트를 더한다",
               expression: "97 + 1",
-              result: "고정 envelope 98 B",
-              reason: "0x01 PING부터 0x06 ENRRESPONSE까지 type을 구분합니다.",
+              result: "고정 부분 98 B",
+              reason: "0x01 PING부터 0x06 ENRRESPONSE까지 종류를 구분한다.",
             },
             {
-              label: "전체 상한에서 고정 부분을 뺍니다",
+              label: "전체 상한에서 고정 부분을 뺀다",
               expression: "1280 − 98",
               result: "packet-data 최대 1182 B",
               reason:
-                "RLP list와 허용된 trailing bytes가 함께 이 남은 범위 안에 있어야 합니다.",
+                "RLP 목록과 그 뒤에 붙도록 허용한 데이터가 모두 이 범위 안에 들어가야 한다.",
             },
           ]}
-          conclusion="Discv4 packet은 최소 98-byte 고정 envelope와 type별 RLP data로 이루어지며, data가 사용할 수 있는 남은 byte budget은 최대 1182 byte입니다."
+          conclusion="앞의 98바이트를 빼면 종류별 데이터에 최대 1182바이트를 쓸 수 있다."
           caveats={[
-            "98 byte는 유효한 RLP data가 오기 전의 고정 길이입니다. 유효 packet 전체 최소 길이를 98 byte라고 단정한 값은 아닙니다.",
-            "1280 byte는 discv4 packet 상한입니다. Ethernet MTU나 IP·UDP header를 이 장부에 더하지 않았습니다.",
+            "98바이트는 유효한 RLP 데이터가 오기 전까지의 길이다. 유효한 패킷 전체의 최소 길이는 이보다 길다.",
+            "1280바이트는 discv4 패킷 상한이다. 이더넷 MTU와 IP·UDP 헤더는 계산에 넣지 않았다.",
           ]}
         />
 
-        <div className="not-prose my-8">
-          <PacketLayoutViz />
-        </div>
 
         <ExplainedFormula
-          question="맨 앞 hash와 뒤 signature는 서로 무엇을 확인할까요?"
-          idea="Packet hash는 signature를 포함한 나머지 bytes가 그대로 왔는지 확인하고, signature는 type과 data를 서명한 public key를 복원합니다."
+          question="해시와 서명은 각각 무엇을 확인할까?"
+          idea="패킷 해시는 서명을 포함한 나머지 바이트와 맞는지 확인한다. 서명에서는 패킷 종류와 데이터에 서명한 발신자의 공개 키를 복원한다."
           formula={
             "h=\\operatorname{keccak256}(\\sigma\\parallel t\\parallel d)"
           }
+          mobileFormula={String.raw`\begin{aligned}m&=\sigma\parallel t\parallel d\\h&=\operatorname{keccak256}(m)\end{aligned}`}
           annotatedFormula={
             "\\underbrace{h}_{\\text{앞 32B}}=\\operatorname{keccak256}(\\underbrace{\\sigma}_{\\text{서명 65B}}\\parallel\\underbrace{t}_{\\text{type 1B}}\\parallel\\underbrace{d}_{\\text{RLP data}})"
           }
@@ -131,24 +112,24 @@ export default function Discv4Article() {
             {
               expression: "\\sigma\\parallel t\\parallel d",
               annotation: [
-                "Packet의 33번째 byte부터 끝까지 순서대로 이어 붙입니다",
-                "Signature 65B, type 1B, data가 들어갑니다",
+                "패킷의 33번째 바이트부터 끝까지 순서대로 이어 붙인다",
+                "서명 65바이트와 종류 1바이트, 데이터가 들어간다",
               ],
             },
             {
               expression:
                 "\\operatorname{keccak256}(\\sigma\\parallel t\\parallel d)",
               annotation: [
-                "수신자가 다시 계산해 맨 앞 h와 비교합니다",
-                "Spec은 이 hash에 packet format 인식 외 다른 목적을 부여하지 않습니다",
+                "수신자가 다시 계산해 맨 앞의 h와 비교한다",
+                "규격에서는 이 해시를 패킷 형식을 식별하는 데만 쓴다",
               ],
             },
             {
               expression:
                 "\\operatorname{recover}(\\sigma,\\operatorname{keccak256}(t\\parallel d))",
               annotation: [
-                "Signature가 type과 data에 결속한 public key를 복원합니다",
-                "Hash 일치만으로 sender identity가 증명되는 것은 아닙니다",
+                "종류와 데이터에 서명한 발신자의 공개 키를 복원한다",
+                "해시 일치만으로는 발신자의 신원을 확인할 수 없다",
               ],
             },
           ]}
@@ -157,37 +138,37 @@ export default function Discv4Article() {
               symbol: "h",
               name: "Packet hash",
               description:
-                "Signature부터 data 끝까지를 Keccak-256한 32 byte입니다.",
+                "서명부터 데이터 끝까지 Keccak-256을 적용한 결과 32바이트다.",
             },
             {
               symbol: "\\sigma",
               name: "Recoverable signature",
               description:
-                "Sender public key를 복원할 수 있는 65-byte secp256k1 signature입니다.",
+                "발신자의 공개 키를 복원할 수 있는 65바이트 secp256k1 서명이다.",
             },
             {
               symbol: "t",
               name: "Packet type",
               description:
-                "PING·PONG·FINDNODE·NEIGHBORS·ENR request/response를 구분하는 1 byte입니다.",
+                "PING, PONG, FINDNODE, NEIGHBORS, ENR 요청과 응답을 구분하는 1바이트다.",
             },
             {
               symbol: "d",
               name: "Packet data",
               description:
-                "각 type이 정의한 RLP list와 forward-compatible trailing data입니다.",
+                "종류별 RLP 목록과 향후 확장을 위해 허용한 추가 데이터다.",
             },
           ]}
           assumptions={[
-            "Keccak-256과 secp256k1 recovery는 discv4 encoding과 같은 byte 경계를 사용합니다.",
-            "Packet 길이는 1280 byte 이하이고 type별 RLP decode가 성공해야 합니다.",
-            "Payload는 암호화되지 않으며 expiration은 절대 UNIX time이라 clock 정확도에 의존합니다.",
+            "Keccak-256과 secp256k1 공개 키 복원에는 discv4에서 정한 바이트 경계를 적용한다.",
+            "패킷 길이는 1280바이트 이하여야 하며 종류에 맞게 RLP를 해석할 수 있어야 한다.",
+            "데이터는 평문이다. 만료 시각은 절대 유닉스 시각으로 표시하므로 시계가 정확해야 한다.",
           ]}
-          interpretation="Hash와 signature가 모두 맞아도 payload는 평문입니다. Identity key를 복원했다는 사실과 UDP source address로 실제 응답할 수 있다는 사실도 endpoint proof 전까지는 별개입니다."
+          interpretation="해시와 서명이 모두 맞아도 데이터는 평문이다. 공개 키를 복원한 뒤에도 실제로 UDP 발신 주소에서 답할 수 있는지는 따로 확인해야 한다."
         />
 
         <AlgorithmBlock
-          title="수신한 discv4 datagram을 type handler에 넘기기 전 검사"
+          title="받은 패킷을 종류별 처리 함수에 넘기기 전에 확인할 조건"
           input={[
             "packet bytes, UDP source endpoint",
             "packet_limit=1280, fixed_envelope=98",
@@ -195,27 +176,27 @@ export default function Discv4Article() {
           steps={[
             {
               code: "if len(packet) > 1280 or len(packet) <= 98: reject_length",
-              note: "고정 envelope 뒤에 type별 RLP payload가 있어야 합니다.",
+              note: "고정 부분 뒤에 종류별 RLP 데이터가 있어야 한다.",
             },
             {
               code: "received_hash = packet[0:32]; signed_bytes = packet[32:]",
-              note: "Hash 비교 대상에는 65-byte signature도 포함됩니다.",
+              note: "해시를 비교할 때 서명 65바이트도 포함한다.",
             },
             {
               code: "if keccak256(signed_bytes) != received_hash: reject_hash",
-              note: "손상되거나 discv4 framing이 아닌 datagram을 여기서 거릅니다.",
+              note: "손상됐거나 discv4 형식에 맞지 않는 패킷을 거른다.",
             },
             {
               code: "sender_key = recover(packet[32:97], keccak256(packet[97:]))",
-              note: "Type과 RLP data를 서명한 identity public key를 복원합니다.",
+              note: "종류와 RLP 데이터에 서명한 발신자의 공개 키를 복원한다.",
             },
             {
               code: "message = rlp_decode_by_type(packet[97], packet[98:])",
-              note: "알 수 없는 type, 잘못된 RLP, 만료된 request는 type 정책에 따라 거절합니다.",
+              note: "알 수 없는 종류와 잘못된 RLP, 만료된 요청은 종류별 정책에 따라 거절한다.",
             },
             {
               code: "dispatch(message, sender_key, udp_source)",
-              note: "Reply token·pending request·endpoint proof 같은 검사는 각 handler가 이어서 수행합니다.",
+              note: "각 처리 함수에서 응답 토큰과 대기 중인 요청, 주소 확인 여부를 검사한다.",
             },
           ]}
           output="typed packet + recovered sender identity, or typed reject reason"
@@ -227,26 +208,19 @@ export default function Discv4Article() {
           href="https://github.com/ethereum/devp2p/blob/0b3b679be294324eb893340461c7c51fb4c15864/discv4.md"
         >
           <p id="paper-devp2p-v4" className="text-sm leading-6">
-            Commit 0b3b679의 protocol version 4 문서에서 1280-byte 상한, signed
-            plaintext envelope, six packet types, endpoint proof와 recursive
-            lookup semantics를 사용합니다. RLPx·chain compatibility·Sybil 부재를
-            이 규격의 보장으로 확대하지 않습니다.
+            커밋 0b3b679의 프로토콜 버전 4 문서에서 1280바이트 상한과 서명한 평문 형식, 여섯 패킷의 종류, 주소 확인과 재귀 탐색의 의미를 확인한다. 이 규격은 RLPx 연결, 체인 호환성, 시빌 위협이 없는 환경까지 보장하지 않는다.
           </p>
         </CitationBlock>
       </section>
 
       <section id="handshake" className="mb-16 scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          PING/PONG은 양쪽 주소를 따로 증명하며 session key를 만들지 않습니다
+          두 방향의 UDP 주소를 따로 확인하는 이유
         </h2>
+        <ShortExplainer spec={V4_PROOF} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            Alice가 Bob에게 보낸 PING의 전체 packet hash가 <code>H_A</code>
-            입니다. Bob의 PONG <code>reply-token</code>이 H_A와 같고
-            signature·expiration이 맞으면 Alice는 “Bob identity가 이 UDP
-            source에서 내 요청에 응답했다”고 연결할 수 있습니다. PONG의{" "}
-            <code>to</code>에는 Bob이 관측한 Alice의 UDP envelope address가
-            들어가 NAT 바깥 주소를 아는 데도 쓰입니다.
+            Alice가 Bob에게 보낸 PING의 전체 패킷 해시가 <code>H_A</code>다. Bob의 PONG에 담긴 <code>reply-token</code>이 H_A와 같고 서명과 만료 시각에 문제가 없으면 Alice는 Bob이 이 UDP 발신 주소에서 요청에 응답했음을 확인할 수 있다. PONG의 <code>to</code>에는 Bob이 관측한 Alice의 UDP 주소가 들어 있다. Alice는 이 값으로 주소 변환 장치(NAT) 바깥에 보이는 자기 주소도 알 수 있다.
           </p>
         </div>
 
@@ -256,103 +230,82 @@ export default function Discv4Article() {
 
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            그러나 Bob이 Alice에게 큰 NEIGHBORS 응답을 보내려면 반대 방향
-            proof가 필요합니다. Bob이 PING H_B를 보내고 Alice가 H_B를 담은
-            PONG을 돌려줘야 Bob 쪽 recent-PONG 기록이 생깁니다. Spec의 window는
-            최근 12시간입니다. 이 gate는 공격자가 피해자 주소를 source로 꾸며
+            Bob이 Alice에게 큰 NEIGHBORS 응답을 보내려면 반대 방향도 확인해야 한다. Bob이 PING H_B를 보내고 Alice가 H_B를 담은 PONG을 돌려주면 Bob이 이 응답을 기록한다. 규격상 이 기록이 유효한 기간은 최근 12시간이다. 이 gate는 공격자가 피해자 주소를 source로 꾸며
             작은 FINDNODE를 보내고 큰 응답을 피해자에게 몰아주는 amplification을
             줄입니다. 다만 피해자가 최근 Bob과 PONG을 주고받았다면 이 gate는
             막지 못합니다.
           </p>
           <p>
-            이 왕복은 TLS 같은 handshake가 아닙니다. Shared secret도,
-            encryption도, forward secrecy도 만들지 않습니다. Timeout은 악성
-            판정이 아니라 UDP loss·NAT mapping 변경·clock skew와 함께 typed
-            outcome으로 남겨야 합니다. Absolute expiration은 clock이 틀리면 정상
-            packet도 expired로 보일 수 있다는 알려진 한계가 있습니다.
+            이 왕복만으로는 TLS에서처럼 공유 비밀을 만들거나 통신을 암호화하지 않는다. 전방향 안전성도 제공하지 않는다. 응답 기한이 지나도 악의가 있다고 단정하지 않는다. UDP 패킷 손실, NAT 주소 대응의 변화, 시계 오차를 구분해 기록한다. 절대 시각으로 만료를 판단하므로 시계가 틀리면 정상 패킷도 만료된 것으로 보일 수 있다.
           </p>
         </div>
       </section>
 
       <section id="findnode" className="mb-16 scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          가까운 16개 연락처는 12개와 4개, 두 UDP packet으로 돌아옵니다
+          연락처 16개를 왜 12개와 4개로 나눠 받을까?
         </h2>
+        <div className="not-prose my-8">
+          <NeighborsMatcherViz />
+        </div>
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            FINDNODE의 target은 압축된 33-byte ENR key가 아니라
-            <strong> 64-byte uncompressed secp256k1 public key</strong>입니다.
-            Bob은 이 64 byte를 Keccak-256해 32-byte target ID로 만든 뒤 local
-            table에서 가까운 최대 16개를 고릅니다.
+            FINDNODE의 목표는 <strong>압축하지 않은 64바이트 secp256k1 공개 키</strong>다. ENR에 쓰는 압축된 33바이트 키와 길이가 다르다. Bob은 64바이트 키에 Keccak-256을 적용해 32바이트 목표 ID를 만든 뒤 자기 경로표에서 가까운 연락처를 최대 16개 고른다.
           </p>
         </div>
 
         <CalculationWalkthrough
-          title="NEIGHBORS packet 분할 장부"
-          question="가까운 contact 16개를 왜 12개와 4개로 나눌까요?"
-          scope="go-ethereum v1.17.8의 bucketSize=16과 v4wire.MaxNeighbors=12를 적용합니다."
+          title="NEIGHBORS 패킷 수 계산"
+          question="가까운 연락처 16개는 왜 두 묶음이 될까?"
+          scope="go-ethereum v1.17.8의 bucketSize=16과 v4wire.MaxNeighbors=12를 적용한다."
           steps={[
             {
-              label: "Lookup이 원하는 contact 수를 적습니다",
+              label: "탐색으로 찾을 연락처 수를 확인한다",
               expression: "bucketSize = 16",
-              result: "최대 16 contacts",
+              result: "최대 16개",
               reason:
-                "Bob의 table handler가 target에 가까운 결과를 최대 16개 고릅니다.",
+                "Bob이 경로표에서 목표와 가까운 연락처를 최대 16개 고른다.",
             },
             {
-              label: "Datagram 하나의 구현 상한을 적습니다",
+              label: "패킷 하나에 담을 수 있는 상한을 확인한다",
               expression: "MaxNeighbors = 12",
-              result: "packet당 최대 12 contacts",
+              result: "패킷당 최대 12개",
               reason:
-                "최대 크기 node를 넣어도 discv4 packet 1280 byte를 넘지 않게 계산한 v1.17.8 상수입니다.",
+                "최대 크기의 노드 항목을 넣어도 패킷이 1280바이트를 넘지 않도록 정한 v1.17.8의 상수다.",
             },
             {
-              label: "필요한 packet 수를 올림합니다",
+              label: "필요한 패킷 수는 나눗셈 결과를 올려 구한다",
               expression: "ceil(16 ÷ 12)",
               result: "2 packets",
               reason:
-                "한 packet으로 16개를 모두 담을 수 없으므로 두 번째 packet이 필요합니다.",
+                "한 패킷에 16개를 모두 담을 수 없으므로 두 번째 패킷이 필요하다.",
             },
             {
-              label: "첫 packet 뒤 남은 수를 구합니다",
+              label: "첫 패킷을 보낸 뒤 남은 수를 구한다",
               expression: "16 − 12",
               result: "12 contacts + 4 contacts",
               reason:
-                "Fixture에서는 첫 NEIGHBORS에 12개, 두 번째에 나머지 4개가 옵니다.",
+                "이 예에서는 첫 NEIGHBORS에 12개, 두 번째에 나머지 4개가 온다.",
             },
           ]}
-          conclusion="FINDNODE 한 번의 응답은 UDP datagram 한 개라는 뜻이 아닙니다. geth v1.17.8 fixture의 16 contacts는 12+4 두 NEIGHBORS packet으로 수신합니다."
+          conclusion="FINDNODE 한 번에도 여러 UDP 패킷이 올 수 있다. Geth v1.17.8에서는 예시의 연락처 16개를 12+4로 나눠 NEIGHBORS 패킷 두 개로 받는다."
           caveats={[
-            "Bob의 table에 유효 contact가 16개보다 적으면 한 packet만 오거나 빈 packet이 올 수 있습니다.",
-            "다른 client revision의 packet 분할 상수는 해당 source에서 다시 확인해야 합니다.",
+            "Bob이 아는 유효한 연락처가 16개보다 적으면 패킷 하나만 오거나 빈 목록이 올 수 있다.",
+            "다른 클라이언트나 버전의 상한은 해당 소스 코드에서 따로 확인한다.",
           ]}
         />
 
-        <div className="not-prose my-8">
-          <NeighborsMatcherViz />
-        </div>
 
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            Alice는 같은 Bob identity·source IP의 pending FINDNODE에 매칭되는
-            NEIGHBORS만 받고, expiration과 각 node의 IP·UDP·TCP·public key를
-            검사합니다. go-ethereum v1.17.8 matcher는 raw contact를 받은 수가
-            16에 이르면 request를 끝냅니다. Invalid contact는 result에 넣지
-            않지만 raw receive count에는 포함된다는 구현 경계도 있습니다.
+            Alice는 Bob의 신원과 발신 IP가 응답을 기다리는 FINDNODE 요청에 맞는 NEIGHBORS만 받는다. 만료 시각과 각 노드의 IP, UDP·TCP 포트, 공개 키를 검사한다. go-ethereum v1.17.8은 받은 연락처가 모두 16개가 되면 요청을 끝낸다. 검사를 통과하지 못한 연락처도 받은 수에는 포함하지만 결과에서는 뺀다.
           </p>
           <p>
-            Bob에게 유효 contact가 16개보다 적으면 첫 NEIGHBORS 뒤 matcher가
-            다음 packet을 기다리다 timeout될 수 있습니다. 이 release는 packet을
-            하나라도 받았다면 그 timeout을 오류로 반환하지 않고 지금까지 모은
-            valid nodes를 사용합니다. 따라서 “응답 성공”과 “16개를 모두 받음”을
-            같은 metric으로 세면 안 됩니다.
+            Bob이 아는 유효한 연락처가 16개보다 적으면 첫 NEIGHBORS 뒤 다음 패킷을 기다리다 응답 기한이 지날 수 있다. 이 버전은 패킷을 하나라도 받았다면 그 시간 초과를 오류로 반환하지 않고 그때까지 모은 유효한 노드를 쓴다. 따라서 응답을 받은 횟수와 16개를 전부 받은 횟수를 따로 센다.
           </p>
           <p>
-            받은 후보를 다음에 누구에게 물을지는{" "}
-            <Link to="/cs/p2p/kad-lookup">Kademlia lookup</Link>의
-            seen·asked·in-flight 상태가 결정합니다. Discv4는 query와 reply의
-            wire를 제공하고, common lookup pump가 α개 query slot과 거리순
-            result를 관리합니다.
+            다음에 누구에게 물을지는{" "}
+            <Link to="/cs/p2p/kad-lookup">Kademlia 반복 탐색</Link>의 seen·asked·in-flight 상태로 정한다. discv4는 질의와 응답의 패킷 형식을 정한다. 공통 탐색 코드는 동시에 진행할 요청 α개와 거리순 후보 목록을 관리한다.
           </p>
         </div>
 
@@ -363,46 +316,28 @@ export default function Discv4Article() {
           href="https://github.com/ethereum/go-ethereum/blob/v1.17.8/p2p/discover/v4_udp.go"
         >
           <p id="paper-geth-v4-wire" className="text-sm leading-6">
-            고정 release의 bucketSize=16, MaxNeighbors=12, multi-packet matcher,
-            endpoint-proof gate와 partial reply timeout 처리를 적용했습니다.
-            Moving master나 다른 client의 고정 동작으로 일반화하지 않습니다.
+            이 버전의 bucketSize=16, MaxNeighbors=12, 여러 패킷을 한 요청에 맞추는 방법, 주소 확인 조건과 일부 응답을 받은 뒤의 시간 초과 처리를 살펴봤다. master 브랜치나 다른 클라이언트에서도 같은 방식으로 동작한다고 가정할 수 없다.
           </p>
         </CitationBlock>
       </section>
 
       <section id="enr" className="mb-16 scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          ENR sequence 8은 새 record를 가져오라는 신호이지, 새 주소의 증명은
-          아닙니다
+          일련번호가 7에서 8로 바뀌면 주소도 바꿀까?
         </h2>
+        <ShortExplainer spec={V4_RECORD} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            Candidate C의 cached ENR sequence가 7인데 PING/PONG이 8을 알렸다고
-            하겠습니다. Alice는 ENRREQUEST packet을 보내고 그 packet hash
-            <code>H_R</code>을 보관합니다. Bob의 ENRRESPONSE
-            <code>reply-token</code>이 H_R과 같아야 이 요청의 답으로 받습니다.
+            Alice가 가진 후보 C의 ENR 일련번호가 7인데 C의 PING이나 PONG에서 8을 확인했다고 하자. Alice는 C에게 ENRREQUEST를 보내고 그 패킷의 해시 <code>H_R</code>을 보관한다. C가 보낸 ENRRESPONSE의 <code>reply-token</code>이 H_R과 같아야 이 요청의 답으로 받는다.
           </p>
           <p>
-            그다음 record 자체를 v4 identity scheme으로 검증하고, record에서
-            얻은 node ID가 요청한 C와 같은지 확인합니다. Sequence가 cached
-            record보다 작으면 기존 record를 유지합니다. 새 IP가 relay-address
-            규칙에 맞는지도 확인한 뒤에야 endpoint cache를 바꿉니다. Sequence
-            숫자만 큰 unsigned record는 아무 권한도 없습니다.
+            이어서 v4 신원 확인 규칙에 따라 기록 자체를 검증하고 기록에서 얻은 노드 ID가 요청 대상인 C와 같은지 확인한다. 일련번호가 저장된 기록보다 작으면 기존 기록을 유지한다. 새 IP가 주소 전달 규칙에 맞는지도 확인한 뒤에야 저장한 주소를 바꾼다. 일련번호가 아무리 커도 서명이 없으면 갱신할 수 없다.
           </p>
           <p>
-            ENR은 <code>[signature, seq, k, v, ...]</code> RLP list이며 key는
-            정렬되고 중복이 없어야 합니다. Current specification의 encoded-size
-            상한은 300 byte입니다. IP와 port가 아예 없는 record도 signature가
-            맞으면 형식상 valid할 수 있으므로, valid ENR와 dial 가능한
-            endpoint도 구분해야 합니다.
+            ENR은 <code>[signature, seq, k, v, ...]</code> 형식의 RLP 목록이다. 키는 정렬돼 있고 중복이 없어야 한다. 규격상 인코딩한 크기의 상한은 300바이트다. IP나 포트가 없는 기록도 서명이 맞으면 형식상 유효할 수 있다. 기록이 유효한지와 접속할 주소가 있는지 따로 봐야 한다.
           </p>
           <p>
-            운영 receipt에는 packet type·sender identity·UDP source, request
-            hash, expiration, reject reason, raw/valid NEIGHBORS 수, ENR old/new
-            sequence와 최종 dial outcome을 같은 discovery ID로 묶습니다. p95·p99
-            discovery latency가 나빠졌을 때 proof 왕복, partial NEIGHBORS
-            timeout, ENR refresh, RLPx dial 중 어디가 늘었는지 이 경계로
-            나눕니다.
+            같은 탐색 ID 아래에 패킷 종류, 발신자 신원과 UDP 발신 주소, 요청 해시, 만료 시각, 거절 이유를 기록한다. NEIGHBORS에서 받은 수와 검사를 통과한 수, 이전과 새 ENR 일련번호, 최종 연결 시도 결과도 함께 남긴다. 탐색 지연의 p95·p99가 늘면 주소 확인 왕복, 일부 응답 뒤의 시간 초과, ENR 갱신, RLPx 연결 중 어디에서 지체됐는지 나눠 볼 수 있다.
           </p>
         </div>
 
@@ -412,38 +347,29 @@ export default function Discv4Article() {
           href="https://github.com/ethereum/devp2p/blob/e0091d1140bddce2a9805047b94110d3ad439e6e/enr.md"
         >
           <p id="paper-enr" className="text-sm leading-6">
-            Commit e0091d1의 ENR specification에서 64-bit sequence, sorted
-            unique key/value, v4 identity signature와 300-byte encoded limit을
-            사용합니다. 높은 sequence를 reachability·honesty·최신 network view의
-            증명으로 확대하지 않습니다.
+            커밋 e0091d1의 ENR 규격에서 64비트 일련번호, 키가 중복되지 않고 정렬된 키·값 쌍, v4 신원 서명과 인코딩 크기 300바이트 제한을 확인한다. 큰 일련번호만으로는 현재 접속 가능 여부와 상대의 정직함, 네트워크 정보가 최신인지까지 알 수 없다.
           </p>
         </CitationBlock>
 
         <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <h3>배포 전에 같은 fixture로 확인할 예측</h3>
+          <h3>배포 전에 같은 예시로 확인할 결과</h3>
           <ul>
             <li>
-              Bob이 Alice의 recent PONG을 갖지 못하면 FINDNODE에 NEIGHBORS를
-              보내지 않습니다.
+              Bob에게 최근 12시간 이내에 Alice가 보낸 PONG 기록이 없으면 FINDNODE에 NEIGHBORS로 답하지 않는다.
             </li>
             <li>
-              16 contacts는 v1.17.8에서 12+4 두 packet으로 오고, 한 packet만
-              와도 valid partial result는 남습니다.
+              v1.17.8에서 연락처 16개는 패킷 두 개에 12+4로 나뉘어 온다. 하나만 받아도 검증을 통과한 결과는 남는다.
             </li>
             <li>
-              ENRRESPONSE token이 H_R과 다르거나 record ID가 C와 다르면 cache를
-              바꾸지 않습니다.
+              ENRRESPONSE의 토큰이 H_R과 다르거나 기록 ID가 C와 다르면 저장한 주소를 바꾸지 않는다.
             </li>
             <li>
-              Discovery가 성공해도 뒤 RLPx/TCP dial과 chain handshake는 별도로
-              실패할 수 있습니다.
+              탐색에 성공해도 뒤이은 RLPx/TCP 연결과 체인 확인 과정은 따로 실패할 수 있다.
             </li>
           </ul>
           <p>
-            Network view를 한 source가 장악하는 Sybil·Eclipse 문제는{" "}
-            <Link to="/cs/p2p/dht-security">DHT 보안</Link>이 소유합니다.
-            여기서는 packet 한 개가 어떤 검사를 통과해 dial 후보가 되는지만
-            끝까지 추적했습니다.
+            한 출처에 네트워크 정보가 쏠리는 시빌과 이클립스 문제는{" "}
+            <Link to="/cs/p2p/dht-security">DHT 보안</Link>에서 다룬다. 여기까지는 패킷 하나가 어떤 검사를 거쳐 연결 후보가 되는지 살펴봤다.
           </p>
         </div>
       </section>

@@ -3,32 +3,32 @@ import type { Article } from "../types";
 export const scarcityArticles: Article[] = [
   {
     slug: "scarcity-and-opportunity-cost",
-    title: "무엇을 포기할지부터 정해야 합니다",
+    title: "무엇을 고르면 무엇을 포기할까?",
     subcategory: "scar-choice",
     sections: [
       {
         id: "overview",
-        title: "무엇을 할지 정하는 일은 무엇을 안 할지 정하는 일과 같습니다",
+        title: "토요일 오후 세 시간을 어디에 쓸까",
       },
       {
         id: "why-choose",
-        title: "부품 1. 모자란 것만으로는 고르는 일이 생기지 않습니다",
+        title: "1. 부족하면 언제나 골라야 할까?",
       },
       {
         id: "opportunity-cost",
-        title: "부품 2. 값은 치른 돈이 아니라 포기한 최선입니다",
+        title: "2. 케이크 하나를 구울 때 포기한 빵",
       },
       {
         id: "margin",
-        title: "부품 3. 전부냐 아니냐가 아니라 한 단위 더냐를 묻습니다",
+        title: "3. 빵을 한 판 더 구울까?",
       },
       {
         id: "sunk",
-        title: "부품 4. 이미 사라진 것은 계산에 넣지 않습니다",
+        title: "4. 이미 낸 재료비는 어디에 적을까?",
       },
       {
         id: "boundary",
-        title: "여기까지는 혼자 고를 때입니다",
+        title: "혼자 고른 뒤에 남는 질문",
       },
     ],
     component: () =>
@@ -36,32 +36,32 @@ export const scarcityArticles: Article[] = [
   },
   {
     slug: "gains-from-trade",
-    title: "더 잘하는 쪽이 다 하지 않는 것이 낫습니다",
+    title: "두 가지를 다 잘해도 일을 나누는 까닭",
     subcategory: "scar-exchange",
     sections: [
       {
         id: "overview",
-        title: "둘 다 더 잘하는 사람이 있어도 혼자 다 하는 것은 손해입니다",
+        title: "가온이 두 가지를 다 맡으면 어떨까?",
       },
       {
         id: "two-advantages",
-        title: "부품 1. 더 많이 만드는 것과 더 싸게 만드는 것은 다릅니다",
+        title: "1. 하루에 구운 양과 한 개에 든 비용",
       },
       {
         id: "trade-range",
-        title: "부품 2. 둘 다 나아지는 비율의 구간이 존재합니다",
+        title: "2. 케이크 한 개를 빵 몇 판과 바꿀까?",
       },
       {
         id: "where-gain-comes-from",
-        title: "부품 3. 이득은 옮겨 담는 데서가 아니라 배치를 바꾸는 데서 나옵니다",
+        title: "3. 더 얻은 두 판은 어디서 나왔을까?",
       },
       {
         id: "transaction-cost",
-        title: "부품 4. 옮기고 재고 지키는 값이 구간을 갉아먹습니다",
+        title: "4. 물건을 옮기고 약속을 지키는 비용",
       },
       {
         id: "boundary",
-        title: "비율이 구간 안 어디로 정해지는지는 아직 빈칸입니다",
+        title: "1판과 2판 사이에서 어디로 정해질까?",
       },
     ],
     component: () => import("@/pages/articles/scarcity/gains-from-trade"),

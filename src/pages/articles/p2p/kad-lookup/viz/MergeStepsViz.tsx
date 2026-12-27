@@ -68,29 +68,29 @@ const LAYOUTS: readonly Layout[] = [
 
 const SCENES: readonly ShellScene[] = [
   {
-    label: "기존 후보와 A의 답을 합칩니다",
+    label: "기존 후보에 A의 답을 더한다",
     summary: "3 + 3 = 값 여섯 개",
-    note: "위 줄은 지금까지의 result A·B·C, 아래 줄은 A가 돌려준 D·E·B입니다. 아직 아무것도 빼지 않았으니 값은 여섯 개입니다.",
+    note: "위에는 기존 후보 A·B·C, 아래에는 A가 알려 준 D·E·B가 있다. 아직 중복을 빼기 전이라 값이 여섯 개다.",
   },
   {
-    label: "같은 node ID는 한 번만 셉니다",
+    label: "같은 ID는 한 번만 센다",
     summary: "6 − 1 = 5",
-    note: "아래 줄의 52는 이미 있는 B를 다시 받은 값입니다. 거리 숫자가 같아서가 아니라 node ID가 같아서 뺍니다.",
+    note: "아래 줄의 52는 이미 있는 B다. 중복 여부는 거리 수치만 보지 않고 노드 ID로 판단한다.",
   },
   {
-    label: "모두 target XOR 거리순으로 세웁니다",
+    label: "목표까지의 XOR 거리로 정렬한다",
     summary: "[11, 40, 52, 65, 77]",
-    note: "모든 후보를 같은 target T와 XOR한 거리로 줄 세웁니다. 왼쪽일수록 target에 가깝습니다. RTT나 신뢰 점수가 아닙니다.",
+    note: "같은 목표 T까지의 XOR 거리가 짧은 순서다. 왼쪽일수록 목표에 가깝다. 왕복 시간이나 신뢰도는 알 수 없다.",
   },
   {
-    label: "앞 k개만 남깁니다",
+    label: "앞의 k개를 남긴다",
     summary: "다음 result [11, 40, 52, 65]",
-    note: "설명용 k=4라 다섯째 C=77이 result에서 밀려납니다. 그래도 이미 C에 보낸 query까지 취소되는 것은 아니어서 답을 기다리는 일은 그대로입니다.",
+    note: "이 예에서는 k=4이므로 다섯째인 C=77이 목록에서 빠진다. C에 보낸 요청은 아직 진행 중이다.",
   },
   {
-    label: "밀려난 C의 답도 나중에 합칩니다",
+    label: "목록에서 빠진 C의 답도 받는다",
     summary: "F=18 → [11, 18, 40, 52]",
-    note: "C가 F=18을 알려 주면 같은 네 단계를 다시 밟습니다. 이번에는 E=65가 밀려납니다. 후보 목록과 진행 중 요청이 서로 다른 상태이기 때문에 이런 일이 가능합니다.",
+    note: "C가 F=18을 알려 주면 네 단계를 다시 거친다. 이번에는 E=65가 빠진다. 후보 목록과 진행 중인 요청은 따로 관리한다.",
   },
 ];
 
@@ -98,8 +98,8 @@ export default function MergeStepsViz() {
   return (
     <SceneShell
       eyebrow="응답 하나의 병합"
-      title="A의 답 하나로 result가 어떻게 바뀌는지 칸을 옮겨 봅니다"
-      description="칸 하나가 후보 하나이고 d는 target T와의 XOR 거리입니다. 앞 그림과 같은 고정 예제이며 k=4는 설명용 값입니다."
+      title="A의 답을 받으면 어느 후보가 남을까?"
+      description="칸 하나가 후보 하나다. d는 목표 T까지의 XOR 거리다. 앞 그림과 같은 예로 k=4까지 남긴다."
       ariaLabel="기존 result와 A의 응답을 합쳐 중복을 빼고 거리순 앞 네 개를 남기는 과정"
       scenes={SCENES}
       render={(active) => {
@@ -116,7 +116,7 @@ export default function MergeStepsViz() {
               <>
                 <line x1={col(1) + CHIP_W / 2} y1={ROW_TOP + CHIP_H} x2={col(2) + CHIP_W / 2} y2={ROW_BOTTOM} stroke={QUIET} strokeWidth={1} strokeDasharray="3 3" />
                 <text x={col(3)} y={ROW_BOTTOM + 18} fontSize={11} fontWeight={700} fill={TEXT}>같은 B라서</text>
-                <text x={col(3)} y={ROW_BOTTOM + 33} fontSize={11} fontWeight={700} fill={TEXT}>한 번만 셉니다</text>
+                <text x={col(3)} y={ROW_BOTTOM + 33} fontSize={11} fontWeight={700} fill={TEXT}>한 번만 센다</text>
               </>
             )}
             {active >= 2 && (
@@ -138,7 +138,7 @@ export default function MergeStepsViz() {
                 <line x1={col(1) + CHIP_W / 2} x2={col(1) + CHIP_W / 2} y1={ROW_LOW} y2={ROW_MID + CHIP_H + 3} stroke={FOUND} strokeWidth={1} />
                 <path d={`M${col(1) + CHIP_W / 2 - 4} ${ROW_MID + CHIP_H + 9} L${col(1) + CHIP_W / 2} ${ROW_MID + CHIP_H + 2} L${col(1) + CHIP_W / 2 + 4} ${ROW_MID + CHIP_H + 9}`} fill="none" stroke={FOUND} strokeWidth={1} />
                 <text x={col(2)} y={ROW_LOW + 18} fontSize={11} fontWeight={700} fill={FOUND}>이미 보낸 query의 답</text>
-                <text x={col(2)} y={ROW_LOW + 33} fontSize={11} fill={TEXT}>C는 result 밖에 있어도 받습니다</text>
+                <text x={col(2)} y={ROW_LOW + 33} fontSize={11} fill={TEXT}>목록 밖의 C도 답할 수 있다</text>
               </>
             )}
             {CHIPS.map((chip) => {

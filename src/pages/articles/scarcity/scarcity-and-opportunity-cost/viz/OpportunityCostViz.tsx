@@ -4,10 +4,10 @@ import VizFrame from "@/components/viz/VizFrame";
 
 /** 본문 대응: opportunity-cost 절 — 값은 치른 돈이 아니라 포기한 최선이다 */
 const SCENES = [
-  "쓸 수 있는 자리는 하나뿐입니다",
-  "가장 큰 것을 고릅니다",
-  "값은 포기한 최선 하나입니다",
-  "다른 것을 골랐다면 밑집니다",
+  "세 시간에 한 가지 일만",
+  "가장 큰 값 고르기",
+  "포기한 것 중 최선",
+  "다른 일을 골랐다면",
 ] as const;
 
 /** 토요일 오후 세 시간에 할 수 있는 일과, 각각이 주는 값(만원 단위) */
@@ -45,18 +45,18 @@ export default function OpportunityCostViz() {
   const chosen = OPTIONS[picked] ?? null;
 
   const NOTES = [
-    "토요일 오후 세 시간에 할 수 있는 일이 셋 있습니다. 세 시간은 하나에만 쓸 수 있어서 하나를 고르면 나머지 둘은 사라집니다. 막대는 각 선택지가 주는 값을 같은 자로 잰 것입니다.",
-    `값이 가장 큰 ${OPTIONS[BEST].label}를 고릅니다. 여기까지는 계산이랄 것도 없습니다. 문제는 이 선택이 얼마나 좋은 선택인지를 무엇으로 재느냐입니다.`,
-    `포기한 것은 ${OPTIONS[ALT].label}와 ${OPTIONS[2].label} 둘이지만 값으로 치는 것은 ${cost(BEST)} 하나입니다. 세 시간을 하나에만 쓸 수 있으므로 실제로 잃은 것은 그중 가장 좋은 하나뿐이고, 둘을 더한 ${WASTED}이 아닙니다. 그래서 순이득은 ${net(BEST)}입니다.`,
-    `${OPTIONS[ALT].label}를 골랐다면 얻는 것은 ${OPTIONS[ALT].gain}이고 포기한 최선은 ${cost(ALT)}이라 순이득이 ${net(ALT)}입니다. 얻는 것이 0보다 크다고 좋은 선택이 되지 않습니다. 포기한 최선보다 커야 좋은 선택입니다.`,
+    "토요일 오후 세 시간에 할 만한 일이 셋이다. 세 시간을 한 가지에 쓰면 나머지 둘은 할 수 없다. 세 일이 주는 가치를 같은 기준으로 재어 막대 길이로 나타냈다.",
+    `가장 값이 큰 ${OPTIONS[BEST].label}를 골랐다. 이 선택으로 얼마나 이득을 봤는지 알려면 무엇과 비교해야 할까?`,
+    `${OPTIONS[ALT].label}와 ${OPTIONS[2].label}를 포기했지만 세 시간에 둘을 다 할 수는 없다. 둘을 더한 ${WASTED}가 아니라 그중 더 나은 기회 ${cost(BEST)}만 잃었으니 순이득은 ${net(BEST)}이다.`,
+    `${OPTIONS[ALT].label}를 골랐다면 얻는 값이 ${OPTIONS[ALT].gain}이고 포기한 최선이 ${cost(ALT)}이니 순이득은 ${net(ALT)}이다. 0보다 많이 얻어도 밑질 수 있다. 포기한 최선보다 많이 얻어야 이득이다.`,
   ] as const;
 
   return (
     <VizFrame
       eyebrow="선택의 값을 무엇으로 재는가"
-      title="고른 것의 값이 아니라 포기한 최선의 값이 비용입니다"
-      description="세 시간을 하나에만 쓸 수 있을 때, 잃은 것은 포기한 것 전부가 아니라 그중 가장 좋은 하나입니다."
-      note="각 선택지가 주는 값을 같은 자로 잴 수 있다고 둔 예입니다."
+      title="포기한 일 중 무엇을 비용으로 셀까"
+      description="세 시간을 한 가지 일에만 쓸 수 있다. 포기한 일 가운데 가장 좋은 하나를 할 기회가 실제로 잃은 몫이다."
+      note="각각의 선택으로 얻는 값을 같은 기준으로 비교할 수 있다고 가정했다."
     >
       <div
         id={scenes.playbackId}
@@ -196,7 +196,7 @@ export default function OpportunityCostViz() {
                   >
                     순이득 {net(picked) > 0 ? "+" : ""}
                     {net(picked)}
-                    {net(picked) > 0 ? " · 할 만합니다" : " · 밑집니다"}
+                    {net(picked) > 0 ? " · 이득" : " · 손해"}
                   </text>
                 </g>
               )}

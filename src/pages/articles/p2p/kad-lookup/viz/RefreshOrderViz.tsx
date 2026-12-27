@@ -13,24 +13,24 @@ const TEXT = "#64748b";
 
 const SCENES: readonly ShellScene[] = [
   {
-    label: "연락처부터 모읍니다",
+    label: "첫 연락처를 모은다",
     summary: "DB seed + bootnode",
-    note: "DB에서 최근 seed를 불러오고 설정된 bootnode를 더합니다. bootnode는 첫 연락처일 뿐 신뢰 기관이 아니어서, 그 응답도 같은 wire 검증과 중복 제거, quota, timeout 정책을 거칩니다.",
+    note: "데이터베이스의 최근 연락처에 미리 설정한 시작 노드를 더한다. 시작 노드의 답에도 같은 패킷 검증, 중복 제거, 수량 제한과 응답 기한을 적용한다.",
   },
   {
-    label: "하나도 없으면 lookup은 바로 끝납니다",
+    label: "첫 연락처가 없으면 바로 끝난다",
     summary: "seed 0개 → lookup 빈 결과",
-    note: "물어볼 상대가 없으니 lookup은 바로 빈 결과로 끝납니다. 그래서 결과 0개는 “target이 세상에 없다”는 증명이 아닙니다.",
+    note: "물어볼 곳이 없으면 빈 결과를 돌려준다. 결과가 0개여도 목표가 어디에도 없다고 단정할 수 없다.",
   },
   {
-    label: "먼저 self lookup을 실행합니다",
-    summary: "lookup 1번째",
-    note: "self lookup은 자기 ID를 target으로 삼는 lookup입니다. seed를 모은 뒤 이것을 가장 먼저 실행합니다.",
+    label: "내 ID를 먼저 찾는다",
+    summary: "첫 번째 탐색",
+    note: "첫 연락처를 모으면 내 ID를 목표로 탐색해 가까운 구간의 연락처를 찾는다.",
   },
   {
-    label: "이어서 random target을 세 번 찾습니다",
-    summary: "1 + 3 = lookup 네 번",
-    note: "random target lookup을 세 번 수행해 다른 거리 구간의 연락처를 다시 표본화합니다. 이 순서는 이 release의 동작이며 Kademlia 표준이나 bootnode 신뢰 보장으로 읽지 않습니다.",
+    label: "목표를 무작위로 골라 세 번 찾는다",
+    summary: "1 + 3 = 총 네 번 탐색",
+    note: "목표를 무작위로 세 번 골라 다른 거리 구간의 연락처를 모은다. 이 버전의 순서다. 모든 구현의 표준은 아니며 시작 노드의 신뢰성도 보장하지 않는다.",
   },
 ];
 
@@ -58,10 +58,10 @@ function Arrow({ d, tip, on, color }: { d: string; tip: string; on: boolean; col
 export default function RefreshOrderViz() {
   return (
     <SceneShell
-      eyebrow="table refresh 순서"
-      title="빈 주소록에서 lookup 네 번까지 어떤 순서로 가는가"
-      description="geth v1.17.8의 table refresh 순서입니다. seed는 lookup이 처음 물어볼 연락처이고, bootnode는 미리 설정해 둔 첫 연락처입니다."
-      ariaLabel="DB seed와 bootnode를 모아 self lookup과 random target lookup 세 번으로 이어지는 순서"
+      eyebrow="경로표 갱신 순서"
+      title="빈 경로표에서 네 번 탐색하기까지"
+      description="Geth v1.17.8의 갱신 순서다. 탐색을 시작할 때 처음 물어볼 연락처가 시드(seed)이고, 미리 설정한 시작 노드가 부트노드(bootnode)다."
+      ariaLabel="최근 연락처와 시작 노드를 모아 내 ID를 한 번 찾고 무작위 목표를 세 번 찾는 순서"
       scenes={SCENES}
       render={(active) => (
         <svg viewBox="0 0 360 190" className="mx-auto h-auto w-full max-w-[560px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>

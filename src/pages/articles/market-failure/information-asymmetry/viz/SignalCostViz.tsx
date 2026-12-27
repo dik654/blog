@@ -4,10 +4,10 @@ import VizFrame from "@/components/viz/VizFrame";
 
 /** 본문 대응: signaling 절 — 값비싼 표시가 유형을 갈라내지만 그 값은 남지 않는다 */
 const SCENES = [
-  "구별할 수 없으면 둘 다 평균을 받습니다",
-  "표시를 얻는 값이 유형마다 다릅니다",
-  "두 단위를 요구하면 갈라집니다",
-  "그런데 합은 줄었습니다",
+  "구별할 수 없으면 둘 다 평균을 받는다",
+  "자격증 취득 비용은 두 유형이 다르다",
+  "두 단위를 요구하면 한쪽만 딴다",
+  "두 사람에게 남는 몫은 줄었다",
 ] as const;
 
 /** 일을 실제로 해내는 양 */
@@ -39,18 +39,18 @@ export default function SignalCostViz() {
   const s = scenes.active;
 
   const NOTES = [
-    `한쪽은 일을 ${HIGH}만큼 해내고 다른 쪽은 ${LOW}만큼 해내는데 겉으로는 구별되지 않습니다. 절반씩 섞여 있다고 하면 값은 평균인 ${POOLED}에 맞춰지고, 잘하는 쪽은 ${HIGH - POOLED}만큼 덜 받고 못하는 쪽은 ${POOLED - LOW}만큼 더 받습니다.`,
-    `여기에 표시를 하나 둡니다. 자격증이든 학위든 일 자체를 조금도 잘하게 만들지 않지만 얻는 데 값이 드는 것입니다. 중요한 것은 그 값이 잘하는 쪽에게 한 단위당 ${COST_HIGH}이고 못하는 쪽에게 ${COST_LOW}이라는 점입니다.`,
-    `표시 ${S}단위를 갖춘 사람에게만 ${HIGH}을 준다고 해 보겠습니다. 잘하는 쪽은 ${HIGH} − ${COST_HIGH * S} = ${NET_HIGH}이라 안 갖추고 ${LOW}을 받는 것보다 낫습니다. 못하는 쪽은 ${HIGH} − ${COST_LOW * S} = ${IMITATE_LOW}이라 ${LOW}보다 못하므로 따라오지 않습니다.`,
-    `갈라지긴 했는데 둘을 합치면 ${NET_HIGH} + ${LOW} = ${PAIR_SEPARATE}입니다. 섞여 있을 때는 ${PAIR_POOLED}이었으니 ${BURNED}이 줄었고, 그 ${BURNED}이 바로 표시를 얻는 데 들어간 값입니다. 일을 해내는 양은 하나도 늘지 않았습니다.`,
+    `한쪽은 ${HIGH}만큼 일하고 다른 쪽은 ${LOW}만큼 일한다. 겉으로 구별할 수 없고 절반씩 섞였다면 둘 다 평균인 ${POOLED}를 받는다. 일을 잘하는 쪽은 ${HIGH - POOLED}만큼 덜 받고 다른 쪽은 ${POOLED - LOW}만큼 더 받는다.`,
+    `자격증이나 학위가 능력은 전혀 바꾸지 않고 비용만 든다고 하자. 한 단위에 일을 잘하는 쪽은 ${COST_HIGH}, 다른 쪽은 ${COST_LOW}가 든다는 점이 중요하다.`,
+    `자격증 ${S}단위를 갖춘 사람에게만 ${HIGH}를 준다. 잘하는 쪽은 ${HIGH} − ${COST_HIGH * S} = ${NET_HIGH}이라 자격증 없이 ${LOW}을 받는 것보다 낫다. 다른 쪽은 ${HIGH} − ${COST_LOW * S} = ${IMITATE_LOW}라 ${LOW}보다 적어서 따라 하지 않는다.`,
+    `둘을 구별하게 됐지만 두 사람 몫을 합치면 ${NET_HIGH} + ${LOW} = ${PAIR_SEPARATE}이다. 섞였을 때는 ${PAIR_POOLED}이었으니 ${BURNED}가 줄었다. 그 ${BURNED}가 자격증을 따는 비용이다. 해내는 일은 늘지 않았다.`,
   ] as const;
 
   return (
     <VizFrame
       eyebrow="갈라내는 값"
-      title="표시가 유형을 갈라내지만 그 값은 어디에도 남지 않습니다"
-      description="얻는 값이 유형마다 달라야 표시가 갈라내고, 갈라내는 데 쓴 값만큼 전체가 줄어듭니다."
-      note="두 유형이 절반씩 섞여 있는 경우로 줄인 예입니다. 표시가 일을 해내는 양을 전혀 바꾸지 않는다고 둔 계산입니다."
+      title="자격증으로 구별한 뒤 취득 비용만큼 합이 줄었다"
+      description="자격증을 따는 비용이 달라야 한쪽만 딴다. 능력이 그대로라면 그 비용만큼 전체 몫이 줄어든다."
+      note="두 유형이 절반씩 섞였다고 가정했다. 자격증을 따도 일하는 능력은 전혀 바뀌지 않는 예다."
     >
       <div
         id={scenes.playbackId}
@@ -102,7 +102,7 @@ export default function SignalCostViz() {
                   {POOLED}
                 </text>
                 <text x={X1 + 60} y={74} fontSize={8.5} fill={MUTED}>
-                  {s === 0 ? `잘하는 쪽이 ${HIGH - POOLED} 덜 받습니다` : ""}
+                  {s === 0 ? `잘하는 쪽이 ${HIGH - POOLED}만큼 덜 받는다` : ""}
                 </text>
               </g>
 
@@ -153,7 +153,7 @@ export default function SignalCostViz() {
                   </text>
 
                   <text x={14} y={176} fontSize={9} fontWeight={700} fill={s === 3 ? MUTED : OK}>
-                    잘하는 쪽은 갖추고 못하는 쪽은 안 갖춰 둘이 갈라집니다
+                    잘하는 쪽만 자격증을 따 둘을 구별할 수 있다
                   </text>
                 </>
               )}
@@ -161,17 +161,17 @@ export default function SignalCostViz() {
               {s === 3 && (
                 <>
                   <text x={14} y={194} fontSize={9} fontWeight={700} fill={WARN}>
-                    둘을 합치면 {PAIR_SEPARATE}이라 섞여 있을 때의 {PAIR_POOLED}보다 {BURNED}만큼 적습니다
+                    합은 {PAIR_SEPARATE}으로 섞였을 때의 {PAIR_POOLED}보다 {BURNED}만큼 적다
                   </text>
                   <text x={X1 + 60} y={134} fontSize={8.5} fill={WARN}>
-                    따라오지 않습니다
+                    따라 하지 않는다
                   </text>
                 </>
               )}
 
               {s === 1 && (
                 <text x={14} y={134} fontSize={9} fontWeight={700} fill={ACCENT}>
-                  이 값이 유형마다 달라야 표시가 무슨 일이든 할 수 있습니다
+                  이 비용이 유형마다 달라야 구별할 수 있다
                 </text>
               )}
             </svg>

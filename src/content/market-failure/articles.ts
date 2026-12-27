@@ -3,32 +3,32 @@ import type { Article } from "../types";
 export const marketFailureArticles: Article[] = [
   {
     slug: "externalities-and-social-cost",
-    title: "장부에 적히지 않은 비용은 누가 냅니까",
+    title: "생산자가 적지 않은 비용은 누가 낼까?",
     subcategory: "mf-externality",
     sections: [
       {
         id: "overview",
-        title: "값이 옳게 말하려면 드는 것이 전부 장부에 적혀야 합니다",
+        title: "네 번째 물건을 만들 때 이웃이 잃는 것",
       },
       {
         id: "two-costs",
-        title: "부품 1. 장부에 적히는 값과 실제로 드는 값이 갈라집니다",
+        title: "1. 비용 7과 비용 9는 어떻게 다를까?",
       },
       {
         id: "overproduction",
-        title: "부품 2. 갈라진 만큼 더 만들어집니다",
+        title: "2. 몇 개째부터 손해일까?",
       },
       {
         id: "pricing-in",
-        title: "부품 3. 빠진 몫을 값에 얹으면 다시 맞습니다",
+        title: "3. 한 개를 만들 때마다 2를 더 내면",
       },
       {
         id: "bargaining",
-        title: "부품 4. 값을 얹는 대신 권리를 정해 주고 맡길 수도 있습니다",
+        title: "4. 넷째를 만들 권리를 놓고 협상한다면",
       },
       {
         id: "boundary",
-        title: "상대를 특정할 수 없으면 두 길이 다 막힙니다",
+        title: "비용도 모르고 상대도 찾을 수 없다면",
       },
     ],
     component: () =>
@@ -36,32 +36,32 @@ export const marketFailureArticles: Article[] = [
   },
   {
     slug: "public-goods-and-commons",
-    title: "빼놓을 수 없으면 아무도 내지 않고, 줄어드는 것이면 너무 빨리 씁니다",
+    title: "가로등은 모자라고 호수에 배는 넘치는 이유",
     subcategory: "mf-commons",
     sections: [
       {
         id: "overview",
-        title: "앞 글의 두 길이 모두 닫히는 경우가 있습니다",
+        title: "가로등을 세우면 누가 돈을 낼까?",
       },
       {
         id: "vertical-sum",
-        title: "부품 1. 한 사람이 더 누려도 줄지 않으면 값을 세로로 더합니다",
+        title: "1. 같은 불빛을 세 사람이 누리면",
       },
       {
         id: "revelation",
-        title: "부품 2. 얼마나 원하는지 물어보면 참말할 이유가 없습니다",
+        title: "2. 얼마를 얻는지 물으면 그대로 답할까?",
       },
       {
         id: "congestion",
-        title: "부품 3. 줄어드는 것이면 반대쪽으로 어긋납니다",
+        title: "3. 호수에는 왜 배가 너무 많이 들어올까?",
       },
       {
         id: "excluding",
-        title: "부품 4. 빼놓을 수 있게 되어도 한 값으로는 비용을 못 채웁니다",
+        title: "4. 요금을 받으면 두 문제를 다 풀 수 있을까?",
       },
       {
         id: "boundary",
-        title: "얼마가 맞는지를 아는 것과 그것을 정하는 것은 다른 일입니다",
+        title: "가로등 둘과 배 네 척을 누가 정할까?",
       },
     ],
     component: () =>
@@ -69,32 +69,32 @@ export const marketFailureArticles: Article[] = [
   },
   {
     slug: "information-asymmetry",
-    title: "한쪽만 아는 것이 있으면 값이 평균을 말합니다",
+    title: "좋은 중고차가 시장에서 사라지는 이유",
     subcategory: "mf-information",
     sections: [
       {
         id: "overview",
-        title: "지금까지는 양쪽이 같은 것을 보고 있었습니다",
+        title: "차를 팔 사람만 품질을 안다면",
       },
       {
         id: "pooling",
-        title: "부품 1. 구별할 수 없으면 좋은 것과 나쁜 것이 같은 값에 팔립니다",
+        title: "1. 여섯 대의 차에 같은 가격을 부르면",
       },
       {
         id: "unravelling",
-        title: "부품 2. 그 값으로는 좋은 것부터 나오지 않습니다",
+        title: "2. 가격을 8까지 올리면 네 대가 팔릴까?",
       },
       {
         id: "signaling",
-        title: "부품 3. 아는 쪽이 값비싼 표시를 보내면 갈라집니다",
+        title: "3. 말로 구별하지 못하면 무엇을 보여 줄까?",
       },
       {
         id: "hidden-action",
-        title: "부품 4. 계약을 맺은 뒤에 행동이 바뀝니다",
+        title: "4. 계약한 뒤 조심할 이유가 달라지면",
       },
       {
         id: "boundary",
-        title: "가려내는 장치의 값을 세지 않으면 절반만 본 것입니다",
+        title: "구별하려고 쓴 비용까지 빼면",
       },
     ],
     component: () =>

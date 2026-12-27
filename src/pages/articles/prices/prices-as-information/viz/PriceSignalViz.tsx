@@ -4,10 +4,10 @@ import VizFrame from "@/components/viz/VizFrame";
 
 /** 본문 대응: sufficient 절의 ExplainedFormula — 개별 비교의 합이 전체 최적과 같다 */
 const SCENES = [
-  "재료값이 2씩 올랐습니다",
-  "값이 8이 됩니다",
-  "8을 못 내는 쪽이 물러납니다",
-  "아무도 전체를 계산하지 않았습니다",
+  "재료비가 2씩 올랐다",
+  "가격이 8로 오른다",
+  "최대 금액이 8 미만인 셋은 사지 않는다",
+  "각자의 선택을 더하면",
 ] as const;
 
 const WTP = [10, 9, 8, 7, 6, 5] as const;
@@ -40,18 +40,18 @@ export default function PriceSignalViz() {
   const price = s === 0 ? P_BEFORE : P_AFTER;
 
   const NOTES = [
-    `파는 쪽 여섯 모두 드는 값이 ${SHOCK}씩 올랐습니다. 사는 쪽은 이 사실을 모릅니다. 재료가 비싸진 것인지 다른 곳에서 더 급하게 쓰게 된 것인지도 알 수 없습니다.`,
-    `값이 ${P_BEFORE}에서 ${P_AFTER}로 움직입니다. 앞 글의 조정이 그대로 일어난 것이고, 사는 쪽이 받는 것은 이 숫자 하나뿐입니다.`,
-    `${P_AFTER}까지 낼 수 있던 사람까지만 남고 ${WTP[3]}과 ${WTP[4]}과 ${WTP[5]}인 셋이 물러납니다. 각자는 자기 숫자를 ${P_AFTER}과 견주었을 뿐이고 남의 사정은 여전히 모릅니다.`,
-    `쌍별 차이가 ${gainAfter(0)}, ${gainAfter(1)}, ${gainAfter(2)}, ${gainAfter(3)}이라 누적의 봉우리가 ${BEST_AFTER}이고 그 자리가 ${Q_AFTER}쌍입니다. 각자의 비교를 더한 수와 같습니다. 전체를 계산한 사람은 아무도 없습니다.`,
+    `판매자 여섯 명의 비용이 모두 ${SHOCK}씩 올랐다. 구매자는 이 사실을 모른다. 재료가 비싸졌는지 다른 곳에서 급히 쓸 일이 생겼는지도 알 수 없다.`,
+    `시장에서 가격을 조정한 결과 ${P_BEFORE}에서 ${P_AFTER}로 올랐다. 사는 사람이 새로 알게 된 숫자는 이 가격 하나다.`,
+    `${P_AFTER} 이상 낼 사람만 남는다. 최대 금액이 ${WTP[3]}인 한 명이 새로 빠지고 ${WTP[4]}과 ${WTP[5]}인 두 명은 전에도 사지 않았다. 각자 자기 한도를 ${P_AFTER}과 견줬을 뿐 남의 사정은 여전히 모른다.`,
+    `처음 네 쌍의 차이는 ${gainAfter(0)}, ${gainAfter(1)}, ${gainAfter(2)}, ${gainAfter(3)}다. 누적 이득은 ${BEST_AFTER}에서 가장 크다. 차이가 0인 거래를 포함하면 ${Q_AFTER}쌍까지 최대를 유지한다. 누구도 미리 전체를 계산하지 않았는데 각자 결정한 수량과 같다.`,
   ] as const;
 
   return (
     <VizFrame
       eyebrow="값 하나가 전달하는 것"
-      title="각자가 자기 숫자와 값을 견준 결과가 전체 최적과 같아집니다"
-      description="왜 값이 올랐는지 아무도 모르는 채로, 물러나야 할 사람이 정확히 물러납니다."
-      note="파는 쪽 전체에 같은 충격이 온 경우입니다. 한쪽에만 오거나 값이 정수로 떨어지지 않으면 이 그림이 덜 깔끔해집니다."
+      title="가격과 자기 숫자만 비교해도 같은 거래량이 나온다"
+      description="비용이 올랐다는 소식을 듣지 못한 구매자도 새 가격에 살지 정한다."
+      note="모든 판매자의 비용이 똑같이 오른다고 가정했다. 일부의 비용만 오르거나 가격이 정수가 아니면 이렇게 딱 맞아떨어지지 않을 수 있다."
     >
       <div
         id={scenes.playbackId}
@@ -112,7 +112,7 @@ export default function PriceSignalViz() {
                 WTP.map((w, i) =>
                   w >= price ? null : (
                     <text key={`x${i}`} x={X0 + i * COL + 18} y={52} fontSize={8} fill={MUTED} fillOpacity={0.6}>
-                      물러남
+                      구매 안 함
                     </text>
                   ),
                 )}
@@ -162,7 +162,7 @@ export default function PriceSignalViz() {
                       y={132}
                       fontSize={9.5}
                       fontWeight={700}
-                      fill={i + 1 === Q_AFTER ? ACCENT : MUTED}
+                      fill={cumAfter(i + 1) === BEST_AFTER ? ACCENT : MUTED}
                     >
                       {cumAfter(i + 1)}
                       {i + 1 === Q_AFTER ? " ←" : ""}
@@ -174,13 +174,13 @@ export default function PriceSignalViz() {
               <line x1={14} y1={148} x2={456} y2={148} stroke={MUTED} strokeWidth={0.75} strokeOpacity={0.4} />
               <text x={14} y={168} fontSize={9} fontWeight={700} fill={s >= 2 ? OK : MUTED}>
                 {s < 2
-                  ? "사는 쪽은 드는 값이 바뀐 것을 모릅니다"
-                  : `각자의 비교를 더하면 ${Q_AFTER}명이 남습니다`}
+                  ? "구매자는 비용 변화를 모른다"
+                  : `새 가격에 살 사람은 ${Q_AFTER}명이다`}
               </text>
               <text x={14} y={188} fontSize={9} fontWeight={700} fill={s === 3 ? ACCENT : MUTED}>
                 {s === 3
-                  ? `누적이 가장 큰 자리도 ${Q_AFTER}쌍이고 그때 ${BEST_AFTER}입니다 · 두 수가 같습니다`
-                  : "왜 올랐는지는 아무도 알려 주지 않았습니다"}
+                  ? `${Q_AFTER}쌍까지 누적 최댓값 ${BEST_AFTER}을 유지한다`
+                  : "가격이 오른 원인은 알려 주지 않았다"}
               </text>
             </svg>
           </div>

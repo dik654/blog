@@ -14,16 +14,16 @@ const C = {
 
 const STEPS = [
   {
-    label: "1 · ECDH는 둘만 같은 33-byte 공유점을 만듭니다",
-    body: "Alice의 이번 handshake용 ephemeral private key와 Bob ENR의 static public key를 곱합니다. geth v1.17.8은 결과 curve point를 33-byte compressed public-key 형식으로 HKDF에 넘깁니다.",
+    label: "1 · 두 노드가 같은 33바이트 공유점을 얻는다",
+    body: "Alice는 이번에 만든 임시 개인 키와 Bob의 ENR에 담긴 고정 공개 키로 ECDH를 계산한다. Geth v1.17.8은 결과로 얻은 곡선 위의 점을 33바이트 공개 키 형식으로 압축해 HKDF에 넘긴다.",
   },
   {
-    label: "2 · HKDF는 상대·방향·challenge를 key에 묶습니다",
-    body: "Challenge-data가 salt이고, 고정 label 뒤에 Alice ID와 Bob ID를 순서대로 붙인 값이 info입니다. 32-byte 출력의 앞 16B는 initiator key, 뒤 16B는 recipient key입니다.",
+    label: "2 · HKDF로 두 방향의 키를 나눈다",
+    body: "확인 요청의 데이터가 salt다. 고정 문자열에 Alice와 Bob의 ID를 차례로 붙인 값이 info다. 출력 32바이트의 앞 16바이트는 요청자 키, 뒤 16바이트는 응답자 키다.",
   },
   {
-    label: "3 · AES-GCM은 body를 숨기고 header 변조도 잡습니다",
-    body: "12-byte nonce와 방향별 key로 message를 암호화합니다. masking IV와 unmasked header는 AAD라서 암호문은 아니지만 GCM tag 검증 대상입니다. ciphertext는 plaintext보다 16B 깁니다.",
+    label: "3 · AES-GCM으로 본문을 숨기고 헤더도 검증한다",
+    body: "방향별 키와 12바이트 일회용 값으로 메시지를 암호화한다. 마스킹 IV와 가리기 전 헤더도 추가 인증 데이터로 태그 검증에 포함한다. 암호문은 평문보다 16바이트 길다.",
   },
 ];
 
@@ -278,7 +278,7 @@ export default function SessionKeyViz() {
                 fontSize={9}
                 fill={C.muted}
               >
-                Bob은 같은 두 조각을 읽기·쓰기 방향만 뒤집어 저장합니다
+                Bob은 두 부분의 읽기와 쓰기 역할을 바꿔 저장한다
               </text>
             </>
           )}
@@ -319,7 +319,7 @@ export default function SessionKeyViz() {
               />
               <Card
                 y={212}
-                title="AAD · 보이지만 변조는 못 함"
+                title="추가 인증 데이터(AAD)"
                 lines={["masking IV + unmasked static header + authdata"]}
                 color={C.hkdf}
               />
@@ -348,7 +348,7 @@ export default function SessionKeyViz() {
                 fontSize={9}
                 fill={C.muted}
               >
-                tag 확인 전에는 message와 session을 신뢰하지 않습니다
+                태그를 확인한 뒤에 메시지와 세션을 받아들인다
               </text>
             </>
           )}

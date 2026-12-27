@@ -4,7 +4,7 @@ import SceneShell from "./SceneShell";
  * 본문 대응: #geth-defense 재검증 두 문단 — 목록별 다음 실행 시점은 [0, interval)에서 무작위,
  * 그때 목록의 노드 하나를 무작위 선택. 실패하면 livenessChecks = floor(checks ÷ 3), 0 이하면 삭제.
  * 응답하면 +1, endpoint가 그대로인 검증된 node는 slow 목록으로.
- * 첫 장면의 실행 시점·선택된 노드, 노드 이름과 목록 위치는 가정입니다.
+ * 첫 장면의 시점과 노드, 이름과 목록 위치는 예시다.
  */
 const FAST = "#d97706";
 const SLOW = "#4f46e5";
@@ -54,7 +54,7 @@ const COUNTER_SCENES: readonly CounterScene[] = [
   {
     label: "X(checks 6) 실패",
     summary: "floor(6 ÷ 3) = 2 → 유지",
-    note: "X는 그동안 여섯 번 확인된 entry입니다. 이번 PING에 실패하면 장부가 3으로 나눈 정수값 2가 됩니다. 0보다 크므로 삭제하지 않고 fast 목록으로 옮겨 더 빨리 다시 확인합니다.",
+    note: "X의 누적 확인 값은 6이다. 이번 PING에 실패하면 3으로 나눈 몫인 2가 된다. 0보다 크므로 삭제하지 않고 fast 목록으로 옮겨 더 빨리 다시 확인한다.",
     name: "X",
     before: 6,
     after: 2,
@@ -69,7 +69,7 @@ const COUNTER_SCENES: readonly CounterScene[] = [
   {
     label: "X 한 번 더 실패",
     summary: "floor(2 ÷ 3) = 0 → 삭제",
-    note: "두 번째 연속 실패에서 장부가 0이 되어 X는 버킷에서 빠집니다. 같은 버킷에 replacement가 있으면 그중 하나가 무작위로 승격합니다.",
+    note: "연속 두 번째 실패에서 값이 0이 되면 X는 버킷에서 빠진다. 같은 버킷에 대기 후보가 있다면 그중 하나를 무작위로 골라 올린다.",
     name: "X",
     before: 2,
     after: 0,
@@ -84,7 +84,7 @@ const COUNTER_SCENES: readonly CounterScene[] = [
   {
     label: "Y(checks 1) 실패",
     summary: "floor(1 ÷ 3) = 0 → 삭제",
-    note: "한 번만 확인된 Y는 첫 실패만으로 장부가 0이 됩니다. X와 같은 실패 한 번이어도 쌓인 이력에 따라 결과가 갈립니다.",
+    note: "한 번만 확인한 Y는 한 번 실패해도 0이 된다. 첫 실패 때 X와 Y의 결과가 다른 이유는 누적 확인 값이 다르기 때문이다.",
     name: "Y",
     before: 1,
     after: 0,
@@ -99,7 +99,7 @@ const COUNTER_SCENES: readonly CounterScene[] = [
   {
     label: "X가 응답하면 +1",
     summary: "2 + 1 = 3 → slow 목록",
-    note: "첫 실패 뒤의 X(장부 2)가 다음 PING에 응답했다면 장부는 3이 됩니다. Endpoint가 바뀌지 않은 검증된 node이므로 slow 목록으로 돌아갑니다. Endpoint sequence가 높아졌다면 새 ENR을 요청합니다.",
+    note: "첫 실패로 확인 값이 2가 된 X가 다음 PING에 응답하면 값이 3으로 오른다. 접속 주소가 그대로인 검증된 노드는 slow 목록으로 돌아간다. 기록의 일련번호가 커졌으면 새 ENR을 요청한다.",
     name: "X",
     before: 2,
     after: 3,
@@ -117,7 +117,7 @@ const SCENES = [
   {
     label: "무작위 PING 시점",
     summary: "fast 간격 < 3초 · slow 간격 < 9초",
-    note: "각 점이 PING 한 번입니다. 목록별 다음 실행 시점을 [0, interval)에서 무작위로 잡고, 그때 목록에서 노드 하나를 무작위로 고릅니다. 그래서 a가 검사되는 간격은 3.2초, 9.6초처럼 들쭉날쭉하고 ‘3초마다 a를 검사’하지 않습니다.",
+    note: "점 하나가 PING 한 번이다. 다음 실행까지의 시간을 목록별로 [0, interval)에서 무작위로 고른다. 그때 검사할 노드도 무작위로 정한다. 그래서 a를 확인하는 간격은 3.2초, 9.6초처럼 달라진다.",
   },
   ...COUNTER_SCENES.map(({ label, summary, note }) => ({ label, summary, note })),
 ] as const;
@@ -243,7 +243,7 @@ function Counter({ scene }: { scene: CounterScene }) {
         </g>
       ))}
       <text x={14} y={210} fontSize={12} fill={scene.removed ? FAIL : MUTED}>
-        {scene.removed ? `${scene.removed}는 두 목록과 버킷에서 빠집니다` : "노드 이름과 목록 위치는 가정입니다"}
+        {scene.removed ? `${scene.removed}는 두 목록과 버킷에서 빠진다` : "노드 이름과 목록 위치는 가정이다"}
       </text>
     </g>
   );
@@ -253,9 +253,9 @@ export default function RevalidationViz() {
   return (
     <SceneShell
       eyebrow="geth v1.17.10 재검증"
-      title="PING 시점은 목록마다 무작위이고, 실패는 장부를 3으로 나눕니다"
-      description="livenessChecks는 entry마다 쌓인 확인 횟수 장부입니다. 첫 장면은 시간축 위의 PING, 나머지는 한 entry의 장부와 그 entry가 놓인 목록(fast·slow)을 봅니다."
-      note="실제 PING timeout과 packet loss 확률은 넣지 않았습니다. 일시적인 지연도 실패로 보일 수 있습니다."
+      title="PING에 실패하면 누적 확인 값을 3으로 나눈다"
+      description="livenessChecks는 연락처별로 쌓인 확인 값이다. 첫 장면에서는 무작위로 고른 PING 시점을 살핀다. 다음 장면부터는 연락처 하나의 확인 값과 그 연락처가 속한 목록(fast·slow)을 따라간다."
+      note="실제 PING의 시간 초과와 패킷 손실 확률은 넣지 않았다. 일시적인 지연도 실패로 보일 수 있다."
       ariaLabel="fast와 slow 목록의 무작위 PING 시점과 livenessChecks 장부가 실패와 응답에 따라 바뀌는 과정"
       scenes={SCENES}
       render={(active) => (

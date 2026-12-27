@@ -1,3 +1,9 @@
+import { P2P_ARTICLE_FLOW } from "./p2p-articles.ts";
+import { BANKING_ARTICLE_FLOW } from "./banking-articles.ts";
+import { MONEY_ARTICLE_FLOW } from "./money-articles.ts";
+import { MARKET_FAILURE_ARTICLE_FLOW } from "./market-failure-articles.ts";
+import { PRICES_ARTICLE_FLOW } from "./prices-articles.ts";
+import { SCARCITY_ARTICLE_FLOW } from "./scarcity-articles.ts";
 import { SAAS_ARTICLE_FLOW } from "./saas-articles.ts";
 import { AI_ARTICLE_FLOW, type ArticleFlowEntry } from "./ai-articles.ts";
 import { CLOUD_ARTICLE_FLOW } from "./cloud-articles.ts";
@@ -17,4 +23,10 @@ export const ARTICLE_FLOWS: Readonly<Record<string, Readonly<Record<string, Arti
   devices: DEVICES_ARTICLE_FLOW,
   embedded: EMBEDDED_ARTICLE_FLOW,
   saas: SAAS_ARTICLE_FLOW,
+  scarcity: SCARCITY_ARTICLE_FLOW,
+  prices: PRICES_ARTICLE_FLOW,
+  "market-failure": MARKET_FAILURE_ARTICLE_FLOW,
+  money: MONEY_ARTICLE_FLOW,
+  banking: BANKING_ARTICLE_FLOW,
+  p2p: P2P_ARTICLE_FLOW,
 };

@@ -1,7 +1,7 @@
 import SceneShell from "./SceneShell";
 
 /**
- * 본문 대응: #routing — "가까운 구간 하나는 좁은 ID 범위를, 먼 구간 하나는 넓은 ID 범위를 대표합니다."
+ * #xor-distance에서 가장 높은 1의 위치에 따라 구간의 폭이 달라지는 과정을 보여 준다.
  * 8-bit toy network, S=10110100₂=180. LogDist k 구간 = XOR 값이 2^(k−1) 이상 2^k 미만인 ID.
  * S 기준으로 계산하면 LD8 0–127(128), LD7 192–255(64), LD6 128–159(32), LD5 160–175(16),
  * LD4 184–191(8), LD3 176–179(4), LD2 182–183(2), LD1 181(1). 합계 255 + 자기 자신 1 = 256.
@@ -24,25 +24,25 @@ const SCENES = [
     label: "먼 절반은 구간 하나",
     summary: "LD8 · 0–127 · 128개",
     show: [8],
-    note: "S=10110100과 첫 bit부터 다른 ID는 XOR의 가장 높은 1이 위치 7이라 모두 LogDist 8입니다. ID 256개의 절반인 128개가 구간 하나로 묶이고, P3(52)도 여기 있습니다.",
+    note: "S=10110100과 첫 비트부터 다르면 XOR 결과에서 맨 왼쪽 1이 7번 자리에 온다. ID 256개 중 절반인 128개가 LogDist 8에 속한다. P3(52)도 그중 하나다.",
   },
   {
     label: "가까워질수록 절반씩 좁아짐",
     summary: "LD7 64개 · LD6 32개 · LD5 16개",
     show: [7, 6, 5],
-    note: "S와 같은 앞자리가 한 bit 길어질 때마다 구간의 ID 수가 절반이 됩니다. LD7은 192–255(P4 포함), LD6은 128–159, LD5는 160–175입니다.",
+    note: "S와 앞에서부터 일치하는 비트가 하나 늘 때마다 구간에 속하는 ID 수는 절반으로 줄어든다. LD7은 P4를 포함한 192–255, LD6은 128–159, LD5는 160–175다.",
   },
   {
     label: "S 바로 옆은 아주 좁은 구간",
     summary: "LD4 8 · LD3 4 · LD2 2 · LD1 1개",
     show: [4, 3, 2, 1],
-    note: "아래 줄은 176–191 확대입니다. P1·N188·N189·N190은 모두 LD4(184–191), P2(182)는 LD2이고 181은 혼자 LD1입니다.",
+    note: "아래에는 176–191을 확대했다. P1·N188·N189·N190은 모두 LD4(184–191)에 있다. P2(182)는 LD2에 있고 181은 혼자 LD1에 있다.",
   },
   {
     label: "구간 8개가 ID 255개를 나눔",
     summary: "1+2+4+…+128 = 255",
     show: [8, 7, 6, 5, 4, 3, 2, 1],
-    note: "LogDist k 구간은 XOR 값이 2ᵏ⁻¹ 이상 2ᵏ 미만이라 ID 2ᵏ⁻¹개를 덮습니다. 구간마다 연락처 몇 개만 보관하므로 가까운 방향은 좁게, 먼 방향은 넓게 묶인 표본이 남습니다.",
+    note: "LogDist k인 구간의 XOR 거리는 2ᵏ⁻¹ 이상 2ᵏ 미만이다. 따라서 ID가 2ᵏ⁻¹개 들어간다. 가까운 쪽은 좁게, 먼 쪽은 넓게 묶어 구간마다 몇 개씩 연락처를 남긴다.",
   },
 ] as const;
 
@@ -61,7 +61,7 @@ const CELL = SPAN / 16;
 const zx = (id: number) => L + (id - Z0) * CELL;
 const Z_Y = 124;
 const Z_H = 24;
-/** 확대 줄 아래 이름표의 높이 단: 이웃한 N188·N189·N190이 겹치지 않게 번갈아 둡니다. */
+/** 이웃한 N188·N189·N190이 겹치지 않도록 이름표의 높이를 번갈아 둔다. */
 const PEER_TIER: Record<number, number> = { 182: 0, 185: 0, 188: 0, 189: 1, 190: 0 };
 
 const ldOf = (id: number) => REGIONS.find((r) => id >= r.start && id <= r.end)?.ld ?? 0;
@@ -70,8 +70,8 @@ export default function LogDistRangeViz() {
   return (
     <SceneShell
       eyebrow="거리 구간의 폭"
-      title="LogDist 구간은 S에서 멀어질수록 두 배씩 넓어집니다"
-      description="8-bit toy network의 ID 0–255를 한 줄로 놓고 S=180 기준 LogDist 구간을 칠했습니다. 칸 폭은 XOR 거리 식에서 계산한 ID 개수이며, 구간마다 보관하는 연락처 수 k와는 다른 값입니다."
+      title="한 구간씩 멀어질 때마다 ID 수가 두 배로 늘어난다"
+      description="8비트 ID 0–255에서 S=180을 기준으로 구간을 나눴다. 칸이 넓을수록 그 구간에 속하는 ID가 많다. 실제로 보관하는 연락처의 수는 별도로 k개까지로 제한한다."
       ariaLabel="S=180 기준 LogDist 1부터 8까지 구간이 덮는 ID 범위"
       scenes={SCENES}
       render={(active) => {

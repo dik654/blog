@@ -7,9 +7,9 @@ import SceneShell, { type ShellScene } from "./SceneShell";
  * 어느 쪽도 특정 시스템의 현행 부도 규칙이 아니다.
  */
 const SCENES: readonly ShellScene[] = [
-  { label: "가정 1: 순액 의무만 남음", summary: "A −10 · B 0 · C +10", note: "유효한 순액 의무가 A의 10만 남는다고 가정한 경우입니다. B의 순포지션은 0이므로 B가 새로 낼 돈은 없습니다. C의 +10은 받을 몫을 계산한 값입니다." },
-  { label: "가정 2: A의 지시를 뺌", summary: "①②⑤⑥ 네 건 제거", note: "이번에는 A가 실패하면 관련 지시를 제거하고 다시 계산한다고 가정합니다. 점선이 A가 들어간 네 건입니다. 특정 시스템의 현행 부도 규칙을 설명하는 예가 아닙니다." },
-  { label: "가정 2: 다시 계산", summary: "B −10 · C +10", note: "남은 ③과 ④만 계산하면 B는 30을 보내고 20을 받으므로 10을 내야 합니다. 원래 순포지션 0이던 B에게 새 자금 수요가 생깁니다." },
+  { label: "가정 1: 순액 의무만 남음", summary: "A −10 · B 0 · C +10", note: "유효한 순액 의무가 A의 10만 남는다고 가정한 경우이다. B의 순포지션은 0이므로 B가 새로 낼 돈은 없다. C의 +10은 받을 몫을 계산한 값이다." },
+  { label: "가정 2: A의 지시를 뺌", summary: "①②⑤⑥ 네 건 제거", note: "이번에는 A가 실패하면 관련 지시를 제거하고 다시 계산한다고 가정한다. 점선이 A가 들어간 네 건이다. 특정 시스템의 현행 부도 규칙을 설명하는 예가 아니다." },
+  { label: "가정 2: 다시 계산", summary: "B −10 · C +10", note: "남은 ③과 ④만 계산하면 B는 30을 보내고 20을 받으므로 10을 내야 한다. 원래 순포지션 0이던 B에게 새 자금 수요가 생긴다." },
 ];
 
 const R = 22;
@@ -38,7 +38,7 @@ const EDGES: readonly Edge[] = [
 
 const NET_EDGE: Edge = { no: "", from: "A", to: "C", amount: 10 };
 
-/** 두 은행 사이의 화살표 하나. 방향별로 진행 방향의 오른쪽으로 비켜 그려 왕복 화살표가 겹치지 않습니다. */
+/** 두 은행 사이의 화살표 하나. 방향별로 진행 방향의 오른쪽으로 비켜 그려 왕복 화살표가 겹치지 않는다. */
 function Arrow({ edge, removed, label }: { edge: Edge; removed: boolean; label: string }) {
   const p = NODES[edge.from];
   const q = NODES[edge.to];
@@ -56,7 +56,7 @@ function Arrow({ edge, removed, label }: { edge: Edge; removed: boolean; label: 
   const y2 = q.y - uy * (R + 4) + ny * off;
   const color = removed ? "#94a3b8" : "#2563eb";
   const head = `${x2},${y2} ${x2 - ux * 8 + nx * 4},${y2 - uy * 8 + ny * 4} ${x2 - ux * 8 - nx * 4},${y2 - uy * 8 - ny * 4}`;
-  // 대각선 화살표는 가로로 긴 글자가 선에 닿지 않도록 더 멀리 띄웁니다.
+  // 대각선 화살표는 가로로 긴 글자가 선에 닿지 않도록 더 멀리 띄운다.
   const gap = 12 + 16 * Math.abs(nx);
   const mx = (x1 + x2) / 2 + nx * gap;
   const my = (y1 + y2) / 2 + ny * gap + 4;
@@ -93,8 +93,8 @@ export default function UnwindViz() {
   return (
     <SceneShell
       eyebrow="부도 처리 규칙"
-      title="A가 실패했을 때 어떤 규칙을 쓰느냐에 따라 B의 몫이 달라집니다"
-      description="원은 은행, 화살표는 지시, 숫자는 억 원입니다. 은행 옆 숫자는 순포지션(받은 합 − 보낸 합)입니다. 두 규칙 모두 설명을 위한 가정입니다."
+      title="A가 지급하지 못하면 B가 낼 돈은 어떻게 달라질까?"
+      description="원은 은행, 화살표는 지시, 숫자는 억 원이다. 은행 옆 숫자는 순포지션(받은 합 − 보낸 합)이다. 두 규칙 모두 설명을 위한 가정이다."
       ariaLabel="부도 처리 가정에 따른 세 은행의 순포지션 변화"
       scenes={SCENES}
       render={(active) => (

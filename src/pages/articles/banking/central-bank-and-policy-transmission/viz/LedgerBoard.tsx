@@ -1,4 +1,4 @@
-/** 장부 변화 표. 계정마다 자산·부채 양쪽에 이 거래가 만든 변화만 적습니다. */
+/** 장부 변화 표. 계정마다 자산·부채 양쪽에 이 거래가 만든 변화만 적는다. */
 export interface LedgerAccount {
   name: string;
   assets: readonly string[];

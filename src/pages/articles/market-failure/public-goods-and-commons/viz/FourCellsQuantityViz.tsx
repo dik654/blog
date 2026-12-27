@@ -54,9 +54,9 @@ export default function FourCellsQuantityViz() {
   return (
     <VizFrame
       eyebrow="네 칸의 어긋남"
-      title="두 질문이 네 칸을 만들고 칸마다 어긋나는 방향이 다릅니다"
-      description="가로는 내지 않은 사람을 빼놓을 수 있는지, 세로는 한 사람이 더 쓰면 남의 몫이 주는지입니다. 점은 이 글의 예에 나온 가로등 개수, 배 척수, 사람 수입니다."
-      note="빵과 커피 칸은 앞 네 글의 계산이라 이 글의 숫자가 없습니다."
+      title="두 질문으로 나눈 네 칸에서 수량은 어떻게 달라질까?"
+      description="가로로는 돈을 내지 않은 사람을 빼놓을 수 있는지, 세로로는 한 사람이 더 쓰면 남의 몫이 줄어드는지 구분했다. 점은 예에서 나온 가로등과 배, 사람의 수다."
+      note="빵과 커피는 앞 네 글의 계산을 따르므로 여기서 따로 숫자를 붙이지 않았다."
     >
       <div role="img" aria-label="빼놓을 수 있는지와 남의 몫이 주는지로 나눈 네 칸과 칸별 수량 어긋남" className="min-w-0">
         <div className="grid grid-cols-2 gap-2 sm:gap-3">
@@ -65,7 +65,7 @@ export default function FourCellsQuantityViz() {
 
           <p className="col-span-2 border-t border-border pt-1.5 text-xs font-bold text-muted-foreground">남의 몫이 줌</p>
           <Cell goods="빵·커피" verdict="어긋나지 않음 · 값이 수량을 봉우리에서 멈춤">
-            <p className="mt-1.5 text-xs leading-5 text-muted-foreground">앞 네 글의 계산이 그대로 통합니다</p>
+            <p className="mt-1.5 text-xs leading-5 text-muted-foreground">앞 네 글에서처럼 계산한다</p>
           </Cell>
           <Cell goods="호수" verdict="너무 많이 들어옴">
             <Tally name="맞는 척수 4" on={4} />

@@ -1,11 +1,11 @@
 import SceneShell from "./SceneShell";
 
 /**
- * 본문 대응: #findnode — FINDNODE는 target x가 아니라 Bob 기준 거리 d를 보냅니다.
+ * #findnode에서 Bob 기준의 로그 거리를 계산한다.
  * 8-bit 장난감 ID(가정): Bob 1011 0010, x 1001 0111 → XOR 0010 0101 → d = 6.
  * log distance = XOR 값에서 가장 높은 1의 자리(맨 오른쪽 bit를 1번), 같은 ID면 0.
  * Bob 선반(가정): 8 {0110 0101, 0001 1010}, 7 {1101 0011}, 6 {1000 1100, 1001 0001, 1001 1110},
- * 5 {1010 0000}, 4 {1011 1001}. 각 ID와 Bob의 XOR로 다시 계산해 확인했습니다.
+ * 5 {1010 0000}, 4 {1011 1001}. 각 ID와 Bob의 XOR로 확인했다.
  */
 const BOB = "10110010";
 const TARGET = "10010111";
@@ -26,29 +26,29 @@ const RETURNED: readonly string[] = ["10001100", "10010001", "10011110", "101000
 
 const SCENES = [
   {
-    label: "ID를 bit로 놓기",
-    summary: "Bob · target x (8-bit 가정)",
-    note: "실제 node ID는 훨씬 긴 bit열이지만, 여기서는 8 bit로 줄인 가상의 ID를 씁니다(가정). Alice가 찾고 싶은 것은 target x 근처의 node이고, 질문을 받는 쪽은 Bob입니다.",
+    label: "ID를 비트별로 표시한다",
+    summary: "Bob과 목표 x의 8비트 ID 예시",
+    note: "Alice는 목표 x 근처의 노드를 Bob에게 묻는다. 실제 노드 ID는 훨씬 길지만 예시에서는 8비트로 줄였다.",
   },
   {
     label: "XOR 거리 계산",
     summary: `x ⊕ Bob → d = ${D}`,
-    note: "두 ID를 bit마다 비교해 다르면 1, 같으면 0을 적은 것이 XOR입니다. Log distance는 그 결과에서 가장 높은 1이 있는 자리 번호입니다(맨 오른쪽을 1번, 같은 ID면 0). 여기서는 6번 자리가 가장 높은 1이므로 d = 6입니다.",
+    note: "같은 자리의 두 비트가 다르면 1, 같으면 0을 쓰는 연산이 XOR이다. 오른쪽 끝을 1번으로 세면 맨 왼쪽 1의 자리가 로그 거리다. 여기서는 6번이므로 d = 6이다. 두 ID가 같으면 0이다.",
   },
   {
-    label: "Bob의 거리 선반",
+    label: "Bob의 거리 구간",
     summary: `FINDNODE [${D}] · x는 보내지 않음`,
-    note: "Bob은 자기 ID에서 거리가 같은 node끼리 한 칸(bucket)에 모아 둡니다. Alice는 x를 보내지 않고 [6] 또는 인접 거리 목록을 보냅니다. Bob은 “내 ID에서 거리 6인 칸의 ENR를 달라”는 요청만 받습니다. 칸에 든 node는 예시입니다(가정).",
+    note: "Bob은 자신의 ID에서 거리가 같은 노드를 한 버킷에 모은다. Alice는 [6]이나 인접한 거리 목록을 보낸다. Bob은 목표 x를 몰라도 자기 ID에서 거리가 6인 칸의 ENR을 고를 수 있다. 칸의 노드는 예시다.",
   },
   {
-    label: "받은 ENR 다시 재기",
+    label: "받은 ENR의 거리 재확인",
     summary: "Bob 기준 거리 ≠ 6 → 받지 않음",
-    note: "Alice는 받은 ENR마다 Bob ID와의 거리를 다시 계산합니다. 서명이 맞아도 요청한 거리와 다르면 이 FINDNODE의 결과로 받지 않습니다. 네 번째 record는 그런 경우를 보이려고 넣은 가정입니다.",
+    note: "Alice는 받은 기록마다 Bob의 ID에서 거리를 다시 잰다. 서명이 맞아도 요청한 거리와 다르면 결과에서 뺀다. 네 번째 기록은 이 경우를 보여 주는 예다.",
   },
   {
     label: "거리 0",
     summary: "FINDNODE [0] → Bob 자신의 ENR",
-    note: "Distance 0만 특수값입니다. 같은 ID와의 거리만 0이므로, [0]은 Bob 자신의 현재 ENR를 달라는 요청이 됩니다.",
+    note: "같은 ID까지의 거리만 0이다. 따라서 [0]은 Bob 자신의 현재 ENR을 달라는 요청이다.",
   },
 ] as const;
 
@@ -87,9 +87,9 @@ export default function DistanceShelfViz() {
   return (
     <SceneShell
       eyebrow="FINDNODE 거리"
-      title="Alice는 target을 보내지 않고, Bob에게서 잰 거리 번호만 보냅니다"
-      description="ID는 8 bit로 줄인 가상의 값입니다(가정). Bob이 아는 node들은 Bob ID에서 잰 거리마다 한 칸씩 나뉘어 있습니다."
-      ariaLabel="target과 Bob ID의 XOR 거리로 거리 번호를 고르고 Bob의 해당 칸을 요청하는 과정"
+      title="Alice는 Bob에게서 잰 거리를 보낸다"
+      description="예시에서는 ID를 8비트로 줄였다. Bob이 아는 노드들을 Bob의 ID에서 잰 거리마다 한 칸씩 나눴다."
+      ariaLabel="목표와 Bob의 ID 사이에서 로그 거리를 구하고 해당 구간을 요청하는 과정"
       scenes={SCENES}
       render={(active) => {
         const bitScene = active <= 1;
@@ -115,7 +115,7 @@ export default function DistanceShelfViz() {
                   <g>
                     <text x={180} y={130} textAnchor="middle" fontSize={10.5} fill={INK}>Alice가 찾고 싶은 곳: target x 근처</text>
                     <text x={180} y={152} textAnchor="middle" fontSize={10.5} fill={INK}>질문을 받는 곳: Bob</text>
-                    <text x={180} y={190} textAnchor="middle" fontSize={9.5} fill={MUTED}>실제 node ID는 8 bit보다 훨씬 깁니다</text>
+                    <text x={180} y={190} textAnchor="middle" fontSize={9.5} fill={MUTED}>실제 노드 ID는 8비트보다 훨씬 길다</text>
                   </g>
                 )}
               </g>

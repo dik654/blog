@@ -1,4 +1,4 @@
-/** 장부 한 칸. 값이 바뀌면 전→후와 증감을 글자로 함께 적어 색 없이도 읽힙니다. */
+/** 장부 한 칸. 값이 바뀌면 전→후와 증감을 글자로 함께 적어 색 없이도 읽힌다. */
 export default function LedgerCell({ name, before, after }: { name: string; before: number; after: number }) {
   const delta = after - before;
   return (

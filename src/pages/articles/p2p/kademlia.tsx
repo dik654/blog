@@ -1,3 +1,5 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { LD4_WAIT, LD4_CHECK } from "./kademlia/viz/sectionHeads.shorts";
 import { Link } from "react-router-dom";
 import AlgorithmBlock from "@/components/ui/algorithm-block";
 import { CitationBlock } from "@/components/ui/citation";
@@ -12,59 +14,51 @@ export default function KademliaArticle() {
     <>
       <section id="overview" className="mb-16 scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Kademlia는 전체 주소록 대신 여러 거리 규모의 연락처 표본을 보관합니다
+          주소록에 누구의 연락처를 남길까?
         </h2>
-        <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <p className="text-lg leading-8">
-            <strong>
-              모든 node를 기억할 수 없으므로, 내 ID와 가까운 구간은 좁게 나누고
-              먼 구간은 넓게 묶어 각 구간의 연락처 몇 개만 보관합니다.
-            </strong>{" "}
-            조회할 때는 이 표본에서 target ID에 더 가까운 연락처를 다음 후보로
-            얻습니다.
-          </p>
-          <p>
-            이 글에서는 8-bit toy network 하나를 끝까지 씁니다. 내 ID
-            <code>S=10110100₂=180</code>이고, P1은 <code>185</code>, P2는
-            <code>182</code>, P4는 <code>244</code>, P3은 <code>52</code>입니다.
-            P1이 속한 LogDist 4 bucket은 설명용 <code>k=3</code>으로 두고,
-            P1·N188·N189가 live, N190이 새 후보인 상황을 추적합니다.
-          </p>
-          <p>
-            여기서는 XOR 거리, bucket 표본, live/replacement 수명만 다룹니다.
-            α개 병렬 질의와 shortlist 종료 규칙은 다음 글인{" "}
-            <Link to="/cs/p2p/kad-lookup">Kademlia 반복 탐색</Link>이
-            소유합니다.
-          </p>
-        </div>
         <div className="not-prose my-8">
           <XORDistanceViz />
         </div>
+        <div className="prose prose-neutral max-w-none dark:prose-invert">
+          <p className="text-lg leading-8">
+            <strong>
+              파일 한 조각을 찾을 때 누구에게 먼저 물어볼까? 카뎀리아(Kademlia)는 내 ID와 가까운 구간은 좁게, 먼 구간은 넓게 나누고 구간마다 노드 몇 개의 연락처만 남긴다.
+            </strong>{" "}
+            네트워크에 참여하는 컴퓨터를 노드라고 한다. 각 노드에는 고유한 번호인 ID가 있다. 모든 노드의 주소를 몰라도 아는 노드에 물어보면 목표 ID에 더 가까운 후보를 찾을 수 있다.
+          </p>
+          <p>
+            예를 들어 0과 1을 여덟 자리로 늘어놓은 8비트 ID를 쓰는 작은 네트워크를 보자. 내 ID는 <code>S=10110100₂=180</code>이다. 다른 노드의 ID는 P1이 <code>185</code>, P2가 <code>182</code>, P4가 <code>244</code>, P3이 <code>52</code>다. P1이 속한 거리 구간(LogDist 4)의 연락처 목록을 버킷이라고 한다. 이 예에서는 버킷에 연락처를 세 개(<code>k=3</code>)까지 담는다. 이미 P1·N188·N189가 있는데 N190을 새로 발견하면 누가 남을까?
+          </p>
+          <p>
+            두 ID의 다른 자리를 찾는 연산(XOR)으로 거리를 계산하고, 버킷에 있는 연락처와 대기 중인 후보가 언제 자리를 바꾸는지 살펴본다. 후보 α개에 동시에 물어보고 언제 탐색을 끝낼지는 다음 글인{" "}
+            <Link to="/cs/p2p/kad-lookup">Kademlia 반복 탐색</Link>에서 다룬다.
+          </p>
+        </div>
         <ExplainedFormula
-          question="S와 P1 사이의 논리 거리를 어떻게 계산할까요?"
-          idea="같은 bit 위치끼리 XOR해, 같은 bit는 0이고 다른 bit는 1인 결과를 부호 없는 정수로 읽습니다."
+          question="S에서 P1까지의 거리는 얼마일까?"
+          idea="두 ID에서 같은 자리의 비트가 같으면 0, 다르면 1을 쓴다. 이렇게 얻은 이진수를 부호 없는 정수로 읽는다."
           formula={String.raw`d(x,y)=x\oplus y`}
           annotatedFormula={String.raw`\underbrace{d(x,y)}_{\text{ID 공간의 논리 거리}}=\underbrace{x\oplus y}_{\text{다른 bit만 1인 정수}}`}
           operations={[
             {
               expression: String.raw`x\oplus y`,
               annotation: [
-                "S 10110100과 P1 10111001을 같은 자리끼리 비교합니다",
-                "결과는 00001101입니다",
+                "S의 10110100과 P1의 10111001을 같은 자리끼리 비교한다",
+                "서로 다른 자리에만 1을 쓰면 00001101이 된다",
               ],
             },
             {
               expression: String.raw`00001101_2`,
               annotation: [
-                "8+4+1을 더해 십진수 13으로 읽습니다",
-                "이 값이 S에서 P1까지의 XOR distance입니다",
+                "1이 있는 자리의 값 8+4+1을 더하면 13이다",
+                "S에서 P1까지의 XOR 거리가 13이라는 뜻이다",
               ],
             },
             {
               expression: String.raw`d(x,y)`,
               annotation: [
-                "같은 target을 기준으로 후보를 정렬할 때 씁니다",
-                "RTT·지리 거리·신뢰 점수는 아닙니다",
+                "같은 목표 ID까지의 거리로 후보의 순서를 정한다",
+                "왕복 시간(RTT), 지리적 거리, 신뢰 점수는 이 값으로 알 수 없다",
               ],
             },
           ]}
@@ -72,24 +66,24 @@ export default function KademliaArticle() {
             {
               symbol: "x,y",
               name: "Fixed-length IDs",
-              description: "길이와 byte order가 같은 node ID 또는 key입니다.",
+              description: "길이와 바이트 순서가 같은 노드 ID 또는 키다.",
             },
             {
               symbol: "\\oplus",
               name: "Bitwise XOR",
-              description: "같은 bit는 0, 다른 bit는 1로 만드는 연산입니다.",
+              description: "두 비트가 같으면 0, 다르면 1을 내는 연산이다.",
             },
             {
               symbol: "d(x,y)",
               name: "XOR distance",
-              description: "XOR 결과를 부호 없는 정수로 읽은 값입니다.",
+              description: "XOR 결과를 부호 없는 정수로 읽은 값이다.",
             },
           ]}
           assumptions={[
-            "비교하는 ID의 bit 길이와 byte order가 같아야 합니다.",
-            "이 거리는 ID 공간의 논리 거리이며 network latency나 peer 신뢰도를 포함하지 않습니다.",
+            "비교할 두 ID의 비트 수와 바이트 순서가 같아야 한다.",
+            "ID 사이의 거리에 통신 지연 시간이나 상대의 신뢰도는 반영되지 않는다.",
           ]}
-          interpretation="S⊕P1=00001101₂=13입니다. P2의 거리 2는 P1의 13보다 가깝고, P4의 64와 P3의 128은 더 멉니다."
+          interpretation="S⊕P1=00001101₂=13이다. P2는 거리가 2여서 P1보다 가깝다. P4와 P3은 각각 64와 128로 더 멀다."
         />
         <CitationBlock
           source="Maymounkov & Mazières (2002) — Kademlia"
@@ -97,52 +91,49 @@ export default function KademliaArticle() {
           href="https://pdos.csail.mit.edu/~petar/papers/maymounkov-kademlia-lncs.pdf"
         >
           <p id="paper-kademlia" className="text-sm leading-6">
-            원 논문의 대칭 XOR metric, k-bucket과 오래 살아 있는 연락처 우선
-            원리를 사용합니다. 균등한 ID 분포·routing maintenance·응답 가능한
-            경로를 둔 분석을 모든 배포의 고정 O(log N) SLO로 확대하지 않습니다.
+            원 논문은 어느 쪽에서 재도 같은 XOR 거리와 k-버킷을 쓰고, 오랫동안 응답한 노드를 우선한다. 탐색 비용을 분석할 때는 ID가 고르게 분포하고, 경로표를 꾸준히 관리하며, 응답을 받을 경로가 있다고 가정했다. 모든 환경에서 O(log N) 수준의 서비스 목표(SLO)를 충족한다는 보장은 없다.
           </p>
         </CitationBlock>
       </section>
 
       <section id="xor-distance" className="mb-16 scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          LogDist는 XOR 전체 값이 아니라 가장 높은 1의 위치로 거리 구간을
-          만듭니다
+          거리 13은 왜 4번 구간에 들어갈까?
         </h2>
+        <div className="not-prose my-8">
+          <LogDistRangeViz />
+        </div>
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            P1의 XOR 결과 <code>00001101</code>에서 가장 높은 1은 오른쪽부터
-            0으로 세어 위치 3에 있습니다. 여기에 1을 더한 LogDist 4가 bucket
-            구간입니다. 8-bit ID에서 공통 prefix가 네 bit라서 우연히 숫자도
-            4지만, 일반식은 <code>bit length − common prefix length</code>
-            입니다.
+            P1의 XOR 결과 <code>00001101</code>에서 맨 왼쪽 1은 오른쪽 끝을 0번으로 세면 3번 자리에 있다. 여기에 1을 더한 4가 거리 구간 번호(LogDist, 줄여서 LD)다. 이 예에서는 8비트 중 앞의 네 자리가 같아서 공통으로 시작하는 부분의 길이도 우연히 4다. 일반적으로는 <code>전체 비트 수 − 앞에서부터 연속으로 일치하는 비트 수</code>가 구간 번호다.
           </p>
         </div>
         <ExplainedFormula
-          question="XOR 결과를 어느 bucket 거리 구간에 넣을까요?"
-          idea="XOR가 0이면 자기 자신입니다. 양수이면 가장 높은 1 bit의 위치에 1을 더합니다."
+          question="XOR 거리로 버킷을 어떻게 고를까?"
+          idea="XOR 결과가 0이면 두 ID가 같다. 양수이면 맨 왼쪽 1의 자리 번호에 1을 더한다."
           formula={String.raw`\operatorname{LogDist}(x,y)=\begin{cases}0,&x=y\\ \lfloor\log_2(x\oplus y)\rfloor+1,&x\ne y\end{cases}`}
+          mobileFormula={String.raw`\begin{gathered}d=x\oplus y\\ \operatorname{LogDist}(x,y)\\=\begin{cases}0,&d=0\\ \lfloor\log_2 d\rfloor+1,&d>0\end{cases}\end{gathered}`}
           annotatedFormula={String.raw`\operatorname{LogDist}(x,y)=\begin{cases}\underbrace{0}_{\text{같은 ID}},&x=y\\ \underbrace{\lfloor\log_2(x\oplus y)\rfloor}_{\text{가장 높은 1의 위치}}+\underbrace{1}_{\text{거리 구간 번호}},&x\ne y\end{cases}`}
           operations={[
             {
               expression: String.raw`x\oplus y=13`,
               annotation: [
-                "P1의 XOR 결과 00001101₂를 13으로 읽습니다",
-                "13은 8 이상 16 미만입니다",
+                "P1의 XOR 결과 00001101₂는 십진수로 13이다",
+                "13은 8 이상 16 미만이다",
               ],
             },
             {
               expression: String.raw`\lfloor\log_2 13\rfloor=3`,
               annotation: [
-                "2³=8≤13<16=2⁴이므로 floor 값은 3입니다",
-                "가장 높은 1 bit도 위치 3입니다",
+                "2³=8≤13<16=2⁴이므로 log₂ 13의 소수점 아래를 버리면 3이다",
+                "맨 왼쪽 1도 3번 자리에 있다",
               ],
             },
             {
               expression: String.raw`3+1=4`,
               annotation: [
-                "거리 구간 번호는 LogDist 4입니다",
-                "Implementation의 array index 변환은 별도 convention입니다",
+                "구간 번호는 3에 1을 더한 LogDist 4다",
+                "구간 번호를 배열의 몇 번째 칸에 대응시킬지는 구현마다 다르다",
               ],
             },
           ]}
@@ -150,50 +141,40 @@ export default function KademliaArticle() {
             {
               symbol: "\\operatorname{LogDist}",
               name: "Logarithmic distance",
-              description: "0부터 ID bit 수까지의 거리 구간입니다.",
+              description: "0부터 ID의 전체 비트 수까지 매기는 거리 구간 번호다.",
             },
             {
               symbol: "\\lfloor\\log_2 z\\rfloor",
               name: "Highest set-bit index",
-              description: "양수 z에서 가장 높은 1 bit의 0-based 위치입니다.",
+              description: "양수 z에서 가장 왼쪽에 있는 1의 자리다. 오른쪽 끝을 0번으로 센다.",
             },
           ]}
           assumptions={[
-            "x≠y인 분기에서만 log₂를 계산합니다.",
-            "LogDist와 실제 bucket array index가 같은지는 구현의 folding 규칙을 확인해야 합니다.",
+            "두 ID가 다를 때만(x≠y) log₂를 계산한다.",
+            "여러 구간을 같은 버킷에 모으는 구현도 있다. 구간 번호와 버킷 배열의 위치가 일치하는지는 해당 구현에서 확인한다.",
           ]}
-          interpretation="P2는 distance 2라 LD2, P1은 13이라 LD4, P4는 64라 LD7, P3은 128이라 LD8입니다. 값이 작을수록 self와 공통 prefix가 깁니다."
+          interpretation="P2는 거리가 2라 LD2, P1은 13이라 LD4, P4는 64라 LD7, P3은 128이라 LD8이다. 값이 작을수록 내 ID와 앞에서부터 연속으로 일치하는 비트가 많다."
         />
       </section>
 
       <section id="routing" className="mb-16 scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          k-bucket은 거리 구간마다 다음에 물어볼 연락처를 제한된 수만 보관합니다
+          구간마다 연락처를 몇 개씩 둘까?
         </h2>
-        <div className="not-prose my-8">
-          <LogDistRangeViz />
-        </div>
-        <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <p>
-            <strong>
-              가까운 구간 하나는 좁은 ID 범위를, 먼 구간 하나는 넓은 ID 범위를
-              대표합니다.
-            </strong>{" "}
-            그래서 전체 주소록이 없어도 여러 규모의 방향에 다음 후보가 남습니다.
-            이 표는 content나 정답을 저장하는 장부가 아니라 endpoint 연락처
-            cache입니다.
-          </p>
-        </div>
         <div className="not-prose my-8">
           <RoutingTableViz />
         </div>
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            그림의 <code>k=3</code>은 수명 주기를 보이기 위한 toy 값입니다. 원
-            논문의 대표값은 k=20이지만 Kademlia라는 이름만으로 모든 구현의 k가
-            정해지지는 않습니다. Go-ethereum v1.17.8 discovery table은
-            <code>bucketSize=16</code>, <code>maxReplacements=10</code>, lookup
-            concurrency <code>alpha=3</code>을 사용합니다.
+            <strong>
+              가까운 구간에는 ID가 적고 먼 구간에는 ID가 많다.
+            </strong>{" "}
+            구간마다 최대 k개씩 연락처를 보관하는 목록을 k-버킷이라 한다. 이렇게 하면 전체 주소록이 없어도 여러 거리에서 다음에 물어볼 노드가 남는다. 이 경로표에 담는 것은 노드에 접속할 주소와 포트다. 파일 내용이나 조회의 정답까지 보관하지는 않는다.
+          </p>
+        </div>
+        <div className="prose prose-neutral max-w-none dark:prose-invert">
+          <p>
+            그림의 <code>k=3</code>은 연락처가 바뀌는 과정을 보여 주기 위한 예다. 원 논문의 대표값은 k=20이고 구현마다 값이 다르다. Go-ethereum(Geth) v1.17.8은 버킷에 연락처 16개(<code>bucketSize=16</code>), 대기 명단에 후보 10개(<code>maxReplacements=10</code>)까지 둔다. 동시에 질의할 수 있는 노드는 최대 3개(<code>alpha=3</code>)다.
           </p>
         </div>
         <div className="not-prose my-8">
@@ -201,12 +182,7 @@ export default function KademliaArticle() {
         </div>
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            Geth는 256개 LogDist를 256개 array slot에 그대로 두지 않습니다.
-            <code>nBuckets=256/15=17</code>,
-            <code>bucketMinDistance=256−17=239</code>입니다. 실제 mapping 식까지
-            적용하면 LogDist 240 이하가 첫 bucket에 접히고 241…256이 나머지 16개
-            bucket으로 나뉩니다. 이는 Kademlia 일반 규칙이 아니라 해당 source
-            revision의 구현 선택입니다.
+            Geth v1.17.8은 거리 구간 256개를 버킷 17개로 묶는다. 정수 나눗셈으로 <code>nBuckets=256/15=17</code>을 구하면 <code>bucketMinDistance=256−17=239</code>다. 실제로 배열의 위치를 구하는 식에 대입하면 240번까지는 첫 버킷에 들어간다. 241번부터 256번까지는 나머지 16개 버킷에 하나씩 들어간다. 이 방식은 해당 버전에서 정한 규칙이다.
           </p>
         </div>
         <CitationBlock
@@ -216,25 +192,22 @@ export default function KademliaArticle() {
           href="https://github.com/ethereum/go-ethereum/blob/v1.17.8/p2p/discover/table.go"
         >
           <p id="paper-geth-table" className="text-sm leading-6">
-            Release tag v1.17.8의 alpha=3, bucketSize=16, maxReplacements=10,
-            17-bucket folding, /24 IP limit과 random replacement selection을
-            사용합니다. 다른 Kademlia 구현의 표준값으로 일반화하지 않습니다.
+            v1.17.8의 alpha=3, bucketSize=16, maxReplacements=10과 17개 버킷으로 묶는 방식, /24 단위의 IP 제한, 대기 후보를 무작위로 고르는 규칙을 확인할 수 있다. 다른 Kademlia 구현에서도 같은 값을 쓰리라고 가정할 수는 없다.
           </p>
         </CitationBlock>
       </section>
 
       <section id="bucket-ops" className="mb-16 scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Full bucket의 새 연락처는 기존 peer를 바로 밀어내지 않고 대기합니다
+          세 자리가 다 차면 N190은 어디서 기다릴까?
         </h2>
+        <ShortExplainer spec={LD4_WAIT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            Toy LD4 bucket에는 P1·N188·N189가 있어 live slot 세 개가 찼습니다.
-            같은 LD4의 N190을 발견해도 바로 P1을 교체하지 않습니다. 먼저 중복
-            ID와 endpoint·IP 정책을 확인하고 replacement list에 둡니다.
+            예시의 LD4 버킷은 P1·N188·N189로 세 자리가 모두 찼다. 같은 구간에서 N190을 발견하면 이미 등록한 ID인지, 주소와 포트가 유효한지, IP 제한을 지키는지 확인한다. 조건을 통과한 새 후보는 대기 명단에 넣고 P1은 일단 그대로 둔다.
           </p>
           <AlgorithmBlock
-            title="P1 실패 뒤 N190이 live가 되는 순서"
+            title="P1을 다시 확인한 뒤 N190으로 교체하는 순서"
             input={[
               "self S=180, toy bucket LD4, k=3",
               "live=[P1(185), N188, N189], replacement=[N190]",
@@ -242,60 +215,49 @@ export default function KademliaArticle() {
             steps={[
               {
                 code: "if candidate.id already_live: update_by_record_policy()",
-                note: "같은 ID라면 새 slot을 쓰지 않고 record 갱신 규칙을 적용합니다.",
+                note: "같은 ID가 있으면 자리를 더 쓰지 않고 기존 기록의 갱신 규칙을 따른다.",
               },
               {
                 code: "if live_count == k: keep N190 in bounded replacements",
-                note: "Full bucket이라는 이유만으로 기존 live peer를 제거하지 않습니다.",
+                note: "버킷이 꽉 차도 기존 연락처를 그대로 두고, 정해진 수만큼 후보를 대기시킨다.",
               },
               {
                 code: "outcome = revalidate(P1)",
-                note: "Timeout은 이 검사 결과이지 peer가 악성이라는 증명은 아닙니다.",
+                note: "시간 안에 응답이 없었다는 사실만으로 상대에게 악의가 있다고 판단할 수 없다.",
               },
               {
                 code: "if outcome failed: remove(P1); promote(N190)",
-                note: "이 fixture는 후보가 하나라 N190이 승격됩니다.",
+                note: "여기서는 대기 후보가 N190 하나여서 P1을 지운 자리에 N190을 넣는다.",
               },
               {
                 code: "record(reason, endpoint, IP counts, timestamps)",
-                note: "나중에 churn·quota·공격을 구분할 수 있게 이유를 남깁니다.",
+                note: "나중에 잦은 접속과 이탈, 수량 제한, 공격을 구분할 수 있도록 이유를 기록한다.",
               },
             ]}
             output="live=[N190, N188, N189], replacement=[] + revalidation receipt"
           />
           <p>
-            Geth v1.17.8은 dead entry를 지울 때 replacement가 여러 개면 그중
-            하나를 무작위로 고릅니다. /24 quota는 한 prefix가 bucket을 채우는
-            비용을 올리지만, 여러 prefix·IPv6·relay를 가진 공격자를 제거하지
-            않습니다. 반대로 큰 NAT 뒤의 정상 사용자에게는 false positive가 될
-            수 있습니다.
+            Geth v1.17.8은 더는 응답하지 않는 항목을 지울 때 대기 후보가 여러 개면 하나를 무작위로 고른다. 같은 /24 대역의 주소 수를 제한하면 한 대역에 버킷이 쏠릴 가능성이 줄어든다. 여러 대역이나 IPv6, 중계기를 쓰는 경우까지 모두 걸러 내지는 못한다. 큰 주소 변환 장치(NAT)를 공유하는 정상 사용자도 잘못 걸러 낼 수 있다.
           </p>
         </div>
       </section>
 
       <section id="revalidation" className="mb-16 scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Routing table은 발견 결과가 아니라 계속 낡아 가는 연락처 cache입니다
+          주소록이 꽉 차도 다시 확인하는 이유
         </h2>
+        <ShortExplainer spec={LD4_CHECK} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            Occupancy가 높아도 endpoint가 살아 있거나 lookup이 올바르게
-            수렴한다는 뜻은 아닙니다. 거리별 live 비율, unique network prefix,
-            revalidation timeout과 이유, replacement 승격률, 실제 lookup
-            수렴률을 같은 version snapshot에서 함께 봐야 합니다.
+            주소록이 꽉 차도 각 주소에서 응답이 올지, 탐색 끝에 올바른 후보를 찾을지는 알 수 없다. 같은 버전의 같은 시점에 기록한 자료로 거리별 응답 가능 비율, 서로 다른 네트워크 대역 수, 재확인 중 시간 초과와 그 원인, 대기 후보의 승격률, 실제 탐색 수렴률을 함께 살펴야 한다.
           </p>
           <p>
-            Endpoint 변경과 record sequence, 반복 FIND_NODE 실패를 별도 원인으로
-            남기고 retry budget을 둡니다. 특정 /24에 몰리거나 가까운 거리 구간의
-            실패가 계속되면 bootstrap source와 diversity policy를 점검합니다.
-            Sybil·Eclipse 위협과 방어의 한계는{" "}
-            <Link to="/cs/p2p/dht-security">DHT 보안</Link>에서 이어집니다.
+            접속 주소가 바뀐 경우와 기록의 일련번호가 바뀐 경우, FIND_NODE 요청에 반복해서 실패한 경우를 구분해서 기록하고 재시도 횟수도 제한한다. 특정 /24 대역에 연락처가 몰리거나 가까운 구간에서 실패가 이어지면 최초 연락처의 출처와 대역을 고르게 유지하는 기준을 점검한다. 시빌(Sybil)과 이클립스(Eclipse) 위협에 대한 방어의 한계는{" "}
+            <Link to="/cs/p2p/dht-security">DHT 보안</Link>에서 살펴본다.
           </p>
           <h3>다음 읽기</h3>
           <p>
-            이제 각 bucket이 “다음에 물어볼 후보”를 제공한다는 점을 알았습니다.
-            다음 글에서는 이 후보 가운데 target에 가까운 α개에 질의하고 응답을
-            shortlist에 합쳐 언제 멈추는지 한 lookup receipt로 추적합니다.
+            이제 버킷에서 연락처를 꺼내 목표에 가까운 순으로 α개까지 동시에 물어볼 차례다. 다음 글에서는 탐색 기록 한 건을 따라가며 답을 받을 때마다 후보 목록이 어떻게 바뀌고 어느 시점에 멈추는지 살펴본다.
           </p>
         </div>
       </section>

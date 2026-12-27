@@ -54,7 +54,7 @@ const STATES: readonly { result: readonly Chip[]; out: readonly string[]; stat: 
       { id: "B", d: 52, state: "질의 중" },
       { id: "E", d: 65, state: "미조회" },
     ],
-    out: ["C 밀려남", "query 진행 중"],
+    out: ["C 밀려남", "요청 진행 중"],
     stat: "seen 5 · asked 4 · queries 3→2→3",
   },
   {
@@ -64,7 +64,7 @@ const STATES: readonly { result: readonly Chip[]; out: readonly string[]; stat: 
       { id: "B", d: 52, state: "timeout" },
       { id: "E", d: 65, state: "질의 중" },
     ],
-    out: ["C 밀려남", "query 진행 중"],
+    out: ["C 밀려남", "요청 진행 중"],
     stat: "seen 5 · asked 5 · queries 3→2→3",
   },
   {
@@ -74,7 +74,7 @@ const STATES: readonly { result: readonly Chip[]; out: readonly string[]; stat: 
       { id: "A", d: 40, state: "끝남" },
       { id: "B", d: 52, state: "timeout" },
     ],
-    out: ["E 밀려남", "query 진행 중"],
+    out: ["E 밀려남", "요청 진행 중"],
     stat: "seen 6 · asked 6 · queries 3→2→3",
   },
   {
@@ -101,44 +101,44 @@ const STATES: readonly { result: readonly Chip[]; out: readonly string[]; stat: 
 
 const SCENES: readonly ShellScene[] = [
   {
-    label: "세 slot을 채웁니다",
+    label: "요청 세 개를 보낸다",
     summary: "queries 3",
-    note: "α=3이라 미조회 후보 A·B·C를 한꺼번에 묻습니다. 여기까지는 round로 설명해도 똑같습니다.",
+    note: "α=3이므로 A·B·C에 동시에 묻는다. 여기까지는 한 묶음씩 처리할 때와 같다.",
   },
   {
-    label: "A의 답이 slot을 엽니다",
-    summary: "새 query D",
-    note: "응답 하나에 queries(끝나지 않은 요청 수)가 하나 줄고, 빈자리에 가장 가까운 미조회 D가 바로 들어갑니다. 세 답을 기다린다면 이 slot은 비어 있습니다.",
+    label: "A가 답하면 한 자리가 빈다",
+    summary: "D에 요청",
+    note: "응답 하나가 오면 진행 중인 요청 수(queries)가 하나 줄어든다. 미조회 후보 중 가장 가까운 D에 바로 묻는다. 세 답을 다 기다린다면 이 자리는 비어 있게 된다.",
   },
   {
-    label: "B는 timeout에도 남습니다",
-    summary: "새 query E",
-    note: "timeout도 slot을 열어 남은 미조회 E가 들어갑니다. 그래도 B를 result에서 즉시 지우는 코드는 없어 칸에 그대로 있습니다.",
+    label: "응답 기한이 지난 B도 남는다",
+    summary: "E에 요청",
+    note: "응답 기한이 지나도 한 자리가 비므로 남은 미조회 후보 E에 묻는다. B를 곧바로 지우는 규칙은 없어서 B도 목록에 남는다.",
   },
   {
-    label: "C의 답에 round가 끝납니다",
-    summary: "새 query F",
-    note: "round식이면 여기서야 다음 묶음을 시작하는데 geth는 D와 E를 이미 시작했습니다. F=18에 밀려 E가 result에서 빠져도 E에 보낸 query는 계속됩니다.",
+    label: "C까지 답하면 첫 묶음이 끝난다",
+    summary: "F에 요청",
+    note: "한 묶음씩 기다렸다면 이제야 다음 묶음을 시작했을 때다. Geth는 D와 E에 이미 물었다. F=18이 들어와 E가 목록에서 빠져도 E에 보낸 요청은 계속된다.",
   },
   {
-    label: "B는 거리로 밀려납니다",
-    summary: "새 query G",
-    note: "G=3이 들어오자 k=4 안에서 가장 먼 B=52가 나갑니다. timeout이 아니라 거리 때문입니다. B가 더 가까웠다면 timeout인 채로 남았을 테니 반환값이 모두 응답을 마친 node 집합인 것은 아닙니다.",
+    label: "B보다 가까운 곳이 네 개가 된다",
+    summary: "G에 요청",
+    note: "G=3이 들어오면 다섯째로 밀린 B=52가 빠진다. k=4이기 때문이다. B가 더 가까웠다면 기한이 지나도 남았을 것이다. 목록에 남은 노드가 모두 응답했다고 볼 수 없다.",
   },
   {
     label: "미조회·진행 0이면 끝",
     summary: "queries 0 · 미조회 0",
-    note: "E·F·G의 답에 새 후보가 없다고 둔 예제라 더 물을 후보가 없습니다. 가까워지는 값 하나가 아니라 이 두 숫자가 종료를 정합니다.",
+    note: "E·F·G의 답에는 새 후보가 없다고 가정했다. 아직 묻지 않은 후보와 진행 중인 요청이 모두 0이어서 탐색을 끝낸다.",
   },
 ];
 
 export default function SlotTimelineViz() {
   return (
     <SceneShell
-      eyebrow="시간에 따른 slot"
-      title="세 답을 기다리지 않고 빈 slot을 바로 채우면 무엇이 달라지는가"
-      description="slot은 동시에 진행할 수 있는 query 자리로 α=3개입니다. 막대 하나가 query이고 길이는 순서만 뜻합니다. round 줄은 “한 round에 α명”이라는 설명대로라면 어떨지입니다. k=4는 설명용(실제 16)이고, B의 timeout은 A의 답 다음에 온다고 둡니다(가정)."
-      ariaLabel="query slot 세 개가 응답마다 다시 채워지는 순서와 result 변화"
+      eyebrow="진행 중인 요청"
+      title="한 자리씩 바로 채우면 무엇이 달라질까?"
+      description="동시에 진행할 수 있는 요청은 α=3개다. 막대 하나가 요청 하나다. 길이는 순서만 나타낸다. round 줄은 세 답을 한꺼번에 기다린 경우다. 예시에서는 k=4로 두고 A가 답한 뒤 B의 기한이 지난다고 가정한다. 실제 상한은 16이다."
+      ariaLabel="응답마다 요청 세 자리를 다시 채우는 순서와 거리순 후보의 변화"
       scenes={SCENES}
       render={(active) => {
         const state = STATES[active];

@@ -11,25 +11,25 @@ const SCENES = [
     label: "네 칸의 자리",
     summary: "32 + 65 + 1 = 98 B 고정",
     cover: "none",
-    note: "맨 앞 32 byte가 packet hash, 다음 65 byte가 recoverable signature, 그다음 1 byte가 packet type입니다. 그 뒤 type별 RLP data는 1280 − 98 = 1182 byte 안에 들어가야 합니다.",
+    note: "맨 앞 32바이트는 패킷 해시, 다음 65바이트는 공개 키를 복원할 수 있는 서명, 그다음 1바이트는 종류 표시다. 종류별 RLP 데이터는 1280 − 98 = 1182바이트 안에 들어가야 한다.",
   },
   {
-    label: "hash 검사",
+    label: "해시 확인",
     summary: "keccak256(packet[32:]) = packet[0:32] ?",
     cover: "hash",
-    note: "수신자는 33번째 byte부터 끝까지, 곧 signature·type·data를 다시 Keccak-256해 맨 앞 32 byte와 비교합니다. 다르면 손상됐거나 discv4 framing이 아닌 datagram으로 거릅니다. Spec은 이 hash에 packet format 인식 외 다른 목적을 부여하지 않습니다.",
+    note: "수신자는 33번째 바이트부터 끝까지 서명·종류·데이터에 Keccak-256을 적용해 맨 앞 32바이트와 비교한다. 다르면 손상됐거나 형식에 맞지 않는 패킷으로 판단해 거른다. 규격은 이 해시를 형식 확인에만 쓴다.",
   },
   {
-    label: "signature 복원",
+    label: "서명에서 공개 키 복원",
     summary: "recover(σ, keccak256(packet[97:]))",
     cover: "sig",
-    note: "65-byte signature σ는 type과 data에 결속돼 있습니다. 여기서 복원한 public key가 sender identity입니다. 앞의 hash가 일치했다는 것만으로는 이 identity가 증명되지 않습니다.",
+    note: "65바이트 서명 σ의 대상은 패킷 종류와 데이터다. 여기서 복원한 공개 키로 발신자를 식별한다. 앞의 해시가 일치한 것만으로는 누가 보냈는지 알 수 없다.",
   },
   {
     label: "둘 다 맞아도 남는 것",
     summary: "payload 평문 · UDP 경로 미확인",
     cover: "after",
-    note: "두 검사를 통과해도 payload는 암호화되지 않은 평문입니다. Identity key를 복원했다는 사실과 UDP source address로 실제 응답할 수 있다는 사실은 endpoint proof(PING/PONG) 전까지 별개입니다.",
+    note: "두 검사를 통과해도 패킷 데이터는 평문이다. 공개 키를 복원한 뒤에도 해당 UDP 주소에서 실제로 답할 수 있는지는 PING과 PONG으로 확인해야 한다.",
   },
 ] as const;
 
@@ -145,9 +145,9 @@ function PacketBody({ active }: { active: number }) {
 export default function PacketLayoutViz() {
   return (
     <SceneShell
-      eyebrow="packet 한 개"
-      title="hash와 signature는 packet의 다른 구간을 확인합니다"
-      description="한 discv4 packet을 왼쪽부터 byte 순서대로 놓았습니다. 칸 폭은 byte 길이에 비례하지 않습니다. 대괄호는 0부터 센 byte 위치입니다."
+      eyebrow="패킷 한 개"
+      title="해시와 서명이 확인하는 범위가 다르다"
+      description="discv4 패킷을 왼쪽부터 바이트 순서대로 놓았다. 칸 폭은 바이트 수에 비례하지 않는다. 대괄호는 0부터 센 바이트 위치다."
       ariaLabel="discv4 packet 안에서 hash가 덮는 구간과 signature가 서명한 구간 비교"
       scenes={SCENES}
       render={(active) => (

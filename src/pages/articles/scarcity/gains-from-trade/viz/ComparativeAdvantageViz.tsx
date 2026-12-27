@@ -4,10 +4,10 @@ import VizFrame from "@/components/viz/VizFrame";
 
 /** 본문 대응: two-advantages 절 — 더 많이 만드는 것과 더 싸게 만드는 것은 다르다 */
 const SCENES = [
-  "가온이 둘 다 더 많이 만듭니다",
-  "값은 포기한 것으로 잽니다",
-  "케이크는 나루가 더 쌉니다",
-  "빵은 가온이 더 쌉니다",
+  "하루에 굽는 양은 가온이 둘 다 많다",
+  "하나를 굽느라 얼마나 포기했을까?",
+  "케이크는 나루가 더 싸게 굽는다",
+  "빵은 가온이 더 싸게 굽는다",
 ] as const;
 
 /** 하루를 통째로 한 가지에만 썼을 때의 생산량 */
@@ -40,18 +40,18 @@ export default function ComparativeAdvantageViz() {
   const cheapBread = breadCost(0) < breadCost(1) ? 0 : 1;
 
   const NOTES = [
-    `가온은 하루에 빵 ${MAKERS[0].bread}판이나 케이크 ${MAKERS[0].cake}개를 만들고 나루는 빵 ${MAKERS[1].bread}판이나 케이크 ${MAKERS[1].cake}개를 만듭니다. 가온이 둘 다 더 많이 만듭니다. 여기까지만 보면 가온이 혼자 다 하는 것이 맞아 보입니다.`,
-    `그런데 만든 양은 값이 아닙니다. 가온이 케이크 한 개를 만들려면 빵 ${num(cakeCost(0))}판을 포기해야 하고 나루는 빵 ${num(cakeCost(1))}판만 포기하면 됩니다. 같은 케이크인데 치르는 값이 다릅니다.`,
-    `케이크의 값은 나루 쪽이 쌉니다. 빵 ${num(cakeCost(1))}판과 빵 ${num(cakeCost(0))}판이니 나루가 절반 값에 만듭니다. 가온이 더 많이 만들 수 있다는 사실과는 상관이 없습니다.`,
-    `빵은 반대입니다. 가온은 빵 한 판에 케이크 ${num(breadCost(0))}개를 포기하고 나루는 ${num(breadCost(1))}개를 포기합니다. 그래서 각자가 싸게 만드는 쪽이 하나씩 갈립니다. 둘 다 더 잘하는 사람이 있어도 둘 다 맡는 것이 답이 되지 않는 이유입니다.`,
+    `가온은 하루에 빵 ${MAKERS[0].bread}판이나 케이크 ${MAKERS[0].cake}개를, 나루는 빵 ${MAKERS[1].bread}판이나 케이크 ${MAKERS[1].cake}개를 굽는다. 하루에 만든 양만 보면 어느 쪽이든 더 많이 굽는 가온이 혼자 다 맡아야 할 것 같다.`,
+    `케이크 한 개를 굽는 동안 가온은 빵 ${num(cakeCost(0))}판을 포기한다. 나루는 빵 ${num(cakeCost(1))}판만 포기한다. 같은 케이크 한 개에 치르는 비용이 다르다.`,
+    `케이크 한 개의 값은 나루가 빵 ${num(cakeCost(1))}판, 가온이 빵 ${num(cakeCost(0))}판이다. 하루에 더 많이 만들 수 있는 사람은 가온이지만 나루는 가온이 치르는 비용의 절반에 케이크를 만든다.`,
+    `빵 한 판을 구울 때는 가온이 케이크 ${num(breadCost(0))}개, 나루가 ${num(breadCost(1))}개를 포기한다. 빵을 더 싸게 굽는 사람은 가온이다. 한 사람이 둘 다 더 많이 만들더라도 각자 더 싸게 만드는 게 하나씩 생긴다.`,
   ] as const;
 
   return (
     <VizFrame
       eyebrow="더 많이 만드는 것과 더 싸게 만드는 것"
-      title="둘 다 더 잘하는 사람이 있어도 싸게 만드는 쪽은 갈립니다"
-      description="만든 양으로 보면 한쪽이 다 이기지만, 포기한 것으로 값을 재면 각자 싼 것이 하나씩 생깁니다."
-      note="하루를 통째로 한 가지에만 썼을 때의 생산량으로 잡은 예입니다."
+      title="두 사람이 각각 더 싸게 굽는 것은?"
+      description="가온은 하루에 둘 다 더 많이 굽는다. 한 개에 드는 비용을 포기한 양으로 재면 나루가 더 싸게 굽는 것도 있다."
+      note="하루를 한 가지에만 썼을 때 나오는 양을 가정했다."
     >
       <div
         id={scenes.playbackId}
@@ -111,7 +111,7 @@ export default function ComparativeAdvantageViz() {
                     )}
                     {breadWin && (
                       <text x={COL_X} y={y + 26} fontSize={8.5} fontWeight={700} fill={OK}>
-                        이쪽이 쌉니다
+                        더 낮은 비용
                       </text>
                     )}
 
@@ -131,7 +131,7 @@ export default function ComparativeAdvantageViz() {
                     )}
                     {cakeWin && (
                       <text x={COL_X + COL_W} y={y + 26} fontSize={8.5} fontWeight={700} fill={OK}>
-                        이쪽이 쌉니다
+                        더 낮은 비용
                       </text>
                     )}
                   </g>
@@ -144,22 +144,22 @@ export default function ComparativeAdvantageViz() {
               </text>
               {s === 0 && (
                 <text x={COL_X} y={176} fontSize={9.5} fontWeight={700} fill={WARN}>
-                  가온이 빵도 케이크도 더 많이 만듭니다
+                  가온이 빵도 케이크도 더 많이 굽는다
                 </text>
               )}
               {s === 1 && (
                 <text x={COL_X} y={176} fontSize={9.5} fontWeight={700} fill={ACCENT}>
-                  같은 케이크인데 치르는 값이 다릅니다
+                  같은 케이크 한 개에 드는 비용이 다르다
                 </text>
               )}
               {s === 2 && (
                 <text x={COL_X} y={176} fontSize={9.5} fontWeight={700} fill={OK}>
-                  케이크는 나루가 빵 {num(cakeCost(1))}판으로 가장 싸게 만듭니다
+                  케이크는 나루가 빵 {num(cakeCost(1))}판에 더 싸게 만든다
                 </text>
               )}
               {s === 3 && (
                 <text x={COL_X} y={176} fontSize={9.5} fontWeight={700} fill={OK}>
-                  싸게 만드는 쪽이 하나씩 갈립니다
+                  각자 더 싸게 만드는 게 하나씩 있다
                 </text>
               )}
             </svg>

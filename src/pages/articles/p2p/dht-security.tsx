@@ -1,3 +1,5 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { TRUST_IDS, TRUST_SOURCE, TRUST_REACH, TRUST_NAT } from "./dht-security/viz/sectionHeads.shorts";
 import { Link } from "react-router-dom";
 import AlgorithmBlock from "@/components/ui/algorithm-block";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
@@ -20,16 +22,16 @@ export default function DhtSecurityArticle() {
     <>
       <section id="overview" className="mb-16 scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Sybil은 이름표를 늘리고, Eclipse는 피해자의 시야를 가둡니다
+          가까운 ID는 얼마나 믿을 수 있을까?
         </h2>
+        <ShortExplainer spec={TRUST_IDS} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
             <strong>
-              DHT 보안의 핵심은 가까운 노드 ID를 곧 독립된 정직한 참여자로 믿지
-              않는 것입니다.
+              파일 한 조각을 찾을 때 가까운 ID가 여럿 보여도 서로 독립적인 상대에게 물어봤다는 보장은 없다.
             </strong>{" "}
-            <Link to="/cs/p2p/kademlia">Kademlia</Link>의 XOR 거리는 목표와
-            가까운 ID를 정렬할 뿐, 누가 그 ID를 만들었는지는 검사하지 않습니다.
+            분산 해시 테이블(DHT)에서{" "}
+            <Link to="/cs/p2p/kademlia">Kademlia</Link>의 XOR 거리는 목표에 가까운 순서로 ID를 정렬할 때 쓴다. 그 ID를 누가 만들었는지까지 확인해 주지는 않는다.
           </p>
           <p>
             이 글에서는 한 사례만 끝까지 따라갑니다. 피해자 Alice는 목표 키
@@ -47,12 +49,7 @@ export default function DhtSecurityArticle() {
             bootstrap과 transport 연결까지 통과해야 하기 때문입니다.
           </p>
           <p>
-            Eclipse의 범위도 구분해야 합니다. 한 목표 <code>T</code>의 lookup
-            후보만 가두는 것, discovery table 대부분을 가두는 것, 실행
-            프로토콜의 inbound·outbound 연결까지 모두 가두는 것은 서로 다른 성공
-            조건입니다. 이 글의 고정 사례는 첫 번째에서 시작해 두 번째로 번지는
-            경로를 다루며, “버킷 하나 점유”를 “노드 전체 고립”이라고 부르지
-            않습니다.
+            이클립스의 범위를 판단할 때도 증거를 구분해야 한다. 한 목표 <code>T</code>를 찾을 때 보이는 후보 목록, 노드 탐색 경로표의 대부분, 실행 프로토콜의 모든 수신·발신 연결은 각각 따로 살펴야 한다. 여기서 다루는 사례는 첫째 범위에서 둘째 범위까지다. 버킷 하나만 보고 노드 전체가 고립됐다고 단정할 수 없다.
           </p>
         </div>
 
@@ -63,8 +60,9 @@ export default function DhtSecurityArticle() {
 
       <section id="sybil" className="mb-16 scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          공개키 40개는 독립된 운영자 40명을 뜻하지 않습니다
+          공개 키 40개면 운영자도 40명일까?
         </h2>
+        <ShortExplainer spec={TRUST_SOURCE} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
             Mallory는 키 쌍을 여러 번 만들 수 있습니다. 각 키에서 서로 다른 노드
@@ -183,9 +181,9 @@ export default function DhtSecurityArticle() {
 
       <section id="eclipse" className="mb-16 scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Eclipse는 후보표를 채우는 데서 끝나지 않고, 다음 질문의 답까지
-          통제해야 합니다
+          후보 목록만 보고 연결 전체를 판단할 수 있을까?
         </h2>
+        <ShortExplainer spec={TRUST_REACH} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
             Alice의 lookup은 가까운 후보 몇 개에게 “<code>T</code>에 더 가까운
@@ -231,30 +229,22 @@ export default function DhtSecurityArticle() {
 
       <section id="geth-defense" className="mb-16 scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          geth v1.17.10은 입장·대기실·생존 확인에서 서로 다른 문을 둡니다
+          Geth는 새 연락처를 어떻게 확인할까?
         </h2>
-        <AdmissionLedgerViz />
+        <div className="not-prose my-8">
+          <AdmissionLedgerViz />
+        </div>
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            이제 Alice가 실제 geth v1.17.10이라고 가정합니다. 버킷은 16개의 live
-            entry와 최대 10개의 replacement를 갖습니다. 초기 table 구성이 끝나기
-            전에는 unsolicited inbound node를 바로 넣지 않습니다. 새 public
-            address는 먼저 table 전체 prefix 한도 10, 그다음 해당 버킷 한도 2를
-            통과해야 합니다. 두 번째 검사에서 실패하면 첫 번째 장부에 올린 수도
-            되돌립니다.
+            앨리스(Alice)가 Geth v1.17.10을 쓴다고 하자. 버킷 한 개에 연락처를 16개, 대기 후보를 최대 10개 둔다. 처음 경로표를 구성하는 동안에는 요청하지 않았는데 먼저 접속해 온 노드를 바로 등록하지 않는다. 새 공인 IP 주소는 같은 대역에서 경로표 전체에 최대 10개, 해당 버킷에 최대 2개까지 받는다. 경로표 검사를 먼저 한다. 버킷 검사에서 거절하면 앞서 경로표에서 늘렸던 수도 되돌린다.
           </p>
           <p>
-            버킷이 차 있으면 새 후보는 live entry를 즉시 밀어내지 않고 bounded
-            replacement로 갑니다. Replacement도 같은 IP 장부에 포함되며 최대
-            10개입니다. 기존 entry가 재검증에서 탈락하면 replacement 중 하나를
-            무작위로 골라 승격합니다. 따라서 “새 ID를 많이 보내면 오래된 노드가
-            바로 밀려난다”는 단순 경로를 어렵게 하지만, 대기실 자체가 공격자
-            후보로 채워질 가능성까지 없애지는 않습니다.
+            버킷이 꽉 찼을 때는 기존 연락처를 유지하고 새 후보를 대기 명단에 올린다. 최대 10개인 대기 후보도 같은 IP 제한에 포함한다. 기존 연락처를 다시 확인해 실패하면 대기 후보 하나를 무작위로 골라 올린다. 당장 기존 노드가 밀려나는 일은 막아도 대기 후보들의 독립성까지 보장할 수는 없다.
           </p>
         </div>
 
         <AlgorithmBlock
-          title="새 discovery node 하나를 live entry 또는 replacement로 분류하는 경로"
+          title="새 노드를 등록하거나 대기시키거나 거절하는 순서"
           input={[
             "candidate=(node ID, signed record, IP, UDP endpoint)",
             "bucket entries ≤16, replacements ≤10, table initialization state",
@@ -262,82 +252,75 @@ export default function DhtSecurityArticle() {
           steps={[
             {
               code: "if candidate.ID == self.ID: reject(self)",
-              note: "자기 자신을 이웃으로 넣지 않습니다.",
+              note: "내 ID는 이웃으로 등록하지 않는다.",
             },
             {
               code: "if inbound && !initDone: reject(inbound-during-init)",
-              note: "초기 bootstrap 중 unsolicited inbound가 첫 표본을 채우는 경로를 막습니다.",
+              note: "처음 경로표를 구성하는 동안에는 요청하지 않은 외부 접속을 첫 연락처로 받지 않는다.",
             },
             {
               code: "bucket = bucketFor(candidate.ID); update existing record if allowed",
-              note: "같은 ID가 이미 있으면 별도 신규 자리로 세지 않고 sequence·endpoint 변경 규칙을 적용합니다.",
+              note: "이미 있는 ID는 새로 세지 않고 일련번호와 접속 주소의 변경 규칙을 적용한다.",
             },
             {
               code: "if bucket.entries == 16: tryAddReplacement(candidate); stop",
-              note: "새 후보는 live entry를 즉시 퇴출하지 않습니다. Replacement도 prefix quota와 10개 상한을 통과해야 합니다.",
+              note: "기존 연락처는 유지한다. 대기 후보도 대역별 제한과 대기 명단의 상한 10개를 지켜야 한다.",
             },
             {
               code: "if publicIP && (!tablePrefix<10 || !bucketPrefix<2): reject(ip-limit)",
-              note: "LAN address는 이 quota 경로를 건너뜁니다. 버킷 검사 실패 시 table count를 rollback합니다.",
+              note: "내부망(LAN) 주소는 이 수량 제한에서 제외한다. 버킷 검사에서 실패하면 경로표의 수를 되돌린다.",
             },
             {
               code: "append live entry; enqueue fast revalidation",
-              note: "들어왔다는 사실과 살아 있음이 검증됐다는 사실은 다릅니다. 새 entry는 fast 목록에서 PING 대상이 됩니다.",
+              note: "등록만으로 지금 응답할 수 있는지는 알 수 없다. 빠른 확인 목록(fast)에 넣어 PING을 보낸다.",
             },
           ]}
-          repeatUntil="Fast·slow 목록에서 무작위 node 하나씩 골라 PING하고, endpoint sequence가 높아졌으면 새 ENR를 요청합니다."
-          output="live entry, bounded replacement, 또는 단계가 드러나는 reject"
+          repeatUntil="fast와 slow 목록별로 노드 하나를 무작위로 골라 PING을 보낸다. 주소 기록의 일련번호가 커졌으면 새 노드 기록(ENR)을 요청한다."
+          output="등록, 대기 또는 거절 결과와 거절한 단계"
         />
 
         <RevalidationViz />
 
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            기본 <code>PingInterval</code>은 3초이고 slow 목록의 interval은 그
-            세 배인 9초입니다. 그러나 각 노드를 정확히 3초·9초마다 검사한다는
-            뜻은 아닙니다. Scheduler는 목록별 다음 실행 시점을
-            <code>[0, interval)</code>에서 무작위로 잡고, 그때 목록의 노드
-            하나를 무작위 선택합니다.
+            기본 <code>PingInterval</code>은 3초다. 느린 확인 목록(slow)의 간격은 그 세 배인 9초다. 이 시간은 같은 노드를 다시 확인하는 고정 주기가 아니다. 목록마다 다음 실행까지 기다릴 시간을 <code>[0, interval)</code>에서 무작위로 고른다. 실행할 때도 그 목록에서 노드 하나를 무작위로 고른다.
           </p>
           <p>
-            PING 한 번 실패했다고 항상 삭제하지도 않습니다. 저장된
-            <code>livenessChecks</code>를 3으로 나눈 정수값으로 줄이고 0 이하가
-            되었을 때 삭제합니다. 응답하면 1을 더하고, endpoint가 바뀌지 않은
-            검증된 node는 slow 목록으로 옮깁니다.
+            PING이 한 번 실패했다고 항상 삭제하지는 않는다. 누적 확인 값(<code>livenessChecks</code>)을 3으로 나눈 정수 몫으로 줄이고 결과가 0 이하일 때 지운다. 응답을 받으면 1을 더한다. 검증한 노드의 접속 주소가 그대로면 slow 목록으로 옮긴다.
           </p>
         </div>
 
         <CalculationWalkthrough
-          title="재검증 실패가 신뢰 장부를 줄이는 방식"
-          question="livenessChecks가 6인 entry와 1인 entry가 PING에 실패하면 왜 결과가 다를까요?"
-          scope="go-ethereum v1.17.10 table_reval.go의 정수 나눗셈과 삭제 조건만 계산합니다. 실제 PING timeout·packet loss 확률은 포함하지 않습니다."
+          title="재확인에 실패했을 때 누적 확인 값의 변화"
+          question="누적 확인 값이 6인 노드와 1인 노드는 왜 한 번 실패해도 결과가 다를까?"
+          scope="go-ethereum v1.17.10의 table_reval.go에 있는 정수 나눗셈과 삭제 조건만 계산한다. 실제 PING의 시간 초과와 패킷 손실 확률은 포함하지 않는다."
           steps={[
             {
-              label: "여섯 번의 누적 check가 있는 entry가 실패합니다",
+              label: "누적 확인 값이 6인 항목이 한 번 실패한다",
               expression: "checks = floor(6 ÷ 3)",
               result: "checks = 2, 유지",
               reason:
-                "2는 0보다 크므로 삭제하지 않고 fast 목록으로 옮겨 더 빨리 다시 확인합니다.",
+                "2는 0보다 크므로 유지한다. 더 빨리 다시 확인하도록 fast 목록으로 옮긴다.",
             },
             {
-              label: "같은 entry가 다시 실패합니다",
+              label: "같은 항목이 다시 실패한다",
               expression: "checks = floor(2 ÷ 3)",
               result: "checks = 0, 삭제",
               reason:
-                "두 번째 연속 실패에서 장부가 0이 되어 버킷에서 빠지고 replacement가 있으면 무작위 승격합니다.",
+                "연속 두 번째 실패에서 0이 되면 버킷에서 지운다. 대기 후보가 있으면 하나를 무작위로 골라 올린다.",
             },
             {
-              label: "한 번만 확인된 entry가 실패합니다",
+              label: "한 번 확인한 항목이 실패한다",
               expression: "checks = floor(1 ÷ 3)",
               result: "checks = 0, 삭제",
               reason:
-                "누적 성공이 적은 entry는 첫 실패만으로도 0이 됩니다. 같은 실패라도 이력에 따라 결과가 다릅니다.",
+                "누적 확인 값이 1이면 한 번 실패해도 0이 된다. 같은 실패라도 이력에 따라 결과가 달라진다.",
             },
           ]}
-          conclusion="재검증은 최근 한 번의 PING만 보는 이진 판정이 아닙니다. 누적 성공 이력이 많은 entry는 한 번의 실패를 견디지만, 반복 실패하면 빠르게 0으로 수렴합니다."
+          conclusion="누적 확인 값이 크면 PING 한 번에 실패해도 연락처가 남을 수 있다. 실패가 이어지면 값이 빠르게 0으로 줄어든다."
           caveats={[
-            "목록 interval은 개별 node의 고정 검사 주기가 아니므로 ‘모든 node를 3초마다 검사’라고 해석하지 않습니다.",
-            "Packet loss와 일시적 지연도 실패로 보일 수 있으므로 삭제율과 정직한 churn을 함께 측정해야 합니다.",
+            "3초는 목록에 적용하는 간격이다. 모든 노드를 3초마다 검사하지는 않는다.",
+            "패킷 손실과 일시적 지연도 실패로 보일 수 있다. 삭제율과 정상 노드의 접속·이탈 빈도를 함께 잰다.",
           ]}
         />
 
@@ -348,15 +331,11 @@ export default function DhtSecurityArticle() {
           href={GETH_TABLE}
         >
           <p id="paper-geth-defense" className="text-sm leading-6">
-            Tag v1.17.10의 <code>table.go</code>에서 bucket size 16, replacement
-            10, public prefix의 bucket 2·table 10 제한, 초기 inbound guard,
-            bounded replacement와 무작위 승격을 확인합니다. 이 값은 해당
-            release의 구현 사실이며 Sybil·Eclipse 방지 증명이 아닙니다. Prefix
-            key 생성은
+            v1.17.10의 <code>table.go</code>에서 버킷 16개 자리와 대기 후보 10개, 공인 IP 대역별 버킷 2개와 경로표 10개 제한, 초기 수신 제한과 대기 명단의 상한, 무작위 승격을 확인할 수 있다. 이 버전의 규칙으로 시빌과 이클립스를 완전히 막는다고 볼 수 없다. 대역을 묶는 키의 생성 규칙은
             <a className="ml-1" href={GETH_NETSET}>
-              같은 tag의 DistinctNetSet
+              같은 버전의 DistinctNetSet
             </a>
-            에서 확인합니다.
+            에서 확인할 수 있다.
           </p>
         </CitationBlock>
 
@@ -367,28 +346,21 @@ export default function DhtSecurityArticle() {
           href={GETH_REVALIDATION}
         >
           <p id="source-geth-revalidation" className="text-sm leading-6">
-            같은 tag의 <code>table_reval.go</code>에서 fast·slow 목록, 무작위
-            schedule·node 선택, 실패 시 checks÷3, 성공 시 +1과 newer ENR 요청
-            경로를 확인합니다. 3초·9초는 기본 interval이며 각 peer의 고정 주기를
-            뜻하지 않습니다.
+            같은 버전의 <code>table_reval.go</code>에서 fast와 slow 목록별로 시점과 노드를 무작위로 고르는 과정을 확인할 수 있다. 실패하면 확인 값을 3으로 나누고 성공하면 1을 더한다. 새 일련번호를 확인하면 ENR을 요청한다. 3초와 9초는 목록에 쓸 기본값이고 노드별 고정 주기는 아니다.
           </p>
         </CitationBlock>
       </section>
 
       <section id="limits" className="mb-16 scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          방어를 채택하기 전에는 공격자와 정직한 NAT 사용자를 같은 시험에 넣어야
-          합니다
+          주소 제한을 바꾸면 정상 사용자에게 어떤 영향이 생길까?
         </h2>
+        <ShortExplainer spec={TRUST_NAT} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            Prefix quota를 낮추면 한 회선의 공격 비용은 올라가지만,
-            회사·학교·통신사 NAT 뒤의 정직한 노드도 함께 거절할 수 있습니다.
-            반대로 quota를 높이면 availability는 좋아져도 같은 network group의
-            점유가 쉬워집니다. 정답 하나를 정적으로 고르는 문제가 아니라 정상
-            손실과 공격 점유를 함께 재생하는 release gate가 필요합니다.
+            한 대역에서 받는 주소 수를 줄이면 같은 회선에서 여러 자리를 차지하는 비용이 늘어난다. 하지만 회사·학교·통신사의 주소 변환 장치(NAT)를 함께 쓰는 정상 노드도 거절될 수 있다. 반대로 한도를 높이면 접속하기 쉬워지는 만큼 한 대역에 쏠리기도 쉽다. 배포 전에 기존 설정과 새 설정에서 정상 사용자가 입는 손실과 공격자가 차지하는 비율을 함께 비교해야 한다.
           </p>
-          <p>최소 시험표에는 다음 세 묶음을 함께 넣습니다.</p>
+          <p>최소한 다음 세 조건을 같은 시험에 포함한다.</p>
           <ul>
             <li>한 /24의 Mallory ID 40개와 여덟 /24의 ID 40개</li>
             <li>같은 NAT 뒤의 정직한 노드 20개</li>
@@ -398,11 +370,9 @@ export default function DhtSecurityArticle() {
             </li>
           </ul>
           <p>
-            각 경우에 accept·reject 이유와 live·replacement 변화를 기록합니다.
-            Prefix·operator별 점유, lookup이 얻은 정직한 후보 수, 메모리·packet
-            상한도 base와 candidate에서 비교합니다.
+            경우마다 받아들인 이유와 거절한 이유, 등록된 연락처와 대기 후보 수의 변화를 남긴다. 기존 설정과 새 설정에서 대역별·운영자별 점유율, 탐색으로 얻은 정상 후보 수, 메모리와 패킷 수의 상한을 비교한다.
           </p>
-          <h3>이 글을 읽고 바로 예측할 수 있어야 하는 것</h3>
+          <h3>기록을 보고 답할 수 있는 질문</h3>
           <ul>
             <li>
               Mallory가 같은 /24에서 40개 ID를 보내면 왜 버킷에 40개가 들어가지
@@ -417,18 +387,14 @@ export default function DhtSecurityArticle() {
               말할 수 없는가?
             </li>
             <li>
-              <code>livenessChecks=6</code>인 node는 한 번 실패해도 남지만
-              <code>checks=1</code>인 node는 왜 바로 빠질 수 있는가?
+              누적 확인 값이 <code>livenessChecks=6</code>인 노드는 한 번 실패해도 남지만 <code>checks=1</code>인 노드는 왜 바로 빠질 수 있을까?
             </li>
             <li>
-              Prefix quota를 더 엄격하게 바꿀 때 공격 fixture만 통과시키면 왜
-              release 판단이 틀리는가?
+              대역별 한도를 더 엄격하게 바꿨을 때 정상 사용자의 접속 시험도 필요한 이유는 무엇일까?
             </li>
           </ul>
           <p>
-            답의 공통점은 “한 지표가 정직성을 증명하지 않는다”입니다. ID, IP,
-            liveness, bootstrap source와 lookup 결과를 서로 다른 증거로
-            기록하고, 공격 비용과 정직한 availability를 동시에 비교해야 합니다.
+            지표 하나만으로 상대가 정직하다고 단정할 수 없다. ID와 IP, 응답 여부, 첫 연락처의 출처와 탐색 결과를 별도로 기록한다. 공격에 드는 비용과 정상 사용자의 접속 가능성을 함께 비교해야 한다.
           </p>
         </div>
       </section>

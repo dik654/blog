@@ -14004,7 +14004,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Kademlia XOR distance",
     definition:
-      "같은 길이의 node ID 두 개를 bitwise XOR한 unsigned integer로 정렬해 공통 prefix가 긴 ID를 가깝게 보는 논리 거리입니다.",
+      "길이가 같은 두 노드 ID를 비트별로 XOR하고 그 결과를 부호 없는 정수로 읽은 거리다. 앞에서부터 연속으로 일치하는 비트가 많을수록 가깝다.",
     canonicalHref: "/cs/p2p/kademlia#xor-distance",
   },
   "kademlia-k-bucket-sampling": {
@@ -14012,7 +14012,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Kademlia k-bucket sampling",
     definition:
-      "자기 ID에서 logarithmic distance가 같은 peer를 bounded bucket에 모아 여러 거리 규모의 routing 표본을 유지하는 방법입니다.",
+      "내 ID에서 로그 거리 구간이 같은 노드를 하나의 버킷에 정해진 수만큼만 담아 여러 거리에서 연락처를 확보한다.",
     canonicalHref: "/cs/p2p/kademlia#routing",
   },
   "kademlia-entry-lifecycle": {
@@ -14020,7 +14020,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Kademlia entry lifecycle",
     definition:
-      "Routing entry의 중복·diversity·live 상태를 확인하고 full bucket에서는 replacement를 보관해 재검증 실패 뒤 승격하는 수명 주기입니다.",
+      "중복 여부와 대역의 다양성, 응답 상태를 확인한다. 버킷이 가득 차면 새 후보는 기다렸다가 기존 연락처의 재확인이 실패하면 빈자리에 들어간다.",
     canonicalHref: "/cs/p2p/kademlia#bucket-ops",
   },
   "kademlia-routing-maintenance": {
@@ -14028,7 +14028,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Kademlia routing maintenance",
     definition:
-      "Seed·self/random lookup·liveness 재검증으로 거리별 연락처 cache의 freshness와 coverage를 계속 복구하는 작업입니다.",
+      "이미 아는 연락처에서 출발해 내 ID나 임의의 ID를 찾아보고 응답 여부도 다시 확인한다. 이 과정에서 거리별로 빠지거나 낡은 연락처를 보충한다.",
     canonicalHref: "/cs/p2p/kademlia#revalidation",
   },
   "kad-shortlist-state": {
@@ -14036,7 +14036,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Kademlia shortlist state",
     definition:
-      "Target XOR 거리순 후보에 discovered·in-flight·responded·failed 상태를 붙여 중복 없이 다음 query를 결정하는 lookup 상태입니다.",
+      "목표까지의 XOR 거리순으로 후보를 두고 발견, 진행 중, 응답, 실패 상태를 표시해 중복 없이 다음 요청을 고른다.",
     canonicalHref: "/cs/p2p/kad-lookup#overview",
   },
   "kad-alpha-query-round": {
@@ -14044,7 +14044,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Kademlia α-query round",
     definition:
-      "가까운 미조회 후보 중 최대 α개를 병렬 질의하고 검증된 응답을 shortlist에 merge하는 bounded lookup 반복 단위입니다.",
+      "아직 묻지 않은 가까운 후보 중 최대 α곳에 동시에 묻고 검증을 통과한 답을 목록에 합치는 과정을 반복한다.",
     canonicalHref: "/cs/p2p/kad-lookup#algorithm",
   },
   "kad-lookup-terminal-receipt": {
@@ -14052,7 +14052,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Kademlia lookup terminal receipt",
     definition:
-      "Target·query·deadline·validation·최종 후보와 종료 이유를 한 lookup ID로 묶어 timeout과 late response까지 재현하는 기록입니다.",
+      "목표, 질의, 기한, 검증 결과, 최종 후보와 종료 이유를 한 탐색 ID에 묶어 시간 초과와 늦은 답까지 재현하는 기록이다.",
     canonicalHref: "/cs/p2p/kad-lookup#geth-lookup",
   },
   "kad-bootstrap-refresh": {
@@ -14060,7 +14060,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Kademlia bootstrap and refresh",
     definition:
-      "Bootnode·최근 seed로 시작점을 만들고 self/random target lookup으로 비어 있거나 오래된 거리 구간을 다시 채우는 절차입니다.",
+      "시작 노드와 최근 연락처에서 출발해 내 ID와 임의의 목표를 찾으며 비거나 낡은 거리 구간을 다시 채운다.",
     canonicalHref: "/cs/p2p/kad-lookup#refresh",
   },
   "sybil-identity-independence": {
@@ -14068,7 +14068,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Sybil identity independence boundary",
     definition:
-      "한 운영자가 여러 public key·node ID·endpoint를 제시하는 능력과 서로 독립된 operator·network·resource 주체의 수를 구분하는 보안 경계입니다.",
+      "한 운영자가 제시할 수 있는 공개 키와 노드 ID, 접속 주소의 수를 독립적인 운영자나 네트워크, 자원을 가진 주체 수와 구분한다.",
     canonicalHref: "/cs/p2p/dht-security#sybil",
   },
   "dht-eclipse-view-capture": {
@@ -14084,7 +14084,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "DHT network diversity budget",
     definition:
-      "Routing peer의 prefix·ASN·source 집중을 제한하되 multi-prefix 공격 우회와 NAT·cloud 정직 사용자의 availability 손실을 같은 장부에서 세는 정책입니다.",
+      "경로표의 대역과 ASN, 출처가 한쪽에 몰리는 것을 제한한다. 여러 대역에 걸친 위협이 남는 경우와 NAT·클라우드를 쓰는 정상 사용자가 입는 손해를 함께 기록한다.",
     canonicalHref: "/cs/p2p/dht-security#overview",
   },
   "dht-security-release-gate": {
@@ -14164,7 +14164,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Discv4 signed datagram envelope",
     definition:
-      "1280-byte 이하 UDP packet의 hash·65-byte recoverable signature·type·RLP data를 순서대로 검증하되 payload confidentiality와 구분하는 wire 경계입니다.",
+      "1280바이트 이하인 UDP 패킷에서 해시와 공개 키를 복원할 수 있는 65바이트 서명, 종류, RLP 데이터를 순서대로 확인한다. 데이터는 평문으로 남는다.",
     canonicalHref: "/cs/p2p/discv4#wire",
   },
   "discv4-endpoint-proof": {
@@ -14172,7 +14172,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Discv4 endpoint proof",
     definition:
-      "최근 12시간 안의 matching PING/PONG으로 query sender가 해당 UDP endpoint에서 응답함을 확인해 amplification reply를 제한하는 절차입니다.",
+      "최근 12시간 이내의 PING과 PONG이 서로 맞는지 확인해 요청자가 해당 UDP 주소에서 답할 수 있을 때만 큰 응답을 돌려준다.",
     canonicalHref: "/cs/p2p/discv4#handshake",
   },
   "discv4-findnode-neighbors-boundary": {
@@ -14180,7 +14180,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Discv4 FINDNODE and NEIGHBORS boundary",
     definition:
-      "Verified sender의 target public key 질의에 local table의 가까운 node contact를 NEIGHBORS로 돌려주되 transport 연결 성공과 분리하는 discovery 경계입니다.",
+      "주소를 확인한 발신자가 목표 공개 키를 보내면 경로표에서 가까운 연락처를 골라 NEIGHBORS로 답한다. 실제 연결 성공 여부는 따로 확인한다.",
     canonicalHref: "/cs/p2p/discv4#findnode",
   },
   "ethereum-node-record-sequence": {
@@ -14188,7 +14188,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Ethereum Node Record sequence",
     definition:
-      "Signed ENR의 uint64 sequence와 unique sorted key/value를 검증해 cached endpoint·capability record의 갱신 여부를 판단하는 규칙입니다.",
+      "서명한 ENR의 uint64 일련번호와 중복 없이 정렬한 키·값 쌍을 확인하고 저장한 주소와 지원 기능을 갱신할지 결정한다.",
     canonicalHref: "/cs/p2p/discv4#enr",
   },
   "discv5-masking-encryption-boundary": {
@@ -14196,7 +14196,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Discv5 masking and encryption boundary",
     definition:
-      "목적지 node ID로 풀 수 있는 AES-CTR header masking을 firewall fingerprint 위장으로 제한하고, 방향별 session key의 AES-GCM message confidentiality·integrity와 구분하는 경계입니다.",
+      "목적지 노드 ID를 알면 읽을 수 있는 AES-CTR 헤더 마스킹은 고유한 형식을 가리는 데 쓴다. 메시지의 기밀성과 무결성은 방향별 세션 키를 쓰는 AES-GCM이 보호한다.",
     canonicalHref: "/cs/p2p/discv5#wire",
   },
   "discv5-whoareyou-handshake": {
@@ -14204,7 +14204,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Discv5 WHOAREYOU handshake",
     definition:
-      "복호화할 session이 없을 때 request nonce를 가리키는 challenge를 보내고 signed identity proof·ephemeral key·필요한 ENR로 새 discovery session을 인증하는 절차입니다.",
+      "세션이 없으면 요청 패킷의 일회용 값을 가리키는 확인 요청을 보낸다. 서명한 신원 증명과 임시 공개 키, 필요한 ENR을 확인해 새 세션을 인증한다.",
     canonicalHref: "/cs/p2p/discv5#handshake",
   },
   "discv5-session-key-schedule": {
@@ -14212,7 +14212,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Discv5 session key schedule",
     definition:
-      "Ephemeral-static ECDH와 WHOAREYOU challenge를 HMAC-SHA-256 HKDF에 넣어 initiator·recipient용 16-byte AES-GCM key를 분리하는 v5.1 key schedule입니다.",
+      "v5.1은 임시 키와 고정 키의 ECDH 결과와 WHOAREYOU 확인 값을 HMAC-SHA-256 기반 HKDF에 넣는다. 요청자와 응답자가 쓸 AES-GCM 키를 16바이트씩 나눈다.",
     canonicalHref: "/cs/p2p/discv5#session",
   },
   "discv5-distance-list-lookup": {
@@ -14220,7 +14220,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Discv5 distance-list lookup",
     definition:
-      "FINDNODE에 recipient 기준 logarithmic distance 목록을 보내고 request ID·total·requested distance를 검증하며 여러 NODES datagram을 합치는 조회 경계입니다.",
+      "FINDNODE에서 응답자 기준 로그 거리 목록을 보낸 뒤 요청 ID와 total, 요청한 거리를 확인하며 여러 NODES 패킷을 합친다.",
     canonicalHref: "/cs/p2p/discv5#findnode",
   },
   "discv5-talk-extension-boundary": {
@@ -14228,7 +14228,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Discv5 TALK extension boundary",
     definition:
-      "Discovery session 안에서 bounded protocol byte string과 payload를 TALKREQ/TALKRESP로 교환하되 unknown protocol은 empty response로 끝내고 상위 stream과 분리하는 경계입니다.",
+      "탐색 세션에서 크기를 제한한 프로토콜 식별자와 데이터를 TALKREQ·TALKRESP로 주고받는다. 모르는 프로토콜에는 빈 답을 보내고 스트림 전송은 상위 계층에 맡긴다.",
     canonicalHref: "/cs/p2p/discv5#talk",
   },
   "nat-mapping-filtering-separation": {
@@ -30323,7 +30323,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Medium of exchange · 교환 매개",
     aliases: ["교환의 매개", "교환수단"],
     definition:
-      "자기가 쓰려고가 아니라 다음 거래에 넘기려고 받아 두는 대상입니다. 상대의 필요와 내 필요가 동시에 맞아야 거래가 되는 제약을 두 번의 거래로 나눠 풀며, 성립 조건은 물건 자체의 쓸모가 아니라 남들이 다시 받아 준다는 믿음입니다.",
+      "자기가 쓰려고가 아니라 다음 거래에 넘기려고 받아 두는 대상이다. 상대의 필요와 내 필요가 동시에 맞아야 거래가 되는 제약을 두 번의 거래로 나눠 풀며, 성립 조건은 물건 자체의 쓸모가 아니라 남들이 다시 받아 준다는 믿음이다.",
     canonicalHref: "/finance/money/money-as-a-claim#exchange-problem",
   },
   "unit-of-account": {
@@ -30333,7 +30333,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Unit of account · 계산 단위",
     aliases: ["회계 단위", "가치 척도"],
     definition:
-      "다른 모든 것의 값을 적는 공통의 자입니다. 물건 n가지의 교환 비율을 쌍마다 외우는 대신 공통 단위와의 비율 n−1개로 줄이며, 계약서·장부·세금 고지서가 무엇으로 쓰였는지가 판정 근거입니다.",
+      "다른 모든 것의 값을 적는 공통의 자이다. 물건 n가지의 교환 비율을 쌍마다 외우는 대신 공통 단위와의 비율 n−1개로 줄이며, 계약서·장부·세금 고지서가 무엇으로 쓰였는지가 판정 근거이다.",
     canonicalHref: "/finance/money/money-as-a-claim#three-functions",
   },
   "store-of-value": {
@@ -30343,7 +30343,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Store of value · 가치 저장",
     aliases: ["가치의 저장", "구매력 이전"],
     definition:
-      "오늘의 구매력을 미래로 옮기는 성질입니다. 보관 비용, 값의 변동, 필요할 때 팔 수 있는지로 품질이 갈리며 돈만의 성질이 아니라 주식·부동산·금도 같은 일을 합니다.",
+      "오늘의 구매력을 미래로 옮기는 성질이다. 보관 비용, 값의 변동, 필요할 때 팔 수 있는지로 품질이 갈리며 돈만의 성질이 아니라 주식·부동산·금도 같은 일을 한다.",
     canonicalHref: "/finance/money/money-as-a-claim#three-functions",
   },
   "credit-money": {
@@ -30353,7 +30353,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Credit money · 신용화폐",
     aliases: ["신용통화", "IOU로서의 화폐"],
     definition:
-      "발행자의 채무가 그대로 교환 매개로 돌아다니는 형태의 돈입니다. 예금은 은행의 부채, 현금과 지급준비금은 중앙은행의 부채이며, 같은 액수라도 갚아야 할 주체가 다르면 떠안는 위험이 달라집니다.",
+      "발행자의 채무가 그대로 교환 매개로 돌아다니는 형태의 돈이다. 예금은 은행의 부채, 현금과 지급준비금은 중앙은행의 부채이며, 같은 액수라도 갚아야 할 주체가 다르면 떠안는 위험이 달라진다.",
     canonicalHref: "/finance/money/money-as-a-claim#credit-money",
   },
   "legal-tender": {
@@ -30363,7 +30363,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Legal tender · 법정통화",
     aliases: ["법화", "강제 통용력"],
     definition:
-      "채무를 갚겠다고 내밀었을 때 채권자가 거절할 수 없도록 법이 통용력을 부여한 화폐입니다. 채무 변제 수단으로 인정된다는 뜻일 뿐, 모든 거래에서 반드시 수취해야 한다는 뜻도 구매력이 보장된다는 뜻도 아닙니다.",
+      "채무를 갚겠다고 내밀었을 때 채권자가 거절할 수 없도록 법이 통용력을 부여한 화폐이다. 채무 변제 수단으로 인정된다는 뜻일 뿐, 모든 거래에서 반드시 수취해야 한다는 뜻도 구매력이 보장된다는 뜻도 아니다.",
     canonicalHref: "/finance/money/money-as-a-claim#credit-money",
   },
   "monetary-aggregate": {
@@ -30373,7 +30373,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Monetary aggregate · 통화지표",
     aliases: ["통화량", "M1", "M2"],
     definition:
-      "어떤 채무까지 돈으로 셀지 발행 주체·보유 주체·유동성 문턱으로 정해 합산한 숫자입니다. 문턱을 낮추면 M1처럼 좁아지고 높이면 M2·Lf·L로 넓어지므로, 지표 이름을 밝히지 않은 통화량 서술은 절반만 말한 것입니다.",
+      "어떤 채무까지 돈으로 셀지 발행 주체·보유 주체·유동성 문턱으로 정해 합산한 숫자이다. 문턱을 낮추면 M1처럼 좁아지고 높이면 M2·Lf·L로 넓어지므로, 지표 이름을 밝히지 않은 통화량 서술은 절반만 말한 것이다.",
     canonicalHref: "/finance/money/money-as-a-claim#money-aggregates",
   },
   "time-value-of-money": {
@@ -30383,7 +30383,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Time value of money · 화폐의 시간가치",
     aliases: ["시간가치", "돈의 시간 가치"],
     definition:
-      "시점이 다른 금액은 서로 다른 단위여서 그대로 더하거나 비교할 수 없다는 성질입니다. 지금 받으면 그 기간만큼 굴릴 수 있으므로, 비교하려면 한 시점으로 환산하는 절차가 먼저 필요합니다.",
+      "시점이 다른 금액은 서로 다른 단위여서 그대로 더하거나 비교할 수 없다는 성질이다. 지금 받으면 그 기간만큼 굴릴 수 있으므로, 비교하려면 한 시점으로 환산하는 절차가 먼저 필요하다.",
     canonicalHref: "/finance/money/time-value-and-discounting#overview",
   },
   "compound-interest": {
@@ -30393,7 +30393,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Compound interest · 복리",
     aliases: ["복리 계산", "미래가치", "future value"],
     definition:
-      "붙은 이자를 원금에 더해 다음 기간의 이자 기준으로 삼는 방식입니다. 매 기간 같은 배율 (1+r)을 곱하므로 n기간 뒤 금액이 거듭제곱으로 커지며, 같은 표시금리라도 이자를 붙이는 주기가 잦을수록 결과가 커집니다.",
+      "붙은 이자를 원금에 더해 다음 기간의 이자 기준으로 삼는 방식이다. 매 기간 같은 배율 (1+r)을 곱하므로 n기간 뒤 금액이 거듭제곱으로 커지며, 같은 표시금리라도 이자를 붙이는 주기가 잦을수록 결과가 커진다.",
     canonicalHref: "/finance/money/time-value-and-discounting#compounding",
   },
   "discount-factor": {
@@ -30403,7 +30403,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Discount factor · 할인계수",
     aliases: ["현재가치", "present value", "할인율", "discount rate"],
     definition:
-      "미래 시점의 1원이 오늘 얼마인지를 나타내는 수 (1+r)^-n입니다. 여기서 r은 그 돈을 지금 받아 대신 굴렸을 때의 수익률이므로, 할인계수는 관측되는 상수가 아니라 비교 대상을 고르는 선택의 결과입니다.",
+      "미래 시점의 1원이 오늘 얼마인지를 나타내는 수 (1+r)^-n이다. 여기서 r은 그 돈을 지금 받아 대신 굴렸을 때의 수익률이므로, 할인계수는 관측되는 상수가 아니라 비교 대상을 고르는 선택의 결과이다.",
     canonicalHref: "/finance/money/time-value-and-discounting#discounting",
   },
   "net-present-value": {
@@ -30413,7 +30413,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Net present value · 순현재가치",
     aliases: ["NPV", "순현가"],
     definition:
-      "시점이 흩어진 현금흐름을 각자의 할인계수로 오늘에 모아 더한 값입니다. 0보다 크면 할인율로 삼은 대안보다 낫다는 판정이며, 절대적인 수익성이 아니라 비교 대상 대비 판정이라는 점이 핵심입니다.",
+      "시점이 흩어진 현금흐름을 각자의 할인계수로 오늘에 모아 더한 값이다. 0보다 크면 할인율로 삼은 대안보다 낫다는 판정이며, 절대적인 수익성이 아니라 비교 대상 대비 판정이라는 점이 핵심이다.",
     canonicalHref: "/finance/money/time-value-and-discounting#npv",
   },
   "internal-rate-of-return": {
@@ -30423,7 +30423,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Internal rate of return · 내부수익률",
     aliases: ["IRR"],
     definition:
-      "순현재가치를 0으로 만드는 할인율입니다. 바깥에서 기준을 가져오지 않고 현금흐름 자체에서 뽑아내지만, 부호가 여러 번 바뀌면 해가 여러 개 나올 수 있고 규모·기간이 다른 사업의 줄 세우기에는 쓸 수 없습니다.",
+      "순현재가치를 0으로 만드는 할인율이다. 바깥에서 기준을 가져오지 않고 현금흐름 자체에서 뽑아내지만, 부호가 여러 번 바뀌면 해가 여러 개 나올 수 있고 규모·기간이 다른 사업의 줄 세우기에는 쓸 수 없다.",
     canonicalHref: "/finance/money/time-value-and-discounting#irr",
   },
   "real-interest-rate": {
@@ -30433,7 +30433,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Real interest rate · 실질금리",
     aliases: ["피셔 방정식", "Fisher equation", "명목금리"],
     definition:
-      "금액이 늘어난 배율을 물가가 오른 배율로 나눠 구매력 기준의 증가율만 남긴 값입니다. 명목금리에서 물가상승률을 빼는 것은 둘이 모두 작을 때의 근사이며, 사전 예상 물가로 계산한 값과 사후 실현 물가로 계산한 값은 서로 다른 숫자입니다.",
+      "금액이 늘어난 배율을 물가가 오른 배율로 나눠 구매력 기준의 증가율만 남긴 값이다. 명목금리에서 물가상승률을 빼는 것은 둘이 모두 작을 때의 근사이며, 사전 예상 물가로 계산한 값과 사후 실현 물가로 계산한 값은 서로 다른 숫자이다.",
     canonicalHref: "/finance/money/time-value-and-discounting#real-rate",
   },
   "bank-balance-sheet": {
@@ -30443,7 +30443,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Bank balance sheet · 은행 대차대조표",
     aliases: ["은행 장부", "T계정"],
     definition:
-      "은행이 받을 자산과 갚을 부채를 같은 시점에 적고 차이를 자본으로 읽습니다. 장부 자본 8은 별도 현금이 아닙니다. 규제자본의 공제·종류와 순자산·총자산을 구분합니다.",
+      "은행이 받을 자산과 갚을 부채를 같은 시점에 적고 차이를 자본으로 읽는다. 장부 자본 8은 별도 현금이 아니다. 규제자본의 공제·종류와 순자산·총자산을 구분한다.",
     canonicalHref:
       "/finance/banking/bank-balance-sheet-and-deposit-creation#balance-sheet",
   },
@@ -30454,7 +30454,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Deposit creation · 예금 창조",
     aliases: ["신용창조", "대출이 예금을 만든다"],
     definition:
-      "새 대출과 함께 은행의 지급 의무인 고객 예금을 적습니다. 은행 자금 조달이 불필요하다는 뜻이 아닙니다. 원금 상환·이자·손실 인식·비은행 자산 매입을 따로 계산합니다.",
+      "새 대출과 함께 은행의 지급 의무인 고객 예금을 적는다. 은행 자금 조달이 불필요하다는 뜻이 아니다. 원금 상환·이자·손실 인식·비은행 자산 매입을 따로 계산한다.",
     canonicalHref:
       "/finance/banking/bank-balance-sheet-and-deposit-creation#deposit-creation",
   },
@@ -30465,7 +30465,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Money multiplier ceiling · 통화승수의 상한 해석",
     aliases: ["통화승수", "money multiplier", "지급준비율"],
     definition:
-      "고정 준비금과 양의 동일 준비율이라는 모형에서 필요한 준비금이 보유량을 넘지 않아야 합니다. 특정 준비율이 모든 나라에 적용되거나 예금이 상한까지 자동 증가한다는 뜻이 아닙니다. r=0으로 나눌 수 없고 다른 대출 제약도 남습니다.",
+      "고정 준비금과 양의 동일 준비율이라는 모형에서 필요한 준비금이 보유량을 넘지 않아야 한다. 특정 준비율이 모든 나라에 적용되거나 예금이 상한까지 자동 증가한다는 뜻이 아니다. r=0으로 나눌 수 없고 다른 대출 제약도 남는다.",
     canonicalHref:
       "/finance/banking/bank-balance-sheet-and-deposit-creation#money-multiplier",
   },
@@ -30476,7 +30476,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Maturity transformation · 만기 변환",
     aliases: ["만기 불일치", "maturity mismatch"],
     definition:
-      "빨리 지급할 수 있는 부채와 더 늦게 돌아오는 자산의 시점을 연결합니다. 예금별 인출 조건과 조달 만기가 다릅니다. 동시에 인출하지 않을 것이라는 기대만으로 충분한 관리는 되지 않습니다.",
+      "빨리 지급할 수 있는 부채와 더 늦게 돌아오는 자산의 시점을 연결한다. 예금별 인출 조건과 조달 만기가 다르다. 동시에 인출하지 않을 것이라는 기대만으로 충분한 관리는 되지 않는다.",
     canonicalHref:
       "/finance/banking/bank-balance-sheet-and-deposit-creation#maturity-transformation",
   },
@@ -30487,7 +30487,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Self-fulfilling bank run · 자기실현적 인출",
     aliases: ["뱅크런", "bank run", "조정 실패"],
     definition:
-      "다른 사람의 인출이 내 회수 가능성을 낮출 것이라는 예상이 인출을 더 부를 수 있습니다. 실제 자산 손실과 조정 문제가 함께 작동할 수 있습니다. 예금자별 잔액과 지급 절차 없이 인출 순서별 회수액을 계산할 수 없습니다.",
+      "다른 사람의 인출이 내 회수 가능성을 낮출 것이라는 예상이 인출을 더 부를 수 있다. 실제 자산 손실과 조정 문제가 함께 작동할 수 있다. 예금자별 잔액과 지급 절차 없이 인출 순서별 회수액을 계산할 수 없다.",
     canonicalHref:
       "/finance/banking/bank-balance-sheet-and-deposit-creation#bank-run",
   },
@@ -30498,7 +30498,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Deposit insurance · 예금보험",
     aliases: ["예금자보호", "보장 한도"],
     definition:
-      "보호 약속을 신뢰하는 예금자의 손실 불안과 먼저 인출할 유인을 줄입니다. 보호 대상·기관 단위·소정의 이자·별도 보호 규정을 확인합니다. 한도 밖 금액과 지급 지연 우려가 남아 모든 인출 유인이 없어지지는 않습니다.",
+      "보호 약속을 신뢰하는 예금자의 손실 불안과 먼저 인출할 유인을 줄인다. 보호 대상·기관 단위·소정의 이자·별도 보호 규정을 확인한다. 한도 밖 금액과 지급 지연 우려가 남아 모든 인출 유인이 없어지지는 않는다.",
     canonicalHref:
       "/finance/banking/bank-balance-sheet-and-deposit-creation#safety-net",
   },
@@ -30509,7 +30509,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Lender of last resort · 최종대부자",
     aliases: ["최종대출자", "유동성 공급"],
     definition:
-      "중앙은행이 조건을 갖춘 금융기관에 유동성을 제공해 지급 시차를 연결합니다. 담보·할인율·금리·상환 능력 조건은 제도별로 다릅니다. 유동성 차입은 기존 손실을 없애지 않으며 차입금 상환 의무도 남습니다.",
+      "중앙은행이 조건을 갖춘 금융기관에 유동성을 제공해 지급 시차를 연결한다. 담보·할인율·금리·상환 능력 조건은 제도별로 다르다. 유동성 차입은 기존 손실을 없애지 않으며 차입금 상환 의무도 남는다.",
     canonicalHref:
       "/finance/banking/bank-balance-sheet-and-deposit-creation#safety-net",
   },
@@ -30520,7 +30520,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Central bank balance sheet · 중앙은행 대차대조표",
     aliases: ["본원통화", "monetary base"],
     definition:
-      "중앙은행의 자산과 부채를 거래 상대의 장부에 대응시켜 전체 준비금 변화를 확인합니다. 은행 간 대출은 준비금 위치만 바꿉니다. 자기 통화 발행 권한이 손실·담보·법·물가의 제약을 없애지는 않습니다.",
+      "중앙은행의 자산과 부채를 거래 상대의 장부에 대응시켜 전체 준비금 변화를 확인한다. 은행 간 대출은 준비금 위치만 바꾼다. 자기 통화 발행 권한이 손실·담보·법·물가의 제약을 없애지는 않는다.",
     canonicalHref:
       "/finance/banking/central-bank-and-policy-transmission#cb-balance-sheet",
   },
@@ -30531,7 +30531,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Policy rate · 정책금리",
     aliases: ["기준금리", "정책 목표금리"],
     definition:
-      "정책 목표, 중앙은행이 제시하는 관리금리, 실제 시장금리를 나눠 읽습니다. 국가별로 목표 시장금리·목표 범위·관리금리의 관계가 다릅니다. 발표 숫자가 모든 대출 계약의 금리는 아닙니다.",
+      "정책 목표, 중앙은행이 제시하는 관리금리, 실제 시장금리를 나눠 읽는다. 국가별로 목표 시장금리·목표 범위·관리금리의 관계가 다르다. 발표 숫자가 모든 대출 계약의 금리는 아니다.",
     canonicalHref:
       "/finance/banking/central-bank-and-policy-transmission#rate-setting",
   },
@@ -30542,7 +30542,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Rate corridor · 금리 상하한 구간",
     aliases: ["코리도어", "지급준비금 부리", "대출창구", "바닥 방식"],
     definition:
-      "돈을 맡기거나 빌릴 다른 선택의 조건이 협상 범위에 영향을 줍니다. 비은행은 4%에 접근하지 못할 수 있고 은행 비용이 0.15%포인트라면 3.83% 거래도 가능합니다. 담보·이용 시간·낙인 때문에 엄격한 상하한이 아닐 수 있습니다.",
+      "돈을 맡기거나 빌릴 다른 선택의 조건이 협상 범위에 영향을 준다. 비은행은 4%에 접근하지 못할 수 있고 은행 비용이 0.15%포인트라면 3.83% 거래도 가능하다. 담보·이용 시간·낙인 때문에 엄격한 상하한이 아닐 수 있다.",
     canonicalHref:
       "/finance/banking/central-bank-and-policy-transmission#rate-setting",
   },
@@ -30553,7 +30553,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Open market operation · 공개시장운영",
     aliases: ["RP 매매", "환매조건부매매", "공개시장조작"],
     definition:
-      "증권 거래 등으로 준비금과 시장 여건을 조절하며 공급·흡수 방향과 만기를 함께 읽습니다. 충분한 준비금 체계에서는 부리 금리 등이 중요합니다. 준비금이 많다는 사실만으로 매일 모두 흡수해야 하거나 정책 기조가 완화라고 결론 내리지 않습니다.",
+      "증권 거래 등으로 준비금과 시장 여건을 조절하며 공급·흡수 방향과 만기를 함께 읽는다. 충분한 준비금 체계에서는 부리 금리 등이 중요하다. 준비금이 많다는 사실만으로 매일 모두 흡수해야 하거나 정책 기조가 완화라고 결론 내리지 않는다.",
     canonicalHref:
       "/finance/banking/central-bank-and-policy-transmission#operation-procedure",
   },
@@ -30564,7 +30564,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "만기별 금리의 기대 가설",
     aliases: ["기대가설", "기간 프리미엄", "term premium"],
     definition:
-      "현재 하루 금리보다 미래 단기금리 경로 전체와 장기 보유에 대한 프리미엄을 함께 봅니다. 선형 근사와 확정 복리 계산을 구별합니다. 불확실한 차환의 기대 수익 차이는 무위험 차익이 아니며 기간 프리미엄은 음수일 수도 있는 모형 추정값입니다.",
+      "현재 하루 금리보다 미래 단기금리 경로 전체와 장기 보유에 대한 프리미엄을 함께 본다. 선형 근사와 확정 복리 계산을 구별한다. 불확실한 차환의 기대 수익 차이는 무위험 차익이 아니며 기간 프리미엄은 음수일 수도 있는 모형 추정값이다.",
     canonicalHref:
       "/finance/banking/central-bank-and-policy-transmission#transmission",
   },
@@ -30575,7 +30575,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Monetary transmission · 통화정책 파급경로",
     aliases: ["파급경로", "정책 시차"],
     definition:
-      "거래 조건이 미래 예상·자산가격·계약·지출·물가에 닿는 경로를 각각 추적합니다. 기대와 환율은 뉴스에 빠르게 움직일 수 있고 실제 생산·가격 조정은 계약과 경제 상태에 달립니다. 모든 국가에 고정된 시차·크기·환율 방향을 적용하지 않습니다.",
+      "거래 조건이 미래 예상·자산가격·계약·지출·물가에 닿는 경로를 각각 추적한다. 기대와 환율은 뉴스에 빠르게 움직일 수 있고 실제 생산·가격 조정은 계약과 경제 상태에 달린다. 모든 국가에 고정된 시차·크기·환율 방향을 적용하지 않는다.",
     canonicalHref:
       "/finance/banking/central-bank-and-policy-transmission#transmission-lag",
   },
@@ -30586,7 +30586,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Quantitative easing · 양적완화",
     aliases: ["QE", "대차대조표 정책"],
     definition:
-      "장기 자산 매입 등을 통해 위험의 보유 주체·기대·시장 기능과 금융 조건에 영향을 줍니다. 신규 대출 수요 없이도 예금이 직접 생길 수 있습니다. 준비금 증가를 대출·지출·순재산 증가로 환산하지 않으며 모든 자산 매입이 같은 목적의 QE인 것은 아닙니다.",
+      "장기 자산 매입 등을 통해 위험의 보유 주체·기대·시장 기능과 금융 조건에 영향을 준다. 신규 대출 수요 없이도 예금이 직접 생길 수 있다. 준비금 증가를 대출·지출·순재산 증가로 환산하지 않으며 모든 자산 매입이 같은 목적의 QE인 것은 아니다.",
     canonicalHref:
       "/finance/banking/central-bank-and-policy-transmission#balance-sheet-policy",
   },
@@ -30597,7 +30597,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "지급·청산·결제의 층 분리",
     aliases: ["지급결제", "clearing and settlement"],
     definition:
-      "지시의 확인·대조와 실제 의무 이행을 나누어 추적합니다. 청산은 필요하면 상계를 포함합니다. 고객 가용 잔액과 기관 간 최종성의 순서는 서비스별로 확인합니다. 결제는 중앙은행 화폐뿐 아니라 다른 장부나 유효한 상계로도 이루어질 수 있습니다.",
+      "지시의 확인·대조와 실제 의무 이행을 나누어 추적한다. 청산은 필요하면 상계를 포함한다. 고객 가용 잔액과 기관 간 최종성의 순서는 서비스별로 확인한다. 결제는 중앙은행 화폐뿐 아니라 다른 장부나 유효한 상계로도 이루어질 수 있다.",
     canonicalHref: "/finance/banking/payment-clearing-settlement#three-layers",
   },
   "gross-versus-net-settlement": {
@@ -30607,7 +30607,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "총액 결제와 차액 결제",
     aliases: ["RTGS", "실시간총액결제", "이연차액결제", "DNS"],
     definition:
-      "개별 지시를 처리할지 순포지션을 처리할지와 언제 처리할지를 구분합니다. 받은 돈은 다음 지급에 재사용할 수 있습니다. 무신용·분할 불가 조건의 모형입니다. RTGS도 대기·유동성·운영 위험이 남고 소액 거래도 RTGS로 처리할 수 있습니다.",
+      "개별 지시를 처리할지 순포지션을 처리할지와 언제 처리할지를 구분한다. 받은 돈은 다음 지급에 재사용할 수 있다. 무신용·분할 불가 조건의 모형이다. RTGS도 대기·유동성·운영 위험이 남고 소액 거래도 RTGS로 처리할 수 있다.",
     canonicalHref: "/finance/banking/payment-clearing-settlement#rtgs-vs-dns",
   },
   "netting-efficiency": {
@@ -30617,7 +30617,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Netting efficiency · 상계 효율",
     aliases: ["다자간 상계", "netting ratio"],
     definition:
-      "같은 지시 집합의 총액G와 순지급액N을 비교해1−N/G를 계산합니다. G0일 때 정의하지 않습니다. 같은 이동을 지급·수취 양쪽에서 중복 집계하지 않습니다. 줄어든250은 신용노출이나 최초 필요한 유동성을 뜻하지 않습니다.",
+      "같은 지시 집합의 총액G와 순지급액N을 비교해1−N/G를 계산한다. G0일 때 정의하지 않는다. 같은 이동을 지급·수취 양쪽에서 중복 집계하지 않는다. 줄어든250은 신용노출이나 최초 필요한 유동성을 뜻하지 않는다.",
     canonicalHref:
       "/finance/banking/payment-clearing-settlement#netting-efficiency",
   },
@@ -30628,7 +30628,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Settlement finality · 결제 최종성",
     aliases: ["최종성", "결제완결성"],
     definition:
-      "규칙과 법적 근거가 정한 최종 이전·의무 이행의 완료를 확인합니다. 반환 청구·별도 반환 지급과 원이체 기록을 구분합니다. 프로토콜 최종성과 법적 최종성은 함께 검토할 수 있으며 모든 시스템에 같은 시점을 적용하지 않습니다.",
+      "규칙과 법적 근거가 정한 최종 이전·의무 이행의 완료를 확인한다. 반환 청구·별도 반환 지급과 원이체 기록을 구분한다. 프로토콜 최종성과 법적 최종성은 함께 검토할 수 있으며 모든 시스템에 같은 시점을 적용하지 않는다.",
     canonicalHref: "/finance/banking/payment-clearing-settlement#finality",
   },
   "cross-currency-settlement-risk": {
@@ -30638,7 +30638,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "시차 결제 위험",
     aliases: ["Herstatt risk", "외환결제위험"],
     definition:
-      "두 통화를 교환할 때 한쪽 지급만 최종 완료되면 이미 보낸 원금이 위험에 노출됩니다. 원금 위험액은 확정 손실과 다릅니다. 회수율·담보·법적 청구와 유동성·대체 비용을 별도로 봅니다. 시차만이 유일한 원인은 아닙니다.",
+      "두 통화를 교환할 때 한쪽 지급만 최종 완료되면 이미 보낸 원금이 위험에 노출된다. 원금 위험액은 확정 손실과 다르다. 회수율·담보·법적 청구와 유동성·대체 비용을 별도로 본다. 시차만이 유일한 원인은 아니다.",
     canonicalHref:
       "/finance/banking/payment-clearing-settlement#cross-currency",
   },
@@ -30649,7 +30649,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Payment versus payment · 동시결제",
     aliases: ["PvP", "동시이행 결제"],
     definition:
-      "한 통화의 최종 지급을 다른 통화의 최종 지급과 조건으로 연결합니다. 물리적 전송 시각 일치나 단일 중앙은행 장부를 뜻하지 않습니다. 준수되는 교환의 원금 결제 위험을 없애도 유동성·재거래 가격·운영 위험은 남습니다.",
+      "한 통화의 최종 지급을 다른 통화의 최종 지급과 조건으로 연결한다. 물리적 전송 시각 일치나 단일 중앙은행 장부를 뜻하지 않는다. 준수되는 교환의 원금 결제 위험을 없애도 유동성·재거래 가격·운영 위험은 남는다.",
     canonicalHref: "/finance/banking/payment-clearing-settlement#pvp",
   },
   "bond-cashflow-pricing": {
@@ -32053,7 +32053,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "고르는 일이 생기는 두 조건",
     aliases: ["희소성", "대체 용도", "자유재"],
     definition:
-      "모자라다는 것만으로는 고르는 일이 생기지 않고, 그 수단을 다른 데에도 쓸 수 있어야 비로소 한쪽을 택하는 행동이 다른 쪽을 버리는 행동이 됩니다. 넉넉한 것은 아낄 이유가 없고 쓸 데가 하나뿐인 것은 아껴도 돌아오는 것이 없으므로, 두 조건이 함께 있을 때만 셈이 성립합니다.",
+      "수단이 모자라고 그 수단을 다른 데도 쓸 수 있어야 한쪽을 고르면서 다른 쪽을 포기하게 된다. 넉넉하면 아낄 필요가 없고, 쓸 곳이 하나뿐이면 아껴도 달리 얻을 게 없다. 이 두 조건이 모두 있어야 선택의 비용을 따질 수 있다.",
     canonicalHref: "/economics/scarcity/scarcity-and-opportunity-cost#why-choose",
   },
   "opportunity-cost": {
@@ -32063,7 +32063,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Opportunity cost · 기회비용",
     aliases: ["기회비용", "포기한 최선"],
     definition:
-      "어떤 선택의 값을 치른 돈이 아니라 그 선택 때문에 하지 못한 것 가운데 가장 좋은 하나로 재는 방식입니다. 포기한 것이 여럿이어도 동시에 할 수 있었던 것은 하나뿐이므로 값도 하나이며, 같은 자원이라도 사람마다 최선이 다르면 값이 달라집니다.",
+      "치른 돈만 세지 않고 그 선택 때문에 하지 못한 일 가운데 가장 좋은 하나의 가치를 비용으로 삼는다. 포기한 일이 여럿이어도 같은 시간에 하나만 할 수 있었으니 비용도 하나다. 같은 자원을 써도 사람마다 최선이 다르면 비용도 달라진다.",
     canonicalHref:
       "/economics/scarcity/scarcity-and-opportunity-cost#opportunity-cost",
   },
@@ -32074,7 +32074,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "생산가능곡선",
     aliases: ["PPF", "생산가능경계", "기회비용 체증"],
     definition:
-      "가진 자원을 남김없이 썼을 때 만들 수 있는 조합들을 이은 경계선이며, 안쪽은 자원을 놀린 것이고 바깥쪽은 닿지 않습니다. 이 선에서 읽는 것은 위치가 아니라 기울기로, 한쪽을 하나 더 얻으려면 다른 쪽을 얼마나 포기해야 하는지가 곧 기회비용입니다.",
+      "자원을 남김없이 쓸 때 만들 수 있는 조합을 연결한 경계선이다. 선 안쪽에서는 자원이 남고 바깥쪽에는 닿을 수 없다. 선 위의 위치만 보지 말고 기울기를 읽는다. 한쪽을 하나 더 얻으려면 다른 쪽을 얼마나 포기해야 하는지가 바로 기회비용이다.",
     canonicalHref:
       "/economics/scarcity/scarcity-and-opportunity-cost#opportunity-cost",
   },
@@ -32085,7 +32085,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "한 단위 더의 판정",
     aliases: ["한계 원리", "MB = MC", "한계편익 한계비용"],
     definition:
-      "얼마나 할지는 총액을 견주어서는 정해지지 않고, q번째 하나가 더 벌어 주는 것과 그 하나에 더 드는 것만 견주어 정합니다. 벌어 주는 것이 줄고 드는 것이 느는 동안에는 이 판정을 통과하는 마지막 단위에서 멈추는 것이 전체 순이득이 가장 큰 지점과 같아집니다.",
+      "총액만으로는 몇 개를 할지 정할 수 없다. q번째 하나에서 더 버는 값과 더 드는 비용을 견준다. 버는 값이 줄고 비용이 늘어나는 동안에는 이득이 남는 마지막 단위까지 하고 멈추면 전체 순이득도 가장 크다.",
     canonicalHref: "/economics/scarcity/scarcity-and-opportunity-cost#margin",
   },
   "sunk-cost": {
@@ -32095,7 +32095,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Sunk cost · 매몰비용",
     aliases: ["매몰비용", "이미 나간 값"],
     definition:
-      "이미 치렀고 어느 쪽을 골라도 똑같이 돌아오지 않는 값이며, 양쪽 계산에 같은 크기로 들어 있으므로 비교를 바꾸지 못해 판정에서 뺍니다. 일부라도 회수할 수 있으면 그만큼은 매몰이 아니고, 그 지출이 앞으로의 성공 확률에 대해 알려 주는 정보는 지우지 않습니다.",
+      "이미 치렀고 어느 쪽을 골라도 돌려받을 수 없는 돈이다. 양쪽에 같은 액수가 들어가 비교를 바꾸지 못하므로 판단에서 뺀다. 일부라도 되찾을 수 있다면 그만큼은 매몰비용에 들어가지 않는다. 과거 지출이 앞으로의 성공 확률을 짐작하게 한다면 그 정보도 남긴다.",
     canonicalHref: "/economics/scarcity/scarcity-and-opportunity-cost#sunk",
   },
   "absolute-vs-comparative-advantage": {
@@ -32105,7 +32105,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "절대우위와 비교우위",
     aliases: ["절대우위", "비교우위", "comparative advantage"],
     definition:
-      "절대우위는 같은 시간에 더 많이 만드는 쪽이고 비교우위는 그것을 만들려고 포기하는 것이 더 적은 쪽입니다. 앞쪽은 상대와 견주고 뒤쪽은 자기 안의 다른 선택지와 견주므로, 한 사람이 두 재화 모두에서 절대우위일 수는 있어도 두 재화 모두에서 비교우위일 수는 없습니다.",
+      "같은 시간에 더 많이 만드는 쪽에 절대우위가 있다. 하나를 만들 때 다른 물건을 더 적게 포기하는 쪽에 비교우위가 있다. 앞에서는 두 사람의 생산량을 견주고 뒤에서는 각자 다른 일을 했다면 만들 수 있었을 양을 먼저 구한다. 한 사람이 두 재화 모두에 절대우위를 가질 수 있어도 두 재화 모두에 비교우위를 가질 수는 없다.",
     canonicalHref: "/economics/scarcity/gains-from-trade#two-advantages",
   },
   "terms-of-trade-range": {
@@ -32115,7 +32115,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "교환이 성립하는 비율 구간",
     aliases: ["교역조건", "terms of trade", "성립 구간"],
     definition:
-      "각자가 직접 만들 때 치르는 값이 그 사람이 받아들일 수 있는 한계이므로, 교환 비율은 두 기회비용 사이에 있어야 둘 다 이득입니다. 구간의 폭이 곧 두 기회비용의 차이이고, 두 값이 같으면 폭이 0이 되어 교환할 이유가 사라집니다.",
+      "직접 만들 때의 비용이 각자의 한계다. 두 기회비용 사이에서 바꿔야 둘 다 이득을 본다. 구간의 폭은 두 기회비용의 차이다. 두 값이 같으면 폭이 0이어서 바꿀 이유가 사라진다.",
     canonicalHref: "/economics/scarcity/gains-from-trade#trade-range",
   },
   "gains-from-specialization": {
@@ -32125,7 +32125,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "특화가 만드는 이득의 크기",
     aliases: ["교환의 이득", "총이득", "비율은 몫만 정한다"],
     definition:
-      "두 사람의 이득을 더하면 교환 비율이 상쇄되어 사라지고 기회비용의 차이에 거래량을 곱한 값만 남습니다. 그래서 비율은 이득의 크기를 정하지 않고 나누는 몫만 정하며, 이득 자체는 주고받는 행위가 아니라 각자가 싸게 만드는 쪽으로 배치를 바꾼 데서 나옵니다.",
+      "두 이득을 더하면 교환 비율이 사라지고 기회비용의 차이에 거래량을 곱한 값이 남는다. 따라서 비율은 나누는 몫만 정한다. 이득은 물건을 주고받기 전에 각자가 더 싸게 만드는 일을 맡을 때 생긴다.",
     canonicalHref:
       "/economics/scarcity/gains-from-trade#where-gain-comes-from",
   },
@@ -32136,7 +32136,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "혼자서는 닿지 않는 조합",
     aliases: ["소비가능곡선", "경계선 바깥의 소비"],
     definition:
-      "교환이 가능하면 각자가 자기 생산가능곡선 바깥의 조합을 소비하게 됩니다. 만들 수 있는 능력이 늘어난 것이 아니라 싸게 만드는 쪽에 몰아 만든 뒤 바꾸는 다른 경로가 생긴 것이며, 그래서 이득의 정체는 생산량이 아니라 배치입니다.",
+      "교환을 통해 각자 생산가능곡선 바깥의 조합을 소비할 수 있다. 생산 능력은 그대로여도 각자 더 싸게 만드는 일에 시간을 쓰고 상대와 바꾸는 길이 열리기 때문이다.",
     canonicalHref:
       "/economics/scarcity/gains-from-trade#where-gain-comes-from",
   },
@@ -32147,7 +32147,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Transaction cost · 거래비용",
     aliases: ["거래비용", "탐색 비용", "계약 강제 비용"],
     definition:
-      "상대를 찾고 물건이 약속대로인지 재고 약속을 강제할 방법을 마련하는 데 드는 값까지 묶은 것입니다. 이 값은 교환의 성립 구간을 양쪽에서 갉아먹고, 기회비용의 차이보다 커지면 비교우위가 갈려 있어도 교환 자체가 일어나지 않습니다.",
+      "물건을 나르고 상대를 찾고 품질을 확인하고 약속을 지키게 하는 데 드는 비용이다. 어느 쪽이 내든 구간의 폭은 줄어든다. 이 비용이 기회비용의 차이를 넘으면 비교우위가 갈려도 교환이 이뤄지지 않는다.",
     canonicalHref:
       "/economics/scarcity/gains-from-trade#transaction-cost",
   },
@@ -32158,7 +32158,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "지불용의와 사려는 줄",
     aliases: ["지불용의", "수요곡선", "willingness to pay"],
     definition:
-      "사려는 사람이 낼 수 있는 최대 금액이며, 그 돈을 다른 데 썼을 때 얻을 것이 기준이므로 취향이 아니라 기회비용으로 정해집니다. 사람들을 이 금액의 내림차순으로 세운 것이 사려는 줄이고, 값을 올릴수록 줄이 짧아지는 이유는 그 값을 못 내는 사람이 빠지기 때문입니다.",
+      "살 사람이 낼 뜻이 있는 최대 금액이다. 그 돈을 다른 곳에 쓰면 무엇을 얻을 수 있었는지도 따져 정한다. 이 금액이 큰 사람부터 세우면 사려는 줄이 된다. 가격이 오르면 그만큼 낼 뜻이 없는 사람이 빠져 줄이 짧아진다.",
     canonicalHref:
       "/economics/prices/supply-demand-and-equilibrium#demand-side",
   },
@@ -32169,7 +32169,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "한 개 더의 값과 팔려는 줄",
     aliases: ["한계비용", "공급곡선", "marginal cost"],
     definition:
-      "파는 쪽의 기준은 평균이 아니라 한 개를 더 만드는 데 드는 값이며, 그 값보다 많이 받으면 만들고 적게 받으면 만들지 않습니다. 이 값의 오름차순이 팔려는 줄이고, 그 정체 역시 그 시간과 재료를 다른 데 썼다면 얻었을 것이라는 기회비용입니다.",
+      "파는 쪽은 한 개를 더 만드는 비용을 기준으로 삼는다. 그보다 더 받으면 만들고 덜 받으면 만들지 않는다. 이 비용이 낮은 순서로 세우면 팔려는 줄이 된다. 시간과 재료를 다른 데 썼다면 얻었을 가치가 이쪽의 기회비용이다.",
     canonicalHref:
       "/economics/prices/supply-demand-and-equilibrium#supply-side",
   },
@@ -32180,7 +32180,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "어긋남이 0이 되는 값",
     aliases: ["시장 균형", "균형가격", "market clearing"],
     definition:
-      "사려는 양과 팔려는 양이 같아져 값을 움직일 이유를 가진 사람이 아무도 남지 않는 값입니다. 정해졌다는 말의 내용은 누가 그 숫자를 골랐다는 것이 아니라 어긋남이 사라져 더 밀 힘이 없다는 것뿐입니다.",
+      "사려는 수량과 팔려는 수량이 일치해 양쪽 모두 가격을 바꿀 이유가 없는 가격이다. 누가 그 숫자를 고르지 않아도 수량의 차이가 사라지면 가격이 멈춘다.",
     canonicalHref:
       "/economics/prices/supply-demand-and-equilibrium#adjustment",
   },
@@ -32191,7 +32191,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "남는 쪽이 값을 미는 힘",
     aliases: ["초과수요", "초과공급", "가격 조정"],
     definition:
-      "사려는 양에서 팔려는 양을 뺀 값이 값을 미는 방향과 크기를 정합니다. 못 산 사람이 남으면 더 부를 수 있어 값이 오르고 못 판 사람이 남으면 깎을 수 있어 내리며, 값이 움직이면 어긋남이 줄어들기 때문에 이 힘은 스스로를 없애는 방향으로 작동합니다.",
+      "수요량에서 공급량을 뺀 값이 가격 변화의 방향과 크기를 정한다. 못 산 사람이 더 부르면 가격이 오르고 못 판 사람이 깎으면 내린다. 가격이 움직이면 수량의 차이가 줄어들어 가격을 바꿀 이유가 점점 사라진다.",
     canonicalHref:
       "/economics/prices/supply-demand-and-equilibrium#adjustment",
   },
@@ -32202,7 +32202,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "줄이 옮겨 간 것과 줄 위에서 움직인 것",
     aliases: ["수요의 변화와 수요량의 변화", "곡선 이동", "비교정학"],
     definition:
-      "값만 바뀌면 같은 줄 위에서 사람 몇이 들고 날 뿐이고 사정이 바뀌면 줄 자체가 옮겨 갑니다. 둘을 섞으면 값이 올라 양이 줄었다는 말과 사려는 마음이 커져 값이 올랐다는 말이 순환 논증이 되므로, 값과 양이 함께 어느 방향으로 움직였는지로 어느 줄이 옮겨 갔는지를 읽어야 합니다.",
+      "가격만 달라지면 같은 줄에 몇 사람이 들어오고 나간다. 낼 금액이나 비용이 달라지면 줄 전체가 움직인다. 둘을 섞으면 가격이 올라 수요량이 준다는 설명과 수요가 늘어 가격이 오른다는 설명이 제자리에서 맴돈다. 한 줄만 움직였다면 가격과 수량이 바뀐 방향을 보고 어느 줄인지 구분한다.",
     canonicalHref:
       "/economics/prices/supply-demand-and-equilibrium#shift-vs-move",
   },
@@ -32466,7 +32466,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "양쪽이 남기는 여유",
     aliases: ["소비자잉여", "생산자잉여"],
     definition:
-      "거래가 일어나려면 사는 쪽이 값보다 더 낼 수 있어야 하고 파는 쪽이 값보다 덜 들여야 하므로 양쪽에 여유가 남습니다. 사는 쪽의 여유는 낼 수 있었던 금액에서 낸 값을 뺀 것이고 파는 쪽은 받은 값에서 드는 값을 뺀 것이며, 마지막으로 거래한 쪽은 양쪽 모두 0이라 그 자리가 곧 균형입니다.",
+      "사는 쪽은 최대 금액 이하로 사고 파는 쪽은 비용 이상으로 판다. 사는 쪽 잉여는 최대 금액에서 가격을 빼고 파는 쪽 잉여는 가격에서 비용을 뺀다. 이 예에서 마지막 거래의 잉여가 양쪽 모두 0인 자리가 균형이다.",
     canonicalHref: "/economics/prices/surplus-and-efficiency#two-surpluses",
   },
   "total-surplus-price-invariance": {
@@ -32476,7 +32476,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "총량은 값과 무관하고 값은 몫만 정한다",
     aliases: ["총잉여", "쌍별 차이의 합"],
     definition:
-      "산 사람과 판 사람을 쌍으로 묶으면 실제 거래 값이 한 번 빼지고 한 번 더해져 상쇄되므로, 남는 것은 낼 수 있었던 금액과 드는 값의 차이뿐입니다. 그래서 거래가 만든 총량은 값이 얼마든 같고 값은 그것을 나누는 몫만 정하며, 차이가 양수인 쌍까지가 총량이 가장 큰 수량입니다.",
+      "같은 쌍의 두 잉여를 더하면 가격을 한 번 빼고 한 번 더해 최대 금액과 비용의 차이만 남는다. 같은 사람들이 거래한다면 가격은 몫만 정한다. 차이가 양수인 쌍까지 더하면 총잉여가 최대이고 차이가 0인 쌍까지 더해도 최대다.",
     canonicalHref: "/economics/prices/surplus-and-efficiency#total-surplus",
   },
   "deadweight-loss": {
@@ -32486,7 +32486,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "어디로도 가지 않고 사라지는 값",
     aliases: ["사중손실", "만들어지지 않은 거래"],
     definition:
-      "값을 묶거나 세금을 붙이면 한쪽에서 나간 몫이 다른 쪽으로 다 가지 않습니다. 차이만큼은 일어났을 거래가 일어나지 않아 생기지 못한 값이며, 이전과 달리 누구의 손에도 남지 않습니다.",
+      "가격을 묶거나 세금을 붙이면 한쪽에서 나간 몫이 다른 쪽으로 다 가지 않는다. 상대에게 옮겨 가거나 세수로 남은 몫을 뺀 뒤에도 손실이 남을 수 있다. 그만큼은 이뤄지지 않은 거래에서 얻을 수 있었던 이득이다.",
     canonicalHref: "/economics/prices/surplus-and-efficiency#price-cap",
   },
   "rationing-rule-matters": {
@@ -32496,7 +32496,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "값을 묶으면 누가 받을지를 따로 정해야 한다",
     aliases: ["배분 방식", "줄 서는 비용"],
     definition:
-      "값이 묶이면 값으로 줄을 세울 수 없으므로 누가 받을지를 다른 방식으로 정하게 되고, 그 방식이 사라지는 값의 크기를 바꿉니다. 낼 수 있던 금액이 큰 쪽이 받지 않으면 사는 쪽의 여유가 더 작아지며, 줄 서는 시간처럼 아무에게도 가지 않는 비용이 그 자리를 메웁니다.",
+      "가격이 묶이면 받을 사람을 다른 기준으로 고른다. 최대 금액이 큰 사람부터 사지 못하면 소비자잉여가 줄어 손실이 더 커질 수 있다. 줄 서는 시간처럼 누구에게도 돌아가지 않는 비용도 들 수 있다.",
     canonicalHref: "/economics/prices/surplus-and-efficiency#price-cap",
   },
   "efficiency-is-not-fairness": {
@@ -32506,7 +32506,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "효율은 공정을 재지 않는다",
     aliases: ["잉여 합산의 전제", "효율의 좁은 뜻"],
     definition:
-      "총량에는 누가 가져갔는지가 들어 있지 않아 같은 점수가 전혀 다른 분배에서 나오고, 잉여를 더하려면 같은 금액이 누구에게나 같은 무게라는 전제가 필요합니다. 효율적이라는 판정은 아직 만들어지지 않은 이득이 남아 있지 않다는 뜻일 뿐이므로 결론이 아니라 시작점입니다.",
+      "총잉여에는 누가 가져갔는지가 나오지 않는다. 분배가 달라도 합이 같을 수 있다. 또 누구에게 가든 같은 금액에 같은 무게를 두어야 잉여를 더할 수 있다. 효율적이라는 말은 더 만들 이득이 없다는 뜻이므로 분배에 관한 판단은 여기서 시작한다.",
     canonicalHref: "/economics/prices/surplus-and-efficiency#not-fairness",
   },
   "dispersed-knowledge": {
@@ -32516,7 +32516,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "흩어져 있는 지식",
     aliases: ["분산된 지식", "시간과 장소의 특수 사정"],
     definition:
-      "계산에 넣어야 할 사정은 통계로 올라오는 자료가 아니라 각자가 자기 상황에서만 아는 것들이며, 어디에도 모여 있지 않고 계속 바뀝니다. 그래서 중앙 배분의 어려움은 계산이 복잡하다는 데 있지 않고 계산에 넣을 자료가 애초에 한곳에 없다는 데 있습니다.",
+      "계산에 넣어야 할 사정은 각자 자기 상황에서만 알고 계속 달라진다. 처음부터 한곳에 통계 자료로 모이지 않는다. 중앙에서 물건을 나눌 때는 계산보다 자료를 모으는 일이 먼저 어려워진다.",
     canonicalHref: "/economics/prices/prices-as-information#dispersed",
   },
   "price-as-sufficient-signal": {
@@ -32526,7 +32526,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "각자의 비교를 더하면 전체 최적이 된다",
     aliases: ["값 하나가 사정을 요약한다", "왜 올랐는지 몰라도 된다"],
     definition:
-      "각자가 자기 숫자를 시장 값과 견주는 비교 하나만 하면 되고, 값이 균형값일 때 그 비교를 통과한 수가 양쪽에서 같으며 그 수량이 곧 총량이 가장 큰 수량입니다. 그래서 사정이 바뀌어도 값이 움직였다는 사실 하나가 바뀐 내용 전부를 대신하고, 왜 바뀌었는지는 몰라도 물러나야 할 쪽이 정확히 물러납니다.",
+      "각자 자기 숫자와 시장 가격을 한 번씩 견준다. 균형 가격에서는 양쪽의 조건을 통과하는 수가 같고 그 수량에서 총잉여가 최대다. 사정이 달라져도 바뀐 가격을 보고 거래할지 정할 수 있다. 그 가격이 왜 바뀌었는지까지 알 필요는 없다.",
     canonicalHref: "/economics/prices/prices-as-information#sufficient",
   },
   "price-three-roles": {
@@ -32536,7 +32536,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "한 숫자가 하는 세 가지 일",
     aliases: ["정보·유인·배분", "값의 세 역할"],
     definition:
-      "값은 사정이 바뀌었다는 것을 이유 없이 전달하고, 그 신호를 무시하면 자기 손해가 되게 만들며, 누가 가져갈지까지 정합니다. 알려 주는 것만으로는 따를 이유가 생기지 않으므로 앞의 둘이 한 숫자에 묶여 있다는 점이 핵심이고, 셋이 묶여 있어 값을 건드리는 개입은 언제나 세 가지를 함께 건드립니다.",
+      "가격은 사정이 바뀌었다고 전하고 그 신호를 무시하면 자신에게 손해가 돌아가도록 하며 누가 물건을 받을지도 정한다. 사정이 바뀌었다고 알기만 해서는 행동할 이유가 생기지 않는다. 이 세 가지 역할을 하나가 맡아 가격을 조정하면 셋이 함께 영향을 받는다.",
     canonicalHref: "/economics/prices/prices-as-information#three-roles",
   },
   "collection-before-calculation": {
@@ -32546,7 +32546,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "계산보다 수집과 검증이 먼저 걸린다",
     aliases: ["계산 문제", "사실대로 답할 이유"],
     definition:
-      "중앙에서 같은 배분에 이르려면 숫자를 모으고 그 답이 사실인지 확인한 뒤에야 풀 수 있는데, 배분이 답에 달려 있으면 유리하게 답할 이유가 생기고 모으는 사이 원본이 바뀝니다. 시장은 묻는 대신 행동을 보므로 거짓이 자기 손해가 되고 수집 단계가 아예 없으며, 그래서 비교해야 할 것은 계산의 정확도가 아니라 낡은 자료로 정확히 푸는 쪽과 최신 정보로 거칠게 반응하는 쪽입니다.",
+      "중앙에서는 답을 모으고 사실인지 확인한 뒤에야 계산할 수 있다. 그사이 사정이 달라지고 배분이 답에 달려 있으면 유리하게 말할 이유도 생긴다. 시장에서는 따로 묻지 않고 행동을 본다. 거짓으로 답하면 스스로 손해를 볼 수 있다. 결국 낡은 자료로 정확히 계산한 답과 각자 최신 정보에 따라 대략 반응한 결과를 견줘야 한다.",
     canonicalHref:
       "/economics/prices/prices-as-information#central-calculation",
   },
@@ -32557,7 +32557,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "장부에 적히는 값과 실제로 드는 값",
     aliases: ["외부효과", "사적 비용과 사회적 비용"],
     definition:
-      "만드는 쪽의 장부에 적히지 않고 제삼자가 지는 몫이 있으면 사려는 줄에도 팔려는 줄에도 그 값이 들어가지 않아 값이 사정을 잘못 말합니다. 이것은 누가 나쁜 사람이냐의 문제가 아니라 양쪽 손해 가운데 어느 쪽이 더 큰지의 문제이며, 막는 쪽도 막힌 쪽에 손해를 입힙니다.",
+      "제삼자의 부담이 생산자 장부에 빠지면 사는 쪽과 파는 쪽 어느 줄에도 그 비용이 없어 가격이 이를 반영하지 못한다. 생산을 막으면 생산자도 손해를 본다. 책임질 사람을 찾는 데 그치지 않고 두 손해 중 어느 쪽이 더 큰지 따져야 한다.",
     canonicalHref:
       "/economics/market-failure/externalities-and-social-cost#two-costs",
   },
@@ -32568,7 +32568,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "빠진 몫이 수량을 어긋나게 하는 크기",
     aliases: ["과잉 생산", "외부효과의 사중손실"],
     definition:
-      "시장은 장부에 적힌 값으로 멈출 자리를 정하고 옳은 자리는 빠진 몫까지 더해 잰 것이므로, 그 몫이 비용이면 늘 더 만들어지고 이득이면 덜 만들어집니다. 깎아먹은 양은 두 자리 사이 단위들에서 실제로 든 값이 낼 수 있던 금액을 넘은 만큼의 합이며, 그 구간에서도 만든 쪽은 손해를 보지 않습니다.",
+      "시장은 생산자의 장부만 보고 수량을 정한다. 빠진 비용을 반영해 다시 계산한 수량에 비해 비용이 빠지면 더 만들고 이득이 빠지면 덜 만드는 쪽으로 기운다. 더 만든 각 단위의 실제 비용이 최대 금액을 넘는 만큼을 더하면 손실이다. 생산자는 그 구간에서도 손해를 보지 않는다.",
     canonicalHref:
       "/economics/market-failure/externalities-and-social-cost#overproduction",
   },
@@ -32579,7 +32579,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "빠진 몫을 값에 얹기",
     aliases: ["피구세", "교정 부담금"],
     definition:
-      "빠진 몫만큼을 한 단위마다 물리면 장부가 실제와 같아져 시장이 옳은 자리에서 멈추고, 이때 아무도 제삼자의 사정을 알 필요가 없습니다. 다만 그 몫의 크기를 알아야 하는데 그 정보는 모으기 어렵고 부풀려 답할 이유가 있어, 크기가 빗나가면 덜 만들어지거나 여전히 더 만들어집니다.",
+      "한 단위마다 피해만큼 더 내면 장부가 실제 비용과 일치한다. 당사자들은 이웃의 사정을 직접 묻지 않아도 알맞은 수량을 고를 수 있다. 다만 처음에 정할 피해 정보를 모으기 어렵고 크게 부를 이유도 있다. 금액이 틀리면 덜 만들거나 여전히 더 만들 수 있다.",
     canonicalHref:
       "/economics/market-failure/externalities-and-social-cost#pricing-in",
   },
@@ -32590,7 +32590,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "권리를 누구에게 주든 수량은 같다",
     aliases: ["코스 정리", "협상으로 되돌리기"],
     definition:
-      "협상에 값이 들지 않으면 권리를 만드는 쪽에 주든 피해 쪽에 주든 만들어지는 양이 같고 돈의 방향만 반대가 됩니다. 얼마인지를 맞힐 필요 없이 양쪽이 자기 숫자를 들고 협상하면 되기 때문인데, 이 결과는 상대를 특정할 수 있고 협상 비용이 이득보다 작을 때만 성립합니다.",
+      "협상 비용이 없으면 생산자와 이웃 중 누가 권리를 갖든 수량은 같다. 누가 돈을 제안하는지가 달라진다. 밖에서 금액을 맞히지 않아도 당사자들이 각자 아는 값으로 협상하기 때문이다. 상대를 특정할 수 있어야 하고 협상 비용이 협상으로 얻는 이득보다 작아야 한다.",
     canonicalHref:
       "/economics/market-failure/externalities-and-social-cost#bargaining",
   },
@@ -32601,7 +32601,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "협상이 막힐 때 권리를 어디에 둘 것인가",
     aliases: ["초기 배치가 결과가 된다", "거래비용과 권리"],
     definition:
-      "협상에 드는 값이 막아서 생기는 이득보다 크면 아무도 협상하지 않으므로 처음 정해 준 권리 배치가 그대로 결과가 됩니다. 그래서 협상이 열렸다면 갔을 쪽에 처음부터 권리를 두는 편이 낫고, 이 판단은 값을 매기는 문제가 아니라 법이 다루는 문제로 넘어갑니다.",
+      "넷째를 막아서 얻는 이득보다 협상 비용이 크면 아무도 협상하지 않는다. 처음 정한 권리가 결과를 좌우한다. 그래서 협상이 성사됐다면 권리를 얻었을 쪽에 처음부터 둘지를 검토한다. 이 판단은 권리를 어떻게 정할지 다루는 법의 영역으로 이어진다.",
     canonicalHref:
       "/economics/market-failure/externalities-and-social-cost#bargaining",
   },
@@ -32612,7 +32612,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "같이 누리는 것은 값을 세로로 더한다",
     aliases: ["Samuelson 조건", "수직 합"],
     definition:
-      "한 개를 한 사람만 쓰는 것이면 그 한 개가 남는지를 한 사람의 값으로 판정하지만, 한 개를 여럿이 동시에 누리는 것이면 그 한 개가 만들어 내는 값이 모두의 값을 합친 것이므로 판정에도 합이 들어갑니다. 각자의 값은 전부 드는 값보다 작은데 합은 넘는 구간이 있고, 그 구간이 아무도 혼자서는 만들지 않지만 만드는 것이 맞는 구간입니다.",
+      "한 개를 혼자 쓰면 그 사람의 가치만 비용과 견준다. 같은 한 개를 여럿이 함께 누리면 각자 얻는 가치를 더해 비교한다. 어느 한 사람의 가치도 비용을 못 넘지만 합은 넘을 수 있다. 이때 함께 만들면 이득이어도 아무도 혼자 만들려 하지 않는다.",
     canonicalHref:
       "/economics/market-failure/public-goods-and-commons#vertical-sum",
   },
@@ -32623,7 +32623,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "물어보면 참말이 나오지 않는다",
     aliases: ["선호 현시", "거짓 신호"],
     definition:
-      "합을 쓰려면 각자의 값을 알아야 하는데 그 숫자는 물어보는 수밖에 없고, 물어보는 순간 답이 무엇에 쓰이는지를 대답하는 쪽도 압니다. 기우는 방향은 걷는 방식이 정해서 신고가 부담을 늘리면 줄여 말하고 늘리지 않으면 부풀려 말하며, 부담을 신고에 어떻게 엮든 둘 중 한쪽이 남습니다.",
+      "각자 얼마를 얻는지 물어야 합을 계산할 수 있다. 그런데 답하는 사람도 그 금액을 어디에 쓰는지 안다. 신고액이 부담을 늘리면 낮춰 말하고 부담을 늘리지 않으면 부풀릴 이유가 생긴다. 여기서 살핀 방식에서는 적어도 한쪽의 유인이 남는다.",
     canonicalHref:
       "/economics/market-failure/public-goods-and-commons#revelation",
   },
@@ -32634,7 +32634,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "막을 수 없으면 남는 것이 0이 될 때까지 들어온다",
     aliases: ["지대 소멸", "공유자원 과다 이용"],
     definition:
-      "들어오는 쪽이 보는 것은 자기 몫이고 전체가 더 남기는 것에는 먼저 있던 쪽의 몫이 준 만큼이 이미 빠져 있으므로, 앞의 것이 언제나 크고 들어오기는 앞의 것이 0이 될 때까지 계속됩니다. 그 자리는 전체가 가장 많이 남기는 자리를 한참 지난 곳이고, 사라진 것은 잡은 값이 아니라 잡는 데 쓴 값이 불어난 몫입니다.",
+      "새로 들어오는 배는 자기 몫을 본다. 호수 전체가 더 얻는 이득은 다른 배의 몫이 줄어든 만큼 더 작다. 그래서 전체에 가장 유리한 척수를 지나 자기 이득이 0일 때까지 배가 들어온다. 같은 어획 가치에서도 배에 쓴 비용이 늘어난 만큼 이득을 잃는다.",
     canonicalHref:
       "/economics/market-failure/public-goods-and-commons#congestion",
   },
@@ -32645,7 +32645,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "한 값으로는 총가치가 비용을 넘어도 못 채운다",
     aliases: ["단일 가격의 한계", "차별 가격의 조건"],
     definition:
-      "한 값으로 받으면 그 값보다 낮게 치는 사람이 빠지므로 값을 올리면 내는 사람이 줄고 값을 내리면 한 명당 받는 것이 줄어, 모두의 값을 합치면 비용을 넘는데도 어느 값으로도 못 채우는 경우가 생깁니다. 사람마다 다르게 받으면 채울 수 있지만 그러려면 각자의 값을 알아야 하고, 그 숫자는 물어서 얻을 수 없습니다.",
+      "요금을 올리면 그만큼 가치를 느끼지 않는 사람이 빠지고 내리면 한 사람에게서 덜 걷힌다. 모두의 가치를 합하면 비용을 넘는데도 한 요금으로는 못 채울 수 있다. 사람마다 다른 요금을 받으면 되지만 그때 필요한 각자의 금액은 묻기만 해서는 정확히 알기 어렵다.",
     canonicalHref:
       "/economics/market-failure/public-goods-and-commons#excluding",
   },
@@ -32656,7 +32656,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "구별할 수 없으면 값이 평균에 붙는다",
     aliases: ["숨은 특성", "평균에 붙는 값"],
     definition:
-      "한쪽만 물건의 상태를 알면 사는 쪽은 물건마다 다른 값을 매길 수 없어 하나의 값만 부를 수 있고, 그 값은 어느 한 물건의 값이 아니라 그 값에 나오는 물건들의 평균이 됩니다. 좋다고 말하는 것으로는 아무것도 갈라지지 않는데, 나쁜 쪽도 똑같은 말을 할 수 있기 때문입니다.",
+      "구매자는 개별 품질을 모르므로 한 가지 가격만 부를 수 있다. 그 가격에 나온 물건들의 평균 가치가 기준이다. 나쁜 물건의 주인도 좋다고 말할 수 있으므로 말로는 구별할 수 없다.",
     canonicalHref: "/economics/market-failure/information-asymmetry#pooling",
   },
   "adverse-selection-unravelling": {
@@ -32666,7 +32666,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "평균에 붙은 값이 좋은 쪽을 밀어낸다",
     aliases: ["역선택", "레몬 시장"],
     definition:
-      "부른 값이 나오는 물건의 범위를 정하고 나온 것들의 평균이 다시 그 값을 낼지를 정하는데, 값이 오르면 나오는 범위가 넓어져도 평균은 그 범위의 가운데를 따라가므로 값보다 느리게 오릅니다. 그래서 값이 일찍 멈추고 그보다 값진 물건은 나오지 않으며, 사라지는 것은 나쁜 쪽이 아니라 좋은 쪽입니다.",
+      "부른 가격에 따라 어떤 물건이 나오고 구매자가 그 평균을 보고 가격을 낼지 정한다. 이 예에서는 가격을 올려 범위가 넓어져도 평균은 범위의 가운데를 따라가므로 가격보다 천천히 오른다. 가격이 일찍 멈추면 그보다 가치가 높은 좋은 물건이 시장에서 사라진다.",
     canonicalHref: "/economics/market-failure/information-asymmetry#unravelling",
   },
   "costly-signal-separation": {
@@ -32676,7 +32676,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "얻는 값이 유형마다 달라야 표시가 갈라낸다",
     aliases: ["신호", "값비싼 표시"],
     definition:
-      "표시를 얻는 값이 유형과 무관하면 누구나 같은 방식으로 갖추므로 아무것도 갈라지지 않고, 못하는 쪽에게 더 비싸야만 그쪽이 따라오지 않아 둘이 나뉩니다. 표시가 해내는 양을 바꾸지 않는 한 전체는 표시에 들어간 값만큼 줄어들고, 잘하는 쪽까지 손해를 보는 경우도 있습니다.",
+      "비용이 같으면 누구나 같은 신호를 보내 구별할 수 없다. 일을 덜 하는 쪽에 비용이 더 커야 그쪽이 따라 하지 않는다. 신호가 능력을 바꾸지 않으면 그 비용만큼 전체 몫이 줄어든다. 잘하는 쪽까지 손해를 볼 수 있다.",
     canonicalHref: "/economics/market-failure/information-asymmetry#signaling",
   },
   "hidden-action-and-retained-share": {
@@ -32686,7 +32686,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "손해를 넘기면 주의도 같이 넘어간다",
     aliases: ["도덕적 해이", "자기부담", "공동보험"],
     definition:
-      "주의할지는 주의가 아끼는 기대 손해와 주의에 드는 값을 견줘 정해지는데, 손해를 남이 물어 주면 아끼는 몫도 그만큼 줄어 계산이 뒤집힙니다. 되돌리려면 주의 비용을 확률 차이로 나눈 만큼을 본인 장부에 남겨야 하고, 그것은 위험을 덜어 주는 일을 그만큼 포기한다는 뜻입니다.",
+      "조심해서 아끼는 기대 손해와 조심하는 데 드는 비용을 견준다. 남이 손해를 갚아 주면 아끼는 몫이 줄어서 선택이 바뀐다. 원래 선택으로 돌아가려면 주의 비용을 확률 차이로 나눈 금액 이상을 본인이 부담해야 한다. 그만큼 보험이 덜어 줄 위험도 준다.",
     canonicalHref:
       "/economics/market-failure/information-asymmetry#hidden-action",
   },
@@ -35612,7 +35612,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "레포의 매도와 환매 현금흐름",
     definition:
-      "증권을 현금과 교환한 뒤 약정한 미래 가격에 되사는 계약의 경제적 단기 담보조달 구조입니다.",
+      "증권을 넘겨 현금을 받은 뒤 약속한 값에 증권을 되산다. 경제적으로는 담보를 이용한 단기 자금 조달에 해당한다.",
     canonicalHref: "/finance/banking/repo-and-collateral-funding#names",
   },
   "repo-haircut-funding": {
@@ -35621,7 +35621,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "레포 헤어컷과 조달액",
     definition:
-      "담보 시장가치에서 일정 비율을 공제해 현금 조달액을 정하고 가격과 공제율 변화에 따라 부족액을 계산하는 방식입니다.",
+      "담보 시장가치에서 일정 비율을 빼 조달할 현금을 정한다. 담보 가격이나 공제율이 바뀌면 얼마가 모자라는지 다시 계산한다.",
     canonicalHref: "/finance/banking/repo-and-collateral-funding#mechanism",
   },
   "repo-rollover-risk": {
@@ -35630,7 +35630,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "레포의 만기 연장 위험",
     definition:
-      "자산의 보유기간보다 짧은 자금계약을 반복할 때 연장 거절로 원금을 즉시 갚아야 하는 위험입니다.",
+      "자산을 보유하는 동안 짧은 계약을 여러 번 갱신하다가 연장을 거절당하면 원금을 당장 갚아야 할 위험이다.",
     canonicalHref: "/finance/banking/repo-and-collateral-funding#limits",
   },
   "covered-call-payoff": {
@@ -69214,56 +69214,56 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "kademlia-k-bucket-sampling",
     relation: "produces",
     reason:
-      "XOR의 logarithmic distance 구간이 각 k-bucket이 대표할 node ID 영역을 결정합니다.",
+      "XOR 거리로 정한 로그 거리 구간에 따라 각 k-버킷에 속하는 노드 ID의 범위가 달라진다.",
   },
   {
     from: "kademlia-k-bucket-sampling",
     to: "kademlia-entry-lifecycle",
     relation: "constrains",
     reason:
-      "Bucket별 bounded capacity 때문에 새 node를 바로 넣지 않고 live entry와 replacement를 관리합니다.",
+      "버킷의 자리가 한정돼 있어 기존 연락처와 대기 후보를 나눠 관리한다.",
   },
   {
     from: "kademlia-entry-lifecycle",
     to: "kademlia-routing-maintenance",
     relation: "prerequisite",
     reason:
-      "Refresh 결과를 유용한 routing state로 만들려면 entry 검증·삭제·replacement 승격이 필요합니다.",
+      "갱신 결과를 경로표에 반영하려면 항목을 확인하고 실패한 항목을 지운 뒤 대기 후보를 올려야 한다.",
   },
   {
     from: "kademlia-xor-distance",
     to: "kad-shortlist-state",
     relation: "prerequisite",
     reason:
-      "Lookup shortlist는 모든 후보를 같은 target에 대한 XOR 거리로 정렬해야 다음 query를 고를 수 있습니다.",
+      "다음에 누구에게 물어볼지 정하려면 모든 후보를 같은 목표까지의 XOR 거리로 정렬해야 한다.",
   },
   {
     from: "kademlia-k-bucket-sampling",
     to: "kad-shortlist-state",
     relation: "produces",
     reason:
-      "Local k-bucket 표본이 iterative lookup이 시작할 target-near seed 후보를 제공합니다.",
+      "내 k-버킷에서 목표에 가까운 연락처를 골라 반복 탐색을 시작한다.",
   },
   {
     from: "kad-shortlist-state",
     to: "kad-alpha-query-round",
     relation: "prerequisite",
     reason:
-      "후보별 terminal·in-flight 상태가 있어야 최대 alpha개의 미조회 peer만 중복 없이 질의할 수 있습니다.",
+      "후보별 종료 여부와 진행 상태를 기록해야 아직 묻지 않은 곳을 최대 alpha개까지 중복 없이 고를 수 있다.",
   },
   {
     from: "kad-alpha-query-round",
     to: "kad-lookup-terminal-receipt",
     relation: "produces",
     reason:
-      "각 round의 query·응답·timeout 결과를 합쳐 최종 shortlist와 종료 이유를 재현합니다.",
+      "매번 요청과 응답, 시간 초과 결과를 모아 마지막 후보 목록과 종료 이유를 재현한다.",
   },
   {
     from: "kad-bootstrap-refresh",
     to: "kademlia-routing-maintenance",
     relation: "extends",
     reason:
-      "Self·random target lookup은 비어 있거나 오래된 routing distance coverage를 새 후보로 다시 채웁니다.",
+      "내 ID와 임의의 ID를 찾아보면서 비거나 낡은 거리 구간에 새 후보를 채운다.",
   },
   {
     from: "sybil-identity-independence",
@@ -69277,14 +69277,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "dht-eclipse-view-capture",
     relation: "constrains",
     reason:
-      "Prefix·ASN·source concentration 제한은 한 network group이 victim view를 채우는 비용을 높입니다.",
+      "대역과 ASN, 출처의 쏠림을 제한하면 한 네트워크 집단이 한 노드의 후보 목록을 독점하는 비용이 높아진다.",
   },
   {
     from: "kademlia-entry-lifecycle",
     to: "dht-eclipse-view-capture",
     relation: "prerequisite",
     reason:
-      "Poisoning·eviction·replacement·restart 경로를 알려면 routing entry가 들어오고 나가는 규칙을 먼저 알아야 합니다.",
+      "경로표 오염과 항목의 퇴출, 대기 후보의 승격, 재시작 시 상태를 점검하려면 연락처가 경로표에 들어오고 나가는 규칙부터 알아야 한다.",
   },
   {
     from: "dht-network-diversity-budget",
@@ -69326,7 +69326,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "gossipsub-validation-score",
     relation: "constrains",
     reason:
-      "Peer score는 local behavior signal일 뿐 여러 peer identity의 operator 독립성을 증명하지 못합니다.",
+      "상대의 점수는 내 노드가 관찰한 행동을 나타낸다. 여러 ID의 운영자가 서로 독립적이라는 증거는 아니다.",
   },
   {
     from: "torrent-metainfo-integrity",
@@ -69340,7 +69340,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "bittorrent-peer-discovery-boundary",
     relation: "extends",
     reason:
-      "BEP 5 DHT는 Kademlia 계열 routing을 info-hash에 대응하는 peer contact 탐색 용도로 확장합니다.",
+      "BEP 5 DHT는 Kademlia 계열의 경로 탐색을 확장해 정보 해시(info-hash)에 해당하는 피어의 연락처를 찾는다.",
   },
   {
     from: "bittorrent-peer-discovery-boundary",
@@ -69361,70 +69361,70 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "discv4-endpoint-proof",
     relation: "prerequisite",
     reason:
-      "Matching PING/PONG이 endpoint proof가 되려면 packet hash·signature·expiration과 reply token을 먼저 검증해야 합니다.",
+      "PING과 PONG으로 주소를 확인하려면 패킷 해시와 서명, 만료 시각, 응답 토큰을 먼저 검증해야 한다.",
   },
   {
     from: "discv4-endpoint-proof",
     to: "discv4-findnode-neighbors-boundary",
     relation: "constrains",
     reason:
-      "최근 valid PONG을 받은 sender에게만 amplification 가능한 NEIGHBORS와 ENR response를 보내도록 제한합니다.",
+      "최근 유효한 PONG을 보낸 상대에게만 큰 NEIGHBORS와 ENR 응답을 보낸다.",
   },
   {
     from: "kademlia-xor-distance",
     to: "discv4-findnode-neighbors-boundary",
     relation: "extends",
     reason:
-      "Discv4는 public-key hash XOR distance를 사용해 target-near node contact를 Ethereum discovery packet으로 반환합니다.",
+      "discv4는 공개 키 해시 사이의 XOR 거리를 써서 목표에 가까운 노드의 연락처를 이더리움 탐색 패킷에 담아 돌려준다.",
   },
   {
     from: "discv4-findnode-neighbors-boundary",
     to: "ethereum-node-record-sequence",
     relation: "produces",
     reason:
-      "Target-near node를 찾은 뒤 ENR sequence를 비교하고 signed record를 요청해야 endpoint와 capability를 갱신할 수 있습니다.",
+      "목표에 가까운 노드를 찾은 뒤 ENR 일련번호를 비교하고 서명된 기록을 요청해야 주소와 지원 기능을 갱신할 수 있다.",
   },
   {
     from: "ethereum-node-record-sequence",
     to: "discv5-whoareyou-handshake",
     relation: "prerequisite",
     reason:
-      "Initiator는 recipient의 signed identity key·node ID·UDP endpoint를 담은 ENR를 알아야 v5 handshake를 시작할 수 있습니다.",
+      "v5에서 연결 절차를 시작하는 쪽은 수신자의 신원 키와 노드 ID, UDP 주소를 담은 서명된 ENR을 알아야 한다.",
   },
   {
     from: "discv5-masking-encryption-boundary",
     to: "discv5-whoareyou-handshake",
     relation: "constrains",
     reason:
-      "WHOAREYOU와 handshake header의 masking을 session 보안으로 오해하지 않아야 identity proof와 AES-GCM message protection의 실제 경계를 설명할 수 있습니다.",
+      "WHOAREYOU와 핸드셰이크 헤더의 마스킹을 세션 보호와 구분해야 신원 증명과 AES-GCM의 보호 범위를 설명할 수 있다.",
   },
   {
     from: "discv5-whoareyou-handshake",
     to: "discv5-session-key-schedule",
     relation: "produces",
     reason:
-      "WHOAREYOU challenge, ordered node IDs와 ephemeral-static ECDH가 두 방향 AES-GCM key의 HKDF context를 제공합니다.",
+      "WHOAREYOU 확인 값과 순서가 정해진 노드 ID, 임시 키와 고정 키의 ECDH 결과가 양방향 AES-GCM 키를 얻는 HKDF의 입력이 된다.",
   },
   {
     from: "discv5-session-key-schedule",
     to: "discv5-distance-list-lookup",
     relation: "prerequisite",
     reason:
-      "FINDNODE와 여러 NODES message를 인증·복호화하고 request ID를 맞추려면 유효한 discovery session key가 필요합니다.",
+      "FINDNODE와 여러 NODES를 인증하고 복호화해 요청 ID를 맞추려면 유효한 탐색 세션 키가 필요하다.",
   },
   {
     from: "kad-alpha-query-round",
     to: "discv5-distance-list-lookup",
     relation: "extends",
     reason:
-      "일반 Kademlia shortlist 반복을 recipient 기준 logarithmic distance 목록과 multi-packet NODES 검증으로 구체화합니다.",
+      "Kademlia의 반복 탐색에서 수신자 기준의 로그 거리 목록을 쓰고 여러 패킷으로 나뉜 NODES 응답을 검증하는 과정을 살펴본다.",
   },
   {
     from: "discv5-session-key-schedule",
     to: "discv5-talk-extension-boundary",
     relation: "prerequisite",
     reason:
-      "TALKREQ/TALKRESP payload도 discovery AES-GCM session과 request ID 경계 안에서 보호되고 맞춰져야 합니다.",
+      "TALKREQ와 TALKRESP의 데이터도 탐색 세션의 AES-GCM으로 보호하고 요청 ID로 서로 맞춘다.",
   },
   {
     from: "nat-mapping-filtering-separation",
@@ -73780,7 +73780,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "kubo-provider-candidate-boundary",
     relation: "extends",
     reason:
-      "Generic lookup terminal result를 Kubo provider candidate stream으로 구체화합니다.",
+      "일반 탐색의 종료 결과를 Kubo에서 콘텐츠 제공 후보가 차례로 나오는 과정과 연결한다.",
   },
   {
     from: "kubo-provider-candidate-boundary",
@@ -87376,56 +87376,56 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "unit-of-account",
     relation: "contrasts",
     reason:
-      "넘겨받는 데 쓰이는 일과 값을 적는 자로 쓰이는 일은 서로 다른 기능이며, 고인플레이션 국가처럼 둘이 서로 다른 대상에 맡겨지는 경우가 실제로 있습니다.",
+      "넘겨받는 데 쓰이는 일과 값을 적는 자로 쓰이는 일은 서로 다른 기능이며, 고인플레이션 국가처럼 둘이 서로 다른 대상에 맡겨지는 경우가 실제로 있다.",
   },
   {
     from: "medium-of-exchange",
     to: "store-of-value",
     relation: "contrasts",
     reason:
-      "잘 팔리지 않는 자산은 가치를 오래 저장해도 매개로는 쓰기 어렵고, 값이 흔들리는 통화는 매개로 쓰이면서도 저장에는 나쁩니다. 두 기능은 독립적으로 판정해야 합니다.",
+      "잘 팔리지 않는 자산은 가치를 오래 저장해도 매개로는 쓰기 어렵고, 값이 흔들리는 통화는 매개로 쓰이면서도 저장에는 나쁘다. 두 기능은 독립적으로 판정해야 한다.",
   },
   {
     from: "medium-of-exchange",
     to: "credit-money",
     relation: "prerequisite",
     reason:
-      "매개에 필요한 것이 남들의 수용뿐이라는 점을 먼저 알아야, 매개가 물건이 아니라 발행자의 약속이어도 된다는 결론으로 넘어갈 수 있습니다.",
+      "매개에 필요한 것이 남들의 수용뿐이라는 점을 먼저 알아야, 매개가 물건이 아니라 발행자의 약속이어도 된다는 결론으로 넘어갈 수 있다.",
   },
   {
     from: "store-of-value",
     to: "credit-money",
     relation: "constrains",
     reason:
-      "신용화폐의 저장 기능은 발행자가 약속을 지킬 수 있는 범위까지만 유지되므로, 발행자의 상환 능력이 저장 품질의 상한을 정합니다.",
+      "신용화폐의 저장 기능은 발행자가 약속을 지킬 수 있는 범위까지만 유지되므로, 발행자의 상환 능력이 저장 품질의 상한을 정한다.",
   },
   {
     from: "legal-tender",
     to: "medium-of-exchange",
     relation: "constrains",
     reason:
-      "법이 강제 통용력을 부여하면 채무 변제 국면에서 수용 여부가 개인의 선택에서 벗어나므로, 매개가 성립하는 조건의 일부가 믿음에서 법으로 옮겨 갑니다.",
+      "법이 강제 통용력을 부여하면 채무 변제 국면에서 수용 여부가 개인의 선택에서 벗어나므로, 매개가 성립하는 조건의 일부가 믿음에서 법으로 옮겨 간다.",
   },
   {
     from: "credit-money",
     to: "monetary-aggregate",
     relation: "prerequisite",
     reason:
-      "돈이 누군가의 채무라는 사실을 알아야 발행 주체와 보유 주체를 갈라 중복을 지우는 집계 절차가 왜 필요한지 설명됩니다.",
+      "돈이 누군가의 채무라는 사실을 알아야 발행 주체와 보유 주체를 갈라 중복을 지우는 집계 절차가 왜 필요한지 설명된다.",
   },
   {
     from: "unit-of-account",
     to: "monetary-aggregate",
     relation: "prerequisite",
     reason:
-      "서로 다른 금융상품의 잔액을 더하려면 같은 계산 단위로 적혀 있어야 하므로, 계산 단위 기능이 집계의 전제가 됩니다.",
+      "서로 다른 금융상품의 잔액을 더하려면 같은 계산 단위로 적혀 있어야 하므로, 계산 단위 기능이 집계의 전제가 된다.",
   },
   {
     from: "store-of-value",
     to: "time-value-of-money",
     relation: "prerequisite",
     reason:
-      "돈이 구매력을 미래로 옮기는 일을 한다는 것을 먼저 받아들여야, 옮기는 동안 값이 달라진다는 성질을 계산 대상으로 삼을 수 있습니다.",
+      "돈이 구매력을 미래로 옮기는 일을 한다는 것을 먼저 받아들여야, 옮기는 동안 값이 달라진다는 성질을 계산 대상으로 삼을 수 있다.",
   },
   {
     from: "exponentiation",
@@ -87439,42 +87439,42 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "compound-interest",
     relation: "produces",
     reason:
-      "시점이 다르면 값이 다르다는 성질을 앞 방향으로 계산하면 매 기간 배율을 곱하는 복리 식이 나옵니다.",
+      "시점이 다르면 값이 다르다는 성질을 앞 방향으로 계산하면 매 기간 배율을 곱하는 복리 식이 나온다.",
   },
   {
     from: "compound-interest",
     to: "discount-factor",
     relation: "produces",
     reason:
-      "미래로 보내는 곱셈을 그대로 뒤집으면 오늘로 되돌리는 나눗셈이 되고, 그 몫을 계수로 묶은 것이 할인계수입니다.",
+      "미래로 보내는 곱셈을 그대로 뒤집으면 오늘로 되돌리는 나눗셈이 되고, 그 몫을 계수로 묶은 것이 할인계수다.",
   },
   {
     from: "discount-factor",
     to: "net-present-value",
     relation: "prerequisite",
     reason:
-      "각 시점 금액을 같은 단위로 바꿔 주는 계수가 있어야 흩어진 현금흐름의 합이 뜻을 가집니다.",
+      "각 시점 금액을 같은 단위로 바꿔 주는 계수가 있어야 흩어진 현금흐름의 합이 뜻을 가진다.",
   },
   {
     from: "net-present-value",
     to: "internal-rate-of-return",
     relation: "produces",
     reason:
-      "순현재가치를 0으로 만드는 할인율을 되묻는 것이 내부수익률이므로, 같은 식을 미지수만 바꿔 푼 결과입니다.",
+      "순현재가치를 0으로 만드는 할인율을 되묻는 것이 내부수익률이므로, 같은 식을 미지수만 바꿔 푼 결과이다.",
   },
   {
     from: "internal-rate-of-return",
     to: "net-present-value",
     relation: "contrasts",
     reason:
-      "하나는 금액으로 하나는 비율로 답하며 규모·기간이 다를 때 순위가 어긋나므로, 두 지표는 서로 다른 질문에 쓰입니다.",
+      "하나는 금액으로 하나는 비율로 답하며 규모·기간이 다를 때 순위가 어긋나므로, 두 지표는 서로 다른 질문에 쓰인다.",
   },
   {
     from: "real-interest-rate",
     to: "discount-factor",
     relation: "constrains",
     reason:
-      "명목 현금흐름은 명목 할인율로, 실질 현금흐름은 실질 할인율로 짝지어야 하므로 실질금리 구분이 할인 계산의 유효 조건을 정합니다.",
+      "명목 현금흐름은 명목 할인율로, 실질 현금흐름은 실질 할인율로 짝지어야 하므로 실질금리 구분이 할인 계산의 유효 조건을 정한다.",
   },
   {
     from: "logarithm",
@@ -87488,203 +87488,203 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "bank-balance-sheet",
     relation: "prerequisite",
     reason:
-      "예금이 은행의 채무라는 정의를 먼저 받아들여야 예금이 장부의 오른쪽에 적히는 이유가 설명되고, 자산과 부채의 구분이 뒤집히지 않습니다.",
+      "예금이 은행의 채무라는 정의를 먼저 받아들여야 예금이 장부의 오른쪽에 적히는 이유가 설명되고, 자산과 부채의 구분이 뒤집히지 않는다.",
   },
   {
     from: "bank-balance-sheet",
     to: "deposit-creation",
     relation: "prerequisite",
     reason:
-      "자산과 부채가 어느 쪽에 적히는지를 알아야 대출 한 건이 양쪽을 동시에 늘린다는 사실이 읽힙니다.",
+      "자산과 부채가 어느 쪽에 적히는지를 알아야 대출 한 건이 양쪽을 동시에 늘린다는 사실이 읽힌다.",
   },
   {
     from: "deposit-creation",
     to: "monetary-aggregate",
     relation: "produces",
     reason:
-      "통화지표의 대부분을 차지하는 예금이 이 기장에서 생기므로, 대출 잔액의 변화가 통화량 변화로 이어집니다.",
+      "통화지표의 대부분을 차지하는 예금이 이 기장에서 생기므로, 대출 잔액의 변화가 통화량 변화로 이어진다.",
   },
   {
     from: "money-multiplier-ceiling",
     to: "deposit-creation",
     relation: "constrains",
     reason:
-      "지급준비율은 예금 창조의 산술적 상한을 정하지만 창조의 절차는 아니어서, 상한과 메커니즘을 구분해야 인과 방향을 뒤집지 않습니다.",
+      "지급준비율은 예금 창조의 산술적 상한을 정하지만 창조의 절차는 아니어서, 상한과 메커니즘을 구분해야 인과 방향을 뒤집지 않는다.",
   },
   {
     from: "deposit-creation",
     to: "maturity-transformation",
     relation: "produces",
     reason:
-      "대출로 만들어진 긴 자산과 언제든 청구 가능한 예금이 같은 장부에 남으면서 만기 불일치가 구조적으로 생깁니다.",
+      "대출로 만들어진 긴 자산과 언제든 청구 가능한 예금이 같은 장부에 남으면서 만기 불일치가 구조적으로 생긴다.",
   },
   {
     from: "maturity-transformation",
     to: "self-fulfilling-bank-run",
     relation: "produces",
     reason:
-      "긴 자산을 급하게 팔 때 생기는 손실이 인출 순서에 따라 배분되므로, 먼저 찾을 유인이 만들어집니다.",
+      "긴 자산을 급하게 팔 때 생기는 손실이 인출 순서에 따라 배분되므로, 먼저 찾을 유인이 만들어진다.",
   },
   {
     from: "deposit-insurance",
     to: "self-fulfilling-bank-run",
     relation: "constrains",
     reason:
-      "한도 안에서 순서와 무관하게 돌려받는다고 보장하면 먼저 찾을 유인이 사라져 조정 실패가 성립하지 않습니다.",
+      "한도 안에서 순서와 무관하게 돌려받는다고 보장하면 먼저 찾을 유인이 사라져 조정 실패가 성립하지 않는다.",
   },
   {
     from: "lender-of-last-resort",
     to: "self-fulfilling-bank-run",
     relation: "constrains",
     reason:
-      "담보를 받고 현금을 공급하면 자산을 급매하지 않아도 되므로 손실이 인출 순서에 따라 커지는 경로 자체가 끊깁니다.",
+      "담보를 받고 현금을 공급하면 자산을 급매하지 않아도 되므로 손실이 인출 순서에 따라 커지는 경로 자체가 끊긴다.",
   },
   {
     from: "deposit-insurance",
     to: "lender-of-last-resort",
     relation: "contrasts",
     reason:
-      "앞은 예금자의 선택을 바꾸고 뒤는 은행의 현금 부족을 메우므로, 막는 실패의 종류와 적용 대상이 다릅니다.",
+      "앞은 예금자의 선택을 바꾸고 뒤는 은행의 현금 부족을 메우므로, 막는 실패의 종류와 적용 대상이 다르다.",
   },
   {
     from: "bank-balance-sheet",
     to: "central-bank-balance-sheet",
     relation: "contrasts",
     reason:
-      "상업은행의 부채는 예금자에 대한 빚이지만 중앙은행의 부채는 은행 사이의 최종 결제 수단이라, 같은 장부 형식에서 지위가 갈립니다.",
+      "상업은행의 부채는 예금자에 대한 빚이지만 중앙은행의 부채는 은행 사이의 최종 결제 수단이라, 같은 장부 형식에서 지위가 갈린다.",
   },
   {
     from: "central-bank-balance-sheet",
     to: "open-market-operation",
     relation: "prerequisite",
     reason:
-      "자산을 사면 부채인 준비금이 늘어난다는 장부 관계를 알아야 증권 매매가 왜 준비금 조절 수단인지 설명됩니다.",
+      "자산을 사면 부채인 준비금이 늘어난다는 장부 관계를 알아야 증권 매매가 왜 준비금 조절 수단인지 설명된다.",
   },
   {
     from: "policy-rate",
     to: "rate-corridor",
     relation: "prerequisite",
     reason:
-      "공표한 목표값이 있어야 그 목표를 감싸는 상하한을 어디에 둘지 정할 수 있습니다.",
+      "공표한 목표값이 있어야 그 목표를 감싸는 상하한을 어디에 둘지 정할 수 있다.",
   },
   {
     from: "rate-corridor",
     to: "policy-rate",
     relation: "produces",
     reason:
-      "선택지를 바닥과 천장 사이로 제한하면 은행 간 금리가 그 구간에 갇혀 공표한 목표가 실제 시장금리로 실현됩니다.",
+      "선택지를 바닥과 천장 사이로 제한하면 은행 간 금리가 그 구간에 갇혀 공표한 목표가 실제 시장금리로 실현된다.",
   },
   {
     from: "open-market-operation",
     to: "policy-rate",
     relation: "optimizes",
     reason:
-      "구간 안에서 남거나 모자라는 준비금을 매일 흡수·공급해 실제 금리를 목표에 더 가깝게 붙입니다.",
+      "구간 안에서 남거나 모자라는 준비금을 매일 흡수·공급해 실제 금리를 목표에 더 가깝게 붙인다.",
   },
   {
     from: "policy-rate",
     to: "expectations-hypothesis-of-rates",
     relation: "prerequisite",
     reason:
-      "장기금리가 앞으로의 단기금리 기대 평균으로 설명되려면 그 단기금리가 무엇이고 누가 정하는지가 먼저 정해져야 합니다.",
+      "장기금리가 앞으로의 단기금리 기대 평균으로 설명되려면 그 단기금리가 무엇이고 누가 정하는지가 먼저 정해져야 한다.",
   },
   {
     from: "expectations-hypothesis-of-rates",
     to: "monetary-transmission",
     relation: "produces",
     reason:
-      "하루짜리 한 점이 만기별 금리 전체를 움직이는 통로가 기대이므로, 이 관계가 파급경로의 첫 단계를 이룹니다.",
+      "하루짜리 한 점이 만기별 금리 전체를 움직이는 통로가 기대이므로, 이 관계가 파급경로의 첫 단계를 이룬다.",
   },
   {
     from: "monetary-transmission",
     to: "discount-factor",
     relation: "constrains",
     reason:
-      "정책금리 변화가 할인율을 바꾸면 같은 미래 현금흐름의 현재가치가 달라져 자산가격 경로가 작동합니다.",
+      "정책금리 변화가 할인율을 바꾸면 같은 미래 현금흐름의 현재가치가 달라져 자산가격 경로가 작동한다.",
   },
   {
     from: "quantitative-easing",
     to: "expectations-hypothesis-of-rates",
     relation: "optimizes",
     reason:
-      "장기물 매입과 유지 약속은 기대 평균과 기간 프리미엄 두 항을 각각 눌러 장기금리를 낮추려는 개입입니다.",
+      "장기물 매입과 유지 약속은 기대 평균과 기간 프리미엄 두 항을 각각 눌러 장기금리를 낮추려는 개입이다.",
   },
   {
     from: "money-multiplier-ceiling",
     to: "quantitative-easing",
     relation: "constrains",
     reason:
-      "준비금 증가가 예금 증가로 자동 전환되지 않는다는 앞 글의 결론이 양적완화 효과를 수량으로 읽지 못하게 막습니다.",
+      "준비금 증가가 예금 증가로 자동 전환되지 않는다는 앞 글의 결론이 양적완화 효과를 수량으로 읽지 못하게 막는다.",
   },
   {
     from: "central-bank-balance-sheet",
     to: "payment-clearing-settlement-layers",
     relation: "prerequisite",
     reason:
-      "기관 사이의 최종 결제가 중앙은행 계정 잔액의 이동으로 이루어지므로, 그 장부를 알아야 결제 층이 어디서 끝나는지 설명됩니다.",
+      "기관 사이의 최종 결제가 중앙은행 계정 잔액의 이동으로 이루어지므로, 그 장부를 알아야 결제 층이 어디서 끝나는지 설명된다.",
   },
   {
     from: "payment-clearing-settlement-layers",
     to: "gross-versus-net-settlement",
     relation: "prerequisite",
     reason:
-      "청산과 결제를 분리해 두었기 때문에 언제 얼마를 넘길지를 따로 고를 수 있고, 그 선택이 두 방식으로 갈립니다.",
+      "청산과 결제를 분리해 두었기 때문에 언제 얼마를 넘길지를 따로 고를 수 있고, 그 선택이 두 방식으로 갈린다.",
   },
   {
     from: "netting-efficiency",
     to: "gross-versus-net-settlement",
     relation: "evaluates",
     reason:
-      "차액 결제가 총액 결제 대비 자금을 얼마나 아끼는지를 이 비율로 재므로, 두 방식의 맞바꿈을 수치로 판정하는 기준이 됩니다.",
+      "차액 결제가 총액 결제 대비 자금을 얼마나 아끼는지를 이 비율로 재므로, 두 방식의 맞바꿈을 수치로 판정하는 기준이 된다.",
   },
   {
     from: "gross-versus-net-settlement",
     to: "settlement-finality",
     relation: "constrains",
     reason:
-      "차액 결제에서는 정산 시각 전까지 되돌릴 여지가 남으므로, 최종성이 생기는 시점 자체가 선택한 방식에 따라 달라집니다.",
+      "차액 결제에서는 정산 시각 전까지 되돌릴 여지가 남으므로, 최종성이 생기는 시점 자체가 선택한 방식에 따라 달라진다.",
   },
   {
     from: "settlement-finality",
     to: "self-fulfilling-bank-run",
     relation: "contrasts",
     reason:
-      "최종성은 규칙으로 되돌림을 막아 불확실성을 없애는 장치이고 뱅크런은 규칙이 없을 때 예상이 결과를 만드는 실패라, 같은 조정 문제의 반대편입니다.",
+      "최종성은 규칙으로 되돌림을 막아 불확실성을 없애는 장치이고 뱅크런은 규칙이 없을 때 예상이 결과를 만드는 실패라, 같은 조정 문제의 반대편이다.",
   },
   {
     from: "cross-currency-settlement-risk",
     to: "settlement-finality",
     relation: "constrains",
     reason:
-      "각 통화의 최종성이 서로 다른 시각에 생기기 때문에 그 사이에 원금이 노출되며, 한 시스템 안의 최종성만으로는 이 틈이 닫히지 않습니다.",
+      "각 통화의 최종성이 서로 다른 시각에 생기기 때문에 그 사이에 원금이 노출되며, 한 시스템 안의 최종성만으로는 이 틈이 닫히지 않는다.",
   },
   {
     from: "payment-versus-payment",
     to: "cross-currency-settlement-risk",
     relation: "constrains",
     reason:
-      "두 이체를 하나의 조건으로 묶으면 한쪽만 넘어간 상태가 생기지 않아 원금 전액이 걸리는 노출 자체가 사라집니다.",
+      "두 이체를 하나의 조건으로 묶으면 한쪽만 넘어간 상태가 생기지 않아 원금 전액이 걸리는 노출 자체가 사라진다.",
   },
   {
     from: "pow-chainwork-probabilistic-finality",
     to: "settlement-finality",
     relation: "contrasts",
     reason:
-      "한쪽은 되돌리는 비용이 커져 위험이 점점 작아지는 확률적 성질이고 다른 쪽은 법과 규칙이 시점을 선언하는 것이라, 같은 단어를 쓰지만 보장의 원천이 다릅니다.",
+      "한쪽은 되돌리는 비용이 커져 위험이 점점 작아지는 확률적 성질이고 다른 쪽은 법과 규칙이 시점을 선언하는 것이라, 같은 단어를 쓰지만 보장의 원천이 다르다.",
   },
   {
     from: "net-present-value",
     to: "bond-cashflow-pricing",
     relation: "prerequisite",
     reason:
-      "흩어진 현금흐름을 한 시점으로 모아 더하는 계산이 먼저 있어야, 채권의 이자와 원금을 그 식에 꽂아 넣을 수 있습니다.",
+      "흩어진 현금흐름을 한 시점으로 모아 더하는 계산이 먼저 있어야, 채권의 이자와 원금을 그 식에 꽂아 넣을 수 있다.",
   },
   {
     from: "discount-factor",
     to: "bond-cashflow-pricing",
     relation: "prerequisite",
     reason:
-      "각 시점의 금액을 오늘 값으로 되돌리는 계수가 채권 가격의 모든 항을 이룹니다.",
+      "각 시점의 금액을 오늘 값으로 되돌리는 계수가 채권 가격의 모든 항을 이룬다.",
   },
   {
     from: "bond-cashflow-pricing",
@@ -87698,7 +87698,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "yield-to-maturity",
     relation: "extends",
     reason:
-      "만기수익률은 현금흐름의 부호가 한 번만 바뀌는 경우의 내부수익률이라, 해가 여러 개 나오는 문제가 생기지 않습니다.",
+      "만기수익률은 현금흐름의 부호가 한 번만 바뀌는 경우의 내부수익률이라, 해가 여러 개 나오는 문제가 생기지 않는다.",
   },
   {
     from: "ytm-reinvestment-assumption",
@@ -87733,21 +87733,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "yield-curve",
     relation: "produces",
     reason:
-      "만기별 금리를 기대 평균과 프리미엄의 합으로 보는 관계가 곡선의 모양을 설명하는 근거가 됩니다.",
+      "만기별 금리를 기대 평균과 프리미엄의 합으로 보는 관계가 곡선의 모양을 설명하는 근거가 된다.",
   },
   {
     from: "yield-curve",
     to: "discount-factor",
     relation: "constrains",
     reason:
-      "정확한 할인은 모든 시점에 같은 r을 쓰는 것이 아니라 곡선에서 만기별 금리를 읽어 오는 것이므로, 곡선이 할인계수의 값을 정합니다.",
+      "정확한 할인은 모든 시점에 같은 r을 쓰는 것이 아니라 곡선에서 만기별 금리를 읽어 오는 것이므로, 곡선이 할인계수의 값을 정한다.",
   },
   {
     from: "monetary-transmission",
     to: "yield-curve",
     relation: "constrains",
     reason:
-      "정책금리 경로에 대한 기대가 곡선의 짧은 쪽부터 긴 쪽까지를 끌어당기므로, 파급경로가 곡선 모양의 변화 원인이 됩니다.",
+      "정책금리 경로에 대한 기대가 곡선의 짧은 쪽부터 긴 쪽까지를 끌어당기므로, 파급경로가 곡선 모양의 변화 원인이 된다.",
   },
   {
     from: "bond-cashflow-pricing",
@@ -87782,7 +87782,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "dividend-discount-model",
     relation: "prerequisite",
     reason:
-      "현금흐름을 한 시점으로 모아 더하는 계산이 있어야 만기 없는 배당 흐름의 합을 세울 수 있습니다.",
+      "현금흐름을 한 시점으로 모아 더하는 계산이 있어야 만기 없는 배당 흐름의 합을 세울 수 있다.",
   },
   {
     from: "dividend-discount-model",
@@ -87810,7 +87810,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "dividend-discount-model",
     relation: "prerequisite",
     reason:
-      "각 시점의 배당을 오늘 값으로 되돌리는 계수가 등비급수의 항을 이룹니다.",
+      "각 시점의 배당을 오늘 값으로 되돌리는 계수가 등비급수의 항을 이룬다.",
   },
   {
     from: "variance",
@@ -87873,7 +87873,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "discount-factor",
     relation: "produces",
     reason:
-      "요구 수익률이 정해지면 앞선 글들이 비워 두었던 할인율 r의 값이 채워져 현재가치 계산이 닫힙니다.",
+      "요구 수익률이 정해지면 앞선 글들이 비워 두었던 할인율 r의 값이 채워져 현재가치 계산이 닫힌다.",
   },
   {
     from: "capm-required-return",
@@ -87901,21 +87901,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "bank-failure-externality",
     relation: "produces",
     reason:
-      "한 은행의 실패를 보고 비슷한 은행에서도 인출이 일어나는 경로가 곧 예상을 통한 전염이므로, 조정 실패가 외부효과의 한 통로가 됩니다.",
+      "한 은행의 실패를 보고 비슷한 은행에서도 인출이 일어나는 경로가 곧 예상을 통한 전염이므로, 조정 실패가 외부효과의 한 통로가 된다.",
   },
   {
     from: "netting-efficiency",
     to: "bank-failure-externality",
     relation: "constrains",
     reason:
-      "정산 전까지 남아 있는 미결제 익스포저가 직접 전염 경로의 크기를 정하므로, 상계와 최종성 설계가 번짐의 범위를 좌우합니다.",
+      "정산 전까지 남아 있는 미결제 익스포저가 직접 전염 경로의 크기를 정하므로, 상계와 최종성 설계가 번짐의 범위를 좌우한다.",
   },
   {
     from: "deposit-insurance",
     to: "bank-failure-externality",
     relation: "constrains",
     reason:
-      "보장이 인출 유인을 없애 전염을 막는 동시에 예금자의 감시 유인도 없애, 규제가 그 자리를 대신 메워야 하는 이유가 됩니다.",
+      "보장이 인출 유인을 없애 전염을 막는 동시에 예금자의 감시 유인도 없애, 규제가 그 자리를 대신 메워야 하는 이유가 된다.",
   },
   {
     from: "bank-failure-externality",
@@ -87936,7 +87936,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "loss-absorbing-capital",
     relation: "prerequisite",
     reason:
-      "자기자본이 자산에서 부채를 뺀 차액이라는 장부 관계가 있어야 자본비율을 감당 가능한 손실률로 읽을 수 있습니다.",
+      "자기자본이 자산에서 부채를 뺀 차액이라는 장부 관계가 있어야 자본비율을 감당 가능한 손실률로 읽을 수 있다.",
   },
   {
     from: "risk-weighted-assets",
@@ -87957,7 +87957,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "maturity-transformation",
     relation: "constrains",
     reason:
-      "자본이 두꺼워도 만기 불일치는 그대로 남으므로, 짧은 유출에 대비한 보유 요건이 그 구조의 취약점을 따로 제한합니다.",
+      "자본이 두꺼워도 만기 불일치는 그대로 남으므로, 짧은 유출에 대비한 보유 요건이 그 구조의 취약점을 따로 제한한다.",
   },
   {
     from: "liquidity-requirement",
@@ -88083,7 +88083,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "coercion-monopoly",
     relation: "contrasts",
     reason:
-      "둘 다 '여기서 끝난다'는 규칙으로 되돌림을 막는 구조이지만, 한쪽은 결제 시스템의 규칙이고 다른 쪽은 분쟁의 최종 판정이라 적용 대상이 다릅니다.",
+      "둘 다 '여기서 끝난다'는 규칙으로 되돌림을 막는 구조이지만, 한쪽은 결제 시스템의 규칙이고 다른 쪽은 분쟁의 최종 판정이라 적용 대상이 다르다.",
   },
   {
     from: "stationary-bandit-horizon",
@@ -88606,7 +88606,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "shadow-of-the-future",
     relation: "prerequisite",
     reason:
-      "미래의 값을 오늘의 값으로 바꾸는 도구가 있어야 계속 지킬 때의 합과 한 번 어길 때의 합을 견줄 수 있습니다.",
+      "미래의 값을 오늘의 값으로 바꾸는 도구가 있어야 계속 지킬 때의 합과 한 번 어길 때의 합을 견줄 수 있다.",
   },
   {
     from: "shadow-of-the-future",
@@ -88837,7 +88837,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "overruling-threshold",
     relation: "prerequisite",
     reason:
-      "앞으로 쌓일 개선과 지금 한 번에 치르는 값을 견주려면 미래의 값을 오늘의 값으로 바꾸는 도구가 있어야 합니다.",
+      "앞으로 쌓일 개선과 지금 한 번에 치르는 값을 견주려면 미래의 값을 오늘의 값으로 바꾸는 도구가 있어야 한다.",
   },
   {
     from: "overruling-threshold",
@@ -89273,182 +89273,182 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "opportunity-cost",
     relation: "produces",
     reason:
-      "한쪽을 고르는 것이 곧 다른 쪽을 버리는 것이면, 버린 쪽이 그 선택의 값이 됩니다.",
+      "한쪽을 고를 때 다른 쪽을 포기해야 한다면 포기한 쪽의 가치가 선택의 비용이 된다.",
   },
   {
     from: "opportunity-cost",
     to: "production-possibility-frontier",
     relation: "produces",
     reason:
-      "포기한 최선을 두 재화에 대해 그리면 경계선이 되고, 그 기울기가 곧 기회비용입니다.",
+      "두 재화를 만들 때 포기한 최선을 그리면 경계선이 생긴다. 그 기울기에서 기회비용을 읽는다.",
   },
   {
     from: "opportunity-cost",
     to: "marginal-decision-rule",
     relation: "prerequisite",
     reason:
-      "한 단위 더 하는 데 드는 값은 그 단위를 다른 데 쓰지 못하는 값이므로, 기회비용으로 재야 판정이 성립합니다.",
+      "한 단위 더 쓸 때 드는 비용은 그 단위를 다른 데 썼다면 얻었을 값이므로 기회비용으로 재야 제대로 비교할 수 있다.",
   },
   {
     from: "opportunity-cost",
     to: "sunk-cost",
     relation: "produces",
     reason:
-      "값을 포기한 것으로 재면, 어느 쪽을 골라도 똑같이 사라진 값은 포기한 것이 없어 비교에서 빠집니다.",
+      "포기한 것으로 비용을 재면 어느 쪽이든 이미 사라진 금액은 이번 선택으로 포기하는 몫이 없어 비교에서 빠진다.",
   },
   {
     from: "sunk-cost",
     to: "marginal-decision-rule",
     relation: "constrains",
     reason:
-      "이미 나간 값을 MB나 MC에 넣으면 같은 값이 양쪽에 더해져 멈출 자리가 엉뚱한 곳으로 옮겨 갑니다.",
+      "이미 쓴 돈은 두 선택에 똑같이 들어가므로 비교에서 빠진다. 한쪽의 MB나 MC에만 다시 넣으면 멈출 곳을 잘못 잡을 수 있다.",
   },
   {
     from: "marginal-decision-rule",
     to: "optimal-care-level",
     relation: "produces",
     reason:
-      "한 단계 올릴 때의 비용과 줄어드는 기대 손해를 견주는 주의 수준 계산은 이 판정을 예방 조치에 그대로 적용한 것입니다.",
+      "더 조심할 때 드는 비용과 그만큼 줄어드는 기대 손해를 견줘 주의 수준을 정하는 일은 이 판단 기준을 예방 조치에 그대로 쓴 예다.",
   },
   {
     from: "marginal-decision-rule",
     to: "marginal-deterrence",
     relation: "produces",
     reason:
-      "억제를 하느냐 마느냐가 아니라 어디까지 하느냐로 묻는 형량의 층은 같은 판정을 죄의 무게에 적용한 결과입니다.",
+      "형량은 억제가 필요한지를 넘어 어디까지 억제할지 묻는다. 같은 판단 기준을 죄의 무게에 적용한 셈이다.",
   },
   {
     from: "opportunity-cost",
     to: "time-value-of-money",
     relation: "produces",
     reason:
-      "지금 받은 돈을 굴릴 수 있다는 것은 나중에 받는 쪽이 그 굴림을 포기한다는 뜻이므로, 시점 차이의 값이 기회비용으로 설명됩니다.",
+      "지금 돈을 받으면 그 돈을 굴릴 수 있지만 나중에 받으면 그 기회를 포기한다. 받는 시점이 달라질 때의 가치 차이를 기회비용으로 설명할 수 있는 이유다.",
   },
   {
     from: "opportunity-cost",
     to: "absolute-vs-comparative-advantage",
     relation: "prerequisite",
     reason:
-      "비교우위는 만든 양이 아니라 포기한 것으로 재는 값의 비교이므로 기회비용이 먼저 정의되어야 합니다.",
+      "비교우위는 생산량만 보지 않고 생산할 때 포기한 가치를 비교하므로 기회비용을 먼저 알아야 한다.",
   },
   {
     from: "absolute-vs-comparative-advantage",
     to: "terms-of-trade-range",
     relation: "produces",
     reason:
-      "각자가 직접 만들 때의 값이 다르면 그 두 값 사이가 곧 둘 다 받아들이는 구간이 됩니다.",
+      "각자 직접 만드는 비용이 다르면 그 사이에 둘 다 받아들이는 구간이 생긴다.",
   },
   {
     from: "terms-of-trade-range",
     to: "gains-from-specialization",
     relation: "produces",
     reason:
-      "구간 안의 두 이득을 더하면 비율이 상쇄되어 기회비용의 차이에 거래량을 곱한 값만 남습니다.",
+      "구간 안에서는 두 이득을 합치면 비율이 지워지고 기회비용의 차이에 거래량을 곱한 값만 남는다.",
   },
   {
     from: "gains-from-specialization",
     to: "consumption-beyond-own-frontier",
     relation: "produces",
     reason:
-      "배치를 바꿔 얻은 이득이 각자에게 돌아가면 혼자서는 닿지 않던 조합을 소비하게 됩니다.",
+      "일을 나눠 얻은 이득 덕에 각자 혼자서는 만들지 못한 조합을 소비한다.",
   },
   {
     from: "production-possibility-frontier",
     to: "consumption-beyond-own-frontier",
     relation: "contrasts",
     reason:
-      "만들 수 있는 경계는 그대로인데 소비할 수 있는 조합이 그 바깥으로 나가므로 두 경계를 갈라 봐야 합니다.",
+      "생산 가능한 조합의 경계가 그대로여도 소비 가능한 조합은 그 밖으로 나갈 수 있어 두 경계를 구분해야 한다.",
   },
   {
     from: "transaction-cost",
     to: "terms-of-trade-range",
     relation: "constrains",
     reason:
-      "옮기고 재고 지키는 값이 상한을 끌어내려 구간을 좁히고, 기회비용의 차이를 넘으면 구간을 없앱니다.",
+      "운반과 확인, 약속 이행에 드는 비용이 상한을 낮춘다. 이 비용이 기회비용의 차이를 넘으면 구간이 사라진다.",
   },
   {
     from: "marginal-decision-rule",
     to: "gains-from-specialization",
     relation: "constrains",
     reason:
-      "기회비용이 수량에 따라 오르면 자기 값이 상대의 값과 만나는 지점에서 특화가 멈추므로 완전한 특화가 답이 아니게 됩니다.",
+      "수량에 따라 기회비용이 오르면 자기 비용이 상대 비용과 만나는 곳에서 특화를 멈춘다. 그래서 완전히 특화하는 편이 늘 좋은 것은 아니다.",
   },
   {
     from: "transaction-cost",
     to: "property-rule-vs-liability-rule",
     relation: "prerequisite",
     reason:
-      "협상 비용과 옮겨서 느는 값을 견주어 보호 방식을 고르는 판단은 이 비용이 먼저 정의되어야 성립합니다.",
+      "협상 비용을 알아야 권리를 옮겨 늘어날 가치와 견주어 보호 방식을 고를 수 있다.",
   },
   {
     from: "transaction-cost",
     to: "enforceable-promise-filters",
     relation: "produces",
     reason:
-      "약속을 강제할 방법이 없으면 지키는 값이 커져 구간이 닫히므로, 구속력 있는 약속은 이 비용을 낮추는 장치로 읽힙니다.",
+      "약속을 강제할 수 없으면 지키게 하는 비용이 커져 구간이 닫힌다. 구속력 있는 약속은 이 비용을 낮춘다.",
   },
   {
     from: "opportunity-cost",
     to: "willingness-to-pay",
     relation: "prerequisite",
     reason:
-      "낼 수 있는 최대 금액의 기준은 그 돈을 다른 데 썼을 때 얻을 것이므로 기회비용이 먼저 정의되어야 합니다.",
+      "낼 수 있는 최대 금액을 정할 때는 그 돈을 달리 썼다면 얻을 값을 기준으로 삼으므로 기회비용부터 알아야 한다.",
   },
   {
     from: "marginal-decision-rule",
     to: "supply-as-marginal-cost",
     relation: "produces",
     reason:
-      "전체가 남는지가 아니라 이 한 개가 남는지를 묻는 판정을 파는 쪽에 적용한 것이 팔려는 줄입니다.",
+      "전체로 이득을 보는지에 앞서 한 개 더 팔면 남는지를 파는 쪽에서 따져 보면 팔려는 줄이 나온다.",
   },
   {
     from: "willingness-to-pay",
     to: "market-equilibrium",
     relation: "prerequisite",
     reason:
-      "값에서 사려는 양을 셀 수 있어야 어긋남을 계산할 수 있습니다.",
+      "한 가격에서 사려는 수량을 세어야 두 수량의 차이를 구할 수 있다.",
   },
   {
     from: "supply-as-marginal-cost",
     to: "market-equilibrium",
     relation: "prerequisite",
     reason:
-      "값에서 팔려는 양을 셀 수 있어야 어긋남을 계산할 수 있습니다.",
+      "한 가격에서 팔려는 수량을 세어야 두 수량의 차이를 구할 수 있다.",
   },
   {
     from: "excess-demand-adjustment",
     to: "market-equilibrium",
     relation: "produces",
     reason:
-      "남는 쪽이 값을 미는 힘이 스스로를 없애는 방향으로 작동하므로 어긋남이 0인 자리로 값이 모입니다.",
+      "거래하지 못한 쪽에서 가격을 바꾸면 두 수량의 차이가 줄어든다. 차이가 0이 되는 지점에서 가격이 멈춘다.",
   },
   {
     from: "market-equilibrium",
     to: "shift-vs-movement-along",
     relation: "prerequisite",
     reason:
-      "값이 어디서 멈추는지가 정해져야 그 자리가 옮겨 간 것과 그 자리로 되돌아가는 것을 가를 수 있습니다.",
+      "가격이 멈출 자리를 알아야 그 자리가 바뀌었는지, 원래 자리로 돌아가는 중인지 구분할 수 있다.",
   },
   {
     from: "terms-of-trade-range",
     to: "market-equilibrium",
     relation: "extends",
     reason:
-      "두 사람의 기회비용 사이 어디로 정해지는지를 답하지 못한 자리를, 사람이 많아졌을 때 두 줄의 모양이 메웁니다.",
+      "두 사람의 기회비용 사이 어디로 정해질지 알려면 시장에 여러 사람이 있을 때 수요와 공급이 그리는 두 줄을 살펴야 한다.",
   },
   {
     from: "transaction-cost",
     to: "excess-demand-adjustment",
     relation: "constrains",
     reason:
-      "상대를 찾고 값을 다시 부르는 데 값이 들면 어긋남이 있어도 곧바로 값이 움직이지 않아 하나의 값 대신 분포가 남습니다.",
+      "상대를 찾고 가격을 다시 부르는 데 비용이 들면 수량이 어긋나도 가격이 바로 움직이지 않는다. 가격이 하나로 모이지 않고 흩어질 수 있다.",
   },
   {
     from: "market-equilibrium",
     to: "settlement-range",
     relation: "contrasts",
     reason:
-      "둘 다 양쪽이 받아들일 수 있는 구간에서 하나의 숫자가 나오는 구조이지만, 한쪽은 많은 사람의 어긋남이 밀어 정하고 다른 쪽은 두 당사자의 협상이 정합니다.",
+      "양쪽이 받아들일 수 있는 구간에서 숫자 하나가 정해진다. 한쪽에서는 여러 사람의 수요와 공급이 어긋나 가격이 움직이고 다른 쪽에서는 두 당사자가 협상한다.",
   },
   {
     from: "request-path-control-path-split",
@@ -89720,343 +89720,343 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "consumer-and-producer-surplus",
     relation: "prerequisite",
     reason:
-      "값이 어디서 멈추는지가 정해져야 그 값을 기준으로 양쪽의 여유를 잴 수 있습니다.",
+      "균형 가격을 알아야 그 가격을 기준으로 각자 얼마나 여유가 있는지 잴 수 있다.",
   },
   {
     from: "consumer-and-producer-surplus",
     to: "total-surplus-price-invariance",
     relation: "produces",
     reason:
-      "두 여유를 쌍으로 묶어 더하면 값이 상쇄되어 차이만 남는 형태가 나옵니다.",
+      "두 잉여를 한 거래씩 묶어 합치면 가격이 사라지고 최대 금액과 비용의 차이만 남는다.",
   },
   {
     from: "gains-from-specialization",
     to: "total-surplus-price-invariance",
     relation: "extends",
     reason:
-      "둘 사이에서 비율이 이득의 크기가 아니라 몫만 정했던 것을 여럿 사이로 그대로 넓힌 것입니다.",
+      "교환 비율이 두 사람의 몫만 정한다는 설명을 여러 사람이 거래할 때로 넓힌다.",
   },
   {
     from: "marginal-decision-rule",
     to: "total-surplus-price-invariance",
     relation: "produces",
     reason:
-      "차이가 뒤집히기 직전까지 더하면 합이 최대가 된다는 논증이 한 단위 판정과 같습니다.",
+      "차이의 부호가 뒤집히기 직전까지 더하면 합이 가장 커진다는 논리는 한 단위씩 비교할 때와 같다.",
   },
   {
     from: "total-surplus-price-invariance",
     to: "deadweight-loss",
     relation: "prerequisite",
     reason:
-      "총량을 잴 자가 있어야 개입 뒤에 줄어든 몫을 사라진 값으로 셀 수 있습니다.",
+      "총잉여를 재야 개입 뒤 줄어든 몫을 손실로 셀 수 있다.",
   },
   {
     from: "rationing-rule-matters",
     to: "deadweight-loss",
     relation: "constrains",
     reason:
-      "누가 받을지를 정하는 방식에 따라 사라지는 값의 크기가 달라지므로 사중손실은 하나의 숫자가 아니라 범위입니다.",
+      "물건을 누가 받느냐에 따라 잃는 몫이 다르므로 사중손실도 여러 값이 될 수 있다.",
   },
   {
     from: "efficiency-is-not-fairness",
     to: "total-surplus-price-invariance",
     relation: "constrains",
     reason:
-      "총량에는 분배가 들어 있지 않고 합산 자체가 같은 금액의 무게를 같다고 두므로, 이 자로 좋고 나쁨을 판정할 수 없습니다.",
+      "총잉여는 분배를 보여 주지 않는다. 합을 구할 때 같은 돈은 누구에게나 무게가 같다고 가정했으므로 이 수치만으로 좋고 나쁨을 정할 수 없다.",
   },
   {
     from: "efficiency-is-not-fairness",
     to: "collective-decision",
     relation: "contrasts",
     reason:
-      "총량을 얼마나 포기하고 분배를 바꿀지는 이 자가 답하지 못하고 한 사회에 하나만 존재할 수 있는 결정의 영역으로 넘어갑니다.",
+      "분배를 바꾸려고 총잉여를 얼마나 포기할지는 사회 전체가 하나의 결정을 내려야 하는 문제다.",
   },
   {
     from: "dispersed-knowledge",
     to: "price-as-sufficient-signal",
     relation: "prerequisite",
     reason:
-      "알아야 할 것이 흩어져 있다는 문제가 있어야 값 하나가 그것을 대신한다는 결론에 뜻이 생깁니다.",
+      "필요한 지식이 흩어져 있어서 가격 하나로도 각자 결정할 수 있다는 점이 중요해진다.",
   },
   {
     from: "market-equilibrium",
     to: "price-as-sufficient-signal",
     relation: "prerequisite",
     reason:
-      "값이 균형값이어야 양쪽 비교를 통과한 수가 같아지고 그 수량이 총량 최대와 맞물립니다.",
+      "균형 가격에서 양쪽의 비교를 통과한 수가 같아지고 그 수량에서 총잉여가 가장 커진다.",
   },
   {
     from: "total-surplus-price-invariance",
     to: "price-as-sufficient-signal",
     relation: "prerequisite",
     reason:
-      "쌍별 차이가 양수인 구간의 끝이 총량 최대 수량이라는 앞 글의 결과가 이 정리의 도착점입니다.",
+      "쌍별 차이가 양수인 구간 끝에서 총잉여가 최대가 된다는 결과에 이른다. 차이가 0인 거래까지 넣어도 최대다.",
   },
   {
     from: "price-as-sufficient-signal",
     to: "price-three-roles",
     relation: "constrains",
     reason:
-      "알려 주는 것만으로는 따를 이유가 생기지 않으므로 신호 기능만으로 이 정리를 설명할 수 없습니다.",
+      "정보를 얻는다고 행동할 이유까지 생기지는 않는다. 가격이 정보를 전한다는 설명만으로 이 결과를 모두 설명할 수는 없다.",
   },
   {
     from: "price-three-roles",
     to: "rationing-rule-matters",
     relation: "produces",
     reason:
-      "값을 묶으면 나누는 역할이 꺼지므로 누가 받을지를 다른 방식으로 정해야 합니다.",
+      "가격을 묶으면 가격으로 배분하기 어려워 누가 받을지 다른 방식으로 정해야 한다.",
   },
   {
     from: "dispersed-knowledge",
     to: "collection-before-calculation",
     relation: "produces",
     reason:
-      "자료가 각자에게만 있으면 계산 전에 모으는 단계가 생기고 그 단계가 병목이 됩니다.",
+      "각자만 아는 정보를 계산에 쓰려면 먼저 모아야 한다. 이 단계에 시간이 걸린다.",
   },
   {
     from: "collection-before-calculation",
     to: "transaction-cost",
     relation: "extends",
     reason:
-      "상대를 찾고 약속을 강제하는 값에 더해, 사정을 알아내고 사실인지 확인하는 값도 같은 항목에 들어갑니다.",
+      "상대를 찾고 약속을 지키게 하는 비용에 사정을 알아내고 사실인지 확인하는 비용도 더한다.",
   },
   {
     from: "opportunity-cost",
     to: "dispersed-knowledge",
     relation: "produces",
     reason:
-      "낼 수 있는 금액이 그 사람이 지금 무엇을 포기할 수 있는지로 정해지므로, 그 값은 본인의 사정과 함께 계속 움직입니다.",
+      "얼마까지 낼 수 있는지는 지금 그 사람이 무엇을 포기할 수 있는지로 정해지므로 사정이 달라질 때마다 금액도 바뀐다.",
   },
   {
     from: "price-as-sufficient-signal",
     to: "private-vs-social-cost",
     relation: "constrains",
     reason:
-      "각자의 비교가 전체 최적과 맞물리려면 관련된 사람이 모두 두 줄 안에 있어야 하는데, 제삼자는 밖에 있습니다.",
+      "각자의 결정과 전체 최적 수량이 맞으려면 영향을 받는 사람이 모두 두 줄 안에 있어야 한다. 거래 당사자가 아닌 제삼자는 그 밖에 있다.",
   },
   {
     from: "private-vs-social-cost",
     to: "externality-quantity-distortion",
     relation: "produces",
     reason:
-      "두 비용이 갈라지면 시장이 멈추는 자리와 옳은 자리가 달라지고 그 사이가 과잉이 됩니다.",
+      "실제 비용이 더 크면 두 기준으로 정한 수량이 달라질 수 있다. 그 차이가 과잉 생산량이다.",
   },
   {
     from: "total-surplus-price-invariance",
     to: "externality-quantity-distortion",
     relation: "prerequisite",
     reason:
-      "쌍별 차이를 더해 봉우리를 찾는 방법을 그대로 쓰되 드는 값에 빠진 몫을 더해 다시 잽니다.",
+      "쌍별 차이를 더해 최대인 수량을 찾되 원래 비용에 빠진 몫을 더해 다시 계산한다.",
   },
   {
     from: "pricing-in-the-missing-cost",
     to: "externality-quantity-distortion",
     relation: "optimizes",
     reason:
-      "빠진 몫만큼을 장부에 얹으면 시장이 멈추는 자리가 옳은 자리로 옮겨 갑니다.",
+      "빠진 비용만큼 장부에 더하면 시장이 사회 비용을 반영한 수량에서 멈춘다.",
   },
   {
     from: "collection-before-calculation",
     to: "pricing-in-the-missing-cost",
     relation: "constrains",
     reason:
-      "얹을 크기를 알려면 피해 정보를 모아야 하는데 그 정보가 바로 모으기 어렵고 부풀려 답할 이유가 있는 종류입니다.",
+      "얼마를 더해야 할지 알려면 피해 정보를 모아야 한다. 이 정보는 모으기 어렵고 당사자가 부풀려 답할 이유도 있다.",
   },
   {
     from: "rights-assignment-and-bargaining",
     to: "externality-quantity-distortion",
     relation: "optimizes",
     reason:
-      "권리만 정해 주고 맡겨도 협상이 열리면 옳은 수량에 이릅니다.",
+      "권리만 정해도 협상 조건이 맞으면 사회 비용을 센 수량에 이른다.",
   },
   {
     from: "transaction-cost",
     to: "rights-assignment-and-bargaining",
     relation: "constrains",
     reason:
-      "상대를 찾고 재고 강제하는 값이 막아서 생기는 이득보다 크면 협상이 열리지 않아 이 결과가 성립하지 않습니다.",
+      "상대를 찾고 확인하고 이행을 강제할 비용이 피해를 막아 생기는 이득보다 크면 협상이 시작되지 않아 이 결과를 얻을 수 없다.",
   },
   {
     from: "rights-assignment-and-bargaining",
     to: "rights-placement-when-bargaining-fails",
     relation: "contrasts",
     reason:
-      "협상이 열릴 때는 권리 위치가 수량을 바꾸지 않지만 막히면 그 위치가 그대로 결과가 됩니다.",
+      "협상이 가능하면 처음 권리가 누구에게 있는지와 무관하게 생산량이 같다. 막히면 그 권리가 결과를 정한다.",
   },
   {
     from: "rights-placement-when-bargaining-fails",
     to: "property-rule-vs-liability-rule",
     relation: "produces",
     reason:
-      "협상 비용에 따라 동의를 요구할지 값을 매겨 옮길지를 고르는 법 쪽 판단이 이 결론의 구체형입니다.",
+      "협상 비용에 따라 동의를 요구할지 가치를 매겨 권리를 옮길지 고르는 법의 판단이 이 결론을 구체적으로 보여 준다.",
   },
   {
     from: "rights-assignment-and-bargaining",
     to: "optimal-care-level",
     relation: "contrasts",
     reason:
-      "미리 협상할 상대를 특정할 수 없는 사고에서는 협상 경로가 닫혀 한 단계 비교로 주의 수준을 정하게 됩니다.",
+      "미리 상대를 특정하지 못하는 사고는 협상이 어렵다. 한 단계 더 조심할 때의 이득과 비용을 견줘 주의 수준을 정한다.",
   },
   {
     from: "public-good",
     to: "vertical-summation-rule",
     relation: "produces",
     reason:
-      "한 사람이 더 누려도 남의 몫이 줄지 않는다는 성질이 값을 더하는 방향을 옆에서 세로로 바꿉니다.",
+      "한 사람이 더 써도 남의 몫이 줄지 않으므로 같은 한 개에서 얻는 가치를 세로로 더한다.",
   },
   {
     from: "marginal-decision-rule",
     to: "vertical-summation-rule",
     relation: "prerequisite",
     reason:
-      "한 개씩 늘리며 더 얻는 것과 더 드는 것을 견주는 절차를 그대로 쓰되 더 얻는 쪽만 합으로 바꿉니다.",
+      "한 개 더 할 때 얻는 값과 드는 비용을 비교하는 절차를 그대로 쓰되 얻는 쪽만 여러 사람의 합으로 바꾼다.",
   },
   {
     from: "vertical-summation-rule",
     to: "preference-revelation-problem",
     relation: "constrains",
     reason:
-      "합을 쓰려면 각자의 값을 숫자로 알아야 하는데 그 숫자를 얻는 경로가 물어보는 것뿐입니다.",
+      "합을 내려면 각자가 얻을 금액부터 알아야 하는데 여기서는 직접 묻는 길밖에 없다.",
   },
   {
     from: "free-rider-problem",
     to: "preference-revelation-problem",
     relation: "contrasts",
     reason:
-      "앞의 것은 낼지 말지의 유인이고 이것은 얼마나 원한다고 말할지의 유인이라, 기여를 강제해도 이쪽은 남습니다.",
+      "보탤지 말지를 정하는 일과 얼마를 원한다고 말하는 일은 다르다. 보태도록 강제해도 어떤 금액을 답할지의 문제는 남는다.",
   },
   {
     from: "collection-before-calculation",
     to: "preference-revelation-problem",
     relation: "produces",
     reason:
-      "계산에 필요한 값이 흩어져 있고 말로만 모을 수 있다는 조건이 거짓 신고의 자리를 만듭니다.",
+      "필요한 값이 흩어져 있고 말로만 모을 수 있으면 거짓으로 신고할 여지가 생긴다.",
   },
   {
     from: "private-vs-social-cost",
     to: "rent-dissipation",
     relation: "produces",
     reason:
-      "들어오는 배가 남들의 몫을 줄인 만큼이 자기 장부에 없다는 것이 같은 구조의 반복입니다.",
+      "새로 들어오는 배 때문에 다른 배의 몫이 줄어든다. 자기 장부에서 그만큼 빠진다는 점이 같다.",
   },
   {
     from: "externality-quantity-distortion",
     to: "rent-dissipation",
     relation: "prerequisite",
     reason:
-      "두 판정 기준이 갈라져 수량이 어긋난다는 계산을 피해자가 여럿인 경우로 옮긴 것입니다.",
+      "두 판단 기준이 달라 수량이 어긋나는 계산을 여러 사람이 피해를 볼 때로 넓힌다.",
   },
   {
     from: "pricing-in-the-missing-cost",
     to: "rent-dissipation",
     relation: "optimizes",
     reason:
-      "입어료를 남의 몫이 준 만큼으로 매기면 들어오기가 맞는 자리에서 멈춥니다.",
+      "다른 배의 몫이 준 만큼 입어료를 내면 알맞은 수에서 새 배가 들어오기를 멈춘다.",
   },
   {
     from: "commons-self-governance",
     to: "rent-dissipation",
     relation: "constrains",
     reason:
-      "규칙을 세워 오래 유지한 사례가 여럿이므로 이 결과가 빼놓을 수 없는 자원의 필연은 아닙니다.",
+      "스스로 규칙을 세워 공유자원을 오래 지킨 사례가 여럿 있다. 새 이용자를 막기 어렵다고 해서 반드시 이 결과에 이르지는 않는다.",
   },
   {
     from: "uniform-price-underfunding",
     to: "preference-revelation-problem",
     relation: "constrains",
     reason:
-      "사람마다 다르게 받는 길이 열리려면 각자의 값을 알아야 하는데 그것이 바로 얻을 수 없는 숫자입니다.",
+      "서로 다른 돈을 받으려면 각자 얼마나 원하는지 알아야 하는데 그 숫자부터 얻기 어렵다.",
   },
   {
     from: "total-surplus-price-invariance",
     to: "uniform-price-underfunding",
     relation: "contrasts",
     reason:
-      "한 값이 몫만 정하고 총량을 건드리지 않던 것은 값을 낸 사람만 쓰는 재화에서의 이야기입니다.",
+      "같은 거래에서 가격이 몫만 정한다는 설명은 값을 낸 사람만 쓸 수 있는 재화에 관한 이야기다.",
   },
   {
     from: "vertical-summation-rule",
     to: "uniform-price-underfunding",
     relation: "prerequisite",
     reason:
-      "합이 비용을 넘는다는 판정과 한 값으로 그 합을 걷을 수 있느냐가 다른 문제임을 보이는 순서입니다.",
+      "합친 가치는 비용을 넘는지, 한 요금으로 그 비용을 걷을 수 있는지를 나누어 살핀다.",
   },
   {
     from: "price-as-sufficient-signal",
     to: "pooled-price-on-hidden-quality",
     relation: "constrains",
     reason:
-      "값 하나가 사정을 옳게 전달하려면 양쪽이 같은 물건을 보고 있어야 하는데 그 전제가 여기서 깨집니다.",
+      "가격 하나가 사정을 제대로 전하려면 양쪽이 같은 물건을 보고 있어야 한다. 여기서는 그 전제가 깨진다.",
   },
   {
     from: "preference-revelation-problem",
     to: "pooled-price-on-hidden-quality",
     relation: "contrasts",
     reason:
-      "앞은 내가 얼마나 원하는지를 숨기는 문제이고 이것은 내 물건이 어떤지를 숨기는 문제라, 말로 물어서는 둘 다 얻을 수 없습니다.",
+      "한쪽은 자기가 얼마나 원하는지 숨기고 다른 쪽은 자기 물건의 품질을 숨긴다. 어느 쪽에서든 말로 묻기만 해서는 사실을 알기 어렵다.",
   },
   {
     from: "pooled-price-on-hidden-quality",
     to: "adverse-selection-unravelling",
     relation: "produces",
     reason:
-      "값이 평균에 붙으면 평균보다 나은 쪽이 언제나 손해를 보고 물러납니다.",
+      "구매자가 평균 가치만큼 내면 그보다 자기 물건을 더 높이 평가하는 사람은 손해를 보므로 물러난다.",
   },
   {
     from: "adverse-selection-unravelling",
     to: "costly-signal-separation",
     relation: "produces",
     reason:
-      "밀려나는 쪽에게 자기를 드러낼 이유가 생기고, 말로는 안 되므로 값이 드는 표시를 찾게 됩니다.",
+      "시장에서 밀려나는 쪽은 자신을 알릴 이유가 있다. 말만으로 구별할 수 없으니 비용이 드는 신호를 찾는다.",
   },
   {
     from: "transaction-cost",
     to: "costly-signal-separation",
     relation: "constrains",
     reason:
-      "상대가 어떤지를 재는 데 드는 값이 바로 이 표시의 값이며, 그것이 되찾는 몫보다 크면 장치를 세울 이유가 없습니다.",
+      "상대의 특성을 확인하는 데 드는 비용이 이 표시의 비용이다. 되찾는 몫보다 비용이 크면 이 장치를 둘 이유가 없다.",
   },
   {
     from: "costly-signal-separation",
     to: "enforceable-promise-filters",
     relation: "produces",
     reason:
-      "지킬 뜻이 없는 쪽에게 더 부담스러운 형식을 요구해 걸러 내는 법 쪽 요건이 같은 구조의 구체형입니다.",
+      "법에서 약속을 지킬 뜻이 없는 쪽에 더 부담스러운 형식을 요구해 약속을 가리는 경우도 같은 원리다.",
   },
   {
     from: "private-vs-social-cost",
     to: "hidden-action-and-retained-share",
     relation: "produces",
     reason:
-      "손해가 자기 장부에서 빠져나가면 결정이 어긋난다는 구조를 계약 뒤의 행동으로 옮긴 것입니다.",
+      "손해가 자기 장부에 빠지면 결정이 어긋난다는 설명을 계약을 맺은 뒤의 행동에 적용한다.",
   },
   {
     from: "hidden-action-and-retained-share",
     to: "optimal-care-level",
     relation: "contrasts",
     reason:
-      "같은 비교를 법은 사고가 난 뒤에 누가 무는지로 하고 이 절은 사고 전에 얼마를 남길지로 합니다.",
+      "법에서는 사고 뒤에 누가 부담할지, 여기서는 사고 전에 얼마를 본인이 부담하게 할지 정할 때 같은 비교를 쓴다.",
   },
   {
     from: "adverse-selection-unravelling",
     to: "hidden-action-and-retained-share",
     relation: "contrasts",
     reason:
-      "앞은 계약 전부터 숨어 있는 특성이고 뒤는 계약 뒤에 바뀌는 행동이라, 고치는 장치가 갈라집니다.",
+      "앞에서는 계약 전부터 한쪽만 아는 특성을, 뒤에서는 계약 뒤에 바뀌는 행동을 다룬다. 그래서 다른 장치가 필요하다.",
   },
   {
     from: "adverse-selection-unravelling",
     to: "maturity-transformation",
     relation: "constrains",
     reason:
-      "예금자가 은행의 자산이 어떤지 모르면 같은 구조가 돌아 좋은 은행부터 자금을 잃습니다.",
+      "예금자가 은행의 자산 상태를 모르면 같은 이유로 자산이 좋은 은행부터 자금을 잃을 수 있다.",
   },
   {
     from: "marginal-decision-rule",
     to: "spending-is-income-identity",
     relation: "constrains",
     reason:
-      "한 사람의 결정이 자기 소득을 바꾸지 않는다는 전제 위에서만 한 단계 비교가 그대로 통하는데, 전부를 합치면 그 전제가 깨집니다.",
+      "한 사람이 내린 결정이 자기 소득을 바꾸지 않아야 한 단위씩 비교하는 방법이 그대로 통한다. 모두의 결정을 합치면 그 전제가 깨진다.",
   },
   {
     from: "spending-is-income-identity",
@@ -90091,7 +90091,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "aggregate-hides-distribution",
     relation: "produces",
     reason:
-      "총량이 같아도 누구에게 갔는지가 다르다는 지적을 총량을 읽는 쪽의 한계로 옮긴 것입니다.",
+      "총잉여가 같아도 누구에게 갔는지가 다를 수 있다는 점은 합계를 읽을 때도 유의해야 한다.",
   },
   {
     from: "aggregate-hides-distribution",
@@ -90105,7 +90105,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "aggregate-hides-distribution",
     relation: "contrasts",
     reason:
-      "앞은 더하기 전에 숫자를 얻지 못하는 문제이고 이것은 정확히 얻어도 더하는 순간 잃는 것이 있다는 문제입니다.",
+      "앞에서는 더하기 전에 각자의 숫자를 얻기 어려웠다. 이번에는 각자의 값을 정확히 얻어도 그걸 더할 때 잃는 정보가 있다.",
   },
   {
     from: "aggregate-hides-distribution",
@@ -90119,7 +90119,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cost-of-using-the-market",
     relation: "prerequisite",
     reason:
-      "상대를 찾고 재고 강제하는 데 드는 값이라는 정의를 먼저 세워야, 같은 몫이 교환을 막는 대신 조정 방식을 바꾸는 쪽으로 쓰이는 것을 읽을 수 있습니다.",
+      "상대를 찾고 확인하고 약속을 지키게 하는 비용이 무엇인지 알아야 그 비용이 교환을 막는 대신 조정 방식을 어떻게 바꾸는지도 알 수 있다.",
   },
   {
     from: "cost-of-using-the-market",
@@ -90147,21 +90147,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cost-of-using-the-market",
     relation: "contrasts",
     reason:
-      "가격이 정보를 전달하는 역할과 그 정보를 얻고 실제 거래를 맺는 비용을 구분합니다.",
+      "가격이 정보를 전하는 기능과 그 정보를 얻어 실제로 거래하는 데 드는 비용을 구분한다.",
   },
   {
     from: "marginal-decision-rule",
     to: "firm-boundary-at-equal-margin",
     relation: "prerequisite",
     reason:
-      "추가 변화의 부호를 같은 작업의 조정 방식에 적용하되 정수 선택의 동률·끝점과 설립비 반례를 확인합니다.",
+      "추가 변화의 부호를 같은 일을 조정하는 방식에 적용하고, 정수 선택에서는 동률과 끝점, 설립비가 드는 반례도 확인한다.",
   },
   {
     from: "firm-boundary-at-equal-margin",
     to: "dispersed-knowledge",
     relation: "contrasts",
     reason:
-      "흩어진 지식을 값이 옮긴다는 설명과, 그 옮기는 일이 비싸서 경계 안에서는 지시가 대신한다는 설명이 같은 조정 문제를 두 방식으로 답합니다.",
+      "가격이 흩어진 지식을 전한다는 설명과 그 일이 비싸서 조직 안에서는 지시가 대신한다는 설명은 같은 조정 문제에 두 가지 답을 준다.",
   },
   {
     from: "firm-boundary-at-equal-margin",
@@ -90217,7 +90217,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "industrial-differentiation",
     relation: "contrasts",
     reason:
-      "기회비용의 차이로 작업을 나누는 설명과 주문을 모아 생산 방법을 바꾸는 설명은 분업의 서로 다른 이유를 보여 줍니다.",
+      "기회비용이 달라서 일을 나누는 경우와 주문을 모아 생산 방법을 바꾸는 경우는 분업이 생기는 서로 다른 이유를 보여 준다.",
   },
   {
     from: "minimum-market-for-a-detour",
@@ -90245,7 +90245,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "monopoly-stopping-condition",
     relation: "prerequisite",
     reason:
-      "추가 매출과 추가 비용을 비교하는 원칙을 재사용합니다. 내부 미분 조건은 정수·생산 한도·진입 여부의 전체 비교를 대신하지 않습니다.",
+      "추가 매출과 추가 비용을 견주는 원칙을 다시 쓴다. 내부의 미분 조건만으로는 정수 수량과 생산 한도, 시장에 들어갈지까지 모두 비교할 수 없다.",
   },
   {
     from: "monopoly-stopping-condition",
@@ -90266,21 +90266,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "monopoly-output-restriction",
     relation: "extends",
     reason:
-      "외부 효과와 다른 비용 변화를 생략한 같은 잉여 계산을 재사용해, 가치가 생산비보다 높은 거래가 줄어든 손실을 계산합니다. 모든 시장에서 삼각형의 모양이나 원인이 같다는 뜻은 아닙니다.",
+      "외부 효과와 다른 비용 변화를 뺀 같은 잉여 계산으로 생산비보다 가치가 큰 거래가 줄어든 손실을 구한다. 모든 시장에서 삼각형의 모양이나 원인이 같다는 뜻은 아니다.",
   },
   {
     from: "price-as-sufficient-signal",
     to: "markup-set-by-elasticity",
     relation: "constrains",
     reason:
-      "가격에는 비용·수요·판매자의 선택 조건이 함께 반영될 수 있으므로 가격 하나만으로 원인과 시장 지배력을 모두 식별할 수 없습니다.",
+      "가격에는 비용과 수요, 판매자가 어떤 조건에서 결정했는지가 함께 반영될 수 있다. 가격만 보고 원인과 시장 지배력을 모두 가려내기는 어렵다.",
   },
   {
     from: "markup-set-by-elasticity",
     to: "efficiency-is-not-fairness",
     relation: "contrasts",
     reason:
-      "최적점의 마크업이나 정적 잉여 손실을 계산하는 일과 분배·투자·제도를 포함해 정책을 정하는 일은 구분합니다.",
+      "최적점의 마크업이나 정적 잉여 손실을 구하는 일과 분배와 투자, 제도까지 고려해 정책을 정하는 일을 구분한다.",
   },
   {
     from: "electric-current",
@@ -91247,7 +91247,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "value-of-marginal-product",
     relation: "prerequisite",
     reason:
-      "추가 수입과 전체 추가 비용을 비교하되 노동시간의 순간 미분과 유한 구간의 차이를 구분합니다.",
+      "추가 수입과 추가 비용 전체를 비교할 때 노동시간을 순간적으로 늘리는 미분과 유한한 구간의 차이를 구분한다.",
   },
   {
     from: "value-of-marginal-product",
@@ -91357,7 +91357,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "crossing-curves-incomparability",
     relation: "extends",
     reason:
-      "재는 일과 어느 쪽이 나은지 판단하는 일이 다른 단계라는 구분이 여기서 한 숫자의 한계로 다시 나타납니다.",
+      "수치를 구하는 일과 어느 쪽이 더 나은지 판단하는 일이 서로 다르다. 숫자 하나가 보여 줄 수 있는 범위에도 그 한계가 있다.",
   },
   {
     "from": "neither-model-fits",
@@ -91472,7 +91472,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "velocity-of-circulation",
     relation: "contrasts",
     reason:
-      "돈의 양이 늘어나는 경로를 다루는 설명과, 같은 돈이 얼마나 자주 쓰이는지를 다루는 설명이 서로 다른 자리를 봅니다.",
+      "돈의 양이 늘어나는 경로를 다루는 설명과, 같은 돈이 얼마나 자주 쓰이는지를 다루는 설명이 서로 다른 자리를 본다.",
   },
   {
     from: "definition-before-counting",
@@ -91533,7 +91533,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "exchange-ratio-only-across-borders",
     relation: "prerequisite",
     reason:
-      "왜 그런 교환이 양쪽에 이득인지를 먼저 세워야, 같은 교환이 안에서는 지속되지 않는다는 사실이 질문이 됩니다.",
+      "왜 그런 교환이 양쪽에 이득인지 짚고 나면 같은 교환이 안에서는 왜 이어지지 않는지 물을 수 있다.",
   },
   {
     from: "exchange-ratio-only-across-borders",
@@ -91561,7 +91561,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "capital-immobility-premise",
     relation: "produces",
     reason:
-      "상대를 찾고 재고 강제하는 데 드는 값이 국경을 넘을 때 커진다는 것이 자본이 움직이지 않는 이유를 오늘의 말로 적은 것입니다.",
+      "국경을 넘으면 상대를 찾고 확인하고 약속을 지키게 하는 비용이 커진다. 자본이 움직이지 않는 이유를 오늘날의 말로 풀어 쓴 것이다.",
   },
   {
     from: "broken-assumption-diagnosis",
@@ -91575,7 +91575,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "exchange-ratio-only-across-borders",
     relation: "prerequisite",
     reason:
-      "양쪽 모두 이득인 교환 비율의 구간이 먼저 정의되어야 그 구간이 어디서 유지되는지를 물을 수 있습니다.",
+      "양쪽에 이득인 교환 비율이 어느 구간에 있는지 알아야 그 구간이 어디에서 유지되는지도 따질 수 있다.",
   },
   {
     from: "source-is-a-record-not-the-past",
@@ -92169,7 +92169,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "development-residual-land-value",
     relation: "extends",
     reason:
-      "미래 현금흐름의 현재가치를 이 글의 개발 잔여 토지가치 사례로 확장해 장부를 연결합니다.",
+      "미래 현금흐름의 현재가치를 이 글의 개발 잔여 토지가치 사례로 확장해 장부를 연결한다.",
     from: "discount-factor",
   },
   {
@@ -92226,7 +92226,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   {"to": "cds-credit-protection", "relation": "produces", "reason": "스왑 현금흐름 교환의 결과를 확인해야 CDS 신용 보호가 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "swap-cashflow-exchange"},
   {"to": "derivatives-notional-vs-exposure", "relation": "produces", "reason": "CDS 신용 보호의 결과를 확인해야 명목원금과 실제 노출의 구분이 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "cds-credit-protection"},
   {"to": "funding-market-liquidity-loop", "relation": "produces", "reason": "증거금의 현금 시점의 결과를 확인해야 자금·시장 유동성의 되먹임이 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "margin-liquidity-timing"},
-  {"to": "currency-mismatch-balance-sheet", "relation": "extends", "reason": "중앙은행의 대차대조표를 이 글의 통화 불일치의 재무 압박 사례로 확장해 장부를 연결합니다.", "from": "central-bank-balance-sheet"},
+  {"to": "currency-mismatch-balance-sheet", "relation": "extends", "reason": "중앙은행의 대차대조표를 이 글의 통화 불일치의 재무 압박 사례로 확장해 장부를 연결한다.", "from": "central-bank-balance-sheet"},
   {"to": "global-funding-transmission", "relation": "produces", "reason": "통화 불일치의 재무 압박의 결과를 확인해야 국제 자금의 정책 전달이 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "currency-mismatch-balance-sheet"},
   {"to": "policy-price-causality-boundary", "relation": "produces", "reason": "국제 자금의 정책 전달의 결과를 확인해야 정책과 가격의 인과 경계가 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "global-funding-transmission"},
   {"to": "narrative-order-channel", "relation": "extends", "reason": "국제 자금의 정책 전달을 이 글의 서사의 주문 전달 사례로 확장해 장부를 연결합니다.", "from": "global-funding-transmission"},
@@ -92234,8 +92234,8 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   {"to": "narrative-falsification-metrics", "relation": "produces", "reason": "가격과 자금조달의 되먹임의 결과를 확인해야 시장 서사의 반증 지표가 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "reflexive-financing-loop"},
   {"to": "insurance-risk-pool", "relation": "extends", "reason": "여러 위험의 합에서 분산을 보는 기준을 이 글의 보험 위험 풀 사례로 확장해 장부를 연결합니다.", "from": "portfolio-variance"},
   {"to": "insurance-exclusion-limit", "relation": "produces", "reason": "보험 위험 풀의 결과를 확인해야 보험의 면책과 한도가 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "insurance-risk-pool"},
-  {"to": "insurance-risk-pool", "relation": "extends", "reason": "위험이 큰 사람이 더 많이 가입하면 20명으로 잡은 사고 수가 늘어나는 이유를 보험 위험 풀 사례에 적용합니다.", "from": "adverse-selection-unravelling"},
-  {"to": "insurance-risk-pool", "relation": "extends", "reason": "가입 뒤 예방을 줄이는 행동과 자기부담금의 역할을 보험 위험 풀 사례에 적용합니다.", "from": "hidden-action-and-retained-share"},
+  {"to": "insurance-risk-pool", "relation": "extends", "reason": "보험 위험을 함께 지는 집단에 위험이 큰 사람이 더 많이 가입하면 20명으로 예상한 사고 인원이 왜 늘어나는지 본다.", "from": "adverse-selection-unravelling"},
+  {"to": "insurance-risk-pool", "relation": "extends", "reason": "보험 위험을 함께 지는 집단에서 가입 뒤 예방을 줄이는 행동과 자기부담금의 역할을 살핀다.", "from": "hidden-action-and-retained-share"},
   {"to": "correlated-insurance-loss", "relation": "produces", "reason": "보험의 면책과 한도의 결과를 확인해야 동시 사고의 위험이 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "insurance-exclusion-limit"},
   {"to": "health-financing-three-functions", "relation": "extends", "reason": "보험료를 모으는 위험 풀을 이 글의 의료 재정의 세 기능 사례로 확장해 장부를 연결합니다.", "from": "insurance-risk-pool"},
   {"to": "provider-payment-incentive", "relation": "produces", "reason": "의료 재정의 세 기능의 결과를 확인해야 의료기관 지급 방식의 유인이 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "health-financing-three-functions"},
@@ -92260,7 +92260,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   {"to": "tax-incidence-public-benefit", "relation": "produces", "reason": "공공 예산의 자금 흐름의 결과를 확인해야 조세 부담과 공공 편익이 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "public-budget-flow"},
   {"to": "fiscal-capacity-boundary", "relation": "produces", "reason": "조세 부담과 공공 편익의 결과를 확인해야 재정 여력의 경계가 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "tax-incidence-public-benefit"},
   {"to": "education-signal", "relation": "produces", "reason": "교육의 능력 축적의 결과를 확인해야 자격의 신호 효과가 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "education-human-capital"},
-  {"to": "education-signal", "relation": "extends", "reason": "자격을 얻는 비용이 능력마다 달라야 자격이 능력 정보를 전한다는 분리 조건을 자격의 신호 효과에 적용합니다.", "from": "costly-signal-separation"},
+  {"to": "education-signal", "relation": "extends", "reason": "취득 비용이 능력에 따라 달라야 자격으로 능력을 구별할 수 있다는 조건을 자격의 신호 효과에 적용한다.", "from": "costly-signal-separation"},
   {"to": "education-return-boundary", "relation": "produces", "reason": "자격의 신호 효과의 결과를 확인해야 교육 수익 계산의 한계가 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "education-signal"},
   {"to": "media-revenue-incentive", "relation": "produces", "reason": "주목의 배분의 결과를 확인해야 정보 매체의 수익 유인이 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "attention-allocation"},
   {"to": "belief-causality-boundary", "relation": "produces", "reason": "정보 매체의 수익 유인의 결과를 확인해야 인식 변화의 인과 경계가 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "media-revenue-incentive"},
@@ -92432,7 +92432,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "financial-product-claim-map",
     relation: "extends",
     reason:
-      "기존 지급 권리와 장부를 금융상품은 누가 언제 무엇을 지급하는지로 구별한다의 같은 수치 사례로 확장합니다.",
+      "예금자가 은행에 청구할 수 있는 금액과 예금보험의 보호 범위를 구별한 뒤, 다른 금융상품에서도 누가 누구에게 언제 지급할지 따진다.",
   },
   {
     from: "financial-product-claim-map",
@@ -92474,21 +92474,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "repo-repurchase-cashflow",
     relation: "extends",
     reason:
-      "기존 지급 권리와 장부를 레포는 증권을 맡겨 짧은 돈을 구하고 만기마다 다시 연결한다의 같은 수치 사례로 확장합니다.",
+      "은행이 증권을 팔아 현금을 받은 날과 약속한 가격에 다시 사는 날을 나눠 장부의 현금 변화를 추적한다.",
   },
   {
     from: "repo-repurchase-cashflow",
     to: "repo-haircut-funding",
     relation: "extends",
     reason:
-      "기존 지급 권리와 장부를 레포는 증권을 맡겨 짧은 돈을 구하고 만기마다 다시 연결한다의 같은 수치 사례로 확장합니다.",
+      "증권을 팔 때 받을 수 있는 현금은 증권의 시가와 공제율에 따라 달라진다. 같은 증권을 두고 공제율만 바꿔 조달액을 비교한다.",
   },
   {
     from: "repo-haircut-funding",
     to: "repo-rollover-risk",
     relation: "extends",
     reason:
-      "기존 지급 권리와 장부를 레포는 증권을 맡겨 짧은 돈을 구하고 만기마다 다시 연결한다의 같은 수치 사례로 확장합니다.",
+      "만기 때 공제율이 오르면 같은 증권으로 새로 조달할 수 있는 금액이 줄어든다. 되사는 데 필요한 현금과 새로 받을 금액의 차이를 구한다.",
   },
   {
     from: "option-right-obligation",
@@ -95096,7 +95096,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "corporate-capital-pooling",
     relation: "extends",
     reason:
-      "은행의 시점 변환과 함께 주식 자본이 장기 기업투자를 어떻게 나눠 조달했는지 확장해 봅니다.",
+      "은행의 시점 변환과 함께 주식 자본이 장기 기업투자를 어떻게 나눠 조달했는지 확장해 본다.",
   },
   {
     from: "corporate-capital-pooling",
@@ -95138,7 +95138,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "expected-inflation-contract-feedback",
     relation: "extends",
     reason:
-      "명목 금액과 구매력의 구분을 임금·가격·금리 계약에 들어가는 예상 물가로 확장합니다.",
+      "명목 금액과 구매력의 구분을 임금·가격·금리 계약에 들어가는 예상 물가로 확장한다.",
   },
   {
     from: "expected-inflation-contract-feedback",

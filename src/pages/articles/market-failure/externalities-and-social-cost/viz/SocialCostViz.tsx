@@ -4,10 +4,10 @@ import VizFrame from "@/components/viz/VizFrame";
 
 /** 본문 대응: two-costs 절 — 장부에 적히는 값과 실제로 드는 값이 갈라진다 */
 const SCENES = [
-  "장부에는 이만큼 적힙니다",
-  "실제로는 이만큼 듭니다",
-  "값은 장부만 보고 정해집니다",
-  "그래서 하나가 더 만들어집니다",
+  "생산자가 장부에 적는 비용",
+  "이웃이 입는 피해까지 더한 비용",
+  "장부만 보고 정해진 가격",
+  "그래서 한 개가 더 나온다",
 ] as const;
 
 const WTP = [10, 9, 8, 7, 6, 5] as const;
@@ -38,18 +38,18 @@ export default function SocialCostViz() {
   const s = scenes.active;
 
   const NOTES = [
-    `만드는 쪽의 장부에는 재료와 시간과 전기만 적힙니다. 여섯 사람의 드는 값이 ${MC.join(", ")}입니다. 앞 세 글에서 팔려는 줄을 만든 것이 이 숫자들입니다.`,
-    `그런데 만들 때마다 ${EXTERNAL}만큼이 제삼자에게 갑니다. 매연이든 소음이든 물이든, 만든 사람이 내지 않고 옆 사람이 집니다. 실제로 드는 값은 ${MC.map((m) => m + EXTERNAL).join(", ")}입니다.`,
-    `값은 장부만 보고 정해집니다. 제삼자는 이 시장에 참여하지 않으므로 그의 ${EXTERNAL}은 어느 줄에도 들어가지 않습니다. 그래서 앞 글과 똑같이 값 ${PRICE}에 ${Q_MARKET}개가 거래됩니다.`,
-    `실제로 드는 값으로 쌍별 차이를 다시 재면 ${socialGain(0)}, ${socialGain(1)}, ${socialGain(2)}, ${socialGain(3)}입니다. 넷째부터 음수라 ${Q_SOCIAL}개까지가 맞는데 시장은 ${Q_MARKET}개를 만듭니다. 한 개가 더 만들어지고 그만큼인 ${-LOSS}이 사라집니다.`,
+    `생산자 장부에는 재료와 시간, 전기에 든 비용만 적힌다. 여섯 사람의 비용은 ${MC.join(", ")}다. 앞 세 글에서 이 숫자로 팔려는 줄을 세웠다.`,
+    `한 개를 만들 때마다 ${EXTERNAL}만큼의 손해를 제삼자가 떠안는다. 매연이나 소음, 수질 문제로 이웃이 피해를 입는다. 이를 더하면 실제 비용은 ${MC.map((m) => m + EXTERNAL).join(", ")}이다.`,
+    `제삼자는 시장에 참여하지 않아 피해 ${EXTERNAL}가 두 줄에서 모두 빠진다. 그래서 앞 글의 비용이 오르기 전처럼 가격 ${PRICE}에 ${Q_MARKET}개가 거래된다.`,
+    `피해까지 더해 쌍별 차이를 다시 구하면 처음 넷은 ${socialGain(0)}, ${socialGain(1)}, ${socialGain(2)}, ${socialGain(3)}다. 넷째부터 음수라 ${Q_SOCIAL}개까지가 최대인데 시장에서는 ${Q_MARKET}개를 만든다. 한 개가 더 나와 사회 전체에서 그 한 개의 이득은 ${-LOSS}다.`,
   ] as const;
 
   return (
     <VizFrame
       eyebrow="값이 무엇을 놓치는가"
-      title="장부에 적히지 않은 값은 어느 줄에도 들어가지 않습니다"
-      description="제삼자가 지는 값은 사는 쪽에도 파는 쪽에도 없어서, 값이 실제 사정을 잘못 말합니다."
-      note="앞 세 글과 같은 시장에 만들 때마다 제삼자가 지는 값을 하나 더한 것입니다. 그 값을 정확히 안다고 둔 계산입니다."
+      title="두 줄에 없는 이웃의 피해"
+      description="이웃이 부담한 비용은 사는 쪽과 파는 쪽 어느 줄에도 들어가지 않는다. 가격만 봐서는 이 피해를 알 수 없다."
+      note="앞 세 글의 시장에서 한 개 만들 때마다 제삼자가 떠안는 몫을 더했다. 그 값을 정확히 안다고 가정했다."
     >
       <div
         id={scenes.playbackId}
@@ -135,7 +135,7 @@ export default function SocialCostViz() {
                     값 {PRICE} · {Q_MARKET}개
                   </text>
                   <text x={X0 + 110} y={124} fontSize={8.5} fill={MUTED}>
-                    장부 줄만 보고 정해진 값입니다
+                    장부의 비용만 반영한 가격
                   </text>
                 </>
               )}
@@ -162,19 +162,19 @@ export default function SocialCostViz() {
                     );
                   })}
                   <text x={14} y={170} fontSize={9} fontWeight={700} fill={WARN}>
-                    맞는 수량은 {Q_SOCIAL}개인데 시장은 {Q_MARKET}개를 만듭니다
+                    피해를 세면 {Q_SOCIAL}개, 시장에서는 {Q_MARKET}개
                   </text>
                 </>
               )}
 
               <text x={14} y={190} fontSize={9} fontWeight={700} fill={s === 3 ? WARN : MUTED}>
                 {s === 3
-                  ? `넷째 한 개가 ${-LOSS}만큼 깎아먹습니다 · 값이 그 사실을 말해 주지 않았습니다`
+                  ? `넷째의 실제 이득은 ${-LOSS}다. 가격에는 이 손해가 안 보인다`
                   : s === 2
-                    ? "제삼자는 이 시장에 참여하지 않아 어느 줄에도 없습니다"
+                    ? "이웃은 거래에 참여하지 않아 어느 줄에도 없다"
                     : s === 1
-                      ? "두 줄의 차이가 만들 때마다 누군가에게 갑니다"
-                      : "여기까지는 앞 글과 같은 숫자입니다"}
+                      ? "두 줄의 차이만큼 물건 한 개마다 이웃이 손해를 본다"
+                      : "여기까지는 앞 글에서 처음 본 비용과 같다"}
               </text>
             </svg>
           </div>

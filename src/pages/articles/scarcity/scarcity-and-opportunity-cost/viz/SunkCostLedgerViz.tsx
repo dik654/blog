@@ -67,24 +67,24 @@ const fmt = (n: number) => (n < 0 ? `−${-n}` : n > 0 ? `+${n}` : "0");
 
 const SCENES = [
   {
-    label: "두 줄을 나란히 적습니다",
+    label: "두 선택의 총액",
     summary: `${fmt(TOTALS[0][0])} 대 ${fmt(TOTALS[0][1])}`,
-    note: `굽으면 −${PAID} − ${MORE} + ${GET} = ${fmt(TOTALS[0][0])}, 굽지 않으면 ${fmt(TOTALS[0][1])}입니다. 굽는 쪽도 손해지만 굽지 않는 쪽의 손해가 더 큽니다.`,
+    note: `구우면 −${PAID} − ${MORE} + ${GET} = ${fmt(TOTALS[0][0])}, 굽지 않으면 ${fmt(TOTALS[0][1])}이다. 굽는 쪽도 여전히 손해를 보지만 굽지 않았을 때 손해가 더 크다.`,
   },
   {
-    label: "양쪽에 같은 30을 지웁니다",
+    label: "공통 비용 30 지우기",
     summary: `${fmt(TOTALS[1][0])} 대 ${fmt(TOTALS[1][1])}`,
-    note: `${PAID}은 두 칸 모두에 적혀 있어 어느 쪽을 골라도 똑같이 사라집니다. 지워도 굽는 쪽이 ${TOTALS[1][0] - TOTALS[1][1]}만큼 낫다는 차이는 그대로입니다.`,
+    note: `${PAID}은 두 칸에 모두 적혀 있다. 어느 쪽을 골라도 사라질 금액이라 지워도 굽는 편이 ${TOTALS[1][0] - TOTALS[1][1]}만큼 낫다는 차이는 그대로다.`,
   },
   {
     label: "그만두면 10을 돌려받는다면",
     summary: `${fmt(TOTALS[2][0])} 대 ${fmt(TOTALS[2][1])} (가정)`,
-    note: `아래 접힌 설명의 첫 경우입니다. 그만두면 ${REFUND}을 돌려받습니다. 계속할 때의 ${MORE}와 ${GET}은 앞 예의 숫자를 그대로 쓴 가정입니다.`,
+    note: `아래에서 펼쳐 볼 첫 사례다. 그만두면 ${REFUND}을 돌려받는다. 계속할 때 더 드는 ${MORE}와 받는 ${GET}은 앞의 예와 같다고 가정했다.`,
   },
   {
     label: "환급 10은 계속하는 쪽의 비용",
     summary: `${fmt(TOTALS[3][0])} 대 ${fmt(TOTALS[3][1])} (가정)`,
-    note: `양쪽에서 똑같이 사라진 것은 ${COMMON}뿐이라 그것만 지웁니다. 계속하면 돌려받을 ${REFUND}을 포기하므로 그 ${REFUND}이 계속하는 쪽의 비용이 됩니다.`,
+    note: `어느 쪽이든 사라질 금액은 ${COMMON}뿐이라 이만큼만 지운다. 계속하면 돌려받을 ${REFUND}을 포기하므로 그 ${REFUND}이 계속하는 비용에 들어간다.`,
   },
 ] as const;
 
@@ -105,8 +105,8 @@ export default function SunkCostLedgerViz() {
   return (
     <SceneShell
       eyebrow="이미 나간 돈"
-      title="두 칸에 똑같이 적힌 값은 비교에서 지워집니다"
-      description="한 줄이 항목 하나이고, 왼쪽·오른쪽 칸이 두 선택입니다. 회색 줄은 양쪽에 같아서 지운 값입니다."
+      title="두 선택에서 함께 지워도 되는 돈"
+      description="한 줄마다 항목을 하나씩 놓고 왼쪽과 오른쪽 칸에 두 선택의 금액을 적었다. 회색 줄은 양쪽이 같아 지운 돈이다."
       ariaLabel="이미 낸 재료비 30을 두 선택에서 지우는 비교와 일부 환급 경우"
       scenes={SCENES}
       render={(active) => {

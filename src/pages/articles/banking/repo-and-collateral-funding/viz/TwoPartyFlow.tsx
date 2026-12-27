@@ -1,4 +1,4 @@
-/** 두 당사자 칸과 그 사이 두 갈래 화살표. 위치가 고정돼 장면을 넘겨도 화살표 방향만 바뀝니다. */
+/** 두 당사자 칸과 그 사이 두 갈래 화살표. 위치가 고정돼 장면을 넘겨도 화살표 방향만 바뀐다. */
 export interface PartyFlow {
   label: string;
   toRight: boolean;

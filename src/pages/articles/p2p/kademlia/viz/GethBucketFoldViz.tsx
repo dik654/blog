@@ -4,28 +4,28 @@ import SceneShell from "./SceneShell";
  * 본문 대응: #routing — Go-ethereum v1.17.8 discovery table의 bucket folding.
  * nBuckets=256/15=17, bucketMinDistance=256−17=239.
  * LogDist 240 이하 → 첫 bucket, 241…256 → 나머지 16개 bucket(하나씩).
- * 위 줄은 LogDist 1…256을 같은 폭으로 놓은 축, 아래 줄은 bucket 17칸입니다.
+ * 위쪽은 1…256을 같은 폭으로 표시하고 아래쪽은 버킷 17개를 표시한다.
  */
 const SCENES = [
   {
     label: "LogDist마다 칸을 둔다면",
     summary: "LogDist 1…256 → 256칸",
-    note: "256개 LogDist를 array slot 256개에 하나씩 둘 수도 있습니다. Geth v1.17.8 discovery table은 이렇게 두지 않습니다.",
+    note: "구간마다 배열 한 칸을 쓰면 256칸이 필요하다. Geth v1.17.8은 여러 구간을 한 칸에 모은다.",
   },
   {
-    label: "bucket은 17개",
+    label: "버킷은 17개",
     summary: "256/15 = 17 · 256−17 = 239",
-    note: "nBuckets는 256/15=17.06…에서 소수점 아래를 버린 17이고, bucketMinDistance는 256−17=239입니다. 아래 줄이 bucket 17칸입니다.",
+    note: "256/15=17.06…에서 소수점 아래를 버리면 nBuckets는 17이다. bucketMinDistance는 256−17=239다. 아래 줄에 버킷 17개를 그렸다.",
   },
   {
-    label: "LogDist 240 이하는 첫 bucket으로",
-    summary: "거리 값 240개 → bucket 1개",
-    note: "실제 mapping 식까지 적용하면 LogDist 1…240이 모두 첫 bucket 하나에 접힙니다. 위 축의 240/256=93.75%가 칸 하나로 모입니다.",
+    label: "LogDist 240까지는 첫 버킷으로",
+    summary: "거리 구간 240개 → 버킷 1개",
+    note: "배열 위치를 구하는 식에 넣으면 LogDist 1…240이 모두 첫 버킷에 들어간다. 위쪽 축의 240/256=93.75%를 한 칸에 모은 셈이다.",
   },
   {
     label: "241…256은 하나씩",
-    summary: "거리 값 16개 → bucket 16개",
-    note: "남은 LogDist 241…256 열여섯 개가 나머지 16개 bucket으로 나뉩니다. 이 접기는 Kademlia 일반 규칙이 아니라 해당 source revision의 구현 선택입니다.",
+    summary: "거리 구간 16개 → 버킷 16개",
+    note: "LogDist 241…256은 나머지 16개 버킷에 하나씩 들어간다. 이 규칙은 해당 버전에서 정했다.",
   },
 ] as const;
 
@@ -49,9 +49,9 @@ export default function GethBucketFoldViz() {
   return (
     <SceneShell
       eyebrow="Geth v1.17.8 구현"
-      title="LogDist 256개가 bucket 17개로 접힙니다"
-      description="위 줄은 LogDist 1…256을 같은 폭으로 늘어놓은 축이고, 아래 줄은 Geth v1.17.8 discovery table의 bucket array 17칸입니다. 칸 크기는 개수 비교용이며 실제 메모리 배치가 아닙니다."
-      ariaLabel="Geth discovery table에서 LogDist 1부터 256까지가 bucket 17개로 접히는 대응"
+      title="거리 구간 256개를 버킷 17개에 나눈다"
+      description="위에는 LogDist 1…256을 같은 폭으로, 아래에는 Geth v1.17.8의 버킷 17개를 그렸다. 칸의 폭은 개수 비교용이다. 실제 메모리 크기는 그림에서 알 수 없다."
+      ariaLabel="Geth가 LogDist 1부터 256까지를 버킷 17개에 나누는 과정"
       scenes={SCENES}
       render={(active) => {
         const slotsOn = active >= 1;
@@ -107,7 +107,7 @@ export default function GethBucketFoldViz() {
                 </>
               )}
               <text x={L} y={SLOT_Y + SLOT_H + 34} fontSize={9.5} fontWeight={700} fill={INK}>
-                bucket 17칸
+                버킷 17칸
               </text>
               <text x={L + SPAN} y={SLOT_Y + SLOT_H + 34} textAnchor="end" fontSize={9} fill={INK}>
                 256/15 = 17 · 256−17 = 239

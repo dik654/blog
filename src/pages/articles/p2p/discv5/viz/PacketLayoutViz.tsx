@@ -2,41 +2,40 @@ import SceneShell from "./SceneShell";
 
 /**
  * 본문 대응: #wire — packet = masking-iv || masked-header || message.
- * Header는 목적지 node ID 앞 16 byte를 key로 한 AES-CTR로 가립니다(위장).
+ * 목적지 ID의 앞 16바이트를 키로 삼아 헤더를 가린다.
  * Body는 방향별 16-byte key·12-byte nonce의 AES-128-GCM, IV와 unmasked header는 AAD.
- * WHOAREYOU는 body가 없고, packet 전체는 63~1280 byte입니다.
- * 구역 폭은 byte 크기에 비례하지 않습니다.
+ * WHOAREYOU는 본문이 없다. 패킷 크기 범위는 63~1280바이트다. 구역 폭은 실제 비율과 다르다.
  */
 const SCENES = [
   {
-    label: "packet의 세 구역",
+    label: "패킷의 세 부분",
     summary: "iv ‖ header ‖ message",
-    note: "Discv5 packet은 masking-iv, masked-header, message 순서로 이어 붙인 bytes입니다. Header 안에는 고정 static-header와 packet 종류마다 다른 authdata가 들어 있습니다. 그림의 칸 폭은 실제 byte 크기와 비례하지 않습니다.",
+    note: "마스킹 IV, 가린 헤더, 메시지가 순서대로 온다. 헤더에는 고정 헤더와 패킷 종류마다 다른 인증 데이터가 있다. 칸 폭은 실제 바이트 수에 비례하지 않는다.",
   },
   {
-    label: "header 가리기",
+    label: "헤더 마스킹",
     summary: "key = 목적지 node ID 앞 16B",
-    note: "Header는 목적지 node ID의 앞 16 byte를 key로 삼은 AES-CTR로 가립니다. 목적지 node ID를 아는 누구나 같은 key를 계산해 header를 풀 수 있습니다. 규격도 이것을 firewall에서 정적 fingerprint를 덜 드러내기 위한 masking이라고 부르며, 기밀성이나 송신자 인증으로 세면 안 됩니다.",
+    note: "목적지 노드 ID의 앞 16바이트를 키로 쓰는 AES-CTR로 헤더를 가린다. 목적지 노드 ID를 알면 같은 키를 계산할 수 있다. 규격은 이 처리를 고유한 패킷 형식을 덜 드러내기 위한 마스킹으로 구분한다. 이 단계에서는 기밀성과 송신자 인증을 보장하지 않는다.",
   },
   {
-    label: "body 암호화",
+    label: "본문 암호화",
     summary: "AES-128-GCM · 16B key · 12B nonce",
-    note: "실제 message body는 방향별 16-byte session key와 12-byte nonce로 AES-128-GCM 암호화합니다. Masking IV와 unmasked header는 AAD(additional authenticated data)입니다. 암호화되지는 않아 보이지만, GCM tag 계산에 함께 들어갑니다.",
+    note: "방향별 16바이트 세션 키와 12바이트 일회용 값으로 메시지를 AES-128-GCM 방식으로 암호화한다. 마스킹 IV와 가리기 전 헤더는 추가 인증 데이터(AAD)로 GCM 태그 계산에 포함한다.",
   },
   {
-    label: "header가 바뀌면",
+    label: "헤더가 바뀌면",
     summary: "AAD 변경 → tag 검증 실패",
-    note: "전송 중에 header가 바뀌면 수신자가 다시 계산한 tag가 붙어 온 tag와 맞지 않아 tag 검증이 실패합니다. 그래서 header는 보이지만 바뀌면 드러나는 영역입니다. 이 보호는 header masking이 아니라 body의 AES-GCM이 맡습니다.",
+    note: "헤더가 바뀌면 수신자가 다시 계산한 태그가 받은 태그와 달라 검증에 실패한다. 이 기능은 본문의 AES-GCM이 맡는다.",
   },
   {
     label: "WHOAREYOU",
     summary: "message body 없음",
-    note: "WHOAREYOU는 예외로 message body가 없습니다. 암호화된 body를 갖는 것은 ordinary packet과 handshake packet뿐입니다.",
+    note: "WHOAREYOU에는 메시지 본문이 없다. 일반 메시지와 핸드셰이크 패킷에는 암호화한 본문이 들어간다. 첫 패킷을 키 없이 보낼 때는 그 자리에 무작위 값을 넣는다.",
   },
   {
     label: "크기 경계",
     summary: "63 B ≤ packet ≤ 1280 B",
-    note: "Packet 전체는 63 byte 이상 1280 byte 이하여야 합니다. 1280은 payload만의 몫이 아니라 masking IV, header, authdata, GCM tag까지 합친 상한입니다. Message의 첫 RLP 항목인 request ID는 최대 8 byte이고 response가 그대로 되돌려줘야 합니다.",
+    note: "63~1280바이트는 마스킹 IV와 헤더, 인증 데이터, GCM 태그까지 합친 전체 패킷 크기다. 메시지의 첫 RLP 항목인 요청 ID는 최대 8바이트이며 답에 그대로 넣어야 한다.",
   },
 ] as const;
 
@@ -61,9 +60,9 @@ const SEG = {
 export default function PacketLayoutViz() {
   return (
     <SceneShell
-      eyebrow="packet 구조"
-      title="Header는 누구나 풀 수 있게 가려 두고, body만 session key로 잠급니다"
-      description="한 줄이 UDP packet 하나입니다. 칸 폭은 byte 크기에 비례하지 않습니다. 색은 각 구역을 무엇이 다루는지를 나타냅니다."
+      eyebrow="패킷의 구조"
+      title="헤더를 가리고 세션 키로 본문을 보호한다"
+      description="한 줄이 UDP 패킷 하나다. 칸 폭은 바이트 수에 비례하지 않는다. 색으로 각 영역에 적용하는 처리를 구분했다."
       ariaLabel="Discv5 packet의 masking-iv, masked-header, message 구역과 각 구역의 보호 방식"
       scenes={SCENES}
       render={(active) => {
@@ -109,15 +108,15 @@ export default function PacketLayoutViz() {
             {active === 0 && (
               <g>
                 <text x={180} y={112} textAnchor="middle" fontSize={10.5} fill={INK}>header = static-header + authdata</text>
-                <text x={180} y={132} textAnchor="middle" fontSize={10} fill={MUTED}>authdata는 packet 종류마다 내용이 다릅니다</text>
-                <text x={180} y={168} textAnchor="middle" fontSize={10} fill={MUTED}>칸 폭은 byte 크기와 비례하지 않습니다</text>
+                <text x={180} y={132} textAnchor="middle" fontSize={10} fill={MUTED}>인증 데이터는 패킷 종류마다 다르다</text>
+                <text x={180} y={168} textAnchor="middle" fontSize={10} fill={MUTED}>칸 폭은 실제 크기에 비례하지 않는다</text>
               </g>
             )}
             {active === 1 && (
               <g>
                 <rect x={52} y={108} width={256} height={30} rx={8} fill="#ffffff" stroke={MASK} strokeWidth={1} />
                 <text x={180} y={127} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={MASK}>key = 목적지 node ID의 앞 16 byte</text>
-                {/* masking은 static-header와 authdata 둘 다에 걸리므로 두 칸의 경계(header 가운데)를 가리킵니다. */}
+                {/* masking은 static-header와 authdata 둘 다에 걸리므로 두 칸의 경계(헤더 가운데)를 가리킨다. */}
                 <line x1={SEG.ad.x} y1={108} x2={SEG.ad.x} y2={Y + H + 3} stroke={MASK} strokeWidth={1} />
                 <path d={`M${SEG.ad.x - 5} ${Y + H + 9} L${SEG.ad.x} ${Y + H + 2} L${SEG.ad.x + 5} ${Y + H + 9}`} fill="none" stroke={MASK} strokeWidth={1} />
                 <text x={SEG.ad.x + 6} y={98} fontSize={9.5} fill={MASK}>AES-CTR · header 전체</text>
@@ -162,7 +161,7 @@ export default function PacketLayoutViz() {
                 <text x={326} y={170} textAnchor="middle" fontSize={10} fontWeight={700} fill={INK}>1280 B</text>
                 <text x={181} y={144} textAnchor="middle" fontSize={9.5} fill="#166534">packet 전체 길이가 들어가야 할 범위</text>
                 <text x={180} y={112} textAnchor="middle" fontSize={10} fill={INK}>IV + header(authdata 포함) + 암호문 + tag 합계</text>
-                <text x={180} y={190} textAnchor="middle" fontSize={9.5} fill={MUTED}>눈금은 개략입니다</text>
+                <text x={180} y={190} textAnchor="middle" fontSize={9.5} fill={MUTED}>눈금은 대략적인 값이다</text>
               </g>
             )}
           </svg>

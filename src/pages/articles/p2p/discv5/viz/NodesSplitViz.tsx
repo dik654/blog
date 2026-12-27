@@ -4,7 +4,7 @@ import SceneShell from "./SceneShell";
  * 본문 대응: #findnode — 최악의 ENR 16개 × 300 B = 4800 B > 1280 B.
  * Overhead를 0으로 둔 하한(글의 가정): 한 packet에 300 B record 4개(1200 B, 5개면 1500 B) → 4 packets.
  * 수신: request ID가 R₁인지, expected = min(total, local cap 5), 중복은 한 번만, timeout이면 partial.
- * 도착 순서·끼어든 packet·중복 record·누락 packet은 설명을 위한 가정입니다.
+ * 도착 순서와 다른 요청의 패킷, 기록 중복과 누락은 예시다.
  */
 const RECORDS = 16;
 const RECORD_B = 300;
@@ -17,34 +17,34 @@ const CLAIMED_TOTAL = 200;
 
 const SCENES = [
   {
-    label: "한 packet에 넣어 보기",
+    label: "패킷 하나의 상한",
     summary: `${RECORDS} × ${RECORD_B} B = ${ALL_B} B > ${PACKET_B} B`,
-    note: "칸 하나가 최대 크기 300 B인 ENR 하나입니다. 16개면 record bytes만 4800 B로, header와 GCM tag를 더하기 전부터 packet 상한 1280 B의 3.75배입니다.",
+    note: "한 칸은 최대 크기 300바이트인 ENR 하나다. 16개면 기록만 4800바이트로, 헤더와 GCM 태그를 더하기 전부터 상한 1280바이트의 3.75배다.",
   },
   {
-    label: "packet 여러 개로 나누기",
+    label: "여러 패킷으로 나누기",
     summary: `overhead 0 가정 → 최소 ${PACKETS} packets`,
-    note: "Overhead를 0으로 둔 이론적 하한에서는 300 B record가 한 packet에 4개(1200 B) 들어가고, 5개(1500 B)는 넘칩니다. 그래서 최소 4 packets이고, 각 NODES에 적는 total(이 응답의 전체 packet 수)은 4입니다. 실제로는 header·RLP·request ID·tag가 더해지고 geth v1.17.8은 record 묶음에 1000-byte budget을 두므로 더 필요할 수 있습니다.",
+    note: "부가 정보가 없다고 가정하면 300바이트 기록이 한 패킷에 4개(1200바이트) 들어간다. 5개(1500바이트)는 넘친다. 최소 4개로 나뉘므로 이 예시의 total은 4다. 실제로는 헤더와 RLP, 요청 ID, 태그가 더 붙는다. Geth v1.17.8은 기록에 1000바이트를 배정하므로 더 많은 패킷이 필요할 수 있다.",
   },
   {
     label: "섞여서 도착",
     summary: "도착 순서가 아니라 R₁과 total로 묶음",
-    note: "UDP는 순서를 지키지 않으므로 3번 packet이 먼저 올 수 있습니다. Alice는 request ID가 R₁인 packet만 모읍니다. 다른 lookup의 packet이나 늦게 온 이전 response(여기서는 R₀, 가정)는 현재 결과에 섞지 않습니다. 도착 순서는 예시입니다(가정).",
+    note: "UDP에서는 3번 패킷이 먼저 올 수도 있다. Alice는 요청 ID가 R₁인 패킷만 모은다. 다른 탐색의 패킷이나 뒤늦게 도착한 이전 응답은 뺀다. 도착 순서와 이전 요청 R₀는 예시다.",
   },
   {
     label: "같은 ENR가 또 오면",
     summary: "후보표에는 한 번만",
-    note: "같은 ENR가 여러 NODES packet에 반복돼도 이미 본 node ID면 shortlist에 다시 넣지 않습니다. 4번 packet에 16번 대신 6번 record가 다시 실린 것은 가정입니다. 그래서 packet은 4개가 다 왔어도 후보는 15개입니다.",
+    note: "여러 NODES에 같은 기록이 있어도 이미 본 노드 ID는 한 번만 넣는다. 예를 들어 4번 패킷에 16번 대신 6번 기록이 다시 실리면 패킷은 4개 다 와도 후보는 15개다.",
   },
   {
-    label: "일부만 오고 timeout",
+    label: "일부만 받은 뒤 기한 만료",
     summary: "받은 3 / total 4 → partial",
-    note: "2번 packet이 끝내 오지 않으면(가정) Alice는 받은 packet 수가 total에 닿기 전에 timeout을 맞습니다. 일부만 온 partial response라는 사실도 함께 남깁니다.",
+    note: "2번 패킷이 오지 않았다고 가정하자. 수신 수가 total에 이르기 전에 기한이 지난다. Alice는 일부만 받았다는 사실도 기록한다.",
   },
   {
     label: "total을 크게 적어 오면",
     summary: `min(${CLAIMED_TOTAL}, ${LOCAL_CAP}) = ${Math.min(CLAIMED_TOTAL, LOCAL_CAP)}`,
-    note: "첫 response의 total이 200이어도 그대로 믿고 200개를 기다릴 상태를 만들지 않습니다. 기다릴 수는 local 상한과 비교한 작은 쪽입니다. 상한 5는 geth v1.17.8의 구현 값이며 wire 규격 전체의 고정 상수가 아닙니다.",
+    note: "첫 응답의 total이 200이어도 자체 상한과 비교해 작은 쪽까지만 기다린다. 5는 Geth v1.17.8에서 정한 상한이다. 규격에서 모든 구현에 5를 요구하지는 않는다.",
   },
 ] as const;
 
@@ -67,8 +67,8 @@ export default function NodesSplitViz() {
   return (
     <SceneShell
       eyebrow="NODES 분할과 수신"
-      title="최악의 ENR 16개는 한 packet에 들어가지 않아, 나눠 보내고 R₁·total로 다시 묶습니다"
-      description="칸 하나가 300 B짜리 ENR 하나입니다. 처음 두 장면의 길이는 byte에 비례합니다. 도착 순서, 끼어든 packet, 중복, 누락은 설명을 위한 가정입니다."
+      title="여러 NODES를 요청 ID와 total로 묶는다"
+      description="한 칸이 300바이트짜리 ENR 하나다. 처음 두 장면의 길이는 바이트 수에 비례한다. 도착 순서와 다른 요청의 패킷, 중복과 누락은 설명을 위한 가정이다."
       ariaLabel="ENR 16개를 NODES packet 여러 개로 나누고 순서가 섞인 채 받아 합치는 과정"
       scenes={SCENES}
       render={(active) => {
@@ -138,7 +138,7 @@ export default function NodesSplitViz() {
         const lost = active === 4;
         const rows = ARRIVALS.map((a) => (lost && a.packet === 2 ? { ...a, missing: true } : a));
         const received = rows.filter((a) => a.packet !== null && !a.missing).length;
-        // 받은 R₁ packet의 record를 node 번호로 모아 중복을 한 번만 셉니다.
+        // 받은 기록을 노드 번호로 모아 중복을 한 번만 센다.
         const unique = new Set(
           rows.flatMap((a) => (a.packet !== null && !a.missing ? recordsOf(a.packet, dup) : [])),
         ).size;

@@ -15,9 +15,9 @@ interface PvpScene extends ShellScene {
 }
 
 const SCENES: readonly PvpScene[] = [
-  { label: "연결이 없을 때", summary: "원화만 확정", won: "final", usd: "miss", link: "두 지급 사이 연결 없음", linked: false, result: "A: 보낸 14억 원의 회수 문제", note: "14억 원이 위험에 노출됐다는 말이 14억 원 손실이 확정됐다는 말은 아닙니다. 회수할 재산이나 담보, 법적 청구의 결과에 따라 실제 손실은 달라집니다." },
-  { label: "연결하고 둘 다 될 때", summary: "둘 다 최종 이전", won: "final", usd: "final", link: "한쪽 최종 이전 ⇔ 다른 쪽 최종 이전", linked: true, result: "A: 14억 원을 내고 100만 달러를 받음", note: "이것이 외환동시결제, PvP의 핵심입니다. 메시지가 정확히 같은 물리적 순간에 도착해야 한다는 뜻은 아닙니다." },
-  { label: "연결했는데 상대가 못 낼 때", summary: "교환 전체 보류", won: "hold", usd: "hold", link: "한쪽 최종 이전 ⇔ 다른 쪽 최종 이전", linked: true, result: "남는 문제: 달러를 제때 못 얻음·재거래 가격·자금 조달·운영 장애", note: "원금 하나만 잃는 상황은 막아도 예정된 통화를 제때 얻지 못할 수 있습니다. PvP를 썼다는 이유만으로 환율이나 유동성 위험까지 0이 되지는 않습니다." },
+  { label: "연결이 없을 때", summary: "원화만 확정", won: "final", usd: "miss", link: "두 지급 사이 연결 없음", linked: false, result: "A: 보낸 14억 원의 회수 문제", note: "14억 원이 위험에 노출됐다는 말이 14억 원 손실이 확정됐다는 말은 아니다. 회수할 재산이나 담보, 법적 청구의 결과에 따라 실제 손실은 달라진다." },
+  { label: "연결하고 둘 다 될 때", summary: "둘 다 최종 이전", won: "final", usd: "final", link: "한쪽 최종 이전 ⇔ 다른 쪽 최종 이전", linked: true, result: "A: 14억 원을 내고 100만 달러를 받음", note: "이것이 외환동시결제, PvP의 핵심이다. 메시지가 정확히 같은 물리적 순간에 도착해야 한다는 뜻은 아니다." },
+  { label: "연결했는데 상대가 못 낼 때", summary: "교환 전체 보류", won: "hold", usd: "hold", link: "한쪽 최종 이전 ⇔ 다른 쪽 최종 이전", linked: true, result: "남는 문제: 달러를 제때 못 얻음·재거래 가격·자금 조달·운영 장애", note: "원금 하나만 잃는 상황은 막아도 예정된 통화를 제때 얻지 못할 수 있다. PvP를 썼다는 이유만으로 환율이나 유동성 위험까지 0이 되지는 않는다." },
 ];
 
 const STATE_TEXT: Record<LegState, string> = { final: "최종 이전", miss: "오지 않음", hold: "보류" };
@@ -43,8 +43,8 @@ export default function PvpLinkViz() {
   return (
     <SceneShell
       eyebrow="두 통화의 교환"
-      title="두 지급을 연결하면 한쪽만 끝나는 칸이 사라집니다"
-      description="PvP는 한 통화의 최종 지급을 다른 통화의 최종 지급에 연결하는 조건입니다. 금액은 14억 원과 100만 달러, 환율은 1달러당 1,400원이라는 설명용 가정입니다."
+      title="한쪽만 끝나지 않도록 두 지급을 연결한다"
+      description="PvP는 한 통화의 최종 지급을 다른 통화의 최종 지급에 연결하는 조건이다. 금액은 14억 원과 100만 달러, 환율은 1달러당 1,400원이라는 설명용 가정이다."
       ariaLabel="연결 없는 교환과 PvP로 연결된 교환의 결과 비교"
       scenes={SCENES}
       render={(active) => {

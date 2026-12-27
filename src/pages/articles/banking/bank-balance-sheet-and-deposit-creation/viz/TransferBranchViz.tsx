@@ -7,18 +7,18 @@ import SceneShell from "./SceneShell";
  * A은행 고객: A 총예금·준비금 그대로, 고객별 잔액의 주인만 바뀜.
  */
 const SCENES = [
-  { label: "송금 전", summary: "새 예금 10은 공장 통장에", seller: 0, sellerBank: "", a: [20, 20, 102, 102], bMoved: false, note: "대출 직후입니다. 아래 열 칸이 새로 생긴 예금 10이고, 아직 모두 공장 통장에 있습니다." },
-  { label: "판매자가 B은행 고객", summary: "증감 합 −6 + 6 = 0", seller: 6, sellerBank: "B은행", a: [20, 14, 102, 96], bMoved: true, note: "A의 준비금과 예금이 6씩 줄고, B의 준비금과 판매자 예금이 6씩 늘어납니다. A의 대출 90은 남습니다. 돈이 A은행을 떠났다고 해서 전체 예금 6이 없어진 것은 아닙니다." },
-  { label: "판매자도 A은행 고객이라면", summary: "주인만 바뀜 · 총액 그대로", seller: 6, sellerBank: "A은행", a: [20, 20, 102, 102], bMoved: false, note: "은행 사이로 넘길 것이 없습니다. 고객별 잔액 6의 주인만 바뀌고 A의 총예금 102와 준비금 20은 그대로입니다. 앞 장면과 칸을 비교해 보세요." },
+  { label: "송금 전", summary: "새 예금 10은 공장 통장에", seller: 0, sellerBank: "", a: [20, 20, 102, 102], bMoved: false, note: "대출 직후이다. 아래 열 칸이 새로 생긴 예금 10이고, 아직 모두 공장 통장에 있다." },
+  { label: "판매자가 B은행 고객", summary: "증감 합 −6 + 6 = 0", seller: 6, sellerBank: "B은행", a: [20, 14, 102, 96], bMoved: true, note: "A의 준비금과 예금이 6씩 줄고, B의 준비금과 판매자 예금이 6씩 늘어난다. A의 대출 90은 남는다. 돈이 A은행을 떠났다고 해서 전체 예금 6이 없어진 것은 아니다." },
+  { label: "판매자도 A은행 고객이라면", summary: "주인만 바뀜 · 총액 그대로", seller: 6, sellerBank: "A은행", a: [20, 20, 102, 102], bMoved: false, note: "은행 사이로 넘길 것이 없다. 고객별 잔액 6의 주인만 바뀌고 A의 총예금 102와 준비금 20은 그대로다. 앞 장면과 칸을 비교해 보자." },
 ] as const;
 
 export default function TransferBranchViz() {
   return (
     <SceneShell
       eyebrow="송금의 두 갈래"
-      title="판매자가 어느 은행을 쓰느냐에 따라 움직이는 칸이 달라집니다"
-      description="단위는 억 원입니다. 준비금은 은행이 중앙은행 계좌에 두고 은행 간 지급에 쓰는 잔액입니다. B은행은 기존 장부를 생략하고 달라진 양만 적습니다."
-      note="준비금 6이 곧바로 옮겨 가는 것은 즉시 총액 결제가 끝난 단순 사례입니다. 실제로는 지시·청산·최종 결제의 때가 다를 수 있습니다."
+      title="판매자도 같은 은행을 쓴다면?"
+      description="단위는 억 원이다. 준비금은 은행이 중앙은행 계좌에 두고 은행 간 지급에 쓰는 잔액이다. B은행은 기존 장부를 생략하고 달라진 양만 적는다."
+      note="준비금 6이 곧바로 옮겨 가는 것은 즉시 총액 결제가 끝난 단순 사례이다. 실제로는 지시·청산·최종 결제의 때가 다를 수 있다."
       ariaLabel="판매자의 은행에 따라 달라지는 송금 6의 장부 변화"
       scenes={SCENES}
       render={(active) => {

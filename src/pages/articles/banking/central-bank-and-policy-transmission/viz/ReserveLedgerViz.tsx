@@ -10,7 +10,7 @@ const SCENES = [
   {
     label: "B에게 빌릴 때",
     summary: "A +6 · B −6 = 전체 0",
-    note: "B가 6을 보내면 A가 쓸 돈은 14에서 20으로 늘고 B가 쓸 돈은 6 줄어듭니다. 은행 전체의 지급용 돈은 이 거래만으로 늘지 않습니다.",
+    note: "B가 6을 보내면 A가 쓸 돈은 14에서 20으로 늘고 B가 쓸 돈은 6 줄어든다. 은행 전체의 지급용 돈은 이 거래만으로 늘지 않는다.",
     total: "변화 없음",
     accounts: [
       { name: "A은행", assets: ["준비금 +6"], liabilities: ["B에게 갚을 돈 +6"] },
@@ -21,7 +21,7 @@ const SCENES = [
   {
     label: "중앙은행에서 빌릴 때",
     summary: "A +6 = 전체 +6",
-    note: "A의 준비금은 똑같이 20이 되지만 이번에는 중앙은행의 준비금 부채가 새로 늘어납니다. 다른 거래가 없다면 은행 전체 준비금은 6 늘어납니다.",
+    note: "A의 준비금은 똑같이 20이 되지만 이번에는 중앙은행의 준비금 부채가 새로 늘어난다. 다른 거래가 없다면 은행 전체 준비금은 6 늘어난다.",
     total: "+6 (다른 거래가 없다면)",
     accounts: [
       { name: "A은행", assets: ["준비금 +6"], liabilities: ["중앙은행 차입 +6"] },
@@ -35,8 +35,8 @@ export default function ReserveLedgerViz() {
   return (
     <SceneShell
       eyebrow="장부 비교"
-      title="같은 6을 메워도 은행 전체 준비금은 달라집니다"
-      description="표에는 이 거래가 만든 변화만 적었습니다. 단위는 억 원이고 B의 원래 잔액은 글에 없습니다."
+      title="같은 6을 빌려도 준비금의 합은 달라진다"
+      description="표에는 이 거래가 만든 변화만 적었다. 단위는 억 원이고 B의 원래 잔액은 글에 없다."
       ariaLabel="은행 간 차입과 중앙은행 차입의 장부 변화 비교"
       scenes={SCENES}
       render={(active) => (

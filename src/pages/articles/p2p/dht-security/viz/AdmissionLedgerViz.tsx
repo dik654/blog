@@ -4,7 +4,7 @@ import SceneShell from "./SceneShell";
  * 본문 대응: #geth-defense 첫 두 문단 — geth v1.17.10 버킷 하나의 live 16자리·replacement 10자리와
  * public prefix 장부(table 전체 ≤10 → 이 버킷 ≤2, 두 번째 실패 시 첫 장부 되돌림),
  * 꽉 찬 버킷의 replacement 행, 재검증 탈락 뒤 무작위 승격.
- * 칸의 채움 수, prefix별 기존 개수, 승격된 후보는 모두 장면을 보이려는 가정입니다.
+ * 그림의 칸 수와 기존 수, 뽑힌 대기 후보는 설명을 위한 가정이다.
  */
 const HONEST = "#059669";
 const ATTACK = "#dc2626";
@@ -48,7 +48,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "table 장부 먼저",
     summary: "prefix P · table 4 → 5 (≤10 통과)",
-    note: "Mallory의 prefix P에서 새 후보가 옵니다. 버킷은 13/16이라 자리는 있습니다. 먼저 table 전체 장부에서 P의 수를 4에서 5로 올려 보고, 한도 10 안이므로 다음 검사로 넘어갑니다.",
+    note: "Mallory의 대역 P에서 새 후보가 왔다. 버킷에는 16자리 중 13자리가 차 있다. 경로표에서 P의 수를 4에서 5로 올려 본다. 한도 10 안이므로 다음 검사를 한다.",
     live: BASE_LIVE,
     replacement: [],
     highlightLive: -1,
@@ -61,7 +61,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "버킷 장부에서 거절",
     summary: "버킷 3 > 2 → 거절 · table 5 → 4",
-    note: "이 버킷에는 이미 P가 2자리 있어 세 번째는 버킷 한도 2를 넘습니다. 후보는 거절되고, 앞에서 올린 table 장부의 1도 되돌려 4가 됩니다. 빈자리 3개는 그대로 남습니다.",
+    note: "버킷에는 이미 P가 2개라 세 번째 후보는 한도 2를 초과한다. 후보를 거절하고 경로표에서 더한 1도 빼서 4로 되돌린다. 빈자리 3개는 그대로 남는다.",
     live: BASE_LIVE,
     replacement: [],
     highlightLive: -1,
@@ -74,7 +74,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "다른 prefix 입장",
     summary: "prefix Q · live 13 → 14",
-    note: "다른 prefix Q의 후보는 두 장부를 모두 통과해 빈자리에 들어갑니다. 들어왔다는 것과 살아 있음이 검증됐다는 것은 다르므로, 새 entry는 fast 재검증 목록에서 PING 대상이 됩니다.",
+    note: "다른 대역 Q의 후보는 두 검사를 통과해 남은 자리에 들어간다. 실제로 응답하는지 확인하려고 빠른 확인 목록(fast)에 올려 PING을 보낸다.",
     live: WITH_Q,
     replacement: [],
     highlightLive: 13,
@@ -87,7 +87,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "꽉 찬 버킷 → 대기실",
     summary: "live 16/16 그대로 · replacement 3 → 4",
-    note: "버킷이 16자리를 다 채웠다고 가정합니다. 새 후보 M·R은 기존 live entry를 밀어내지 않고 replacement 행(최대 10)으로 갑니다. Replacement도 같은 prefix 장부에 함께 셉니다.",
+    note: "버킷 16자리가 다 찼다고 하자. 기존 연락처는 그대로 두고 새 후보 M·R을 대기 명단에 올린다. 대기 후보도 같은 대역에 포함해서 세며 최대 10개까지 둔다.",
     live: FULL,
     replacement: ["M", "M", "H", "M·R"],
     highlightLive: -1,
@@ -100,7 +100,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "탈락 → 무작위 승격",
     summary: "탈락 1 → replacement 중 무작위 1개 승격",
-    note: "다섯 번째 자리의 H가 재검증에서 탈락하면 그 H가 빠지고 뒤 entry가 한 칸씩 당겨집니다. 그다음 replacement 중 하나를 무작위로 골라 버킷 끝에 추가하고 빠른 재검증 대상으로 둡니다. 이 장면에서는 M이 뽑혔다고 가정했습니다. 즉시 퇴출은 막지만, 대기실 자체가 Mallory 후보로 채워질 가능성까지 없애지는 않습니다.",
+    note: "다섯째 자리의 H가 재확인에 실패하면 그 자리를 비우고 뒤 항목을 한 칸씩 당긴다. 대기 후보 중 하나를 무작위로 골라 마지막 자리에 넣고 빠른 확인 목록에 올린다. 여기서는 M이 뽑혔다고 가정했다. 즉시 교체를 막아도 대기 후보가 모두 Mallory의 노드일 가능성은 남는다.",
     live: PROMOTED,
     replacement: ["M", "H", "M·R"],
     highlightLive: 15,
@@ -203,9 +203,9 @@ export default function AdmissionLedgerViz() {
   return (
     <SceneShell
       eyebrow="geth v1.17.10 버킷 하나"
-      title="새 후보는 두 장부를 차례로 통과하고, 꽉 찬 버킷에서는 대기실로 갑니다"
-      description="위 16칸은 버킷의 live entry, 가운데 10칸은 replacement(대기실), 아래는 후보 prefix의 장부입니다. H는 정직한 노드, M은 Mallory 노드, ·P·Q·R은 public /24 prefix 이름입니다. 칸의 채움 수와 기존 장부 수는 가정입니다."
-      note="LAN 주소는 이 quota 경로를 건너뛰고, 초기 table 구성 중의 unsolicited inbound는 이 그림 이전에 거절됩니다."
+      title="새 연락처는 두 검사를 거친다"
+      description="위의 16칸은 버킷의 연락처, 가운데 10칸은 대기 명단, 아래는 같은 대역의 주소 수다. H는 정상 노드, M은 Mallory의 노드다. P·Q·R은 공인 IP의 /24 대역이다. 칸의 상태와 기존 주소 수는 설명을 위한 가정이다."
+      note="이 수량 제한은 LAN 주소에는 적용하지 않는다. 경로표를 처음 구성할 때 요청하지 않은 외부 접속은 이 그림의 절차에 앞서 거절한다."
       ariaLabel="geth 버킷의 live 자리, replacement 행, prefix 장부가 후보 입장과 승격에 따라 바뀌는 과정"
       scenes={SCENES}
       render={(active) => {
@@ -262,7 +262,7 @@ export default function AdmissionLedgerViz() {
               </g>
             ) : (
               <text x={12} y={180} fontSize={12.5} fill={MUTED}>
-                이 장면은 장부 대신 자리 이동만 봅니다
+                이 장면에서는 자리 이동만 본다
               </text>
             )}
 

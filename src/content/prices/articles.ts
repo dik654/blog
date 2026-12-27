@@ -3,32 +3,32 @@ import type { Article } from "../types";
 export const pricesArticles: Article[] = [
   {
     slug: "supply-demand-and-equilibrium",
-    title: "아무도 정하지 않은 숫자가 정해집니다",
+    title: "서로의 사정을 몰라도 가격이 정해지는 이유",
     subcategory: "price-equilibrium",
     sections: [
       {
         id: "overview",
-        title: "아무에게도 물어보지 않고 숫자 하나가 정해집니다",
+        title: "가온과 나루가 거래하던 곳에 사람이 더 오면",
       },
       {
         id: "demand-side",
-        title: "부품 1. 사려는 줄은 낼 수 있는 값의 내림차순입니다",
+        title: "1. 가격이 7이면 누가 살까?",
       },
       {
         id: "supply-side",
-        title: "부품 2. 팔려는 줄은 드는 값의 오름차순입니다",
+        title: "2. 가격이 7이면 누가 팔까?",
       },
       {
         id: "adjustment",
-        title: "부품 3. 두 줄의 길이가 어긋나면 남는 쪽이 값을 밉니다",
+        title: "3. 사려는 사람이 네 명 더 많으면",
       },
       {
         id: "shift-vs-move",
-        title: "부품 4. 값이 바뀌었다고 사정이 바뀐 것은 아닙니다",
+        title: "4. 똑같이 8이 돼도 한쪽만 유지되는 이유",
       },
       {
         id: "boundary",
-        title: "정해진다는 것과 좋다는 것은 아직 다른 말입니다",
+        title: "가격이 7로 정해지면 누가 이득일까?",
       },
     ],
     component: () =>
@@ -36,64 +36,64 @@ export const pricesArticles: Article[] = [
   },
   {
     slug: "surplus-and-efficiency",
-    title: "거래가 만든 값은 누구에게 갑니까",
+    title: "거래에서 생긴 이득은 누구에게 돌아갈까?",
     subcategory: "price-welfare",
     sections: [
       {
         id: "overview",
-        title: "거래가 끝나면 양쪽 모두 무언가를 남깁니다",
+        title: "가격 7에 사고팔고 나면",
       },
       {
         id: "two-surpluses",
-        title: "부품 1. 양쪽 모두 값보다 나은 자리에서 거래합니다",
+        title: "1. 사는 쪽과 파는 쪽에 각각 남는 몫",
       },
       {
         id: "total-surplus",
-        title: "부품 2. 쌍으로 묶으면 값이 지워지고 차이만 남습니다",
+        title: "2. 한 거래에서 양쪽의 몫을 더하면",
       },
       {
         id: "price-cap",
-        title: "부품 3. 값을 묶으면 옮겨지는 것과 사라지는 것이 함께 생깁니다",
+        title: "3. 가격을 5로 묶으면 이득은 어디로 갈까?",
       },
       {
         id: "not-fairness",
-        title: "부품 4. 이 자는 공정을 재지 않습니다",
+        title: "4. 합이 12면 공정하게 나눈 걸까?",
       },
       {
         id: "boundary",
-        title: "채점까지가 이 글이고, 왜 그 값이 정해지는지는 다음 글입니다",
+        title: "사람마다 다른 금액을 누가 모았을까?",
       },
     ],
     component: () => import("@/pages/articles/prices/surplus-and-efficiency"),
   },
   {
     slug: "prices-as-information",
-    title: "가격은 아무도 갖지 않은 지식을 옮깁니다",
+    title: "가격 하나로 열두 사람이 결정하는 법",
     subcategory: "price-information",
     sections: [
       {
         id: "overview",
-        title: "아무도 전체를 모르는데 답은 맞게 나옵니다",
+        title: "열두 사람의 숫자를 누가 다 알까?",
       },
       {
         id: "dispersed",
-        title: "부품 1. 알아야 할 것이 한곳에 모여 있지 않습니다",
+        title: "1. 두 줄을 적는 데 필요한 정보",
       },
       {
         id: "sufficient",
-        title: "부품 2. 값 하나가 그 전부를 대신합니다",
+        title: "2. 가격 8만 보고 내리는 결정",
       },
       {
         id: "three-roles",
-        title: "부품 3. 아는 것만으로는 부족하고 따를 이유가 있어야 합니다",
+        title: "3. 재료가 귀해졌다는 소식과 가격 인상",
       },
       {
         id: "central-calculation",
-        title: "부품 4. 중앙에서 계산하려면 자료를 먼저 모아야 합니다",
+        title: "4. 숫자를 모으는 사이에 비용이 오르면",
       },
       {
         id: "boundary",
-        title: "값이 나르지 못하는 것이 다음 글입니다",
+        title: "가격에 담기지 않은 비용도 있다",
       },
     ],
     component: () => import("@/pages/articles/prices/prices-as-information"),

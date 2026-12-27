@@ -123884,26 +123884,26 @@ export const ARTICLE_LEARNING: Readonly<
   "p2p/kademlia": {
     entryLevel: true,
     entryNote:
-      "Node·bit·XOR를 미리 안다고 가정하지 않습니다. Self S=180과 P1=185를 손으로 XOR한 뒤, 같은 P1이 full bucket에서 재검증 실패로 N190과 바뀌는 데까지 따라갑니다.",
+      "노드와 비트가 무엇인지부터 살펴본다. 내 ID인 S=180과 P1=185의 XOR 거리를 손으로 구한 뒤, 버킷이 가득 찬 상태에서 P1을 다시 확인해 실패하면 어떻게 N190이 그 자리를 채우는지 따라간다.",
     coreIdea:
-      "Kademlia는 전체 주소록 대신 XOR ID 거리의 여러 규모에서 제한된 연락처 표본을 유지합니다. Full bucket의 새 peer는 replacement에 기다리고 기존 live peer의 재검증 실패 뒤 승격됩니다.",
+      "Kademlia는 ID 사이의 XOR 거리로 구간을 나눠 구간마다 연락처를 몇 개씩 보관한다. 자리가 다 차면 새 후보는 대기한다. 기존 연락처를 다시 확인해 실패하면 빈자리에 대기 후보를 올린다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "kademlia-xor-distance",
-        role: "ID 비트열을 대칭적인 논리 거리로 정렬합니다.",
+        role: "어느 방향에서 재도 같은 XOR 거리로 ID를 정렬한다.",
       },
       {
         id: "kademlia-k-bucket-sampling",
-        role: "거리 규모별 bounded peer 표본을 유지합니다.",
+        role: "거리 구간마다 보관할 연락처 수를 제한한다.",
       },
       {
         id: "kademlia-entry-lifecycle",
-        role: "Live entry와 replacement의 추가·검증·승격을 추적합니다.",
+        role: "연락처를 등록하고 다시 확인한 뒤 대기 후보가 올라가는 과정을 살펴본다.",
       },
       {
         id: "kademlia-routing-maintenance",
-        role: "Refresh·revalidation과 운영 coverage를 연결합니다.",
+        role: "연락처를 갱신하고 다시 확인해 어느 거리 구간이 비었는지 살핀다.",
       },
     ],
     conceptExplanations: [
@@ -123911,57 +123911,57 @@ export const ARTICLE_LEARNING: Readonly<
         id: "kademlia-xor-distance",
         sectionId: "xor-distance",
         intuition:
-          "두 전등 줄에서 다른 위치만 켜고 그 이진수를 거리로 읽습니다.",
+          "두 줄의 전등을 비교해 서로 다른 자리에만 불을 켠다. 켜진 자리를 1로 쓴 이진수가 거리다.",
         workedExample:
-          "S=10110100(180) XOR P1=10111001(185)은 00001101=13이고, floor(log2 13)+1=4라 LogDist 4입니다. P2·P4·P3의 거리는 2·64·128입니다.",
+          "S=10110100(180)과 P1=10111001(185)의 XOR 결과는 00001101=13이다. floor(log2 13)+1=4이므로 LogDist 4다. P2·P4·P3의 거리는 차례로 2·64·128이다.",
         boundary:
-          "ID 거리는 RTT·지리·신뢰의 거리가 아니며 같은 bit 길이와 byte order가 필요합니다.",
+          "ID의 비트 수와 바이트 순서가 같아야 한다. ID 사이의 거리로 왕복 시간(RTT)이나 지리적 거리, 신뢰도를 알 수 없다.",
       },
       {
         id: "kademlia-k-bucket-sampling",
         sectionId: "routing",
         intuition:
-          "가까운 동네는 좁게, 먼 지역은 넓게 나눠 각 구역의 연락처 몇 개만 둡니다.",
+          "가까운 동네는 좁게, 먼 지역은 넓게 나눠 구역마다 몇 개씩 연락처를 둔다.",
         workedExample:
-          "Toy LD4 bucket은 k=3이라 P1·N188·N189만 live로 둡니다. Geth v1.17.8은 bucketSize=16이고 256 LogDist를 17개 bucket으로 접습니다.",
+          "예시의 LD4 버킷은 k=3이어서 P1·N188·N189로 가득 찬다. Geth v1.17.8은 bucketSize=16이고 거리 구간 256개를 버킷 17개로 묶는다.",
         boundary:
-          "k와 bucket 배열은 구현 parameter이며 원 논문의 값과 geth 상수를 섞지 않습니다.",
+          "k와 버킷 배열의 구조는 구현마다 다르다. 원 논문의 예시와 Geth의 상수를 구분한다.",
       },
       {
         id: "kademlia-entry-lifecycle",
         sectionId: "bucket-ops",
         intuition:
-          "주소록 본문과 대기 명단을 분리하고 기존 연락처가 죽었을 때만 후보를 올립니다.",
+          "기존 연락처와 대기 명단을 구분한다. 기존 연락처를 다시 확인해 실패했을 때만 대기 후보를 올린다.",
         workedExample:
-          "P1·N188·N189로 찬 toy LD4 bucket에서 N190은 replacement에 대기합니다. P1 재검증 실패 뒤 P1을 제거하고 유일한 후보 N190을 승격합니다.",
+          "예시의 LD4 버킷에는 P1·N188·N189가 있어 N190은 기다린다. P1을 다시 확인해 실패하면 P1을 지우고 유일한 후보인 N190을 넣는다.",
         boundary:
-          "오래된 peer·IP quota·replacement가 정직함이나 Sybil 방지를 보장하지 않습니다.",
+          "오래 응답한 노드를 우선하고 IP 수와 대기 명단을 관리해도 상대의 정직함을 보장하거나 시빌 위협을 완전히 막을 수는 없다.",
       },
       {
         id: "kademlia-routing-maintenance",
         sectionId: "revalidation",
         intuition:
-          "Routing table은 완성된 지도가 아니라 계속 다시 확인해야 하는 연락처 cache입니다.",
+          "경로표의 연락처는 시간이 지나면 낡으므로 계속 다시 확인해야 한다.",
         workedExample:
-          "거리별 live 비율·timeout·replacement 승격률을 refresh 전후 같은 snapshot으로 비교합니다.",
+          "갱신 전후를 같은 기준으로 기록한 자료에서 거리별 응답 가능 비율과 시간 초과, 대기 후보 승격률을 비교한다.",
         boundary:
-          "Occupancy가 높아도 endpoint가 응답하거나 lookup이 정직하게 수렴한다는 보장은 없습니다.",
+          "경로표가 가득 차도 각 주소에서 응답이 올지, 탐색이 올바른 결과로 수렴할지는 알 수 없다.",
       },
     ],
     conceptStages: [
       {
         label: "01 distance",
-        relation: "ID를 같은 순서로 비교합니다.",
+        relation: "ID를 같은 자리끼리 비교한다.",
         concepts: ["kademlia-xor-distance"],
       },
       {
         label: "02 sample",
-        relation: "거리별 peer 표본을 만듭니다.",
+        relation: "거리 구간마다 연락처를 몇 개씩 고른다.",
         concepts: ["kademlia-k-bucket-sampling"],
       },
       {
         label: "03 maintain",
-        relation: "Entry 수명과 table freshness를 관리합니다.",
+        relation: "각 연락처를 다시 확인해 경로표를 최신 상태로 유지한다.",
         concepts: ["kademlia-entry-lifecycle", "kademlia-routing-maintenance"],
       },
     ],
@@ -123969,13 +123969,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "10110100과 10111001의 XOR 거리와 공통 prefix 길이를 계산하세요.",
+          "10110100과 10111001의 XOR 거리와 앞에서부터 연속으로 일치하는 비트 수는 얼마일까?",
         answerChecklist: [
           "00001101",
           "정수 13",
-          "공통 prefix 4비트",
+          "앞에서부터 연속으로 일치하는 4비트",
           "논리 거리",
-          "RTT 아님",
+          "왕복 시간(RTT)과 구분",
         ],
         requiredConcepts: ["kademlia-xor-distance"],
         sectionId: "xor-distance",
@@ -123983,7 +123983,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "XOR가 Kademlia에서 같은 목표에 대한 정렬 기준이 되는 이유와 한계를 설명하세요.",
+          "Kademlia에서 같은 목표를 향한 후보를 XOR 거리로 정렬할 수 있는 이유는 무엇이며, 이 거리만으로는 무엇을 알 수 없을까?",
         answerChecklist: [
           "bitwise XOR",
           "대칭성",
@@ -123997,7 +123997,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "k-bucket이 전체 주소록 대신 어떤 거리 표본을 보관하는지 설명하세요.",
+          "k-버킷은 전체 주소록 없이 거리별로 어떤 연락처를 남길까?",
         answerChecklist: [
           "logarithmic distance",
           "거리 구간",
@@ -124012,13 +124012,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "가득 찬 bucket에 새 node가 왔을 때 추가부터 승격까지 순서를 작성하세요.",
+          "버킷이 꽉 찼을 때 새 노드를 발견하면 어떤 순서로 대기 명단에 넣고 빈자리에 올릴까?",
         answerChecklist: [
           "중복 ID 확인",
           "IP policy",
           "replacement list",
-          "live 재검증",
-          "실패 entry 제거",
+          "기존 연락처 재확인",
+          "실패한 항목 삭제",
           "후보 승격",
         ],
         requiredConcepts: ["kademlia-entry-lifecycle"],
@@ -124027,14 +124027,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "원 논문 Kademlia parameter와 go-ethereum v1.17.8 상수를 구분해 설명하세요.",
+          "원 논문의 Kademlia 예시와 go-ethereum v1.17.8의 설정값은 어떻게 다를까?",
         answerChecklist: [
           "원 논문 k=20",
           "geth bucketSize=16",
           "geth alpha=3",
           "maxReplacements=10",
-          "구현 귀속",
-          "version 확인",
+          "구현별 설정",
+          "버전 확인",
         ],
         requiredConcepts: ["kademlia-k-bucket-sampling"],
         sectionId: "routing",
@@ -124042,14 +124042,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Routing table freshness를 확인할 운영 지표를 네 가지 이상 고르세요.",
+          "경로표가 최신 상태인지 확인할 운영 지표를 네 가지 이상 꼽는다면 무엇일까?",
         answerChecklist: [
-          "거리별 live 비율",
+          "거리별 응답 가능 비율",
           "unique prefix",
-          "lookup 수렴률",
-          "timeout 분포",
-          "replacement 승격률",
-          "같은 snapshot",
+          "탐색 수렴률",
+          "시간 초과 분포",
+          "대기 후보 승격률",
+          "같은 시점의 기록",
         ],
         requiredConcepts: ["kademlia-routing-maintenance"],
         sectionId: "revalidation",
@@ -124057,7 +124057,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "같은 /24 quota가 honest NAT와 multi-prefix Sybil에 만드는 상반된 결과를 분석하세요.",
+          "같은 /24 대역의 주소 수를 제한하면 NAT를 공유하는 정상 사용자와 여러 대역에 걸친 시빌 위협에 각각 어떤 영향이 있을까?",
         answerChecklist: [
           "NAT false positive",
           "bucket availability",
@@ -124075,14 +124075,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "XOR distance가 가까운데 RTT가 느린 후보를 routing에서 어떻게 다룰지 설계하세요.",
+          "XOR 거리가 가깝지만 왕복 시간(RTT)이 긴 후보를 경로표에서 어떻게 다뤄야 할까?",
         answerChecklist: [
           "ID 거리와 RTT 분리",
-          "protocol ordering 보존",
-          "timeout 기록",
-          "liveness 재검증",
+          "프로토콜의 정렬 순서 유지",
+          "시간 초과 기록",
+          "응답 여부 재확인",
           "대체 경로",
-          "latency만으로 삭제 금지",
+          "지연 시간만으로는 삭제하지 않음",
         ],
         requiredConcepts: [
           "kademlia-xor-distance",
@@ -124093,7 +124093,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Full bucket 재검증과 replacement 승격을 재현하는 failure fixture를 설계하세요.",
+          "버킷이 가득 찬 상태에서 재확인이 실패하고 대기 후보가 올라가는 과정을 어떤 시험 조건으로 재현할 수 있을까?",
         answerChecklist: [
           "고정 ID·거리",
           "full bucket",
@@ -124102,7 +124102,7 @@ export const ARTICLE_LEARNING: Readonly<
           "remove receipt",
           "승격 ID",
           "IP count",
-          "retry 결과",
+          "재시도 결과",
         ],
         requiredConcepts: ["kademlia-entry-lifecycle"],
         sectionId: "bucket-ops",
@@ -124110,12 +124110,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Kademlia의 기대 logarithmic lookup 주장을 적용할 수 없는 조건을 진단하세요.",
+          "Kademlia의 평균 탐색 비용이 로그 규모라는 분석을 적용하기 어려운 조건은 무엇일까?",
         answerChecklist: [
           "불균등 ID",
-          "빈 routing table",
+          "빈 경로표",
           "partition",
-          "높은 churn",
+          "잦은 접속과 이탈",
           "adversarial response",
           "기대값과 SLO 구분",
         ],
@@ -124131,63 +124131,63 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Maymounkov & Mazières — Kademlia",
         href: "https://pdos.csail.mit.edu/~petar/papers/maymounkov-kademlia-lncs.pdf",
         problem:
-          "전체 membership을 복제하지 않고 분산 ID 공간에서 node와 key를 찾아야 합니다.",
+          "전체 참여자 명단을 복제하지 않고 분산된 ID 공간에서 노드와 키를 찾아야 한다.",
         contribution:
-          "대칭 XOR metric·k-bucket·병렬 iterative lookup을 하나의 protocol로 결합합니다.",
+          "대칭인 XOR 거리와 k-버킷, 병렬 반복 탐색을 한 프로토콜로 묶는다.",
         assumptions:
-          "ID 분포·routing maintenance·응답 가능한 경로에 대한 논문 모델을 따릅니다.",
+          "논문에서 가정한 ID 분포와 경로표 관리 방식, 응답 가능한 경로를 전제로 한다.",
         evidenceScope:
-          "Kademlia 거리·routing 구조와 원 논문 분석 범위에만 사용합니다.",
+          "Kademlia의 거리와 경로표 구조, 원 논문의 분석 범위를 설명하는 데 쓴다.",
         notClaim:
-          "모든 구현 상수·현실 topology·공격 환경에서 고정 logarithmic SLO를 보장하지 않습니다.",
+          "구현별 상수와 실제 연결 구조, 공격 환경에 관계없이 로그 규모의 서비스 목표를 항상 충족한다는 보장은 없다.",
         sectionId: "paper-kademlia",
       },
       {
         title: "go-ethereum v1.17.8 discovery table.go",
         href: "https://github.com/ethereum/go-ethereum/blob/v1.17.8/p2p/discover/table.go",
         problem:
-          "Ethereum node discovery가 bounded routing table을 실제 churn 속에서 관리해야 합니다.",
+          "이더리움의 노드 탐색 과정에서는 참여자가 자주 바뀌어도 크기가 정해진 경로표를 관리해야 한다.",
         contribution:
-          "고정 release의 bucket·replacement·IP quota·refresh·revalidation 구현을 제공합니다.",
+          "특정 버전에서 버킷과 대기 명단, IP 제한, 갱신과 재확인을 구현한 방식을 보여 준다.",
         assumptions:
-          "분석한 go-ethereum revision과 discovery protocol·config를 고정합니다.",
+          "분석할 go-ethereum 버전과 탐색 프로토콜, 설정을 고정한다.",
         evidenceScope:
-          "v1.17.8 source snapshot의 구현 상수와 처리 순서에만 사용합니다.",
+          "v1.17.8 소스의 상수와 처리 순서를 확인하는 데만 쓴다.",
         notClaim:
-          "해당 상수가 Kademlia 표준이거나 Sybil·Eclipse를 완전히 방지한다고 주장하지 않습니다.",
+          "이 버전의 상수를 Kademlia 전체의 표준으로 보거나 시빌과 이클립스를 완전히 막는 기준으로 볼 수 없다.",
         sectionId: "paper-geth-table",
       },
     ],
   },
   "p2p/kad-lookup": {
     coreIdea:
-      "Kademlia lookup은 target 거리순 bounded result와 최대 α개의 in-flight query를 함께 유지하며, 응답 하나가 올 때마다 중복을 제거해 빈 slot을 다음 가까운 미조회 후보로 채우는 탐색입니다.",
+      "Kademlia는 목표에 가까운 순서로 정해진 수만큼 후보를 남기고 최대 α곳에 동시에 묻는다. 답을 하나 받을 때마다 중복을 빼고 아직 묻지 않은 가장 가까운 곳에 바로 요청을 보낸다.",
     assumedKnowledge: [
       {
         id: "kademlia-xor-distance",
-        role: "Target에 가까운 shortlist 정렬 기준으로 재사용합니다.",
+        role: "목표에 가까운 순으로 후보를 정렬할 때 XOR 거리를 다시 쓴다.",
       },
       {
         id: "kademlia-k-bucket-sampling",
-        role: "Local seed 후보가 어디에서 오는지 연결합니다.",
+        role: "처음 물어볼 후보를 내 경로표에서 어떻게 고르는지 살펴본다.",
       },
     ],
     introducedHere: [
       {
         id: "kad-shortlist-state",
-        role: "거리순 result와 seen·asked·in-flight를 서로 다른 상태로 관리합니다.",
+        role: "거리순 목록(result), 발견 여부(seen), 요청 여부(asked), 진행 중인 요청을 따로 관리한다.",
       },
       {
         id: "kad-alpha-query-round",
-        role: "Round barrier 없이 최대 α개 query slot을 계속 채웁니다.",
+        role: "동시에 최대 α곳에 묻고, 요청이 끝날 때마다 빈자리를 채운다.",
       },
       {
         id: "kad-lookup-terminal-receipt",
-        role: "종료·timeout·late response를 재현 가능한 결과로 남깁니다.",
+        role: "종료 이유와 시간 초과, 늦은 답의 처리 결과를 재현할 수 있게 기록한다.",
       },
       {
         id: "kad-bootstrap-refresh",
-        role: "Seed·self lookup·random target으로 table coverage를 복구합니다.",
+        role: "첫 연락처에서 시작해 내 ID와 임의의 ID를 찾으면서 비어 있는 거리 구간을 채운다.",
       },
     ],
     conceptExplanations: [
@@ -124195,47 +124195,47 @@ export const ARTICLE_LEARNING: Readonly<
         id: "kad-shortlist-state",
         sectionId: "overview",
         intuition:
-          "길 하나를 따라가지 않고 거리순 대기표에 각 사람에게 물었는지 표시합니다.",
+          "거리순으로 연락처를 적어 두고 누구에게 이미 물어봤는지 표시한다.",
         workedExample:
-          "Target 0에서 seed [40,52,77]과 A의 응답 [11,65,52]를 합쳐 ID 중복을 빼고 toy k=4를 적용하면 [11,40,52,65]가 됩니다.",
+          "목표가 0일 때 첫 후보 [40,52,77]과 A의 답 [11,65,52]를 합친다. 중복 ID를 빼고 예시의 k=4를 적용하면 [11,40,52,65]가 남는다.",
         boundary:
-          "Result에서 밀려난 C의 in-flight 응답은 여전히 합치며, 결과 node 모두가 이번 lookup에서 생존 검증됐다고 간주하지 않습니다.",
+          "C가 목록에서 빠져도 이미 보낸 요청의 답은 합친다. 목록에 남은 모든 노드가 이번에 응답을 확인한 노드라고 볼 수도 없다.",
       },
       {
         id: "kad-alpha-query-round",
         sectionId: "algorithm",
         intuition:
-          "가까운 미조회 후보 여러 명에게 동시에 묻고, 먼저 끝난 응답 하나마다 빈 query slot을 즉시 채웁니다.",
+          "아직 묻지 않은 가까운 여러 곳에 동시에 묻고 한 요청이 끝날 때마다 바로 빈자리를 채운다.",
         workedExample:
-          "alpha=3에서 A가 먼저 답하면 B·C가 진행 중인 동안 D=11을 바로 시작하고, 뒤이어 C의 F=18과 D의 G=3도 합칩니다.",
+          "alpha=3일 때 A가 먼저 답하면 B·C의 답을 기다리는 동안 D=11에 바로 묻는다. 이어 C가 알려 준 F=18과 D가 알려 준 G=3도 합친다.",
         boundary:
-          "원 논문의 round 설명과 geth v1.17.8의 event-driven slot 보충을 같은 구현으로 섞지 않습니다.",
+          "원 논문에서도 앞선 응답이 다 오기 전에 다음 질의를 시작할 수 있다. Geth v1.17.8에서 요청 하나가 끝날 때마다 빈자리를 채우는 구체적인 구현과 구분한다.",
       },
       {
         id: "kad-lookup-terminal-receipt",
         sectionId: "geth-lookup",
         intuition:
-          "왜 멈췄는지와 늦게 온 답을 어떻게 처리했는지 탐색 영수증에 남깁니다.",
+          "탐색을 왜 멈췄는지, 늦은 답을 어떻게 처리했는지 기록한다.",
         workedExample:
-          "Target·seed source·discovered_by·asked_at·response count·timeout과 unasked_in_result=0·in_flight=0을 lookup ID로 묶습니다.",
+          "목표와 첫 연락처의 출처, discovered_by와 asked_at, 응답 수와 시간 초과, unasked_in_result=0과 in_flight=0을 같은 탐색 ID로 묶는다.",
         boundary:
-          "Timeout node가 result에서 자동 삭제된다고 가정하거나 closest-seen을 closest-live로 부르지 않습니다.",
+          "응답 기한이 지나도 목록에서 자동으로 사라지지 않는다. 발견한 곳 중 가장 가까운 곳과 응답을 확인한 곳 중 가장 가까운 곳을 구분한다.",
       },
       {
         id: "kad-bootstrap-refresh",
         sectionId: "refresh",
         intuition:
-          "빈 주소록에 첫 연락처를 넣고 자기 주변과 무작위 지역을 다시 묻습니다.",
+          "빈 주소록에 첫 연락처를 넣고 내 ID와 가까운 곳을 찾은 뒤 무작위로 고른 목표를 찾는다.",
         workedExample:
-          "geth v1.17.8은 최근 5일의 DB seed 최대 30개와 bootnode로 시작해 self lookup 뒤 random-target lookup을 세 번 실행합니다.",
+          "Geth v1.17.8은 최근 5일 이내의 데이터베이스 연락처 최대 30개와 설정한 시작 노드에서 출발한다. 내 ID를 찾은 뒤 무작위 목표를 세 번 더 찾는다.",
         boundary:
-          "Bootnode 응답은 신뢰의 증명이 아니며 검증 실패·partition·result zero를 구분합니다.",
+          "시작 노드가 답했다고 해서 믿을 만하다는 뜻은 아니다. 검증 실패와 네트워크 단절, 결과 0개를 구분한다.",
       },
     ],
     conceptStages: [
       {
         label: "01 seed",
-        relation: "Bucket에서 target-near 후보를 꺼냅니다.",
+        relation: "버킷에서 목표에 가까운 후보를 꺼낸다.",
         concepts: [
           "kademlia-xor-distance",
           "kademlia-k-bucket-sampling",
@@ -124244,12 +124244,12 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 query",
-        relation: "응답 하나마다 bounded result와 α slot을 갱신합니다.",
+        relation: "답을 하나 받을 때마다 후보 수의 상한을 지키면서 목록과 요청 자리 α개를 갱신한다.",
         concepts: ["kad-alpha-query-round"],
       },
       {
         label: "03 finish",
-        relation: "종료 이유와 table recovery를 기록합니다.",
+        relation: "종료 이유와 경로표 복구 과정을 남긴다.",
         concepts: ["kad-lookup-terminal-receipt", "kad-bootstrap-refresh"],
       },
     ],
@@ -124257,13 +124257,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Kademlia lookup의 shortlist가 단일 현재 node와 다른 점을 설명하세요.",
+          "Kademlia에서 거리순 후보 목록을 관리하면 현재 위치 한 곳만 기억할 때와 무엇이 다를까?",
         answerChecklist: [
           "거리순 후보 집합",
           "상태 표시",
           "중복 제거",
-          "여러 응답 merge",
-          "요청자가 다음 query 선택",
+          "여러 응답 합치기",
+          "요청자가 다음 질의 선택",
         ],
         requiredConcepts: ["kad-shortlist-state"],
         sectionId: "overview",
@@ -124271,29 +124271,29 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "alpha=3, k=4 seed와 응답 예시로 다음 shortlist를 계산하세요.",
+          "alpha=3, k=4인 예시에서 첫 연락처와 A의 답을 합치면 다음 목록에 누가 남을까?",
         answerChecklist: [
           "seed 40·52·77",
           "A response 11·65·52",
           "52 ID 중복 제거",
           "거리순 정렬",
           "11·40·52·65",
-          "C query는 계속 in-flight",
+          "C에 보낸 요청은 진행 중",
         ],
         requiredConcepts: ["kad-shortlist-state", "kad-alpha-query-round"],
         sectionId: "algorithm",
       },
       {
         level: "basic",
-        question: "한 FIND_NODE round의 상태 변화를 순서대로 작성하세요.",
+        question: "FIND_NODE 요청을 한 차례 보내면 탐색 상태는 어떤 순서로 바뀔까?",
         answerChecklist: [
           "미조회 선택",
           "최대 alpha",
           "in-flight",
           "먼저 끝난 응답 하나",
           "unique merge",
-          "빈 slot 즉시 보충",
-          "timeout outcome 기록",
+          "빈자리 즉시 보충",
+          "시간 초과 기록",
         ],
         requiredConcepts: ["kad-alpha-query-round"],
         sectionId: "algorithm",
@@ -124301,12 +124301,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Lookup을 끝내기 전에 가까운 k개에서 확인할 조건을 설명하세요.",
+          "탐색을 끝내기 전에 가장 가까운 k곳에서 무엇을 확인할까?",
         answerChecklist: [
           "미조회 여부",
-          "in-flight 여부",
-          "closest seen과 closest live 구분",
-          "context cancel 구분",
+          "진행 중인 요청 여부",
+          "발견한 노드와 응답을 확인한 노드의 구분",
+          "실행 문맥 취소 여부",
           "terminal reason",
         ],
         requiredConcepts: ["kad-lookup-terminal-receipt"],
@@ -124315,12 +124315,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Ethereum discovery lookup과 일반 Kademlia value lookup의 범위를 구분하세요.",
+          "이더리움 노드 탐색과 일반 Kademlia의 값 탐색은 어디까지 같은 역할을 할까?",
         answerChecklist: [
           "Kademlia FIND_NODE",
           "일반 STORE/FIND_VALUE",
           "geth endpoint discovery",
-          "discv4/v5 wire 차이",
+          "discv4와 discv5의 패킷 형식 차이",
           "기능 일반화 금지",
         ],
         requiredConcepts: ["kad-alpha-query-round"],
@@ -124329,14 +124329,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Bootnode·DB seed·self lookup·random lookup의 역할을 각각 설명하세요.",
+          "시작 노드와 최근 연락처, 내 ID 탐색과 무작위 목표 탐색은 각각 어떤 역할을 할까?",
         answerChecklist: [
           "첫 연락처",
-          "최근 검증 seed",
+          "최근에 검증한 연락처",
           "자기 주변",
-          "거리 coverage",
-          "동일 record 검증",
-          "source 기록",
+          "거리 구간별 연락처 확보",
+          "같은 기준으로 기록 검증",
+          "출처 기록",
         ],
         requiredConcepts: ["kad-bootstrap-refresh"],
         sectionId: "refresh",
@@ -124344,14 +124344,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Timeout 뒤 late response가 온 lookup의 일관된 처리 절차를 설계하세요.",
+          "응답 기한이 지난 뒤 답이 왔다면 어떤 순서로 처리해야 탐색 결과를 일관되게 유지할 수 있을까?",
         answerChecklist: [
           "lookup ID",
           "deadline",
           "terminal state",
           "late response policy",
-          "final result 불변",
-          "metric 별도 기록",
+          "확정한 결과 유지",
+          "지표 별도 기록",
           "bounded retry",
         ],
         requiredConcepts: ["kad-lookup-terminal-receipt"],
@@ -124360,14 +124360,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "alpha를 3에서 8로 높일 때 latency와 자원 trade-off를 평가하세요.",
+          "alpha를 3에서 8로 높이면 지연 시간과 자원 사용량이 어떻게 달라질까?",
         answerChecklist: [
-          "straggler 감소 가능성",
-          "outbound request 증가",
+          "느린 응답의 영향 감소 가능성",
+          "외부로 보내는 요청 증가",
           "response validation CPU",
           "rate limit",
           "adversarial amplification",
-          "같은 topology 비교",
+          "같은 연결 구조에서 비교",
         ],
         requiredConcepts: ["kad-alpha-query-round"],
         sectionId: "refresh",
@@ -124375,7 +124375,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Partition에서 result zero를 not-found로 오판하지 않는 outcome model을 설계하세요.",
+          "네트워크 단절로 결과가 0개일 때 목표가 없다고 오판하지 않으려면 종료 이유를 어떻게 구분할까?",
         answerChecklist: [
           "validated empty",
           "all timeout",
@@ -124394,9 +124394,9 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Duplicate ID·forged record·timeout·late response를 포함한 paired lookup fixture를 작성하세요.",
+          "중복 ID와 위조 기록을 안전하게 거르고 시간 초과와 늦은 답을 구분하는지 비교하려면 한 쌍의 탐색 시험을 어떻게 구성할까?",
         answerChecklist: [
-          "고정 target·seed",
+          "고정한 목표와 첫 연락처",
           "duplicate dedup",
           "record reject",
           "timeout",
@@ -124417,51 +124417,51 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Maymounkov & Mazières — Kademlia lookup",
         href: "https://pdos.csail.mit.edu/~petar/papers/maymounkov-kademlia-lncs.pdf",
         problem:
-          "부분 routing table만 가진 요청자가 target-near node를 찾아야 합니다.",
+          "일부 연락처만 아는 요청자가 목표에 가까운 노드를 찾아야 한다.",
         contribution:
-          "Alpha 병렬성과 closest-node shortlist를 사용하는 iterative lookup을 제시합니다.",
+          "최대 alpha곳에 동시에 묻고 가까운 후보의 목록을 유지하는 반복 탐색을 제시한다.",
         assumptions:
-          "ID가 분산되고 routing table이 유지되며 query 응답 경로가 존재합니다.",
-        evidenceScope: "원 논문의 lookup 구조와 기대 경로 분석에만 사용합니다.",
+          "ID가 분산돼 있고 경로표가 관리되며 답이 돌아올 경로가 있다고 가정한다.",
+        evidenceScope: "원 논문의 탐색 구조와 기대 경로 분석에만 쓴다.",
         notClaim:
-          "Partition·adversary·높은 churn에서도 고정 round와 완전 탐색을 보장하지 않습니다.",
+          "네트워크가 갈라지거나 악의적인 참여자가 있거나 접속과 이탈이 잦아도 정해진 횟수 안에 빠짐없이 찾는다는 보장은 없다.",
         sectionId: "paper-kademlia-lookup",
       },
       {
         title: "go-ethereum v1.17.8 — lookup.go",
         href: "https://github.com/ethereum/go-ethereum/blob/v1.17.8/p2p/discover/lookup.go",
         problem:
-          "Bounded result와 최대 alpha개 query를 응답 도착 순서에 맞춰 갱신해야 합니다.",
+          "응답이 도착한 순서대로 후보 수의 상한을 지키며 목록과 최대 alpha개의 요청을 갱신해야 한다.",
         contribution:
-          "asked·seen·queries·result와 event-driven slot 보충, cancellation drain을 제공합니다.",
+          "asked·seen·queries·result를 관리하고 빈자리를 바로 채우며 취소 후 남은 결과를 모두 받는 과정을 보여 준다.",
         assumptions:
-          "v1.17.8 tag와 연결된 discv4 또는 discv5 query function을 고정합니다.",
+          "v1.17.8 버전과 연결한 discv4 또는 discv5 질의 함수를 고정한다.",
         evidenceScope:
-          "v1.17.8 common lookup pump의 상태·종료 순서에만 사용합니다.",
+          "v1.17.8 공통 탐색 코드의 상태와 종료 순서를 확인하는 데만 쓴다.",
         notClaim:
-          "Result의 모든 node가 응답·생존 검증을 마쳤다고 주장하지 않습니다.",
+          "결과 목록에 있는 모든 노드가 답을 보내 응답 여부까지 확인됐다고 볼 수 없다.",
         sectionId: "paper-geth-lookup",
       },
       {
         title: "go-ethereum v1.17.8 — table.go refresh",
         href: "https://github.com/ethereum/go-ethereum/blob/v1.17.8/p2p/discover/table.go",
         problem:
-          "빈 routing table에 seed를 넣고 거리 구간을 주기적으로 다시 표본화해야 합니다.",
+          "빈 경로표에 첫 연락처를 넣고 주기적으로 거리 구간별 연락처를 다시 모아야 한다.",
         contribution:
-          "Seed count·age, self lookup, random lookup 세 번과 refresh jitter를 제공합니다.",
+          "첫 연락처의 개수와 유효 기간, 내 ID 탐색, 무작위 탐색 세 번과 갱신 주기의 변동을 보여 준다.",
         assumptions:
-          "v1.17.8 discovery table과 해당 DB·bootnode configuration을 고정합니다.",
+          "v1.17.8의 경로표와 데이터베이스, 시작 노드 설정을 고정한다.",
         evidenceScope:
-          "v1.17.8 refresh와 bootstrap 순서에만 사용합니다.",
+          "v1.17.8의 경로표 갱신과 첫 연결 순서에만 쓴다.",
         notClaim:
-          "Bootnode가 신뢰 기관이거나 random lookup이 Kademlia 표준이라고 주장하지 않습니다.",
+          "시작 노드가 신뢰를 보증하거나 무작위 탐색을 Kademlia 전체의 표준으로 정했다는 뜻은 아니다.",
         sectionId: "paper-geth-refresh",
       },
     ],
   },
   "p2p/dht-security": {
     coreIdea:
-      "Sybil은 한 운영자가 여러 identity를 만드는 능력이고 Eclipse는 그 identity로 피해자의 후보 시야를 가둔 결과입니다. geth의 prefix quota·replacement·재검증은 공격 경로별 비용을 올리지만 독립 운영자나 완전 방어를 증명하지 않습니다.",
+      "시빌(Sybil)은 한 운영자가 여러 신원으로 참여할 수 있다는 문제다. 이클립스(Eclipse)는 한 노드가 볼 수 있는 후보가 제한돼 고립된 결과다. Geth의 대역별 한도와 대기 명단, 재확인은 공격 비용을 높이지만 운영자의 독립성이나 완전한 방어를 보장하지 않는다.",
     assumedKnowledge: [
       {
         id: "kademlia-k-bucket-sampling",
@@ -124475,7 +124475,7 @@ export const ARTICLE_LEARNING: Readonly<
     introducedHere: [
       {
         id: "sybil-identity-independence",
-        role: "여러 공개키와 여러 독립 주체를 구분합니다.",
+        role: "공개 키 수와 서로 독립적인 참여자 수를 구분한다.",
       },
       {
         id: "dht-eclipse-view-capture",
@@ -124483,11 +124483,11 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         id: "dht-network-diversity-budget",
-        role: "Prefix·ASN 집중도와 honest availability 비용을 함께 셉니다.",
+        role: "IP 대역과 자율 시스템 번호(ASN)별 쏠림을 살피고 정상 사용자가 접속하지 못한 경우도 센다.",
       },
       {
         id: "dht-security-release-gate",
-        role: "공격·정상 fixture parity 뒤 방어 parameter를 채택합니다.",
+        role: "방어 설정은 공격 상황과 정상 사용 조건을 같은 기준으로 시험한 뒤 정한다.",
       },
     ],
     conceptExplanations: [
@@ -124495,11 +124495,11 @@ export const ARTICLE_LEARNING: Readonly<
         id: "sybil-identity-independence",
         sectionId: "sybil",
         intuition:
-          "이름표가 열 개인 것과 서로 다른 사람 열 명이 온 것은 다릅니다.",
+          "이름표가 열 개 있어도 서로 다른 사람이 열 명 왔다고 단정할 수 없다.",
         workedExample:
           "Mallory 한 명이 공개키·노드 ID 40개를 만들고 목표 T에 가까운 ID를 골라 bucket 후보로 제시합니다.",
         boundary:
-          "서로 다른 key·IP·ASN도 자원과 operator 독립성을 완전히 증명하지 않습니다.",
+          "키와 IP, ASN이 달라도 자원과 운영자가 독립적이라는 완전한 증거는 되지 않는다.",
       },
       {
         id: "dht-eclipse-view-capture",
@@ -124509,33 +124509,33 @@ export const ARTICLE_LEARNING: Readonly<
         workedExample:
           "Mallory가 target-near ID를 후보로 노출하고 lookup 응답마다 자기 노드만 돌려줘 Alice의 shortlist에서 정직한 경로를 없앱니다.",
         boundary:
-          "버킷 하나나 lookup 하나의 capture를 discovery table 전체·transport 연결 전체의 eclipse로 확대하지 않습니다.",
+          "버킷 하나와 탐색 한 번의 결과만으로 전체 경로표나 전송 연결 전체가 고립됐다고 단정하지 않는다.",
       },
       {
         id: "dht-network-diversity-budget",
         sectionId: "overview",
         intuition:
-          "한 무리의 자리 점유율을 세되 주소와 사람을 같은 것으로 보지 않습니다.",
+          "같은 무리가 몇 자리를 차지하는지 셀 때 주소 수와 사람 수를 구분한다.",
         workedExample:
           "한 public /24는 16자리 bucket에서 최대 2자리라 q=0.125지만, Mallory가 여덟 /24를 쓰면 quota 용량 상한은 8×2=16자리입니다.",
         boundary:
-          "용량 상한은 ID 거리·liveness·기존 entry·replacement 경쟁을 통과한 실제 공격 성공률이 아닙니다.",
+          "용량 상한만으로는 ID 거리와 응답 상태, 기존 연락처와 대기 후보 사이의 경쟁까지 반영한 실제 성공률을 알 수 없다.",
       },
       {
         id: "dht-security-release-gate",
         sectionId: "geth-defense",
         intuition:
-          "방어가 공격만 막는지 보지 않고 정상 사용자를 막거나 partition을 키우는지도 함께 재생합니다.",
+          "방어 효과와 함께 정상 사용자의 접속을 막거나 네트워크 단절을 심화하는지도 시험한다.",
         workedExample:
           "한 /24의 Mallory ID 40개, 여덟 /24의 40개, honest NAT 20개, full replacement, PING loss, restart poison을 base/candidate에 넣습니다.",
         boundary:
-          "Attack fixture 통과나 낮은 평균 집중도 하나를 완전한 DHT 보안 증명으로 확대하지 않습니다.",
+          "공격 상황의 시험을 통과했거나 평균 쏠림이 작아도 DHT 전체의 안전성을 입증할 수 없다.",
       },
     ],
     conceptStages: [
       {
         label: "01 identities",
-        relation: "Identity 수와 독립성을 분리합니다.",
+        relation: "신원 수와 참여자의 독립성을 구분한다.",
         concepts: ["sybil-identity-independence"],
       },
       {
@@ -124550,7 +124550,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 verify",
-        relation: "정상·공격 workload를 같은 gate로 비교합니다.",
+        relation: "정상 상태와 공격 상황에 같은 시험 기준을 적용한다.",
         concepts: ["dht-security-release-gate"],
       },
     ],
@@ -124558,12 +124558,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Sybil identity와 독립 participant가 왜 같은 뜻이 아닌지 설명하세요.",
+          "시빌 문제에서 신원 수와 독립적인 참여자 수가 달라질 수 있는 이유는 무엇일까?",
         answerChecklist: [
           "여러 공개키",
-          "한 operator",
-          "network·resource 공유",
-          "identity 생성비용",
+          "운영자 한 명",
+          "네트워크와 자원 공유",
+          "신원을 만드는 비용",
           "독립성 비증명",
         ],
         requiredConcepts: ["sybil-identity-independence"],
@@ -124571,7 +124571,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "Sybil과 Eclipse 공격의 원인과 결과를 서로 구분하세요.",
+        question: "시빌과 이클립스는 원인과 결과 면에서 어떻게 다를까?",
         answerChecklist: [
           "Sybil 여러 identity",
           "Eclipse victim view",
@@ -124606,7 +124606,7 @@ export const ARTICLE_LEARNING: Readonly<
         question:
           "IP quota가 높이는 공격 비용과 남기는 우회 경로를 설명하세요.",
         answerChecklist: [
-          "한 prefix 점유 제한",
+          "한 대역의 점유 제한",
           "multi-prefix",
           "IPv6",
           "relay/cloud",
@@ -124619,12 +124619,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Eclipse 방어를 bootstrap·peer selection·replacement·cross-check로 나누세요.",
+          "이클립스를 방어하려면 첫 연결, 상대 선택, 연락처 교체, 교차 확인 단계에서 각각 무엇을 확인할까?",
         answerChecklist: [
-          "source 다변화",
+          "출처 다양화",
           "direction diversity",
-          "오래된 peer",
-          "무작위 replacement",
+          "오래 응답한 노드",
+          "무작위로 고른 대기 후보",
           "lookup cross-check",
           "restart hygiene",
         ],
@@ -124634,13 +124634,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "현재 go-ethereum table 방어의 구현 범위와 비보장 범위를 설명하세요.",
+          "go-ethereum v1.17.10에서 경로표를 보호하는 기능은 무엇이며 어디까지 보장할까?",
         answerChecklist: [
-          "bucket /24 2개",
-          "table /24 10개",
+          "버킷별 같은 /24에서 2개",
+          "전체 경로표에서 같은 /24에서 10개",
           "bucketSize 16",
-          "replacement 10개",
-          "inbound init 제한",
+          "대기 후보 10개",
+          "초기 구성 중 수신 제한",
           "LAN 예외",
           "완전 차단 아님",
         ],
@@ -124652,10 +124652,10 @@ export const ARTICLE_LEARNING: Readonly<
         question:
           "Honest NAT와 multi-prefix Sybil을 함께 포함하는 diversity tuning 실험을 설계하세요.",
         answerChecklist: [
-          "같은 topology 규모",
+          "같은 규모의 연결 구조",
           "NAT acceptance",
           "multi-prefix occupancy",
-          "lookup 성공률",
+          "탐색 성공률",
           "partition risk",
           "false positive",
           "rollback threshold",
@@ -124688,16 +124688,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "geth v1.17.10의 DistinctNetSet이 IPv6에도 literal /24를 적용한다는 사실을 검증하고 운영 대안을 설계하세요.",
+          "Geth v1.17.10의 DistinctNetSet이 IPv6에도 앞 24비트를 그대로 적용하는지 어떻게 확인하고 운영 환경에 맞는 대안을 고를 수 있을까?",
         answerChecklist: [
           "Prefix(24)",
           "IPv4·IPv6 동일 상수",
-          "배포 prefix allocation",
+          "배포 환경의 대역 할당",
           "환경별 /48 후보",
           "ASN signal",
           "relay",
           "privacy address",
-          "honest acceptance 측정",
+          "정상 사용자 수락률 측정",
         ],
         requiredConcepts: ["dht-network-diversity-budget"],
         sectionId: "geth-defense",
@@ -124705,7 +124705,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "DHT 방어 release gate에 공격·정상·failure fixture와 receipt를 설계하세요.",
+          "DHT 방어 설정을 배포하기 전 공격 상황과 정상 사용, 장애를 어떤 조건에서 시험하고 결과를 어떻게 남길까?",
         answerChecklist: [
           "same-/24 burst",
           "multi-prefix Sybil",
@@ -124726,15 +124726,15 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Douceur — The Sybil Attack",
         href: "https://www.microsoft.com/en-us/research/publication/the-sybil-attack/",
         problem:
-          "분산 system에서 한 entity가 여러 identity로 참여하는 문제를 구분해야 합니다.",
+          "분산 시스템에서 한 주체가 여러 신원으로 참여하는 문제를 구분해야 한다.",
         contribution:
-          "Trusted identity authority가 없을 때 entity-identity 대응 보장의 한계를 정식화합니다.",
+          "신뢰할 수 있는 신원 확인 기관이 없을 때 실제 주체와 신원의 대응 관계를 어디까지 보장할 수 있는지 설명한다.",
         assumptions:
-          "논문의 자원·통신·인증 model 안에서 identity assignment를 분석합니다.",
+          "논문이 가정한 자원과 통신, 인증 모델에서 신원 할당을 분석한다.",
         evidenceScope:
-          "Sybil 개념과 identity 독립성의 이론적 경계에만 사용합니다.",
+          "시빌 개념과 신원 독립성의 이론적 한계를 설명하는 데만 쓴다.",
         notClaim:
-          "모든 최신 DHT attack cost·성공률·방어 효과를 실험적으로 보장하지 않습니다.",
+          "모든 최신 DHT에서 공격 비용과 성공률, 방어 효과를 실험으로 보장하는 자료는 아니다.",
         sectionId: "paper-sybil",
       },
       {
@@ -124756,30 +124756,30 @@ export const ARTICLE_LEARNING: Readonly<
         title: "go-ethereum v1.17.10 — discovery table admission and replacement",
         href: "https://github.com/ethereum/go-ethereum/blob/v1.17.10/p2p/discover/table.go",
         problem:
-          "Routing table poisoning과 churn 사이에서 bounded peer set을 관리해야 합니다.",
+          "경로표가 오염되거나 노드가 자주 드나들어도 정해진 수의 연락처를 관리해야 한다.",
         contribution:
-          "Bucket 16·replacement 10·prefix quota·initialization guard·random promotion의 고정 release 구현 근거입니다.",
+          "해당 버전에서 버킷 16자리와 대기 후보 10개, 대역별 한도, 초기 수신 제한과 무작위 승격을 구현한 근거다.",
         assumptions:
-          "v1.17.10 tag와 public/LAN address 경로, literal 24-bit prefix policy를 고정합니다.",
+          "v1.17.10과 공인 IP·LAN 주소 처리 방식, 앞 24비트를 쓰는 대역 규칙을 고정한다.",
         evidenceScope:
-          "선택한 geth source revision의 구현 사실에만 사용합니다.",
+          "선택한 Geth 버전의 동작을 확인하는 데만 쓴다.",
         notClaim:
-          "해당 방어가 Sybil·Eclipse를 완전히 방지하거나 모든 환경에 최적임을 뜻하지 않습니다.",
+          "시빌과 이클립스를 완전히 막거나 모든 환경에서 가장 좋은 설정이라는 뜻은 아니다.",
         sectionId: "paper-geth-defense",
       },
       {
         title: "go-ethereum v1.17.10 — table revalidation",
         href: "https://github.com/ethereum/go-ethereum/blob/v1.17.10/p2p/discover/table_reval.go",
         problem:
-          "일시적 packet loss와 죽은 entry를 구분하면서 routing entry의 liveness를 계속 갱신해야 합니다.",
+          "일시적인 패킷 손실과 더는 응답하지 않는 연락처를 구분하면서 응답 여부를 계속 갱신해야 한다.",
         contribution:
-          "Fast·slow randomized scheduling, 실패 시 checks÷3, 성공 시 +1과 newer ENR 요청 경로를 제공합니다.",
+          "fast와 slow 목록에서 시점과 노드를 무작위로 고른다. 실패하면 확인 값을 3으로 나누고 성공하면 1을 더한다. 새 ENR을 요청하는 과정도 보여 준다.",
         assumptions:
-          "기본 PingInterval 3초와 slow factor 3을 쓰는 v1.17.10 source를 고정합니다.",
+          "기본 PingInterval 3초와 slow 배수 3을 쓰는 v1.17.10 소스를 기준으로 한다.",
         evidenceScope:
-          "해당 release의 revalidation 상태 전이에만 사용합니다.",
+          "해당 버전에서 재확인에 따라 상태가 바뀌는 과정을 살피는 데만 쓴다.",
         notClaim:
-          "모든 peer를 정확히 3초·9초마다 검사하거나 한 번의 실패가 항상 삭제를 뜻한다고 주장하지 않습니다.",
+          "노드마다 정확히 3초나 9초에 한 번 검사한다는 뜻은 아니다. 한 번 실패해도 남는 경우가 있다.",
         sectionId: "source-geth-revalidation",
       },
     ],
@@ -125417,26 +125417,26 @@ export const ARTICLE_LEARNING: Readonly<
   "p2p/discv4": {
     entryLevel: true,
     entryNote:
-      "Ethereum discovery를 안다고 가정하지 않고 Alice가 Bob 하나에서 시작해 H_A·H_B endpoint proof, 12+4 contacts, ENR sequence 7→8을 거쳐 dial 후보를 얻는 흐름으로 시작합니다.",
+      "Alice가 Bob의 주소 하나에서 시작해 H_A와 H_B로 양방향 응답을 확인한다. 이어 연락처 12+4개를 받고 ENR 일련번호를 7에서 8로 갱신해 연결 후보를 얻는다.",
     coreIdea:
-      "Discv4는 98-byte signed plaintext UDP envelope, 양방향 PING/PONG endpoint proof, FINDNODE/NEIGHBORS와 signed ENR update를 거쳐 별도 transport가 시도할 dial 후보를 만듭니다.",
+      "discv4는 서명을 붙인 평문 UDP 패킷을 쓴다. 앞의 98바이트를 확인하고 양방향 PING과 PONG으로 주소를 확인한다. FINDNODE와 NEIGHBORS로 연락처를 얻고 서명한 ENR을 갱신해 전송 계층에 연결 후보를 넘긴다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "discv4-signed-datagram-envelope",
-        role: "Packet framing·signature와 plaintext 경계를 설명합니다.",
+        role: "패킷의 구조와 서명이 확인하는 범위, 평문으로 남는 부분을 구분한다.",
       },
       {
         id: "discv4-endpoint-proof",
-        role: "최근 PING/PONG이 amplification reply를 제한하는 이유를 설명합니다.",
+        role: "최근의 PING과 PONG 기록이 큰 응답을 제한하는 이유를 살펴본다.",
       },
       {
         id: "discv4-findnode-neighbors-boundary",
-        role: "Target-near node contact와 transport 성공을 분리합니다.",
+        role: "목표에 가까운 연락처를 찾는 일과 실제로 연결에 성공하는 일을 구분한다.",
       },
       {
         id: "ethereum-node-record-sequence",
-        role: "Signed ENR의 monotonic update와 endpoint cache를 연결합니다.",
+        role: "서명된 ENR의 일련번호가 낮아지지 않도록 접속 주소를 갱신한다.",
       },
     ],
     conceptExplanations: [
@@ -125444,62 +125444,62 @@ export const ARTICLE_LEARNING: Readonly<
         id: "discv4-signed-datagram-envelope",
         sectionId: "wire",
         intuition:
-          "봉투의 구분값과 발신 도장은 확인하지만 편지 내용은 숨기지 않는 UDP packet입니다.",
+          "UDP 패킷의 종류와 발신자의 서명을 확인해도 데이터는 평문으로 남는다.",
         workedExample:
-          "32-byte hash+65-byte signature+1-byte type=98-byte 고정 envelope를 계산하고 1280−98=1182-byte data budget 안에서 hash·signer·RLP를 검증합니다.",
+          "해시 32바이트와 서명 65바이트, 종류 표시 1바이트를 더하면 98바이트다. 데이터는 최대 1280−98=1182바이트다. 해시와 서명자, RLP 형식을 확인한다.",
         boundary:
-          "Packet hash는 형식 인식용이며 payload confidentiality·perfect replay protection·sender honesty를 제공하지 않습니다.",
+          "패킷 해시는 형식을 확인하는 데 쓴다. 내용을 숨기거나 재전송을 완전히 막거나 발신자의 정직함을 보장하지 않는다.",
       },
       {
         id: "discv4-endpoint-proof",
         sectionId: "handshake",
         intuition:
-          "큰 주소록을 보내기 전에 작은 엽서에 실제로 답할 수 있는 반송 주소인지 확인합니다.",
+          "큰 주소록을 보내기 전에 짧은 질문에 실제로 답할 수 있는 주소인지 확인한다.",
         workedExample:
-          "Alice가 H_A PING/PONG으로 Bob을 확인하고, Bob은 H_B PING/PONG으로 Alice를 확인한 뒤 recent 12-hour proof가 있는 Alice에게만 NEIGHBORS를 답합니다.",
+          "Alice는 H_A로 Bob을 확인하고 Bob은 H_B로 Alice를 확인한다. Bob은 최근 12시간 안에 자기 PING에 맞는 PONG을 보낸 Alice에게만 NEIGHBORS로 답한다.",
         boundary:
-          "Endpoint proof는 그 UDP endpoint의 참여 증거일 뿐 shared session key·application identity·영구 reachability가 아닙니다.",
+          "주소 확인은 해당 UDP 주소에서 응답했다는 증거다. 세션 키가 생기거나 응용 계층의 신원과 이후의 접속 가능성까지 보장되지는 않는다.",
       },
       {
         id: "discv4-findnode-neighbors-boundary",
         sectionId: "findnode",
         intuition:
-          "Bob에게 목표 표지판과 가까운 연락처를 물어 다음 문의 후보를 얻습니다.",
+          "Bob에게 목표에 가까운 연락처를 물어 다음에 문의할 후보를 얻는다.",
         workedExample:
-          "64-byte target public key를 보내고 geth v1.17.8의 최대 16 contacts를 MaxNeighbors=12에 따라 12+4 두 NEIGHBORS datagram으로 받습니다.",
+          "목표 공개 키 64바이트를 보낸다. Geth v1.17.8은 최대 16개를 고르고 MaxNeighbors=12를 적용해 연락처 16개를 12+4로 나눠 NEIGHBORS 두 개로 돌려준다.",
         boundary:
-          "한 packet만 받은 partial result와 16개 complete result를 구분하며, contact list는 RLPx·TCP dial·chain compatibility를 보장하지 않습니다.",
+          "패킷 하나만 받은 부분 결과와 16개를 다 받은 결과를 구분한다. 연락처를 받아도 RLPx·TCP 연결이나 체인 호환성이 보장되지는 않는다.",
       },
       {
         id: "ethereum-node-record-sequence",
         sectionId: "enr",
         intuition:
-          "서명된 주소 카드의 판번호가 cache보다 새로울 때만 카드를 다시 가져와 검증합니다.",
+          "저장한 주소 기록보다 새 일련번호를 확인하면 서명된 기록을 다시 가져와 검증한다.",
         workedExample:
-          "Cached sequence 7보다 packet의 enr-seq 8이 크면 ENRREQUEST hash H_R과 response token을 맞추고 record signature·node ID·relay address를 확인합니다.",
+          "저장한 일련번호 7보다 패킷의 enr-seq 8이 크면 ENRREQUEST 해시 H_R과 응답 토큰을 맞춘다. 이어 기록의 서명과 노드 ID, 주소 전달 규칙을 확인한다.",
         boundary:
-          "큰 sequence만으로 signature·endpoint reachability·최신 network view가 증명되지 않습니다.",
+          "일련번호가 크다는 사실만으로 서명의 유효성이나 접속 가능성, 최신 네트워크 상태를 확인할 수는 없다.",
       },
     ],
     conceptStages: [
       {
         label: "01 packet",
-        relation: "Signed plaintext datagram을 먼저 검증합니다.",
+        relation: "서명한 평문 패킷을 먼저 검증한다.",
         concepts: ["discv4-signed-datagram-envelope"],
       },
       {
         label: "02 prove",
-        relation: "Endpoint proof로 amplification reply를 제한합니다.",
+        relation: "응답할 수 있는 주소인지 확인한 뒤에만 큰 답을 보낸다.",
         concepts: ["discv4-endpoint-proof"],
       },
       {
         label: "03 route",
-        relation: "FINDNODE/NEIGHBORS에서 다음 후보를 얻습니다.",
+        relation: "FINDNODE와 NEIGHBORS로 다음 후보를 얻는다.",
         concepts: ["discv4-findnode-neighbors-boundary"],
       },
       {
         label: "04 update",
-        relation: "ENR sequence와 signature로 endpoint cache를 갱신합니다.",
+        relation: "ENR 일련번호와 서명을 확인해 저장한 접속 주소를 갱신한다.",
         concepts: ["ethereum-node-record-sequence"],
       },
     ],
@@ -125507,7 +125507,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Bootnode 하나에서 transport dial 후보를 얻기까지 discv4의 전체 흐름과 경계를 설명하세요.",
+          "시작 노드 하나에서 출발해 연결 후보를 얻기까지 discv4가 하는 일은 어디까지일까?",
         answerChecklist: [
           "signed UDP",
           "PING/PONG",
@@ -125528,7 +125528,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Discv4 packet envelope의 네 부분·byte 길이·검증 순서와 confidentiality 한계를 쓰세요.",
+          "discv4 패킷의 네 부분은 각각 몇 바이트이고 어떤 순서로 확인할까? 그 뒤에도 무엇이 평문으로 남을까?",
         answerChecklist: [
           "32-byte hash",
           "65-byte signature",
@@ -125547,7 +125547,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Endpoint proof의 matching token·12시간 window·amplification 제한을 설명하세요.",
+          "응답 토큰과 최근 12시간의 기록을 어떻게 대조하고 큰 응답을 제한할까?",
         answerChecklist: [
           "Alice PING H_A·Bob PONG H_A",
           "Bob PING H_B·Alice PONG H_B",
@@ -125563,7 +125563,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "FINDNODE target과 NEIGHBORS result를 검증해 shortlist에 넣는 절차를 설명하세요.",
+          "FINDNODE의 목표와 NEIGHBORS의 응답을 어떻게 확인해 후보 목록에 넣을까?",
         answerChecklist: [
           "64-byte public key",
           "target distance",
@@ -125582,7 +125582,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "ENR의 signature·sequence·key/value와 ENRREQUEST 갱신 조건을 설명하세요.",
+          "ENR의 서명과 일련번호, 키·값 쌍을 어떻게 확인하며 언제 ENRREQUEST로 갱신할까?",
         answerChecklist: [
           "signature",
           "uint64 sequence",
@@ -125600,7 +125600,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Discv4가 인증하는 값과 인증·협상하지 않는 transport/application 항목을 구분하세요.",
+          "discv4에서 확인한 값과 전송·응용 계층에서 따로 확인하거나 협상할 항목은 무엇일까?",
         answerChecklist: [
           "packet signer",
           "endpoint response",
@@ -125620,7 +125620,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Clock skew·expired packet·replay·UDP loss가 discv4 판정에 미치는 영향을 분석하세요.",
+          "시계 오차와 패킷 만료, 같은 패킷의 재전송과 UDP 손실은 수신 판단에 어떤 영향을 줄까?",
         answerChecklist: [
           "absolute UNIX expiration",
           "accurate clock assumption",
@@ -125660,7 +125660,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Duplicate·expired·bad-signature·multi-datagram NEIGHBORS를 처리하는 lookup receipt를 설계하세요.",
+          "여러 패킷으로 나뉜 NEIGHBORS에서 중복과 만료, 잘못된 서명을 구분하려면 탐색 기록에 무엇을 남길까?",
         answerChecklist: [
           "request target",
           "packet hash",
@@ -125678,7 +125678,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Current devp2p spec와 배포 client를 섞지 않는 discv4 release gate를 설계하세요.",
+          "현재 devp2p 규격과 배포한 클라이언트의 동작을 구분하려면 배포 전에 어떤 조건을 확인할까?",
         answerChecklist: [
           "protocol version 4",
           "spec revision/date",
@@ -125703,45 +125703,45 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Ethereum devp2p — Node Discovery Protocol v4 · 0b3b679",
         href: "https://github.com/ethereum/devp2p/blob/0b3b679be294324eb893340461c7c51fb4c15864/discv4.md",
         problem:
-          "중앙 directory 없이 Ethereum node endpoint를 찾고 갱신해야 합니다.",
+          "중앙 주소록 없이 이더리움 노드의 접속 주소를 찾고 갱신해야 한다.",
         contribution:
-          "Protocol v4 identity, Kademlia-like table, endpoint proof와 packet wire를 규정합니다.",
+          "프로토콜 v4의 노드 식별 방식과 Kademlia 계열의 경로표, 주소 확인, 패킷 형식을 정한다.",
         assumptions:
-          "현재 protocol version 4 문서와 배포 client revision·clock을 고정합니다.",
+          "프로토콜 버전 4 문서와 배포한 클라이언트 버전, 시계 조건을 고정한다.",
         evidenceScope:
-          "Discv4 UDP discovery와 1280-byte packet semantics에 한정합니다.",
+          "discv4의 UDP 탐색과 1280바이트 패킷 규칙에 한정한다.",
         notClaim:
-          "RLPx·chain compatibility·Sybil-free topology·고정 latency를 보장하지 않습니다.",
+          "RLPx 연결, 체인 호환성, 시빌 위협이 없는 구조나 일정한 지연 시간은 보장하지 않는다.",
         sectionId: "paper-devp2p-v4",
       },
       {
         title: "go-ethereum v1.17.8 — discv4 wire implementation",
         href: "https://github.com/ethereum/go-ethereum/blob/v1.17.8/p2p/discover/v4_udp.go",
         problem:
-          "16개 table result를 1280-byte UDP 상한 안에서 보내고 partial multi-packet reply를 매칭해야 합니다.",
+          "경로표에서 찾은 16개를 패킷당 1280바이트 이내로 나눠 보내고 일부만 온 답도 해당 요청과 맞춰야 한다.",
         contribution:
-          "bucketSize=16, MaxNeighbors=12, 12+4 분할과 partial-reply timeout 처리를 제공합니다.",
+          "bucketSize=16, MaxNeighbors=12에서 12+4로 나누는 방법과 일부 응답 뒤의 시간 초과 처리를 보여 준다.",
         assumptions:
-          "go-ethereum v1.17.8 tag와 default discv4 table·wire 상수를 고정합니다.",
+          "go-ethereum v1.17.8의 기본 discv4 경로표와 패킷 형식의 상수를 고정한다.",
         evidenceScope:
-          "고정 release의 packet 분할·reply matching·endpoint-proof gate에만 사용합니다.",
+          "해당 버전에서 패킷을 나누고 답을 요청과 맞추며 주소를 확인하는 과정에만 쓴다.",
         notClaim:
-          "다른 client나 release의 packet 분할 상수가 같다고 주장하지 않습니다.",
+          "다른 클라이언트나 버전의 분할 상한은 다를 수 있다.",
         sectionId: "paper-geth-v4-wire",
       },
       {
         title: "Ethereum devp2p — Ethereum Node Records · e0091d1",
         href: "https://github.com/ethereum/devp2p/blob/e0091d1140bddce2a9805047b94110d3ad439e6e/enr.md",
         problem:
-          "Node identity에 변경 가능한 endpoint와 capability를 결속해야 합니다.",
+          "노드 신원에 변경 가능한 접속 주소와 지원 기능을 연결해야 한다.",
         contribution:
-          "Signature, uint64 sequence와 sorted unique key/value record를 정의합니다.",
+          "서명과 부호 없는 64비트 일련번호, 키를 정렬하고 중복을 없앤 키·값 쌍을 정의한다.",
         assumptions:
-          "사용 identity scheme, record encoding과 구현 revision을 명시합니다.",
+          "신원 확인 방식과 기록의 인코딩, 구현 버전을 명시한다.",
         evidenceScope:
-          "ENR structure·signature validation·monotonic update 판단에만 사용합니다.",
+          "ENR 구조와 서명을 확인하고 일련번호가 낮아지지 않도록 갱신 여부를 판단할 때만 쓴다.",
         notClaim:
-          "높은 sequence가 reachability·honesty·완전한 최신성을 보장하지 않습니다.",
+          "큰 일련번호만으로 접속 가능성과 정직함, 최신 정보임을 보장할 수 없다.",
         sectionId: "paper-enr",
       },
     ],
@@ -125749,30 +125749,30 @@ export const ARTICLE_LEARNING: Readonly<
   "p2p/discv5": {
     entryLevel: true,
     entryNote:
-      "ENR·ECDH·HKDF·Kademlia를 안다고 가정하지 않고 Alice의 FINDNODE R₁이 random probe·WHOAREYOU·handshake·NODES로 바뀌는 한 흐름에서 시작합니다.",
+      "Alice가 보내려던 FINDNODE R₁을 따라간다. 첫 패킷의 무작위 값에서 WHOAREYOU와 핸드셰이크를 거쳐 NODES로 답을 받을 때까지 필요한 개념을 차례로 익힌다.",
     coreIdea:
-      "Discv5 v5.1은 공개적으로 풀 수 있는 header masking과 session-key AES-GCM을 구분하고, WHOAREYOU로 identity와 ephemeral-static ECDH를 결속한 뒤 거리별 FINDNODE와 bounded TALK를 보호합니다.",
+      "Discovery v5.1은 헤더 마스킹과 세션 키를 쓰는 AES-GCM을 구분한다. WHOAREYOU를 거쳐 임시 키와 고정 키의 ECDH 결과를 신원에 연결하고 거리별 FINDNODE와 크기를 제한한 TALK 메시지를 보호한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "discv5-masking-encryption-boundary",
-        role: "Firewall fingerprint masking과 실제 message confidentiality·integrity를 구분합니다.",
+        role: "방화벽에 보이는 고정 형식을 가리는 일과 실제 메시지의 기밀성·무결성을 보호하는 일을 구분한다.",
       },
       {
         id: "discv5-whoareyou-handshake",
-        role: "Unknown key packet에서 challenge·identity proof·ENR 검증까지 설명합니다.",
+        role: "세션 키가 없을 때의 첫 패킷부터 확인 요청과 신원 증명, ENR 검증까지 따라간다.",
       },
       {
         id: "discv5-session-key-schedule",
-        role: "ECDH와 challenge를 HKDF로 두 방향 key에 결속합니다.",
+        role: "ECDH 결과와 확인 요청을 HKDF에 넣어 방향별 키를 얻는다.",
       },
       {
         id: "discv5-distance-list-lookup",
-        role: "Distance 목록과 multi-packet NODES validation을 설명합니다.",
+        role: "거리 목록을 보내고 여러 패킷으로 나뉜 NODES를 검증한다.",
       },
       {
         id: "discv5-talk-extension-boundary",
-        role: "Small discovery extension과 상위 stream transport를 구분합니다.",
+        role: "탐색 중 짧은 질문을 주고받는 일과 상위 계층에서 스트림을 쓰는 일을 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -125780,77 +125780,77 @@ export const ARTICLE_LEARNING: Readonly<
         id: "discv5-masking-encryption-boundary",
         sectionId: "wire",
         intuition:
-          "봉투 겉모양을 낯설게 만드는 위장과, 안의 편지를 열쇠로 잠그고 봉인하는 보안은 다른 작업입니다.",
+          "봉투의 겉모양을 가리는 일과 안의 편지를 잠그고 봉인하는 일은 다르다.",
         workedExample:
-          "Bob node ID 앞 16B로 AES-CTR header를 mask하지만 누구나 풀 수 있고, R₁ body만 16B directional key·12B nonce의 AES-GCM으로 보호합니다.",
+          "Bob의 노드 ID 앞 16바이트로 AES-CTR을 적용해 헤더를 가린다. 그 ID를 알면 헤더를 읽을 수 있다. R₁ 본문은 16바이트 방향별 키와 12바이트 일회용 값을 쓰는 AES-GCM으로 보호한다.",
         boundary:
-          "Masking은 confidentiality·sender authentication을 주지 않으며 WHOAREYOU에는 encrypted message body도 없습니다.",
+          "마스킹은 기밀성과 발신자 인증을 제공하지 않는다. WHOAREYOU에는 암호화된 본문도 없다.",
       },
       {
         id: "discv5-whoareyou-handshake",
         sectionId: "handshake",
         intuition:
-          "열쇠가 없는 암호 편지를 받으면 일회 challenge를 보내 상대가 신분 카드와 새 열쇠 재료를 함께 증명하게 합니다.",
+          "세션 키가 없을 때는 일회성 확인 요청을 보내 상대의 신원과 새 키에 쓰는 정보를 함께 확인한다.",
         workedExample:
-          "Bob이 N₀·16-byte id-nonce C·cached ENR sequence 7을 보내고 Alice가 id-signature·ephemeral key·현재 ENR 8·보류한 R₁을 답합니다.",
+          "Bob은 N₀, 16바이트 id-nonce C와 저장한 Alice의 ENR 일련번호 7을 보낸다. Alice는 ID 서명과 임시 공개 키, 현재 ENR 8번, 보류했던 R₁을 보낸다.",
         boundary:
-          "WHOAREYOU 수신만으로 remote identity·key·application compatibility가 증명되지 않습니다.",
+          "WHOAREYOU를 받았다고 상대의 신원이나 키, 응용 프로그램의 호환성이 확인되지는 않는다.",
       },
       {
         id: "discv5-session-key-schedule",
         sectionId: "session",
         intuition:
-          "같은 shared secret에 challenge와 두 이름의 순서를 섞어 보내는 key와 받는 key를 따로 만듭니다.",
+          "같은 공유 비밀에 확인 요청과 두 ID를 순서대로 연결해 보낼 때와 받을 때의 키를 나눈다.",
         workedExample:
-          "33-byte compressed ECDH point와 challenge-data로 HKDF 32B를 만들고 16-byte initiator key와 recipient key로 나눕니다.",
+          "33바이트로 압축한 ECDH 공유점과 확인 요청 데이터로 HKDF 출력 32바이트를 얻어 요청자와 응답자 키 16바이트씩으로 나눈다.",
         boundary:
-          "ECDH만으로 initiator identity가 인증되지 않으며 ENR·id-signature·AES-GCM verification과 unique nonce가 필요합니다.",
+          "ECDH만으로는 요청자의 신원을 확인할 수 없다. ENR과 ID 서명, AES-GCM 태그를 검증하고 중복 없는 일회용 값을 써야 한다.",
       },
       {
         id: "discv5-distance-list-lookup",
         sectionId: "findnode",
         intuition:
-          "Bob에게 목표 자체가 아니라 Bob 기준 몇 번째 거리 선반의 주소 카드를 달라고 요청합니다.",
+          "Alice는 Bob을 기준으로 몇 번째 거리 구간의 기록을 받고 싶은지 알려 준다.",
         workedExample:
-          "R₁의 distance d에 대해 최대 권장 16 ENR, 최악 4800B를 total개의 NODES datagram에서 request ID·거리·signature를 검증하며 합칩니다.",
+          "R₁에서 거리 d를 요청한다. 권장 상한인 16개를 모두 최대 크기로 받으면 ENR만 4800바이트다. total개로 나뉜 NODES를 모아 요청 ID와 거리, 서명을 검증한다.",
         boundary:
-          "High-priority ENR list는 transport reachability·honesty·complete lookup을 보장하지 않으며 UDP request를 자동 resend하지 않습니다.",
+          "우선순위가 높은 ENR 목록도 접속 가능성과 상대의 정직함, 빠짐없는 탐색을 보장하지 않는다. 같은 UDP 요청을 자동으로 다시 보내지도 않는다.",
       },
       {
         id: "discv5-talk-extension-boundary",
         sectionId: "talk",
         intuition:
-          "Discovery 봉투 안에 작은 protocol-specific 질문을 넣되 큰 지속 stream으로 오해하지 않습니다.",
+          "탐색 패킷에 프로토콜별로 짧은 질문을 담는다. 큰 데이터를 계속 나르려면 별도 스트림이 필요하다.",
         workedExample:
-          "TALKREQ의 protocol을 모르는 Bob은 같은 request ID와 empty response의 TALKRESP를 반환합니다.",
+          "Bob이 TALKREQ의 프로토콜을 모르면 같은 요청 ID에 응답 데이터를 비운 TALKRESP를 돌려준다.",
         boundary:
-          "TALK success는 application validity·new transport stream·unbounded payload·Sybil resistance를 보장하지 않습니다.",
+          "TALK에 답이 와도 응용 계층의 성공과 새 전송 스트림, 무제한 데이터 전송이나 시빌 방어까지 보장되지는 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "01 protect",
-        relation: "Masking과 AES-GCM이 각각 무엇을 보호하는지 나눕니다.",
+        relation: "마스킹과 AES-GCM의 역할을 나눠 살펴본다.",
         concepts: ["discv5-masking-encryption-boundary"],
       },
       {
         label: "02 challenge",
-        relation: "WHOAREYOU와 signed identity proof를 검증합니다.",
+        relation: "WHOAREYOU와 서명을 이용한 신원 증명을 검증한다.",
         concepts: ["discv5-whoareyou-handshake"],
       },
       {
         label: "03 derive",
-        relation: "Transcript-bound directional key를 만듭니다.",
+        relation: "주고받은 확인 정보에 연결된 방향별 키를 만든다.",
         concepts: ["discv5-session-key-schedule"],
       },
       {
         label: "04 route",
-        relation: "Distance-list lookup과 NODES를 합칩니다.",
+        relation: "거리 목록을 보낸 뒤 여러 NODES를 합친다.",
         concepts: ["discv5-distance-list-lookup"],
       },
       {
         label: "05 extend",
-        relation: "Bounded TALK request를 처리합니다.",
+        relation: "크기를 제한한 TALK 요청을 처리한다.",
         concepts: ["discv5-talk-extension-boundary"],
       },
     ],
@@ -125858,7 +125858,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Bob ENR 하나에서 transport 후보를 얻기까지 discv5의 discovery session 흐름을 설명하세요.",
+          "Bob의 ENR 하나에서 시작해 연결 후보를 얻기까지 discv5 세션은 어떤 순서로 진행될까?",
         answerChecklist: [
           "ENR",
           "unknown-key message",
@@ -125878,7 +125878,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "WHOAREYOU의 nonce·id-nonce·enr-seq와 handshake packet의 세 증거를 설명하세요.",
+          "WHOAREYOU의 nonce, id-nonce, enr-seq는 무엇을 가리키며 핸드셰이크 패킷에서는 어떤 세 가지 증거를 확인할까?",
         answerChecklist: [
           "mirrored message nonce",
           "16-byte id-nonce",
@@ -125894,7 +125894,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Discv5 HKDF 식의 input·output byte 수·방향과 인증 경계를 설명하세요.",
+          "discv5의 HKDF에서 입력과 출력은 몇 바이트이며 방향과 신원 인증을 어떻게 구분할까?",
         answerChecklist: [
           "ECDH",
           "challenge-data salt",
@@ -125911,7 +125911,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Discv5 masking·AES-GCM·packet 크기·UDP 재전송의 서로 다른 경계를 설명하세요.",
+          "discv5에서 헤더 마스킹과 AES-GCM, 패킷 크기, UDP 재전송에는 어떤 규칙이 적용될까?",
         answerChecklist: [
           "destination node ID prefix",
           "AES-CTR masking is not confidentiality",
@@ -125933,7 +125933,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "FINDNODE distance 0과 positive distance, NODES total·request ID 검증을 구분하세요.",
+          "FINDNODE의 거리 0과 양수는 각각 무엇을 뜻할까? NODES의 total과 요청 ID는 어떻게 확인할까?",
         answerChecklist: [
           "distance list",
           "recipient-relative",
@@ -125950,7 +125950,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Known·unknown TALK protocol에 대한 TALKREQ/TALKRESP와 상위 transport 경계를 설명하세요.",
+          "TALK 프로토콜을 아는 경우와 모르는 경우에 어떻게 답하며 어디부터 상위 전송 계층이 맡을까?",
         answerChecklist: [
           "request ID",
           "protocol bytes",
@@ -125967,7 +125967,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Reordered WHOAREYOU·stale challenge·endpoint change·session cache eviction을 처리하는 state machine을 설계하세요.",
+          "WHOAREYOU의 도착 순서가 뒤바뀌거나 확인 기한이 지나거나 접속 주소가 바뀌거나 저장한 세션이 사라지면 어떻게 처리할까?",
         answerChecklist: [
           "retain sent request",
           "nonce match",
@@ -125988,7 +125988,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Invalid ENR·id-signature·ECDH input·AES-GCM tag·nonce reuse를 단계별로 차단하세요.",
+          "잘못된 ENR과 ID 서명, ECDH 입력, AES-GCM 태그, 일회용 값의 중복을 어느 단계에서 거절할까?",
         answerChecklist: [
           "record signature",
           "identity key",
@@ -126008,7 +126008,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Wrong-distance·duplicate·oversized·partial NODES와 timeout을 포함한 lookup receipt를 설계하세요.",
+          "NODES의 거리 불일치와 중복, 크기 초과, 부분 응답과 시간 초과를 구분하려면 탐색 기록에 무엇을 남길까?",
         answerChecklist: [
           "request ID",
           "distance list",
@@ -126027,7 +126027,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Discv4와 discv5를 version-pinned security·routing·failure 축으로 비교하는 release gate를 설계하세요.",
+          "discv4와 discv5의 버전을 고정하고 배포 전에 보안과 경로 탐색, 실패 처리를 어떻게 비교할까?",
         answerChecklist: [
           "v4 vs v5.1",
           "spec revision",
@@ -126053,45 +126053,45 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Ethereum devp2p — Discovery v5.1 Wire Protocol · e0091d1",
         href: "https://github.com/ethereum/devp2p/blob/e0091d1140bddce2a9805047b94110d3ad439e6e/discv5/discv5-wire.md",
         problem:
-          "Lossy UDP에서 discovery message를 식별·인증·암호화하고 응답을 맞춰야 합니다.",
+          "패킷이 손실될 수 있는 UDP에서 탐색 메시지를 식별하고 인증·암호화한 뒤 답을 요청과 맞춰야 한다.",
         contribution:
-          "v5.1 packet header, WHOAREYOU, AES-GCM과 protocol message wire를 정의합니다.",
+          "v5.1의 패킷 헤더와 WHOAREYOU, AES-GCM, 메시지 형식을 정한다.",
         assumptions:
-          "Protocol v5.1, identity scheme과 구현 revision을 함께 고정합니다.",
+          "프로토콜 v5.1과 신원 확인 방식, 구현 버전을 함께 고정한다.",
         evidenceScope:
-          "Packet 크기, request ID, FINDNODE·NODES·TALK wire semantics에만 사용합니다.",
+          "패킷 크기와 요청 ID, FINDNODE·NODES·TALK 형식과 의미를 확인하는 데만 쓴다.",
         notClaim:
-          "상위 transport 보안·peer honesty·자동 재전송·고정 latency를 보장하지 않습니다.",
+          "상위 전송 계층의 보안이나 상대의 정직함, 자동 재전송과 일정한 지연 시간을 보장하지 않는다.",
         sectionId: "paper-devp2p-v5-wire",
       },
       {
         title: "Ethereum devp2p — Discovery v5.1 Theory · b4d1074",
         href: "https://github.com/ethereum/devp2p/blob/b4d1074d85f8229e516b894f39d270d4ce44d982/discv5/discv5-theory.md",
         problem:
-          "양쪽 모두 handshake를 시작할 수 있는 UDP discovery session과 table을 운영해야 합니다.",
+          "양쪽 모두 핸드셰이크를 시작할 수 있는 UDP 탐색 세션과 경로표를 관리해야 한다.",
         contribution:
-          "WHOAREYOU key agreement, session cache, lookup·liveness algorithm을 설명합니다.",
+          "WHOAREYOU를 통한 키 합의와 세션 저장, 탐색과 응답 확인 절차를 설명한다.",
         assumptions:
-          "v5.1 theory와 wire 문서를 같은 revision·clock·endpoint로 읽습니다.",
+          "v5.1 설계와 패킷 규격은 문서 버전과 시계, 접속 주소 조건을 맞춰 읽는다.",
         evidenceScope:
-          "Discovery session lifecycle과 routing algorithm의 설계에 한정합니다.",
+          "탐색 세션을 열고 유지하고 끝내는 절차와 경로 탐색 알고리즘 설계에 한정한다.",
         notClaim:
-          "모든 구현 parameter·adversarial topology·상위 연결 성공을 보장하지 않습니다.",
+          "모든 구현의 설정값이나 악의적인 노드가 있는 환경에서의 탐색 성공, 상위 연결 성공을 보장하지 않는다.",
         sectionId: "paper-devp2p-v5-theory",
       },
       {
         title: "go-ethereum v1.17.8 — discv5 crypto.go",
         href: "https://github.com/ethereum/go-ethereum/blob/v1.17.8/p2p/discover/v5wire/crypto.go",
         problem:
-          "Specification의 key schedule과 GCM 경계를 실제 release가 어떤 byte 상수로 구현하는지 고정해야 합니다.",
+          "규격의 키 유도 절차와 GCM 처리를 실제 버전에서 어떤 바이트 수로 구현했는지 확인해야 한다.",
         contribution:
-          "33-byte ECDH point, 16-byte key 두 개, 12-byte nonce와 16-byte GCM tag 구현을 제공합니다.",
+          "33바이트 ECDH 공유점과 16바이트 키 두 개, 12바이트 일회용 값, 16바이트 GCM 태그를 구현한 코드다.",
         assumptions:
-          "go-ethereum tag v1.17.8의 v4 identity scheme 경로에 한정합니다.",
+          "go-ethereum v1.17.8에서 v4 신원 확인 방식을 쓰는 경우에 한정한다.",
         evidenceScope:
-          "Crypto byte 수와 signature·HKDF input을 설명하는 데만 사용합니다.",
+          "암호 연산에 쓰는 바이트 수와 서명 및 HKDF의 입력을 설명하는 데만 쓴다.",
         notClaim:
-          "다른 client·미래 identity scheme·wire extension이 같은 내부 구현을 쓴다고 보장하지 않습니다.",
+          "다른 클라이언트와 향후 신원 확인 방식, 패킷 규격 확장이 같은 내부 구현을 쓰리라는 보장은 없다.",
         sectionId: "source-geth-v5-crypto",
       },
     ],
@@ -203096,34 +203096,34 @@ export const ARTICLE_LEARNING: Readonly<
   "money/money-as-a-claim": {
     entryLevel: true,
     entryNote:
-      "금융 용어를 하나도 모른다고 가정합니다. 물건끼리 바꾸는 상황에서 시작해 오늘의 돈이 누구의 빚인지까지만 갑니다. 이자와 현재가치 계산은 다음 글이 맡습니다.",
+      "금융 용어를 처음 접한다고 가정한다. 물건끼리 바꾸는 거래에서 시작해 오늘 쓰는 돈이 누구의 빚인지 살핀다. 이자와 현재가치는 다음 글에서 계산한다.",
     coreIdea:
-      "교환 매개에 필요한 것은 남들이 받아 준다는 믿음뿐이므로 매개는 물건이 아니라 발행자의 채무여도 됩니다. 그래서 오늘의 돈은 거의 전부 누군가의 빚이고, 얼마나 있는지는 어떤 채무까지 셀지 정한 뒤에야 숫자가 됩니다.",
+      "다른 사람이 받아 줄 거라는 믿음만 있으면 발행자의 채무도 교환 매개로 쓸 수 있다. 오늘 쓰는 돈은 거의 전부 누군가의 빚이다. 어떤 빚까지 넣느냐에 따라 돈의 총량이 달라진다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "medium-of-exchange",
-        role: "필요가 서로 맞물려야 한다는 제약을 두 번의 거래로 나눠 푸는 도구로 등장합니다.",
+        role: "두 사람의 필요가 한꺼번에 맞지 않아도 거래를 두 번으로 나누면 서로 원하는 물건을 구할 수 있다.",
       },
       {
         id: "unit-of-account",
-        role: "값을 적는 공통의 자로서, 외워야 할 교환 비율 개수를 제곱에서 직선으로 줄입니다.",
+        role: "모든 값을 한 단위로 적으면 외울 비율의 개수가 물건 수의 제곱 대신 물건 수에 비례해 늘어난다.",
       },
       {
         id: "store-of-value",
-        role: "구매력을 미래로 옮기는 별도 기능으로, 매개 기능과 갈라질 수 있음을 보입니다.",
+        role: "구매력을 미래로 옮기는 역할을 교환 매개와 다른 대상이 맡기도 한다.",
       },
       {
         id: "credit-money",
-        role: "매개가 물건에서 발행자의 채무로 옮겨 간 결과로, 이 글의 결론을 이룹니다.",
+        role: "발행자의 채무가 물건을 대신해 교환 매개로 쓰이는 경우다.",
       },
       {
         id: "legal-tender",
-        role: "수용의 근거가 믿음에서 법으로 일부 옮겨 가는 지점을 표시합니다.",
+        role: "법도 돈을 받아들이게 하는 근거가 되므로 서로에 대한 믿음에만 의존하지 않아도 된다.",
       },
       {
         id: "monetary-aggregate",
-        role: "채무로 이루어진 돈의 총량을 세려면 정의가 먼저라는 점을 절차로 보여 줍니다.",
+        role: "돈으로 쓰는 빚의 총량을 구하기 전에 어디까지 포함할지 정해야 한다.",
       },
     ],
     conceptExplanations: [
@@ -203131,82 +203131,82 @@ export const ARTICLE_LEARNING: Readonly<
         id: "medium-of-exchange",
         sectionId: "exchange-problem",
         intuition:
-          "지금 나에게 쓸모가 없어도 남들이 잘 받아 주는 물건이면 일단 받아 두고, 필요한 것을 파는 사람에게 다시 건넵니다.",
+          "지금 나에게 쓸모가 없어도 남들이 잘 받아 주는 물건이면 일단 받아 두고, 필요한 것을 파는 사람에게 다시 건넨다.",
         workedExample:
-          "쌀을 소금으로 바꾸고 그 소금으로 신발을 사면, 한 번에 안 되던 거래가 두 번으로 나뉘어 성립합니다.",
+          "쌀을 소금으로 바꾸고 그 소금으로 신발을 사면, 한 번에 안 되던 거래가 두 번으로 나뉘어 성립한다.",
         boundary:
-          "널리 받아들여진다는 것과 값이 안정적이라는 것은 다른 성질이며, 매일 값이 흔들려도 매개 기능은 유지될 수 있습니다.",
+          "널리 받아들여진다는 것과 값이 안정적이라는 것은 다른 성질이며, 매일 값이 흔들려도 매개 기능은 유지될 수 있다.",
       },
       {
         id: "unit-of-account",
         sectionId: "three-functions",
         intuition:
-          "모든 값을 한 가지 자로 적기로 정하면, 물건마다 그 자와의 비율 하나만 알면 나머지는 나눗셈으로 나옵니다.",
+          "모든 값을 한 가지 자로 적기로 정하면, 물건마다 그 자와의 비율 하나만 알면 나머지는 나눗셈으로 나온다.",
         workedExample:
-          "물건이 10가지일 때 직접 교환은 45개의 비율이 필요하지만 공통 단위를 쓰면 9개면 충분합니다.",
+          "물건이 10가지일 때 직접 교환은 45개의 비율이 필요하지만 공통 단위를 쓰면 9개면 충분하다.",
         boundary:
-          "계산 단위는 실제로 그 대상이 오가지 않아도 유지되므로, 카드로 결제해도 값은 여전히 원으로 적힙니다.",
+          "계산 단위로 쓰는 대상이 실제로 오갈 필요는 없다. 직불카드로 계좌 잔액을 쓰거나 신용카드로 먼저 쓰고 나중에 갚아도 값은 원으로 적는다.",
       },
       {
         id: "store-of-value",
         sectionId: "three-functions",
         intuition:
-          "오늘 쓰지 않은 구매력을 나중으로 미뤄 두는 일이며, 얼마나 잘 미뤄지는지는 보관 비용과 값의 변동이 정합니다.",
+          "오늘 쓰지 않은 구매력을 나중으로 미뤄 두는 일이며, 얼마나 잘 미뤄지는지는 보관 비용과 값의 변동이 정한다.",
         workedExample:
-          "1년 뒤 낼 등록금을 예금에 두면 금액은 그대로지만 그사이 물가가 3% 오르면 살 수 있는 양은 그만큼 줄어듭니다.",
+          "1년 뒤 낼 등록금을 예금에 두면 금액은 그대로지만 그사이 물가가 3% 오르면 살 수 있는 양은 그만큼 줄어든다.",
         boundary:
-          "저장 기능이 좋다고 매개 기능이 좋은 것은 아니어서, 잘 팔리지 않는 그림은 저장에는 쓸 수 있어도 점심값으로는 건네기 어렵습니다.",
+          "저장 기능이 좋다고 매개 기능이 좋은 것은 아니어서, 잘 팔리지 않는 그림은 저장에는 쓸 수 있어도 점심값으로는 건네기 어렵다.",
       },
       {
         id: "credit-money",
         sectionId: "credit-money",
         intuition:
-          "신뢰할 만한 발행자가 갚겠다고 약속하면 그 약속 자체가 손에서 손으로 넘어가며 돈처럼 움직입니다.",
+          "신뢰할 만한 발행자가 갚겠다고 약속하면 그 약속 자체가 손에서 손으로 넘어가며 돈처럼 움직인다.",
         workedExample:
-          "통장의 100만 원은 창고의 현금이 아니라 은행이 예금자에게 진 빚이고, 지갑의 만 원권은 한국은행의 부채입니다.",
+          "통장의 100만 원은 창고의 현금이 아니라 은행이 예금자에게 진 빚이고, 지갑의 만 원권은 한국은행의 부채이다.",
         boundary:
-          "빚이라는 사실은 갚지 못할 가능성을 뜻하므로, 예금과 현금은 액수가 같아도 상대가 달라 위험이 같지 않습니다.",
+          "빚이라는 사실은 갚지 못할 가능성을 뜻하므로, 예금과 현금은 액수가 같아도 상대가 달라 위험이 같지 않는다.",
       },
       {
         id: "legal-tender",
         sectionId: "credit-money",
         intuition:
-          "빚을 갚겠다며 내밀었을 때 받는 쪽이 거절할 수 없도록 법이 힘을 실어 준 화폐입니다.",
+          "빚을 갚겠다며 내밀었을 때 받는 쪽이 거절할 수 없도록 법이 힘을 실어 준 화폐이다.",
         workedExample:
-          "한국에서 한국은행권으로 채무를 변제하겠다고 제시하면 채권자는 그 자체를 이유로 수령을 거부하기 어렵습니다.",
+          "한국에서 한국은행권으로 채무를 변제하겠다고 제시하면 채권자는 그 자체를 이유로 수령을 거부하기 어렵다.",
         boundary:
-          "모든 가게가 현금을 반드시 받아야 한다는 뜻도, 그 화폐의 구매력이 유지된다는 뜻도 아닙니다.",
+          "모든 가게가 현금을 반드시 받아야 한다는 뜻도, 그 화폐의 구매력이 유지된다는 뜻도 아니다.",
       },
       {
         id: "monetary-aggregate",
         sectionId: "money-aggregates",
         intuition:
-          "돈이 여러 사람의 빚이라면 총량은 저절로 세어지지 않고, 어떤 빚까지 셀지 정해야 숫자가 나옵니다.",
+          "돈이 여러 사람의 빚이라면 총량은 저절로 세어지지 않고, 어떤 빚까지 셀지 정해야 숫자가 나온다.",
         workedExample:
-          "현금과 즉시 인출 가능한 예금까지 세면 M1이 되고, 2년 미만 정기예적금을 더하면 M2가 됩니다.",
+          "현금과 즉시 인출 가능한 예금까지 세면 M1이 되고, 2년 미만 정기예적금을 더하면 M2가 된다.",
         boundary:
-          "문턱 정의가 바뀌면 같은 이름의 지표라도 시계열이 끊기므로, 지표명 없이 통화량이 늘었다고만 말하면 비교가 성립하지 않습니다.",
+          "문턱 정의가 바뀌면 같은 이름의 지표라도 시계열이 끊기므로, 지표명 없이 통화량이 늘었다고만 말하면 비교가 성립하지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "00 문제",
-        relation: "필요가 맞물리지 않아 거래가 멈추는 자리에서 매개가 생깁니다.",
+        relation: "서로의 필요가 맞지 않아 거래가 멈출 때 매개를 쓴다.",
         concepts: ["medium-of-exchange"],
       },
       {
         label: "01 기능 분리",
-        relation: "하나처럼 보이던 일이 사실 세 가지임을 확인합니다.",
+        relation: "물건 하나가 맡던 세 가지 일을 구분한다.",
         concepts: ["medium-of-exchange", "unit-of-account", "store-of-value"],
       },
       {
         label: "02 오늘의 돈",
-        relation: "수용이 조건의 전부라면 매개는 발행자의 약속이어도 됩니다.",
+        relation: "수용이 조건의 전부라면 매개는 발행자의 약속이어도 된다.",
         concepts: ["credit-money", "legal-tender"],
       },
       {
         label: "03 세는 법",
-        relation: "채무로 이루어진 돈의 총량은 정의를 먼저 정해야 숫자가 됩니다.",
+        relation: "채무로 이루어진 돈의 총량은 정의를 먼저 정해야 숫자가 된다.",
         concepts: ["credit-money", "monetary-aggregate"],
       },
     ],
@@ -203214,7 +203214,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "욕구의 이중 일치가 무엇인지 설명하고, 그 제약이 교환 매개로 어떻게 풀리는지 쓰세요.",
+          "욕구의 이중 일치란 무엇이고 교환 매개는 그 제약을 어떻게 풀어 줄까?",
         answerChecklist: [
           "두 사람의 필요가 동시에 맞물려야 함",
           "쓰려고가 아니라 넘기려고 받아 둠",
@@ -203227,7 +203227,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "물건이 6가지일 때 직접 교환과 공통 매개 각각에서 필요한 비율 개수를 계산하고 차이를 설명하세요.",
+          "물건이 6가지라면 직접 바꿀 때와 공통 매개를 쓸 때 비율이 각각 몇 개 필요할까? 개수가 다른 이유도 설명해 보자.",
         answerChecklist: ["n(n-1)/2 = 15", "n-1 = 5", "제곱과 직선", "중복 제거를 위한 2로 나누기"],
         requiredConcepts: ["unit-of-account"],
         sectionId: "exchange-problem",
@@ -203235,7 +203235,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "교환 매개·계산 단위·가치 저장을 각각 무엇으로 판정하는지 하나씩 예를 들어 구분하세요.",
+          "교환 매개·계산 단위·가치 저장을 각각 무엇으로 판정하는지 하나씩 예를 들어 구분해 보자.",
         answerChecklist: [
           "남들의 수용 여부",
           "계약서·장부가 무엇으로 쓰였는지",
@@ -203248,7 +203248,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "통장의 예금이 왜 은행의 부채인지, 그리고 지갑의 현금은 누구의 부채인지 설명하세요.",
+          "통장의 예금은 왜 은행의 부채일까? 지갑의 현금은 누구의 부채인지도 설명해 보자.",
         answerChecklist: ["예금은 은행이 예금자에게 진 빚", "현금은 중앙은행의 부채", "지급준비금도 중앙은행의 부채", "액수가 같아도 상대가 다름"],
         requiredConcepts: ["credit-money"],
         sectionId: "credit-money",
@@ -203256,7 +203256,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "법정통화가 보장하는 것과 보장하지 않는 것을 각각 한 가지씩 쓰세요.",
+          "법정통화가 보장하는 것과 보장하지 않는 것은 각각 무엇일까? 한 가지씩 적어 보자.",
         answerChecklist: ["채무 변제 수단으로 인정", "채권자가 거절하기 어려움", "모든 거래의 수취 강제 아님", "구매력 보장 아님"],
         requiredConcepts: ["legal-tender"],
         sectionId: "credit-money",
@@ -203264,7 +203264,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "M1과 M2를 가르는 기준이 무엇인지 설명하고, 한국은행이 두 지표를 함께 내는 이유를 쓰세요.",
+          "M1과 M2는 어떤 기준으로 나뉠까? 한국은행이 두 지표를 함께 발표하는 이유도 설명해 보자.",
         answerChecklist: ["유동성 문턱", "즉시 인출 가능 여부", "2년 미만 정기예적금 포함", "문턱에 따라 다른 질문에 답함"],
         requiredConcepts: ["monetary-aggregate"],
         sectionId: "money-aggregates",
@@ -203272,7 +203272,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "통화지표 집계에서 발행 기관끼리 주고받은 잔액을 제외하지 않으면 어떤 오류가 생기는지, 구체적인 상황을 들어 설명하세요.",
+          "통화지표를 집계할 때 발행 기관끼리 주고받은 잔액까지 넣으면 어떤 오류가 생길까? 구체적인 예를 들어 보자.",
         answerChecklist: [
           "같은 잔액이 한쪽의 부채이자 다른 쪽의 자산",
           "이중 계상",
@@ -203285,7 +203285,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "물가가 빠르게 오르는 나라에서 자국 통화가 교환 매개로는 계속 쓰이면서 계산 단위와 가치 저장은 다른 것에 넘어가는 이유를 세 기능의 성립 조건으로 설명하세요.",
+          "물가가 빠르게 오르는 나라에서 자국 통화가 교환 매개로는 계속 쓰이면서 계산 단위와 가치 저장은 다른 것에 넘어가는 이유를 세 기능의 성립 조건으로 설명해 보자.",
         answerChecklist: [
           "매개는 수용만 있으면 성립",
           "계산 단위는 값이 안정적이어야 유용",
@@ -203298,7 +203298,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "n(n−1)/2 식으로 화폐의 존재 이유를 전부 설명했다고 말하면 안 되는 이유를, 그 식이 세지 않는 비용과 이익을 들어 반박하세요.",
+          "n(n−1)/2 식으로 화폐가 존재하는 이유를 다 설명할 수 있다는 주장에 어떤 문제가 있을까? 식에서 빠진 비용과 이익을 들어 반박해 보자.",
         answerChecklist: [
           "상대를 찾는 탐색 비용은 식에 없음",
           "모든 쌍이 거래된다는 가정",
@@ -203311,7 +203311,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "중앙은행은 자국 통화 표시 채무로 부도를 내지 않는다고 하는데, 그렇다면 현금 보유자가 지는 위험은 무엇인지 예금 보유자의 위험과 구분해 설명하세요.",
+          "중앙은행은 자국 통화 표시 채무로 부도를 내지 않는다고 하는데, 그렇다면 현금 보유자가 지는 위험은 무엇인지 예금 보유자의 위험과 구분해 설명해 보자.",
         answerChecklist: [
           "상환 불능 위험과 구매력 하락 위험은 다름",
           "예금은 발행 은행의 부실 위험",
@@ -203327,92 +203327,92 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Money in the modern economy: an introduction (Bank of England Quarterly Bulletin 2014 Q1)",
         href: "https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-in-the-modern-economy-an-introduction",
         problem:
-          "현대 경제에서 돈이라 불리는 것이 실제로 무엇이며 현금·예금·지급준비금이 서로 어떤 관계인지가 일반 독자에게 정리되어 있지 않았습니다.",
+          "현대 경제에서 돈이라 불리는 것이 실제로 무엇이며 현금·예금·지급준비금이 서로 어떤 관계인지가 일반 독자에게 정리되어 있지 않았다.",
         contribution:
-          "돈을 모두가 남들도 받아 줄 것이라 믿기에 특별해진 차용증으로 정의하고, 현금·예금·지급준비금을 각각 어느 부문이 어느 부문에 진 채무인지로 갈라 설명했습니다.",
+          "돈을 모두가 남들도 받아 줄 것이라 믿기에 특별해진 차용증으로 정의하고, 현금·예금·지급준비금을 각각 어느 부문이 어느 부문에 진 채무인지로 갈라 설명했다.",
         assumptions:
-          "영국의 통화·은행 제도를 기준으로 하며 부문 간 채무 관계를 단순화한 대차대조표로 서술합니다.",
+          "영국의 통화·은행 제도를 기준으로 하며 부문 간 채무 관계를 단순화한 대차대조표로 서술한다.",
         evidenceScope:
-          "중앙은행이 직접 쓴 개론 자료로 2014년 3월 기준이며, 제도 서술은 저자 기관 자신의 설명이지 독립 평가가 아닙니다.",
+          "중앙은행이 직접 쓴 개론 자료로 2014년 3월 기준이며, 제도 서술은 저자 기관 자신의 설명이지 독립 평가가 아니다.",
         notClaim:
-          "예금의 대부분이 은행 대출로 만들어진다는 구조적 주장의 근거는 이 개론이 아니라 같은 호의 별도 논문에 있으므로, 이 글의 인용으로 예금 창조 메커니즘까지 뒷받침했다고 볼 수 없습니다.",
+          "예금의 대부분이 은행 대출로 만들어진다는 구조적 주장의 근거는 이 개론이 아니라 같은 호의 별도 논문에 있으므로, 이 글의 인용으로 예금 창조 메커니즘까지 뒷받침했다고 볼 수 없다.",
         sectionId: "credit-money",
       },
       {
         title: "IMF Monetary and Financial Statistics Manual and Compilation Guide, Chapter 6 (2016)",
         href: "https://www.imf.org/external/pubs/ft/mfsmcg/c6.pdf",
         problem:
-          "나라마다 다른 금융상품을 놓고 무엇을 통화로 셀지 일관된 기준이 없으면 국가 간 비교도 시계열 비교도 성립하지 않습니다.",
+          "나라마다 다른 금융상품을 놓고 무엇을 통화로 셀지 일관된 기준이 없으면 국가 간 비교도 시계열 비교도 성립하지 않는다.",
         contribution:
-          "통화 총량을 발행 부문과 보유 부문으로 먼저 가른 뒤 유동성 기준으로 묶어 정의하도록 규정해, 이중 계상을 제거하는 집계 절차를 표준화했습니다.",
+          "통화 총량을 발행 부문과 보유 부문으로 먼저 가른 뒤 유동성 기준으로 묶어 정의하도록 규정해, 이중 계상을 제거하는 집계 절차를 표준화했다.",
         assumptions:
-          "예금취급기관을 식별할 수 있고 각 금융상품의 만기·해지 조건으로 유동성을 서열화할 수 있다고 둡니다.",
+          "예금취급기관을 식별할 수 있고 각 금융상품의 만기·해지 조건으로 유동성을 서열화할 수 있다고 둔다.",
         evidenceScope:
-          "통계 작성자를 위한 국제 기준 문서로 2016년판이며, 적용 범위는 지표를 만드는 방법에 한정됩니다.",
+          "통계 작성자를 위한 국제 기준 문서로 2016년판이며, 적용 범위는 지표를 만드는 방법에 한정된다.",
         notClaim:
-          "어떤 통화지표가 물가나 경기를 잘 설명하는지에 대한 실증 연구가 아니므로, 통화량과 물가의 관계를 이 문서로 뒷받침할 수 없습니다.",
+          "어떤 통화지표가 물가나 경기를 잘 설명하는지에 대한 실증 연구가 아니므로, 통화량과 물가의 관계를 이 문서로 뒷받침할 수 없다.",
         sectionId: "money-aggregates",
       },
       {
         title: "한국은행 · 최근 유동성 상황에 대한 이해 (2025)",
         href: "https://www.bok.or.kr/portal/bbs/B0000347/view.do?nttId=10095141&menuNo=201106",
         problem:
-          "한국의 통화지표가 M1·M2·Lf·L로 나뉘어 있지만 각 지표가 어디까지 포함하는지는 이름만으로 알기 어렵습니다.",
+          "한국의 통화지표가 M1·M2·Lf·L로 나뉘어 있지만 각 지표가 어디까지 포함하는지는 이름만으로 알기 어렵다.",
         contribution:
-          "각 지표가 포함하는 발행 기관과 금융상품의 범위를 좁은 것부터 넓은 것까지 차례로 정리해 한국 기준의 구분선을 보여 줍니다.",
+          "각 지표가 포함하는 발행 기관과 금융상품의 범위를 좁은 것부터 넓은 것까지 차례로 정리해 한국 기준의 구분선을 보여 준다.",
         assumptions:
-          "국제통화기금의 통화금융통계 기준을 따르는 한국의 현행 편제 방식을 전제로 합니다.",
+          "국제통화기금의 통화금융통계 기준을 따르는 한국의 현행 편제 방식을 전제로 한다.",
         evidenceScope:
-          "한국은행이 2025년 12월에 공개한 설명 자료이며, 포함된 잔액 수치는 그 발표 시점 기준입니다.",
+          "한국은행이 2025년 12월에 공개한 설명 자료이며, 포함된 잔액 수치는 그 발표 시점 기준이다.",
         notClaim:
-          "특정 시점의 잔액이나 증가율을 현재 상태로 인용할 수 없으며, 이 글에서는 숫자가 아니라 지표 구분 기준만 사용했습니다.",
+          "특정 시점의 잔액이나 증가율을 현재 상태로 인용할 수 없으며, 여기서는 숫자가 아니라 지표 구분 기준만 썼다.",
         sectionId: "money-aggregates",
       },
     ],
   },
   "money/time-value-and-discounting": {
     entryNote:
-      "돈이 구매력을 미래로 옮긴다는 것까지만 알고 들어오면 됩니다. 거듭제곱과 로그의 기본 성질은 별도 정본 글이 소유하며, 이 글은 그 계산을 쓰기만 합니다.",
+      "돈이 구매력을 미래로 옮긴다는 점만 알아도 된다. 거듭제곱과 로그의 기본 성질은 따로 다루므로 여기서는 계산에 쓰는 데 그친다.",
     coreIdea:
-      "시점이 다른 금액은 단위가 달라 그대로 더할 수 없으므로, 매 기간 곱해지는 배율의 역수로 한 시점에 모은 뒤에야 비교와 합산이 뜻을 가집니다. 그 배율을 무엇으로 잡느냐가 결론 전체를 좌우합니다.",
+      "날짜가 다른 돈은 단위가 달라 그대로 더할 수 없다. 기간마다 곱하는 배율의 역수를 써서 한 시점에 모아야 비교하거나 더할 수 있다. 어떤 배율을 고르는지에 따라 결론도 달라진다.",
     assumedKnowledge: [
       {
         id: "store-of-value",
-        role: "구매력을 미래로 옮긴다는 성질이 이 글에서 계산 대상이 됩니다.",
+        role: "구매력을 미래로 옮길 때 금액이 어떻게 달라지는지 계산한다.",
       },
       {
         id: "exponentiation",
-        role: "같은 배율을 n번 곱하는 연산을 거듭제곱으로 읽는 데 씁니다.",
+        role: "같은 배율을 n번 곱하는 연산을 거듭제곱으로 읽는 데 쓴다.",
       },
       {
         id: "logarithm",
-        role: "지수로 얽힌 식을 다루고 배율을 비교할 때 씁니다.",
+        role: "지수로 얽힌 식을 다루고 배율을 비교할 때 쓴다.",
       },
     ],
     introducedHere: [
       {
         id: "time-value-of-money",
-        role: "시점이 다른 금액을 같은 자리에 놓을 수 없다는 문제를 세웁니다.",
+        role: "받는 날이 다른 돈을 그대로 비교하기 어려운 이유를 짚는다.",
       },
       {
         id: "compound-interest",
-        role: "앞으로 굴리는 방향의 계산을 거듭제곱 형태로 확정합니다.",
+        role: "미래 금액을 구할 때 같은 배율을 반복해 곱하므로 거듭제곱을 쓴다.",
       },
       {
         id: "discount-factor",
-        role: "그 계산을 뒤집어 미래 금액을 오늘로 되돌리는 계수를 만듭니다.",
+        role: "배율을 뒤집으면 미래의 돈을 오늘 값으로 되돌릴 계수를 얻는다.",
       },
       {
         id: "net-present-value",
-        role: "흩어진 현금흐름을 한 숫자로 합쳐 판정하는 기준을 세웁니다.",
+        role: "들어오고 나갈 돈을 오늘 값으로 바꿔 더한 금액을 비교 기준으로 쓴다.",
       },
       {
         id: "internal-rate-of-return",
-        role: "같은 식을 비율로 되묻는 지표와 그 지표가 무너지는 조건을 보입니다.",
+        role: "같은 식을 비율로 되묻는 지표와 그 지표가 무너지는 조건을 보인다.",
       },
       {
         id: "real-interest-rate",
-        role: "물가를 걷어 낸 기준으로 바꿔야 하는 이유와 근사식의 유효 범위를 정합니다.",
+        role: "물가를 걷어 낸 기준으로 바꿔야 하는 이유와 근사식의 유효 범위를 정한다.",
       },
     ],
     conceptExplanations: [
@@ -203420,92 +203420,92 @@ export const ARTICLE_LEARNING: Readonly<
         id: "time-value-of-money",
         sectionId: "overview",
         intuition:
-          "오늘 받으면 그사이 굴릴 수 있으므로, 같은 숫자라도 언제 받느냐에 따라 값이 달라집니다.",
+          "오늘 받으면 그사이 굴릴 수 있으므로, 같은 숫자라도 언제 받느냐에 따라 값이 달라진다.",
         workedExample:
-          "오늘의 100만 원과 3년 뒤의 100만 원은 연 5% 기준으로 각각 115만 7,625원과 100만 원이 되어 같은 시점에서 갈립니다.",
+          "오늘의 100만 원과 3년 뒤의 100만 원은 연 5% 기준으로 각각 115만 7,625원과 100만 원이 되어 같은 시점에서 갈린다.",
         boundary:
-          "시점 차이가 값 차이를 만든다는 것이지, 기다림 자체가 손해라는 뜻은 아닙니다. 기다린 대가가 충분히 크면 미래 쪽이 더 좋을 수 있습니다.",
+          "시점 차이가 값 차이를 만든다는 것이지, 기다림 자체가 손해라는 뜻은 아니다. 기다린 대가가 충분히 크면 미래 쪽이 더 좋을 수 있다.",
       },
       {
         id: "compound-interest",
         sectionId: "compounding",
         intuition:
-          "붙은 이자를 원금에 얹으면 다음 이자는 더 커진 금액에 붙습니다.",
+          "붙은 이자를 원금에 얹으면 다음 이자는 더 커진 금액에 붙는다.",
         workedExample:
-          "연 5%로 100만 원을 3년 두면 단리는 115만 원, 복리는 115만 7,625원으로 7,625원 차이가 납니다.",
+          "연 5%로 100만 원을 3년 두면 단리는 115만 원, 복리는 115만 7,625원으로 7,625원 차이가 난다.",
         boundary:
-          "같은 연 5%라도 이자를 매달 붙이면 연 5.116%로 굴린 것과 같아지므로, 주기를 밝히지 않은 표시금리는 비교 근거가 되지 않습니다.",
+          "같은 연 5%라도 이자를 매달 붙이면 연 5.116%로 굴린 것과 같아지므로, 주기를 밝히지 않은 표시금리는 비교 근거가 되지 않는다.",
       },
       {
         id: "discount-factor",
         sectionId: "discounting",
         intuition:
-          "미래로 갈 때 곱한 배율을 그대로 나누면 오늘의 값이 나오고, 그 나누는 몫을 계수 하나로 묶어 둘 수 있습니다.",
+          "미래로 갈 때 곱한 배율을 그대로 나누면 오늘의 값이 나오고, 그 나누는 몫을 계수 하나로 묶어 둘 수 있다.",
         workedExample:
-          "10년 뒤 1억 원은 할인율 3%에서 약 7,441만 원, 8%에서 약 4,632만 원으로 1.6배 차이가 납니다.",
+          "10년 뒤 1억 원은 할인율 3%에서 약 7,441만 원, 8%에서 약 4,632만 원으로 1.6배 차이가 난다.",
         boundary:
-          "할인율에 위험을 반영하면서 현금흐름도 기대값으로 낮추면 같은 위험을 두 번 세게 되므로 한쪽에서만 처리해야 합니다.",
+          "할인율에 위험을 반영하면서 현금흐름도 기대값으로 낮추면 같은 위험을 두 번 세게 되므로 한쪽에서만 처리해야 한다.",
       },
       {
         id: "net-present-value",
         sectionId: "npv",
         intuition:
-          "시점이 흩어진 금액을 각자의 계수로 오늘에 모은 뒤 더하면, 들어온 것과 나간 것이 한 숫자로 정리됩니다.",
+          "시점이 흩어진 금액을 각자의 계수로 오늘에 모은 뒤 더하면, 들어온 것과 나간 것이 한 숫자로 정리된다.",
         workedExample:
-          "초기 1억 원을 넣고 3년간 매년 4천만 원이 들어오는 사업은 할인율 8%에서 약 308만 원입니다.",
+          "초기 1억 원을 넣고 3년간 매년 4천만 원이 들어오는 사업은 할인율 8%에서 약 308만 원이다.",
         boundary:
-          "금액 지표이므로 규모가 큰 쪽이 유리하게 보이며, 같은 r과 같은 기간으로 계산하지 않은 두 값은 비교할 수 없습니다.",
+          "금액 지표이므로 규모가 큰 쪽이 유리하게 보이며, 같은 r과 같은 기간으로 계산하지 않은 두 값은 비교할 수 없다.",
       },
       {
         id: "internal-rate-of-return",
         sectionId: "irr",
         intuition:
-          "이 현금흐름 스스로가 만들어 내는 수익률이 얼마인지를 되묻고, 순현재가치가 정확히 0이 되는 지점을 찾습니다.",
+          "이 현금흐름 스스로가 만들어 내는 수익률이 얼마인지를 되묻고, 순현재가치가 정확히 0이 되는 지점을 찾는다.",
         workedExample:
-          "초기 1억 원 투입 뒤 3년간 매년 4천만 원이 들어오면 내부수익률은 약 9.7%입니다.",
+          "초기 1억 원 투입 뒤 3년간 매년 4천만 원이 들어오면 내부수익률은 약 9.7%이다.",
         boundary:
-          "현금흐름의 부호가 여러 번 바뀌면 해가 여러 개 나올 수 있고, 기간이나 규모가 다른 사업을 이 값만으로 줄 세우면 결론이 뒤집힙니다.",
+          "현금흐름의 부호가 여러 번 바뀌면 해가 여러 개 나올 수 있고, 기간이나 규모가 다른 사업을 이 값만으로 줄 세우면 결론이 뒤집힌다.",
       },
       {
         id: "real-interest-rate",
         sectionId: "real-rate",
         intuition:
-          "통장 숫자가 늘어도 물가가 더 올랐다면 살 수 있는 양은 오히려 줄어듭니다.",
+          "통장 숫자가 늘어도 물가가 더 올랐다면 살 수 있는 양은 오히려 줄어든다.",
         workedExample:
-          "명목 5%에 물가 4%면 실질금리는 약 0.96%이고, 명목 20%에 물가 18%면 약 1.69%로 뺄셈 근사와 눈에 띄게 어긋납니다.",
+          "명목 5%에 물가 4%면 실질금리는 약 0.96%이고, 명목 20%에 물가 18%면 약 1.69%로 뺄셈 근사와 눈에 띄게 어긋난다.",
         boundary:
-          "계약 시점에는 예상 물가만 알 수 있으므로, 사전 실질금리와 사후 실질금리는 다른 숫자이며 어느 쪽인지 밝히지 않으면 비교에 쓸 수 없습니다.",
+          "계약 시점에는 예상 물가만 알 수 있으므로, 사전 실질금리와 사후 실질금리는 다른 숫자이며 어느 쪽인지 밝히지 않으면 비교에 쓸 수 없다.",
       },
     ],
     conceptStages: [
       {
         label: "00 문제",
-        relation: "시점이 다른 금액은 단위가 달라 그대로 더할 수 없습니다.",
+        relation: "날짜가 다른 돈은 단위가 달라 그대로 더할 수 없다.",
         concepts: ["time-value-of-money"],
       },
       {
         label: "01 앞으로",
-        relation: "한 기간의 배율을 반복해 곱해 미래 시점으로 옮깁니다.",
+        relation: "한 기간에 해당하는 배율을 거듭 곱해 미래 금액을 구한다.",
         concepts: ["compound-interest"],
       },
       {
         label: "02 뒤로",
-        relation: "같은 배율로 나눠 오늘의 값을 얻고 계수로 묶습니다.",
+        relation: "같은 배율로 나누면 오늘 값으로 돌아온다. 나눌 배율을 뒤집은 값이 할인계수다.",
         concepts: ["compound-interest", "discount-factor"],
       },
       {
         label: "03 합치기",
-        relation: "흩어진 현금흐름을 한 시점에 모아 한 숫자로 판정합니다.",
+        relation: "흩어진 현금흐름을 한 시점에 모아 한 숫자로 판정한다.",
         concepts: ["discount-factor", "net-present-value"],
       },
       {
         label: "04 비율로",
-        relation: "같은 식을 비율로 되묻고 그 지표가 무너지는 조건을 봅니다.",
+        relation: "같은 식을 비율로 되묻고 그 지표가 무너지는 조건을 본다.",
         concepts: ["net-present-value", "internal-rate-of-return"],
       },
       {
         label: "05 물가 제거",
-        relation: "구매력 기준으로 바꿔야 판단이 뒤집히지 않습니다.",
+        relation: "구매력 기준으로 바꿔야 판단이 뒤집히지 않는다.",
         concepts: ["real-interest-rate"],
       },
     ],
@@ -203513,7 +203513,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "연 4%로 200만 원을 2년 맡길 때 단리와 복리의 결과를 각각 계산하고 차이가 생기는 이유를 설명하세요.",
+          "연 4%로 200만 원을 2년 맡길 때 단리와 복리의 결과를 각각 계산하고 차이가 생기는 이유를 설명해 보자.",
         answerChecklist: ["단리 216만 원", "복리 216만 3,200원", "이자가 원금에 더해짐", "배율의 반복 곱셈"],
         requiredConcepts: ["compound-interest"],
         sectionId: "compounding",
@@ -203521,7 +203521,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "할인계수가 무엇인지 정의하고, 할인율이 커지거나 기간이 길어질 때 어떻게 변하는지 쓰세요.",
+          "할인계수가 무엇인지 정의하고, 할인율이 커지거나 기간이 길어질 때 어떻게 변하는지 적어 보자.",
         answerChecklist: ["(1+r)^-n", "미래 1원의 오늘 값", "r이 크면 작아짐", "n이 길면 0에 가까워짐"],
         requiredConcepts: ["discount-factor"],
         sectionId: "discounting",
@@ -203529,7 +203529,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "순현재가치가 0보다 크다는 것이 정확히 무엇을 뜻하는지, 무엇과 비교한 결과인지 밝혀 설명하세요.",
+          "순현재가치가 0보다 크다는 것이 정확히 무엇을 뜻하는지, 무엇과 비교한 결과인지 밝혀 설명해 보자.",
         answerChecklist: ["할인율로 삼은 대안 대비", "절대적 수익성 아님", "비교 대상이 r에 들어 있음", "같은 r로 계산해야 비교 가능"],
         requiredConcepts: ["net-present-value", "discount-factor"],
         sectionId: "npv",
@@ -203537,7 +203537,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "내부수익률의 정의를 쓰고, 왜 손으로 풀지 않고 수치적으로 찾는지 설명하세요.",
+          "내부수익률의 정의를 쓰고, 왜 손으로 풀지 않고 수치적으로 찾는지 설명해 보자.",
         answerChecklist: ["NPV를 0으로 만드는 r", "r에 대한 고차 다항식", "일반 해법 없음", "반복으로 근을 찾음"],
         requiredConcepts: ["internal-rate-of-return"],
         sectionId: "irr",
@@ -203545,7 +203545,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "명목금리 6%, 물가상승률 2%일 때 실질금리를 정확한 식과 근사식으로 각각 구하고 차이를 쓰세요.",
+          "명목금리 6%, 물가상승률 2%일 때 실질금리를 정확한 식과 근사식으로 각각 구하고 차이를 적어 보자.",
         answerChecklist: ["1.06/1.02", "약 3.92%", "근사 4%", "둘 다 작을 때만 근사 가능"],
         requiredConcepts: ["real-interest-rate"],
         sectionId: "real-rate",
@@ -203553,7 +203553,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "같은 연 6%라도 이자를 연 1회 붙일 때와 매달 붙일 때 1년 뒤 금액이 달라지는 이유를 설명하세요.",
+          "같은 연 6%라도 이자를 연 1회 붙일 때와 매달 붙일 때 1년 뒤 금액이 달라지는 이유를 설명해 보자.",
         answerChecklist: ["기간당 이자율과 기간 수의 짝", "(1+0.06/12)^12", "약 6.168%", "표시금리만으로 비교 불가"],
         requiredConcepts: ["compound-interest"],
         sectionId: "compounding",
@@ -203561,7 +203561,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "매기 같은 금액이 T기간 들어오는 현금흐름의 현재가치가 닫힌 식으로 정리되는 과정을 등비수열로 유도하고, T가 무한대로 갈 때의 극한을 구하세요.",
+          "매기 같은 금액이 T기간 들어오는 현금흐름의 현재가치가 닫힌 식으로 정리되는 과정을 등비수열로 유도하고, T가 무한대로 갈 때의 극한을 구해 보자.",
         answerChecklist: [
           "공비 1/(1+r)",
           "등비급수 합",
@@ -203574,7 +203574,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "현금흐름의 부호가 여러 번 바뀌면 내부수익률이 여러 개 나올 수 있는 이유를 설명하고, 그런 사업을 어떻게 판정해야 하는지 쓰세요.",
+          "현금흐름의 부호가 여러 번 바뀌면 내부수익률이 여러 개 나올 수 있는 이유를 설명하고, 그런 사업을 어떻게 판정해야 하는지 적어 보자.",
         answerChecklist: [
           "NPV가 r에 대해 단조가 아님",
           "부호 변화 횟수만큼 근이 가능",
@@ -203587,7 +203587,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "장기 사업의 평가에서 할인율을 3%로 잡을 때와 8%로 잡을 때 결론이 뒤집힐 수 있는 이유를, 할인계수가 기간에 따라 변하는 방식으로 설명하세요.",
+          "장기 사업의 평가에서 할인율을 3%로 잡을 때와 8%로 잡을 때 결론이 뒤집힐 수 있는 이유를, 할인계수가 기간에 따라 변하는 방식으로 설명해 보자.",
         answerChecklist: [
           "할인계수가 지수적으로 감소",
           "먼 미래 기여가 빠르게 축소",
@@ -203600,7 +203600,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "위험한 현금흐름을 평가할 때 할인율을 높이는 방법과 현금흐름을 기대값으로 낮추는 방법 중 하나만 써야 하는 이유를 설명하세요.",
+          "위험한 현금흐름을 평가할 때 할인율을 높이는 방법과 현금흐름을 기대값으로 낮추는 방법 중 하나만 써야 하는 이유를 설명해 보자.",
         answerChecklist: [
           "두 방법 모두 위험을 반영",
           "동시에 쓰면 이중 반영",
@@ -203616,66 +203616,66 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Irving Fisher · The Theory of Interest (1930)",
         href: "https://oll.libertyfund.org/titles/fisher-the-theory-of-interest",
         problem:
-          "금액 기준의 이자율과 실제 구매력 기준의 이자율이 물가 변동에 따라 어떻게 갈라지는지가 체계적으로 정리되어 있지 않았습니다.",
+          "금액 기준의 이자율과 실제 구매력 기준의 이자율이 물가 변동에 따라 어떻게 갈라지는지가 체계적으로 정리되어 있지 않았다.",
         contribution:
-          "명목이자율·실질이자율·예상 물가상승률의 관계를 하나의 관계식으로 정식화해 이후 실질금리 논의의 기준이 되었습니다.",
+          "명목이자율·실질이자율·예상 물가상승률의 관계를 하나의 관계식으로 정식화해 이후 실질금리 논의의 기준이 되었다.",
         assumptions:
-          "장래 물가에 대한 기대가 존재하고 그 기대가 명목 계약에 반영될 수 있는 시장을 전제합니다.",
+          "장래 물가에 대한 기대가 존재하고 그 기대가 명목 계약에 반영될 수 있는 시장을 전제한다.",
         evidenceScope:
-          "1930년에 출간된 이론 저작으로, 관계식의 도출과 해석에 한정된 범위를 다룹니다.",
+          "1930년에 출간된 이론 저작으로, 관계식의 도출과 해석에 한정된 범위를 다룬다.",
         notClaim:
-          "명목금리가 예상 물가를 실제로 얼마나 반영하는지에 대한 실증 결과가 아니므로, 이 저작으로 특정 시기의 금리 움직임을 설명할 수 없습니다.",
+          "명목금리가 예상 물가를 실제로 얼마나 반영하는지에 대한 실증 결과가 아니므로, 이 저작으로 특정 시기의 금리 움직임을 설명할 수 없다.",
         sectionId: "real-rate",
       },
     ],
   },
   "banking/bank-balance-sheet-and-deposit-creation": {
     entryNote:
-      "10을 빌리고 6을 다른 은행에 보낸 뒤 4를 갚는 공장 사례부터 시작합니다. 이름을 외우기 전에 같은 네 칸이 어떻게 바뀌는지 따라갑니다.",
+      "공장이 10을 빌려 다른 은행에 6을 보내고 4를 갚는다. 계정 이름을 외우기 전에 네 칸에서 움직이는 돈부터 따라가 보자.",
     coreIdea:
-      "대출은 받을 권리와 예금 지급 의무를 함께 만듭니다. 이후 송금·원금 상환·이자·손실은 다른 칸을 바꾸므로 개별 은행과 전체 은행 부문, 오늘의 지급과 최종 회수액을 나눠 추적합니다.",
+      "은행은 대출금을 받을 권리와 예금을 내줄 의무를 함께 얻는다. 그 뒤 송금과 원금 상환, 이자와 손실은 서로 다른 칸을 바꾼다. 개별 은행과 은행 전체를 구분하고, 오늘 지급할 금액과 끝내 회수할 금액을 따로 계산한다.",
     assumedKnowledge: [
       {
         id: "credit-money",
-        role: "고객에게는 받을 권리인 예금이 은행에는 지급 의무라는 관계를 재사용합니다.",
+        role: "고객이 은행에 청구할 수 있는 예금을 은행은 지급 의무로 기록한다.",
       },
       {
         id: "monetary-aggregate",
-        role: "거래로 바뀐 예금과 통화지표에 포함되는 범위를 구분합니다.",
+        role: "거래로 달라진 예금 중 어디까지 통화지표에 들어가는지 따진다.",
       },
       {
         id: "discount-factor",
-        role: "긴 자산의 회수 시점과 오늘 거래 가격이 다를 수 있음을 연결합니다.",
+        role: "만기가 긴 자산에서 돈을 회수하는 시점과 그 자산의 오늘 거래 가격을 구분한다.",
       },
     ],
     introducedHere: [
       {
         id: "bank-balance-sheet",
-        role: "은행이 받을 자산과 갚을 부채를 같은 시점에 적고 차이를 자본으로 읽습니다.",
+        role: "같은 시점에 은행이 가진 자산과 갚을 부채를 적으면 차액이 자본이다.",
       },
       {
         id: "deposit-creation",
-        role: "새 대출과 함께 은행의 지급 의무인 고객 예금을 적습니다.",
+        role: "은행이 새 대출을 적는 순간 고객에게 지급할 예금도 장부에 생긴다.",
       },
       {
         id: "money-multiplier-ceiling",
-        role: "고정 준비금과 양의 동일 준비율이라는 모형에서 필요한 준비금이 보유량을 넘지 않아야 합니다.",
+        role: "고정 준비금과 양의 동일 준비율이라는 모형에서 필요한 준비금이 보유량을 넘지 않아야 한다.",
       },
       {
         id: "maturity-transformation",
-        role: "빨리 지급할 수 있는 부채와 더 늦게 돌아오는 자산의 시점을 연결합니다.",
+        role: "빨리 지급할 수 있는 부채와 더 늦게 돌아오는 자산의 시점을 연결한다.",
       },
       {
         id: "self-fulfilling-bank-run",
-        role: "다른 사람의 인출이 내 회수 가능성을 낮출 것이라는 예상이 인출을 더 부를 수 있습니다.",
+        role: "다른 사람의 인출이 내 회수 가능성을 낮출 것이라는 예상이 인출을 더 부를 수 있다.",
       },
       {
         id: "deposit-insurance",
-        role: "보호 약속을 신뢰하는 예금자의 손실 불안과 먼저 인출할 유인을 줄입니다.",
+        role: "보호 약속을 신뢰하는 예금자의 손실 불안과 먼저 인출할 유인을 줄인다.",
       },
       {
         id: "lender-of-last-resort",
-        role: "중앙은행이 조건을 갖춘 금융기관에 유동성을 제공해 지급 시차를 연결합니다.",
+        role: "중앙은행이 조건을 갖춘 금융기관에 유동성을 제공해 지급 시차를 연결한다.",
       },
     ],
     conceptExplanations: [
@@ -203683,91 +203683,91 @@ export const ARTICLE_LEARNING: Readonly<
         id: "bank-balance-sheet",
         sectionId: "balance-sheet",
         intuition:
-          "은행이 받을 자산과 갚을 부채를 같은 시점에 적고 차이를 자본으로 읽습니다.",
-        workedExample: "준비금 20+대출 80=예금 92+자본 8입니다.",
+          "같은 시점에 은행이 가진 자산과 갚을 부채를 적으면 차액이 자본이다.",
+        workedExample: "준비금 20+대출 80=예금 92+자본 8이다.",
         boundary:
-          "장부 자본 8은 별도 현금이 아닙니다. 규제자본의 공제·종류와 순자산·총자산을 구분합니다.",
+          "장부 자본 8은 별도 현금이 아니다. 규제자본의 공제·종류와 순자산·총자산을 구분한다.",
       },
       {
         id: "deposit-creation",
         sectionId: "deposit-creation",
-        intuition: "새 대출과 함께 은행의 지급 의무인 고객 예금을 적습니다.",
+        intuition: "은행이 새 대출을 적는 순간 고객에게 지급할 예금도 장부에 생긴다.",
         workedExample:
-          "대출 10 뒤 20+90=102+8, 송금 6과 원금 4 상환 뒤 14+86=92+8이며 B의 새 예금 6은 남습니다.",
+          "대출 10 뒤 20+90=102+8, 송금 6과 원금 4 상환 뒤 14+86=92+8이며 B의 새 예금 6은 남는다.",
         boundary:
-          "은행 자금 조달이 불필요하다는 뜻이 아닙니다. 원금 상환·이자·손실 인식·비은행 자산 매입을 따로 계산합니다.",
+          "은행 자금 조달이 불필요하다는 뜻이 아니다. 원금 상환·이자·손실 인식·비은행 자산 매입을 따로 계산한다.",
       },
       {
         id: "money-multiplier-ceiling",
         sectionId: "money-multiplier",
         intuition:
-          "고정 준비금과 양의 동일 준비율이라는 모형에서 필요한 준비금이 보유량을 넘지 않아야 합니다.",
-        workedExample: "R=20, r=0.2이면 rD≤R에서 D≤100, D/R≤5입니다.",
+          "고정 준비금과 양의 동일 준비율이라는 모형에서 필요한 준비금이 보유량을 넘지 않아야 한다.",
+        workedExample: "R=20, r=0.2이면 rD≤R에서 D≤100, D/R≤5이다.",
         boundary:
-          "특정 준비율이 모든 나라에 적용되거나 예금이 상한까지 자동 증가한다는 뜻이 아닙니다. r=0으로 나눌 수 없고 다른 대출 제약도 남습니다.",
+          "특정 준비율이 모든 나라에 적용되거나 예금이 상한까지 자동 증가한다는 뜻이 아니다. r=0으로 나눌 수 없고 다른 대출 제약도 남는다.",
       },
       {
         id: "maturity-transformation",
         sectionId: "maturity-transformation",
         intuition:
-          "빨리 지급할 수 있는 부채와 더 늦게 돌아오는 자산의 시점을 연결합니다.",
+          "빨리 지급할 수 있는 부채와 더 늦게 돌아오는 자산의 시점을 연결한다.",
         workedExample:
-          "준비금 14와 대출 86을 가진 은행도 예금 20 지급에는 오늘 쓸 돈 6이 부족합니다.",
+          "준비금 14와 대출 86을 가진 은행도 예금 20 지급에는 오늘 쓸 돈 6이 부족하다.",
         boundary:
-          "예금별 인출 조건과 조달 만기가 다릅니다. 동시에 인출하지 않을 것이라는 기대만으로 충분한 관리는 되지 않습니다.",
+          "예금별 인출 조건과 조달 만기가 다르다. 동시에 인출하지 않을 것이라는 기대만으로 충분한 관리는 되지 않는다.",
       },
       {
         id: "self-fulfilling-bank-run",
         sectionId: "bank-run",
         intuition:
-          "다른 사람의 인출이 내 회수 가능성을 낮출 것이라는 예상이 인출을 더 부를 수 있습니다.",
+          "다른 사람의 인출이 내 회수 가능성을 낮출 것이라는 예상이 인출을 더 부를 수 있다.",
         workedExample:
-          "장부가 10의 대출을 6에 팔아 20을 지급하면 준비금 0+대출 76=예금 72+자본 4입니다.",
+          "장부가 10의 대출을 6에 팔아 20을 지급하면 준비금 0+대출 76=예금 72+자본 4이다.",
         boundary:
-          "실제 자산 손실과 조정 문제가 함께 작동할 수 있습니다. 예금자별 잔액과 지급 절차 없이 인출 순서별 회수액을 계산할 수 없습니다.",
+          "실제 자산 손실과 조정 문제가 함께 작동할 수 있다. 예금자별 잔액과 지급 절차 없이 인출 순서별 회수액을 계산할 수 없다.",
       },
       {
         id: "deposit-insurance",
         sectionId: "safety-net",
         intuition:
-          "보호 약속을 신뢰하는 예금자의 손실 불안과 먼저 인출할 유인을 줄입니다.",
+          "보호 약속을 신뢰하는 예금자의 손실 불안과 먼저 인출할 유인을 줄인다.",
         workedExample:
-          "한국 일반 보호 예금 0.6억과 0.5억을 같은 금융기관에 보유하면 이자 생략 시 합계 1.1억 중 1억이 한도 안입니다.",
+          "한국 일반 보호 예금 0.6억과 0.5억을 같은 금융기관에 보유하면 이자 생략 시 합계 1.1억 중 1억이 한도 안이다.",
         boundary:
-          "보호 대상·기관 단위·소정의 이자·별도 보호 규정을 확인합니다. 한도 밖 금액과 지급 지연 우려가 남아 모든 인출 유인이 없어지지는 않습니다.",
+          "보호 대상·기관 단위·소정의 이자·별도 보호 규정을 확인한다. 한도 밖 금액과 지급 지연 우려가 남아 모든 인출 유인이 없어지지는 않는다.",
       },
       {
         id: "lender-of-last-resort",
         sectionId: "safety-net",
         intuition:
-          "중앙은행이 조건을 갖춘 금융기관에 유동성을 제공해 지급 시차를 연결합니다.",
+          "중앙은행이 조건을 갖춘 금융기관에 유동성을 제공해 지급 시차를 연결한다.",
         workedExample:
-          "원래 A은행이 손실 없이 준비금 6을 빌려 예금 20을 지급하면 대출 86=예금 72+차입 6+자본 8입니다.",
+          "원래 A은행이 손실 없이 준비금 6을 빌려 예금 20을 지급하면 대출 86=예금 72+차입 6+자본 8이다.",
         boundary:
-          "담보·할인율·금리·상환 능력 조건은 제도별로 다릅니다. 유동성 차입은 기존 손실을 없애지 않으며 차입금 상환 의무도 남습니다.",
+          "담보·할인율·금리·상환 능력 조건은 제도별로 다르다. 유동성 차입은 기존 손실을 없애지 않으며 차입금 상환 의무도 남는다.",
       },
     ],
     conceptStages: [
       {
         label: "01 같은 세 거래",
-        relation: "이름 없는 네 칸에서 빌리고 보내고 갚는 흐름을 그립니다.",
+        relation: "이름 없는 네 칸에서 빌리고 보내고 갚는 흐름을 그린다.",
         concepts: ["bank-balance-sheet", "deposit-creation"],
       },
       {
         label: "02 장부와 행동의 제약",
         relation:
-          "고정 준비금 모형과 실제 자금 조달·자본·대출 수요를 구분합니다.",
+          "고정 준비금 모형과 실제 자금 조달·자본·대출 수요를 구분한다.",
         concepts: ["money-multiplier-ceiling"],
       },
       {
         label: "03 지급 시점과 손실",
-        relation: "같은 6의 부족을 급매와 차입이라는 두 분기로 계산합니다.",
+        relation: "같은 6의 부족을 급매와 차입이라는 두 분기로 계산한다.",
         concepts: ["maturity-transformation", "self-fulfilling-bank-run"],
       },
       {
         label: "04 보호의 범위",
         relation:
-          "예금 손실 보호와 중앙은행 유동성을 각각의 조건으로 적용합니다.",
+          "예금 손실 보호와 중앙은행 유동성을 각각의 조건으로 적용한다.",
         concepts: ["deposit-insurance", "lender-of-last-resort"],
       },
     ],
@@ -203777,11 +203777,11 @@ export const ARTICLE_LEARNING: Readonly<
         sectionId: "balance-sheet",
         requiredConcepts: ["bank-balance-sheet"],
         question:
-          "A은행의 20+80=92+8에서 네 수가 가리키는 것을 쓰고, 예금자의 자산이 은행에는 왜 부채인지 설명하세요.",
+          "A은행의 20+80=92+8에서 네 수가 가리키는 것을 쓰고, 예금자의 자산이 은행에는 왜 부채인지 설명해 보자.",
         answerChecklist: [
-          "20은 은행 간 지급에 쓸 준비금이고 80은 받을 대출입니다.",
-          "92는 고객에게 갚을 예금이고 8은 장부 자본입니다.",
-          "같은 청구권을 예금자는 받을 권리로, 은행은 갚을 의무로 기록합니다.",
+          "20은 은행 간 지급에 쓸 준비금이고 80은 받을 대출이다.",
+          "92는 고객에게 갚을 예금이고 8은 장부 자본이다.",
+          "같은 청구권을 예금자는 받을 권리로, 은행은 갚을 의무로 기록한다.",
         ],
       },
       {
@@ -203789,11 +203789,11 @@ export const ARTICLE_LEARNING: Readonly<
         sectionId: "deposit-creation",
         requiredConcepts: ["deposit-creation", "bank-balance-sheet"],
         question:
-          "10억 원 대출 직후 A은행과 차주의 장부를 쓰세요. 무엇이 늘었고 무엇이 그대로인가요?",
+          "10억 원 대출 직후 A은행과 차주의 장부를 적어 보자. 무엇이 늘었고 무엇이 그대로일까?",
         answerChecklist: [
-          "대출은 80→90, 예금은 92→102로 늘어납니다.",
-          "준비금 20과 장부 자본 8은 모형에서 그대로입니다.",
-          "차주에게 예금 10과 갚을 빚 10이 함께 생깁니다.",
+          "대출은 80→90, 예금은 92→102로 늘어난다.",
+          "준비금 20과 장부 자본 8은 모형에서 그대로다.",
+          "차주에게 예금 10과 갚을 빚 10이 함께 생긴다.",
         ],
       },
       {
@@ -203801,11 +203801,11 @@ export const ARTICLE_LEARNING: Readonly<
         sectionId: "transfer-repayment",
         requiredConcepts: ["deposit-creation", "bank-balance-sheet"],
         question:
-          "차주가 B은행으로 6을 보낸 뒤 A은행에서 원금 4를 갚습니다. 두 은행의 예금 증감 합과 A은행의 최종 네 칸을 구하세요.",
+          "차주가 B은행으로 6을 보낸 뒤 A은행에서 원금 4를 갚는다. 두 은행의 예금 증감 합과 A은행의 최종 네 칸을 구해 보자.",
         answerChecklist: [
-          "송금만으로 전체 예금은 줄지 않고 새 예금 10이 4와 6으로 나뉩니다.",
-          "원금 상환 뒤 전체 예금의 순증가는 6입니다.",
-          "A은행은 준비금 14, 대출 86, 예금 92, 자본 8입니다.",
+          "송금만으로 전체 예금은 줄지 않고 새 예금 10이 4와 6으로 나뉜다.",
+          "원금 상환 뒤 전체 예금의 순증가는 6이다.",
+          "A은행은 준비금 14, 대출 86, 예금 92, 자본 8이다.",
         ],
       },
       {
@@ -203813,11 +203813,11 @@ export const ARTICLE_LEARNING: Readonly<
         sectionId: "money-multiplier",
         requiredConcepts: ["money-multiplier-ceiling"],
         question:
-          "고정 준비금 20, 준비율 0.2의 별도 모형에서 예금 상한을 구하고, 준비율 0이면 같은 나눗셈을 할 수 있는지 설명하세요.",
+          "고정 준비금 20, 준비율 0.2의 별도 모형에서 예금 상한을 구하고, 준비율 0이면 같은 나눗셈을 할 수 있는지 설명해 보자.",
         answerChecklist: [
-          "0.2D≤20이므로 D≤100이며 D/R≤5입니다.",
-          "양의 준비율과 고정 준비금 등 가정이 필요합니다.",
-          "준비율 0에서는 이 식으로 유한 상한을 정하지 못하며 무한 대출을 뜻하지 않습니다.",
+          "0.2D≤20이므로 D≤100이며 D/R≤5이다.",
+          "양의 준비율과 고정 준비금 등 가정이 필요하다.",
+          "준비율 0에서는 이 식으로 유한 상한을 정하지 못하며 무한 대출을 뜻하지 않는다.",
         ],
       },
       {
@@ -203828,11 +203828,11 @@ export const ARTICLE_LEARNING: Readonly<
           "self-fulfilling-bank-run",
         ],
         question:
-          "상환까지 끝난 A은행이 예금 20의 인출 요구를 받으면 무엇이 6만큼 부족한가요? 자본 8이 이 빈칸을 바로 채우나요?",
+          "상환까지 끝난 A은행이 예금 20의 인출 요구를 받으면 무엇이 6만큼 부족할까? 자본 8이 이 빈칸을 바로 채울까?",
         answerChecklist: [
-          "오늘 쓸 준비금 14에 비해 지급 요구가 20이어서 6이 부족합니다.",
-          "장부 자본은 자산과 부채의 차액이며 따로 보관한 현금이 아닙니다.",
-          "나중에 받을 대출과 오늘 지급할 예금 사이의 시차가 유동성 위험을 만듭니다.",
+          "오늘 쓸 준비금 14에 비해 지급 요구가 20이어서 6이 부족하다.",
+          "장부 자본은 자산과 부채의 차액이며 따로 보관한 현금이 아니다.",
+          "나중에 받을 대출과 오늘 지급할 예금 사이의 시차가 유동성 위험을 만든다.",
         ],
       },
       {
@@ -203840,11 +203840,11 @@ export const ARTICLE_LEARNING: Readonly<
         sectionId: "safety-net",
         requiredConcepts: ["deposit-insurance", "lender-of-last-resort"],
         question:
-          "예금보험과 중앙은행의 유동성 대출이 각각 어떤 문제를 줄이는지 같은 은행 사례로 설명하세요.",
+          "예금보험과 중앙은행의 유동성 대출이 각각 어떤 문제를 줄이는지 같은 은행 사례로 설명해 보자.",
         answerChecklist: [
-          "보험은 보호 대상 예금자가 최종 손실을 걱정하며 먼저 인출할 유인을 줄입니다.",
-          "유동성 대출은 조건을 갖춘 은행에 오늘 지급할 준비금 6을 빌려줄 수 있습니다.",
-          "한도·지급 시점·담보·상환 능력 조건이 남으며 둘 다 모든 손실을 없애지 않습니다.",
+          "보험은 보호 대상 예금자가 최종 손실을 걱정하며 먼저 인출할 유인을 줄인다.",
+          "유동성 대출은 조건을 갖춘 은행에 오늘 지급할 준비금 6을 빌려줄 수 있다.",
+          "한도·지급 시점·담보·상환 능력 조건이 남으며 둘 다 모든 손실을 없애지 않는다.",
         ],
       },
       {
@@ -203852,12 +203852,12 @@ export const ARTICLE_LEARNING: Readonly<
         sectionId: "loss-interest",
         requiredConcepts: ["bank-balance-sheet", "deposit-creation"],
         question:
-          "11절의 원금 상환·추가 손실 3 인식·이자 1 수취를 각각 별도 분기로 계산하세요. 대출 잔액 감소가 항상 예금 감소와 같은가요?",
+          "11절의 원금 상환·추가 손실 3 인식·이자 1 수취를 각각 별도 분기로 계산해 보자. 대출 잔액 감소가 항상 예금 감소와 같을까?",
         answerChecklist: [
-          "원금 4 상환은 대출과 예금을 함께 4 줄입니다.",
-          "미반영 손실 3을 인식하면 순대출 86→83, 자본 8→5이며 예금 92는 그대로입니다.",
-          "미수이자 없는 단순 현금 기준의 이자 1은 예금 92→91, 이익 누적 자본 8→9이고 원금은 그대로입니다.",
-          "이미 충당금을 쌓은 부분의 제각과 추가 비용 인식을 중복 계산하지 않습니다.",
+          "원금 4 상환은 대출과 예금을 함께 4 줄인다.",
+          "미반영 손실 3을 인식하면 순대출 86→83, 자본 8→5이며 예금 92는 그대로다.",
+          "미수이자 없는 단순 현금 기준의 이자 1은 예금 92→91, 이익 누적 자본 8→9이고 원금은 그대로다.",
+          "이미 충당금을 쌓은 부분의 제각과 추가 비용 인식을 중복 계산하지 않는다.",
         ],
       },
       {
@@ -203869,12 +203869,12 @@ export const ARTICLE_LEARNING: Readonly<
           "bank-balance-sheet",
         ],
         question:
-          "16절처럼 장부가 10인 대출을 6에 팔고 예금 20을 지급한 뒤 장부를 구하세요. 급매를 피하는 6의 담보 차입 분기와 비교하세요.",
+          "16절처럼 장부가 10인 대출을 6에 팔고 예금 20을 지급한 뒤 장부를 구해 보자. 급매를 피하는 6의 담보 차입 분기와 비교해 보자.",
         answerChecklist: [
-          "매각 손실 4를 반영한 뒤 자산은 준비금 20과 대출 76, 예금 92와 자본 4입니다.",
-          "인출 뒤 준비금 0, 대출 76, 예금 72, 자본 4로 맞습니다.",
-          "손실 없이 6을 차입해 지급하면 준비금 0, 대출 86, 예금 72, 차입금 6, 자본 8입니다.",
-          "불안에 따른 인출과 실제 자산 손실은 함께 작동할 수 있습니다.",
+          "매각 손실 4를 반영한 뒤 자산은 준비금 20과 대출 76, 예금 92와 자본 4이다.",
+          "인출 뒤 준비금 0, 대출 76, 예금 72, 자본 4로 맞는다.",
+          "손실 없이 6을 차입해 지급하면 준비금 0, 대출 86, 예금 72, 차입금 6, 자본 8이다.",
+          "불안에 따른 인출과 실제 자산 손실은 함께 작동할 수 있다.",
         ],
       },
       {
@@ -203882,11 +203882,11 @@ export const ARTICLE_LEARNING: Readonly<
         sectionId: "other-creation",
         requiredConcepts: ["deposit-creation", "money-multiplier-ceiling"],
         question:
-          "12·14절을 이용해 대출이 늘지 않아도 예금이 늘 수 있는 거래와, 준비금이 늘어도 예금이 자동으로 늘지 않는 거래를 각각 쓰세요.",
+          "12·14절을 이용해 대출이 늘지 않아도 예금이 늘 수 있는 거래와, 준비금이 늘어도 예금이 자동으로 늘지 않는 거래를 각각 적어 보자.",
         answerChecklist: [
-          "은행이 비은행 고객의 채권 6을 사고 그 계좌에 지급하면 채권과 예금이 함께 6 늘 수 있습니다.",
-          "중앙은행이 은행 보유 채권을 매입하면 은행의 채권과 준비금이 교환되고 고객 예금은 직접 바뀌지 않습니다.",
-          "상대방과 거래 대상을 확인해야 하며 준비금만으로 대출 수요·위험·수익성이 결정되지는 않습니다.",
+          "은행이 비은행 고객의 채권 6을 사고 그 계좌에 지급하면 채권과 예금이 함께 6 늘 수 있다.",
+          "중앙은행이 은행 보유 채권을 매입하면 은행의 채권과 준비금이 교환되고 고객 예금은 직접 바뀌지 않는다.",
+          "상대방과 거래 대상을 확인해야 하며 준비금만으로 대출 수요·위험·수익성이 결정되지는 않는다.",
         ],
       },
       {
@@ -203894,12 +203894,12 @@ export const ARTICLE_LEARNING: Readonly<
         sectionId: "korea",
         requiredConcepts: ["deposit-insurance", "bank-balance-sheet"],
         question:
-          "18절의 일반 보호 예금 0.6억과 0.5억이 같은 은행에 있을 때와 서로 다른 은행에 있을 때 한도를 적용하세요. 보험이 위험 심사를 약하게 할 수도 있는 이유는 무엇인가요?",
+          "18절의 일반 보호 예금 0.6억과 0.5억이 같은 은행에 있을 때와 서로 다른 은행에 있을 때 한도를 적용해 보자. 보험이 위험 심사를 약하게 할 수도 있는 이유는 무엇일까?",
         answerChecklist: [
-          "소정의 이자를 제외한 계산에서 같은 은행이면 합계 1.1억 중 1억이 한도 안입니다.",
-          "서로 다른 금융기관이면 각각 0.6억과 0.5억이 각 한도 안입니다.",
-          "법적 금융기관 단위와 보호 상품 여부를 확인하며 계좌 수만 세지 않습니다.",
-          "손실을 덜 걱정하면 예금자의 위험 감시가 약해질 수 있어 자본·유동성 감독과 보험료·정리 제도가 함께 필요합니다.",
+          "소정의 이자를 제외한 계산에서 같은 은행이면 합계 1.1억 중 1억이 한도 안이다.",
+          "서로 다른 금융기관이면 각각 0.6억과 0.5억이 각 한도 안이다.",
+          "법적 금융기관 단위와 보호 상품 여부를 확인하며 계좌 수만 세지 않는다.",
+          "손실을 덜 걱정하면 예금자의 위험 감시가 약해질 수 있어 자본·유동성 감독과 보험료·정리 제도가 함께 필요하다.",
         ],
       },
     ],
@@ -203911,13 +203911,13 @@ export const ARTICLE_LEARNING: Readonly<
         problem:
           "대출 직후 장부와 다른 은행으로 지급한 뒤 장부를 연결하는 문제",
         contribution:
-          "인쇄 16·19쪽의 부문별 장부를 같은 10·6의 거래에 적용합니다.",
+          "인쇄 16·19쪽의 부문별 장부를 같은 10·6의 거래에 적용한다.",
         assumptions:
-          "영국의 2014년 설명 자료이며 막대는 실제 통계가 아닌 개념도입니다.",
+          "영국의 2014년 설명 자료이며 막대는 실제 통계가 아닌 개념도이다.",
         evidenceScope:
-          "원문 Figure 1·2의 세 부문과 두 은행을 실제 PDF 화면에서 읽었습니다. 숫자와 이후 상환 4는 이 글의 가정입니다.",
+          "원문 Figure 1·2의 세 부문과 두 은행을 실제 PDF 화면에서 읽었다. 숫자와 이후 상환 4는 이 글의 가정이다.",
         notClaim:
-          "예금 창조가 은행 자금 조달과 위험 관리를 없애거나 모든 국가의 결제 시점을 정하지 않습니다.",
+          "예금 창조가 은행 자금 조달과 위험 관리를 없애거나 모든 국가의 결제 시점을 정하지 않는다.",
       },
       {
         title: "BIS · Unpacking international banks’ deposit funding",
@@ -203925,13 +203925,13 @@ export const ARTICLE_LEARNING: Readonly<
         sectionId: "other-creation",
         problem: "대출 변화만으로 예금과 국제 은행 자금 변화를 해석하는 오류",
         contribution:
-          "거래 상대방·중앙은행 매입·자산 매입과 부채 상품 교체를 장부로 구분합니다.",
+          "거래 상대방·중앙은행 매입·자산 매입과 부채 상품 교체를 장부로 구분한다.",
         assumptions:
-          "은행·비금융·비은행 금융·중앙은행의 닫힌 부문 모형과 통계 정의를 확인합니다.",
+          "은행·비금융·비은행 금융·중앙은행의 닫힌 부문 모형과 통계 정의를 확인한다.",
         evidenceScope:
-          "공식 본문 Graph 1과 넓은 deposit funding의 정의를 본문의 별도 6 거래에 적용합니다.",
+          "공식 본문 Graph 1과 넓은 deposit funding의 정의를 본문의 별도 6 거래에 적용한다.",
         notClaim:
-          "그 자료의 repo·은행 간 자금까지 포함한 통계를 고객 통장 잔액과 같게 취급하지 않습니다.",
+          "그 자료의 repo·은행 간 자금까지 포함한 통계를 고객 통장 잔액과 같게 취급하지 않는다.",
       },
       {
         title: "Bank of England · Bank capital and liquidity",
@@ -203939,12 +203939,12 @@ export const ARTICLE_LEARNING: Readonly<
         sectionId: "safety-net",
         problem: "오늘 지급할 자산과 손실을 흡수하는 자본을 구분하는 문제",
         contribution:
-          "자본·유동성 위험과 공적 안전장치의 유인 문제를 설명합니다.",
-        assumptions: "실제 자산 평가·조달·규제 조건과 장부 자본을 구분합니다.",
+          "자본·유동성 위험과 공적 안전장치의 유인 문제를 설명한다.",
+        assumptions: "실제 자산 평가·조달·규제 조건과 장부 자본을 구분한다.",
         evidenceScope:
-          "공식 2013년 설명의 범위를 같은 A은행의 급매·차입 분기로 계산합니다.",
+          "공식 2013년 설명의 범위를 같은 A은행의 급매·차입 분기로 계산한다.",
         notClaim:
-          "보험과 유동성 공급이 모든 인출이나 자산 손실을 없애지는 않습니다.",
+          "보험과 유동성 공급이 모든 인출이나 자산 손실을 없애지는 않는다.",
       },
       {
         title: "IFRS Interpretations Committee · November 2018",
@@ -203952,24 +203952,24 @@ export const ARTICLE_LEARNING: Readonly<
         sectionId: "loss-interest",
         problem: "대출 회수와 손실충당금 조정을 중복 계산하는 문제",
         contribution:
-          "IFRS 9 5.5.8의 손익 반영과 총장부가·손실충당금 정의를 적용합니다.",
-        assumptions: "추가 미반영 손실과 이미 반영한 충당금을 구분합니다.",
+          "IFRS 9 5.5.8의 손익 반영과 총장부가·손실충당금 정의를 적용한다.",
+        assumptions: "추가 미반영 손실과 이미 반영한 충당금을 구분한다.",
         evidenceScope:
-          "공식 공개 해석 자료와 ITG의 제각 논의에 따라 손실 3과 상환 4를 별도로 계산합니다.",
+          "공식 공개 해석 자료와 ITG의 제각 논의에 따라 손실 3과 상환 4를 별도로 계산한다.",
         notClaim:
-          "이 글의 현금 기준 이자 모형이 실제 은행의 발생주의 원장 전체는 아닙니다.",
+          "이 글의 현금 기준 이자 모형이 실제 은행의 발생주의 원장 전체는 아니다.",
       },
       {
         title: "BCBS · Report on the 2023 banking turmoil",
         href: "https://www.bis.org/publications/report-2023-banking-turmoil.pdf",
         sectionId: "bank-run",
         problem: "인출과 실제 은행 취약성이 함께 신뢰 위기로 이어지는 문제",
-        contribution: "다른 원인의 은행 사건과 감독·공적 대응을 검토합니다.",
-        assumptions: "2023년 사건 분석과 본문의 가정 할인율을 분리합니다.",
+        contribution: "다른 원인의 은행 사건과 감독·공적 대응을 검토한다.",
+        assumptions: "2023년 사건 분석과 본문의 가정 할인율을 분리한다.",
         evidenceScope:
-          "사건의 복합 원인이라는 범위를 사용하며 40% 할인은 본문 계산용입니다.",
+          "사건의 복합 원인이라는 범위를 사용하며 40% 할인은 본문 계산용이다.",
         notClaim:
-          "모든 뱅크런이 건전한 은행에 대한 오해이거나 특정 고객의 회수액이 정해졌다고 주장하지 않습니다.",
+          "모든 뱅크런이 건전한 은행에 대한 오해이거나 특정 고객의 회수액이 정해졌다고 주장하지 않는다.",
       },
       {
         title: "Federal Reserve · Reserve Requirements",
@@ -203977,12 +203977,12 @@ export const ARTICLE_LEARNING: Readonly<
         sectionId: "money-multiplier",
         problem: "1/r을 모든 제도의 대출 배수로 적용하는 문제",
         contribution:
-          "2020년 3월 26일부터 0%인 지급준비율을 공식 표로 확인합니다.",
+          "2020년 3월 26일부터 0%인 지급준비율을 공식 표로 확인한다.",
         assumptions:
-          "2026년 10월 4일 공식 안내를 확인했고 본문의 r=0.2는 별도 가정입니다.",
-        evidenceScope: "0으로 나눌 수 없다는 산술과 제도 경계를 연결합니다.",
+          "2026년 10월 4일 공식 안내를 확인했고 본문의 r=0.2는 별도 가정이다.",
+        evidenceScope: "0으로 나눌 수 없다는 산술과 제도 경계를 연결한다.",
         notClaim:
-          "법정 비율이 0이어도 지급용 준비금·자본·유동성 관리가 필요합니다.",
+          "법정 비율이 0이어도 지급용 준비금·자본·유동성 관리가 필요하다.",
       },
       {
         title: "금융위원회 · 예금보호한도 상향 주요 QA",
@@ -203990,63 +203990,63 @@ export const ARTICLE_LEARNING: Readonly<
         sectionId: "korea",
         problem: "계좌별 잔액과 법적 금융기관별 보호 한도를 혼동하는 문제",
         contribution:
-          "대상 상품·기관 단위·원금과 소정의 이자 및 별도 한도를 구분합니다.",
+          "대상 상품·기관 단위·원금과 소정의 이자 및 별도 한도를 구분한다.",
         assumptions:
-          "2025년 9월 1일 시행과 2026년 10월 4일 확인 시점을 명시합니다.",
+          "2025년 9월 1일 시행과 2026년 10월 4일 확인 시점을 명시한다.",
         evidenceScope:
-          "공식 QA의 일반 예금 조건을 0.6억과 0.5억의 가정에 적용합니다.",
+          "공식 QA의 일반 예금 조건을 0.6억과 0.5억의 가정에 적용한다.",
         notClaim:
-          "모든 금융상품을 보호하거나 한도 밖 금액이 반드시 전액 손실이라는 뜻은 아닙니다.",
+          "모든 금융상품을 보호하거나 한도 밖 금액이 반드시 전액 손실이라는 뜻은 아니다.",
       },
     ],
   },
   "banking/central-bank-and-policy-transmission": {
     entryNote:
-      "오늘 6억 원이 부족한 A은행과 여유가 있는 B은행에서 시작합니다. 거래 조건을 먼저 비교한 뒤 정책 목표·관리금리·시장금리의 이름을 붙입니다.",
+      "오늘 6억 원이 부족한 A은행과 여유가 있는 B은행이 어떤 거래를 할 수 있는지 비교한다. 그 뒤 정책 목표와 관리금리, 시장금리가 각각 어느 숫자를 가리키는지 살펴본다.",
     coreIdea:
-      "중앙은행이 제시하는 실제 거래 조건과 자금 공급은 시장의 선택에 영향을 줍니다. 그 결과와 미래 경로에 대한 기대가 장기금리·계약·지출로 이어지며, 각 연결에는 접근 자격·비용·위험·제도 조건이 붙습니다.",
+      "중앙은행이 어떤 조건으로 거래하고 자금을 공급하느냐에 따라 시장의 선택이 달라진다. 거래 결과와 미래 금리에 대한 예상은 장기금리와 계약, 지출에 영향을 준다. 각 거래에는 접근 자격과 비용, 위험, 제도상의 조건이 따른다.",
     assumedKnowledge: [
       {
         id: "bank-balance-sheet",
-        role: "같은 자산·부채를 중앙은행과 거래 은행에 대응시킵니다.",
+        role: "중앙은행과 거래 은행이 같은 거래를 각각 자산과 부채에 어떻게 적는지 확인한다.",
       },
       {
         id: "deposit-creation",
-        role: "은행/비은행의 자산 매입과 대출이 예금에 미치는 직접 변화를 구별합니다.",
+        role: "은행과 비은행의 자산을 살 때, 대출을 내줄 때 고객 예금이 직접 어떻게 변하는지 비교한다.",
       },
       {
         id: "discount-factor",
-        role: "차입 비용과 예상 현금흐름이 설비 투자 판단에 닿는 경로를 연결합니다.",
+        role: "차입 비용과 예상 현금흐름이 달라지면 공장의 설비 투자 판단도 바뀔 수 있다.",
       },
     ],
     introducedHere: [
       {
         id: "central-bank-balance-sheet",
-        role: "중앙은행의 자산과 부채를 거래 상대의 장부에 대응시켜 전체 준비금 변화를 확인합니다.",
+        role: "중앙은행과 거래 상대의 장부를 나란히 두고 자산과 부채를 대조하면 전체 준비금의 변화를 알 수 있다.",
       },
       {
         id: "policy-rate",
-        role: "정책 목표, 중앙은행이 제시하는 관리금리, 실제 시장금리를 나눠 읽습니다.",
+        role: "정책 목표와 중앙은행이 제시한 관리금리, 시장에서 거래된 금리를 따로 읽는다.",
       },
       {
         id: "rate-corridor",
-        role: "돈을 맡기거나 빌릴 다른 선택의 조건이 협상 범위에 영향을 줍니다.",
+        role: "돈을 맡기거나 빌릴 다른 선택의 조건이 협상 범위에 영향을 준다.",
       },
       {
         id: "open-market-operation",
-        role: "증권 거래 등으로 준비금과 시장 여건을 조절하며 공급·흡수 방향과 만기를 함께 읽습니다.",
+        role: "증권 거래 등으로 준비금과 시장 여건을 조절하며 공급·흡수 방향과 만기를 함께 읽는다.",
       },
       {
         id: "expectations-hypothesis-of-rates",
-        role: "현재 하루 금리보다 미래 단기금리 경로 전체와 장기 보유에 대한 프리미엄을 함께 봅니다.",
+        role: "현재 하루 금리보다 미래 단기금리 경로 전체와 장기 보유에 대한 프리미엄을 함께 본다.",
       },
       {
         id: "monetary-transmission",
-        role: "거래 조건이 미래 예상·자산가격·계약·지출·물가에 닿는 경로를 각각 추적합니다.",
+        role: "거래 조건이 미래 예상·자산가격·계약·지출·물가에 닿는 경로를 각각 추적한다.",
       },
       {
         id: "quantitative-easing",
-        role: "장기 자산 매입 등을 통해 위험의 보유 주체·기대·시장 기능과 금융 조건에 영향을 줍니다.",
+        role: "장기 자산 매입 등을 통해 위험의 보유 주체·기대·시장 기능과 금융 조건에 영향을 준다.",
       },
     ],
     conceptExplanations: [
@@ -204054,101 +204054,101 @@ export const ARTICLE_LEARNING: Readonly<
         id: "central-bank-balance-sheet",
         sectionId: "cb-balance-sheet",
         intuition:
-          "중앙은행의 자산과 부채를 거래 상대의 장부에 대응시켜 전체 준비금 변화를 확인합니다.",
+          "중앙은행과 거래 상대의 장부를 나란히 두고 자산과 부채를 대조하면 전체 준비금의 변화를 알 수 있다.",
         workedExample:
-          "중앙은행 대출 6은 중앙은행의 대출 자산·준비금 부채와 A의 준비금 자산·차입 부채를 각각 6 늘립니다.",
+          "중앙은행 대출 6은 중앙은행의 대출 자산·준비금 부채와 A의 준비금 자산·차입 부채를 각각 6 늘린다.",
         boundary:
-          "은행 간 대출은 준비금 위치만 바꿉니다. 자기 통화 발행 권한이 손실·담보·법·물가의 제약을 없애지는 않습니다.",
+          "은행 간 대출은 준비금 위치만 바꾼다. 자기 통화 발행 권한이 손실·담보·법·물가의 제약을 없애지는 않는다.",
       },
       {
         id: "policy-rate",
         sectionId: "rate-setting",
         intuition:
-          "정책 목표, 중앙은행이 제시하는 관리금리, 실제 시장금리를 나눠 읽습니다.",
+          "정책 목표와 중앙은행이 제시한 관리금리, 시장에서 거래된 금리를 따로 읽는다.",
         workedExample:
-          "가정한 4% 예치·5% 차입 조건 아래 두 은행이 4.6%로 거래하면 6억 원 하루 이자는 약 75,616원입니다.",
+          "가정한 4% 예치·5% 차입 조건 아래 두 은행이 4.6%로 거래하면 6억 원 하루 이자는 약 75,616원이다.",
         boundary:
-          "국가별로 목표 시장금리·목표 범위·관리금리의 관계가 다릅니다. 발표 숫자가 모든 대출 계약의 금리는 아닙니다.",
+          "국가별로 목표 시장금리·목표 범위·관리금리의 관계가 다르다. 발표 숫자가 모든 대출 계약의 금리는 아니다.",
       },
       {
         id: "rate-corridor",
         sectionId: "rate-setting",
         intuition:
-          "돈을 맡기거나 빌릴 다른 선택의 조건이 협상 범위에 영향을 줍니다.",
+          "돈을 맡기거나 빌릴 다른 선택의 조건이 협상 범위에 영향을 준다.",
         workedExample:
-          "같은 접근 자격·기간·비용이면 4% 예치 대안과 5% 차입 대안 사이에서 협상합니다.",
+          "같은 접근 자격·기간·비용이면 4% 예치 대안과 5% 차입 대안 사이에서 협상한다.",
         boundary:
-          "비은행은 4%에 접근하지 못할 수 있고 은행 비용이 0.15%포인트라면 3.83% 거래도 가능합니다. 담보·이용 시간·낙인 때문에 엄격한 상하한이 아닐 수 있습니다.",
+          "비은행은 4%에 접근하지 못할 수 있고 은행 비용이 0.15%포인트라면 3.83% 거래도 가능하다. 담보·이용 시간·낙인 때문에 엄격한 상하한이 아닐 수 있다.",
       },
       {
         id: "open-market-operation",
         sectionId: "operation-procedure",
         intuition:
-          "증권 거래 등으로 준비금과 시장 여건을 조절하며 공급·흡수 방향과 만기를 함께 읽습니다.",
+          "증권 거래 등으로 준비금과 시장 여건을 조절하며 공급·흡수 방향과 만기를 함께 읽는다.",
         workedExample:
-          "RP매입은 중앙은행 관점에서 오늘 준비금을 공급하고 만기에 회수하는 방향입니다. 한국은 2025년 7월 양방향 운영으로 개편했습니다.",
+          "RP매입은 중앙은행 관점에서 오늘 준비금을 공급하고 만기에 회수하는 방향이다. 한국은 2025년 7월 양방향 운영으로 개편했다.",
         boundary:
-          "충분한 준비금 체계에서는 부리 금리 등이 중요합니다. 준비금이 많다는 사실만으로 매일 모두 흡수해야 하거나 정책 기조가 완화라고 결론 내리지 않습니다.",
+          "충분한 준비금 체계에서는 부리 금리 등이 중요하다. 준비금이 많다는 사실만으로 매일 모두 흡수해야 하거나 정책 기조가 완화라고 결론 내리지 않는다.",
       },
       {
         id: "expectations-hypothesis-of-rates",
         sectionId: "transmission",
         intuition:
-          "현재 하루 금리보다 미래 단기금리 경로 전체와 장기 보유에 대한 프리미엄을 함께 봅니다.",
+          "현재 하루 금리보다 미래 단기금리 경로 전체와 장기 보유에 대한 프리미엄을 함께 본다.",
         workedExample:
-          "세 1년 구간의 예상 평균 4.5%·4%·3.5%와 0.3%포인트는 4.3%입니다. 새 경로 4.75%·3.5%·3%는 같은 프리미엄에서 4.05%입니다.",
+          "세 1년 구간의 예상 평균 4.5%·4%·3.5%와 0.3%포인트는 4.3%이다. 새 경로 4.75%·3.5%·3%는 같은 프리미엄에서 4.05%이다.",
         boundary:
-          "선형 근사와 확정 복리 계산을 구별합니다. 불확실한 차환의 기대 수익 차이는 무위험 차익이 아니며 기간 프리미엄은 음수일 수도 있는 모형 추정값입니다.",
+          "선형 근사와 확정 복리 계산을 구별한다. 불확실한 차환의 기대 수익 차이는 무위험 차익이 아니며 기간 프리미엄은 음수일 수도 있는 모형 추정값이다.",
         proofIdea:
-          "미래 금리가 확정된 경우 누적액의 곱에서 동일 연복리 수익률을 구합니다. 실제 미래 금리가 불확실하면 차환의 위험과 모형별 프리미엄이 남으므로 단순 기대 평균 등식을 무차익만으로 증명하지 않습니다.",
+          "미래 금리가 확정된 경우 누적액의 곱에서 동일 연복리 수익률을 구한다. 실제 미래 금리가 불확실하면 차환의 위험과 모형별 프리미엄이 남으므로 단순 기대 평균 등식을 무차익만으로 증명하지 않는다.",
         counterexample:
-          "첫 1년 예상은 4.75%로 높아져도 이후 예상이 3.5%·3%로 내려가면 같은 프리미엄의 장기 근사는 4.3%에서 4.05%로 낮아집니다.",
+          "첫 1년 예상은 4.75%로 높아져도 이후 예상이 3.5%·3%로 내려가면 같은 프리미엄의 장기 근사는 4.3%에서 4.05%로 낮아진다.",
       },
       {
         id: "monetary-transmission",
         sectionId: "transmission-lag",
         intuition:
-          "거래 조건이 미래 예상·자산가격·계약·지출·물가에 닿는 경로를 각각 추적합니다.",
+          "거래 조건이 미래 예상·자산가격·계약·지출·물가에 닿는 경로를 각각 추적한다.",
         workedExample:
-          "잔액 10억 원의 전액 재조정 대출에서 6%→6.25%는 연간 이자 250만원 증가입니다. 기존 고정 계약은 즉시 바뀌지 않을 수 있습니다.",
+          "잔액 10억 원의 전액 재조정 대출에서 6%→6.25%는 연간 이자 250만원 증가이다. 기존 고정 계약은 즉시 바뀌지 않을 수 있다.",
         boundary:
-          "기대와 환율은 뉴스에 빠르게 움직일 수 있고 실제 생산·가격 조정은 계약과 경제 상태에 달립니다. 모든 국가에 고정된 시차·크기·환율 방향을 적용하지 않습니다.",
+          "기대와 환율은 뉴스에 빠르게 움직일 수 있고 실제 생산·가격 조정은 계약과 경제 상태에 달린다. 모든 국가에 고정된 시차·크기·환율 방향을 적용하지 않는다.",
       },
       {
         id: "quantitative-easing",
         sectionId: "balance-sheet-policy",
         intuition:
-          "장기 자산 매입 등을 통해 위험의 보유 주체·기대·시장 기능과 금융 조건에 영향을 줍니다.",
+          "장기 자산 매입 등을 통해 위험의 보유 주체·기대·시장 기능과 금융 조건에 영향을 준다.",
         workedExample:
-          "은행 보유 채권 6 매입은 은행 자산을 교체합니다. 비은행 고객에게서 은행을 통해 매입하면 준비금과 고객 예금이 함께 6 늘 수 있습니다.",
+          "은행 보유 채권 6 매입은 은행 자산을 교체한다. 비은행 고객에게서 은행을 통해 매입하면 준비금과 고객 예금이 함께 6 늘 수 있다.",
         boundary:
-          "신규 대출 수요 없이도 예금이 직접 생길 수 있습니다. 준비금 증가를 대출·지출·순재산 증가로 환산하지 않으며 모든 자산 매입이 같은 목적의 QE인 것은 아닙니다.",
+          "신규 대출 수요 없이도 예금이 직접 생길 수 있다. 준비금 증가를 대출·지출·순재산 증가로 환산하지 않으며 모든 자산 매입이 같은 목적의 QE인 것은 아니다.",
       },
     ],
     conceptStages: [
       {
         label: "01 같은 부족분",
-        relation: "6을 누가 빌려주었는지에 따라 전체 준비금 변화를 나눕니다.",
+        relation: "6을 누가 빌려주었는지에 따라 전체 준비금 변화를 나눈다.",
         concepts: ["central-bank-balance-sheet"],
       },
       {
         label: "02 다른 거래 선택",
-        relation: "목표와 관리금리, 실제 협상 결과의 차이를 봅니다.",
+        relation: "목표와 관리금리, 실제 협상 결과의 차이를 본다.",
         concepts: ["policy-rate", "rate-corridor"],
       },
       {
         label: "03 운영",
-        relation: "접근 조건과 준비금 수요에 따라 공급·흡수 방향을 판단합니다.",
+        relation: "접근 조건과 준비금 수요에 따라 공급·흡수 방향을 판단한다.",
         concepts: ["open-market-operation", "rate-corridor"],
       },
       {
         label: "04 미래와 계약",
-        relation: "같은 인상을 예상 경로와 공장 이자·투자로 이어 갑니다.",
+        relation: "같은 인상을 예상 경로와 공장 이자·투자로 이어 간다.",
         concepts: ["expectations-hypothesis-of-rates", "monetary-transmission"],
       },
       {
         label: "05 자산 매입",
-        relation: "거래 상대에 따른 예금 변화와 정책 목적을 구별합니다.",
+        relation: "거래 상대에 따른 예금 변화와 정책 목적을 구별한다.",
         concepts: ["quantitative-easing", "central-bank-balance-sheet"],
       },
     ],
@@ -204158,11 +204158,11 @@ export const ARTICLE_LEARNING: Readonly<
         sectionId: "cb-balance-sheet",
         requiredConcepts: ["central-bank-balance-sheet"],
         question:
-          "중앙은행이 A은행에 6억 원을 빌려줄 때 두 기관의 자산·부채와 은행 전체 준비금은 어떻게 바뀌나요? B은행이 A은행에 같은 금액을 빌려주는 경우와 비교하세요.",
+          "중앙은행이 A은행에 6억 원을 빌려줄 때 두 기관의 자산·부채와 은행 전체 준비금은 어떻게 바뀔까? B은행이 A은행에 같은 금액을 빌려주는 경우와 비교해 보자.",
         answerChecklist: [
-          "중앙은행 자산의 대출과 부채의 A은행 준비금이 각각 6 증가합니다.",
-          "A은행은 준비금 자산과 중앙은행 차입 부채가 각각 6 증가합니다.",
-          "은행 사이의 대출은 준비금 소유 은행만 바꾸므로 전체 준비금을 늘리지 않습니다.",
+          "중앙은행 자산의 대출과 부채의 A은행 준비금이 각각 6 증가한다.",
+          "A은행은 준비금 자산과 중앙은행 차입 부채가 각각 6 증가한다.",
+          "은행 사이의 대출은 준비금 소유 은행만 바꾸므로 전체 준비금을 늘리지 않는다.",
         ],
       },
       {
@@ -204170,11 +204170,11 @@ export const ARTICLE_LEARNING: Readonly<
         sectionId: "rate-setting",
         requiredConcepts: ["policy-rate", "rate-corridor"],
         question:
-          "6억 원을 하루 빌리는 가정에서 맡길 때 4%, 빌릴 때 5%, 시장 거래 4.6%를 구별하고 하루 이자를 구하세요.",
+          "6억 원을 하루 빌리는 가정에서 맡길 때 4%, 빌릴 때 5%, 시장 거래 4.6%를 구별하고 하루 이자를 구해 보자.",
         answerChecklist: [
-          "4%·5%는 같은 접근 조건을 둔 중앙은행 거래 조건이고 4.6%는 은행 사이에서 협상한 금리입니다.",
-          "6억×0.046/365는 약 75,616원입니다.",
-          "실제 국가의 현재 금리가 아니며 목표·관리금리·시장금리를 구분합니다.",
+          "4%·5%는 같은 접근 조건을 둔 중앙은행 거래 조건이고 4.6%는 은행 사이에서 협상한 금리이다.",
+          "6억×0.046/365는 약 75,616원이다.",
+          "실제 국가의 현재 금리가 아니며 목표·관리금리·시장금리를 구분한다.",
         ],
       },
       {
@@ -204182,11 +204182,11 @@ export const ARTICLE_LEARNING: Readonly<
         sectionId: "rate-setting",
         requiredConcepts: ["rate-corridor"],
         question:
-          "B은행이 4%보다 낮게 빌려주지 않고 A은행이 5%보다 높게 빌리지 않을 조건을 쓰세요.",
+          "B은행이 4%보다 낮게 빌려주지 않고 A은행이 5%보다 높게 빌리지 않을 조건을 적어 보자.",
         answerChecklist: [
-          "B가 4% 예치에 접근하고 A가 5% 대출에 필요한 담보와 자격을 갖춥니다.",
-          "거래 기간과 위험·수수료·규제 비용을 같거나 무시할 수 있게 둡니다.",
-          "접근 제한과 비용·낙인이 있으면 엄격한 상하한이 아닙니다.",
+          "B가 4% 예치에 접근하고 A가 5% 대출에 필요한 담보와 자격을 갖춘다.",
+          "거래 기간과 위험·수수료·규제 비용을 같거나 무시할 수 있게 둔다.",
+          "접근 제한과 비용·낙인이 있으면 엄격한 상하한이 아니다.",
         ],
       },
       {
@@ -204194,11 +204194,11 @@ export const ARTICLE_LEARNING: Readonly<
         sectionId: "operation-procedure",
         requiredConcepts: ["open-market-operation", "rate-corridor"],
         question:
-          "목표와 운영 방식을 보지 않고 준비금이 많으니 반드시 RP로 흡수해야 한다고 말할 수 없는 이유를 설명하세요.",
+          "목표와 운영 방식을 보지 않고 준비금이 많으니 반드시 RP로 흡수해야 한다고 말할 수 없는 이유를 설명해 보자.",
         answerChecklist: [
-          "희소 준비금 방식에서는 과잉 공급이 시장금리를 목표 아래로 누를 수 있습니다.",
-          "충분한 준비금 방식에서는 부리 금리 등으로 시장금리를 유도할 수 있습니다.",
-          "한국은행은 2025년 7월 흡수·공급 양방향 운영을 도입했으며 매입과 매각의 방향을 나눠 봅니다.",
+          "희소 준비금 방식에서는 과잉 공급이 시장금리를 목표 아래로 누를 수 있다.",
+          "충분한 준비금 방식에서는 부리 금리 등으로 시장금리를 유도할 수 있다.",
+          "한국은행은 2025년 7월 흡수·공급 양방향 운영을 도입했으며 매입과 매각의 방향을 나눠 본다.",
         ],
       },
       {
@@ -204206,11 +204206,11 @@ export const ARTICLE_LEARNING: Readonly<
         sectionId: "transmission",
         requiredConcepts: ["expectations-hypothesis-of-rates"],
         question:
-          "3년의 각 1년 구간에 예상한 평균 단기금리가 4.5%·4%·3.5%, 기간 프리미엄이 0.3%포인트일 때 장기금리 근삿값을 구하세요.",
+          "3년의 각 1년 구간에 예상한 평균 단기금리가 4.5%·4%·3.5%, 기간 프리미엄이 0.3%포인트일 때 장기금리 근삿값을 구해 보자.",
         answerChecklist: [
-          "평균 4%에 0.3%포인트를 더해 4.3%입니다.",
-          "단위와 기간을 맞춘 근사식이며 위험한 차환을 확정 수익과 동일시하지 않습니다.",
-          "미래 경로와 프리미엄은 관측된 하나의 현재 금리와 다릅니다.",
+          "평균 4%에 0.3%포인트를 더해 4.3%이다.",
+          "단위와 기간을 맞춘 근사식이며 위험한 차환을 확정 수익과 동일시하지 않는다.",
+          "미래 경로와 프리미엄은 관측된 하나의 현재 금리와 다르다.",
         ],
       },
       {
@@ -204218,11 +204218,11 @@ export const ARTICLE_LEARNING: Readonly<
         sectionId: "balance-sheet-policy",
         requiredConcepts: ["quantitative-easing", "central-bank-balance-sheet"],
         question:
-          "중앙은행이 채권 6을 은행에서 살 때와 비은행 고객에게서 살 때 예금이 직접 변하는지 비교하세요.",
+          "중앙은행이 채권 6을 은행에서 살 때와 비은행 고객에게서 살 때 예금이 직접 변하는지 비교해 보자.",
         answerChecklist: [
-          "은행 보유 채권 매입은 은행 채권을 준비금으로 교체하며 고객 예금을 직접 바꾸지 않습니다.",
-          "비은행 고객의 채권을 은행을 통해 사면 준비금과 고객 예금이 함께 늘 수 있습니다.",
-          "자산 교환과 부의 순증가를 구별하고 매입 총액을 신규 대출액으로 읽지 않습니다.",
+          "은행 보유 채권 매입은 은행 채권을 준비금으로 교체하며 고객 예금을 직접 바꾸지 않는다.",
+          "비은행 고객의 채권을 은행을 통해 사면 준비금과 고객 예금이 함께 늘 수 있다.",
+          "자산 교환과 부의 순증가를 구별하고 매입 총액을 신규 대출액으로 읽지 않는다.",
         ],
       },
       {
@@ -204230,11 +204230,11 @@ export const ARTICLE_LEARNING: Readonly<
         sectionId: "corridor-boundary",
         requiredConcepts: ["rate-corridor", "policy-rate"],
         question:
-          "4% 예치에 직접 접근하지 못하는 자금 제공자와 중개 비용 0.15%포인트가 있는 은행 사이에서 3.83% 거래가 가능한지 계산하세요.",
+          "4% 예치에 직접 접근하지 못하는 자금 제공자와 중개 비용 0.15%포인트가 있는 은행 사이에서 3.83% 거래가 가능한지 계산해 보자.",
         answerChecklist: [
-          "은행의 순수익 차이는 4−3.83−0.15=0.02%포인트입니다.",
-          "제공자의 다른 선택이 3.8%라면 3.83%를 받아들일 수 있습니다.",
-          "모든 참가자에게 4%의 하한을 적용할 수 없고 실제 비용·담보·자격은 따로 확인합니다.",
+          "은행의 순수익 차이는 4−3.83−0.15=0.02%포인트이다.",
+          "제공자의 다른 선택이 3.8%라면 3.83%를 받아들일 수 있다.",
+          "모든 참가자에게 4%의 하한을 적용할 수 없고 실제 비용·담보·자격은 따로 확인한다.",
         ],
       },
       {
@@ -204245,12 +204245,12 @@ export const ARTICLE_LEARNING: Readonly<
           "monetary-transmission",
         ],
         question:
-          "첫 구간 예상이 4.5%에서 4.75%로 높아져도 새 예상 경로가 4.75%·3.5%·3%, 프리미엄이 0.3%포인트이면 장기금리는 어떻게 되나요? 무차익 논증의 한계도 쓰세요.",
+          "첫 구간 예상이 4.5%에서 4.75%로 높아져도 새 예상 경로가 4.75%·3.5%·3%, 프리미엄이 0.3%포인트이면 장기금리는 어떻게 될까? 무차익 논증의 한계도 적어 보자.",
         answerChecklist: [
-          "평균은 3.75%이고 프리미엄을 더하면 4.05%로 기존 4.3%보다 낮습니다.",
-          "현재 인상과 향후 인하 예상은 공존할 수 있습니다.",
-          "미래 단기금리를 모르면 차환 전략은 불확실하므로 기대 수익 차이가 곧 무위험 차익은 아닙니다.",
-          "기간 프리미엄은 음수일 수도 있고 모형으로 추정합니다.",
+          "평균은 3.75%이고 프리미엄을 더하면 4.05%로 기존 4.3%보다 낮다.",
+          "현재 인상과 향후 인하 예상은 공존할 수 있다.",
+          "미래 단기금리를 모르면 차환 전략은 불확실하므로 기대 수익 차이가 곧 무위험 차익은 아니다.",
+          "기간 프리미엄은 음수일 수도 있고 모형으로 추정한다.",
         ],
       },
       {
@@ -204258,12 +204258,12 @@ export const ARTICLE_LEARNING: Readonly<
         sectionId: "transmission-lag",
         requiredConcepts: ["monetary-transmission", "policy-rate"],
         question:
-          "10억 원 대출에서 적용 금리가 6%에서 6.25%로 바뀔 때의 연간 이자 차이를 구하고, 고정금리 계약·환율·기대 물가의 반응 시점을 비교하세요.",
+          "10억 원 대출에서 적용 금리가 6%에서 6.25%로 바뀔 때의 연간 이자 차이를 구하고, 고정금리 계약·환율·기대 물가의 반응 시점을 비교해 보자.",
         answerChecklist: [
-          "전액이 즉시 재조정되고 잔액이 일정하면 250만원 증가합니다.",
-          "기존 고정금리 계약은 당장 변하지 않아도 신규·차환 금리와 자산가격은 달라질 수 있습니다.",
-          "기대는 뉴스에 즉시 바뀔 수 있으며 환율은 외국 금리·위험 선호도에 달려 있습니다.",
-          "물가·생산의 반응 시차와 크기는 경제 상태와 계약 구조에 따라 달라집니다.",
+          "전액이 즉시 재조정되고 잔액이 일정하면 250만원 증가한다.",
+          "기존 고정금리 계약은 당장 변하지 않아도 신규·차환 금리와 자산가격은 달라질 수 있다.",
+          "기대는 뉴스에 즉시 바뀔 수 있으며 환율은 외국 금리·위험 선호도에 달려 있다.",
+          "물가·생산의 반응 시차와 크기는 경제 상태와 계약 구조에 따라 달라진다.",
         ],
       },
       {
@@ -204275,12 +204275,12 @@ export const ARTICLE_LEARNING: Readonly<
           "open-market-operation",
         ],
         question:
-          "준비금이 늘었다는 사실만으로 통화정책 완화와 신규 예금·대출 증가를 모두 결론 낼 수 있나요?",
+          "준비금이 늘었다는 사실만으로 통화정책 완화와 신규 예금·대출 증가를 모두 결론 낼 수 있을까?",
         answerChecklist: [
-          "일상적 결제 유동성 공급과 장기 자산 매입의 정책 목적을 나눕니다.",
-          "매도자가 은행인지 비은행인지에 따라 예금의 직접 변화가 다릅니다.",
-          "QE의 경로는 장기 자산 위험·기대·시장 기능 등에 걸치며 효과는 상황에 따라 달라집니다.",
-          "준비금 수량 하나로 정책 기조·지출·대출의 증가를 추정하지 않습니다.",
+          "일상적 결제 유동성 공급과 장기 자산 매입의 정책 목적을 나눈다.",
+          "매도자가 은행인지 비은행인지에 따라 예금의 직접 변화가 다르다.",
+          "QE의 경로는 장기 자산 위험·기대·시장 기능 등에 걸치며 효과는 상황에 따라 달라진다.",
+          "준비금 수량 하나로 정책 기조·지출·대출의 증가를 추정하지 않는다.",
         ],
       },
     ],
@@ -204290,41 +204290,41 @@ export const ARTICLE_LEARNING: Readonly<
         href: "https://www.bok.or.kr/portal/main/contents.do?menuNo=200294",
         sectionId: "source-operations",
         problem:
-          "공표된 목표와 실제 단기 거래를 연결하는 운영 수단을 구별합니다.",
+          "공표된 목표와 실제 단기 거래를 연결하는 운영 수단을 구별한다.",
         contribution:
-          "증권 매매·통화안정증권·통화안정계정과 공급·흡수 방향을 같은 6의 사례에 적용합니다.",
+          "증권 매매·통화안정증권·통화안정계정과 공급·흡수 방향을 같은 6의 사례에 적용한다.",
         assumptions:
-          "한국의 운영 제도 설명이며 수단별 상대방·만기·담보 조건을 구분합니다.",
-        evidenceScope: "공식 운영 설명의 수단과 방향을 적용했습니다.",
+          "한국의 운영 제도 설명이며 수단별 상대방·만기·담보 조건을 구분한다.",
+        evidenceScope: "공식 운영 설명의 수단과 방향을 적용했다.",
         notClaim:
-          "가정한 4%·5%나 6억 원이 실제 거래 금리·규모라는 근거가 아닙니다.",
+          "가정한 4%·5%나 6억 원이 실제 거래 금리·규모라는 근거가 아니다.",
       },
       {
         title: "한국은행 · 통화신용정책보고서 2026년 3월",
         href: "https://www.bok.or.kr/portal/bbs/B0000156/view.do?menuNo=200754&nttId=10096935",
         sectionId: "source-operations",
         problem:
-          "과거 흡수 중심 설명을 현재 운영 전체로 일반화하는 문제입니다.",
+          "과거 흡수 중심 설명을 현재 운영 전체로 일반화하는 문제이다.",
         contribution:
-          "공개시장운영 본문과 관련 주석의 2025년 7월 양방향 개편을 읽습니다.",
+          "공개시장운영 본문과 관련 주석의 2025년 7월 양방향 개편을 읽는다.",
         assumptions:
-          "2026년 3월 보고서가 설명하는 기간에 한정하며 실제 정책 금리 수준을 가정 사례와 섞지 않습니다.",
-        evidenceScope: "실제 보고서의 운영 방향과 개편 날짜를 대조했습니다.",
+          "2026년 3월 보고서가 설명하는 기간에 한정하며 실제 정책 금리 수준을 가정 사례와 섞지 않는다.",
+        evidenceScope: "실제 보고서의 운영 방향과 개편 날짜를 대조했다.",
         notClaim:
-          "모든 은행의 부족분을 같은 수단으로 언제든 메운다는 뜻은 아닙니다.",
+          "모든 은행의 부족분을 같은 수단으로 언제든 메운다는 뜻은 아니다.",
       },
       {
         title: "Federal Reserve · IORB FAQ",
         href: "https://www.federalreserve.gov/monetarypolicy/iorb-faqs.htm",
         sectionId: "rate-setting",
-        problem: "목표 범위와 관리금리 및 참가자의 접근 조건을 구별합니다.",
+        problem: "목표 범위와 관리금리 및 참가자의 접근 조건을 구별한다.",
         contribution:
-          "적격 기관의 IORB와 더 넓은 상대에게 열린 ON RRP의 역할을 비교합니다.",
+          "적격 기관의 IORB와 더 넓은 상대에게 열린 ON RRP의 역할을 비교한다.",
         assumptions:
-          "2026년 10월 4일 공식 설명을 확인했고 실제 금리 수준은 이 글에서 가정하지 않습니다.",
-        evidenceScope: "공식 운영 문서의 접근 조건과 목표 관계를 읽었습니다.",
+          "2026년 10월 4일 공식 설명을 확인했고 실제 금리 수준은 여기서 가정하지 않는다.",
+        evidenceScope: "공식 운영 문서의 접근 조건과 목표 관계를 읽었다.",
         notClaim:
-          "IORB가 모든 참가자에 대해 비용 없는 절대 하한이라는 뜻은 아닙니다.",
+          "IORB가 모든 참가자에 대해 비용 없는 절대 하한이라는 뜻은 아니다.",
       },
       {
         title:
@@ -204332,15 +204332,15 @@ export const ARTICLE_LEARNING: Readonly<
         href: "https://www.federalreserve.gov/econres/notes/feds-notes/monitoring-reserve-scarcity-through-nonbank-cash-lenders-20250328.html",
         sectionId: "corridor-boundary",
         problem:
-          "시장 평균만으로 개별 은행의 부족과 거래 동기를 해석하는 문제입니다.",
+          "시장 평균만으로 개별 은행의 부족과 거래 동기를 해석하는 문제이다.",
         contribution:
-          "비은행 제공자·차입 은행·비용·유동성 규제의 서로 다른 역할을 구분합니다.",
+          "비은행 제공자·차입 은행·비용·유동성 규제의 서로 다른 역할을 구분한다.",
         assumptions:
-          "연구의 기관별 자료와 관측 기간을 본문의 단순 비용 가정과 분리합니다.",
+          "연구의 기관별 자료와 관측 기간을 본문의 단순 비용 가정과 분리한다.",
         evidenceScope:
-          "본문의 거래 동기·비용 논의를 실제 공식 연구에 대조했습니다.",
+          "본문의 거래 동기·비용 논의를 실제 공식 연구에 대조했다.",
         notClaim:
-          "0.15%포인트는 본문 가정이며 연구의 추정값이나 현재 부족 상태가 아닙니다.",
+          "0.15%포인트는 본문 가정이며 연구의 추정값이나 현재 부족 상태가 아니다.",
       },
       {
         title:
@@ -204348,115 +204348,115 @@ export const ARTICLE_LEARNING: Readonly<
         href: "https://www.bankofengland.co.uk/-/media/boe/files/quarterly-bulletin/2024/about-a-rate-of-general-interest-how-monetary-policy-transmits.pdf#page=8",
         sectionId: "transmission-lag",
         problem:
-          "단계별 화살표를 모든 변수의 고정된 시간 순서로 읽는 문제입니다.",
+          "단계별 화살표를 모든 변수의 고정된 시간 순서로 읽는 문제이다.",
         contribution:
-          "PDF 8쪽의 여섯 경로와 기대·환율의 직접 화살표 및 순서가 뒤바뀔 수 있다는 주석을 적용합니다.",
+          "PDF 8쪽의 여섯 경로와 기대·환율의 직접 화살표 및 순서가 뒤바뀔 수 있다는 주석을 적용한다.",
         assumptions:
-          "영국의 제도·연구를 다룬 자료이며 국가·계약·경제 상태에 따라 효과와 시차가 다를 수 있습니다.",
+          "영국의 제도·연구를 다룬 자료이며 국가·계약·경제 상태에 따라 효과와 시차가 다를 수 있다.",
         evidenceScope:
-          "실제 PDF 그림 이미지를 읽고 같은 공장의 이자·설비·원가에 연결했습니다.",
+          "실제 PDF 그림 이미지를 읽고 같은 공장의 이자·설비·원가에 연결했다.",
         notClaim:
-          "모든 경로가 같은 순서로 움직이거나 본문의 250만원이 거시경제 효과 추정치라는 뜻은 아닙니다.",
+          "모든 경로가 같은 순서로 움직이거나 본문의 250만원이 거시경제 효과 추정치라는 뜻은 아니다.",
       },
       {
         title: "Federal Reserve · Three-factor nominal term structure model",
         href: "https://www.federalreserve.gov/data/three-factor-nominal-term-structure-model.htm",
         sectionId: "transmission",
         problem:
-          "관측 장기금리에서 기대 경로와 프리미엄을 분리하는 문제입니다.",
-        contribution: "모형 기반 분해와 볼록성 프리미엄의 범위를 확인합니다.",
+          "관측 장기금리에서 기대 경로와 프리미엄을 분리하는 문제이다.",
+        contribution: "모형 기반 분해와 볼록성 프리미엄의 범위를 확인한다.",
         assumptions:
-          "본문의 산술 평균은 단순화한 선형 근사이며 실제 모형 추정과 구분합니다.",
-        evidenceScope: "공식 모형 설명의 정의와 추정 경계를 확인했습니다.",
+          "본문의 산술 평균은 단순화한 선형 근사이며 실제 모형 추정과 구분한다.",
+        evidenceScope: "공식 모형 설명의 정의와 추정 경계를 확인했다.",
         notClaim:
-          "관측 금리 하나로 미래 경로나 프리미엄을 유일하게 알 수는 없습니다.",
+          "관측 금리 하나로 미래 경로나 프리미엄을 유일하게 알 수는 없다.",
       },
       {
         title: "New York Fed · Treasury Term Premia, 1961–Present (2014)",
         href: "https://libertystreeteconomics.newyorkfed.org/2014/05/treasury-term-premia-1961-present/",
         sectionId: "transmission",
         problem:
-          "기간 프리미엄을 언제나 양수인 만기 보상으로 고정하는 문제입니다.",
-        contribution: "역사적 모형 추정의 음수 사례를 읽습니다.",
+          "기간 프리미엄을 언제나 양수인 만기 보상으로 고정하는 문제이다.",
+        contribution: "역사적 모형 추정의 음수 사례를 읽는다.",
         assumptions:
-          "미국 국채의 역사적 추정과 현재 시점의 관측값을 구별합니다.",
-        evidenceScope: "부호를 고정하지 않는 경계에만 사용합니다.",
+          "미국 국채의 역사적 추정과 현재 시점의 관측값을 구별한다.",
+        evidenceScope: "부호를 고정하지 않는 경계에만 쓴다.",
         notClaim:
-          "프리미엄의 모든 모형과 모든 시점이 같은 값을 준다는 뜻은 아닙니다.",
+          "프리미엄의 모든 모형과 모든 시점이 같은 값을 준다는 뜻은 아니다.",
       },
       {
         title: "Bank of England · Money creation in the modern economy (2014)",
         href: "https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy",
         sectionId: "balance-sheet-policy",
-        problem: "준비금 증가와 예금 창조 및 신규 대출을 혼동하는 문제입니다.",
+        problem: "준비금 증가와 예금 창조 및 신규 대출을 혼동하는 문제이다.",
         contribution:
-          "은행과 비은행 매도자의 채권 6 매입을 별도 장부로 계산합니다.",
+          "은행과 비은행 매도자의 채권 6 매입을 별도 장부로 계산한다.",
         assumptions:
-          "단순 자산 교환 거래이며 세금·수수료·다른 거래를 생략합니다.",
+          "단순 자산 교환 거래이며 세금·수수료·다른 거래를 생략한다.",
         evidenceScope:
-          "은행 장부 글에서 확인한 부문별 기록 원리를 재사용합니다.",
+          "은행 장부 글에서 확인한 부문별 기록 원리를 다시 쓴다.",
         notClaim:
-          "새 대출 수요가 없으면 예금도 절대로 생기지 않는다는 주장이 아닙니다.",
+          "새 대출 수요가 없으면 예금도 절대로 생기지 않는다는 주장이 아니다.",
       },
       {
         title: "MAS · Monetary Policy Framework",
         href: "https://www.mas.gov.sg/monetary-policy/Singapores-Monetary-Policy-Framework",
         sectionId: "countries",
         problem:
-          "모든 중앙은행이 하루 금리 하나를 목표로 삼는다는 일반화입니다.",
+          "모든 중앙은행이 하루 금리 하나를 목표로 삼는다는 일반화이다.",
         contribution:
-          "무역가중 S$NEER의 정책 밴드와 외환시장 개입을 비교합니다.",
+          "무역가중 S$NEER의 정책 밴드와 외환시장 개입을 비교한다.",
         assumptions:
-          "2026년 3월 19일 갱신된 공식 제도 설명을 2026년 10월 4일 확인했습니다.",
-        evidenceScope: "공식 운영 틀과 중심 변수를 확인했습니다.",
+          "2026년 3월 19일 갱신된 공식 제도 설명을 2026년 10월 4일 확인했다.",
+        evidenceScope: "공식 운영 틀과 중심 변수를 확인했다.",
         notClaim:
-          "환율과 금리를 독립적으로 아무 수준에나 고정할 수 있다는 뜻은 아닙니다.",
+          "환율과 금리를 독립적으로 아무 수준에나 고정할 수 있다는 뜻은 아니다.",
       },
     ],
   },
   "banking/payment-clearing-settlement": {
     entryNote:
-      "휴대전화의 완료 화면과 은행 사이 의무를 나누어 봅니다. 같은 여섯 지급을260·10·최초자금120/100으로 추적한 뒤 용어를 붙입니다.",
+      "휴대전화의 완료 화면과 은행 사이에 남은 의무를 구분한다. 여섯 지급의 총액 260과 순액 10, 처음 필요한 자금 120/100이 어떻게 나오는지 계산한 뒤 용어를 익힌다.",
     coreIdea:
-      "지시의 처리와 청산, 의무의 이행은 구분해야 합니다. 같은 총 지급량에서도 받은 돈의 재사용·순서·묶음 처리 조건에 따라 필요한 자금이 달라집니다. 최종성과 부도 처리 규칙을 확인해야 남은 신용·유동성 위험을 판단할 수 있습니다.",
+      "지시를 처리하고 청산하는 일과 의무를 이행하는 일을 구분한다. 총 지급량이 같아도 받은 돈을 다시 쓰는지, 순서를 바꾸는지, 묶어 처리할 수 있는지에 따라 필요한 돈이 달라진다. 신용 위험과 유동성 위험이 얼마나 남았는지는 최종성과 부도 처리 규칙을 살펴야 알 수 있다.",
     assumedKnowledge: [
       {
         id: "central-bank-balance-sheet",
-        role: "중앙은행 계정에서 결제하는 경우의 자산·부채를 읽습니다.",
+        role: "중앙은행 계정으로 결제할 때 어느 자산과 부채가 움직이는지 살핀다.",
       },
       {
         id: "bank-balance-sheet",
-        role: "고객 예금과 은행 간 지급 자산을 나눕니다.",
+        role: "고객이 가진 예금과 은행 사이의 지급에 쓰는 자산은 다르다.",
       },
       {
         id: "self-fulfilling-bank-run",
-        role: "한 은행의 지급 실패가 다른 은행의 자금 수요에 이어질 수 있는 배경입니다.",
+        role: "한 은행이 제때 돈을 보내지 못하면 다른 은행에도 당장 자금이 필요해질 수 있다.",
       },
     ],
     introducedHere: [
       {
         id: "payment-clearing-settlement-layers",
-        role: "지시의 확인·대조와 실제 의무 이행을 나누어 추적합니다. 청산은 필요하면 상계를 포함합니다.",
+        role: "지시를 확인하고 대조하는 일과 의무를 실제로 이행하는 일을 나눠 본다. 필요하면 청산 과정에서 상계한다.",
       },
       {
         id: "gross-versus-net-settlement",
-        role: "개별 지시를 처리할지 순포지션을 처리할지와 언제 처리할지를 구분합니다. 받은 돈은 다음 지급에 재사용할 수 있습니다.",
+        role: "개별 지시와 순포지션 중 무엇을 언제 처리할지 구분한다. 받은 돈은 다음 지급에 다시 쓸 수 있다.",
       },
       {
         id: "netting-efficiency",
-        role: "같은 지시 집합의 총액G와 순지급액N을 비교해1−N/G를 계산합니다.",
+        role: "같은 지시 집합의 총액G와 순지급액N을 비교해1−N/G를 계산한다.",
       },
       {
         id: "settlement-finality",
-        role: "규칙과 법적 근거가 정한 최종 이전·의무 이행의 완료를 확인합니다.",
+        role: "규칙과 법적 근거가 정한 최종 이전·의무 이행의 완료를 확인한다.",
       },
       {
         id: "cross-currency-settlement-risk",
-        role: "두 통화를 교환할 때 한쪽 지급만 최종 완료되면 이미 보낸 원금이 위험에 노출됩니다.",
+        role: "두 통화를 교환할 때 한쪽 지급만 최종 완료되면 이미 보낸 원금이 위험에 노출된다.",
       },
       {
         id: "payment-versus-payment",
-        role: "한 통화의 최종 지급을 다른 통화의 최종 지급과 조건으로 연결합니다.",
+        role: "한 통화의 최종 지급을 다른 통화의 최종 지급과 조건으로 연결한다.",
       },
     ],
     conceptExplanations: [
@@ -204464,85 +204464,85 @@ export const ARTICLE_LEARNING: Readonly<
         id: "payment-clearing-settlement-layers",
         sectionId: "three-layers",
         intuition:
-          "지시의 확인·대조와 실제 의무 이행을 나누어 추적합니다. 청산은 필요하면 상계를 포함합니다.",
+          "지시를 확인하고 대조하는 일과 의무를 실제로 이행하는 일을 나눠 본다. 필요하면 청산 과정에서 상계한다.",
         workedExample:
-          "같은 여섯 지시를 대조해 A−10·B0·C+10을 얻어도 정해진 결제 조건을 충족했는지는 별도로 확인합니다.",
+          "같은 여섯 지시를 대조해 A−10·B0·C+10을 얻어도 정해진 결제 조건을 충족했는지는 별도로 확인한다.",
         boundary:
-          "고객 가용 잔액과 기관 간 최종성의 순서는 서비스별로 확인합니다. 결제는 중앙은행 화폐뿐 아니라 다른 장부나 유효한 상계로도 이루어질 수 있습니다.",
+          "고객 가용 잔액과 기관 간 최종성의 순서는 서비스별로 확인한다. 결제는 중앙은행 화폐뿐 아니라 다른 장부나 유효한 상계로도 이루어질 수 있다.",
       },
       {
         id: "gross-versus-net-settlement",
         sectionId: "rtgs-vs-dns",
         intuition:
-          "개별 지시를 처리할지 순포지션을 처리할지와 언제 처리할지를 구분합니다. 받은 돈은 다음 지급에 재사용할 수 있습니다.",
+          "개별 지시와 순포지션 중 무엇을 언제 처리할지 구분한다. 받은 돈은 다음 지급에 다시 쓸 수 있다.",
         workedExample:
-          "같은 총액260의 여섯 건에서 고정 순서 최초 자금은 A100·B20 합계120이고 재배열하면 A100 합계100으로 처리됩니다.",
+          "같은 총액260의 여섯 건에서 고정 순서 최초 자금은 A100·B20 합계120이고 재배열하면 A100 합계100으로 처리된다.",
         boundary:
-          "무신용·분할 불가 조건의 모형입니다. RTGS도 대기·유동성·운영 위험이 남고 소액 거래도 RTGS로 처리할 수 있습니다.",
+          "무신용·분할 불가 조건의 모형이다. RTGS도 대기·유동성·운영 위험이 남고 소액 거래도 RTGS로 처리할 수 있다.",
       },
       {
         id: "netting-efficiency",
         sectionId: "netting-efficiency",
         intuition:
-          "같은 지시 집합의 총액G와 순지급액N을 비교해1−N/G를 계산합니다.",
+          "같은 지시 집합의 총액G와 순지급액N을 비교해1−N/G를 계산한다.",
         workedExample:
-          "A−10·B0·C+10이므로 N10, G260에서25/26≈96.15%입니다. 첫 두 건만 보면18/19≈94.74%입니다.",
+          "A−10·B0·C+10이므로 N10, G260에서25/26≈96.15%이다. 첫 두 건만 보면18/19≈94.74%이다.",
         boundary:
-          "G0일 때 정의하지 않습니다. 같은 이동을 지급·수취 양쪽에서 중복 집계하지 않습니다. 줄어든250은 신용노출이나 최초 필요한 유동성을 뜻하지 않습니다.",
+          "G0일 때 정의하지 않는다. 같은 이동을 지급·수취 양쪽에서 중복 집계하지 않는다. 줄어든250은 신용노출이나 최초 필요한 유동성을 뜻하지 않는다.",
       },
       {
         id: "settlement-finality",
         sectionId: "finality",
         intuition:
-          "규칙과 법적 근거가 정한 최종 이전·의무 이행의 완료를 확인합니다.",
+          "규칙과 법적 근거가 정한 최종 이전·의무 이행의 완료를 확인한다.",
         workedExample:
-          "PFMI에서 미결제 지시의 철회 제한과 최종성을 구분하고 FedNow OC8 §7.1의 기록·통지 시점 기준을 읽습니다. §9.6의 반환은 새 자금이체입니다.",
+          "PFMI에서 미결제 지시의 철회 제한과 최종성을 구분하고 FedNow OC8 §7.1의 기록·통지 시점 기준을 읽는다. §9.6의 반환은 새 자금이체이다.",
         boundary:
-          "반환 청구·별도 반환 지급과 원이체 기록을 구분합니다. 프로토콜 최종성과 법적 최종성은 함께 검토할 수 있으며 모든 시스템에 같은 시점을 적용하지 않습니다.",
+          "반환 청구·별도 반환 지급과 원이체 기록을 구분한다. 프로토콜 최종성과 법적 최종성은 함께 검토할 수 있으며 모든 시스템에 같은 시점을 적용하지 않는다.",
       },
       {
         id: "cross-currency-settlement-risk",
         sectionId: "cross-currency",
         intuition:
-          "두 통화를 교환할 때 한쪽 지급만 최종 완료되면 이미 보낸 원금이 위험에 노출됩니다.",
+          "두 통화를 교환할 때 한쪽 지급만 최종 완료되면 이미 보낸 원금이 위험에 노출된다.",
         workedExample:
-          "가정 환율1,400원에서14억원을 먼저 보냈지만100만달러를 받지 못하면 원금14억원의 회수 문제가 생깁니다.",
+          "가정 환율1,400원에서14억원을 먼저 보냈지만100만달러를 받지 못하면 원금14억원의 회수 문제가 생긴다.",
         boundary:
-          "원금 위험액은 확정 손실과 다릅니다. 회수율·담보·법적 청구와 유동성·대체 비용을 별도로 봅니다. 시차만이 유일한 원인은 아닙니다.",
+          "원금 위험액은 확정 손실과 다르다. 회수율·담보·법적 청구와 유동성·대체 비용을 별도로 본다. 시차만이 유일한 원인은 아니다.",
       },
       {
         id: "payment-versus-payment",
         sectionId: "pvp",
         intuition:
-          "한 통화의 최종 지급을 다른 통화의 최종 지급과 조건으로 연결합니다.",
+          "한 통화의 최종 지급을 다른 통화의 최종 지급과 조건으로 연결한다.",
         workedExample:
-          "14억원의 최종 이전이100만달러의 최종 이전과 함께 성립하도록 연결하고 CLSSettlement의 실제 적용 범위를 비교합니다.",
+          "14억원의 최종 이전이100만달러의 최종 이전과 함께 성립하도록 연결하고 CLSSettlement의 실제 적용 범위를 비교한다.",
         boundary:
-          "물리적 전송 시각 일치나 단일 중앙은행 장부를 뜻하지 않습니다. 준수되는 교환의 원금 결제 위험을 없애도 유동성·재거래 가격·운영 위험은 남습니다.",
+          "물리적 전송 시각 일치나 단일 중앙은행 장부를 뜻하지 않는다. 준수되는 교환의 원금 결제 위험을 없애도 유동성·재거래 가격·운영 위험은 남는다.",
       },
     ],
     conceptStages: [
       {
         label: "01 같은 여섯 지시",
-        relation: "지시의 확인·대조와 기관 간 의무 이행의 기록을 나눕니다.",
+        relation: "지시의 확인·대조와 기관 간 의무 이행의 기록을 나눈다.",
         concepts: ["payment-clearing-settlement-layers"],
       },
       {
         label: "02 금액과 순서",
         relation:
-          "총액260·순액10·최초자금120/100을 서로 다른 수치로 계산합니다.",
+          "총액260·순액10·최초자금120/100을 서로 다른 수치로 계산한다.",
         concepts: ["gross-versus-net-settlement", "netting-efficiency"],
       },
       {
         label: "03 완료와 실패",
         relation:
-          "상계로 줄인 지급량 대신 실제 남는 청구권·완료 조건·부도 규칙을 봅니다.",
+          "상계로 줄인 지급량 대신 실제 남는 청구권·완료 조건·부도 규칙을 본다.",
         concepts: ["settlement-finality", "netting-efficiency"],
       },
       {
         label: "04 두 통화",
         relation:
-          "한쪽 원금만 나가는 위험을 두 의무의 최종 이전 조건으로 연결합니다.",
+          "한쪽 원금만 나가는 위험을 두 의무의 최종 이전 조건으로 연결한다.",
         concepts: ["cross-currency-settlement-risk", "payment-versus-payment"],
       },
     ],
@@ -204552,12 +204552,12 @@ export const ARTICLE_LEARNING: Readonly<
         sectionId: "three-layers",
         requiredConcepts: ["payment-clearing-settlement-layers"],
         question:
-          "같은 여섯 지급 지시에서 전달·대조/계산·의무 이행은 각각 무엇인가요? 고객 화면만으로 은행 사이 완료를 알 수 있나요?",
+          "같은 여섯 지급 지시에서 전달·대조/계산·의무 이행은 각각 무엇일까? 고객 화면만으로 은행 사이 완료를 알 수 있을까?",
         answerChecklist: [
-          "고객 지시와 은행 간 채무를 나눕니다.",
-          "청산은 지시 전달·대조·확인 등을 포함하며 필요하면 상계합니다.",
-          "결제는 해당 의무를 자산 이전 또는 유효한 상계 등으로 이행합니다.",
-          "고객의 이용 가능 잔액과 기관 간 최종성 시점은 시스템 규칙을 확인합니다.",
+          "고객 지시와 은행 간 채무를 나눈다.",
+          "청산은 지시 전달·대조·확인 등을 포함하며 필요하면 상계한다.",
+          "결제는 해당 의무를 자산 이전 또는 유효한 상계 등으로 이행한다.",
+          "고객의 이용 가능 잔액과 기관 간 최종성 시점은 시스템 규칙을 확인한다.",
         ],
       },
       {
@@ -204565,12 +204565,12 @@ export const ARTICLE_LEARNING: Readonly<
         sectionId: "rtgs-vs-dns",
         requiredConcepts: ["gross-versus-net-settlement"],
         question:
-          "여섯 건의 총 지급액 260을 순서대로 옮긴다는 것이 처음부터 260의 돈이 필요하다는 뜻인가요?",
+          "여섯 건의 총 지급액 260을 순서대로 옮긴다는 것이 처음부터 260의 돈이 필요하다는 뜻일까?",
         answerChecklist: [
-          "받은 돈을 다음 지급에 재사용할 수 있습니다.",
-          "고정 순서에서는 A100·B20·C0 합계120으로 처리됩니다.",
-          "지시를 1→3→4→2→5→6 순서로 처리하면 A100만으로 됩니다.",
-          "이 수치는 무신용·같은 여섯 건·순서를 둔 모형이며 운영 위험은 남습니다.",
+          "받은 돈을 다음 지급에 재사용할 수 있다.",
+          "고정 순서에서는 A100·B20·C0 합계120으로 처리된다.",
+          "지시를 1→3→4→2→5→6 순서로 처리하면 A100만으로 된다.",
+          "이 수치는 무신용·같은 여섯 건·순서를 둔 모형이며 운영 위험은 남는다.",
         ],
       },
       {
@@ -204578,12 +204578,12 @@ export const ARTICLE_LEARNING: Readonly<
         sectionId: "netting-efficiency",
         requiredConcepts: ["netting-efficiency"],
         question:
-          "여섯 건의 순포지션과 이동액·상계율을 구하고 첫 두 건만의 결과와 비교하세요.",
+          "여섯 건의 순포지션과 이동액·상계율을 구하고 첫 두 건만의 결과와 비교해 보자.",
         answerChecklist: [
-          "전체 순포지션은 A−10·B0·C+10이고 순이동액10입니다.",
-          "1−10/260=25/26≈96.15%입니다.",
-          "첫 두 건의 총액190과 순액10에서는18/19≈94.74%입니다.",
-          "거래가 전혀 없어 총액0이면 이 비율은 정의하지 않습니다.",
+          "전체 순포지션은 A−10·B0·C+10이고 순이동액10이다.",
+          "1−10/260=25/26≈96.15%이다.",
+          "첫 두 건의 총액190과 순액10에서는18/19≈94.74%이다.",
+          "거래가 전혀 없어 총액0이면 이 비율은 정의하지 않는다.",
         ],
       },
       {
@@ -204591,11 +204591,11 @@ export const ARTICLE_LEARNING: Readonly<
         sectionId: "finality",
         requiredConcepts: ["settlement-finality"],
         question:
-          "최종성이 빠른 화면 갱신과 다른 이유와, 잘못 보낸 돈의 반환 청구와 원이체 취소의 차이를 쓰세요.",
+          "최종성이 빠른 화면 갱신과 다른 이유와, 잘못 보낸 돈의 반환 청구와 원이체 취소의 차이를 적어 보자.",
         answerChecklist: [
-          "규칙과 법이 정한 취소 불가능·무조건 이전 시점이 필요합니다.",
-          "최종 처리된 이체와 수취인에게 새 반환을 요구하는 법적 관계는 구분합니다.",
-          "상업은행 또는 FMI 장부를 통한 결제도 가능하므로 중앙은행 계정 이동만으로 일반화하지 않습니다.",
+          "규칙과 법이 정한 취소 불가능·무조건 이전 시점이 필요하다.",
+          "최종 처리된 이체와 수취인에게 새 반환을 요구하는 법적 관계는 구분한다.",
+          "상업은행 또는 FMI 장부를 통한 결제도 가능하므로 중앙은행 계정 이동만으로 일반화하지 않는다.",
         ],
       },
       {
@@ -204603,22 +204603,22 @@ export const ARTICLE_LEARNING: Readonly<
         sectionId: "cross-currency",
         requiredConcepts: ["cross-currency-settlement-risk"],
         question:
-          "가정 환율 1달러=1,400원에서 14억원을 먼저 보냈지만 100만달러를 받지 못했습니다. 무엇이 위험에 노출되며 확정 손실과 어떻게 다른가요?",
+          "가정 환율 1달러=1,400원에서 14억원을 먼저 보냈지만 100만달러를 받지 못했다. 무엇이 위험에 노출되며 확정 손실과 어떻게 다를까?",
         answerChecklist: [
-          "가격 차이뿐 아니라 이미 보낸 원금14억원이 위험에 노출됩니다.",
-          "회수율·담보·법적 청구에 따라 실제 손실은 달라집니다.",
-          "결제 유동성과 대체 거래 비용의 위험도 따로 남습니다.",
+          "가격 차이뿐 아니라 이미 보낸 원금14억원이 위험에 노출된다.",
+          "회수율·담보·법적 청구에 따라 실제 손실은 달라진다.",
+          "결제 유동성과 대체 거래 비용의 위험도 따로 남는다.",
         ],
       },
       {
         level: "basic",
         sectionId: "pvp",
         requiredConcepts: ["payment-versus-payment"],
-        question: "PvP의 조건을 쓰고 없애지 못하는 위험을 구별하세요.",
+        question: "PvP의 조건을 쓰고 없애지 못하는 위험을 구별해 보자.",
         answerChecklist: [
-          "한 통화의 최종 이전이 다른 통화의 최종 이전을 조건으로 합니다.",
-          "두 지급의 논리적 연계를 뜻하며 물리적 전송 시각이나 중앙은행 장부 하나를 뜻하지 않습니다.",
-          "준수되는 교환에서 원금 결제 위험을 없애지만 유동성·대체 비용·운영 위험은 남습니다.",
+          "한 통화의 최종 이전이 다른 통화의 최종 이전을 조건으로 한다.",
+          "두 지급의 논리적 연계를 뜻하며 물리적 전송 시각이나 중앙은행 장부 하나를 뜻하지 않는다.",
+          "준수되는 교환에서 원금 결제 위험을 없애지만 유동성·대체 비용·운영 위험은 남는다.",
         ],
       },
       {
@@ -204626,12 +204626,12 @@ export const ARTICLE_LEARNING: Readonly<
         sectionId: "exposure",
         requiredConcepts: ["netting-efficiency", "gross-versus-net-settlement"],
         question:
-          "상계로 줄어든250을 곧바로 미결제 익스포저라고 할 수 없는 이유와 어떤 자료를 더 봐야 하는지 쓰세요.",
+          "상계로 줄어든250을 곧바로 미결제 익스포저라고 할 수 없는 이유와 어떤 자료를 더 봐야 하는지 적어 보자.",
         answerChecklist: [
-          "250은 총액260에서 순액10을 뺀 지급량 차이입니다.",
-          "유효한 상계 뒤 남는 청구권·담보·보증·손실배분·부도 처리규칙을 확인합니다.",
-          "합계뿐 아니라 상대방·시간·실패시나리오를 봐야 신용노출을 계산합니다.",
-          "상계효율과 신용손실의 단조 관계는 일반적으로 성립하지 않습니다.",
+          "250은 총액260에서 순액10을 뺀 지급량 차이이다.",
+          "유효한 상계 뒤 남는 청구권·담보·보증·손실배분·부도 처리규칙을 확인한다.",
+          "합계뿐 아니라 상대방·시간·실패시나리오를 봐야 신용노출을 계산한다.",
+          "상계효율과 신용손실의 단조 관계는 일반적으로 성립하지 않는다.",
         ],
       },
       {
@@ -204639,12 +204639,12 @@ export const ARTICLE_LEARNING: Readonly<
         sectionId: "hybrid-design",
         requiredConcepts: ["gross-versus-net-settlement", "netting-efficiency"],
         question:
-          "A10·B0·C0에서 첫100 지시가 대기할 때 같은 여섯 건을 묶어 처리할 조건을 계산하세요.",
+          "A10·B0·C0에서 첫100 지시가 대기할 때 같은 여섯 건을 묶어 처리할 조건을 계산해 보자.",
         answerChecklist: [
-          "합산 변화는−10·0·+10이라 처리 후0·0·10입니다.",
-          "모든 지시의 유효성·수락과 계정한도·원자적 이행을 확인합니다.",
-          "첫100 지시를 먼저 확정할 수 없습니다. 일부만 실행하면 묶음 전체의 연계 조건을 보장하지 못하므로 선택한 묶음은 전부 처리하거나 보류합니다.",
-          "설명용 알고리즘이며 실제 한은금융망·FedNow 구현이 아닙니다.",
+          "합산 변화는−10·0·+10이라 처리 후0·0·10이다.",
+          "모든 지시의 유효성·수락과 계정한도·원자적 이행을 확인한다.",
+          "첫100 지시를 먼저 확정할 수 없다. 일부만 실행하면 묶음 전체의 연계 조건을 보장하지 못하므로 선택한 묶음은 전부 처리하거나 보류한다.",
+          "설명용 알고리즘이며 실제 한은금융망·FedNow 구현이 아니다.",
         ],
       },
       {
@@ -204652,12 +204652,12 @@ export const ARTICLE_LEARNING: Readonly<
         sectionId: "finality",
         requiredConcepts: ["settlement-finality"],
         question:
-          "지급 시스템의 법적 최종성과 블록체인의 프로토콜 최종성을 구분하되 단순한 법 대 기술 이분법을 피하세요.",
+          "지급 시스템의 법적 최종성과 블록체인의 프로토콜 최종성을 구분하되 단순한 법 대 기술 이분법을 피하자.",
         answerChecklist: [
-          "프로토콜은 합의 규칙·고장 및 공격 가정 아래 기록의 되돌림을 다룹니다.",
-          "법적 최종성은 지급 의무 이행과 도산시 효력 등 권리 관계를 다룹니다.",
-          "PoW의 확률적 확인과 BFT 계열의 조건부 확정도 구분합니다.",
-          "토큰화 거래에는 두 층의 보장과 운영 조건을 함께 검토해야 합니다.",
+          "프로토콜은 합의 규칙·고장 및 공격 가정 아래 기록의 되돌림을 다룬다.",
+          "법적 최종성은 지급 의무 이행과 도산시 효력 등 권리 관계를 다룬다.",
+          "PoW의 확률적 확인과 BFT 계열의 조건부 확정도 구분한다.",
+          "토큰화 거래에는 두 층의 보장과 운영 조건을 함께 검토해야 한다.",
         ],
       },
       {
@@ -204668,12 +204668,12 @@ export const ARTICLE_LEARNING: Readonly<
           "settlement-finality",
         ],
         question:
-          "한국 소액공동망의 차액 결제와 FedNow의 소액 즉시 결제를 비교해 규모만으로 결제 방식을 결정할 수 없는 이유를 설명하세요.",
+          "한국 소액공동망의 차액 결제와 FedNow의 소액 즉시 결제를 비교해 규모만으로 결제 방식을 결정할 수 없는 이유를 설명해 보자.",
         answerChecklist: [
-          "한국 공동망에서 계산한 기관 간 차액을 한은금융망에서 결제하는 경로를 구분합니다.",
-          "FedNow는 통합 청산 기능을 가진24시간 실시간 총액 결제 사례입니다.",
-          "금액이 작아도 RTGS를 쓸 수 있고 국가별 제도·자격·계정을 확인합니다.",
-          "고객 가용성·기관 간 최종성·자금조달 시점은 별도입니다.",
+          "한국 공동망에서 계산한 기관 간 차액을 한은금융망에서 결제하는 경로를 구분한다.",
+          "FedNow는 통합 청산 기능을 가진24시간 실시간 총액 결제 사례이다.",
+          "금액이 작아도 RTGS를 쓸 수 있고 국가별 제도·자격·계정을 확인한다.",
+          "고객 가용성·기관 간 최종성·자금조달 시점은 별도이다.",
         ],
       },
     ],
@@ -204684,101 +204684,101 @@ export const ARTICLE_LEARNING: Readonly<
         href: "https://www.bis.org/publications/principles-financial-market-infrastructures.pdf",
         sectionId: "source-finality",
         problem:
-          "지시 철회 제한과 최종 이행, 상계 지급량과 실제 위험을 혼동하는 문제입니다.",
+          "지시 철회 제한과 최종 이행, 상계 지급량과 실제 위험을 혼동하는 문제이다.",
         contribution:
-          "원칙8·9·12와3.7.3·용어집을 같은 여섯 지급과 두 통화의 교환에 적용합니다.",
+          "원칙8·9·12와3.7.3·용어집을 같은 여섯 지급과 두 통화의 교환에 적용한다.",
         assumptions:
-          "시스템적으로 중요한 금융시장인프라의 원칙이며 각국 법제와 실제 운영 규칙을 따로 확인합니다.",
+          "시스템적으로 중요한 금융시장인프라의 원칙이며 각국 법제와 실제 운영 규칙을 따로 확인한다.",
         evidenceScope:
-          "실제PDF 인쇄쪽64·76 이미지를 읽고3.8.1·원칙9각주96·원칙12각주112/113을 확인했습니다.",
+          "실제PDF 인쇄쪽64·76 이미지를 읽고3.8.1·원칙9각주96·원칙12각주112/113을 확인했다.",
         notClaim:
-          "한국·미국 서비스의 실제 최종성 시각이나 교육용260·10을 이 문서에서 가져온 것은 아닙니다.",
+          "한국·미국 서비스의 실제 최종성 시각이나 교육용260·10을 이 문서에서 가져온 것은 아니다.",
       },
       {
         title: "한국은행 · 우리나라의 지급결제제도",
         href: "https://www.bok.or.kr/portal/main/contents.do?menuNo=200347",
         sectionId: "boundary",
         problem:
-          "고객 송금 처리와 기관 간 의무 이행의 역할이 드러나지 않는 문제입니다.",
+          "고객 송금 처리와 기관 간 의무 이행의 역할이 드러나지 않는 문제이다.",
         contribution:
-          "금융결제원 지시 확인·중계·차액 정산과 한은금융망 결제를 나누어 읽습니다.",
+          "금융결제원 지시 확인·중계·차액 정산과 한은금융망 결제를 나누어 읽는다.",
         assumptions:
-          "2026년10월4일 확인한 공식 제도 설명이며 모든 개별 송금의 시간 순서를 일반화하지 않습니다.",
+          "2026년10월4일 확인한 공식 제도 설명이며 모든 개별 송금의 시간 순서를 일반화하지 않는다.",
         evidenceScope:
-          "공식 본문 및 그림의 소액·거액 시스템 연결을 직접 확인했습니다.",
+          "공식 본문 및 그림의 소액·거액 시스템 연결을 직접 확인했다.",
         notClaim:
-          "운영 규모·현재 한도·세부 마감 시각이나 미국 제도를 증명하는 자료가 아닙니다.",
+          "운영 규모·현재 한도·세부 마감 시각이나 미국 제도를 증명하는 자료가 아니다.",
       },
       {
         title: "한국은행 · 한은금융망 운영",
         href: "https://www.bok.or.kr/portal/main/contents.do?menuNo=200727",
         sectionId: "hybrid-design",
         problem:
-          "건별 처리와 유동성 절감 기능을 하나의 단순한 양자택일로 읽는 문제입니다.",
+          "건별 처리와 유동성 절감 기능을 하나의 단순한 양자택일로 읽는 문제이다.",
         contribution:
-          "실시간총액과 혼합형 기능의 목적 및 참가 자격을 확인합니다.",
+          "실시간총액과 혼합형 기능의 목적 및 참가 자격을 확인한다.",
         assumptions:
-          "공개된 제도 설명의 범위이며 실제 내부 구현 코드는 제공하지 않습니다.",
+          "공개된 제도 설명의 범위이며 실제 내부 구현 코드는 제공하지 않는다.",
         evidenceScope:
-          "설명용 묶음 계산의 설계 동기를 실제 운영 설명과 비교했습니다.",
+          "설명용 묶음 계산의 설계 동기를 실제 운영 설명과 비교했다.",
         notClaim:
-          "본문의 Python을 한은금융망이나 FedNow의 실제 알고리즘이라고 주장하지 않습니다.",
+          "본문의 Python을 한은금융망이나 FedNow의 실제 알고리즘이라고 주장하지 않는다.",
       },
       {
         title: "한국은행 · 결제완결성 보장대상 지정",
         href: "https://www.bok.or.kr/portal/main/contents.do?menuNo=200721",
         sectionId: "finality",
-        problem: "빠른 화면 갱신을 법적 최종성과 혼동하는 문제입니다.",
-        contribution: "지정 시스템과 도산 관련 특칙의 적용 범위를 구별합니다.",
+        problem: "빠른 화면 갱신을 법적 최종성과 혼동하는 문제이다.",
+        contribution: "지정 시스템과 도산 관련 특칙의 적용 범위를 구별한다.",
         assumptions:
-          "공식 제도 안내이며 개별 반환 권리·소송 결과를 판정하지 않습니다.",
+          "공식 제도 안내이며 개별 반환 권리·소송 결과를 판정하지 않는다.",
         evidenceScope:
-          "법적 근거의 범위와 지정 시스템에 한정된 설명을 직접 읽었습니다.",
+          "법적 근거의 범위와 지정 시스템에 한정된 설명을 직접 읽었다.",
         notClaim:
-          "모든 앱의 완료 표시가 같은 보호를 받거나 착오송금의 반환이 언제나 불가능하다는 뜻은 아닙니다.",
+          "모든 앱의 완료 표시가 같은 보호를 받거나 착오송금의 반환이 언제나 불가능하다는 뜻은 아니다.",
       },
       {
         title: "Federal Reserve Banks · Operating Circular8 (2026-04-01)",
         href: "https://www.frbservices.org/wp-content/uploads/040126-operating-circular-8.pdf",
         sectionId: "finality",
         problem:
-          "기관 간 최종성·조회 화면·반환 송금의 관계를 실제 규칙으로 구별합니다.",
+          "기관 간 최종성·조회 화면·반환 송금의 관계를 실제 규칙으로 구별한다.",
         contribution:
-          "§7.1의 차대변 기록과 입금통지 중 이른 시점, §9.6의 새 반환 이체를 적용합니다.",
+          "§7.1의 차대변 기록과 입금통지 중 이른 시점, §9.6의 새 반환 이체를 적용한다.",
         assumptions:
-          "2026년4월1일 시행판을 현행 공식 목록에서 확인했습니다. FedNow 및 관련 Regulation J의 범위입니다.",
+          "2026년4월1일 시행판을 현행 공식 목록에서 확인했다. FedNow 및 관련 Regulation J의 범위이다.",
         evidenceScope:
-          "실제PDF 조문을 읽고 A의10 완료와 별도 반환에 적용했습니다.",
+          "실제PDF 조문을 읽고 A의10 완료와 별도 반환에 적용했다.",
         notClaim:
-          "반환 요청을 보냈다고 항상 반환이 보장되거나 원이체 기록이 자동 소멸한다는 뜻은 아닙니다.",
+          "반환 요청을 보냈다고 항상 반환이 보장되거나 원이체 기록이 자동 소멸한다는 뜻은 아니다.",
       },
       {
         title:
           "Federal Reserve Banks · FedNow Operating Proceduresv3.6 (2026-04-28)",
         href: "https://www.frbservices.org/wp-content/uploads/042826-fednow-service-operating-procedures.pdf",
         sectionId: "finality",
-        problem: "반환 요청과 실제 반환 지급을 같은 이벤트로 읽는 문제입니다.",
+        problem: "반환 요청과 실제 반환 지급을 같은 이벤트로 읽는 문제이다.",
         contribution:
-          "§2의 통합 청산·24×7 RTGS, §15.2의 camt.056·pacs.004 및 처리 과정을 연결합니다.",
+          "§2의 통합 청산·24×7 RTGS, §15.2의 camt.056·pacs.004 및 처리 과정을 연결한다.",
         assumptions:
-          "2026년4월28일 시행v3.6을 공식 목록에서 확인했고 운영 회람과 관련 법의 우선 관계를 구분합니다.",
-        evidenceScope: "실제PDF91~96쪽 반환 과정과 서론을 읽었습니다.",
+          "2026년4월28일 시행v3.6을 공식 목록에서 확인했고 운영 회람과 관련 법의 우선 관계를 구분한다.",
+        evidenceScope: "실제PDF91~96쪽 반환 과정과 서론을 읽었다.",
         notClaim:
-          "모든 메시지·유동성 관리 송금에 동일한 시간 창이나 고객 자금 가용성 규칙을 적용하지 않습니다.",
+          "모든 메시지·유동성 관리 송금에 동일한 시간 창이나 고객 자금 가용성 규칙을 적용하지 않는다.",
       },
       {
         title: "CLS · CLSSettlement 공식 서비스 설명",
         href: "https://www.cls-group.com/products/settlement/clssettlement/",
         sectionId: "pvp",
-        problem: "외환 교환에서 한쪽 원금 지급만 완료되는 위험을 다룹니다.",
+        problem: "외환 교환에서 한쪽 원금 지급만 완료되는 위험을 다룬다.",
         contribution:
-          "PvP 연결과 다자간 상계가 실제 서비스에서 수행하는 역할을 구분합니다.",
+          "PvP 연결과 다자간 상계가 실제 서비스에서 수행하는 역할을 구분한다.",
         assumptions:
-          "적격 통화·참가자·서비스 규칙에 한정하며 운영 규모와 절감률을 교육용 수치에 대입하지 않습니다.",
+          "적격 통화·참가자·서비스 규칙에 한정하며 운영 규모와 절감률을 교육용 수치에 대입하지 않는다.",
         evidenceScope:
-          "공식 서비스의 연결 지급 및 자금 효율 설명을 확인했습니다.",
+          "공식 서비스의 연결 지급 및 자금 효율 설명을 확인했다.",
         notClaim:
-          "모든 통화쌍에 자동 적용되거나 환율·유동성·운영 위험 전체를 없앤다는 뜻은 아닙니다.",
+          "모든 통화쌍에 자동 적용되거나 환율·유동성·운영 위험 전체를 없앤다는 뜻은 아니다.",
       },
     ],
   },
@@ -210826,30 +210826,30 @@ export const ARTICLE_LEARNING: Readonly<
   "scarcity/scarcity-and-opportunity-cost": {
     entryLevel: true,
     entryNote:
-      "경제학 용어를 하나도 모른다고 가정합니다. 하루를 어떻게 쓸지 정해 본 경험만 있으면 끝까지 읽을 수 있습니다.",
+      "경제학 용어를 하나도 모른다고 가정한다. 하루를 어떻게 쓸지 정해 본 경험만 있으면 끝까지 따라갈 수 있다.",
     coreIdea:
-      "고르는 일은 모자라면서 동시에 쓸 데가 여럿일 때만 생기고, 그때 선택의 값은 치른 돈이 아니라 포기한 것 가운데 가장 좋은 하나입니다. 얼마나 할지는 총액이 아니라 한 단위 더 했을 때 들어오는 것과 나가는 것을 견주어 정하며, 이미 나가서 어느 쪽을 골라도 똑같이 사라진 값은 그 비교에서 뺍니다.",
+      "모자라는 것을 여러 곳에 쓸 수 있을 때 비로소 선택이 생긴다. 지갑에서 나간 돈만 보지 말고 그 탓에 포기한 일 중 가장 나은 하나의 가치를 비용으로 센다. 얼마나 할지 정하려면 총액 대신 한 단위 더 할 때 들어오고 나가는 값을 견준다. 어느 쪽이든 똑같이 잃는 돈은 이미 사라졌으니 비교에서 뺀다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "scarcity-with-alternative-uses",
-        role: "고르는 일이 생기는 두 조건을 세웁니다.",
+        role: "꼭 한쪽을 골라야 하는 두 조건을 찾는다.",
       },
       {
         id: "opportunity-cost",
-        role: "선택의 값을 무엇으로 재는지 정합니다.",
+        role: "무엇을 기준으로 선택의 비용을 잴지 정한다.",
       },
       {
         id: "production-possibility-frontier",
-        role: "기회비용을 두 재화의 경계선과 기울기로 옮깁니다.",
+        role: "두 재화를 만들 수 있는 경계선을 그려 기울기에서 기회비용을 읽는다.",
       },
       {
         id: "marginal-decision-rule",
-        role: "얼마나 할지를 정하는 판정을 세웁니다.",
+        role: "한 단위 더 할지 판단할 기준을 세워 수량을 정한다.",
       },
       {
         id: "sunk-cost",
-        role: "그 판정에서 무엇을 빼야 하는지 정합니다.",
+        role: "그 판단에 넣지 말아야 할 비용을 가려낸다.",
       },
     ],
     conceptExplanations: [
@@ -210857,80 +210857,80 @@ export const ARTICLE_LEARNING: Readonly<
         id: "scarcity-with-alternative-uses",
         sectionId: "why-choose",
         intuition:
-          "모자란 것만으로는 부족하고, 다른 데에도 쓸 수 있어야 고를 일이 생깁니다.",
+          "모자라기만 해서는 고를 일이 생기지 않는다. 그 수단을 다른 데에도 쓸 수 있어야 한다.",
         workedExample:
-          "공기는 넉넉해서 고를 일이 없고, 어제 지나간 시간은 모자라지만 이제 쓸 데가 없어 역시 고를 일이 없습니다.",
+          "공기는 넉넉해서 어디에 쓸지 고를 필요가 없다. 어제 지나간 시간은 부족해도 이제 쓸 곳이 없어 역시 고를 수 없다.",
         boundary:
-          "무엇이 넉넉한지는 시대와 기술에 따라 바뀝니다. 깨끗한 물과 조용한 시간은 한때 자유재였습니다.",
+          "시대와 기술이 바뀌면 무엇이 넉넉한지도 바뀐다. 깨끗한 물과 조용한 시간이 한때는 자유재였다.",
       },
       {
         id: "opportunity-cost",
         sectionId: "opportunity-cost",
         intuition:
-          "값은 지갑에서 나간 돈이 아니라 그 때문에 하지 못한 것입니다.",
+          "지갑에서 나간 돈만 보면 그 선택 때문에 하지 못한 일의 가치가 빠진다.",
         workedExample:
-          "석 달을 시험 준비에 썼고 교재값이 30만 원, 같은 기간에 일했다면 600만 원을 벌었다면 값은 630만 원입니다.",
+          "시험 준비에 석 달과 교재값 30만 원을 썼다. 그 석 달 동안 일했다면 600만 원을 벌 수 있었으므로 비용은 모두 630만 원이다.",
         counterexample:
-          "포기한 것이 일할 기회 600만 원과 여행 200만 원 둘이어도 값은 800만 원이 아니라 600만 원입니다. 동시에 할 수 있었던 것은 하나뿐이기 때문입니다.",
+          "일해서 벌 600만 원과 여행의 가치 200만 원을 모두 포기해도 비용은 600만 원이다. 같은 시간에 둘 중 하나만 할 수 있었으니 합계 800만 원으로 세면 안 된다.",
         boundary:
-          "포기한 것들을 같은 자로 잴 수 있다고 가정합니다. 그 자는 사람마다 다르고 본인도 정확히 알지 못합니다.",
+          "포기한 일의 가치를 같은 기준으로 잴 수 있다고 가정한다. 그 기준은 사람마다 다르고 정작 본인도 정확히 모른다.",
       },
       {
         id: "production-possibility-frontier",
         sectionId: "opportunity-cost",
         intuition:
-          "가진 것을 다 쓴 조합들을 이으면 선이 되고, 그 선의 기울기가 값입니다.",
+          "가진 자원을 다 쓰는 조합을 이으면 경계선이 생긴다. 그 기울기에서 기회비용을 읽는다.",
         workedExample:
-          "8시간에 빵 한 판이 1시간, 케이크 하나가 2시간이면 케이크 한 개의 기회비용은 빵 두 판이고, 조합은 빵 8·케이크 0에서 빵 0·케이크 4까지입니다.",
+          "하루 8시간에 빵 한 판은 1시간, 케이크 하나는 2시간이 걸린다. 조합은 빵 8판과 케이크 0개에서 빵 0판과 케이크 4개까지 이어지며 케이크 한 개의 기회비용은 빵 두 판이다.",
         boundary:
-          "실제 경계선은 직선이 아니라 바깥으로 휩니다. 사람과 장비마다 맞는 일이 달라 한쪽으로 옮길수록 포기해야 하는 양이 늘어납니다.",
+          "실제 경계선은 바깥으로 휜다. 사람마다 잘하는 일이 다르고 장비에도 제 용도가 있어 한쪽으로 옮길수록 포기해야 하는 양이 늘어나기 때문이다.",
       },
       {
         id: "marginal-decision-rule",
         sectionId: "margin",
         intuition:
-          "할지 말지가 아니라 한 개 더 할지를 물으면 멈출 자리가 나옵니다.",
+          "얼마나 할지 정하려면 한 개를 더 했을 때 이득인지 물어본다. 그러면 멈출 자리가 보인다.",
         workedExample:
-          "빵 한 판이 더 벌어 주는 것이 48에서 5씩 줄고 더 드는 것이 12에서 3씩 늘면, 네 판째는 28 대 24라 하고 다섯 판째는 23 대 27이라 하지 않으므로 네 판에서 멈춥니다.",
+          "빵 한 판의 추가 수입은 48에서 5씩 줄고 비용은 12에서 3씩 는다. 네 판째까지는 28을 벌고 24가 들어 이득이지만 다섯 판째는 수입 23에 비용 27이라 네 판에서 멈춘다.",
         proofIdea:
-          "q까지 했을 때의 전체 순이득은 1번째부터 q번째까지의 한 단위 순이득을 더한 값입니다. 각 항이 양수인 동안 이 합은 커지고 음수가 되는 순간부터 작아집니다. MB가 줄고 MC가 늘면 항의 부호가 한 번만 바뀌므로, 부호가 바뀌기 직전까지 더한 지점이 합의 최댓값이 됩니다. 그래서 한 단위 판정만으로 전체 최댓값에 닿습니다.",
+          "q개까지의 전체 순이득은 1번째부터 q번째까지 한 단위씩 남긴 값을 더한 합이다. 각 항이 양수일 때는 합이 커지다가 음수로 바뀌는 순간부터 작아진다. MB가 줄고 MC가 늘면 부호가 한 번만 뒤집힌다. 그러면 부호가 바뀌기 직전까지 더한 합이 가장 크니, 한 단위씩 비교해도 전체 순이득의 최댓값을 찾을 수 있다.",
         counterexample:
-          "규모가 커질수록 단가가 내려가면 처음 몇 단위가 밑지고 그 뒤부터 남습니다. 항의 부호가 음수에서 양수로 바뀌므로 처음 뒤집힌 자리에서 멈추면 가장 좋은 답을 지나칩니다.",
+          "규모가 커질수록 단가가 내려가면 처음 몇 단위는 밑지고 뒤에 가서야 이익이 난다. 항의 부호가 음수에서 양수로 바뀌므로 처음 손해를 볼 때 멈추면 가장 나은 답을 놓친다.",
         boundary:
-          "묶어서만 팔리거나 설비를 통째로 늘려야 하면 한 단위로 쪼개는 것 자체가 되지 않습니다.",
+          "묶음으로만 팔리거나 설비를 통째로 늘려야 하는 일에서는 한 단위씩 쪼개는 것 자체가 불가능하다.",
       },
       {
         id: "sunk-cost",
         sectionId: "sunk",
         intuition:
-          "이미 사라진 돈은 어느 쪽을 골라도 똑같이 사라져 있어 둘을 가르지 못합니다.",
+          "이미 잃은 돈은 어느 쪽을 골라도 똑같이 사라진다. 두 선택의 차이를 바꾸지 못하는 돈이다.",
         workedExample:
-          "재료비 30을 이미 치렀고 지금 구우면 5가 더 들어 20을 받는다면, 굽는 쪽이 15만큼 낫습니다. 전체로는 −15지만 굽지 않으면 −30입니다.",
+          "재료비로 이미 30을 냈다. 지금 구우면 5가 더 들고 20을 받으니 굽는 쪽이 15만큼 낫다. 전체로는 −15지만 굽지 않으면 −30이다.",
         counterexample:
-          "그만두면 10을 돌려받을 수 있다면 그 10은 매몰이 아니라 계속하는 쪽의 비용으로 들어갑니다.",
+          "그만둘 때 10을 돌려받을 수 있다면 그 10은 매몰비용에서 빠진다. 계속하는 쪽이 포기할 돈이기 때문이다.",
         boundary:
-          "지워야 하는 것은 값이지 그 값이 남긴 정보가 아닙니다. 세 번 다 결과가 나빴다면 지출은 지우되 앞으로의 확률은 다시 잡아야 합니다.",
+          "지난 지출액을 지워도 그 지출이 남긴 정보까지 지우면 안 된다. 세 번 다 결과가 나빴다면 이미 쓴 돈은 빼되 앞으로의 성공 확률은 다시 따져야 한다.",
       },
     ],
     conceptStages: [
       {
         label: "00 왜 고르는가",
-        relation: "고르는 일이 생기는 두 조건을 세웁니다.",
+        relation: "꼭 한쪽을 골라야 하는 두 조건을 찾는다.",
         concepts: ["scarcity-with-alternative-uses"],
       },
       {
         label: "01 무엇으로 재는가",
-        relation: "선택의 값을 포기한 최선으로 재고 그것을 경계선으로 옮깁니다.",
+        relation: "포기한 최선으로 선택의 비용을 재고 그 관계를 경계선에 옮겨 본다.",
         concepts: ["opportunity-cost", "production-possibility-frontier"],
       },
       {
         label: "02 얼마나 하는가",
-        relation: "총액이 아니라 한 단위로 물어 멈출 자리를 찾습니다.",
+        relation: "총액만 보지 않고 한 단위씩 견줘서 멈출 곳을 찾는다.",
         concepts: ["marginal-decision-rule"],
       },
       {
         label: "03 무엇을 빼는가",
-        relation: "판정에 들어가면 안 되는 값을 가려냅니다.",
+        relation: "비교에서 빼야 할 돈을 가려낸다.",
         concepts: ["sunk-cost"],
       },
     ],
@@ -210938,7 +210938,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "고르는 일이 생기려면 어떤 조건 두 가지가 함께 있어야 하는지, 각각이 빠지면 왜 안 되는지 쓰세요.",
+          "고를 일이 생기려면 어떤 두 조건이 함께 필요할까? 하나씩 빠지면 왜 선택이 생기지 않을까?",
         answerChecklist: [
           "수단이 모자랄 것",
           "그 수단을 다른 데에도 쓸 수 있을 것",
@@ -210951,7 +210951,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "토요일 오후에 할 수 있는 일이 공부 70, 친구 만나기 50, 알바 45이고 하나만 할 수 있습니다. 공부를 골랐을 때의 기회비용과 순이득을 계산하세요.",
+          "토요일 오후에 할 수 있는 일은 공부 70, 친구 만나기 50, 알바 45 중 하나뿐이다. 공부를 고르면 기회비용과 순이득은 얼마일까?",
         answerChecklist: [
           "포기한 것 중 최선은 50",
           "기회비용은 50",
@@ -210964,7 +210964,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "8시간에 빵 한 판이 1시간, 케이크 하나가 2시간 걸릴 때 케이크 한 개의 기회비용과 경계선의 양 끝을 쓰세요.",
+          "빵 한 판에 1시간, 케이크 하나에 2시간이 걸린다. 8시간을 쓸 때 케이크 한 개의 기회비용은 얼마이고 경계선 양 끝의 조합은 무엇일까?",
         answerChecklist: [
           "케이크 한 개의 기회비용은 빵 두 판",
           "한쪽 끝은 빵 8판과 케이크 0개",
@@ -210977,7 +210977,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "한 판이 더 벌어 주는 것이 48에서 5씩 줄고 더 드는 것이 12에서 3씩 늘 때 몇 판에서 멈춰야 하는지 계산하세요.",
+          "빵 한 판의 추가 수입이 48에서 5씩 줄고 비용이 12에서 3씩 늘면 몇 판까지 굽는 편이 나을까?",
         answerChecklist: [
           "네 판째는 28 대 24라 남음",
           "다섯 판째는 23 대 27이라 밑짐",
@@ -210990,7 +210990,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "재료비 30을 이미 치렀고 돌려받을 수 없습니다. 지금 구우면 5가 더 들고 20을 받습니다. 어느 쪽이 나은지와 30을 어떻게 다루는지 쓰세요.",
+          "재료비 30은 이미 냈고 돌려받을 수 없다. 지금 구우면 5가 더 들고 20을 받는다. 굽는 것과 그만두는 것 중 어느 쪽이 나을까? 30은 어떻게 셀까?",
         answerChecklist: [
           "굽는 쪽이 15만큼 나음",
           "30은 양쪽에 똑같이 들어 있음",
@@ -211003,7 +211003,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "치른 돈으로만 값을 재면 어떤 종류의 결정을 비교할 수 없게 되는지 예를 들어 쓰세요.",
+          "지갑에서 나간 돈만 비용에 넣으면 어떤 선택을 비교할 수 없을까? 구체적인 예를 들어 보자.",
         answerChecklist: [
           "돈이 들지 않는 선택이 전부 공짜가 됨",
           "시간을 쓰는 결정을 비교할 수 없음",
@@ -211016,7 +211016,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "한 단위 판정만으로 전체 순이득의 최댓값에 닿는 이유를 유도하세요.",
+          "한 단위씩 비교하는 것만으로 어떻게 전체 순이득이 가장 큰 지점을 찾을까? 합의 변화를 따라 유도해 보자.",
         answerChecklist: [
           "전체 순이득은 한 단위 순이득의 합",
           "각 항이 양수인 동안 합이 커짐",
@@ -211029,7 +211029,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "규모가 커질수록 단가가 내려가는 경우에 한 단위 판정을 그대로 쓰면 왜 답을 놓치는지 설명하세요.",
+          "규모가 커질수록 단가가 내려갈 때도 한 단위씩 비교해 멈추면 왜 가장 좋은 답을 놓칠까?",
         answerChecklist: [
           "처음 몇 단위가 밑짐",
           "그 뒤부터 남음",
@@ -211042,7 +211042,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "매몰비용을 지우는 규칙이 적용되지 않는 두 경우를 들고, 각각이 왜 예외인지 기회비용으로 설명하세요.",
+          "매몰비용을 지우는 규칙이 그대로 통하지 않는 두 경우는 무엇일까? 기회비용을 써서 왜 예외인지 설명해 보자.",
         answerChecklist: [
           "일부를 회수할 수 있는 경우",
           "회수 가능한 만큼은 계속하는 쪽의 기회비용",
@@ -211055,7 +211055,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "기회비용이 사람마다 다르다는 사실이 왜 혼자 고르는 계산의 한계가 되는지 쓰세요.",
+          "사람마다 기회비용이 다르면 혼자 고르는 계산에는 어떤 한계가 생길까?",
         answerChecklist: [
           "값은 그 사람이 포기한 최선으로 정해짐",
           "남이 무엇을 포기하는지는 알 수 없음",
@@ -211072,58 +211072,58 @@ export const ARTICLE_LEARNING: Readonly<
           "Lionel Robbins, An Essay on the Nature and Significance of Economic Science (1932)",
         href: "https://archive.org/details/1932RobbinsEssayOnTheNatureAndSignificanceOfEconomicScienceOCRe",
         problem:
-          "경제학이 무엇을 다루는 학문인지가 물질적 후생이라는 주제 목록으로 정의되고 있어, 같은 행동이 어떤 때는 대상이고 어떤 때는 아닌 경계가 흐렸습니다.",
+          "물질적 후생과 관련된 주제를 나열하는 방식으로 경제학의 대상을 정의하면 같은 행동이 어떤 때는 연구 대상에 들어가고 어떤 때는 빠지는 이유를 설명하기 어려웠다.",
         contribution:
-          "대상을 주제가 아니라 상황의 형태로 다시 정의했습니다. 목적이 여럿인 것만으로도, 수단이 모자란 것만으로도 부족하며, 수단이 모자라면서 동시에 다른 용도로 쓰일 수 있을 때에만 행동이 선택의 형태를 띤다고 적고, 여기서 경제학을 목적과 대체 용도를 가진 희소한 수단 사이의 관계로 정의합니다.",
+          "로빈스는 주제 목록에서 벗어나 어떤 상황에서 선택이 생기는지로 경제학의 대상을 다시 정의했다. 목적이 여럿이거나 수단이 모자라는 조건 하나만으로는 부족하다. 모자라는 수단을 다른 데도 쓸 수 있을 때 비로소 선택이 생긴다. 이때 경제학은 목적과 대체 용도가 있는 희소한 수단 사이의 관계를 연구한다.",
         assumptions:
-          "목적이 이미 주어져 있다고 두고 그 목적들 사이의 우열이나 형성 과정은 다루지 않습니다.",
+          "목적은 이미 주어졌다고 놓고, 목적 사이의 우열이나 각 목적이 생긴 과정은 다루지 않는다.",
         evidenceScope:
-          "1932년 Macmillan 초판 1장 13~15면입니다. Internet Archive의 스캔 본문을 내려받아 해당 문장들을 직접 대조했습니다. 이 글이 쓰는 것은 두 조건과 정의 문장, 그리고 공기를 자유재로 드는 예까지입니다.",
+          "1932년 Macmillan 초판 1장 13~15면이다. Internet Archive에서 스캔 본문을 내려받아 해당 문장을 직접 대조했다. 이 글에 쓰인 대목은 두 조건과 정의 문장, 공기를 자유재로 든 예까지다.",
         notClaim:
-          "이 정의가 경제학의 유일한 정의라는 뜻이 아닙니다. 발표 당시에도 널리 받아들여지지 않았고, 물질적 후생에 초점을 두는 정의와 오래 경쟁했습니다. 또 같은 책이 이어 가는 가치판단과 효용 비교에 관한 주장은 이 글에서 다루지 않으며, 이 글의 기회비용·한계 판정·매몰비용 전개는 로빈스의 것이 아니라 표준 교과 내용을 이 글이 정리한 것입니다.",
+          "경제학을 이렇게만 정의할 수 있다는 뜻은 아니다. 발표 당시에도 널리 받아들여지지 않았고, 물질적 후생에 초점을 맞춘 정의와 오랫동안 경쟁했다. 로빈스가 같은 책에서 이어 가는 가치판단과 효용 비교에 관한 주장은 다루지 않는다. 기회비용과 한계 판정, 매몰비용에 관한 설명은 로빈스가 쓴 내용으로 돌리지 않고 표준 교과 내용을 바탕으로 정리했다.",
         sectionId: "why-choose",
       },
     ],
   },
   "scarcity/gains-from-trade": {
     entryNote:
-      "앞 글의 기회비용만 알면 됩니다. 사람마다 그 값이 다르다는 사실 하나에서 시작합니다.",
+      "앞 글의 기회비용을 떠올리자. 같은 일을 해도 포기하는 것이 사람마다 다르다는 데서 출발한다.",
     coreIdea:
-      "기회비용이 사람마다 다르면 각자가 싸게 만드는 쪽이 하나씩 갈리고, 두 값 사이에 양쪽 모두 이득인 교환 비율의 구간이 열립니다. 그 구간 안에서 두 사람의 이득을 더한 값은 비율과 무관하게 기회비용의 차이에 거래량을 곱한 것으로 고정되므로, 비율은 이득의 크기가 아니라 나누는 몫만 정합니다.",
+      "기회비용이 다르면 각자 더 싸게 만드는 물건이 하나씩 생긴다. 두 비용 사이에서 바꾸면 둘 다 이득이다. 두 사람이 얻는 이득을 더하면 기회비용의 차이에 거래량을 곱한 값이 나온다. 거래량이 같으면 교환 비율은 각자의 몫만 바꾼다.",
     assumedKnowledge: [
       {
         id: "opportunity-cost",
-        role: "만든 양이 아니라 포기한 것으로 값을 재는 규칙을 그대로 가져옵니다.",
+        role: "앞 글에서처럼 하나를 만드느라 포기한 다른 물건의 양으로 비용을 잰다.",
       },
       {
         id: "production-possibility-frontier",
-        role: "만들 수 있는 조합의 경계를 세워 두고 소비가 그 바깥으로 나가는 것을 보입니다.",
+        role: "각자 만들 수 있는 조합의 경계선을 긋고 교환한 뒤 소비할 조합이 그 선을 넘어서는지 살핀다.",
       },
       {
         id: "marginal-decision-rule",
-        role: "기회비용이 수량에 따라 오를 때 특화가 어디서 멈추는지에 씁니다.",
+        role: "수량에 따라 기회비용이 오르면 어디까지 특화하는 편이 나은지 판단한다.",
       },
     ],
     introducedHere: [
       {
         id: "absolute-vs-comparative-advantage",
-        role: "더 많이 만드는 것과 더 싸게 만드는 것을 가릅니다.",
+        role: "더 많이 만드는 사람과 더 싸게 만드는 사람을 구분한다.",
       },
       {
         id: "terms-of-trade-range",
-        role: "둘 다 이득인 비율의 구간을 정의합니다.",
+        role: "어떤 비율로 바꿔야 둘 다 이득인지 구간을 정한다.",
       },
       {
         id: "gains-from-specialization",
-        role: "이득의 크기가 무엇으로 정해지는지 보입니다.",
+        role: "두 사람이 얻는 이득의 합을 무엇이 정하는지 알아본다.",
       },
       {
         id: "consumption-beyond-own-frontier",
-        role: "그 이득이 각자에게 어떤 모습으로 돌아오는지 보입니다.",
+        role: "교환을 마친 뒤 각자 손에 남는 것을 확인한다.",
       },
       {
         id: "transaction-cost",
-        role: "구간을 갉아먹는 값을 정의합니다.",
+        role: "어떤 비용이 구간을 좁히는지 짚는다.",
       },
     ],
     conceptExplanations: [
@@ -211131,81 +211131,81 @@ export const ARTICLE_LEARNING: Readonly<
         id: "absolute-vs-comparative-advantage",
         sectionId: "two-advantages",
         intuition:
-          "더 많이 만드는 쪽과 더 싸게 만드는 쪽은 같지 않습니다.",
+          "더 많이 만드는 사람이 더 비싸게 만들 수도 있다.",
         workedExample:
-          "가온은 하루에 빵 8판이나 케이크 4개, 나루는 빵 3판이나 케이크 3개를 만듭니다. 케이크 한 개의 값이 가온은 빵 2판, 나루는 빵 1판이라 케이크는 나루가 쌉니다.",
+          "가온은 하루에 빵 8판이나 케이크 4개, 나루는 빵 3판이나 케이크 3개를 굽는다. 케이크 한 개를 구우려면 가온은 빵 2판, 나루는 빵 1판을 포기한다. 케이크는 나루가 더 싸게 굽는다.",
         proofIdea:
-          "한 사람의 두 기회비용은 서로의 역수입니다. 케이크 값이 빵 c판이면 빵 값은 케이크 1/c개입니다. 두 사람의 케이크 값이 c₁ < c₂이면 빵 값은 1/c₁ > 1/c₂가 되므로, 케이크가 싼 쪽은 반드시 빵이 비쌉니다. 그래서 두 재화 모두에서 비교우위를 가질 수 없습니다.",
+          "한 사람의 두 기회비용은 서로 역수다. 케이크 한 개가 빵 c판이면 빵 한 판은 케이크 1/c개다. 두 사람의 케이크 비용이 c₁ < c₂이면 빵 비용은 1/c₁ > 1/c₂다. 케이크를 더 싸게 만들면 빵은 더 비싸게 만든다. 한 사람이 두 재화 모두에 비교우위를 가질 수 없는 이유다.",
         counterexample:
-          "두 사람의 기회비용이 같으면 어느 쪽에도 비교우위가 생기지 않습니다. 절대우위 차이가 아무리 커도 마찬가지입니다.",
+          "기회비용이 같으면 어느 쪽에도 비교우위가 없다. 절대우위 차이가 아무리 커도 그렇다.",
         boundary:
-          "재화가 둘보다 많아지면 순위는 정해져도 어디서 끊을지는 교환 비율이 함께 정해져야 나옵니다.",
+          "재화가 셋 이상이면 순위를 알아도 교환 비율까지 정해져야 어디서 나눌지 알 수 있다.",
       },
       {
         id: "terms-of-trade-range",
         sectionId: "trade-range",
         intuition:
-          "파는 쪽은 자기 값보다 많이 받아야 하고 사는 쪽은 자기 값보다 적게 줘야 합니다.",
+          "파는 쪽은 자기 비용보다 더 받고 사는 쪽은 자기 비용보다 덜 내야 한다.",
         workedExample:
-          "나루의 값이 빵 1판, 가온의 값이 빵 2판이면 케이크 한 개에 빵 1판에서 2판 사이여야 둘 다 받아들입니다. 0.8판이면 나루가, 2.4판이면 가온이 거부합니다.",
+          "케이크 한 개를 만들 때 나루는 빵 1판, 가온은 빵 2판을 포기한다. 빵 1판보다 많고 2판보다 적어야 둘 다 이득이다. 0.8판이면 나루가, 2.4판이면 가온이 거부한다.",
         proofIdea:
-          "넘기는 쪽은 케이크 한 개를 주고 빵 x판을 받는데, 그 케이크를 만드는 대신 빵을 만들었다면 c_저판을 가질 수 있었습니다. 그러니 x > c_저여야 넘길 이유가 생깁니다. 받는 쪽은 빵 x판을 주고 케이크 한 개를 얻는데, 직접 만들었다면 c_고판이 들었을 것이므로 x < c_고여야 받을 이유가 생깁니다. 두 조건을 함께 쓰면 c_저 < x < c_고이고, 이런 x가 존재할 조건은 c_저 < c_고입니다. 그 조건이 곧 비교우위가 갈렸다는 말이며, 구간의 폭은 c_고 − c_저입니다.",
+          "파는 사람은 케이크 한 개를 주고 빵 x판을 받는다. 같은 시간에 빵 c_저판을 만들 수 있었으므로 x > c_저여야 팔 이유가 생긴다. 사는 사람은 빵 x판을 주고 케이크 한 개를 받는다. 직접 만들면 빵 c_고판이 들었을 테니 x < c_고여야 살 이유가 생긴다. 두 조건은 c_저 < x < c_고다. 이런 x가 있으려면 c_저 < c_고여야 한다. 이때 비교우위가 갈리고 구간의 폭은 c_고 − c_저가 된다.",
         counterexample:
-          "두 사람의 케이크 기회비용이 둘 다 빵 1.5판이면 c_저 = c_고라 구간의 폭이 0이 되어 어떤 비율을 잡아도 한쪽은 이득이 0이거나 손해입니다. 한쪽이 상대보다 열 배 많이 만들어도 마찬가지이므로, 구간을 여는 것은 생산량 차이가 아니라 기회비용 차이입니다.",
+          "케이크 한 개를 만들 때 둘 다 빵 1.5판을 포기한다면 c_저 = c_고다. 폭이 0이라 어느 비율에서든 적어도 한쪽은 이득이 0이거나 손해다. 한 사람이 열 배나 많이 만들어도 기회비용에 차이가 없으면 구간이 열리지 않는다.",
         boundary:
-          "구간 안 어디로 정해지는지는 이 계산이 답하지 않습니다. 서로의 값을 모르면 그 다툼 자체가 비용이 됩니다.",
+          "구간 안 어디로 정해질지는 이 계산만으로 알 수 없다. 서로 비용을 모를 때는 흥정에도 비용이 든다.",
       },
       {
         id: "gains-from-specialization",
         sectionId: "where-gain-comes-from",
         intuition:
-          "물건을 주고받는 행위가 아니라 무엇을 만들지가 바뀐 것이 이득을 만듭니다.",
+          "무엇을 주고받을지 정한 덕에 생산할 일을 나눌 수 있다. 그때 이득이 생긴다.",
         workedExample:
-          "케이크 두 개를 주고받을 때 비율이 1.5판이면 가온 1판·나루 1판, 0.8판이면 가온 2.4판·나루 −0.4판인데 합은 언제나 2판입니다.",
+          "케이크 두 개를 바꾼다고 하자. 1.5판이면 가온 1판과 나루 1판, 0.8판이면 가온 2.4판과 나루 −0.4판이다. 두 경우 모두 계산한 합은 2판이지만 뒤의 조건은 나루가 거부한다.",
         proofIdea:
-          "가온의 이득은 Q(c_고 − x), 나루의 이득은 Q(x − c_저)입니다. 더하면 Qx가 서로 지워져 Q(c_고 − c_저)만 남습니다. x가 식에서 사라지므로 총이득은 비율과 무관합니다.",
+          "가온의 이득은 Q(c_고 − x), 나루의 이득은 Q(x − c_저)다. 더하면 Qx가 서로 지워져 Q(c_고 − c_저)만 남는다. x가 사라지므로 총이득은 비율과 무관하다.",
         counterexample:
-          "두 기회비용이 같으면 c_고 − c_저가 0이라 총이득도 0입니다. 비율을 아무리 잘 잡아도 나눌 것이 없습니다.",
+          "두 기회비용이 같으면 c_고 − c_저가 0이어서 총이득도 0이다. 비율을 어떻게 잡아도 나눌 게 없다.",
         boundary:
-          "기회비용이 수량에 따라 오르면 완전한 특화 전에 멈추게 되어 이 값이 상한이 됩니다.",
+          "수량이 늘 때 기회비용이 오르면 완전히 특화하기 전에 멈춘다. 이때 계산한 값은 상한이 된다.",
       },
       {
         id: "consumption-beyond-own-frontier",
         sectionId: "where-gain-comes-from",
         intuition:
-          "혼자서는 만들 수 없던 조합을 갖게 됩니다.",
+          "혼자서는 만들 수 없던 조합을 얻는다.",
         workedExample:
-          "가온이 케이크 2개를 직접 만들면 빵 4판이 남지만, 빵 8판을 만들어 3판을 넘기면 빵 5판과 케이크 2개가 됩니다.",
+          "가온이 케이크 2개를 직접 만들면 빵 4판이 남는다. 빵 8판을 만들어 3판을 넘기면 빵 5판과 케이크 2개가 생긴다.",
         boundary:
-          "만들 수 있는 경계가 밀린 것이 아닙니다. 경계는 그대로이고 그 바깥으로 가는 다른 경로가 생긴 것입니다.",
+          "혼자 만들 수 있는 한계는 그대로다. 상대와 바꿔 그 바깥의 조합을 얻는다.",
       },
       {
         id: "transaction-cost",
         sectionId: "transaction-cost",
         intuition:
-          "옮기는 값만이 아니라 찾고 재고 강제하는 값까지 들어갑니다.",
+          "물건을 나르고 상대를 찾고 품질을 확인하고 약속을 지키게 하는 비용을 모두 센다.",
         workedExample:
-          "케이크 한 개당 빵 0.5판이 들면 가온의 상한이 2판에서 1.5판으로 내려와 구간이 절반이 되고 총이득도 2판에서 1판이 됩니다.",
+          "가온이 한 개당 빵 0.5판을 부담하면 상한이 2판에서 1.5판으로 내려간다. 구간의 폭은 절반이 되고 두 개를 바꿀 때 총이득도 2판에서 1판이 된다.",
         counterexample:
-          "이 값이 기회비용의 차이인 1판을 넘으면 비교우위가 갈려 있어도 구간이 사라져 교환이 일어나지 않습니다.",
+          "비용이 기회비용의 차이인 1판을 넘으면 비교우위가 갈려도 둘 다 이득인 비율이 사라져 거래가 이뤄지지 않는다.",
         boundary:
-          "이 글은 이 비용을 하나의 숫자로만 다룹니다. 무엇으로 이루어져 있고 어떻게 낮추는지는 다루지 않습니다.",
+          "여기서는 비용을 한 숫자로 다룬다. 각 항목에 얼마가 들고 어떻게 낮추는지까지 따지지는 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "00 무엇이 갈리는가",
-        relation: "더 많이 만드는 것과 더 싸게 만드는 것을 가릅니다.",
+        relation: "더 많이 만드는 사람과 더 싸게 만드는 사람을 구분한다.",
         concepts: ["absolute-vs-comparative-advantage"],
       },
       {
         label: "01 어떤 비율인가",
-        relation: "둘 다 이득인 비율의 구간을 찾습니다.",
+        relation: "둘 다 이득을 보는 비율의 구간을 찾는다.",
         concepts: ["terms-of-trade-range"],
       },
       {
         label: "02 이득은 어디서 오는가",
-        relation: "이득의 크기와 그것이 돌아오는 모습을 봅니다.",
+        relation: "이득이 얼마나 생기고 누구에게 돌아가는지 본다.",
         concepts: [
           "gains-from-specialization",
           "consumption-beyond-own-frontier",
@@ -211213,7 +211213,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 무엇이 갉아먹는가",
-        relation: "구간을 좁히거나 없애는 값을 셉니다.",
+        relation: "구간을 좁히거나 없애는 비용을 센다.",
         concepts: ["transaction-cost"],
       },
     ],
@@ -211221,7 +211221,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "가온이 하루에 빵 8판이나 케이크 4개, 나루가 빵 3판이나 케이크 3개를 만들 때 네 개의 기회비용을 모두 계산하세요.",
+          "가온은 하루에 빵 8판이나 케이크 4개, 나루는 빵 3판이나 케이크 3개를 굽는다. 네 가지 기회비용은 얼마씩일까?",
         answerChecklist: [
           "가온의 케이크 값은 빵 2판",
           "가온의 빵 값은 케이크 0.5개",
@@ -211234,7 +211234,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "위 숫자에서 누가 무엇에 절대우위이고 누가 무엇에 비교우위인지 쓰세요.",
+          "두 사람 중 누구에게 어떤 물건의 절대우위와 비교우위가 있을까?",
         answerChecklist: [
           "가온이 빵과 케이크 모두에 절대우위",
           "빵은 가온이 비교우위",
@@ -211247,7 +211247,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "케이크 한 개를 빵 몇 판에 바꿔야 둘 다 받아들이는지 구간을 구하고, 0.8판과 2.4판에서 각각 누가 거부하는지 쓰세요.",
+          "케이크 한 개에 빵 몇 판을 줘야 둘 다 이득일까? 0.8판과 2.4판에서는 각각 누가 거부할까?",
         answerChecklist: [
           "구간은 빵 1판에서 2판 사이",
           "0.8판이면 나루가 거부",
@@ -211260,7 +211260,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "케이크 두 개를 비율 1.5판에 주고받을 때 두 사람의 이득과 그 합을 계산하세요.",
+          "케이크 두 개를 한 개당 빵 1.5판에 바꿀 때 각자의 이득과 합은 얼마일까?",
         answerChecklist: [
           "가온은 2 × (2 − 1.5) = 1판",
           "나루는 2 × (1.5 − 1) = 1판",
@@ -211273,7 +211273,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "가온이 특화해서 빵 8판을 만들고 3판을 넘겼을 때의 조합을, 직접 케이크 2개를 만들었을 때와 비교하세요.",
+          "가온이 빵 8판을 구워 3판을 넘긴 뒤 손에 남는 조합은 케이크 2개를 직접 만든 경우와 어떻게 다를까?",
         answerChecklist: [
           "직접 만들면 빵 4판과 케이크 2개",
           "교환하면 빵 5판과 케이크 2개",
@@ -211286,7 +211286,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "케이크 한 개당 빵 0.5판의 거래비용이 붙을 때 구간과 총이득이 어떻게 바뀌는지 계산하세요.",
+          "케이크 한 개당 빵 0.5판의 거래비용을 내면 구간과 총이득이 어떻게 바뀔까?",
         answerChecklist: [
           "가온의 상한이 1.5판으로 내려감",
           "구간은 1판에서 1.5판",
@@ -211299,7 +211299,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "한 사람이 두 재화 모두에서 비교우위를 가질 수 없음을 기회비용의 관계로 증명하세요.",
+          "한 사람이 두 재화 모두에 비교우위를 가질 수 없다는 사실을 기회비용의 관계로 어떻게 증명할까?",
         answerChecklist: [
           "한 사람의 두 기회비용은 서로의 역수",
           "케이크 값이 c이면 빵 값은 1/c",
@@ -211312,7 +211312,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "총이득이 교환 비율과 무관함을 식으로 유도하고, 그 사실이 협상에 대해 무엇을 말해 주는지 쓰세요.",
+          "총이득이 교환 비율과 무관하다는 걸 식으로 어떻게 보일까? 이 결과가 협상에 관해 알려 주는 것은 무엇일까?",
         answerChecklist: [
           "가온의 이득은 Q(c_고 − x)",
           "나루의 이득은 Q(x − c_저)",
@@ -211325,7 +211325,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "기회비용이 수량에 따라 오르면 왜 완전한 특화가 답이 아닌지, 앞 글의 판정을 써서 설명하세요.",
+          "수량이 늘 때 기회비용이 오른다면 왜 완전히 특화하기 전에 멈출까? 앞 글에서 한 단위씩 비교한 방법으로 설명해 보자.",
         answerChecklist: [
           "한쪽으로 몰수록 그쪽 기회비용이 오름",
           "어느 지점에서 상대의 값과 만남",
@@ -211338,7 +211338,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "교환을 늘리는 방법이 왜 두 가지뿐인지 구간의 식으로 설명하고, 각각의 예를 드세요.",
+          "구간의 폭을 식으로 쓰면 교환할 여지를 늘리는 방법이 왜 두 가지일까? 각각 어떤 예가 있을까?",
         answerChecklist: [
           "구간의 폭은 기회비용의 차이에서 거래비용을 뺀 값",
           "차이를 키우거나 거래비용을 줄이는 두 길",
@@ -211355,58 +211355,58 @@ export const ARTICLE_LEARNING: Readonly<
           "David Ricardo, On the Principles of Political Economy, and Taxation (1817)",
         href: "https://www.gutenberg.org/ebooks/33310",
         problem:
-          "한 나라가 모든 것을 더 적은 노동으로 만들 수 있으면 교역할 이유가 없어 보인다는 문제가 남아 있었습니다.",
+          "한 나라가 모든 물건을 더 적은 노동으로 만든다면 굳이 교역할 까닭이 있을까 하는 의문이 남았다.",
         contribution:
-          "잉글랜드가 옷감에 100명·포도주에 120명, 포르투갈이 포도주에 80명·옷감에 90명이 드는 예를 들어, 포르투갈이 둘 다 적게 드는데도 교환이 일어나고 이득이라는 것을 보였습니다. 이유는 포르투갈이 포도주에 자본을 쓰는 편이 옷감을 직접 만드는 것보다 더 많은 옷감을 가져다주기 때문입니다.",
+          "잉글랜드는 옷감에 100명, 포도주에 120명이 들고 포르투갈은 포도주에 80명, 옷감에 90명이 든다. 포르투갈은 둘 다 노동이 덜 들어도 교환하면 이득이다. 자본을 포도주에 쓰면 직접 만들 때보다 더 많은 옷감을 얻기 때문이다.",
         assumptions:
-          "노동이 가치의 기준이고 자본이 나라 사이를 쉽게 옮겨 다니지 않는다고 둡니다. 뒤쪽 전제를 본문에서 직접 밝히며, 그래서 한 나라 안에서는 같은 교환이 일어나지 않는다고 적습니다.",
+          "노동으로 가치를 재고 자본이 나라 사이를 쉽게 옮겨 다니지 않는다고 가정한다. 리카도는 두 번째 가정을 본문에 밝히며 한 나라 안에서는 같은 교환이 일어나지 않는다고 썼다.",
         evidenceScope:
-          "1817년 John Murray 초판이며 Project Gutenberg 전자화본으로 해당 장 본문을 직접 대조했습니다. 초판에서 이 장은 6장이고 흔히 인용되는 7장 번호는 1821년 3판의 것입니다.",
+          "1817년 John Murray 초판의 해당 장 본문을 Project Gutenberg 전자화본으로 직접 대조했다. 초판에서는 6장이고 흔히 인용하는 7장은 1821년 3판의 번호다.",
         notClaim:
-          "이 글의 기회비용 표현은 리카도의 것이 아닙니다. 리카도는 노동 투입량으로 논증했고, 기회비용으로 다시 적는 방식은 뒤에 자리 잡은 것입니다. 또 이 예가 교역이 언제나 모두를 이롭게 한다는 뜻도 아닙니다. 이득은 나라 단위의 합계이고 그 안에서 누가 얻고 누가 잃는지는 이 논증이 말해 주지 않습니다.",
+          "리카도는 노동 투입량으로 논증했다. 이 글처럼 기회비용으로 다시 설명하는 방식은 나중에 자리 잡았다. 이 예만으로 교역이 늘 모두에게 이롭다고 할 수 없다. 이득은 나라 단위로 합친 값이다. 그 안에서 누가 얻고 누가 잃는지까지 이 논증이 알려 주지는 않는다.",
         sectionId: "two-advantages",
       },
     ],
   },
   "prices/supply-demand-and-equilibrium": {
     entryNote:
-      "앞 두 글의 기회비용과 한 단위 판정만 있으면 됩니다. 여기서는 사람이 둘에서 여럿으로 늘어납니다.",
+      "앞 두 글에서 기회비용을 재고 한 단위씩 비교했다. 이번에는 두 사람이 거래하던 곳에 사람이 더 온다.",
     coreIdea:
-      "사려는 줄은 지불용의의 내림차순이고 팔려는 줄은 한 개 더 드는 값의 오름차순이며, 두 줄의 정체는 모두 기회비용입니다. 값에서 두 줄의 길이 차이가 값을 미는 힘이 되고 값이 움직이면 그 차이가 줄어들기 때문에, 아무도 서로의 사정을 몰라도 어긋남이 0인 한 값으로 모입니다.",
+      "사려는 쪽은 최대 금액이 큰 순서로, 팔려는 쪽은 한 개 더 만드는 비용이 낮은 순서로 선다. 두 쪽 모두 기회비용을 따진다. 두 줄의 길이가 다르면 거래하지 못한 쪽이 가격을 바꾼다. 그 차이를 줄이는 쪽으로 가격이 움직이므로 서로의 사정을 몰라도 차이가 0인 가격에 모인다.",
     assumedKnowledge: [
       {
         id: "opportunity-cost",
-        role: "두 줄의 높이가 무엇으로 정해지는지의 근거로 씁니다.",
+        role: "각자가 포기할 수 있는 기회가 두 줄의 높이를 어떻게 정하는지 살핀다.",
       },
       {
         id: "marginal-decision-rule",
-        role: "파는 쪽이 평균이 아니라 한 개 더로 판단하는 근거로 씁니다.",
+        role: "파는 쪽에서 한 개를 더 만들 때 드는 비용으로 판단하는 까닭을 설명한다.",
       },
       {
         id: "terms-of-trade-range",
-        role: "둘 사이의 구간이 여럿 사이에서 어떻게 한 점으로 좁혀지는지 잇습니다.",
+        role: "두 사람이 받아들일 비율의 구간이 여러 사람 사이에서 어떻게 한 점으로 좁아지는지 알아본다.",
       },
     ],
     introducedHere: [
       {
         id: "willingness-to-pay",
-        role: "사려는 줄의 정체를 정의합니다.",
+        role: "사려는 쪽의 줄에 누가 먼저 서는지 정한다.",
       },
       {
         id: "supply-as-marginal-cost",
-        role: "팔려는 줄의 정체를 정의합니다.",
+        role: "팔려는 쪽의 줄에 누가 먼저 서는지 정한다.",
       },
       {
         id: "market-equilibrium",
-        role: "값이 멈추는 자리를 정의합니다.",
+        role: "어느 가격에서 멈출지 찾는다.",
       },
       {
         id: "excess-demand-adjustment",
-        role: "그 자리로 값을 미는 힘을 정의합니다.",
+        role: "가격이 왜 그쪽으로 움직이는지 알아본다.",
       },
       {
         id: "shift-vs-movement-along",
-        role: "값이 바뀐 것과 사정이 바뀐 것을 가릅니다.",
+        role: "가격만 바뀐 경우와 두 줄 중 하나가 움직인 경우를 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -211414,78 +211414,78 @@ export const ARTICLE_LEARNING: Readonly<
         id: "willingness-to-pay",
         sectionId: "demand-side",
         intuition:
-          "사람마다 그것에 낼 수 있는 최대 금액이 있고 그 기준은 다른 데 쓸 곳입니다.",
+          "사람마다 낼 뜻이 있는 최대 금액이 있다. 그 돈을 다른 곳에 쓰면 얻을 수 있는 것이 기준이다.",
         workedExample:
-          "여섯 명의 최대 금액이 10, 9, 8, 7, 6, 5이면 값이 7일 때 네 명이 남고 8일 때 세 명이 남습니다.",
+          "여섯 명의 최대 금액이 10, 9, 8, 7, 6, 5라고 하자. 가격이 7이면 네 명이 남고 8이면 세 명이 남는다.",
         boundary:
-          "이 금액을 본인도 정확히 알지 못하고 물어봐도 사실대로 말할 이유가 없습니다. 줄의 모양은 관찰된 선택에서 되짚어 재는 것입니다.",
+          "본인도 정확한 금액을 모르거나 물어봐도 사실대로 답할 이유가 없을 수 있다. 실제 선택을 보고 줄의 모양을 거꾸로 추정한다.",
       },
       {
         id: "supply-as-marginal-cost",
         sectionId: "supply-side",
         intuition:
-          "한 개를 더 만드는 데 드는 값보다 많이 받으면 만듭니다.",
+          "한 개를 더 만드는 비용보다 많이 받으면 만든다.",
         workedExample:
-          "여섯의 드는 값이 4, 5, 6, 7, 8, 9이면 값이 7일 때 네 개가 나오고 6일 때 세 개가 나옵니다.",
+          "한 개씩 더 만드는 비용이 4, 5, 6, 7, 8, 9라면 가격이 7일 때 네 개, 6일 때 세 개가 나온다.",
         boundary:
-          "이미 지은 공장처럼 되돌릴 수 없는 값은 이 판단에 들어가지 않습니다. 그래서 파는 쪽의 줄은 평균 비용이 아니라 한계 비용으로 그려집니다.",
+          "이미 지은 공장처럼 되돌릴 수 없는 비용은 이번 한 개를 만들지 결정할 때 빼 둔다. 그래서 공급곡선을 그릴 때는 한계비용을 쓴다.",
       },
       {
         id: "market-equilibrium",
         sectionId: "adjustment",
         intuition:
-          "정해졌다는 것은 더 움직일 이유를 가진 사람이 없다는 뜻입니다.",
+          "가격이 멈추면 더 바꿀 이유가 있는 사람이 남지 않는다.",
         workedExample:
-          "위 두 줄에서 값이 7이면 사려는 쪽과 팔려는 쪽이 각각 넷으로 같아져 값이 멈춥니다.",
+          "이 예에서 가격이 7이면 양쪽이 넷씩이어서 가격이 멈춘다.",
         proofIdea:
-          "Q_d(P)가 줄고 Q_s(P)가 느는 함수이면 그 차이 Q_d(P) − Q_s(P)는 P에 대해 단조 감소합니다. 단조 감소 함수는 0을 많아야 한 번만 지나므로 어긋남이 0인 값이 여럿일 수 없습니다. 그리고 그 값보다 낮으면 차이가 양수, 높으면 음수이므로 조정이 언제나 그 값을 향합니다.",
+          "P가 오를 때 Q_d(P)가 계속 줄고 Q_s(P)가 계속 늘면 그 차이 Q_d(P) − Q_s(P)는 엄격히 감소한다. 차이가 0인 가격은 많아야 하나다. 그보다 낮은 가격에서 차이는 양수이고 높은 가격에서는 음수다. 어느 쪽에서든 그 가격을 향해 조정한다.",
         counterexample:
-          "값이 오를수록 팔려는 양이 도리어 줄어드는 구간이 있으면 차이가 단조가 아니게 되어 교차가 여럿이 되고, 어떤 교차에서는 조정이 균형에서 멀어지는 쪽으로 작동합니다.",
+          "가격이 오를수록 팔려는 양이 주는 구간에서는 두 수량의 차이가 한 방향으로만 움직이지 않을 수 있다. 교차점이 여러 개 생기고 어떤 점에서는 조정이 균형에서 멀어지는 쪽으로 작용할 수 있다.",
         boundary:
-          "값을 규제로 묶어 두면 어긋남이 있어도 값이 움직이지 못해 남은 쪽이 그대로 남습니다.",
+          "규제로 가격을 묶어 두면 두 수량이 달라도 가격이 움직이지 못한다. 거래하지 못한 쪽이 그대로 남는다.",
       },
       {
         id: "excess-demand-adjustment",
         sectionId: "adjustment",
         intuition:
-          "못 산 사람은 더 부를 수 있고 못 판 사람은 깎을 수 있습니다.",
+          "못 산 사람이 가격을 올려 부르거나 못 판 사람이 깎을 수 있다.",
         workedExample:
-          "값이 5면 어긋남이 4라 값이 오르고, 6이면 2로 줄고, 7이면 0이 됩니다. 9에서 시작하면 어긋남이 −4라 내려와 역시 7에 닿습니다.",
+          "가격이 5면 차이는 4다. 가격이 올라 6이 되면 차이가 2로 줄고 7이면 0이 된다. 9에서 시작하면 차이는 −4다. 가격이 내려가 역시 7에 닿는다.",
         boundary:
-          "움직이는 속도는 시장마다 다르고 이 식은 방향만 말해 줍니다. 얼마나 걸리는지는 상대를 찾고 값을 다시 부르는 데 드는 값이 정합니다.",
+          "이 식으로는 방향을 알 수 있다. 걸리는 시간은 시장마다 다르다. 상대를 찾고 가격을 다시 부르는 데 드는 비용이 속도에 영향을 준다.",
       },
       {
         id: "shift-vs-movement-along",
         sectionId: "shift-vs-move",
         intuition:
-          "값이 바뀐 것과 사정이 바뀐 것은 다른 사건입니다.",
+          "가격만 바꿔 부를 때와 최대 금액이나 비용이 달라질 때를 구분한다.",
         workedExample:
-          "모두가 2씩 더 낼 뜻이 생기면 값 8에 다섯 개가 되고, 만드는 값이 2씩 싸지면 값 6에 다섯 개가 됩니다. 양은 같은데 값이 반대입니다.",
+          "모두 2씩 더 내려 하면 가격 8에 다섯 개, 만드는 비용이 2씩 싸지면 가격 6에 다섯 개다. 양은 같고 가격은 서로 반대 방향으로 움직였다.",
         counterexample:
-          "사정을 그대로 두고 값만 8로 부르면 팔려는 쪽 다섯에 사려는 쪽 셋이라 둘이 남아 값이 되돌아옵니다. 같은 8이지만 하나는 유지되고 하나는 유지되지 않습니다.",
+          "다른 조건은 그대로 두고 가격만 8로 부르면 팔려는 다섯에 사려는 셋이라 둘이 남는다. 모두 더 내려 할 때와 달리 이 8은 유지되지 않는다.",
         boundary:
-          "두 줄이 동시에 움직이면 값과 양의 조합만으로 어느 쪽이 얼마나 움직였는지 갈라내지 못합니다.",
+          "두 줄이 동시에 움직이면 가격과 수량만으로 어느 쪽이 얼마나 움직였는지 가릴 수 없다.",
       },
     ],
     conceptStages: [
       {
         label: "00 사려는 쪽",
-        relation: "사려는 줄이 무엇으로 이루어졌는지 봅니다.",
+        relation: "사는 쪽이 얼마까지 내려고 하는지 본다.",
         concepts: ["willingness-to-pay"],
       },
       {
         label: "01 팔려는 쪽",
-        relation: "팔려는 줄이 무엇으로 이루어졌는지 봅니다.",
+        relation: "파는 쪽이 한 개 더 만드는 데 얼마를 쓰는지 본다.",
         concepts: ["supply-as-marginal-cost"],
       },
       {
         label: "02 왜 멈추는가",
-        relation: "어긋남이 값을 밀어 한 자리로 모입니다.",
+        relation: "가격이 달라지며 두 줄의 길이 차이가 줄어든다.",
         concepts: ["excess-demand-adjustment", "market-equilibrium"],
       },
       {
         label: "03 무엇이 움직였는가",
-        relation: "값이 바뀐 것과 사정이 바뀐 것을 가릅니다.",
+        relation: "가격만 바뀐 경우와 두 줄 중 하나가 움직인 경우를 구분한다.",
         concepts: ["shift-vs-movement-along"],
       },
     ],
@@ -211493,7 +211493,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "사려는 줄의 높이가 왜 취향이 아니라 기회비용으로 정해지는지 쓰세요.",
+          "사는 쪽의 줄을 그릴 때 취향뿐 아니라 돈을 다른 곳에 쓸 기회까지 따지는 까닭은 무엇일까?",
         answerChecklist: [
           "낼 수 있는 최대 금액이 기준",
           "그 기준은 그 돈을 다른 데 썼을 때 얻을 것",
@@ -211506,7 +211506,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "파는 쪽의 기준이 평균이 아니라 한계인 이유를 1편의 판정으로 설명하세요.",
+          "파는 사람이 평균비용보다 한계비용을 보는 까닭을 1편의 판단 기준으로 어떻게 설명할까?",
         answerChecklist: [
           "전체가 남는지가 아니라 이 한 개가 남는지를 물음",
           "한 개 더 드는 값과 받는 값을 견줌",
@@ -211519,7 +211519,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "최대 금액이 10, 9, 8, 7, 6, 5이고 드는 값이 4, 5, 6, 7, 8, 9일 때 값이 6과 8에서 각각 어긋남을 계산하세요.",
+          "최대 금액이 10, 9, 8, 7, 6, 5이고 비용이 4, 5, 6, 7, 8, 9다. 가격이 6과 8일 때 수요량에서 공급량을 빼면 각각 얼마일까?",
         answerChecklist: [
           "값 6에서 사려는 쪽 5, 팔려는 쪽 3",
           "값 6의 어긋남은 +2",
@@ -211532,7 +211532,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "위 숫자에서 값이 멈추는 자리와 그때 거래되는 수량을 구하고, 멈춘다는 말의 뜻을 쓰세요.",
+          "이 예에서 가격은 어디서 멈추고 몇 개가 거래될까? 멈춘다는 건 어떤 뜻일까?",
         answerChecklist: [
           "값은 7",
           "수량은 4",
@@ -211545,7 +211545,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "모두가 2씩 더 낼 뜻이 생겼을 때와 만드는 값이 2씩 싸졌을 때의 새 값과 수량을 각각 구하세요.",
+          "모두가 2씩 더 내려고 할 때와 생산 비용이 2씩 싸질 때 새 균형 가격과 거래량은 각각 얼마일까?",
         answerChecklist: [
           "더 낼 뜻이 생기면 값 8에 다섯 개",
           "만드는 값이 싸지면 값 6에 다섯 개",
@@ -211558,7 +211558,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "사정을 그대로 두고 값만 8로 부르면 무슨 일이 일어나는지 쓰세요.",
+          "다른 조건은 그대로 두고 가격만 8로 부르면 무슨 일이 생길까?",
         answerChecklist: [
           "사려는 쪽 3, 팔려는 쪽 5",
           "둘이 못 팜",
@@ -211571,7 +211571,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "어긋남이 0인 값이 많아야 하나이고 조정이 언제나 그리로 향함을 증명하세요.",
+          "수량의 차이가 0인 가격은 왜 많아야 하나일까? 조정이 늘 그쪽을 향하는 이유도 증명해 보자.",
         answerChecklist: [
           "Q_d는 줄고 Q_s는 늚",
           "차이는 P에 대해 단조 감소",
@@ -211584,7 +211584,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "값이 오를수록 팔려는 양이 줄어드는 구간이 있으면 무엇이 깨지는지 설명하세요.",
+          "가격이 오를수록 팔려는 수량이 주는 구간이 있다면 어떤 결론을 보장할 수 없을까?",
         answerChecklist: [
           "차이가 단조가 아니게 됨",
           "교차가 여럿이 될 수 있음",
@@ -211597,7 +211597,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "거래량만 보고는 무엇이 움직였는지 알 수 없는 이유를 위 두 경우로 설명하세요.",
+          "거래량만 보고 어느 줄이 움직였는지 알 수 없는 이유를 앞의 두 경우로 어떻게 설명할까?",
         answerChecklist: [
           "사려는 줄이 올라가도 양이 늘어남",
           "팔려는 줄이 내려가도 양이 늘어남",
@@ -211610,7 +211610,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 사람 사이의 교환 비율 구간이 여럿 사이에서 왜 한 점으로 좁혀지는지 앞 글과 이어 쓰세요.",
+          "앞 글에서 두 사람이 받아들일 수 있던 비율의 구간이 여러 사람 사이에서 왜 한 점으로 좁아질까?",
         answerChecklist: [
           "둘일 때는 구간 안 어디든 가능",
           "여럿이면 더 낼 뜻이 있는 사람이 남아 값을 밈",
@@ -211627,15 +211627,15 @@ export const ARTICLE_LEARNING: Readonly<
           "Alfred Marshall, Principles of Economics, Vol. I, 3rd ed. (1895), bk. V",
         href: "https://archive.org/details/principlesofecon01marsrich",
         problem:
-          "값을 정하는 것이 쓸모인지 생산비인지를 두고 오래 다투었고, 한쪽을 고르면 다른 쪽이 설명하는 현상을 놓쳤습니다.",
+          "가격을 정하는 쪽이 효용인지 생산비인지 오랜 논쟁이 있었다. 한쪽만 택하면 다른 쪽이 설명하는 현상을 놓쳤다.",
         contribution:
-          "두 쪽이 함께 정한다는 것을 가위의 두 날에 빗대어 정리하고, 사는 쪽이 낼 값과 파는 쪽이 받아야 할 값이 같아지는 수량에서 늘어나려는 경향도 줄어들려는 경향도 없다고 적어 균형을 정의했습니다. 그 균형이 안정적이라는 조건도 함께 적었습니다. 균형보다 적은 수량에서는 사는 쪽이 낼 값이 더 크고 많은 수량에서는 반대라는 것입니다.",
+          "마셜은 가위의 두 날을 예로 들어 양쪽이 함께 가격을 정한다고 설명했다. 사는 쪽이 낼 가격과 파는 쪽이 받아야 할 가격이 같은 수량에서는 생산량이 늘거나 줄 경향이 없다. 이 균형이 안정적일 조건도 썼다. 균형보다 적은 수량에서는 사는 쪽이 낼 가격이 더 크고 많은 수량에서는 반대다.",
         assumptions:
-          "다른 사정이 그대로라는 조건 아래에서 한 시장만 떼어 봅니다. 본문에서 이 방법을 쓰는 이유와 한계를 직접 밝힙니다.",
+          "다른 조건이 그대로라고 가정해 시장 하나를 떼어 본다. 마셜은 본문에서 이 방법을 쓴 이유와 한계도 밝혔다.",
         evidenceScope:
-          "1895년 Macmillan 3판 제1권이며 Internet Archive의 스캔 본문으로 424면의 균형 정의와 안정 조건, 427면의 가위 문장을 직접 대조했습니다. 널리 인용되는 under blade 표현은 뒤의 판본에서 바뀐 것이고 3판은 lower blade입니다.",
+          "1895년 Macmillan 3판 제1권이다. Internet Archive 스캔에서 424면의 균형 정의와 안정 조건, 427면의 가위 문장을 직접 대조했다. 널리 인용하는 under blade는 뒤 판본의 표현이다. 3판에서는 lower blade라고 썼다.",
         notClaim:
-          "이 글이 쓴 조정 이야기와 마셜의 것이 같지 않습니다. 이 글은 값이 어긋남에 반응해 움직인다고 썼고 마셜은 수량이 두 값의 차이에 반응해 움직인다고 적었습니다. 두 줄이 이 글처럼 단조이면 같은 점으로 가지만 만드는 데 시간이 걸리는 시장에서는 경로가 다릅니다. 또 균형이 좋은 결과라는 주장은 이 인용에도 이 글에도 없습니다.",
+          "이 글에서는 수량의 차이에 따라 가격이 바뀐다. 마셜은 두 가격의 차이에 따라 수량이 바뀐다고 설명했다. 두 줄이 이 예처럼 한 방향으로 움직이면 같은 점에 이르지만 생산에 시간이 걸리는 시장에서는 경로가 다르다. 마셜의 인용문과 이 글 모두 균형이면 좋다고 평가하지는 않는다.",
         sectionId: "supply-side",
       },
     ],
@@ -213049,43 +213049,43 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "prices/surplus-and-efficiency": {
     entryNote:
-      "앞 글의 같은 시장을 그대로 씁니다. 값이 7에 멈추고 넷이 거래된 그 결과를 채점합니다.",
+      "앞 글의 시장에서 가격이 7에 멈추고 네 건이 거래됐다. 양쪽에 얼마씩 남았는지 살핀다.",
     coreIdea:
-      "거래된 건마다 양쪽에 여유가 남고, 산 사람과 판 사람을 쌍으로 묶으면 실제 값이 상쇄되어 낼 수 있었던 금액과 드는 값의 차이만 남습니다. 그래서 총량은 값과 무관하고 값은 몫만 정하며 차이가 양수인 쌍까지가 가장 큽니다. 값을 묶으면 한쪽에서 나간 몫이 다른 쪽으로 다 가지 않고 일부가 사라지는데, 이 자에는 누가 가져갔는지가 들어 있지 않아 공정을 재지는 못합니다.",
+      "한 거래에서 양쪽의 잉여를 더하면 가격이 지워지고 최대 금액과 비용의 차이가 남는다. 같은 사람들이 거래하면 가격은 각자의 몫만 정한다. 차이가 양수인 쌍까지 더하면 총잉여가 최대가 되고 차이가 0인 쌍까지 넣어도 같다. 가격을 묶으면 한쪽이 잃은 몫을 상대가 모두 얻지는 못한다. 합만으로는 분배가 공정한지 알 수 없다.",
     assumedKnowledge: [
       {
         id: "market-equilibrium",
-        role: "채점할 결과가 어디서 정해졌는지를 가져옵니다.",
+        role: "앞 글에서 거래 가격과 수량을 어떻게 정했는지 확인한다.",
       },
       {
         id: "gains-from-specialization",
-        role: "비율이 몫만 정한다는 구조를 여럿 사이로 넓히는 출발점으로 씁니다.",
+        role: "교환 비율이 각자의 몫만 정한다는 설명을 여러 사람의 거래로 넓힌다.",
       },
       {
         id: "marginal-decision-rule",
-        role: "차이가 뒤집히기 직전이 봉우리라는 논증을 그대로 가져옵니다.",
+        role: "한 단위를 더할 때의 이득이 음수가 되기 직전에 멈추는 이유를 다시 쓴다.",
       },
     ],
     introducedHere: [
       {
         id: "consumer-and-producer-surplus",
-        role: "양쪽이 남기는 여유를 정의합니다.",
+        role: "한 거래에서 양쪽이 각각 얼마나 남기는지 계산한다.",
       },
       {
         id: "total-surplus-price-invariance",
-        role: "총량이 값과 무관하다는 것과 그것이 최대가 되는 수량을 세웁니다.",
+        role: "같은 쌍이 거래하면 총잉여에서 가격이 사라지는 이유를 살피고 합이 가장 큰 수량을 찾는다.",
       },
       {
         id: "deadweight-loss",
-        role: "개입 뒤 어디로도 가지 않는 몫을 정의합니다.",
+        role: "개입한 뒤 누구에게도 돌아가지 않은 이득을 센다.",
       },
       {
         id: "rationing-rule-matters",
-        role: "누가 받을지의 방식이 그 크기를 바꾼다는 것을 정의합니다.",
+        role: "물건을 누가 받느냐에 따라 손실이 얼마나 달라지는지 계산한다.",
       },
       {
         id: "efficiency-is-not-fairness",
-        role: "이 채점표가 재지 못하는 것을 정합니다.",
+        role: "총잉여만으로 답할 수 없는 질문을 짚는다.",
       },
     ],
     conceptExplanations: [
@@ -213093,80 +213093,80 @@ export const ARTICLE_LEARNING: Readonly<
         id: "consumer-and-producer-surplus",
         sectionId: "two-surpluses",
         intuition:
-          "거래가 일어났다는 것은 양쪽 모두 값보다 나은 자리에 있었다는 뜻입니다.",
+          "거래할 때 양쪽 모두 이득을 보거나 본전을 건진다.",
         workedExample:
-          "값 7에서 낼 수 있던 금액이 10, 9, 8, 7이던 넷의 여유가 3, 2, 1, 0이라 합이 6이고, 드는 값이 4, 5, 6, 7이던 넷도 같은 6입니다.",
+          "가격 7에서 최대 금액이 10, 9, 8, 7인 네 명은 3, 2, 1, 0씩 덜 냈다. 합은 6이다. 비용이 4, 5, 6, 7인 네 명의 잉여도 합이 6이다.",
         counterexample:
-          "두 합이 같은 것은 우연입니다. 앞 글에서 두 줄을 대칭으로 잡아 둔 결과일 뿐이고 줄의 모양이 다르면 달라집니다.",
+          "두 줄을 대칭으로 잡아 두 합이 같다. 모양이 다르면 두 합도 달라질 수 있다.",
         boundary:
-          "낼 수 있는 금액은 본인도 정확히 알지 못하고 물어봐도 사실대로 말할 이유가 없어, 관찰된 선택에서 되짚어 재는 값입니다.",
+          "최대 금액을 본인도 정확히 모르거나 물어봐도 사실대로 말할 이유가 없을 수 있다. 실제 선택에서 거꾸로 추정한다.",
       },
       {
         id: "total-surplus-price-invariance",
         sectionId: "total-surplus",
         intuition:
-          "쌍으로 묶으면 값이 한 번 빼지고 한 번 더해져 사라집니다.",
+          "같은 거래에서 한쪽이 뺀 가격을 상대가 더하므로 두 몫을 합치면 가격이 지워진다.",
         workedExample:
-          "쌍별 차이가 6, 4, 2, 0, −2, −4이고 누적이 6, 10, 12, 12, 10, 6이라 네 쌍까지가 가장 큰 12입니다.",
+          "쌍별 차이는 6, 4, 2, 0, −2, −4이고 누적은 6, 10, 12, 12, 10, 6이다. 세 쌍과 네 쌍에서 합이 최대인 12다.",
         proofIdea:
-          "한 쌍의 두 여유를 더하면 (v − P) + (P − c)이고 P가 상쇄되어 v − c만 남습니다. 그래서 총량은 값과 무관합니다. v가 내림차순이고 c가 오름차순이면 차이 v − c도 감소하므로 부호가 한 번만 바뀌고, 양수인 항까지 더한 지점이 합의 유일한 최댓값이 됩니다. 그 지점은 균형 가격이 두 줄을 자르는 수량과 같습니다.",
+          "한 쌍의 잉여를 더하면 (v − P) + (P − c)다. P가 지워져 v − c만 남으므로 같은 쌍에서 나온 총잉여는 가격과 무관하다. v가 줄고 c가 늘면 차이 v − c가 줄어들어 한 번 음수가 된 뒤로 계속 음수다. 양수를 다 더했을 때 합이 가장 크고 0을 더해도 같다. 앞 글의 균형 수량은 차이가 0인 거래까지 포함한 마지막 최대 수량이다.",
         counterexample:
-          "짝을 다르게 지으면 같은 수량에서도 합이 작아집니다. 낼 수 있는 금액이 작은 쪽과 드는 값이 큰 쪽을 먼저 짝지으면 차이가 음수인 쌍이 앞으로 옵니다.",
+          "같은 수량이라도 최대 금액이 작은 사람이나 비용이 큰 사람부터 거래하면 차이가 음수인 쌍이 앞에 와서 합이 작아질 수 있다. 거래하는 사람은 그대로 두고 짝만 바꾸면 합은 같다.",
         boundary:
-          "사람마다의 금액을 같은 자로 더할 수 있다고 둡니다. 이 전제가 이 계산 전체를 떠받치고 있습니다.",
+          "금액을 같은 무게로 더할 수 있다고 가정한다. 이 가정이 있어야 사람들의 잉여를 합칠 수 있다.",
       },
       {
         id: "deadweight-loss",
         sectionId: "price-cap",
         intuition:
-          "한쪽에서 나간 것이 다른 쪽으로 다 가지 않습니다.",
+          "한쪽이 잃은 이득을 상대가 전부 가져가지는 않는다.",
         workedExample:
-          "상한을 5로 두면 판 쪽이 6에서 1로 5만큼 줄고 산 쪽은 6에서 9로 3만큼 늘어, 차이인 2가 사라집니다.",
+          "상한이 5이고 최대 금액이 큰 순서로 사면 판 쪽의 몫은 6에서 1로 5만큼 줄고 산 쪽은 6에서 9로 3만큼 는다. 차이 2는 사라진다.",
         boundary:
-          "사라진 값은 만들어지지 않은 거래의 차이입니다. 값을 묶는 대신 세금을 붙이면 줄어든 몫의 일부가 세수로 남아 사라지는 부분이 더 작아집니다.",
+          "사라진 몫은 무산된 거래로 얻을 수 있었던 이득이다. 세금을 붙이면 양쪽 잉여가 줄어든 몫 중 세수로 남은 부분은 손실에서 뺀다.",
       },
       {
         id: "rationing-rule-matters",
         sectionId: "price-cap",
         intuition:
-          "값으로 줄을 세울 수 없으면 다른 방식으로 세우게 됩니다.",
+          "가격으로 물건을 받을 사람을 가리지 못하면 다른 기준이 필요하다.",
         workedExample:
-          "낼 수 있던 금액이 큰 둘이 산다고 두면 사라지는 값이 2인데, 먼저 온 순서로 나뉘면 산 쪽의 여유가 평균 기준 5로 내려가 사라지는 값이 6이 됩니다.",
+          "최대 금액이 큰 둘이 사면 2가 사라진다. 도착 순서가 최대 금액과 무관할 때 먼저 온 둘이 사면 산 쪽 잉여가 평균 5가 되어 평균 손실은 6이다.",
         boundary:
-          "줄 서는 시간처럼 아무에게도 가지 않는 비용은 이 계산에 따로 더해야 합니다. 여기서는 배분 방식이 바뀌는 효과만 셌습니다.",
+          "줄 서는 시간처럼 아무에게도 돌아가지 않는 비용은 따로 더해야 한다. 여기서는 배분 방식이 달라진 효과만 셌다.",
       },
       {
         id: "efficiency-is-not-fairness",
         sectionId: "not-fairness",
         intuition:
-          "같은 점수가 전혀 다른 분배에서 나옵니다.",
+          "이득을 전혀 다르게 나눠도 합이 같을 수 있다.",
         workedExample:
-          "총량 12는 산 쪽이 다 가져가도 12이고 판 쪽이 다 가져가도 12입니다.",
+          "총잉여 12는 산 쪽이 다 가져가도 12고 판 쪽이 다 가져가도 12다.",
         counterexample:
-          "그래서 값을 묶는 결정이 이 자로는 늘 손해로 보입니다. 그 결정의 목적이 대개 총량이 아니라 분배에 있다는 점이 판정에 들어오지 않습니다.",
+          "가격을 묶어 총잉여가 줄어든 결과만 보면 손해로 보인다. 분배를 바꾸려는 목적을 얼마나 이뤘는지는 이 합만으로 알 수 없다.",
         boundary:
-          "효율적이라는 말은 아직 만들어지지 않은 이득이 없다는 뜻일 뿐이라, 한 사람이 전부 가져간 상태도 이 뜻에서는 효율적일 수 있습니다.",
+          "효율적이라는 말은 더 만들어 낼 이득이 없다는 뜻이다. 한 사람이 전부 가져간 상태도 이 뜻에서는 효율적일 수 있다.",
       },
     ],
     conceptStages: [
       {
         label: "00 무엇이 남는가",
-        relation: "거래된 건마다 양쪽에 남는 여유를 셉니다.",
+        relation: "거래 한 건마다 양쪽에 남는 몫을 구한다.",
         concepts: ["consumer-and-producer-surplus"],
       },
       {
         label: "01 합은 무엇인가",
-        relation: "쌍으로 묶어 값을 지우고 최대가 되는 수량을 찾습니다.",
+        relation: "한 건의 두 몫을 더해 가격을 지우고 총잉여가 최대인 수량을 찾는다.",
         concepts: ["total-surplus-price-invariance"],
       },
       {
         label: "02 묶으면 어떻게 되는가",
-        relation: "옮겨지는 몫과 사라지는 몫을 가릅니다.",
+        relation: "상대에게 옮겨 간 몫과 아예 사라진 몫을 구분한다.",
         concepts: ["deadweight-loss", "rationing-rule-matters"],
       },
       {
         label: "03 무엇을 못 재는가",
-        relation: "이 채점표의 한계를 정합니다.",
+        relation: "총잉여로 판단할 수 있는 범위를 살핀다.",
         concepts: ["efficiency-is-not-fairness"],
       },
     ],
@@ -213174,7 +213174,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "값이 7이고 낼 수 있던 금액이 10, 9, 8, 7, 6, 5일 때 산 쪽이 남기는 것을 계산하세요.",
+          "가격이 7이고 살 사람의 최대 금액이 10, 9, 8, 7, 6, 5라면 소비자잉여는 얼마일까?",
         answerChecklist: [
           "7 이상인 넷만 삼",
           "여유가 3, 2, 1, 0",
@@ -213187,7 +213187,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "산 사람과 판 사람을 쌍으로 묶으면 실제 거래 값이 왜 사라지는지 식으로 쓰세요.",
+          "한 거래에서 두 잉여를 더하면 왜 가격이 사라질까? 식으로 나타내 보자.",
         answerChecklist: [
           "사는 쪽의 여유는 v − P",
           "파는 쪽의 여유는 P − c",
@@ -213200,12 +213200,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "낼 수 있던 금액이 10, 9, 8, 7, 6, 5이고 드는 값이 4, 5, 6, 7, 8, 9일 때 쌍별 차이와 누적을 구하고 최대 수량을 쓰세요.",
+          "최대 금액이 10, 9, 8, 7, 6, 5이고 비용이 4, 5, 6, 7, 8, 9다. 쌍별 차이와 누적값은 얼마일까? 몇 쌍까지 총잉여가 최대일까?",
         answerChecklist: [
           "차이는 6, 4, 2, 0, −2, −4",
           "누적은 6, 10, 12, 12, 10, 6",
           "최대는 12",
-          "네 쌍까지",
+          "세 쌍과 네 쌍에서 동률이므로 네 쌍까지",
         ],
         requiredConcepts: ["total-surplus-price-invariance"],
         sectionId: "total-surplus",
@@ -213213,7 +213213,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "상한을 5로 두면 거래량이 얼마가 되고 양쪽 여유가 어떻게 바뀌는지 계산하세요.",
+          "가격 상한이 5일 때 거래량은 얼마일까? 최대 금액이 큰 사람부터 산다면 양쪽 잉여는 어떻게 바뀔까?",
         answerChecklist: [
           "팔려는 쪽이 둘로 줄어 거래는 둘",
           "판 쪽은 6에서 1",
@@ -213226,7 +213226,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "위에서 사라진 2가 무엇인지 구체적으로 짚으세요.",
+          "앞에서 사라진 2는 어느 거래에서 생길 수 있었을까?",
         answerChecklist: [
           "일어나지 않은 거래의 값",
           "셋째 쌍은 8과 6",
@@ -213239,7 +213239,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "총량이라는 자가 재지 못하는 두 가지를 쓰세요.",
+          "총잉여만으로 판단할 수 없는 두 가지는 무엇일까?",
         answerChecklist: [
           "누가 가져갔는지가 들어 있지 않음",
           "같은 점수가 다른 분배에서 나옴",
@@ -213252,7 +213252,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "총량이 최대가 되는 수량과 앞 글의 균형 수량이 같은 이유를 설명하세요.",
+          "총잉여가 최대인 마지막 수량과 앞 글의 균형 수량은 왜 같을까?",
         answerChecklist: [
           "값이 두 줄을 같은 지점에서 자름",
           "그 지점에서 마지막 쌍의 v와 c가 모두 값과 같음",
@@ -213268,7 +213268,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "누가 받을지를 낼 수 있던 금액 순이 아니라 먼저 온 순서로 정하면 사라지는 값이 어떻게 달라지는지 계산하세요.",
+          "최대 금액과 무관하게 먼저 온 순서로 물건을 주면 평균 손실은 최대 금액 순으로 줬을 때와 얼마나 다를까?",
         answerChecklist: [
           "여섯 명 평균 낼 수 있는 금액은 7.5",
           "둘이 받으면 산 쪽 여유는 5",
@@ -213281,7 +213281,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 채점표로만 재면 값을 묶는 결정이 왜 늘 손해로 보이는지, 그것이 왜 판정을 기울이는지 쓰세요.",
+          "총잉여만 보면 왜 이 사례에서 가격을 묶은 결정이 손해로 보일까? 분배가 목적이라면 그 판단에 어떤 한계가 있을까?",
         answerChecklist: [
           "개입은 총량을 줄임",
           "이 자는 총량만 잼",
@@ -213294,7 +213294,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "2편에서 교환 비율이 이득의 크기를 정하지 않았던 것과 이 글에서 값이 총량을 정하지 않는 것이 같은 구조임을 설명하세요.",
+          "2편에서 교환 비율이 이득의 크기를 바꾸지 않았던 것과 여기서 가격이 총잉여를 바꾸지 않는 것은 어떤 점에서 같을까?",
         answerChecklist: [
           "2편은 두 사람의 이득을 더하면 비율이 상쇄",
           "이 글은 두 여유를 더하면 값이 상쇄",
@@ -213311,39 +213311,39 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "prices/prices-as-information": {
     entryNote:
-      "앞 두 글의 같은 시장을 그대로 씁니다. 두 줄이 어디서 왔는지를 이번에 묻습니다.",
+      "앞 두 글과 같은 시장에서 출발한다. 그동안 적어 놓고 계산했던 두 줄이 어디서 왔는지 묻는다.",
     coreIdea:
-      "배분에 필요한 사정은 각자에게만 있고 계속 바뀌어 한곳에 모이지 않습니다. 각자는 자기 숫자와 시장 값을 견주는 비교 하나만 하면 되는데, 값이 균형값이면 그 비교를 통과한 수가 곧 총량이 가장 큰 수량이 되어 아무도 전체를 계산하지 않고도 답이 맞습니다. 같은 숫자가 알려 주는 일과 따르게 하는 일과 나누는 일을 함께 하므로, 중앙에서 같은 답에 이르려면 계산보다 수집과 검증이 먼저 걸립니다.",
+      "물건을 나눌 때 필요한 정보는 각자에게 흩어져 있고 계속 달라진다. 각자 자기 숫자와 시장 가격만 견줘도 균형 가격에서는 양쪽에서 조건을 통과하는 수가 같다. 그 수량에서 총잉여도 최대다. 가격은 정보를 전하고 행동을 바꿀 이유를 주며 물건을 나누는 기준이 된다. 중앙에서 같은 결과를 얻으려면 계산 전에 자료부터 모아 확인해야 한다.",
     assumedKnowledge: [
       {
         id: "market-equilibrium",
-        role: "값이 어디서 멈추는지를 가져와 비교의 기준으로 씁니다.",
+        role: "가격이 멈추는 자리를 각자가 비교할 기준으로 쓴다.",
       },
       {
         id: "total-surplus-price-invariance",
-        role: "총량이 가장 큰 수량이 어디인지를 가져와 도착점으로 씁니다.",
+        role: "총잉여가 최대인 수량과 각자 비교한 결과를 맞춰 본다.",
       },
       {
         id: "opportunity-cost",
-        role: "각자의 숫자가 왜 계속 움직이는지의 근거로 씁니다.",
+        role: "각자가 아는 숫자가 계속 바뀌는 이유를 설명한다.",
       },
     ],
     introducedHere: [
       {
         id: "dispersed-knowledge",
-        role: "자료가 한곳에 없다는 문제를 세웁니다.",
+        role: "자료가 한곳에 없을 때 무엇이 어려운지 살핀다.",
       },
       {
         id: "price-as-sufficient-signal",
-        role: "값 하나가 그것을 대신한다는 정리를 세웁니다.",
+        role: "가격 하나로 각자 결정할 수 있는 조건을 밝힌다.",
       },
       {
         id: "price-three-roles",
-        role: "그 숫자가 동시에 하는 세 가지 일을 가릅니다.",
+        role: "가격 하나가 맡은 세 가지 역할을 구분한다.",
       },
       {
         id: "collection-before-calculation",
-        role: "중앙 경로에서 실제로 걸리는 단계를 가려냅니다.",
+        role: "중앙에서 계산할 때 어느 단계에 시간이 걸리는지 본다.",
       },
     ],
     conceptExplanations: [
@@ -213351,68 +213351,68 @@ export const ARTICLE_LEARNING: Readonly<
         id: "dispersed-knowledge",
         sectionId: "dispersed",
         intuition:
-          "계산에 넣을 숫자가 자료로 존재하지 않고 각자의 머릿속에만 있습니다.",
+          "각자 알고 있는 숫자가 처음부터 계산에 쓸 자료로 모여 있지는 않다.",
         workedExample:
-          "낼 수 있는 최대 금액은 지금 무엇을 포기할 수 있는지로 정해지고, 드는 값에는 오늘 재고와 이번 주 설비 여유가 들어갑니다.",
+          "최대 얼마까지 낼지는 지금 무엇을 포기할 수 있는지에 달렸다. 비용에는 오늘 남은 재고와 이번 주에 쓸 수 있는 설비가 영향을 준다.",
         boundary:
-          "관찰된 거래에서 되짚어 잴 수는 있습니다. 다만 되짚는 동안 원본이 바뀌므로 언제나 조금 낡은 값입니다.",
+          "실제 거래를 보고 추정할 수 있지만 그사이 사정이 달라져 조금씩 늦은 값이 나온다.",
       },
       {
         id: "price-as-sufficient-signal",
         sectionId: "sufficient",
         intuition:
-          "자기 숫자와 값을 견주는 비교 하나면 되고 남의 사정은 몰라도 됩니다.",
+          "각자 자기 숫자를 가격과 한 번 견주면 된다. 남의 사정을 몰라도 된다.",
         workedExample:
-          "드는 값이 모두 2씩 올라 값이 7에서 8이 되면 8을 못 내는 셋이 물러나는데, 새 쌍별 차이 4·2·0·−2·−4·−6의 봉우리도 셋입니다.",
+          "비용이 모두 2씩 올라 가격이 7에서 8로 바뀌면 8보다 적게 내려는 셋은 사지 않는다. 새 차이가 4·2·0·−2·−4·−6이라 총잉여가 최대인 마지막 수량도 셋이다.",
         proofIdea:
-          "각자의 행동은 v_i ≥ P인지, c_j ≤ P인지의 판정입니다. 값이 균형값이면 두 판정을 통과한 수가 같고 그 수가 거래량입니다. 한편 v가 내림차순이고 c가 오름차순이면 v_i ≥ P인 i의 집합과 c_i ≤ P인 i의 집합이 모두 앞쪽 구간이고, 두 구간의 크기가 같으므로 그 지점에서 v와 c가 모두 P를 지납니다. 따라서 그 수량까지는 v ≥ P ≥ c라 쌍별 차이가 음수가 아니고 그 다음부터는 음수이므로, 거래량이 곧 총량 최대 수량입니다.",
+          "각자 v_i ≥ P인지, c_j ≤ P인지 판단한다. 균형 가격에서는 양쪽 조건을 통과한 수가 같고 그 수만큼 거래한다. v가 내림차순이고 c가 오름차순이면 v_i ≥ P를 만족하는 i와 c_i ≤ P를 만족하는 i는 모두 맨 앞부터 같은 수만큼이다. 그 수량까지는 v ≥ P ≥ c라 차이가 0 이상이고 그다음부터는 음수다. 따라서 거래량은 총잉여가 최대인 마지막 수량과 같다.",
         counterexample:
-          "사는 쪽이 내는 값과 파는 쪽이 받는 값이 세금 때문에 갈라지면 판정 기준이 둘이 되어 이 일치가 깨집니다.",
+          "세금 때문에 사는 쪽과 파는 쪽의 가격이 갈리면 기준이 둘이 된다. 이때는 같은 수량을 보장할 수 없다.",
         boundary:
-          "값이 아직 움직이는 중이면 각자의 판정이 옳아도 합이 최적과 어긋납니다. 이 정리는 멈춘 값에 대한 것입니다.",
+          "가격이 움직이는 동안에는 각자가 제대로 판단해도 합이 최적 수량과 다를 수 있다. 이 결론은 균형 가격에서 성립한다.",
       },
       {
         id: "price-three-roles",
         sectionId: "three-roles",
         intuition:
-          "알려 주는 것만으로는 따를 이유가 생기지 않습니다.",
+          "사정이 달라졌다고 알리기만 해서는 행동을 바꿀 이유가 생기지 않는다.",
         workedExample:
-          "재료가 귀해졌다고 알려 주기만 하면 내가 아껴서 생기는 이득이 남에게 가므로 알고도 안 아낍니다. 값이 오르면 아끼지 않는 쪽이 더 냅니다.",
+          "재료가 귀해졌다는 소식을 들어도 아껴서 얻는 이득을 남이 가져가면 굳이 아끼지 않을 수 있다. 가격이 오르면 아끼지 않는 쪽이 더 낸다.",
         boundary:
-          "세 역할이 한 숫자에 묶여 있어 하나를 건드리면 셋이 함께 움직입니다. 나누는 방식만 바꾸려고 값을 묶으면 알려 주는 일과 따르게 하는 일까지 꺼집니다.",
+          "가격 하나가 세 가지 역할을 맡는다. 나누는 방법을 바꾸려고 가격을 묶으면 가격 변화로 소식을 전하고 행동을 바꾸게 하는 기능까지 약해진다.",
       },
       {
         id: "collection-before-calculation",
         sectionId: "central-calculation",
         intuition:
-          "계산은 대개 가장 쉬운 단계이고 그 앞이 어렵습니다.",
+          "이 경우에는 계산이 가장 쉽고 그 앞 단계가 어렵다.",
         workedExample:
-          "열두 개를 모으려면 각자에게 물어야 하는데, 배분이 답에 달려 있으면 사는 쪽은 낮게 파는 쪽은 높게 부릅니다.",
+          "열두 숫자를 모으려면 각자에게 물어야 한다. 자기 답에 따라 물건을 받는다면 사는 쪽은 낮게, 파는 쪽은 높게 부를 이유가 생긴다.",
         counterexample:
-          "시장은 묻지 않고 행동을 봅니다. 낮게 부르면 못 사고 높게 부르면 못 팔아서 거짓이 자기 손해가 됩니다.",
+          "시장에서는 행동으로 답한다. 너무 낮게 부르면 못 사고 너무 높게 부르면 못 팔아 거짓으로 답한 사람이 손해를 볼 수 있다.",
         boundary:
-          "계산이 빨라져도 이 단계는 줄지 않습니다. 사실인지 확인하는 문제는 계산량이 아니라 유인의 문제입니다.",
+          "계산 속도를 높여도 사실인지 확인할 일은 남는다. 각자에게 어떻게 답할 이유가 있는지가 관건이다.",
       },
     ],
     conceptStages: [
       {
         label: "00 자료가 어디 있나",
-        relation: "알아야 할 것이 한곳에 없다는 문제를 세웁니다.",
+        relation: "각자에게 흩어진 사정을 한곳에서 알기 어려운 까닭을 짚는다.",
         concepts: ["dispersed-knowledge"],
       },
       {
         label: "01 값이 무엇을 하나",
-        relation: "각자의 비교가 전체 최적과 맞물리는 것을 봅니다.",
+        relation: "각자의 비교를 더한 결과와 전체 이득이 가장 큰 수량을 견준다.",
         concepts: ["price-as-sufficient-signal"],
       },
       {
         label: "02 왜 따르게 되나",
-        relation: "한 숫자가 동시에 하는 세 가지 일을 가릅니다.",
+        relation: "가격이 동시에 맡는 세 가지 일을 나눠 본다.",
         concepts: ["price-three-roles"],
       },
       {
         label: "03 중앙은 무엇이 다른가",
-        relation: "수집과 검증이 먼저 걸린다는 것을 봅니다.",
+        relation: "자료부터 모으고 사실인지 확인해야 하는 까닭을 살핀다.",
         concepts: ["collection-before-calculation"],
       },
     ],
@@ -213420,7 +213420,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "중앙 배분의 어려움이 계산이 아니라 다른 데 있다는 것을 근거와 함께 쓰세요.",
+          "중앙에서 물건을 나누려고 할 때 계산보다 먼저 부딪히는 문제는 무엇일까? 근거와 함께 설명해 보자.",
         answerChecklist: [
           "계산에 넣을 자료가 한곳에 없음",
           "각자가 자기 상황에서만 아는 것",
@@ -213433,7 +213433,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "각자가 옳게 행동하는 데 필요한 정보가 몇 개이고 무엇인지 쓰세요.",
+          "각자 결정을 내리는 데 필요한 숫자는 몇 개이며 무엇일까?",
         answerChecklist: [
           "둘",
           "자기 숫자 하나",
@@ -213446,7 +213446,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "드는 값이 모두 2씩 오르면 값과 거래량이 어떻게 되고, 사는 쪽은 무엇을 알게 되는지 쓰세요.",
+          "생산 비용이 모두 2씩 오르면 가격과 거래량은 어떻게 달라질까? 사는 쪽은 무엇을 알게 될까?",
         answerChecklist: [
           "값이 7에서 8로",
           "거래량이 넷에서 셋으로",
@@ -213459,7 +213459,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "값이 하는 세 가지 일을 쓰고, 알려 주기만으로는 왜 부족한지 쓰세요.",
+          "가격은 어떤 세 가지 일을 할까? 사정이 바뀌었다고 알리기만 해서는 왜 부족할까?",
         answerChecklist: [
           "알려 주기",
           "따르게 하기",
@@ -213472,7 +213472,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "중앙에서 숫자를 물어 모을 때 사실대로 답할 이유가 없는 까닭과, 시장에서는 왜 다른지 쓰세요.",
+          "중앙에서 숫자를 물어볼 때 사실대로 답할 이유가 없는 까닭은 무엇일까? 시장에서 행동으로 답할 때는 무엇이 다를까?",
         answerChecklist: [
           "배분이 답에 달려 있음",
           "사는 쪽은 낮게 파는 쪽은 높게 부름",
@@ -213485,7 +213485,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "값을 묶으면 세 역할 가운데 무엇이 함께 꺼지는지, 그 결과가 무엇인지 쓰세요.",
+          "가격을 묶으면 세 역할 중 어떤 기능들이 함께 약해질까? 그 결과는 무엇일까?",
         answerChecklist: [
           "나누는 역할을 바꾸려고 건드림",
           "알려 주는 일도 꺼짐",
@@ -213498,7 +213498,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "각자의 비교를 통과한 수가 총량 최대 수량과 같아짐을 유도하세요.",
+          "각자 비교해서 조건을 통과한 수가 왜 총잉여가 최대인 마지막 수량과 같을까? 식으로 보여 보자.",
         answerChecklist: [
           "각자는 v ≥ P인지, c ≤ P인지를 판정",
           "균형값이면 두 판정 통과 수가 같음",
@@ -213514,7 +213514,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "이 일치가 깨지는 조건을 셋 들고 각각이 식의 어느 부분을 깨는지 쓰세요.",
+          "두 결과가 달라질 수 있는 조건 세 가지는 각각 식의 어느 부분을 깨뜨릴까?",
         answerChecklist: [
           "값이 아직 움직이는 중이면 균형 전제가 깨짐",
           "세금이 끼면 판정 기준이 둘이 됨",
@@ -213527,7 +213527,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "계산 능력이 늘어도 중앙 경로의 부담이 크게 줄지 않는 이유를 단계별로 쓰세요.",
+          "계산 능력이 커져도 중앙에서 처리할 일이 크게 줄지 않는 까닭을 단계별로 어떻게 설명할까?",
         answerChecklist: [
           "모으기·검증·풀기 세 단계",
           "빨라지는 것은 마지막 하나",
@@ -213540,7 +213540,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "값이 정보를 잘 나른다는 것과 그 결과가 좋다는 것이 왜 다른 말인지, 앞 글과 이어 쓰세요.",
+          "가격이 정보를 잘 전하는데도 결과가 좋다고 단정할 수 없는 까닭은 무엇일까? 앞 글과 이어 생각해 보자.",
         answerChecklist: [
           "총량에는 누가 가져갔는지가 없음",
           "낼 수 있는 금액에 낼 수 있는 능력이 섞임",
@@ -213557,58 +213557,58 @@ export const ARTICLE_LEARNING: Readonly<
           "F. A. Hayek, “The Use of Knowledge in Society” (American Economic Review, 1945)",
         href: "https://www.econlib.org/library/Essays/hykKnw.html",
         problem:
-          "배분 문제를 자료가 주어진 최적화로 세우면 실제 문제가 사라집니다. 필요한 자료가 누구에게도 주어져 있지 않기 때문입니다.",
+          "배분 문제를 자료가 주어진 최적화 문제로 놓으면 실제 어려움이 사라진다. 처음에는 아무도 필요한 자료를 모두 갖고 있지 않다.",
         contribution:
-          "필요한 지식이 집중되거나 통합된 형태로 존재하지 않고 개인들이 나눠 가진 불완전하고 때로 서로 어긋나는 조각으로만 있다고 진단하고, 값 체계를 그 정보를 전달하는 장치로 볼 것을 제안했습니다. 주석이 귀해진 경우를 들어 쓰는 쪽은 어디서 더 급한 필요가 생겼는지 알 필요 없이 아껴야 한다는 것만 알면 된다고 적습니다.",
+          "하이에크는 개인마다 불완전하고 때로 서로 어긋나는 지식을 조금씩 나눠 갖고 있다고 설명했다. 가격 체계를 이런 정보를 전하는 장치로 보자고 제안했다. 주석이 귀해진 예에서 주석을 쓰는 사람은 어디서 더 급한 필요가 생겼는지 몰라도 아껴야 한다는 것만 알면 된다고 썼다.",
         assumptions:
-          "값이 바뀌는 것을 각자가 관찰할 수 있고 그 신호에 반응할 이유가 있다고 둡니다.",
+          "각자가 가격 변화를 볼 수 있고 그 신호에 따라 행동할 이유가 있다고 가정한다.",
         evidenceScope:
-          "American Economic Review XXXV권 4호 519~530면이며, 온라인 전문을 직접 열어 지식이 흩어져 있다는 문장, 주석 예시, 값 체계를 정보 전달 장치로 보자는 문장과 기계 비유까지 확인했습니다.",
+          "American Economic Review XXXV권 4호 519~530면이다. 온라인 전문을 직접 열어 지식이 흩어져 있다는 문장, 주석 예시, 가격 체계를 정보 전달 장치로 보자는 문장과 기계에 빗댄 표현을 확인했다.",
         notClaim:
-          "이 글이 인용하는 것은 진단과 기능까지입니다. 같은 글이 이어 가는 계획 경제 논쟁과 정책적 결론은 다루지 않으며, 값이 정보를 잘 나른다는 것이 그 결과가 좋다는 뜻도 아닙니다. 각자의 비교가 전체 최적과 맞물린다는 이 글의 식은 이 논문에 있는 것이 아니라 앞 두 글의 결과를 이어 붙인 것입니다.",
+          "지식이 흩어져 있다는 진단과 가격의 정보 전달 기능까지만 인용했다. 같은 글에서 이어지는 계획 경제 논쟁이나 정책 결론까지 다루지 않는다. 정보가 잘 전해져도 결과가 좋다고 단정할 수 없다. 각자의 비교가 전체 최적과 일치하는 식은 이 논문에서 인용하지 않고 앞 두 글의 결과를 이어서 구했다.",
         sectionId: "dispersed",
       },
     ],
   },
   "market-failure/externalities-and-social-cost": {
     entryNote:
-      "앞 글이 전제로 둔 한 가지를 여기서 풉니다. 한 사람의 결정이 남의 숫자를 바꾸지 않는다는 전제입니다.",
+      "앞 글의 가정을 하나 풀어 보자. 이번에는 한 사람의 결정이 남의 비용을 바꾼다.",
     coreIdea:
-      "만드는 쪽 장부에 적히지 않고 제삼자가 지는 몫이 있으면 그 값이 두 줄 어디에도 없어 값이 사정을 잘못 말하고, 그 몫이 비용이면 늘 더 만들어집니다. 되돌리는 길은 둘인데 빠진 몫을 값에 얹으려면 그 크기를 알아야 하고, 권리만 정해 주고 협상시키려면 상대를 특정할 수 있고 협상 비용이 이득보다 작아야 합니다. 협상이 막히면 처음 권리 배치가 그대로 결과가 되므로 어디에 두느냐가 중요해집니다.",
+      "생산자 장부에서 빠진 제삼자의 피해는 살 사람과 팔 사람 어느 줄에도 없다. 가격에 비용이 다 담기지 않아 더 만드는 쪽으로 기운다. 빠진 비용을 가격에 넣으려면 얼마인지 알아야 한다. 권리를 정해 협상하도록 하려면 상대를 찾을 수 있고 협상 비용이 이득보다 작아야 한다. 협상이 막히면 처음에 누구에게 권리를 주는지가 결과를 좌우한다.",
     assumedKnowledge: [
       {
         id: "price-as-sufficient-signal",
-        role: "값이 옳게 말하려면 무엇이 필요했는지를 가져와 그 조건이 깨지는 지점을 짚습니다.",
+        role: "가격이 필요한 정보를 잘 전하던 조건이 어디서 깨지는지 찾는다.",
       },
       {
         id: "total-surplus-price-invariance",
-        role: "쌍별 차이로 봉우리를 찾는 방법을 그대로 씁니다.",
+        role: "한 쌍씩 이득을 더해 총잉여가 가장 큰 수량을 찾는다.",
       },
       {
         id: "transaction-cost",
-        role: "협상 경로가 열리는 조건으로 씁니다.",
+        role: "당사자가 협상할 조건을 따질 때 쓴다.",
       },
     ],
     introducedHere: [
       {
         id: "private-vs-social-cost",
-        role: "두 비용이 갈라지는 자리를 정의합니다.",
+        role: "생산자가 보는 비용과 실제 비용이 어디서 달라지는지 살핀다.",
       },
       {
         id: "externality-quantity-distortion",
-        role: "그 차이가 수량과 총량을 얼마나 어긋나게 하는지 세웁니다.",
+        role: "두 비용의 차이가 생산량과 총잉여에 미치는 영향을 잰다.",
       },
       {
         id: "pricing-in-the-missing-cost",
-        role: "값에 얹어 되돌리는 길과 그 한계를 정합니다.",
+        role: "가격에 빠진 비용을 반영할 방법과 한계를 알아본다.",
       },
       {
         id: "rights-assignment-and-bargaining",
-        role: "권리를 정해 협상시키는 길을 세웁니다.",
+        role: "권리를 정한 뒤 당사자에게 협상을 맡기는 방법을 살핀다.",
       },
       {
         id: "rights-placement-when-bargaining-fails",
-        role: "협상이 막힐 때 무엇이 결과를 정하는지 정합니다.",
+        role: "협상이 어려울 때 무엇이 결과를 좌우하는지 짚는다.",
       },
     ],
     conceptExplanations: [
@@ -213616,82 +213616,82 @@ export const ARTICLE_LEARNING: Readonly<
         id: "private-vs-social-cost",
         sectionId: "two-costs",
         intuition:
-          "제삼자는 이 시장에 참여하지 않아 그의 몫이 어느 줄에도 없습니다.",
+          "제삼자는 거래에 참여하지 않아 어느 쪽 줄에도 그 사람의 몫이 없다.",
         workedExample:
-          "장부에 적히는 값이 4, 5, 6, 7, 8, 9인데 만들 때마다 2가 옆 사람에게 가면 실제로 드는 값은 6, 7, 8, 9, 10, 11입니다.",
+          "장부에는 비용이 4, 5, 6, 7, 8, 9로 적혀 있다. 만들 때마다 이웃이 2씩 잃으면 실제 비용은 6, 7, 8, 9, 10, 11이다.",
         boundary:
-          "막는 쪽도 손해를 입힙니다. 물어야 할 것은 누구를 벌할지가 아니라 어느 쪽 손해가 더 큰지입니다.",
+          "생산을 막으면 이번에는 생산자에게 손해가 생긴다. 누구를 벌할지에 앞서 어느 쪽 손해가 더 큰지 비교한다.",
       },
       {
         id: "externality-quantity-distortion",
         sectionId: "overproduction",
         intuition:
-          "장부가 실제보다 싸면 그만큼 더 만들어집니다.",
+          "장부에 적힌 비용이 실제보다 낮으면 너무 많이 만들 수 있다.",
         workedExample:
-          "장부만 보면 쌍별 차이가 6, 4, 2, 0, −2, −4라 넷까지인데 2를 더하면 4, 2, 0, −2, −4, −6이라 셋까지입니다. 시장은 넷을 만들어 2만큼 깎아먹습니다.",
+          "장부만 보면 쌍별 차이가 6, 4, 2, 0, −2, −4라 넷까지다. 비용에 2를 더하면 4, 2, 0, −2, −4, −6이 되어 셋까지다. 시장은 넷을 만들어 전체 이득이 2만큼 줄어든다.",
         proofIdea:
-          "시장은 v_Q ≥ c_Q인 마지막 Q에서 멈추고 옳은 자리는 v_Q ≥ c_Q + e인 마지막 Q입니다. e가 양수면 뒤 조건이 더 까다로우므로 두 번째 자리가 앞에 옵니다. 두 자리 사이의 각 단위는 v_i ≥ c_i지만 v_i < c_i + e이므로 실제 차이가 음수이고, 그 절댓값의 합이 깎아먹은 양입니다.",
+          "시장은 v_Q ≥ c_Q인 마지막 Q까지 만든다. 이웃 피해를 더하면 v_Q ≥ c_Q + e인 마지막 Q까지가 기준이다. e가 양수이면 뒤 조건이 더 엄격해 수량이 앞당겨질 수 있다. 두 수량 사이에서는 v_i ≥ c_i지만 v_i < c_i + e다. 그러므로 실제 차이는 음수다. 그 절댓값을 모두 더하면 전체 손실이 나온다.",
         counterexample:
-          "빠진 몫이 이득이면, 그러니까 e가 음수면 방향이 뒤집혀 덜 만들어집니다.",
+          "장부에서 빠진 몫이 이득이면 e가 음수다. 방향이 뒤집혀 시장이 덜 만드는 쪽으로 기운다.",
         boundary:
-          "전부를 막는 것이 답은 아닙니다. 첫 세 개는 제삼자의 몫까지 세어도 남으므로 문제는 몇 개째부터가 밑지느냐입니다.",
+          "첫 세 개는 제삼자 피해까지 세어도 밑지지 않는다. 모두 막지 말고 몇 개째부터 손해가 생기는지 따진다.",
       },
       {
         id: "pricing-in-the-missing-cost",
         sectionId: "pricing-in",
         intuition:
-          "빠진 항이 문제라면 그 항을 넣어 주면 됩니다.",
+          "빠진 비용을 한 단위씩 생산자의 장부에 반영한다.",
         workedExample:
-          "한 개당 2를 물리면 장부가 6, 7, 8, 9, 10, 11이 되어 값이 8로 움직이고 세 개가 만들어집니다.",
+          "한 개당 2를 물리면 장부의 비용은 6, 7, 8, 9, 10, 11이다. 가격이 8로 오르고 세 개가 나온다.",
         counterexample:
-          "4를 물리면 두 개만 남는데 셋째는 다 세어도 밑지지 않던 단위였습니다. 크기가 빗나가면 반대쪽으로 어긋납니다.",
+          "4를 물리면 두 개만 나온다. 실제 비용을 다 세어도 손해가 없던 셋째까지 빠진다. 너무 큰 금액을 얹으면 반대로 덜 만든다.",
         boundary:
-          "2라는 숫자를 알아야 합니다. 피해 정보는 모으기 어렵고 크게 부를수록 유리하므로 앞 글의 수집과 검증 문제가 그대로 돌아옵니다.",
+          "피해가 2라는 사실을 알아야 한다. 피해 정보를 모으기 어렵고 크게 부르는 편이 유리할 때도 있다. 앞 글의 수집과 검증 문제가 반복된다.",
       },
       {
         id: "rights-assignment-and-bargaining",
         sectionId: "bargaining",
         intuition:
-          "얼마인지를 맞히지 말고 누구 것인지만 정해 주고 맡깁니다.",
+          "밖에서 피해액을 정하지 않고 권리만 정해 당사자들이 협상하도록 한다.",
         workedExample:
-          "넷째로 만드는 쪽이 얻는 것이 0이고 옆 사람이 잃는 것이 2이면, 권리가 어느 쪽에 있든 넷째는 만들어지지 않고 셋에서 멈춥니다.",
+          "넷째에서 생산자의 이득이 0이고 이웃의 손해가 2라면 협상 비용이 없을 때 어느 쪽에 권리가 있어도 셋에서 멈춘다.",
         proofIdea:
-          "한 단위를 만들지 여부는 양쪽이 그 단위에서 얻고 잃는 값의 크기로 정해집니다. 권리가 만드는 쪽에 있으면 피해 쪽이 자기 손실보다 적은 금액으로 막을 수 있을 때 막고, 권리가 피해 쪽에 있으면 만드는 쪽이 상대의 손실보다 큰 이득이 있을 때만 삽니다. 두 조건 모두 이득이 손실보다 큰지를 묻는 같은 부등식이므로 결과가 같습니다. 달라지는 것은 돈이 어느 방향으로 흐르느냐뿐입니다.",
+          "생산자에게 권리가 있으면 이웃이 자기 손실보다 적게 주고 생산자의 이득보다 많이 보상할 수 있을 때 생산을 막는다. 이웃에게 권리가 있으면 생산자는 자기 이득이 이웃의 손실보다 클 때만 허락을 살 수 있다. 두 쪽 모두 한 단위에서 얻는 이득과 생기는 손실을 견주는 같은 부등식을 쓴다. 협상 비용이 없으면 결과는 같고 어느 쪽에서 돈을 제안할지가 달라진다.",
         counterexample:
-          "협상에 3이 드는데 막아서 생기는 이득이 2뿐이면 아무도 협상하지 않아 이 결과가 성립하지 않습니다.",
+          "협상에 3이 드는데 넷째를 막아 얻을 이득이 2뿐이면 협상하지 않는다. 두 경우의 생산량이 같다는 결론은 더는 성립하지 않는다.",
         boundary:
-          "상대를 특정할 수 있고 서로의 숫자를 알아야 합니다. 둘 중 하나만 깨져도 협상 경로가 닫힙니다.",
+          "상대를 특정할 수 있고 서로의 금액을 알아야 한다. 둘 중 하나라도 빠지면 이 방식으로 협상하기 어렵다.",
       },
       {
         id: "rights-placement-when-bargaining-fails",
         sectionId: "bargaining",
         intuition:
-          "고칠 수 없으면 처음 놓은 자리가 그대로 남습니다.",
+          "협상으로 바꾸지 못하면 처음 정한 권리가 그대로 남는다.",
         workedExample:
-          "협상 비용이 이득보다 크면 권리가 만드는 쪽에 있을 때 넷째가 그대로 만들어지고 피해 쪽에 있으면 협상 없이도 막힙니다.",
+          "협상 비용이 이득보다 크면 생산자에게 권리가 있을 때 넷째를 그대로 만든다. 이웃에게 막을 권리가 있으면 협상 없이도 막는다.",
         boundary:
-          "그래서 협상이 열렸다면 갔을 쪽을 미리 판단해야 하는데, 그 판단 자체가 앞 절에서 어렵다고 한 정보를 필요로 합니다.",
+          "협상이 성사됐다면 누가 권리를 받았을지 미리 판단해야 한다. 이때도 앞 절에서 알아내기 어렵다고 했던 정보가 필요하다.",
       },
     ],
     conceptStages: [
       {
         label: "00 무엇이 빠졌나",
-        relation: "장부에 적히는 값과 실제로 드는 값을 가릅니다.",
+        relation: "장부에 적힌 비용과 실제로 드는 비용을 구분한다.",
         concepts: ["private-vs-social-cost"],
       },
       {
         label: "01 얼마나 어긋나나",
-        relation: "수량의 어긋남과 깎아먹은 양을 셉니다.",
+        relation: "얼마나 더 만들고 총잉여를 얼마나 잃는지 센다.",
         concepts: ["externality-quantity-distortion"],
       },
       {
         label: "02 값에 얹기",
-        relation: "빠진 몫을 장부에 넣는 길과 그 한계를 봅니다.",
+        relation: "빠진 비용을 장부에 넣는 방법과 한계를 살핀다.",
         concepts: ["pricing-in-the-missing-cost"],
       },
       {
         label: "03 권리로 맡기기",
-        relation: "협상에 맡기는 길과 그것이 막힐 때를 봅니다.",
+        relation: "당사자에게 협상을 맡길 방법과 협상이 막히는 경우를 알아본다.",
         concepts: [
           "rights-assignment-and-bargaining",
           "rights-placement-when-bargaining-fails",
@@ -213702,7 +213702,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "제삼자가 지는 몫이 왜 값에 반영되지 않는지 쓰고, 이 문제를 누가 나쁜 사람이냐로 보면 안 되는 이유를 쓰세요.",
+          "제삼자의 피해가 가격에 안 들어가는 까닭은 무엇일까? 누가 잘못했는지부터 따지면 어떤 손해를 놓칠까?",
         answerChecklist: [
           "제삼자는 이 시장에 참여하지 않음",
           "사려는 줄에도 팔려는 줄에도 없음",
@@ -213715,7 +213715,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "장부 값이 4, 5, 6, 7, 8, 9이고 빠진 몫이 2일 때 실제 쌍별 차이와 옳은 수량을 구하세요.",
+          "장부의 비용이 4, 5, 6, 7, 8, 9이고 빠진 비용이 2일 때 실제 쌍별 차이와 총잉여가 최대인 마지막 수량은 얼마일까?",
         answerChecklist: [
           "실제로 드는 값은 6, 7, 8, 9, 10, 11",
           "차이는 4, 2, 0, −2, −4, −6",
@@ -213728,7 +213728,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "넷째 한 개가 깎아먹는 양을 구하고 그 손해를 누가 지는지 쓰세요.",
+          "네 번째 한 개가 전체 이득을 얼마나 줄일까? 누가 그 손해를 볼까?",
         answerChecklist: [
           "그 쌍의 실제 차이가 −2",
           "2만큼 깎아먹음",
@@ -213741,7 +213741,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "한 개당 2를 물리면 무슨 일이 일어나는지 계산하고, 이 길의 한계를 쓰세요.",
+          "한 개당 2를 물리면 가격과 수량은 어떻게 바뀔까? 이 방법에는 어떤 한계가 있을까?",
         answerChecklist: [
           "장부가 6, 7, 8, 9, 10, 11이 됨",
           "값이 8로 움직이고 셋이 만들어짐",
@@ -213754,7 +213754,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "권리를 만드는 쪽에 줄 때와 피해 쪽에 줄 때 넷째가 어떻게 되는지 각각 쓰세요.",
+          "생산자가 만들 권리를 가질 때와 이웃이 막을 권리를 가질 때 각각 넷째를 만들까?",
         answerChecklist: [
           "만드는 쪽이면 피해 쪽이 0에서 2 사이를 주고 막음",
           "피해 쪽이면 만드는 쪽이 2 이상을 줘야 하는데 얻는 것이 0",
@@ -213767,7 +213767,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "협상에 3이 들면 결과가 어떻게 달라지는지 권리 위치별로 쓰세요.",
+          "협상에 3이 들면 누가 권리를 가졌는지에 따라 결과가 어떻게 달라질까?",
         answerChecklist: [
           "막아서 생기는 이득이 2뿐",
           "3을 치르고 협상할 이유가 없음",
@@ -213780,7 +213780,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "빠진 몫이 있을 때 수량이 어긋나는 방향이 정해지는 이유를 식으로 설명하세요.",
+          "장부에서 빠진 몫에 따라 수량이 어느 방향으로 달라지는지 식으로 어떻게 설명할까?",
         answerChecklist: [
           "시장은 v ≥ c인 마지막 자리",
           "옳은 자리는 v ≥ c + e인 마지막 자리",
@@ -213793,7 +213793,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "권리를 누구에게 주든 수량이 같아짐을 부등식으로 유도하세요.",
+          "협상 비용이 없을 때 권리가 누구에게 있든 수량이 같은 이유를 부등식으로 어떻게 보일까?",
         answerChecklist: [
           "만드는 쪽 권리면 피해 쪽이 자기 손실보다 적게 내고 막음",
           "피해 쪽 권리면 만드는 쪽이 상대 손실보다 큰 이득이 있을 때만 삼",
@@ -213806,7 +213806,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "값에 얹는 길과 협상에 맡기는 길이 각각 어떤 정보를 필요로 하는지 견주세요.",
+          "가격에 반영할 때와 협상을 맡길 때 각각 어떤 정보가 필요할까?",
         answerChecklist: [
           "얹는 길은 빠진 몫의 크기를 알아야 함",
           "협상 길은 그 크기를 몰라도 됨",
@@ -213822,7 +213822,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "협상이 막힐 때 권리를 어디에 두어야 하는지와, 그 판단이 왜 어려운지 쓰세요.",
+          "협상이 막히면 누구에게 권리를 두는 편이 나을까? 그 판단은 왜 어려울까?",
         answerChecklist: [
           "협상이 열렸다면 갔을 쪽",
           "처음 배치가 그대로 결과가 되기 때문",
@@ -213842,58 +213842,58 @@ export const ARTICLE_LEARNING: Readonly<
           "R. H. Coase, “The Problem of Social Cost” (The Journal of Law and Economics, Volume III, 1960)",
         href: "https://www.law.uchicago.edu/sites/default/files/file/coase-problem.pdf",
         problem:
-          "해를 끼치는 쪽을 어떻게 막을지로 문제를 세우면 막아서 생기는 손해가 보이지 않고, 어느 쪽 손해가 더 큰지를 물을 수 없게 됩니다.",
+          "피해를 주는 쪽을 어떻게 막을지만 물으면 막아서 생기는 손해를 놓친다. 그러면 어느 쪽 손해가 더 큰지도 따지기 어렵다.",
         contribution:
-          "문제를 상호적인 것으로 다시 세웠습니다. B에게 가는 해를 막으면 A에게 해가 가므로 물어야 할 것은 누구를 벌할지가 아니라 더 큰 손해를 피하는 길입니다. 그리고 시장 거래에 값이 들지 않으면 권리의 초기 배치와 무관하게 생산 가치가 커지는 방향으로 권리가 재배치된다고 적은 뒤, 그 전제를 스스로 비현실적이라 부르고 거래에 드는 값을 열거해 그 값이 크면 초기 배치가 효율에 영향을 준다고 결론합니다.",
+          "코스는 문제의 양면을 살폈다. B가 볼 손해를 막으면 A에게 손해가 생긴다. 누구를 벌할지보다 더 큰 손해를 어떻게 피할지 물었다. 거래비용이 없으면 처음 권리가 누구에게 있든 생산 가치가 커지는 쪽으로 권리가 옮겨 간다고 썼다. 이어 그 전제를 비현실적이라고 지적했다. 거래에 드는 비용을 열거한 뒤 비용이 크면 처음 권리 배정이 효율에 영향을 준다고 결론지었다.",
         assumptions:
-          "당사자를 특정할 수 있고 권리가 시장에서 거래될 수 있다고 둡니다.",
+          "당사자를 특정할 수 있고 시장에서 권리를 거래할 수 있다고 가정한다.",
         evidenceScope:
-          "1960년 10월 제3권 원문 PDF를 내려받아 상호성 대목, 값이 들지 않을 때의 문장, 거래에 드는 것들의 열거, 그리고 초기 배치가 효율에 영향을 준다는 §VI의 결론을 직접 대조했습니다.",
+          "1960년 10월 제3권 원문 PDF를 내려받아 상호성 대목과 거래비용이 없을 때의 문장, 거래에 드는 비용을 열거한 부분, 처음 권리 배정이 효율에 영향을 준다는 §VI의 결론을 직접 대조했다.",
         notClaim:
-          "흔히 이 글의 결론으로 소개되는 것은 거래에 값이 들지 않을 때의 이야기인데, 정작 이 글이 힘주어 말하는 것은 그 전제가 깨졌을 때 권리를 어디에 두느냐가 결과를 바꾼다는 뒤쪽입니다. 또 이 글의 숫자 예시는 논문의 것이 아니라 이 시리즈가 앞 글부터 이어 온 시장에 빠진 몫을 더해 계산한 것입니다.",
+          "거래비용이 없을 때의 결과가 흔히 인용된다. 코스가 특히 강조한 건 그 가정이 깨지면 처음에 누구에게 권리를 주느냐에 따라 결과가 달라진다는 점이다. 이 글의 숫자 예시는 논문에서 가져오지 않았다. 앞 글의 시장에 빠진 비용을 더해 계산했다.",
         sectionId: "bargaining",
       },
     ],
   },
   "market-failure/public-goods-and-commons": {
     entryNote:
-      "앞 글은 피해를 입는 쪽을 특정할 수 있었습니다. 여기서는 그 쪽이 전부이거나 누구인지 알 수 없습니다.",
+      "앞 글에서는 매연을 마신 이웃을 특정할 수 있었다. 이번에는 영향을 받는 사람이 모두이거나 누군지 알기 어렵다.",
     coreIdea:
-      "한 사람이 더 누려도 남의 몫이 줄지 않으면 한 개의 값이 모두의 값을 합친 것이라 판정에 합이 들어가고, 각자에게 맡기면 아무도 만들지 않습니다. 그 합을 쓰려면 각자의 값을 물어야 하는데 걷는 방식에 따라 줄여 말하거나 부풀려 말할 이유가 생깁니다. 줄어들기까지 하면 어긋남이 반대로 뒤집혀 남는 것이 0이 될 때까지 들어오고, 빼놓을 수 있게 되어도 한 값으로는 총가치가 비용을 넘어도 못 채웁니다.",
+      "여러 사람이 함께 써도 남의 몫이 줄지 않으면 한 개에서 각자 얻는 가치를 합해 비용과 견준다. 이 예에서는 혼자 만들 사람이 없다. 비용을 어떻게 걷느냐에 따라 얻는 가치를 낮추거나 부풀려 말할 수도 있다. 더 쓰면 남의 몫이 주는 호수에서는 반대로 순이득이 0일 때까지 배가 들어온다. 돈을 안 낸 사람을 빼놓을 수 있어도 모두의 가치가 비용을 넘는데 한 요금으로는 못 채울 수 있다.",
     assumedKnowledge: [
       {
         id: "public-good",
-        role: "빼놓을 수 있느냐와 줄어드느냐로 네 칸을 가르는 분류를 그대로 가져옵니다.",
+        role: "내지 않은 사람을 빼놓을 수 있는지, 더 쓰면 남의 몫이 주는지에 따라 네 칸으로 나눈다.",
       },
       {
         id: "free-rider-problem",
-        role: "낼지 말지의 유인 구조를 전제로 두고 그 위에 얼마나 원한다고 말할지를 얹습니다.",
+        role: "돈을 보탤지에 관한 판단에서 나아가 얼마를 원한다고 말할지도 살핀다.",
       },
       {
         id: "private-vs-social-cost",
-        role: "장부에 적히지 않는 몫이 수량을 어긋나게 한다는 앞 글의 구조를 다시 씁니다.",
+        role: "장부에서 빠진 몫 때문에 수량이 어긋났던 앞 글의 계산을 다시 쓴다.",
       },
       {
         id: "marginal-decision-rule",
-        role: "한 개씩 늘리며 견주는 절차를 그대로 씁니다.",
+        role: "한 개씩 더하면서 이득과 비용을 견준다.",
       },
     ],
     introducedHere: [
       {
         id: "vertical-summation-rule",
-        role: "같이 누리는 것의 맞는 수량을 정하는 판정을 세웁니다.",
+        role: "여러 사람이 함께 누리는 재화를 몇 개 만들지 따진다.",
       },
       {
         id: "preference-revelation-problem",
-        role: "그 판정에 넣을 숫자를 얻을 수 없다는 것을 보입니다.",
+        role: "계산에 필요한 금액을 물어도 정확히 알기 어려운 까닭을 밝힌다.",
       },
       {
         id: "rent-dissipation",
-        role: "줄어드는 쪽에서 어긋남이 반대로 뒤집히는 크기를 셉니다.",
+        role: "한 사람이 더 쓰면 다른 사람의 몫이 줄 때 수량이 반대 방향으로 얼마나 어긋나는지 잰다.",
       },
       {
         id: "uniform-price-underfunding",
-        role: "빼놓을 수 있게 되어도 한 값으로는 못 채운다는 것을 세웁니다.",
+        role: "안 낸 사람을 빼놓아도 한 요금으로 비용을 걷기 어려운 예를 살핀다.",
       },
     ],
     conceptExplanations: [
@@ -213901,76 +213901,76 @@ export const ARTICLE_LEARNING: Readonly<
         id: "vertical-summation-rule",
         sectionId: "vertical-sum",
         intuition:
-          "빵 하나는 한 사람이 먹지만 가로등 하나는 셋이 같이 봅니다.",
+          "빵 하나는 한 사람이 먹고 가로등 하나의 불빛은 셋이 함께 본다.",
         workedExample:
-          "가가 6, 5, 4, 3이고 나가 4, 3, 2, 1, 다가 2, 2, 1, 1이면 세로 합이 12, 10, 7, 5입니다. 한 개에 9가 들면 두 개가 맞습니다.",
+          "가의 이득이 6, 5, 4, 3이고 나의 이득이 4, 3, 2, 1이고 다의 이득이 2, 2, 1, 1이면 세로 합은 12, 10, 7, 5다. 한 개에 9가 들면 두 개에서 순이득이 가장 크다.",
         proofIdea:
-          "q번째 한 개를 만들면 n명이 각각 v_i(q)를 얻고 아무도 남의 몫을 빼앗지 않으므로 그 한 개가 만들어 내는 값은 합입니다. 드는 값은 여전히 c(q) 하나뿐이므로, 합이 c(q)를 넘는 동안 한 개를 더하면 전체가 그만큼 늘어나고 넘지 못하는 순간부터 줄어듭니다. 그래서 합이 마지막으로 c(q)를 넘는 자리가 봉우리입니다.",
+          "q번째 한 개에서 n명이 각각 v_i(q)를 얻는다. 다른 사람의 몫이 줄지 않으므로 모두의 이득을 합친다. 비용은 c(q) 한 번만 든다. 합이 c(q)를 넘으면 전체 이득이 늘고 작아지면 줄어든다. 같을 때도 포함해 합이 마지막으로 c(q) 이상인 수량까지가 최대다.",
         counterexample:
-          "각자에게 맡기면 첫 개의 값이 6, 4, 2라 아무도 9를 내지 않아 하나도 만들어지지 않습니다. 합이 12로 드는 값을 넘는데도 그렇습니다.",
+          "첫째에서 얻는 값은 6, 4, 2다. 합은 12지만 아무도 혼자서 9를 내지 않아 한 개도 생기지 않는다.",
         boundary:
-          "합이 크면 무조건 만들라는 뜻이 아닙니다. 셋째와 넷째는 셋의 값을 다 합쳐도 드는 값에 못 미칩니다.",
+          "무조건 많이 만들라는 뜻은 아니다. 셋째와 넷째는 셋이 얻을 몫을 다 합쳐도 비용에 못 미친다.",
       },
       {
         id: "preference-revelation-problem",
         sectionId: "revelation",
         intuition:
-          "그 답이 무엇에 쓰이는지를 대답하는 사람도 압니다.",
+          "답하는 사람은 자기 답을 어디에 쓸지 안다.",
         workedExample:
-          "신고한 만큼 걷으면 참값 5, 3, 2로 참말할 때 남는 것이 0인데, 가가 4로 줄이면 합이 여전히 9라 세워지고 1이 남습니다.",
+          "신고한 만큼 내면 참값 5, 3, 2를 그대로 말할 때 각자 남는 게 0이다. 가가 4로 낮춰도 합이 9여서 설치하고 가에게 1이 남는다.",
         counterexample:
-          "똑같이 나눠 걷으면 방향이 뒤집힙니다. 참값 4, 2, 1은 합이 7이라 세우면 안 되는데 가가 6으로 부풀리면 합이 9가 되어 세워지고 전체가 2를 깎아먹습니다.",
+          "똑같이 나눠 받으면 반대다. 참값 4, 2, 1은 합이 7이라 설치하면 손해다. 가가 6으로 부풀리면 신고액 합이 9가 돼 설치하고 전체가 2를 잃는다.",
         boundary:
-          "부담을 신고에 약하게 엮으면 두 방향이 약해질 뿐 사라지지 않습니다. 참말이 가장 이득이 되게 만드는 방식이 있는지는 이 글의 범위 밖입니다.",
+          "신고액을 부담에 조금만 반영하면 두 방향의 유인이 약해져도 사라지지 않는다. 어떻게 해야 사실대로 말하는 게 가장 이득인지는 여기서 다루지 않는다.",
       },
       {
         id: "rent-dissipation",
         sectionId: "congestion",
         intuition:
-          "들어오는 사람은 자기 몫을 보고 남의 몫이 준 것은 보지 않습니다.",
+          "들어오는 사람은 자기 몫을 세면서 다른 배의 몫이 줄어든 만큼은 빼지 않는다.",
         workedExample:
-          "한 척이 12에서 척수를 뺀 만큼 건지고 배 한 척에 4가 들면, 전체가 남기는 것이 7, 12, 15, 16, 15, 12, 7, 0이라 네 척이 맞는데 여덟 척까지 들어옵니다.",
+          "한 척이 12에서 척수를 뺀 만큼 건지고 배에 4씩 쓰면 전체 순이득은 7, 12, 15, 16, 15, 12, 7, 0이다. 네 척에서 이득이 최대지만 여덟 척까지 들어온다.",
         proofIdea:
-          "들어오는 배가 보는 것은 전체를 척수로 나눈 자기 몫이고 전체가 더 남기는 것은 그 몫에서 먼저 있던 배들이 잃은 만큼을 뺀 것입니다. 잃은 만큼이 양수인 한 앞의 것이 늘 크므로 앞의 것이 0이 되는 자리가 뒤의 것이 0이 되는 자리보다 뒤에 옵니다. 그 사이의 배들은 각자에게는 남고 전체로는 밑집니다.",
+          "새 배가 건지는 몫은 전체 어획 가치를 척수로 나눈 값이다. 호수 전체가 더 얻는 가치는 여기서 기존 배의 몫이 준 만큼을 뺀 값이다. 남의 몫이 줄면 새 배가 보는 이득이 더 크다. 그래서 호수 전체의 추가 이득이 음수가 된 뒤에도 자기 이득이 0이 되는 곳까지 들어온다. 그사이 배 주인은 본전을 건지거나 이득을 보지만 호수 전체는 손해를 본다.",
         counterexample:
-          "다섯째 배는 7을 건지고 4를 써서 3이 남지만 먼저 있던 네 척이 1씩 줄어 4를 잃으므로 합치면 −1입니다.",
+          "다섯째는 7을 건지고 4를 써 3이 남는다. 기존 네 척은 1씩 덜 건져 4를 잃는다. 합치면 −1이다.",
         boundary:
-          "물고기가 사라진 것이 아닙니다. 여덟 척일 때 잡은 값은 네 척일 때와 같고, 사라진 것은 잡는 데 쓴 배 값이 불어난 몫입니다.",
+          "여덟 척이 잡은 물고기의 가치는 네 척 때와 같다. 배에 더 쓴 비용만큼 전체 이득이 사라졌다.",
       },
       {
         id: "uniform-price-underfunding",
         sectionId: "excluding",
         intuition:
-          "값을 올리면 내는 사람이 줄고 값을 내리면 한 명당 받는 것이 줍니다.",
+          "요금을 올리면 낼 사람이 줄고 내리면 한 사람에게서 걷는 돈이 줄어든다.",
         workedExample:
-          "총가치가 11, 7, 4이고 드는 값이 18일 때 요금 4는 12, 7은 14, 11은 11만 걷혀 어느 값으로도 못 채웁니다. 합치면 22가 있는데도 그렇습니다.",
+          "가로등 두 개의 총가치가 11, 7, 4로 합은 22다. 요금 4는 12, 7은 14, 11은 11만 걷혀 어느 요금으로도 비용 18을 못 채운다.",
         proofIdea:
-          "한 값 f로 걷히는 것은 f 이상으로 치는 사람의 수에 f를 곱한 것입니다. 사람 수는 f가 오를 때 줄기만 하므로 이 곱의 최댓값은 각자의 값 가운데 하나를 f로 골랐을 때 나오고, 후보가 사람 수만큼뿐이라 전부 따져 볼 수 있습니다. 그 최댓값이 비용에 못 미치면 어느 값으로도 못 채웁니다.",
+          "한 가지 요금 f를 받을 때의 수입은 가치를 f 이상으로 보는 사람 수에 f를 곱한 값이다. 같은 사람이 남는 구간에서는 f를 올릴수록 더 걷힌다. 그런데 f가 누구의 가치를 넘어설 때마다 낼 사람이 준다. 따라서 각자의 금액을 후보로 모두 대입해 가장 많이 걷히는 경우를 찾으면 된다. 최댓값이 비용보다 작으면 한 요금으로는 채울 수 없다.",
         counterexample:
-          "사람마다 11, 7, 4를 그대로 받으면 22가 걷혀 채워집니다. 다만 그 숫자를 알아야 합니다.",
+          "각자에게 11, 7, 4를 받으면 22를 걷어 비용을 넘긴다. 그러려면 그 숫자부터 알아야 한다.",
         boundary:
-          "드는 값이 14여서 요금 7로 채워지는 경우에도 다는 빠집니다. 한 사람을 더 들이는 데 0이 드는데 값이 그 사람을 내보냅니다.",
+          "비용이 14여서 요금 7로 채우더라도 다는 빠진다. 한 명이 더 쓰는 비용은 0인데 요금이 그 사람을 내보낸다.",
       },
     ],
     conceptStages: [
       {
         label: "00 더하는 방향",
-        relation: "같이 누리는 것의 맞는 수량을 세웁니다.",
+        relation: "여럿이 함께 쓰는 물건의 수량을 구한다.",
         concepts: ["vertical-summation-rule"],
       },
       {
         label: "01 숫자를 어디서 얻나",
-        relation: "판정에 넣을 값을 물어서는 얻을 수 없음을 봅니다.",
+        relation: "각자 얻는 가치를 물어도 정확히 알 수 없는 이유를 살핀다.",
         concepts: ["preference-revelation-problem"],
       },
       {
         label: "02 줄어들면 반대로",
-        relation: "어긋남이 뒤집히는 경우를 셉니다.",
+        relation: "수량이 반대 방향으로 빗나가는 경우를 계산한다.",
         concepts: ["rent-dissipation"],
       },
       {
         label: "03 빼놓을 수 있게 되면",
-        relation: "배제가 무엇을 풀고 무엇을 남기는지 봅니다.",
+        relation: "내지 않은 사람을 빼놓을 수 있으면 무엇이 풀리고 무엇이 남는지 따진다.",
         concepts: ["uniform-price-underfunding"],
       },
     ],
@@ -213978,7 +213978,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "빵과 가로등에서 사려는 줄을 세우는 방향이 왜 다른지 쓰세요.",
+          "빵과 가로등에서 살 사람의 금액을 나란히 놓거나 세로로 더하는 이유가 어떻게 다를까?",
         answerChecklist: [
           "빵은 한 개를 한 사람만 먹음",
           "가로등은 한 개를 셋이 같이 봄",
@@ -213991,7 +213991,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "가 6, 5, 4, 3과 나 4, 3, 2, 1과 다 2, 2, 1, 1에서 한 개에 9가 들 때 맞는 개수를 구하세요.",
+          "가는 6, 5, 4, 3을, 나는 4, 3, 2, 1을, 다는 2, 2, 1, 1을 얻는다. 한 개에 9가 들면 몇 개가 좋을까?",
         answerChecklist: [
           "세로 합이 12, 10, 7, 5",
           "차이가 +3, +1, −2, −4",
@@ -214004,7 +214004,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "같은 예에서 각자에게 맡기면 몇 개가 만들어지는지 쓰고 그 이유를 쓰세요.",
+          "같은 예에서 각자에게 맡기면 몇 개를 세울까? 왜 그만큼 세울까?",
         answerChecklist: [
           "첫 개의 값이 6, 4, 2",
           "셋 다 9보다 작음",
@@ -214017,7 +214017,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "신고한 만큼 걷을 때 왜 줄여 말하게 되는지 숫자로 보이세요.",
+          "신고한 만큼 걷을 때 낮춰 말하는 게 이득인 이유를 숫자로 어떻게 보일까?",
         answerChecklist: [
           "참값 5, 3, 2는 합이 10이라 세워짐",
           "참말하면 낸 만큼 받아 남는 것이 0",
@@ -214030,7 +214030,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "똑같이 나눠 걷을 때 방향이 뒤집히는 이유를 숫자로 보이세요.",
+          "똑같이 걷으면 왜 부풀리는 게 유리할까? 위 금액으로 계산해 보자.",
         answerChecklist: [
           "참값 4, 2, 1은 합이 7이라 세우면 안 됨",
           "셋이 3씩 내면 가는 3을 내고 4를 얻음",
@@ -214043,7 +214043,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "한 척이 12에서 척수를 뺀 만큼 건지고 배 한 척에 4가 들 때 맞는 척수와 실제로 들어오는 척수를 구하세요.",
+          "한 척은 12에서 척수를 뺀 만큼 건지고 배에 4를 쓴다. 전체 순이득이 가장 클 때와 실제로 배가 들어올 때 각각 몇 척일까?",
         answerChecklist: [
           "전체가 남기는 것이 7, 12, 15, 16, 15, 12, 7, 0",
           "네 척에서 16으로 가장 큼",
@@ -214056,7 +214056,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "같이 누리는 것에서 합이 드는 값을 넘는 동안 한 개씩 더하는 것이 맞는 이유를 설명하세요.",
+          "여럿이 함께 쓰는 물건은 모두의 이득을 합해 비용을 넘는 동안 한 개씩 더하는 이유가 무엇일까?",
         answerChecklist: [
           "한 개가 만들어 내는 값이 n명의 합",
           "아무도 남의 몫을 빼앗지 않음",
@@ -214069,7 +214069,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "들어오기가 맞는 자리를 지나 계속되는 이유를 두 기준의 차이로 설명하세요.",
+          "전체 이득이 가장 큰 수량을 지나서도 배가 들어오는 까닭을 두 판단 기준으로 어떻게 설명할까?",
         answerChecklist: [
           "들어오는 배가 보는 것은 전체를 척수로 나눈 자기 몫",
           "전체가 더 남기는 것에는 먼저 있던 배들의 손실이 빠져 있음",
@@ -214082,7 +214082,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "총가치가 비용을 넘는데도 한 값으로는 못 채울 수 있는 이유를 설명하고, 채울 수 있는 조건을 쓰세요.",
+          "총가치가 비용을 넘어도 한 요금으로 비용을 못 채우는 이유는 무엇일까? 어떤 조건에서 채울 수 있을까?",
         answerChecklist: [
           "한 값 f로 걷히는 것은 f 이상 치는 사람 수에 f를 곱한 것",
           "사람 수가 f에 따라 줄기만 함",
@@ -214098,7 +214098,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "빼놓을 수 있게 되는 것이 호수에서는 통하고 가로등에서는 다른 문제를 남기는 이유를 쓰세요.",
+          "안 낸 사람을 빼놓을 수 있을 때 호수 문제는 풀리는데 가로등 문제는 왜 남을까?",
         answerChecklist: [
           "호수는 남의 몫이 실제로 줄어 값이 그만큼을 막음",
           "입어료 4를 받으면 네 척에서 멈추고 16이 걷힘",
@@ -214115,15 +214115,15 @@ export const ARTICLE_LEARNING: Readonly<
           "Paul A. Samuelson, “The Pure Theory of Public Expenditure” (The Review of Economics and Statistics 36:4, 1954)",
         href: "https://www.jstor.org/stable/1925895",
         problem:
-          "같이 누리는 재화를 얼마나 만드는 것이 맞는지에 대한 판정이 없었고, 있던 논의는 세금을 어떻게 걷을지에 쏠려 있었습니다.",
+          "함께 누리는 재화를 얼마나 만들지 결정하는 기준이 없었다. 기존 논의는 세금을 어떻게 걷을지에 치우쳐 있었다.",
         contribution:
-          "한 사람의 소비가 다른 사람의 소비에서 아무것도 빼지 않는 재화를 정의하고, 그 재화의 최적 조건을 각자의 한계대체율을 모두 더한 것이 한계변환율과 같아지는 형태로 세웁니다. 더하는 방향을 옆이 아니라 세로라고 명시했고, 이어서 어떤 분권적 가격 체계로도 이 수준을 정할 수 없다고 절 제목으로 못박은 뒤 그 이유를 각자가 거짓 신호를 보낼 이유가 있다는 데서 찾습니다.",
+          "한 사람의 소비가 다른 사람의 소비를 전혀 줄이지 않는 재화를 정의했다. 최적 조건은 모든 사람의 한계대체율을 더한 값이 한계변환율과 같아지는 것이다. 각자의 값을 세로로 더한다고 명시했다. 분권적 가격 체계로는 이 수준을 정할 수 없다고 절 제목에 밝히고 각자 거짓 신호를 보낼 이유가 있다는 데서 원인을 찾았다.",
         assumptions:
-          "각자의 선호가 일관된 순서를 이루고 값을 더할 수 있으며 생산 가능 집합이 매끄럽다고 둡니다. 어느 배분이 좋은지는 별도의 사회후생함수가 정한다고 하고 그 함수를 도출하는 일은 경제학의 과제가 아니라고 적습니다.",
+          "선호에 일관된 순서가 있고 가치를 더할 수 있으며 생산 가능 집합이 매끄럽다고 가정한다. 좋은 배분을 고르려면 별도의 사회후생함수가 필요한데 그 함수를 도출하는 일은 경제학의 과제가 아니라고 적었다.",
         evidenceScope:
-          "1954년 11월호 387~389쪽 원문 세 쪽을 내려받아 collective consumption goods 정의, 세로 합 문장, §3의 제목과 거짓 신호 대목, 그리고 답은 존재하는데 찾는 것이 문제라는 문장까지 직접 대조했습니다.",
+          "1954년 11월호 387~389쪽 원문 세 쪽을 내려받아 collective consumption goods 정의와 세로 합 문장, §3의 제목과 거짓 신호 대목, 답은 존재해도 찾는 일이 문제라는 문장을 직접 대조했다.",
         notClaim:
-          "논문이 이름 붙인 거짓말의 방향은 줄여 말하는 쪽 하나입니다. 이 글의 두 번째 방식에서 나오는 부풀리는 방향은 논문의 문장이 아니라 부담을 신고에서 떼어 놓았을 때 같은 계산을 다시 해서 얻은 것입니다. 또 이 글의 부등식은 논문의 미분 형태 조건을 개수를 하나씩 늘리는 이산 형태로 옮긴 것이고, 숫자 예시는 논문의 것이 아닙니다.",
+          "논문이 직접 짚은 건 줄여 말할 유인이다. 두 번째 방식에서 부풀리는 결과는 신고액과 부담을 분리해 따로 계산했다. 부등식은 논문의 미분 조건을 개수를 하나씩 늘리는 이산 형태로 바꾼 것이다. 이 글의 숫자 예시는 논문에서 가져오지 않았다.",
         sectionId: "vertical-sum",
       },
       {
@@ -214131,58 +214131,58 @@ export const ARTICLE_LEARNING: Readonly<
           "Garrett Hardin, “The Tragedy of the Commons” (Science 162:3859, 1968)",
         href: "https://doi.org/10.1126/science.162.3859.1243",
         problem:
-          "아무도 들어오기를 막을 수 없는 자원에서 각자가 합리적으로 판단하는데도 전체가 나빠지는 구조를 셈으로 보여야 했습니다.",
+          "아무도 이용을 막을 수 없는 자원에서 각자가 합리적으로 판단해도 전체가 나빠질 수 있는 이유를 계산으로 보일 필요가 있었다.",
         contribution:
-          "목초지에 한 마리를 더 들일 때의 득실을 둘로 쪼갭니다. 파는 값은 들인 사람이 전부 가져가므로 이득이 거의 +1이고, 풀이 줄어드는 손해는 모두가 나눠 지므로 그 사람에게는 −1의 일부뿐입니다. 그래서 한 마리를 더 들이는 것이 각자에게 언제나 맞고, 모두가 같은 결론에 이릅니다.",
+          "목초지에 한 마리를 더 들이면 판매 수입을 전부 갖는 사람이 거의 +1을 얻는다. 풀이 줄어드는 손실은 모두 나눠 지므로 그 사람에게 돌아오는 손실은 −1의 일부다. 그 가정에서 각자는 한 마리를 더 들이는 편이 유리해 같은 결론을 내린다.",
         assumptions:
-          "들어오기를 막을 방법이 없고 이용자들이 규칙을 만들지 않는다고 둡니다.",
+          "누구도 새 이용자를 막을 수 없고 이용자들이 규칙을 만들지 않는다고 가정한다.",
         evidenceScope:
-          "인용한 두 문장과 서지는 저자 재단이 공개한 전재본으로 확인했고 학술지 원문은 열지 못했습니다. 이 글이 가져다 쓰는 것은 득실을 쪼개는 셈까지입니다.",
+          "학술지 원문은 열지 못했다. 인용한 두 문장과 서지를 저자 재단의 전재본으로 확인했다. 이 글에서는 득실을 나눠 세는 계산까지만 인용했다.",
         notClaim:
-          "같은 논문은 이 셈에서 곧바로 강제 없이는 파멸이 불가피하다는 결론으로 넘어가지만, 실제로 규칙을 세워 오래 유지한 공유자원 사례가 여럿 보고되어 있습니다. 그 조건은 정치 쪽 글이 다루며 이 글의 주장이 아닙니다.",
+          "같은 논문은 이 계산에서 강제가 없으면 파멸을 피할 수 없다는 결론으로 넘어갔다. 하지만 스스로 규칙을 세워 공유자원을 오래 지킨 사례도 여럿 보고됐다. 그 조건은 정치 글에서 다룬다. 이 글에서 독자적으로 주장하는 사항은 아니다.",
         sectionId: "congestion",
       },
     ],
   },
   "market-failure/information-asymmetry": {
     entryNote:
-      "앞의 모든 글은 양쪽이 같은 물건을 보고 있다고 두었습니다. 여기서는 한쪽만 봅니다.",
+      "앞의 글에서는 양쪽이 같은 물건을 보고 있다고 가정했다. 이번에는 한쪽만 그 상태를 안다.",
     coreIdea:
-      "물건의 상태를 한쪽만 알면 값은 어느 한 물건의 값이 아니라 그 값에 나오는 것들의 평균에 붙고, 평균보다 나은 것은 언제나 물러나므로 사라지는 쪽이 좋은 쪽이 됩니다. 되돌리려면 못하는 쪽이 따라 하기 어려운 값비싼 표시가 필요한데 그 값만큼 전체가 줄고 잘하는 쪽까지 손해를 보는 경우도 있습니다. 계약 뒤에 행동이 바뀌는 문제는 종류가 달라서, 손해의 일부를 본인 장부에 남기는 것으로만 되돌아옵니다.",
+      "판매자만 품질을 알면 구매자는 나온 물건의 평균 가치를 기준으로 삼는다. 그 가격보다 자기 물건을 높게 평가하는 쪽이 물러나 좋은 물건이 사라질 수 있다. 따라 하기 어려운 신호를 보내 둘을 구별하려면 비용이 든다. 구별한 뒤 일을 잘하는 쪽까지 손해를 보기도 한다. 계약 뒤에 행동이 달라지는 경우에는 본인이 손해를 일부 부담해야 이 예에서 조심할 이유가 다시 생긴다.",
     assumedKnowledge: [
       {
         id: "price-as-sufficient-signal",
-        role: "값 하나가 사정을 옳게 전달하기 위한 조건을 가져와 그것이 깨지는 자리를 짚습니다.",
+        role: "가격 하나가 시장의 사정을 제대로 전하려면 어떤 조건이 필요하고 어디서 그 조건이 깨지는지 살핀다.",
       },
       {
         id: "preference-revelation-problem",
-        role: "말로 물어서는 얻을 수 없는 숫자가 있다는 앞 글의 결과를 물건의 상태로 옮깁니다.",
+        role: "앞 글에서는 물어봐도 알 수 없는 숫자가 있었다. 물건의 상태에도 같은 문제가 있다.",
       },
       {
         id: "private-vs-social-cost",
-        role: "손해가 자기 장부에서 빠지면 결정이 어긋난다는 구조를 계약 뒤의 행동에 다시 씁니다.",
+        role: "손해가 자기 장부에서 빠지면 결정이 달라진다는 점을 계약 뒤의 행동에 적용한다.",
       },
       {
         id: "transaction-cost",
-        role: "상대가 어떤지를 재는 데 드는 값으로 표시의 값을 다룹니다.",
+        role: "상대가 어떤 사람인지 알아내는 데 드는 비용에 신호를 보내는 비용도 들어간다.",
       },
     ],
     introducedHere: [
       {
         id: "pooled-price-on-hidden-quality",
-        role: "구별할 수 없을 때 값이 무엇에 붙는지를 세웁니다.",
+        role: "차를 구별하지 못할 때 어떤 기준으로 가격을 부르는지 살핀다.",
       },
       {
         id: "adverse-selection-unravelling",
-        role: "그 값이 어느 쪽을 밀어내는지와 그 크기를 셉니다.",
+        role: "가격이 정해지면 누가 물러나고 이득이 얼마나 사라지는지 계산한다.",
       },
       {
         id: "costly-signal-separation",
-        role: "갈라내는 장치가 서는 조건과 그 대가를 정합니다.",
+        role: "어떤 조건에서 둘을 구별할 수 있고 거기에 얼마나 드는지 따진다.",
       },
       {
         id: "hidden-action-and-retained-share",
-        role: "계약 뒤에 행동이 바뀌는 다른 종류의 문제와 그 문턱을 세웁니다.",
+        role: "계약 뒤에 행동이 달라지는 이유와 선택이 달라지는 기준을 찾는다.",
       },
     ],
     conceptExplanations: [
@@ -214190,74 +214190,74 @@ export const ARTICLE_LEARNING: Readonly<
         id: "pooled-price-on-hidden-quality",
         sectionId: "pooling",
         intuition:
-          "좋은 차 주인도 말은 할 수 있는데 나쁜 차 주인도 똑같은 말을 할 수 있습니다.",
+          "좋은 차의 주인도 자기 차가 좋다고 말할 수 있지만 나쁜 차의 주인도 똑같이 말할 수 있다.",
         workedExample:
-          "판 쪽의 값이 2, 4, 6, 8, 10, 12이고 산 쪽이 1.5배로 쳐도, 산 쪽은 어느 대인지 모르므로 값 하나만 부를 수 있습니다.",
+          "판매자들이 매긴 가치는 2, 4, 6, 8, 10, 12다. 구매자는 각 차를 1.5배로 쳐도 차들을 구별하지 못해 한 가지 가격만 부를 수 있다.",
         boundary:
-          "정보가 한쪽에 몰려 있다는 사실 자체가 문제인 것은 아닙니다. 산 쪽이 2배로 치면 구별하지 못해도 여섯 대가 다 거래됩니다.",
+          "정보가 한쪽에만 있어도 여섯 대가 다 거래될 수 있다. 구매자가 2배로 평가하면 차를 구별하지 못해도 그렇다.",
       },
       {
         id: "adverse-selection-unravelling",
         sectionId: "unravelling",
         intuition:
-          "값을 올리면 좋은 차도 나오지만 나쁜 차는 그대로 남아 있습니다.",
+          "가격을 올리면 좋은 차도 나오지만 나쁜 차도 그대로 남아 있다.",
         workedExample:
-          "값 6이면 세 대가 나와 평균이 6이라 맞는데, 값 8이면 네 대가 나와 평균이 7.5라 값에 못 미칩니다. 그래서 세 대만 거래되고 15가 사라집니다.",
+          "6을 부르면 세 대가 나오고 평균이 6이라 가격과 맞는다. 8을 부르면 네 대가 나오고 평균은 7.5라 가격에 못 미친다. 결국 세 대만 거래되고 15를 잃는다.",
         proofIdea:
-          "부른 값 P는 자기 물건을 P 아래로 치는 쪽만 불러내므로 산 쪽이 마주하는 것은 그 범위의 평균입니다. 범위가 아래에서 고정된 채 위로 넓어지면 평균은 범위의 가운데를 따라 올라 P의 절반 속도로 움직이는 반면 P는 그 자신이므로, 배수 k를 곱해도 어느 지점에서 k×평균이 P 아래로 내려갑니다. 그 직전이 값이 멈추는 자리입니다.",
+          "P를 부르면 자기 차를 P 이하로 평가한 사람만 내놓는다. 구매자는 그 범위의 평균을 본다. 가장 싼 차가 그대로인 채 이 예에서 다음 가격으로 올리면 평균은 범위의 가운데를 따라 P의 절반 속도로 오른다. 배수 k를 곱해도 어느 지점에서 k×평균이 P에 못 미친다. 그 직전이 낼 수 있는 마지막 가격이다.",
         counterexample:
-          "가장 나쁜 물건의 값이 0까지 내려가 있으면 어떤 값에서도 평균이 값의 절반 근처라 1.5배로도 못 미쳐 아무것도 거래되지 않습니다.",
+          "논문의 연속형 예처럼 가장 낮은 가치가 0까지 이어지면 평균이 가격의 절반 근처다. 1.5배를 해도 어느 양의 가격에도 못 미쳐 거래가 사라진다.",
         boundary:
-          "사라지는 것이 나쁜 물건이 아니라 좋은 물건입니다. 수량이 어긋나는 앞 두 글의 실패와 종류가 다릅니다.",
+          "사라지는 건 좋은 물건이다. 앞 두 글의 수량 문제와 달리 어떤 물건이 남는지도 봐야 한다.",
       },
       {
         id: "costly-signal-separation",
         sectionId: "signaling",
         intuition:
-          "나쁜 쪽이 따라 하기 어려운 것이라야 표시가 무슨 일이든 합니다.",
+          "다른 쪽이 쉽게 따라 할 수 없어야 신호로 둘을 구별할 수 있다.",
         workedExample:
-          "해내는 양이 12와 6이고 표시 한 단위가 잘하는 쪽에 1, 못하는 쪽에 4일 때 두 단위를 요구하면 각각 10과 6이 되어 갈라집니다.",
+          "해내는 일이 12와 6이고 자격증 한 단위의 비용은 잘하는 쪽이 1, 다른 쪽이 4다. 두 단위를 요구하면 한쪽만 따고 각각 10과 6이 남는다.",
         proofIdea:
-          "요구 단위 s에서 못하는 쪽이 따라오지 않으려면 표시를 갖춰 받는 값에서 그쪽 비용을 뺀 것이 안 갖추고 받는 값보다 작아야 하고, 잘하는 쪽이 갖추려면 같은 부등식이 반대로 서야 합니다. 두 비용이 다르면 두 부등식을 동시에 만족하는 s의 구간이 생기고, 같으면 두 부등식이 같아져 구간이 비어 버립니다.",
+          "요구 단위가 s일 때 비용이 큰 쪽은 자격증을 따서 받을 금액에서 비용을 빼면 자격증 없이 받을 금액보다 작아야 따라 하지 않는다. 일을 잘하는 쪽은 그 부등식이 반대로 성립해야 자격증을 딴다. 잘하는 쪽의 비용이 더 작으면 두 부등식을 동시에 만족하는 s의 구간이 생긴다. 비용이 같으면 두 조건이 맞서서 그 구간이 사라진다.",
         counterexample:
-          "두 유형의 표시 비용이 같으면 못하는 쪽도 12에서 2를 빼 10을 얻어 따라오므로 아무것도 갈라지지 않습니다.",
+          "두 유형의 취득 비용이 같다면 다른 쪽도 12에서 2를 빼서 10을 얻는다. 둘 다 자격증을 따서 차이를 알 수 없다.",
         boundary:
-          "갈라져도 합은 표시에 들어간 값만큼 줄고, 비용 비가 완만하면 잘하는 쪽까지 섞여 있을 때보다 손해입니다.",
+          "구별하게 돼도 취득 비용만큼 합이 준다. 비용 차이가 작으면 일을 잘하는 쪽까지 섞였을 때보다 손해를 본다.",
       },
       {
         id: "hidden-action-and-retained-share",
         sectionId: "hidden-action",
         intuition:
-          "손해가 자기 장부에서 빠지면 주의할 이유도 같이 빠집니다.",
+          "자기 장부에서 손해가 빠지면 조심할 이유도 사라진다.",
         workedExample:
-          "손해 100, 확률 0.3과 0.1, 주의 비용 10일 때 전액 보험이면 본인이 보는 것이 10뿐이라 주의를 안 하고 사회적 비용이 20에서 30으로 오릅니다.",
+          "손해가 100, 사고 확률이 0.3과 0.1, 주의 비용이 10인 경우다. 전액 보상하면 본인에게는 비용 10만 보인다. 조심하지 않으니 사회적 비용이 20에서 30으로 오른다.",
         proofIdea:
-          "본인이 지는 몫이 d일 때 주의하면 낮은 확률로 d를 지고 주의 비용을 치르며 안 하면 높은 확률로 d를 집니다. 두 값을 견주면 주의가 나은 조건이 확률 차이에 d를 곱한 것이 주의 비용 이상이라는 부등식이 되고, 이를 d에 대해 풀면 주의 비용을 확률 차이로 나눈 문턱이 나옵니다.",
+          "자기부담이 d라면 조심할 때는 낮은 확률로 d를 내고 주의 비용도 낸다. 조심하지 않으면 높은 확률로 d를 낸다. 조심하는 쪽의 비용이 더 크지 않으려면 확률 차이에 d를 곱한 값이 주의 비용 이상이어야 한다. 양변을 확률 차이로 나누면 필요한 자기부담을 구할 수 있다.",
         counterexample:
-          "주의가 확률을 거의 낮추지 못하면 문턱이 손해 전액을 넘어, 어떤 자기부담으로도 주의를 되돌릴 수 없습니다.",
+          "조심해도 사고 확률이 거의 내려가지 않으면 필요한 자기부담이 손해 전액을 넘는다. 그러면 자기부담을 얼마로 정해도 조심할 이유가 생기지 않는다.",
         boundary:
-          "문턱이 50이라는 것은 손해의 절반 이상을 본인이 진다는 뜻이고, 보험이 하려던 일을 그만큼 포기한다는 뜻입니다.",
+          "기준이 50이면 손해의 절반 이상을 본인이 부담한다. 그만큼 보험이 위험을 덜어 줄 수 없다.",
       },
     ],
     conceptStages: [
       {
         label: "00 값이 무엇에 붙나",
-        relation: "구별할 수 없을 때 값의 자리를 정합니다.",
+        relation: "구별할 수 없을 때 가격을 어떻게 정하는지 본다.",
         concepts: ["pooled-price-on-hidden-quality"],
       },
       {
         label: "01 누가 밀려나나",
-        relation: "그 값이 밀어내는 쪽과 사라지는 크기를 셉니다.",
+        relation: "누가 그 가격에 물러나고 이득이 얼마나 사라지는지 계산한다.",
         concepts: ["adverse-selection-unravelling"],
       },
       {
         label: "02 갈라내려면",
-        relation: "표시가 서는 조건과 그 대가를 봅니다.",
+        relation: "신호로 둘을 구별하는 조건과 비용을 따진다.",
         concepts: ["costly-signal-separation"],
       },
       {
         label: "03 계약 뒤에는",
-        relation: "행동이 바뀌는 다른 종류의 문제를 봅니다.",
+        relation: "계약 뒤에 달라지는 행동을 살핀다.",
         concepts: ["hidden-action-and-retained-share"],
       },
     ],
@@ -214265,7 +214265,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "좋은 물건을 가진 쪽이 좋다고 말하는 것으로는 왜 아무것도 갈라지지 않는지 쓰세요.",
+          "좋은 물건의 주인이 좋다고 말해도 왜 구별할 수 없을까?",
         answerChecklist: [
           "나쁜 쪽도 똑같은 말을 할 수 있음",
           "말에 값이 들지 않음",
@@ -214278,7 +214278,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "판 쪽 값이 2, 4, 6, 8, 10, 12이고 산 쪽이 1.5배로 칠 때 값 8에서 무슨 일이 일어나는지 계산하세요.",
+          "판매자가 매긴 가치가 2, 4, 6, 8, 10, 12이고 구매자는 그 1.5배로 평가한다. 가격을 8로 부르면 어떻게 될까?",
         answerChecklist: [
           "네 대가 나옴",
           "그 네 대의 값어치가 3, 6, 9, 12",
@@ -214291,7 +214291,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "같은 예에서 값이 멈추는 자리와 사라지는 이득을 구하세요.",
+          "같은 예에서 낼 수 있는 가장 높은 가격과 사라지는 이득은 얼마일까?",
         answerChecklist: [
           "값 6에서 멈춤",
           "세 대가 거래됨",
@@ -214304,7 +214304,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "해내는 양이 12와 6이고 표시 비용이 1과 4일 때 두 단위를 요구하면 어떻게 되는지 계산하세요.",
+          "해내는 일이 12와 6이고 자격증 한 단위의 비용이 1과 4다. 두 단위를 요구하면 각자 어떻게 할까?",
         answerChecklist: [
           "잘하는 쪽은 12 − 2 = 10",
           "안 갖추면 6이라 갖추는 편이 나음",
@@ -214317,7 +214317,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "같은 예에서 갈라진 뒤의 합과 섞여 있을 때의 합을 견주고 그 차이가 무엇인지 쓰세요.",
+          "같은 예에서 구별한 뒤의 합과 섞여 있을 때의 합은 얼마일까? 왜 차이가 날까?",
         answerChecklist: [
           "갈라지면 10 + 6 = 16",
           "섞이면 9 + 9 = 18",
@@ -214330,7 +214330,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "손해 100, 확률 0.3과 0.1, 주의 비용 10일 때 보험이 없을 때와 전액 보험일 때를 각각 계산하세요.",
+          "손해가 100, 사고 확률이 0.3과 0.1, 주의 비용이 10이다. 보험이 없을 때와 전액을 보상할 때의 비용은 각각 얼마일까?",
         answerChecklist: [
           "보험 없으면 주의 20, 안 함 30이라 주의함",
           "전액 보험이면 본인이 보는 것이 주의 비용 10뿐",
@@ -214343,7 +214343,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "값을 올려도 평균이 값을 따라오지 못하는 이유를 설명하세요.",
+          "부르는 가격을 높여도 평균이 따라가지 못하는 이유는 무엇일까?",
         answerChecklist: [
           "부른 값이 나오는 범위의 위 끝을 정함",
           "범위가 아래에서 고정된 채 넓어짐",
@@ -214356,7 +214356,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "표시 비용이 유형마다 달라야 하는 이유를 부등식으로 설명하세요.",
+          "신호를 보내는 비용이 유형마다 달라야 하는 이유를 부등식으로 어떻게 보일까?",
         answerChecklist: [
           "못하는 쪽이 안 따라올 조건과 잘하는 쪽이 갖출 조건을 각각 세움",
           "두 부등식이 요구 단위에 대한 구간을 만듦",
@@ -214369,7 +214369,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "자기부담의 문턱을 유도하고, 그 값이 크다는 것이 무엇을 뜻하는지 쓰세요.",
+          "조심할 이유가 생기는 최소 자기부담은 어떻게 구할까? 그 값이 크면 무엇을 뜻할까?",
         answerChecklist: [
           "주의하면 낮은 확률로 d를 지고 주의 비용을 치름",
           "안 하면 높은 확률로 d를 짐",
@@ -214382,7 +214382,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "계약 전에 숨어 있는 것과 계약 뒤에 바뀌는 것이 왜 다른 장치를 필요로 하는지 쓰세요.",
+          "계약 전부터 한쪽만 아는 특성과 계약 뒤에 달라지는 행동에는 왜 다른 장치가 필요할까?",
         answerChecklist: [
           "앞은 이미 정해진 상태를 드러내는 문제",
           "그래서 따라 하기 어려운 표시가 필요",
@@ -214402,15 +214402,15 @@ export const ARTICLE_LEARNING: Readonly<
           "George A. Akerlof, “The Market for ‘Lemons’: Quality Uncertainty and the Market Mechanism” (The Quarterly Journal of Economics 84:3, 1970)",
         href: "https://doi.org/10.2307/1879431",
         problem:
-          "파는 쪽만 물건의 상태를 알 때 시장이 어떻게 되는지에 대한 분석이 없었고, 새 차와 갓 나온 중고차의 값 차이 같은 현상이 취향의 문제로만 설명되고 있었습니다.",
+          "판매자만 물건의 상태를 알면 시장이 어떻게 되는지에 대한 분석이 없었다. 새 차와 막 중고로 나온 차의 가격 차이도 취향으로만 설명하던 때였다.",
         contribution:
-          "구별할 수 없으면 좋은 것과 나쁜 것이 같은 값에 팔릴 수밖에 없고, 그래서 좋은 것의 주인이 제 값도 평균값도 받지 못한 채 묶인다는 것을 보입니다. 나쁜 것이 좋은 것을 몰아내는 모양이 악화가 양화를 몰아내는 현상과 닮았지만 그쪽은 양쪽이 다 구별할 수 있다는 점에서 다르다고 스스로 단서를 답니다. 마지막 절에서는 이 문제를 상쇄하려고 생겨난 장치들을 보증·상표·상호·자격으로 열거합니다.",
+          "구별할 수 없으면 좋은 차와 나쁜 차가 같은 가격에 팔린다. 좋은 차의 주인은 제값은 물론 평균값도 받지 못해 차를 팔 수 없게 된다. 저자는 나쁜 차가 좋은 차를 몰아내는 일이 악화가 양화를 몰아내는 현상과 닮았지만 후자는 양쪽 다 구별한다는 점이 다르다고 밝힌다. 마지막 절에서는 이 문제를 줄이기 위해 생긴 장치로 보증, 상표, 상호, 자격을 든다.",
         assumptions:
-          "파는 쪽이 자기 물건을 정확히 알고 사는 쪽은 분포만 안다고 두며, 예시에서는 효용이 선형이고 물건의 상태가 고르게 퍼져 있다고 둡니다.",
+          "판매자는 자기 물건을 정확히 알고 구매자는 분포만 안다고 가정한다. 논문의 예에서는 효용이 선형이고 품질은 고르게 퍼져 있다.",
         evidenceScope:
-          "1970년 8월호 488~500쪽 원문 열세 쪽을 내려받아 정보 비대칭 대목, 좋은 물건 주인이 묶인다는 문장, 악화·양화 비유의 단서, 그리고 §IV의 장치 열거를 직접 대조했습니다.",
+          "1970년 8월호 488~500쪽 원문 열세 쪽을 내려받았다. 정보 비대칭을 설명한 대목, 좋은 물건 주인이 팔지 못하는 부분, 악화와 양화의 비유에 붙인 단서, §IV의 장치 목록을 직접 대조했다.",
         notClaim:
-          "이 글의 숫자 예시는 논문의 것이 아니라 여섯 대로 줄여 다시 계산한 것입니다. 산 쪽이 1.5배로 친다는 설정만 논문의 효용함수와 같은 비율을 썼습니다. 또 논문의 연속형 예에서는 아무것도 거래되지 않지만 이 글에서는 절반이 남는데, 그 차이는 가장 나쁜 물건의 값이 0까지 내려가 있느냐에서 옵니다.",
+          "이 글에서는 여섯 대로 줄여 다시 계산했다. 구매자가 1.5배로 평가한다는 비율만 논문 효용함수에서 가져왔다. 연속형인 논문의 예에서는 거래가 모두 사라지고 이 글에서는 절반이 남는다. 가장 낮은 가치가 0까지 이어지는지에 따라 결과가 달라진다.",
         sectionId: "pooling",
       },
       {
@@ -214418,15 +214418,15 @@ export const ARTICLE_LEARNING: Readonly<
           "Michael Spence, “Job Market Signaling” (The Quarterly Journal of Economics 87:3, 1973)",
         href: "https://doi.org/10.2307/1882010",
         problem:
-          "구별할 수 없는 쪽이 밀려난다면 스스로 드러낼 방법이 있어야 하는데, 어떤 표시가 그 일을 할 수 있고 어떤 표시가 못 하는지의 기준이 없었습니다.",
+          "구별할 수 없어 시장에서 밀려난 사람이 자신을 드러내려면 무엇을 보여 줘야 할까? 어떤 신호가 그런 일을 할 수 있는지 가릴 기준이 없었다.",
         contribution:
-          "바꿀 수 없는 지표와 값을 치러 갖추는 표시를 가르고, 표시가 유형을 나누려면 그것을 얻는 값이 능력과 반대로 움직여야 한다는 조건을 소절 제목으로 따로 세웁니다. 조건이 깨지면 모두가 똑같이 갖추어 아무것도 나뉘지 않습니다. 그리고 자신의 수치에서는 갈라진 뒤에 잘하는 쪽까지 섞여 있을 때보다 못해진다는 것을 계산해 보입니다.",
+          "저자는 바꿀 수 없는 지표와 비용을 들여 갖추는 신호를 나눈다. 신호로 유형을 구별하려면 능력이 높을수록 비용이 낮아야 한다는 조건을 소절 제목으로 제시한다. 이 조건이 깨지면 모두 같은 신호를 보내므로 구별할 수 없다. 논문의 수치로는 구별한 뒤 일을 잘하는 쪽도 섞였을 때보다 손해를 본다.",
         assumptions:
-          "표시가 해내는 양을 전혀 바꾸지 않는다고 두고, 고용하는 쪽의 믿음이 결과로 확인되는 상태를 균형으로 둡니다.",
+          "신호가 생산량을 전혀 바꾸지 않는다고 가정한다. 고용주가 예상한 대로 결과가 나오는 상태를 균형으로 본다.",
         evidenceScope:
-          "1973년 8월호 355~374쪽 원문을 내려받아 A Critical Assumption 소절, 능력 1과 2에 비용 y와 y/2를 둔 수치 예, 갈라지는 범위가 1과 2 사이라는 조건, 그리고 아무도 표시가 없는 쪽을 선호한다는 결론을 직접 대조했습니다.",
+          "1973년 8월호 355~374쪽 원문을 내려받았다. A Critical Assumption 소절, 능력 1과 2에 비용 y와 y/2를 둔 예, 구별되는 범위가 1과 2 사이라는 조건, 아무도 신호를 보내지 않는 쪽을 모두가 선호한다는 결론을 직접 대조했다.",
         notClaim:
-          "이 글의 수치에서는 잘하는 쪽이 이득을 보는데 그것은 비용 비를 1대 4로 더 가파르게 둔 결과이지 일반적인 결론이 아닙니다. 논문 자신의 수치에서는 모두가 손해입니다. 갈라서 이득인지는 잘하는 쪽의 비용을 못하는 쪽의 비용으로 나눈 값과 못하는 쪽의 비율을 견줘야 정해집니다.",
+          "이 글에서 잘하는 쪽은 이득을 본다. 비용 차이를 1대 4로 크게 뒀기 때문이다. 언제나 그런 것은 아니다. 논문의 수치에서는 두 쪽 모두 손해다. 구별해서 이득을 볼지는 잘하는 쪽의 비용을 다른 쪽의 비용으로 나눈 값과 다른 쪽의 인구 비율을 비교해야 안다.",
         sectionId: "signaling",
       },
       {
@@ -214434,15 +214434,15 @@ export const ARTICLE_LEARNING: Readonly<
           "Kenneth J. Arrow, “Uncertainty and the Welfare Economics of Medical Care” (The American Economic Review 53:5, 1963)",
         href: "https://www.jstor.org/stable/1812044",
         problem:
-          "보험이 왜 어디까지만 제공되는지, 왜 자기부담 같은 장치가 붙는지를 설명할 틀이 필요했습니다.",
+          "보험이 일부 위험만 덜어 주거나 자기부담 같은 조건을 붙이는 이유를 설명할 필요가 있었다.",
         contribution:
-          "보험이 성립하려면 보험을 든 사건이 본인의 통제 밖에 있어야 하는데 현실에서는 그 분리가 완전할 수 없다고 적고, 불이 나는 확률이 부주의에 영향을 받는다는 예를 듭니다. 대응책으로 자기부담 조항이 도입되어 있다는 것을 같은 문단에서 짚습니다. 또 위험별로 보험료를 나누지 않으면 좋은 위험이 빠져나가 남는 쪽이 나빠진다는 것도 같은 논문에서 적습니다.",
+          "저자는 보험으로 보상하는 사건이 본인의 통제 밖에 있어야 하지만 현실에서 완전히 분리하기는 어렵다고 쓴다. 부주의가 화재 확률에 미치는 영향을 예로 들고 같은 문단에서 자기부담 조항을 대책으로 소개한다. 위험에 따라 보험료를 나누지 않으면 위험이 낮은 사람이 빠져나가 남은 집단의 위험이 커진다는 설명도 있다.",
         assumptions:
-          "의료를 예로 들며 보험사가 주의 여부를 관찰할 수 없다고 둡니다.",
+          "의료를 예로 든다. 보험사는 가입자가 조심하는지 관찰할 수 없다고 가정한다.",
         evidenceScope:
-          "세계보건기구가 2004년에 공개한 전재본으로 §V.C.1의 통제 밖 조건과 자기부담 대목, 그리고 좋은 위험이 빠져나간다는 대목을 직접 대조했습니다. 그 판본은 중간중간 줄임표로 생략된 발췌본이라 인용한 문단 바깥의 맥락까지는 확인하지 못했습니다.",
+          "세계보건기구가 2004년 공개한 전재본에서 §V.C.1의 통제 밖 조건과 자기부담 대목, 위험이 낮은 사람이 빠져나가는 부분을 직접 대조했다. 중간중간 줄임표로 생략한 발췌본이라 인용한 문단 밖의 맥락까지는 확인하지 못했다.",
         notClaim:
-          "이 글의 숫자 예시는 논문의 것이 아닙니다. 논문은 자기부담이 쓰인다는 사실을 짚을 뿐 문턱을 식으로 내지 않으며, 그 유도는 이 글의 계산입니다.",
+          "숫자는 이 글의 예다. 논문은 자기부담 조항을 소개한다. 기준을 구하는 식은 이 글에서 따로 유도했다.",
         sectionId: "hidden-action",
       },
     ],
@@ -234692,25 +234692,25 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "banking/repo-and-collateral-funding": {
     coreIdea:
-      "레포는 증권 매매와 되사기를 결합해 짧은 현금을 구하는 계약이며 가격·헤어컷·만기 연장 실패가 조달액을 바꿉니다.",
+      "레포는 증권을 팔고 되사는 조건으로 잠시 현금을 구하는 계약이다. 가격과 헤어컷이 달라지거나 만기를 연장하지 못하면 조달할 수 있는 금액이 바뀐다.",
     assumedKnowledge: [
       {
         id: "bank-balance-sheet",
-        role: "자산과 지급 의무의 두 장부로 담보 조달을 읽습니다.",
+        role: "담보로 자금을 구하는 거래를 자산과 지급 의무로 나눠 두 장부에 적는다.",
       },
     ],
     introducedHere: [
       {
         id: "repo-repurchase-cashflow",
-        role: "증권을 현금과 교환한 뒤 약정한 미래 가격에 되사는 계약의 경제적 단기 담보조달 구조입니다.",
+        role: "증권을 넘겨 현금을 받은 뒤 약속한 값에 증권을 되산다. 경제적으로는 담보를 이용한 단기 자금 조달에 해당한다.",
       },
       {
         id: "repo-haircut-funding",
-        role: "담보 시장가치에서 일정 비율을 공제해 현금 조달액을 정하고 가격과 공제율 변화에 따라 부족액을 계산하는 방식입니다.",
+        role: "담보 시장가치에서 일정 비율을 빼 조달할 현금을 정한다. 담보 가격이나 공제율이 바뀌면 얼마가 모자라는지 다시 계산한다.",
       },
       {
         id: "repo-rollover-risk",
-        role: "자산의 보유기간보다 짧은 자금계약을 반복할 때 연장 거절로 원금을 즉시 갚아야 하는 위험입니다.",
+        role: "자산을 보유하는 동안 짧은 계약을 여러 번 갱신하다가 연장을 거절당하면 원금을 당장 갚아야 할 위험이다.",
       },
     ],
     conceptExplanations: [
@@ -234718,50 +234718,50 @@ export const ARTICLE_LEARNING: Readonly<
         id: "repo-repurchase-cashflow",
         sectionId: "names",
         intuition:
-          "증권을 현금과 교환한 뒤 약정한 미래 가격에 되사는 계약의 경제적 단기 담보조달 구조입니다.",
+          "증권을 넘겨 현금을 받은 뒤 약속한 값에 증권을 되산다. 경제적으로는 담보를 이용한 단기 자금 조달에 해당한다.",
         workedExample:
-          "100억 원 증권으로 95억 원을 조달하고 연 3.65%·365일 가정에서 하루 뒤 95억95만 원을 냅니다.",
+          "100억 원짜리 증권으로 95억 원을 빌린다. 연 3.65%와 365일을 가정하면 하루 뒤에 95억 95만 원을 낸다.",
         boundary:
-          "명칭은 관점에 따라 달라지며 법적 소유권·반환·재사용은 준거법과 계약을 확인합니다.",
+          "명칭은 관점에 따라 달라지며 법적 소유권·반환·재사용은 준거법과 계약을 확인한다.",
       },
       {
         id: "repo-haircut-funding",
         sectionId: "mechanism",
         intuition:
-          "담보 시장가치에서 일정 비율을 공제해 현금 조달액을 정하고 가격과 공제율 변화에 따라 부족액을 계산하는 방식입니다.",
+          "담보 시장가치에서 일정 비율을 빼 조달할 현금을 정한다. 담보 가격이나 공제율이 바뀌면 얼마가 모자라는지 다시 계산한다.",
         workedExample:
-          "100억 × 95% = 95억입니다. 가격 90억·헤어컷 10%이면 허용액 81억이 되어 95억 차입 대비 14억이 부족합니다.",
+          "100억 × 95% = 95억이다. 가격 90억·헤어컷 10%이면 허용액 81억이 되어 95억 차입 대비 14억이 부족하다.",
         boundary:
-          "공제율을 다시 정할 계약 조건과 신규 거래 여부를 확인합니다. 누적 이자·최소이체액·담보 적격성·처분 비용에 따라 실제 요구액은 달라집니다.",
+          "공제율을 다시 정할 계약 조건과 신규 거래 여부를 확인한다. 누적 이자·최소이체액·담보 적격성·처분 비용에 따라 실제 요구액은 달라진다.",
       },
       {
         id: "repo-rollover-risk",
         sectionId: "limits",
         intuition:
-          "자산의 보유기간보다 짧은 자금계약을 반복할 때 연장 거절로 원금을 즉시 갚아야 하는 위험입니다.",
+          "자산을 보유하는 동안 짧은 계약을 여러 번 갱신하다가 연장을 거절당하면 원금을 당장 갚아야 할 위험이다.",
         workedExample:
-          "95억 차입의 연장이 거절되고 환매와 연계한 매각이나 종료 정산에서 증권 가치가 90억이면 원금 기준 5억과 별도 이자가 부족합니다.",
+          "95억 차입의 연장이 거절되고 환매와 연계한 매각이나 종료 정산에서 증권 가치가 90억이면 원금 기준 5억과 별도 이자가 부족하다.",
         boundary:
-          "담보가 있어도 매각가격이나 새 대출을 보장하지 않으며 동시 부도·법적 상계 위험이 남습니다.",
+          "담보가 있어도 매각가격이나 새 대출을 보장하지 않으며 동시 부도·법적 상계 위험이 남는다.",
       },
     ],
     conceptStages: [
       {
         label: "01 · 두 날짜의 교환",
         relation:
-          "같은 증권을 오늘 현금과 바꾸고 만기에 원금과 이자를 지급합니다.",
+          "같은 증권을 오늘 현금과 바꾸고 만기에 원금과 이자를 지급한다.",
         concepts: ["repo-repurchase-cashflow"],
       },
       {
         label: "02 · 인정 가치",
         relation:
-          "시장가치에서 공제한 현금액과 가격 하락 뒤 보충액을 계산합니다.",
+          "시장가치에서 공제한 현금액과 가격 하락 뒤 보충액을 계산한다.",
         concepts: ["repo-haircut-funding"],
       },
       {
         label: "03 · 다음 거래의 불확실성",
         relation:
-          "가격이 같아도 상대가 연장하지 않으면 만기 자금을 따로 구해야 합니다.",
+          "가격이 같아도 상대가 연장하지 않으면 만기 자금을 따로 구해야 한다.",
         concepts: ["repo-rollover-risk"],
       },
     ],
@@ -234775,7 +234775,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "처음과 만기에 증권·현금은 어떻게 움직이나요?",
+        question: "처음과 만기에 증권·현금은 어느 쪽으로 움직일까?",
         answerChecklist: ["증권매도 현금수취", "만기 현금지급 증권반환"],
         sectionId: "black-box",
         requiredConcepts: ["repo-repurchase-cashflow"],
@@ -234817,7 +234817,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "5% 헤어컷과 105% 담보비율을 비교하세요.",
+        question: "5% 헤어컷과 105% 담보비율을 비교해 보자.",
         answerChecklist: ["100/95=105.26%", "분모다름"],
         sectionId: "source",
         requiredConcepts: ["repo-haircut-funding"],
@@ -234825,7 +234825,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "95억 차입 연장 실패 후 환매 연계 매각·종료 정산에서 증권 평가액이 90억이라면 원금 공백은 얼마인가요?",
+          "95억 차입 연장 실패 후 환매 연계 매각·종료 정산에서 증권 평가액이 90억이라면 원금 공백은 얼마일까?",
         answerChecklist: ["5억", "별도이자", "연장비보장"],
         sectionId: "limits",
         requiredConcepts: ["repo-rollover-risk"],
@@ -234847,44 +234847,44 @@ export const ARTICLE_LEARNING: Readonly<
         title: "ICMA Repo FAQ 21 · What is a haircut?",
         href: "https://www.icmagroup.org/market-practice-and-regulatory-policy/repo-and-collateral-markets/icma-ercc-publications/frequently-asked-questions-on-repo/21-what-is-a-haircut/",
         sectionId: "source",
-        problem: "헤어컷과 현금 기준의 초기 마진 비율은 분모가 다릅니다.",
+        problem: "헤어컷과 현금 기준의 초기 마진 비율은 분모가 다르다.",
         contribution:
-          "100과 95의 차이를 시장가치로 나눈 5%와 현금으로 나눈 105.26%를 비교합니다.",
+          "100과 95의 차이를 시장가치로 나눈 5%와 현금으로 나눈 105.26%를 비교한다.",
         assumptions:
-          "시장가치와 현금 매입가격을 같은 시점·통화로 놓고 100억·95억은 가정합니다.",
+          "시장가치와 현금 매입가격을 같은 시점·통화로 놓고 100억·95억은 가정한다.",
         evidenceScope:
-          "공식 FAQ 본문의 정의·처분 비용·법적 지연·동반 신용 위험 범위를 읽었습니다.",
+          "공식 FAQ 본문의 정의·처분 비용·법적 지연·동반 신용 위험 범위를 읽었다.",
         notClaim:
-          "모든 계약이 같은 공제율을 쓰거나 거래 중 임의로 공제율을 바꿀 수 있다는 뜻은 아닙니다.",
+          "모든 계약이 같은 공제율을 쓰거나 거래 중 임의로 공제율을 바꿀 수 있다는 뜻은 아니다.",
       },
       {
         title: "New York Fed · Repo and Reverse Repo Agreements",
         href: "https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/repo-reverse-repo-agreements",
         sectionId: "comparison",
         problem:
-          "레포라는 이름의 관점만으로 준비금 증감을 판단하면 방향을 혼동합니다.",
+          "레포라는 이름의 관점만으로 준비금 증감을 판단하면 방향을 혼동한다.",
         contribution:
-          "Desk의 매입·재매도와 매도·재매입이 준비금에 미치는 반대 방향을 읽습니다.",
+          "Desk의 매입·재매도와 매도·재매입이 준비금에 미치는 반대 방향을 읽는다.",
         assumptions:
-          "미국 공개시장운영 관행의 명칭과 일반 매도자·매수자 관점을 구별합니다.",
+          "미국 공개시장운영 관행의 명칭과 일반 매도자·매수자 관점을 구별한다.",
         evidenceScope:
-          "공식 운영 문서의 현금과 증권 이동 방향을 같은 95의 사례에 적용했습니다.",
+          "공식 운영 문서의 현금과 증권 이동 방향을 같은 95의 사례에 적용했다.",
         notClaim:
-          "본문의 3.65%가 미국의 실제 운영 금리이거나 모든 기관이 참여할 수 있다는 뜻은 아닙니다.",
+          "본문의 3.65%가 미국의 실제 운영 금리이거나 모든 기관이 참여할 수 있다는 뜻은 아니다.",
       },
       {
         title: "한국은행 · RP매입을 통한 시장안정화 조치 이해하기 (2024-12-16)",
         href: "https://www.bok.or.kr/portal/bbs/B0000347/view.do?menuNo=201106&nttId=10088622",
         sectionId: "comparison",
-        problem: "자금 공급과 만기 회수의 두 방향을 같은 거래에서 구별합니다.",
+        problem: "자금 공급과 만기 회수의 두 방향을 같은 거래에서 구별한다.",
         contribution:
-          "2024년 실제 운영 설명에서 RP매입과 반대 거래 및 증거금률의 분모를 읽습니다.",
+          "2024년 실제 운영 설명에서 RP매입과 반대 거래 및 증거금률의 분모를 읽는다.",
         assumptions:
-          "해당 글의 2024년 사건과 본문의 가정 사례를 분리하며 당시 일정·한도를 현재 제도로 일반화하지 않습니다.",
+          "해당 글의 2024년 사건과 본문의 가정 사례를 분리하며 당시 일정·한도를 현재 제도로 일반화하지 않는다.",
         evidenceScope:
-          "공식 글의 거래 구조와 만기·증거금률 주석을 확인했습니다.",
+          "공식 글의 거래 구조와 만기·증거금률 주석을 확인했다.",
         notClaim:
-          "옛 주간 운영 일정을 현재 체계로 인용하거나 가정 거래를 실제 낙찰로 주장하지 않습니다.",
+          "옛 주간 운영 일정을 현재 체계로 인용하거나 가정 거래를 실제 낙찰로 주장하지 않는다.",
       },
     ],
   },

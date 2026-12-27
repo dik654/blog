@@ -20,7 +20,7 @@ const SCENES: readonly LadderScene[] = [
   {
     label: "고정 순서",
     summary: "최초 합 120",
-    note: "받은 돈을 다시 써서 음수 없이 모두 처리됩니다. ③을 처리한 순간 B의 잔액이 0입니다.",
+    note: "받은 돈을 다시 써서 음수 없이 모두 처리된다. ③을 처리한 순간 B의 잔액이 0이다.",
     rows: [
       { label: "처음", balances: [100, 20, 0] },
       { label: "① A→B 100", balances: [0, 120, 0] },
@@ -34,7 +34,7 @@ const SCENES: readonly LadderScene[] = [
   {
     label: "B의 20을 빼면",
     summary: "③에서 멈춤: B 10 < 30",
-    note: "B의 처음 20만 없앴습니다. ②까지 지나면 B는 10뿐이라 ③을 보내지 못하고, 순서를 고정한 이 표에서는 뒤 세 건이 기다립니다.",
+    note: "B의 처음 20만 없앴다. ②까지 지나면 B는 10뿐이라 ③을 보내지 못하고, 순서를 고정한 이 표에서는 뒤 세 건이 기다린다.",
     rows: [
       { label: "처음", balances: [100, 0, 0] },
       { label: "① A→B 100", balances: [0, 100, 0] },
@@ -48,7 +48,7 @@ const SCENES: readonly LadderScene[] = [
   {
     label: "순서를 바꾸면",
     summary: "최초 합 100",
-    note: "③·④를 ②보다 먼저 처리하면 B가 90을 모아 A에게 보냅니다. 100 지시를 실행할 순간 어느 은행이 100을 가져야 하므로 이 모형에서는 100이 하한입니다.",
+    note: "③·④를 ②보다 먼저 처리하면 B가 90을 모아 A에게 보낸다. 100 지시를 실행할 순간 어느 은행이 100을 가져야 하므로 이 모형에서는 100이 하한이다.",
     rows: [
       { label: "처음", balances: [100, 0, 0] },
       { label: "① A→B 100", balances: [0, 100, 0] },
@@ -79,8 +79,8 @@ export default function BalanceLadderViz() {
   return (
     <SceneShell
       eyebrow="건별 잔액"
-      title="지시 한 건마다 세 은행의 잔액이 어떻게 바뀌는지 적습니다"
-      description="한 줄이 지시 한 건을 처리한 직후의 잔액(억 원)입니다. 막대 눈금은 120까지로 같고, 추가 차입·분할이 없는 설명용 모형입니다."
+      title="한 건씩 보낸 뒤 세 은행에 남은 돈"
+      description="한 줄이 지시 한 건을 처리한 직후의 잔액(억 원)이다. 막대 눈금은 120까지로 같고, 추가 차입·분할이 없는 설명용 모형이다."
       ariaLabel="세 가지 조건에서 지시별 잔액 변화"
       scenes={SCENES}
       render={(active) => {
