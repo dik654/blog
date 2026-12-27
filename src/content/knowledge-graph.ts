@@ -34981,7 +34981,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "사용권과 보증금 청구권",
     definition:
-      "보증금은 월세처럼 매달 사라지는 돈이 아닙니다. 관리비·세금·공사비를 제외하고 무상 기간·인상이 없는 가정입니다. 보증금은 묶이는 돈이며 반환 위험이 있고 회계상 비용 인식은 별도 문제입니다.",
+      "월세는 매달 쓰는 돈이고 보증금은 마지막에 정산해 돌려받을 돈이다. 관리비와 세금, 공사비는 빼고 무상 기간과 월세 인상은 없다고 가정했다. 보증금은 계약 기간에 묶이고 돌려받지 못할 위험도 있다. 언제 비용으로 잡을지는 회계에서 따로 판단한다.",
     canonicalHref: "/economics/property/commercial-lease-and-rent#mechanism",
   },
   "commercial-lease-jurisdiction": {
@@ -34990,7 +34990,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "상가 임차권의 관할권 차이",
     definition:
-      "한국에서 가능한 갱신을 외국 점포에도 당연하게 요구할 수 없습니다. 보증금 규모에 따른 한국 법의 조항별 적용 범위와 관할·업종·계약 시점을 확인합니다. Law Commission의 2026년 개정 논의는 시행법과 구별합니다.",
+      "외국 점포에 한국에서와 같은 조건으로 갱신을 요구할 수 있다고 단정하기 어렵다. 한국 법에서는 보증금 규모에 따라 어떤 조항을 적용하는지 확인한다. 관할과 업종, 계약 시점도 본다. Law Commission의 2026년 개정 논의는 시행법과 구별한다.",
     canonicalHref: "/economics/property/commercial-lease-and-rent#comparison",
   },
   "rent-property-net-income": {
@@ -34999,7 +34999,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "임대 부동산의 순현금",
     definition:
-      "월세 수입이 그대로 부동산 투자 수익은 아닙니다. 앞의 3년 계약에 공실을 넣은 계산이 아닙니다. 취득가·세금·대출 구조를 모르면 순수익률도 계산할 수 없습니다.",
+      "건물주가 월세로 받은 돈을 모두 투자 수익으로 보기는 어렵다. 공실은 앞의 3년 계약과 별개로 가정했다. 취득가와 세금, 대출 구조를 모르면 순수익률을 계산할 수 없다.",
     canonicalHref: "/economics/property/commercial-lease-and-rent#need",
   },
   "shop-transfer-asset-bundle": {
@@ -35008,7 +35008,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "점포 양도 자산 묶음",
     definition:
-      "가게를 판다는 말만으로 모든 권리가 넘어가지는 않습니다. 미리 합의한 수량·단가·정산 조건의 가정입니다. 보증금·세금·중개비·운영 자금을 제외하며 각 항목의 법률·회계·세무 처리가 같다는 뜻은 아닙니다.",
+      "가게를 판다는 말만으로 모든 권리가 넘어가지는 않는다. 수량과 단가, 정산 조건에 미리 합의했다고 가정했다. 보증금과 세금, 중개비와 운영 자금은 뺐다. 각 항목의 법률·회계·세무 처리는 다를 수 있다.",
     canonicalHref: "/economics/property/shop-transfer-and-goodwill#mechanism",
   },
   "lease-assignment-consent": {
@@ -35017,7 +35017,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "임대차 지위 이전과 동의",
     definition:
-      "시설을 샀어도 그 자리에 계속 있을 권리는 별개입니다. 새 임대차인지 기존 지위 양도인지 구분합니다. 필요한 동의·신고 수리·책임 종료는 법과 실제 거래에 달려 있으며 지급 비율은 표준이 아닙니다.",
+      "시설을 인수해도 그 자리에서 계속 장사할 권리는 따로 확인해야 한다. 새로 임대차를 맺는지 기존 지위를 넘기는지 구분한다. 법과 실제 거래에 따라 어떤 동의가 필요한지, 신고를 수리했는지, 책임이 끝나는지 판단한다. 지급 비율은 표준으로 정해져 있지 않다.",
     canonicalHref: "/economics/property/shop-transfer-and-goodwill#mechanism",
   },
   "goodwill-future-uncertainty": {
@@ -35026,7 +35026,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "영업상 이점의 미래 불확실성",
     definition:
-      "단골이 예전 점주를 따라 떠나면 기대한 돈이 들어오지 않습니다. 월 잔액 고정·세금·이자·시설값 회수·시간가치를 제외한 설명용 계산입니다. 전체 인수 투자 평가나 적정 권리금 추정이 아닙니다.",
+      "단골이 이전 점주를 따라 떠나면 기대한 돈이 들어오지 않는다. 매달 같은 금액이 남는다고 가정하고 세금과 이자, 시설값 회수와 돈의 시간가치는 뺐다. 인수 전체의 투자 가치나 적정 권리금은 추정하지 않았다.",
     canonicalHref: "/economics/property/shop-transfer-and-goodwill#limits",
   },
   "closure-settlement-order": {
@@ -35035,7 +35035,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "폐업의 정산 순서",
     definition:
-      "문을 닫아도 돈을 줄 상대방이 남습니다. 금액과 지급 순서는 가정입니다. 나중의 보증금 반환이나 사업자 폐업 신고가 앞선 지급 기한과 민사상 채무를 없애지는 않습니다.",
+      "가게 문을 닫은 뒤에도 돈을 지급할 상대가 남아 있다. 금액과 지급 순서는 가정이다. 나중에 보증금을 받거나 사업자 폐업 신고를 해도 앞선 지급 기한과 민사상 채무는 사라지지 않는다.",
     canonicalHref: "/economics/property/shop-closure-and-restoration#mechanism",
   },
   "restoration-scope-evidence": {
@@ -35044,7 +35044,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "원상복구 범위의 증거",
     definition:
-      "철거할 범위를 기억에만 맡기면 보증금 다툼이 납니다. 견적이 곧 확정 채무는 아닙니다. 한국 판례의 계약과 재임대 사실관계, NSW 안내의 관할 범위가 다르면 같은 결론을 적용할 수 없습니다.",
+      "철거할 범위를 기억에만 맡기면 보증금을 돌려받을 때 다툼이 생긴다. 견적만으로는 채무가 확정되지 않는다. 한국 판례의 계약과 재임대 상황, NSW 안내의 관할이 다르면 같은 결론을 적용할 수 없다.",
     canonicalHref:
       "/economics/property/shop-closure-and-restoration#comparison",
   },
@@ -35054,7 +35054,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "보증금 최종 정산",
     definition:
-      "3천만 원을 냈어도 마지막에 같은 액수가 돌아오는 것은 아닙니다. 다른 공제가 없고 같은 복구비를 두 번 빼지 않는 가정입니다. 고객 환불·임금·세금·대출을 제외한 계산이며 지원금은 심사와 지급이 확정되기 전에 차감하지 않습니다.",
+      "처음 3천만 원을 맡겼어도 마지막에 얼마를 받을지는 정산해 봐야 안다. 다른 공제가 없고 같은 복구비를 두 번 빼지 않는다고 가정했다. 고객 환불과 임금, 세금과 대출은 계산에서 뺐다. 지원금은 심사를 거쳐 지급이 확정되기 전에 차감하지 않는다.",
     canonicalHref: "/economics/property/shop-closure-and-restoration#case",
   },
   "franchise-split-ledger": {
@@ -35090,7 +35090,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "개발 잔여 토지가치",
     definition:
-      "건물 매각액 가운데 땅에 돌아갈 몫만 남깁니다. 가격·비용 가정에 따른 단순 예산입니다. 시점별 할인과 시장 비교를 끝낸 토지 평가액이나 확정 거래가격이 아닙니다.",
+      "완공한 부동산의 매각대금에서 토지에 쓸 수 있는 돈만 남긴다. 가격과 비용을 가정해 세운 단순한 예산이다. 시점별 할인과 시장 비교를 거친 토지 평가액이나 확정 거래가격으로 볼 수는 없다.",
     canonicalHref: "/economics/property/land-development-residual#mechanism",
   },
   "land-permit-stack": {
@@ -35099,7 +35099,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "토지 개발 허가의 층",
     definition:
-      "땅을 소유해도 원하는 건물을 바로 지을 수는 없습니다. 지역·용도·규모·시점의 요건을 확인해야 합니다. 잉글랜드의 계획 허가와 건축 규정 승인에 한국의 의제 절차를 그대로 적용하지 않습니다.",
+      "땅을 샀어도 원하는 건물을 바로 지을 수는 없다. 지역과 용도, 규모, 시점에 따라 요건을 확인해야 한다. 잉글랜드의 계획 허가와 건축 규정 승인에 한국의 의제 절차를 그대로 적용할 수 없다.",
     canonicalHref: "/economics/property/land-development-residual#comparison",
   },
   "development-time-risk": {
@@ -35108,7 +35108,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "개발의 시간 위험",
     definition:
-      "회수가 늦어지면 같은 매각액에서도 추가 지출이 생깁니다. 고정 대출 잔액·단리·추가 관리비와 수수료 제외의 가정입니다. 사업 현금과 자기자본 현금은 차입·상환·이자 및 할인율의 기준을 구분합니다.",
+      "같은 값에 팔아도 대금을 늦게 받으면 돈이 더 든다. 대출 잔액이 일정하고 단리만 붙으며 추가 관리비와 수수료는 없다고 가정했다. 사업 현금흐름과 자기자본 현금흐름에서 차입과 상환, 이자를 반영하는 방식과 할인율의 기준을 구별한다.",
     canonicalHref: "/economics/property/land-development-residual#mechanism",
   },
   "global-value-added-chain": {
@@ -39866,7 +39866,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "디스퍼전 베가 손익귀속",
     aliases: ["dispersion-vega-pnl-attribution"],
     definition:
-      "구성 종목과 지수 옵션의 예상변동성 변화에 각 계약의 돈 단위 베가를 곱해 하루 평가손익의 원인을 나누는 장부입니다.",
+      "종목별 옵션과 지수 옵션에서 예상 변동성이 얼마나 달라졌는지 구하고 각 계약의 베가를 곱해 하루 평가손익을 분석하는 장부다.",
     canonicalHref:
       "/finance/markets/equity-dispersion-pnl-attribution-and-rebalancing-costs#names",
   },
@@ -39877,7 +39877,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "디스퍼전 감마 재조정 손익",
     aliases: ["dispersion-gamma-rebalancing-pnl"],
     definition:
-      "구성 종목과 지수의 실제 가격 움직임에서 생긴 옵션 곡률 효과와 델타 재조정 결과를 따로 모은 손익입니다.",
+      "구성 종목과 지수의 가격이 변할 때 옵션 가격의 곡률과 델타 재조정으로 생기는 손익이다.",
     canonicalHref:
       "/finance/markets/equity-dispersion-pnl-attribution-and-rebalancing-costs#names",
   },
@@ -39888,7 +39888,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "디스퍼전 리밸런싱 비용 장부",
     aliases: ["dispersion-rebalancing-cost-ledger"],
     definition:
-      "델타와 위험 비중을 되맞추려고 거래하면서 생긴 스프레드·수수료·시장 충격을 평가손익과 분리한 기록입니다.",
+      "델타와 목표 위험 비중을 다시 맞추는 데 든 호가 차이, 수수료, 시장 충격 비용을 평가손익과 나눠 적은 기록이다.",
     canonicalHref:
       "/finance/markets/equity-dispersion-pnl-attribution-and-rebalancing-costs#names",
   },
@@ -39899,7 +39899,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "신용사건 경매 순잔량",
     aliases: ["credit-auction-net-open-interest"],
     definition:
-      "신용사건 경매에서 서로 맞는 실물결제 요청을 상계한 뒤 가격 주문으로 채워야 할 매수 또는 매도 규모입니다.",
+      "신용사건 경매에서 서로 맞는 실물결제 요청을 상계하고 남아 가격을 제시한 주문으로 채워야 하는 매수 또는 매도 물량이다.",
     canonicalHref:
       "/finance/markets/credit-event-auction-orders-and-base-correlation-history#names",
   },
@@ -39910,7 +39910,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "신용사건 경매 주문 사다리 청산",
     aliases: ["credit-auction-order-ladder-clearing"],
     definition:
-      "순잔량 방향에 맞춰 가격순으로 주문 수량을 더하고 마지막으로 사용한 가격을 결제 기준으로 정하는 절차입니다.",
+      "남은 물량을 채울 수 있는 주문을 가격순으로 누적하고 마지막 체결가에 경매 규칙의 가격 제한을 적용해 결제 기준 가격을 정하는 절차다.",
     canonicalHref:
       "/finance/markets/credit-event-auction-orders-and-base-correlation-history#names",
   },
@@ -39921,7 +39921,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "베이스 상관 이력",
     aliases: ["base-correlation-history"],
     definition:
-      "날짜와 신용지수 손실 끝점별로 시장 트랜치 호가에 맞춘 베이스 상관값을 나란히 둔 기록입니다.",
+      "시장 트랜치 호가에 맞춰 역산한 베이스 상관을 날짜와 신용지수 손실 구간의 끝점별로 나란히 기록한 자료다.",
     canonicalHref:
       "/finance/markets/credit-event-auction-orders-and-base-correlation-history#names",
   },
@@ -39932,7 +39932,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "WTI 쿠싱 인도 허브",
     aliases: ["wti-cushing-delivery-hub"],
     definition:
-      "NYMEX WTI 선물의 인도에 사용할 수 있도록 승인되고 송유관 또는 저장시설과 연결된 오클라호마 쿠싱의 시설망입니다.",
+      "NYMEX WTI 선물을 인도할 때 쓰는 오클라호마주 쿠싱의 승인 시설과 이들에 연결된 송유관 및 저장시설을 가리킨다.",
     canonicalHref:
       "/finance/markets/wti-crude-oil-cushing-storage-pipeline-and-delivery#names",
   },
@@ -39943,7 +39943,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "WTI 시설 간 이전",
     aliases: ["wti-pumpover-bookout-transfer"],
     definition:
-      "쿠싱의 연결 시설 사이 펌프오버, 배관 내 이전 또는 장부상 상계로 원유 인도 의무를 이행하는 방식입니다.",
+      "쿠싱에서 원유를 넘기는 방법이다. 시설 간 펌프 이송, 배관 안 이전이나 장부상 상계, 매도자가 동의하고 시설이 허용하는 탱크 안 이전으로 나뉜다.",
     canonicalHref:
       "/finance/markets/wti-crude-oil-cushing-storage-pipeline-and-delivery#names",
   },
@@ -39954,7 +39954,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "WTI 인도 통지와 소유권 이전",
     aliases: ["wti-delivery-notice-title-transfer"],
     definition:
-      "만기 포지션의 구매자와 판매자를 정하고 인도 방식·시설·일정을 통지한 뒤 대금과 원유 소유권을 넘기는 절차입니다.",
+      "만기에 계약을 보유한 매수자와 매도자를 연결해 인도 방식과 시설, 일정을 알린 뒤 대금과 원유 소유권을 주고받는 절차다.",
     canonicalHref:
       "/finance/markets/wti-crude-oil-cushing-storage-pipeline-and-delivery#names",
   },
@@ -39965,7 +39965,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "LME 금속 워런트",
     aliases: ["lme-metal-warrant"],
     definition:
-      "승인 브랜드의 규격 금속이 LME 승인 창고에 있음을 나타내며 선물 실물인도에 사용할 수 있는 전자 권리입니다.",
+      "승인된 브랜드의 규격 금속을 LME 승인 창고에 보관하고 있음을 나타내며 선물의 실물인도에 쓸 수 있는 전자 권리증서다.",
     canonicalHref:
       "/finance/markets/lme-metals-warrants-quality-storage-and-load-out#names",
   },
@@ -39976,7 +39976,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "LME 워런트 취소와 출고",
     aliases: ["lme-warrant-cancellation-loadout"],
     definition:
-      "워런트 소유자가 금속을 창고 밖으로 꺼내려는 뜻을 표시하고 출고 순번·운송·상차를 준비하는 절차입니다.",
+      "워런트 보유자가 금속을 창고에서 꺼내겠다는 뜻을 밝히고 출고 순번과 운송, 상차를 준비하는 절차다.",
     canonicalHref:
       "/finance/markets/lme-metals-warrants-quality-storage-and-load-out#names",
   },
@@ -39987,7 +39987,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "LME 보관료·상차비 장부",
     aliases: ["lme-warehouse-rent-fot-ledger"],
     definition:
-      "금속이 창고에 머문 날의 임대료와 차량에 실을 때의 FOT 비용, 재발행 비용을 권리 가격과 따로 적는 장부입니다.",
+      "창고에 금속을 보관한 날의 임대료와 차량에 실을 때 드는 FOT 비용, 재발행 비용을 워런트 가격과 구분해 적는 장부다.",
     canonicalHref:
       "/finance/markets/lme-metals-warrants-quality-storage-and-load-out#names",
   },
@@ -39998,7 +39998,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "축산물 기준 인도 단위",
     aliases: ["livestock-par-delivery-unit"],
     definition:
-      "축산물 선물에서 별도 조정 없이 인도할 수 있도록 정한 무게·등급·수율·시설 조건의 표준 묶음입니다.",
+      "축산물 선물에서 인도 대금을 따로 조정하지 않고 인도할 수 있도록 정한 무게와 등급, 수율과 시설 조건이다.",
     canonicalHref:
       "/finance/markets/livestock-futures-live-delivery-and-cash-settlement#names",
   },
@@ -40009,7 +40009,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "생우 뜨거운 도체 수율 조정",
     aliases: ["live-cattle-hot-yield-adjustment"],
     definition:
-      "도축 직후 도체 무게가 산 동물 무게에서 차지하는 실제 비율을 계약 기준 수율과 비교해 정산액을 고치는 계산입니다.",
+      "살아 있는 소의 무게에 대한 도축 직후 도체 무게의 비율을 계약의 기준 수율과 비교해 정산액을 조정하는 계산이다.",
     canonicalHref:
       "/finance/markets/livestock-futures-live-delivery-and-cash-settlement#names",
   },
@@ -40020,7 +40020,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "축산물 지수 현금정산",
     aliases: ["livestock-index-cash-settlement"],
     definition:
-      "실물 인도 대신 적격 현물거래로 만든 마지막 지수와 계약가격의 차이를 계약 무게에 곱해 만기 손익을 끝내는 방식입니다.",
+      "적격 현물거래로 산출한 최종 지수와 계약가격의 차이에 계약 무게를 곱해 실물인도 없이 만기 손익을 정산하는 방식이다.",
     canonicalHref:
       "/finance/markets/livestock-futures-live-delivery-and-cash-settlement#names",
   },
@@ -40031,7 +40031,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "싱가포르 파생상품 장부 보존기간",
     aliases: ["singapore-derivatives-book-retention"],
     definition:
-      "적용 대상이 되는 파생상품 계약과 거래의 만료 또는 종료 뒤 관련 장부와 정보를 보존해야 하는 최소 기간입니다.",
+      "규정의 적용을 받는 파생계약과 거래가 만료되거나 끝난 뒤 관련 장부와 정보를 보관해야 하는 최소 기간이다.",
     canonicalHref:
       "/finance/markets/singapore-derivatives-records-complaints-and-tax-ledger#names",
   },
@@ -40039,10 +40039,10 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     id: "singapore-fidrec-referral-window",
     kind: "concept",
     domain: "economics",
-    label: "싱가포르 FIDReC 외부 구제 창",
+    label: "싱가포르 FIDReC 외부 구제 신청 기간",
     aliases: ["singapore-fidrec-referral-window"],
     definition:
-      "고객이 먼저 금융회사에 민원을 제기한 뒤 최종답변을 받고 FIDReC에 분쟁을 가져갈 수 있는 신청 기간입니다.",
+      "고객이 금융회사에 먼저 민원을 낸 뒤 최종 답변을 받고 FIDReC에 분쟁 해결을 신청할 수 있는 기간이다.",
     canonicalHref:
       "/finance/markets/singapore-derivatives-records-complaints-and-tax-ledger#names",
   },
@@ -40053,7 +40053,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "싱가포르 파생상품 GST 면세 공급",
     aliases: ["singapore-derivatives-gst-exempt-supply"],
     definition:
-      "실물 인도 없이 제공된 파생상품의 순실현손익을 GST가 붙지 않는 금융 공급가액으로 기록하는 분류입니다.",
+      "실물을 인도하지 않는 스왑·선물·선도의 종류별 순실현손익을 구해 절댓값을 GST 면세 공급가액에 반영하는 방식이다.",
     canonicalHref:
       "/finance/markets/singapore-derivatives-records-complaints-and-tax-ledger#names",
   },
@@ -92092,56 +92092,56 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "commercial-lease-jurisdiction",
     relation: "produces",
     reason:
-      "사용권과 보증금 청구권의 결과를 확인해야 상가 임차권의 관할권 차이가 어디서 생기는지 같은 사례로 추적할 수 있습니다.",
+      "공간을 쓸 권리와 보증금을 돌려받을 권리를 구별해 두면 같은 계약이라도 관할에 따라 어떤 보호를 받는지 비교하기 쉽다.",
     from: "lease-right-and-deposit",
   },
   {
     to: "rent-property-net-income",
     relation: "produces",
     reason:
-      "상가 임차권의 관할권 차이의 결과를 확인해야 임대 부동산의 순현금이 어디서 생기는지 같은 사례로 추적할 수 있습니다.",
+      "관할별로 임차권의 보호 범위가 다르면 같은 건물이라도 정산 후 임대인에게 남는 돈이 달라질 수 있다.",
     from: "commercial-lease-jurisdiction",
   },
   {
     to: "shop-transfer-asset-bundle",
     relation: "extends",
     reason:
-      "임대차 사용권과 보증금 반환을 이 글의 점포 양도 자산 묶음 사례로 확장해 장부를 연결합니다.",
+      "가게를 넘길 때는 시설과 재고의 값, 공간을 쓸 권리, 보증금을 돌려받을 권리를 구분한다.",
     from: "lease-right-and-deposit",
   },
   {
     to: "lease-assignment-consent",
     relation: "produces",
     reason:
-      "점포 양도 자산 묶음의 결과를 확인해야 임대차 지위 이전과 동의가 어디서 생기는지 같은 사례로 추적할 수 있습니다.",
+      "점포를 넘길 때 어떤 자산이 오가는지 구분하면 임차권을 넘기는 데 누구의 동의가 필요한지도 따져 볼 수 있다.",
     from: "shop-transfer-asset-bundle",
   },
   {
     to: "goodwill-future-uncertainty",
     relation: "produces",
     reason:
-      "임대차 지위 이전과 동의의 결과를 확인해야 영업상 이점의 미래 불확실성이 어디서 생기는지 같은 사례로 추적할 수 있습니다.",
+      "계속 영업할 자리와 임대 조건을 확인해도 고객이 계속 찾아올지와 남을 수익은 확정되지 않는다.",
     from: "lease-assignment-consent",
   },
   {
     to: "closure-settlement-order",
     relation: "extends",
     reason:
-      "임대차 보증금과 사용권을 이 글의 폐업의 정산 순서 사례로 확장해 장부를 연결합니다.",
+      "폐업 때는 언제까지 공간을 쓸 수 있는지 확인하고 남은 채무를 뺀 뒤 돌려받을 보증금을 계산한다.",
     from: "lease-right-and-deposit",
   },
   {
     to: "restoration-scope-evidence",
     relation: "produces",
     reason:
-      "폐업의 정산 순서의 결과를 확인해야 원상복구 범위의 증거가 어디서 생기는지 같은 사례로 추적할 수 있습니다.",
+      "폐업 때 정산하는 순서를 따라가면 복구할 범위를 정하는 데 어떤 기록이 필요한지 보인다.",
     from: "closure-settlement-order",
   },
   {
     to: "deposit-closeout",
     relation: "produces",
     reason:
-      "원상복구 범위의 증거의 결과를 확인해야 보증금 최종 정산이 어디서 생기는지 같은 사례로 추적할 수 있습니다.",
+      "입주 기록과 약속한 복구 범위를 대조하면 보증금에서 어떤 비용을 뺄지 판단하기 쉽다.",
     from: "restoration-scope-evidence",
   },
   {
@@ -92169,21 +92169,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "development-residual-land-value",
     relation: "extends",
     reason:
-      "미래 현금흐름의 현재가치를 이 글의 개발 잔여 토지가치 사례로 확장해 장부를 연결한다.",
+      "현금흐름의 현재가치를 구할 때처럼 토지 예산을 정할 때도 수입과 비용을 같은 시점의 금액으로 환산한다.",
     from: "discount-factor",
   },
   {
     to: "land-permit-stack",
     relation: "produces",
     reason:
-      "개발 잔여 토지가치의 결과를 확인해야 토지 개발 허가의 층이 어디서 생기는지 같은 사례로 추적할 수 있습니다.",
+      "완공 가치에서 토지 예산을 구한 뒤에는 그 규모로 지을 수 있는지와 허가 조건에 따라 얼마를 더 써야 하는지 확인한다.",
     from: "development-residual-land-value",
   },
   {
     to: "development-time-risk",
     relation: "produces",
     reason:
-      "토지 개발 허가의 층의 결과를 확인해야 개발의 시간 위험이 어디서 생기는지 같은 사례로 추적할 수 있습니다.",
+      "허가 조건을 확인한 뒤 같은 사업에서 완공과 대금 회수가 늦어지면 이자가 얼마나 늘지 계산한다.",
     from: "land-permit-stack",
   },
   {
@@ -95440,14 +95440,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "dispersion-gamma-rebalancing-pnl",
     relation: "produces",
     reason:
-      "디스퍼전 베가 손익귀속의 입력과 조건이 디스퍼전 감마 재조정 손익의 계산 또는 다음 행동을 만듭니다.",
+      "변동성 변화로 생긴 베가 손익과 주가 움직임 및 델타 재조정에서 생긴 감마 손익을 나눠 계산한다.",
   },
   {
     from: "dispersion-gamma-rebalancing-pnl",
     to: "dispersion-rebalancing-cost-ledger",
     relation: "constrains",
     reason:
-      "디스퍼전 감마 재조정 손익의 결과와 제약을 확인해야 디스퍼전 리밸런싱 비용 장부의 적용 범위를 정할 수 있습니다.",
+      "델타를 조정한 거래를 확인해 감마 손익과 별도로 체결가 차이와 수수료를 비용 장부에 기록한다.",
   },
   {
     from: "cds-auction-final-price-settlement",
@@ -95461,14 +95461,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "credit-auction-order-ladder-clearing",
     relation: "produces",
     reason:
-      "신용사건 경매 순잔량의 입력과 조건이 신용사건 경매 주문 사다리 청산의 계산 또는 다음 행동을 만듭니다.",
+      "실물결제 요청을 상계한 뒤 남은 방향과 수량에 따라 어느 쪽 주문부터 어떤 가격 순서로 채울지 정한다.",
   },
   {
     from: "credit-auction-order-ladder-clearing",
     to: "base-correlation-history",
     relation: "constrains",
     reason:
-      "신용사건 경매 주문 사다리 청산의 결과와 제약을 확인해야 베이스 상관 이력의 적용 범위를 정할 수 있습니다.",
+      "경매로 정한 결제 기준 가격과 날짜별 트랜치 호가에서 역산한 베이스 상관은 목적이 달라 따로 기록한다.",
   },
   {
     from: "commodity-delivery-grade-differential",
@@ -95482,14 +95482,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "wti-pumpover-bookout-transfer",
     relation: "produces",
     reason:
-      "WTI 쿠싱 인도 허브의 입력과 조건이 WTI 시설 간 이전의 계산 또는 다음 행동을 만듭니다.",
+      "쿠싱에서 원유를 내줄 시설과 받을 시설이 어떻게 연결됐는지 확인해 가능한 이전 방식을 찾는다.",
   },
   {
     from: "wti-pumpover-bookout-transfer",
     to: "wti-delivery-notice-title-transfer",
     relation: "constrains",
     reason:
-      "WTI 시설 간 이전의 결과와 제약을 확인해야 WTI 인도 통지와 소유권 이전의 적용 범위를 정할 수 있습니다.",
+      "원유를 어느 시설에서 어떤 방식으로 이전하는지에 따라 인도 통지와 소유권 이전 기록을 대조한다.",
   },
   {
     from: "commodity-shipping-certificate-delivery",
@@ -95503,14 +95503,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "lme-warrant-cancellation-loadout",
     relation: "produces",
     reason:
-      "LME 금속 워런트의 입력과 조건이 LME 워런트 취소와 출고의 계산 또는 다음 행동을 만듭니다.",
+      "LME 워런트가 나타내는 금속과 창고를 확인한 뒤 취소와 출고 일정을 살핀다.",
   },
   {
     from: "lme-warrant-cancellation-loadout",
     to: "lme-warehouse-rent-fot-ledger",
     relation: "constrains",
     reason:
-      "LME 워런트 취소와 출고의 결과와 제약을 확인해야 LME 보관료·상차비 장부의 적용 범위를 정할 수 있습니다.",
+      "워런트를 취소한 날과 금속을 실제로 출고한 날을 구분해 보관료와 상차비를 계산한다.",
   },
   {
     from: "futures-basis-convergence",
@@ -95524,35 +95524,35 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "live-cattle-hot-yield-adjustment",
     relation: "produces",
     reason:
-      "축산물 기준 인도 단위의 입력과 조건이 생우 뜨거운 도체 수율 조정의 계산 또는 다음 행동을 만듭니다.",
+      "생우의 계약상 기준 수율과 실제 도체 수율을 비교해 인도 대금의 조정액을 구한다.",
   },
   {
     from: "live-cattle-hot-yield-adjustment",
     to: "livestock-index-cash-settlement",
     relation: "constrains",
     reason:
-      "생우 뜨거운 도체 수율 조정의 결과와 제약을 확인해야 축산물 지수 현금정산의 적용 범위를 정할 수 있습니다.",
+      "생우의 실물인도에는 수율 조정을 적용하고 지수로 현금정산하는 축산물 선물에서는 최종 지수와 계약가격을 비교한다.",
   },
   {
     from: "derivatives-complaint-evidence-pack",
     to: "singapore-derivatives-book-retention",
     relation: "extends",
     reason:
-      "민원에 필요한 자료를 기준으로 싱가포르 파생상품 거래 장부의 보존 기간과 절차를 확인한다.",
+      "민원 증거를 남기는 절차와 별도로 싱가포르 지정 거래 장부에 어떤 보존 규정이 적용되는지 확인한다.",
   },
   {
     from: "singapore-derivatives-book-retention",
     to: "singapore-fidrec-referral-window",
-    relation: "produces",
+    relation: "contrasts",
     reason:
-      "싱가포르 파생상품 장부 보존기간의 입력과 조건이 싱가포르 FIDReC 외부 구제 창의 계산 또는 다음 행동을 만듭니다.",
+      "회사가 별도로 맺은 지정 계약의 종료일부터 세는 장부 보존기간과 개인 고객이 최종 답변을 받은 날부터 세는 FIDReC 신청 기간을 구분한다.",
   },
   {
     from: "singapore-fidrec-referral-window",
     to: "singapore-derivatives-gst-exempt-supply",
-    relation: "constrains",
+    relation: "contrasts",
     reason:
-      "싱가포르 FIDReC 외부 구제 창의 결과와 제약을 확인해야 싱가포르 파생상품 GST 면세 공급의 적용 범위를 정할 수 있습니다.",
+      "개인 고객이 분쟁조정을 신청할 기한은 최종 답변을 받은 날로 정한다. 회사가 신고할 GST 면세 공급가액은 실물 인도 여부와 종류별 순실현손익으로 판단한다.",
   },
   {
     from: "transcendental-condition-of-experience",

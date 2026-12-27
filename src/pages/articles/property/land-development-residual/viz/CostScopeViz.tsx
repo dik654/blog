@@ -20,9 +20,9 @@ const FAIL = "#dc2626";
 const TEXT = "#64748b";
 
 const SCENES = [
-  { label: "인용한 식의 범위", summary: "100 − 85 = 15억", note: "인용한 식은 비용에 이익을 포함합니다. 그래서 한 칸처럼 보이는 괄호 안에 70억 원과 15억 원이 함께 들어가고, 각각 한 번씩 빠집니다." },
-  { label: "용어집의 범위", summary: "100 − 70 − 15 = 15억", note: "같은 지침의 용어집은 total development cost를 토지와 이익을 제외한 값으로 정의합니다. 이 범위로 읽으면 이익 15억 원을 따로 한 번 더 빼야 같은 답이 나옵니다." },
-  { label: "범위를 놓치면", summary: "100 − 85 − 15 = 0", note: "이익이 들어 있는 85억 원에서 15억 원을 또 빼면 같은 칸을 두 번 뺀 것입니다. 잔여가 0으로 보이지만 계산 실수입니다. 표 제목만 보지 말고 해당 식의 포함 범위를 확인합니다." },
+  { label: "인용한 식의 범위", summary: "100 − 85 = 15억", note: "인용한 식에서 비용에는 이익도 들어간다. 괄호 안의 70억 원과 15억 원을 한 번씩 뺀다." },
+  { label: "용어집의 범위", summary: "100 − 70 − 15 = 15억", note: "같은 지침의 용어집에서 total development cost는 토지와 이익을 제외한 금액이다. 이 뜻으로 쓴 비용을 빼고 나면 이익 15억 원을 따로 한 번 빼야 같은 답이 나온다." },
+  { label: "범위를 놓치면", summary: "100 − 85 − 15 = 0", note: "85억 원을 뺀 뒤 그 안에 들어 있는 이익 15억 원을 또 빼면 잔여가 0으로 나온다. 이익을 두 번 뺀 계산 실수다. 표 제목보다 실제 식에 들어간 항목을 확인한다." },
 ] as const;
 
 function Bracket({ from, to, y, color, down = false }: { from: number; to: number; y: number; color: string; down?: boolean }) {
@@ -57,7 +57,7 @@ function Stage({ step }: { step: number }) {
       {step === 1 && (
         <g>
           <Bracket from={70} to={85} y={BAR_H + BAR_Y + 12} color={PROFIT} down />
-          <text x={px(85)} y={BAR_H + BAR_Y + 32} textAnchor="end" fontSize={13} fontWeight={700} fill={PROFIT}>이익 15억은 따로 한 번 뺍니다</text>
+          <text x={px(85)} y={BAR_H + BAR_Y + 32} textAnchor="end" fontSize={13} fontWeight={700} fill={PROFIT}>이익 15억은 한 번 따로 뺀다</text>
         </g>
       )}
       {step === 2 && (
@@ -75,8 +75,8 @@ export default function CostScopeViz() {
   return (
     <SceneShell
       eyebrow="괄호의 범위"
-      title="같은 이름의 비용이 식과 용어집에서 다른 칸을 가리킵니다"
-      description="아래에 인용하는 RICS 식은 GDV − 비용(이익 포함) = 잔여입니다. 막대는 3절의 100억 원을 그대로 나눈 것이고 위 괄호가 그 용어의 범위입니다. 사업과 금액은 (가정)입니다."
+      title="식과 용어집에서 비용에 넣는 항목이 다르다"
+      description="RICS의 식은 GDV − 비용(이익 포함) = 잔여다. 막대는 3절의 100억 원을 나눠 표시한다. 위 괄호는 비용의 범위다. 사업과 금액은 모두 가정이다."
       ariaLabel="인용식과 용어집의 비용 범위를 같은 막대 위에 괄호로 비교하고 이익을 두 번 뺄 때의 오류를 보여 주는 그림"
       scenes={SCENES}
       render={(active) => <Stage step={active} />}

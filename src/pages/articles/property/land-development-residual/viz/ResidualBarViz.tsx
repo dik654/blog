@@ -42,12 +42,12 @@ type Scene = {
 };
 
 const SCENES: readonly Scene[] = [
-  { label: "기준 계획", summary: "100 − 70 − 15 = 15억", note: "토지와 취득에 쓸 수 있는 돈은 맨 끝에 남은 칸입니다. 목표 이익 15억 원과 숫자만 같고 다른 칸입니다.", sale: 100, cost: 70, interest: 0, fixedName: "이익", fixedColor: PROFIT_COLOR, fixed: 15, remainName: "토지·취득 잔여" },
-  { label: "매각액만 90억 원", summary: "90 − 70 − 15 = 5억", note: "오른쪽 끝이 10억 원 당겨집니다. 비용과 이익은 그대로이므로 남는 칸이 15억 원에서 5억 원으로 줄어듭니다.", sale: 90, cost: 70, interest: 0, fixedName: "이익", fixedColor: PROFIT_COLOR, fixed: 15, remainName: "토지·취득 잔여" },
-  { label: "비용만 80억 원", summary: "100 − 80 − 15 = 5억", note: "끝은 그대로인데 비용 칸이 10억 원 늘어 이익 칸을 오른쪽으로 밉니다. 남는 칸은 같은 5억 원입니다.", sale: 100, cost: 80, interest: 0, fixedName: "이익", fixedColor: PROFIT_COLOR, fixed: 15, remainName: "토지·취득 잔여" },
-  { label: "두 일이 함께", summary: "90 − 80 − 15 = −5억", note: "비용과 이익을 합치면 95억 원인데 끝은 90억 원입니다. 토지 거래가격이 음수라는 뜻이 아니라 양의 토지대금을 내면서 목표 이익까지 남길 예산이 없다는 뜻입니다.", sale: 90, cost: 80, interest: 0, fixedName: "이익", fixedColor: PROFIT_COLOR, fixed: 15, remainName: "토지·취득 잔여" },
-  { label: "6개월 지연, 토지를 사기 전", summary: "100 − 72 − 15 = 13억", note: "대출 50억 원에 연 8% 단리만 더한 이자 2억 원이 비용에 붙습니다(수수료·추가 관리비·복리 제외 가정). 이익 15억 원을 고정하면 줄어드는 쪽은 토지·취득 예산입니다.", sale: 100, cost: 70, interest: 2, fixedName: "이익", fixedColor: PROFIT_COLOR, fixed: 15, remainName: "토지·취득 예산" },
-  { label: "6개월 지연, 토지를 산 뒤", summary: "100 − 72 − 15 = 13억", note: "이미 토지와 취득에 15억 원을 썼다면 그 칸은 저절로 줄지 않습니다. 같은 2억 원이 이번에는 실제 남는 돈을 13억 원으로 줄입니다.", sale: 100, cost: 70, interest: 2, fixedName: "토지", fixedColor: LAND_COLOR, fixed: 15, remainName: "실제 남는 돈" },
+  { label: "기준 계획", summary: "100 − 70 − 15 = 15억", note: "맨 끝에 남은 15억 원이 토지와 취득에 쓸 예산이다. 목표 이익 15억 원과 액수는 같아도 용도가 다르다.", sale: 100, cost: 70, interest: 0, fixedName: "이익", fixedColor: PROFIT_COLOR, fixed: 15, remainName: "토지·취득 잔여" },
+  { label: "매각액만 90억 원", summary: "90 − 70 − 15 = 5억", note: "매각대금이 10억 원 줄어 막대 오른쪽 끝이 왼쪽으로 움직인다. 비용과 이익은 그대로여서 남는 돈이 15억 원에서 5억 원으로 줄어든다.", sale: 90, cost: 70, interest: 0, fixedName: "이익", fixedColor: PROFIT_COLOR, fixed: 15, remainName: "토지·취득 잔여" },
+  { label: "비용만 80억 원", summary: "100 − 80 − 15 = 5억", note: "매각대금은 그대로인데 비용이 10억 원 늘어 이익 칸을 오른쪽으로 민다. 이번에도 5억 원이 남는다.", sale: 100, cost: 80, interest: 0, fixedName: "이익", fixedColor: PROFIT_COLOR, fixed: 15, remainName: "토지·취득 잔여" },
+  { label: "두 일이 함께", summary: "90 − 80 − 15 = −5억", note: "개발비와 목표 이익을 합하면 95억 원인데 받을 돈은 90억 원이다. 실제 땅값이 음수라는 뜻일까? 땅값을 조금이라도 내면서 목표 이익을 남길 예산이 없다는 뜻이다.", sale: 90, cost: 80, interest: 0, fixedName: "이익", fixedColor: PROFIT_COLOR, fixed: 15, remainName: "토지·취득 잔여" },
+  { label: "6개월 지연, 토지를 사기 전", summary: "100 − 72 − 15 = 13억", note: "대출 50억 원에 연 8% 단리를 적용해 이자 2억 원을 비용에 더한다. 수수료와 추가 관리비, 복리는 뺐다. 목표 이익을 15억 원으로 유지하면 토지와 취득에 쓸 예산이 줄어든다.", sale: 100, cost: 70, interest: 2, fixedName: "이익", fixedColor: PROFIT_COLOR, fixed: 15, remainName: "토지·취득 예산" },
+  { label: "6개월 지연, 토지를 산 뒤", summary: "100 − 72 − 15 = 13억", note: "토지와 취득에 이미 쓴 15억 원은 줄어들지 않는다. 이번에는 2억 원 때문에 실제 남는 이익이 13억 원으로 줄어든다.", sale: 100, cost: 70, interest: 2, fixedName: "토지", fixedColor: LAND_COLOR, fixed: 15, remainName: "실제 남는 돈" },
 ];
 
 const fmt = (value: number) => (value < 0 ? `−${Math.abs(value)}` : `${value}`);
@@ -66,8 +66,8 @@ export default function ResidualBarViz() {
   return (
     <VizFrame
       eyebrow="가정 바꾸기"
-      title="어떤 가정이 바뀌어도 줄어드는 것은 맨 끝의 남는 칸입니다"
-      description="위 막대는 매각액, 아래 막대는 먼저 뺄 돈입니다. 같은 눈금이고 단위는 억 원이며, 사업과 금액은 모두 (가정)입니다."
+      title="매각대금이 줄거나 비용이 늘면 마지막 칸에 얼마가 남을까?"
+      description="위 막대는 매각대금, 아래 막대는 먼저 뺄 돈이다. 눈금은 같고 단위는 억 원이다. 사업과 금액은 모두 가정이다."
     >
       <div
         id={scenes.playbackId}

@@ -21,10 +21,10 @@ const ROWS = [
 ] as const;
 
 const SCENES = [
-  { label: "시작할 때", summary: "돈 → · ← 공간", note: "점주가 3천만 원을 맡기고 공간을 인도받습니다." },
-  { label: "매달", summary: "200만 원 × 36 = 7천200만 원", note: "방향은 그대로입니다. 돈은 건물주 쪽으로 쌓이고 점주는 그 대가로 공간을 계속 씁니다." },
-  { label: "마지막 날", summary: "← 돈 · 공간 →", note: "화살표가 뒤집힙니다. 공간은 건물주에게, 맡긴 돈은 점주에게 돌아갑니다. 공제 사유가 없을 때의 (가정)입니다." },
-  { label: "월별 지급만 적으면", summary: "뒤집히는 줄이 사라짐", note: "가운데 줄만 기록하면 처음 맡긴 돈과 마지막 날의 반환·복구 책임이 그림에서 빠집니다." },
+  { label: "시작할 때", summary: "돈 → · ← 공간", note: "점주가 3천만 원을 맡기고 공간을 넘겨받는다." },
+  { label: "매달", summary: "200만 원 × 36 = 7천200만 원", note: "돈이 가는 방향은 같다. 건물주가 매달 돈을 받고 점주는 그 대가로 공간을 계속 쓴다." },
+  { label: "마지막 날", summary: "← 돈 · 공간 →", note: "화살표 방향이 바뀐다. 공간은 건물주에게, 맡긴 돈은 점주에게 돌아간다. 공제할 사유가 없다고 가정했다." },
+  { label: "월별 지급만 적으면", summary: "뒤집히는 줄이 사라짐", note: "가운데 줄만 적으면 처음 맡긴 돈과 마지막 날의 반환·복구 책임이 빠진다." },
 ] as const;
 
 function Arrow({ y, right, text, color }: { y: number; right: boolean; text: string; color: string }) {
@@ -44,9 +44,9 @@ export default function ExchangeDirectionViz() {
   return (
     <SceneShell
       eyebrow="주고받는 방향"
-      title="언제 돈과 공간의 방향이 뒤집힐까요"
-      description="왼쪽 세로줄이 점주, 오른쪽 세로줄이 건물주입니다. 파란 화살표는 돈, 주황 화살표는 공간입니다."
-      note="금액과 공제 없는 반환은 이 글 사례의 (가정)입니다. 월세 외 관리비·세금·공사비는 그리지 않았습니다."
+      title="돈과 공간이 오가는 방향은 언제 바뀔까?"
+      description="왼쪽 세로줄은 점주, 오른쪽 세로줄은 건물주다. 파란 화살표는 돈, 주황 화살표는 공간을 뜻한다."
+      note="금액과 공제 없는 반환은 이 사례의 가정이다. 월세 외에 관리비와 세금, 공사비는 그리지 않았다."
       ariaLabel="점주와 건물주 사이에서 시작, 매달, 마지막 날에 돈과 공간이 오가는 방향"
       scenes={SCENES}
       render={(active) => (

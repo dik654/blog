@@ -19,10 +19,10 @@ const TEXT = "#64748b";
 type Mark = "yes" | "unknown" | "maybe";
 
 const SCENES: readonly { label: string; summary: string; note: string; windowOn: boolean; rows: readonly [{ mark: Mark; text: string }, { mark: Mark; text: string }, { mark: Mark; text: string }] }[] = [
-  { label: "값을 합의했을 때", summary: "세 줄 중 한 줄", note: "시설·재고·영업상 이점에 값을 합의해도 채워지는 것은 첫 줄뿐입니다. 새 임대차가 자동 성립하지 않습니다.", windowOn: false, rows: [{ mark: "yes", text: "3,300만 원 합의" }, { mark: "unknown", text: "아직 확인 안 함" }, { mark: "unknown", text: "아직 확인 안 함" }] },
-  { label: "법이 막는 구간", summary: "종료 6개월 전 ~ 종료 때", note: "법은 이 기간에 임대인의 일정한 방해행위를 금지합니다. 값이 적정한지를 정해 주거나 양도를 대신 성립시키는 규칙은 아닙니다.", windowOn: true, rows: [{ mark: "yes", text: "3,300만 원 합의" }, { mark: "maybe", text: "특정 방해행위 금지" }, { mark: "unknown", text: "아직 확인 안 함" }] },
-  { label: "보호에도 빠지는 경우", summary: "예외와 거절 사유", note: "차임 연체 등의 예외와 새 임차인의 지급 능력 등에 관한 정당한 거절 사유를 법이 함께 규정합니다. 구간 안이라는 것만으로 둘째 줄이 채워지지 않습니다.", windowOn: true, rows: [{ mark: "yes", text: "3,300만 원 합의" }, { mark: "maybe", text: "예외·거절 사유 확인" }, { mark: "unknown", text: "아직 확인 안 함" }] },
-  { label: "장소를 쓸 수 있나", summary: "잔금 전에 따로 확인", note: "새 임대차가 성립하는지는 앞의 두 줄과 별개입니다. 장소 사용 조건을 잔금 전에 확인합니다.", windowOn: true, rows: [{ mark: "yes", text: "3,300만 원 합의" }, { mark: "maybe", text: "예외·거절 사유 확인" }, { mark: "maybe", text: "장소 사용 조건 확인" }] },
+  { label: "값을 합의했을 때", summary: "세 줄 중 한 줄", note: "시설과 재고, 영업상 이점에 값을 합의해도 첫 줄만 채워진다. 새 임대차가 저절로 성립하지는 않는다.", windowOn: false, rows: [{ mark: "yes", text: "3,300만 원 합의" }, { mark: "unknown", text: "아직 확인 안 함" }, { mark: "unknown", text: "아직 확인 안 함" }] },
+  { label: "법이 막는 구간", summary: "종료 6개월 전 ~ 종료 때", note: "법은 이 기간에 임대인이 일정한 방해행위를 하지 못하게 한다. 적정 가격을 정하거나 양도를 대신 성립시키지는 않는다.", windowOn: true, rows: [{ mark: "yes", text: "3,300만 원 합의" }, { mark: "maybe", text: "특정 방해행위 금지" }, { mark: "unknown", text: "아직 확인 안 함" }] },
+  { label: "보호에도 빠지는 경우", summary: "예외와 거절 사유", note: "차임 연체 등의 예외와 새 임차인의 지급 능력 등에 따른 정당한 거절 사유도 법에 있다. 기간 안에 들어도 둘째 줄을 못 채울 수 있다.", windowOn: true, rows: [{ mark: "yes", text: "3,300만 원 합의" }, { mark: "maybe", text: "예외·거절 사유 확인" }, { mark: "unknown", text: "아직 확인 안 함" }] },
+  { label: "장소를 쓸 수 있나", summary: "잔금 전에 따로 확인", note: "새 임대차가 성립했는지는 앞의 두 줄과 별개다. 잔금을 내기 전에 장소 사용 조건을 확인한다.", windowOn: true, rows: [{ mark: "yes", text: "3,300만 원 합의" }, { mark: "maybe", text: "예외·거절 사유 확인" }, { mark: "maybe", text: "장소 사용 조건 확인" }] },
 ];
 
 const ROWS = ["값 합의", "법의 보호", "새 임대차"] as const;
@@ -62,8 +62,8 @@ export default function LeaseThreeChecksViz() {
   return (
     <SceneShell
       eyebrow="세 가지 확인"
-      title="값 합의, 법의 보호, 새 임대차는 따로 채워야 하는 세 줄입니다"
-      description="위는 임대차 끝부분의 시간축, 아래는 세 줄의 상태입니다. 한국 상가건물 임대차보호법 제10조의4(2026-05-12 시행)이며 길이는 기간에 비례하지 않습니다."
+      title="가격 합의와 법의 보호, 새 임대차 성립을 따로 확인한다"
+      description="위는 임대차가 끝날 무렵의 시간축이다. 길이는 기간에 비례하지 않는다. 아래 세 줄은 각각 확인한 결과다. 한국 상가건물 임대차보호법 제10조의4를 따랐다(2026-05-12 시행)."
       ariaLabel="값 합의, 임대차 종료 6개월 전부터의 보호, 새 임대차 성립을 각각 확인하는 세 줄"
       scenes={SCENES}
       render={(active) => <Stage step={active} />}

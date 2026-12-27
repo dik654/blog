@@ -20,9 +20,9 @@ const P_MAX = 2.27;
 const y = (price: number) => BOTTOM - ((price - P_MIN) / (P_MAX - P_MIN)) * (BOTTOM - TOP);
 
 const SCENES = [
-  { label: "세 가격의 자리", summary: "2.20 · 2.23 · 2.25", note: "비육우 계약을 2.20달러에 샀고, 마지막 지수는 2.25달러, 내 사업장의 실제 판매가격은 2.23달러라고 놓은 가정입니다. 모두 파운드당 가격입니다." },
-  { label: "선물은 지수로 닫힙니다", summary: `0.05 × 50,000 = ${(Math.round((INDEX - BUY) * 100) / 100 * UNIT_LB).toLocaleString("en-US")}달러`, note: "현금정산은 내 판매가격이 아니라 마지막 지수 2.25로 계산합니다. 매수가 2.20과의 차이 0.05에 5만 파운드를 곱한 2,500달러가 정산액입니다." },
-  { label: "지수와 내 가격의 틈", summary: `${(Math.round((INDEX - LOCAL) * 100) / 100).toFixed(2)}달러/lb 베이시스`, note: "사업장 가격 2.23은 지수 2.25와 0.02 벌어져 있습니다. 이 차이는 선물 정산액에 들어가지 않으므로 별도 베이시스 손익으로 기록합니다." },
+  { label: "세 가격의 자리", summary: "2.20 · 2.23 · 2.25", note: "비육우 계약을 2.20달러에 샀고, 마지막 지수는 2.25달러, 농가의 실제 판매가격은 2.23달러라고 놓은 가정이다. 모두 파운드당 가격이다." },
+  { label: "지수로 정산한다", summary: `0.05 × 50,000 = ${(Math.round((INDEX - BUY) * 100) / 100 * UNIT_LB).toLocaleString("en-US")}달러`, note: "마지막 지수 2.25에서 매수가 2.20을 뺀다. 차이 0.05에 5만 파운드를 곱한 2,500달러가 매수자의 누적 정산 손익이다." },
+  { label: "농가 가격과 지수의 차이", summary: `${(Math.round((INDEX - LOCAL) * 100) / 100).toFixed(2)}달러/lb 차이`, note: "농가 판매가격 2.23은 지수 2.25보다 0.02 낮다. 현물가격에서 지수를 뺀 베이시스는 음수다. 이 차이는 선물 정산액에 들어가지 않으므로 별도 베이시스 손익으로 기록한다." },
 ] as const;
 
 function Mark({ price, label, color, bold }: { price: number; label: string; color: string; bold: boolean }) {
@@ -39,8 +39,8 @@ export default function BasisLadderViz() {
   return (
     <SceneShell
       eyebrow="지수와 사업장 가격"
-      title="선물은 지수 2.25로 닫히고, 내 가격 2.23과의 틈은 따로 남습니다"
-      description="세로축은 파운드당 달러 가격입니다. 베이시스는 내 사업장의 현물가격과 정산 기준 가격(여기서는 지수)의 차이입니다. 세 가격 모두 본문의 가정입니다(가정)."
+      title="지수 2.25로 정산해도 농가 판매가격 2.23과의 차이는 남는다"
+      description="세로축은 파운드당 달러 가격이다. 베이시스는 농가의 현물가격과 정산 기준 가격(여기서는 지수)의 차이다. 세 가격은 본문의 계산 예에 쓴 값이다(가정)."
       ariaLabel="비육우 선물 매수가 2.20, 마지막 지수 2.25, 사업장 판매가격 2.23의 위치와 현금정산액 2,500달러, 지수와 사업장 가격의 0.02 차이"
       scenes={SCENES}
       render={(index) => (

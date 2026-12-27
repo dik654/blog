@@ -7,10 +7,10 @@ import SceneShell from "./SceneShell";
 type Slot = "sale" | "cost" | "land";
 
 const SCENES: readonly { label: string; summary: string; note: string; filled: readonly Slot[]; focus: Slot | null; heading: string; items: readonly string[] }[] = [
-  { label: "계획 도면", summary: "100억의 근거", note: "처음에는 100억 원에 팔 수 있는 용도와 면적을 계획 도면으로 확인합니다. 도면과 허가 조건이 이 숫자의 근거입니다.", filled: ["sale"], focus: "sale", heading: "도면에서 확인", items: ["용도", "면적"] },
-  { label: "땅 조사", summary: "숫자는 그대로", note: "식의 숫자는 바뀌지 않지만 이 땅을 실제로 쓸 수 있는지를 여기서 봅니다. 비용 칸을 채우기 전 단계입니다.", filled: ["sale"], focus: null, heading: "땅에서 확인", items: ["소유권과 실제 경계", "도로 접근", "오염", "기존 점유자의 권리"] },
-  { label: "비용 칸 채우기", summary: "70억의 근거", note: "지역 계획과 기반시설 연결 조건을 확인한 뒤 항목을 채워 지급 시점에 놓습니다. 70억 원은 공사비 하나가 아니라 토지를 제외한 비용의 합계입니다.", filled: ["sale", "cost"], focus: "cost", heading: "70억 원의 항목", items: ["설계·인허가와 공사", "기반시설", "세금·금융·판매", "예비비"] },
-  { label: "남은 칸 계산", summary: "100 − 70 − 15 = 15억", note: "앞의 칸이 채워져야 토지와 취득에 남은 돈을 계산할 수 있습니다. 땅값을 먼저 정하고 나머지를 맞추는 순서가 아닙니다.", filled: ["sale", "cost", "land"], focus: "land", heading: "이제 나오는 값", items: ["토지와 취득에 남은 15억 원"] },
+  { label: "계획 도면", summary: "100억의 근거", note: "100억 원에 팔 수 있는 용도와 면적을 계획 도면에서 확인한다. 도면과 허가 조건이 이 금액의 근거다.", filled: ["sale"], focus: "sale", heading: "도면에서 확인", items: ["용도", "면적"] },
+  { label: "땅 조사", summary: "숫자는 그대로", note: "비용을 계산하기 전에 땅을 실제로 쓸 수 있는지 확인한다. 아직 식의 숫자는 바뀌지 않는다.", filled: ["sale"], focus: null, heading: "땅에서 확인", items: ["소유권과 실제 경계", "도로 접근", "오염", "기존 점유자의 권리"] },
+  { label: "비용 칸 채우기", summary: "70억의 근거", note: "지역 계획과 기반시설 연결 조건을 확인하고 각 비용을 지급 시점에 맞춰 적는다. 70억 원은 공사비를 비롯해 토지를 제외한 비용을 모두 더한 금액이다.", filled: ["sale", "cost"], focus: "cost", heading: "70억 원의 항목", items: ["설계·인허가와 공사", "기반시설", "세금·금융·판매", "예비비"] },
+  { label: "남은 칸 계산", summary: "100 − 70 − 15 = 15억", note: "매각대금과 개발비, 목표 이익을 정해야 토지와 취득에 쓸 돈이 얼마인지 알 수 있다. 땅값은 마지막에 구한다.", filled: ["sale", "cost", "land"], focus: "land", heading: "이제 나오는 값", items: ["토지와 취득에 남은 15억 원"] },
 ] as const;
 
 const FILL: Record<Slot, string> = { sale: "100억", cost: "70억", land: "15억" };
@@ -53,9 +53,9 @@ export default function CheckOrderViz() {
   return (
     <SceneShell
       eyebrow="확인 순서"
-      title="확인을 하나씩 마칠 때마다 식의 빈칸이 근거를 얻습니다"
-      description="위 칸은 3절의 뺄셈이고 아래는 지금 확인하는 것입니다. 목표 이익 15억 원은 처음부터 정해 둔 값이며, 금액은 모두 (가정)입니다."
-      note="항목별 금액은 본문에 없어 70억 원을 나눠 그리지 않았습니다."
+      title="계획과 허가 조건을 확인한 뒤 식에 넣을 금액을 정한다"
+      description="위에는 3절의 뺄셈을, 아래에는 지금 확인하는 항목을 표시했다. 목표 이익 15억 원은 처음부터 정한 금액이다. 모든 금액은 가정이다."
+      note="본문에 항목별 금액이 없어 70억 원을 한 칸에 표시했다."
       ariaLabel="계획 도면, 땅 조사, 비용 항목, 잔여 계산의 순서로 식의 빈칸이 채워지는 과정"
       scenes={SCENES}
       render={(active) => <Stage step={active} />}

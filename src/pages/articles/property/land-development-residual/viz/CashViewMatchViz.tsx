@@ -19,9 +19,9 @@ const MID = { x: 178, y: 18, w: 154, h: 54 };
 const RATE = { x: 178, y: 126, w: 154, h: 54 };
 
 const SCENES = [
-  { label: "사업 현금으로 평가", summary: "차입·이자 제외", note: "차입금과 이자를 제외한 사업 현금을 사업의 목표 수익률로 평가합니다. 빌린 돈이 있는지와 상관없이 사업이 만드는 돈을 보는 쪽입니다." },
-  { label: "자기자본 현금으로 평가", summary: "차입·상환·이자 반영", note: "차입·상환·이자를 반영한 자기자본 현금을 그 위험에 맞춰 평가합니다. 들어오는 현금의 범위가 달라지면 맞춰 쓰는 수익률도 달라집니다." },
-  { label: "이 글의 숫자", summary: "할인율을 덧붙이지 않음", note: "이 글의 70억 원에는 이미 금융비가 들어 있고 목표 이익 15억 원은 정액입니다. 여기에 임의의 할인율을 덧붙여 완성된 평가로 처리하지 않습니다." },
+  { label: "사업 현금으로 평가", summary: "차입·이자 제외", note: "차입금과 이자를 제외한 사업 현금흐름에 사업의 목표 수익률을 적용한다. 돈을 빌렸는지와 관계없이 사업에서 얼마를 벌었는지 본다." },
+  { label: "자기자본 현금으로 평가", summary: "차입·상환·이자 반영", note: "차입과 상환, 이자를 반영한 자기자본 현금흐름은 그 위험에 맞춰 평가한다. 어떤 돈까지 계산에 넣느냐에 따라 적용할 수익률도 달라진다." },
+  { label: "이 글의 숫자", summary: "할인율을 덧붙이지 않음", note: "이 글의 개발비 70억 원에는 이미 금융비가 들어 있고 목표 이익도 15억 원으로 정했다. 여기에 임의의 할인율을 더한다고 평가가 끝나지는 않는다." },
 ] as const;
 
 function Box({ x, y, w, h, text, color, dashed = false, strong = false }: { x: number; y: number; w: number; h: number; text: string; color: string; dashed?: boolean; strong?: boolean }) {
@@ -70,8 +70,8 @@ export default function CashViewMatchViz() {
   return (
     <SceneShell
       eyebrow="누구의 돈인가"
-      title="어느 현금을 볼지 정해야 그에 맞는 수익률이 정해집니다"
-      description="왼쪽이 넣을 돈, 오른쪽 위가 평가할 현금, 오른쪽 아래가 짝이 되는 수익률입니다. RICS 부록 B1.2.8~9의 구분이며 할인율 숫자는 본문에 없어 적지 않았습니다."
+      title="누구에게 돌아가는 돈이냐에 따라 적용할 수익률이 달라진다"
+      description="왼쪽은 계산에 넣을 돈, 오른쪽 위는 평가할 현금흐름, 오른쪽 아래는 적용할 수익률이다. RICS 부록 B1.2.8~9의 구분을 따랐다. 본문에서 따로 가정하지 않은 할인율은 적지 않았다."
       ariaLabel="사업 현금과 자기자본 현금이 각각 어떤 돈을 넣고 어떤 수익률과 짝을 이루는지 보여 주는 그림"
       scenes={SCENES}
       render={(active) => <Stage step={active} />}
