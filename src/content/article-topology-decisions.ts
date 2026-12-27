@@ -4990,9 +4990,9 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "isms-aml/sender-bound-tokens-dpop-mtls": {
     action: "keep",
     status: "reviewed",
-    reviewedAt: "2026-12-24",
+    reviewedAt: "2026-12-28",
     rationale:
-      "유출된 토큰의 장면에서 소지자 토큰의 약점, DPoP, 재전송 방어, 인증서 묶음, 선택 기준까지 같은 토큰과 같은 공격 시도로 이어지는 한 흐름이라 나누면 사례를 다시 세워야 한다. 사람 인증과 도구 호출의 권한 검사는 각 글이 소유한다.",
+      "주문 조회 한 건을 허용할 때 소지자 토큰이 알려 주는 범위부터 살핀다. 앱의 키를 요청마다 확인하는 방법과 연결할 때 확인하는 방법을 같은 사례에서 비교한다. 본문 여섯 절에 이어 근거와 복습 문제를 둔다.",
     sharedGate:
       "본문·장면·연습문제가 수명 60분 토큰 10분 유출 시 3,000초, 증명 번호 12,000개와 384,000바이트(375KiB), 연결당 100건의 서명 검증 100번 대 1번을 같은 값으로 쓰는지로 판정한다.",
   },
@@ -6593,7 +6593,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "gpu/gpu-fragmentation-bin-packing-and-scale-in": "258ea72900201265",
   "gpu/gpu-node-failure-triage-and-ettr": "06c40ec0c487b9af",
   "gpu/multi-cluster-gpu-queues": "e29bdf613dc9caa1",
-  "isms-aml/sender-bound-tokens-dpop-mtls": "a0ddd96612ce079e",
+  "isms-aml/sender-bound-tokens-dpop-mtls": "25f66b77afa3ef27",
   "quantum/entanglement-no-cloning-teleportation": "9bad532a0156b752",
   "quantum/fault-tolerant-gates-magic-states-decoders": "ac4296aec215f3b8",
   "quantum/interference-and-first-quantum-algorithms": "17e5002637d4382b",

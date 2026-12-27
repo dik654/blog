@@ -1,3 +1,5 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { REQUEST_CHECK, PROOF_WINDOW } from "./viz/sectionHeads.shorts";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import TermBreakdown from "@/components/articles/term-breakdown";
 
@@ -19,7 +21,8 @@ export default function Proof() {
   return (
     <>
       <section id="dpop-proof" data-teach-level="1" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">3. DPoP: 토큰을 공개키에 묶고, 요청마다 개인키로 서명한 증명을 붙인다</h2>
+        <h2 className="mb-6 text-2xl font-bold">3. DPoP는 요청마다 앱의 서명을 확인한다</h2>
+        <ShortExplainer spec={REQUEST_CHECK} />
         <div className={PROSE}>
           <p className="leading-7">
             DPoP(Demonstrating Proof of Possession, RFC 9449)는 두 군데에서 일한다. 토큰을 받을 때 클라이언트가 증명을 붙여 보내면 인가 서버는 접근 토큰 안에 그 공개키의 지문(JWK 지문의 SHA-256, 확인 정보의 jkt)을 넣어 발급하고 토큰 응답의 종류도 DPoP로 표시한다.
@@ -66,7 +69,8 @@ export default function Proof() {
       </section>
 
       <section id="dpop-replay" data-teach-level="2" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">4. 복사한 증명은 시간 창과 증명 번호, 서버가 준 값으로 막는다</h2>
+        <h2 className="mb-6 text-2xl font-bold">4. 같은 증명을 두 번 받았는지 어떻게 알까?</h2>
+        <ShortExplainer spec={PROOF_WINDOW} />
         <div className={PROSE}>
           <p className="leading-7">
             표준은 증명 재전송을 정면으로 다룬다. 서버는 증명을 만든 직후의 짧은 시간(몇 초에서 몇 분) 동안만 받아야 하고, 그 안에서도 같은 증명 번호(jti)가 같은 주소로 다시 오면 거부할 수 있다. ath만으로는 재전송을 막지 못한다는 점도 표준에 분명히 적혀 있다.

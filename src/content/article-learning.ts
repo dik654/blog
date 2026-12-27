@@ -123212,30 +123212,30 @@ export const ARTICLE_LEARNING: Readonly<
   "isms-aml/isms-access-control": {
     entryLevel: true,
     entryNote:
-      "로그인과 권한의 차이부터 시작해 Alice의 DB 조회 요청이 allow/deny되는 경로를 단계별로 따라갑니다.",
+      "상담원 앨리스가 로그인한 뒤 고객의 배송 주소를 조회한다. 접속부터 조회 결과가 남을 때까지 어느 단계에서 무엇을 허용할지 살핀다.",
     coreIdea:
-      "접근통제는 identity와 session을 확인하고 모든 grant source·조건·deny로 권한을 계산해 network·application·DB에서 강제한 뒤 audit와 권한 회수까지 이어지는 요청별 결정 경로입니다.",
+      "접근 통제는 누가 어떤 자료로 무슨 일을 하려는지 확인하는 데서 출발한다. 역할과 직접 받은 권한, 접속 조건과 금지 규칙을 대조한다. 서비스와 데이터베이스에서 결정을 적용하고 작업 기록을 남긴 뒤 필요가 끝난 권한을 거둔다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "access-decision-enforcement-chain",
-        role: "Identity에서 policy decision·실행·감사까지 연결합니다.",
+        role: "사용자 확인부터 접근 결정, 실제 처리와 감사까지 한 요청을 따라간다.",
       },
       {
         id: "effective-permission-set",
-        role: "직접·역할 grant와 조건·deny로 실제 권한을 계산합니다.",
+        role: "직접 받은 권한과 역할에서 온 권한에 조건과 금지 규칙을 적용한다.",
       },
       {
         id: "network-segmentation-reachability-boundary",
-        role: "망 접근 허용과 업무 authorization을 구분합니다.",
+        role: "네트워크에 연결할 수 있는지와 업무를 처리할 수 있는지를 구분한다.",
       },
       {
         id: "privileged-session-receipt",
-        role: "고위험 접근의 승인·명령·회수를 한 session에 묶습니다.",
+        role: "위험이 큰 작업의 승인부터 실행과 권한 회수까지 한 번의 접속 기록으로 연결한다.",
       },
       {
         id: "entitlement-reconciliation-review",
-        role: "인사 원장과 실제 grant 모집단을 대조합니다.",
+        role: "인사 명부와 실제로 부여한 권한 전체를 대조한다.",
       },
     ],
     conceptExplanations: [
@@ -123243,57 +123243,57 @@ export const ARTICLE_LEARNING: Readonly<
         id: "access-decision-enforcement-chain",
         sectionId: "overview",
         intuition:
-          "입장권을 확인한 뒤 각 방 문에서 다시 출입 권한을 확인하고 모든 통과 기록을 남깁니다.",
+          "입장권을 검사한 뒤에도 방마다 들어갈 자격이 있는지 확인하고 출입 내역을 남긴다.",
         workedExample:
-          "Alice의 customer:read 요청을 MFA identity·CS role·managed device·ticket·deny policy로 판정하고 API와 DB에서 강제합니다.",
+          "앨리스가 고객 정보를 읽겠다고 요청하면 다중 요소 인증 결과와 상담원 역할, 기기 상태, 승인 요청서와 금지 규칙을 살핀다. 이 결정을 API와 데이터베이스에 적용한다.",
         boundary:
-          "인증 성공·VPN 연결·network 위치를 resource-action 권한이나 올바른 업무 목적으로 확대하지 않습니다.",
+          "로그인과 가상 사설망 접속이 성공해도 업무 목적과 자료를 읽을 권한은 따로 확인해야 한다.",
       },
       {
         id: "effective-permission-set",
         sectionId: "overview",
         intuition:
-          "여러 열쇠 꾸러미를 합친 뒤 오늘 사용할 수 없는 열쇠와 금지된 열쇠를 빼 실제 꾸러미를 만듭니다.",
+          "여러 꾸러미의 열쇠를 모은 뒤 오늘 쓸 수 없는 열쇠와 사용이 금지된 열쇠를 뺀다.",
         workedExample:
-          "CS 역할의 read/export 중 current condition은 read만 허용하고 export deny를 적용해 실효 권한에 read만 남깁니다.",
+          "상담원 역할에는 조회와 내보내기가 있다. 이번 접속에서 읽기만 허용하고 내보내기를 금지하면 조회 권한만 남는다.",
         boundary:
-          "집합식이 제품별 IAM precedence·resource hierarchy·implicit deny를 자동으로 설명한다고 보지 않습니다.",
+          "제품마다 규칙의 우선순위와 권한을 물려받는 방식이 다르다. 허용 규칙이 없을 때 어떻게 처리하는지도 실제 제품에서 확인한다.",
       },
       {
         id: "network-segmentation-reachability-boundary",
         sectionId: "network-segmentation",
         intuition:
-          "복도와 문을 줄여 이동 범위를 제한하지만 방 안 사람을 모두 믿지는 않는 설계입니다.",
+          "필요한 복도와 문만 열어 둔다. 방 안에서도 각자가 무슨 일을 할 수 있는지 확인한다.",
         workedExample:
-          "관리 단말→MFA VPN→bastion→production 443 flow만 expiry와 owner를 붙여 허용하고 direct DB port는 deny test합니다.",
+          "관리 대상 기기에서 다중 요소 인증을 거친 VPN과 접속 중계 서버를 지나 운영 서비스의 443번 포트에 닿는 경로를 예로 든다. 책임자와 만료일을 정하고 DB로 직접 연결하는 요청이 거절되는지 확인한다.",
         boundary:
-          "같은 zone이나 허용된 HTTPS flow를 신뢰된 identity·안전한 application request로 확대하지 않습니다.",
+          "같은 구역에 있거나 HTTPS로 연결됐다는 사실만으로는 사용자와 요청을 신뢰할 수 없다.",
       },
       {
         id: "privileged-session-receipt",
         sectionId: "db-access-control",
         intuition:
-          "마스터키를 빌린 이유부터 반납과 사용내역 검토까지 한 대여 영수증에 남깁니다.",
+          "마스터키를 빌린 이유와 사용 내역, 반납한 시각과 검토 결과를 한 대여 기록에 남긴다.",
         workedExample:
-          "Production DDL ticket·approver·MFA·JIT role·30분 session·command/result·revocation·reviewer를 같은 ID로 연결합니다.",
+          "운영 DB 구조를 바꾸는 작업의 요청서와 승인자, 다중 요소 인증과 임시 역할, 30분 동안 실행한 명령과 결과, 권한 회수와 검토자를 같은 접속 번호로 연결한다.",
         boundary:
-          "Session recording 하나를 정당한 승인·최소 권한·명령의 안전성 또는 로그 무결성으로 확대하지 않습니다.",
+          "접속 녹화만으로는 승인과 권한 범위가 적절했는지, 명령이 안전했는지, 기록을 바꾼 적이 없는지 알 수 없다.",
       },
       {
         id: "entitlement-reconciliation-review",
         sectionId: "db-access-control",
         intuition:
-          "인사 명부와 모든 열쇠 보관함을 같은 시각에 대조해 주인 없는 열쇠를 찾습니다.",
+          "인사 명부와 열쇠 보관함을 같은 시각에 대조해 주인이 없는 열쇠를 찾는다.",
         workedExample:
-          "HR·vendor·IAM·cloud·OS·DB export를 join해 orphan·direct·dormant·expired grant를 owner에게 재인증합니다.",
+          "인사 기록과 협력사 명부에 계정 관리 시스템, 클라우드, 운영체제, DB의 권한 내역을 연결한다. 주인이 없거나 직접 발급했거나 오래 쓰지 않았거나 기한이 지난 권한을 찾아 책임자가 다시 확인한다.",
         boundary:
-          "Manager가 role 이름을 승인한 사실만으로 실제 resource-action이나 하위 system revoke 완료를 보장하지 않습니다.",
+          "관리자가 역할 이름을 확인한 뒤에도 실제로 가능한 작업과 각 시스템에서 거둔 권한을 대조해야 한다.",
       },
     ],
     conceptStages: [
       {
         label: "01 decide",
-        relation: "요청별 실효 권한과 allow/deny를 계산합니다.",
+        relation: "요청 한 건에 실제로 허용된 권한을 계산한다.",
         concepts: [
           "access-decision-enforcement-chain",
           "effective-permission-set",
@@ -123301,12 +123301,12 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 reach",
-        relation: "Network 경로를 좁히되 권한과 구분합니다.",
+        relation: "접속 경로를 좁히고 업무 권한을 따로 확인한다.",
         concepts: ["network-segmentation-reachability-boundary"],
       },
       {
         label: "03 trace",
-        relation: "Privileged 사용과 전체 grant를 검토합니다.",
+        relation: "관리자 접속 기록과 발급한 권한 전체를 살핀다.",
         concepts: [
           "privileged-session-receipt",
           "entitlement-reconciliation-review",
@@ -123317,17 +123317,17 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Alice의 고객 DB 조회 요청을 identity·session·decision·enforcement·audit 순서로 설명하세요.",
+          "앨리스가 배송 주소를 조회했다. 본인 확인과 세션 발급부터 접근 결정, 적용과 기록까지 어떤 일이 일어났을까?",
         answerChecklist: [
-          "고유 identity",
-          "MFA",
-          "managed session",
-          "resource-action",
-          "role·condition",
-          "allow/deny",
-          "API·DB enforcement",
-          "audit receipt",
-          "revocation",
+          "사용자 고유 번호",
+          "다중 요소 인증",
+          "관리하는 접속 세션",
+          "조회할 자료와 동작",
+          "역할과 현재 조건",
+          "허용 또는 거절",
+          "API와 DB에 결정 적용",
+          "감사 기록",
+          "권한 회수",
         ],
         requiredConcepts: ["access-decision-enforcement-chain"],
         sectionId: "overview",
@@ -123335,16 +123335,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "직접 권한·역할 권한·조건·명시적 deny로 실효 권한 집합을 계산하세요.",
+          "직접 받은 권한과 역할의 권한에 접속 조건과 금지 규칙을 적용하면 어떤 권한이 남을까?",
         answerChecklist: [
-          "direct union role",
-          "condition intersection",
-          "deny subtraction",
-          "read retained",
-          "export removed",
-          "all grant sources",
-          "policy revision",
-          "product semantics test",
+          "직접 받은 권한과 역할 권한의 합집합",
+          "조건을 만족하는 집합과의 교집합",
+          "금지한 작업을 제거",
+          "조회는 허용",
+          "내보내기는 제외",
+          "권한을 준 곳 전체",
+          "정책의 판본",
+          "실제 제품에서 적용 순서 시험",
         ],
         requiredConcepts: ["effective-permission-set"],
         sectionId: "overview",
@@ -123352,16 +123352,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "최소 권한·RBAC·ABAC·직무분리가 서로 해결하는 문제를 구분하세요.",
+          "최소 권한과 역할 기반 접근 통제(RBAC), 속성 기반 접근 통제(ABAC), 직무 분리는 각각 어떤 문제를 줄일까?",
         answerChecklist: [
-          "필요한 resource-action",
-          "필요 기간",
-          "role inheritance",
-          "request attributes",
-          "SoD end-to-end split",
-          "entitlement creep",
-          "보상통제",
-          "review",
+          "업무에 필요한 대상과 동작",
+          "필요한 기간",
+          "역할에서 물려받은 권한",
+          "요청 시점의 속성",
+          "신청과 승인 등 직무 분리",
+          "예전 권한이 쌓이는 현상",
+          "인원이 부족할 때 쓸 보완 조치",
+          "정기 검토",
         ],
         requiredConcepts: [
           "effective-permission-set",
@@ -123372,17 +123372,17 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "관리 단말에서 production까지 허용 flow와 방화벽 rule lifecycle을 작성하세요.",
+          "관리 대상 기기에서 운영 서비스까지 어떤 연결을 허용하고 방화벽 규칙을 언제 바꾸거나 없앨까?",
         answerChecklist: [
-          "source identity·zone",
-          "destination resource",
-          "protocol·port",
-          "business purpose",
-          "owner",
-          "expiry",
-          "default deny",
-          "양방향 test",
-          "hit review",
+          "출발한 계정과 구역",
+          "목적지의 서비스",
+          "통신 방식과 포트",
+          "업무 목적",
+          "책임자",
+          "만료일",
+          "기본적으로 거절",
+          "양방향 연결 시험",
+          "규칙을 적용한 횟수 확인",
         ],
         requiredConcepts: ["network-segmentation-reachability-boundary"],
         sectionId: "network-segmentation",
@@ -123390,16 +123390,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "DB 연결 허용과 DB 권한 허용, query 결과 반출 통제를 각각 설명하세요.",
+          "DB 접속과 자료 조회, 결과를 파일로 받는 일은 각각 어디에서 허용 여부를 확인할까?",
         answerChecklist: [
-          "gateway reachability",
-          "personal identity",
-          "DB role",
-          "read/write/DDL/grant",
-          "row·column scope",
-          "JIT elevation",
-          "export approval",
-          "result log",
+          "중계 장치에 연결할 수 있는지 확인",
+          "개인별 계정",
+          "DB 역할",
+          "조회와 수정, 구조 변경과 권한 부여",
+          "열과 행의 범위",
+          "작업 중에만 권한 부여",
+          "결과 반출 승인",
+          "처리 결과 기록",
         ],
         requiredConcepts: [
           "access-decision-enforcement-chain",
@@ -123410,16 +123410,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "개인정보 DB 권한 review에서 대조할 모집단과 현행 최소 기록 요구를 설명하세요.",
+          "개인정보를 담은 DB의 권한을 점검하려면 무엇과 대조해야 할까? 관련 내역은 얼마나 보관해야 할까?",
         answerChecklist: [
-          "HR·vendor roster",
-          "IAM·cloud·OS·DB",
-          "same cutoff",
-          "orphan·direct·dormant",
-          "resource-action",
-          "review decision",
+          "인사 명부와 협력사 명부",
+          "계정 관리 시스템과 클라우드, 운영체제, DB",
+          "같은 기준 시각",
+          "주인 없는 권한과 직접 발급한 권한, 오래 쓰지 않은 권한",
+          "작업 대상과 동작",
+          "검토한 결정",
           "변경·말소",
-          "최소 3년 기록",
+          "관련 내역은 적어도 3년간 보관",
         ],
         requiredConcepts: ["entitlement-reconciliation-review"],
         sectionId: "db-access-control",
@@ -123427,17 +123427,17 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "VPN과 같은 zone을 이미 신뢰하는 설계에서 compromised host lateral movement를 줄이세요.",
+          "같은 네트워크 구역과 VPN에 연결된 기기를 모두 신뢰하고 있다. 기기 한 대의 문제가 다른 서비스로 번질 위험을 어떻게 줄일까?",
         answerChecklist: [
-          "network 위치 비신뢰",
-          "workload identity",
-          "device posture",
-          "resource policy",
-          "micro-segmentation",
-          "application authorization",
-          "endpoint detection",
-          "flow telemetry",
-          "fail closed",
+          "접속 위치만으로 신뢰하지 않기",
+          "프로그램별 신원 확인",
+          "기기 상태",
+          "자료마다 정한 정책",
+          "구역을 더 작은 단위로 분리",
+          "애플리케이션에서 작업 권한 확인",
+          "기기의 이상 징후 탐지",
+          "통신 상태 관찰",
+          "판정할 수 없으면 거절",
         ],
         requiredConcepts: [
           "network-segmentation-reachability-boundary",
@@ -123448,17 +123448,17 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Legacy shared root가 필요한 DB에서 책임추적성과 최소 권한을 보상통제로 설계하세요.",
+          "오래된 DB에서 공용 관리자 계정이 꼭 필요하다. 누가 어떤 일을 했는지 확인하고 사용 범위를 좁히려면 무엇이 필요할까?",
         answerChecklist: [
-          "owner·종료계획",
-          "vault checkout",
-          "개인 MFA",
-          "single session",
-          "ticket·purpose",
-          "command recording",
-          "short expiry",
-          "immediate rotation",
-          "independent review",
+          "책임자와 공용 계정 사용을 끝낼 계획",
+          "보관소에서 빌린 기록",
+          "개인별 다중 요소 인증",
+          "한 번에 한 세션 사용",
+          "작업 신청 번호와 목적",
+          "실행한 명령 기록",
+          "짧은 기한",
+          "사용 직후 자격 증명 교체",
+          "작업에 참여하지 않은 사람이 검토",
         ],
         requiredConcepts: ["privileged-session-receipt"],
         sectionId: "db-access-control",
@@ -123466,17 +123466,17 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "IAM role review는 통과했지만 cloud direct grant가 남은 사례를 전수 reconciliation하세요.",
+          "역할을 검토하고 나서도 클라우드에 직접 부여한 권한이 남았다. 어느 기록과 대조해 빠진 권한을 찾을까?",
         answerChecklist: [
-          "all grant sources",
-          "same cutoff",
-          "identity join",
-          "role plus direct",
-          "effective permission",
-          "orphan detection",
-          "remove receipt",
-          "login/action deny",
-          "owner reattestation",
+          "권한을 부여한 모든 곳",
+          "같은 기준 시각",
+          "고유 번호로 사용자 연결",
+          "역할과 직접 권한을 함께 확인",
+          "실제 허용 범위",
+          "주인 없는 권한 탐지",
+          "회수한 결과 기록",
+          "로그인과 작업이 거절되는지 확인",
+          "책임자가 필요성 재확인",
         ],
         requiredConcepts: [
           "entitlement-reconciliation-review",
@@ -123487,18 +123487,18 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Break-glass production DDL의 승인 생략·자동 만료·사후검토를 안전하게 결합하세요.",
+          "긴급하게 운영 DB의 구조를 바꿔야 한다. 사전 승인 절차를 생략하는 예외를 허용할 때 자동 만료와 사후 검토를 어떻게 적용할까?",
         answerChecklist: [
-          "separate authenticator",
-          "narrow resource-action",
-          "strong MFA",
-          "reason",
-          "automatic expiry",
-          "immediate alert",
-          "session command/result",
-          "revocation",
-          "independent post-review",
-          "exception trend",
+          "별도 인증 수단",
+          "작업 대상과 동작을 좁게 제한",
+          "위험에 맞는 다중 요소 인증",
+          "예외를 둔 이유",
+          "자동 만료",
+          "즉시 알림",
+          "접속 중 실행한 명령과 결과",
+          "권한 회수",
+          "작업에 참여하지 않은 사람의 사후 검토",
+          "예외가 반복되는지 점검",
         ],
         requiredConcepts: [
           "privileged-session-receipt",
@@ -123512,40 +123512,40 @@ export const ARTICLE_LEARNING: Readonly<
         title: "KISA ISMS-P 인증기준 안내서 2023.11",
         href: "https://www.isms-p.or.kr/ntcn/rcsrm/selectGnrlRcsrmList.do",
         problem:
-          "인증·권한관리와 접근통제 요구를 심사 가능한 활동으로 바꿔야 합니다.",
-        contribution: "2.5·2.6의 확인사항·결함사례·증적 예를 제공합니다.",
-        assumptions: "2026-08-14 시행 법령과 조직 위험평가를 함께 적용합니다.",
-        evidenceScope: "ISMS-P 접근통제 심사 해설에만 사용합니다.",
+          "인증과 권한 관리, 접근 통제가 제대로 작동하는지 어떤 기록으로 확인할까?",
+        contribution: "2.5와 2.6에서 살필 사항과 결함 사례, 증빙 자료의 예를 제시한다.",
+        assumptions: "2023년 11월 안내서와 함께 점검 시점의 법령과 조직의 위험 평가를 확인한다.",
+        evidenceScope: "ISMS-P에서 접근 통제를 심사할 때 참고한다.",
         notClaim:
-          "특정 망분리 방식·제품·고정 주기가 유일한 적합 구현은 아닙니다.",
+          "모든 조직이 망을 나누는 방법과 제품, 점검 주기를 똑같이 정해야 한다는 뜻은 아니다.",
         sectionId: "paper-isms-access-guide",
       },
       {
         title: "NIST SP 800-207 Zero Trust Architecture",
         href: "https://csrc.nist.gov/pubs/sp/800/207/final",
         problem:
-          "Network 위치를 신뢰의 대리값으로 쓰는 내부 이동 위험을 줄여야 합니다.",
+          "접속한 위치만으로 내부 요청을 신뢰할 때 생기는 위험을 어떻게 줄일까?",
         contribution:
-          "Subject·device·resource별 policy decision·enforcement와 telemetry 원칙을 제시합니다.",
+          "사용자와 기기, 접근할 자료에 따라 정책을 결정하고 적용하면서 상태를 계속 관찰하는 원칙을 제시한다.",
         assumptions:
-          "미국 연방기관 중심 기술 reference이며 조직 위협모델에 맞춰 적용합니다.",
-        evidenceScope: "Zero-trust 접근통제 설계 개념에만 사용합니다.",
+          "미국 연방기관을 중심으로 쓴 기술 지침이다. 각 조직의 환경과 예상 위험에 맞춰 적용한다.",
+        evidenceScope: "접속 위치에 관계없이 요청을 확인하는 제로 트러스트 설계에 참고한다.",
         notClaim:
-          "한국 ISMS-P의 망분리 의무를 대체하거나 특정 제품을 인증하지 않습니다.",
+          "한국 ISMS-P의 망분리 의무는 따로 확인한다. 이 문서가 특정 제품을 인증하지는 않는다.",
         sectionId: "paper-zero-trust",
       },
       {
         title: "개인정보의 안전성 확보조치 기준 제2026-9호",
         href: "https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000281400&chrClsCd=010201",
         problem:
-          "개인정보시스템의 최소 권한·계정·접근통제 기준을 정해야 합니다.",
+          "개인정보처리시스템의 계정과 권한을 관리할 때 지켜야 할 최소 기준은 무엇일까?",
         contribution:
-          "최소 권한·지체 없는 변경말소·3년 기록·개인별 계정·안전한 인증수단을 규정합니다.",
+          "업무에 필요한 최소 권한, 지체 없는 변경과 말소, 관련 내역 3년 이상 보관, 개인별 계정과 안전한 인증 수단을 규정한다.",
         assumptions:
-          "대한민국 개인정보처리자와 해당 시스템, 조문별 시행 조건에 적용합니다.",
-        evidenceScope: "법정 개인정보 안전조치 최소선에만 사용합니다.",
+          "국내 개인정보처리자와 해당 시스템에 적용되는 조항과 시행 조건을 확인한다.",
+        evidenceScope: "개인정보를 보호하기 위해 법에서 요구하는 최소 조치를 확인할 때 쓴다.",
         notClaim:
-          "모든 ISMS 증적을 3년 보관하거나 network zone 하나면 적합하다는 뜻은 아닙니다.",
+          "모든 ISMS 증빙 자료의 보관 기간을 3년으로 정하거나 네트워크 구역 하나만으로 충분하다고 판단할 근거는 없다.",
         sectionId: "paper-personal-data-access",
       },
     ],
@@ -123553,18 +123553,18 @@ export const ARTICLE_LEARNING: Readonly<
   "isms-aml/isms-auth-management": {
     entryLevel: true,
     entryNote:
-      "로그인·권한·비밀번호·MFA를 안다고 가정하지 않고 Alice 계정의 발급부터 폐기까지 시작합니다.",
+      "부서를 옮긴 앨리스는 로그인에 성공했는데 왜 고객 정보를 내보낼 수 없을까? 입사부터 퇴사까지 계정과 권한이 어떻게 달라지는지 살핀다.",
     coreIdea:
-      "안전한 인증·계정관리는 identity 확인과 authorization을 분리하고 factor·recovery·password storage의 강도를 맞추며 모든 account·credential·session을 인사 lifecycle event에 따라 회수합니다.",
+      "로그인할 때는 등록한 인증 수단을 누가 쓰는지 확인한다. 자료를 읽거나 내보낼 때는 그 권한이 지금도 있는지 따진다. 부서가 바뀌거나 퇴사하면 계정과 권한, 이미 열어 둔 접속까지 확인한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "authentication-authorization-boundary",
-        role: "Identity 확인과 resource-action 권한을 구분합니다.",
+        role: "사용자 확인과 특정 자료에 대한 작업 허용을 구분한다.",
       },
       {
         id: "authenticator-factor-assurance",
-        role: "Factor 독립성·phishing resistance·binding 강도를 평가합니다.",
+        role: "인증 요소가 서로 독립적인지, 인증 결과가 등록된 서비스와 연결되는지, 피싱을 견디는지 살핀다.",
       },
       {
         id: "password-offline-cost-model",
@@ -123572,11 +123572,11 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         id: "identity-account-credential-lifecycle",
-        role: "Joiner·mover·leaver에서 모든 credential을 함께 전이합니다.",
+        role: "입사와 부서 이동, 퇴직에 맞춰 계정과 인증 수단, 업무 권한을 함께 관리한다.",
       },
       {
         id: "recovery-assurance-parity",
-        role: "Reset·factor 교체가 약한 우회 경로가 되지 않게 합니다.",
+        role: "비밀번호를 초기화하거나 기기를 교체할 때도 신청자의 신원을 확인한다.",
       },
     ],
     conceptExplanations: [
@@ -123584,21 +123584,21 @@ export const ARTICLE_LEARNING: Readonly<
         id: "authentication-authorization-boundary",
         sectionId: "overview",
         intuition:
-          "신분증을 확인한 사실과 특정 금고 열쇠를 빌릴 권리는 서로 다른 판단입니다.",
+          "신분증으로 본인임을 확인해도 금고 열쇠를 빌릴 수 있는지는 따로 살펴야 한다.",
         workedExample:
-          "Alice의 FIDO2 login은 identity를 확인하고 customer:export는 별도 role·ticket·device 조건으로 deny할 수 있습니다.",
+          "앨리스가 FIDO2로 인증해도 현재 역할과 승인 요청서, 사용 기기의 조건에 따라 고객 정보 내보내기(customer:export)는 거절할 수 있다.",
         boundary:
-          "MFA 성공을 현재 업무권한·요청 목적·resource 안전성으로 확대하지 않습니다.",
+          "다중 요소 인증에 성공했다는 사실만으로는 현재 권한과 업무 목적, 자료의 안전성을 판단할 수 없다.",
       },
       {
         id: "authenticator-factor-assurance",
         sectionId: "overview",
         intuition:
-          "열쇠 두 개의 개수보다 서로 다른 방식이고 가짜 문에서 재사용되지 않는지가 중요합니다.",
+          "열쇠를 두 개 요구할 때는 두 열쇠가 서로 독립적인지, 가짜 문에서 쓴 열쇠를 다른 곳에서 다시 쓸 수 있는지 따져야 한다.",
         workedExample:
-          "비밀번호+TOTP는 두 factor지만 relay될 수 있고 FIDO2는 credential을 verifier domain에 결속해 phishing resistance를 제공합니다.",
+          "비밀번호와 시간 기반 일회용 번호(TOTP)는 서로 다른 요소지만 번호를 전달할 수 있다. FIDO2는 등록된 서비스의 도메인과 인증 결과를 연결해 피싱을 막는다.",
         boundary:
-          "Biometric·OTP·MFA라는 이름만으로 factor 독립성·binding·recovery 강도를 보장하지 않습니다.",
+          "생체 인증이나 일회용 번호를 쓴다는 말만으로는 인증 요소의 독립성이나 서비스와의 연결 방식, 복구 절차의 강도를 알 수 없다.",
       },
       {
         id: "password-offline-cost-model",
@@ -123614,27 +123614,27 @@ export const ARTICLE_LEARNING: Readonly<
         id: "identity-account-credential-lifecycle",
         sectionId: "account-lifecycle",
         intuition:
-          "사원증을 회수할 때 방 열쇠·VPN 카드·API token도 모두 찾아 반납시키는 절차입니다.",
+          "퇴사할 때 사원증과 사무실 열쇠, 원격 접속 카드까지 빠짐없이 반납하는 절차와 같다.",
         workedExample:
-          "퇴직 event에서 login, session, refresh token, API/SSH key, VPN certificate, cloud·DB·SaaS grant를 connector별로 폐기합니다.",
+          "퇴직 기록을 받으면 로그인을 막고 열려 있는 세션과 갱신 토큰을 폐기한다. API 키와 SSH 키, VPN 인증서, 클라우드와 데이터베이스, 외부 업무 서비스의 권한도 시스템별로 회수한다.",
         boundary:
-          "대표 IAM 계정 하나의 disabled를 모든 하위 credential·session 회수 완료로 보지 않습니다.",
+          "계정 관리 화면에서 사용 중지로 표시돼도 다른 시스템에 발급한 키나 열어 둔 접속이 남아 있을 수 있다.",
       },
       {
         id: "recovery-assurance-parity",
         sectionId: "password-policy",
         intuition:
-          "정문에 강한 잠금이 있어도 뒷문에서 이름만 말하고 열어 주면 전체 보안은 뒷문 수준입니다.",
+          "평소 신분증을 꼼꼼히 확인해도 분실했을 때 이름만 듣고 새 신분증을 내주면 본인 확인을 믿기 어렵다.",
         workedExample:
-          "관리자 factor 교체에 기존 강한 인증·독립 알림·dual review·cooling-off·기존 token 폐기를 적용합니다.",
+          "관리자 인증 수단을 교체할 때는 기존 수단으로 본인을 확인하고 별도 경로로 알린다. 두 사람이 검토하고 대기 시간을 둔 뒤 이전 토큰을 폐기한다.",
         boundary:
-          "등록 이메일 수신이나 보안질문만으로 고위험 account의 identity proofing을 완료하지 않습니다.",
+          "등록한 이메일을 받거나 보안 질문에 답하는 것만으로는 중요한 계정의 주인인지 충분히 확인하기 어렵다.",
       },
     ],
     conceptStages: [
       {
         label: "01 distinguish",
-        relation: "인증과 권한, factor 강도를 구분합니다.",
+        relation: "로그인할 때 무엇을 확인하고 작업을 허용할 때 무엇을 더 확인하는지 구분한다.",
         concepts: [
           "authentication-authorization-boundary",
           "authenticator-factor-assurance",
@@ -123642,12 +123642,12 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 protect",
-        relation: "Password storage와 recovery 경로를 방어합니다.",
+        relation: "비밀번호를 저장하고 잃어버린 계정을 복구할 때 지킬 원칙을 살핀다.",
         concepts: ["password-offline-cost-model", "recovery-assurance-parity"],
       },
       {
         label: "03 lifecycle",
-        relation: "Account·credential·session을 event에 맞춰 회수합니다.",
+        relation: "인사 기록이 바뀔 때 어떤 권한을 거두고 어떤 접속을 종료할지 살핀다.",
         concepts: ["identity-account-credential-lifecycle"],
       },
     ],
@@ -123655,16 +123655,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Alice의 FIDO2 login과 customer export 권한 판정을 인증·authorization으로 구분하세요.",
+          "앨리스의 FIDO2 로그인과 고객 자료 내보내기에서 인증과 인가는 각각 무엇을 확인할까?",
         answerChecklist: [
-          "registered identity",
-          "authenticator control",
-          "FIDO2 result",
-          "resource-action",
-          "role",
-          "ticket·device condition",
-          "allow/deny",
-          "MFA not permission",
+          "등록된 사용자",
+          "인증 수단을 누가 통제하는지 확인",
+          "FIDO2 인증 결과",
+          "작업 대상과 요청한 동작",
+          "현재 역할",
+          "승인 요청서와 기기 조건",
+          "허용 또는 거절",
+          "다중 요소 인증과 업무 권한을 구분",
         ],
         requiredConcepts: ["authentication-authorization-boundary"],
         sectionId: "overview",
@@ -123672,16 +123672,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "비밀번호·보안질문·TOTP·FIDO2를 factor 독립성과 phishing resistance로 비교하세요.",
+          "비밀번호와 보안 질문, TOTP, FIDO2는 어떤 인증 요소를 쓰며 피싱에는 얼마나 강할까?",
         answerChecklist: [
-          "password knowledge",
-          "security question knowledge",
-          "같은 factor 두 개 아님",
-          "TOTP possession",
-          "TOTP relay 가능",
-          "FIDO2 cryptographic",
-          "verifier binding",
-          "recovery 강도",
+          "비밀번호는 아는 것",
+          "보안 질문도 아는 것",
+          "두 질문 모두 아는 것에 의존",
+          "TOTP 기기는 가진 것",
+          "TOTP는 전달될 수 있음",
+          "FIDO2의 인증 키",
+          "등록한 서비스와 인증 결과의 연결",
+          "복구 절차의 강도",
         ],
         requiredConcepts: ["authenticator-factor-assurance"],
         sectionId: "overview",
@@ -123723,16 +123723,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Password reset과 MFA factor 교체가 정상 인증보다 약해지지 않게 설계하세요.",
+          "비밀번호 재설정과 다중 요소 인증 수단 교체에서도 평소와 같은 수준으로 본인을 확인하려면 무엇이 필요할까?",
         answerChecklist: [
-          "identity proofing",
-          "기존 강한 인증",
-          "독립 알림",
-          "one-time short token",
-          "dual review/cooling-off",
-          "기존 session 폐기",
-          "기존 factor invalidate",
-          "audit receipt",
+          "신원 확인",
+          "기존 수단으로 다시 인증",
+          "별도 경로로 알림",
+          "짧게 쓰는 일회용 토큰",
+          "두 사람의 검토와 대기 시간",
+          "이전 세션 종료",
+          "기존 인증 수단 해제",
+          "완료 기록",
         ],
         requiredConcepts: ["recovery-assurance-parity"],
         sectionId: "password-policy",
@@ -123740,16 +123740,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Joiner·mover·leaver에서 account·role·authenticator·token 상태 변화를 설명하세요.",
+          "입사와 부서 이동, 퇴사 때 계정과 역할, 인증 수단과 토큰의 상태는 어떻게 바뀔까?",
         answerChecklist: [
-          "authoritative HR record",
-          "unique account",
-          "minimum role",
-          "authenticator binding",
-          "mover old-role removal",
-          "SoD check",
-          "leaver session/token/key revoke",
-          "connector receipt",
+          "인사 원장",
+          "개인별 계정",
+          "업무에 필요한 최소한의 역할",
+          "본인 인증 수단 등록",
+          "이동 전 역할 제거",
+          "직무 분리 확인",
+          "퇴사자의 세션 종료와 토큰 및 키 폐기",
+          "연결한 시스템별 처리 결과",
         ],
         requiredConcepts: ["identity-account-credential-lifecycle"],
         sectionId: "account-lifecycle",
@@ -123757,17 +123757,17 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "NIST의 주기적 변경 금지와 국내 ISMS 심사 기대가 다를 때 versioned policy를 설계하세요.",
+          "NIST의 정기 변경 강제 금지와 국내 심사 기준을 함께 고려할 때 계정별로 무엇을 확인하고 정책 변경 이력을 어떻게 남길까?",
         answerChecklist: [
-          "NIST technical scope",
-          "한국 법·KISA 해설 별도",
+          "NIST 기술 지침의 적용 범위",
+          "국내 법령과 KISA 해설을 별도로 확인",
           "계정 유형",
-          "password length·blocklist",
-          "MFA strength",
-          "compromise trigger",
-          "applicable regulation/contract",
-          "exception",
-          "policy version·review date",
+          "비밀번호 길이와 차단 목록",
+          "다중 요소 인증의 강도",
+          "침해의 근거가 있으면 변경 요구",
+          "적용할 규정과 계약",
+          "예외",
+          "정책의 판본과 검토일",
         ],
         requiredConcepts: [
           "password-offline-cost-model",
@@ -123778,18 +123778,18 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "퇴직 계정은 disabled지만 API key·VPN certificate가 남은 unknown outcome을 reconcile하세요.",
+          "퇴직자의 계정은 막았지만 API 키와 VPN 인증서의 폐기 결과가 확인되지 않았다. 어떤 기록을 대조해 회수를 마칠까?",
         answerChecklist: [
-          "stable identity/event ID",
-          "all connectors",
-          "session·refresh token",
-          "API/SSH key",
-          "VPN certificate",
-          "cloud·DB·SaaS grant",
-          "unknown not success",
-          "retry/reconcile",
-          "login/action deny",
-          "completion receipt",
+          "사람과 인사 변동을 가리키는 고유 번호",
+          "연결된 모든 시스템",
+          "세션과 갱신 토큰",
+          "API 키와 SSH 키",
+          "VPN 인증서",
+          "클라우드와 DB, 외부 업무 서비스의 권한",
+          "미확인 항목은 계속 추적",
+          "다시 요청하고 실제 상태와 대조",
+          "로그인과 작업이 거부되는지 확인",
+          "처리 완료 기록",
         ],
         requiredConcepts: ["identity-account-credential-lifecycle"],
         sectionId: "account-lifecycle",
@@ -123797,18 +123797,18 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Help desk가 보안질문만으로 관리자 MFA를 초기화하는 우회 경로를 재설계하세요.",
+          "상담 창구가 관리자의 인증 수단을 초기화할 때 보안 질문에만 의존한다. 본인 확인과 승인 절차를 어떻게 보완할까?",
         answerChecklist: [
-          "knowledge-only weakness",
-          "admin risk",
-          "strong identity proofing",
-          "dual approval",
-          "recording",
-          "independent notification",
-          "cooling-off",
-          "old factors revoke",
-          "escalation",
-          "recovery test",
+          "아는 것에만 의존하는 문제",
+          "관리자 계정의 위험",
+          "엄격한 신원 확인",
+          "두 사람의 승인",
+          "처리 과정 기록",
+          "별도 연락처로 통지",
+          "변경 대기 시간",
+          "기존 인증 수단 해제",
+          "책임자에게 전달",
+          "복구 시험",
         ],
         requiredConcepts: [
           "recovery-assurance-parity",
@@ -123819,18 +123819,18 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Privileged JIT 계정의 발급·사용·만료·review를 account lifecycle에 연결하세요.",
+          "필요한 동안만 부여하는 관리자 권한(JIT)은 누가 발급하고 만료와 회수를 어떻게 확인할까?",
         answerChecklist: [
-          "ticket·risk",
-          "approver",
-          "resource-action",
-          "strong MFA",
-          "short credential",
-          "session command/result",
-          "automatic expiry",
-          "revocation",
-          "independent review",
-          "HR/role linkage",
+          "승인 요청 번호와 위험 등급",
+          "승인자",
+          "작업 대상과 요청한 동작",
+          "위험에 맞는 다중 요소 인증",
+          "사용 기한이 짧은 자격 증명",
+          "접속 중 실행한 명령과 결과",
+          "자동 만료",
+          "권한 회수",
+          "작업에 참여하지 않은 사람의 검토",
+          "인사 기록과 역할의 연결",
         ],
         requiredConcepts: [
           "identity-account-credential-lifecycle",
@@ -123843,40 +123843,40 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "KISA ISMS-P 인증기준 안내서 2023.11",
         href: "https://www.isms-p.or.kr/ntcn/rcsrm/selectGnrlRcsrmList.do",
-        problem: "계정·식별·인증·비밀번호를 심사 가능한 통제로 바꿔야 합니다.",
-        contribution: "2.5.1~2.5.4의 확인사항·결함사례·증적 예를 제공합니다.",
+        problem: "계정 발급과 사용자 구별, 인증과 비밀번호 관리가 제대로 이뤄졌는지 심사에서 어떻게 확인할까?",
+        contribution: "2.5.1~2.5.4에서 확인할 사항과 결함 사례, 증빙 자료의 예를 제시한다.",
         assumptions:
-          "2026-08-14 시행 법령·대상 시스템·위험평가를 함께 확인합니다.",
-        evidenceScope: "ISMS-P 인증·권한관리 심사 해설에만 사용합니다.",
+          "2023년 11월 안내서를 적용할 때는 점검일 현재의 법령과 시스템의 범위, 위험 평가를 함께 살핀다.",
+        evidenceScope: "ISMS-P에서 인증과 권한 관리를 심사할 때 참고한다.",
         notClaim:
-          "모든 사용자에게 동일 factor·변경주기·제품을 요구하는 기술 표준은 아닙니다.",
+          "모든 사용자에게 같은 인증 수단이나 변경 주기, 특정 제품을 요구하지는 않는다.",
         sectionId: "paper-isms-auth-guide",
       },
       {
         title: "NIST SP 800-63B-4 Authenticator Management",
-        href: "https://pages.nist.gov/800-63-4/sp800-63b/authenticators/",
+        href: "https://pages.nist.gov/800-63-4/sp800-63b.html",
         problem:
-          "Password·OTP·cryptographic authenticator의 위협과 lifecycle을 일관되게 다뤄야 합니다.",
+          "비밀번호, 일회용 번호, 암호 기술을 쓰는 인증 수단을 등록부터 폐기까지 어떻게 관리할까?",
         contribution:
-          "긴 password·blocklist·rate limit·salted cost hash, phishing resistance와 recovery 규칙을 제시합니다.",
+          "긴 비밀번호와 차단 목록, 시도 횟수 제한, 계정마다 다른 값을 더해 해시하는 저장 방법, 피싱에 견디는 인증과 계정 복구 요건을 다룬다.",
         assumptions:
-          "미국 연방 digital identity 기술 지침이며 국내 규정을 별도로 적용합니다.",
-        evidenceScope: "현대 인증 설계의 기술 기준과 비교에만 사용합니다.",
+          "미국 연방정부의 디지털 신원 관리 지침이다. 국내에서는 적용 규정을 따로 확인한다.",
+        evidenceScope: "인증 절차의 기술적 요건을 비교할 때 참고한다.",
         notClaim:
-          "NIST 지침이 한국 ISMS-P·계약·업종별 법적 의무를 자동으로 대체하지 않습니다.",
+          "한국의 ISMS-P 기준과 계약, 업종별 의무는 각각 따로 확인해야 한다.",
         sectionId: "paper-nist-auth",
       },
       {
         title: "개인정보의 안전성 확보조치 기준 제2026-9호",
         href: "https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000281400&chrClsCd=010201",
-        problem: "개인정보시스템 계정·인증·권한 회수의 최소선을 정해야 합니다.",
+        problem: "개인정보처리시스템의 계정을 누구에게 발급하고 업무가 바뀐 뒤 언제 권한을 거둬야 할까?",
         contribution:
-          "최소 권한·지체 없는 변경말소·3년 기록·개인별 계정·안전한 인증수단을 규정합니다.",
+          "업무에 필요한 최소 권한, 지체 없는 권한 변경과 말소, 관련 기록 3년 이상 보관, 개인별 계정과 안전한 인증 수단을 규정한다.",
         assumptions:
-          "대한민국 개인정보처리자와 해당 시스템, 조문별 시행 조건에 적용합니다.",
-        evidenceScope: "법정 개인정보 안전조치의 현재 최소선에만 사용합니다.",
+          "국내 개인정보처리자와 대상 시스템에 적용되는 조항과 시행일을 확인한다.",
+        evidenceScope: "개인정보 보호를 위해 법에서 정한 최소 조치를 확인할 때 쓴다.",
         notClaim:
-          "구체 password 길이·MFA 제품·퇴직 SLA를 조문 하나가 일률 지정하지 않습니다.",
+          "이 조문만으로는 비밀번호 길이와 사용할 인증 제품, 퇴직 처리의 세부 기한을 일률적으로 정할 수 없다.",
         sectionId: "paper-personal-data-auth",
       },
     ],
@@ -278158,24 +278158,24 @@ export const ARTICLE_LEARNING: Readonly<
   "isms-aml/sender-bound-tokens-dpop-mtls": {
     entryLevel: false,
     entryNote:
-      "접근 토큰이 로그에 찍힌 장면에서 시작해, 수명 60분 토큰이 10분에 새면 3,000초라는 계산, 증명 한 장의 여섯 값, 증명 번호 12,000개의 메모리, 연결 100건당 서명 검증 횟수를 같은 숫자로 따라간다.",
+      "배송 문의를 받는 앱으로 주문 한 건을 조회한다. 서버는 조회 권한과 요청을 보낸 앱의 키를 어떻게 확인할까? 토큰의 남은 시간과 서버가 기억할 증명 번호 수를 구하고, 요청마다 증명을 확인할 때와 연결을 맺을 때의 비용을 비교한다.",
     coreIdea:
-      "소지자 토큰은 서명이 위조만 막아서 새면 남은 수명 동안 누구나 쓴다. 토큰을 클라이언트의 키에 묶고 요청마다(DPoP) 또는 연결마다(인증서) 키 소유를 증명하게 하면 토큰만 훔친 공격이 막히지만, 재전송 방어와 인증서 운영 같은 비용이 따르고 개인키 유출은 막지 못한다.",
+      "소지자 토큰은 제시한 앱이 처음에 발급받은 앱과 같은 키를 썼는지 확인하지 않는다. 이 점을 확인하려고 토큰을 앱의 키와 연결할 수 있다. DPoP에서는 요청의 서명을, 상호 TLS에서는 연결할 때 확인한 인증서를 활용한다. 두 경우 모두 개인키를 안전하게 보관해야 한다.",
     assumedKnowledge: [
-      { id: "authentication-authorization-boundary", role: "인증과 허가를 나누는 구분을 토큰이 증명하는 것과 증명하지 못하는 것에 연결한다." },
+      { id: "authentication-authorization-boundary", role: "로그인한 사람과 작업을 허용한 범위를 구분하고 토큰에서 각각 무엇을 알 수 있는지 살핀다." },
     ],
     introducedHere: [
-      { id: "bearer-token-possession-equals-authority", role: "소지자 토큰의 정의를 보고, 유출 뒤 토큰이 통하는 시간을 계산한다." },
-      { id: "dpop-proof-of-possession-per-request", role: "토큰을 공개키 지문에 묶고 요청마다 증명을 붙이는 방법과 서버의 검사를 소개한다." },
-      { id: "dpop-proof-replay-defense", role: "복사한 증명을 시간 창·번호·nonce로 막는 방법을 보고, 번호를 기억하는 데 드는 메모리를 계산한다." },
-      { id: "certificate-bound-access-token-mtls", role: "인증서 지문에 토큰을 묶는 방법을 소개하고, 서명 검증 횟수를 비교한다." },
-      { id: "sender-bound-token-choice-and-limits", role: "두 방식의 비용 차이와 공통 한계를 보고 고르는 기준을 정리한다." },
+      { id: "bearer-token-possession-equals-authority", role: "서명된 소지자 토큰에서 발급자와 요청자를 구분한다." },
+      { id: "dpop-proof-of-possession-per-request", role: "DPoP에서 공개키의 지문과 요청마다 확인하는 서명이 어떻게 연결되는지 알아본다." },
+      { id: "dpop-proof-replay-defense", role: "서버가 같은 증명을 두 번 받았는지 확인하기 위해 기록할 번호 수를 계산한다." },
+      { id: "certificate-bound-access-token-mtls", role: "연결할 때 확인한 인증서를 토큰과 대조하고 두 방식에서 서명을 확인하는 횟수를 비교한다." },
+      { id: "sender-bound-token-choice-and-limits", role: "접속 환경과 인증서를 관리할 수 있는지에 따라 적절한 방법을 고른다." },
     ],
     conceptExplanations: [
       {
         id: "bearer-token-possession-equals-authority",
         sectionId: "bearer-weakness",
-        intuition: "무기명 상품권처럼 들고 있는 사람이 주인으로 취급되는 토큰이다.",
+        intuition: "무기명 상품권처럼 가지고 있는 쪽이 제시할 수 있고 별도로 키를 썼다는 사실을 증명할 필요가 없는 토큰이다.",
         workedExample: "수명 60분인 토큰이 발급 10분 뒤에 새면 (60−10)×60 = 3,000초 동안 통하고, 수명을 5분으로 줄여도 240초는 통한다.",
         boundary: "수명 60분은 표준 권고 상한을 쓴 가정이고, 유출 뒤 폐기가 없다고 본 계산이다.",
       },

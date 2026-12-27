@@ -27,4 +27,28 @@ export const ISMS_AML_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>> =
       { target: "audit-evidence" },
     ],
   },
+  "isms-auth-management": {
+    scenes: [
+      { target: "overview" },
+      { target: "password-policy" },
+      { target: "account-lifecycle" },
+    ],
+  },
+  "isms-access-control": {
+    scenes: [
+      { target: "overview" },
+      { target: "network-segmentation" },
+      { target: "db-access-control" },
+    ],
+  },
+  "sender-bound-tokens-dpop-mtls": {
+    scenes: [
+      { target: "overview" },
+      { target: "bearer-weakness" },
+      { target: "dpop-proof" },
+      { target: "dpop-replay" },
+      { target: "mtls" },
+      { target: "choosing" },
+    ],
+  },
 };

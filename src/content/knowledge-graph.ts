@@ -13915,7 +13915,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Access decision · enforcement chain",
     definition:
-      "인증된 주체의 resource-action 요청을 역할·속성·환경·승인으로 판정하고 API·OS·DB 같은 enforcement point와 audit·revocation까지 연결하는 접근통제 경로입니다.",
+      "접속한 사람이 요청한 작업을 역할과 현재 조건, 승인 내역에 따라 허용할지 정한다. API와 운영체제, DB에서 그 결정을 적용하고 결과를 기록한 뒤 권한이 필요 없을 때 회수한다.",
     canonicalHref: "/cs/isms-aml/isms-access-control#overview",
   },
   "effective-permission-set": {
@@ -13924,7 +13924,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Effective permission set",
     definition:
-      "직접 grant와 역할 상속을 합친 뒤 현재 요청 조건과 명시적 deny를 적용해 실제 session에서 허용되는 resource-action 집합을 계산하는 권한 모델입니다.",
+      "개인에게 직접 허용한 작업과 역할을 통해 받은 작업을 하나로 모은다. 지금 조건에 맞는 작업만 남기고 명시적으로 금지한 작업을 빼면 실제 권한이 남는다.",
     canonicalHref: "/cs/isms-aml/isms-access-control#overview",
   },
   "network-segmentation-reachability-boundary": {
@@ -13933,7 +13933,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Network segmentation · reachability boundary",
     definition:
-      "신뢰와 영향이 다른 zone 사이의 source·destination·protocol·purpose·expiry flow만 허용하되 network reachability를 identity나 application authorization으로 확대하지 않는 경계입니다.",
+      "서로 다른 구역을 이을 때 출발지와 목적지, 통신 방식, 업무 목적과 기한을 정한다. 연결을 허용한 뒤에도 요청자의 신원과 서비스 사용 권한을 확인한다.",
     canonicalHref: "/cs/isms-aml/isms-access-control#network-segmentation",
   },
   "privileged-session-receipt": {
@@ -13942,7 +13942,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Privileged-session receipt",
     definition:
-      "고위험 접근의 ticket·approver·resource-action·MFA·issued credential·시간창·command/result·revocation·사후검토를 한 session identity로 묶은 감사 record입니다.",
+      "관리자가 어떤 권한을 언제 썼는지 남기는 기록이다. 작업 요청서와 승인자, 대상과 동작, 인증에 쓴 수단과 발급한 자격 증명, 작업 시간과 명령의 결과, 권한 회수와 사후 검토를 접속 번호로 연결한다.",
     canonicalHref: "/cs/isms-aml/isms-access-control#db-access-control",
   },
   "entitlement-reconciliation-review": {
@@ -13951,7 +13951,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Entitlement reconciliation review",
     definition:
-      "HR·vendor 원장과 IAM·cloud·OS·DB·SaaS의 실제 grant를 같은 cutoff에서 대조해 orphan·direct·dormant·expired 권한을 제거하는 검토 절차입니다.",
+      "인사 기록과 협력사 명부를 계정 관리 시스템과 클라우드, 운영체제, DB, 외부 업무 서비스의 실제 권한과 같은 시점에 대조한다. 주인이 없거나 기한이 끝난 권한을 거두고 직접 부여했거나 오래 쓰지 않은 권한은 필요성을 다시 확인한다.",
     canonicalHref: "/cs/isms-aml/isms-access-control#db-access-control",
   },
   "authentication-authorization-boundary": {
@@ -13960,7 +13960,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Authentication · authorization boundary",
     definition:
-      "등록된 주체가 authenticator를 통제한다는 확인과 그 주체의 현재 resource-action 권한 판정을 서로 다른 상태·실패로 유지하는 identity 경계입니다.",
+      "인증은 등록한 인증 수단을 요청자가 통제하는지 확인한다. 인가는 그 사람이 지금 해당 자료에 요청한 작업을 할 수 있는지 판단한다. 두 판단의 결과를 따로 기록한다.",
     canonicalHref: "/cs/isms-aml/isms-auth-management#overview",
   },
   "authenticator-factor-assurance": {
@@ -13969,7 +13969,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Authenticator factor · assurance",
     definition:
-      "지식·소유·생체 요소의 독립성, phishing·replay resistance, binding과 recovery 강도를 함께 평가해 요청 위험에 맞는 인증 수준을 정하는 모델입니다.",
+      "비밀번호, 기기, 생체 정보가 서로 독립적인지 살핀다. 인증 결과가 등록한 서비스에 연결되는지, 피싱과 재사용을 막는지, 복구 절차가 충분한지도 확인해 업무 위험에 맞는 인증 수준을 정한다.",
     canonicalHref: "/cs/isms-aml/isms-auth-management#overview",
   },
   "password-offline-cost-model": {
@@ -13987,7 +13987,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Identity · account · credential lifecycle",
     definition:
-      "Joiner·mover·leaver event에서 사람의 identity, account, entitlement, authenticator, API key·session·token을 각각 추적해 함께 발급·변경·폐기하는 절차입니다.",
+      "입사와 부서 이동, 퇴직 때 한 사람에게 연결된 계정과 권한, 인증 수단, API 키, 세션과 토큰을 찾아 발급하거나 바꾸거나 폐기하는 절차다.",
     canonicalHref: "/cs/isms-aml/isms-auth-management#account-lifecycle",
   },
   "recovery-assurance-parity": {
@@ -13996,7 +13996,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Recovery assurance parity",
     definition:
-      "비밀번호 reset·factor 교체·break-glass가 정상 로그인보다 약한 우회 경로가 되지 않도록 identity proofing·승인·알림·만료·기존 credential 폐기를 같은 위험 수준으로 맞추는 경계입니다.",
+      "비밀번호 재설정과 기기 교체, 비상 계정 사용에도 평소 위험에 맞는 신원 확인과 승인 절차를 둔다. 변경을 알리고 임시 권한이 만료됐는지와 기존 인증 수단을 회수했는지도 확인한다.",
     canonicalHref: "/cs/isms-aml/isms-auth-management#password-policy",
   },
   "kademlia-xor-distance": {
@@ -68724,49 +68724,49 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "access-decision-enforcement-chain",
     relation: "prerequisite",
     reason:
-      "인증된 identity와 resource-action authorization을 구분해야 접근 결정과 실행 결과를 올바르게 추적합니다.",
+      "누가 접속했고 어떤 작업을 허용했는지 구분해야 승인 기록과 실제 처리 결과를 대조할 수 있다.",
   },
   {
     from: "effective-permission-set",
     to: "access-decision-enforcement-chain",
     relation: "produces",
     reason:
-      "직접·역할 grant에 조건과 deny를 적용한 실효 권한이 enforcement point의 allow/deny 입력이 됩니다.",
+      "직접 받은 권한과 역할에서 온 권한에 현재 조건과 금지 규칙을 적용한 결과로 서비스가 요청을 허용할지 결정한다.",
   },
   {
     from: "network-segmentation-reachability-boundary",
     to: "access-decision-enforcement-chain",
     relation: "constrains",
     reason:
-      "허용된 network flow도 identity·resource authorization을 우회하지 못하도록 접속 경로만 제한합니다.",
+      "허용한 연결에서도 서비스가 요청한 사람과 작업 권한을 계속 확인한다.",
   },
   {
     from: "access-decision-enforcement-chain",
     to: "privileged-session-receipt",
     relation: "produces",
     reason:
-      "고위험 allow 결정과 실제 command·result·revocation을 같은 session receipt에 연결합니다.",
+      "관리자에게 허용한 작업과 실제로 실행한 명령의 결과, 권한을 거둔 기록을 같은 세션 번호로 연결한다.",
   },
   {
     from: "entitlement-reconciliation-review",
     to: "effective-permission-set",
     relation: "evaluates",
     reason:
-      "HR 원장과 모든 grant source를 대조해 실효 권한에 섞인 orphan·direct·expired 권한을 찾아냅니다.",
+      "인사 기록과 권한을 부여한 모든 곳의 목록을 대조해 주인이 없거나 개인에게 직접 발급했거나 기한이 지난 권한을 찾아낸다.",
   },
   {
     from: "privileged-session-receipt",
     to: "entitlement-reconciliation-review",
     relation: "produces",
     reason:
-      "최근 privileged 사용·승인·만료 기록이 권한의 필요성과 owner 재인증을 판단할 구체적 evidence가 됩니다.",
+      "최근의 관리자 접속 내역과 승인 및 만료 기록을 보면 책임자가 그 권한이 여전히 필요한지 판단할 수 있다.",
   },
   {
     from: "authenticator-factor-assurance",
     to: "authentication-authorization-boundary",
     relation: "constrains",
     reason:
-      "요청 위험에 맞는 factor·phishing resistance가 identity 확인 강도를 정하지만 업무 권한 자체를 만들지는 않습니다.",
+      "위험이 큰 요청에는 피싱에 강한 인증 수단을 쓰고, 업무 권한이 있는지도 따로 확인한다.",
   },
   {
     from: "password-offline-cost-model",
@@ -68780,35 +68780,35 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "authentication-authorization-boundary",
     relation: "produces",
     reason:
-      "현재 account·authenticator·entitlement 상태를 분리해 인증 성공 뒤에도 권한의 유효성을 따로 판단하게 합니다.",
+      "계정과 인증 수단, 현재 맡은 권한을 구분하면 로그인한 뒤에도 요청한 작업을 허용할지 판단할 수 있다.",
   },
   {
     from: "recovery-assurance-parity",
     to: "authenticator-factor-assurance",
     relation: "constrains",
     reason:
-      "Factor reset·교체가 정상 인증보다 약한 경로가 되지 않도록 같은 위험 수준의 proof와 폐기를 요구합니다.",
+      "인증 수단을 잃어버렸을 때도 평소와 같은 수준으로 본인을 확인하고 기존 수단을 폐기한다.",
   },
   {
     from: "recovery-assurance-parity",
     to: "identity-account-credential-lifecycle",
     relation: "constrains",
     reason:
-      "Recovery 성공 뒤 기존 session·token·device binding을 함께 폐기해 두 세대 credential이 공존하지 않게 합니다.",
+      "계정을 복구한 뒤에는 이전 기기의 등록을 해제하고 남은 세션과 토큰을 폐기한다.",
   },
   {
     from: "identity-account-credential-lifecycle",
     to: "entitlement-reconciliation-review",
     relation: "produces",
     reason:
-      "Joiner·mover·leaver 원장과 connector별 account 상태가 정기 권한 대조의 모집단을 만듭니다.",
+      "인사 명부와 각 시스템의 계정 목록을 같은 시점으로 맞춰 권한을 점검할 전체 대상을 정한다.",
   },
   {
     from: "authenticator-factor-assurance",
     to: "privileged-session-receipt",
     relation: "constrains",
     reason:
-      "Privileged session receipt는 고위험 요청에 사용한 MFA factor와 phishing resistance 수준을 명시해야 합니다.",
+      "관리자 접속 기록에 어떤 인증 요소를 썼고 피싱에 어떻게 대비했는지 남긴다.",
   },
   {
     from: "prime-field-modular-arithmetic",
@@ -73976,7 +73976,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "security-zone-flow-enforcement",
     relation: "extends",
     reason:
-      "Generic segmentation·reachability rule을 firewall·WAF·VPN이 적용할 identity·purpose·expiry가 있는 policy로 구체화합니다.",
+      "누구에게 어떤 목적으로 언제까지 연결을 허용할지 정하고 그 조건을 방화벽과 웹 방화벽(WAF), VPN의 규칙에 반영한다.",
   },
   {
     from: "security-zone-flow-enforcement",
@@ -98547,11 +98547,11 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "direct-server-return-arp-suppression", to: "l4-encapsulation-direct-server-return", relation: "extends", reason: "같은 2계층 망의 MAC 바꾸기 DSR을 감싸기로 일반화해 망 제약을 없앤다." },
   { from: "maglev-hash-lookup-table", to: "xdp-kernel-bypass-packet-path", relation: "prerequisite", reason: "패킷마다 표를 읽는 일을 선로 속도로 하는 방법이 커널 우회 경로다." },
   { from: "authentication-authorization-boundary", to: "bearer-token-possession-equals-authority", relation: "prerequisite", reason: "인증된 주체와 허가된 일을 나누는 구분 위에서 토큰이 무엇을 증명하지 않는지를 묻는다." },
-  { from: "bearer-token-possession-equals-authority", to: "dpop-proof-of-possession-per-request", relation: "prerequisite", reason: "소지자 토큰에 약점이 있기에 토큰을 키에 묶는 방법이 필요해진다." },
-  { from: "dpop-proof-of-possession-per-request", to: "dpop-proof-replay-defense", relation: "prerequisite", reason: "증명 한 장의 구성을 알아야 복사한 증명이 어디까지 통하는지 따질 수 있다." },
-  { from: "bearer-token-possession-equals-authority", to: "certificate-bound-access-token-mtls", relation: "prerequisite", reason: "같은 약점을 인증서로 푸는 다른 길이다." },
-  { from: "dpop-proof-of-possession-per-request", to: "sender-bound-token-choice-and-limits", relation: "contrasts", reason: "요청마다의 증명과 연결 단위의 증명은 비용과 한계에서 갈린다." },
-  { from: "certificate-bound-access-token-mtls", to: "sender-bound-token-choice-and-limits", relation: "contrasts", reason: "TLS 종료 지점과 인증서 운영이 선택을 가른다." },
+  { from: "bearer-token-possession-equals-authority", to: "dpop-proof-of-possession-per-request", relation: "prerequisite", reason: "토큰을 제시한 앱이 발급 당시의 키를 사용하는지 확인하려면 둘을 연결하는 방법이 필요하다." },
+  { from: "dpop-proof-of-possession-per-request", to: "dpop-proof-replay-defense", relation: "prerequisite", reason: "요청마다 보내는 증명의 구성을 살핀 뒤 이미 받은 증명을 구별할 방법을 알아본다." },
+  { from: "bearer-token-possession-equals-authority", to: "certificate-bound-access-token-mtls", relation: "prerequisite", reason: "요청마다 보내는 증명에 이어 연결을 맺을 때 확인하는 인증서를 살핀다." },
+  { from: "dpop-proof-of-possession-per-request", to: "sender-bound-token-choice-and-limits", relation: "contrasts", reason: "요청마다 증명을 확인하는 방법과 연결할 때 인증서를 확인하는 방법은 관리할 대상과 비용이 다르다." },
+  { from: "certificate-bound-access-token-mtls", to: "sender-bound-token-choice-and-limits", relation: "contrasts", reason: "TLS 연결이 끝나는 위치와 인증서 관리 방법이 선택에 영향을 준다." },
   { from: "world-model-five-meanings-map", to: "world-model-output-place", relation: "prerequisite", reason: "다섯 갈래가 출력으로 갈린다는 지도를 알아야 출력의 자리를 하나씩 읽을 수 있다." },
   { from: "world-model-output-place", to: "action-input-world-model-test", relation: "extends", reason: "출력이 같아 보여도 행동이 입력에 있는지는 별도 시험으로 가린다." },
   { from: "action-input-world-model-test", to: "closed-loop-vs-open-loop-prediction", relation: "extends", reason: "행동을 받는 모델이어도 틀린 예측을 누가 고치는지에 따라 오차가 다르게 쌓인다." },

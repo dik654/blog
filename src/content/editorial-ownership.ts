@@ -11389,74 +11389,74 @@ export const EDITORIAL_BOUNDARIES = {
     ],
   },
   "isms-access-control": {
-    title: "접근통제 글이 소유하는 범위",
+    title: "배송지 한 건을 조회할 때 확인하는 일",
     owns: [
-      "Identity·session·policy decision·enforcement·audit·revocation의 request path",
-      "직접·역할 grant와 조건·deny를 적용한 effective permission set",
-      "Network reachability 경계와 privileged DB session·entitlement reconciliation",
+      "본인 확인에서 접근 허용과 실제 처리, 기록과 권한 회수까지",
+      "개인과 역할에 준 권한에서 실제 허용되는 작업을 구하는 법",
+      "연결 가능한 서비스와 DB 작업 기록을 확인하고 권한을 대조하는 법",
     ],
     reuses: [
       {
-        label: "인증 factor와 account lifecycle",
+        label: "인증 수단과 계정 관리",
         href: "/cs/isms-aml/isms-auth-management",
       },
       {
-        label: "ISMS control-evidence chain",
+        label: "보호 조치와 운영 기록",
         href: "/cs/isms-aml/isms-overview#protection-measures",
       },
       {
-        label: "VASP DB·wallet trace 적용",
+        label: "가상자산사업자의 DB 조회와 지갑 사용 기록",
         href: "/cs/isms-aml/isms-practical-guide",
       },
     ],
     evidence: [
       {
         kind: "standard",
-        rule: "국내 최소 권한·기록 요구는 제2026-9호 고시에, zero-trust 설계는 별도 NIST 기술 reference에 귀속한다.",
+        rule: "최소 권한과 기록의 국내 기준은 제2026-9호 고시에서, 제로 트러스트의 설계 원칙은 미국 NIST의 기술 지침에서 확인한다.",
       },
       {
         kind: "primary-source",
-        rule: "KISA 2023.11 접근통제 해설은 2026-08-14 시행 법령·실제 위험평가와 함께 적용한다.",
+        rule: "KISA의 2023년 11월 안내서와 점검 시점의 법령, 조직의 위험 평가를 함께 확인한다.",
       },
       {
         kind: "project-claim",
-        rule: "VPN·동일 zone·RBAC role·접근제어 제품을 identity·업무 authorization·감사 효과의 보장으로 확대하지 않는다.",
+        rule: "접속 위치와 역할을 확인한 뒤에도 사용자의 신원과 작업 권한, 실제 접속 기록을 따로 대조한다.",
       },
     ],
   },
   "isms-auth-management": {
-    title: "인증·계정관리 글이 소유하는 범위",
+    title: "앨리스의 계정에서 확인할 세 가지",
     owns: [
-      "Authentication·authorization 경계와 factor 독립성·phishing resistance",
-      "Online rate limit와 offline password-hash 비용·migration·reset 경로",
-      "Joiner·mover·leaver에서 account·authenticator·token·grant를 회수하는 lifecycle",
+      "본인 확인과 작업 허용의 차이, 인증 요소의 독립성과 피싱 저항성",
+      "로그인 시도 횟수 제한과 비밀번호 보관, 저장 방식 변경과 재설정",
+      "입사와 부서 이동, 퇴사 때 계정과 인증 수단, 토큰과 권한을 관리하는 방법",
     ],
     reuses: [
       {
-        label: "Resource-action 권한과 JIT session",
+        label: "작업별 권한과 일시적인 관리자 접속",
         href: "/cs/isms-aml/isms-access-control",
       },
       {
-        label: "ISMS 위험·control evidence loop",
+        label: "위험을 줄인 조치와 운영 기록",
         href: "/cs/isms-aml/isms-overview",
       },
       {
-        label: "VASP crypto·wallet 적용",
+        label: "가상자산사업자의 지갑 승인",
         href: "/cs/isms-aml/isms-practical-guide#crypto-auth",
       },
     ],
     evidence: [
       {
         kind: "standard",
-        rule: "국내 계정·인증 최소선과 NIST SP 800-63B-4의 미국 기술 지침을 관할·적용 범위가 다른 근거로 분리한다.",
+        rule: "국내 법령이 정한 최소 기준과 미국 NIST SP 800-63B-4가 제시하는 기술 지침을 구분한다.",
       },
       {
         kind: "primary-source",
-        rule: "KISA password 심사 해설은 확인 시점 시행 규정·계정 위험·계약 의무와 함께 versioning한다.",
+        rule: "KISA의 비밀번호 심사 해설을 참고할 때는 점검 당시의 규정과 계약, 계정별 위험을 함께 기록한다.",
       },
       {
         kind: "project-claim",
-        rule: "MFA·biometric·OTP·주기 변경·hash algorithm 이름을 phishing resistance·권한 정당성·credential 전수회수로 확대하지 않는다.",
+        rule: "어떤 인증 수단을 쓰는지와 피싱을 막는지, 권한이 적절한지, 회수를 마쳤는지는 각각 확인한다.",
       },
     ],
   },

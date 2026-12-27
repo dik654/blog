@@ -1,3 +1,4 @@
+import { OPERATIONS_CHECK } from "./viz/sectionHeads.shorts";
 import { Link } from "react-router-dom";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import ShortExplainer from "@/components/viz/ShortExplainer";
@@ -29,7 +30,8 @@ export default function Limits() {
   return (
     <>
       <section id="mtls" data-teach-level="3" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">5. 인증서에 묶으면 요청마다 서명하지 않고 연결을 맺을 때 한 번 증명한다</h2>
+        <h2 className="mb-6 text-2xl font-bold">5. 상호 TLS는 연결을 맺을 때 앱의 인증서를 확인한다</h2>
+        <ShortExplainer spec={MTLS_BOUND_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             RFC 8705는 토큰을 클라이언트 인증서에 묶는다. 클라이언트가 인가 서버에 상호 TLS(mutual TLS, 서로 인증서를 내는 TLS)로 접속해 토큰을 받으면, 인가 서버는 토큰 안(또는 점검 응답)에 인증서의 SHA-256 지문을 cnf의 x5t#S256 값으로 넣는다. 이 지문은 인증서를 DER로 인코딩한 바이트의 해시다.
@@ -38,7 +40,6 @@ export default function Limits() {
             자원 서버는 같은 방식의 TLS 연결에서 클라이언트 인증서를 TLS 계층으로부터 받아 토큰의 지문과 비교하고, 다르면 401과 invalid_token을 돌려준다. 키를 가졌다는 증명은 TLS 핸드셰이크가 이미 끝냈으므로(클라이언트가 인증서와 그 개인키로 서명한 메시지를 보낸다) 요청마다 따로 서명할 일이 없다.
           </p>
         </div>
-        <ShortExplainer spec={MTLS_BOUND_SHORT} />
         <CalculationWalkthrough
           title="계산 장부 · 서명 검증이 몇 번 일어나는가"
           question="연결 하나로 요청 100건을 보낼 때 두 방식의 서명 검증 횟수는 얼마일까?"
@@ -62,7 +63,8 @@ export default function Limits() {
       </section>
 
       <section id="choosing" data-teach-level="4" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">6. 개인키가 새면 어느 쪽도 소용없고, 고르는 기준은 연결과 상태에 있다</h2>
+        <h2 className="mb-6 text-2xl font-bold">6. 키를 보호하고 운영할 방법까지 살핀다</h2>
+        <ShortExplainer spec={OPERATIONS_CHECK} />
         <div className={PROSE}>
           <p className="leading-7">
             두 방식의 공통 전제는 개인키를 지키는 것이다. 개인키까지 털리면 어느 쪽도 막지 못하며, DPoP 표준은 브라우저의 추출할 수 없는 키가 이 위험을 줄인다고 설명한다. 클라이언트 앱 안에서 도는 악성 코드(XSS)는 클라이언트가 접속 중일 때 올바른 증명을 만들 수 있으므로 이 표준의 범위 밖이고, 콘텐츠 보안 정책 같은 다른 방어가 필요하다.

@@ -1,3 +1,4 @@
+import { BEARER_RANGE } from "./viz/sectionHeads.shorts";
 import { Link } from "react-router-dom";
 import CalculationWalkthrough from "@/components/articles/calculation-walkthrough";
 import ContentBoundary from "@/components/articles/content-boundary";
@@ -12,7 +13,8 @@ export default function Opening() {
   return (
     <>
       <section id="overview" data-teach-level="S" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">1. 접근 토큰이 로그에 찍혔다. 폐기하기 전까지는 누가 써도 통한다</h2>
+        <h2 className="mb-6 text-2xl font-bold">1. 앱이 받은 접근 토큰은 무엇을 보여 줄까?</h2>
+        <ShortExplainer spec={BOUND_TOKEN_SHORT} />
         <div className={PROSE}>
           <p className="text-lg leading-8">
             API 서버의 접근 로그에 요청 머리가 통째로 남았고, 거기에 접근 토큰이 들어 있었다고 해 보자(설명용으로 구성한 가정 사례다). 토큰의 서명은 위조된 것이 아니고 유효 기간도 남았으니, 로그를 본 사람이 그 토큰을 그대로 내밀면 자원 서버는 요청을 통과시킨다.
@@ -24,7 +26,6 @@ export default function Opening() {
             OAuth 2.0의 접근 토큰이 요청에 실려 가는 문자열이라는 것은 안다고 가정한다. 사람 인증은 <Link to="/cs/isms-aml/isms-auth-management">인증·계정관리</Link>가, 에이전트가 도구를 호출할 때의 토큰 검사는 <Link to="/cs/ai/mcp-server-operations">MCP 서버 운영</Link>이 다루고, 여기서는 둘 사이에서 토큰 자체를 묶는 방법만 본다.
           </p>
         </div>
-        <ShortExplainer spec={BOUND_TOKEN_SHORT} />
         <div className={PROSE}>
           <p className="leading-7">
             그림의 핵심은 두 가지다. 소지자 토큰은 가진 쪽을 주인으로 보니 새면 끝이고, 묶는 토큰은 요청마다 개인키로 만든 증명을 요구하니 토큰만으로는 부족하다.
@@ -37,7 +38,8 @@ export default function Opening() {
       </section>
 
       <section id="bearer-weakness" data-teach-level="B" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">2. 서명은 위조를 막을 뿐, 지금 내민 쪽이 주인인지는 말해 주지 않는다</h2>
+        <h2 className="mb-6 text-2xl font-bold">2. 발급자의 서명으로 요청한 앱까지 확인할 수 있을까?</h2>
+        <ShortExplainer spec={BEARER_RANGE} />
         <div className={PROSE}>
           <p className="leading-7">
             RFC 6750의 정의에 따르면 소지자 토큰(bearer token)은 가진 쪽 누구나 다른 소지자와 같은 방식으로 쓸 수 있고, 쓸 때 암호 키를 가졌음을 증명하지 않아도 되는 토큰이다. 서명이 보증하는 것은 발급자가 이 토큰을 만들었다는 사실뿐이라, 요청을 보낸 쪽이 발급받은 쪽인지는 알 길이 없다.
