@@ -5947,7 +5947,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/tensorrt-llm-kv-cache-and-kernels": "70d44f7095e9f005",
   "gpu/nvidia-nca-aiio-study-guide": "45353cf1e821655f",
   "cloud/aws-clf-c02-fast-study": "5e3963d045d69bed",
-  "cloud/aws-developer-cloudops-paths": "228cdb223a79fead",
+  "cloud/aws-developer-cloudops-paths": "12c05805d0e23589",
   "cloud/aws-saa-c03-fast-study": "699dc7abac9344b9",
   "cloud/azure-ai200-fast-study": "c8701baeb943ac95",
   "cloud/azure-architect-devops-paths": "ae72344abb6e54ed",

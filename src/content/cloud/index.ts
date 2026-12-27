@@ -52,7 +52,7 @@ const cloud: Category = {
     {
       slug: "cloud-aws",
       name: "AWS Certification",
-      description: "CLF-C02·SAA-C03·DVA-C02·SOA-C03의 공식 범위와 선택 기준입니다.",
+      description: "CLF-C02·SAA-C03·DVA-C03·SOA-C03의 공식 범위와 선택 기준입니다.",
       icon: "🟧",
     },
     {

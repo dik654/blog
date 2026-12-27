@@ -29001,7 +29001,7 @@ export const EDITORIAL_BOUNDARIES = {
   "aws-developer-cloudops-paths": {
     title: "AWS Developer·CloudOps 경로 글이 소유하는 범위",
     owns: [
-      "AWS 서비스를 쓰는 코드와 이벤트·SDK·배포가 중심이면 DVA-C02, 실행 환경의 관측·용량·복구·망과 자동화가 중심이면 SOA-C03을 먼저 고릅니다.",
+      "AWS 서비스를 쓰는 코드와 이벤트·SDK·배포가 중심이면 DVA-C03, 실행 환경의 관측·용량·복구·망과 자동화가 중심이면 SOA-C03을 먼저 고릅니다.",
       "하루 10회 배포 중 1회 실패를 5분 안에 탐지하고 10분 안에 되돌립니다. 글 전체가 이 사례 하나를 같은 숫자로 끝까지 따라갑니다.",
     ],
     reuses: [

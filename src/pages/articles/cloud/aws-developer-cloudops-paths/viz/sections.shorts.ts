@@ -157,7 +157,7 @@ export const CDO_MEET_SHORT: ShortExplainerSpec = {
 const nmDva = N("dva", "DVA-C03", "새로 준비할 때", 0, 0, "accent");
 const nmSoa = N("soa", "SOA-C03", "CloudOps 시험", 1, 0, "accent");
 const nmDvaArea = N("dvaa", "개발·보안", "배포·문제 해결", 0, 1);
-const nmOld = N("old", "DVA-C02", "11월 30일까지", 0, 2, "muted");
+const nmOld = N("old", "DVA-C02", "11월 30일 종료", 0, 2, "muted");
 
 export const CDO_NAMES_SHORT: ShortExplainerSpec = {
   id: "cdo-names",
@@ -179,8 +179,8 @@ export const CDO_NAMES_SHORT: ShortExplainerSpec = {
       subtitle: "AI 도구 포함",
       diagram: { nodes: [nmDva, nmSoa, nmDvaArea, nmOld], edges: [go("dva", "dvaa")], highlight: ["dvaa", "old"] },
       takeaway: "**개발·보안**에서 문제 해결까지가 DVA의 범위다",
-      narration: "개발·보안, 시험과 배포, 문제 해결과 최적화를 다루고 AI 보조 개발 도구 사용도 포함한다. DVA-C02는 11월 30일까지 응시할 사람만 따로 확인한다.",
-      mentions: ["개발·보안", "DVA-C02", "11월 30일까지"],
+      narration: "개발·보안, 시험과 배포, 문제 해결과 최적화를 다루고 AI 보조 개발 도구 사용도 포함한다. 이전 코드 DVA-C02는 11월 30일이 마지막 응시일이었다.",
+      mentions: ["개발·보안", "DVA-C02", "11월 30일"],
     },
     {
       label: "운영",

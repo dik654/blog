@@ -29,7 +29,7 @@ export const certificationRoadmapData: CloudCertificationArticleData = {
       "실습 산출물이 큰 서비스일 필요는 없다. 구조도 한 장, 코드로 만든 자원, 비용 상한, 일부러 낸 장애와 복구 기록, 선택하지 않은 대안의 이유가 있으면 어떻게 판단했는지 보여 줄 수 있다.",
     ] },
     { id: "names", level: "3", title: "6. 기초·설계·운영 경로의 공식 이름", bridge: "맡을 결정은 먼저 살펴봤다. 이번에는 그 결정에 AWS와 Azure의 시험 이름을 붙인다.", paragraphs: [
-      "AWS의 기초 입구는 AWS Certified Cloud Practitioner(CLF-C02)다. 설계 쪽 첫 실무 신호는 Solutions Architect – Associate(SAA-C03)이고, 개발은 Developer – Associate(DVA-C02, 2026년 11월 30일까지 응시 가능하고 그 뒤는 DVA-C03), 운영은 CloudOps Engineer – Associate(SOA-C03)로 이어진다.",
+      "AWS의 기초 입구는 AWS Certified Cloud Practitioner(CLF-C02)다. 설계 쪽 첫 실무 신호는 Solutions Architect – Associate(SAA-C03)이고, 개발은 Developer – Associate(DVA-C03, 이전 코드 DVA-C02는 2026년 11월 30일이 마지막 응시일이었다), 운영은 CloudOps Engineer – Associate(SOA-C03)로 이어진다.",
       "Azure에서는 Azure Fundamentals(AZ-900)가 기초 입구, Azure Administrator(AZ-104)가 관리 실무다. AI 백엔드 개발은 AI-200으로, 설계는 AZ-104 자격과 AZ-305를 함께 요구하는 Solutions Architect Expert로, DevOps는 AZ-400으로 이어진다.",
     ] },
     { id: "mechanism", level: "4", title: "7. 공고에서 시험과 포트폴리오를 고르는 절차", bridge: "시험 이름과 역할이 이어졌다. 새 공고를 만나도 같은 선택을 되풀이할 수 있도록 절차로 만들어 두자.", paragraphs: [
@@ -63,7 +63,7 @@ export const certificationRoadmapData: CloudCertificationArticleData = {
   decision: { title: "첫 시험을 고르는 세 갈림길", question: "지금 지원하려는 직무에서 가장 자주 내릴 결정은 무엇일까?", options: [
     { signal: "클라우드 용어와 서비스 역할이 아직 낯설다.", choose: "CLF-C02 또는 AZ-900", why: "공통 개념과 공급자 전체 지도부터 만든다." },
     { signal: "네트워크·서버·권한을 구성하고 운영한다.", choose: "SAA-C03 또는 AZ-104", why: "구조 선택과 실제 관리 범위를 함께 묻는 시험이다." },
-    { signal: "코드 배포·파이프라인·관측이 주 업무다.", choose: "DVA-C02·SOA-C03 또는 AZ-400", why: "개발과 운영 가운데 실제로 맡을 쪽에 가까운 범위를 고른다." },
+    { signal: "코드 배포·파이프라인·관측이 주 업무다.", choose: "DVA-C03·SOA-C03 또는 AZ-400", why: "개발과 운영 가운데 실제로 맡을 쪽에 가까운 범위를 고른다." },
     { signal: "Azure에서 컨테이너·벡터 검색·메시징으로 AI 백엔드를 만든다.", choose: "AI-200", why: "AI 기능을 품은 백엔드의 개발·배포·보안·관측 생애를 함께 다룬다." },
   ] },
   terms: { title: "경로를 고를 때 쓰는 세 이름", items: [
@@ -79,16 +79,16 @@ export const certificationRoadmapData: CloudCertificationArticleData = {
     { code: "실습_2개 = 시험_핵심_결정을_재현하는_작은_시스템", note: "구축 하나, 장애·복구 하나를 넣는다." },
     { code: "매주_오답을_서비스명보다_판단_규칙으로_고친다()", note: "다른 문제를 풀거나 말로 설명할 때 다시 쓸 수 있게 적는다." },
   ], output: "시험 1개 + 실습 2개 + 4주 일정 + 오답 규칙", repeatUntil: "모의 문제에서 틀리는 영역이 줄고 구조도 없이도 실습을 설명할 수 있을 때까지 반복한다." },
-  examScope: { title: "이 경로에서 다루는 현행 시험", asOf: "2026년 10월 7일", domains: [
+  examScope: { title: "이 경로에서 다루는 현행 시험", asOf: "2026년 10월 7일 (DVA 시험 코드 전환은 2026년 12월 27일 확인)", domains: [
     { name: "AWS 기초·설계", weight: "CLF / SAA", focus: "CLF-C02로 지도를 만들고 SAA-C03으로 보안·복원력·성능·비용 선택을 연습한다." },
-    { name: "AWS 개발·운영", weight: "DVA / SOA", focus: "코드와 배포는 DVA-C02, 관측·복구·운영 자동화는 SOA-C03으로 나눈다." },
+    { name: "AWS 개발·운영", weight: "DVA / SOA", focus: "코드와 배포는 DVA-C03, 관측·복구·운영 자동화는 SOA-C03으로 나눈다. 이전 코드 DVA-C02는 2026년 11월 30일이 마지막 응시일이었다." },
     { name: "Azure 기초·관리", weight: "900 / 104", focus: "AZ-900으로 개념 지도를 잡은 뒤 AZ-104에서 권한·저장소·컴퓨팅·망·관측을 직접 구성한다." },
     { name: "Azure AI 개발", weight: "AI-200", focus: "컨테이너·벡터 데이터·메시징·Functions·비밀·분산 추적을 한 백엔드 경로로 구현한다." },
     { name: "Azure 설계·DevOps", weight: "305 / 400", focus: "AZ-305의 설계 판단과 AZ-400의 전달 파이프라인을 목표 직무에 맞춰 고른다." },
   ] },
   sources: [
     { source: "AWS Certification · Exam Guides", excerpt: "validates the ability to design solutions based on the AWS Well-Architected Framework", application: "시험을 서비스 이름 모음이 아니라 역할별 능력 검증으로 나누는 기준으로 삼는다.", citation: "AWS Certification Exam Guides", href: "https://docs.aws.amazon.com/aws-certification/latest/examguides/", note: "AWS가 현재 제공하는 시험 코드와 각 시험 가이드로 이어지는 공식 색인이다." },
-    { source: "Microsoft Learn · AI-200 study guide", excerpt: "Developing AI Cloud Solutions on Azure", application: "폐지된 AZ-204와 현행 AI-200을 구분하고 AI 백엔드 개발 범위를 현재 로드맵에 넣는다.", citation: "Microsoft Learn, Study guide for Exam AI-200", href: "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-200", note: "현행 AI-200의 대상 역할과 2026년 10월 7일 기준 컨테이너·데이터·서비스 연결·운영 영역을 밝힌 공식 가이드다." },
+    { source: "Microsoft Learn · AI-200 study guide", excerpt: "Developing AI Cloud Solutions on Azure", application: "폐지된 AZ-204와 현행 AI-200을 구분하고 AI 백엔드 개발 범위를 현재 로드맵에 넣는다.", citation: "Microsoft Learn, Study guide for Exam AI-200", href: "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-200", note: "현행 AI-200의 대상 역할과 2026년 10월 7일 기준 컨테이너·데이터·서비스 연결·운영 영역을 밝힌 공식 가이드다." },
   ],
   review: [
     "공고 20개를 먼저 세면 첫 시험을 더 빨리 고를 수 있는 이유는 무엇일까? (답: 1·4절)",

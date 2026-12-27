@@ -2,7 +2,7 @@ import SceneShell from "./SceneShell";
 
 /**
  * 본문 대응: #names(6절)와 #comparison(9절), #picture(4절).
- * AWS: CLF-C02 입구 → SAA-C03(설계)·DVA-C02(개발, 2026-11-30까지, 그 뒤 DVA-C03)·SOA-C03(운영).
+ * AWS: CLF-C02 입구 → SAA-C03(설계)·DVA-C03(개발, 이전 DVA-C02는 2026-11-30 마지막 응시)·SOA-C03(운영).
  * Azure: AZ-900 입구 → AZ-104(관리) / AI-200(AI 백엔드 개발) / AZ-104 자격 + AZ-305 = Solutions Architect Expert / AZ-400(DevOps, Expert 자격은 Associate 선행).
  * 9절: AZ-204는 2026년 10월 기준 폐지, AZ-305만으로는 Expert가 아님. 4절: 경험이 있으면 관리·설계 시험으로 바로 갈 수 있음.
  */
@@ -13,7 +13,7 @@ const SCENES = [
     label: "AWS: 입구 하나, 역할 세 갈래",
     summary: "CLF-C02 → SAA · DVA · SOA",
     focus: "aws",
-    note: "기초 입구인 CLF-C02를 지나면 맡을 결정에 따라 설계는 SAA-C03, 개발은 DVA-C02, 운영은 SOA-C03으로 갈린다. 점선은 ‘이어진다’는 뜻일 뿐 반드시 거쳐야 한다는 뜻은 아니어서, 4절처럼 서버·네트워크를 운영해 봤다면 입구를 건너뛰고 관리·설계 시험으로 바로 갈 수 있다.",
+    note: "기초 입구인 CLF-C02를 지나면 맡을 결정에 따라 설계는 SAA-C03, 개발은 DVA-C03, 운영은 SOA-C03으로 갈린다. 점선은 ‘이어진다’는 뜻일 뿐 반드시 거쳐야 한다는 뜻은 아니어서, 4절처럼 서버·네트워크를 운영해 봤다면 입구를 건너뛰고 관리·설계 시험으로 바로 갈 수 있다.",
   },
   {
     label: "Azure: 입구 하나, 역할 네 갈래",
@@ -31,7 +31,7 @@ const SCENES = [
     label: "날짜에 따라 바뀌는 칸",
     summary: "DVA-C02 → DVA-C03 · AZ-204 폐지",
     focus: "dates",
-    note: "DVA-C02는 2026년 11월 30일까지 응시할 수 있고 그 뒤는 DVA-C03이다. AZ-204는 2026년 10월 기준으로 이미 폐지됐는데, AI-200은 그 이름만 바꾼 시험이 아니라 컨테이너·벡터 데이터·메시징·보안·관측을 잇는 AI 백엔드 범위다. 접수 전에 시험 코드와 변경 날짜를 다시 확인해야 한다.",
+    note: "DVA-C02는 2026년 11월 30일이 마지막 응시일이었고 현행 코드는 DVA-C03이다. AZ-204는 2026년 10월 기준으로 이미 폐지됐는데, AI-200은 그 이름만 바꾼 시험이 아니라 컨테이너·벡터 데이터·메시징·보안·관측을 잇는 AI 백엔드 범위다. 접수 전에 시험 코드와 변경 날짜를 다시 확인해야 한다.",
   },
 ] as const satisfies readonly { label: string; summary: string; focus: Focus; note: string }[];
 
@@ -76,7 +76,7 @@ export default function ExamPathViz() {
     <SceneShell
       eyebrow="시험 경로 지도"
       title="기초 입구에서 역할별 시험으로 갈라지는 길"
-      description="6절과 9절의 시험 이름을 맡을 결정(설계·개발·운영)에 붙인 지도다. 2026년 10월 기준이며, 응시 가능 날짜와 시험 코드는 바뀔 수 있다."
+      description="6절과 9절의 시험 이름을 맡을 결정(설계·개발·운영)에 붙인 지도다. 2026년 10월 기준이고 DVA 시험 코드 전환은 2026년 12월 27일에 다시 확인했다. 응시 가능 날짜와 시험 코드는 바뀔 수 있다."
       ariaLabel="AWS와 Azure의 기초 시험에서 역할별 시험으로 이어지는 경로, 선행 자격과 날짜 변경"
       scenes={SCENES}
       render={(active) => {
@@ -99,10 +99,10 @@ export default function ExamPathViz() {
                 <Exam role="설계" code="SAA-C03" lit={focus === "aws"} />
                 <Exam
                   role="개발"
-                  code={dates ? "DVA-C02 → C03" : "DVA-C02"}
+                  code={dates ? "DVA-C02 → C03" : "DVA-C03"}
                   lit={aws}
                   tone={dates ? "warn" : "base"}
-                  extra={dates ? "2026-11-30까지 C02, 그 뒤 C03" : undefined}
+                  extra={dates ? "C02는 2026-11-30 종료" : undefined}
                 />
                 <Exam role="운영" code="SOA-C03" lit={focus === "aws"} />
               </div>

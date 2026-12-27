@@ -265682,7 +265682,7 @@ export const ARTICLE_LEARNING: Readonly<
       "하루 10회 배포 중 1회 실패를 5분 안에 탐지하고 10분 안에 되돌린다.",
     recursiveTeaching: true,
     coreIdea:
-      "AWS 서비스를 쓰는 코드와 이벤트·SDK·배포가 중심이면 DVA-C02, 실행 환경의 관측·용량·복구·망과 자동화가 중심이면 SOA-C03을 먼저 고른다.",
+      "AWS 서비스를 쓰는 코드와 이벤트·SDK·배포가 중심이면 DVA-C03, 실행 환경의 관측·용량·복구·망과 자동화가 중심이면 SOA-C03을 먼저 고른다.",
     assumedKnowledge: [
       {
         id: "cloud-observability-iac-loop",
@@ -266803,7 +266803,7 @@ export const ARTICLE_LEARNING: Readonly<
       { level: "basic", question: "분당 요청 100건을 캐시 60건과 벡터 조회 40건으로 나눈 뒤 갱신 5건을 큐로 보내는 경로를 다시 써 보자.", answerChecklist: ["100=60+40 장부", "갱신 5건은 40건 중 비동기 경로", "각 수의 단위와 설명용 가정"], requiredConcepts: ["azure-ai200-backend-request-path"], sectionId: "case" },
       { level: "basic", question: "Azure AI-200 backend request path가 필요한 이유를 사례로 설명해 보자.", answerChecklist: ["실행·자료·메시징·보안 연결", "캐시 miss와 긴 작업 분리"], requiredConcepts: ["azure-ai200-backend-request-path"], sectionId: "names" },
       { level: "basic", question: "Azure AI-200 operability loop는 요청 경로의 결과를 어떻게 이어받을까?", answerChecklist: ["trace ID로 구간 연결", "최소 수정", "같은 100건 재검증"], requiredConcepts: ["azure-ai200-backend-request-path", "azure-ai200-operability-loop"], sectionId: "mechanism" },
-      { level: "basic", question: "AI-200 공식 가이드가 직접 뒷받침하는 시험 영역과 선수 능력은 무엇일까?", answerChecklist: ["컨테이너 20~25%", "데이터 25~30%", "서비스 연결 20~25%", "보안·관측·문제 해결 20~25%"], requiredConcepts: ["azure-ai200-backend-request-path"], sectionId: "source" },
+      { level: "basic", question: "AI-200 공식 가이드가 직접 뒷받침하는 시험 영역과 선수 능력은 무엇일까?", answerChecklist: ["컨테이너 20~25%", "데이터 30~35%", "서비스 연결 20~25%", "보안·관측·문제 해결 20~25%"], requiredConcepts: ["azure-ai200-backend-request-path"], sectionId: "source" },
       { level: "basic", question: "AI-200과 폐지된 AZ-204를 같은 시험으로 보면 안 되는 이유는 무엇일까?", answerChecklist: ["AZ-204 폐지", "AI-200의 AI 백엔드 범위", "겹치는 기술과 다른 자격 상태"], requiredConcepts: ["azure-ai200-backend-request-path"], sectionId: "comparison" },
       { level: "basic", question: "운영 가능성 고리의 적용 경계를 한 가지 꼽는다면?", answerChecklist: ["관측만으로 복구 절차가 생기지 않음", "비용·개인정보·표본 추출 경계"], requiredConcepts: ["azure-ai200-operability-loop"], sectionId: "limits" },
       { level: "advanced", question: "요청이 분당 1천 건으로 늘면서 캐시 적중률이 30%로 내려갔다면 데이터 경로와 비용 관측을 어떻게 다시 설계할까?", answerChecklist: ["캐시 300건과 miss 700건", "벡터 저장소 병목", "확장·인덱스·RU 또는 연결 수", "비용·지연 측정"], requiredConcepts: ["azure-ai200-backend-request-path", "azure-ai200-operability-loop"], sectionId: "mechanism" },

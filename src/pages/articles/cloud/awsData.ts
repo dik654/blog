@@ -207,7 +207,7 @@ export const awsDeveloperCloudOpsData: CloudCertificationArticleData = {
       "자동 배포도 잘못된 설정을 빠르게 퍼뜨릴 수 있기는 마찬가지다. 작은 비율에 먼저 배포하고, 사용자 지표가 나빠지면 중단하며, 이전 산출물과 설정으로 돌아갈 경로를 둔다.",
     ] },
     { id: "names", level: "3", title: "6. 개발·배포·관측·복구에 시험 이름 붙이기", bridge: "공통 실패 처리를 봤다. 이번에는 두 시험의 공식 영역을 역할에 붙인다.", paragraphs: [
-      "새로 준비한다면 DVA-C03을 기준으로 본다. AWS 서비스를 이용한 개발, 보안, 시험과 배포, 문제 해결과 최적화를 다루는 시험이고 AI 보조 개발 도구 사용도 포함한다. 기존 범위를 따로 확인할 사람은 2026년 11월 30일까지 DVA-C02를 응시하는 경우뿐이다.",
+      "새로 준비한다면 DVA-C03을 기준으로 본다. AWS 서비스를 이용한 개발, 보안, 시험과 배포, 문제 해결과 최적화를 다루는 시험이고 AI 보조 개발 도구 사용도 포함한다. 이전 코드 DVA-C02는 2026년 11월 30일이 마지막 응시일이었다.",
       "SOA-C03의 현행 명칭은 AWS Certified CloudOps Engineer – Associate다. 관측·분석·개선, 신뢰성과 연속성, 배포·프로비저닝·자동화, 보안·규정, 네트워크와 콘텐츠 전달을 운영자 관점에서 다룬다.",
     ] },
     { id: "mechanism", level: "4", title: "7. 업무 기록으로 둘 중 하나 고르기", bridge: "공식 범위를 붙였으니, 최근 한 달의 작업을 시험 선택으로 바꾸는 절차를 만들어 보자.", paragraphs: [
@@ -263,7 +263,7 @@ export const awsDeveloperCloudOpsData: CloudCertificationArticleData = {
   ] },
   currentNotice: {
     label: "2026년 시험 버전·언어 일정",
-    body: "DVA-C03 등록은 2026년 10월 27일 열렸고 실제 시험 제공은 12월 1일 시작한다. DVA-C02는 11월 30일이 마지막 응시일이다. 새로 시작한다면 DVA-C03 가이드를 기준으로 하고, 이미 C02를 준비했다면 남은 일정과 변경 비교표를 확인한다. 한국어 SOA-C03 시험은 2026년 11월 19일 이후 폐지되므로 이후 응시자는 영어 준비 시간을 따로 잡아야 한다.",
+    body: "DVA-C03 등록은 2026년 10월 27일 열렸고 실제 시험 제공 시작일은 12월 1일이다. DVA-C02는 11월 30일이 마지막 응시일이었다. 새로 시작한다면 DVA-C03 가이드를 기준으로 하고, C02 자료로 공부해 왔다면 변경 비교표로 달라진 범위를 확인한다. 한국어 SOA-C03 시험은 2026년 11월 19일 이후 폐지되므로 이후 응시자는 영어 준비 시간을 따로 잡아야 한다.",
     href: "https://aws.amazon.com/blogs/training-and-certification/register-now-updated-developer-associate-and-solutions-architect-professional-exams/",
     linkLabel: "AWS의 DVA-C03 전환·한국어 시험 안내 확인",
   },

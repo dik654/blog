@@ -853,7 +853,7 @@ export const cloudArticles: Article[] = [
   },
   {
     slug: "aws-developer-cloudops-paths",
-    title: "AWS DVA-C02와 SOA-C03: 개발과 CloudOps 경로를 가른다",
+    title: "AWS DVA-C03과 SOA-C03: 개발과 CloudOps 경로를 가른다",
     subcategory: "cloud-aws",
     sections,
     component: () => import("@/pages/articles/cloud/aws-developer-cloudops-paths"),

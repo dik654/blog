@@ -66,7 +66,7 @@ export const CATEGORY_READING_PATHS: Readonly<
       {
         eyebrow: "07 · AWS",
         title: "기초에서 설계·개발·CloudOps로",
-        description: "CLF-C02 뒤 SAA-C03 또는 DVA-C02·SOA-C03을 목표 직무에 맞춰 고릅니다.",
+        description: "CLF-C02 뒤 SAA-C03 또는 DVA-C03·SOA-C03을 목표 직무에 맞춰 고릅니다.",
         subcategories: ["cloud-aws"],
       },
       {
