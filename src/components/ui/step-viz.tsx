@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 
 export type StepDef = string | { label: string; tabLabel?: string; body?: ReactNode };
@@ -11,9 +11,25 @@ interface Props {
 export default function StepViz({ steps, children }: Props) {
   const [step, setStep] = useState(0);
   const reducedMotion = useReducedMotion();
-  const cur = steps[step];
-  const label = typeof cur === "string" ? cur : cur.label;
-  const body = typeof cur === "string" ? undefined : cur.body;
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [stageHeight, setStageHeight] = useState(0);
+
+  // 장면이 바뀔 때 버튼이 오르내리지 않도록, 같은 너비에서 본 가장 큰 그림 높이를 유지한다.
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage || typeof ResizeObserver === "undefined") return;
+    let width = stage.offsetWidth;
+    const observer = new ResizeObserver(() => {
+      if (stage.offsetWidth !== width) {
+        width = stage.offsetWidth;
+        setStageHeight(0);
+        return;
+      }
+      setStageHeight((height) => Math.max(height, stage.offsetHeight));
+    });
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <div
@@ -107,6 +123,7 @@ export default function StepViz({ steps, children }: Props) {
           })}
         </div>
       </div>
+      <div ref={stageRef} data-viz-live-only className="flex min-w-0 flex-col" style={{ minHeight: stageHeight || undefined }}>
       <AnimatePresence mode="wait">
         <motion.div
           data-viz-live-only
@@ -116,40 +133,42 @@ export default function StepViz({ steps, children }: Props) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: reducedMotion ? 0 : 0.2 }}
-          className="relative flex min-h-[220px] min-w-0 items-center justify-center overflow-hidden bg-background p-4 sm:min-h-[290px] sm:overflow-x-auto sm:p-8 [&_svg]:relative [&_svg]:z-[1] [&_svg]:block [&_svg]:h-auto [&_svg]:w-full [&_svg]:min-w-0 [&_svg]:max-w-full sm:[&_svg]:w-auto [&_svg_line]:[stroke-linecap:round] [&_svg_path]:[stroke-linecap:round] [&_svg_path]:[stroke-linejoin:round]"
+          className="relative flex min-h-[220px] min-w-0 flex-1 items-center justify-center overflow-hidden bg-background p-4 sm:min-h-[290px] sm:overflow-x-auto sm:p-8 [&_svg]:relative [&_svg]:z-[1] [&_svg]:block [&_svg]:h-auto [&_svg]:w-full [&_svg]:min-w-0 [&_svg]:max-w-full sm:[&_svg]:w-auto [&_svg_line]:[stroke-linecap:round] [&_svg_path]:[stroke-linecap:round] [&_svg_path]:[stroke-linejoin:round]"
         >
           <div className="relative z-[1] flex w-full min-w-0 max-w-full items-center justify-center p-1 sm:min-w-full sm:p-2">
             {children(step)}
           </div>
         </motion.div>
       </AnimatePresence>
-      <AnimatePresence mode="wait">
-        <motion.div
-          data-viz-live-only
-          key={`text-${step}`}
-          initial={{ opacity: 0, y: 4 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -4 }}
-          transition={{ duration: reducedMotion ? 0 : 0.2 }}
-          className="border-t border-border/60 bg-muted/15 px-4 py-4 sm:px-6"
-        >
-          <div className="flex items-start gap-3">
-            <span className="mt-0.5 border-r border-primary/30 pr-3 text-[10px] font-bold text-primary">
-              STEP {String(step + 1).padStart(2, "0")}
-            </span>
-            <div className="min-w-0 flex-1">
-              <p className="text-sm font-semibold leading-6 text-foreground">
-                {label}
-              </p>
-              {body && (
-                <p className="mt-1 whitespace-pre-line text-xs leading-5 text-muted-foreground">
-                  {body}
-                </p>
-              )}
-            </div>
-          </div>
-        </motion.div>
-      </AnimatePresence>
+      </div>
+      {/* 모든 단계의 설명을 한 칸에 겹쳐 두어 칸 높이를 가장 긴 설명에 맞춘다. */}
+      <div data-viz-live-only className="grid border-t border-border/60 bg-muted/15 px-4 py-4 sm:px-6">
+        {steps.map((item, index) => {
+          const itemLabel = typeof item === "string" ? item : item.label;
+          const itemBody = typeof item === "string" ? undefined : item.body;
+          const isActive = index === step;
+          return (
+            <motion.div
+              key={`${index}-${itemLabel}`}
+              aria-hidden={isActive ? undefined : true}
+              initial={false}
+              animate={{ opacity: isActive ? 1 : 0 }}
+              transition={{ duration: reducedMotion ? 0 : 0.2 }}
+              className={`col-start-1 row-start-1 flex min-w-0 items-start gap-3 ${isActive ? "" : "invisible"}`}
+            >
+              <span className="mt-0.5 border-r border-primary/30 pr-3 text-[10px] font-bold text-primary">
+                STEP {String(index + 1).padStart(2, "0")}
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-semibold leading-6 text-foreground">{itemLabel}</p>
+                {itemBody && (
+                  <p className="mt-1 whitespace-pre-line text-xs leading-5 text-muted-foreground">{itemBody}</p>
+                )}
+              </div>
+            </motion.div>
+          );
+        })}
+      </div>
       <div
         data-viz-live-only
         data-step-viz-mobile-controls

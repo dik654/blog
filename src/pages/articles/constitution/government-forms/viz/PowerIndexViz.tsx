@@ -84,7 +84,7 @@ function MobilePowerDiagram({ step }: { step: number }) {
   }
   if (step === 2) {
     return (
-      <svg className="block sm:!hidden" viewBox="0 0 360 350" role="img" aria-label="모바일에서 Banzhaf 투표력을 정규화하는 과정">
+      <svg className="block sm:!hidden" viewBox="0 0 360 360" role="img" aria-label="모바일에서 Banzhaf 투표력을 정규화하는 과정">
         <text x="180" y="18" textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor">결정적 횟수 2 ÷ 전체 횟수 6</text>
         {NAMES.map((name, index) => {
           const y = 52 + index * 66;
@@ -104,7 +104,7 @@ function MobilePowerDiagram({ step }: { step: number }) {
     );
   }
   return (
-    <svg className="block sm:!hidden" viewBox="0 0 360 350" role="img" aria-label="모바일에서 의석과 과반선을 비교하는 도식">
+    <svg className="block sm:!hidden" viewBox="0 0 360 360" role="img" aria-label="모바일에서 의석과 과반선을 비교하는 도식">
       <text x="180" y="18" textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor">300석 의회 · 통과 정족수 151석</text>
       {seats.map((seat, index) => {
         const y = 48 + index * 54;
