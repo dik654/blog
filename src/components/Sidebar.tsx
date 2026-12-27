@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { domains } from "@/content";
+import { domainHref } from "@/lib/routes";
 import CategoryItem from "./sidebar/CategoryItem";
 
 export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
@@ -42,7 +43,7 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <div
       ref={scrollRef}
-      className="h-full overflow-y-auto bg-gradient-to-b from-background to-muted/[0.08]"
+      className="h-full overflow-y-auto bg-background"
       onClickCapture={(event) => {
         if (
           onNavigate &&
@@ -65,7 +66,15 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
         {domains.map((domain) => (
           <section key={domain.slug} className="mb-1">
             <h2 className="px-3 pb-1 pt-3 text-[10px] font-black uppercase tracking-[0.12em] text-muted-foreground/70">
-              {domain.name}
+              {onNavigate ? (
+                <Link
+                  to={domainHref(domain.slug)}
+                  className="flex min-h-11 items-center justify-between text-sm font-bold tracking-normal text-foreground hover:underline"
+                >
+                  {domain.name} 전체
+                  <span aria-hidden="true">→</span>
+                </Link>
+              ) : domain.name}
             </h2>
             {domain.categories.map((cat) => (
               <CategoryItem

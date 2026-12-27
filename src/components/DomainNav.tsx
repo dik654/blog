@@ -31,7 +31,7 @@ export default function DomainNav() {
   }, [openDomain]);
 
   return (
-    <nav ref={navRef} className="hidden gap-1 md:flex">
+    <nav ref={navRef} className="hidden gap-1 lg:flex">
       {domains.map((domain) => {
         const isActive =
           location.pathname === domainHref(domain.slug) ||
@@ -78,7 +78,7 @@ export default function DomainNav() {
             </button>
 
             {isOpen && (
-              <div className="absolute left-0 top-full z-50 mt-1 w-60 rounded-xl border bg-background p-1.5 shadow-lg">
+              <div className="absolute left-0 top-full z-50 mt-1 max-h-[calc(100svh-4rem)] w-60 overflow-y-auto overscroll-contain rounded-xl border bg-background p-1.5 shadow-sm">
                 <p className="px-2.5 py-1.5 text-[11px] leading-5 text-muted-foreground">
                   {domain.description}
                 </p>

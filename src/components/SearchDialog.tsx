@@ -158,7 +158,7 @@ export default function SearchDialog() {
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full mt-2 w-[400px] rounded-lg border bg-background shadow-lg">
+        <div className="absolute right-0 top-full mt-2 w-[400px] max-w-[calc(100vw-2rem)] rounded-lg border bg-background shadow-sm">
           <div className="flex items-center gap-2 border-b px-3">
             <Search className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
             <input
@@ -170,12 +170,13 @@ export default function SearchDialog() {
               }}
               onKeyDown={onKeyDown}
               placeholder="아티클 제목이나 섹션으로 검색..."
-              className="flex-1 bg-transparent py-2.5 text-sm outline-none placeholder:text-muted-foreground"
+              aria-label="아티클 제목이나 섹션 검색"
+              className="min-w-0 flex-1 bg-transparent py-2.5 text-base sm:text-sm outline-none placeholder:text-muted-foreground"
             />
           </div>
 
           {query.trim() && (
-            <div ref={listRef} className="max-h-72 overflow-y-auto p-1.5">
+            <div ref={listRef} className="max-h-[min(18rem,calc(100svh-7rem))] overflow-y-auto overscroll-contain p-1.5">
               {results.length === 0 && (
                 <p className="py-4 text-center text-sm text-muted-foreground">
                   결과 없음
@@ -186,7 +187,7 @@ export default function SearchDialog() {
                   key={`${r.category.slug}/${r.article.slug}`}
                   to={articleHref(r.category.slug, r.article.slug)}
                   onClick={close}
-                  className={`flex flex-col gap-0.5 rounded-md px-3 py-2 text-sm transition-colors ${
+                  className={`flex flex-col gap-0.5 rounded-md px-3 py-2 text-sm [overflow-wrap:anywhere] transition-colors ${
                     i === selectedIdx ? "bg-accent" : "hover:bg-accent/50"
                   }`}
                   onMouseEnter={() => setSelectedIdx(i)}
