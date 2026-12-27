@@ -392,10 +392,10 @@ async function copyText(text: string) {
  * 대화에서 "이 장면을 더 쉽게 그려줘"처럼 장면을 바로 지목할 수 있게 합니다.
  * "복사됨"은 칩 아래에 겹쳐 띄우므로 칩 폭과 카드 높이가 변하지 않습니다.
  */
-function SceneRefChip({ refCode, copyLine, reserveDigits }: {
+function SceneRefChip({ refCode, copyLine, children }: {
   refCode: string;
   copyLine: string;
-  reserveDigits: number;
+  children: ReactNode;
 }) {
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
   const timer = useRef<number | undefined>(undefined);
@@ -419,10 +419,9 @@ function SceneRefChip({ refCode, copyLine, reserveDigits }: {
         style={{
           borderColor: "#1e293b",
           color: COLOR.muted,
-          paddingInline: `calc(0.5rem + ${reserveDigits / 2}ch)`,
         }}
       >
-        {refCode}
+        {children}
       </button>
       <span
         role="status"
@@ -528,8 +527,13 @@ export default function ShortExplainer({
 
   const animate = inView && !reducedMotion && !prefersReduced;
   const refCode = shortSceneRef(spec.id, active);
-  // 9→10처럼 자릿수가 늘어도 장면 번호와 참조 코드가 읽기 버튼을 다음 줄로 밀지 않게 한다.
-  const reserveDigits = String(spec.scenes.length).length - String(active + 1).length;
+  // Linux에서 같은 자릿수인 1과 2도 폭이 달라질 수 있다. 두 곳에서 쓸 번호의 폭을
+  // 마지막 번호의 자릿수로 고정해 1→2와 9→10 모두에서 도구 줄이 접히지 않게 한다.
+  const ordinal = (
+    <span className="inline-block text-right font-mono" style={{ width: `${String(spec.scenes.length).length}ch` }}>
+      {active + 1}
+    </span>
+  );
   const labels = spec.scenes.map((s) => s.label);
   const legendKinds = new Set<ShortPulseKind>(spec.scenes.flatMap((s) => (s.diagram.pulses ?? []).map((p) => p.kind)));
   const hasZoom = showZoomPath && spec.scenes.some((s) => s.diagram.zoom);
@@ -563,9 +567,11 @@ export default function ShortExplainer({
         </span>
       )}
       <div className="ml-auto flex shrink-0 items-center gap-1.5">
-        <SceneRefChip refCode={refCode} reserveDigits={reserveDigits} copyLine={`[쇼츠 ${refCode}] ${spec.scenes[active].title}`} />
-        <span data-se-text="small" className="text-[14px] tabular-nums" style={{ color: COLOR.faint, paddingInlineStart: `${reserveDigits}ch` }}>
-          {active + 1}/{spec.scenes.length}
+        <SceneRefChip refCode={refCode} copyLine={`[쇼츠 ${refCode}] ${spec.scenes[active].title}`}>
+          {refCode.slice(0, refCode.lastIndexOf("-") + 1)}{ordinal}
+        </SceneRefChip>
+        <span data-scene-count data-se-text="small" className="whitespace-nowrap text-[14px] tabular-nums" style={{ color: COLOR.faint }}>
+          {ordinal}/{spec.scenes.length}
         </span>
       </div>
     </div>

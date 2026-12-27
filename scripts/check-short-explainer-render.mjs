@@ -213,8 +213,23 @@ for (const width of WIDTHS) {
         const c = ctrl.getBoundingClientRect();
         // 글 머리 큰 그림은 "절로 내려가기" 줄까지 포함한 덩어리 높이도 고정이어야 한다.
         const head = el.closest("[data-article-big-picture]")?.getBoundingClientRect().height ?? 0;
-        return { h: canvas.height, cx: c.left - canvas.left, cy: c.top - canvas.top, head };
+        const chip = el.querySelector("button[data-scene-ref]");
+        const counter = el.querySelector("[data-scene-count]");
+        return {
+          h: canvas.height, cx: c.left - canvas.left, cy: c.top - canvas.top, head,
+          chip: chip.getBoundingClientRect().width, counter: counter.getBoundingClientRect().width,
+          code: chip.textContent.trim(), position: counter.textContent.trim(),
+        };
       });
+    const checkOrdinal = (m, index, baseline) => {
+      if (m.code !== `S-${id}-${index + 1}` || m.position !== `${index + 1}/${count}`) {
+        issues.push(`${id} 장면 ${index + 1}: 표시한 참조 코드 또는 쪽수가 다릅니다(${m.code}, ${m.position})`);
+      }
+      // 지금은 한 줄에 들어가도 이 폭이 달라지면 다른 화면에서 버튼이 아래로 밀린다.
+      if (Math.abs(m.chip - baseline.chip) > 0.5 || Math.abs(m.counter - baseline.counter) > 0.5) {
+        issues.push(`${id} 장면 ${index + 1}: 참조 버튼 또는 쪽수 폭이 달라집니다(${baseline.chip}→${m.chip}, ${baseline.counter}→${m.counter})`);
+      }
+    };
     const goTo = async (index) => {
       if (width >= 640) {
         await fig.$$eval("[data-viz-desktop-controls] button[aria-pressed]", (bs, i) => bs[i].click(), index);
@@ -239,9 +254,11 @@ for (const width of WIDTHS) {
     };
     await goTo(0);
     const first = await measure();
+    checkOrdinal(first, 0, first);
     for (let index = 1; index < count; index++) {
       await goTo(index);
       const m = await measure();
+      checkOrdinal(m, index, first);
       if (Math.abs(m.h - first.h) > STABLE_PX || Math.abs(m.cx - first.cx) > STABLE_PX || Math.abs(m.cy - first.cy) > STABLE_PX || Math.abs(m.head - first.head) > STABLE_PX) {
         issues.push(`${id} 장면 ${index + 1}: 카드 높이·버튼 위치가 움직입니다(높이 ${first.h.toFixed(1)}→${m.h.toFixed(1)}, 버튼 ${first.cy.toFixed(1)}→${m.cy.toFixed(1)}, 글 머리 덩어리 ${first.head.toFixed(1)}→${m.head.toFixed(1)})`);
       }
@@ -253,6 +270,7 @@ for (const width of WIDTHS) {
     await chip.click();
     await page.waitForTimeout(120);
     const after = await measure();
+    checkOrdinal(after, count - 1, first);
     const status = await fig.evaluate((el) => el.querySelector("button[data-scene-ref] + [role=status]")?.textContent ?? "");
     if (status !== "복사됨") issues.push(`${id}: 참조 코드를 눌러도 "복사됨"이 뜨지 않습니다("${status}")`);
     const clip = await page.evaluate(() => navigator.clipboard.readText().catch(() => ""));
