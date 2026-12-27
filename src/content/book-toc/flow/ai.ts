@@ -1,3 +1,4 @@
+import { THEORY_BRANCHES_FLOW_SHORT } from "./ai/part-theory-branches.shorts.ts";
 import { flowKey, type BookFlowEntry, type FlowScene } from "./types.ts";
 import { AI_BOOK_FLOW_SHORT } from "./ai/book.shorts.ts";
 import { INFERENCE_VOLUME_FLOW_SHORT } from "./ai/volume-inference.shorts.ts";
@@ -151,6 +152,12 @@ const entries: readonly BookFlowEntry[] = [
     id: "theory",
     spec: THEORY_VOLUME_FLOW_SHORT,
     scenes: targets(null, "theory-what", "theory-why", "theory-transformer", "theory-training", "theory-extend", "theory-branches"),
+  },
+  {
+    layer: "part",
+    id: "theory-branches",
+    spec: THEORY_BRANCHES_FLOW_SHORT,
+    scenes: targets(null, "recurrent-models", "autoencoders", "signal-math", "generative-basics", "gan", "diffusion", "image-model-adaptation", "vision", "scene-3d", "world-models", "robot-action", "time-series"),
   },
   {
     layer: "part",
