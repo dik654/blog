@@ -1,3 +1,4 @@
+import { ISMS_AML_BOOK_FLOW } from "./isms-aml.ts";
 import { SAAS_BOOK_FLOW } from "./saas.ts";
 import { AI_BOOK_FLOW } from "./ai.ts";
 import { CLOUD_BOOK_FLOW } from "./cloud.ts";
@@ -27,6 +28,7 @@ export const BOOK_FLOWS: Readonly<Record<string, Readonly<Record<string, BookFlo
   markets: FINANCE_BOOK_FLOW,
   p2p: P2P_BOOK_FLOW,
   saas: SAAS_BOOK_FLOW,
+  "isms-aml": ISMS_AML_BOOK_FLOW,
 };
 
 export function getBookFlow(category: string, layer: FlowLayer, id: string): BookFlowEntry | undefined {
