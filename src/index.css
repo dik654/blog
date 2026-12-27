@@ -870,3 +870,30 @@ figure[data-viz="modern"][data-viz-document-flow="true"]:has([data-viz-controls]
     font-weight: 700;
   }
 }
+/* 320px 화면에서도 288px 그림의 15px 제목과 14px 설명을 원래 크기로 읽는다. */
+@media (width < 360px) {
+  #root main figure[data-viz="short-explainer"] {
+    --short-inline-extra: clamp(0px, 156px - 50%, 14px);
+    max-width: none;
+    width: calc(100% + 2 * var(--short-inline-extra));
+    margin-inline: calc(-1 * var(--short-inline-extra));
+  }
+  #root main figure[data-viz="short-explainer"] > [data-viz-canvas] {
+    padding-inline: 0;
+  }
+  #root main figure[data-viz="short-explainer"] [data-viz-live-only] {
+    padding-inline: 8px;
+  }
+}
+
+/* 연결된 권을 소개하는 분류에서는 제목 옆에 목차 링크를 두어 첫 그림이 보이게 한다. */
+@media (width < 400px) {
+  #root main div:has(+ [data-related-book]) {
+    margin-bottom: 0.75rem;
+  }
+  #root main [data-related-book] > div:first-child {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 0.5rem;
+  }
+}

@@ -18,5 +18,6 @@ const BY_DOMAIN: Record<DomainSlug, Legend> = {
 export function pulseLegend(category?: string): Legend {
   if (category === "isms-aml") return { request: "확인 순서", payload: "대조할 기록" };
   if (category === "p2p") return { request: "요청", payload: "받은 조각" };
+  if (category === "blockchain") return { request: "읽는 순서", payload: "확인할 값" };
   return BY_DOMAIN[(category ? CATEGORY_DOMAIN[category] : undefined) ?? "cs"];
 }

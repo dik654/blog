@@ -9,6 +9,7 @@ import { POLITICS_BOOK } from "./politics";
 import { LAW_BOOK } from "./law";
 import { ECONOMICS_BOOK } from "./economics";
 import { GPU_BOOK } from "./gpu";
+import { BLOCKCHAIN_BOOK } from "./blockchain";
 import { FINANCE_BOOK } from "./finance";
 import { P2P_BOOK } from "./p2p";
 import type { CategoryBook } from "./types";
@@ -24,6 +25,7 @@ export const CATEGORY_BOOKS: Readonly<Partial<Record<string, CategoryBook>>> = {
   "legal-system": LAW_BOOK,
   scarcity: ECONOMICS_BOOK,
   gpu: GPU_BOOK,
+  blockchain: BLOCKCHAIN_BOOK,
   markets: FINANCE_BOOK,
   p2p: P2P_BOOK,
   saas: SAAS_BOOK,
