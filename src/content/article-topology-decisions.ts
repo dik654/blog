@@ -1764,18 +1764,18 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "labor/wage-floor-natural-experiment": {
     "action": "keep",
     "status": "implemented",
-    "reviewedAt": "2026-10-05",
-    "rationale": "같은 노동시간 사례에서 총액·미분·최저임금·정수 선택을 연결한 뒤 실증 자료의 비교 조건을 검토합니다.17절에 기존6개념과정확6+4,증명·반례를보존합니다.",
-    "sharedGate": "연속B13n−n²/2와별도정수B12.5n−n²/2,총액nmax(F,n+3),F구간19/3·8·13,표3행별표본및반올림,표7로그계수,비교추세가정을본문·3Viz·6+4에서대조합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "한 가게가 일할 시간을 정하는 사례로 임금 총액의 변화와 한계비용, 최저시급의 효과를 비교한다. 같은 사례에서 정수 선택과 연속 모형을 구분한 뒤 실제 고용 자료로 결론을 어디까지 내릴 수 있는지 살핀다.",
+    "sharedGate": "연속 모형의 수입 13n−n²/2, 정수 예의 12.5n−n²/2, 임금 총액 n max(F, n+3)과 경계 19/3·8·13을 대조한다. 논문 표 3의 행별 표본과 반올림, 표 7의 로그계수와 비교 추세 가정을 본문과 그림, 연습문제에서 확인한다."
   },
   "labor/measuring-the-spread": {
     action: "keep" as const,
     status: "reviewed" as const,
-    reviewedAt: "2026-10-03",
+    reviewedAt: "2026-12-28",
     rationale:
-      "표의 한계·그리는 방법·읽는 규칙·한 숫자로 줄이기·그 숫자가 틀리는 자리·벌어짐의 출처까지가 벌어진 정도를 어떻게 재는가라는 하나의 질문을 푸는 한 묶음이다. 요약 숫자를 떼어 내면 곡선을 그릴 이유가 약해지고, 교차 반례를 떼어 내면 그 숫자를 무조건 믿게 된다.",
+      "열 사람이 100달러를 나누는 두 사례로 로렌츠 곡선을 그리고 넓이로 지니계수를 구한다. 두 곡선이 교차하는 지점을 함께 봐야 한 숫자로 비교할 때 어떤 차이가 사라지는지 알 수 있다.",
     sharedGate:
-      "Lorenz 218쪽의 열 사람 두 경우에서 누적값·교차 지점·넓이 비(0.120과 0.144)와 214쪽 프로이센 표의 누적값·넓이 비(0.357과 0.394)가 본문·식·Viz·연습문제에서 일치하는지로 판정한다.",
+      "로렌츠의 218쪽 사례에서 다섯 사람의 누적액이 모두 40달러인지, 넓이 비가 0.120과 0.144인지 확인한다. 214쪽 프로이센 표의 누적값과 넓이 비 0.357과 0.394도 그림과 식, 연습문제에서 대조한다.",
   },
   "macro/why-per-head-stalls": {
     action: "keep" as const,
@@ -1897,23 +1897,23 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "business/business-model-cashflow": {
     "action": "keep",
     "status": "reviewed",
-    "rationale": "사업 모델을 비교할 때는 매출 이름보다 비용을 먼저 내는 사람, 고객에게서 돈을 받는 시점, 재고·반품·미수금을 떠안는 주체를 추적해야 합니다.",
-    "reviewedAt": "2026-11-01",
-    "sharedGate": "3절의 가정 금액과 단위가 7절의 경로와 8·9절 원문 적용, 연습문제에서 일치하는지 확인합니다. 200만 원 주문에서 중개 플랫폼은 계약상 수수료만 자기 수익일 수 있습니다."
+    "rationale": "한 판매자가 상품을 사는 날부터 대금을 받는 날까지 따라가야 매출과 현금 잔액이 달라지는 이유를 알 수 있다. 같은 주문을 중개했을 때 누가 매출을 얼마로 잡는지도 이 거래를 기준으로 비교한다.",
+    "reviewedAt": "2026-12-28",
+    "sharedGate": "100건을 팔기 7일 전에 지급한 120만 원이 판매 뒤 14일까지 총 21일간 묶인다. 고객 결제액 200만 원에서 수수료 6만 원을 뺀 194만 원이 입금되는지, 중개 계약에서는 누가 상품을 통제하는지 본문과 그림에서 확인한다."
   },
   "business/shop-unit-economics": {
     "action": "keep",
     "status": "reviewed",
-    "rationale": "점포의 손익분기점은 객단가에서 재료·수수료 같은 변동비를 뺀 한 건의 공헌이익으로 고정비를 나눈 결과이며, 점주 노동과 개업비 회수는 별도로 계산해야 합니다.",
-    "reviewedAt": "2026-11-01",
-    "sharedGate": "3절의 가정 금액과 단위가 7절의 경로와 8·9절 원문 적용, 연습문제에서 일치하는지 확인합니다. 잔당 가격 6천 원에서 재료·포장·결제 2천 원을 빼면 4천 원이 남습니다."
+    "rationale": "커피 한 잔에서 남는 돈으로 월 고정비를 채우는 계산을 끝까지 따라간다. 배달 주문과 점주 노동, 개업비까지 같은 가게의 손익을 기준으로 살핀다.",
+    "reviewedAt": "2026-12-28",
+    "sharedGate": "잔당 6천 원에서 재료·포장·결제 비용 2천 원을 빼면 4천 원이 남는다. 월 고정비 800만 원을 채우려면 2천 잔이 필요하고 1,500잔이면 200만 원이 모자란다. 개업비 회수는 따로 계산한다."
   },
   "business/shop-site-selection": {
     "action": "keep",
     "status": "reviewed",
-    "rationale": "입지는 유동인구 숫자 하나가 아니라 예상 방문자·구매전환·객단가·임대료를 같은 시간대와 동일 업종에서 대조하고 그 건물에서 영업이 가능한지 확인하는 선택입니다.",
-    "reviewedAt": "2026-11-01",
-    "sharedGate": "3절의 가정 금액과 단위가 7절의 경로와 8·9절 원문 적용, 연습문제에서 일치하는지 확인합니다. 하루 1천 명 × 5% 입장 × 40% 구매는 하루 20건입니다."
+    "rationale": "한 점포 후보의 통행량을 구매 건수로 환산하고 필요한 주문 수와 비교한다. 같은 후보지의 용도와 설비까지 확인해야 그곳에서 실제로 가게를 열 수 있는지 판단할 수 있다.",
+    "reviewedAt": "2026-12-28",
+    "sharedGate": "하루 통행인 1천 명 중 5%가 들어오고 그중 40%가 사면 20건이다. 수요가 10건으로 줄 때와 비교하고 관찰 시간대, 영업 허용 용도, 설비 조건이 같은지 확인한다."
   },
   "business/shop-fitout-and-opening": {
     "action": "keep",
@@ -3479,65 +3479,65 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "markets/credit-derivatives-default-risk-and-tranches": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "CDS는 정의된 신용사건과 결제 절차에 따라 회수율 손실을 옮기며, 지수 트랜치는 여러 기업의 누적손실 구간을 나눠 평균 부도뿐 아니라 공동부도와 상대방 위험을 가격에 담습니다.",
-    "sharedGate": "연 프리미엄 200만 원·보호 지급 6,000만 원·단순 부도강도 약 3.33%를 검산하고 계약 사건과 경제적 부실을 구분합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "한 회사채를 계속 보유한 채 신용사건에 따른 손실을 이전하는 거래를 추적한다. 단일 계약의 지급 조건에서 여러 회사가 함께 부도날 때 지수 손실을 구간별로 나누는 문제까지 연결한다.",
+    "sharedGate": "원금 1억 원에 연 2%를 적용한 200만 원과 회수율 40%일 때 보호 지급액 6천만 원, 단순 부도강도 약 3.33%를 대조한다. 계약에서 정한 신용사건과 실제 채권 손실이 일치하는지도 살핀다."
   },
   "markets/otc-master-agreement-collateral-netting-and-cva": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "장외파생의 상대방 위험은 기본계약과 확인서가 정한 상계집합, CSA 담보와 운영 절차를 거쳐 줄어들며, 남은 미래 양의 노출과 상대 신용을 CVA로 가격에 반영합니다.",
-    "sharedGate": "+9−7=2와 담보 뒤 0.5, 10×2%×60%=0.12를 검산하고 법률상계·담보·가격조정을 다른 층으로 유지합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "같은 상대방과 맺은 계약을 묶어 상계하고 담보를 차감한 뒤에 남은 노출을 구한다. 가격에 반영할 신용위험을 계산하려면 상계의 효력과 실제 담보 교환 여부도 알아야 한다.",
+    "sharedGate": "9에서 7을 빼면 2이고 담보 1.5를 차감하면 0.5다. 별도 예의 신용가치조정 10×2%×60%=0.12와 구분하고 어느 계약을 상계했는지 확인한다."
   },
   "markets/var-expected-shortfall-stress-and-model-risk": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "VaR는 정한 기간과 신뢰수준의 손실 문턱을, 예상손실은 그 바깥 꼬리의 평균을 보여 주며, 자료에 없던 복합 충격과 모형·유동성 한계는 별도 스트레스 시험과 사후검증으로 관리합니다.",
-    "sharedGate": "열 손실의 80% VaR 4·ES 8과 별도 스트레스 18을 검산하고 본문 80% 예를 규제 97.5% 기준과 구분합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "같은 열 개의 손실을 순서대로 놓고 문턱값과 그 너머의 평균을 구한다. 자료에서 관측하지 못한 충격을 별도로 가정해 두 지표의 한계를 살핀다.",
+    "sharedGate": "신뢰수준 80%의 예에서 VaR 4와 ES 8을 확인하고 별도 스트레스 손실 18과 비교한다. 규제에서 쓰는 97.5%와 예제의 신뢰수준을 구분한다."
   },
   "markets/minimum-variance-hedge-ratio-and-basis-risk": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "최소분산 헤지는 현물·선물 변화의 회귀 기울기를 노출가치와 계약가치에 적용해 수량을 정하고, 베이시스 변화·표본 오차·증거금과 재조정 비용을 함께 관리합니다.",
-    "sharedGate": "1억÷250만=40, 40×0.8=32계약을 검산하고 한 번의 손익과 전체 표본의 분산을 구분합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "같은 재고를 두고 금액을 전부 맞춘 선물 수량과 손익 분산을 줄이는 수량을 비교한다. 베이시스가 변할 때 남는 손익을 봐야 수량을 정한 근거와 한계를 함께 이해할 수 있다.",
+    "sharedGate": "재고 1억 원을 계약당 250만 원으로 나눈 40계약에 기울기 0.8을 적용하면 32계약이다. 한 번의 손익과 전체 표본에서 계산한 분산을 나누어 확인한다."
   },
   "markets/binomial-black-scholes-and-early-exercise": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "이항모형은 실제 예측확률이 아닌 복제용 위험중립 가중치로 만기 지급을 역진하고, 미국형 옵션은 각 노드에서 계속 보유가치와 즉시 행사가치를 비교합니다.",
-    "sharedGate": "q=0.625, 하락 노드 보유 15.24·행사 20, 미국형 약 7.99·유럽형 약 6.29를 독립 검산합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "같은 풋옵션의 만기 지급액을 두고 각 시점의 보유 가치와 즉시 행사 가치를 비교한다. 유럽형과 미국형 가격의 차이는 중간에 행사할 수 있는 선택에서 생긴다.",
+    "sharedGate": "위험중립 가중치 0.625로 계산한 하락 시점의 보유 가치 15.24와 행사 가치 20을 대조한다. 미국형 약 7.99와 유럽형 약 6.29가 각 경로에서 나오는지 확인한다."
   },
   "markets/implied-volatility-surface-skew-and-smile": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "내재변동성 표면은 옵션 호가를 가격모형으로 역산해 행사가와 만기에 놓은 지도이며, 스큐·미소와 빈 구간 보간을 실제 포트폴리오 민감도와 모형 검증에 연결해야 합니다.",
-    "sharedGate": "30%·20%·24%와 위험반전 −6%포인트를 검산하고 역산값을 미래 변동성 예측과 구분합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "한 주식의 옵션 호가에서 내재변동성을 구하고 행사가와 만기에 따라 배열한다. 그 표면을 읽을 때 호가가 없는 구간의 추정과 미래 변동성에 관한 해석을 구분한다.",
+    "sharedGate": "세 호가에서 구한 30%·20%·24%의 위치를 확인한다. 110 콜에서 90 풋을 뺀 위험반전이 −6%포인트인지 그림과 본문에서 대조한다."
   },
   "markets/yield-curve-bootstrapping-multicurve-and-key-rate-hedging": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "금리곡선은 짧은 만기 할인계수부터 부트스트랩해 시장 지급을 재현하고, 담보 할인과 기준금리 예상 곡선을 분리한 뒤 핵심만기 민감도로 비평행 위험을 헤지합니다.",
-    "sharedGate": "DF₂=0.9067, 2년 무이표 약 5.02%, 1년 뒤 선도 약 5.88%를 검산하고 스왑금리 5%와 구분합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "짧은 만기의 할인계수로 다음 만기의 값을 풀고 원래 채권 가격을 재현한다. 같은 현금흐름을 놓고 할인과 금리 예측에 쓰는 곡선을 구분한 뒤 만기별 위험을 측정한다.",
+    "sharedGate": "100=5×0.96+105×DF₂에서 구한 DF₂ 약 0.9067로 2년 무이표 금리 약 5.02%와 1년 뒤 선도금리 약 5.88%를 대조한다. 스왑금리 5%와 각각의 용도를 구분한다."
   },
   "markets/xva-funding-margin-and-wrong-way-risk": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "xVA는 상대방·자기 신용, 무담보 자금과 개시증거금 비용을 구분해 거래 가치에 반영하고, 노출과 부도확률이 함께 나빠지는 잘못된 방향의 위험과 항 사이 중복을 관리합니다.",
-    "sharedGate": "조정가치 9.2, MVA 0.1, 독립 근사 0.12와 동시 악화 0.54를 검산하고 항 사이 중복을 확인합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "같은 거래에서 신용위험과 자금조달 비용이 가격에 어떻게 들어가는지 항목별로 살핀다. 증거금 비용을 두 번 더하거나 노출과 부도확률이 함께 커지는 상황을 빠뜨리면 합계가 달라진다.",
+    "sharedGate": "조정한 가치 9.2와 개시증거금 5의 1년 조달 비용 0.1을 대조한다. 독립 가정 아래의 0.12와 동시에 악화될 때의 0.54를 비교하고 조정 항목이 겹치는지 확인한다."
   },
   "markets/market-risk-backtesting-pnl-attribution-and-model-governance": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-12-27",
-    "rationale": "시장위험 모형은 가상·실제 손익의 백테스트, 위험이론 손익과 가상 손익의 P&L 귀속 검사, 독립 검증과 지속 감시를 연결해 예외 원인을 실제 모형·한도·사용 변경으로 바꿉니다.",
-    "sharedGate": "열흘 설명용 예외 3개와 250일 규제 예외 7개·amber·1.83을 구분하고 가상·실제·모형 손익을 따로 검산합니다."
+    "reviewedAt": "2026-12-28",
+    "rationale": "같은 모형으로 계산한 위험과 관측한 손익을 놓고 한도 초과 횟수와 손익의 차이를 각각 설명한다. 독립 검증과 모형 변경 절차는 그 차이를 발견한 뒤 내릴 결정에 해당한다.",
+    "sharedGate": "열흘 예시의 예외 3건과 250일 사례의 예외 7건을 나눠 본다. 후자가 황색 구간과 계수 1.83에 해당하는지, 실제 손익과 가상 손익, 모형 손익을 구별했는지 확인한다."
   },
   "markets/brownian-motion-ito-and-risk-neutral-pricing": {
     "action": "keep",
@@ -6130,11 +6130,11 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "infrastructure/food-chain-and-prices": "5ad89d6ecced5937",
   "infrastructure/electricity-grid-and-power": "5b9be939058fd58d",
   "infrastructure/climate-risk-and-exposure": "cb8e6bc9f01d73f0",
-  "business/business-model-cashflow": "813b679e76bb0924",
+  "business/business-model-cashflow": "376315805a2ba3d0",
   "business/franchise-incentives": "735c24b3a573ae61",
   "business/shop-fitout-and-opening": "caffbb9ef27217e8",
-  "business/shop-site-selection": "567c8374603198e1",
-  "business/shop-unit-economics": "8c31975990c3a73b",
+  "business/shop-site-selection": "9be75fd22c3c23e5",
+  "business/shop-unit-economics": "3effe649835e32e6",
   "business/supply-chain-bargaining": "05ed9ad18f943cbd",
   "institutions/healthcare-payment-systems": "d183056646d3796a",
   "institutions/how-to-read-a-country": "229cc31657351a1d",
@@ -6154,8 +6154,8 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "macro/who-counts-as-unemployed": "b6b5e0c895e36049",
   "macro/what-the-price-level-hides": "2e7c2cd757d3392a",
   "macro/why-per-head-stalls": "a6afdaa6103a0e4c",
-  "labor/measuring-the-spread": "27c467b6d5484cee",
-  "labor/wage-floor-natural-experiment": "515f4bc470879ea0",
+  "labor/measuring-the-spread": "36a1ff81c042a4a7",
+  "labor/wage-floor-natural-experiment": "502cfc7bf82f5d25",
   "embedded/firmware-update-and-recovery": "5e1a94f3a503feb2",
   "embedded/scheduling-and-real-time": "189106b197729d00",
   "embedded/serial-buses-and-tradeoffs": "4e97adfc9344982b",
@@ -6462,17 +6462,17 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
 "markets/option-greeks-volatility-and-dynamic-hedging":"8b408fc0c31a62fb",
 "markets/option-replication-and-put-call-parity":"03a360dda05d8d2c",
 "markets/commodity-carry-convenience-yield-and-roll":"e90808348332d20a",
-"markets/credit-derivatives-default-risk-and-tranches":"b5fd52cc0a944edf",
+"markets/credit-derivatives-default-risk-and-tranches":"1c8dae5b33c7fd23",
 "markets/currency-hedging-forward-points-and-cross-currency-basis":"c68489c9545938f4",
 "markets/option-strategies-and-structured-notes":"92f9b5631f13975e",
-"markets/otc-master-agreement-collateral-netting-and-cva":"93b36675a08f10a5",
-"markets/var-expected-shortfall-stress-and-model-risk":"448f70bf5a65a14c",
-"markets/minimum-variance-hedge-ratio-and-basis-risk":"a0cf3a4475bbcca5",
-"markets/binomial-black-scholes-and-early-exercise":"6dba6d517103f9bb",
-"markets/implied-volatility-surface-skew-and-smile":"0d102dfe5203ee82",
-"markets/yield-curve-bootstrapping-multicurve-and-key-rate-hedging":"7ed0a4f7ba558319",
-"markets/xva-funding-margin-and-wrong-way-risk":"95cef56efcf0251e",
-"markets/market-risk-backtesting-pnl-attribution-and-model-governance":"9f4cac9bc4330ad2",
+"markets/otc-master-agreement-collateral-netting-and-cva":"572f653df4baa201",
+"markets/var-expected-shortfall-stress-and-model-risk":"dd4b29278405fadf",
+"markets/minimum-variance-hedge-ratio-and-basis-risk":"bbdd21e7746d4676",
+"markets/binomial-black-scholes-and-early-exercise":"ee4efe4b5c6dfcb7",
+"markets/implied-volatility-surface-skew-and-smile":"fda20b4aadbfb4b8",
+"markets/yield-curve-bootstrapping-multicurve-and-key-rate-hedging":"35d509ddc7bcc02f",
+"markets/xva-funding-margin-and-wrong-way-risk":"654a63ecade0f2a7",
+"markets/market-risk-backtesting-pnl-attribution-and-model-governance":"e4e27ac633eb982a",
 "markets/black-scholes-pde-finite-difference-and-numerical-error":"c2e402fdf78041cf",
 "markets/brownian-motion-ito-and-risk-neutral-pricing":"ee17aeef63ea7ccd",
 "markets/hazard-rate-curve-recovery-and-credit-correlation":"d362e3ae6ac32c1a",

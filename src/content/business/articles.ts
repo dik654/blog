@@ -3,144 +3,144 @@ import type { Article } from "../types";
 export const businessArticles: Article[] = [
   {
     slug: "business-model-cashflow",
-    title: "사업 모델은 누가 먼저 돈을 내고 어떤 약속으로 회수하는가",
+    title: "상품이 팔린 날과 판매 대금을 받은 날은 왜 다를까?",
     subcategory: "business-cash",
     sections: [
   {
     "id": "overview",
-    "title": "1. 누가 먼저 돈을 쓰고 누가 나중에 약속을 이행하는가"
+    "title": "1. 물건이 다 팔렸는데 다음 주문을 받지 못하는 이유"
   },
   {
     "id": "black-box",
-    "title": "2. 고객의 약속, 물건의 이동, 돈의 지급을 따로 본다"
+    "title": "2. 주문을 받고 물건을 보내고 결제를 처리하는 사람들"
   },
   {
     "id": "case",
-    "title": "3. 100건을 받기 7일 전에 120만 원을 쓴다"
+    "title": "3. 100건을 판매하기 7일 전에 120만 원을 먼저 쓴다"
   },
   {
     "id": "picture",
-    "title": "4. 같은 100개의 물건과 194만 원에 날짜를 붙인다"
+    "title": "4. 고객이 상품 100개를 받은 뒤 판매자에게 194만 원이 들어온다"
   },
   {
     "id": "need",
-    "title": "5. 기다리는 돈을 따로 세지 않으면 주문 증가가 부담이 된다"
+    "title": "5. 첫 입금 전에 주문이 또 들어오면 240만 원이 필요하다"
   },
   {
     "id": "names",
-    "title": "6. 세 숫자에 이름을 붙인다"
+    "title": "6. 매출과 이익을 기록할 때 실제 입출금도 따로 살핀다"
   },
   {
     "id": "mechanism",
-    "title": "7. 매출·이익·현금은 세 장의 다른 장부입니다"
+    "title": "7. 판매일의 매출과 14일 뒤 통장에 찍힌 금액"
   },
   {
     "id": "source",
-    "title": "8. 상품을 넘겼는지로 수익을 확인한다"
+    "title": "8. 상품의 통제가 고객에게 넘어간 날을 확인한다"
   },
   {
     "id": "comparison",
-    "title": "9. 나라가 달라도 계약과 회계의 두 질문은 남습니다"
+    "title": "9. 거래를 다른 나라나 다른 계약과 비교하려면"
   },
   {
     "id": "limits",
-    "title": "10. 높은 성장률 하나로 좋은 사업이라고 판단할 수 없습니다"
+    "title": "10. 주문이 두 배가 되면 먼저 나갈 돈도 늘어난다"
   }
   ],
     component: () => import("@/pages/articles/business/business-model-cashflow"),
   },
   {
     slug: "shop-unit-economics",
-    title: "가게 한 곳은 하루 몇 건을 팔아야 월세와 인건비를 내는가",
+    title: "한 잔에 6천 원을 받는 카페의 손익분기점은 몇 잔일까?",
     subcategory: "business-cash",
     sections: [
   {
     "id": "overview",
-    "title": "1. 하루 장사가 한 달의 생활을 감당하는가"
+    "title": "1. 카페는 하루에 몇 잔을 팔아야 월세와 인건비를 낼까?"
   },
   {
     "id": "black-box",
-    "title": "2. 받는 돈에서 주문 때문에 나간 돈을 먼저 뺀다"
+    "title": "2. 한 잔을 팔 때마다 드는 비용부터 뺀다"
   },
   {
     "id": "case",
-    "title": "3. 6천 원 한 잔이 매달 800만 원을 나눠 부담한다"
+    "title": "3. 6천 원짜리 커피로 한 달 비용 800만 원을 채우려면"
   },
   {
     "id": "picture",
-    "title": "4. 한 잔의 남는 돈을 월 단위로 모은다"
+    "title": "4. 잔당 4천 원을 한 달 동안 모은다"
   },
   {
     "id": "need",
-    "title": "5. 매출이 같아도 주문 방식에 따라 남는 돈이 달라진다"
+    "title": "5. 배달 주문은 한 잔을 팔아도 남는 돈이 다르다"
   },
   {
     "id": "names",
-    "title": "6. 반복 비용과 한 잔의 기여에 이름을 붙인다"
+    "title": "6. 한 잔의 공헌이익으로 고정비를 채우는 손익분기점"
   },
   {
     "id": "mechanism",
-    "title": "7. 같은 한 잔을 모아 2천 잔과 1,500잔의 월 합계를 비교한다"
+    "title": "7. 2천 잔을 팔 때와 1,500잔을 팔 때 한 달 손익은?"
   },
   {
     "id": "source",
-    "title": "8. 팔린 재료와 남은 재료를 구분해 잔당 비용을 잡는다"
+    "title": "8. 팔린 커피에 쓴 재료와 남은 재료를 구분한다"
   },
   {
     "id": "comparison",
-    "title": "9. 점주와 임대인의 숫자는 다른 속도로 움직입니다"
+    "title": "9. 같은 가게에서도 점주와 건물주의 손익은 다르다"
   },
   {
     "id": "limits",
-    "title": "10. 손익분기점에 도달해도 투자금 회수가 끝난 것은 아닙니다"
+    "title": "10. 가게 유지비를 낸 뒤 개업비도 회수하려면"
   }
   ],
     component: () => import("@/pages/articles/business/shop-unit-economics"),
   },
   {
     slug: "shop-site-selection",
-    title: "가게 자리는 발길보다 구매할 사람과 허용된 용도를 먼저 본다",
+    title: "하루 1천 명이 지나는 길에서 가게 자리를 고르는 법",
     subcategory: "business-cash",
     sections: [
   {
     "id": "overview",
-    "title": "1. 발길을 내 가게의 반복 구매로 바꿀 수 있는가"
+    "title": "1. 사람이 많이 지나는 길이면 가게가 잘될까?"
   },
   {
     "id": "black-box",
-    "title": "2. 손님이 오는 경로와 건물의 허용 조건을 나누어 본다"
+    "title": "2. 손님이 들어오는 길과 건물에서 허용하는 일을 따로 본다"
   },
   {
     "id": "case",
-    "title": "3. 1천 명이 지나가도 구매는 20건이다"
+    "title": "3. 하루 1천 명이 지나가도 구매는 20건이다"
   },
   {
     "id": "picture",
-    "title": "4. 사람 수가 주문 수로 줄어드는 위치를 그린다"
+    "title": "4. 길에서 출입문까지, 출입문에서 계산대까지"
   },
   {
     "id": "need",
-    "title": "5. 관찰과 허용 조건을 분리해야 자리의 탈락 이유가 보인다"
+    "title": "5. 손님 수를 세는 일과 건물을 확인하는 일이 다른 이유"
   },
   {
     "id": "names",
-    "title": "6. 사람 수, 다음 행동의 비율, 구매 금액에 이름을 붙인다"
+    "title": "6. 유동인구와 전환율로 주문 수를 구하고 객단가를 곱한다"
   },
   {
     "id": "mechanism",
-    "title": "7. 후보지는 관찰·전환·비용 세 장으로 비교합니다"
+    "title": "7. 하루 20건을 팔 수 있는 자리에서 필요한 주문은 몇 건일까?"
   },
   {
     "id": "source",
-    "title": "8. 정부의 입지 질문을 현장 관찰표로 바꾼다"
+    "title": "8. 호주 정부의 입지 질문을 관찰표에 옮긴다"
   },
   {
     "id": "comparison",
-    "title": "9. 계약 전에 용도와 설비가 업종을 받아주는지 확인합니다"
+    "title": "9. 건물 용도와 설비는 계획한 업종에 맞을까?"
   },
   {
     "id": "limits",
-    "title": "10. 입지 점수는 미래 매출의 보증서가 아닙니다"
+    "title": "10. 하루 구매가 20건에서 10건으로 줄어든다면"
   }
   ],
     component: () => import("@/pages/articles/business/shop-site-selection"),

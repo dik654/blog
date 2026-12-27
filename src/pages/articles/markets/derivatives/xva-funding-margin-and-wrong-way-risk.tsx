@@ -1,3 +1,5 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { XVA_OVERVI, XVA_BLACK, XVA_CASE, XVA_NEED, XVA_NAMES, XVA_COMPAR, XVA_LIMITS } from "./xva-funding-margin-and-wrong-way-risk/viz/sectionHeads.shorts";
 import DerivativeDeepArticle from "./DerivativeDeepArticle";
 import { xvaData } from "./derivative-model-data";
 import MporFloorViz from "./xva-funding-margin-and-wrong-way-risk/viz/MporFloorViz";
@@ -9,9 +11,16 @@ export default function XvaFundingMarginArticle() {
     <DerivativeDeepArticle
       data={xvaData}
       vizBefore={{
-        picture: { 1: <WrongWayAreaViz /> },
-        mechanism: { 0: <XvaInputMapViz /> },
-        source: { 0: <MporFloorViz /> },
+        "overview": { 0: <ShortExplainer spec={XVA_OVERVI} /> },
+        "black-box": { 0: <ShortExplainer spec={XVA_BLACK} /> },
+        "case": { 0: <ShortExplainer spec={XVA_CASE} /> },
+        "picture": { 0: <WrongWayAreaViz /> },
+        "need": { 0: <ShortExplainer spec={XVA_NEED} /> },
+        "names": { 0: <ShortExplainer spec={XVA_NAMES} /> },
+        "mechanism": { 0: <XvaInputMapViz /> },
+        "source": { 0: <MporFloorViz /> },
+        "comparison": { 0: <ShortExplainer spec={XVA_COMPAR} /> },
+        "limits": { 0: <ShortExplainer spec={XVA_LIMITS} /> },
       }}
     />
   );

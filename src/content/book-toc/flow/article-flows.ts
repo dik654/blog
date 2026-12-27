@@ -1,3 +1,5 @@
+import { BUSINESS_ARTICLE_FLOW } from "./business-articles.ts";
+import { LABOR_ARTICLE_FLOW } from "./labor-articles.ts";
 import { FIRMS_ARTICLE_FLOW } from "./firms-articles.ts";
 import { MARKETS_ARTICLE_FLOW } from "./markets-articles.ts";
 import { MACRO_ARTICLE_FLOW } from "./macro-articles.ts";
@@ -45,4 +47,6 @@ export const ARTICLE_FLOWS: Readonly<Record<string, Readonly<Record<string, Arti
   macro: MACRO_ARTICLE_FLOW,
   markets: MARKETS_ARTICLE_FLOW,
   firms: FIRMS_ARTICLE_FLOW,
+  labor: LABOR_ARTICLE_FLOW,
+  business: BUSINESS_ARTICLE_FLOW,
 };

@@ -3,76 +3,76 @@ import type { Article } from "../types";
 export const laborArticles: Article[] = [
   {
     slug: "wage-floor-natural-experiment",
-    title: "최저임금: 총임금 계산과 두 지역의 고용 비교",
+    title: "최저임금이 오르면 가게는 일을 더 맡길까?",
     subcategory: "wage-formation",
     sections: [
   {
     "id": "overview",
-    "title": "1. 시급이 높아졌는데 노동을 더 쓰는 경우가 있을까"
+    "title": "1. 시급이 올라도 한 시간 더 일을 맡길까?"
   },
   {
     "id": "black-box",
-    "title": "2. 수입과 임금 합계를 받아 같은 하루의 계획을 비교한다"
+    "title": "2. 같은 하루의 수입에서 임금 합계를 뺀다"
   },
   {
     "id": "case",
-    "title": "3. 임금 합계가 18에서 28로 늘 때 수입은 9.5 늘어난다"
+    "title": "3. 임금이 18에서 28로 늘 때 수입은 9.5 늘어난다"
   },
   {
     "id": "picture",
-    "title": "4. 새 시간의 7과 다른 세 시간의 3을 함께 센다"
+    "title": "4. 새 한 시간에 7, 앞의 세 시간에 3을 더 낸다"
   },
   {
     "id": "why",
-    "title": "5. 지급 시급 하나로 고용의 방향을 정할 수 없다"
+    "title": "5. 시급만 보고 고용이 늘지 줄지 알 수 있을까?"
   },
   {
     "id": "names",
-    "title": "6. 노동의 추가 수입, 임금 수용, 수요독점을 구분한다"
+    "title": "6. 한계수입생산과 임금 수용, 수요독점"
   },
   {
     "id": "two-counts",
-    "title": "7. 한 시간의 차이와 순간적인 변화율은 다르다"
+    "title": "7. 한 시간의 차이와 한 점의 변화율"
   },
   {
     "id": "many-buyers",
-    "title": "8. 시급을 주어진 값으로 받으면 5시간을 고른다"
+    "title": "8. 시급이 8로 정해져 있다면 왜 5시간일까?"
   },
   {
     "id": "one-buyer",
-    "title": "9. 임금 총액을 미분하면 시급보다 큰 추가 비용이 나온다"
+    "title": "9. 시급보다 임금 총액의 변화율이 더 큰 이유"
   },
   {
     "id": "two-predictions",
-    "title": "10. 최저시급은 총액을 바꾸고 그 뒤에 추가 비용을 계산한다"
+    "title": "10. 최저시급을 적용한 뒤 한 시간 더 맡기는 비용"
   },
   {
     "id": "finite-units",
-    "title": "11. 정수 인원에서는 동률을 숨기지 않는다"
+    "title": "11. 사람 수로 고를 때는 같은 이익을 내는 선택도 남긴다"
   },
   {
     "id": "what-happened",
-    "title": "12. 실제 연구에서는 법정 하한과 두 지역의 고용을 조사했다"
+    "title": "12. 뉴저지와 펜실베이니아의 고용은 어떻게 달라졌을까?"
   },
   {
     "id": "comparison-conditions",
-    "title": "13. 비교 지역은 바뀌지 않았을 때의 경로를 대신한다"
+    "title": "13. 인상하지 않았다면 어땠을지 비교 지역에서 짐작한다"
   },
   {
     "id": "prices-and-models",
-    "title": "14. 고용이 늘었다는 관측만으로 수요독점을 입증하지 않는다"
+    "title": "14. 고용이 늘었다고 수요독점이 입증될까?"
   },
   {
     "id": "measurement-and-reanalysis",
-    "title": "15. 전화 응답과 급여 자료, 표본 선택도 검토 대상이다"
+    "title": "15. 전화 응답과 급여 기록에서 결과가 갈린 이유"
   },
   {
     "id": "limits",
-    "title": "16. 방향을 이해하는 모형과 정책을 결정하는 자료를 구분한다"
+    "title": "16. 모형으로 이해할 수 있는 일과 정책 판단에 필요한 자료"
   },
   {
     "id": "handoff",
-    "title": "17. 임금 차이의 이유와 측정의 범위를 함께 묻는다"
+    "title": "17. 임금 차이가 생긴 까닭과 자료에서 잰 것"
   }
   ],
     component: () =>
@@ -80,36 +80,36 @@ export const laborArticles: Article[] = [
   },
   {
     slug: "measuring-the-spread",
-    title: "벌어진 정도는 표가 아니라 곡선으로 잽니다",
+    title: "열 사람이 100달러를 나눌 때 지니계수가 놓치는 것",
     subcategory: "distribution",
     sections: [
       {
         id: "overview",
-        title: "같은 100달러를 열 사람이 나눠 가진 두 경우가 있습니다",
+        title: "열 사람이 100달러를 나누는 두 가지 방법",
       },
       {
         id: "why-tables-fail",
-        title: "부품 1. 계급별 표로는 벌어졌는지 좁아졌는지 알 수 없습니다",
+        title: "1. 높은 소득 구간의 사람이 줄어도 그들의 몫은 커질 수 있다",
       },
       {
         id: "cumulate-and-draw",
-        title: "부품 2. 가난한 쪽부터 쌓아서 그리면 보입니다",
+        title: "2. 적게 받은 사람부터 인원과 소득을 더해 곡선을 그린다",
       },
       {
         id: "one-number",
-        title: "부품 3. 휜 정도를 한 숫자로 줄입니다",
+        title: "3. 대각선과 곡선 사이의 넓이로 지니계수를 구한다",
       },
       {
         id: "what-one-number-loses",
-        title: "부품 4. 그 한 숫자가 못 보는 것이 입구의 두 경우입니다",
+        title: "4. 다섯 명까지 더하면 두 분배 모두 40달러다",
       },
       {
         id: "where-the-spread-comes-from",
-        title: "부품 5. 벌어지는 자리는 앞 글의 틈이 사람마다 다른 자리입니다",
+        title: "5. 같은 일을 해도 시급이 달라질 수 있는 이유",
       },
       {
         id: "handoff",
-        title: "다섯 편으로 조직과 사람까지 왔습니다",
+        title: "다섯 편에서 살펴본 기업의 선택과 사람들의 몫",
       },
     ],
     component: () => import("@/pages/articles/labor/measuring-the-spread"),

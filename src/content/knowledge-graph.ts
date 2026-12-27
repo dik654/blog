@@ -34140,7 +34140,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "노동의 추가 생산과 수입",
     aliases: ["한계생산가치", "파생수요"],
     definition:
-      "노동을 조금 더 투입할 때 수입이 늘어나는 비율을 셉니다. 상품가격이 일정하면 한계수입생산과 한계생산가치가 같습니다. B=13n−n²/2이면 v=13−n입니다. B3=34.5와 B4=44의 차이 9.5는 순간 변화율 v3=10, v4=9와 구분합니다. 상품가격이 생산량에 따라 바뀌면 추가 생산의 가치와 추가 매출을 구분합니다. 추가 수입 감소는 이번 가정이며 유한 고용의 유일한 이유가 아닙니다.",
+      "노동을 조금 늘릴 때 수입이 얼마나 빠르게 늘어나는지 잰다. 상품가격이 일정하면 한계수입생산과 한계생산가치가 같다. B=13n−n²/2이면 v=13−n이다. B(3)=34.5와 B(4)=44의 차이 9.5는 각 점의 순간 변화율 v(3)=10, v(4)=9와 다르다. 생산량에 따라 상품가격이 바뀌면 추가 생산의 가치와 추가 매출을 구분한다. 이 사례에서는 추가 수입이 줄어든다고 가정했지만 고용에 한계가 생기는 다른 이유도 있다.",
     canonicalHref: "/economics/labor/wage-floor-natural-experiment#two-counts",
   },
   "wage-at-marginal-product": {
@@ -34150,7 +34150,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "주어진 시급에서의 노동 선택",
     aliases: ["임금 수용자", "경쟁 노동시장의 임금"],
     definition:
-      "임금 수용자는 시급을 주어진 값으로 받고 가능한 노동시간 중 이익이 가장 큰 선택을 찾습니다. 시급 8에서 B−8n=12.5−(n−5)²/2이므로 연속 노동 5시간이 최대입니다. 전체 노동수요 13−n과 공급 n+3의 경쟁 기준도 5시간·시급 8입니다. 시장 전체의 임금 결정과 개별 고용주의 임금 수용을 구분합니다. 고용주 수만으로 임금 수용을 확정하지 않으며 내부 등식은 정수·용량·미고용 선택을 대신하지 않습니다.",
+      "임금 수용자는 시급을 주어진 값으로 받아들이고 가능한 노동시간 가운데 이익이 가장 큰 시간을 고른다. 시급 8이면 B−8n=12.5−(n−5)²/2이므로 연속으로 고를 때 이익이 가장 큰 노동시간은 5시간이다. 전체 노동수요 13−n과 공급 n+3이 만나는 경쟁 기준도 5시간에 시급 8이다. 시장 전체에서 임금이 정해지는 과정과 개별 고용주가 임금을 받아들이는 조건을 구분한다. 고용주 수만으로 임금 수용 여부를 단정할 수 없다. 내부 등식과 별도로 정수 단위, 용량 한계, 고용하지 않는 선택도 따진다.",
     canonicalHref: "/economics/labor/wage-floor-natural-experiment#many-buyers",
   },
   "monopsony-wage-gap": {
@@ -34160,7 +34160,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "전체 임금 증가와 시급의 차이",
     aliases: ["수요독점", "임금의 틈"],
     definition:
-      "더 많은 노동을 구하려고 모든 시간의 시급을 올리면 임금 총액의 추가 비용이 시급보다 큽니다. W=n(n+3), W′=2n+3이며 이익 10n−1.5n²는 n10/3에서 최대입니다. w19/3·v29/3, 공급탄력성 19/10과 시급 기준 차이 10/19가 대응합니다. 양의 노동·임금과 매끄러운 내부·같은 시급·상승하는 노동공급 조건이 필요합니다. 여러 고용주와 구직 마찰에서도 힘이 생길 수 있고 부분적인 차등 임금이 차이를 모두 없애지는 않습니다.",
+      "노동을 더 구하려고 모든 시간의 시급을 올리면 임금 총액이 새 시간의 시급보다 더 늘어난다. W=n(n+3), W′=2n+3이므로 이익 10n−1.5n²는 n=10/3에서 가장 크다. 이때 w=19/3, v=29/3이다. 공급탄력성은 19/10, 차이를 시급으로 나눈 값은 10/19다. 노동과 임금이 양수이고 식이 매끄러운 내부에서 선택하며 노동공급이 우상향하고 모든 시간의 시급이 같아야 한다. 고용주가 여럿이어도 일자리를 찾기 어려우면 임금 결정력이 생길 수 있다. 일부 임금을 다르게 줘도 격차가 모두 사라지지는 않는다.",
     canonicalHref: "/economics/labor/wage-floor-natural-experiment#one-buyer",
   },
   "minimum-wage-prediction-split": {
@@ -34170,7 +34170,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "최저임금의 구간에 따른 노동 선택",
     aliases: ["최저임금 예측의 분기"],
     definition:
-      "최저시급을 지급 시급에 적용한 총액을 먼저 만들고, 구간별 이익과 꺾인 점을 비교합니다. W_F=nmax(F,n+3)입니다. 최적 시간은 F가 19/3 이하일 때 10/3, 19/3~8에서 F−3, 8~13에서 13−F, 13 이상에서 0입니다. F9는 4시간, F12는 1시간입니다. 원래 추가 비용과 F의 최댓값을 쓰면 틀립니다. 처음에는 노동이 늘다가 줄 수 있습니다. 실제 정책의 최적 수준을 추정한 것이 아니며 정수 동률도 따로 비교합니다.",
+      "지급할 시급에 최저시급을 반영해 총액부터 구한 뒤 구간별 이익과 식이 꺾이는 점의 이익을 견준다. W_F=n×max(F,n+3)이다. 최적 시간은 F가 19/3 이하면 10/3, 19/3~8에서는 F−3, 8~13에서는 13−F, 13 이상이면 0이다. F=9에서는 4시간, F=12에서는 1시간이다. 원래 추가 비용과 F 중 큰 값을 고르면 틀린다. 노동은 처음에 늘다가 줄 수 있다. 실제 정책의 최적 수준을 추정한 값은 아니다. 정수 단위의 동률도 따로 비교한다.",
     canonicalHref:
       "/economics/labor/wage-floor-natural-experiment#two-predictions",
   },
@@ -34181,7 +34181,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "두 지역의 전후 변화 차이와 인과 조건",
     aliases: ["나란히 두고 견주기", "비교 집단"],
     definition:
-      "비교 지역의 변화가 인상 지역의 미인상 경로를 대신할 수 있는지 검토합니다. 가정한 20→21과 25→23의 변화 차이는 3입니다. 미인상시 두 지역 모두 2만큼 줄었을 것이라면 인상 지역의 반사실적 결과 18과 관측 21의 차이 3이 정책효과입니다. 평행추세·선행 반응·지역 간 파급·동시 충격·측정과 표본 구성을 검토합니다. 가까운 지역이나 비슷한 시작 평균만으로 인과가 보장되지 않습니다.",
+      "비교 지역의 고용 변화로 인상 지역에서 임금을 올리지 않았을 때의 고용 변화를 짐작할 수 있는지 따진다. 가정한 20→21과 25→23의 변화 차이는 3이다. 임금을 올리지 않았다면 두 지역에서 고용이 각각 2만큼 줄었을 때, 인상 지역에서 예상한 18과 관측한 21의 차이 3을 정책효과로 해석할 수 있다. 평행추세와 선행 반응, 지역 간 파급과 동시 충격, 측정 방식과 표본 구성을 검토한다. 지역이 가깝거나 처음 평균이 비슷하다는 사실만으로는 인과관계를 확정할 수 없다.",
     canonicalHref:
       "/economics/labor/wage-floor-natural-experiment#comparison-conditions",
   },
@@ -34192,7 +34192,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "한 관측으로 모형을 확정하지 않는 해석",
     aliases: ["설명되지 않은 측정", "열린 결론"],
     definition:
-      "고용의 방향 하나와 맞는 모형이 그 결과의 유일한 설명인지는 별개의 문제입니다. 1994년 표 3의 고용 변화 차이와 표 7의 로그가격 계수는 다른 단위와 표본입니다. 저자가 검토한 단순 모형들의 예측을 함께 비교하며 표 7의 0.033을 정확한 3.2%로 취급하지 않습니다. 상품가격을 고정한 설명용 모형이 가격 하락을 예측한 것은 아닙니다. 추가 상품수요·품질·시장 조건과 측정 자료를 검토하며 모든 모형이나 모든 정책을 배제했다고 확대하지 않습니다.",
+      "고용이 늘고 주는 방향을 맞힌 모형이 그 결과를 유일하게 설명하는지 따로 살핀다. 1994년 논문 표 3의 고용 변화 차이와 표 7의 로그 가격 계수는 단위와 표본이 다르다. 저자들이 검토한 단순 모형들의 예측을 함께 비교한다. 표 7의 0.033을 정확히 3.2%라고 읽지 않는다. 상품가격을 고정한 설명용 모형은 가격 하락을 예측하지 않았다. 상품수요와 품질, 시장 조건과 측정 자료를 더 살펴야 한다. 모든 모형이나 모든 정책을 배제했다고 해석하지 않는다.",
     canonicalHref:
       "/economics/labor/wage-floor-natural-experiment#prices-and-models",
   },
@@ -34203,7 +34203,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "구간별 사람 수만으로는 쏠림의 방향이 결정되지 않는다",
     aliases: ["계급별 표의 한계"],
     definition:
-      "소득을 구간으로 나누고 각 구간의 사람 수만 세면, 위 구간의 사람이 줄었다는 사실과 그 적은 사람이 전체에서 차지하는 몫이 커졌다는 사실이 동시에 성립할 수 있습니다. 세는 단위가 사람 하나뿐이라 몫의 변화가 표에 들어오지 않기 때문이며, 그래서 쏠렸는지 퍼졌는지가 원리적으로 가려지지 않습니다. 사람과 몫을 함께 세는 것이 이 한계를 푸는 유일한 길입니다.",
+      "높은 소득 구간에 속한 사람은 줄었지만 그들이 전체 소득에서 차지한 몫은 커졌을 수 있다. 소득 구간별 인원만 적은 표에는 몫의 변화가 드러나지 않는다. 쏠림을 판정하려면 사람 수와 소득의 몫을 함께 살펴야 한다.",
     canonicalHref: "/economics/labor/measuring-the-spread#why-tables-fail",
   },
   "cumulative-share-curve": {
@@ -34213,7 +34213,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "가난한 쪽부터 쌓아 그린 몫의 곡선",
     aliases: ["누적 몫 곡선", "로렌츠 곡선"],
     definition:
-      "한 축에 가난한 쪽부터 쌓은 사람의 비율을, 다른 축에 그 사람들이 가진 몫의 비율을 두고 그린 곡선입니다. 점 하나가 아래 몇 퍼센트가 전체의 몇 퍼센트를 가졌는지를 말하며, 똑같이 나눈 경우에는 대각선이 되고 평균 재산이나 인구 크기와 무관하게 같은 모양이 나옵니다. 구간을 어떻게 끊든 같은 답이 나오도록 구간이 아니라 누적으로 읽는 것이 이 방법의 핵심입니다.",
+      "한 축에 소득이 적은 사람부터 센 누적 인구 비율을, 다른 축에 그들이 받은 소득의 누적 비율을 놓는다. 한 점은 하위 몇 퍼센트가 전체 소득의 몇 퍼센트를 받았는지 보여 준다. 모두 똑같이 나누면 평균 재산이나 인구 규모에 관계없이 대각선이 된다. 구간 경계가 다를 때는 누적한 곡선에서 같은 인구 비율의 몫을 비교한다.",
     canonicalHref: "/economics/labor/measuring-the-spread#cumulate-and-draw",
   },
   "bow-bending-rule": {
@@ -34223,7 +34223,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "시작점과 끝점이 같으므로 차이는 휜 정도에만 남는다",
     aliases: ["활이 휘는 규칙"],
     definition:
-      "어떤 분배에서도 곡선은 아무도 가지지 않은 점에서 시작해 전부 더한 점에서 끝나므로, 두 분배의 차이는 가운데가 대각선에서 얼마나 멀어졌는지에만 남습니다. 활이 휠수록 쏠린 것이라는 읽기 규칙이 여기서 나오며, 크기와 인구가 지워진 뒤 남는 것이 모양 하나뿐이라는 점이 서로 다른 나라와 시점을 견줄 수 있게 만듭니다.",
+      "곡선은 아무도 세지 않은 점에서 시작해 전부 더한 점에서 끝난다. 양 끝이 같아 중간이 대각선에서 얼마나 떨어졌는지 비교할 수 있다. 활이 더 휠수록 더 쏠렸다고 읽는 이유다. 인구와 총액의 규모가 달라도 같은 방식으로 나라와 시점을 견줄 수 있다.",
     canonicalHref: "/economics/labor/measuring-the-spread#cumulate-and-draw",
   },
   "area-ratio-summary": {
@@ -34233,7 +34233,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "휜 넓이를 삼각형 넓이로 나눈 한 숫자",
     aliases: ["넓이 비", "집중도 지수", "지니계수", "Gini coefficient"],
     definition:
-      "대각선과 곡선 사이의 넓이를 대각선 아래 삼각형 전체 넓이로 나눈 값입니다. 분모와 분자가 같은 비율로 커지므로 그림의 크기에 영향받지 않고, 똑같이 나누면 0이며 한 사람이 다 가지는 쪽으로 갈수록 1에 가까워집니다. 비율 좌표에서 삼각형 넓이가 1/2로 고정되므로 곡선 아래 넓이만 적분하면 바로 구해집니다.",
+      "대각선과 곡선 사이 넓이를 대각선 아래 삼각형 넓이로 나눈 값이다. 분자와 분모가 같은 비율로 커지므로 그림 크기에 영향받지 않는다. 똑같이 나누면 0이다. 한 사람이 모두 가질 때는 인구가 클수록 1에 가까워진다. 두 축을 비율로 놓으면 삼각형 넓이는 1/2이어서 곡선 아래 넓이만 적분하면 된다.",
     canonicalHref: "/economics/labor/measuring-the-spread#one-number",
   },
   "crossing-curves-incomparability": {
@@ -34243,7 +34243,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "곡선이 엇갈리면 한 숫자로 순서를 매길 수 없다",
     aliases: ["교차하는 분배", "요약 지표의 사각지대"],
     definition:
-      "두 분배의 곡선이 한 지점에서 만나고 그 앞뒤로 위아래가 바뀌면, 아래쪽 사람에게 나은 분배와 전체 넓이가 작은 분배가 서로 다를 수 있습니다. 넓이 비는 대각선에서 평균적으로 얼마나 떨어졌는지만 말하고 어느 구간에서 떨어졌는지는 말하지 않기 때문입니다. 한쪽 곡선이 전 구간에서 다른 쪽 아래에 있을 때만 숫자의 순서와 곡선의 순서가 일치합니다.",
+      "두 분배의 곡선이 만나 위아래가 바뀌면 적게 받은 일부 사람들의 몫이 더 큰 쪽과 전체 넓이 비가 작은 쪽이 다를 수 있다. 넓이 비는 대각선에서 평균적으로 얼마나 떨어졌는지만 보여 준다. 한 곡선이 전 구간에서 다른 곡선보다 낮으면 숫자의 순서와 곡선의 순서가 일치한다.",
     canonicalHref:
       "/economics/labor/measuring-the-spread#what-one-number-loses",
   },
@@ -34254,7 +34254,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "벌어짐에는 만드는 몫의 차이와 옮길 자리의 차이가 섞여 있다",
     aliases: ["벌어짐의 두 갈래"],
     definition:
-      "같은 벌어짐이라도 더 만들어 파는 몫 자체가 달라서 생긴 부분과, 같은 몫을 만들어도 옮겨 갈 자리가 적어 덜 받는 데서 생긴 부분이 섞여 있습니다. 뒤쪽은 사는 쪽이 하나일 때의 틈이 사람마다 다른 크기로 걸린 것이고, 그래서 자격이 여러 곳에서 통하는 사람과 한 곳에서만 쓰이는 기술을 가진 사람이 같은 몫을 만들어도 다른 임금을 받습니다. 누적 몫 곡선은 둘을 합한 결과만 보이며 어느 쪽이 얼마인지는 가르지 못합니다.",
+      "노동을 더 써서 생산해 파는 몫이 달라 임금 차이가 생기기도 하고, 같은 몫을 만들어도 옮길 곳이 적어 덜 받기도 한다. 두 번째 경우는 고용주가 임금을 정할 때 한계생산가치와 임금 사이 격차가 사람마다 다르기 때문이다. 여러 곳에서 인정받는 자격과 한 공장에서만 쓰는 기술을 가진 두 사람은 같은 수입을 벌어 줘도 다른 임금을 받을 수 있다. 누적 소득 곡선에서 두 원인의 크기는 분리할 수 없다.",
     canonicalHref:
       "/economics/labor/measuring-the-spread#where-the-spread-comes-from",
   },
@@ -34873,7 +34873,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "총액과 순액 매출",
     definition:
-      "상품이나 서비스를 고객에게 넘기기 전에 누가 통제했는지를 보고 본인·대리인 역할을 판단합니다. 결제 수령, 가격 재량, 재고 위험 중 하나만으로 결론 내리지 않습니다. 회계와 세무, IFRS15의 고객 계약과 IFRS16의 리스 범위를 구별합니다.",
+      "상품이나 서비스를 고객에게 넘기기 전에 누가 통제했는지 살펴 본인과 대리인을 구분한다. 결제금을 받았는지, 가격을 정할 재량이 있는지, 재고 위험을 지는지 가운데 하나로 결론 내리지 않는다. 회계와 세무를 구분하고 IFRS 15의 고객 계약과 IFRS 16의 리스가 다루는 범위도 따로 살핀다.",
     canonicalHref: "/economics/business/business-model-cashflow#mechanism",
   },
   "working-capital-gap": {
@@ -34882,7 +34882,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "운전자금 간격",
     definition:
-      "이익이 나도 정산이 늦으면 월급을 지급할 돈이 모자랄 수 있습니다. 결제 선불·재고 위탁이면 간격이 반대로 바뀔 수도 있습니다.",
+      "이익을 내도 정산이 늦어지면 월급을 줄 돈이 모자랄 수 있다. 선불로 결제받거나 재고를 위탁받으면 돈을 먼저 받고 나중에 내는 경우도 있다.",
     canonicalHref: "/economics/business/business-model-cashflow#need",
   },
   "contribution-cash-trace": {
@@ -34891,7 +34891,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "거래당 남는 돈의 추적",
     definition:
-      "매출을 두 배로 만드는 일이 남는 돈도 두 배로 만들지는 않습니다. 고정비 배분 방식에 따라 거래당 이익의 표현이 달라질 수 있습니다.",
+      "매출이 두 배가 돼도 남는 돈까지 두 배가 된다고 볼 수는 없다. 고정비를 어떻게 나눠 넣는지에 따라 거래당 이익이 달라 보일 수 있다.",
     canonicalHref: "/economics/business/business-model-cashflow#limits",
   },
   "shop-contribution-margin": {
@@ -34900,7 +34900,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "점포의 건당 공헌이익",
     definition:
-      "한 건의 판매가격에서 그 건이 늘 때 함께 늘어나는 비용을 뺀 금액으로, 고정비를 충당하는 첫 재원입니다.",
+      "한 건의 판매가격에서 그 주문 때문에 추가로 든 비용을 뺀 금액이다. 이 돈을 모아 먼저 고정비를 낸다.",
     canonicalHref: "/economics/business/shop-unit-economics#mechanism",
   },
   "shop-break-even-count": {
@@ -34909,7 +34909,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "점포의 손익분기 판매량",
     definition:
-      "일정한 월 고정비를 양수인 잔당 공헌이익으로 나눠 해당 비용을 충당할 최소 판매량을 구하는 계산입니다. 가격·비용·처리능력의 범위와 포함한 비용 항목을 확인합니다.",
+      "일정한 월 고정비를 양수인 잔당 공헌이익으로 나누면 해당 비용을 채우는 최소 판매량을 구할 수 있다. 가격과 비용, 처리능력의 범위와 어떤 비용을 포함했는지 확인한다.",
     canonicalHref: "/economics/business/shop-unit-economics#mechanism",
   },
   "shop-investment-recovery": {
@@ -34918,7 +34918,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "개업비 회수 기간",
     definition:
-      "영업으로 남는 현금에서 초기 인테리어·설비·권리금과 종료 비용을 얼마나 빨리 되찾는지 따로 따지는 장부입니다.",
+      "영업으로 남긴 현금으로 처음 쓴 인테리어 비용과 설비비, 권리금과 종료 비용을 얼마나 빨리 회수할지 따로 계산한다.",
     canonicalHref: "/economics/business/shop-unit-economics#limits",
   },
   "site-conversion-funnel": {
@@ -34927,7 +34927,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "통행에서 구매까지의 전환",
     definition:
-      "같은 관찰 시간과 점포 앞 범위에서 통행→입장→구매의 수와 조건부 비율을 나누는 방법입니다. 구매자 수와 영수증 수의 단위 및 관측값과 가정을 구분합니다.",
+      "같은 시간과 점포 앞의 같은 범위에서 통행과 입장, 구매를 차례로 센다. 각 단계의 조건부 비율을 구할 때 구매자 수와 영수증 수, 관측값과 가정을 구분한다.",
     canonicalHref: "/economics/business/shop-site-selection#mechanism",
   },
   "site-permitted-use": {
@@ -34936,7 +34936,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "점포의 허용 용도",
     definition:
-      "계약상 사용 허용과 건축·위생·소방 등 공법상 영업 가능 여부를 별도로 확인하는 점포의 조건입니다.",
+      "계약에서 해당 용도로 쓰도록 허용하는지와 건축과 위생, 소방 등 공법상 영업 요건을 갖췄는지는 따로 확인한다.",
     canonicalHref: "/economics/business/shop-site-selection#comparison",
   },
   "site-downside-budget": {
@@ -34945,7 +34945,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "입지의 하방 예산",
     definition:
-      "예상 손님이 적을 때 임대료와 개업비를 버틸 기간과 철수 비용을 미리 계산하는 방법입니다.",
+      "예상보다 손님이 적을 때 임대료와 개업비를 감당할 수 있는 기간과 철수 비용을 미리 계산한다.",
     canonicalHref: "/economics/business/shop-site-selection#limits",
   },
   "fitout-dependency-order": {
@@ -38094,7 +38094,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "CDS 스프레드와 신용보호",
     aliases: ["CDS spread and protection"],
     definition:
-      "보호매수자가 정기 프리미엄을 내고 정의된 신용사건 뒤 손실 보전을 받는 계약의 가격과 지급 구조입니다.",
+      "보호매수자가 정기 프리미엄을 내고 정의된 신용사건 뒤 손실 보전을 받는 계약의 가격과 지급 구조다.",
     canonicalHref:
       "/finance/markets/credit-derivatives-default-risk-and-tranches#names",
   },
@@ -38105,7 +38105,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "신용 회수율",
     aliases: ["credit recovery rate"],
     definition:
-      "신용사건 뒤 기준채무의 가치가 액면금액에서 얼마나 남는지를 나타내는 비율입니다.",
+      "신용사건 뒤 기준채무의 가치가 액면금액에서 얼마나 남는지를 나타내는 비율이다.",
     canonicalHref:
       "/finance/markets/credit-derivatives-default-risk-and-tranches#names",
   },
@@ -38116,7 +38116,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "신용 손실 트랜치",
     aliases: ["credit loss tranche"],
     definition:
-      "신용 포트폴리오의 누적손실 가운데 계약이 부담하는 시작점과 끝점을 정한 구간입니다.",
+      "신용 포트폴리오의 누적손실 가운데 계약이 부담하는 시작점과 끝점을 정한 구간이다.",
     canonicalHref:
       "/finance/markets/credit-derivatives-default-risk-and-tranches#names",
   },
@@ -38127,7 +38127,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "종료 일괄상계",
     aliases: ["close-out netting"],
     definition:
-      "종료사건 때 같은 기본계약 아래 거래의 현재가치를 한 통화의 순지급액으로 줄이는 법률 장치입니다.",
+      "종료사건 때 같은 기본계약 아래 거래의 현재가치를 한 통화의 순지급액으로 줄이는 법률 장치이다.",
     canonicalHref:
       "/finance/markets/otc-master-agreement-collateral-netting-and-cva#names",
   },
@@ -38138,7 +38138,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "CSA 담보",
     aliases: ["credit support annex collateral"],
     definition:
-      "문턱·최소이체액·적격자산과 평가주기에 따라 장외 거래의 상대방 노출을 담보로 덮는 약정입니다.",
+      "문턱·최소이체액·적격자산과 평가주기에 따라 장외 거래의 상대방 노출을 담보로 덮는 약정이다.",
     canonicalHref:
       "/finance/markets/otc-master-agreement-collateral-netting-and-cva#names",
   },
@@ -38149,7 +38149,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "신용가치조정(CVA)",
     aliases: ["credit valuation adjustment"],
     definition:
-      "거래상대방의 잠재 부도로 생길 기대손실을 파생상품의 무부도 가치에서 조정한 값입니다.",
+      "거래상대방의 잠재 부도로 생길 기대손실을 파생상품의 무부도 가치에서 조정한 값이다.",
     canonicalHref:
       "/finance/markets/otc-master-agreement-collateral-netting-and-cva#names",
   },
@@ -38160,7 +38160,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "위험가치(VaR)",
     aliases: ["value at risk"],
     definition:
-      "정한 보유기간과 신뢰수준에서 손실분포의 경계를 보여 주는 분위수입니다.",
+      "정한 보유기간과 신뢰수준에서 손실분포의 경계를 보여 주는 분위수다.",
     canonicalHref:
       "/finance/markets/var-expected-shortfall-stress-and-model-risk#names",
   },
@@ -38171,7 +38171,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "예상손실(ES)",
     aliases: ["expected shortfall"],
     definition:
-      "정한 분위수 문턱 바깥의 손실들이 평균적으로 얼마나 큰지를 보여 주는 꼬리 위험 척도입니다.",
+      "정한 분위수 문턱 바깥의 손실들이 평균적으로 얼마나 큰지를 보여 주는 꼬리 위험 척도이다.",
     canonicalHref:
       "/finance/markets/var-expected-shortfall-stress-and-model-risk#names",
   },
@@ -38182,7 +38182,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "스트레스 시험과 모형 위험",
     aliases: ["stress testing and model risk"],
     definition:
-      "지정한 극단 충격을 다시 평가하고 가격·분포·데이터·구현 가정이 틀릴 가능성까지 관리하는 과정입니다.",
+      "지정한 극단 충격을 다시 평가하고 가격·분포·데이터·구현 가정이 틀릴 가능성까지 관리하는 과정이다.",
     canonicalHref:
       "/finance/markets/var-expected-shortfall-stress-and-model-risk#names",
   },
@@ -38193,7 +38193,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "최소분산 헤지비율",
     aliases: ["minimum variance hedge ratio"],
     definition:
-      "현물과 선물 변화의 공분산을 선물 변화의 분산으로 나눠 잔여 손익 변동을 가장 작게 하는 회귀 기울기입니다.",
+      "현물과 선물 변화의 공분산을 선물 변화의 분산으로 나눠 잔여 손익 변동을 가장 작게 하는 회귀 기울기이다.",
     canonicalHref:
       "/finance/markets/minimum-variance-hedge-ratio-and-basis-risk#names",
   },
@@ -38204,7 +38204,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "동적 헤지 재조정",
     aliases: ["dynamic hedge rebalancing"],
     definition:
-      "노출가치와 가격 관계가 바뀔 때 계약 수를 다시 계산하고 체결하는 과정입니다.",
+      "노출가치와 가격 관계가 바뀔 때 계약 수를 다시 계산하고 체결하는 과정이다.",
     canonicalHref:
       "/finance/markets/minimum-variance-hedge-ratio-and-basis-risk#names",
   },
@@ -38215,7 +38215,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "이항 위험중립 가중치",
     aliases: ["risk-neutral binomial weight"],
     definition:
-      "주식과 현금으로 복제한 가격이 맞도록 상승·하락 지급에 붙이는 가격 계산용 가중치입니다.",
+      "주식과 현금으로 복제한 가격이 맞도록 상승·하락 지급에 붙이는 가격 계산용 가중치이다.",
     canonicalHref:
       "/finance/markets/binomial-black-scholes-and-early-exercise#names",
   },
@@ -38226,7 +38226,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "옵션 역진 계산",
     aliases: ["option backward induction"],
     definition:
-      "만기 지급에서 시작해 각 이전 노드의 가중·할인가치를 계산하며 오늘로 돌아오는 방법입니다.",
+      "만기 지급에서 시작해 각 이전 노드의 가중·할인가치를 계산하며 오늘로 돌아오는 방법이다.",
     canonicalHref:
       "/finance/markets/binomial-black-scholes-and-early-exercise#names",
   },
@@ -38237,7 +38237,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "조기행사 경계",
     aliases: ["early exercise boundary"],
     definition:
-      "즉시 행사가치와 계속 보유가치가 같아져 미국형 옵션의 행동이 갈리는 주가·시간 경계입니다.",
+      "즉시 행사가치와 계속 보유가치가 같아져 미국형 옵션의 행동이 갈리는 주가·시간 경계이다.",
     canonicalHref:
       "/finance/markets/binomial-black-scholes-and-early-exercise#names",
   },
@@ -38248,7 +38248,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "내재변동성 표면",
     aliases: ["implied volatility surface"],
     definition:
-      "옵션 시장가격을 가격모형으로 역산해 행사가와 만기 좌표에 놓은 지도입니다.",
+      "옵션 시장가격을 가격모형으로 역산해 행사가와 만기 좌표에 놓은 지도다.",
     canonicalHref:
       "/finance/markets/implied-volatility-surface-skew-and-smile#names",
   },
@@ -38259,7 +38259,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "변동성 스큐와 위험반전",
     aliases: ["volatility skew and risk reversal"],
     definition:
-      "같은 만기와 비슷한 델타의 상승·하락 옵션 내재변동성 차이로 표면의 비대칭을 보는 방법입니다.",
+      "같은 만기에 델타의 절댓값이 비슷한 콜과 풋의 내재변동성 차이로 비대칭을 살피는 방법이다.",
     canonicalHref:
       "/finance/markets/implied-volatility-surface-skew-and-smile#names",
   },
@@ -38269,7 +38269,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "변동성 미소",
     aliases: ["volatility smile"],
-    definition: "중앙 행사가보다 양쪽 날개의 내재변동성이 높은 U자 모양입니다.",
+    definition: "중앙 행사가보다 양쪽 날개의 내재변동성이 높은 U자 모양이다.",
     canonicalHref:
       "/finance/markets/implied-volatility-surface-skew-and-smile#names",
   },
@@ -38280,7 +38280,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "할인계수 부트스트랩",
     aliases: ["discount factor bootstrapping"],
     definition:
-      "앞 만기의 할인계수를 사용해 다음 만기의 할인계수를 차례로 푸는 곡선 생성 방법입니다.",
+      "앞 만기의 할인계수를 사용해 다음 만기의 할인계수를 차례로 푸는 곡선 생성 방법이다.",
     canonicalHref:
       "/finance/markets/yield-curve-bootstrapping-multicurve-and-key-rate-hedging#names",
   },
@@ -38291,7 +38291,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "예상·할인 다중곡선",
     aliases: ["multicurve projection and discounting"],
     definition:
-      "담보 현금흐름을 할인하는 곡선과 기준금리 지급을 예상하는 곡선을 나누는 체계입니다.",
+      "담보 현금흐름을 할인하는 곡선과 기준금리 지급을 예상하는 곡선을 나누는 체계다.",
     canonicalHref:
       "/finance/markets/yield-curve-bootstrapping-multicurve-and-key-rate-hedging#names",
   },
@@ -38302,7 +38302,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "핵심만기 민감도",
     aliases: ["key rate duration"],
     definition:
-      "곡선의 특정 만기 지점이 움직일 때 거래 가치가 얼마나 바뀌는지 보는 민감도입니다.",
+      "곡선의 특정 만기 지점이 움직일 때 거래 가치가 얼마나 바뀌는지 보는 민감도이다.",
     canonicalHref:
       "/finance/markets/yield-curve-bootstrapping-multicurve-and-key-rate-hedging#names",
   },
@@ -38313,7 +38313,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "자금가치조정(FVA)",
     aliases: ["funding valuation adjustment"],
     definition:
-      "거래와 담보가 만드는 자금조달 비용·편익을 파생상품 가치에 반영하는 조정입니다.",
+      "거래와 담보가 만드는 자금조달 비용·편익을 파생상품 가치에 반영하는 조정이다.",
     canonicalHref:
       "/finance/markets/xva-funding-margin-and-wrong-way-risk#names",
   },
@@ -38324,7 +38324,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "증거금가치조정(MVA)",
     aliases: ["margin valuation adjustment"],
     definition:
-      "미래 개시증거금을 조달해 묶어 두는 비용을 반영하는 조정입니다.",
+      "미래 개시증거금을 조달해 묶어 두는 비용을 반영하는 조정이다.",
     canonicalHref:
       "/finance/markets/xva-funding-margin-and-wrong-way-risk#names",
   },
@@ -38335,7 +38335,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "잘못된 방향의 상대방 위험",
     aliases: ["wrong-way counterparty risk"],
     definition:
-      "상대방 신용이 나빠질수록 그 상대에게 받을 노출도 함께 커지는 관계입니다.",
+      "상대방 신용이 나빠질수록 그 상대에게 받을 노출도 함께 커지는 관계다.",
     canonicalHref:
       "/finance/markets/xva-funding-margin-and-wrong-way-risk#names",
   },
@@ -38346,7 +38346,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "시장위험 백테스트",
     aliases: ["market risk backtesting"],
     definition:
-      "과거 위험값과 이후 손익을 비교해 손실 문턱을 넘은 예외를 기록하는 검사입니다.",
+      "과거 위험값과 이후 손익을 비교해 손실 문턱을 넘은 예외를 기록하는 검사이다.",
     canonicalHref:
       "/finance/markets/market-risk-backtesting-pnl-attribution-and-model-governance#names",
   },
@@ -38357,7 +38357,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "손익 귀속 검사",
     aliases: ["profit and loss attribution test"],
     definition:
-      "위험모형이 설명한 손익과 가격 장부의 가상 손익이 함께 움직이고 비슷한 분포인지 비교하는 검사입니다.",
+      "위험모형이 설명한 손익과 가격 장부의 가상 손익이 함께 움직이고 비슷한 분포인지 비교하는 검사이다.",
     canonicalHref:
       "/finance/markets/market-risk-backtesting-pnl-attribution-and-model-governance#names",
   },
@@ -38368,7 +38368,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "유효한 독립 검증",
     aliases: ["effective model challenge"],
     definition:
-      "객관적 전문가가 모형의 개념·자료·구현·사용을 비판하고 실제 변경을 이끄는 과정입니다.",
+      "객관적 전문가가 모형의 개념·자료·구현·사용을 비판하고 실제 변경을 이끄는 과정이다.",
     canonicalHref:
       "/finance/markets/market-risk-backtesting-pnl-attribution-and-model-governance#names",
   },
@@ -91254,7 +91254,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "wage-at-marginal-product",
     relation: "produces",
     reason:
-      "주어진 시급에서 연속적인 내부 선택은 추가 수입과 시급을 비교합니다. 정수·경계·전체 최대와 임금 수용 가정을 함께 확인합니다.",
+      "시급이 주어지고 연속으로 고르는 내부 선택에서는 추가 수입과 시급을 비교한다. 정수와 경계에서의 선택, 전체 최댓값, 임금 수용 가정도 확인한다.",
   },
   {
     from: "marginal-revenue-below-price",
@@ -91275,28 +91275,28 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "minimum-wage-prediction-split",
     relation: "produces",
     reason:
-      "경쟁 기준의 초기 시급과 노동시간을 정한 뒤 최저임금이 구속하는 구간의 선택을 비교합니다.",
+      "경쟁 기준의 처음 시급과 노동시간을 정한 뒤 최저임금의 제약을 받는 구간에서 선택이 어떻게 달라지는지 살핀다.",
   },
   {
     from: "monopsony-wage-gap",
     to: "minimum-wage-prediction-split",
     relation: "produces",
     reason:
-      "같은 시급·상승 공급의 총액에 하한을 적용하면 구간과 꺾인 점이 생깁니다. 노동은 일부 범위에서 늘고 높은 하한에서는 줄 수 있습니다.",
+      "공급이 우상향하고 모든 시간에 같은 시급을 줄 때 임금에 하한을 두면 총액식이 꺾여 구간이 갈린다. 노동은 일부 구간에서 늘고 하한이 높아지면 줄 수 있다.",
   },
   {
     from: "minimum-wage-prediction-split",
     to: "side-by-side-comparison",
     relation: "evaluates",
     reason:
-      "조건과 인상 폭에 따라 다른 예측이 나오므로 실제 비교 가능한 자료와 식별 가정을 검토해야 합니다.",
+      "조건과 인상 폭에 따라 예측이 달라지므로 실제 자료끼리 견줄 수 있는지, 정책의 효과를 가려낼 가정이 맞는지 따진다.",
   },
   {
     from: "side-by-side-comparison",
     to: "neither-model-fits",
     relation: "produces",
     reason:
-      "고용과 가격처럼 다른 결과를 함께 읽어 모형의 추가 조건을 확인합니다. 한 관측이 모든 대안 모형을 확정하거나 배제하지는 않습니다.",
+      "고용과 가격처럼 서로 다른 결과를 함께 읽고 모형에 필요한 추가 조건을 살핀다. 하나의 관측으로 모든 대안 모형을 확정하거나 배제할 수는 없다.",
   },
   {
     from: "neither-model-fits",
@@ -91310,47 +91310,47 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cumulative-share-curve",
     relation: "produces",
     reason:
-      "사람 하나만 세면 방향이 결정되지 않으므로, 사람과 몫을 함께 쌓아 세는 방법이 필요해집니다.",
+      "사람 수만으로는 방향을 알 수 없어 인원과 소득을 함께 더한다.",
   },
   {
     from: "cumulative-share-curve",
     to: "bow-bending-rule",
     relation: "produces",
     reason:
-      "누적으로 그리면 시작점과 끝점이 고정되므로, 남는 차이가 휜 정도 하나로 좁혀집니다.",
+      "누적 비율로 그리면 두 끝은 고정되므로 중간이 휜 정도에서 차이가 드러난다.",
   },
   {
     from: "bow-bending-rule",
     to: "area-ratio-summary",
     relation: "produces",
     reason:
-      "차이가 휜 정도에만 남는다면 그 휜 양을 재는 것으로 비교를 숫자 하나로 바꿀 수 있습니다.",
+      "휜 부분의 넓이를 재면 곡선을 숫자 하나로 요약해 비교할 수 있다.",
   },
   {
     from: "area-ratio-summary",
     to: "crossing-curves-incomparability",
     relation: "constrains",
     reason:
-      "평균적으로 얼마나 떨어졌는지만 담는 값이라, 어디서 떨어졌는지가 다른 두 분배를 같은 값으로 뭉갭니다.",
+      "평균적으로 얼마나 떨어졌는지만 나타내는 값이라 두 분배에서 벌어진 구간이 달라도 같은 값이 나올 수 있다.",
   },
   {
     "from": "monopsony-wage-gap",
     "to": "two-sources-of-wage-spread",
     "relation": "produces",
-    "reason": "노동에서 생기는 수입이 같아도 구직·교섭·이동 조건과 고용주가 마주한 공급 관계에 따라 임금이 달라질 수 있습니다."
+    "reason": "노동으로 얻는 수입이 같아도 구직과 교섭, 이동 조건과 고용주가 마주한 노동공급 관계에 따라 임금이 달라질 수 있다."
   },
   {
     "from": "value-of-marginal-product",
     "to": "two-sources-of-wage-spread",
     "relation": "produces",
-    "reason": "노동을 추가해 생기는 생산과 수입 자체가 달라지는 경로를 임금 차이의 다른 조건과 구분합니다."
+    "reason": "노동을 더 쓸 때 생산과 수입 자체가 달라지는 경로와 임금 차이를 낳는 다른 조건을 구분한다."
   },
   {
     from: "cumulative-share-curve",
     to: "two-sources-of-wage-spread",
     relation: "constrains",
     reason:
-      "곡선은 두 갈래를 합한 결과만 보이므로, 어느 쪽이 얼마인지는 이 방법으로 가를 수 없습니다.",
+      "곡선에는 두 원인이 합쳐진 결과만 보여 각각의 영향을 구분할 수 없다.",
   },
   {
     from: "efficiency-is-not-fairness",
@@ -91363,7 +91363,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     "from": "neither-model-fits",
     "to": "crossing-curves-incomparability",
     "relation": "contrasts",
-    "reason": "관측된 순서나 하나의 예측과의 일치만으로 모든 설명·가치 판단이 정해지지 않는다는 해석 원칙을 연결합니다."
+    "reason": "관측한 순서나 한 예측과의 일치만으로 모든 설명과 가치 판단을 결정할 수 없다는 원칙을 적용한다."
   },
   {
     from: "multiplicative-vs-additive-growth",
@@ -92008,63 +92008,63 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "working-capital-gap",
     relation: "produces",
     reason:
-      "총액과 순액 매출의 결과를 확인해야 운전자금 간격이 어디서 생기는지 같은 사례로 추적할 수 있습니다.",
+      "매출을 총액과 순액 중 어느 쪽으로 기록하는지 살핀 뒤 같은 거래에서 운전자금이 언제부터 언제까지 묶이는지 확인한다.",
     from: "gross-net-revenue",
   },
   {
     to: "contribution-cash-trace",
     relation: "produces",
     reason:
-      "운전자금 간격의 결과를 확인해야 거래당 남는 돈의 추적이 어디서 생기는지 같은 사례로 추적할 수 있습니다.",
+      "언제까지 돈이 묶이는지 확인한 뒤 같은 거래에서 비용을 빼고 얼마가 남는지 계산한다.",
     from: "working-capital-gap",
   },
   {
     to: "shop-contribution-margin",
     relation: "extends",
     reason:
-      "거래당 남는 돈의 추적을 이 글의 점포의 건당 공헌이익 사례로 확장해 장부를 연결합니다.",
+      "거래마다 남은 돈을 구한 방법으로 점포가 한 건을 팔아 벌어들이는 공헌이익을 계산한다.",
     from: "contribution-cash-trace",
   },
   {
     to: "shop-break-even-count",
     relation: "produces",
     reason:
-      "점포의 건당 공헌이익의 결과를 확인해야 점포의 손익분기 판매량이 어디서 생기는지 같은 사례로 추적할 수 있습니다.",
+      "점포에서 한 건을 팔아 고정비에 얼마를 보탤 수 있는지 알면 손익분기점에 필요한 판매량을 계산할 수 있다.",
     from: "shop-contribution-margin",
   },
   {
     to: "shop-investment-recovery",
     relation: "produces",
     reason:
-      "점포의 손익분기 판매량의 결과를 확인해야 개업비 회수 기간이 어디서 생기는지 같은 사례로 추적할 수 있습니다.",
+      "손익분기점을 넘겨 남긴 돈으로 개업비를 얼마 만에 회수할 수 있는지 계산한다.",
     from: "shop-break-even-count",
   },
   {
     to: "site-conversion-funnel",
     relation: "extends",
     reason:
-      "점포의 손익분기 판매량을 이 글의 통행에서 구매까지의 전환 사례로 확장해 장부를 연결합니다.",
+      "손익분기점에 이르려면 몇 건을 팔아야 하는지 구한 뒤 점포 앞을 지나는 사람 중 몇 명이 실제로 구매할지 살핀다.",
     from: "shop-break-even-count",
   },
   {
     to: "site-permitted-use",
     relation: "produces",
     reason:
-      "통행에서 구매까지의 전환의 결과를 확인해야 점포의 허용 용도가 어디서 생기는지 같은 사례로 추적할 수 있습니다.",
+      "통행이 구매로 이어질 가능성을 살핀 뒤 그 점포를 원하는 업종으로 쓸 수 있는지도 따로 확인한다.",
     from: "site-conversion-funnel",
   },
   {
     to: "site-downside-budget",
     relation: "produces",
     reason:
-      "점포의 허용 용도의 결과를 확인해야 입지의 하방 예산이 어디서 생기는지 같은 사례로 추적할 수 있습니다.",
+      "점포의 허용 용도를 확인한 뒤 손님이 줄어들 때 감당할 비용과 필요한 현금을 계산한다.",
     from: "site-permitted-use",
   },
   {
     to: "fitout-dependency-order",
     relation: "extends",
     reason:
-      "점포의 허용 용도를 이 글의 점포 공사의 선후관계 사례로 확장해 장부를 연결합니다.",
+      "점포에서 허용하는 업종과 설비를 먼저 확인하고 그 조건에 맞춰 공사 순서를 정한다.",
     from: "site-permitted-use",
   },
   {
@@ -92085,7 +92085,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "lease-right-and-deposit",
     relation: "extends",
     reason:
-      "점포의 고정비 계산을 이 글의 사용권과 보증금 청구권 사례로 확장해 장부를 연결합니다.",
+      "점포의 고정비를 구할 때 공간을 쓸 권리와 보증금을 돌려받을 권리를 구분한다.",
     from: "shop-break-even-count",
   },
   {
@@ -92148,7 +92148,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "franchise-split-ledger",
     relation: "extends",
     reason:
-      "점포의 손익분기 판매량을 이 글의 가맹본부와 점주의 분리 장부 사례로 확장해 장부를 연결합니다.",
+      "가맹점의 손익분기점을 계산할 때는 본부와 점주의 장부를 나눠 본다.",
     from: "shop-break-even-count",
   },
   {
@@ -92190,7 +92190,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "global-value-added-chain",
     relation: "extends",
     reason:
-      "총액과 순액을 구분하는 사업 장부를 이 글의 국제 가치사슬의 부가가치 사례로 확장해 장부를 연결합니다.",
+      "매출 총액과 순액을 구분했듯이 국제 가치사슬에서도 전체 출하액과 각 단계에서 더한 가치를 구분한다.",
     from: "gross-net-revenue",
   },
   {
@@ -92269,14 +92269,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "shop-stock-reconciliation",
     relation: "prerequisite",
     reason:
-      "건당 남는 돈을 계산하려면 실제 사용과 폐기를 나누어 원가를 맞춰야 합니다.",
+      "한 건을 팔아 남긴 돈을 계산하려면 실제로 쓴 재료와 버린 재료를 구분해 원가를 맞춰야 한다.",
   },
   {
     from: "working-capital-gap",
     to: "shop-payout-reconciliation",
     relation: "prerequisite",
     reason:
-      "주문과 입금의 시점 차이를 이해한 뒤 정산 대상과 지급일을 대조합니다.",
+      "주문일과 입금일이 다르므로 어떤 주문을 정산하는지 지급일과 함께 대조한다.",
   },
   {
     from: "shop-stock-reconciliation",
@@ -92290,7 +92290,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "shop-contribution-margin",
     relation: "constrains",
     reason:
-      "실제 근무와 지급의무가 주문별 기여 뒤 남는 점포 현금을 제한합니다.",
+      "주문마다 남은 돈에서 실제 근무에 따라 지급할 금액을 빼야 가게의 현금 여유가 얼마인지 알 수 있다.",
   },
   {
     from: "country-seven-ledgers",
@@ -93906,189 +93906,189 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "credit-recovery-rate",
     relation: "prerequisite",
     reason:
-      "CDS 스프레드와 신용보호을 먼저 구분해야 신용 회수율이 사례에서 맡는 가격 역할을 이해할 수 있습니다.",
+      "CDS의 정기 프리미엄은 스프레드로 구하고 신용사건이 생겼을 때 지급할 금액은 회수율을 반영해 구한다.",
   },
   {
     from: "credit-recovery-rate",
     to: "credit-loss-tranche",
     relation: "extends",
     reason:
-      "신용 회수율의 계산을 실제 판단과 남는 위험인 신용 손실 트랜치으로 확장합니다.",
+      "회수율을 반영해 지수의 누적손실을 계산한 뒤 어느 트랜치까지 손실이 생기는지 확인한다.",
   },
   {
     from: "credit-loss-tranche",
     to: "cds-spread-protection",
     relation: "constrains",
     reason:
-      "신용 손실 트랜치은 CDS 스프레드와 신용보호을 현실에 적용할 때의 범위와 한계를 정합니다.",
+      "트랜치가 어느 구간을 부담하느냐에 따라 같은 신용보호 금액이라도 위험과 스프레드가 달라질 수 있다.",
   },
   {
     from: "close-out-netting",
     to: "credit-support-annex",
     relation: "prerequisite",
     reason:
-      "종료 일괄상계을 먼저 구분해야 CSA 담보이 사례에서 맡는 가격 역할을 이해할 수 있습니다.",
+      "종료 때 상계할 수 있는 금액을 구한 뒤 CSA에 따라 쓸 수 있는 담보를 확인한다.",
   },
   {
     from: "credit-support-annex",
     to: "credit-valuation-adjustment",
     relation: "extends",
     reason:
-      "CSA 담보의 계산을 실제 판단과 남는 위험인 신용가치조정(CVA)으로 확장합니다.",
+      "CSA 담보를 뺀 뒤 남는 미래의 양의 노출을 구하고 상대의 신용위험을 CVA로 가격에 반영한다.",
   },
   {
     from: "credit-valuation-adjustment",
     to: "close-out-netting",
     relation: "constrains",
     reason:
-      "신용가치조정(CVA)은 종료 일괄상계을 현실에 적용할 때의 범위와 한계를 정합니다.",
+      "종료 일괄상계로 노출을 줄여도 거래 상대의 부도위험을 반영한 신용가치조정이 필요할 수 있다.",
   },
   {
     from: "value-at-risk",
     to: "expected-shortfall",
     relation: "prerequisite",
     reason:
-      "위험가치(VaR)을 먼저 구분해야 예상손실(ES)이 사례에서 맡는 가격 역할을 이해할 수 있습니다.",
+      "위험가치(VaR)로 손실의 문턱을 찾은 뒤 예상손실(ES)로 큰 손실의 평균을 확인한다.",
   },
   {
     from: "expected-shortfall",
     to: "stress-testing-model-risk",
     relation: "extends",
     reason:
-      "예상손실(ES)의 계산을 실제 판단과 남는 위험인 스트레스 시험과 모형 위험으로 확장합니다.",
+      "예상손실만으로 알 수 없는 위험은 스트레스 시험으로 점검하고 모형이 놓친 충격을 찾는다.",
   },
   {
     from: "stress-testing-model-risk",
     to: "value-at-risk",
     relation: "constrains",
     reason:
-      "스트레스 시험과 모형 위험은 위험가치(VaR)을 현실에 적용할 때의 범위와 한계를 정합니다.",
+      "스트레스 시험과 모형 검증으로 위험가치(VaR)를 실제 판단에 쓸 때의 한계를 파악한다.",
   },
   {
     from: "minimum-variance-hedge-ratio",
     to: "basis-risk-in-hedging",
     relation: "prerequisite",
     reason:
-      "손익의 분산을 최소화하는 헤지 비율을 먼저 구하면 헤지한 뒤 남는 베이시스 위험을 계산하고 검증할 수 있다.",
+      "손익의 분산이 가장 작아지도록 계약 수를 정해도 현물과 선물의 가격 차이가 움직이면 위험이 남는다.",
   },
   {
     from: "basis-risk-in-hedging",
     to: "dynamic-hedge-rebalancing",
     relation: "extends",
     reason:
-      "헤지 비율을 계속 조정하는 경우에도 남는 베이시스 위험을 살펴본다.",
+      "베이시스 위험이 커지면 노출과 가격 관계를 다시 확인해 헤지 수량을 조정할지 결정한다.",
   },
   {
     from: "dynamic-hedge-rebalancing",
     to: "minimum-variance-hedge-ratio",
     relation: "constrains",
     reason:
-      "동적 헤지 재조정 개념은 최소분산 헤지비율 개념을 현실에 적용할 때의 범위와 수정 조건을 정합니다.",
+      "동적 재조정에서는 최소분산 헤지비율을 다시 구하는 시점과 비용을 고려한다.",
   },
   {
     from: "risk-neutral-binomial-weight",
     to: "backward-induction-option-value",
     relation: "prerequisite",
     reason:
-      "이항 위험중립 가중치 개념을 먼저 구분해야 옵션 역진 계산 개념의 계산과 검증을 이해할 수 있습니다.",
+      "위험중립 가중치로 두 가지 지급액의 가중평균을 구하고 이를 할인하는 과정을 반복해 역진 계산을 한다.",
   },
   {
     from: "backward-induction-option-value",
     to: "early-exercise-boundary",
     relation: "extends",
     reason:
-      "옵션 역진 계산 개념을 실제 적용과 남는 위험인 조기행사 경계 개념으로 확장합니다.",
+      "역진 계산으로 구한 보유 가치와 즉시 행사 가치를 비교해 조기행사 경계를 찾는다.",
   },
   {
     from: "early-exercise-boundary",
     to: "risk-neutral-binomial-weight",
     relation: "constrains",
     reason:
-      "조기행사 경계 개념은 이항 위험중립 가중치 개념을 현실에 적용할 때의 범위와 수정 조건을 정합니다.",
+      "조기행사 경계에 이르면 위험중립 가중치로 구한 보유 가치와 즉시 행사 가치가 같아진다.",
   },
   {
     from: "implied-volatility-surface",
     to: "volatility-skew-risk-reversal",
     relation: "prerequisite",
     reason:
-      "내재변동성 표면 개념을 먼저 구분해야 변동성 스큐와 위험반전 개념의 계산과 검증을 이해할 수 있습니다.",
+      "내재변동성 표면에서 같은 만기의 콜과 풋을 골라 위험반전을 구하면 스큐를 살필 수 있다.",
   },
   {
     from: "volatility-skew-risk-reversal",
     to: "volatility-smile",
     relation: "extends",
     reason:
-      "변동성 스큐와 위험반전 개념을 실제 적용과 남는 위험인 변동성 미소 개념으로 확장합니다.",
+      "변동성 스큐는 양쪽이 얼마나 기울었는지, 미소는 양쪽이 중앙보다 높은지 보여 준다.",
   },
   {
     from: "volatility-smile",
     to: "implied-volatility-surface",
     relation: "constrains",
     reason:
-      "변동성 미소 개념은 내재변동성 표면 개념을 현실에 적용할 때의 범위와 수정 조건을 정합니다.",
+      "변동성 미소는 내재변동성 표면에서 중앙과 양쪽 끝에 서로 다른 충격을 줘야 하는 이유를 보여 준다.",
   },
   {
     from: "discount-factor-bootstrapping",
     to: "multicurve-projection-discounting",
     relation: "prerequisite",
     reason:
-      "할인계수 부트스트랩 개념을 먼저 구분해야 예상·할인 다중곡선 개념의 계산과 검증을 이해할 수 있습니다.",
+      "부트스트랩으로 구한 할인계수로 미래 금액을 할인하고, 필요하면 다른 곡선으로 변동금리 지급액을 예상한다.",
   },
   {
     from: "multicurve-projection-discounting",
     to: "key-rate-duration",
     relation: "extends",
     reason:
-      "예상·할인 다중곡선 개념을 실제 적용과 남는 위험인 핵심만기 민감도 개념으로 확장합니다.",
+      "다중곡선에서는 예상 곡선과 할인 곡선의 만기별 금리를 움직여 민감도를 구분한다.",
   },
   {
     from: "key-rate-duration",
     to: "discount-factor-bootstrapping",
     relation: "constrains",
     reason:
-      "핵심만기 민감도 개념은 할인계수 부트스트랩 개념을 현실에 적용할 때의 범위와 수정 조건을 정합니다.",
+      "핵심만기별 민감도를 재면 부트스트랩한 곡선의 어느 지점에서 위험이 커지는지 알 수 있다.",
   },
   {
     from: "funding-valuation-adjustment",
     to: "margin-valuation-adjustment",
     relation: "prerequisite",
     reason:
-      "자금가치조정(FVA) 개념을 먼저 구분해야 증거금가치조정(MVA) 개념의 계산과 검증을 이해할 수 있습니다.",
+      "FVA에서 이미 반영한 조달비용을 확인한 뒤 MVA에서 개시증거금에 대한 비용을 중복해 빼지 않도록 한다.",
   },
   {
     from: "margin-valuation-adjustment",
     to: "wrong-way-counterparty-risk",
     relation: "extends",
     reason:
-      "증거금가치조정(MVA) 개념을 실제 적용과 남는 위험인 잘못된 방향의 상대방 위험 개념으로 확장합니다.",
+      "개시증거금의 조달비용을 반영한 뒤에도 상대방 신용과 노출이 함께 악화되는 위험은 따로 살펴야 한다.",
   },
   {
     from: "wrong-way-counterparty-risk",
     to: "funding-valuation-adjustment",
     relation: "constrains",
     reason:
-      "잘못된 방향의 상대방 위험 개념은 자금가치조정(FVA) 개념을 현실에 적용할 때의 범위와 수정 조건을 정합니다.",
+      "상대방의 부도 위험과 노출이 동시에 커지는 경로에서 담보와 필요 자금을 다시 계산해 FVA에 반영한다.",
   },
   {
     from: "market-risk-backtesting",
     to: "pnl-attribution-test",
     relation: "prerequisite",
     reason:
-      "시장위험 백테스트 개념을 먼저 구분해야 손익 귀속 검사 개념의 계산과 검증을 이해할 수 있습니다.",
+      "백테스트로 예외를 센 뒤 손익 귀속 검사로 위험모형이 평소 손익도 잘 설명하는지 확인한다.",
   },
   {
     from: "pnl-attribution-test",
     to: "effective-model-challenge",
     relation: "extends",
     reason:
-      "손익 귀속 검사 개념을 실제 적용과 남는 위험인 유효한 독립 검증 개념으로 확장합니다.",
+      "독립 검증에서는 손익 귀속 검사에서 드러난 차이가 자료와 구현, 사용 범위 중 어디서 생겼는지 살핀다.",
   },
   {
     from: "effective-model-challenge",
     to: "market-risk-backtesting",
     relation: "constrains",
     reason:
-      "유효한 독립 검증 개념은 시장위험 백테스트 개념을 현실에 적용할 때의 범위와 수정 조건을 정합니다.",
+      "검증자는 백테스트의 예외가 반복된 원인을 조사하고 모형과 한도를 고치도록 요구할 수 있어야 한다.",
   },
   {
     from: "risk-neutral-pricing",
@@ -94151,7 +94151,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "local-volatility-model",
     relation: "prerequisite",
     reason:
-      "implied-volatility-surface에서 local-volatility-model로 계산과 위험 판단을 확장합니다.",
+      "행사가와 만기별 옵션 가격을 이용해 내재변동성 표면을 읽고 지역변동성 함수를 추정한다.",
   },
   {
     from: "local-volatility-model",
@@ -94172,7 +94172,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "short-rate-model",
     relation: "prerequisite",
     reason:
-      "discount-factor-bootstrapping에서 short-rate-model로 계산과 위험 판단을 확장합니다.",
+      "할인계수로 현재의 금리곡선을 구한 뒤 단기금리 모형으로 향후 금리 경로가 거래 가치에 미치는 영향을 살핀다.",
   },
   {
     from: "short-rate-model",
@@ -94193,14 +94193,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "default-intensity-curve",
     relation: "prerequisite",
     reason:
-      "credit-recovery-rate에서 default-intensity-curve로 계산과 위험 판단을 확장합니다.",
+      "회수율에 따른 손실률을 알면 신용보호 가격에서 만기별 부도 강도를 추정할 수 있다.",
   },
   {
     from: "credit-loss-tranche",
     to: "default-correlation",
     relation: "prerequisite",
     reason:
-      "credit-loss-tranche에서 default-correlation로 계산과 위험 판단을 확장합니다.",
+      "각 트랜치의 손실을 계산할 때 여러 기업의 부도 사이에 어느 정도 상관관계가 있는지 살핀다.",
   },
   {
     from: "default-intensity-curve",
@@ -94291,7 +94291,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "netting-legal-enforceability",
     relation: "prerequisite",
     reason:
-      "close-out-netting에서 netting-legal-enforceability로 실제 국가·계약 판단을 확장합니다.",
+      "도산 절차에서 종료 일괄상계를 집행할 수 있는지 국가와 계약별로 확인한다.",
   },
   {
     from: "netting-legal-enforceability",
@@ -95117,7 +95117,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "collective-wage-setting-history",
     relation: "extends",
     reason:
-      "생산성과 협상력에서 생기는 임금 차이를 조직된 교섭과 적용 범위의 역사로 확장합니다.",
+      "생산성과 협상력에서 생기는 임금 차이를 단체교섭의 역사와 그 적용 범위로 이어 살핀다.",
   },
   {
     from: "collective-wage-setting-history",
@@ -97907,7 +97907,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "working-capital-gap",
     to: "biz-tips-grant-without-dilution",
     relation: "constrains",
-    reason: "출연금은 지분을 가져가지 않지만 일상 지출에 쓸 수 없어 운전자금 간격을 메우는 돈으로 세지 않습니다.",
+    reason: "출연금을 받아도 지분을 내주지는 않는다. 이 사례에서는 일상 지출에 쓸 수 없어 운전자금이 묶인 기간을 메울 돈에서 제외한다.",
   },
   {
     from: "biz-tips-grant-without-dilution",
@@ -97961,7 +97961,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "working-capital-gap",
     to: "biz-equity-primary-secondary-cash",
     relation: "constrains",
-    reason: "구주 거래 대금은 회사 통장에 들어오지 않으므로 운전자금 간격을 메우는 돈으로 셀 수 없습니다.",
+    reason: "구주를 판 돈은 회사 통장에 들어오지 않으므로 운전자금이 묶인 동안 쓸 돈에 넣지 않는다.",
   },
   {
     from: "biz-equity-pre-post-money-pricing",
@@ -98105,7 +98105,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "working-capital-gap",
     to: "biz-runway-net-burn-months",
     relation: "prerequisite",
-    reason: "매출로 잡혀도 아직 들어오지 않은 돈을 빼야 하므로, 런웨이의 월 회수는 운전자금 간격을 이해한 뒤에야 바르게 셀 수 있습니다.",
+    reason: "매출로 적어도 아직 받지 못한 돈은 뺀다. 보유 현금으로 버틸 수 있는 기간인 런웨이를 계산할 때는 달마다 실제로 회수한 돈을 센다.",
   },
   {
     from: "biz-tips-private-first-screening",
@@ -98159,7 +98159,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "working-capital-gap",
     to: "biz-cash-acceptance-to-cash-chain",
     relation: "prerequisite",
-    reason: "매출이 생겨도 현금이 늦게 들어오면 비용을 낼 돈이 모자란다는 간격을 알아야 검수 날짜 하나가 왜 현금 계획을 흔드는지 보입니다.",
+    reason: "매출이 생겨도 입금이 늦어지면 비용을 낼 돈이 모자랄 수 있다. 검수 날짜가 현금 계획을 바꾸는 이유다.",
   },
   {
     from: "biz-cash-acceptance-to-cash-chain",
@@ -98195,7 +98195,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "gross-net-revenue",
     to: "biz-cash-recurring-revenue-retention",
     relation: "constrains",
-    reason: "리셀러를 거칠 때 고객 가격과 리셀러 청구액 가운데 무엇을 매출로 세는지가 반복 매출의 크기를 바꿉니다.",
+    reason: "리셀러를 거친 거래에서는 고객 가격과 리셀러 청구액 중 어느 쪽으로 매출을 잡느냐에 따라 반복 매출의 크기가 달라진다.",
   },
   {
     from: "biz-cash-tax-invoice-deadline-penalty",
@@ -98237,13 +98237,13 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "working-capital-gap",
     to: "biz-procure-inspection-payment-clock",
     relation: "constrains",
-    reason: "청구 뒤 지급은 빠르지만 검사 기간과 보완 요구가 입금을 밀어 운전자금 간격을 만듭니다.",
+    reason: "청구 뒤 지급이 빨라도 검사 기간과 보완 요구로 입금이 늦어져 운전자금이 묶일 수 있다.",
   },
   {
     from: "working-capital-gap",
     to: "biz-procure-guarantee-ladder",
     relation: "constrains",
-    reason: "담보를 현금이나 보증 한도로 맡기는 동안 그 몫은 다른 사업과 운영에 쓸 수 없습니다.",
+    reason: "현금이나 보증 한도를 담보로 맡겨 둔 동안에는 그 몫을 다른 사업이나 운영에 쓸 수 없다.",
   },
   {
     from: "biz-tips-grant-without-dilution",
@@ -98291,13 +98291,13 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "working-capital-gap",
     to: "biz-gov-annual-close-approval",
     relation: "contrasts",
-    reason: "개발비를 자산으로 올려 결산상 손실이 줄어도 통장의 현금은 그대로라 장부 이익과 현금을 따로 읽어야 합니다.",
+    reason: "개발비를 자산으로 잡아 결산상 손실이 줄어도 통장 잔액은 그대로다. 장부의 이익과 실제 현금을 구분하는 이유다.",
   },
   {
     from: "working-capital-gap",
     to: "biz-tax-filing-calendar",
     relation: "extends",
-    reason: "세금 달력은 3월 말, 4월 말, 8월 말처럼 현금이 몰려 나가는 날짜를 정해 운전자금 간격을 계산할 자리를 알려 줍니다.",
+    reason: "세금 달력에서 3월 말, 4월 말, 8월 말처럼 한꺼번에 돈이 나가는 날짜를 확인하면 운전자금이 모자랄 기간을 계산할 수 있다.",
   },
   {
     from: "biz-tax-filing-calendar",
