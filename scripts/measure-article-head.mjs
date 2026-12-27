@@ -11,14 +11,17 @@
 //   ⑤ 가로 넘침
 //   --ledger: 원장의 모든 글을 잰다(배포 검사).
 //   ⑥ 큰 그림 앞에 위치 설명 글이나 접힌 상자(details·aria-expanded=false)가 남는지
-// 처리한 글(원장 src/content/book-toc/flow/ai-articles.ts에 있는 글, 또는 화면에 [data-article-head]가 있는 글)에서
+//   ⑦ 장의 현재 글 이름과 아래 위치 그림의 이름이 모두 보이고 같은지
+// 처리한 글(원장 src/content/book-toc/flow/article-flows.ts에 있는 글, 또는 화면에 [data-article-head]가 있는 글)에서
 // ②(첫 장면이 아니라 모든 장면의 무대 svg가 완전히 안에 들어와야 한다)가 실패하거나, 위치 그림이 없거나, 절 머리 그림이 없는 절이 있거나, 원장에 있는데 화면에 큰 그림이 없거나, ⑥이 있거나, ⑤가 있으면 비정상 종료(exit 1)한다.
 // --progress: .ops-logs/article_bigpicture_progress.md를 갱신한다(전 위치·커밋 칸은 기존 값을 유지).
 import fs from "node:fs";
 import { chromium } from "playwright";
-import { AI_ARTICLE_FLOW } from "../src/content/book-toc/flow/ai-articles.ts";
-import { GPU_ARTICLE_FLOW } from "../src/content/book-toc/flow/gpu-articles.ts";
-import { CLOUD_ARTICLE_FLOW } from "../src/content/book-toc/flow/cloud-articles.ts";
+import { ARTICLE_FLOWS } from "../src/content/book-toc/flow/article-flows.ts";
+import { BOOK_FLOWS } from "../src/content/book-toc/flow/index.ts";
+import { BOOK_BRANCHES } from "../src/content/book-toc/flow/branches.ts";
+import { createArticleHeadChecks } from "./lib/article-head-dom.mjs";
+import { articleHref } from "./lib/route-href.mjs";
 
 const args = process.argv.slice(2);
 const opt = (name, fallback) => {
@@ -31,11 +34,10 @@ const base = opt("--base", "http://127.0.0.1:4291/blog").replace(/\/$/, "");
 const jsonOut = opt("--json", null);
 const progress = args.includes("--progress");
 // 여러 줄로 쓴 장면이나 주석을 글로 오인하지 않도록 실제 원장 키를 사용한다.
-const ledger = new Map([
-  ...Object.entries(AI_ARTICLE_FLOW).map(([slug, entry]) => [`ai/${slug}`, entry.scenes]),
-  ...Object.entries(GPU_ARTICLE_FLOW).map(([slug, entry]) => [`gpu/${slug}`, entry.scenes]),
-  ...Object.entries(CLOUD_ARTICLE_FLOW).map(([slug, entry]) => [`cloud/${slug}`, entry.scenes]),
-]);
+const ledger = new Map();
+for (const [category, articles] of Object.entries(ARTICLE_FLOWS)) {
+  for (const [slug, entry] of Object.entries(articles)) ledger.set(category + "/" + slug, entry.scenes);
+}
 if (args.includes("--ledger")) routes = [...ledger.keys()];
 if (!routes.length) {
   console.error("검사할 글이 없다. 글 주소를 지정하거나 --ledger와 원장을 확인한다.");
@@ -47,7 +49,18 @@ const VIEWPORTS = [
   { name: "390", width: 390, height: 800 },
 ];
 
-function measureInPage() {
+// 글별 spec은 불러오지 않는다. 장면의 위치 세 값은 책의 장 원장 또는 곁가지 원장이 소유한다.
+const positions = new Map();
+for (const [category, entries] of Object.entries(BOOK_FLOWS)) {
+  for (const entry of Object.values(entries)) {
+    if (entry.layer !== "chapter") continue;
+    for (const { target, position } of entry.scenes) {
+      if (target) positions.set(target.includes("/") ? target : category + "/" + target, position);
+    }
+  }
+}
+
+function measureInPage({ checks, expected }) {
   const scrollY = window.scrollY;
   const abs = (el) => {
     const r = el.getBoundingClientRect();
@@ -68,7 +81,8 @@ function measureInPage() {
   const out = {
     hasHead: !!head,
     position: position && visible(position) ? abs(position) : null,
-    current: !!position?.querySelector('[aria-current="step"]'),
+    ...checks.position(expected),
+    headRoute: head?.dataset.articleHead,
     headerBottom: root.querySelector("header")?.getBoundingClientRect().bottom ?? 0,
     stage: stage ? abs(stage) : null,
     card: card ? abs(card) : null,
@@ -111,20 +125,7 @@ function measureInPage() {
   out.vizCount = { svg: viz.filter((v) => v.el.tagName.toLowerCase() === "svg" || v.el.querySelector?.("svg[role=img]")).length, html: viz.filter((v) => !(v.el.tagName.toLowerCase() === "svg" || v.el.querySelector?.("svg[role=img]"))).length };
   out.firstVizTop = viz.length ? Math.round(Math.min(...viz.map((v) => v.top))) : null;
   // ④ 절 머리 그림이 없는 절
-  const review = /^(?:prerequisites?|prereq|terms?|glossary|concept-graph|exercises?|prediction-questions|sources|references|learning-contract)$/;
-  const sections = [...(content ?? article).querySelectorAll("section[id]")].filter(
-    (s) => !review.test(s.id) && visible(s) && [...s.querySelectorAll("h2")].some((h) => h.closest("section") === s),
-  );
-  out.sectionIds = sections.map((s) => s.id);
-  out.sections = sections.length;
-  out.sectionsWithoutHeadVizIds = sections.filter((s) => {
-    const h2 = s.querySelector("h2");
-    const first = [...s.querySelectorAll(`${vizSelector}, p, ul, ol, h3, blockquote, pre`)].find(
-      (el) => visible(el) && !h2.contains(el) && (h2.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING),
-    );
-    return !first?.matches(vizSelector) || first.getBoundingClientRect().top - h2.getBoundingClientRect().bottom > 600;
-  }).map((s) => s.id);
-  out.sectionsWithoutHeadViz = out.sectionsWithoutHeadVizIds.length;
+  Object.assign(out, checks.sections());
   out.horizontalOverflow = document.documentElement.scrollWidth > window.innerWidth;
   return out;
 }
@@ -134,30 +135,39 @@ const results = [];
 let failed = false;
 for (const route of routes) {
   const scenes = ledger.get(route);
+  const expected = positions.get(route) ?? BOOK_BRANCHES[route]?.position;
   const result = { route, processed: !!scenes, widths: {}, failures: [] };
   for (const vp of VIEWPORTS) {
     const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, reducedMotion: "reduce" });
     const page = await context.newPage();
-    await page.goto(`${base}/cs/${route}`, { waitUntil: "networkidle", timeout: 120000 });
+    await page.goto(`${base}${articleHref(route)}`, { waitUntil: "networkidle", timeout: 120000 });
     await page.waitForSelector("#root article h1", { timeout: 60000 });
     const tag = `@${vp.name}`;
     const head = page.locator("#root [data-article-head]");
     const fig = head.locator("[data-article-big-picture] figure[data-viz=short-explainer]");
-    if (scenes) {
+    if (scenes || await head.count()) {
       await page.locator("#root [data-article-content] section[id] h2").first().waitFor({ timeout: 30000 });
       await fig.locator('svg[role="img"]:visible').first().waitFor({ timeout: 30000 }).catch(() => {});
     }
     await page.evaluate(() => document.fonts.ready);
-    const m = await page.evaluate(measureInPage);
+    const checks = await page.evaluateHandle(createArticleHeadChecks);
+    const m = await page.evaluate(measureInPage, { checks, expected });
+    if (m.hasHead) {
+      for (const issue of m.issues) result.failures.push(tag + " " + issue);
+      if (scenes && !expected) result.failures.push(tag + " 원장에서 글 위치를 찾을 수 없다");
+      if (m.unowned.length) result.failures.push(tag + " 본문 절 id가 없는 제목 " + m.unowned.join(", "));
+      if (new Set(m.sectionIds).size !== m.sectionIds.length) result.failures.push(tag + " 본문 절이나 제목이 중복됐다");
+    }
     m.sceneStages = [];
-    if (await fig.count()) {
-      const count = await fig.locator('svg[role="img"]').count();
-      if (scenes && (count !== scenes.length || m.sectionIds.join("|") !== scenes.map((s) => s.target).join("|"))) {
+    const count = await fig.locator('svg[role="img"]').count();
+    if (await head.count() === 1 && await fig.count() === 1) {
+      const targets = scenes?.map((s) => s.target) ?? m.sectionIds;
+      if (count !== targets.length || m.sectionIds.join("|") !== targets.join("|")) {
         result.failures.push(`${tag} 본문 절과 장면이 일치하지 않는다. 본문 ${m.sectionIds.join(", ")}, 장면 ${count}개`);
       }
       // 실제 버튼을 한 번씩 눌러 이동한다. 겹쳐 둔 다른 장면이 클릭을 막는 경우도 잡는다.
       for (let index = 0; index < count; index++) {
-        const id = scenes?.[index]?.target;
+        const id = targets[index];
         try {
           if (index > 0) {
             const control = vp.width >= 640
@@ -167,29 +177,27 @@ for (const route of routes) {
           }
           const scene = fig.locator('svg[role="img"]').nth(index);
           await scene.waitFor({ state: "visible", timeout: 5000 });
-          const box = await scene.evaluate((el) => {
-            const r = el.getBoundingClientRect();
-            return { top: Math.round(r.top + window.scrollY), bottom: Math.round(r.bottom + window.scrollY) };
-          });
+          const button = head.locator("[data-article-head-targets] [data-flow-target]").nth(index);
+          await button.waitFor({ state: "visible", timeout: 5000 });
+          const box = await checks.evaluate((dom, i) => dom.scene(i), index);
           m.sceneStages.push(box);
-          if (!id) continue;
-          const button = head.locator("[data-article-head-targets] > div").nth(index).locator("[data-flow-target]");
+          if (!id) throw Error("이동할 본문 절 id가 없다");
           await button.click({ timeout: 5000 });
-          await page.waitForFunction((target) => {
-            if (decodeURIComponent(location.hash.slice(1)) !== target) return false;
-            const section = document.querySelector(`#root [data-article-content] section#${CSS.escape(target)}`);
-            if (!section) return false;
-            const top = section.getBoundingClientRect().top;
-            const header = document.querySelector("#root header")?.getBoundingClientRect().bottom ?? 0;
-            return top > header && top <= Math.max(120, header + 48);
-          }, id, { timeout: 5000 });
+          // 해시가 바뀌고 제목과 실제 첫 그림이 나타난 뒤, 배치가 안정된 다음 프레임에서 한 번 더 확인한다.
+          await page.waitForFunction(({ checks, id }) => !!checks.arrival(id), { checks, id }, { timeout: 5000 });
+          box.arrival = await checks.evaluate(async (dom, target) => {
+            await document.fonts.ready;
+            await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+            return dom.arrival(target);
+          }, id);
+          if (!box.arrival) throw Error("이동 뒤 절 제목이나 첫 그림의 위치가 바뀌었다");
         } catch (error) {
           result.failures.push(`${tag} 장면 ${index + 1} → #${id} 이동 실패. ${error.message.split("\n")[0]}`);
           break;
         }
       }
     }
-    m.allScenesInFirstScreen = m.sceneStages.length > 0 && m.sceneStages.every((b) => b && b.top >= m.headerBottom && b.bottom <= m.viewportHeight);
+    m.allScenesInFirstScreen = count > 0 && m.sceneStages.length === count && m.sceneStages.every((b) => b && b.top >= m.headerBottom && b.bottom <= m.viewportHeight);
     result.widths[vp.name] = m;
     const processed = result.processed || m.hasHead;
     if (result.processed && !m.hasHead) result.failures.push(`${tag} 원장에 있는 글인데 화면에 글 머리 그림이 없다`);
@@ -198,15 +206,20 @@ for (const route of routes) {
     }
     if (processed && m.hasHead && !m.allScenesInFirstScreen) {
       const bad = m.sceneStages.map((b, i) => (b && b.top >= m.headerBottom && b.bottom <= m.viewportHeight ? null : `${i + 1}(${b ? `${b.top}-${b.bottom}` : "없음"})`)).filter(Boolean);
-      result.failures.push(`${tag} 모든 장면이 첫 화면 안에 들어오지 않는다: 장면 ${bad.join(", ")}`);
+      result.failures.push(`${tag} 첫 화면에 모든 장면이 들어오는지 확인하지 못했다 (측정 ${m.sceneStages.length}/${count}, 이탈 ${bad.join(", ") || "없음"})`);
     }
-    if (processed && m.position && (!m.current || m.position.top < m.headerBottom || m.position.bottom > (m.stage?.top ?? 0))) {
+    if (processed && m.hasHead && m.headRoute !== route) result.failures.push(`${tag} 다른 글의 머리 그림이 열렸다(${m.headRoute})`);
+    if (processed && m.position && !m.current) {
+      result.failures.push(`${tag} 현재 글 이름이 비었거나 위치 그림과 다르다(목록 "${m.pageLabel}", 그림 "${m.stepLabel}")`);
+    }
+    if (processed && m.position && (m.position.top < m.headerBottom || m.position.bottom > (m.stage?.top ?? 0))) {
       result.failures.push(`${tag} 현재 위치가 표시되지 않거나 위치 그림이 첫 화면의 큰 그림 위에 없다`);
     }
     if (processed && m.hasHead && !m.position) result.failures.push(`${tag} 위치 그림([data-article-head-position])이 없다(장 흐름 장면의 position 입력·일·출력이 있어야 그려진다)`);
     if (processed && m.sectionsWithoutHeadViz > 0) result.failures.push(`${tag} 절 머리 그림이 없는 절 ${m.sectionsWithoutHeadViz}/${m.sections}: ${m.sectionsWithoutHeadVizIds.join(", ")}`);
     if (processed && m.beforeHead.length) result.failures.push(`${tag} 큰 그림 앞에 글·접힌 상자가 남아 있다: ${m.beforeHead.join(" | ")}`);
     if (processed && m.horizontalOverflow) result.failures.push(`${tag} 가로로 넘친다`);
+    await checks.dispose();
     await context.close();
   }
   if (result.failures.length) failed = true;

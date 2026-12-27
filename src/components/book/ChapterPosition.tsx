@@ -43,11 +43,11 @@ export default function ChapterPosition({ route }: { route: string }) {
           {nearby.map((item) => {
             const active = item.route === route;
             const cell = entry?.scenes.find(({ target }) => target === item.route || (book.category === item.category && target === item.slug));
-            const label = cell?.position?.label ?? item.number;
+            const label = active ? step.label : cell?.position?.label ?? item.number;
             return (
               <li key={item.route} className="min-w-0 text-center">
                 {active ? (
-                  <span className="inline-flex min-h-11 items-center break-keep font-bold text-foreground">
+                  <span aria-current="page" className="inline-flex min-h-11 items-center break-keep font-bold text-foreground">
                     <span aria-hidden="true" className="mr-1 size-2 shrink-0 rounded-full bg-[#d97706]" />{label}
                   </span>
                 ) : (
@@ -78,7 +78,7 @@ export default function ChapterPosition({ route }: { route: string }) {
         <Connector />
         <span aria-current="step" className="flex min-h-14 flex-col justify-center rounded-lg border border-[#fbbf24] bg-[#111c2e] px-1 text-[#fbbf24]">
           <span className="text-sm font-semibold">{section.number ? `지금 ${section.number}` : "지금 곁가지"}</span>
-          <span className="break-keep text-base leading-5">{step.label}</span>
+          <span data-article-head-label className="break-keep text-base leading-5">{step.label}</span>
         </span>
         <Connector />
         <span className="flex flex-col items-center gap-1 break-keep">

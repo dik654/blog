@@ -370,6 +370,31 @@ figure[data-viz="lesson-flow-v4"] [data-concept-step] {
   overflow: visible;
 }
 
+/* 휴대폰에서는 제목 위아래 여백을 줄여 위치와 첫 장면에 쓸 높이를 확보한다. */
+@media (max-width: 39.999rem) {
+  main:has([data-article-head]) {
+    padding-top: 1rem;
+  }
+  article:has([data-article-head]) > h1 {
+    margin-bottom: 0.5rem;
+  }
+  [data-article-head-position] ol li > *,
+  [data-article-head-strip] > span {
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 22.499rem) {
+  [data-article-head-strip] {
+    grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1.15fr) 16px minmax(0, 1.2fr);
+    padding-inline: 0.25rem;
+    line-height: 20px;
+    padding-block: 0.375rem;
+  }
+  [data-article-head-strip] > svg {
+    width: 100%;
+  }
+}
+
 /*
  * 모바일에서도 여러 장면 Viz의 바깥 크기는 바뀌지 않는다. 제목을 포함한
  * figure를 한 화면보다 작게 예약하고, 긴 장면만 직계 canvas 안에서 스크롤한다.

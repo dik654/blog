@@ -1,3 +1,10 @@
+import { domainOf } from "../../src/content/domains.ts";
+
+/** 앱의 articleHref와 같은 공개 글 경로를 만든다. */
+export function articleHref(route) {
+  return "/" + domainOf(route.split("/", 1)[0]) + "/" + route;
+}
+
 /**
  * 공개 href(`/cs/ai/flash-attention#online-softmax`)에서 내부 route key
  * (`ai/flash-attention`)와 anchor를 읽습니다.
