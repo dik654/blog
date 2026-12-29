@@ -3,7 +3,7 @@ import SceneShell from "./SceneShell";
 /**
  * 본문 대응: #change-path — 평소 변경은 실험 cluster → staging → 가장 작은 지역의 한 zone → 그다음 지역으로
  * 단계 사이 1주~1달을 두고 퍼진다. 기본 OS 이미지의 예전 보안 업데이트 경로는 배포 도구를 거치지 않고
- * 모든 노드에 같은 시각에 패키지를 설치했다. 사고 뒤 그 경로를 껐고, 글의 판단 규칙은 패키지 업데이트도
+ * 여러 지역의 노드에 한 시간 안에 패키지를 설치했다. 사고 뒤 그 경로를 껐고, 글의 판단 규칙은 패키지 업데이트도
  * 같은 단계적 도구에 태우는 것이다. 가로 간격은 순서만 보이는 가정이다.
  */
 const STAGES: readonly (readonly string[])[] = [["실험 cluster"], ["staging"], ["가장 작은 지역의", "한 zone"], ["그다음 지역"]];
@@ -23,8 +23,8 @@ const SCENES = [
   },
   {
     label: "두 번째 경로",
-    summary: "모든 노드에 같은 시각",
-    note: "기본 OS 이미지에 켜져 있던 예전 보안 업데이트 경로는 배포 도구를 거치지 않고 모든 노드에 같은 시각에 패키지를 설치했다. 설치는 데몬을 실행 중에 재시작시키는데, 그것은 부팅 시험이 한 번도 지나가지 않은 경로다.",
+    summary: "여러 지역에 한 시간 안에 적용",
+    note: "기본 OS 이미지에서 자동 업데이트가 켜져 있었다. 각 노드의 시작 시각에는 차이가 있었지만 여러 지역에서 한 시간 안에 같은 패치를 설치했다. 실행 중이던 데몬은 부팅 시험에서 거치지 않은 경로로 재시작됐다.",
   },
   {
     label: "사고 뒤와 판단 규칙",
@@ -80,7 +80,7 @@ export default function ChangePathViz() {
             ))}
             {bypassOn && (
               <g>
-                <text x={BYPASS_X} y={18} textAnchor="middle" fontSize={12} fontWeight={700} fill="#dc2626">OS 이미지의 업데이트 · 같은 시각</text>
+                <text x={BYPASS_X} y={18} textAnchor="middle" fontSize={12} fontWeight={700} fill="#dc2626">자동 업데이트 · 한 시간 안에</text>
                 <line x1={BYPASS_X} x2={BYPASS_X} y1={28} y2={ROWS[3] + 10} stroke="#dc2626" strokeWidth={1.25} />
                 {ROWS.map((y) => (
                   <circle key={y} cx={BYPASS_X} cy={y} r={4.5} fill="#dc2626" />

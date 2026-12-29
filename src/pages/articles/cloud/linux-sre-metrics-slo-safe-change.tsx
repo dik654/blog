@@ -33,7 +33,7 @@ export default function LinuxSreMetricsSloSafeChangeArticle() {
               2023년 3월 8일 06:00 UTC, Datadog의 다섯 지역·세 클라우드에 흩어진 Ubuntu 22.04 노드가 한 시간 안에 차례로 네트워크를 잃었다. 지역끼리는 아무 연결도 없었는데 전체 인스턴스의 60% 이상이 같은 시간대에 끊겼고, 복구에는 하루가 넘게 걸렸다.
             </p>
             <p>
-              방아쇠는 systemd 보안 패치 하나였다. 그러나 모두 같은 시각에 적용된 까닭은 패치에 있지 않고, 모든 노드에 기본으로 켜져 있던 apt-daily-upgrade.timer의 "06:00 + 최대 60분"에 있었다.
+              여러 지역에서 한 시간 안에 같은 systemd 보안 패치를 설치한 이유는 무엇일까? 당시 노드에 설정된 apt-daily-upgrade.timer가 매일 06:00 UTC부터 최대 60분의 무작위 지연을 두고 설치를 시작했기 때문이다.
             </p>
             <p>
               답부터 적으면, 서버를 SRE 관점으로 운영한다는 말에는 세 가지가 담긴다. 첫째, 호출(page)은 사용자가 겪는 증상 지표가 SLO를 깎는 속도에 걸고, CPU·디스크 같은 원인 지표는 "왜"를 찾는 대시보드에 둔다.
@@ -49,7 +49,7 @@ export default function LinuxSreMetricsSloSafeChangeArticle() {
               <a href="/cs/cloud/linux-systemd-boot-change-incidents#overview">systemd 글</a>에서 끝까지 따라갔다.
             </p>
             <p>
-              여기서는 그 앞단, 곧 "왜 모두 같은 시각이었고 어떻게 막는가"를 SRE 원칙으로 넓혀 본다. SLI·SLO·오류 예산의 정의와 다중 창 소진율 경보 표는{" "}
+              여기서는 여러 지역의 변경이 한 시간에 몰린 이유와 그 범위를 줄이는 방법을 SRE 원칙에 비춰 본다. SLI·SLO·오류 예산의 정의와 다중 창 소진율 경보 표는{" "}
               <a href="/cs/cloud/kubernetes-sre-slo-burn-rate-upgrades#overview">Kubernetes SRE 글</a>이 Google SRE 책 원문으로 다룬다.
             </p>
             <p>
@@ -268,7 +268,7 @@ export default function LinuxSreMetricsSloSafeChangeArticle() {
           </div>
           <div id="paper-datadog-summary" className="not-prose my-8 scroll-mt-24">
             <CitationBlock source="Datadog · 2023-03-08 Incident: Infrastructure connectivity issue affecting multiple regions (2026-10-17 확인)" citeKey={4} href="https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/">
-              06:03 UTC 시작, 첫 번째 잘못된 업그레이드 3분 뒤 내부 모니터링 경보, 06:31 첫 상태 페이지 갱신, 09:13 웹 접근 복구, 16:44 첫 주요 서비스 정상, 3월 9일 08:58 전 지역 정상 선언. <q>Whenever we push new code, security patches or configuration changes to our platform, we do so region-by-region, cluster-by-cluster, node-by-node.</q> 그리고 자동 업데이트 시각이 OS 기본값으로 06:00~07:00 UTC에 고정돼 있어, 서로 연결되지 않은 지역들이 정확히 같은 시간에 영향을 받았다고 적는다.
+              06:00 UTC에 첫 업데이트가 실행됐고 3분 뒤인 06:03에 내부 경보가 울렸다. 06:31 첫 상태 페이지 갱신, 09:13 웹 접근 복구, 16:44 첫 주요 서비스 정상, 3월 9일 08:58 전 지역 정상 선언. <q>Whenever we push new code, security patches or configuration changes to our platform, we do so region-by-region, cluster-by-cluster, node-by-node.</q> 당시 OS 이미지의 자동 업데이트 시간이 06:00~07:00 UTC로 설정돼 있어, 서로 연결되지 않은 지역들도 같은 시간대에 영향을 받았다고 설명한다.
             </CitationBlock>
           </div>
         </section>
@@ -362,7 +362,7 @@ export default function LinuxSreMetricsSloSafeChangeArticle() {
               Debian apt 저장소의 debian/apt-daily-upgrade.timer는 열한 줄짜리다. OnCalendar=*-*-* 6:00, RandomizedDelaySec=60m, Persistent=true. Datadog 글이 인용한 파일이 이것이며, 이 세 줄이 "모든 노드가 06:00~07:00"을 만든다.
             </p>
             <p>
-              무작위 지연 60분은 한 서버 안에서는 분산이지만, fleet로 보면 한 시간 창에 전부가 들어온다. 지역 사이의 상관관계를 끊으려면 지연을 늘리는 것으로는 안 되고 노드 묶음마다 다른 OnCalendar가 있어야 하는데, 그것이 곧 단계적 롤아웃이다.
+              무작위 지연은 노드마다 시작 시각을 흩어 놓는다. 그래도 이 사례에서는 여러 지역이 한 시간 안에 같은 변경을 받았다. 노드 묶음마다 OnCalendar를 다르게 두면 시작 시간대를 나눌 수 있다. 단계적으로 배포하려면 먼저 적용한 묶음의 결과를 보고 다음 묶음으로 넘어갈지 결정하는 절차도 필요하다.
             </p>
           </div>
           <RandomWindowViz />

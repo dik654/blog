@@ -41803,7 +41803,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Unattended upgrade restart path · 배포 도구 밖의 데몬 재시작",
     aliases: ["unattended-upgrades", "apt-daily-upgrade.timer", "needrestart", "security update channel"],
     definition:
-      "자동 보안 업데이트는 패키지를 설치하면서 실행 중인 데몬을 재시작하므로, 단계적 배포 도구를 거치지 않는 두 번째 배포 경로가 된다. 기본 타이머가 같으면 연결이 없는 지역도 같은 시각에 바뀌고, 부팅 시험이 지나가지 않는 재시작 경로를 연다.",
+      "자동 보안 업데이트로 패키지를 설치할 때 실행 중인 데몬이 재시작될 수 있다. 이 과정은 서비스의 단계별 배포 절차와 별개로 진행될 수 있다. 여러 지역의 타이머가 같은 시간대를 쓰면 패치 설치가 한꺼번에 몰릴 수 있으므로 부팅 시험과 함께 실행 중의 재시작도 시험한다.",
     canonicalHref: "/cs/cloud/linux-systemd-boot-change-incidents#change-path",
   },
   "linux-user-kernel-boundary-syscall": {
@@ -96954,7 +96954,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "networkd-foreign-rule-flush", to: "linux-policy-routing-rule-order", relation: "constrains", reason: "기본 설정의 networkd는 커널 기본 세 줄과 .network 파일의 규칙만 재시작 뒤에도 남긴다." },
   { from: "systemd-ordering-requirement-split", to: "networkd-foreign-rule-flush", relation: "constrains", reason: "부팅 때 networkd가 CNI보다 먼저 뜨는 순서는 선언이 아니라 흐름의 결과라, 실행 중 재시작에서는 그 순서가 보장되지 않는다." },
   { from: "unattended-upgrade-restart-path", to: "networkd-foreign-rule-flush", relation: "produces", reason: "패키지 설치가 실행 중 노드에서 networkd를 재시작시켜 부팅 때 지나가지 않던 정리 경로를 연다." },
-  { from: "unattended-upgrade-restart-path", to: "secure-change-release-gate", relation: "contrasts", reason: "단계적 배포 게이트를 거치는 변경과 달리 자동 업데이트는 모든 노드에서 같은 시각에 적용된다." },
+  { from: "unattended-upgrade-restart-path", to: "secure-change-release-gate", relation: "contrasts", reason: "운영체제의 자동 업데이트가 서비스의 단계별 배포 절차와 별도로 작동하면 여러 지역에서 비슷한 시간대에 변경이 일어날 수 있다." },
   { from: "linux-syscall-host-kernel-path", to: "linux-user-kernel-boundary-syscall", relation: "extends", reason: "샌드박스 글이 '모든 시스템 콜이 호스트 커널로 간다'고 한 경로를 x86-64 입구 코드와 레지스터 규약으로 펼친다." },
   { from: "linux-user-kernel-boundary-syscall", to: "linux-thread-vs-process-clone-flags", relation: "prerequisite", reason: "clone()도 시스템 콜이고, 어떤 비트를 주느냐가 스레드와 프로세스를 가른다." },
   { from: "linux-thread-vs-process-clone-flags", to: "process-zombie-wait-reaping", relation: "prerequisite", reason: "fork가 CLONE_* 비트를 모두 끈 clone이라는 사실 위에서 fork·exec·wait의 생애가 이어진다." },

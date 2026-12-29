@@ -42,10 +42,11 @@ function BigPicture({ category, slug, route }: { category: string; slug: string;
   }
   const scenes = found.entry.scenes;
   const goTo = (id: string) => {
-    navigate({ pathname: location.pathname, hash: `#${id}` });
-    // 정적 fallback 사본이 아니라 React가 그린 #root 안의 요소로만 내려간다.
-    const target = document.getElementById("root")?.querySelector<HTMLElement>(`#${CSS.escape(id)}`);
-    target?.scrollIntoView({ block: "start" });
+    const hash = `#${id}`;
+    navigate(
+      { pathname: location.pathname, search: location.search, hash },
+      { replace: location.hash === hash },
+    );
   };
   return (
     <div data-article-big-picture={spec.id} className="min-w-0 [&>figure]:mb-3 [&>figure]:mt-0">

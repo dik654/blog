@@ -229,20 +229,20 @@ RestartSec=2                    # 기본값은 100ms`}</code></pre>
             question="재시작이 반복될 때 몇 번째 시작이 한도에 걸릴까?"
             idea="시작 요청은 일정한 간격 p로 오는데, 첫 시작부터 T초짜리 창 안에서는 B번까지만 허락한다. B+1번째 시작 시각이 창 안이면 거절이다."
             formula={"t_k=(k-1)\\,p,\\qquad p=r+d,\\qquad \\text{거절}\\iff t_{B+1}=B\\,p\\le T"}
-            annotatedFormula={"\\underbrace{t_k}_{k\\text{번째 시작 시각}}=(k-1)\\,\\underbrace{p}_{\\text{한 바퀴}},\\qquad p=\\underbrace{r}_{\\text{실행 시간}}+\\underbrace{d}_{\\text{RestartSec}},\\qquad \\text{거절}\\iff \\underbrace{B\\,p}_{B+1\\text{번째 시작}}\\le\\underbrace{T}_{\\text{StartLimitIntervalSec}}"}
+            annotatedFormula={"\\begin{aligned} p &= \\underbrace{r}_{\\text{실행}}+\\underbrace{d}_{\\text{대기}}\\\\[4pt] t_k &=(k-1)\\,p\\\\ t_{B+1} &= B\\,p\\\\[2pt] \\text{거절}&\\iff B\\,p\\le\\underbrace{T}_{\\text{한도 시간}} \\end{aligned}"}
             operations={[
               { expression: "p=r+d", annotation: ["0.5 + 1 = 1.5초,", "0.5 + 2 = 2.5초다."] },
               { expression: "t_{B+1}=B\\,p", annotation: ["B = 5이면 여섯째 시작 시각이다.", "5 × 1.5 = 7.5초, 5 × 2.5 = 12.5초."] },
-              { expression: "B\\,p\\le T", annotation: ["7.5 ≤ 10이라 1초 간격은 거절된다.", "12.5 > 10이라 2초 간격은 창이 새로 열린다."] },
+              { expression: "B\\,p\\le T", annotation: ["7.5 ≤ 10이라 대기가 1초면 여섯째 요청을 거절한다.", "12.5 > 10이라 대기가 2초면 새 구간을 시작한다."] },
             ]}
             terms={[
               { symbol: "t_k", name: "k번째 시작 시각", description: "첫 시작을 0초로 둔 시각이다." },
               { symbol: "p", name: "한 바퀴", description: "실행 시간과 재시작 대기의 합이다." },
-              { symbol: "B", name: "StartLimitBurst", description: "한 창 안에서 허락하는 시작 횟수다. 기본은 5다." },
-              { symbol: "T", name: "StartLimitIntervalSec", description: "창의 길이다. 기본은 10초다." },
+              { symbol: "B", name: "StartLimitBurst", description: "한 구간에서 허용하는 시작 횟수다. 이 예에서는 5회로 정했다." },
+              { symbol: "T", name: "StartLimitIntervalSec", description: "시작 횟수를 세는 구간의 길이다. 이 예에서는 10초다." },
             ]}
             assumptions={["실행 시간 r이 매번 같다.", "ratelimit.c는 창이 열린 지 T보다 오래 지났을 때만 창을 새로 연다. 정확히 T초는 같은 창이다."]}
-            interpretation="B·p ≤ T이면 서비스는 B번 실패한 뒤 failed로 멈추고 자동 재시작은 더 일어나지 않는다. 창이 지난 뒤의 수동 시작이나 systemctl reset-failed로만 다시 움직인다. 그보다 늦게 재시작하면 한도에는 걸리지 않지만, 원인이 사라지지 않는 한 끝없이 재시작한다. 한도는 고장 난 서비스를 멈추는 장치이지 기다려 주는 장치가 아니므로, 기다림은 순서 관계로 적어야 한다."
+            interpretation="B·p ≤ T이면 서비스는 B번 실패한 뒤 failed로 멈추고 자동 재시작은 더 일어나지 않는다. 이때는 제한 시간이 지나도 자동으로 다시 시작하지 않는다. 제한 시간이 지난 뒤 직접 시작하거나 systemctl reset-failed로 실패 상태와 횟수를 초기화한 뒤 시작할 수 있다. 그보다 늦게 재시작하면 한도에는 걸리지 않지만, 원인이 사라지지 않는 한 끝없이 재시작한다. 한도는 고장 난 서비스를 멈추는 장치이지 기다려 주는 장치가 아니므로, 기다림은 순서 관계로 적어야 한다."
           />
           <div className={prose}>
             <p>
@@ -269,7 +269,7 @@ RestartSec=2                    # 기본값은 100ms`}</code></pre>
               달랐던 것이다.
             </p>
             <p>
-              그러면 여러 지역이 왜 같은 시각에 쓰러졌을까? 타이머 두 개의 기본값 때문이다. apt-daily.timer는 매일 6시와 18시에 최대 12시간 무작위 지연으로 패키지를 내려받고, apt-daily-upgrade.timer는 매일 6시에 최대 60분 무작위 지연으로
+              여러 지역이 왜 한 시간 안에 차례로 멈췄을까? 당시 각 노드에서 쓰던 두 타이머의 설정을 보자. apt-daily.timer는 매일 6시와 18시에 최대 12시간 무작위 지연으로 패키지를 내려받고, apt-daily-upgrade.timer는 매일 6시에 최대 60분 무작위 지연으로
               보안 업데이트를 설치한다. 지역 사이에 직접 연결이 없어도, 업데이트를 내려받은 22.04 노드는 같은 한 시간 안에 같은 패치를 설치했다.
             </p>
             <p>
@@ -405,7 +405,7 @@ RestartSec=2                    # 기본값은 100ms`}</code></pre>
               한 달을 기다린다. 22.04 자체도 이렇게 2022년 11월부터 천천히 퍼졌다.
             </p>
             <p>
-              그런데 기본 OS 이미지에는 예전 보안 업데이트 경로가 켜져 있었다. 이 경로는 배포 도구를 거치지 않고 모든 노드에 같은 시각에 패키지를 설치했다. 패키지 설치는 데몬을 실행 중에 재시작하는 일이고, 4절에서 본 대로
+              그런데 기본 OS 이미지에는 예전 보안 업데이트 경로가 켜져 있었다. 이 경로를 통해 여러 지역의 노드가 배포 도구를 거치지 않고 06:00~07:00 UTC 사이에 같은 패치를 설치했다. 이때 실행 중이던 데몬이 재시작됐다. 4절에서 본 대로
               부팅 시험이 한 번도 지나가지 않은 경로다.
             </p>
             <p>

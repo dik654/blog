@@ -171,6 +171,74 @@ try {
       console.log(`ok   ${width}px 같은 글 #절 → scrollY=${y}`);
     });
 
+    await step(`${width} 대분류를 바로잡을 때도 검색 조건과 절 위치 유지`, async () => {
+      const suffix = "/ai/adaptive-hyperparameter-search?via=chapter#proposal-loop";
+      await page.goto(`${base}/finance${suffix}`, { waitUntil: "networkidle" });
+      await page.waitForURL(`${base}/cs${suffix}`);
+      await waitArticle(page);
+      const y = await page.locator("#root #proposal-loop").evaluate((el) => el.getBoundingClientRect().top);
+      const bar = await page.locator("#root header").first().evaluate((el) => el.getBoundingClientRect().bottom);
+      assert.ok(y >= bar - 1 && y <= bar + 110, `분류를 바로잡은 뒤 절 제목 위치가 어긋남 (${y}px)`);
+      console.log(`ok   ${width}px 대분류 수정과 검색 조건, 절 위치 유지`);
+    });
+
+    // 같은 장면을 다시 누르거나 앞 절의 그림이 늦게 커져도 제목을 가리지 않는다.
+    await step(`${width} 같은 장면으로 다시 이동`, async () => {
+      await page.goto(`${base}/cs/ai/adaptive-hyperparameter-search/`, { waitUntil: "networkidle" });
+      const head = page.locator("#root [data-article-big-picture]");
+      const figure = head.locator("figure[data-viz=short-explainer]");
+      const link = head.locator("[data-article-head-targets] [data-flow-target]").nth(6);
+      if (width >= 640) {
+        await figure.locator("[data-viz-desktop-controls] button[aria-pressed]").nth(6).click();
+      } else {
+        for (let i = 0; i < 6; i++) await figure.locator('button[aria-label="다음 장면"]').click();
+      }
+      const top = () => page.locator("#root #proposal-loop").evaluate((el) => el.getBoundingClientRect().top);
+      const expectTitle = async () => {
+        const y = await top();
+        const bar = await page.locator("#root header").first().evaluate((el) => el.getBoundingClientRect().bottom);
+        assert.ok(y > bar && y <= Math.max(120, bar + 48), `7절의 위치가 어긋남 (${Math.round(y)}px)`);
+      };
+      await link.click();
+      await page.waitForURL("**/#proposal-loop");
+      await expectTitle();
+      const count = await page.evaluate(() => history.length);
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+      await link.click();
+      await page.waitForTimeout(150);
+      await expectTitle();
+      assert.equal(await page.evaluate(() => history.length), count, "같은 절의 방문 기록이 중복됐다");
+      const startTop = await top();
+      // 절의 문서 좌표는 그대로인데 창이 밀려서 제목이 상단 메뉴에 가렸던 경우를 재현한다.
+      await page.evaluate(() => {
+        const y = document.querySelector("#root #proposal-loop").getBoundingClientRect().top;
+        const bar = document.querySelector("#root header").getBoundingClientRect().bottom;
+        window.scrollBy({ top: y - bar + 1, behavior: "instant" });
+      });
+      await page.waitForFunction((y) =>
+        Math.abs(document.querySelector("#root #proposal-loop").getBoundingClientRect().top - y) <= 1, startTop,
+        { timeout: 1500 },
+      );
+      const nextFrame = await page.evaluate(() => {
+        document.documentElement.style.overflowAnchor = "none";
+        document.querySelector("#root #search-terms").style.paddingBottom = "185px";
+        return new Promise((resolve) => requestAnimationFrame(() => {
+          resolve(document.querySelector("#root #proposal-loop").getBoundingClientRect().top);
+        }));
+      });
+      assert.ok(Math.abs(nextFrame - startTop) <= 1, `그림 크기 변경 직후 제목이 밀렸다 (${nextFrame}px)`);
+      await page.waitForTimeout(200);
+      await expectTitle();
+      // 직접 스크롤을 시작한 뒤의 문서 크기 변화는 사용자를 다시 절 머리로 옮기지 않는다.
+      await page.mouse.move(width / 2, 380);
+      await page.mouse.wheel(0, 360);
+      await page.waitForFunction(() => document.querySelector("#root #proposal-loop").getBoundingClientRect().top < -150);
+      await page.evaluate(() => { document.querySelector("#root #search-terms").style.paddingBottom = "230px"; });
+      await page.waitForTimeout(200);
+      assert.ok((await top()) < -80, "스크롤한 뒤 절 머리로 되돌아갔다");
+      console.log(`ok   ${width}px 7절 재방문, 그림 지연, 직접 스크롤`);
+    });
+
     await context.close();
   }
 } finally {

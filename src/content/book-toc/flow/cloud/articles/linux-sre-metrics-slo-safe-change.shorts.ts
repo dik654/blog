@@ -45,7 +45,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         zoom: ZOOM,
         highlight: ["timer"],
       },
-      takeaway: "**노드 타이머**가 전 지역을 같은 시각에 바꿨다",
+      takeaway: "**노드 타이머**로 여러 지역이 한 시간 안에 바뀌었다.",
       narration: "2023년 3월 8일, Datadog 노드의 60% 이상이 06:00부터 한 시간 안에 네트워크를 잃었다. 요청 하나가 갈 곳을 잃게 만든 방아쇠는 패치였지만, 동시에 적용한 것은 노드 타이머였다.",
       mentions: ["노드 타이머", "요청 하나"],
     },

@@ -128,8 +128,8 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         zoom: ZOOM,
         highlight: ["upd"],
       },
-      takeaway: "**자동 업데이트**가 같은 시각에 모든 지역을 바꿨다",
-      narration: "2023년 3월 8일 06시대에 자동 업데이트가 패치를 설치해 networkd를 재시작했고, 연결이 없는 지역들도 같은 시간 안에 끊겼다.",
+      takeaway: "**자동 업데이트**가 여러 지역에서 한 시간 안에 실행됐다.",
+      narration: "2023년 3월 8일 06시부터 한 시간 동안 여러 지역에서 같은 패치가 설치됐다. 이때 networkd가 재시작되면서 서로 연결되지 않은 지역들에서도 통신이 끊겼다.",
       mentions: ["자동 업데이트", "networkd", "06시"],
     },
     {

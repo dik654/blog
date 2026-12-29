@@ -1,5 +1,5 @@
 import { Navigate, useParams, useLocation } from "react-router-dom";
-import { Suspense, createElement, useEffect, useRef } from "react";
+import { Suspense, createElement, useLayoutEffect, useRef } from "react";
 import { categories, getArticle } from "@/content";
 import ArticleLayout from "@/components/ArticleLayout";
 import ArticleEvidenceRail from "@/components/articles/article-evidence-rail";
@@ -33,8 +33,10 @@ const articleComponents = new Map(
   ),
 );
 
-function ArticleHashAnchor({ hash }: { hash: string }) {
-  useEffect(() => {
+function ArticleHashAnchor() {
+  const { hash, key } = useLocation();
+
+  useLayoutEffect(() => {
     if (!hash) return;
     let id: string;
     try {
@@ -44,36 +46,67 @@ function ArticleHashAnchor({ hash }: { hash: string }) {
     }
     if (!id) return;
 
-    let cancelled = false;
-    let frame = 0;
-    // Suspense 본문이 commit된 뒤 글꼴 배치까지 기다린다. 정적 fallback의
-    // 같은 ID를 잡지 않도록 React가 렌더한 #root 안에서만 찾는다.
-    void document.fonts.ready.then(() => {
-      if (cancelled) return;
-      frame = requestAnimationFrame(() => {
-        if (cancelled) return;
-        const root = document.getElementById("root");
-        const target = root
-          ?.querySelector<HTMLElement>(`#${CSS.escape(id)}`);
-        if (!target) return;
-        const margin = Number.parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
-        const headerHeight = root?.querySelector("header")?.getBoundingClientRect().height || 0;
-        window.scrollTo({
-          top: window.scrollY + target.getBoundingClientRect().top - Math.max(margin, headerHeight + 16),
-          behavior: "instant",
-        });
-      });
-    });
-    return () => {
-      cancelled = true;
-      cancelAnimationFrame(frame);
+    // 본문이 나타난 뒤에만 실행한다. 정적 사본에도 같은 id가 있을 수 있다.
+    const root = document.getElementById("root");
+    const target = root?.querySelector<HTMLElement>(`#${CSS.escape(id)}`);
+    if (!root || !target) return;
+    const header = root.querySelector("header");
+    const article = target.closest("article");
+    let previousTop: number | undefined;
+    let stopped = false;
+
+    const align = () => {
+      if (stopped || !target.isConnected) return;
+      const margin = Number.parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+      const bar = header?.getBoundingClientRect().height ?? 0;
+      const y = target.getBoundingClientRect().top;
+      const top = Math.round(window.scrollY + y - Math.max(margin, bar + 16));
+      // 문서 크기가 그대로여도 브라우저가 뒤늦게 위치를 옮겨 제목이 상단 메뉴에 가릴 수 있다.
+      // 이미 보이는 제목이나 다른 곳으로 이동한 화면은 그대로 둔다.
+      if (top === previousTop && (y < 0 || y > bar)) return;
+      previousTop = top;
+      window.scrollTo({ top, behavior: "instant" });
     };
-  }, [hash]);
+
+    // 위쪽 그림이나 글꼴이 늦게 자리 잡을 때만 위치를 보정한다.
+    const sizes = new ResizeObserver(align);
+    sizes.observe(target);
+    if (header) sizes.observe(header);
+    if (article) sizes.observe(article);
+    // 절을 접고 펴거나 바로 앞 내용이 뒤늦게 삽입되면 다음 화면을 그리기 전에 맞춘다.
+    // 그림 안의 매 프레임 애니메이션은 관찰하지 않는다.
+    const changes = new MutationObserver(align);
+    const attributes = { attributeFilter: ["class", "style", "hidden", "open"] };
+    if (header) changes.observe(header, attributes);
+    if (target.parentElement) changes.observe(target.parentElement, { childList: true });
+    for (let prev = target.previousElementSibling; prev; prev = prev.previousElementSibling) {
+      changes.observe(prev, attributes);
+      sizes.observe(prev);
+    }
+    const inputs = new AbortController();
+    const stop = () => {
+      stopped = true;
+      sizes.disconnect();
+      changes.disconnect();
+      inputs.abort();
+      window.clearTimeout(timer);
+    };
+    const timer = window.setTimeout(stop, 2500);
+    for (const event of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+      window.addEventListener(event, stop, { capture: true, passive: true, signal: inputs.signal });
+    }
+    window.addEventListener("scroll", align, { passive: true, signal: inputs.signal });
+    align();
+    void document.fonts.ready.then(align);
+    return stop;
+    // 같은 장면을 다시 눌러 해시가 그대로인 경우에도 새 위치에서 출발한다.
+  }, [hash, key]);
 
   return null;
 }
 
 export default function ArticlePage({ domain }: { domain: string }) {
+  const { search, hash } = useLocation();
   const { category, article: articleSlug } = useParams<{
     category: string;
     article: string;
@@ -84,7 +117,6 @@ export default function ArticlePage({ domain }: { domain: string }) {
   // 여러 주소에서 열리지 않도록 정본 주소로 보낸다.
   const canonicalDomain = result ? domainOf(result.category.slug) : undefined;
   const isWrongDomain = Boolean(canonicalDomain && canonicalDomain !== domain);
-  const { hash } = useLocation();
   const articleBodyRef = useRef<HTMLDivElement>(null);
   useDenseTermFlow(articleBodyRef, `${category ?? ""}/${articleSlug ?? ""}`);
 
@@ -95,7 +127,7 @@ export default function ArticlePage({ domain }: { domain: string }) {
   if (isWrongDomain && result) {
     return (
       <Navigate
-        to={`${articleHref(result.category.slug, result.article.slug)}${hash}`}
+        to={`${articleHref(result.category.slug, result.article.slug)}${search}${hash}`}
         replace
       />
     );
@@ -138,7 +170,7 @@ export default function ArticlePage({ domain }: { domain: string }) {
             }
           >
             <div data-article-content>{createElement(ArticleComponent)}</div>
-            <ArticleHashAnchor hash={hash} />
+            <ArticleHashAnchor />
           </Suspense>
         </ArticleLoadBoundary>
       </div>
