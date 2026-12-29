@@ -28,7 +28,7 @@ export default function Knob() {
         </div>
       </section>
 
-      <section id="providers" data-teach-level="3" className="scroll-mt-20">
+      <section id="providers" data-teach-level="3" className="scroll-mt-20 [&>div>table_td+td]:wrap-anywhere">
         <h2 className="mb-6 text-2xl font-bold">5. 세 공급자의 손잡이와 과금 문장 (2026-12-25 확인)</h2>
         <ShortExplainer spec={PROVIDERS_HEAD_SHORT} />
         <div className={PROSE}>

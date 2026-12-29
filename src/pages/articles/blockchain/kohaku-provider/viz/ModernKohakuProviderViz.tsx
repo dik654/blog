@@ -149,7 +149,7 @@ export function KohakuSignerBoundaryViz() {
   return (
     <figure data-viz="kohaku-signer-boundary" className="not-prose border-y border-border py-5" aria-labelledby="kohaku-signer-title">
       <figcaption id="kohaku-signer-title" className="text-sm font-bold">읽기 계약과 서명 계약은 같은 객체가 아닙니다</figcaption>
-      <div className="mt-4 grid gap-px bg-border p-px md:grid-cols-[minmax(0,1fr)_10rem_minmax(0,1fr)]">
+      <div className="mt-4 grid grid-cols-1 gap-px wrap-anywhere bg-border p-px md:grid-cols-[minmax(0,1fr)_10rem_minmax(0,1fr)]">
         <section className="bg-background p-4">
           <p className="font-mono text-xs font-bold text-primary">EthereumProvider&lt;T&gt;</p>
           <p className="mt-2 break-keep text-sm font-semibold">Chain·block·balance·code·logs·receipt 조회</p>

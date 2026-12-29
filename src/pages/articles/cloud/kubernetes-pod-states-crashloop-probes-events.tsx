@@ -70,7 +70,7 @@ export default function KubernetesPodStatesCrashloopProbesEventsArticle() {
           {code("status-vs-phase-doc", "STATUS ≠ phase라는 note")}
         </section>
 
-        <section id="backoff-clock" data-teach-level="0" data-calculation-explained className="scroll-mt-20">
+        <section id="backoff-clock" data-teach-level="0" data-calculation-explained className="scroll-mt-20 [&>figure[data-calculation-explained]_li>span:last-child]:min-w-0">
           <h2 className="mb-6 text-2xl font-bold">3. 일곱 번 죽은 컨테이너의 14초 실행과 610초 대기</h2>
           <BackoffClockViz />
           <div className={prose}>
