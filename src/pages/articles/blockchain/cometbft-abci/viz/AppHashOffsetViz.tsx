@@ -1,15 +1,15 @@
 import SceneShell from "./SceneShell";
 
 /**
- * 본문 대응: #finalize-commit "A41은 B41이 아니라 다음 block header에 들어갑니다".
+ * 본문 대응: #finalize-commit "A41은 B41이 아니라 다음 block의 header에 들어간다".
  * S_h = F(S_{h-1}, B_h), A_h = C(S_h), A_h는 B_{h+1} header의 AppHash.
  * h=41: S40+B41 → S41 → A41 → B42 header. 같은 규칙을 h=40에 적용하면 B41 header에는 A40이 들어 있다.
  */
 const SCENES = [
-  { label: "B41을 실행", summary: "S41 = F(S40, B41)", note: "결정된 B41을 이전 committed state S40에 결정적으로 실행해 S41을 얻습니다. 이 순간 B41 header는 이미 확정돼 있습니다." },
-  { label: "A41을 계산", summary: "A41 = C(S41)", note: "S41의 commitment가 A41이고 FinalizeBlock response로 돌아옵니다. 아직 application disk에 영속화됐다는 뜻은 아닙니다." },
-  { label: "B42 header에 기록", summary: "A41 → B42.AppHash", note: "A41은 다음 block인 B42 header의 AppHash 칸에 들어갑니다. 같은 규칙을 h=40에 적용하면 B41 header의 AppHash 칸에는 A40이 들어 있습니다." },
-  { label: "한 높이 어긋난 읽기", summary: "B41.AppHash ≠ B41의 결과", note: "B41 header의 AppHash를 B41 실행 결과로 읽으면 실제로는 A40을 보고 있습니다. 그래서 로그에 decided height, response의 A41, committed height, 다음 header의 AppHash를 따로 남깁니다." },
+  { label: "B41을 실행", summary: "S41 = F(S40, B41)", note: "결정된 B41을 이전 committed state S40에 결정적으로 실행해 S41을 얻는다. 이때 B41의 header는 이미 확정돼 있다." },
+  { label: "A41을 계산", summary: "A41 = C(S41)", note: "S41의 commitment가 A41이고 FinalizeBlock response에 담겨 돌아온다. application disk에 영속화됐다는 뜻은 아직 아니다." },
+  { label: "B42 header에 기록", summary: "A41 → B42.AppHash", note: "A41은 다음 block인 B42의 header AppHash 칸에 들어간다. 같은 규칙을 h=40에 적용하면 B41 header의 AppHash 칸에는 A40이 들어 있다." },
+  { label: "한 높이 어긋난 읽기", summary: "B41.AppHash ≠ B41의 결과", note: "B41 header의 AppHash를 B41 실행 결과로 읽으면 실제로는 A40을 보고 있는 셈이다. 그래서 로그에 decided height, response의 A41, committed height, 다음 header의 AppHash를 따로 남긴다." },
 ] as const;
 
 const W = 320;
@@ -41,9 +41,9 @@ export default function AppHashOffsetViz() {
   return (
     <SceneShell
       eyebrow="AppHash · 한 높이 차이"
-      title="B41을 실행한 결과는 B42 header에 실립니다"
-      description="위는 체인의 block 두 개, 아래는 application 쪽 state입니다. AppHash는 결과 state를 식별하는 commitment입니다."
-      note="B41·B42·A40·A41은 설명용 이름입니다. B41 header의 A40은 본문 식 A_h → B_{h+1} header를 h=40에 적용한 값입니다."
+      title="B41을 실행한 결과는 B42 header에 실린다"
+      description="위는 체인의 block 두 개, 아래는 application 쪽 state다. AppHash는 결과 state를 식별하는 commitment다."
+      note="B41·B42·A40·A41은 설명용 이름이다. B41 header의 A40은 본문 식 A_h → B_{h+1} header를 h=40에 적용한 값이다."
       ariaLabel="B41 실행 결과 A41이 B42 header의 AppHash로 들어가는 한 높이 차이"
       scenes={SCENES}
       render={(active) => {

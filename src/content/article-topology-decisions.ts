@@ -6299,7 +6299,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/graphrag-community-and-multihop-search": "e064502ecfda23d2",
   "ai/model-vram-budgeting": "738f35c09160140f",
   "ai/xml-prompting": "d782de6c04934ec7",
-  "blockchain/cometbft-abci": "c6636011f3386a57",
+  "blockchain/cometbft-abci": "6ac7ada92866b018",
   "blockchain/cometbft": "fb9e83c8fdde6402",
   "blockchain/cometbft-consensus": "82ccbaa3f6c996f7",
   "blockchain/da-theory": "4c16ea3fbdc22a5d",

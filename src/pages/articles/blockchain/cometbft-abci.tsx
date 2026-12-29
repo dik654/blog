@@ -18,7 +18,7 @@ export default function CometBFTAbciArticle() {
       <FinalizeCommit onCodeRef={sidebar.open} />
       <CosmosCoreMapReturn
         currentSlug="cometbft-abci"
-        closure="ABCI++는 한 번의 성공 호출이 아니라 상태 소유권의 연속입니다. Prepare·Process는 candidate를 durable state와 격리하고, FinalizeBlock은 결정된 B41의 S41·A41을 계산하며, Commit만 application state를 영속화합니다. 재시작은 block·response·application height 중 마지막으로 남은 receipt에서 이어집니다."
+        closure="ABCI++는 호출 한 번의 성공으로 끝나지 않고 상태를 맡는 주체가 이어서 바뀌는 흐름이다. Prepare·Process는 candidate를 durable state와 떼어 두고, FinalizeBlock은 결정된 B41의 S41·A41을 계산하며, application state를 영속화하는 것은 Commit뿐이다. 다시 시작하면 block·response·application height 가운데 마지막으로 남은 기록에서 이어 간다."
       />
       <CodeSidebar
         codeRefKey={sidebar.codeRefKey}

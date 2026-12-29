@@ -84201,34 +84201,34 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/cometbft-abci": {
     entryLevel: true,
     entryNote:
-      "RPC나 blockchain application을 모른다고 가정하고, 합의가 순서를 정하는 일과 application이 state를 계산·저장하는 일을 분리하는 데서 시작합니다.",
+      "RPC나 blockchain application을 모른다고 보고, 합의가 순서를 정하는 일과 application이 state를 계산해 저장하는 일을 나누는 데서 시작한다.",
     coreIdea:
-      "ABCI++는 logical connection의 state view, Prepare/Process candidate coherence, FinalizeBlock deterministic transition과 Commit durability를 분리해 decided block을 같은 AppHash의 durable application state로 넘깁니다.",
+      "ABCI++는 논리 연결마다의 state view, Prepare/Process의 candidate 일치, FinalizeBlock의 결정적 전이, Commit의 durability를 나눠서, 결정된 block을 같은 AppHash를 가진 durable application state로 넘긴다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "cometbft-abci-connection-state-separation",
-        role: "Consensus·mempool·query·snapshot 연결의 state view와 ordering을 구분합니다.",
+        role: "Consensus·mempool·query·snapshot 연결이 보는 state와 처리 순서를 구분한다.",
       },
       {
         id: "cometbft-prepare-process-coherence",
-        role: "Correct proposal preparation과 deterministic validation이 호환되게 합니다.",
+        role: "정상 proposal 준비와 결정적 판정이 서로 맞게 한다.",
       },
       {
         id: "cometbft-candidate-committed-state",
-        role: "여러 proposal candidate와 authoritative decided state를 격리합니다.",
+        role: "여러 proposal 후보와 정식으로 결정된 state를 떼어 둔다.",
       },
       {
         id: "cometbft-finalize-determinism",
-        role: "같은 ordered input에서 같은 transaction results·updates·AppHash를 만듭니다.",
+        role: "같은 순서의 입력에서 같은 transaction 결과·변경 사항·AppHash를 만든다.",
       },
       {
         id: "cometbft-apphash-next-header-lag",
-        role: "FinalizeBlock result와 다음 header AppHash의 높이를 연결합니다.",
+        role: "FinalizeBlock 결과와 다음 header AppHash의 높이를 연결한다.",
       },
       {
         id: "cometbft-commit-crash-replay",
-        role: "Block·CometBFT state·application commit receipt를 비교해 안전하게 replay합니다.",
+        role: "Block·CometBFT state·application commit 기록을 비교해 안전하게 다시 실행한다.",
       },
     ],
     conceptExplanations: [
@@ -84236,113 +84236,113 @@ export const ARTICLE_LEARNING: Readonly<
         id: "cometbft-abci-connection-state-separation",
         sectionId: "abci-client",
         intuition:
-          "주문 접수 창구, 조리 확정 라인, 완료 주문 조회 창구는 같은 주방을 써도 보는 상태와 순서가 다릅니다.",
+          "주문 접수 창구, 조리 확정 라인, 완료 주문 조회 창구는 같은 주방을 써도 보는 상태와 순서가 다르다.",
         workedExample:
-          "Consensus connection은 candidate/Finalize/Commit, mempool은 CheckTx/recheck, query는 committed height, snapshot은 restore state를 다룹니다.",
+          "Consensus 연결은 candidate/Finalize/Commit, mempool은 CheckTx/recheck, query는 committed height, snapshot은 restore state를 다룬다.",
         boundary:
-          "Local·socket·gRPC transport 선택은 state authority나 determinism을 자동 보장하지 않습니다.",
+          "Local·socket·gRPC 가운데 어떤 transport를 골라도 누가 state를 바꾸는지나 결정성이 저절로 보장되지는 않는다.",
         counterexample:
-          "Query가 candidate state를 읽으면 아직 결정되지 않은 결과를 committed receipt처럼 노출할 수 있습니다.",
+          "Query가 candidate state를 읽으면, 아직 결정되지 않은 결과를 commit된 기록처럼 내보일 수 있다.",
       },
       {
         id: "cometbft-prepare-process-coherence",
         sectionId: "prepare-process",
         intuition:
-          "제안자가 만든 정상 답안은 같은 규칙을 가진 채점자들이 모두 통과시켜야 다음 단계로 갑니다.",
+          "제안자가 만든 정상 답안은, 같은 규칙을 가진 채점자들이 모두 통과시켜야 다음 단계로 간다.",
         workedExample:
-          "PrepareProposal이 max_tx_bytes 안의 B를 만들고 correct ProcessProposal은 같은 S_h·B·C_h에서 모두 ACCEPT합니다.",
+          "PrepareProposal이 max_tx_bytes 안에서 B를 만들면, 정상 ProcessProposal은 같은 S_h·B·C_h에서 모두 ACCEPT한다.",
         boundary:
-          "Prepare는 non-deterministic일 수 있지만 Process 판정은 correct node 사이 deterministic해야 합니다.",
+          "Prepare는 결정적이 아니어도 되지만, Process 판정은 정상 node끼리 결정적이어야 한다.",
         counterexample:
-          "Local clock으로 ACCEPT를 정하면 같은 block에 node별 판정이 갈려 liveness가 멈춥니다.",
+          "Local clock으로 ACCEPT를 정하면 같은 block을 두고 node마다 판정이 갈려 진행이 멈춘다.",
       },
       {
         id: "cometbft-candidate-committed-state",
         sectionId: "prepare-process",
         intuition:
-          "여러 초안을 미리 계산해도 최종 선택된 초안 하나만 원장에 반영합니다.",
+          "여러 초안을 미리 계산해도 마지막에 뽑힌 초안 하나만 원장에 반영한다.",
         workedExample:
-          "Round 0 candidate A와 round 1 candidate B를 block hash별 cache에 두고 B가 decided되면 B 결과만 FinalizeBlock에서 승격합니다.",
+          "Round 0의 후보 A와 round 1의 후보 B를 block hash마다 따로 cache에 두고, B가 결정되면 B의 결과만 FinalizeBlock에서 올려 쓴다.",
         boundary:
-          "Candidate path는 durable state나 external side effect를 갱신하지 않습니다.",
+          "후보를 다루는 경로는 durable state나 외부 side effect를 갱신하지 않는다.",
         counterexample:
-          "ProcessProposal에서 main state를 덮으면 다른 candidate가 결정됐을 때 rollback할 근거가 사라집니다.",
+          "ProcessProposal에서 main state를 덮어쓰면, 다른 후보가 결정됐을 때 되돌릴 근거가 사라진다.",
       },
       {
         id: "cometbft-finalize-determinism",
         sectionId: "finalize-commit",
         intuition:
-          "모든 지점이 같은 이전 장부와 같은 확정 주문을 받으면 같은 새 장부를 계산해야 합니다.",
+          "모든 지점이 같은 이전 장부와 같은 확정 주문을 받으면 같은 새 장부를 계산해야 한다.",
         workedExample:
-          "S_{h-1}과 decided B_h에서 F를 실행해 동일 S_h·tx results·validator updates·AppHash A_h를 반환합니다.",
+          "S_{h-1}과 결정된 B_h로 F를 실행해 똑같은 S_h·tx 결과·validator 변경·AppHash A_h를 돌려준다.",
         boundary:
-          "Node-local clock·randomness·unordered iteration·remote API를 state-affecting output에 쓰지 않습니다.",
+          "Node마다 다른 clock·randomness·순서 없는 순회·remote API를 state에 영향을 주는 출력에 쓰지 않는다.",
         proofIdea:
-          "Ordered input과 deterministic transition이 같으면 induction으로 correct replicas의 state sequence가 같습니다.",
+          "입력 순서와 결정적 전이가 같으면, 귀납적으로 정상 복제본들의 state 순서도 같다.",
         counterexample:
-          "Remote price API를 FinalizeBlock 중 읽으면 같은 block에서 서로 다른 AppHash가 생길 수 있습니다.",
+          "FinalizeBlock 도중에 원격 가격 API를 읽으면 같은 block에서 서로 다른 AppHash가 나올 수 있다.",
       },
       {
         id: "cometbft-apphash-next-header-lag",
         sectionId: "finalize-commit",
         intuition:
-          "현재 작업을 끝낸 영수증은 이미 봉인된 현재 표지에 넣지 못하고 다음 표지에 실립니다.",
+          "지금 작업을 끝낸 영수증은 이미 봉인한 지금의 표지에 넣지 못하고 다음 표지에 실린다.",
         workedExample:
-          "Block h FinalizeBlock의 AppHash는 next block header field로 연결되고 장애 trace는 decided h·app committed height·next header를 구분합니다.",
+          "Block h의 FinalizeBlock AppHash는 다음 block header field로 이어지고, 장애 추적에서는 결정된 h·app committed height·다음 header를 구분한다.",
         boundary:
-          "AppHash는 application-specific commitment이며 CometBFT database root나 current transaction hash가 아닙니다.",
+          "AppHash는 application마다 다른 commitment이며 CometBFT database root나 현재 transaction hash가 아니다.",
         counterexample:
-          "Header h의 AppHash를 block h 실행 결과로 대조하면 정상 node도 divergence처럼 보일 수 있습니다.",
+          "Header h의 AppHash를 block h의 실행 결과로 대조하면 정상 node도 state가 갈라진 것처럼 보일 수 있다.",
       },
       {
         id: "cometbft-commit-crash-replay",
         sectionId: "finalize-commit",
         intuition:
-          "배송 상자·처리 결과·창고 입고표 중 어디까지 남았는지 확인한 뒤 빠진 단계만 다시 합니다.",
+          "배송 상자·처리 결과·창고 입고표 가운데 어디까지 남았는지 확인한 뒤 빠진 단계만 다시 한다.",
         workedExample:
-          "Block만 저장됐으면 FinalizeBlock 이후를 replay하고 CometBFT result는 있으나 app Commit receipt가 없으면 result를 재현·대조한 뒤 Commit합니다.",
+          "Block만 저장됐으면 FinalizeBlock부터 다시 실행하고, CometBFT 결과는 있는데 app Commit 기록이 없으면 결과를 다시 만들어 대조한 뒤 Commit한다.",
         boundary:
-          "External payment·webhook은 outbox/idempotency로 별도 reconcile합니다.",
+          "외부 payment·webhook은 outbox/idempotency(같은 요청을 여러 번 보내도 효과는 한 번)로 따로 맞춰 본다.",
         counterexample:
-          "Timeout을 미실행으로 간주해 external effect까지 다시 보내면 duplicate charge가 생깁니다.",
+          "Timeout을 실행되지 않은 것으로 보고 외부 효과까지 다시 보내면 중복 결제가 생긴다.",
       },
     ],
     conceptStages: [
       {
         label: "00 owner",
-        relation: "Consensus order와 application transition을 분리합니다.",
+        relation: "합의 순서와 application의 상태 전이를 구분한다.",
         concepts: ["cometbft-consensus-application-boundary"],
       },
       {
         label: "01 connections",
-        relation: "Logical connection별 state view와 ordering을 나눕니다.",
+        relation: "논리 연결마다 state view와 처리 순서를 나눈다.",
         concepts: ["cometbft-abci-connection-state-separation"],
       },
       {
         label: "02 proposal",
-        relation: "Prepare와 Process의 candidate coherence를 유지합니다.",
+        relation: "Prepare와 Process의 candidate가 서로 맞게 유지한다.",
         concepts: ["cometbft-prepare-process-coherence"],
       },
       {
         label: "03 candidate",
         relation:
-          "여러 초안과 committed state를 block identity별로 격리합니다.",
+          "여러 초안과 committed state를 block identity마다 따로 둔다.",
         concepts: ["cometbft-candidate-committed-state"],
       },
       {
         label: "04 finalize",
         relation:
-          "Decided block의 deterministic state transition을 계산합니다.",
+          "결정된 block의 결정적 상태 전이를 계산한다.",
         concepts: ["cometbft-finalize-determinism"],
       },
       {
         label: "05 identity",
-        relation: "Resulting AppHash를 next header와 연결합니다.",
+        relation: "결과 AppHash를 다음 header와 연결한다.",
         concepts: ["cometbft-apphash-next-header-lag"],
       },
       {
         label: "06 persist",
-        relation: "Commit receipt와 crash replay로 durable state를 복구합니다.",
+        relation: "Commit 기록과 crash 뒤 다시 실행으로 durable state를 복구한다.",
         concepts: [
           "cometbft-commit-crash-replay",
           "cometbft-external-effect-reconciliation",
@@ -84353,7 +84353,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "CheckTx·PrepareProposal·ProcessProposal·FinalizeBlock·Commit의 authority를 한 줄씩 구분하세요.",
+          "CheckTx·PrepareProposal·ProcessProposal·FinalizeBlock·Commit이 각각 무엇을 정할 권한이 있는지 한 줄씩 구분해 보자.",
         answerChecklist: [
           "admission",
           "candidate construction",
@@ -84372,7 +84372,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Consensus·mempool·query·snapshot connection이 보는 state와 ordering을 분류하세요.",
+          "Consensus·mempool·query·snapshot 연결이 보는 state와 처리 순서를 나눠 보자.",
         answerChecklist: [
           "candidate/execute/commit",
           "CheckTx/recheck",
@@ -84386,7 +84386,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "PrepareProposal이 non-deterministic이어도 되고 ProcessProposal은 deterministic해야 하는 이유를 설명하세요.",
+          "PrepareProposal은 결정적이 아니어도 되는데 ProcessProposal은 결정적이어야 하는 이유를 설명해 보자.",
         answerChecklist: [
           "single proposer selection",
           "max_tx_bytes",
@@ -84401,7 +84401,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "한 height에서 candidate A·B를 미리 실행했고 B가 결정됐을 때 state cache와 side effect를 어떻게 처리해야 하나요?",
+          "한 높이에서 후보 A·B를 미리 실행했는데 B가 결정됐다면, state cache와 side effect를 어떻게 처리해야 할까?",
         answerChecklist: [
           "block identity isolation",
           "multiple candidates",
@@ -84416,7 +84416,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "S_h=F(S_{h-1},B_h) 식의 입력·출력과 금지할 nondeterministic source를 설명하세요.",
+          "S_h=F(S_{h-1},B_h) 식의 입력과 출력, 그리고 막아야 할 비결정적 입력원을 설명해 보자.",
         answerChecklist: [
           "previous committed state",
           "decided block/context",
@@ -84430,7 +84430,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Block h의 FinalizeBlock AppHash, application committed height, 다음 header AppHash를 trace로 연결하세요.",
+          "Block h의 FinalizeBlock AppHash, application committed height, 다음 header AppHash를 하나의 추적 기록으로 연결해 보자.",
         answerChecklist: [
           "decided height h",
           "Finalize result",
@@ -84445,7 +84445,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Local clock·random map iteration·remote price API가 ProcessProposal과 FinalizeBlock에 들어간 경우 각각의 failure와 수정책을 분석하세요.",
+          "Local clock·무작위 map 순회·원격 가격 API가 ProcessProposal과 FinalizeBlock에 들어간 경우를 하나씩, 어떻게 실패하고 어떻게 고칠지 분석해 보자.",
         answerChecklist: [
           "same input",
           "different decision/result",
@@ -84465,7 +84465,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Remote ABCI timeout 뒤 retry할 때 duplicate FinalizeBlock·Commit·external effect를 막는 request/receipt 설계를 만드세요.",
+          "원격 ABCI timeout 뒤에 다시 시도할 때 FinalizeBlock·Commit·외부 효과가 중복되지 않는 request/receipt 설계를 만들어 보자.",
         answerChecklist: [
           "method/height/block identity",
           "timeout not non-execution",
@@ -84486,7 +84486,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Persisted block·CometBFT result/state·application committed height 조합별 crash recovery matrix를 작성하세요.",
+          "저장된 block·CometBFT result/state·application committed height의 조합마다 crash 복구 표를 작성해 보자.",
         answerChecklist: [
           "block-only replay",
           "result/state without app commit",
@@ -84507,7 +84507,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Multi-round proposals·Process divergence·Finalize/Commit crash·restart·state sync를 포함한 ABCI candidate/base release gate를 설계하세요.",
+          "여러 round의 proposal, Process 판정 불일치, Finalize/Commit 중 crash, 재시작, state sync를 모두 넣은 ABCI candidate/base release gate를 설계해 보자.",
         answerChecklist: [
           "pinned v0.40.0/app/config",
           "same genesis/transactions",
@@ -137923,30 +137923,30 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/cometbft-state": {
     entryLevel: true,
     entryNote:
-      "B42를 Commit한 뒤 State 저장 전에 종료된 한 node에서 시작하며 state sync와 replay를 모른다고 가정합니다.",
+      "B42를 Commit한 뒤 State 저장 전에 종료된 node 하나에서 시작하며, state sync와 replay는 모른다고 가정한다.",
     coreIdea:
-      "CometBFT는 BlockStore·State Store의 FinalizeBlock receipt·State snapshot·application DB를 별도 durable progress로 보고 height 불변식과 AppHash로 real replay·mock replay·진행 금지를 결정합니다.",
+      "CometBFT는 BlockStore·State Store의 FinalizeBlock receipt·State snapshot·application DB를 별도 durable progress로 보고, height 불변식과 AppHash로 real replay·mock replay·진행 금지를 결정한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "cometbft-durable-store-separation",
-        role: "네 durable receipt의 owner와 내용을 나눕니다.",
+        role: "네 durable receipt의 owner와 내용을 나눈다.",
       },
       {
         id: "cometbft-state-next-height-snapshot",
-        role: "State field와 historical/next validator input을 설명합니다.",
+        role: "State field와 historical/next validator input을 설명한다.",
       },
       {
         id: "cometbft-blockstore-retention-boundary",
-        role: "BlockStore Base…Height가 replay 원본 보유 범위임을 고정합니다.",
+        role: "BlockStore Base…Height가 replay 원본 보유 범위임을 못 박는다.",
       },
       {
         id: "cometbft-replay-height-guard",
-        role: "Block·State·application 높이 조합으로 replay owner를 고릅니다.",
+        role: "Block·State·application 높이 조합으로 replay owner를 고른다.",
       },
       {
         id: "cometbft-state-sync-replay-boundary",
-        role: "외부 snapshot trust와 local crash replay를 구분합니다.",
+        role: "외부 snapshot trust와 local crash replay를 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -137954,73 +137954,73 @@ export const ARTICLE_LEARNING: Readonly<
         id: "cometbft-durable-store-separation",
         sectionId: "overview",
         intuition:
-          "원본 block, 처리 영수증, 다음 검증표와 실제 잔액 장부는 서로 다른 증거입니다.",
+          "원본 block, 처리 영수증, 다음 검증표와 실제 잔액 장부는 서로 다른 증거다.",
         workedExample:
-          "B42·F42·S41·A42는 application Commit 뒤 State 저장 전 종료를 나타냅니다.",
+          "B42·F42·S41·A42는 application Commit 뒤 State를 저장하기 전에 종료된 상황을 나타낸다.",
         boundary:
-          "F42는 별도 서버가 아니라 State Store DB의 record이며 application DB를 대신하지 않습니다.",
+          "F42는 별도 서버가 아니라 State Store DB의 record이며 application DB를 대신하지 않는다.",
         counterexample:
-          "가장 높은 height를 무조건 정답으로 택하면 T1을 두 번 실행하거나 다른 상태를 받아들일 수 있습니다.",
+          "가장 높은 height를 무조건 정답으로 택하면 T1을 두 번 실행하거나 다른 상태를 받아들일 수 있다.",
       },
       {
         id: "cometbft-state-next-height-snapshot",
         sectionId: "durable-stores",
         intuition:
-          "State는 마지막 결과뿐 아니라 다음 block을 검증할 명부와 규칙을 함께 보존합니다.",
+          "State는 마지막 결과뿐 아니라 다음 block을 검증할 명부와 규칙도 함께 보존한다.",
         workedExample:
-          "S42는 Last·Current·Next validators, parameters, results hash와 AppHash X42를 연결합니다.",
+          "S42는 Last·Current·Next validators, parameters, results hash와 AppHash X42를 연결한다.",
         boundary:
-          "AppHash는 application commitment이며 CometBFT DB 자체의 root가 아닙니다.",
+          "AppHash는 application commitment이며 CometBFT DB 자체의 root가 아니다.",
         counterexample:
-          "최신 validator set 하나만 남기면 과거 LastCommit을 어느 voting power로 검증할지 잃습니다.",
+          "최신 validator set 하나만 남기면 과거 LastCommit을 어느 voting power로 검증할지 잃는다.",
       },
       {
         id: "cometbft-blockstore-retention-boundary",
         sectionId: "durable-stores",
         intuition:
-          "Replay는 계산법만 있어서는 안 되고 다시 읽을 연속 block 원본 구간이 필요합니다.",
+          "Replay는 계산법만 있어서는 안 되고, 다시 읽을 연속 block 원본 구간이 필요하다.",
         workedExample:
-          "BlockStore Base…Height에 B42의 meta·parts·seen commit이 남아 있어 replayBlock이 원본을 다시 읽습니다.",
+          "BlockStore Base…Height에 B42의 meta·parts·seen commit이 남아 있어 replayBlock이 원본을 다시 읽는다.",
         boundary:
-          "Application이 Base−1보다 더 뒤졌다면 필요한 block이 prune됐으므로 replay를 시작하지 않습니다.",
+          "Application이 Base−1보다 더 뒤졌다면 필요한 block이 prune됐으므로 replay를 시작하지 않는다.",
         counterexample:
-          "Height 42라는 숫자만 남고 B42 parts가 없으면 transaction과 header를 복원해 실행할 수 없습니다.",
+          "Height 42라는 숫자만 남고 B42 parts가 없으면 transaction과 header를 복원해 실행할 수 없다.",
       },
       {
         id: "cometbft-replay-height-guard",
         sectionId: "replay",
         intuition:
-          "높은 장부를 믿는 대신 세 기록이 함께 만들 수 있는 종료 지점인지 먼저 검사합니다.",
+          "높은 장부를 믿는 대신, 세 기록이 함께 만들 수 있는 종료 지점인지부터 검사한다.",
         workedExample:
-          "B42·S41·A42는 F42 기반 mock replay로 application을 건드리지 않고 S42만 만듭니다.",
+          "B42·S41·A42는 F42 기반 mock replay로 application을 건드리지 않고 S42만 만든다.",
         boundary:
-          "State는 BlockStore와 같거나 한 칸 뒤여야 하고 application은 BlockStore보다 앞설 수 없습니다.",
+          "State는 BlockStore와 같거나 한 칸 뒤여야 하고, application은 BlockStore보다 앞설 수 없다.",
         counterexample:
-          "A43·B42 또는 B43·S41을 자동 보정하면 원본이나 State가 없는 진행을 만들어 냅니다.",
+          "A43·B42 또는 B43·S41을 자동 보정하면 원본이나 State가 없는 진행을 만들어 낸다.",
       },
       {
         id: "cometbft-state-sync-replay-boundary",
         sectionId: "state-sync",
         intuition:
-          "내 기록의 중단 지점을 잇는 일과 외부 장부 사본을 새로 설치하는 일은 다릅니다.",
+          "내 기록의 중단 지점을 잇는 일과 외부 장부 사본을 새로 설치하는 일은 다르다.",
         workedExample:
-          "State sync는 trusted h·h+1·h+2 headers와 snapshot 결과의 height·AppHash·version을 확인한 뒤 Bootstrap합니다.",
+          "State sync는 trusted h·h+1·h+2 headers와 snapshot 결과의 height·AppHash·version을 확인한 뒤 Bootstrap한다.",
         boundary:
-          "Snapshot chunk 수신 자체는 trusted state가 아니며 local replay에는 필요한 block 원본이 남아 있어야 합니다.",
+          "Snapshot chunk를 받은 것만으로는 trusted state가 아니며, local replay에는 필요한 block 원본이 남아 있어야 한다.",
         counterexample:
-          "외부 snapshot 적용 성공만 믿으면 잘못된 AppHash를 consensus State의 시작점으로 설치할 수 있습니다.",
+          "외부 snapshot 적용에 성공했다는 것만 믿으면 잘못된 AppHash를 consensus State의 시작점으로 설치할 수 있다.",
       },
     ],
     conceptStages: [
       {
         label: "00 crash",
-        relation: "B42 Commit 뒤 State 저장 전 종료를 관찰합니다.",
+        relation: "B42 Commit 뒤 State 저장 전 종료를 관찰한다.",
         concepts: ["cometbft-durable-store-separation"],
       },
       {
         label: "01 records",
         relation:
-          "State snapshot, FinalizeBlock receipt와 replay block 구간을 구분합니다.",
+          "State snapshot, FinalizeBlock receipt와 replay block 구간을 구분한다.",
         concepts: [
           "cometbft-state-next-height-snapshot",
           "cometbft-blockstore-retention-boundary",
@@ -138028,13 +138028,13 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 replay",
-        relation: "세 height와 AppHash로 real·mock replay를 고릅니다.",
+        relation: "세 height와 AppHash로 real·mock replay를 고른다.",
         concepts: ["cometbft-replay-height-guard"],
       },
       {
         label: "03 sync",
         relation:
-          "새 node의 external snapshot trust를 local replay와 분리합니다.",
+          "새 node의 external snapshot trust를 local replay와 분리한다.",
         concepts: ["cometbft-state-sync-replay-boundary"],
       },
     ],
@@ -138042,7 +138042,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "B42·F42·S41·A42가 각각 보존하는 사실과 owner를 쓰고 BlockStore Base…Height의 의미를 설명하세요.",
+          "B42·F42·S41·A42가 각각 보존하는 사실과 owner를 쓰고, BlockStore Base…Height의 의미를 설명해 보자.",
         answerChecklist: [
           "block/parts/commit",
           "Finalize response",
@@ -138061,7 +138061,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Block→Finalize response→application Commit→State 저장 순서를 설명하세요.",
+          "Block→Finalize response→application Commit→State의 저장 순서를 설명해 보자.",
         answerChecklist: [
           "BlockStore first",
           "response before Commit",
@@ -138076,7 +138076,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "LastValidators·Validators·NextValidators가 모두 필요한 이유를 설명하세요.",
+          "LastValidators·Validators·NextValidators가 모두 필요한 이유는 무엇일까?",
         answerChecklist: [
           "historical commit",
           "current votes",
@@ -138090,7 +138090,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "(Hb,Hs,Ha)=(42,41,42)에서 gs와 ga를 계산하고 replay owner를 고르세요.",
+          "(Hb,Hs,Ha)=(42,41,42)에서 gs와 ga는 얼마이며, replay owner는 누구일까?",
         answerChecklist: [
           "gs=1",
           "ga=0",
@@ -138107,7 +138107,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "B42·S41·A41과 B42·S41·A42의 replay 차이를 설명하세요.",
+        question: "B42·S41·A41과 B42·S41·A42의 replay는 어떻게 다를까?",
         answerChecklist: [
           "real app replay",
           "saved response",
@@ -138121,7 +138121,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "State sync가 trust height·hash·period와 h·h+1·h+2 header를 쓰는 이유를 설명하세요.",
+          "State sync는 왜 trust height·hash·period와 h·h+1·h+2 header를 쓸까?",
         answerChecklist: [
           "light verification",
           "fresh anchor",
@@ -138135,7 +138135,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "B=S·A<B, B=S+1·A=S, B=S+1·A=B의 recovery matrix를 작성하세요.",
+          "B=S·A<B, B=S+1·A=S, B=S+1·A=B의 recovery matrix를 작성해 보자.",
         answerChecklist: [
           "application-only replay",
           "real last block replay",
@@ -138148,7 +138148,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "A>B와 B>S+1을 자동 보정하면 안 되는 반례를 만드세요.",
+        question: "A>B와 B>S+1을 자동 보정하면 안 되는 반례를 만들어 보자.",
         answerChecklist: [
           "missing block source",
           "application reset mismatch",
@@ -138162,7 +138162,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Height 42가 모두 같지만 AppHash가 다른 상태를 만들고 진행을 막는 검사를 찾으세요.",
+          "Height 42가 모두 같지만 AppHash가 다른 상태를 만들고, 진행을 막는 검사를 찾아보자.",
         answerChecklist: [
           "same height",
           "different chain or reset",
@@ -138180,7 +138180,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Snapshot chunk 적용 성공 뒤에도 height·AppHash·app version을 모두 검증해야 하는 반례를 설명하세요.",
+          "Snapshot chunk 적용에 성공한 뒤에도 height·AppHash·app version을 모두 검증해야 하는 반례는 무엇일까?",
         answerChecklist: [
           "wrong snapshot",
           "trusted AppHash",
@@ -138232,26 +138232,26 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/cometbft-execution": {
     entryLevel: true,
     entryNote:
-      "Consensus가 block을 골라도 balance는 아직 durable하지 않다는 구분부터 시작하며 validator update·FinalizeBlock·replay를 모른다고 가정합니다.",
+      "합의가 block을 골라도 balance는 아직 디스크에 남지 않았다(durable하지 않다)는 구분에서 시작하며, validator update·FinalizeBlock·replay는 모른다고 가정한다.",
     coreIdea:
-      "BlockExecutor.ApplyBlock은 current State와 block의 연결을 검증하고 deterministic FinalizeBlock result를 계산한 뒤 result→application Commit→State 순으로 영속화해 crash 위치별로 안전한 replay를 가능하게 합니다.",
+      "BlockExecutor.ApplyBlock은 current State와 block의 연결을 검증하고 deterministic FinalizeBlock result를 계산한 뒤, result→application Commit→State 순으로 영속화해 crash 위치별로 안전하게 replay할 수 있게 한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "cometbft-block-validation-context",
-        role: "Height·history·commitment·commit·evidence 검증 입력을 묶습니다.",
+        role: "Height·history·commitment·commit·evidence 검증에 쓰는 입력을 묶는다.",
       },
       {
         id: "cometbft-applyblock-result-transition",
-        role: "FinalizeBlock response에서 next State로 이동하는 orchestration을 설명합니다.",
+        role: "FinalizeBlock response에서 next State로 넘어가는 진행(orchestration)을 설명한다.",
       },
       {
         id: "cometbft-execution-persistence-order",
-        role: "Result·Commit·mempool Update·State 저장 순서를 고정합니다.",
+        role: "Result·Commit·mempool Update·State 저장의 순서를 고정한다.",
       },
       {
         id: "cometbft-execution-crash-cut-replay",
-        role: "Durable receipt 조합별 real/mock replay를 선택합니다.",
+        role: "남아 있는 durable 기록의 조합별로 real/mock replay를 고른다.",
       },
     ],
     conceptExplanations: [
@@ -138259,69 +138259,69 @@ export const ARTICLE_LEARNING: Readonly<
         id: "cometbft-block-validation-context",
         sectionId: "validate-block",
         intuition:
-          "다음 장을 쓰기 전에 쪽수, 직전 장의 봉인과 서명 명부가 모두 이어지는지 봅니다.",
+          "다음 장을 쓰기 전에 쪽수, 직전 장의 봉인과 서명 명부가 모두 이어지는지 본다.",
         workedExample:
-          "C40에서 B41의 height·LastBlockID·AppHash A40과 B40 LastCommit·time·evidence size를 검증합니다.",
+          "C40에서 B41의 height·LastBlockID·AppHash A40과 B40 LastCommit·time·evidence size를 검증한다.",
         boundary:
-          "Structural/cryptographic validity는 transaction business success가 아닙니다.",
+          "구조·암호학적으로 유효하다고 해서 transaction의 업무 처리가 성공한 것은 아니다.",
         counterexample:
-          "B41 실행 결과 A41을 B41 Header와 비교하면 한 높이 지연을 오류로 봅니다.",
+          "B41 실행 결과 A41을 B41 Header와 비교하면 한 높이 늦게 실리는 것을 오류로 본다.",
       },
       {
         id: "cometbft-applyblock-result-transition",
         sectionId: "execute-block",
         intuition:
-          "확정 주문과 이전 장부를 같은 계산기에 넣으면 모든 지점이 같은 영수증을 내야 합니다.",
+          "확정 주문과 이전 장부를 같은 계산기에 넣으면 모든 지점이 같은 영수증을 내야 한다.",
         workedExample:
-          "FinalizeBlock이 tx별 result·updates·AppHash를 내고 updateState가 validator/params/LastResultsHash를 다음 snapshot으로 옮깁니다.",
+          "FinalizeBlock이 tx별 result·updates·AppHash를 내고, updateState가 validator/params/LastResultsHash를 다음 snapshot으로 옮긴다.",
         boundary:
-          "ApplyBlock은 application 로직을 소유하지 않고 response cardinality와 update validity를 검사합니다.",
+          "ApplyBlock은 application 로직을 소유하지 않고 response의 개수(cardinality)와 update의 유효성을 검사한다.",
         counterexample:
-          "Local clock이나 remote API가 response를 바꾸면 next AppHash가 갈라집니다.",
+          "Local clock이나 remote API가 response를 바꾸면 next AppHash가 갈라진다.",
       },
       {
         id: "cometbft-execution-persistence-order",
         sectionId: "save-state",
         intuition:
-          "처리 결과 영수증을 먼저 남겨 입금 뒤 장부 저장 전에 정전돼도 어디까지 했는지 압니다.",
+          "처리 결과 영수증을 먼저 남기면 입금 뒤 장부를 저장하기 전에 정전돼도 어디까지 했는지 안다.",
         workedExample:
-          "Finalize result 저장→validator/updateState→mempool lock/flush→app Commit→async Update→State Save 순서입니다.",
+          "Finalize result 저장→validator/updateState→mempool lock/flush→app Commit→async Update→State Save 순서다.",
         boundary:
-          "여러 DB의 atomic transaction이 아니며 application은 Commit 반환 전 durable해야 합니다.",
+          "여러 DB를 묶는 atomic transaction이 아니며, application은 Commit을 반환하기 전에 durable해야 한다.",
         counterexample:
-          "State를 먼저 저장하고 app Commit이 실패하면 node state가 application보다 앞섭니다.",
+          "State를 먼저 저장했는데 app Commit이 실패하면 node state가 application보다 앞선다.",
       },
       {
         id: "cometbft-execution-crash-cut-replay",
         sectionId: "save-state",
-        intuition: "원본·영수증·통장 높이를 보고 빠진 단계만 다시 합니다.",
+        intuition: "원본·영수증·통장 높이를 보고 빠진 단계만 다시 한다.",
         workedExample:
-          "app h, State h−1이면 saved result와 AppHash로 mock app replay해 State만 재구성합니다.",
+          "app h, State h−1이면 저장한 result와 AppHash로 mock app replay해 State만 다시 만든다.",
         boundary:
-          "Timeout은 non-execution proof가 아니며 external effects는 outbox로 reconcile합니다.",
+          "Timeout은 실행되지 않았다는 증명이 아니며, 외부 효과는 outbox로 맞춰 본다(reconcile).",
         counterexample:
-          "Commit 뒤 crash에서 real app에 block을 다시 적용하면 balance가 두 번 바뀝니다.",
+          "Commit 뒤에 crash가 났을 때 real app에 block을 다시 적용하면 balance가 두 번 바뀐다.",
       },
     ],
     conceptStages: [
       {
         label: "00 validate",
-        relation: "현재 State의 바로 다음 block인지 검사합니다.",
+        relation: "현재 State의 바로 다음 block인지 검사한다.",
         concepts: ["cometbft-block-validation-context"],
       },
       {
         label: "01 execute",
-        relation: "Finalize response와 next State를 계산합니다.",
+        relation: "Finalize response와 next State를 계산한다.",
         concepts: ["cometbft-applyblock-result-transition"],
       },
       {
         label: "02 persist",
-        relation: "Result·app·State receipt를 순서대로 저장합니다.",
+        relation: "Result·app·State의 기록을 순서대로 저장한다.",
         concepts: ["cometbft-execution-persistence-order"],
       },
       {
         label: "03 recover",
-        relation: "Crash cut별 빠진 단계만 replay합니다.",
+        relation: "Crash 지점별로 빠진 단계만 replay한다.",
         concepts: ["cometbft-execution-crash-cut-replay"],
       },
     ],
@@ -138329,14 +138329,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Consensus decision과 ApplyBlock 완료가 다른 이유를 설명하세요.",
+          "Consensus decision과 ApplyBlock 완료는 왜 다를까?",
         answerChecklist: [
-          "order decided",
-          "validate",
-          "Finalize",
-          "app Commit",
-          "State save",
-          "durable receipts",
+          "순서 결정",
+          "검증",
+          "Finalize 실행",
+          "app Commit 완료",
+          "State 저장",
+          "디스크에 남은 기록",
         ],
         requiredConcepts: ["cometbft-applyblock-result-transition"],
         sectionId: "overview",
@@ -138344,13 +138344,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "C40에서 B41을 검증할 height·LastBlockID·AppHash 식을 설명하세요.",
+          "C40에서 B41을 검증하는 height·LastBlockID·AppHash 식은 무엇일까?",
         answerChecklist: [
-          "next height",
-          "history link",
-          "A40 previous commitment",
-          "initial-height exception",
-          "all conjunctive",
+          "다음 height",
+          "직전 block 연결",
+          "실행 전 commitment A40",
+          "첫 height 예외",
+          "모든 조건을 함께 만족",
         ],
         requiredConcepts: ["cometbft-block-validation-context"],
         sectionId: "validate-block",
@@ -138358,13 +138358,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "LastCommit·time·data hash·evidence 검증을 height 식과 별도로 확인해야 하는 이유를 쓰세요.",
+          "LastCommit·time·data hash·evidence 검증을 height 식과 따로 확인해야 하는 이유는 무엇일까?",
         answerChecklist: [
-          "historical validators",
-          "strict power/signature",
-          "monotonic time",
-          "tx commitment",
-          "evidence bytes/validity",
+          "그 시점의 validator",
+          "voting power와 서명을 엄격히 확인",
+          "이전보다 큰 시간",
+          "transaction commitment",
+          "evidence 크기와 유효성",
         ],
         requiredConcepts: ["cometbft-block-validation-context"],
         sectionId: "validate-block",
@@ -138372,14 +138372,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Request/ResponseFinalizeBlock의 핵심 입력과 출력을 분류하세요.",
+          "Request/ResponseFinalizeBlock의 핵심 입력과 출력은 어떻게 나뉠까?",
         answerChecklist: [
-          "block identity/context",
-          "ordered txs",
-          "decided commit",
+          "block 식별값과 실행 정보",
+          "순서가 정해진 transaction",
+          "결정된 commit",
           "misbehavior",
-          "tx results",
-          "updates/AppHash",
+          "transaction별 result",
+          "update와 AppHash",
         ],
         requiredConcepts: ["cometbft-applyblock-result-transition"],
         sectionId: "execute-block",
@@ -138387,13 +138387,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Transaction 수와 result 수가 다를 때 왜 fail closed해야 하는지 설명하세요.",
+          "Transaction 수와 result 수가 다르면 왜 막고 멈춰야(fail closed) 할까?",
         answerChecklist: [
-          "one result per tx",
-          "ambiguous identity",
+          "transaction마다 result 하나",
+          "대응 관계가 모호해짐",
           "LastResultsHash",
-          "event/indexing",
-          "no partial transition",
+          "event와 indexing",
+          "일부만 반영하는 전이 없음",
         ],
         requiredConcepts: ["cometbft-applyblock-result-transition"],
         sectionId: "execute-block",
@@ -138401,14 +138401,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Finalize result 저장→Commit→State 저장 순서와 각 receipt를 쓰세요.",
+          "Finalize result 저장→Commit→State 저장의 순서와 각 단계에 남는 기록은 무엇일까?",
         answerChecklist: [
-          "saved response",
-          "app durable",
-          "mempool lock/update",
-          "AppHash set",
+          "저장한 response",
+          "app 상태가 디스크에 남음",
+          "mempool 잠금과 update",
+          "AppHash 채우기",
           "State WriteSync",
-          "not atomic",
+          "한 번에 묶이지 않음",
         ],
         requiredConcepts: ["cometbft-execution-persistence-order"],
         sectionId: "save-state",
@@ -138416,14 +138416,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Local clock·map iteration·remote price API가 FinalizeBlock output을 바꾸는 divergence trace를 고치세요.",
+          "Local clock·map iteration·remote price API 때문에 FinalizeBlock output이 달라지는 divergence trace는 어떻게 고칠까?",
         answerChecklist: [
-          "same ordered input",
-          "different response",
-          "AppHash divergence",
-          "remove local nondeterminism",
-          "ordered oracle",
-          "parity fixture",
+          "같은 순서의 입력",
+          "다른 response",
+          "AppHash 분기",
+          "node마다 달라지는 값 제거",
+          "순서가 정해진 oracle 입력",
+          "일치 확인용 시험 자료",
         ],
         requiredConcepts: ["cometbft-applyblock-result-transition"],
         sectionId: "execute-block",
@@ -138431,14 +138431,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Wrong LastBlockID·AppHash·commit signature·evidence overflow를 각각 거절하는 validation table을 만드세요.",
+          "Wrong LastBlockID·AppHash·commit signature·evidence overflow를 각각 거절하는 validation table은 어떻게 만들까?",
         answerChecklist: [
-          "history mismatch",
-          "previous commitment",
-          "historical power/signature",
+          "history 불일치",
+          "이전 commitment",
+          "그 시점의 voting power와 서명",
           "MaxBytes",
-          "no mutation",
-          "valid control",
+          "상태 변경 없음",
+          "정상 입력 대조군",
         ],
         requiredConcepts: ["cometbft-block-validation-context"],
         sectionId: "validate-block",
@@ -138446,14 +138446,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Finalize 전·result 뒤·Commit 뒤·State 뒤 crash의 real/mock/no-op replay를 고르세요.",
+          "Finalize 전·result 뒤·Commit 뒤·State 뒤에 crash가 났을 때 real/mock/no-op replay 중 무엇을 고를까?",
         answerChecklist: [
-          "block only real",
-          "result/app behind replay/compare",
-          "app ahead mock state",
-          "all equal hash check",
-          "no double apply",
-          "impossible fail",
+          "block만 있으면 real app",
+          "result와 app이 뒤처지면 replay하거나 비교",
+          "app이 앞서면 mock으로 State 복원",
+          "모두 같으면 hash 확인",
+          "두 번 적용하지 않음",
+          "있을 수 없는 조합은 실패",
         ],
         requiredConcepts: ["cometbft-execution-crash-cut-replay"],
         sectionId: "save-state",
@@ -138461,14 +138461,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Pinned v0.40.0에서 validation faults·four crash cuts·external outbox를 포함한 release gate를 작성하세요.",
+          "Pinned v0.40.0에서 validation faults·four crash cuts·external outbox를 담은 release gate는 어떻게 짤까?",
         answerChecklist: [
-          "release/config/app",
-          "same block trace",
-          "invalid rejects",
-          "height/AppHash parity",
-          "tx/result parity",
-          "balance once",
+          "release·설정·app",
+          "같은 block trace",
+          "잘못된 입력 거절",
+          "height와 AppHash 일치",
+          "transaction과 result 일치",
+          "balance는 한 번만 반영",
           "idempotency key",
           "rollback",
         ],

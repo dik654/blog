@@ -27,27 +27,27 @@ const STATES: readonly {
   decision: string;
   changed: readonly StoreKey[];
 }[] = [
-  { method: "BlockStore.SaveBlock", owner: "Consensus State", block: "B42 · tx T1 · seen commit", result: "F41", state: "S41 · AppHash X41", app: "A41 · AppHash X41", decision: "합의된 B42 원본과 commit을 먼저 영속화합니다.", changed: ["block"] },
-  { method: "SaveFinalizeBlockResponse(42)", owner: "BlockExecutor · State Store DB", block: "B42", result: "F42 · AppHash X42", state: "S41 · AppHash X41", app: "A41 · AppHash X41", decision: "FinalizeBlock 응답을 애플리케이션 Commit보다 먼저 저장합니다.", changed: ["result"] },
-  { method: "ABCI Commit", owner: "Application", block: "B42", result: "F42 · AppHash X42", state: "S41 · AppHash X41", app: "A42 · AppHash X42", decision: "Alice 잔액 감소와 Bob 잔액 증가를 application DB에 영속화합니다.", changed: ["app"] },
-  { method: "process crash", owner: "운영체제 · process 경계", block: "B42", result: "F42 · AppHash X42", state: "S41 · AppHash X41", app: "A42 · AppHash X42", decision: "State Store의 State snapshot만 한 높이 뒤에 남았습니다.", changed: [] },
-  { method: "Query.Info", owner: "Handshaker → Application", block: "Hb=42", result: "F42 보존", state: "Hs=41 · X41", app: "Ha=42 · X42", decision: "재시작 시 application이 보고한 높이와 hash를 별도로 읽습니다.", changed: ["app"] },
-  { method: "ReplayBlocksWithContext", owner: "Handshaker", block: "Hb=42", result: "F42 보존", state: "Hs=41", app: "Ha=42", decision: "Hb=Hs+1이고 Ha=Hb이므로 ‘Commit 뒤 State 저장 전 종료’ 분기입니다.", changed: ["block", "state", "app"] },
-  { method: "LoadLastFinalizeBlockResponse(42)", owner: "State Store", block: "B42", result: "F42 · X42 읽음", state: "S41", app: "A42 · X42", decision: "높이가 일치하는 마지막 응답을 복구 입력으로 꺼냅니다.", changed: ["result"] },
-  { method: "newMockProxyApp(F42) → replayBlock", owner: "Handshaker · BlockExecutor", block: "B42 재사용", result: "F42 재사용", state: "S42 · AppHash X42", app: "A42 · 변경 없음", decision: "실제 application을 다시 실행하지 않고 State snapshot만 재구성합니다.", changed: ["state"] },
-  { method: "assertAppHashEqualsOneFromState", owner: "Handshaker", block: "B42 · 다음은 B43", result: "F42", state: "S42 · X42", app: "A42 · X42", decision: "State와 application hash가 같을 때만 높이 43의 합의를 시작합니다.", changed: ["state", "app"] },
+  { method: "BlockStore.SaveBlock", owner: "Consensus State", block: "B42 · tx T1 · seen commit", result: "F41", state: "S41 · AppHash X41", app: "A41 · AppHash X41", decision: "합의된 B42 원본과 commit부터 영속화한다.", changed: ["block"] },
+  { method: "SaveFinalizeBlockResponse(42)", owner: "BlockExecutor · State Store DB", block: "B42", result: "F42 · AppHash X42", state: "S41 · AppHash X41", app: "A41 · AppHash X41", decision: "FinalizeBlock 응답은 애플리케이션 Commit보다 먼저 저장한다.", changed: ["result"] },
+  { method: "ABCI Commit", owner: "Application", block: "B42", result: "F42 · AppHash X42", state: "S41 · AppHash X41", app: "A42 · AppHash X42", decision: "Alice 잔액 감소와 Bob 잔액 증가를 application DB에 영속화한다.", changed: ["app"] },
+  { method: "process crash", owner: "운영체제 · process 경계", block: "B42", result: "F42 · AppHash X42", state: "S41 · AppHash X41", app: "A42 · AppHash X42", decision: "State Store의 State snapshot만 한 높이 뒤에 남았다.", changed: [] },
+  { method: "Query.Info", owner: "Handshaker → Application", block: "Hb=42", result: "F42 보존", state: "Hs=41 · X41", app: "Ha=42 · X42", decision: "재시작 시 application이 보고한 높이와 hash를 따로 읽는다.", changed: ["app"] },
+  { method: "ReplayBlocksWithContext", owner: "Handshaker", block: "Hb=42", result: "F42 보존", state: "Hs=41", app: "Ha=42", decision: "Hb=Hs+1이고 Ha=Hb이므로 ‘Commit 뒤 State 저장 전 종료’ 분기다.", changed: ["block", "state", "app"] },
+  { method: "LoadLastFinalizeBlockResponse(42)", owner: "State Store", block: "B42", result: "F42 · X42 읽음", state: "S41", app: "A42 · X42", decision: "높이가 일치하는 마지막 응답을 복구 입력으로 꺼낸다.", changed: ["result"] },
+  { method: "newMockProxyApp(F42) → replayBlock", owner: "Handshaker · BlockExecutor", block: "B42 재사용", result: "F42 재사용", state: "S42 · AppHash X42", app: "A42 · 변경 없음", decision: "실제 application을 다시 실행하지 않고 State snapshot만 다시 만든다.", changed: ["state"] },
+  { method: "assertAppHashEqualsOneFromState", owner: "Handshaker", block: "B42 · 다음은 B43", result: "F42", state: "S42 · X42", app: "A42 · X42", decision: "State와 application hash가 같을 때만 높이 43의 합의를 시작한다.", changed: ["state", "app"] },
 ] as const;
 
 const NOTES = [
-  "B42에는 alice→bob 10 transaction T1이 들어 있습니다. BlockStore는 block bytes·parts·seen commit을 연속 높이로 보존합니다.",
-  "F42는 별도 서버가 아니라 State Store와 같은 DB에 저장되는 FinalizeBlock 응답입니다. 설정상 높이별 응답을 버려도 crash recovery용 마지막 응답은 항상 SetSync로 남깁니다.",
-  "Application은 Commit이 반환되기 전에 자체 DB를 영속화해야 합니다. 이 시점부터 T1을 실제 application에 다시 적용하면 잔액이 두 번 바뀔 수 있습니다.",
-  "ApplyBlock은 이 다음에 state.AppHash를 X42로 바꾸고 State를 저장하려 했지만 그 전에 process가 종료됐습니다. 여러 저장소를 묶는 단일 transaction은 없습니다.",
-  "재시작한 Handshaker는 ABCI Info로 Ha와 X42를 읽고, local BlockStore의 Hb와 State의 Hs를 따로 읽습니다.",
-  "코드는 app≤block, state≤block≤state+1을 먼저 검사합니다. 이 범위를 벗어난 조합은 높은 쪽을 정답으로 선택하지 않고 error 또는 panic으로 중단합니다.",
-  "저장된 마지막 FinalizeBlock 응답의 height가 42인지 검사합니다. 응답이 없거나 다른 height면 mock replay를 진행하지 않습니다.",
-  "Mock application은 F42를 되돌려 줍니다. replayBlock은 B42로 validator·parameter·results hash와 State를 계산하지만 application DB에는 T1을 다시 쓰지 않습니다.",
-  "최종 AppHash가 application의 X42와 맞아야 handshake가 끝납니다. 이 검사는 height만 같고 서로 다른 상태인 경우를 막습니다.",
+  "B42에는 alice→bob 10 transaction T1이 들어 있다. BlockStore는 block bytes·parts·seen commit을 연속 높이로 보존한다.",
+  "F42는 별도 서버가 아니라 State Store와 같은 DB에 저장되는 FinalizeBlock 응답이다. 설정에 따라 높이별 응답을 버리더라도 crash recovery용 마지막 응답은 항상 SetSync로 남긴다.",
+  "Application은 Commit이 반환되기 전에 자체 DB를 영속화해야 한다. 이 시점부터 T1을 실제 application에 다시 적용하면 잔액이 두 번 바뀔 수 있다.",
+  "ApplyBlock은 이 다음에 state.AppHash를 X42로 바꾸고 State를 저장할 차례였는데 그 전에 process가 종료됐다. 여러 저장소를 묶는 단일 transaction은 없다.",
+  "재시작한 Handshaker는 ABCI Info로 Ha와 X42를 읽고, local BlockStore의 Hb와 State의 Hs를 따로 읽는다.",
+  "코드는 app≤block, state≤block≤state+1을 먼저 검사한다. 이 범위를 벗어난 조합이면 높은 쪽을 정답으로 고르지 않고 error 또는 panic으로 중단한다.",
+  "저장된 마지막 FinalizeBlock 응답의 height가 42인지 검사한다. 응답이 없거나 다른 height면 mock replay를 진행하지 않는다.",
+  "Mock application은 F42를 되돌려 준다. replayBlock은 B42로 validator·parameter·results hash와 State를 계산하지만 application DB에는 T1을 다시 쓰지 않는다.",
+  "최종 AppHash가 application의 X42와 맞아야 handshake가 끝난다. height만 같고 상태가 서로 다른 경우는 이 검사에서 막힌다.",
 ] as const;
 
 function StoreCell({ label, value, active }: { label: string; value: string; active: boolean }) {
@@ -76,9 +76,9 @@ export function StateRecoveryViz() {
   return (
     <VizFrame
       eyebrow="CometBFT v0.40.0 · 재시작 한 건"
-      title="B42를 처리하던 node가 State 저장 직전에 종료된 경로를 추적합니다"
-      description="Block, FinalizeBlock 응답, State snapshot과 application DB를 서로 다른 durable receipt로 표시합니다."
-      note="저장·복구 순서는 content commit 0880b4d3의 consensus/state.go, state/execution.go와 consensus/replay.go에 맞췄습니다."
+      title="B42를 처리하던 node가 State 저장 직전에 종료된 경로를 따라간다"
+      description="Block, FinalizeBlock 응답, State snapshot과 application DB를 서로 다른 durable receipt로 표시한다."
+      note="저장·복구 순서는 content commit 0880b4d3의 consensus/state.go, state/execution.go와 consensus/replay.go에 맞췄다."
       canvasClassName="p-1.5 sm:p-5"
       documentFlow
     >
@@ -147,7 +147,7 @@ const RECOVERY_ROWS = [
 export function RecoveryDecisionViz() {
   return (
     <figure data-viz="cometbft-recovery-decision" className="not-prose my-8 border-y border-border py-5">
-      <figcaption><p className="text-xs font-bold text-primary">세 높이로 고르는 replay owner</p><p className="mt-1 max-w-3xl text-sm leading-6 text-muted-foreground">B는 BlockStore, S는 State, A는 application의 높이입니다. 높이가 같아도 마지막에는 AppHash를 대조합니다.</p></figcaption>
+      <figcaption><p className="text-xs font-bold text-primary">세 높이로 고르는 replay owner</p><p className="mt-1 max-w-3xl text-sm leading-6 text-muted-foreground">B는 BlockStore, S는 State, A는 application의 높이다. 높이가 같아도 마지막에는 AppHash를 대조한다.</p></figcaption>
       <div data-viz-canvas className="mt-5 grid gap-px bg-border p-px">
         {RECOVERY_ROWS.map(([condition, action, end]) => (
           <div key={condition} className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-px bg-border sm:grid-cols-[10rem_minmax(0,1fr)_12rem]">
@@ -165,7 +165,7 @@ export function StateSyncBoundaryViz() {
   const steps = [["신뢰 기준", "trust height·hash·period"], ["Light client", "h·h+1·h+2 header 검증"], ["Snapshot", "application에 chunk 적용"], ["검증", "height·AppHash·app version 비교"], ["Bootstrap", "State와 seen commit 저장"], ["전진", "block sync로 다음 높이 처리"]] as const;
   return (
     <figure data-viz="cometbft-state-sync-boundary" className="not-prose my-8 border-y border-border py-5">
-      <figcaption><p className="text-xs font-bold text-primary">새 node의 state sync</p><p className="mt-1 max-w-3xl text-sm leading-6 text-muted-foreground">로컬 crash replay와 달리 외부 snapshot을 받으므로 trusted header 검증이 먼저 필요합니다.</p></figcaption>
+      <figcaption><p className="text-xs font-bold text-primary">새 node의 state sync</p><p className="mt-1 max-w-3xl text-sm leading-6 text-muted-foreground">로컬 crash replay와 달리 외부 snapshot을 받으므로 trusted header 검증이 먼저 필요하다.</p></figcaption>
       <ol data-viz-canvas className="mt-5 grid gap-px bg-border p-px sm:grid-cols-3">
         {steps.map(([title, detail], index) => (
           <li key={title} className="min-w-0 bg-background p-3"><span className="font-mono text-[9px] font-black text-primary">{String(index + 1).padStart(2, "0")}</span><strong className="mt-2 block break-keep text-xs">{title}</strong><p className="mt-1 break-keep text-[10px] leading-5 text-muted-foreground sm:text-xs">{detail}</p></li>

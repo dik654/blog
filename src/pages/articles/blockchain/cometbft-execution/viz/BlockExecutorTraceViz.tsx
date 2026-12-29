@@ -38,7 +38,7 @@ const STATES: readonly {
     node: "C40 · A40",
     app: "X40 · A40",
     mempool: "T지급 포함",
-    gate: "합의가 순서를 정했지만 application 실행은 아직 시작하지 않았습니다.",
+    gate: "합의가 순서를 정했을 뿐, application 실행은 아직 시작 전이다.",
     changed: ["block"],
   },
   {
@@ -50,7 +50,7 @@ const STATES: readonly {
     node: "C40 · A40",
     app: "X40 · A40",
     mempool: "변화 없음",
-    gate: "빈 필드·잘못된 길이·일관되지 않은 DataHash를 먼저 거절합니다.",
+    gate: "빈 필드, 잘못된 길이, 앞뒤가 안 맞는 DataHash를 먼저 거절한다.",
     changed: ["block"],
   },
   {
@@ -62,7 +62,7 @@ const STATES: readonly {
     node: "C40 · A40",
     app: "X40 · A40",
     mempool: "변화 없음",
-    gate: "B41이 C40 바로 다음 block이고 이전 합의 증거가 맞아야 실행합니다.",
+    gate: "B41이 C40 바로 다음 block이고 이전 합의 증거가 맞아야 실행한다.",
     changed: ["block", "node"],
   },
   {
@@ -74,7 +74,7 @@ const STATES: readonly {
     node: "C40 · A40",
     app: "X41 후보 · memory",
     mempool: "T지급 포함",
-    gate: "Transaction 수와 TxResults 수가 같아야 다음 단계로 갑니다.",
+    gate: "Transaction 수와 TxResults 수가 같아야 다음으로 넘어간다.",
     changed: ["response", "app"],
   },
   {
@@ -86,7 +86,7 @@ const STATES: readonly {
     node: "C40 · A40",
     app: "X41 후보 · memory",
     mempool: "T지급 포함",
-    gate: "Application Commit보다 먼저 R41을 남겨 재시작 때 결과를 복원합니다.",
+    gate: "Application Commit보다 R41을 먼저 남겨, 재시작하면 이 기록으로 결과를 복원한다.",
     changed: ["response"],
   },
   {
@@ -98,7 +98,7 @@ const STATES: readonly {
     node: "C41* · AppHash 비어 있음",
     app: "X41 후보 · memory",
     mempool: "T지급 포함",
-    gate: "Validator·parameter update를 계산하지만 AppHash는 Commit 뒤에 채웁니다.",
+    gate: "Validator·parameter update는 계산해 두되 AppHash는 Commit 뒤에 채운다.",
     changed: ["node"],
   },
   {
@@ -110,7 +110,7 @@ const STATES: readonly {
     node: "C41* · memory",
     app: "X41 · A41 durable",
     mempool: "잠금 · Update 시작",
-    gate: "Commit이 반환되기 전에 application이 X41을 영속화해야 합니다.",
+    gate: "application은 Commit을 반환하기 전에 X41을 디스크에 남겨야 한다.",
     changed: ["app", "mempool"],
   },
   {
@@ -122,7 +122,7 @@ const STATES: readonly {
     node: "C41 · A41 저장",
     app: "X41 · A41 durable",
     mempool: "비동기 재검사",
-    gate: "세 저장 위치가 h41로 맞은 뒤 pruning과 event 발행을 시도합니다.",
+    gate: "세 저장 위치가 h41로 맞으면 pruning과 event 발행을 시도한다.",
     changed: ["node", "mempool"],
   },
   {
@@ -134,21 +134,21 @@ const STATES: readonly {
     node: "C41 또는 C40",
     app: "X41 또는 X40",
     mempool: "복구 뒤 재검사",
-    gate: "app h40이면 real app, app h41·State h40이면 saved R41의 mock app으로 재생합니다.",
+    gate: "app이 h40이면 real app에, app h41·State h40이면 저장한 R41의 mock app에 다시 실행한다.",
     changed: ["block", "response", "node", "app"],
   },
 ] as const;
 
 const NOTES = [
-  "Consensus는 B41의 순서를 결정하고 block store에 남겼습니다. ApplyBlock의 시작점에서 CometBFT State와 application durable state는 아직 모두 h40입니다.",
-  "Block.ValidateBasic은 block 내부 형식과 hash 관계를 검사합니다. 이 단계는 현재 chain State와의 연결이나 application transaction 성공을 증명하지 않습니다.",
-  "validateBlock은 C40을 읽어 B41의 version·chain·height·LastBlockID·AppHash·validator hash·commit·time·evidence를 대조합니다. 실패하면 application을 호출하지 않습니다.",
-  "FinalizeBlock은 결정된 B41을 X40 위에 실행해 transaction별 결과와 update, A41을 계산합니다. 이 결과는 아직 application disk에 commit되지 않았습니다.",
-  "CometBFT는 R41을 application Commit 전에 저장합니다. Crash 뒤 app이 이미 h41이면 이 receipt로 CometBFT State만 재구성할 수 있습니다.",
-  "updateState가 C41*를 만들지만 AppHash는 nil입니다. Validator update는 h43, consensus parameter update는 h42부터 반영되는 높이 차이도 이 함수가 계산합니다.",
-  "Mempool connection의 pending 요청을 flush하고 잠근 상태에서 Commit을 호출합니다. 반환 뒤 mempool Update는 비동기로 실행되며 완료할 때까지 잠금이 유지됩니다.",
-  "R41의 AppHash를 C41*에 넣어 StateStore에 저장합니다. 이 뒤 pruning과 event 발행을 시도하지만 event는 durable block receipt가 아닙니다.",
-  "재시작은 마지막으로 남은 영수증을 봅니다. B41만 있고 app도 h40이면 실제 application에 재실행하고, app은 h41인데 node State가 h40이면 저장된 R41을 돌려주는 mock application으로 State만 복원합니다.",
+  "합의는 B41의 순서를 정해 block store에 남겼다. ApplyBlock이 시작하는 시점에 CometBFT State와 application의 저장 상태는 둘 다 아직 h40이다.",
+  "Block.ValidateBasic은 block 안의 형식과 hash 관계를 본다. 현재 chain State와 이어지는지, application transaction이 성공할지는 여기서 증명되지 않는다.",
+  "validateBlock은 C40을 읽어 B41의 version·chain·height·LastBlockID·AppHash·validator hash·commit·time·evidence를 맞춰 본다. 실패하면 application을 부르지 않는다.",
+  "FinalizeBlock은 결정된 B41을 X40 위에서 실행해 transaction별 결과와 update, A41을 계산한다. 이 결과는 아직 application disk에 commit되지 않았다.",
+  "CometBFT는 application Commit보다 R41을 먼저 저장한다. Crash 뒤에 app이 이미 h41이라면 이 기록만으로 CometBFT State를 다시 만들 수 있다.",
+  "updateState가 C41*를 만들지만 AppHash는 nil이다. Validator update는 h43부터, consensus parameter update는 h42부터 반영되는데 이 높이 차이도 이 함수가 계산한다.",
+  "Mempool connection에 대기 중인 요청을 flush하고 잠근 채 Commit을 부른다. 반환한 뒤 mempool Update는 비동기로 돌고, 끝날 때까지 잠금이 유지된다.",
+  "R41의 AppHash를 C41*에 넣어 StateStore에 저장한다. 그다음 pruning과 event 발행을 시도하는데, event는 block이 저장됐다는 영수증이 아니다.",
+  "재시작은 마지막까지 남은 기록을 본다. B41만 있고 app도 h40이면 실제 application에 다시 실행한다. app은 h41인데 node State가 h40이면 저장한 R41을 돌려주는 mock application으로 State만 복원한다.",
 ] as const;
 
 function StateCell({ label, value, active }: { label: string; value: string; active: boolean }) {
@@ -177,9 +177,9 @@ export default function BlockExecutorTraceViz() {
   return (
     <VizFrame
       eyebrow="CometBFT v0.40.0 · 결정된 block의 적용"
-      title="B41을 검증한 뒤 세 저장 위치를 h41로 맞춥니다"
-      description="같은 B41을 따라가며 어느 단계가 계산이고, 어느 단계가 durable receipt인지 구분합니다."
-      note="B41·C40·X40·R41은 설명용 이름입니다. 호출과 저장 순서는 commit 0880b4d3의 공식 코드에 맞췄습니다."
+      title="B41을 검증한 뒤 세 저장 위치를 h41로 맞춘다"
+      description="같은 B41을 따라가며 어디가 계산이고 어디가 디스크에 남는 기록인지 가린다."
+      note="B41·C40·X40·R41은 설명용 이름이다. 호출과 저장 순서는 commit 0880b4d3의 공식 코드에 맞췄다."
       canvasClassName="p-1.5 sm:p-5"
       documentFlow
     >

@@ -95,19 +95,19 @@ export const cosmosArticles: Article[] = [
     sections: [
       {
         id: "overview",
-        title: "결정된 block과 durable application state는 아직 다르다",
+        title: "결정된 B41이 세 저장 위치에 같은 높이로 남기까지",
       },
       {
         id: "validate-block",
-        title: "ValidateBlock: 현재 State의 바로 다음 block인지 검사한다",
+        title: "B41은 C40 바로 다음에 붙는 block일까?",
       },
       {
         id: "execute-block",
-        title: "FinalizeBlock result에서 next State를 계산한다",
+        title: "Finalize 결과를 먼저 저장하고 다음 State 후보를 계산한다",
       },
       {
         id: "save-state",
-        title: "Result → Commit → State 저장과 crash replay",
+        title: "Commit 뒤에 멈추면 남은 높이로 다시 할 일을 고른다",
       },
     ],
     component: () => import("@/pages/articles/blockchain/cometbft-execution"),

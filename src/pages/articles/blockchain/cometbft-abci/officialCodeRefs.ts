@@ -7,7 +7,7 @@ export const officialCometBFTAbciCodeRefs: Record<string, CodeRef> = {
     path: "proxy/multi_app_conn.go · AppConns @ 0880b4d3",
     lang: "go",
     highlight: [1, 35],
-    desc: `${source} 원문 발췌입니다. Consensus·mempool·query·snapshot은 서로 다른 논리 연결과 client를 가지며 각 연결이 허용하는 method 집합도 다릅니다.`,
+    desc: `${source} 원문 발췌다. Consensus·mempool·query·snapshot은 논리 연결과 client가 서로 다르고, 연결마다 부를 수 있는 method 묶음도 다르다.`,
     code: `const (
     connConsensus = "consensus"
     connMempool   = "mempool"
@@ -40,16 +40,16 @@ type multiAppConn struct {
     clientCreator ClientCreator
 }`,
     annotations: [
-      { lines: [1, 6], color: "sky", note: "네 이름은 같은 application을 향하지만 서로 다른 요청 흐름을 구분합니다." },
-      { lines: [8, 14], color: "emerald", note: "호출자는 범용 client가 아니라 역할별 interface를 받습니다." },
-      { lines: [16, 29], color: "amber", note: "각 역할은 별도의 wrapper와 underlying ABCI client를 보유합니다." },
+      { lines: [1, 6], color: "sky", note: "네 이름은 같은 application을 향하지만 요청 흐름을 서로 구분한다." },
+      { lines: [8, 14], color: "emerald", note: "호출하는 쪽은 범용 client가 아니라 역할마다 다른 interface를 받는다." },
+      { lines: [16, 29], color: "amber", note: "역할마다 wrapper와 그 아래의 ABCI client를 따로 둔다." },
     ],
   },
   "application-interface": {
     path: "abci/types/application.go · Application @ 0880b4d3",
     lang: "go",
     highlight: [1, 29],
-    desc: `${source} 원문의 Application interface입니다. Method 이름이 어느 연결에 속하고 어떤 상태를 읽거나 바꾸는지 구분하는 출발점입니다.`,
+    desc: `${source} 원문의 Application interface다. 어느 method가 어느 연결에 속하고 어떤 상태를 읽거나 바꾸는지 가를 때 여기서 시작한다.`,
     code: `type Application interface {
     // Info/Query Connection
     Info(context.Context, *RequestInfo) (*ResponseInfo, error)
@@ -76,17 +76,17 @@ type multiAppConn struct {
     ApplySnapshotChunk(context.Context, *RequestApplySnapshotChunk) (*ResponseApplySnapshotChunk, error)
 }`,
     annotations: [
-      { lines: [2, 4], color: "sky", note: "Info와 Query는 committed application 정보를 읽는 경로입니다." },
-      { lines: [6, 9], color: "amber", note: "CheckTxState를 사용하는 mempool 경로입니다." },
-      { lines: [11, 19], color: "emerald", note: "후보 구성부터 결정 실행과 영속화까지 consensus 경로가 소유합니다." },
-      { lines: [21, 25], color: "violet", note: "Snapshot 경로는 state sync용 artifact를 주고받습니다." },
+      { lines: [2, 4], color: "sky", note: "Info와 Query는 committed application 정보를 읽는 경로다." },
+      { lines: [6, 9], color: "amber", note: "CheckTxState를 쓰는 mempool 경로다." },
+      { lines: [11, 19], color: "emerald", note: "후보를 만드는 일부터 결정된 block의 실행과 영속화까지 consensus 경로가 맡는다." },
+      { lines: [21, 25], color: "violet", note: "Snapshot 경로는 state sync에 쓰는 자료(artifact)를 주고받는다." },
     ],
   },
   "local-client": {
     path: "abci/client/local_client.go · localClient @ 0880b4d3",
     lang: "go",
     highlight: [1, 31],
-    desc: `${source} 원문 발췌입니다. In-process transport도 네 연결의 호출을 global mutex로 직렬화합니다. 이는 thread safety를 돕지만 method 의미나 durability를 대신 보장하지 않습니다.`,
+    desc: `${source} 원문 발췌다. In-process transport도 네 연결의 호출을 global mutex로 한 줄로 세운다(직렬화). thread safety에는 도움이 되지만 method의 뜻이나 durability까지 대신 보장하지는 않는다.`,
     code: `type localClient struct {
     service.BaseService
     mtx *cmtsync.Mutex
@@ -122,16 +122,16 @@ func (app *localClient) FinalizeBlock(
     return app.Application.FinalizeBlock(ctx, req)
 }`,
     annotations: [
-      { lines: [1, 6], color: "sky", note: "하나의 application과 하나의 mutex를 client가 공유합니다." },
-      { lines: [8, 18], color: "amber", note: "전달받은 mutex가 없으면 만들고 같은 application을 감쌉니다." },
-      { lines: [20, 31], color: "emerald", note: "각 ABCI call은 같은 mutex 안에서 실제 application method로 전달됩니다." },
+      { lines: [1, 6], color: "sky", note: "client들이 application 하나와 mutex 하나를 함께 쓴다." },
+      { lines: [8, 18], color: "amber", note: "넘겨받은 mutex가 없으면 새로 만들고 같은 application을 감싼다." },
+      { lines: [20, 31], color: "emerald", note: "ABCI call은 모두 같은 mutex 안에서 실제 application method로 전달된다." },
     ],
   },
   "create-proposal-block": {
     path: "state/execution.go · CreateProposalBlock @ 0880b4d3",
     lang: "go",
     highlight: [1, 45],
-    desc: `${source} 원문의 CreateProposalBlock 핵심 구간입니다. Mempool의 raw transaction을 application에 넘기고, 돌아온 transaction 목록의 크기를 검증한 뒤 proposal block을 다시 만듭니다.`,
+    desc: `${source} 원문에서 CreateProposalBlock의 핵심 구간이다. Mempool의 raw transaction을 application에 넘기고, 돌아온 transaction 목록의 크기를 검사한 뒤 proposal block을 다시 만든다.`,
     code: `txs := blockExec.mempool.ReapMaxBytesMaxGas(maxReapBytes, maxGas)
 commit := lastExtCommit.ToCommit()
 block, err := state.MakeBlock(height, txs, commit, evidence, proposerAddr)
@@ -165,16 +165,16 @@ if err := txl.Validate(maxDataBytes); err != nil {
 
 return state.MakeBlock(height, txl, commit, evidence, proposerAddr)`,
     annotations: [
-      { lines: [1, 6], color: "sky", note: "먼저 mempool에서 raw proposal을 만들지만 이것이 최종 transaction 목록은 아닙니다." },
-      { lines: [8, 22], color: "amber", note: "Application은 이전 commit·evidence·height·time과 함께 raw transaction을 받습니다." },
-      { lines: [27, 32], color: "emerald", note: "응답 transaction의 총 크기를 검사한 뒤 그 목록으로 block을 다시 만듭니다." },
+      { lines: [1, 6], color: "sky", note: "먼저 mempool에서 raw proposal을 만들지만 이것이 최종 transaction 목록은 아니다." },
+      { lines: [8, 22], color: "amber", note: "Application은 raw transaction을 이전 commit·evidence·height·time과 함께 받는다." },
+      { lines: [27, 32], color: "emerald", note: "응답 transaction의 총 크기를 검사한 뒤 그 목록으로 block을 다시 만든다." },
     ],
   },
   "process-proposal": {
     path: "state/execution.go · ProcessProposal @ 0880b4d3",
     lang: "go",
     highlight: [1, 28],
-    desc: `${source} 원문의 ProcessProposal입니다. 같은 block bytes와 이전 committed state를 본 correct node는 같은 ACCEPT 또는 REJECT를 만들어야 합니다.`,
+    desc: `${source} 원문의 ProcessProposal이다. 같은 block bytes와 이전 committed state를 본 정상 node들은 ACCEPT든 REJECT든 같은 답을 내야 한다.`,
     code: `func (blockExec *BlockExecutor) ProcessProposal(
     block *types.Block,
     state State,
@@ -204,16 +204,16 @@ return state.MakeBlock(height, txl, commit, evidence, proposerAddr)`,
     return resp.IsAccepted(), nil
 }`,
     annotations: [
-      { lines: [5, 17], color: "sky", note: "Proposal의 hash·transaction·context를 application에 동기 전달합니다." },
-      { lines: [18, 25], color: "rose", note: "Transport 오류와 정의되지 않은 status를 정상 REJECT와 구분합니다." },
-      { lines: [27, 27], color: "emerald", note: "최종 boolean은 consensus가 block 또는 nil에 prevote할 때 사용합니다." },
+      { lines: [5, 17], color: "sky", note: "Proposal의 hash·transaction·context를 application에 동기 호출로 넘긴다." },
+      { lines: [18, 25], color: "rose", note: "Transport 오류와 정의되지 않은 status는 정상 REJECT와 구분한다." },
+      { lines: [27, 27], color: "emerald", note: "마지막 boolean은 consensus가 block에 prevote할지 nil에 prevote할지 정할 때 쓴다." },
     ],
   },
   "apply-block": {
     path: "state/execution.go · applyBlock @ 0880b4d3",
     lang: "go",
     highlight: [1, 36],
-    desc: `${source} 원문의 FinalizeBlock 호출과 response 저장 구간입니다. Application은 결정된 block을 실행해 결과를 반환하지만 이 method에서 durable commit하면 안 됩니다.`,
+    desc: `${source} 원문에서 FinalizeBlock을 부르고 response를 저장하는 구간이다. Application은 결정된 block을 실행해 결과를 돌려주지만 이 method에서 durable commit을 하면 안 된다.`,
     code: `abciResponse, err := blockExec.proxyApp.FinalizeBlock(
     context.TODO(),
     &abci.RequestFinalizeBlock{
@@ -246,16 +246,16 @@ if err := blockExec.store.SaveFinalizeBlockResponse(
 
 // Validator/consensus-parameter validation and updateState follow here.`,
     annotations: [
-      { lines: [1, 12], color: "sky", note: "결정된 block의 모든 consensus context를 FinalizeBlock에 다시 전달합니다." },
-      { lines: [17, 21], color: "rose", note: "Transaction 수와 result 수가 다르면 height를 진행하지 않습니다." },
-      { lines: [24, 29], color: "amber", note: "Application Commit 전에 FinalizeBlock response를 CometBFT store에 남깁니다." },
+      { lines: [1, 12], color: "sky", note: "결정된 block의 consensus context를 모두 FinalizeBlock에 다시 넘긴다." },
+      { lines: [17, 21], color: "rose", note: "Transaction 수와 result 수가 다르면 height를 진행하지 않는다." },
+      { lines: [24, 29], color: "amber", note: "Application Commit 전에 FinalizeBlock response를 CometBFT store에 남긴다." },
     ],
   },
   "commit-order": {
     path: "state/execution.go · Commit and state save @ 0880b4d3",
     lang: "go",
     highlight: [1, 49],
-    desc: `${source} 원문의 commit 순서 발췌입니다. Mempool을 잠그고 pending CheckTx를 flush한 뒤 application을 commit하고, 그 뒤 CometBFT node state를 저장합니다.`,
+    desc: `${source} 원문에서 commit 순서를 발췌했다. Mempool을 잠그고 남은 CheckTx를 flush한 뒤 application을 commit하고, 그다음 CometBFT node state를 저장한다.`,
     code: `func (blockExec *BlockExecutor) Commit(
     state State,
     block *types.Block,
@@ -301,10 +301,10 @@ if retainHeight > 0 {
     }
 }`,
     annotations: [
-      { lines: [6, 12], color: "amber", note: "Mempool lock과 flush가 새 CheckTx와 pending request를 Commit 경계 밖에 둡니다." },
-      { lines: [14, 24], color: "emerald", note: "Application Commit이 성공한 뒤 남은 transaction을 새 committed state로 비동기 재검사합니다." },
-      { lines: [27, 36], color: "sky", note: "Application Commit 뒤에 AppHash를 반영한 CometBFT state를 저장합니다." },
-      { lines: [38, 44], color: "violet", note: "RetainHeight는 commit 성공 후 선택적으로 오래된 block을 정리하는 신호입니다." },
+      { lines: [6, 12], color: "amber", note: "Mempool 잠금과 flush가 새 CheckTx와 대기 중인 request를 Commit 경계 밖에 둔다." },
+      { lines: [14, 24], color: "emerald", note: "Application Commit이 성공한 뒤 남은 transaction을 새 committed state로 비동기 재검사한다." },
+      { lines: [27, 36], color: "sky", note: "Application Commit 뒤에 AppHash를 반영한 CometBFT state를 저장한다." },
+      { lines: [38, 44], color: "violet", note: "RetainHeight는 commit에 성공한 뒤 원하면 오래된 block을 정리하라는 신호다." },
     ],
   },
 };

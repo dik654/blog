@@ -7,7 +7,7 @@ export const officialCometBFTExecutionCodeRefs: Record<string, CodeRef> = {
     path: "state/validation.go · validateBlock @ 0880b4d3",
     lang: "go",
     highlight: [1, 58],
-    desc: `${source}에서 긴 오류 문구와 주변 분기를 생략한 제어 흐름 발췌입니다. Block 자체의 기본 구조를 확인한 뒤 현재 State의 height·history·application commitment·validator commitment에 연결합니다.`,
+    desc: `${source}에서 긴 오류 문구와 주변 분기를 생략한 제어 흐름 발췌다. Block 자체의 기본 구조를 확인한 뒤 현재 State의 height·history·application commitment·validator commitment와 이어 본다.`,
     code: `func validateBlock(
     state State,
     block *types.Block,
@@ -58,17 +58,17 @@ export const officialCometBFTExecutionCodeRefs: Record<string, CodeRef> = {
     return nil
 }`,
     annotations: [
-      { lines: [6, 11], color: "sky", note: "Block 내부 형식이 먼저 맞아야 State와의 연속성을 비교할 수 있습니다." },
-      { lines: [13, 28], color: "amber", note: "Version·chain·initial-height 예외·다음 height·LastBlockID를 fail closed로 검사합니다." },
-      { lines: [30, 45], color: "emerald", note: "Header의 commitment는 새 결과가 아니라 현재 C40의 정본과 같아야 합니다." },
-      { lines: [47, 48], color: "violet", note: "생략한 뒤쪽 원문은 LastCommit·proposer·median time·evidence 한도를 검사합니다." },
+      { lines: [6, 11], color: "sky", note: "Block 내부 형식이 먼저 맞아야 State와 이어지는지 비교할 수 있다." },
+      { lines: [13, 28], color: "amber", note: "Version·chain·initial-height 예외·다음 height·LastBlockID를 하나라도 틀리면 막는(fail closed) 방식으로 검사한다." },
+      { lines: [30, 45], color: "emerald", note: "Header의 commitment는 새 결과가 아니라 현재 C40이 가진 값과 같아야 한다." },
+      { lines: [47, 48], color: "violet", note: "생략한 뒤쪽 원문은 LastCommit·proposer·median time·evidence 한도를 검사한다." },
     ],
   },
   "apply-block": {
     path: "state/execution.go · ApplyBlock/applyBlock @ 0880b4d3",
     lang: "go",
     highlight: [1, 73],
-    desc: `${source}에서 긴 오류 문구·로그와 주변 분기를 생략한 ApplyBlock·applyBlock 제어 흐름 발췌입니다. 검증 cache를 확인하고 FinalizeBlock response를 application Commit 전에 저장합니다.`,
+    desc: `${source}에서 긴 오류 문구·로그와 주변 분기를 생략한 ApplyBlock·applyBlock 제어 흐름 발췌다. 검증 cache를 확인하고 FinalizeBlock response를 application Commit 전에 저장한다.`,
     code: `func (blockExec *BlockExecutor) ApplyBlock(
     state State, blockID types.BlockID, block *types.Block,
 ) (State, error) {
@@ -139,18 +139,18 @@ func (blockExec *BlockExecutor) applyBlock(
     return state, nil
 }`,
     annotations: [
-      { lines: [4, 16], color: "sky", note: "같은 hash가 이미 검증됐고 expected height도 맞을 때만 중복 검증을 건너뜁니다." },
-      { lines: [22, 36], color: "emerald", note: "결정된 block과 commit·evidence context를 application에 전달합니다." },
-      { lines: [40, 43], color: "rose", note: "Transaction마다 결과가 하나씩 오지 않으면 저장·Commit으로 진행하지 않습니다." },
-      { lines: [45, 51], color: "amber", note: "FinalizeBlock response가 application Commit보다 먼저 durable receipt가 됩니다." },
-      { lines: [54, 69], color: "violet", note: "다음 State 후보를 계산하고 application Commit 뒤 AppHash를 채워 CometBFT State를 저장합니다." },
+      { lines: [4, 16], color: "sky", note: "같은 hash를 이미 검증했고 expected height도 맞을 때만 중복 검증을 건너뛴다." },
+      { lines: [22, 36], color: "emerald", note: "결정된 block과 commit·evidence 정보를 application에 넘긴다." },
+      { lines: [40, 43], color: "rose", note: "Transaction마다 결과가 하나씩 오지 않으면 저장·Commit으로 넘어가지 않는다." },
+      { lines: [45, 51], color: "amber", note: "FinalizeBlock response는 application Commit보다 먼저 디스크에 남는 기록(durable receipt)이 된다." },
+      { lines: [54, 69], color: "violet", note: "다음 State 후보를 계산하고, application Commit 뒤에 AppHash를 채워 CometBFT State를 저장한다." },
     ],
   },
   "commit-order": {
     path: "state/execution.go · Commit/asyncUpdateMempool @ 0880b4d3",
     lang: "go",
     highlight: [1, 47],
-    desc: `${source}에서 긴 오류 문구와 주변 분기를 생략한 제어 흐름 발췌입니다. Mempool을 잠근 채 pending ABCI 요청을 끝내고 application Commit을 수행한 뒤, 새 committed state로 transaction을 비동기 재검사합니다.`,
+    desc: `${source}에서 긴 오류 문구와 주변 분기를 생략한 제어 흐름 발췌다. Mempool을 잠근 채 대기 중인 ABCI 요청을 끝내고 application Commit을 실행한 뒤, 새 committed state로 transaction을 비동기로 다시 검사한다.`,
     code: `func (blockExec *BlockExecutor) Commit(
     state State,
     block *types.Block,
@@ -197,17 +197,17 @@ func (blockExec *BlockExecutor) asyncUpdateMempool(
     }
 }`,
     annotations: [
-      { lines: [6, 13], color: "amber", note: "Lock과 FlushAppConn이 이전 CheckTx 요청을 Commit 경계 안으로 끌고 오지 못하게 합니다." },
-      { lines: [15, 20], color: "emerald", note: "Commit 반환 전 application은 자기 state를 durable하게 만들어야 합니다." },
-      { lines: [22, 25], color: "sky", note: "Mempool Update는 goroutine으로 시작하므로 ApplyBlock의 State 저장과 겹칠 수 있습니다." },
-      { lines: [33, 45], color: "violet", note: "실행된 transaction을 제거하고 남은 transaction을 새 State 규칙으로 재검사한 뒤 잠금을 풉니다." },
+      { lines: [6, 13], color: "amber", note: "Lock과 FlushAppConn은 이전 CheckTx 요청이 Commit 경계 안으로 끌려 들어오지 못하게 막는다." },
+      { lines: [15, 20], color: "emerald", note: "application은 Commit을 반환하기 전에 자기 state를 디스크에 남겨야 한다." },
+      { lines: [22, 25], color: "sky", note: "Mempool Update는 goroutine으로 시작하므로 ApplyBlock의 State 저장과 겹칠 수 있다." },
+      { lines: [33, 45], color: "violet", note: "실행한 transaction을 지우고 남은 것은 새 State 규칙으로 다시 검사한 뒤 잠금을 푼다." },
     ],
   },
   "update-state": {
     path: "state/execution.go · updateState @ 0880b4d3",
     lang: "go",
     highlight: [1, 55],
-    desc: `${source}에서 긴 오류 문구와 주변 분기를 생략한 제어 흐름 발췌입니다. Header와 FinalizeBlock response로 다음 CometBFT State를 만들되 AppHash는 비워 두고 Commit 뒤 채웁니다.`,
+    desc: `${source}에서 긴 오류 문구와 주변 분기를 생략한 제어 흐름 발췌다. Header와 FinalizeBlock response로 다음 CometBFT State를 만들되 AppHash는 비워 두었다가 Commit 뒤에 채운다.`,
     code: `func updateState(
     state State,
     blockID types.BlockID,
@@ -255,17 +255,17 @@ func (blockExec *BlockExecutor) asyncUpdateMempool(
     }, nil
 }`,
     annotations: [
-      { lines: [8, 17], color: "sky", note: "Height h의 validator update는 h+2부터 실제 Validators가 되는 지연을 기록합니다." },
-      { lines: [19, 27], color: "amber", note: "Consensus parameter update는 검증 뒤 h+1부터 적용될 값을 준비합니다." },
-      { lines: [29, 46], color: "emerald", note: "Next·current·last validator snapshot과 LastResultsHash를 한 State 값으로 복사합니다." },
-      { lines: [47, 47], color: "rose", note: "AppHash가 nil인 C41*는 아직 최종 저장할 State가 아닙니다." },
+      { lines: [8, 17], color: "sky", note: "Height h의 validator update는 h+2부터 실제 Validators가 되므로 그 지연을 기록한다." },
+      { lines: [19, 27], color: "amber", note: "Consensus parameter update는 검증한 뒤 h+1부터 적용할 값을 준비한다." },
+      { lines: [29, 46], color: "emerald", note: "Next·current·last validator snapshot과 LastResultsHash를 하나의 State 값에 복사한다." },
+      { lines: [47, 47], color: "rose", note: "AppHash가 nil인 C41*는 아직 최종으로 저장할 State가 아니다." },
     ],
   },
   "replay-decision": {
     path: "consensus/replay.go · ReplayBlocks decision @ 0880b4d3",
     lang: "go",
     highlight: [1, 57],
-    desc: `${source}에서 긴 오류 문구와 주변 분기를 생략한 제어 흐름 발췌입니다. BlockStore·StateStore·application height를 비교해 실제 application에 replay할지, 저장된 response를 돌려주는 mock application으로 State만 재구성할지 선택합니다.`,
+    desc: `${source}에서 긴 오류 문구와 주변 분기를 생략한 제어 흐름 발췌다. BlockStore·StateStore·application height를 비교해 실제 application에 replay할지, 저장한 response를 돌려주는 mock application으로 State만 다시 만들지 고른다.`,
     code: `switch {
 case storeBlockHeight == 0:
     assertAppHashEqualsOneFromState(appHash, state)
@@ -322,10 +322,10 @@ case stateBlockHeight + 1:
 
 panic(fmt.Sprintf("uncovered replay height combination"))`,
     annotations: [
-      { lines: [1, 14], color: "rose", note: "Application이나 State가 BlockStore보다 앞서는 불가능 조합은 계속 진행하지 않습니다." },
-      { lines: [17, 25], color: "sky", note: "Store와 State 높이가 같으면 app만 뒤처졌는지 또는 모두 맞는지 나눕니다." },
-      { lines: [27, 38], color: "amber", note: "Store가 한 높이 앞이고 app도 뒤라면 마지막 block을 실제 application에 replay합니다." },
-      { lines: [40, 52], color: "emerald", note: "Application은 이미 h41인데 State만 h40이면 저장된 response의 mock app으로 State만 재구성합니다." },
+      { lines: [1, 14], color: "rose", note: "Application이나 State가 BlockStore보다 앞서는, 있을 수 없는 조합에서는 더 진행하지 않는다." },
+      { lines: [17, 25], color: "sky", note: "Store와 State 높이가 같으면 app만 뒤처졌는지, 셋이 모두 맞는지를 가른다." },
+      { lines: [27, 38], color: "amber", note: "Store가 한 높이 앞이고 app도 뒤처졌다면 마지막 block을 실제 application에 replay한다." },
+      { lines: [40, 52], color: "emerald", note: "Application은 이미 h41인데 State만 h40이면 저장한 response의 mock app으로 State만 다시 만든다." },
     ],
   },
 };

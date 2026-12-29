@@ -39,7 +39,7 @@ const STATES: readonly {
     candidate: "없음",
     execute: "S40",
     durable: "h40 · A40",
-    receipt: "세 저장 위치가 모두 h40에서 맞습니다.",
+    receipt: "세 저장 위치가 모두 h40에서 맞는다.",
     changed: [],
   },
   {
@@ -52,7 +52,7 @@ const STATES: readonly {
     candidate: "C(B41) · 선택 사항",
     execute: "S40 유지",
     durable: "h40 · A40",
-    receipt: "응답 transaction은 max_tx_bytes 안에 있어야 합니다.",
+    receipt: "응답 transaction은 max_tx_bytes 안에 들어야 한다.",
     changed: ["block", "candidate"],
   },
   {
@@ -65,7 +65,7 @@ const STATES: readonly {
     candidate: "C(B41) 격리",
     execute: "S40 유지",
     durable: "h40 · A40",
-    receipt: "ACCEPT는 prevote 자격이지 commit이나 실행 성공이 아닙니다.",
+    receipt: "ACCEPT는 prevote할 자격일 뿐 commit이나 실행 성공이 아니다.",
     changed: ["block", "candidate"],
   },
   {
@@ -78,7 +78,7 @@ const STATES: readonly {
     candidate: "C(B41) 보존",
     execute: "S40 유지",
     durable: "h40 · A40",
-    receipt: "순서는 결정됐지만 application state는 아직 h40입니다.",
+    receipt: "순서는 정해졌지만 application state는 아직 h40이다.",
     changed: ["block"],
   },
   {
@@ -91,7 +91,7 @@ const STATES: readonly {
     candidate: "B41이면 승격",
     execute: "S41 · A41 · memory",
     durable: "h40 · A40",
-    receipt: "후보가 없으면 B41을 다시 실행하며, 여기서는 디스크에 commit하지 않습니다.",
+    receipt: "후보가 없으면 B41을 다시 실행하며, 여기서는 디스크에 commit하지 않는다.",
     changed: ["result", "candidate", "execute"],
   },
   {
@@ -104,7 +104,7 @@ const STATES: readonly {
     candidate: "나머지 후보 폐기",
     execute: "S41 · A41 · memory",
     durable: "h40 · A40",
-    receipt: "Crash 시 FinalizeBlock을 재실행해 저장된 response와 비교할 수 있습니다.",
+    receipt: "Crash가 나면 FinalizeBlock을 다시 실행해 저장된 response와 비교할 수 있다.",
     changed: ["result", "candidate"],
   },
   {
@@ -117,7 +117,7 @@ const STATES: readonly {
     candidate: "없음",
     execute: "S41 → committed",
     durable: "h41 · A41",
-    receipt: "Application이 먼저 durable h41을 만든 뒤 CometBFT State가 h41로 저장됩니다.",
+    receipt: "Application이 먼저 durable h41을 만든 뒤 CometBFT State가 h41로 저장된다.",
     changed: ["node", "execute", "durable"],
   },
   {
@@ -130,20 +130,20 @@ const STATES: readonly {
     candidate: "없음",
     execute: "S41",
     durable: "h41 · A41",
-    receipt: "block만 있으면 Finalize부터, response까지 있으면 재실행·대조 후 Commit합니다.",
+    receipt: "block만 있으면 Finalize부터, response까지 있으면 다시 실행해 대조한 뒤 Commit한다.",
     changed: ["block", "result", "node", "durable"],
   },
 ] as const;
 
 const NOTES = [
-  "시작점은 세 저장 위치의 높이가 40으로 일치하는 상태입니다. Mempool의 transaction은 아직 후보일 뿐 application state를 바꾸지 않았습니다.",
-  "Proposer의 CometBFT가 raw transaction을 모아 PrepareProposal을 호출합니다. Application은 만료 transaction을 빼고 순서를 바꿀 수 있지만 반환 bytes는 max_tx_bytes를 넘으면 안 됩니다.",
-  "모든 correct validator가 같은 B41을 ProcessProposal로 검사합니다. 판정은 B41과 이전 committed S40에만 의존해야 하며 candidate 실행 결과는 정본 S40과 분리합니다.",
-  "합의가 B41의 순서를 결정하고 block store에 기록합니다. 이 시점에는 application의 ExecuteTxState와 durable state가 여전히 S40입니다.",
-  "FinalizeBlock이 결정된 B41을 authoritative하게 실행합니다. 같은 candidate가 있으면 승격할 수 있고, 없거나 버렸다면 다시 실행합니다. Response의 TxResults와 AppHash는 결정적이어야 합니다.",
-  "CometBFT는 application Commit 전에 FinalizeBlock response를 저장합니다. 이 중간 receipt 덕분에 crash 후 재실행한 결과가 원래 response와 같은지 대조할 수 있습니다.",
-  "CometBFT가 mempool을 잠그고 pending CheckTx를 flush한 뒤 Commit을 호출합니다. Application은 Commit 안에서 S41을 영속화하고, 반환 뒤 CometBFT가 AppHash A41을 포함한 node State를 저장합니다.",
-  "재시작 때 application Info와 세 저장소 높이를 비교합니다. 남은 기록에 따라 다음 높이로 가거나 FinalizeBlock·Commit을 재생합니다.",
+  "시작할 때는 세 저장 위치의 높이가 모두 40이다. Mempool의 transaction은 아직 후보일 뿐이라 application state를 바꾸지 않았다.",
+  "Proposer의 CometBFT가 raw transaction을 모아 PrepareProposal을 부른다. Application은 만료된 transaction을 빼고 순서를 바꿀 수 있지만 돌려주는 bytes가 max_tx_bytes를 넘으면 안 된다.",
+  "모든 정상 validator가 같은 B41을 ProcessProposal로 검사한다. 판정은 B41과 이전 committed S40에만 기대야 하고, candidate 실행 결과는 기준 state S40과 떼어 둔다.",
+  "합의가 B41의 순서를 결정하고 block store에 기록한다. 이때까지 application의 ExecuteTxState와 durable state는 여전히 S40이다.",
+  "FinalizeBlock이 결정된 B41을 정식으로 실행한다. 같은 candidate가 있으면 올려 쓸 수 있고, 없거나 버렸다면 다시 실행한다. Response의 TxResults와 AppHash는 결정적이어야 한다.",
+  "CometBFT는 application이 Commit하기 전에 FinalizeBlock response를 저장한다. 이 중간 기록이 있어서 crash 뒤 다시 실행한 결과가 원래 response와 같은지 대조할 수 있다.",
+  "CometBFT가 mempool을 잠그고 남은 CheckTx를 flush한 뒤 Commit을 부른다. Application은 Commit 안에서 S41을 영속화하고, 반환한 뒤에 CometBFT가 AppHash A41을 담은 node State를 저장한다.",
+  "다시 시작하면 application Info와 세 저장소의 높이를 비교한다. 남은 기록에 따라 다음 높이로 가거나 FinalizeBlock·Commit을 다시 실행한다.",
 ] as const;
 
 function Fact({
@@ -181,8 +181,8 @@ export default function CometBFTAbciLifecycleViz() {
     <VizFrame
       eyebrow="CometBFT v0.40.0 · 한 높이의 상태 소유권"
       title="B41 후보가 application의 durable h41이 될 때까지"
-      description="호출 이름보다 block store·Finalize response·node State와 candidate·ExecuteTx·durable state가 언제 달라지는지 먼저 봅니다."
-      note="B41·A40·A41과 transaction 이름은 설명용입니다. 순서와 method 의미는 commit 0880b4d3의 공식 규격과 소스로 확인했습니다."
+      description="호출 이름보다 먼저 block store·Finalize response·node State와 candidate·ExecuteTx·durable state가 언제 달라지는지를 본다."
+      note="B41·A40·A41과 transaction 이름은 설명용이다. 순서와 method의 뜻은 commit 0880b4d3의 공식 규격과 소스로 확인했다."
       canvasClassName="p-1.5 sm:p-5"
       documentFlow
     >

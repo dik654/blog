@@ -17,25 +17,25 @@ const SCENES: readonly { label: string; summary: string; on: readonly Part[]; no
     label: "실행 전 상태는 A40",
     summary: "C40.AppHash = A40",
     on: ["c40"],
-    note: "아래 줄은 그 높이까지 실행을 마친 상태입니다. B41을 실행하기 전 application은 X40이고, 그 commitment A40을 CometBFT State C40도 기억합니다.",
+    note: "아래 줄은 그 높이까지 실행을 마친 상태다. B41을 실행하기 전 application은 X40이고, 그 commitment A40을 CometBFT State C40도 기억한다.",
   },
   {
-    label: "B41 Header는 A40을 싣습니다",
+    label: "B41 Header에는 A40",
     summary: "B41.AppHash = C40.AppHash = A40",
     on: ["c40", "link41", "b41"],
-    note: "validateBlock은 B41의 height가 40 + 1인지, B41 Header의 AppHash가 C40이 기억하는 A40과 같은지 대조합니다. B41 Header 칸에는 A41이 아니라 A40이 들어갑니다.",
+    note: "validateBlock은 B41의 height가 40 + 1인지, B41 Header의 AppHash가 C40이 기억하는 A40과 같은지 맞춰 본다. B41 Header 칸에 들어가는 값은 A41이 아니라 A40이다.",
   },
   {
-    label: "B41을 실행해야 A41이 나옵니다",
+    label: "B41을 실행해야 A41이 나온다",
     summary: "FinalizeBlock(X40, B41) → A41",
     on: ["c40", "b41", "exec", "c41"],
-    note: "검증을 통과한 B41을 X40 위에 실행해 결과 R41과 A41을 얻습니다. C41의 AppHash는 application Commit이 성공한 뒤에야 A41로 채워집니다.",
+    note: "검증을 통과한 B41을 X40 위에서 실행하면 결과 R41과 A41이 나온다. C41의 AppHash는 application Commit이 성공한 뒤에야 A41로 채운다.",
   },
   {
     label: "A41은 다음 B42 Header로",
     summary: "B42.AppHash = C41.AppHash = A41",
     on: ["c41", "link42", "b42"],
-    note: "A41은 다음 B42 Header에 들어갑니다. B42를 검사할 때도 같은 규칙으로 B42 Header의 AppHash를 C41이 기억하는 A41과 대조합니다. Header의 AppHash는 직전 높이까지 실행한 결과를 가리킵니다.",
+    note: "A41은 다음 B42 Header에 들어간다. B42를 검사할 때도 같은 규칙으로 B42 Header의 AppHash를 C41이 기억하는 A41과 맞춰 본다. 결국 Header의 AppHash는 직전 높이까지 실행한 결과를 가리킨다.",
   },
 ];
 
@@ -134,9 +134,9 @@ export default function AppHashLagViz() {
   return (
     <VizFrame
       eyebrow="AppHash의 높이 차이"
-      title="Header의 AppHash는 직전 높이까지의 실행 결과입니다"
-      description="AppHash는 application state를 요약한 commitment입니다. 위 줄은 Block Header, 아래 줄은 그 높이까지 실행을 마친 CometBFT State(C)와 application state(X)입니다."
-      note="B41·C40·X40·A40은 본문의 설명용 이름입니다."
+      title="Header의 AppHash는 직전 높이까지의 실행 결과다"
+      description="AppHash는 application state를 요약한 commitment다. 위 줄은 Block Header, 아래 줄은 그 높이까지 실행을 마친 CometBFT State(C)와 application state(X)다."
+      note="B41·C40·X40·A40은 본문의 설명용 이름이다."
     >
       <div
         id={scenes.playbackId}

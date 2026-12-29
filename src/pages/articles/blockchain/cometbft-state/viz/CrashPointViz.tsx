@@ -28,7 +28,7 @@ const SCENES: readonly {
     ha: 41,
     path: "B=S · A=B",
     result: "AppHash를 대조해 같으면 재개",
-    note: "B42는 아직 디스크에 없습니다. 세 기록이 모두 41이므로 replay할 block이 없고, AppHash가 같은지만 확인합니다.",
+    note: "B42는 아직 디스크에 없다. 세 기록이 모두 41이라 replay할 block이 없으니 AppHash가 같은지만 확인한다.",
   },
   {
     label: "B42 저장 뒤 종료",
@@ -38,7 +38,7 @@ const SCENES: readonly {
     ha: 41,
     path: "B=S+1 · A=S",
     result: "B42를 실제 application에 실행 → A42·S42",
-    note: "BlockStore만 한 칸 앞섭니다. Application도 41이므로 B42를 실제 application에 실행해 A42와 S42를 함께 만듭니다.",
+    note: "BlockStore만 한 칸 앞선다. Application도 41이므로 B42를 실제 application에 실행해 A42와 S42를 함께 만든다.",
   },
   {
     label: "F42 저장 뒤 종료",
@@ -48,7 +48,7 @@ const SCENES: readonly {
     ha: 41,
     path: "B=S+1 · A=S",
     result: "B42를 실제 application에 실행 → A42·S42",
-    note: "F42는 남았지만 application은 아직 Commit하지 않아 41입니다. 높이 조합이 앞 장면과 같으므로 같은 실제 replay 경로를 탑니다.",
+    note: "F42는 남았지만 application은 아직 Commit하지 않아 41이다. 높이 조합이 앞 장면과 같으니 실제 replay 경로도 같다.",
   },
   {
     label: "Commit 뒤 종료",
@@ -58,7 +58,7 @@ const SCENES: readonly {
     ha: 42,
     path: "B=S+1 · A=B",
     result: "저장한 F42로 mock replay → S42만",
-    note: "Application은 이미 T1을 반영했습니다. 실제 application에 다시 실행하지 않고, Commit 전에 남긴 F42를 돌려주는 mock application으로 State만 42로 계산합니다.",
+    note: "Application은 이미 T1을 반영했다. 그래서 실제 application에는 다시 실행하지 않고, Commit 전에 남긴 F42를 돌려주는 mock application으로 State만 42로 계산한다.",
   },
   {
     label: "S42 저장 뒤 종료",
@@ -68,7 +68,7 @@ const SCENES: readonly {
     ha: 42,
     path: "B=S · A=B",
     result: "AppHash X42를 대조해 같으면 43으로",
-    note: "네 저장이 모두 끝났습니다. 높이가 모두 42여도 숫자 일치만으로 끝내지 않고 State와 application의 AppHash를 대조합니다.",
+    note: "네 저장이 모두 끝난 경우다. 높이가 모두 42여도 숫자 일치만으로 끝내지 않고 State와 application의 AppHash를 대조한다.",
   },
 ];
 
@@ -151,9 +151,9 @@ export default function CrashPointViz() {
     <VizFrame
       documentFlow
       eyebrow="종료 지점별 재시작"
-      title="네 번의 저장 중 어디서 멈춰도 BlockStore는 State보다 한 칸까지만 앞섭니다"
-      description="B42 처리의 네 저장 단계 가운데 종료 지점을 하나씩 옮깁니다. H_b·H_s·H_a는 BlockStore·State·application의 마지막 높이이고, g_s=H_b−H_s, g_a=H_b−H_a는 각각 BlockStore보다 뒤진 칸 수입니다. Mock replay는 실제 application 대신 저장된 F42를 돌려주는 가짜 application으로 State만 계산하는 경로입니다."
-      note="네 단계 순서와 높이 조합별 경로는 본문과 다음 절 replay 분기에서 가져왔습니다. 첫 장면 뒤 B42를 어떻게 다시 받는지는 이 글의 범위 밖입니다."
+      title="네 번의 저장 중 어디서 멈춰도 BlockStore는 State보다 한 칸까지만 앞선다"
+      description="B42 처리의 네 저장 단계 가운데 종료 지점을 하나씩 옮겨 본다. H_b·H_s·H_a는 BlockStore·State·application의 마지막 높이이고, g_s=H_b−H_s, g_a=H_b−H_a는 각각 BlockStore보다 뒤진 칸 수다. Mock replay는 실제 application 대신 저장된 F42를 돌려주는 가짜 application으로 State만 계산하는 경로다."
+      note="네 단계 순서와 높이 조합별 경로는 본문과 다음 절 replay 분기에서 가져왔다. 첫 장면 뒤 B42를 어떻게 다시 받는지는 이 글의 범위 밖이다."
     >
       <div
         id={scenes.playbackId}

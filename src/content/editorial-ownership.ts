@@ -14137,8 +14137,8 @@ export const EDITORIAL_BOUNDARIES = {
   "cometbft-execution": {
     title: "CometBFT v0.40.0 BlockExecutor 글이 소유하는 범위",
     owns: [
-      "Current State에 대한 block validation context와 ApplyBlock orchestration",
-      "Finalize result→application Commit→State persistence order와 crash-cut replay",
+      "현재 State를 기준으로 한 block 검증 정보와 ApplyBlock의 진행",
+      "Finalize result→application Commit→State 저장 순서와 crash 지점별 replay",
     ],
     reuses: [
       {
@@ -14157,15 +14157,15 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "primary-source",
-        rule: "Validation·ApplyBlock·Commit·replay ordering은 CometBFT v0.40.0 state/consensus source에 귀속한다.",
+        rule: "Validation·ApplyBlock·Commit·replay의 순서는 CometBFT v0.40.0 state/consensus source를 근거로 한다.",
       },
       {
         kind: "project-measurement",
-        rule: "잘못된 history/commitment와 네 crash cut을 재생해 height·AppHash·tx result·balance once parity를 통과시킨다.",
+        rule: "잘못된 history/commitment와 네 crash 지점을 재생해 height·AppHash·tx result가 일치하고 balance가 한 번만 반영되는지 통과시킨다.",
       },
       {
         kind: "project-claim",
-        rule: "Consensus decision·Finalize return·timeout을 application durability나 external exactly-once로 확대하지 않는다.",
+        rule: "Consensus decision·Finalize return·timeout을 application durability나 외부의 exactly-once로 넓혀 해석하지 않는다.",
       },
     ],
   },

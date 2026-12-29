@@ -805,4 +805,28 @@ export const BLOCKCHAIN_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>>
       { target: "byzantine" },
     ],
   },
+  "cometbft-execution": {
+    scenes: [
+      { target: "overview" },
+      { target: "validate-block" },
+      { target: "execute-block" },
+      { target: "save-state" },
+    ],
+  },
+  "cometbft-state": {
+    scenes: [
+      { target: "overview" },
+      { target: "durable-stores" },
+      { target: "replay" },
+      { target: "state-sync" },
+    ],
+  },
+  "cometbft-abci": {
+    scenes: [
+      { target: "overview" },
+      { target: "abci-client" },
+      { target: "prepare-process" },
+      { target: "finalize-commit" },
+    ],
+  },
 };
