@@ -11,18 +11,18 @@ const BASE = 182;
 const UNIT = 6.5;
 
 const SCENES = [
-  { rate: 5, hours: 0, left: 20, label: "양만 보면 충분해 보입니다", summary: "부족 20 MWh · 저장 20 MWh", note: "저장 설비가 20MWh를 담을 수 있고 가득 채워 두었으며, 부족도 20MWh입니다(가정). 점선 칸은 그 한 시간에 고르게 필요하다고 본 부족분입니다." },
-  { rate: 5, hours: 1, left: 15, label: "방전 속도가 5 MW라면", summary: "5 MW × 1시간 = 5 MWh", note: "그 시간에 5MW만 낼 수 있으면 5MWh만 나옵니다. 15MWh는 저장 설비에 남아 있는데도 15MWh가 모자랍니다." },
-  { rate: 5, hours: 4, left: 0, label: "다 내보내려면", summary: "20 ÷ 5 = 4시간", note: "에너지를 다 쓰는 데 4시간이 걸리지만, 부족한 때는 첫 한 시간입니다. 뒤의 세 시간 치는 이 부족을 채우지 못합니다." },
-  { rate: 20, hours: 1, left: 0, label: "속도가 20 MW였다면", summary: "20 MW × 1시간 = 20 MWh", note: "대조를 위해 넣은 값입니다(가정). 같은 저장량이어도 속도가 맞으면 그 시간의 부족을 채웁니다. 그래서 저장량과 방전 속도를 함께 확인해야 합니다." },
+  { rate: 5, hours: 0, left: 20, label: "저장한 양은 충분하다", summary: "부족 20 MWh · 저장 20 MWh", note: "20MWh를 담는 저장 설비를 가득 채워 뒀고 모자란 양도 20MWh라고 하자(가정). 한 시간 내내 고르게 부족하다고 보고 점선 칸으로 그렸다." },
+  { rate: 5, hours: 1, left: 15, label: "방전 속도가 5 MW라면", summary: "5 MW × 1시간 = 5 MWh", note: "그 한 시간에 5MW로 내보내면 5MWh만 나온다. 저장 설비에 15MWh가 남아 있어도 공장에서는 15MWh가 모자란다." },
+  { rate: 5, hours: 4, left: 0, label: "다 내보내려면", summary: "20 ÷ 5 = 4시간", note: "저장한 에너지를 다 쓰려면 4시간이 걸린다. 전기가 부족한 때는 첫 한 시간이므로 뒤의 세 시간에 나오는 전기로는 그 부족분을 채울 수 없다." },
+  { rate: 20, hours: 1, left: 0, label: "속도가 20 MW였다면", summary: "20 MW × 1시간 = 20 MWh", note: "비교를 위해 가정한 값이다. 저장량이 같아도 제때 내보내면 한 시간의 부족분을 채울 수 있다. 그래서 저장량과 방전 속도를 함께 확인한다." },
 ];
 
 export default function StorageRateViz() {
   return (
     <SceneShell
       eyebrow="저장량과 속도"
-      title="20 MWh를 담았어도 5 MW로는 그 한 시간을 채우지 못합니다"
-      description="왼쪽은 저장 설비가 내는 전력(면적이 에너지), 오른쪽은 저장 설비에 남은 양입니다. 숫자는 가정입니다."
+      title="20 MWh를 담아도 5 MW로는 한 시간의 부족분을 채울 수 없다"
+      description="왼쪽은 저장 설비의 출력이고 면적은 에너지다. 오른쪽은 저장 설비에 남은 양이다. 숫자는 모두 가정한 값이다."
       ariaLabel="부족한 한 시간에 5메가와트로 5메가와트시만 채우고 15가 남는 그림과 4시간 방전"
       scenes={SCENES}
       render={(active) => {

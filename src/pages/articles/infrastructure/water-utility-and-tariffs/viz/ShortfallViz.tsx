@@ -11,10 +11,10 @@ const RED = "#dc2626";
 const SERVICE: readonly BarPart[] = [{ value: 90, label: "서비스 90", fill: "#475569" }];
 
 const SCENES = [
-  { label: "맞는 장부", summary: "80 + 10 = 90", note: "가구 수입 80과 정부 지급 10이면 서비스 90을 충당합니다." },
-  { label: "요금을 60으로", summary: "90 − 60 = 30", note: "가구 수입을 60으로 낮추면 요금만으로는 30이 비어 있습니다. 5절이 세계은행 연구로 다시 짚는 간격입니다." },
-  { label: "지원 10을 넣어도", summary: "60 + 10 = 70 · 부족 20", note: "지원을 10에 두면 총수입은 70이고 부족액은 20입니다. 숫자는 모두 이 글의 가정입니다." },
-  { label: "20을 어떻게", summary: "지원·다른 수입·축소", note: "지원을 더 받거나 다른 수입을 마련하지 않으면 교체나 운영을 줄여야 합니다. 부족액 20이 저절로 사라지는 길은 없습니다." },
+  { label: "맞는 장부", summary: "80 + 10 = 90", note: "가구가 80을 내고 정부가 10을 내면 서비스 비용 90을 충당한다." },
+  { label: "요금을 60으로", summary: "90 − 60 = 30", note: "가구에서 걷는 요금을 60으로 낮추면 30이 모자란다. 5절에서 세계은행 연구와 대조할 차액이다." },
+  { label: "지원 10을 넣어도", summary: "60 + 10 = 70 · 부족 20", note: "지원을 10으로 유지하면 총수입은 70이다. 그래도 20이 모자란다. 모두 가정한 수치다." },
+  { label: "20을 어떻게", summary: "지원·다른 수입·축소", note: "지원을 더 받거나 다른 수입을 마련하지 못하면 배관 교체나 운영을 줄여야 한다. 부족한 20이 저절로 채워지지는 않는다." },
 ] as const satisfies readonly { label: string; summary: string; note: string }[];
 
 const INCOME: readonly (readonly BarPart[])[] = [
@@ -38,8 +38,8 @@ export default function ShortfallViz() {
   return (
     <SceneShell
       eyebrow="(가정) 같은 90, 다른 수입"
-      title="요금을 낮추면 지원을 넣고도 20이 비어 있습니다"
-      description="위 막대가 필요한 돈, 아래 막대가 실제 수입입니다. 파랑은 가구, 초록은 정부 지급, 빨간 점선은 아직 비어 있는 몫입니다."
+      title="요금을 낮추면 지원을 받아도 20이 모자란다"
+      description="위 막대는 필요한 돈이고 아래 막대는 실제 수입이다. 파랑은 가구가 낸 돈, 초록은 정부가 낸 돈이다. 빨간 점선은 아직 모자란 금액이다."
       ariaLabel="서비스 90과 가구 수입, 정부 지급, 부족액 비교"
       scenes={SCENES}
       render={(index) => {

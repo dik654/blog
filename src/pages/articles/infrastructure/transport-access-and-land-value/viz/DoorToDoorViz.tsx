@@ -14,9 +14,9 @@ const REAL_SAVED = BEFORE - ACTUAL;
 const TRIPS = 40;
 
 const SCENES = [
-  { label: "35분이 문 앞부터 문 앞까지라면", summary: `${BEFORE} − ${RIDE} = ${BEFORE - RIDE}분`, note: "이 글의 계산은 35분을 집 문을 나서 회사에 도착하기까지의 시간으로 가정합니다." },
-  { label: "35분이 차량 탑승뿐이라면", summary: `${RIDE} + ${WALK} + ${WAIT} = ${ACTUAL}분`, note: "걸어서 10분, 환승 대기 10분이 더 들면 실제는 55분입니다. 막대 순서는 이동 순서가 아니라 합계를 보이기 위한 것입니다." },
-  { label: "생활에서 아끼는 시간", summary: `${BEFORE} − ${ACTUAL} = ${REAL_SAVED}분`, note: `이전 60분도 문 앞 기준이라면(가정) 편도 절약은 5분이고, 같은 40번의 편도로 ${REAL_SAVED * TRIPS}분입니다. 노선 속도와 생활에서 절약하는 시간은 이렇게 다를 수 있습니다.` },
+  { label: "35분이 문 앞부터 문 앞까지라면", summary: `${BEFORE} − ${RIDE} = ${BEFORE - RIDE}분`, note: "집 문을 나서서 회사에 도착하기까지 걸리는 시간이 35분이라고 가정했다." },
+  { label: "35분이 차량 탑승뿐이라면", summary: `${RIDE} + ${WALK} + ${WAIT} = ${ACTUAL}분`, note: "걷는 데 10분, 환승을 기다리는 데 10분이 더 들면 실제로는 55분이다. 막대는 이동 순서와 관계없이 합계를 보여 주려고 배치했다." },
+  { label: "생활에서 아끼는 시간", summary: `${BEFORE} − ${ACTUAL} = ${REAL_SAVED}분`, note: `이전 60분도 집 문 앞에서부터 쟀다면 편도에 5분을 아낀다(가정). 같은 편도 40번이면 ${REAL_SAVED * TRIPS}분이다. 노선에서 차가 빨라진 것과 생활에서 아끼는 시간은 이렇게 다를 수 있다.` },
 ] as const;
 
 const pct = (minutes: number) => `${(minutes / BEFORE) * 100}%`;
@@ -42,8 +42,8 @@ export default function DoorToDoorViz() {
   return (
     <SceneShell
       eyebrow="문 앞에서 문 앞까지"
-      title="같은 35분이 어디까지 세었느냐에 따라 절약이 달라집니다"
-      description="가로 길이가 편도 시간입니다. 위 줄의 끝이 60분이고, 수치는 이 글의 가정입니다."
+      title="같은 35분도 어디부터 쟀는지에 따라 아낀 시간이 달라진다"
+      description="가로 길이는 편도 시간이다. 위 줄의 끝은 60분이다. 수치는 모두 가정했다."
       ariaLabel="차량 탑승 35분에 도보와 환승 대기를 더한 문 앞 기준 시간 비교"
       scenes={SCENES}
       render={(active) => (

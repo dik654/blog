@@ -1,3 +1,4 @@
+import { INFRASTRUCTURE_ARTICLE_FLOW } from "./infrastructure-articles.ts";
 import { BLOCKCHAIN_ARTICLE_FLOW } from "./blockchain-articles.ts";
 import { INSTITUTIONS_ARTICLE_FLOW } from "./institutions-articles.ts";
 import { RISK_ARTICLE_FLOW } from "./risk-articles.ts";
@@ -93,4 +94,5 @@ export const ARTICLE_FLOWS: Readonly<Record<string, Readonly<Record<string, Arti
   institutions: INSTITUTIONS_ARTICLE_FLOW,
   risk: RISK_ARTICLE_FLOW,
   blockchain: BLOCKCHAIN_ARTICLE_FLOW,
+  infrastructure: INFRASTRUCTURE_ARTICLE_FLOW,
 };

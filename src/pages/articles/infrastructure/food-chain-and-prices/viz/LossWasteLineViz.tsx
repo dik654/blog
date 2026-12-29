@@ -18,9 +18,9 @@ const AMBER = "#d97706";
 const RED = "#dc2626";
 
 const SCENES = [
-  { label: "손실(loss) 구간", summary: "SDG 12.3.1a", note: "수확 뒤 농장·운송·저장·도매·가공 단계에서 사라지는 식품을 FAO는 식품 손실로 잽니다." },
-  { label: "폐기(waste) 구간", summary: "SDG 12.3.1b", note: "소매·외식·가정 단계의 식품 폐기는 별도 지표로 잽니다." },
-  { label: "사례의 2개는 어느 쪽일까요", summary: "버린 위치가 결정합니다", note: "가게에 들어오기 전의 선별·운송 중에 버렸다면 손실 쪽, 진열 뒤 팔리지 않아 버렸다면 폐기 쪽에 들어갑니다." },
+  { label: "손실(loss) 구간", summary: "SDG 12.3.1a", note: "FAO는 수확 뒤 농장과 운송·저장·도매·가공 단계에서 사라지는 식품을 식품 손실로 센다." },
+  { label: "폐기(waste) 구간", summary: "SDG 12.3.1b", note: "소매·외식·가정 단계에서 버린 식품은 별도 지표인 식품 폐기로 센다." },
+  { label: "버린 2개는 어느 쪽일까?", summary: "어디서 버렸는지 본다", note: "가게에 들어오기 전 선별이나 운송 중에 버렸다면 손실에, 진열한 뒤 팔리지 않아 버렸다면 폐기에 해당한다." },
 ] as const;
 
 function Stretch({ on, x, items, color, title, tag }: { on: boolean; x: number; items: readonly string[]; color: string; title: string; tag: string }) {
@@ -59,8 +59,8 @@ export default function LossWasteLineViz() {
   return (
     <SceneShell
       eyebrow="국제 통계의 경계"
-      title="같은 2개도 어디서 버렸는지에 따라 다른 지표로 갑니다"
-      description="FAO의 구분을 한 줄에 놓았고 칸의 폭에는 수치 뜻이 없습니다. SDG는 유엔의 지속가능발전목표이고, 12.3.1a와 12.3.1b는 그 안의 지표 번호입니다."
+      title="같은 2개도 어느 단계에서 버렸는지에 따라 지표가 달라진다"
+      description="FAO의 구분을 한 줄로 놓았다. 칸의 폭은 수치를 나타내지 않는다. SDG는 유엔의 지속가능발전목표이고 12.3.1a와 12.3.1b는 그 안의 지표 번호다."
       ariaLabel="식품 손실 구간과 식품 폐기 구간의 경계와 사례 2개의 위치"
       scenes={SCENES}
       render={(scene) => (

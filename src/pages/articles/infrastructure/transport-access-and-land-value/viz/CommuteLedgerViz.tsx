@@ -16,10 +16,10 @@ const CASH = FARE + RENT;
 const DAY_CELLS = Array.from({ length: DAYS }, (_, index) => index + 1);
 
 const SCENES = [
-  { label: "편도 한 번", summary: `${BEFORE} − ${AFTER} = ${SAVED}분`, note: "통근이 편도 60분에서 35분으로 줄었다고 놓습니다(가정). 점선 칸이 줄어든 25분입니다." },
-  { label: "하루 왕복", summary: `${SAVED} × 2 = ${SAVED * 2}분`, note: "같은 조건으로 귀가한다면 하루에 25분을 두 번 아낍니다." },
-  { label: "한 달 스무 날", summary: `${SAVED}분 × 40칸 = ${ROUND_TOTAL.toLocaleString("en-US")}분`, note: `칸 하나가 25분입니다. 위 줄만 세면 편도 합계 ${ONE_WAY_TOTAL}분, 두 줄을 세면 ${ROUND_TOTAL.toLocaleString("en-US")}분, 약 16시간 40분입니다. 20일 출근은 가정입니다.` },
-  { label: "현금은 따로", summary: `+${FARE}만 + ${RENT}만 = ${CASH}만 원`, note: "왕복 추가 교통비 2만 원과 주변 월세 인상 10만 원도 가정입니다. 시간은 줄어도 가구의 현금 지출은 월 12만 원 늘어나므로 두 값을 따로 적습니다." },
+  { label: "편도 한 번", summary: `${BEFORE} − ${AFTER} = ${SAVED}분`, note: "통근 시간이 편도 60분에서 35분으로 줄었다고 하자(가정). 점선 칸이 아낀 25분이다." },
+  { label: "하루 왕복", summary: `${SAVED} × 2 = ${SAVED * 2}분`, note: "집에 돌아올 때도 같은 조건이면 하루에 25분씩 두 번 아낀다." },
+  { label: "한 달 스무 날", summary: `${SAVED}분 × 40칸 = ${ROUND_TOTAL.toLocaleString("en-US")}분`, note: `한 칸이 25분이다. 위 줄만 세면 편도 합계 ${ONE_WAY_TOTAL}분, 두 줄을 세면 ${ROUND_TOTAL.toLocaleString("en-US")}분이다. 약 16시간 40분에 해당한다. 20일 출근을 가정했다.` },
+  { label: "현금은 따로", summary: `+${FARE}만 + ${RENT}만 = ${CASH}만 원`, note: "왕복 교통비가 2만 원, 주변 월세가 10만 원 늘었다고 가정했다. 시간은 줄어도 가구의 현금 지출은 한 달에 12만 원 늘어나므로 두 값은 따로 적는다." },
 ] as const;
 
 function MinuteBar({ label, minutes, saved = 0 }: { label: string; minutes: number; saved?: number }) {
@@ -41,7 +41,7 @@ export default function CommuteLedgerViz() {
     <SceneShell
       eyebrow="한 달 장부"
       title="편도 25분이 한 달 1,000분이 되는 길"
-      description="모든 수치는 이 글의 사례를 위한 가정입니다."
+      description="모든 수치는 설명을 위해 가정했다."
       ariaLabel="편도 25분 절약이 왕복과 20일을 거쳐 1000분이 되는 계산과 현금 지출"
       scenes={SCENES}
       render={(active) => {

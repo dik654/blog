@@ -10,9 +10,9 @@ const SLATE = "#64748b";
 const RED = "#dc2626";
 
 const SCENES = [
-  { label: "세 집의 위치", summary: "둘은 연결, 하나는 미연결", note: "두 집은 배관에 연결되어 있고 한 집은 연결되어 있지 않습니다. 세 집의 배치는 설명을 위한 가정입니다." },
-  { label: "매달 요금을 낮추면", summary: "연결된 집에만 도착", note: "이미 연결된 집의 요금을 낮추면 물을 많이 쓰는 집이 더 큰 금액을 지원받을 수 있습니다. 연결되지 않은 집에는 도착하지 않고, 여전히 다른 판매자에게 더 비싸게 살 수 있습니다." },
-  { label: "연결비를 지원하면", summary: "연결이라는 다른 문제", note: "연결비 지원은 관이 없는 집의 문제를 겨냥합니다. 매달 요금 지원과 서로 다른 문제를 풀므로 하나가 다른 하나를 대신하지 않습니다." },
+  { label: "세 집의 위치", summary: "둘은 연결, 하나는 미연결", note: "두 집에는 수도관이 닿고 한 집에는 닿지 않는다고 하자. 세 집은 설명을 위해 가정했다." },
+  { label: "매달 요금을 낮추면", summary: "연결된 집에만 도착", note: "이미 연결된 집의 요금을 낮추면 물을 많이 쓰는 집이 더 큰 금액을 지원받을 수 있다. 수도관이 닿지 않는 집은 혜택을 받지 못하고 다른 판매자에게 더 비싸게 물을 살 수도 있다." },
+  { label: "연결비를 지원하면", summary: "연결이라는 다른 문제", note: "연결비 지원은 수도관이 닿지 않는 집을 돕는다. 매달 요금을 지원하는 일과 풀려는 문제가 달라 한쪽이 다른 쪽을 대신할 수 없다." },
 ] as const satisfies readonly { label: string; summary: string; note: string }[];
 
 function House({ x, title, sub, fill }: { x: number; title: string; sub: string; fill: string }) {
@@ -29,8 +29,8 @@ export default function TariffReachViz() {
   return (
     <SceneShell
       eyebrow="할인이 도착하는 곳"
-      title="낮은 요금은 관이 닿은 집에만 도착합니다"
-      description="가로선이 배관이고, 세로선이 집과의 연결입니다. 배치와 표시는 모양만 보이는 가정입니다."
+      title="요금 할인의 혜택은 수도관이 닿는 집만 받는다"
+      description="가로선은 배관이고 세로선은 집에 이어진 관이다. 배치와 표시는 설명을 위해 가정했다."
       ariaLabel="요금 할인과 연결비 지원이 세 집에 닿는 범위"
       scenes={SCENES}
       render={(index) => (
@@ -59,7 +59,7 @@ export default function TariffReachViz() {
               <text x={352} y={196} textAnchor="end" fontSize={11} fill={SLATE}>다른 판매자: 더 비쌀 수 있음</text>
             </>
           )}
-          {index === 2 && <text x={180} y={166} textAnchor="middle" fontSize={12} fontWeight={700} fill={GREEN}>연결비 지원과 매달 요금 지원은 다른 문제를 풉니다</text>}
+          {index === 2 && <text x={180} y={166} textAnchor="middle" fontSize={12} fontWeight={700} fill={GREEN}>연결비 지원과 매달 요금 지원은 목적이 다르다</text>}
         </svg>
       )}
     />

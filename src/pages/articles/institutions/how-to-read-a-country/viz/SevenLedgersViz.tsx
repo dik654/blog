@@ -27,8 +27,8 @@ export default function SevenLedgersViz() {
   return (
     <VizFrame
       eyebrow="국가의 일곱 장부"
-      title="일곱 장부는 따로 적고, 한 결정이 장부를 건너 이어집니다"
-      description="공식 통계 분류가 아니라 이 글의 분석 틀입니다. 점선 칸은 실제 나라를 읽을 때 채울 자리이고, 아래 줄은 전기요금 예에서 장부가 이어지는 길입니다."
+      title="한 번 내린 결정이 일곱 장부에 어떻게 이어질까?"
+      description="일곱 장부는 여기서 쓰는 분석 틀이며 공식 통계 분류와는 다르다. 점선 칸은 실제 나라를 살펴볼 때 채운다. 아래 줄은 전기요금 사례에서 각 장부가 어떻게 이어지는지 보여 준다."
     >
       <div className="min-w-0">
         <div className={`grid gap-x-4 ${GRID}`}>

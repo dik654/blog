@@ -21,9 +21,9 @@ const countB = JOBS_B.filter(inCircle).length;
 const countBWithBranch = JOBS_B.filter((p) => inCircle(p) || inBranch(p)).length;
 
 const SCENES = [
-  { label: "같은 속도, 같은 시간", summary: "닿는 범위는 같음", note: "집에서 주어진 시간과 비용으로 갈 수 있는 범위를 원으로 그렸습니다. 두 곳의 교통 속도는 같습니다(가정)." },
-  { label: "주변 일자리가 다르면", summary: `${countA}개 vs ${countB}개`, note: "원의 크기가 같아도 안에 든 일자리 수가 다릅니다. 접근성은 속도가 아니라 닿을 수 있는 일자리와 서비스의 범위를 셉니다. 개수는 가정입니다." },
-  { label: "환승망이 다르면", summary: `나: ${countB}개 → ${countBWithBranch}개`, note: "나 지역에 환승 노선이 이어져 있다면 같은 시간에 닿는 범위가 그 방향으로 늘어납니다. 차량 속도는 그대로여도 접근성은 달라집니다." },
+  { label: "같은 속도, 같은 시간", summary: "닿는 범위는 같음", note: "집에서 출발해 주어진 시간과 비용으로 갈 수 있는 범위를 원으로 그렸다. 두 지역의 교통 속도는 같다고 가정했다." },
+  { label: "주변 일자리가 다르면", summary: `${countA}개 vs ${countB}개`, note: "원의 크기가 같아도 안에 있는 일자리 수가 다르다. 접근성을 볼 때는 정해진 시간과 비용으로 닿을 수 있는 일자리와 서비스의 범위를 센다. 일자리 개수는 가정했다." },
+  { label: "환승망이 다르면", summary: `나: ${countB}개 → ${countBWithBranch}개`, note: "나 지역에 환승 노선이 이어지면 같은 시간 안에 그 방향으로 더 멀리 갈 수 있다. 차량 속도가 그대로여도 접근성은 달라진다." },
 ] as const;
 
 function Panel({ x, name, jobs, showJobs, branch }: { x: number; name: string; jobs: Point[]; showJobs: boolean; branch: boolean }) {
@@ -53,8 +53,8 @@ export default function AccessReachViz() {
   return (
     <SceneShell
       eyebrow="교통 접근성"
-      title="속도가 같아도 닿는 일자리가 다르면 접근성이 다릅니다"
-      description="집 모양이 출발지, 원이 닿는 범위, 작은 점이 일자리입니다(칠한 점은 닿음). 지역마다 일자리 12개이고, 개수와 위치는 가정입니다."
+      title="같은 속도로 가도 닿을 수 있는 일자리에 따라 접근성이 달라진다"
+      description="집 모양은 출발지, 원은 닿을 수 있는 범위, 작은 점은 일자리다. 색칠한 점까지 갈 수 있다. 지역마다 일자리를 12개씩 놓았고 개수와 위치는 모두 가정했다."
       ariaLabel="같은 반경 안에 든 일자리 수를 두 지역에서 비교하고 환승 노선으로 범위가 늘어나는 모습"
       scenes={SCENES}
       render={(active) => (

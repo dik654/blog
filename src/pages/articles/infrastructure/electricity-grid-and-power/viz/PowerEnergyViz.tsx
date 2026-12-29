@@ -10,17 +10,17 @@ const BASE = 176;
 const MW = 1.2;
 
 const SCENES = [
-  { label: "빠르기 × 시간", summary: "100 MW × 1시간 = 100 MWh", note: "MW는 순간에 얼마나 빠르게 전기를 만들거나 쓰는지입니다. 그 상태를 한 시간 유지하면 면적, 곧 에너지가 100MWh입니다." },
-  { label: "같은 에너지, 다른 모양", summary: "50 MW × 2시간 = 100 MWh", note: "비교를 위해 고른 수입니다(가정). 빠르기가 절반이어도 두 배 오래 유지하면 MWh는 같습니다. 그래서 MW와 MWh를 따로 적습니다." },
-  { label: "이 사례의 길 한도", summary: "한 시간의 공급 80 MWh", note: "길의 통과 한도가 그 한 시간의 공급을 80MWh로 제한합니다. 한 시간 내내 같은 출력이라고 보면(가정) 80 MW를 유지한 면적입니다." },
+  { label: "빠르기 × 시간", summary: "100 MW × 1시간 = 100 MWh", note: "어느 순간 얼마나 빠르게 전기를 만들거나 쓰는지 나타낼 때 MW를 쓴다. 이 출력을 한 시간 동안 유지하면 면적에 해당하는 에너지는 100MWh다." },
+  { label: "같은 에너지, 다른 모양", summary: "50 MW × 2시간 = 100 MWh", note: "비교를 위해 가정한 값이다. 출력이 절반이어도 두 배 오래 유지하면 MWh는 같다. 그래서 MW와 MWh를 따로 적는다." },
+  { label: "이 사례의 길 한도", summary: "한 시간의 공급 80 MWh", note: "한 시간 동안 전력망으로 보낼 수 있는 양은 80MWh까지다. 한 시간 내내 같은 출력이라면 80 MW를 유지한 면적이다(가정)." },
 ];
 
 export default function PowerEnergyViz() {
   return (
     <SceneShell
       eyebrow="MW와 MWh"
-      title="MW는 높이, MWh는 면적입니다"
-      description="세로가 전력(MW), 가로가 시간입니다. 칠해진 면적이 에너지(MWh)입니다."
+      title="MW는 높이로, MWh는 면적으로 읽는다"
+      description="세로는 전력(MW)이고 가로는 시간이다. 색칠한 면적이 에너지(MWh)다."
       ariaLabel="전력과 시간을 곱한 면적으로 에너지를 나타낸 그래프"
       scenes={SCENES}
       render={(active) => {

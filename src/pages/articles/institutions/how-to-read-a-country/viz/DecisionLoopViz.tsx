@@ -14,11 +14,11 @@ const NODE_W = 140;
 const NODE_H = 56;
 
 const SCENES = [
-  { label: "결정", summary: "규칙이 바뀝니다", note: "출발은 규칙을 바꾸는 결정입니다." },
-  { label: "비용", summary: "결정 → 비용", note: "그 결정이 가게와 가계가 내는 비용을 바꿉니다." },
-  { label: "생산과 소비", summary: "비용 → 생산·소비", note: "바뀐 비용은 무엇을 얼마나 만들고 쓰는지를 바꿉니다." },
-  { label: "돈과 표", summary: "결과 → 돈과 표", note: "달라진 결과를 본 사람들이 다시 돈과 표를 움직입니다." },
-  { label: "다음 결정", summary: "한 줄이 아니라 고리입니다", note: "움직인 돈과 표가 다음 결정을 바꿉니다. 결과가 출발점으로 돌아오므로 한 방향의 순서로 끝나지 않습니다." },
+  { label: "결정", summary: "규칙이 바뀐다", note: "먼저 누군가 규칙을 바꾸는 결정을 내린다." },
+  { label: "비용", summary: "결정 → 비용", note: "그 결정에 따라 가게와 가계가 내는 비용이 달라진다." },
+  { label: "생산과 소비", summary: "비용 → 생산·소비", note: "비용이 달라지면 무엇을 얼마나 만들고 쓰는지도 바뀐다." },
+  { label: "돈과 표", summary: "결과 → 돈과 표", note: "달라진 결과를 본 사람들은 돈을 쓸 곳과 표를 줄 곳을 다시 정한다." },
+  { label: "다음 결정", summary: "처음으로 돌아오는 고리", note: "사람들이 쓴 돈과 던진 표가 다음 결정에 영향을 준다. 결과가 다시 출발점에 영향을 주면서 이 과정이 반복된다." },
 ] as const;
 
 const ACCENT = "#2563eb";
@@ -28,8 +28,8 @@ export default function DecisionLoopViz() {
   return (
     <SceneShell
       eyebrow="결정과 결과의 반복"
-      title="결과가 다음 결정으로 돌아옵니다"
-      description="네 칸이 차례로 서로를 바꿉니다. 마지막 화살표가 처음 칸으로 돌아오는 것을 보세요."
+      title="한 결정의 결과가 다음 결정을 바꾼다"
+      description="네 칸이 차례로 서로에게 영향을 준다. 마지막 화살표를 따라가면 처음 칸으로 돌아온다."
       ariaLabel="규칙 결정, 비용, 생산과 소비, 돈과 표가 고리를 이루는 그림"
       scenes={SCENES}
       render={(active) => {

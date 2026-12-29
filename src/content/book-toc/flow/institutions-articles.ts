@@ -99,4 +99,32 @@ export const INSTITUTIONS_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry
       { target: "limits" },
     ],
   },
+  "media-attention-and-public-belief": {
+    scenes: [
+      { target: "overview" },
+      { target: "black-box" },
+      { target: "case" },
+      { target: "picture" },
+      { target: "need" },
+      { target: "names" },
+      { target: "mechanism" },
+      { target: "source" },
+      { target: "comparison" },
+      { target: "limits" },
+    ],
+  },
+  "how-to-read-a-country": {
+    scenes: [
+      { target: "overview" },
+      { target: "black-box" },
+      { target: "case" },
+      { target: "picture" },
+      { target: "need" },
+      { target: "names" },
+      { target: "mechanism" },
+      { target: "source" },
+      { target: "comparison" },
+      { target: "limits" },
+    ],
+  },
 };

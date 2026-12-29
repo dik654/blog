@@ -7,11 +7,11 @@ import SceneShell from "./SceneShell";
 const CLICKS = new Set(Array.from({ length: 20 }, (_, index) => (index * 389 + 17) % 1000));
 
 const SCENES = [
-  { label: "노출 1천 회", summary: "1,000칸", note: "칸 하나가 광고 노출 1회입니다. 같은 사람에게 여러 번 나갔을 수 있으므로 1천 명이라는 뜻은 아닙니다." },
-  { label: "그중 클릭 20번", summary: "20 ÷ 1,000 = 2%", note: "진한 칸이 기록된 클릭입니다. 자리는 임의로 놓았습니다. 이 비율의 분모는 노출 1,000입니다." },
-  { label: "분모를 바꿔 구매 2건", summary: "2 ÷ 20 = 10%", note: "이번 분모는 클릭 20입니다. 같은 2건을 노출 1,000으로 나누면 0.2%이므로, 10%를 노출 기준으로 읽으면 안 됩니다. 클릭 칸만 크게 옮겨 그렸습니다." },
-  { label: "돈과 결과의 방향", summary: "플랫폼 1만 원 · 광고주 판매 2건", note: "플랫폼은 약정대로 노출을 제공해 1만 원을 받고, 광고주는 상품 판매의 결과를 봅니다." },
-  { label: "아직 모르는 것", summary: "이익과 추가 효과", note: "추가 효과는 광고가 없었으면 일어나지 않았을 구매입니다. 매출을 알아도 원가와 광고비를 빼야 이익이 나오고, 2건이 추가 효과인지는 이 숫자만으로 알 수 없습니다." },
+  { label: "노출 1천 회", summary: "1,000칸", note: "한 칸이 광고 노출 1회다. 같은 사람에게 여러 번 보여 줄 수도 있으므로 1천 명이 봤다고 할 수 없다." },
+  { label: "그중 클릭 20번", summary: "20 ÷ 1,000 = 2%", note: "진한 칸은 클릭을 기록한 곳이다. 칸의 위치는 임의로 정했다. 클릭 비율을 구할 때 분모는 노출 횟수 1,000이다." },
+  { label: "분모를 바꿔 구매 2건", summary: "2 ÷ 20 = 10%", note: "클릭한 20칸만 크게 옮겨 그렸다. 클릭 후 구매 비율은 20으로 나눈 10%다. 같은 2건을 노출 횟수 1,000으로 나누면 0.2%다." },
+  { label: "돈과 결과의 방향", summary: "플랫폼 1만 원 · 광고주 판매 2건", note: "플랫폼은 약속한 만큼 광고를 보여 주고 1만 원을 받는다. 광고주는 상품 판매 결과를 확인한다." },
+  { label: "아직 모르는 것", summary: "이익과 추가 효과", note: "광고가 없었다면 일어나지 않았을 구매가 추가 효과다. 매출을 알아도 원가와 광고비를 빼야 이익을 계산할 수 있다. 구매 2건이 모두 광고 덕분인지도 이 숫자만으로는 알 수 없다." },
 ] as const;
 
 function Box({ x, y, w, label }: { x: number; y: number; w: number; label: string }) {
@@ -34,8 +34,8 @@ export default function FunnelCellsViz() {
   return (
     <SceneShell
       eyebrow="분모 구별"
-      title="1천 회에서 20번, 20번에서 2건으로 분모가 바뀝니다"
-      description="광고 1천 회, 클릭 20번, 구매 2건, 광고비 1만 원은 모두 가정입니다."
+      title="노출 1천 회 중 클릭 20번, 클릭 20번 중 구매 2건"
+      description="광고 노출 1천 회와 클릭 20번, 구매 2건, 광고비 1만 원은 모두 가정한 수치다."
       ariaLabel="광고 노출, 클릭, 구매를 칸으로 세고 돈의 방향과 남은 질문을 확인"
       scenes={SCENES}
       render={(active) => (
@@ -87,7 +87,7 @@ export default function FunnelCellsViz() {
                 </g>
               ))}
               <text x={140} y={102} fontSize={13} fontWeight={700} fill="#64748b">구매 2건은 전부</text>
-              <text x={140} y={120} fontSize={13} fontWeight={700} fill="#64748b">광고 때문에 생겼을까요?</text>
+              <text x={140} y={120} fontSize={13} fontWeight={700} fill="#64748b">광고 때문에 생겼을까?</text>
             </>
           )}
         </svg>

@@ -17371,13 +17371,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       "note": "잉글랜드 대상 서비스 지급 규칙이며 총 NHS 재원을 정하지 않음. 2026-10-04 확인."
     }
   ],
-  "institutions/how-to-read-a-country": [{"kind": "공식 문서", "label": "World Bank · WDI DataBank", "href": "https://databank.worldbank.org/home", "note": "WDI의 수집 범위와 원자료 설명. 통계 조회 2026-10-04."}, {"kind": "공식 문서", "label": "UNSD · M49, Countries or Areas와 FAQ", "href": "https://unstats.un.org/unsd/methodology/m49/", "note": "목록 248개, FAQ의 별도 통계 코드 412·158. 확인 2026-10-04."}, {"kind": "공식 문서", "label": "World Bank · API Basic Call Structures", "href": "https://datahelpdesk.worldbank.org/knowledgebase/articles/898581-api-basic-call-structures", "note": "네 지표의 2020–2025 자료를 조회하고 국가별 마지막 비결측 값을 표시합니다. 소득 구간·대륙 합계는 국가 값에서 제외합니다."}],
+  "institutions/how-to-read-a-country": [{"kind": "공식 문서", "label": "World Bank · WDI DataBank", "href": "https://databank.worldbank.org/home", "note": "WDI의 수집 범위와 원자료 설명. 통계 조회 2026-10-04."}, {"kind": "공식 문서", "label": "UNSD · M49, Countries or Areas와 FAQ", "href": "https://unstats.un.org/unsd/methodology/m49/", "note": "목록 248개, FAQ의 별도 통계 코드 412·158. 확인 2026-10-04."}, {"kind": "공식 문서", "label": "World Bank · API Basic Call Structures", "href": "https://datahelpdesk.worldbank.org/knowledgebase/articles/898581-api-basic-call-structures", "note": "네 지표의 2020–2025년 자료에서 국가별로 값이 있는 마지막 해의 수치를 표시한다. 소득 구간과 대륙별 합계는 국가 값에서 뺀다."}],
   "infrastructure/electricity-grid-and-power": [
     {
       "kind": "공식 문서",
       "label": "IEA Electricity 2026 · Grids",
       "href": "https://www.iea.org/reports/electricity-2026/grids",
-      "note": "전력망 접속 병목에 관한 2026년 국제 분석. 현지 요금이나 계약을 정하지 않습니다."
+      "note": "전력망 접속이 지연되는 문제를 다룬 2026년 국제 분석이다. 현지 요금과 계약 조건은 따로 확인한다."
     },
     {
       "kind": "공식 문서",
@@ -17411,7 +17411,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       "kind": "공식 문서",
       "label": "World Bank · Troubled Tariffs, How Should Costs Be (re)Covered?",
       "href": "https://documents1.worldbank.org/curated/en/568291635871410812/pdf/Troubled-Tariffs-Revisiting-Water-Pricing-for-Affordable-and-Sustainable-Water-Services.pdf",
-      "note": "요금·지원·전체 비용을 구분하는 세계은행 연구. 사례는 현금 지출을 단순화했습니다."
+      "note": "요금과 지원, 전체 비용을 나눠 보는 세계은행 연구다. 본문 사례에서는 현금 지출을 단순화했다."
     },
     {
       "kind": "공식 문서",
@@ -17431,7 +17431,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       "kind": "공식 문서",
       "label": "UK MHCLG Appraisal Guide · 4.39",
       "href": "https://www.gov.uk/government/publications/the-mhclg-appraisal-guide/the-mhclg-appraisal-guide",
-      "note": "영국 평가 지침의 중복 계산 경계. 2026-10-04 확인."
+      "note": "영국의 주택·재생 사업 평가 지침 중 잉글랜드에 적용하는 중복 계산 방지 원칙이다. 2026-10-04에 확인했다."
     }
   ],
   "infrastructure/housing-land-and-supply": [
@@ -17439,7 +17439,7 @@ export const ARTICLE_EVIDENCE: Readonly<
       "kind": "공식 문서",
       "label": "RICS Valuation of development property · 6.1.1, p.24",
       "href": "https://www.rics.org/content/dam/ricsglobal/documents/to-be-sorted/valuation-of-development-property---first-edition.pdf",
-      "note": "개발 비용에 정상 이익을 포함하는 잔여 평가 설명. 본문5절에서10−7=3과 이익 이중차감 방지 적용. 링크는 인용문·24쪽이 있는 2019년 10월 guidance note 1판(2020-02-01 발효) PDF이며, 2026-10-09 RICS 현행 페이지는 같은 문서를 Professional Standard로 분류합니다."
+      "note": "개발 비용에 정상 이익을 포함하는 잔여 평가 설명이다. 본문 5절의 10−7=3에서 이익을 두 번 빼지 않았다. 인용문과 24쪽은 링크한 2019년 10월 guidance note 1판(2020-02-01 발효) PDF를 기준으로 했다. 2026-10-09에 확인한 RICS 현행 페이지는 같은 문서를 Professional Standard로 분류한다."
     },
     {
       "kind": "공식 문서",

@@ -231215,67 +231215,67 @@ export const ARTICLE_LEARNING: Readonly<
       }
     ]
   },
-  "institutions/how-to-read-a-country": {"coreIdea": "국가의 생산·자금·생활·권력·정보를 같은 질문으로 추적하고, 통계의 지역 범위와 시점을 확인한 뒤 이야기를 검증합니다.", "entryLevel": true, "entryNote": "국가 순위를 외울 필요가 없습니다. 100을 벌고 60을 밖에 내는 작은 나라에서 출발합니다.", "assumedKnowledge": [], "introducedHere": [{"id": "country-seven-ledgers", "role": "수출액을 실제 소득·외화 상환·생활 변화와 이어 읽습니다."}, {"id": "country-data-comparability", "role": "숫자를 나란히 놓기 전에 무엇을 셌는지 맞춥니다."}, {"id": "country-hypothesis-test", "role": "위기라는 말이 맞을 때 먼저 달라질 장부를 고릅니다."}], "conceptExplanations": [{"id": "country-seven-ledgers", "sectionId": "mechanism", "intuition": "수출액을 실제 소득·외화 상환·생활 변화와 이어 읽습니다.", "workedExample": "수출 100−수입 투입 60=40은 단순 생산사슬 잔액이며 부채 30과 적자 5는 별도 장부입니다.", "boundary": "국가 전체 GDP나 순이익으로 일반화하지 않습니다."}, {"id": "country-data-comparability", "sectionId": "comparison", "intuition": "숫자를 나란히 놓기 전에 무엇을 셌는지 맞춥니다.", "workedExample": "M49248개와 보충 2개를 표시하고 WDI각 값에 2020–2025 중 실제 연도를 붙입니다.", "boundary": "자료 없음은 0이 아니며 통계 지역은 외교상 국가와 다릅니다."}, {"id": "country-hypothesis-test", "sectionId": "limits", "intuition": "위기라는 말이 맞을 때 먼저 달라질 장부를 고릅니다.", "workedExample": "외화 부채 30의 만기와 외화 가용액을 대조합니다.", "boundary": "시점이 이어졌다는 것만으로 원인이 입증되지는 않습니다."}], "conceptStages": [{"label": "국가의 일곱 장부", "relation": "수출액을 실제 소득·외화 상환·생활 변화와 이어 읽습니다.", "concepts": ["country-seven-ledgers"]}, {"label": "국가 통계의 비교 가능성", "relation": "숫자를 나란히 놓기 전에 무엇을 셌는지 맞춥니다.", "concepts": ["country-data-comparability"]}, {"label": "국가 이야기의 검증 질문", "relation": "위기라는 말이 맞을 때 먼저 달라질 장부를 고릅니다.", "concepts": ["country-hypothesis-test"]}], "exercises": [{"level": "basic", "question": "A국의 수출 100과 수입 중간재 60에서 계산한 40은 무엇이며 무엇이 아닌가요?", "answerChecklist": ["수출 생산 사슬 안에 남은 가치의 단순 잔액", "다른 투입을 생략한 가정", "국가 전체 GDP도 기업 순이익도 아님"], "sectionId": "mechanism", "requiredConcepts": ["country-seven-ledgers"]}, {"level": "basic", "question": "외화 부채 30과 정부 적자 5를 합쳐 35의 올해 지출이라고 할 수 있나요?", "answerChecklist": ["30은 특정 시점의 잔액", "5는 한 해의 흐름", "부채의 통화·차입자·만기를 따로 확인"], "sectionId": "case", "requiredConcepts": ["country-seven-ledgers"]}, {"level": "basic", "question": "일곱 장부에서 규칙을 바꾸는 사람과 손실을 부담하는 사람이 다를 수 있는 예를 쓰세요.", "answerChecklist": ["정부가 전기요금을 정함", "전력회사의 수입·소비자의 비용에 영향", "적자 보전 시 납세자까지 부담"], "sectionId": "names", "requiredConcepts": ["country-seven-ledgers"]}, {"level": "basic", "question": "탐색기에서 자료 없음이 뜻하는 두 가지를 쓰세요.", "answerChecklist": ["선택한 2020–2025 범위에서 값이 없거나 WDI대상 아님", "0이 아니며 다른 지역 평균으로 채우지 않음"], "sectionId": "comparison", "requiredConcepts": ["country-data-comparability"]}, {"level": "basic", "question": "한국과 미국의 1인당 생산액을 비교하기 전 확인할 항목을 적으세요.", "answerChecklist": ["관측 연도", "현재 달러와 환율 영향", "생산액이지 개인 실수령 임금이 아님"], "sectionId": "comparison", "requiredConcepts": ["country-data-comparability"]}, {"level": "basic", "question": "외화 위기 가설의 반증 자료를 두 개 제시하세요.", "answerChecklist": ["임박한 만기에 비해 사용 가능한 외화 충분", "외화 수입으로 같은 통화 부채를 상환", "부채잔액만 보고 확정하지 않음"], "sectionId": "limits", "requiredConcepts": ["country-hypothesis-test"]}, {"level": "advanced", "question": "A국 환율이 자국 돈 기준 외화 1당 1에서 1.2로 바뀌면 외화 부채 30의 장부상 부담은 어떻게 되나요?", "answerChecklist": ["자국 돈 30→36", "부담 6증가", "외화 100매출과 60비용도 변하므로 부채만으로 순효과 확정 불가"], "sectionId": "mechanism", "requiredConcepts": ["country-seven-ledgers", "country-hypothesis-test"]}, {"level": "advanced", "question": "UN248개와 탐색기 250개의 차이, World Bank217개와 비교할 때 생기는 함정을 설명하세요.", "answerChecklist": ["M49 FAQ가 허용한 코소보 412·대만 158 별도 표시", "217에는 Channel Islands처럼 M49개별행과 다른 경제가 있음", "목록 수가 외교상 국가 수가 아님"], "sectionId": "comparison", "requiredConcepts": ["country-data-comparability"]}, {"level": "advanced", "question": "수출 증가 뒤 집값이 올랐습니다. 수출이 원인이라는 주장을 어떻게 검증하나요?", "answerChecklist": ["현지 소득·고용·주택공급·금리·자금 유입을 비교", "수출기업 소유자와 주택 구매자가 연결되는지 확인", "시간순서만으로 인과 확정 불가"], "sectionId": "limits", "requiredConcepts": ["country-hypothesis-test"]}, {"level": "advanced", "question": "국가 평균으로 가게를 고를 때 생기는 오류를 줄일 자료 경로를 설계하세요.", "answerChecklist": ["국가 지표→도시/상권 수요·교통→임대차·허가 원문", "관할기관과 기준일 기록", "지역 내 분포와 실제 계약 확인"], "sectionId": "need", "requiredConcepts": ["country-seven-ledgers", "country-data-comparability", "country-hypothesis-test"]}]},
+  "institutions/how-to-read-a-country": {"coreIdea": "나라별로 생산과 자금, 생활, 권력과 정보를 같은 질문으로 살핀다. 통계가 어느 지역의 어느 시점에 해당하는지 확인하고 그 나라에 관한 설명을 검증한다.", "entryLevel": true, "entryNote": "국가 순위를 외울 필요는 없다. 100을 벌고 60을 외국에 지급하는 작은 나라에서 출발한다.", "assumedKnowledge": [], "introducedHere": [{"id": "country-seven-ledgers", "role": "수출액 가운데 얼마가 소득으로 남고 외화 부채 상환과 생활 변화로 이어지는지 살핀다."}, {"id": "country-data-comparability", "role": "숫자를 나란히 놓기 전에 같은 대상을 같은 기준으로 셌는지 확인한다."}, {"id": "country-hypothesis-test", "role": "위기라는 설명이 맞는다면 어느 장부가 먼저 달라질지 고른다."}], "conceptExplanations": [{"id": "country-seven-ledgers", "sectionId": "mechanism", "intuition": "수출액 가운데 얼마가 소득으로 남고 외화 부채 상환과 생활 변화로 이어지는지 살핀다.", "workedExample": "수출 100−수입 투입 60=40은 단순화한 생산 사슬에서 나눌 잔액이다. 부채 30과 적자 5는 별도 장부에 적는다.", "boundary": "국가 전체 GDP나 기업의 순이익으로 확대해 해석하지 않는다."}, {"id": "country-data-comparability", "sectionId": "comparison", "intuition": "숫자를 나란히 놓기 전에 같은 대상을 같은 기준으로 셌는지 확인한다.", "workedExample": "탐색기에는 M49 기본 목록 248개와 보충 항목 2개를 싣는다. WDI의 각 값에 2020–2025년 중 실제 관측 연도를 붙인다.", "boundary": "자료가 없다고 0으로 읽을 수는 없다. 통계 지역과 외교상 승인한 국가의 범위도 다르다."}, {"id": "country-hypothesis-test", "sectionId": "limits", "intuition": "위기라는 설명이 맞는다면 어느 장부가 먼저 달라질지 고른다.", "workedExample": "외화 부채 30의 만기에 쓸 수 있는 외화가 얼마인지 확인한다.", "boundary": "어떤 일이 먼저 일어났다고 해서 뒤에 일어난 일의 원인이라고 볼 수는 없다."}], "conceptStages": [{"label": "국가의 일곱 장부", "relation": "수출액 가운데 얼마가 소득으로 남고 외화 부채 상환과 생활 변화로 이어지는지 살핀다.", "concepts": ["country-seven-ledgers"]}, {"label": "국가 통계의 비교 가능성", "relation": "숫자를 나란히 놓기 전에 같은 대상을 같은 기준으로 셌는지 확인한다.", "concepts": ["country-data-comparability"]}, {"label": "국가 이야기의 검증 질문", "relation": "위기라는 설명이 맞는다면 어느 장부가 먼저 달라질지 고른다.", "concepts": ["country-hypothesis-test"]}], "exercises": [{"level": "basic", "question": "A국의 수출 100에서 수입 중간재 60을 뺀 40은 무엇을 뜻할까? 이 값으로는 알 수 없는 것도 짚어 보자.", "answerChecklist": ["수출 생산 사슬 안에 남은 가치의 단순 잔액", "다른 투입을 생략한 가정", "국가 전체 GDP도 기업 순이익도 아님"], "sectionId": "mechanism", "requiredConcepts": ["country-seven-ledgers"]}, {"level": "basic", "question": "외화 부채 30과 정부 적자 5를 더해 올해 35를 썼다고 말해도 될까?", "answerChecklist": ["30은 특정 시점의 잔액", "5는 한 해의 흐름", "부채의 통화·차입자·만기를 따로 확인"], "sectionId": "case", "requiredConcepts": ["country-seven-ledgers"]}, {"level": "basic", "question": "일곱 장부에서 규칙을 바꾸는 사람과 손실을 부담하는 사람이 다른 예를 하나 들어 보자.", "answerChecklist": ["정부가 전기요금을 정함", "전력회사의 수입·소비자의 비용에 영향", "적자 보전 시 납세자까지 부담"], "sectionId": "names", "requiredConcepts": ["country-seven-ledgers"]}, {"level": "basic", "question": "탐색기에 자료가 없다고 표시되는 이유 두 가지는 무엇일까?", "answerChecklist": ["선택한 2020–2025 범위에서 값이 없거나 WDI대상 아님", "0이 아니며 다른 지역 평균으로 채우지 않음"], "sectionId": "comparison", "requiredConcepts": ["country-data-comparability"]}, {"level": "basic", "question": "한국과 미국의 1인당 생산액을 비교하기 전에 어떤 항목부터 확인해야 할까?", "answerChecklist": ["관측 연도", "현재 달러와 환율 영향", "생산액이지 개인 실수령 임금이 아님"], "sectionId": "comparison", "requiredConcepts": ["country-data-comparability"]}, {"level": "basic", "question": "외화 위기가 온다는 가설에 반하는 자료를 두 가지 들어 보자.", "answerChecklist": ["임박한 만기에 비해 사용 가능한 외화 충분", "외화 수입으로 같은 통화 부채를 상환", "부채잔액만 보고 확정하지 않음"], "sectionId": "limits", "requiredConcepts": ["country-hypothesis-test"]}, {"level": "advanced", "question": "A국에서 외화 1에 드는 자국 돈이 1에서 1.2로 늘면 외화 부채 30을 장부에 적을 때 자국 돈으로 얼마나 더 부담할까?", "answerChecklist": ["자국 돈 30→36", "부담 6증가", "외화 100매출과 60비용도 변하므로 부채만으로 순효과 확정 불가"], "sectionId": "mechanism", "requiredConcepts": ["country-seven-ledgers", "country-hypothesis-test"]}, {"level": "advanced", "question": "UN 기본 목록 248개와 탐색기 250개의 차이는 무엇일까? World Bank의 217개 경제와 비교할 때도 어떤 점을 주의해야 할까?", "answerChecklist": ["M49 FAQ가 허용한 코소보 412·대만 158 별도 표시", "217에는 Channel Islands처럼 M49개별행과 다른 경제가 있음", "목록 수가 외교상 국가 수가 아님"], "sectionId": "comparison", "requiredConcepts": ["country-data-comparability"]}, {"level": "advanced", "question": "수출이 늘어난 뒤 집값이 올랐다. 수출이 원인이라는 설명을 어떻게 검증할까?", "answerChecklist": ["현지 소득·고용·주택공급·금리·자금 유입을 비교", "수출기업 소유자와 주택 구매자가 연결되는지 확인", "시간순서만으로 인과 확정 불가"], "sectionId": "limits", "requiredConcepts": ["country-hypothesis-test"]}, {"level": "advanced", "question": "나라 전체의 평균만 보고 가게 자리를 고르는 실수를 줄이려면 어떤 자료를 차례로 살펴야 할까?", "answerChecklist": ["국가 지표→도시/상권 수요·교통→임대차·허가 원문", "관할기관과 기준일 기록", "지역 내 분포와 실제 계약 확인"], "sectionId": "need", "requiredConcepts": ["country-seven-ledgers", "country-data-comparability", "country-hypothesis-test"]}]},
   "infrastructure/electricity-grid-and-power": {
-    "coreIdea": "전력 시장은 전기를 생산하는 설비, 같은 순간 수요와 공급을 맞추는 운영자, 송배전망을 소유하는 주체, 요금을 내는 사용자의 장부가 겹칩니다.",
+    "coreIdea": "전력 시장에서는 발전 설비와 수요·공급을 매 순간 맞추는 운영자, 송배전망 소유자, 요금을 내는 사용자의 장부가 서로 이어진다.",
     "entryLevel": true,
-    "entryNote": "숫자는 설명용 (가정)이며, 같은 사례를 0절에서 7절까지 추적합니다. 국가별 문서의 적용 범위와 확인일을 본문에서 구분합니다.",
+    "entryNote": "0절부터 7절까지 같은 사례를 따라간다. 수치는 설명을 위한 가정이다. 나라별 문서는 적용 범위와 확인 날짜를 나눠 표시했다.",
     "assumedKnowledge": [],
     "introducedHere": [
       {
         "id": "grid-connection-constraint",
-        "role": "전력망 접속 제약이 (가정) 한 시간 발전 가능100MWh·송전한도80MWh·대체조달20MWh에서 하는 역할을 설명합니다."
+        "role": "한 시간에 100MWh를 만들 수 있어도 송전 한도가 80MWh라서 20MWh를 다른 곳에서 구하는 이유를 설명한다(가정)."
       },
       {
         "id": "electricity-system-cost",
-        "role": "전력 시스템 비용이 (가정) 한 시간 발전 가능100MWh·송전한도80MWh·대체조달20MWh에서 하는 역할을 설명합니다."
+        "role": "한 시간에 100MWh를 만들 수 있지만 송전 한도 때문에 80MWh만 받고 20MWh를 따로 구한다(가정). 이때 에너지 조달비 외에 전력 시스템에 어떤 비용이 더 드는지 확인한다."
       },
       {
         "id": "power-price-reliability-boundary",
-        "role": "전력 가격과 공급 안정성의 경계가 (가정) 한 시간 발전 가능100MWh·송전한도80MWh·대체조달20MWh에서 하는 역할을 설명합니다."
+        "role": "한 시간 발전 가능량 100MWh와 송전 한도 80MWh, 대체 공급량 20MWh를 놓고 전력 가격과 필요한 시간에 전기를 받을 수 있는 조건을 구분한다(가정)."
       }
     ],
     "conceptExplanations": [
       {
         "id": "grid-connection-constraint",
         "sectionId": "names",
-        "intuition": "전기를 장거리로 옮기는 길이 송전망이고, 그 길에 새 발전소나 공장을 연결할 조건을 망 접속이라고 부릅니다. 이 사례의 접속 제약은 발전소가 100MWh를 만들 수 있어도 그 한 시간의 공급을 80MWh로 제한합니다.",
-        "workedExample": "발전소가 내보낼 수 있는 100과 길이 허용하는 80을 동시에 지켜야 하므로 이 단순한 한 경로에서는 작은 쪽인 80이 도착 상한입니다. 나머지 20MWh는 공장 근처의 다른 공급원에서 구하거나 사용을 줄여야 합니다(가정).",
-        "boundary": "IEA 보고서가 모든 공장의 접속량을 계산해 주는 것은 아닙니다. 실제 80이라는 한도는 해당 망사업자의 접속 검토, 보강 공사 범위와 공급 개시일 문서에서 확인해야 합니다."
+        "intuition": "전기를 멀리 옮기는 길이 송전망이다. 새 발전소나 공장을 그 길에 연결하는 조건을 망 접속이라고 한다. 발전소에서 100MWh를 만들 수 있어도 접속 조건에 따라 그 한 시간의 공급은 80MWh까지다.",
+        "workedExample": "이 사례에는 경로가 하나뿐이다. 발전소에서 내보낼 수 있는 100과 송전 한도 80 중 작은 값인 80까지만 도착한다. 남은 20MWh는 공장 근처에서 따로 구하거나 그만큼 사용을 줄여야 한다(가정).",
+        "boundary": "IEA 보고서가 모든 공장의 접속 용량을 계산해 주지는 않는다. 실제로 80까지 받을 수 있는지는 해당 망사업자의 접속 검토 결과와 보강 공사 범위, 공급을 시작할 날짜를 적은 문서로 확인해야 한다."
       },
       {
         "id": "electricity-system-cost",
         "sectionId": "mechanism",
-        "intuition": "최종 전력 시스템 비용에는 에너지 조달비 600만 원 외에 망 유지, 운영, 고장 대비와 저장 비용도 들어갑니다. 600만 원은 최종 청구서의 일부입니다.",
-        "workedExample": "길의 제약이 없어서 먼 곳에서 100MWh를 모두 살 수 있었다면 500만 원입니다. 두 조건의 차이 100만 원은 이 한 시간의 추가 조달비입니다. 이것만으로 송전선 건설비를 회수할 수 있는지는 연간 혼잡 시간과 공사비를 더 알아야 합니다.",
-        "boundary": "같은 100MWh라도 지역 도매 규칙, 소매 계약, 망 요금, 수요를 줄여 달라는 약정이 다르면 지급액이 달라집니다. 미국 FERC 안내처럼 독립 운영자 지역과 통합 전력회사 지역이 나뉘므로 요금 하나로 청구 방식을 정할 수 없습니다."
+        "intuition": "망 유지와 운영, 고장 대비와 저장에도 비용이 든다. 에너지 조달비 600만 원은 전력 시스템 전체 비용 가운데 하나다. 최종 청구서에는 600만 원 외에 다른 항목도 들어간다.",
+        "workedExample": "송전 제약이 없어 먼 곳에서 100MWh를 전부 살 수 있었다면 500만 원이 들었다. 이 한 시간에 더 든 조달비는 100만 원이다. 이 돈을 아껴 송전선 건설비를 회수할 수 있을지 알려면 연간 혼잡 시간과 공사비도 알아야 한다.",
+        "boundary": "같은 100MWh라도 지역의 도매 규칙과 소매 계약, 망 요금, 수요 감축 약정에 따라 지급액이 달라진다. 미국 FERC 안내처럼 독립 운영자가 있는 지역과 통합 전력회사가 있는 지역이 나뉘므로 요금 하나만 보고 청구 방식을 정할 수 없다."
       },
       {
         "id": "power-price-reliability-boundary",
         "sectionId": "limits",
-        "intuition": "전력 가격과 공급 안정성의 경계는 계약상 받을 권리, 실제 연결 용량, 정전 때의 대체 수단에 있습니다. 낮은 평균 요금과 연간 발전량만으로 공장의 생산 손실을 추정할 수 없습니다.",
-        "workedExample": "저장 설비가 20MWh를 담을 수 있어도 한 시간에 5MW만 낼 수 있다면 그 시간의 부족 20MWh를 모두 채우지 못합니다(가정). 저장량과 방전 속도를 함께 확인해야 합니다.",
-        "boundary": "실제 투자에서는 최대 사용량의 시간표와 접속일을 맞추고, 공급 지연과 정전 때 손실을 계산합니다. 100·80·20 모델은 이 질문을 열어 주지만 복잡한 전력 흐름이나 고장 확률을 대신 계산하지는 않습니다."
+        "intuition": "전력 가격과 별개로 공급이 얼마나 안정적인지 살피려면 계약상 전기를 받을 권리와 실제 연결 용량, 정전 때의 대체 수단을 알아야 한다. 평균 요금이 낮고 연간 발전량이 많다는 것만으로 공장의 생산 손실을 추정할 수는 없다.",
+        "workedExample": "20MWh를 담은 저장 설비도 출력이 최대 5MW이면 한 시간에 부족한 20MWh 전부를 채울 수 없다(가정). 저장량과 방전 속도를 함께 봐야 한다.",
+        "boundary": "실제 투자를 검토할 때는 전기를 가장 많이 쓰는 시간표와 접속일을 대조한다. 공급이 늦거나 전기가 끊길 때 생길 손실도 계산한다. 100·80·20 사례에서 무엇을 확인해야 할지 짚을 수 있지만 복잡한 전력의 흐름이나 고장 확률을 계산할 수는 없다."
       }
     ],
     "conceptStages": [
       {
         "label": "01 · 전력망 접속 제약",
-        "relation": "(가정) 발전 100MWh, 송전 혼잡으로 20MWh를 멀리 보내지 못함에서 이 단계의 돈·권리·위험을 확인합니다.",
+        "relation": "발전소가 한 시간에 100MWh를 만들 수 있어도 송전 혼잡으로 20MWh를 멀리 보낼 수 없다고 하자(가정). 누가 비용을 내고 누가 공급받을 권리를 가지며 어떤 위험이 있는지 확인한다.",
         "concepts": [
           "grid-connection-constraint"
         ]
       },
       {
         "label": "02 · 전력 시스템 비용",
-        "relation": "(가정) 발전 100MWh, 송전 혼잡으로 20MWh를 멀리 보내지 못함에서 이 단계의 돈·권리·위험을 확인합니다.",
+        "relation": "발전소가 한 시간에 100MWh를 만들 수 있어도 송전 혼잡으로 20MWh를 멀리 보낼 수 없다고 하자(가정). 누가 비용을 내고 누가 공급받을 권리를 가지며 어떤 위험이 있는지 확인한다.",
         "concepts": [
           "electricity-system-cost"
         ]
       },
       {
         "label": "03 · 전력 가격과 공급 안정성의 경계",
-        "relation": "(가정) 발전 100MWh, 송전 혼잡으로 20MWh를 멀리 보내지 못함에서 이 단계의 돈·권리·위험을 확인합니다.",
+        "relation": "발전소가 한 시간에 100MWh를 만들 수 있어도 송전 혼잡으로 20MWh를 멀리 보낼 수 없다고 하자(가정). 누가 비용을 내고 누가 공급받을 권리를 가지며 어떤 위험이 있는지 확인한다.",
         "concepts": [
           "power-price-reliability-boundary"
         ]
@@ -231284,7 +231284,7 @@ export const ARTICLE_LEARNING: Readonly<
     "exercises": [
       {
         "level": "basic",
-        "question": "먼 발전소에서 공장으로 보낼 수 있는 양은 얼마인가요?",
+        "question": "먼 발전소에서 공장까지 한 시간에 얼마나 보낼 수 있을까?",
         "answerChecklist": [
           "80MWh",
           "한 시간 통과 한도80이 생산 가능량100보다 작음"
@@ -231296,7 +231296,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "100MW와 100MWh는 어떻게 다른가요?",
+        "question": "100MW와 100MWh는 각각 무엇을 뜻할까?",
         "answerChecklist": [
           "MW는 출력",
           "100MW를 한 시간 유지하면100MWh"
@@ -231308,7 +231308,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "먼 곳과 가까운 곳의 에너지 조달비를 계산하세요.",
+        "question": "먼 발전소와 공장 근처에서 전기를 조달하는 데 각각 얼마가 들까?",
         "answerChecklist": [
           "80×5만=400만 원",
           "20×10만=200만 원",
@@ -231321,7 +231321,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "혼잡이 없을 때와 조달비 차이는 얼마인가요?",
+        "question": "송전망이 혼잡하지 않을 때와 비교하면 조달비는 얼마나 차이 날까?",
         "answerChecklist": [
           "100×5만=500만 원",
           "현재600만−500만=100만 원"
@@ -231333,7 +231333,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "600만 원에 망 운영비까지 포함됐나요?",
+        "question": "한 시간의 조달비 600만 원에 망 운영비까지 들어 있을까?",
         "answerChecklist": [
           "에너지 조달비만 계산",
           "망 유지·운영·고장 대비 비용 별도"
@@ -231345,7 +231345,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "20MWh 저장량만으로 한 시간의 부족을 메울 수 있나요?",
+        "question": "저장량이 20MWh면 한 시간의 부족분을 모두 채울 수 있을까?",
         "answerChecklist": [
           "5MW 출력이면 한 시간 최대5MWh",
           "저장량과 방전 출력 구분"
@@ -231357,7 +231357,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "추가 조달비100만 원을 송전선 건설 편익으로 확정하려면 무엇이 더 필요한가요?",
+        "question": "한 시간에 더 든 조달비 100만 원을 송전선 건설로 아낄 수 있다고 보려면 어떤 자료가 더 필요할까?",
         "answerChecklist": [
           "혼잡 시간의 연간 빈도",
           "건설비와 유지비",
@@ -231370,7 +231370,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "미국의 시장 구조를 한 가지로 놓으면 어떤 계약을 놓치나요?",
+        "question": "미국의 전력 시장 구조가 어디서나 같다고 보면 어떤 계약을 놓칠까?",
         "answerChecklist": [
           "독립 운영자 시장과 수직 통합 전력회사 구별",
           "도매·소매·망 계약 범위 확인"
@@ -231382,7 +231382,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "작업20MWh를 밤으로 옮기면 어떤 비용이 새로 생기나요?",
+        "question": "20MWh를 쓰는 작업을 밤으로 옮기면 어떤 비용이 새로 들까?",
         "answerChecklist": [
           "혼잡 완화 가능",
           "교대 인력과 납기 비용",
@@ -231395,7 +231395,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "낮은 평균 요금과 공급 안정성을 구별할 자료를 적으세요.",
+        "question": "평균 요금이 낮은지와 전기를 안정적으로 받을 수 있는지를 구분하려면 무슨 자료를 봐야 할까?",
         "answerChecklist": [
           "시간별 최대 사용량",
           "접속일과 권리",
@@ -231409,65 +231409,65 @@ export const ARTICLE_LEARNING: Readonly<
     ]
   },
   "infrastructure/food-chain-and-prices": {
-    "coreIdea": "식품의 소비자가격은 농가 출하 가격에 가공·저장·운송·소매의 비용과 협상력을 더한 결과이며 각 단계의 재고와 폐기 위험이 다릅니다.",
+    "coreIdea": "소비자가 내는 식품 가격에는 농가 출하 가격과 가공·저장·운송·소매에 드는 비용이 들어간다. 거래하는 양쪽의 협상력도 가격에 영향을 주며 재고와 폐기 위험은 단계마다 다르다.",
     "entryLevel": true,
-    "entryNote": "숫자는 설명용 (가정)이며, 같은 사례를 0절에서 7절까지 추적합니다. 국가별 문서의 적용 범위와 확인일을 본문에서 구분합니다.",
+    "entryNote": "0절부터 7절까지 같은 사례를 따라간다. 수치는 설명을 위한 가정이다. 나라별 문서는 적용 범위와 확인 날짜를 나눠 표시했다.",
     "assumedKnowledge": [],
     "introducedHere": [
       {
         "id": "food-value-chain-gap",
-        "role": "식품 가치사슬의 가격 간격이 (가정) 농가 100원, 선별·저장 30원, 운송 20원, 소매 50원에서 하는 역할을 설명합니다."
+        "role": "농가 100원에 선별·저장 30원, 운송 20원, 소매 50원을 더한 사례에서 농가와 소비자 사이의 가격 간격을 설명한다(가정)."
       },
       {
         "id": "perishable-bargaining-power",
-        "role": "부패성과 협상력이 (가정) 농가 100원, 선별·저장 30원, 운송 20원, 소매 50원에서 하는 역할을 설명합니다."
+        "role": "농가 100원과 선별·저장 30원, 운송 20원, 소매 50원을 가정한다. 식품이 상하기까지 남은 시간이 각 단계의 협상력에 어떤 영향을 주는지 설명한다."
       },
       {
         "id": "food-price-causality-boundary",
-        "role": "식품 가격 인과의 경계가 (가정) 농가 100원, 선별·저장 30원, 운송 20원, 소매 50원에서 하는 역할을 설명합니다."
+        "role": "농가 100원과 선별·저장 30원, 운송 20원, 소매 50원을 가정한다. 물량과 비용을 확인하지 않고 이 가격 차이만으로 원인을 판단할 때 빠지는 정보를 살핀다."
       }
     ],
     "conceptExplanations": [
       {
         "id": "food-value-chain-gap",
         "sectionId": "names",
-        "intuition": "농가에서 소비자까지 같은 수량의 판매가격 차이를 식품 가치사슬의 가격 간격으로 읽습니다. 운송과 가공처럼 추가된 서비스의 비용과 이익을 모두 담습니다.",
-        "workedExample": "농가 출하액 100원에 선별·저장 30원, 운송 20원, 소매 50원이 더해져 소비자가 200원을 냅니다(가정). 농가 몫은 100÷200=50%이고, 각 단계의 구매액을 또 더하면 앞 단계 돈을 중복해 세므로 추가된 금액만 잇습니다.",
-        "boundary": "나머지 50%가 유통업자의 순이익은 아닙니다. 추가 금액에서 노동과 전기, 임차료 같은 비용을 빼야 각 사업자의 이익이 남습니다."
+        "intuition": "식품 가치사슬에서 같은 수량을 기준으로 농가에서 파는 가격과 소비자가 사는 가격의 차이를 가격 간격이라고 한다. 여기에는 운송과 가공처럼 중간에 더해진 서비스의 비용과 이익이 함께 들어 있다.",
+        "workedExample": "농가 출하액 100원에 선별·저장 30원과 운송 20원, 소매 50원을 더하면 소비자가 200원을 낸다(가정). 농가 몫은 100÷200=50%다. 단계마다 구매액을 더하면 이전 금액을 중복해 세므로 새로 더한 돈만 합한다.",
+        "boundary": "나머지 50% 전부를 유통업자의 순이익으로 볼 수는 없다. 각 단계에서 더한 돈에서 인건비와 전기료, 임차료 같은 비용을 빼야 사업자에게 이익이 남는다."
       },
       {
         "id": "perishable-bargaining-power",
         "sectionId": "names",
-        "intuition": "시간이 지나면서 판매 가능한 양이나 품질이 줄어드는 성질이 부패성이고, 거래를 거절하거나 다음 기회를 기다릴 힘이 협상력입니다. 물건이 상하는 속도, 구매자의 수, 보관과 자금 여유가 그 힘을 바꿉니다.",
-        "workedExample": "내일 상할 물건 10단위를 가진 농가는 오늘 사겠다는 구매자를 쉽게 거절하기 어렵습니다(가정). 보관하면 다음 구매자를 기다릴 수 있지만 냉장 설비와 전기, 먼저 지급한 돈의 부담이 생깁니다.",
-        "boundary": "구매자가 소수이고 반품까지 요구할 수 있다면 농가가 더 많은 위험을 떠안을 수 있습니다. 저장 시설과 공동 판매가 비용을 낮추는 시설인지 거래 조건을 바꾸는 시설인지 구분해서 봅니다."
+        "intuition": "시간이 지나면 팔 수 있는 양이 줄거나 품질이 떨어지는 성질을 부패성이라고 한다. 거래를 거절하거나 다음 기회를 기다릴 힘은 협상력이다. 상하는 속도와 구매자 수, 보관할 곳과 자금 여유에 따라 협상력이 달라진다.",
+        "workedExample": "내일이면 상할 물건 10단위를 가진 농가는 오늘 사겠다는 구매자의 제안을 거절하기 어렵다(가정). 보관할 수 있으면 다음 구매자를 기다릴 수 있다. 다만 냉장 설비와 전기료가 들고 이미 지급한 돈도 묶인다.",
+        "boundary": "구매자가 몇 안 되는데 반품까지 요구할 수 있다면 농가가 더 많은 위험을 떠안을 수 있다. 저장 시설과 공동 판매는 농가의 선택지를 넓혀 준다. 비용을 낮추는 효과와 거래 조건을 바꾸는 효과는 나눠 본다."
       },
       {
         "id": "food-price-causality-boundary",
         "sectionId": "limits",
-        "intuition": "작황이 나빠져 가격이 올라도 보관 물량과 대체 수입이 충격을 줄일 수 있습니다. 반대로 농가가격이 그대로여도 폐기율, 연료비나 임금이 오르면 소매가격이 바뀝니다.",
-        "workedExample": "실제 폐기는 어느 단계에서 생기고 누가 비용을 부담하는지 다릅니다. 반품 손실을 농가에 넘기면 소매 장부만 봐서는 전체 손실이 드러나지 않습니다.",
-        "boundary": "실제 자료를 읽을 때는 출하량, 판매량, 폐기량의 세 수량과 각 단계의 원가·지급일을 함께 적습니다. 이를 맞춰야 250원이 손실 보전인지 협상력 변화인지 구분할 수 있습니다."
+        "intuition": "작황이 나빠져 가격이 올라도 저장한 물량과 대체 수입으로 충격이 줄어들 수 있다. 반대로 농가가격이 그대로여도 폐기율이나 연료비, 임금이 오르면 소매가격이 바뀐다.",
+        "workedExample": "실제로는 어느 단계에서 버렸는지와 누가 비용을 부담했는지가 다를 수 있다. 반품으로 생긴 손실을 농가에 넘기면 소매점의 장부만 봐서는 전체 손실이 드러나지 않는다.",
+        "boundary": "실제 자료를 읽을 때는 출하량과 판매량, 폐기량을 나눠 적는다. 각 단계의 원가와 지급일도 함께 기록한다. 이 조건을 맞춰야 250원이 손실을 메우기 위한 가격인지 협상력이 달라진 결과인지 구분할 수 있다."
       }
     ],
     "conceptStages": [
       {
         "label": "01 · 식품 가치사슬의 가격 간격",
-        "relation": "(가정) 농가 100원, 선별·저장 30원, 운송 20원, 소매 50원에서 이 단계의 돈·권리·위험을 확인합니다.",
+        "relation": "농가 100원, 선별·저장 30원, 운송 20원, 소매 50원을 가정하고 각 단계에서 누가 얼마를 받으며 어떤 권리와 위험을 지니는지 확인한다.",
         "concepts": [
           "food-value-chain-gap"
         ]
       },
       {
         "label": "02 · 부패성과 협상력",
-        "relation": "(가정) 농가 100원, 선별·저장 30원, 운송 20원, 소매 50원에서 이 단계의 돈·권리·위험을 확인합니다.",
+        "relation": "농가 100원, 선별·저장 30원, 운송 20원, 소매 50원을 가정하고 각 단계에서 누가 얼마를 받으며 어떤 권리와 위험을 지니는지 확인한다.",
         "concepts": [
           "perishable-bargaining-power"
         ]
       },
       {
         "label": "03 · 식품 가격 인과의 경계",
-        "relation": "(가정) 농가 100원, 선별·저장 30원, 운송 20원, 소매 50원에서 이 단계의 돈·권리·위험을 확인합니다.",
+        "relation": "농가 100원, 선별·저장 30원, 운송 20원, 소매 50원을 가정하고 각 단계에서 누가 얼마를 받으며 어떤 권리와 위험을 지니는지 확인한다.",
         "concepts": [
           "food-price-causality-boundary"
         ]
@@ -231476,7 +231476,7 @@ export const ARTICLE_LEARNING: Readonly<
     "exercises": [
       {
         "level": "basic",
-        "question": "한 단위가 소비자에게 가기까지 가격을 더하세요.",
+        "question": "식품 한 단위가 농가에서 소비자에게 갈 때까지 더한 금액의 합은 얼마일까?",
         "answerChecklist": [
           "100+30+20+50=200원",
           "추가된 금액만 합산"
@@ -231488,7 +231488,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "농가 몫50%가 왜 순이익률은 아닌가요?",
+        "question": "농가 몫이 50%라고 해서 순이익률로 볼 수 없는 이유는 무엇일까?",
         "answerChecklist": [
           "100÷200=50%",
           "농가 판매액에는 생산비 포함"
@@ -231500,7 +231500,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "10개 중2개를 버리면 소매 전 단위 비용은 얼마인가요?",
+        "question": "10개 중 2개를 버렸다면 소매에 들어가기 전 비용은 개당 얼마일까?",
         "answerChecklist": [
           "1500÷8=187.5원",
           "판매 가능한 수량으로 나눔"
@@ -231512,7 +231512,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "2천 원을8개로 회수하는 판매가는 얼마인가요?",
+        "question": "2천 원을 8개로 회수하려면 개당 얼마를 받아야 할까?",
         "answerChecklist": [
           "2000÷8=250원",
           "판매가 상승만으로 총이익 증가 아님"
@@ -231524,7 +231524,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "보관 시설은 협상에 어떤 역할을 하나요?",
+        "question": "농가가 물건을 보관할 수 있으면 협상에서 어떤 선택을 더 할 수 있을까?",
         "answerChecklist": [
           "판매 시점 선택 가능",
           "설비와 전기·자금비 부담"
@@ -231536,7 +231536,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "국가별 농가 몫 비교에서 맞출 범위는 무엇인가요?",
+        "question": "나라별 농가 몫을 비교하기 전에 어떤 범위를 맞춰야 할까?",
         "answerChecklist": [
           "국내 생산과 수입 구별",
           "외식 포함과 품목 구성",
@@ -231549,7 +231549,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "소매가격이250원으로 오른 원인을 폐기와 순마진으로 어떻게 구별하나요?",
+        "question": "소매가격이 250원으로 오른 이유가 폐기인지 순마진 변화인지 어떻게 구분할까?",
         "answerChecklist": [
           "판매수량·폐기량과 비용 확인",
           "전체 회수액이2000이면 폐기 보전 가능"
@@ -231561,7 +231561,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "가격 상승만으로 폭리라 부르려면 빠진 증거가 무엇인가요?",
+        "question": "가격이 오른 것을 보고 폭리가 있었다고 판단하려면 어떤 증거가 더 필요할까?",
         "answerChecklist": [
           "같은 품질·수량·기간",
           "원가 변화",
@@ -231574,7 +231574,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "소매업자가 반품을 농가에 넘기면 어느 장부를 추가로 봐야 하나요?",
+        "question": "소매업자가 반품 손실을 농가에 넘겼다면 누구의 장부를 더 봐야 할까?",
         "answerChecklist": [
           "농가의 반품·폐기 손실",
           "소매 장부만으로 전체 손실 미확인"
@@ -231586,7 +231586,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "ERS의 과거 자료와 개편 자료를 바로 잇기 어려운 이유는 무엇인가요?",
+        "question": "ERS의 과거 자료와 개편 자료를 곧바로 이어 비교하기 어려운 이유는 무엇일까?",
         "answerChecklist": [
           "2026년 방법 개편",
           "과거 데이터와 직접 비교되지 않음",
@@ -231600,65 +231600,65 @@ export const ARTICLE_LEARNING: Readonly<
     ]
   },
   "infrastructure/water-utility-and-tariffs": {
-    "coreIdea": "수도는 취수한 물의 양뿐 아니라 정수·배관·누수·위생 처리와 저소득층 접근을 함께 지불해야 하는 공공 서비스입니다.",
+    "coreIdea": "수도 서비스를 유지하려면 물을 끌어오는 일부터 정수와 배관, 누수 관리, 위생 처리, 저소득층도 물을 쓸 수 있게 하는 일까지 비용을 마련해야 한다.",
     "entryLevel": true,
-    "entryNote": "숫자는 설명용 (가정)이며, 같은 사례를 0절에서 7절까지 추적합니다. 국가별 문서의 적용 범위와 확인일을 본문에서 구분합니다.",
+    "entryNote": "0절부터 7절까지 같은 사례를 따라간다. 수치는 설명을 위한 가정이다. 나라별 문서는 적용 범위와 확인 날짜를 나눠 표시했다.",
     "assumedKnowledge": [],
     "introducedHere": [
       {
         "id": "water-full-service-cost",
-        "role": "수도 서비스의 전체 비용을 운영60·교체30의 서비스90과 가구80·지원10의 부담 배분에서 설명합니다."
+        "role": "운영비 60과 배관 교체비 30으로 서비스 비용이 90일 때 가구가 낸 80과 정부 지원 10이 어떻게 비용을 충당하는지 설명한다."
       },
       {
         "id": "water-tariff-incidence",
-        "role": "수도 요금의 부담 귀속을 운영60·교체30의 서비스90과 가구80·지원10의 부담 배분에서 설명합니다."
+        "role": "운영비 60과 교체비 30을 합친 서비스 비용 90 가운데 가구가 80을 내고 정부가 10을 지원할 때 최종 부담자가 누구인지 살핀다."
       },
       {
         "id": "water-affordability-reliability",
-        "role": "부담 가능성과 안정 공급을 운영60·교체30의 서비스90과 가구80·지원10의 부담 배분에서 설명합니다."
+        "role": "운영비 60과 교체비 30을 합친 90을 가구가 80, 정부가 10으로 나눠 낼 때 각 가구가 요금을 감당하고 물을 안정적으로 받을 수 있는지 확인한다."
       }
     ],
     "conceptExplanations": [
       {
         "id": "water-full-service-cost",
         "sectionId": "names",
-        "intuition": "취수와 정수, 배관의 유지와 교체까지 넣어 서비스의 전체 비용을 셉니다. 이 글의 90은 한 해 필요한 현금 지출을 단순화한 값이며 감가상각을 계산한 회계 비용과 같지 않습니다.",
-        "workedExample": "한 해 정수·운영에 60, 배관 교체에 30이 필요하면 서비스에 필요한 자원은 합계 90입니다(가정). 정부 지원 10이 같은 요금을 대신 내는 돈이라면 서비스 비용에 다시 더해 100이라고 쓰면 안 됩니다.",
-        "boundary": "요금을 낮추려고 교체 30을 미루면 올해 수입과 지출은 맞을 수 있습니다. 그러나 설비 상태가 나빠지면 누수와 단수의 비용이 뒤로 넘어가므로 현재와 미래 이용자의 부담을 함께 봅니다."
+        "intuition": "물을 끌어오고 깨끗하게 처리하는 일부터 배관 유지와 교체까지 포함해 서비스의 전체 비용을 센다. 여기서 90은 한 해에 필요한 현금 지출을 단순화한 값이다. 감가상각을 반영한 회계 비용과는 다르다.",
+        "workedExample": "한 해 정수와 운영에 60, 배관 교체에 30이 들면 서비스에 필요한 자원은 모두 90이다(가정). 정부가 요금 10을 대신 냈다면 같은 돈을 서비스 비용에 또 더해 100으로 적어서는 안 된다.",
+        "boundary": "요금을 낮추려고 배관 교체에 쓸 30을 뒤로 미루면 올해 수입과 지출은 맞을 수 있다. 그사이 설비 상태가 나빠지면 나중에 누수와 단수로 비용을 치르게 된다. 그래서 지금 쓰는 사람과 나중에 쓸 사람의 부담을 함께 본다."
       },
       {
         "id": "water-tariff-incidence",
         "sectionId": "names",
-        "intuition": "돈을 최종적으로 누가 내는지 보는 질문이 부담 귀속입니다. 같은 서비스 비용 90도 가구가 전부 내거나 세금이 일부를 대신할 수 있습니다.",
-        "workedExample": "가구 수입 80과 정부 지급 10이면 서비스 90을 충당합니다. 가구 수입을 60으로 낮추고 지원은 10에 두면 총수입은 70, 부족액은 20입니다(가정). 지원을 더 받거나 다른 수입을 마련하지 않으면 교체나 운영을 줄여야 합니다.",
-        "boundary": "사용량과 무관하게 받는 기본 금액을 늘리면 수입은 안정되지만 적게 쓰는 집의 부담이 커질 수 있습니다. 사용량별 가격을 높이면 절수를 유도할 수 있지만 가구원 수가 많은 저소득 가구가 불리할 수 있습니다."
+        "intuition": "비용을 결국 누가 내는지 따지는 것을 부담 귀속이라고 한다. 같은 서비스 비용 90도 가구가 전부 낼 수 있고 일부를 세금으로 충당할 수도 있다.",
+        "workedExample": "가구에서 걷은 80에 정부가 지급한 10을 더하면 서비스 비용 90을 충당할 수 있다. 가구에서 걷는 돈을 60으로 낮추고 지원은 10으로 두면 총수입은 70이고 20이 모자란다(가정). 지원을 더 받거나 다른 수입을 마련하지 못하면 배관 교체나 운영을 줄여야 한다.",
+        "boundary": "사용량에 관계없이 받는 기본요금을 높이면 수입은 안정되지만 물을 적게 쓰는 집의 부담이 커질 수 있다. 사용량에 따라 내는 단가를 높이면 절수에 도움이 될 수 있다. 다만 식구가 많은 저소득 가구에는 불리할 수 있다."
       },
       {
         "id": "water-affordability-reliability",
         "sectionId": "limits",
-        "intuition": "부담 가능성과 안정 공급을 함께 보려면 가구 소득 대비 청구액, 수질, 공급 시간, 누수와 미연결 가구를 봅니다. 낮은 요금만으로 공정성을 판정할 수 없습니다.",
-        "workedExample": "이미 연결된 집의 요금을 낮추면 물을 많이 쓰는 집이 더 큰 금액을 지원받을 수 있습니다. 연결되지 않은 집은 여전히 다른 판매자에게 더 비싸게 물을 살 수 있으므로 연결비 지원과 매달 요금 지원은 서로 다른 문제를 풉니다.",
-        "boundary": "90의 가정 장부는 부담 이전을 보여 줄 뿐 실제 공사 수명이나 물 수요를 추정하지 않습니다. 실제 조정에서는 사업자의 설비 상태와 현지 지원 규칙을 대조합니다."
+        "intuition": "가구가 요금을 감당할 수 있는지, 안전한 물이 꾸준히 나오는지 알려면 가구 소득에 비해 청구액이 얼마인지 살핀다. 수질과 공급 시간, 누수와 수도관이 닿지 않는 가구도 확인한다. 요금이 낮다는 사실만으로 공정한지 판단할 수 없다.",
+        "workedExample": "배관을 연결한 집의 요금을 낮추면 물을 많이 쓰는 집이 더 큰 금액을 지원받을 수 있다. 연결하지 못한 집은 여전히 다른 판매자에게 더 비싼 값을 치르고 물을 살 수 있다. 연결비 지원과 매달 요금 지원은 서로 다른 문제를 푼다.",
+        "boundary": "비용이 90인 장부는 누가 얼마를 대신 내는지 보여 주려는 가정이다. 실제 공사로 설치한 시설의 수명이나 물 수요를 추정한 값은 아니다. 실제 요금을 조정할 때는 사업자의 설비 상태와 현지 지원 규칙을 대조한다."
       }
     ],
     "conceptStages": [
       {
         "label": "01 · 수도 서비스의 전체 비용",
-        "relation": "서비스 비용90과 가구80·정부10의 지급 경로를 나누어 읽습니다.",
+        "relation": "물을 공급하는 데 드는 비용 90과 가구가 낸 80, 정부가 낸 10을 구분해 읽는다.",
         "concepts": [
           "water-full-service-cost"
         ]
       },
       {
         "label": "02 · 수도 요금의 부담 귀속",
-        "relation": "서비스 비용90과 가구80·정부10의 지급 경로를 나누어 읽습니다.",
+        "relation": "물을 공급하는 데 드는 비용 90과 가구가 낸 80, 정부가 낸 10을 구분해 읽는다.",
         "concepts": [
           "water-tariff-incidence"
         ]
       },
       {
         "label": "03 · 부담 가능성과 안정 공급",
-        "relation": "서비스 비용90과 가구80·정부10의 지급 경로를 나누어 읽습니다.",
+        "relation": "물을 공급하는 데 드는 비용 90과 가구가 낸 80, 정부가 낸 10을 구분해 읽는다.",
         "concepts": [
           "water-affordability-reliability"
         ]
@@ -231667,7 +231667,7 @@ export const ARTICLE_LEARNING: Readonly<
     "exercises": [
       {
         "level": "basic",
-        "question": "운영60과 배관30의 서비스 비용은 얼마인가요?",
+        "question": "운영비 60과 배관 교체비 30을 합치면 수도 서비스 비용은 얼마일까?",
         "answerChecklist": [
           "90",
           "같은 요금의 대납10은 새 실물 비용 아님"
@@ -231679,7 +231679,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "가구80과 정부10이면 공급자는 얼마를 받나요?",
+        "question": "가구가 80을 내고 정부가 10을 내면 수도사업자는 얼마를 받을까?",
         "answerChecklist": [
           "90",
           "가구와 정부가 부담 분담"
@@ -231691,7 +231691,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "가구60·정부10으로 서비스90을 제공하면 공백은 얼마인가요?",
+        "question": "서비스에 90이 필요할 때 가구가 60, 정부가 10을 내면 얼마나 모자랄까?",
         "answerChecklist": [
           "총수입70",
           "부족20"
@@ -231703,7 +231703,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "요금만의 공백과 지원 뒤 공백은 어떻게 다른가요?",
+        "question": "요금만 걷었을 때와 지원금을 받은 뒤에 부족한 금액은 어떻게 달라질까?",
         "answerChecklist": [
           "요금60 대비90의 공백30",
           "지원10 뒤20"
@@ -231715,7 +231715,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "절수가 모든 비용을 같은 비율로 줄이나요?",
+        "question": "물 사용량을 줄이면 수도 서비스 비용도 모두 같은 비율로 줄어들까?",
         "answerChecklist": [
           "전력·약품 일부 감소",
           "배관 교체와 인력은 같은 비율 감소 아님"
@@ -231727,7 +231727,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "요금 할인 혜택에서 빠질 수 있는 가구는 누구인가요?",
+        "question": "수도 요금 할인 혜택을 받지 못할 수 있는 가구는 어디일까?",
         "answerChecklist": [
           "배관 미연결 가구",
           "연결비 지원과 매달 요금 지원 구별"
@@ -231739,7 +231739,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "지원10을 더해 서비스100으로 계산해도 되는 조건은 무엇인가요?",
+        "question": "지원에 쓴 10을 더해 서비스 총비용을 100으로 계산해도 되는 경우는 언제일까?",
         "answerChecklist": [
           "별도 연결 공사·행정 등 실제 추가 자원이10일 때",
           "동일 요금 대납이면 중복"
@@ -231751,7 +231751,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "기본요금을 높일 때 안정성과 부담은 어떻게 달라지나요?",
+        "question": "기본요금을 올리면 사업자의 수입 안정성과 각 가구의 부담은 어떻게 달라질까?",
         "answerChecklist": [
           "고정 수입 안정",
           "적게 쓰는 가구 부담 증가 가능",
@@ -231764,7 +231764,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "싱가포르의 청구액과 공급비90을 바로 비교할 수 있나요?",
+        "question": "싱가포르의 청구액을 가정한 공급 비용 90과 바로 비교해도 될까?",
         "answerChecklist": [
           "급수·절약세·하수 처리 범위 정렬",
           "실제 현지 요금과 가정90 구별"
@@ -231776,7 +231776,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "낮은 요금이 공정한지 판단할 결과 지표는 무엇인가요?",
+        "question": "요금이 낮을 때 부담이 공정한지 판단하려면 어떤 결과를 확인해야 할까?",
         "answerChecklist": [
           "소득 대비 청구액",
           "수질·공급시간·누수",
@@ -231790,65 +231790,65 @@ export const ARTICLE_LEARNING: Readonly<
     ]
   },
   "infrastructure/transport-access-and-land-value": {
-    "coreIdea": "교통 투자는 차량 속도뿐 아니라 사람이 일자리·학교·서비스에 도달하는 범위와 그 이익이 임대료로 이동하는 과정을 함께 바꿉니다.",
+    "coreIdea": "교통 투자는 차량 속도와 사람들이 갈 수 있는 일자리와 학교, 서비스의 범위를 바꾼다. 그렇게 얻은 이익의 일부는 임대료에도 반영된다.",
     "entryLevel": true,
-    "entryNote": "숫자는 설명용 (가정)이며, 같은 사례를 0절에서 7절까지 추적합니다. 국가별 문서의 적용 범위와 확인일을 본문에서 구분합니다.",
+    "entryNote": "0절부터 7절까지 같은 사례를 따라간다. 수치는 설명을 위한 가정이다. 나라별 문서는 적용 범위와 확인 날짜를 나눠 표시했다.",
     "assumedKnowledge": [],
     "introducedHere": [
       {
         "id": "transport-accessibility",
-        "role": "교통 접근성이 (가정) 통근 60분에서 35분, 월 절약 20일×25분에서 하는 역할을 설명합니다."
+        "role": "통근 시간이 편도 60분에서 35분으로 줄고 한 달에 편도 20일×25분을 아낄 때 같은 시간 안에 갈 수 있는 곳이 어떻게 달라지는지 설명한다(가정)."
       },
       {
         "id": "transit-land-rent-shift",
-        "role": "교통 이익의 지대 이동이 (가정) 통근 60분에서 35분, 월 절약 20일×25분에서 하는 역할을 설명합니다."
+        "role": "편도 통근이 60분에서 35분으로 줄어 한 달 출근길에 20일×25분을 아낀다(가정). 그 이익 일부가 월세에 반영되는 과정을 살핀다."
       },
       {
         "id": "transport-benefit-boundary",
-        "role": "교통 편익 계산의 경계가 (가정) 통근 60분에서 35분, 월 절약 20일×25분에서 하는 역할을 설명합니다."
+        "role": "편도 60분에서 35분으로 줄어 한 달 출근길에 20일×25분을 아낀다(가정). 이 시간의 가치와 월세 인상분을 더하면 어느 부분을 중복해 셀 수 있는지 설명한다."
       }
     ],
     "conceptExplanations": [
       {
         "id": "transport-accessibility",
         "sectionId": "names",
-        "intuition": "주어진 시간과 비용 안에서 갈 수 있는 일자리와 서비스의 범위를 교통 접근성이라고 부릅니다. 속도가 같아도 주변 일자리와 환승망이 다르면 접근성은 다릅니다.",
-        "workedExample": "한 달 왕복 1,000분을 아끼고 추가 요금 2만 원, 월세 10만 원을 낸다는 사례를 다시 봅니다. 시간을 쉴 때 쓸지 일을 더 할지는 개인의 선택입니다. 16시간 40분에 시급을 곱한 값이 통장에 자동으로 들어오지는 않습니다.",
-        "boundary": "열차가 빨라도 배차가 드물면 대기가 길어지고, 정류장까지 안전하게 걷기 어렵거나 마지막 운행이 이르면 일부 사람은 그 노선을 쓸 수 없습니다. 차량 속도만으로 접근성을 재지 않는 이유입니다."
+        "intuition": "주어진 시간과 비용 안에서 갈 수 있는 일자리와 서비스의 범위를 교통 접근성이라고 한다. 차량 속도는 같아도 주변 일자리와 환승망이 다르면 접근성도 달라진다.",
+        "workedExample": "한 달 왕복 1,000분을 아끼고 교통비 2만 원과 월세 10만 원을 더 내는 경우를 다시 보자. 아낀 시간에 쉴지 더 일할지는 통근자가 고른다. 16시간 40분에 시급을 곱한 금액이 저절로 통장에 들어오지는 않는다.",
+        "boundary": "열차가 빨라도 드물게 다니면 오래 기다린다. 정류장에 안전하게 걸어가기 어렵거나 막차가 이르면 노선을 이용하지 못하는 사람도 있다. 그래서 차량 속도만으로 접근성을 재지 않는다."
       },
       {
         "id": "transit-land-rent-shift",
         "sectionId": "names",
-        "intuition": "좋아진 위치의 이익이 임대료에 반영되는 경로가 교통 이익의 지대 이동입니다. 여기서 지대는 토지의 위치와 이용권에서 얻는 수입을 뜻합니다.",
-        "workedExample": "집주인은 월세 인상의 수입을 얻고 교통 운영자는 요금을 받습니다. 정부는 공사비와 운영 지원을 부담할 수 있습니다. 통근자 이익을 계산한 뒤 임대료 상승액을 사회 전체의 새 이익으로 그대로 더하면 같은 접근성 가치를 두 번 셀 수 있습니다.",
-        "boundary": "접근성 향상도 모든 주민에게 같지 않습니다. 기존 임차인이 월세를 감당하지 못해 더 먼 곳으로 이동하면 원래 기대한 시간 절약을 누리지 못할 수 있습니다."
+        "intuition": "오가기 편해진 위치의 이익이 임대료에 반영되는 과정을 교통 이익의 지대 이동이라고 한다. 여기서 지대는 토지의 위치와 이용권에서 얻는 수입을 뜻한다.",
+        "workedExample": "더 낸 월세는 집주인의 수입이 되고 요금은 교통 운영자에게 간다. 정부는 공사비와 운영 지원금을 댈 수 있다. 통근자가 얻은 이익에 월세 인상액을 사회 전체의 새 이익으로 더하면 같은 접근성의 가치를 두 번 셀 수 있다.",
+        "boundary": "접근성이 좋아져도 주민마다 얻는 이익은 다르다. 살던 집의 월세를 감당하지 못해 더 먼 곳으로 이사한 임차인은 처음에 기대한 만큼 시간을 아끼지 못할 수 있다."
       },
       {
         "id": "transport-benefit-boundary",
         "sectionId": "limits",
-        "intuition": "교통 편익 계산의 경계는 시간·소득·지가가 무엇을 대표하는지에 있습니다. 같은 1,000분을 실제 절약했는지 먼저 확인한 뒤 편익의 분배와 추가 비용을 계산합니다.",
-        "workedExample": "잉글랜드 MHCLG의 평가 지침처럼 토지가치 변화와 다른 편익을 합칠 때는 중복을 확인합니다. 1,000분 절약의 가치와 월세 상승 10만 원이 같은 접근성 개선을 반영한다면 둘을 독립 편익으로 더하지 않습니다.",
-        "boundary": "노선이 좋아진 뒤 사람이 더 모여 혼잡과 대기가 늘 수 있습니다. 다른 상권의 소비가 새 역 주변으로 옮겨 온 것이라면 한 지역의 매출 증가를 나라 전체의 새 매출로 세기 어렵습니다."
+        "intuition": "교통 편익을 계산할 때는 시간과 소득, 땅값이 각각 무엇을 나타내는지 확인한다. 실제로 1,000분을 아꼈는지부터 확인한 뒤 누가 얼마나 이익을 얻었고 어떤 비용이 더 들었는지 계산한다.",
+        "workedExample": "잉글랜드 MHCLG의 지침처럼 토지가치 변화와 다른 편익을 합치기 전에 겹치는 부분을 찾는다. 시간 절약 1,000분의 가치와 월세 인상분 10만 원에 같은 접근성 개선이 들어 있다면 둘을 각각 독립된 편익으로 더하지 않는다.",
+        "boundary": "노선이 좋아진 뒤 이용자가 더 몰려 혼잡과 대기 시간이 늘어날 수 있다. 다른 상권에서 하던 소비가 새 역 주변으로 옮겨 왔다면 한 지역에서 늘어난 매출을 나라 전체의 새 매출로 세기도 어렵다."
       }
     ],
     "conceptStages": [
       {
         "label": "01 · 교통 접근성",
-        "relation": "(가정) 통근 60분에서 35분, 월 절약 20일×25분에서 이 단계의 돈·권리·위험을 확인합니다.",
+        "relation": "통근 시간이 편도 60분에서 35분으로 줄어 한 달 출근길에 20일×25분을 아낀다(가정). 이때 오간 돈과 권리, 위험을 확인한다.",
         "concepts": [
           "transport-accessibility"
         ]
       },
       {
         "label": "02 · 교통 이익의 지대 이동",
-        "relation": "(가정) 통근 60분에서 35분, 월 절약 20일×25분에서 이 단계의 돈·권리·위험을 확인합니다.",
+        "relation": "통근 시간이 편도 60분에서 35분으로 줄어 한 달 출근길에 20일×25분을 아낀다(가정). 이때 오간 돈과 권리, 위험을 확인한다.",
         "concepts": [
           "transit-land-rent-shift"
         ]
       },
       {
         "label": "03 · 교통 편익 계산의 경계",
-        "relation": "(가정) 통근 60분에서 35분, 월 절약 20일×25분에서 이 단계의 돈·권리·위험을 확인합니다.",
+        "relation": "통근 시간이 편도 60분에서 35분으로 줄어 한 달 출근길에 20일×25분을 아낀다(가정). 이때 오간 돈과 권리, 위험을 확인한다.",
         "concepts": [
           "transport-benefit-boundary"
         ]
@@ -231857,7 +231857,7 @@ export const ARTICLE_LEARNING: Readonly<
     "exercises": [
       {
         "level": "basic",
-        "question": "편도60분이35분이 되면 편도 절약은 얼마인가요?",
+        "question": "집에서 회사까지 60분 걸리던 길이 35분으로 줄면 편도에 몇 분을 아낄까?",
         "answerChecklist": [
           "25분",
           "집에서 회사까지 동일 범위"
@@ -231869,7 +231869,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "편도 시간이 60분에서 35분으로 줄고 한 달에 20일 왕복 출근하면 월 절약 시간은 얼마인가요?",
+        "question": "편도 시간이 60분에서 35분으로 줄고 한 달에 20일 왕복하면 한 달 동안 몇 분을 아낄까?",
         "answerChecklist": [
           "편도 절약 25분에 왕복 2회와 출근 20일을 곱해 1000분을 구한다.",
           "1000분은 16시간 40분이다. 시간이 줄어든 것이며 임금이나 현금 수입이 자동으로 늘어난 것은 아니다."
@@ -231881,7 +231881,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "교통비2만과 월세10만 증가가 합쳐진 지출은 얼마인가요?",
+        "question": "매달 교통비가 2만 원, 월세가 10만 원 늘면 한 달 지출은 얼마나 늘어날까?",
         "answerChecklist": [
           "월12만 원",
           "시간 절약과 현금 구별"
@@ -231893,7 +231893,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "탑승35분에 도보10·대기10을 더하면 총시간은 얼마인가요?",
+        "question": "차를 타는 데 35분, 걷는 데 10분, 기다리는 데 10분이 들면 편도 시간은 얼마일까?",
         "answerChecklist": [
           "55분",
           "차내 시간과 문앞 시간 구별"
@@ -231905,7 +231905,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "지대 이동은 사례에서 어떤 금액으로 나타나나요?",
+        "question": "교통 이익이 지대로 옮겨 간 몫은 이 사례의 어느 금액에 나타날까?",
         "answerChecklist": [
           "위치 이익 일부가 월세10만 원 상승에 반영",
           "임차인과 소유자 분배 차이"
@@ -231917,7 +231917,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "절약 시간을 시급으로 곱하면 자동으로 현금이 되나요?",
+        "question": "아낀 시간에 시급을 곱하면 통장에 그만큼 현금이 들어올까?",
         "answerChecklist": [
           "유급 노동으로 쓰는지 별도",
           "휴식 등 선택 존재"
@@ -231929,7 +231929,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "시간가치와 임대료 상승을 더하기 전 무엇을 검사하나요?",
+        "question": "시간 절약의 가치와 임대료 인상분을 합치기 전에 무엇을 확인할까?",
         "answerChecklist": [
           "같은 접근성 편익의 중복 반영 여부",
           "평가 범위 일치"
@@ -231941,7 +231941,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "시설을 지어도 접근성이 좋아지지 않을 조건을 설명하세요.",
+        "question": "교통 시설을 다 짓고도 접근성이 좋아지지 않는 이유는 무엇일까?",
         "answerChecklist": [
           "긴 배차·환승·보행 장벽",
           "운영시간",
@@ -231954,7 +231954,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "새 역 매출 증가를 국가 전체 성장으로 바로 합산할 수 있나요?",
+        "question": "새 역 주변에서 늘어난 매출을 나라 전체의 성장으로 바로 더할 수 있을까?",
         "answerChecklist": [
           "다른 상권에서 이전 가능",
           "지역과 전체 추가 효과 구별"
@@ -231966,7 +231966,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "수요 증가 뒤 첫 예측이 틀릴 때 어떤 자료를 다시 보나요?",
+        "question": "수요가 늘어 처음 예측이 빗나갔다면 어떤 자료를 다시 살펴야 할까?",
         "answerChecklist": [
           "혼잡과 배차",
           "문앞 이동시간",
@@ -231980,65 +231980,65 @@ export const ARTICLE_LEARNING: Readonly<
     ]
   },
   "infrastructure/housing-land-and-supply": {
-    "coreIdea": "주택 가격과 임대료는 토지 사용권, 인허가, 기반 시설, 건설비, 금융과 지역 일자리 수요가 서로 제약하면서 형성됩니다.",
+    "coreIdea": "주택 가격과 임대료는 땅을 쓸 권리와 인허가, 기반 시설, 건설비와 금융 여건, 지역 일자리 수요가 맞물려 정해진다.",
     "entryLevel": true,
-    "entryNote": "숫자는 설명용 (가정)이며, 같은 사례를 0절에서 7절까지 추적합니다. 국가별 문서의 적용 범위와 확인일을 본문에서 구분합니다.",
+    "entryNote": "0절부터 7절까지 같은 사례를 따라간다. 수치는 설명을 위한 가정이다. 나라별 문서는 적용 범위와 확인 날짜를 나눠 표시했다.",
     "assumedKnowledge": [],
     "introducedHere": [
       {
         "id": "housing-residual-land",
-        "role": "주택 토지 잔여가치가 (가정) 새 집 판매가 10억, 공사·금융·허가 7억, 토지 잔여 3억에서 하는 역할을 설명합니다."
+        "role": "주택 판매가 10억 원에서 공사와 금융, 허가 관련 비용과 정상 이익 7억 원을 뺀 3억 원이 땅에 쓸 수 있는 최대 금액인 이유를 설명한다(가정)."
       },
       {
         "id": "housing-permit-lag",
-        "role": "주택 공급의 허가 시간가 (가정) 새 집 판매가 10억, 공사·금융·허가 7억, 토지 잔여 3억에서 하는 역할을 설명합니다."
+        "role": "새집을 10억 원에 팔고 공사·금융·허가 비용과 정상 이익 7억 원을 빼면 토지에 3억 원이 남는다(가정). 허가와 공사가 늦어질 때 이 돈이 어떻게 달라질지 살핀다."
       },
       {
         "id": "housing-affordability-distribution",
-        "role": "주거비 부담의 분배가 (가정) 새 집 판매가 10억, 공사·금융·허가 7억, 토지 잔여 3억에서 하는 역할을 설명합니다."
+        "role": "새집 판매가 10억 원에서 공사·금융·허가 비용과 정상 이익 7억 원을 빼고 토지에 3억 원을 쓴다고 하자(가정). 사업자에게 남는 금액과 가구별 주거비 부담을 나눠 살핀다."
       }
     ],
     "conceptExplanations": [
       {
         "id": "housing-residual-land",
         "sectionId": "names",
-        "intuition": "판매가치에서 사업 비용과 정상 이익을 빼 토지에 남는 금액을 주택 토지 잔여가치라고 부릅니다. 판매 10억 원에서 토지 외 비용·정상 이익 7억 원을 뺀 3억 원이 이 값입니다(가정).",
-        "workedExample": "처음 판매 10억 원, 토지 외 비용·정상 이익 7억 원을 고정합니다. 허가나 공사 지연으로 금융·관리 비용이 5천만 원 늘면 토지에 남는 금액은 2억5천만 원입니다(가정). 토지를 아직 안 샀다면 제안 가격을 낮출 수 있습니다.",
-        "boundary": "판매 예상이 10억에서 9억으로 줄면 원래 조건에서도 토지 잔여가치는 2억입니다. 가격과 비용의 작은 변화가 마지막에 남는 토지 금액에는 큰 비율로 나타납니다."
+        "intuition": "주택 판매가치에서 사업 비용과 정상 이익을 빼고 토지에 남는 돈을 주택 토지 잔여가치라고 한다. 판매가 10억 원에서 토지 외 비용과 정상 이익 7억 원을 뺀 3억 원이 여기에 해당한다(가정).",
+        "workedExample": "예상 판매대금 10억 원과 토지 외 비용 및 정상 이익 7억 원을 기준으로 삼는다. 허가나 공사가 늦어져 금융·관리 비용이 5천만 원 더 들면 토지에 남는 금액은 2억5천만 원이다(가정). 아직 땅을 사지 않았다면 제안할 가격을 낮출 수 있다.",
+        "boundary": "지연이 없어도 예상 판매대금이 10억 원에서 9억 원으로 줄면 토지 잔여가치는 원래 조건에서 2억 원이 된다. 가격이나 비용이 조금만 바뀌어도 마지막에 남는 토지 금액은 더 큰 비율로 달라진다."
       },
       {
         "id": "housing-permit-lag",
         "sectionId": "names",
-        "intuition": "권리 확인과 인허가, 기반 시설, 시공 때문에 수요 증가가 입주로 이어지는 데 걸리는 시간이 공급의 허가 시간입니다. 허가 건수가 늘었다는 통계와 완공 물량은 다릅니다.",
-        "workedExample": "허가를 기다리는 동안 돈을 빌려 두었다면 이자와 관리비를 계속 냅니다. 지연으로 금융·관리 비용이 5천만 원 늘면 토지에 남는 금액은 3억에서 2억5천만 원이 되고, 이미 토지비 3억 원을 지급했다면 요구했던 이익 1억 원 중 5천만 원을 잃습니다(가정).",
-        "boundary": "반대로 공급을 제한한 채 구매 보조만 늘리면 지을 수 있는 양이 짧은 기간에 늘지 않아 가격에 일부 반영될 수 있습니다. 얼마나 반영되는지는 지역 수요와 공급 조건을 따로 확인해야 합니다."
+        "intuition": "수요가 늘어난 뒤 권리 확인과 인허가, 기반 시설 준비와 시공을 거쳐 입주까지 걸리는 시간을 공급의 허가 시간이라고 한다. 신규 허가 건수와 완공 물량을 구분한다.",
+        "workedExample": "대출을 받았다면 허가를 기다리는 동안에도 이자와 관리비가 든다. 금융·관리 비용이 5천만 원 더 들면 토지에 쓸 수 있는 금액은 3억 원에서 2억5천만 원으로 준다. 이미 땅에 3억 원을 냈다면 사업자가 요구한 이익 1억 원 중 5천만 원이 줄어든다(가정).",
+        "boundary": "반대로 공급을 제한한 채 구매 보조만 늘리면 단기간에 지을 수 있는 양이 늘지 않아 보조금 일부가 가격에 반영될 수 있다. 얼마나 반영되는지는 지역의 수요와 공급 조건을 따로 확인해야 한다."
       },
       {
         "id": "housing-affordability-distribution",
         "sectionId": "limits",
-        "intuition": "가구가 실제 감당하는 주거비는 매매가나 월세 외에도 대출 이자, 관리비, 교통비에 걸칩니다. 주거비 부담의 분배를 보려면 가구 소득과 거주 권리도 함께 봅니다.",
-        "workedExample": "새 공급이 늘어도 소득이 낮은 가구가 보증금이나 대출 조건을 충족하지 못할 수 있습니다. 기존 임차인의 이주 비용과 일자리에서 멀어지는 비용도 남습니다.",
-        "boundary": "실제 선택에서는 거래가, 신규 허가·착공·입주, 공실과 월세, 가구 소득과 대출 부담을 시간순으로 읽습니다. 10억의 사업 계산으로 모든 가구의 살림을 대신 판단할 수 없습니다."
+        "intuition": "가구가 실제로 부담할 주거비에는 매매가나 월세 외에도 대출 이자와 관리비, 교통비가 들어간다. 가구별로 얼마나 부담하는지 비교하려면 소득과 거주 권리도 함께 살핀다.",
+        "workedExample": "새집이 늘어도 소득이 낮은 가구는 보증금을 마련하지 못하거나 대출 조건을 충족하기 어려울 수 있다. 기존 임차인이 이사하는 비용과 일자리에서 멀어져 치르는 비용도 남는다.",
+        "boundary": "실제로 판단할 때는 거래 가격과 신규 허가·착공·입주, 공실과 월세, 가구 소득과 대출 부담을 시간순으로 살핀다. 10억 원짜리 사업 하나의 계산으로 모든 가구의 살림을 판단할 수는 없다."
       }
     ],
     "conceptStages": [
       {
         "label": "01 · 주택 토지 잔여가치",
-        "relation": "(가정) 새 집 판매가 10억, 공사·금융·허가 7억, 토지 잔여 3억에서 이 단계의 돈·권리·위험을 확인합니다.",
+        "relation": "새집 판매가 10억 원, 공사·금융·허가 비용과 정상 이익 7억 원, 토지에 남는 금액 3억 원을 가정한다. 각 단계에서 어떤 돈과 권리가 오가고 누가 위험을 지는지 확인한다.",
         "concepts": [
           "housing-residual-land"
         ]
       },
       {
         "label": "02 · 주택 공급의 허가 시간",
-        "relation": "(가정) 새 집 판매가 10억, 공사·금융·허가 7억, 토지 잔여 3억에서 이 단계의 돈·권리·위험을 확인합니다.",
+        "relation": "새집 판매가 10억 원, 공사·금융·허가 비용과 정상 이익 7억 원, 토지에 남는 금액 3억 원을 가정한다. 각 단계에서 어떤 돈과 권리가 오가고 누가 위험을 지는지 확인한다.",
         "concepts": [
           "housing-permit-lag"
         ]
       },
       {
         "label": "03 · 주거비 부담의 분배",
-        "relation": "(가정) 새 집 판매가 10억, 공사·금융·허가 7억, 토지 잔여 3억에서 이 단계의 돈·권리·위험을 확인합니다.",
+        "relation": "새집 판매가 10억 원, 공사·금융·허가 비용과 정상 이익 7억 원, 토지에 남는 금액 3억 원을 가정한다. 각 단계에서 어떤 돈과 권리가 오가고 누가 위험을 지는지 확인한다.",
         "concepts": [
           "housing-affordability-distribution"
         ]
@@ -232047,7 +232047,7 @@ export const ARTICLE_LEARNING: Readonly<
     "exercises": [
       {
         "level": "basic",
-        "question": "판매10억에서 다른 비용7억을 빼면 토지 여력은 얼마인가요?",
+        "question": "판매가 10억 원에서 토지 외 비용과 요구 이익 7억 원을 빼면 토지에 얼마를 쓸 수 있을까?",
         "answerChecklist": [
           "3억",
           "거래 시세 보장이 아닌 가정 잔여값"
@@ -232059,7 +232059,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "토지 소유자가4억을 요구하면 계산과 얼마 차이인가요?",
+        "question": "토지 소유자가 4억 원을 요구하면 사업자의 계산과 얼마 차이가 날까?",
         "answerChecklist": [
           "1억",
           "수입·비용 조정 없으면 거래 어려움"
@@ -232071,7 +232071,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "지연비5천만 원이 추가되면 토지 여력은 얼마인가요?",
+        "question": "지연으로 5천만 원이 더 들면 토지에 얼마를 쓸 수 있을까?",
         "answerChecklist": [
           "2억5천만 원",
           "판매가와 다른 비용 고정"
@@ -232083,7 +232083,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "땅을 이미3억에 샀다면 지연비는 어디에 반영되나요?",
+        "question": "토지를 이미 3억 원에 샀다면 지연 비용은 어느 몫에서 빠질까?",
         "answerChecklist": [
           "토지비 소급 인하 불가",
           "사업자 요구 이익 감소"
@@ -232095,7 +232095,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "판매 예상가가 10억 원에서 9억 원으로 낮아지고 다른 비용 7억 원이 유지되면 토지 지불 여력은 얼마인가요?",
+        "question": "예상 판매가가 10억 원에서 9억 원으로 낮아지고 다른 비용 7억 원은 그대로라면 토지에 얼마를 쓸 수 있을까?",
         "answerChecklist": [
           "9억 원−7억 원=2억 원이며 원래 잔여 3억 원보다 1억 원 줄어든다.",
           "토지비를 빼기 전 사업의 잔여액이다. 시장에서 실제로 이 가격에 토지를 살 수 있다는 보장은 아니다."
@@ -232107,7 +232107,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "신규 허가와 입주 물량은 왜 다른가요?",
+        "question": "새로 허가한 건수와 입주하는 물량은 왜 다를까?",
         "answerChecklist": [
           "허가·기반시설·공사 시간",
           "허가만으로 완공 보장 안 됨"
@@ -232119,7 +232119,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "같은 가격의 기간 있는 권리와 영구 권리를 어떻게 비교하나요?",
+        "question": "가격이 같아도 기간이 정해진 권리와 영구 소유권은 어떻게 비교해야 할까?",
         "answerChecklist": [
           "남은 기간과 처분 조건",
           "같은 권리를 거래하는지 확인"
@@ -232131,7 +232131,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "토지 잔여3억을 사회 전체 순편익으로 볼 수 있나요?",
+        "question": "토지에 남은 3억 원을 사회 전체의 순편익이라고 볼 수 있을까?",
         "answerChecklist": [
           "사업 지불 여력",
           "기존 토지가치와 주민 편익·외부 비용 별도"
@@ -232143,7 +232143,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "공급이 단기간 늘지 않을 때 구매 보조만 늘면 어떤 경로가 생기나요?",
+        "question": "단기간에 공급을 늘리기 어려울 때 구매 보조만 늘면 어떤 일이 생길까?",
         "answerChecklist": [
           "수요 증가 일부가 가격에 반영 가능",
           "지역 공급·수요 조건 검증"
@@ -232155,7 +232155,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "새 집이 늘어도 현재 임차인의 부담을 줄이지 못할 조건은 무엇인가요?",
+        "question": "새집이 늘어도 기존 임차인의 부담이 줄지 않을 수 있는 이유는 무엇일까?",
         "answerChecklist": [
           "보증금·대출 자격",
           "이주·교통비",
@@ -232740,65 +232740,65 @@ export const ARTICLE_LEARNING: Readonly<
     ]
   },
   "institutions/media-attention-and-public-belief": {
-    "coreIdea": "플랫폼·언론은 정보를 선택·배치하고 관심을 광고주에게 판매하며, 사람의 믿음은 관측 정보뿐 아니라 반복 노출과 신뢰 관계를 통해 바뀝니다.",
+    "coreIdea": "플랫폼과 언론은 정보를 골라 배치하고 사람들의 관심을 광고주에게 판다. 무엇을 믿게 되는지는 어떤 정보를 접했는지, 얼마나 자주 봤고 누구를 신뢰하는지에 따라 달라진다.",
     "entryLevel": true,
-    "entryNote": "숫자는 설명용 (가정)이며, 같은 사례를 0절에서 7절까지 추적합니다. 국가별 문서의 적용 범위와 확인일을 본문에서 구분합니다.",
+    "entryNote": "0절부터 7절까지 같은 사례를 따라간다. 수치는 설명을 위한 가정이다. 나라별 문서는 적용 범위와 확인 날짜를 나눠 표시했다.",
     "assumedKnowledge": [],
     "introducedHere": [
       {
         "id": "attention-allocation",
-        "role": "주목의 배분이 (가정) 게시물 100개 중 추천 10개, 광고 노출 1천 회에서 하는 역할을 설명합니다."
+        "role": "게시물 100개 중 10개를 추천하고 광고를 1천 회 내보내는 화면에서 어떤 정보가 주목받는지 설명한다(가정)."
       },
       {
         "id": "media-revenue-incentive",
-        "role": "정보 매체의 수익 유인이 (가정) 게시물 100개 중 추천 10개, 광고 노출 1천 회에서 하는 역할을 설명합니다."
+        "role": "게시물 100개 중 10개를 골라 추천하고 광고를 1천 회 내보낼 때, 매체가 돈을 버는 방식이 제작과 배치에 어떤 영향을 줄지 살핀다(가정)."
       },
       {
         "id": "belief-causality-boundary",
-        "role": "인식 변화의 인과 경계가 (가정) 게시물 100개 중 추천 10개, 광고 노출 1천 회에서 하는 역할을 설명합니다."
+        "role": "게시물 100개 가운데 10개를 추천하고 광고를 1천 회 내보냈다(가정). 노출 때문에 사람들의 생각이 바뀌었다고 말하려면 무엇을 비교해야 하는지 설명한다."
       }
     ],
     "conceptExplanations": [
       {
         "id": "attention-allocation",
         "sectionId": "mechanism",
-        "intuition": "광고 1천 회 노출 뒤 20번 클릭과 2건 구매가 기록됐다고 놓습니다(가정). 노출 기준 클릭 비율은 20÷1,000=2%, 클릭 기준 구매 비율은 2÷20=10%입니다. 플랫폼은 약정대로 노출을 제공해 1만 원을 받고 광고주는 상품 판매의 결과를 봅니다.",
-        "workedExample": "광고 1천 회 노출 뒤 20번 클릭과 2건 구매가 기록됐다고 놓습니다(가정). 노출 기준 클릭 비율은 20÷1,000=2%, 클릭 기준 구매 비율은 2÷20=10%입니다. 플랫폼은 약정대로 노출을 제공해 1만 원을 받고 광고주는 상품 판매의 결과를 봅니다.",
-        "boundary": "광고를 본 사람이 2건 구매했어도 원래 살 생각이 있었을 수 있습니다. 노출 전 관심과 조건이 비슷한 사람들 중 광고를 본 경우와 보지 않은 경우를 같은 수의 사람으로 비교하거나 비율로 비교해야 추가 효과를 좁혀 볼 수 있습니다. 무작위 배정도 실제 행동 차이와 측정 누락을 확인해야 합니다."
+        "intuition": "광고를 1천 회 내보낸 뒤 클릭 20번과 구매 2건을 기록했다고 하자(가정). 노출 횟수로 나누면 클릭 비율은 20÷1,000=2%다. 클릭 횟수로 나누면 구매 비율은 2÷20=10%다. 플랫폼은 약속한 만큼 광고를 보여 주고 1만 원을 받는다. 광고주는 상품 판매 결과를 확인한다.",
+        "workedExample": "광고를 1천 회 내보낸 뒤 클릭 20번과 구매 2건을 기록했다고 하자(가정). 노출 횟수로 나누면 클릭 비율은 20÷1,000=2%다. 클릭 횟수로 나누면 구매 비율은 2÷20=10%다. 플랫폼은 약속한 만큼 광고를 보여 주고 1만 원을 받는다. 광고주는 상품 판매 결과를 확인한다.",
+        "boundary": "광고를 본 뒤에 구매가 2건 있어도 두 건 다 원래 사려던 상품을 샀을 수 있다. 광고가 더한 효과를 가늠하려면 노출 전 관심과 조건이 비슷했던 사람 중 광고를 본 쪽과 보지 않은 쪽을 비교한다. 두 집단의 인원수를 맞추거나 비율로 비교한다. 무작위로 배정해도 실제 행동 차이와 측정에서 빠진 부분을 확인해야 한다."
       },
       {
         "id": "media-revenue-incentive",
         "sectionId": "comparison",
-        "intuition": "미국 FTC의 추천·보증 광고 안내는 소비자의 판단에 영향을 줄 수 있는 지급 관계를 명확히 알리는 문제를 다룹니다. 플랫폼의 표시 기능이 있다는 사실만으로 언제나 충분한 공개가 됐다고 보지는 않습니다.",
-        "workedExample": "매출을 알더라도 제품 원가와 광고비를 빼야 이익을 계산합니다. 더 나아가 2건 모두 광고가 없었으면 일어나지 않았을 구매인지 확인해야 광고의 추가 효과를 알 수 있습니다.",
-        "boundary": "조회수 뒤에 주가가 올랐다면 기업 발표나 정책 변화가 둘 다 움직였을 수도 있습니다. 시점의 순서만으로 영상이 가격 상승의 원인이라고 단정할 수 없습니다."
+        "intuition": "미국 FTC의 추천·보증 광고 안내는 소비자의 판단에 영향을 줄 수 있는 지급 관계를 명확히 알리는 문제를 다룬다. 플랫폼에 표시 기능이 있어도 언제나 충분히 알렸다고 볼 수는 없다.",
+        "workedExample": "광고주의 이익을 계산하려면 매출에서 제품 원가와 광고비를 빼야 한다. 광고가 더해 준 효과를 알려면 구매 2건 모두 광고를 보지 않았다면 일어나지 않았을 일인지 따져야 한다.",
+        "boundary": "영상 조회수가 늘어난 뒤 주가가 올랐다면 기업 발표나 정책 변화가 둘 다 움직였을 수도 있다. 일어난 순서만으로 영상이 주가를 올렸다고 단정할 수 없다."
       },
       {
         "id": "belief-causality-boundary",
         "sectionId": "limits",
-        "intuition": "광고를 본 사람이 2건 구매했어도 원래 살 생각이 있었을 수 있습니다. 노출 전 관심과 조건이 비슷한 사람들 중 광고를 본 경우와 보지 않은 경우를 같은 수의 사람으로 비교하거나 비율로 비교해야 추가 효과를 좁혀 볼 수 있습니다. 무작위 배정도 실제 행동 차이와 측정 누락을 확인해야 합니다.",
-        "workedExample": "시장 이야기 역시 같은 순서로 읽습니다. 게시물 증가, 노출, 믿음의 변화, 실제 주문과 자금 유입을 각각 관측해야 합니다. 주가가 오른 뒤 사람들이 글을 더 찾는 반대 방향도 가능합니다.",
-        "boundary": "실제 검증에서는 원문과 발표일, 반대 자료, 주문과 자금의 변화를 나눠 기록합니다. 1천 회의 노출과 2건 구매를 전체 여론이나 지속적인 믿음의 변화로 확대하지 않습니다."
+        "intuition": "광고를 본 뒤에 구매가 2건 있어도 두 건 다 원래 사려던 상품을 샀을 수 있다. 광고가 더한 효과를 가늠하려면 노출 전 관심과 조건이 비슷했던 사람 중 광고를 본 쪽과 보지 않은 쪽을 비교한다. 두 집단의 인원수를 맞추거나 비율로 비교한다. 무작위로 배정해도 실제 행동 차이와 측정에서 빠진 부분을 확인해야 한다.",
+        "workedExample": "시장에 관한 이야기도 이렇게 읽을 수 있다. 게시물이 늘어났는지, 사람들이 그 글을 봤는지, 그 뒤 믿음이 달라졌는지 살핀다. 실제 주문과 자금 유입도 따로 확인한다. 반대로 주가가 오르자 사람들이 글을 더 찾아봤을 수도 있다.",
+        "boundary": "실제로 검증할 때는 원문과 발표일, 반대 자료, 주문과 자금의 변화를 따로 기록한다. 광고 노출 1천 회와 구매 2건만으로 여론 전체나 사람들이 오랫동안 무엇을 믿게 됐는지까지 설명할 수는 없다."
       }
     ],
     "conceptStages": [
       {
         "label": "01 · 주목의 배분",
-        "relation": "(가정) 게시물 100개 중 추천 10개, 광고 노출 1천 회에서 이 단계의 돈·권리·위험을 확인합니다.",
+        "relation": "게시물 100개 중 10개를 추천하고 광고를 1천 회 내보낸 사례에서 누가 돈을 내고 어떤 권리를 가지며 어떤 위험을 지는지 확인한다(가정).",
         "concepts": [
           "attention-allocation"
         ]
       },
       {
         "label": "02 · 정보 매체의 수익 유인",
-        "relation": "(가정) 게시물 100개 중 추천 10개, 광고 노출 1천 회에서 이 단계의 돈·권리·위험을 확인합니다.",
+        "relation": "게시물 100개 중 10개를 추천하고 광고를 1천 회 내보낸 사례에서 누가 돈을 내고 어떤 권리를 가지며 어떤 위험을 지는지 확인한다(가정).",
         "concepts": [
           "media-revenue-incentive"
         ]
       },
       {
         "label": "03 · 인식 변화의 인과 경계",
-        "relation": "(가정) 게시물 100개 중 추천 10개, 광고 노출 1천 회에서 이 단계의 돈·권리·위험을 확인합니다.",
+        "relation": "게시물 100개 중 10개를 추천하고 광고를 1천 회 내보낸 사례에서 누가 돈을 내고 어떤 권리를 가지며 어떤 위험을 지는지 확인한다(가정).",
         "concepts": [
           "belief-causality-boundary"
         ]
@@ -232807,7 +232807,7 @@ export const ARTICLE_LEARNING: Readonly<
     "exercises": [
       {
         "level": "basic",
-        "question": "게시물100개와 추천10개는 무엇을 각각 세나요?",
+        "question": "게시물 100개와 추천 10개는 각각 무엇을 센 숫자일까?",
         "answerChecklist": [
           "전체 후보 수",
           "화면 선택 일부",
@@ -232820,10 +232820,10 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "광고1천 회 노출은1천 명을 뜻하나요?",
+        "question": "광고 노출 1천 회를 이용자 1천 명이 봤다는 뜻으로 읽어도 될까?",
         "answerChecklist": [
           "반복 노출 가능",
-          "회수와 사람수 구별"
+          "노출 횟수와 사람 수 구별"
         ],
         "requiredConcepts": [
           "attention-allocation"
@@ -232832,7 +232832,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "1천 회 중20번 클릭의 비율은 얼마인가요?",
+        "question": "광고가 1천 회 나가고 20번 클릭됐다면 클릭 비율은 얼마일까?",
         "answerChecklist": [
           "2%",
           "노출 분모"
@@ -232844,7 +232844,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "20번 클릭 중2건 구매의 비율은 얼마인가요?",
+        "question": "클릭 20번 중 구매가 2건이라면 클릭 후 구매 비율은 얼마일까?",
         "answerChecklist": [
           "10%",
           "클릭 분모"
@@ -232856,7 +232856,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "광고 1000회 노출에 약정한 1만 원은 누가 누구에게 지급하나요? 클릭·구매와 지급 계약을 구별하세요.",
+        "question": "광고를 1000회 내보내기로 한 대가 1만 원은 누가 누구에게 줄까? 클릭이나 구매 기록과 돈을 주기로 한 약속을 구분해 보자.",
         "answerChecklist": [
           "이 사례의 광고주가 플랫폼에 1만 원을 지급하고 플랫폼은 약정한 노출을 제공한다.",
           "20회 클릭이나 2건 구매가 있었다는 사실만으로 제작자 협찬금이나 구매 대금이 이 광고비와 같은 지급 관계가 되지는 않는다."
@@ -232868,7 +232868,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "추천 기준 공개는 모든 글의 진위를 보증하나요?",
+        "question": "추천 기준을 공개하면 모든 글의 진위도 보증할 수 있을까?",
         "answerChecklist": [
           "배치 기준 공개",
           "사실 검증과 인과 효과는 별도"
@@ -232880,7 +232880,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "구매2건을 모두 광고의 추가 효과로 볼 수 있나요?",
+        "question": "구매 2건 모두 광고가 더한 효과라고 볼 수 있을까?",
         "answerChecklist": [
           "광고 없이도 구매했을 수 있음",
           "노출 전 관심과 비교집단 필요"
@@ -232892,10 +232892,10 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "조회수와 주가가 함께 오르는 다른 원인은 무엇인가요?",
+        "question": "영상 조회수와 주가가 함께 오르는 데는 어떤 다른 이유가 있을까?",
         "answerChecklist": [
           "기업 발표나 정책이 공통 원인",
-          "주가 상승 뒤 조회 증가 반대방향"
+          "주가가 오른 뒤 조회수가 늘어나는 반대 방향"
         ],
         "requiredConcepts": [
           "belief-causality-boundary"
@@ -232904,7 +232904,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "플랫폼 광고비와 제작자 협찬을 왜 나누나요?",
+        "question": "플랫폼에 낸 광고비와 제작자에게 준 협찬금을 왜 구분할까?",
         "answerChecklist": [
           "서로 다른 지급 관계",
           "제작자 이해관계 공개 여부",
@@ -232917,10 +232917,10 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "EU와 미국의 두 공개 규칙은 어떤 질문이 다른가요?",
+        "question": "EU의 추천 기준 공개와 미국의 광고 관계 공개로 각각 무엇을 확인할 수 있을까?",
         "answerChecklist": [
-          "추천 주요기준과 광고 지급관계",
-          "관할·적용대상",
+          "추천의 주요 기준과 광고 대가를 주고받은 관계",
+          "관할과 적용 대상",
           "진위 보장 아님"
         ],
         "requiredConcepts": [

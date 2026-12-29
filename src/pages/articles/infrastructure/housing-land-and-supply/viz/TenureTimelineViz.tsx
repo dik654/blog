@@ -8,9 +8,9 @@ const YEAR = 3;
 const X0 = 24;
 
 const SCENES = [
-  { label: "권리의 길이부터 다릅니다", summary: "임차 · 99년 · 기간 없음", note: "일반적인 새 HDB 주택의 구매자는 99년 동안 주택 권리를 소유합니다. 단순 임차와도 기간 없는 소유권과도 다릅니다. 10억은 이 글의 가정이고 HDB의 실제 가격이 아닙니다." },
-  { label: "Standard 주택", summary: "MOP 5년", note: "최소 거주 기간(MOP)은 팔기 전에 직접 살아야 하는 기간입니다. 5년 뒤부터 팔 수 있고 집 전체 임대가 허용되며, 되팔 때 보조금 환수가 없습니다." },
-  { label: "Plus·Prime 주택", summary: "MOP 10년", note: "같은 99년이어도 10년을 살아야 팔 수 있고 집 전체 임대가 안 됩니다. 되팔 때 받은 추가 보조금을 반영해 매각가의 일정 비율을 냅니다." },
+  { label: "소유할 수 있는 기간", summary: "임차 · 99년 · 기간 없음", note: "일반적인 새 HDB 주택을 산 사람은 99년 동안 주택 권리를 소유한다. 단순 임차와도 기간 없는 소유권과도 다르다. 10억 원은 가정한 값으로 HDB의 실제 가격과 무관하다." },
+  { label: "Standard 주택", summary: "MOP 5년", note: "최소 거주 기간(MOP)은 집을 팔기 전에 직접 살아야 하는 기간이다. 5년 뒤부터 팔 수 있고 집 전체를 임대할 수도 있다. 되팔 때 보조금을 환수하지 않는다." },
+  { label: "Plus·Prime 주택", summary: "MOP 10년", note: "같은 99년 권리여도 10년은 살아야 팔 수 있고 집 전체를 임대할 수 없다. 매각할 때는 그전에 받은 추가 보조금을 반영해 매각가의 일정 비율을 낸다." },
 ] as const;
 
 function Axis({ y }: { y: number }) {
@@ -39,8 +39,8 @@ export default function TenureTimelineViz() {
   return (
     <SceneShell
       eyebrow="권리의 기간과 조건"
-      title="같은 99년이어도 팔 수 있는 시점이 다릅니다"
-      description="가로축은 연수에 비례합니다. 2024년 10월 분양분부터의 구분이며 그 이전 공급 주택에는 적용되지 않습니다(MyNiceHome, 2026-06-24 갱신)."
+      title="같은 99년 권리여도 팔 수 있는 시점이 다르다"
+      description="가로축은 연수에 비례한다. 2024년 10월 분양분부터의 구분으로 그 이전에 공급한 주택에는 적용하지 않는다(MyNiceHome, 2026-06-24 갱신)."
       ariaLabel="단순 임차, 99년 권리, 기간 없는 소유와 Standard, Plus, Prime 주택의 최소 거주 기간 비교"
       scenes={SCENES}
       render={(active) => (
@@ -73,4 +73,3 @@ export default function TenureTimelineViz() {
     />
   );
 }
-

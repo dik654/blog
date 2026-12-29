@@ -2051,41 +2051,41 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     "rationale": "진료 한 번에 든 돈을 환자가 낸 금액과 공동 재원에서 나간 금액으로 나눈다. 같은 치료 과정을 두 번에 나눠 받았을 때 의료기관이 받는 금액도 계산한다.",
     "sharedGate": "창구에서 낸 돈과 진료비 전체를 구별하고 방문마다 주는 경우와 치료 과정에 묶어 주는 경우를 같은 예로 비교한다."
   },
-  "institutions/how-to-read-a-country": {"action": "keep", "status": "reviewed", "reviewedAt": "2026-10-04", "rationale": "국가의 생산·자금·생활·권력·정보를 같은 질문으로 추적하고, 통계의 지역 범위와 시점을 확인한 뒤 이야기를 검증합니다.", "sharedGate": "(가정) 수출 100·수입 중간재 60·외화 부채 30·정부 적자 5의 숫자와 전제를 본문·그림·문제에서 함께 확인합니다."},
+  "institutions/how-to-read-a-country": {"action": "keep", "status": "reviewed", "reviewedAt": "2026-12-29", "rationale": "나라별 기록에서 대상과 조사 연도를 먼저 확인한다. 생산과 교역, 외화 부채에 붙은 단위와 시점을 짚은 뒤 수치를 대조한다.", "sharedGate": "수출에서 수입 부품값을 뺀 금액을 계산하고, 한 해 동안 생긴 적자와 기말 부채를 따로 읽는다. 관측값이 빠진 해도 표시한다."},
   "infrastructure/electricity-grid-and-power": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-04",
-    "rationale": "전력 시장은 전기를 생산하는 설비, 같은 순간 수요와 공급을 맞추는 운영자, 송배전망을 소유하는 주체, 요금을 내는 사용자의 장부가 겹칩니다.",
-    "sharedGate": "오후 한 시간 동안 한 발전소는 100MWh를 만들 수 있고, 먼 공장으로 보내는 길은 그 시간에 80MWh까지만 통과시킨다고 놓습니다(가정). 공장이 원하는 양은 100MWh입니다. 손실과 다른 이용자는 우선 생략합니다. 이 사례를 4절에서 재사용하고 5·6절 원문에 적용했는지 확인합니다."
+    "reviewedAt": "2026-12-29",
+    "rationale": "전력수요 100MWh를 두 곳에서 조달한 비용을 전력망의 한계와 대조한다. 전력이 부족한 시간에 저장 장치가 얼마 동안 쓸 수 있는지를 같은 공급표에 표시한다.",
+    "sharedGate": "순간 출력과 시간에 걸쳐 공급한 양을 구분해 80MWh와 20MWh의 합계 비용과 방전 뒤 부족분을 각각 검산한다."
   },
   "infrastructure/food-chain-and-prices": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-04",
-    "rationale": "식품의 소비자가격은 농가 출하 가격에 가공·저장·운송·소매의 비용과 협상력을 더한 결과이며 각 단계의 재고와 폐기 위험이 다릅니다.",
-    "sharedGate": "같은 품질의 식품 한 단위가 모두 판매된다고 놓습니다(가정). 농가 출하액 100원에 선별·저장 단계 30원, 운송 단계 20원, 소매 단계 50원이 더해져 소비자가 200원을 냅니다. 세금은 생략하고 추가 금액에는 각 단계의 비용과 이익이 함께 들어 있습니다. 이 사례를 4절에서 재사용하고 5·6절 원문에 적용했는지 확인합니다."
+    "reviewedAt": "2026-12-29",
+    "rationale": "들어온 식품 열 개 중 여덟 개를 판 하루를 따라간다. 농가에서 받은 날부터 매장 진열대에 놓을 때까지의 지출을 판매 수량으로 나눈다.",
+    "sharedGate": "판매한 단위마다 187.5원과 62.5원이 어떻게 더해지는지 확인하고, 폐기하면 한 개에 돌아가는 금액이 왜 달라지는지 설명한다."
   },
   "infrastructure/water-utility-and-tariffs": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-04",
-    "rationale": "수도는 취수한 물의 양뿐 아니라 정수·배관·누수·위생 처리와 저소득층 접근을 함께 지불해야 하는 공공 서비스입니다.",
-    "sharedGate": "한 해 정수·운영에 60, 배관 교체에 30이 필요하다고 놓습니다(가정). 서비스에 필요한 자원은 합계 90입니다. 정부가 취약 가구를 대신해 요금 10을 내면 가구는 80, 정부는 10을 내서 공급자가 90을 받습니다. 이 사례를 4절에서 재사용하고 5·6절 원문에 적용했는지 확인합니다."
+    "reviewedAt": "2026-12-29",
+    "rationale": "가정에 물을 보내는 과정을 따라가며 취수와 처리에 든 돈이 요금에 어떻게 담기는지 살핀다. 요금을 대신 낸 경우와 시설을 새로 지은 경우를 구별한다.",
+    "sharedGate": "가정이 낸 돈과 정부가 보탠 돈을 더해 수입을 확인하고 공사비를 별도로 기록한다."
   },
   "infrastructure/transport-access-and-land-value": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-04",
-    "rationale": "교통 투자는 차량 속도뿐 아니라 사람이 일자리·학교·서비스에 도달하는 범위와 그 이익이 임대료로 이동하는 과정을 함께 바꿉니다.",
-    "sharedGate": "통근이 편도 60분에서 35분으로 줄고 한 달에 20일 출근한다고 놓습니다(가정). 편도 절약은 25분, 한 달 편도 합계는 500분입니다. 같은 조건으로 귀가한다면 왕복 합계는 1,000분, 약 16시간 40분입니다. 이 사례를 4절에서 재사용하고 5·6절 원문에 적용했는지 확인합니다."
+    "reviewedAt": "2026-12-29",
+    "rationale": "같은 노선에서 각 승객이 아낀 시간을 더한다. 노선 주변에 살 때 드는 비용과 통행 시간이 달라지는 과정을 연결한다.",
+    "sharedGate": "통행 시간의 합과 집 한 채의 월세 변화를 구분하고, 이동이 편해진 효과가 두 곳에 함께 반영되는지 살핀다."
   },
   "infrastructure/housing-land-and-supply": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-04",
-    "rationale": "주택 가격과 임대료는 토지 사용권, 인허가, 기반 시설, 건설비, 금융과 지역 일자리 수요가 서로 제약하면서 형성됩니다.",
-    "sharedGate": "완성한 집의 예상 판매대금을 10억 원으로 놓습니다(가정). 공사 5억 원, 금융·허가·관련 비용 1억 원, 사업자가 요구하는 정상 이익 1억 원이 필요하면 토지에 지불할 수 있는 금액은 3억 원입니다. 세금과 시간 차이를 이 합계에 반영했다고 단순화합니다. 이 사례를 4절에서 재사용하고 5·6절 원문에 적용했는지 확인합니다."
+    "reviewedAt": "2026-12-29",
+    "rationale": "한 사업에서 집을 팔아 받을 돈을 출발점으로 삼아 다른 비용과 정상 이익을 제외하고 토지에 얼마까지 쓸 수 있는지 계산한다. 일정이 밀린 경우도 같은 표로 비교한다.",
+    "sharedGate": "토지 외 비용 7억 원에 포함된 금액을 확인하고 지연으로 추가된 5천만 원을 토지에 쓸 몫에서 한 번만 차감한다."
   },
   "infrastructure/climate-risk-and-exposure": {
     "action": "keep",
@@ -2111,9 +2111,9 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "institutions/media-attention-and-public-belief": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-04",
-    "rationale": "플랫폼·언론은 정보를 선택·배치하고 관심을 광고주에게 판매하며, 사람의 믿음은 관측 정보뿐 아니라 반복 노출과 신뢰 관계를 통해 바뀝니다.",
-    "sharedGate": "게시물 100개 가운데 선택된 10개가 이용자 화면에서 반복 노출된다고 놓습니다(가정). 광고주는 그 화면에서 광고 1천 회 노출을 1만 원에 샀다고도 놓습니다. 실제 플랫폼의 선택 방식이나 단가는 아닙니다. 이 사례를 4절에서 재사용하고 5·6절 원문에 적용했는지 확인합니다."
+    "reviewedAt": "2026-12-29",
+    "rationale": "같은 광고를 본 뒤 클릭하고 구매한 과정을 단계별로 센다. 노출 수와 클릭 수를 각각 분모로 고르면 같은 구매 기록도 다른 비율로 보인다.",
+    "sharedGate": "노출 1천 회와 클릭 20회, 구매 2건에서 세 비율을 계산한다. 광고를 보지 않은 사람의 구매 자료가 없을 때 남는 질문을 설명한다."
   },
   "business/shop-daily-operations": {
     "action": "keep",
@@ -6159,13 +6159,13 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "blockchain/evm-fundamentals": "e948f2dd4c765526",
   "crypto/discrete-log": "9e57abe2abb87a37",
   "institutions/public-budget-and-taxes": "850f4a141175777b",
-  "institutions/media-attention-and-public-belief": "a8db6a4a4243c20e",
+  "institutions/media-attention-and-public-belief": "e19745cbafed214c",
   "institutions/education-skills-and-signals": "265486062833475f",
-  "infrastructure/water-utility-and-tariffs": "8f522d582607caea",
-  "infrastructure/transport-access-and-land-value": "79fb2232a3149902",
-  "infrastructure/housing-land-and-supply": "9cb13385fac1eb29",
-  "infrastructure/food-chain-and-prices": "5ad89d6ecced5937",
-  "infrastructure/electricity-grid-and-power": "5b9be939058fd58d",
+  "infrastructure/water-utility-and-tariffs": "766dc110cd071fc9",
+  "infrastructure/transport-access-and-land-value": "b047d540c76062f7",
+  "infrastructure/housing-land-and-supply": "7cc0ddf252c5aec3",
+  "infrastructure/food-chain-and-prices": "ab27f0fbb04526bc",
+  "infrastructure/electricity-grid-and-power": "b3086eba985f9347",
   "infrastructure/climate-risk-and-exposure": "cb8e6bc9f01d73f0",
   "business/business-model-cashflow": "376315805a2ba3d0",
   "business/franchise-incentives": "53ea42903ba15aa6",
@@ -6174,7 +6174,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "business/shop-unit-economics": "3effe649835e32e6",
   "business/supply-chain-bargaining": "81c834049a2c2ea5",
   "institutions/healthcare-payment-systems": "b75b950cad7dfc3c",
-  "institutions/how-to-read-a-country": "229cc31657351a1d",
+  "institutions/how-to-read-a-country": "7f2a975959968e7f",
   "institutions/insurance-risk-pooling": "41ce5f80fbe014b8",
   "macro/global-capital-and-policy": "f30f824cd37dd4ef",
   "macro/narratives-and-market-regimes": "cfa1188dd2c8df5a",
