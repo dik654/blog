@@ -232373,65 +232373,65 @@ export const ARTICLE_LEARNING: Readonly<
     ]
   },
   "infrastructure/climate-risk-and-exposure": {
-    "coreIdea": "홍수·폭염 등 위험을 평가할 때는 자연 현상의 강도, 노출된 사람과 자산, 취약성과 대응 능력을 분리해야 손실과 투자 판단이 가능합니다.",
+    "coreIdea": "홍수와 폭염으로 입을 손실과 투자에 따른 영향을 따지려면 자연 현상의 강도, 노출된 사람과 자산, 취약성과 대응 능력을 구별해야 한다.",
     "entryLevel": true,
-    "entryNote": "숫자는 설명용 (가정)이며, 같은 사례를 0절에서 7절까지 추적합니다. 국가별 문서의 적용 범위와 확인일을 본문에서 구분합니다.",
+    "entryNote": "0절부터 7절까지 같은 사례를 따라간다. 수치는 설명을 위한 가정이다. 나라별 문서는 적용 범위와 확인 날짜를 나눠 표시했다.",
     "assumedKnowledge": [],
     "introducedHere": [
       {
         "id": "climate-risk-components",
-        "role": "기후 위험의 세 요소가 (가정) 동일 홍수, A지역 자산 100·취약률 10%, B지역 자산 300·취약률 20%에서 하는 역할을 설명합니다."
+        "role": "같은 홍수에서 A의 자산은 100이고 손상 비율은 10%, B의 자산은 300이고 손상 비율은 20%라고 가정한다. 위해와 노출, 취약성이 두 지역의 손실 차이를 어떻게 설명하는지 살핀다."
       },
       {
         "id": "climate-financial-transmission",
-        "role": "기후 손실의 금융 전달이 (가정) 동일 홍수, A지역 자산 100·취약률 10%, B지역 자산 300·취약률 20%에서 하는 역할을 설명합니다."
+        "role": "같은 홍수에서 A의 자산은 100이고 손상 비율은 10%, B의 자산은 300이고 손상 비율은 20%라고 가정한다. B의 손실을 누가 나눠 부담하는지, 보험과 대출에 어떤 영향이 있을지 살핀다."
       },
       {
         "id": "climate-history-boundary",
-        "role": "과거 재난 자료의 한계가 (가정) 동일 홍수, A지역 자산 100·취약률 10%, B지역 자산 300·취약률 20%에서 하는 역할을 설명합니다."
+        "role": "같은 홍수에서 A의 자산은 100이고 손상 비율은 10%, B의 자산은 300이고 손상 비율은 20%라고 가정한다. 이 사례의 손실만으로 미래의 재난 위험을 알기 어려운 이유를 설명한다."
       }
     ],
     "conceptExplanations": [
       {
         "id": "climate-risk-components",
         "sectionId": "names",
-        "intuition": "같은 홍수라도 위해(손실을 일으킬 수 있는 자연적·인위적 물리 사건의 가능성), 노출(그곳에 놓인 사람과 자산), 취약성(피해 민감성과 대응·적응 능력의 부족)을 나누어 보면 손실이 왜 다른지 설명할 수 있습니다.",
-        "workedExample": "동일 홍수에서 A는 자산 100에 손상 비율 10%를 적용해 10, B는 자산 300에 20%를 적용해 60의 손실이 생깁니다(가정). 노출과 취약성의 차이가 같은 위해에서 다른 손실을 만듭니다.",
-        "boundary": "사례의 10%와 20%는 취약성 가운데 민감성만 단순화한 값이고 복구 기간이나 회복 능력의 차이는 들어 있지 않습니다. 실제 위험은 세 숫자를 언제나 단순 곱하는 공식 하나로 정해지지 않습니다."
+        "intuition": "위해는 손실을 일으킬 수 있는 자연적·인위적 물리 사건이 벌어질 가능성이다. 노출은 그곳에 사람과 자산이 있는 상태다. 취약성에는 피해에 대한 민감성과 대응·적응 능력의 부족이 들어간다. 세 요소를 나눠 보면 같은 홍수에도 손실이 다른 이유를 알 수 있다.",
+        "workedExample": "같은 홍수가 났을 때 A는 자산 100의 10%인 10을, B는 자산 300의 20%인 60을 잃는다(가정). 위해가 같아도 노출과 취약성에 따라 손실이 달라진다.",
+        "boundary": "이 사례에서 손상 비율 10%와 20%는 취약성 중 민감성만 단순화해 가정한 값이다. 복구 기간과 회복 능력의 차이는 들어 있지 않다. 실제 위험을 언제나 세 숫자의 곱으로 계산할 수는 없다."
       },
       {
         "id": "climate-financial-transmission",
         "sectionId": "mechanism",
-        "intuition": "다음 해에 보험료가 오르거나 보장 한도가 줄면 소유자의 지출과 잔여 부담이 커집니다. 대출자는 담보 복구 가능성과 보험 조건을 다시 살필 수 있습니다. 이 경로가 기후 손실의 금융 전달입니다.",
-        "workedExample": "B의 손실 60 중 보험이 40을 지급하고 소유자가 20을 부담한다고 놓습니다(가정). 총물리 손실은 여전히 60이고, 다음 계약에서 보장이 줄면 소유자 몫 20이 더 커지는 쪽으로 손실이 옮겨 갑니다.",
-        "boundary": "연간 예상 손실을 계산하려면 다양한 사건의 확률과 각 사건의 손실을 함께 알아야 합니다. 이번 사건의 손실 60만으로 연 보험료나 대출 손실률을 정할 수 없습니다."
+        "intuition": "다음 해에 보험료가 오르거나 보장 한도가 줄면 소유자가 지출할 돈과 직접 떠안을 몫이 커진다. 돈을 빌려준 쪽은 담보를 복구할 수 있는지와 보험 조건을 다시 살필 수 있다. 이렇게 기후 손실이 보험과 대출에 영향을 미치는 경로를 기후 손실의 금융 전달이라고 한다.",
+        "workedExample": "B의 손실 60 중 보험이 40을 지급하고 소유자가 20을 부담한다고 하자(가정). 물리적으로 입은 손실은 여전히 60이다. 다음 계약에서 보장이 줄면 같은 손실에도 소유자가 20보다 많은 금액을 떠안게 된다.",
+        "boundary": "연간 예상 손실을 계산하려면 다양한 사건이 일어날 확률과 각 사건이 일어났을 때의 손실을 함께 알아야 한다. 이번 홍수의 손실 60만으로는 연 보험료나 대출 손실률을 정할 수 없다."
       },
       {
         "id": "climate-history-boundary",
         "sectionId": "limits",
-        "intuition": "같은 지역에 건물이 늘면 날씨가 그대로여도 노출이 커집니다. 배수 시설이 낡거나 보강되면 취약성이 바뀝니다. 기후 변화까지 있으면 과거 발생 빈도가 미래를 그대로 대표하지 않을 수 있습니다.",
-        "workedExample": "방재로 손상 비율을 20%에서 10%로 줄이면 같은 자산 300의 직접 손실은 30입니다. 다만 공사비와 유지비를 내야 하므로 30 감소가 곧 그 사업의 순편익은 아닙니다.",
-        "boundary": "실제 계약에서는 현지 높이와 배수, 위험 지도의 해상도와 시나리오, 보험의 면책과 지급 한도를 확인합니다. 큰 피해가 동시에 나면 복구 인력과 자재의 부족도 회복을 늦출 수 있습니다."
+        "intuition": "같은 지역에 건물이 늘면 날씨가 그대로여도 노출이 커진다. 배수 시설이 낡거나 보강되면 취약성이 바뀐다. 기후가 변하면 과거에 재난이 일어난 빈도가 미래에도 그대로 이어지지 않을 수 있다.",
+        "workedExample": "방재로 손상 비율을 20%에서 10%로 낮추면 같은 자산 300의 직접 손실은 30이다. 다만 공사비와 유지비도 내야 하므로 손실을 30 줄였다고 해서 그만큼이 곧 사업의 순편익은 아니다.",
+        "boundary": "실제 계약을 살필 때는 현지의 높이와 배수, 위험 지도의 해상도와 시나리오, 보험의 면책 조건과 지급 한도를 확인한다. 여러 곳에서 큰 피해가 동시에 나면 복구 인력과 자재가 모자라 회복이 늦어질 수도 있다."
       }
     ],
     "conceptStages": [
       {
         "label": "01 · 기후 위험의 세 요소",
-        "relation": "(가정) 동일 홍수, A지역 자산 100·취약률 10%, B지역 자산 300·취약률 20%에서 이 단계의 돈·권리·위험을 확인합니다.",
+        "relation": "같은 홍수에서 A의 자산은 100이고 손상 비율은 10%, B의 자산은 300이고 손상 비율은 20%라고 가정한다. 손실을 계산하고 누가 보험금을 받으며 어떤 위험을 직접 떠안는지 확인한다.",
         "concepts": [
           "climate-risk-components"
         ]
       },
       {
         "label": "02 · 기후 손실의 금융 전달",
-        "relation": "(가정) 동일 홍수, A지역 자산 100·취약률 10%, B지역 자산 300·취약률 20%에서 이 단계의 돈·권리·위험을 확인합니다.",
+        "relation": "같은 홍수에서 A의 자산은 100이고 손상 비율은 10%, B의 자산은 300이고 손상 비율은 20%라고 가정한다. 손실을 계산하고 누가 보험금을 받으며 어떤 위험을 직접 떠안는지 확인한다.",
         "concepts": [
           "climate-financial-transmission"
         ]
       },
       {
         "label": "03 · 과거 재난 자료의 한계",
-        "relation": "(가정) 동일 홍수, A지역 자산 100·취약률 10%, B지역 자산 300·취약률 20%에서 이 단계의 돈·권리·위험을 확인합니다.",
+        "relation": "같은 홍수에서 A의 자산은 100이고 손상 비율은 10%, B의 자산은 300이고 손상 비율은 20%라고 가정한다. 손실을 계산하고 누가 보험금을 받으며 어떤 위험을 직접 떠안는지 확인한다.",
         "concepts": [
           "climate-history-boundary"
         ]
@@ -232440,7 +232440,7 @@ export const ARTICLE_LEARNING: Readonly<
     "exercises": [
       {
         "level": "basic",
-        "question": "A와B의 조건부 직접손실을 계산하세요.",
+        "question": "같은 홍수가 이미 발생했다면 A와 B의 자산이 입은 직접 손실은 각각 얼마일까?",
         "answerChecklist": [
           "100×10%=10",
           "300×20%=60"
@@ -232452,7 +232452,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "B의 노출 자산이 300에서 150으로 줄고 손상률 20%가 유지되면 조건부 직접손실은 얼마인가요?",
+        "question": "B의 노출 자산이 300에서 150으로 줄고 손상률이 20%라면 이번 홍수로 입을 직접 손실은 얼마일까?",
         "answerChecklist": [
           "노출 150에 손상률 20%를 곱해 손실 30을 구한다. 단위는 본문의 자산가치 단위와 같다.",
           "이전 손실 60의 절반이지만 사건 발생확률을 곱한 연간 예상 손실은 아니다."
@@ -232464,7 +232464,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "B의 노출 자산 300을 유지하고 손상률만 20%에서 10%로 낮추면 조건부 직접손실은 얼마인가요?",
+        "question": "B의 노출 자산은 300으로 같고 손상률만 20%에서 10%로 내린다면 이번 홍수로 입을 직접 손실은 얼마일까?",
         "answerChecklist": [
           "300×10%=30이며 노출 자산의 금액 단위와 같은 단위로 읽는다.",
           "방재가 손상률을 낮춘 가정이다. 노출 300이나 사건 발생확률이 함께 줄었다고 해석하지 않는다."
@@ -232476,10 +232476,10 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "손실60에 보험금40이면 남는 부담은 얼마인가요?",
+        "question": "B의 손실 60 중 보험금이 40이면 소유자에게 남는 부담은 얼마일까?",
         "answerChecklist": [
           "20",
-          "총물리손실은60으로 같음"
+          "물리적으로 입은 총손실은 60으로 같음"
         ],
         "requiredConcepts": [
           "climate-financial-transmission"
@@ -232488,9 +232488,9 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "보험과 방재는 무엇을 각각 바꾸나요?",
+        "question": "보험에 들거나 방재 공사를 하면 각각 무엇이 달라질까?",
         "answerChecklist": [
-          "보험은 약정 금전부담 배분",
+          "보험은 약정에 따라 금전 부담을 나눔",
           "방재는 물리 영향과 손상률 감소 가능"
         ],
         "requiredConcepts": [
@@ -232500,7 +232500,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "basic",
-        "question": "노출에는 자산금액 외에 무엇이 들어가나요?",
+        "question": "노출을 살필 때 자산 금액 외에 무엇을 포함해야 할까?",
         "answerChecklist": [
           "사람·주택·기반시설",
           "병원·도로·생계 위치"
@@ -232512,7 +232512,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "이번 손실60으로 연간 예상 손실을 정할 수 있나요?",
+        "question": "이번 홍수의 손실 60으로 연간 예상 손실을 정할 수 있을까?",
         "answerChecklist": [
           "사건 발생확률 필요",
           "여러 사건의 손실과 확률 함께 평가"
@@ -232524,10 +232524,10 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "보험료 상승이 대출에 전달되는 경로를 설명하세요.",
+        "question": "보험료가 오르면 어떤 경로로 대출 조건에 영향을 줄 수 있을까?",
         "answerChecklist": [
-          "소유자 지출·잔여부담 증가",
-          "담보복구 가능성과 보험 조건 재평가"
+          "소유자가 내는 돈과 떠안는 부담이 커짐",
+          "담보 복구 가능성과 보험 조건 재평가"
         ],
         "requiredConcepts": [
           "climate-financial-transmission"
@@ -232536,7 +232536,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "같은 날씨에서 위험이 바뀌는 반례를 드세요.",
+        "question": "날씨가 같아도 위험이 달라지는 사례로 무엇이 있을까?",
         "answerChecklist": [
           "새 개발로 노출 증가",
           "노후·보강으로 취약성 변화"
@@ -232548,7 +232548,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         "level": "advanced",
-        "question": "방재로 손실30을 줄이면 순편익도30인가요?",
+        "question": "방재로 손실을 30 줄이면 공사의 순편익도 30일까?",
         "answerChecklist": [
           "방재 건설비와 유지비 차감",
           "사건 빈도·다른 피해 영향 필요"
@@ -233998,71 +233998,71 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "infrastructure/materials-waste-and-circularity": {
     coreIdea:
-      "수거율과 실제 회수량, 처리비용과 재원 이전, 재생재료와 새 원료 대체를 구분해야 순환의 효과를 계산할 수 있습니다.",
+      "자원 순환의 효과를 계산하려면 수거율과 실제 회수량, 처리에 든 비용과 그 부담을 옮긴 금액, 재생재료와 새 원료를 대체한 양을 구분한다.",
     entryLevel: true,
     entryNote:
-      "사용이 끝난 100kg의 포장재가 60kg의 재료로 돌아오는 가정 경로를 따라갑니다.",
+      "다 쓰고 버린 포장재 100kg 가운데 60kg을 재료로 되찾는 사례를 가정한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "collection-recovery-yield",
-        role: "수거함에 들어간 80kg 모두가 새 재료가 되지는 않습니다.",
+        role: "수거함에 들어간 80kg이 전부 다시 쓸 재료가 되지는 않는다.",
       },
       {
         id: "waste-financing-responsibility",
-        role: "누가 돈을 내는지를 바꿔도 처리에 쓰는 자원이 사라지지 않습니다.",
+        role: "비용을 내는 사람이 바뀌어도 처리에 드는 자원은 그대로다.",
       },
       {
         id: "circularity-displacement-boundary",
-        role: "재생재료가 늘어도 전체 생산이 더 빨리 늘면 새 원료 사용도 늘 수 있습니다.",
+        role: "재생재료가 늘어도 전체 생산이 더 빨리 늘면 새 원료를 더 쓸 수 있다.",
       },
     ],
     conceptExplanations: [
       {
         id: "collection-recovery-yield",
         sectionId: "mechanism",
-        intuition: "수거함에 들어간 80kg 모두가 새 재료가 되지는 않습니다.",
+        intuition: "수거함에 들어간 80kg이 전부 다시 쓸 재료가 되지는 않는다.",
         workedExample:
-          "100kg중 80kg수거후 75%회수이면 60kg재료와총 40kg미회수분입니다.",
+          "100kg 중 80kg을 수거해 75%를 회수하면 60kg이 재료가 되고 40kg은 재료로 돌아오지 못한다.",
         boundary:
-          "수분·다른 투입·저장량 변동을 생략한 단순한 동일 재료 장부입니다.",
+          "같은 재료의 양만 센 장부다. 수분과 다른 투입, 저장량 변동은 생략했다.",
       },
       {
         id: "waste-financing-responsibility",
         sectionId: "comparison",
         intuition:
-          "누가 돈을 내는지를 바꿔도 처리에 쓰는 자원이 사라지지 않습니다.",
-        workedExample: "비용 12만원에판매 6만원이면추가재원 6만원이필요합니다.",
+          "비용을 내는 사람이 바뀌어도 처리에 드는 자원은 그대로다.",
+        workedExample: "처리에 12만 원이 들고 판매로 6만 원을 받았다면 6만 원을 더 마련해야 한다.",
         boundary:
-          "현지 제도의 책임 주체·대상 품목·보고 기준은 관할별로 확인합니다.",
+          "책임을 지는 주체와 대상 품목, 보고 기준은 해당 지역의 제도에서 확인한다.",
       },
       {
         id: "circularity-displacement-boundary",
         sectionId: "limits",
         intuition:
-          "재생재료가 늘어도 전체 생산이 더 빨리 늘면 새 원료 사용도 늘 수 있습니다.",
+          "재생재료가 늘어도 전체 생산이 더 빨리 늘면 새 원료를 더 쓸 수 있다.",
         workedExample:
-          "새수요 100→120kg에회수 60kg이같으면새원료 40→60kg입니다.",
+          "재료 수요가 100→120kg으로 늘고 회수량이 60kg으로 같으면 새 원료는 40→60kg으로 늘어난다.",
         boundary:
-          "회수 톤수나 재활용 가능 표시만으로 전 과정 환경부하 감소를 보장하지 않습니다.",
+          "회수한 톤수나 재활용 가능 표시만 보고 전 과정에서 환경 부담이 줄었다고 단정할 수 없다.",
       },
     ],
     conceptStages: [
       {
         label: "수거량과 재료 회수 수율",
-        relation: "수거함에 들어간 80kg 모두가 새 재료가 되지는 않습니다.",
+        relation: "수거함에 들어간 80kg이 전부 다시 쓸 재료가 되지는 않는다.",
         concepts: ["collection-recovery-yield"],
       },
       {
         label: "폐기물 처리의 비용과 부담",
         relation:
-          "누가 돈을 내는지를 바꿔도 처리에 쓰는 자원이 사라지지 않습니다.",
+          "비용을 내는 사람이 바뀌어도 처리에 드는 자원은 그대로다.",
         concepts: ["waste-financing-responsibility"],
       },
       {
         label: "순환과 신규 원료 대체의 경계",
         relation:
-          "재생재료가 늘어도 전체 생산이 더 빨리 늘면 새 원료 사용도 늘 수 있습니다.",
+          "재생재료가 늘어도 전체 생산이 더 빨리 늘면 새 원료를 더 쓸 수 있다.",
         concepts: ["circularity-displacement-boundary"],
       },
     ],
@@ -234070,21 +234070,21 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "사용이 끝난 100kg 중 80kg을모아 75%를회수하면 실제 회수량은 얼마인가요?",
+          "사용을 마친 100kg 중 80kg을 모아 그중 75%를 회수하면 실제 회수량은 얼마일까?",
         answerChecklist: [
           "80×0.75=60kg",
-          "100kg대비 60%",
-          "수거율 80%와회수율 60%다름",
+          "100kg 대비 60%",
+          "수거율 80%와 실제 회수율 60%의 차이",
         ],
         sectionId: "mechanism",
         requiredConcepts: ["collection-recovery-yield"],
       },
       {
         level: "basic",
-        question: "처음 100kg의 행선지를 검산하세요.",
+        question: "처음 버린 100kg이 어디로 얼마나 갔는지 더해 보자.",
         answerChecklist: [
           "미수거 20kg",
-          "처리잔여 20kg",
+          "처리 잔여물 20kg",
           "회수 60kg",
           "100=20+20+60",
         ],
@@ -234094,27 +234094,27 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "수거 4만·처리 6만·잔여물 2만원에 판매 6만원이면 부족액은 얼마인가요?",
-        answerChecklist: ["총비용 12만원", "판매수입 6만원", "자금부족 6만원"],
+          "수거에 4만 원, 처리에 6만 원, 잔여물에 2만 원이 들 때 판매로 6만 원을 얻으면 얼마나 모자랄까?",
+        answerChecklist: ["총비용 12만 원", "판매 수입 6만 원", "부족한 자금 6만 원"],
         sectionId: "mechanism",
         requiredConcepts: ["waste-financing-responsibility"],
       },
       {
         level: "basic",
-        question: "생산자가 6만원을지원하면 처리비용이 0이된건가요?",
+        question: "생산자가 6만 원을 지원하면 처리 비용이 0이 될까?",
         answerChecklist: [
-          "비용 12만원은그대로",
-          "판매 6+지원 6으로재원충당",
-          "부담주체가이동",
+          "처리 비용 12만 원은 그대로",
+          "판매 6만 원과 지원 6만 원으로 재원 충당",
+          "부담 주체의 변화",
         ],
         sectionId: "comparison",
         requiredConcepts: ["waste-financing-responsibility"],
       },
       {
         level: "basic",
-        question: "재생재료 60kg이 항상 새 원료 60kg을대체하나요?",
+        question: "재생재료 60kg이 언제나 새 원료 60kg을 대신할 수 있을까?",
         answerChecklist: [
-          "같은품질·용도·수요에맞는지확인",
+          "같은 품질과 용도, 수요에 맞는지 확인",
           "실제 구매자가 새 원료를 덜 쓰는지 확인",
           "회수량만으로 일대일 대체를 단정할 수 없음",
         ],
@@ -234124,10 +234124,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "추출량 2060년 60% 증가라는 보고서를 확정된 미래로 읽으면 왜 틀리나요?",
+          "2060년에 추출량이 60% 늘 수 있다는 보고서를 확정된 미래로 읽으면 왜 틀릴까?",
         answerChecklist: [
-          "기준 2020년과시나리오조건있음",
-          "정책·수요·기술조건에따라달라짐",
+          "기준 연도 2020년과 시나리오의 조건",
+          "정책과 수요, 기술 조건에 따라 달라지는 전망",
         ],
         sectionId: "limits",
         requiredConcepts: ["circularity-displacement-boundary"],
@@ -234135,11 +234135,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "재생재료 kg 가격이 1000원에서 800원이 되면 부족액은 얼마인가요?",
+          "재생재료의 kg당 가격이 1000원에서 800원으로 내리면 부족액은 얼마일까?",
         answerChecklist: [
-          "판매 60×800=48000원",
-          "비용 120000원가정",
-          "부족 72000원",
+          "판매 수입 60×800=48000원",
+          "처리 비용 120000원 가정",
+          "부족액 72000원",
         ],
         sectionId: "mechanism",
         requiredConcepts: ["waste-financing-responsibility"],
@@ -234147,11 +234147,11 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "회수 60kg을 모두 쓸 수 있고 새 제품 수요가 100→120kg이면 새 원료 필요량은 어떻게 되나요?",
+          "회수한 60kg을 모두 쓸 수 있고 새 제품 수요가 100→120kg으로 늘면 새 원료 필요량은 어떻게 달라질까?",
         answerChecklist: [
           "40→60kg",
           "회수량이 같아도 총수요 증가로 신규 투입 증가",
-          "품질·대체 1대 1가정",
+          "품질이 같고 1대 1로 대체한다는 가정",
         ],
         sectionId: "limits",
         requiredConcepts: [
@@ -234162,10 +234162,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "발생량 100→80kg, 수거율 80%·처리 수율 75%가 같을 때 회수량 감소를 실패라고 할 수 있나요?",
+          "발생량이 100→80kg으로 줄고 수거율 80%와 처리 수율 75%가 같다면 회수량 감소를 실패로 볼 수 있을까?",
         answerChecklist: [
           "회수 80×0.8×0.75=48kg",
-          "발생량 20kg감소",
+          "폐기물 발생량이 20kg 감소",
           "회수 톤수만으로 예방 효과를 판정할 수 없음",
         ],
         sectionId: "limits",
@@ -234176,12 +234176,12 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "포장재를 바꿀 때 환경 효과 비교의 경계를 설계하세요.",
+        question: "포장재를 바꿀 때 환경에 미치는 영향을 어디까지 비교해야 할까?",
         answerChecklist: [
-          "동일한보호/운송서비스",
-          "제조·세척·운송·사용횟수·처리",
-          "온실가스·물·유해성·노동조건별도",
-          "실제자료필요",
+          "같은 보호 기능과 운송 서비스",
+          "제조·세척·운송·사용 횟수·처리",
+          "온실가스·물 사용·유해성·노동 조건을 별도로 확인",
+          "실제 자료 필요",
         ],
         sectionId: "limits",
         requiredConcepts: ["circularity-displacement-boundary"],

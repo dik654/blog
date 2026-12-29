@@ -2090,9 +2090,9 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "infrastructure/climate-risk-and-exposure": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-04",
-    "rationale": "홍수·폭염 등 위험을 평가할 때는 자연 현상의 강도, 노출된 사람과 자산, 취약성과 대응 능력을 분리해야 손실과 투자 판단이 가능합니다.",
-    "sharedGate": "동일한 홍수가 난 두 지역을 가정합니다. A에는 자산가치 100이 놓여 있고 10%가 손상돼 손실은 10입니다. B에는 자산 300이 있고 20%가 손상돼 손실은 60입니다. 모두 설명용 값이며 단위는 같은 금액 단위입니다(가정). 이 사례를 4절에서 재사용하고 5·6절 원문에 적용했는지 확인합니다."
+    "reviewedAt": "2026-12-29",
+    "rationale": "같은 홍수를 겪은 두 지역의 손실을 자산 규모와 피해 비율로 나누어 계산한다. 지역 B에서 방재로 손실을 줄였을 때와 보험으로 손실을 나눠 부담했을 때를 구분한다.",
+    "sharedGate": "지역 B의 손실 60과 보험금 40, 남은 부담 20의 관계를 확인한다. 한 번의 홍수로 잃은 금액과 발생 확률을 반영한 연간 기대 손실도 구별한다."
   },
   "institutions/public-budget-and-taxes": {
     "action": "keep",
@@ -2125,7 +2125,7 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "institutions/population-migration-and-care": {"action": "keep", "status": "reviewed", "reviewedAt": "2026-12-28", "rationale": "가구의 이주 전후에 달라지는 수입과 돌봄 시간을 비교한다. 같은 장소에 사는 사람 수를 셀 때와 한 가구의 일정을 따질 때 쓰는 단위를 구별한다.", "sharedGate": "인구 변화는 연간 인원으로 기록하고 가구가 부담하는 시간과 비용을 하루 기준으로 맞춰 순소득 변화를 계산한다."},
   "institutions/culture-norms-and-coordination": {"action": "keep", "status": "reviewed", "reviewedAt": "2026-12-28", "rationale": "마을의 청소비를 여러 가게가 나눠 내는 상황에서 한 곳이 빠졌을 때 남은 금액을 구한다. 사정을 듣고 함께 정한 절차를 적용하는 경우도 같은 비용표에서 확인한다.", "sharedGate": "16만 원을 마련한 경우와 2만 원이 모자란 경우를 비교하고 납부 여부만으로 알 수 없는 사정을 구분한다."},
   "institutions/evidence-measurement-and-causality": {"action": "keep", "status": "reviewed", "reviewedAt": "2026-12-28", "rationale": "두 집단의 전력 사용량을 같은 단위로 기록하고 각 집단의 변화량을 구한다. 정책을 시행하지 않았을 때의 추세를 어떻게 가정하는지도 표시한다.", "sharedGate": "사용량과 감소량으로 각각 구한 차이의 부호를 비교하고 두 집단의 원래 추세가 달랐다면 해석이 어떻게 바뀔지 짚는다."},
-  "infrastructure/materials-waste-and-circularity": {"action": "keep", "status": "reviewed", "reviewedAt": "2026-10-04", "rationale": "수거율과 실제 회수량, 처리비용과 재원 이전, 재생재료와 새 원료 대체를 구분해야 순환의 효과를 계산할 수 있습니다.", "sharedGate": "(가정) 발생 100kg·수거 80kg·수율 75%·회수 60kg, 처리총비용 12만원·판매수입 6만원의 숫자와 전제를 본문·그림·문제에서 함께 확인합니다."},
+  "infrastructure/materials-waste-and-circularity": {"action": "keep", "status": "reviewed", "reviewedAt": "2026-12-29", "rationale": "폐기물 100kg 가운데 수거한 80kg과 재료로 회수한 60kg을 구별한다. 재료를 되팔아 번 돈으로 처리 비용을 얼마나 충당했는지도 같은 예로 계산한다.", "sharedGate": "수거량에 수율 75%를 곱해 회수량을 검산하고 판매 수입 6만 원을 총처리비 12만 원에서 뺀다. 회수한 재료가 새 원료를 얼마나 대체했는지 판단하려면 어떤 정보가 더 필요한지 설명한다."},
   "gpu/amd-gpu-execution-and-hip": {
     "action": "keep",
     "status": "implemented",
@@ -6169,7 +6169,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "infrastructure/housing-land-and-supply": "7cc0ddf252c5aec3",
   "infrastructure/food-chain-and-prices": "ab27f0fbb04526bc",
   "infrastructure/electricity-grid-and-power": "b3086eba985f9347",
-  "infrastructure/climate-risk-and-exposure": "cb8e6bc9f01d73f0",
+  "infrastructure/climate-risk-and-exposure": "725cd4e74bcd5e51",
   "business/business-model-cashflow": "376315805a2ba3d0",
   "business/franchise-incentives": "53ea42903ba15aa6",
   "business/shop-fitout-and-opening": "21a0df05c31201c0",
@@ -6446,7 +6446,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
 "gpu/amd-gpu-execution-and-hip":"1dd12b26e94096b8",
 "gpu/gpu-memory-hierarchy-and-roofline":"e3714b6cf5c32627",
 "gpu/hbm-stack-and-memory-requests":"080612cf61eb9503",
-"infrastructure/materials-waste-and-circularity":"8a6be72c9a032cb5",
+"infrastructure/materials-waste-and-circularity":"cbcffe9453a3958e",
 "institutions/culture-norms-and-coordination":"430229c24502a17b",
 "institutions/evidence-measurement-and-causality":"22492036b72ef779",
 "institutions/population-migration-and-care":"c0ade862b6955db3",

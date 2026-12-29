@@ -35330,9 +35330,9 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
   "housing-residual-land": {"id": "housing-residual-land", "kind": "concept", "domain": "economics", "label": "주택 토지 잔여가치", "definition": "주택 판매 또는 임대 가치에서 공사·금융·허가 비용과 정상 이익을 빼고 토지에 쓸 수 있는 금액이다.", "canonicalHref": "/economics/infrastructure/housing-land-and-supply#names"},
   "housing-permit-lag": {"id": "housing-permit-lag", "kind": "concept", "domain": "economics", "label": "주택 공급의 허가 시간", "definition": "수요가 변한 뒤 토지 권리 확인과 인허가, 기반 시설 준비와 공사를 거쳐 새집에 입주하기까지 걸리는 시간이다.", "canonicalHref": "/economics/infrastructure/housing-land-and-supply#names"},
   "housing-affordability-distribution": {"id": "housing-affordability-distribution", "kind": "concept", "domain": "economics", "label": "주거비 부담의 분배", "definition": "매매가와 월세, 교통비와 이주 비용을 가구별 소득과 권리에 비춰 살피는 기준이다.", "canonicalHref": "/economics/infrastructure/housing-land-and-supply#limits"},
-  "climate-risk-components": {"id": "climate-risk-components", "kind": "concept", "domain": "economics", "label": "기후 위험의 세 요소", "definition": "손실을 일으킬 수 있는 자연적·인위적 물리 사건이나 추세의 가능성인 위해(hazard), 그곳에 있는 사람·자산의 노출, 피해 민감성과 대응·적응 능력의 부족을 담는 취약성을 나누는 틀입니다(IPCC AR6 WGII 용어집).", "canonicalHref": "/economics/infrastructure/climate-risk-and-exposure#names"},
-  "climate-financial-transmission": {"id": "climate-financial-transmission", "kind": "concept", "domain": "economics", "label": "기후 손실의 금융 전달", "definition": "재난 손실과 보험 조건 변화가 담보·대출·지방 재정에 전달되는 경로입니다.", "canonicalHref": "/economics/infrastructure/climate-risk-and-exposure#mechanism"},
-  "climate-history-boundary": {"id": "climate-history-boundary", "kind": "concept", "domain": "economics", "label": "과거 재난 자료의 한계", "definition": "토지 이용과 기후·방재 상태가 바뀌면 과거 평균 피해로 미래 위험을 확정할 수 없다는 기준입니다.", "canonicalHref": "/economics/infrastructure/climate-risk-and-exposure#limits"},
+  "climate-risk-components": {"id": "climate-risk-components", "kind": "concept", "domain": "economics", "label": "기후 위험의 세 요소", "definition": "위해(hazard)는 손실을 일으킬 수 있는 자연적·인위적 물리 사건이나 추세가 나타날 가능성이다. 그곳에 있는 사람과 자산의 노출, 피해에 대한 민감성과 대응·적응 능력의 부족을 포괄하는 취약성을 위해와 구분한다(IPCC AR6 WGII 용어집).", "canonicalHref": "/economics/infrastructure/climate-risk-and-exposure#names"},
+  "climate-financial-transmission": {"id": "climate-financial-transmission", "kind": "concept", "domain": "economics", "label": "기후 손실의 금융 전달", "definition": "재난으로 입은 손실과 달라진 보험 조건이 담보와 대출, 지방 재정에 영향을 미치는 경로다.", "canonicalHref": "/economics/infrastructure/climate-risk-and-exposure#mechanism"},
+  "climate-history-boundary": {"id": "climate-history-boundary", "kind": "concept", "domain": "economics", "label": "과거 재난 자료의 한계", "definition": "토지 이용과 기후, 방재 여건이 달라지면 과거의 평균 피해만으로 미래 위험을 확정할 수 없다.", "canonicalHref": "/economics/infrastructure/climate-risk-and-exposure#limits"},
   "public-budget-flow": {"id": "public-budget-flow", "kind": "concept", "domain": "economics", "label": "공공 예산의 자금 흐름", "definition": "정부가 세금과 차입으로 마련한 돈을 서비스와 투자, 이자에 지출하기까지 누가 결정을 내리고 현금은 어디로 가는지 살핀다.", "canonicalHref": "/economics/institutions/public-budget-and-taxes#mechanism"},
   "tax-incidence-public-benefit": {"id": "tax-incidence-public-benefit", "kind": "concept", "domain": "economics", "label": "조세 부담과 공공 편익", "definition": "법에 따라 세금을 내는 사람과 그 세금을 실제로 부담하는 사람, 서비스를 받는 사람이 다를 수 있어 나눠 기록한다.", "canonicalHref": "/economics/institutions/public-budget-and-taxes#comparison"},
   "fiscal-capacity-boundary": {"id": "fiscal-capacity-boundary", "kind": "concept", "domain": "economics", "label": "재정 여력의 경계", "definition": "적자 규모와 함께 이자와 성장, 만기, 통화와 세입을 마련할 능력을 살펴 빚을 제때 갚을 수 있는지 판단한다.", "canonicalHref": "/economics/institutions/public-budget-and-taxes#limits"},
@@ -35465,7 +35465,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "수거량과 재료 회수 수율",
     definition:
-      "버려진 양 가운데 모은 양과 그중 다시 쓸 수 있는 재료가 된 양을 각각의 분모로 계산하는 기준입니다.",
+      "버린 양 가운데 모은 양의 비율과 모은 양 가운데 다시 쓸 재료가 된 비율을 각각 구할 때 분모를 정하는 기준이다.",
     canonicalHref:
       "/economics/infrastructure/materials-waste-and-circularity#mechanism",
   },
@@ -35475,7 +35475,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "폐기물 처리의 비용과 부담",
     definition:
-      "수거·선별·재처리·잔여물 처리의 실물 비용과 판매수입·요금·생산자 부담 등 재원을 구분하는 장부입니다.",
+      "수거와 선별, 재처리와 잔여물 처리에 투입한 자원의 비용을 판매 수입과 요금, 생산자 부담금 등 재원과 구분하는 장부다.",
     canonicalHref:
       "/economics/infrastructure/materials-waste-and-circularity#comparison",
   },
@@ -35485,7 +35485,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "순환과 신규 원료 대체의 경계",
     definition:
-      "회수 재료가 같은 기능과 품질의 새 원료를 얼마나 실제로 대신했는지 전체 수요와 함께 검증하는 조건입니다.",
+      "전체 수요를 함께 살펴 회수한 재료가 실제로 같은 기능과 품질의 새 원료를 얼마나 대신했는지 확인하는 기준이다.",
     canonicalHref:
       "/economics/infrastructure/materials-waste-and-circularity#limits",
   },
@@ -92255,8 +92255,8 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   {"to": "transport-benefit-boundary", "relation": "produces", "reason": "교통이 편리해진 이익이 임대료에 반영됐다면 시간 절약의 가치와 임대료 상승분을 더하기 전에 겹치는 몫을 살핀다.", "from": "transit-land-rent-shift"},
   {"to": "housing-permit-lag", "relation": "produces", "reason": "사업자가 토지에 쓸 수 있는 금액을 계산하면 인허가와 공사가 늦어질 때 그 금액이 얼마나 달라지는지도 따져 볼 수 있다.", "from": "housing-residual-land"},
   {"to": "housing-affordability-distribution", "relation": "produces", "reason": "허가를 받은 집에 실제로 입주할 수 있는 시점과 그때까지 가구별로 얼마를 부담해야 하는지를 함께 살핀다.", "from": "housing-permit-lag"},
-  {"to": "climate-financial-transmission", "relation": "produces", "reason": "기후 위험의 세 요소의 결과를 확인해야 기후 손실의 금융 전달이 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "climate-risk-components"},
-  {"to": "climate-history-boundary", "relation": "produces", "reason": "기후 손실의 금융 전달의 결과를 확인해야 과거 재난 자료의 한계가 어디서 생기는지 같은 사례로 추적할 수 있습니다.", "from": "climate-financial-transmission"},
+  {"to": "climate-financial-transmission", "relation": "produces", "reason": "홍수에 노출된 자산과 손상 비율을 알면 손실을 계산할 수 있다. 그 손실을 누가 나눠 내는지 살피면 보험과 대출에 어떻게 영향을 미치는지 알 수 있다.", "from": "climate-risk-components"},
+  {"to": "climate-history-boundary", "relation": "produces", "reason": "보험과 대출에 영향을 준 손실은 한 번의 홍수에서 생긴 값이다. 앞으로도 같은 손실이 날지 따지려면 과거와 달라진 조건을 살펴야 한다.", "from": "climate-financial-transmission"},
   {"to": "tax-incidence-public-benefit", "relation": "produces", "reason": "세금을 걷고 정부가 어디에 썼는지 알면 세금을 부담한 쪽과 공공서비스의 혜택을 받은 쪽을 나눠 볼 수 있다.", "from": "public-budget-flow"},
   {"to": "fiscal-capacity-boundary", "relation": "produces", "reason": "세금을 누가 부담하고 공공서비스가 누구에게 돌아가는지 확인한 뒤 그 지출과 갚을 빚을 계속 감당할 수 있을지 따져 본다.", "from": "tax-incidence-public-benefit"},
   {"to": "education-signal", "relation": "produces", "reason": "배운 뒤 실제 능력이 얼마나 달라졌는지 알면 자격이 고용주에게 능력을 알리는 신호로 작용한 효과도 따로 살펴볼 수 있다.", "from": "education-human-capital"},
@@ -92364,14 +92364,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "collection-recovery-yield",
     to: "waste-financing-responsibility",
     relation: "extends",
-    reason: "누가 돈을 내는지를 바꿔도 처리에 쓰는 자원이 사라지지 않습니다.",
+    reason: "비용을 내는 사람이 바뀌어도 처리에 드는 자원은 그대로다.",
   },
   {
     from: "waste-financing-responsibility",
     to: "circularity-displacement-boundary",
     relation: "extends",
     reason:
-      "재생재료가 늘어도 전체 생산이 더 빨리 늘면 새 원료 사용도 늘 수 있습니다.",
+      "재생재료가 늘어도 전체 생산이 더 빨리 늘면 새 원료를 더 쓸 수 있다.",
   },
   {
     from: "collection-recovery-yield",

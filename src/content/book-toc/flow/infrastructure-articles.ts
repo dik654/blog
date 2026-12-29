@@ -71,4 +71,32 @@ export const INFRASTRUCTURE_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEnt
       { target: "limits" },
     ],
   },
+  "materials-waste-and-circularity": {
+    scenes: [
+      { target: "overview" },
+      { target: "black-box" },
+      { target: "case" },
+      { target: "picture" },
+      { target: "need" },
+      { target: "names" },
+      { target: "mechanism" },
+      { target: "source" },
+      { target: "comparison" },
+      { target: "limits" },
+    ],
+  },
+  "climate-risk-and-exposure": {
+    scenes: [
+      { target: "overview" },
+      { target: "black-box" },
+      { target: "case" },
+      { target: "picture" },
+      { target: "need" },
+      { target: "names" },
+      { target: "mechanism" },
+      { target: "source" },
+      { target: "comparison" },
+      { target: "limits" },
+    ],
+  },
 };

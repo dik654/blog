@@ -20,7 +20,7 @@ const SCENES = [
     price: "−",
     revenueText: "−",
     gapText: "−",
-    note: "수거 4만원, 선별·재처리 6만원, 잔여물 처리 2만원을 이어 붙이면 12만원입니다. 특정 국가나 재료의 실제 단가가 아닙니다.",
+    note: "수거 4만 원, 선별·재처리 6만 원, 잔여물 처리 2만 원을 더하면 12만 원이다. 특정 국가나 재료의 실제 단가를 나타낸 값은 아니다.",
   },
   {
     label: "kg당 1000원에 팔면",
@@ -29,7 +29,7 @@ const SCENES = [
     price: "1000원",
     revenueText: "6만원",
     gapText: "6만원",
-    note: "60kg을 kg당 1000원에 팔면 6만원입니다. 나머지 6만원을 요금·생산자 부담·세금 등 누가 채울지 정하지 않으면 운영이 계속되기 어렵습니다.",
+    note: "60kg을 kg당 1000원에 팔면 6만 원을 받는다. 나머지 6만 원을 요금과 생산자 부담금, 세금 등으로 누가 채울지 정하지 않으면 운영을 이어 가기 어렵다.",
   },
   {
     label: "(가정) kg당 800원으로 내리면",
@@ -38,7 +38,7 @@ const SCENES = [
     price: "800원",
     revenueText: "4만 8000원",
     gapText: "7만 2000원",
-    note: "회수량은 그대로 60kg인데 가격만 바뀌어 수입이 4만 8000원, 부족액이 7만 2000원이 됩니다. 물질이 같아도 재무 결과는 바뀝니다.",
+    note: "회수량은 같은 60kg이어도 가격이 바뀌면 판매 수입은 4만 8000원, 부족액은 7만 2000원이다. 재료의 양이 같아도 돈이 얼마나 모자란지는 달라진다.",
   },
 ] as const;
 
@@ -48,8 +48,8 @@ export default function FundingGapViz() {
   return (
     <SceneShell
       eyebrow="처리비와 판매수입"
-      title="같은 60kg을 회수해도 부족한 돈은 가격에 따라 달라집니다"
-      description="두 막대의 전체 길이가 처리비 12만원입니다. 금액은 모두 설명용 가정입니다."
+      title="같은 60kg을 회수해도 판매가격에 따라 부족한 돈이 달라진다"
+      description="두 막대의 전체 길이는 처리비 12만 원을 나타낸다. 금액은 설명을 위해 가정했다."
       ariaLabel="처리비 12만원과 판매수입, 부족액의 비교"
       scenes={SCENES}
       render={(active) => {
@@ -70,7 +70,7 @@ export default function FundingGapViz() {
             </div>
 
             <p className="mt-4 text-xs font-bold">메우는 돈(만원): 판매수입 · 재원 없는 부족액</p>
-            <div className="mt-1.5 flex h-9 w-full overflow-hidden rounded-sm border border-border" role="img" aria-label={scene.revenue === null ? "판매수입을 아직 놓지 않았습니다" : `판매수입 ${scene.revenueText}, 부족 ${scene.gapText}`}>
+            <div className="mt-1.5 flex h-9 w-full overflow-hidden rounded-sm border border-border" role="img" aria-label={scene.revenue === null ? "판매 수입을 반영하기 전" : `판매수입 ${scene.revenueText}, 부족 ${scene.gapText}`}>
               {scene.revenue !== null && (
                 <>
                   <div className="flex items-center justify-center font-mono text-xs font-bold text-white transition-[width] duration-300 motion-reduce:transition-none" style={{ width: pct(scene.revenue), backgroundColor: "#15803d" }}>

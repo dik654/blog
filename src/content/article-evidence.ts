@@ -17667,19 +17667,19 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 문서",
       label: "OECD · Global Plastics Outlook, Box6.4·Figure6.4",
       href: "https://www.oecd.org/en/publications/global-plastics-outlook_de747aef-en/full-report/component-11.html",
-      note: "Figure6.4는 물리적 물질 이동과 돈의 흐름을 다른 화살표로 구분합니다.100kg 계산은 본문 가정입니다.",
+      note: "Figure 6.4에서는 물질과 돈의 흐름을 서로 다른 화살표로 구분한다. 100kg 계산은 본문에서 가정한 사례다.",
     },
     {
       kind: "공식 문서",
       label: "OECD · Extended Producer Responsibility, Abstract (2024)",
       href: "https://www.oecd.org/en/publications/extended-producer-responsibility_67587b0b-en.html",
-      note: "제품 사용 후 단계까지 생산자 책임을 확장하는 정책 원리. 품목·부담방식·법적의무는 관할마다 다릅니다.",
+      note: "제품 사용 뒤까지 생산자의 책임을 넓히는 정책 원리다. 품목과 부담 방식, 법적 의무는 관할마다 다르다.",
     },
     {
       kind: "공식 문서",
       label: "UNEP·IRP · Global Resources Outlook2024",
       href: "https://www.unep.org/resources/Global-Resource-Outlook-2024",
-      note: "2020년 대비 2060년 추출량 증가를 조건부 전망으로 읽습니다. 보고서와 방법론의 범위를 확인하며 사례의 60%회수율과 섞지 않습니다.",
+      note: "2020년과 비교한 2060년의 추출량 증가는 조건부 전망이다. 보고서와 방법론의 범위를 확인하고 사례의 회수율 60%와 구분한다.",
     },
     {
       kind: "공식 문서",

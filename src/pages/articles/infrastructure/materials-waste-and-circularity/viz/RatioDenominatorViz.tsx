@@ -11,21 +11,21 @@ const SCENES = [
     summary: "80 ÷ 100 = 80%",
     numerator: 80,
     denominator: 100,
-    note: "발생한 100kg 전체가 분모이고 모은 80kg이 분자입니다. 그중 얼마가 재료가 됐는지는 이 숫자로 알 수 없습니다.",
+    note: "발생한 100kg 전체가 분모이고 모은 80kg이 분자다. 이 비율만으로는 얼마나 다시 쓸 재료가 됐는지 알 수 없다.",
   },
   {
     label: "처리 수율",
     summary: "60 ÷ 80 = 75%",
     numerator: 60,
     denominator: 80,
-    note: "분모가 수거한 80kg으로 좁아집니다. 미수거 20kg은 계산 밖이고, 재료가 된 60kg만 분자에 남습니다.",
+    note: "분모가 수거한 80kg으로 좁아진다. 수거하지 못한 20kg은 계산에서 빠지고 재료가 된 60kg이 분자다.",
   },
   {
     label: "실제 재료 회수 비율",
     summary: "60 ÷ 100 = 60%",
     numerator: 60,
     denominator: 100,
-    note: "분자는 앞 장면과 같은 60kg인데 분모가 처음 100kg이면 60%입니다. 분모를 생략하면 다른 성과로 읽게 됩니다.",
+    note: "분자는 앞 장면처럼 60kg이지만 분모를 처음 100kg으로 놓으면 60%다. 분모를 쓰지 않으면 두 성과를 혼동하기 쉽다.",
   },
 ] as const;
 
@@ -50,9 +50,9 @@ export default function RatioDenominatorViz() {
   return (
     <SceneShell
       eyebrow="세 비율의 분모"
-      title="같은 100kg에서 분모를 바꾸면 세 숫자가 나옵니다"
-      description="칸 하나가 1kg, 전체가 사용이 끝난 포장재 100kg입니다(가정)."
-      note="계산 밖 칸의 물질이 없어지는 것은 아닙니다. 미수거 20kg과 처리 잔여 20kg의 행선지는 따로 확인합니다."
+      title="같은 100kg에서 계산한 세 비율은 무엇을 분모로 쓸까?"
+      description="한 칸이 1kg이다. 칸 전체는 사용이 끝난 포장재 100kg이다(가정)."
+      note="계산에서 빠진 물질도 어딘가에 남아 있다. 수거하지 못한 20kg과 처리 잔여물 20kg의 행선지는 따로 확인한다."
       ariaLabel="100칸 격자에서 수거율, 처리 수율, 실제 재료 회수 비율의 분자와 분모"
       scenes={SCENES}
       render={(active) => {

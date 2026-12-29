@@ -5,9 +5,9 @@ import SceneShell from "./SceneShell";
  * 세 요소의 상호작용 → 위험. 대응이 세 요소를 조정한다. 대응에서도 위험이 생길 수 있다.
  */
 const SCENES = [
-  { label: "세 요소의 상호작용", summary: "사례: 홍수 같음, 손실 10과 60", respond: false, backfire: false, note: "사례의 A와 B는 홍수를 같게 놓고도 노출과 손상 비율 때문에 10과 60이 달라졌습니다. 이 해석이 세 요소가 상호작용한다는 틀에 해당합니다. 사례의 곱셈은 이해를 위한 조건부 회계 예시이고 IPCC가 제시한 보편 피해 함수가 아닙니다." },
-  { label: "대응이 세 요소를 조정합니다", summary: "방재 20→10%, 보험 40 지급", respond: true, backfire: false, note: "그림 1.4의 캡션은 세 요소가 대응(responses)에 의해 형성된다고 덧붙이고, 그림 1.5는 대응이 위해·취약성·노출 각각을 조정하는 역할을 새 강조점으로 둡니다. 4절의 방재와 보험 지급이 그런 대응의 예입니다." },
-  { label: "대응에서도 위험이 생길 수 있습니다", summary: "줄이기만 하는 장치가 아님", respond: true, backfire: true, note: "IPCC 용어집은 기후 변화에 대한 사람의 대응에서도 위험이 생길 수 있다고 적습니다. 그래서 대응을 위험을 줄이기만 하는 장치로 볼 수 없습니다." },
+  { label: "세 요소의 상호작용", summary: "사례: 홍수 같음, 손실 10과 60", respond: false, backfire: false, note: "A와 B는 같은 홍수를 겪고도 노출과 손상 비율이 달라 10과 60을 각각 잃었다. 세 요소가 서로 작용한다는 설명과 연결된다. 이 곱셈은 특정 홍수를 가정한 계산이다. IPCC가 모든 피해에 적용하라고 제시한 함수는 아니다." },
+  { label: "대응이 세 요소에 영향을 준다", summary: "방재 20→10%, 보험 40 지급", respond: true, backfire: false, note: "그림 1.4의 설명에 따르면 대응(responses)에 따라 세 요소가 달라진다. 그림 1.5는 대응이 위해와 취약성, 노출 각각에 미치는 영향을 새롭게 강조한다. 4절에서 방재를 하거나 보험금을 지급한 일이 이런 대응의 예다." },
+  { label: "대응에서도 위험이 생길 수 있다", summary: "줄이기만 하는 장치가 아님", respond: true, backfire: true, note: "IPCC 용어집은 기후 변화에 대한 사람의 대응에서도 위험이 생길 수 있다고 설명한다. 대응이 언제나 위험을 줄인다고 할 수는 없다." },
 ] as const;
 
 const INK = "#475569";
@@ -26,8 +26,8 @@ export default function RiskFrameViz() {
   return (
     <SceneShell
       eyebrow="IPCC의 틀과 사례"
-      title="위험은 세 요소의 곱셈표가 아니라 상호작용입니다"
-      description="글의 설명을 간추린 도식이며 IPCC 그림을 그대로 옮긴 것이 아닙니다. 상자 안의 값은 이 글 사례가 단순화한 가정값입니다."
+      title="위험을 이해하려면 세 요소가 어떻게 맞물리는지 살핀다"
+      description="IPCC 그림을 그대로 옮기지 않고 본문 설명을 간추려 그렸다. 상자 안의 값은 사례를 단순화해 가정한 수치다."
       ariaLabel="위해, 노출, 취약성과 대응, 위험의 관계"
       scenes={SCENES}
       render={(active) => {
