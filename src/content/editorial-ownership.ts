@@ -12415,65 +12415,65 @@ export const EDITORIAL_BOUNDARIES = {
   },
   "tee-memory": {
     title:
-      "TEE private/shared page·memory confidentiality/integrity 글이 소유하는 범위",
+      "전용 메모리와 공유 메모리의 보호 범위",
     owns: [
-      "Private/shared page copy·validation lifecycle",
-      "Address-tweaked encryption의 제한된 직관",
-      "Integrity·ownership·freshness와 platform별 보호 단위·release gate",
+      "공유 버퍼에서 전용 버퍼로 자료를 복사하고 검증하는 순서",
+      "주소별 조정값을 쓰는 암호화 모형과 그 한계",
+      "무결성과 소유권, 최신성을 확인하는 방법과 플랫폼별 보호 단위, 배포 기준",
     ],
     reuses: [
       {
-        label: "Security property와 threat model",
+        label: "하드웨어가 보호할 대상과 위협의 범위",
         href: "/cs/tee/hw-security#threat-properties",
       },
-      { label: "TCB component closure", href: "/cs/tee/tee-tcb#tcb-closure" },
+      { label: "제대로 작동해야 하는 구성 요소를 정하는 기준", href: "/cs/tee/tee-tcb#tcb-closure" },
     ],
     evidence: [
       {
         kind: "primary-source",
-        rule: "SEV-SNP field·state 주장은 AMD ABI 1.58에, TDX 주장은 선택한 Intel official revision에 한정한다.",
+        rule: "SEV-SNP의 항목과 상태는 AMD ABI 1.58판과 1.59판을 구분해 읽는다. TDX의 동작은 선택한 버전의 Intel 공식 문서를 기준으로 삼는다.",
       },
       {
         kind: "project-claim",
-        rule: "단순화 XEX 식을 모든 vendor의 실제 algorithm·integrity structure로 확대하지 않는다.",
+        rule: "단순화한 XEX 식은 모든 제조사의 실제 알고리즘이나 무결성 확인 방식을 나타내지 않는다.",
       },
       {
         kind: "project-measurement",
-        rule: "Malicious shared input·page flip·conversion crash·counter replay에서 unauthorized private commit을 검사한다.",
+        rule: "잘못된 공유 입력, 페이지 변경, 전환 중단, 순번 중복이 있을 때 허가 없이 전용 상태가 바뀌는지 확인한다.",
       },
     ],
   },
   "tee-attestation": {
     title:
-      "RATS roles·freshness·vendor appraisal·secret release 글이 소유하는 범위",
+      "원격 증명과 급여 키 지급 조건",
     owns: [
-      "Attester·Verifier·Relying Party와 evidence artifact 구분",
-      "Nonce freshness와 workload/channel binding",
-      "Vendor report normalization·collateral·policy release gate",
+      "증명자와 검증자, 결과를 사용하는 주체가 주고받는 자료",
+      "일회용 값으로 이번 요청을 확인하고 실제 수신자를 대조하는 절차",
+      "제조사별 보고서와 보조 자료의 공통 평가 기준, 정책 변경 전 시험",
     ],
     reuses: [
       {
-        label: "Hardware threat/property boundary",
+        label: "하드웨어로 막을 수 있는 위협의 범위",
         href: "/cs/tee/hw-security#threat-properties",
       },
       {
-        label: "TCB·reference-value appraisal",
+        label: "신뢰 컴퓨팅 기반(TCB)과 기준값을 대조하는 방법",
         href: "/cs/tee/tee-tcb#pcr-log-appraisal",
       },
-      { label: "TEE memory protection boundary", href: "/cs/tee/tee-memory" },
+      { label: "급여 자료를 처리하는 메모리의 보호 범위", href: "/cs/tee/tee-memory" },
     ],
     evidence: [
       {
         kind: "standard",
-        rule: "Role·artifact·freshness vocabulary는 RFC 9334 범위이며 특정 wire protocol을 주장하지 않는다.",
+        rule: "세 역할과 자료, 최신성은 RFC 9334의 용어로 설명한다. 특정 전송 규약을 전제로 하지 않는다.",
       },
       {
         kind: "primary-source",
-        rule: "SNP report field 주장은 AMD ABI 1.58에 한정하고 타 vendor semantics로 일반화하지 않는다.",
+        rule: "SNP 보고서 항목은 AMD ABI 1.58판과 1.59판의 적용 범위를 구분한다. 다른 제조사의 보고서에는 해당 제조사의 규격을 적용한다.",
       },
       {
         kind: "project-measurement",
-        rule: "Bad signature·replay·altered measurement·old TCB·debug·expired collateral·unknown field에서 false accept 0을 hard gate로 둔다.",
+        rule: "서명 오류, 재사용, 측정값 불일치, 오래된 TCB, 디버그 설정, 보조 자료 만료, 알 수 없는 항목을 시험한다. 잘못 허용한 사례가 0건이어야 한다.",
       },
     ],
   },

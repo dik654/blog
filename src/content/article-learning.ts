@@ -131722,26 +131722,26 @@ export const ARTICLE_LEARNING: Readonly<
   "tee/tee-memory": {
     entryLevel: true,
     entryNote:
-      "Page·cache·memory controller를 안다고 가정하지 않고 shared network buffer를 private payroll state로 복사하는 사례에서 시작합니다.",
+      "급여 계산에 쓸 자료가 공유 버퍼에서 전용 메모리로 들어가는 과정을 따라간다. 메모리의 관리 단위인 페이지와 CPU의 캐시, 메모리 제어기의 역할을 이 사례로 살핀다.",
     coreIdea:
-      "TEE memory security는 private/shared page lifecycle, address-tweaked confidentiality, integrity·ownership·freshness를 나눠 검증하고 I/O·crash·replay까지 release gate에 넣는 일입니다.",
+      "전용 페이지와 공유 페이지를 처음 배정할 때부터 회수할 때까지 추적한다. 주소에 따른 암호화와 별도로 무결성, 소유권, 최신성을 확인한다. 입출력 오류와 중단 후 복구, 이전 요청의 중복 처리도 배포 전에 시험한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "tee-private-shared-memory-boundary",
-        role: "Private와 shared I/O page 경계를 정의합니다.",
+        role: "전용 페이지와 입출력용 공유 페이지의 접근 권한을 구분한다.",
       },
       {
         id: "address-tweaked-memory-encryption",
-        role: "주소 기반 tweak의 confidentiality 직관을 제공합니다.",
+        role: "같은 평문을 다른 주소에 쓸 때 주소별 조정값이 기밀성에 어떻게 기여하는지 살핀다.",
       },
       {
         id: "tee-memory-integrity-replay-boundary",
-        role: "Integrity·ownership·freshness를 encryption과 분리합니다.",
+        role: "무결성과 소유권, 최신성을 암호화와 별도로 확인한다.",
       },
       {
         id: "tee-memory-release-gate",
-        role: "Page failure와 rollback을 검증합니다.",
+        role: "페이지 전환이 멈췄을 때의 복구 절차와 이전 구성으로 되돌릴 조건을 확인한다.",
       },
     ],
     conceptExplanations: [
@@ -131749,61 +131749,61 @@ export const ARTICLE_LEARNING: Readonly<
         id: "tee-private-shared-memory-boundary",
         sectionId: "private-shared",
         intuition:
-          "금고 안 문서와 배송 기사에게 건네는 봉투를 다른 신뢰 수준으로 다룹니다.",
+          "금고 안에 둔 문서와 배송 기사에게 건넨 봉투는 열어 볼 수 있는 사람이 다르다.",
         workedExample:
-          "Shared packet의 length·offset·counter를 검사한 뒤 private buffer로 복사합니다.",
+          "공유 패킷에서 복사하려는 구간이 버퍼에 들어가는지 먼저 확인한다. 전용 버퍼로 복사한 뒤 그 복사본에서 길이와 시작 위치, 순번을 검사한다.",
         boundary:
-          "Shared pointer와 host metadata는 TEE 안에서 읽혀도 trusted가 아닙니다.",
+          "TEE 안에서 읽더라도 공유 영역의 포인터와 호스트가 제공한 부가 정보는 검증해야 한다.",
       },
       {
         id: "address-tweaked-memory-encryption",
         sectionId: "encryption-integrity",
         intuition:
-          "같은 문장도 서랍 번호를 함께 섞어 암호화하면 서랍마다 다른 암호문이 됩니다.",
+          "같은 문장을 여러 서랍에 넣어도 서랍 번호를 반영해 암호화하면 서랍마다 보이는 값이 달라진다.",
         workedExample:
-          "C_a=E_K(P⊕T(a))⊕T(a)에서 a가 바뀌면 tweak와 ciphertext가 달라집니다.",
+          "C_a=E_K(P⊕T(a))⊕T(a)에서 주소 a가 바뀌면 보통 조정값 T(a)가 달라져 같은 평문도 다른 암호문으로 저장된다.",
         boundary:
-          "단순화된 XEX 직관이며 vendor별 실제 algorithm·metadata와 동일하다는 주장이 아닙니다.",
+          "XEX의 원리를 단순화한 모형이다. 제조사마다 실제 알고리즘과 부가 정보의 배치가 다를 수 있다.",
       },
       {
         id: "tee-memory-integrity-replay-boundary",
         sectionId: "encryption-integrity",
         intuition:
-          "내용을 못 읽게 하는 것과 서랍을 바꾸거나 예전 서랍을 되돌리지 못하게 하는 것은 다릅니다.",
+          "문서를 읽지 못하게 해도 그 문서가 원래 서랍에 있는지, 최신본인지는 따로 확인해야 한다.",
         workedExample:
-          "Page ownership·address translation·version metadata로 remap과 old block replay를 구분합니다.",
+          "페이지 소유권과 주소 변환 기록을 대조해 위치가 맞는지 확인한다. 버전 정보로는 이전에 유효했던 블록과 현재 블록을 구분한다.",
         boundary:
-          "모든 TEE가 같은 cryptographic integrity tree를 사용하지 않습니다.",
+          "TEE마다 무결성을 확인하는 방식이 다르다. 모든 제품이 같은 암호학적 무결성 트리를 쓰지는 않는다.",
       },
       {
         id: "tee-memory-release-gate",
         sectionId: "release-gate",
         intuition:
-          "정상 read/write보다 page 변환 중 crash와 악성 shared input에서 state가 한 번만 바뀌는지 봅니다.",
+          "정상 요청은 한 번만 반영하고 잘못된 공유 입력은 반영하지 않는다. 페이지 전환이 멈췄다가 복구돼도 이 원칙을 지키는지 확인한다.",
         workedExample:
-          "Oversized offset·page flip·counter replay에서 private commit count가 0이어야 합니다.",
-        boundary: "Throughput 향상이 unauthorized access를 상쇄하지 않습니다.",
+          "시작 위치가 범위를 벗어나거나 공유 페이지가 바뀌거나 이미 처리한 순번이면 전용 상태를 확정한 횟수는 0회여야 한다.",
+        boundary: "처리량이 늘어도 허가하지 않은 접근이 한 건이라도 있으면 배포를 중단한다.",
       },
     ],
     conceptStages: [
       {
-        label: "Classify",
-        relation: "Private와 shared page를 나눕니다.",
+        label: "페이지 구분",
+        relation: "전용 페이지와 공유 페이지의 용도를 나눈다.",
         concepts: ["tee-private-shared-memory-boundary"],
       },
       {
-        label: "Protect",
-        relation: "Key·tweak와 memory domain을 적용합니다.",
+        label: "암호화",
+        relation: "메모리 보호 영역에 맞는 키와 주소별 조정값을 적용한다.",
         concepts: ["address-tweaked-memory-encryption"],
       },
       {
-        label: "Verify",
-        relation: "Ownership·integrity·freshness를 확인합니다.",
+        label: "보호 조건 확인",
+        relation: "소유권과 무결성, 최신성을 확인한다.",
         concepts: ["tee-memory-integrity-replay-boundary"],
       },
       {
-        label: "Release",
-        relation: "Crash·replay·I/O failure를 주입합니다.",
+        label: "배포 전 시험",
+        relation: "입출력 오류와 처리 중단, 중복 요청이 생겼을 때의 동작을 시험한다.",
         concepts: ["tee-memory-release-gate"],
       },
     ],
@@ -131811,12 +131811,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Private page와 shared page의 reader·writer·검증 책임을 비교하세요.",
+          "전용 페이지와 공유 페이지는 누가 읽고 쓸 수 있으며 누가 입력을 검증해야 할까?",
         answerChecklist: [
-          "TEE owner",
-          "host/device visible",
-          "copy/validate",
-          "untrusted I/O",
+          "전용 페이지의 소유자는 TEE 안의 실행 환경이다.",
+          "공유 페이지는 호스트나 장치도 읽고 쓸 수 있다.",
+          "TEE는 입력을 전용 영역에 복사해 검사한다.",
+          "공유 입출력은 검증을 마치기 전까지 신뢰하지 않는다.",
         ],
         requiredConcepts: ["tee-private-shared-memory-boundary"],
         sectionId: "private-shared",
@@ -131824,12 +131824,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Shared packet을 private payroll state에 반영하는 안전한 순서를 쓰세요.",
+          "공유 버퍼의 패킷을 전용 메모리의 급여 기록에 반영하려면 어떤 순서를 따라야 할까?",
         answerChecklist: [
-          "length/offset/schema/counter",
-          "copy in",
-          "compute",
-          "commit after success",
+          "복사할 범위를 확인하고 전용 복사본에서 길이와 시작 위치, 형식, 순번을 대조한다.",
+          "검사와 계산에는 공유 영역에서 전용 버퍼로 가져온 같은 복사본을 쓴다.",
+          "유효한 입력으로만 급여를 계산한다.",
+          "모든 처리가 성공했을 때 한 번만 결과를 확정한다.",
         ],
         requiredConcepts: ["tee-private-shared-memory-boundary"],
         sectionId: "private-shared",
@@ -131837,13 +131837,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "주소 tweak 식의 P,a,T,E_K,C를 설명하고 a≠b인 결과를 말하세요.",
+          "주소별 암호화 식에서 P, a, T, E_K, C는 각각 무엇이며 a≠b이면 결과가 어떻게 달라질까?",
         answerChecklist: [
-          "plaintext",
-          "location",
-          "tweak",
-          "keyed encryption",
-          "different ciphertext",
+          "P는 보호할 평문 블록이다.",
+          "a는 블록을 저장할 위치다.",
+          "T(a)는 그 위치에서 만든 조정값이다.",
+          "E_K는 키 K를 쓰는 블록 암호화 연산이다.",
+          "C는 암호문이다. 주소 a와 b가 다르면 보통 조정값과 암호문도 달라진다.",
         ],
         requiredConcepts: ["address-tweaked-memory-encryption"],
         sectionId: "encryption-integrity",
@@ -131851,12 +131851,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Confidentiality·integrity·freshness를 memory attack 예로 구분하세요.",
+          "평문 노출, 허가받지 않은 변경, 이전 자료의 재사용을 구분할 때 기밀성과 무결성, 최신성이 각각 맡는 일은 무엇일까?",
         answerChecklist: [
-          "read plaintext",
-          "modify/remap",
-          "old valid replay",
-          "separate mechanisms",
+          "기밀성은 평문이 드러나지 않게 한다.",
+          "무결성과 주소 검사는 허가받지 않은 변경이나 재배치를 가려낸다.",
+          "최신성은 한때 유효했던 예전 블록을 구별한다.",
+          "세 조건을 각각 어떤 장치로 확인하는지 구분한다.",
         ],
         requiredConcepts: ["tee-memory-integrity-replay-boundary"],
         sectionId: "encryption-integrity",
@@ -131864,24 +131864,24 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Cache/register의 평문과 DRAM ciphertext가 동시에 가능한 이유를 설명하세요.",
+          "CPU 캐시와 레지스터에는 평문이 있고 DRAM에는 암호문이 있을 수 있는 이유는 무엇일까?",
         answerChecklist: [
-          "execute needs plaintext",
-          "package boundary",
-          "writeback encryption",
-          "side channel remains",
+          "CPU는 계산할 때 평문을 사용한다.",
+          "CPU 패키지 안과 밖의 보호 범위가 다르다.",
+          "캐시에서 DRAM으로 다시 쓸 때 암호화한다.",
+          "부채널 보호 여부는 따로 확인해야 한다.",
         ],
         requiredConcepts: ["address-tweaked-memory-encryption"],
         sectionId: "overview",
       },
       {
         level: "basic",
-        question: "SGX·SEV-SNP·TDX의 보호 단위와 host 경계를 비교하세요.",
+        question: "SGX와 SEV-SNP, TDX는 각각 어디까지 보호하며 호스트와의 경계를 어떻게 정할까?",
         answerChecklist: [
-          "enclave",
-          "confidential VM",
-          "trust domain",
-          "platform-specific TCB",
+          "SGX는 프로세스 안의 인클레이브 페이지를 보호한다.",
+          "SEV-SNP는 호스트 관리자로부터 기밀 가상 머신의 전용 상태를 분리한다.",
+          "TDX는 신뢰 도메인과 호스트 사이를 모듈이 중재한다.",
+          "제대로 작동해야 하는 구성 요소가 플랫폼마다 다르다.",
         ],
         requiredConcepts: ["tee-private-shared-memory-boundary"],
         sectionId: "platform-boundaries",
@@ -131889,13 +131889,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Oversized offset·integer overflow가 private copy 전에 거부되는 parser를 설계하세요.",
+          "전용 버퍼에 복사하기 전에 시작 위치가 범위를 벗어나거나 정수 계산이 넘치는 입력을 어떻게 거부할까?",
         answerChecklist: [
-          "checked arithmetic",
-          "bounds",
-          "schema",
-          "no state commit",
-          "typed error",
+          "정수 계산이 표현 범위를 넘는지 확인한다.",
+          "시작 위치와 길이가 버퍼 범위 안인지 확인한다.",
+          "전용 복사본이 정해진 형식을 따르는지 검사한다.",
+          "실패한 입력은 전용 상태에 반영하지 않는다.",
+          "어떤 조건에서 거부했는지 오류 유형을 기록한다.",
         ],
         requiredConcepts: ["tee-private-shared-memory-boundary"],
         sectionId: "release-gate",
@@ -131903,13 +131903,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Private↔shared page conversion 중 crash를 page-state receipt로 복구하세요.",
+          "전용 페이지와 공유 페이지를 전환하다 멈췄다면 페이지 상태 확인 기록으로 어떻게 복구할까?",
         answerChecklist: [
-          "owner/generation",
-          "TLB/mapping",
-          "atomic state",
-          "reconcile",
-          "fail closed",
+          "페이지 소유자와 세대를 확인한다.",
+          "주소 대응표와 주소 변환 캐시(TLB)의 상태를 확인한다.",
+          "전환 결과를 한 단위로 확정했는지 살핀다.",
+          "확인 기록과 실제 상태를 대조해 일치시킨다.",
+          "상태를 확정할 수 없으면 사용을 보류한다.",
         ],
         requiredConcepts: [
           "tee-memory-integrity-replay-boundary",
@@ -131920,25 +131920,25 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Old ciphertext·counter replay를 encryption success와 별도로 탐지하세요.",
+          "암호화에 성공한 블록이라도 이전 버전이거나 이미 처리한 순번이면 어떻게 가려낼까?",
         answerChecklist: [
-          "valid ciphertext can be old",
-          "version/counter",
-          "ownership/address",
-          "reject duplicate",
+          "과거에 유효했던 암호문도 최신 값과 다를 수 있다.",
+          "버전과 순번을 확인한다.",
+          "소유권과 주소가 맞는지 대조한다.",
+          "이미 반영한 요청은 다시 처리하지 않는다.",
         ],
         requiredConcepts: ["tee-memory-integrity-replay-boundary"],
         sectionId: "release-gate",
       },
       {
         level: "advanced",
-        question: "Base/candidate TEE memory release gate를 작성하세요.",
+        question: "기존 구성과 후보 구성을 비교할 때 어떤 시험 결과를 기준으로 TEE 메모리 보호 기능의 배포를 결정할까?",
         answerChecklist: [
-          "same image/firmware/memory",
-          "malicious shared/page flip/crash/replay",
-          "unauthorized access zero",
-          "commit receipt",
-          "throughput/p95/rollback",
+          "이미지와 펌웨어, 메모리 크기를 같게 둔다.",
+          "잘못된 공유 입력, 페이지 변경, 전환 중단, 이전 순번을 시험한다.",
+          "무단 접근은 0건이어야 한다.",
+          "상태 확정 횟수와 페이지 상태 확인 기록을 대조한다.",
+          "처리량과 지연 시간의 95백분위수(p95)를 비교하고 보호가 약해지면 이전 구성으로 돌아간다.",
         ],
         requiredConcepts: ["tee-memory-release-gate"],
         sectionId: "release-gate",
@@ -131948,24 +131948,24 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "AMD SEV-SNP Firmware ABI Specification 1.58",
         href: "https://docs.amd.com/v/u/en-US/56860_PUB_1.58_SEV_SNP",
-        problem: "SNP page·guest request·report interface를 정확히 정의합니다.",
-        contribution: "Firmware ABI와 platform state를 규정합니다.",
-        assumptions: "Revision 1.58 AMD SEV-SNP입니다.",
-        evidenceScope: "SNP interface와 report field입니다.",
-        notClaim: "Intel·Arm·cloud deployment safety를 증명하지 않습니다.",
+        problem: "SNP의 페이지와 게스트 요청, 보고서가 따르는 규칙을 명확히 정해야 한다.",
+        contribution: "펌웨어와 소프트웨어의 호출 규약인 ABI와 플랫폼 상태를 정의한다.",
+        assumptions: "이 자료에서 다루는 대상은 AMD SEV-SNP 펌웨어 ABI 1.58판이다.",
+        evidenceScope: "SNP가 제공하는 인터페이스와 보고서의 각 항목을 해석하는 근거다.",
+        notClaim: "이 자료로 Intel과 Arm 제품이나 특정 클라우드 배포 환경의 안전성을 증명할 수 없다.",
         sectionId: "paper-amd-sev-snp-abi",
       },
       {
         title: "Intel Trust Domain Extensions documentation",
         href: "https://www.intel.com/content/www/us/en/developer/tools/trust-domain-extensions/documentation.html",
         problem:
-          "TDX module·memory·measurement 문서 revision을 함께 찾아야 합니다.",
+          "TDX 모듈과 메모리 보호, 측정에 쓰는 문서가 각각 어떤 판인지 함께 확인해야 한다.",
         contribution:
-          "Current official architecture·ABI·security guidance 진입점을 제공합니다.",
-        assumptions: "배포 module·CPU·firmware revision을 고정합니다.",
-        evidenceScope: "Intel TDX official documentation surface입니다.",
+          "Intel이 제공하는 아키텍처 문서와 ABI, 보안 지침을 한곳에서 찾을 수 있다.",
+        assumptions: "배포할 모듈과 CPU, 펌웨어의 버전을 지정해 기록한다.",
+        evidenceScope: "Intel이 공개한 TDX 공식 규격과 관련 지침의 범위를 확인할 수 있다.",
         notClaim:
-          "Side-channel·availability·application correctness를 보장하지 않습니다.",
+          "부채널 보호와 서비스 가용성, 애플리케이션의 계산 정확성까지 보장하지는 않는다.",
         sectionId: "paper-intel-tdx-docs",
       },
     ],
@@ -131973,26 +131973,26 @@ export const ARTICLE_LEARNING: Readonly<
   "tee/tee-attestation": {
     entryLevel: true,
     entryNote:
-      "Quote·certificate·nonce를 안다고 가정하지 않고 payroll key release challenge 한 건에서 시작합니다.",
+      "급여 파일을 열 키를 요청하는 사례에서 시작한다. 요청을 확인하면서 실행 환경 보고서와 인증서, 일회용 값이 각각 왜 필요한지 살핀다.",
     coreIdea:
-      "Remote attestation은 Attester evidence를 Verifier가 endorsement·reference·freshness로 평가해 result를 만들고 Relying Party가 channel-bound 업무 policy로 secret 지급을 결정하는 절차입니다.",
+      "원격 증명에서 증명자는 실행 환경의 증거를 내고 검증자는 보증 자료와 기준값, 최신성을 확인해 결과를 낸다. 이 결과를 사용하는 쪽은 통신 상대와 업무 정책을 확인해 비밀 자료를 보낼지 정한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "rats-role-artifact-separation",
-        role: "역할과 evidence artifact를 분리합니다.",
+        role: "누가 어떤 증거를 만들고 평가하는지 구분한다.",
       },
       {
         id: "attestation-freshness-channel-binding",
-        role: "Nonce와 recipient channel을 evidence에 묶습니다.",
+        role: "요청별 일회용 값과 수신자에게 연결된 통신 경로를 증거에 결부해 확인한다.",
       },
       {
         id: "vendor-attestation-common-appraisal",
-        role: "Vendor report를 공통 outcome으로 평가합니다.",
+        role: "제조사마다 형식이 다른 보고서에서 같은 판단에 필요한 값을 찾는다.",
       },
       {
         id: "attestation-key-release-gate",
-        role: "Replay·collateral·policy drift를 release gate로 검증합니다.",
+        role: "자료 재사용과 보조 자료의 유효성, 정책 변경의 영향을 배포 전에 검증한다.",
       },
     ],
     conceptExplanations: [
@@ -132000,59 +132000,59 @@ export const ARTICLE_LEARNING: Readonly<
         id: "rats-role-artifact-separation",
         sectionId: "roles-artifacts",
         intuition:
-          "검사 대상이 자료를 내고, 검사관이 판정서를 만들며, 은행이 그 판정서로 지급 여부를 정합니다.",
+          "검사를 받는 쪽이 자료를 내고 검사관이 판정서를 쓴다. 은행은 그 판정서에 자체 기준을 적용해 지급 여부를 정한다.",
         workedExample:
-          "Attester evidence→Verifier result→Relying Party payroll key authorization 순서입니다.",
-        boundary: "Signature valid는 최종 authorization과 같지 않습니다.",
+          "급여 앱이 실행 환경의 증거를 내면 검증자가 평가 결과를 만든다. 키를 관리하는 서비스가 이 결과에 업무 정책을 적용해 지급 여부를 정한다.",
+        boundary: "유효한 서명이 있어도 업무상 지급 권한은 별도로 확인해야 한다.",
       },
       {
         id: "attestation-freshness-channel-binding",
         sectionId: "freshness-binding",
         intuition:
-          "오늘 받은 일회용 질문과 답을 묶고, 검증한 사람에게만 열쇠를 건넵니다.",
+          "이번에만 쓰는 질문과 답을 한데 묶고 신원을 확인한 사람에게만 열쇠를 건넨다.",
         workedExample:
-          "Fresh nonce와 workload public key를 report data에 넣고 같은 TLS/session recipient에 key를 암호화합니다.",
+          "보고서에 이번 요청의 일회용 값과 실행 프로그램의 공개키를 넣는다. 해당 키와 연결된 TLS 세션의 수신자에게만 급여 키를 암호화해 보낸다.",
         boundary:
-          "Unsigned nonce field나 재사용 challenge는 replay를 막지 못합니다.",
+          "이미 썼거나 서명 범위 밖에 있는 확인값으로는 증거가 이번 요청과 연결됐는지 알 수 없다.",
       },
       {
         id: "vendor-attestation-common-appraisal",
         sectionId: "vendor-appraisal",
         intuition:
-          "서로 다른 검사 양식을 공통 질문으로 바꾸되 빈 칸을 정상으로 채우지 않습니다.",
+          "양식이 서로 달라도 같은 질문을 던져 답을 찾는다. 빈칸은 정상으로 처리하지 않는다.",
         workedExample:
-          "Measurement·TCB·debug·freshness를 normalized outcome으로 만들고 raw evidence·parser revision을 보존합니다.",
-        boundary: "Missing·unsupported·expired를 OK로 coercion하면 안 됩니다.",
+          "측정값과 신뢰 컴퓨팅 기반(TCB), 디버그 설정, 최신성을 공통 기준으로 평가한다. 증거 원문과 이를 해석한 프로그램의 버전도 보관한다.",
+        boundary: "누락과 미지원, 만료를 구분하고 어느 경우도 정상으로 간주하지 않는다.",
       },
       {
         id: "attestation-key-release-gate",
         sectionId: "release-gate",
         intuition:
-          "정상 quote보다 어제 quote·만료 certificate·debug image에서 금고가 닫히는지 확인합니다.",
+          "어제 받은 보고서와 만료된 인증서, 디버그용 이미지에는 지급이 보류되는지 확인한다.",
         workedExample:
-          "Reused nonce·old TCB·expired collateral에서 false accept 0을 hard gate로 둡니다.",
-        boundary: "Latency 개선이 false accept를 상쇄하지 않습니다.",
+          "일회용 값을 재사용했거나 TCB가 오래됐거나 보조 자료가 만료된 표본에서 잘못된 허용이 0건이어야 한다.",
+        boundary: "판정이 빨라져도 잘못 허용한 사례가 있으면 배포하지 않는다.",
       },
     ],
     conceptStages: [
       {
-        label: "Challenge",
-        relation: "Fresh request와 recipient를 고정합니다.",
+        label: "확인 요청",
+        relation: "이번 요청의 확인값과 자료를 받을 대상을 정한다.",
         concepts: ["attestation-freshness-channel-binding"],
       },
       {
-        label: "Evidence",
-        relation: "Attester·artifact를 구분합니다.",
+        label: "증거 수집",
+        relation: "증명자와 그 주체가 제공한 증거를 구분한다.",
         concepts: ["rats-role-artifact-separation"],
       },
       {
-        label: "Appraise",
-        relation: "Vendor claim을 reference·endorsement로 평가합니다.",
+        label: "평가",
+        relation: "제조사별 보고서의 항목을 보증 자료와 기준값에 비춰 평가한다.",
         concepts: ["vendor-attestation-common-appraisal"],
       },
       {
-        label: "Authorize",
-        relation: "업무 policy와 release gate를 적용합니다.",
+        label: "권한 판단",
+        relation: "개별 지급에는 업무 정책을 적용하고 검증 프로그램을 배포할 때는 시험 결과를 확인한다.",
         concepts: ["attestation-key-release-gate"],
       },
     ],
@@ -132060,12 +132060,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Attester·Verifier·Relying Party의 input·output을 payroll 사례에 연결하세요.",
+          "급여 키 요청 한 건에서 증명자와 검증자, 검증 결과를 쓰는 쪽은 각각 무엇을 받아 무엇을 내놓을까?",
         answerChecklist: [
-          "evidence",
-          "appraisal/result",
-          "business authorization",
-          "separate roles",
+          "증명자는 요청을 받아 실행 환경의 증거를 만든다.",
+          "검증자는 증거를 평가해 검증 결과를 만든다.",
+          "키를 관리하는 서비스는 그 결과와 업무 정책으로 지급 여부를 정한다.",
+          "증거 생성과 평가, 권한 부여는 별도 역할이다.",
         ],
         requiredConcepts: ["rats-role-artifact-separation"],
         sectionId: "overview",
@@ -132073,12 +132073,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Evidence·Endorsement·Reference Value·Attestation Result를 구분하세요.",
+          "증거, 보증 자료, 기준값, 증명 결과는 각각 어디에 쓰일까?",
         answerChecklist: [
-          "runtime claim",
-          "endorser support",
-          "expected value",
-          "verifier outcome",
+          "증거는 실행 환경이 보고한 내용이다.",
+          "보증 자료는 제조사 등이 보고서 서명 키나 플랫폼의 속성을 뒷받침하는 자료다.",
+          "기준값은 허용한 프로그램이나 최소 버전처럼 대조할 값이다.",
+          "증명 결과는 검증자가 평가한 내용이다.",
         ],
         requiredConcepts: ["rats-role-artifact-separation"],
         sectionId: "roles-artifacts",
@@ -132086,12 +132086,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Signature가 유효해도 measurement·TCB policy가 실패할 수 있는 이유를 설명하세요.",
+          "서명이 유효해도 측정값이나 신뢰 컴퓨팅 기반(TCB)이 정책을 충족하지 못할 수 있는 이유는 무엇일까?",
         answerChecklist: [
-          "authenticity only",
-          "allowlist",
-          "minimum/revoke",
-          "authorization remains",
+          "서명 자체는 증거의 출처와 무결성을 확인하는 데 쓰인다.",
+          "이미지 측정값을 허용 목록과 대조한다.",
+          "최소 보안 버전과 승인 철회 여부를 확인한다.",
+          "키 지급 권한은 따로 판단한다.",
         ],
         requiredConcepts: [
           "rats-role-artifact-separation",
@@ -132102,33 +132102,38 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Nonce가 evidence 어디에 결속돼야 replay를 막는지 설명하세요.",
+          "이미 쓴 증거를 구별하려면 일회용 값을 보고서의 어느 부분에 넣고 어떻게 확인할까?",
         answerChecklist: [
-          "unpredictable",
-          "signed/report data",
-          "single-use/epoch",
-          "unsigned field insufficient",
+          "요청마다 예측하기 어려운 값을 만든다.",
+          "서명으로 보호한 보고서 데이터 안에서 그 값을 대조한다.",
+          "한 번만 썼는지 또는 허용한 기간에 속하는지 확인한다.",
+          "서명 범위 밖의 값은 근거로 쓰지 않는다.",
         ],
         requiredConcepts: ["attestation-freshness-channel-binding"],
         sectionId: "freshness-binding",
       },
       {
         level: "basic",
-        question: "R=S∧N∧M∧T∧B에서 N=0인 결과와 이유를 계산하세요.",
-        answerChecklist: ["R=0", "replay", "deny", "reason"],
+        question: "R=S∧N∧M∧T∧B에서 N=0이면 R은 얼마이고, 그 이유를 어떻게 기록할까?",
+        answerChecklist: [
+          "R=0이다.",
+          "이미 쓴 값이면 이번 요청과 증거가 연결됐는지 확인할 수 없다.",
+          "키를 지급하지 않는다.",
+          "최신성을 확인하지 못한 사유를 기록한다.",
+        ],
         requiredConcepts: ["attestation-freshness-channel-binding"],
         sectionId: "freshness-binding",
       },
       {
         level: "basic",
         question:
-          "Vendor quote를 공통 measurement·TCB·freshness outcome으로 바꿀 때 보존할 provenance를 쓰세요.",
+          "제조사별 보고서를 측정값과 TCB, 최신성에 따라 평가할 때 결과를 다시 확인하려면 무엇을 남겨야 할까?",
         answerChecklist: [
-          "raw digest",
-          "parser/version",
-          "collateral",
-          "policy revision",
-          "missing status",
+          "증거 원문과 그 요약값을 남긴다.",
+          "보고서 해석 프로그램과 버전을 기록한다.",
+          "보조 자료의 요약값과 상태를 보관한다.",
+          "정책의 판을 기록한다.",
+          "누락한 항목은 누락 상태 그대로 남긴다.",
         ],
         requiredConcepts: ["vendor-attestation-common-appraisal"],
         sectionId: "vendor-appraisal",
@@ -132136,12 +132141,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "검증한 workload와 secret recipient를 public key/channel binding으로 같게 만드세요.",
+          "공개키와 통신 경로를 확인해 검증한 프로그램과 비밀 자료를 받는 쪽이 같은지 어떻게 판단할까?",
         answerChecklist: [
-          "key in evidence",
-          "fresh challenge",
-          "TLS/session binding",
-          "encrypt to recipient",
+          "서명된 증거에서 수신자의 공개키를 확인한다.",
+          "요청에 새로 발급한 일회용 값을 대조한다.",
+          "그 공개키가 실제 TLS 세션과 연결되는지 확인한다.",
+          "검증한 수신자에게만 암호화해 전달한다.",
         ],
         requiredConcepts: ["attestation-freshness-channel-binding"],
         sectionId: "freshness-binding",
@@ -132149,12 +132154,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Expired collateral outage에서 fail-open과 fail-closed·bounded grace를 비교하세요.",
+          "보조 자료가 만료되고 갱신도 지연되면 자동 허용과 지급 보류, 기한을 정한 유예 정책의 위험과 기록 요건은 어떻게 다를까?",
         answerChecklist: [
-          "unknown not OK",
-          "expiry/revocation risk",
-          "versioned grace policy",
-          "audit/retry",
+          "확인할 수 없는 상태를 정상으로 간주하지 않는다.",
+          "만료와 승인 철회 여부를 알 수 없는 위험을 구분하고 지급을 보류한다.",
+          "유예 정책은 허용 범위와 기한, 버전을 명시해야 한다.",
+          "판단 근거를 기록하고 갱신을 재시도한다.",
         ],
         requiredConcepts: [
           "vendor-attestation-common-appraisal",
@@ -132165,13 +132170,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Verifier policy와 relying-party policy를 독립 update·rollback 가능하게 설계하세요.",
+          "검증자의 평가 정책과 지급 주체의 업무 정책을 따로 갱신하거나 이전 버전으로 복구하려면 무엇을 분리해야 할까?",
         answerChecklist: [
-          "evidence appraisal",
-          "business authorization",
-          "separate versions",
-          "compatible result schema",
-          "rollback",
+          "검증자는 실행 환경의 증거를 평가한다.",
+          "키를 관리하는 서비스가 업무상 권한을 판정한다.",
+          "평가 정책과 업무 정책의 버전을 별도로 관리한다.",
+          "증명 결과의 형식이 두 버전과 호환되는지 확인한다.",
+          "각 정책을 승인한 이전 버전으로 되돌릴 수 있는지 시험한다.",
         ],
         requiredConcepts: ["rats-role-artifact-separation"],
         sectionId: "release-gate",
@@ -132179,13 +132184,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Base/candidate attestation corpus와 false-accept hard gate를 작성하세요.",
+          "기존 검증 프로그램과 배포 후보에 어떤 표본을 적용하고 잘못된 허용 건수로 배포 여부를 어떻게 정할까?",
         answerChecklist: [
-          "same raw corpus/trust/clock/policy",
-          "bad sig/replay/altered/old/debug/expired/unknown",
-          "false accept zero",
-          "reason/provenance",
-          "rollback artifact",
+          "증거 원문과 신뢰 기준점, 시각, 정책을 고정한다.",
+          "서명 오류와 재사용, 측정값 불일치, 오래된 TCB, 디버그 설정, 만료, 미지원 항목을 시험한다.",
+          "잘못된 허용은 0건이어야 한다.",
+          "판정 사유와 근거의 출처를 보관한다.",
+          "이전 검증 실행 파일과 기준값 목록, 보조 자료의 사본을 함께 복구한다.",
         ],
         requiredConcepts: ["attestation-key-release-gate"],
         sectionId: "release-gate",
@@ -132195,23 +132200,23 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "RFC 9334 — RATS Architecture",
         href: "https://www.rfc-editor.org/rfc/rfc9334.html",
-        problem: "Vendor별 attestation을 공통 역할·artifact로 설명합니다.",
+        problem: "제조사에 따라 다른 원격 증명 방식을 공통된 역할과 자료로 설명해야 한다.",
         contribution:
-          "Attester·Verifier·Relying Party, evidence/result, appraisal와 freshness를 정의합니다.",
-        assumptions: "Vendor-neutral informational architecture입니다.",
-        evidenceScope: "Role·artifact·trust model vocabulary입니다.",
-        notClaim: "특정 wire format·TEE strength를 인증하지 않습니다.",
+          "증명자와 검증자, 결과를 쓰는 주체를 구분하고 증거와 결과, 평가와 최신성의 관계를 정의한다.",
+        assumptions: "특정 제조사에 의존하지 않는 정보 제공용 아키텍처 문서다.",
+        evidenceScope: "역할과 주고받는 자료, 신뢰 관계를 설명하는 공통 용어의 근거다.",
+        notClaim: "특정 전송 형식이나 TEE의 보안 수준을 인증하지 않는다.",
         sectionId: "paper-rfc9334",
       },
       {
         title: "AMD SEV-SNP Firmware ABI Specification 1.58",
         href: "https://docs.amd.com/v/u/en-US/56860_PUB_1.58_SEV_SNP",
-        problem: "SNP report request·field·signature interface가 필요합니다.",
-        contribution: "Vendor report ABI를 정의합니다.",
-        assumptions: "Revision 1.58 SNP입니다.",
-        evidenceScope: "SNP report interface입니다.",
+        problem: "SNP 보고서를 요청하고 각 항목과 서명을 확인할 때 따를 규약이 필요하다.",
+        contribution: "AMD가 보고서를 요청할 때의 호출 규약과 데이터 형식을 정의한다.",
+        assumptions: "이 자료의 대상은 AMD SEV-SNP 펌웨어 ABI 1.58판이다.",
+        evidenceScope: "SNP의 증명 보고서를 요청하고 해석하는 인터페이스의 근거다.",
         notClaim:
-          "Relying-party authorization·타 vendor semantics를 대신하지 않습니다.",
+          "최종 지급 권한이나 다른 제조사의 항목까지 이 규격으로 판단하지 않는다.",
         sectionId: "paper-amd-snp-attestation",
       },
     ],

@@ -19,6 +19,24 @@ export const TEE_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>> = {
       { target: "release-gate" },
     ],
   },
+  "tee-memory": {
+    scenes: [
+      { target: "overview" },
+      { target: "private-shared" },
+      { target: "encryption-integrity" },
+      { target: "platform-boundaries" },
+      { target: "release-gate" },
+    ],
+  },
+  "tee-attestation": {
+    scenes: [
+      { target: "overview" },
+      { target: "roles-artifacts" },
+      { target: "freshness-binding" },
+      { target: "vendor-appraisal" },
+      { target: "release-gate" },
+    ],
+  },
   "tee-sealing": {
     scenes: [
       { target: "overview" },

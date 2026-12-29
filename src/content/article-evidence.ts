@@ -9097,13 +9097,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 규격",
       label: "AMD SEV-SNP Firmware ABI Specification 1.58",
       href: "https://docs.amd.com/v/u/en-US/56860_PUB_1.58_SEV_SNP",
-      note: "SNP guest request·page state·attestation report의 vendor ABI",
+      note: "SNP의 게스트 요청과 페이지 상태, 원격 증명 보고서의 형식을 확인하는 AMD 펌웨어 규격이다.",
     },
     {
       kind: "공식 문서",
       label: "Intel Trust Domain Extensions Documentation",
       href: "https://www.intel.com/content/www/us/en/developer/tools/trust-domain-extensions/documentation.html",
-      note: "Current TDX architecture·ABI·security guidance·attestation revision 진입점",
+      note: "Intel의 TDX 아키텍처와 ABI, 보안 지침, 원격 증명 문서의 판을 대조할 수 있다.",
     },
   ],
   "tee/tee-attestation": [
@@ -9111,13 +9111,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 규격",
       label: "RFC 9334 · RATS Architecture",
       href: "https://www.rfc-editor.org/rfc/rfc9334.html",
-      note: "Attester·Verifier·Relying Party와 evidence·result·appraisal·freshness의 vendor-neutral 정본",
+      note: "제조사에 관계없이 증명자, 검증자, 결과를 사용하는 주체와 증거, 평가 결과, 최신성을 구분하는 문서다.",
     },
     {
       kind: "공식 규격",
       label: "AMD SEV-SNP Firmware ABI Specification 1.58",
       href: "https://docs.amd.com/v/u/en-US/56860_PUB_1.58_SEV_SNP",
-      note: "SNP attestation report request·field·signature interface의 vendor 정본",
+      note: "AMD가 정의한 SNP 증명 보고서의 요청 방식과 각 항목, 서명 인터페이스를 확인하는 규격이다.",
     },
   ],
   "blockchain/bplus-tree": [

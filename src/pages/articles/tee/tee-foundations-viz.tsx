@@ -70,13 +70,13 @@ export function TeeMemoryViz() {
   return (
     <FlatFlow
       id="tee-memory-boundary"
-      title="Private page와 shared page의 보안 성질은 서로 다르다"
-      description="Host와 I/O를 하려면 명시적인 shared buffer가 필요하며, 그 경계에서 다시 검증·암호화해야 합니다."
+      title="급여 기록과 입출력 자료가 놓이는 곳을 구분한다"
+      description="장치와 공유한 자료는 검증한다. 외부에 보내는 값도 공개 범위를 정하고 필요한 암호화를 적용한다."
       steps={[
-        ["PRIVATE", "TEE private memory", "CPU package 밖에서는 암호화되고 ownership·translation policy로 host 접근을 제한합니다."],
-        ["CACHE", "CPU 내부 평문", "실행하려면 cache/register에서 평문이 되므로 microarchitecture·side channel 위험은 남습니다."],
-        ["SHARED", "Host-visible buffer", "Network·disk I/O를 위해 공유한 bytes는 untrusted input/output으로 취급합니다."],
-        ["VERIFY", "Copy·validate·commit", "Length·schema·counter를 검증하고 private state는 성공 뒤 한 번만 갱신합니다."],
+        ["저장", "전용 메모리", "CPU 패키지 밖의 자료는 암호화한다. 소유권과 주소 변환 규칙으로 호스트의 접근을 제한한다."],
+        ["계산", "CPU 안의 평문", "계산할 때는 캐시와 레지스터에 평문이 놓인다. CPU의 내부 동작에서 정보가 드러날 수 있는 부채널은 별도로 살핀다."],
+        ["입출력", "공유 버퍼", "호스트가 볼 수 있는 공간을 거쳐 네트워크나 디스크와 통신한다. 이 영역에서 받은 자료는 검증해야 한다."],
+        ["반영", "복사본 검사", "전용 버퍼로 가져온 자료의 길이와 형식, 순번을 확인한다. 계산에 성공하면 급여 기록을 한 번만 바꾼다."],
       ]}
     />
   );
@@ -86,13 +86,13 @@ export function AttestationViz() {
   return (
     <FlatFlow
       id="rats-attestation-flow"
-      title="Evidence를 검증한 뒤에도 relying party의 authorization이 한 단계 더 남는다"
-      description="RATS의 Attester·Verifier·Relying Party를 분리하면 ‘서명이 맞다’와 ‘secret을 줘도 된다’를 혼동하지 않습니다."
+      title="실행 환경이 보낸 보고서가 키 지급 결정으로 이어진다"
+      description="원격 증명 절차(RATS)에서는 보고서 작성과 평가, 지급 권한 판단을 구분한다."
       steps={[
-        ["CHALLENGE", "Relying Party", "예측하기 어려운 nonce와 요청 context를 보냅니다."],
-        ["EVIDENCE", "Attester", "Measurement·TCB claim·nonce binding을 attestation key로 보호합니다."],
-        ["APPRAISE", "Verifier", "Signature·endorsement·reference value·freshness 정책으로 attestation result를 만듭니다."],
-        ["AUTHORIZE", "Relying Party", "Result와 업무 정책을 함께 적용해 payroll key release·deny·review를 결정합니다."],
+        ["요청", "키 관리 서비스", "급여 앱에 이번 요청의 정보와 미리 짐작하기 어려운 일회용 값을 보낸다."],
+        ["보고", "증명자", "실행 환경의 측정값과 신뢰 컴퓨팅 기반(TCB)의 상태, 일회용 값을 한데 담아 증명 키로 서명한다."],
+        ["평가", "검증자", "서명과 보증 자료, 기준값을 확인한다. 자료가 이번 요청과 연결됐는지도 살펴 증명 결과를 보낸다."],
+        ["결정", "키 관리 서비스", "결과에 업무 정책을 적용한다. 급여 키를 지급하거나 거부하고, 추가 확인이 필요하면 검토를 요청한다."],
       ]}
     />
   );

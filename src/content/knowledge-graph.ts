@@ -15289,7 +15289,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "TEE private · shared memory boundary",
     definition:
-      "TEE에 귀속된 private page와 host·device I/O를 위한 shared page를 분리하고 shared bytes를 길이·schema·sequence 검증 뒤 copy-in/out하는 memory lifecycle 경계입니다.",
+      "TEE가 소유한 전용 페이지와 호스트나 장치와의 입출력에 쓰는 공유 페이지를 구분한다. 범위를 확인해 복사한 입력은 전용 영역에서 길이와 형식, 순번을 검사하고 출력은 새 메시지로 내보낸다.",
     canonicalHref: "/cs/tee/tee-memory#private-shared",
   },
   "address-tweaked-memory-encryption": {
@@ -15298,7 +15298,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Address-tweaked memory encryption",
     definition:
-      "위치 또는 memory-domain 식별자에서 만든 tweak와 선택된 key를 사용해 같은 plaintext block의 위치별 ciphertext를 분리하는 memory-confidentiality 구성입니다.",
+      "메모리의 위치나 보호 영역 식별자로 만든 조정값을 선택한 키와 함께 쓴다. 같은 평문 블록도 위치에 따라 다른 암호문으로 저장되게 하는 방식이다.",
     canonicalHref: "/cs/tee/tee-memory#encryption-integrity",
   },
   "tee-memory-integrity-replay-boundary": {
@@ -15307,7 +15307,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "TEE memory integrity · replay boundary",
     definition:
-      "암호화와 별개로 page ownership·address translation·integrity metadata·version을 검증해 unauthorized modification·remap·old valid block replay를 다루는 platform별 경계입니다.",
+      "플랫폼별로 페이지 소유권과 주소 변환, 무결성 정보와 버전을 확인한다. 이를 바탕으로 허가하지 않은 변경과 잘못된 위치, 이미 처리한 블록을 가려낸다.",
     canonicalHref: "/cs/tee/tee-memory#encryption-integrity",
   },
   "tee-memory-release-gate": {
@@ -15316,7 +15316,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "TEE memory lifecycle release gate",
     definition:
-      "Oversized shared input·pointer leak·page flip·conversion crash·replayed counter를 주입해 private-state commit·page receipt·unauthorized access와 성능을 비교하는 채택 기준입니다.",
+      "입력 범위 오류와 전용 포인터 노출 여부, 공유 페이지 변경, 전환 중단, 순번 중복을 확인한다. 전용 상태를 확정한 횟수와 페이지 기록, 무단 접근 건수와 성능을 비교해 배포를 결정한다.",
     canonicalHref: "/cs/tee/tee-memory#release-gate",
   },
   "rats-role-artifact-separation": {
@@ -15325,7 +15325,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "RATS role · artifact separation",
     definition:
-      "Attester가 Evidence를 만들고 Verifier가 Endorsement·Reference Value로 평가해 Attestation Result를 내며 Relying Party가 별도 업무 policy로 authorization하는 역할·artifact 구분입니다.",
+      "증명자가 증거를 내면 검증자가 보증 자료와 기준값으로 평가해 증명 결과를 낸다. 이 결과를 쓰는 쪽은 별도 업무 정책에 따라 권한을 부여한다.",
     canonicalHref: "/cs/tee/tee-attestation#roles-artifacts",
   },
   "attestation-freshness-channel-binding": {
@@ -15334,7 +15334,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Attestation freshness · channel binding",
     definition:
-      "예측 불가능한 nonce·epoch를 signed evidence에 넣고 검증한 workload identity·public key를 실제 secret-delivery channel과 결속해 replay와 recipient substitution을 막는 계약입니다.",
+      "서명된 증거에서 이번 요청의 예측하기 어려운 일회용 값이나 허용 기간을 확인한다. 검증한 프로그램의 식별 정보와 공개키를 실제 전달 경로에 연결해 자료의 재사용과 수신자 불일치를 막는다.",
     canonicalHref: "/cs/tee/tee-attestation#freshness-binding",
   },
   "vendor-attestation-common-appraisal": {
@@ -15343,7 +15343,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Vendor attestation common appraisal",
     definition:
-      "Vendor별 quote·report를 workload identity·TCB·debug·freshness·collateral outcome으로 정규화하되 raw evidence·parser·policy revision과 missing/unsupported 상태를 보존하는 평가 방법입니다.",
+      "제조사별 증명 보고서에서 실행 프로그램과 TCB, 디버그 설정, 최신성, 보조 자료 상태를 공통 기준으로 평가한다. 증거 원문과 해석 프로그램, 정책의 버전, 누락과 미지원 여부도 남긴다.",
     canonicalHref: "/cs/tee/tee-attestation#vendor-appraisal",
   },
   "attestation-key-release-gate": {
@@ -15352,7 +15352,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Attestation-bound secret release gate",
     definition:
-      "Bad signature·reused nonce·altered measurement·old TCB·debug·expired collateral·unknown field를 재생해 false accept 0과 reason/provenance를 확인하는 secret-release 채택 기준입니다.",
+      "서명 오류, 일회용 값 재사용, 측정값 불일치, 오래된 TCB, 디버그 설정, 보조 자료 만료, 알 수 없는 항목을 시험한다. 잘못된 허용이 0건인지, 판정 사유와 근거가 남았는지 확인한다.",
     canonicalHref: "/cs/tee/tee-attestation#release-gate",
   },
   "bft-comparison-envelope": {
@@ -70402,21 +70402,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "tee-private-shared-memory-boundary",
     to: "address-tweaked-memory-encryption",
     relation: "prerequisite",
-    reason: "Protection domain과 page 위치가 key·tweak 선택 경계를 만듭니다.",
+    reason: "보호 영역과 페이지 위치에 따라 어떤 키와 조정값을 쓰는지 정한다.",
   },
   {
     from: "address-tweaked-memory-encryption",
     to: "tee-memory-integrity-replay-boundary",
     relation: "contrasts",
     reason:
-      "Ciphertext confidentiality만으로 modification·remap·replay resistance를 결론내리지 않습니다.",
+      "평문을 숨겼다고 해서 내용 변경이나 잘못된 주소 연결, 이전 자료의 재사용까지 막았다고 볼 수 없다.",
   },
   {
     from: "tee-memory-integrity-replay-boundary",
     to: "tee-memory-release-gate",
     relation: "evaluates",
     reason:
-      "Page flip·conversion crash·old counter fixture로 platform memory lifecycle을 검증합니다.",
+      "페이지가 바뀌거나 전환이 중단된 경우와 이전 순번이 들어온 경우에 페이지 상태가 일관적인지 시험한다.",
   },
   {
     from: "reference-value-appraisal",
@@ -70430,21 +70430,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "attestation-freshness-channel-binding",
     relation: "constrains",
     reason:
-      "Challenge 발급·evidence 생성·result 소비 주체를 나눠 nonce와 recipient binding을 검증합니다.",
+      "확인값 발급과 증거 작성, 결과 사용을 맡은 주체를 나눠 요청의 일회용 값과 실제 수신자를 확인한다.",
   },
   {
     from: "attestation-freshness-channel-binding",
     to: "vendor-attestation-common-appraisal",
     relation: "prerequisite",
     reason:
-      "Vendor adapter도 freshness와 workload/channel identity를 공통 outcome으로 보존해야 합니다.",
+      "제조사별 자료를 변환할 때도 최신성과 실행 프로그램, 통신 상대의 식별 정보를 보존한다.",
   },
   {
     from: "vendor-attestation-common-appraisal",
     to: "attestation-key-release-gate",
     relation: "evaluates",
     reason:
-      "같은 raw evidence corpus에서 vendor field와 collateral failure를 secret-release decision으로 역검사합니다.",
+      "같은 증거 원문을 사용해 제조사별 항목이나 보조 자료에 문제가 있을 때 지급을 보류하는지 확인한다.",
   },
   {
     from: "tcb-property-closure",
