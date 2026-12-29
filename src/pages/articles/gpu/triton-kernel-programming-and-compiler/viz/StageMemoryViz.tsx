@@ -8,9 +8,9 @@ const BYTES_PER_STAGE = 8192 * 2;
 const TOTAL = BYTES_PER_STAGE * 3;
 
 const SCENES: readonly (ShellScene & { stages: number })[] = [
-  { label: "한 단계 분량", summary: "8,192개 × 2바이트 = 16,384바이트", note: "A tile 128×32와 B tile 32×128은 모양이 달라도 각각 4,096개이고 합계 8,192개입니다. FP16 값마다 2바이트입니다.", stages: 1 },
-  { label: "두 단계", summary: "2 × 16,384 = 32,768바이트", note: "단계가 하나 늘 때마다 같은 양을 shared memory에 더 올려 둡니다. num_stages=2는 식을 보이려고 넣은 경우입니다(가정).", stages: 2 },
-  { label: "num_stages = 3", summary: "49,152바이트 = 48KiB", note: "3단계 × 8,192개 × 2바이트입니다. 단계를 늘릴수록 load 지연이 가려지지만 shared memory가 그만큼 늘어 SM에 함께 놓일 수 있는 instance 수가 줄어듭니다.", stages: 3 },
+  { label: "한 벌", summary: "8,192개 × 2바이트 = 16,384바이트", note: "A 타일은 128 × 32칸, B 타일은 32 × 128칸이다. 각각 4,096개여서 합치면 8,192개다. FP16 한 값이 2바이트다.", stages: 1 },
+  { label: "두 벌", summary: "2 × 16,384 = 32,768바이트", note: "단계가 하나 늘면 같은 양을 공유 메모리에 더 올려 둔다. 여기서는 비교를 위해 num_stages를 2로 잡았다.", stages: 2 },
+  { label: "num_stages = 3", summary: "49,152바이트 = 48KiB", note: "세 벌에 8,192개씩, 한 값에 2바이트씩 든다. 단계가 늘면 읽는 동안 다른 계산을 더 할 수 있다. 공유 메모리 사용량이 늘면 한 SM에 함께 놓일 인스턴스 수는 줄 수 있다.", stages: 3 },
 ];
 
 const A_COLOR = "#2563eb";
@@ -28,11 +28,11 @@ const BAR_Y = 118;
 export default function StageMemoryViz() {
   return (
     <SceneShell
-      eyebrow="num_stages의 비용"
-      title="미리 읽는 단계 수만큼 A·B tile이 shared memory에 쌓입니다"
-      description="칸은 단계별로 미리 올려 두는 A·B tile, 막대는 올린 바이트입니다. SM(Streaming Multiprocessor)은 thread block을 받아 실행하는 GPU 안의 처리 단위이고, shared memory는 같은 thread block의 thread들이 함께 쓰는 메모리입니다."
-      note="SM의 shared memory 총량은 본문이 정하지 않아 그리지 않았습니다."
-      ariaLabel="num_stages 1, 2, 3에서 shared memory에 올리는 바이트 수"
+      eyebrow="단계 수와 메모리"
+      title="미리 읽을 단계마다 A와 B 타일 한 벌을 공유 메모리에 둔다"
+      description="각 칸이 단계별로 받을 타일 한 벌이고 막대는 바이트 수다. SM은 GPU 안에서 스레드 블록을 받아 실행한다. 같은 블록의 스레드끼리 공유 메모리를 쓴다."
+      note="이 예에서는 SM이 가진 공유 메모리 총량을 따로 정하지 않았다."
+      ariaLabel="단계가 하나씩 늘어 세 단계가 될 때까지 공유 메모리에 올리는 양"
       scenes={SCENES}
       render={(active) => {
         const { stages } = SCENES[active];
@@ -54,7 +54,7 @@ export default function StageMemoryViz() {
                 </g>
               );
             })}
-            <text x={BAR_X} y={108} fontSize={12} fill="currentColor">shared memory에 올린 바이트 · 막대 끝은 3단계 분량</text>
+            <text x={BAR_X} y={108} fontSize={12} fill="currentColor">공유 메모리 사용량 · 막대 끝이 세 벌</text>
             <rect x={BAR_X} y={BAR_Y} width={BAR_W} height={14} fill="#94a3b8" fillOpacity={0.18} stroke="#64748b" strokeWidth={1} />
             <rect x={BAR_X} y={BAR_Y} width={(BAR_W * stages * BYTES_PER_STAGE) / TOTAL} height={14} fill={A_COLOR} fillOpacity={0.5} />
             <text x={BAR_X + BAR_W} y={150} textAnchor="end" fontSize={13} fontWeight={700} fill="currentColor">

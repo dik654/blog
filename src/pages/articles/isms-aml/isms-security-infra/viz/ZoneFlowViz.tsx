@@ -7,19 +7,19 @@ import SceneShell from "./SceneShell";
  */
 const SCENES = [
   {
-    label: "승인된 flow 두 줄",
-    summary: "web→API 443 · API→DB 5432",
-    note: "점선 상자가 zone입니다. Zone은 신뢰를 저절로 주는 색깔이 아니라 policy를 적용하는 관리 단위입니다. 화살표 하나가 flow 기록 한 줄이고, 각 줄에 source·destination·protocol/service·identity·purpose·owner·expiry를 적습니다. DB로 가는 줄의 source는 API의 service identity입니다.",
+    label: "허용한 두 구간",
+    summary: "웹 → API 443 · API → DB 5432",
+    note: "점선은 같은 규칙을 적용하는 구역의 경계다. 급여 화면에서 API로 가는 요청과 API에서 데이터베이스로 가는 질의에 각각 다른 규칙을 적용한다.",
   },
   {
-    label: "적히지 않은 flow는 기본 거부",
-    summary: "web→DB 직접: 목록에 없음 → 거부",
-    note: "Default deny는 명시하지 않은 flow를 막는 기본값입니다. web이 DB에 바로 붙는 줄은 위 두 줄에 없으므로 막힙니다(이 예는 가정). 막았다는 결과도 관측해 기록으로 남깁니다.",
+    label: "목록에 없는 연결은 거절한다",
+    summary: "웹에서 DB로 직접 연결하면 거절",
+    note: "그림에서 급여 화면과 데이터베이스를 바로 잇는 줄은 없다. 목록에 없는 연결을 기본적으로 막도록 정했으므로 이 요청도 거절한다.",
   },
   {
-    label: "‘내부망 전체 허용’이면",
-    summary: "뚫린 한 곳에서 닿는 범위가 커짐",
-    note: "Lateral movement는 한 시스템에 들어온 공격자가 내부의 다른 시스템으로 옮겨 가는 것이고, blast radius는 그때 피해가 닿는 범위입니다. web 한 대가 뚫렸다고 가정하면, 두 줄만 열린 첫 장면에서는 API 443까지만 닿지만 내부망 전체를 열면 DB까지 어떤 port로든 닿습니다.",
+    label: "내부망 전체에 연결을 허용하면",
+    summary: "한 곳의 사고가 넓게 번질 수 있다",
+    note: "내부망 전체에 연결을 허용한 상황을 가정하자. 웹 서버 한 대에 문제가 생겼을 때 그 서버에서 접근할 수 있는 다른 시스템까지 영향을 받을 수 있다.",
   },
 ] as const;
 
@@ -52,11 +52,11 @@ function Arrow({ x1, x2, y, color, label, dashed = false }: { x1: number; x2: nu
 export default function ZoneFlowViz() {
   return (
     <SceneShell
-      eyebrow="Zone과 flow"
-      title="열어 둘 flow만 줄로 긋고 나머지는 기본으로 막습니다"
-      description="점선 상자는 zone, 상자 안은 급여 서비스의 web·API·DB, 화살표는 승인된 flow 한 줄입니다."
-      note="web→DB 직접 접속과 ‘web 한 대가 뚫림’은 기본 거부와 피해 범위를 보이려고 이 그림이 고른 예(가정)입니다."
-      ariaLabel="급여 web, API, DB 사이의 승인 flow, 기본 거부, 내부망 전체 허용 비교"
+      eyebrow="구역과 통신 경로"
+      title="허용한 통신에만 화살표를 그린다"
+      description="점선 상자에는 급여 화면과 API, 데이터베이스가 있다. 화살표가 어느 구역에서 출발해 어느 구역에 닿는지 살펴보자."
+      note="웹 서버가 데이터베이스에 직접 연결을 요청하거나 웹 서버 한 대가 침해된 상황은 가정이다."
+      ariaLabel="급여 화면과 API, 데이터베이스 사이의 연결 두 건과 기본 거절, 내부망 전체 허용의 차이"
       scenes={SCENES}
       render={(active) => (
         <svg viewBox="0 0 360 190" className="mx-auto h-auto w-full max-w-[560px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>
@@ -103,7 +103,7 @@ export default function ZoneFlowViz() {
                 ✕ 거부
               </text>
               <text x={180} y={20} fontSize={11.5} fill={BAD} textAnchor="middle">
-                web→DB 5432: 목록에 없음
+                웹 → DB 5432는 목록에 없음
               </text>
             </g>
           )}
@@ -115,7 +115,7 @@ export default function ZoneFlowViz() {
               <path d="M 58 96 C 58 30, 294 30, 294 92" fill="none" stroke={BAD} strokeWidth={1.25} strokeDasharray="4 3" />
               <polygon points="294,96 290,88 298,88" fill={BAD} />
               <text x={180} y={20} fontSize={11.5} fill={BAD} textAnchor="middle">
-                내부망 전체 허용 · 모든 port
+                내부망 전체 허용 · 모든 포트
               </text>
               <text x={294} y={178} fontSize={11.5} fontWeight={700} fill={BAD} textAnchor="middle">
                 여기까지 닿음
@@ -128,12 +128,12 @@ export default function ZoneFlowViz() {
 
           {active === 0 && (
             <text x={180} y={34} fontSize={11.5} fill={INK} textAnchor="middle">
-              화살표 하나 = flow 기록 한 줄
+              화살표 하나에 규칙 한 줄
             </text>
           )}
           {active === 1 && (
             <text x={180} y={178} fontSize={11.5} fill={INK} textAnchor="middle">
-              거부 결과도 log로 관측
+              거절한 기록도 확인
             </text>
           )}
         </svg>

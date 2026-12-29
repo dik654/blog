@@ -8,18 +8,18 @@ import VizFrame from "@/components/viz/VizFrame";
 const SCENES = ["주소 발견", "식별자 계산", "요약 교환", "양방향 판정", "호환 피어 유지"] as const;
 
 const NOTES = [
-  "로컬 노드는 원격 주소를 찾았지만 같은 genesis와 fork 이력을 따르는지는 아직 모릅니다. 주소 발견은 피어 신뢰나 체인 호환성 판정이 아닙니다.",
-  "로컬은 head 12라서 fork 5와 10을 모두 누산합니다. 원격은 head 9라서 fork 5까지만 누산하고 다음 fork 10을 함께 알립니다.",
-  "두 노드는 각자의 FORK_HASH와 FORK_NEXT를 네트워크 프로토콜의 항목으로 전달합니다. EIP-2124는 ENR이나 eth handshake처럼 삽입할 위치를 하나로 제한하지 않습니다.",
-  "로컬은 원격을 과거 접두 이력으로, 원격은 로컬을 자신이 아는 다음 fork를 적용한 미래 이력으로 재현합니다. 양쪽 모두 서로를 단순히 동기화 위치가 다른 피어로 설명합니다.",
-  "호환성 검사는 통과하지만 블록과 거래를 믿는다는 뜻은 아닙니다. 이후 세션·프로토콜·헤더·실행 검증이 각각 남아 있습니다.",
+  "상대의 주소를 찾았다. 두 노드가 같은 첫 블록에서 출발해 같은 변경을 거쳤는지, 상대가 신뢰할 만한지는 아직 모른다.",
+  "내 최신 높이는 12다. 내 노드는 5와 10을 모두 반영한다. 높이가 9인 상대는 5까지만 반영하고 다음 지점 10을 알린다.",
+  "양쪽이 FORK_HASH와 FORK_NEXT를 교환한다. EIP-2124는 두 값을 RLP라는 형식으로 묶어 노드 탐색용 ENR에 넣거나 eth 연결 때 보내는 등 여러 방식을 허용한다.",
+  "상대의 값은 내 노드가 예전에 쓰던 값이다. 상대도 자신이 아는 변경 지점 10을 반영하면 내 값을 얻는다. 양쪽 모두 동기화 위치가 다르다고 판단한다.",
+  "호환성 검사는 통과했다. 이어서 통신 세션과 프로토콜을 점검하고 블록 헤더와 거래 실행 결과를 검증해야 한다.",
 ] as const;
 
 const LOCAL_STATUS = [
   "주소 후보를 확인하는 중",
   "head 12 · H₁₀ · next 0",
   "(H₁₀, 0) 전송",
-  "원격 H₅는 로컬 과거 접두",
+  "H₅는 과거의 값",
   "호환 가능 · 자료 검증은 별도",
 ] as const;
 
@@ -27,7 +27,7 @@ const REMOTE_STATUS = [
   "체인 이력은 아직 모름",
   "head 9 · H₅ · next 10",
   "(H₅, 10) 전송",
-  "로컬 H₁₀은 알려진 fork 10 뒤 값",
+  "H₁₀은 10 이후의 값",
   "호환 가능 · 동기화 계속",
 ] as const;
 
@@ -45,9 +45,9 @@ export default function ForkIdHandshakeTraceViz() {
   return (
     <VizFrame
       eyebrow="한 피어 연결 추적"
-      title="head 12와 head 9가 서로를 받아들이는 과정"
-      description="서로 다른 Fork ID를 각자의 schedule로 설명할 수 있는지 양쪽에서 확인합니다."
-      note="H₅와 H₁₀은 fork 5와 10까지 CRC32를 누산한 설명용 기호입니다."
+      title="높이 12와 높이 9가 서로를 받아들이는 과정"
+      description="각자 아는 일정에 상대의 Fork ID를 대입해 본다."
+      note="H₅와 H₁₀은 각각 5와 10까지 CRC32를 계산한 값을 나타낸다."
       canvasClassName="px-2 py-2 sm:p-5"
     >
       <div
@@ -62,31 +62,31 @@ export default function ForkIdHandshakeTraceViz() {
       >
         <div className="grid grid-cols-[minmax(0,1fr)_2.5rem_minmax(0,1fr)] items-stretch gap-1.5 sm:grid-cols-[minmax(0,1fr)_4.5rem_minmax(0,1fr)] sm:gap-2">
           <div className={nodeClass(active, "local")}>
-            <p className="text-[9px] font-black text-primary sm:text-[10px]">로컬 노드 A</p>
-            <p className="mt-1 break-keep text-[10px] font-bold leading-4 sm:mt-2 sm:text-sm sm:leading-5">fork · 5 → 10</p>
-            <p className="mt-1 min-h-10 break-keep font-mono text-[9px] leading-4 text-muted-foreground sm:mt-2 sm:min-h-12 sm:text-xs sm:leading-5">
+            <p className="text-xs font-black text-primary sm:text-xs">로컬 노드 A</p>
+            <p className="mt-1 break-keep text-xs font-bold leading-4 sm:mt-2 sm:text-sm sm:leading-5">fork · 5 → 10</p>
+            <p className="mt-1 min-h-10 break-keep font-mono text-xs leading-4 text-muted-foreground sm:mt-2 sm:min-h-12 sm:text-xs sm:leading-5">
               {LOCAL_STATUS[active]}
             </p>
           </div>
 
           <div className="flex min-h-0 items-center justify-center border-x border-border text-center">
-            <span className={`text-[9px] font-bold transition-colors sm:text-[10px] ${active >= 2 ? "text-primary" : "text-muted-foreground"}`}>
+            <span className={`text-xs font-bold transition-colors sm:text-xs ${active >= 2 ? "text-primary" : "text-muted-foreground"}`}>
               {active < 2 ? "발견" : active === 2 ? "교환" : active === 3 ? "검증" : "유지"}
             </span>
           </div>
 
           <div className={nodeClass(active, "remote")}>
-            <p className="text-[9px] font-black text-primary sm:text-[10px]">원격 노드 B</p>
-            <p className="mt-1 break-keep text-[10px] font-bold leading-4 sm:mt-2 sm:text-sm sm:leading-5">fork · 5 → 10</p>
-            <p className="mt-1 min-h-10 break-keep font-mono text-[9px] leading-4 text-muted-foreground sm:mt-2 sm:min-h-12 sm:text-xs sm:leading-5">
+            <p className="text-xs font-black text-primary sm:text-xs">원격 노드 B</p>
+            <p className="mt-1 break-keep text-xs font-bold leading-4 sm:mt-2 sm:text-sm sm:leading-5">fork · 5 → 10</p>
+            <p className="mt-1 min-h-10 break-keep font-mono text-xs leading-4 text-muted-foreground sm:mt-2 sm:min-h-12 sm:text-xs sm:leading-5">
               {REMOTE_STATUS[active]}
             </p>
           </div>
         </div>
 
-        <div className="mt-2 grid grid-cols-3 gap-px bg-border p-px text-center text-[9px] leading-4 sm:mt-4 sm:text-[11px] sm:leading-5">
+        <div className="mt-2 grid grid-cols-3 gap-px bg-border p-px text-center text-xs leading-4 sm:mt-4 sm:text-[11px] sm:leading-5">
           {[
-            ["같은 genesis", active >= 1],
+            ["같은 첫 블록", active >= 1],
             ["알려진 일정으로 설명", active >= 3],
             ["자료 유효성", false],
           ].map(([label, done], index) => (
@@ -98,7 +98,7 @@ export default function ForkIdHandshakeTraceViz() {
         </div>
 
         <div className="mt-2 border-l-2 border-primary/50 pl-3 sm:mt-4 sm:pl-4">
-          <p className="text-[10px] font-black text-primary">
+          <p className="text-xs font-black text-primary">
             {String(active + 1).padStart(2, "0")} · {SCENES[active]}
           </p>
           <p className="mt-1 min-h-24 break-keep text-xs leading-5 text-muted-foreground sm:min-h-16 sm:text-sm sm:leading-6">

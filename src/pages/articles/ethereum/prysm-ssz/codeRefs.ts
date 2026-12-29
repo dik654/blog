@@ -16,8 +16,8 @@ func ReadOffset(buf []byte) uint64 {
     highlight: [1, 9],
     desc: "Prysm v7.3.1이 고정한 methodical-ssz의 4-byte offset 읽기·쓰기",
     annotations: [
-      { lines: [1, 4], color: "sky", note: "offset은 길이가 아니라 variable field의 시작 위치입니다." },
-      { lines: [6, 9], color: "emerald", note: "Schema가 field 폭과 다음 offset을 알아야 실제 slice를 정할 수 있습니다." },
+      { lines: [1, 4], color: "sky", note: "offset은 길이가 아니라 가변 field가 시작되는 위치다." },
+      { lines: [6, 9], color: "emerald", note: "Schema로 field 폭을 알고 다음 offset까지 알아야 실제 구간(slice)을 정할 수 있다." },
     ],
   },
   "ssz-list-root": {
@@ -44,9 +44,9 @@ func MerkleizeListSSZ[T Hashable](elements []T, limit uint64) ([32]byte, error) 
     highlight: [1, 18],
     desc: "Prysm v7.3.1의 list Merkle root와 mix-in-length 구현",
     annotations: [
-      { lines: [2, 6], color: "sky", note: "Limit이 정한 capacity tree까지 element roots를 Merkleize합니다." },
-      { lines: [8, 11], color: "amber", note: "현재 길이를 32-byte little-endian chunk에 기록합니다." },
-      { lines: [13, 18], color: "emerald", note: "Data root와 length chunk를 hash해 다른 길이의 list를 구분합니다." },
+      { lines: [2, 6], color: "sky", note: "Limit이 정한 capacity tree 크기까지 원소 root들을 Merkleize한다." },
+      { lines: [8, 11], color: "amber", note: "현재 길이를 32-byte little-endian chunk에 적는다." },
+      { lines: [13, 18], color: "emerald", note: "Data root와 length chunk를 함께 hash해 길이가 다른 list를 구분한다." },
     ],
   },
   "ssz-gindex": {
@@ -70,9 +70,9 @@ currentInfo = fieldSsz`,
     highlight: [1, 15],
     desc: "Prysm v7.3.1 SSZ query가 container path를 generalized index로 바꾸는 핵심 계산",
     annotations: [
-      { lines: [1, 5], color: "sky", note: "Field 이름의 의미는 고정한 schema와 fork에서만 결정됩니다." },
-      { lines: [7, 11], color: "amber", note: "Field 3개도 폭 4의 완전 이진 트리에 배치됩니다." },
-      { lines: [13, 15], color: "emerald", note: "Root=1, 폭=4, validators fieldPos=1이면 gindex=5입니다." },
+      { lines: [1, 5], color: "sky", note: "Field 이름의 뜻은 고정한 schema와 fork 안에서만 정해진다." },
+      { lines: [7, 11], color: "amber", note: "Field가 3개여도 폭 4인 완전 이진 트리에 놓는다." },
+      { lines: [13, 15], color: "emerald", note: "Root=1, 폭=4, validators의 fieldPos=1이면 gindex=5다." },
     ],
   },
 };

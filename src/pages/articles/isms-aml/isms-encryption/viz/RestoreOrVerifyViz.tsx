@@ -11,24 +11,24 @@ type Lane = readonly [string, string, string];
 const SCENES = [
   {
     label: "저장할 때",
-    summary: "계좌번호 → AEAD · 비밀번호 → hash",
-    account: ["계좌번호 원문", "data key(DEK)로 AEAD 암호화", "ciphertext·nonce·tag·key ID·schema 저장"] as Lane,
-    password: ["비밀번호 원문 + 계정별 salt", "Argon2id 등 password hash", "hash·salt·parameter·algorithm/version 저장"] as Lane,
-    note: "같은 '저장'이지만 결과물이 다릅니다. 계좌번호는 key가 있으면 되돌릴 수 있는 ciphertext로, 비밀번호는 되돌리는 절차가 없는 hash로 남습니다. AEAD는 암호화와 함께 변조를 확인하는 tag를 만드는 방식이고, DEK(data-encryption key)는 data를 직접 암호화하는 key입니다.",
+    summary: "계좌번호는 암호문으로, 비밀번호는 검증용 해시로",
+    account: ["계좌번호 원문", "자료용 키로 암호화", "암호문과 논스, 태그, 키 번호와 형식"] as Lane,
+    password: ["비밀번호와 계정별 솔트", "Argon2id 등 전용 해시 함수", "해시, 솔트, 설정과 버전"] as Lane,
+    note: "계좌번호는 승인된 경우에 다시 읽기 위해 암호화한다. 인증 태그로 자료의 변조 여부도 확인한다. 로그인 비밀번호는 전용 해시 함수로 검증에 필요한 결과만 만든다.",
   },
   {
     label: "다시 쓸 때",
-    summary: "복호화 vs 재계산·비교",
-    account: ["업무 조회 요청", "복호화 호출을 따로 authorize·audit", "원문 계좌번호로 업무 처리"] as Lane,
-    password: ["login 때 입력한 비밀번호", "저장된 salt·parameter로 다시 hash", "저장된 hash와 비교 → 같으면 통과"] as Lane,
-    note: "계좌번호는 업무상 원문이 다시 필요하므로 복호화합니다. 비밀번호는 원문을 꺼내지 않고, 입력값을 같은 방식으로 다시 계산해 저장된 hash와 같은지만 봅니다.",
+    summary: "계좌번호는 복원하고 비밀번호는 확인한다",
+    account: ["계좌 조회 요청", "권한 확인과 이력 기록", "계좌번호를 읽어 업무 처리"] as Lane,
+    password: ["로그인할 때 입력한 값", "저장한 설정으로 확인", "일치하면 비밀번호 검사 통과"] as Lane,
+    note: "계좌번호를 읽기 전에 누가 어떤 목적으로 조회하는지 확인한다. 로그인할 때는 검증된 라이브러리로 입력한 비밀번호가 맞는지 확인한다.",
   },
   {
-    label: "DB·hash dump 유출 재생",
-    summary: "기대 oracle: plaintext 0",
-    account: ["dump에 든 것: ciphertext 등", "복호화는 KMS·업무 authorize를 모두 통과해야 함", "기대 결과: plaintext 0"] as Lane,
-    password: ["dump에 든 것: hash·salt·parameter", "공격자가 추측값을 넣어 offline guess", "plaintext 0 · guess 비용과 breached-password policy 측정"] as Lane,
-    note: "본문 release gate의 첫 실패 주입입니다. 기대 결과는 두 경로 모두 plaintext 0이고, 비밀번호 쪽은 추측해 다시 계산하는 offline guess의 비용을 따로 측정합니다. 결과가 아니라 검사해야 할 기준입니다.",
+    label: "시험용 사본을 확인할 때",
+    summary: "두 사본 모두 원문을 저장한 곳은 영 건",
+    account: ["시험용 암호문 사본", "키 사용과 업무 권한 확인", "원문 보관 영 건"] as Lane,
+    password: ["로그인 검증용 기록", "솔트와 해시 설정 확인", "원문 보관 영 건"] as Lane,
+    note: "사본에 계좌번호나 비밀번호 원문이 없어야 한다. 키와 자료를 따로 보관했는지, 비밀번호 검증 설정을 올바르게 저장했는지도 확인한다. 원문이 없어도 노출된 기록은 별도 대응이 필요하다.",
   },
 ] as const;
 
@@ -53,10 +53,10 @@ function Row({ title, tone, steps }: { title: string; tone: "blue" | "amber"; st
 export default function RestoreOrVerifyViz() {
   return (
     <SceneShell
-      eyebrow="복원 vs 검증"
-      title="다시 읽어야 하는 계좌번호와 맞는지만 보면 되는 비밀번호는 다른 길을 갑니다"
-      description="위 줄은 급여 계좌번호, 아래 줄은 로그인 비밀번호입니다. 칸은 번호 순서대로 일어나고, 테두리 색이 있는 칸이 그 장면의 결과입니다."
-      ariaLabel="계좌번호 암호화와 비밀번호 hash가 저장, 재사용, 유출 재생에서 어떻게 다른지 비교"
+      eyebrow="복원과 확인"
+      title="계좌번호는 다시 읽고 비밀번호는 맞는지 확인한다"
+      description="위는 급여 계좌번호, 아래는 로그인 비밀번호다. 왼쪽부터 차례로 읽는다. 색 테두리가 결과를 보여 준다."
+      ariaLabel="계좌번호와 비밀번호의 저장, 사용, 사본 확인 과정"
       scenes={SCENES}
       render={(active) => (
         <StableSceneStack

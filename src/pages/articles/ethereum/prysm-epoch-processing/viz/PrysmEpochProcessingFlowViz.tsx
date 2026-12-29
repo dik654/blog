@@ -5,14 +5,14 @@ import VizFrame from "@/components/viz/VizFrame";
 const SCENES = ["전체", "입력", "Fork", "Finality", "보상", "Queue", "Rotation", "출력"] as const;
 
 const NOTES = [
-  "Slot 351의 state에서 시작합니다. 다음 slot 352가 epoch 11의 시작이므로, slot을 352로 올리기 전에 epoch 10의 누적 state를 정산합니다.",
-  "설명용 state에는 active balance 96, timely-target 참여 64, pending deposit 40·32가 있습니다. 세 validator의 effective balance를 각각 32로 두었습니다.",
-  "Prysm의 공통 wrapper는 state.Version()을 읽어 fork별 ProcessEpoch를 하나만 선택합니다. 이 장면은 Fulu state 경로이며 다른 fork의 호출 목록을 섞지 않습니다.",
-  "참여 기록을 한 번 집계한 뒤 target balance 64와 active balance 96을 비교합니다. 3×64=2×96이므로 2/3 조건을 만족하지만 finalization은 기존 justification bits와 checkpoint 간격까지 맞아야 합니다.",
-  "같은 participation precompute를 보상·패널티 계산에 재사용합니다. 참여한 validator는 해당 flag reward 후보가 되고, target을 놓친 validator는 target penalty와 inactivity penalty 후보가 됩니다.",
-  "Registry·slashing 뒤 pending queue를 처리합니다. Churn budget 64에서 amount 40은 적용되지만 다음 amount 32는 남은 24보다 커서 다음 epoch로 남습니다.",
-  "Effective balance와 여러 ring을 갱신한 뒤 current participation을 previous로 옮기고 current를 0으로 초기화합니다. Fulu는 마지막에 proposer lookahead의 오래된 epoch를 밀어내고 새 epoch를 채웁니다.",
-  "Epoch post-state가 완성되면 호출자가 slot을 352로 올립니다. 이 결과는 block 352 처리 전 state이며, block validity·fork-choice head·finality 완료를 뜻하지 않습니다.",
+  "Slot 351의 state에서 시작한다. 다음 slot 352가 epoch 11의 시작이므로, slot을 352로 올리기 전에 epoch 10의 누적 state를 정산한다.",
+  "설명용 state에는 active balance 96, timely-target 참여 64, pending deposit 40·32가 있고, 세 validator의 effective balance를 각각 32로 두었다.",
+  "Prysm의 공통 wrapper는 state.Version()을 읽어 fork별 ProcessEpoch를 하나만 선택한다. 이 장면은 Fulu state 경로이며 다른 fork의 호출 목록을 섞지 않는다.",
+  "참여 기록을 한 번 집계한 뒤 target balance 64와 active balance 96을 비교한다. 3×64=2×96이므로 2/3 조건을 만족하지만, finalization은 기존 justification bits와 checkpoint 간격까지 맞아야 한다.",
+  "같은 participation precompute를 보상·패널티 계산에 다시 쓴다. 참여한 validator는 해당 flag reward 후보가 되고, target을 놓친 validator는 target penalty와 inactivity penalty 후보가 된다.",
+  "Registry·slashing 뒤 pending queue를 처리한다. Churn budget 64에서 amount 40은 적용되지만 다음 amount 32는 남은 24보다 커서 다음 epoch로 남는다.",
+  "Effective balance와 여러 ring을 갱신한 뒤 current participation을 previous로 옮기고 current를 0으로 초기화한다. Fulu는 마지막에 proposer lookahead의 오래된 epoch를 밀어내고 새 epoch를 채운다.",
+  "Epoch post-state가 완성되면 호출자가 slot을 352로 올린다. 이 결과는 block 352 처리 전 state이며, block validity·fork-choice head·finality 완료를 뜻하지 않는다.",
 ] as const;
 
 const RECEIPTS = [
@@ -159,9 +159,9 @@ export default function PrysmEpochProcessingFlowViz() {
   return (
     <VizFrame
       eyebrow="개념 경로 · slot 351에서 352"
-      title="참여 기록을 정산한 뒤 다음 Epoch 상태를 준비합니다"
-      description="하나의 Fulu BeaconState가 finality·보상·패널티·validator queue·rotation을 어떤 순서로 통과하는지 추적합니다."
-      note="96·64·40·32는 순서와 조건을 세기 위한 설명용 stake 단위입니다. 함수 순서는 consensus-specs v1.7.0-beta.4와 Prysm v7.3.1 source에서 확인했으며 실행 시간은 측정하지 않았습니다."
+      title="참여 기록을 정산한 뒤 다음 Epoch 상태를 준비한다"
+      description="하나의 Fulu BeaconState가 finality·보상·패널티·validator queue·rotation을 어떤 순서로 통과하는지 추적한다."
+      note="96·64·40·32는 순서와 조건을 세기 위한 설명용 stake 단위다. 함수 순서는 consensus-specs v1.7.0-beta.4와 Prysm v7.3.1 source에서 확인했으며 실행 시간은 측정하지 않았다."
       canvasClassName="px-2 py-2 sm:p-5"
       documentFlow
     >

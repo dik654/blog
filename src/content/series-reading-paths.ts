@@ -82,7 +82,7 @@ export const SERIES_READING_PATHS = {
       {
         label: "Wire format과 신뢰",
         purpose:
-          "받은 byte를 consensus object로 만들고 서명·topic 규칙을 검증합니다.",
+          "받은 byte를 consensus object로 만들고 서명·topic 규칙을 검증한다.",
         slugs: [
           "prysm-ssz",
           "prysm-bls",
@@ -93,7 +93,7 @@ export const SERIES_READING_PATHS = {
       {
         label: "Beacon state 전이",
         purpose:
-          "slot·epoch·block operation이 같은 state를 어떤 순서로 바꾸는지 봅니다.",
+          "slot·epoch·block operation이 같은 state를 어떤 순서로 바꾸는지 본다.",
         slugs: [
           "prysm-beacon-state",
           "prysm-slot-processing",
@@ -104,7 +104,7 @@ export const SERIES_READING_PATHS = {
       {
         label: "Head·finality·복구",
         purpose:
-          "fork choice와 FFG finality, sync·DB·cache의 책임을 분리합니다.",
+          "fork choice와 FFG finality, sync·DB·cache의 책임을 나눈다.",
         slugs: [
           "prysm-forkchoice",
           "prysm-finality",

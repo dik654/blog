@@ -14,19 +14,19 @@ const SCENES = [
     label: "검증 전 branch",
     summary: "E₀ 뒤로 optimistic",
     states: ["valid", "optimistic", "optimistic", "optimistic"],
-    note: "E₀ 뒤의 E₁·E₂와 E₂의 자식 E₃은 아직 VALID로 확정되지 않아 optimistic 후보로 남아 있다고 둡니다(가정). E₃은 descendant를 보이려고 넣은 가정 node입니다.",
+    note: "E₀ 뒤의 E₁·E₂와 E₂의 자식 E₃은 아직 VALID로 확정되지 않아 optimistic 후보로 남아 있다고 둔다(가정). E₃은 descendant를 보이려고 넣은 가정 node다.",
   },
   {
     label: "INVALID 응답",
     summary: "newPayload(E₂) → INVALID · LVH = E₀",
     states: ["valid", "invalid", "invalid", "optimistic"],
-    note: "E₂가 INVALID이고 latestValidHash(LVH, 마지막으로 valid인 hash)가 E₀이면, E₀ 다음부터 E₂까지는 valid로 계속 취급할 수 없습니다. E₂만이 아니라 E₁도 포함됩니다.",
+    note: "E₂가 INVALID이고 latestValidHash(LVH, 마지막으로 valid인 hash)가 E₀이면, E₀ 다음부터 E₂까지는 valid로 계속 취급할 수 없다. E₂만이 아니라 E₁도 포함된다.",
   },
   {
     label: "descendant까지 제거",
     summary: "E₁ · E₂ · E₃ 제거 → E₀ 남음",
     states: ["valid", "removed", "removed", "removed"],
-    note: "Prysm은 fork-choice store에서 invalid root와 그 descendant를 찾고, 연결된 block·state를 제거합니다. invalid 구간 위에 쌓인 E₃도 함께 빠집니다.",
+    note: "Prysm은 fork-choice store에서 invalid root와 그 descendant를 찾고, 연결된 block·state를 제거한다. invalid 구간 위에 쌓인 E₃도 함께 빠진다.",
   },
 ] as const satisfies readonly { label: string; summary: string; states: readonly NodeState[]; note: string }[];
 
@@ -48,8 +48,8 @@ export default function InvalidPruneViz() {
   return (
     <SceneShell
       eyebrow="INVALID와 latestValidHash"
-      title="INVALID 하나가 E₀ 뒤의 branch 전체를 끊습니다"
-      description="상자 하나가 execution payload 하나이고, 화살표는 parent → child입니다. latestValidHash는 execution client가 '여기까지는 valid'라고 돌려주는 마지막 hash입니다."
+      title="INVALID 하나가 E₀ 뒤의 branch 전체를 끊는다"
+      description="상자 하나가 execution payload 하나이고, 화살표는 parent → child다. latestValidHash는 execution client가 '여기까지는 valid'라고 돌려주는 마지막 hash다."
       ariaLabel="E₂의 INVALID 응답과 latestValidHash E₀를 기준으로 E₁, E₂와 descendant를 제거하는 세 장면"
       scenes={SCENES}
       render={(active) => {

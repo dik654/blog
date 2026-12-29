@@ -3,7 +3,7 @@ import SceneShell from "./SceneShell";
 /**
  * 본문 대응: #index-source — 변동 차입 계수의 3차 근사 1+x+x²/2+x³/6과 e^x 비교.
  * x=0.1 → 1.105166667 vs 1.105170918 (차이 약 0.0000043), x=1 → 2.666666667 vs 2.718281828 (차이 약 0.0516).
- * x는 연율×경과초/1년. 정수 반올림은 제외합니다.
+ * x는 연율×경과초/1년. 정수 반올림은 제외한다.
  */
 const cubic = (x: number) => 1 + x + (x * x) / 2 + (x * x * x) / 6;
 const gap = (x: number) => Math.exp(x) - cubic(x);
@@ -21,16 +21,16 @@ function line(f: (x: number) => number, lo: number, hi: number) {
 }
 
 const SCENES = [
-  { label: "두 곡선", summary: "x=1: 2.6667 vs 2.7183", lo: 1, hi: 2.8, ticks: [1, 1.6, 2.2, 2.8], note: "파란 선이 코드의 3차 근사 1+x+x²/2+x³/6, 회색 점선이 e^x입니다. 같은 축에서는 x가 작을 때 두 선이 겹쳐 보이고, x=1 근처에서야 틈이 보입니다." },
-  { label: "차이만 확대", summary: "0.0000043 → 0.0516", lo: 0, hi: 0.06, ticks: [0, 0.02, 0.04, 0.06], note: "세로축을 e^x − 근사값으로 바꿔 확대했습니다. x=0.1의 차이는 약 0.0000043이지만 x=1에서는 약 0.0516입니다. x는 연율×경과초/1년이므로 미갱신 기간이 길거나 이율이 높을수록 커집니다." },
+  { label: "두 곡선", summary: "x=1의 두 값 2.6667과 2.7183", lo: 1, hi: 2.8, ticks: [1, 1.6, 2.2, 2.8], note: "파란 선은 코드의 3차 근사 1+x+x²/2+x³/6이고 회색 점선은 e^x다. 같은 축에서 두 선은 x가 작을 때 겹쳐 보이고 x=1 근처에서 틈이 보인다." },
+  { label: "차이만 확대", summary: "0.0000043 → 0.0516", lo: 0, hi: 0.06, ticks: [0, 0.02, 0.04, 0.06], note: "세로축에 e^x와 근삿값의 차이만 확대했다. x=0.1의 차이는 약 0.0000043이고 x=1에서는 약 0.0516이다. x는 연율×경과 초/1년이므로 갱신하지 않은 기간이 길거나 이율이 높을수록 커진다." },
 ] as const;
 
 export default function CubicApproxGapViz() {
   return (
     <SceneShell
       eyebrow="시간에 따른 차입 계수"
-      title="3차 근사와 e^x의 차이는 x가 커질수록 빠르게 벌어집니다"
-      description="가로축 x는 연율×경과초/1년을 소수로 쓴 값입니다. 정수 반올림을 뺀 수식끼리 비교합니다."
+      title="3차 근사와 e^x의 차이는 x가 커질수록 빠르게 벌어진다"
+      description="가로축 x는 연율×경과초/1년을 소수로 쓴 값이다. 정수 반올림을 뺀 수식끼리 비교한다."
       ariaLabel="1+x+x²/2+x³/6과 e^x의 비교, 그리고 그 차이"
       scenes={SCENES}
       render={(active) => {

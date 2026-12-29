@@ -23,27 +23,27 @@ const SCENES = [
   {
     label: "local bit",
     summary: "261 − 2 × 128 = 5 → local bit 5",
-    note: "Subnet 2의 contribution은 128 bits입니다. Position 261에서 앞선 두 subnet의 256을 빼면 local bit 5가 켜집니다.",
+    note: "Subnet 2의 contribution은 128 bits다. Position 261에서 앞선 두 subnet의 256을 빼면 local bit 5가 켜진다.",
   },
   {
     label: "128-bit × 4",
     summary: "contribution 4개 × 128 bits",
-    note: "Slot 101 proposer는 slot 100·R100에 맞는 contribution 중 subnet마다 참여가 가장 많은 것을 고릅니다. 다른 position의 참여는 그리지 않았습니다.",
+    note: "Slot 101 proposer는 slot 100·R100에 맞는 contribution 중 subnet마다 참여가 가장 많은 것을 고른다. 다른 position의 참여는 그리지 않았다.",
   },
   {
     label: "이어 붙이기",
     summary: "offset 2 × 128 = 256 → 256 + 5 = 261",
-    note: "Proposer가 subnet 0·1·2·3 구간을 순서대로 이어 512 bits를 만듭니다. Subnet 2 구간은 256에서 시작하므로 local bit 5는 bit 261이 됩니다.",
+    note: "Proposer가 subnet 0·1·2·3 구간을 순서대로 이어 512 bits를 만든다. Subnet 2 구간은 256에서 시작하므로 local bit 5는 bit 261이 된다.",
   },
   {
     label: "서명 합치기",
     summary: "aggregate signature 4개 → BLS signature 1개",
-    note: "네 contribution의 aggregate signatures도 한 BLS signature로 합쳐 bits와 함께 block 101의 SyncAggregate에 넣습니다.",
+    note: "네 contribution의 aggregate signatures도 한 BLS signature로 합쳐 bits와 함께 block 101의 SyncAggregate에 넣는다.",
   },
   {
     label: "unique 압축",
     summary: "512 bits ↔ 511 keys (가정) → 어긋남",
-    note: "두 자리를 가진 V37을 unique 목록으로 줄이면, 중복이 V37뿐이라 가정해도 key는 511개라 512 bits와 맞지 않습니다. 그래서 position ordering을 유지합니다.",
+    note: "두 자리를 가진 V37을 unique 목록으로 줄이면, 중복이 V37뿐이라 가정해도 key는 511개라 512 bits와 맞지 않는다. 그래서 position ordering을 유지한다.",
   },
 ] as const;
 
@@ -52,8 +52,8 @@ export default function BitOffsetViz() {
     <SceneShell
       eyebrow="Local bit와 전체 offset"
       title="Subnet 2의 local bit 5가 block 101에서 전체 bit 261로 돌아가는 길"
-      description="위 네 줄은 subnet별 128-bit contribution, 아래 띠는 proposer가 이어 붙인 512 bits입니다. 주황색이 V37의 position입니다."
-      note="V37·position 261·slot 100/101은 본문의 설명용 예입니다. 512 positions와 4 subnets는 mainnet preset 값입니다."
+      description="위 네 줄은 subnet별 128-bit contribution, 아래 띠는 proposer가 이어 붙인 512 bits다. 주황색이 V37의 position이다."
+      note="V37·position 261·slot 100/101은 본문의 설명용 예다. 512 positions와 4 subnets는 mainnet preset 값이다."
       ariaLabel="Subnet contribution의 local bit가 512-bit SyncAggregate의 전체 bit로 바뀌는 과정"
       scenes={SCENES}
       render={(active) => {

@@ -30,7 +30,7 @@ const SCENES: readonly Scene[] = [
     marks: [],
     showSig: false,
     sendTo: [],
-    note: "Mainnet 위원회는 512개의 자리(position)이고, 128개씩 네 subnet(gossip 전파 구간)으로 나뉩니다. 칸 수는 서로 다른 validator 수가 아닙니다.",
+    note: "Mainnet 위원회는 512개의 자리(position)이고, 128개씩 네 subnet(gossip 전파 구간)으로 나뉜다. 칸 수는 서로 다른 validator 수가 아니다.",
   },
   {
     label: "한 명, 두 자리",
@@ -38,7 +38,7 @@ const SCENES: readonly Scene[] = [
     marks: [5, 261],
     showSig: false,
     sendTo: [],
-    note: "뽑힌 validator를 후보에서 빼지 않으므로 같은 validator가 다시 뽑힐 수 있습니다. 본문 예에서 V37의 public key는 position 5와 261 두 자리에 나타납니다.",
+    note: "뽑힌 validator를 후보에서 빼지 않으므로 같은 validator가 다시 뽑힐 수 있다. 본문 예에서는 V37의 public key가 position 5와 261 두 자리에 나타난다.",
   },
   {
     label: "서명 하나",
@@ -46,7 +46,7 @@ const SCENES: readonly Scene[] = [
     marks: [5, 261],
     showSig: true,
     sendTo: [],
-    note: "V37의 signature는 하나지만 committee ordering의 두 position에 대응할 수 있습니다. 512 positions를 서로 다른 validator 512명으로 읽으면 안 됩니다.",
+    note: "V37의 signature는 하나지만 committee ordering의 두 position에 대응할 수 있다. 512 positions를 서로 다른 validator 512명으로 읽으면 안 된다.",
   },
   {
     label: "subnet별 전파",
@@ -54,7 +54,7 @@ const SCENES: readonly Scene[] = [
     marks: [5, 261],
     showSig: true,
     sendTo: [0, 2],
-    note: "5는 0–127 구간인 subnet 0, 261은 256–383 구간인 subnet 2입니다. Subnet이 다르므로 같은 message를 두 subnet에 한 번씩 보냅니다.",
+    note: "5는 0–127 구간인 subnet 0, 261은 256–383 구간인 subnet 2다. Subnet이 다르므로 같은 message를 두 subnet에 한 번씩 보낸다.",
   },
   {
     label: "같은 subnet",
@@ -62,7 +62,7 @@ const SCENES: readonly Scene[] = [
     marks: [261, 300],
     showSig: true,
     sendTo: [2],
-    note: "두 자리가 261과 300(가정)이면 둘 다 subnet 2입니다. 같은 subnet 안의 여러 position은 중복 전파할 필요가 없어 한 번만 보냅니다.",
+    note: "두 자리가 261과 300(가정)이면 둘 다 subnet 2다. 같은 subnet 안의 여러 position은 중복 전파할 필요가 없어 한 번만 보낸다.",
   },
 ];
 
@@ -70,9 +70,9 @@ export default function CommitteePositionsViz() {
   return (
     <SceneShell
       eyebrow="Position과 validator identity"
-      title="512칸은 512명이 아니라 512자리이고, 한 명이 두 자리를 가질 수 있습니다"
-      description="띠 하나가 mainnet 위원회의 512 positions, 네 구간이 128 positions씩인 subnet입니다."
-      note="V37과 position 5·261은 본문의 설명용 예입니다. 261·300 조합은 같은 subnet 안 전파를 보이려는 가정입니다."
+      title="512칸은 512명이 아니라 512자리이고, 한 명이 두 자리를 가질 수 있다"
+      description="띠 하나가 mainnet 위원회의 512 positions, 네 구간이 128 positions씩인 subnet이다."
+      note="V37과 position 5·261은 본문의 설명용 예다. 261·300 조합은 같은 subnet 안 전파를 보이려는 가정이다."
       ariaLabel="512 positions와 네 subnet 위에서 같은 validator가 두 자리를 차지하는 경우와 전파 횟수"
       scenes={SCENES}
       render={(active) => {

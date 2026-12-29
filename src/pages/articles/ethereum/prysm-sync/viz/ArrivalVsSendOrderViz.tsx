@@ -2,7 +2,7 @@ import SceneShell from "./SceneShell";
 
 /**
  * 본문 대응: #initial-sync Lookahead — 응답 도착 순서와 consumer 전달 순서가 다르다.
- * 네 range를 미리 요청하고, 도착 순서는 109–112 → 101–104 → 105–108 → 113–116으로 가정합니다.
+ * 네 range를 미리 요청하고, 도착 순서는 109–112 → 101–104 → 105–108 → 113–116으로 가정한다.
  * 규칙: 첫 machine이거나 앞 machine이 모두 new·scheduled·dataParsed를 벗어났을 때만 sent.
  */
 type MachineState = "new" | "scheduled" | "dataParsed" | "sent";
@@ -23,7 +23,7 @@ const SCENES: readonly {
     states: ["scheduled", "scheduled", "scheduled", "scheduled"],
     arrived: null,
     sentOrder: [],
-    note: "Queue는 network I/O를 위해 네 range를 미리 요청할 수 있습니다. 이 예에서는 네 range를 모두 요청해 둔 상태에서 시작합니다. 아직 어떤 응답도 오지 않았으므로 consumer에게 보낸 range는 없습니다.",
+    note: "Queue는 network I/O를 위해 네 range를 미리 요청할 수 있다. 이 예는 넷을 모두 요청해 둔 데서 시작하는데, 아직 아무 응답도 오지 않아 consumer에게 보낸 range는 없다.",
   },
   {
     label: "109–112 먼저 도착",
@@ -31,7 +31,7 @@ const SCENES: readonly {
     states: ["scheduled", "scheduled", "dataParsed", "scheduled"],
     arrived: 2,
     sentOrder: [],
-    note: "셋째 range의 응답이 가장 먼저 왔다고 가정합니다. 이 machine은 dataParsed로 응답을 보관하지만, 앞의 101–104와 105–108이 아직 scheduled이므로 보내지 않고 기다립니다.",
+    note: "셋째 range의 응답이 가장 먼저 왔다고 가정한다. 이 machine은 dataParsed 상태로 응답을 보관할 뿐, 앞의 101–104와 105–108이 아직 scheduled라서 보내지 않고 기다린다.",
   },
   {
     label: "101–104 도착",
@@ -39,7 +39,7 @@ const SCENES: readonly {
     states: ["sent", "scheduled", "dataParsed", "scheduled"],
     arrived: 0,
     sentOrder: [0],
-    note: "첫 machine은 앞에 기다릴 range가 없으므로 consumer에게 보냅니다. 109–112는 105–108이 아직 scheduled라 계속 기다립니다.",
+    note: "첫 machine은 앞에 기다릴 range가 없으니 곧바로 consumer에게 보낸다. 105–108이 아직 scheduled인 탓에 109–112는 계속 기다려야 한다.",
   },
   {
     label: "105–108 도착",
@@ -47,7 +47,7 @@ const SCENES: readonly {
     states: ["sent", "sent", "sent", "scheduled"],
     arrived: 1,
     sentOrder: [0, 1, 2],
-    note: "105–108의 앞 machine은 이미 sent이므로 보낼 수 있습니다. 그러면 109–112의 앞 machine 둘이 모두 sent가 되어, 먼저 받아 두었던 109–112도 그 뒤에 전달됩니다.",
+    note: "105–108의 앞 machine은 이미 sent라서 보낼 수 있다. 그러면 109–112 앞의 두 machine이 모두 sent가 되므로, 먼저 받아 두었던 109–112도 뒤이어 전달된다.",
   },
   {
     label: "113–116 도착",
@@ -55,7 +55,7 @@ const SCENES: readonly {
     states: ["sent", "sent", "sent", "sent"],
     arrived: 3,
     sentOrder: [0, 1, 2, 3],
-    note: "마지막 range까지 전달됩니다. 도착 순서는 109 → 101 → 105 → 113이었지만 consumer가 받은 순서는 101 → 105 → 109 → 113입니다. Consumer는 이 순서대로 blockchain receiver에 처리를 요청합니다.",
+    note: "마지막 range까지 전달됐다. 도착 순서는 109 → 101 → 105 → 113이었지만 consumer가 받은 순서는 101 → 105 → 109 → 113이며, consumer는 이 순서대로 blockchain receiver에 처리를 요청한다.",
   },
 ];
 
@@ -79,8 +79,8 @@ export default function ArrivalVsSendOrderViz() {
   return (
     <SceneShell
       eyebrow="Lookahead queue · 설명용 4-slot batch"
-      title="응답이 도착한 순서가 아니라 앞 range가 풀린 순서로 내보냅니다"
-      description="한 줄이 range 하나를 맡은 state machine입니다. scheduled는 요청을 보낸 상태, dataParsed는 응답을 받아 보관한 상태, sent는 consumer에게 넘긴 상태입니다. 도착 순서는 예를 위한 가정입니다."
+      title="응답이 도착한 순서가 아니라 앞 range가 풀린 순서로 내보낸다"
+      description="한 줄은 range 하나를 맡은 state machine이다. scheduled는 요청을 보낸 상태, dataParsed는 응답을 받아 보관한 상태, sent는 consumer에게 넘긴 상태를 뜻한다. 도착 순서는 예를 들려고 가정한 것이다."
       ariaLabel="네 range의 응답 도착 순서와 consumer 전달 순서 비교"
       scenes={SCENES}
       render={(active) => {

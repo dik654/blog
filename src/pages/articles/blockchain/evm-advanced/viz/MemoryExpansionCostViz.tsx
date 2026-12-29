@@ -2,10 +2,10 @@ import SceneShell from "./SceneShell";
 
 /**
  * 본문 대응: #memory-create 두 번째 식 — C_mem(a)=3a+floor(a²/512), ΔC=C(a_new)−C(a_old).
- * 이미 1 word를 쓴 프레임이 한 byte(size=1)를 점점 먼 offset에 쓰는 경우(가정).
+ * 이미 1 word를 쓴 프레임이 한 byte(size=1)를 점점 먼 위치에 쓰는 경우(가정).
  * a_new=ceil((offset+1)/32): 64 → 3, 31,999 → 1,000, 319,999 → 10,000.
  * C(1)=3, C(3)=9, C(1,000)=3,000+1,953=4,953, C(10,000)=30,000+195,312=225,312.
- * 남은 gas 100,000은 경계를 보이려는 가정입니다.
+ * 남은 가스 100,000은 경계를 보이려는 가정이다.
  */
 const cost = (a: number) => 3 * a + Math.floor((a * a) / 512);
 const A_OLD = 1;
@@ -13,32 +13,32 @@ const GAS_LEFT = 100000;
 
 const SCENES = [
   {
-    label: "이미 쓴 memory",
+    label: "이미 쓴 메모리",
     summary: "a_old = 1 word · C = 3",
     aNew: 1,
     offset: null,
-    note: "Memory는 32-byte 묶음인 word 단위로 늘어납니다. 이 프레임은 offset 0~31만 써서 활성 word가 1개이고, 지금까지 낸 누적 비용은 C(1)=3입니다(가정).",
+    note: "메모리는 32바이트 묶음(word) 단위로 늘어난다. 이 프레임이 위치 0~31만 썼다고 가정한다. 활성 묶음은 1개이고 이미 낸 누적 비용은 C(1)=3이다.",
   },
   {
-    label: "가까운 offset",
+    label: "가까운 위치",
     summary: "offset 64 → a_new = 3 · ΔC = 6",
     aNew: 3,
     offset: 64,
-    note: "offset 64에 1 byte를 쓰면 ceil(65/32)=3 word까지 늘어납니다. C(3)=9에서 이미 낸 C(1)=3을 빼 이번 확장 비용은 6입니다. 그래프 왼쪽 끝이라 거의 0에 붙어 보입니다.",
+    note: "위치 64에 1바이트를 쓰면 ceil(65/32)=3묶음이 필요하다. C(3)=9에서 이미 낸 C(1)=3을 빼면 확장 비용은 6이다. 그림에서는 왼쪽 끝이라 거의 0에 붙어 보인다.",
   },
   {
-    label: "먼 offset",
+    label: "먼 위치",
     summary: "offset 31,999 → 1,000 word · ΔC = 4,950",
     aNew: 1000,
     offset: 31999,
-    note: "한 byte만 써도 사이의 word까지 한 번에 활성화되어 1,000 word가 됩니다. C(1,000)=3,000+1,953=4,953이고 이미 낸 3을 빼 4,950을 냅니다. opcode 자체 비용은 따로 더합니다.",
+    note: "한 바이트만 써도 중간까지 한꺼번에 1,000묶음으로 늘어난다. C(1,000)=3,000+1,953=4,953에서 이미 낸 3을 빼 4,950을 낸다. 명령 자체의 비용은 따로 더한다.",
   },
   {
-    label: "아주 먼 offset",
+    label: "아주 먼 위치",
     summary: "offset 319,999 → ΔC = 225,309",
     aNew: 10000,
     offset: 319999,
-    note: "word 수는 앞 장면의 10배인데 누적 비용은 4,953의 약 45배인 225,312이고, 그중 195,312가 a²/512 항입니다. 남은 gas가 100,000이면(가정) 확장 비용을 먼저 못 내 효과 없이 예외 종료합니다.",
+    note: "묶음 수는 앞 장면의 10배지만 누적 비용은 4,953의 약 45배인 225,312다. 이 중 195,312는 a²/512에서 나온다. 남은 가스가 100,000이라고 가정하면 확장 비용을 낼 수 없어 변경을 남기지 못하고 예외로 끝난다.",
   },
 ] as const;
 
@@ -61,11 +61,11 @@ const X_TICKS = [0, 5000, 10000] as const;
 export default function MemoryExpansionCostViz() {
   return (
     <SceneShell
-      eyebrow="memory 확장 비용"
-      title="한 byte를 멀리 쓰면 사이 memory까지 한꺼번에 값을 냅니다"
-      description="가로축은 활성 memory word 수 a(1 word = 32 bytes), 세로축은 누적 비용 C(a)=3a+⌊a²/512⌋입니다. 이미 1 word를 쓴 프레임이 1 byte를 점점 먼 offset에 쓰는 경우를 가정합니다."
-      note="식은 본문이 인용한 Yellow Paper Shanghai 규칙입니다. 이번 연산이 내는 것은 곡선 위 두 점의 높이 차이 ΔC뿐이며, opcode 자체 비용과 복사 word 비용은 별도입니다."
-      ariaLabel="활성 word 수가 커질수록 이차항 때문에 빠르게 커지는 memory 확장 비용"
+      eyebrow="메모리 확장 비용"
+      title="한 바이트만 써도 중간의 메모리까지 확장 비용을 낸다"
+      description="가로축은 메모리 묶음 수 a(1묶음 = 32바이트), 세로축은 누적 비용 C(a)=3a+⌊a²/512⌋이다. 각 장면에서 처음 1묶음만 쓰던 프레임이 제각기 다른 위치에 1바이트를 쓴다고 가정한다."
+      note="옐로 페이퍼 상하이 판의 식을 쓴다. 이번 확장 비용은 곡선 위 두 점의 높이 차이 ΔC다. 명령 자체의 비용과 복사 비용은 따로 더한다."
+      ariaLabel="묶음 수가 커질수록 이차항 때문에 빠르게 커지는 메모리 확장 비용"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
@@ -87,7 +87,7 @@ export default function MemoryExpansionCostViz() {
               {X_TICKS.map((t) => (
                 <text key={t} x={sx(t)} y={BASE + 14} textAnchor="middle" fontSize={10} fill="#64748b">{t.toLocaleString("en-US")}</text>
               ))}
-              <text x={R} y={BASE + 27} textAnchor="end" fontSize={10} fill="#64748b">활성 word 수 a</text>
+              <text x={R} y={BASE + 27} textAnchor="end" fontSize={10} fill="#64748b">묶음 수 a</text>
               <line x1={L} x2={R} y1={BASE} y2={BASE} stroke="#94a3b8" strokeWidth={1} />
               <line x1={sx(0)} y1={sy(0)} x2={sx(X_MAX)} y2={sy(3 * X_MAX)} stroke="#94a3b8" strokeWidth={1} strokeDasharray="4 3" />
               <text x={sx(7000)} y={sy(3 * 7000) - 6} textAnchor="middle" fontSize={10} fill="#64748b">선형 3a만</text>
@@ -96,7 +96,7 @@ export default function MemoryExpansionCostViz() {
               {active === 3 && (
                 <g>
                   <line x1={L} x2={R} y1={sy(cOld + GAS_LEFT)} y2={sy(cOld + GAS_LEFT)} stroke="#dc2626" strokeWidth={1} strokeDasharray="3 3" />
-                  <text x={L + 4} y={sy(cOld + GAS_LEFT) - 4} fontSize={10} fill="#dc2626">C(a_old) + 남은 gas 100,000 (가정)</text>
+                  <text x={L + 4} y={sy(cOld + GAS_LEFT) - 4} fontSize={10} fill="#dc2626">C(a_old) + 남은 가스 100,000 (가정)</text>
                 </g>
               )}
               <circle cx={sx(A_OLD)} cy={sy(cOld)} r={3} fill="#64748b" />

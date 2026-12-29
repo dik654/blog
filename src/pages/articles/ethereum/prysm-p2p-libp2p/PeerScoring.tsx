@@ -4,6 +4,8 @@ import ExplainedFormula from "@/components/ui/explained-formula";
 import { codeRefs } from "./codeRefs";
 import ScoreDecayViz from "./viz/ScoreDecayViz";
 import ScoreVsBadPeerViz from "./viz/ScoreVsBadPeerViz";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { SCORING_HEAD } from "./viz/sectionHeads.shorts";
 
 export default function PeerScoring({
   onCodeRef,
@@ -13,8 +15,9 @@ export default function PeerScoring({
   return (
     <section id="peer-scoring" className="mb-16 scroll-mt-20">
       <h2 className="mb-5 break-keep text-2xl font-bold">
-        Active가 된 뒤에도 네 종류의 행동 기록으로 유지·퇴출을 다시 판단합니다
+        Active가 된 뒤의 행동 기록: 계속 둘 것인가, 내보낼 것인가
       </h2>
+      <ShortExplainer spec={SCORING_HEAD} />
       <div className="not-prose my-5 flex flex-wrap gap-2">
         <CodeViewButton
           onClick={() => onCodeRef("score-weights", codeRefs["score-weights"])}
@@ -31,19 +34,18 @@ export default function PeerScoring({
       </div>
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p>
-          N42가 Status를 통과했다면 이제 실제 행동을 볼 수 있습니다. Prysm
+          N42가 Status를 통과하고 나면 비로소 실제 행동을 볼 수 있다. Prysm
           v7.3.1은{" "}
           <strong>bad response, block provider, peer status, gossip</strong> 네
-          하위 점수를 계산합니다. 다만 네 값을 같은 비중으로 더하지 않습니다.
-          기본 가중치는 각각
-          <strong> 0.3, 0.0, 0.3, 0.4</strong>입니다. block provider 기록은 별도
-          피어 선택에 쓰이지만 이 aggregate score에는 기본 가중치 0이라 더해지지
-          않습니다.
+          하위 점수를 계산하는데, 네 값을 같은 비중으로 더하지는 않는다. 기본
+          가중치가 차례로<strong> 0.3, 0.0, 0.3, 0.4</strong>이기 때문이다. block
+          provider 기록은 피어를 고를 때 따로 쓰이지만, 이 aggregate score에는 기본
+          가중치가 0이라 더해지지 않는다.
         </p>
       </div>
       <ExplainedFormula
-        question="N42의 네 하위 점수가 최종 peer score 하나로 어떻게 합쳐집니까?"
-        idea="각 하위 점수에 현재 source가 정한 가중치를 곱한 뒤 더하고, 소수 넷째 자리까지 반올림합니다. 차단은 이 합계 하나가 아니라 terminal 상태를 가진 하위 scorer도 따로 확인합니다."
+        question="N42의 네 하위 점수는 peer score 하나로 어떻게 합쳐질까?"
+        idea="하위 점수마다 현재 source가 정한 가중치를 곱해 더하고 소수 넷째 자리까지 반올림한다. 차단 여부는 이 합계 하나로 정하지 않고, terminal 상태를 가진 하위 scorer를 따로 확인한다."
         formula={String.raw`S=\operatorname{round}_4(0.3s_{bad}+0.0s_{block}+0.3s_{status}+0.4s_{gossip})`}
         annotatedFormula={String.raw`S=\operatorname{round}_4(\underbrace{0.3s_{bad}}_{\text{잘못된 응답}}+\underbrace{0.0s_{block}}_{\text{블록 제공}}+\underbrace{0.3s_{status}}_{\text{체인 상태}}+\underbrace{0.4s_{gossip}}_{\text{GossipSub 행동}})`}
         operations={[
@@ -85,7 +87,7 @@ export default function PeerScoring({
           {
             symbol: "s_{status}",
             name: "체인 상태 점수",
-            description: "알고 있는 최고 head slot에 대한 상대 head 비율",
+            description: "알고 있는 최고 head slot에 견준 상대 head의 비율",
           },
           {
             symbol: "s_{gossip}",
@@ -94,57 +96,54 @@ export default function PeerScoring({
           },
         ]}
         assumptions={[
-          "Prysm v7.3.1 commit 96d418cd의 기본 가중치를 사용합니다.",
-          "status 0.9와 gossip -2는 계산 흐름을 보여 주기 위한 예시 값입니다.",
-          "wrong fork·invalid finalized root 같은 terminal 오류는 aggregate가 좋아도 IsBadPeer에서 별도로 거절됩니다.",
+          "Prysm v7.3.1 commit 96d418cd의 기본 가중치를 쓴다.",
+          "status 0.9와 gossip -2는 계산 흐름을 보여 주려고 둔 예시 값이다.",
+          "wrong fork·invalid finalized root 같은 terminal 오류는 aggregate가 좋아도 IsBadPeer에서 따로 거절한다.",
         ]}
-        interpretation="예시 N42의 aggregate score는 -1.53입니다. 이 숫자는 합의 투표 가중치가 아니라 피어 운영 판단용 신호이며, 어떤 하위 원인이 만들었는지 함께 봐야 합니다."
+        interpretation="예시 N42의 aggregate score는 -1.53이다. 합의 투표의 가중치가 아니라 피어를 운영할 때 쓰는 신호이므로, 어떤 하위 원인이 이 값을 만들었는지 함께 봐야 한다."
       />
       <ScoreDecayViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>감쇠도 하나의 λ 공식이 아닙니다</h3>
+        <h3>감쇠도 λ 공식 하나가 아니다</h3>
         <p>
-          현재 Prysm 구현은 모든 점수에 같은 지수 감쇠를 적용하지 않습니다. bad
-          response count는 기본적으로 한 시간마다 1씩 줄입니다. block provider의
-          processed block count는 30초마다 기본 64개씩 빼고 0 아래로 내려가지
-          않게 합니다. gossip 점수는 libp2p pubsub의 별도 규칙에서 계산됩니다.
-          그래서 “λ=0.8로 전체 score를 감쇠한다”는 식은 이 source의 동작을
-          설명하지 못합니다.
+          현재 Prysm 구현은 모든 점수에 같은 지수 감쇠를 적용하지 않는다. bad
+          response count는 기본적으로 한 시간마다 1씩 줄이고, block provider의
+          processed block count는 30초마다 기본 64개씩 빼되 0 아래로는 내려가지 않게
+          한다. gossip 점수는 또 libp2p pubsub의 별도 규칙으로 계산한다. 그래서
+          “λ=0.8로 전체 score를 감쇠한다”는 식으로는 이 source의 동작을 설명할 수
+          없다.
         </p>
       </div>
       <ScoreVsBadPeerViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>합계와 bad 판정이 따로 있는 이유</h3>
+        <h3>합계와 bad 판정을 따로 두는 까닭</h3>
         <p>
-          평균만 보면 치명적 오류가 다른 좋은 행동에 가려질 수 있습니다. Prysm의{" "}
+          평균만 보면 치명적인 오류가 다른 좋은 행동에 가려질 수 있다. 그래서 Prysm의{" "}
           <code>IsBadPeer</code>는 bad response threshold, wrong fork·invalid
-          finalized root·invalid request 같은 peer status 오류, 그리고 기능이
-          켜졌을 때 gossip threshold를 따로 확인합니다. terminal 오류는 좋은
-          aggregate score로 상쇄되지 않습니다.
+          finalized root·invalid request 같은 peer status 오류, 그리고 기능을 켠
+          경우의 gossip threshold를 따로 확인한다. terminal 오류는 aggregate score가
+          아무리 좋아도 상쇄되지 않는다.
         </p>
         <p>
-          운영에서 볼 때도 최종 숫자 하나만 저장하면 부족합니다. N42를 끊었다면
-          bad response count, 마지막 Status 오류, GossipSub score, 판단한
-          release와 시각을 함께 남겨야 “상대가 잘못했는지, local overload로
-          timeout이 났는지”를 다시 구분할 수 있습니다.
+          운영할 때도 최종 숫자 하나만 남기면 모자란다. N42를 끊었다면 bad response
+          count, 마지막 Status 오류, GossipSub score, 판단한 release와 시각을 함께
+          적어 두어야 “상대가 잘못한 것인지, local overload로 timeout이 난 것인지”를
+          나중에 가려낼 수 있다.
         </p>
 
-        <h3>이 흐름을 읽은 뒤 답할 수 있어야 하는 질문</h3>
+        <h3>여기까지 읽고 답해 볼 질문</h3>
         <ul>
           <li>
-            Discv5에서 보인 노드 수와 실제 Connected peer 수가 왜 다릅니까?
+            Discv5에서 보인 노드 수와 실제 Connected peer 수는 왜 다를까?
+          </li>
+          <li>Noise에 성공했는데도 Status에서 연결이 끊길 수 있는 까닭은?</li>
+          <li>
+            aggregate score가 괜찮아도 곧바로 bad peer가 되는 사건에는 무엇이
+            있을까?
           </li>
           <li>
-            Noise가 성공했는데도 Status에서 연결이 끊길 수 있는 이유는
-            무엇입니까?
-          </li>
-          <li>
-            aggregate score가 괜찮아도 즉시 bad peer가 될 수 있는 사건은
-            무엇입니까?
-          </li>
-          <li>
-            연결 오류가 늘었을 때 discovery, transport, Status 중 어느
-            receipt부터 비교해야 합니까?
+            연결 오류가 늘었다면 discovery, transport, Status 가운데 어느 기록부터
+            비교해야 할까?
           </li>
         </ul>
       </div>

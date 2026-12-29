@@ -1,3 +1,5 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { RESUME } from "./viz/sectionHeads.shorts";
 import ExplainedFormula from "@/components/ui/explained-formula";
 import { CitationBlock } from "@/components/ui/citation-block";
 import { HotstuffChainViz, HotstuffFailureTable, HotstuffRecoveryViz, HotstuffSafeVoteViz } from "./viz/ModernHotstuffViz";
@@ -12,62 +14,75 @@ export default function ModernHotstuffArticle() {
           <p className="text-sm font-semibold text-primary">HotStuff · PBFT 다음의 질문</p>
           <h2 className="text-3xl font-bold tracking-tight">주 노드가 자주 바뀌어도 이전 합의를 간단히 이어받을 수 있을까?</h2>
         </header>
-        <p className="text-lg leading-8 text-foreground/90">
-          PBFT는 새 주 노드가 여러 복제본의 준비 증거를 모아 순번표를 다시 만듭니다. HotStuff는 이 증거 인계를 블록과 QC의 사슬로 바꿉니다. 아래 그림에서는 PBFT 글에서 사용한 Alice의 송금을 B10에 넣습니다. 이후 B11·B12·B13이 앞선 블록의 QC를 어떻게 이어받는지 따라갑니다.
-        </p>
         <HotstuffChainViz />
+
+        <p className="text-lg leading-8 text-foreground/90">
+          PBFT에서는 주 노드가 바뀌면 새 주 노드가 여러 복제본의 준비 증거로 순번표를 다시 만든다. HotStuff에서는 블록마다 충분한 표를 모았다는 증거인 정족수 증서(QC)를 다음 블록으로 넘긴다. PBFT에서 살펴본 Alice의 송금을 B10에 넣었다고 하자. 그림에서 B11과 B12, B13이 각각 앞선 블록의 QC를 어떻게 이어받는지 볼 수 있다.
+        </p>
+
         <aside className="border-l-2 border-primary bg-primary/5 p-5 text-sm leading-6">
-          <strong>먼저 기억할 한 문장:</strong> QC 하나는 블록이 충분한 표를 받았다는 증거입니다. Chained HotStuff에서 B10을 commit하려면 B11·B12·B13의 QC 연결이 바로 앞 부모를 차례로 가리켜 three-chain을 만들어야 합니다.
+          <strong>B10의 확정 조건</strong> QC 하나로 알 수 있는 것은 블록이 충분한 표를 받았다는 사실이다. Chained HotStuff에서 B10을 확정하려면 B11·B12·B13의 QC가 각각 바로 앞 부모를 가리켜 세 연결이 이어져야 한다.
         </aside>
       </section>
 
       <section id="qc-chain" className="space-y-6">
         <header>
           <p className="text-sm font-semibold text-primary">01 · QC 사슬</p>
-          <h2 className="mt-2 text-2xl font-bold">Lock은 아무 가지에나 표를 주지 못하게 막습니다</h2>
+          <h2 className="mt-2 text-2xl font-bold">잠금은 투표할 수 있는 가지를 제한한다</h2>
         </header>
+        <HotstuffSafeVoteViz />
+
         <p>
-          각 제안에는 새 블록과 부모, 그 부모를 정당화하는 QC가 들어 있습니다. 복제본은 제안이 현재 lock이 지키는 가지를 연장하면 투표할 수 있습니다. 충돌하는 가지라면 제안의 QC가 현재 lockedQC보다 높은 view를 증명해야 합니다. view 숫자만 크거나 서명과 블록 해시가 맞지 않는 QC는 이 조건을 통과하지 못합니다.
+          제안에는 새 블록과 부모, 그 부모를 뒷받침하는 QC가 담긴다. 복제본은 제안이 현재 잠금(lock)으로 지키는 가지를 연장하면 투표할 수 있다. 충돌하는 가지라면 제안에 든 QC가 현재 잠금의 근거인 lockedQC보다 높은 뷰(view)를 증명해야 한다. 뷰 번호만 높거나 서명과 블록 해시가 맞지 않는 QC로는 이 조건을 통과할 수 없다.
         </p>
         <ExplainedFormula
-          question="복제본이 제안 b에 투표해도 되는 두 조건은 무엇입니까?"
-          idea={<>제안이 현재 lock을 그대로 연장하거나, 현재 lock보다 높은 view의 유효한 QC로 다른 가지를 정당화해야 합니다.</>}
+          question="복제본은 어떤 두 경우에 제안 b에 투표할 수 있을까?"
+          idea={<>현재 잠긴 가지를 연장하는 제안이면 된다. 다른 가지를 택하려면 현재 잠금보다 높은 뷰의 유효한 QC로 제안을 뒷받침해야 한다.</>}
           formula={"safe(b,q)=extends(b,locked)\\lor view(q)>view(lockedQC)"}
-          annotatedFormula={"\\underbrace{safe(b,q)}_{\\text{투표 가능}}=\\underbrace{extends(b,locked)}_{\\text{현재 가지 연장}}\\lor\\underbrace{view(q)>view(lockedQC)}_{\\text{더 높은 유효 QC}}"}
+          mobileFormula={String.raw`\begin{gathered}
+            safe(b,q)=\\
+            extends(b,locked)\\
+            \lor\,view(q)>\\
+            view(lockedQC)
+          \end{gathered}`}
+          annotatedFormula={String.raw`\begin{gathered}
+            \underbrace{safe(b,q)}_{\text{투표 가능}}=\underbrace{extends(b,locked)}_{\text{현재 가지 연장}}\\[4pt]
+            \lor\underbrace{view(q)>view(lockedQC)}_{\text{더 높은 유효 QC}}
+          \end{gathered}`}
           operations={[
-            { expression: "extends(b,locked)=1", annotation: ["B12가 lock이 지키는 B11의 자식이면", "같은 가지를 연장하므로 투표할 수 있습니다."] },
-            { expression: "view(q)>view(lockedQC)", annotation: ["다른 가지라면 justify QC의 view가", "현재 lock의 QC보다 높아야 합니다."] },
-            { expression: "E\\lor H", annotation: ["둘 가운데 하나를 만족해도 QC 서명과", "블록 해시·조상 관계 검증은 별도로 필요합니다."] },
+            { expression: "extends(b,locked)=1", annotation: ["B12가 잠금으로 지키던 B11의 자식이면", "같은 가지를 연장하므로 투표할 수 있다."] },
+            { expression: "view(q)>view(lockedQC)", annotation: ["다른 가지라면 제안을 뒷받침하는 QC의 뷰가", "현재 잠금의 근거인 QC의 뷰보다 높아야 한다."] },
+            { expression: "E\\lor H", annotation: ["두 조건 중 하나를 충족해도 QC의 서명과", "블록 해시, 조상 관계를 따로 검증해야 한다."] },
           ]}
           terms={[
-            { symbol: "b", name: "제안 블록", description: "현재 view의 주 노드가 제안한 블록입니다." },
-            { symbol: "q", name: "justify QC", description: "제안의 부모나 더 안전한 가지를 정당화하는 정족수 증거입니다." },
-            { symbol: "locked", name: "잠긴 블록", description: "복제본이 충돌한 가지에 다시 투표하지 않도록 지키는 현재 블록입니다." },
-            { symbol: "lockedQC", name: "lock의 QC", description: "복제본이 보유한 현재 lock의 근거입니다." },
+            { symbol: "b", name: "제안 블록", description: "현재 뷰에서 주 노드가 제안한 블록이다." },
+            { symbol: "q", name: "justify QC", description: "제안한 블록의 부모나 더 안전한 가지를 뒷받침하는 정족수 증서다." },
+            { symbol: "locked", name: "잠긴 블록", description: "복제본이 다른 가지에 다시 투표해 충돌하는 일을 막으려고 현재 지키는 블록이다." },
+            { symbol: "lockedQC", name: "잠금의 근거인 QC", description: "복제본이 현재 잠금을 유지하는 근거다." },
           ]}
           assumptions={[
-            "QC는 같은 위원회와 view, 블록 해시를 가리키는 서로 다른 복제본 2f+1곳의 유효한 표로 만듭니다.",
-            "복제본은 view마다 같은 단계에 중복 투표하지 않고 블록의 조상 관계를 검증합니다.",
-            "복제본은 3f+1대이며 최대 f대가 Byzantine fault를 일으킬 수 있습니다.",
-            "안전한 투표와 QC는 블록 본문 저장이나 애플리케이션 실행 완료를 보장하지 않습니다.",
+            "같은 위원회와 뷰, 블록 해시를 가리키는 유효한 표를 서로 다른 복제본 2f+1곳에서 모아 QC를 만든다.",
+            "복제본은 같은 뷰의 같은 단계에서 두 번 투표하지 않으며 블록의 조상 관계를 검증한다.",
+            "전체 복제본 3f+1대 중 최대 f대에서 비잔틴 장애가 일어날 수 있다.",
+            "투표 규칙을 지켜 QC를 만들었어도 블록 본문을 저장했는지, 애플리케이션이 실행을 마쳤는지는 알 수 없다.",
           ]}
-          interpretation="lockedQC가 view 11이라면 그 가지를 연장하는 B12에는 투표할 수 있습니다. 충돌한 가지는 view 12 이상의 유효한 QC가 있어야 검토할 수 있습니다. 숫자 12만 적힌 제안은 충분하지 않습니다."
+          interpretation="lockedQC가 뷰 11의 증서라면 같은 가지를 연장하는 B12에 투표할 수 있다. 충돌하는 가지는 뷰 12 이상의 유효한 QC가 있어야 검토한다. 제안에 숫자 12만 적혀 있다면 근거가 부족하다."
         />
-        <HotstuffSafeVoteViz />
+
         <p>
-          n=4, f=1에서는 같은 블록과 view를 가리키는 유효한 표 3개가 QC를 만듭니다. Threshold signature를 사용하면 이 표들을 하나의 짧은 서명으로 표현할 수 있습니다. 그래도 누가 표를 보냈는지, 어느 위원회와 view의 표인지, 어떤 블록 해시를 가리키는지는 계속 검증해야 합니다.
+          n=4, f=1일 때 같은 블록과 뷰를 가리키는 유효한 표 3개로 QC를 만든다. 임계 서명(threshold signature)을 쓰면 표들을 짧은 서명 하나로 나타낼 수 있다. 그래도 누가 투표했는지, 어느 위원회와 뷰의 표인지, 어떤 블록 해시를 가리키는지 검증해야 한다.
         </p>
         <ThreeChainLinkViz />
         <p>
-          Chained HotStuff는 연속된 블록이 앞선 QC를 운반하게 해 여러 논리 단계를 겹쳐 처리합니다. B11이 QC10을, B12가 QC11을, B13이 QC12를 들고 바로 앞 부모에 연결되면 B10이 commit됩니다. B12가 B11을 건너뛰고 QC10을 들고 오면 높이가 연속이어도 three-chain이 아닙니다. B13이 부모 B12가 아니라 형제 블록의 QC를 들고 오는 경우는 b*.parent = b″까지 확인하는 Algorithm 3(Chained HotStuff) 기준으로 commit이 막힙니다. event-driven인 Algorithm 4의 commit 조건은 b″.parent = b′와 b′.parent = b만 보므로, 형제 블록 쪽 사슬이 바로 앞 부모로 이어져 있으면 그 사슬로 B10이 commit될 수 있습니다.
+          Chained HotStuff에서는 연속된 블록마다 앞선 QC를 실어 여러 논리 단계를 겹쳐 처리한다. B11이 QC10을, B12가 QC11을, B13이 QC12를 담아 각각 바로 앞 부모와 연결되면 B10을 확정한다. B12가 B11을 건너뛰고 QC10을 담으면 높이가 연속이어도 세 연결로 이뤄진 사슬(three-chain)이 성립하지 않는다.</p><p>B13이 부모 B12 대신 형제 블록의 QC를 가져왔다고 하자. Algorithm 3(Chained HotStuff)은 b*.parent = b″까지 확인하므로 B10을 확정하지 못한다. 반면 사건에 따라 동작하는 Algorithm 4의 확정 조건은 b″.parent = b′와 b′.parent = b만 본다. 형제 블록 쪽 사슬이 바로 앞 부모로 이어지면 이 사슬을 근거로 B10을 확정할 수 있다.
         </p>
         <div id="paper-hotstuff-chain">
           <CitationBlock source="HotStuff v6 §4–5 — safeNode and Chained HotStuff" citeKey={1} href="https://arxiv.org/html/1803.05069v6#S4">
-            <p><strong>문제:</strong> Lock의 안전성을 지키면서 주 노드 교체와 여러 합의 단계를 단순한 사슬로 표현해야 합니다.</p>
-            <p><strong>기여:</strong> safeNode 판정, QC, one/two/three-chain과 chained commit 규칙을 정의합니다.</p>
-            <p><strong>전제:</strong> 인증된 복제본 3f+1대, threshold signature, 유효한 QC와 블록 조상 관계를 사용합니다.</p>
-            <p><strong>근거 범위:</strong> arXiv v6의 Basic HotStuff와 Chained HotStuff 알고리즘(Algorithm 3)입니다. 형제 블록 QC 사례는 Algorithm 3의 decide 조건 기준이며, §6 event-driven Algorithm 4의 commit 조건과는 다릅니다.</p>
-            <p><strong>말하지 않는 것:</strong> 높이가 연속인 블록 세 개만 보았다고 commit할 수 있다는 뜻은 아닙니다.</p>
+            <p><strong>문제:</strong> 잠금의 안전성을 지키면서 주 노드의 교체와 여러 합의 단계를 단순한 사슬로 표현해야 한다.</p>
+            <p><strong>기여:</strong> safeNode 판정과 QC, one/two/three-chain, 사슬을 이용한 확정 규칙을 정의했다.</p>
+            <p><strong>전제:</strong> 인증된 복제본 3f+1대와 임계 서명, 유효한 QC와 블록의 조상 관계를 사용한다.</p>
+            <p><strong>근거 범위:</strong> arXiv v6의 Basic HotStuff와 Chained HotStuff 알고리즘(Algorithm 3)을 다룬다. 형제 블록의 QC 사례는 Algorithm 3의 결정 조건(decide)을 기준으로 삼았다. §6에서 사건별로 처리하는 Algorithm 4의 확정 조건(commit)과는 차이가 있다.</p>
+            <p><strong>말하지 않는 것:</strong> 높이가 연속인 블록 세 개만 보고 확정해도 된다는 뜻은 아니다.</p>
           </CitationBlock>
         </div>
       </section>
@@ -75,26 +90,28 @@ export default function ModernHotstuffArticle() {
       <section id="pacemaker" className="space-y-6">
         <header>
           <p className="text-sm font-semibold text-primary">02 · 주 노드 교체</p>
-          <h2 className="mt-2 text-2xl font-bold">Pacemaker는 진행을 돕지만 안전 규칙을 바꾸지 않습니다</h2>
+          <h2 className="mt-2 text-2xl font-bold">주 노드를 바꿔도 안전하게 투표하는 규칙은 그대로다</h2>
         </header>
         <HotstuffRecoveryViz />
+
+
         <p>
-          주 노드가 멈추면 pacemaker가 복제본을 다음 view로 보냅니다. 새 주 노드는 유효한 NEW-VIEW 2f+1개를 모아 그 안에서 가장 높은 QC를 고릅니다. 그리고 그 QC가 인증한 블록을 부모로 새 제안을 만듭니다. 각 복제본은 새 주 노드에게 보고 하나를 보냅니다. 새 주 노드는 모은 표를 QC 하나로 만들어 배포하므로 주 노드 교체의 인증자 수를 선형으로 구성할 수 있습니다.
+          주 노드가 멈추면 페이스메이커(pacemaker)가 복제본들을 다음 뷰로 넘긴다. 복제본마다 새 주 노드에게 보고를 하나씩 보낸다. 새 주 노드는 유효한 NEW-VIEW를 2f+1개 모아 가장 높은 QC를 고른 뒤 이 증서가 인증한 블록을 부모로 새 블록을 제안한다. 새로 모은 표는 QC 하나로 만들어 배포한다. 이 방식으로 주 노드를 교체할 때 인증자 수를 복제본 수에 비례하도록 구성할 수 있다.
         </p>
         <NewViewCountViz />
         <p>
-          여기서 선형이라는 말은 논문이 세는 인증자 수를 가리킵니다. 블록 본문 전체의 바이트 수와 서명 검증 CPU는 별도입니다. 잘못된 주 노드가 연속돼 여러 view를 거칠 때의 전체 비용도 언제나 O(n)은 아닙니다. 비교할 때는 인증자 수와 메시지 수, payload 바이트, 암호 연산을 따로 측정해야 합니다.
+          논문에서 선형으로 늘어난다고 설명한 대상은 인증자 수다. 블록 본문 전체의 바이트 수와 서명 검증에 쓰는 CPU 시간은 따로 계산한다. 주 노드가 잇달아 잘못 동작해 여러 뷰를 거치면 전체 비용이 항상 O(n)에 머물지는 않는다. 비교할 때는 인증자 수와 메시지 수, 전송한 본문의 바이트 수와 암호 연산을 나눠 잰다.
         </p>
         <p>
-          Optimistic responsiveness도 조건부입니다. GST 뒤 정상 주 노드가 정해지고 정상 복제본이 같은 view에 모여야 합니다. 그러면 매 단계에서 알려진 최대 지연 Δ를 다 기다리지 않고 실제 메시지 지연 속도로 진행할 수 있습니다. GST 전에는 처리가 멈출 수 있습니다. 이때도 lock과 QC 검증은 그대로 유지해야 합니다.
+          실제 메시지 지연에 맞춰 진행할 수 있는 성질(optimistic responsiveness)에도 조건이 있다. GST 뒤에 정상 주 노드가 정해지고 정상 복제본들이 같은 뷰에 모여야 한다. 그래야 매 단계에서 알려진 최대 지연 Δ를 다 기다릴 필요가 없다. GST 전에는 처리가 멈출 수 있지만 잠금과 QC 검증은 계속 지켜야 한다.
         </p>
         <div id="paper-hotstuff">
           <CitationBlock source="HotStuff: BFT Consensus in the Lens of Blockchain · arXiv v6" citeKey={2} href="https://arxiv.org/abs/1803.05069v6">
-            <p><strong>문제:</strong> 부분 동기 네트워크에서 선형 주 노드 교체와 optimistic responsiveness를 함께 달성해야 합니다.</p>
-            <p><strong>기여:</strong> Threshold QC, safeNode, chained three-chain commit과 안전성 핵심에서 분리한 pacemaker를 제시합니다.</p>
-            <p><strong>전제:</strong> GST 뒤 알려진 지연 상한, 정상 주 노드, 인증된 복제본 3f+1대와 최대 f개의 Byzantine fault를 가정합니다.</p>
-            <p><strong>근거 범위:</strong> arXiv v6의 프로토콜, 증명과 당시 평가입니다.</p>
-            <p><strong>말하지 않는 것:</strong> 논문의 TPS와 지연이 현재 체인이나 다른 구현에서도 그대로 나온다는 뜻은 아닙니다.</p>
+            <p><strong>문제:</strong> 부분 동기 네트워크에서 주 노드를 선형 비용으로 교체하면서 실제 메시지 지연에 맞춰 진행할 수 있어야 한다.</p>
+            <p><strong>기여:</strong> 임계 서명을 이용한 QC와 safeNode, 세 연결을 거친 확정 규칙을 제시했다. 진행을 맡은 페이스메이커를 안전성을 지키는 부분과 분리했다.</p>
+            <p><strong>전제:</strong> GST 뒤의 지연 상한을 알고 주 노드가 정상이라고 가정한다. 인증된 복제본 3f+1대에서 비잔틴 장애는 최대 f개까지 허용한다.</p>
+            <p><strong>근거 범위:</strong> arXiv v6에 실린 프로토콜과 증명, 당시의 평가에 해당한다.</p>
+            <p><strong>말하지 않는 것:</strong> 논문에서 잰 초당 처리량(TPS)과 지연을 현재 체인이나 다른 구현에 그대로 적용할 수는 없다.</p>
           </CitationBlock>
         </div>
       </section>
@@ -102,26 +119,28 @@ export default function ModernHotstuffArticle() {
       <section id="release" className="space-y-6">
         <header>
           <p className="text-sm font-semibold text-primary">03 · 재시작과 검증</p>
-          <h2 className="mt-2 text-2xl font-bold">QC를 복구한 뒤에도 블록 본문과 실행 상태를 따로 확인해야 합니다</h2>
+          <h2 className="mt-2 text-2xl font-bold">QC를 복구해도 블록 본문과 실행 상태는 따로 확인한다</h2>
         </header>
+        <ShortExplainer spec={RESUME} />
+
         <p>
-          재시작한 복제본은 영속적으로 보관한 highestQC, lockedQC와 마지막 실행 위치에서 출발해야 합니다. QC만 남고 블록 본문이나 부모 가지가 없다면 해시를 따라 빠진 블록을 받아야 합니다. QC 서명과 view, 블록 해시, 조상 관계를 모두 검증한 뒤 커밋된 요청을 같은 순서로 실행합니다.
+          복제본은 재시작할 때 영구 저장소에 남긴 highestQC와 lockedQC, 마지막 실행 위치를 읽는다. QC만 남고 블록 본문이나 부모 가지가 없다면 해시를 따라가며 빠진 블록을 받는다. QC 서명과 뷰, 블록 해시와 조상 관계를 모두 검증한 뒤 확정된 요청을 같은 순서로 실행한다.
         </p>
         <p>
-          논문 저자들의 libhotstuff는 알고리즘을 읽을 수 있는 역사적 프로토타입입니다. 고정한 commit의 코드가 보여 주는 동작과 README가 밝힌 한계까지만 근거로 사용합니다. 현재 운영 환경의 저장 내구성, 보안 지원과 장애 복구가 이미 해결됐다고 추정하지 않습니다.
+          논문 저자들은 알고리즘이 동작하는 모습을 보여 주는 초기 시제품 libhotstuff를 만들었다. 여기서는 고정한 커밋의 코드에서 확인할 수 있는 동작과 README에 적힌 한계까지 다룬다. 현재 운영 환경에서 저장한 데이터의 내구성과 보안 지원, 장애 복구가 모두 해결됐다고 단정할 수 없다.
         </p>
         <h3 className="text-xl font-semibold">반드시 거절하거나 멈춰야 하는 사례</h3>
         <HotstuffFailureTable />
         <p className="text-sm leading-6 text-muted-foreground">
-          표는 측정 결과가 아니라 검증 계획입니다. 모든 장애에서 충돌한 commit은 0건이어야 합니다. GST 뒤 정상 주 노드와 정상 복제본 2f+1대가 같은 view에 모이면 처리도 다시 진행되어야 합니다.
+          표는 앞으로 검증할 계획을 정리한 것이다. 측정 결과를 제시하는 표는 아니다. 어느 장애에서나 충돌한 확정은 0건이어야 한다. GST 뒤에 정상 주 노드와 정상 복제본 2f+1대가 같은 뷰에 모이면 처리가 다시 진행돼야 한다.
         </p>
         <div id="paper-libhotstuff">
           <CitationBlock source="libhotstuff prototype · commit 34aa507" citeKey={3} type="code" href="https://github.com/hot-stuff/libhotstuff/tree/34aa50796f201aaab91c4db5aae9d3b7aceddb5c">
-            <p><strong>문제:</strong> 논문의 event-driven HotStuff 핵심을 재사용할 수 있는 상태 기계 복제 라이브러리로 구현해야 합니다.</p>
-            <p><strong>기여:</strong> 합의 핵심, QC와 블록 타입, 네트워크 예제를 교체 가능한 pacemaker와 연결합니다.</p>
-            <p><strong>전제:</strong> 역사적 commit 34aa507과 당시 암호·네트워크 의존성을 고정합니다.</p>
-            <p><strong>근거 범위:</strong> 논문 저자들의 프로토타입 소스와 README가 밝힌 기능 경계입니다.</p>
-            <p><strong>말하지 않는 것:</strong> 지속적인 제품 지원, 영속 복구, 현재 보안 감사와 고정 성능을 보장하지 않습니다.</p>
+            <p><strong>문제:</strong> 논문에서 사건에 따라 동작하는 HotStuff의 핵심을 재사용 가능한 상태 머신 복제 라이브러리로 구현해야 한다.</p>
+            <p><strong>기여:</strong> 합의 절차와 QC 및 블록 자료형, 네트워크 예제를 교체 가능한 페이스메이커에 연결했다.</p>
+            <p><strong>전제:</strong> 당시의 커밋 34aa507과 그 시점에 쓰던 암호 및 네트워크 의존성을 고정한다.</p>
+            <p><strong>근거 범위:</strong> 논문 저자들이 작성한 시제품 소스와 README에 밝힌 기능 범위까지다.</p>
+            <p><strong>말하지 않는 것:</strong> 지속적인 제품 지원과 영속적인 상태 복구, 현재의 보안 감사나 일정한 성능을 보장하지 않는다.</p>
           </CitationBlock>
         </div>
       </section>

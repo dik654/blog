@@ -37,7 +37,7 @@ const SCENES: readonly {
     pastLabel: "기록 J10→T11",
     nextLabel: "",
     focus: [],
-    note: "Validator 17이 J10→T11 표에 서명하면 slashing protection DB에 그 source·target이 남습니다. 다음 서명 요청은 이 기록과 먼저 비교됩니다.",
+    note: "Validator 17이 J10→T11 표에 서명하면 slashing protection DB에 그 source·target이 남는다. 다음 서명 요청은 이 기록과 먼저 비교된다.",
   },
   {
     label: "Double vote",
@@ -48,7 +48,7 @@ const SCENES: readonly {
     pastLabel: "기록 10→11",
     nextLabel: "새 요청 10→11, 다른 root",
     focus: [11],
-    note: "뒤늦게 더 좋은 head를 받아 같은 target epoch 11에 내용이 다른 표를 만들면 signing root가 달라집니다. 같은 TargetEpoch에 다른 SigningRoot이므로 ErrDoubleVote로 거절합니다.",
+    note: "뒤늦게 더 좋은 head를 받아 같은 target epoch 11에 내용이 다른 표를 만들면 signing root가 달라진다. 같은 TargetEpoch에 다른 SigningRoot이므로 ErrDoubleVote로 거절한다.",
   },
   {
     label: "새 표가 감쌈",
@@ -59,7 +59,7 @@ const SCENES: readonly {
     pastLabel: "기록 10→11",
     nextLabel: "새 요청 9→12 (가정)",
     focus: [9, 12],
-    note: "새 표의 source 9가 기록의 source 10보다 앞서고, 기록의 target 11이 새 target 12보다 앞섭니다. 새 구간이 기록 구간을 바깥에서 감싸므로 surround vote로 거절합니다.",
+    note: "새 표의 source 9가 기록의 source 10보다 앞서고, 기록의 target 11이 새 target 12보다 앞선다. 새 구간이 기록 구간을 바깥에서 감싸므로 surround vote로 거절한다.",
   },
   {
     label: "기록이 감쌈",
@@ -70,7 +70,7 @@ const SCENES: readonly {
     pastLabel: "다른 기록 8→13 (가정)",
     nextLabel: "새 요청 10→11",
     focus: [8, 13],
-    note: "방향을 바꿔, 기록이 8→13이었다고 가정합니다. 8 < 10이고 11 < 13이므로 이번에는 과거 구간이 새 구간을 감쌉니다. 어느 쪽이 바깥이든 surround vote로 거절합니다.",
+    note: "방향을 바꿔, 기록이 8→13이었다고 가정한다. 8 < 10이고 11 < 13이므로 이번에는 과거 구간이 새 구간을 감싼다. 어느 쪽이 바깥이든 surround vote로 거절한다.",
   },
   {
     label: "통과",
@@ -81,7 +81,7 @@ const SCENES: readonly {
     pastLabel: "기록 10→11",
     nextLabel: "새 요청 11→12 (가정)",
     focus: [],
-    note: "Target 12는 기록의 target 11과 다르고, 어느 구간도 다른 구간을 바깥에서 감싸지 않습니다. 모든 검사를 통과하면 안전하다고 보고 서명하며, 이 표도 기록에 저장해 다음 요청의 비교 대상이 됩니다.",
+    note: "Target 12는 기록의 target 11과 다르고, 어느 구간도 다른 구간을 바깥에서 감싸지 않는다. 모든 검사를 통과하면 안전하다고 보고 서명하며, 이 표도 기록에 저장되어 다음 요청의 비교 대상이 된다.",
   },
 ];
 
@@ -104,9 +104,9 @@ export default function SlashingIntervalViz() {
   return (
     <SceneShell
       eyebrow="Slashing protection · validator 17"
-      title="한 표는 source에서 target까지의 구간이고, DB는 새 구간을 과거 구간과 겹쳐 봅니다"
-      description="가로축은 epoch입니다. 빈 원이 source, 찬 원이 target입니다. 위 줄은 DB에 남은 과거 표, 아래 줄은 지금 서명하려는 표입니다."
-      note="기록 10→11은 이 글의 J10→T11 fixture입니다. 9→12, 8→13, 11→12는 판정 경계를 보이려는 가정입니다."
+      title="한 표는 source에서 target까지의 구간이고, DB는 새 구간을 과거 구간과 겹쳐 본다"
+      description="가로축은 epoch이며 빈 원이 source, 찬 원이 target이다. 위 줄은 DB에 남은 과거 표, 아래 줄은 지금 서명하려는 표다."
+      note="기록 10→11은 이 글의 J10→T11 fixture다. 9→12, 8→13, 11→12는 판정 경계를 보이려는 가정이다."
       ariaLabel="Epoch 축 위의 source-target 구간으로 double vote와 surround vote 판정 비교"
       scenes={SCENES}
       render={(active) => {

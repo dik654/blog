@@ -36,10 +36,10 @@ const SCENES = SLOTS.map((slot) => {
 });
 
 const NOTE_TEXT = [
-  "Slot 352는 epoch 11의 첫 slot이라 352 mod 32 = 0이고, 앞서 지난 committee가 없습니다. Committee 2는 u = 0 + 2 = 2번째 칸이고 subnet 2로 갑니다. 글의 예시가 이 경우입니다.",
-  "Slot 353이면 앞 slot 하나의 committee 4개가 지나갔습니다. u = 4×1 + 2 = 6이고 64보다 작으므로 subnet 6입니다.",
-  "Slot 367이면 352부터 15개 slot, 4×15 = 60개 committee가 지나갔습니다. u = 60 + 2 = 62로 subnet 62이며, 앞 절반 64칸의 거의 끝입니다.",
-  "Slot 368에서는 지난 committee가 64개가 되어 u = 66입니다. 66 mod 64 = 2이므로 slot 352의 committee 2와 같은 subnet 2를 다시 씁니다. 한 epoch의 committee 128개가 64개 subnet을 두 바퀴 돕니다.",
+  "Slot 352는 epoch 11의 첫 slot이라 352 mod 32 = 0이고, 앞서 지난 committee가 없다. Committee 2는 u = 0 + 2 = 2번째 칸이고 subnet 2로 간다. 글의 예시가 이 경우다.",
+  "Slot 353이면 앞 slot 하나의 committee 4개가 지나갔다. u = 4×1 + 2 = 6이고 64보다 작으므로 subnet 6이다.",
+  "Slot 367이면 352부터 15개 slot, 4×15 = 60개 committee가 지나갔다. u = 60 + 2 = 62로 subnet 62이며, 앞 절반 64칸의 거의 끝이다.",
+  "Slot 368에서는 지난 committee가 64개가 되어 u = 66이다. 66 mod 64 = 2이므로 slot 352의 committee 2와 같은 subnet 2를 다시 쓴다. 한 epoch의 committee 128개가 64개 subnet을 두 바퀴 돈다.",
 ] as const;
 
 const ITEMS = SCENES.map((scene, index) => ({
@@ -52,9 +52,9 @@ export default function SubnetGridViz() {
   return (
     <SceneShell
       eyebrow="Subnet 계산 · committee 2"
-      title="Epoch 안 committee에 차례 번호를 매기고, 64에 이르면 subnet 번호가 처음으로 돌아갑니다"
-      description="칸 하나가 epoch 11(slot 352~383)의 committee 하나이고, 4칸 묶음이 한 slot입니다. 옅은 칸은 지나간 committee, 진한 칸이 지금 committee 2입니다. u는 epoch 첫 칸부터 0으로 센 차례 번호이고, 64로 나눈 나머지가 subnet 번호입니다."
-      note="글의 예시처럼 slot당 committee 4개(c=4), epoch당 32 slot, subnet 64개를 가정합니다. 활성 fork가 mapping을 바꾸면 그 함수를 따릅니다."
+      title="Epoch 안 committee에 차례 번호를 매기고, 64에 이르면 subnet 번호가 처음으로 돌아간다"
+      description="칸 하나가 epoch 11(slot 352~383)의 committee 하나이고, 4칸 묶음이 한 slot이다. 옅은 칸은 지나간 committee, 진한 칸이 지금 committee 2다. u는 epoch 첫 칸부터 0으로 센 차례 번호이고, 64로 나눈 나머지가 subnet 번호다."
+      note="글의 예시처럼 slot당 committee 4개(c=4), epoch당 32 slot, subnet 64개를 가정한다. 활성 fork가 mapping을 바꾸면 그 함수를 따른다."
       ariaLabel="Epoch 11의 committee 128개를 차례로 세어 64개 subnet에 나누는 과정"
       scenes={ITEMS}
       render={(active) => {

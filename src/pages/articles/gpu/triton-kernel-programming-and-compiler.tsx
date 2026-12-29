@@ -1,3 +1,5 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { CHOICE, PROOF } from "./triton-kernel-programming-and-compiler/viz/sectionHeads.shorts";
 import { Link } from "react-router-dom";
 import ContentBoundary from "@/components/articles/content-boundary";
 import ProgressiveDetail from "@/components/articles/progressive-detail";
@@ -25,396 +27,285 @@ export default function TritonKernelProgrammingAndCompilerArticle() {
     <div id="overview" className="space-y-16">
       <section id="block-program" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          98,432개 원소를 thread 98,432개로 직접 나누지 않아도 됩니다
+          원소 98,432개를 나누면 마지막 묶음에는 몇 개가 남을까
         </h2>
+        <TritonKernelProgrammingAndCompilerViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
-            답은 원소 1,024개짜리 묶음 97개를 만드는 것입니다. 프로그래머는 “97번째 묶음에는
-            실제 원소가 128개뿐”이라는 경계까지만 적고, 묶음 안 원소를 어느 thread가 맡을지는
-            compiler에 넘깁니다. 이것이 Triton의 block programming model입니다.
+            1,024개씩 나누면 96묶음이 꽉 차고 97번째에는 128개만 들어간다. 개발자는 한 묶음의 크기와 마지막 묶음에서 실제 값을 읽을 범위를 정한다. 각 원소를 어느 스레드에 맡길지는 컴파일러가 정한다. 트라이튼(Triton)에서는 이렇게 값의 묶음인 블록을 단위로 프로그램을 짠다.
           </p>
           <p>
-            다만 Triton이 GPU 최적화를 전부 알아서 한다는 뜻은 아닙니다. 사용자는 block shape,
-            memory access, 경계 mask, warp 수, pipeline stage, autotune 후보를 정합니다. Compiler는
-            그 block을 warp와 thread에 배치하고, 가능한 경우 coalescing·vectorization·software
-            pipeline으로 낮춥니다. 이 글은 그 경계를 끝까지 추적합니다.
+            개발자는 블록 모양과 메모리를 읽는 순서, 유효한 위치를 가리는 마스크를 정한다. 워프 수와 미리 읽는 단계 수, 자동으로 비교할 설정도 고른다. 컴파일러는 블록을 워프와 스레드에 나눠 준다. 조건이 맞으면 이어진 주소의 접근을 묶고 여러 값을 한 명령으로 읽거나 읽기와 계산을 겹친다.
           </p>
           <p>
-            CUDA kernel은 흔히 thread 하나가 원소 하나를 다루는 scalar program으로 시작합니다.
-            Triton kernel은 program instance 하나가 <code>BLOCK_SIZE</code>개의 원소를 한 번에
-            다루는 block program으로 시작합니다. 이 차이 때문에 thread index가 아니라 block
-            전체의 offset tensor를 씁니다.
+            CUDA에서는 스레드 하나가 원소 하나를 처리하는 예로 시작하는 경우가 많다. 트라이튼에서는 한 프로그램의 실행 단위인 인스턴스 하나가 <code>BLOCK_SIZE</code>개를 맡는다. 스레드별 번호를 적는 자리에 묶음 전체의 위치를 담은 텐서가 온다.
           </p>
           <p>
-            Triton 은 Python 문법 위에 얹힌 kernel DSL 입니다. <code>@triton.jit</code> 을 붙인
-            함수가 kernel 이고, 그 안에서는 Python 기본 연산과 <code>triton.language</code>(tl)
-            의 builtin, 다른 jit 함수만 부를 수 있습니다. 함수 본문은 실행되지 않고 compiler 의
-            입력이 됩니다.
+            트라이튼은 파이썬 문법으로 GPU 커널을 쓰는 전용 언어다. <code>@triton.jit</code>을 붙인 함수 본문은 컴파일러의 입력이 된다. 장치에서 쓸 코드에는 지원하는 파이썬 기본 연산과 <code>triton.language</code>의 내장 연산, 같은 방식으로 컴파일하는 다른 함수를 쓴다.
           </p>
           <p>
-            Kernel 을 띄우면 grid 크기만큼의 program instance 가 생기고, 각 instance 는
-            <code>tl.program_id(axis)</code> 로 자기 번호 pid 를 받습니다. CUDA 의 block index 와
-            같은 자리지만 그 아래 thread index 가 없습니다. Instance 가 맡을 원소 범위는 pid 와
-            BLOCK_SIZE 로 계산합니다.
+            커널 실행을 요청할 때 인스턴스를 몇 개 배치할지 격자 크기로 지정한다. 각 인스턴스는 <code>tl.program_id(axis)</code>로 자기 번호 pid를 얻는다. CUDA의 블록 번호와 비슷하다. 여기서는 스레드 번호를 따로 쓰지 않고 pid와 BLOCK_SIZE로 맡을 구간을 구한다.
           </p>
           <p>
-            Vector add 의 공식 예는 N = 98432 원소에 BLOCK_SIZE = 1024 를 씁니다. Grid 는
-            <code>triton.cdiv(98432, 1024)</code> = 97 이라 program instance 97개가 뜨고, pid 96
-            의 마지막 block 은 98304 부터 시작해 128 원소만 실제 데이터에 걸칩니다.
+            공식 벡터 덧셈 예는 원소 수 N을 98,432로, BLOCK_SIZE를 1,024로 둔다. 올림 나눗셈인 <code>triton.cdiv(98432, 1024)</code>의 결과는 97이다. 번호를 0부터 세면 마지막은 96이다. 96 × 1,024 = 98,304번에서 시작하면 실제 원소가 128개 남는다.
           </p>
           <p>
-            나머지 896 lane 을 걸러 내는 것이 mask 입니다. <code>mask = offsets &lt; N</code> 은
-            block 과 같은 모양의 boolean tensor 이고, <code>tl.load(ptr + offsets, mask=mask,
-            other=0.0)</code> 는 mask 가 거짓인 lane 을 읽지 않고 other 로 채웁니다.
-            <code>tl.store(ptr + offsets, y, mask=mask)</code> 는 그 lane 에 쓰지 않습니다.
+            나머지 896자리는 어떻게 건너뛸까? <code>mask = offsets &lt; N</code>으로 위치마다 참과 거짓을 표시하면 블록 모양의 마스크가 된다.
+            </p><p><code>tl.load(ptr + offsets, mask=mask, other=0.0)</code>은 거짓인 자리를 읽지 않고 0.0을 채운다. <code>tl.store(ptr + offsets, y, mask=mask)</code>는 그 자리에 쓰지 않는다.
           </p>
           <p>
-            CUDA 라면 <code>if (i &lt; N)</code> 분기로 thread 마다 처리하던 경계가 Triton 에서는
-            block 연산의 인자 하나로 들어갑니다. Matmul 의 K 꼬리나 causal attention의 삼각형
-            경계도 같은 방식으로 표현할 수 있습니다. 기본 pointer tensor 경로에서는 masked
-            load/store를 쓰고, tensor descriptor 경로에서는 descriptor의 shape와 padding 규칙으로
-            경계를 표현할 수도 있습니다.
+            CUDA에서 스레드별로 <code>if (i &lt; N)</code>을 검사하던 조건을 여기서는 한 묶음의 읽기와 쓰기에 인수로 넘긴다. 행렬 곱셈의 K축 끝이나 인과적 어텐션의 삼각형 범위도 이렇게 표시할 수 있다.
+            </p><p>주소를 여럿 담은 텐서에는 읽기와 쓰기 마스크를 쓴다. 텐서 기술자를 쓴다면 모양과 빈자리를 채우는 규칙으로 경계를 나타낼 수도 있다.
           </p>
           <p>
-            BLOCK_SIZE 는 <code>tl.constexpr</code> 로 선언합니다. <code>tl.arange(0, BLOCK_SIZE)</code>
-            의 길이가 곧 tensor 의 shape 이라 compile 시점에 값이 정해져야 하며, 2 의 거듭제곱만
-            허용됩니다. 이 값이 specialization 과 autotune 의 축이 되는 이유는 뒤 절에서 이어집니다.
+            BLOCK_SIZE는 <code>tl.constexpr</code>로 선언한다. <code>tl.arange(0, BLOCK_SIZE)</code>의 길이가 텐서의 모양을 정하므로 컴파일할 때 알아야 한다. 여기서 길이는 2의 거듭제곱이다. 이 값이 달라지면 생성되는 코드와 자동으로 비교할 후보도 달라진다.
           </p>
         </div>
-        <TritonKernelProgrammingAndCompilerViz />
         <ExplainedFormula
-          question="Program instance 하나가 맡는 원소 범위와 경계 mask 는 어떻게 정해지나요?"
-          idea="pid 에 BLOCK_SIZE 를 곱해 block 의 시작을 얻고 arange 를 더해 block 안의 모든 offset 을 한 번에 만듭니다. 그 offset 이 N 보다 작은지가 lane 마다의 mask 입니다."
+          question="프로그램 하나가 맡을 구간과 마스크는 어떻게 정할까?"
+          idea="묶음 번호 pid에 한 묶음의 크기 B를 곱하면 시작 위치다. 여기에 0부터 B−1까지 더해 모든 위치를 구한다. 각 위치가 N보다 작은지 검사한다."
           formula={String.raw`\begin{aligned}
 \mathrm{offsets} &= \mathrm{pid}\cdot B + \mathrm{arange}(0, B) \\
 \mathrm{mask} &= \mathrm{offsets} < N,\qquad G=\left\lceil N / B \right\rceil
 \end{aligned}`}
           annotatedFormula={String.raw`\begin{aligned}
-\mathrm{offsets} &= \underbrace{\mathrm{pid}\cdot B}_{\text{이 instance 의 block 시작}} + \underbrace{\mathrm{arange}(0, B)}_{\text{block 안 lane 번호 0..B-1}} \\
-\mathrm{mask} &= \underbrace{\mathrm{offsets} < N}_{\text{lane 별 유효 여부}},\qquad \underbrace{G=\left\lceil N / B \right\rceil}_{\text{grid 의 instance 수}}
+\mathrm{offsets} &= \underbrace{\mathrm{pid}\cdot B}_{\text{묶음의 시작 위치}} + \underbrace{\mathrm{arange}(0, B)}_{\text{묶음 안 번호}} \\
+\mathrm{mask} &= \underbrace{\mathrm{offsets} < N}_{\text{각 칸의 유효 여부}},\qquad \underbrace{G=\left\lceil N / B \right\rceil}_{\text{묶음 수}}
 \end{aligned}`}
           mobileFormula={String.raw`\begin{aligned}
 o &= pB+[0,\ldots,B-1] \\
-m &= (o<N)
+m &= (o<N) \\
+G &= \lceil N/B\rceil
 \end{aligned}`}
           operations={[
-            { expression: String.raw`\mathrm{pid}\cdot B`, annotation: ["pid 96, B 1024 이면 98304", "이 instance 가 맡는 첫 원소"] },
-            { expression: String.raw`\mathrm{arange}(0, B)`, annotation: ["길이 B 의 정수 tensor 를 만들어", "block 전체 offset 을 한 연산으로 생성"] },
-            { expression: String.raw`\mathrm{offsets} < N`, annotation: ["원소별 비교로 boolean block 을 만들어", "load·store 의 mask 인자로 전달"] },
-            { expression: String.raw`\left\lceil N / B \right\rceil`, annotation: ["98432 / 1024 = 96.125 를 올려 97", "마지막 instance 가 꼬리 128 원소를 맡음"] },
+            { expression: String.raw`\mathrm{pid}\cdot B`, annotation: ["pid가 96이고 B가 1,024이면 98,304다.", "마지막 인스턴스의 첫 위치다."] },
+            { expression: String.raw`\mathrm{arange}(0, B)`, annotation: ["길이 B인 정수 텐서를 만든다.", "한 묶음의 모든 위치를 구한다."] },
+            { expression: String.raw`\mathrm{offsets} < N`, annotation: ["위치마다 N보다 작은지 검사한다.", "읽기와 쓰기에 마스크로 넘긴다."] },
+            { expression: String.raw`\left\lceil N / B \right\rceil`, annotation: ["98,432 ÷ 1,024 = 96.125를 올리면 97이다.", "마지막 묶음에 실제 원소 128개가 남는다."] },
           ]}
           terms={[
-            { symbol: String.raw`\mathrm{pid}`, name: "Program id", description: "tl.program_id(axis=0) 이 돌려주는 이 instance 의 grid 상 번호입니다." },
-            { symbol: String.raw`B`, name: "BLOCK_SIZE", description: "Instance 하나가 맡는 원소 수이며 tl.constexpr 로 compile 시점에 고정되는 2 의 거듭제곱입니다." },
-            { symbol: String.raw`N`, name: "원소 수", description: "실제 데이터 길이입니다. Runtime 인자라 instance 마다 같은 값을 받습니다." },
-            { symbol: String.raw`G`, name: "Grid 크기", description: "Launch 시 grid lambda 가 meta['BLOCK_SIZE'] 로 계산하는 program instance 수입니다." },
+            { symbol: String.raw`\mathrm{pid}`, name: "인스턴스 번호", description: "tl.program_id(axis=0)이 돌려주는 인스턴스 번호다. 작은 화면의 식에서 p는 이 번호, o는 위치, m은 마스크다." },
+            { symbol: String.raw`B`, name: "BLOCK_SIZE", description: "한 묶음의 원소 수다. 여기서는 tl.constexpr로 지정한 2의 거듭제곱이다." },
+            { symbol: String.raw`N`, name: "원소 수", description: "실제 데이터의 길이다. 실행할 때 각 인스턴스가 같은 값을 받는다." },
+            { symbol: String.raw`G`, name: "격자 크기", description: "실행할 인스턴스 수다. 격자 크기를 정하는 함수에 meta['BLOCK_SIZE']를 넣어 구한다." },
           ]}
-          assumptions={["1차원 grid 와 1차원 block 의 경우입니다. Matmul 은 pid 를 (pid_m, pid_n) 두 좌표로 나누고 offsets 를 2차원 broadcast 로 만듭니다.", "N 이 B 의 배수이면 mask 가 항상 참이지만 compiler 는 그 사실을 모르므로 mask 연산은 그대로 남습니다."]}
-          interpretation="Offset 과 mask 가 모두 block 모양의 tensor 이므로 경계 처리가 분기가 아니라 데이터가 됩니다. Compiler 는 이 block 을 warp 와 thread 에 나눠 실을 때 offset 이 연속이라는 사실을 보고 coalesced 접근을 고릅니다."
+          assumptions={["한 줄짜리 격자에서 한 줄씩 처리하는 예다. 행렬 곱셈에서는 pid를 (pid_m, pid_n)으로 나눠 행과 열의 위치를 2차원으로 펼친다.", "N이 B의 배수이면 모든 칸이 참이다. 컴파일러가 배수라는 조건을 확인할 수 없으면 마스크를 계산하는 명령이 남을 수 있다."]}
+          interpretation="위치와 마스크를 같은 모양의 텐서로 나타내면 유효한 자리를 한꺼번에 지정할 수 있다. 컴파일러는 이어진 위치를 워프와 스레드에 배정해 메모리 접근을 묶을 수 있다."
         />
         <ContentBoundary article="triton-kernel-programming-and-compiler" />
       </section>
 
       <section id="launch-and-autotune" data-calculation-explained className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          num_warps 와 num_stages 는 자원 배치를, autotune 은 그 조합을 고릅니다
+          워프 수와 미리 읽을 단계 수는 어떻게 고를까
         </h2>
-        <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <p>
-            Block 의 원소를 실제로 나눠 갖는 thread 수는 kernel 본문이 아니라 launch 의
-            meta-parameter 인 <code>num_warps</code> 가 정합니다. Instance 하나가 num_warps 개의
-            warp, 즉 32 × num_warps 개 thread 로 실행됩니다. <code>num_stages</code> 는 K 루프처럼
-            반복되는 load 를 몇 단계 앞서 미리 읽을지 정하는 software pipelining 깊이입니다.
-          </p>
-</div>
         <TileShareViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            Matmul tile을 M 128행 × N 128열 × K 깊이 32로 잡으면 출력은 128×128=16,384개입니다.
-            num_warps=8이면 8 warp × warp마다 32 thread = 256 thread가 출력을 나눕니다. Warp 하나는
-            16,384÷8=2,048개, thread 하나는 16,384÷256=64개 fp32 accumulator를 register에 둡니다.
-            num_warps를 4로 줄이면 128 thread가 나누므로 thread마다 128개가 되어 register 압박이 커집니다.
+            실행 설정인 <code>num_warps</code>로 한 인스턴스에 배정할 워프 수를 정한다. 여기서는 엔비디아 GPU의 한 워프가 32스레드이므로 전체 스레드 수는 32 × num_warps다. <code>num_stages</code>는 행렬 곱셈의 K 반복문처럼 미리 읽을 수 있는 일을 몇 단계에 나눠 겹칠지 정한다.
+          </p>
+</div>
+        <div className="prose prose-neutral max-w-none dark:prose-invert">
+          <p>
+            행렬 곱셈의 타일을 128행, 128열, 깊이 32로 잡자. 출력은 128 × 128 = 16,384개다. 워프를 8개 쓰면 8 × 32 = 256스레드다. 고르게 나누면 워프 하나에 출력 2,048개, 스레드 하나에 FP32 누산값 64개가 돌아간다.
+            </p><p>워프를 4개로 줄이면 스레드 128개로 나눠야 한다. 스레드마다 누산값이 128개가 돼 레지스터가 더 필요하다.
           </p>
 </div>
         <StageMemoryViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            num_stages = 3 이면 K 루프의 A tile(128 × 32)과 B tile(32 × 128)을 3단계 분량 보관합니다.
-            한 단계에는 A tile 4,096개(128 × 32)와 B tile 4,096개(32 × 128), 합계 8,192개 값이 들어갑니다. FP16 값마다 2바이트이고 3단계를 보관하므로 3단계 × 단계마다 8,192개 × 값마다 2바이트 = 49,152바이트, 곧 48KiB를 shared memory에 미리 올려 둡니다. 단계를 늘릴수록
-            load 지연이 가려지지만 shared memory 가 그만큼 늘어 SM 에 함께 놓일 수 있는
-            instance 수가 줄어듭니다. 이 자원 계산은 <Link to="/cs/gpu/cuda-shared-memory#overview">shared memory</Link> 글의
-            규칙을 그대로 따릅니다.
+            입력 타일을 세 벌 담는 예에서 한 벌은 A의 128 × 32칸과 B의 32 × 128칸이다. 두 입력이 각각 4,096개라 합치면 8,192개다. FP16이면 세 벌을 담는 데 3 × 8,192 × 2 = 49,152바이트, 곧 48KiB가 든다.
+            </p><p>단계가 늘면 읽는 동안 다른 계산을 더 할 수 있다. 그만큼 <Link to="/cs/gpu/cuda-shared-memory#overview">공유 메모리</Link>를 더 써서 한 SM에 함께 올라갈 인스턴스가 줄 수도 있다.
           </p>
           <p>
-            어느 조합이 빠른지는 GPU 와 입력 shape 에 따라 다르므로 Triton 은 실측으로 고릅니다.
-            <code>@triton.autotune(configs=[...], key=["M", "N", "K"])</code> 는 <code>triton.Config</code>
-            목록을 받고, key 로 지정한 인자의 값이 처음 보는 조합일 때 config 를 전부 실행해 가장
-            빠른 것을 그 key 에 기억합니다.
+            GPU와 입력 모양에 따라 빠른 설정이 다르다. <code>@triton.autotune(configs=[...], key=["M", "N", "K"])</code>에 <code>triton.Config</code> 목록을 주면 새로운 키 조합이 올 때 후보들의 실행 시간을 비교한다. 가장 빠른 설정을 해당 키에 기억한다.
           </p>
           <p>
-            Config 하나는 BLOCK_SIZE_M·BLOCK_SIZE_N·BLOCK_SIZE_K·GROUP_SIZE_M 같은 constexpr 값과
-            num_warps·num_stages 의 묶음입니다. 이 묶음 하나가 곧 kernel variant 하나이고 config 목록 전체가 autotuning search space
-            입니다.
+            설정 하나에는 BLOCK_SIZE_M, BLOCK_SIZE_N, BLOCK_SIZE_K, GROUP_SIZE_M처럼 컴파일할 때 정할 값과 num_warps, num_stages가 들어간다. 한 조합이 커널 한 종류의 후보다. 자동 조정은 이 후보들 사이에서 고른다.
           </p>
           <p>
-            Config 6개에 서로 다른 (M, N, K)가 2개 들어오면 autotune key가 두 번 갈리므로
-            config 평가는 6개씩 두 차례 일어납니다. 하지만 “후보 평가 12개 = 새 컴파일 12번”은
-            아닙니다. 두 shape가 같은 JIT specialization을 공유하면 이미 만든 binary를 다시
-            benchmark할 수 있고, specialization이 달라지면 새로 컴파일합니다.
+            여섯 후보를 서로 다른 (M, N, K) 두 조합으로 시험하면 후보를 여섯 개씩 두 번 평가한다. 평가 12건에 새 컴파일이 몇 번 필요할까? 두 입력에 같은 코드를 쓸 수 있다면 이미 만든 실행 파일을 다시 잰다. 입력에 맞춘 코드가 달라지면 새로 컴파일한다.
           </p>
           <p>
-            후보 하나도 실제로는 warmup과 반복 측정을 거치므로 평가 횟수를 kernel launch 횟수로
-            읽어서도 안 됩니다. 같은 autotune key가 다시 오면 메모리에 기억한 best config를
-            바로 사용합니다. <code>cache_results=True</code>를 켜면 autotune timing 결과를 disk에
-            저장할 수도 있습니다. 따라서 cold compile, cold autotune, warm launch를 따로 재야 합니다.
+            후보 하나를 평가할 때도 예열하고 여러 번 실행한다. 평가 건수보다 실제 실행 횟수가 많아진다. 같은 키가 돌아오면 기억해 둔 설정을 쓴다. <code>cache_results=True</code>를 쓰면 측정 결과를 디스크에도 남길 수 있다. 첫 컴파일과 첫 설정 탐색, 준비가 끝난 뒤의 실행 시간은 따로 잰다.
           </p>
           <p>
-            Search space 를 줄이는 손잡이가 <code>prune_configs_by</code> 입니다. 성능 모델로 상위
-            k 개만 남기거나 shape 조건으로 config 를 걸러 컴파일 수를 줄입니다.
-            <code>reset_to_zero</code> 와 <code>restore_value</code> 는 벤치마크가 반복 실행되는
-            동안 accumulate 되는 출력 인자를 되돌리는 안전장치입니다.
+            <code>prune_configs_by</code>로 성능 모형이 고른 상위 k개만 남기거나 입력 모양에 맞지 않는 후보를 제외하면 컴파일할 일이 준다. 출력에 결과를 누적하는 커널은 반복 측정 때 값이 섞이지 않도록 <code>reset_to_zero</code>로 0을 채우거나 <code>restore_value</code>로 원래 값을 돌려놓는다.
           </p>
         </div>
         <MatmulTileViz />
         <AlgorithmBlock
-          title="Triton matmul kernel 한 program instance 의 흐름"
-          input={["a_ptr, b_ptr, c_ptr 와 M, N, K, stride 들 (runtime 인자)", "BLOCK_SIZE_M, BLOCK_SIZE_N, BLOCK_SIZE_K, GROUP_SIZE_M (tl.constexpr)", "num_warps, num_stages (launch meta-parameter)"]}
+          title="행렬 곱셈에서 인스턴스 하나가 타일을 계산하는 순서"
+          input={["실행할 때 주소 a_ptr, b_ptr, c_ptr와 크기 M, N, K, 보폭을 받는다.", "BLOCK_SIZE_M, BLOCK_SIZE_N, BLOCK_SIZE_K, GROUP_SIZE_M은 tl.constexpr로 정한다.", "실행 설정으로 num_warps와 num_stages를 준다."]}
           steps={[
-            { code: "pid = tl.program_id(0);  num_pid_m = cdiv(M, BM);  num_pid_n = cdiv(N, BN)", note: "Grid 는 1차원이며 output tile 수 num_pid_m × num_pid_n 만큼의 instance 가 뜹니다." },
-            { code: "group_id = pid // (GROUP_SIZE_M · num_pid_n);  pid_m, pid_n = grouped ordering(pid)", note: "GROUP_SIZE_M 행씩 묶어 순서를 바꾸면 같은 A·B tile 을 L2 에서 재사용하는 instance 가 이웃이 됩니다. 공식 tutorial 은 이 재배열만으로 A100 에서 220 → 245 TFLOPS 를 보고합니다." },
-            { code: "offs_am = pid_m·BM + arange(BM);  offs_bn = pid_n·BN + arange(BN);  offs_k = arange(BK)", note: "1차원 arange 를 [:, None]·[None, :] 로 broadcast 해 2차원 offset block 을 만듭니다." },
-            { code: "acc = tl.zeros((BM, BN), float32)", note: "Output tile 전체가 accumulator 입니다. num_warps 개 warp 가 이 tile 을 나눠 register 에 듭니다." },
-            { code: "for k in range(cdiv(K, BK)):  a = tl.load(a_ptrs, mask=offs_k[None,:] < K − k·BK, other=0.0)", note: "K 의 꼬리 tile 은 mask 로 잘라 0 을 채웁니다. num_stages 단계만큼 다음 iteration 의 load 가 미리 발행됩니다." },
-            { code: "  b = tl.load(b_ptrs, mask=offs_k[:,None] < K − k·BK, other=0.0);  acc = tl.dot(a, b, acc)", note: "tl.dot 은 tensor core 명령으로 낮춰집니다. Shape 이 constexpr 이라 compiler 가 MMA 명령 크기를 정할 수 있습니다." },
-            { code: "  a_ptrs += BK·stride_ak;  b_ptrs += BK·stride_bk", note: "Pointer block 을 K 방향으로 한 tile 씩 옮깁니다." },
-            { code: "c = acc.to(float16);  c_mask = (offs_cm[:,None] < M) & (offs_cn[None,:] < N);  tl.store(c_ptrs, c, mask=c_mask)", note: "Epilogue 입니다. Activation 이나 bias 를 여기서 곱하면 별도 kernel 없이 fusion 이 됩니다." },
+            { code: "pid = tl.program_id(0);  num_pid_m = cdiv(M, BM);  num_pid_n = cdiv(N, BN)", note: "한 줄로 된 격자에 출력 타일 수인 num_pid_m × num_pid_n만큼 인스턴스를 배치한다." },
+            { code: "group_id = pid // (GROUP_SIZE_M · num_pid_n);  pid_m, pid_n = grouped ordering(pid)", note: "GROUP_SIZE_M행씩 묶어 순서를 바꾸면 같은 A와 B 타일을 L2에서 다시 쓸 인스턴스가 이웃한다. 공식 예제에는 A100에서 이 변경으로 220TFLOP/s가 245TFLOP/s로 오른 사례가 있다." },
+            { code: "offs_am = pid_m·BM + arange(BM);  offs_bn = pid_n·BN + arange(BN);  offs_k = arange(BK)", note: "한 줄짜리 arange를 [:, None]과 [None, :]으로 펼쳐 행과 열의 위치를 구한다." },
+            { code: "acc = tl.zeros((BM, BN), float32)", note: "출력 타일의 모든 자리에 누산값을 둔다. num_warps개 워프가 나눠 레지스터에 담는다." },
+            { code: "for k in range(cdiv(K, BK)):  a = tl.load(a_ptrs, mask=offs_k[None,:] < K − k·BK, other=0.0)", note: "K축 끝에서 범위를 벗어난 자리는 0으로 채운다. num_stages에 맞춰 다음 반복의 읽기를 앞당길 수 있다." },
+            { code: "  b = tl.load(b_ptrs, mask=offs_k[:,None] < K − k·BK, other=0.0);  acc = tl.dot(a, b, acc)", note: "컴파일할 때 모양을 알면 행렬 곱셈 누산의 크기를 정할 수 있다. 지원하는 조건에서는 tl.dot을 텐서 코어 명령으로 바꾼다." },
+            { code: "  a_ptrs += BK·stride_ak;  b_ptrs += BK·stride_bk", note: "주소 묶음을 K 방향으로 한 타일씩 옮긴다." },
+            { code: "c = acc.to(float16);  c_mask = (offs_cm[:,None] < M) & (offs_cn[None,:] < N);  tl.store(c_ptrs, c, mask=c_mask)", note: "마지막에 편향을 더하거나 활성화 함수를 적용하면 별도 커널을 띄우지 않고 출력과 합칠 수 있다." },
           ]}
-          output="Output tile 하나가 C 의 (pid_m, pid_n) 자리에 쓰입니다. Instance 전체가 끝나면 C 가 완성됩니다."
+          output="출력 타일 하나를 C의 (pid_m, pid_n) 자리에 쓴다. 모든 인스턴스가 끝나면 C가 완성된다."
         />
       </section>
 
       <section id="jit-specialization" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          JIT 는 dtype 과 constexpr 과 인자 성질로 variant 를 나눠 컴파일합니다
+          같은 설정으로 컴파일한 코드를 언제 다시 쓸 수 있을까
         </h2>
-        <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <p>
-            <code>@triton.jit</code> 함수는 정의 시점이 아니라 첫 호출 시점에 컴파일됩니다. 그때
-            runtime 이 인자를 보고 cache key 를 만들고, 같은 key 가 cache 에 있으면 컴파일 없이
-            바로 launch 합니다. 어떤 인자가 key 에 들어가느냐가 곧 어떤 조건에서 새 variant 가
-            생기느냐입니다.
-          </p>
-          <p>
-            Key 의 첫 부분은 인자의 type signature 입니다. fp16 pointer 와 fp32 pointer 는 다른
-            kernel 이 됩니다. 둘째는 <code>tl.constexpr</code> 인자의 값 자체입니다. BLOCK_SIZE 1024
-            와 512 는 코드가 다르므로 당연히 다른 variant 이고, 이것이 compile-time constant 로서의
-            specialization 입니다.
-          </p>
-          <p>
-            셋째가 눈에 덜 띄는 부분입니다. Runtime은 target backend가 돌려준 인자 속성도
-            specialization에 넣습니다. 정수 값의 특성이나 pointer alignment처럼 code generation에
-            도움이 되는 정보입니다. 정확히 어떤 속성이 들어가는지는 Triton version과 backend에
-            묶이므로 “모든 정수는 항상 16의 배수 여부로 갈린다”는 고정 규칙으로 외우면 안 됩니다.
-          </p>
-          <p>
-            Compiler 가 이 성질을 원하는 이유는 vectorization 때문입니다. 예를 들어 backend 가 pointer 정렬과 길이가 16 의 배수라는 속성을 넘겨 주었다면 lane 여러 개를 128-bit load
-            하나로 묶을 수 있고 stride 가 1 이면 곱셈을 없앨 수 있습니다. 성질을 모르는 채 컴파일하면 이 최적화를 포기해야 합니다.
-          </p>
-          <p>
-            비용은 variant 수입니다. 같은 dtype이라도 runtime 속성이 달라지면 새 specialization이
-            생길 수 있고, block shape 같은 constexpr 값이나 key의 넷째 부분인 num_warps 같은 launch
-            option이 달라져도 별도 code가 됩니다.
-            따라서 variant 수는 “autotune key 수 × config 수”로 고정되지 않고, 실제 JIT cache
-            key가 몇 종류로 갈렸는지로 세어야 합니다.
-          </p>
-</div>
         <TwoLedgersViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            예를 들어 두 shape가 autotune key는 다르지만 dtype·runtime 속성이 같고 같은 config
-            6개를 평가한다면, 두 번째 탐색은 앞에서 만든 6개 binary를 다시 실행할 수 있습니다.
-            반대로 속성이 다르면 일부 또는 전부가 새 variant가 됩니다. Autotune cache와 JIT
-            cache가 다른 장부라는 점이 첫 요청 비용을 셀 때의 핵심입니다.
+            <code>@triton.jit</code>을 붙인 함수는 보통 처음 호출할 때 컴파일한다. 실행 환경은 인수로 캐시 키를 만들고 같은 키에 해당하는 코드가 있으면 다시 컴파일하지 않고 실행한다. 어떤 항목이 달라지면 다른 코드를 찾게 될까?
           </p>
           <p>
-            Variant 폭발을 막는 손잡이는 <code>do_not_specialize</code>와
-            <code>do_not_specialize_on_alignment</code>입니다. 앞의 옵션은 runtime value 기반
-            specialization을, 뒤의 옵션은 alignment 기반 specialization을 끕니다. Variant는
-            줄지만 compiler가 쓸 수 있는 정렬·값 정보도 줄 수 있으므로 호출 분포와 실제 성능으로
-            결정해야 합니다.
+            첫째는 입력의 자료형이다. FP16을 가리키는 주소와 FP32를 가리키는 주소는 다른 코드가 필요하다. 둘째는 <code>tl.constexpr</code>로 선언한 인수 자체의 값이다. BLOCK_SIZE가 1,024에서 512로 바뀌면 컴파일할 때 만드는 범위도 달라진다. 이렇게 조건에 맞춰 별도의 코드를 만드는 일을 특수화라 한다.
+          </p>
+          <p>
+            셋째는 실행 인수에서 알아낸 속성이다. 장치용 코드를 만드는 백엔드가 정수의 성질이나 주소 정렬처럼 도움이 되는 정보를 골라 준다. 무엇을 고를지는 트라이튼 버전과 백엔드마다 다르다. 모든 정수를 언제나 16의 배수인지에 따라 구분한다고 볼 수 없다.
+          </p>
+          <p>
+            주소가 잘 정렬돼 있고 길이가 16의 배수라는 사실이 전달된다고 하자. 한 스레드가 맡은 연속한 여러 값을 128비트 명령 하나로 읽을 수 있다. 보폭이 1인 것도 안다면 보폭을 곱하는 명령을 없앨 수 있다. 이러한 조건을 증명하지 못하면 최적화를 적용하기 어렵다.
+          </p>
+          <p>
+            자료형이 같아도 실행 인수의 속성이나 블록 모양에 따라 다른 코드가 필요할 수 있다. 넷째인 실행 설정도 마찬가지다. num_warps가 달라지면 스레드 배치를 바꾼다.
+            </p><p>만들어진 코드가 몇 종류인지 알려면 실제 JIT 캐시 키가 몇 가지인지 센다. 자동 조정에 쓴 키 개수와 후보 수만 곱하면 같은 코드를 여러 번 세기 쉽다.
+          </p>
+</div>
+        <div className="prose prose-neutral max-w-none dark:prose-invert">
+          <p>
+            예를 들어 입력 모양 두 가지가 자동 조정에서는 다른 키가 된다고 하자. 자료형과 실행 인수의 속성이 같고 같은 설정 여섯 개를 시험하면 두 번째에 실행 파일 여섯 개를 다시 쓸 수 있다. 속성이 달라지면 일부나 전부를 새로 만들 수도 있다. 첫 요청에 드는 시간을 알려면 두 캐시를 따로 봐야 한다.
+          </p>
+          <p>
+            <code>do_not_specialize</code>로 지정한 인수는 실행할 때 받은 값에 따라 코드를 나누지 않게 할 수 있다. <code>do_not_specialize_on_alignment</code>는 정렬 조건에 따른 구분을 끈다. 만들 코드가 줄어드는 대신 컴파일러가 활용할 정보도 줄 수 있다. 실제로 자주 들어오는 입력과 실행 시간을 보고 정한다.
           </p>
         </div>
         <TermBreakdown
-          title="JIT cache key 를 이루는 네 층"
-          description="한 층이라도 다르면 새 variant 를 컴파일합니다. Autotune 은 이 key 바깥에서 config 를 고르는 별도 층입니다."
+          title="컴파일한 코드를 찾을 때 쓰는 네 가지 정보"
+          description="키가 달라지면 해당 조건으로 만든 코드가 캐시에 있는지 다시 찾는다. 자동 조정은 별도 키로 실행 설정을 고른다."
           items={[
-            { term: "Type signature", description: "Pointer 의 element dtype 과 scalar 인자의 type 입니다.", example: "x_ptr 이 fp16 tensor 면 *fp16, fp32 면 *fp32 로 다른 key.", boundary: "같은 dtype 이면 tensor 의 값이나 크기는 여기에 들어가지 않습니다." },
-            { term: "constexpr 값", description: "tl.constexpr 로 선언한 인자의 실제 값입니다. 코드 생성에 그대로 쓰입니다.", example: "BLOCK_SIZE=1024 와 512 는 arange 길이가 달라 다른 코드.", boundary: "constexpr 인자는 Python 값이어야 하며 tensor 를 넣을 수 없습니다." },
-            { term: "인자 성질 (specialization)", description: "Backend가 runtime 인자에서 뽑은 값·정렬 속성입니다.", example: "같은 dtype이라도 backend가 code generation에 쓰는 속성이 다르면 cache key가 갈릴 수 있습니다.", boundary: "정확한 속성 집합은 version·backend에 묶입니다. 값은 do_not_specialize, 정렬은 do_not_specialize_on_alignment로 따로 제어합니다." },
-            { term: "Launch option", description: "num_warps·num_stages·num_ctas 같은 meta-parameter 입니다.", example: "같은 BLOCK 이라도 num_warps 4 와 8 은 thread 배치가 달라 별개 코드.", boundary: "Autotune 의 config 가 바로 이 층과 constexpr 층을 함께 바꿉니다." },
+            { term: "입력 자료형", description: "주소가 가리키는 값의 자료형과 개별 인수의 자료형이다.", example: "x_ptr가 FP16 배열이면 *fp16, FP32 배열이면 *fp32다.", boundary: "자료형이 같으면 배열의 내용이나 길이가 달라도 이 부분은 같다." },
+            { term: "컴파일할 때 정하는 값", description: "tl.constexpr 인수의 값은 코드를 만들 때 그대로 쓰인다.", example: "BLOCK_SIZE가 1,024일 때와 512일 때 arange의 길이가 달라진다.", boundary: "이 예에서는 텐서를 넘기지 않고 파이썬 상수를 준다." },
+            { term: "인수의 속성", description: "백엔드가 골라낸 값의 성질이나 주소 정렬 정보다.", example: "자료형이 같아도 생성된 코드가 활용할 속성이 다르면 키가 달라질 수 있다.", boundary: "속성은 버전과 백엔드에 따라 달라진다. 값은 do_not_specialize로, 정렬은 do_not_specialize_on_alignment로 제어한다." },
+            { term: "실행 설정", description: "num_warps, num_stages, num_ctas 같은 설정값이다.", example: "블록 크기가 같아도 워프 4개와 8개는 스레드 배치가 다르다.", boundary: "자동 조정은 이 설정과 컴파일할 때 정하는 상수를 묶어서 바꾼다." },
           ]}
         />
       </section>
 
       <section id="compiler-pipeline" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Compiler 가 IR 을 단계별로 낮추며 schedule 을 대신 정합니다
+          한 묶음의 값을 어느 스레드가 읽을지 누가 정할까
         </h2>
         <LoweringStagesViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            Triton compiler 는 MLIR 위에 지어진 여러 단계의 lowering 입니다. Python AST 가 Triton IR(ttir)이 되고 GPU 배치 정보가 붙은
-            TritonGPU IR(ttgir)을 거쳐 LLVM IR 로, 그리고 NVIDIA 라면 PTX 와 cubin 으로 내려갑니다. Block 을 warp 와 thread 에 나누는
-            결정은 전부 ttgir 단계에서 일어납니다.
+            트라이튼 컴파일러는 코드를 여러 단계로 바꾼다. 파이썬 구문 트리를 트라이튼 중간 표현(Triton IR, ttir)으로 바꾼다. GPU에 배치할 정보를 붙인 TritonGPU IR(ttgir)을 거쳐 LLVM IR이 된다. 엔비디아 장치에서는 이어서 PTX와 실행 파일인 cubin을 만든다. 블록을 워프와 스레드에 나누는 핵심 단계는 ttgir이다.
           </p>
           <p>
-            MLIR 은 LLVM 프로젝트의 compiler 기반으로, dialect 라는 단위로 연산 집합을 정의하고
-            한 dialect 를 더 낮은 dialect 로 점진적으로 바꾸는 pass 를 재사용하게 합니다.
+            트라이튼은 LLVM 프로젝트의 컴파일러 기반인 MLIR을 쓴다. MLIR에서는 특정 영역의 연산을 모아 방언이라는 단위로 정의한다. 한 방언을 장치에 더 가까운 표현으로 조금씩 바꾸는 컴파일 작업을 패스라 한다. 다른 컴파일러에서도 이 작업을 다시 쓸 수 있다.
           </p>
           <p>
-            Triton 은 자기 연산(tl.load, tl.dot)을 담는 dialect 를 정의하고 MLIR 의 pass 기반 시설과 LLVM backend 를 빌려 씁니다. 2019년
-            논문의 Triton-IR 은 LLVM 위에 직접 지어졌고 MLIR 이행은 그 이후입니다.
+            트라이튼은 tl.load와 tl.dot 같은 연산을 담을 방언을 정의하고 MLIR의 패스와 LLVM 백엔드를 쓴다. 2019년 논문은 LLVM 위에 트라이튼 중간 표현을 직접 구현했다. MLIR을 도입한 시점은 그 뒤다.
           </p>
           <p>
-            Triton IR 은 hardware 를 모르는 block 연산의 dataflow 입니다. Inlining, 공통식 제거,
-            broadcast 재배치, loop unroll 같은 일반 최적화만 합니다. 이 단계의 tensor 에는 아직
-            어떤 thread 가 어떤 원소를 드는지에 대한 정보가 없습니다.
+            ttir에는 블록 연산 사이의 데이터 흐름이 담긴다. 함수 본문을 호출 자리에 넣고, 같은 식을 한 번만 계산하며, 값을 여러 자리에 펼치는 순서를 바꾸고, 반복문을 풀기도 한다. 어느 스레드가 어느 원소를 들지는 아직 정하지 않았다.
           </p>
           <p>
-            TritonGPU IR 로 바뀔 때 각 tensor 에 layout 이 붙습니다. Layout 은 block 의 원소를
-            num_warps 개 warp 와 그 안의 thread 에 어떻게 배분하는지를 적은 attribute 입니다.
+            ttgir로 바꾸면서 텐서마다 배치 정보를 붙인다. num_warps로 지정한 워프들과 그 안의 스레드들에게 블록의 원소를 어떻게 나눠 줄지 적은 속성이다.
           </p>
           <p>
-            coalesce pass 가 연속 offset 의 load 에 맞춘 layout 을 고릅니다. accelerate-matmul 은 tl.dot 의 operand 를 tensor
-            core 가 요구하는 layout 으로 바꾸고 그 사이의 불필요한 변환은 remove-layout-conversions 가 지웁니다.
+            coalesce는 이어진 주소를 묶어 읽는 배치를 고른다. accelerate-matmul은 tl.dot의 입력을 텐서 코어가 요구하는 모양에 맞춘다. remove-layout-conversions는 불필요한 배치 변환을 없앤다.
           </p>
           <p>
-            num_stages 는 pipeline pass 에서 쓰입니다. K 루프의 load 를 단계 수만큼 앞서 발행하고
-            shared memory buffer 를 그만큼 잡아 두는 변환입니다. Hopper 이상에서는
-            warp-specialize pass 가 load 를 맡는 warp 와 계산을 맡는 warp 를 나눕니다. 프로그래머가
-            쓴 코드에는 이 구조가 한 줄도 없습니다.
+            pipeline 패스는 num_stages를 보고 K 반복문에서 읽기 요청을 앞당기고 공유 메모리에 여러 칸을 마련한다. 호퍼 이후의 일부 경로에서는 읽기와 계산을 서로 다른 워프에 맡기기도 한다. 커널을 쓸 때 적지 않은 구조를 컴파일러가 만들어 낸다.
           </p>
           <p>
-            Halide 나 TVM 은 알고리즘과 schedule(tiling·vectorize·순서)을 분리해 프로그래머가 schedule 을 따로 적게 합니다. Triton 은 그
-            schedule 을 언어에서 없앴습니다. Block 크기와 num_warps 만 받고 나머지 배치와 순서를 compiler 가 dataflow 분석으로 정하는 것이 Triton
-            의 schedule abstraction 입니다. 대가는 그 결정을 손으로 뒤집을 자리가 거의 없다는 점입니다.
+            Halide나 TVM에서는 알고리즘과 별도로 타일 분할, 벡터화, 처리 순서를 지정할 수 있다. 트라이튼에서는 블록 크기와 워프 수 같은 조건을 주면 컴파일러가 데이터 흐름을 보고 나머지 배치와 순서를 정한다. 그 결정을 개발자가 일일이 바꾸기는 어렵다.
           </p>
 </div>
         <VectorizeLayoutViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            Automatic vectorization 은 이 흐름의 결과물입니다. Layout 이 한 thread 에 연속 원소
-            여러 개를 배정하고 pointer 정렬과 16 배수 같은 속성이 specialization 으로 보장되면, LLVM 으로 낮출
-            때 그 원소들의 load 가 128-bit 명령 하나로 합쳐집니다. Warp 안의 thread 들이 연속
-            주소를 받으므로 <Link to="/cs/gpu/cuda-shared-memory#coalescing">coalescing</Link> 도 함께
-            얻습니다.
+            자동 벡터화가 한 예다. 한 스레드에 연속한 원소가 여러 개 배정되고 주소 정렬과 길이 조건이 맞으면 LLVM IR로 변환할 때 여러 읽기를 128비트 명령 하나로 합칠 수 있다. 길이가 16의 배수라는 정보가 여기에 쓰일 수 있다. 워프 안에서도 스레드마다 이어진 주소를 받으면 <Link to="/cs/gpu/cuda-shared-memory#coalescing">메모리 접근을 묶을 수 있다</Link>.
           </p>
           <p>
-            같은 kernel 에서 offset 이 stride 로 띄엄띄엄이면 layout 이 연속 배정을 만들 수 없어 vectorization 이 사라지고 성능이 몇 배 떨어져도
-            코드는 그대로 컴파일됩니다. Triton 이 자동으로 해 준다는 말은 조건이 맞을 때 자동이라는 뜻입니다.
+            같은 코드에서 보폭이 커져 주소가 띄엄띄엄 떨어지면 여러 값을 연달아 읽을 수 없다. 컴파일에는 성공해도 벡터화가 사라져 실행 속도가 몇 배나 느려질 수 있다.
           </p>
         </div>
         <ProgressiveDetail
-          title="NVIDIA backend 의 단계별 pass 이름"
-          preview="ttir 은 inliner·combine·cse·loop-unroll, ttgir 은 coalesce·accelerate-matmul·remove-layout-conversions·pipeline(num_stages)·warp-specialize(SM90+), llir 은 allocate-shared-memory·to-llvmir, 그 뒤 PTX 와 ptxas 입니다."
+          title="엔비디아용 코드를 만드는 단계별 패스"
+          preview="ttir에서 식을 정리하고 ttgir에서 값을 배치하며 읽기와 계산을 겹친다. llir에서 공유 메모리 주소를 정하면 PTX를 거쳐 ptxas가 장치 코드를 만든다. 장치 세대에 따라 적용하는 패스가 달라진다."
         >
           <p>
-            Triton IR 단계(make_ttir)는 inliner, tensor descriptor 를 pointer 로 되돌리는 rewrite
-            (SM90 미만), combine, reorder-broadcast, cse, symbol-dce, loop-unroll 을 돕니다.
-            num_warps 와 num_stages 는 이 단계에 영향을 주지 않습니다.
+            make_ttir에서는 inliner를 거치고 SM90 미만에서는 텐서 기술자를 주소로 바꾼다. 이어 combine, reorder-broadcast, cse, symbol-dce, loop-unroll을 적용한다. 이 단계에서는 아직 num_warps와 num_stages에 따라 작업을 나누지 않는다.
           </p>
           <p>
-            TritonGPU IR 단계(make_ttgir)는 convert-to-ttgpuir로 layout을 붙인 뒤 coalesce,
-            f32-dot-tc, assign-cga-layouts, remove-layout-conversions, optimize-thread-locality,
-            accelerate-matmul, optimize-dot-operands를 지납니다.
+            make_ttgir는 convert-to-ttgpuir로 배치를 지정한다. 이어 coalesce, f32-dot-tc, assign-cga-layouts, remove-layout-conversions, optimize-thread-locality, accelerate-matmul, optimize-dot-operands를 거친다.
           </p>
           <p>
-            이어 assign-latencies, schedule-loops, pipeline이 num_stages를 받습니다. 현재
-            pipeline은 SM80·SM90 경로와 SM100 이상 경로가 갈리고, Hopper용 warp-specialization
-            pass와 Blackwell 이후의 warp-specialize·partition pass도 같은 순서로 일반화할 수
-            없습니다.
+            assign-latencies, schedule-loops, pipeline은 num_stages를 받는다. SM80과 SM90에서 쓰는 경로는 SM100 이후의 경로와 다르다. 호퍼의 워프 역할 분담과 블랙웰 이후의 warp-specialize, partition 패스도 같은 순서로 적용된다고 볼 수 없다.
           </p>
           <p>
-            LLVM 단계(make_llir)는 allocate-shared-memory 로 shared memory offset 을 확정하고
-            to-llvmir 로 LLVM IR 을 만듭니다. make_ptx 가 LLVM 의 NVPTX backend 로 PTX 문자열을
-            얻고, make_cubin 이 ptxas 로 SASS 를 담은 cubin 을 만듭니다.
+            make_llir에서 allocate-shared-memory로 공유 메모리 위치를 정하고 to-llvmir로 LLVM IR을 만든다. make_ptx가 LLVM의 NVPTX 백엔드에서 PTX를 얻으면 make_cubin이 ptxas로 장치 명령인 SASS를 담은 cubin 파일을 만든다.
           </p>
           <p>
-            Pass 이름은 2026-11-02의 main commit
-            <code>19a5c66d023edacb12c0a64a4fb39c8e549bcd4b</code>에 고정해 읽었습니다. Main
-            branch는 계속 바뀌므로 배포된 Triton version과 그대로 같다고 가정하면 안 됩니다.
+            패스 이름은 2026년 11월 2일 기준으로 원문이 지정한 main의 변경 이력 <code>19a5c66d023edacb12c0a64a4fb39c8e549bcd4b</code>를 따랐다. main은 계속 바뀐다. 실제 설치한 버전에서도 같은지 확인해야 한다.
           </p>
         </ProgressiveDetail>
       </section>
 
       <section id="tradeoff" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          CUDA 와 Triton 의 차이는 속도가 아니라 누가 무엇을 소유하느냐입니다
+          트라이튼과 CUDA에서 개발자가 직접 정할 일은 무엇일까
         </h2>
+        <ShortExplainer spec={CHOICE} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            같은 fused softmax 를 두 언어로 쓰면 Triton 쪽은 row 하나를 block 으로 읽어 max·exp·sum 을 tl 연산 몇 줄로 적고 끝납니다. CUDA
-            쪽은 warp reduction, shared memory 의 partial sum, 경계 thread 처리를 직접 씁니다. 개발 비용의 차이는 이 코드 양이 아니라
-            register 와 shared memory 배치를 누가 검증하느냐에서 옵니다.
+            소프트맥스를 한 커널로 합쳐 보자. 트라이튼에서는 한 행을 블록으로 읽고 최댓값과 지수, 합을 구하는 tl 연산을 쓴다. CUDA로 직접 짜면 워프 안에서 값을 모으고, 공유 메모리에 부분합을 두고, 끝에 걸친 스레드를 처리한다. 두 방식의 개발 비용은 레지스터와 공유 메모리 배치를 누가 검증하는지에 따라서도 달라진다.
           </p>
           <p>
-            제어 범위는 반대 방향입니다. CUDA 에서는 warp specialization 으로 load warp 와 MMA warp
-            를 손으로 나누고 <Link to="/cs/gpu/gpu-arch-hopper#tma">TMA</Link> descriptor 와 mbarrier
-            를 직접 발행할 수 있습니다.
+            CUDA로는 읽기와 행렬 곱셈 누산을 맡을 워프를 직접 나눌 수 있다. <Link to="/cs/gpu/gpu-arch-hopper#tma">TMA</Link> 기술자를 지정하고 동기화 명령인 mbarrier도 직접 쓸 수 있다.
           </p>
           <p>
-            Triton 은 같은 구조를 compiler pass 가 만들어 주되, pass 가 그 패턴을 인식하는 kernel
-            모양일 때만 만들어 줍니다. Pass 가 놓치면 프로그래머가 개입할 손잡이는
-            num_warps·num_stages·block 크기 정도입니다.
+            트라이튼에서는 컴파일러가 커널의 구조를 알아봐야 이런 코드를 만들어 준다. 알아보지 못하면 개발자가 주로 바꿔 볼 값은 num_warps와 num_stages, 블록 크기다.
           </p>
           <p>
-            성능 재현 조건도 다릅니다. Triton 공식 tutorial 은 fused softmax 에서 naive PyTorch 대비 약 4배를 보고하지만 그 조건은 row 하나가
-            SRAM 에 들어가는 크기이고 비교 대상이 fusion 없는 구현이라는 점을 함께 적습니다. Matmul 은 cuBLAS 와 비슷한 수준을 저자 자기보고로 제시하며, GPU
-            세대와 dtype·shape 이 바뀌면 다시 재야 하는 수치입니다.
+            공식 예제의 소프트맥스는 한 행이 SRAM에 들어가는 조건에서 여러 번 읽고 쓰는 파이토치 구현과 비교한다. 전송량만으로 기대한 이론적 속도 향상은 약 4배다. 행렬 곱셈에서는 저자가 cuBLAS와 비슷한 성능을 보고했다. GPU 세대와 자료형, 입력 모양이 달라지면 다시 잰다.
           </p>
           <p>
-            컴파일 시간도 축 하나입니다. CUDA 는 빌드 시점에 한 번 컴파일되고 Triton 은 첫 호출 시점에 variant 마다 컴파일됩니다. Serving 처럼 shape 이
-            다양한 환경에서는 앞 절의 variant 수가 warmup 시간과 cache 크기로 그대로 나타납니다.
+            실행 준비 시간도 고려한다. 미리 컴파일한 CUDA 커널은 빌드할 때 장치 코드를 만들 수 있다. 트라이튼은 보통 호출할 때 필요한 코드가 캐시에 없으면 새로 만든다. 입력 모양이 다양한 서비스라면 생성되는 코드의 가짓수에 따라 예열 시간과 캐시 크기가 달라진다.
           </p>
           <p>
-            이 kernel 의 병목이 compiler pass 가 다루는 패턴 안에 있는가, hardware 기능 중 pass 가 아직 내지 못하는 것을 써야 하는가, 이 팀이 CUDA
-            의 검증 비용을 감당할 수 있는가. 판정의 축은 이 셋입니다. 세 답이 모두 Triton 쪽이면 Triton 이 싸고 하나라도 CUDA 쪽이면 두 구현을 같은 shape 에서
-            재 본 뒤 고릅니다.
+            병목을 컴파일러가 처리할 수 있을까? 아직 컴파일러가 내지 못하는 명령을 직접 써야 할까? 팀이 CUDA 코드 검증에 드는 비용을 감당할 수 있을까? 세 조건이 모두 트라이튼에 유리하면 개발 비용을 줄일 수 있다. CUDA가 유리한 조건이 있으면 두 구현을 같은 입력 모양으로 재 본다.
           </p>
           <p>
-            CUDA·CUTLASS·CuTe·Triton 네 층이 각각 무엇을 소유하는지의 지도는
-            <Link to="/cs/gpu/cuda-kernel-fusion#kernel-stack">kernel 선택 층</Link> 글이, 후보를 target
-            matrix 에서 채택하는 절차는 그 글의 release gate 절이 다룹니다.
+            CUDA와 CUTLASS, CuTe, 트라이튼에서 개발자가 정하는 범위는 <Link to="/cs/gpu/cuda-kernel-fusion#kernel-stack">구현 도구를 고르는 절</Link>에서 비교한다. 같은 글의 마지막 절은 대상 환경마다 후보를 검증하는 순서를 다룬다.
           </p>
         </div>
         <TermBreakdown
-          title="같은 fused softmax 를 놓고 비교하는 세 축"
-          description="어느 한 축의 우위를 다른 축으로 옮기지 않습니다. 세 축을 같은 workload 와 GPU 에서 함께 재야 비교가 성립합니다."
+          title="같은 소프트맥스를 한 커널로 구현할 때의 세 가지 기준"
+          description="한 기준에서 유리해도 다른 기준에서 결과가 달라질 수 있다. 같은 작업과 같은 GPU에서 세 항목을 함께 비교한다."
           items={[
-            { term: "개발 비용", description: "누가 layout·synchronization·경계를 검증하는가입니다.", example: "Triton 은 mask 와 block 연산으로 끝나고 CUDA 는 warp reduction 과 shared memory partial sum 을 직접 씁니다.", boundary: "Triton 도 num_warps·BLOCK 과 variant 수는 검증해야 합니다." },
-            { term: "제어 범위", description: "Warp specialization·TMA·mbarrier 같은 hardware 기능에 직접 닿을 수 있는가입니다.", example: "CUDA 는 descriptor 를 손으로 발행하고 Triton 은 pass 가 인식한 패턴에서만 만듭니다.", boundary: "Pass 가 지원하는 범위는 버전마다 넓어지므로 기준일을 적어야 합니다." },
-            { term: "성능 재현 조건", description: "보고된 수치가 어느 GPU·dtype·shape·비교 대상에서 나온 것인가입니다.", example: "Softmax 4배는 row 가 SRAM 에 들어가고 비교 대상이 fusion 없는 구현일 때입니다.", boundary: "다른 세대 GPU 나 shape 으로 옮기면 다시 재야 합니다." },
+            { term: "개발 비용", description: "누가 배치와 동기화, 끝부분 처리를 검증할까?", example: "트라이튼에서는 마스크와 블록 연산을 쓴다. CUDA로는 워프 안의 축약과 공유 메모리의 부분합을 직접 처리한다.", boundary: "트라이튼에서도 워프 수와 블록 크기, 생성된 코드의 가짓수를 확인한다." },
+            { term: "직접 제어할 범위", description: "워프의 역할을 나누고 TMA와 mbarrier를 직접 쓸 수 있을까?", example: "CUDA에서는 기술자를 직접 지정한다. 트라이튼은 컴파일러가 인식하는 구조에서 이를 만든다.", boundary: "지원 범위가 버전마다 달라지므로 확인한 날짜를 남긴다." },
+            { term: "성능을 다시 확인할 조건", description: "어느 GPU와 자료형, 입력 모양에서 무엇과 비교했을까?", example: "소프트맥스의 약 4배는 한 행이 SRAM에 들어갈 때 연산을 합치지 않은 구현과 전송량으로 비교한 예상치다.", boundary: "다른 GPU나 입력 모양에서는 다시 잰다." },
           ]}
         />
       </section>
 
       <section id="evidence" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Tillet 의 2019 논문이 tile 모델을, 공식 문서와 runtime 이 지금의 형태를 정합니다
+          2019년 논문과 지금의 구현은 어디서 달라졌을까
         </h2>
+        <ShortExplainer spec={PROOF} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            Block 단위 프로그래밍과 compiler 가 tiling·coalescing·shared memory 를 대신 정한다는
-            설계는 Tillet, Kung, Cox 의 MAPL 2019 논문에 있습니다. 당시 언어는 C 계열의 Triton-C
-            였고 IR 은 LLVM 위에 직접 지어졌습니다. Python DSL 과 MLIR 기반 pipeline 은 그 뒤의
-            구현이며 논문의 주장 범위 밖입니다.
+            값의 블록을 단위로 삼고 타일 분할과 메모리 접근 묶기, 공유 메모리 배치를 컴파일러에 맡기는 설계는 틸릿과 쿵, 콕스의 2019년 MAPL 논문에 나온다. 당시에는 C 계열의 Triton-C를 쓰고 LLVM 위에 직접 중간 표현을 만들었다. 파이썬 기반 전용 언어와 MLIR을 쓰는 컴파일 과정은 그 뒤에 도입됐다.
           </p>
           <p>
-            이 글의 API 이름과 cache key 구성, pass 이름은 2026-11-02 기준 공식 문서와 main
-            commit <code>19a5c66d023edacb12c0a64a4fb39c8e549bcd4b</code>의
-            <code>python/triton/runtime/jit.py</code>,
-            <code>third_party/nvidia/backend/compiler.py</code> 에서 읽었습니다. Specialization
-            규칙과 pass 목록은 버전에 따라 바뀌므로 배포 중인 버전에서 다시 확인해야 합니다.
+            원문은 2026년 11월 2일 기준 공식 문서와 main의 변경 이력 <code>19a5c66d023edacb12c0a64a4fb39c8e549bcd4b</code>에서 API 이름과 캐시 키, 패스를 확인했다. <code>python/triton/runtime/jit.py</code>와 <code>third_party/nvidia/backend/compiler.py</code>가 해당 파일이다. 특수화 규칙과 패스 목록은 실제 쓰는 버전과 대조한다.
           </p>
         </div>
         <div id="paper-triton-mapl" className="not-prose my-8 scroll-mt-24">
@@ -423,9 +314,7 @@ m &= (o<N)
             citeKey={1}
             href="https://www.eecs.harvard.edu/~htk/publication/2019-mapl-tillet-kung-cox.pdf"
           >
-            Tile 단위 연산을 first-class 로 두는 Triton-C 와 Triton-IR, 그리고 hierarchical
-            tiling·memory coalescing·shared memory 할당·synchronization 을 자동으로 하는 Triton-JIT
-            를 제안했습니다. cuBLAS·cuDNN 대비 성능은 당시 GPU 에서의 저자 자기보고입니다.
+            타일을 언어가 직접 다루는 단위로 둔 Triton-C와 Triton-IR을 제안했다. Triton-JIT가 여러 단계의 타일 분할, 메모리 접근 묶기, 공유 메모리 할당, 동기화를 맡는다. cuBLAS 및 cuDNN과 비교한 성능은 저자가 당시 GPU에서 보고한 결과다.
           </CitationBlock>
         </div>
         <div id="doc-triton-programming-guide" className="not-prose my-8 scroll-mt-24">
@@ -434,10 +323,7 @@ m &= (o<N)
             citeKey={2}
             href="https://triton-lang.org/main/programming-guide/chapter-1/introduction.html"
           >
-            Blocked program 과 scalar thread 의 대비, compiler 가 자동으로 하는 최적화 목록,
-            polyhedral·scheduling language 와의 위치, vector add 의 N = 98432 예와 matmul 의
-            grouped ordering·autotune config, num_warps·num_stages 의 정의를 이 문서에서
-            읽었습니다. 2026-11-02 확인.
+            한 묶음을 처리하는 프로그램과 스레드별 처리의 차이, 컴파일러의 자동 최적화, 다면체 모형 및 실행 순서를 지정하는 언어와의 차이를 설명한다. 벡터 덧셈의 원소 98,432개와 행렬 곱셈의 묶음 순서, 자동 조정 후보와 실행 설정은 공식 예제를 따랐다. 원문 확인일은 2026년 11월 2일이다.
           </CitationBlock>
         </div>
         <div id="source-triton-jit-runtime" className="not-prose my-8 scroll-mt-24">
@@ -447,9 +333,7 @@ m &= (o<N)
             href="https://github.com/triton-lang/triton/blob/19a5c66d023edacb12c0a64a4fb39c8e549bcd4b/python/triton/runtime/jit.py"
             type="code"
           >
-            Cache key가 specialization tuple과 options로 구성되는 것, 값과 alignment
-            specialization이 별도 옵션으로 제어되는 것, autotune key cache가 JIT cache와 다른
-            장부인 것, ttir → ttgir → llir → ptx → cubin 단계와 pass 이름을 확인했습니다.
+            JIT 캐시 키에 특수화 조건과 실행 설정이 들어가는 과정과 값 및 주소 정렬을 따로 제어하는 옵션을 확인했다. 자동 조정 결과와 컴파일한 코드를 별도로 보관한다. 엔비디아용으로 ttir, ttgir, llir, PTX, cubin을 만드는 순서와 패스도 확인했다.
           </CitationBlock>
         </div>
         <div id="doc-mlir" className="not-prose my-8 scroll-mt-24">
@@ -458,13 +342,11 @@ m &= (o<N)
             citeKey={4}
             href="https://mlir.llvm.org/"
           >
-            Dialect 로 연산 집합을 정의하고 progressive lowering 과 재사용 pass 로 LLVM IR 까지
-            내려가는 compiler 기반 시설입니다. Triton 의 dialect 와 pass 는 이 위에 있습니다.
+            방언으로 연산 집합을 정의하고 재사용할 수 있는 패스로 점차 LLVM IR까지 변환하는 기반이다. 트라이튼도 이 위에 방언과 패스를 둔다.
           </CitationBlock>
         </div>
         <p className="prose prose-neutral max-w-none dark:prose-invert">
-          다음 글: <Link to="/cs/gpu/cuda-kernel-fusion#kernel-stack">CUTLASS·CuTe·Triton 선택 층</Link>,
-          그리고 <Link to="/cs/gpu/cuda-matrix-multiply#tiled">CUDA tiled GEMM 의 손으로 짠 tile 재사용</Link>.
+          <Link to="/cs/gpu/cuda-kernel-fusion#kernel-stack">CUTLASS와 CuTe, 트라이튼의 선택 기준</Link>과 <Link to="/cs/gpu/cuda-matrix-multiply#tiled">CUDA 행렬 곱셈에서 직접 타일을 다시 쓰는 방법</Link>을 함께 살펴볼 수 있다.
         </p>
       </section>
     </div>

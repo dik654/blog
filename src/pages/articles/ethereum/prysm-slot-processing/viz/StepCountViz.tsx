@@ -29,7 +29,7 @@ const SCENES: readonly CountScene[] = [
   {
     label: "Per-slot 3번",
     summary: "N_s = 33 − 30 = 3",
-    note: "화살표 하나가 ProcessSlots 반복 한 번입니다. Slot 30·31·32를 한 번씩 처리하고 멈추므로 3번입니다. Target slot 33 자체는 block을 적용하기 전 도착점이라 이 loop에서 처리하지 않습니다.",
+    note: "화살표 하나가 ProcessSlots 반복 한 번이다. Slot 30·31·32를 한 번씩 처리하고 멈추니 3번이며, 목표 slot 33은 block을 적용하기 전의 도착점이라 이 반복에서 처리하지 않는다.",
     start: 30,
     target: 33,
     showInterval: false,
@@ -38,7 +38,7 @@ const SCENES: readonly CountScene[] = [
   {
     label: "구간 (30, 33]",
     summary: "⌊33/32⌋ − ⌊30/32⌋ = 1 − 0 = 1",
-    note: "Epoch 정산 횟수는 시작 30을 빼고 target 33을 넣은 구간 안의 epoch 시작점 개수입니다. 32개 slot마다 epoch가 바뀌므로 이 구간의 시작점은 32 하나입니다.",
+    note: "Epoch 정산 횟수는 시작 30은 빼고 목표 33은 넣은 구간 안에서 epoch 시작점을 센 값이다. 32개 slot마다 epoch가 바뀌므로 여기서는 32 하나뿐이다.",
     start: 30,
     target: 33,
     showInterval: true,
@@ -47,7 +47,7 @@ const SCENES: readonly CountScene[] = [
   {
     label: "정산은 31 → 32 사이",
     summary: "(31 + 1) mod 32 = 0",
-    note: "식이 세는 점은 32지만, 정산은 slot 31 반복 안에서 실행됩니다. 다음 slot 32가 epoch 시작이므로 ProcessEpoch가 먼저 돌고 그 뒤 SetSlot(32)으로 clock을 올립니다.",
+    note: "식이 세는 점은 32지만 정산이 실행되는 곳은 slot 31의 반복 안이다. 다음 slot 32가 epoch 시작이므로 ProcessEpoch가 먼저 돌고, 그 뒤 SetSlot(32)으로 시계를 올린다.",
     start: 30,
     target: 33,
     showInterval: true,
@@ -56,7 +56,7 @@ const SCENES: readonly CountScene[] = [
   {
     label: "(가정) 32에서 시작하면",
     summary: "N_s = 1 · N_e = 1 − 1 = 0",
-    note: "식을 확인하려고 c = 32, t = 33을 넣은 가정입니다. 구간 (32, 33]은 32를 빼므로 epoch 시작점이 없습니다. Slot 32에서 (32 + 1) mod 32 = 1이라 ProcessEpoch는 아무 일도 하지 않습니다.",
+    note: "식을 확인하려고 c = 32, t = 33을 넣어 본 가정이다. 구간 (32, 33]에서는 32가 빠지므로 epoch 시작점이 없고, slot 32에서 (32 + 1) mod 32 = 1이라 ProcessEpoch도 아무 일을 하지 않는다.",
     start: 32,
     target: 33,
     showInterval: true,
@@ -69,7 +69,7 @@ export default function StepCountViz() {
     <SceneShell
       eyebrow="Step 수 세기"
       title="Slot 한 칸마다 한 번, epoch 시작점마다 한 번 더"
-      description="눈금 하나가 slot 하나이고 점선이 epoch 1의 시작 slot 32입니다(E = 32). 위 화살표가 per-slot 반복입니다."
+      description="눈금 하나가 slot 하나이고 점선이 epoch 1의 시작인 slot 32다(E = 32). 위의 화살표가 slot마다의 반복이다."
       ariaLabel="current slot에서 target slot까지의 per-slot 반복 수와 epoch 정산 횟수"
       scenes={SCENES}
       render={(active) => {

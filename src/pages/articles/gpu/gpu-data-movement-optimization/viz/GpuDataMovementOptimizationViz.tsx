@@ -10,17 +10,17 @@ import VizFrame from "@/components/viz/VizFrame";
  * stage 높이는 고정, control row 는 아래 고정 row.
  */
 const SCENES = [
-  "직렬: tile 0 의 load 동안 계산이 없습니다",
-  "tile 0 계산 중에 tile 1 을 load 합니다",
-  "load·compute·store 가 세 tile 에 동시에",
-  "100 tile · 200 µs → 120.8 µs",
+  "타일 0이 오는 동안 계산이 멈춘다",
+  "타일 0을 계산하며 타일 1을 읽는다",
+  "타일 세 개를 읽고 계산하고 쓴다",
+  "타일 100개 · 200 µs → 120.8 µs",
 ] as const;
 
 const NOTES = [
-  "Tile 0 이 HBM 에서 shared memory 로 내려오는 1.2 µs 동안 register 는 비어 있고 tensor core 는 놉니다. 이 첫 load 는 어떤 pipeline 도 숨기지 못하는 T_fill 입니다.",
-  "Tile 0 이 도착해 register 로 올라가 계산되는 0.8 µs 동안, 다음 stage 로 tile 1 의 load 를 미리 냅니다. 두 이동이 서로 다른 자원을 쓰므로 같은 시간에 진행됩니다.",
-  "정상 상태입니다. Tile 2 가 내려오고, tile 1 이 계산되며, tile 0 의 결과가 register 에서 HBM 으로 올라갑니다. 세 층이 모두 바쁘고 tile 당 시간은 가장 긴 load 1.2 µs 에 수렴합니다.",
-  "순서대로 하면 tile당 1.2 + 0.8 = 2.0 µs입니다. Pipeline은 첫 load 1.2 µs + 정상 구간 99×1.2 µs + 마지막 compute 0.8 µs = 120.8 µs입니다. 시작과 끝은 숨길 수 없고, 정상 구간의 남은 병목은 load입니다.",
+  "타일 0이 HBM에서 공유 메모리로 오는 1.2µs 동안 레지스터는 비어 있고 텐서 코어는 쉰다. 첫 타일을 기다려야 하는 이 시간이 처음 채우는 시간이다.",
+  "타일 0을 레지스터로 읽어 계산하는 0.8µs 동안 다음 칸으로 타일 1을 요청한다. 이동과 계산이 서로 다른 자원을 쓰므로 동시에 진행할 수 있다.",
+  "타일 2를 읽으며 타일 1을 계산하고 타일 0의 결과를 레지스터에서 HBM으로 내보낸다. 세 곳이 동시에 일하면 가장 긴 읽기 시간 1.2µs가 처리 간격을 정한다.",
+  "차례로 하면 한 타일에 1.2 + 0.8 = 2.0µs가 든다. 겹치면 첫 읽기 1.2µs, 중간 99구간에 99 × 1.2µs, 마지막 계산 0.8µs가 들어 모두 120.8µs다. 시작과 끝에 드는 시간은 그대로 남고 중간에는 읽는 쪽이 더 오래 걸린다.",
 ] as const;
 
 type Lane = "global" | "shared" | "register";
@@ -55,7 +55,7 @@ const LANE_X = 120;
 const LANE_W = VIEW_W - LANE_X - 16;
 const LANE_H = 44;
 const LANE_Y: Record<Lane, number> = { global: 24, shared: 100, register: 176 };
-const LANE_LABEL: Record<Lane, string> = { global: "global (HBM)", shared: "shared memory", register: "register" };
+const LANE_LABEL: Record<Lane, string> = { global: "전역 메모리(HBM)", shared: "공유 메모리", register: "레지스터" };
 const LANE_NOTE: Record<Lane, string> = { global: "3.35 TB/s", shared: "128 B/clk/SM", register: "명령마다" };
 
 const MOTION_CLASS: Record<Motion, string> = {
@@ -91,12 +91,12 @@ function Lanes() {
 function Tile({ mark }: { mark: TileMark }) {
   const x = tileX(mark.k) + (mark.motion === "store" ? 0 : 0);
   const y = LANE_Y[mark.lane] + 8;
-  const label = mark.motion === "load" ? "load" : mark.motion === "compute" ? (mark.lane === "register" ? "mma" : "read") : "store";
+  const label = mark.motion === "load" ? "읽기" : mark.motion === "compute" ? (mark.lane === "register" ? "곱셈" : "읽기") : "쓰기";
   return (
     <g>
       <rect x={x} y={y} width={88} height={LANE_H - 16} className={MOTION_CLASS[mark.motion]} strokeWidth={1} strokeDasharray={mark.motion === "load" ? "4 3" : undefined} />
       <text x={x + 44} y={y + 18} textAnchor="middle" className={mark.motion === "compute" ? "fill-background font-mono text-[11px]" : "fill-foreground font-mono text-[11px]"}>
-        {`tile ${mark.k} · ${label}`}
+        {`타일 ${mark.k} · ${label}`}
       </text>
     </g>
   );
@@ -125,27 +125,27 @@ function TimeBars() {
   return (
     <g>
       <text x={x0} y={40} className="fill-foreground font-mono text-[11px]">
-        serial · 100 tile = 200 µs
+        serial · 타일 100개 = 200 µs
       </text>
       <rect x={x0} y={50} width={1.2 * scale} height={22} className="fill-primary/20 stroke-primary/70" strokeWidth={1} />
       <rect x={x0 + 1.2 * scale} y={50} width={0.8 * scale} height={22} className="fill-primary/60 stroke-primary" strokeWidth={1} />
       <text x={x0 + 0.6 * scale} y={65} textAnchor="middle" className="fill-foreground font-mono text-[10px]">
-        load 1.2
+        읽기 1.2
       </text>
       <text x={x0 + 1.6 * scale} y={65} textAnchor="middle" className="fill-background font-mono text-[10px]">
-        compute 0.8
+        계산 0.8
       </text>
 
       <text x={x0} y={120} className="fill-foreground font-mono text-[11px]">
-        pipeline · 100 tile = 120.8 µs
+        pipeline · 타일 100개 = 120.8 µs
       </text>
       <rect x={x0} y={130} width={1.2 * scale} height={22} className="fill-primary/20 stroke-primary/70" strokeWidth={1} />
       <rect x={x0} y={156} width={0.8 * scale} height={22} className="fill-primary/60 stroke-primary" strokeWidth={1} />
       <text x={x0 + 0.6 * scale} y={145} textAnchor="middle" className="fill-foreground font-mono text-[10px]">
-        load 1.2
+        읽기 1.2
       </text>
       <text x={x0 + 0.4 * scale} y={171} textAnchor="middle" className="fill-background font-mono text-[10px]">
-        compute 0.8
+        계산 0.8
       </text>
       <line x1={x0 + 1.2 * scale} y1={44} x2={x0 + 1.2 * scale} y2={184} className="stroke-border" strokeWidth={1} strokeDasharray="3 3" />
       <text x={x0} y={215} className="fill-muted-foreground font-mono text-[10px]">
@@ -156,28 +156,28 @@ function TimeBars() {
 }
 
 const MOBILE_LANE_NOTE: Record<Lane, string> = {
-  global: "HBM · load/store",
-  shared: "stage · read",
-  register: "mma · accumulator",
+  global: "HBM · 읽기와 쓰기",
+  shared: "임시 보관과 읽기",
+  register: "곱셈과 누산",
 };
 
 function MobileTimeBars() {
   return (
-    <div className="space-y-4 md:hidden" aria-label="100 tile 직렬 실행과 pipeline 실행 시간 비교">
+    <div className="space-y-4 md:hidden" aria-label="타일 100개를 차례로 처리할 때와 겹칠 때의 시간 비교">
       <div className="rounded-xl border border-border bg-background/70 p-3">
-        <p className="text-xs font-bold">직렬 · 100 tile = 200 µs</p>
+        <p className="text-xs font-bold">차례로 · 타일 100개 = 200µs</p>
         <div className="mt-3 flex h-8 overflow-hidden rounded-md border border-border text-[11px] font-semibold">
-          <div className="flex w-3/5 items-center justify-center bg-primary/15">load 1.2</div>
-          <div className="flex w-2/5 items-center justify-center bg-primary text-primary-foreground">compute 0.8</div>
+          <div className="flex w-3/5 items-center justify-center bg-primary/15">읽기 1.2</div>
+          <div className="flex w-2/5 items-center justify-center bg-primary text-primary-foreground">계산 0.8</div>
         </div>
       </div>
       <div className="rounded-xl border border-primary/40 bg-primary/5 p-3">
-        <p className="text-xs font-bold">Pipeline · 100 tile = 120.8 µs</p>
+        <p className="text-xs font-bold">파이프라인 · 타일 100개 = 120.8 µs</p>
         <div className="mt-3 h-8 rounded-md border border-primary/40 bg-primary/15 px-3 text-[11px] font-semibold leading-8">
-          정상 구간 load 1.2
+          반복 구간 읽기 1.2
         </div>
         <div className="mt-1 h-7 w-2/3 rounded-md bg-primary px-3 text-[11px] font-semibold leading-7 text-primary-foreground">
-          compute 0.8
+          계산 0.8
         </div>
       </div>
       <p className="rounded-lg bg-muted/40 px-3 py-2 font-mono text-[11px] leading-5 text-muted-foreground">
@@ -192,15 +192,15 @@ function MobileFlowScene({ active, marks }: { active: number; marks: readonly Ti
 
   const motionLabel = (mark: TileMark) =>
     mark.motion === "load"
-      ? `tile ${mark.k} · load`
+      ? `타일 ${mark.k} · 읽기`
       : mark.motion === "store"
-        ? `tile ${mark.k} · store`
+        ? `타일 ${mark.k} · 쓰기`
         : mark.lane === "register"
-          ? `tile ${mark.k} · mma`
-          : `tile ${mark.k} · read`;
+          ? `타일 ${mark.k} · mma`
+          : `타일 ${mark.k} · 읽기`;
 
   return (
-    <div className="space-y-2 md:hidden" aria-label={`장면 ${active + 1}의 memory tier별 작업`}>
+    <div className="space-y-2 md:hidden" aria-label={`장면 ${active + 1}에서 각 메모리가 하는 일`}>
       {(Object.keys(LANE_Y) as Lane[]).map((lane, index) => {
         const laneMarks = marks.filter((mark) => mark.lane === lane);
         const flowActive =
@@ -233,7 +233,7 @@ function MobileFlowScene({ active, marks }: { active: number; marks: readonly Ti
                     </span>
                   ))
                 ) : (
-                  <span className="text-xs leading-8 text-muted-foreground">아직 맡은 tile 없음</span>
+                  <span className="text-xs leading-8 text-muted-foreground">아직 맡은 타일 없음</span>
                 )}
               </div>
             </div>
@@ -246,8 +246,8 @@ function MobileFlowScene({ active, marks }: { active: number; marks: readonly Ti
                 <span>
                   {flowActive
                     ? index === 0
-                      ? "load"
-                      : "fragment read"
+                      ? "읽기"
+                      : "조각 읽기"
                     : "아직 이동 없음"}
                 </span>
               </div>
@@ -258,7 +258,7 @@ function MobileFlowScene({ active, marks }: { active: number; marks: readonly Ti
       {marks.some((mark) => mark.motion === "store") ? (
         <div className="flex items-center justify-center gap-2 rounded-lg border border-dashed border-border px-3 py-2 text-xs font-semibold text-muted-foreground">
           <span className="text-base leading-none">↑</span>
-          <span>완료한 tile 0을 HBM으로 store</span>
+          <span>타일 0의 결과를 HBM에 쓴다</span>
         </div>
       ) : null}
       <p className="font-mono text-[11px] text-muted-foreground">
@@ -279,17 +279,17 @@ export default function GpuDataMovementOptimizationViz() {
 
   return (
     <VizFrame
-      eyebrow="Global → shared → register overlap"
-      title="세 층이 서로 다른 tile 을 동시에 다루면 시간이 합에서 max 로 줄어듭니다"
-      description="세 가로 띠는 global memory, shared memory, register 입니다. 점선 상자는 내려오는 중인 load, 진한 상자는 계산 중, 회색 상자는 되돌아 올라가는 store 이며 화살표가 이동 방향입니다."
-      note="Tile당 load 1.2 µs, compute 0.8 µs를 가정한 산수이며 측정이 아닙니다. Shared memory 안의 stage 수와 barrier, register 안의 fragment 배치는 그리지 않았습니다."
+      eyebrow="타일 세 장의 이동"
+      title="세 곳에서 서로 다른 타일을 처리하면 얼마나 빨라질까"
+      description="세 줄은 전역 메모리, 공유 메모리, 레지스터다. 점선 상자는 읽는 타일, 진한 상자는 계산 중인 타일, 회색 상자는 결과를 쓰는 타일이다. 화살표가 이동 방향이다."
+      note="타일당 읽기 1.2µs, 계산 0.8µs를 가정한 예다. 공유 메모리에서 돌려 쓰는 칸과 동기화 지점, 레지스터 속 조각의 배치는 생략했다."
     >
       <div
         id={scenes.playbackId}
         data-viz-canvas
         tabIndex={0}
         role="group"
-        aria-label="Global, shared, register 세 층 사이를 tile 이 흐르며 load·compute·store 가 겹치는 과정"
+        aria-label="전역 메모리와 공유 메모리, 레지스터에서 타일 읽기와 계산, 쓰기가 겹치는 과정"
         onKeyDown={scenes.onKeyDown}
         className="flex min-w-0 scroll-mt-24 flex-col overflow-visible outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary md:h-[min(34rem,calc(100svh-12rem))] md:min-h-[28rem] md:overflow-y-auto"
       >

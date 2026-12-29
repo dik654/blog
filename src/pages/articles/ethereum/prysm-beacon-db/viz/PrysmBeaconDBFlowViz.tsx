@@ -5,14 +5,14 @@ import VizFrame from "@/components/viz/VizFrame";
 const SCENES = ["전체", "두 Block", "준비", "Block commit", "조회", "별도 commit", "Cache", "Prune"] as const;
 
 const NOTES = [
-  "BeaconDB는 하나의 거대한 commit으로 모든 consensus 상태를 바꾸지 않습니다. Block 저장, state 저장, finalized checkpoint 저장은 각각 다른 함수와 bbolt transaction을 가집니다. 먼저 block 한 건의 원본과 인덱스가 어디까지 함께 움직이는지 봅니다.",
-  "설명용 slot 64에 root 0x8a…31과 0x2f…b9인 경쟁 block 두 개가 있습니다. Root는 원본 bytes의 주소이고, slot은 후보를 묶어 찾는 조회 축입니다. 같은 slot이라고 둘 중 하나를 덮어쓰지 않습니다.",
-  "prepareBlockBatch는 write transaction을 열기 전에 root, slot·parent index 값, 저장할 block 표현과 encoded bytes를 계산합니다. 비싼 변환·encode가 single-writer transaction을 오래 점유하지 않게 합니다.",
-  "SaveROBlocks의 한 db.Update 안에서 root→encoded block을 blocks bucket에 쓰고 같은 root를 slot·parent index에 추가합니다. 둘 중 하나가 오류를 반환하면 transaction 전체가 commit되지 않습니다. State와 checkpoint는 이 transaction에 포함되지 않습니다.",
-  "Root 조회는 primary record를 바로 찾고, slot 조회는 한 db.View 안에서 slot index의 root 목록을 읽습니다. Slot 64는 두 경쟁 root를 반환할 수 있습니다. 이 목록은 canonical head 한 개를 고르는 fork-choice 결과가 아닙니다.",
-  "SaveStates는 state bytes와 state slot index를 자체 db.Update에서 저장합니다. SaveFinalizedCheckpoint도 state/summary 존재를 확인한 뒤 checkpoint와 finalized-root index를 자체 db.Update에서 저장합니다. 호출 순서와 실패 복구는 상위 service가 다뤄야 합니다.",
-  "Block cache 갱신은 cache 인자가 true일 때 db.Update 호출이 돌아온 뒤 실행됩니다. 다만 현재 v7.3.1 함수는 그 경우 err가 있어도 cache loop에 들어갈 수 있으므로 ‘commit 성공 뒤에만 cache를 갱신한다’고 소스보다 강하게 단정하지 않습니다. updated 표시는 callback 안에서 Put과 index 갱신 뒤 설정됩니다.",
-  "DeleteHistoricalDataBeforeSlot은 먼저 지울 slot/root를 읽고, 한 write transaction에서 block·state·summary·관련 index를 지웁니다. Gloas execution payload envelope는 beacon block root가 아닌 payload block hash를 key로 쓰므로 이 loop에서 지울 수 없고 별도 pruning이 필요하다는 TODO가 남아 있습니다.",
+  "BeaconDB는 합의 상태 전부를 거대한 commit 하나로 바꾸지 않는다. 블록, 상태, finalized checkpoint는 저마다 다른 함수와 bbolt transaction으로 저장된다. 먼저 블록 한 건의 원본과 색인이 어디까지 함께 움직이는지부터 본다.",
+  "설명용 slot 64에 root가 0x8a…31과 0x2f…b9인 경쟁 블록 두 개가 있다. root는 원본 바이트의 주소이고 slot은 후보를 묶어 찾는 조회 기준이라, slot이 같다고 한쪽을 덮어쓰지 않는다.",
+  "prepareBlockBatch는 쓰기 transaction을 열기 전에 root, slot·parent 색인 값, 저장할 블록 표현과 encode한 바이트를 계산한다. 비싼 변환과 encode가 한 번에 하나만 열리는 쓰기 transaction을 오래 붙잡지 않게 하려는 것이다.",
+  "SaveROBlocks의 db.Update 하나에서 root→encode한 블록을 blocks bucket에 쓰고, 같은 root를 slot·parent 색인에 더한다. 둘 중 하나가 오류를 돌려주면 transaction 전체가 commit되지 않는다. 상태와 checkpoint는 이 transaction에 들어 있지 않다.",
+  "root로 조회하면 원본 기록을 바로 찾고, slot으로 조회하면 db.View 하나에서 slot 색인의 root 목록을 읽는다. slot 64는 경쟁하는 root 두 개를 돌려줄 수 있는데, 이 목록은 정식 head 하나를 고르는 fork choice의 결과가 아니다.",
+  "SaveStates는 상태 바이트와 상태 slot 색인을 자기 db.Update에서 저장한다. SaveFinalizedCheckpoint도 상태나 상태 요약이 있는지 확인한 뒤 checkpoint와 finalized-root 색인을 자기 db.Update에서 저장한다. 호출 순서와 실패 복구는 상위 service가 맡아야 한다.",
+  "블록 cache는 cache 인자가 true일 때 db.Update 호출이 돌아온 뒤에 갱신된다. 그런데 현재 v7.3.1 함수는 그 경우 err가 있어도 cache 반복문에 들어갈 수 있으므로, ‘commit이 성공한 뒤에만 cache를 갱신한다’고 소스보다 강하게 말할 수 없다. updated 표시는 callback 안에서 Put과 색인 갱신이 끝난 뒤 켜진다.",
+  "DeleteHistoricalDataBeforeSlot은 지울 slot·root를 먼저 읽고, 쓰기 transaction 하나에서 블록·상태·요약·관련 색인을 지운다. Gloas의 execution payload envelope는 beacon block root가 아니라 payload block hash를 key로 써서 이 반복문에서 지울 수 없고, 별도의 pruning이 필요하다는 TODO가 남아 있다.",
 ] as const;
 
 const RECEIPTS = [
@@ -90,9 +90,9 @@ export default function PrysmBeaconDBFlowViz() {
   return (
     <VizFrame
       eyebrow="개념 경로 · Prysm v7.3.1"
-      title="Block·index는 같이, state·checkpoint는 따로 commit합니다"
-      description="같은 slot의 두 block이 저장·조회·prune되는 경로로 transaction 경계를 봅니다."
-      note="Slot 64와 축약 root는 설명용 값입니다. 함수·bucket·transaction 경계는 Prysm v7.3.1 commit 96d418cd에서 확인했습니다."
+      title="블록·색인은 함께, 상태·checkpoint는 따로 확정한다"
+      description="같은 slot의 두 블록이 저장·조회·삭제되는 길을 따라 transaction의 경계를 본다."
+      note="slot 64와 줄여 적은 root는 설명용 값이다. 함수·bucket·transaction의 경계는 Prysm v7.3.1 commit 96d418cd에서 확인했다."
       canvasClassName="p-1.5 sm:p-5"
       documentFlow
     >

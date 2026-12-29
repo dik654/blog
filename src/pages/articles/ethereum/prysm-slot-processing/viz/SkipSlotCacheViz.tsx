@@ -19,7 +19,7 @@ const SCENES: readonly CacheScene[] = [
   {
     label: "Key 만들기",
     summary: "hash(30 ‖ header A) = K_A",
-    note: "시작 state의 slot 30과 latest block header root A를 이어 붙여 hash한 값이 cache key입니다. Slot 번호만 쓰지 않는 이유는 뒤의 fork 장면에서 보입니다.",
+    note: "시작 상태의 slot 30과 latest block header root A를 이어 붙여 해시한 값이 cache key다. Slot 번호만 쓰지 않는 까닭은 뒤의 fork 장면에서 드러난다.",
     keys: [{ fork: "fork A · slot 30 · header root A", key: "K_A" }],
     callers: [{ who: "caller 1", state: "slot 30 → 33 계산 시작", tone: "run" }],
     entries: [],
@@ -27,7 +27,7 @@ const SCENES: readonly CacheScene[] = [
   {
     label: "같은 key 계산 중",
     summary: "caller 2는 기다림",
-    note: "Caller 1이 K_A 계산을 아직 끝내지 않았을 때 caller 2가 같은 K_A로 들어오면 caller 1의 계산이 끝날 때까지 기다립니다. 아직 끝난 state가 없으므로 cache 칸은 비어 있습니다.",
+    note: "Caller 1이 K_A 계산을 끝내기 전에 caller 2가 같은 K_A로 들어오면 그 계산이 끝날 때까지 기다린다. 아직 완성된 상태가 없어 cache 칸은 비어 있다.",
     keys: [{ fork: "fork A · slot 30 · header root A", key: "K_A" }],
     callers: [
       { who: "caller 1", state: "K_A 계산 중", tone: "run" },
@@ -38,7 +38,7 @@ const SCENES: readonly CacheScene[] = [
   {
     label: "복사본을 돌려줌",
     summary: "cache 원본은 그대로",
-    note: "Cache는 저장한 BeaconState의 복사본을 돌려줍니다. Caller가 받은 state를 이어서 바꿔도 cache 안의 원본은 바뀌지 않습니다.",
+    note: "Cache가 돌려주는 것은 저장한 BeaconState의 복사본이다. 호출자가 받은 상태를 이어서 바꿔도 cache 안의 원본은 그대로 남는다.",
     keys: [{ fork: "fork A · slot 30 · header root A", key: "K_A" }],
     callers: [
       { who: "caller 1", state: "완료 · 복사본 받음", tone: "done" },
@@ -49,7 +49,7 @@ const SCENES: readonly CacheScene[] = [
   {
     label: "같은 slot, 다른 fork",
     summary: "K_A ≠ K_B",
-    note: "같은 slot 30이라도 fork가 다르면 latest header root가 다릅니다. 그래서 key도 달라지고, 두 fork의 중간 state가 서로 다른 칸에 들어가 섞이지 않습니다.",
+    note: "같은 slot 30이라도 fork가 다르면 latest header root가 다르다. 따라서 key도 달라지고 두 fork의 중간 상태는 서로 다른 칸에 들어가 섞이지 않는다.",
     keys: [
       { fork: "fork A · slot 30 · header root A", key: "K_A" },
       { fork: "fork B · slot 30 · header root B", key: "K_B" },
@@ -60,7 +60,7 @@ const SCENES: readonly CacheScene[] = [
   {
     label: "(가정) 32에서 취소",
     summary: "가장 높은 state를 남길 수 있음",
-    note: "Target 33에 닿기 전 slot 32에서 context가 취소됐다고 가정합니다. 이때 target 성공을 기록하지 않고, 이미 전진한 가장 높은 state를 cache에 복사해 둘 수 있습니다. 이 값은 slot 33 state가 아닙니다.",
+    note: "목표 33에 닿기 전 slot 32에서 context가 취소됐다고 가정하자. 목표 성공은 기록하지 않지만 가장 멀리 전진한 상태를 cache에 복사해 둘 수 있으며, 이 값은 slot 33의 상태가 아니다.",
     keys: [{ fork: "fork A · slot 30 · header root A", key: "K_A" }],
     callers: [{ who: "caller 4", state: "slot 32에서 취소 · target 미도달", tone: "stop" }],
     entries: ["K_A · state@32 (target 아님)", "K_B · fork B 중간 state"],
@@ -68,7 +68,7 @@ const SCENES: readonly CacheScene[] = [
   {
     label: "프로세스 재시작",
     summary: "8칸 모두 비어 있음",
-    note: "Cache는 프로세스 메모리에만 있어 재시작하면 사라집니다. 그래서 cache miss에서도 slot 30부터 정본 순서를 다시 계산할 수 있어야 하며, 남은 중간 state를 durable progress로 볼 수 없습니다.",
+    note: "Cache는 프로세스 메모리에만 있어 재시작하면 사라진다. 그래서 cache에 없을 때(miss)에도 slot 30부터 원래 순서를 다시 계산할 수 있어야 하고, 중간 상태를 영구히 남는 진행 기록으로 볼 수 없다.",
     keys: [{ fork: "fork A · slot 30 · header root A", key: "K_A" }],
     callers: [{ who: "caller 5", state: "miss → slot 30부터 다시 계산", tone: "run" }],
     entries: [],
@@ -89,8 +89,8 @@ export default function SkipSlotCacheViz() {
   return (
     <SceneShell
       eyebrow="SkipSlotCache"
-      title="같은 시작점만 같은 칸을 씁니다"
-      description="위는 key를 만드는 입력, 가운데는 호출자, 아래 8칸은 프로세스 메모리의 LRU cache입니다. Header root A·B와 caller는 설명용 가정입니다."
+      title="같은 시작점만 같은 칸을 쓴다"
+      description="위는 key를 만드는 입력, 가운데는 호출자, 아래 8칸은 프로세스 메모리의 LRU cache다. Header root A·B와 caller는 설명용 가정이다."
       ariaLabel="SkipSlotCache의 key 구성, fork 분리, 대기, 복사, 취소, 재시작 장면"
       scenes={SCENES}
       render={(active) => {

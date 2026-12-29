@@ -11,10 +11,10 @@ const REQUEST = 6000;
 type Slice = { label: string; amount: number; color: string; dashed?: boolean };
 
 const SCENES = [
-  { label: "장부 10000달러", summary: "현금 2000 + 자산 8000", request: false, slices: [{ label: "현금 2000", amount: 2000, color: "#16a34a" }, { label: "나중에 현금화할 자산 8000", amount: 8000, color: "#64748b" }], note: "준비금 장부는 10000달러지만 오늘 바로 줄 현금은 2000달러이고 8000달러는 팔거나 만기가 와야 현금이 되는 자산입니다(가정)." },
-  { label: "6000달러 요청", summary: "현금 2000 → 4000 더 필요", request: true, slices: [{ label: "현금 2000", amount: 2000, color: "#16a34a" }, { label: "자산 8000", amount: 8000, color: "#64748b" }], note: "요청 6000달러 중 현금으로 덮이는 것은 2000달러입니다. 나머지 4000달러는 자산을 팔아 마련해야 하므로 제값에 팔 수 있는지와 지급 은행이 열려 있는지가 중요해집니다." },
-  { label: "장부 4000 급매", summary: "3800 → 현금 5800 · 200 부족", request: true, slices: [{ label: "현금 2000", amount: 2000, color: "#16a34a" }, { label: "매각 3800", amount: 3800, color: "#86efac" }, { label: "손실 200", amount: 200, color: "#dc2626", dashed: true }, { label: "남은 자산 4000", amount: 4000, color: "#64748b" }], note: "장부가 4000달러인 자산을 급히 팔아 3800달러만 받으면 현금은 2000+3800=5800달러입니다. 요청 6000달러보다 200달러 모자랍니다." },
-  { label: "남은 뒷받침", summary: "5800 + 4000 = 9800", request: false, slices: [{ label: "현금 5800", amount: 5800, color: "#16a34a" }, { label: "손실 200", amount: 200, color: "#dc2626", dashed: true }, { label: "남은 자산 4000", amount: 4000, color: "#64748b" }], note: "급매 뒤 보유 가치는 현금 5800달러와 남은 자산 장부 4000달러를 합친 9800달러입니다. 급매 손실 200달러만큼 남은 상환을 뒷받침할 자산도 줄었습니다." },
+  { label: "장부 10000달러", summary: "현금 2000 + 자산 8000", request: false, slices: [{ label: "현금 2000", amount: 2000, color: "#16a34a" }, { label: "나중에 현금화할 자산 8000", amount: 8000, color: "#64748b" }], note: "준비금 장부는 10000달러지만 오늘 바로 줄 현금은 2000달러이고 8000달러는 팔거나 만기가 와야 현금이 되는 자산이다(가정)." },
+  { label: "6000달러 요청", summary: "현금 2000 → 4000 더 필요", request: true, slices: [{ label: "현금 2000", amount: 2000, color: "#16a34a" }, { label: "자산 8000", amount: 8000, color: "#64748b" }], note: "요청 6000달러 중 바로 쓸 수 있는 현금은 2000달러다. 나머지 4000달러는 자산을 팔아 마련해야 하므로 제값에 팔 수 있는지와 지급 은행이 열려 있는지가 중요해진다." },
+  { label: "장부 4000 급매", summary: "3800 → 현금 5800 · 200 부족", request: true, slices: [{ label: "현금 2000", amount: 2000, color: "#16a34a" }, { label: "매각 3800", amount: 3800, color: "#86efac" }, { label: "손실 200", amount: 200, color: "#dc2626", dashed: true }, { label: "남은 자산 4000", amount: 4000, color: "#64748b" }], note: "장부가 4000달러인 자산을 급히 팔아 3800달러만 받으면 현금은 2000+3800=5800달러다. 요청 6000달러보다 200달러 모자란다." },
+  { label: "급매 후 자산", summary: "5800 + 4000 = 9800", request: false, slices: [{ label: "현금 5800", amount: 5800, color: "#16a34a" }, { label: "손실 200", amount: 200, color: "#dc2626", dashed: true }, { label: "남은 자산 4000", amount: 4000, color: "#64748b" }], note: "급매 뒤 보유 가치는 현금 5800달러와 남은 자산 장부 4000달러를 합친 9800달러다. 급매 손실 200달러만큼 남은 상환을 뒷받침할 자산도 줄었다." },
 ] as const satisfies readonly { label: string; summary: string; request: boolean; slices: readonly Slice[]; note: string }[];
 
 const W = 360;
@@ -29,8 +29,8 @@ export default function ReserveLiquidityViz() {
   return (
     <SceneShell
       eyebrow="준비금과 오늘 줄 현금"
-      title="장부 10000달러로도 오늘 6000달러를 다 못 줄 수 있습니다"
-      description="막대 전체가 장부상 준비금 10000달러이고 길이는 금액에 비례합니다. 구성과 요청액, 급매 가격은 5절의 가정 숫자입니다."
+      title="장부 10000달러로도 오늘 6000달러를 다 못 줄 수 있다"
+      description="막대 전체가 장부상 준비금 10000달러이고 길이는 금액에 비례한다. 구성과 요청액, 급매 가격은 5절의 예시다."
       ariaLabel="준비금 10000달러의 현금과 자산 구성, 6000달러 상환 요청과 급매 손실"
       scenes={SCENES}
       render={(active) => {

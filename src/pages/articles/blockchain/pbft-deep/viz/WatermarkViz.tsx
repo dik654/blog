@@ -24,9 +24,9 @@ type Scene = {
 
 const SCENES: readonly Scene[] = [
   {
-    label: "기록이 쌓입니다",
+    label: "기록이 계속 쌓인다",
     summary: "1 … 130번의 프로토콜 기록",
-    note: "요청마다 PRE-PREPARE·PREPARE·COMMIT 기록이 남습니다. 지울 기준이 없으면 이 기록은 계속 늘어납니다. 현재 130번까지 처리했다고 가정합니다.",
+    note: "요청마다 PRE-PREPARE와 PREPARE, COMMIT을 기록한다. 언제 지워도 될지 정하지 않으면 기록이 계속 늘어난다. 지금 130번까지 처리했다고 하자(가정).",
     votes: 0,
     low: 0,
     restore: false,
@@ -34,7 +34,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "CHECKPOINT 모으기",
     summary: "(100, 상태 해시) 3개 = 2f+1",
-    note: "100번까지 실행한 뒤의 상태 해시를 담은 CHECKPOINT를 서로 다른 복제본 3대에서 받습니다. n=4, f=1에서 2f+1 = 3이므로 100번이 안정된 체크포인트가 됩니다.",
+    note: "100번까지 실행한 뒤의 상태 해시를 담은 CHECKPOINT를 서로 다른 복제본 3대에서 받는다. n=4, f=1일 때 2f+1 = 3이므로 100번이 안정된 체크포인트가 된다.",
     votes: 3,
     low: 0,
     restore: false,
@@ -42,7 +42,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "Low watermark 이동",
     summary: "0 → 100 · 100 이하 정리 가능",
-    note: "Low watermark를 100으로 올립니다. 점선이 된 100번 이하의 프로토콜 기록은 지울 수 있고, 101번부터 130번까지는 그대로 둡니다.",
+    note: "낮은 워터마크를 100으로 올린다. 점선으로 바뀐 100번 이하의 프로토콜 기록은 정리해도 된다. 101번부터 130번까지는 그대로 둔다.",
     votes: 3,
     low: CHECKPOINT,
     restore: false,
@@ -50,7 +50,7 @@ const SCENES: readonly Scene[] = [
   {
     label: "상태를 잃은 복제본",
     summary: "100번 상태 받기 → 해시 확인 → 101…130 재생",
-    note: "상태 자체를 잃은 복제본은 100번 시점의 인증된 상태를 받아 안정된 체크포인트의 해시와 같은지 확인한 뒤, 101번부터 요청을 다시 실행해 따라잡습니다. 로컬 스냅샷 하나만 믿지 않습니다.",
+    note: "상태를 잃은 복제본은 100번 시점의 인증된 상태를 받아 해시가 안정된 체크포인트의 해시와 같은지 확인한다. 그 뒤 101번부터 요청을 다시 실행해 따라잡는다. 자기 쪽의 저장본 하나만 믿지는 않는다.",
     votes: 3,
     low: CHECKPOINT,
     restore: true,
@@ -61,8 +61,8 @@ export default function WatermarkViz() {
   return (
     <SceneShell
       eyebrow="체크포인트와 watermark · n=4, f=1"
-      title="안정된 체크포인트가 생기면 그 아래 기록을 정리할 수 있습니다"
-      description="가로줄은 sequence 번호입니다. Low watermark는 복제본이 아직 프로토콜 기록을 지키는 순번 범위의 아래쪽 끝입니다. 체크포인트 100은 위 복구 그림과 같고, 현재 순번 130은 가정입니다."
+      title="안정된 체크포인트가 생기면 그 아래의 기록을 정리할 수 있다"
+      description="가로줄은 순번을 나타낸다. 낮은 워터마크는 복제본이 프로토콜 기록을 유지하는 순번 범위의 하한이다. 체크포인트 100은 앞의 복구 그림과 같다. 현재 순번 130은 가정이다."
       ariaLabel="안정 체크포인트, low watermark 이동, 상태 복구 순서"
       scenes={SCENES}
       render={(active) => {

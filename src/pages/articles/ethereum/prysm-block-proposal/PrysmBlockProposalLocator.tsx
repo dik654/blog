@@ -57,8 +57,8 @@ export default function PrysmBlockProposalLocator() {
 export function PrysmBlockProposalMapReturn() {
   const node = PRYSM_BLOCK_PROPOSAL_NODE;
   return (
-    <section id="return-map" className="scroll-mt-20 border-y border-border py-6">
-      <h2 className="text-xs font-bold text-primary">부모 지도에 돌려줄 사실</h2>
+    <aside id="return-map" aria-label="Prysm 전체 구조로 돌아가는 요약과 이웃 글" className="not-prose scroll-mt-20 border-y border-border py-6">
+      <p className="text-xs font-bold text-primary">Prysm 전체 구조로 가져갈 것</p>
       <p className="mt-2 max-w-3xl break-keep text-base font-bold leading-7">{node.closure}</p>
       <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-xs">
         <Link to={node.parentHref} className="inline-flex min-h-11 items-center border-b border-border font-bold hover:border-primary hover:text-primary">
@@ -71,6 +71,6 @@ export function PrysmBlockProposalMapReturn() {
           {node.curriculumNext.label} →
         </Link>
       </div>
-    </section>
+    </aside>
   );
 }

@@ -10,10 +10,10 @@ type Pick = "none" | "point" | "later";
 type Row = { name: string; point: string; later: string; method: string };
 
 const ROWS: readonly Row[] = [
-  { name: "급여 DB", point: "snapshot + log ~11:50", later: "12:00 손상 · 검증 안 됨", method: "base snapshot → ordered log" },
-  { name: "급여 명세서 object", point: "11:50 지점 version", later: "더 최신 version", method: "재생 또는 11:50으로 되돌림" },
-  { name: "Queue", point: "11:50 지점 offset", later: "더 최신 offset", method: "재생 또는 11:50으로 되돌림" },
-  { name: "KMS key", point: "11:50 세대 key", later: "다른 세대 key", method: "같은 generation key" },
+  { name: "급여 DB", point: "사본과 변경 기록", later: "12:00 손상 · 검증 안 됨", method: "변경 순서대로 복원" },
+  { name: "급여 명세서", point: "명세서 7판", later: "명세서 8판", method: "원장의 7판 선택" },
+  { name: "대기열", point: "당시 처리 위치", later: "더 진행된 위치", method: "처리 위치 대조" },
+  { name: "관리 키", point: "사본에 맞는 키", later: "교체된 새 키", method: "필요한 키 확인" },
 ];
 
 type Scene = {
@@ -27,27 +27,27 @@ type Scene = {
 
 const SCENES: readonly Scene[] = [
   {
-    label: "component마다 최신 시각이 다름",
-    summary: "DB는 11:50이 마지막 검증 지점",
-    note: "DB는 12:00에 손상돼 11:50 log까지만 검증된 복구 지점입니다. 반면 object·queue·key에는 11:50 뒤에 생긴 기록이 남아 있을 수 있습니다(가정). 아직 아무것도 고르지 않았습니다.",
+    label: "마지막 검증 시점이 다르다",
+    summary: "원장은 11시 50분까지 복원할 수 있다",
+    note: "정오에 급여 데이터베이스가 손상됐다. 오전 11시 50분까지의 기록만 복원해 확인했다. 명세서와 대기열에는 그 뒤의 상태도 남아 있다.",
     picks: ["none", "none", "none", "none"],
     verdict: "선택 전",
     bad: false,
   },
   {
-    label: "최신 timestamp만 고르면",
-    summary: "세대가 섞인 복구",
-    note: "어느 component가 authoritative인지 모른 채 component마다 가장 최신 것을 고르면 DB는 11:50, 나머지는 그 뒤의 세대가 됩니다. 기술적으로 restore 명령은 모두 성공해도 서로 다른 시점이 섞여, 실패 표의 ‘DB는 복구됐지만 object generation 불일치’처럼 업무 oracle에서 traffic 전환이 멈춥니다.",
+    label: "항목마다 최신 자료를 고르면",
+    summary: "원장과 명세서가 맞지 않는다",
+    note: "원장의 급여 한 건은 명세서 7판을 가리킨다. 최신 파일인 8판과 현재의 대기열 위치를 선택하면 같은 건을 가리키는지 보장할 수 없다. 이 상태에서 업무 재개를 보류한다.",
     picks: ["point", "later", "later", "later"],
     verdict: "세대 불일치 → 전환 중단",
     bad: true,
   },
   {
-    label: "같은 consistency point로",
-    summary: "모두 11:50 세대에 맞춤",
-    note: "깨끗한 환경에서 backup catalog의 hash·generation·보존 상태를 확인한 뒤 DB는 base snapshot에 ordered log를 순서대로 적용합니다. Object·queue·search index는 authoritative source에서 재생하거나 같은 consistency point로 되돌리고, key도 같은 generation을 씁니다. 그다음 기술·업무 oracle을 실행합니다.",
+    label: "같은 급여 건의 자료를 맞춘다",
+    summary: "11시 50분의 원장을 기준으로 대조",
+    note: "기준 사본에 변경 기록을 순서대로 반영한다. 원장이 가리키는 명세서 7판을 열고 그때의 대기열 처리 위치와 필요한 키를 확인한다. 이제 금액과 지급 횟수, 권한을 시험할 수 있다.",
     picks: ["point", "point", "point", "point"],
-    verdict: "같은 세대 → oracle 실행",
+    verdict: "자료 일치 → 업무 시험",
     bad: false,
   },
 ];
@@ -67,17 +67,17 @@ function Cell({ text, state }: { text: string; state: "idle" | "picked" | "wrong
 export default function GenerationMixViz() {
   return (
     <SceneShell
-      eyebrow="Recovery generation"
-      title="component마다 가장 최신 사본을 고르면 서로 다른 시점이 섞입니다"
-      description="한 줄이 component 하나입니다. 왼쪽 열은 11:50 consistency point, 오른쪽 열은 그 뒤의 기록(가정)이며, 테두리를 칠한 칸이 복구에 고른 사본입니다. Recovery generation은 함께 복구해야 하는 사본들에 붙인 같은 세대 표시입니다."
-      ariaLabel="최신 timestamp 선택과 같은 recovery generation 선택 비교"
+      eyebrow="복원할 자료 고르기"
+      title="최신 명세서가 원장의 금액과 다르면 어떻게 할까?"
+      description="왼쪽에는 오전 11시 50분의 원장과 맞는 자료가 있다. 오른쪽에는 그 뒤 바뀐 자료가 있다. 각 줄에서 무엇을 선택하는지 살펴보자."
+      ariaLabel="항목마다 최신 자료를 선택할 때와 같은 시점의 원장에 맞춰 선택할 때의 차이"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
         return (
           <div className="min-w-0 space-y-2">
             <div className="grid grid-cols-[5.5rem_minmax(0,1fr)_minmax(0,1fr)] gap-2 text-[10px] font-bold text-muted-foreground sm:grid-cols-[8rem_minmax(0,1fr)_minmax(0,1fr)]">
-              <span>component</span>
+              <span>복원할 항목</span>
               <span>11:50 지점</span>
               <span>11:50 이후 (가정)</span>
             </div>

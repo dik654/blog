@@ -1,27 +1,28 @@
-import { AnimatedSceneControls } from "@/components/viz/AnimatedSceneControls";
+import { StableSceneStack } from "@/components/viz/StableSceneStack";
+import { AnimatedSceneControls, StaticSceneList } from "@/components/viz/AnimatedSceneControls";
 import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
 import VizFrame from "@/components/viz/VizFrame";
 
 /**
  * 한 mechanism: 같은 task 열이 kernel 경계를 가질 때와 megakernel 하나 안에서
  * 흐를 때 SM 4개의 시간축이 어떻게 달라지는지. 장면마다 launch·tail → 채움 →
- * counter 대기 → register 상한 → 결과 순서로 원인과 상태 변화를 보여 준다.
+ * 완료 대기(대) → register 상한 → 결과 순서로 원인과 상태 변화를 보여 준다.
  * 시간 축(µs)과 register 수는 본문의 가정값이다.
  */
 const SCENES = [
-  "kernel 경계 · launch 와 tail",
-  "megakernel · tail 을 다음 task 로 채움",
-  "counter 대기 · intra-kernel sync",
-  "register 상한 · warp 수가 줄어듦",
+  "커널 두 개로 실행",
+  "다음 작업으로 빈자리 채우기",
+  "카운터를 확인하며 대기",
+  "레지스터 때문에 워프 수가 준다",
   "결과 · 같은 일, 다른 길이",
 ] as const;
 
 const NOTES = [
-  "Operator A 의 task 6개가 SM 4개 위에서 두 wave 로 돕니다. 둘째 wave 에서 SM2·SM3 은 비어 있고(tail), A 가 다 끝나야 B 의 launch 가 시작됩니다. 두 kernel 이 끝나는 시각은 43 µs 입니다.",
-  "같은 task 를 kernel 하나 안에 넣으면 scheduler 가 A 의 tail 자리에 B 의 task 를 바로 놓습니다. B_k 는 A_k 의 chunk 만 기다리므로 12 µs 에 시작할 수 있고 전체는 32 µs 로 끝납니다.",
-  "20 µs 에 SM2 가 비어 B4 를 받았지만 B4 가 기다리는 A4 는 24 µs 에 끝납니다. SM2 는 counter 가 1 이 될 때까지 spin 하며 issue slot 을 씁니다. 이 4 µs 가 식의 t_sync 입니다.",
-  "Kernel 의 register 는 task type 의 최대값 128 로 고정됩니다. Thread 당 40 이면 충분한 B task 도 128 을 잡아 SM 당 warp 가 51개에서 16개로 줄고, latency 를 덜 숨겨 B task 하나가 8 µs 에서 11 µs 로 늘어납니다.",
-  "같은 계산을 세 방식으로 끝낸 시각입니다. Kernel 경계 43 µs, 이상적 megakernel 32 µs, counter 대기와 register 상한을 반영한 megakernel 35 µs. 이득은 launch·tail 의 합에서 sync·자원 손실을 뺀 만큼입니다.",
+  "SM 4개가 A 작업 6개를 두 차례에 나눠 맡는다. 둘째 차례에 SM2와 SM3가 쉰다. 마지막 A가 끝나고 B를 호출하면 43µs에 일이 끝난다.",
+  "A와 B를 한 커널로 합친다. B는 같은 번호의 A가 만든 결과만 기다린다. 12µs에 비는 SM에 B를 넣으면 32µs에 끝난다.",
+  "20µs에 SM2가 B4를 맡지만 A4는 24µs에 끝난다. 카운터가 1이 될 때까지 4µs 동안 값을 계속 읽느라 명령 발행 기회를 쓴다. 이 대기가 식의 동기화 비용이다.",
+  "레지스터는 스레드당 최대 128개로 고정한다. 40개면 충분한 B도 128개를 잡아 SM당 워프 상한이 51개에서 16개로 준다. 대기를 덜 가려 B 하나가 8µs에서 11µs로 늘어난다고 하자.",
+  "따로 실행하면 43µs, 바로 이어서 실행하면 32µs다. 카운터를 기다리는 4µs는 다른 계산과 겹칠 수 있다. 레지스터 제약으로 B가 3µs 더 걸려도 35µs에 끝나므로 8µs를 아낀다.",
 ] as const;
 
 type Kind = "A" | "B" | "idle" | "wait" | "launch";
@@ -30,7 +31,7 @@ type Bar = { sm: number; t0: number; t1: number; kind: Kind; label: string };
 // 시간 축: 0~48 µs. SM 4개. 모든 장면이 같은 viewBox 를 써서 stage 가 흔들리지 않는다.
 const T_MAX = 48;
 const X0 = 44;
-const X1 = 596;
+const X1 = 332;
 const ROW_Y = 30;
 const ROW_H = 26;
 const ROW_GAP = 8;
@@ -50,11 +51,11 @@ const A_TASKS: Bar[] = [
 const SCENE_BARS: readonly (readonly Bar[])[] = [
   [
     ...A_TASKS,
-    { sm: 2, t0: 12, t1: 24, kind: "idle", label: "tail" },
-    { sm: 3, t0: 12, t1: 24, kind: "idle", label: "tail" },
+    { sm: 2, t0: 12, t1: 24, kind: "idle", label: "쉼" },
+    { sm: 3, t0: 12, t1: 24, kind: "idle", label: "쉼" },
     { sm: 0, t0: 24, t1: 27, kind: "launch", label: "" },
     { sm: 1, t0: 24, t1: 27, kind: "launch", label: "" },
-    { sm: 2, t0: 24, t1: 27, kind: "launch", label: "launch" },
+    { sm: 2, t0: 24, t1: 27, kind: "launch", label: "호" },
     { sm: 3, t0: 24, t1: 27, kind: "launch", label: "" },
     { sm: 0, t0: 27, t1: 35, kind: "B", label: "B0" },
     { sm: 1, t0: 27, t1: 35, kind: "B", label: "B1" },
@@ -62,8 +63,8 @@ const SCENE_BARS: readonly (readonly Bar[])[] = [
     { sm: 3, t0: 27, t1: 35, kind: "B", label: "B3" },
     { sm: 0, t0: 35, t1: 43, kind: "B", label: "B4" },
     { sm: 1, t0: 35, t1: 43, kind: "B", label: "B5" },
-    { sm: 2, t0: 35, t1: 43, kind: "idle", label: "tail" },
-    { sm: 3, t0: 35, t1: 43, kind: "idle", label: "tail" },
+    { sm: 2, t0: 35, t1: 43, kind: "idle", label: "쉼" },
+    { sm: 3, t0: 35, t1: 43, kind: "idle", label: "쉼" },
   ],
   [
     ...A_TASKS,
@@ -78,7 +79,7 @@ const SCENE_BARS: readonly (readonly Bar[])[] = [
     ...A_TASKS,
     { sm: 2, t0: 12, t1: 20, kind: "B", label: "B0" },
     { sm: 3, t0: 12, t1: 20, kind: "B", label: "B1" },
-    { sm: 2, t0: 20, t1: 24, kind: "wait", label: "A4 대기" },
+    { sm: 2, t0: 20, t1: 24, kind: "wait", label: "대" },
     { sm: 2, t0: 24, t1: 32, kind: "B", label: "B4" },
     { sm: 3, t0: 20, t1: 28, kind: "B", label: "B3" },
     { sm: 0, t0: 24, t1: 32, kind: "B", label: "B2" },
@@ -86,8 +87,8 @@ const SCENE_BARS: readonly (readonly Bar[])[] = [
   ],
   [
     ...A_TASKS,
-    { sm: 2, t0: 12, t1: 23, kind: "B", label: "B0 · warp 16" },
-    { sm: 3, t0: 12, t1: 23, kind: "B", label: "B1 · warp 16" },
+    { sm: 2, t0: 12, t1: 23, kind: "B", label: "B0" },
+    { sm: 3, t0: 12, t1: 23, kind: "B", label: "B1" },
     { sm: 2, t0: 23, t1: 34, kind: "B", label: "B2" },
     { sm: 3, t0: 23, t1: 34, kind: "B", label: "B3" },
     { sm: 0, t0: 24, t1: 35, kind: "B", label: "B4" },
@@ -99,9 +100,9 @@ const SCENE_BARS: readonly (readonly Bar[])[] = [
 const END_TIME = [43, 32, 32, 35, 0] as const;
 
 const RESULT_BARS = [
-  { label: "kernel 경계", t: 43 },
-  { label: "megakernel (이상)", t: 32 },
-  { label: "megakernel (sync+reg)", t: 35 },
+  { label: "따로 실행", t: 43 },
+  { label: "이상적인 배정", t: 32 },
+  { label: "레지스터 제약 반영", t: 35 },
 ] as const;
 
 function barClass(kind: Kind) {
@@ -122,39 +123,39 @@ export default function MegakernelDesignTradeoffsViz() {
 
   return (
     <VizFrame
-      eyebrow="Megakernel · global scheduling"
-      title="Kernel 경계를 지우면 tail 이 채워지고, 대신 counter 대기와 register 상한이 생깁니다"
-      description="SM 4개의 시간축입니다. Operator A 의 task 6개(각 12 µs)와 그 결과를 chunk 단위로 받는 operator B 의 task 6개(각 8 µs)를 kernel 두 개로 돌릴 때와 megakernel 하나로 돌릴 때를 비교합니다."
-      note="시간(µs)·launch 3 µs·register 128 과 40·warp 51 과 16 은 본문의 계산 예를 그대로 옮긴 가정값입니다. Scheduler SM 과 shared memory page 는 그리지 않았습니다."
+      eyebrow="메가커널과 전역 스케줄링"
+      title="빈자리에 다음 연산을 넣으면 얼마나 빨라질까"
+      description="SM 4개로 A 작업 6개와 결과를 이어받는 B 작업 6개를 처리한다. A는 한 개에 12µs, B는 8µs 걸린다. 두 커널로 실행할 때와 하나로 합쳤을 때를 비교한다."
+      note="그림은 첫 작업이 시작한 때부터 시간을 잰다. 중간 호출 3µs, 스레드당 레지스터 128개와 40개, 워프 51개와 16개는 예시다. 스케줄러용 SM과 공유 메모리 페이지는 생략했다."
     >
       <div
         id={scenes.playbackId}
         data-viz-canvas
         tabIndex={0}
         role="group"
-        aria-label="Kernel 경계가 있을 때와 megakernel 하나 안에서 SM 4개 위로 task 가 흐르는 시간축 비교"
+        aria-label="두 커널을 따로 실행할 때와 하나로 합칠 때 SM 네 개가 각 작업을 맡는 시간 비교"
         onKeyDown={scenes.onKeyDown}
-        className="flex h-[min(34rem,calc(100svh-15rem))] min-h-[27rem] min-w-0 flex-col overflow-y-auto outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
+        className="flex min-h-full min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >
-        <div className="flex min-h-0 flex-1 flex-col justify-center">
+        <div className="flex min-h-0 flex-1 flex-col">
           <p className="text-[11px] font-black text-primary">
-            Scene · {String(scenes.active + 1).padStart(2, "0")}
+            장면 · {String(scenes.active + 1).padStart(2, "0")}
           </p>
           <h4 className="mt-2 text-base font-bold">{SCENES[scenes.active]}</h4>
 
           <div className="mt-4 min-w-0 overflow-x-auto">
             <svg
-              viewBox="0 0 640 236"
-              className="h-auto w-full max-w-full"
+              viewBox="0 0 360 251"
+              className="mx-auto h-auto w-full max-w-[26rem]"
               role="img"
               aria-label={SCENES[scenes.active]}
             >
               {/* 시간 축 */}
-              <line x1={X0} y1={16} x2={X1} y2={16} className="stroke-border" strokeWidth={1} />
+              <line x1={X0} y1={18} x2={X1} y2={18} className="stroke-border" strokeWidth={1} />
               {[0, 12, 24, 36, 48].map((t) => (
                 <g key={t}>
-                  <line x1={x(t)} y1={12} x2={x(t)} y2={20} className="stroke-border" strokeWidth={1} />
-                  <text x={x(t)} y={9} textAnchor="middle" className="fill-muted-foreground font-mono text-[9px]">
+                  <line x1={x(t)} y1={15} x2={x(t)} y2={22} className="stroke-border" strokeWidth={1} />
+                  <text x={x(t)} y={12} textAnchor="middle" className="fill-muted-foreground font-mono text-[14px]">
                     {t} µs
                   </text>
                 </g>
@@ -163,7 +164,7 @@ export default function MegakernelDesignTradeoffsViz() {
               {isResult ? (
                 RESULT_BARS.map((row, index) => (
                   <g key={row.label}>
-                    <text x={X0 - 4} y={y(index) + 17} textAnchor="end" className="fill-foreground font-mono text-[9px]">
+                    <text x={X0 - 4} y={y(index) + 17} textAnchor="end" className="fill-foreground font-mono text-[14px]">
                       {index + 1}
                     </text>
                     <rect
@@ -174,10 +175,10 @@ export default function MegakernelDesignTradeoffsViz() {
                       className={index === 0 ? "fill-muted/60 stroke-border" : "fill-emerald-500/20 stroke-emerald-600"}
                       strokeWidth={1}
                     />
-                    <text x={X0 + 6} y={y(index) + 17} className="fill-foreground font-mono text-[10px]">
+                    <text x={X0 + 6} y={y(index) + 17} className="fill-foreground font-mono text-[14px]">
                       {row.label}
                     </text>
-                    <text x={x(row.t) + 5} y={y(index) + 17} className="fill-foreground font-mono text-[10px] font-bold">
+                    <text x={x(row.t) + 5} y={y(index) + 17} className="fill-foreground font-mono text-[14px] font-bold">
                       {row.t} µs
                     </text>
                   </g>
@@ -186,7 +187,7 @@ export default function MegakernelDesignTradeoffsViz() {
                 <>
                   {[0, 1, 2, 3].map((sm) => (
                     <g key={sm}>
-                      <text x={X0 - 4} y={y(sm) + 17} textAnchor="end" className="fill-muted-foreground font-mono text-[9px]">
+                      <text x={X0 - 4} y={y(sm) + 17} textAnchor="end" className="fill-muted-foreground font-mono text-[14px]">
                         SM{sm}
                       </text>
                       <rect x={X0} y={y(sm)} width={X1 - X0} height={ROW_H} className="fill-transparent stroke-border/60" strokeWidth={1} strokeDasharray="2 3" />
@@ -208,7 +209,7 @@ export default function MegakernelDesignTradeoffsViz() {
                           x={(x(bar.t0) + x(bar.t1)) / 2}
                           y={y(bar.sm) + 17}
                           textAnchor="middle"
-                          className={`font-mono text-[9px] ${bar.kind === "idle" || bar.kind === "launch" ? "fill-muted-foreground" : "fill-foreground"}`}
+                          className={`font-mono text-[14px] ${bar.kind === "idle" || bar.kind === "launch" ? "fill-muted-foreground" : "fill-foreground"}`}
                         >
                           {bar.label}
                         </text>
@@ -218,7 +219,7 @@ export default function MegakernelDesignTradeoffsViz() {
                   {endTime > 0 && (
                     <g>
                       <line x1={x(endTime)} y1={ROW_Y - 4} x2={x(endTime)} y2={y(3) + ROW_H + 4} className="stroke-foreground" strokeWidth={1} strokeDasharray="4 2" />
-                      <text x={x(endTime) + 4} y={y(3) + ROW_H + 2} className="fill-foreground font-mono text-[10px] font-bold">
+                      <text x={x(endTime) - 52} y={y(3) + ROW_H + 11} className="fill-foreground font-mono text-[14px] font-bold">
                         끝 {endTime} µs
                       </text>
                     </g>
@@ -228,72 +229,72 @@ export default function MegakernelDesignTradeoffsViz() {
 
               {/* 아래 패널: 장면별 상태 */}
               <g>
-                <rect x={X0} y={170} width={X1 - X0} height={58} className="fill-transparent stroke-border" strokeWidth={1} />
+                <rect x={X0} y={175} width={X1 - X0} height={72} className="fill-transparent stroke-border" strokeWidth={1} />
                 {showCounter && (
                   <>
-                    <text x={X0 + 10} y={190} className="fill-foreground font-mono text-[10px] font-bold">
-                      counter[A4]
+                    <text x={X0 + 10} y={190} className="fill-foreground font-mono text-[14px] font-bold">
+                      A4
                     </text>
-                    <rect x={X0 + 100} y={180} width={60} height={14} className="fill-amber-500/15 stroke-amber-600" strokeWidth={1} />
-                    <text x={X0 + 130} y={191} textAnchor="middle" className="fill-foreground font-mono text-[9px]">
+                    <rect x={X0 + 66} y={180} width={60} height={14} className="fill-amber-500/15 stroke-amber-600" strokeWidth={1} />
+                    <text x={X0 + 96} y={191} textAnchor="middle" className="fill-foreground font-mono text-[14px]">
                       0 / 1
                     </text>
-                    <text x={X0 + 170} y={190} className="fill-muted-foreground font-mono text-[9px]">
-                      20~24 µs · SM2 spin
+                    <text x={X0 + 136} y={190} className="fill-muted-foreground font-mono text-[14px]">
+                      20~24µs 대기
                     </text>
-                    <rect x={X0 + 100} y={204} width={60} height={14} className="fill-emerald-500/20 stroke-emerald-600" strokeWidth={1} />
-                    <text x={X0 + 130} y={215} textAnchor="middle" className="fill-foreground font-mono text-[9px]">
+                    <rect x={X0 + 66} y={204} width={60} height={14} className="fill-emerald-500/20 stroke-emerald-600" strokeWidth={1} />
+                    <text x={X0 + 96} y={215} textAnchor="middle" className="fill-foreground font-mono text-[14px]">
                       1 / 1
                     </text>
-                    <text x={X0 + 170} y={214} className="fill-muted-foreground font-mono text-[9px]">
-                      24 µs · A4 trigger → B4 시작
+                    <text x={X0 + 136} y={214} className="fill-muted-foreground font-mono text-[14px]">
+                      24µs B4 시작
                     </text>
                   </>
                 )}
                 {showRegister && (
                   <>
-                    <text x={X0 + 10} y={190} className="fill-foreground font-mono text-[10px] font-bold">
-                      reg/thread
+                    <text x={X0 + 10} y={190} className="fill-foreground font-mono text-[14px] font-bold">
+                      배정량
                     </text>
-                    <rect x={X0 + 100} y={180} width={256} height={12} className="fill-primary/25 stroke-primary" strokeWidth={1} />
-                    <text x={X0 + 362} y={190} className="fill-foreground font-mono text-[9px]">
-                      A 128 → warp 16/SM
+                    <rect x={X0 + 66} y={180} width={96} height={12} className="fill-primary/25 stroke-primary" strokeWidth={1} />
+                    <text x={X0 + 166} y={190} className="fill-foreground font-mono text-[14px]">
+                      A 128 → 16워프
                     </text>
-                    <rect x={X0 + 100} y={200} width={80} height={12} className="fill-emerald-500/20 stroke-emerald-600" strokeWidth={1} />
-                    <rect x={X0 + 180} y={200} width={176} height={12} className="fill-transparent stroke-emerald-600" strokeWidth={1} strokeDasharray="3 2" />
-                    <text x={X0 + 362} y={210} className="fill-foreground font-mono text-[9px]">
-                      B 40 → 51 가능, 128 로 고정
+                    <rect x={X0 + 66} y={200} width={30} height={12} className="fill-emerald-500/20 stroke-emerald-600" strokeWidth={1} />
+                    <rect x={X0 + 96} y={200} width={66} height={12} className="fill-transparent stroke-emerald-600" strokeWidth={1} strokeDasharray="3 2" />
+                    <text x={X0 + 166} y={210} className="fill-foreground font-mono text-[14px]">
+                      B 40 → 128개
                     </text>
-                    <text x={X0 + 100} y={224} className="fill-muted-foreground font-mono text-[9px]">
-                      kernel = max(128, 40) = 128
+                    <text x={X0 + 66} y={236} className="fill-muted-foreground font-mono text-[14px]">
+                      최댓값 128개로 고정
                     </text>
                   </>
                 )}
                 {!showCounter && !showRegister && !isResult && (
                   <>
-                    <text x={X0 + 10} y={190} className="fill-foreground font-mono text-[10px] font-bold">
-                      {scenes.active === 0 ? "kernel 경계" : "megakernel"}
+                    <text x={X0 + 10} y={190} className="fill-foreground font-mono text-[14px] font-bold">
+                      {scenes.active === 0 ? "두 커널" : "메가커널"}
                     </text>
-                    <text x={X0 + 10} y={208} className="fill-muted-foreground font-mono text-[9px]">
+                    <text x={X0 + 10} y={208} className="fill-muted-foreground font-mono text-[14px]">
                       {scenes.active === 0
-                        ? "launch 2회 · tail 2회 · B 는 A 전체가 끝난 뒤 시작"
-                        : "launch 1회 · A_k 가 끝나면 B_k 가 빈 SM 에 바로 시작"}
+                        ? "두 번 호출하고 A 전체를 기다린다."
+                        : "한 번 호출하고 각 A에 B를 잇는다."}
                     </text>
-                    <text x={X0 + 10} y={222} className="fill-muted-foreground font-mono text-[9px]">
-                      {scenes.active === 0 ? "SM 시간 4×43 = 172 중 일한 시간 120" : "SM 시간 4×32 = 128 중 일한 시간 120"}
+                    <text x={X0 + 10} y={234} className="fill-muted-foreground font-mono text-[14px]">
+                      {scenes.active === 0 ? "4×43 = 172µs 중 120µs 계산" : "4×32 = 128µs 중 120µs 계산"}
                     </text>
                   </>
                 )}
                 {isResult && (
                   <>
-                    <text x={X0 + 10} y={190} className="fill-foreground font-mono text-[10px] font-bold">
-                      ΔT = (launch + tail) − sync − res
+                    <text x={X0 + 10} y={190} className="fill-foreground font-mono text-[14px] font-bold">
+                      절약한 시간 = 줄인 대기 − 새로 든 시간
                     </text>
-                    <text x={X0 + 10} y={208} className="fill-muted-foreground font-mono text-[9px]">
-                      이상: 43 − 32 = 11 µs 이득
+                    <text x={X0 + 10} y={208} className="fill-muted-foreground font-mono text-[14px]">
+                      이상적인 경우 43 − 32 = 11µs 절약
                     </text>
-                    <text x={X0 + 10} y={222} className="fill-muted-foreground font-mono text-[9px]">
-                      sync 대기는 끝 시각에 숨고 reg 3 을 빼면 43 − 35 = 8 µs 이득
+                    <text x={X0 + 10} y={234} className="fill-muted-foreground font-mono text-[14px]">
+                      제약을 반영하면 43 − 35 = 8µs 절약
                     </text>
                   </>
                 )}
@@ -301,26 +302,32 @@ export default function MegakernelDesignTradeoffsViz() {
             </svg>
           </div>
 
-          <div className="mt-2 flex flex-wrap gap-4 font-mono text-[10px] text-muted-foreground">
+          <div className="mt-2 flex flex-wrap gap-4 font-mono text-[14px] text-muted-foreground">
             <span className="flex items-center gap-1">
-              <span className="inline-block h-2 w-2 border border-primary bg-primary/25" /> operator A task
+              <span className="inline-block h-2 w-2 border border-primary bg-primary/25" /> 작업 A
             </span>
             <span className="flex items-center gap-1">
-              <span className="inline-block h-2 w-2 border border-emerald-600 bg-emerald-500/20" /> operator B task
+              <span className="inline-block h-2 w-2 border border-emerald-600 bg-emerald-500/20" /> 작업 B
             </span>
             <span className="flex items-center gap-1">
-              <span className="inline-block h-2 w-2 border border-dashed border-amber-600" /> counter 대기
+              <span className="inline-block h-2 w-2 border border-dashed border-amber-600" /> 완료 대기(대)
             </span>
             <span className="flex items-center gap-1">
-              <span className="inline-block h-2 w-2 border border-dashed border-border" /> tail · launch
+              <span className="inline-block h-2 w-2 border border-dashed border-border" /> 쉼 또는 호출(호)
             </span>
           </div>
 
-          <p className="mt-4 border-l border-primary/50 pl-4 text-sm leading-7 text-muted-foreground">
-            {NOTES[scenes.active]}
-          </p>
+          <StableSceneStack
+            active={scenes.active}
+            scenes={NOTES.map((note) => (
+              <p key={note} className="mt-4 border-l border-primary/50 pl-4 text-sm leading-7 text-muted-foreground">
+                {note}
+              </p>
+            ))}
+          />
         </div>
         <AnimatedSceneControls {...scenes} labels={SCENES} />
+        <StaticSceneList labels={SCENES} notes={NOTES} />
       </div>
     </VizFrame>
   );

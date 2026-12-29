@@ -16,13 +16,13 @@ const SCENES = [
 ] as const;
 
 const NOTES = [
-  "Alice가 Proxy P에 1 ETH와 요청을 보냅니다. 바깥 프레임 F0의 현재 주소와 storage 주인은 P이고, msg.sender는 Alice입니다.",
-  "P가 Implementation I를 DELEGATECALL합니다. F1은 I의 코드를 읽지만 현재 주소·storage·sender·value는 F0에서 그대로 물려받습니다.",
-  "I의 코드가 SSTORE를 실행합니다. 코드는 I에서 왔지만 F1의 현재 주소는 P이므로 P의 slot 0 변경이 F1 checkpoint에 기록됩니다.",
-  "I의 코드가 Checker C를 STATICCALL합니다. F2는 C의 코드와 storage를 사용하고 msg.sender는 현재 주소 P, msg.value는 0, 쓰기 금지 표시는 true입니다.",
-  "C가 SSTORE를 시도하면 F2는 예외 종료합니다. STATICCALL은 success=0을 F1에 돌려주며, 하위 프레임의 상태 변경은 남지 않습니다.",
-  "I의 코드가 실패를 REVERT로 전파합니다. F1에서 임시로 기록한 P의 slot 0=7도 checkpoint까지 되돌아가 0이 됩니다.",
-  "P가 DELEGATECALL의 success=0을 처리한 뒤 정상 반환합니다. 바깥 거래 status는 성공일 수 있지만 내부 위임 호출과 slot 변경은 실패한 상태입니다.",
+  "Alice가 P에 1 ETH와 요청을 보낸다. 바깥 프레임 F0의 현재 주소와 저장소 주인은 P다. 호출자(msg.sender)는 Alice다.",
+  "P가 DELEGATECALL로 I에 실행을 맡긴다. F1은 I의 코드를 읽고, 현재 주소와 저장소, 호출자와 금액은 F0에서 물려받는다.",
+  "I의 코드에서 SSTORE를 실행한다. F1의 현재 주소는 P다. P의 저장소 0번 칸에 쓴 값을 F1의 변경 기록에 남긴다.",
+  "I의 코드가 STATICCALL로 C를 부른다. F2는 C의 코드와 저장소를 쓴다. msg.sender는 현재 주소 P이고 msg.value는 0이며 읽기 전용 표시는 true다.",
+  "C가 SSTORE를 시도하자 F2는 예외로 끝난다. STATICCALL은 F1에 실패 표시(success=0)를 돌려준다. 하위 프레임의 변경은 남지 않는다.",
+  "I의 코드가 REVERT로 실패를 전달한다. F1에서 P의 0번 칸에 임시로 쓴 7도 취소되면서 값이 0으로 돌아간다.",
+  "P가 DELEGATECALL의 실패(success=0)를 처리하고 정상 반환한다. 바깥 거래는 성공했지만 내부 위임 호출은 실패했고 저장소는 바뀌지 않았다.",
 ] as const;
 
 const ACTIVE_NODE = [1, 2, 2, 3, 3, 2, 1] as const;
@@ -91,9 +91,9 @@ export default function NestedCallFrameTraceViz() {
   return (
     <VizFrame
       eyebrow="한 요청 추적 · Alice → Proxy"
-      title="다른 코드를 실행해도 상태의 주인이 자동으로 바뀌지는 않습니다"
-      description="Proxy P가 Implementation I의 코드를 빌려 쓰고, 그 코드가 Checker C를 읽기 전용으로 호출하는 한 거래를 추적합니다."
-      note="주소와 값은 설명용입니다. 핵심은 각 프레임에서 code·현재 주소(storage)·sender·value·static 표시를 따로 읽는 것입니다."
+      title="다른 코드를 실행해도 상태의 주인이 자동으로 바뀌지는 않는다"
+      description="Proxy P가 Implementation I의 코드를 빌려 쓰고, 그 코드가 Checker C를 읽기 전용으로 호출하는 한 거래를 추적한다."
+      note="주소와 금액은 설명용 가정이다. 프레임마다 코드와 현재 주소, 저장소, 호출자와 금액, 읽기 전용 표시를 확인한다."
       canvasClassName="px-2 py-2 sm:p-5"
     >
       <div
@@ -113,7 +113,7 @@ export default function NestedCallFrameTraceViz() {
               className={`min-w-0 bg-background px-1.5 py-2 text-center transition-colors sm:px-3 sm:py-3 ${ACTIVE_NODE[active] === index ? "text-foreground" : "text-muted-foreground"}`}
             >
               <span className={`mx-auto mb-1 block h-1 w-8 transition-colors ${ACTIVE_NODE[active] === index ? "bg-primary" : "bg-border"}`} />
-              <strong className="break-keep text-[9px] leading-4 sm:text-xs">{label}</strong>
+              <strong className="break-keep text-xs leading-4 sm:text-xs">{label}</strong>
             </div>
           ))}
         </div>
@@ -141,10 +141,10 @@ export default function NestedCallFrameTraceViz() {
                 }`}
               >
                 <div className="flex min-w-0 items-baseline justify-between gap-2">
-                  <p className="font-mono text-[10px] font-black text-primary sm:text-xs">{frame.id} · {frame.opcode}</p>
-                  <p className="break-keep text-right text-[9px] font-bold text-muted-foreground sm:text-[11px]">{FRAME_STATUS[active][index]}</p>
+                  <p className="min-w-0 break-words font-mono text-xs font-black text-primary sm:text-xs">{frame.id} · {frame.opcode}</p>
+                  <p className="min-w-0 break-words text-right text-xs font-bold text-muted-foreground sm:text-[11px]">{FRAME_STATUS[active][index]}</p>
                 </div>
-                <dl className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-[9px] leading-4 sm:grid-cols-5 sm:text-[11px] sm:leading-5">
+                <dl className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-xs leading-4 sm:grid-cols-5 sm:text-[11px] sm:leading-5">
                   {([
                     ["코드", frame.code],
                     ["상태", frame.storage],
@@ -163,13 +163,13 @@ export default function NestedCallFrameTraceViz() {
           })}
         </div>
 
-        <div className="mt-2 grid grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] gap-px bg-border p-px text-[10px] sm:mt-4 sm:text-xs">
+        <div className="mt-2 grid grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] gap-px bg-border p-px text-xs sm:mt-4 sm:text-xs">
           <div className="bg-background px-2 py-2 font-bold text-muted-foreground sm:px-4">{RECEIPTS[active][0]}</div>
-          <div className="min-w-0 bg-background px-2 py-2 font-mono font-bold text-foreground sm:px-4">{RECEIPTS[active][1]}</div>
+          <div className="min-w-0 break-words bg-background px-2 py-2 font-mono font-bold text-foreground sm:px-4">{RECEIPTS[active][1]}</div>
         </div>
 
         <div className="mt-2 border-l-2 border-primary/50 pl-3 sm:mt-4 sm:pl-4">
-          <p className="text-[10px] font-black text-primary">
+          <p className="text-xs font-black text-primary">
             {String(active + 1).padStart(2, "0")} · {SCENES[active]}
           </p>
           <p className="mt-1 min-h-28 break-keep text-xs leading-5 text-muted-foreground sm:min-h-16 sm:text-sm sm:leading-6">

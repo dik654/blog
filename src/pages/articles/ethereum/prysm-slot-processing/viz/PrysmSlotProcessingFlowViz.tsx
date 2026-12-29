@@ -5,15 +5,15 @@ import VizFrame from "@/components/viz/VizFrame";
 const SCENES = ["전체", "입력", "State Root", "Header", "Slot 31", "Epoch", "Slot 32", "Block 준비", "Cache"] as const;
 
 const NOTES = [
-  "Slot 30의 state에서 시작해 block 33을 적용하기 직전까지 갑니다. Slot 31과 32에는 block이 없지만 per-slot transition은 생략하지 않습니다.",
-  "ProcessSlots는 current 30이 target 33보다 작은지 먼저 확인합니다. 같은 slot이나 과거 target은 이 strict API에서 오류입니다.",
-  "Slot 30 state의 hash-tree-root를 계산해 state_roots[30]에 기록합니다. Mainnet preset에서는 historical window가 8,192이므로 index는 30 mod 8,192입니다.",
-  "latest_block_header.state_root가 zero일 때만 방금 계산한 state root를 채웁니다. 그다음 완성된 header root를 block_roots[30]에 기록합니다.",
-  "State slot을 31로 올린 뒤 같은 per-slot 작업을 반복합니다. 새 block은 없으므로 latest block header는 유지되지만 state root는 history write 때문에 달라질 수 있습니다.",
-  "현재 slot 31의 다음 칸이 epoch 1의 시작인 slot 32입니다. ProcessEpoch는 slot을 올리기 전에 지난 epoch의 fork별 처리를 실행합니다.",
-  "Epoch 처리가 끝나면 slot을 32로 올리고, slot 32에서 활성화되는 fork가 있으면 UpgradeState가 schema를 바꿉니다. 이어 slot 32의 roots를 기록합니다.",
-  "마지막으로 state.slot을 33으로 올립니다. 이제 block 33의 operations를 적용할 수 있지만, 아직 그 block의 validity·head·finality가 확정된 것은 아닙니다.",
-  "SkipSlotCache는 같은 시작 slot과 latest header root에서 계산한 중간 state를 프로세스 메모리에서 재사용합니다. 순서를 생략하거나 재시작 뒤 남는 durable receipt가 아닙니다.",
+  "Slot 30의 상태에서 출발해 block 33을 적용하기 직전까지 간다. Slot 31과 32에는 block이 없어도 slot마다의 처리(per-slot transition)를 빼지 않는다.",
+  "ProcessSlots는 현재 30이 목표 33보다 작은지부터 확인한다. 이 엄격한 API에 같은 slot이나 과거 slot을 목표로 주면 오류다.",
+  "Slot 30 상태의 hash-tree-root를 계산해 state_roots[30]에 적는다. Mainnet preset의 보관 칸 수가 8,192라서 번호는 30 mod 8,192다.",
+  "latest_block_header.state_root가 zero일 때만 방금 구한 state root를 넣는다. 이어서 완성된 header의 root를 block_roots[30]에 적는다.",
+  "State의 slot을 31로 올리고 같은 작업을 반복한다. 새 block이 없으니 latest block header는 그대로지만, 과거 기록을 써 넣었기 때문에 state root는 달라질 수 있다.",
+  "현재 slot 31의 다음 칸은 epoch 1이 시작하는 slot 32다. ProcessEpoch는 slot을 올리기 전에 지난 epoch의 fork별 처리를 실행한다.",
+  "Epoch 처리를 마치면 slot을 32로 올리고, slot 32에서 켜지는 fork가 있으면 UpgradeState가 상태 형식을 바꾼다. 다음 반복에서 slot 32의 root를 적는다.",
+  "마지막으로 state.slot을 33으로 올린다. 이제 block 33의 작업을 적용할 수 있지만, 그 block의 유효성·head(체인의 맨 앞)·finality(되돌릴 수 없는 확정)까지 정해진 것은 아니다.",
+  "SkipSlotCache는 시작 slot과 latest header root가 같은 계산의 중간 상태를 프로세스 메모리에서 다시 쓴다. 순서를 생략하는 장치도, 재시작 뒤에 남는 기록도 아니다.",
 ] as const;
 
 const RECEIPTS = [
@@ -44,9 +44,9 @@ export default function PrysmSlotProcessingFlowViz() {
   return (
     <VizFrame
       eyebrow="개념 경로 · slot 30에서 33"
-      title="빈 Slot도 Root·Epoch·Fork 순서를 따라 State를 전진시킵니다"
-      description="Block 33을 받기 전에 slot 30 state가 어떤 순서로 slot 31·32를 지나 block-ready state가 되는지 추적합니다."
-      note="30·33과 root 표기는 순서를 설명하기 위한 사례입니다. 실행 순서는 consensus-specs v1.7.0-beta.4와 Prysm v7.3.1 source·test로 확인했으며 처리 시간은 측정하지 않았습니다."
+      title="빈 slot도 root·epoch·fork 순서를 따라 상태를 전진시킨다"
+      description="Block 33을 받기 전에 slot 30의 상태가 어떤 순서로 slot 31·32를 지나 block을 적용할 준비를 마치는지 따라간다."
+      note="30·33과 root 표기는 순서를 설명하려는 사례다. 실행 순서는 consensus-specs v1.7.0-beta.4와 Prysm v7.3.1의 source·test로 확인했고 처리 시간은 측정하지 않았다."
       canvasClassName="px-2 py-1.5 sm:p-5"
       documentFlow
     >
@@ -56,7 +56,7 @@ export default function PrysmSlotProcessingFlowViz() {
         data-prysm-slot-processing-scene={active}
         tabIndex={0}
         role="group"
-        aria-label="Slot 30 state가 빈 slot 31과 32를 지나 block 33 직전으로 전진하는 아홉 장면"
+        aria-label="Slot 30 상태가 빈 slot 31과 32를 지나 block 33 직전으로 전진하는 아홉 장면"
         onKeyDown={scenes.onKeyDown}
         className="scroll-mt-20 outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
       >
@@ -97,7 +97,7 @@ export default function PrysmSlotProcessingFlowViz() {
             <strong className="mt-1 block break-keep text-xs leading-5 sm:text-sm">{SCENES[active]}</strong>
           </div>
           <div className="min-w-0 bg-background p-3">
-            <span className="text-[9px] font-bold text-muted-foreground sm:text-[10px]">상태 영수증</span>
+            <span className="text-[9px] font-bold text-muted-foreground sm:text-[10px]">지금 남은 기록</span>
             <strong className="mt-1 block break-keep text-[10px] leading-4 text-primary sm:text-sm sm:leading-5">{RECEIPTS[active]}</strong>
           </div>
         </div>

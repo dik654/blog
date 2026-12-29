@@ -1,3 +1,5 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { FIRST_LOOK, RECONCILE } from "./viz/sectionHeads.shorts";
 import IsmsOperationsArticle from "../isms-operations-article";
 import FailureDomainViz from "./viz/FailureDomainViz";
 import GenerationMixViz from "./viz/GenerationMixViz";
@@ -7,6 +9,8 @@ export default function ModernBackupRecoveryArticle() {
   return (
     <IsmsOperationsArticle
       article="isms-backup-recovery"
+      overviewViz={<ShortExplainer spec={FIRST_LOOK} />}
+      releaseViz={<ShortExplainer spec={RECONCILE} />}
       vizBefore={{
         "first:0": <RecoveryTimelineViz />,
         "first:1": <FailureDomainViz />,

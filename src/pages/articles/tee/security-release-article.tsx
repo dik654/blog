@@ -10,6 +10,7 @@ type Citation = { id: string; title: string; href: string; problem: string; cont
 type Config = {
   key: ArticleKey; eyebrow: string; title: string; lead: string; boundary: string;
   firstId: string; firstTitle: string; secondId: string; secondTitle: string; releaseId: string;
+  releaseTitle?: string; releaseNote?: string;
   stages: readonly Row[]; details: readonly Row[]; failures: readonly Failure[];
   question: string; idea: string; formula: string; mobileFormula: string; annotatedFormula: string;
   operations: readonly { expression: string; annotation: string | readonly string[] }[];
@@ -78,29 +79,98 @@ const CONFIG: Record<ArticleKey, Config> = {
     citations:[{id:"paper-spectre",title:"Spectre Attacks",href:"https://arxiv.org/abs/1801.01203",problem:"Speculative execution이 architectural isolation을 우회해 정보를 전달할 수 있습니다.",contribution:"Mistraining과 transient access·cache covert channel의 실증 공격을 제시합니다.",assumptions:"공격 gadget·CPU·timer·cache sharing 조건을 고정합니다.",scope:"논문에서 실증한 Spectre class와 stated mitigations입니다.",notClaim:"모든 CPU·TEE가 같은 gadget으로 취약하거나 한 mitigation이 모든 variant를 막는다는 뜻이 아닙니다."},{id:"paper-cache-aes",title:"Cache Attacks and Countermeasures: the Case of AES",href:"https://eprint.iacr.org/2005/271",problem:"Secret-dependent table access가 cache timing으로 드러납니다.",contribution:"AES cache attack과 관측·countermeasure 분석을 제시합니다.",assumptions:"해당 table implementation·cache architecture·measurement capability를 전제로 합니다.",scope:"논문의 software cache attack model과 실험입니다.",notClaim:"AES 자체의 수학적 안전성이 깨졌거나 모든 구현이 같은 정도로 누출된다는 뜻이 아닙니다."},{id:"paper-intel-timing-guidance",title:"Intel timing side-channel guidance",href:"https://www.intel.com/content/www/us/en/developer/articles/technical/software-security-guidance/secure-coding/mitigate-timing-side-channel-crypto-implementation.html",problem:"Crypto 구현의 secret-dependent timing을 줄여야 합니다.",contribution:"Timing channel 종류와 constant-time coding·verification guidance를 정리합니다.",assumptions:"현재 CPU·compiler·microcode와 linked guidance revision을 고정합니다.",scope:"Intel의 secure coding guidance입니다.",notClaim:"지침 준수가 모든 side channel 제거 또는 특정 binary의 constant-time을 인증하지 않습니다."}]
   },
   "isms-encryption": {
-    key:"isms-encryption",eyebrow:"조직 암호화 · 데이터와 키의 수명주기",title:"ISMS 암호화는 AES를 고르는 일이 아니라 데이터·비밀번호·키의 서로 다른 수명주기를 운영하는 일이다",
-    lead:"급여 계좌번호와 로그인 비밀번호를 저장하고 백업에서 복구하는 한 흐름을 따라갑니다. 계좌번호는 업무상 다시 읽어야 하므로 encryption 대상이고, 비밀번호는 원문 복원이 필요 없으므로 password hashing 대상입니다. 둘을 같은 ‘암호화’ 상자에 넣으면 접근 통제와 사고 대응이 무너집니다.",boundary:"AES·AEAD·TLS·hash의 수학 원리는 재사용합니다. 이 글은 데이터 분류→보호 primitive 선택→KMS/HSM key lifecycle→rotation·backup·revocation·audit를 ISMS 운영 증거로 묶는 부분을 소유합니다.",
-    firstId:"data-password-boundary",firstTitle:"복원이 필요한 데이터와 검증만 필요한 비밀번호를 먼저 나눈다",secondId:"key-lifecycle",secondTitle:"Key를 생성할 때부터 폐기·복구까지 owner와 receipt를 둔다",releaseId:"release-gate",
-    stages:[["CLASSIFY","Data inventory","목적·민감도·보존기간·접근자·복원 필요 여부를 기록합니다."],["PROTECT","Primitive selection","복원 데이터는 AEAD/TLS, 비밀번호는 salt가 있는 memory-hard password hash를 사용합니다."],["CUSTODY","KMS / HSM envelope","Data key와 wrapping key를 분리하고 purpose·tenant·version·권한을 결속합니다."],["OPERATE","Rotate·backup·revoke·destroy","Read-old/write-new 전환, 복구 훈련, compromise revoke와 audit evidence를 수명주기로 관리합니다."]],
-    details:[["Reversible sensitive data","AEAD + access policy","Ciphertext·nonce·tag·key ID·schema를 저장하고 복호화 호출을 별도 authorize/audit합니다."],["Passwords","Argon2id 등 password hash","계정별 salt·parameter·algorithm/version을 저장하고 login 때 재계산해 비교합니다."],["Transport","TLS endpoint identity","TLS는 이동 구간을 보호하지만 endpoint에서의 과도한 권한·log·backup 평문을 막지 않습니다."],["Key hierarchy","DEK ↔ KEK/KMS","Data 대량 재암호화와 wrapping-key rotation을 구분하고 blast radius를 줄입니다."]],
-    failures:[["DB dump + hash dump","Plaintext 0, offline guess 비용과 breached-password policy 측정"],["App role steals KMS decrypt","Least privilege/approval 실패로 decrypt 0"],["Rotation 중 partial failure","Old-read/new-write dual window와 version receipt로 재개"],["Backup key unavailable or revoked","복구 훈련 실패, release 중단"]],
-    question:"Envelope encryption에서 실제로 다시 암호화해야 하는 범위를 어떻게 나누는가?",idea:"Data는 DEK로 암호화하고 작은 DEK만 KMS의 KEK로 감싸면, wrapping-key 교체와 data-key 교체의 비용·위험을 분리할 수 있습니다.",formula:String.raw`\begin{aligned}C&=\operatorname{AEAD}_{K_D}(M,A)\\W&=\operatorname{Wrap}_{K_E}(K_D)\end{aligned}`,
-    mobileFormula: String.raw`\begin{aligned}C&=\operatorname{AEAD}_{K_D}(M,A)\\W&=\operatorname{Wrap}_{K_E}(K_D)\end{aligned}`,
-    annotatedFormula: String.raw`\begin{aligned}C&=\underbrace{\operatorname{AEAD}_{K_D}(M,A)}_{\text{DEK로 data 암호화}}\\W&=\underbrace{\operatorname{Wrap}_{K_E}(K_D)}_{\text{KEK로 DEK만 감쌈}}\end{aligned}`,
-    operations: [
-      { expression: String.raw`\operatorname{AEAD}_{K_D}(M,A)`, annotation: ["급여 계좌번호를 DEK로 암호화하고","tenant·record metadata A를 인증합니다"] },
-      { expression: String.raw`\operatorname{Wrap}_{K_E}(K_D)`, annotation: ["KMS의 KEK는 작은 DEK만 감쌉니다","KEK 교체는 rewrap만, DEK 유출이면","data ciphertext까지 재암호화"] },
+    key: "isms-encryption",
+    eyebrow: "저장한 자료와 열람 권한",
+    title: "급여를 보낼 때 계좌번호만 다시 읽는 이유",
+    lead: "직원이 로그인하면 서비스는 입력한 비밀번호가 맞는지만 확인한다. 급여를 보내는 단계에서는 승인된 담당 업무가 송금할 계좌번호를 실제로 읽어야 한다. 두 값을 저장할 때부터 다음에 필요한 결과를 적어 보자.",
+    boundary: "업무에 필요한 기간만 값을 보관한다. 원문이 필요한 자료는 누가 언제 어떤 목적으로 읽었는지 남긴다. 키를 바꾸거나 백업을 복구한 뒤에도 같은 권한 검사가 이뤄져야 한다.",
+    firstId: "data-password-boundary",
+    firstTitle: "계좌번호를 읽을 때와 비밀번호를 확인할 때",
+    secondId: "key-lifecycle",
+    secondTitle: "키를 바꿀 때 어떤 자료를 다시 저장해야 할까?",
+    releaseId: "release-gate",
+    releaseTitle: "교체가 멈춘 자리에서 다시 시작하고 이전 사본을 읽어 본다",
+    releaseNote: "기존 버전과 새 버전에 같은 시험 자료와 정책을 적용한다. 시각과 실행 환경을 맞추고 외부 시스템은 같은 모의 응답을 사용한다. 허가 없는 열람과 원문 노출은 영 건이어야 한다. 사유와 파일 식별값, 복구에 걸린 시간, 처리 시간의 중앙값과 99백분위수도 비교한다. 문제가 생기면 안전성이 확인된 실행 파일과 정책, 자료를 복구한다. 사용을 금지한 키를 다시 허가하지 않는다. 외부에 이미 요청한 일은 처리 기록을 따로 대조한다.",
+    stages: [
+      ["분류", "무엇을 보관할까?", "목적, 민감도, 보관 기간과 열람자, 원문을 다시 읽을 필요가 있는지를 적는다."],
+      ["저장", "어떤 결과가 필요할까?", "계좌번호는 다시 읽을 수 있게 암호화하고 비밀번호는 검증에 필요한 값만 저장한다. 전송 구간도 따로 보호한다."],
+      ["관리", "어느 키를 썼나?", "자료용 키와 그 키를 보호하는 키에 각각 용도와 소속 조직, 버전, 사용 권한을 기록한다."],
+      ["복구", "어떤 사본을 읽을 수 있나?", "교체 전후의 자료가 읽히는지 시험한다. 노출이 의심되는 키의 사용 중지와 복구, 폐기 이력을 확인한다."],
     ],
-    terms:[{symbol:"M",name:"Plaintext data",description:"복원이 필요한 계좌번호 같은 업무 데이터입니다."},{symbol:"A",name:"Authenticated metadata",description:"Tenant·record·purpose·schema처럼 바꿔 끼우면 안 되는 context입니다."},{symbol:"K_D",name:"Data-encryption key",description:"한 dataset·tenant·generation의 data를 암호화하는 DEK입니다."},{symbol:"K_E",name:"Key-encryption key",description:"KMS/HSM이 보호하며 DEK를 감싸는 KEK입니다."},{symbol:"C",name:"Ciphertext envelope",description:"Nonce·ciphertext·tag·key ID와 함께 저장하는 data envelope입니다."},{symbol:"W",name:"Wrapped DEK",description:"KEK 접근 정책 아래 보관하는 작은 key artifact입니다."}],
-    assumptions:["AEAD nonce uniqueness·algorithm/key version·authenticated metadata를 기록합니다.","KMS authorize와 application business authorize를 모두 통과해야 decrypt합니다.","Password는 W나 C로 저장하지 않고 별도의 password-hash 정책을 사용합니다."],interpretation:"KEK만 교체할 때는 검증한 DEK를 새 KEK로 rewrap할 수 있습니다. DEK compromise나 crypto policy 변경이면 data ciphertext까지 계획적으로 다시 암호화합니다.",
-    citations:[{id:"paper-nist-key-management",title:"NIST SP 800-57 Part 1 Rev. 5",href:"https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final",problem:"암호키를 생성부터 폐기까지 일관되게 관리해야 합니다.",contribution:"Key lifecycle·cryptoperiod·protection·backup/recovery·compromise 원칙을 정리합니다.",assumptions:"조직 규제·algorithm profile·system threat model을 별도 적용합니다.",scope:"일반 cryptographic key-management 지침입니다.",notClaim:"특정 KMS 제품·법적 준수·application authorization을 자동 보장하지 않습니다."},{id:"paper-owasp-password-storage",title:"OWASP Password Storage Cheat Sheet",href:"https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",problem:"Password DB 유출 뒤 offline guessing 비용을 높여야 합니다.",contribution:"현재 password-hash algorithm·salt·work factor·pepper·upgrade guidance를 제공합니다.",assumptions:"검증 시점의 guidance와 service latency·hardware를 기준으로 parameter를 측정합니다.",scope:"Password 저장과 hash parameter 운영 지침입니다.",notClaim:"추천 algorithm이 약한 password·credential stuffing·pepper custody를 모두 해결하지 않습니다."},{id:"paper-owasp-crypto-storage",title:"OWASP Cryptographic Storage Cheat Sheet",href:"https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html",problem:"데이터별 threat와 보호 위치에 맞는 암호화 경계를 골라야 합니다.",contribution:"Data minimization·at-rest layer·algorithm·key storage와 password 비가역 저장 경계를 설명합니다.",assumptions:"법령·platform·data classification·현재 algorithm guidance를 함께 확인합니다.",scope:"Application cryptographic storage의 일반 설계 지침입니다.",notClaim:"FDE·DB crypto·TLS 하나가 endpoint authorization·backup·log를 모두 보호하지 않습니다."}]
+    details: [
+      ["계좌번호", "승인받은 업무에서 원문을 읽는다", "이 예에서는 암호화와 변조 확인을 함께 하는 인증 암호화(AEAD)를 쓴다. 암호문과 함께 매번 정한 값인 논스, 인증 태그, 키 식별자와 자료 형식도 저장한다. 읽을 때는 별도로 권한을 확인하고 기록을 남긴다."],
+      ["비밀번호", "저장해 둔 값과 입력을 대조한다", "Argon2id 같은 비밀번호용 해시 함수를 검증된 라이브러리로 사용한다. 계정마다 다른 무작위 값인 솔트, 알고리즘과 버전, 메모리·반복 횟수·병렬 처리 설정을 해시와 함께 보관한다. 로그인에 성공하면 저장 정책에 맞춰 필요한 경우에만 새 설정으로 갱신한다."],
+      ["전송 구간", "자료를 받은 뒤의 처리도 확인한다", "TLS는 전송 구간을 보호한다. 서버가 받은 값이 기록이나 백업에 그대로 남는지, 사용자에게 과도한 권한을 줬는지는 별도 문제다. 디스크 전체를 암호화해도 운영체제가 디스크를 연 뒤에는 접근 권한을 확인해야 한다. 계좌번호가 든 열을 따로 암호화하면 그 값을 읽을 수 있는 지점을 더 좁힐 수 있다."],
+      ["키의 역할", "자료용 키와 관리용 키를 구분한다", "키 관리 서비스(KMS)나 하드웨어 보안 모듈(HSM)에서 관리용 키의 사용을 제한한다. 자료를 직접 암호화한 키와 그 키를 감싼 키를 누가 생성하고 배포했는지, 언제 교체하고 사용을 중지하거나 폐기했는지 기록한다."],
+    ],
+    failures: [
+      ["시험용 데이터베이스와 로그인 사본을 확인한다", "계좌번호나 비밀번호가 원문으로 남아 있지 않아야 한다. 키와 사본이 분리됐는지, 로그인 검증 설정과 이미 유출된 비밀번호의 사용 제한 정책이 적용됐는지 본다."],
+      ["서비스에는 키 사용 권한이 있지만 요청자에게 열람 권한이 없다", "업무 권한 검사에서 요청을 거절한다. 거절 기록은 남기고 원문을 반환하지 않는다."],
+      ["정기 교체 도중에 작업이 멈췄다", "새 자료에는 새 키를 쓴다. 이전 자료는 허용된 버전에 맞춰 읽는다. 실제 키 식별자와 마지막 완료 위치를 맞춰 본 뒤 이어간다."],
+      ["백업에 필요한 키가 없거나 사용이 중지됐다", "복구 실패로 기록하고 배포를 중단한다. 승인된 대체 복구 수단을 확인하고 키 관리 담당자에게 알린다."],
+    ],
+    question: "봉투 암호화에서 어떤 키를 바꾸면 계좌 자료까지 다시 암호화해야 할까?",
+    idea: "계좌 자료는 자료용 키(DEK)로 암호화한다. 별도의 관리용 키(KEK)로 이 DEK를 감싸 보관한다. 두 결과를 따로 두는 방식을 봉투 암호화라고 한다.",
+    formula: String.raw`\begin{aligned}C&=\operatorname{AEAD}_{K_D}(M,A)\\W&=\operatorname{Wrap}_{K_E}(K_D)\end{aligned}`,
+    mobileFormula: String.raw`\begin{aligned}C&=\operatorname{AEAD}_{K_D}(M,A)\\W&=\operatorname{Wrap}_{K_E}(K_D)\end{aligned}`,
+    annotatedFormula: String.raw`\begin{aligned}C&=\underbrace{\operatorname{AEAD}_{K_D}(M,A)}_{\text{DEK로 자료 보호}}\\W&=\underbrace{\operatorname{Wrap}_{K_E}(K_D)}_{\text{KEK로 DEK 보호}}\end{aligned}`,
+    operations: [
+      { expression: String.raw`\operatorname{AEAD}_{K_D}(M,A)`, annotation: ["자료용 키로 계좌번호를 암호화한다", "조직과 자료 번호 등 부가 정보도 함께 인증한다"] },
+      { expression: String.raw`\operatorname{Wrap}_{K_E}(K_D)`, annotation: ["관리용 키로 자료용 키를 감싼다", "정기 교체 때 W만 새로 만들 수도 있다", "자료용 키가 노출됐다면 자료까지 다시 보호한다"] },
+    ],
+    terms: [
+      { symbol: "M", name: "원문", description: "승인받은 때에 다시 읽어야 하는 계좌번호다." },
+      { symbol: "A", name: "인증할 부가 정보", description: "조직과 자료 번호, 사용 목적, 자료 형식을 함께 확인한다. 부가 정보 자체가 암호화된다고 가정하지 않는다." },
+      { symbol: "K_D", name: "자료용 키", description: "정해 둔 자료 묶음을 보호하는 DEK다." },
+      { symbol: "K_E", name: "관리용 키", description: "키 관리 서비스나 보안 모듈에서 관리하며 DEK를 감싸는 KEK다." },
+      { symbol: "C", name: "암호화한 자료", description: "암호문에 필요한 논스, 인증 태그와 키 식별자를 함께 보관한다." },
+      { symbol: "W", name: "보호한 자료용 키", description: "관리용 키의 사용 정책에 따라 보관하는 DEK의 보호된 형태다." },
+    ],
+    assumptions: [
+      "식은 보관할 두 결과를 구별하는 약식 표기다. 이 예의 AEAD에서는 같은 키로 논스를 재사용하지 않는다. 표준 라이브러리의 사용 조건을 따르고 알고리즘과 키의 버전, 필요한 부가 정보도 남긴다.",
+      "사용자가 자료를 볼 권한과 서비스가 키를 쓸 권한을 모두 확인한 뒤에만 복호화한다.",
+      "비밀번호 검증 기록은 이 식의 C나 W로 저장하지 않는다.",
+    ],
+    interpretation: "자료용 키가 안전하고 관리용 키만 정기 교체한다면 자료용 키를 새 관리용 키로 다시 감싸 W를 갱신할 수 있다. 관리용 키를 교체하는 것만으로 기존 W가 저절로 바뀌지는 않는다. 자료용 키가 노출됐거나 보호 정책이 바뀌었다면 영향 범위를 확인하고 새 자료용 키로 해당 자료까지 다시 보호한다.",
+    citations: [
+      {
+        id: "paper-nist-key-management",
+        title: "NIST SP 800-57 Part 1 Rev. 5",
+        href: "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final",
+        problem: "키가 생성된 때부터 폐기될 때까지 각 단계의 책임과 절차를 정해야 한다.",
+        contribution: "키의 사용 기간과 보호, 백업과 복구, 노출에 대응하는 원칙을 정리한다.",
+        assumptions: "조직에 적용되는 규정과 알고리즘, 시스템에 예상되는 위험을 함께 확인한다.",
+        scope: "암호키 관리 전반의 일반 지침이다.",
+        notClaim: "특정 제품을 지정하지 않는다. 법적 요건과 개별 서비스의 열람 권한은 따로 확인한다.",
+      },
+      {
+        id: "paper-owasp-password-storage",
+        title: "OWASP Password Storage Cheat Sheet",
+        href: "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+        problem: "비밀번호 원문을 저장하지 않고 로그인 때 입력값을 검증해야 한다.",
+        contribution: "비밀번호용 해시, 계정별 솔트와 자원 설정, 기존 설정의 갱신 방법을 설명한다.",
+        assumptions: "권고안을 읽은 시점과 사용한 장비를 기록한다. 정상 로그인에 걸리는 시간과 자원 사용량은 운영 환경에서 측정한다.",
+        scope: "비밀번호 저장과 검증 설정을 관리할 때 참고한다.",
+        notClaim: "비밀번호 선택 기준과 로그인 보호, 별도로 둔 비밀값의 보관 절차까지 해결해 주지는 않는다.",
+      },
+      {
+        id: "paper-owasp-crypto-storage",
+        title: "OWASP Cryptographic Storage Cheat Sheet",
+        href: "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html",
+        problem: "어떤 자료가 어느 위치에서 노출될 수 있는지를 살펴야 한다.",
+        contribution: "저장할 자료를 줄이는 방법과 저장 위치별 보호, 알고리즘 선택, 키 보관을 다룬다.",
+        assumptions: "조직에 적용되는 규정과 운영 환경, 자료의 분류, 현재 지침을 함께 확인한다.",
+        scope: "응용 프로그램에서 자료를 보호해 저장하는 일반 원칙에 적용한다.",
+        notClaim: "디스크와 데이터베이스, 통신 구간을 보호해도 서버의 업무 권한과 백업, 로그는 따로 관리해야 한다.",
+      },
+    ],
   }
 };
 
 function ReleaseViz({ config }: { config: Config }) {
   return <figure data-viz={`${config.key}-release-map`} data-viz-canvas className="not-prose my-8 min-w-0 overflow-hidden rounded-xl border border-border/70 bg-card">
     <figcaption className="border-b border-border/70 p-4 sm:p-5"><p className="text-sm font-semibold">{config.eyebrow}</p><p className="mt-1 text-xs leading-5 text-muted-foreground">
-            각 칸은 같은 보안 상자가 아니라 입력·판정·owner가 서로 다른 단계입니다.
+            단계마다 어떤 자료를 받아 누가 무엇을 확인하는지 살펴본다.
           </p></figcaption>
     <div className="grid gap-px bg-border/70 sm:grid-cols-2 lg:grid-cols-4">{config.stages.map(([tag,title,body],index)=><div key={tag} className="min-w-0 bg-background p-4 sm:p-5"><div className="flex items-center gap-2"><span className="text-[11px] font-bold text-primary">{String(index+1).padStart(2,"0")}</span><span className="text-[11px] font-bold tracking-[.1em] text-muted-foreground">{tag}</span></div><p className="mt-3 break-keep text-sm font-semibold">{title}</p><p className="mt-2 break-words text-xs leading-5 text-muted-foreground">{body}</p></div>)}</div>
   </figure>;
@@ -108,17 +178,14 @@ function ReleaseViz({ config }: { config: Config }) {
 
 function Evidence({ item, index }: { item: Citation; index: number }) { return <div><span id={item.id}/><CitationBlock source={item.title} citeKey={index+1} href={item.href}><p><strong>문제:</strong> {item.problem}</p><p><strong>기여:</strong> {item.contribution}</p><p><strong>전제:</strong> {item.assumptions}</p><p><strong>근거 범위:</strong> {item.scope}</p><p><strong>하지 않는 주장:</strong> {item.notClaim}</p></CitationBlock></div>; }
 
-export default function SecurityReleaseArticle({ article, detailsViz, formulaViz }: { article: ArticleKey; detailsViz?: ReactNode; formulaViz?: ReactNode }) {
+export default function SecurityReleaseArticle({ article, overviewViz, detailsViz, formulaViz, releaseViz }: { article: ArticleKey; overviewViz?: ReactNode; detailsViz?: ReactNode; formulaViz?: ReactNode; releaseViz?: ReactNode }) {
   const c=CONFIG[article];
   return <article className="space-y-14">
-    <section id="overview" className="space-y-6"><header className="space-y-3"><p className="text-sm font-semibold text-primary">{c.eyebrow}</p><h2 className="text-3xl font-bold tracking-tight">{c.title}</h2></header><p className="text-lg leading-8 text-foreground/90">{c.lead}</p><aside className="rounded-lg border border-border p-4 text-sm leading-6">{c.boundary}</aside><ReleaseViz config={c}/><ContentBoundary article={c.key}/></section>
+    <section id="overview" className="space-y-6"><header className="space-y-3"><p className="text-sm font-semibold text-primary">{c.eyebrow}</p><h2 className="text-3xl font-bold tracking-tight">{c.title}</h2></header>{overviewViz}<p className="text-lg leading-8 text-foreground/90">{c.lead}</p><aside className="rounded-lg border border-border p-4 text-sm leading-6">{c.boundary}</aside><ReleaseViz config={c}/><ContentBoundary article={c.key}/></section>
     <section id={c.firstId} className="space-y-6"><header><p className="text-sm font-semibold text-primary">01 · 경계부터</p><h2 className="mt-2 text-2xl font-bold">{c.firstTitle}</h2></header>{detailsViz}<div className="grid gap-3 md:grid-cols-2">{c.details.map(([tag,title,body])=><div key={tag} className="min-w-0 rounded-lg border border-border p-4"><p className="text-xs font-bold tracking-[.08em] text-primary">{tag}</p><p className="mt-2 font-semibold">{title}</p><p className="mt-2 break-words text-sm leading-6 text-muted-foreground">{body}</p></div>)}</div></section>
     <section id={c.secondId} className="space-y-6"><header><p className="text-sm font-semibold text-primary">02 · 계산과 증거</p><h2 className="mt-2 text-2xl font-bold">{c.secondTitle}</h2></header>{formulaViz}<ExplainedFormula question={c.question} idea={c.idea} formula={c.formula} mobileFormula={c.mobileFormula} annotatedFormula={c.annotatedFormula} operations={c.operations} terms={c.terms} assumptions={c.assumptions} interpretation={c.interpretation}/>{c.citations.map((item,index)=><Evidence key={item.id} item={item} index={index}/>)}</section>
-    <section id={c.releaseId} className="space-y-6"><header><p className="text-sm font-semibold text-primary">03 · 실패와 release gate</p><h2 className="mt-2 text-2xl font-bold">정상 demo가 아니라 오래된 증거·변조·중간 crash를 재생한다</h2></header><div className="overflow-hidden rounded-lg border border-border"><div className="grid grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] bg-muted/40 px-4 py-3 text-xs font-semibold"><span>실패 주입</span><span>기대 oracle</span></div>{c.failures.map(([fault,oracle])=><div key={fault} className="grid grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] gap-3 border-t border-border px-4 py-3 text-sm"><span className="font-medium">{fault}</span><span className="text-muted-foreground">{oracle}</span></div>)}</div><p className="leading-7">
-            Base와 candidate에 같은 input corpus·policy·clock·platform/runtime·external stub을 사용합니다. Unauthorized
-            decrypt/release와 plaintext leak을 0으로 두고 reason code·artifact digest·recovery time·p50/p99를 비교합니다.
-            실패하면 이전 binary·policy·key generation·data snapshot으로 돌아갑니다. 이미 발생한 외부 effect는 별도 receipt로
-            reconcile합니다.
+    <section id={c.releaseId} className="space-y-6"><header><p className="text-sm font-semibold text-primary">03 · 문제가 생겼을 때</p><h2 className="mt-2 text-2xl font-bold">{c.releaseTitle ?? "오래된 증거와 변조, 처리 중단을 각각 시험한다"}</h2></header>{releaseViz}<div className="overflow-hidden rounded-lg border border-border"><div className="grid grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] bg-muted/40 px-4 py-3 text-xs font-semibold"><span>시험 상황</span><span>기대하는 결과</span></div>{c.failures.map(([fault,oracle])=><div key={fault} className="grid grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] gap-3 border-t border-border px-4 py-3 text-sm"><span className="font-medium">{fault}</span><span className="text-muted-foreground">{oracle}</span></div>)}</div><p className="leading-7">
+            {c.releaseNote ?? "기존 버전과 새 버전을 같은 시험 자료와 정책, 시각, 실행 환경에서 비교한다. 외부 장치의 응답도 같은 조건으로 모사한다. 허가 없는 복호화와 자료 전달, 원문 노출은 모두 영 건이어야 한다. 판정 이유와 결과물 식별값, 복구 시간과 처리 시간의 중앙값 및 99백분위수를 비교한다. 실패하면 안전성이 확인된 실행 파일과 정책, 키 버전, 자료 사본을 기준으로 복구한다. 이미 외부에서 처리한 일은 해당 기록과 대조한다."}
           </p></section>
   </article>;
 }

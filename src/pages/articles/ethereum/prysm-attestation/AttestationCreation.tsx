@@ -3,6 +3,8 @@ import { CodeViewButton } from "@/components/code";
 import { codeRefs } from "./codeRefs";
 import DutyTimingViz from "./viz/DutyTimingViz";
 import SlashingIntervalViz from "./viz/SlashingIntervalViz";
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { SIGN_FLOW } from "./viz/sectionHeads.shorts";
 
 interface Props {
   onCodeRef: (key: string, ref: CodeRef) => void;
@@ -12,6 +14,7 @@ export default function AttestationCreation({ onCodeRef }: Props) {
   return (
     <section id="attestation-creation" className="mb-16 scroll-mt-20">
       <h2 className="text-2xl font-bold mb-6">생성 & 서명</h2>
+      <ShortExplainer spec={SIGN_FLOW} />
       <div className="prose prose-neutral dark:prose-invert max-w-none">
         <div className="not-prose flex flex-wrap gap-2 mb-4">
           <CodeViewButton
@@ -35,8 +38,7 @@ export default function AttestationCreation({ onCodeRef }: Props) {
             </p>
             <div className="space-y-1 text-sm text-foreground/80">
               <p>
-                1. <code>duties.AttesterDuty(pubKey, slot)</code> — committee
-                정보 조회 (beacon-chain RPC)
+                1. <code>duties.AttesterDuty(pubKey, slot)</code> — committee 정보 조회 (beacon-chain RPC)
               </p>
               <p>
                 2. <code>GetAttestationData(slot, committeeIndex)</code> — head
@@ -47,15 +49,14 @@ export default function AttestationCreation({ onCodeRef }: Props) {
                 <code>
                   slashingDB.CheckAttestationSafety(pubKey, signingRoot, data)
                 </code>{" "}
-                — slashing 위험 시 거부
+                — slashing 위험이 있으면 거부
               </p>
               <p>
                 4. <code>keyManager.Sign(pubKey, signingRoot)</code> — BLS 서명
                 생성
               </p>
               <p>
-                5. <code>bitfield.NewBitlist(committeeLength)</code> — 자기
-                committee 내 위치의 bit만 true
+                5. <code>bitfield.NewBitlist(committeeLength)</code> — 자기 committee 안 위치의 bit만 true
               </p>
               <p>
                 6.{" "}
@@ -93,9 +94,9 @@ export default function AttestationCreation({ onCodeRef }: Props) {
         </div>
         <p className="leading-7">
           Validator는 배정된 duty slot에{" "}
-          <strong>committee 내 자기 bit만 set</strong>해 attestation을 만든다.
-          먼저 slashing protection DB에서 서명 안전성을 확인하고 BLS 서명을 만든
-          뒤 beacon node에 제출하며, 실행 시점은 slot duration과
+          <strong>committee 안의 자기 bit만 set</strong>해 attestation을 만든다.
+          먼저 slashing protection DB에서 서명해도 안전한지 확인하고, BLS 서명을
+          만든 다음 beacon node에 제출한다. 언제 실행할지는 slot duration과
           intervals-per-slot 설정을 기준으로 계산한다.
         </p>
 
@@ -104,18 +105,18 @@ export default function AttestationCreation({ onCodeRef }: Props) {
         </h3>
         <DutyTimingViz />
         <p className="leading-7">
-          Dependent root D1에서 validator 17이 slot 352, committee 2, position
-          17 duty를 받았다고 합시다. 서명 전에 dependent root가 D2로 바뀌면 D1의
-          duty와 bit position을 폐기하고 D2에서 assignment와
-          head·source·target을 다시 구합니다. 같은 epoch라는 이유로 D1 기준 cache를
-          재사용하면 안 됩니다.
+          Dependent root(duty 배정이 기대고 있는 chain의 root) D1에서 validator
+          17이 slot 352, committee 2, position 17 duty를 받았다고 하자. 서명
+          전에 dependent root가 D2로 바뀌면 D1의 duty와 bit position을 버리고,
+          D2에서 assignment와 head·source·target을 다시 구한다. 같은 epoch라는
+          이유로 D1 기준 cache를 다시 쓰면 안 된다.
         </p>
         <p className="leading-7">
-          Expected block이 protocol due time 전에 도착하면 그때의 head를
-          관찰하고, 그렇지 않으면 due time의 현재 view로 slashing check와
-          signing intent 저장을 거쳐 한 번 서명합니다. 뒤늦게 더 좋은 head를
-          받았더라도 같은 target epoch의 conflicting attestation을 다시 서명하지
-          않습니다.
+          기다리던 block이 protocol due time(정해진 마감 시각) 전에 도착하면
+          그때의 head를 관찰한다. 그렇지 않으면 due time 시점에 보이는 view를
+          가지고 slashing check와 signing intent(서명하려는 내용) 저장을 거쳐
+          한 번 서명한다. 뒤늦게 더 좋은 head를 받았더라도 같은 target epoch의
+          conflicting attestation에 다시 서명하지는 않는다.
         </p>
 
         {/* ── Slashing protection DB ── */}
@@ -149,8 +150,7 @@ export default function AttestationCreation({ onCodeRef }: Props) {
             </p>
             <div className="space-y-1 text-sm text-foreground/80">
               <p>
-                1. <code>getAttestationHistory(pubKey)</code> — 과거 attestation
-                조회
+                1. <code>getAttestationHistory(pubKey)</code> — 과거 attestation 조회
               </p>
               <p>
                 2. <span className="font-semibold">Double-vote 체크</span> —
@@ -159,8 +159,8 @@ export default function AttestationCreation({ onCodeRef }: Props) {
               </p>
               <p>
                 3. <span className="font-semibold">Surrounded vote 체크</span> —
-                past가 현재를 감쌈 &rarr; <code>ErrSurroundedVote</code> /
-                현재가 past를 감쌈 &rarr; <code>ErrSurroundingVote</code>
+                과거 표가 현재를 감쌈 &rarr; <code>ErrSurroundedVote</code> /
+                현재가 과거 표를 감쌈 &rarr; <code>ErrSurroundingVote</code>
               </p>
               <p>
                 4. 모두 통과 &rarr; <code>nil</code> (안전)
@@ -173,12 +173,12 @@ export default function AttestationCreation({ onCodeRef }: Props) {
                 EIP-3076 Import/Export
               </p>
               <div className="space-y-1 text-sm text-foreground/80">
-                <p>JSON 포맷으로 다른 클라이언트와 migration</p>
+                <p>JSON 형식으로 다른 클라이언트에 옮김</p>
                 <p>
                   pubkey별 <code>min_source_epoch</code>,{" "}
                   <code>max_target_epoch</code> 저장
                 </p>
-                <p>client 교체 시 이 DB만 옮기면 안전</p>
+                <p>client를 바꿀 때 이 DB만 옮기면 안전</p>
               </div>
             </div>
             <div className="rounded-lg border border-border/60 bg-muted/30 p-4">
@@ -187,8 +187,7 @@ export default function AttestationCreation({ onCodeRef }: Props) {
               </p>
               <div className="space-y-1 text-sm text-foreground/80">
                 <p>
-                  slashing은 초기 penalty, 상관 패널티, 강제 exit를 포함하며
-                  금액은 상태·fork 규칙에 따라 달라짐
+                  slashing에는 초기 penalty, 상관 패널티, 강제 exit가 포함되며 금액은 상태·fork 규칙에 따라 달라짐
                 </p>
                 <p>Protection DB 손실 &rarr; validator 재시작 위험</p>
                 <p>항상 백업 유지 필수</p>
@@ -198,9 +197,9 @@ export default function AttestationCreation({ onCodeRef }: Props) {
         </div>
         <p className="leading-7">
           <strong>Slashing protection DB</strong>는 double vote와 surround
-          vote를 서명 전에 차단하는 validator의 핵심 안전장치다. EIP-3076
-          형식으로 내보내고 가져올 수 있으므로 client를 교체할 때도 기존 서명
-          이력을 이어갈 수 있다.
+          vote를 서명 전에 막는 validator의 핵심 안전장치다. EIP-3076 형식으로
+          내보내고 가져올 수 있어서, client를 바꿔도 그동안의 서명 이력이
+          이어진다.
         </p>
 
         <p className="text-sm border-l-2 border-amber-500/50 pl-3 mt-4">

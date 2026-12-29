@@ -24,7 +24,7 @@ const SCENES: readonly VoteScene[] = [
   {
     label: "반영된 상태 (가정)",
     summary: "current = next = A353",
-    note: "currentRoot는 이미 직접 balance에 반영된 root, nextRoot는 다음 Head()에서 반영할 root입니다. 이 validator의 vote는 A353에 반영돼 있어 A353의 직접 balance b_A 안에 이 validator의 이전 justified balance q_old가 들어 있습니다.",
+    note: "currentRoot는 이미 직접 balance에 반영된 root이고 nextRoot는 다음 Head()에서 반영할 root다. 이 validator의 vote는 A353에 반영돼 있으므로 A353의 직접 balance b_A 안에는 이 validator의 이전 justified balance q_old가 들어 있다.",
     current: "A353",
     next: "A353",
     nextChanged: false,
@@ -38,7 +38,7 @@ const SCENES: readonly VoteScene[] = [
   {
     label: "새 attestation",
     summary: "next ← B353 · balance 그대로",
-    note: "Target state와 signature 검증을 마친 attestation이 B353을 가리키고, target epoch가 기존 next의 epoch보다 새롭습니다. ProcessAttestation은 nextRoot와 nextSlot만 바꾸고 직접 balance는 건드리지 않습니다.",
+    note: "Target state와 signature 검증을 마친 attestation이 B353을 가리키고 target epoch도 기존 next의 epoch보다 새롭다. ProcessAttestation은 nextRoot와 nextSlot만 바꿀 뿐 직접 balance는 건드리지 않는다.",
     current: "A353",
     next: "B353",
     nextChanged: true,
@@ -52,7 +52,7 @@ const SCENES: readonly VoteScene[] = [
   {
     label: "새롭지 않은 attestation",
     summary: "next 그대로",
-    note: "첫 vote가 아니고 target epoch도 기존 next보다 새롭지 않은 attestation이 오면 nextRoot와 nextSlot을 바꾸지 않습니다. 과거 attestation을 쌓지 않고 validator마다 최신 한 쌍만 남깁니다.",
+    note: "첫 vote가 아닌데 target epoch마저 기존 next보다 새롭지 않은 attestation이 오면 nextRoot와 nextSlot은 그대로다. 과거 attestation을 쌓지 않고 validator마다 최신 한 쌍만 남기는 셈이다.",
     current: "A353",
     next: "B353",
     nextChanged: false,
@@ -66,7 +66,7 @@ const SCENES: readonly VoteScene[] = [
   {
     label: "Head(): balance 이동",
     summary: "A353 − q_old · B353 + q_new",
-    note: "Head 계산이 시작되면 updateBalances가 current와 next를 비교합니다. currentRoot A353의 직접 balance에서 이전 justified balance q_old를 빼고, nextRoot B353에 새 justified balance q_new를 더합니다. B353이 store에 있을 때만 더합니다. Subtree weight는 다음 단계에서 다시 합산합니다.",
+    note: "Head 계산이 시작되면 updateBalances가 current와 next를 비교해, currentRoot A353의 직접 balance에서 이전 justified balance q_old를 빼고 nextRoot B353에 새 justified balance q_new를 더한다. 더하는 일은 B353이 store에 있을 때만 일어나며, subtree weight는 이어서 다시 합산한다.",
     current: "A353",
     next: "B353",
     nextChanged: false,
@@ -80,7 +80,7 @@ const SCENES: readonly VoteScene[] = [
   {
     label: "current ← next",
     summary: "current = next = B353",
-    note: "반영이 끝난 next를 current로 회전합니다. 이제 current와 next가 같으므로 다음 Head()가 같은 vote를 B353에 다시 더하지 않습니다.",
+    note: "반영을 마친 next를 current로 회전한다. 이제 둘이 같으므로 다음 Head()가 같은 vote를 B353에 다시 더하지 않는다.",
     current: "B353",
     next: "B353",
     nextChanged: false,
@@ -117,8 +117,8 @@ export default function VoteRotationViz() {
   return (
     <SceneShell
       eyebrow="Latest vote"
-      title="Attestation은 next만 바꾸고, balance는 Head()에서 한 번 옮깁니다"
-      description="Validator 한 명의 vote가 A353에서 B353으로 바뀌는 경우입니다. 위 두 칸은 이 validator의 Vote 기록, 가운데는 들어온 attestation, 아래 두 칸은 node의 직접 balance입니다. q_old·q_new는 이전·현재 justified state에서 읽은 이 validator의 effective balance이며 크기는 정하지 않았습니다."
+      title="Attestation은 next만 바꾸고, balance는 Head()에서 한 번 옮긴다"
+      description="Validator 한 명의 vote가 A353에서 B353으로 바뀌는 경우다. 위 두 칸은 이 validator의 Vote 기록, 가운데는 들어온 attestation, 아래 두 칸은 node의 직접 balance다. q_old·q_new는 이전·현재 justified state에서 읽은 이 validator의 effective balance이며 크기는 정하지 않았다."
       ariaLabel="validator 한 명의 current·next vote와 두 node의 직접 balance가 바뀌는 다섯 장면"
       scenes={SCENES}
       render={(active) => {

@@ -21,7 +21,7 @@ const SCENES = [
     q: 2,
     x: { signed: ["A", "D"] } as Row,
     y: { signed: [] } as Row,
-    note: "필요한 동의가 두 개라고 정합니다. A와 D가 X(주문 승인)에 동의하면 X는 조건을 통과합니다.",
+    note: "두 표가 필요하다고 하자. A와 D가 X(주문 승인)에 동의하면 X는 조건을 통과한다.",
   },
   {
     label: "동의 2개면 확정: Y도",
@@ -29,7 +29,7 @@ const SCENES = [
     q: 2,
     x: { signed: ["A", "D"] } as Row,
     y: { signed: ["B", "D"] } as Row,
-    note: "D가 Y(같은 주문 취소)에도 동의합니다. 두 묶음이 겹치는 사람은 D 한 명뿐이라 정직한 A·B는 말을 바꾸지 않았는데도 X와 Y가 모두 통과합니다.",
+    note: "D는 Y(같은 주문 취소)에도 동의한다. 두 묶음에는 D 한 명만 겹친다. 정직한 A와 B가 말을 바꾸지 않아도 X와 Y가 둘 다 통과한다.",
   },
   {
     label: "동의 3개면 확정: X",
@@ -37,7 +37,7 @@ const SCENES = [
     q: 3,
     x: { signed: ["A", "B", "D"] } as Row,
     y: { signed: [] } as Row,
-    note: "필요한 동의를 세 개로 올립니다. A·B·D가 X에 동의해 X는 조건을 통과합니다.",
+    note: "필요한 동의를 세 표로 늘린다. A·B·D가 X에 동의해 X가 조건을 통과한다.",
   },
   {
     label: "동의 3개면 확정: Y는 막힘",
@@ -45,7 +45,7 @@ const SCENES = [
     q: 3,
     x: { signed: ["A", "B", "D"] } as Row,
     y: { signed: ["C", "D"], refused: ["B"] } as Row,
-    note: "Y가 세 표를 모으려면 B·C·D가 필요해 B와 D가 겹칩니다. B가 같은 주문·단계에서 양쪽에 동의하지 않는 규칙을 지키면 Y는 C·D 두 표에서 멈추고 두 묶음은 동시에 만들어지지 않습니다.",
+    note: "Y에 B·C·D의 세 표가 모이려면 B와 D가 양쪽에 모두 들어가야 한다. B가 같은 주문과 단계에서 양쪽에 동의하지 않는 규칙을 지키면 Y에는 C와 D의 두 표만 남는다. 두 묶음을 동시에 만들 수 없다.",
   },
 ] as const;
 
@@ -95,8 +95,8 @@ export default function QuorumOverlapViz() {
   return (
     <SceneShell
       eyebrow="동의 수와 겹침"
-      title="동의 두 개는 D 혼자 두 후보를 통과시키고, 세 개는 B를 끌어들입니다"
-      description="참여자 A·B·C·D 중 D(빨간 테두리)만 임의로 행동할 수 있습니다. 한 줄이 한 후보에 동의한 묶음이고, 보라색 칸이 두 묶음에 모두 필요한 사람(겹침)입니다. 점선 거부 칸은 규칙 때문에 서명하지 않은 자리입니다."
+      title="두 표를 요구할 때는 D만 겹치지만 세 표를 요구하면 B까지 겹친다"
+      description="A·B·C·D 중 빨간 테두리를 친 D만 임의로 행동할 수 있다. 한 줄은 한 후보에 동의한 사람들의 묶음이고 보라색 칸은 양쪽 모두에 필요한 사람이다. 점선으로 표시한 거부 칸은 규칙에 따라 서명하지 않은 자리다."
       ariaLabel="동의 2개와 3개 규칙에서 X와 Y 묶음의 겹침 비교"
       scenes={SCENES}
       render={(active) => {

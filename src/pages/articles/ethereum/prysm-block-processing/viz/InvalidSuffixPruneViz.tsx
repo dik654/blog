@@ -28,9 +28,9 @@ const STATUS: readonly Record<string, Status>[] = [
 ];
 
 const SCENES = [
-  { label: "Optimistic 후보", summary: "352 = SYNCING → optimistic", note: "Block 352는 consensus와 data availability를 통과했지만 Engine 응답이 SYNCING이라 optimistic 표시를 단 채 fork-choice에 들어갑니다. 그 위에 353·354가, 351에서 갈라진 353b가 이어졌다고 가정합니다(가정)." },
-  { label: "INVALID 응답", summary: "latestValidHash → 351 (가정)", note: "나중에 EL이 352의 payload를 INVALID로 판정하며 latestValidHash로 351 쪽을 가리켰다고 가정합니다. Prysm은 이 지점 뒤의 invalid suffix, 곧 352와 그 후손을 찾습니다." },
-  { label: "Suffix 제거", summary: "352·353·354 제거 · 353b 유지", note: "352와 영향을 받은 후손의 state·fork-choice entry를 제거합니다. 352의 후손이 아닌 353b는 이 판정과 무관하므로 optimistic 후보로 남습니다. VALID 응답이었다면 반대로 352의 optimistic 표시만 해제됩니다." },
+  { label: "Optimistic 후보", summary: "352 = SYNCING → optimistic", note: "Block 352는 consensus와 data availability를 통과했지만 Engine 응답이 SYNCING이어서 optimistic 표시를 단 채 fork-choice에 들어간다. 그 위로 353·354가 이어지고 351에서는 353b가 갈라졌다고 가정한다(가정)." },
+  { label: "INVALID 응답", summary: "latestValidHash → 351 (가정)", note: "나중에 EL이 352의 payload를 INVALID로 판정하면서 latestValidHash로 351 쪽을 가리켰다고 가정한다. Prysm은 그 지점 뒤의 invalid suffix, 곧 352와 그 후손을 찾는다." },
+  { label: "Suffix 제거", summary: "352·353·354 제거 · 353b 유지", note: "352와 영향을 받은 후손의 state·fork-choice entry를 제거한다. 353b는 352의 후손이 아니라서 이 판정과 무관하게 optimistic 후보로 남는다. 응답이 VALID였다면 반대로 352의 optimistic 표시만 풀린다." },
 ] as const;
 
 const COLOR: Record<Status, string> = { valid: OK, optimistic: ACCENT, suspect: BAD, removed: IDLE };
@@ -40,8 +40,8 @@ export default function InvalidSuffixPruneViz() {
   return (
     <SceneShell
       eyebrow="INVALID 이후"
-      title="INVALID 판정은 그 Block과 후손만 잘라 냅니다"
-      description="칸 하나가 fork-choice에 들어간 block이고, 선은 parent 관계입니다. latestValidHash는 EL이 아직 유효하다고 보는 가장 최근 조상의 payload hash입니다. 353·354·353b는 설명용 가정입니다(가정)."
+      title="INVALID 판정은 그 블록과 후손만 잘라 낸다"
+      description="칸 하나는 fork-choice에 들어간 블록이고 선은 parent 관계다. latestValidHash는 EL이 아직 유효하다고 보는 가장 최근 조상의 payload hash다. 353·354·353b는 설명용 가정이다(가정)."
       ariaLabel="optimistic block 352가 INVALID 판정 뒤 후손과 함께 제거되고 다른 branch는 남는 세 장면"
       scenes={SCENES}
       render={(active) => {

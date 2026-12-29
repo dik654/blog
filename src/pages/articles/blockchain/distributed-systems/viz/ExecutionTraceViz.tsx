@@ -14,11 +14,11 @@ const SCENES = [
 ] as const;
 
 const NOTES = [
-  "A는 잔액 10에서 3을 빼 7을 봅니다. B와 C는 아직 요청을 받지 않아 10을 봅니다.",
-  "A가 같은 식별자 w-17과 값 7을 보냅니다. B는 적용했고 C의 메시지는 아직 이동 중입니다.",
-  "C는 여전히 10을 봅니다. 이것이 오류인지는 허용한 지연과 읽기 규칙을 알아야 판단할 수 있습니다.",
-  "200ms가 지나도 A가 멈췄는지 메시지가 늦는지 알 수 없습니다. 타임아웃은 다음 경로를 고르는 신호입니다.",
-  "안전성은 서로 다른 최종값을 막는 약속이고, 진행성은 통신 회복 뒤 C도 결국 7을 결정한다는 약속입니다.",
+  "A는 잔액 10에서 3을 빼고 7을 기록한다. B와 C에는 아직 요청이 오지 않아 10이 보인다.",
+  "A가 같은 식별자 w-17과 값 7을 보낸다. B는 7을 반영했지만 C로 보낸 메시지는 아직 가는 중이다.",
+  "C에는 여전히 10이 보인다. 허용한 지연 시간과 읽기 규칙을 알아야 이것이 오류인지 판단할 수 있다.",
+  "200ms를 기다려도 A가 멈췄는지 메시지가 늦는지 알 수 없다. 대기 시간이 지나면 다음에 무엇을 할지 정한다.",
+  "안전성은 서로 다른 값을 최종 결정하지 않는다는 약속이다. 진행성을 지키면 통신이 회복된 뒤 C도 결국 7을 결정한다.",
 ] as const;
 
 const NODE_STATE = [
@@ -46,8 +46,8 @@ export default function ExecutionTraceViz() {
     <VizFrame
       eyebrow="한 요청 추적 · w-17"
       title="출금 한 건이 세 노드에서 서로 다른 현재 상태를 만드는 과정"
-      description="같은 요청을 보냈는데도 메시지 도착 순서가 달라 A·B·C가 다른 값을 봅니다. 그림을 한 장면씩 넘기며 타임아웃이 무엇을 알 수 있고 무엇을 알 수 없는지 확인합니다."
-      note="잔액과 200ms는 동작을 설명하기 위한 예시입니다. 특정 데이터베이스나 합의 프로토콜의 설정값이 아닙니다."
+      description="A와 B, C로 보낸 요청은 같아도 메시지가 도착하는 순서가 다르면 각자 보는 값이 달라진다. 장면을 넘기며 대기 시간이 끝났을 때 어디까지 알 수 있을지 생각해 보자."
+      note="잔액과 200ms는 동작을 설명하기 위해 정한 값이다. 특정 데이터베이스나 합의 프로토콜에서 쓰는 설정값과는 무관하다."
       canvasClassName="px-2 py-1.5 sm:p-5"
     >
       <div
@@ -108,15 +108,15 @@ export default function ExecutionTraceViz() {
         <div className="mt-2 grid grid-cols-3 gap-2 border-y border-border py-2 sm:mt-4 sm:gap-3 sm:py-3" aria-label="현재 장면을 해석하는 세 질문">
           <p className={`text-[10px] leading-4 sm:text-xs sm:leading-5 ${active >= 2 ? "text-foreground" : "text-muted-foreground"}`}>
             <strong className="block text-primary">시간 가정</strong>
-            메시지는 언제까지 와야 하나요?
+            메시지는 언제까지 와야 할까?
           </p>
           <p className={`text-[10px] leading-4 sm:text-xs sm:leading-5 ${active >= 3 ? "text-foreground" : "text-muted-foreground"}`}>
             <strong className="block text-primary">고장 가정</strong>
-            A는 멈췄나요, 거짓말할 수도 있나요?
+            A는 멈췄을까? 거짓말을 할 수도 있을까?
           </p>
           <p className={`text-[10px] leading-4 sm:text-xs sm:leading-5 ${active >= 4 ? "text-foreground" : "text-muted-foreground"}`}>
             <strong className="block text-primary">보장</strong>
-            충돌 방지와 최종 진행을 각각 약속하나요?
+            충돌을 막고 결국 결정을 내릴 수 있을까?
           </p>
         </div>
 

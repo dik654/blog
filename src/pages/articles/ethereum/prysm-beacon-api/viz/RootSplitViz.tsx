@@ -9,22 +9,22 @@ const SCENES = [
   {
     label: "첫 조회: data.root",
     summary: "HeadBlock A의 state_root = Sₐ",
-    note: "첫 조회 StateRoot(head)는 head block A의 header에 적힌 state_root를 읽습니다. 이 값 Sₐ가 응답의 data.root가 됩니다. 이 단계에서는 BeaconState object를 아직 읽지 않습니다.",
+    note: "첫 조회 StateRoot(head)는 head block A의 header에 적힌 state_root를 읽고, 이 값 Sₐ가 응답의 data.root가 된다. 여기까지는 BeaconState object를 아직 읽지 않는다.",
   },
   {
     label: "둘째 조회: state 안의 header",
     summary: "State(head) → HeadState",
-    note: "finalized를 계산하려고 handler는 State(head)로 BeaconState를 다시 읽습니다. 이 state 안에는 latest block header, 곧 이 state를 만든 block의 header가 field로 들어 있습니다.",
+    note: "finalized를 계산하려고 handler는 State(head)로 BeaconState를 다시 읽는다. 이 state 안에는 latest block header, 곧 이 state를 만든 block의 header가 field로 들어 있다.",
   },
   {
     label: "빈 state_root 채우기",
     summary: "비어 있으면 HashTreeRoot(state)",
-    note: "BlockRootFromState는 이 header의 state_root가 비어 있으면 현재 state의 HashTreeRoot로 채운 뒤 hash합니다. 값이 이미 있으면 채우지 않고 그대로 hash합니다.",
+    note: "BlockRootFromState는 이 header의 state_root가 비어 있으면 지금 state의 HashTreeRoot로 채운 뒤 hash한다. 값이 이미 있으면 채우지 않고 그대로 hash한다.",
   },
   {
     label: "Block root로 finality",
     summary: "hash(header) = Bₐ → IsFinalized(Bₐ)",
-    note: "Header를 hash한 값이 block root Bₐ이고, finalized는 이 Bₐ로 묻습니다. 응답의 data.root Sₐ와 finality key Bₐ는 둘 다 32-byte root지만 같은 root가 아닙니다.",
+    note: "Header를 hash한 값이 block root Bₐ이고, finalized는 이 Bₐ로 묻는다. 응답의 data.root Sₐ와 finality key Bₐ는 둘 다 32-byte root지만 같은 root가 아니다.",
   },
 ] as const;
 
@@ -53,8 +53,8 @@ export default function RootSplitViz() {
   return (
     <SceneShell
       eyebrow="두 root의 출처"
-      title="data.root와 finality key는 다른 곳에서 나옵니다"
-      description="위 줄은 첫 조회, 아래 줄은 둘째 조회입니다. A·Sₐ·Bₐ는 이 글의 설명용 이름입니다."
+      title="data.root와 finality key는 출처가 다르다"
+      description="위 줄은 첫 조회, 아래 줄은 둘째 조회다. A·Sₐ·Bₐ는 이 글의 설명용 이름이다."
       ariaLabel="data.root는 head block의 state_root에서, finalized 판정 key는 state 안 header의 hash에서 나오는 과정"
       scenes={SCENES}
       render={(active) => {

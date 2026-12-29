@@ -12,10 +12,10 @@ const PX = 34;
 const LANE_H = 24;
 
 const SCENES = [
-  { label: "순서대로", summary: "4 × 2.0 = 8.0 µs", note: "Load가 끝나야 계산하고 계산이 끝나야 다음 load를 냅니다. 그림을 읽기 쉽도록 tile을 4개만 놓았습니다(가정)." },
-  { label: "2-stage로 겹치면", summary: "4 tile = 5.6 µs", note: "Load 줄은 쉬지 않고, 계산은 자기 tile이 도착하자마자 시작합니다. 계산은 tile마다 0.4 µs 비지만 전체 시간은 load 줄의 박자로 갑니다." },
-  { label: "세 토막으로 셉니다", summary: "1.2 + 3 × 1.2 + 0.8 = 5.6 µs", note: "첫 load는 겹칠 계산이 없고 마지막 계산은 겹칠 load가 없습니다. 그 사이 T−1개 구간만 max(1.2, 0.8) = 1.2 µs로 흐릅니다." },
-  { label: "100 tile로 늘리면", summary: "200 µs → 120.8 µs", note: "같은 세 토막에 T = 100을 넣으면 1.2 + 99 × 1.2 + 0.8 = 120.8 µs입니다. 이상적인 조건의 산수이고, 시작과 끝은 숨길 수 없으며 정상 구간의 남은 병목은 load입니다." },
+  { label: "차례로 실행", summary: "4 × 2.0 = 8.0 µs", note: "읽기가 끝나야 계산하고 계산이 끝나야 다음 읽기를 요청한다. 그림에는 타일 네 개만 놓았다." },
+  { label: "두 칸으로 겹치기", summary: "4 tile = 5.6 µs", note: "쉬지 않고 읽는 동안 타일이 도착하는 대로 계산한다. 계산은 타일마다 0.4µs씩 쉬고 전체 진행 속도는 읽기가 정한다." },
+  { label: "세 구간으로 나누기", summary: "1.2 + 3 × 1.2 + 0.8 = 5.6 µs", note: "처음 읽을 때는 겹칠 계산이 없고 마지막 계산에는 겹칠 읽기가 없다. 가운데 T−1개 구간만 각각 max(1.2, 0.8) = 1.2µs가 걸린다." },
+  { label: "타일 100개로 늘리기", summary: "200 µs → 120.8 µs", note: "T 자리에 100을 넣으면 1.2 + 99 × 1.2 + 0.8 = 120.8µs다. 이상적인 조건에서도 시작과 끝은 따로 세고 중간에는 읽는 쪽이 더 오래 걸린다." },
 ] as const;
 
 function Block({ start, length, y, kind, label }: { start: number; length: number; y: number; kind: "load" | "compute"; label: string }) {
@@ -43,9 +43,9 @@ export default function PipelineGanttViz() {
   return (
     <SceneShell
       eyebrow="겹침의 시간표"
-      title="100 tile이 120.8 µs가 되는 세 토막"
-      description="가로축이 시간입니다. 점선 상자는 load, 진한 상자는 계산이고 번호는 tile 번호입니다. Load 1.2 µs와 계산 0.8 µs는 본문의 예시 값이고, 2-stage는 tile을 받는 shared memory 칸을 두 벌 둔 pipeline입니다."
-      ariaLabel="load와 계산을 순서대로 할 때와 겹칠 때의 시간표"
+      title="타일 100개에 120.8µs가 걸리는 이유"
+      description="가로축은 시간, 번호는 타일 번호다. 점선 상자는 1.2µs 걸리는 읽기이고 진한 상자는 0.8µs 걸리는 계산이다. 공유 메모리에 두 칸을 두고 번갈아 타일을 받는 예다."
+      ariaLabel="읽기와 계산을 차례로 실행하거나 겹쳐 실행할 때의 시간표"
       scenes={SCENES}
       render={(active) => (
         <svg viewBox="0 0 340 136" className="mx-auto h-auto w-full max-w-[560px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>
@@ -62,7 +62,7 @@ export default function PipelineGanttViz() {
           )}
           {(active === 1 || active === 2) && (
             <g>
-              <text x={X0 - 6} y={24} textAnchor="end" fontSize={11} fill="#64748b">load</text>
+              <text x={X0 - 6} y={24} textAnchor="end" fontSize={11} fill="#64748b">읽기</text>
               <text x={X0 - 6} y={50} textAnchor="end" fontSize={11} fill="#64748b">계산</text>
               {Array.from({ length: T }, (_, k) => (
                 <g key={k}>
@@ -101,7 +101,7 @@ export default function PipelineGanttViz() {
               <text x={X0} y={133} fontSize={11} fill="#64748b">µs</text>
             </g>
           )}
-          {active === 3 && <text x={8} y={118} fontSize={11} fill="#64748b">단위 µs · 막대 길이는 같은 축</text>}
+          {active === 3 && <text x={8} y={118} fontSize={11} fill="#64748b">단위는 µs, 가로 눈금은 같다</text>}
         </svg>
       )}
     />

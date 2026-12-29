@@ -8,8 +8,8 @@ export default function BFTTheoryArticle() {
     <>
       <Overview />
       <ByzantineModel />
-      <SafetyLiveness />
       <FaultyThreshold />
+      <SafetyLiveness />
     </>
   );
 }

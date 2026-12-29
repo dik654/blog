@@ -4,10 +4,10 @@ import VizFrame from "@/components/viz/VizFrame";
 
 const SCENES = ["두 값이 가능", "결정 직전", "다른 사건 먼저", "미결정 연장"] as const;
 const NOTES = [
-  "현재 구성 C0에서는 남은 메시지의 전달 순서에 따라 0도 1도 결정될 수 있습니다. 이런 구성을 bivalent라고 부릅니다.",
-  "메시지 e를 지금 전달하면 이후 결과가 1로만 좁혀진다고 가정합니다. e가 결정값을 고정하는 critical event입니다.",
-  "완전 비동기 모델에는 전달 시한이 없으므로 스케줄러는 e와 독립적인 다른 사건 d를 먼저 실행할 수 있습니다.",
-  "d 뒤에도 0과 1이 가능한 다음 구성 C1을 만들 수 있습니다. 이 선택을 반복해 모든 규칙을 지키면서도 결정을 끝없이 미루는 실행 하나가 존재합니다.",
+  "지금 구성 C0에서는 남은 메시지가 어떤 순서로 오느냐에 따라 0도 1도 결정할 수 있다. 두 값이 모두 가능한 구성을 bivalent라고 한다.",
+  "지금 메시지 e가 도착하면 이후 가능한 결과가 1로 좁혀진다고 하자. e가 결정값을 하나로 정하는 사건(critical event)이다.",
+  "완전 비동기 모델에는 메시지 전달 시한이 없다. 스케줄러는 e와 독립적인 다른 사건 d를 먼저 실행할 수 있다.",
+  "d가 일어난 뒤에도 0과 1이 모두 가능한 다음 구성 C1을 만들 수 있다. 이 선택을 반복하면 모든 규칙을 지켜도 결정을 끝없이 미룰 수 있는 실행이 하나 생긴다.",
 ] as const;
 
 export default function FLPViz() {
@@ -17,9 +17,9 @@ export default function FLPViz() {
   return (
     <VizFrame
       eyebrow="FLP · 한 실행"
-      title="결정값을 고정할 메시지를 늦추면 미결정 상태가 이어집니다"
-      description="FLP는 모든 실행이 멈춘다고 말하지 않습니다. 완전 비동기·결정적 합의에서 종료하지 않는 허용된 실행 하나를 만들 수 있다는 결과입니다."
-      note="그림의 e와 d는 특정 프로토콜의 패킷 이름이 아니라 증명에서 비교하는 두 사건입니다."
+      title="결정값을 하나로 좁힐 메시지를 늦추면 두 가능성이 남는다"
+      description="완전 비동기 환경에서 결정적 합의를 시도하면 끝나지 않는 허용 실행을 하나 구성할 수 있다는 것이 FLP의 결론이다. 모든 실행이 멈춘다는 뜻은 아니다."
+      note="그림의 e와 d는 증명에서 비교하는 두 사건이다. 특정 프로토콜의 패킷 이름으로 쓰지 않았다."
       canvasClassName="p-3 sm:p-5"
     >
       <div id={scenes.playbackId} data-viz-live-only tabIndex={0} role="group" aria-label="FLP의 bivalent 실행" onKeyDown={scenes.onKeyDown} className="outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
@@ -43,7 +43,7 @@ export default function FLPViz() {
             </div>
             <div className={`mt-2 border-l-2 pl-2 text-[10px] leading-4 sm:mt-3 sm:pl-3 sm:text-xs sm:leading-5 ${active >= 2 ? "border-primary text-foreground" : "border-border text-muted-foreground"}`}>
               <strong className="block">d · 독립적인 다른 사건</strong>
-              {active >= 2 ? "e보다 먼저 실행되어 다음 미결정 구성을 만듭니다." : "아직 실행하지 않았습니다."}
+              {active >= 2 ? "e에 앞서 일어나 다음 미결정 구성을 만든다." : "아직 일어나지 않았다."}
             </div>
           </div>
 

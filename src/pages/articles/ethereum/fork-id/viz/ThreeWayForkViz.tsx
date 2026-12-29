@@ -28,21 +28,21 @@ const SCENES = [
     summary: "A (H₅, 10) = B (H₅, 10)",
     head: 9,
     tuples: { A: "(H₅, 10)", B: "(H₅, 10)", C: "(H₅, 0)" },
-    note: "세 노드 모두 fork 5까지 같은 이력을 지나 hash는 H₅입니다. A와 B는 block 10에서 서로 다른 규칙을 적용할 예정이지만 FORK_NEXT에는 숫자 10만 들어가므로 두 tuple이 똑같습니다. C만 next 0으로 다르지만 hash가 같고 fork 10은 아직 오지 않았으므로, 지금은 서로 거절하지 않습니다.",
+    note: "세 노드 모두 5까지 같은 이력을 거쳐 검사값이 H₅다. A와 B는 블록 10에서 서로 다른 규칙을 쓸 예정이지만 FORK_NEXT에는 둘 다 10만 적는다. C의 다음 번호는 0이다. 아직 10이 오지 않았고 검사값이 같으므로 세 노드 모두 연결을 유지한다.",
   },
   {
     label: "갈라진 뒤 · head 12",
     summary: "A (H₁₀, 0) = B (H₁₀, 0)",
     head: 12,
     tuples: { A: "(H₁₀, 0)", B: "(H₁₀, 0)", C: "(H₅, 0)" },
-    note: "A와 B는 모두 CRC32(H₅ ∥ BE₈(10))을 계산해 같은 H₁₀을 얻습니다. 규칙 이름은 계산에 들어가지 않으므로 이미 다른 블록을 만들고 있어도 Fork ID는 같습니다.",
+    note: "A와 B 모두 CRC32(H₅ ∥ BE₈(10))으로 같은 H₁₀을 얻는다. 규칙 이름은 계산에 쓰지 않는다. 이미 서로 다른 블록을 만들고 있어도 Fork ID는 같다.",
   },
   {
-    label: "Fork ID가 거르는 쌍과 못 거르는 쌍",
+    label: "Fork ID가 구별하는 쌍과 놓치는 쌍",
     summary: "A↔C 거절 · A↔B 통과",
     head: 12,
     tuples: { A: "(H₁₀, 0)", B: "(H₁₀, 0)", C: "(H₅, 0)" },
-    note: "A가 C의 (H₅, 0)을 받으면 H₅는 과거 값이지만 다음 fork 10과 next 0이 맞지 않아 거절합니다. 숫자가 다른 경우는 이렇게 걸러지지만, 같은 숫자 10을 쓴 A와 B는 구분하지 못합니다. 그래서 peer identity나 추가 식별을 따로 다뤄야 합니다.",
+    note: "A가 C의 (H₅, 0)을 받는다. H₅는 과거 값과 맞지만 다음 번호가 10과 0으로 다르므로 연결을 거절한다. 같은 번호 10을 쓴 A와 B를 구별하려면 노드나 네트워크를 식별할 다른 정보가 필요하다.",
   },
 ] as const;
 
@@ -50,8 +50,8 @@ export default function ThreeWayForkViz() {
   return (
     <SceneShell
       eyebrow="EIP-2124의 한계"
-      title="같은 block 10에서 다른 규칙을 골라도 Fork ID는 같습니다"
-      description="3-way fork는 한 지점에서 체인이 세 갈래로 나뉘는 경우입니다. 공통 fork 5 뒤 block 10에서 A와 B가 서로 다른 규칙을 택하고, C는 10을 schedule에 넣지 않았다고 가정합니다. H₅·H₁₀은 fork 5·10까지 CRC32를 누산한 기호입니다."
+      title="같은 블록 10에서 다른 규칙을 골라도 Fork ID는 같다"
+      description="3-way fork는 한 지점에서 체인이 세 갈래로 나뉘는 경우다. 공통 변경 지점 5를 지나 블록 10에서 A와 B가 서로 다른 규칙을 쓰고 C는 10을 일정에서 뺐다고 가정한다. H₅와 H₁₀은 각각 5와 10까지 반영한 CRC32다."
       ariaLabel="같은 fork 숫자에서 갈라진 두 체인의 Fork ID가 같아지는 세 장면"
       scenes={SCENES}
       render={(active) => {
@@ -113,12 +113,12 @@ export default function ThreeWayForkViz() {
                 const same = branch.key !== "C";
                 return (
                   <div key={branch.key} className="min-w-0 bg-background px-2 py-2 sm:px-3">
-                    <div className="text-[10px] font-semibold text-muted-foreground sm:text-[11px]">
+                    <div className="text-xs font-semibold text-muted-foreground sm:text-[11px]">
                       {branch.key} · {branch.label}
                     </div>
                     <div className="mt-1 font-mono text-xs font-bold sm:text-sm">{scene.tuples[branch.key]}</div>
                     <div
-                      className={`mt-1 break-keep text-[10px] leading-4 sm:text-[11px] ${
+                      className={`mt-1 break-keep text-xs leading-4 sm:text-[11px] ${
                         pairView
                           ? same
                             ? "font-semibold text-amber-700 dark:text-amber-400"
@@ -134,7 +134,7 @@ export default function ThreeWayForkViz() {
                           ? "A·B 값이 같음"
                           : scene.head < SPLIT
                             ? "next만 다름 · 아직 통과"
-                            : "hash가 다름"}
+                            : "검사값이 다름"}
                     </div>
                   </div>
                 );

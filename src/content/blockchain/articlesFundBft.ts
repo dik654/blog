@@ -6,11 +6,11 @@ export const fundamentalsArticles: Article[] = [
     title: "분산 시스템 이론",
     subcategory: "fundamentals",
     sections: [
-      { id: "overview", title: "1. 보장은 가정과 함께 읽습니다" },
-      { id: "flp", title: "2. FLP는 끝나지 않는 실행 하나를 보입니다" },
-      { id: "cap", title: "3. CAP는 분할 중 두 약속의 충돌을 보입니다" },
-      { id: "bft-theory", title: "4. 비잔틴 장애는 서로 다른 거짓말까지 허용합니다" },
-      { id: "consensus-class", title: "5. 부분 동기는 진행할 수 있는 구간을 가정합니다" },
+      { id: "overview", title: "1. 출금 요청 한 건이 세 컴퓨터에 다르게 보이는 이유" },
+      { id: "flp", title: "2. FLP에 따르면 끝나지 않는 실행이 하나는 있다" },
+      { id: "cap", title: "3. CAP는 통신이 끊겼을 때 두 약속이 충돌하는 이유를 설명한다" },
+      { id: "bft-theory", title: "4. 한 노드가 상대마다 다른 값을 보낼 수도 있다" },
+      { id: "consensus-class", title: "5. 통신이 안정된 뒤에는 얼마나 기다려야 할까?" },
     ],
     component: () => import("@/pages/articles/blockchain/distributed-systems"),
   },
@@ -67,10 +67,10 @@ export const fundamentalsArticles: Article[] = [
     title: "상태 머신 복제 (SMR) 이론",
     subcategory: "fundamentals",
     sections: [
-      { id: "overview", title: "상태 머신 복제" },
-      { id: "total-order", title: "전체 순서 브로드캐스트" },
-      { id: "log-replication", title: "로그 복제: Raft 기초" },
-      { id: "paxos", title: "Paxos 프로토콜" },
+      { id: "overview", title: "세 복제본이 잔액을 똑같이 계산하려면" },
+      { id: "total-order", title: "명령이 도착한 차례와 실행을 위해 넘기는 차례" },
+      { id: "log-replication", title: "Raft는 로그의 앞부분과 리더의 임기를 함께 확인한다" },
+      { id: "paxos", title: "Paxos의 새 제안은 언제 이전 값을 이어받을까?" },
     ],
     component: () => import("@/pages/articles/blockchain/smr-theory"),
   },
@@ -137,105 +137,105 @@ export const bftArticles: Article[] = [
     sections: [
   {
     "id": "overview",
-    "title": "1. 같은 사람이 양쪽에 다른 답을 보내도 기록은 하나여야 합니다"
+    "title": "1. 한 주문을 두고 승인과 취소가 함께 확정되면 어떻게 될까?"
   },
   {
     "id": "black-box",
-    "title": "2. 제안을 받고, 서명을 확인하고, 충분한 동의를 모읍니다"
+    "title": "2. 제안에 동의한 사람을 어떻게 셀까?"
   },
   {
     "id": "case",
-    "title": "3. 네 명 중 한 명은 두 후보에 모두 동의할 수 있습니다"
+    "title": "3. 네 명 중 한 명이 양쪽에 모두 동의한다"
   },
   {
     "id": "parts",
-    "title": "4. 서명에는 사람뿐 아니라 주문과 단계가 함께 들어갑니다"
+    "title": "4. 누가 어느 주문의 어떤 단계에 서명했을까?"
   },
   {
     "id": "why-parts",
-    "title": "5. 기다리는 시간이 끝났다는 사실은 새 결정을 허용하는 증거가 아닙니다"
+    "title": "5. 기다리는 시간이 끝났다면 바로 새 결정을 내려도 될까?"
   },
   {
     "id": "names",
-    "title": "6. 비잔틴 장애 허용은 임의 행동의 범위를 먼저 정합니다"
+    "title": "6. 비잔틴 장애를 어디까지 허용할까?"
   },
   {
     "id": "byzantine-model",
-    "title": "7. 주문 7의 표를 발신자와 대상에 맞춰 셉니다"
+    "title": "7. 주문 7의 어느 후보에 보낸 표인지 확인한다"
   },
   {
     "id": "faulty-threshold",
-    "title": "8. 두 묶음의 겹침에 정직한 사람이 남아야 합니다"
+    "title": "8. 두 묶음에 공통으로 속한 사람 중 적어도 한 명은 정직해야 한다"
   },
   {
     "id": "timing-source",
-    "title": "9. 통신이 늦어져도 안전성 조건은 지워지지 않습니다"
+    "title": "9. 통신이 끊겨도 안전 조건은 그대로다"
   },
   {
     "id": "safety-liveness",
-    "title": "10. 대표를 바꿀 때도 이전 결정 근거를 이어받습니다"
+    "title": "10. 새 대표는 이전 대표에게서 무엇을 이어받을까?"
   }
 ],
     component: () => import("@/pages/articles/blockchain/bft-theory"),
   },
   {
     slug: "pbft-deep",
-    title: "복제본 하나가 거짓말해도 PBFT는 어떻게 같은 결과를 만들까요?",
+    title: "복제본 하나가 거짓말해도 PBFT는 어떻게 같은 결과를 만들까?",
     subcategory: "bft-consensus",
     sections: [
-      { id: "overview", title: "요청 한 건의 전체 흐름" },
-      { id: "normal-case", title: "Prepared와 committed-local" },
-      { id: "view-recovery", title: "주 노드 교체와 기록 정리" },
-      { id: "release", title: "사용자가 결과를 받아들이는 때" },
+      { id: "overview", title: "복제본 하나가 거짓말해도 나머지는 같은 차례로 처리할 수 있을까?" },
+      { id: "normal-case", title: "준비 표와 확정 표는 무엇을 각각 증명할까?" },
+      { id: "view-recovery", title: "새 주 노드는 이전 증거를 보고 순번표를 다시 만든다" },
+      { id: "release", title: "복제본이 실행 조건을 갖추면 고객도 성공으로 볼 수 있을까?" },
     ],
     component: () => import("@/pages/articles/blockchain/pbft-deep"),
   },
   {
     slug: "tendermint-bft",
-    title: "제안자가 바뀌어도 Tendermint는 어떻게 블록 하나만 결정할까요?",
+    title: "제안자가 바뀌어도 Tendermint는 어떻게 블록 하나만 결정할까?",
     subcategory: "bft-consensus",
     sections: [
-      { id: "overview", title: "블록 한 칸을 정하는 흐름" },
-      { id: "protocol", title: "두 번의 투표와 nil" },
-      { id: "locking", title: "라운드를 건너는 잠금" },
-      { id: "comparison", title: "느린 네트워크와 운영 경계" },
+      { id: "overview", title: "제안자가 바뀌어도 어떻게 한 블록만 결정할까?" },
+      { id: "protocol", title: "nil은 “지금은 특정 블록을 지지하지 않는다”는 표다" },
+      { id: "locking", title: "새 제안만 보고 잠금을 버리면 결정이 둘로 갈릴 수 있다" },
+      { id: "comparison", title: "충돌은 막더라도 투표가 멈출 수 있다" },
     ],
     component: () => import("@/pages/articles/blockchain/tendermint-bft"),
   },
   {
     slug: "hotstuff-deep",
-    title: "HotStuff는 QC 사슬로 어떻게 안전하게 주 노드를 바꿀까요?",
+    title: "HotStuff는 QC 사슬로 어떻게 안전하게 주 노드를 바꿀까?",
     subcategory: "bft-consensus",
     sections: [
-      { id: "overview", title: "송금 한 건이 확정되는 흐름" },
-      { id: "qc-chain", title: "안전한 투표와 QC 사슬" },
-      { id: "pacemaker", title: "주 노드 교체와 진행" },
-      { id: "release", title: "재시작과 검증" },
+      { id: "overview", title: "주 노드가 자주 바뀌어도 이전 합의를 간단히 이어받을 수 있을까?" },
+      { id: "qc-chain", title: "잠금은 투표할 수 있는 가지를 제한한다" },
+      { id: "pacemaker", title: "주 노드를 바꿔도 안전하게 투표하는 규칙은 그대로다" },
+      { id: "release", title: "QC를 복구해도 블록 본문과 실행 상태는 따로 확인한다" },
     ],
     component: () => import("@/pages/articles/blockchain/hotstuff-deep"),
   },
   {
     slug: "hotstuff2",
-    title: "HotStuff-2는 두 단계로 줄이고도 어떻게 안전하게 진행할까요?",
+    title: "HotStuff-2는 합의를 두 단계로 줄이고도 어떻게 안전하게 진행할까?",
     subcategory: "bft-consensus",
     sections: [
-      { id: "overview", title: "송금 한 건의 빠른 경로" },
-      { id: "two-phase", title: "두 번의 정족수 확인" },
-      { id: "view-sync", title: "빠른 진입과 느린 진입" },
-      { id: "release", title: "비용과 확인 경계" },
+      { id: "overview", title: "합의 단계를 줄여도 뷰마다 Δ를 기다려야 할까?" },
+      { id: "two-phase", title: "첫 인증서로는 블록을 확인하고 이중 인증서로는 첫 인증서를 확인한다" },
+      { id: "view-sync", title: "직전 뷰의 증거가 없으면 표를 세고도 더 기다린다" },
+      { id: "release", title: "두 경로의 비용을 따로 재고 마지막에 블록 실행을 확인한다" },
     ],
     component: () => import("@/pages/articles/blockchain/hotstuff2"),
   },
   {
     slug: "jolteon-ditto",
-    title: "Jolteon·Ditto는 멈춘 합의를 어떻게 비동기 경로로 전환할까요?",
+    title: "Jolteon과 Ditto는 멈춘 합의를 어떻게 비동기 경로로 전환할까?",
     subcategory: "bft-consensus",
     sections: [
-      { id: "overview", title: "두 경로의 전체 흐름" },
-      { id: "jolteon-path", title: "Jolteon 정상 경로" },
-      { id: "timeout-path", title: "Jolteon 장애 경로" },
-      { id: "ditto-fallback", title: "Ditto 비동기 경로" },
-      { id: "release", title: "논문과 구현의 경계" },
+      { id: "overview", title: "주 노드가 멈추거나 통신 지연이 길어지면 어떻게 합의를 이어갈까?" },
+      { id: "jolteon-path", title: "인증된 두 블록이 연속 라운드에서 부모와 자식으로 이어져야 한다" },
+      { id: "timeout-path", title: "시간 초과 인증서는 다음 제안에서 고를 수 있는 부모의 하한을 정한다" },
+      { id: "ditto-fallback", title: "Ditto는 잠금 상태를 검증한 후보만 MVBA에 넘긴다" },
+      { id: "release", title: "논문에서 설명한 절차를 제품 코드에서 어디까지 확인할 수 있을까?" },
     ],
     component: () => import("@/pages/articles/blockchain/jolteon-ditto"),
   },

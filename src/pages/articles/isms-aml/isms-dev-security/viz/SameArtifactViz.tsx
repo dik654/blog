@@ -28,8 +28,8 @@ const ONE_BUILD: readonly Env[] = [
 const SCENES: readonly Scene[] = [
   {
     label: "환경마다 다시 빌드",
-    summary: "검사한 X ≠ 배포한 Y",
-    note: "Staging에서 빌드한 artifact X를 검사한 뒤 production에서 다시 빌드하면 production이 실행하는 것은 검사하지 않은 다른 artifact Y가 됩니다. Test·scan을 통과한 것과 배포한 것이 일치한다고 말할 수 없습니다.",
+    summary: "검사한 파일은 X, 배포한 파일은 Y",
+    note: "시험 환경에서 만든 X를 확인한 뒤 운영 환경에서 다시 만든 파일의 식별값은 Y였다. 입력과 빌드 환경이 달라지면 시험에서 확인하지 못한 차이가 생길 수 있다.",
     builds: 2,
     envs: [
       { name: "Staging", digest: "X", tested: true, config: "staging config·secret" },
@@ -42,19 +42,19 @@ const SCENES: readonly Scene[] = [
   },
   {
     label: "한 번 빌드",
-    summary: "입력 → digest X + SBOM",
-    note: "Build는 source commit, lockfile, build image, toolchain과 test·scan receipt를 입력으로 immutable artifact 하나를 만들고 그 digest(내용에서 계산한 고유 식별값)와 SBOM(들어간 구성요소 목록)을 남깁니다.",
+    summary: "파일 식별값 X와 구성 명세",
+    note: "원본 코드의 커밋 번호와 의존성 잠금 파일, 빌드 이미지, 도구 버전을 기록한다. 그 파일의 식별값과 구성 명세(SBOM)를 시험 결과에 연결한다.",
     builds: 1,
     envs: [],
-    verdict: "artifact X 하나와 그 provenance",
+    verdict: "파일 X와 생성 과정",
     bad: false,
     showInputs: true,
     showPrincipal: false,
   },
   {
-    label: "같은 X를 승격",
-    summary: "환경마다 바뀌는 것은 설정뿐",
-    note: "Staging·canary·production은 모두 같은 digest X를 실행합니다. 환경마다 달라지는 것은 environment-specific configuration과 secret이며, artifact는 다시 만들지 않습니다.",
+    label: "시험한 X를 그대로 옮긴다",
+    summary: "환경별 설정과 비밀 정보만 다르게 둔다",
+    note: "시험 환경과 일부에 적용한 단계, 전체 배포에서 식별값이 모두 X인 파일을 쓴다. 설정과 비밀 정보는 각 환경에 맞게 별도로 공급한다.",
     builds: 1,
     envs: ONE_BUILD,
     verdict: "검사한 X = 배포한 X",
@@ -64,8 +64,8 @@ const SCENES: readonly Scene[] = [
   },
   {
     label: "배포 권한 분리",
-    summary: "deploy principal ≠ source author",
-    note: "X를 환경에 올리는 deploy principal(배포를 실행하는 계정)의 권한을 code를 쓴 source author와 분리합니다.",
+    summary: "코드 작성자와 배포 계정",
+    note: "X를 만든 사람과 X를 배포하는 계정의 권한을 구별한다. 누가 어떤 파일을 배포했는지 기록으로 확인한다.",
     builds: 1,
     envs: ONE_BUILD,
     verdict: "작성 권한과 배포 권한이 다른 주체",
@@ -93,10 +93,10 @@ function Artifact({ digest, tested }: { digest: string; tested: boolean }) {
 export default function SameArtifactViz() {
   return (
     <SceneShell
-      eyebrow="Artifact provenance"
-      title="환경마다 다시 빌드하면 검사한 것과 배포한 것이 달라집니다"
-      description="파란 테두리는 test·scan을 통과한 artifact, 빨간 테두리는 검사하지 않은 artifact입니다. digest 이름 X·Y는 설명용 표시입니다(가정)."
-      ariaLabel="환경별 재빌드와 같은 artifact 승격 비교"
+      eyebrow="파일의 출처"
+      title="검사한 X를 배포했는지 식별값을 맞춰 본다"
+      description="파란 테두리는 시험과 검사를 통과한 파일이고 빨간 테두리는 검사하지 않은 파일이다. X와 Y는 파일 내용에서 계산한 식별값을 줄여 쓴 것이다."
+      ariaLabel="환경마다 파일을 다시 만드는 경우와 같은 파일을 옮기는 경우의 비교"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];

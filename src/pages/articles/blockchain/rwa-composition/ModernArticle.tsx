@@ -1,3 +1,5 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { SECTION_1, SECTION_5 } from "./viz/sectionHeads.shorts";
 import { CitationBlock } from "@/components/ui/citation";
 import FlowRail from "../../world-systems/FlowRail";
 import SourceApplication from "../../world-systems/SourceApplication";
@@ -11,53 +13,91 @@ import BuidlNestViz from "./viz/BuidlNestViz";
 import ExitRoutesViz from "./viz/ExitRoutesViz";
 import FailureChainViz from "./viz/FailureChainViz";
 export default function ModernRwaCompositionArticle() { return <article className="space-y-14">
-<section id="overview" data-teach-level="S" className="scroll-mt-20 space-y-5"><h2 className="text-2xl font-bold">1. 화면의 토큰 잔액이 실제 자산의 어떤 권리를 뜻하는가</h2>
-<p>국채나 펀드 지분을 토큰으로 옮기면 지갑에서 전달하고 계약에 연결하기 쉬워집니다. 하지만 돈을 받을 권리는 발행 조건과 등록부, 자산을 맡은 기관, 지급 절차로 정해집니다. 체인의 잔액이 바뀐 뒤 은행 계좌에 현금이 들어올 때까지 어떤 절차가 남는지 확인해야 합니다.</p><p>이 글은 작은 가상 펀드를 먼저 계산한 뒤 BlackRock의 BUIDL을 실제 기관 사례로 비교합니다. 계산용 가격 1.02와 실제 BUIDL이 목표로 하는 1달러는 서로 다른 사례 조건입니다. 확인일은 2026-10-04이며 과거 출시 조건을 모든 현재 지분 종류의 조건으로 확대하지 않습니다.</p>
-<p data-stage-bridge="overview" className="text-sm text-muted-foreground">토큰과 지급 권리를 함께 보려면 돈과 기록을 맡는 역할부터 나눠야 합니다.</p>
+<section id="overview" data-teach-level="S" className="scroll-mt-20 space-y-5">
+<h2 className="text-2xl font-bold">1. 지갑에 표시된 토큰은 어떤 권리를 나타낼까?</h2>
+<ShortExplainer spec={SECTION_1} />
+<p>지갑에 든 펀드 지분을 다른 사람에게 보냈다. 은행 계좌로 현금을 받으려면 무엇이 더 필요할까? 국채나 펀드 지분을 토큰으로 표시하면 지갑 사이에 보내거나 스마트 계약에 연결하기 쉽다. 돈을 청구할 권리는 발행 조건과 등록부, 자산을 맡은 기관과 지급 절차에 달려 있다.</p>
+<p>작은 가상 펀드의 지분 가치를 계산한 뒤 블랙록(BlackRock)의 BUIDL과 비교해 보자. 가상 펀드의 평가액은 개당 1.02달러다. BUIDL은 출시 당시 1달러를 목표로 삼았다. 원고에서 자료를 확인한 날은 2026-10-04다. 출시 조건이 지금 모든 종류의 지분에 똑같이 적용된다고 볼 수 없다.</p>
+<p data-stage-bridge="overview" className="text-sm text-muted-foreground">발행 조건을 읽을 때는 자산을 맡은 곳과 내 이름을 기록하는 곳부터 구분하자.</p>
 </section>
-<section id="black-box" data-teach-level="B" className="scroll-mt-20 space-y-5"><h2 className="text-2xl font-bold">2. 자산을 운용하는 곳과 보유자를 기록하는 곳</h2>
-<FlowRail title="기관 자산의 권리와 지급을 연결하는 역할" steps={[{actor:"자산 운용·보관",movement:"현금과 증권을 투자하고 보관합니다.",receives:"평가한 순자산"},{actor:"발행·등록",movement:"보유 자격과 지분 수를 기록합니다.",receives:"이전 가능한 권리"},{actor:"매매·상환",movement:"양도하거나 조건에 따라 회수합니다.",receives:"대금 또는 은행 입금"}]} /><p>운용사는 무엇을 살지 결정하고 수탁자는 정한 자산을 보관합니다. 명의개서 기관은 누가 지분을 보유하는지 기록합니다. 거래 상대방은 지분을 사는 사람이며 항상 펀드 자체와 같지는 않습니다. 각 역할을 합쳐 “블록체인이 보장한다”고 적으면 실패 지점을 찾기 어렵습니다.</p>
-<p data-stage-bridge="black-box" className="text-sm text-muted-foreground">역할을 나눴으니 작은 장부의 자산과 발행 수를 계산합니다.</p>
+<section id="black-box" data-teach-level="B" className="scroll-mt-20 space-y-5">
+<h2 className="text-2xl font-bold">2. 자산 운용과 보관, 지분 등록은 누가 맡을까?</h2>
+<FlowRail title="기관 자산의 권리와 지급을 연결하는 역할" steps={[{actor:"자산 운용·보관",movement:"운용사가 투자할 자산을 정하고 수탁자가 현금과 증권을 맡는다.",receives:"평가한 순자산"},{actor:"발행·등록",movement:"보유 자격을 확인하고 지분 수를 기록한다.",receives:"이전 가능한 권리"},{actor:"매매·상환",movement:"다른 사람에게 팔거나 조건을 갖춰 환매한다.",receives:"대금 또는 은행 입금"}]} />
+<p>운용사가 투자할 자산을 정하면 수탁자가 그 자산을 보관한다. 명의개서 기관은 누가 지분을 보유하는지 기록하는 곳이다. 내 지분을 사는 상대방은 펀드와 별개의 투자자일 수 있다. 이 역할을 모두 블록체인이 보장한다고 설명하면 돈이나 기록이 어느 단계에서 멈췄는지 찾기 어렵다.</p>
+<p data-stage-bridge="black-box" className="text-sm text-muted-foreground">자산 장부와 지분 장부를 받았다면 한 지분의 가치를 어떻게 계산할까?</p>
 </section>
-<section id="case" data-teach-level="0" className="scroll-mt-20 space-y-5"><h2 className="text-2xl font-bold">3. 순자산 102를 100개로 나누면 개당 1.02다</h2>
+<section id="case" data-teach-level="0" className="scroll-mt-20 space-y-5">
+<h2 className="text-2xl font-bold">3. 순자산 102를 지분 100개로 나누면 개당 1.02다</h2>
 <NavUnitsViz />
-<p>모든 금액을 달러로 두고, 자산 평가액 105에서 지급할 비용·부채 3을 빼면 순자산 102입니다. 발행 지분 100개로 나누면 개당 1.02입니다. 보유자 A의 10개는 같은 평가 기준으로 10.20이며,100개 전부를 담보로 보는 대출자가 20%를 할인하면 102×0.8=81.60입니다. 모두 설명용 가정입니다.</p><p>81.60은 담보를 평가한 금액입니다. 실제 대출 한도와 같으려면 추가 담보비율·집중도 제한 등 다른 조건이 없다는 가정이 필요합니다. 10.20도 지금 즉시 그 가격으로 팔 수 있다는 약속이 아닙니다. 평가 기준 시각과 실제 거래 상대방이 필요합니다.</p>
-<p data-stage-bridge="case" className="text-sm text-muted-foreground">계산 결과를 자산 장부와 토큰 장부의 두 줄로 그려 봅니다.</p>
+<p>가상 펀드의 금액 단위는 달러다. 자산 평가액 105에서 지급할 비용과 부채 3을 빼면 순자산은 102다. 이를 발행한 지분 100개로 나누면 개당 1.02가 된다. 같은 시각에 보유자 A의 지분 10개를 평가한 금액은 10.20이다. 별도로 대출 기관이 100개 전부를 담보로 보고 20% 할인하면 담보 평가액은 102×0.8=81.60이다.</p>
+<p>실제로 81.60까지 빌릴 수 있을까? 추가 담보 비율이나 집중도 제한 같은 조건이 없다고 가정해야 담보 평가액을 대출 한도로 볼 수 있다. A의 평가액 10.20도 그 가격에 바로 팔 수 있다는 약속은 아니다. 언제 평가한 금액인지, 실제로 사겠다는 상대방이 있는지 확인해야 한다.</p>
+<p data-stage-bridge="case" className="text-sm text-muted-foreground">먼저 순자산과 발행 지분 수를 같은 시점에 맞춰 보자.</p>
 </section>
-<section id="picture" data-teach-level="1" className="scroll-mt-20 space-y-5"><h2 className="text-2xl font-bold">4. 105−3의 자산 장부와 100개의 권리 장부를 맞춘다</h2>
-<div className="grid gap-4 md:grid-cols-2"><div className="rounded-xl border p-5"><h3 className="font-bold">기초 자산 장부</h3><p className="mt-3">자산 105 − 부채·비용 3 = 순자산 102</p><p className="mt-2 text-sm">수탁 명세·가격·미지급 비용·평가 시각을 확인합니다.</p></div><div className="rounded-xl border p-5"><h3 className="font-bold">보유 권리 장부</h3><p className="mt-3">발행 100 × 개당 1.02 = 순자산 102</p><p className="mt-2 text-sm">발행·소각·등록 보유자와 토큰 공급량을 맞춥니다.</p></div></div><LedgerMismatchViz />
-<p>두 장부가 같은 시각을 가리켜야 합니다. 신규 입금만 반영하고 발행할 지분을 빠뜨리거나, 소각만 반영하고 상환할 현금을 빼지 않으면 개당 가치가 일시적으로 부풀어 보입니다. A의 10개 이전도 어느 등록부를 언제 갱신하는지 연결해야 합니다.</p>
-<p data-stage-bridge="picture" className="text-sm text-muted-foreground">두 장부의 합계가 같아야 하는 이유가 보였습니다. 체인 잔액만 읽을 때 놓치는 일을 살펴봅니다.</p>
+<section id="picture" data-teach-level="1" className="scroll-mt-20 space-y-5">
+<h2 className="text-2xl font-bold">4. 자산 장부의 105−3과 지분 장부의 100개를 맞추는 법</h2>
+<LedgerMismatchViz />
+<div className="grid gap-4 md:grid-cols-2"><div className="rounded-xl border p-5"><h3 className="font-bold">기초 자산 장부</h3>
+<p className="mt-3">자산 105 − 부채·비용 3 = 순자산 102</p>
+<p className="mt-2 text-sm">수탁 명세와 가격, 아직 지급하지 않은 비용과 평가 시각을 확인한다.</p></div><div className="rounded-xl border p-5"><h3 className="font-bold">보유 권리 장부</h3>
+<p className="mt-3">발행 100개 × 개당 1.02 = 순자산 102</p>
+<p className="mt-2 text-sm">발행과 소각 내역, 등록된 보유자별 수량을 토큰 공급량과 대조한다.</p></div></div>
+
+<p>새로 받은 돈만 자산에 더하고 발행할 지분을 빠뜨리면 개당 가치가 실제보다 높게 나온다. 지분을 소각하고 상환할 현금을 자산에서 빼지 않아도 같은 문제가 생긴다. A가 10개를 옮겼다면 어느 등록부에 언제 반영했는지도 확인해야 한다.</p>
+<p data-stage-bridge="picture" className="text-sm text-muted-foreground">두 장부의 시점을 맞춘 뒤에도 남는 질문이 있다. 장부 가격에 매수할 사람이 지금 있을까?</p>
 </section>
-<section id="need" data-teach-level="2" className="scroll-mt-20 space-y-5"><h2 className="text-2xl font-bold">5. 24시간 옮길 수 있어도 24시간 같은 가격으로 팔리지는 않는다</h2>
-<p>A가 주말에 10개를 보내는 것은 계약이 허용하면 가능합니다. 그러나 자산 시장이 닫혔거나 환매 창구가 쉬면 10.20에 현금을 회수할 경로가 바로 열리지 않을 수 있습니다. 시세를 내는 상대방은 이 지연과 가격 위험을 견적에 반영합니다.</p><p>보유 자격이 필요한 지분은 받는 주소나 담보 계약도 자격 조건을 만족해야 합니다. 계약이 transfer를 지원한다는 사실만으로 그 권리를 누구나 합법적으로 취득하거나 다른 프로토콜에서 담보로 쓸 수 있다고 판단하지 않습니다. 정지·동결·오발행 정정 권한도 권리의 조건에 포함됩니다.</p>
-<p data-stage-bridge="need" className="text-sm text-muted-foreground">이전·평가·회수를 구분했으니 관련 용어를 사례에 붙입니다.</p>
+<section id="need" data-teach-level="2" className="scroll-mt-20 space-y-5">
+<h2 className="text-2xl font-bold">5. 24시간 옮길 수 있는 지분도 24시간 같은 가격에 팔기는 어렵다</h2>
+<ShortExplainer spec={SECTION_5} />
+<p>계약이 허용하면 A는 주말에도 지분 10개를 보낼 수 있다. 하지만 자산 시장이 닫혔거나 환매 창구가 쉬는 동안에는 10.20을 현금으로 받기 어려울 수 있다. 거래 상대방은 예상하는 지연과 가격 변동 위험을 견적에 반영한다.</p>
+<p>보유 자격이 필요한 지분은 받는 주소나 담보 계약도 조건을 충족해야 한다. 계약에 이전 기능(transfer)이 있어도 누구나 합법적으로 취득하거나 다른 프로토콜에 담보로 맡길 수 있는 것은 아니다. 이전을 중지하고 주소를 동결하거나 잘못된 발행을 정정할 권한도 살펴야 한다.</p>
+<p data-stage-bridge="need" className="text-sm text-muted-foreground">가격을 정하는 절차와 보유자가 바뀌는 절차, 현금을 받는 절차에는 각각 다른 이름이 있다.</p>
 </section>
-<section id="claim-asset-map" data-teach-level="3" className="scroll-mt-20 space-y-5"><h2 className="text-2xl font-bold">6. 순자산 가치와 명의개서, 시장 매매와 상환</h2>
-<p>105−3의 102는 순자산,102/100의 1.02는 지분당 순자산 가치(NAV)입니다. 어느 시각까지의 자산과 거래를 반영할지 정하는 것이 평가 기준 시각과 마감 조건입니다. 20% 할인은 haircut이며 담보 평가에서 회수 불확실성을 반영합니다.</p><TwoExitsViz />
-<p>명의개서 기관(transfer agent)은 보유자와 지분 이전의 등록을 담당합니다. 기존 보유자의 10개를 다른 투자자에게 파는 것은 유통시장 거래입니다. 펀드의 정해진 절차로 지분을 없애고 대가를 받는 것은 환매 또는 상환입니다. 유통시장 가격과 환매 산정 가격·지급 시각은 같을 필요가 없습니다.</p>
-<p data-stage-bridge="claim-asset-map" className="text-sm text-muted-foreground">같은 10개가 매매될 때 누가 어떤 장부를 바꾸는지 한 번 추적합니다.</p>
+<section id="claim-asset-map" data-teach-level="3" className="scroll-mt-20 space-y-5">
+<h2 className="text-2xl font-bold">6. 지분을 매도할 때와 환매할 때 달라지는 기록</h2>
+<TwoExitsViz />
+<p>105−3으로 구한 102는 순자산이다. 이를 지분 수로 나눈 102/100의 결과인 1.02를 지분당 순자산 가치(NAV)라고 한다. 자산과 거래를 어디까지 반영할지는 평가 기준 시각과 마감 조건이 정한다. 담보를 평가할 때 적용한 20% 할인(haircut)은 회수할 수 있는 금액이 불확실해서 둔 여유다.</p>
+
+<p>명의개서 기관(transfer agent)은 보유자와 지분 이전을 등록한다. 기존 보유자가 지분 10개를 다른 투자자에게 팔면 유통 시장 거래다. 펀드에 지분을 돌려주고 정해진 절차에 따라 지분을 없애면서 대가를 받으면 환매 또는 상환에 해당한다. 매매와 환매는 가격을 정하는 방법과 지급 시각이 다를 수 있다.</p>
+<p data-stage-bridge="claim-asset-map" className="text-sm text-muted-foreground">A가 이 10개를 팔면 누구의 장부에서 무엇이 바뀔까?</p>
 </section>
-<section id="token-cashflow-control" data-teach-level="4" className="scroll-mt-20 space-y-5"><h2 className="text-2xl font-bold">7. 자격 확인에서 대금 회수까지 같은 10개를 따라간다</h2>
+<section id="token-cashflow-control" data-teach-level="4" className="scroll-mt-20 space-y-5">
+<h2 className="text-2xl font-bold">7. 자격 확인에서 대금 수령까지 지분 10개가 거치는 절차</h2>
 <SwapTraceViz />
-<p>A가 10개를 팔려면 먼저 상품과 받을 주소의 자격을 확인합니다. 이어 평가 시각·가격과 견적 유효기간을 확인합니다. 상대방 B가 10.15를 지급하는 견적을 제시하고 A가 동의했다고 합시다. 두 토큰의 교환이 한 거래에서 성공하면 A는 10개를 내고 10.15의 결제 토큰을 받습니다. 장부 평가 10.20과 매매 대금 10.15의 차이는 0.05입니다.</p><p>결제 토큰을 받았다는 사실과 은행의 달러를 받았다는 사실은 다릅니다. 그 토큰의 발행자에게 상환을 신청할 자격, 수수료, 은행 송금 시각을 추가로 확인해야 합니다. 원자적 교환은 한 체인 거래 안에서 두 자산의 전달이 함께 성공하거나 되돌아가는 성질이며, 체인 밖 자산의 건전성까지 검사하지는 않습니다.</p><CollateralPathViz />
-<p>담보 계약에 100개를 넣는 경로라면 1.02 가격의 출처와 최신성,20% haircut, 허용 주소, 청산 때 인수할 상대방을 이어서 확인합니다. 대출 계약이 토큰을 압류할 수 있어도 발행자의 이전 제한 때문에 팔 수 없다면 81.60 평가만으로 회수 가능성을 설명할 수 없습니다.</p>
-<p data-stage-bridge="token-cashflow-control" className="text-sm text-muted-foreground">가상 사례에서 토큰과 돈이 이동하는 조건을 확인했습니다. 실제 펀드의 발행 원문에 대입합니다.</p>
+<p>A가 지분 10개를 팔기 전에 상품의 거래 자격과 받을 주소를 확인했다. 평가 시각과 가격, 견적이 유효한 기간도 살펴야 한다. 상대방 B가 10.15를 지급하겠다고 제시해 A가 동의했다고 하자. 교환에 성공하면 A는 지분 10개를 넘기고 10.15에 해당하는 결제 토큰을 받는다. 장부 평가액 10.20과 매매 대금 10.15의 차이는 0.05다.</p>
+<p>결제 토큰을 은행의 달러로 바꾸려면 발행자에게 상환을 신청할 자격과 수수료, 송금 시각을 확인해야 한다. 두 자산의 이전이 한 체인 거래에서 함께 성공하거나 함께 취소되는 성질을 원자성이라고 한다. 원자적 교환이 체인 밖의 자산이 건전한지까지 검사해 주지는 않는다.</p>
+<CollateralPathViz />
+<p>지분 100개 전부를 담보로 맡기는 경우도 보자. 개당 가격 1.02의 출처와 최근 갱신 시각, 20% 할인, 허용한 주소와 청산 때 인수할 상대방을 차례로 확인한다. 대출 계약이 토큰을 압류해도 발행자의 이전 제한으로 팔 수 없다면 평가액 81.60을 실제로 회수한다고 볼 수 없다.</p>
+<p data-stage-bridge="token-cashflow-control" className="text-sm text-muted-foreground">실제 펀드의 발행 문서에는 보유자와 이전 상대방의 조건이 어떻게 적혀 있을까?</p>
 </section>
-<section id="source" data-teach-level="5" className="scroll-mt-20 space-y-5"><h2 className="text-2xl font-bold">8. BUIDL은 국채 그 자체가 아니라 펀드 지분이다</h2>
-<SourceApplication source="Securitize · BlackRock BUIDL 출시 발표, 2024-03-20" excerpt="a stable value of $1 per token" application="가상 펀드의 102/100=1.02를 BUIDL 현재 가격이라고 복사하지 않습니다. BUIDL 발표는 1달러의 안정적 가치 목표와 일별 수익 발생·월별 추가 토큰 분배를 설명합니다. 목표 가치와 원금 보장은 구별해야 합니다." /><BuidlNestViz />
-<p>출시 발표에서 자산은 현금·미국 국채·환매조건부채권으로 구성됩니다. BlackRock Financial Management가 운용하고 BNY Mellon이 수탁·관리, Securitize가 토큰화와 명의개서를 담당합니다. 투자자는 개별 국채의 직접 소유자라는 설명 대신 해당 펀드 지분의 발행 문서와 권리를 확인해야 합니다.</p><p>발표에는 사전 승인 투자자 간 이전과 Rule 506(c)·Investment Company Act 3(c)(7)에 따른 구조가 명시됩니다. 당시 최소 투자 500만 달러도 출시 조건입니다. 이를 모든 현재 지분 종류의 최소액이나 일반 개인의 접근 조건으로 사용하지 않습니다.</p><CitationBlock source="Securitize · BlackRock BUIDL launch" citeKey={1} href="https://investors.securitize.io/news/news-details/2024/BlackRock-Launches-Its-First-Tokenized-Fund-BUIDL-on-the-Ethereum-Network-03-20-2024/default.aspx">공식 출시 발표의 투자 대상·역할·지급 방식·초기 자격 조건입니다. 현재 청약에는 최신 발행 문서를 다시 확인합니다.</CitationBlock>
-<p data-stage-bridge="source" className="text-sm text-muted-foreground">실제 발행 구조가 정리됐습니다. 같은 지분을 현금성 토큰으로 바꾸는 후속 서비스를 비교합니다.</p>
+<section id="source" data-teach-level="5" className="scroll-mt-20 space-y-5">
+<h2 className="text-2xl font-bold">8. BUIDL 투자자가 갖는 권리는 펀드 지분이다</h2>
+<BuidlNestViz />
+<SourceApplication source="Securitize · BlackRock BUIDL 출시 발표, 2024-03-20" excerpt="a stable value of $1 per token" application="가상 펀드에서 계산한 102/100=1.02를 BUIDL의 현재 가격으로 볼 수 없다. 발표는 1달러를 안정적으로 유지한다는 목표와 매일 쌓이는 수익을 매달 추가 토큰으로 분배하는 방식을 설명한다. 목표가 있어도 원금이 보장되지는 않는다." />
+
+<p>출시 발표에 따르면 펀드는 현금과 미국 단기 국채, 환매조건부 거래에 투자한다. BlackRock Financial Management가 운용을 맡았고 BNY Mellon은 수탁과 관리, Securitize는 토큰화와 명의개서를 담당했다. 투자자가 가진 지분에는 어떤 권리가 따르는지 발행 문서로 확인해야 한다. 지분을 보유해도 개별 국채를 직접 소유하는 것은 아니다.</p>
+<p>발표에는 사전 승인을 받은 투자자 간 이전과 미국 증권법 Rule 506(c), 투자회사법(Investment Company Act) 3(c)(7)에 따른 발행 구조가 나온다. 최소 투자액 500만 달러는 출시 당시의 조건이다. 이를 지금 모든 지분에 적용되는 최소액이나 일반 개인의 투자 자격으로 해석하면 안 된다.</p>
+<CitationBlock source="Securitize · BlackRock BUIDL launch" citeKey={1} href="https://investors.securitize.io/news/news-details/2024/BlackRock-Launches-Its-First-Tokenized-Fund-BUIDL-on-the-Ethereum-Network-03-20-2024/default.aspx">출시 발표에서 투자 대상과 기관별 역할, 지급 방식과 당시 자격 조건을 확인할 수 있다. 현재 청약 조건은 최신 발행 문서를 봐야 한다.</CitationBlock>
+<p data-stage-bridge="source" className="text-sm text-muted-foreground">펀드에 환매를 요청하지 않고 다른 상대방에게 지분을 팔 수도 있다.</p>
 </section>
-<section id="permissioned-market-stack" data-teach-level="6" className="scroll-mt-20 space-y-5"><h2 className="text-2xl font-bold">9. Circle 교환과 UniswapX 거래는 회수 경로를 늘린다</h2>
-<SourceApplication source="Uniswap Labs · BUIDL 연동 발표, 2026-02-11" excerpt="pre-qualified and whitelisted through Securitize" application="A의 10개를 10.15에 교환하는 가상 거래도 자격과 유효한 견적이 먼저 필요합니다. 원자적으로 전달한다는 기술 조건만으로 모든 지갑에 거래가 열리거나 NAV 10.20에 매수자가 항상 있다고 결론내리지 않습니다." /><ExitRoutesViz />
-<p>2024년 Circle 발표의 경로는 BUIDL 지분을 Circle에 전달하고 USDC를 받는 유통시장 교환입니다. 펀드 자체의 환매와 구분합니다. 2026년 UniswapX 연동은 Securitize의 자격 확인과 허용된 견적 상대방을 통해 지분을 매매하는 구조입니다. 공개된 아무 풀에 누구나 참여하는 구조로 요약하면 조건을 놓칩니다.</p><p>가상 사례의 A가 받은 10.15 USDC를 은행 달러로 바꾸려면 다시 USDC 상환 경로를 거칩니다. Circle의 안내는 상환 요청에 따른 소각과 등록 은행 계좌 송금, 수수료를 설명합니다. 따라서 지분→USDC와 USDC→은행 달러는 별도 사건이며 24시간 거래 가능성이 모든 은행 지급을 즉시 끝낸다는 뜻은 아닙니다.</p><CitationBlock source="Circle · BUIDL USDC transfer contract, 2024-04-11" citeKey={2} href="https://www.circle.com/pressroom/circle-announces-usdc-smart-contract-for-transfers-by-blackrocks-buidl-fund-investors">지분을 Circle에 넘기고 USDC를 받는 교환 구조입니다.</CitationBlock><CitationBlock source="Uniswap Labs · BUIDL liquidity, 2026-02-11" citeKey={3} href="https://blog.uniswap.org/unlocking-defi-liquidity-for-buidl">자격·허용 목록·RFQ 상대방·원자적 결제를 확인했습니다.</CitationBlock><CitationBlock source="Circle · Tokenizing and redeeming USDC" citeKey={4} href="https://help.circle.com/support/en/tokenizing-and-redeeming-usdc?id=kb_article_view&amp;sysparm_article=KB0010781">USDC 소각과 은행 송금은 별도의 상환 절차입니다.</CitationBlock>
-<p data-stage-bridge="permissioned-market-stack" className="text-sm text-muted-foreground">지분·USDC·은행 달러가 각각 다른 장부의 결과임을 확인했습니다. 마지막으로 결합 과정의 실패를 정리합니다.</p>
+<section id="permissioned-market-stack" data-teach-level="6" className="scroll-mt-20 space-y-5">
+<h2 className="text-2xl font-bold">9. Circle과 UniswapX를 통해 지분을 파는 두 경로</h2>
+<ExitRoutesViz />
+<SourceApplication source="Uniswap Labs · BUIDL 연동 발표, 2026-02-11" excerpt="pre-qualified and whitelisted through Securitize" application="A가 지분 10개를 10.15에 팔려면 참여 자격과 유효한 견적이 필요하다. 원자적으로 교환하더라도 모든 지갑에 거래가 열리거나 NAV 기준 10.20에 항상 매수자가 나타나지는 않는다." />
+
+<p>2024년 Circle은 BUIDL 지분을 Circle에 넘기고 USDC를 받는 유통 시장 거래를 발표했다. 이 거래에서 지분을 사는 주체는 펀드가 아닌 Circle이다. 2026년 발표한 UniswapX 연동에서는 Securitize가 참여 자격을 확인하고 허용된 상대방이 견적을 낸다. 누구나 참여할 수 있는 공개 풀과는 다른 절차다.</p>
+<p>가상 사례의 A가 받은 결제 토큰을 10.15 USDC로 가정해 보자. 은행에서 달러를 받으려면 USDC 상환 절차가 남는다. Circle은 상환 요청에 따라 토큰을 소각하고 수수료가 있으면 뺀 뒤 등록한 은행 계좌로 송금한다고 안내한다. 지분과 USDC를 24시간 내내 교환할 수 있어도 은행에서 언제든 즉시 지급한다는 뜻은 아니다.</p>
+<CitationBlock source="Circle · BUIDL USDC transfer contract, 2024-04-11" citeKey={2} href="https://www.circle.com/pressroom/circle-announces-usdc-smart-contract-for-transfers-by-blackrocks-buidl-fund-investors">지분을 Circle에 넘기고 USDC를 받는 거래의 구조를 설명한다.</CitationBlock>
+<CitationBlock source="Uniswap Labs · BUIDL liquidity, 2026-02-11" citeKey={3} href="https://blog.uniswap.org/unlocking-defi-liquidity-for-buidl">거래 자격과 허용 목록, 견적 요청(RFQ)에 응하는 상대방과 원자적 결제를 설명한다.</CitationBlock>
+<CitationBlock source="Circle · Tokenizing and redeeming USDC" citeKey={4} href="https://help.circle.com/support/en/tokenizing-and-redeeming-usdc?id=kb_article_view&amp;sysparm_article=KB0010781">USDC 소각과 은행 송금을 거치는 별도의 상환 절차를 설명한다.</CitationBlock>
+<p data-stage-bridge="permissioned-market-stack" className="text-sm text-muted-foreground">지분과 USDC, 은행 입금 기록 가운데 어느 하나라도 맞지 않으면 무엇부터 다시 확인해야 할까?</p>
 </section>
-<section id="rwa-release" data-teach-level="7" className="scroll-mt-20 space-y-5"><h2 className="text-2xl font-bold">10. 빠른 결제는 잘못된 평가와 회수 제한을 없애지 않는다</h2>
+<section id="rwa-release" data-teach-level="7" className="scroll-mt-20 space-y-5">
+<h2 className="text-2xl font-bold">10. 결제가 빨라도 평가액과 회수 조건을 따로 살펴야 하는 이유</h2>
 <FailureChainViz />
-<p>평가가 오래됐거나 부채 3을 빠뜨리면 최초 1.02부터 잘못됩니다. 받을 주소가 자격을 잃거나 이전이 중지되면 원자적 거래는 성립하지 않을 수 있습니다. 수탁·발행·등록의 법적 관계가 잘못되면 체인 기록이 정확해도 누구에게 어떤 청구를 할 수 있는지가 달라집니다.</p><p>실제 연동에서는 같은 기준 시각의 공급량·자산·부채를 맞추고, 정상 이전·거절·정지·환매 지연을 따로 확인합니다. 위탁기관과 발행 문서는 국가·상품마다 다르므로 미국의 사모 펀드 조건을 다른 국가의 예금·공모 펀드·부동산 권리에 복사하지 않습니다.</p><p>RWA의 이점은 권리 전달과 결제를 프로그램에 연결하는 데 있습니다. 판단의 끝에는 102의 근거,100의 등록,1.02의 시각,81.60의 가정,10.15의 실제 수령을 다시 놓습니다. 토큰 이름이나 총발행액 하나로 이 다섯 질문을 대신할 수 없습니다.</p>
-<p data-stage-bridge="rwa-release" className="text-sm text-muted-foreground">같은 권리의 평가·이전·담보·회수 기록이 연결되면 어디서 돈이 멈추는지 설명할 수 있습니다.</p>
-<ReviewPrompts questions={["순자산102와 발행 100개에 20% haircut을 적용하면 담보 평가액은 얼마인가요? (답: 3·6절)", "10개를 10.15 USDC에 팔았다는 사실은 왜 은행 달러 10.15의 수령과 다르나요? (답: 7·9절)"]} />
+<p>평가 시점이 오래됐거나 부채 3을 빠뜨리면 개당 1.02부터 다시 계산해야 한다. 받는 주소가 자격을 잃거나 이전이 중지되면 원자적 거래도 성립하지 않을 수 있다. 체인 기록이 정확해도 수탁과 발행, 등록의 법적 관계에 따라 청구할 상대와 권리의 범위가 달라진다.</p>
+<p>서비스를 연동할 때는 같은 시점의 공급량과 자산, 부채를 맞춰 본다. 정상 이전과 거절, 정지와 환매 지연도 나눠 확인한다. 위탁 기관과 발행 문서는 국가와 상품에 따라 다르다. 미국 사모 펀드의 조건을 다른 나라의 예금과 공모 펀드, 부동산에 대한 권리에 그대로 적용할 수 없다.</p>
+<p>실물자산(RWA)을 토큰으로 표시하면 권리 이전과 결제 절차를 프로그램으로 연결하기 쉽다. 그래도 순자산 102의 근거, 지분 100개의 등록, 개당 1.02를 평가한 시각, 담보 평가액 81.60의 가정과 10.15를 실제로 받았는지를 따로 확인해야 한다. 토큰 이름이나 총발행액으로 이 다섯 기록을 대신할 수 없다.</p>
+<p data-stage-bridge="rwa-release" className="text-sm text-muted-foreground">같은 지분의 평가, 이전, 담보, 회수 기록을 이어 보면 돈이 어디에서 멈췄는지 설명할 수 있다.</p>
+<ReviewPrompts questions={["순자산 102, 발행 지분 100개에 20% 할인을 적용하면 담보 평가액은 얼마일까? (3·6절)", "10개를 10.15 USDC에 팔고도 은행 계좌에서 10.15달러를 확인하지 못하는 이유는 무엇일까? (7·9절)"]} />
 </section>
 </article>; }

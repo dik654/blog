@@ -23,35 +23,35 @@ const SCENES = [
   {
     label: "정상 · 선택",
     summary: "cutoff 이전 slot/root 쌍 4개 (가정)",
-    note: "먼저 별도 read 경로에서 cutoff 이전 slot/root 쌍을 읽어 이번 batch를 정합니다. 여기서는 네 쌍이 골라졌다고 가정합니다.",
+    note: "먼저 별도의 읽기 경로에서 cutoff 이전의 slot·root 쌍을 읽어 이번 묶음을 정한다. 여기서는 네 쌍이 골라졌다고 가정한다.",
     pairs: [["남아 있음", "idle"], ["남아 있음", "idle"], ["남아 있음", "idle"], ["남아 있음", "idle"]],
     steps: [["대기", "idle"], ["대기", "idle"], ["대기", "idle"]],
   },
   {
     label: "정상 · 쌍별 삭제",
     summary: "한 write transaction 안에서 4쌍 삭제",
-    note: "한 db.Update callback이 쌍마다 block, finalized-root index, state, state summary, validator hashes를 지웁니다. 아직 commit 전입니다.",
+    note: "db.Update callback 하나가 쌍마다 블록, finalized-root 색인, 상태, 상태 요약, validator hash를 지운다. 아직 commit 전이다.",
     pairs: [["삭제 · commit 전", "pending"], ["삭제 · commit 전", "pending"], ["삭제 · commit 전", "pending"], ["삭제 · commit 전", "pending"]],
     steps: [["대기", "idle"], ["대기", "idle"], ["대기", "idle"]],
   },
   {
     label: "정상 · 정리 후 commit",
     summary: "slot index → cache → commit",
-    note: "이어서 block/state slot index와 process-local cache를 정리하고 callback이 끝나면 네 쌍의 삭제가 함께 commit됩니다.",
+    note: "이어서 블록·상태의 slot 색인과 process 안의 cache를 정리하고, callback이 끝나면 네 쌍의 삭제가 함께 commit된다.",
     pairs: [["삭제됨", "done"], ["삭제됨", "done"], ["삭제됨", "done"], ["삭제됨", "done"]],
     steps: [["실행", "done"], ["실행", "done"], ["nil → commit", "done"]],
   },
   {
     label: "취소 · 쌍 2 뒤",
     summary: "context 취소 → nil 반환",
-    note: "같은 batch에서 쌍 2까지 지운 뒤 context 취소를 만났다고 가정합니다. 현재 코드는 이때 오류가 아닌 nil을 반환합니다.",
+    note: "같은 묶음에서 쌍 2까지 지운 뒤 context 취소를 만났다고 가정하자. 현재 코드는 이때 오류가 아니라 nil을 돌려준다.",
     pairs: [["삭제 · commit 전", "pending"], ["삭제 · commit 전", "pending"], ["손대지 않음", "idle"], ["손대지 않음", "idle"]],
     steps: [["대기", "idle"], ["대기", "idle"], ["nil (취소)", "warn"]],
   },
   {
     label: "취소 · 결과",
     summary: "앞 2쌍만 commit될 수 있음 · 정리 건너뜀",
-    note: "nil이 반환됐으므로 쌍 1·2의 삭제까지 commit될 수 있습니다. 쌍 3·4는 남고, 뒤의 slot index·cache 정리는 실행되지 않습니다. 실제 장애 경로는 test로 고정해야 하는 지점입니다.",
+    note: "nil이 돌아왔으므로 쌍 1·2의 삭제까지는 commit될 수 있다. 쌍 3·4는 남고, 뒤에 있는 slot 색인·cache 정리는 실행되지 않는다. 실제 장애 경로는 시험으로 고정해야 하는 지점이다.",
     pairs: [["삭제됐을 수 있음", "warn"], ["삭제됐을 수 있음", "warn"], ["남아 있음", "idle"], ["남아 있음", "idle"]],
     steps: [["건너뜀", "skip"], ["건너뜀", "skip"], ["nil → commit 가능", "warn"]],
   },
@@ -78,8 +78,8 @@ export default function PruneCancelViz() {
   return (
     <SceneShell
       eyebrow="Prune 중 취소"
-      title="취소되면 앞쪽 삭제만 commit되고 정리는 건너뛸 수 있습니다"
-      description="칸 하나가 지울 slot/root 쌍 하나입니다. 쌍 네 개와 취소 시점은 설명용 가정입니다."
+      title="취소되면 앞쪽 삭제만 commit되고 정리는 건너뛸 수 있다"
+      description="칸 하나가 지울 slot·root 쌍 하나다. 쌍 네 개와 취소 시점은 설명용 가정이다."
       ariaLabel="historical prune의 정상 경로와 callback 중 context 취소 경로 비교"
       scenes={SCENES}
       render={(active) => {
@@ -88,7 +88,7 @@ export default function PruneCancelViz() {
         return (
           <div className="min-w-0">
             <p className={`mb-2 text-[11px] font-bold ${cancelPath ? "text-amber-700 dark:text-amber-300" : "text-primary"}`}>
-              {cancelPath ? "취소 경로" : "정상 경로"} · 쌍마다 block · finalized-root index · state · summary · validator hashes
+              {cancelPath ? "취소 경로" : "정상 경로"} · 쌍마다 블록과 거기에 딸린 색인·상태 기록을 지운다
             </p>
             <div className="grid grid-cols-4 gap-1.5">
               {PAIRS.map((pair, index) => {
@@ -103,7 +103,7 @@ export default function PruneCancelViz() {
                 return <Chip key={step} label={step} value={value} tone={tone} />;
               })}
             </div>
-            <p className="mt-3 text-[11px] leading-5 text-muted-foreground">점선 칸은 commit 전, 주황 칸은 정상 경로와 다르게 끝날 수 있는 값, 회색 칸은 실행되지 않은 단계입니다.</p>
+            <p className="mt-3 text-[11px] leading-5 text-muted-foreground">점선 칸은 commit 전, 주황 칸은 정상 경로와 다르게 끝날 수 있는 값, 회색 칸은 실행되지 않은 단계다.</p>
           </div>
         );
       }}

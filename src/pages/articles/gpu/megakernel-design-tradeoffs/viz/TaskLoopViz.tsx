@@ -2,15 +2,15 @@ import SceneShell from "./SceneShell";
 
 /**
  * 본문 대응: #global-scheduling·#task-loop — SM 132개의 역할 분담과 worker 한 개가 task 하나를 처리하는 순환.
- * 132 = worker 128 + scheduler 쪽 4 (MPK 자기보고). 위 칸 하나가 SM 하나다.
+ * 132 = 실행용 SM 128개 + scheduler 쪽 4 (MPK 자기보고). 위 칸 하나가 SM 하나다.
  * 아래 순환은 AlgorithmBlock 의 dequeue → spin → page → switch → counter 순서와 같다.
  */
 const SCENES = [
-  { label: "역할 나누기", summary: "132 = worker 128 + 4", note: "MPK 는 H100 의 SM 132개 가운데 128개를 worker 로 쓰고, 나머지 4개에 scheduler warp 16개를 둡니다. Operator 293개는 task 13,867개로 쪼개져 이 worker 들에 배정됩니다." },
-  { label: "queue 채우기", summary: "worker 마다 자기 queue", note: "Scheduler 가 실행할 task 를 worker 의 queue 에 넣습니다. Queue 가 worker 마다 하나라 dequeue 에 SM 사이 lock 이 없습니다." },
-  { label: "꺼내서 기다리기", summary: "완료 수 < 목표 → spin", note: "Worker 가 task 를 꺼내 필요한 event counter 를 확인합니다. 목표에 못 미치면 polling 을 계속합니다. 이 spin 이 식의 t_sync 이며 그동안 SM 의 issue slot 을 씁니다." },
-  { label: "page 빌려 실행", summary: "acquire_smem → switch(op)", note: "의존이 풀리면 공용 shared memory page 를 빌리고 task 종류로 분기해 계산합니다. 모든 operator 의 code 가 한 kernel 에 있어 이 분기가 instruction cache 의 working set 을 바꿉니다." },
-  { label: "완료 알리기", summary: "counter + 1 → 후속 task", note: "Barrier 로 결과가 global memory 에 다 쓰였음을 보장하고 page 를 돌려준 뒤, 기다린 event 가 아니라 자기가 올리는 event 의 counter 를 올립니다. Scheduler 가 이 counter 를 보고 풀린 후속 task 를 어느 worker 의 queue 에 넣을지 정합니다." },
+  { label: "역할 나누기", summary: "132 = 실행용 SM 128개 + 4", note: "MPK는 H100의 SM 132개 중 128개에 작업을 맡기고 4개에 스케줄러 워프 16개를 둔다. Qwen3-8B의 연산자 293개를 나눈 작업 13,867개가 여기에 배정된다." },
+  { label: "대기열 채우기", summary: "작업을 맡은 SM마다 대기열이 있다", note: "스케줄러가 실행할 작업을 대기열에 넣는다. 꺼낼 때는 다른 SM과 같은 잠금을 놓고 겨룰 필요가 없다." },
+  { label: "꺼내서 기다리기", summary: "완료 횟수가 목표에 못 미치면 기다린다", note: "작업을 맡은 SM이 필요한 이벤트의 카운터를 확인한다. 목표에 도달할 때까지 값을 읽으며 명령 발행 기회를 쓴다. 이때 동기화 비용이 든다." },
+  { label: "페이지를 빌려 계산", summary: "acquire_smem → switch(op)", note: "선행 작업이 끝나면 공유 메모리 페이지를 빌리고 작업 종류에 따라 분기한다. 모든 연산이 같은 커널에 있어 선택한 작업에 따라 캐시에 자주 쓰는 명령이 바뀐다." },
+  { label: "완료 알리기", summary: "카운터를 올리고 후속 작업을 고른다", note: "배리어에서 결과를 쓰던 스레드를 기다린 뒤 페이지를 반환한다. 처음 기다렸던 이벤트와 구분해서 완료를 알릴 이벤트의 카운터를 올린다. 스케줄러는 이를 보고 후속 작업의 대기열을 정한다." },
 ] as const;
 
 const WORKER = "#2563eb";
@@ -22,27 +22,27 @@ const IDLE = "#94a3b8";
 const STATE = [
   { tokens: 0, worker: "대기", counter: "" },
   { tokens: 3, worker: "대기", counter: "" },
-  { tokens: 2, worker: "spin 중", counter: "기다릴 e: 완료 수 < 목표" },
-  { tokens: 2, worker: "page 빌림 · 계산", counter: "기다릴 e: 완료 수 ≥ 목표" },
-  { tokens: 2, worker: "page 반납", counter: "올릴 e: 완료 수 + 1" },
+  { tokens: 2, worker: "확인 중", counter: "완료 수 < 목표" },
+  { tokens: 2, worker: "페이지를 빌려 계산", counter: "완료 수 ≥ 목표" },
+  { tokens: 2, worker: "페이지 반납", counter: "후속 신호 +1" },
 ] as const;
 
 const LINKS = [
-  { id: "sched", d: "M152 36 L206 36", active: 1, color: SCHED, label: "task", lx: 179, ly: 28 },
-  { id: "deq", d: "M280 62 L280 116", active: 2, color: WORKER, label: "dequeue", lx: 286, ly: 94 },
-  { id: "poll", d: "M206 136 L154 136", active: 2, color: WAIT, label: "확인", lx: 180, ly: 128 },
-  { id: "done", d: "M206 156 L154 156", active: 4, color: WORKER, label: "+1", lx: 180, ly: 172 },
-  { id: "see", d: "M80 116 L80 64", active: 4, color: SCHED, label: "풀린 task 확인", lx: 86, ly: 94 },
+  { id: "sched", d: "M150 36 L206 36", active: 1, color: SCHED, label: "작업", lx: 179, ly: 28 },
+  { id: "deq", d: "M280 62 L280 116", active: 2, color: WORKER, label: "꺼내기", lx: 286, ly: 94 },
+  { id: "poll", d: "M208 136 L154 136", active: 2, color: WAIT, label: "확인", lx: 180, ly: 128 },
+  { id: "done", d: "M208 156 L154 156", active: 4, color: WORKER, label: "+1", lx: 180, ly: 172 },
+  { id: "see", d: "M80 118 L80 64", active: 4, color: SCHED, label: "다음 작업 확인", lx: 86, ly: 94 },
 ] as const;
 
 export default function TaskLoopViz() {
   return (
     <SceneShell
-      eyebrow="Device 쪽 scheduler"
-      title="Worker SM 하나가 task 하나를 처리하는 한 바퀴"
-      description="SM 은 GPU 안의 계산 코어 묶음이고 warp 는 thread 32개가 함께 도는 단위입니다. 위 칸 하나가 SM 하나이고, 아래 순환은 그중 worker 하나의 시점입니다."
-      note="SM·warp·task 개수는 MPK 논문의 자기보고입니다. Queue 안의 task 칸 수는 그림용 가정입니다."
-      ariaLabel="SM 132개를 worker 와 scheduler 로 나누고, task 가 scheduler, queue, worker, counter 를 도는 순환"
+      eyebrow="GPU의 스케줄러"
+      title="SM이 작업 하나를 마치면 대기열은 어떻게 바뀔까"
+      description="위쪽 한 칸은 GPU의 연산 장치인 SM 하나다. 스레드 32개가 한 워프를 이룬다. 아래 그림은 SM 하나가 작업을 받는 과정이다."
+      note="SM과 워프, 작업 개수는 MPK 논문에서 가져왔다. 대기열의 칸 수는 예시다."
+      ariaLabel="SM 132개가 일을 나눠 맡고 작업이 대기열에서 나와 완료 신호로 이어지는 순서"
       scenes={SCENES}
       render={(active) => {
         const state = STATE[active];
@@ -65,9 +65,9 @@ export default function TaskLoopViz() {
               })}
             </div>
             <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] leading-4 text-muted-foreground">
-              <span><span className="font-bold" style={{ color: WORKER }}>파랑</span> worker 128</span>
-              <span><span className="font-bold" style={{ color: SCHED }}>주황</span> scheduler warp 16을 둔 SM 4</span>
-              <span className={active > 0 ? "" : "invisible"}>진한 칸 = 아래 worker</span>
+              <span><span className="font-bold" style={{ color: WORKER }}>파랑</span> 실행용 SM 128개</span>
+              <span><span className="font-bold" style={{ color: SCHED }}>주황</span> 스케줄러 워프 16개가 있는 SM 4개</span>
+              <span className={active > 0 ? "" : "invisible"}>진한 칸은 아래에 표시한 SM이다.</span>
             </div>
             <svg viewBox="0 0 360 196" className="mx-auto mt-3 block w-full max-w-[20rem]" role="img" aria-label={SCENES[active].label}>
               <defs>
@@ -79,11 +79,11 @@ export default function TaskLoopViz() {
               </defs>
 
               <rect x="10" y="10" width="140" height="52" rx="8" fill={`${SCHED}14`} stroke={SCHED} strokeWidth="1" />
-              <text x="80" y="32" textAnchor="middle" fontSize="12" fontWeight="700" fill="currentColor">Scheduler</text>
-              <text x="80" y="50" textAnchor="middle" fontSize="11" fill="currentColor">후속 task 결정</text>
+              <text x="80" y="32" textAnchor="middle" fontSize="14" fontWeight="700" fill="currentColor">스케줄러</text>
+              <text x="80" y="50" textAnchor="middle" fontSize="14" fill="currentColor">후속 작업 결정</text>
 
               <rect x="208" y="10" width="142" height="52" rx="8" fill="none" stroke="#64748b" strokeWidth="1" />
-              <text x="279" y="28" textAnchor="middle" fontSize="12" fontWeight="700" fill="currentColor">queue[w]</text>
+              <text x="279" y="28" textAnchor="middle" fontSize="14" fontWeight="700" fill="currentColor">queue[w]</text>
               {[0, 1, 2].map((slot) => (
                 <rect
                   key={slot}
@@ -100,19 +100,19 @@ export default function TaskLoopViz() {
               ))}
 
               <rect x="208" y="118" width="142" height="52" rx="8" fill={`${WORKER}14`} stroke={WORKER} strokeWidth="1" />
-              <text x="279" y="139" textAnchor="middle" fontSize="12" fontWeight="700" fill="currentColor">Worker w</text>
-              <text x="279" y="157" textAnchor="middle" fontSize="11" fill={active === 2 ? WAIT : "currentColor"}>{state.worker}</text>
+              <text x="279" y="139" textAnchor="middle" fontSize="14" fontWeight="700" fill="currentColor">실행용 SM w</text>
+              <text x="279" y="157" textAnchor="middle" fontSize="14" fill={active === 2 ? WAIT : "currentColor"}>{state.worker}</text>
 
               <rect x="10" y="118" width="142" height="52" rx="8" fill="none" stroke="#64748b" strokeWidth="1" />
-              <text x="81" y="139" textAnchor="middle" fontSize="12" fontWeight="700" fill="currentColor">counter[e]</text>
-              <text x="81" y="157" textAnchor="middle" fontSize="11" fill={active === 2 ? WAIT : "currentColor"}>{state.counter || "global memory"}</text>
+              <text x="81" y="139" textAnchor="middle" fontSize="14" fontWeight="700" fill="currentColor">counter[e]</text>
+              <text x="81" y="157" textAnchor="middle" fontSize="14" fill={active === 2 ? WAIT : "currentColor"}>{state.counter || "전역 메모리"}</text>
 
               {LINKS.map((link) => {
                 const on = link.active === active;
                 return (
                   <g key={link.id} opacity={on ? 1 : 0.4}>
                     <path d={link.d} fill="none" stroke={on ? link.color : IDLE} strokeWidth={on ? 1.25 : 1} markerEnd={`url(#loop-${link.id})`} />
-                    <text x={link.lx} y={link.ly} textAnchor={link.id === "deq" || link.id === "see" ? "start" : "middle"} fontSize="11" fontWeight={on ? 700 : 400} fill="currentColor">{link.label}</text>
+                    <text x={link.lx} y={link.ly} textAnchor={link.id === "deq" || link.id === "see" ? "start" : "middle"} fontSize="14" fontWeight={on ? 700 : 400} fill="currentColor">{link.label}</text>
                   </g>
                 );
               })}

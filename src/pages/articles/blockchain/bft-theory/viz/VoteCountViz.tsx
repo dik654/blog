@@ -17,12 +17,12 @@ const MESSAGES = [
 const SEEN_AFTER: readonly (readonly string[])[] = [["A"], ["A"], ["A"], ["A", "B"], ["A", "B", "D"], ["A", "B", "D"]];
 
 const SCENES = [
-  { label: "A의 표 도착", summary: "seen = {A} · 1/3", note: "서명과 문맥(주문 7·후보 X)이 맞고 A는 처음 보는 발신자입니다. seen에 A를 넣어 크기는 1입니다." },
-  { label: "A의 표가 또 도착", summary: "seen = {A} · 1/3", note: "같은 A의 표가 다른 경로로 다시 왔습니다. seen에 이미 있으므로 표 수에 더하지 않습니다." },
-  { label: "A의 표가 세 번째", summary: "seen = {A} · 1/3", note: "A의 표를 세 번 받아도 크기는 1입니다. 같은 사람의 서명 세 개는 세 사람의 동의가 아닙니다." },
-  { label: "B의 표 도착", summary: "seen = {A, B} · 2/3", note: "B는 명단에 있고 문맥도 같으므로 seen에 들어갑니다. 크기는 2라 아직 필요한 3에 못 미칩니다." },
-  { label: "D의 X 표 도착", summary: "seen = {A, B, D} · 3/3", note: "세 번째 서로 다른 발신자입니다. |seen| ≥ 3이 되어 이 단계의 동의 근거가 나옵니다. 이것만으로 어떤 단계에서나 최종 확정해도 된다는 뜻은 아닙니다." },
-  { label: "D의 Y 표 도착", summary: "X 표는 그대로 3 · 위반 증거 보존", note: "후보가 Y라 기대한 문맥과 달라 X 표로 세지 않습니다. 같은 D가 X와 Y에 서명했으므로 위반 증거로 보존하되, D를 없었던 것으로 지우거나 장애 허용 수를 다시 계산하지 않습니다." },
+  { label: "A의 표 도착", summary: "seen = {A} · 1/3", note: "서명이 유효하고 주문 7과 후보 X도 맞다. A는 처음 본 발신자라서 seen에 넣는다. 이제 크기는 1이다." },
+  { label: "A의 표가 또 도착", summary: "seen = {A} · 1/3", note: "A의 표가 다른 경로로 다시 왔다. A는 이미 seen에 있어 수를 늘리지 않는다." },
+  { label: "A의 표가 세 번째", summary: "seen = {A} · 1/3", note: "A의 표를 세 번 받아도 집합의 크기는 1이다. 같은 사람의 서명 세 개를 세 사람이 동의했다고 셀 수는 없다." },
+  { label: "B의 표 도착", summary: "seen = {A, B} · 2/3", note: "B는 명단에 있고 주문과 후보 등 조건도 맞아 seen에 들어간다. 크기가 2라서 필요한 3에 아직 못 미친다." },
+  { label: "D의 X 표 도착", summary: "seen = {A, B, D} · 3/3", note: "서로 다른 발신자가 세 명이다. |seen| ≥ 3이므로 이번 단계에서 동의를 받았다는 근거가 생긴다. 그렇다고 어느 단계에서나 최종 확정해도 되는 것은 아니다." },
+  { label: "D의 Y 표 도착", summary: "X 표는 그대로 3 · 위반 증거 보존", note: "후보가 Y라서 기대한 조건에 맞지 않아 X의 표로 세지 않는다. D가 X와 Y에 모두 서명한 증거는 보존한다. D를 명단에서 없었던 사람처럼 지우거나 장애 허용 수를 다시 계산하지는 않는다." },
 ] as const;
 
 const ROSTER = ["A", "B", "C", "D"] as const;
@@ -31,8 +31,8 @@ export default function VoteCountViz() {
   return (
     <SceneShell
       eyebrow="표 세기"
-      title="서명 메시지 여섯 개가 들어와도 셀 수 있는 사람은 셋입니다"
-      description="기대한 문맥은 주문 7·후보 X이고 필요한 수는 3입니다. 왼쪽은 도착한 메시지(도착 순서는 가정), 오른쪽 seen은 이미 센 서로 다른 발신자 집합입니다."
+      title="서명한 메시지 여섯 개가 도착해도 셀 수 있는 사람은 셋이다"
+      description="주문 7의 후보 X에 동의한 사람을 세며 필요한 수는 3이다. 왼쪽은 도착한 메시지다(도착 순서는 가정). 오른쪽 seen은 이미 센 서로 다른 발신자의 집합이다."
       ariaLabel="중복과 문맥을 걸러 서로 다른 발신자만 세는 과정"
       scenes={SCENES}
       render={(active) => {

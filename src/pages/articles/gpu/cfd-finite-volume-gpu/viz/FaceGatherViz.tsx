@@ -18,23 +18,23 @@ interface Scene {
 
 const SCENES: readonly Scene[] = [
   {
-    label: "Cell update: field별 연속 배열",
-    summary: "thread 0–3 → index 0–3",
-    note: "Structure of Arrays(SoA)는 ρ·ρu·ρE를 field마다 따로 연속 배열에 두는 배치입니다. Cell 하나를 맡은 이웃 thread들이 각 배열의 이웃 칸을 읽으므로 한 줄의 연속 구간에 모입니다.",
+    label: "물리량별 배열",
+    summary: "스레드 0~3 → 셀 0~3",
+    note: "SoA는 ρ, ρu, ρE를 각각 연속된 배열에 둔다. 이웃 스레드가 셀 하나씩을 맡으면 같은 배열의 이웃한 칸을 읽는다.",
     mode: "cell",
     pairs: [[0, 1], [1, 2], [2, 3], [3, 4]],
   },
   {
-    label: "Face가 순서대로라면 (가정)",
-    summary: "owner·neighbour 0–4에 모임",
-    note: "Face마다 owner와 neighbour 두 cell의 state를 index로 찾아 읽습니다. Face 순서가 cell 순서와 나란하다면 네 face가 읽는 칸은 0–4 한 구간에 모이고, 이웃 face가 같은 칸을 다시 읽어 cache에서 재사용할 기회가 생깁니다.",
+    label: "면 순서가 나란하면?",
+    summary: "0번부터 4번까지 다섯 칸",
+    note: "한 면마다 기준 셀과 이웃 셀을 번호로 찾아 읽는다. 네 면의 순서가 셀 순서와 나란하면 0번부터 4번까지 이어진다. 이웃 면에서 같은 칸을 읽을 때 캐시의 값을 다시 쓸 수 있다.",
     mode: "face",
     pairs: [[0, 1], [1, 2], [2, 3], [3, 4]],
   },
   {
-    label: "Face가 흩어지면 (가정)",
-    summary: "같은 네 face가 0–7 전체를 읽음",
-    note: "Unstructured mesh에서 face 순서와 index가 흩어져 있다고 가정하면, 같은 field 배열이 연속이어도 네 face가 배열 끝에서 끝까지 띄엄띄엄 읽습니다. 연속 구간을 한 번에 가져오는 memory transaction과 cache reuse가 나빠질 수 있습니다.",
+    label: "면이 흩어지면?",
+    summary: "0번부터 7번까지 여덟 칸",
+    note: "비정렬 격자에서 연결된 셀 번호가 흩어졌다고 하자. 같은 배열을 써도 네 면이 각자 멀리 떨어진 두 칸을 읽는다. 한꺼번에 읽기 어렵고 같은 값을 다시 쓸 기회도 줄 수 있다.",
     mode: "face",
     pairs: [[0, 5], [6, 2], [3, 7], [1, 4]],
   },
@@ -45,11 +45,11 @@ const FACE_COLORS = ["#2563eb", "#d97706", "#0f766e", "#7c3aed"] as const;
 export default function FaceGatherViz() {
   return (
     <SceneShell
-      eyebrow="Face gather의 메모리 모양"
-      title="배열이 연속이어도 face가 흩어지면 읽는 칸이 흩어집니다"
-      description="가로줄 하나가 field 하나의 연속 배열, 칸 번호가 cell index입니다. 점은 아래 목록의 face가 읽는 칸입니다."
-      note="Cell 8개·face 4개와 index 값은 설명용 가정입니다. 실제 transaction 수와 cache 적중률은 mesh와 GPU에서 측정해야 합니다."
-      ariaLabel="SoA 배열에서 cell update와 정렬된 face, 흩어진 face가 읽는 칸 비교"
+      eyebrow="면마다 필요한 값"
+      title="면의 순서에 따라 읽는 칸이 달라진다"
+      description="한 줄은 물리량 하나의 배열이다. 칸 번호는 셀 번호다. 점은 아래 목록에 있는 스레드나 면이 읽는 칸을 표시한다."
+      note="셀 여덟 개와 면 네 개, 번호는 예시다. 실제 메모리 접근 횟수와 캐시 적중률은 해당 격자와 GPU에서 잰다."
+      ariaLabel="물리량별 배열에서 셀을 갱신할 때와 면의 순서에 따라 값을 읽을 때의 차이"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
@@ -69,7 +69,7 @@ export default function FaceGatherViz() {
                   <div className="grid grid-cols-8 gap-px bg-border p-px">
                     {marks.map((faces, index) => (
                       <div key={index} className={`flex h-9 min-w-0 flex-col items-center justify-center ${faces.length ? "bg-background" : "bg-muted/40"}`}>
-                        <span className="font-mono text-[10px] text-muted-foreground">{index}</span>
+                        <span className="font-mono text-xs text-muted-foreground">{index}</span>
                         <span className="flex h-2 gap-0.5">
                           {faces.map((face) => (
                             <span key={face} className="block h-2 w-2 rounded-full" style={{ backgroundColor: scene.mode === "cell" ? "#2563eb" : FACE_COLORS[face] }} />
@@ -86,9 +86,9 @@ export default function FaceGatherViz() {
                 <div key={face} className={`min-w-0 rounded-md border px-2 py-1.5 text-xs ${scene.mode === "cell" ? "border-border/50 text-muted-foreground" : "border-border bg-background"}`}>
                   <span className="flex items-center gap-1.5 font-mono font-bold">
                     <span className="block h-2 w-2 rounded-full" style={{ backgroundColor: scene.mode === "cell" ? "#94a3b8" : FACE_COLORS[face] }} />
-                    {scene.mode === "cell" ? `thread ${face}` : `face ${face}`}
+                    {scene.mode === "cell" ? `스레드 ${face}` : `면 ${face}`}
                   </span>
-                  <span className="mt-0.5 block font-mono text-[11px]">{scene.mode === "cell" ? `cell ${face}` : `(${owner}, ${neighbour})`}</span>
+                  <span className="mt-0.5 block font-mono text-xs">{scene.mode === "cell" ? `셀 ${face}` : `(${owner}, ${neighbour})`}</span>
                 </div>
               ))}
             </div>

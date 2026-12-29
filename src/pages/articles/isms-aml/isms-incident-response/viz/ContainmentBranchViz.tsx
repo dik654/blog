@@ -7,52 +7,52 @@ import SceneShell from "./SceneShell";
  */
 type Node = "off" | "on" | "yes" | "no";
 
-const MEANS = ["Token revoke", "Account disable", "Network isolation", "Route deny", "Feature flag off"] as const;
+const MEANS = ["토큰 취소", "계정 중지", "통신 격리", "경로 차단", "기능 끄기"] as const;
 
 const SCENES = [
   {
-    label: "전원 차단이 기본이 아님",
-    summary: "수단 다섯 가지 중에서 고름",
+    label: "어떤 방법으로 막을까?",
+    summary: "업무와 증거에 미치는 영향을 살핀다",
     q1: "off",
     q2: "off",
     outcome: "선택지",
-    note: "Containment의 수단은 host 전원 차단 하나가 아닙니다. Token revoke, account disable, network isolation, route deny, 취약 기능의 feature flag off 중 evidence와 업무 영향에 맞는 것을 고릅니다. Host 전원을 내리면 volatile evidence를 잃을 수 있습니다.",
+    note: "토큰을 취소하거나 계정 사용을 중지할 수 있다. 시스템을 격리하거나 통신 경로를 막을 수도 있고, 문제가 된 기능만 끌 수도 있다. 전원을 내리면 메모리에 남아 있던 증거가 사라진다.",
   },
   {
-    label: "반출이 진행 중이면",
-    summary: "증거 수집을 기다리지 않고 차단",
+    label: "지금도 자료가 나간다면",
+    summary: "추가 반출을 즉시 막는다",
     q1: "yes",
     q2: "off",
-    outcome: "차단을 늦추지 않음",
-    note: "Active exfiltration, 곧 데이터가 지금도 밖으로 나가고 있다면 증거 수집을 기다리느라 차단을 늦추지 않습니다. 아래 질문으로 내려가기 전에 차단합니다. 이 가지가 정하는 것은 차단 시점이고, 막는 수단은 여전히 결과 칸의 다섯 가지 가운데서 고릅니다.",
+    outcome: "우선 차단",
+    note: "지금도 자료가 밖으로 나가고 있다면 증거를 모두 모을 때까지 기다리지 않는다. 피해를 멈출 방법을 선택해 바로 적용하고 실제로 전송이 끊겼는지 확인한다.",
   },
   {
-    label: "memory가 핵심 증거이면",
-    summary: "승인된 capture → 격리",
+    label: "메모리에 핵심 증거가 있다면",
+    summary: "승인을 받아 수집한 뒤 격리할 수 있다",
     q1: "no",
     q2: "yes",
-    outcome: "capture 뒤 격리",
-    note: "반출이 진행 중이 아니고 memory가 핵심 증거라면 승인된 capture를 먼저 한 뒤 격리할 수 있습니다. 이 가지가 정하는 것은 capture와 격리의 순서입니다.",
+    outcome: "수집 뒤 격리",
+    note: "반출이 멈췄고 수집하는 동안 위험이 커지지 않는 상황을 가정한다. 전원을 끄면 사라질 정보가 꼭 필요하다면 승인된 시간 안에 먼저 수집하고 격리할 수 있다.",
   },
   {
-    label: "그 밖의 경우",
-    summary: "evidence·업무 영향에 맞는 수단",
+    label: "두 조건에 해당하지 않는다면",
+    summary: "증거를 보존하면서 업무 중단을 줄인다",
     q1: "no",
     q2: "no",
     outcome: "영향에 맞는 수단",
-    note: "두 질문에 모두 해당하지 않으면 순서를 앞당기거나 미룰 이유가 없으므로, 다섯 수단 가운데 evidence와 업무 영향에 맞는 것을 고르는 일만 남습니다. 어떤 수단이 맞는지는 사건마다 다르므로 그림은 하나를 정하지 않습니다.",
+    note: "예를 들어 다른 급여 업무는 계속할 수 있게 파일 내보내기만 중지할 수 있다. 이 방법으로 충분한지 전송 내역을 다시 확인한다.",
   },
   {
-    label: "모든 조치에 receipt",
-    summary: "actor · time · reason · target · result",
+    label: "조치마다 남길 기록",
+    summary: "누가 언제 왜 무엇을 했는가?",
     q1: "off",
     q2: "off",
-    outcome: "receipt",
-    note: "어느 가지로 가든 모든 조치는 누가(actor), 언제(time), 왜(reason), 무엇에(target) 했고 결과가 어땠는지(result receipt)를 남깁니다.",
+    outcome: "조치 내역",
+    note: "누가 언제 어떤 이유로 어디에 조치를 적용했고 결과가 어땠는지 남긴다. 다음 담당자는 이 기록을 보고 무엇을 다시 확인해야 할지 판단한다.",
   },
 ] as const satisfies readonly { label: string; summary: string; q1: Node; q2: Node; outcome: string; note: string }[];
 
-const RECEIPT = ["actor", "time", "reason", "target", "result"] as const;
+const RECEIPT = ["담당자", "시각", "이유", "대상", "결과"] as const;
 
 function Question({ text, state }: { text: string; state: Node }) {
   const live = state === "yes" || state === "no";
@@ -70,10 +70,10 @@ function Question({ text, state }: { text: string; state: Node }) {
 export default function ContainmentBranchViz() {
   return (
     <SceneShell
-      eyebrow="차단 수단 고르기"
-      title="반출 여부, 증거 위치, 업무 영향이 차단 시점과 수단을 바꿉니다"
-      description="글 첫머리의 02시 10분 급여 export API 대량 다운로드 경보를 이어 갑니다(가정). 위에서 아래로 두 질문을 묻고, 맨 아래 칸이 그 결과입니다. 두 질문은 차단 시점과 순서를, evidence와 업무 영향은 다섯 수단 가운데 무엇을 쓸지를 정합니다."
-      ariaLabel="Containment 수단을 반출 여부와 memory 증거, 업무 영향으로 고르는 분기"
+      eyebrow="차단 방법"
+      title="자료가 계속 나간다면 무엇부터 해야 할까?"
+      description="새벽 2시 10분의 경보를 조사하는 상황이다. 반출이 계속되는지 먼저 본다. 다음으로 메모리에 있는 증거를 보존할 필요가 있는지 확인한다. 아래 다섯 가지 중 어떤 방법이 피해를 멈추면서 업무 중단을 줄일 수 있을지 살펴보자."
+      ariaLabel="자료 반출과 메모리 증거를 고려해 차단 시점과 방법을 정하는 두 질문"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
@@ -81,7 +81,7 @@ export default function ContainmentBranchViz() {
         return (
           <div className="min-w-0 space-y-2">
             <Question text="1. 데이터 반출이 지금도 진행 중인가?" state={scene.q1} />
-            <Question text="2. memory가 핵심 증거인가?" state={scene.q2} />
+            <Question text="2. 메모리에 있는 정보가 핵심 증거인가?" state={scene.q2} />
             <div className="rounded-lg border border-border bg-background p-3">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <p className="text-[11px] font-bold text-muted-foreground">{showReceipt ? "조치마다 남기는 기록" : "결과"}</p>
@@ -99,7 +99,7 @@ export default function ContainmentBranchViz() {
                 })}
               </div>
               <p className="mt-2 text-[11px] leading-5 text-muted-foreground">
-                {showReceipt ? "모든 조치에 남기는 기록 항목" : active === 1 || active === 2 ? "가지는 시점·순서를 정하고, 수단은 이 다섯 가운데서 고름" : "글이 든 다섯 수단 · host 전원 차단은 기본값이 아님"}
+                {showReceipt ? "모든 조치에 남기는 기록 항목" : active === 1 || active === 2 ? "질문으로 시점과 순서를 정하고, 상황에 맞게 방법을 선택한다" : "피해를 줄일 다섯 가지 방법"}
               </p>
             </div>
           </div>

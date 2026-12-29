@@ -6,10 +6,10 @@ import SceneShell from "./SceneShell";
  * 4 KiB: ld.shared.b32 4096/(32×4)=32번, ldmatrix.x4 4096/512=8번. Lane당 64 halves, register 32개로 같음.
  */
 const SCENES = [
-  { label: "행렬 하나", summary: "64값 ÷ 32 lane = lane당 2값", note: "Lane 32개가 8개 행의 주소를 나눠 주면 8×8 행렬 하나가 lane마다 2개씩 register에 담깁니다. 행 하나에 lane 4개가 붙는 칸 배치는 설명을 위한 그림입니다(가정)." },
-  { label: ".x4는 네 개", summary: "4 × 128 B = 512 B", note: "행렬 하나는 64값 × 2 B = 128 B이고 .x4는 그런 행렬 4개를 한 명령에 올립니다. 진한 칸은 lane 0의 몫으로, 네 행렬에서 2값씩 8값입니다." },
-  { label: "4 KiB의 명령 수", summary: "32번 → 8번", note: "Warp의 64×32 조각 4 KiB를 올립니다. ld.shared.b32는 lane마다 4 B, 명령 하나가 128 B라 32번이고 ldmatrix.x4는 512 B라 8번입니다. 칸 하나가 issue slot을 쓰는 명령 하나입니다." },
-  { label: "결과는 같습니다", summary: "lane당 64 halves · register 32개", note: "한 칸이 lane 0의 register 하나이고 같은 색이 한 명령으로 채운 묶음입니다. Register 하나에 16비트 값(halves) 2개가 들어가므로 어느 쪽이든 64 halves, register 32개이며 줄어든 것은 명령 수뿐입니다." },
+  { label: "행렬 한 장", summary: "64개 ÷ 레인 32개 = 2개씩", note: "레인 32개가 행 주소 8개를 나눠 제공한다. 8 × 8칸의 행렬을 읽으면 레인마다 값 두 개를 받는다. 한 행에 레인 네 개를 배치한 예다." },
+  { label: ".x4로 네 장 읽기", summary: "4 × 128 B = 512 B", note: "한 장에 2바이트짜리 값이 64개라 128바이트다. .x4로 네 장을 한 번에 읽는다. 진한 칸을 맡은 레인 0은 행렬마다 두 개씩 모두 여덟 값을 받는다." },
+  { label: "4KiB에 필요한 명령", summary: "32번 → 8번", note: "워프의 64 × 32칸은 4KiB다. ld.shared.b32는 레인당 4바이트씩 한 번에 128바이트를 읽어 32번이 든다. ldmatrix.x4는 한 번에 512바이트를 읽어 8번이면 된다. 한 칸이 명령을 내보낼 자리 하나다." },
+  { label: "레지스터 수는 같다", summary: "레인당 값 64개 · 레지스터 32개", note: "한 칸은 레인 0의 레지스터 하나다. 색이 같으면 한 명령으로 채운 칸이다. 레지스터마다 16비트 값이 두 개씩 들어간다. 양쪽 모두 값 64개에 레지스터 32개가 들고 명령 수만 줄어든다." },
 ] as const;
 
 const LANE_FILL = "#2563eb";
@@ -73,9 +73,9 @@ export default function LdmatrixLaneViz() {
   return (
     <SceneShell
       eyebrow="ldmatrix"
-      title="ldmatrix 한 번이 값을 lane마다 둘씩 나눠 담습니다"
-      description="Lane은 warp 안의 thread 하나입니다. Warp에는 lane이 32개 있고, fp16 값 하나는 2 B입니다. 진한 칸이 lane 0의 몫입니다."
-      ariaLabel="ldmatrix가 8×8 행렬을 32 lane에 나누고 명령 수를 32번에서 8번으로 줄이는 과정"
+      title="ldmatrix로 행렬 한 장을 읽으면 레인마다 값 두 개를 받는다"
+      description="워프에서 각 스레드가 레인 한 자리를 맡는다. 한 워프에는 레인 32개가 있다. FP16 값은 하나에 2바이트다. 진한 칸이 레인 0의 몫이다."
+      ariaLabel="8 × 8 행렬을 레인 32개에 나누고 전체 읽기 명령을 32번에서 8번으로 줄이는 과정"
       scenes={SCENES}
       render={(active) => (
         <svg viewBox="0 0 340 170" className="mx-auto h-auto w-full max-w-[520px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>
@@ -83,9 +83,9 @@ export default function LdmatrixLaneViz() {
           {active === 1 && (
             <g>
               {[0, 1, 2, 3].map((index) => <MiniMatrix key={index} x={8 + index * 83} index={index} />)}
-              <text x={170} y={120} textAnchor="middle" fontSize={11} fill="currentColor">행렬 하나 = 64값 × 2 B = 128 B</text>
-              <text x={170} y={138} textAnchor="middle" fontSize={11} fontWeight={700} fill="currentColor">한 명령 = 128 B × 4 = 512 B</text>
-              <text x={170} y={156} textAnchor="middle" fontSize={11} fill="#64748b">lane 0 = 2값 × 4 = 8값</text>
+              <text x={170} y={120} textAnchor="middle" fontSize={11} fill="currentColor">한 장에 64 × 2 = 128바이트</text>
+              <text x={170} y={138} textAnchor="middle" fontSize={11} fontWeight={700} fill="currentColor">한 번에 128 × 4 = 512바이트</text>
+              <text x={170} y={156} textAnchor="middle" fontSize={11} fill="#64748b">레인 0에 2 × 4 = 8개</text>
             </g>
           )}
           {active === 2 && (
@@ -96,8 +96,8 @@ export default function LdmatrixLaneViz() {
           )}
           {active === 3 && (
             <g>
-              <Strip y={24} title="ld.shared.b32 · 명령 하나에 1칸" count="register 32개" unit={10} total={32} cellsPerGroup={1} />
-              <Strip y={100} title="ldmatrix.x4 · 명령 하나에 4칸" count="register 32개" unit={10} total={32} cellsPerGroup={4} />
+              <Strip y={24} title="ld.shared.b32 · 한 번에 1칸" count="레지스터 32개" unit={10} total={32} cellsPerGroup={1} />
+              <Strip y={100} title="ldmatrix.x4 · 한 번에 4칸" count="레지스터 32개" unit={10} total={32} cellsPerGroup={4} />
             </g>
           )}
         </svg>

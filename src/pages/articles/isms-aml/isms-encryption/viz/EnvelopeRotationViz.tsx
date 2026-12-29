@@ -9,9 +9,9 @@ import SceneShell from "./SceneShell";
 type Box = { kd: string; ke: string; c: string; w: string; changed: readonly string[] };
 
 const SCENES = [
-  { label: "두 층으로 감쌉니다", summary: "data는 DEK, DEK는 KEK", kd: "v1", ke: "v1", c: "K_D v1", w: "K_E v1", changed: [] as string[], redo: "처음 저장", note: "계좌번호 M은 DEK K_D로 AEAD 암호화해 C로 저장하고, tenant·record 같은 metadata A는 함께 인증합니다. KMS/HSM 안의 KEK K_E는 data가 아니라 작은 DEK만 감싸 W를 만듭니다." },
-  { label: "경우 A: KEK만 교체", summary: "W만 rewrap · C 그대로", kd: "v1", ke: "v2", c: "K_D v1", w: "K_E v2", changed: ["ke", "w"], redo: "다시 쓰는 것: W 하나", note: "KEK만 바꿀 때는 검증한 DEK를 새 KEK v2로 다시 감싸면 됩니다. DEK가 그대로이므로 대량의 data ciphertext C는 건드리지 않습니다." },
-  { label: "경우 B: DEK 유출·정책 변경", summary: "C까지 다시 암호화", kd: "v2", ke: "v1", c: "K_D v2", w: "K_E v1", changed: ["kd", "c", "w"], redo: "다시 쓰는 것: C 전체 + W", note: "장면 1 상태에서 DEK가 유출됐거나 crypto policy가 바뀐 경우입니다. 새 DEK v2로 data ciphertext C를 계획적으로 다시 암호화하고, 새 DEK를 감싼 W도 새로 만듭니다." },
+  { label: "계좌번호와 자료용 키를 각각 보호한다", summary: "자료는 DEK로, DEK는 KEK로", kd: "v1", ke: "v1", c: "K_D v1", w: "K_E v1", changed: [] as string[], redo: "처음 저장한 C와 W", note: "자료용 키로 계좌번호를 암호화해 C를 만든다. 자료용 키 자체를 관리용 키로 감싼 결과가 W다. 두 키의 버전은 모두 1판으로 시작한다." },
+  { label: "관리용 키만 정기 교체한다", summary: "C는 유지하고 W를 새로 만든다", kd: "v1", ke: "v2", c: "K_D v1", w: "K_E v2", changed: ["ke", "w"], redo: "다시 저장할 값은 W", note: "자료용 키가 안전하다고 확인한 정기 교체다. 관리용 키를 2판으로 바꾸고, 기존 자료용 키를 새 관리용 키로 다시 감싸 W를 갱신한다. 계좌번호를 암호화한 C는 그대로 둔다." },
+  { label: "자료용 키가 노출됐다", summary: "C와 W를 모두 갱신한다", kd: "v2", ke: "v1", c: "K_D v2", w: "K_E v1", changed: ["kd", "c", "w"], redo: "다시 저장할 값은 C와 W", note: "처음 상태에서 이번에는 자료용 키가 노출됐다고 가정한다. 관리용 키의 안전성을 확인하고 새 자료용 키로 계좌 자료를 다시 암호화한다. 새 자료용 키도 감싸서 보관하고 이전 키의 사용을 중지한다." },
 ] as const;
 
 const BLUE = "#2563eb";
@@ -41,24 +41,24 @@ function Arrow({ x, y1, y2, label, anchor }: { x: number; y1: number; y2: number
 export default function EnvelopeRotationViz() {
   return (
     <SceneShell
-      eyebrow="Envelope encryption"
-      title="KEK만 바꾸면 작은 W만, DEK가 문제면 data까지 다시 씁니다"
-      description="DEK(data-encryption key)는 data를 직접 암호화하는 key, KEK(key-encryption key)는 KMS/HSM이 보호하며 DEK만 감싸는 key입니다. 장면 2·3의 노란 칸이 장면 1 상태와 비교해 새로 만들거나 다시 쓰는 것이고, v1·v2 표기는 그림용입니다(가정)."
-      ariaLabel="DEK와 KEK 두 층 구조, KEK 교체 시 rewrap, DEK 유출 시 data 재암호화 비교"
+      eyebrow="봉투 암호화"
+      title="자료용 키를 바꿔야 할 때는 계좌 자료도 다시 보호한다"
+      description="DEK는 자료를 직접 암호화하는 키다. KEK는 그 DEK를 감싸는 키로 키 관리 서비스나 하드웨어 보안 모듈에서 관리한다."
+      ariaLabel="관리용 키만 정기 교체할 때와 자료용 키까지 바꿀 때의 차이"
       scenes={SCENES}
       render={(active) => {
         const s: Box = SCENES[active];
         const hot = (k: string) => s.changed.includes(k);
         return (
           <svg viewBox="0 0 360 214" className="mx-auto h-auto w-full max-w-[540px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>
-            <text x={92} y={14} textAnchor="middle" fontSize={10} fill="#64748b">data 쪽 (양이 많음)</text>
-            <text x={270} y={14} textAnchor="middle" fontSize={10} fill="#64748b">key 쪽 (작음)</text>
-            <Node x={12} y={22} w={160} h={40} title="M + A" sub="계좌번호 + metadata" hot={false} />
+            <text x={92} y={14} textAnchor="middle" fontSize={10} fill="#64748b">계좌 자료</text>
+            <text x={270} y={14} textAnchor="middle" fontSize={10} fill="#64748b">키 보관</text>
+            <Node x={12} y={22} w={160} h={40} title="M + A" sub="계좌번호와 부가 정보" hot={false} />
             <Arrow x={92} y1={62} y2={100} label="AEAD (K_D로)" anchor="start" />
-            <Node x={12} y={100} w={160} h={58} title="C" sub="nonce·ciphertext·tag·key ID" extra={`(${s.c}로 암호화)`} hot={hot("c")} />
+            <Node x={12} y={100} w={160} h={58} title="C" sub="논스 · 암호문 · 태그 · 키 번호" extra={`(${s.c}로 암호화)`} hot={hot("c")} />
             <Node x={196} y={22} w={72} h={40} title="K_D" sub={`DEK ${s.kd}`} hot={hot("kd")} />
             <Arrow x={232} y1={62} y2={100} label="" anchor="start" />
-            <text x={225} y={93} textAnchor="end" fontSize={10} fill="#1e3a8a">Wrap (K_E로)</text>
+            <text x={225} y={93} textAnchor="end" fontSize={10} fill="#1e3a8a">감싸기</text>
             <line x1={284} x2={237} y1={72} y2={80} stroke={BLUE} strokeWidth={1} strokeDasharray="3 2" />
             <Node x={196} y={100} w={72} h={40} title="W" sub={`${s.w}로 감쌈`}hot={hot("w")} />
             <rect x={278} y={22} width={74} height={74} rx={6} fill="none" stroke="#94a3b8" strokeWidth={1} strokeDasharray="4 3" />

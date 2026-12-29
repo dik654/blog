@@ -166,15 +166,15 @@ export const defiArticles: Article[] = [
   },
   {
     slug: "curve-stable",
-    title: "Curve StableSwap: 1,000 → 999.899666",
+    title: "Curve StableSwap에서 1,000개를 넣고 약 999.899666개를 받는 과정",
     subcategory: "defi-dex",
     sections: [
-      { id: "overview", title: "교환 전체 흐름" },
-      { id: "official-fixture", title: "공식 fixture" },
-      { id: "normalize-state", title: "Rate와 xp" },
-      { id: "solve-output", title: "D·y·fee" },
-      { id: "amplification-risk", title: "A와 depeg 경계" },
-      { id: "failure-source", title: "실패와 공식 근거" },
+      { id: "overview", title: "두 자산의 잔액에서 실수령량까지 무엇이 바뀔까?" },
+      { id: "official-fixture", title: "공식 테스트에서 견적과 받은 양을 비교한다" },
+      { id: "normalize-state", title: "잔액을 같은 가치 단위로 바꿔 xp를 구한다" },
+      { id: "solve-output", title: "기준값 D를 유지하는 새 잔액 y를 구하고 수수료를 뺀다" },
+      { id: "amplification-risk", title: "외부 가치가 떨어지면 풀에 어떤 자산이 더 남을까?" },
+      { id: "failure-source", title: "최저 수령량에 못 미치면 입금도 취소된다" },
     ],
     component: () => import("@/pages/articles/blockchain/curve-stable"),
   },
@@ -182,84 +182,84 @@ export const defiArticles: Article[] = [
   /* ── Lending ── */
   {
     slug: "aave-v3",
-    title: "Aave V3: utilization·index·health·liquidation",
+    title: "Aave V3에서 이자를 반영한 잔액과 청산 기준을 계산하는 법",
     subcategory: "defi-lending",
     sections: [
   {
     "id": "overview",
-    "title": "1. 돈을 모아 빌려주되 담보가 버틸 수 있는지 계속 계산합니다"
+    "title": "1. 풀은 돈을 빌려주고 차입자의 담보 가치를 확인한다"
   },
   {
     "id": "black-box",
-    "title": "2. 돈을 맡기고 빌린 뒤 갚는 과정입니다"
+    "title": "2. 돈을 맡기고 빌린 뒤 갚기까지 어떤 기록이 남을까?"
   },
   {
     "id": "case",
-    "title": "3. 10000달러 중 8000달러를 빌려준 풀입니다"
+    "title": "3. 10000달러를 모아 8000달러를 빌려준 풀"
   },
   {
     "id": "parts",
-    "title": "4. 자산별 풀과 사람별 계정을 함께 관리합니다"
+    "title": "4. 자산별 풀과 개인별 계정에 나눠 적는 값"
   },
   {
     "id": "why-parts",
-    "title": "5. 부채를 갚을 담보와 오늘 인출할 돈은 다릅니다"
+    "title": "5. 담보가 충분해도 오늘 인출할 돈이 부족할 수 있다"
   },
   {
     "id": "names",
-    "title": "6. Reserve·index·health factor에 이름을 붙입니다"
+    "title": "6. 자금 사용률과 이자 계수, 청산 기준을 구분한다"
   },
   {
     "id": "account-trace",
-    "title": "7. C의 7000달러 차입을 계속 따라갑니다"
+    "title": "7. C가 7000달러를 빌리면 어느 잔액이 바뀔까?"
   },
   {
     "id": "atoken-debt",
-    "title": "8. 저장한 단위에 공통 계수를 곱해 현재 잔액을 얻습니다"
+    "title": "8. 저장한 단위에 공통 계수를 곱해 현재 잔액을 구한다"
   },
   {
     "id": "index-source",
-    "title": "9. 실제 코드는 공급을 내리고 부채를 올려 읽습니다"
+    "title": "9. 공급 잔액은 내리고 부채는 올려 읽는다"
   },
   {
     "id": "interest-rate",
-    "title": "10. 남은 자금이 적어지면 차입 이율이 빠르게 올라갑니다"
+    "title": "10. 남은 자금이 줄어들수록 차입 이율이 빠르게 오른다"
   },
   {
     "id": "rate-source",
-    "title": "11. 실제 분기는 정확히 80%일 때 아래 구간을 씁니다"
+    "title": "11. 사용률이 정확히 80%면 어느 구간의 이율을 쓸까?"
   },
   {
     "id": "liquidation",
-    "title": "12. 담보가 8000이면 청산 기준 가치6400이 부채7000보다 작습니다"
+    "title": "12. 담보가 8000이면 청산 기준 가치 6400은 부채 7000에 못 미친다"
   },
   {
     "id": "close-factor",
-    "title": "13. 청산 가능 상태여도 실제 갚는 양은 다시 제한됩니다"
+    "title": "13. 청산할 수 있어도 실제 갚는 양에는 한도가 있다"
   },
   {
     "id": "efficiency-mode",
-    "title": "14. 자산 조합에 따라 허용 비율과 차입 범위를 바꿉니다"
+    "title": "14. 자산 조합에 따라 허용 비율과 차입 범위가 달라진다"
   },
   {
     "id": "aave-v3-release-gate",
-    "title": "15. 같은 가격·계수·설정에서 실행 결과를 비교합니다"
+    "title": "15. 가격과 계수, 설정을 맞춰 결과를 대조한다"
   }
 ],
     component: () => import("@/pages/articles/blockchain/aave-v3"),
   },
   {
     slug: "compound-v3",
-    title: "Compound III는 한 base 자산과 담보를 어떻게 따로 관리할까요?",
+    title: "Compound III에서 기준 자산과 담보를 따로 관리하는 법",
     subcategory: "defi-lending",
     sections: [
-      { id: "overview", title: "한 base 자산과 담보 목록" },
-      { id: "comet-architecture", title: "부호 있는 principal과 독립 금리" },
+      { id: "overview", title: "Compound III는 왜 한 시장에서 한 자산만 빌려줄까?" },
+      { id: "comet-architecture", title: "원금의 부호로 공급과 차입을 어떻게 구분할까?" },
       {
         id: "collateral-borrow",
-        title: "차입선과 청산선 사이의 완충",
+        title: "추가 차입이 막혀도 바로 청산되지 않는 이유",
       },
-      { id: "liquidation", title: "흡수와 담보 판매의 분리" },
+      { id: "liquidation", title: "청산을 요청한 사람이 담보를 바로 받지 않는 이유" },
     ],
     component: () => import("@/pages/articles/blockchain/compound-v3"),
   },
@@ -267,124 +267,124 @@ export const defiArticles: Article[] = [
   /* ── Stablecoin ── */
   {
     slug: "stablecoin-overview",
-    title: "스테이블코인 개요 — 4가지 유형 & 안정성 메커니즘",
+    title: "스테이블코인의 4가지 유형과 상환 경로",
     subcategory: "defi-stablecoin",
     sections: [
   {
     "id": "overview",
-    "title": "1. 1달러에 가까운 가격을 유지하려면 돈을 돌려받는 길이 필요합니다"
+    "title": "1. 1달러를 목표로 하는 토큰을 받으면 어디서 바꿀까?"
   },
   {
     "id": "black-box",
-    "title": "2. 돈을 받고 토큰을 만들고 다시 돈으로 돌려줍니다"
+    "title": "2. 발행한 토큰이 상환 창구로 돌아오는 과정"
   },
   {
     "id": "case",
-    "title": "3. 0.97달러에 산 토큰을 1달러에 돌려받는 경우입니다"
+    "title": "3. 0.97달러에 산 토큰을 1달러에 상환한다면"
   },
   {
     "id": "parts",
-    "title": "4. 토큰 수량·갚을 자산·상환 자격을 함께 봅니다"
+    "title": "4. 누가 토큰을 세고 누가 돈을 지급할까?"
   },
   {
     "id": "why-parts",
-    "title": "5. 준비금이 충분해도 지금 지급할 현금은 부족할 수 있습니다"
+    "title": "5. 준비금이 충분해도 당장 현금이 모자라는 이유"
   },
   {
     "id": "names",
-    "title": "6. 목표 가격·시장 가격·상환 청구권은 다릅니다"
+    "title": "6. 목표 가격, 시장 가격, 상환 청구권은 어떻게 다를까?"
   },
   {
     "id": "redemption-trace",
-    "title": "7. 9700달러 매수부터 실제 10000달러 수령까지 추적합니다"
+    "title": "7. 시장에 낸 9700달러와 은행에 들어온 10000달러"
   },
   {
     "id": "source-terms",
-    "title": "8. 실제 약관은 상환 주체와 조건을 정합니다"
+    "title": "8. 약관으로 확인하는 직접 상환 자격"
   },
   {
     "id": "stabilization-mechanisms",
-    "title": "9. 같은 3% 이탈도 뒷받침하는 자산에 따라 복구가 다릅니다"
+    "title": "9. 같은 3% 이탈에도 가격이 회복되는 조건은 다르다"
   },
   {
     "id": "failure-boundaries",
-    "title": "10. 0.97달러를 보면 가격과 지급 경로를 함께 기록합니다"
+    "title": "10. 0.97달러라는 가격만으로 알 수 없는 것"
   },
   {
     "id": "stablecoin-release",
-    "title": "11. 발행에서 지급 완료까지 맞는지 검수합니다"
+    "title": "11. 발행에서 지급 완료까지 두 장부를 맞추는 법"
   }
 ],
     component: () => import("@/pages/articles/blockchain/stablecoin-overview"),
   },
   {
     slug: "usdc-circle",
-    title: "USDC: 100달러가 토큰이 되고 돌아오는 법",
+    title: "100달러로 발행한 USDC 중 40을 상환하는 과정",
     subcategory: "defi-stablecoin",
     sections: [
-      { id: "overview", title: "달러·token·가격의 차이" },
-      { id: "issuance-redemption", title: "입금·mint·burn·지급" },
-      { id: "cctp-burn-mint", title: "CCTP의 두 chain 이동" },
-      { id: "reserve-release", title: "준비금·권한·사업 모델" },
+      { id: "overview", title: "USDC를 가진 사람은 누구나 1달러를 받을 수 있을까?" },
+      { id: "issuance-redemption", title: "토큰을 발행하거나 소각할 때 은행 기록도 확인하는 이유" },
+      { id: "cctp-burn-mint", title: "CCTP는 한 체인에서 소각하고 다른 체인에서 발행한다" },
+      { id: "reserve-release", title: "준비금과 상환, 체인 간 이동, 관리 권한을 따로 확인하는 법" },
     ],
     component: () => import("@/pages/articles/blockchain/usdc-circle"),
   },
   {
     slug: "dai-maker",
-    title: "DAI & MakerDAO — CDP 기반 암호 담보 스테이블",
+    title: "담보를 맡기고 DAI를 꺼내면 금고에 얼마의 빚이 남을까?",
     subcategory: "defi-stablecoin",
     sections: [
-      { id: "overview", title: "DAI core 경계" },
-      { id: "vault-debt-collateral", title: "Vault 담보·부채 장부" },
-      { id: "liquidation-peg-tools", title: "청산·PSM 도구" },
-      { id: "dai-release", title: "Parameter·migration 검증" },
+      { id: "overview", title: "150달러어치 담보로 100 DAI를 발행하면 생기는 빚" },
+      { id: "vault-debt-collateral", title: "담보 수량과 현재 빚, 지갑 잔액은 어디에 기록될까?" },
+      { id: "liquidation-peg-tools", title: "담보를 파는 경매와 DAI를 바꾸는 PSM의 차이" },
+      { id: "dai-release", title: "같은 금고의 청산 조건을 다시 확인하는 법" },
     ],
     component: () => import("@/pages/articles/blockchain/dai-maker"),
   },
   {
     slug: "rwa-composition",
-    title: "기관 토큰화: BUIDL의 권리·평가·매매·현금 회수",
+    title: "BUIDL 펀드 지분의 권리와 평가액, 매매와 현금 회수",
     subcategory: "defi-stablecoin",
     sections: [
       {
         "id": "overview",
-        "title": "화면의 토큰 잔액이 실제 자산의 어떤 권리를 뜻하는가"
+        "title": "1. 지갑에 표시된 토큰은 어떤 권리를 나타낼까?"
       },
       {
         "id": "black-box",
-        "title": "자산을 운용하는 곳과 보유자를 기록하는 곳"
+        "title": "2. 자산 운용과 보관, 지분 등록은 누가 맡을까?"
       },
       {
         "id": "case",
-        "title": "순자산102를 100개로 나누면 개당1.02다"
+        "title": "3. 순자산 102를 지분 100개로 나누면 개당 1.02다"
       },
       {
         "id": "picture",
-        "title": "105−3의 자산 장부와 100개의 권리 장부를 맞춘다"
+        "title": "4. 자산 장부의 105−3과 지분 장부의 100개를 맞추는 법"
       },
       {
         "id": "need",
-        "title": "24시간 옮길 수 있어도 24시간 같은 가격으로 팔리지는 않는다"
+        "title": "5. 24시간 옮길 수 있는 지분도 24시간 같은 가격에 팔기는 어렵다"
       },
       {
         "id": "claim-asset-map",
-        "title": "순자산 가치와 명의개서, 시장 매매와 상환"
+        "title": "6. 지분을 매도할 때와 환매할 때 달라지는 기록"
       },
       {
         "id": "token-cashflow-control",
-        "title": "자격 확인에서 대금 회수까지 같은10개를 따라간다"
+        "title": "7. 자격 확인에서 대금 수령까지 지분 10개가 거치는 절차"
       },
       {
         "id": "source",
-        "title": "BUIDL은 국채 그 자체가 아니라 펀드 지분이다"
+        "title": "8. BUIDL 투자자가 갖는 권리는 펀드 지분이다"
       },
       {
         "id": "permissioned-market-stack",
-        "title": "Circle 교환과 UniswapX 거래는 회수 경로를 늘린다"
+        "title": "9. Circle과 UniswapX를 통해 지분을 파는 두 경로"
       },
       {
         "id": "rwa-release",
-        "title": "빠른 결제는 잘못된 평가와 회수 제한을 없애지 않는다"
+        "title": "10. 결제가 빨라도 평가액과 회수 조건을 따로 살펴야 하는 이유"
       }
     ],
     component: () => import("@/pages/articles/blockchain/rwa-composition"),

@@ -13,11 +13,11 @@ export const codeRefs: Record<string, CodeRef> = {
     lang: "go",
     code: validatorsRaw,
     highlight: [4, 74],
-    desc: "Prysm v7.3.1 · Fulu hot path의 lookahead 조회와 Electra식 16-bit precomputation",
+    desc: "Prysm v7.3.1 · Fulu 요청 경로의 lookahead 조회와 Electra식 16-bit 사전 계산",
     annotations: [
-      { lines: [4, 20], color: "sky", note: "현재 epoch이면 slot modulo slots-per-epoch로 proposer lookahead를 바로 읽습니다." },
-      { lines: [21, 41], color: "emerald", note: "Fulu 범위 밖에서는 seed·active indices로 proposer를 계산하는 fallback을 사용합니다." },
-      { lines: [43, 74], color: "amber", note: "Electra 이후에는 16-bit random value와 fork별 최대 effective balance를 비교합니다." },
+      { lines: [4, 20], color: "sky", note: "현재 epoch이면 slot을 slots-per-epoch로 나눈 나머지로 proposer lookahead를 바로 읽는다." },
+      { lines: [21, 41], color: "emerald", note: "Fulu 범위 밖에서는 seed·active indices로 proposer를 계산하는 fallback을 쓴다." },
+      { lines: [43, 74], color: "amber", note: "Electra 이후에는 16-bit random value와 fork별 최대 effective balance를 비교한다." },
     ],
   },
   "validator-propose-request": {
@@ -27,10 +27,10 @@ export const codeRefs: Record<string, CodeRef> = {
     highlight: [4, 82],
     desc: "Prysm v7.3.1 · key별 proposal lock, RANDAO 서명, candidate 요청, block 서명과 제출",
     annotations: [
-      { lines: [9, 18], color: "sky", note: "같은 proposer role과 public key의 동시 실행을 한 validator process 안에서 직렬화합니다." },
-      { lines: [13, 31], color: "emerald", note: "RANDAO reveal과 graffiti를 먼저 준비해 beacon node에 unsigned candidate를 요청합니다." },
-      { lines: [33, 48], color: "amber", note: "돌아온 block root를 proposer domain으로 서명하고 local slashing-protection check를 실행합니다." },
-      { lines: [50, 63], color: "violet", note: "Fulu block contents를 sidecar와 함께 제출 가능한 generic request로 묶습니다." },
+      { lines: [9, 18], color: "sky", note: "Proposer role과 public key가 같은 실행은 한 validator process 안에서 차례로 돌게 한다." },
+      { lines: [13, 31], color: "emerald", note: "RANDAO reveal과 graffiti를 먼저 마련해 beacon node에 unsigned candidate를 요청한다." },
+      { lines: [33, 48], color: "amber", note: "돌아온 block root를 proposer domain으로 서명하고 local slashing-protection check를 실행한다." },
+      { lines: [50, 63], color: "violet", note: "Fulu block contents를 sidecar와 함께 제출할 수 있는 generic request로 묶는다." },
     ],
   },
   "validator-sign-protect": {
@@ -40,9 +40,9 @@ export const codeRefs: Record<string, CodeRef> = {
     highlight: [33, 63],
     desc: "Prysm v7.3.1 · proposer signature가 만들어진 뒤 local slashing gate를 거쳐 제출되는 순서",
     annotations: [
-      { lines: [33, 44], color: "sky", note: "완성된 unsigned block을 proposer domain으로 서명합니다." },
-      { lines: [46, 48], color: "rose", note: "SlashableProposalCheck가 실패하면 이미 만든 signature를 제출하지 않습니다." },
-      { lines: [50, 63], color: "emerald", note: "통과한 Fulu signed block과 sidecar contents를 beacon node로 제출합니다." },
+      { lines: [33, 44], color: "sky", note: "완성된 unsigned block을 proposer domain으로 서명한다." },
+      { lines: [46, 48], color: "rose", note: "SlashableProposalCheck가 실패하면 이미 만든 signature를 제출하지 않는다." },
+      { lines: [50, 63], color: "emerald", note: "통과한 Fulu signed block과 sidecar contents를 beacon node로 제출한다." },
     ],
   },
   "beacon-api-v3": {
@@ -52,9 +52,9 @@ export const codeRefs: Record<string, CodeRef> = {
     highlight: [4, 27],
     desc: "Prysm v7.3.1 · Fulu는 v3 GET, Gloas부터 v4 POST를 선택",
     annotations: [
-      { lines: [11, 16], color: "sky", note: "RANDAO reveal과 32-byte graffiti를 query input으로 만듭니다." },
-      { lines: [18, 20], color: "violet", note: "Gloas fork부터는 builder config body를 받는 v4 경로로 분기합니다." },
-      { lines: [21, 27], color: "emerald", note: "Fulu는 /eth/v3/validator/blocks/{slot}의 SSZ 응답을 해석합니다." },
+      { lines: [11, 16], color: "sky", note: "RANDAO reveal과 32-byte graffiti를 query input으로 만든다." },
+      { lines: [18, 20], color: "violet", note: "Gloas fork부터는 builder config body를 받는 v4 경로로 갈라진다." },
+      { lines: [21, 27], color: "emerald", note: "Fulu는 /eth/v3/validator/blocks/{slot}의 SSZ 응답을 해석한다." },
     ],
   },
   "beacon-parent": {
@@ -64,10 +64,10 @@ export const codeRefs: Record<string, CodeRef> = {
     highlight: [4, 42],
     desc: "Prysm v7.3.1 · proposer readiness, parent head/state와 proposer index 고정",
     annotations: [
-      { lines: [4, 13], color: "rose", note: "Syncing 또는 execution-optimistic beacon node는 candidate를 만들지 않습니다." },
-      { lines: [14, 32], color: "sky", note: "Proposer parent와 state를 구하고 slot·graffiti·RANDAO·parent를 empty block에 채웁니다." },
-      { lines: [27, 32], color: "emerald", note: "Slot 353 state의 Fulu lookahead에서 proposer index를 다시 확인합니다." },
-      { lines: [35, 42], color: "amber", note: "Fork choice를 갱신한 뒤 proposer head를 parent root로 사용합니다." },
+      { lines: [4, 13], color: "rose", note: "Syncing 또는 execution-optimistic 상태의 beacon node는 candidate를 만들지 않는다." },
+      { lines: [14, 32], color: "sky", note: "Proposer parent와 state를 구하고 slot·graffiti·RANDAO·parent를 빈 block에 채운다." },
+      { lines: [27, 32], color: "emerald", note: "Slot 353 state의 Fulu lookahead에서 proposer index를 다시 확인한다." },
+      { lines: [35, 42], color: "amber", note: "Fork choice를 갱신한 뒤 proposer head를 parent root로 쓴다." },
     ],
   },
   "fulu-assembly": {
@@ -77,10 +77,10 @@ export const codeRefs: Record<string, CodeRef> = {
     highlight: [4, 61],
     desc: "Prysm v7.3.1 · consensus pool 수집과 local·builder execution data 선택 뒤 root 계산",
     annotations: [
-      { lines: [4, 26], color: "sky", note: "Eth1 data, attestations, deposits, slashings, exits, sync aggregate와 BLS changes를 body에 채웁니다." },
-      { lines: [28, 32], color: "emerald", note: "Consensus field 수집은 execution payload 경로와 겹쳐 진행됩니다." },
-      { lines: [32, 49], color: "amber", note: "Local payload를 먼저 요구하고 조건에 따라 builder bid를 조회합니다." },
-      { lines: [49, 61], color: "violet", note: "Execution data를 고르고 consensus 수집과 합류한 뒤 post-state root를 채웁니다." },
+      { lines: [4, 26], color: "sky", note: "Eth1 data, attestations, deposits, slashings, exits, sync aggregate와 BLS changes를 body에 채운다." },
+      { lines: [28, 32], color: "emerald", note: "Consensus field 수집은 execution payload 경로와 겹쳐 진행된다." },
+      { lines: [32, 49], color: "amber", note: "Local payload를 먼저 요구하고, 조건이 맞으면 builder bid를 조회한다." },
+      { lines: [49, 61], color: "violet", note: "Execution data를 고르고 consensus 수집이 끝나기를 기다린 뒤 post-state root를 채운다." },
     ],
   },
   "proposal-state-root": {
@@ -90,10 +90,10 @@ export const codeRefs: Record<string, CodeRef> = {
     highlight: [4, 64],
     desc: "Prysm v7.3.1 · parent state에서 candidate transition을 실행해 state_root 계산",
     annotations: [
-      { lines: [4, 14], color: "emerald", note: "계산한 full post-state의 hash-tree-root를 block에 넣을 byte로 반환합니다." },
-      { lines: [16, 30], color: "sky", note: "Parent root로 pre-state를 가져와 같은 block processing transition을 실행합니다." },
-      { lines: [32, 38], color: "violet", note: "재시도 횟수는 context에 기록하며 최대 3회로 제한합니다." },
-      { lines: [39, 64], color: "amber", note: "일부 pool operation 오류만 해당 목록을 비운 뒤 candidate 계산을 다시 시도합니다." },
+      { lines: [4, 14], color: "emerald", note: "계산한 full post-state의 hash-tree-root를 block에 넣을 byte로 돌려준다." },
+      { lines: [16, 30], color: "sky", note: "Parent root로 pre-state를 가져와 같은 block processing transition을 실행한다." },
+      { lines: [32, 38], color: "violet", note: "재시도 횟수는 context에 기록하며 최대 3회로 제한한다." },
+      { lines: [39, 64], color: "amber", note: "일부 pool operation 오류에 한해 해당 목록을 비우고 candidate 계산을 다시 시도한다." },
     ],
   },
   "beacon-publish": {
@@ -103,10 +103,10 @@ export const codeRefs: Record<string, CodeRef> = {
     highlight: [4, 39],
     desc: "Prysm v7.3.1 · signed block identity 계산, local receive·gossip과 Fulu sidecar 전파",
     annotations: [
-      { lines: [4, 15], color: "sky", note: "Signed block을 해석하고 제출 receipt에 사용할 block root를 계산합니다." },
-      { lines: [17, 25], color: "emerald", note: "Fulu full block의 blob·data-column sidecar를 제출 request에서 복원합니다." },
-      { lines: [27, 35], color: "violet", note: "Block은 local receive와 gossip 경로로, sidecar는 별도 broadcast/receive 경로로 보냅니다." },
-      { lines: [37, 39], color: "amber", note: "반환 root는 제출 identity이며 head나 finality 결과가 아닙니다." },
+      { lines: [4, 15], color: "sky", note: "Signed block을 해석하고 제출 응답에 쓸 block root를 계산한다." },
+      { lines: [17, 25], color: "emerald", note: "Fulu full block의 blob·data-column sidecar를 제출 request에서 복원한다." },
+      { lines: [27, 35], color: "violet", note: "Block은 local receive와 gossip 경로로, sidecar는 별도 broadcast/receive 경로로 보낸다." },
+      { lines: [37, 39], color: "amber", note: "반환하는 root는 제출했다는 식별값이며 head나 finality 결과가 아니다." },
     ],
   },
 };

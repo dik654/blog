@@ -11,10 +11,10 @@ interface LayoutScene extends ShellScene {
 }
 
 const SCENES: readonly LayoutScene[] = [
-  { label: "연속 원소 배정", summary: "thread 0 · 원소 0~3", note: "Layout이 한 thread에 연속 원소 여러 개를 배정했습니다. 아직 원소마다 load 하나로 그렸습니다.", mode: "lanes", loads: "load 4개" },
-  { label: "128-bit 하나로", summary: "load 4개 → 1개", note: "Pointer 정렬과 16 배수 같은 속성이 specialization으로 보장되면 LLVM으로 낮출 때 load가 128-bit 명령 하나로 합쳐집니다.", mode: "merged", loads: "128-bit load 1개" },
-  { label: "이웃 thread도 연속", summary: "coalescing도 함께", note: "Warp 안의 thread들이 연속 주소를 받아 coalescing도 얻습니다. 이웃 thread들의 메모리 요청을 하나로 합치는 일입니다.", mode: "coalesced", loads: "thread 네 개의 연속 구간" },
-  { label: "Stride로 띄엄띄엄", summary: "vectorization 사라짐", note: "Offset이 띄엄띄엄이면 연속 배정을 못 해 vectorization이 사라지고, 성능이 몇 배 떨어져도 코드는 그대로 컴파일됩니다.", mode: "stride", loads: "load 4개 · 컴파일 오류 없음" },
+  { label: "연속한 원소 배정", summary: "스레드 0 · 원소 0~3", note: "스레드 하나에 이어진 원소 여러 개를 배정했다. 여기서는 원소마다 읽기 하나씩을 그렸다.", mode: "lanes", loads: "읽기 4번" },
+  { label: "128비트 한 번에 읽기", summary: "읽기 4번 → 1번", note: "주소가 잘 정렬돼 있고 길이가 16의 배수라는 등의 조건이 맞으면 LLVM으로 변환할 때 128비트 읽기 하나로 합칠 수 있다.", mode: "merged", loads: "128비트 읽기 1번" },
+  { label: "이웃 스레드도 연속 배정", summary: "메모리 접근도 묶는다", note: "한 워프의 여러 스레드에 연속한 주소를 주면 이웃한 요청을 묶어 한꺼번에 처리할 수 있다.", mode: "coalesced", loads: "스레드 네 개의 연속 구간" },
+  { label: "보폭이 클 때", summary: "벡터화가 사라짐", note: "주소가 서로 떨어지면 연속한 값으로 묶기 어렵다. 실행 속도가 몇 배나 느려져도 컴파일은 성공할 수 있다.", mode: "stride", loads: "읽기 4번 · 컴파일 성공" },
 ];
 
 const CELLS = 16;
@@ -39,17 +39,17 @@ export default function VectorizeLayoutViz() {
   return (
     <SceneShell
       eyebrow="연속 배정의 효과"
-      title="연속 주소를 받은 thread만 load를 한 번에 묶을 수 있습니다"
-      description="위 줄은 메모리 원소, 아래 막대는 thread의 load입니다. fp32로 잡으면 128-bit에 원소 4개가 들어갑니다(가정)."
-      note="Thread마다 원소 4개, stride 2는 예시입니다(가정)."
-      ariaLabel="연속 offset과 stride offset에서 load가 합쳐지는지 비교"
+      title="한 스레드가 연속한 값을 맡으면 여러 번의 읽기를 묶을 수 있다"
+      description="위는 메모리 원소이고 아래 막대는 한 스레드의 읽기다. 여기서는 FP32를 써서 128비트에 값 네 개가 들어간다."
+      note="스레드마다 원소 네 개를 맡고 띄엄띄엄 읽는 예의 보폭은 2다."
+      ariaLabel="이어진 주소와 떨어진 주소에서 읽기 명령을 묶을 수 있는지 비교"
       scenes={SCENES}
       render={(active) => {
         const { mode, loads } = SCENES[active];
         const threadStarts = mode === "coalesced" ? [0, 4, 8, 12] : [0];
         return (
           <svg viewBox="0 0 324 170" className="mx-auto block w-full max-w-[520px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>
-            <text x={X0} y={16} fontSize={12} fill="currentColor">메모리 offset</text>
+            <text x={X0} y={16} fontSize={12} fill="currentColor">메모리 위치</text>
             {Array.from({ length: CELLS }, (_, index) => {
               const owner = ownerOf(mode, index);
               const color = owner >= 0 ? THREAD_COLORS[owner] : SLATE;

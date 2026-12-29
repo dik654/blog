@@ -4,131 +4,131 @@ export const ethereumArticles: Article[] = [
   /* ── Core Protocol: 이더리움 자체 ── */
   {
     slug: "node-architecture",
-    title: "이더리움 노드 한 대: 계산과 기록 선택이 만나는 과정",
+    title: "이더리움 노드에서 거래를 계산하고 따를 블록을 고르는 과정",
     subcategory: "eth-core",
     sections: [
   {
     "id": "overview",
-    "title": "1. 전체 구조"
+    "title": "1. 한 노드에서 계산과 선택을 나눠 맡는 두 프로그램"
   },
   {
     "id": "black-box",
-    "title": "2. 요청 흐름"
+    "title": "2. 송금과 블록 후보가 서로 다른 길로 들어온다"
   },
   {
     "id": "case",
-    "title": "3. 잔액 계산"
+    "title": "3. 10 ETH를 보낸 뒤 두 계정에 남은 잔액"
   },
   {
     "id": "parts",
-    "title": "4. 두 저장소"
+    "title": "4. 두 저장소에 같은 블록을 어떻게 기록할까?"
   },
   {
     "id": "why-parts",
-    "title": "5. 자료 부족"
+    "title": "5. 부모 상태가 없으면 판정을 보류하는 이유"
   },
   {
     "id": "payload-state",
-    "title": "6. 상태 구분"
+    "title": "6. 실행 검증을 통과하면 어느 기록이 바뀔까?"
   },
   {
     "id": "release",
-    "title": "7. 다시 전체로"
+    "title": "7. 두 프로그램이 기록을 맞춘 뒤 확인할 것"
   },
   {
     "id": "deeper",
-    "title": "8. 다음 글"
+    "title": "8. 호출 규격과 구현, 장애 복구를 더 살펴보려면"
   }
 ],
     component: () => import("@/pages/articles/ethereum/node-architecture"),
   },
   {
     slug: "fork-id",
-    title: "Fork ID (EIP-2124) 분석",
+    title: "두 노드가 Fork ID(EIP-2124)로 이더리움의 변경 이력을 대조하는 법",
     subcategory: "eth-core",
     sections: [
-      { id: "overview", title: "Fork ID가 거르는 것" },
-      { id: "forkhash", title: "CRC32 누산과 FORK_NEXT" },
-      { id: "validation", title: "로컬·원격 판정 행렬" },
-      { id: "release", title: "경계 테스트와 배포" },
+      { id: "overview", title: "높이 12와 9인 두 노드가 연결을 유지하는 이유" },
+      { id: "forkhash", title: "높이 9에서는 5까지 CRC32를 계산하고 10은 따로 알린다" },
+      { id: "validation", title: "상대가 알려 온 두 값으로 동기화 방향을 판단한다" },
+      { id: "release", title: "변경 전후의 블록 번호와 시간을 대조한다" },
     ],
     component: () => import("@/pages/articles/ethereum/fork-id"),
   },
   {
     slug: "evm-fundamentals",
-    title: "EVM 완전 분석: 스택 머신에서 인터프리터까지",
+    title: "EVM은 덧셈 명령을 어떻게 실행할까?",
     subcategory: "eth-core",
     sections: [
   {
     "id": "overview",
-    "title": "1. 여러 컴퓨터가 같은 지시를 실행해 같은 결과를 얻습니다"
+    "title": "1. 여러 컴퓨터가 같은 지시를 실행해 같은 결과를 얻는다"
   },
   {
     "id": "black-box",
-    "title": "2. 실행 조건을 준비하고, 한 줄씩 계산하고, 결과를 정리합니다"
+    "title": "2. 실행할 조건부터 결과를 남길 범위까지 정한다"
   },
   {
     "id": "case",
-    "title": "3. 2와 3을 올리고 더하는 데 예산 9를 씁니다"
+    "title": "3. 2와 3을 올리고 더하는 데 예산 9를 쓴다"
   },
   {
     "id": "parts",
-    "title": "4. 지금 위치, 임시 값, 오래 남는 값을 따로 보관합니다"
+    "title": "4. 명령 위치와 임시 값, 오래 남길 값을 따로 기록한다"
   },
   {
     "id": "why-parts",
-    "title": "5. 명령 바이트와 숫자 바이트를 구분해야 합니다"
+    "title": "5. 명령 바이트와 숫자 바이트를 구분한다"
   },
   {
     "id": "names",
-    "title": "6. EVM은 정해진 명령 규칙을 실행하는 가상 머신입니다"
+    "title": "6. EVM은 공통의 명령 규칙을 따르는 가상 머신이다"
   },
   {
     "id": "machine-step",
-    "title": "7. 60 02 60 03 01 00을 한 명령씩 읽습니다"
+    "title": "7. 60 02 60 03 01 00을 한 명령씩 읽는다"
   },
   {
     "id": "word-rule",
-    "title": "8. 256비트를 넘은 덧셈 결과는 나머지만 남습니다"
+    "title": "8. 덧셈 결과가 256비트를 넘으면 나머지만 남긴다"
   },
   {
     "id": "reference-code",
-    "title": "9. add 함수가 두 값을 꺼내고 예산과 위치를 바꿉니다"
+    "title": "9. add 함수가 두 값을 꺼내고 예산과 위치를 바꾼다"
   },
   {
     "id": "gas-state",
-    "title": "10. 실행 예산과 되돌릴 범위는 서로 다른 기록입니다"
+    "title": "10. 실행 예산과 변경 기록은 어디에 쓰일까?"
   },
   {
     "id": "release",
-    "title": "11. 정상 종료, REVERT, 예외 종료를 구분합니다"
+    "title": "11. 정상 종료와 REVERT, 예외 종료에서 남는 값이 다르다"
   }
 ],
     component: () => import("@/pages/articles/blockchain/evm-fundamentals"),
   },
   {
     slug: "evm-advanced",
-    title: "EVM 심화: Create · DelegateCall · StaticCall",
+    title: "EVM의 중첩 호출과 계약 생성",
     subcategory: "eth-core",
     sections: [
-      { id: "overview", title: "1. Proxy 요청 한 번" },
-      { id: "call-context", title: "2. 호출 권한표" },
-      { id: "memory-create", title: "3. CREATE2와 memory" },
-      { id: "release", title: "4. 하위 실패와 복구" },
+      { id: "overview", title: "1. 다른 계약의 코드를 쓰면 누구의 상태가 바뀔까?" },
+      { id: "call-context", title: "2. 호출 명령에 따라 코드와 저장소의 주인이 달라진다" },
+      { id: "memory-create", title: "3. CREATE2가 정한 주소와 배포 뒤에 남는 코드" },
+      { id: "release", title: "4. 하위 호출이 실패하면 상위 호출이 다음 동작을 정한다" },
     ],
     component: () => import("@/pages/articles/blockchain/evm-advanced"),
   },
   {
     slug: "merkle-patricia-trie",
-    title: "Ethereum MPT: 주소에서 stateRoot까지",
+    title: "이더리움 MPT에서 주소와 계정 잔액을 확인하는 법",
     subcategory: "eth-core",
     sections: [
-      { id: "overview", title: "1. stateRoot에서 계정 값 확인" },
-      { id: "path-encoding", title: "2. 주소를 nibble 경로로 변환" },
-      { id: "root-proof", title: "3. RLP 참조와 root 검증" },
-      { id: "proof-failures", title: "4. 포함·부재·잘못된 증명" },
-      { id: "state-tries", title: "5. Account와 storage root 중첩" },
-      { id: "evidence", title: "6. 프로토콜과 구현 근거" },
+      { id: "overview", title: "1. 이 블록에서 내 계정의 잔액은 10일까?" },
+      { id: "path-encoding", title: "2. 주소에서 얻은 64칸의 경로를 어떻게 줄일까?" },
+      { id: "root-proof", title: "3. 하위 노드의 길이가 32바이트에 이르면 참조 방식이 바뀐다" },
+      { id: "proof-failures", title: "4. 계정이 없는 경우와 증명이 빠진 경우를 가린다" },
+      { id: "state-tries", title: "5. 계약의 저장소 루트는 계정 값 안에 있다" },
+      { id: "evidence", title: "6. 문서와 코드에서 검증 근거를 찾는다" },
     ],
     component: () => import("@/pages/articles/ethereum/merkle-patricia-trie"),
   },

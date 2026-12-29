@@ -10,10 +10,10 @@ const MAX_N = 7;
 const QS = Array.from({ length: MAX_N }, (_, i) => i + 1);
 
 const SCENES = [
-  { label: "n=3, f=1", summary: "안전 q≥3 · 진행 q≤2 → 없음", n: 3, f: 1, note: "안전하려면 2q>4라 q는 3 이상이어야 합니다. 그런데 한 명이 침묵하면 두 명만 남아 q는 2 이하여야 합니다. 두 조건을 함께 만족하는 칸이 없습니다(n=3f)." },
-  { label: "n=4, f=1", summary: "안전 q≥3 · 진행 q≤3 → q=3", n: 4, f: 1, note: "2q>5라 q≥3, 남은 세 명으로 채워야 하니 q≤3입니다. 겹치는 칸은 q=3 하나이고, 이것이 3절의 네 명 중 세 명입니다(n=3f+1, q=2f+1)." },
-  { label: "n=6, f=2", summary: "안전 q≥5 · 진행 q≤4 → 없음", n: 6, f: 2, note: "2q>8이라 q≥5, 두 명이 침묵하면 네 명만 남아 q≤4입니다. 다시 겹치는 칸이 없습니다(n=3f)." },
-  { label: "n=7, f=2", summary: "안전 q≥5 · 진행 q≤5 → q=5", n: 7, f: 2, note: "2q>9라 q≥5, 다섯 명이 남으니 q≤5입니다. 겹치는 칸은 q=5입니다. n=3f+1=7, q=2f+1=5로 일반식과 같습니다." },
+  { label: "n=3, f=1", summary: "안전 q≥3 · 진행 q≤2 → 없음", n: 3, f: 1, note: "안전하려면 2q>4이므로 q는 3 이상이어야 한다. 한 명이 침묵하면 두 명만 남아 q는 2 이하여야 한다. 두 조건을 함께 만족하는 칸이 없다(n=3f)." },
+  { label: "n=4, f=1", summary: "안전 q≥3 · 진행 q≤3 → q=3", n: 4, f: 1, note: "2q>5라서 q≥3이다. 남은 세 명으로 채워야 하니 q≤3이다. 공통으로 가능한 값은 q=3뿐이다. 3절에서 본 네 명 중 세 명에 해당한다(n=3f+1, q=2f+1)." },
+  { label: "n=6, f=2", summary: "안전 q≥5 · 진행 q≤4 → 없음", n: 6, f: 2, note: "2q>8이라 q≥5이다. 두 명이 침묵하면 네 명만 남으므로 q≤4여야 한다. 이번에도 두 조건을 모두 만족하는 칸이 없다(n=3f)." },
+  { label: "n=7, f=2", summary: "안전 q≥5 · 진행 q≤5 → q=5", n: 7, f: 2, note: "2q>9라 q≥5이고 다섯 명이 남으니 q≤5다. 겹치는 칸은 q=5다. n=3f+1=7, q=2f+1=5로 일반식과 같다." },
 ] as const;
 
 function Cell({ on, absent, color, text }: { on: boolean; absent: boolean; color: string; text: string }) {
@@ -32,8 +32,8 @@ export default function QuorumRangeViz() {
   return (
     <SceneShell
       eyebrow="q가 들어갈 자리"
-      title="안전 조건과 진행 조건이 같은 q에서 만나려면 n이 3f보다 커야 합니다"
-      description="한 칸이 필요 동의 수 q 하나입니다. 위 줄은 안전 조건 2q > n+f(두 묶음의 겹침 2q−n이 f보다 큼), 가운데 줄은 f명이 모두 침묵해도 채울 수 있는 진행 조건 q ≤ n−f입니다. 점선 칸은 q가 n보다 커서 쓸 수 없는 자리입니다."
+      title="안전 조건과 진행 조건을 같은 q로 만족하려면 n이 3f보다 커야 한다"
+      description="한 칸은 동의가 필요한 사람 수 q를 나타낸다. 위 줄은 겹치는 사람 수 2q−n이 f보다 크다는 안전 조건 2q > n+f다. 가운데 줄은 f명이 모두 침묵해도 채울 수 있는 진행 조건 q ≤ n−f다. q가 n보다 커서 쓸 수 없는 자리는 점선으로 그렸다."
       ariaLabel="n과 f에 따라 안전 조건과 진행 조건을 함께 만족하는 q의 범위"
       scenes={SCENES}
       render={(active) => {

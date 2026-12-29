@@ -23,9 +23,9 @@ const DONE: readonly number[] = [0, 1, 2].map(
 );
 
 const SCENES = [
-  { label: "거리 0 · stage 1", summary: "tile 간격 2.0 µs", note: "필요할 때 요청하면 load가 끝날 때까지 계산이 멈춥니다. Load와 계산이 차례로 놓여 숨기는 것이 없습니다." },
-  { label: "거리 1 · stage 2", summary: "tile 간격 1.2 µs", note: "다음 tile을 계산 전에 요청하면 load가 계산과 겹칩니다. 다만 계산 0.8 µs 안에 load 1.2 µs가 끝나지 않아 tile마다 계산이 0.4 µs씩 기다립니다." },
-  { label: "거리 2 · stage 3", summary: "⌈1.2 / 0.8⌉ = 2 → 간격 0.8 µs", note: "1.2 / 0.8 = 1.5를 올림한 ⌈L/C⌉ = 2 이상으로 거리를 잡으면 첫 tile의 1.2 µs 뒤로는 tile이 계산 전에 도착해 있어 계산의 기다림이 사라집니다. 회색 점선은 도착한 tile이 칸에서 차례를 기다리는 시간입니다. 대신 stage가 하나 늘어 tile 한 벌의 shared memory를 더 씁니다." },
+  { label: "거리 0 · 한 칸", summary: "처리 간격 2.0µs", note: "필요할 때 요청하면 읽기가 끝날 때까지 계산이 멈춘다. 읽기와 계산이 차례로 진행된다." },
+  { label: "거리 1 · 두 칸", summary: "처리 간격 1.2µs", note: "계산 전에 다음 타일을 요청한다. 읽는 데 1.2µs가 걸려 계산하는 0.8µs 안에 끝나지 않는다. 매번 다음 계산까지 0.4µs씩 기다린다." },
+  { label: "거리 2 · 세 칸", summary: "⌈1.2 ÷ 0.8⌉ = 2 → 간격 0.8µs", note: "1.2 ÷ 0.8 = 1.5를 올려 두 타일 앞서 요청한다. 첫 타일을 받는 1.2µs가 지나면 나머지는 계산 전에 도착한다. 회색 점선은 타일이 칸에서 기다리는 시간이다. 한 칸이 늘어 타일 한 벌만큼 공유 메모리를 더 쓴다." },
 ] as const;
 
 const X0 = 42;
@@ -55,10 +55,10 @@ function Bar({ start, length, y, kind }: { start: number; length: number; y: num
 export default function PrefetchDistanceViz() {
   return (
     <SceneShell
-      eyebrow="Prefetch 거리"
-      title="몇 tile 앞서 요청하느냐가 계산의 기다림을 정합니다"
-      description="가로줄 하나가 tile 하나입니다. 점선 상자는 load, 진한 상자는 계산입니다. Stage는 도착한 tile을 받아 두는 shared memory 칸입니다. 뒤의 overlap 절에서 쓰는 load L = 1.2 µs, 계산 C = 0.8 µs를 빌렸고, load 요청끼리는 겹쳐 진행된다고 놓았습니다(가정)."
-      ariaLabel="prefetch 거리 0, 1, 2에서 tile별 load와 계산의 시간 배치 비교"
+      eyebrow="미리 읽는 거리"
+      title="몇 타일 앞서 요청하면 기다리지 않고 계산할 수 있을까"
+      description="한 줄이 타일 하나다. 점선 상자는 읽기, 진한 상자는 계산이다. 타일을 받을 칸은 공유 메모리에 둔다. 읽기 L은 1.2µs, 계산 C는 0.8µs로 놓았다. 이 예에서는 읽기 요청끼리도 겹칠 수 있다."
+      ariaLabel="미리 읽는 거리가 0과 1과 2일 때 타일별 읽기와 계산의 시간 비교"
       scenes={SCENES}
       render={(active) => (
         <div className="min-w-0">
@@ -76,7 +76,7 @@ export default function PrefetchDistanceViz() {
               const previousEnd = k > 0 ? timing(active, k - 1).compute + C : span.compute;
               return (
                 <g key={k}>
-                  <text x={X0 - 6} y={y + 12} textAnchor="end" fontSize={11} fill="#64748b">{`tile ${k}`}</text>
+                  <text x={X0 - 6} y={y + 12} textAnchor="end" fontSize={11} fill="#64748b">{`타일 ${k}`}</text>
                   <Bar start={span.load} length={L} y={y} kind="load" />
                   {waits > 0.01 && span.load + L < HORIZON && (
                     <line x1={X0 + (span.load + L) * PX} x2={X0 + Math.min(span.compute, HORIZON) * PX} y1={y + 8} y2={y + 8} stroke="#94a3b8" strokeWidth={1} strokeDasharray="2 2" />
@@ -92,20 +92,20 @@ export default function PrefetchDistanceViz() {
           <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs sm:text-sm">
             <span className="flex items-center gap-1.5">
               <svg width="20" height="6" aria-hidden="true"><line x1="0" x2="20" y1="3" y2="3" stroke="#dc2626" strokeWidth={1.25} /></svg>
-              앞 계산이 끝나고 다음 계산이 기다린 시간
+              다음 계산까지 빈 시간
             </span>
             <span className="flex items-center gap-1.5">
               <svg width="20" height="6" aria-hidden="true"><line x1="0" x2="20" y1="3" y2="3" stroke="#94a3b8" strokeWidth={1} strokeDasharray="2 2" /></svg>
-              도착한 tile이 칸에서 기다린 시간
+              타일이 칸에서 기다린 시간
             </span>
           </div>
           <div className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs sm:text-sm">
             <span className="flex items-center gap-1.5">
-              <span className="text-muted-foreground">Shared memory stage</span>
+              <span className="text-muted-foreground">공유 메모리 칸 수</span>
               {[0, 1, 2].map((slot) => (
                 <span key={slot} className={`inline-block h-4 w-6 rounded-sm border ${slot <= active ? "border-blue-600 bg-blue-600/30" : "border-dashed border-border"}`} />
               ))}
-              <span className="font-mono font-bold">{active + 1}벌</span>
+              <span className="font-mono font-bold">{active + 1}칸</span>
             </span>
             <span className="font-mono font-bold">{`6 µs까지 끝난 계산 ${DONE[active]}개`}</span>
           </div>

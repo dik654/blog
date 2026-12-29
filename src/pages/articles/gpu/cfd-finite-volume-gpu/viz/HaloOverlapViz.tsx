@@ -19,36 +19,36 @@ interface Scene {
 
 const SCENES: readonly Scene[] = [
   {
-    label: "Partition 경계와 halo (가정)",
-    summary: "A3 ↔ B0이 서로의 이웃",
-    note: "Mesh를 GPU A와 B에 네 cell씩 나눴다고 가정합니다. A3의 오른쪽 face 이웃 B0은 다른 GPU에 있으므로, A는 B0 값의 복사본(halo)을 받아야 그 face flux를 계산할 수 있습니다. B도 A3의 복사본이 필요합니다.",
+    label: "경계에서 주고받는 값",
+    summary: "A3와 B0이 서로 이웃한다",
+    note: "GPU A와 B에 네 칸씩 나눠 맡긴다. A3의 오른쪽 이웃 B0은 다른 GPU에 있다. A3의 오른쪽 면을 지나는 양을 구하려면 B0의 복사본이 필요하다. B도 A3의 값이 필요하다.",
     interior: "idle",
     boundary: "idle",
     halo: "none",
     phase: -1,
   },
   {
-    label: "Interior 계산과 halo 교환을 동시에",
-    summary: "기다리지 않는 cell부터",
-    note: "A0–A2와 B1–B3은 같은 GPU 안의 이웃만 읽으므로 halo를 기다릴 필요가 없습니다. 이 interior cells를 계산하는 동안 경계 cell 값을 보내고 받으면 두 일이 겹칩니다.",
+    label: "내부 계산과 통신",
+    summary: "기다리지 않는 셀부터 계산한다",
+    note: "A0부터 A2와 B1부터 B3은 같은 GPU의 이웃만 읽는다. 이 셀들을 계산하는 동안 경곗값을 보내고 받으면 두 일이 겹친다.",
     interior: "compute",
     boundary: "wait",
     halo: "flight",
     phase: 0,
   },
   {
-    label: "받은 뒤 경계 cell 계산",
-    summary: "A3·B0은 halo 도착 후",
-    note: "A3과 B0은 halo가 도착해야 계산할 수 있습니다. 통신이 interior 계산보다 길면 경계 cell이 그만큼 기다릴 수 있어 partition boundary가 별도 critical path가 됩니다.",
+    label: "경계 셀 계산",
+    summary: "A3와 B0은 복사본이 필요하다",
+    note: "A3와 B0은 이웃의 값이 도착해야 계산할 수 있다. 통신이 내부 계산보다 오래 걸리면 더 기다려야 하므로 경계를 처리하는 시간이 전체 시간을 결정할 수 있다.",
     interior: "done",
     boundary: "compute",
     halo: "arrived",
     phase: 1,
   },
   {
-    label: "Global reduction",
-    summary: "두 GPU가 모두 모여야 끝",
-    note: "Residual norm이나 CFL의 min처럼 모든 cell의 값을 하나로 줄이는 계산은 두 GPU의 결과가 다 모여야 끝납니다. 그래서 이것도 local flux kernel 밖의 critical path입니다.",
+    label: "전체 집계",
+    summary: "두 GPU가 결과를 모은다",
+    note: "잔차의 노름이나 CFL 조건으로 정하는 가장 짧은 시간 간격은 두 GPU의 값이 모여야 구할 수 있다. 각 장치에서 플럭스를 구하는 시간 외에 이 집계 시간도 따져야 한다.",
     interior: "done",
     boundary: "done",
     halo: "arrived",
@@ -57,9 +57,9 @@ const SCENES: readonly Scene[] = [
 ];
 
 const PHASES = [
-  ["interior 계산", "halo 보내기·받기"],
-  ["경계 cell 계산", "—"],
-  ["모든 GPU가 대기", "global reduction (min · norm)"],
+  ["내부 계산", "경곗값 교환"],
+  ["경계 계산", "—"],
+  ["장치 대기", "최솟값과 노름"],
 ] as const;
 
 const TONE: Record<CellState, string> = {
@@ -74,7 +74,7 @@ function Cell({ name, state, edge }: { name: string; state: CellState; edge?: bo
   return (
     <div className={`flex h-12 min-w-0 flex-col items-center justify-center rounded-md border text-xs ${TONE[state]} ${edge ? "border-[1.25px]" : ""}`}>
       <strong className="font-mono">{name}</strong>
-      <span className="h-4 text-[10px] leading-4">{MARK[state]}</span>
+      <span className="h-4 text-xs leading-4">{MARK[state]}</span>
     </div>
   );
 }
@@ -85,7 +85,7 @@ function Halo({ name, halo }: { name: string; halo: Scene["halo"] }) {
   return (
     <div className={`flex h-12 min-w-0 flex-col items-center justify-center rounded-md border border-dashed text-xs ${tone}`}>
       <span className="font-mono text-[11px]">{name}</span>
-      <span className="text-[10px] leading-4">halo {text}</span>
+      <span className="text-xs leading-4">halo {text}</span>
     </div>
   );
 }
@@ -93,11 +93,11 @@ function Halo({ name, halo }: { name: string; halo: Scene["halo"] }) {
 export default function HaloOverlapViz() {
   return (
     <SceneShell
-      eyebrow="Multi-GPU 한 step의 순서"
-      title="Halo를 기다리는 cell과 기다리지 않는 cell을 나눠 겹칩니다"
-      description="위는 두 GPU에 나눈 cell과 경계 복사본(halo, 점선 칸), 아래는 한 step 안의 작업 순서입니다. 칸 너비는 시간 길이가 아닙니다."
-      note="GPU 두 개·partition당 cell 4개는 설명용 가정입니다. 실제로 얼마나 겹치는지는 interior 계산 시간과 통신 시간을 측정해야 알 수 있습니다."
-      ariaLabel="두 GPU partition에서 interior 계산과 halo 교환을 겹치고 경계 cell과 global reduction이 뒤따르는 순서"
+      eyebrow="GPU 두 개의 한 단계"
+      title="이웃의 값을 기다리는 동안 내부를 계산한다"
+      description="위쪽 점선 칸은 경곗값의 복사본이다. 아래쪽은 한 단계의 작업 순서다. 칸 너비와 소요 시간은 무관하다."
+      note="GPU 두 개에 네 칸씩 둔 예다. 얼마나 겹쳐 진행할 수 있는지 알려면 내부 계산 시간과 통신 시간을 재야 한다."
+      ariaLabel="두 GPU가 내부를 계산하며 경곗값을 교환한 뒤 경계 셀을 계산하고 결과를 모으는 순서"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
@@ -105,7 +105,7 @@ export default function HaloOverlapViz() {
           <div className="min-w-0 space-y-4">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="min-w-0">
-                <p className="mb-1 font-mono text-[10px] font-bold text-muted-foreground">GPU A</p>
+                <p className="mb-1 font-mono text-xs font-bold text-muted-foreground">GPU A</p>
                 <div className="grid grid-cols-5 gap-1">
                   {["A0", "A1", "A2"].map((name) => <Cell key={name} name={name} state={scene.interior} />)}
                   <Cell name="A3" state={scene.boundary} edge />
@@ -113,7 +113,7 @@ export default function HaloOverlapViz() {
                 </div>
               </div>
               <div className="min-w-0">
-                <p className="mb-1 font-mono text-[10px] font-bold text-muted-foreground">GPU B</p>
+                <p className="mb-1 font-mono text-xs font-bold text-muted-foreground">GPU B</p>
                 <div className="grid grid-cols-5 gap-1">
                   <Halo name="A3 복사" halo={scene.halo} />
                   <Cell name="B0" state={scene.boundary} edge />

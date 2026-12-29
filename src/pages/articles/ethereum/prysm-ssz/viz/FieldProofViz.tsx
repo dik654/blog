@@ -25,7 +25,7 @@ const SCENES: readonly ProofScene[] = [
   {
     label: "칸 번호 매기기",
     summary: "1 × 4 + 1 = 5",
-    note: "Generalized index는 root를 1로 두고, 번호 k인 칸의 왼쪽 아래를 2k, 오른쪽 아래를 2k+1로 매긴 번호입니다. 폭 4인 맨 아래 줄은 4부터 시작하고, 0부터 센 field 위치 1인 validators는 4 + 1 = 5입니다.",
+    note: "Generalized index는 root를 1로 두고, 번호 k인 칸의 왼쪽 아래를 2k, 오른쪽 아래를 2k+1로 매긴 번호다. 폭 4인 맨 아래 줄은 4부터 시작하므로, 0부터 센 field 위치가 1인 validators는 4 + 1 = 5다.",
     tones: { ...ALL_BASE, "5": "target" },
     path: [],
     payload: [],
@@ -33,7 +33,7 @@ const SCENES: readonly ProofScene[] = [
   {
     label: "번호가 곧 경로",
     summary: "5 = 101₂ → 왼쪽, 오른쪽",
-    note: "5를 2진수로 쓰면 101입니다. 맨 앞 1은 root이고, 남은 0은 왼쪽(1 → 2), 1은 오른쪽(2 → 5)입니다. 번호만 보고 root에서 validators까지 내려가는 길을 압니다.",
+    note: "5를 2진수로 쓰면 101이다. 맨 앞 1은 root이고, 남은 0은 왼쪽(1 → 2), 1은 오른쪽(2 → 5)을 뜻한다. 번호만 보면 root에서 validators까지 내려가는 길을 알 수 있다.",
     tones: { ...ALL_BASE, "1": "active", "2": "active", "5": "target" },
     path: [["1", "2"], ["2", "5"]],
     payload: [],
@@ -41,7 +41,7 @@ const SCENES: readonly ProofScene[] = [
   {
     label: "Sibling 두 개",
     summary: "2 × 32 = 64 B",
-    note: "경로 위 각 칸의 옆 칸이 sibling입니다. 5의 옆은 slot root(4), 2의 옆은 오른쪽 subtree root(3)입니다. 이 두 hash가 proof payload 64 bytes입니다.",
+    note: "경로 위에 있는 각 칸의 옆 칸이 sibling이다. 5의 옆은 slot root(4), 2의 옆은 오른쪽 subtree root(3)이고, 이 hash 두 개가 proof에 담는 64 bytes다.",
     tones: { ...ALL_BASE, "5": "target", "4": "sibling", "3": "sibling" },
     path: [["1", "2"], ["2", "5"]],
     payload: [
@@ -52,7 +52,7 @@ const SCENES: readonly ProofScene[] = [
   {
     label: "Root까지 다시 계산",
     summary: "H(H(4‖5)‖3) = 9dfd…32cc ✓",
-    note: "Verifier는 validators root와 slot root로 2를 만들고, 3을 붙여 root를 계산합니다. 미리 신뢰한 root 9dfd…32cc와 같으면 validators가 그 root 안에 있다는 뜻입니다. 그 root가 chain에서 유효한지는 이 계산이 말해 주지 않습니다.",
+    note: "Verifier는 validators root와 slot root로 2를 만들고, 거기에 3을 붙여 root를 계산한다. 미리 신뢰한 root 9dfd…32cc와 같으면 validators가 그 root 안에 있다는 뜻이다. 다만 그 root가 chain에서 유효한지는 이 계산으로 알 수 없다.",
     tones: { ...ALL_BASE, "5": "target", "4": "sibling", "3": "sibling", "2": "active", "1": "active" },
     path: [["1", "2"], ["2", "5"], ["2", "4"], ["1", "3"]],
     payload: [
@@ -63,7 +63,7 @@ const SCENES: readonly ProofScene[] = [
   {
     label: "(가정) slot과 함께 증명",
     summary: "128 B → 32 B",
-    note: "가정으로 slot(4)과 validators(5)를 함께 증명합니다. 단일 proof를 이으면 {5, 3}과 {4, 3}으로 hash 4개, 128 bytes입니다. 4와 5는 서로의 target이라 계산할 수 있고 3은 한 번만 있으면 되므로, 합친 proof에는 3 하나 32 bytes만 남습니다.",
+    note: "slot(4)과 validators(5)를 함께 증명한다고 가정하자. 단일 proof를 이어 붙이면 {5, 3}과 {4, 3}이라 hash 4개, 128 bytes다. 그런데 4와 5는 둘 다 증명 대상이라 서로의 옆 칸을 따로 받을 필요가 없고 3은 한 번만 있으면 되므로, 합친 proof에는 3 하나인 32 bytes만 남는다.",
     tones: { ...ALL_BASE, "4": "target", "5": "target", "3": "sibling", "2": "active", "1": "active" },
     path: [["1", "2"], ["2", "5"], ["2", "4"], ["1", "3"]],
     payload: [{ name: "3 · H(6‖7)", tone: "sibling" }],
@@ -71,7 +71,7 @@ const SCENES: readonly ProofScene[] = [
   {
     label: "(가정) helper가 빠지면",
     summary: "3이 없으면 root 계산 불가",
-    note: "같은 가정에서 helper 3이 빠지면 2까지만 계산되고 root는 만들 수 없으므로 parser가 거부해야 합니다. 본문은 duplicate target, ancestor·descendant가 겹치는 target, 필요 없는 초과 node도 같은 단계에서 거부해야 한다고 말합니다.",
+    note: "같은 가정에서 helper 3이 빠지면 2까지만 계산되고 root는 만들 수 없으므로 parser가 거부해야 한다. 같은 대상의 중복, 조상 칸과 자손 칸이 겹치는 대상, 필요 없이 남는 node도 같은 단계에서 거부해야 한다.",
     tones: { ...ALL_BASE, "4": "target", "5": "target", "2": "active", "3": "missing", "1": "missing" },
     values: { "3": "없음", "1": "계산 불가" },
     path: [["2", "5"], ["2", "4"]],
@@ -83,8 +83,8 @@ export default function FieldProofViz() {
   return (
     <SceneShell
       eyebrow="Generalized index · proof"
-      title="칸 번호 5가 경로를 정하고, 옆 칸 두 개가 증명이 됩니다"
-      description="상자 앞 숫자가 generalized index입니다. 초록은 증명할 field, 주황은 proof에 담는 sibling hash, 파랑은 verifier가 다시 계산하는 칸입니다."
+      title="경로를 정하는 번호 5, 증명이 되는 옆 칸 둘"
+      description="상자 앞의 숫자가 generalized index다. 초록은 증명할 field, 주황은 proof에 담는 sibling hash, 파랑은 verifier가 다시 계산하는 칸이다."
       ariaLabel="validators field의 generalized index 5, 경로, sibling proof, root 재계산과 multiproof"
       scenes={SCENES}
       render={(active) => {

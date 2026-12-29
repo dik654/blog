@@ -1,3 +1,5 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { FIRST_LOOK, UPLOAD_REVIEW } from "./viz/sectionHeads.shorts";
 import IsmsOperationsArticle from "../isms-operations-article";
 import ZoneFlowViz from "./viz/ZoneFlowViz";
 import DecisionLayersViz from "./viz/DecisionLayersViz";
@@ -8,6 +10,8 @@ export default function ModernSecurityInfraArticle() {
   return (
     <IsmsOperationsArticle
       article="isms-security-infra"
+      overviewViz={<ShortExplainer spec={FIRST_LOOK} />}
+      releaseViz={<ShortExplainer spec={UPLOAD_REVIEW} />}
       vizBefore={{
         "first:0": <ZoneFlowViz />,
         "first:1": <DecisionLayersViz />,

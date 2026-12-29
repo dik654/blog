@@ -29,7 +29,7 @@ const SCENES: readonly OffsetScene[] = [
   {
     label: "Offset 16이 가리키는 곳",
     summary: "fixed 0–15 · variable 16–31",
-    note: "Bytes 8–11에 적힌 offset 16은 길이가 아니라 위치입니다. Container 첫 byte에서 16칸 떨어진 곳부터 validators 내용이 시작합니다.",
+    note: "Bytes 8–11에 적힌 offset 16은 길이가 아니라 위치다. Container의 첫 byte에서 16칸 떨어진 곳부터 validators 내용이 시작한다.",
     offset: 16,
     end: 32,
     verdict: "ok",
@@ -38,7 +38,7 @@ const SCENES: readonly OffsetScene[] = [
   {
     label: "길이와 원소 수",
     summary: "32 − 16 = 16 B → 16 ÷ 8 = 2개",
-    note: "Slice 길이는 payload 끝 32에서 offset 16을 뺀 16 bytes입니다. 16은 uint64 폭 8의 배수이고 원소 수 2는 limit 4 이하라서 이때 [10, 20]을 할당합니다.",
+    note: "구간(slice) 길이는 payload 끝 32에서 offset 16을 뺀 16 bytes다. 16은 uint64 폭 8의 배수이고 원소 수 2는 limit 4 이하라서, 이때 [10, 20]을 담을 메모리를 잡는다.",
     offset: 16,
     end: 32,
     verdict: "ok",
@@ -47,7 +47,7 @@ const SCENES: readonly OffsetScene[] = [
   {
     label: "Offset 12",
     summary: "12 < 16 → 거부",
-    note: "Offset 12는 epoch가 들어 있는 fixed part 안쪽을 가리킵니다. Variable 내용이 fixed part를 침범하므로 할당 전에 거부합니다.",
+    note: "Offset 12는 epoch가 들어 있는 fixed part 안쪽을 가리킨다. 가변 내용이 고정 부분을 침범하므로 메모리를 잡기 전에 거부한다.",
     offset: 12,
     end: 32,
     verdict: "bad",
@@ -56,7 +56,7 @@ const SCENES: readonly OffsetScene[] = [
   {
     label: "Offset 40",
     summary: "40 > 32 → 거부",
-    note: "Payload는 32 bytes에서 끝나는데 offset 40은 그 밖을 가리킵니다. 읽을 bytes가 없으므로 범위 초과로 거부합니다.",
+    note: "Payload는 32 bytes에서 끝나는데 offset 40은 그 바깥을 가리킨다. 읽을 bytes가 없으니 범위 초과로 거부한다.",
     offset: 40,
     end: 32,
     verdict: "bad",
@@ -65,7 +65,7 @@ const SCENES: readonly OffsetScene[] = [
   {
     label: "(가정) 길이 10 slice",
     summary: "10 mod 8 = 2 → 거부",
-    note: "가정으로 payload가 26 bytes에서 끝난다고 하면 slice는 26 − 16 = 10 bytes입니다. 8 bytes씩 나누면 2 bytes가 남아 uint64 원소로 맞아떨어지지 않으므로 정렬 실패로 거부합니다.",
+    note: "Payload가 26 bytes에서 끝난다고 가정하면 slice는 26 − 16 = 10 bytes다. 8 bytes씩 나누면 2 bytes가 남아 uint64 원소로 맞아떨어지지 않으므로 정렬 실패로 거부한다.",
     offset: 16,
     end: 26,
     verdict: "bad",
@@ -87,8 +87,8 @@ export default function OffsetCheckViz() {
   return (
     <SceneShell
       eyebrow="Bounded decode"
-      title="Offset이 가리키는 자리를 먼저 검사한 뒤 읽습니다"
-      description="칸 하나가 1 byte입니다. 회색은 fixed part의 slot·epoch, 주황은 4-byte offset, 파랑은 validators 내용입니다. 점선 칸은 payload 밖입니다."
+      title="Offset이 가리키는 자리를 검사한 뒤 읽기"
+      description="칸 하나가 1 byte다. 회색은 fixed part의 slot·epoch, 주황은 4-byte offset, 파랑은 validators 내용이고, 점선 칸은 payload 바깥이다."
       ariaLabel="SSZ decoder가 offset 범위, slice 길이와 원소 수를 검사하는 장면"
       scenes={SCENES}
       render={(active) => {

@@ -8,56 +8,56 @@ import SceneShell from "./SceneShell";
  */
 const SCENES = [
   {
-    label: "Firewall: 이 flow가 열려 있는가",
-    summary: "443 → 허용",
-    question: "source·destination·service가 허용 flow와 맞는가",
-    note: "Firewall은 L3/L4(IP 주소와 port 수준) 또는 application-aware 조건으로 flow를 허용·거부합니다. 443이 통과됐다는 것은 이 연결이 열려 있다는 뜻이지, 요청한 사람이 그 급여를 볼 수 있다는 뜻이 아닙니다.",
+    label: "방화벽은 연결할 수 있는지 본다",
+    summary: "443번 포트로 연결 허용",
+    question: "출발지와 목적지, 서비스가 허용한 경로와 맞는가?",
+    note: "방화벽은 IP 주소와 포트처럼 네트워크·전송 계층에서 확인할 수 있는 정보로 연결 여부를 정한다. 일부 장비는 응용 프로그램도 구별한다.",
   },
   {
-    label: "WAF: 아는 공격 pattern이 있는가",
-    summary: "parsing·rule 범위 안에서만 검사",
-    question: "해석할 수 있는 HTTP request에 rule이 아는 pattern이 있는가",
-    note: "WAF는 HTTP를 해석할 수 있고 rule set이 다루는 범위에서만 payload를 봅니다. 그래서 업무 권한 판단, parameterized query(입력값을 SQL 문과 따로 넘기는 방식), output encoding(화면에 낼 때 특수문자를 바꾸는 처리)을 대신하지 못합니다.",
+    label: "웹 방화벽은 요청 내용을 검사한다",
+    summary: "해석할 수 있는 내용과 규칙의 범위",
+    question: "해석한 HTTP 요청에서 검사 규칙에 해당하는 특징이 발견됐는가?",
+    note: "웹 방화벽은 해석한 내용 중 정해 둔 규칙에 해당하는 부분을 찾는다. 입력값과 질의문을 분리하고 출력값을 안전하게 변환하는 일은 서비스가 맡는다.",
   },
   {
-    label: "Application: 이 사람이 볼 수 있는가",
-    summary: "403 · DB query·data effect 0",
-    question: "이 사용자가 이 직원의 급여를 볼 권한이 있는가",
-    note: "앞의 두 지점을 다 지나도 다른 직원 급여를 볼 권한이 없으면 application이 403으로 돌려보냅니다. 이때 DB에 query가 가지 않고 data effect가 0인지를 확인합니다.",
+    label: "급여 서비스는 열람 권한을 확인한다",
+    summary: "403으로 거절 · 급여 질의 영 건",
+    question: "이 사용자에게 해당 직원의 급여를 볼 권한이 있는가?",
+    note: "앞의 두 곳을 통과해도 다른 직원의 급여를 읽을 권한이 없으면 여기서 403 응답을 보낸다. 이 예에서는 급여 데이터를 조회하거나 바꾸지 않는다.",
   },
   {
-    label: "VPN: 닿을 수 있게 해 줄 뿐",
-    summary: "tunnel 성공 ≠ app role",
-    question: "그래서 이 사용자의 업무 role은 무엇인가 — VPN은 답하지 않음",
-    note: "VPN이 성공하면 원격 사용자와 인증된 tunnel이 생기고 내부 서비스에 network로 닿을 수 있게 됩니다. App role은 생기지 않으므로 급여를 볼 수 있는지는 여전히 application이 판단합니다.",
+    label: "VPN은 접속한 상대를 확인한다",
+    summary: "터널 연결 뒤에도 권한 검사가 남는다",
+    question: "VPN으로 접속한 사용자에게 어떤 업무를 허용할지는 누가 결정하는가?",
+    note: "원격 사용자와 인증된 통신 터널을 만들면 내부 서비스를 이용할 경로가 생긴다. 사용자의 역할과 급여 열람 권한은 서비스에서 따로 확인한다.",
   },
 ] as const;
 
-const SLOTS = ["요청", "Firewall", "WAF", "Application", "DB"] as const;
+const SLOTS = ["요청", "방화벽", "WAF", "서비스", "DB"] as const;
 
 /** 장면별 각 칸의 결과. null은 이 장면에서 아직 판단하지 않은 칸. */
 const VERDICTS: readonly (readonly (string | null)[])[] = [
   ["직원 A", "443 허용", null, null, null],
-  ["직원 A", "443 허용", "pattern 없음", null, null],
-  ["직원 A", "443 허용", "pattern 없음", "403", "query 0"],
-  ["원격 직원 A", null, null, "role 판단", null],
+  ["직원 A", "443 허용", "일치 없음", null, null],
+  ["직원 A", "443 허용", "일치 없음", "403", "질의 0건"],
+  ["원격 직원 A", null, null, "역할 확인", null],
 ];
 const FOCUS: readonly number[] = [1, 2, 3, 3];
 const FOOT: readonly string[] = [
   "통과는 다음 지점으로 넘어간다는 뜻일 뿐",
   "통과는 다음 지점으로 넘어간다는 뜻일 뿐",
   "앞 두 지점의 ‘허용’은 권한 판단이 아님",
-  "tunnel이 생겨도 role은 application이 따로 판단",
+  "터널을 연결해도 업무 권한은 서비스가 따로 판단한다",
 ];
 
 export default function DecisionLayersViz() {
   return (
     <SceneShell
       eyebrow="각 지점의 질문"
-      title="443이 통과됐다고 급여를 볼 권한이 생기지는 않습니다"
-      description="급여 조회 요청 하나가 지나가는 지점마다 서로 다른 질문에 답합니다. 주황 칸이 지금 답하는 지점이고, —는 그 장면에서 다루지 않는 칸입니다."
-      note="장비의 앞뒤 순서와 ‘직원 A’는 이 그림이 둔 예(가정)입니다. 403과 DB effect 0은 이 글 release 표의 기대 결과입니다."
-      ariaLabel="Firewall, WAF, application, VPN이 각각 판단하는 질문"
+      title="443번 포트를 지나도 열람 권한을 확인해야 한다"
+      description="직원 A가 급여를 요청했다. 주황색으로 표시한 곳에서 무엇을 확인하는지 살펴보자."
+      note="장치의 배치와 직원 A는 가정이다. 권한이 없으면 이 서비스는 403을 돌려주고 급여를 조회하지 않는다."
+      ariaLabel="방화벽과 웹 방화벽, 급여 서비스와 VPN이 각각 확인하는 조건"
       scenes={SCENES}
       render={(active) => {
         const verdicts = VERDICTS[active];
@@ -66,14 +66,14 @@ export default function DecisionLayersViz() {
         return (
           <div className="min-w-0" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>
             <p className={`mb-2 rounded-md border px-3 py-1.5 text-xs font-semibold leading-5 sm:text-sm ${vpn ? "border-blue-600/60 text-blue-700 dark:text-blue-400" : "invisible border-transparent"}`}>
-              VPN tunnel: 원격 사용자 ⇒ 내부 서비스 · 인증된 연결, network로 닿음
+              VPN으로 원격 사용자와 내부 서비스 사이에 통신 경로가 생긴다
             </p>
             <ol className="grid min-w-0 gap-1.5 sm:grid-cols-5 sm:gap-2">
               {SLOTS.map((name, i) => {
                 const v = verdicts[i];
                 const isFocus = i === focus;
                 const label = vpn && i === 0 ? "원격 사용자" : name;
-                const bad = v === "403" || v === "query 0";
+                const bad = v === "403" || v === "질의 0건";
                 return (
                   <li key={name} className="grid min-w-0 grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-2 sm:grid-cols-1 sm:gap-1.5">
                     <span

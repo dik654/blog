@@ -6,10 +6,10 @@ export const PRYSM_SLOT_PROCESSING_NODE = {
   medium: "article",
   parentHref: "/cs/blockchain/prysm#overview",
   parentLabel: "Prysm 전체 구조",
-  question: "Slot 30의 state는 block이 없는 slot 31·32를 지나 어떻게 block 33 직전 state가 됩니까?",
+  question: "Slot 30의 상태는 block이 없는 slot 31·32를 지나 어떻게 block 33 직전 상태가 될까?",
   region: "per-slot transition · historical roots · epoch boundary · fork upgrade · skip-slot cache",
   closure:
-    "Prysm은 target block의 slot으로 곧바로 숫자만 바꾸지 않습니다. 현재 slot마다 state root와 latest block root를 같은 historical index에 기록하고, zero인 latest header state root를 한 번 backfill합니다. 다음 slot이 epoch 시작이면 slot을 올리기 전에 fork별 epoch transition을 실행합니다. Slot 증가 뒤에는 그 slot에서 활성화되는 fork schema를 적용합니다. SkipSlotCache는 이 순서를 건너뛰는 장부가 아니라 같은 입력에서 이미 계산한 중간 state를 복사해 재사용하는 프로세스 내 최적화이며, 재시작 뒤 남는 durable state가 아닙니다.",
+    "Prysm은 목표 block의 slot으로 숫자만 바꾸지 않는다. 현재 slot마다 state root와 latest block root를 같은 번호의 과거 기록 칸에 적고, latest header의 state root가 zero면 한 번 채운다. 다음 slot이 epoch 시작이면 slot을 올리기 전에 fork별 epoch transition을 실행하고, slot을 올린 뒤에는 그 slot에서 켜지는 fork의 형식을 적용한다. SkipSlotCache는 이 순서를 건너뛰는 장부가 아니다. 같은 입력에서 이미 계산한 중간 상태를 복사해 다시 쓰는 프로세스 안의 최적화이며, 재시작 뒤에 남는 상태도 아니다.",
   curriculumPrevious: {
     href: "/cs/blockchain/prysm-beacon-state#overview",
     label: "Prysm BeaconState",

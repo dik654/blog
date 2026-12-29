@@ -6,15 +6,15 @@ import SceneShell from "./SceneShell";
  * A·B 읽기는 공통이라 세지 않음.
  */
 const SCENES = [
-  { label: "GEMM kernel", summary: "쓰기 32 = 누적 32 MiB", note: "M = N = K = 4096이고 값 하나가 2 B인 bf16이면 출력 C는 4096 × 4096 × 2 B = 32 MiB입니다. 첫 kernel이 C를 HBM에 씁니다." },
-  { label: "bias kernel", summary: "32 + 64 = 누적 96 MiB", note: "다음 kernel은 C를 다시 읽고(32), bias를 더한 뒤 다시 씁니다(32). Bias는 결과 값에 더하는 보정 값입니다." },
-  { label: "GELU kernel", summary: "96 + 64 = 누적 160 MiB", note: "GELU도 읽고 쓰므로 64가 더해집니다. Kernel을 나눈 경계마다 왕복 한 번이 생깁니다. GELU는 활성화 함수의 하나입니다." },
-  { label: "Epilogue로 합치면", summary: "store 한 번 = 32 MiB", note: "Epilogue는 계산 끝에 붙는 마무리 단계입니다. 곱셈 결과를 모으는 accumulator가 register에 있는 동안 bias와 GELU를 적용해 store는 한 번입니다. 3.35 TB/s 상한으로 약 50.1 µs가 약 10.0 µs로 줄지만 GELU 계산·launch·cache를 뺀 장부입니다." },
+  { label: "행렬 곱셈", summary: "쓰기 32 = 누적 32MiB", note: "M, N, K가 모두 4,096이고 BF16 한 값이 2바이트다. 첫 커널이 출력 C를 HBM에 쓴다. 4,096 × 4,096 × 2바이트는 32MiB다." },
+  { label: "편향 더하기", summary: "32 + 64 = 누적 96MiB", note: "다음 커널은 C를 읽고 편향을 더해 다시 쓴다. 읽기와 쓰기가 32MiB씩이다. 편향은 결과에 더하는 보정값이다." },
+  { label: "GELU 적용", summary: "96 + 64 = 누적 160MiB", note: "활성화 함수인 GELU도 읽고 쓰므로 64MiB가 추가된다. 커널을 나눈 자리마다 결과가 한 번 왕복한다." },
+  { label: "마무리할 때 합치면", summary: "한 번 쓰면 32MiB", note: "레지스터에 누산값이 남아 있을 때 편향을 더하고 GELU를 적용하면 한 번만 쓰면 된다. 3.35TB/s로 옮길 때 약 50.1µs가 약 10.0µs로 준다. GELU 계산과 실행 요청, 캐시 효과는 제외했다." },
 ] as const;
 
 const KERNELS = [
   { name: "GEMM", read: false },
-  { name: "bias", read: true },
+  { name: "편향", read: true },
   { name: "GELU", read: true },
 ] as const;
 
@@ -41,10 +41,10 @@ function Flow({ x, up, label, on }: { x: number; up: boolean; label: string; on:
 export default function RoundTripLedgerViz() {
   return (
     <SceneShell
-      eyebrow="출력 쪽 HBM 왕복"
-      title="Kernel을 나눌 때마다 같은 32 MiB가 다시 오갑니다"
-      description="위 띠가 HBM, 아래 상자가 kernel(GPU에 따로 내리는 프로그램)입니다. 화살표 하나가 C 32 MiB의 읽기 또는 쓰기입니다. A·B 읽기는 두 경우에 공통이라 세지 않았습니다."
-      ariaLabel="세 kernel로 나눌 때와 epilogue로 합칠 때의 HBM traffic 비교"
+      eyebrow="출력이 오가는 횟수"
+      title="커널을 나눌 때마다 같은 32MiB가 다시 오간다"
+      description="위쪽은 HBM, 아래쪽은 GPU에 따로 실행을 요청하는 커널이다. 화살표 하나가 C의 32MiB를 읽거나 쓰는 일이다. 두 경우에 공통인 A와 B 읽기는 빼고 센다."
+      ariaLabel="커널 세 개를 따로 실행할 때와 마무리 연산에 합칠 때 출력 전송량 비교"
       scenes={SCENES}
       render={(active) => {
         const fused = active === 3;
@@ -53,12 +53,12 @@ export default function RoundTripLedgerViz() {
           <div className="min-w-0">
             <svg viewBox="0 0 340 146" className="mx-auto h-auto w-full max-w-[520px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>
               <rect x={16} y={4} width={308} height={22} rx={3} fill="#94a3b8" fillOpacity={0.15} stroke="#94a3b8" strokeWidth={1} />
-              <text x={170} y={19} textAnchor="middle" fontSize={11} fontWeight={700} fill="currentColor">HBM (global memory)</text>
+              <text x={170} y={19} textAnchor="middle" fontSize={11} fontWeight={700} fill="currentColor">전역 메모리(HBM)</text>
               {fused ? (
                 <g>
                   <rect x={16} y={BOX_Y} width={308} height={BOX_H} rx={3} fill="#2563eb" fillOpacity={0.12} stroke="#2563eb" strokeWidth={1} />
-                  <text x={170} y={BOX_Y + 18} textAnchor="middle" fontSize={11} fontWeight={700} fill="currentColor">GEMM + bias + GELU · kernel 하나</text>
-                  <text x={170} y={BOX_Y + 34} textAnchor="middle" fontSize={10} fill="#64748b">중간값은 accumulator register 안에서 넘어갑니다</text>
+                  <text x={170} y={BOX_Y + 18} textAnchor="middle" fontSize={11} fontWeight={700} fill="currentColor">행렬 곱셈과 편향, GELU를 한 커널로</text>
+                  <text x={170} y={BOX_Y + 34} textAnchor="middle" fontSize={10} fill="#64748b">누산값을 레지스터에 둔 채 넘긴다</text>
                   <Flow x={170} up label="쓰기 32" on />
                 </g>
               ) : (
@@ -78,7 +78,7 @@ export default function RoundTripLedgerViz() {
               )}
             </svg>
             <div className="mt-3 grid grid-cols-[6.25rem_minmax(0,1fr)_4.25rem] items-center gap-2 text-xs sm:text-sm">
-              <span className="text-muted-foreground">누적 traffic</span>
+              <span className="text-muted-foreground">누적 전송량</span>
               <div className="h-4 min-w-0 rounded-sm bg-muted/40">
                 <div className="h-full rounded-sm transition-[width] duration-300 motion-reduce:transition-none" style={{ width: `${(total / 160) * 100}%`, backgroundColor: fused ? "#16a34a" : "#2563eb" }} />
               </div>

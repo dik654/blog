@@ -4,10 +4,10 @@ import VizFrame from "@/components/viz/VizFrame";
 
 const SCENES = ["제안자 선택", "A에는 X", "B에는 Y", "모순 증거"] as const;
 const NOTES = [
-  "제안자 P가 같은 높이와 라운드에서 값을 보내려 합니다. Crash 모델이라면 P는 규칙을 따르다 멈출 수 있지만 서로 다른 값을 의도적으로 보내지는 않습니다.",
-  "비잔틴 P는 A에게 X를 서명해 보냅니다. A는 서명을 확인해 P가 보냈고 내용이 변조되지 않았다는 사실만 압니다.",
-  "같은 P가 B에게는 Y를 서명해 보냅니다. 두 서명은 모두 유효하므로 서명 검사만으로 어느 값이 정직한 제안인지 판정할 수 없습니다.",
-  "A와 B가 메시지를 교환하면 P의 모순 행동은 증명할 수 있습니다. 그러나 충돌 결정 방지는 충분한 표의 교집합과 잠금·단계 규칙까지 있어야 합니다.",
+  "제안자 P가 같은 높이와 라운드에서 값을 보낸다. 중단 고장 모델에서 P는 규칙을 따르다가 멈출 수는 있지만 일부러 서로 다른 값을 보내지는 않는다.",
+  "비잔틴 장애가 난 P가 X에 서명해 A에 보낸다. A가 서명으로 알 수 있는 사실은 P가 보냈고 내용이 바뀌지 않았다는 것뿐이다.",
+  "같은 P가 B에는 Y에 서명해 보낸다. 두 서명 모두 유효하므로 서명을 살펴보는 것만으로 어느 쪽이 정직한 제안인지 판단할 수 없다.",
+  "A와 B가 메시지를 교환하면 P의 모순을 증명할 수 있다. 충돌하는 결정을 막으려면 두 집단의 표가 충분히 겹쳐야 하며 잠금과 단계별 규칙도 필요하다.",
 ] as const;
 
 export default function ByzantineViz() {
@@ -17,9 +17,9 @@ export default function ByzantineViz() {
   return (
     <VizFrame
       eyebrow="비잔틴 장애 · equivocation"
-      title="서명된 메시지도 서로 모순될 수 있습니다"
-      description="서명은 누가 무엇을 보냈는지 남깁니다. 발신자가 수신자마다 다른 값을 보내는 행동 자체를 막지는 못합니다."
-      note="이 그림은 장애 능력의 차이만 설명합니다. 정확한 인원수와 quorum 조건은 비잔틴 합의 글에서 시간·인증 모델과 함께 계산합니다."
+      title="서명한 두 메시지가 서로 모순될 수도 있다"
+      description="서명을 보면 누가 무엇을 보냈는지 확인할 수 있다. 발신자가 상대마다 다른 값을 보내는 행동 자체를 막을 수는 없다."
+      note="여기서는 장애가 난 노드가 할 수 있는 행동의 차이를 살핀다. 정확한 인원수와 정족수 조건은 비잔틴 합의 글에서 시간과 인증에 관한 가정을 놓고 계산한다."
       canvasClassName="p-3 sm:p-5"
     >
       <div id={scenes.playbackId} data-viz-live-only tabIndex={0} role="group" aria-label="비잔틴 제안자의 모순 메시지" onKeyDown={scenes.onKeyDown} className="outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">

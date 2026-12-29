@@ -121,10 +121,10 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   },
   "blockchain/smr-theory": {
     "action": "keep",
-    "rationale": "본문은 그대로 두고 읽기를 돕는 Viz만 더해 파일 줄 수가 검토 기준을 넘었습니다. 글의 질문과 학습 단위는 바뀌지 않았습니다. 질문: 상태 머신 복제 (SMR) 이론",
-    "sharedGate": "본문의 사례 숫자와 새 Viz의 숫자가 같은 계산으로 일치하는지 대조합니다.",
+    "rationale": "잔액 10에서 3을 출금한 기록을 세 복제본이 어떻게 공유하는지 따라간다. 순서와 복제, 합의는 같은 요청이 한 번만 반영됐는지 판단하는 데 모두 필요하다.",
+    "sharedGate": "세 복제본의 시작 값과 확정된 명령의 순서를 나란히 놓고 같은 출금 요청이 중복 반영됐는지 대조한다.",
     "status": "reviewed",
-    "reviewedAt": "2026-11-07"
+    "reviewedAt": "2026-12-29"
   },
   "blockchain/pos-theory": {
     "action": "keep",
@@ -326,10 +326,10 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   },
   "gpu/gpu-data-movement-optimization": {
     "action": "keep",
-    "rationale": "본문은 그대로 두고 읽기를 돕는 Viz만 더해 파일 줄 수가 검토 기준을 넘었습니다. 글의 질문과 학습 단위는 바뀌지 않았습니다. 질문: Data movement 최적화: byte 절감과 overlap",
-    "sharedGate": "본문의 사례 숫자와 새 Viz의 숫자가 같은 계산으로 일치하는지 대조합니다.",
+    "rationale": "전역 메모리와 공유 메모리, 레지스터 사이에서 같은 타일이 오가는 경로를 일곱 절에서 추적한다. 구간을 나누면 어느 전송을 줄이고 어느 대기를 가렸는지 비교할 기준이 끊긴다.",
+    "sharedGate": "같은 입력의 메모리 구간별 전송량과 실행 시간을 대조해 병목이 실제로 줄었는지 확인한다.",
     "status": "reviewed",
-    "reviewedAt": "2026-11-07"
+    "reviewedAt": "2026-12-29"
   },
   "ai/diffusion-models": {
     "action": "keep",
@@ -347,10 +347,10 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   },
   "gpu/megakernel-design-tradeoffs": {
     "action": "keep",
-    "rationale": "본문은 그대로 두고 읽기를 돕는 Viz만 더해 파일 줄 수가 검토 기준을 넘었습니다. 글의 질문과 학습 단위는 바뀌지 않았습니다. 질문: Megakernel: 전역 scheduling 의 이득과 자원 공유 비용",
-    "sharedGate": "본문의 사례 숫자와 새 Viz의 숫자가 같은 계산으로 일치하는지 대조합니다.",
+    "rationale": "여러 연산을 한 커널로 묶는 결정에 작업 배정과 동기화, 공유 자원과 명령어 캐시가 함께 영향을 준다. 앞 절의 제약을 마지막 절의 그래프 실행과 비교하는 구조다.",
+    "sharedGate": "같은 계산의 결과와 실행 시간을 확인하고 자원 사용량과 대기 시간을 비교해 한 커널로 합칠 범위를 정한다.",
     "status": "reviewed",
-    "reviewedAt": "2026-11-07"
+    "reviewedAt": "2026-12-29"
   },
   "constitution/government-forms": {
     "action": "keep",
@@ -1392,7 +1392,13 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     rationale: "Wall power가 열로 바뀌고 A/B feed와 air/liquid path로 빠져나가는 과정은 rack 한 개의 N−1 운영 한계를 구하는 단일 energy-flow 질문입니다. 전기와 냉각을 떼면 같은 부하의 보존 관계가 사라집니다.",
     sharedGate: "고정 workload에서 wall·PDU power, inlet·component temperature, clock·throttle과 유효 작업량을 동기화하고 feed·fan·pump 하나를 잃은 뒤 남은 전력·열 제거 경계와 복구를 확인합니다. 전력 제한 예제의 50J/건과 44.4J/건은 같은 구간의 서버 입력과 정상 완료율로 계산합니다.",
   },
-  "gpu/cuda-persistent-kernels": KEEP("Persistent thread 정의→work queue 계약→static/dynamic 배분→release gate가 하나의 device-side scheduling 학습 단위입니다. CUTLASS tile scheduler는 이 정의의 구체 사례로만 링크하며 별도 prerequisite로 만들지 않아 순환을 피합니다."),
+  "gpu/cuda-persistent-kernels": {
+    "action": "keep",
+    "rationale": "상주 블록이 몇 개나 머물 수 있는지부터 대기열에서 일감을 가져와 종료할 때까지 한 작업의 생애를 따라간다. 자원 한도와 종료 조건은 같은 대기열의 진행 여부를 결정한다.",
+    "sharedGate": "같은 작업 목록을 두 구현으로 실행해 누락과 중복, 마지막 작업이 끝난 시각과 종료 여부를 대조한다.",
+    "status": "reviewed",
+    "reviewedAt": "2026-12-29"
+  },
   "gpu/cuda-register-pressure": {
     "action": "keep",
     "status": "implemented",
@@ -1406,8 +1412,8 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "isms-aml/isms-security-infra": {
     action: "rename",
     status: "implemented",
-    reviewedAt: "2026-08-27",
-    rationale: "UTM·firewall·IDS/IPS·SIEM 제품 나열보다 zone enforcement→detection/observation→correlation→release라는 실제 arc가 제목의 중심이어야 합니다.",
+    reviewedAt: "2026-12-29",
+    rationale: "급여 조회 한 건이 방화벽을 지나 서비스에서 거절될 때까지 각 구간의 기록을 확인한다. 이에 맞춰 방화벽, 침입 탐지와 보안 기록의 관계가 드러나도록 제목을 고쳤다.",
     targetRoutes: ["isms-aml/isms-security-infra"],
   },
   "ai/model-vram-budgeting": {
@@ -2192,9 +2198,9 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "blockchain/rwa-composition": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-04",
-    "rationale": "기관 토큰의 가치는 발행된 권리, 같은 시각의 자산과 부채, 이전 자격, 실제 매매·상환 경로를 함께 읽어야 설명됩니다.",
-    "sharedGate": "동일 사례·수량·상태를 본문, 원문 적용, 코드 주석, 기초6·심화4문제에서 보존합니다."
+    "reviewedAt": "2026-12-29",
+    "rationale": "가상 펀드의 지분 한 개가 발행된 시점부터 지갑에서 움직이고 은행에 현금이 들어올 때까지의 기록을 추적한다. 지분의 가치와 실제로 받은 돈이 달라지는 이유를 살핀다.",
+    "sharedGate": "같은 시각의 자산과 부채로 지분 가치를 계산한다. 누가 이전을 승인했는지, 정산을 마쳤는지, 은행에서 받은 금액이 얼마인지 각각 다른 기록에서 확인한다."
   },
   "blockchain/ethereum-future-roadmap": {
     "action": "keep",
@@ -2430,9 +2436,9 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "blockchain/evm-fundamentals": {
     "action": "keep",
     "status": "implemented",
-    "reviewedAt": "2026-10-27",
-    "rationale": "하나의 짧은 바이트코드를 읽고 스택·프로그램 위치·남은 비용을 실제 실행 함수까지 따라갑니다.",
-    "sharedGate": "60 02 60 03 01 00이 pc0→2→4→5, gas20→17→14→11, 스택 결과5로 이어지는지 고정 execution-specs 원문과 대조합니다."
+    "reviewedAt": "2026-12-29",
+    "rationale": "두 컴퓨터가 2와 3을 더하는 같은 명령열을 실행한다. 앞 절의 스택과 명령 위치를 물려받아 다음 절에서 실행 비용까지 계산한다.",
+    "sharedGate": "같은 입력으로 각 명령을 실행하고 마지막 값, 남은 비용과 기록에 반영한 결과를 확인한다."
   },
   "ai/context-instruction-boundaries": {
     "action": "keep",
@@ -2474,16 +2480,16 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "blockchain/bft-theory": {
     "action": "keep",
     "status": "implemented",
-    "reviewedAt": "2026-10-04",
-    "rationale": "같은 주문의 상충하는 두 표 묶음이 겹치는지를 세어 안전한 결정과 늦은 통신에서의 진행을 연결합니다.",
-    "sharedGate": "n4/f1/q3의정직한교집합과q2반례,2q>n+f및q≤n−f를 대조하고 시간 초과가 안전성 증거를 지우지 않는 이유를 설명합니다."
+    "reviewedAt": "2026-12-29",
+    "rationale": "주문 7을 두고 서로 다른 결론이 나왔다. 열 장면 모두 같은 표 두 묶음이 어디서 겹치며 어느 결론을 기다려야 하는지 보여 준다.",
+    "sharedGate": "표의 수와 참여자별 행동을 대조한 뒤 상충하는 결정이 나올 수 있는지와 새 결정까지 얼마나 기다릴지를 구분한다."
   },
   "blockchain/node-architecture": {
     "action": "keep",
     "status": "implemented",
-    "reviewedAt": "2026-10-04",
-    "rationale": "송금이 든 같은 후보 블록의 자료 확보·실행 검증·체인 선택을 두 클라이언트의 원문 경계까지 따라갑니다.",
-    "sharedGate": "100−10−0.000042=89.999958 ETH에서 H101검증과 headH101/safeH99/finalizedH96을구분하며 exact Reth 원문의 SYNCING·VALID 분기를 대조합니다."
+    "reviewedAt": "2026-12-29",
+    "rationale": "송금 한 건이 든 후보 블록을 두 클라이언트가 나누어 확인한다. 실행 결과를 받은 뒤 그 후보가 선택되고 확정되는 과정까지 같은 거래를 따라간다.",
+    "sharedGate": "두 클라이언트가 주고받은 후보의 번호와 실행 결과를 맞추고 후보 선택과 확정을 따로 확인한다."
   },
   "ai/activation-functions": {
     "action": "keep",
@@ -2544,9 +2550,9 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "blockchain/stablecoin-overview": {
     "action": "keep",
     "status": "implemented",
-    "reviewedAt": "2026-10-04",
-    "rationale": "1달러를 목표로 한 같은 토큰의 시장 매수·직접 상환·준비자산 현금화를 하나의 청구 경로로 연결합니다. 담보형과 알고리즘형 비교는 그 청구가 무엇에 기대는지를 구별하는 한계를 맡습니다.",
-    "sharedGate": "1만개를9700에사서1만상환·비용100이면조건부200,장부1만에서현금2000+자산매각3800은상환6000에200부족임을 검산하고 Circle의 직접 상환 자격을 적용합니다."
+    "reviewedAt": "2026-12-29",
+    "rationale": "달러 한 단위를 목표로 하는 가상의 토큰 S를 발행하고 사고판 뒤 상환하는 과정을 따라간다. 시장에서 파는 일과 발행자에게 상환을 청구하는 일, 준비자산을 현금화하는 일을 구별한다.",
+    "sharedGate": "같은 토큰 수와 가격을 놓고 상환 자격과 수수료를 확인한다. 거래 결과와 발행자에게 남은 상환 의무, 지금 지급할 수 있는 현금을 각각 계산한다."
   },
   "ai/vllm-serving": {
     "action": "keep",
@@ -2579,9 +2585,9 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "blockchain/aave-v3": {
     "action": "keep",
     "status": "implemented",
-    "reviewedAt": "2026-10-04",
-    "rationale": "풀의가용자금과한차입자의담보·부채를함께추적하여인출가능성과상환안전성을구별합니다. 같은계수·시점에서이자·HF·실제청산한도를계산해야하므로원문함수마다동일계정을대응시키는글로유지합니다.",
-    "sharedGate": "풀10000중부채8000의사용률80%,C담보10000/부채7000→담보8000의HF0.914와고정원문의공급내림·부채올림·80%분기·0.95청산조건을검산합니다."
+    "reviewedAt": "2026-12-29",
+    "rationale": "같은 대출 풀에서 자금을 공급한 사람의 인출 가능액과 C가 빌린 7천 달러의 상환 여력을 함께 살핀다. 이자와 담보 가격이 변할 때 두 기록이 어떻게 달라지는지 구별한다.",
+    "sharedGate": "풀의 사용률과 한 계정의 건전성 지수를 따로 계산한다. 이 예에서 담보가 1만 달러에서 8천 달러로 줄어들 때의 결과와 청산 조건을 본문과 그림, 해당 버전의 코드에서 대조한다."
   },
   "ai/architecture-decision-records": {
     "action": "keep",
@@ -4452,9 +4458,9 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "gpu/cfd-finite-volume-gpu": {
     action: "keep" as const,
     status: "reviewed" as const,
-    reviewedAt: "2026-11-02",
-    rationale: "보존 장부, shared face update, CFL step 수, mesh data path와 V&V는 같은 4-cell 사례가 실제 GPU release까지 통과하는 종속 단계입니다.",
-    sharedGate: "5kg/s×10μs와 ±0.005kg/m³ cancellation, 13.9μs 상한·10μs 실제 step·100 updates를 검산하고 conservation·manufactured order·experiment·same-answer time-to-solution을 차례로 통과합니다.",
+    reviewedAt: "2026-12-29",
+    rationale: "한 셀로 들어오고 나간 양을 세는 일에서 시작해 면의 유량과 시간 간격, GPU의 작업 배치, 결과 검증까지 같은 계산을 이어 간다. 식의 보존 조건을 마지막 수치 점검에 쓴다.",
+    sharedGate: "같은 격자와 시간 간격에서 보존 오차와 잔차를 확인하고 결과의 정확도와 실행 시간을 각각 비교한다.",
   },
   "gpu/cuda-kernel-fusion": {
     action: "keep" as const,
@@ -4474,10 +4480,13 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     "Beacon node의 부트, peer 연결, 동기화, fork choice와 validator duty가 하나의 상태 전이 경로를 이룹니다. 각 구현 세부 글은 별도로 연결하되 이 글은 전체 요청 경계를 소유합니다.",
     "같은 Prysm release와 consensus-spec revision에서 checkpoint·head·duty receipt를 연결하고, 동기화 완료와 validator 동작 가능 상태를 구분합니다.",
   ),
-  "blockchain/usdc-circle": KEEP_2026_11_03(
-    "한 USDC 단위가 발행, 전송, 상환과 동결 경계를 지나는 수명주기를 추적하므로 계약·준비자산·운영 권한을 따로 떼면 같은 청구권을 반복 설명해야 합니다.",
-    "공식 계약과 Circle 공시의 동일 시점 자료를 사용하고, 온체인 token 이동·법정통화 상환·운영자 권한을 서로 다른 영수증으로 확인합니다.",
-  ),
+  "blockchain/usdc-circle": {
+    "action": "keep",
+    "rationale": "100달러를 납입해 발행한 토큰 중 40을 상환하고 25를 다른 체인으로 옮기는 예다. 토큰을 소각한 시점과 은행 입금 시점, 다른 체인에서 다시 발행한 시점을 한 기록에 놓고 비교한다.",
+    "sharedGate": "계약의 버전과 공시의 기준일을 표시한다. 트랜잭션과 은행 기록에서 확인할 수 있는 사실을 구분하고 이동 중인 25가 두 번 집계되지 않는지 확인한다.",
+    "status": "reviewed",
+    "reviewedAt": "2026-12-29"
+  },
   "crypto/circom": KEEP_2026_11_03(
     "같은 circuit이 template·signal에서 R1CS, witness, proof와 verifier 입력으로 바뀌는 한 compilation·proving 경로입니다.",
     "고정 Circom·snarkjs 버전에서 positive witness와 잘못된 witness를 모두 실행하고, constraint 만족과 proof verification을 구분합니다.",
@@ -5900,11 +5909,11 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "gpu/dc-power-intake-path": "65633a8a314ac765",
   "blockchain/reth-trie": "e3918377a7678a7f",
   "blockchain/reth-cli": "cf98bdce6fe8a0c9",
-  "blockchain/prysm-validator-client": "d507e887d0d8c96d",
-  "blockchain/prysm-sync-committee": "7491d438b3c42151",
-  "blockchain/prysm-p2p-libp2p": "04dff8dd11ecdf98",
+  "blockchain/prysm-validator-client": "09d82ed7e96fc7e3",
+  "blockchain/prysm-sync-committee": "8eab401ee245dcf2",
+  "blockchain/prysm-p2p-libp2p": "5ec9f1338c7527c2",
   "blockchain/prysm-gossipsub": "70c0aa84d6cda300",
-  "blockchain/smr-theory": "0cce57ff8e8ce79e",
+  "blockchain/smr-theory": "7bf06e95a73395b6",
   "blockchain/pos-theory": "ce8c9b1317a17d0e",
   "ai/distributional-semantics": "8649351be0ff2201",
   "blockchain/erasure-coding": "74a10aab7d1352d0",
@@ -5933,10 +5942,10 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "risk/risk-diversification-and-pricing": "91f2aba20c0ff520",
   "money/money-as-a-claim": "bceaf0a5966b1182",
   "money/time-value-and-discounting": "1443cba1158d2bc8",
-  "gpu/gpu-data-movement-optimization": "4d1b8809422d8e47",
+  "gpu/gpu-data-movement-optimization": "87c0b8211068ba5d",
   "ai/diffusion-models": "0c52a39fe715eccc",
   "gpu/warp-stall-reasons-and-issue-utilization": "cfab9d6e8f5a7c11",
-  "gpu/megakernel-design-tradeoffs": "ad045d36df7e9177",
+  "gpu/megakernel-design-tradeoffs": "db20a63666d5990a",
   "constitution/government-forms": "d9759fcd0d5af24d",
   "ai/parallelism-strategy-and-placement": "b6247a0cfe9c002e",
   "ai/llm-monitoring-observability-and-drift": "349e59316d03ee95",
@@ -6129,7 +6138,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/engineering-lessons-ledger": "ae5bdabbe5ae2529",
   "ai/backprop-optimization": "ea01f59f0278b577",
   "ai/reverse-mode-autodiff": "701c64bd2c37ad7e",
-  "blockchain/aave-v3": "0ce176346a07a948",
+  "blockchain/aave-v3": "9ca3d2b041bba1e4",
   "blockchain/uniswap-v2": "8d1671bd38471d2d",
   "ai/activation-functions": "4c7c03ab7af3bc9d",
   "ai/adam-optimizer": "ac412ef68efbdda3",
@@ -6139,15 +6148,15 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/rectifier-activations": "5556208926808e24",
   "ai/vllm-serving": "6f16a1263e321b35",
   "blockchain/rollup-fundamentals": "d6d9c10bd3446a2a",
-  "blockchain/stablecoin-overview": "03c8db3380ab87c0",
+  "blockchain/stablecoin-overview": "263e5f371c0c00ac",
   "semiconductors/bands-and-doping": "9430ea78958ec507",
   "ai/agent-failure-modes-and-recovery": "1699de1a38d4bce7",
   "ai/context-instruction-boundaries": "40b8cf038dda184b",
   "ai/llm-harness": "772f72d37f0bfc24",
   "ai/tool-calling-lifecycle-and-costs": "1e555f7d5ff49540",
-  "blockchain/bft-theory": "d1852fd36088cafb",
+  "blockchain/bft-theory": "1a10f9467f493acd",
   "blockchain/consensus-mechanisms": "29c853703bee3109",
-  "blockchain/node-architecture": "5aa3110ba0a711cb",
+  "blockchain/node-architecture": "69f4daa7df500b78",
   "ai/agent-control-boundaries": "6f192a55918a0152",
   "ai/agent-delegation-contracts": "34efcf5235853dcc",
   "ai/agent-loop-foundations": "240955dfd418bbdd",
@@ -6159,7 +6168,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/supervised-learning-loop": "2e157fd64c2e0a10",
   "ai/train-validation-test": "3b2f46ca696e049b",
   "blockchain/crypto-theory": "fdc2d47a72dcdff4",
-  "blockchain/evm-fundamentals": "e948f2dd4c765526",
+  "blockchain/evm-fundamentals": "a9e0e8df3152dce2",
   "crypto/discrete-log": "9e57abe2abb87a37",
   "institutions/public-budget-and-taxes": "850f4a141175777b",
   "institutions/media-attention-and-public-belief": "e19745cbafed214c",
@@ -6305,15 +6314,15 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "blockchain/kohaku-provider": "c618f95fbc9f807c",
   "blockchain/kohaku-provider-validation": "804e54d011802203",
   "blockchain/webcat-frontend-integrity": "59719df63bc576ee",
-  "blockchain/prysm-ssz": "fb2095951db0cb9f",
+  "blockchain/prysm-ssz": "698e895c5078505e",
   "blockchain/prysm-bls": "7717d1a8a89962c8",
-  "blockchain/prysm-beacon-state": "59e49119e944687c",
-  "blockchain/prysm-slot-processing": "3accfdfbf414240a",
-  "blockchain/prysm-attestation": "84b419ad868cde0d",
-  "blockchain/prysm-beacon-db": "49f0f690b32a63ce",
-  "blockchain/prysm-state-cache": "c167a15161adb80b",
-  "blockchain/prysm-beacon-api": "0217ede01bac80f4",
-  "blockchain/prysm-engine-api": "58517598fb2981d7",
+  "blockchain/prysm-beacon-state": "0294876fb477b21f",
+  "blockchain/prysm-slot-processing": "cb16b8d9e34473a7",
+  "blockchain/prysm-attestation": "cbe73b852ad8a15d",
+  "blockchain/prysm-beacon-db": "e0640f44e75b08fc",
+  "blockchain/prysm-state-cache": "fb611f39c1a7bf1c",
+  "blockchain/prysm-beacon-api": "e6fe8330bffad989",
+  "blockchain/prysm-engine-api": "0afc692133a32cdd",
   "blockchain/commonware-deep-dive": "3c145ccdfb854055",
   "blockchain/commonware-simplex": "38dc68405f698c4e",
   "blockchain/berachain": "b40781e022657611",
@@ -6322,12 +6331,12 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "blockchain/commonware-broadcast": "f6af774b731edbba",
   "blockchain/commonware-crypto-p2p": "103f1da613c0b664",
   "blockchain/commonware-storage": "66530d3093cb0899",
-  "blockchain/prysm-epoch-processing": "62ebb9ee52ed22fe",
-  "blockchain/prysm-block-processing": "bd3fdbce20cf5307",
-  "blockchain/prysm-block-proposal": "e4ef3b883f1a9892",
-  "blockchain/prysm-forkchoice": "013590fb18eabe2c",
-  "blockchain/prysm-finality": "c80f5ebe364d15cf",
-  "blockchain/prysm-sync": "54abdfa3ff18edf7",
+  "blockchain/prysm-epoch-processing": "d14f81fb0358a356",
+  "blockchain/prysm-block-processing": "0cb7ab194791ba76",
+  "blockchain/prysm-block-proposal": "1bc6e857338edaf1",
+  "blockchain/prysm-forkchoice": "5aaae0f0d74d10e3",
+  "blockchain/prysm-finality": "a19e3765ad017734",
+  "blockchain/prysm-sync": "c712d04748866ace",
   "blockchain/reth-alloy-primitives": "37075c19ce8ec31f",
   "blockchain/lsm-tree": "24b63402e5e55492",
   "blockchain/lsm-engine-validation": "903c6c1ec5cc4a1d",
@@ -6364,9 +6373,9 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "crypto/mpc": "7c625399710605d7",
   "gpu/cuda-basics": "cad50326c3a86f05",
   "gpu/gpu-arch-hopper": "178ef203ae455409",
-  "gpu/cuda-persistent-kernels": "ac071d156a1c6dc9",
+  "gpu/cuda-persistent-kernels": "1344a78aa7ab603b",
   "gpu/cuda-register-pressure": "e82ea73e41e545b2",
-  "isms-aml/isms-security-infra": "d551fbdec8983e70",
+  "isms-aml/isms-security-infra": "1cc476c9831bd266",
   "ai/lora-finetuning": "a75f83e82d6d3cbe",
   "ai/lora-training-and-release": "9bcb0639475937c3",
   "ai/multi-agent-implementation": "255ee2a7bbf2c70f",
@@ -6405,10 +6414,10 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
 "blockchain/pq-account":"7518ae9d17a5333e",
 "blockchain/robinhood-chain-blob-demand":"bda64fad7eeab2e1",
 "blockchain/robinhood-chain-settlement":"3bbe51a23b377919",
-"blockchain/rwa-composition":"6298784ea45f4384",
+"blockchain/rwa-composition":"88f34eb1e36b8dc1",
 "business/shop-daily-operations":"fb00fbd91ec3daa9",
-  "blockchain/prysm": "2c648daaab905d77",
-  "blockchain/usdc-circle": "edd9692c3509f979",
+  "blockchain/prysm": "faf51d0179a763b9",
+  "blockchain/usdc-circle": "1e12557c14a15941",
   "crypto/circom": "54e15e348fec0d6a",
   "crypto/halo2": "330ed5573977106c",
   "crypto/hyperplonk": "82377dec1c48ba56",
@@ -6427,7 +6436,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "gpu/b300-rack-power-cooling": "7e5fb7cadc85cebd",
   "gpu/cutlass-collectives-and-tile-schedulers": "33b31d98066f4abc",
   "gpu/kubernetes-vs-slurm-gpu-scheduling": "9bdc7dd299f69afc",
-  "gpu/cfd-finite-volume-gpu": "f276483d53f7b462",
+  "gpu/cfd-finite-volume-gpu": "0c0c9d810b1591da",
   "gpu/cuda-kernel-fusion": "6dc4e3a92d786537",
   "gpu/cuda-matrix-multiply": "920ad1de7362140d",
 "crypto/constraint-systems":"b3ce138e3d7cbb75",

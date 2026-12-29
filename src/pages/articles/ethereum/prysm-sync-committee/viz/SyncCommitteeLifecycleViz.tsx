@@ -17,73 +17,73 @@ const LABELS = [
 
 const SCENES = [
   {
-    question: "Slot 100의 블록 R100을 보았다는 사실을 작은 기기에 어떻게 전할까요?",
+    question: "Slot 100의 블록 R100을 보았다는 사실을 작은 기기에 어떻게 전할까?",
     answer:
-      "전체 validator의 attestation을 다시 실행시키지 않고, 이 기간에 미리 정해 둔 sync committee가 R100에 짧은 BLS 서명을 남기게 합니다.",
+      "전체 validator의 attestation을 다시 실행시키지 않고, 이 기간에 미리 정해 둔 sync committee가 R100에 짧은 BLS 서명을 남기게 한다.",
     actor: "current sync committee · 512 positions",
     object: "slot=100 · head root=R100",
     receipt: "서명할 대상 R100 확정",
-    next: "위원회 구성원 V37은 무엇을 서명합니까?",
+    next: "위원회 구성원 V37은 무엇을 서명할까?",
   },
   {
-    question: "위원회 구성원 V37은 R100만 그대로 서명합니까?",
+    question: "위원회 구성원 V37은 R100만 그대로 서명할까?",
     answer:
-      "아닙니다. R100과 DOMAIN_SYNC_COMMITTEE로 signing root를 만든 뒤 서명합니다. 같은 루트의 attestation 서명과 역할을 섞지 않기 위해서입니다.",
+      "아니다. 같은 루트의 attestation 서명과 역할이 섞이지 않도록, R100과 DOMAIN_SYNC_COMMITTEE로 signing root를 만든 뒤 서명한다.",
     actor: "validator V37 · committee position 261",
     object: "HTR(R100, Dsync) → σ37",
     receipt: "SyncCommitteeMessage(slot 100, R100, V37, σ37)",
-    next: "512개 메시지를 전부 전역 채널에 뿌려야 합니까?",
+    next: "512개 메시지를 전부 전역 채널에 뿌려야 할까?",
   },
   {
-    question: "512개 메시지를 전부 전역 채널에 뿌려야 합니까?",
+    question: "512개 메시지를 전부 전역 채널에 뿌려야 할까?",
     answer:
-      "Mainnet에서는 512 positions를 4개 subnet으로 나눕니다. Position 261은 subnet 2의 local bit 5이므로 그 subnet으로 전파됩니다.",
+      "Mainnet은 512 positions를 4개 subnet으로 나눈다. Position 261은 subnet 2의 local bit 5라서 그 subnet으로 전파된다.",
     actor: "sync_committee_2 gossip subnet",
     object: "261 = 2 × 128 + 5",
     receipt: "subnet 2의 bit 5와 σ37",
-    next: "Subnet의 메시지를 누가 한 덩어리로 줄입니까?",
+    next: "Subnet의 메시지는 누가 한 덩어리로 줄일까?",
   },
   {
-    question: "Subnet의 메시지를 누가 한 덩어리로 줄입니까?",
+    question: "Subnet의 메시지는 누가 한 덩어리로 줄일까?",
     answer:
-      "각 slot의 selection proof가 뽑은 aggregator가 같은 slot·root의 유효 메시지만 모아 local bitvector와 집계 서명을 만듭니다.",
+      "각 slot의 selection proof가 뽑은 aggregator가 같은 slot·root의 유효 메시지만 모아 local bitvector와 집계 서명을 만든다.",
     actor: "subnet 2 aggregator",
     object: "128 local bits + aggregated BLS signature",
     receipt: "SyncCommitteeContribution(subnet 2, R100)",
-    next: "네 subcommittee 결과는 어디서 다시 합쳐집니까?",
+    next: "네 subcommittee 결과는 어디서 다시 합쳐질까?",
   },
   {
-    question: "네 subcommittee 결과는 어디서 다시 합쳐집니까?",
+    question: "네 subcommittee 결과는 어디서 다시 합쳐질까?",
     answer:
-      "Slot 101 proposer가 R100과 slot 100에 맞는 contribution을 subnet별로 고르고, 네 bit 구간과 서명을 SyncAggregate 하나로 합쳐 block 101에 넣습니다.",
+      "Slot 101 proposer가 R100과 slot 100에 맞는 contribution을 subnet별로 고르고, 네 bit 구간과 서명을 SyncAggregate 하나로 합쳐 block 101에 넣는다.",
     actor: "slot 101 block proposer",
     object: "4 × 128 bits → 512 bits · aggregate signatures",
     receipt: "block 101 body의 SyncAggregate",
-    next: "집계 서명이 맞으면 light client는 곧바로 R100을 확정합니까?",
+    next: "집계 서명이 맞으면 light client는 곧바로 R100을 확정할까?",
   },
   {
-    question: "집계 서명이 맞으면 light client는 곧바로 R100을 확정합니까?",
+    question: "집계 서명이 맞으면 light client는 곧바로 R100을 확정할까?",
     answer:
-      "아닙니다. 신뢰한 block root에서 current committee를 증명한 뒤 slot 순서, period, 참여 bits, finality·next-committee branch와 BLS 서명을 검사합니다.",
+      "아니다. 신뢰한 block root에서 current committee를 증명한 뒤 slot 순서, period, 참여 bits, finality·next-committee branch와 BLS 서명을 검사한다.",
     actor: "light client store",
     object: "trusted root · Merkle branches · committee bits · signature",
     receipt: "유효하지만 아직 채택 여부를 판단할 update",
-    next: "유효한 update는 언제 optimistic 또는 finalized가 됩니까?",
+    next: "유효한 update는 언제 optimistic 또는 finalized가 될까?",
   },
   {
-    question: "유효한 update는 언제 optimistic 또는 finalized가 됩니까?",
+    question: "유효한 update는 언제 optimistic 또는 finalized가 될까?",
     answer:
-      "동적 safety threshold를 넘으면 optimistic header를 전진시킬 수 있습니다. Finalized header는 2/3 이상 참여와 유효한 finality branch 등 더 강한 조건을 통과해야 갱신됩니다.",
+      "동적 safety threshold를 넘으면 optimistic header를 전진시킬 수 있다. Finalized header는 2/3 이상 참여와 유효한 finality branch 등 더 강한 조건을 통과해야 갱신된다.",
     actor: "light client update rule",
     object: "active participants > safety threshold · 또는 3n ≥ 2N",
     receipt: "optimistic header 또는 finalized header 갱신",
-    next: "그러면 sync committee 서명과 finality는 왜 같은 말이 아닐까요?",
+    next: "그러면 sync committee 서명과 finality는 왜 같은 말이 아닐까?",
   },
 ] as const;
 
 const NOTES = SCENES.map(
   (scene, index) =>
-    `${LABELS[index]}. ${scene.question} ${scene.answer} 결과는 ${scene.receipt}입니다.`,
+    `${LABELS[index]}. ${scene.question} ${scene.answer} 결과: ${scene.receipt}.`,
 );
 
 export default function SyncCommitteeLifecycleViz() {
@@ -94,8 +94,8 @@ export default function SyncCommitteeLifecycleViz() {
     <VizFrame
       eyebrow="한 서명에서 light-client header까지"
       title="V37이 R100에 남긴 한 표가 subnet·block·update를 거쳐 쓰이는 경로"
-      description="각 단계에서 새로 확정되는 사실과 아직 확정되지 않은 사실을 구분합니다."
-      note="V37, slot 100·101과 R100은 설명용입니다. 512 positions, 4 subnets와 검증 경계는 고정한 사양과 Prysm v7.3.1 source를 따릅니다."
+      description="단계마다 새로 확정되는 사실과 아직 확정되지 않은 사실을 나눠 본다."
+      note="V37, slot 100·101과 R100은 설명용이다. 512 positions, 4 subnets와 검증 범위는 고정한 사양과 Prysm v7.3.1 source를 따른다."
       documentFlow
       canvasClassName="p-3 sm:p-6"
     >
@@ -131,7 +131,7 @@ export default function SyncCommitteeLifecycleViz() {
             <div className="grid gap-px bg-border p-px lg:grid-cols-[minmax(0,1.25fr)_minmax(14rem,0.75fr)]">
               <div className="min-w-0 bg-background p-4 sm:p-5">
                 <p className="text-[10px] font-black text-primary">
-                  지금 생긴 꼬리 질문 · {LABELS[scenes.active]}
+                  지금 던지는 질문 ·  {LABELS[scenes.active]}
                 </p>
                 <h4 className="mt-2 break-keep text-base font-black leading-6 sm:text-lg">
                   {scene.question}

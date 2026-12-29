@@ -9165,7 +9165,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Distributed process·message·execution model",
     definition:
-      "Local state를 가진 process, process 사이를 이동하는 message, state transition을 만드는 event와 그 순서인 execution으로 분산 계산을 표현하는 최소 모델입니다. 실제 server·container·thread와 이론 process가 반드시 일대일인 것은 아닙니다.",
+      "각자의 상태를 가진 프로세스와 그 사이를 오가는 메시지, 상태를 바꾸는 사건과 실제 사건 순서인 실행으로 분산 계산을 표현하는 최소 모델이다. 이론의 프로세스가 실제 서버나 컨테이너, 스레드와 반드시 일대일로 대응하지는 않는다.",
     canonicalHref: "/cs/blockchain/distributed-systems#overview",
   },
   "distributed-timing-model": {
@@ -9174,7 +9174,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Distributed timing model",
     definition:
-      "Process step과 message delay의 upper bound가 항상 알려졌는지, 존재하지 않는지, unknown 값 또는 unknown GST 뒤에만 성립하는지 구분하는 protocol 전제입니다. Timeout 자체는 crash의 증명이 아닙니다.",
+      "프로세스의 처리 시간과 메시지 지연의 상한을 늘 아는지, 상한이 없는지, 값이 알려지지 않았거나 모르는 시각(GST) 뒤에만 성립하는지에 관한 전제다. 대기 시간이 지났다는 사실만으로는 중단을 증명할 수 없다.",
     canonicalHref: "/cs/blockchain/distributed-systems#overview",
   },
   "distributed-failure-model": {
@@ -9183,7 +9183,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Crash·omission·Byzantine failure model",
     definition:
-      "Process가 멈추는 crash, 일부 send·receive가 빠지는 omission, equivocation을 포함해 임의 행동하는 Byzantine fault를 구분해 adversary의 능력과 protocol 보장 범위를 고정하는 모델입니다.",
+      "프로세스가 멈추는 중단과 일부 송수신이 빠지는 누락, 상대마다 다른 값을 보내는 등 임의 행동을 허용하는 비잔틴 장애를 구분한다. 이를 통해 장애를 일으키는 쪽이 할 수 있는 일과 프로토콜의 보장 범위를 정한다.",
     canonicalHref: "/cs/blockchain/distributed-systems#overview",
   },
   "consensus-safety-liveness": {
@@ -9192,7 +9192,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Consensus safety·liveness",
     definition:
-      "Safety는 서로 모순된 결정 같은 나쁜 일이 한 번도 생기지 않는 성질이고, liveness는 정해진 timing·fault 조건에서 non-faulty process가 결국 결정하는 성질입니다. 평균 latency 하나로 둘을 대신 평가할 수 없습니다.",
+      "안전성은 서로 모순되는 결정처럼 피해야 할 일이 한 번도 생기지 않는 성질이다. 진행성은 정해진 시간과 장애 조건에서 정상 프로세스가 결국 결정하는 성질이다. 평균 지연 시간만으로는 둘을 평가할 수 없다.",
     canonicalHref: "/cs/blockchain/distributed-systems#overview",
   },
   "flp-bivalence-impossibility": {
@@ -9201,7 +9201,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "FLP bivalence impossibility",
     definition:
-      "완전 비동기 deterministic binary consensus에서 process 하나가 crash 가능하면, agreement·validity를 지키면서도 termination하지 않는 admissible execution이 존재한다는 정리입니다. 모든 실제 실행이 실패하거나 합의 자체가 불가능하다는 뜻은 아닙니다.",
+      "완전 비동기 환경에서 두 값 중 하나를 결정하는 결정적 합의를 생각하자. 프로세스 하나가 멈출 수 있다면 일치와 유효성을 지키면서도 끝나지 않는 허용 실행이 존재한다는 정리다. 모든 실제 실행이 실패하거나 합의 자체가 불가능하다는 결론은 아니다.",
     canonicalHref: "/cs/blockchain/distributed-systems#flp",
   },
   "cap-partition-execution-tradeoff": {
@@ -9210,7 +9210,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "CAP partition-execution trade-off",
     definition:
-      "Replica 집합 사이 메시지가 손실되는 partition execution에서 linearizability와 모든 non-failing node 요청의 eventual response를 동시에 보장할 수 없다는 결과입니다. 정상 구간 latency나 제품 전체를 CP·AP 하나로 고정 분류하는 정리가 아닙니다.",
+      "복제본 집합 사이에서 메시지가 계속 사라지는 분할 실행에서는 선형화 가능성과 모든 정상 노드가 받은 요청에 결국 응답한다는 약속을 함께 보장할 수 없다. 평소의 지연 시간이나 제품 전체를 CP와 AP 중 하나로 고정해 분류하는 정리는 아니다.",
     canonicalHref: "/cs/blockchain/distributed-systems#cap",
   },
   "partial-synchrony-gst": {
@@ -9219,7 +9219,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Partial synchrony·GST",
     definition:
-      "Message·process bound가 존재하지만 protocol이 값을 모르거나, 알려진 bound가 unknown Global Stabilization Time 이후에만 성립하는 timing model입니다. Safety는 GST 전에도 지키고 liveness는 GST 뒤 조건부로 증명하는 데 사용됩니다.",
+      "메시지 지연과 처리 시간에 상한이 있어도 프로토콜이 그 값을 모르거나 이미 아는 상한이 알 수 없는 안정화 시각(GST) 이후에만 성립하는 시간 모델이다. GST 전에도 안전성을 지키고 GST 뒤에는 조건부로 진행성을 증명하는 데 쓴다.",
     canonicalHref: "/cs/blockchain/distributed-systems#consensus-class",
   },
   "consensus-assumption-escape-hatch": {
@@ -9228,7 +9228,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Consensus assumption escape hatch",
     definition:
-      "FLP 같은 불가능성 결과의 model을 숨겨서 무시하지 않고 partial synchrony·randomization·failure detector 또는 약한 문제 정의 중 어떤 추가 가정으로 진행 가능성을 얻었는지 선언하는 설계 규칙입니다.",
+      "FLP 같은 불가능성 정리에서 어떤 모델을 가정하는지 밝힌다. 부분 동기나 무작위성, 실패 감지기, 더 약한 문제 정의 중 무엇을 더해 합의를 진행할 수 있는지 명시하는 설계 규칙이다.",
     canonicalHref: "/cs/blockchain/distributed-systems#consensus-class",
   },
   "weak-stationary-forecast-representation": {
@@ -9585,7 +9585,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "SMR deterministic transition",
     definition:
-      "같은 initial state와 같은 total-ordered command prefix를 deterministic transition에 적용해 replica가 같은 state와 result를 만들게 하는 fault-tolerant service 구성법입니다. Log agreement만으로 non-deterministic input이 사라지지는 않습니다.",
+      "같은 초기 상태에서 같은 차례로 정해진 로그 앞부분을 결정적 상태 전이 규칙에 따라 적용한다. 각 복제본이 같은 상태와 결과를 만들어 장애를 견디는 서비스를 구성한다. 로그에 합의한다고 해서 매번 달라질 수 있는 입력이 저절로 사라지지는 않는다.",
     canonicalHref: "/cs/blockchain/smr-theory#overview",
   },
   "total-order-broadcast-contract": {
@@ -9594,7 +9594,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Total-order broadcast contract",
     definition:
-      "Agreement·total order·integrity와 조건부 validity를 통해 correct process가 같은 message를 같은 상대 순서로 deliver하게 하는 계약입니다. Network arrival과 protocol delivery는 다릅니다.",
+      "일치와 전체 순서, 무결성과 조건부 유효성을 지켜 정상 프로세스가 같은 메시지를 같은 상대 순서로 전달하게 하는 약속이다. 네트워크를 거쳐 도착하는 순서와 프로토콜의 전달 순서는 다르다.",
     canonicalHref: "/cs/blockchain/smr-theory#total-order",
   },
   "replicated-log-commit-apply": {
@@ -9603,7 +9603,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Replicated-log append·commit·apply",
     definition:
-      "Entry를 local durable log에 append한 상태, quorum evidence로 committed prefix가 된 상태, deterministic state machine에 apply한 상태와 client reply를 서로 다른 transition으로 추적하는 계약입니다.",
+      "자기 저장소의 복구 가능한 로그에 항목을 추가한 단계, 정족수의 증거를 모아 로그 앞부분에 확정한 단계, 결정적 상태 머신에 적용한 단계, 클라이언트에 답한 단계를 따로 추적한다.",
     canonicalHref: "/cs/blockchain/smr-theory#log-replication",
   },
   "crash-majority-quorum": {
@@ -9612,7 +9612,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Crash-fault majority quorum",
     definition:
-      "고정된 n개 voting replica에서 floor(n/2)+1개를 quorum으로 사용해 서로 다른 두 quorum이 반드시 겹치게 하고 n=2f+1이면 f개 crash 뒤에도 한 quorum을 남기는 구성입니다.",
+      "투표하는 복제본 n개를 고정하고 정족수를 floor(n/2)+1개로 정하면 서로 다른 두 정족수가 반드시 겹친다. n=2f+1이면 f개가 멈춰도 정족수 한 묶음이 남는다.",
     canonicalHref: "/cs/blockchain/smr-theory#log-replication",
   },
   "raft-term-log-safety": {
@@ -9621,7 +9621,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Raft term·log safety",
     definition:
-      "Term으로 leader epoch를 구분하고 prevLogTerm·prevLogIndex consistency check, election restriction, current-term commit rule을 결합해 committed log prefix가 다음 leader에서도 보존되게 하는 규칙입니다.",
+      "임기(term)로 리더의 활동 시기를 구분한다. 직전 항목의 임기(prevLogTerm)와 번호(prevLogIndex)를 맞춰 보고 선거 제한과 현재 임기의 확정 규칙을 함께 적용해 다음 리더도 확정된 로그 앞부분을 보존하게 한다.",
     canonicalHref: "/cs/blockchain/smr-theory#log-replication",
   },
   "paxos-promise-chosen-invariant": {
@@ -9630,7 +9630,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Paxos promise·chosen-value invariant",
     definition:
-      "Acceptor promise가 낮은 proposal을 거절하고 새 Prepare quorum이 가장 높은 accepted proposal의 value를 이어받아, 한 slot에서 value 하나가 chosen될 수 있는 agreement invariant를 지키는 규칙입니다.",
+      "수락자는 약속한 번호보다 낮은 제안을 거절한다. 새 제안자는 준비 요청에 응답한 정족수가 수락한 제안 가운데 번호가 가장 큰 제안의 값을 이어받는다. 이렇게 하면 한 자리에 한 값만 선택된다는 일치 조건을 유지할 수 있다.",
     canonicalHref: "/cs/blockchain/smr-theory#paxos",
   },
   "smr-client-effect-boundary": {
@@ -9639,7 +9639,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "SMR client retry·external-effect boundary",
     definition:
-      "Committed command reply가 손실돼 client가 retry할 때 stable request ID로 같은 result를 반환하고, replicated log 밖 external side effect는 idempotency key·outbox·receipt·reconciliation로 별도 제어하는 경계입니다.",
+      "명령을 확정한 뒤 응답을 잃어 클라이언트가 재시도하면 같은 요청 식별자로 같은 결과를 돌려준다. 복제 로그 밖에 미치는 효과는 멱등 키와 아웃박스, 처리 증거와 결과 대조로 따로 관리한다.",
     canonicalHref: "/cs/blockchain/smr-theory#overview",
   },
   "permissionless-sybil-resource-weight": {
@@ -9720,7 +9720,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "BFT authenticated equivocation",
     definition:
-      "Signature가 message bytes와 signer를 묶어도 signer가 recipient별 conflicting value를 보낼 수 있으며, 두 valid signature를 위반 evidence로 남길 뿐 정직함 자체를 보장하지 않는 Byzantine communication 경계입니다.",
+      "서명자는 메시지의 바이트에 서명해도 상대마다 모순되는 값을 보낼 수 있다. 유효한 서명 두 개를 위반의 증거로 남길 수 있을 뿐, 서명자가 정직하다고 보장할 수 없는 이유다.",
     canonicalHref: "/cs/blockchain/bft-theory#byzantine-model",
   },
   "bft-quorum-certificate": {
@@ -9729,7 +9729,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "BFT quorum certificate",
     definition:
-      "같은 instance·phase·view·height·value digest에 대한 distinct valid signer 또는 voting weight를 모아 protocol state transition의 근거로 쓰는 typed evidence입니다.",
+      "같은 합의의 같은 단계와 차수, 높이, 후보 요약값에 대해 서로 다른 유효 서명자나 표의 무게를 모은다. 이렇게 형식을 정해 모은 증거를 바탕으로 프로토콜이 상태를 바꾼다.",
     canonicalHref: "/cs/blockchain/bft-theory#overview",
   },
   "bft-honest-quorum-intersection": {
@@ -9738,7 +9738,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "BFT honest quorum intersection",
     definition:
-      "Equal-weight n=3f+1, q=2f+1에서 두 quorum의 최소 교집합 f+1이 fault bound f보다 커 honest signer를 적어도 한 명 포함하게 하는 safety 산술입니다.",
+      "표의 무게가 같고 n=3f+1, q=2f+1이면 두 정족수에 최소 f+1명이 겹친다. 장애 상한 f보다 많으므로 적어도 한 명은 정직한 서명자다.",
     canonicalHref: "/cs/blockchain/bft-theory#faulty-threshold",
   },
   "bft-lock-certificate-safety": {
@@ -9747,7 +9747,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "BFT lock·certificate safety",
     definition:
-      "Honest replica가 protocol의 phase certificate에 따라 lock을 갱신하고 unsafe conflicting vote를 거절해 quorum의 honest overlap을 conflicting commit 방지로 연결하는 규칙입니다.",
+      "정직한 복제본이 단계별 인증서를 보고 잠금을 갱신한다. 안전하지 않은 모순된 표를 거절해야 정직한 공통 서명자 덕분에 충돌하는 확정을 막을 수 있다.",
     canonicalHref: "/cs/blockchain/bft-theory#safety-liveness",
   },
   "bft-view-change-evidence": {
@@ -9756,7 +9756,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "BFT view-change evidence handoff",
     definition:
-      "Timeout 뒤 높은 view로 이동할 때 quorum의 strongest safe certificate·lock evidence를 새 leader에게 넘겨 stale·conflicting proposal이 safety state를 지우지 못하게 하는 전환 계약입니다.",
+      "대기 시간이 끝나고 더 높은 차수로 옮길 때 정족수에서 모은 가장 강한 안전 인증서와 잠금 증거를 새 대표에게 넘긴다. 오래됐거나 서로 충돌하는 제안으로 안전에 필요한 상태를 지우지 못하게 하는 규칙이다.",
     canonicalHref: "/cs/blockchain/bft-theory#safety-liveness",
   },
   "bft-partial-synchrony-progress": {
@@ -9765,7 +9765,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "BFT partial-synchrony progress",
     definition:
-      "GST 전에는 halt를 허용하면서 safety를 유지하고, GST 뒤 bounded delay와 honest leader·pacemaker 조건에서 certificate와 commit이 전진하도록 하는 조건부 liveness 계약입니다.",
+      "GST 전에는 멈추더라도 안전성을 지킨다. GST 뒤에는 지연이 상한 안에 있고 리더가 정직하며 차수를 진행하는 페이스메이커가 제 역할을 할 때 인증서를 모으고 결정을 확정할 수 있어야 한다.",
     canonicalHref: "/cs/blockchain/bft-theory#byzantine-model",
   },
   "bft-weight-membership-snapshot": {
@@ -9774,7 +9774,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "BFT weight·membership snapshot",
     definition:
-      "Certificate가 사용한 membership·voting weight·fault bound·threshold와 epoch/version을 고정해 signer count와 stake weight, membership update와 rounding을 혼동하지 않게 하는 receipt입니다.",
+      "인증서에 쓴 명단과 표의 무게, 장애 상한, 동의 기준과 시기 및 버전을 함께 남긴 기록이다. 서명자 수와 지분의 무게를 구별하고 명단 변경과 반올림 규칙을 혼동하지 않도록 한다.",
     canonicalHref: "/cs/blockchain/bft-theory#faulty-threshold",
   },
   "bft-failure-injection-release-gate": {
@@ -9783,7 +9783,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "BFT failure-injection release gate",
     definition:
-      "같은 binary·config·membership·seed·schedule에서 equivocation·omission·delay·partition·timeout race·restart·stale replay를 주입하고 conflicting committed digest 0건과 GST 뒤 recovery를 분리 평가하는 채택 계약입니다.",
+      "같은 실행 파일과 설정, 명단, 난수 초깃값과 순서로 모순된 메시지, 누락, 지연, 분할, 대기 시간 만료의 경합, 재시작과 오래된 메시지의 재전달을 시험한다. 확정한 요약값에 충돌이 0건인지와 GST 뒤 회복 결과를 나눠 평가한다.",
     canonicalHref: "/cs/blockchain/bft-theory#safety-liveness",
   },
   "libp2p-connection-upgrade-pipeline": {
@@ -11028,7 +11028,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Prysm consensus-client ownership boundary",
     definition:
-      "Prysm beacon node가 consensus object·beacon state·fork choice·finality를, validator client가 duty·signing protection을, execution client가 Engine API 너머 EVM payload validity를 소유하는 책임 경계입니다.",
+      "합의 object·beacon state·fork choice·finality는 Prysm beacon node가, duty와 서명 보호는 validator client가, Engine API 너머의 EVM payload 판정은 execution client가 맡는 책임 경계다.",
     canonicalHref: "/cs/blockchain/prysm#overview",
   },
   "prysm-consensus-object-lifecycle": {
@@ -11037,7 +11037,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Prysm consensus-object lifecycle trace",
     definition:
-      "Beacon block·attestation의 source·topic·fork·SSZ·signature·state validation부터 post-state, head·finality와 validator duty receipt까지 object root 하나로 잇는 추적 방법입니다.",
+      "Beacon block·attestation의 source·topic·fork·SSZ·signature·state 검증부터 post-state, head·finality, validator duty receipt까지를 object root 하나로 잇는 추적 방법이다.",
     canonicalHref: "/cs/blockchain/prysm#overview",
   },
   "prysm-wire-validation-layers": {
@@ -11046,7 +11046,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Prysm wire-validation layers",
     definition:
-      "Bounded SSZ decode, gossip topic·fork digest, signature와 stateless rule, parent beacon state가 필요한 stateful rule을 서로 다른 failure stage로 유지하는 검증 경계입니다.",
+      "크기 제한을 둔 SSZ decode, gossip topic·fork digest, signature와 stateless rule, parent beacon state가 필요한 stateful rule을 서로 다른 실패 단계로 두는 검증 경계다.",
     canonicalHref: "/cs/blockchain/prysm#overview",
   },
   "prysm-state-head-finality-separation": {
@@ -11055,7 +11055,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Prysm state·head·finality separation",
     definition:
-      "특정 parent에 transition을 적용한 post-state, fork choice가 고른 현재 head, justified·finalized checkpoint를 서로 다른 identity와 evidence strength로 다루는 계약입니다.",
+      "특정 parent에 transition을 적용한 post-state, fork choice가 고른 지금의 head, justified·finalized checkpoint를 식별값과 근거의 강도가 서로 다른 것으로 다루는 약속이다.",
     canonicalHref: "/cs/blockchain/prysm#overview",
   },
   "prysm-validator-duty-signing-boundary": {
@@ -11064,7 +11064,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Prysm validator duty·signing boundary",
     definition:
-      "Validator index·slot/epoch·fork domain·signing root·slashing history를 확인하고 stable duty ID와 signed-root receipt로 local 또는 remote signer의 권한과 retry를 제한하는 서명 계약입니다.",
+      "Validator index·slot/epoch·fork domain·signing root·slashing history를 확인하고, 바뀌지 않는 duty ID와 서명한 root의 receipt로 local·remote signer의 권한과 retry를 제한하는 서명 약속이다.",
     canonicalHref: "/cs/blockchain/prysm#overview",
   },
   "prysm-engine-execution-handoff": {
@@ -11073,7 +11073,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Prysm Engine execution handoff",
     definition:
-      "Consensus block root와 execution payload를 execution client에 넘기고 VALID·INVALID·SYNCING 및 latest-valid-hash를 consensus processing과 조정하는 Engine API 경계입니다.",
+      "Consensus block root와 execution payload를 execution client에 넘기고, VALID·INVALID·SYNCING과 latest-valid-hash를 consensus 처리와 맞추는 Engine API 경계다.",
     canonicalHref: "/cs/blockchain/prysm#overview",
   },
   "prysm-spec-code-version-receipt": {
@@ -11082,7 +11082,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Prysm spec·code version receipt",
     definition:
-      "Prysm release·SHA, consensus-spec commit·fork, network/genesis, feature flags, validator/slashing DB schema와 execution-client version을 한 run provenance로 고정하는 방법입니다.",
+      "Prysm release·SHA, consensus-spec commit·fork, network/genesis, feature flags, validator/slashing DB schema와 execution-client version을 한 번의 실행 출처로 고정하는 방법이다.",
     canonicalHref: "/cs/blockchain/prysm#overview",
   },
   "prysm-release-gate": {
@@ -11091,7 +11091,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Prysm consensus release gate",
     definition:
-      "동일 genesis·fork·object·peer·Engine fixture에서 malformed SSZ, bad signature, invalid transition, equivocation, reorg, restart와 signer timeout을 주입하고 state·head·finality·duty parity를 먼저 검사하는 채택 계약입니다.",
+      "같은 genesis·fork·object·peer·Engine fixture에 malformed SSZ, bad signature, invalid transition, equivocation, reorg, restart와 signer timeout을 넣고 state·head·finality·duty가 같은지 먼저 검사하는 채택 약속이다.",
     canonicalHref: "/cs/blockchain/prysm#overview",
   },
   "prysm-forkchoice-store-events": {
@@ -11100,7 +11100,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Prysm fork-choice state owners",
     definition:
-      "ForkChoice의 validator별 current·next vote와 justified balance, Store의 checkpoint·proposer boost·node index·head, Node의 direct balance·subtree weight·best descendant를 나누는 상태 소유권입니다.",
+      "ForkChoice의 validator별 current·next vote와 justified balance, Store의 checkpoint·proposer boost·node index·head, Node의 direct balance·subtree weight·best descendant를 나눈 상태 소유권이다.",
     canonicalHref: "/cs/blockchain/prysm-forkchoice#state",
   },
   "lmd-latest-message-weight": {
@@ -11109,7 +11109,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "LMD current·next vote balance",
     definition:
-      "검증된 validator의 첫 vote 또는 더 새로운 target epoch를 next로 기록하고, Head 시점에 current root의 old justified balance를 빼고 next root에 new balance를 더한 뒤 current로 회전하는 계산입니다.",
+      "검증된 validator의 첫 vote나 target epoch가 더 새로운 vote를 next로 기록하고, Head 때 current root에서 old justified balance를 빼고 next root에 new balance를 더한 뒤 current로 회전하는 계산이다.",
     canonicalHref: "/cs/blockchain/prysm-forkchoice#vote",
   },
   "ghost-eligible-head-walk": {
@@ -11118,7 +11118,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "GHOST viable best descendant",
     definition:
-      "Justified·finalized checkpoint와 양립하는 child의 subtree weight를 비교하고 동률이면 더 큰 root를 골라 best descendant를 올린 뒤 justified root에서 현재 head를 읽는 계산입니다.",
+      "Justified·finalized checkpoint와 양립하는 child끼리 subtree weight를 비교하고, 동률이면 더 큰 root를 골라 best descendant를 올린 뒤 justified root에서 현재 head를 읽는 계산이다.",
     canonicalHref: "/cs/blockchain/prysm-forkchoice#head",
   },
   "prysm-forkchoice-delta-cache": {
@@ -11127,7 +11127,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Prysm subtree weight·best-descendant cache",
     definition:
-      "Node의 직접 balance에 자식 weight를 아래에서 위로 합하고 viable heaviest leaf를 bestDescendant로 올려 store.head가 justified root에서 바로 읽게 하는 구현 경로입니다.",
+      "Node의 직접 balance에 자식 weight를 아래에서 위로 합하고 viable heaviest leaf를 bestDescendant로 올려, store.head가 justified root에서 바로 읽게 하는 구현 경로다.",
     canonicalHref: "/cs/blockchain/prysm-forkchoice#weight",
   },
   "prysm-proposer-boost-lifetime": {
@@ -11136,7 +11136,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Prysm proposer-boost lifetime",
     definition:
-      "현재 slot의 첫 timely block이 기존 head와 같은 dependent root에 있을 때 committee weight의 40%를 임시 score로 더하고, 다음 NewSlot에서 boost root를 비워 이전 score를 제거하는 상태입니다.",
+      "현재 slot의 첫 timely block이 기존 head와 같은 dependent root에 있으면 committee weight의 40%를 임시 score로 더하고, 다음 NewSlot에서 boost root를 비워 이전 score를 없애는 상태다.",
     canonicalHref: "/cs/blockchain/prysm-forkchoice#boost",
   },
   "casper-ffg-checkpoint-link": {
@@ -11145,7 +11145,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Casper FFG checkpoint link",
     definition:
-      "Validator attestation의 source checkpoint에서 target checkpoint로 향하는 epoch-level vote를 root·epoch 쌍과 effective balance로 식별한 finality evidence입니다.",
+      "Validator attestation의 source checkpoint에서 target checkpoint로 향하는 epoch-level vote를 root·epoch 쌍과 effective balance로 식별한 finality evidence다.",
     canonicalHref: "/cs/blockchain/prysm-finality#checkpoint-management",
   },
   "casper-supermajority-justification": {
@@ -11154,7 +11154,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Casper supermajority justification",
     definition:
-      "해당 epoch boundary target root를 맞힌 unique unslashed validator의 effective balance W가 total active balance T에 대해 3W≥2T를 만족할 때 그 epoch의 justification bit와 current justified checkpoint를 갱신하는 정수 quorum 판정입니다.",
+      "해당 epoch boundary target root를 맞힌 unique unslashed validator의 effective balance W가 total active balance T에 대해 3W≥2T를 만족할 때 그 epoch의 justification bit와 current justified checkpoint를 갱신하는 정수 quorum 판정이다.",
     canonicalHref: "/cs/blockchain/prysm-finality#checkpoint-management",
   },
   "casper-finalization-pattern": {
@@ -11163,7 +11163,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Casper justification-bit finalization pattern",
     definition:
-      "최근 epoch justification bits와 update 이전 previous/current justified checkpoint의 epoch 간격을 규격 pattern에 대조해 더 오래된 justified checkpoint를 finalized로 올리는 상태 전환입니다.",
+      "최근 epoch justification bits와 update 이전 previous/current justified checkpoint의 epoch 간격을 규격 pattern에 대조해 더 오래된 justified checkpoint를 finalized로 올리는 상태 전환이다.",
     canonicalHref: "/cs/blockchain/prysm-finality#finalization-pruning",
   },
   "casper-accountable-safety-overlap": {
@@ -11181,7 +11181,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Prysm finalized fork-choice prune boundary",
     definition:
-      "더 높은 finalized checkpoint가 fork-choice store에 들어오면 해당 root를 새 tree root로 만들고 충돌하는 후보 node와 derived index를 제거하되 block archive·historical state·slashing evidence의 retention 책임과 구분하는 경계입니다.",
+      "더 높은 finalized checkpoint가 fork-choice store에 들어오면 해당 root를 새 tree root로 만들고 충돌하는 후보 node와 derived index를 제거하되 block archive·historical state·slashing evidence의 retention 책임과 구분하는 경계다.",
     canonicalHref: "/cs/blockchain/prysm-finality#finalization-pruning",
   },
   "weak-subjectivity-checkpoint-anchor": {
@@ -11190,7 +11190,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Weak-subjectivity checkpoint anchor",
     definition:
-      "오래 offline이던 Proof-of-Stake node가 network·epoch·block/state root와 확인 시각이 검증된 recent checkpoint를 외부 신뢰 anchor로 받아 장거리 대체 history를 구분하는 시작점입니다.",
+      "오래 offline이던 Proof-of-Stake node가 network·epoch·block/state root와 확인 시각이 검증된 recent checkpoint를 외부 신뢰 anchor로 받아 장거리 대체 history를 구분하는 시작점이다.",
     canonicalHref: "/cs/blockchain/prysm-finality#weak-subjectivity",
   },
   "validator-duty-deadline-loop": {
@@ -11199,7 +11199,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Validator duty deadline loop",
     definition:
-      "Epoch duty snapshot에서 현재 slot의 역할만 꺼내 next-slot start를 context deadline으로 두고, attestation은 valid current-slot block 또는 fork별 due BPS 중 먼저 온 시점에 실행하는 루프입니다.",
+      "Epoch duty snapshot에서 지금 slot의 역할만 꺼내 다음 slot의 시작을 context 마감으로 두고, attestation은 이번 slot의 유효 block과 fork별 due BPS 가운데 먼저 온 시점에 실행하는 loop다.",
     canonicalHref: "/cs/blockchain/prysm-validator-client#duty-assignment",
   },
   "validator-signing-request-context": {
@@ -11208,7 +11208,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Validator signing-request context",
     definition:
-      "Validator public key, signing slot, 원래 consensus object, fork domain과 signing root를 한 SignRequest에 묶어 local 또는 remote keymanager가 같은 서명 문맥을 받게 하는 계약입니다.",
+      "Validator public key, 서명 slot, 원래 consensus object, fork domain, signing root를 SignRequest 하나에 묶어 local이든 remote든 keymanager가 같은 서명 문맥을 받게 하는 약속이다.",
     canonicalHref: "/cs/blockchain/prysm-validator-client#overview",
   },
   "validator-keymanager-trust-boundary": {
@@ -11217,7 +11217,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Validator keymanager trust boundary",
     definition:
-      "Local keystore·derived wallet·Web3Signer를 같은 public-key discovery·Sign API 뒤에 두되, local 구현의 cached-root signing과 remote structured request·인증·timeout·signer-side history를 서로 다른 보장으로 유지하는 경계입니다.",
+      "Local keystore·derived wallet·Web3Signer를 같은 public key 조회·Sign API 뒤에 두되, local 구현의 cache root 서명과 remote의 구조화 요청·인증·timeout·signer 쪽 history는 서로 다른 보장으로 남기는 경계다.",
     canonicalHref: "/cs/blockchain/prysm-validator-client#key-management",
   },
   "validator-slashing-protection-predicates": {
@@ -11226,7 +11226,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Validator slashing-protection predicates",
     definition:
-      "같은 slot의 conflicting proposal, 같은 target epoch의 double vote와 source-target interval의 양방향 strict containment인 surround vote를 key별 signing history에서 판정하는 규칙입니다.",
+      "같은 slot의 충돌하는 proposal, 같은 target epoch의 double vote, source-target 구간이 양방향으로 엄격히 품는 surround vote를 key별 서명 history에서 가리는 규칙이다.",
     canonicalHref: "/cs/blockchain/prysm-validator-client#slashing-protection",
   },
   "validator-signing-intent-atomicity": {
@@ -11235,7 +11235,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Validator signing-intent atomicity",
     definition:
-      "Prysm v7.3.1의 process-local role·key lock과 post-sign local DB gate가 보장하는 범위를 먼저 고정하고, 여러 process·DB·remote signer에는 공용 signer-side protection 또는 외부 fencing을 추가해 key별 single writer를 만드는 방법입니다.",
+      "Prysm v7.3.1의 process 안 role·key lock과 서명 뒤 local DB gate가 보장하는 범위를 먼저 못 박고, 여러 process·DB·remote signer에는 signer 쪽 공용 보호나 외부 fencing을 더해 key마다 single writer를 두는 방법이다.",
     canonicalHref: "/cs/blockchain/prysm-validator-client#slashing-protection",
   },
   "validator-key-migration-fencing": {
@@ -11244,7 +11244,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Validator key migration fencing",
     definition:
-      "Source signer를 중지·fence한 뒤 EIP-3076 history snapshot을 destination에 import·검증하고 단일 writer authority를 넘겨 active-active overlap을 막는 key 이동 절차입니다.",
+      "Source signer를 멈추고 fence한 뒤 EIP-3076 history snapshot을 destination에 import해 확인하고, 단일 writer 권한을 넘겨 둘이 함께 켜지는 구간을 막는 key 이동 절차다.",
     canonicalHref: "/cs/blockchain/prysm-validator-client#slashing-protection",
   },
   "validator-client-release-gate": {
@@ -11253,7 +11253,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Validator-client safety release gate",
     definition:
-      "Conflicting proposal·double/surround vote·concurrency·signer timeout-after-success·DB crash·migration을 주입해 allow/deny·intent·signature count·restart parity를 missed-duty 성능보다 먼저 검사하는 채택 절차입니다.",
+      "충돌하는 proposal, double·surround vote, 동시성, 성공 뒤 signer timeout, DB crash, migration을 넣어 보고, allow/deny·intent·서명 수·restart 동작이 같은지를 missed-duty 성능보다 먼저 검사하는 채택 절차다.",
     canonicalHref: "/cs/blockchain/prysm-validator-client#slashing-protection",
   },
   "engine-api-versioned-method-contract": {
@@ -11262,7 +11262,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Engine API versioned-method contract",
     definition:
-      "Engine API의 newPayload·forkchoiceUpdated·getPayload method와 structure가 parameter·response·behavior·field 변경에 따라 각각 독립된 Vn suffix를 가지며 active fork와 capability intersection으로 호출 조합을 선택하는 계약입니다.",
+      "Engine API의 newPayload·forkchoiceUpdated·getPayload method와 structure가 parameter·response·behavior·field 변경에 따라 각각 독립된 Vn suffix를 가지며 active fork와 capability intersection으로 호출 조합을 선택하는 계약이다.",
     canonicalHref: "/cs/blockchain/prysm-engine-api#versioning",
   },
   "engine-payload-status-lattice": {
@@ -11271,7 +11271,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Engine payload-status state space",
     definition:
-      "VALID·INVALID 같은 확정 실행 판정과 SYNCING·ACCEPTED 같은 미완료 판정을 boolean으로 합치지 않고 method version·payload identity와 함께 추적하는 상태 계약입니다.",
+      "VALID·INVALID 같은 확정 실행 판정과 SYNCING·ACCEPTED 같은 미완료 판정을 boolean으로 합치지 않고 method version·payload identity와 함께 추적하는 상태 계약이다.",
     canonicalHref: "/cs/blockchain/prysm-engine-api#status",
   },
   "engine-latest-valid-hash-recovery": {
@@ -11280,7 +11280,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Engine latestValidHash recovery",
     definition:
-      "INVALID payload branch에서 execution client가 확인한 가장 최신 fully-valid ancestor hash를 사용해 invalid suffix와 descendant를 조정하되 null·zero의 versioned 의미를 임의 hash로 치환하지 않는 복구 방법입니다.",
+      "INVALID payload branch에서 execution client가 확인한 가장 최신 fully-valid ancestor hash를 사용해 invalid suffix와 descendant를 조정하되 null·zero의 versioned 의미를 임의 hash로 치환하지 않는 복구 방법이다.",
     canonicalHref: "/cs/blockchain/prysm-engine-api#status",
   },
   "engine-forkchoice-state-atomicity": {
@@ -11289,7 +11289,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Engine forkchoice-state atomicity",
     definition:
-      "Head·safe·finalized execution block hash의 ancestry·validity를 확인하고 받은 call order를 보존해 canonical execution pointer를 atomic하게 갱신하며 payload-attributes 실패와 이미 적용된 pointer update를 구분하는 계약입니다.",
+      "Head·safe·finalized execution block hash의 ancestry·validity를 확인하고 받은 call order를 보존해 canonical execution pointer를 atomic하게 갱신하며 payload-attributes 실패와 이미 적용된 pointer update를 구분하는 계약이다.",
     canonicalHref: "/cs/blockchain/prysm-engine-api#forkchoice-updated",
   },
   "engine-payload-build-id-lifecycle": {
@@ -11298,7 +11298,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Engine payloadId build lifecycle",
     definition:
-      "Valid forkchoice head와 fork-specific PayloadAttributes가 시작한 한 execution-payload build를 opaque 8-byte payloadId로 식별하고 getPayload·unknown/expiry·restart·deadline까지 같은 receipt로 잇는 lifecycle입니다.",
+      "Valid forkchoice head와 fork-specific PayloadAttributes가 시작한 한 execution-payload build를 opaque 8-byte payloadId로 식별하고 getPayload·unknown/expiry·restart·deadline까지 같은 receipt로 잇는 lifecycle이다.",
     canonicalHref: "/cs/blockchain/prysm-engine-api#payload-retrieval",
   },
   "engine-auth-transport-boundary": {
@@ -11307,7 +11307,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Engine JWT authentication·transport boundary",
     definition:
-      "별도 Engine endpoint에서 256-bit shared secret·HS256·iat clock window로 caller를 인증하되 payload validity·confidentiality·network replay protection과 구분하는 배포 경계입니다.",
+      "별도 Engine endpoint에서 256-bit shared secret·HS256·iat clock window로 caller를 인증하되 payload validity·confidentiality·network replay protection과 구분하는 배포 경계다.",
     canonicalHref: "/cs/blockchain/prysm-engine-api#transport",
   },
   "prysm-engine-api-release-gate": {
@@ -11316,7 +11316,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Prysm Engine API release gate",
     definition:
-      "고정한 CL/EL·execution-api commit·fork·payload tree·clock/JWT fixture에서 method support, status/latestValidHash, pointer, payloadId와 restart outcome parity를 성능 전에 검사하는 채택 계약입니다.",
+      "고정한 CL/EL·execution-api commit·fork·payload tree·clock/JWT fixture에서 method support, status/latestValidHash, pointer, payloadId와 restart outcome이 같은지를 성능보다 먼저 검사하는 채택 계약이다.",
     canonicalHref: "/cs/blockchain/prysm-engine-api#failure",
   },
   "beacon-block-pre-post-state-contract": {
@@ -11325,7 +11325,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Beacon block pre/post-state contract",
     definition:
-      "Parent와 정렬된 fork-specific pre-state에 signed beacon block을 deterministic하게 적용해 post-state를 만들고 block의 state_root commitment와 SSZ hash-tree-root가 같은지 확인하는 전이 계약입니다.",
+      "Parent에 맞춘 fork별 pre-state에 서명된 beacon block을 결정적으로 적용해 post-state를 만들고, 블록의 state_root commitment와 SSZ hash-tree-root가 같은지 확인하는 전이 약속이다.",
     canonicalHref: "/cs/blockchain/prysm-block-processing#overview",
   },
   "prysm-block-parallel-validation-boundary": {
@@ -11334,7 +11334,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Prysm block parallel validation boundary",
     definition:
-      "같은 received block에 대해 consensus state transition과 Engine payload 판정을 서로 다른 goroutine에서 실행하되, 두 결과가 모두 끝난 뒤 post-state와 execution-validity 상태를 함께 다음 단계로 넘기는 Prysm의 검증 경계입니다.",
+      "받은 블록 하나에 대해 consensus state transition과 Engine payload 판정을 서로 다른 goroutine에서 실행하되, 둘 다 끝난 뒤에 post-state와 실행 유효성 상태를 함께 다음 단계로 넘기는 Prysm의 검증 구간이다.",
     canonicalHref: "/cs/blockchain/prysm-block-processing#parallel-validation",
   },
   "beacon-block-processing-order": {
@@ -11343,7 +11343,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Fork-specific beacon block processing order",
     definition:
-      "Block header·withdrawals/execution·RANDAO·operations·sync aggregate 같은 handler가 앞 단계에서 갱신한 candidate state를 다음 단계가 소비하도록 활성 consensus fork의 executable-spec 순서를 보존하는 계약입니다.",
+      "Block header·withdrawals/execution·RANDAO·operations·sync aggregate 같은 handler가 앞 단계에서 갱신한 후보 state를 다음 단계가 이어받도록, 활성 consensus fork의 executable-spec 순서를 지키는 약속이다.",
     canonicalHref: "/cs/blockchain/prysm-block-processing#consensus-transition",
   },
   "beacon-block-header-randao-transition": {
@@ -11352,7 +11352,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Beacon header·RANDAO transition",
     definition:
-      "Slot·parent root·expected proposer와 domain-separated RANDAO reveal을 검증한 뒤 reveal hash를 epoch mix에 XOR해 block identity와 randomness contribution을 state에 결합하는 전이입니다.",
+      "Slot·parent root·예상 proposer와 domain을 분리한 RANDAO reveal을 검증한 뒤, reveal hash를 epoch mix에 XOR해 블록 식별값과 난수 기여분을 state에 묶는 전이다.",
     canonicalHref: "/cs/blockchain/prysm-block-processing#consensus-transition",
   },
   "beacon-operation-bounded-sequence": {
@@ -11361,7 +11361,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Beacon operation bounded sequence",
     definition:
-      "Slashing·attestation·deposit/request·exit/consolidation처럼 권한과 state precondition이 다른 block-body list를 fork별 SSZ limit과 specification order로 검증·적용하는 계약입니다.",
+      "Slashing·attestation·deposit/request·exit/consolidation처럼 권한과 state 전제 조건이 다른 block body 목록을 fork별 SSZ 한도와 규격 순서로 검증하고 적용하는 약속이다.",
     canonicalHref: "/cs/blockchain/prysm-block-processing#operations",
   },
   "beacon-execution-payload-consistency": {
@@ -11370,7 +11370,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Beacon execution-payload consistency",
     definition:
-      "Execution payload의 parent·timestamp·prevRandao·withdrawals/blob/request commitment를 consensus state와 대조하고 Engine payload status를 별도 evidence로 연결하는 fork-specific 검증 경계입니다.",
+      "Execution payload의 parent·timestamp·prevRandao·withdrawals/blob/request commitment를 consensus state와 맞춰 보고, Engine payload status는 별도 증거로 잇는 fork별 검증 구간이다.",
     canonicalHref: "/cs/blockchain/prysm-block-processing#engine-status",
   },
   "beacon-block-state-root-postcondition": {
@@ -11379,7 +11379,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Beacon block state-root postcondition",
     definition:
-      "모든 block handler가 끝난 candidate BeaconState의 full SSZ hash-tree-root가 signed block message에 commitment된 state_root와 정확히 같아야 transition을 accept하는 postcondition입니다.",
+      "모든 block handler를 마친 후보 BeaconState의 full SSZ hash-tree-root가 서명된 block message에 적힌 state_root와 정확히 같아야 transition을 받아들이는 사후 조건이다.",
     canonicalHref: "/cs/blockchain/prysm-block-processing#proof",
   },
   "prysm-block-optimistic-admission": {
@@ -11388,7 +11388,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Prysm execution-optimistic block admission",
     definition:
-      "Consensus transition과 data availability를 통과했지만 Engine이 SYNCING 또는 ACCEPTED를 반환한 block을 optimistic fork-choice 후보로 보존하고, 후속 VALID면 표시를 해제하며 INVALID면 latestValidHash 뒤의 suffix를 제거하는 수렴 과정입니다.",
+      "Consensus transition과 data availability는 통과했지만 Engine이 SYNCING 또는 ACCEPTED를 돌려준 블록을 optimistic fork-choice 후보로 남겨 두고, 뒤에 VALID면 표시를 풀며 INVALID면 latestValidHash 뒤의 suffix를 제거해 정리하는 과정이다.",
     canonicalHref: "/cs/blockchain/prysm-block-processing#admission",
   },
   "prysm-block-transition-release-gate": {
@@ -11397,7 +11397,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Prysm block-transition release gate",
     definition:
-      "고정한 spec fork·pre-state·signed block·Engine response에서 invalid header/signature/operation/payload, root mismatch와 crash를 주입하고 reject·post-state/root·optimistic marker parity 뒤 성능을 비교하는 채택 계약입니다.",
+      "고정한 spec fork·pre-state·서명된 블록·Engine 응답에 invalid header/signature/operation/payload, root mismatch, crash를 주입하고, 거절·post-state/root·optimistic 표시가 일치한 뒤에 성능을 비교하는 채택 약속이다.",
     canonicalHref: "/cs/blockchain/prysm-block-processing#admission",
   },
   "beacon-epoch-boundary-trigger": {
@@ -11406,7 +11406,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Beacon epoch-boundary trigger",
     definition:
-      "빈 slot을 포함해 state slot을 한 칸씩 진행하다 다음 slot이 SLOTS_PER_EPOCH 배수에 닿을 때 지난 epoch evidence를 정산하고 다음 epoch state를 준비하는 전이 경계입니다.",
+      "빈 slot을 포함해 state slot을 한 칸씩 진행하다 다음 slot이 SLOTS_PER_EPOCH 배수에 닿을 때 지난 epoch evidence를 정산하고 다음 epoch state를 준비하는 전이 경계다.",
     canonicalHref: "/cs/blockchain/prysm-epoch-processing#overview",
   },
   "beacon-epoch-processing-order": {
@@ -11415,7 +11415,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Fork-specific beacon epoch processing order",
     definition:
-      "Justification/finality·inactivity·reward·registry·slashing·pending queue·rotation·lookahead가 같은 mutable state를 순서대로 소비하도록 활성 fork의 executable process_epoch 호출 순서를 보존하는 계약입니다.",
+      "Justification/finality·inactivity·reward·registry·slashing·pending queue·rotation·lookahead가 같은 mutable state를 순서대로 소비하도록 활성 fork의 executable process_epoch 호출 순서를 보존하는 계약이다.",
     canonicalHref: "/cs/blockchain/prysm-epoch-processing#dispatch-order",
   },
   "casper-justification-threshold": {
@@ -11424,7 +11424,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Casper target justification threshold",
     definition:
-      "같은 epoch registry에서 timely-target에 참여한 unslashed effective balance A_target이 전체 active balance A_active의 2/3 이상인지 정수식 3A_target≥2A_active로 판정하는 checkpoint threshold입니다.",
+      "같은 epoch registry에서 timely-target에 참여한 unslashed effective balance A_target이 전체 active balance A_active의 2/3 이상인지 정수식 3A_target≥2A_active로 판정하는 checkpoint threshold다.",
     canonicalHref: "/cs/blockchain/prysm-epoch-processing#finality",
   },
   "beacon-participation-reward-accounting": {
@@ -11433,7 +11433,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Beacon participation reward accounting",
     definition:
-      "Validator base reward, source·target·head flag weight와 flag별 unslashed participating balance 비율을 fork별 integer arithmetic으로 결합해 per-validator reward·penalty delta를 만드는 계산 방법입니다.",
+      "Validator base reward, source·target·head flag weight와 flag별 unslashed participating balance 비율을 fork별 integer arithmetic으로 결합해 per-validator reward·penalty delta를 만드는 계산 방법이다.",
     canonicalHref: "/cs/blockchain/prysm-epoch-processing#accounting",
   },
   "beacon-inactivity-leak-recovery": {
@@ -11442,7 +11442,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Beacon inactivity-leak recovery",
     definition:
-      "Finality 지연 중 timely-target 비참여 validator의 inactivity score와 penalty를 높이고 참여자의 score를 회복시켜 남은 participating balance가 다시 justification threshold에 도달하도록 유도하는 liveness mechanism입니다.",
+      "Finality 지연 중 timely-target 비참여 validator의 inactivity score와 penalty를 높이고 참여자의 score를 회복시켜 남은 participating balance가 다시 justification threshold에 도달하도록 유도하는 liveness mechanism이다.",
     canonicalHref: "/cs/blockchain/prysm-epoch-processing#accounting",
   },
   "beacon-validator-registry-churn": {
@@ -11451,7 +11451,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Beacon validator registry·churn queue",
     definition:
-      "Activation·ejection·exit와 Electra pending deposit/consolidation을 finality·withdrawability·fork-specific balance churn budget과 queue order로 제한해 validator membership의 급격한 변화를 막는 계약입니다.",
+      "Activation·ejection·exit와 Electra pending deposit/consolidation을 finality·withdrawability·fork-specific balance churn budget과 queue order로 제한해 validator membership의 급격한 변화를 막는 계약이다.",
     canonicalHref: "/cs/blockchain/prysm-epoch-processing#membership",
   },
   "beacon-slashing-correlation-penalty": {
@@ -11460,7 +11460,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Beacon slashing correlation penalty",
     definition:
-      "최근 slashing window의 총 slashed effective balance 비율과 fork multiplier를 각 slashed validator의 effective balance에 적용해 함께 발생한 slash가 클수록 추가 penalty가 커지게 하는 accountability mechanism입니다.",
+      "최근 slashing window의 총 slashed effective balance 비율과 fork multiplier를 각 slashed validator의 effective balance에 적용해 함께 발생한 slash가 클수록 추가 penalty가 커지게 하는 accountability mechanism이다.",
     canonicalHref: "/cs/blockchain/prysm-epoch-processing#membership",
   },
   "prysm-epoch-transition-release-gate": {
@@ -11469,7 +11469,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Prysm epoch mutation error boundary",
     definition:
-      "Fork별 ProcessEpoch가 같은 in-memory BeaconState를 순서대로 바꾸다가 오류를 반환하면 앞선 mutation을 자동으로 되돌리지 않으므로, 호출자가 그 working state를 완성된 post-state로 저장하거나 다음 slot으로 진행시키지 않는 실패 경계입니다.",
+      "Fork별 ProcessEpoch가 같은 in-memory BeaconState를 순서대로 바꾸다가 오류를 반환하면 앞선 mutation을 자동으로 되돌리지 않으므로, 호출자가 그 working state를 완성된 post-state로 저장하거나 다음 slot으로 진행시키지 않는 실패 경계다.",
     canonicalHref: "/cs/blockchain/prysm-epoch-processing#failure-boundary",
   },
   "beacon-proposer-duty-identity": {
@@ -11478,7 +11478,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Beacon proposer duty identity",
     definition:
-      "Fulu state의 proposer lookahead를 slot의 epoch-relative index로 조회해 어느 validator key가 현재 proposal을 서명할 권한을 갖는지 정하는 state-dependent duty identity입니다.",
+      "Fulu state의 proposer lookahead를 slot의 epoch 안 index로 조회해, 지금 proposal에 서명할 권한이 어느 validator key에 있는지 정하는 state-dependent duty identity다.",
     canonicalHref: "/cs/blockchain/prysm-block-proposal#duty",
   },
   "beacon-proposer-effective-balance-sampling": {
@@ -11487,7 +11487,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Effective-balance weighted proposer sampling",
     definition:
-      "RANDAO-derived seed로 active validator 후보를 결정적으로 순회하고 Electra 이후 16-bit random value에 대한 effective-balance acceptance test를 통과한 첫 후보를 Fulu proposer lookahead에 기록하는 방법입니다.",
+      "RANDAO에서 얻은 seed로 active validator 후보를 결정적으로 순회하면서, Electra 이후의 16-bit random value에 대한 effective-balance acceptance test를 처음 통과한 후보를 Fulu proposer lookahead에 기록하는 방법이다.",
     canonicalHref: "/cs/blockchain/prysm-block-proposal#duty",
   },
   "prysm-proposal-owner-handoff": {
@@ -11496,7 +11496,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Prysm proposal owner handoff",
     definition:
-      "Validator client가 duty·validator key·RANDAO와 proposer signature를 소유하고, beacon node가 parent·operation pools·execution payload·state transition과 gossip을 소유해 unsigned candidate와 signed submission으로 상태를 주고받는 경계입니다.",
+      "Validator client는 duty·validator key·RANDAO와 proposer signature를 맡고 beacon node는 parent·operation pools·execution payload·state transition과 gossip을 맡으며, 둘이 unsigned candidate와 signed submission으로 상태를 주고받는 경계다.",
     canonicalHref: "/cs/blockchain/prysm-block-proposal#request",
   },
   "beacon-proposal-body-assembly": {
@@ -11505,7 +11505,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Fork-specific beacon proposal assembly",
     definition:
-      "활성 fork의 BeaconBlockBody schema와 operation limit에 맞춰 consensus operations, execution payload, sync aggregate와 blob/request commitment를 한 candidate block에 조립하는 계약입니다.",
+      "활성 fork의 BeaconBlockBody schema와 operation 상한에 맞춰 consensus operations, execution payload, sync aggregate와 blob/request commitment를 candidate block 하나에 조립하는 계약이다.",
     canonicalHref: "/cs/blockchain/prysm-block-proposal#assembly",
   },
   "beacon-proposal-sign-publish-commit": {
@@ -11514,7 +11514,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Beacon proposal sign-publish commit boundary",
     definition:
-      "Post-state root가 채워진 block root를 proposer domain으로 서명하고 local slashing-protection check를 통과한 signed block과 sidecar를 beacon node의 receive·gossip 경로로 제출하는 경계입니다.",
+      "Post-state root까지 채운 block root를 proposer domain으로 서명하고, local slashing-protection check를 통과한 signed block과 sidecar를 beacon node의 receive·gossip 경로로 제출하는 경계다.",
     canonicalHref: "/cs/blockchain/prysm-block-proposal#sign-publish",
   },
   "prysm-proposal-failure-boundary": {
@@ -11523,7 +11523,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Prysm proposal failure boundary",
     definition:
-      "Beacon node readiness, local payload, candidate transition, local slashing check와 block·sidecar broadcast 오류가 unsigned candidate·signature·submission 중 어디까지 진행되고 어떤 결과를 남기지 않는지 구분하는 경계입니다.",
+      "Beacon node readiness, local payload, candidate transition, local slashing check와 block·sidecar broadcast의 오류가 unsigned candidate·signature·submission 가운데 어디까지 진행시키고 무엇을 남기지 않는지 구분하는 경계다.",
     canonicalHref: "/cs/blockchain/prysm-block-proposal#failure",
   },
   "beacon-attestation-data-triple": {
@@ -11532,7 +11532,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Attestation head-source-target triple",
     definition:
-      "한 AttestationData 안에서 LMD-GHOST head root와 Casper FFG의 source·target checkpoint를 서로 다른 합의 주장으로 함께 운반하는 투표 구조입니다.",
+      "AttestationData 하나 안에 LMD-GHOST head root와 Casper FFG의 source·target checkpoint를 서로 다른 합의 주장으로 함께 담는 투표 구조다.",
     canonicalHref: "/cs/blockchain/prysm-attestation#overview",
   },
   "attestation-dependent-root-duty": {
@@ -11541,7 +11541,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Attestation dependent-root duty",
     definition:
-      "Validator의 slot·committee assignment를 이를 계산한 state dependent root와 함께 보관해 epoch-boundary reorg 뒤 낡은 duty를 재사용하지 않게 하는 계약입니다.",
+      "Validator의 slot·committee assignment를 이를 계산한 state의 dependent root와 함께 보관해, epoch 경계의 reorg 뒤에 낡은 duty를 다시 쓰지 않게 하는 약속이다.",
     canonicalHref: "/cs/blockchain/prysm-attestation#attestation-creation",
   },
   "attestation-signing-deadline": {
@@ -11550,7 +11550,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Attestation observation and signing deadline",
     definition:
-      "Expected block 도착 또는 fork별 due time을 기준으로 head를 관찰하고 slashing check·서명·publish를 slot 안에 끝내되 늦은 정보로 같은 target epoch에 재서명하지 않는 시간 경계입니다.",
+      "Expected block의 도착이나 fork별 due time을 기준으로 head를 관찰하고 slashing check·서명·publish를 slot 안에 끝내되, 늦게 온 정보로 같은 target epoch에 다시 서명하지 않는 시간 경계다.",
     canonicalHref: "/cs/blockchain/prysm-attestation#attestation-creation",
   },
   "attestation-subnet-routing": {
@@ -11559,7 +11559,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Attestation committee-to-subnet routing",
     definition:
-      "Slot의 epoch 내 위치와 committee index를 fork-specific mapping에 넣어 투표를 제한된 gossip subnet으로 보내는 부하 분산 방법입니다.",
+      "Slot이 epoch 안에서 차지하는 위치와 committee index를 fork별 mapping에 넣어, 투표를 정해진 수의 gossip subnet으로 나눠 보내는 부하 분산 방법이다.",
     canonicalHref: "/cs/blockchain/prysm-attestation#aggregation",
   },
   "attestation-aggregator-selection": {
@@ -11568,7 +11568,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Attestation aggregator selection proof",
     definition:
-      "Slot selection-proof BLS signature hash의 modulo test로 committee마다 평균 목표 수의 aggregator를 공개 검증 가능하게 선택하는 방법입니다.",
+      "Slot selection-proof BLS signature의 hash에 modulo test를 걸어, committee마다 평균 목표 수의 aggregator를 누구나 검증할 수 있게 고르는 방법이다.",
     canonicalHref: "/cs/blockchain/prysm-attestation#aggregation",
   },
   "attestation-bitlist-union": {
@@ -11577,7 +11577,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Attestation bitlist and signature aggregation",
     definition:
-      "정확히 같은 AttestationData를 가진 단일 투표의 committee-position bit를 합집합하고 대응 BLS signatures를 하나로 aggregate하는 방법입니다.",
+      "AttestationData가 정확히 같은 단일 투표들의 committee-position bit를 합집합하고, 대응하는 BLS signatures를 하나로 aggregate하는 방법이다.",
     canonicalHref: "/cs/blockchain/prysm-attestation#aggregation",
   },
   "attestation-pool-subsumption": {
@@ -11586,7 +11586,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Attestation-pool subsumption",
     definition:
-      "같은 data의 aggregate A가 B의 모든 participation bit를 포함하면 B를 별도 block 후보로 유지할 정보 이득이 없다고 판단하되 conflicting data는 합치지 않는 pool 규칙입니다.",
+      "같은 data의 aggregate A가 B의 participation bit를 모두 포함하면 B를 별도 block 후보로 남겨도 얻는 정보가 없다고 보되, conflicting data는 합치지 않는 pool 규칙이다.",
     canonicalHref: "/cs/blockchain/prysm-attestation#pool-inclusion",
   },
   "prysm-attestation-release-gate": {
@@ -11595,7 +11595,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Prysm attestation release gate",
     definition:
-      "고정한 duty root·head/source/target·subnet·signature·pool fixture에서 accept/reject, aggregate bits/signature와 reorg/restart parity 뒤 성능을 비교하는 채택 계약입니다.",
+      "고정한 duty root·head/source/target·subnet·signature·pool 시험 입력에서 accept/reject, aggregate bits/signature, reorg/restart 결과가 같은지 확인한 뒤에 성능을 비교하는 채택 조건이다.",
     canonicalHref: "/cs/blockchain/prysm-attestation#pool-inclusion",
   },
   "sync-committee-period-membership": {
@@ -11604,7 +11604,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Sync-committee period membership",
     definition:
-      "Active validator에서 뽑은 fixed-size position 목록과 aggregate public key를 current/next period state에 commitment해 여러 epoch 동안 light-client signing 역할을 유지하는 계약입니다.",
+      "Active validator에서 뽑은 fixed-size position 목록과 aggregate public key를 current/next period state에 commitment해, 여러 epoch 동안 light-client signing 역할을 유지하는 약속이다.",
     canonicalHref: "/cs/blockchain/prysm-sync-committee#overview",
   },
   "sync-committee-selection-with-replacement": {
@@ -11613,7 +11613,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Sync-committee weighted sampling with replacement",
     definition:
-      "RANDAO seed와 effective-balance acceptance sampling으로 preset 개수의 position을 채우며 동일 validator가 여러 position에 다시 선택될 수 있게 하는 선정 방법입니다.",
+      "RANDAO seed와 effective-balance acceptance sampling으로 preset 개수의 position을 채우되, 같은 validator가 여러 position에 다시 뽑힐 수 있게 하는 선정 방법이다.",
     canonicalHref: "/cs/blockchain/prysm-sync-committee#participation",
   },
   "sync-committee-message-domain": {
@@ -11622,7 +11622,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Sync-committee message domain",
     definition:
-      "Beacon block root를 DOMAIN_SYNC_COMMITTEE와 fork/genesis context에 묶어 attestation 등 다른 역할의 BLS signature replay를 막는 signing identity입니다.",
+      "Beacon block root를 DOMAIN_SYNC_COMMITTEE와 fork/genesis context에 묶어, attestation 같은 다른 역할의 BLS signature replay를 막는 signing identity다.",
     canonicalHref: "/cs/blockchain/prysm-sync-committee#participation",
   },
   "sync-subcommittee-contribution": {
@@ -11631,7 +11631,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Sync-subcommittee contribution",
     definition:
-      "한 slot·beacon block root·subcommittee index에 동의한 member position bits와 signatures를 subnet별 contribution 하나로 집계하는 방법입니다.",
+      "한 slot·beacon block root·subcommittee index에 동의한 member의 position bits와 signatures를 subnet마다 contribution 하나로 집계하는 방법이다.",
     canonicalHref: "/cs/blockchain/prysm-sync-committee#contribution",
   },
   "sync-aggregate-participant-binding": {
@@ -11640,7 +11640,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "SyncAggregate participant-position binding",
     definition:
-      "Subcommittee-local bits를 전체 committee position에 정확히 배치하고 set bit의 public keys와 aggregate signature를 같은 block root에 결합하는 검증 계약입니다.",
+      "Subcommittee-local bits를 전체 committee position에 정확히 놓고, set bit의 public keys와 aggregate signature를 같은 block root에 결합하는 검증 약속이다.",
     canonicalHref: "/cs/blockchain/prysm-sync-committee#contribution",
   },
   "light-client-sync-update-trust-boundary": {
@@ -11649,7 +11649,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Light-client sync-update trust boundary",
     definition:
-      "Trusted checkpoint에서 committee Merkle branch, participation, aggregate signature, finality branch와 update selection을 이어 검증하되 full state transition과 동등하다고 확대하지 않는 신뢰 경계입니다.",
+      "Trusted checkpoint에서 committee Merkle branch, participation, aggregate signature, finality branch와 update selection을 이어 검증하되, full state transition과 같다고 넓혀 말하지 않는 신뢰 범위다.",
     canonicalHref:
       "/cs/blockchain/prysm-sync-committee#light-client-verification",
   },
@@ -11659,7 +11659,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Sync participant-proposer reward separation",
     definition:
-      "Sync committee 참여·불참 delta와 이를 block에 포함한 proposer reward를 fork별 active-balance·preset 산식의 서로 다른 회계 항목으로 처리하는 규칙입니다.",
+      "Sync committee의 참여·불참 delta와 이를 block에 넣은 proposer의 reward를, fork별 active-balance·preset 산식에서 서로 다른 회계 항목으로 처리하는 규칙이다.",
     canonicalHref: "/cs/blockchain/prysm-sync-committee#participation",
   },
   "prysm-sync-committee-release-gate": {
@@ -11668,7 +11668,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Prysm sync-committee release gate",
     definition:
-      "고정한 period membership·duplicate positions·subnet·root·signature·light-client fixture에서 contribution/update parity와 reorg/restart 결과 뒤 성능을 비교하는 채택 계약입니다.",
+      "고정한 period membership·duplicate positions·subnet·root·signature·light-client fixture에서 contribution/update parity와 reorg/restart 결과를 확인한 뒤에 성능을 비교하는 채택 약속이다.",
     canonicalHref:
       "/cs/blockchain/prysm-sync-committee#light-client-verification",
   },
@@ -11678,7 +11678,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "SSZ schema·type contract",
     definition:
-      "Field order·static/dynamic shape·collection limit을 미리 정해 같은 typed value의 wire encoding과 hash-tree-root 위치를 결정하는 Ethereum consensus serialization 계약입니다.",
+      "Field 순서, 고정·가변 모양, collection의 limit을 미리 정해, 같은 값의 wire encoding과 hash-tree-root 위치를 결정하는 Ethereum consensus의 직렬화 약속이다.",
     canonicalHref: "/cs/blockchain/prysm-ssz#schema",
   },
   "ssz-static-dynamic-offset-layout": {
@@ -11687,7 +11687,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "SSZ static·dynamic offset layout",
     definition:
-      "Container의 fixed part에는 고정 field 값과 dynamic field의 4-byte 시작 offset을 두고 variable part에는 dynamic value를 field 순서대로 배치하는 encoding 방법입니다.",
+      "Container의 고정 부분에는 고정 field의 값과 가변 field의 4-byte 시작 offset을 두고, 가변 부분에는 가변 값을 field 순서대로 놓는 encoding 방법이다.",
     canonicalHref: "/cs/blockchain/prysm-ssz#encode-decode",
   },
   "ssz-canonical-bounded-decoding": {
@@ -11696,7 +11696,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "SSZ canonical bounded decoding",
     definition:
-      "Schema limit·fixed-part 경계·monotonic offset·element alignment·canonical scalar/bit 표현을 allocation 전에 검사해 한 byte input을 하나의 typed value로만 해석하는 decode 경계입니다.",
+      "Schema limit, 고정 부분의 경계, offset의 순서, 원소 정렬, scalar·bit의 표준 표기를 메모리를 잡기 전에 검사해, byte 입력 하나가 값 하나로만 읽히게 하는 decode의 경계다.",
     canonicalHref: "/cs/blockchain/prysm-ssz#encode-decode",
   },
   "ssz-chunk-packing": {
@@ -11705,7 +11705,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "SSZ 32-byte chunk packing",
     definition:
-      "Basic values를 element width와 little-endian 순서에 따라 연속된 32-byte Merkle leaf로 pack하고 composite values는 child root 하나를 leaf로 사용하는 규칙입니다.",
+      "Basic value는 원소 폭과 little-endian 순서에 따라 이어진 32-byte Merkle leaf로 묶고, composite 값은 child root 하나를 leaf로 쓰는 규칙이다.",
     canonicalHref: "/cs/blockchain/prysm-ssz#merkleize",
   },
   "ssz-merkleization": {
@@ -11714,7 +11714,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "SSZ Merkleization",
     definition:
-      "Type limit이 정한 binary-tree depth까지 chunk를 zero hash로 채우고 left/right 순서를 보존한 SHA-256 parent를 계산해 typed value를 32-byte root로 commitment하는 방법입니다.",
+      "Type limit이 정한 binary tree 깊이까지 chunk를 zero hash로 채우고, 왼쪽·오른쪽 순서를 지키며 SHA-256 부모를 계산해 값을 32-byte root로 요약하는 방법이다.",
     canonicalHref: "/cs/blockchain/prysm-ssz#merkleize",
   },
   "ssz-length-mixing": {
@@ -11723,7 +11723,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "SSZ mix-in-length",
     definition:
-      "List·bitlist의 data subtree root와 실제 element/bit count의 32-byte little-endian chunk를 다시 hash해 같은 padded data와 다른 실제 길이를 구분하는 규칙입니다.",
+      "List·bitlist의 data subtree root와 실제 원소·bit 수를 담은 32-byte little-endian chunk를 다시 hash해, 채운 data가 같아도 실제 길이가 다르면 구분하는 규칙이다.",
     canonicalHref: "/cs/blockchain/prysm-ssz#merkleize",
   },
   "ssz-generalized-index": {
@@ -11732,7 +11732,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "SSZ generalized index",
     definition:
-      "Root=1, left=2i, right=2i+1로 binary Merkle tree node 위치를 번호 매겨 binary representation에 root-to-node path를 담는 주소 체계입니다.",
+      "Root=1, 왼쪽=2i, 오른쪽=2i+1로 binary Merkle tree의 node에 번호를 매겨, 그 2진수 표기에 root에서 node까지의 길을 담는 주소 체계다.",
     canonicalHref: "/cs/blockchain/prysm-ssz#multiproof",
   },
   "ssz-merkle-multiproof": {
@@ -11741,7 +11741,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "SSZ Merkle multiproof",
     definition:
-      "여러 target generalized index의 ancestor path를 합치고 다른 target에서 계산 가능한 sibling을 제거해 하나의 신뢰 root에 대한 여러 field 포함을 함께 검증하는 방법입니다.",
+      "여러 target generalized index의 조상 길을 합치고 다른 target에서 계산할 수 있는 sibling을 빼, 신뢰하는 root 하나에 여러 field가 들어 있음을 한꺼번에 검증하는 방법이다.",
     canonicalHref: "/cs/blockchain/prysm-ssz#multiproof",
   },
   "bls12-381-group-role": {
@@ -11822,7 +11822,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "BeaconState protocol snapshot",
     definition:
-      "Validator registry·balance·history·checkpoint·execution linkage 등 다음 slot·epoch·block transition에 필요한 consensus 값을 fork별 SSZ container에 모은 protocol state입니다.",
+      "Validator registry·balance·history·checkpoint·execution linkage처럼 다음 slot·epoch·block transition에 필요한 consensus 값을 fork별 SSZ container에 모은 프로토콜 상태다.",
     canonicalHref: "/cs/blockchain/prysm-beacon-state#overview",
   },
   "beacon-state-fork-schema": {
@@ -11831,7 +11831,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "BeaconState fork-specific schema",
     definition:
-      "Network fork activation에 따라 field·nested type·initialization과 transition rule을 versioning하고 state root를 해당 fork schema에서만 해석하는 계약입니다.",
+      "Network의 fork 활성화에 따라 field·nested type·초기화와 transition 규칙의 판본을 나누고, state root는 해당 fork schema에서만 읽는다는 약속이다.",
     canonicalHref: "/cs/blockchain/prysm-beacon-state#state-fork",
   },
   "prysm-state-interface-contract": {
@@ -11840,7 +11840,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Prysm state-interface contract",
     definition:
-      "State ID별 view에서 controlled setter가 값 변경과 dirty field·element 기록을 함께 수행해 protocol value와 cached commitment를 같은 state로 유지하는 구현 경계입니다.",
+      "State ID별 view에서 정해진 setter가 값 변경과 dirty field·element 기록을 함께 수행해, 프로토콜 값과 cache의 commitment가 같은 state를 가리키게 하는 구현 경계다.",
     canonicalHref: "/cs/blockchain/prysm-beacon-state#balance-update",
   },
   "prysm-state-copy-on-write": {
@@ -11849,7 +11849,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Prysm BeaconState multi-value copy",
     definition:
-      "Candidate state에 서로 다른 ID를 부여하고 큰 collection의 공통 값과 state별 변경값을 나눠 저장해 전체 slice 복제 없이 branch 간 값 격리를 보존하는 방법입니다.",
+      "후보 state에 서로 다른 ID를 붙이고 큰 목록의 공통 값과 state별 변경값을 나눠 저장해, slice 전체를 복제하지 않고도 갈래끼리 값을 섞지 않는 방법이다.",
     canonicalHref: "/cs/blockchain/prysm-beacon-state#state-copy",
   },
   "prysm-state-aliasing-isolation": {
@@ -11858,7 +11858,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Prysm state aliasing isolation",
     definition:
-      "한 candidate state의 값·dirty receipt·FieldTrie 변경이 다른 state ID의 value와 root를 바꾸지 않도록 소유권을 함께 분리하는 invariant입니다.",
+      "한 후보 state의 값·dirty 기록·FieldTrie 변경이 다른 state ID의 값과 root를 바꾸지 않도록 소유권을 함께 가르는 불변 조건이다.",
     canonicalHref: "/cs/blockchain/prysm-beacon-state#state-copy",
   },
   "prysm-state-dirty-field-tracking": {
@@ -11867,7 +11867,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Prysm dirty-field·index tracking",
     definition:
-      "State setter가 변경한 top-level field와 element index를 기록하고 FieldTrie가 SSZ packing 규칙으로 chunk index를 계산해 root recomputation 범위를 정하는 방법입니다.",
+      "State setter가 바뀐 top-level field와 element index를 적고, FieldTrie가 SSZ packing 규칙으로 chunk index를 계산해 root를 다시 계산할 범위를 정하는 방법이다.",
     canonicalHref: "/cs/blockchain/prysm-beacon-state#dirty-path",
   },
   "prysm-field-trie-incremental-root": {
@@ -11876,7 +11876,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Prysm FieldTrie incremental root",
     definition:
-      "같은 fork·schema·generation의 cached sibling subtree를 재사용하고 dirty leaf에서 field/state root까지 ancestor만 갱신해 full SSZ root와 같은 결과를 내는 최적화입니다.",
+      "Fork·schema·generation이 같은 cache의 형제 subtree는 다시 쓰고, dirty leaf에서 field/state root까지의 조상만 갱신해 full SSZ root와 같은 결과를 내는 최적화다.",
     canonicalHref: "/cs/blockchain/prysm-beacon-state#state-root",
   },
   "prysm-target-slot-ordered-replay": {
@@ -11885,7 +11885,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Prysm target-slot ordered replay",
     definition:
-      "현재 BeaconState slot에서 target 직전까지 empty slot도 생략하지 않고 process_slot·epoch boundary·slot increment 순서를 반복해 block-ready state를 만드는 transition입니다.",
+      "현재 BeaconState slot에서 target 직전까지 empty slot도 생략하지 않고 process_slot·epoch boundary·slot increment 순서를 반복해 block-ready state를 만드는 transition이다.",
     canonicalHref: "/cs/blockchain/prysm-slot-processing#overview",
   },
   "prysm-slot-epoch-boundary-trigger": {
@@ -11894,7 +11894,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Prysm slot·epoch boundary trigger",
     definition:
-      "Per-slot transition 뒤 다음 slot이 epoch 길이의 배수인지 확인해 fork별 process_epoch를 정확히 한 번 실행하는 ordering 규칙입니다.",
+      "Per-slot transition 뒤 다음 slot이 epoch 길이의 배수인지 확인해 fork별 process_epoch를 정확히 한 번 실행하는 ordering 규칙이다.",
     canonicalHref: "/cs/blockchain/prysm-slot-processing#overview",
   },
   "prysm-slot-root-backfill": {
@@ -11903,7 +11903,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Prysm latest-header state-root backfill",
     definition:
-      "Post-state가 포함하는 latest block header와 그 state root의 순환 의존성을 끊기 위해 zero placeholder를 사용하고 다음 process_slot에서 이전 state root를 채우는 규칙입니다.",
+      "Post-state에 든 latest block header와 그 state root의 순환 의존성을 끊으려고 zero placeholder를 쓰고, 다음 process_slot에서 이전 state root를 채우는 규칙이다.",
     canonicalHref: "/cs/blockchain/prysm-slot-processing#process-slot",
   },
   "prysm-historical-root-ring-index": {
@@ -11912,7 +11912,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Prysm historical-root ring index",
     definition:
-      "Slot s의 state/block root를 preset window H의 s mod H 위치에 저장하고 slot generation과 장기 historical commitment를 별도로 확인하는 bounded recent-history 구조입니다.",
+      "Slot s의 state/block root를 preset window H의 s mod H 위치에 저장하고, slot generation과 장기 historical commitment는 따로 확인하는 bounded recent-history 구조다.",
     canonicalHref: "/cs/blockchain/prysm-slot-processing#process-slot",
   },
   "prysm-slot-replay-cost-model": {
@@ -11921,7 +11921,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Prysm slot replay cost model",
     definition:
-      "Target-current의 per-slot step과 열린 구간 안의 epoch boundary 수를 분리해 세는 비용 입력입니다. 횟수 자체는 latency 측정값이 아닙니다.",
+      "Target-current의 per-slot step과 열린 구간 안의 epoch boundary 수를 나누어 세는 비용 입력이다. 횟수 자체는 latency 측정값이 아니다.",
     canonicalHref: "/cs/blockchain/prysm-slot-processing#cost",
   },
   "prysm-slot-fork-upgrade-order": {
@@ -11930,7 +11930,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Prysm epoch·slot·fork upgrade order",
     definition:
-      "Current slot의 root와 epoch 처리를 마친 뒤 slot을 증가시키고, 증가한 slot에서 활성화되는 fork schema로 state를 변환하는 실행 순서입니다.",
+      "Current slot의 root와 epoch 처리를 마친 뒤 slot을 증가시키고, 증가한 slot에서 활성화되는 fork schema로 state를 변환하는 실행 순서다.",
     canonicalHref: "/cs/blockchain/prysm-slot-processing#boundary",
   },
   "prysm-skip-slot-cache-identity": {
@@ -11939,7 +11939,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Prysm SkipSlotCache identity",
     definition:
-      "시작 state의 slot과 latest block header root를 섞은 key로 같은 slot의 서로 다른 fork를 격리하고, state copy를 process-local LRU에서 재사용하는 최적화 경계입니다.",
+      "시작 state의 slot과 latest block header root를 섞은 key로 같은 slot의 서로 다른 fork를 격리하고, state copy를 process-local LRU에서 재사용하는 최적화 경계다.",
     canonicalHref: "/cs/blockchain/prysm-slot-processing#skip-slot-cache",
   },
   "prysm-beacondb-root-addressed-record": {
@@ -12002,7 +12002,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Prysm state identity key",
     definition:
-      "StateByRoot가 block root를 key로 사용해 그 block을 적용한 post-state를 조회하는 계약입니다. Slot이나 state root만으로 찾는 경로가 아니며 canonical·finalized 판정도 포함하지 않습니다.",
+      "StateByRoot가 block root를 key로 써서 그 block을 적용한 post-state를 조회하는 계약이다. Slot이나 state root만으로 찾는 경로가 아니며 canonical·finalized 판정도 포함하지 않는다.",
     canonicalHref: "/cs/blockchain/prysm-state-cache#overview",
   },
   "prysm-hot-state-copy-boundary": {
@@ -12011,7 +12011,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Prysm hot-state copy boundary",
     definition:
-      "일반 cache get은 BeaconState.Copy를 반환하고 NoCopy API는 같은 cached object를 ReadOnlyBeaconState로 공유해 lookup 비용과 caller mutation 책임을 나누는 경계입니다.",
+      "일반 cache get은 BeaconState.Copy를 반환하고 NoCopy API는 같은 cached object를 ReadOnlyBeaconState로 공유해, lookup 비용과 caller의 mutation 책임을 나누는 경계다.",
     canonicalHref: "/cs/blockchain/prysm-state-cache#copy-boundary",
   },
   "prysm-state-summary-anchor": {
@@ -12020,7 +12020,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Prysm target summary and ancestor lookup",
     definition:
-      "StateSummary의 목표 Slot·block Root와 parent-root를 따라 cache·DB에서 시작 state를 찾는 latestAncestor 탐색을 서로 다른 단계로 유지하는 계약입니다.",
+      "StateSummary의 목표 Slot·block Root를 읽는 일과, parent root를 따라 cache·DB에서 시작 state를 찾는 latestAncestor 탐색을 서로 다른 과정으로 두는 계약이다.",
     canonicalHref: "/cs/blockchain/prysm-state-cache#summary",
   },
   "prysm-state-replay-plan": {
@@ -12029,7 +12029,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Prysm ordered state replay plan",
     definition:
-      "Descendant에서 parent 방향으로 모은 같은 branch block을 과거→현재 순서로 뒤집고 각 block slot까지 per-slot transition 뒤 stored-block transition을 적용하는 재구성 절차입니다.",
+      "Descendant에서 parent 방향으로 모은 같은 branch의 block을 과거→현재 순서로 뒤집은 다음, 각 block slot까지 per-slot transition을 하고 stored-block transition을 적용하는 재구성 절차다.",
     canonicalHref: "/cs/blockchain/prysm-state-cache#ancestry-order",
   },
   "prysm-state-replay-cost": {
@@ -12038,7 +12038,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Prysm state replay-cost model",
     definition:
-      "시작 state와 target 사이 per-slot transition 수와 실제 저장 block transition 수를 따로 세어 replay 작업량의 첫 경계를 설명하는 비용 모델입니다.",
+      "시작 state와 target 사이의 per-slot transition 수와 실제 저장 block transition 수를 따로 세어 replay 작업량의 첫 경계를 설명하는 비용 모델이다.",
     canonicalHref: "/cs/blockchain/prysm-state-cache#replay",
   },
   "prysm-state-save-order": {
@@ -12047,7 +12047,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Prysm state cache save order",
     definition:
-      "Epoch-start state를 copied FIFO에 넣고 StateSummary를 DB에 저장한 뒤 hot LRU에 state object를 넣는 saveStateByRoot의 갱신 순서입니다.",
+      "Epoch 시작 state를 복사해 FIFO에 넣고 StateSummary를 DB에 저장한 뒤 hot LRU에 state object를 넣는 saveStateByRoot의 갱신 순서다.",
     canonicalHref: "/cs/blockchain/prysm-state-cache#save",
   },
   "prysm-state-replay-trust": {
@@ -12056,7 +12056,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Prysm stored-block replay trust boundary",
     definition:
-      "이미 검증·저장된 block을 전제로 signature 검증과 post-state root 비교를 반복하지 않는 ProcessBlockForStateRoot 경계를 새 block 검증 경로와 구분하는 계약입니다.",
+      "이미 검증·저장된 block을 전제로 signature 검증과 post-state root 비교를 되풀이하지 않는 ProcessBlockForStateRoot 경계를, 새 block 검증 경로와 구분하는 계약이다.",
     canonicalHref: "/cs/blockchain/prysm-state-cache#trust",
   },
   "prysm-beacon-api-rest-registration": {
@@ -12065,7 +12065,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Prysm Beacon API REST registration",
     definition:
-      "Prysm v7.3.1이 REST method·path를 Go ServeMux에 직접 등록하고 gRPC service는 grpc.Server에 따로 등록하는 transport 경계입니다.",
+      "Prysm v7.3.1이 REST method·path는 Go ServeMux에 바로 등록하고 gRPC service는 grpc.Server에 따로 등록하는 통신 경계다.",
     canonicalHref: "/cs/blockchain/prysm-beacon-api#route",
   },
   "beacon-api-state-id-resolution": {
@@ -12074,7 +12074,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Beacon API state-ID resolution",
     definition:
-      "head·genesis·finalized·justified·slot·state root 문자열을 node view, checkpoint replay, slot lookup 또는 root lookup으로 해석하는 Stater 계약입니다.",
+      "head·genesis·finalized·justified·slot·state root 문자열을 node view, checkpoint replay, slot lookup, root lookup 가운데 하나로 푸는 Stater 계약이다.",
     canonicalHref: "/cs/blockchain/prysm-beacon-api#state-id",
   },
   "beacon-api-state-root-identity": {
@@ -12083,7 +12083,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Beacon API state-root identity",
     definition:
-      "GetStateRoot의 data.root가 HeadBlock의 state_root field이자 BeaconState SSZ HashTreeRoot이며 block root·slot과 다른 identity임을 보존하는 계약입니다.",
+      "GetStateRoot의 data.root는 HeadBlock의 state_root field이자 BeaconState SSZ HashTreeRoot이며 block root·slot과는 다른 것을 가리킨다는 계약이다.",
     canonicalHref: "/cs/blockchain/prysm-beacon-api#root",
   },
   "beacon-api-metadata-root-boundary": {
@@ -12092,7 +12092,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Beacon API metadata root boundary",
     definition:
-      "execution_optimistic은 state ID와 node execution view를, finalized는 BeaconState latest header에서 계산한 block root를 입력으로 사용함을 구분하는 경계입니다.",
+      "execution_optimistic은 state ID와 node의 execution view를, finalized는 BeaconState의 latest header에서 계산한 block root를 입력으로 쓴다는 구분이다.",
     canonicalHref: "/cs/blockchain/prysm-beacon-api#metadata",
   },
   "beacon-api-head-multi-read-consistency": {
@@ -12101,7 +12101,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Beacon API symbolic-head multi-read check",
     definition:
-      "StateRoot(head), State(head), IsOptimistic(head)가 독립 호출인 구현에서 호출 사이 reorg를 주입하고 response root와 state-derived metadata가 같은 view인지 검증하는 절차입니다.",
+      "StateRoot(head), State(head), IsOptimistic(head)를 따로 호출하는 구현에서 호출 사이에 reorg를 넣고, 응답의 root와 state에서 만든 metadata가 같은 view인지 검증하는 절차다.",
     canonicalHref: "/cs/blockchain/prysm-beacon-api#consistency",
   },
   "beacon-api-error-status-contract": {
@@ -12110,7 +12110,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Beacon API state lookup status contract",
     definition:
-      "잘못된 state ID는 400, state·root·slot coverage 없음은 404, 나머지 lookup·hash 실패는 500으로 구분하는 HTTP error mapping입니다.",
+      "잘못된 state ID는 400, state·root·slot coverage가 없으면 404, 나머지 lookup·hash 실패는 500으로 나누는 HTTP error mapping이다.",
     canonicalHref: "/cs/blockchain/prysm-beacon-api#failure",
   },
   "gpu-host-device-execution-trace": {
@@ -12355,7 +12355,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Prysm peer candidate · active lifecycle",
     definition:
-      "Discovery record를 후보로 받은 뒤 transport 연결, Noise identity, multiplexing, Status 호환성을 순서대로 통과한 peer에게만 active protocol 권한을 주는 lifecycle입니다.",
+      "Discovery record를 후보로 받고, transport 연결, Noise identity, multiplexing, Status 호환성을 차례로 통과한 peer에게만 active protocol 권한을 주는 lifecycle이다.",
     canonicalHref: "/cs/blockchain/prysm-p2p-libp2p#overview",
   },
   "prysm-enr-fork-subnet-admission": {
@@ -12364,7 +12364,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Prysm ENR candidate filter",
     definition:
-      "Signed ENR의 sequence와 endpoint를 읽고 bad·active·connected·backoff 상태와 fork digest를 확인해 dial 후보를 만드는 discovery 경계입니다.",
+      "Signed ENR의 sequence와 endpoint를 읽고 bad·active·connected·backoff 상태와 fork digest를 확인해 dial 후보를 만드는 discovery 경계다.",
     canonicalHref: "/cs/blockchain/prysm-p2p-libp2p#peer-discovery",
   },
   "prysm-peer-outcome-score-decay": {
@@ -12373,7 +12373,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Prysm peer outcome score · decay",
     definition:
-      "Bad response·block provider·peer status·gossip 하위 점수를 0.3·0.0·0.3·0.4로 합치고, 하위 scorer마다 다른 방식으로 오래된 기록을 줄이는 운영 점수입니다.",
+      "Bad response·block provider·peer status·gossip 하위 점수를 0.3·0.0·0.3·0.4로 합치고, 하위 scorer마다 다른 방식으로 오래된 기록을 줄이는 운영 점수다.",
     canonicalHref: "/cs/blockchain/prysm-p2p-libp2p#peer-scoring",
   },
   "prysm-connection-resource-gating": {
@@ -12382,7 +12382,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Prysm connection resource gating",
     definition:
-      "Prysm connection gater가 시작 여부·IP별 dial rate·peer limit·CIDR를 확인하고, 그 뒤 Status validator가 Ethereum chain 호환성을 따로 확인하는 이중 경계입니다.",
+      "Prysm connection gater가 시작 여부·IP별 dial rate·peer limit·CIDR를 확인하고, 그 뒤에 Status validator가 Ethereum chain 호환성을 따로 확인하는 이중 경계다.",
     canonicalHref: "/cs/blockchain/prysm-p2p-libp2p#connection-gating",
   },
   "prysm-peer-failure-reason-feedback": {
@@ -12391,7 +12391,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Prysm peer failure reason feedback",
     definition:
-      "Connect failure·missing Status·wrong fork·invalid finalized root·bad response를 서로 다른 scorer와 disconnect 경로에 반영하는 feedback입니다.",
+      "Connect failure·missing Status·wrong fork·invalid finalized root·bad response를 서로 다른 scorer와 disconnect 경로에 반영하는 feedback이다.",
     canonicalHref: "/cs/blockchain/prysm-p2p-libp2p#connection-gating",
   },
   "prysm-p2p-release-gate": {
@@ -12400,7 +12400,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Prysm P2P adversarial release gate",
     definition:
-      "같은 ENR·clock·peer·Status fixture에서 candidate·libp2p connected·Prysm Connected set과 scorer component를 비교한 뒤 변경을 채택하는 검증 계약입니다.",
+      "같은 ENR·clock·peer·Status fixture에서 candidate·libp2p connected·Prysm Connected set과 scorer component를 비교한 뒤에 변경을 채택하는 검증 계약이다.",
     canonicalHref: "/cs/blockchain/prysm-p2p-libp2p#connection-gating",
   },
   "ethereum-gossip-topic-identity": {
@@ -12463,7 +12463,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Prysm checkpoint origin pair",
     definition:
-      "Remote finalized state를 fork에 맞게 decode하고 latest header slot의 block을 받아 두 body root가 같은지 확인한 뒤 state·block bytes를 origin으로 저장하는 내부 일관성 경계입니다.",
+      "Remote finalized state를 fork에 맞게 decode하고 latest header slot의 block을 받아 두 body root가 같은지 확인한 뒤 state·block bytes를 origin으로 저장하는 내부 일관성 경계다.",
     canonicalHref: "/cs/blockchain/prysm-sync#checkpoint-sync",
   },
   "prysm-sync-two-phase-targets": {
@@ -12472,7 +12472,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Prysm two-phase sync targets",
     definition:
-      "Prysm initial sync가 peer의 finalized epoch 시작 slot을 먼저 따라간 뒤 local current slot까지 non-finalized path로 따라가는 두 단계 목표 경계입니다.",
+      "Prysm initial sync가 peer의 finalized epoch 시작 slot까지 먼저 따라간 뒤 local current slot까지 non-finalized path로 가는 두 단계 목표 경계다.",
     canonicalHref: "/cs/blockchain/prysm-sync#phases",
   },
   "beacon-blocks-by-range-semantics": {
@@ -12481,7 +12481,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Beacon BlocksByRange semantics",
     definition:
-      "Start slot·count·step으로 요청 범위를 만들되 empty slot은 응답에서 생략될 수 있고 server가 canonical branch를 선택하므로 response를 단순 배열 위치로 확정하지 않는 req/resp 계약입니다.",
+      "Start slot·count·step으로 요청 범위를 만들되, empty slot은 응답에서 생략될 수 있고 server가 canonical branch를 선택하므로 response를 단순 배열 위치로 확정하지 않는 req/resp 계약이다.",
     canonicalHref: "/cs/blockchain/prysm-sync#initial-sync",
   },
   "prysm-sync-lookahead-fsm-order": {
@@ -12490,7 +12490,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Prysm lookahead range ordering",
     definition:
-      "네 range state machine을 미리 fetch하되 앞 machine이 new·scheduled·dataParsed 상태를 벗어나기 전에는 뒤 response를 fetchedData consumer로 보내지 않는 queue 규칙입니다.",
+      "네 range state machine을 미리 fetch하되 앞 machine이 new·scheduled·dataParsed 상태를 벗어나기 전에는 뒤 response를 fetchedData consumer로 보내지 않는 queue 규칙이다.",
     canonicalHref: "/cs/blockchain/prysm-sync#initial-sync",
   },
   "prysm-sync-chain-receiver-ownership": {
@@ -12499,7 +12499,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Prysm sync chain receiver ownership",
     definition:
-      "Queue의 stateSent는 consumer 전달만 뜻하고 block 검증·state transition·저장과 HeadSlot 변경은 blockchain receiver가 소유한다는 상태 소유권 경계입니다.",
+      "Queue의 stateSent는 consumer 전달만 뜻하고, block 검증·state transition·저장과 HeadSlot 변경은 blockchain receiver가 소유한다는 상태 소유권 경계다.",
     canonicalHref: "/cs/blockchain/prysm-sync#owner",
   },
   "prysm-initial-sync-completion-gate": {
@@ -12508,7 +12508,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Prysm initial-sync completion gate",
     definition:
-      "Round-robin catch-up이 끝나 markSynced가 완료 신호를 내기 전에는 remote gossip block을 ValidationIgnore로 돌려보내고 이후 regular validation을 여는 처리 권한 전환입니다.",
+      "Round-robin catch-up이 끝나 markSynced가 완료 신호를 내기 전에는 remote gossip block을 ValidationIgnore로 돌려보내고, 이후 regular validation을 여는 처리 권한 전환이다.",
     canonicalHref: "/cs/blockchain/prysm-sync#regular-sync",
   },
   "alloy-fixed-width-semantic-types": {
@@ -14830,7 +14830,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Lending reserve utilization",
     definition:
-      "현재 공급된 유동성 중 부채가 사용하는 비율을 동일 reserve의 present debt와 available 또는 total supply 기준으로 계산해 rate model 입력으로 쓰는 metric입니다.",
+      "현재 공급된 유동성 중 대출에 쓰인 비율이다. 같은 자산에서 현재 부채와 가용 자금 또는 총공급량을 기준으로 구해 이율 모형의 입력으로 쓴다.",
     canonicalHref: "/cs/blockchain/aave-v3#interest-rate",
   },
   "lending-indexed-balance-accounting": {
@@ -14839,7 +14839,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Lending indexed-balance accounting",
     definition:
-      "사용자별 scaled principal을 저장하고 reserve 공통 index를 시간에 따라 전진시켜 많은 계정의 현재 공급·부채를 곱셈으로 복원하는 회계 방식입니다.",
+      "사용자별로 환산한 원금을 저장하고 자산별 공통 계수를 시간에 따라 갱신한다. 곱셈으로 여러 계정의 현재 공급 잔액과 부채를 구하는 방식이다.",
     canonicalHref: "/cs/blockchain/aave-v3#atoken-debt",
   },
   "aave-v3-kink-rate-strategy": {
@@ -14848,7 +14848,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Aave V3 optimal-utilization rate strategy",
     definition:
-      "Optimal usage 전후에 정규화된 slope1·slope2를 적용해 variable borrow rate를 만들고 supply usage와 reserve factor로 liquidity rate를 배분하는 전략입니다.",
+      "기준 사용률 앞뒤에 구간별 기울기 slope1과 slope2를 적용해 변동 차입 이율을 구한다. 공급 측 사용률과 프로토콜 몫으로 공급 이율을 계산한다.",
     canonicalHref: "/cs/blockchain/aave-v3#interest-rate",
   },
   "aave-v3-health-factor": {
@@ -14857,7 +14857,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Aave V3 health factor",
     definition:
-      "Oracle 기준 collateral 가치에 asset별 liquidation threshold를 가중해 합한 값을 현재 total debt 가치로 나눈 account liquidation 여유 metric입니다.",
+      "오라클로 평가한 담보별 가치에 청산 비율을 곱해 더한다. 그 합을 현재 총부채 가치로 나눈 계정별 청산 여유 지표다.",
     canonicalHref: "/cs/blockchain/aave-v3#liquidation",
   },
   "aave-v3-partial-liquidation": {
@@ -14866,7 +14866,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Aave V3 close-factor liquidation",
     definition:
-      "Health factor·position size·source-version close factor에 따라 debtToCover를 제한하고 oracle price·bonus·protocol fee·available collateral로 실제 repay·seize 양을 정하는 흐름입니다.",
+      "HF와 담보 및 부채 규모, 버전별 청산 한도에 따라 debtToCover를 제한한다. 오라클 가격과 보상, 프로토콜 수수료, 가용 담보가 실제 상환량과 차감량을 결정한다.",
     canonicalHref: "/cs/blockchain/aave-v3#liquidation",
   },
   "aave-v3-risk-mode-boundary": {
@@ -14875,7 +14875,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Aave V3 E-Mode · isolation boundary",
     definition:
-      "E-Mode category의 correlated-asset parameters와 isolation의 borrowable asset·debt ceiling을 deployment config와 account state에 결속하는 validation 경계입니다.",
+      "배포 설정과 계정 상태에 따라 E-Mode의 자산 범주와 비율, 격리 모드에서 허용하는 차입 자산과 부채 상한을 확인하는 규칙이다.",
     canonicalHref: "/cs/blockchain/aave-v3#efficiency-mode",
   },
   "comet-single-base-market": {
@@ -14884,7 +14884,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Compound III single-base market",
     definition:
-      "Comet instance 하나에서 base asset만 공급 이자·차입 부채를 가지며 다른 listed assets는 collateral risk support로만 쓰는 market 구조입니다.",
+      "한 Comet 시장에서 기준 자산에만 공급 이자와 차입 부채가 생긴다. 나머지 목록의 자산은 담보로 위험을 뒷받침한다.",
     canonicalHref: "/cs/blockchain/compound-v3#overview",
   },
   "comet-signed-principal-model": {
@@ -14893,7 +14893,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Comet signed-principal index model",
     definition:
-      "양수 principal은 supply index, 음수 principal은 borrow index로 현재가치화하고 0 crossing에서 repay와 supply를 분리하는 base balance 모델입니다.",
+      "원금이 양수면 공급 계수, 음수면 차입 계수로 현재 가치를 구한다. 입금 뒤 잔액이 0을 넘으면 상환과 새 공급을 나눠 기록한다.",
     canonicalHref: "/cs/blockchain/compound-v3#comet-architecture",
   },
   "comet-independent-rate-curves": {
@@ -14902,7 +14902,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Comet independent supply · borrow curves",
     definition:
-      "같은 base utilization을 입력으로 사용하되 supply와 borrow가 각각 독립 base·kink·low/high slope를 가져 per-second rate를 계산하는 모델입니다.",
+      "공급과 차입 모두 같은 사용률을 입력받는다. 기본 이율과 기준점, 전후의 기울기를 각각 정해 초당 이율을 계산한다.",
     canonicalHref: "/cs/blockchain/compound-v3#comet-architecture",
   },
   "comet-borrow-liquidation-factor-separation": {
@@ -14911,7 +14911,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Comet borrow · liquidation factor separation",
     definition:
-      "새 borrow/withdraw gate에는 borrowCollateralFactor, liquidation 판정에는 더 높은 liquidateCollateralFactor를 사용해 두 위험 경계 사이 buffer를 만드는 계약입니다.",
+      "새 차입과 인출에는 borrowCollateralFactor를 적용한다. 청산 여부는 더 높은 liquidateCollateralFactor로 판단해 두 기준 사이에 여유가 생긴다.",
     canonicalHref: "/cs/blockchain/compound-v3#collateral-borrow",
   },
   "comet-absorb-reserve-liquidation": {
@@ -14920,7 +14920,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Comet reserve-funded absorb",
     definition:
-      "Liquidatable account의 debt와 collateral을 protocol balance sheet로 옮기고 base reserves가 shortfall을 부담하며 caller와 collateral buyer 역할을 분리하는 liquidation입니다.",
+      "청산 대상 계정의 부채와 담보를 프로토콜 장부로 옮기고 기준 자산 준비금으로 정산해 부족분을 부담한다. 청산 요청과 담보 구매는 별개다.",
     canonicalHref: "/cs/blockchain/compound-v3#liquidation",
   },
   "comet-collateral-sale-reserve-gate": {
@@ -14929,7 +14929,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Comet collateral-sale reserve gate",
     definition:
-      "Protocol reserves가 target 아래일 때 seized collateral을 oracle·liquidation factor·storefront factor로 할인 quote하고 buyer minAmount를 검증해 판매하는 후속 흐름입니다.",
+      "준비금이 목표보다 낮으면 오라클 가격과 청산 인정 비율, 판매 유인 비율로 담보의 할인 가격을 구한다. 구매자가 지정한 minAmount를 확인하고 판매한다.",
     canonicalHref: "/cs/blockchain/compound-v3#liquidation",
   },
   "claw-hook-event-runner-snapshot": {
@@ -15469,7 +15469,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Tendermint height · round · step machine",
     definition:
-      "Block 위치인 height마다 proposer를 바꾸는 round를 반복하고 Propose·Prevote·Precommit·Commit step이 기다리는 typed evidence와 timeout transition을 정하는 역사적 Tendermint consensus state machine입니다.",
+      "초기 Tendermint의 합의 상태 머신은 블록의 자리인 높이마다 제안자를 바꾸며 라운드를 반복한다. 제안과 1차 투표, 2차 투표와 확정 단계에서 각각 어떤 증거를 기다리고 시간 초과 뒤 어디로 넘어갈지 정한다.",
     canonicalHref: "/cs/blockchain/tendermint-bft#overview",
   },
   "tendermint-weighted-precommit-threshold": {
@@ -15478,7 +15478,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Tendermint weighted +2/3 precommit threshold",
     definition:
-      "Historical validator snapshot에서 같은 chain·height·round·BlockID의 distinct valid precommit power W를 더해 3W>2T인지 정수로 검사하며 key count·현재 epoch·반올림 2/3와 구분하는 commit 판정입니다.",
+      "해당 높이의 검증자 명부에서 같은 체인과 높이, 라운드, 블록 ID에 유효한 2차 투표를 한 검증자들의 투표권 W를 중복 없이 더한다. 정수로 3W>2T를 확인해 확정 여부를 정한다. 키 개수나 현재 시기의 명부, 2/3를 반올림한 값을 쓰지 않는다.",
     canonicalHref: "/cs/blockchain/tendermint-bft#protocol",
   },
   "tendermint-pol-lock-transition": {
@@ -15487,7 +15487,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Tendermint PoLC · higher-round lock transition",
     definition:
-      "Block에 대한 +2/3 prevote proof인 PoLC를 본 round에 lock·precommit하고, stale proposal이나 timeout만으로 lock을 지우지 않으며 더 높은 round의 정당한 PoLC가 있을 때만 다른 block으로 relock하는 안전 규칙입니다.",
+      "한 블록에 1차 투표가 2/3를 넘긴 증거(PoLC)를 확인한 라운드에서 그 블록에 잠기고 2차 투표를 한다. 오래된 제안이나 시간 초과만으로 잠금을 지우지 않는다. 더 높은 라운드의 유효한 PoLC가 있어야 다른 블록에 다시 잠길 수 있다.",
     canonicalHref: "/cs/blockchain/tendermint-bft#locking",
   },
   "tendermint-gst-timeout-progress": {
@@ -15496,7 +15496,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Tendermint GST · timeout progress envelope",
     definition:
-      "GST 전 여러 timeout·round change와 halt를 허용하면서 lock safety를 유지하고, GST 뒤 bounded delay·valid proposal·2/3 초과 honest online power와 적절한 proposer 아래 commit이 전진하는 조건부 liveness 범위입니다.",
+      "GST 전에는 타임아웃과 라운드 변경이 이어지거나 합의가 멈출 수 있지만 잠금은 지켜야 한다. GST 뒤에 지연 상한이 생기고 정직한 온라인 검증자의 투표권이 2/3를 넘으면 적절한 제안자가 유효한 제안을 내놓을 때 합의가 진행될 수 있다.",
     canonicalHref: "/cs/blockchain/tendermint-bft#comparison",
   },
   "worker-boot-readiness-gate": {
@@ -16103,7 +16103,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Ethereum MPT canonical update · root",
     definition:
-      "Secure-key nibble path에 leaf를 insert/update/delete하고 branch·extension·leaf를 canonical하게 split/compress한 뒤 RLP bytes의 inline/hash child references를 bottom-up 재계산해 deterministic root를 얻는 상태 commitment 절차입니다.",
+      "키의 해시에서 얻은 니블 경로로 잎을 넣고 바꾸고 지운다. 규칙에 맞춰 분기와 연장, 잎을 나누거나 묶은 뒤 하위 노드의 RLP를 직접 넣거나 해시로 가리킨다. 아래에서부터 다시 계산하면 같은 상태에서 같은 루트를 얻는다.",
     canonicalHref: "/cs/blockchain/merkle-patricia-trie#root-proof",
   },
   "ethereum-mpt-encoding-proof-release-gate": {
@@ -16112,7 +16112,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Ethereum MPT encoding · proof 검증 경계",
     definition:
-      "Odd/even hex-prefix, branch value, inline/hash 32-byte 경계, canonical RLP, wrong path/value/root와 valid absence를 구분해 trusted root에서 proof를 검증하는 절차입니다.",
+      "신뢰한 루트부터 경로 길이의 홀짝과 표지, 분기의 값, 32바이트 참조 경계와 RLP 표현을 확인한다. 경로나 값, 루트가 잘못된 경우와 유효한 부재 증명을 구별한다.",
     canonicalHref: "/cs/blockchain/merkle-patricia-trie#proof-failures",
   },
   "elgamal-randomized-group-encryption": {
@@ -17225,7 +17225,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "GPU persistent-kernel work queue",
     definition:
-      "Resident worker blocks가 bounded work queue에서 task를 dequeue·execute·publish하며 여러 host launch를 줄이는 대신 queue ordering, backpressure, resource partition, fairness와 termination을 소유하는 long-lived execution model입니다.",
+      "상주 블록이 크기를 정한 대기열에서 다음 작업을 꺼내 실행하고 결과를 알린다. CPU가 커널을 띄우는 횟수는 줄지만 대기 순서와 포화 시 처리, 자원 배분과 공평한 진행, 종료를 직접 관리해야 한다.",
     canonicalHref: "/cs/gpu/cuda-persistent-kernels#overview",
   },
   "gpu-persistent-worker-residency-contract": {
@@ -17234,7 +17234,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "GPU persistent worker residency contract",
     definition:
-      "Long-lived worker blocks의 register·shared-memory·SM 점유를 제한해 queue latency와 다른 streams·collectives의 progress를 함께 보존하는 resource-partition contract입니다.",
+      "오래 떠 있는 블록이 차지할 레지스터와 공유 메모리, SM 자원을 제한해 대기 시간을 줄이고 다른 스트림과 집단 통신도 진행할 수 있게 한다.",
     canonicalHref: "/cs/gpu/cuda-persistent-kernels#worker-residency",
   },
   "gpu-persistent-queue-progress-contract": {
@@ -17243,7 +17243,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "GPU persistent bounded-queue progress contract",
     definition:
-      "Task descriptor와 atomic ownership ticket·completion sequence를 bounded queue에 연결하고 overflow backpressure·fairness·ordering을 명시하는 progress protocol입니다.",
+      "한정된 대기열에서 작업 기술자와 소유권을 정할 원자적 번호표, 완료 순서를 연결한다. 넘쳤을 때의 처리와 공평한 순서도 정한다.",
     canonicalHref: "/cs/gpu/cuda-persistent-kernels#queue-progress",
   },
   "gpu-persistent-shutdown-drain-contract": {
@@ -17252,7 +17252,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "GPU persistent shutdown · drain contract",
     definition:
-      "새 publish를 닫고 in-flight tasks와 queue를 완료·취소한 뒤 모든 resident workers가 exit했음을 관측하는 failure-aware termination protocol입니다.",
+      "새 등록을 막고 대기하거나 진행 중인 작업을 완료하거나 취소한다. 모든 블록이 종료했는지 확인하고 오류가 났을 때도 끝낼 수 있어야 한다.",
     canonicalHref: "/cs/gpu/cuda-persistent-kernels#shutdown",
   },
   "gpu-persistent-kernel-release-gate": {
@@ -17261,7 +17261,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "GPU persistent-kernel release gate",
     definition:
-      "Task loss·duplicate·ordering, queue-depth tail, 다른 GPU work progress, clean shutdown과 end-to-end latency를 multi-launch baseline과 비교하는 deployment gate입니다.",
+      "여러 번 띄우는 기존 커널과 누락, 중복, 순서, 대기열 길이의 상위 구간, 다른 GPU 작업의 진행, 정상 종료와 전체 응답 시간을 비교한다.",
     canonicalHref: "/cs/gpu/cuda-persistent-kernels#release-gate",
   },
   "cuda-bottleneck-hypothesis-loop": {
@@ -17766,7 +17766,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Business impact · recovery objective",
     definition:
-      "업무 중단·데이터 손실의 허용 범위에서 목표 RPO·RTO를 정하고 실제 latest recoverable point와 service acceptance time을 별도로 측정하는 복구 계약입니다.",
+      "업무가 견딜 수 있는 자료 손실과 중단 시간을 기준으로 목표를 정한다. 실제로 복구할 수 있었던 시점과 업무 재개를 승인한 시각을 각각 측정한다.",
     canonicalHref: "/cs/isms-aml/isms-backup-recovery#bia-rpo-rto",
   },
   "backup-copy-failure-domain": {
@@ -17775,7 +17775,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Backup-copy failure domain",
     definition:
-      "Backup 사본이 production과 region·credential·retention·operator·ransomware failure를 공유하지 않는지 식별하고 분리하는 보존 경계입니다.",
+      "같은 지역의 장애, 공통 계정의 권한, 보존 설정, 관리자의 실수나 랜섬웨어로 운영 자료와 백업을 함께 잃을 수 있는지 점검해 보관 환경을 나눈다.",
     canonicalHref: "/cs/isms-aml/isms-backup-recovery#bia-rpo-rto",
   },
   "restore-dependency-consistency-point": {
@@ -17784,7 +17784,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Restore dependency consistency point",
     definition:
-      "DB snapshot·ordered log·object·key·schema·binary를 같은 recovery generation으로 복원하고 기술·업무 oracle로 일관성을 확인하는 지점입니다.",
+      "데이터베이스 사본과 변경 기록, 파일, 키, 데이터 구조와 프로그램이 서로 맞도록 한 묶음으로 복원한 뒤 기술 점검과 업무 시험을 거친다.",
     canonicalHref: "/cs/isms-aml/isms-backup-recovery#backup-restore",
   },
   "recovery-drill-release-gate": {
@@ -17793,7 +17793,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Recovery-drill release gate",
     definition:
-      "삭제·손상·region outage·KMS 거부를 주입하고 실제 RPO/RTO·업무 oracle·canary·rollback receipt를 확인하는 복구 채택 기준입니다.",
+      "삭제와 손상, 지역 장애, 키 사용 거절을 따로 시험한다. 자료의 공백과 중단 시간, 업무 결과, 제한 운영과 복구 기록을 대조해 새 절차를 채택할지 정한다.",
     canonicalHref: "/cs/isms-aml/isms-backup-recovery#recovery-release",
   },
   "incident-state-severity-owner": {
@@ -17802,7 +17802,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Incident state · severity · owner",
     definition:
-      "Raw event와 alert를 영향 asset·identity·data·scope·severity 근거와 incident commander가 있는 대응 record로 승격하는 경계입니다.",
+      "원본 기록으로 경보의 근거를 확인하고 관련 자산과 계정, 자료, 영향 범위, 심각도, 대응 책임자를 사고 기록에 적는다.",
     canonicalHref: "/cs/isms-aml/isms-incident-response#triage-containment",
   },
   "containment-evidence-preservation": {
@@ -17811,7 +17811,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Containment · evidence preservation",
     definition:
-      "Token 폐기·격리·차단의 확산 억제 효과와 volatile evidence·업무 영향을 함께 판단하고 source·hash·clock·custody receipt를 보존하는 대응 방법입니다.",
+      "토큰 취소와 격리로 피해를 줄일 때 사라질 증거와 업무 영향을 따진다. 증거의 출처와 해시값, 시각, 인수인계 내역을 남긴다.",
     canonicalHref: "/cs/isms-aml/isms-incident-response#triage-containment",
   },
   "incident-recovery-acceptance": {
@@ -17820,7 +17820,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Incident recovery acceptance",
     definition:
-      "Eradication evidence, identity·key 회복, clean service verification, 재발 monitoring을 모두 통과해야 정상화를 허용하는 사고 복구 gate입니다.",
+      "원인을 제거하고 노출된 접근 수단을 정리한 뒤 서비스 동작과 재발 감시까지 확인해야 정상화를 승인한다.",
     canonicalHref: "/cs/isms-aml/isms-incident-response#evidence-recovery",
   },
   "postincident-control-verification": {
@@ -17829,7 +17829,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Post-incident control verification",
     definition:
-      "Timeline·impact·contributing condition에서 나온 action에 owner·기한·acceptance test를 붙이고 같은 공격 fixture로 개선 효과를 확인하는 회고 기준입니다.",
+      "사고 경위와 영향, 피해를 키운 조건에서 개선할 점을 찾는다. 담당자와 기한을 정하고 같은 모의훈련으로 효과를 확인한다.",
     canonicalHref: "/cs/isms-aml/isms-incident-response#incident-release",
   },
   "secure-development-change-contract": {
@@ -17838,7 +17838,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Secure-development change contract",
     definition:
-      "Software 변경 전에 threat actor·asset·precondition·forbidden effect·deterministic oracle를 명시하는 secure-SDLC 요구 계약입니다.",
+      "소프트웨어를 고치기 전에 사용자와 대상 자료, 시험 전제, 일어나면 안 되는 결과와 반복해서 확인할 판정 기준을 적는다.",
     canonicalHref: "/cs/isms-aml/isms-dev-security#secure-development",
   },
   "security-verification-layering": {
@@ -17847,7 +17847,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Security-verification layering",
     definition:
-      "Design/code review·deterministic test·SAST·SCA·secret scan·DAST의 서로 다른 관측 범위와 finding evidence를 분리해 결합하는 검증 방법입니다.",
+      "설계와 코드 검토, 기능 시험, 정적 분석, 구성 요소 분석, 비밀 정보 검사, 동적 분석의 범위를 구분한다. 도구별로 발견한 문제와 근거를 남긴다.",
     canonicalHref: "/cs/isms-aml/isms-dev-security#secure-development",
   },
   "software-artifact-provenance-promotion": {
@@ -17856,7 +17856,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Software artifact provenance · promotion",
     definition:
-      "Source commit·dependency lock·builder·tool·SBOM·signature에서 생성한 immutable digest를 staging·canary·production에 동일하게 승격하는 artifact 경계입니다.",
+      "원본 코드와 의존성 목록, 빌드 환경, 도구, 구성 명세와 서명을 배포 파일의 식별값에 연결한다. 시험 환경과 제한 배포, 운영 환경에서 같은 파일을 쓴다.",
     canonicalHref: "/cs/isms-aml/isms-dev-security#build-deploy-gate",
   },
   "secure-change-release-gate": {
@@ -17865,7 +17865,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Secure-change release gate",
     definition:
-      "Deterministic test·security verification·artifact provenance·canary를 함께 평가하고 compatible rollback target을 확인하는 software 변경 채택 기준입니다.",
+      "기능 시험과 보안 점검, 파일의 출처, 제한 배포 결과를 함께 보고 호환되는 이전 버전으로 되돌릴 수 있는지 확인한 뒤 적용 범위를 넓힌다.",
     canonicalHref: "/cs/isms-aml/isms-dev-security#change-release",
   },
   "security-zone-flow-enforcement": {
@@ -17874,7 +17874,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Security zone · flow enforcement",
     definition:
-      "Asset·zone·source·destination·service·identity·purpose·owner·expiry를 rule revision과 enforcement point에 묶는 network 접근 경계입니다.",
+      "자산과 구역, 출발지와 목적지, 서비스, 접속 주체, 목적, 담당자, 만료 시점을 기록한다. 규칙의 버전과 적용 지점도 함께 적는다.",
     canonicalHref: "/cs/isms-aml/isms-security-infra#zone-flow-policy",
   },
   "detection-enforcement-observation-separation": {
@@ -17883,7 +17883,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Detection · enforcement · observation separation",
     definition:
-      "IDS signal, IPS/WAF의 inline action, firewall reachability, VPN tunnel identity, application authorization과 SIEM case를 서로 다른 local result로 구분하는 원칙입니다.",
+      "방화벽의 연결 허용, IDS의 경보, IPS와 웹 방화벽의 실제 차단, VPN의 접속자 확인, 서비스의 권한 검사, SIEM의 조사 건을 각각 구별한다.",
     canonicalHref: "/cs/isms-aml/isms-security-infra#detect-enforce-observe",
   },
   "security-telemetry-correlation-receipt": {
@@ -17892,7 +17892,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Security telemetry correlation receipt",
     definition:
-      "Firewall·WAF·IDS/IPS·VPN·identity·application log를 common asset·identity·request/session·clock·rule generation으로 alert·case·response action에 연결하는 증거입니다.",
+      "자산과 접속 주체, 요청 또는 세션 번호, 시각, 규칙 버전을 기준으로 각 장치와 서비스의 원본 기록을 모은다. 경보와 조사 건, 대응 내역까지 연결한다.",
     canonicalHref: "/cs/isms-aml/isms-security-infra#detect-enforce-observe",
   },
   "security-infrastructure-release-gate": {
@@ -17901,7 +17901,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Security-infrastructure release gate",
     definition:
-      "허용·금지·attack·sensor failure traffic을 base와 candidate에 재생해 forbidden effect 0, signal·action·evidence, latency와 rollback을 검사하는 채택 기준입니다.",
+      "같은 정상 요청과 금지 요청, 모의 공격, 감지 장치 장애를 기존 정책과 새 정책에서 비교한다. 금지한 동작이 한 번도 일어나지 않았는지, 경보와 조치가 기록됐는지, 지연은 얼마인지, 이전 정책을 복구할 수 있는지 살핀다.",
     canonicalHref: "/cs/isms-aml/isms-security-infra#infra-release",
   },
   "aml-control-responsibility-chain": {
@@ -18229,7 +18229,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Data-protection primitive selection",
     definition:
-      "복원 필요성·위협·보존기간·접근 주체에 따라 reversible data는 AEAD/TLS, password는 비가역 password hash로 나누는 조직 보호 경계입니다.",
+      "자료를 다시 읽을 필요가 있는지, 보호할 대상과 보관 기간, 누가 읽는지를 기준으로 저장 방법을 정한다. 전송 구간과 저장 자료, 로그인 검증 기록을 구별한다.",
     canonicalHref: "/cs/isms-aml/isms-encryption#data-password-boundary",
   },
   "password-hash-parameter-record": {
@@ -18238,7 +18238,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Password-hash parameter record",
     definition:
-      "계정별 salt와 algorithm·memory/time/parallelism·version을 hash와 함께 저장해 login 검증과 점진적 rehash를 재현하는 credential artifact입니다.",
+      "계정별 솔트, 알고리즘과 버전, 메모리와 반복 횟수, 병렬 처리 설정을 해시와 함께 둔다. 로그인에 성공하면 새로운 정책에 맞춰 갱신할 수 있다.",
     canonicalHref: "/cs/isms-aml/isms-encryption#data-password-boundary",
   },
   "kms-key-lifecycle-envelope": {
@@ -18247,7 +18247,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "KMS key-lifecycle envelope",
     definition:
-      "Data key와 wrapping key의 purpose·tenant·generation·authorization을 분리하고 생성·배포·rotation·backup·recovery·revocation·destroy receipt를 잇는 조직 key 경계입니다.",
+      "자료용 키와 이를 감싸는 키를 사용할 목적, 조직, 버전과 권한을 구분한다. 생성과 배포, 교체, 백업과 복구, 사용 중지와 폐기 기록을 잇는다.",
     canonicalHref: "/cs/isms-aml/isms-encryption#key-lifecycle",
   },
   "encryption-rotation-recovery-gate": {
@@ -18256,7 +18256,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Encryption rotation · recovery release gate",
     definition:
-      "DB/hash 유출·unauthorized decrypt·partial rotation·backup-key loss를 재생해 plaintext leak 0, old-read/new-write 전환과 recovery·rollback evidence를 검사하는 채택 기준입니다.",
+      "시험용 사본에 원문이 남지 않았는지, 열람 요청이 제대로 거절됐는지 확인한다. 키 교체가 중단되거나 백업용 키를 쓸 수 없을 때의 복구 기록도 대조한다.",
     canonicalHref: "/cs/isms-aml/isms-encryption#release-gate",
   },
   "proof-msm-ntt-workload-contract": {
@@ -19741,7 +19741,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Stablecoin arrangement function map",
     definition:
-      "Stablecoin token 뒤의 issuance·redemption·stabilization·transfer·user-interface 기능과 issuer·custodian·protocol·market owner를 연결해 한 기능의 증거를 전체 안전으로 확대하지 않는 경계입니다.",
+      "발행자와 보관 기관, 프로토콜과 시장이 발행과 상환, 가격 안정과 이전, 사용자 접근을 어떻게 맡는지 나눠 본다. 한 기능이 정상이어도 전체가 안전하다는 근거는 부족하다.",
     canonicalHref: "/cs/blockchain/stablecoin-overview#overview",
   },
   "stablecoin-target-redemption-boundary": {
@@ -19750,7 +19750,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Stablecoin target · market · redemption boundary",
     definition:
-      "Reference target, venue market price와 holder의 legal/protocol redemption claim·eligibility·settlement state를 서로 다른 evidence로 분리하는 경계입니다.",
+      "목표로 삼은 기준값과 시장별 거래 가격은 따로 기록한다. 보유자의 법적 청구권이나 프로토콜상 권리, 상환 자격과 지급 상태도 각각 다른 증거로 확인한다.",
     canonicalHref: "/cs/blockchain/stablecoin-overview#overview",
   },
   "stablecoin-backing-mechanism-risk": {
@@ -19759,7 +19759,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Stablecoin backing mechanism · risk owner",
     definition:
-      "Fiat reserve·crypto collateral·algorithmic incentive·hybrid 구조에서 reserve/custodian, oracle/liquidation, reflexive asset/liquidity의 서로 다른 loss absorption과 failure owner를 추적하는 분류입니다.",
+      "법정화폐 준비금형은 준비금과 보관 기관, 암호자산 담보형은 오라클과 담보 처분을 살핀다. 알고리즘형과 혼합형에서는 발행이 가격에 미치는 영향과 유동성을 추적해 누가 손실을 지는지 확인한다.",
     canonicalHref:
       "/cs/blockchain/stablecoin-overview#stabilization-mechanisms",
   },
@@ -19769,7 +19769,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Stablecoin stress · recovery release gate",
     definition:
-      "Mint·redeem·depeg·run·oracle·bridge·governance failures를 주입해 price, claim, reserve/collateral, queue, loss owner와 exit/rollback evidence가 조정되는지 검사하는 채택 절차입니다.",
+      "도입 전 발행과 상환, 가격 이탈과 동시 상환, 오라클과 브리지, 의사결정에 문제가 생긴 상황을 시험한다. 가격과 청구권, 준비금과 담보, 대기열과 손실 부담자를 대조하고 자산 회수나 이전 버전 복귀가 가능한지 살핀다.",
     canonicalHref: "/cs/blockchain/stablecoin-overview#stablecoin-release",
   },
   "usdc-issuer-mint-redemption-ledger": {
@@ -19778,7 +19778,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "USDC issuer mint · redemption ledger",
     definition:
-      "Eligible customer의 fiat settlement reference를 native USDC mint receipt와 연결하고 redemption burn·bank payout을 서로 다른 상태로 조정하는 issuer lifecycle입니다.",
+      "적격 고객의 은행 정산 번호와 공식 USDC 발행 기록을 연결한다. 상환할 때는 소각과 은행 지급을 서로 다른 상태로 기록한다.",
     canonicalHref: "/cs/blockchain/usdc-circle#issuance-redemption",
   },
   "usdc-reserve-circulation-snapshot": {
@@ -19787,7 +19787,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "USDC reserve · circulation snapshot boundary",
     definition:
-      "Chain·contract별 confirmed circulating supply와 issuer reserve disclosure·valuation·assurance cutoff를 맞추되 real-time proof·financial audit·즉시 상환을 별도 주장으로 남기는 경계입니다.",
+      "체인과 계약별로 확정된 유통량을 발행자의 준비금 공시, 평가와 인증의 기준 시점에 맞춘다. 실시간 증명, 재무제표 감사와 즉시 상환 여부는 각각 따로 확인한다.",
     canonicalHref: "/cs/blockchain/usdc-circle#reserve-release",
   },
   "usdc-redemption-right-market-price-boundary": {
@@ -19796,7 +19796,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "USDC token · direct redemption · market-price boundary",
     definition:
-      "Wallet의 USDC 보유, 약관과 계정 자격 아래 발행자에게 직접 1달러 상환을 요구하는 권리, 제3자 시장에서 실제 체결되는 가격을 서로 다른 층으로 보는 경계입니다.",
+      "지갑에 든 USDC와 약관과 계정 자격에 따라 발행자에게 직접 1달러를 청구할 권리, 제3자 시장의 체결가를 구분한다.",
     canonicalHref: "/cs/blockchain/usdc-circle#overview",
   },
   "usdc-admin-control-boundary": {
@@ -19805,7 +19805,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "USDC issuer admin · compliance control boundary",
     definition:
-      "Minter·pauser·blacklister·owner·proxy admin이 발행과 사고 대응을 제어하는 장점과 key compromise·pause·censorship·upgrade risk를 함께 추적하는 경계입니다.",
+      "발행과 일시 중지, 주소 차단, 소유자와 대리 계약 관리자의 권한은 사고 대응에 쓰인다. 관리 키 유출과 거래 중지, 검열과 계약 변경의 위험도 함께 살핀다.",
     canonicalHref: "/cs/blockchain/usdc-circle#reserve-release",
   },
   "usdc-reserve-income-distribution-model": {
@@ -19814,7 +19814,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "USDC reserve income · distribution-cost model",
     definition:
-      "평균 reserve balance와 return rate에서 생긴 issuer 수익이 distribution partner·blockchain transaction·other costs와 operating expense로 나뉘는 사업 구조입니다.",
+      "평균 준비금 잔액과 운용 수익률은 발행자의 수익에 영향을 준다. 여기서 유통 제휴사 비용과 블록체인 거래 비용, 기타 비용과 영업비용이 빠진다.",
     canonicalHref: "/cs/blockchain/usdc-circle#reserve-release",
   },
   "cctp-burn-attestation-mint-lifecycle": {
@@ -19823,7 +19823,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "CCTP burn · attestation · mint lifecycle",
     definition:
-      "Source native USDC burn event를 typed message와 attestation으로 인증해 destination MessageTransmitter가 검증한 뒤 native USDC를 mint하는 cross-domain lifecycle입니다.",
+      "출발지에서 공식 USDC를 소각하면 정해진 형식의 메시지에 서명이 붙는다. 목적지의 MessageTransmitter가 이를 검증한 뒤 공식 USDC를 발행한다.",
     canonicalHref: "/cs/blockchain/usdc-circle#cctp-burn-mint",
   },
   "cctp-domain-message-replay-boundary": {
@@ -19832,7 +19832,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "CCTP domain · message replay boundary",
     definition:
-      "CCTP version, source/destination domain, nonce, recipient, amount, finality와 message uniqueness를 결속해 wrong-domain·duplicate·late retry mint를 막는 경계입니다.",
+      "CCTP 버전과 출발지·목적지 도메인, nonce와 수령인, 수량과 확정 수준으로 메시지를 구분한다. 엉뚱한 도메인에서 발행하거나 재시도가 늦어져 중복 발행하는 일을 막는다.",
     canonicalHref: "/cs/blockchain/usdc-circle#cctp-burn-mint",
   },
   "usdc-release-gate": {
@@ -19841,7 +19841,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "USDC issuer · CCTP release gate",
     definition:
-      "Issuer mint/redemption, reserve/supply cutoff와 CCTP burn/message/mint를 wrong recipient·attestation delay·reorg·payout pause에서 조정해 exact contract generation을 채택하는 절차입니다.",
+      "수령인 오류와 서명 지연, 체인 재구성과 은행 지급 중단을 가정한다. 발행과 상환, 준비금과 공급량의 기준 시점, CCTP 소각과 메시지, 목적지 발행을 대조해 적용할 계약 버전을 정한다.",
     canonicalHref: "/cs/blockchain/usdc-circle#reserve-release",
   },
   "dai-vault-collateral-debt-state": {
@@ -19850,7 +19850,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "DAI Vault collateral · debt state",
     definition:
-      "Collateral type별 urn의 token collateral, normalized debt art, accumulated rate, oracle-valued safety와 external/internal DAI balances를 별도 state로 유지하는 core ledger 경계입니다.",
+      "Vat은 담보 종류별로 각 금고(urn)의 토큰 수량과 부채 기준값 art를 기록한다. 누적 계수 rate와 오라클 가격으로 보는 청산 여유, 장부 안팎의 DAI 잔액은 나눠서 확인한다.",
     canonicalHref: "/cs/blockchain/dai-maker#vault-debt-collateral",
   },
   "dai-rate-accrual-accounting": {
@@ -19859,7 +19859,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "DAI normalized-debt · rate accounting",
     definition:
-      "Vault별 normalized debt art에 collateral type 공통 accumulated rate를 곱해 current debt를 복원하고 rate/timestamp/fixed-point generation을 보존하는 회계입니다.",
+      "금고마다 기록한 art에 담보 종류별로 공통인 rate를 곱해 현재 빚을 구한다. 적용한 계수와 시각, 고정소수점 단위의 버전도 남긴다.",
     canonicalHref: "/cs/blockchain/dai-maker#vault-debt-collateral",
   },
   "dai-oracle-liquidation-boundary": {
@@ -19868,7 +19868,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "DAI oracle · liquidation boundary",
     definition:
-      "Oracle safety valuation과 unsafe Vault selection, Dog/Clip auction, collateral sale와 residual bad debt를 서로 다른 state·receipt로 분리하는 청산 경계입니다.",
+      "오라클을 통한 평가와 청산 대상 금고 선정, Dog와 Clip의 경매, 담보 매각과 남은 부채를 각기 다른 상태와 기록으로 구분한다.",
     canonicalHref: "/cs/blockchain/dai-maker#liquidation-peg-tools",
   },
   "dai-peg-tool-risk-boundary": {
@@ -19877,7 +19877,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "DAI PSM · peg-tool risk boundary",
     definition:
-      "Approved stablecoin과 DAI의 direct swap rail을 gem issuer risk, inventory/debt ceiling, fee, pause·governance와 분리해 DAI 전체 backing으로 확대하지 않는 경계입니다.",
+      "승인된 스테이블코인을 PSM에서 DAI와 직접 바꿀 때도 발행사 위험과 재고, 부채 한도와 수수료, 일시 중지와 의사결정 규칙을 따져야 한다. PSM만으로 DAI 전체를 뒷받침하는 자산을 설명할 수 없다.",
     canonicalHref: "/cs/blockchain/dai-maker#liquidation-peg-tools",
   },
   "dai-release-gate": {
@@ -19886,7 +19886,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "DAI module · parameter release gate",
     definition:
-      "Vat/Spot/Jug/Dog/Clip/PSM code와 block-level parameters를 pin하고 rate·oracle·auction·PSM·migration failures를 재생해 deployment generation을 채택하거나 rollback하는 절차입니다.",
+      "Vat과 Spot, Jug, Dog와 Clip, PSM의 코드와 블록별 설정을 기록한다. 계수와 오라클, 경매와 PSM, 버전 이전에 문제가 생긴 상황을 재현해 새 버전을 적용할지 이전 버전으로 돌아갈지 판단한다.",
     canonicalHref: "/cs/blockchain/dai-maker#dai-release",
   },
   "uniswap-v4-singleton-pool-key": {
@@ -20407,7 +20407,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "PBFT PRE-PREPARE 승인",
     definition:
-      "주 노드의 제안에 담긴 요청, 서명, view, sequence, digest와 watermark를 검사하고 같은 순번의 충돌 여부를 확인해 복제본 로그에 한 요청만 받아들이는 절차입니다.",
+      "주 노드가 제안한 요청과 서명, 뷰와 순번, 요약값과 워터마크를 검사한다. 같은 순번에 충돌이 없는지 확인한 뒤 복제본 로그에 요청 하나만 받아들인다.",
     canonicalHref: "/cs/blockchain/pbft-deep#normal-case",
   },
   "pbft-prepared-commit-local-lifecycle": {
@@ -20416,7 +20416,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "PBFT prepared와 committed-local",
     definition:
-      "요청과 PRE-PREPARE, 서로 다른 백업의 PREPARE 2f개로 prepared를 만듭니다. 그 복제본이 prepared인 상태에서 서로 다른 복제본의 COMMIT 2f+1개를 확인하면 committed-local이 됩니다.",
+      "요청과 PRE-PREPARE, 서로 다른 백업의 PREPARE 2f개가 모이면 prepared가 된다. 이어서 같은 복제본이 서로 다른 복제본의 COMMIT 2f+1개를 확인하면 committed-local에 이른다.",
     canonicalHref: "/cs/blockchain/pbft-deep#normal-case",
   },
   "pbft-client-result-reply-certificate": {
@@ -20425,7 +20425,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "PBFT 클라이언트 결과 확인",
     definition:
-      "클라이언트가 같은 타임스탬프와 실행 결과를 담은 응답을 서로 다른 복제본 f+1곳에서 받아 적어도 하나의 정상 실행 결과가 포함됐음을 확인하는 절차입니다.",
+      "클라이언트가 서로 다른 복제본 f+1곳에서 같은 타임스탬프와 실행 결과를 담은 응답을 받는다. 적어도 하나는 정상 복제본의 실행 결과임을 확인하는 절차다.",
     canonicalHref: "/cs/blockchain/pbft-deep#release",
   },
   "pbft-stable-checkpoint-watermark": {
@@ -20434,7 +20434,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "PBFT 안정 체크포인트와 watermark",
     definition:
-      "같은 sequence와 상태 해시를 담은 CHECKPOINT 2f+1개로 기록을 정리할 기준을 인증합니다. 이 기준은 low/high watermark와 뒤처진 복제본의 상태 복구 출발점이 됩니다.",
+      "순번과 상태 해시가 같은 CHECKPOINT 2f+1개로 기록을 정리할 기준을 인증한다. 이를 바탕으로 낮은 워터마크와 높은 워터마크, 뒤처진 복제본의 복구 출발점을 정한다.",
     canonicalHref: "/cs/blockchain/pbft-deep#view-recovery",
   },
   "hotstuff-safe-node-vote-rule": {
@@ -20443,7 +20443,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "HotStuff safeNode 투표 규칙",
     definition:
-      "제안이 현재 lock이 지키는 가지를 연장하거나 justify QC가 lockedQC보다 높은 view를 증명할 때만 투표해 충돌하는 낮은 QC의 가지를 막습니다.",
+      "현재 잠긴 가지를 연장하거나 제안의 근거인 QC가 lockedQC보다 높은 뷰를 증명할 때만 투표한다. 이렇게 하면 충돌하는 가지가 낮은 QC로 표를 얻는 일을 막는다.",
     canonicalHref: "/cs/blockchain/hotstuff-deep#qc-chain",
   },
   "hotstuff-three-chain-commit": {
@@ -20452,7 +20452,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "HotStuff three-chain commit",
     definition:
-      "바로 앞 부모를 가리키는 QC가 세 view에 걸쳐 이어질 때 가장 오래된 블록과 그 조상을 commit하는 규칙입니다.",
+      "세 뷰에 걸쳐 바로 앞 부모를 가리키는 QC가 이어질 때 가장 오래된 블록과 그 조상을 확정하는 규칙이다.",
     canonicalHref: "/cs/blockchain/hotstuff-deep#qc-chain",
   },
   "hotstuff-threshold-qc-collector-boundary": {
@@ -20461,7 +20461,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "HotStuff QC 수집",
     definition:
-      "주 노드가 같은 위원회, view와 블록을 가리키는 서로 다른 복제본 2f+1곳의 표를 검증해 하나의 QC로 묶습니다. QC는 블록 본문이나 실행 완료 증거와 다릅니다.",
+      "주 노드는 같은 위원회와 뷰, 블록을 가리키는 표를 서로 다른 복제본 2f+1곳에서 받아 검증하고 QC 하나로 묶는다. QC는 블록 본문을 담지 않으며 실행이 끝났다는 증거도 아니다.",
     canonicalHref: "/cs/blockchain/hotstuff-deep#qc-chain",
   },
   "hotstuff-pacemaker-core-separation": {
@@ -20470,7 +20470,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "HotStuff pacemaker와 안전성 핵심",
     definition:
-      "타임아웃, view 이동과 주 노드 순서를 QC·lock·투표의 안전 상태와 분리합니다. 타이밍이 어긋나도 안전성 정족수를 낮추지 않습니다.",
+      "시간 초과와 뷰 이동, 주 노드의 순서를 정하는 일과 QC와 잠금, 투표로 안전성을 지키는 일을 구분한다. 시간 조절이 어긋나도 안전성을 위한 정족수를 낮추지 않는다.",
     canonicalHref: "/cs/blockchain/hotstuff-deep#pacemaker",
   },
   "hotstuff2-two-phase-double-certificate": {
@@ -20479,7 +20479,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "HotStuff-2의 두 단계와 이중 인증서",
     definition:
-      "같은 view의 블록 인증서를 두 번째 정족수가 다시 인증합니다. 이중 인증서는 두 단계의 정상 경로와 다음 view의 안전한 즉시 진입을 잇습니다.",
+      "두 번째 정족수가 같은 뷰의 블록 인증서를 다시 인증한다. 이중 인증서가 있으면 정상 경로의 두 단계를 거쳐 다음 뷰를 바로 안전하게 시작할 수 있다.",
     canonicalHref: "/cs/blockchain/hotstuff2#two-phase",
   },
   "hotstuff2-lock-report-wait-boundary": {
@@ -20488,7 +20488,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "HotStuff-2 잠금 보고와 시간 경계",
     definition:
-      "직전 view의 이중 인증서가 없을 때 각 복제본이 가장 높은 잠금 인증서를 주 노드에게 보냅니다. 주 노드는 GST 뒤 Ppc + Δ를 기다려 모든 정상 보고를 받은 다음 가장 높은 인증서 하나를 고릅니다.",
+      "직전 뷰의 이중 인증서가 없을 때는 각 복제본이 가장 높은 잠금 인증서를 주 노드에게 보낸다. 주 노드는 GST 뒤 Ppc + Δ 동안 기다려 모든 정상 보고를 받은 뒤 가장 높은 인증서 하나를 고른다.",
     canonicalHref: "/cs/blockchain/hotstuff2#view-sync",
   },
   "hotstuff2-responsive-or-delta-view-entry": {
@@ -20497,7 +20497,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "HotStuff-2 빠른 진입과 대기 진입",
     definition:
-      "직전 view의 이중 인증서가 있으면 기다리지 않고 진행합니다. 이 증거가 없으면 GST 뒤 Ppc + Δ 동안 잠금 보고를 받아 숨은 높은 lock을 찾습니다.",
+      "직전 뷰의 이중 인증서가 있으면 바로 진행한다. 없으면 GST 뒤 Ppc + Δ 동안 잠금 보고를 받아 아직 드러나지 않은 높은 잠금을 찾는다.",
     canonicalHref: "/cs/blockchain/hotstuff2#view-sync",
   },
   "hotstuff2-pacemaker-cost-envelope": {
@@ -20506,7 +20506,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "HotStuff-2의 전체 진행 비용",
     definition:
-      "정상 view의 두 단계 지연과 장애 주 노드가 이어질 때의 잠금 보고, timeout, pacemaker 통신량과 Ppc + Δ 대기를 분리해 측정합니다.",
+      "정상 뷰에서 두 단계에 걸린 시간을 잰다. 주 노드에게 잇달아 장애가 생겼을 때는 잠금 보고와 시간 초과, 페이스메이커의 통신량과 Ppc + Δ만큼의 대기를 따로 측정한다.",
     canonicalHref: "/cs/blockchain/hotstuff2#release",
   },
   "jolteon-one-lock-two-chain-commit": {
@@ -20515,7 +20515,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Jolteon one-chain lock과 two-chain 커밋",
     definition:
-      "QC를 보면 qchigh를 갱신합니다. 다음 round의 인증 블록이 그 QC의 블록을 직접 이으면 두 인증 블록 가운데 앞 블록과 그 조상을 커밋합니다.",
+      "새로 확인한 가장 높은 QC로 qchigh를 갱신한다. 다음 라운드의 인증 블록이 이 QC가 가리키는 블록을 직접 이으면 앞 블록과 그 조상을 확정한다.",
     canonicalHref: "/cs/blockchain/jolteon-ditto#jolteon-path",
   },
   "jolteon-timeout-highqc-safe-vote": {
@@ -20524,7 +20524,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Jolteon timeout certificate 투표 규칙",
     definition:
-      "장애 round의 timeout 2f+1개에 담긴 qchigh 가운데 가장 높은 QC를 찾습니다. 다음 제안이 그보다 낮은 가지를 잇지 못하도록 round와 QC를 함께 검사합니다.",
+      "장애가 난 라운드의 시간 초과 메시지 2f+1개에 담긴 qchigh 중 가장 높은 QC를 찾는다. 다음 제안이 그보다 낮은 가지를 잇지 않도록 라운드와 QC를 함께 검사한다.",
     canonicalHref: "/cs/blockchain/jolteon-ditto#timeout-path",
   },
   "ditto-state-aware-mvba-fallback": {
@@ -20533,7 +20533,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Ditto 상태 의존 MVBA fallback",
     definition:
-      "같은 view의 timeout 2f+1개 뒤 proof와 더 높은 QC를 교환합니다. 로컬 qchigh보다 낮지 않은 후보만 비동기 MVBA에 넣어 fallback 블록 하나를 결정합니다.",
+      "같은 뷰의 시간 초과 메시지 2f+1개를 모은 뒤 증거와 더 높은 QC를 교환한다. 각 복제본은 자신의 qchigh보다 낮지 않은 후보만 비동기 MVBA에 넘겨 대체 경로의 블록 하나를 결정한다.",
     canonicalHref: "/cs/blockchain/jolteon-ditto#ditto-fallback",
   },
   "ditto-sync-fallback-rejoin-envelope": {
@@ -20542,7 +20542,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Ditto fallback과 정상 경로의 재결합",
     definition:
-      "MVBA가 고른 블록과 조상을 커밋하고 결정 블록의 표를 다시 모읍니다. View와 투표 round를 맞추고 결정 블록이 인증된 뒤 정상 경로로 돌아갑니다.",
+      "MVBA가 결정한 블록과 그 조상을 확정하고 결정 블록의 표를 다시 모은다. 뷰와 투표 라운드를 맞추고 결정한 블록을 인증한 뒤 정상 경로로 돌아간다.",
     canonicalHref: "/cs/blockchain/jolteon-ditto#release",
   },
   "commonware-primitive-trait-composition": {
@@ -20812,7 +20812,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "mathematics",
     label: "Curve StableSwap amplification invariant",
     definition:
-      "공통 단위로 정규화한 pegged-asset balances의 합과 곱을 amplification coefficient A로 결합해 균형 부근 constant-sum과 큰 불균형의 constant-product 성질을 잇고, 같은 D를 만족하는 새 출력 잔액을 찾는 invariant입니다.",
+      "목표 가치가 비슷한 자산의 잔액을 같은 단위로 바꾼 뒤 합과 곱을 증폭 계수 A로 연결한다. 균형 부근에서 합의 성질이, 크게 기울면 곱의 성질이 강해진다. 같은 불변량 D를 만족하는 새 출력 잔액을 찾는다.",
     canonicalHref: "/cs/blockchain/curve-stable#solve-output",
   },
   "curve-normalized-balance-rate-artifact": {
@@ -20821,7 +20821,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Curve normalized-balance · rate artifact",
     definition:
-      "Token address·decimals·stored/rate-oracle value와 precision을 묶어 raw balances를 StableSwap invariant가 사용하는 공통 가치 단위 xp로 바꾸는 artifact입니다.",
+      "토큰 주소와 소수 자릿수, 저장한 환산율이나 오라클 값, 공통 배율을 함께 정한다. 이 값으로 원래 잔액을 StableSwap 계산에 쓰는 공통 단위 잔액 xp로 바꾼다.",
     canonicalHref: "/cs/blockchain/curve-stable#normalize-state",
   },
   "curve-amplification-ramp-boundary": {
@@ -20830,7 +20830,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Curve amplification-ramp boundary",
     definition:
-      "A의 시작값·목표값·시작/종료시각과 적용 block을 quote·swap receipt에 묶어 ramp 중 parameter race를 재현하는 경계입니다.",
+      "A의 시작값과 목표값, 시작과 종료 시각, 적용 블록을 견적과 교환 영수증에 연결한다. 조정 중 두 시점의 값이 달라지는 경우를 재현할 수 있다.",
     canonicalHref: "/cs/blockchain/curve-stable#amplification-risk",
   },
   "curve-depeg-inventory-risk": {
@@ -20839,7 +20839,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Curve depeg · inventory risk",
     definition:
-      "한 pegged asset의 외부 가치·상환이 무너질 때 arbitrage가 약한 asset을 pool에 집중시켜 낮은 평시 slippage와 별개로 LP inventory loss를 만드는 위험입니다.",
+      "한 자산의 외부 가치가 떨어지거나 상환이 막히면 가격 차이로 그 자산이 풀에 쏠릴 수 있다. 평소 교환 가격의 변화가 작아도 LP가 보유한 자산에서는 손실이 날 수 있다.",
     canonicalHref: "/cs/blockchain/curve-stable#amplification-risk",
   },
   "rwa-legal-claim-asset-linkage": {
@@ -20848,7 +20848,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "RWA legal claim · asset linkage",
     definition:
-      "Token holder가 issuer·vehicle·reference asset에 대해 갖는 cash-flow·redemption·insolvency rights와 authoritative ownership record를 onchain balance와 구분해 연결하는 경계입니다.",
+      "토큰 보유자가 발행자나 투자 기구, 기초자산과 관련해 갖는 수익과 상환에 대한 권리, 지급 불능 때의 권리를 살핀다. 법적 소유자를 정하는 기록과 체인 잔액을 구분해 연결한다.",
     canonicalHref: "/cs/blockchain/rwa-composition#overview",
   },
   "rwa-issuer-custodian-servicer-map": {
@@ -20857,7 +20857,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "RWA issuer · custodian · servicer map",
     definition:
-      "Issuer/SPV, asset custodian, servicer, administrator, transfer agent와 smart contract가 각각 보유·평가·cash collection·registry·token control 중 무엇을 책임지는지 나타낸 기능 지도입니다.",
+      "발행자와 특수목적기구(SPV), 수탁자와 자산 관리 업체, 사무관리사와 명의개서 기관, 스마트 계약이 자산 보관과 평가, 대금 회수, 등록과 토큰 관리를 어떻게 나누는지 살핀다.",
     canonicalHref: "/cs/blockchain/rwa-composition#source",
   },
   "rwa-valuation-cashflow-cutoff": {
@@ -20866,7 +20866,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "RWA valuation · cash-flow cutoff",
     definition:
-      "Asset value·liability·eligible supply·coupon/redemption cash와 authoritative register를 같은 시각·통화·policy generation에서 reconcile하는 기준입니다.",
+      "자산 가치와 부채, 평가 대상 지분 수와 이자·상환 대금, 권리의 근거가 되는 등록부를 같은 시각과 통화, 같은 버전의 정책에 맞춰 대조한다.",
     canonicalHref: "/cs/blockchain/rwa-composition#claim-asset-map",
   },
   "rwa-transfer-eligibility-enforcement": {
@@ -20875,7 +20875,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "RWA transfer-eligibility enforcement",
     definition:
-      "Jurisdiction·investor eligibility·allowlist와 legal register update를 mint/transfer/burn 앞에서 검사하고 mismatch를 조사 queue로 보내는 통제 경계입니다.",
+      "토큰을 발행하거나 이전 또는 소각하기 전에 관할과 투자자 자격, 허용 목록과 법적 등록부의 갱신을 확인한다. 서로 맞지 않는 건은 따로 모아 조사한다.",
     canonicalHref: "/cs/blockchain/rwa-composition#token-cashflow-control",
   },
   "rwa-onchain-composability-risk": {
@@ -20884,7 +20884,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "RWA onchain composability risk",
     definition:
-      "Stale NAV·redemption gate·thin liquidity·legal-record mismatch가 oracle·haircut·liquidation을 통해 다른 DeFi positions에 전파되는 결합 위험입니다.",
+      "오래된 NAV와 환매 제한, 부족한 유동성, 법적 기록의 불일치가 오라클 가격과 담보 할인율, 청산을 거쳐 다른 탈중앙 금융 거래에도 영향을 줄 수 있다.",
     canonicalHref: "/cs/blockchain/rwa-composition#permissioned-market-stack",
   },
   "rwa-composition-release-gate": {
@@ -20893,7 +20893,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "RWA composition release gate",
     definition:
-      "Legal opinion·asset/custody ledger·token supply·cash queue와 DeFi oracle를 같은 cutoff에서 대조하고 mismatch·insolvency·reorg fixtures로 integration을 채택하는 절차입니다.",
+      "법률 검토와 자산·수탁 장부, 토큰 공급량과 지급 대기 내역, 탈중앙 금융의 오라클을 같은 시점에 맞춰 비교한다. 기록 불일치와 지급 불능, 체인 재구성을 가정해 연동 여부를 정한다.",
     canonicalHref: "/cs/blockchain/rwa-composition#rwa-release",
   },
   "berachain-consensus-emission-boundary": {
@@ -21001,7 +21001,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "EVM 256-bit stack-machine step",
     definition:
-      "Program counter의 opcode가 256-bit stack words, frame-local memory와 remaining gas를 읽어 다음 machine state를 결정하는 EVM의 최소 실행 전이입니다.",
+      "명령 위치에서 읽은 명령이 스택의 256비트 값과 호출별 메모리, 남은 가스를 바탕으로 다음 실행 상태를 정한다. EVM이 한 단계에서 하는 일이다.",
     canonicalHref: "/cs/blockchain/evm-fundamentals#machine-step",
   },
   "evm-execution-environment-tuple": {
@@ -21010,7 +21010,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "EVM execution environment tuple",
     definition:
-      "현재 address·origin·caller·value·input·code·block context·call depth·write permission을 묶어 같은 bytecode의 의미를 고정하는 frame 입력입니다.",
+      "현재 주소, 최초 송신자, 직접 호출자, 전달 금액, 입력, 코드, 블록 정보, 호출 깊이와 쓰기 허용 여부가 한 호출에서 같은 바이트 코드의 의미를 정한다.",
     canonicalHref: "/cs/blockchain/evm-fundamentals#machine-step",
   },
   "evm-gas-before-effect-accounting": {
@@ -21019,7 +21019,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "EVM gas-before-effect accounting",
     definition:
-      "Opcode의 base·dynamic·memory 비용을 먼저 판정하고 예산이 모자라면 partial mutation 없이 exceptional halt하여 execution resource를 제한하는 규칙입니다.",
+      "명령의 기본 비용과 실행 조건에 따른 비용, 메모리 비용을 확인한다. 가스가 모자라면 예외로 끝내고 일부 변경만 남지 않도록 해 실행 자원 사용을 제한한다.",
     canonicalHref: "/cs/blockchain/evm-fundamentals#gas-state",
   },
   "evm-journaled-state-revert-boundary": {
@@ -21028,7 +21028,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "EVM journaled-state revert boundary",
     definition:
-      "Frame별 state/substate 변경을 checkpoint 뒤 기록해 success면 parent에 반영하고 REVERT·exception이면 해당 frame 변경을 취소하는 rollback 경계입니다.",
+      "호출 시작점을 정하고 그 뒤의 상태 변화와 부수적인 변경을 기록한다. 성공하면 상위 호출에 반영하고 REVERT나 예외로 끝나면 해당 호출의 변경을 취소한다.",
     canonicalHref: "/cs/blockchain/evm-fundamentals#release",
   },
   "evm-memory-expansion-quadratic-cost": {
@@ -21037,7 +21037,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "EVM memory expansion cost",
     definition:
-      "Frame에서 접근한 최고 memory word에 따라 선형·quadratic 누적 비용을 계산하고 이전 active memory 비용과의 차액을 부과하는 resource 규칙입니다.",
+      "한 호출이 사용한 가장 높은 메모리 묶음까지 선형 항과 이차항을 더해 누적 비용을 계산한다. 이미 낸 비용을 뺀 차액만 이번에 부과한다.",
     canonicalHref: "/cs/blockchain/evm-advanced#memory-create",
   },
   "evm-create-initcode-address-boundary": {
@@ -21046,7 +21046,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "EVM CREATE init-code · address boundary",
     definition:
-      "CREATE 계열이 candidate address를 계산하고 child frame에서 init code를 실행한 뒤 정상 return bytes만 runtime code로 저장하며 collision·halt 시 생성을 취소하는 경계입니다.",
+      "CREATE 계열 명령은 후보 주소를 계산하고 하위 프레임에서 설치 코드를 실행한다. 정상 반환한 바이트만 실행 코드로 저장한다. 주소가 충돌하거나 설치에 실패하면 생성을 취소한다.",
     canonicalHref: "/cs/blockchain/evm-advanced#memory-create",
   },
   "evm-call-context-authority-matrix": {
@@ -21055,7 +21055,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "EVM call-context authority matrix",
     definition:
-      "CALL·DELEGATECALL·STATICCALL마다 code owner, storage owner, sender, value와 state-write permission이 어떻게 바뀌는지 나타내는 권한표입니다.",
+      "CALL, DELEGATECALL, STATICCALL이 코드와 저장소의 주인, 호출자와 금액, 상태 쓰기 권한을 어떻게 정하는지 비교하는 표다.",
     canonicalHref: "/cs/blockchain/evm-advanced#call-context",
   },
   "evm-nested-frame-halt-revert-boundary": {
@@ -21064,7 +21064,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "EVM nested-frame halt · revert boundary",
     definition:
-      "Child success bit·return data·gas와 journal outcome을 parent에 돌려주되 child 실패만으로 outer transaction 전체를 자동 실패시키지 않는 call-frame 종료 경계입니다.",
+      "하위 호출이 끝나면 성공 표시와 반환 데이터, 남은 가스와 변경 처리 결과를 상위 호출에 돌려준다. 하위 호출 하나가 실패해도 바깥 거래는 계속될 수 있다.",
     canonicalHref: "/cs/blockchain/evm-advanced#release",
   },
   "eip2124-forkhash-crc32-accumulator": {
@@ -21073,7 +21073,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "EIP-2124 FORK_HASH CRC32 accumulator",
     definition:
-      "Genesis hash에서 시작해 local head가 이미 지난 distinct fork block numbers의 uint64 big-endian bytes를 ascending order로 IEEE CRC32 누산해 4-byte lineage checksum을 만드는 방법입니다.",
+      "첫 블록의 해시로 IEEE CRC32 계산을 시작한다. 내 최신 블록까지의 포크 번호를 오름차순으로 한 번씩 uint64 빅 엔디언으로 넣어 이력의 4바이트 검사값을 구한다.",
     canonicalHref: "/cs/blockchain/fork-id#forkhash",
   },
   "eip2124-forknext-head-context": {
@@ -21082,7 +21082,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "EIP-2124 FORK_NEXT · local-head context",
     definition:
-      "아직 지나지 않은 가장 가까운 fork block 또는 0을 알리고 local head와 비교해 같은 past hash를 가진 stale schedule을 판정하는 context입니다.",
+      "가장 가까운 다음 포크의 블록 번호를 알린다. 더 없으면 0을 쓴다. 과거의 검사값이 같으면 이 번호와 내 최신 높이를 대조해 이미 지났어야 할 변경이 남았는지 가린다.",
     canonicalHref: "/cs/blockchain/fork-id#forkhash",
   },
   "eip2124-local-remote-validation-matrix": {
@@ -21091,7 +21091,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "EIP-2124 local · remote validation matrix",
     definition:
-      "Same hash, remote past subset, remote known-future superset와 incompatible case를 local head·schedule로 교차 검증해 sync 가능성을 판단하는 handshake algorithm입니다.",
+      "연결을 맺을 때 내 최신 높이와 일정으로 상대의 이력을 확인한다. 양쪽이 같은 경우, 상대가 뒤처진 경우, 내가 아는 미래의 변경까지 상대가 반영한 경우, 서로 맞지 않는 경우로 나눠 동기화 가능성을 판단한다.",
     canonicalHref: "/cs/blockchain/fork-id#validation",
   },
   "eip2124-handshake-release-gate": {
@@ -21100,7 +21100,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Fork ID handshake release gate",
     definition:
-      "Fork 직전·경계·직후와 encoding·unknown fork·stale next·timestamp profile fixtures에서 decision reason parity를 검사해 implementation revision을 채택하는 절차입니다.",
+      "포크 직전과 경계, 직후를 시험한다. 인코딩과 모르는 포크, 시점이 지난 다음 번호, 시간 기준 설정에 대한 판정 근거를 두 구현에서 대조해 새 버전 채택 여부를 정한다.",
     canonicalHref: "/cs/blockchain/fork-id#release",
   },
   "ethereum-el-cl-engine-authority-boundary": {
@@ -21109,7 +21109,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "실행과 합의의 책임 경계",
     definition:
-      "실행 클라이언트가 거래 결과를 검증하고, 합의 클라이언트가 네트워크가 따를 기록을 선택하도록 책임을 나누는 구조입니다. 두 프로그램은 Engine API로 판단 결과를 주고받습니다.",
+      "실행 클라이언트가 거래 결과를 검증하고 합의 클라이언트가 따를 기록을 고른다. 두 프로그램은 Engine API로 각자의 판단을 주고받는다.",
     canonicalHref: "/cs/blockchain/node-architecture#overview",
   },
   "ethereum-engine-payload-status-lifecycle": {
@@ -21118,7 +21118,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Engine API의 후보 상태 변화",
     definition:
-      "새 후보의 검증, 현재 기록 갱신, 후보 제작 요청을 연결하고 VALID·INVALID·SYNCING·ACCEPTED처럼 서로 다른 처리 상태를 보존하는 흐름입니다.",
+      "새 후보 검증과 현재 기록 갱신, 후보 제작 요청을 연결한다. VALID, INVALID, SYNCING, ACCEPTED를 구분해 처리 상태를 남긴다.",
     canonicalHref: "/cs/blockchain/node-architecture#payload-state",
   },
   "ethereum-execution-node-canonical-state-boundary": {
@@ -21127,7 +21127,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "실행 결과와 현재 기록의 경계",
     definition:
-      "계산을 통과한 후보와 합의 클라이언트가 고른 현재·안전·최종 확정 지점, 실행 클라이언트가 저장한 상태를 서로 다른 완료 상태로 유지하는 경계입니다.",
+      "계산을 통과한 후보와 합의 클라이언트가 정한 현재·안전·최종 확정 지점, 실행 클라이언트가 저장한 상태를 따로 기록한다.",
     canonicalHref: "/cs/blockchain/node-architecture#payload-state",
   },
   "ethereum-node-engine-reorg-release-gate": {
@@ -21136,7 +21136,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "가지 변경과 복구 검증",
     definition:
-      "두 클라이언트의 버전·시작 블록·업그레이드 일정·Engine API 규격·인증 설정을 고정하고, 재시작이나 가지 변경 뒤에도 상태와 응답이 같은지 확인하는 절차입니다.",
+      "두 클라이언트의 버전과 시작 블록, 규칙 변경 일정과 Engine API 규격, 인증 설정을 기록한다. 다시 시작하거나 가지를 바꾼 뒤에도 상태와 응답이 일치하는지 확인한다.",
     canonicalHref: "/cs/blockchain/node-architecture#release",
   },
   "filecoin-actor-record-head-indirection": {
@@ -22066,12 +22066,12 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
   "cute-layout-atom-algebra": { id: "cute-layout-atom-algebra", kind: "concept", domain: "computer-science", label: "CuTe layout · atom algebra", aliases: ["CuTe", "TiledMMA", "TiledCopy"], definition: "모양과 보폭으로 좌표를 위치에 대응시킨다. 복사와 행렬 곱셈 누산의 기본 연산을 스레드와 값의 배치에 따라 타일로 묶어 데이터 이동과 계산을 표현한다.", canonicalHref: "/cs/gpu/cuda-kernel-fusion#kernel-stack" },
   "triton-block-programming-model": { id: "triton-block-programming-model", kind: "method", domain: "computer-science", label: "Triton blocked-program model", aliases: ["Triton", "Blocked programming model"], definition: "GPU 커널을 작성하는 전용 언어다. 프로그램 인스턴스 하나가 다차원 값 블록을 맡고 컴파일러가 블록의 데이터 흐름을 보고 실행 순서와 장치 명령을 정한다.", canonicalHref: "/cs/gpu/cuda-kernel-fusion#kernel-stack" },
   "gpu-kernel-abstraction-release-gate": { id: "gpu-kernel-abstraction-release-gate", kind: "method", domain: "computer-science", label: "GPU kernel-abstraction release gate", aliases: ["CUDA vs Triton trade-off", "Performance portability gate"], definition: "기준 결과와 대조한 뒤 GPU와 자료형, 입력 모양별로 생성된 코드와 사용 자원, 전송량, 커널과 전체 실행 시간, 미지원 조건의 대체 경로를 비교해 라이브러리와 전용 언어, 직접 짠 CUDA 중에서 고른다.", canonicalHref: "/cs/gpu/cuda-kernel-fusion#release-gate" },
-  "cfd-conservation-law-system": { id: "cfd-conservation-law-system", kind: "concept", domain: "physics", label: "CFD conservation-law system", aliases: ["Computational Fluid Dynamics", "Navier–Stokes conservation system"], definition: "Control volume에 저장된 질량·운동량·에너지의 변화가 경계 flux와 volume source로 모두 설명되어야 한다는 연속체 보존식 체계입니다.", canonicalHref: "/cs/gpu/cfd-finite-volume-gpu#conservation" },
-  "finite-volume-cell-balance": { id: "finite-volume-cell-balance", kind: "method", domain: "physics", label: "Finite-volume cell balance", aliases: ["Finite Volume Method", "FVM"], definition: "보존식을 각 cell에 적분하고 shared face numerical flux를 두 이웃 residual에 반대 부호로 기록해 내부 교환이 상쇄되도록 하는 이산화 방법입니다.", canonicalHref: "/cs/gpu/cfd-finite-volume-gpu#finite-volume" },
-  "cfl-stability-budget": { id: "cfl-stability-budget", kind: "metric", domain: "physics", label: "CFL stability budget", aliases: ["Courant number", "CFL condition"], definition: "한 explicit step에서 local 파동이 cell 길이의 몇 배를 이동하는지 계산해 scheme·mesh별 허용 time step을 관리하는 무차원 예산입니다.", canonicalHref: "/cs/gpu/cfd-finite-volume-gpu#time-step" },
-  "cfd-stencil-neighborhood": { id: "cfd-stencil-neighborhood", kind: "concept", domain: "computer-science", label: "CFD stencil neighborhood", aliases: ["Stencil computation"], definition: "한 cell update가 자기 상태와 face를 공유하는 이웃 상태를 읽는 local dependency이며 mesh topology와 discretization order가 gather pattern을 정합니다.", canonicalHref: "/cs/gpu/cfd-finite-volume-gpu#gpu-mapping" },
-  "cfd-gpu-memory-mapping": { id: "cfd-gpu-memory-mapping", kind: "method", domain: "computer-science", label: "CFD GPU memory mapping", aliases: ["GPU-accelerated CFD"], definition: "Cell field·face connectivity·halo·linear solver를 HBM, indirect gather, network, global synchronization의 서로 다른 실행 경로에 배치하고 전체 time-to-solution으로 최적화를 평가하는 방법입니다.", canonicalHref: "/cs/gpu/cfd-finite-volume-gpu#gpu-mapping" },
-  "cfd-verification-validation-gate": { id: "cfd-verification-validation-gate", kind: "method", domain: "physics", label: "CFD verification · validation gate", aliases: ["CFD V&V"], definition: "이산식 구현, mesh·time-step 불확실성, 물리 model의 실험 일치, 같은 정답 조건의 GPU 성능을 차례로 통과시키는 release 절차입니다.", canonicalHref: "/cs/gpu/cfd-finite-volume-gpu#verification" },
+  "cfd-conservation-law-system": { id: "cfd-conservation-law-system", kind: "concept", domain: "physics", label: "CFD conservation-law system", aliases: ["Computational Fluid Dynamics", "Navier–Stokes conservation system"], definition: "연속체의 한 영역에 든 질량, 운동량, 에너지의 변화를 경계를 지나는 양과 안에서 생긴 양으로 설명하는 보존식이다.", canonicalHref: "/cs/gpu/cfd-finite-volume-gpu#conservation" },
+  "finite-volume-cell-balance": { id: "finite-volume-cell-balance", kind: "method", domain: "physics", label: "Finite-volume cell balance", aliases: ["Finite Volume Method", "FVM"], definition: "각 셀에서 보존식을 적분하고 공유 면의 플럭스를 두 잔차에 반대 부호로 기록해 내부 이동량이 서로 지워지게 하는 이산화 방법이다.", canonicalHref: "/cs/gpu/cfd-finite-volume-gpu#finite-volume" },
+  "cfl-stability-budget": { id: "cfl-stability-budget", kind: "metric", domain: "physics", label: "CFL stability budget", aliases: ["Courant number", "CFL condition"], definition: "명시적으로 계산할 때 한 단계에 파동이 셀 길이의 몇 배를 가는지 나타내는 무차원 수다. 계산법과 격자마다 시간 간격을 정하는 데 쓴다.", canonicalHref: "/cs/gpu/cfd-finite-volume-gpu#time-step" },
+  "cfd-stencil-neighborhood": { id: "cfd-stencil-neighborhood", kind: "concept", domain: "computer-science", label: "CFD stencil neighborhood", aliases: ["Stencil computation"], definition: "한 셀의 상태를 바꾸려면 자신과 이웃 셀의 상태가 필요하다. 격자의 연결 구조와 이산화 차수에 따라 값을 모으는 순서가 달라진다.", canonicalHref: "/cs/gpu/cfd-finite-volume-gpu#gpu-mapping" },
+  "cfd-gpu-memory-mapping": { id: "cfd-gpu-memory-mapping", kind: "method", domain: "computer-science", label: "CFD GPU memory mapping", aliases: ["GPU-accelerated CFD"], definition: "셀의 물리량과 면의 연결 정보, 경곗값, 선형계 풀이를 HBM 접근과 간접 읽기, 장치 간 통신, 전체 동기화에 대응시킨다. 개선 효과는 전체를 푸는 시간으로 판단한다.", canonicalHref: "/cs/gpu/cfd-finite-volume-gpu#gpu-mapping" },
+  "cfd-verification-validation-gate": { id: "cfd-verification-validation-gate", kind: "method", domain: "physics", label: "CFD verification · validation gate", aliases: ["CFD V&V"], definition: "이산식 구현, 격자와 시간 간격에 따른 불확실성, 물리 모형과 실험의 일치를 확인한 뒤 같은 답을 내는 GPU 성능을 비교하는 채택 절차다.", canonicalHref: "/cs/gpu/cfd-finite-volume-gpu#verification" },
   "attention-materialization": {
     id: "attention-materialization",
     kind: "concept",
@@ -23021,7 +23021,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Triton program instance · program id · BLOCK_SIZE",
     aliases: ["Kernel DSL", "Program Instance", "Program ID", "Triton Block Size", "tl.program_id", "BLOCK_SIZE"],
     definition:
-      "Python 문법의 kernel DSL 인 Triton 에서 launch grid 크기만큼 생기는 실행 단위(program instance)가 tl.program_id 로 받은 번호 pid 와 tl.constexpr 인 BLOCK_SIZE 로 자기가 맡을 원소 범위 pid·BLOCK_SIZE + arange 를 계산하며, 그 아래 thread index 는 프로그래머에게 보이지 않는 구조입니다.",
+      "트라이튼에서는 실행 격자의 크기만큼 인스턴스가 생긴다. tl.program_id로 받은 번호 pid에 컴파일할 때 정한 BLOCK_SIZE를 곱하고 arange를 더해 한 묶음의 위치를 구한다. 내부 스레드 번호는 직접 다루지 않는다.",
     canonicalHref: "/cs/gpu/triton-kernel-programming-and-compiler#block-program",
   },
   "triton-masked-block-memory-access": {
@@ -23031,7 +23031,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Triton masked block load · store",
     aliases: ["tl.load", "tl.store", "Masked Load/Store", "Masked Load", "Masked Store"],
     definition:
-      "tl.load(ptr + offsets, mask, other) 와 tl.store(ptr + offsets, value, mask) 가 block 모양의 boolean mask 를 인자로 받아 mask 가 거짓인 lane 을 읽지 않고 other 로 채우거나 쓰지 않음으로써, 배열 경계·K 꼬리·causal 조건 같은 경계 처리를 분기 대신 데이터로 표현하는 Triton 의 메모리 접근 방식입니다.",
+      "tl.load와 tl.store는 블록 모양의 마스크를 받는다. 거짓인 자리는 읽지 않고 other를 채우거나 쓰기를 건너뛴다. 배열 끝과 행렬의 K축 끝, 인과적 어텐션의 경계를 이렇게 지정한다.",
     canonicalHref: "/cs/gpu/triton-kernel-programming-and-compiler#block-program",
   },
   "triton-launch-meta-parameters": {
@@ -23041,7 +23041,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Triton launch meta-parameters · num_warps · num_stages",
     aliases: ["num_warps", "num_stages", "Launch Meta-Parameters"],
     definition:
-      "Kernel 본문이 아니라 launch 나 triton.Config 에서 주어지는 값으로, num_warps 는 program instance 하나를 실행할 warp 수(thread 수 32·num_warps)를, num_stages 는 반복 load 를 몇 단계 앞서 발행하고 shared memory buffer 를 몇 벌 잡을지(software pipelining 깊이)를 정해 register·shared memory 배치를 바꾸는 parameter 입니다.",
+      "실행할 때나 triton.Config에서 num_warps로 워프 수를 정한다. 엔비디아의 예에서는 스레드 수가 그 32배다. num_stages는 읽기를 앞당기고 공유 메모리에 여러 칸을 둘 파이프라인 깊이를 정한다. 두 설정에 따라 레지스터와 공유 메모리 사용량이 달라진다.",
     canonicalHref: "/cs/gpu/triton-kernel-programming-and-compiler#launch-and-autotune",
   },
   "triton-autotune-search-space": {
@@ -23051,7 +23051,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Triton autotune · kernel variant search space",
     aliases: ["Triton Autotune", "Autotuning Search Space", "Kernel Variant", "triton.autotune", "triton.Config"],
     definition:
-      "@triton.autotune(configs, key) 가 constexpr 값과 num_warps·num_stages 의 묶음(triton.Config, 곧 kernel variant 하나) 목록을 search space 로 받아, key 인자의 값 조합이 처음 나타날 때 모든 config 를 컴파일·벤치마크해 가장 빠른 것을 그 key 에 기억하고 이후 호출에 재사용하는 실측 기반 선택 절차입니다.",
+      "@triton.autotune은 컴파일할 때 쓸 상수와 워프 수, 단계 수를 묶은 설정 목록을 받는다. 새 키 조합이 오면 남은 후보에 필요한 코드를 만들고 시간을 재 가장 빠른 설정을 기억한다. 같은 키에는 이를 다시 쓴다.",
     canonicalHref: "/cs/gpu/triton-kernel-programming-and-compiler#launch-and-autotune",
   },
   "triton-jit-specialization": {
@@ -23061,7 +23061,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Triton JIT specialization · cache key",
     aliases: ["Triton JIT", "Kernel Specialization", "Shape Specialization", "Compile-Time Constant", "tl.constexpr", "triton.jit", "do_not_specialize"],
     definition:
-      "@triton.jit 함수가 첫 호출 시점에 인자의 type signature, tl.constexpr 값(compile-time constant), 정수의 16 배수·1 여부와 pointer 정렬 성질(shape specialization), launch option 으로 cache key 를 만들어 key 마다 별도 variant 를 컴파일하고 같은 key 는 재사용하며, do_not_specialize 로 성질 층을 뺄 수 있는 runtime 컴파일 규칙입니다.",
+      "@triton.jit은 첫 호출 때 인수 자료형과 상수, 실행 인수의 속성, 설정으로 키를 만들어 코드를 찾는다. 값이 1인지, 16의 배수인지, 주소가 정렬됐는지 같은 조건은 버전과 백엔드에 따라 다르다. do_not_specialize로 값에 따른 구분을 끌 수 있다.",
     canonicalHref: "/cs/gpu/triton-kernel-programming-and-compiler#jit-specialization",
   },
   "triton-compiler-pipeline": {
@@ -23071,7 +23071,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Triton compiler pipeline · MLIR lowering",
     aliases: ["Triton IR", "MLIR", "TritonGPU IR", "Schedule Abstraction", "ttir", "ttgir"],
     definition:
-      "MLIR dialect 로 정의된 Triton IR(hardware 무관 block dataflow)을 layout attribute 가 붙는 TritonGPU IR 로 낮추며 coalesce·accelerate-matmul·pipeline(num_stages)·warp-specialize pass 가 warp·thread 배치와 순서(schedule)를 대신 정한 뒤 LLVM IR → PTX → cubin 으로 내려가는 compiler 구조로, Halide·TVM 식의 명시적 schedule 을 언어에서 없앤 schedule abstraction 의 구현입니다.",
+      "트라이튼은 MLIR의 방언으로 블록 연산을 나타내고 ttgir에서 배치 정보를 붙인다. coalesce와 accelerate-matmul, pipeline과 지원하는 장치의 warp-specialize가 배치와 순서를 정한다. 이후 LLVM IR과 PTX, cubin을 만든다. Halide나 TVM처럼 순서를 따로 적지 않아도 된다.",
     canonicalHref: "/cs/gpu/triton-kernel-programming-and-compiler#compiler-pipeline",
   },
   "triton-automatic-vectorization-coalescing": {
@@ -23081,7 +23081,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Triton automatic vectorization · coalescing",
     aliases: ["Automatic Vectorization", "Triton coalesce pass"],
     definition:
-      "TritonGPU IR 의 coalesce pass 가 연속 offset 의 load 에 맞춰 한 thread 에 연속 원소 여러 개를 배정하는 layout 을 고르고, pointer 정렬과 16 배수 specialization 이 보장될 때 LLVM lowering 이 그 원소들의 load 를 128-bit 명령 하나로 합치는 자동 최적화로, offset 이 stride 로 띄엄띄엄이면 조용히 사라집니다.",
+      "coalesce가 스레드 한 곳에 연속한 값을 배정하고 정렬과 길이의 조건이 맞으면 LLVM IR로 바꿀 때 여러 읽기를 128비트 명령 하나로 합칠 수 있다. 보폭이 크면 코드가 컴파일돼도 벡터화가 사라질 수 있다.",
     canonicalHref: "/cs/gpu/triton-kernel-programming-and-compiler#compiler-pipeline",
   },
   "cuda-vs-triton-tradeoff": {
@@ -23091,7 +23091,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "CUDA vs Triton tradeoff axes",
     aliases: ["CUDA vs Triton Tradeoff"],
     definition:
-      "같은 workload(예: fused softmax)에서 CUDA 와 Triton 을 개발 비용(누가 layout·synchronization·경계를 검증하는가), 제어 범위(warp specialization·TMA·mbarrier 에 직접 닿는가 또는 compiler pass 가 인식한 패턴에서만 얻는가), 성능 재현 조건(보고 수치의 GPU·dtype·shape·비교 대상)과 컴파일 시점의 네 축으로 비교하는 판정 틀로, 어느 쪽이 항상 빠르다는 결론을 내지 않습니다.",
+      "같은 소프트맥스에서 누가 배치와 경계를 검증할지, TMA와 mbarrier를 직접 쓰고 워프 역할을 나눌지, 어떤 장치와 자료형, 입력과 구현으로 성능을 비교할지 따진다. 컴파일 시점도 함께 고려한다.",
     canonicalHref: "/cs/gpu/triton-kernel-programming-and-compiler#tradeoff",
   },
   "cutlass-gemm-tile-hierarchy": {
@@ -24571,7 +24571,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Batch-1 megakernel optimization",
     aliases: ["batch-size-1 decode megakernel", "single-request decode megakernel"],
     definition:
-      "Batch 1 decode 처럼 kernel 하나의 일이 수 µs 에서 수십 µs 로 작아 kernel 사이의 launch(H100 stream 약 2.1 µs, CUDA graph 약 1.3 µs)와 마지막 wave 의 tail 이 계산과 같은 크기로 남는 설정에서, forward 전체를 kernel 하나에 넣어 그 경계 비용을 없애는 최적화입니다.",
+      "배치 크기 1의 디코딩에서는 커널당 계산이 수 µs에서 수십 µs에 그친다. H100에서 스트림 호출 약 2.1µs와 그래프 호출 약 1.3µs, 마지막 차례의 대기가 계산만큼 길어질 수 있다. 순전파를 한 커널에 넣어 이 경계 비용을 줄인다.",
     canonicalHref: "/cs/gpu/megakernel-design-tradeoffs#problem",
   },
   "megakernel-global-scheduling": {
@@ -24581,7 +24581,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Megakernel global scheduling",
     aliases: ["Local Optimum vs Global Optimum", "SM-level task graph", "device-side global scheduler", "cross-operator pipelining"],
     definition:
-      "Kernel 경계를 지워 scheduling 단위를 operator 에서 SM 단위 task 로 바꾸고, device 쪽 scheduler 가 forward 전체의 task graph 를 보며 앞 operator 의 tail 에 뒤 operator 의 task 를 채우는 것처럼 경계를 넘는 배치까지 고르는 방법으로, operator 하나만 보고 고른 local optimum 과 대비됩니다.",
+      "연산 하나의 블록만 배치하던 범위를 순전파 전체로 넓힌다. GPU의 스케줄러가 SM 단위의 작업 그래프를 보고 앞 연산이 끝나 가는 동안 빈 SM에 뒤 연산의 준비된 작업을 맡길 수 있다.",
     canonicalHref: "/cs/gpu/megakernel-design-tradeoffs#global-scheduling",
   },
   "intra-kernel-vs-inter-kernel-synchronization": {
@@ -24591,7 +24591,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Intra-kernel vs inter-kernel synchronization",
     aliases: ["Intra-Kernel Synchronization", "Inter-Kernel Synchronization", "event counter", "dependency counter", "task trigger event"],
     definition:
-      "같은 stream 의 kernel 경계가 앞 kernel 의 모든 block 완료와 쓰기 가시성을 공짜로 보장하는 inter-kernel synchronization 과, 경계를 지운 뒤 global memory counter·event 의 atomic 증가와 polling, block 안의 named barrier 로 같은 의존을 kernel 안에서 표현하는 intra-kernel synchronization 을 구분하는 개념으로, 후자는 SM 의 issue slot 을 대기에 씁니다.",
+      "같은 스트림에서 커널 경계는 앞선 모든 블록의 완료와 쓰기의 가시성을 보장한다. 한 커널에 합치면 전역 메모리의 카운터를 원자 연산으로 올리고 값을 확인하거나 블록 안에서 이름 붙인 배리어를 쓴다. 대기 중에는 SM이 명령을 내릴 기회가 줄어든다.",
     canonicalHref: "/cs/gpu/megakernel-design-tradeoffs#task-loop",
   },
   "kernel-resource-lifetime": {
@@ -24601,7 +24601,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Kernel resource lifetime",
     aliases: ["launch-time resource fixation", "register count fixed at launch"],
     definition:
-      "Thread 당 register 수와 block 당 shared memory 가 launch 순간에 정해져 kernel 이 끝날 때까지 바뀌지 않는다는 성질로, megakernel 에서는 그 lifetime 이 forward 전체라서 가장 무거운 task 의 요구가 모든 task 의 예산이 됩니다.",
+      "커널 실행 때 잡은 스레드당 레지스터와 블록당 공유 메모리는 커널이 끝날 때까지 유지된다. 메가커널은 순전파 내내 가장 큰 작업에 맞춰 자원을 잡을 수 있다.",
     canonicalHref: "/cs/gpu/megakernel-design-tradeoffs#resource-sharing",
   },
   "cross-operator-resource-sharing": {
@@ -24611,7 +24611,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Cross-operator resource sharing · register ceiling · shared-memory paging",
     aliases: ["Cross-Operator Resource Sharing", "Cross-Operator Register Pressure", "Cross-Operator Shared-Memory Reuse", "shared memory paging", "register ceiling"],
     definition:
-      "한 kernel 에 들어온 여러 operator 가 register 는 task 별 요구의 최대값(한 task 안에 stage 를 이어 붙이면 합)으로 함께 잡아 가벼운 task 의 occupancy 가 줄고, shared memory 는 page 로 나눠 시간에 따라 빌리고 돌려주며 재사용하는 자원 공유 방식으로, 두 자원의 차이는 register 배정이 컴파일 시점에 code 에 박힌다는 데 있습니다.",
+      "레지스터는 컴파일할 때 배정이 정해져 여러 작업 중 가장 큰 요구량에 맞추면 가벼운 작업의 점유율도 떨어질 수 있다. 한 작업에서 값이 함께 살아 있으면 더해야 한다. 공유 메모리는 페이지를 빌리고 돌려주며 다시 쓴다.",
     canonicalHref: "/cs/gpu/megakernel-design-tradeoffs#resource-sharing",
   },
   "instruction-cache-pressure-control-flow": {
@@ -24621,7 +24621,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Instruction cache pressure · control-flow complexity",
     aliases: ["Instruction Cache Pressure", "Control-Flow Complexity", "I-cache miss", "code footprint", "instruction footprint"],
     definition:
-      "모든 operator 의 code 가 한 kernel 에 들어와 task 가 바뀔 때마다 instruction cache(Volta 측정 scheduler 당 L0 약 12 KiB, SM 당 L1 128 KiB)의 working set 이 바뀌어 miss 가 나고, task 를 고르는 switch·page 분기·counter loop 이 모든 경로에 붙어 컴파일러의 scheduling 이 느슨해지는 megakernel 의 code 쪽 비용입니다.",
+      "작업이 바뀌면 자주 쓰는 명령어가 달라져 캐시에서 밀려날 수 있다. 볼타의 스케줄러당 L0는 약 12KiB, SM당 L1은 128KiB다. 작업 선택과 페이지 분기, 카운터 대기도 매번 실행하므로 컴파일러가 명령을 재배치할 여지가 줄 수 있다.",
     canonicalHref: "/cs/gpu/megakernel-design-tradeoffs#code-footprint",
   },
   "cuda-graph-vs-megakernel": {
@@ -24631,7 +24631,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "CUDA graph vs megakernel",
     aliases: ["graph replay vs megakernel", "launch amortization vs kernel-boundary removal"],
     definition:
-      "CUDA graph 는 launch 열을 capture·replay 해 CPU 쪽 launch 비용만 줄이고 kernel 경계·tail·경계를 넘는 overlap 불가는 남기는 반면, megakernel 은 경계 자체를 지워 launch 를 forward 당 한 번으로 만들되 device 쪽 scheduler·counter 동기화·자원 공유·code 크기 비용을 떠안는다는 비교로, 선택 기준은 kernel 당 일의 크기입니다.",
+      "CUDA 그래프는 호출을 기록해 재생하므로 CPU 부담이 줄지만 의존 관계가 있는 커널의 마지막 블록은 기다려야 한다. 메가커널은 순전파당 한 번만 호출하는 대신 GPU의 스케줄러와 카운터, 자원 공유와 코드에 비용이 든다. 커널당 계산량을 기준으로 비교한다.",
     canonicalHref: "/cs/gpu/megakernel-design-tradeoffs#graph-vs-megakernel",
   },
   "warp-specialization-producer-consumer": {
@@ -24818,7 +24818,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Device-side scheduling · static vs dynamic work assignment",
     aliases: ["Device-Side Scheduling", "Static Work Assignment", "Dynamic Work Assignment", "atomic ticket", "chunked dynamic assignment"],
     definition:
-      "Persistent worker가 다음 task를 고르는 방식입니다. Static strided 배분은 queue atomic이 거의 없는 대신 task-time 편차를 마지막 worker에 남기고, dynamic ticket은 먼저 빈 worker가 다음 task를 받아 균형을 개선하는 대신 task마다 atomic·queue 비용을 냅니다.",
+      "상주 블록이 다음 작업을 고르는 방식이다. 고정 간격으로 주면 대기열의 원자 연산은 줄지만 긴 작업이 한곳에 몰릴 수 있다. 먼저 빈 블록이 번호표를 받으면 일이 고르게 나뉘는 대신 작업마다 비용이 든다.",
     canonicalHref: "/cs/gpu/cuda-persistent-kernels#work-assignment",
   },
   "gpu-work-stealing-load-balancing": {
@@ -24828,7 +24828,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Work stealing · load balancing",
     aliases: ["Work Stealing", "Load Balancing", "per-worker deque", "load-balance ratio"],
     definition:
-      "Worker마다 자기 deque를 두고 자기 일이 비었을 때 다른 worker의 task를 가져오는 방식입니다. 공용 counter contention을 나누는 대신 victim 선택, 빈 queue polling, 마지막 task race와 모든 queue가 비었다는 종료 합의를 새로 부담합니다.",
+      "블록마다 양쪽에서 꺼내는 대기열을 두고 자기 일이 없을 때 다른 곳에서 가져온다. 공용 계수기를 두고 기다리는 일은 줄지만 가져올 곳을 고르고 빈 대기열과 마지막 작업의 중복 여부, 전체 종료를 확인해야 한다.",
     canonicalHref: "/cs/gpu/cuda-persistent-kernels#work-assignment",
   },
   "gpu-data-movement-optimization-overview": {
@@ -24838,7 +24838,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "GPU data-movement optimization · byte와 overlap 두 손잡이",
     aliases: ["Data Movement Optimization"],
     definition:
-      "Global memory·shared memory·register 세 층 사이를 오가는 byte 수를 줄이고, 줄이지 못하는 이동은 계산과 같은 시간에 겹쳐 kernel 시간을 줄이는 두 손잡이(byte, overlap)를 하나로 묶는 관점입니다.",
+      "전역 메모리와 공유 메모리, 레지스터 사이에 오가는 양을 줄인다. 남은 이동은 계산과 겹쳐 커널이 끝날 때까지 걸리는 시간을 줄인다.",
     canonicalHref: "/cs/gpu/gpu-data-movement-optimization#data-movement",
   },
   "shared-memory-staging-transfer": {
@@ -24848,7 +24848,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Shared-memory staging · global-to-shared transfer",
     aliases: ["Shared-Memory Staging", "Global-to-Shared Transfer"],
     definition:
-      "Global memory 조각을 shared memory 에 한 번 내려놓아 threadblock 의 여러 warp 가 다시 읽게 하는 방식으로, HBM 읽기 횟수를 warp 수에서 1로 줄이고 global 의 연속 접근 순서와 계산이 원하는 접근 순서를 shared memory 를 경계로 분리합니다. cp.async 는 thread 마다 명령을 내고 TMA(다차원 tensor copy)는 다차원 box 하나를 명령 하나로 옮깁니다.",
+      "전역 메모리에서 공유 메모리로 타일을 한 번 옮기면 여러 워프가 그 자리에서 읽는다. 워프마다 같은 값을 요청하던 횟수가 한 번으로 줄고, 연속해서 읽는 순서를 계산 순서와 다르게 둘 수 있다. cp.async는 스레드마다 명령을 내고 TMA는 다차원 상자 하나를 명령 한 번으로 옮긴다.",
     canonicalHref: "/cs/gpu/gpu-data-movement-optimization#global-to-shared",
   },
   "shared-to-register-fragment-load": {
@@ -24858,7 +24858,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Shared-to-register fragment load · ldmatrix",
     aliases: ["Shared-to-Register Transfer"],
     definition:
-      "Shared memory에서 register로 tensor core 명령이 쓸 fragment를 올리는 층으로, 병목은 byte가 아니라 명령 수와 bank conflict입니다. ldmatrix.x4는 8×8 fp16 행렬 4개(512 B)를 한 명령으로 올립니다. Hopper wgmma는 B를 shared descriptor에서 읽고 A는 variant에 따라 shared descriptor 또는 register fragment를 사용하므로, SS variant는 A·B의 별도 fragment load를 건너뜁니다.",
+      "텐서 코어에 쓸 조각을 공유 메모리에서 레지스터로 올릴 때는 명령 수와 뱅크 충돌을 살핀다. ldmatrix.x4는 8 × 8 FP16 행렬 네 장인 512바이트를 한 번에 읽는다. 호퍼의 wgmma는 B를 기술자로, A를 기술자나 레지스터로 받는다. 두 입력을 모두 기술자로 지정하면 따로 읽을 필요가 없다.",
     canonicalHref: "/cs/gpu/gpu-data-movement-optimization#shared-to-register",
   },
   "register-to-register-dataflow": {
@@ -24867,7 +24867,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Register-to-register dataflow",
     definition:
-      "층을 내려가지 않고 같은 thread 의 register 안에서 한 연산의 결과를 다음 연산의 입력으로 바로 넘기는 경로로, accumulator 에 bias·activation 을 적용한 뒤 한 번만 store 하는 epilogue 가 대표적인 예입니다.",
+      "같은 스레드가 연산 결과를 레지스터에 남겨 둔 채 다음 연산에 넘긴다. 누산값에 편향과 활성화 함수를 적용하고 한 번만 쓰는 마무리 연산이 한 예다.",
     canonicalHref: "/cs/gpu/gpu-data-movement-optimization#round-trip",
   },
   "global-memory-round-trip-elimination": {
@@ -24877,7 +24877,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Global memory round-trip elimination",
     aliases: ["Global Memory Round Trip", "Memory Traffic Elimination"],
     definition:
-      "한 kernel이 결과를 HBM에 쓰고 다음 kernel이 그것을 다시 읽는 왕복(round trip)을, 중간 결과가 register·shared memory에 있는 동안 다음 연산을 이어 붙여 없애는 방법입니다. M=N=K=4096, bf16 GEMM+bias+GELU를 3 kernel 대신 1 kernel epilogue로 묶으면 출력 traffic이 160 MiB에서 32 MiB로 줄어듭니다.",
+      "중간값이 레지스터나 공유 메모리에 있을 때 다음 연산을 붙이면 한 커널이 HBM에 쓰고 다음 커널이 다시 읽는 일을 줄인다. 세 차원이 4,096인 BF16 행렬 곱셈에 편향과 GELU를 붙이면 출력 전송량이 세 커널의 160MiB에서 32MiB로 준다.",
     canonicalHref: "/cs/gpu/gpu-data-movement-optimization#round-trip",
   },
   "gpu-prefetching-distance": {
@@ -24887,7 +24887,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "GPU prefetching · shared-memory pipeline과 L2 cache hint",
     aliases: ["Prefetching", "Software Prefetching", "Hardware Prefetching"],
     definition:
-      "데이터가 필요해지기 전에 요청을 내 실제 사용 시점의 지연을 앞당기는 기법입니다. Shared-memory software pipeline은 stage ring의 거리(S−1)와 barrier로 도착을 확인합니다. PTX prefetch.global.L2·cp.async.bulk.prefetch.tensor는 program이 발행하는 best-effort cache hint라서 register·shared memory 목적지도, 도착·잔류 보장도 없습니다.",
+      "쓸 값이 필요해지기 전에 요청한다. 공유 메모리 S칸을 돌려 쓰면 S−1개 앞서 요청하고 동기화 지점에서 도착을 확인한다. 프로그램이 내는 PTX의 prefetch.global.L2와 cp.async.bulk.prefetch.tensor는 저장할 레지스터나 공유 메모리 주소가 없는 캐시 힌트다. 도착과 잔류를 보장하지 않는다.",
     canonicalHref: "/cs/gpu/gpu-data-movement-optimization#prefetching",
   },
   "memory-pipeline-overlap-model": {
@@ -24901,7 +24901,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "Compute–Communication Overlap",
     ],
     definition:
-      "한 tile 의 load 와 다른 tile 의 계산, 또 다른 tile 의 store 가 같은 시간에 진행되는 상태로, 겹치지 않으면 kernel 시간이 이동 시간과 계산 시간의 합이고 완전히 겹치면 그중 큰 쪽에 수렴합니다. 같은 원리를 GPU 사이의 통신에 적용한 것이 compute–communication overlap(예: all-reduce 를 다음 layer 계산과 겹침)입니다.",
+      "타일 하나를 읽고 다른 타일을 계산하며 또 다른 타일의 결과를 동시에 쓴다. 차례로 할 때는 각 시간을 더하고 완전히 겹치면 처리 간격이 가장 긴 시간에 가까워진다. GPU 사이에서 값을 모아 합치는 통신을 다음 층의 계산과 겹칠 때도 같은 원리를 쓴다.",
     canonicalHref: "/cs/gpu/gpu-data-movement-optimization#overlap",
   },
   "sampling-strategy-decision": {
@@ -52338,7 +52338,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "gpu-persistent-kernel-work-queue",
     relation: "prerequisite",
     reason:
-      "호스트가 매번 요청하는 방식과 장치에 오래 남아 일하는 작업자의 실행 과정을 비교한다.",
+      "CPU가 매번 커널을 실행하는 방식과 GPU에 남아 있는 블록이 다음 작업을 이어서 맡는 방식을 비교한다.",
   },
   {
     from: "gpu-megakernel-resource-tradeoff",
@@ -52352,7 +52352,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "gpu-persistent-worker-residency-contract",
     relation: "constrains",
     reason:
-      "Long-lived workers가 점유할 register·shared·SM resource와 다른 work progress를 제한합니다.",
+      "오래 머무는 블록에 줄 레지스터와 공유 메모리, SM 자원을 제한해 다른 일에도 여유를 둔다.",
   },
   {
     from: "gpu-register-residency-budget",
@@ -52366,42 +52366,42 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "gpu-persistent-queue-progress-contract",
     relation: "extends",
     reason:
-      "Queue 소비 모델에 ticket·completion·backpressure·fairness 규칙을 추가합니다.",
+      "대기열에서 작업을 꺼내는 과정에 번호표와 완료 상태, 추가 접수 제한과 공평한 배정 규칙을 더한다.",
   },
   {
     from: "gpu-persistent-queue-progress-contract",
     to: "gpu-persistent-shutdown-drain-contract",
     relation: "prerequisite",
     reason:
-      "입력 close 뒤 queue와 in-flight ownership을 drain하는 종료 경계를 제공합니다.",
+      "입력을 닫은 뒤 대기하거나 진행 중인 일을 마쳐야 종료할 수 있다.",
   },
   {
     from: "gpu-persistent-worker-residency-contract",
     to: "gpu-persistent-kernel-release-gate",
     relation: "evaluates",
     reason:
-      "다른 streams·collectives의 progress와 worker utilization을 배포 gate에서 검사합니다.",
+      "도입 전에 다른 스트림과 집단 통신이 계속 진행되는지, 작업 블록은 얼마나 바쁜지 확인한다.",
   },
   {
     from: "gpu-persistent-queue-progress-contract",
     to: "gpu-persistent-kernel-release-gate",
     relation: "evaluates",
     reason:
-      "Task loss·duplicate·tail·overflow behavior를 baseline과 비교합니다.",
+      "누락과 중복, 오래 기다린 작업과 대기열이 넘쳤을 때의 동작을 기존 방식과 비교한다.",
   },
   {
     from: "gpu-persistent-shutdown-drain-contract",
     to: "gpu-persistent-kernel-release-gate",
     relation: "evaluates",
     reason:
-      "Cancel·error·shutdown fixture에서 모든 workers가 종료하는지 검사합니다.",
+      "취소와 오류, 정상 종료의 각 예에서 모든 작업 블록이 끝나는지 시험한다.",
   },
   {
     from: "cuda-kernel-timing-protocol",
     to: "gpu-persistent-kernel-release-gate",
     relation: "evaluates",
     reason:
-      "여러 번 실행을 요청하는 기존 구현과 상주 커널의 전체 측정 구간을 맞춘다.",
+      "여러 번 실행하는 기존 커널과 상주 커널의 전체 시간을 같은 시작점과 끝점에서 잰다.",
   },
   {
     from: "gpu-kernel-fusion-io-boundary",
@@ -52832,399 +52832,399 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "prysm-enr-fork-subnet-admission",
     to: "prysm-peer-candidate-active-lifecycle",
     relation: "produces",
-    reason: "Fresh·compatible·diverse ENR만 dial candidate queue에 공급합니다.",
+    reason: "Fresh·compatible·diverse ENR만 dial candidate queue에 넣는다.",
   },
   {
     from: "prysm-peer-candidate-active-lifecycle",
     to: "prysm-connection-resource-gating",
     relation: "constrains",
     reason:
-      "Candidate·pending·active마다 허용되는 stream과 resource budget이 다릅니다.",
+      "Candidate·pending·active는 허용되는 stream과 resource budget이 서로 다르다.",
   },
   {
     from: "prysm-peer-outcome-score-decay",
     to: "prysm-connection-resource-gating",
     relation: "constrains",
     reason:
-      "감쇠된 outcome score와 hard incompatibility reason을 admission·disconnect에 함께 사용합니다.",
+      "감쇠한 outcome score와 hard incompatibility reason을 admission·disconnect에 함께 쓴다.",
   },
   {
     from: "prysm-peer-candidate-active-lifecycle",
     to: "prysm-peer-failure-reason-feedback",
     relation: "produces",
     reason:
-      "Dial부터 Status까지 각 단계가 typed failure와 cleanup receipt를 만듭니다.",
+      "Dial부터 Status까지 단계마다 typed failure와 cleanup receipt를 남긴다.",
   },
   {
     from: "prysm-peer-failure-reason-feedback",
     to: "prysm-peer-outcome-score-decay",
     relation: "produces",
     reason:
-      "Remote fault만 score·ban evidence로 보내고 local overload는 capacity 신호로 분리합니다.",
+      "Remote fault만 score·ban evidence로 보내고 local overload는 capacity 신호로 분리한다.",
   },
   {
     from: "prysm-connection-resource-gating",
     to: "prysm-p2p-release-gate",
     relation: "evaluates",
     reason:
-      "Slot·stream·byte budget과 close cleanup parity를 adversarial fixture에서 검사합니다.",
+      "Slot·stream·byte budget과 close cleanup parity를 adversarial fixture에서 검사한다.",
   },
   {
     from: "prysm-spec-code-version-receipt",
     to: "prysm-p2p-release-gate",
     relation: "constrains",
     reason:
-      "QUIC/TCP·libp2p·Prysm 동작을 실제 release·config·spec snapshot에 고정합니다.",
+      "QUIC/TCP·libp2p·Prysm의 동작은 실제 release·config·spec snapshot에 고정한다.",
   },
   {
     from: "prysm-peer-candidate-active-lifecycle",
     to: "ethereum-gossip-topic-identity",
     relation: "prerequisite",
     reason:
-      "인증·호환된 active peer에게만 fork별 gossip topic protocol을 엽니다.",
+      "인증·호환된 active peer에게만 fork별 gossip topic protocol을 연다.",
   },
   {
     from: "ethereum-gossip-topic-identity",
     to: "gossip-bounded-ssz-snappy-envelope",
     relation: "constrains",
     reason:
-      "Topic의 fork·message·encoding이 적용할 SSZ schema와 wire decoder를 고릅니다.",
+      "Topic의 fork·message·encoding이 적용할 SSZ schema와 wire decoder를 고른다.",
   },
   {
     from: "ssz-canonical-bounded-decoding",
     to: "gossip-bounded-ssz-snappy-envelope",
     relation: "prerequisite",
     reason:
-      "압축 해제 뒤에도 fork-specific SSZ type과 list limit을 적용해야 합니다.",
+      "압축 해제 뒤에도 fork-specific SSZ type과 list limit을 적용해야 한다.",
   },
   {
     from: "gossip-bounded-ssz-snappy-envelope",
     to: "prysm-gossip-validation-stages",
     relation: "prerequisite",
     reason:
-      "Bounded frame·decompressed bytes·typed object만 signature·stateful 검사로 넘깁니다.",
+      "Bounded frame·decompressed bytes·typed object만 signature·stateful 검사로 넘긴다.",
   },
   {
     from: "prysm-gossip-validation-stages",
     to: "prysm-gossip-decision-semantics",
     relation: "produces",
     reason:
-      "각 validation outcome을 accept·reject·ignore 중 하나와 typed reason으로 바꿉니다.",
+      "각 validation outcome을 accept·reject·ignore 중 하나와 typed reason으로 바꾼다.",
   },
   {
     from: "prysm-gossip-backpressure-isolation",
     to: "prysm-gossip-validation-stages",
     relation: "constrains",
     reason:
-      "Topic·peer·stage별 budget이 비싼 검증의 동시성과 queue를 제한합니다.",
+      "Topic·peer·stage별 budget이 비싼 검증의 동시성과 queue를 제한한다.",
   },
   {
     from: "prysm-gossip-decision-semantics",
     to: "prysm-peer-outcome-score-decay",
     relation: "produces",
     reason:
-      "Peer fault가 확인된 reject만 reputation evidence가 되고 ignore는 별도 이유로 보존됩니다.",
+      "Peer fault가 확인된 reject만 reputation evidence가 되고 ignore는 별도 이유로 보존된다.",
   },
   {
     from: "prysm-gossip-backpressure-isolation",
     to: "prysm-gossip-release-gate",
     relation: "evaluates",
     reason:
-      "Queue saturation에서도 bounded memory와 다른 topic의 진척을 확인합니다.",
+      "Queue saturation에서도 bounded memory와 다른 topic의 진척을 확인한다.",
   },
   {
     from: "prysm-spec-code-version-receipt",
     to: "prysm-gossip-release-gate",
     relation: "constrains",
     reason:
-      "Fork digest·topic schema·Gossipsub/Prysm implementation을 같은 snapshot에 고정합니다.",
+      "Fork digest·topic schema·Gossipsub/Prysm implementation을 같은 snapshot에 고정한다.",
   },
   {
     from: "weak-subjectivity-checkpoint-anchor",
     to: "prysm-checkpoint-origin-pair",
     relation: "constrains",
     reason:
-      "State·block 내부 짝 확인과 별개로 어떤 recent checkpoint를 신뢰할지는 weak-subjectivity anchor가 정합니다.",
+      "State·block 내부 짝 확인과 별개로 어떤 recent checkpoint를 신뢰할지는 weak-subjectivity anchor가 정한다.",
   },
   {
     from: "prysm-checkpoint-origin-pair",
     to: "prysm-sync-two-phase-targets",
     relation: "prerequisite",
     reason:
-      "저장한 origin과 blockchain HeadSlot에서 finalized target·current slot을 차례로 따라갑니다.",
+      "저장한 origin과 blockchain HeadSlot에서 finalized target·current slot을 차례로 따라간다.",
   },
   {
     from: "prysm-peer-candidate-active-lifecycle",
     to: "beacon-blocks-by-range-semantics",
     relation: "prerequisite",
     reason:
-      "Status-compatible active peer에게만 consensus req/resp range를 요청합니다.",
+      "Status-compatible active peer에게만 consensus req/resp range를 요청한다.",
   },
   {
     from: "prysm-sync-two-phase-targets",
     to: "beacon-blocks-by-range-semantics",
     relation: "prerequisite",
     reason:
-      "Finalized target과 current-slot target을 향한 두 phase가 BlocksByRange 요청 구간을 만듭니다.",
+      "Finalized target과 current-slot target을 향한 두 phase가 BlocksByRange 요청 구간을 만든다.",
   },
   {
     from: "beacon-blocks-by-range-semantics",
     to: "prysm-sync-lookahead-fsm-order",
     relation: "constrains",
     reason:
-      "Empty-slot omission과 response slot 범위를 보존하며 lookahead machine을 전진시킵니다.",
+      "Empty-slot omission과 response slot 범위를 보존하며 lookahead machine을 전진시킨다.",
   },
   {
     from: "prysm-sync-lookahead-fsm-order",
     to: "prysm-sync-chain-receiver-ownership",
     relation: "produces",
     reason:
-      "앞 machine 순서로 보낸 fetchedData만 blockchain receiver의 검증·transition 입력이 됩니다.",
+      "앞 machine 순서로 보낸 fetchedData만 blockchain receiver의 검증·transition 입력이 된다.",
   },
   {
     from: "prysm-sync-chain-receiver-ownership",
     to: "prysm-initial-sync-completion-gate",
     relation: "prerequisite",
     reason:
-      "Blockchain receiver가 HeadSlot을 current slot까지 전진시킨 뒤에만 initial sync 완료 신호를 냅니다.",
+      "Blockchain receiver가 HeadSlot을 current slot까지 전진시킨 뒤에만 initial sync 완료 신호를 낸다.",
   },
   {
     from: "prysm-initial-sync-completion-gate",
     to: "prysm-gossip-decision-semantics",
     relation: "constrains",
     reason:
-      "Syncing 중 remote block은 Ignore되고 완료 뒤 regular gossip validation이 열립니다.",
+      "Syncing 중 remote block은 Ignore되고, 완료 뒤에 regular gossip validation이 열린다.",
   },
   {
     from: "prysm-spec-code-version-receipt",
     to: "prysm-sync-lookahead-fsm-order",
     relation: "constrains",
     reason:
-      "Lookahead 수·state machine·receiver 호출은 표시한 Prysm v7.3.1 source snapshot에만 귀속합니다.",
+      "Lookahead 수·state machine·receiver 호출은 표시한 Prysm v7.3.1 source snapshot에만 해당한다.",
   },
   {
     from: "validator-duty-deadline-loop",
     to: "beacon-proposer-duty-identity",
     relation: "prerequisite",
     reason:
-      "Validator slot loop가 제안 duty를 시간 경계 안에서 실행하되 dependent root identity를 함께 확인합니다.",
+      "Validator slot loop가 제안 duty를 정한 시간 안에 실행하되 dependent root identity를 함께 확인한다.",
   },
   {
     from: "beacon-proposer-effective-balance-sampling",
     to: "beacon-proposer-duty-identity",
     relation: "produces",
     reason:
-      "Epoch 처리에서 weighted sampling으로 채운 proposer lookahead를 proposal slot이 index로 조회합니다.",
+      "Epoch 처리에서 weighted sampling으로 채운 proposer lookahead를 proposal slot이 index로 조회한다.",
   },
   {
     from: "beacon-proposer-duty-identity",
     to: "prysm-proposal-owner-handoff",
     relation: "prerequisite",
     reason:
-      "현재 slot의 proposer key를 확인한 validator client만 RANDAO와 block signature를 만듭니다.",
+      "현재 slot의 proposer key를 확인한 validator client만 RANDAO와 block signature를 만든다.",
   },
   {
     from: "ghost-eligible-head-walk",
     to: "prysm-proposal-owner-handoff",
     relation: "prerequisite",
     reason:
-      "Beacon node는 fork choice가 고른 proposer head와 state를 unsigned candidate의 parent로 사용합니다.",
+      "Beacon node는 fork choice가 고른 proposer head와 그 state를 unsigned candidate의 parent로 쓴다.",
   },
   {
     from: "engine-payload-build-id-lifecycle",
     to: "beacon-proposal-body-assembly",
     relation: "prerequisite",
     reason:
-      "Execution payload 경로가 local build 또는 builder bid의 execution data를 candidate body에 공급합니다.",
+      "Execution payload 경로가 local build나 builder bid의 execution data를 candidate body에 공급한다.",
   },
   {
     from: "prysm-proposal-owner-handoff",
     to: "beacon-proposal-body-assembly",
     relation: "produces",
     reason:
-      "Validator request의 slot·RANDAO·graffiti와 beacon node의 parent·pool·payload가 fork-specific body 입력이 됩니다.",
+      "Validator request의 slot·RANDAO·graffiti와 beacon node의 parent·pool·payload가 fork별 body의 입력이 된다.",
   },
   {
     from: "beacon-operation-bounded-sequence",
     to: "beacon-proposal-body-assembly",
     relation: "constrains",
-    reason: "Body 조립은 operation별 fork schema와 list limit을 지켜야 합니다.",
+    reason: "Body를 조립할 때는 operation별 fork schema와 목록 한도를 지켜야 한다.",
   },
   {
     from: "beacon-proposal-body-assembly",
     to: "beacon-block-state-root-postcondition",
     relation: "produces",
     reason:
-      "조립한 candidate block으로 post-state를 계산해 state-root commitment를 채웁니다.",
+      "조립한 후보 블록으로 post-state를 계산해 state-root commitment를 채운다.",
   },
   {
     from: "beacon-block-state-root-postcondition",
     to: "beacon-proposal-sign-publish-commit",
     relation: "prerequisite",
     reason:
-      "완성된 state root까지 포함한 block identity만 proposer가 서명해 공개해야 합니다.",
+      "완성된 state root까지 담은 블록 식별값에만 proposer가 서명해 공개해야 한다.",
   },
   {
     from: "prysm-proposal-owner-handoff",
     to: "prysm-proposal-failure-boundary",
     relation: "constrains",
     reason:
-      "Candidate 요청 전 readiness 오류와 parent·payload 오류는 signature 이전에 proposal을 멈춥니다.",
+      "Candidate를 요청하기 전의 readiness 오류와 parent·payload 오류는 signature를 만들기 전에 proposal을 멈춘다.",
   },
   {
     from: "beacon-proposal-sign-publish-commit",
     to: "prysm-proposal-failure-boundary",
     relation: "constrains",
     reason:
-      "Local slashing gate와 broadcast 오류는 signature 생성 뒤에도 submission·head·finality를 남기지 않을 수 있습니다.",
+      "Local slashing check와 broadcast의 오류는 signature를 만든 뒤에도 submission·head·finality를 남기지 않을 수 있다.",
   },
   {
     from: "validator-duty-deadline-loop",
     to: "attestation-dependent-root-duty",
     relation: "prerequisite",
     reason:
-      "Attester duty도 slot 실행 시 이를 계산한 dependent root와 함께 검증합니다.",
+      "Attester duty도 slot을 실행할 때 그것을 계산한 dependent root와 함께 검증한다.",
   },
   {
     from: "attestation-dependent-root-duty",
     to: "beacon-attestation-data-triple",
     relation: "produces",
     reason:
-      "유효한 slot·committee duty가 head/source/target vote를 만들 관찰 문맥을 정합니다.",
+      "유효한 slot·committee duty가 head/source/target vote를 만들 관찰 상황을 정한다.",
   },
   {
     from: "ghost-eligible-head-walk",
     to: "beacon-attestation-data-triple",
     relation: "prerequisite",
     reason:
-      "Attestation head field는 현재 fork-choice view의 block root를 가리킵니다.",
+      "Attestation의 head field는 현재 fork-choice view의 block root를 가리킨다.",
   },
   {
     from: "casper-ffg-checkpoint-link",
     to: "beacon-attestation-data-triple",
     relation: "prerequisite",
-    reason: "Source와 target은 Casper checkpoint link를 표현합니다.",
+    reason: "Source와 target은 Casper checkpoint link를 나타낸다.",
   },
   {
     from: "validator-slashing-protection-predicates",
     to: "attestation-signing-deadline",
     relation: "constrains",
     reason:
-      "Deadline이 촉박해도 double/surround-vote 검사를 건너뛰거나 재서명할 수 없습니다.",
+      "Deadline이 촉박해도 double/surround-vote 검사를 건너뛰거나 다시 서명할 수 없다.",
   },
   {
     from: "beacon-attestation-data-triple",
     to: "attestation-subnet-routing",
     relation: "produces",
-    reason: "Attestation의 slot·committee identity가 gossip subnet을 정합니다.",
+    reason: "Attestation의 slot·committee identity가 gossip subnet을 정한다.",
   },
   {
     from: "attestation-subnet-routing",
     to: "attestation-aggregator-selection",
     relation: "prerequisite",
     reason:
-      "Aggregator는 자신이 맡은 slot·committee subnet의 단일 votes를 수집합니다.",
+      "Aggregator는 자신이 맡은 slot·committee subnet의 단일 votes를 모은다.",
   },
   {
     from: "attestation-aggregator-selection",
     to: "attestation-bitlist-union",
     relation: "produces",
     reason:
-      "선정된 aggregator가 같은 data의 participant bits와 signatures를 집계합니다.",
+      "선정된 aggregator가 data가 같은 표의 participant bits와 signatures를 집계한다.",
   },
   {
     from: "bls-signature-aggregation",
     to: "attestation-bitlist-union",
     relation: "prerequisite",
     reason:
-      "Bitlist가 가리키는 public keys와 BLS aggregate signature를 함께 검증합니다.",
+      "Bitlist가 가리키는 public keys와 BLS aggregate signature를 함께 검증한다.",
   },
   {
     from: "attestation-bitlist-union",
     to: "attestation-pool-subsumption",
     relation: "produces",
-    reason: "집계 결과의 bit 포함 관계가 pool 후보의 정보 우열을 정합니다.",
+    reason: "집계 결과의 bit 포함 관계가 pool 후보 가운데 어느 쪽의 정보가 더 많은지 정한다.",
   },
   {
     from: "attestation-pool-subsumption",
     to: "prysm-attestation-release-gate",
     relation: "evaluates",
     reason:
-      "Release fixture는 dedupe·aggregation·reorg 결과 parity까지 검사합니다.",
+      "Release fixture는 dedupe·aggregation·reorg 결과가 같은지까지 검사한다.",
   },
   {
     from: "beacon-state-fork-schema",
     to: "sync-committee-period-membership",
     relation: "prerequisite",
     reason:
-      "Current/next sync committee는 fork-specific BeaconState에 commitment됩니다.",
+      "현재와 다음 sync committee는 fork별 BeaconState에 commitment된다.",
   },
   {
     from: "sync-committee-period-membership",
     to: "sync-committee-selection-with-replacement",
     relation: "produces",
-    reason: "Period membership은 weighted sampling이 채운 position 목록입니다.",
+    reason: "Period membership은 weighted sampling이 채운 position 목록이다.",
   },
   {
     from: "bls-signing-root-domain-separation",
     to: "sync-committee-message-domain",
     relation: "prerequisite",
-    reason: "Sync message는 block root를 역할·fork domain에 묶어 서명합니다.",
+    reason: "Sync message는 block root를 역할·fork domain에 묶어 서명한다.",
   },
   {
     from: "sync-committee-selection-with-replacement",
     to: "sync-committee-message-domain",
     relation: "prerequisite",
-    reason: "현재 period의 member position만 sync message 역할을 수행합니다.",
+    reason: "현재 period의 member position만 sync message 역할을 맡는다.",
   },
   {
     from: "sync-committee-message-domain",
     to: "sync-subcommittee-contribution",
     relation: "produces",
     reason:
-      "같은 root의 유효한 member messages가 subnet contribution으로 집계됩니다.",
+      "같은 root의 유효한 member messages가 subnet contribution으로 집계된다.",
   },
   {
     from: "sync-subcommittee-contribution",
     to: "sync-aggregate-participant-binding",
     relation: "produces",
     reason:
-      "Subcommittee-local bits와 signatures를 전체 committee 위치에 결합합니다.",
+      "Subcommittee-local bits와 signatures를 전체 committee 위치에 결합한다.",
   },
   {
     from: "bls-signature-aggregation",
     to: "sync-aggregate-participant-binding",
     relation: "prerequisite",
     reason:
-      "Set position public keys와 aggregate signature의 결합 검증이 필요합니다.",
+      "Set position의 public keys와 aggregate signature를 함께 검증해야 한다.",
   },
   {
     from: "ssz-generalized-index",
     to: "light-client-sync-update-trust-boundary",
     relation: "prerequisite",
     reason:
-      "Committee와 finalized header를 trusted state root에 연결하는 Merkle branch가 필요합니다.",
+      "Committee와 finalized header를 신뢰하는 state root에 이으려면 Merkle branch가 필요하다.",
   },
   {
     from: "sync-aggregate-participant-binding",
     to: "light-client-sync-update-trust-boundary",
     relation: "prerequisite",
     reason:
-      "Light client update는 참여자-bound aggregate signature를 검증합니다.",
+      "Light client update는 참여자에 묶인 aggregate signature를 검증한다.",
   },
   {
     from: "sync-aggregate-participant-binding",
     to: "sync-committee-reward-separation",
     relation: "produces",
     reason:
-      "참여 bit가 participant delta와 proposer inclusion reward의 입력이 됩니다.",
+      "참여 bit는 participant delta와 proposer inclusion reward의 입력이 된다.",
   },
   {
     from: "light-client-sync-update-trust-boundary",
     to: "prysm-sync-committee-release-gate",
     relation: "evaluates",
     reason:
-      "Release fixture는 contribution뿐 아니라 trusted update 채택 결과도 비교합니다.",
+      "Release fixture는 contribution뿐 아니라 trusted update를 채택한 결과도 비교한다.",
   },
   {
     from: "cuda-launch-hierarchy",
@@ -64932,70 +64932,70 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "distributed-timing-model",
     relation: "prerequisite",
     reason:
-      "어떤 event 순서가 execution을 이루는지 알아야 message delay와 process speed에 둔 timing bound를 해석할 수 있습니다.",
+      "실행을 이루는 사건의 순서를 알아야 메시지 지연과 프로세스 속도에 둔 시간 상한을 해석할 수 있다.",
   },
   {
     from: "distributed-process-message-execution",
     to: "distributed-failure-model",
     relation: "prerequisite",
     reason:
-      "Process와 send·receive event의 정상 transition을 먼저 정해야 crash·omission·Byzantine deviation을 구분할 수 있습니다.",
+      "먼저 정상적인 프로세스가 메시지를 주고받을 때 상태가 어떻게 바뀌는지 정한다. 그래야 중단과 누락, 비잔틴 장애를 구별할 수 있다.",
   },
   {
     from: "distributed-timing-model",
     to: "consensus-safety-liveness",
     relation: "constrains",
     reason:
-      "Consensus termination은 message·process timing 조건에 의존하지만 conflicting decision을 막는 safety와는 별도 증명이 필요합니다.",
+      "합의가 끝나는지는 메시지와 프로세스의 시간 조건에 달려 있다. 충돌하는 결정을 막는 안전성과는 따로 증명해야 한다.",
   },
   {
     from: "distributed-failure-model",
     to: "consensus-safety-liveness",
     relation: "constrains",
     reason:
-      "Adversary가 crash만 가능한지 equivocation도 가능한지에 따라 agreement와 termination의 threshold·certificate가 달라집니다.",
+      "장애가 난 쪽이 멈추기만 하는지 상대마다 모순되는 값까지 보낼 수 있는지에 따라 일치와 종료를 위한 문턱과 증거가 달라진다.",
   },
   {
     from: "distributed-timing-model",
     to: "flp-bivalence-impossibility",
     relation: "prerequisite",
     reason:
-      "FLP는 알려진 delay·speed bound가 없는 완전 비동기 execution을 전제로 합니다.",
+      "FLP는 메시지 지연과 처리 속도에 알려진 상한이 없는 완전 비동기 실행을 전제로 한다.",
   },
   {
     from: "consensus-safety-liveness",
     to: "flp-bivalence-impossibility",
     relation: "prerequisite",
     reason:
-      "FLP의 결론은 agreement·validity를 지키는 deterministic protocol이 모든 admissible run의 termination까지 보장하지 못한다는 구분에 달려 있습니다.",
+      "FLP의 결론을 이해하려면 일치와 유효성을 만족하는 결정적 프로토콜이라도 허용된 모든 실행의 종료까지 보장하지는 못한다는 점을 구분해야 한다.",
   },
   {
     from: "distributed-process-message-execution",
     to: "cap-partition-execution-tradeoff",
     relation: "prerequisite",
     reason:
-      "Partition 중 write와 뒤이은 read event의 real-time order를 구성해야 linearizability와 response availability의 충돌을 설명할 수 있습니다.",
+      "분할 중에 쓰기가 끝나고 읽기가 시작된 실제 시간 순서를 정해야 선형화 가능성과 응답 가용성이 충돌하는 이유를 설명할 수 있다.",
   },
   {
     from: "distributed-timing-model",
     to: "partial-synchrony-gst",
     relation: "extends",
     reason:
-      "Partial synchrony는 동기·비동기 timing model 사이에서 bound 값 또는 bound 성립 시점이 unknown인 경우를 구체화합니다.",
+      "부분 동기에서는 동기와 비동기 사이에서 상한의 값을 모르는 경우와 상한이 성립하기 시작할 때를 모르는 경우를 구분한다.",
   },
   {
     from: "flp-bivalence-impossibility",
     to: "consensus-assumption-escape-hatch",
     relation: "constrains",
     reason:
-      "불가능성 결과의 전제를 바꾸지 않은 채 universal deterministic termination을 주장하지 못하도록 추가 가정을 명시하게 합니다.",
+      "불가능성 정리의 전제를 그대로 둔 채 결정적 프로토콜이 언제나 종료한다고 주장할 수는 없다. 더한 가정을 명시해야 한다.",
   },
   {
     from: "partial-synchrony-gst",
     to: "consensus-assumption-escape-hatch",
     relation: "extends",
     reason:
-      "Partial synchrony는 GST 이후 timeout이 실제 delay를 덮는 round에서 deterministic progress를 얻는 대표 escape hatch입니다.",
+      "부분 동기는 결정적 프로토콜의 진행을 뒷받침하는 대표적인 추가 가정이다. GST 뒤 대기 시간이 실제 지연을 넘는 라운드에서 진행할 수 있다.",
   },
   {
     from: "agent-replay-idempotency",
@@ -65296,70 +65296,70 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "total-order-broadcast-contract",
     relation: "extends",
     reason:
-      "서로 다른 network arrival order 위에 correct process가 공유하는 protocol delivery order를 추가합니다.",
+      "네트워크에 메시지가 도착한 순서가 서로 달라도 정상 프로세스가 공유하는 전달 순서를 프로토콜에서 따로 정한다.",
   },
   {
     from: "total-order-broadcast-contract",
     to: "smr-deterministic-transition",
     relation: "prerequisite",
     reason:
-      "모든 replica가 같은 command prefix를 같은 순서로 deliver해야 deterministic transition이 같은 state를 만듭니다.",
+      "모든 복제본이 같은 명령을 앞에서부터 같은 차례로 전달해야 결정적 상태 전이로 같은 상태를 만든다.",
   },
   {
     from: "consensus-safety-liveness",
     to: "total-order-broadcast-contract",
     relation: "constrains",
     reason:
-      "Agreement·order·integrity의 safety와 correct broadcast의 conditional validity를 별도 성질로 해석합니다.",
+      "일치와 순서, 무결성에 관한 안전성과 정상적인 방송이 갖는 조건부 유효성을 다른 성질로 구별한다.",
   },
   {
     from: "smr-deterministic-transition",
     to: "replicated-log-commit-apply",
     relation: "produces",
     reason:
-      "Ordered command를 durable log에 기록하고 commit한 뒤 deterministic state machine에 차례로 apply합니다.",
+      "순서를 정한 명령을 복구 가능한 로그에 기록하고 확정한 뒤 결정적 상태 머신에 차례대로 적용한다.",
   },
   {
     from: "distributed-failure-model",
     to: "crash-majority-quorum",
     relation: "prerequisite",
     reason:
-      "Majority quorum의 f crash tolerance는 equivocation을 허용하지 않는 fixed crash-fault membership에 한정됩니다.",
+      "과반 정족수로 f개의 중단을 견딘다는 결론은 참여자가 고정되고 상대마다 모순된 값을 보낼 수 없는 중단 장애 모델에 한정한다.",
   },
   {
     from: "crash-majority-quorum",
     to: "raft-term-log-safety",
     relation: "prerequisite",
     reason:
-      "Raft election과 replication은 majority intersection 위에 term·log freshness·commit rule을 더합니다.",
+      "Raft의 선거와 복제에서는 과반 집합의 교집합에 더해 임기와 로그의 최신 여부, 확정 규칙을 살핀다.",
   },
   {
     from: "raft-term-log-safety",
     to: "replicated-log-commit-apply",
     relation: "produces",
     reason:
-      "Term·prefix consistency·commit rule로 다음 leader에서도 보존되는 committed log prefix를 만듭니다.",
+      "임기와 로그 앞부분의 일치 여부를 확인하고 확정 규칙을 적용하면 다음 리더도 이미 확정된 앞부분을 보존한다.",
   },
   {
     from: "crash-majority-quorum",
     to: "paxos-promise-chosen-invariant",
     relation: "prerequisite",
     reason:
-      "Prepare·Accept quorum의 교집합이 이전 accepted value의 증거를 새 proposer에게 전달합니다.",
+      "준비 요청과 수락 요청에 답한 두 정족수에 모두 속한 참여자가 이전에 수락한 값의 증거를 새 제안자에게 전달한다.",
   },
   {
     from: "paxos-promise-chosen-invariant",
     to: "replicated-log-commit-apply",
     relation: "produces",
     reason:
-      "각 slot의 chosen-value invariant를 연속 log position에 적용해 Multi-Paxos state-machine log를 구성합니다.",
+      "한 자리에 한 값만 선택된다는 원칙을 연속된 로그 번호에 적용해 Multi-Paxos의 상태 머신 로그를 구성한다.",
   },
   {
     from: "replicated-log-commit-apply",
     to: "smr-client-effect-boundary",
     relation: "constrains",
     reason:
-      "Commit·apply·reply crash cut을 stable request ID와 result receipt에 연결해 retry가 state-machine effect를 중복 적용하지 않게 합니다.",
+      "확정과 적용, 응답 중 어느 때 멈췄는지에 따라 바뀌지 않는 요청 식별자와 처리 결과의 증거를 확인한다. 재시도해도 상태 머신이 같은 효과를 두 번 적용하지 않게 한다.",
   },
   {
     from: "agent-replay-idempotency",
@@ -65373,14 +65373,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "permissionless-sybil-resource-weight",
     relation: "extends",
     reason:
-      "고정된 process membership 대신 누구나 identity를 만들 수 있을 때 영향력을 검증 가능한 희소 자원에 연결합니다.",
+      "참여 프로세스가 고정되지 않아 누구나 이름을 만들 수 있으면 영향력을 검증할 수 있는 희소 자원에 연결한다.",
   },
   {
     from: "distributed-failure-model",
     to: "permissionless-sybil-resource-weight",
     relation: "constrains",
     reason:
-      "Sybil identity와 Byzantine behavior를 허용하는 공개 membership에서 honest resource fraction 전제를 선언하게 합니다.",
+      "여러 이름을 가진 참여자와 비잔틴 행동이 있을 수 있는 공개 참여 모델에서는 정직한 쪽이 가진 자원의 비율을 어떻게 가정했는지 밝힌다.",
   },
   {
     from: "permissionless-sybil-resource-weight",
@@ -65429,7 +65429,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "fork-choice-finality-separation",
     relation: "constrains",
     reason:
-      "Conflicting finality가 없는 safety와 network recovery 뒤 head·checkpoint가 전진하는 liveness를 분리합니다.",
+      "최종 확정된 기록이 충돌하지 않는 안전성과 네트워크가 회복된 뒤 최신 블록과 점검 지점이 앞으로 나아가는 진행성을 구별한다.",
   },
   {
     from: "permissionless-sybil-resource-weight",
@@ -65457,98 +65457,98 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "bft-authenticated-equivocation",
     relation: "extends",
     reason:
-      "일반 Byzantine fault를 conflicting signed message와 accountability evidence가 있는 authenticated model로 구체화합니다.",
+      "일반 비잔틴 장애에 인증 조건을 더하면 서로 모순되는 서명 메시지로 책임을 입증하는 모델을 다룰 수 있다.",
   },
   {
     from: "bft-authenticated-equivocation",
     to: "bft-quorum-certificate",
     relation: "constrains",
     reason:
-      "Certificate가 signer uniqueness·domain·phase·value를 검증해야 equivocation과 duplicate counting을 탐지할 수 있습니다.",
+      "인증서에서 서명자가 서로 다른지와 표의 적용 범위, 단계, 값을 확인해야 모순된 행동과 중복 집계를 찾을 수 있다.",
   },
   {
     from: "distributed-failure-model",
     to: "bft-honest-quorum-intersection",
     relation: "prerequisite",
     reason:
-      "Byzantine fault bound f를 알아야 두 quorum의 overlap이 전부 faulty일 수 없는 threshold를 계산합니다.",
+      "비잔틴 장애가 최대 f개라는 조건을 알아야 두 정족수의 교집합에 정상 참여자가 반드시 남는 문턱을 계산할 수 있다.",
   },
   {
     from: "bft-honest-quorum-intersection",
     to: "bft-quorum-certificate",
     relation: "constrains",
     reason:
-      "서로 충돌할 수 있는 두 certificate signer set이 honest replica를 공유하도록 quorum 크기를 제한합니다.",
+      "충돌할 수 있는 두 인증서에 공통으로 서명한 정직한 복제본이 남도록 정족수의 크기를 정한다.",
   },
   {
     from: "bft-honest-quorum-intersection",
     to: "bft-lock-certificate-safety",
     relation: "prerequisite",
     reason:
-      "Honest overlap이 conflicting vote를 거절하는 lock rule과 결합될 때 두 commit certificate를 막습니다.",
+      "정직한 공통 서명자가 잠금 규칙에 따라 모순되는 표를 거절할 때 두 개의 충돌하는 확정 인증서를 막을 수 있다.",
   },
   {
     from: "bft-quorum-certificate",
     to: "bft-lock-certificate-safety",
     relation: "produces",
     reason:
-      "Typed phase certificate가 replica lock을 갱신하고 후속 safe proposal의 evidence가 됩니다.",
+      "형식이 정해진 단계별 인증서로 복제본이 잠금을 갱신한다. 이 인증서는 뒤에 안전한 후보를 제안할 때도 근거가 된다.",
   },
   {
     from: "bft-lock-certificate-safety",
     to: "bft-view-change-evidence",
     relation: "constrains",
     reason:
-      "새 view가 이전 lock보다 약한 evidence로 conflicting proposal을 시작하지 못하게 합니다.",
+      "새 차수에서 이전 잠금보다 약한 증거로 충돌하는 제안을 시작할 수 없게 한다.",
   },
   {
     from: "partial-synchrony-gst",
     to: "bft-partial-synchrony-progress",
     relation: "prerequisite",
     reason:
-      "GST 뒤 message bound라는 조건이 timeout·honest leader를 통한 BFT liveness의 시간 범위를 정합니다.",
+      "GST 뒤에 메시지 지연에 상한이 생겨야 대기 시간과 정직한 리더를 바탕으로 비잔틴 합의의 진행성을 논할 수 있다.",
   },
   {
     from: "bft-view-change-evidence",
     to: "bft-partial-synchrony-progress",
     relation: "produces",
     reason:
-      "Safety evidence를 보존한 leader rotation이 GST 뒤 정직 leader를 만날 때 progress를 회복합니다.",
+      "대표가 바뀌어도 안전성을 뒷받침하는 증거를 보존하면 GST 뒤 정직한 대표를 만났을 때 진행을 회복한다.",
   },
   {
     from: "pos-stake-weighted-selection",
     to: "bft-weight-membership-snapshot",
     relation: "constrains",
     reason:
-      "Stake-weighted certificate는 key 수가 아니라 epoch에 고정된 effective weight와 threshold를 사용합니다.",
+      "지분에 따라 표를 세는 인증서에는 해당 시기에 정해 둔 유효 가중치와 문턱을 쓴다. 키의 개수로 판정하지 않는다.",
   },
   {
     from: "bft-quorum-certificate",
     to: "bft-weight-membership-snapshot",
     relation: "constrains",
     reason:
-      "Certificate 해석에 사용한 membership·weight·fault bound·version receipt를 함께 보존합니다.",
+      "인증서를 해석하는 데 사용한 명단과 표 무게, 장애 상한과 버전을 기록으로 함께 보존한다.",
   },
   {
     from: "consensus-safety-liveness",
     to: "bft-failure-injection-release-gate",
     relation: "evaluates",
     reason:
-      "Conflicting commit 0건의 safety oracle과 GST 뒤 recovery의 liveness metric을 서로 나눕니다.",
+      "충돌하는 확정이 0건인지로 안전성을 판단한다. 진행성은 GST 뒤에 어떻게 회복되는지 따로 잰다.",
   },
   {
     from: "bft-lock-certificate-safety",
     to: "bft-failure-injection-release-gate",
     relation: "evaluates",
     reason:
-      "Equivocation·stale view·timeout race에서 lock과 certificate invariant가 유지되는지 검사합니다.",
+      "모순된 메시지를 받거나 뒤늦은 진행 차수의 기록이 오거나 대기 시간이 동시에 끝나도 잠금과 인증서가 지켜야 할 조건을 만족하는지 검사한다.",
   },
   {
     from: "bft-partial-synchrony-progress",
     to: "bft-failure-injection-release-gate",
     relation: "evaluates",
     reason:
-      "Partition 중 halt와 GST 표시 뒤 recovery time을 같은 fault trace에서 구분해 측정합니다.",
+      "같은 장애 기록에서 통신 분리 중의 정지와 GST 표시 뒤의 복구 시간을 구분해 잰다.",
   },
   {
     from: "tls13-secure-channel",
@@ -65855,14 +65855,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cometbft-consensus-application-boundary",
     relation: "extends",
     reason:
-      "CometBFT는 ordered commands를 ABCI application의 deterministic transition에 인계하는 구체적 SMR engine입니다.",
+      "CometBFT는 순서를 정한 명령을 ABCI 응용 프로그램에 넘겨 결정적으로 상태를 바꾸게 하는 SMR 엔진이다.",
   },
   {
     from: "bft-quorum-certificate",
     to: "cometbft-consensus-application-boundary",
     relation: "prerequisite",
     reason:
-      "Application 실행 전에 validator consensus evidence가 block order를 고정합니다.",
+      "응용 프로그램이 실행되기 전에 검증자들이 모은 합의 증거로 블록 순서를 정한다.",
   },
   {
     from: "cometbft-consensus-application-boundary",
@@ -65904,7 +65904,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cometbft-external-effect-reconciliation",
     relation: "extends",
     reason:
-      "Consensus commit과 외부 API side effect 사이에는 outbox·idempotency·reconciliation이 별도로 필요합니다.",
+      "합의로 확정한 기록이 외부 API의 처리로 이어지려면 아웃박스와 멱등성, 결과 대조가 따로 필요하다.",
   },
   {
     from: "cometbft-transaction-lifecycle-trace",
@@ -65967,7 +65967,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cometbft-voting-power-commit-certificate",
     relation: "extends",
     reason:
-      "일반 BFT certificate를 CometBFT historical validator power·CommitSig validation으로 구체화합니다.",
+      "일반적인 BFT 인증서를 CometBFT에 적용할 때는 당시 검증자의 투표권과 CommitSig를 확인한다.",
   },
   {
     from: "cometbft-voting-power-commit-certificate",
@@ -65981,7 +65981,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cometbft-evidence-accountability-pipeline",
     relation: "extends",
     reason:
-      "Signed equivocation을 historical validation·gossip·block inclusion·application delivery로 이어 줍니다.",
+      "서로 모순되게 서명한 메시지를 당시 명단으로 검증한다. 이어 이를 전파하고 블록에 넣어 응용 프로그램에 전달하는 과정을 살핀다.",
   },
   {
     from: "cometbft-canonical-sign-bytes",
@@ -66016,7 +66016,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cometbft-pol-lock-transition",
     relation: "extends",
     reason:
-      "일반 lock safety를 CometBFT valid/POL round와 prevote certificate transition으로 구체화합니다.",
+      "잠금의 안전성을 CometBFT의 valid 라운드와 POL 라운드, 사전 투표 인증서에 따른 상태 변화로 설명한다.",
   },
   {
     from: "cometbft-proposal-prevote-precommit",
@@ -66029,7 +66029,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cometbft-round-timeout-stale-event",
     relation: "extends",
     reason:
-      "Partial-synchrony progress 전제를 step별 round timeout과 stale-event guard로 구현합니다.",
+      "부분 동기에서 합의를 진행하려면 라운드의 단계마다 대기 시간을 정하고 뒤늦은 사건을 걸러야 한다.",
   },
   {
     from: "cometbft-event-queue-serialization",
@@ -66071,7 +66071,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cometbft-finalize-determinism",
     relation: "extends",
     reason:
-      "Deterministic SMR transition을 FinalizeBlock request와 state-affecting response에 적용합니다.",
+      "SMR의 결정적 상태 전이 규칙을 FinalizeBlock 요청과 상태에 영향을 주는 응답에 적용한다.",
   },
   {
     from: "cometbft-candidate-committed-state",
@@ -66113,7 +66113,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reth-execution-client-boundary",
     relation: "extends",
     reason:
-      "Reth는 Ethereum protocol의 ordered execution payload를 EVM state transition으로 계산하는 execution-layer 구현입니다.",
+      "Reth는 이더리움 프로토콜이 순서를 정한 실행 데이터를 받아 EVM의 상태 변화를 계산하는 실행 계층 구현이다.",
   },
   {
     from: "reth-execution-client-boundary",
@@ -66498,336 +66498,336 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "prysm-consensus-client-boundary",
     relation: "extends",
     reason:
-      "일반 consensus safety·liveness를 Ethereum beacon state·fork choice·validator duty를 담당하는 Prysm client 경계로 구체화합니다.",
+      "일반적인 합의의 안전성과 진행성을 이더리움의 비콘 상태와 분기 선택, 검증자 임무를 담당하는 Prysm 클라이언트에 적용한다.",
   },
   {
     from: "prysm-consensus-client-boundary",
     to: "prysm-consensus-object-lifecycle",
     relation: "produces",
     reason:
-      "Beacon node·validator client·execution client owner별 evidence를 하나의 consensus object trace로 연결합니다.",
+      "Beacon node·validator client·execution client가 맡은 근거를 합의 object 하나의 흐름으로 잇는다.",
   },
   {
     from: "prysm-wire-validation-layers",
     to: "prysm-consensus-object-lifecycle",
     relation: "constrains",
     reason:
-      "Decode·topic·fork·signature·state-dependent failure를 accept 하나로 합치지 않고 단계별 receipt로 남깁니다.",
+      "Decode·topic·fork·signature·state에 달린 실패를 accept 하나로 합치지 않고 단계마다 receipt로 남긴다.",
   },
   {
     from: "prysm-consensus-object-lifecycle",
     to: "prysm-state-head-finality-separation",
     relation: "produces",
     reason:
-      "Valid transition의 post-state와 fork-choice head·justified/finalized checkpoint를 별도 identity로 도출합니다.",
+      "유효한 transition의 post-state와 fork-choice head·justified/finalized checkpoint는 식별값을 따로 두어 도출한다.",
   },
   {
     from: "prysm-state-head-finality-separation",
     to: "prysm-validator-duty-signing-boundary",
     relation: "constrains",
     reason:
-      "Validator duty와 signing root를 정확한 head·fork·epoch context에 고정하고 conflicting retry를 막습니다.",
+      "Validator duty와 signing root는 정확한 head·fork·epoch 맥락에 고정하고, 충돌하는 retry를 막는다.",
   },
   {
     from: "prysm-consensus-client-boundary",
     to: "prysm-engine-execution-handoff",
     relation: "produces",
     reason:
-      "Consensus-layer acceptance와 execution payload validity를 Engine API status로 조정합니다.",
+      "Consensus layer의 수락과 execution payload의 유효성은 Engine API status로 맞춘다.",
   },
   {
     from: "prysm-spec-code-version-receipt",
     to: "prysm-consensus-object-lifecycle",
     relation: "constrains",
     reason:
-      "Object validation·transition·fork-choice 결과를 실제 Prysm build와 consensus fork에 귀속합니다.",
+      "Object 검증·transition·fork choice의 결과는 실제 Prysm build와 consensus fork를 밝혀 적는다.",
   },
   {
     from: "prysm-consensus-object-lifecycle",
     to: "prysm-release-gate",
     relation: "evaluates",
     reason:
-      "같은 object fixture에서 validation·state·head·finality outcome parity를 hard gate로 검사합니다.",
+      "같은 object fixture에서 validation·state·head·finality 결과가 같아야 한다는 것을 반드시 통과할 조건으로 검사한다.",
   },
   {
     from: "prysm-validator-duty-signing-boundary",
     to: "prysm-release-gate",
     relation: "evaluates",
     reason:
-      "Equivocation·signer timeout·restart에서 duty identity와 slashing decision이 보존되는지 검사합니다.",
+      "Equivocation·signer timeout·restart에서도 duty 식별값과 slashing 판단이 보존되는지 검사한다.",
   },
   {
     from: "prysm-engine-execution-handoff",
     to: "prysm-release-gate",
     relation: "evaluates",
     reason:
-      "VALID·INVALID·SYNCING과 reorg sequence에서 consensus/execution coordination parity를 확인합니다.",
+      "VALID·INVALID·SYNCING과 reorg가 이어질 때 consensus와 execution의 맞춤 결과가 같은지 확인한다.",
   },
   {
     from: "prysm-spec-code-version-receipt",
     to: "prysm-release-gate",
     relation: "constrains",
     reason:
-      "Base·candidate·rollback artifact와 spec fork·database compatibility를 release receipt에 고정합니다.",
+      "Base·candidate·rollback artifact(배포·되돌리기 파일)와 spec fork·database 호환성을 release receipt에 고정한다.",
   },
   {
     from: "prysm-engine-execution-handoff",
     to: "engine-api-versioned-method-contract",
     relation: "extends",
     reason:
-      "Consensus/execution owner 경계를 fork·capability에 맞는 versioned JSON-RPC method 선택으로 구체화합니다.",
+      "Consensus/execution owner 경계를 fork·capability에 맞는 versioned JSON-RPC method 선택으로 구체화한다.",
   },
   {
     from: "engine-api-versioned-method-contract",
     to: "engine-payload-status-lattice",
     relation: "constrains",
     reason:
-      "같은 status 이름도 method version의 response contract와 함께 해석해야 합니다.",
+      "같은 status 이름도 method version의 response contract와 함께 해석해야 한다.",
   },
   {
     from: "engine-payload-status-lattice",
     to: "engine-latest-valid-hash-recovery",
     relation: "produces",
     reason:
-      "INVALID 판정은 latest-valid ancestor를 사용한 invalid suffix reconciliation으로 이어집니다.",
+      "INVALID 판정은 latest-valid ancestor를 사용한 invalid suffix reconciliation으로 이어진다.",
   },
   {
     from: "engine-payload-status-lattice",
     to: "engine-forkchoice-state-atomicity",
     relation: "constrains",
     reason:
-      "Head payload의 validity·ancestry를 확인한 뒤에만 execution canonical pointer를 적용합니다.",
+      "Head payload의 validity·ancestry를 확인한 뒤에만 execution canonical pointer를 적용한다.",
   },
   {
     from: "engine-forkchoice-state-atomicity",
     to: "engine-payload-build-id-lifecycle",
     relation: "produces",
     reason:
-      "Valid head에 fork-specific attributes가 있을 때만 payload build와 opaque payloadId가 생성됩니다.",
+      "Valid head에 fork-specific attributes가 있을 때만 payload build와 opaque payloadId가 생성된다.",
   },
   {
     from: "engine-auth-transport-boundary",
     to: "engine-api-versioned-method-contract",
     relation: "constrains",
     reason:
-      "Versioned method는 별도 authenticated Engine endpoint에서 호출되지만 authentication을 payload validity로 확대하지 않습니다.",
+      "Versioned method는 별도 authenticated Engine endpoint에서 호출되지만 authentication을 payload validity로 확대하지 않는다.",
   },
   {
     from: "engine-latest-valid-hash-recovery",
     to: "prysm-engine-api-release-gate",
     relation: "evaluates",
     reason:
-      "Invalid branch와 null/zero latestValidHash fixture에서 base/candidate reconciliation parity를 검사합니다.",
+      "Invalid branch와 null/zero latestValidHash fixture에서 base/candidate의 reconciliation이 같은지 검사한다.",
   },
   {
     from: "engine-payload-build-id-lifecycle",
     to: "prysm-engine-api-release-gate",
     relation: "evaluates",
     reason:
-      "Unknown·expired payloadId와 EL restart·deadline에서 build outcome parity를 검사합니다.",
+      "Unknown·expired payloadId와 EL restart·deadline에서 build outcome이 같은지 검사한다.",
   },
   {
     from: "engine-auth-transport-boundary",
     to: "prysm-engine-api-release-gate",
     relation: "evaluates",
     reason:
-      "Wrong secret·clock skew·endpoint exposure가 typed failure와 안전한 recovery로 이어지는지 확인합니다.",
+      "Wrong secret·clock skew·endpoint exposure가 typed failure와 안전한 recovery로 이어지는지 확인한다.",
   },
   {
     from: "beacon-state-protocol-snapshot",
     to: "beacon-block-pre-post-state-contract",
     relation: "prerequisite",
     reason:
-      "Fork-specific BeaconState snapshot이 block transition의 pre-state와 post-state identity를 제공합니다.",
+      "Fork별 BeaconState snapshot은 block transition의 pre-state와 post-state가 무엇인지 가려 준다.",
   },
   {
     from: "beacon-block-pre-post-state-contract",
     to: "beacon-block-processing-order",
     relation: "constrains",
     reason:
-      "Deterministic post-state를 만들려면 활성 fork가 정의한 handler order를 보존해야 합니다.",
+      "결정적인 post-state를 만들려면 활성 fork가 정의한 handler 순서를 지켜야 한다.",
   },
   {
     from: "beacon-block-pre-post-state-contract",
     to: "prysm-block-parallel-validation-boundary",
     relation: "extends",
     reason:
-      "Prysm은 consensus post-state 계산과 같은 block의 Engine payload 판정을 병렬 경로로 나눈 뒤 합칩니다.",
+      "Prysm은 consensus post-state 계산과 같은 블록의 Engine payload 판정을 병렬 경로로 나눈 뒤 합친다.",
   },
   {
     from: "prysm-block-parallel-validation-boundary",
     to: "beacon-block-processing-order",
     relation: "constrains",
     reason:
-      "외부 판정 경로는 병렬화해도 consensus working state 안의 handler mutation 순서는 그대로 보존합니다.",
+      "바깥의 판정 경로는 병렬로 돌려도 consensus 작업 중인 state 안에서 handler가 값을 바꾸는 순서는 그대로 지킨다.",
   },
   {
     from: "bls-signing-root-domain-separation",
     to: "beacon-block-header-randao-transition",
     relation: "prerequisite",
     reason:
-      "Proposer block signature와 RANDAO reveal을 서로 다른 consensus domain에서 검증합니다.",
+      "Proposer의 block signature와 RANDAO reveal은 서로 다른 consensus domain에서 검증한다.",
   },
   {
     from: "beacon-block-header-randao-transition",
     to: "beacon-block-processing-order",
     relation: "produces",
     reason:
-      "Header identity와 updated epoch mix가 뒤 operation handler가 소비할 candidate state를 만듭니다.",
+      "Header 식별값과 갱신된 epoch mix가 뒤의 operation handler가 읽을 후보 state를 만든다.",
   },
   {
     from: "ssz-schema-type-contract",
     to: "beacon-operation-bounded-sequence",
     relation: "prerequisite",
     reason:
-      "Fork별 operation list type·limit이 decode allocation과 valid cardinality를 정합니다.",
+      "Fork별 operation 목록의 타입과 한도가 decode 할당량과 유효한 개수를 정한다.",
   },
   {
     from: "beacon-operation-bounded-sequence",
     to: "beacon-block-processing-order",
     relation: "constrains",
     reason:
-      "각 operation family의 state dependency와 list order를 임의 재정렬하지 못하게 합니다.",
+      "Operation 종류마다의 state 의존 관계와 목록 순서를 마음대로 재정렬하지 못하게 한다.",
   },
   {
     from: "prysm-engine-execution-handoff",
     to: "beacon-execution-payload-consistency",
     relation: "extends",
     reason:
-      "Engine status를 consensus state의 parent·timestamp·fork commitment와 같은 block receipt에 연결합니다.",
+      "Engine status를 consensus state의 parent·timestamp·fork commitment와 같은 블록 기록에 연결한다.",
   },
   {
     from: "beacon-execution-payload-consistency",
     to: "beacon-block-processing-order",
     relation: "constrains",
     reason:
-      "Execution payload local checks와 Engine result는 fork가 정한 위치에서 candidate state에 반영됩니다.",
+      "Execution payload의 로컬 검사와 Engine 결과는 fork가 정한 위치에서 후보 state에 반영된다.",
   },
   {
     from: "beacon-block-processing-order",
     to: "beacon-block-state-root-postcondition",
     relation: "produces",
     reason:
-      "모든 ordered handler가 만든 candidate state를 full SSZ root로 commitment와 비교합니다.",
+      "순서대로 실행한 모든 handler가 만든 후보 state를 full SSZ root로 commitment와 비교한다.",
   },
   {
     from: "beacon-block-state-root-postcondition",
     to: "prysm-block-transition-release-gate",
     relation: "evaluates",
     reason:
-      "Official fixture의 post-state bytes/root parity를 block-processing correctness hard gate로 사용합니다.",
+      "Official fixture의 post-state bytes·root 일치를 block processing이 올바른지 가르는 필수 조건으로 쓴다.",
   },
   {
     from: "beacon-execution-payload-consistency",
     to: "prysm-block-transition-release-gate",
     relation: "evaluates",
     reason:
-      "VALID·SYNCING·INVALID와 optimistic descendant reconciliation을 paired fixture로 검사합니다.",
+      "VALID·SYNCING·INVALID와 optimistic 후손의 정리를 짝지은 fixture로 검사한다.",
   },
   {
     from: "beacon-execution-payload-consistency",
     to: "prysm-block-optimistic-admission",
     relation: "produces",
     reason:
-      "Engine의 SYNCING·ACCEPTED 결과는 consensus-valid block을 execution-optimistic 후보로 남기는 근거가 됩니다.",
+      "Engine의 SYNCING·ACCEPTED 결과는 consensus로는 유효한 블록을 execution-optimistic 후보로 남기는 근거가 된다.",
   },
   {
     from: "prysm-block-optimistic-admission",
     to: "prysm-block-transition-release-gate",
     relation: "evaluates",
     reason:
-      "후속 VALID 표시 해제와 INVALID suffix 제거가 같은 payload identity에서 수렴하는지 release fixture로 검사합니다.",
+      "뒤이은 VALID의 표시 해제와 INVALID의 suffix 제거가 같은 payload 식별값에서 맞아떨어지는지 release fixture로 검사한다.",
   },
   {
     from: "beacon-epoch-boundary-trigger",
     to: "beacon-epoch-processing-order",
     relation: "produces",
     reason:
-      "다음 slot이 epoch boundary에 닿을 때 활성 fork의 ordered epoch pipeline을 실행합니다.",
+      "다음 slot이 epoch boundary에 닿을 때 활성 fork의 ordered epoch pipeline을 실행한다.",
   },
   {
     from: "pos-attestation-slashing-evidence",
     to: "casper-justification-threshold",
     relation: "extends",
     reason:
-      "검증된 target attestation을 같은 epoch registry의 effective-balance threshold로 집계합니다.",
+      "검증된 target attestation을 같은 epoch registry의 effective-balance threshold로 집계한다.",
   },
   {
     from: "casper-justification-threshold",
     to: "prysm-state-head-finality-separation",
     relation: "produces",
     reason:
-      "Target supermajority와 recent bit pattern이 head와 별도인 justified/finalized checkpoint state를 갱신합니다.",
+      "Target supermajority와 recent bit pattern이 head와 별도인 justified/finalized checkpoint state를 갱신한다.",
   },
   {
     from: "casper-justification-threshold",
     to: "beacon-epoch-processing-order",
     relation: "constrains",
     reason:
-      "Checkpoint 결과가 뒤 inactivity·reward·membership 단계가 읽는 state를 바꿉니다.",
+      "Checkpoint 결과가 뒤 inactivity·reward·membership 단계가 읽는 state를 바꾼다.",
   },
   {
     from: "casper-justification-threshold",
     to: "beacon-participation-reward-accounting",
     relation: "prerequisite",
     reason:
-      "같은 validated participation set과 active-balance snapshot을 finality와 reward 계산이 재사용합니다.",
+      "같은 validated participation set과 active-balance snapshot을 finality와 reward 계산이 재사용한다.",
   },
   {
     from: "beacon-inactivity-leak-recovery",
     to: "casper-justification-threshold",
     relation: "optimizes",
     reason:
-      "Finality 지연 중 비참여 balance를 줄여 남은 참여 weight가 다시 threshold를 만들도록 유도합니다.",
+      "Finality 지연 중 비참여 balance를 줄여 남은 참여 weight가 다시 threshold를 만들도록 유도한다.",
   },
   {
     from: "beacon-participation-reward-accounting",
     to: "beacon-epoch-processing-order",
     relation: "produces",
     reason:
-      "Per-validator balance delta가 뒤 registry·effective-balance update의 입력 state가 됩니다.",
+      "Per-validator balance delta가 뒤 registry·effective-balance update의 입력 state가 된다.",
   },
   {
     from: "beacon-validator-registry-churn",
     to: "beacon-epoch-processing-order",
     relation: "constrains",
     reason:
-      "Activation·exit·pending queues는 finality와 churn budget을 본 뒤 ordered state mutation으로 적용됩니다.",
+      "Activation·exit·pending queues는 finality와 churn budget을 본 뒤 ordered state mutation으로 적용된다.",
   },
   {
     from: "pos-attestation-slashing-evidence",
     to: "beacon-slashing-correlation-penalty",
     relation: "produces",
     reason:
-      "검증된 slashable evidence가 slashing window balance와 delayed correlation penalty를 만듭니다.",
+      "검증된 slashable evidence가 slashing window balance와 delayed correlation penalty를 만든다.",
   },
   {
     from: "beacon-slashing-correlation-penalty",
     to: "beacon-validator-registry-churn",
     relation: "constrains",
     reason:
-      "Slashed validator의 exit·withdrawability와 balance 변화가 membership lifecycle에 반영됩니다.",
+      "Slashed validator의 exit·withdrawability와 balance 변화가 membership lifecycle에 반영된다.",
   },
   {
     from: "beacon-epoch-processing-order",
     to: "prysm-epoch-transition-release-gate",
     relation: "evaluates",
     reason:
-      "Fork별 ordered pipeline의 checkpoint·balance·queue·post-state-root parity를 검사합니다.",
+      "Fork별 ordered pipeline의 checkpoint·balance·queue·post-state-root parity를 검사한다.",
   },
   {
     from: "beacon-inactivity-leak-recovery",
     to: "prysm-epoch-transition-release-gate",
     relation: "evaluates",
     reason:
-      "Finality 지연과 회복 fixture에서 inactivity score·penalty·checkpoint progression을 비교합니다.",
+      "Finality 지연과 회복 fixture에서 inactivity score·penalty·checkpoint progression을 비교한다.",
   },
   {
     from: "beacon-slashing-correlation-penalty",
     to: "prysm-epoch-transition-release-gate",
     relation: "evaluates",
     reason:
-      "독립·correlated slashing과 epoch-boundary crash에서 per-validator delta와 state parity를 확인합니다.",
+      "독립·correlated slashing과 epoch-boundary crash에서 per-validator delta와 state parity를 확인한다.",
   },
   {
     from: "reth-version-snapshot-receipt",
@@ -67036,63 +67036,63 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "ssz-schema-type-contract",
     relation: "prerequisite",
     reason:
-      "Consensus wire object를 bounded decode하려면 fork별 SSZ type과 limit이 먼저 고정돼야 합니다.",
+      "Consensus wire object를 크기 제한 안에서 decode하려면 fork별 SSZ type과 limit을 먼저 고정해야 한다.",
   },
   {
     from: "ssz-schema-type-contract",
     to: "ssz-static-dynamic-offset-layout",
     relation: "produces",
     reason:
-      "Schema의 static/dynamic field 분류가 fixed part와 variable part의 byte 위치를 결정합니다.",
+      "Schema가 field를 고정과 가변으로 나누면 고정 부분과 가변 부분의 byte 위치가 정해진다.",
   },
   {
     from: "ssz-static-dynamic-offset-layout",
     to: "ssz-canonical-bounded-decoding",
     relation: "constrains",
     reason:
-      "Decoder는 fixed-part boundary와 monotonic offsets·payload limit을 확인한 뒤 dynamic value를 읽습니다.",
+      "Decoder는 고정 부분의 경계, offset이 줄지 않는지, payload limit을 확인한 뒤에 가변 값을 읽는다.",
   },
   {
     from: "ssz-schema-type-contract",
     to: "ssz-chunk-packing",
     relation: "produces",
     reason:
-      "Type kind와 element width가 basic-value packing과 composite child-root leaf를 결정합니다.",
+      "Type 종류와 원소 폭에 따라 basic value를 묶을지, composite의 child root를 leaf로 쓸지가 갈린다.",
   },
   {
     from: "ssz-chunk-packing",
     to: "ssz-merkleization",
     relation: "prerequisite",
     reason:
-      "Canonical 32-byte leaves를 만든 뒤 type limit depth에서 zero padding과 parent hashing을 수행합니다.",
+      "표준 32-byte leaf를 만든 뒤 type limit이 정한 깊이까지 zero로 채우고 부모 hash를 계산한다.",
   },
   {
     from: "ssz-merkleization",
     to: "ssz-length-mixing",
     relation: "extends",
     reason:
-      "List·bitlist는 padded data root에 실제 length를 추가로 commitment해야 합니다.",
+      "List·bitlist는 padded data root에 실제 길이를 더해 commitment해야 한다.",
   },
   {
     from: "ssz-merkleization",
     to: "ssz-generalized-index",
     relation: "produces",
     reason:
-      "정해진 binary tree의 node path를 generalized index로 주소화합니다.",
+      "정해진 binary tree에서 node의 길을 generalized index라는 번호로 나타낸다.",
   },
   {
     from: "ssz-generalized-index",
     to: "ssz-merkle-multiproof",
     relation: "prerequisite",
     reason:
-      "여러 target path와 helper sibling 집합을 계산하려면 각 node의 canonical address가 필요합니다.",
+      "여러 target의 길과 helper sibling 집합을 계산하려면 node마다 정해진 주소가 있어야 한다.",
   },
   {
     from: "ssz-merkleization",
     to: "ssz-merkle-multiproof",
     relation: "produces",
     reason:
-      "Multiproof는 target values와 sibling hashes로 같은 SSZ root를 재구성합니다.",
+      "Multiproof는 target 값과 sibling hash로 같은 SSZ root를 다시 만든다.",
   },
   {
     from: "prime-field-modular-arithmetic",
@@ -67113,7 +67113,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "bls-signing-root-domain-separation",
     relation: "prerequisite",
     reason:
-      "Consensus signing root는 SSZ object root와 fork·duty domain을 함께 commitment합니다.",
+      "Consensus의 signing root는 SSZ object root와 fork·duty domain을 함께 묶어 요약한다.",
   },
   {
     from: "bls12-381-group-role",
@@ -67162,119 +67162,119 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "beacon-state-protocol-snapshot",
     relation: "prerequisite",
     reason:
-      "Fork-choice head와 finality를 구분하려면 각 branch transition이 만든 post-state identity가 먼저 필요합니다.",
+      "Fork choice의 head와 finality를 구분하려면 갈래마다 transition이 만든 post-state의 정체가 먼저 필요하다.",
   },
   {
     from: "beacon-state-fork-schema",
     to: "beacon-state-protocol-snapshot",
     relation: "constrains",
     reason:
-      "BeaconState field와 root는 활성 fork의 SSZ schema와 transition rule에서만 해석됩니다.",
+      "BeaconState의 field와 root는 활성 fork의 SSZ schema와 transition 규칙에서만 읽을 수 있다.",
   },
   {
     from: "beacon-state-protocol-snapshot",
     to: "prysm-state-interface-contract",
     relation: "produces",
     reason:
-      "Prysm은 fork별 protocol state를 common read view와 controlled mutation API로 노출합니다.",
+      "Prysm은 fork별 프로토콜 상태를 공통 read view와 통제된 변경 API로 내놓는다.",
   },
   {
     from: "prysm-state-interface-contract",
     to: "prysm-state-copy-on-write",
     relation: "produces",
     reason:
-      "공통 state view의 candidate clone 비용을 줄이기 위해 shared backing과 write-time copy를 사용합니다.",
+      "공통 state view의 후보를 복제하는 비용을 줄이려고, 내부 자료는 함께 쓰고 write할 때 복사한다.",
   },
   {
     from: "prysm-state-aliasing-isolation",
     to: "prysm-state-copy-on-write",
     relation: "constrains",
     reason:
-      "모든 mutation이 owner 분리와 setter를 거쳐야 sibling state의 값과 root cache가 보존됩니다.",
+      "모든 변경이 소유 분리와 setter를 거쳐야 형제 state의 값과 root cache가 보존된다.",
   },
   {
     from: "prysm-state-copy-on-write",
     to: "prysm-state-dirty-field-tracking",
     relation: "produces",
     reason:
-      "고유화한 backing field의 실제 mutation 위치를 field와 packed chunk 좌표로 기록합니다.",
+      "따로 떼어 낸 내부 field에서 실제로 바뀐 위치를 field와 packed chunk 좌표로 적는다.",
   },
   {
     from: "prysm-state-dirty-field-tracking",
     to: "prysm-field-trie-incremental-root",
     relation: "produces",
     reason:
-      "Dirty leaf 목록이 cached sibling을 재사용하며 다시 계산할 ancestor path를 정합니다.",
+      "Dirty leaf 목록은 cache의 형제 node를 다시 쓰면서 새로 계산할 조상 path를 정한다.",
   },
   {
     from: "ssz-merkleization",
     to: "prysm-field-trie-incremental-root",
     relation: "prerequisite",
     reason:
-      "Incremental root는 full SSZ Merkleization과 동일한 packing·padding·length 규칙을 보존해야 합니다.",
+      "증분 root는 full SSZ Merkleization과 같은 packing·padding·length 규칙을 지켜야 한다.",
   },
   {
     from: "beacon-state-protocol-snapshot",
     to: "prysm-target-slot-ordered-replay",
     relation: "prerequisite",
     reason:
-      "현재 slot·fork·root가 고정된 pre-state가 있어야 target까지 빈 slot을 포함해 순서대로 전이할 수 있습니다.",
+      "현재 slot·fork·root가 정해진 pre-state가 있어야 목표까지 빈 slot을 포함해 차례로 전이할 수 있다.",
   },
   {
     from: "prysm-target-slot-ordered-replay",
     to: "prysm-slot-epoch-boundary-trigger",
     relation: "produces",
     reason:
-      "Ordered slot loop가 next slot이 epoch boundary인지 계산해 fork별 process_epoch 호출 지점을 만듭니다.",
+      "Ordered slot loop는 next slot이 epoch boundary인지 계산해 fork별 process_epoch 호출 지점을 만든다.",
   },
   {
     from: "prysm-target-slot-ordered-replay",
     to: "prysm-slot-root-backfill",
     relation: "produces",
     reason:
-      "각 slot을 증가시키기 전에 이전 transition root를 history에 기록해야 empty-slot chain도 재현됩니다.",
+      "각 slot을 증가시키기 전에 이전 transition root를 history에 기록해야 empty-slot chain도 재현된다.",
   },
   {
     from: "prysm-slot-root-backfill",
     to: "prysm-historical-root-ring-index",
     relation: "produces",
     reason:
-      "Backfill한 latest header root와 current state root를 preset window로 나눈 같은 index에 기록합니다.",
+      "Backfill한 latest header root와 current state root를, slot을 preset window로 나눈 같은 index에 기록한다.",
   },
   {
     from: "prysm-slot-epoch-boundary-trigger",
     to: "prysm-slot-fork-upgrade-order",
     relation: "produces",
     reason:
-      "Epoch 경계에서 old state의 처리를 마친 뒤 slot을 증가시키고 새 slot의 fork schema로 upgrade합니다.",
+      "Epoch 경계에서 old state의 처리를 마친 뒤 slot을 증가시키고 새 slot의 fork schema로 upgrade한다.",
   },
   {
     from: "prysm-slot-fork-upgrade-order",
     to: "prysm-slot-replay-cost-model",
     relation: "produces",
     reason:
-      "Per-slot step과 그 사이에 실행한 epoch boundary 횟수를 분리해 계산할 수 있습니다.",
+      "Per-slot step과 그 사이에 실행한 epoch boundary 횟수를 나누어 계산할 수 있다.",
   },
   {
     from: "prysm-target-slot-ordered-replay",
     to: "prysm-skip-slot-cache-identity",
     relation: "optimizes",
     reason:
-      "같은 시작 slot과 latest header root에서 이미 계산한 중간 state를 복사해 정본 순서의 반복 계산을 줄입니다.",
+      "같은 시작 slot과 latest header root에서 이미 계산한 중간 state를 복사해, 정본 순서를 다시 계산하는 일을 줄인다.",
   },
   {
     from: "prysm-slot-root-backfill",
     to: "prysm-skip-slot-cache-identity",
     relation: "constrains",
     reason:
-      "Latest header root가 cache key에 들어가 같은 slot에서 갈라진 fork의 state가 섞이지 않게 합니다.",
+      "Latest header root가 cache key에 들어가므로 같은 slot에서 갈라진 fork의 state가 섞이지 않는다.",
   },
   {
     from: "ssz-schema-type-contract",
     to: "prysm-beacondb-root-addressed-record",
     relation: "prerequisite",
     reason:
-      "Fork별 canonical bytes와 hash-tree-root가 DB primary key와 value의 identity를 정합니다.",
+      "Fork별 표준 바이트와 hash-tree-root가 DB에 저장하는 값과 primary key의 정체를 정한다.",
   },
   {
     from: "prysm-beacondb-root-addressed-record",
@@ -67309,70 +67309,70 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "prysm-beacondb-finality-pruning-fence",
     relation: "extends",
     reason:
-      "Finalized checkpoint를 candidate prune 하한으로 쓰되 historical query·backup·weak-subjectivity owner를 별도로 확인합니다.",
+      "Finalized checkpoint를 candidate prune 하한으로 쓰되 historical query·backup·weak-subjectivity owner를 별도로 확인한다.",
   },
   {
     from: "prysm-state-head-finality-separation",
     to: "prysm-forkchoice-store-events",
     relation: "extends",
     reason:
-      "Valid post-state와 현재 head가 다를 수 있는 이유를 block·attestation·tick event가 갱신하는 fork-choice store로 구체화합니다.",
+      "Valid post-state와 현재 head가 다를 수 있는 이유를 block·attestation·tick event가 갱신하는 fork-choice store로 구체화한다.",
   },
   {
     from: "prysm-wire-validation-layers",
     to: "prysm-forkchoice-store-events",
     relation: "prerequisite",
     reason:
-      "Fork-choice handler는 decode·fork·signature·state validation을 통과한 event만 원자적으로 반영해야 합니다.",
+      "Fork-choice handler는 decode·fork·signature·state validation을 통과한 event만 원자적으로 반영해야 한다.",
   },
   {
     from: "prysm-forkchoice-store-events",
     to: "lmd-latest-message-weight",
     relation: "produces",
     reason:
-      "Validator별 old/new latest message와 balance snapshot이 subtree weight delta의 입력이 됩니다.",
+      "Validator별 old/new latest message와 balance snapshot이 subtree weight delta의 입력이 된다.",
   },
   {
     from: "lmd-latest-message-weight",
     to: "ghost-eligible-head-walk",
     relation: "produces",
     reason:
-      "Eligible child별 latest-message subtree weight가 justified root부터 내려가는 greedy 선택 기준이 됩니다.",
+      "Eligible child별 latest-message subtree weight가 justified root부터 내려가는 greedy 선택의 기준이 된다.",
   },
   {
     from: "lmd-latest-message-weight",
     to: "prysm-forkchoice-delta-cache",
     relation: "optimizes",
     reason:
-      "Old/new vote의 ancestor delta와 best-child cache가 full weight recomputation을 줄이면서 같은 head를 보존합니다.",
+      "Old/new vote의 ancestor delta와 best-child cache는 weight 전체를 다시 계산하는 일을 줄이면서도 같은 head를 지킨다.",
   },
   {
     from: "prysm-proposer-boost-lifetime",
     to: "ghost-eligible-head-walk",
     relation: "constrains",
     reason:
-      "제시간 current-slot block에만 임시 score를 더하고 expiry 뒤 제거해 head score의 시간 문맥을 고정합니다.",
+      "제시간에 온 current-slot block에만 임시 score를 더하고 만료 뒤에는 제거해, head score가 어느 시점의 값인지 고정한다.",
   },
   {
     from: "prysm-state-head-finality-separation",
     to: "casper-ffg-checkpoint-link",
     relation: "extends",
     reason:
-      "Head보다 강한 epoch-level evidence를 source·target checkpoint link와 balance로 구체화합니다.",
+      "Head보다 강한 epoch-level evidence를 source·target checkpoint link와 balance로 구체화한다.",
   },
   {
     from: "casper-ffg-checkpoint-link",
     to: "casper-supermajority-justification",
     relation: "produces",
     reason:
-      "같은 checkpoint link에 참여한 eligible effective balance를 2/3 정수 threshold와 비교해 target justification을 만듭니다.",
+      "같은 checkpoint link에 참여한 eligible effective balance를 2/3 정수 threshold와 비교해 target justification을 만든다.",
   },
   {
     from: "casper-supermajority-justification",
     to: "casper-finalization-pattern",
     relation: "produces",
     reason:
-      "최근 justified checkpoint와 bit history가 규격의 epoch-gap pattern을 만족할 때 이전 checkpoint를 finalize합니다.",
+      "최근 justified checkpoint와 bit history가 규격의 epoch-gap pattern을 만족할 때 이전 checkpoint를 finalize한다.",
   },
   {
     from: "casper-supermajority-justification",
@@ -67386,223 +67386,223 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "prysm-finalized-prune-boundary",
     relation: "produces",
     reason:
-      "Finalized checkpoint가 conflict branch와 transient fork-choice cache를 정리할 안전한 protocol 하한을 제공합니다.",
+      "Finalized checkpoint가 conflict branch와 transient fork-choice cache를 정리할 안전한 protocol 하한을 제공한다.",
   },
   {
     from: "weak-subjectivity-checkpoint-anchor",
     to: "prysm-forkchoice-store-events",
     relation: "prerequisite",
     reason:
-      "오래 offline이던 node는 검증한 recent state·block root를 rollback하지 않을 fork-choice anchor로 초기화합니다.",
+      "오래 offline이던 node는 검증한 recent state·block root를 rollback하지 않을 fork-choice anchor로 초기화한다.",
   },
   {
     from: "prysm-validator-duty-signing-boundary",
     to: "validator-signing-request-context",
     relation: "extends",
     reason:
-      "Top-level duty authority를 key·role·slot/epoch·fork domain·signing root·stable ID field로 구체화합니다.",
+      "가장 위의 duty 권한을 key·role·slot/epoch·fork domain·signing root·stable ID field로 구체화한다.",
   },
   {
     from: "prysm-state-head-finality-separation",
     to: "validator-duty-deadline-loop",
     relation: "prerequisite",
     reason:
-      "Validator action은 active head·fork·dependent root를 protocol slot deadline 안에서 관찰해야 합니다.",
+      "Validator는 protocol의 slot 마감 안에서 active head·fork·dependent root를 관찰하고 행동해야 한다.",
   },
   {
     from: "validator-duty-deadline-loop",
     to: "validator-signing-request-context",
     relation: "produces",
     reason:
-      "Duty cache와 slot phase가 실제 서명을 허용할 validator·role·root·deadline 문맥을 만듭니다.",
+      "Duty cache와 slot 단계가 실제 서명을 허용할 validator·role·root·마감의 문맥을 만든다.",
   },
   {
     from: "validator-signing-request-context",
     to: "validator-keymanager-trust-boundary",
     relation: "constrains",
     reason:
-      "Local·derived·remote backend가 arbitrary bytes가 아니라 승인된 chain·fork·duty request만 서명하게 합니다.",
+      "Local·derived·remote backend는 아무 bytes나 서명하지 않고 승인된 chain·fork·duty 요청에만 서명하게 한다.",
   },
   {
     from: "validator-slashing-protection-predicates",
     to: "validator-signing-intent-atomicity",
     relation: "constrains",
     reason:
-      "Proposal conflict·double vote·surround 판정을 intent 기록과 같은 key별 transaction에 넣습니다.",
+      "Proposal 충돌, double vote, surround 판정을 intent 기록과 같은 key별 transaction에 넣는다.",
   },
   {
     from: "validator-signing-request-context",
     to: "validator-signing-intent-atomicity",
     relation: "prerequisite",
     reason:
-      "Stable duty ID와 request digest가 timeout 뒤 same-root replay와 conflicting retry를 구분합니다.",
+      "고정 duty ID와 request digest로 timeout 뒤의 같은 root 재전송과 충돌하는 재시도를 구분한다.",
   },
   {
     from: "validator-signing-intent-atomicity",
     to: "validator-keymanager-trust-boundary",
     relation: "constrains",
     reason:
-      "Signer backend가 달라도 key별 single-writer history와 timeout reconciliation을 authority 경계 전체에 적용합니다.",
+      "Signer backend가 달라도 key별 single writer history와 timeout 상태 맞추기를 권한 경계 전체에 적용한다.",
   },
   {
     from: "validator-signing-intent-atomicity",
     to: "validator-key-migration-fencing",
     relation: "extends",
     reason:
-      "한 process의 원자적 signing owner를 source stop·history transfer·destination enable 순서로 여러 deployment에 확장합니다.",
+      "Process 하나의 원자적 서명 주인을 source 중지·history 이전·destination 켜기 순서로 여러 배포에 넓힌다.",
   },
   {
     from: "validator-slashing-protection-predicates",
     to: "validator-client-release-gate",
     relation: "evaluates",
     reason:
-      "Conflicting proposal·double/surround vote의 allow/deny parity를 모든 backend와 restart에서 검사합니다.",
+      "충돌하는 proposal과 double·surround vote의 allow/deny가 모든 backend와 restart 뒤에도 같은지 검사한다.",
   },
   {
     from: "validator-signing-intent-atomicity",
     to: "validator-client-release-gate",
     relation: "evaluates",
     reason:
-      "Concurrent worker·timeout-after-success·DB crash에서 signature count와 durable intent를 비교합니다.",
+      "동시 worker, 성공 뒤 timeout, DB crash에서 서명 수와 남아 있는 intent를 비교한다.",
   },
   {
     from: "validator-key-migration-fencing",
     to: "validator-client-release-gate",
     relation: "evaluates",
     reason:
-      "EIP-3076 import와 active/standby 전환에서 key별 단일 writer가 보존되는지 확인합니다.",
+      "EIP-3076 import와 active/standby 전환에서 key별 단일 writer가 지켜지는지 확인한다.",
   },
   {
     from: "prysm-spec-code-version-receipt",
     to: "validator-client-release-gate",
     relation: "constrains",
     reason:
-      "Duty timing·signing domain·Prysm keymanager·slashing DB schema를 실제 fork와 code snapshot에 고정합니다.",
+      "Duty 시점·signing domain·Prysm keymanager·slashing DB schema는 실제 fork와 code snapshot에 고정한다.",
   },
   {
     from: "beacon-state-protocol-snapshot",
     to: "prysm-state-identity-key",
     relation: "prerequisite",
     reason:
-      "Block root에 대응하는 post-state가 무엇인지 알아야 cached state와 protocol snapshot의 관계를 설명할 수 있습니다.",
+      "Block root에 대응하는 post-state가 무엇인지 알아야 cache의 state와 프로토콜 snapshot의 관계를 설명할 수 있다.",
   },
   {
     from: "prysm-state-copy-on-write",
     to: "prysm-hot-state-copy-boundary",
     relation: "prerequisite",
     reason:
-      "Cached value를 여러 caller가 공유할 때 controlled clone과 mutation isolation이 필요합니다.",
+      "Cache의 값을 여러 호출자가 함께 쓸 때는 통제된 복제와 변경 격리가 필요하다.",
   },
   {
     from: "prysm-state-identity-key",
     to: "prysm-hot-state-copy-boundary",
     relation: "constrains",
     reason:
-      "Block root로 찾은 cached state를 caller에게 Copy할지 read-only로 공유할지 결정합니다.",
+      "Block root로 찾은 cached state를 caller에게 Copy해 줄지 read-only로 공유할지 정한다.",
   },
   {
     from: "prysm-state-identity-key",
     to: "prysm-state-summary-anchor",
     relation: "prerequisite",
     reason:
-      "Target block root를 고정해야 summary를 읽고 같은 parent chain에서 ancestor state를 찾을 수 있습니다.",
+      "Target block root를 정해야 summary를 읽고 같은 parent chain에서 ancestor state를 찾을 수 있다.",
   },
   {
     from: "prysm-state-summary-anchor",
     to: "prysm-state-replay-plan",
     relation: "produces",
     reason:
-      "Summary의 target slot과 별도로 찾은 ancestor state가 ancestry query의 시작·끝 범위를 만듭니다.",
+      "Summary의 target slot과 따로 찾은 ancestor state가 ancestry query의 시작과 끝 범위를 만든다.",
   },
   {
     from: "beacon-block-pre-post-state-contract",
     to: "prysm-state-replay-plan",
     relation: "prerequisite",
     reason:
-      "Replay의 각 block step은 동일한 deterministic pre/post-state transition을 사용합니다.",
+      "Replay의 블록 한 단계마다 똑같이 결정적인 pre/post-state transition을 쓴다.",
   },
   {
     from: "beacon-epoch-boundary-trigger",
     to: "prysm-state-replay-plan",
     relation: "prerequisite",
     reason:
-      "블록이 없는 slot도 epoch-boundary state mutation을 일으킬 수 있어 replay 입력에 포함됩니다.",
+      "블록이 없는 slot도 epoch-boundary state mutation을 일으킬 수 있어 replay 입력에 포함된다.",
   },
   {
     from: "prysm-state-replay-plan",
     to: "prysm-state-replay-cost",
     relation: "produces",
     reason:
-      "Ordered block 배열과 시작·목표 slot에서 per-slot·block transition 수를 따로 셀 수 있습니다.",
+      "순서를 맞춘 block 배열과 시작·목표 slot이 있으면 per-slot·block transition 수를 따로 셀 수 있다.",
   },
   {
     from: "prysm-state-summary-anchor",
     to: "prysm-state-save-order",
     relation: "prerequisite",
     reason:
-      "Target summary가 어떤 시점에 지속되고 cache가 언제 보이는지 saveStateByRoot의 순서에서 확인합니다.",
+      "Target summary가 언제 DB에 남고 cache가 언제 보이는지는 saveStateByRoot의 순서에서 확인한다.",
   },
   {
     from: "prysm-hot-state-copy-boundary",
     to: "prysm-state-save-order",
     relation: "constrains",
     reason:
-      "일반 read의 Copy와 hot put의 non-copy 동작을 구분해야 cache object의 소유권을 설명할 수 있습니다.",
+      "일반 read는 Copy하고 hot put은 Copy하지 않는다는 차이를 알아야 cache object의 소유권을 설명할 수 있다.",
   },
   {
     from: "prysm-state-replay-plan",
     to: "prysm-state-replay-trust",
     relation: "constrains",
     reason:
-      "Replay가 stored block을 적용할 때 반복하는 transition과 생략하는 검증을 구분합니다.",
+      "Replay가 stored block을 적용할 때 되풀이하는 transition과 건너뛰는 검증을 구분한다.",
   },
   {
     from: "prysm-spec-code-version-receipt",
     to: "prysm-state-replay-trust",
     relation: "constrains",
     reason:
-      "검증 생략과 cache·DB 동작을 실제 Prysm release와 consensus-spec snapshot에 고정합니다.",
+      "검증 생략과 cache·DB 동작은 실제 Prysm release와 consensus-spec snapshot에 고정한다.",
   },
   {
     from: "prysm-consensus-object-lifecycle",
     to: "prysm-beacon-api-rest-registration",
     relation: "prerequisite",
     reason:
-      "Consensus object를 외부 HTTP surface에 노출하는 route와 내부 service registration을 구분합니다.",
+      "consensus object를 외부 HTTP에 여는 route와 내부 service 등록을 구분한다.",
   },
   {
     from: "prysm-state-identity-key",
     to: "beacon-api-state-id-resolution",
     relation: "prerequisite",
     reason:
-      "API의 head·slot·root 문자열을 실제 BeaconState identity와 lookup 경로로 해석합니다.",
+      "API의 head·slot·root 문자열은 실제 BeaconState의 식별값과 lookup 경로로 풀린다.",
   },
   {
     from: "beacon-api-state-id-resolution",
     to: "beacon-api-state-root-identity",
     relation: "produces",
-    reason: "Resolved head block의 state_root가 response data.root가 됩니다.",
+    reason: "찾아낸 head block의 state_root가 응답의 data.root가 된다.",
   },
   {
     from: "beacon-api-state-root-identity",
     to: "beacon-api-metadata-root-boundary",
     relation: "constrains",
     reason:
-      "State root와 state-derived block root를 구분해야 finalized field의 입력을 올바르게 설명할 수 있습니다.",
+      "state root와 state에서 만든 block root를 구분해야 finalized field의 입력을 바르게 설명할 수 있다.",
   },
   {
     from: "beacon-api-state-id-resolution",
     to: "beacon-api-head-multi-read-consistency",
     relation: "evaluates",
     reason:
-      "같은 symbolic head가 root·state·optimistic lookup 사이에서 바뀌는지 reorg fixture로 검사합니다.",
+      "head라는 같은 이름이 root·state·optimistic lookup 사이에서 바뀌는지 reorg fixture로 검사한다.",
   },
   {
     from: "prysm-spec-code-version-receipt",
     to: "beacon-api-error-status-contract",
     relation: "constrains",
     reason:
-      "HTTP status 계약과 실제 Prysm mapping을 고정한 OpenAPI·source commit에 귀속합니다.",
+      "HTTP status 계약과 Prysm의 실제 mapping은 판을 고정한 OpenAPI와 source commit에 귀속한다.",
   },
   {
     from: "reth-execution-client-boundary",
@@ -67892,7 +67892,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reth-payload-build-identity",
     relation: "prerequisite",
     reason:
-      "Engine의 opaque payloadId lifecycle을 Reth의 parent hash와 fork별 attributes 입력에 연결합니다.",
+      "Engine의 opaque payloadId lifecycle을 Reth의 parent hash와 fork별 attributes 입력에 연결한다.",
   },
   {
     from: "reth-chainspec-consumer-parity",
@@ -67988,7 +67988,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reth-backfill-live-handoff-fence",
     relation: "constrains",
     reason:
-      "Consensus head generation과 canonical pointer update를 handoff token에 고정합니다.",
+      "Consensus head generation과 canonical pointer update를 handoff token에 고정한다.",
   },
   {
     from: "reth-backfill-live-handoff-fence",
@@ -68028,7 +68028,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "engine-auth-transport-boundary",
     to: "reth-rpc-auth-before-dispatch",
     relation: "prerequisite",
-    reason: "Engine 인증 규격이 독립 port와 JWT의 보장 범위를 정합니다.",
+    reason: "Engine 인증 규격이 독립 port와 JWT의 보장 범위를 정한다.",
   },
   {
     from: "reth-rpc-auth-before-dispatch",
@@ -68042,7 +68042,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reth-rpc-new-payload-status",
     relation: "prerequisite",
     reason:
-      "활성 fork의 method version과 fields가 candidate admission을 제한합니다.",
+      "활성 fork의 method version과 fields가 candidate admission을 제한한다.",
   },
   {
     from: "reth-rpc-new-payload-status",
@@ -68056,7 +68056,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reth-rpc-forkchoice-canonical-handoff",
     relation: "constrains",
     reason:
-      "Head·safe·finalized를 한 forkchoice state로 적용한 뒤 public latest view가 바뀝니다.",
+      "Head·safe·finalized를 한 forkchoice state로 적용한 뒤 public latest view가 바뀐다.",
   },
   {
     from: "reth-rpc-forkchoice-canonical-handoff",
@@ -68203,7 +68203,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "helios-type-layer-boundary",
     relation: "prerequisite",
     reason:
-      "검증된 light-client header가 consensus commitment에서 execution state view로 넘어가는 상위 신뢰 경계를 제공합니다.",
+      "검증된 light-client header는 consensus commitment에서 execution state view로 넘어가는 상위 신뢰 범위를 제공한다.",
   },
   {
     from: "helios-json-transport-decode",
@@ -68217,7 +68217,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "helios-forked-light-client-header",
     relation: "prerequisite",
     reason:
-      "Active fork의 container schema가 Header variant의 bytes와 root를 결정합니다.",
+      "그때 적용되는 fork의 container schema가 Header 변형의 bytes와 root를 정한다.",
   },
   {
     from: "helios-forked-light-client-header",
@@ -68231,7 +68231,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "helios-sync-aggregate-binding",
     relation: "prerequisite",
     reason:
-      "Signature slot의 current committee positions가 participant bit vector 해석을 고정합니다.",
+      "Signature slot의 current committee positions가 participant bit vector를 읽는 법을 고정한다.",
   },
   {
     from: "bls-signing-root-domain-separation",
@@ -68259,7 +68259,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "helios-ssz-proof-receipt",
     relation: "prerequisite",
     reason:
-      "Generalized index가 committee·finality·execution branch의 sibling 방향과 depth를 정합니다.",
+      "Generalized index가 committee·finality·execution branch에서 sibling의 방향과 깊이를 정한다.",
   },
   {
     from: "helios-forked-light-client-header",
@@ -68300,7 +68300,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "helios-checkpoint-source-age-policy",
     relation: "prerequisite",
     reason:
-      "오래 offline인 light client가 recent trusted checkpoint를 고르는 consensus trust model을 재사용합니다.",
+      "오래 offline인 light client가 recent trusted checkpoint를 고르는 consensus trust model을 재사용한다.",
   },
   {
     from: "helios-network-identity-bundle",
@@ -69473,7 +69473,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "rollup-deterministic-derivation-pipeline",
     relation: "constrains",
     reason:
-      "Sequencer halt·frame 누락·L1 reorg를 서로 다른 failure로 분류해야 reset과 replay 지점을 결정할 수 있습니다.",
+      "거래 순서를 정하는 시퀀서의 중단, 프레임 누락, L1 재구성을 다른 장애로 구별해야 초기화하고 다시 실행할 지점을 정할 수 있다.",
   },
   {
     from: "rollup-deterministic-derivation-pipeline",
@@ -69613,14 +69613,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "nakamoto-common-prefix-confirmation-contract",
     relation: "constrains",
     reason:
-      "Block propagation과 round timing 전제가 깨지면 정직한 chain growth와 common-prefix failure bound를 그대로 적용할 수 없습니다.",
+      "블록 전파와 라운드 시간에 관한 가정이 깨지면 정직한 체인의 성장과 공통 접두부가 깨질 확률의 상한을 그대로 적용할 수 없다.",
   },
   {
     from: "consensus-safety-liveness",
     to: "nakamoto-common-prefix-confirmation-contract",
     relation: "extends",
     reason:
-      "일반 safety·liveness 질문을 PoW ledger의 common prefix·chain growth·chain quality 성질로 구체화합니다.",
+      "합의의 안전성과 진행성에 관한 질문을 작업 증명(PoW) 장부의 공통 접두부와 체인 성장, 체인 품질에 관한 질문으로 구체화한다.",
   },
   {
     from: "nakamoto-common-prefix-confirmation-contract",
@@ -70088,91 +70088,91 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "aave-v3-kink-rate-strategy",
     relation: "prerequisite",
     reason:
-      "Reserve debt가 available liquidity에서 차지하는 usage가 optimal point 전후 variable rate의 입력입니다.",
+      "가용 자금과 부채를 합친 금액 중 빌려준 비율이 기준점 앞뒤의 변동 차입 이율을 정한다.",
   },
   {
     from: "aave-v3-kink-rate-strategy",
     to: "lending-indexed-balance-accounting",
     relation: "produces",
     reason:
-      "Liquidity·variable borrow rate의 시간 누적이 공통 reserve indexes를 전진시킵니다.",
+      "공급 이율과 변동 차입 이율이 시간에 따라 누적돼 자산별 공통 계수가 바뀐다.",
   },
   {
     from: "lending-indexed-balance-accounting",
     to: "aave-v3-health-factor",
     relation: "prerequisite",
     reason:
-      "현재 index가 반영된 collateral·debt balances를 oracle value로 바꿔 account health를 계산합니다.",
+      "현재 계수를 반영한 담보와 부채 잔액을 오라클 가격으로 환산해 계정의 청산 여유를 구한다.",
   },
   {
     from: "aave-v3-health-factor",
     to: "aave-v3-partial-liquidation",
     relation: "prerequisite",
     reason:
-      "HF 1 미만 여부와 source-version threshold가 liquidatable state와 close-factor cap을 정합니다.",
+      "HF가 1 미만인지와 코드 버전별 기준에 따라 청산 가능 여부와 한도가 정해진다.",
   },
   {
     from: "aave-v3-risk-mode-boundary",
     to: "aave-v3-health-factor",
     relation: "constrains",
     reason:
-      "E-Mode category 또는 isolation config가 account에 적용할 threshold·asset compatibility·debt ceiling을 제한합니다.",
+      "E-Mode의 자산 범주와 격리 모드의 설정에 따라 계정에 적용할 청산 비율과 함께 쓸 수 있는 자산, 부채 상한이 달라진다.",
   },
   {
     from: "comet-single-base-market",
     to: "comet-signed-principal-model",
     relation: "produces",
     reason:
-      "Base asset 하나의 supply와 borrow를 signed principal의 양·음 부호로 통합합니다.",
+      "하나의 기준 자산에서 공급과 차입을 원금의 양수와 음수로 나타낸다.",
   },
   {
     from: "lending-indexed-balance-accounting",
     to: "comet-signed-principal-model",
     relation: "extends",
     reason:
-      "공통 scaled balance×index 방식을 supply/borrow 부호와 서로 다른 rounding을 가진 signed principal로 확장합니다.",
+      "환산 잔액에 계수를 곱하는 방식을 부호 있는 원금으로 확장한다. 공급과 차입을 부호로 구별하고 반올림 방향도 달리한다.",
   },
   {
     from: "lending-reserve-utilization",
     to: "comet-independent-rate-curves",
     relation: "prerequisite",
     reason:
-      "Base present borrows/supply utilization이 두 독립 kink curve의 공통 입력이 됩니다.",
+      "기준 자산의 현재 차입액을 공급액으로 나눈 사용률이 기울기가 바뀌는 두 이율 곡선의 공통 입력이다.",
   },
   {
     from: "comet-single-base-market",
     to: "comet-independent-rate-curves",
     relation: "constrains",
     reason:
-      "Interest를 얻거나 내는 대상은 base supply·borrow이며 collateral balances에는 lending index를 적용하지 않습니다.",
+      "기준 자산을 공급하면 이자를 받고 빌리면 이자를 낸다. 담보 잔액에는 대출 이자 계수를 곱하지 않는다.",
   },
   {
     from: "comet-single-base-market",
     to: "comet-borrow-liquidation-factor-separation",
     relation: "constrains",
     reason:
-      "Collateral value는 base debt를 지원하지만 새 borrow와 liquidation에 서로 다른 factor를 사용합니다.",
+      "담보 가치는 기준 자산의 부채를 뒷받침한다. 새 차입과 청산 판단에 각각 다른 비율을 쓴다.",
   },
   {
     from: "comet-signed-principal-model",
     to: "comet-borrow-liquidation-factor-separation",
     relation: "prerequisite",
     reason:
-      "Borrow index가 반영된 negative base present value가 두 collateral liquidity sum의 debt 항이 됩니다.",
+      "차입 계수를 적용한 음수인 기준 자산 잔액이 두 담보 여유 계산에서 부채 항으로 들어간다.",
   },
   {
     from: "comet-borrow-liquidation-factor-separation",
     to: "comet-absorb-reserve-liquidation",
     relation: "prerequisite",
     reason:
-      "Liquidation-factor sum이 음수인 account만 protocol balance sheet로 absorb할 수 있습니다.",
+      "담보에 청산 비율을 적용하고 부채를 뺀 합계가 음수인 계정만 프로토콜이 인수할 수 있다.",
   },
   {
     from: "comet-absorb-reserve-liquidation",
     to: "comet-collateral-sale-reserve-gate",
     relation: "produces",
     reason:
-      "Absorb가 protocol collateral inventory와 reserve shortfall을 만들고 target reserve 아래일 때 별도 sale을 엽니다.",
+      "부채를 인수하면 프로토콜이 담보를 보유하고 준비금으로 부채를 정리한다. 준비금이 목표보다 작으면 별도 판매가 가능하다.",
   },
   {
     from: "claw-independent-reimplementation-snapshot-boundary",
@@ -70591,28 +70591,28 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "pbft-prepared-view-change",
     relation: "prerequisite",
     reason:
-      "PBFT prepare·commit signer sets의 honest overlap을 view-change safety evidence에 연결합니다.",
+      "PBFT의 준비와 확정 단계 모두에 참여한 정직한 서명자를 대표 교체 때 필요한 안전 증거에 연결한다.",
   },
   {
     from: "bft-view-change-evidence",
     to: "pbft-prepared-view-change",
     relation: "extends",
     reason:
-      "일반 leader-change evidence handoff를 PBFT prepared certificate·NEW-VIEW 경로로 구체화합니다.",
+      "PBFT에서는 준비 완료 인증서와 NEW-VIEW 메시지로 대표를 바꿀 때 필요한 증거를 넘긴다.",
   },
   {
     from: "bft-quorum-certificate",
     to: "hotstuff-chained-qc-pacemaker",
     relation: "prerequisite",
     reason:
-      "Typed QC가 parent justification·lock·commit chain과 highest-QC handoff의 공통 evidence입니다.",
+      "형식이 정해진 정족수 인증서(QC)는 부모 블록의 근거와 잠금, 확정으로 이어지는 사슬과 최고 QC 인계에 공통으로 쓰인다.",
   },
   {
     from: "bft-partial-synchrony-progress",
     to: "hotstuff-chained-qc-pacemaker",
     relation: "extends",
     reason:
-      "GST 뒤 leader·message progress를 HotStuff pacemaker와 chained proposal 경로로 구체화합니다.",
+      "GST를 지난 뒤 대표가 일하고 메시지가 오가며 진행되는 과정을 HotStuff의 페이스메이커와 제안이 이어지는 경로로 살펴본다.",
   },
   {
     from: "dag-certified-data-availability",
@@ -70626,7 +70626,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "autobahn-lane-cut-recovery",
     relation: "prerequisite",
     reason:
-      "Consensus가 멈춘 blip과 bounded-delay good interval을 구분해 backlog recovery를 평가합니다.",
+      "합의가 잠시 멈춘 구간과 지연이 상한 안에 들어온 구간을 구분해 밀린 거래를 얼마나 따라잡는지 평가한다.",
   },
   {
     from: "pbft-prepared-view-change",
@@ -70654,7 +70654,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "consensus-family-assumption-matrix",
     relation: "prerequisite",
     reason:
-      "계열별 crash·Byzantine·partition·resource adversary 범위를 먼저 고정합니다.",
+      "합의 계열마다 중단과 비잔틴 장애, 분할과 자원에 관한 가정에서 상대가 할 수 있는 일을 먼저 정한다.",
   },
   {
     from: "permissionless-sybil-resource-weight",
@@ -70675,7 +70675,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "consensus-finality-semantics-boundary",
     relation: "constrains",
     reason:
-      "Finality safety와 network recovery 뒤 progress를 하나의 latency 숫자로 합치지 못하게 합니다.",
+      "최종 확정의 안전성과 통신 회복 뒤의 진행성을 지연 시간 하나로 합쳐 평가할 수는 없다.",
   },
   {
     from: "consensus-family-assumption-matrix",
@@ -70703,21 +70703,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "consensus-workload-fault-release-gate",
     relation: "evaluates",
     reason:
-      "Conflict 0 hard gate와 GST 뒤 recovery metric을 별도 oracle로 둡니다.",
+      "충돌이 0건이어야 한다는 필수 조건과 GST 뒤의 회복 지표를 별도의 기준으로 삼는다.",
   },
   {
     from: "bft-quorum-certificate",
     to: "dag-certified-data-availability",
     relation: "extends",
     reason:
-      "Typed signer evidence를 transaction batch storage acknowledgement와 digest certificate로 확장합니다.",
+      "같은 형식의 서명 증거를 거래 묶음을 보관했다는 응답과 요약값 인증서에도 적용한다.",
   },
   {
     from: "bft-honest-quorum-intersection",
     to: "dag-parent-quorum-overlap",
     relation: "extends",
     reason:
-      "같은 2q−n set 산술을 DAG의 이전-round parent connectivity에 적용하되 commit 의미와 분리합니다.",
+      "DAG가 직전 라운드의 부모와 연결된 관계에 같은 2q−n 집합 계산을 적용하되 확정과는 구분한다.",
   },
   {
     from: "dag-certified-data-availability",
@@ -70738,7 +70738,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "dag-anchor-causal-linearization",
     relation: "constrains",
     reason:
-      "동일 certified DAG를 local arrival가 아닌 deterministic order로 deliver해야 합니다.",
+      "같은 인증을 받은 DAG는 각자 받은 차례가 달라도 항상 같은 순서로 전달해야 한다.",
   },
   {
     from: "dag-certified-data-availability",
@@ -70759,70 +70759,70 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "dag-order-execution-state-separation",
     relation: "constrains",
     reason:
-      "같은 ordered transactions도 deterministic application transition을 거쳐야 state hash가 같습니다.",
+      "거래 순서가 같아도 응용 프로그램이 결정적으로 상태를 바꿔야 상태 해시가 같다.",
   },
   {
     from: "partial-synchrony-gst",
     to: "tendermint-height-round-step-machine",
     relation: "prerequisite",
     reason:
-      "Timeout으로 round를 바꾸되 GST 전 정지를 허용하는 timing 전제를 제공합니다.",
+      "대기 시간이 끝나면 라운드를 바꾸고 GST 전에는 진행이 멈출 수 있다고 가정한다.",
   },
   {
     from: "bft-weight-membership-snapshot",
     to: "tendermint-weighted-precommit-threshold",
     relation: "prerequisite",
     reason:
-      "Commit signer를 key 수가 아니라 해당 height의 historical voting power로 셉니다.",
+      "확정에 서명한 사람의 키 개수를 세는 대신 그 높이에서 보유했던 투표권을 합친다.",
   },
   {
     from: "tendermint-height-round-step-machine",
     to: "tendermint-weighted-precommit-threshold",
     relation: "produces",
     reason:
-      "같은 height·round·BlockID의 Precommit step votes가 commit certificate 후보가 됩니다.",
+      "같은 높이와 라운드, 블록 ID를 가리키는 2차 투표가 블록을 확정할 증서의 후보가 된다.",
   },
   {
     from: "bft-lock-certificate-safety",
     to: "tendermint-pol-lock-transition",
     relation: "extends",
     reason:
-      "일반 lock safety를 +2/3 prevote PoLC와 higher-round relock 조건으로 구체화합니다.",
+      "잠금의 안전성을 +2/3 사전 투표의 잠금 변경 증거(PoLC)와 더 높은 라운드의 재잠금 조건으로 설명한다.",
   },
   {
     from: "tendermint-weighted-precommit-threshold",
     to: "tendermint-pol-lock-transition",
     relation: "constrains",
     reason:
-      "같은 weighted membership의 prevote quorum이 lock 근거이고 precommit quorum이 결정 근거입니다.",
+      "같은 검증자 명부와 투표권을 기준으로 1차 투표 정족수는 잠금의 근거가 되고 2차 투표 정족수는 결정의 근거가 된다.",
   },
   {
     from: "tendermint-pol-lock-transition",
     to: "tendermint-gst-timeout-progress",
     relation: "constrains",
     reason:
-      "Timeout·round change가 stale proposal로 기존 safety lock을 지우지 못하게 합니다.",
+      "시간이 초과되거나 라운드가 바뀌었을 때 오래된 제안으로 기존 잠금을 지우지 못하게 한다.",
   },
   {
     from: "bft-partial-synchrony-progress",
     to: "tendermint-gst-timeout-progress",
     relation: "extends",
     reason:
-      "GST 뒤 bounded delay·honest power·valid proposer 조건을 Tendermint round progress로 구체화합니다.",
+      "GST 뒤 지연 상한과 정직한 쪽의 투표권, 유효한 제안자 조건이 Tendermint 라운드의 진행으로 어떻게 이어지는지 본다.",
   },
   {
     from: "tendermint-height-round-step-machine",
     to: "cometbft-height-round-step-state",
     relation: "extends",
     reason:
-      "역사적 Tendermint state machine을 현재 CometBFT runtime owner와 연결하되 release별 구현은 별도 고정합니다.",
+      "초기 Tendermint 상태 머신을 현재 CometBFT에서 실행하는 부분과 연결한다. 실제 구현은 버전별로 구분해 확인한다.",
   },
   {
     from: "tendermint-pol-lock-transition",
     to: "cometbft-pol-lock-transition",
     relation: "extends",
     reason:
-      "역사적 PoLC lock 의미가 현재 CometBFT canonical implementation analysis로 이어집니다.",
+      "초기 설계에서 PoLC에 따라 잠금을 다룬 원리를 바탕으로 현재 CometBFT의 기준 구현을 살펴본다.",
   },
   {
     from: "worker-trust-path-boundary",
@@ -71528,56 +71528,56 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "ethereum-mpt-canonical-update-root",
     relation: "prerequisite",
     reason:
-      "Key hashing과 node hashing은 exact typed bytes·domain·serialization을 먼저 고정해야 합니다.",
+      "키와 노드를 해시하기 전에 각각 어떤 종류의 입력에 어떤 바이트 표현과 직렬화 규칙을 쓰는지 정한다.",
   },
   {
     from: "ethereum-rlp-canonical-boundary",
     to: "ethereum-mpt-canonical-update-root",
     relation: "prerequisite",
     reason:
-      "Branch/extension/leaf logical node를 단 하나의 canonical RLP bytes로 commitment합니다.",
+      "분기, 연장, 잎은 논리적으로 같은 노드에 하나의 정규 RLP 표현만 허용한다.",
   },
   {
     from: "ethereum-mpt-secure-key-nibbles",
     to: "ethereum-mpt-canonical-update-root",
     relation: "prerequisite",
     reason:
-      "Keccak key를 64 nibbles로 나눈 exact path가 node split·traversal 위치를 정합니다.",
+      "키의 Keccak 해시를 니블 64개로 나눈 경로가 노드를 나눌 위치와 찾아갈 길을 정한다.",
   },
   {
     from: "ethereum-mpt-compressed-node-encoding",
     to: "ethereum-mpt-canonical-update-root",
     relation: "prerequisite",
     reason:
-      "Branch·extension·leaf와 compact path, inline/hash reference 규칙이 update 후 node bytes를 정합니다.",
+      "갱신 뒤의 노드 바이트는 분기와 연장, 잎의 구조와 경로 압축, 원문 또는 해시를 넣는 규칙에 따라 정해진다.",
   },
   {
     from: "ethereum-mpt-account-storage-commitment",
     to: "ethereum-mpt-canonical-update-root",
     relation: "constrains",
     reason:
-      "Storage root가 account RLP에 중첩되고 다시 global state root에 들어가는 commitment 계층을 보존합니다.",
+      "저장소 루트는 계정의 RLP에 들어간다. 이 계정 값은 다시 전체 상태 루트와 연결된다.",
   },
   {
     from: "ethereum-mpt-canonical-update-root",
     to: "ethereum-mpt-encoding-proof-release-gate",
     relation: "evaluates",
     reason:
-      "Insert/update/delete 뒤 root와 emitted node set을 pinned reference source와 비교합니다.",
+      "삽입과 갱신, 삭제가 끝난 뒤의 루트와 생성한 노드 목록을 고정한 참조 구현과 대조한다.",
   },
   {
     from: "merkle-selective-opening",
     to: "ethereum-mpt-encoding-proof-release-gate",
     relation: "extends",
     reason:
-      "Generic sibling/path opening을 variable-length MPT node chain·inline/hash references에 적용합니다.",
+      "형제 노드와 경로를 확인하는 원리를 길이가 제각기 다른 MPT 노드와 원문 또는 해시 참조에 적용한다.",
   },
   {
     from: "ethereum-mpt-absence-proof",
     to: "ethereum-mpt-encoding-proof-release-gate",
     relation: "evaluates",
     reason:
-      "Empty branch와 mismatching leaf/extension의 valid absence를 truncated/malformed proof와 구분합니다.",
+      "검증한 빈 분기나 잎과 연장 노드의 경로 차이로 확인한 부재를 잘리거나 형식이 틀린 증명과 구별한다.",
   },
   {
     from: "dlp-assumption-family-separation",
@@ -73005,7 +73005,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "oasis-consensus-runtime-separation",
     relation: "prerequisite",
     reason:
-      "Consensus가 정한 input order와 runtime이 계산한 deterministic state transition의 owner를 분리합니다.",
+      "입력 순서는 합의가 정한다. 정해진 입력으로 상태 변화를 결정적으로 계산하는 일은 실행 환경이 맡는다.",
   },
   {
     from: "oasis-consensus-runtime-separation",
@@ -73202,26 +73202,26 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "password-hash-parameter-record",
     relation: "produces",
     reason:
-      "Credential은 reversible encryption 대신 password-hash record로 저장합니다.",
+      "비밀번호는 로그인 검증에 필요한 해시값과 설정을 보관한다.",
   },
   {
     from: "data-protection-primitive-selection",
     to: "kms-key-lifecycle-envelope",
     relation: "prerequisite",
-    reason: "Data 목적·tenant·보존기간이 DEK/KEK scope를 정합니다.",
+    reason: "자료를 쓰는 목적과 소속 조직, 보관 기간이 각 키로 보호할 범위를 정한다.",
   },
   {
     from: "kms-key-lifecycle-envelope",
     to: "encryption-rotation-recovery-gate",
     relation: "evaluates",
-    reason: "Generation·backup receipt가 rotation과 recovery를 검증합니다.",
+    reason: "키의 버전과 백업 기록을 대조해 교체와 복구가 제대로 끝났는지 확인한다.",
   },
   {
     from: "password-hash-parameter-record",
     to: "encryption-rotation-recovery-gate",
     relation: "evaluates",
     reason:
-      "Offline guess 비용과 login rehash를 breach fixture에서 검사합니다.",
+      "시험용 계정에서 해시 설정이 정책과 일치하고 로그인 후 필요한 설정이 갱신되는지 확인한다.",
   },
   {
     from: "ec-scalar-multiplication",
@@ -73878,98 +73878,98 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "backup-copy-failure-domain",
     relation: "constrains",
     reason:
-      "업무가 허용한 손실·중단 범위가 사본 주기·retention·독립 배치 요구를 정합니다.",
+      "허용할 수 있는 자료 손실과 업무 중단 시간에 따라 사본을 만드는 주기와 보관 기간, 장소를 정한다.",
   },
   {
     from: "kms-key-lifecycle-envelope",
     to: "backup-copy-failure-domain",
     relation: "constrains",
     reason:
-      "Backup ciphertext와 wrapped key의 별도 custody·recovery가 사본의 실제 failure domain을 정합니다.",
+      "암호화한 백업과 그 자료를 여는 데 필요한 키를 따로 보관한다. 한 곳에 장애가 났을 때 두 가지를 모두 복구할 수 있는지 확인한다.",
   },
   {
     from: "backup-copy-failure-domain",
     to: "restore-dependency-consistency-point",
     relation: "produces",
     reason:
-      "독립적으로 보존한 versioned 사본을 같은 recovery generation으로 선택해 복원합니다.",
+      "서로 다른 곳에 보존한 사본 가운데 자료와 버전이 맞는 한 묶음을 골라 복원한다.",
   },
   {
     from: "restore-dependency-consistency-point",
     to: "recovery-drill-release-gate",
     relation: "evaluates",
     reason:
-      "Dependency·기술·업무 oracle을 통과한 consistency point만 traffic 전환 후보가 됩니다.",
+      "관련 자료가 서로 맞고 기술 점검과 업무 시험을 통과한 시점만 실제 요청을 받을 후보로 삼는다.",
   },
   {
     from: "encryption-rotation-recovery-gate",
     to: "recovery-drill-release-gate",
     relation: "prerequisite",
     reason:
-      "Backup key loss·rotation 중단에서도 decrypt·restore·rollback이 가능한지 함께 검사합니다.",
+      "키를 잃거나 교체 도중 작업이 멈췄을 때 어떤 사본을 읽고 복원할 수 있는지 시험한다. 복구에 실패하면 배포를 멈추고 안전한 이전 상태로 돌아갈 수 있는지도 확인한다.",
   },
   {
     from: "incident-state-severity-owner",
     to: "containment-evidence-preservation",
     relation: "produces",
     reason:
-      "확정한 scope·severity·owner가 containment action과 evidence budget을 정합니다.",
+      "사고의 범위와 심각도를 판단한 뒤 대응 책임자가 제한할 작업과 증거 수집에 쓸 시간을 정한다.",
   },
   {
     from: "containment-evidence-preservation",
     to: "incident-recovery-acceptance",
     relation: "prerequisite",
     reason:
-      "보존한 evidence와 typed containment receipt가 eradication·identity recovery 검증의 입력이 됩니다.",
+      "보존한 자료와 조치 기록을 대조해 원인을 제거했는지, 노출된 권한을 정리했는지 확인한다.",
   },
   {
     from: "incident-recovery-acceptance",
     to: "postincident-control-verification",
     relation: "produces",
     reason:
-      "사고 timeline·복구 failure가 owner와 acceptance test가 있는 후속 control을 만듭니다.",
+      "복구에 실패한 시점과 당시의 상황을 살펴 후속 조치와 담당자, 시험 기준을 정한다.",
   },
   {
     from: "postmortem-lesson-boundary",
     to: "postincident-control-verification",
     relation: "extends",
     reason:
-      "Generic postmortem·lesson 경계를 security incident의 재주입·release verification으로 구체화한다.",
+      "회고에서 얻은 교훈을 보안 사고에 적용해 같은 조건에서 대응을 다시 시험하고 개선한 절차의 적용 여부를 결정한다.",
   },
   {
     from: "secure-development-change-contract",
     to: "security-verification-layering",
     relation: "constrains",
     reason:
-      "Threat actor·forbidden effect·oracle가 필요한 review·test·scanner 범위를 정합니다.",
+      "누구의 어떤 행동을 막을지, 결과를 어떻게 판단할지에 따라 필요한 검토와 시험, 자동 검사의 범위가 달라진다.",
   },
   {
     from: "security-verification-layering",
     to: "software-artifact-provenance-promotion",
     relation: "produces",
     reason:
-      "검증 receipt가 정확한 source·dependency·builder generation에 묶여야 배포 artifact를 식별할 수 있습니다.",
+      "검사 기록에 정확한 코드와 의존성, 빌드 환경의 버전을 남겨야 검사한 파일을 찾을 수 있다.",
   },
   {
     from: "run-artifact-provenance",
     to: "software-artifact-provenance-promotion",
     relation: "extends",
     reason:
-      "Generic run-to-artifact provenance를 software build·SBOM·signature·environment promotion으로 구체화한다.",
+      "프로그램을 실행한 기록에서 결과물까지 따라가는 방법을 빌드, 구성 명세, 서명, 환경별 배포에 적용한다.",
   },
   {
     from: "software-artifact-provenance-promotion",
     to: "secure-change-release-gate",
     relation: "prerequisite",
     reason:
-      "검사한 것과 같은 immutable digest만 canary·production 승격 후보가 됩니다.",
+      "시험한 파일과 식별값이 같은 파일만 일부에 먼저 적용하거나 운영 환경에 배포한다.",
   },
   {
     from: "security-verification-layering",
     to: "secure-change-release-gate",
     relation: "evaluates",
     reason:
-      "Deterministic negative test와 risk-specific security findings가 release decision의 독립 입력입니다.",
+      "금지한 요청이 실패했는지, 예상한 위험에 맞는 검사에서 무엇을 찾았는지를 각각 확인해 배포를 결정한다.",
   },
   {
     from: "network-segmentation-reachability-boundary",
@@ -73983,28 +73983,28 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "detection-enforcement-observation-separation",
     relation: "constrains",
     reason:
-      "실제 packet/request path와 enforcement point가 signal·allow·drop 결과의 owner를 정합니다.",
+      "패킷과 요청이 지난 지점을 따라가며 어느 장치에서 무엇을 탐지하고 허용하거나 막았는지 확인한다.",
   },
   {
     from: "detection-enforcement-observation-separation",
     to: "security-telemetry-correlation-receipt",
     relation: "produces",
     reason:
-      "각 sensor·enforcer의 local result가 raw event에서 case·response까지 correlation input이 됩니다.",
+      "장치별 판정과 조치 기록을 모아 같은 사건을 찾고 대응 과정을 재구성한다.",
   },
   {
     from: "security-telemetry-correlation-receipt",
     to: "security-infrastructure-release-gate",
     relation: "evaluates",
     reason:
-      "Paired traffic에서 signal·action·delivery provenance와 latency를 재생해 candidate policy를 검증합니다.",
+      "두 정책에 같은 요청을 보낸 뒤 경보부터 조치와 담당자 전달까지의 기록과 소요 시간을 비교한다.",
   },
   {
     from: "security-zone-flow-enforcement",
     to: "security-infrastructure-release-gate",
     relation: "evaluates",
     reason:
-      "허용 flow 성공과 forbidden network effect 0을 같은 policy generation에서 확인합니다.",
+      "같은 버전의 정책에서 정상 통신이 성공하고 금지한 통신은 한 번도 성공하지 않았는지 확인한다.",
   },
   {
     from: "aml-control-responsibility-chain",
@@ -74150,7 +74150,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "privacy-deletion-derivative-closure",
     relation: "constrains",
     reason:
-      "Immutable backup·key·restore failure domain이 즉시 삭제와 tombstone 재삭제의 실제 가능 범위를 정합니다.",
+      "보존 중인 사본을 변경할 수 있는지와 키 관리, 복원 절차에 따라 즉시 지울 수 있는 자료와 복구 후 삭제 기록을 다시 적용해야 하는 자료가 달라진다.",
   },
   {
     from: "privacy-deletion-derivative-closure",
@@ -74563,7 +74563,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "commonware-broadcast-local-feedback-boundary",
     relation: "contrasts",
     reason:
-      "Local enqueue feedback은 replicas의 동일 순서·agreement·commit을 요구하는 total-order broadcast와 다릅니다.",
+      "자기 쪽 대기열에 들어갔다는 응답은 복제본 사이에 같은 순서와 일치, 확정을 요구하는 전체 순서 방송과 다르다.",
   },
   {
     from: "commonware-broadcast-local-feedback-boundary",
@@ -74724,7 +74724,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "avalanche-random-subsample-poll",
     relation: "constrains",
     reason:
-      "Membership·Byzantine fraction·sampling과 omission model이 한 poll의 확률 의미를 정합니다.",
+      "한 번의 표본 조사에서 나온 확률이 무엇을 뜻하는지는 참여자 구성과 비잔틴 비율, 표본을 뽑는 방식과 누락 모델에 달려 있다.",
   },
   {
     from: "avalanche-random-subsample-poll",
@@ -74787,7 +74787,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "gpbft-weighted-strong-quorum",
     relation: "extends",
     reason:
-      "Equal-weight 교집합 정본을 historical voting-power strict 2/3 초과 threshold로 구체화합니다.",
+      "표 무게가 같을 때의 교집합 원리를 당시 투표권에 적용하면 2/3를 엄격히 넘어야 한다.",
   },
   {
     from: "gpbft-weighted-strong-quorum",
@@ -74815,7 +74815,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "gpbft-partial-synchrony-rebroadcast",
     relation: "constrains",
     reason:
-      "Timeout과 rebroadcast의 liveness 주장은 GST 뒤 bounded message delay에 한정됩니다.",
+      "대기 시간 만료와 재전파를 통해 진행성을 얻는다는 주장은 GST 뒤에 메시지 지연의 상한이 있는 경우에 한정한다.",
   },
   {
     from: "filecoin-ec-weighted-head-selection",
@@ -75284,7 +75284,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "bullshark-variant-liveness-envelope",
     relation: "constrains",
     reason:
-      "Standalone partial-synchrony path의 eventual commit 주장을 GST 뒤 bounded delivery 조건에 한정합니다.",
+      "별도의 부분 동기 경로에서 결국 확정할 수 있다는 주장은 GST 뒤에 전달 시간의 상한이 있을 때만 성립한다.",
   },
   {
     from: "bullshark-subdag-deterministic-flatten",
@@ -75319,7 +75319,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "autobahn-prepare-confirm-fast-view",
     relation: "constrains",
     reason:
-      "Safety threshold는 지연 중에도 유지하고 timeout·view progress는 good interval의 bounded delivery에 의존합니다.",
+      "지연이 생겨도 안전성에 필요한 문턱은 지킨다. 대기 시간이 끝나고 다음 뷰(view)로 진행하려면 통신이 원활한 구간에서 전달 시간에 상한이 있어야 한다.",
   },
   {
     from: "autobahn-prepare-confirm-fast-view",
@@ -75438,7 +75438,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "wallet-recovery-generation",
     relation: "extends",
     reason:
-      "일반 key lifecycle을 wallet share·approver·signer·recovery artifact generation으로 구체화합니다.",
+      "키 관리 원칙을 지갑에 적용할 때는 분할 보관한 자료와 승인자, 서명 담당자, 복구 자료의 버전을 함께 확인한다.",
   },
   {
     from: "withdrawal-intent-chain-reconciliation",
@@ -75536,293 +75536,293 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "pbft-preprepare-slot-admission",
     relation: "prerequisite",
     reason:
-      "Authenticated view·sequence·digest domain이 primary의 same-slot equivocation을 식별합니다.",
+      "인증한 진행 차수와 순번, 요약값의 적용 범위로 대표가 같은 자리에 모순된 두 제안을 보냈는지 식별한다.",
   },
   {
     from: "pbft-preprepare-slot-admission",
     to: "pbft-prepared-commit-local-lifecycle",
     relation: "produces",
     reason:
-      "승인된 하나의 slot tuple만 matching PREPARE·COMMIT evidence의 입력이 됩니다.",
+      "승인을 마친 한 자리의 뷰와 순번, 요약값을 기준으로 일치하는 PREPARE와 COMMIT 증거만 모은다.",
   },
   {
     from: "bft-honest-quorum-intersection",
     to: "pbft-prepared-commit-local-lifecycle",
     relation: "prerequisite",
     reason:
-      "Prepared와 commit quorums의 honest intersection이 conflicting prepared histories를 막습니다.",
+      "준비를 마친 정족수와 확정 정족수에 공통으로 속한 정직한 참여자가 충돌하는 준비 이력이 생기는 일을 막는다.",
   },
   {
     from: "pbft-prepared-commit-local-lifecycle",
     to: "pbft-client-result-reply-certificate",
     relation: "produces",
     reason:
-      "Committed-local requests를 sequence 순으로 실행한 결과만 client reply candidate가 됩니다.",
+      "committed-local에 이른 요청을 순번대로 실행한 결과만 클라이언트에 보낼 수 있다.",
   },
   {
     from: "pbft-prepared-view-change",
     to: "pbft-stable-checkpoint-watermark",
     relation: "constrains",
     reason:
-      "View-change reconstruction은 stable checkpoint 위 prepared slots만 안전하게 운반합니다.",
+      "뷰를 바꿀 때는 안정된 체크포인트 이후의 순번 가운데 준비를 마친 자리를 안전하게 이어받는다.",
   },
   {
     from: "pbft-stable-checkpoint-watermark",
     to: "pbft-client-result-reply-certificate",
     relation: "constrains",
     reason:
-      "Restart state transfer와 replay가 client timestamp cache·executed result를 보존해야 합니다.",
+      "재시작한 뒤 상태를 넘겨받고 로그를 재생할 때도 클라이언트의 타임스탬프 기록과 실행 결과를 보존해야 한다.",
   },
   {
     from: "bft-lock-certificate-safety",
     to: "hotstuff-safe-node-vote-rule",
     relation: "extends",
     reason:
-      "Generic lock safety를 branch extension 또는 higher justifyQC라는 HotStuff vote predicate로 구체화합니다.",
+      "잠금이 안전하려면 HotStuff의 투표 조건에서 잠근 가지를 연장하거나 더 높은 justifyQC를 제시해야 한다.",
   },
   {
     from: "hotstuff-safe-node-vote-rule",
     to: "hotstuff-threshold-qc-collector-boundary",
     relation: "produces",
     reason:
-      "Safe one-vote shares만 same-view block QC의 admissible inputs가 됩니다.",
+      "안전 규칙과 한 뷰에서 한 번만 투표하는 규칙을 지킨 표만 같은 뷰의 블록 QC를 만드는 데 쓸 수 있다.",
   },
   {
     from: "hotstuff-threshold-qc-collector-boundary",
     to: "hotstuff-three-chain-commit",
     relation: "produces",
     reason:
-      "Direct-parent chained QCs가 oldest block commit pattern을 만듭니다.",
+      "바로 앞 부모를 가리키는 QC가 차례로 이어지면 가장 오래된 블록을 확정할 조건이 생긴다.",
   },
   {
     from: "partial-synchrony-gst",
     to: "hotstuff-pacemaker-core-separation",
     relation: "constrains",
     reason:
-      "Pacemaker progress는 GST 뒤 timing condition에 의존하지만 QC·lock safety는 지연 중에도 유지됩니다.",
+      "라운드 진행을 조율하는 페이스메이커는 GST 뒤의 시간 조건에 의존하지만 정족수 인증서(QC)와 잠금에 따른 안전성은 지연 중에도 유지된다.",
   },
   {
     from: "hotstuff-safe-node-vote-rule",
     to: "hotstuff2-two-phase-double-certificate",
     relation: "prerequisite",
     reason:
-      "HotStuff-2의 두 투표 단계도 lock을 지키는 제안에만 표를 보내 이중 인증서를 만듭니다.",
+      "HotStuff-2의 두 투표 단계에서도 잠금을 지키는 제안에만 표를 보내 이중 인증서를 만든다.",
   },
   {
     from: "hotstuff2-two-phase-double-certificate",
     to: "hotstuff2-responsive-or-delta-view-entry",
     relation: "produces",
     reason:
-      "직전 view의 이중 인증서가 있으면 잠금 보고를 기다리지 않고 다음 view를 시작할 수 있습니다.",
+      "직전 뷰의 이중 인증서가 있으면 잠금 보고를 기다리지 않고 다음 뷰를 시작할 수 있다.",
   },
   {
     from: "hotstuff2-lock-report-wait-boundary",
     to: "hotstuff2-responsive-or-delta-view-entry",
     relation: "produces",
     reason:
-      "빠른 진입 증거가 없으면 Ppc + Δ 동안 정상 복제본의 잠금 보고를 받은 뒤 가장 높은 인증서가 새 제안의 부모를 정합니다.",
+      "바로 시작할 증거가 없다면 Ppc + Δ 동안 정상 복제본의 잠금 보고를 받은 뒤 가장 높은 인증서로 새 제안의 부모를 정한다.",
   },
   {
     from: "partial-synchrony-gst",
     to: "hotstuff2-responsive-or-delta-view-entry",
     relation: "constrains",
     reason:
-      "Ppc + Δ 대기와 최종적인 진행은 알 수 없는 GST가 지난 뒤 메시지 지연 상한이 유지될 때 성립합니다.",
+      "언제일지 모르는 GST가 지난 뒤 메시지 지연의 상한이 유지될 때 Ppc + Δ만큼 기다리는 규칙과 결국 진행한다는 보장이 성립한다.",
   },
   {
     from: "hotstuff-pacemaker-core-separation",
     to: "hotstuff2-pacemaker-cost-envelope",
     relation: "extends",
     reason:
-      "합의 핵심과 pacemaker의 분리를 정상 view의 두 단계 비용과 장애 뒤의 복구 비용 비교로 확장합니다.",
+      "합의 규칙과 페이스메이커를 구분한 뒤 정상 뷰의 두 단계에 드는 비용과 장애 뒤의 복구 비용을 비교한다.",
   },
   {
     from: "bft-lock-certificate-safety",
     to: "jolteon-one-lock-two-chain-commit",
     relation: "extends",
     reason:
-      "인증서 lock의 안전성을 qchigh 갱신과 직접 이어진 연속 round의 two-chain 커밋 규칙으로 구체화합니다.",
+      "인증서에 따른 잠금의 안전성을 qchigh 갱신과 직접 이어진 연속 라운드의 두 사슬 확정 규칙으로 설명한다.",
   },
   {
     from: "bft-quorum-certificate",
     to: "jolteon-timeout-highqc-safe-vote",
     relation: "prerequisite",
     reason:
-      "Timeout마다 담긴 QC의 서명과 round를 검증해야 다음 제안이 따라야 할 가장 높은 QC를 고를 수 있습니다.",
+      "대기 시간 만료 메시지마다 들어 있는 QC의 서명과 라운드를 검증해야 다음 제안이 따라야 할 가장 높은 QC를 고를 수 있다.",
   },
   {
     from: "jolteon-timeout-highqc-safe-vote",
     to: "jolteon-one-lock-two-chain-commit",
     relation: "constrains",
     reason:
-      "장애 round 뒤 제안이 TC의 가장 높은 QC보다 낮은 가지에서 잘못된 two-chain을 만들지 못하게 합니다.",
+      "장애 다음 라운드에서 TC의 가장 높은 QC보다 낮은 가지를 이어 확정 조건이 맞는 것처럼 잘못 판단하는 일을 막는다.",
   },
   {
     from: "jolteon-timeout-highqc-safe-vote",
     to: "ditto-state-aware-mvba-fallback",
     relation: "prerequisite",
     reason:
-      "Timeout 정족수와 qchigh를 반영한 유효성 검사가 비동기 fallback에 들어갈 후보를 제한합니다.",
+      "시간 초과 정족수와 qchigh를 반영한 유효성 검사로 비동기 대체 경로에 들어갈 후보를 제한한다.",
   },
   {
     from: "ditto-state-aware-mvba-fallback",
     to: "ditto-sync-fallback-rejoin-envelope",
     relation: "produces",
     reason:
-      "MVBA 결정은 조상 커밋, 결정 블록 재인증과 정상 경로 복귀의 입력이 됩니다.",
+      "MVBA의 결정에 따라 조상을 확정하고 결정한 블록을 다시 인증한 뒤 정상 경로로 돌아간다.",
   },
   {
     from: "smr-client-effect-boundary",
     to: "ditto-sync-fallback-rejoin-envelope",
     relation: "constrains",
     reason:
-      "Fallback 결정과 결정적 실행, 상태 루트와 클라이언트의 외부 결과를 구분합니다.",
+      "대체 경로에서 내린 결정과 결정적 실행, 상태 루트와 클라이언트가 외부에서 본 결과를 구분한다.",
   },
   {
     from: "stablecoin-arrangement-function-map",
     to: "stablecoin-target-redemption-boundary",
     relation: "constrains",
     reason:
-      "각 기능 owner와 claim을 알면 target·market price를 전체 상환 보장으로 확대하지 않습니다.",
+      "기능별 책임자와 청구 상대를 구분하면 목표 가격이나 체결가만으로 전액 상환을 기대하기 어려운 이유를 알 수 있다.",
   },
   {
     from: "stablecoin-target-redemption-boundary",
     to: "stablecoin-backing-mechanism-risk",
     relation: "prerequisite",
     reason:
-      "상환 claim과 market price를 분리해야 backing mechanism별 실제 loss owner를 비교할 수 있습니다.",
+      "상환 청구권과 시장 가격을 구분해야 가치를 뒷받침하는 방식별로 실제 손실 부담자를 비교할 수 있다.",
   },
   {
     from: "stablecoin-backing-mechanism-risk",
     to: "stablecoin-release-gate",
     relation: "evaluates",
     reason:
-      "Mechanism별 reserve·oracle·liquidity failures가 stress release matrix의 입력입니다.",
+      "준비금과 오라클, 유동성에 문제가 생긴 상황을 방식별로 나눠 도입 전 시험표에 적는다.",
   },
   {
     from: "stablecoin-arrangement-function-map",
     to: "stablecoin-release-gate",
     relation: "constrains",
     reason:
-      "Release evidence를 issuer·custodian·protocol·bridge owner별로 귀속합니다.",
+      "발행자와 보관 기관, 프로토콜과 브리지를 담당하는 주체별로 도입 판단에 필요한 증거를 나눈다.",
   },
   {
     from: "stablecoin-arrangement-function-map",
     to: "usdc-issuer-mint-redemption-ledger",
     relation: "extends",
     reason:
-      "Generic issuance/redemption 기능을 Circle Mint fiat·chain receipts로 구체화합니다.",
+      "Circle Mint의 은행 입출금 기록과 체인 기록을 대조해 발행과 상환을 추적한다.",
   },
   {
     from: "stablecoin-target-redemption-boundary",
     to: "usdc-redemption-right-market-price-boundary",
     relation: "extends",
     reason:
-      "일반적인 target·redemption 경계를 Circle Mint 자격·USDC 약관·제3자 시장가격에 적용합니다.",
+      "목표 가격과 상환 조건의 차이를 Circle Mint 자격과 USDC 약관, 제3자 시장 가격으로 확인한다.",
   },
   {
     from: "usdc-redemption-right-market-price-boundary",
     to: "usdc-issuer-mint-redemption-ledger",
     relation: "constrains",
     reason:
-      "직접 상환 자격을 먼저 구분해야 burn receipt와 실제 bank payout을 같은 완료 상태로 오해하지 않습니다.",
+      "직접 상환 자격을 확인한 뒤 소각 영수증과 실제 은행 지급 기록을 따로 대조한다.",
   },
   {
     from: "usdc-issuer-mint-redemption-ledger",
     to: "usdc-reserve-circulation-snapshot",
     relation: "produces",
-    reason: "Confirmed mint·burn이 chain supply snapshot 변화량을 만듭니다.",
+    reason: "체인에서 확정된 발행과 소각에 따라 기준 시점의 공급량이 달라진다.",
   },
   {
     from: "usdc-admin-control-boundary",
     to: "usdc-issuer-mint-redemption-ledger",
     relation: "constrains",
     reason:
-      "Minter·pause·blacklist·upgrade 권한이 어떤 mint·burn 상태 전이를 허용하거나 멈출 수 있는지 제한합니다.",
+      "발행과 일시 중지, 차단 목록과 계약 교체 권한에 따라 발행이나 소각이 허용되거나 멈춘다.",
   },
   {
     from: "usdc-reserve-circulation-snapshot",
     to: "usdc-reserve-income-distribution-model",
     relation: "prerequisite",
     reason:
-      "평균 reserve 규모와 수익률의 관계를 알아야 reserve income과 유통 비용을 사업 지표로 해석할 수 있습니다.",
+      "평균 준비금 규모와 운용 수익률의 관계를 알아야 준비금 수익과 유통비를 사업 지표로 해석할 수 있다.",
   },
   {
     from: "usdc-reserve-income-distribution-model",
     to: "usdc-release-gate",
     relation: "evaluates",
     reason:
-      "Reserve income·distribution cost를 순이익으로 확대하지 않는 계산 검증이 공시 release 판정에 포함됩니다.",
+      "공시를 검토할 때 준비금 수익에서 유통비를 뺀 값을 순이익으로 해석하지 않았는지도 확인한다.",
   },
   {
     from: "usdc-issuer-mint-redemption-ledger",
     to: "cctp-burn-attestation-mint-lifecycle",
     relation: "constrains",
     reason:
-      "CCTP source/destination native supply도 authorized mint/burn accounting에 포함됩니다.",
+      "CCTP가 출발지와 목적지의 공식 토큰 공급량을 바꾼 내역도 승인된 발행과 소각 집계에 포함한다.",
   },
   {
     from: "cctp-burn-attestation-mint-lifecycle",
     to: "cctp-domain-message-replay-boundary",
     relation: "prerequisite",
     reason:
-      "Burn event와 typed message identity가 destination replay rejection의 기준입니다.",
+      "목적지에서 중복 처리를 막을 때 소각 기록과 정해진 형식의 메시지 식별 정보를 기준으로 쓴다.",
   },
   {
     from: "usdc-reserve-circulation-snapshot",
     to: "usdc-release-gate",
     relation: "evaluates",
     reason:
-      "Supply·reserve cutoff reconciliation이 issuer generation release를 결정합니다.",
+      "공급량과 준비금의 기준 시점을 대조해 발행자의 해당 계약 버전을 적용해도 될지 판단한다.",
   },
   {
     from: "cctp-domain-message-replay-boundary",
     to: "usdc-release-gate",
     relation: "evaluates",
     reason:
-      "Duplicate·wrong-domain·reorg fixtures가 CCTP contract generation 채택을 결정합니다.",
+      "중복 메시지와 잘못된 도메인, 체인 재구성의 결과를 확인해 적용할 CCTP 계약 버전을 정한다.",
   },
   {
     from: "stablecoin-backing-mechanism-risk",
     to: "dai-vault-collateral-debt-state",
     relation: "extends",
     reason:
-      "Generic crypto-collateral backing을 Vat urn·ilk debt ledger로 구체화합니다.",
+      "암호자산 담보형의 부채가 Vat의 urn과 ilk에 어떻게 기록되는지 살핀다.",
   },
   {
     from: "dai-vault-collateral-debt-state",
     to: "dai-rate-accrual-accounting",
     relation: "prerequisite",
     reason:
-      "Normalized art와 ilk identity가 있어야 accumulated rate로 current debt를 복원합니다.",
+      "금고의 art와 담보 종류(ilk)를 알아야 해당 누적 계수를 적용해 현재 빚을 구할 수 있다.",
   },
   {
     from: "dai-rate-accrual-accounting",
     to: "dai-oracle-liquidation-boundary",
     relation: "prerequisite",
     reason:
-      "Current debt와 oracle-valued collateral을 같은 시점에 비교해야 unsafe Vault를 판정합니다.",
+      "현재 빚과 오라클이 평가한 담보를 같은 시점에서 비교해야 청산 대상인지 판단할 수 있다.",
   },
   {
     from: "dai-oracle-liquidation-boundary",
     to: "dai-release-gate",
     relation: "evaluates",
     reason:
-      "Oracle·auction·bad-debt failures가 pinned module generation release를 결정합니다.",
+      "오라클과 경매, 남은 부채 처리에 문제가 생긴 상황을 시험해 해당 버전의 모듈을 적용해도 될지 정한다.",
   },
   {
     from: "dai-peg-tool-risk-boundary",
     to: "dai-release-gate",
     relation: "evaluates",
     reason:
-      "PSM issuer·inventory·pause failures가 release fixture에 포함됩니다.",
+      "PSM 자산의 발행사에 문제가 생기거나 재고가 부족하거나 교환이 중지된 상황을 도입 전에 시험한다.",
   },
   {
     from: "stablecoin-target-redemption-boundary",
     to: "dai-peg-tool-risk-boundary",
     relation: "constrains",
     reason:
-      "PSM market rail을 universal issuer redemption claim으로 확대하지 않습니다.",
+      "PSM을 통한 교환만으로 모든 보유자에게 발행자에 대한 상환 청구권이 생기지는 않는다.",
   },
   {
     from: "concentrated-liquidity-range-invariant",
@@ -76079,7 +76079,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "commonware-simplex-notarize-nullify-finalize",
     relation: "prerequisite",
     reason:
-      "Distinct 2f+1 signer quorums의 honest intersection이 phase-specific conflicting certificates를 막는 기반입니다.",
+      "서로 다른 서명자 2f+1명씩으로 이뤄진 두 정족수에 공통으로 속한 정직한 사람이 있어야 단계별로 충돌하는 인증서를 막을 수 있다.",
   },
   {
     from: "commonware-simplex-notarize-nullify-finalize",
@@ -76170,7 +76170,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "tusk-liveness-claim-and-challenge",
     relation: "prerequisite",
     reason:
-      "2024년 반론은 Tusk의 지도자 순서 안전성까지 깨는 주장이 아니라 강한 진행성의 빈틈을 지적합니다.",
+      "2024년 반론은 Tusk의 강한 진행성에 빈틈이 있다고 지적했다. 지도자 순서의 안전성까지 깨진다는 주장은 아니다.",
   },
   {
     from: "filecoin-ec-block-validation-candidate",
@@ -76366,84 +76366,84 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "curve-stableswap-amplification-invariant",
     relation: "prerequisite",
     reason:
-      "같은 precision과 가치 단위의 balances만 invariant 입력으로 비교할 수 있습니다.",
+      "같은 배율과 가치 단위로 맞춘 잔액만 불변량 식의 입력으로 비교할 수 있다.",
   },
   {
     from: "curve-stableswap-amplification-invariant",
     to: "curve-amplification-ramp-boundary",
     relation: "constrains",
     reason:
-      "A가 curve shape를 바꾸므로 quote와 execution의 exact ramp state를 고정합니다.",
+      "A가 곡선의 모양을 바꾸므로 견적과 실행 시점에 각각 어느 조정 단계였는지 기록한다.",
   },
   {
     from: "curve-stableswap-amplification-invariant",
     to: "curve-depeg-inventory-risk",
     relation: "constrains",
     reason:
-      "균형 부근의 낮은 slippage와 외부 가치 붕괴 때의 inventory concentration은 같은 보장이 아닙니다.",
+      "균형 근처에서 가격이 적게 변해도 외부 가치가 떨어지면 한 자산에 쏠릴 위험이 남는다.",
   },
   {
     from: "stablecoin-target-redemption-boundary",
     to: "curve-depeg-inventory-risk",
     relation: "constrains",
     reason:
-      "Pool price를 issuer redemption·solvency 보장으로 확대하지 않습니다.",
+      "풀의 교환 가격만으로 발행자가 상환할 수 있거나 지급 능력이 충분하다고 판단할 수 없다.",
   },
   {
     from: "stablecoin-arrangement-function-map",
     to: "rwa-legal-claim-asset-linkage",
     relation: "extends",
     reason:
-      "Token 뒤 기능 owner 추적을 non-stablecoin real-world claims와 legal records로 확장합니다.",
+      "토큰의 기능별 책임자를 찾는 법을 실물자산에 대한 청구권과 법적 기록에도 적용한다.",
   },
   {
     from: "rwa-legal-claim-asset-linkage",
     to: "rwa-issuer-custodian-servicer-map",
     relation: "produces",
     reason:
-      "Legal claim 구조가 asset·cash·registry·token 기능별 책임 주체를 정합니다.",
+      "법적 청구권의 구조에 따라 자산과 현금, 등록부와 토큰을 각각 누가 책임지는지 달라진다.",
   },
   {
     from: "rwa-issuer-custodian-servicer-map",
     to: "rwa-valuation-cashflow-cutoff",
     relation: "prerequisite",
     reason:
-      "각 ledger owner와 clock을 알아야 NAV·cashflow·supply를 같은 cutoff에서 대조할 수 있습니다.",
+      "장부별 책임자와 갱신 시각을 확인해야 같은 기준 시각에 NAV와 현금 흐름, 공급량을 대조할 수 있다.",
   },
   {
     from: "rwa-legal-claim-asset-linkage",
     to: "rwa-transfer-eligibility-enforcement",
     relation: "constrains",
     reason:
-      "Transfer control은 holder rights와 authoritative record를 우회할 수 없습니다.",
+      "토큰의 이전을 처리할 때도 보유자의 권리와 소유자를 정하는 법적 기록을 따라야 한다.",
   },
   {
     from: "rwa-valuation-cashflow-cutoff",
     to: "rwa-onchain-composability-risk",
     relation: "prerequisite",
     reason:
-      "Stale or mismatched NAV를 식별해야 oracle·haircut·liquidation 전파를 평가할 수 있습니다.",
+      "오래됐거나 다른 기록과 맞지 않는 NAV를 찾아야 오라클 가격과 담보 할인, 청산으로 번지는 영향을 판단할 수 있다.",
   },
   {
     from: "rwa-transfer-eligibility-enforcement",
     to: "rwa-composition-release-gate",
     relation: "evaluates",
     reason:
-      "Ineligible transfer와 registry mismatch가 integration release의 negative fixtures가 됩니다.",
+      "자격이 없는 주소로 이전하려는 경우와 등록부가 맞지 않는 경우를 연동 전에 시험한다.",
   },
   {
     from: "rwa-onchain-composability-risk",
     to: "rwa-composition-release-gate",
     relation: "evaluates",
     reason:
-      "Redemption gate·thin liquidity·stale oracle stress가 DeFi integration 채택을 결정합니다.",
+      "환매 제한과 유동성 부족, 오라클의 갱신 지연을 가정해 탈중앙 금융 서비스와 연동할지 판단한다.",
   },
   {
     from: "bft-quorum-certificate",
     to: "berachain-consensus-emission-boundary",
     relation: "prerequisite",
     reason:
-      "Block finality evidence를 다음 block의 proposer emission 실행과 구분하는 기준을 제공합니다.",
+      "블록의 최종 확정 증거와 다음 블록의 제안자가 발행을 실행하는 일을 구별할 기준을 정한다.",
   },
   {
     from: "berachain-consensus-emission-boundary",
@@ -76534,161 +76534,161 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "evm-256bit-stack-machine-step",
     relation: "prerequisite",
     reason:
-      "Address·caller·code·write permission을 고정해야 opcode step의 의미가 결정됩니다.",
+      "어떤 주소에서 누가 어떤 코드를 실행하고 쓰기를 허용하는지 알아야 명령의 효과를 판단할 수 있다.",
   },
   {
     from: "evm-gas-before-effect-accounting",
     to: "evm-256bit-stack-machine-step",
     relation: "constrains",
     reason:
-      "남은 gas와 dynamic cost가 충분한 step만 machine effect를 낼 수 있습니다.",
+      "남은 가스로 실행 조건에 따라 달라지는 비용까지 낼 수 있어야 명령의 결과가 남는다.",
   },
   {
     from: "evm-256bit-stack-machine-step",
     to: "evm-journaled-state-revert-boundary",
     relation: "produces",
     reason:
-      "Opcode steps의 storage·log 변경이 frame journal의 candidate effects를 만듭니다.",
+      "명령이 저장소와 로그에 쓴 내역은 호출별로 기록해 두었다가 종료 결과에 따라 반영한다.",
   },
   {
     from: "smr-deterministic-transition",
     to: "evm-execution-environment-tuple",
     relation: "extends",
     reason:
-      "Generic deterministic transition을 Ethereum transaction·block execution context로 구체화합니다.",
+      "같은 상태에서 같은 입력을 받으면 같은 결과가 나온다는 원칙을 이더리움의 거래와 블록 실행에 적용한다.",
   },
   {
     from: "evm-gas-before-effect-accounting",
     to: "evm-memory-expansion-quadratic-cost",
     relation: "extends",
     reason:
-      "Generic opcode admission에 highest accessed memory word의 expansion 차액을 추가합니다.",
+      "명령을 실행하는 데 필요한 가스에 새로 접근한 가장 높은 메모리 위치까지의 확장 비용 차액을 더한다.",
   },
   {
     from: "evm-execution-environment-tuple",
     to: "evm-call-context-authority-matrix",
     relation: "extends",
     reason:
-      "Single frame environment를 CALL family가 만드는 nested code·storage authority로 확장합니다.",
+      "호출이 겹치면 CALL 계열 명령에 따라 어떤 코드를 실행하고 어느 계정의 저장소를 쓸지 정한다.",
   },
   {
     from: "evm-memory-expansion-quadratic-cost",
     to: "evm-create-initcode-address-boundary",
     relation: "constrains",
     reason:
-      "Init code input·return buffers의 memory expansion과 gas가 creation admission을 제한합니다.",
+      "설치 코드의 입력과 반환 데이터를 담을 버퍼의 확장 비용까지 낼 가스가 있어야 생성을 진행할 수 있다.",
   },
   {
     from: "hash-canonical-bit-byte-input",
     to: "evm-create-initcode-address-boundary",
     relation: "prerequisite",
     reason:
-      "CREATE2 deployer·salt·init-code bytes의 exact concatenation과 hash domain이 candidate address를 정합니다.",
+      "CREATE2는 정해진 구분자와 배포자 주소, 구분값, 설치 코드의 바이트에서 얻은 해시를 정확한 순서로 이어 후보 주소를 정한다.",
   },
   {
     from: "evm-call-context-authority-matrix",
     to: "evm-nested-frame-halt-revert-boundary",
     relation: "produces",
     reason:
-      "Opcode가 만든 child authority와 journal checkpoint가 halt 시 되돌릴 정확한 frame을 정합니다.",
+      "호출 명령이 정한 하위 권한과 변경 기록의 기준점을 보면 종료할 때 어느 프레임까지 되돌릴지 알 수 있다.",
   },
   {
     from: "evm-journaled-state-revert-boundary",
     to: "evm-nested-frame-halt-revert-boundary",
     relation: "extends",
     reason:
-      "Single-frame rollback을 child success bit·return data와 parent continuation까지 확장합니다.",
+      "한 호출에서 변경을 취소한 뒤에는 하위 호출의 성공 표시와 반환 데이터를 확인해 상위 호출이 계속 실행할 수 있는지 살핀다.",
   },
   {
     from: "hash-canonical-bit-byte-input",
     to: "eip2124-forkhash-crc32-accumulator",
     relation: "prerequisite",
     reason:
-      "Genesis와 uint64 big-endian fork bytes가 canonical해야 모든 peers가 같은 CRC32 state를 계산합니다.",
+      "모든 노드가 같은 CRC32를 얻으려면 첫 블록의 해시와 포크 번호의 uint64 빅 엔디언 표현이 일치해야 한다.",
   },
   {
     from: "eip2124-forkhash-crc32-accumulator",
     to: "eip2124-forknext-head-context",
     relation: "produces",
     reason:
-      "Passed forks는 checksum에 들어가고 첫 future fork는 next field로 분리됩니다.",
+      "이미 지난 변경은 검사값에 반영하고 가장 가까운 미래의 변경은 다음 번호로 분리한다.",
   },
   {
     from: "eip2124-forknext-head-context",
     to: "eip2124-local-remote-validation-matrix",
     relation: "prerequisite",
     reason:
-      "같은 hash에서도 next와 local head를 비교해야 stale schedule을 구분합니다.",
+      "검사값이 같아도 상대의 다음 번호와 내 최신 높이를 비교해야 이미 지났어야 할 변경을 알아볼 수 있다.",
   },
   {
     from: "eip2124-forkhash-crc32-accumulator",
     to: "eip2124-local-remote-validation-matrix",
     relation: "prerequisite",
     reason:
-      "Local past sequence와 known futures를 재누산해야 subset·superset compatibility를 검증합니다.",
+      "내 과거 이력과 앞으로 예정된 변경을 차례로 계산하면 상대가 나보다 뒤처졌거나 앞선 경우도 호환성을 판단할 수 있다.",
   },
   {
     from: "eip2124-local-remote-validation-matrix",
     to: "eip2124-handshake-release-gate",
     relation: "evaluates",
     reason:
-      "Four-case decisions와 fork-boundary negative fixtures가 implementation revision 채택을 결정합니다.",
+      "네 가지 상황의 판정 결과와 포크 경계에서 거절해야 할 사례를 대조해 새 구현을 채택할지 결정한다.",
   },
   {
     from: "eip2124-local-remote-validation-matrix",
     to: "reth-fork-id-compatibility-filter",
     relation: "extends",
     reason:
-      "Reth ChainSpec의 filter는 generic EIP-2124/6122 compatibility algorithm을 client context에 구현합니다.",
+      "Reth의 ChainSpec은 클라이언트가 읽어 들인 일정에 EIP-2124와 EIP-6122의 호환성 규칙을 적용한다.",
   },
   {
     from: "evm-execution-environment-tuple",
     to: "ethereum-el-cl-engine-authority-boundary",
     relation: "prerequisite",
     reason:
-      "실행 클라이언트는 같은 블록 실행 조건에서 거래 결과를 계산하고, 그 판정을 합의 클라이언트에 돌려줍니다.",
+      "실행 클라이언트는 같은 블록 실행 조건으로 거래 결과를 계산하고 합의 클라이언트에 판정을 돌려준다.",
   },
   {
     from: "ethereum-el-cl-engine-authority-boundary",
     to: "ethereum-engine-payload-status-lifecycle",
     relation: "produces",
     reason:
-      "계산과 선택의 책임을 나누었기 때문에 새 후보 검증과 현재 기록 갱신을 별도 요청으로 주고받습니다.",
+      "계산과 선택을 나눠 맡으므로 후보 검증과 현재 기록 갱신은 별도 요청으로 주고받는다.",
   },
   {
     from: "ethereum-engine-payload-status-lifecycle",
     to: "ethereum-execution-node-canonical-state-boundary",
     relation: "produces",
     reason:
-      "후보 검증 결과와 기록 선택 요청이 유효한 후보, 현재 기록, 안전 지점, 최종 확정 지점을 각각 갱신합니다.",
+      "후보 검증으로 실행 결과가 맞는지 확인하고 기록 선택 요청으로 현재와 안전, 최종 확정 지점을 갱신한다.",
   },
   {
     from: "smr-client-effect-boundary",
     to: "ethereum-execution-node-canonical-state-boundary",
     relation: "constrains",
     reason:
-      "후보 검증이나 현재 기록 선택을 영구 저장 완료나 사용자에게 보인 최종 성공과 같은 상태로 취급하지 않습니다.",
+      "후보를 검증하고 따를 기록을 정한 뒤에도 영구 저장을 마쳤는지, 사용자에게 최종 결과를 알렸는지 따로 확인한다.",
   },
   {
     from: "ethereum-execution-node-canonical-state-boundary",
     to: "ethereum-node-engine-reorg-release-gate",
     relation: "evaluates",
     reason:
-      "가지 변경이나 재시작 뒤에도 현재 기록, 상태 루트, 사용자에게 반영된 결과가 서로 맞는지 확인한 뒤 새 조합을 채택합니다.",
+      "가지를 바꾸거나 다시 시작한 뒤 현재 기록과 상태 루트, 사용자가 확인한 결과가 맞는지 대조하고 새 조합을 적용한다.",
   },
   {
     from: "eip2124-handshake-release-gate",
     to: "ethereum-node-engine-reorg-release-gate",
     relation: "constrains",
     reason:
-      "Peer chain compatibility profile과 Engine fork/version profile이 같은 release bundle에서 일치해야 합니다.",
+      "같은 배포에서 이웃 노드와 비교하는 체인의 변경 일정과 Engine에 적용한 포크와 호출 버전이 서로 맞아야 한다.",
   },
   {
     from: "ethereum-el-cl-engine-authority-boundary",
     to: "reth-execution-client-boundary",
     relation: "extends",
     reason:
-      "Reth overview는 generic Ethereum EL responsibility를 concrete Rust client architecture로 구현합니다.",
+      "Reth의 Rust 모듈이 이더리움 실행 클라이언트의 역할을 어떻게 나눠 맡는지 살펴본다.",
   },
   {
     from: "content-addressed-artifact-reference",
@@ -76814,7 +76814,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "fvm-machine-execution-context",
     relation: "extends",
     reason:
-      "Generic deterministic state transition을 Filecoin initial state·chain context·network-version·actor manifest를 가진 Machine으로 구체화합니다.",
+      "결정적 상태 전이를 파일코인의 초기 상태와 체인 환경, 네트워크 버전과 액터 목록을 갖춘 Machine에 적용한다.",
   },
   {
     from: "fvm-machine-execution-context",
@@ -76849,7 +76849,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "ipc-subnet-genesis-power-artifact",
     relation: "prerequisite",
     reason:
-      "Validator membership과 voting power를 고정해야 checkpoint quorum evidence를 해석할 수 있습니다.",
+      "검증자 명단과 투표권을 고정해야 점검 지점의 정족수 증거를 해석할 수 있다.",
   },
   {
     from: "ipc-subnet-genesis-power-artifact",
@@ -76884,7 +76884,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "ipc-crossnet-completion-boundary",
     relation: "constrains",
     reason:
-      "Consensus·checkpoint success를 destination application의 durable external effect와 분리합니다.",
+      "합의와 점검 지점의 처리가 성공했는지, 목적지 응용 프로그램에서 외부에 미친 효과가 지속되는지 따로 살핀다.",
   },
   {
     from: "content-address-integrity",
@@ -77094,7 +77094,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "minievm-cosmos-backed-state-overlay",
     relation: "extends",
     reason:
-      "Generic EVM frame journal을 Cosmos-backed persistent/transient StateDB와 snapshot stack으로 구현합니다.",
+      "Cosmos 기반 StateDB의 영구 저장소와 임시 저장소, 이전 상태를 쌓은 스택으로 EVM 호출의 변경 기록을 구현한다.",
   },
   {
     from: "cosmos-cachemulti-commit-boundary",
@@ -77220,7 +77220,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "octane-abci-engine-payload-envelope",
     relation: "extends",
     reason:
-      "Generic consensus/execution authority separation을 CometBFT·Halo·EVM client integration으로 확장합니다.",
+      "합의와 실행을 나눠 맡는 원리를 CometBFT와 Halo, EVM 클라이언트의 연동에 적용한다.",
   },
   {
     from: "octane-abci-engine-payload-envelope",
@@ -77234,7 +77234,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "octane-proposer-payload-build-attempt",
     relation: "constrains",
     reason:
-      "Active fork와 V3 method/schema가 FCU·payloadId·getPayload attempt의 호출 범위를 제한합니다.",
+      "Active fork와 V3 method/schema가 FCU·payloadId·getPayload attempt의 호출 범위를 제한한다.",
   },
   {
     from: "octane-proposer-payload-build-attempt",
@@ -77248,7 +77248,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "octane-proposal-finalized-head-separation",
     relation: "extends",
     reason:
-      "Generic Engine status lifecycle을 Octane의 proposal check·commit·finalized FCU 순서로 확장합니다.",
+      "Engine의 상태가 바뀌는 과정을 옥테인(Octane)의 제안 검사와 커밋, 최종 확정 지점 갱신(FCU) 순서로 확인한다.",
   },
   {
     from: "cometbft-finalize-determinism",
@@ -77269,7 +77269,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "octane-evm-event-branch-delivery",
     relation: "constrains",
     reason:
-      "Consensus/finalized head success를 per-event application과 external destination effect로 확대하지 않습니다.",
+      "합의가 이뤄지거나 최신 확정 블록을 확인했다고 해서 사건별 적용과 외부 목적지의 처리까지 성공했다고 볼 수는 없다.",
   },
   {
     from: "octane-proposal-finalized-head-separation",
@@ -77290,7 +77290,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "octane-integration-release-gate",
     relation: "constrains",
     reason:
-      "Pinned Engine method/schema capability가 없는 client generation은 canary 전에 거절합니다.",
+      "Pinned Engine method/schema capability가 없는 client generation은 canary 전에 거절한다.",
   },
   {
     from: "hash-canonical-bit-byte-input",
@@ -78169,16 +78169,16 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "finite-volume-cell-balance",
     relation: "prerequisite",
     reason:
-      "연속적인 질량·운동량·에너지 보존식을 control-volume 적분과 face-flux 합으로 이산화합니다.",
+      "질량, 운동량, 에너지의 연속 보존식을 셀에 대한 적분과 면별 플럭스의 합으로 바꾼다.",
   },
-  { from: "finite-volume-cell-balance", to: "cfl-stability-budget", relation: "constrains", reason: "Explicit update가 전진할 수 있는 time step을 local propagation이 제한합니다." },
-  { from: "finite-volume-cell-balance", to: "cfd-stencil-neighborhood", relation: "produces", reason: "Face flux 계산이 owner·neighbour state의 local dependency를 만듭니다." },
+  { from: "finite-volume-cell-balance", to: "cfl-stability-budget", relation: "constrains", reason: "각 위치에서 파동이 퍼지는 속도가 명시적 계산의 시간 간격을 제한한다." },
+  { from: "finite-volume-cell-balance", to: "cfd-stencil-neighborhood", relation: "produces", reason: "면의 플럭스를 구하려면 기준 셀과 이웃 셀의 상태가 필요하다." },
   {
     from: "cfd-stencil-neighborhood",
     to: "cfd-gpu-memory-mapping",
     relation: "prerequisite",
     reason:
-      "이웃 read와 face reuse pattern을 알아야 field layout·kernel boundary·halo exchange를 GPU memory hierarchy에 배치할 수 있습니다.",
+      "이웃의 값을 읽고 한 면에서 구한 값을 다시 쓰는 방식을 알아야 GPU의 메모리에 맞춰 배열과 커널 경계, 경곗값 교환 순서를 정할 수 있다.",
   },
   { from: "gpu-memory-traffic-hierarchy", to: "cfd-gpu-memory-mapping", relation: "prerequisite", reason: "셀과 경계면, 이웃 영역의 데이터가 HBM과 캐시를 오가는 과정을 추적한다." },
   {
@@ -78186,9 +78186,9 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cfd-verification-validation-gate",
     relation: "evaluates",
     reason:
-      "Time-step refinement와 CFL profile을 고정해야 수치 불안정과 물리 model 오차를 분리해 검증할 수 있습니다.",
+      "시간 간격을 줄이는 방식과 CFL 조건을 정해야 수치 불안정과 물리 모형의 오차를 구분해 확인할 수 있다.",
   },
-  { from: "cfd-gpu-memory-mapping", to: "cfd-verification-validation-gate", relation: "evaluates", reason: "같은 numerical answer를 통과한 GPU 후보만 time-to-solution으로 채택합니다." },
+  { from: "cfd-gpu-memory-mapping", to: "cfd-verification-validation-gate", relation: "evaluates", reason: "같은 수치해를 내는 검사를 통과한 GPU 구현끼리 전체 시간을 비교해 채택한다." },
   {
     from: "scaled-dot-product-attention",
     to: "attention-materialization",
@@ -79287,24 +79287,24 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
       "실제 기계어인 SASS가 바뀌었는지 살펴야 측정 차이가 코드 변경 때문인지 변동 때문인지 판단할 수 있다.",
   },
   { from: "triton-block-programming-model", to: "triton-program-instance-grid", relation: "prerequisite", reason: "프로그램 하나가 값의 블록을 다룬다는 점에서 인스턴스와 프로그램 번호, 블록 크기의 역할을 이해할 수 있다." },
-  { from: "cuda-global-index", to: "triton-program-instance-grid", relation: "contrasts", reason: "CUDA는 blockIdx와 threadIdx로 원소 하나의 번호를 만든다. Triton은 pid와 arange로 블록 전체의 위치를 구한다." },
-  { from: "triton-program-instance-grid", to: "triton-masked-block-memory-access", relation: "prerequisite", reason: "Block 모양의 offsets 가 있어야 같은 모양의 mask 를 만들어 load·store 에 넘길 수 있습니다." },
+  { from: "cuda-global-index", to: "triton-program-instance-grid", relation: "contrasts", reason: "이 예에서 CUDA는 blockIdx와 threadIdx로 원소 하나의 위치를 구하고 트라이튼은 pid와 arange로 한 묶음의 위치를 구한다." },
+  { from: "triton-program-instance-grid", to: "triton-masked-block-memory-access", relation: "prerequisite", reason: "블록의 위치마다 유효 여부를 표시한 같은 모양의 마스크를 읽기와 쓰기에 넘긴다." },
   { from: "cuda-gemm-edge-predication", to: "triton-masked-block-memory-access", relation: "contrasts", reason: "CUDA 행렬곱에서 스레드마다 검사하던 범위를 트라이튼에서는 블록 연산의 마스크로 지정할 수 있다." },
   { from: "cuda-warp-simt", to: "triton-launch-meta-parameters", relation: "prerequisite", reason: "NVIDIA의 워프가 스레드 32개로 이뤄진다는 점을 알아야 num_warps로 인스턴스당 스레드 수를 구할 수 있다." },
   { from: "cuda-shared-scratchpad", to: "triton-launch-meta-parameters", relation: "constrains", reason: "num_stages를 늘리면 파이프라인 버퍼가 더 많은 공유 메모리를 차지해 SM당 실행 인스턴스 수가 제한될 수 있다." },
-  { from: "triton-launch-meta-parameters", to: "triton-autotune-search-space", relation: "prerequisite", reason: "Autotune 의 config 하나가 constexpr 값과 num_warps·num_stages 의 묶음이므로 meta-parameter 의 의미가 먼저 필요합니다." },
+  { from: "triton-launch-meta-parameters", to: "triton-autotune-search-space", relation: "prerequisite", reason: "자동 조정 후보 하나가 컴파일할 때 정하는 상수와 워프 수, 단계 수를 묶으므로 각 설정의 역할부터 알아야 한다." },
   { from: "cuda-gemm-tile-reuse-budget", to: "triton-autotune-search-space", relation: "constrains", reason: "타일별로 레지스터와 공유 메모리가 얼마나 필요한지 보고 실행 가능한 설정을 추린 뒤 속도를 잰다." },
-  { from: "triton-autotune-search-space", to: "triton-jit-specialization", relation: "produces", reason: "선택된 config 의 constexpr 값과 launch option 이 JIT cache key 의 두 층을 채워 variant 컴파일을 일으킵니다." },
-  { from: "triton-program-instance-grid", to: "triton-jit-specialization", relation: "prerequisite", reason: "BLOCK_SIZE 가 tl.constexpr 이라는 사실이 compile-time constant specialization 의 출발점입니다." },
-  { from: "triton-jit-specialization", to: "triton-compiler-pipeline", relation: "prerequisite", reason: "Cache miss 가 난 key 의 인자 성질과 constexpr 값을 입력으로 compiler pipeline 이 한 variant 를 만듭니다." },
-  { from: "triton-compiler-pipeline", to: "triton-automatic-vectorization-coalescing", relation: "produces", reason: "ttgir 의 coalesce pass 가 고른 layout 과 LLVM lowering 이 vectorized·coalesced load 를 만들어 냅니다." },
+  { from: "triton-autotune-search-space", to: "triton-jit-specialization", relation: "produces", reason: "선택한 설정의 상수와 실행 옵션이 JIT 캐시 키의 두 부분을 정한다. 그 키가 없으면 새 코드를 만든다." },
+  { from: "triton-program-instance-grid", to: "triton-jit-specialization", relation: "prerequisite", reason: "BLOCK_SIZE는 tl.constexpr이므로 블록 크기에 맞는 코드를 따로 만들 수 있다." },
+  { from: "triton-jit-specialization", to: "triton-compiler-pipeline", relation: "prerequisite", reason: "캐시에 맞는 코드가 없으면 컴파일러가 인수의 속성과 상숫값을 바탕으로 새로 만든다." },
+  { from: "triton-compiler-pipeline", to: "triton-automatic-vectorization-coalescing", relation: "produces", reason: "ttgir에서 고른 배치와 LLVM IR로의 변환에 따라 읽기 명령과 연속된 주소의 요청을 묶을 수 있다." },
   { from: "cuda-global-coalescing", to: "triton-automatic-vectorization-coalescing", relation: "prerequisite", reason: "컴파일러는 워프가 연속된 주소를 받아 메모리 요청을 모을 수 있도록 배치를 고른다." },
-  { from: "triton-jit-specialization", to: "triton-automatic-vectorization-coalescing", relation: "constrains", reason: "16 배수·정렬 specialization 이 있어야 128-bit load 로 합칠 수 있고 do_not_specialize 는 그 기회를 없앱니다." },
-  { from: "triton-launch-meta-parameters", to: "triton-compiler-pipeline", relation: "constrains", reason: "num_warps 는 layout 의 warp 배분을, num_stages 는 pipeline pass 의 단계 수를 정합니다." },
-  { from: "hopper-tma-producer-consumer-pipeline", to: "cuda-vs-triton-tradeoff", relation: "constrains", reason: "TMA 전송을 직접 요청하고 워프별 역할을 지정할 수 있는지는 CUDA와 트라이톤에서 제어할 수 있는 범위를 비교하는 기준이다." },
-  { from: "triton-compiler-pipeline", to: "cuda-vs-triton-tradeoff", relation: "constrains", reason: "Compiler pass 가 인식하는 패턴 범위가 Triton 쪽 제어 범위와 성능 재현 조건의 상한입니다." },
+  { from: "triton-jit-specialization", to: "triton-automatic-vectorization-coalescing", relation: "constrains", reason: "정렬과 16의 배수라는 정보가 있으면 128비트 읽기로 묶을 수 있다. 특수화를 끄면 그 기회를 잃을 수 있다." },
+  { from: "triton-launch-meta-parameters", to: "triton-compiler-pipeline", relation: "constrains", reason: "num_warps는 여러 워프에 값을 나누는 방법에, num_stages는 pipeline의 단계 수에 영향을 준다." },
+  { from: "hopper-tma-producer-consumer-pipeline", to: "cuda-vs-triton-tradeoff", relation: "constrains", reason: "TMA 전송을 직접 요청하고 워프별 역할을 지정할 수 있는지 살펴 CUDA와 트라이튼에서 제어할 수 있는 범위를 비교한다." },
+  { from: "triton-compiler-pipeline", to: "cuda-vs-triton-tradeoff", relation: "constrains", reason: "트라이튼에서 컴파일러가 인식하는 패턴이 개발자의 제어 범위와 성능 재현 조건에 영향을 준다." },
   { from: "cuda-vs-triton-tradeoff", to: "gpu-kernel-abstraction-release-gate", relation: "prerequisite", reason: "세 가지 기준으로 비교한 뒤 대상 환경에서 라이브러리와 전용 언어, 직접 짠 CUDA 중 어떤 구현을 채택할지 정한다." },
-  { from: "triton-jit-specialization", to: "cuda-vs-triton-tradeoff", relation: "constrains", reason: "Variant 수가 첫 호출 컴파일 시간과 cache 크기로 나타나므로 컴파일 시점 축의 비용을 정합니다." },
+  { from: "triton-jit-specialization", to: "cuda-vs-triton-tradeoff", relation: "constrains", reason: "작성할 코드가 여러 종류면 첫 컴파일에 시간을 더 쓰고 캐시 용량도 더 필요할 수 있다." },
   { from: "cuda-gemm-tile-reuse-budget", to: "cutlass-gemm-tile-hierarchy", relation: "prerequisite", reason: "공유 메모리에 올린 값을 몇 번 쓰는지 계산하면 메모리 계층마다 값을 다시 쓸 거리가 달라 세 단계로 나누는 이유가 보인다." },
   { from: "cuda-warp-simt", to: "tensor-core-mma-instruction", relation: "prerequisite", reason: "워프 전체가 함께 발행하는 MMA 명령을 이해하려면 워프와 레인을 먼저 구별해야 한다." },
   { from: "tensor-core-mma-instruction", to: "cutlass-gemm-tile-hierarchy", relation: "constrains", reason: "한 명령이 처리하는 M과 N, K가 가장 작은 타일의 크기를 정한다. 워프가 맡은 범위는 각 크기의 배수여야 한다." },
@@ -79478,7 +79478,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "cutlass-cluster-launch-multicast", to: "cutlass-collective-mainloop-epilogue", relation: "constrains", reason: "ClusterShape는 DispatchPolicy의 인자다. 멀티캐스트를 쓰면 A나 B를 가져오는 방법이 달라진다." },
   { from: "cutlass-cluster-launch-multicast", to: "persistent-tile-scheduler-loop", relation: "constrains", reason: "클러스터를 쓰면 그리드 크기와 타일 번호에 클러스터 단위를 반영한다." },
   { from: "cutlass-collective-mainloop-epilogue", to: "cutlass-profiler-autotuning", relation: "produces", reason: "프로파일러가 비교할 커널은 컬렉티브의 템플릿 인자를 조합해 만든다." },
-  { from: "triton-autotune-search-space", to: "cutlass-profiler-autotuning", relation: "contrasts", reason: "트라이턴은 실행 중에 키별로 후보를 잰다. 이 예의 CUTLASS는 빌드와 프로파일 단계에서 비교를 끝내고 선택한 커널을 실행한다." },
+  { from: "triton-autotune-search-space", to: "cutlass-profiler-autotuning", relation: "contrasts", reason: "트라이튼은 실행 중에 키별로 후보의 성능을 잰다. 이 예의 CUTLASS는 빌드와 성능 측정 단계에서 후보를 비교한 뒤 선택한 커널을 실행한다." },
   {
     from: "flash-attention",
     to: "attention-kernel-stage-anatomy",
@@ -79596,7 +79596,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "attention-kernel-autotuning",
     relation: "extends",
     reason:
-      "Triton 의 config 목록 실측 선택 절차를 attention kernel 의 tile 크기와 causal·head dim key 에 적용한다.",
+      "트라이튼이 설정을 실측해 고르는 절차를 어텐션 커널의 타일 크기와 인과 조건, 헤드 차원에 따른 키에도 적용한다.",
   },
   {
     from: "llm-online-request-lifecycle",
@@ -80920,22 +80920,22 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "warp-stall-reason-taxonomy", to: "cuda-bottleneck-hypothesis-loop", relation: "evaluates", reason: "가장 흔한 대기 이유를 보고 병목의 원인 후보와 시험할 변경 한 가지를 고른다." },
   { from: "gpu-roofline-peak-achieved", to: "sm-utilization-vs-issue-active", relation: "prerequisite", reason: "최대 처리량 대비 실제 처리량의 비율로 SM의 처리량을 나타내고 이를 세 수준으로 나눠 본다." },
   { from: "gemm-wave-quantization", to: "batch-1-megakernel-optimization", relation: "prerequisite", reason: "커널의 마지막 차례에 SM이 쉬는 시간을 세면 배치 크기가 1일 때 끝부분의 지연이 계산 시간만큼 길어질 수 있는 이유를 설명할 수 있다." },
-  { from: "cuda-graph-capture-replay", to: "batch-1-megakernel-optimization", relation: "constrains", reason: "Graph 로 launch 를 1.3 µs 까지 줄여도 0 이 되지 않고 tail 은 남아 batch-1 의 경계 비용이 그대로 남는다." },
-  { from: "batch-1-megakernel-optimization", to: "megakernel-global-scheduling", relation: "produces", reason: "경계 비용이 지배하는 설정에서 forward 전체를 kernel 하나에 넣으면 scheduling 단위가 task 로 바뀝니다." },
-  { from: "gpu-persistent-kernel-work-queue", to: "megakernel-global-scheduling", relation: "prerequisite", reason: "Worker 가 queue 에서 task 를 꺼내는 persistent 실행 모델 위에 여러 operator 의 task 를 올린 것이 megakernel 입니다." },
-  { from: "megakernel-global-scheduling", to: "intra-kernel-vs-inter-kernel-synchronization", relation: "produces", reason: "Kernel 경계를 지우면 경계가 공짜로 주던 의존 보장을 counter 와 barrier 로 kernel 안에서 다시 만들어야 합니다." },
+  { from: "cuda-graph-capture-replay", to: "batch-1-megakernel-optimization", relation: "constrains", reason: "그래프로 호출을 1.3µs까지 줄여도 0은 아니다. 배치 크기 1에서 마지막 블록 대기도 남는다." },
+  { from: "batch-1-megakernel-optimization", to: "megakernel-global-scheduling", relation: "produces", reason: "경계 비용이 클 때 순전파를 한 커널로 합치면 작업 단위로 배치할 수 있다." },
+  { from: "gpu-persistent-kernel-work-queue", to: "megakernel-global-scheduling", relation: "prerequisite", reason: "대기열에서 일감을 꺼내는 상주 블록이 서로 다른 연산까지 맡는 구조는 거대 커널의 한 예다." },
+  { from: "megakernel-global-scheduling", to: "intra-kernel-vs-inter-kernel-synchronization", relation: "produces", reason: "경계를 없애면 앞 연산을 기다리는 순서를 카운터와 배리어로 지켜야 한다." },
   { from: "cuda-synchronization-scope", to: "intra-kernel-vs-inter-kernel-synchronization", relation: "prerequisite", reason: "스트림 안의 커널 실행 순서와 메모리 접근 결과가 보이는 범위를 함께 봐야 커널 사이의 동기화를 설명할 수 있다." },
   { from: "hopper-tma-producer-consumer-pipeline", to: "intra-kernel-vs-inter-kernel-synchronization", relation: "prerequisite", reason: "블록 안에서 값을 준비하는 워프 그룹과 쓰는 워프 그룹이 동기화하는 과정도 커널 내부의 블록 단위 동기화에 해당한다." },
-  { from: "kernel-resource-lifetime", to: "cross-operator-resource-sharing", relation: "produces", reason: "Register 와 shared memory 가 launch 때 고정되므로 여러 operator 가 그 하나의 예산을 나눠 써야 합니다." },
-  { from: "gpu-register-residency-budget", to: "cross-operator-resource-sharing", relation: "prerequisite", reason: "작업별 최대치로 레지스터를 고정해서 잃는 점유율은 스레드당 레지스터 수를 배치 가능한 워프 수로 바꿔 계산한다." },
-  { from: "cross-operator-resource-sharing", to: "gpu-register-spill-memory-path", relation: "produces", reason: "한 작업에 여러 단계를 합쳐 스레드당 수요가 255개를 넘으면 초과한 값을 레지스터에 다 둘 수 없어 스필이 생길 수 있다." },
+  { from: "kernel-resource-lifetime", to: "cross-operator-resource-sharing", relation: "produces", reason: "레지스터와 공유 메모리를 호출할 때 잡으므로 여러 연산이 이를 나눠 쓴다." },
+  { from: "gpu-register-residency-budget", to: "cross-operator-resource-sharing", relation: "prerequisite", reason: "스레드당 레지스터 수로 동시에 배치할 수 있는 워프 수를 구해 가장 큰 작업에 맞춘 배정이 점유율에 미치는 영향을 살핀다." },
+  { from: "cross-operator-resource-sharing", to: "gpu-register-spill-memory-path", relation: "produces", reason: "여러 단계를 합쳐 스레드당 필요한 레지스터가 이 예의 한도인 255개를 넘으면 일부 값을 메모리에 저장해야 할 수 있다." },
   { from: "cross-operator-resource-sharing", to: "gpu-latency-hiding-occupancy", relation: "constrains", reason: "가벼운 작업도 최대치만큼 레지스터를 할당받으면 SM에 머물 워프가 줄어 대기를 충분히 숨기지 못할 수 있다." },
-  { from: "megakernel-global-scheduling", to: "instruction-cache-pressure-control-flow", relation: "produces", reason: "모든 operator 의 code 가 한 kernel 에 들어오고 task dispatch 분기가 모든 경로에 붙는 것이 global scheduling 의 code 쪽 비용입니다." },
+  { from: "megakernel-global-scheduling", to: "instruction-cache-pressure-control-flow", relation: "produces", reason: "코드가 한 커널에 모이고 작업 선택 분기가 모든 경로에 붙는 것도 전역 배정의 비용이다." },
   { from: "sm-subpartition-warp-scheduler", to: "instruction-cache-pressure-control-flow", relation: "prerequisite", reason: "스케줄러가 있는 하위 구역마다 L0 명령 캐시가 하나씩 있는 구조에서 캐시 용량과 코드 크기를 비교한다." },
-  { from: "cuda-graph-capture-replay", to: "cuda-graph-vs-megakernel", relation: "prerequisite", reason: "Graph 가 무엇을 지우고 무엇을 남기는지 알아야 megakernel 과 비교할 수 있다." },
-  { from: "megakernel-global-scheduling", to: "cuda-graph-vs-megakernel", relation: "prerequisite", reason: "Megakernel 이 경계를 지우는 대가로 떠안는 비용이 비교의 다른 한쪽입니다." },
+  { from: "cuda-graph-capture-replay", to: "cuda-graph-vs-megakernel", relation: "prerequisite", reason: "그래프가 줄이는 비용과 남기는 대기를 구분해 메가커널과 비교한다." },
+  { from: "megakernel-global-scheduling", to: "cuda-graph-vs-megakernel", relation: "prerequisite", reason: "메가커널을 쓸 때는 경계를 없애서 새로 생기는 비용도 따져야 한다." },
   { from: "cross-operator-resource-sharing", to: "gpu-megakernel-resource-tradeoff", relation: "produces", reason: "커널을 합칠 때 점유율이 떨어지고 스필 비용이 생기는 까닭을 살펴본다." },
-  { from: "intra-kernel-vs-inter-kernel-synchronization", to: "gpu-megakernel-resource-tradeoff", relation: "produces", reason: "동기화 비용은 계수기가 조건을 만족하거나 동기화 지점을 통과하기까지 기다리는 데서 생긴다." },
+  { from: "intra-kernel-vs-inter-kernel-synchronization", to: "gpu-megakernel-resource-tradeoff", relation: "produces", reason: "커널을 합친 뒤에는 계수기가 정해진 값에 이르거나 다른 블록이 동기화 지점에 도착하기까지 기다리는 시간을 잰다." },
   { from: "cuda-graph-vs-megakernel", to: "gpu-fusion-roi-boundary", relation: "evaluates", reason: "한 커널이 맡는 일의 양을 보고 그래프와 거대 커널 중에서 고른다. 이 판단에 따라 연산을 묶는 범위도 달라진다." },
   { from: "hopper-tma-producer-consumer-pipeline", to: "warp-specialization-producer-consumer", relation: "extends", reason: "호퍼에서 전송과 계산을 나눈 예를 바탕으로 워프 그룹의 역할을 정하고 레지스터를 반납하는 명령까지 살핀다." },
   { from: "cuda-warp-simt", to: "warp-specialization-producer-consumer", relation: "prerequisite", reason: "워프 번호에 따라 역할을 나눌 때는 워프가 한 명령을 함께 실행하는 단위라는 점부터 살핀다." },
@@ -81054,19 +81054,19 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "cache-hit-rate-l1-l2", to: "cuda-bottleneck-hypothesis-loop", relation: "evaluates", reason: "DRAM 처리량과 L2 적중률을 함께 보고 재사용이 적은지 요청량이 많은지 짐작한다." },
   { from: "nsight-throughput-percent-of-peak", to: "cuda-bottleneck-hypothesis-loop", relation: "evaluates", reason: "하드웨어 지표에서 어느 부분의 처리량이 상한에 닿았는지 찾아 첫 병목 후보로 삼는다." },
   { from: "cuda-shared-bank-conflict", to: "nsight-throughput-percent-of-peak", relation: "produces", reason: "뱅크 충돌로 웨이브프런트가 늘면 유효 바이트가 그대로여도 공유 메모리 처리량이 상한에 닿을 수 있다." },
-  { from: "gpu-persistent-kernel-work-queue", to: "persistent-work-assignment-static-dynamic", relation: "produces", reason: "Resident workers가 queue에서 다음 task를 받는 모델이 있어야 static과 dynamic 배분을 비교할 수 있습니다." },
+  { from: "gpu-persistent-kernel-work-queue", to: "persistent-work-assignment-static-dynamic", relation: "produces", reason: "상주 블록이 대기열에서 다음 일을 받는 방식을 이해한 뒤 고정 배정과 동적 배정을 비교한다." },
   { from: "persistent-tile-scheduler-loop", to: "persistent-work-assignment-static-dynamic", relation: "prerequisite", reason: "blockIdx.x에서 시작해 gridDim.x만큼 증가하는 CUTLASS의 반복문은 고정 간격으로 일을 배정하는 예다." },
   {
     from: "gemm-wave-quantization",
     to: "persistent-work-assignment-static-dynamic",
     relation: "constrains",
     reason:
-      "타일 수가 블록 수의 배수가 아니면 고정 배정에서는 적어도 마지막 차례의 빈자리에 해당하는 불균형이 남는다.",
+      "타일 수가 블록 수로 나눠떨어지지 않으면 고정 배정에서는 마지막 차례에 일부 블록이 쉰다.",
   },
-  { from: "persistent-work-assignment-static-dynamic", to: "gpu-work-stealing-load-balancing", relation: "produces", reason: "Global ticket contention과 task-time 편차를 동시에 줄이려 할 때 per-worker queue와 stealing이 후보가 됩니다." },
-  { from: "cuda-synchronization-scope", to: "gpu-work-stealing-load-balancing", relation: "prerequisite", reason: "여러 작업자가 대기열의 앞뒤 위치와 데이터를 공유하므로 원자적 연산의 범위를 정하고 release와 acquire로 완료를 알려야 한다." },
-  { from: "gpu-work-stealing-load-balancing", to: "gpu-persistent-queue-progress-contract", relation: "extends", reason: "단일 queue의 ownership·completion·drain 계약을 여러 deques와 stealing으로 확장합니다." },
-  { from: "persistent-work-assignment-static-dynamic", to: "megakernel-global-scheduling", relation: "prerequisite", reason: "Device-side task assignment 위에 여러 operation 종류와 dependency를 올리면 megakernel의 global scheduling 문제가 됩니다." },
+  { from: "persistent-work-assignment-static-dynamic", to: "gpu-work-stealing-load-balancing", relation: "produces", reason: "공용 번호표의 대기와 작업 시간의 편차를 함께 줄이려면 블록별 대기열과 이웃의 일 가져오기를 검토한다." },
+  { from: "cuda-synchronization-scope", to: "gpu-work-stealing-load-balancing", relation: "prerequisite", reason: "여러 블록이 대기열의 앞뒤 위치와 내용을 공유하므로 원자 연산의 범위를 맞추고 release와 acquire로 읽기와 쓰기의 순서를 지킨다." },
+  { from: "gpu-work-stealing-load-balancing", to: "gpu-persistent-queue-progress-contract", relation: "extends", reason: "대기열 하나의 소유권과 완료, 남은 일 처리 규칙을 여러 대기열에서 남의 작업도 가져가는 경우로 확장한다." },
+  { from: "persistent-work-assignment-static-dynamic", to: "megakernel-global-scheduling", relation: "prerequisite", reason: "GPU가 작업을 배정할 때 여러 연산의 의존 관계까지 고려하면 거대 커널 안에서 전체 실행 순서를 정해야 한다." },
   {
     from: "gemm-mainloop-and-epilogue",
     to: "gpu-kernel-fusion-io-boundary",
@@ -81088,25 +81088,25 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     reason:
       "커널을 합친 뒤 그래프를 기록하면 그래프의 노드와 남은 커널 사이의 빈틈이 함께 줄어든다.",
   },
-  { from: "gpu-memory-transaction-sector", to: "gpu-data-movement-optimization-overview", relation: "prerequisite", reason: "어느 계층의 전송 횟수와 대역폭을 쓰느냐에 따라 그 경계에서 세는 바이트의 기준이 달라진다." },
+  { from: "gpu-memory-transaction-sector", to: "gpu-data-movement-optimization-overview", relation: "prerequisite", reason: "어느 메모리 구간의 대역폭과 전송 횟수를 쓸지 정한 뒤 그 구간을 지나는 바이트를 센다." },
   { from: "compute-memory-bound-kernel", to: "gpu-data-movement-optimization-overview", relation: "prerequisite", reason: "루프라인에서 어느 계층이 처리량을 제한하는지 확인하고 개선 순서를 정한다." },
   { from: "cuda-global-coalescing", to: "shared-memory-staging-transfer", relation: "prerequisite", reason: "연속된 주소에 접근하는 방식을 알아야 타일을 거쳐 전역 메모리의 요청 순서를 바꾸는 이유를 이해할 수 있다." },
   { from: "cp-async-and-async-proxy", to: "shared-memory-staging-transfer", relation: "extends", reason: "cp.async와 TMA는 전역 메모리의 입력을 레지스터에 따로 담지 않고 공유 메모리의 칸을 채운다." },
-  { from: "gpu-data-movement-optimization-overview", to: "shared-memory-staging-transfer", relation: "prerequisite", reason: "세 층 개요 다음으로 첫 구간인 global-to-shared 를 다룹니다." },
+  { from: "gpu-data-movement-optimization-overview", to: "shared-memory-staging-transfer", relation: "prerequisite", reason: "메모리 세 곳을 훑은 뒤 전역 메모리에서 공유 메모리까지 첫 구간을 살펴본다." },
   { from: "cuda-shared-bank-conflict", to: "shared-to-register-fragment-load", relation: "constrains", reason: "ldmatrix가 읽는 여러 행이 한 뱅크에 몰리면 명령 수를 줄여 얻은 이득이 사라질 수 있다." },
-  { from: "shared-memory-swizzle-layout", to: "shared-to-register-fragment-load", relation: "extends", reason: "wgmma가 공유 메모리를 직접 읽으려면 기술자가 가리키는 위치와 스위즐 규칙이 맞아야 한다." },
-  { from: "shared-memory-staging-transfer", to: "shared-to-register-fragment-load", relation: "prerequisite", reason: "staging 으로 내려온 tile 을 다음 층인 fragment load 가 이어받습니다." },
-  { from: "shared-to-register-fragment-load", to: "register-to-register-dataflow", relation: "prerequisite", reason: "Register 에 올라온 fragment 가 다음 연산으로 바로 넘어가는 경로의 출발점입니다." },
+  { from: "shared-memory-swizzle-layout", to: "shared-to-register-fragment-load", relation: "extends", reason: "wgmma가 공유 메모리를 직접 읽으려면 메모리 위치를 지정하는 값과 주소를 뒤섞는 규칙이 실제 배치와 맞아야 한다." },
+  { from: "shared-memory-staging-transfer", to: "shared-to-register-fragment-load", relation: "prerequisite", reason: "공유 메모리에 옮겨 둔 타일에서 워프마다 필요한 조각을 레지스터로 읽는다." },
+  { from: "shared-to-register-fragment-load", to: "register-to-register-dataflow", relation: "prerequisite", reason: "레지스터에 오른 조각을 다음 연산이 직접 넘겨받아 쓸 수 있다." },
   { from: "gpu-kernel-fusion-io-boundary", to: "global-memory-round-trip-elimination", relation: "prerequisite", reason: "연산을 어디까지 붙이느냐에 따라 중간값을 썼다 읽는 구간을 얼마나 없앨 수 있는지가 달라진다." },
   { from: "gpu-fusion-roi-boundary", to: "global-memory-round-trip-elimination", relation: "constrains", reason: "전송량을 줄인 효과가 전체 실행 시간에 얼마나 나타나는지 보고 투자할 가치가 있는지 따진다." },
-  { from: "register-to-register-dataflow", to: "global-memory-round-trip-elimination", relation: "extends", reason: "Register 상의 epilogue 가 곧 round trip 을 없애는 실행 방식입니다." },
-  { from: "multi-stage-smem-pipeline", to: "gpu-prefetching-distance", relation: "extends", reason: "칸을 S개 두면 소프트웨어로 최대 S−1벌을 앞서 요청할 수 있다." },
+  { from: "register-to-register-dataflow", to: "global-memory-round-trip-elimination", relation: "extends", reason: "레지스터에서 마무리 연산을 끝내면 중간값을 저장하고 읽는 왕복을 없앨 수 있다." },
+  { from: "multi-stage-smem-pipeline", to: "gpu-prefetching-distance", relation: "extends", reason: "공유 메모리의 S칸을 돌려 쓰면 지금 계산하는 타일을 제외하고 최대 S−1개를 미리 요청할 수 있다." },
   { from: "tlp-ilp-mlp-latency-hiding", to: "gpu-prefetching-distance", relation: "contrasts", reason: "CPU의 자동 간격 예측 방식을 GPU에 그대로 가정하지 않는다. 워프를 병렬로 실행해 대기를 가리고 필요한 경우 명시적으로 미리 읽기 힌트를 준다." },
-  { from: "gpu-prefetching-distance", to: "memory-pipeline-overlap-model", relation: "prerequisite", reason: "미리 낸 요청이 도착해 있어야 load 와 계산이 실제로 겹칩니다." },
-  { from: "software-pipelining-latency-amortization", to: "memory-pipeline-overlap-model", relation: "extends", reason: "여러 반복에 걸쳐 처음 기다린 시간을 나누는 원리를 전역 메모리와 공유 메모리, 레지스터의 이동에 적용한다." },
-  { from: "roofline-arithmetic-intensity", to: "memory-pipeline-overlap-model", relation: "extends", reason: "Serial 시간의 합을 overlap 시 max 로 바꾸는 식이 roofline 의 bound 판정과 같은 구조이다." },
+  { from: "gpu-prefetching-distance", to: "memory-pipeline-overlap-model", relation: "prerequisite", reason: "미리 요청한 값이 제때 도착해야 계산이 값을 기다리며 멈추지 않는다." },
+  { from: "software-pipelining-latency-amortization", to: "memory-pipeline-overlap-model", relation: "extends", reason: "여러 단계를 겹쳐 대기 시간을 줄이는 원리를 전역 메모리와 공유 메모리, 레지스터 사이의 이동에 적용한다." },
+  { from: "roofline-arithmetic-intensity", to: "memory-pipeline-overlap-model", relation: "extends", reason: "겹치지 않을 때는 두 시간을 더하고 완전히 겹칠 때는 긴 쪽을 고른다. 루프라인 모형으로 병목을 찾을 때와 같은 원리다." },
   { from: "cuda-stream-ordering", to: "memory-pipeline-overlap-model", relation: "extends", reason: "커널 안에서 타일 처리를 겹치는 원리를 스트림을 써서 복사 엔진과 커널의 작업을 겹칠 때도 적용한다." },
-  { from: "global-memory-round-trip-elimination", to: "memory-pipeline-overlap-model", relation: "produces", reason: "줄인 traffic 이 overlap 식의 합·max 값을 함께 낮춥니다." },
+  { from: "global-memory-round-trip-elimination", to: "memory-pipeline-overlap-model", relation: "produces", reason: "전송량을 줄이면 두 시간의 합이 준다. 이동이 더 오래 걸릴 때는 두 시간 중 큰 값도 준다." },
   {
     from: "beam-search",
     to: "sampling-strategy-decision",
@@ -92561,7 +92561,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   {
     to: "robinhood-stock-token-rights",
     relation: "extends",
-    reason: "일반 토큰 권리 구분을 RHJ 채무증권에 적용합니다.",
+    reason: "토큰을 가졌을 때 생기는 권리를 구분하는 방법을 RHJ 채무증권에 적용한다.",
     from: "rwa-legal-claim-asset-linkage",
   },
   {
@@ -97180,10 +97180,10 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "point-to-point-subnet-manifest", to: "peer-aware-gid-selection", relation: "produces", reason: "고유 /30이 remote peer와 같은 local GID를 식별한다." },
   { from: "nccl-algbw-busbw-boundary", to: "switchless-collective-measurement-boundary", relation: "prerequisite", reason: "Busbw를 wire payload와 구분해야 787.211GB/s를 올바르게 읽는다." },
   { from: "switchless-failure-domain", to: "switchless-collective-measurement-boundary", relation: "evaluates", reason: "정상 결과뿐 아니라 link-loss 뒤 영향과 복구를 같은 acceptance에 넣는다." },
-  { from: "cfd-conservation-law-system", to: "finite-volume-cell-balance", relation: "produces", reason: "Control-volume 보존식을 shared face flux의 cell 장부로 이산화합니다." },
-  { from: "cfd-stencil-neighborhood", to: "cfd-gpu-memory-mapping", relation: "produces", reason: "Mesh connectivity가 indirect gather와 halo communication을 만듭니다." },
-  { from: "cfl-stability-budget", to: "cfd-gpu-memory-mapping", relation: "constrains", reason: "Kernel이 빨라져도 fixed physical time의 step 수는 CFL budget이 정합니다." },
-  { from: "finite-volume-cell-balance", to: "cfd-verification-validation-gate", relation: "evaluates", reason: "Shared face cancellation과 manufactured solution으로 구현을 검증합니다." },
+  { from: "cfd-conservation-law-system", to: "finite-volume-cell-balance", relation: "produces", reason: "영역의 보존식을 셀별로 나누고 이웃과 공유하는 면을 지난 양을 기록한다." },
+  { from: "cfd-stencil-neighborhood", to: "cfd-gpu-memory-mapping", relation: "produces", reason: "격자의 연결 구조에 따라 필요한 셀을 찾아 읽고 이웃 장치의 경곗값을 주고받는다." },
+  { from: "cfl-stability-budget", to: "cfd-gpu-memory-mapping", relation: "constrains", reason: "같은 유동 시간을 계산할 때 커널이 빨라져도 단계 수는 CFL 조건에 따라 정해진다." },
+  { from: "finite-volume-cell-balance", to: "cfd-verification-validation-gate", relation: "evaluates", reason: "내부 면의 기여분이 지워지는지 확인하고 미리 정한 해를 이용해 구현을 검증한다." },
   {
     from: "delivery-path-hold-point",
     to: "rack-floor-load-check",
