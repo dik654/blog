@@ -308,4 +308,26 @@ export const BLOCKCHAIN_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>>
       { target: "self-check" },
     ],
   },
+  "prysm-sync": {
+    scenes: [
+      { target: "overview" },
+      { target: "case" },
+      { target: "checkpoint-sync" },
+      { target: "phases" },
+      { target: "initial-sync" },
+      { target: "owner" },
+      { target: "regular-sync" },
+      { target: "failure" },
+      { target: "evidence" },
+      { target: "self-check" },
+    ],
+  },
+  "prysm-p2p-libp2p": {
+    scenes: [
+      { target: "overview" },
+      { target: "peer-discovery" },
+      { target: "connection-gating" },
+      { target: "peer-scoring" },
+    ],
+  },
 };

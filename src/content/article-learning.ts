@@ -85663,34 +85663,34 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/prysm-p2p-libp2p": {
     entryLevel: true,
     entryNote:
-      "Discv5에서 찾은 N42 후보 하나가 실제 Prysm 합의 protocol을 말할 수 있는 Connected peer가 되기까지를 따라갑니다. libp2p·Noise·Discv5를 미리 안다고 가정하지 않습니다.",
+      "Discv5에서 찾은 N42 후보 하나가 Prysm의 합의 protocol을 실제로 말할 수 있는 Connected peer가 되기까지를 따라간다. libp2p·Noise·Discv5를 미리 안다고 가정하지 않는다.",
     coreIdea:
-      "Prysm은 주소 발견을 신뢰로 취급하지 않습니다. ENR 후보 필터, libp2p의 인증된 연결, Ethereum Status 호환성을 순서대로 통과시킨 뒤에도 메시지 행동을 계속 평가합니다.",
+      "Prysm은 주소를 발견한 것을 신뢰로 치지 않는다. ENR 후보 필터, libp2p의 인증된 연결, Ethereum Status 호환성을 차례로 통과시키고, 그 뒤에도 메시지 행동을 계속 평가한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "prysm-peer-candidate-active-lifecycle",
-        role: "후보 endpoint와 protocol-ready active peer를 분리합니다.",
+        role: "후보 endpoint와 protocol-ready active peer를 구분한다.",
       },
       {
         id: "prysm-enr-fork-subnet-admission",
-        role: "ENR freshness·fork·subnet·diversity로 dial 후보를 고릅니다.",
+        role: "ENR freshness·fork·subnet·diversity로 dial 후보를 고른다.",
       },
       {
         id: "prysm-peer-outcome-score-decay",
-        role: "네 하위 점수를 실제 가중치로 합치고 항목마다 다른 감쇠를 구분합니다.",
+        role: "네 하위 점수를 실제 가중치로 합치고, 항목마다 다른 감쇠를 구분한다.",
       },
       {
         id: "prysm-connection-resource-gating",
-        role: "연결 자원 gate와 Status protocol gate를 서로 다른 검사로 구분합니다.",
+        role: "연결 자원 gate와 Status protocol gate가 서로 다른 검사임을 구분한다.",
       },
       {
         id: "prysm-peer-failure-reason-feedback",
-        role: "Remote fault와 local overload를 다른 후속 조치로 보냅니다.",
+        role: "Remote fault와 local overload에는 서로 다른 후속 조치를 한다.",
       },
       {
         id: "prysm-p2p-release-gate",
-        role: "Correctness·cleanup parity 뒤 networking 변경을 채택합니다.",
+        role: "Correctness·cleanup parity를 확인한 뒤에 networking 변경을 채택한다.",
       },
     ],
     conceptExplanations: [
@@ -85698,72 +85698,72 @@ export const ARTICLE_LEARNING: Readonly<
         id: "prysm-peer-candidate-active-lifecycle",
         sectionId: "overview",
         intuition:
-          "명함을 받았다고 회의 권한을 주지 않고 주소·신분·대화 규칙을 차례로 확인합니다.",
+          "명함을 받았다고 회의 권한까지 주지 않고 주소·신분·대화 규칙을 차례로 확인한다.",
         workedExample:
-          "N42의 ENR 후보가 TCP/QUIC dial, Noise PeerId 확인과 Status의 fork·finalized checkpoint 검사를 통과한 뒤 Connected 상태가 됩니다.",
+          "N42의 ENR 후보는 TCP/QUIC dial, Noise PeerId 확인, Status의 fork·finalized checkpoint 검사를 통과한 뒤에 Connected 상태가 된다.",
         boundary:
-          "Discovery 성공·socket 연결·encrypted channel 각각은 consensus protocol readiness를 보장하지 않습니다.",
+          "Discovery 성공, socket 연결, encrypted channel 가운데 어느 것도 consensus protocol readiness를 보장하지 않는다.",
       },
       {
         id: "prysm-enr-fork-subnet-admission",
         sectionId: "peer-discovery",
         intuition:
-          "서명된 안내문에서도 실제 주소, 중복·bad·backoff 상태와 fork가 맞는 후보만 남깁니다.",
+          "서명된 안내문을 받아도 실제 주소, 중복·bad·backoff 상태, fork가 모두 맞는 후보만 남긴다.",
         workedExample:
-          "같은 N42라면 sequence 12 ENR가 11을 대체하고, wrong fork이거나 이미 connected인 후보는 filterPeer가 제외합니다.",
+          "같은 N42라면 sequence 12 ENR이 11을 대신하고, wrong fork이거나 이미 connected인 후보는 filterPeer가 뺀다.",
         boundary:
-          "ENR는 self-asserted signed metadata이므로 응답 품질·정직성 증명이 아닙니다.",
+          "ENR은 스스로 주장하고 서명한 metadata라서 응답 품질이나 정직성의 증명이 아니다.",
       },
       {
         id: "prysm-peer-outcome-score-decay",
         sectionId: "peer-scoring",
         intuition:
-          "잘못된 응답·chain status·gossip 행동을 한 숫자로 볼 수 있지만 치명적 오류는 평균으로 숨기지 않습니다.",
+          "잘못된 응답·chain status·gossip 행동은 숫자 하나로 볼 수 있지만, 치명적 오류는 평균 속에 숨기지 않는다.",
         workedExample:
-          "bad=-3.3333, status=0.9, gossip=-2이면 0.3×bad+0.3×status+0.4×gossip=-1.53입니다. block provider의 기본 aggregate 가중치는 0입니다.",
+          "bad=-3.3333, status=0.9, gossip=-2이면 0.3×bad+0.3×status+0.4×gossip=-1.53이다. block provider의 기본 aggregate 가중치는 0이다.",
         boundary:
-          "모든 하위 점수에 공통 λ 감쇠를 쓰지 않습니다. bad response는 기본 한 시간마다 count 1을 줄이며 terminal status 오류는 aggregate와 별도로 bad 판정합니다.",
+          "모든 하위 점수에 공통 λ 감쇠를 쓰지는 않는다. bad response는 기본적으로 한 시간마다 count를 1 줄이고, terminal status 오류는 aggregate와 따로 bad 판정한다.",
       },
       {
         id: "prysm-connection-resource-gating",
         sectionId: "connection-gating",
         intuition:
-          "현관의 인원·속도 제한과 회의실에서 같은 안건을 말하는지 확인하는 검사는 서로 다릅니다.",
+          "현관에서 인원과 속도를 제한하는 검사와 회의실에서 같은 안건을 말하는지 확인하는 검사는 서로 다르다.",
         workedExample:
-          "Connection gater가 시작 여부, IP별 dial rate, peer limit와 CIDR를 확인한 뒤, Status가 fork digest와 finalized checkpoint를 확인합니다.",
+          "Connection gater가 시작 여부, IP별 dial rate, peer limit, CIDR를 확인한 뒤에 Status가 fork digest와 finalized checkpoint를 확인한다.",
         boundary:
-          "연결 gate 통과는 chain 호환성을, Status 통과는 이후 block·attestation validity를 보장하지 않습니다.",
+          "연결 gate를 통과해도 chain 호환성은 보장되지 않고, Status를 통과해도 이후 block·attestation의 validity는 보장되지 않는다.",
       },
       {
         id: "prysm-peer-failure-reason-feedback",
         sectionId: "connection-gating",
         intuition:
-          "누구 잘못인지 모르는 실패를 모두 ban으로 보내지 않고 원인에 맞춰 retry·score·capacity를 조정합니다.",
+          "누구 잘못인지 모르는 실패를 모두 ban으로 보내지 않고, 원인에 맞춰 retry·score·capacity를 조정한다.",
         workedExample:
-          "host.Connect 실패는 connectionError로 bad response를 올리고, wrong fork·invalid finalized root는 peer status의 terminal 오류로 기록합니다.",
+          "host.Connect가 실패하면 connectionError로 bad response를 올리고, wrong fork·invalid finalized root는 peer status의 terminal 오류로 기록한다.",
         boundary:
-          "Prysm source가 구분하지 않는 운영 원인까지 임의의 상세 reason code가 있다고 가정하지 않습니다.",
+          "Prysm source가 구분하지 않는 운영 원인까지 상세 reason code가 있다고 임의로 가정하지 않는다.",
       },
       {
         id: "prysm-p2p-release-gate",
         sectionId: "connection-gating",
         intuition:
-          "더 빠른 connection manager가 같은 peer를 허용·거절하고 실패 뒤 자원을 회수하는지 먼저 비교합니다.",
+          "더 빠른 connection manager라도 같은 peer를 허용·거절하는지, 실패 뒤에 자원을 회수하는지부터 비교한다.",
         workedExample:
-          "같은 100개 ENR와 fault schedule을 old/new build에 재생해 active PeerId set·reason code·open stream 수·restart recovery를 비교합니다.",
+          "같은 100개 ENR과 fault schedule을 old/new build에 재생해 active PeerId set·reason code·open stream 수·restart recovery를 비교한다.",
         boundary:
-          "Dial throughput·peer count 평균만으로 identity·compatibility·DoS 안전을 입증하지 않습니다.",
+          "Dial throughput이나 peer count의 평균만으로는 identity·compatibility·DoS 안전이 입증되지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "01 discover",
-        relation: "서명된 ENR를 dial 가능한 후보로 거릅니다.",
+        relation: "서명된 ENR에서 dial할 수 있는 후보를 거른다.",
         concepts: ["prysm-enr-fork-subnet-admission"],
       },
       {
         label: "02 connect",
-        relation: "libp2p identity와 Status chain 호환성을 통과시킵니다.",
+        relation: "libp2p identity와 Status의 chain 호환성을 통과시킨다.",
         concepts: [
           "prysm-peer-candidate-active-lifecycle",
           "prysm-connection-resource-gating",
@@ -85771,7 +85771,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 evaluate",
-        relation: "메시지 행동과 terminal 오류를 유지·퇴출 판단에 반영합니다.",
+        relation: "메시지 행동과 terminal 오류를 유지·퇴출 판단에 반영한다.",
         concepts: [
           "prysm-peer-outcome-score-decay",
           "prysm-peer-failure-reason-feedback",
@@ -85779,7 +85779,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "04 verify",
-        relation: "고정한 source와 fault case로 상태 경계를 재검증합니다.",
+        relation: "고정한 source와 fault case로 상태 경계를 다시 검증한다.",
         concepts: ["prysm-p2p-release-gate"],
       },
     ],
@@ -85787,7 +85787,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "ENR 후보가 active peer가 되기까지 state와 각 gate의 증거를 순서대로 적으세요.",
+          "ENR 후보가 active peer가 되기까지의 state와 gate마다 남는 증거를 순서대로 적어 보자.",
         answerChecklist: [
           "candidate",
           "filterPeer",
@@ -85803,7 +85803,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "같은 N42의 sequence 11·12 ENR와 wrong-fork·connected·backoff 후보가 섞인 목록에서 dial 후보를 고르세요.",
+          "같은 N42의 sequence 11·12 ENR과 wrong-fork·connected·backoff 후보가 섞인 목록에서 dial 후보를 골라 보자.",
         answerChecklist: [
           "sequence 12",
           "valid IP/port",
@@ -85819,7 +85819,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "bad=-3.3333, block=1, status=0.9, gossip=-2일 때 기본 가중치로 aggregate score를 계산하세요.",
+          "bad=-3.3333, block=1, status=0.9, gossip=-2일 때 기본 가중치로 aggregate score를 계산해 보자.",
         answerChecklist: [
           "0.3×-3.3333≈-1",
           "0.0×1=0",
@@ -85834,7 +85834,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Prysm connection gater와 Status validator가 각각 무엇을 막고 무엇은 보장하지 않는지 설명하세요.",
+          "Prysm connection gater와 Status validator는 각각 무엇을 막고 무엇은 보장하지 않을까?",
         answerChecklist: [
           "started gate",
           "IP dial limit",
@@ -85850,7 +85850,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "connect failure·missing inbound Status·wrong fork·invalid finalized root·bad response를 실제 후속 경로로 분류하세요.",
+          "connect failure·missing inbound Status·wrong fork·invalid finalized root·bad response를 실제 후속 경로로 나눠 보자.",
         answerChecklist: [
           "connectionError downscore",
           "10-second inbound wait",
@@ -85865,7 +85865,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Prysm P2P 동작을 재현할 version receipt에 무엇을 고정해야 하는지 적으세요.",
+          "Prysm P2P 동작을 재현하려면 version 기록에 무엇을 고정해야 할까?",
         answerChecklist: [
           "Prysm release/SHA",
           "consensus spec commit/fork",
@@ -85881,7 +85881,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "같은 PeerId가 여러 ENR endpoint와 TCP·QUIC 경로로 동시에 들어올 때 현재 source의 중복 handshake 방어를 추적하세요.",
+          "같은 PeerId가 여러 ENR endpoint와 TCP·QUIC 경로로 동시에 들어올 때 현재 source가 중복 handshake를 어떻게 막는지 추적해 보자.",
         answerChecklist: [
           "PeerId canonical key",
           "peerMap",
@@ -85920,7 +85920,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "aggregate score와 IsBadPeer를 하나의 threshold로 합치면 어떤 terminal 오류가 가려질 수 있는지 반례를 만드세요.",
+          "aggregate score와 IsBadPeer를 threshold 하나로 합치면 어떤 terminal 오류가 가려질 수 있는지 반례를 만들어 보자.",
         answerChecklist: [
           "wrong fork",
           "invalid finalized root",
@@ -85939,7 +85939,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Stale ENR·unreachable address·wrong fork·missing inbound Status·bad response를 포함한 paired release matrix를 설계하세요.",
+          "Stale ENR·unreachable address·wrong fork·missing inbound Status·bad response를 담은 paired release matrix를 설계해 보자.",
         answerChecklist: [
           "same ENR/clock/faults",
           "candidate set",
@@ -86344,39 +86344,39 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/prysm-sync": {
     entryLevel: false,
     entryNote:
-      "Checkpoint origin slot 96에서 시작한 node의 local head가 100이고 current slot은 140인 한 사례로, anchor pairing부터 두 sync phase·range ordering·blockchain receiver·live gossip gate까지 따라갑니다.",
+      "Checkpoint origin slot 96에서 시작한 node의 local head가 100이고 current slot은 140인 한 사례를 들고, anchor pairing부터 두 sync phase·range ordering·blockchain receiver·live gossip gate까지 따라간다.",
     coreIdea:
-      "Prysm v7.3.1은 finalized 지점과 current slot을 두 단계로 따라가고, 여러 range를 미리 받아도 앞 state machine이 끝난 순서로만 blockchain receiver에 넘긴 뒤 initial sync 완료 전까지 gossip block 처리를 막습니다.",
+      "Prysm v7.3.1은 finalized 지점과 current slot을 두 단계로 따라간다. 여러 range를 미리 받아도 앞 state machine이 끝난 순서로만 blockchain receiver에 넘기며, initial sync가 끝나기 전까지 gossip block 처리를 막는다.",
     assumedKnowledge: [
       {
         id: "weak-subjectivity-checkpoint-anchor",
-        role: "Checkpoint state·block의 내부 짝 검사와 별도로 recent trust anchor를 어디서 얻는지 구분합니다.",
+        role: "Checkpoint state·block의 내부 짝 검사와는 별도로 recent trust anchor를 어디서 얻는지 구분한다.",
       },
     ],
     introducedHere: [
       {
         id: "prysm-checkpoint-origin-pair",
-        role: "Finalized state와 latest block의 내부 짝을 확인하고 origin으로 저장합니다.",
+        role: "Finalized state와 latest block의 내부 짝을 확인하고 origin으로 저장한다.",
       },
       {
         id: "prysm-sync-two-phase-targets",
-        role: "Finalized epoch boundary와 current slot을 서로 다른 phase 목표로 둡니다.",
+        role: "Finalized epoch boundary와 current slot을 서로 다른 phase 목표로 둔다.",
       },
       {
         id: "beacon-blocks-by-range-semantics",
-        role: "Start·count·step과 empty-slot omission·branch 선택을 해석합니다.",
+        role: "Start·count·step과 empty-slot omission·branch 선택을 해석한다.",
       },
       {
         id: "prysm-sync-lookahead-fsm-order",
-        role: "네 range FSM을 미리 fetch하되 앞 machine이 끝난 순서로만 전달합니다.",
+        role: "네 range FSM을 미리 fetch하되 앞 machine이 끝난 순서로만 전달한다.",
       },
       {
         id: "prysm-sync-chain-receiver-ownership",
-        role: "Queue 전달과 block 검증·state transition·HeadSlot 변경의 writer를 분리합니다.",
+        role: "Queue 전달과 block 검증·state transition·HeadSlot 변경의 writer를 분리한다.",
       },
       {
         id: "prysm-initial-sync-completion-gate",
-        role: "Syncing 중 live block을 Ignore하고 완료 뒤 regular validation을 엽니다.",
+        role: "Syncing 중에는 live block을 Ignore하고 완료 뒤 regular validation을 연다.",
       },
     ],
     conceptExplanations: [
@@ -86384,92 +86384,92 @@ export const ARTICLE_LEARNING: Readonly<
         id: "prysm-checkpoint-origin-pair",
         sectionId: "checkpoint-sync",
         intuition:
-          "State와 block을 따로 받아도 같은 checkpoint를 이루는지 확인해야 첫 state transition의 입력이 됩니다.",
+          "State와 block을 따로 받아도 같은 checkpoint를 이루는지 확인해야 첫 state transition의 입력이 된다.",
         workedExample:
-          "Slot 96 finalized state를 fork-aware decode하고 latest header의 body root와 내려받은 block body root를 비교한 뒤 두 bytes를 SaveOrigin합니다.",
+          "Slot 96 finalized state를 fork-aware decode하고, latest header의 body root와 내려받은 block body root를 비교한 뒤 두 bytes를 SaveOrigin한다.",
         boundary:
-          "내부 짝 확인은 remote provider의 정직성이나 weak-subjectivity freshness를 증명하지 않습니다.",
+          "내부 짝 확인은 remote provider의 정직성이나 weak-subjectivity freshness를 증명하지 않는다.",
       },
       {
         id: "prysm-sync-two-phase-targets",
         sectionId: "phases",
         intuition:
-          "되돌리기 어려운 구간까지 먼저 따라간 뒤 아직 바뀔 수 있는 head 구간을 처리하면 peer 선택과 receiver 경계를 나눌 수 있습니다.",
+          "되돌리기 어려운 구간까지 먼저 따라간 다음 아직 바뀔 수 있는 head 구간을 처리하면 peer 선택과 receiver 경계를 나눌 수 있다.",
         workedExample:
-          "HeadSlot 100에서 finalized target 128까지 batch path로 처리한 뒤 current slot 140까지 non-finalized path로 처리합니다.",
+          "HeadSlot 100에서 finalized target 128까지 batch path로 처리한 뒤 current slot 140까지 non-finalized path로 처리한다.",
         boundary:
-          "Phase 목표 slot은 block validity가 아니며 current slot은 따라가는 동안 다시 전진할 수 있습니다.",
+          "Phase 목표 slot은 block validity가 아니며, current slot은 따라가는 동안 다시 전진할 수 있다.",
       },
       {
         id: "beacon-blocks-by-range-semantics",
         sectionId: "initial-sync",
         intuition:
-          "우편함 12칸을 요청해도 빈 slot에는 block이 없으므로 응답 12개를 기대하면 안 됩니다.",
+          "우편함 12칸을 요청해도 빈 slot에는 block이 없으므로 응답 12개를 기대하면 안 된다.",
         workedExample:
-          "start=101, count=12, step=1이면 요청 slot은 101..112지만 104·109가 empty면 10개 block만 올 수 있습니다.",
+          "start=101, count=12, step=1이면 요청 slot은 101..112지만, 104·109가 empty면 10개 block만 올 수 있다.",
         boundary:
-          "응답 배열 index를 slot로 쓰거나 server가 어떤 branch를 골랐는지 검증 없이 믿지 않습니다.",
+          "응답 배열 index를 slot로 쓰거나, server가 어떤 branch를 골랐는지 검증 없이 믿지 않는다.",
       },
       {
         id: "prysm-sync-lookahead-fsm-order",
         sectionId: "initial-sync",
         intuition:
-          "여러 상자를 미리 받아도 조립 순서보다 앞선 상자는 작업대에 올리지 않습니다.",
+          "여러 상자를 미리 받아도 조립 순서보다 앞선 상자는 작업대에 올리지 않는다.",
         workedExample:
-          "109..112가 먼저 dataParsed가 되어도 101..104와 105..108 machine이 new·scheduled·dataParsed를 벗어날 때까지 fetchedData로 보내지 않습니다.",
+          "109..112가 먼저 dataParsed가 되어도 101..104와 105..108 machine이 new·scheduled·dataParsed를 벗어날 때까지 fetchedData로 보내지 않는다.",
         boundary:
-          "Queue의 stateSent는 consumer 전달 상태이며 chain commit 영수증이 아닙니다.",
+          "Queue의 stateSent는 consumer 전달 상태이며 chain commit 영수증이 아니다.",
       },
       {
         id: "prysm-sync-chain-receiver-ownership",
         sectionId: "owner",
         intuition:
-          "운반 순서를 정하는 queue와 장부를 실제로 바꾸는 receiver를 나눠야 어떤 상태가 진척인지 알 수 있습니다.",
+          "운반 순서를 정하는 queue와 장부를 실제로 바꾸는 receiver를 나눠야 어떤 상태가 진척인지 알 수 있다.",
         workedExample:
-          "Queue가 ordered batch를 보낸 뒤 ReceiveBlockBatch 또는 ReceiveBlock이 parent·state transition·저장을 처리하고 HeadSlot을 바꿉니다.",
+          "Queue가 ordered batch를 보내면 ReceiveBlockBatch 또는 ReceiveBlock이 parent·state transition·저장을 처리하고 HeadSlot을 바꾼다.",
         boundary:
-          "Highest downloaded slot이나 queue sent state를 별도 durable cursor로 확대하지 않습니다.",
+          "Highest downloaded slot이나 queue sent state를 별도 durable cursor로 확대하지 않는다.",
       },
       {
         id: "prysm-initial-sync-completion-gate",
         sectionId: "regular-sync",
         intuition:
-          "과거 history를 따라잡는 writer가 끝나기 전에 live writer를 열지 않습니다.",
+          "과거 history를 따라잡는 writer가 끝나기 전에 live writer를 열지 않는다.",
         workedExample:
-          "HeadSlot 140에 도달해 markSynced가 true가 되기 전 remote gossip block은 ValidationIgnore이고, 완료 뒤 같은 validator가 정상 검사로 진행합니다.",
+          "HeadSlot 140에 도달해 markSynced가 true가 되기 전의 remote gossip block은 ValidationIgnore이고, 완료 뒤에는 같은 validator가 정상 검사로 진행한다.",
         boundary:
-          "Ignore는 invalid 판정이나 peer 처벌이 아니며 local self-publish fast path와도 다릅니다.",
+          "Ignore는 invalid 판정이나 peer 처벌이 아니며 local self-publish fast path와도 다르다.",
       },
     ],
     conceptStages: [
       {
         label: "01 origin",
-        relation: "Checkpoint state·block pair와 외부 trust 경계를 나눕니다.",
+        relation: "Checkpoint state·block pair와 외부 trust 경계를 나눈다.",
         concepts: ["prysm-checkpoint-origin-pair"],
       },
       {
         label: "02 targets",
-        relation: "Finalized 지점과 current slot을 두 phase로 따라갑니다.",
+        relation: "Finalized 지점과 current slot을 두 phase로 따라간다.",
         concepts: ["prysm-sync-two-phase-targets"],
       },
       {
         label: "03 range",
-        relation: "Slot range의 empty-slot·branch semantics를 적용합니다.",
+        relation: "Slot range의 empty-slot·branch semantics를 적용한다.",
         concepts: ["beacon-blocks-by-range-semantics"],
       },
       {
         label: "04 order",
-        relation: "Lookahead response를 앞 machine 순서로 내보냅니다.",
+        relation: "Lookahead response를 앞 machine 순서로 내보낸다.",
         concepts: ["prysm-sync-lookahead-fsm-order"],
       },
       {
         label: "05 owner",
-        relation: "Queue 전달과 blockchain mutation의 writer를 분리합니다.",
+        relation: "Queue 전달과 blockchain mutation의 writer를 분리한다.",
         concepts: ["prysm-sync-chain-receiver-ownership"],
       },
       {
         label: "06 handoff",
-        relation: "Initial sync 완료 뒤 live block validation을 엽니다.",
+        relation: "Initial sync 완료 뒤 live block validation을 연다.",
         concepts: ["prysm-initial-sync-completion-gate"],
       },
     ],
@@ -86477,7 +86477,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Checkpoint endpoint에서 받은 state와 block을 Prysm이 서로 맞는 한 쌍으로 판정해도 endpoint 자체를 신뢰했다고 볼 수 없는 이유를 설명하세요.",
+          "Checkpoint endpoint에서 받은 state와 block을 Prysm이 서로 맞는 한 쌍으로 판정해도 endpoint 자체를 신뢰했다고 볼 수 없는 이유는 무엇일까?",
         answerChecklist: [
           "fork-aware decode",
           "latest header slot",
@@ -86495,7 +86495,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Local HeadSlot 100, finalized target 128, current slot 140일 때 roundRobinSync의 두 단계를 순서대로 적으세요.",
+          "Local HeadSlot 100, finalized target 128, current slot 140일 때 roundRobinSync의 두 단계는 순서대로 무엇인가?",
         answerChecklist: [
           "100→128",
           "modeStopOnFinalizedEpoch",
@@ -86510,7 +86510,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "start=101,count=4,step=1이고 slot 102가 empty일 때 요청 위치와 가능한 response block 수를 적으세요.",
+          "start=101,count=4,step=1이고 slot 102가 empty일 때 요청 위치와 가능한 response block 수는?",
         answerChecklist: [
           "101..104",
           "four requested positions",
@@ -86525,7 +86525,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "109..112 machine이 먼저 dataParsed가 됐지만 101..104가 scheduled일 때 onReadyToSendEvent가 무엇을 하는지 설명하세요.",
+          "109..112 machine이 먼저 dataParsed가 됐지만 101..104가 scheduled일 때 onReadyToSendEvent는 무엇을 할까?",
         answerChecklist: [
           "lookahead four",
           "later response retained",
@@ -86540,7 +86540,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Queue의 stateSent와 blockchain service의 HeadSlot 변경이 서로 다른 상태인 이유를 설명하세요.",
+          "Queue의 stateSent와 blockchain service의 HeadSlot 변경은 왜 서로 다른 상태일까?",
         answerChecklist: [
           "fetchedData channel",
           "queue owner",
@@ -86555,7 +86555,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Initial sync 중 remote gossip block과 initial sync 완료 뒤 같은 block이 각각 어떤 경로로 들어가는지 설명하세요.",
+          "Initial sync 중의 remote gossip block과 initial sync 완료 뒤의 같은 block은 각각 어떤 경로로 들어갈까?",
         answerChecklist: [
           "Syncing true",
           "ValidationIgnore",
@@ -86570,7 +86570,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "첫 range가 invalid이고 세 번째 range는 이미 dataParsed인 상태에서 peer evidence와 네 state machine의 다음 상태를 추적하세요.",
+          "첫 range가 invalid이고 세 번째 range는 이미 dataParsed라면 peer evidence와 네 state machine의 다음 상태는 어떻게 될까?",
         answerChecklist: [
           "ErrInvalidFetchedData",
           "downscore response peer",
@@ -86588,7 +86588,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Node가 slot 140을 따라가는 동안 local current slot이 141로 전진하면 조기 synced 선언을 피하기 위해 어떤 값을 다시 확인해야 하는지 설명하세요.",
+          "Node가 slot 140을 따라가는 동안 local current slot이 141로 전진했다면, 조기 synced 선언을 피하려고 어떤 값을 다시 확인해야 할까?",
         answerChecklist: [
           "local clock current slot",
           "Chain HeadSlot",
@@ -86606,7 +86606,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Empty response와 invalid fetched data를 같은 실패로 처리하면 안 되는 이유를 state transition과 peer 처리로 나누어 설명하세요.",
+          "Empty response와 invalid fetched data를 같은 실패로 처리하면 안 되는 이유를 state transition과 peer 처리로 나누어 설명해 보자.",
         answerChecklist: [
           "zero blocks may mean empty slots",
           "stateSkipped",
@@ -86624,7 +86624,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Checkpoint state·block 내부 일관성 검사와 weak-subjectivity 신뢰 판단이 각각 막는 공격 또는 오류를 비교하세요.",
+          "Checkpoint state·block 내부 일관성 검사와 weak-subjectivity 신뢰 판단은 각각 어떤 공격 또는 오류를 막는지 비교해 보자.",
         answerChecklist: [
           "mismatched state and block",
           "body root check",

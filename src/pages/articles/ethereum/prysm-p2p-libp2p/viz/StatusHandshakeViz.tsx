@@ -18,25 +18,25 @@ const SCENES: readonly { label: string; summary: string; note: string; kind: Kin
   {
     label: "Outbound · 일치",
     summary: "우리가 먼저 묻고, 맞으면 Connected",
-    note: "우리가 N42에 먼저 건 연결에서는 Prysm이 Status request를 보냅니다. 응답을 decode해 fork digest, 지나치게 미래인 head slot, finalized epoch와 root를 local chain과 비교하고, 이 검사가 성공한 뒤에야 Connecting을 Connected로 올립니다.",
+    note: "우리가 N42에 먼저 건 연결에서는 Prysm이 Status request를 보낸다. 응답을 decode해 fork digest, 지나치게 미래인 head slot, finalized epoch와 root를 local chain과 비교하고, 검사에 성공해야 Connecting을 Connected로 올린다.",
     kind: "out-ok",
   },
   {
     label: "Outbound · 불일치",
     summary: "wrong fork · 모순된 finalized root → terminal",
-    note: "Noise로 PeerId가 확인됐어도 Status가 wrong fork나 local finalized chain과 모순되는 root를 보내면 대화할 수 없는 상대입니다. 점수 평균이 좋아질 때까지 기다리지 않고 terminal 오류로 다루며, Connected로 올리지 않습니다.",
+    note: "Noise로 PeerId를 확인했더라도 Status에 wrong fork나 local finalized chain과 모순되는 root가 담겨 오면 대화할 수 없는 상대다. 점수 평균이 좋아지기를 기다리지 않고 terminal 오류로 처리하며, Connected로 올리지 않는다.",
     kind: "out-bad",
   },
   {
     label: "Inbound · Status 도착",
     summary: "상대가 먼저 묻는 쪽",
-    note: "N42가 먼저 건 연결에서는 N42가 Status request를 시작해야 합니다. 10초 창 안에 chain state가 기록되면 Goodbye 조건에 걸리지 않습니다. 그림의 request 시점은 창 안의 한 예입니다(가정).",
+    note: "N42가 먼저 건 연결에서는 N42가 Status request를 시작해야 한다. 10초 창 안에 chain state가 기록되면 Goodbye 조건에 걸리지 않는다. 그림의 request 시점은 창 안의 한 예다(가정).",
     kind: "in-ok",
   },
   {
     label: "Inbound · 10초 무소식",
     summary: "chain state 없음 → Goodbye, 연결 닫힘",
-    note: "현재 Prysm source는 최대 10초를 기다린 뒤 chain state가 기록되지 않았거나 갱신되지 않았으면 Goodbye와 함께 연결을 닫습니다. 질문 내용은 outbound와 같고, 먼저 질문하는 쪽만 다릅니다.",
+    note: "현재 Prysm source는 최대 10초를 기다렸다가 chain state가 기록되지 않았거나 갱신되지 않았으면 Goodbye를 보내며 연결을 닫는다. 묻는 내용은 outbound와 같고 먼저 묻는 쪽만 다르다.",
     kind: "in-timeout",
   },
 ];
@@ -58,9 +58,9 @@ export default function StatusHandshakeViz() {
   return (
     <SceneShell
       eyebrow="Status 교환 순서"
-      title="누가 먼저 거느냐에 따라 Status를 먼저 묻는 쪽이 바뀝니다"
-      description="왼쪽 세로선이 우리 Prysm 노드, 오른쪽이 후보 N42이며 아래로 갈수록 나중입니다. 맨 위 띠는 두 방향 모두 Status 전에 끝나 있는 libp2p 연결 단계입니다. Status는 fork digest·finalized checkpoint·head를 교환하는 Ethereum RPC입니다."
-      note="10초와 대조 항목은 Prysm v7.3.1 source 기준 본문 설명을 따릅니다. 앞단 connection gater의 IP별 속도·peer 수 제한은 이 그림에 넣지 않았습니다."
+      title="먼저 건 쪽에 따라 Status를 먼저 묻는 쪽이 바뀐다"
+      description="왼쪽 세로선이 우리 Prysm 노드, 오른쪽이 후보 N42이고 아래로 갈수록 나중이다. 맨 위 띠는 두 방향 모두 Status 전에 끝나 있는 libp2p 연결 단계다. Status는 fork digest·finalized checkpoint·head를 주고받는 Ethereum RPC다."
+      note="10초와 대조 항목은 Prysm v7.3.1 source를 기준으로 한 본문 설명을 따른다. 앞단 connection gater의 IP별 속도·peer 수 제한은 이 그림에 넣지 않았다."
       ariaLabel="outbound와 inbound 연결에서 Status 교환 순서와 실패 처리"
       scenes={SCENES}
       render={(active) => {

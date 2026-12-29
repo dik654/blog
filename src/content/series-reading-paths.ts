@@ -93,7 +93,7 @@ export const SERIES_READING_PATHS = {
       {
         label: "Beacon state 전이",
         purpose:
-          "slot·epoch·block operation이 같은 state를 어떤 순서로 바꾸는지 봅니다.",
+          "slot·epoch·block operation이 같은 state를 어떤 순서로 바꾸는지 본다.",
         slugs: [
           "prysm-beacon-state",
           "prysm-slot-processing",

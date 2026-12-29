@@ -5,14 +5,14 @@ import VizFrame from "@/components/viz/VizFrame";
 const SCENES = ["전체", "Anchor", "두 구간", "미리 받기", "순서", "처리", "전환", "실패"] as const;
 
 const NOTES = [
-  "동기화는 가장 높은 slot의 block을 내려받는 작업이 아닙니다. 신뢰할 시작점에서 현재 slot까지 부모가 이어지는 block을 검증하고, blockchain service가 head를 전진시킨 뒤 live gossip 처리 권한을 넘기는 과정입니다.",
-  "Checkpoint sync endpoint는 finalized state와 그 state의 latest block을 내려줍니다. Prysm은 fork에 맞게 decode하고 state header body root와 block body root가 같은지 확인합니다. 이 검사는 두 파일의 내부 짝을 확인할 뿐, endpoint가 정직하다는 근거를 만들지는 않습니다.",
-  "Prysm은 peer 상태에서 본 finalized epoch의 시작 slot까지 먼저 따라갑니다. 그런 다음 여러 peer가 공유하는 non-finalized view를 사용해 current slot까지 따라갑니다. Finalized 구간과 live head 구간은 처리 함수도 다릅니다.",
-  "Blocks queue는 네 개의 lookahead state machine으로 range를 미리 요청합니다. 설명에서는 batch를 4 slot로 줄였습니다. 109–112 응답이 101–104보다 먼저 와도 뒤 state machine은 dataParsed에 머뭅니다.",
-  "onReadyToSendEvent는 가장 이른 state machine이거나, 앞선 모든 state machine이 new·scheduled·dataParsed 상태를 벗어난 경우에만 fetchedData로 보냅니다. 네트워크 도착 순서가 chain 처리 순서가 되지 않습니다.",
-  "Queue는 순서가 맞는 batch를 내보낼 뿐입니다. 실제 block 검증·state transition·DB 저장과 HeadSlot 변경은 ReceiveBlockBatch 또는 ReceiveBlock을 구현한 blockchain service가 소유합니다. Queue가 별도 durable cursor를 기록한다고 확대하지 않습니다.",
-  "HeadSlot이 current slot에 도달하면 initial sync는 synced 값을 true로 바꿉니다. 그 전에는 live block validator가 gossip block을 ValidationIgnore로 돌려보냅니다. 완료 뒤에는 같은 validator가 정상 검증 경로로 들어가므로 두 writer가 동시에 head를 바꾸지 않습니다.",
-  "앞 range가 invalid하면 해당 peer를 downscore하고 state machine을 다시 new로 돌립니다. 뒤 range를 이미 받았어도 앞 구간이 처리되지 않았으므로 내보내지 않습니다. Empty range는 skipped 상태가 되며, 반복해서 막히면 reset하거나 alternative fork를 찾습니다.",
+  "동기화는 가장 높은 slot의 block을 내려받고 끝나는 작업이 아니다. 신뢰할 시작점에서 현재 slot까지 부모가 이어지는 block을 검증해 blockchain service가 head를 전진시키고, 그런 다음 live gossip에 처리 권한을 넘긴다.",
+  "Checkpoint sync endpoint에서는 finalized state와 그 state의 latest block이 내려온다. Prysm은 fork에 맞게 decode한 뒤 state header body root와 block body root가 같은지 본다. 이 검사로 확인되는 것은 두 파일의 내부 짝뿐이며, endpoint가 정직하다는 근거는 되지 않는다.",
+  "먼저 peer 상태에서 본 finalized epoch의 시작 slot까지 따라간다. 그다음에는 여러 peer가 공유하는 non-finalized view를 써서 current slot까지 가는데, finalized 구간과 live head 구간은 처리 함수도 다르다.",
+  "Blocks queue는 lookahead state machine 네 개로 range를 미리 요청한다(설명에서는 batch를 4 slot로 줄였다). 109–112 응답이 101–104보다 먼저 와도 뒤 state machine은 dataParsed에 머문다.",
+  "onReadyToSendEvent가 fetchedData로 보내는 것은 가장 이른 state machine이거나, 앞선 모든 state machine이 new·scheduled·dataParsed 상태를 벗어난 경우뿐이다. 네트워크 도착 순서는 chain 처리 순서가 되지 않는다.",
+  "Queue가 하는 일은 순서가 맞는 batch를 내보내는 데까지다. 실제 block 검증·state transition·DB 저장과 HeadSlot 변경은 ReceiveBlockBatch 또는 ReceiveBlock을 구현한 blockchain service의 몫이다. Queue가 별도 durable cursor를 기록한다고 넓혀 읽지 않는다.",
+  "HeadSlot이 current slot에 닿으면 initial sync가 synced 값을 true로 바꾼다. 그 전까지 live block validator는 gossip block을 ValidationIgnore로 돌려보내고, 완료 뒤에야 같은 validator가 정상 검증 경로로 들어간다. 두 writer가 head를 동시에 바꾸지 않는 이유다.",
+  "앞 range가 invalid하면 그 peer를 downscore하고 state machine을 new로 되돌린다. 앞 구간이 처리되지 않았으니 뒤 range는 이미 받았어도 내보내지 않는다. Empty range는 skipped가 되고, 거듭 막히면 reset하거나 alternative fork를 찾는다.",
 ] as const;
 
 const RECEIPTS = [
@@ -117,9 +117,9 @@ export default function PrysmSyncFlowViz() {
   return (
     <VizFrame
       eyebrow="개념 경로 · Prysm v7.3.1"
-      title="먼저 받은 range가 아니라 먼저 이어지는 range부터 chain에 넣습니다"
-      description="Checkpoint origin, 두 sync phase, 네 lookahead state machine, blockchain receiver와 gossip gate의 상태 변화를 한 지도에서 추적합니다."
-      note="Slot 96·100·128·140과 4-slot batch는 순서를 보기 위한 설명용 값입니다. 실제 queue는 설정된 batch limit을 사용하고 시작할 때 최대 32 slot을 되짚습니다. 함수와 state transition은 고정한 v7.3.1 source에서 확인했습니다."
+      title="먼저 받은 range가 아니라 먼저 이어지는 range부터 chain에 넣는다"
+      description="Checkpoint origin, 두 sync phase, 네 lookahead state machine, blockchain receiver와 gossip gate의 상태 변화를 한 지도에서 따라간다."
+      note="Slot 96·100·128·140과 4-slot batch는 순서를 보려고 고른 설명용 값이다. 실제 queue는 설정된 batch limit을 쓰고, 시작할 때 최대 32 slot을 되짚는다. 함수와 state transition은 고정한 v7.3.1 source에서 확인했다."
       canvasClassName="px-2 py-2 sm:p-5"
       documentFlow
     >
