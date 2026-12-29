@@ -18373,7 +18373,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "GPU proof stage dependency DAG",
     definition:
-      "Witness·polynomial·NTT·MSM·transcript·assembly stages를 input/output buffer, completion event와 proof generation으로 연결해 합법적인 enqueue 순서를 정하는 실행 graph입니다.",
+      "증인과 다항식, NTT와 MSM, 대화 기록과 증명 조립을 입출력 버퍼, 완료 이벤트와 시도 번호로 연결해 대기열에 넣는 순서를 정한다.",
     canonicalHref: "/cs/gpu/gpu-proof-pipeline#stage-dag",
   },
   "gpu-proof-buffer-liveness-plan": {
@@ -18382,7 +18382,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "GPU proof buffer liveness plan",
     definition:
-      "각 proof buffer의 producer birth부터 마지막 consumer completion까지 생존 구간을 기록해 peak live bytes와 안전한 pool reuse·chunking을 정하는 방법입니다.",
+      "버퍼를 만든 순간부터 마지막 사용을 마칠 때까지 표시한다. 최대 동시 사용량을 구해 메모리 풀의 공간을 다시 쓸 시점과 조각을 나누는 방법을 정한다.",
     canonicalHref: "/cs/gpu/gpu-proof-pipeline#buffer-liveness",
   },
   "gpu-proof-overlap-critical-path": {
@@ -18391,7 +18391,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "GPU proof overlap critical path",
     definition:
-      "Transcript·data dependency를 보존하면서 독립 transfer와 kernels만 streams에서 겹치고 measured DAG의 가장 긴 completion path로 end-to-end 시간을 계산하는 방법입니다.",
+      "대화와 데이터의 순서를 지키면서 독립된 전송과 계산만 스트림에서 겹친다. 실측한 그래프의 가장 늦게 끝나는 경로에서 전체 시간을 구한다.",
     canonicalHref: "/cs/gpu/gpu-proof-pipeline#overlap",
   },
   "gpu-proof-pipeline-release-gate": {
@@ -18400,7 +18400,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "GPU proof pipeline release gate",
     definition:
-      "Independent verifier와 negative parity를 먼저 통과한 뒤 warm/cold timeline·peak memory·traffic·throughput·OOM/timeout/restart를 paired 비교하는 proof orchestration 채택 기준입니다.",
+      "별도 검증기가 승인하고 잘못된 입력을 기준 구현처럼 거절하는지 확인한다. 처음과 준비 뒤의 시간, 최대 메모리와 전송량, 처리량, 메모리 부족과 시간 초과, 재시작을 같은 조건에서 비교한다.",
     canonicalHref: "/cs/gpu/gpu-proof-pipeline#release-gate",
   },
   "cometbft-crypto-role-separation": {
@@ -18661,7 +18661,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "GPU polynomial form · domain artifact",
     definition:
-      "Field-element bytes에 coefficient/evaluation form, root/coset domain, ordering, length와 proof generation을 결속해 representation mismatch를 막는 typed GPU buffer identity입니다.",
+      "버퍼에 유한체 원소의 바이트와 함께 계수인지 지점별 값인지 기록한다. 단위근과 코셋, 순서와 길이, 증명 시도 번호를 묶어 형식 혼동을 막는다.",
     canonicalHref: "/cs/gpu/poly-ops-gpu#form-domain",
   },
   "gpu-coset-ntt-fusion-plan": {
@@ -18670,7 +18670,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "GPU coset NTT twist · fusion plan",
     definition:
-      "Coefficient를 coset generator powers로 twist/untwist하는 pass를 forward/inverse NTT ordering과 연결하고 별도 pass와 fused tile의 traffic·register 비용을 비교하는 계획입니다.",
+      "정변환 전과 역변환 후에 코셋을 정하는 값의 거듭제곱을 사용한다. 별도 단계로 둘 때와 함께 처리할 때 전송량과 레지스터 사용량을 비교한다.",
     canonicalHref: "/cs/gpu/poly-ops-gpu#coset-plan",
   },
   "gpu-polynomial-recurrence-batch-map": {
@@ -18679,7 +18679,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "GPU polynomial recurrence batch map",
     definition:
-      "Horner evaluation과 synthetic division의 polynomial 내부 descending dependency를 보존하면서 여러 polynomial·point jobs 사이의 병렬성과 prefix-style 대안을 분리하는 실행 mapping입니다.",
+      "호너법과 조립제법에서 한 다항식은 높은 차수부터 차례로 계산한다. 여러 다항식이나 지점의 병렬 계산과 앞 구간의 결과를 합치는 방법을 구분한다.",
     canonicalHref: "/cs/gpu/poly-ops-gpu#recurrence-map",
   },
   "gpu-polynomial-kernel-release-gate": {
@@ -18688,7 +18688,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "GPU polynomial kernel release gate",
     definition:
-      "Form/domain mismatch·coset round-trip·direct evaluation·exact quotient remainder를 먼저 검사한 뒤 useful element rate와 transfer 포함 end-to-end를 비교하는 채택 기준입니다.",
+      "형식과 지점의 일치, 계수의 복원, 직접 대입한 값과 정확한 몫 및 나머지를 확인한다. 유효 처리량과 전송을 포함한 전체 시간을 비교한다.",
     canonicalHref: "/cs/gpu/poly-ops-gpu#release-gate",
   },
   "gpu-kzg-srs-residency-contract": {
@@ -18697,7 +18697,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "GPU KZG SRS residency contract",
     definition:
-      "SRS curve·basis·degree·digest·point/subgroup validation과 device internal layout·cache lifetime을 immutable resident artifact로 묶는 KZG implementation 계약입니다.",
+      "장치에 두는 SRS는 곡선과 기저, 차수 및 요약값으로 구분한다. 점과 부분군의 검사 결과, 장치 저장 형식과 캐시 유지 기간도 고정한다.",
     canonicalHref: "/cs/gpu/kzg-gpu#srs-residency",
   },
   "gpu-kzg-commit-msm-binding": {
@@ -18706,7 +18706,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "GPU KZG commitment · MSM binding",
     definition:
-      "Coefficient-form polynomial artifact와 같은 degree의 monomial SRS prefix를 exact scalar-point pairs로 묶어 commitment MSM job과 output identity를 만드는 경계입니다.",
+      "계수와 같은 차수의 단항식 기저 기준점을 짝짓는다. 이 배열에서 MSM을 실행한 뒤 커밋과 자료 식별자를 남긴다.",
     canonicalHref: "/cs/gpu/kzg-gpu#commit-job",
   },
   "gpu-kzg-opening-job-dag": {
@@ -18715,7 +18715,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "GPU KZG opening job DAG",
     definition:
-      "Evaluation claim, exact quotient/remainder, quotient MSM, proof serialization과 independent pairing verification을 같은 polynomial·SRS generation으로 잇는 execution DAG입니다.",
+      "한 다항식과 SRS로 같은 시도에서 지점의 값을 구하고 나머지를 확인한다. 몫을 이용한 MSM과 증명의 바이트 변환을 거쳐 별도로 페어링 검증을 한다.",
     canonicalHref: "/cs/gpu/kzg-gpu#opening-dag",
   },
   "gpu-kzg-artifact-release-gate": {
@@ -18724,7 +18724,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "GPU KZG artifact release gate",
     definition:
-      "SRS·form·claim mutation과 malformed point/proof, GPU failure를 independent verifier에서 검사한 뒤 cold/warm setup·polynomial·MSM·transfer 포함 성능과 rollback을 비교하는 채택 기준입니다.",
+      "SRS와 형식, 주장이 다르거나 점 또는 증명이 잘못됐을 때 거절하는지 본다. GPU 오류를 시험하고 캐시 유무에 따라 다항식과 MSM, 전송 시간 및 복구 과정을 비교한다.",
     canonicalHref: "/cs/gpu/kzg-gpu#release-gate",
   },
   "iroh-endpoint-address-identity-boundary": {
@@ -18913,7 +18913,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "ICICLE backend registration · dispatch",
     definition:
-      "Active device type·primitive·field/curve·revision key로 registered implementation을 선택하고 unsupported 조합을 silent fallback 없이 반환하는 v3.9.0 runtime 경계입니다.",
+      "3.9.0판의 설명도 연산과 유한체 또는 곡선에 맞는 등록표에서 현재 장치의 종류로 함수를 고른다. 판본은 기록에 남기며 미지원 조합은 오류로 알린다.",
     canonicalHref: "/cs/gpu/icicle-framework#backend-dispatch",
   },
   "icicle-memory-stream-ownership": {
@@ -18922,7 +18922,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "ICICLE memory · stream ownership",
     definition:
-      "Host/device pointer owner·active device·slice length과 async operation completion을 buffer reuse/free 시점에 결속하는 runtime lifetime 계약입니다.",
+      "호스트와 장치의 포인터 소유자, 현재 장치, 슬라이스 길이를 확인한다. 비동기 작업의 마지막 사용이 끝나면 버퍼를 다시 쓰거나 해제한다.",
     canonicalHref: "/cs/gpu/icicle-framework#memory-stream",
   },
   "icicle-primitive-config-boundary": {
@@ -18931,7 +18931,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "ICICLE primitive config boundary",
     definition:
-      "MSM·NTT·Poseidon 호출의 field/curve, representation, direction/order, parameter profile, residency와 backend revision을 input/output receipt에 묶는 경계입니다.",
+      "MSM과 NTT, 포세이돈의 입출력에 유한체와 곡선, 표현과 방향, 순서와 매개변수, 저장 위치와 장치 구현의 판본을 기록한다.",
     canonicalHref: "/cs/gpu/icicle-framework#primitive-config",
   },
   "icicle-backend-release-gate": {
@@ -18940,7 +18940,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "ICICLE backend release gate",
     definition:
-      "CPU/backend result와 failure parity 뒤 load·transfer·kernel·sync·verify, peak memory와 p95를 같은 primitive workload에서 비교하는 채택 기준입니다.",
+      "CPU와 장치의 계산 결과와 실패 조건을 대조한다. 같은 연산에서 준비와 전송, 커널 실행과 동기화, 검증 시간 및 최대 메모리 사용량과 95백분위수를 비교한다.",
     canonicalHref: "/cs/gpu/icicle-framework#release-gate",
   },
   "gpu-poseidon-parameter-artifact": {
@@ -18949,7 +18949,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "GPU Poseidon parameter artifact",
     definition:
-      "Prime field·state width·rate/capacity·domain·S-box·round counts·constants·MDS/sparse matrices와 revision을 하나의 immutable GPU profile digest로 봉인한 artifact입니다.",
+      "유한체와 상태 폭, 입출력 폭과 내부 폭, 용도 표식, S박스와 라운드 수, 상수와 행렬, 판본을 함께 기록한다. GPU가 쓸 설정을 이 요약값으로 식별한다.",
     canonicalHref: "/cs/gpu/poseidon-gpu#parameter-artifact",
   },
   "gpu-poseidon-round-kernel-map": {
@@ -18958,7 +18958,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "GPU Poseidon round kernel map",
     definition:
-      "ARK·full/partial S-box·mixing coordinates를 threads/lanes와 register/shared storage에 배치하고 cross-thread dependencies에 barrier를 두는 kernel mapping입니다.",
+      "스레드가 상수 더하기와 전체 및 부분 라운드의 S박스, 섞기를 맡는다. 레지스터와 공유 메모리에 둔 값이 서로 필요하면 계산이 끝날 때까지 기다린다.",
     canonicalHref: "/cs/gpu/poseidon-gpu#round-kernel",
   },
   "gpu-poseidon-batch-tree-schedule": {
@@ -18967,7 +18967,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "GPU Poseidon batch · tree schedule",
     definition:
-      "Independent states를 batch하고 Merkle level별 ordered children, arity·padding·domain과 shrinking parent frontier를 completion events로 연결하는 schedule입니다.",
+      "독립된 상태를 묶어 계산한다. 머클 트리에서 자식의 순서와 수, 빈칸과 용도 표식을 맞춘다. 위층으로 갈수록 줄어드는 작업을 완료 이벤트로 연결한다.",
     canonicalHref: "/cs/gpu/poseidon-gpu#batch-tree",
   },
   "gpu-poseidon-kernel-release-gate": {
@@ -18976,7 +18976,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "GPU Poseidon kernel release gate",
     definition:
-      "Pinned parameter vectors, CPU/circuit hash·tree root·proof parity와 profile/device failures 뒤 verified states/s·transfer·kernel·sync·p95를 비교하는 채택 기준입니다.",
+      "고정한 설정에서 CPU 및 회로의 해시와 뿌리값, 증명 검증 결과를 대조한다. 설정과 장치 오류를 확인한 뒤 검증된 초당 상태 수와 전송 및 계산, 동기화 시간과 95백분위수를 비교한다.",
     canonicalHref: "/cs/gpu/poseidon-gpu#release-gate",
   },
   "filecoin-proof-phase-artifact-chain": {
@@ -73367,35 +73367,35 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "gpu-proof-stage-dag",
     relation: "prerequisite",
     reason:
-      "Groth16 proof objects를 만드는 witness·quotient·MSM dependencies를 stage graph에 배치합니다.",
+      "그로스16의 세 점을 만드는 데 필요한 증인, 몫 다항식과 MSM의 의존 관계를 단계별로 표시한다.",
   },
   {
     from: "plonk-transcript-challenge-order",
     to: "gpu-proof-stage-dag",
     relation: "prerequisite",
     reason:
-      "PLONK commitments와 challenges가 후속 polynomial jobs의 enqueue barrier를 정합니다.",
+      "플롱크에서 커밋값을 기록하고 질문값을 구해야 다음 다항식 작업을 대기열에 넣을 수 있다.",
   },
   {
     from: "gpu-proof-stage-dag",
     to: "gpu-proof-buffer-liveness-plan",
     relation: "produces",
     reason:
-      "Producer와 마지막 consumer events가 각 buffer의 live interval을 정합니다.",
+      "앞 작업의 버퍼 생성 시점과 마지막으로 읽는 작업의 완료 이벤트가 사용 기간을 정한다.",
   },
   {
     from: "gpu-proof-buffer-liveness-plan",
     to: "gpu-proof-overlap-critical-path",
     relation: "constrains",
     reason:
-      "소유권이 겹치지 않는 buffers와 dependencies 안에서만 transfer/kernel overlap을 허용합니다.",
+      "같은 버퍼를 동시에 덮어쓰지 않고 앞 단계의 완료 조건을 지킬 때만 전송과 계산을 겹친다.",
   },
   {
     from: "gpu-proof-overlap-critical-path",
     to: "gpu-proof-pipeline-release-gate",
     relation: "evaluates",
     reason:
-      "Measured critical path와 verifier receipt를 함께 사용해 orchestration 후보를 채택합니다.",
+      "실측한 최장 경로의 시간과 검증 기록을 함께 보고 작업 배치를 정한다.",
   },
   {
     from: "cuda-kernel-timing-protocol",
@@ -73647,63 +73647,63 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "gpu-polynomial-form-domain-artifact",
     relation: "extends",
     reason:
-      "수학적 두 표현을 field·domain·order·generation이 붙은 device buffer identity로 내립니다.",
+      "계수와 지점별 값을 구분하는 장치 버퍼 식별자에 유한체와 계산 지점, 순서와 증명 시도 번호를 넣는다.",
   },
   {
     from: "finite-field-ntt",
     to: "gpu-coset-ntt-fusion-plan",
     relation: "prerequisite",
     reason:
-      "NTT domain과 inverse normalization을 고정한 뒤 coset twist 위치를 정합니다.",
+      "수론적 변환의 계산 지점과 역변환의 정규화부터 고정한 뒤 계수를 조정할 위치를 정한다.",
   },
   {
     from: "gpu-polynomial-form-domain-artifact",
     to: "gpu-coset-ntt-fusion-plan",
     relation: "constrains",
     reason:
-      "Coefficient/evaluation·domain tags가 허용되는 twist·NTT·untwist 전이를 제한합니다.",
+      "배열이 계수인지 지점별 값인지, 지점이 어디인지에 따라 계수를 조정하고 변환하거나 복원할 수 있는 시점이 달라진다.",
   },
   {
     from: "polynomial-root-degree-bound",
     to: "gpu-polynomial-recurrence-batch-map",
     relation: "prerequisite",
     reason:
-      "Factor theorem과 degree가 synthetic division의 exact remainder·quotient 길이를 정합니다.",
+      "인수 정리와 다항식의 차수로 조립제법에서 기대하는 나머지와 몫의 길이를 정한다.",
   },
   {
     from: "gpu-polynomial-recurrence-batch-map",
     to: "gpu-polynomial-kernel-release-gate",
     relation: "evaluates",
     reason:
-      "Direct evaluation과 quotient identity parity를 통과한 recurrence 후보만 채택합니다.",
+      "직접 대입한 값과 나눗셈 항등식이 모두 맞는 점화식 구현을 고른다.",
   },
   {
     from: "gpu-coset-ntt-fusion-plan",
     to: "gpu-polynomial-kernel-release-gate",
     relation: "evaluates",
     reason:
-      "Coset round-trip과 actual traffic을 함께 검사해 fusion 후보를 비교합니다.",
+      "단계를 합친 구현을 비교할 때 코셋 변환으로 원래 계수가 복원되는지와 실제 전송량을 함께 확인한다.",
   },
   {
     from: "pcs-degree-hiding-setup-boundary",
     to: "gpu-kzg-srs-residency-contract",
     relation: "extends",
     reason:
-      "KZG degree/setup trust를 concrete SRS basis·prefix·digest·device validation artifact로 내립니다.",
+      "KZG의 차수와 설정에 대한 전제를 SRS의 기저와 앞 구간, 요약값과 장치 자료의 검사로 확인한다.",
   },
   {
     from: "gpu-polynomial-form-domain-artifact",
     to: "gpu-kzg-commit-msm-binding",
     relation: "prerequisite",
     reason:
-      "Commitment MSM scalar가 coefficient form과 같은 proof generation인지 확인합니다.",
+      "커밋을 계산할 MSM의 스칼라가 계수 형식인지, 같은 증명 시도에서 온 값인지 확인한다.",
   },
   {
     from: "gpu-kzg-srs-residency-contract",
     to: "gpu-kzg-commit-msm-binding",
     relation: "prerequisite",
     reason:
-      "Validated monomial SRS prefix만 coefficient scalar와 exact index로 묶습니다.",
+      "검사한 단항식 기저의 기준점만 같은 번호의 계수와 짝짓는다.",
   },
   {
     from: "gpu-msm-kernel-release-gate",
@@ -73717,28 +73717,28 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "gpu-kzg-opening-job-dag",
     relation: "extends",
     reason:
-      "KZG quotient equation을 evaluation·exact division·proof MSM·verification execution stages로 내립니다.",
+      "KZG의 몫 계산식을 지점별 값 계산, 나눗셈의 나머지 검사, 증명을 만드는 MSM과 검증 단계로 나눈다.",
   },
   {
     from: "gpu-kzg-commit-msm-binding",
     to: "gpu-kzg-opening-job-dag",
     relation: "prerequisite",
     reason:
-      "같은 polynomial·SRS identity로 만들어진 commitment가 opening claim의 public input이 됩니다.",
+      "같은 다항식과 SRS로 만든 커밋이 지점별 값을 확인할 때 공개 입력으로 쓰인다.",
   },
   {
     from: "gpu-kzg-opening-job-dag",
     to: "gpu-kzg-artifact-release-gate",
     relation: "evaluates",
     reason:
-      "Independent verifier와 negative fixtures가 같은 DAG generation의 outputs를 검사합니다.",
+      "별도 검증기와 거절 시험으로 같은 시도에서 나온 출력을 확인한다.",
   },
   {
     from: "gpu-proof-pipeline-release-gate",
     to: "gpu-kzg-artifact-release-gate",
     relation: "extends",
     reason:
-      "일반 proof pipeline release를 KZG SRS·claim·commitment/proof artifact receipt로 구체화합니다.",
+      "증명 구현의 채택 기준을 KZG의 참조 문자열과 확인할 주장, 커밋값과 증명 결과 기록에 적용한다.",
   },
   {
     from: "content-address-integrity",
@@ -74332,63 +74332,63 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "icicle-memory-stream-ownership",
     relation: "constrains",
     reason:
-      "Selected active device가 allocation owner, copy API와 stream handles의 유효 범위를 정합니다.",
+      "현재 장치에 따라 메모리 할당을 맡는 장치와 사용할 수 있는 복사 함수, 스트림이 정해진다.",
   },
   {
     from: "icicle-memory-stream-ownership",
     to: "icicle-primitive-config-boundary",
     relation: "prerequisite",
     reason:
-      "Primitive config의 input residency와 async flag는 valid pointer owner/lifetime을 전제로 합니다.",
+      "입력의 저장 위치와 비동기 실행 여부를 정할 때 포인터의 소유자와 언제까지 유효한지 확인한다.",
   },
   {
     from: "finite-field-ntt",
     to: "icicle-primitive-config-boundary",
     relation: "prerequisite",
     reason:
-      "NTT field·domain·direction·ordering semantics가 backend config를 제한합니다.",
+      "NTT의 유한체와 지점 집합, 방향과 순서에 맞게 장치 구현의 설정을 고른다.",
   },
   {
     from: "icicle-primitive-config-boundary",
     to: "icicle-backend-release-gate",
     relation: "evaluates",
     reason:
-      "Same input/config receipt로 CPU/backend parity와 end-to-end를 비교합니다.",
+      "입력과 설정을 같은 기록으로 맞춰 CPU와 장치의 결과 및 전체 시간을 비교한다.",
   },
   {
     from: "poseidon-parameter-profile",
     to: "gpu-poseidon-parameter-artifact",
     relation: "extends",
     reason:
-      "Canonical Poseidon instance를 constants bytes·revision이 봉인된 GPU artifact로 내립니다.",
+      "포세이돈 설정을 GPU에 넘길 때 상수의 바이트와 판본을 고정한다.",
   },
   {
     from: "poseidon-hades-round-schedule",
     to: "gpu-poseidon-round-kernel-map",
     relation: "prerequisite",
     reason:
-      "Full/partial S-box와 mixing order가 lane operation과 barriers의 dependency를 정합니다.",
+      "전체와 부분 라운드에서 S박스를 거친 뒤 값을 섞는 순서에 따라 스레드가 기다릴 시점이 정해진다.",
   },
   {
     from: "gpu-poseidon-parameter-artifact",
     to: "gpu-poseidon-round-kernel-map",
     relation: "constrains",
     reason:
-      "Field·width·round·matrix artifact가 concrete kernel inputs와 launch shape를 제한합니다.",
+      "유한체와 상태 폭, 라운드 수, 행렬에 맞춰 GPU에 넘길 자료와 실행할 작업 수를 정한다.",
   },
   {
     from: "gpu-poseidon-round-kernel-map",
     to: "gpu-poseidon-batch-tree-schedule",
     relation: "produces",
     reason:
-      "Validated one-state permutation을 independent batch와 parent-level jobs에 사용합니다.",
+      "한 상태에서 결과를 확인한 순열을 독립적인 상태 묶음과 부모 노드 계산에 적용한다.",
   },
   {
     from: "gpu-poseidon-batch-tree-schedule",
     to: "gpu-poseidon-kernel-release-gate",
     relation: "evaluates",
     reason:
-      "Padding·order·domain·level completion failures와 root parity를 release corpus에 넣습니다.",
+      "빈칸과 자식의 순서, 용도 표식과 층별 완료 처리가 잘못된 경우를 시험하고 뿌리값이 같은지 확인한다.",
   },
   {
     from: "gpu-proof-stage-dag",

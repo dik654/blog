@@ -4,16 +4,16 @@ import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
 import VizFrame from "@/components/viz/VizFrame";
 
 /**
- * 본문 대응: #srs-residency — B_live 예시 n=8, sP=96, sF=32, nq=7, MSM=4096, out=192, runtime=1024.
- * 768 + 256 + 224 + 4096 + 192 + 1024 = 6,560B. SRS prefix는 768/6560 = 11.7%.
+ * 본문 대응: #srs-residency — B_live 예시 n=8, sP=96, sF=32, nq=7, MSM=4096, out=192, 실행 환경=1024.
+ * 768 + 256 + 224 + 4096 + 192 + 1024 = 6,560B. 기준점는 768/6560 = 11.7%.
  */
 const PARTS = [
-  { key: "srs", label: "SRS prefix", calc: "8 × 96", bytes: 768, color: "#2563eb" },
+  { key: "srs", label: "기준점", calc: "8 × 96", bytes: 768, color: "#2563eb" },
   { key: "coef", label: "계수", calc: "8 × 32", bytes: 256, color: "#475569" },
-  { key: "quot", label: "quotient", calc: "7 × 32", bytes: 224, color: "#94a3b8" },
-  { key: "msm", label: "MSM 작업 공간", calc: "bucket workspace", bytes: 4096, color: "#475569" },
-  { key: "out", label: "출력", calc: "proof staging", bytes: 192, color: "#94a3b8" },
-  { key: "rt", label: "runtime", calc: "context reserve", bytes: 1024, color: "#475569" },
+  { key: "quot", label: "몫의 계수", calc: "7 × 32", bytes: 224, color: "#94a3b8" },
+  { key: "msm", label: "MSM 작업 공간", calc: "부분합 저장", bytes: 4096, color: "#475569" },
+  { key: "out", label: "출력", calc: "증명 임시 저장", bytes: 192, color: "#94a3b8" },
+  { key: "rt", label: "실행 환경", calc: "문맥용 여유분", bytes: 1024, color: "#475569" },
 ] as const;
 
 const TOTAL = PARTS.reduce<number>((sum, p) => sum + p.bytes, 0);
@@ -27,24 +27,24 @@ const cumulative = (count: number) => PARTS.slice(0, count).reduce<number>((sum,
 
 const SCENES = [
   {
-    label: "SRS prefix만 세면",
+    label: "기준점만 세면",
     summary: `${fmt(cumulative(1))}B`,
-    note: "상주하는 SRS point 8개입니다. 검증·변환한 device point 하나가 96B여서 768B입니다. capacity를 이것만 보고 정하면 점선 막대의 나머지 칸이 빠집니다.",
+    note: "검사하고 변환한 기준점 하나가 96바이트다. 장치에 계속 두는 여덟 개가 768바이트다. 점선 안에는 다른 자료를 넣을 자리도 필요하다.",
   },
   {
-    label: "계수와 quotient를 더하면",
+    label: "원래 계수와 몫의 계수를 더하면",
     summary: `${fmt(cumulative(3))}B`,
-    note: "commit할 coefficient 8개와 opening quotient coefficient 7개가 같은 구간에 살아 있습니다. 하나가 32B여서 256B와 224B, 합 480B가 더해집니다.",
+    note: "원래 계수 여덟 개와 몫의 계수 일곱 개를 동시에 쓴다. 하나가 32바이트이므로 256바이트와 224바이트를 합친 480바이트가 더 필요하다.",
   },
   {
     label: "MSM 작업 공간을 더하면",
     summary: `${fmt(cumulative(4))}B`,
-    note: "MSM은 scalar와 point를 짝지어 곱한 뒤 모두 더하는 연산이고, 그 bucket workspace가 4,096B입니다. 이 예에서는 가장 큰 칸이며 SRS prefix보다 다섯 배 넘게 큽니다.",
+    note: "각 점에 짝지은 스칼라를 곱한 뒤 모두 더하는 MSM에 작업 공간이 4,096바이트 든다. 이 예에서 가장 큰 부분으로 기준점 공간의 다섯 배가 넘는다.",
   },
   {
-    label: "출력과 runtime까지 더하면",
+    label: "출력과 실행 환경까지 더하면",
     summary: `${fmt(TOTAL)}B · SRS ${((cumulative(1) / TOTAL) * 100).toFixed(1)}%`,
-    note: "proof staging 192B와 context reserve 1,024B를 더하면 peak live bytes는 6,560B입니다. SRS prefix 768B는 그중 11.7%입니다. 숫자는 이 글의 작은 예시 값입니다.",
+    note: "증명 출력에 192바이트, 실행 환경에 1,024바이트를 더하면 최대 6,560바이트다. 기준점이 차지하는 768바이트는 이 예에서 전체의 약 11.7%다.",
   },
 ] as const;
 
@@ -99,16 +99,16 @@ export default function LiveBytesViz() {
   return (
     <VizFrame
       eyebrow="peak live bytes"
-      title="SRS prefix는 한 KZG job이 동시에 쓰는 메모리의 일부입니다"
-      description="peak live bytes는 한 job에서 같은 구간에 동시에 살아 있는 buffer 크기의 합입니다. 막대 전체가 아래 식의 예시 합계 6,560B이고, 칸 길이는 바이트 수에 비례합니다. 파란 칸이 SRS prefix, 회색 칸이 나머지 buffer이며 왼쪽부터 아래 목록 순서입니다."
-      note="n=8, point 96B, field 32B, quotient 7개, MSM 4,096B, 출력 192B, runtime 1,024B는 이 글의 예시 값입니다. 실제 크기는 backend의 aligned allocation을 측정해 정합니다."
+      title="기준점 여덟 개는 필요한 메모리의 일부다"
+      description="한 요청에서 동시에 쓰는 버퍼가 가장 클 때의 합은 6,560바이트다. 파란 칸은 기준점이고 나머지 회색 칸은 아래 목록 순서다. 길이는 바이트 수에 비례한다."
+      note="점 하나에 96바이트, 계수 하나에 32바이트를 잡았다. 점 여덟 개와 몫의 계수 일곱 개를 쓰는 예다. 실제로는 장치의 정렬 조건을 반영한 할당량을 잰다."
     >
       <div
         id={scenes.playbackId}
         data-viz-canvas
         tabIndex={0}
         role="group"
-        aria-label="SRS prefix에서 시작해 peak live bytes 6560바이트까지 더해 가는 과정"
+        aria-label="기준점의 크기부터 가장 많이 쓸 때의 합인 6,560바이트까지 더해 가는 과정"
         onKeyDown={scenes.onKeyDown}
         className="flex min-h-full min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >

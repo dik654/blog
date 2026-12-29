@@ -642,4 +642,49 @@ export const GPU_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>> = {
       { target: "release-gate" },
     ],
   },
+  "gpu-proof-pipeline": {
+    scenes: [
+      { target: "overview" },
+      { target: "stage-dag" },
+      { target: "buffer-liveness" },
+      { target: "overlap" },
+      { target: "release-gate" },
+    ],
+  },
+  "icicle-framework": {
+    scenes: [
+      { target: "overview" },
+      { target: "backend-dispatch" },
+      { target: "memory-stream" },
+      { target: "primitive-config" },
+      { target: "release-gate" },
+    ],
+  },
+  "poseidon-gpu": {
+    scenes: [
+      { target: "overview" },
+      { target: "parameter-artifact" },
+      { target: "round-kernel" },
+      { target: "batch-tree" },
+      { target: "release-gate" },
+    ],
+  },
+  "poly-ops-gpu": {
+    scenes: [
+      { target: "overview" },
+      { target: "form-domain" },
+      { target: "coset-plan" },
+      { target: "recurrence-map" },
+      { target: "release-gate" },
+    ],
+  },
+  "kzg-gpu": {
+    scenes: [
+      { target: "overview" },
+      { target: "srs-residency" },
+      { target: "commit-job" },
+      { target: "opening-dag" },
+      { target: "release-gate" },
+    ],
+  },
 };

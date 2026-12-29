@@ -10,24 +10,24 @@ const Z = 2;
 
 const SCENES = [
   {
-    label: "한 사슬은 한 칸씩 내려갑니다",
+    label: "높은 차수부터 한 칸씩 계산한다",
     summary: "h₂=3 → h₁=8 → h₀=17",
-    note: "최고차 계수 3에서 시작해 앞 결과에 z=2를 곱하고 다음 계수를 더합니다. 3×2+2=8, 8×2+1=17이므로 f(2)=17입니다. 각 칸은 바로 앞 칸이 끝나야 계산할 수 있습니다.",
+    note: "최고차항의 계수 3부터 시작한다. 직전 결과에 2를 곱하고 다음 계수를 더한다. 3×2+2=8이고 8×2+1=17이므로 f(2)=17이다.",
   },
   {
-    label: "계수마다 thread 하나라면",
-    summary: "h₀ thread에는 h₁이 아직 없음",
-    note: "계수 a₂·a₁·a₀에 thread를 하나씩 주어 동시에 시작해도 h₀ thread는 h₁이, h₁ thread는 h₂가 필요합니다. Horner 점화식 안에서는 원래 계수만으로 h₀를 h₁과 동시에 계산할 수 없으므로, “계수마다 thread 하나”로 단순 분할하면 recurrence가 깨집니다.",
+    label: "스레드 세 개로 나누면",
+    summary: "h₀을 계산하려면 h₁이 필요하다",
+    note: "계수 세 개에 스레드를 하나씩 배정해 동시에 시작해도 h₀을 구할 때는 h₁이, h₁을 구할 때는 h₂가 필요하다. 이 점화식에서는 직전 결과 없이 다음 값을 계산할 수 없다.",
   },
   {
-    label: "같은 사슬이 몫도 만듭니다",
+    label: "같은 순서로 몫을 구한다",
     summary: "q = 8+3X, r = 17",
-    note: "Synthetic division도 같은 순서로 내려갑니다. 내려오는 값 3과 8이 몫 q(X)=3X+8의 계수이고, 마지막 17이 remainder r=f(2)입니다. (X−2)(3X+8)+17 = 3X²+2X+1로 다시 f가 됩니다. Opening에서 쓰는 몫 (f−y)/(X−z)는 이 r이 주장한 값 y와 같을 때만 나머지 없이 나누어떨어집니다.",
+    note: "앞에서 얻은 3과 8은 몫 3X+8의 계수이고 마지막 17은 나머지 f(2)다. (X−2)(3X+8)+17을 전개하면 원래 식이 나온다. 나머지가 y와 같아야 f−y가 X−z로 나누어떨어진다.",
   },
   {
     label: "나란히 돌릴 수 있는 것은 사슬끼리",
-    summary: "사슬 안 순서는 그대로",
-    note: "여러 polynomial·point를 batch하면 서로 독립인 사슬들을 동시에 진행할 수 있습니다(사슬 4개는 가정). 사슬 안의 h₂→h₁→h₀ 순서는 그대로입니다. Batch든 prefix-style 알고리즘이든 추가 pass·workspace와 이득이 바뀌는 지점(crossover)을 실제로 측정해야 합니다.",
+    summary: "작업 안에서는 순서 유지",
+    note: "여러 다항식이나 지점을 묶으면 서로 독립인 계산 네 개를 함께 진행할 수 있다. 각 계산에서 h₂, h₁, h₀의 순서는 같다. 여러 작업을 묶거나 앞 구간의 계산을 합칠 때는 추가 연산과 임시 공간의 비용, 어느 크기부터 이득인지 잰다.",
   },
 ] as const;
 
@@ -58,9 +58,9 @@ function Chain() {
 
 function Threads() {
   const rows = [
-    { name: "thread a₂", state: "h₂ = 3", ready: true },
-    { name: "thread a₁", state: "h₁ = h₂×2+2 → h₂ 필요", ready: false },
-    { name: "thread a₀", state: "h₀ = h₁×2+1 → h₁ 필요", ready: false },
+    { name: "스레드 a₂", state: "h₂ = 3", ready: true },
+    { name: "스레드 a₁", state: "h₁ = h₂×2+2 → h₂ 필요", ready: false },
+    { name: "스레드 a₀", state: "h₀ = h₁×2+1 → h₁ 필요", ready: false },
   ];
   return (
     <ul className="space-y-2">
@@ -68,7 +68,7 @@ function Threads() {
         <li key={row.name} className="grid grid-cols-[5.5rem_minmax(0,1fr)_auto] items-center gap-2 rounded-lg border border-border bg-background px-3 py-2 text-xs sm:text-sm">
           <span className="font-semibold">{row.name}</span>
           <span className="min-w-0 font-mono">{row.state}</span>
-          <span className={`rounded-md border px-2 py-0.5 text-[11px] font-bold ${row.ready ? "border-emerald-600 text-emerald-700 dark:text-emerald-400" : "border-dashed border-amber-600 text-amber-700 dark:text-amber-400"}`}>
+          <span className={`rounded-md border px-2 py-0.5 text-xs font-bold ${row.ready ? "border-emerald-600 text-emerald-700 dark:text-emerald-400" : "border-dashed border-amber-600 text-amber-700 dark:text-amber-400"}`}>
             {row.ready ? "계산 가능" : "아직 불가"}
           </span>
         </li>
@@ -95,7 +95,7 @@ function SyntheticTable() {
           <strong key={`b${col.role}`} className={`border-t border-border pt-1 ${col.role === "r" ? "text-amber-700 dark:text-amber-400" : "text-blue-700 dark:text-blue-400"}`}>{col.bottom}</strong>
         ))}
         <span />
-        {cols.map((col) => <span key={`r${col.role}`} className="text-[11px] text-muted-foreground">{col.role === "r" ? "remainder" : `몫 ${col.role}`}</span>)}
+        {cols.map((col) => <span key={`r${col.role}`} className="text-xs text-muted-foreground">{col.role === "r" ? "나머지" : `몫 ${col.role}`}</span>)}
       </div>
     </div>
   );
@@ -106,14 +106,14 @@ function Batch() {
     <div className="space-y-1.5">
       {[1, 2, 3, 4].map((job) => (
         <div key={job} className="grid grid-cols-[3.5rem_minmax(0,1fr)_1rem_minmax(0,1fr)_1rem_minmax(0,1fr)] items-center gap-1 text-xs">
-          <span className="text-muted-foreground">사슬 {job}</span>
+          <span className="text-muted-foreground">작업 {job}</span>
           {["h₂", "h₁", "h₀"].map((name, index) => [
             <span key={name} className="rounded-md border border-border bg-background py-1 text-center font-mono">{name}</span>,
             index < 2 ? <span key={`${name}a`} aria-hidden className="text-center text-primary">→</span> : null,
           ])}
         </div>
       ))}
-      <p className="pt-1 text-center text-[11px] text-muted-foreground">↕ 사슬끼리는 동시에 · → 사슬 안은 차례대로</p>
+      <p className="pt-1 text-center text-xs text-muted-foreground">↕ 사슬끼리는 동시에 · → 사슬 안은 차례대로</p>
     </div>
   );
 }
@@ -121,10 +121,10 @@ function Batch() {
 export default function HornerChainViz() {
   return (
     <SceneShell
-      eyebrow="순차 dependency"
-      title="Horner 사슬은 앞 칸이 끝나야 다음 칸을 계산합니다"
-      description="f = 1+2X+3X²를 z = 2에서 계산합니다. 화살표는 '앞 결과가 있어야 계산할 수 있다'는 뜻입니다."
-      ariaLabel="Horner 순서, 계수별 thread의 대기, synthetic division, batch 병렬"
+      eyebrow="계산 순서"
+      title="호너법에서는 직전 결과가 있어야 다음 칸을 계산한다"
+      description="f=1+2X+3X²에 2를 넣는다. 화살표는 앞의 결과가 필요하다는 뜻이다."
+      ariaLabel="호너법의 순서, 스레드의 대기와 조립제법, 독립적인 네 작업"
       scenes={SCENES}
       render={(active) => (
         <div className="min-w-0">

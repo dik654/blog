@@ -7,29 +7,29 @@ import SceneShell from "./SceneShell";
  */
 const SCENES = [
   {
-    label: "level 0 · leaf 8개",
-    summary: "8개를 한 batch로",
-    note: "Leaf hash 8개는 서로 독립이라 같은 batch로 함께 돌립니다. 이 level에는 job이 많아 GPU가 충분히 찹니다. Leaf는 leaf용 domain으로 계산합니다.",
+    label: "0층 · 잎 여덟 개",
+    summary: "여덟 개를 한 묶음으로",
+    note: "여덟 잎의 해시는 서로 독립이라 한꺼번에 구할 수 있다. GPU가 함께 처리할 일이 많은 층이다. 각 잎에는 잎을 뜻하는 표식을 쓴다.",
   },
   {
-    label: "level 1 · parent 4개",
+    label: "1층 · 부모 네 개",
     summary: "⌈8/2⌉ = 4",
-    note: "Parent 하나는 정해진 순서의 child 2개를 받습니다. 두 child가 모두 끝나야 그 parent를 시작할 수 있고, internal node는 leaf와 다른 domain을 씁니다.",
+    note: "부모 하나에는 자식 둘의 해시를 정해진 순서로 넣는다. 둘 다 끝나야 그 부모를 계산할 수 있다. 내부 노드의 용도 표식은 잎과 다르다.",
   },
   {
-    label: "level 2 · parent 2개",
+    label: "2층 · 부모 두 개",
     summary: "⌈4/2⌉ = 2",
-    note: "Level 1의 4개가 모두 끝난 뒤에야 level 2의 2개를 시작합니다. Root에 가까워질수록 병렬로 돌릴 job이 줄어듭니다.",
+    note: "이 예에서는 1층의 네 작업을 모두 마치고 2층의 두 작업을 시작한다. 뿌리에 가까워질수록 동시에 처리할 일이 줄어든다.",
   },
   {
-    label: "level 3 · root 1개",
+    label: "3층 · 뿌리 한 개",
     summary: "⌈2/2⌉ = 1",
-    note: "Root는 level 2의 두 결과를 기다린 뒤 혼자 실행됩니다. 이 level에서 동시에 돌릴 job은 1개뿐입니다.",
+    note: "2층에서 계산한 두 결과를 기다렸다가 뿌리를 계산한다. 이 층에서 하는 일은 하나다.",
   },
   {
-    label: "leaf가 7개이면",
+    label: "잎이 일곱 개라면",
     summary: "⌈7/2⌉ = 4, 마지막 칸 비어 있음",
-    note: "7을 2로 나눠 올리면 parent는 여전히 4개지만, 마지막 parent는 child가 하나뿐입니다. 빈 칸을 padding할지 exact size가 아니면 거절할지를 profile에 고정하지 않으면 root의 의미가 정해지지 않고, 규칙이 다르면 같은 leaves에서도 다른 root가 나옵니다.",
+    note: "둘씩 묶으면 마지막에 자식 하나가 남는다. 빈칸을 채워 넷째 부모를 만들지, 개수가 맞지 않으면 거절할지 정해야 한다. 빈칸을 채우는 방식에 따라 같은 잎에서 나오는 뿌리값도 달라질 수 있다.",
   },
 ] as const;
 
@@ -68,10 +68,10 @@ const STYLE: Record<NodeState, { fill: string; stroke: string; text: string; das
 export default function TreeFrontierViz() {
   return (
     <SceneShell
-      eyebrow="03 · level별 job"
-      title="Root에 가까울수록 일이 줄고, 마지막 묶음은 규칙이 필요합니다"
-      description="Arity 2(parent 하나가 child 2개를 받음)인 tree입니다. 파란 칸과 ▶ 표시가 지금 실행하는 level, 회색 칸은 끝난 level, 회색 점선 칸은 아직 기다리는 level입니다. 오른쪽 숫자는 그 level의 job 수입니다."
-      ariaLabel="leaf 8개에서 root까지 level별 job 수가 8, 4, 2, 1로 줄고 leaf가 7개면 마지막 parent에 child가 하나뿐인 tree"
+      eyebrow="03 · 층별 계산"
+      title="잎이 일곱 개면 마지막 한 개를 어떻게 할까"
+      description="부모가 두 자식을 받는 트리다. 파란 칸과 ▶는 지금 계산하는 층이다. 회색 칸은 완료, 점선은 대기 상태다. 오른쪽 숫자는 그 층의 작업 수다."
+      ariaLabel="여덟 잎을 둘씩 묶어 뿌리까지 4개와 2개, 1개로 줄이는 과정과 잎이 일곱 개일 때 남는 빈칸"
       scenes={SCENES}
       render={(active) => {
         const seven = active === SEVEN_SCENE;
@@ -102,25 +102,25 @@ export default function TreeFrontierViz() {
             {LEVEL_X.map((xs, level) =>
               xs.map((x, index) => {
                 const s = STYLE[nodeState(active, level, index)];
-                const label = nodeState(active, level, index) === "missing" ? "?" : level === 0 ? `L${index}` : level === 3 ? "root" : level === 2 ? `Q${index}` : `P${index}`;
+                const label = nodeState(active, level, index) === "missing" ? "?" : level === 0 ? `L${index}` : level === 3 ? "뿌리" : level === 2 ? `Q${index}` : `P${index}`;
                 const w = level === 3 ? 36 : NODE_W;
                 return (
                   <g key={`n-${level}-${index}`}>
                     <rect x={x - w / 2} y={LEVEL_Y[level] - NODE_H / 2} width={w} height={NODE_H} rx={5} fill={s.fill} stroke={s.stroke} strokeWidth={1} strokeDasharray={s.dash} />
-                    <text x={x} y={LEVEL_Y[level] + 4} textAnchor="middle" fontSize={10} fontWeight={700} fill={s.text}>{label}</text>
+                    <text x={x} y={LEVEL_Y[level] + 4} textAnchor="middle" fontSize={13} fontWeight={700} fill={s.text}>{label}</text>
                   </g>
                 );
               }),
             )}
             {LEVEL_Y.map((y, level) => (
               <g key={`c-${level}`}>
-                <text x={300} y={y + 4} fontSize={11} fontWeight={700} fill={DONE}>N<tspan fontSize={8} dy={3}>{level}</tspan></text>
+                <text x={300} y={y + 4} fontSize={13} fontWeight={700} fill={DONE}>N<tspan fontSize={10} dy={3}>{level}</tspan></text>
                 <text x={352} y={y + 4} textAnchor="end" fontSize={13} fontWeight={800} fill={seven && level === 0 ? WARN : level === (seven ? 1 : active) ? ACCENT : "#1e293b"}>{level === (seven ? 1 : active) ? `▶ ${counts[level]}` : counts[level]}</text>
               </g>
             ))}
-            <text x={326} y={16} textAnchor="middle" fontSize={9} fill={DONE}>level별 job 수</text>
+            <text x={326} y={16} textAnchor="middle" fontSize={13} fill={DONE}>작업 수</text>
             {seven && (
-              <text x={264} y={224} textAnchor="middle" fontSize={9} fontWeight={700} fill={WARN}>padding? 거절?</text>
+              <text x={264} y={224} textAnchor="middle" fontSize={13} fontWeight={700} fill={WARN}>채울까, 거절할까?</text>
             )}
           </svg>
         );

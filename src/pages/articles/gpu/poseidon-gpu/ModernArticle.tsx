@@ -1,3 +1,5 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { PROFILE, RATE } from "./viz/sectionHeads.shorts";
 import ContentBoundary from "@/components/articles/content-boundary";
 import { CitationBlock } from "@/components/ui/citation-block";
 import ExplainedFormula from "@/components/ui/explained-formula";
@@ -12,106 +14,123 @@ const ICICLE = "https://dev.ingonyama.com/api/cpp/hash";
 export default function ModernPoseidonGpuArticle() {
   return <article className="space-y-14">
     <section id="overview" className="space-y-6">
-      <header className="space-y-3"><p className="text-sm font-semibold text-primary">같은 해시를 더 빨리 계산하고 있는지 먼저 증명하기</p><h2 className="text-3xl font-bold tracking-tight">GPU Poseidon은 빠른 x⁵보다 먼저 같은 해시를 계산하고 있는지 확인해야 한다</h2></header>
-      <p className="text-lg leading-8 text-foreground/90"><strong>한 문장 답:</strong> 입력이 같아도 field·상수·행렬 중 하나가 다르면 GPU는 빠르게 틀린 root를 만듭니다. 따라서 exact instance를 봉인하고, 같은 작은 입력이 CPU·circuit과 일치한 뒤에만 batch 처리량을 셉니다.</p>
-      <p>먼저 아래에서 보안용이 아닌 F17 장난감 한 round를 따라갑니다. (1,2,3)에 상수를 더하고, 각 값을 다섯 제곱한 뒤, 세 칸을 행렬로 섞습니다. 이 동작의 이름이 차례로 ARK, S-box, mix입니다.</p>
-      <p>실제 proof workload에서는 witness의 field elements가 hash와 Merkle tree input이 되고, root가 proof statement에 들어갑니다. <a className="text-primary hover:underline" href="/cs/crypto/poseidon-hash">Poseidon 정본</a>은 sponge와 HADES round의 수학·security를 설명하고, 이 글은 exact instance를 GPU batch와 tree frontier로 내리는 구현 경계를 설명합니다.</p>
-      <p>“Poseidon은 α=5, RF=8, RP=57”처럼 하나의 숫자 묶음을 보편값으로 외우면 안 됩니다. Prime field와 state width, security target에 따라 profile이 달라집니다. Optimized constants와 sparse transform도 같은 derivation revision에 속해야 합니다.</p>
-      <PoseidonKernelViz />
+      <header className="space-y-3">
+        <p className="text-sm font-semibold text-primary">포세이돈의 계산 결과 대조</p>
+        <h2 className="text-3xl font-bold tracking-tight">같은 잎에서 시작했는데 왜 뿌리값이 다를까</h2>
+        <PoseidonKernelViz />
+      </header>
+      <p className="text-lg leading-8 text-foreground/90">입력이 같아도 사용하는 유한체와 상수, 행렬이 다르면 뿌리값이 달라질 수 있다. GPU가 계산한 결과를 같은 설정으로 실행한 CPU와 회로의 결과에 맞춰 본 뒤 묶음의 처리량을 잰다.</p>
+      <p>17로 나눈 나머지를 쓰는 작은 예에서 한 차례의 계산을 살펴본다. (1, 2, 3)에 상수를 더하고 각 값을 다섯 제곱한 뒤 세 칸을 행렬로 섞는다. 세 단계의 이름은 각각 ARK, S박스, 혼합이다. 순서를 확인하기 위한 교육용 예시다.</p>
+      <p>증명을 만들 때 회로를 만족하는 증인의 값이 해시와 머클 트리의 입력이 된다. 트리의 뿌리값은 증명할 내용에 들어간다. <a className="text-primary hover:underline" href="/cs/crypto/poseidon-hash">포세이돈 해시</a> 글에서 스펀지 구조와 하데스의 계산 원리, 보안 전제를 다룬다. 여기서는 GPU에서 여러 입력과 트리의 같은 층을 처리할 때 결과를 확인하는 방법을 본다.</p>
+      <p>예컨대 α=5, RF=8, RP=57은 모든 포세이돈 구현이 공유하는 값이 아니다. 소수체와 상태의 폭, 목표로 정한 보안 수준에 따라 설정이 달라진다. 최적화된 상수와 희소 행렬도 같은 판의 규칙으로 만든 것을 함께 쓴다.</p>
       <ContentBoundary article="poseidon-gpu" />
     </section>
 
     <section id="parameter-artifact" className="space-y-6">
-      <header><p className="text-sm font-semibold text-primary">01 · 계산 영수증</p><h2 className="mt-2 text-2xl font-bold">Field부터 constants digest까지 한 묶음으로 고정한다</h2></header>
-      <p>Artifact에는 modulus와 state width t, rate/capacity, domain tag를 넣습니다. S-box exponent α와 full/partial rounds, round constants도 같은 묶음에 둡니다.</p>
-      <p>MDS와 optimized sparse matrices, generator revision도 빠뜨리지 않습니다. Caller input의 field encoding이 profile field와 다르면 kernel launch 전에 실패합니다.</p>
-      <ExplainedFormula question="GPU output이 정확히 어느 Poseidon instance의 결과인지 어떻게 봉인할까?" idea={<>Algorithm 이름 대신 모든 parameters와 constants bytes를 canonical digest에 결속합니다.</>} formula={String.raw`A_P=H(p\|t\|r\|c\|\alpha\|R_F\|R_P\|H(C)\|H(M)\|v)`}
-      annotatedFormula={String.raw`A_P=H(\underbrace{p\|t\|r\|c}_{\text{field·state 폭}}\|\underbrace{\alpha\|R_F\|R_P}_{\text{S-box·round 수}}\|\underbrace{H(C)\|H(M)}_{\text{상수·mix 행렬}}\|\underbrace{v}_{\text{revision}})`}
+      <header>
+        <p className="text-sm font-semibold text-primary">01 · 설정 대조</p>
+        <h2 className="mt-2 text-2xl font-bold">같은 계산인지 확인하려면 무엇을 기록할까</h2>
+        <ShortExplainer spec={PROFILE} />
+      </header>
+      <p>법으로 쓸 소수와 상태 폭 t, 입출력에 쓰는 칸 수와 나머지 내부 칸 수를 기록한다. 용도를 구분하는 표식도 남긴다. S박스의 지수 α와 전체 및 부분 라운드 수, 라운드별 상수도 필요하다.</p>
+      <p>혼합에 쓰는 MDS 행렬과 최적화된 희소 행렬, 상수와 행렬을 만든 프로그램의 판본도 함께 적는다. 입력을 표현한 유한체가 설정과 다르면 커널을 실행하기 전에 거절한다.</p>
+      <ExplainedFormula question="어떤 설정으로 계산했는지 어떻게 구별할까?" idea={<>계산 설정과 상수 및 행렬의 바이트를 같은 규칙으로 기록해 요약값을 만든다. 용도를 구분하는 표식도 호출할 때 따로 맞춘다.</>} mobileFormula={"\\begin{aligned}A_P=H(&p\\|t\\|r\\|c\\\\&\\|\\alpha\\|R_F\\|R_P\\\\&\\|H(C)\\|H(M)\\|v)\\end{aligned}"} formula={String.raw`A_P=H(p\|t\|r\|c\|\alpha\|R_F\|R_P\|H(C)\|H(M)\|v)`}
+      annotatedFormula={String.raw`A_P=H(\underbrace{p\|t\|r\|c}_{\text{유한체와 상태 폭}}\|\underbrace{\alpha\|R_F\|R_P}_{\text{지수와 라운드 수}}\|\underbrace{H(C)\|H(M)}_{\text{상수와 행렬}}\|\underbrace{v}_{\text{판본}})`}
       operations={[
-  { expression: String.raw`p\|t\|r\|c`, annotation: ["modulus·state width·rate/capacity를","이름 대신 값으로 묶습니다"] },
-  { expression: String.raw`\alpha\|R_F\|R_P`, annotation: ["S-box 지수와 full/partial round 수","R_P 하나만 달라도 A_P가 달라집니다"] },
-  { expression: String.raw`H(C)\|H(M)`, annotation: ["round constant와 MDS·sparse 행렬","한 element만 바뀌어도 옛 cache 재사용 금지"] },
+  { expression: String.raw`p\|t\|r\|c`, annotation: ["법과 상태의 폭을 적는다.","입출력에 쓰는 폭과 나머지 폭을 수치로 남긴다."] },
+  { expression: String.raw`\alpha\|R_F\|R_P`, annotation: ["S박스의 지수와 전체 및 부분 라운드 수를 적는다.","부분 라운드 수만 달라도 다른 설정으로 구분한다."] },
+  { expression: String.raw`H(C)\|H(M)`, annotation: ["라운드별 상수와 MDS 및 희소 행렬을 대조한다.","원소 하나가 바뀌어도 이전 캐시는 쓰지 않는다."] },
 ]} terms={[
-        {symbol:"A_P",name:"Parameter artifact",description:"한 Poseidon instance를 식별하는 digest입니다."},
-        {symbol:"H",name:"Digest",description:"Length-delimited canonical encoding에 적용한 pinned hash입니다."},
-        {symbol:"p",name:"Prime modulus",description:"State elements가 속한 field Fp의 modulus입니다."},
-        {symbol:"t",name:"State width",description:"한 permutation state의 field-element 수입니다."},
-        {symbol:"r,c",name:"Rate and capacity",description:"Input/output 영역과 security margin 영역의 widths이며 t=r+c입니다."},
-        {symbol:"\\alpha",name:"S-box exponent",description:"Pinned profile의 nonlinear power exponent입니다."},
-        {symbol:"R_F,R_P",name:"Round counts",description:"Full rounds와 partial rounds의 수입니다."},
-        {symbol:"C",name:"Round constants",description:"Round와 state coordinate별 field constants입니다."},
-        {symbol:"M",name:"Mixing artifacts",description:"MDS와 profile에 포함된 pre/sparse matrix bytes입니다."},
-        {symbol:"v",name:"Revision",description:"Parameter generator/spec/backend schema revision입니다."},
-      ]} assumptions={["각 field는 type·length·endianness가 고정된 canonical encoding입니다.","Security는 원 논문의 parameter-generation assumptions와 선택한 audited profile에 귀속하며 digest 자체가 안전성을 증명하지 않습니다."]} interpretation="같은 p와 t라도 RP나 constants 한 element가 바뀌면 AP가 달라집니다. Old GPU cache를 새 circuit profile에 재사용하면 안 됩니다." />
+        {symbol:"A_P",name: "설정 식별자", description: "포세이돈의 어떤 설정을 썼는지 구별하는 요약값이다."},
+        {symbol:"H",name: "요약 함수", description: "길이를 명시한 표준 표현에 적용하는 해시 함수의 판본을 고정한다."},
+        {symbol:"p",name: "법", description: "상태의 각 값이 속한 유한체의 소수 p다."},
+        {symbol:"t",name: "상태 폭", description: "한 상태에 담는 유한체 원소의 수다."},
+        {symbol:"r,c",name: "입출력 폭과 내부 폭", description: "입출력에 쓰는 칸 수 r과 내부에 남겨 두는 칸 수 c다. 더하면 전체 폭 t가 된다."},
+        {symbol:"\\alpha",name: "S박스의 지수", description: "지정한 설정에서 비선형 연산에 쓰는 지수다."},
+        {symbol:"R_F,R_P",name: "라운드 수", description: "전체 라운드 수와 부분 라운드 수다."},
+        {symbol:"C",name: "라운드별 상수", description: "라운드와 칸마다 정한 유한체 원소다."},
+        {symbol:"M",name: "혼합 행렬", description: "MDS와 해당 설정의 사전 변환 행렬 및 희소 행렬을 바이트로 표현한 값이다."},
+        {symbol:"v",name: "판본", description: "설정 생성기와 규격, 장치 구현이 쓰는 자료 형식의 판본이다."},
+      ]} assumptions={["항목마다 자료형과 길이, 바이트 순서를 정한 표준 표현을 쓴다.","Security는 원 논문의 parameter-generation assumptions와 선택한 audited profile에 귀속하며 digest 자체가 안전성을 증명하지 않습니다."]} interpretation="p와 t가 같아도 부분 라운드 수나 상수 하나가 달라지면 설정 식별자가 달라진다. 새 회로 설정에는 예전 GPU 캐시를 쓰지 않는다." />
       <div id="paper-poseidon-gpu-theory"><CitationBlock type="paper" citeKey={1} source="Grassi et al. · Poseidon (USENIX Security 2021)" href={POSEIDON}><p><strong>문제:</strong> Prime-field proof systems 안에서 constraint 비용이 낮으면서 분석 가능한 hash/permutation이 필요합니다.</p><p><strong>핵심 기여:</strong> HADES full/partial round strategy, parameter/security analysis와 Poseidon construction을 제시합니다.</p><p><strong>중요 가정:</strong> 선택한 field·width·security target과 논문의 attack model·parameter generation을 전제로 합니다.</p><p><strong>근거 범위:</strong> Poseidon 수학과 parameter rationale입니다.</p><p><strong>일반화 금지:</strong> 특정 CUDA mapping·고정 round 수·고정 GPU speedup을 보장하지 않습니다.</p></CitationBlock></div>
     </section>
 
     <section id="round-kernel" className="space-y-6">
-      <header><p className="text-sm font-semibold text-primary">02 · 한 round의 경로</p><h2 className="mt-2 text-2xl font-bold">상수 더하기→S-box→mix 순서를 그대로 지킨다</h2></header>
-      <RoundLaneViz />
-      <p>한 state를 thread 하나가 소유할지, coordinates를 여러 lanes가 나눌지는 batch와 width, register pressure와 matrix traffic을 재서 정합니다.</p>
-      <p>Full round는 모든 coordinates에 S-box를 적용하고, partial round는 profile이 지정한 coordinate에만 적용합니다. Cross-thread mix가 있으면 producer values가 준비된 뒤 barrier가 필요합니다.</p>
-      <p>ICICLE v4.0.0 문서는 batch hash와 domain tag를 설명하지만, CUDA kernel 내부 schedule의 보편 최적성을 증명하지는 않습니다.</p>
-      <ExplainedFormula question="한 Poseidon round를 GPU에서 어떤 세 단계로 읽을까?" idea={<>먼저 round constants를 더하고, schedule에 따라 S-box를 적용한 뒤, matrix로 모든 output coordinates를 섞습니다.</>} formula={String.raw`x_i'=\sum_{j=0}^{t-1}M_{ij}\,S_r(x_j+C_{r,j})`}
-      annotatedFormula={String.raw`x_i'=\sum_{j=0}^{t-1}\underbrace{M_{ij}}_{\text{3. 전 coordinate mix}}\,\underbrace{S_r}_{\text{2. S-box}}(\underbrace{x_j+C_{r,j}}_{\text{1. 상수 더하기}})`}
+      <header>
+        <p className="text-sm font-semibold text-primary">02 · 한 라운드</p>
+        <h2 className="mt-2 text-2xl font-bold">상수를 더하고 거듭제곱한 뒤 행렬로 섞는다</h2>
+        <RoundLaneViz />
+      </header>
+      <p>한 스레드가 상태를 전부 맡을 수도 있고 여러 스레드가 한 칸씩 나눠 맡을 수도 있다. 묶음의 크기와 상태 폭, 레지스터 사용량과 행렬 전송량을 함께 측정해 정한다.</p>
+      <p>전체 라운드에서는 모든 칸에 S박스를 적용한다. 부분 라운드에서는 지정한 칸에만 적용한다. 여러 스레드가 값을 나누어 만든다면 함께 섞기 전에 필요한 값이 모두 준비될 때까지 기다린다.</p>
+      <p>아이시클 4.0.0판의 문서에서 여러 입력의 해시를 함께 구하는 방법과 용도 표식을 확인할 수 있다. CUDA 커널 내부의 작업 배치가 얼마나 효율적인지는 별도로 측정해야 한다.</p>
+      <ExplainedFormula question="한 라운드를 어떤 세 단계로 읽을까?" idea={<>칸마다 정해진 상수를 더한다. 해당 차례에 지정한 칸에 S박스를 적용한다. 그다음 행렬로 섞어서 모든 출력 칸을 채운다.</>} mobileFormula={"x_i'=\\sum_{j=0}^{t-1}M_{ij}\\,S_r(x_j+C_{r,j})"} formula={String.raw`x_i'=\sum_{j=0}^{t-1}M_{ij}\,S_r(x_j+C_{r,j})`}
+      annotatedFormula={String.raw`x_i'=\sum_{j=0}^{t-1}\underbrace{M_{ij}}_{\text{세 번째로 섞기}}\,\underbrace{S_r}_{\text{두 번째로 S박스 적용}}(\underbrace{x_j+C_{r,j}}_{\text{첫 번째로 상수 더하기}})`}
       operations={[
-  { expression: String.raw`x_j+C_{r,j}`, annotation: ["round r의 상수를 coordinate마다 더함"] },
-  { expression: String.raw`S_r`, annotation: ["full round는 모든 coordinate에,","partial round는 지정 coordinate에만 x^α","α=5: x²→x⁴→x⁴·x, 곱셈 3번"] },
-  { expression: String.raw`\sum_{j=0}^{t-1}M_{ij}`, annotation: ["행렬로 모든 output을 섞습니다","coordinate를 lane에 나누면 barrier 필요"] },
+  { expression: String.raw`x_j+C_{r,j}`, annotation: ["r번째 라운드의 상수를 각 칸에 더한다."] },
+  { expression: String.raw`S_r`, annotation: ["전체 라운드에서는 모든 칸을 거듭제곱한다.","부분 라운드에서는 정한 칸만 거듭제곱한다.","α가 5인 예에서 x²과 x⁴을 구한 뒤 x⁴에 x를 곱한다."] },
+  { expression: String.raw`\sum_{j=0}^{t-1}M_{ij}`, annotation: ["행렬의 각 행으로 출력 한 칸을 만든다.","스레드들이 나눠 맡은 값이 다 준비됐는지 확인한다."] },
 ]} terms={[
-        {symbol:"x_i'",name:"Next state coordinate",description:"Round 뒤 i번째 output field element입니다."},
-        {symbol:"i",name:"Output index",description:"Mixing matrix의 row이자 output lane 위치입니다."},
-        {symbol:"j",name:"Input index",description:"Mixing에 기여하는 이전 state coordinate입니다."},
-        {symbol:"t",name:"State width",description:"Pinned profile의 coordinate 수입니다."},
-        {symbol:"M_{ij}",name:"Mix coefficient",description:"Pinned full 또는 transformed matrix artifact의 field element입니다."},
-        {symbol:"S_r",name:"Round S-box schedule",description:"Full round는 모든 coordinates에 power map, partial round는 profile이 고른 coordinate에만 적용합니다."},
-        {symbol:"x_j",name:"Current state",description:"Round 전 j번째 field element입니다."},
-        {symbol:"C_{r,j}",name:"Round constant",description:"Round r, coordinate j의 pinned constant입니다."},
-        {symbol:"r",name:"Round index",description:"Full/partial schedule과 constants를 선택합니다."},
-      ]} assumptions={["모든 operations는 같은 canonical field/Montgomery domain에서 수행하고 matrix form은 constants transformation과 짝이 맞습니다.","Barrier는 여러 threads가 state coordinates를 공유하는 mapping에만 필요하며 thread-local state에는 불필요할 수 있습니다."]} interpretation="α=5인 pinned 예에서는 y=x², z=y², x⁵=z·x로 3번 곱셈에 계산할 수 있습니다. α=5를 다른 profile의 보편값으로 일반화하지 않습니다." />
-      <div id="paper-filecoin-poseidon"><CitationBlock type="code" citeKey={2} source="Filecoin Specification · Poseidon" href={FILECOIN}><p><strong>문제:</strong> Filecoin profile의 optimized Poseidon constants와 transformed matrix schedule을 일관되게 기술해야 합니다.</p><p><strong>핵심 기여:</strong> Unoptimized/optimized constants, pre-sparse와 sparse matrix 변환의 구현 절차를 설명합니다.</p><p><strong>중요 가정:</strong> 페이지가 지정한 Filecoin parameter profile과 현재 specification status를 그대로 확인해야 합니다.</p><p><strong>근거 범위:</strong> Filecoin-specific optimized permutation description입니다.</p><p><strong>일반화 금지:</strong> 페이지 자체의 audit 경고를 넘어서 완전한 security audit·모든 Poseidon instance·GPU correctness를 보장하지 않습니다.</p></CitationBlock></div>
+        {symbol:"x_i'",name: "다음 상태의 값", description: "라운드를 마친 뒤 i번 칸에 들어가는 유한체 원소다."},
+        {symbol:"i",name: "출력 번호", description: "혼합 행렬에서 읽을 행이자 출력 칸의 번호다."},
+        {symbol:"j",name: "입력 번호", description: "섞기 전에 읽을 상태의 칸 번호다."},
+        {symbol:"t",name: "상태 폭", description: "정해진 설정에서 상태 하나에 들어 있는 칸 수다."},
+        {symbol:"M_{ij}",name: "혼합 계수", description: "지정한 원래 행렬이나 변환한 행렬의 i행 j열에 있는 값이다."},
+        {symbol:"S_r",name: "S박스 적용 규칙", description: "전체 라운드는 모든 칸에, 부분 라운드는 정해진 칸에만 거듭제곱을 적용한다."},
+        {symbol:"x_j",name: "현재 상태의 값", description: "라운드를 시작하기 전 j번 칸에 담긴 원소다."},
+        {symbol:"C_{r,j}",name: "라운드 상수", description: "r번 라운드에서 j번 칸에 더할 상수다."},
+        {symbol:"r",name: "라운드 번호", description: "해당 차례에 S박스를 적용할 칸과 더할 상수를 정한다. 앞 식의 입출력 폭과 구별한다."},
+      ]} assumptions={["같은 유한체에서 표준 표현이나 몽고메리 표현 중 하나로 맞춘다. 행렬과 상수의 변환 방식이 짝을 이뤄야 한다.","스레드끼리 상태를 공유할 때는 필요한 값을 기다린다. 한 스레드가 모두 맡으면 이 대기 단계가 없어도 된다."]} interpretation="α가 5인 예에서는 y=x², z=y², x⁵=z×x이므로 곱셈은 세 번이다. 다른 설정에서는 선택한 지수를 확인한다." />
+      <div id="paper-filecoin-poseidon"><CitationBlock type="code" citeKey={2} source="Filecoin Specification · Poseidon" href={FILECOIN}><p><strong>파일코인의 포세이돈 규격</strong>은 최적화 전후의 상수와 사전 변환 및 희소 행렬을 사용하는 순서를 설명한다. 파일코인이 지정한 설정과 해당 규격의 현재 상태를 함께 확인한다.</p><p>문서에 적힌 검토 상태와 주의 사항을 따른다. 이 문서만으로 보안 감사가 완료됐다거나 다른 설정과 GPU 계산의 정확성까지 보장된다고 볼 수 없다.</p></CitationBlock></div>
     </section>
 
     <section id="batch-tree" className="space-y-6">
-      <header><p className="text-sm font-semibold text-primary">03 · Batch와 tree</p><h2 className="mt-2 text-2xl font-bold">같은 level은 함께 돌리고 부모는 child를 기다린다</h2></header>
-      <TreeFrontierViz />
+      <header>
+        <p className="text-sm font-semibold text-primary">03 · 머클 트리</p>
+        <h2 className="mt-2 text-2xl font-bold">잎이 여덟 개면 어느 층에서 네 작업이 생길까</h2>
+        <TreeFrontierViz />
+      </header>
       <p>
-            첫 level에는 hashes가 많아 GPU가 충분히 찹니다. root에 가까워질수록 jobs는 줄어듭니다. Parent는 ordered children이 모두 준비된 뒤에야
-            실행합니다. Leaf와 internal node의 domain과 arity, 마지막 incomplete group의 padding rule이 다르면 같은 leaves에서도 다른
-            root가 나옵니다.
+            잎 가까이에서는 동시에 계산할 해시가 많다. 뿌리로 갈수록 작업이 줄어든다. 부모는 정해진 순서대로 자식의 값이 모두 준비된 뒤에 계산한다.
+            잎과 내부 노드의 용도 표식, 부모가 받을 자식 수, 마지막 묶음의 빈칸을 채우는 규칙을 맞춘다.
+            한 가지라도 다르면 같은 잎에서 시작해도 뿌리값이 달라질 수 있다.
           </p>
-      <ExplainedFormula question="Arity a인 tree에서 level별 hash job 수는 어떻게 줄어들까?" idea={<>각 parent가 최대 a개 children을 소비하므로 이전 level node 수를 a로 나누어 올림합니다.</>} formula={String.raw`N_{\ell+1}=\left\lceil\frac{N_\ell}{a}\right\rceil`}
-      annotatedFormula={String.raw`\underbrace{N_{\ell+1}}_{\text{다음 level job 수}}=\left\lceil\frac{\underbrace{N_\ell}_{\text{현재 node 수}}}{\underbrace{a}_{\text{parent당 child}}}\right\rceil`}
+      <ExplainedFormula question="층마다 부모의 해시를 몇 번 계산할까?" idea={<>부모 하나가 자식을 최대 a개 받는다. 마지막 묶음의 빈칸을 채우는 규칙이라면 현재 노드 수를 a로 나누고 올린 값이 다음 층의 작업 수다.</>} mobileFormula={"N_{\\ell+1}=\\left\\lceil\\frac{N_\\ell}{a}\\right\\rceil"} formula={String.raw`N_{\ell+1}=\left\lceil\frac{N_\ell}{a}\right\rceil`}
+      annotatedFormula={String.raw`\underbrace{N_{\ell+1}}_{\text{다음 층의 작업 수}}=\left\lceil\frac{\underbrace{N_\ell}_{\text{현재 노드 수}}}{\underbrace{a}_{\text{부모당 자식 수}}}\right\rceil`}
       operations={[
-  { expression: String.raw`\left\lceil\frac{N_\ell}{a}\right\rceil`, annotation: ["parent 하나가 a개 child를 소비하므로","나눠 올림합니다: N₀=8, a=2 → 4→2→1","N₀=7이면 마지막 child padding 규칙 필요"] },
+  { expression: String.raw`\left\lceil\frac{N_\ell}{a}\right\rceil`, annotation: ["자식 a개마다 부모 하나가 필요하다.","잎 여덟 개를 둘씩 묶으면 4개, 2개, 1개로 준다.","일곱 개라면 마지막 자식을 어떻게 처리할지 정해야 한다."] },
 ]} terms={[
-        {symbol:"N_\\ell",name:"Nodes at level ℓ",description:"현재 level에서 소비할 child hashes 수입니다."},
-        {symbol:"N_{\\ell+1}",name:"Parent jobs",description:"다음 level에서 계산할 Poseidon states 수입니다."},
-        {symbol:"a",name:"Tree arity",description:"Parent 한 개가 받는 ordered children 수입니다."},
-        {symbol:"\\ell",name:"Level",description:"Leaves를 0으로 둔 tree depth index입니다."},
-        {symbol:"\\lceil\\cdot\\rceil",name:"Ceiling",description:"Incomplete 마지막 group도 한 parent job으로 셉니다."},
-      ]} assumptions={["Padding 또는 exact-size rejection rule과 leaf/internal domain tags를 profile에 고정합니다.","부모 level은 필요한 child outputs와 completion event가 모두 준비된 뒤 시작합니다."]} interpretation="N0=8,a=2이면 8→4→2→1입니다. N0=7이면 마지막 child 처리 규칙을 정하지 않고 7→4라고만 계산해서는 root semantics가 완성되지 않습니다." />
-      <div id="paper-icicle-poseidon"><CitationBlock type="code" citeKey={3} source="ICICLE v4.0.0 · Hashing Logic" href={ICICLE}><p><strong>문제:</strong> Poseidon instance와 여러 preimage의 batch hashing을 accelerator API로 노출해야 합니다.</p><p><strong>핵심 기여:</strong> 공식 문서는 hasher 생성, batch 설정, domain tag와 CPU·GPU backend 경계를 설명합니다.</p><p><strong>중요 가정:</strong> 실제 supported field·state width와 설치한 backend를 확인합니다.</p><p><strong>근거 범위:</strong> v4.0.0 hashing API의 documented behavior입니다.</p><p><strong>일반화 금지:</strong> API 설명을 모든 kernel 내부 mapping·모든 width 지원·고정 throughput의 증거로 확대하지 않습니다.</p></CitationBlock></div>
+        {symbol:"N_\\ell",name: "현재 층의 노드 수", description: "부모가 받을 자식의 해시 개수다."},
+        {symbol:"N_{\\ell+1}",name: "다음 층의 작업 수", description: "새로 계산할 부모의 포세이돈 상태 수다."},
+        {symbol:"a",name: "부모당 자식 수", description: "부모 노드가 순서대로 받는 자식의 수다."},
+        {symbol:"\\ell",name: "층 번호", description: "잎을 0층으로 놓고 뿌리 쪽으로 세어 올라간다."},
+        {symbol:"\\lceil\\cdot\\rceil",name: "올림", description: "덜 찬 마지막 묶음도 규칙에 맞게 채우면 작업 하나로 센다."},
+      ]} assumptions={["빈칸을 채우는 규칙이나 정해진 개수와 다를 때 거절하는 조건을 명시한다. 잎과 내부 노드의 용도 표식도 고정한다.","자식의 출력과 완료 이벤트가 모두 준비된 뒤 부모를 계산한다."]} interpretation="잎 여덟 개를 둘씩 묶으면 8→4→2→1이다. 일곱 개는 노드 수를 4로 올려 세는 것만으로 뿌리값을 정할 수 없다." />
+      <div id="paper-icicle-poseidon"><CitationBlock type="code" citeKey={3} source="ICICLE v4.0.0 · Hashing Logic" href={ICICLE}><p><strong>아이시클 4.0.0판의 해시 설명서</strong>는 해시 계산을 준비한 뒤 묶음 크기와 용도 표식을 설정하는 방법을 다룬다. CPU와 GPU의 실행 경로도 구분한다.</p><p>실제로 지원하는 유한체와 상태 폭, 설치한 장치 구현을 확인한다. 호출 규약에서 모든 커널의 내부 배치와 지원 폭, 일정한 처리량을 알 수는 없다.</p></CitationBlock></div>
     </section>
 
     <section id="release-gate" className="space-y-6">
-      <header><p className="text-sm font-semibold text-primary">04 · 배포 문턱</p><h2 className="mt-2 text-2xl font-bold">정답이 맞은 state만 처리량에 센다</h2></header>
-      <p>Zero/one/max canonical field element와 width·round/constants·domain mismatch, noncanonical input을 넣습니다. Empty/partial batch, leaf order mutation, wrong padding, wrong event dependency도 포함합니다.</p>
-      <p>OOM과 timeout도 같은 실패 목록으로 관리합니다. Round-by-round debug fixture와 full hash/tree root를 CPU reference·circuit과 비교하고, 마지막에는 proof verifier가 같은 public root를 승인하는지 확인합니다.</p>
-      <ExplainedFormula question="GPU Poseidon의 유효 처리량을 어떻게 보고할까?" idea={<>Reference/root/proof gate를 통과한 states만 세고 transfer·kernel·sync를 같은 wall-clock boundary에 넣습니다.</>} formula={String.raw`R_P=\frac{N_{states}^{verified}}{T_{H2D}+T_{kernel}+T_{D2H}+T_{sync}}`}
-      annotatedFormula={String.raw`R_P=\frac{\underbrace{N_{states}^{verified}}_{\text{parity 통과 state}}}{\underbrace{T_{H2D}+T_{kernel}+T_{D2H}+T_{sync}}_{\text{같은 wall-clock 경계}}}`}
+      <header>
+        <p className="text-sm font-semibold text-primary">04 · 검증과 처리량</p>
+        <h2 className="mt-2 text-2xl font-bold">1,024개 중 네 개가 틀리면 몇 개를 셀까</h2>
+        <ShortExplainer spec={RATE} />
+      </header>
+      <p>표준 범위의 0과 1, 최댓값을 넣는다. 폭과 라운드 수, 상수와 용도 표식이 맞지 않거나 입력이 범위 밖인 경우를 확인한다. 비어 있거나 덜 찬 묶음, 잎의 순서가 바뀐 입력, 잘못 채운 빈칸과 잘못된 이벤트 순서도 시험한다.</p>
+      <p>메모리 부족과 시간 초과도 실패로 기록한다. 라운드별 중간값과 전체 해시, 트리의 뿌리값을 CPU 기준 구현과 회로에 맞춰 본다. 마지막에는 검증기가 같은 공개 뿌리값을 승인하는지 확인한다.</p>
+      <ExplainedFormula question="검증 결과를 반영한 처리량은 얼마일까?" idea={<>기준값과 뿌리값이 일치하고 증명까지 검증된 상태만 센다. 전송과 커널 실행, 동기화를 포함해 같은 구간에서 잰 시간 T로 나눈다.</>} mobileFormula={"\\begin{aligned}T&=T_{H2D}+T_{kernel}\\\\&\\quad+T_{D2H}+T_{sync}\\\\R_P&=N_{states}^{verified}/T\\end{aligned}"} formula={String.raw`R_P=\frac{N_{states}^{verified}}{T_{H2D}+T_{kernel}+T_{D2H}+T_{sync}}`}
+      annotatedFormula={String.raw`R_P=\frac{\underbrace{N_{states}^{verified}}_{\text{검증을 통과한 수}}}{\underbrace{T_{H2D}+T_{kernel}+T_{D2H}+T_{sync}}_{\text{같은 구간의 경과 시간}}}`}
       operations={[
-  { expression: String.raw`N_{states}^{verified}`, annotation: ["reference·root·proof gate를 통과한","state만 셉니다: 1024−4 = 1020"] },
-  { expression: String.raw`T_{H2D}+T_{kernel}+T_{D2H}+T_{sync}`, annotation: ["전송·kernel·완료 관측을 모두 포함","1020 / 2ms = 510,000 states/s","512,000이 아님"] },
+  { expression: String.raw`N_{states}^{verified}`, annotation: ["검증을 통과한 상태만 센다.","1,024개 중 네 개가 틀리면 1,020개다."] },
+  { expression: String.raw`T_{H2D}+T_{kernel}+T_{D2H}+T_{sync}`, annotation: ["양방향 전송과 계산, 완료 확인 시간을 모두 더한다.","1,020개를 2ms로 나누면 초당 510,000개다.","실패를 빼지 않으면 초당 512,000개로 잘못 센다."] },
 ]} terms={[
-        {symbol:"R_P",name:"Verified state rate",description:"초당 parity를 통과한 independent Poseidon states 수입니다."},
-        {symbol:"N_{states}^{verified}",name:"Verified states",description:"Pinned reference와 같은 outputs를 낸 state 수입니다."},
-        {symbol:"T_{H2D}",name:"Input transfer",description:"Host에서 device로 inputs/profile을 보내는 시간입니다."},
-        {symbol:"T_{kernel}",name:"Kernel time",description:"Warmup 뒤 event로 측정한 round/batch kernel 시간입니다."},
-        {symbol:"T_{D2H}",name:"Output transfer",description:"필요한 outputs를 host로 가져오는 시간입니다."},
-        {symbol:"T_{sync}",name:"Synchronization",description:"Completion과 async errors를 관측하는 시간입니다."},
-      ]} assumptions={["Field/profile/batch/tree shape/backend SHA를 고정하고 median/p95와 peak memory를 기록합니다.","Proof workload에서 outputs가 device-resident라면 생략한 D2H를 명시하고 전체 pipeline measurement도 별도로 냅니다."]} interpretation="1024 states 중 4개가 parity 실패하고 전체 2ms라면 512,000이 아니라 510,000 verified states/s입니다. 실패 후보는 release하지 않습니다." />
-      <aside className="rounded-lg border border-border bg-muted/20 p-5 text-sm leading-6 text-muted-foreground"><strong className="text-foreground">Article-only 역검사 10/10:</strong> profile identity, round 식, 모든 기호, x⁵ 예, lane/barrier 경계, batch shape, tree frontier, padding 반례, parity suite, measurement·rollback까지 이 글만으로 답할 수 있어야 합니다.</aside>
+        {symbol:"R_P",name: "유효 처리량", description: "1초에 검증을 통과한 독립된 포세이돈 상태의 수다. 앞 식에서 같은 기호가 가리킨 부분 라운드 수와 구분한다."},
+        {symbol:"N_{states}^{verified}",name: "검증한 상태의 수", description: "지정한 기준 구현과 같은 결과를 내고 검사를 통과한 수다."},
+        {symbol:"T_{H2D}",name: "입력 전송 시간", description: "호스트에서 장치로 입력과 설정을 보내는 시간이다."},
+        {symbol:"T_{kernel}",name: "커널 실행 시간", description: "준비 실행 뒤 이벤트로 잰 라운드와 묶음의 실행 시간이다."},
+        {symbol:"T_{D2H}",name: "결과 전송 시간", description: "필요한 결과를 호스트로 가져오는 시간이다."},
+        {symbol:"T_{sync}",name: "동기화 시간", description: "완료 여부와 비동기 오류를 확인하는 시간이다."},
+      ]} assumptions={["유한체와 설정, 묶음 크기, 트리의 모양과 장치 구현의 커밋 식별자를 맞춘다. 중앙값과 95백분위수, 최대 메모리 사용량을 남긴다.","결과를 장치에 두는 경우 호스트로 되가져오는 단계를 생략했다고 기록하고 증명 전체의 시간도 따로 잰다."]} interpretation="검증을 통과한 1,020개를 2ms에 처리하면 초당 510,000개다. 네 개가 틀린 이 구현은 배포하지 않는다." />
+      <aside className="rounded-lg border border-border bg-muted/20 p-5 text-sm leading-6 text-muted-foreground"><strong className="text-foreground">어떻게 대조할까?</strong> 설정과 라운드의 각 기호, 다섯 제곱을 계산하는 예를 확인한다. 스레드 간 대기와 묶음 크기, 트리의 층별 작업과 덜 찬 묶음의 규칙을 점검한다. 기준값과 처리량을 비교하고 실패할 때 돌아갈 이전 판을 정한다.</aside>
     </section>
   </article>;
 }

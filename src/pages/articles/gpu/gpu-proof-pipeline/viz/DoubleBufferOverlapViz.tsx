@@ -16,7 +16,7 @@ interface Block {
 }
 
 const SLOTS = 7;
-const LANES = ["전송", "Kernel", "Transcript"] as const;
+const LANES = ["전송", "계산", "대화 기록"] as const;
 
 const COLORS: Record<string, string> = {
   A: "#7c3aed",
@@ -29,7 +29,7 @@ const SCENES = [
   {
     label: "겹치지 않을 때",
     summary: "6칸 (가정)",
-    note: "Buffer 하나로 전송과 kernel을 번갈아 하면 한 쪽이 일할 때 다른 쪽은 쉽니다. 모든 작업을 같은 한 칸으로 둔 가정에서 chunk 세 개는 6칸이 걸립니다.",
+    note: "버퍼 하나에 전송과 계산을 번갈아 배정한다. 모든 작업의 길이가 한 칸으로 같다고 가정하면 조각 세 개를 처리하는 데 여섯 칸이 든다.",
     blocks: [
       { lane: 0, slot: 0, label: "#0 A" },
       { lane: 1, slot: 1, label: "#0 A" },
@@ -40,9 +40,9 @@ const SCENES = [
     ] as Block[],
   },
   {
-    label: "Double buffering",
+    label: "버퍼 두 개",
     summary: "4칸 (가정)",
-    note: "Buffer A·B 두 개를 번갈아 씁니다. Kernel이 A의 chunk 0을 읽는 동안 chunk 1을 B로 보냅니다. Chunk 2를 A에 다시 받는 것은 chunk 0의 kernel이 끝난 뒤라 덮어쓰지 않습니다.",
+    note: "A와 B를 번갈아 쓴다. 커널이 A에서 0번을 읽는 동안 1번을 B로 보낸다. 2번은 0번 계산이 끝난 뒤 A로 보내므로 아직 필요한 값을 덮어쓰지 않는다.",
     blocks: [
       { lane: 0, slot: 0, label: "#0 A" },
       { lane: 1, slot: 1, label: "#0 A" },
@@ -53,9 +53,9 @@ const SCENES = [
     ] as Block[],
   },
   {
-    label: "같은 buffer면 기다림",
+    label: "같은 버퍼는 기다린다",
     summary: "다시 6칸 (가정)",
-    note: "Chunk 1도 A에 받아야 한다면, kernel이 아직 읽는 A를 덮어쓰면 race가 납니다. 점선 칸에서 미리 보내지 못하고 chunk 0의 kernel이 끝날 때까지 기다리므로 겹친 효과가 사라집니다.",
+    note: "1번도 A로 보내야 한다면 0번을 아직 읽고 있는 A를 덮어쓸 수 없다. 점선 칸에서는 전송하지 못한다. 계산이 끝날 때까지 기다리므로 두 작업은 겹치지 않는다.",
     blocks: [
       { lane: 0, slot: 0, label: "#0 A" },
       { lane: 1, slot: 1, label: "#0 A" },
@@ -67,9 +67,9 @@ const SCENES = [
     ] as Block[],
   },
   {
-    label: "Transcript barrier",
-    summary: "β 전에는 R2 data가 없음",
-    note: "R1은 첫 round, R2는 challenge β를 받아야 만들 수 있는 다음 round의 data입니다. β는 R1의 commitment를 transcript에 흡수해야 정해지므로 전송 칸이 비어 있어도 R2를 앞당겨 보낼 수 없습니다.",
+    label: "질문값 대기",
+    summary: "β가 정해져야 R2가 생긴다",
+    note: "R1의 커밋값을 대화 기록에 넣어야 질문값 β가 정해진다. 다음 차례인 R2는 β로 만드는 데이터다. 전송할 자리가 비었어도 아직 없는 R2를 미리 보낼 수 없다.",
     blocks: [
       { lane: 0, slot: 0, label: "R1" },
       { lane: 1, slot: 1, label: "R1" },
@@ -80,9 +80,9 @@ const SCENES = [
     ] as Block[],
   },
   {
-    label: "Enqueue와 실제",
-    summary: "enqueue 4칸 ≠ 기록 6칸일 수 있음",
-    note: "점선은 double buffering대로 enqueue하며 기대한 위치(3번 칸에서 끝남)이고, 실선은 실제로 실행된 위치의 가상 예(5번 칸에서 끝남)입니다. 한 칸에 둘이 겹치면 위가 기대, 아래가 실제입니다. Copy engine 수, pageable/pinned memory, stream ordering, resource contention 때문에 실제 겹침이 줄 수 있으므로 profiler timeline과 completion event로 확인합니다.",
+    label: "예약과 실제 실행",
+    summary: "예상 네 칸 · 실제 여섯 칸",
+    note: "점선은 3번 칸에 끝내려던 계획이고 실선은 5번 칸에 끝난 예다. 두 표시가 겹치면 위가 예상이고 아래가 실행 결과다. 복사 장치 수와 메모리 고정 여부, 스트림 순서와 자원 경쟁에 따라 겹치는 시간이 줄 수 있다. 실제로는 실행 기록과 완료 이벤트를 확인한다.",
     blocks: [
       { lane: 0, slot: 0, label: "#0 A" },
       { lane: 1, slot: 1, label: "#0 A" },
@@ -107,11 +107,11 @@ function colorOf(label: string) {
 export default function DoubleBufferOverlapViz() {
   return (
     <SceneShell
-      eyebrow="Double buffering"
-      title="전송과 kernel은 서로를 기다리지 않을 때만 겹칩니다"
-      description="가로 한 칸이 같은 길이의 작업 하나입니다(가정). #0·#1·#2는 chunk 번호, A·B는 그 chunk가 들어가는 device buffer입니다. 점선 칸은 그때 실행하려 했지만 실제로는 실행되지 못한 자리입니다."
-      note="칸 길이와 칸 수는 구조를 보이려는 가정이며 측정값이 아닙니다."
-      ariaLabel="전송과 kernel lane에서 chunk가 겹치는 경우와 겹칠 수 없는 경우"
+      eyebrow="버퍼 두 개"
+      title="전송과 계산은 서로 기다리지 않을 때만 겹친다"
+      description="가로 한 칸은 같은 길이의 작업 하나다. #0, #1, #2는 조각 번호이고 A와 B는 GPU 버퍼다. 점선은 실행하려 했지만 그때 실행하지 못한 자리다."
+      note="칸의 길이와 개수는 실행 순서를 보여 주기 위해 가정했다."
+      ariaLabel="전송과 계산이 겹치는 경우와 앞 작업의 완료를 기다리는 경우"
       scenes={SCENES}
       render={(active) => {
         const blocks = SCENES[active].blocks;
@@ -182,9 +182,9 @@ export default function DoubleBufferOverlapViz() {
               ))}
             </div>
             <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted-foreground">
-              <span><span className="font-bold" style={{ color: COLORS.A }}>A</span> · <span className="font-bold" style={{ color: COLORS.B }}>B</span> device buffer</span>
-              <span><span className="font-bold" style={{ color: COLORS.R }}>R1·R2</span> round별 data</span>
-              <span><span className="font-bold" style={{ color: COLORS.T }}>β</span> transcript가 정한 challenge</span>
+              <span><span className="font-bold" style={{ color: COLORS.A }}>A</span> · <span className="font-bold" style={{ color: COLORS.B }}>B</span> GPU 버퍼</span>
+              <span><span className="font-bold" style={{ color: COLORS.R }}>R1·R2</span>차례별 데이터</span>
+              <span><span className="font-bold" style={{ color: COLORS.T }}>β</span>대화에서 얻은 질문값</span>
             </div>
           </div>
         );

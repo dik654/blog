@@ -18,17 +18,17 @@ const SCENES = [
   {
     label: "기존 전체 경로",
     summary: `${REST} + ${KERNEL} = ${BASELINE} ms`,
-    note: `입력 준비부터 verifier receipt까지 잰 baseline이 ${BASELINE} ms이고, 그중 GPU로 옮길 kernel chain이 ${KERNEL} ms, 나머지가 ${REST} ms라는 본문의 예입니다.`,
+    note: `입력 준비부터 검증 결과를 기록하기까지 ${BASELINE}ms가 걸린다. 이 중 GPU에 맡길 작업은 ${KERNEL}ms이고 나머지는 ${REST}ms다.`,
   },
   {
-    label: "Kernel chain만 10배",
+    label: "커널만 열 배 빨라지면",
     summary: `${KERNEL} → ${FAST_KERNEL} ms`,
-    note: `가속은 ${KERNEL} ms 구간에만 닿습니다. 나머지 ${REST} ms는 그대로라 candidate는 최소 ${REST} + ${FAST_KERNEL} = ${CANDIDATE} ms입니다.`,
+    note: `${KERNEL}ms 구간만 줄고 나머지 ${REST}ms는 그대로다. 새 구현에 걸리는 시간은 최소 ${REST}+${FAST_KERNEL}=${CANDIDATE}ms다.`,
   },
   {
-    label: "End-to-end speedup",
+    label: "전체 속도 향상",
     summary: `S = ${BASELINE} / ${CANDIDATE} ≈ ${SPEEDUP}배`,
-    note: `Kernel 쪽만 보면 10배지만 같은 경계의 전체 시간으로 나누면 약 ${SPEEDUP}배입니다. 두 경로 모두 같은 verifier가 승인한 proof만 셉니다.`,
+    note: `커널이 열 배 빨라도 전체 속도는 최대 약 ${SPEEDUP}배다. 두 경우 모두 같은 검증기가 승인한 증명만 센다.`,
   },
 ] as const;
 
@@ -46,15 +46,15 @@ function Segment({ width, color, label, dashed = false }: { width: number; color
 export default function EndToEndSpeedupViz() {
   return (
     <SceneShell
-      eyebrow="End-to-end speedup"
-      title="10배 빠른 kernel이 전체를 10배 줄이지는 않습니다"
-      description="막대 길이는 같은 축척의 ms입니다. 보라색은 GPU로 가속하는 kernel chain, 회색은 그 밖의 나머지 시간이며 숫자는 본문의 예입니다."
-      ariaLabel="baseline 100ms 중 20ms만 10배 빨라질 때 전체 82ms와 speedup 1.22배"
+      eyebrow="전체 속도 향상"
+      title="20ms를 2ms로 줄이면 전체는 얼마나 빨라질까"
+      description="두 막대의 시간 단위는 밀리초다. 보라색은 GPU에 맡긴 커널 시간이고 회색은 나머지 시간이다. 예시로 정한 값이다."
+      ariaLabel="100ms 중 20ms만 열 배 빨라질 때 전체 시간 82ms와 속도 향상 약 1.22배"
       scenes={SCENES}
       render={(active) => (
         <div className="min-w-0 space-y-3">
           <div className="grid grid-cols-[5.5rem_minmax(0,1fr)_3.5rem] items-center gap-2 text-xs">
-            <span className="font-bold">Baseline</span>
+            <span className="font-bold">기존 구현</span>
             <div className="flex h-8 min-w-0 gap-px">
               <Segment width={REST} color="#64748b" label={`${REST}`} />
               <Segment width={KERNEL} color="#7c3aed" label={`${KERNEL}`} />
@@ -62,7 +62,7 @@ export default function EndToEndSpeedupViz() {
             <span className="text-right font-mono font-bold">{BASELINE} ms</span>
           </div>
           <div className={`grid grid-cols-[5.5rem_minmax(0,1fr)_3.5rem] items-center gap-2 text-xs ${active === 0 ? "opacity-30" : ""}`}>
-            <span className="font-bold">Candidate</span>
+            <span className="font-bold">새 구현</span>
             <div className="flex h-8 min-w-0 gap-px">
               <Segment width={REST} color="#64748b" label={`${REST}`} />
               <Segment width={FAST_KERNEL} color="#7c3aed" label="" />
@@ -72,7 +72,7 @@ export default function EndToEndSpeedupViz() {
           </div>
           <div className="grid grid-cols-2 gap-2 text-center">
             <div className={`rounded-lg border p-2 ${active === 2 ? "border-border" : "border-border/40 opacity-40"}`}>
-              <span className="block text-[11px] text-muted-foreground">kernel chain만 보면</span>
+              <span className="block text-[11px] text-muted-foreground">커널만 비교</span>
               <strong className="font-mono text-sm">{KERNEL} / {FAST_KERNEL} = {FACTOR}배</strong>
             </div>
             <div className={`rounded-lg border p-2 ${active === 2 ? "border-primary bg-primary/5" : "border-border/40 opacity-40"}`}>
@@ -80,7 +80,7 @@ export default function EndToEndSpeedupViz() {
               <strong className="font-mono text-sm">{BASELINE} / {CANDIDATE} ≈ {SPEEDUP}배</strong>
             </div>
           </div>
-          <p className="text-[11px] text-muted-foreground">Candidate의 {FAST_KERNEL} ms 칸은 보라색 얇은 띠, 점선은 줄어든 {KERNEL - FAST_KERNEL} ms입니다.</p>
+          <p className="text-[11px] text-muted-foreground">새 구현에서 보라색 띠는 {FAST_KERNEL}ms다. 점선은 줄어든 {KERNEL - FAST_KERNEL}ms다.</p>
         </div>
       )}
     />

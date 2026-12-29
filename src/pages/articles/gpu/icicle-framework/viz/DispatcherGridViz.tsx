@@ -15,22 +15,22 @@ const ACCENT = "#2563eb";
 
 const SCENES = [
   {
-    label: "dispatcher는 행, device type은 열",
-    summary: "CUDA backend 설치 ≠ 모든 칸 등록",
+    label: "행은 연산별 등록표, 열은 장치 종류",
+    summary: "CUDA를 설치해도 빈칸이 있을 수 있다",
     row: -1,
-    note: "Primitive와 field·curve 조합마다 dispatcher가 하나씩 있고, 각 dispatcher 안에 device type → 구현 함수 표가 있습니다. CUDA backend가 load되어도 채워지는 것은 그 backend가 등록한 칸뿐입니다. 아래 BLS12-381 MSM의 CUDA 칸을 비운 것은 이 차이를 보이려는 가정입니다.",
+    note: "연산과 유한체 또는 곡선에 따라 등록표가 달라진다. 장치별 구현을 불러오면 그 구현이 지원하는 칸만 채워진다. 여기서는 차이를 보이려고 BLS12-381의 MSM에 해당하는 CUDA 칸을 비웠다.",
   },
   {
-    label: "BN254 NTT 호출",
-    summary: "행 선택 → CUDA 열 → 구현 있음",
+    label: "BN254의 NTT를 요청한다",
+    summary: "NTT 행과 CUDA 열에서 함수를 찾는다",
     row: 0,
-    note: "호출의 primitive·field가 먼저 행을 고르고, 그 행 안에서 active device type인 CUDA로 칸을 찾습니다. 칸에 구현이 있으므로 CUDA NTT 함수가 실행됩니다.",
+    note: "먼저 BN254의 NTT에 해당하는 행을 고른다. 현재 장치가 CUDA이므로 CUDA 열을 본다. 이 칸에 등록한 NTT 함수를 호출한다.",
   },
   {
-    label: "BLS12-381 MSM 호출",
-    summary: "다른 행 → CUDA 칸 비어 있음 → error",
+    label: "BLS12-381의 MSM을 요청한다",
+    summary: "CUDA 열의 새 행은 비어 있다",
     row: 1,
-    note: "Active device는 같은 CUDA지만 행이 다릅니다. 이 행의 CUDA 칸이 비어 있으면(가정) unsupported error를 돌려줍니다. 옆의 CPU 칸으로 조용히 넘어가지 않고, CPU로 돌리려면 caller가 그 fallback을 기록해야 합니다.",
+    note: "현재 장치는 같아도 행이 다르다. 이 예에서는 CUDA 칸이 비어서 지원하지 않는다는 오류가 난다. CPU에 맡기려면 호출하는 쪽에서 전환을 기록한다.",
   },
 ] as const;
 
@@ -44,16 +44,16 @@ export default function DispatcherGridViz() {
   return (
     <SceneShell
       eyebrow="두 단계 조회"
-      title="CUDA가 설치돼도 dispatcher마다 칸은 따로 채워집니다"
-      description="Dispatcher는 primitive·field/curve 조합마다 하나씩 있는, device type에서 구현 함수로 가는 표입니다. 이 예에서는 active device가 CUDA이므로 CPU 열은 조회하지 않습니다."
-      ariaLabel="primitive·field별 dispatcher와 device type으로 구현을 찾는 두 단계 조회"
+      title="같은 CUDA라도 요청마다 확인할 칸이 다르다"
+      description="연산과 유한체 또는 곡선으로 행을 고른다. 현재 장치가 CUDA라서 이 예에서는 CPU 열을 조회하지 않는다."
+      ariaLabel="요청에 맞는 등록표를 고른 뒤 현재 장치의 종류로 함수를 찾는 순서"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
         return (
           <div className="min-w-0">
             <div className="grid grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1fr)] gap-2 text-xs sm:text-sm">
-              <span className="text-muted-foreground">dispatcher ↓ · device →</span>
+              <span className="text-muted-foreground">연산 ↓ 장치 →</span>
               {DEVICES.map((d) => (
                 <span
                   key={d}
@@ -61,7 +61,7 @@ export default function DispatcherGridViz() {
                   style={{ borderColor: d === "CUDA" && scene.row >= 0 ? ACCENT : "#94a3b8" }}
                 >
                   {d}
-                  {d === "CUDA" ? " (active)" : ""}
+                  {d === "CUDA" ? " (사용 중)" : ""}
                 </span>
               ))}
               {DISPATCHERS.map((name, r) => (
@@ -93,17 +93,17 @@ export default function DispatcherGridViz() {
             <div className="mt-4 grid min-h-[3.5rem] grid-cols-1 gap-2 text-xs sm:text-sm">
               {scene.row === -1 && (
                 <p className="rounded-md border border-dashed px-3 py-2 text-muted-foreground" style={{ borderColor: "#94a3b8" }}>
-                  호출이 오면: ① primitive·field로 행을 고른다 → ② active device type으로 칸을 찾는다
+                  연산과 유한체로 행을 고르고 현재 장치의 열을 읽는다.
                 </p>
               )}
               {scene.row === 0 && (
                 <p className="rounded-md border px-3 py-2" style={{ borderColor: OK, color: OK }}>
-                  결과: CUDA NTT 함수 실행 → stream 완료 뒤 output 검증
+                  CUDA의 NTT 함수를 실행하고 스트림의 작업이 끝나면 결과를 검증한다.
                 </p>
               )}
               {scene.row === 1 && (
                 <p className="rounded-md border border-dashed px-3 py-2" style={{ borderColor: MISS, color: MISS }}>
-                  결과: unsupported error · CPU로 자동 전환하지 않음
+                  지원하지 않는다는 오류를 낸다. CPU로 자동 전환하지 않는다.
                 </p>
               )}
             </div>

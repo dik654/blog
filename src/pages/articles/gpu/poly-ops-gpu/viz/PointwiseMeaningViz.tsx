@@ -30,27 +30,27 @@ const POINTS_B = ["x=1", "x=2", "x=3"] as const;
 
 const SCENES: readonly Scene[] = [
   {
-    label: "Coefficient form에서 칸끼리 곱",
+    label: "계수끼리 곱하면",
     summary: "(3, 2, 0) = 3+2X ≠ f·h",
-    note: "칸에 든 것이 계수이면 칸끼리 곱한 (3, 2, 0)은 3+2X일 뿐입니다. 실제 곱 f·h = 3+7X+2X²의 계수 (3, 7, 2)와 다릅니다. 계수 표현에서 곱을 얻으려면 계수를 서로 엇갈려 곱해 더하는 convolution이 필요합니다.",
+    note: "두 배열에서 같은 칸의 계수끼리 곱하면 (3, 2, 0)이 나온다. 다항식으로는 3+2X다. 실제 곱인 3+7X+2X²의 계수 (3, 7, 2)를 얻으려면 차수의 합이 같은 항의 곱을 모두 더해야 한다.",
     f: { name: "f 계수", tags: COEFF_TAGS, values: [1, 2, 0] },
     h: { name: "h 계수", tags: COEFF_TAGS, values: [3, 1, 0] },
     target: { name: "f·h 계수", tags: COEFF_TAGS, values: [3, 7, 2] },
     ok: false,
   },
   {
-    label: "Evaluation form에서 칸끼리 곱",
+    label: "같은 지점의 값끼리 곱하면",
     summary: "(3, 12, 25) = f·h의 값",
-    note: "칸에 든 것이 같은 점에서의 값이면 f(x)·h(x)는 곧 (f·h)(x)입니다. 칸끼리 곱한 (3, 12, 25)는 f·h를 0·1·2에서 평가한 값과 같습니다. 이 값을 다시 계수로 돌리면 (3, 7, 2), 즉 계수 convolution 결과가 나옵니다. 곱이 2차라 점을 세 개 두었습니다.",
+    note: "두 식에 각각 0, 1, 2를 넣고 같은 지점의 값끼리 곱하면 (3, 12, 25)다. 곱한 식에 세 수를 직접 넣어도 똑같다. 곱이 2차라 세 지점의 값에서 계수 (3, 7, 2)를 구할 수 있다.",
     f: { name: "f 값", tags: POINTS_A, values: [1, 3, 5] },
     h: { name: "h 값", tags: POINTS_A, values: [3, 4, 5] },
     target: { name: "f·h 값", tags: POINTS_A, values: [3, 12, 25] },
     ok: true,
   },
   {
-    label: "점이 다른 evaluation끼리 곱",
+    label: "다른 지점의 값끼리 곱하면",
     summary: "(4, 15, 30) ≠ (3, 12, 25)",
-    note: "h를 1·2·3에서 평가한 배열이라고 해 봅시다(가정). 길이도 원소 타입도 같아 곱셈은 실행되지만 첫 칸은 f(0)·h(1) = 4로, f·h(0) = 3과 다릅니다. Domain이나 coset이 다른 evaluation끼리는 길이가 같아도 호환되지 않습니다.",
+    note: "h에는 1, 2, 3을 넣었다고 하자. 길이와 자료형이 같아도 첫 칸을 곱한 값은 f(0)×h(1)=4다. 원하는 f(0)×h(0)=3과 다르다. 지점 집합이나 코셋이 다르면 그대로 곱할 수 없다.",
     f: { name: "f 값", tags: POINTS_A, values: [1, 3, 5] },
     h: { name: "h 값", tags: POINTS_B, values: [4, 5, 6] },
     target: { name: "f·h 값", tags: POINTS_A, values: [3, 12, 25] },
@@ -66,7 +66,7 @@ function Cells({ row, mismatchTags, emphasis }: { row: Row; mismatchTags?: boole
       {row.values.map((value, index) => (
         <span key={index} className={`rounded-md border bg-background px-1 py-1.5 text-center ${border}`}>
           <span className="block font-mono text-sm font-bold">{value}</span>
-          <span className={`block text-[10px] ${mismatchTags ? "font-semibold text-red-700 dark:text-red-400" : "text-muted-foreground"}`}>{row.tags[index]}</span>
+          <span className={`block text-xs ${mismatchTags ? "font-semibold text-red-700 dark:text-red-400" : "text-muted-foreground"}`}>{row.tags[index]}</span>
         </span>
       ))}
     </div>
@@ -77,8 +77,8 @@ export default function PointwiseMeaningViz() {
   return (
     <SceneShell
       eyebrow="같은 곱셈, 다른 뜻"
-      title="칸끼리 곱하기는 칸에 무엇이 들었는지에 따라 뜻이 바뀝니다"
-      description="f = 1+2X에 h = 3+X를 곱합니다. h, 정수 계산, 평가점 0·1·2는 설명을 위한 가정이며 실제 kernel은 field 위의 ω-domain 점을 씁니다. 각 칸 아래 작은 글씨가 그 칸의 뜻입니다."
+      title="한 칸에 무엇이 들었는지에 따라 곱의 뜻이 달라진다"
+      description="f=1+2X에 h=3+X를 곱한다. h와 정수 계산, 세 지점 0, 1, 2는 설명을 위한 가정이다. 실제 커널은 유한체에서 단위근의 거듭제곱을 쓴다. 칸 아래에 각 값의 뜻을 적었다."
       ariaLabel="계수 표현과 평가 표현에서 칸별 곱셈 결과 비교"
       scenes={SCENES}
       render={(active) => {
