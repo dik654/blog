@@ -19,27 +19,27 @@ const SCENES = [
   {
     label: "root CID만 있을 때",
     summary: "block c는 어느 shard에?",
-    note: "DAG가 여러 shard로 나뉘면 root CID만으로는 block c가 어느 shard의 몇 번째 byte에 있는지 모릅니다.",
+    note: "DAG가 여러 shard로 나뉘면 root CID만으로는 block c가 어느 shard의 몇 번째 byte에 있는지 모른다.",
   },
   {
-    label: "index가 위치를 가리킵니다",
+    label: "index가 위치를 가리킨다",
     summary: "c → shard j · offset 1000 · length 256",
-    note: "index가 block c에 shard j, offset o=1000, length ℓ=256을 붙여 줍니다.",
+    note: "index가 block c에 shard j, offset o=1000, length ℓ=256을 붙여 준다.",
   },
   {
-    label: "그 범위만 읽습니다",
+    label: "그 범위만 읽는다",
     summary: `[${OFFSET}, ${OFFSET + LENGTH}) · ${LENGTH} bytes`,
-    note: `${RANGE_CELLS}칸 × ${CELL_BYTES}바이트 = ${LENGTH}바이트. 1000은 넣고 1256은 빼는 반열린 구간이라 1000~1255를 읽습니다.`,
+    note: `${RANGE_CELLS}칸 × ${CELL_BYTES}바이트 = ${LENGTH}바이트. 1000은 넣고 1256은 빼는 반열린 구간이라 1000~1255를 읽는다.`,
   },
   {
-    label: "다시 hash해 대조합니다",
+    label: "다시 hash해 대조",
     summary: "CID(b) = c → verify",
-    note: "읽은 bytes b의 CID를 다시 계산해 DAG link가 요구한 c와 같으면 올바른 block입니다.",
+    note: "읽은 bytes b의 CID를 다시 계산해 DAG link가 요구한 c와 같으면 올바른 block이다.",
   },
   {
     label: "206 응답이어도 다르면",
     summary: "CID(b) ≠ c → false",
-    note: "range 응답(206)이 와도 CID가 c와 다르면 false입니다. 응답과 올바른 block은 다른 사실입니다.",
+    note: "range 응답(206)이 와도 CID가 c와 다르면 false다. 응답이 온 것과 올바른 block은 다른 사실이다.",
   },
 ] as const;
 
@@ -58,8 +58,8 @@ export default function ShardRangeViz() {
   return (
     <SceneShell
       eyebrow="root CID → shard → byte range"
-      title="index가 가리킨 칸만 읽고, 읽은 bytes를 다시 확인합니다"
-      description="가로 띠 하나가 shard 하나(immutable CAR bytes)입니다. 아래 눈금은 shard j의 일부를 확대한 것이며 칸 하나는 32바이트입니다. shard 개수, 띠의 길이와 띠 위 위치는 그림용 가정입니다."
+      title="index가 가리킨 칸만 읽고, 읽은 bytes를 다시 확인한다"
+      description="가로 띠 하나가 shard 하나(immutable CAR bytes)다. 아래 눈금은 shard j의 일부를 확대한 것으로 칸 하나가 32바이트다. shard 개수, 띠의 길이, 띠 위 위치는 그림용 가정이다."
       ariaLabel="root CID에서 index를 거쳐 shard j의 1000부터 256바이트를 읽고 CID로 검증하는 과정"
       scenes={SCENES}
       render={(active) => {

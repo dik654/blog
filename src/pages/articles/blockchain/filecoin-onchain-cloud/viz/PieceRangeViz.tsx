@@ -14,9 +14,9 @@ interface Piece {
 }
 
 const SCENES: readonly { label: string; summary: string; note: string; pieces: readonly Piece[] }[] = [
-  { label: "A 다음 B", summary: "좌표 70 → B의 10번 leaf", pieces: [{ name: "A", leaves: 60 }, { name: "B", leaves: 40 }], note: "piece를 순서대로 이어 붙이면 dataset 전체가 0부터 번호가 매겨진 leaf 한 줄이 됩니다. A가 0–59, B가 60–99를 차지하므로 좌표 70은 B 안의 10번째 자리(0부터 셈)입니다." },
-  { label: "같은 두 piece, 순서만 바꿈", summary: "좌표 70 → A의 30번 leaf", pieces: [{ name: "B", leaves: 40 }, { name: "A", leaves: 60 }], note: "piece 내용은 그대로인데 순서만 B 다음 A로 바꾸면 B가 0–39, A가 40–99가 됩니다. 같은 좌표 70이 이제 A의 30번째 자리를 가리킵니다." },
-  { label: "A의 leaf 수가 바뀜", summary: "좌표 70 → B의 20번 leaf", pieces: [{ name: "A", leaves: 50 }, { name: "B", leaves: 40 }], note: "A의 leaf 수가 50으로 달라졌다고 가정하면 A가 0–49, B가 50–89가 되어 좌표 70은 B의 20번째 자리입니다. 그래서 dataset record는 piece 순서와 leaf count를 함께 고정합니다." },
+  { label: "A 다음 B", summary: "좌표 70 → B의 10번 leaf", pieces: [{ name: "A", leaves: 60 }, { name: "B", leaves: 40 }], note: "piece를 순서대로 이어 붙이면 dataset 전체가 0부터 번호를 매긴 leaf 한 줄이 된다. A가 0–59, B가 60–99를 차지하므로 좌표 70은 B 안의 10번째 자리(0부터 셈)다." },
+  { label: "같은 두 piece, 순서만 바꿈", summary: "좌표 70 → A의 30번 leaf", pieces: [{ name: "B", leaves: 40 }, { name: "A", leaves: 60 }], note: "piece 내용은 그대로 두고 순서만 B 다음 A로 바꾸면 B가 0–39, A가 40–99가 되어, 같은 좌표 70이 이제 A의 30번째 자리를 가리킨다." },
+  { label: "A의 leaf 수가 바뀜", summary: "좌표 70 → B의 20번 leaf", pieces: [{ name: "A", leaves: 50 }, { name: "B", leaves: 40 }], note: "A의 leaf 수가 50으로 달라졌다고 가정하면 A가 0–49, B가 50–89가 되어 좌표 70은 B의 20번째 자리다. dataset record가 piece 순서와 leaf count를 함께 고정하는 이유다." },
 ];
 
 const COLORS: Record<string, string> = { A: "#2563eb", B: "#0d9488" };
@@ -33,8 +33,8 @@ export default function PieceRangeViz() {
   return (
     <SceneShell
       eyebrow="Ordered piece entries"
-      title="piece 순서와 leaf 수가 challenge 좌표의 뜻을 정합니다"
-      description="leaf는 piece를 일정 크기로 잘라 Merkle tree의 잎으로 쓴 조각이고, challenge는 검증 규칙이 고른 좌표의 leaf를 provider가 증명하게 하는 질문입니다. 막대 전체 눈금은 leaf 100개이며, 좌표 70은 설명용 가정입니다."
+      title="piece 순서와 leaf 수가 challenge 좌표의 뜻을 정한다"
+      description="leaf는 piece를 일정 크기로 잘라 Merkle tree의 잎으로 쓴 조각이고, challenge는 검증 규칙이 고른 좌표의 leaf를 provider가 증명하게 하는 질문이다. 막대 전체 눈금은 leaf 100개이며, 좌표 70은 설명용 가정이다."
       ariaLabel="piece 순서와 leaf 수에 따라 같은 좌표 70이 가리키는 piece가 바뀌는 모습"
       scenes={SCENES}
       render={(active) => {

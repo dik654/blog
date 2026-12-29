@@ -16,29 +16,29 @@ const STAGES = [
 
 const SCENES = [
   {
-    label: "offer: Storefront가 piece를 받습니다",
+    label: "offer: Storefront가 piece를 받는다",
     summary: "filecoin/offer → receipt",
-    note: "piece가 filecoin/offer로 Storefront에 넘어가고 offer receipt가 돌아옵니다. 뒤 단계는 아직일 수 있습니다.",
+    note: "piece가 filecoin/offer로 Storefront에 넘어가고 offer receipt가 돌아온다. 뒤 단계는 아직일 수 있다.",
   },
   {
-    label: "Aggregator가 작은 piece를 묶습니다",
+    label: "Aggregator가 작은 piece를 묶는다",
     summary: "piece 여러 개 → aggregate 1개",
-    note: "Aggregator는 작은 piece들을 큰 aggregate 하나로 묶습니다. 그림의 piece 4개는 가정입니다.",
+    note: "Aggregator는 작은 piece들을 큰 aggregate 하나로 묶는다. 그림의 piece 4개는 가정이다.",
   },
   {
-    label: "Dealer가 deal을 추진합니다",
+    label: "Dealer가 deal을 추진한다",
     summary: "aggregate → storage provider",
-    note: "Dealer가 aggregate로 storage provider와 deal을 추진합니다. 추진과 chain 포함은 다른 사실입니다.",
+    note: "Dealer가 aggregate로 storage provider와 deal을 추진한다. 추진한 것과 chain에 포함된 것은 다른 사실이다.",
   },
   {
-    label: "Deal Tracker가 chain을 조회합니다",
+    label: "Deal Tracker가 chain을 조회한다",
     summary: "chain 상태 → deal 진행 상황",
-    note: "Deal Tracker는 chain 상태를 조회해 deal이 어디까지 갔는지 확인합니다. 이 단계도 offer 뒤에 비동기로 일어납니다.",
+    note: "Deal Tracker는 chain 상태를 조회해 deal이 어디까지 갔는지 확인한다. 이 단계도 offer 뒤에 비동기로 일어난다.",
   },
   {
     label: "offer receipt가 말하는 범위",
     summary: "offer 받음 ≠ deal 완료",
-    note: "offer receipt는 첫 칸만 확인합니다. deal 완료나 영구 보관으로 읽지 않고, 단계별 실패도 따로 기록합니다.",
+    note: "offer receipt는 첫 칸만 확인해 준다. deal 완료나 영구 보관으로 읽지 않고, 단계별 실패도 따로 기록한다.",
   },
 ] as const;
 
@@ -57,8 +57,8 @@ export default function FilecoinPipelineViz() {
   return (
     <SceneShell
       eyebrow="filecoin/offer 이후 · 비동기 단계"
-      title="offer 영수증 뒤로 묶기·deal·추적이 따로 이어집니다"
-      description="왼쪽에서 오른쪽으로 네 역할이 차례로 일합니다. 칸 아래는 각 역할이 상대하는 곳, 맨 아래 띠는 offer receipt 하나가 확인해 주는 범위입니다."
+      title="offer 영수증 뒤로 묶기·deal·추적이 따로 이어진다"
+      description="왼쪽에서 오른쪽으로 네 역할이 차례로 일한다. 칸 아래는 각 역할이 상대하는 곳이고, 맨 아래 띠는 offer receipt 하나가 확인해 주는 범위다."
       ariaLabel="Storefront, Aggregator, Dealer, Deal Tracker로 이어지는 Filecoin 비동기 단계와 offer receipt의 범위"
       scenes={SCENES}
       render={(active) => {
@@ -134,7 +134,7 @@ export default function FilecoinPipelineViz() {
                 </>
               )}
               {active === 4 && (
-                <text x={180} y={119} textAnchor="middle" fontSize={11} fill="currentColor">뒤 세 단계는 offer 뒤에 비동기로 이어집니다</text>
+                <text x={180} y={119} textAnchor="middle" fontSize={11} fill="currentColor">뒤 세 단계는 offer 뒤에 비동기로 이어진다</text>
               )}
             </g>
 

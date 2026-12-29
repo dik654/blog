@@ -11,8 +11,8 @@ const AVAILABLE = 30;
 const SCALE = 40;
 
 const SCENES = [
-  { label: "지금 rate 2", summary: `2 × ${L} + ${FIXED} = 25 ≤ ${AVAILABLE} → 받음`, rate: 2, note: "rate 2에 lockup 기간 10 epoch를 곱한 variable 20과 fixed reserve 5를 더하면 25입니다. 다른 rail 예약분을 뺀 available 30 안에 들어가므로 이 rate는 받을 수 있습니다." },
-  { label: "piece 추가로 rate 3", summary: `3 × ${L} + ${FIXED} = 35 > ${AVAILABLE} → 거절`, rate: 3, note: "새 piece로 rate가 3이 되면 variable 항이 30으로 커져 합이 35입니다. 지금의 25는 감당하던 available 30이 늘어난 합보다 작으므로 admission을 거절합니다. lockup은 provider의 미지급 위험을 낮출 뿐, proof 실패에도 무조건 지급되는 보험은 아닙니다." },
+  { label: "지금 rate 2", summary: `2 × ${L} + ${FIXED} = 25 ≤ ${AVAILABLE} → 받음`, rate: 2, note: "rate 2에 lockup 기간 10 epoch를 곱한 variable 20과 fixed reserve 5를 더하면 25다. 다른 rail 예약분을 뺀 available 30 안에 들어가므로 이 rate는 받을 수 있다." },
+  { label: "piece 추가로 rate 3", summary: `3 × ${L} + ${FIXED} = 35 > ${AVAILABLE} → 거절`, rate: 3, note: "새 piece로 rate가 3이 되면 variable 항이 30으로 커져 합이 35다. 지금의 25는 감당하던 available 30이 늘어난 합보다 작으므로 admission을 거절한다. lockup은 provider의 미지급 위험을 낮출 뿐, proof 실패에도 무조건 지급되는 보험은 아니다." },
 ] as const;
 
 const W = 360;
@@ -26,8 +26,8 @@ export default function LockupAdmissionViz() {
   return (
     <SceneShell
       eyebrow="Lockup admission"
-      title="rate가 오르면 필요한 lockup이 available을 넘는 순간 새 piece를 거절합니다"
-      description="막대 길이는 token 금액입니다. variable 20 + fixed 5 = 25는 본문 예이고, lockup 기간 10 epoch, available 30, rate 3은 설명용 가정입니다."
+      title="rate가 올라 필요한 lockup이 available을 넘으면 새 piece를 거절한다"
+      description="막대 길이는 token 금액이다. variable 20 + fixed 5 = 25는 본문 예이고, lockup 기간 10 epoch, available 30, rate 3은 설명용 가정이다."
       ariaLabel="rate × lockup 기간과 fixed reserve의 합을 available funds와 비교하는 admission 판정"
       scenes={SCENES}
       render={(active) => {

@@ -8,7 +8,7 @@ export const codeRefs: Record<string, CodeRef> = {
     code: capabilityJs,
     lang: "typescript",
     highlight: [18, 50],
-    desc: '문제: "child delegation이 parent보다 강한 권한을 만들지 않았는지"라는 C_child⊆C_parent 주장이 실제로 어느 코드에서 검사되는지 확인해야 합니다.\n\n해결: ucanto의 defaultDerives가 resource 포함 관계와 caveat 일치를 각각 검사해, 벗어나면 즉시 에러를 반환합니다.',
+    desc: '문제: "child delegation이 parent보다 강한 권한을 만들지 않았는지"라는 C_child⊆C_parent 주장이 실제로 어느 코드에서 검사되는지 확인해야 한다.\n\n해결: ucanto의 defaultDerives가 resource 포함 관계와 caveat 일치를 각각 검사해, 벗어나면 바로 에러를 돌려준다.',
     annotations: [
       {
         lines: [19, 32],
@@ -32,7 +32,7 @@ export const codeRefs: Record<string, CodeRef> = {
     code: blobAddJs,
     lang: "typescript",
     highlight: [16, 67],
-    desc: '문제: "Allocation, byte transfer(put), service acceptance가 각각 성공해야 blob 단계가 끝난다"는 U=Auth∧Alloc∧Put∧Accept 주장이 실제로 어떻게 세 개의 별도 effect로 구현되는지 확인해야 합니다.\n\n해결: w3up의 blobAddProvider가 allocate→put→accept를 순서대로 호출하고, 각 task를 결과에 fork(연결)해야 최종 accept site에 도달합니다.',
+    desc: '문제: "Allocation, byte transfer(put), service acceptance가 각각 성공해야 blob 단계가 끝난다"는 U=Auth∧Alloc∧Put∧Accept 주장이 실제로 어떻게 세 개의 별도 effect로 구현되는지 확인해야 한다.\n\n해결: w3up의 blobAddProvider가 allocate→put→accept를 순서대로 호출하고, 각 task를 결과에 fork(연결)해야 마지막 accept site에 이른다.',
     annotations: [
       {
         lines: [23, 29],

@@ -10,28 +10,28 @@ const SCENES = [
   {
     label: "상위 위임이 가진 범위",
     summary: "Space A × space/blob/add",
-    note: "상위 위임이 Space A의 space/blob/add 한 칸만 가졌다고 합시다(가정). 범위보다 먼저 서명·issuer와 audience·만료·proof chain을 확인합니다.",
+    note: "상위 위임이 Space A의 space/blob/add 한 칸만 가졌다고 하자(가정). 범위보다 먼저 서명·issuer와 audience·만료·proof chain을 확인한다.",
     request: [] as readonly string[],
     verdict: "",
   },
   {
     label: "같은 칸을 요청하면",
     summary: "요청 ⊆ 상위 범위 → 통과",
-    note: "같은 칸만 요청하면 요청이 모두 상위 범위 안입니다. caveat도 같거나 더 엄격하다면(가정) 범위가 넓어지지 않았으므로 통과합니다.",
+    note: "같은 칸만 요청하면 요청이 모두 상위 범위 안이다. caveat도 같거나 더 엄격하다면(가정) 범위가 넓어지지 않았으므로 통과한다.",
     request: ["A-add"],
     verdict: "통과",
   },
   {
     label: "admin을 더하면",
     summary: "ability가 범위 밖 → 거절",
-    note: "admin ability를 더하면 칸 하나가 상위 범위 밖으로 나갑니다. 위임은 범위를 넓힐 수 없어 거절합니다.",
+    note: "admin ability를 더하면 칸 하나가 상위 범위 밖으로 나간다. 위임은 범위를 넓힐 수 없으므로 거절한다.",
     request: ["A-add", "A-admin"],
     verdict: "거절",
   },
   {
     label: "다른 Space를 요청하면",
     summary: "Space가 범위 밖 → 거절",
-    note: "같은 space/blob/add라도 다른 Space 칸은 범위 밖입니다. 로그인에 성공해도 이 칸은 생기지 않습니다.",
+    note: "같은 space/blob/add라도 다른 Space 칸은 범위 밖이다. 로그인에 성공해도 이 칸은 생기지 않는다.",
     request: ["B-add"],
     verdict: "거절",
   },
@@ -66,8 +66,8 @@ export default function UcanScopeViz() {
   return (
     <SceneShell
       eyebrow="UCAN 위임 · 범위는 좁아질 수만 있음"
-      title="요청한 칸이 하나라도 상위 범위 밖이면 거절합니다"
-      description="가로는 resource(어느 Space), 세로는 ability(어떤 작업)입니다. 파란 테두리는 상위 위임이 가진 칸, 채운 칸은 하위 위임이 요청한 칸입니다. 위 네 가지 확인은 통과했다고 가정합니다."
+      title="요청한 칸이 하나라도 상위 범위 밖이면 거절한다"
+      description="가로는 resource(어느 Space), 세로는 ability(어떤 작업)다. 파란 테두리는 상위 위임이 가진 칸이고 채운 칸은 하위 위임이 요청한 칸이다. 위 네 가지 확인은 통과했다고 가정한다."
       ariaLabel="상위 위임 범위 안팎으로 요청한 Space와 ability 칸을 비교해 통과와 거절을 판정"
       scenes={SCENES}
       render={(active) => {

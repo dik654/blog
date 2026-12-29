@@ -16,11 +16,11 @@ const COLOR: Record<Verdict, string> = { proven: "#16a34a", faulted: "#dc2626", 
 const NAME: Record<Verdict, string> = { proven: "proven", faulted: "faulted", open: "open" };
 
 const SCENES = [
-  { label: "출발점", summary: `settledUpTo ${START} · 누적 0`, done: 0, note: "settledUpTo가 120이면 120까지는 이미 정산이 끝났습니다. 다음 지급 후보는 121이고, 120을 다시 계산하지 않습니다." },
-  { label: "121–130 proven", summary: `+${RATE} × ${LEN} = +${RATE * LEN} · cursor 130`, done: 1, note: "이 period는 proof를 통과했으므로 epoch 10개가 rate 2씩 기여해 20이 쌓이고 cursor가 130으로 갑니다." },
-  { label: "131–140 faulted", summary: "+0 · cursor 140", done: 2, note: "deadline까지 유효한 proof가 없어 실패가 확정된 period입니다. 지급 기여는 0이지만 판정은 끝났으므로 cursor는 140으로 전진합니다." },
-  { label: "141–150 proven", summary: `+${RATE * LEN} · 누적 ${2 * RATE * LEN} · cursor 150`, done: 3, note: "다시 proven이라 20이 더해집니다. faulted period를 건너뛴 것이 아니라 0원으로 지나왔기 때문에 순서가 이어집니다." },
-  { label: "151–160 open", summary: `멈춤 · 121–150 정산액 ${2 * RATE * LEN}`, done: 3, note: "deadline이 아직 지나지 않은 period는 실패가 아니므로 0으로 처리하지 않고, 정산 끝점을 그 앞 150에 둡니다. 정산은 121부터 150까지를 한 번에 더하며, 장면은 그 합을 period별로 나눠 보인 것입니다." },
+  { label: "출발점", summary: `settledUpTo ${START} · 누적 0`, done: 0, note: "settledUpTo가 120이면 120까지는 이미 정산이 끝났다. 다음 지급 후보는 121이고, 120은 다시 계산하지 않는다." },
+  { label: "121–130 proven", summary: `+${RATE} × ${LEN} = +${RATE * LEN} · cursor 130`, done: 1, note: "이 period는 proof를 통과했으므로 epoch 10개가 rate 2씩 기여해 20이 쌓이고 cursor가 130으로 간다." },
+  { label: "131–140 faulted", summary: "+0 · cursor 140", done: 2, note: "deadline까지 유효한 proof가 없어 실패가 확정된 period다. 지급 기여는 0이지만 판정은 끝났으므로 cursor는 140으로 전진한다." },
+  { label: "141–150 proven", summary: `+${RATE * LEN} · 누적 ${2 * RATE * LEN} · cursor 150`, done: 3, note: "다시 proven이라 20이 더해진다. faulted period를 건너뛴 것이 아니라 0원으로 지나왔기 때문에 순서가 이어진다." },
+  { label: "151–160 open", summary: `멈춤 · 121–150 정산액 ${2 * RATE * LEN}`, done: 3, note: "deadline이 아직 지나지 않은 period는 실패가 아니므로 0으로 처리하지 않고, 정산 끝점을 그 앞 150에 둔다. 정산은 121부터 150까지를 한 번에 더하며, 장면은 그 합을 period별로 나눠 보인 것이다." },
 ] as const;
 
 const W = 360;
@@ -35,8 +35,8 @@ export default function SettlementCursorViz() {
   return (
     <SceneShell
       eyebrow="settledUpTo cursor"
-      title="proven은 금액을 더하고, faulted는 0원으로 지나가고, open 앞에서 멈춥니다"
-      description="칸 하나가 proving period 하나입니다. settledUpTo는 어느 epoch까지 정산을 끝냈는지 가리키는 cursor이고, rate는 proven epoch 하나당 쌓이는 지급액입니다. rate 2와 settledUpTo 120은 본문 예이고, period 길이 10 epoch와 네 period의 판정 순서는 설명용 가정입니다."
+      title="proven은 금액을 더하고, faulted는 0원으로 지나가며, open 앞에서 멈춘다"
+      description="칸 하나가 proving period 하나다. settledUpTo는 어느 epoch까지 정산을 끝냈는지 가리키는 cursor이고, rate는 proven epoch 하나당 쌓이는 지급액이다. rate 2와 settledUpTo 120은 본문 예이고, period 길이 10 epoch와 네 period의 판정 순서는 설명용 가정이다."
       ariaLabel="proof 판정이 섞인 period를 따라 settledUpTo cursor와 누적 정산액이 움직이는 모습"
       scenes={SCENES}
       render={(active) => {

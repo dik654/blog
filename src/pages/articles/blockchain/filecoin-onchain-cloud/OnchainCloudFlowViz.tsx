@@ -17,9 +17,9 @@ const LABELS = [
 
 const SCENES = [
   {
-    title: "Alice가 1 GiB 파일을 두 제공자에게 보관해 달라고 요청합니다",
+    title: "Alice가 1 GiB 파일을 두 제공자에게 보관해 달라고 요청한다",
     detail:
-      "파일 바이트, 기대한 Piece CID, 제공자 수, 체인·계약·SDK 버전과 결제 토큰을 한 요청으로 고정합니다. 같은 파일이어도 이 문맥이 다르면 같은 서비스 실행이 아닙니다.",
+      "파일 바이트, 기대한 Piece CID, 제공자 수, 체인·계약·SDK 버전과 결제 토큰을 한 요청으로 고정한다. 같은 파일이어도 이 문맥이 다르면 같은 서비스 실행이 아니다.",
     bytes: "Alice의 원본 1 GiB",
     chain: "dataset 없음",
     proof: "아직 없음",
@@ -27,9 +27,9 @@ const SCENES = [
     result: "업로드 전",
   },
   {
-    title: "SDK가 첫 제공자에게 바이트를 보내 Piece CID를 확인합니다",
+    title: "SDK가 첫 제공자에게 바이트를 보내 Piece CID를 확인한다",
     detail:
-      "store 성공은 제공자가 바이트를 받았다는 오프체인 사실입니다. 아직 dataset에 piece가 올라가지 않았으므로 이 시점의 데이터를 온체인 보관 완료라고 부르면 안 됩니다.",
+      "store 성공은 제공자가 바이트를 받았다는 오프체인 사실이다. 아직 dataset에 piece가 올라가지 않았으므로 이 시점의 데이터를 온체인 보관 완료라고 부르면 안 된다.",
     bytes: "주 제공자에 저장",
     chain: "여전히 미등록",
     proof: "challenge 대상 아님",
@@ -37,9 +37,9 @@ const SCENES = [
     result: "store receipt",
   },
   {
-    title: "두 번째 제공자가 첫 제공자에게서 같은 Piece CID를 가져옵니다",
+    title: "두 번째 제공자가 첫 제공자에게서 같은 Piece CID를 가져온다",
     detail:
-      "Synapse SDK v2는 기본적으로 주 제공자 한 곳에 올린 뒤 보조 제공자가 provider-to-provider로 가져가게 합니다. 일부 복제만 성공하면 complete=false로 남겨야 합니다.",
+      "Synapse SDK v2는 기본적으로 주 제공자 한 곳에 올린 뒤 보조 제공자가 provider-to-provider로 가져가게 한다. 일부 복제만 성공하면 complete=false로 남겨야 한다.",
     bytes: "주·보조 제공자 사본",
     chain: "각 context는 아직 미등록",
     proof: "각 제공자별 준비",
@@ -47,9 +47,9 @@ const SCENES = [
     result: "pull 결과",
   },
   {
-    title: "SDK가 성공한 제공자별 dataset에 piece를 commit합니다",
+    title: "SDK가 성공한 제공자별 dataset에 piece를 commit한다",
     detail:
-      "commit은 저장된 바이트를 payer·provider·dataset·payment rail과 연결합니다. store 뒤 commit이 모두 실패하면 데이터는 제공자에 있지만 체인에는 없는 별도 실패 상태입니다.",
+      "commit은 저장된 바이트를 payer·provider·dataset·payment rail과 연결한다. store 뒤 commit이 모두 실패하면 데이터는 제공자에 있지만 체인에는 없는, 별도의 실패 상태다.",
     bytes: "Piece CID 유지",
     chain: "piece·dataset·rail 결속",
     proof: "아직 첫 period 전",
@@ -57,9 +57,9 @@ const SCENES = [
     result: "on-chain commit",
   },
   {
-    title: "첫 nextProvingPeriod가 평생 사용할 period 기준점을 만듭니다",
+    title: "첫 nextProvingPeriod가 계속 쓸 period 기준점을 만든다",
     detail:
-      "piece 추가는 rate와 필요한 lockup을 먼저 갱신하지만, 첫 활성화 경계 이전 epoch는 streaming 지급 대상이 아닙니다. ‘요금을 예약했다’와 ‘지급받을 기간이 생겼다’를 구별합니다.",
+      "piece 추가는 rate와 필요한 lockup을 먼저 갱신하지만, 첫 활성화 경계 이전 epoch는 streaming 지급 대상이 아니다. ‘요금을 예약했다’와 ‘지급받을 기간이 생겼다’를 구별해야 한다.",
     bytes: "등록된 dataset 유지",
     chain: "activation epoch A",
     proof: "첫 deadline 예약",
@@ -68,9 +68,9 @@ const SCENES = [
   },
   {
     title:
-      "Filecoin Pay가 Warm Storage에 proven epoch 수를 물어 정산액을 줄입니다",
+      "Filecoin Pay가 Warm Storage에 proven epoch 수를 물어 정산액을 줄인다",
     detail:
-      "proven period는 금액에 기여하고, deadline이 지난 faulted period는 0원으로 cursor만 전진합니다. 아직 열린 마지막 period는 실패가 아니므로 그 앞에서 정산을 멈춥니다.",
+      "proven period는 금액에 기여하고, deadline이 지난 faulted period에서는 0원인 채 cursor만 전진한다. 아직 열린 마지막 period는 실패가 아니므로 그 앞에서 정산을 멈춘다.",
     bytes: "proof가 가리키는 사본",
     chain: "(settledUpTo, target]",
     proof: "proven·faulted·open",
@@ -79,9 +79,9 @@ const SCENES = [
   },
   {
     title:
-      "복제 commit과 정산이 맞아도 실제 retrieval을 따로 시험한 뒤 완료로 표시합니다",
+      "복제 commit과 정산이 맞아도 실제 retrieval을 따로 시험한 뒤 완료로 표시한다",
     detail:
-      "SDK의 complete는 요청한 사본 commit 결과를 말합니다. 장기 운영 완료는 같은 Piece CID의 retrieval, canonical chain state, proof·rail reconciliation과 복구 책임까지 별도 gate로 확인해야 합니다.",
+      "SDK의 complete는 요청한 사본의 commit 결과를 말한다. 장기 운영 완료는 같은 Piece CID의 retrieval, canonical chain state, proof·rail reconciliation과 복구 책임까지 별도 gate로 확인해야 한다.",
     bytes: "retrieval bytes 재해시",
     chain: "canonical dataset 확인",
     proof: "요구 period 판정 확인",
@@ -92,7 +92,7 @@ const SCENES = [
 
 const NOTES = SCENES.map(
   (scene, index) =>
-    `${LABELS[index]}. ${scene.title} ${scene.detail} 현재 결과는 ${scene.result}입니다.`,
+    `${LABELS[index]}. ${scene.title} ${scene.detail} 현재 결과: ${scene.result}.`,
 );
 
 export function OnchainCloudFlowViz() {
@@ -102,9 +102,9 @@ export function OnchainCloudFlowViz() {
   return (
     <VizFrame
       eyebrow="Alice의 1 GiB 파일 1건 · 제공자 2곳 · 한 settlement 경로"
-      title="파일을 받은 사실, 체인에 묶인 사실, 증명한 기간과 지급액은 서로 다른 완료 상태입니다"
-      description="한 요청을 store, 복제, commit, proving 활성화, proof-gated settlement와 retrieval 확인까지 따라갑니다."
-      note="1 GiB와 제공자 두 곳은 설명용 fixture입니다. 실제 기본 복제 수·가격·period·lockup은 사용 중인 SDK와 배포 계약에서 읽습니다."
+      title="파일을 받은 사실, 체인에 묶인 사실, 증명한 기간과 지급액은 서로 다른 완료 상태다"
+      description="한 요청을 store, 복제, commit, proving 활성화, proof-gated settlement와 retrieval 확인까지 따라간다."
+      note="1 GiB와 제공자 두 곳은 설명용 fixture다. 실제 기본 복제 수·가격·period·lockup은 사용 중인 SDK와 배포 계약에서 읽는다."
       documentFlow
       canvasClassName="p-3 sm:p-6"
     >
@@ -157,7 +157,7 @@ export function OnchainCloudFlowViz() {
                   {scene.result}
                 </p>
                 <p className="mt-4 break-keep text-[9px] leading-5 text-muted-foreground">
-                  앞 단계의 성공을 다음 단계의 성공으로 바꾸어 읽지 않습니다.
+                  앞 단계의 성공을 다음 단계의 성공으로 바꿔 읽지 않는다.
                 </p>
               </div>
             </div>
@@ -233,8 +233,8 @@ export function PeriodStateViz() {
   return (
     <VizFrame
       eyebrow="한 proving period를 읽는 세 가지 경우"
-      title="0원을 내는 fault와 아직 계산할 수 없는 open은 같은 상태가 아닙니다"
-      description="정산액과 정산 위치를 따로 보면 세 상태의 차이가 선명해집니다."
+      title="0원을 내는 fault와 아직 계산할 수 없는 open은 같은 상태가 아니다"
+      description="정산액과 정산 위치를 따로 보면 세 상태의 차이가 선명해진다."
       documentFlow
       canvasClassName="p-3 sm:p-5"
     >
@@ -272,8 +272,8 @@ export function PaymentRailViz() {
   return (
     <VizFrame
       eyebrow="payer account · rail · validator"
-      title="Payment rail은 자동이체 한 건이 아니라 지급 한도와 진행 위치를 가진 장부입니다"
-      description="잔액 하나만 보지 않고 권한, rate, reserve와 cursor를 함께 확인합니다."
+      title="Payment rail은 자동이체 한 건이 아니라 지급 한도와 진행 위치를 가진 장부다"
+      description="잔액 하나만 보지 않고 권한, rate, reserve와 cursor를 함께 확인한다."
       documentFlow
       canvasClassName="p-3 sm:p-5"
     >

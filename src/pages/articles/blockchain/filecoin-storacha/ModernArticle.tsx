@@ -1,7 +1,9 @@
 import ContentBoundary from "@/components/articles/content-boundary";
 import { CitationBlock } from "@/components/ui/citation-block";
 import ExplainedFormula from "@/components/ui/explained-formula";
+import ShortExplainer from "@/components/viz/ShortExplainer";
 import { StorachaReceiptViz } from "./StorachaReceiptViz";
+import { BLOB_EFFECTS } from "./viz/sectionHeads.shorts";
 import UcanScopeViz from "./viz/UcanScopeViz";
 import ShardRangeViz from "./viz/ShardRangeViz";
 import FilecoinPipelineViz from "./viz/FilecoinPipelineViz";
@@ -24,27 +26,27 @@ export default function ModernStoracha() {
         <section id="overview" className="space-y-6">
           <header className="space-y-3">
             <p className="text-sm font-semibold text-primary">
-              한 파일을 Space에 올리고 root CID로 다시 찾는 receipt chain
+              파일 하나를 Space에 올리고 root CID로 다시 찾기까지의 영수증 사슬
             </p>
             <h2 className="break-keep text-3xl font-bold tracking-tight">
-              Storacha의 업로드 완료는 서로 연결된 여러 영수증으로 판단합니다
+              Storacha의 업로드 완료는 영수증 여러 장을 이어 보고 판단한다
             </h2>
           </header>
+          <StorachaReceiptViz />
           <p className="text-lg leading-8 text-foreground/90">
-            한 문장으로 말하면, Storacha는 파일을 받았다는 응답 하나만으로 저장
-            완료를 선언하지 않습니다. 누가 어느 Space에 올릴 수 있는지, 실제
-            bytes를 받았는지, root CID를 어느 shard에서 찾을 수 있는지와
-            Filecoin 단계가 어디까지 갔는지를 서로 다른 signed receipt로
-            연결합니다.
+            Storacha는 파일을 받았다는 응답 하나만으로 저장이 끝났다고 선언하지
+            않는다. 누가 어느 Space(파일을 담는 이름 공간)에 올릴 수 있는지, 실제
+            bytes를 받았는지, root CID(파일 전체를 가리키는 내용 식별자)를 어느
+            shard(파일을 나눈 조각 묶음)에서 찾을 수 있는지, Filecoin 단계가
+            어디까지 갔는지를 서로 다른 서명한 영수증으로 잇는다.
           </p>
           <p>
-            그러면 “PUT이 성공했는데 왜 또 확인해야 할까?”라는 질문이 생깁니다.
-            PUT은 바이트 전송만 답하기 때문입니다. 아래에서는 Alice의 파일 한
-            건을 따라가며 각 receipt가 답하는 질문과 답하지 못하는 질문을
-            구분합니다. 공식 specs도 문서별 maturity를 표시하며, 저장소 안의
-            어떤 spec도 <em>permanent</em> 상태가 아니라고 밝힙니다.
+            그렇다면 “PUT이 성공했는데 왜 또 확인해야 할까?” PUT은 바이트를
+            보냈는지만 답하기 때문이다. Alice의 파일 한 건을 따라가면서 각
+            영수증이 어떤 물음에 답하고 어떤 물음에는 답하지 못하는지 가른다.
+            공식 specs도 문서마다 성숙도(maturity)를 따로 표시하며, 저장소 안의
+            어떤 spec도 <em>permanent</em> 상태가 아니라고 밝힌다.
           </p>
-          <StorachaReceiptViz />
           <ContentBoundary article="filecoin-storacha" />
           <div id="paper-storacha-spec-status">
             <CitationBlock
@@ -54,26 +56,25 @@ export default function ModernStoracha() {
               href={README}
             >
               <p>
-                <strong>문제:</strong> 여러 Storacha protocols의 maturity와
-                interoperability 범위를 구분해야 합니다.
+                <strong>문제:</strong> 여러 Storacha protocol의 성숙도와 상호
+                운용 범위를 구분해야 한다.
               </p>
               <p>
-                <strong>핵심 기여:</strong> Pinned README는 각 specification을
-                stable, reliable, work in progress로 표시하고 permanence claim의
-                한계를 밝힙니다.
+                <strong>핵심 기여:</strong> 고정한 README는 각 specification을
+                stable, reliable, work in progress로 표시하고 permanence(영구성)
+                주장의 한계를 밝힌다.
               </p>
               <p>
                 <strong>중요 가정:</strong> commit 3b67918의 문서 상태와 실제
-                deployed service/API version을 별도로 확인합니다.
+                배포한 service/API version은 따로 확인한다.
               </p>
               <p>
                 <strong>근거 범위:</strong> Storacha protocol specification
-                repository의 maturity label snapshot에 한정합니다.
+                저장소의 maturity label 시점 기록에 한정한다.
               </p>
               <p>
-                <strong>일반화 금지:</strong> Stable label이 무중단 서비스, 영구
-                보존, Filecoin deal 완료 또는 모든 client compatibility를
-                보장하지 않습니다.
+                <strong>일반화 금지:</strong> Stable label은 무중단 서비스, 영구
+                보존, Filecoin deal 완료, 모든 client 호환성을 보장하지 않는다.
               </p>
             </CitationBlock>
           </div>
@@ -82,24 +83,26 @@ export default function ModernStoracha() {
         <section id="space-authorization" className="space-y-6">
           <header>
             <p className="text-sm font-semibold text-primary">
-              01 · Space capability receipt
+              01 · Space capability 영수증
             </p>
             <h2 className="mt-2 break-keep text-2xl font-bold">
-              파일보다 먼저 누가 어느 Space에서 무엇을 할 수 있는지 확인합니다
+              누가 어느 Space에서 무엇을 할 수 있는가
             </h2>
           </header>
-          <p>
-            Space는 서버가 붙인 폴더 번호가 아니라 로컬에서 만든 key pair의
-            DID로 식별하는 namespace입니다. UCAN 위임은 “누가 누구에게, 어느
-            resource에서, 어떤 일을, 어떤 조건으로 허용했는가”를 서명한 사슬로
-            나타냅니다.
-          </p>
           <UcanScopeViz />
           <p>
-            서비스는 invocation 서명, issuer와 audience, 만료 시점과 proof
-            chain을 확인합니다. 그 뒤 요청한 Space와 ability가 상위 위임 범위를
-            넘지 않는지 봅니다. 따라서 계정 로그인에 성공했어도 다른 Space의
-            <code> space/blob/add</code> 권한이 자동으로 생기지는 않습니다.
+            Space는 서버가 붙인 폴더 번호가 아니라 로컬에서 만든 key pair의
+            DID(분산 식별자)로 가리키는 이름 공간이다. UCAN 위임은 “누가
+            누구에게, 어느 resource(대상)에서, 어떤 일을, 어떤 조건으로
+            허락했는가”를 서명한 사슬로 적은 것이다. 그래서 파일을 보내기 전에
+            이 사슬부터 본다.
+          </p>
+          <p>
+            서비스는 invocation(작업 요청)의 서명, issuer(발행자)와
+            audience(받는 쪽), 만료 시점, proof chain(상위 위임을 거슬러 잇는
+            증빙)을 확인한 다음, 요청한 Space와 ability(작업 종류)가 상위 위임
+            범위를 넘지 않는지 따진다. 계정 로그인에 성공했더라도 다른 Space의
+            <code> space/blob/add</code> 권한이 저절로 생기지는 않는다.
           </p>
           <div className="not-prose">
             <CodeViewButton
@@ -110,11 +113,11 @@ export default function ModernStoracha() {
             />
           </div>
           <ExplainedFormula
-            question="하위 위임이 상위 위임보다 더 넓어지지 않았는지 어떻게 볼까?"
+            question="하위 위임이 상위 위임보다 넓어지지 않았는지 어떻게 볼까?"
             idea={
               <>
-                Resource와 ability 범위는 그대로이거나 좁아져야 하고, 상위
-                caveat를 어기면 안 됩니다.
+                Resource와 ability의 범위는 그대로이거나 좁아져야 하고, 상위
+                caveat(붙은 제한 조건)를 어기면 안 된다.
               </>
             }
             formula={String.raw`C_{child}\subseteq C_{parent},\qquad R_c\subseteq R_p,\qquad A_c\subseteq A_p`}
@@ -124,15 +127,15 @@ export default function ModernStoracha() {
                 expression: String.raw`C_{child}\subseteq C_{parent}`,
                 annotation: [
                   "child capability 전체가 parent proof",
-                  "chain이 실제 보유한 권한 안에 들어야",
-                  "합니다. caveat는 같거나 더 엄격",
+                  "chain이 실제로 가진 권한 안에 들어야",
+                  "한다. caveat는 같거나 더 엄격",
                 ],
               },
               {
                 expression: String.raw`R_c\subseteq R_p`,
                 annotation: [
                   "child가 접근할 Space DID·resource가",
-                  "parent가 허용한 범위를 넘지 않음",
+                  "parent가 허락한 범위를 넘지 않음",
                 ],
               },
               {
@@ -149,48 +152,48 @@ export default function ModernStoracha() {
                 symbol: "C_{child}",
                 name: "Child capability",
                 description:
-                  "다음 principal에게 위임하려는 resource·ability·caveats 집합입니다.",
+                  "다음 principal(권한을 받는 주체)에게 넘기려는 resource·ability·caveat 묶음이다.",
               },
               {
                 symbol: "C_{parent}",
                 name: "Parent capability",
                 description:
-                  "Delegator가 proof chain으로 실제 보유한 상위 권한입니다.",
+                  "Delegator(위임하는 쪽)가 proof chain으로 실제 가진 상위 권한이다.",
               },
               {
                 symbol: "R_c",
                 name: "Child resources",
                 description:
-                  "Child가 접근하도록 허용한 Space/resource 범위입니다.",
+                  "Child가 접근하도록 허락한 Space/resource 범위다.",
               },
               {
                 symbol: "R_p",
                 name: "Parent resources",
-                description: "Parent proof가 허용한 resource 범위입니다.",
+                description: "Parent proof가 허락한 resource 범위다.",
               },
               {
                 symbol: "A_c",
                 name: "Child abilities",
                 description:
-                  "Child invocation이 사용할 수 있는 operations입니다.",
+                  "Child invocation이 쓸 수 있는 작업이다.",
               },
               {
                 symbol: "A_p",
                 name: "Parent abilities",
-                description: "Parent가 위임할 수 있는 operations입니다.",
+                description: "Parent가 위임할 수 있는 작업이다.",
               },
               {
                 symbol: String.raw`\subseteq`,
                 name: "Attenuation relation",
                 description:
-                  "Child가 parent 범위를 넘지 않는다는 포함 관계입니다.",
+                  "Child가 parent 범위를 넘지 않는다는 포함 관계다. 범위를 좁히기만 하는 이 규칙을 attenuation이라 부른다.",
               },
             ]}
             assumptions={[
-              "각 capability의 signature, issuer–audience 연결, expiry와 revocation policy를 검증합니다.",
-              "본문 식은 개념 모델입니다. 실제 defaultDerives는 ability parser가 선택된 뒤 resource와 delegated caveat 값을 검사합니다.",
+              "각 capability의 서명, issuer–audience 연결, expiry(만료)와 revocation(폐기) policy를 검증한다.",
+              "위 식은 개념 모델이다. 실제 defaultDerives는 ability parser가 선택된 뒤 resource와 delegated caveat 값을 검사한다.",
             ]}
-            interpretation="Parent가 space/blob/add만 갖는데 child에게 admin ability를 넣으면 A_c⊄A_p이므로 invocation을 거절합니다."
+            interpretation="Parent가 space/blob/add만 가졌는데 child에 admin ability를 넣으면 A_c⊄A_p이므로 invocation을 거절한다."
           />
           <div id="paper-storacha-space">
             <CitationBlock
@@ -200,27 +203,25 @@ export default function ModernStoracha() {
               href={SPACE}
             >
               <p>
-                <strong>문제:</strong> User data namespace와 authority를 특정
-                service account에 종속시키지 않고 식별해야 합니다.
+                <strong>문제:</strong> 사용자 data의 이름 공간과 권한을 특정
+                service 계정에 묶지 않고 식별해야 한다.
               </p>
               <p>
-                <strong>핵심 기여:</strong> Pinned spec은 locally generated
-                Space DID, account association와 capability-based administration
-                boundary를 설명합니다.
+                <strong>핵심 기여:</strong> 고정한 spec은 로컬에서 만든 Space
+                DID, 계정 연결, capability 기반의 관리 경계를 설명한다.
               </p>
               <p>
-                <strong>중요 가정:</strong> Matching w3-ucan semantics, DID/key
-                custody, revocation checks와 service implementation을
-                사용합니다.
+                <strong>중요 가정:</strong> 짝이 맞는 w3-ucan 의미 규칙,
+                DID/key 보관, revocation 검사, service 구현을 쓴다.
               </p>
               <p>
-                <strong>근거 범위:</strong> w3-space protocol document
-                snapshot의 Space identity·authorization 역할에 한정합니다.
+                <strong>근거 범위:</strong> w3-space protocol 문서 판본의
+                Space 신원·권한 역할에 한정한다.
               </p>
               <p>
-                <strong>일반화 금지:</strong> Space DID 소유가 blob durability,
-                public retrieval, billing status 또는 Filecoin deal을 자동
-                보장하지 않습니다.
+                <strong>일반화 금지:</strong> Space DID를 가졌다고 blob
+                내구성, 공개 검색, 과금 상태, Filecoin deal이 저절로 보장되지
+                않는다.
               </p>
             </CitationBlock>
           </div>
@@ -229,25 +230,30 @@ export default function ModernStoracha() {
         <section id="blob-upload" className="space-y-6">
           <header>
             <p className="text-sm font-semibold text-primary">
-              02 · Blob effect chain receipt
+              02 · Blob effect chain 영수증
             </p>
             <h2 className="mt-2 break-keep text-2xl font-bold">
-              allocate → put → accept가 끝나야 blob 업로드가 완료됩니다
+              allocate → put → accept까지 가야 업로드 완료
             </h2>
           </header>
+          <ShortExplainer spec={BLOB_EFFECTS} />
           <p>
-            Client는 파일을 CAR shard로 만들고 각 blob의 digest와 크기를
-            계산합니다. <code>space/blob/add</code>는 세 effect를 시작합니다.
-            allocate는 저장 위치를 마련하고, put은 bytes를 보내며, accept는 받은
-            내용이 요청한 digest·크기와 맞는지 확인해 location commitment를
-            만듭니다.
+            Client는 파일을 CAR(내용 주소 block을 담는 묶음 파일) shard로 만들고
+            blob(shard 하나 분량의 바이트 덩어리)마다 digest(해시 요약값)와
+            크기를 계산한다.
           </p>
           <p>
-            앞 단계 receipt가 다음 task의 같은 blob을 가리켜야 전체 흐름이
-            이어집니다. Allocate와 put만 끝난 상태를 “언제든 검색 가능한 업로드
-            완료”라고 부르면 accept와 index가 빠집니다. 재시도할 때도 기존
-            task와 receipt를 먼저 조회해 이미 받은 blob을 새 업로드처럼 처리하지
-            않아야 합니다.
+            <code>space/blob/add</code>는 effect(이어서 실행할
+            작업) 세 개를 시작하는데, allocate는 저장 위치를 마련하고 put은
+            bytes를 보내며 accept는 받은 내용이 요청한 digest·크기와 맞는지 확인해
+            location commitment(어디서 내줄 수 있는지 적은 약속)를 만든다.
+          </p>
+          <p>
+            앞 단계의 영수증이 다음 task의 같은 blob을 가리켜야 흐름이
+            이어진다. allocate와 put만 끝난 상태를 “언제든 검색할 수 있는 업로드
+            완료”라고 부르면 accept와 index가 빠진다. 다시 시도할 때도 기존
+            task와 영수증부터 조회해서, 이미 받은 blob을 새 업로드처럼 처리하지
+            않아야 한다.
           </p>
           <div className="not-prose">
             <CodeViewButton
@@ -261,8 +267,8 @@ export default function ModernStoracha() {
             question="Blob upload 단계를 완료로 표시하는 최소 조건은 무엇일까?"
             idea={
               <>
-                Authorization과 세 effect receipt, byte digest 일치를 모두 AND로
-                묶습니다.
+                권한 확인, 세 effect의 영수증, byte digest 일치를 모두 AND로
+                묶는다.
               </>
             }
             formula={String.raw`U=Auth\land Alloc\land Put\land Accept\land(H(bytes)=d)`}
@@ -278,17 +284,17 @@ export default function ModernStoracha() {
               {
                 expression: String.raw`Alloc\land Put\land Accept`,
                 annotation: [
-                  "allocate→put→accept receipt가 전부",
+                  "allocate→put→accept 영수증이 전부",
                   "같은 task/digest를 가리켜야 1.",
-                  "alloc·put만 있고 accept 없으면 U=0",
+                  "alloc·put만 있고 accept가 없으면 U=0",
                 ],
               },
               {
                 expression: String.raw`H(bytes)=d`,
                 annotation: [
-                  "실제 받은 blob bytes의 hash가",
+                  "실제로 받은 blob bytes의 hash가",
                   "invocation이 고정한 d와 다르면",
-                  "accept receipt가 있어도 quarantine",
+                  "accept 영수증이 있어도 quarantine",
                 ],
               },
             ]}
@@ -296,49 +302,49 @@ export default function ModernStoracha() {
               {
                 symbol: "U",
                 name: "Upload-stage acceptance",
-                description: "Blob effect chain이 완료됐으면 1입니다.",
+                description: "Blob effect chain이 끝났으면 1이다.",
               },
               {
                 symbol: "Auth",
                 name: "Authorization",
                 description:
-                  "Space resource와 blob/add ability proof가 유효하면 1입니다.",
+                  "Space resource와 blob/add ability의 proof가 유효하면 1이다.",
               },
               {
                 symbol: "Alloc",
-                name: "Allocation receipt",
+                name: "Allocation 영수증",
                 description:
-                  "Expected space·digest·size에 capacity가 배정되면 1입니다.",
+                  "기대한 space·digest·size에 저장 용량이 배정되면 1이다.",
               },
               {
                 symbol: "Put",
-                name: "Transfer receipt",
+                name: "Transfer 영수증",
                 description:
-                  "Expected bytes 전송 operation이 완료되면 1입니다.",
+                  "기대한 bytes의 전송 작업이 끝나면 1이다.",
               },
               {
                 symbol: "Accept",
-                name: "Acceptance receipt",
+                name: "Acceptance 영수증",
                 description:
-                  "Service가 effect chain을 받아들여 signed receipt를 만들면 1입니다.",
+                  "Service가 effect chain을 받아들여 서명한 영수증을 만들면 1이다.",
               },
               {
                 symbol: "H(bytes)",
                 name: "Observed digest",
-                description: "실제 받은 blob bytes의 hash입니다.",
+                description: "실제로 받은 blob bytes의 hash다.",
               },
               {
                 symbol: "d",
                 name: "Expected digest",
                 description:
-                  "Invocation과 allocation이 고정한 blob digest입니다.",
+                  "Invocation과 allocation이 고정한 blob digest다.",
               },
             ]}
             assumptions={[
-              "모든 receipt link가 같은 Space, task, blob digest와 size를 가리킵니다.",
-              "U는 blob-stage 완료일 뿐 index advertisement·retrieval·Filecoin permanence는 별도입니다.",
+              "모든 영수증 연결이 같은 Space, task, blob digest와 size를 가리킨다.",
+              "U는 blob 단계의 완료일 뿐이고 index 광고, 검색, Filecoin 영구 보관은 별개다.",
             ]}
-            interpretation="Allocate와 put이 성공했어도 accept receipt가 없으면 U=0입니다. 반대로 accept receipt가 있어도 bytes digest가 다르면 즉시 quarantine합니다."
+            interpretation="allocate와 put이 성공했어도 accept 영수증이 없으면 U=0이다. 거꾸로 accept 영수증이 있어도 bytes digest가 다르면 바로 quarantine(격리)한다."
           />
           <div id="paper-storacha-blob">
             <CitationBlock
@@ -348,28 +354,26 @@ export default function ModernStoracha() {
               href={BLOB}
             >
               <p>
-                <strong>문제:</strong> Space authorization에서 large blob
-                allocation·transfer·acceptance를 effect receipts로 분리해야
-                합니다.
+                <strong>문제:</strong> Space 권한에서 출발해 큰 blob의
+                allocation·전송·acceptance를 effect 영수증으로 나눠야 한다.
               </p>
               <p>
-                <strong>핵심 기여:</strong> Pinned w3-blob spec은 space/blob/add
-                invocation과 allocate, put, accept effect chain 및 receipt
-                links를 정의합니다.
+                <strong>핵심 기여:</strong> 고정한 w3-blob spec은 space/blob/add
+                invocation과 allocate, put, accept effect chain, 영수증 연결을
+                정의한다.
               </p>
               <p>
-                <strong>중요 가정:</strong> Exact invocation/receipt schemas,
-                blob digest, service DID와 transport implementation을
-                고정합니다.
+                <strong>중요 가정:</strong> 정확한 invocation/receipt schema,
+                blob digest, service DID, transport 구현을 고정한다.
               </p>
               <p>
                 <strong>근거 범위:</strong> commit 3b67918의 blob protocol
-                workflow에 한정합니다.
+                workflow에 한정한다.
               </p>
               <p>
-                <strong>일반화 금지:</strong> Add·accept 성공이 advertisement,
-                public IPFS retrieval, permanent durability 또는 Filecoin deal
-                success를 뜻하지 않습니다.
+                <strong>일반화 금지:</strong> add·accept 성공은 advertisement(위치
+                광고), public IPFS 검색, 영구 내구성, Filecoin deal 성공을 뜻하지
+                않는다.
               </p>
             </CitationBlock>
           </div>
@@ -378,31 +382,31 @@ export default function ModernStoracha() {
         <section id="index-retrieval" className="space-y-6">
           <header>
             <p className="text-sm font-semibold text-primary">
-              03 · Sharded DAG index artifact
+              03 · Sharded DAG index 산출물
             </p>
             <h2 className="mt-2 break-keep text-2xl font-bold">
-              Root CID만으로 여러 shard 안의 block 위치를 찾을 수는 없습니다
+              root CID만으로 block 위치를 찾을 수 있을까
             </h2>
           </header>
           <ShardRangeViz />
           <p>
-            큰 DAG가 여러 CAR shard로 나뉘면 root CID만으로는 원하는 block이
-            어느 shard의 몇 번째 byte에 있는지 알 수 없습니다. Sharded DAG
-            index는 root CID와 shard digest를 연결하고, 각 block digest에
-            offset과 length를 붙입니다.
+            큰 DAG(block이 링크로 이어진 구조)가 여러 CAR shard로 나뉘면 root
+            CID만 가지고는 원하는 block이 어느 shard의 몇 번째 byte에 있는지 알
+            수 없다. 그래서 Sharded DAG index가 root CID와 shard digest를 잇고,
+            block digest마다 offset(시작 위치)과 length(길이)를 붙인다.
           </p>
           <p>
             검색할 때는 index가 가리킨 byte range를 실제로 읽은 뒤 block CID를
-            다시 계산합니다. HTTP range 응답이 왔다는 사실과 올바른 block을
-            받았다는 사실은 다릅니다. 요청 권한 receipt와 실제 bytes 전달
-            receipt도 따로 기록해야 합니다.
+            다시 계산한다. HTTP range 응답이 왔다는 것과 올바른 block을 받았다는
+            것은 다른 사실이기 때문이다. 요청 권한을 적은 영수증과 실제 bytes를
+            전달한 영수증도 따로 남겨야 한다.
           </p>
           <ExplainedFormula
             question="Index entry가 가리킨 byte range를 어떻게 검증할까?"
             idea={
               <>
-                Shard의 half-open range를 읽어 expected block CID와 다시
-                대조합니다.
+                Shard의 half-open range(시작은 넣고 끝은 빼는 구간)를 읽어
+                기대한 block CID와 다시 대조한다.
               </>
             }
             formula={String.raw`b=S_j[o:o+\ell),\qquad verify\iff CID(b)=c`}
@@ -412,7 +416,7 @@ export default function ModernStoracha() {
                 expression: String.raw`S_j[o:o+\ell)`,
                 annotation: [
                   "index가 가리킨 shard j에서 offset o부터",
-                  "ℓ bytes를 읽습니다.",
+                  "ℓ bytes를 읽는다.",
                   "o=1000, ℓ=256이면 [1000,1256)",
                 ],
               },
@@ -430,41 +434,41 @@ export default function ModernStoracha() {
                 symbol: "S_j",
                 name: "Shard blob",
                 description:
-                  "Index가 선택한 j번째 immutable CAR/blob bytes입니다.",
+                  "Index가 고른 j번째 immutable(바뀌지 않는) CAR/blob bytes다.",
               },
               {
                 symbol: "o",
                 name: "Offset",
-                description: "Block이 시작하는 shard 내부 byte 위치입니다.",
+                description: "Block이 시작하는 shard 안의 byte 위치다.",
               },
               {
                 symbol: String.raw`\ell`,
                 name: "Length",
-                description: "읽을 block byte 수입니다.",
+                description: "읽을 block의 byte 수다.",
               },
               {
                 symbol: "b",
                 name: "Retrieved block",
-                description: "Half-open interval에서 실제 읽은 bytes입니다.",
+                description: "Half-open 구간에서 실제로 읽은 bytes다.",
               },
               {
                 symbol: "CID",
                 name: "Content-ID function",
                 description:
-                  "Codec·multihash profile로 bytes의 content identifier를 계산합니다.",
+                  "Codec·multihash profile에 따라 bytes의 content identifier를 계산한다.",
               },
               {
                 symbol: "c",
                 name: "Expected block CID",
                 description:
-                  "DAG link와 index query가 요구한 identifier입니다.",
+                  "DAG link와 index query가 요구한 식별자다.",
               },
             ]}
             assumptions={[
-              "Offset과 length는 non-negative이고 shard size 안에 있으며 index schema를 canonical decode합니다.",
-              "Range response가 성공해도 CID(b)=c가 아니면 content receipt로 인정하지 않습니다.",
+              "offset과 length는 음수가 아니고 shard 크기 안에 있으며, index schema는 정해진 형식의 decode(한 가지 형식으로만 해석)한다.",
+              "range 응답이 성공해도 CID(b)=c가 아니면 내용 영수증으로 인정하지 않는다.",
             ]}
-            interpretation="Offset 1000, length 256이면 bytes [1000,1256)를 읽습니다. HTTP 206만 성공하고 hash가 다르면 verify는 false입니다."
+            interpretation="offset 1000, length 256이면 bytes [1000,1256)를 읽는다. HTTP 206만 성공하고 hash가 다르면 verify는 false다."
           />
           <div id="paper-storacha-index">
             <CitationBlock
@@ -474,26 +478,25 @@ export default function ModernStoracha() {
               href={INDEX}
             >
               <p>
-                <strong>문제:</strong> Large DAG를 여러 blobs로 나눈 뒤 block
-                CID를 containing shard와 byte location에 연결해야 합니다.
+                <strong>문제:</strong> 큰 DAG를 여러 blob으로 나눈 뒤 block CID를
+                그 block이 든 shard와 byte 위치에 연결해야 한다.
               </p>
               <p>
-                <strong>핵심 기여:</strong> Pinned spec은 index artifact와
-                root/shard/block location mapping의 interoperability boundary를
-                정의합니다.
+                <strong>핵심 기여:</strong> 고정한 spec은 index 산출물과
+                root/shard/block 위치 mapping의 상호 운용 경계를 정의한다.
               </p>
               <p>
-                <strong>중요 가정:</strong> Exact index version, CAR/shard
-                encoding과 all referenced blob digests를 고정합니다.
+                <strong>중요 가정:</strong> 정확한 index version, CAR/shard
+                encoding, 참조한 모든 blob digest를 고정한다.
               </p>
               <p>
-                <strong>근거 범위:</strong> w3-index document snapshot의
-                indexing data model에 한정합니다.
+                <strong>근거 범위:</strong> w3-index 문서 판본의 indexing
+                data model에 한정한다.
               </p>
               <p>
-                <strong>일반화 금지:</strong> Index 존재가 shard availability,
-                gateway authorization, low latency 또는 delivered bytes
-                integrity를 혼자 보장하지 않습니다.
+                <strong>일반화 금지:</strong> Index가 있다는 것만으로는 shard
+                가용성, gateway 권한, 낮은 지연, 전달한 bytes의 무결성이 보장되지
+                않는다.
               </p>
             </CitationBlock>
           </div>
@@ -502,34 +505,37 @@ export default function ModernStoracha() {
         <section id="release-gate" className="space-y-6">
           <header>
             <p className="text-sm font-semibold text-primary">
-              04 · Filecoin and service release gate
+              04 · Filecoin and service 출시 전 검사
             </p>
             <h2 className="mt-2 break-keep text-2xl font-bold">
-              업로드 성공과 Filecoin deal 진행 상태는 같은 완료가 아닙니다
+              업로드 성공과 Filecoin deal은 다른 완료
             </h2>
           </header>
           <FilecoinPipelineViz />
           <p>
-            w3-filecoin 흐름에서 Storefront는 piece를 받고, Aggregator는 작은
-            piece들을 큰 aggregate로 묶으며, Dealer는 storage provider와 deal을
-            추진합니다. Deal Tracker는 chain 상태를 조회합니다. 이 과정은
-            <code>filecoin/offer</code> 뒤에 비동기로 이어지므로 최초 offer
-            receipt를 deal 완료나 영구 보관 약속으로 읽으면 안 됩니다.
+            w3-filecoin 흐름에서 Storefront는 piece(Filecoin에 넘기는 자료
+            단위)를 받고, Aggregator는 작은 piece들을 큰 aggregate(묶음)로
+            합치며, Dealer는 storage provider(저장 사업자)와 deal(저장 계약)을
+            추진한다.
           </p>
           <p>
-            운영 검증에서는 만료·폐기된 UCAN, 과도한 ability, 잘못된
-            digest·크기, 끊어진 effect link와 잘못된 index range를 각각
-            실패시킵니다. Shard 검색 실패와 offer·aggregation·deal tracking
-            실패도 따로 기록합니다. 후보 버전이 실패하면 이전 schema와
-            allowlist로 되돌리고, 이미 accept된 blob은 content digest로 식별해
-            재사용합니다.
+            Deal Tracker는 chain 상태를 조회한다. 이 과정은
+            <code>filecoin/offer</code> 뒤에 비동기로 이어지므로, 처음 받은 offer
+            영수증을 deal 완료나 영구 보관 약속으로 읽으면 안 된다.
+          </p>
+          <p>
+            운영 검증에서는 만료·폐기된 UCAN, 지나친 ability, 잘못된 digest·크기,
+            끊어진 effect 연결, 잘못된 index range를 하나씩 넣어 각각 실패하는지
+            본다. Shard 검색 실패와 offer·aggregation·deal tracking 실패도 따로
+            기록한다. 후보 버전이 실패하면 이전 schema와 allowlist(허용 목록)로
+            되돌리고, 이미 accept된 blob은 content digest로 식별해 다시 쓴다.
           </p>
           <ExplainedFormula
-            question="사용자에게 저장·검색 준비 완료를 표시하려면 무엇이 모두 필요한가?"
+            question="사용자에게 저장·검색 준비가 끝났다고 보이려면 무엇이 모두 있어야 할까?"
             idea={
               <>
-                Capability, blob, index, retrieval sample과 선택한 Filecoin
-                policy receipt를 독립적으로 확인합니다.
+                Capability, blob, index, 검색 표본, 선택한 Filecoin policy의
+                영수증을 하나씩 따로 확인한다.
               </>
             }
             formula={String.raw`A=C_{ok}\land U_{ok}\land I_{ok}\land R_{ok}\land F_{policy}`}
@@ -538,7 +544,7 @@ export default function ModernStoracha() {
               {
                 expression: String.raw`C_{ok}\land U_{ok}`,
                 annotation: [
-                  "현재 Space delegation이 유효하고",
+                  "지금의 Space 위임이 유효하고",
                   "allocate·put·accept·digest까지",
                   "blob 단계가 끝났는지",
                 ],
@@ -548,7 +554,7 @@ export default function ModernStoracha() {
                 annotation: [
                   "root→shard→range index 검증과",
                   "표본 block을 실제로 가져와 CID 검증.",
-                  "upload·index 성공해도 R_ok=0이면 A=0",
+                  "upload·index가 성공해도 R_ok=0이면 A=0",
                 ],
               },
               {
@@ -556,7 +562,7 @@ export default function ModernStoracha() {
                 annotation: [
                   "상품이 요구한 offer·aggregate·deal",
                   "tracking 단계. deal 없는 상품은",
-                  "다른 policy를 명시해야 함",
+                  "다른 policy를 적어야 함",
                 ],
               },
             ]}
@@ -565,42 +571,42 @@ export default function ModernStoracha() {
                 symbol: "A",
                 name: "Service release",
                 description:
-                  "선택한 service policy 기준으로 준비 완료면 1입니다.",
+                  "선택한 service policy 기준으로 준비가 끝났으면 1이다.",
               },
               {
                 symbol: "C_{ok}",
-                name: "Capability receipt",
+                name: "Capability 영수증",
                 description:
-                  "Current Space delegation과 invocation이 유효하면 1입니다.",
+                  "지금의 Space 위임과 invocation이 유효하면 1이다.",
               },
               {
                 symbol: "U_{ok}",
-                name: "Blob receipt",
+                name: "Blob 영수증",
                 description:
-                  "Allocation·put·accept와 digest가 완전하면 1입니다.",
+                  "allocation·put·accept와 digest가 빠짐없으면 1이다.",
               },
               {
                 symbol: "I_{ok}",
-                name: "Index receipt",
-                description: "Root→shard→range mappings가 검증되면 1입니다.",
+                name: "Index 영수증",
+                description: "root→shard→range mapping이 검증되면 1이다.",
               },
               {
                 symbol: "R_{ok}",
-                name: "Retrieval receipt",
-                description: "표본 block bytes를 가져와 CID 검증하면 1입니다.",
+                name: "Retrieval 영수증",
+                description: "표본 block bytes를 가져와 CID 검증까지 하면 1이다.",
               },
               {
                 symbol: "F_{policy}",
-                name: "Filecoin policy receipt",
+                name: "Filecoin policy 영수증",
                 description:
-                  "상품이 요구한 offer·aggregate·deal/tracking stage가 충족되면 1입니다.",
+                  "상품이 요구한 offer·aggregate·deal/tracking 단계가 채워지면 1이다.",
               },
             ]}
             assumptions={[
-              "상품별 policy가 요구하는 Filecoin stage와 confidence를 명시하고 receipt version을 pin합니다.",
-              "마케팅의 영구성 표현 대신 관찰 가능한 현재 receipts와 retry/repair 책임을 기록합니다.",
+              "상품별 policy가 요구하는 Filecoin 단계와 confidence(확정 정도)를 적고 영수증 version을 고정한다.",
+              "영구성을 내세우는 홍보 문구 대신, 지금 관찰할 수 있는 영수증과 재시도·복구 책임을 기록한다.",
             ]}
-            interpretation="Upload와 index가 성공해도 retrieval sample이 실패하면 A=0입니다. Filecoin deal을 선택하지 않은 상품이라면 Fpolicy 정의 자체를 다른 policy로 명시해야 합니다."
+            interpretation="upload와 index가 성공해도 검색 표본이 실패하면 A=0이다. Filecoin deal을 고르지 않은 상품이라면 Fpolicy의 정의를 다른 policy로 분명히 적어야 한다."
           />
           <div id="paper-storacha-filecoin">
             <CitationBlock
@@ -610,35 +616,33 @@ export default function ModernStoracha() {
               href={FILECOIN}
             >
               <p>
-                <strong>문제:</strong> Uploaded content pieces를 aggregate하고
-                Filecoin deal workflow·status tracking으로 전달해야 합니다.
+                <strong>문제:</strong> 올린 content piece를 묶어 Filecoin deal
+                workflow와 상태 추적으로 넘겨야 한다.
               </p>
               <p>
-                <strong>핵심 기여:</strong> Pinned spec은 Storefront,
-                Aggregator, Dealer, Deal Tracker와 filecoin/offer receipt
-                chain의 protocol roles를 설명합니다.
+                <strong>핵심 기여:</strong> 고정한 spec은 Storefront, Aggregator,
+                Dealer, Deal Tracker와 filecoin/offer 영수증 chain의 protocol
+                역할을 설명한다.
               </p>
               <p>
-                <strong>중요 가정:</strong> Spec maturity status, exact
-                UCAN/receipt schemas, piece encoding과 deployed service
-                versions을 함께 확인합니다.
+                <strong>중요 가정:</strong> spec 성숙도, 정확한 UCAN/receipt
+                schema, piece encoding, 배포한 service version을 함께 확인한다.
               </p>
               <p>
                 <strong>근거 범위:</strong> commit 3b67918의 Storacha–Filecoin
-                protocol design snapshot에 한정합니다.
+                protocol 설계 판본에 한정한다.
               </p>
               <p>
-                <strong>일반화 금지:</strong> Offer·aggregate receipt가 on-chain
-                deal inclusion, PoRep·PoSt success, permanent storage 또는
-                retrieval SLA를 보장하지 않습니다.
+                <strong>일반화 금지:</strong> offer·aggregate 영수증은 on-chain
+                deal 포함, PoRep·PoSt 성공, 영구 저장, 검색 SLA를 보장하지 않는다.
               </p>
             </CitationBlock>
           </div>
           <aside className="rounded-lg border border-border bg-muted/20 p-5 text-sm leading-6 text-muted-foreground">
             <strong className="text-foreground">Article-only 10/10:</strong>{" "}
             Space/UCAN attenuation, blob effect chain, DAG index/range 검증,
-            retrieval receipt, Filecoin 비동기 단계, maturity와 rollback을 이
-            글만으로 설명할 수 있습니다.
+            retrieval 영수증, Filecoin 비동기 단계, 성숙도와 rollback을 이 글
+            하나로 설명할 수 있다.
           </aside>
         </section>
       </article>

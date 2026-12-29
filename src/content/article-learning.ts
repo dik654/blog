@@ -168076,26 +168076,26 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/filecoin-storacha": {
     entryLevel: true,
     entryNote:
-      "CID·UCAN·CAR를 안다고 가정하지 않고 한 파일 upload의 capability와 effect receipts부터 시작합니다.",
+      "CID·UCAN·CAR를 안다고 가정하지 않고, 파일 하나를 올릴 때의 capability와 effect receipt부터 시작한다.",
     coreIdea:
-      "Storacha는 Space capability, blob allocate/put/accept, sharded DAG index와 선택적 Filecoin pipeline을 서로 다른 receipts로 연결하며 maturity와 permanence 주장을 분리합니다.",
+      "Storacha는 Space capability, blob allocate/put/accept, sharded DAG index, 선택해서 쓰는 Filecoin pipeline을 서로 다른 receipt로 잇고, 성숙도와 permanence(영구성) 주장은 따로 다룬다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "storacha-space-capability-receipt",
-        role: "Space resource와 attenuated UCAN authority를 검증합니다.",
+        role: "Space resource와 좁혀서 위임한(attenuated) UCAN 권한을 검증한다.",
       },
       {
         id: "storacha-blob-effect-chain-receipt",
-        role: "Blob authorization과 allocate·put·accept receipts를 잇습니다.",
+        role: "Blob 권한 확인과 allocate·put·accept receipt를 잇는다.",
       },
       {
         id: "storacha-sharded-dag-index-artifact",
-        role: "Root CID를 shard·offset locations에 연결합니다.",
+        role: "Root CID를 shard·offset 위치에 연결한다.",
       },
       {
         id: "storacha-filecoin-deal-release-gate",
-        role: "Retrieval과 Filecoin policy receipts 뒤 service를 채택합니다.",
+        role: "검색과 Filecoin policy receipt를 확인한 뒤 service를 채택한다.",
       },
     ],
     conceptExplanations: [
@@ -168103,62 +168103,62 @@ export const ARTICLE_LEARNING: Readonly<
         id: "storacha-space-capability-receipt",
         sectionId: "space-authorization",
         intuition:
-          "누가 어느 데이터 공간에서 어떤 작업만 할 수 있는지 적힌 서명된 위임장입니다.",
+          "누가 어느 데이터 공간에서 어떤 작업만 할 수 있는지 적고 서명한 위임장이다.",
         workedExample:
-          "Parent의 space/blob/add ability를 같은 Space와 더 짧은 expiry로 child에게 위임합니다.",
+          "Parent의 space/blob/add ability를 같은 Space와 더 짧은 expiry로 child에게 위임한다.",
         boundary:
-          "Login이나 Space DID 소유만으로 모든 ability와 storage durability가 생기지 않습니다.",
+          "로그인하거나 Space DID를 가졌다고 모든 ability와 저장 내구성이 생기지는 않는다.",
       },
       {
         id: "storacha-blob-effect-chain-receipt",
         sectionId: "blob-upload",
         intuition:
-          "자리 배정, bytes 전달, service 수락의 영수증을 하나의 digest로 잇는 과정입니다.",
+          "자리 배정, bytes 전달, service 수락의 영수증을 digest 하나로 잇는 과정이다.",
         workedExample:
-          "Blob digest d와 size를 allocate, put, accept receipts에서 모두 대조합니다.",
+          "Blob digest d와 size를 allocate, put, accept receipt 모두에서 대조한다.",
         boundary:
-          "space/blob/add receipt만으로 advertisement·retrieval·Filecoin deal 완료가 아닙니다.",
+          "space/blob/add receipt만으로는 advertisement·검색·Filecoin deal이 끝난 것이 아니다.",
       },
       {
         id: "storacha-sharded-dag-index-artifact",
         sectionId: "index-retrieval",
         intuition:
-          "큰 DAG에서 원하는 block이 어느 shard의 몇 번째 byte에 있는지 알려주는 색인입니다.",
+          "큰 DAG에서 원하는 block이 어느 shard의 몇 번째 byte에 있는지 알려 주는 색인이다.",
         workedExample:
-          "Block CID c를 shard j의 [1000,1256) range로 찾아 bytes CID를 다시 검증합니다.",
+          "Block CID c를 shard j의 [1000,1256) range에서 찾아 bytes의 CID를 다시 검증한다.",
         boundary:
-          "Index 존재가 referenced shard availability나 low latency를 보장하지 않습니다.",
+          "Index가 있다고 참조한 shard의 가용성이나 낮은 지연이 보장되지는 않는다.",
       },
       {
         id: "storacha-filecoin-deal-release-gate",
         sectionId: "release-gate",
         intuition:
-          "Upload·index·retrieval과 Filecoin offer/deal 상태를 각각 검표하는 최종 문입니다.",
+          "Upload·index·검색과 Filecoin offer/deal 상태를 각각 검표하는 마지막 문이다.",
         workedExample:
-          "Expired UCAN·wrong digest·corrupt offset·failed offer를 넣고 이전 schema로 rollback합니다.",
+          "만료된 UCAN·틀린 digest·손상된 offset·실패한 offer를 넣어 보고 이전 schema로 되돌린다(rollback).",
         boundary:
-          "Stable/reliable label이나 marketing의 permanence를 운영 SLA로 확대하지 않습니다.",
+          "Stable/reliable 표시나 홍보 문구의 permanence를 운영 SLA로 넓혀 읽지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "00 authority",
-        relation: "Space capability를 검증합니다.",
+        relation: "Space capability를 검증한다.",
         concepts: ["storacha-space-capability-receipt"],
       },
       {
         label: "01 blob",
-        relation: "Allocate·put·accept effects를 연결합니다.",
+        relation: "Allocate·put·accept effect를 연결한다.",
         concepts: ["storacha-blob-effect-chain-receipt"],
       },
       {
         label: "02 index",
-        relation: "Root와 shard ranges를 연결합니다.",
+        relation: "Root와 shard range를 연결한다.",
         concepts: ["storacha-sharded-dag-index-artifact"],
       },
       {
         label: "03 release",
-        relation: "Retrieval·Filecoin policy 뒤 채택합니다.",
+        relation: "검색·Filecoin policy를 확인한 뒤 채택한다.",
         concepts: ["storacha-filecoin-deal-release-gate"],
       },
     ],
@@ -168166,7 +168166,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Storacha Space와 account·service folder의 차이를 설명하세요.",
+          "Storacha Space는 계정이나 service 폴더와 어떻게 다른지 설명해 보자.",
         answerChecklist: [
           "Space DID",
           "locally created",
@@ -168179,7 +168179,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "UCAN child delegation이 parent 권한을 넘지 않는 조건을 설명하세요.",
+          "UCAN child 위임이 parent 권한을 넘지 않는 조건을 설명해 보자.",
         answerChecklist: [
           "resource",
           "ability",
@@ -168193,7 +168193,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Blob allocate·put·accept가 각각 무엇을 완료하는지 설명하세요.",
+          "Blob allocate·put·accept가 각각 무엇을 끝내는지 설명해 보자.",
         answerChecklist: [
           "capacity",
           "byte transfer",
@@ -168206,7 +168206,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "space/blob/add receipt만으로 public retrieval을 주장할 수 없는 이유를 설명하세요.",
+          "space/blob/add receipt만으로 public 검색이 된다고 말할 수 없는 이유를 설명해 보자.",
         answerChecklist: [
           "effect chain",
           "index",
@@ -168219,7 +168219,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Sharded DAG index의 root·shard·offset·length 관계를 설명하세요.",
+          "Sharded DAG index에서 root·shard·offset·length가 어떤 관계인지 설명해 보자.",
         answerChecklist: [
           "root CID",
           "shard digest",
@@ -168233,7 +168233,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Storacha Filecoin offer와 deal·proof·retrieval receipt를 구분하세요.",
+          "Storacha Filecoin offer와 deal·proof·retrieval receipt를 구분해 보자.",
         answerChecklist: [
           "offer",
           "aggregate/dealer",
@@ -168247,7 +168247,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "상위 UCAN보다 넓은 ability와 긴 expiry를 가진 위임을 거절하세요.",
+          "상위 UCAN보다 넓은 ability와 긴 expiry를 가진 위임을 거절해 보자.",
         answerChecklist: [
           "attenuation",
           "ability subset",
@@ -168261,7 +168261,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Put 성공 뒤 accept receipt가 사라진 retry를 idempotently 복구하세요.",
+          "Put은 성공했는데 accept receipt가 사라졌다면, 여러 번 해도 결과가 같게(idempotent) 재시도해 복구해 보자.",
         answerChecklist: [
           "task/digest key",
           "receipt lookup",
@@ -168274,7 +168274,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Index offset은 맞지만 returned bytes CID가 다른 반례를 처리하세요.",
+          "Index offset은 맞는데 돌려받은 bytes의 CID가 다른 반례를 처리해 보자.",
         answerChecklist: [
           "range read",
           "CID recompute",
@@ -168287,7 +168287,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Upload 성공·Filecoin offer 실패를 포함한 service rollback plan을 설계하세요.",
+          "Upload는 성공하고 Filecoin offer는 실패한 경우까지 담은 service rollback 계획을 세워 보자.",
         answerChecklist: [
           "preserve accepted blob",
           "policy incomplete",
@@ -168304,72 +168304,72 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Storacha protocol status · 3b67918",
         href: "https://github.com/storacha/specs/blob/3b6791869635735ddb1a54aed7450ad6ef687c06/Readme.md",
         problem:
-          "여러 protocol documents의 maturity와 permanence claim을 구분해야 합니다.",
+          "여러 protocol 문서의 성숙도와 permanence 주장을 구분해야 한다.",
         contribution:
-          "Stable·reliable·work-in-progress labels와 specification scope를 제공합니다.",
+          "Stable·reliable·work-in-progress 표시와 specification 범위를 제공한다.",
         assumptions:
-          "Pinned document status와 deployed service version을 별도로 확인합니다.",
+          "고정한 문서 상태와 배포한 service version은 따로 확인한다.",
         evidenceScope:
-          "Storacha specs repository의 maturity snapshot에 한정합니다.",
+          "Storacha specs 저장소의 성숙도 snapshot에 한정한다.",
         notClaim:
-          "Stable label이 무중단·영구 보존·deal 완료를 자동 보장하지 않습니다.",
+          "Stable 표시가 무중단·영구 보존·deal 완료를 저절로 보장하지 않는다.",
         sectionId: "paper-storacha-spec-status",
       },
       {
         title: "Storacha Space specification · 3b67918",
         href: "https://github.com/storacha/specs/blob/3b6791869635735ddb1a54aed7450ad6ef687c06/w3-space.md",
         problem:
-          "Data namespace와 authority를 특정 service account에서 분리해야 합니다.",
+          "Data 이름 공간과 권한을 특정 service 계정에서 떼어 놓아야 한다.",
         contribution:
-          "Locally generated Space DID와 capability administration boundary를 정의합니다.",
+          "로컬에서 만든 Space DID와 capability 관리 경계를 정의한다.",
         assumptions:
-          "Matching UCAN semantics, key custody와 revocation checks를 사용합니다.",
+          "짝이 맞는 UCAN 의미 규칙, key 보관, revocation 검사를 쓴다.",
         evidenceScope:
-          "Pinned Space identity·authorization document에 한정합니다.",
+          "고정한 Space 신원·권한 문서에 한정한다.",
         notClaim:
-          "Space 소유가 blob durability·retrieval·billing·deal을 보장하지 않습니다.",
+          "Space를 가졌다고 blob 내구성·검색·과금·deal이 보장되지 않는다.",
         sectionId: "paper-storacha-space",
       },
       {
         title: "Storacha Blob specification · 3b67918",
         href: "https://github.com/storacha/specs/blob/3b6791869635735ddb1a54aed7450ad6ef687c06/w3-blob.md",
         problem:
-          "Large blob allocation·transfer·acceptance를 effect receipts로 분리해야 합니다.",
+          "큰 blob의 allocation·전송·acceptance를 effect receipt로 나눠야 한다.",
         contribution:
-          "space/blob/add와 allocate·put·accept effect chain을 정의합니다.",
+          "space/blob/add와 allocate·put·accept effect chain을 정의한다.",
         assumptions:
-          "Exact receipt schema, digest, service DID와 transport를 고정합니다.",
-        evidenceScope: "Pinned blob protocol workflow에 한정합니다.",
+          "정확한 receipt schema, digest, service DID, transport를 고정한다.",
+        evidenceScope: "고정한 blob protocol workflow에 한정한다.",
         notClaim:
-          "Add 성공이 public retrieval·permanence·Filecoin deal을 뜻하지 않습니다.",
+          "Add 성공이 public 검색·영구 보존·Filecoin deal을 뜻하지 않는다.",
         sectionId: "paper-storacha-blob",
       },
       {
         title: "Storacha Sharded DAG Index · 3b67918",
         href: "https://github.com/storacha/specs/blob/3b6791869635735ddb1a54aed7450ad6ef687c06/w3-index.md",
         problem:
-          "Block CID를 containing shard와 byte location에 연결해야 합니다.",
+          "Block CID를 그 block이 든 shard와 byte 위치에 연결해야 한다.",
         contribution:
-          "Root/shard/block location mapping artifact를 정의합니다.",
+          "Root/shard/block 위치를 잇는 mapping artifact를 정의한다.",
         assumptions:
-          "Exact index version, CAR encoding과 referenced digests를 고정합니다.",
-        evidenceScope: "Pinned indexing data model snapshot에 한정합니다.",
+          "정확한 index version, CAR encoding, 참조한 digest를 고정한다.",
+        evidenceScope: "고정한 indexing data model snapshot에 한정한다.",
         notClaim:
-          "Index가 availability·authorization·low latency를 보장하지 않습니다.",
+          "Index가 가용성·권한·낮은 지연을 보장하지 않는다.",
         sectionId: "paper-storacha-index",
       },
       {
         title: "Storacha Filecoin pipeline · 3b67918",
         href: "https://github.com/storacha/specs/blob/3b6791869635735ddb1a54aed7450ad6ef687c06/w3-filecoin.md",
         problem:
-          "Uploaded pieces를 aggregation·deal workflow와 status receipts에 연결해야 합니다.",
+          "올린 piece를 aggregation·deal workflow와 상태 receipt에 연결해야 한다.",
         contribution:
-          "Storefront·Aggregator·Dealer·Tracker와 offer effects를 설명합니다.",
+          "Storefront·Aggregator·Dealer·Tracker와 offer effect를 설명한다.",
         assumptions:
-          "Spec maturity, schemas, piece encoding과 deployed versions을 확인합니다.",
-        evidenceScope: "Pinned Storacha–Filecoin protocol design에 한정합니다.",
+          "Spec 성숙도, schema, piece encoding, 배포 version을 확인한다.",
+        evidenceScope: "고정한 Storacha–Filecoin protocol 설계에 한정한다.",
         notClaim:
-          "Offer가 deal inclusion·proof success·permanence·retrieval SLA를 보장하지 않습니다.",
+          "Offer가 deal 포함·proof 성공·영구 보존·검색 SLA를 보장하지 않는다.",
         sectionId: "paper-storacha-filecoin",
       },
     ],
@@ -168663,26 +168663,26 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/filecoin-onchain-cloud": {
     entryLevel: true,
     entryNote:
-      "CID·PDP·payment rail을 안다고 가정하지 않고 piece upload 하나가 proof-gated settlement로 이어지는 책임 경계부터 시작합니다.",
+      "CID·PDP·payment rail을 몰라도 읽을 수 있도록, piece upload 하나가 proof-gated settlement로 이어지는 책임 경계부터 시작한다.",
     coreIdea:
-      "Filecoin Onchain Cloud는 off-chain upload, on-chain dataset identity, PDP period verdict와 Filecoin Pay rail을 같은 service generation receipts로 연결하되 각 단계의 보장을 구분합니다.",
+      "Filecoin Onchain Cloud는 off-chain upload, on-chain dataset identity, PDP period verdict와 Filecoin Pay rail을 같은 service generation receipts로 연결하되 각 단계의 보장은 구분한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "filecoin-cloud-dataset-service-artifact",
-        role: "Upload·dataset·provider·PDP·rail identities를 한 generation으로 고정합니다.",
+        role: "Upload·dataset·provider·PDP·rail identities를 한 generation으로 고정한다.",
       },
       {
         id: "filecoin-cloud-proof-gated-settlement-window",
-        role: "Proven·faulted·open periods와 rate segments의 정산 경계를 판정합니다.",
+        role: "Proven·faulted·open periods와 rate segments의 정산 경계를 판정한다.",
       },
       {
         id: "filecoin-cloud-payment-rail-lockup-envelope",
-        role: "Rail balance·allowance·rate·lockup·settlement cursor를 검증합니다.",
+        role: "Rail balance·allowance·rate·lockup·settlement cursor를 검증한다.",
       },
       {
         id: "filecoin-cloud-service-release-gate",
-        role: "Upload부터 retrieval·recovery까지 service 채택 조건을 평가합니다.",
+        role: "Upload부터 retrieval·recovery까지 service 채택 조건을 평가한다.",
       },
     ],
     conceptExplanations: [
@@ -168690,62 +168690,62 @@ export const ARTICLE_LEARNING: Readonly<
         id: "filecoin-cloud-dataset-service-artifact",
         sectionId: "dataset-service",
         intuition:
-          "Provider가 받은 bytes와 chain에 등록된 dataset·rail이 같은 주문인지 확인하는 송장입니다.",
+          "Provider가 받은 bytes와 chain에 등록된 dataset·rail이 같은 주문인지 확인하는 송장이다.",
         workedExample:
-          "Client, provider, dataset 42, two piece CIDs, PDP listener와 storage rail 9를 digest 하나로 묶습니다.",
+          "Client, provider, dataset 42, two piece CIDs, PDP listener와 storage rail 9를 digest 하나로 묶는다.",
         boundary:
-          "Provider store 성공이나 digest 일치만으로 chain commit·proof·payment·retrieval 성공이 아닙니다.",
+          "Provider store 성공이나 digest 일치만으로는 chain commit·proof·payment·retrieval 성공이 아니다.",
       },
       {
         id: "filecoin-cloud-proof-gated-settlement-window",
         sectionId: "proof-settlement",
         intuition:
-          "검사가 끝난 proven·faulted periods까지만 계산하고 아직 열린 시험지는 기다리는 정산 창입니다.",
+          "검사가 끝난 proven·faulted periods까지만 계산하고, 아직 열린 시험지는 기다리는 정산 창이다.",
         workedExample:
-          "Proven·faulted·open 세 periods에서 첫 구간만 지급하고 fault는 0으로 cursor를 전진시키되 open 앞에서 멈춥니다.",
+          "Proven·faulted·open 세 periods에서 첫 구간만 지급하고, fault는 0으로 cursor를 전진시키되 open 앞에서 멈춘다.",
         boundary:
-          "Submitted proof transaction이나 worker success를 canonical proven verdict로 대체하지 않습니다.",
+          "Submitted proof transaction이나 worker success로 canonical proven verdict를 대체하지 않는다.",
       },
       {
         id: "filecoin-cloud-payment-rail-lockup-envelope",
         sectionId: "payment-rail",
         intuition:
-          "얼마를 어떤 속도로 누구에게 줄지와 미리 묶어 둘 reserve를 적은 streaming-payment 장부입니다.",
+          "얼마를 어떤 속도로 누구에게 줄지와 미리 묶어 둘 reserve를 적은 streaming-payment 장부다.",
         workedExample:
-          "Rate r, lockup horizon L, fixed reserve를 합쳐 새 piece admission 전에 available funds와 비교합니다.",
+          "Rate r, lockup horizon L, fixed reserve를 합쳐 새 piece admission 전에 available funds와 비교한다.",
         boundary:
-          "Lockup은 provider durability·service quality·protocol solvency나 무조건 지급을 보장하지 않습니다.",
+          "Lockup은 provider durability·service quality·protocol solvency나 무조건 지급을 보장하지 않는다.",
       },
       {
         id: "filecoin-cloud-service-release-gate",
         sectionId: "release-gate",
         intuition:
-          "Upload receipt, chain state, proof, payment와 실제 retrieval을 각각 검사하는 최종 검표소입니다.",
+          "Upload receipt, chain state, proof, payment와 실제 retrieval을 각각 검사하는 최종 검표소다.",
         workedExample:
-          "Stored-but-not-committed, underfunded rail, proof reorg와 corrupt retrieval을 넣고 previous manifest로 rollback합니다.",
+          "Stored-but-not-committed, underfunded rail, proof reorg와 corrupt retrieval을 넣고 previous manifest로 rollback한다.",
         boundary:
-          "Contract event 하나나 marketing의 permanence 표현만으로 service acceptance를 승인하지 않습니다.",
+          "Contract event 하나나 marketing의 permanence 표현만으로 service acceptance를 승인하지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "00 identity",
-        relation: "Upload와 chain identities를 결속합니다.",
+        relation: "Upload와 chain identities를 결속한다.",
         concepts: ["filecoin-cloud-dataset-service-artifact"],
       },
       {
         label: "01 proof",
-        relation: "Period verdict와 rate segments를 정산 경계로 바꿉니다.",
+        relation: "Period verdict와 rate segments를 정산 경계로 바꾼다.",
         concepts: ["filecoin-cloud-proof-gated-settlement-window"],
       },
       {
         label: "02 payment",
-        relation: "Rail funds·lockup·cursor를 검증합니다.",
+        relation: "Rail funds·lockup·cursor를 검증한다.",
         concepts: ["filecoin-cloud-payment-rail-lockup-envelope"],
       },
       {
         label: "03 release",
-        relation: "Retrieval·recovery까지 확인하고 채택합니다.",
+        relation: "Retrieval·recovery까지 확인하고 채택한다.",
         concepts: ["filecoin-cloud-service-release-gate"],
       },
     ],
@@ -168753,7 +168753,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Upload receipt, dataset transaction, PDP와 payment rail의 책임을 구분하세요.",
+          "Upload receipt, dataset transaction, PDP와 payment rail은 각각 무엇을 책임지는가?",
         answerChecklist: [
           "off-chain bytes",
           "on-chain identity",
@@ -168766,7 +168766,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Dataset service artifact에 provider·piece·contract·rail fields를 모두 넣는 이유를 설명하세요.",
+          "Dataset service artifact에 provider·piece·contract·rail fields를 모두 넣는 이유는 무엇인가?",
         answerChecklist: [
           "client/provider",
           "ordered pieces",
@@ -168780,7 +168780,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Stored-but-not-committed 상태를 upload 성공과 분리해 표현하세요.",
+          "Stored-but-not-committed 상태를 upload 성공과 분리해 어떻게 표현할까?",
         answerChecklist: [
           "store receipt",
           "transaction receipt",
@@ -168793,7 +168793,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Proven·faulted·open period가 settlement cursor와 지급액에 미치는 영향을 설명하세요.",
+          "Proven·faulted·open period는 settlement cursor와 지급액에 어떤 영향을 줄까?",
         answerChecklist: [
           "proven pays",
           "fault zero",
@@ -168806,7 +168806,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Payment rail의 rate, lockup, settledUpTo와 available funds를 구분하세요.",
+          "Payment rail의 rate, lockup, settledUpTo와 available funds는 어떻게 다른가?",
         answerChecklist: [
           "per-epoch rate",
           "future reserve",
@@ -168819,7 +168819,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Service release에 proof와 payment 외 retrieval sample이 필요한 이유를 설명하세요.",
+          "Service release에 proof와 payment 외에 retrieval sample이 필요한 이유는 무엇인가?",
         answerChecklist: [
           "proof scope",
           "bytes delivery",
@@ -168832,7 +168832,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Primary upload 성공 뒤 on-chain addPieces가 실패한 idempotent recovery를 설계하세요.",
+          "Primary upload는 성공했는데 on-chain addPieces가 실패했다면, idempotent recovery를 어떻게 설계할까?",
         answerChecklist: [
           "preserve bytes",
           "dataset digest",
@@ -168849,7 +168849,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Proof submission 뒤 reorg가 난 period를 open·fault로 오판하지 않는 settlement 계획을 세우세요.",
+          "Proof submission 뒤 reorg가 난 period를 open·fault로 오판하지 않으려면 settlement 계획을 어떻게 세울까?",
         answerChecklist: [
           "canonical state",
           "confidence",
@@ -168863,7 +168863,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Piece rate 증가와 부족한 rail lockup·termination이 겹친 반례를 처리하세요.",
+          "Piece rate 증가와 부족한 rail lockup·termination이 겹친 반례는 어떻게 처리할까?",
         answerChecklist: [
           "rate segment",
           "required reserve",
@@ -168877,7 +168877,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "SDK·contract generation canary와 rollback plan을 설계하세요.",
+          "SDK·contract generation canary와 rollback plan은 어떻게 설계할까?",
         answerChecklist: [
           "pinned manifest",
           "negative fixtures",
@@ -168894,60 +168894,60 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Filecoin Services specification · a391c1c",
         href: "https://github.com/FilOzone/filecoin-services/blob/a391c1cd23c95ee8d8eadec462cdc35569ae486d/SPEC.md",
         problem:
-          "Dataset proving lifecycle과 storage payment를 하나의 service contract에서 연결해야 합니다.",
+          "Dataset proving lifecycle과 storage payment를 하나의 service contract에서 연결해야 한다.",
         contribution:
-          "PDP callbacks, period verdicts, proof-gated validation, rails와 teardown ordering을 설명합니다.",
+          "PDP callbacks, period verdicts, proof-gated validation, rails와 teardown ordering을 설명한다.",
         assumptions:
-          "Commit a391c1c의 contracts·addresses·price list와 PDP/Filecoin Pay revisions를 함께 고정합니다.",
+          "Commit a391c1c의 contracts·addresses·price list와 PDP/Filecoin Pay revisions를 함께 고정한다.",
         evidenceScope:
-          "Pinned Filecoin Services implementation specification snapshot의 service lifecycle 설계에만 적용합니다.",
+          "Pinned Filecoin Services implementation specification snapshot의 service lifecycle 설계에만 적용한다.",
         notClaim:
-          "예시 가격·기간이나 proof success가 retrieval·영구 보존·고정 SLA를 보장하지 않습니다.",
+          "예시 가격·기간이나 proof success가 retrieval·영구 보존·고정 SLA를 보장하지 않는다.",
         sectionId: "paper-filecoin-services-spec",
       },
       {
         title: "FilecoinWarmStorageService.sol · a391c1c",
         href: "https://github.com/FilOzone/filecoin-services/blob/a391c1cd23c95ee8d8eadec462cdc35569ae486d/service_contracts/src/FilecoinWarmStorageService.sol",
         problem:
-          "PDP dataset callbacks와 provider, rail·rate, fees와 termination을 state로 연결해야 합니다.",
+          "PDP dataset callbacks와 provider, rail·rate, fees와 termination을 state로 연결해야 한다.",
         contribution:
-          "Dataset/rail state, piece/proving/fault callbacks와 payment integration을 구현합니다.",
+          "Dataset/rail state, piece/proving/fault callbacks와 payment integration을 구현한다.",
         assumptions:
-          "Matching proxy implementation, registries, PDPVerifier, FilecoinPay와 storage layout을 사용합니다.",
+          "Matching proxy implementation, registries, PDPVerifier, FilecoinPay와 storage layout을 사용한다.",
         evidenceScope:
-          "Commit a391c1c Warm Storage contract의 event·state transition behavior에만 적용합니다.",
+          "Commit a391c1c Warm Storage contract의 event·state transition behavior에만 적용한다.",
         notClaim:
-          "Contract state가 off-chain bytes durability·retrieval latency나 arbitrary provider safety를 검증하지 않습니다.",
+          "Contract state가 off-chain bytes durability·retrieval latency나 arbitrary provider safety를 검증하지 않는다.",
         sectionId: "paper-filecoin-warm-contract",
       },
       {
         title: "Filecoin Pay specification · 04ded6a",
         href: "https://github.com/FilOzone/filecoin-pay/blob/04ded6af6c15c4b5d98545f393dc656004d4aede/SPEC.md",
         problem:
-          "Account funds와 rail rate·lockup·settlement·termination을 중복 인출 없이 관리해야 합니다.",
+          "Account funds와 rail rate·lockup·settlement·termination을 중복 인출 없이 관리해야 한다.",
         contribution:
-          "Accounts, operators, rails, validators, rate changes, lockup과 settlement cursor를 정의합니다.",
+          "Accounts, operators, rails, validators, rate changes, lockup과 settlement cursor를 정의한다.",
         assumptions:
-          "Commit 04ded6a contracts, token decimals, validator와 chain epoch semantics를 고정합니다.",
+          "Commit 04ded6a contracts, token decimals, validator와 chain epoch semantics를 고정한다.",
         evidenceScope:
-          "Pinned Filecoin Pay implementation specification의 payment accounting lifecycle에만 적용합니다.",
+          "Pinned Filecoin Pay implementation specification의 payment accounting lifecycle에만 적용한다.",
         notClaim:
-          "Rail lockup이 service quality·proof correctness·solvency·fixed yield를 보장하지 않습니다.",
+          "Rail lockup이 service quality·proof correctness·solvency·fixed yield를 보장하지 않는다.",
         sectionId: "paper-filecoin-pay",
       },
       {
         title: "Synapse StorageManager · 44ffc12",
         href: "https://github.com/FilOzone/synapse-sdk/blob/44ffc12fd9b5390820d9642148f6a36b9b2baed4/packages/synapse-sdk/src/storage/manager.ts",
         problem:
-          "Provider upload, replication과 on-chain piece commits를 retry 가능하게 조율해야 합니다.",
+          "Provider upload, replication과 on-chain piece commits를 retry 가능하게 조율해야 한다.",
         contribution:
-          "Primary store, secondary pulls, parallel commits와 stored-but-not-on-chain failure를 분리합니다.",
+          "Primary store, secondary pulls, parallel commits와 stored-but-not-on-chain failure를 분리한다.",
         assumptions:
-          "Commit 44ffc12 SDK, compatible contracts, endpoints, wallet/network와 callback behavior를 사용합니다.",
+          "Commit 44ffc12 SDK, compatible contracts, endpoints, wallet/network와 callback behavior를 사용한다.",
         evidenceScope:
-          "Pinned Synapse SDK StorageManager의 client-side storage orchestration paths에만 적용합니다.",
+          "Pinned Synapse SDK StorageManager의 client-side storage orchestration paths에만 적용한다.",
         notClaim:
-          "SDK success가 provider durability·independent replication·proof·settlement·고정 속도를 보장하지 않습니다.",
+          "SDK success가 provider durability·independent replication·proof·settlement·고정 속도를 보장하지 않는다.",
         sectionId: "paper-synapse-manager",
       },
     ],

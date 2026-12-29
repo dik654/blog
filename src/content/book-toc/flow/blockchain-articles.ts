@@ -1156,4 +1156,22 @@ export const BLOCKCHAIN_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>>
       { target: "release-gate" },
     ],
   },
+  "filecoin-storacha": {
+    scenes: [
+      { target: "overview" },
+      { target: "space-authorization" },
+      { target: "blob-upload" },
+      { target: "index-retrieval" },
+      { target: "release-gate" },
+    ],
+  },
+  "filecoin-onchain-cloud": {
+    scenes: [
+      { target: "overview" },
+      { target: "dataset-service" },
+      { target: "proof-settlement" },
+      { target: "payment-rail" },
+      { target: "release-gate" },
+    ],
+  },
 };

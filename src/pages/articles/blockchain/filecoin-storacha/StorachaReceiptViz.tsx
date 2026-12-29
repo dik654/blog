@@ -17,63 +17,63 @@ const LABELS = [
 
 const SCENES = [
   {
-    question: "Alice가 이 Space에 파일을 올릴 권한이 있을까요?",
+    question: "Alice가 이 Space에 파일을 올릴 권한이 있을까?",
     answer:
-      "서명, audience, 만료 시점과 위임 사슬을 확인해 space/blob/add 권한이 이 Space DID까지 이어지는지 봅니다.",
+      "서명, audience, 만료 시점과 위임 사슬을 확인해 space/blob/add 권한이 이 Space DID까지 이어지는지 본다.",
     bytes: "로컬 파일",
     capability: "Space DID · blob/add",
     receipt: "invocation 허용",
     later: "저장은 아직 시작 전",
   },
   {
-    question: "권한이 있으면 바로 파일을 보내면 될까요?",
+    question: "권한이 있으면 바로 파일을 보내면 될까?",
     answer:
-      "먼저 blob digest와 크기에 맞는 저장 위치를 allocate합니다. 이미 같은 blob이 있다면 새 전송이 필요 없을 수도 있습니다.",
+      "먼저 blob digest와 크기에 맞는 저장 위치를 allocate한다. 같은 blob이 이미 있으면 새로 보내지 않아도 될 수 있다.",
     bytes: "digest d · size n",
     capability: "blob/allocate",
     receipt: "주소 또는 기존 위치",
     later: "실제 bytes는 미확인",
   },
   {
-    question: "예약한 위치에는 무엇을 보내야 할까요?",
+    question: "예약한 위치에는 무엇을 보내야 할까?",
     answer:
-      "HTTP PUT으로 정확히 n bytes를 보냅니다. 성공 응답만 믿지 않고 받은 bytes의 multihash와 크기가 요청과 같은지 확인합니다.",
+      "HTTP PUT으로 정확히 n bytes를 보낸다. 성공 응답만 믿지 않고, 받은 bytes의 multihash와 크기가 요청과 같은지 확인한다.",
     bytes: "PUT body → provider",
     capability: "http/put",
     receipt: "전송 완료 신호",
     later: "서비스 accept 대기",
   },
   {
-    question: "PUT이 끝나면 업로드 완료일까요?",
+    question: "PUT이 끝나면 업로드 완료일까?",
     answer:
-      "아닙니다. accept task가 allocation과 PUT 결과를 확인하고 location commitment를 남겨야 blob effect chain이 끝납니다.",
+      "아니다. accept task가 allocation과 PUT 결과를 확인하고 location commitment를 남겨야 blob effect chain이 끝난다.",
     bytes: "digest d 일치",
     capability: "blob/accept",
     receipt: "site commitment",
     later: "DAG 검색은 별도",
   },
   {
-    question: "Root CID만으로 원하는 block 위치를 알 수 있을까요?",
+    question: "Root CID만으로 원하는 block 위치를 알 수 있을까?",
     answer:
-      "큰 DAG가 여러 shard로 나뉘면 부족합니다. Sharded DAG index가 block digest를 shard digest·offset·length에 연결합니다.",
+      "큰 DAG가 여러 shard로 나뉘면 그것만으로는 모자란다. Sharded DAG index가 block digest를 shard digest·offset·length에 연결한다.",
     bytes: "CAR shards",
     capability: "space/index/add",
     receipt: "root → shard → range",
     later: "실제 retrieval 미확인",
   },
   {
-    question: "색인이 있으면 파일을 받을 수 있다는 뜻일까요?",
+    question: "색인이 있으면 파일을 받을 수 있다는 뜻일까?",
     answer:
-      "아닙니다. 표본 block의 byte range를 실제로 읽고 다시 CID를 계산해 index와 shard가 함께 살아 있는지 확인합니다.",
+      "아니다. 표본 block의 byte range를 실제로 읽고 CID를 다시 계산해, index와 shard가 함께 살아 있는지 확인한다.",
     bytes: "S[j][offset:offset+length]",
     capability: "retrieval policy",
     receipt: "CID(bytes) = expected",
     later: "현재 검색만 확인",
   },
   {
-    question: "이제 Filecoin에 영구 보관됐다고 말해도 될까요?",
+    question: "이제 Filecoin에 영구 보관됐다고 말해도 될까?",
     answer:
-      "아닙니다. offer, piece aggregation, aggregate acceptance와 deal tracking은 비동기로 이어집니다. 현재 spec의 maturity와 각 receipt를 따로 표시합니다.",
+      "아니다. offer, piece aggregation, aggregate acceptance, deal tracking은 비동기로 이어진다. 지금 spec의 maturity와 각 receipt를 따로 표시한다.",
     bytes: "piece → aggregate",
     capability: "filecoin/offer",
     receipt: "단계별 signed receipt",
@@ -83,7 +83,7 @@ const SCENES = [
 
 const NOTES = SCENES.map(
   (scene, index) =>
-    `${LABELS[index]}. ${scene.question} ${scene.answer} 현재 확정된 것은 ${scene.receipt}입니다.`,
+    `${LABELS[index]}. ${scene.question} ${scene.answer} 지금 확정된 것: ${scene.receipt}.`,
 );
 
 export function StorachaReceiptViz() {
@@ -93,9 +93,9 @@ export function StorachaReceiptViz() {
   return (
     <VizFrame
       eyebrow="Alice의 파일 한 건 · Space 한 곳 · 같은 blob digest"
-      title="업로드 버튼 한 번은 권한 확인부터 Filecoin 추적까지 여러 영수증을 시작합니다"
-      description="각 단계가 무엇을 확정하고, 다음 단계에서 다시 무엇을 물어야 하는지 한 요청으로 따라갑니다."
-      note="Blob 업로드 성공, DAG 검색 가능, Filecoin deal 상태는 서로 다른 사실입니다. 하나의 receipt로 나머지를 대신하지 않습니다."
+      title="업로드 버튼 한 번은 권한 확인부터 Filecoin 추적까지 여러 영수증을 시작한다"
+      description="각 단계가 무엇을 확정하고 다음 단계에서 무엇을 다시 물어야 하는지 요청 하나로 따라간다."
+      note="Blob 업로드 성공, DAG 검색 가능, Filecoin deal 상태는 서로 다른 사실이다. receipt 하나가 나머지를 대신하지 않는다."
       documentFlow
       canvasClassName="p-3 sm:p-6"
     >
