@@ -12,9 +12,9 @@ const RED = "#dc2626";
 const AMBER = "#d97706";
 
 const SCENES = [
-  { label: "입금 · L2 실행 성공", summary: "L1 처리 → L2 실행", note: "입금은 인출과 반대로 L1에서 L2로 갑니다. retryable ticket은 이 메시지가 L2에서 실패해도 다시 실행할 수 있게 하는 방식으로, 입금에 사용할 수 있습니다." },
-  { label: "입금 · L2 실행 실패", summary: "7일 안에 재실행 경로 확인", note: "L1 처리가 끝난 뒤 L2 실행이 gas 부족 등으로 실패할 수 있습니다. 이때는 공식 안내의 7일 안에 재실행하는 경로를 확인합니다." },
-  { label: "인출의 7일과 나란히", summary: "숫자는 같아도 다른 절차", note: "위는 실패한 입금을 재실행하는 기한이고, 아래는 주장에 이의를 제기할 시간(challenge period)입니다. 방향도, 무엇을 위한 7일인지도 다르므로 같은 대기로 묶지 않습니다." },
+  { label: "입금 · L2 실행 성공", summary: "L1 처리 → L2 실행", note: "입금은 인출과 반대로 L1에서 L2로 간다. 재실행 티켓(retryable ticket)은 이 메시지가 L2에서 실패해도 다시 실행할 수 있게 하는 방식으로, 입금에 사용할 수 있다." },
+  { label: "입금 · L2 실행 실패", summary: "7일 안에 재실행 경로 확인", note: "L1 처리가 끝난 뒤 L2 실행이 가스 부족 등으로 실패할 수 있다. 이때는 공식 안내의 7일 안에 재실행하는 경로를 확인한다." },
+  { label: "인출의 7일과 나란히", summary: "숫자는 같아도 다른 절차", note: "위는 실패한 입금을 재실행하는 기한이고, 아래는 주장에 이의를 제기할 시간(challenge period)이다. 방향도, 무엇을 위한 7일인지도 다르므로 같은 대기로 묶지 않는다." },
 ] as const;
 
 function End({ x, label }: { x: number; label: string }) {
@@ -30,8 +30,8 @@ export default function DepositRetryViz() {
   return (
     <SceneShell
       eyebrow="반대 방향"
-      title="입금의 7일과 인출의 7일은 방향도 쓰임도 다릅니다"
-      description="왼쪽이 Ethereum(L1), 오른쪽이 L2입니다. 위 화살표가 입금, 아래 화살표가 인출입니다."
+      title="입금의 7일과 인출의 7일은 방향도 쓰임도 다르다"
+      description="왼쪽이 Ethereum(L1), 오른쪽이 L2이다. 위 화살표가 입금, 아래 화살표가 인출이다."
       ariaLabel="입금 실행 성공과 실패, 재실행 기한과 인출 이의 제기 기간의 비교"
       scenes={SCENES}
       render={(active) => {

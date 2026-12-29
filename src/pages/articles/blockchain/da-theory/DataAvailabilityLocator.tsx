@@ -44,7 +44,7 @@ export default function DataAvailabilityLocator({ current }: { current: DataAvai
           <p className="mt-3 max-w-3xl break-keep text-base font-bold leading-7">{node.question}</p>
         </div>
         <div className="border-l-2 border-primary/45 pl-3">
-          <p className="text-[10px] font-bold text-muted-foreground">직속 부모 지도</p>
+          <p className="text-[10px] font-bold text-muted-foreground">앞에서 배운 개념</p>
           <Link to={node.parentHref} className="mt-1 block break-keep text-sm font-bold leading-6 hover:text-primary">{node.parentLabel} ↗</Link>
         </div>
       </div>
@@ -69,7 +69,7 @@ export default function DataAvailabilityLocator({ current }: { current: DataAvai
 
       {node.anchors && (
         <div className="mt-5">
-          <p className="text-[10px] font-bold text-muted-foreground">이 실무 글이 사용하는 개념 앵커</p>
+          <p className="text-[10px] font-bold text-muted-foreground">이 글에서 다시 쓰는 개념</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {node.anchors.map((anchor) => (
               <Link key={anchor.href} to={anchor.href} className="border border-border px-2 py-1 text-[10px] leading-4 hover:border-primary hover:text-primary">{anchor.label}</Link>
@@ -79,8 +79,8 @@ export default function DataAvailabilityLocator({ current }: { current: DataAvai
       )}
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3 text-[11px]">
-        <div>{previous && <Link to={previous.href} className="hover:text-primary">← 같은 트랙 · {previous.shortTitle}</Link>}</div>
-        <div>{next && <Link to={next.href} className="hover:text-primary">같은 트랙 · {next.shortTitle} →</Link>}</div>
+        <div>{previous && <Link to={previous.href} className="hover:text-primary">← 같은 과정 · {previous.shortTitle}</Link>}</div>
+        <div>{next && <Link to={next.href} className="hover:text-primary">같은 과정 · {next.shortTitle} →</Link>}</div>
       </div>
     </aside>
   );
@@ -89,18 +89,18 @@ export default function DataAvailabilityLocator({ current }: { current: DataAvai
 export function DataAvailabilityMapReturn({ current }: { current: DataAvailabilityNodeId }) {
   const node = getDataAvailabilityNode(current);
   return (
-    <section id="return-map" className="scroll-mt-20 border-y border-border py-6">
-      <p className="text-xs font-bold text-primary">부모 지도에 돌려줄 사실</p>
+    <aside id="return-map" aria-label="데이터 가용성 학습 경로로 돌아가기" className="scroll-mt-20 border-y border-border py-6">
+      <p className="text-xs font-bold text-primary">다음 글로 가기 전에</p>
       <p className="mt-2 break-keep text-base font-bold leading-7">
         {current === "da-theory"
-          ? "롤업이 계산 자료를 게시했다는 사실만으로 재구성 가능성이 생기지는 않습니다. 조각의 진위, 인코딩 규칙, 정해진 시간 안의 표본 응답과 복원 임계값을 서로 다른 증거로 확인해야 합니다."
-          : "데이터 가용성 변경은 같은 원본·조각·숨김·잘못된 증거·재시작 입력에서 판정과 복원 결과가 같고, 되돌린 뒤 기준선이 다시 통과돼야 채택할 수 있습니다."}
+          ? "롤업이 자료를 게시했어도 원본을 되찾을 수 있는지 확인해야 한다. 조각의 진위와 인코딩 규칙을 검사하고 기한 안에 복원에 필요한 만큼 응답을 받았는지 살핀다."
+          : "가용성 검사를 바꿀 때는 같은 원본과 조각으로 누락, 잘못된 증거, 재시작을 시험한다. 판정과 복원 결과가 일치하고 이전 설정으로 되돌린 뒤에도 기준 검사를 통과해야 변경을 채택할 수 있다."}
       </p>
       <div className="mt-4 flex flex-wrap gap-3 text-xs">
-        <Link to={node.parentHref} className="font-bold text-primary hover:underline">직속 부모로 돌아가기 ↗</Link>
+        <Link to={node.parentHref} className="font-bold text-primary hover:underline">앞의 개념으로 돌아가기 ↗</Link>
         {node.curriculumPrevious && <Link to={node.curriculumPrevious.href} className="text-muted-foreground hover:text-primary">← {node.curriculumPrevious.label}</Link>}
         {node.curriculumNext && <Link to={node.curriculumNext.href} className="text-muted-foreground hover:text-primary">{node.curriculumNext.label} →</Link>}
       </div>
-    </section>
+    </aside>
   );
 }

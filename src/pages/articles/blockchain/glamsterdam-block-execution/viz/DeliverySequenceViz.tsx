@@ -3,16 +3,16 @@ import SceneShell from "./SceneShell";
 
 /**
  * 본문 대응: #mechanism 첫 문단과 둘째 문단 앞부분 — bid와 실제 내용이 어디로 이동하는가.
- * 카드 두 장의 자리를 세 구역 사이에서 옮겨 약속과 내용이 따로 움직임을 보입니다. 0.01 ETH는 본문의 설명용 숫자입니다.
+ * 카드 두 장의 자리를 세 구역 사이에서 옮겨 약속과 내용이 따로 움직임을 보인다. 0.01 ETH는 본문의 설명용 숫자이다.
  */
 type Zone = "builder" | "block" | "public";
 
 const SCENES = [
-  { label: "제작자가 만듦", summary: "T1→T2, X의 90·95", content: "builder", bid: null, ptc: false, note: "T1·T2의 순서를 정하고 X의 90·95를 포함한 접근 목록과 실행 결과를 만듭니다." },
-  { label: "약속을 씀", summary: "내용 대신 hash를 서명", content: "builder", bid: "builder", ptc: false, note: "hash(자료를 줄여 만든 지문값), slot(블록 하나에 배정된 시간 칸), 부모 블록, 지급 조건을 넣습니다." },
-  { label: "제안자가 약속을 담음", summary: "블록엔 bid만", content: "builder", bid: "block", ptc: false, note: "제안자는 적절한 bid를 합의 블록에 담습니다. 실제 내용은 아직 제작자 쪽에 있습니다." },
-  { label: "제작자가 내용을 공개", summary: "payload 공개", content: "public", bid: "block", ptc: false, note: "제작자가 bid에 대응하는 실제 내용을 공개합니다. 지급 처리와 내용 공개가 따로 움직이므로 미공개·지연에 관한 규칙도 필요합니다." },
-  { label: "PTC가 도착을 확인", summary: "제때 보였는가만", content: "public", bid: "block", ptc: true, note: "PTC는 자료가 제때 보였는지와 관련 가용성을 확인합니다. 이것만으로 X=95의 계산까지 검사했다고 읽지 않습니다." },
+  { label: "제작자가 만듦", summary: "T1→T2, X의 90·95", content: "builder", bid: null, ptc: false, note: "T1·T2의 순서를 정하고 X의 90·95를 포함한 접근 목록과 실행 결과를 만든다." },
+  { label: "약속을 씀", summary: "약속한 값에 서명", content: "builder", bid: "builder", ptc: false, note: "실행 블록 해시와 시간 칸(slot), 부모 블록과 지급 조건을 기록한다." },
+  { label: "제안자가 약속을 담음", summary: "블록에 입찰 포함", content: "builder", bid: "block", ptc: false, note: "제안자는 조건에 맞는 입찰을 합의 블록에 담는다. 실제 내용은 아직 제작자 쪽에 있다." },
+  { label: "제작자가 내용을 공개", summary: "payload 공개", content: "public", bid: "block", ptc: false, note: "제작자가 입찰에 맞는 실제 내용을 공개한다. 지급 처리와 내용 공개가 따로 움직이므로 미공개·지연에 관한 규칙도 필요하다." },
+  { label: "PTC가 도착을 확인", summary: "자료 공개 시점", content: "public", bid: "block", ptc: true, note: "PTC는 자료가 제때 보였는지와 관련 가용성을 확인한다. 이것만으로 X=95의 계산까지 검사했다고 읽지 않는다." },
 ] as const satisfies readonly { label: string; summary: string; content: Zone; bid: Zone | null; ptc: boolean; note: string }[];
 
 function BidCard() {
@@ -51,8 +51,8 @@ export default function DeliverySequenceViz() {
   return (
     <SceneShell
       eyebrow="약속과 내용의 이동"
-      title="약속이 먼저 블록에 들어가고 실제 내용은 따로 공개됩니다"
-      description="제안과 개발 명세의 동작을 카드로 따라갑니다."
+      title="약속이 먼저 블록에 들어가고 실제 내용은 따로 공개된다"
+      description="제안과 개발 명세의 동작을 카드로 따라간다."
       ariaLabel="bid와 payload가 제작자, 합의 블록, 공개 영역 사이를 이동하는 순서"
       scenes={SCENES}
       render={(active) => {

@@ -3,96 +3,96 @@ import type { Article } from "../types";
 export const ethereum2Articles: Article[] = [
   {
     slug: "glamsterdam-block-execution",
-    title: "Glamsterdam: ePBS와 블록 접근 목록의 실행 경로",
+    title: "글램스터담의 ePBS와 블록 접근 목록을 두 거래로 읽기",
     subcategory: "eth-scaling",
     sections: [
       {
         "id": "overview",
-        "title": "같은 블록을 더 잘 전달하고 실행하려면 무엇을 바꿔야 하는가"
+        "title": "1. 블록을 제안한 뒤 거래를 검사할 시간을 어떻게 확보할까?"
       },
       {
         "id": "black-box",
-        "title": "내용을 만드는 사람, 고르는 사람, 검사하는 사람"
+        "title": "2. 제작과 제안, 도착 확인과 실행 검증을 나눈다"
       },
       {
         "id": "case",
-        "title": "100에서10을 빼고5를 더하면 마지막 값은95다"
+        "title": "3. 100에서 10을 빼고 5를 더하면 95가 된다"
       },
       {
         "id": "picture",
-        "title": "최종95만이 아니라 첫 거래 뒤90도 전달한다"
+        "title": "4. 최종값 95와 첫 거래 뒤의 90을 함께 전달한다"
       },
       {
         "id": "need",
-        "title": "다음 거래가 읽을 위치를 모르면 준비를 뒤늦게 시작한다"
+        "title": "5. 읽을 곳을 미리 알면 실행 전에 자료를 준비할 수 있다"
       },
       {
         "id": "names",
-        "title": "BAL은 실행 자료이고 ePBS는 제작·제안의 규칙이다"
+        "title": "6. BAL은 실행 자료를 담고 ePBS는 제작과 제안의 규칙을 정한다"
       },
       {
         "id": "mechanism",
-        "title": "서명한 약속, 실제 내용, 접근 목록을 차례로 검사한다"
+        "title": "7. 서명한 약속과 실제 내용, 접근 목록을 차례로 검사한다"
       },
       {
         "id": "source",
-        "title": "개발 명세는 bid와 payload를 서로 다른 구조로 둔다"
+        "title": "8. 개발 명세가 입찰과 실행 자료를 따로 담는 이유"
       },
       {
         "id": "comparison",
-        "title": "접근 목록을 받더라도 실제 실행과 맞는지 확인한다"
+        "title": "9. 제출된 접근 목록을 실행 결과와 대조한다"
       },
       {
         "id": "limits",
-        "title": "병렬 실행 가능성과 실제 처리량 개선은 같지 않다"
+        "title": "10. 두 거래를 나눠 실행하면 두 배 빨라질까?"
       }
     ],
     component: () => import("@/pages/articles/blockchain/glamsterdam-block-execution"),
   },
   {
     slug: "robinhood-chain-settlement",
-    title: "Robinhood Chain: 전송 확정·브리지 인출·Stock Token 권리",
+    title: "로빈후드 체인에서 전송을 확인한 뒤 인출과 권리를 읽는 법",
     subcategory: "eth-scaling",
     sections: [
       {
         "id": "overview",
-        "title": "체인에서 보낸 자산이 언제 도착했고 무엇을 소유하게 됐는가"
+        "title": "보낸 자산은 언제 도착하고 어떤 권리가 생길까?"
       },
       {
         "id": "black-box",
-        "title": "전송을 승인한 뒤 누가 기록하고 지급하는가"
+        "title": "전송 승인부터 지급까지 누가 무엇을 기록할까?"
       },
       {
         "id": "case",
-        "title": "100개에서10개를 보내고 받은 사람이5개를 인출한다"
+        "title": "A가 100개 중 10개를 보내고 B가 5개를 인출한다"
       },
       {
         "id": "picture",
-        "title": "B의10개가 한 번만 이동하도록 기록한다"
+        "title": "B의 10개 중 인출한 5개를 두 번 세지 않는다"
       },
       {
         "id": "need",
-        "title": "빠른 영수증과 L1 인출 대기에는 서로 다른 이유가 있다"
+        "title": "빠른 영수증을 받고도 L1 인출을 기다리는 이유"
       },
       {
         "id": "names",
-        "title": "Soft confirmation·L1 finality·withdrawal을 구별한다"
+        "title": "전송 확인과 L1 블록 확정, 인출을 구분한다"
       },
       {
         "id": "mechanism",
-        "title": "A의 전송에서 B의 L1 수령까지 따라간다"
+        "title": "A의 전송 기록에서 B의 L1 수령 기록까지"
       },
       {
         "id": "source",
-        "title": "SDK의 CONFIRMED는 이미 지급했다는 뜻이 아니다"
+        "title": "SDK의 CONFIRMED 뒤에 남은 지급 절차"
       },
       {
         "id": "comparison",
-        "title": "Stock Token10개를 받았어도 기초 주식의 주주가 되는 것은 아니다"
+        "title": "주식 토큰 10개로 어떤 권리를 얻을까?"
       },
       {
         "id": "limits",
-        "title": "빠른 bridge와 공개 체인은 서로 다른 추가 조건을 갖는다"
+        "title": "먼저 지급하는 브리지에는 어떤 조건이 붙을까?"
       }
     ],
     component: () => import("@/pages/articles/blockchain/robinhood-chain-settlement"),
@@ -100,140 +100,140 @@ export const ethereum2Articles: Article[] = [
   /* ── Scaling & L2 ── */
   {
     slug: "rollup-fundamentals",
-    title: "롤업 기초: Optimistic vs ZK Rollup",
+    title: "롤업은 두 송금의 결과를 어떻게 확인할까?",
     subcategory: "eth-scaling",
     sections: [
   {
     "id": "overview",
-    "title": "1. 계산을 나누되 다른 사람도 결과를 확인하게 합니다"
+    "title": "1. 여러 거래를 나눠 계산하고 결과를 함께 확인한다"
   },
   {
     "id": "black-box",
-    "title": "2. 요청 수신·입력 공개·재계산·결과 채택으로 나눕니다"
+    "title": "2. 요청을 받아 입력을 공개하고 결과를 재계산한다"
   },
   {
     "id": "case",
-    "title": "3. 100에서 10을 보내고 5를 돌려받으면 95입니다"
+    "title": "3. 100에서 10을 보내고 5를 돌려받으면 95가 남는다"
   },
   {
     "id": "parts",
-    "title": "4. 빠르게 답하는 사람과 검증할 자료를 남기는 사람을 나눕니다"
+    "title": "4. 누가 먼저 답하고 누가 검증할 자료를 남길까?"
   },
   {
     "id": "why-parts",
-    "title": "5. 계산 증명만 있어도 숨겨진 거래를 읽을 수는 없습니다"
+    "title": "5. 계산 증명으로는 빠진 거래의 내용을 읽을 수 없다"
   },
   {
     "id": "names",
-    "title": "6. L2 실행·데이터 가용성·L1 정산은 다른 책임입니다"
+    "title": "6. L2 실행과 데이터 가용성, L1 정산을 구분한다"
   },
   {
     "id": "derivation",
-    "title": "7. 공개된 두 거래를 같은 순서로 복원합니다"
+    "title": "7. 공개한 두 송금을 같은 순서로 복원한다"
   },
   {
     "id": "derivation-source",
-    "title": "8. 조각 번호가 이어지고 마지막 조각이 있어야 읽습니다"
+    "title": "8. 마지막 조각까지 번호가 이어져야 읽을 수 있다"
   },
   {
     "id": "optimistic",
-    "title": "9. 96이라는 주장을 두고 틀린 계산 지점을 좁힙니다"
+    "title": "9. 96이라는 주장이 어디서 계산과 갈라졌을까?"
   },
   {
     "id": "validity",
-    "title": "10. 95로 이어지는 계산의 증명을 먼저 확인할 수도 있습니다"
+    "title": "10. 95가 나왔다는 증명을 먼저 확인할 수도 있다"
   },
   {
     "id": "comparison",
-    "title": "11. 누락·틀린 결과·기반 체인의 변경을 따로 검수합니다"
+    "title": "11. 거래 누락과 계산 오류, 기반 체인의 변경을 구분한다"
   }
 ],
     component: () => import("@/pages/articles/blockchain/rollup-fundamentals"),
   },
   {
     slug: "da-theory",
-    title: "데이터 가용성: 조각 검증에서 복원까지",
+    title: "데이터 가용성은 받은 조각으로 어떻게 확인할까?",
     subcategory: "eth-scaling",
     sections: [
-      { id: "overview", title: "한 자료 묶음의 전체 경로" },
-      { id: "black-box", title: "늘리기부터 복원까지" },
-      { id: "case", title: "4→8 조각 사례" },
-      { id: "separation", title: "세 실패 경계" },
-      { id: "names", title: "표준 이름" },
-      { id: "erasure-code", title: "복원 규칙" },
-      { id: "eip4844", title: "EIP-4844 전체 수신" },
-      { id: "kzg", title: "KZG 조각 증거" },
-      { id: "peerdas", title: "PeerDAS 열 표본" },
-      { id: "celestia", title: "Celestia 2차원 확장" },
-      { id: "sampling", title: "표본 확률" },
-      { id: "comparison", title: "세 구조 비교" },
-      { id: "failure-boundaries", title: "실패 경계" },
-      { id: "self-check", title: "확인 문제" },
+      { id: "overview", title: "받은 네 조각으로 원본 네 조각을 되찾는다" },
+      { id: "black-box", title: "원본을 늘리고 나눠 보관한 뒤 복원한다" },
+      { id: "case", title: "8개 중 4개로 복원할 수 있는 조건" },
+      { id: "separation", title: "조각과 복원 규칙과 응답을 따로 확인하는 이유" },
+      { id: "names", title: "조각 하나의 진위와 자료 전체의 가용성" },
+      { id: "erasure-code", title: "리드·솔로몬 부호로 여분 네 조각을 만드는 법" },
+      { id: "eip4844", title: "EIP-4844에서 합의 노드가 받는 블롭 한 개의 크기" },
+      { id: "kzg", title: "KZG 증명으로 확인하는 값은 어디까지일까?" },
+      { id: "peerdas", title: "PeerDAS는 각 행을 늘린 뒤 같은 번호의 칸을 모은다" },
+      { id: "celestia", title: "셀레스티아는 행과 열을 모두 늘려 2차원으로 확장한다" },
+      { id: "sampling", title: "자료의 절반이 빠졌는데 열 번 모두 놓칠 확률" },
+      { id: "comparison", title: "세 방식에서 노드가 보관하고 요청하는 단위" },
+      { id: "failure-boundaries", title: "자료를 되찾아도 실행 결과는 따로 검증한다" },
+      { id: "self-check", title: "복원과 표본 검사를 구분하는 세 질문" },
     ],
     component: () => import("@/pages/articles/blockchain/da-theory"),
   },
   {
     slug: "da-validation",
-    title: "데이터 가용성 변경 검증: 장애·복구·Rollback",
+    title: "자료가 빠졌을 때 가용성 검사는 어떻게 달라질까?",
     subcategory: "eth-scaling",
     sections: [
-      { id: "overview", title: "개념에서 운영 변경으로" },
-      { id: "environment", title: "실험 입력" },
-      { id: "ownership", title: "상태 소유권" },
-      { id: "baseline", title: "정상 기준선" },
-      { id: "experiment", title: "장애별 실험" },
-      { id: "failure", title: "실패 판정" },
-      { id: "recovery", title: "격리·Rollback·재진입" },
-      { id: "metrics", title: "측정 순서" },
-      { id: "decision", title: "결정" },
-      { id: "evidence", title: "근거와 미측정값" },
+      { id: "overview", title: "P7이 오지 않을 때 두 구현을 대조한다" },
+      { id: "environment", title: "같은 조건으로 비교하기 위한 여섯 가지 입력" },
+      { id: "ownership", title: "판정과 기록을 맡는 쪽을 나눈다" },
+      { id: "baseline", title: "정상일 때는 네 조각으로 원본을 복원한다" },
+      { id: "experiment", title: "누락과 지연을 따로 시험한다" },
+      { id: "failure", title: "판정과 자원 정리에서 찾을 네 가지 오류" },
+      { id: "recovery", title: "설정을 되돌리고 같은 시험을 다시 한다" },
+      { id: "metrics", title: "복구까지 확인하고 비용을 잰다" },
+      { id: "decision", title: "변경안을 채택하거나 기각하는 조건" },
+      { id: "evidence", title: "공식 규격에서 아는 값과 아직 재지 않은 값" },
     ],
     component: () => import("@/pages/articles/blockchain/da-validation"),
   },
   {
     slug: "robinhood-chain-blob-demand",
-    title: "Robinhood Chain과 블롭 수요: 평균·기여·BPO 회계",
+    title: "로빈후드 체인이 블롭 수요에 기여한 몫은 어떻게 잴까?",
     subcategory: "eth-scaling",
     sections: [
       {
         "id": "overview",
-        "title": "블롭 수요에서 가격 압력과 특정 체인의 기여를 구분한다"
+        "title": "블롭 사용량이 늘면 어떤 체인이 얼마나 더 썼을까?"
       },
       {
         "id": "black-box",
-        "title": "게시하는 곳, 담는 곳, 합계를 읽는 곳"
+        "title": "자료를 올린 쪽과 블록에 담은 쪽의 기록"
       },
       {
         "id": "case",
-        "title": "18개가 들어간 블록과 평균10개는 동시에 성립한다"
+        "title": "첫 블록에 18개가 들어가도 네 블록 평균은 10개다"
       },
       {
         "id": "picture",
-        "title": "네 블록을 같은 시간 창으로 묶는다"
+        "title": "같은 네 블록에서 A의 몫을 센다"
       },
       {
         "id": "need",
-        "title": "많이 사용한 순간만으로 공급 부족을 판단할 수 없다"
+        "title": "한 번 목표를 넘긴 뒤에 확인할 것"
       },
       {
         "id": "target-vs-average",
-        "title": "목표·상한·평균·초과분에 이름을 붙인다"
+        "title": "목표와 상한은 설정값이고 평균은 집계값이다"
       },
       {
         "id": "robinhood-chain-concentration",
-        "title": "같은 블록 범위에서 사용량과 게시자를 다시 계산한다"
+        "title": "같은 18개에서 초과분이 4나 6으로 갈리는 이유"
       },
       {
         "id": "source",
-        "title": "기본값이 아니라 메인넷 일정에 연결된 값을 읽는다"
+        "title": "메인넷 일정에서 BPO2 설정을 찾는다"
       },
       {
         "id": "bpo-sparse-blobpool",
-        "title": "목표 상향과 전송 절감은 서로 다른 계산이다"
+        "title": "블롭을 더 담는 일과 전송량을 줄이는 일"
       },
       {
         "id": "reading-checklist",
-        "title": "측정한 범위보다 큰 결론을 내리지 않는다"
+        "title": "두 끝점으로 계산한 성장률이 놓치는 것"
       }
     ],
     component: () => import("@/pages/articles/blockchain/robinhood-chain-blob-demand"),
@@ -512,48 +512,48 @@ export const ethereum2Articles: Article[] = [
   },
   {
     slug: "ethereum-future-roadmap",
-    title: "Ethereum 로드맵: 제안·시험·메인넷 적용 구분",
+    title: "이더리움 로드맵에서 거래 규칙이 바뀌는 시점을 읽는 법",
     subcategory: "eth-scaling",
     sections: [
       {
         "id": "overview",
-        "title": "이름이 발표된 변화가 언제부터 내 거래의 규칙이 되는가"
+        "title": "1. 새 규칙은 언제부터 내 거래에 적용될까?"
       },
       {
         "id": "black-box",
-        "title": "연구자·구현자·운영자는 서로 다른 결과물을 만든다"
+        "title": "2. 연구자와 구현자, 운영자가 남기는 자료를 구분한다"
       },
       {
         "id": "case",
-        "title": "10월4일에 10월6일 시험 일정을 읽었다면"
+        "title": "3. 10월 4일에 10월 6일 시험 일정을 읽었다면"
       },
       {
         "id": "picture",
-        "title": "문서 상태와 배포 상태를 같은 행에 적는다"
+        "title": "4. 문서와 네트워크의 상태를 한 행에 적는다"
       },
       {
         "id": "need",
-        "title": "시험 성공과 서비스의 지원 가능성은 다른 질문이다"
+        "title": "5. 시험에 성공하면 서비스도 준비됐을까?"
       },
       {
         "id": "names",
-        "title": "문서의 Review와 업그레이드의 SFI를 분리한다"
+        "title": "6. 문서의 Review와 업그레이드의 SFI는 함께 쓸 수 있다"
       },
       {
         "id": "mechanism",
-        "title": "제안에서 활성화 후 관측까지 한 줄로 추적한다"
+        "title": "7. 제안부터 활성화 전후의 블록까지 대조한다"
       },
       {
         "id": "source",
-        "title": "활성화라는 말에는 실제 네트워크 조건이 붙는다"
+        "title": "8. 실제로 활성화한 네트워크를 확인한다"
       },
       {
         "id": "comparison",
-        "title": "Hegotá와 연구 로드맵에도 같은 질문을 던진다"
+        "title": "9. Hegotá의 예정 목록은 어떻게 바뀌었을까?"
       },
       {
         "id": "formal-simplification",
-        "title": "검사할 명제가 잘못되면 증명이 있어도 목표를 놓친다"
+        "title": "10. 검사할 조건에서 네트워크를 빠뜨리면 생기는 일"
       }
     ],
     component: () => import("@/pages/articles/blockchain/ethereum-future-roadmap"),

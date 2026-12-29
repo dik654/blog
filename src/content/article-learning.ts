@@ -126463,73 +126463,73 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/rollup-fundamentals": {
     entryLevel: true,
     entryNote:
-      "100에서 10을 보내고 5를 돌려받는 두 송금의 입력 공개와 재계산부터 시작합니다.",
+      "잔액 100에서 10을 보내고 5를 돌려받는다. 두 송금을 공개하고 다시 계산하는 일부터 시작한다.",
     coreIdea:
-      "별도 공간의 빠른 계산을 기반 체인에 연결하려면 입력을 구할 수 있어야 하고 같은 계산을 재현하며 잘못된 결과를 거절할 규칙이 있어야 합니다.",
+      "별도 공간에서 처리한 거래를 기반 체인에 연결하려면 입력을 구할 수 있어야 한다. 다른 참여자가 같은 계산을 재현할 수 있고 잘못된 결과를 거절할 규칙도 필요하다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "rollup-execution-da-settlement-separation",
-        role: "실행·데이터·정산의 owner와 실패를 분리합니다.",
+        role: "실행과 데이터 게시, 정산을 누가 맡고 어디서 실패할 수 있는지 구분한다.",
       },
       {
         id: "rollup-deterministic-derivation-pipeline",
-        role: "L1 input에서 같은 L2 payload를 재현하고 reorg를 되감습니다.",
+        role: "L1 입력에서 같은 L2 실행 자료를 재현하고 블록이 재조직되면 이전 지점으로 돌아간다.",
       },
       {
         id: "optimistic-fault-proof-boundary",
-        role: "Challenge와 bisection으로 잘못된 output claim을 배제합니다.",
+        role: "이의를 제기하고 불일치 구간을 절반씩 좁혀 잘못된 결과를 가려낸다.",
       },
       {
         id: "validity-proof-verification-boundary",
-        role: "Public input과 proof가 보장하는 범위를 고정합니다.",
+        role: "공개 입력과 증명으로 확인할 수 있는 범위를 정한다.",
       },
     ],
     conceptExplanations: [
       {
         id: "rollup-execution-da-settlement-separation",
         sectionId: "names",
-        intuition: "계산, 입력 공개와 결과 채택은 서로 다른 일입니다.",
+        intuition: "계산과 입력 공개, 결과 채택은 각각 다른 일이다.",
         workedExample:
-          "T1과 T2를 실행한 A=95를 L1 데이터에서 재현하고 틀린 A=96 주장은 정산 규칙으로 거절합니다.",
+          "T1과 T2를 실행한 A=95를 L1 자료로 재현하고 잘못된 A=96 주장은 정산 규칙에 따라 거절한다.",
         boundary:
-          "빠른 L2 receipt를 L1 finality·withdrawal settlement나 data availability의 증거로 확대하지 않습니다.",
+          "빠르게 받은 L2 영수증만으로 L1 확정이나 출금 정산, 자료를 구할 수 있는지까지 판단하지 않는다.",
       },
       {
         id: "rollup-deterministic-derivation-pipeline",
         sectionId: "derivation",
         intuition:
-          "거래 조각을 복원하고 앞선 상태와 같은 규칙으로 실행 입력을 만드는 절차입니다.",
+          "거래 조각을 복원하고 이전 상태와 같은 규칙을 적용해 실행 입력을 만드는 절차다.",
         workedExample:
-          "마지막 조각 1만 있으면 실행하지 못하고 조각 0이 도착하면 번호순 연결해 T1,T2를 재현합니다.",
+          "마지막 조각 1만으로는 실행할 수 없다. 조각 0까지 받으면 번호순으로 이어 T1과 T2를 복원한다.",
         boundary:
-          "Batch 하나를 찾았다는 사실만으로 frame ordering·timeout·fork activation과 L2 block 전체가 자동 결정되지는 않습니다.",
+          "거래 묶음을 찾았더라도 조각 순서와 기한, 포크의 활성화 조건을 더 알아야 L2 블록 전체를 구성할 수 있다.",
       },
       {
         id: "optimistic-fault-proof-boundary",
         sectionId: "optimistic",
         intuition:
-          "긴 계산의 양 끝에서 의견이 다르면 절반씩 범위를 줄여 처음 틀린 한 줄만 심판하는 방식입니다.",
+          "긴 계산에서 결론이 다르면 구간을 절반씩 좁혀 처음 달라진 한 단계의 계산을 판정한다.",
         workedExample:
-          "1024개 후보 명령을 매번 절반으로 줄이면 10회 뒤 한 단계가 남지만 실제 분쟁의 시간과 메시지 수는 별도입니다.",
+          "1024개 명령을 절반씩 좁히면 10회 뒤 한 단계가 남는다. 실제 분쟁에 드는 시간과 메시지 수는 따로 계산해야 한다.",
         boundary:
-          "Challenge 참여자와 input availability가 없으면 fraud를 탐지할 수 없으며 모든 optimistic rollup이 같은 game을 쓰지 않습니다.",
+          "참여자가 이의를 제기하고 입력을 얻을 수 있어야 잘못을 찾아낼 수 있다. 옵티미스틱 롤업마다 분쟁 규칙은 다를 수 있다.",
       },
       {
         id: "validity-proof-verification-boundary",
         sectionId: "validity",
         intuition:
-          "계산표 전체 대신 고정된 계산 규칙과 입력에서 답이 나왔다는 짧은 검증서를 확인하는 것과 같습니다.",
+          "고정한 규칙과 입력에서 특정 결과가 나왔음을 짧은 증명으로 확인한다.",
         workedExample:
-          "앞선 상태와 T1,T2의 입력에서 R95로 이어진다는 증명을 지정된 공개 입력과 프로그램에 맞춰 확인합니다.",
+          "이전 상태에서 T1과 T2를 거쳐 R95로 이어지는 증명을 지정된 공개 입력과 프로그램에 맞춰 확인한다.",
         boundary:
-          "Validity proof는 zero knowledge·data availability·sequencer censorship resistance를 자동 제공하지 않습니다.",
+          "유효성 증명으로 영지식, 데이터 가용성, 시퀀서의 거래 배제에 대한 저항성까지 보장할 수는 없다.",
       },
     ],
     conceptStages: [
       {
         label: "01 separate",
-        relation: "실행·DA·정산 경계를 먼저 나눕니다.",
+        relation: "실행과 데이터 가용성(DA), 정산을 먼저 구분한다.",
         concepts: [
           "rollup-execution-da-settlement-separation",
           "fork-choice-finality-separation",
@@ -126537,7 +126537,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 derive",
-        relation: "L1 input에서 L2를 결정적으로 재현합니다.",
+        relation: "같은 L1 입력과 규칙에서 같은 L2 실행 자료를 재현한다.",
         concepts: [
           "distributed-failure-model",
           "rollup-deterministic-derivation-pipeline",
@@ -126545,7 +126545,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 challenge",
-        relation: "Available trace로 optimistic claim을 검증합니다.",
+        relation: "확보한 실행 기록으로 옵티미스틱 롤업의 결과를 확인한다.",
         concepts: [
           "data-availability-sampling-boundary",
           "optimistic-fault-proof-boundary",
@@ -126553,7 +126553,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "04 prove",
-        relation: "Validity proof의 공개 검증 범위를 고정합니다.",
+        relation: "유효성 증명의 공개 입력으로 검증할 범위를 정한다.",
         concepts: ["validity-proof-verification-boundary"],
       },
     ],
@@ -126561,15 +126561,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "두 송금의 L2 실행·L1 입력 공개·결과 정산 담당자와 산출물을 구분하세요.",
+          "두 송금의 L2 실행과 L1 입력 공개, 정산은 각각 누가 맡고 무엇을 남길까?",
         answerChecklist: [
-          "sequencer/L2 node",
-          "state root/receipt",
-          "batcher/blob",
-          "reconstruction input",
-          "L1 contract",
-          "claim/proof",
-          "서로 다른 finality",
+          "시퀀서와 L2 노드",
+          "상태 루트와 영수증",
+          "배처와 블롭",
+          "복원에 필요한 입력",
+          "L1 계약",
+          "결과 주장과 증명",
+          "서로 다른 확정 시점",
         ],
         requiredConcepts: ["rollup-execution-da-settlement-separation"],
         sectionId: "names",
@@ -126577,15 +126577,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "L1 block·deposit·batch frame·system config에서 L2 payload를 만드는 derivation 순서와 batch의 차이를 설명하세요.",
+          "L1 블록과 입금 기록, 거래 묶음의 조각과 시스템 설정에서 L2 실행 자료를 어떻게 복원할까? 거래 묶음은 그중 어디에 쓰일까?",
         answerChecklist: [
-          "L1 origin",
-          "deposit order",
-          "frame/channel",
-          "decompression",
-          "batch validity",
-          "payload attributes",
-          "deterministic replay",
+          "기준 L1 블록",
+          "입금 순서",
+          "조각과 채널",
+          "압축 해제",
+          "거래 묶음 검증",
+          "실행 입력의 속성",
+          "같은 조건에서 같은 결과 재현",
         ],
         requiredConcepts: ["rollup-deterministic-derivation-pipeline"],
         sectionId: "derivation",
@@ -126593,14 +126593,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Unsafe·safe·finalized L2 head와 output challenge가 끝난 withdrawal settlement를 구분하세요.",
+          "L2의 unsafe, safe, finalized 표시와 결과에 이의를 제기할 기간이 끝난 뒤의 출금 정산을 어떻게 구분할까?",
         answerChecklist: [
-          "sequencer response",
-          "L1 data inclusion",
-          "derivable safe",
-          "L1 consensus finality",
-          "claim challenge window",
-          "finality name collision",
+          "시퀀서 응답",
+          "L1에 자료 포함",
+          "복원 가능한 safe",
+          "L1 합의 확정",
+          "결과 이의 제기 기간",
+          "같은 확정 표현이 가리키는 대상 구분",
         ],
         requiredConcepts: [
           "fork-choice-finality-separation",
@@ -126611,15 +126611,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Optimistic output claim이 challenge·bisection·one-step verification을 거쳐 판정되는 흐름을 설명하세요.",
+          "옵티미스틱 롤업의 결과에 이의를 제기하면 구간을 절반씩 좁혀 한 단계를 검증하기까지 어떤 일이 일어날까?",
         answerChecklist: [
-          "claim",
-          "challenge window",
-          "same available input",
-          "trace disagreement",
-          "bisection",
-          "one-step verifier",
-          "resolution",
+          "제시된 결과",
+          "이의 제기 기간",
+          "같이 확보한 입력",
+          "실행 기록의 불일치",
+          "구간 이등분",
+          "한 단계 검증",
+          "최종 판정",
         ],
         requiredConcepts: ["optimistic-fault-proof-boundary"],
         sectionId: "optimistic",
@@ -126627,15 +126627,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "1,024-step 실행 trace를 한 step으로 좁히는 최대 bisection round를 계산하고 실제 지연과 구분하세요.",
+          "1,024단계의 기록을 한 단계로 좁히려면 최대 몇 번 구간을 나눠야 할까? 이 횟수로 실제 대기 시간까지 알 수 있을까?",
         answerChecklist: [
-          "ceil log2 N",
-          "10 rounds",
-          "half each round",
-          "one-step remains",
-          "L1 inclusion",
-          "timeout",
-          "not instant finality",
+          "log₂N의 올림",
+          "10회",
+          "한 번에 절반씩",
+          "한 단계 남음",
+          "L1에 포함될 때까지 대기",
+          "기한 초과",
+          "즉시 확정되지는 않음",
         ],
         requiredConcepts: ["optimistic-fault-proof-boundary"],
         sectionId: "optimistic",
@@ -126643,15 +126643,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Validity proof의 public input·witness·verifier 결과와 privacy·DA가 자동으로 따라오지 않는 이유를 설명하세요.",
+          "유효성 증명에서 공개 입력과 증인 값, 검증 결과는 무엇일까? 정보 보호와 데이터 가용성을 왜 따로 확인해야 할까?",
         answerChecklist: [
-          "previous root",
-          "new root",
-          "batch commitment",
-          "private witness",
-          "pinned program",
-          "not automatic ZK",
-          "not automatic DA",
+          "이전 루트",
+          "새 루트",
+          "거래 묶음에 대한 약속",
+          "비공개 증인 값",
+          "고정한 프로그램",
+          "영지식은 별도",
+          "데이터 가용성은 별도",
         ],
         requiredConcepts: ["validity-proof-verification-boundary"],
         sectionId: "validity",
@@ -126659,16 +126659,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Sequencer censorship·blob withholding·invalid state root·L1 reorg를 서로 다른 경계와 대응 runbook에 매핑하세요.",
+          "시퀀서의 거래 배제, 블롭 자료 미공개, 틀린 상태 루트, L1 재조직은 각각 어디에서 생기고 어떻게 대응할까?",
         answerChecklist: [
-          "liveness/censorship",
-          "forced path",
-          "DA",
-          "provider/reconstruction",
-          "execution validity",
-          "fault/validity proof",
-          "origin rewind",
-          "deterministic replay",
+          "진행 중단과 거래 배제",
+          "직접 포함 경로",
+          "데이터 가용성",
+          "제공자와 복원 경로",
+          "실행 유효성",
+          "오류 증명 또는 유효성 증명",
+          "기준 블록까지 되돌아감",
+          "같은 결과 재현",
         ],
         requiredConcepts: [
           "rollup-execution-da-settlement-separation",
@@ -126679,16 +126679,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Optimistic와 validity rollup을 latency·L1 verification·prover/challenger·DA·failure mode의 같은 축으로 비교하세요.",
+          "옵티미스틱 롤업과 유효성 롤업을 지연 시간, L1 검증, 증명자와 이의 제기자, 데이터 가용성과 실패 조건으로 비교해 보자.",
         answerChecklist: [
-          "same offchain execution",
-          "challenge delay",
-          "proof generation",
-          "L1 verifier cost",
-          "challenger assumption",
-          "prover assumption",
-          "DA both",
-          "privacy separate",
+          "공통인 체인 밖 실행",
+          "이의 제기 지연",
+          "증명 생성",
+          "L1 검증 비용",
+          "이의 제기자에 대한 가정",
+          "증명자에 대한 가정",
+          "두 방식 모두 자료 필요",
+          "정보 보호는 별도",
         ],
         requiredConcepts: [
           "optimistic-fault-proof-boundary",
@@ -126699,16 +126699,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Safe head의 L1 origin이 reorg될 때 channel purge·rewind·replay를 검증하는 deterministic fixture를 설계하세요.",
+          "safe로 표시한 지점의 기준 L1 블록이 바뀌었을 때 채널을 비우고 이전 지점부터 다시 실행하는 시험을 설계해 보자.",
         answerChecklist: [
-          "pinned fork/version",
-          "old/new L1 branches",
-          "origin identification",
-          "unsafe/safe states",
-          "channel purge",
-          "rewind",
-          "replay",
-          "root/receipt parity",
+          "고정한 포크와 버전",
+          "이전과 새 L1 가지",
+          "기준 블록 식별",
+          "unsafe와 safe 상태",
+          "채널 비우기",
+          "되돌리기",
+          "다시 실행",
+          "루트와 영수증 대조",
         ],
         requiredConcepts: ["rollup-deterministic-derivation-pipeline"],
         sectionId: "comparison",
@@ -126716,17 +126716,17 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "정상·누락 frame·중복 batch·sequencer halt·invalid claim/proof·challenge timeout의 paired release gate를 설계하세요.",
+          "같은 입력으로 두 구현을 시험해 보자. 정상 입력과 조각 누락, 중복 묶음, 시퀀서 중단, 틀린 주장과 증명, 이의 제기 기한 초과를 비교하려면 어떤 결과가 필요할까?",
         answerChecklist: [
-          "same L1/L2 versions",
-          "same fixtures",
-          "all failure classes",
-          "derived payload",
-          "typed outcome",
-          "root/receipt parity",
-          "p95 after parity",
-          "canary",
-          "rollback",
+          "같은 L1과 L2 버전",
+          "같은 시험 자료",
+          "모든 실패 유형",
+          "복원한 실행 자료",
+          "유형별 결과",
+          "루트와 영수증 대조",
+          "일치 후 지연의 95백분위수",
+          "일부만 먼저 적용",
+          "이전 버전으로 복귀",
         ],
         requiredConcepts: [
           "rollup-deterministic-derivation-pipeline",
@@ -126741,45 +126741,45 @@ export const ARTICLE_LEARNING: Readonly<
         title: "OP Stack · L2 Chain Derivation",
         href: "https://specs.optimism.io/protocol/derivation.html",
         problem:
-          "서로 다른 node가 L1 데이터에서 동일한 L2 chain과 safe head를 재현해야 합니다.",
+          "서로 다른 노드가 L1 자료에서 같은 L2 체인과 같은 safe 지점을 재현해야 한다.",
         contribution:
-          "Retrieval·frame·channel·batch·payload 단계와 reset 규칙을 공식 규격으로 연결합니다.",
+          "자료 수집부터 조각과 채널, 거래 묶음, 실행 자료를 만드는 순서와 초기화 규칙을 명세에 따라 잇는다.",
         assumptions:
-          "대상 OP Stack fork와 L1 canonical view·configuration version을 고정합니다.",
+          "OP Stack의 대상 포크와 L1에서 선택한 체인, 설정 버전을 고정한다.",
         evidenceScope:
-          "OP Stack derivation pipeline과 unsafe·safe·finalized state 전이에 한정합니다.",
+          "OP Stack의 입력 복원과 unsafe, safe, finalized 사이의 전환을 설명한다.",
         notClaim:
-          "모든 rollup이 같은 pipeline을 쓰거나 sequencer liveness가 보장된다는 뜻은 아닙니다.",
+          "모든 롤업이 같은 절차를 쓰거나 시퀀서가 중단 없이 처리할 수 있다는 보장은 없다.",
         sectionId: "paper-op-derivation",
       },
       {
         title: "OP Stack · Fault Proof",
         href: "https://specs.optimism.io/fault-proof/index.html",
         problem:
-          "L1이 L2 전체 실행 없이 잘못된 output claim을 판정해야 합니다.",
+          "L1에서 L2 전체를 실행하지 않고도 잘못된 결과를 판정할 수 있어야 한다.",
         contribution:
-          "Agreed pre-state·L1 data·preimage oracle에서 fault-proof program을 재현하는 경계를 정의합니다.",
+          "합의한 이전 상태와 L1 자료, 원문 자료를 제공하는 장치(preimage oracle)를 바탕으로 오류 증명 프로그램을 재현하는 조건을 정한다.",
         assumptions:
-          "지정된 VM·game·preimage와 contract version을 함께 고정합니다.",
+          "지정된 가상 머신과 분쟁 규칙, 원문 입력과 계약 버전을 고정한다.",
         evidenceScope:
-          "OP Stack fault proof program과 dispute 입력의 공식 의미에 한정합니다.",
+          "OP Stack의 오류 증명 프로그램과 분쟁 절차에서 쓰는 입력을 설명한다.",
         notClaim:
-          "모든 optimistic rollup game·permissionless 참여·경제적 안전성을 보장하지 않습니다.",
+          "다른 옵티미스틱 롤업의 분쟁 규칙과 자유로운 참여, 경제적 안전성까지 보장하지는 않는다.",
         sectionId: "paper-op-fault-proof",
       },
       {
         title: "Ethereum.org · Optimistic rollups",
         href: "https://ethereum.org/developers/docs/scaling/optimistic-rollups/",
         problem:
-          "Off-chain execution을 Ethereum data와 challenge settlement에 연결해 설명해야 합니다.",
+          "체인 밖의 실행이 이더리움의 게시 자료 및 이의 제기를 통한 정산과 어떻게 연결되는지 설명해야 한다.",
         contribution:
-          "Batch·state commitment·challenge period·fault proof의 일반 흐름을 제공합니다.",
+          "거래 묶음과 상태를 가리키는 값, 이의 제기 기간과 오류 증명이 이어지는 일반적인 순서를 설명한다.",
         assumptions:
-          "일반 overview와 개별 rollup의 현재 protocol spec을 구분해 사용합니다.",
+          "일반적인 개요와 롤업별로 현재 적용되는 프로토콜 명세를 구분한다.",
         evidenceScope:
-          "Optimistic rollup의 공통 개념과 DA 의존성 설명에 사용합니다.",
+          "옵티미스틱 롤업의 공통 개념과 데이터 가용성이 필요한 이유를 설명한다.",
         notClaim:
-          "특정 rollup fee·withdrawal time·proof-game 안전성을 고정하지 않습니다.",
+          "특정 롤업의 수수료와 출금 시간, 분쟁 절차의 안전성은 별도로 확인한다.",
         sectionId: "paper-optimistic-rollup",
       },
     ],
@@ -126787,26 +126787,26 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/da-theory": {
     entryLevel: true,
     entryNote:
-      "유한체·KZG·erasure coding을 안다고 가정하지 않고 책의 일부 page와 전체 책 availability를 구분하는 예에서 시작합니다.",
+      "책 한 쪽과 나머지 책장을 구분하는 예부터 읽는다. 유한체와 KZG, 소거 부호를 미리 알 필요는 없다.",
     coreIdea:
-      "DA는 authenticity·encoding validity·network availability를 분리하며 EIP-4844 full download, PeerDAS 1D column, Celestia 2D square를 서로 다른 구조로 다룹니다.",
+      "데이터 가용성(DA)을 살필 때는 받은 조각의 진위, 인코딩 규칙과 실제 응답을 구분한다. EIP-4844의 전체 수신과 PeerDAS의 1차원 확장, 셀레스티아의 2차원 확장을 차례로 비교한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "availability-authenticity-validity-separation",
-        role: "Proof와 network availability가 답하는 질문을 나눕니다.",
+        role: "증명으로 확인할 수 있는 내용과 네트워크에서 따로 확인할 내용을 나눈다.",
       },
       {
         id: "eip4844-full-download-da-boundary",
-        role: "EIP-4844 sidecar 전체 수신과 후속 DAS를 구분합니다.",
+        role: "EIP-4844에서 사이드카 전체를 받는 방식과 후속 표본 검사를 구분한다.",
       },
       {
         id: "peerdas-one-dimensional-column-sampling",
-        role: "PeerDAS의 1D row extension과 column sampling을 설명합니다.",
+        role: "PeerDAS의 1차원 확장으로 각 행을 늘리고 열을 표본으로 뽑는 과정을 설명한다.",
       },
       {
         id: "celestia-two-dimensional-das",
-        role: "Celestia의 2D extended data square를 별도 구조로 설명합니다.",
+        role: "셀레스티아가 자료를 담은 정사각형을 2차원으로 늘리는 과정을 설명한다.",
       },
     ],
     conceptExplanations: [
@@ -126814,47 +126814,47 @@ export const ARTICLE_LEARNING: Readonly<
         id: "availability-authenticity-validity-separation",
         sectionId: "overview",
         intuition:
-          "책 한 page가 진짜인지, 인쇄 순서가 맞는지, 나머지 page를 실제로 받을 수 있는지는 서로 다른 질문입니다.",
+          "책 한 쪽이 진짜인지, 인쇄 순서가 맞는지, 나머지 쪽을 받을 수 있는지는 따로 확인해야 한다.",
         workedExample:
-          "KZG cell proof, Reed–Solomon reconstruction, 여러 peer의 deadline response를 각각 authenticity·encoding·availability receipt로 남깁니다.",
+          "진위를 확인한 기록에는 KZG 셀 증명을, 인코딩 기록에는 리드·솔로몬 복원 결과를 남긴다. 가용성을 살필 때는 여러 노드가 기한 안에 응답했는지 기록한다.",
         boundary:
-          "Commitment opening 하나의 성공을 전체 data availability나 application state validity로 확대하지 않습니다.",
+          "값 하나가 약속과 맞아도 전체 자료를 구할 수 있는지와 애플리케이션 상태가 올바른지는 따로 확인한다.",
       },
       {
         id: "eip4844-full-download-da-boundary",
         sectionId: "eip4844",
         intuition:
-          "Transaction에는 화물 송장 번호를 두고 blob 화물은 별도 sidecar로 운반하되 node가 화물 전체를 받는 단계입니다.",
+          "거래에는 송장 번호를 적고 화물에 해당하는 블롭은 사이드카로 나눠 보낸다. 합의 노드는 화물 전체를 받는다.",
         workedExample:
-          "4,096 field elements×32 bytes로 131,072-byte blob을 만들고 versioned hash가 type-3 transaction과 KZG commitment를 묶습니다.",
+          "4,096개 원소에 각각 32바이트를 쓰면 블롭 크기는 131,072바이트다. 버전 해시가 3번 형식 거래와 KZG 약속값을 잇는다.",
         boundary:
-          "EIP-4844 자체를 cell sampling이나 PeerDAS 부분 custody가 이미 적용된 protocol로 설명하지 않습니다.",
+          "셀을 뽑아 검사하거나 PeerDAS처럼 일부 열을 맡아 보관하는 방식은 EIP-4844 이후에 나왔다.",
       },
       {
         id: "peerdas-one-dimensional-column-sampling",
         sectionId: "peerdas",
         intuition:
-          "각 긴 문서 행을 가로로 두 배 늘린 뒤 여러 행의 같은 세로 위치를 한 묶음으로 보관하는 방식입니다.",
+          "문서의 각 줄을 가로로 두 배 늘린 뒤 모든 줄의 같은 위치를 한 묶음으로 보관한다.",
         workedExample:
-          "각 blob row를 1D RS extension하고 같은 cell index를 모든 rows에서 모아 custody·sample data column으로 사용합니다.",
+          "각 블롭 행에 1차원 리드·솔로몬 부호를 적용한다. 모든 행에서 같은 번호의 셀을 모은 데이터 열을 보관하고 표본으로 뽑는다.",
         boundary:
-          "쌓인 matrix 모양을 Celestia처럼 행과 열을 모두 code한 2D square로 해석하지 않습니다.",
+          "칸이 표처럼 배열돼도 셀레스티아처럼 가로와 세로를 모두 늘린 2차원 부호로 읽으면 안 된다.",
       },
       {
         id: "celestia-two-dimensional-das",
         sectionId: "celestia",
         intuition:
-          "4×4 퍼즐의 가로와 세로에 모두 복원 힌트를 붙여 8×8 퍼즐판을 만드는 방식입니다.",
+          "4×4 퍼즐의 가로와 세로에 복원용 조각을 붙이면 8×8 퍼즐판이 된다.",
         workedExample:
-          "16 source cells를 row·column extension해 64 total cells와 rate 1/4의 extended data square를 만듭니다.",
+          "원본 16칸의 행과 열을 늘려 64칸을 만든다. 확장한 정사각형에서 부호율은 1/4이다.",
         boundary:
-          "이 2D rate·sample 단위를 PeerDAS의 1D extension이나 EIP-4844 full download에 그대로 적용하지 않습니다.",
+          "이 2차원 구조의 부호율과 표본 단위는 PeerDAS의 1차원 확장이나 EIP-4844의 전체 수신에 그대로 쓸 수 없다.",
       },
     ],
     conceptStages: [
       {
         label: "01 separate",
-        relation: "Authenticity·validity·availability를 나눕니다.",
+        relation: "조각의 진위와 계산의 유효성, 자료의 가용성을 나눠 본다.",
         concepts: [
           "availability-authenticity-validity-separation",
           "data-availability-sampling-boundary",
@@ -126862,7 +126862,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 encode",
-        relation: "RS와 2D extension의 복원 threshold를 이해합니다.",
+        relation: "리드·솔로몬 부호와 2차원 확장에서 복원하려면 어떤 조건이 필요한지 살핀다.",
         concepts: [
           "reed-solomon-evaluation-code",
           "erasure-code-rate-overhead",
@@ -126871,7 +126871,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 transport",
-        relation: "EIP-4844 transaction과 full sidecar를 연결합니다.",
+        relation: "EIP-4844 거래와 함께 보내는 사이드카에 무엇이 들어가는지 살핀다.",
         concepts: [
           "eip4844-transaction-sidecar-boundary",
           "eip4844-versioned-hash-binding",
@@ -126880,7 +126880,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "04 sample",
-        relation: "PeerDAS 1D와 Celestia 2D를 별도로 비교합니다.",
+        relation: "PeerDAS의 1차원 확장과 셀레스티아의 2차원 확장을 비교한다.",
         concepts: [
           "peerdas-one-dimensional-column-sampling",
           "celestia-two-dimensional-das",
@@ -126891,15 +126891,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "책 page 예에서 authenticity·encoding validity·network availability가 답하는 질문과 evidence를 구분하세요.",
+          "책 한 쪽의 진위와 인쇄 규칙, 나머지 쪽을 구할 수 있는지에 관한 질문에 각각 어떤 증거로 답할까?",
         answerChecklist: [
-          "commitment proof",
-          "cell membership",
-          "RS profile",
-          "reconstruction",
-          "peer response",
-          "deadline",
-          "state validity separate",
+          "약속값에 관한 증명",
+          "해당 셀이 속하는지 확인",
+          "리드·솔로몬 부호의 설정",
+          "복원 결과",
+          "다른 노드의 응답",
+          "응답 기한",
+          "상태 유효성은 별도로 검증",
         ],
         requiredConcepts: ["availability-authenticity-validity-separation"],
         sectionId: "overview",
@@ -126907,15 +126907,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "(n=8,k=4) Reed–Solomon code의 rate·extra overhead·erasure threshold와 필요한 전제를 계산하세요.",
+          "리드·솔로몬 부호(n=8, k=4)의 부호율과 추가 공간 비율, 허용하는 누락 수를 어떤 전제로 계산할까?",
         answerChecklist: [
-          "rate 1/2",
-          "extra overhead 1",
-          "four source",
-          "four parity",
-          "any four exact points",
-          "known erasure positions",
-          "same profile",
+          "부호율 1/2",
+          "원본 대비 추가 공간 비율 1",
+          "원본 네 조각",
+          "여분 네 조각",
+          "서로 다른 임의의 네 지점에서 얻은 정확한 값",
+          "빠진 위치를 알고 있음",
+          "같은 부호 설정",
         ],
         requiredConcepts: [
           "reed-solomon-evaluation-code",
@@ -126926,15 +126926,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "EIP-4844 type-3 transaction·versioned hash·blob sidecar·EVM 접근·node download 경계를 설명하세요.",
+          "EIP-4844의 3번 형식 거래와 버전 해시, 블롭 사이드카는 어떻게 연결되며 EVM이 읽는 값과 합의 노드가 받는 자료는 어떻게 다를까?",
         answerChecklist: [
-          "versioned hash in transaction",
-          "blob sidecar",
-          "KZG commitment/proof",
-          "EVM no raw blob",
-          "131072 bytes",
-          "full sidecar download",
-          "not DAS sampling",
+          "거래에 담긴 버전 해시",
+          "블롭 사이드카",
+          "KZG 약속값과 증명",
+          "EVM은 블롭 원문을 직접 읽을 수 없음",
+          "131072바이트",
+          "사이드카 전체 수신",
+          "가용성 표본 검사는 후속 방식",
         ],
         requiredConcepts: [
           "eip4844-full-download-da-boundary",
@@ -126945,15 +126945,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "PeerDAS에서 blob row의 1D extension과 모든 row를 가로지르는 data column·50% reconstruction을 설명하세요.",
+          "PeerDAS에서 각 블롭 행을 1차원으로 확장하고 여러 행에 걸쳐 열을 만들면 왜 열 50%로 복원할 수 있을까?",
         answerChecklist: [
-          "one row per blob",
-          "1D double extension",
-          "same cell index",
-          "all blob rows",
-          "custody column",
-          "peer sampling",
-          "half columns reconstruct",
+          "블롭 하나에 행 하나",
+          "한 방향으로 두 배 확장",
+          "같은 셀 번호",
+          "모든 블롭 행에 걸쳐 묶음",
+          "맡아서 보관할 열",
+          "다른 노드에 표본 요청",
+          "절반의 열로 복원",
         ],
         requiredConcepts: ["peerdas-one-dimensional-column-sampling"],
         sectionId: "peerdas",
@@ -126961,15 +126961,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "k=4 Celestia식 2D extension의 source square·extended square·cell 수·rate를 계산하세요.",
+          "셀레스티아식 2차원 확장에서 k=4일 때 원본과 확장 정사각형의 모양, 칸 수와 부호율은 얼마일까?",
         answerChecklist: [
-          "4x4 source",
-          "16 source cells",
-          "row extension",
-          "column extension",
-          "8x8",
-          "64 total",
-          "rate 1/4",
+          "원본 4×4",
+          "원본 16칸",
+          "행 확장",
+          "열 확장",
+          "확장 결과 8×8",
+          "총 64칸",
+          "부호율 1/4",
         ],
         requiredConcepts: [
           "celestia-two-dimensional-das",
@@ -126980,15 +126980,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "KZG cell proof가 보장하는 authenticity와 보장하지 않는 availability·peer diversity·encoding validity를 구분하세요.",
+          "KZG 셀 증명으로 진위를 확인한 뒤에도 자료의 가용성과 노드의 다양성, 인코딩의 유효성을 따로 확인하는 이유는 무엇일까?",
         answerChecklist: [
-          "commitment binding",
-          "cell/value opening",
-          "pinned setup",
-          "not remaining cells",
-          "not peer diversity",
-          "not response deadline",
-          "not full encoding validity",
+          "약속값에 연결",
+          "셀이나 해당 지점의 값이 맞는지 확인",
+          "초기 설정 고정",
+          "다른 셀은 미확인",
+          "노드가 다양한지 미확인",
+          "기한 내 응답 여부 미확인",
+          "전체 인코딩의 유효성은 미확인",
         ],
         requiredConcepts: [
           "availability-authenticity-validity-separation",
@@ -126999,16 +126999,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "숨김 fraction 1/2와 independent sample 10회에서 miss·detect 확률을 계산하고 무효화 조건을 적으세요.",
+          "자료의 1/2을 숨겼을 때 독립적으로 표본을 10번 뽑아 놓칠 확률과 찾아낼 확률은 각각 얼마이며 어떤 조건에서 이 식을 쓰기 어려울까?",
         answerChecklist: [
-          "(1-f)^s",
-          "1/1024 miss",
-          "0.0977% miss",
-          "99.9023% detect",
-          "uniform",
-          "independent",
-          "unpredictable",
-          "eclipse/correlation invalid",
+          "놓칠 확률 (1−f)^s",
+          "놓칠 확률 1/1024",
+          "누락을 놓칠 확률 약 0.0977%",
+          "누락을 찾아낼 확률 약 99.9023%",
+          "균등하게 추출",
+          "표본 간 독립",
+          "미리 예측할 수 없는 위치",
+          "경로가 고립되거나 서로 영향을 주면 적용을 보류",
         ],
         requiredConcepts: ["data-availability-sampling-boundary"],
         sectionId: "sampling",
@@ -127016,16 +127016,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "EIP-4844·PeerDAS·Celestia를 encoding 차원·sample unit·custody·reconstruction·commitment 축으로 비교하세요.",
+          "EIP-4844와 PeerDAS, 셀레스티아를 확장 방향과 표본 단위, 보관과 복원 규칙, 약속값에 따라 어떻게 비교할까?",
         answerChecklist: [
-          "4844 no DAS extension",
-          "full sidecar",
-          "PeerDAS 1D rows",
-          "column unit",
-          "Celestia 2D",
-          "share unit",
-          "different rates",
-          "commitment versions pinned",
+          "EIP-4844에는 표본 검사용 확장이 없음",
+          "사이드카 전체 수신",
+          "PeerDAS의 행별 1차원 확장",
+          "열 단위",
+          "셀레스티아의 2차원 확장",
+          "좌표별 조각 단위",
+          "서로 다른 부호율",
+          "약속 방식의 버전 고정",
         ],
         requiredConcepts: [
           "eip4844-full-download-da-boundary",
@@ -127037,16 +127037,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "KZG proof가 통과했지만 같은 peer가 모든 표본 응답을 통제한 경우 무엇을 알 수 있고 무엇을 알 수 없는지 설명하세요.",
+          "KZG 증명은 맞지만 한 노드가 모든 표본 응답을 통제한다면 어디까지 확인할 수 있을까?",
         answerChecklist: [
-          "cell authenticity",
-          "commitment binding",
-          "remaining cells unknown",
-          "peer correlation",
-          "independence failure",
-          "eclipse risk",
-          "availability not established",
-          "execution validity separate",
+          "셀의 진위 확인",
+          "약속값과 일치",
+          "나머지 셀은 미확인",
+          "같은 노드를 거친 응답 간의 상관관계",
+          "독립성 불확실",
+          "네트워크 고립 가능성",
+          "가용성은 아직 미확인",
+          "실행 유효성은 따로 판단",
         ],
         requiredConcepts: [
           "availability-authenticity-validity-separation",
@@ -127057,16 +127057,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "설명용 (8,4) 코드에서 D1·P4·P6·P7을 받았을 때 복원 가능한 이유와 실제 프로토콜로 일반화하면 안 되는 값을 구분하세요.",
+          "(8,4) 예에서 D1·P4·P6·P7로 복원할 수 있는 이유는 무엇이며 실제 규격에서 다시 확인해야 하는 값은 무엇일까?",
         answerChecklist: [
-          "four distinct valid pieces",
-          "known indexes",
-          "same code profile",
-          "interpolation",
-          "recover D0-D3",
-          "toy n/k",
-          "protocol-specific cells",
-          "protocol-specific sampling",
+          "서로 다른 유효한 네 조각",
+          "위치 확인",
+          "같은 부호 설정",
+          "다항식 보간",
+          "D0부터 D3까지 복원",
+          "설명용 n과 k",
+          "프로토콜별 셀 규격",
+          "프로토콜별 표본 규칙",
         ],
         requiredConcepts: [
           "reed-solomon-evaluation-code",
@@ -127080,74 +127080,74 @@ export const ARTICLE_LEARNING: Readonly<
         title: "EIP-4844 · Shard Blob Transactions",
         href: "https://eips.ethereum.org/EIPS/eip-4844",
         problem:
-          "Rollup data를 EVM state보다 저렴한 임시 consensus data로 운반해야 합니다.",
+          "롤업 자료를 EVM 상태에 저장하는 비용보다 적은 비용으로 합의 계층에서 임시로 운반해야 한다.",
         contribution:
-          "Blob transaction·sidecar·KZG commitment·versioned hash·blob gas 경계를 정의합니다.",
+          "블롭 거래와 사이드카의 구성, KZG 약속값과 버전 해시의 관계, 블롭 가스 규칙을 정의했다.",
         assumptions:
-          "Target Ethereum fork와 EIP-4844 serialization·KZG setup을 고정합니다.",
+          "대상 이더리움 포크와 EIP-4844의 직렬화 규칙, KZG 초기 설정을 고정한다.",
         evidenceScope:
-          "Blob transaction과 sidecar의 protocol semantics에 한정합니다.",
+          "블롭 거래와 사이드카를 다루는 프로토콜의 규칙에 한정한다.",
         notClaim:
-          "후속 PeerDAS sampling·moving blob schedule·rollup validity를 보장하지 않습니다.",
+          "이 명세만으로는 후속 PeerDAS 표본 검사, 바뀌는 블롭 공급 일정과 롤업 실행의 유효성을 확인할 수 없다.",
         sectionId: "paper-eip4844",
       },
       {
         title: "Kate–Zaverucha–Goldberg · Polynomial Commitments",
         href: "https://www.iacr.org/archive/asiacrypt2010/6477178/6477178.pdf",
         problem:
-          "큰 polynomial을 compact하게 commit하고 평가값을 짧게 열어야 합니다.",
+          "큰 다항식의 약속값과 특정 지점의 값을 확인할 증명을 짧게 만들어야 한다.",
         contribution:
-          "Bilinear pairing과 structured reference를 이용한 constant-size commitment를 제시합니다.",
+          "쌍선형 페어링과 구조화한 참조 정보를 이용해 크기가 일정한 다항식 약속을 제시했다.",
         assumptions:
-          "논문의 algebraic security assumption과 setup model을 따릅니다.",
+          "논문의 대수적 보안 가정과 초기 설정 모형을 따른다.",
         evidenceScope:
-          "KZG polynomial commitment의 binding·opening construction에 한정합니다.",
+          "KZG에서 다항식에 값을 묶고 특정 지점의 값을 확인하는 방식에 한정한다.",
         notClaim:
-          "Network availability·PeerDAS 전체 안전·trusted setup 운영을 보장하지 않습니다.",
+          "네트워크의 가용성과 PeerDAS 전반의 안전성, 신뢰 설정 절차의 운영은 따로 살핀다.",
         sectionId: "paper-kzg",
       },
       {
         title: "EIP-7594 · PeerDAS",
         href: "https://eips.ethereum.org/EIPS/eip-7594",
         problem:
-          "모든 node가 모든 blob을 받는 Ethereum DA 대역폭을 줄여야 합니다.",
+          "이더리움에서 모든 노드가 모든 블롭을 받느라 쓰는 대역폭을 줄여야 한다.",
         contribution:
-          "1D row extension·cell proof·data-column custody와 sampling을 정의합니다.",
+          "행의 1차원 확장과 셀 증명, 데이터 열을 보관하고 표본으로 뽑는 방법을 정했다.",
         assumptions:
-          "EIP-4844와 target consensus parameters·custody profile을 고정합니다.",
+          "EIP-4844의 규칙과 사용하는 합의 설정값, 담당 열을 정하는 규칙을 고정한다.",
         evidenceScope:
-          "PeerDAS의 row·column·custody·sampling protocol에 한정합니다.",
+          "PeerDAS의 행과 열 구성, 보관과 표본 검사에 한정한다.",
         notClaim:
-          "Celestia식 2D square나 toy sample bound와 동일하다는 뜻은 아닙니다.",
+          "셀레스티아식 2차원 정사각형과 설명용 모형의 표본 확률은 별도로 살핀다.",
         sectionId: "paper-peerdas",
       },
       {
         title: "Celestia App Specification · Data Structures",
         href: "https://celestiaorg.github.io/celestia-app/data_structures.html",
         problem:
-          "Namespaced block data를 sampling·reconstruction 가능한 layout으로 commit해야 합니다.",
+          "이름 공간에 따라 나눈 블록 자료를 표본 검사와 복원이 가능한 모양으로 놓고 약속값을 남겨야 한다.",
         contribution:
-          "Data square·2D Reed–Solomon extension·namespaced commitment 구조를 설명합니다.",
+          "자료를 담은 정사각형과 2차원 리드·솔로몬 확장, 이름 공간을 구분하는 약속의 구조를 설명한다.",
         assumptions:
-          "확인한 Celestia app version과 data-square profile을 고정합니다.",
+          "확인한 셀레스티아 애플리케이션 버전과 정사각형 배치 규칙을 고정한다.",
         evidenceScope:
-          "Celestia application data structure의 2D layout에 한정합니다.",
+          "셀레스티아 애플리케이션이 자료를 2차원으로 배치하는 구조에 한정한다.",
         notClaim:
-          "모든 DA network가 같은 layout·sample threshold를 사용한다는 뜻은 아닙니다.",
+          "다른 네트워크에서 자료를 놓는 방식과 필요한 표본 수는 다를 수 있다.",
         sectionId: "paper-celestia-2d",
       },
       {
         title: "Fraud and Data Availability Proofs",
         href: "https://arxiv.org/abs/1809.09044",
         problem:
-          "Light client가 전체 block 없이 withholding과 invalid encoding을 탐지해야 합니다.",
+          "가벼운 클라이언트가 블록 전체를 받지 않고도 자료가 빠졌거나 인코딩이 잘못된 사실을 확인해야 한다.",
         contribution:
-          "2D erasure-coded Merkle tree·sampling·fraud proof construction을 제시합니다.",
+          "2차원 소거 부호를 적용한 머클 트리에 표본 검사와 잘못을 입증하는 증명을 결합했다.",
         assumptions:
-          "논문의 2D code·network·sampling·rebroadcast model을 따릅니다.",
-        evidenceScope: "논문의 2D DAS construction과 확률적 경계에 한정합니다.",
+          "논문의 2차원 부호와 네트워크, 표본 추출과 재전파 모형을 따른다.",
+        evidenceScope: "논문의 2차원 가용성 표본 검사와 해당 모형의 확률 범위에 한정한다.",
         notClaim:
-          "EIP-4844나 PeerDAS가 그대로 같은 construction을 구현한다는 뜻은 아닙니다.",
+          "EIP-4844와 PeerDAS에서 이 논문의 구조를 그대로 사용한다고 볼 수는 없다.",
         sectionId: "paper-fraud-da",
       },
     ],
@@ -127155,31 +127155,31 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/da-validation": {
     entryLevel: false,
     entryNote:
-      "데이터 가용성 개념 글의 4→8 조각 사례와 진위·인코딩·가용성 경계를 그대로 사용해 운영 변경을 검증합니다.",
+      "자료 가용성 글에서 본 4→8 조각 사례로 운영 변경을 시험한다. 진위와 인코딩, 가용성 판정을 구별한다.",
     coreIdea:
-      "DA 변경은 protocol·layout·setup·peer 조건을 고정한 paired run에서 정상·숨김·오염·restart 결과와 복원 root, 자원 정리, rollback 재통과를 확인한 뒤에만 비용을 비교합니다.",
+      "프로토콜과 배치, 초기 설정과 노드 조건을 맞춘 두 실행에 정상과 누락, 잘못된 조각, 재시작을 재생한다. 판정과 복원 루트, 자원 정리가 같고 되돌린 뒤에도 통과해야 비용을 비교한다.",
     assumedKnowledge: [
       {
         id: "availability-authenticity-validity-separation",
-        role: "장애가 어느 판정 경계에서 발생했는지 나눕니다.",
+        role: "어떤 검사에서 장애를 발견했는지 나눠 본다.",
       },
       {
         id: "peerdas-one-dimensional-column-sampling",
-        role: "PeerDAS candidate의 실제 표본 단위와 복원 조건을 고정합니다.",
+        role: "PeerDAS 변경안이 실제로 쓰는 표본 단위와 복원 조건을 고정한다.",
       },
       {
         id: "data-availability-sampling-boundary",
-        role: "표본 확률이 성립하는 peer·독립성 전제를 고정합니다.",
+        role: "표본 확률을 계산하려면 노드와 경로가 어떤 조건에서 독립적이어야 하는지 정한다.",
       },
     ],
     introducedHere: [
       {
         id: "da-validation-run-manifest",
-        role: "프로토콜부터 fault schedule까지 paired run의 입력을 고정합니다.",
+        role: "두 실행에 같은 프로토콜과 장애 일정을 포함한 실험 입력을 쓴다.",
       },
       {
         id: "da-typed-outcome-recovery-gate",
-        role: "실패 원인별 판정과 rollback 재통과를 채택 조건으로 묶습니다.",
+        role: "원인별 판정과 되돌린 뒤의 재검사를 채택 조건으로 삼는다.",
       },
     ],
     conceptExplanations: [
@@ -127187,32 +127187,32 @@ export const ARTICLE_LEARNING: Readonly<
         id: "da-validation-run-manifest",
         sectionId: "environment",
         intuition:
-          "같은 시험지와 같은 시간 제한을 두 구현에 나눠 주는 것과 같습니다.",
+          "두 구현에 같은 시험지를 주고 같은 시간 안에 풀도록 한다고 생각해 보자.",
         workedExample:
-          "v1.6.1 Fulu 규격, D0~D3, (8,4) profile, setup digest, peer 응답과 fault schedule을 base·candidate에 동일하게 고정합니다.",
+          "Fulu 규격 v1.6.1, D0~D3, (8,4) 부호 설정, 초기 설정의 요약값, 노드 응답과 장애 일정을 기존 구현과 변경안에 똑같이 적용한다.",
         boundary:
-          "서로 다른 protocol의 절대 성능이나 production 안전성을 이 manifest 하나로 비교하지 않습니다.",
+          "이 명세 하나로 다른 프로토콜과의 절대 성능 차이나 운영 환경의 안전성을 판정하지 않는다.",
       },
       {
         id: "da-typed-outcome-recovery-gate",
         sectionId: "decision",
         intuition:
-          "실패를 한 개의 빨간 불로 합치지 않고 잘못된 조각·인코딩·숨김·마감 초과를 따로 기록한 뒤 되돌리기도 시험합니다.",
+          "조각 증명 오류와 인코딩 오류, 자료 누락과 마감 초과를 따로 기록하고 원래 설정으로 되돌려 본다.",
         workedExample:
-          "Bad proof는 INVALID_PROOF, 임계값 미만 응답은 UNAVAILABLE, 늦은 응답은 TIMEOUT으로 남기고 rollback 뒤 같은 fixture를 재생합니다.",
+          "증명이 틀리면 INVALID_PROOF, 임계값보다 적게 받으면 UNAVAILABLE, 응답이 늦으면 TIMEOUT을 기록한다. 되돌린 뒤에 같은 시험을 다시 한다.",
         boundary:
-          "Process 재시작만으로 복구를 완료하거나 정합성 확인 전에 성능 우위로 채택하지 않습니다.",
+          "프로세스를 다시 띄운 뒤에도 복구를 입증해야 한다. 정합성을 확인하기 전에 성능만 보고 변경을 채택하면 안 된다.",
       },
     ],
     conceptStages: [
       {
         label: "01 pin",
-        relation: "프로토콜·layout·setup·network·runtime을 고정합니다.",
+        relation: "프로토콜과 자료 배치, 초기 설정, 네트워크와 실행 환경을 고정한다.",
         concepts: ["da-validation-run-manifest"],
       },
       {
         label: "02 replay",
-        relation: "같은 정상·장애 입력을 base와 candidate에 재생합니다.",
+        relation: "같은 정상 입력과 장애 입력을 기존 구현과 변경안에 재생한다.",
         concepts: [
           "availability-authenticity-validity-separation",
           "data-availability-sampling-boundary",
@@ -127221,12 +127221,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "03 recover",
         relation:
-          "Restart·rollback 뒤 typed outcome과 복원 root를 다시 확인합니다.",
+          "재시작하고 되돌린 뒤 원인별 판정과 복원 루트를 다시 확인한다.",
         concepts: ["da-typed-outcome-recovery-gate"],
       },
       {
         label: "04 decide",
-        relation: "정합성 뒤에만 비용을 비교하고 ADR을 남깁니다.",
+        relation: "정합성을 확인한 뒤에만 비용을 비교하고 설계 결정 기록(ADR)을 남긴다.",
         concepts: [
           "da-validation-run-manifest",
           "da-typed-outcome-recovery-gate",
@@ -127237,15 +127237,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "DA paired run manifest에서 고정해야 할 여섯 영역과 빠졌을 때의 혼동을 설명하세요.",
+          "가용성 검사를 한 쌍으로 재현하려면 명세에 어떤 여섯 영역을 고정해야 하며 각 영역이 빠지면 무엇을 혼동할까?",
         answerChecklist: [
-          "protocol/fork",
-          "encoding layout",
-          "commitment setup",
-          "network/custody",
-          "corpus",
-          "runtime",
-          "same candidate scope",
+          "프로토콜과 포크",
+          "인코딩 배치",
+          "약속의 초기 설정",
+          "네트워크와 보관 규칙",
+          "시험 자료",
+          "실행 환경",
+          "같은 범위의 변경만 비교",
         ],
         requiredConcepts: ["da-validation-run-manifest"],
         sectionId: "environment",
@@ -127253,15 +127253,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Blob·extended pieces·commitment·custody·peer response·availability outcome의 authoritative writer를 구분하세요.",
+          "블롭과 확장 조각, 약속값과 보관 배정, 응답과 가용성 판정은 각각 누가 정하고 기록할까?",
         answerChecklist: [
-          "publisher",
-          "encoder",
-          "commitment producer",
-          "protocol identity rule",
-          "network client",
-          "availability verifier",
-          "collector read-only",
+          "게시자",
+          "인코더",
+          "약속값 생성자",
+          "프로토콜의 노드 식별 규칙",
+          "네트워크 클라이언트",
+          "가용성 검증기",
+          "수집기는 읽기만 가능",
         ],
         requiredConcepts: ["da-validation-run-manifest"],
         sectionId: "ownership",
@@ -127269,15 +127269,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "D1·P4·P6·P7 정상 기준선에서 남겨야 할 세 receipt를 설명하세요.",
+          "D1·P4·P6·P7을 받은 정상 시험에서 남길 세 가지 기록은 무엇일까?",
         answerChecklist: [
-          "piece index",
-          "peer",
-          "proof pass",
-          "deadline pass",
-          "four valid pieces",
-          "decoded root",
-          "typed outcomes",
+          "조각 번호",
+          "응답 노드",
+          "증명 확인",
+          "응답 기한 충족",
+          "유효 조각 네 개",
+          "복원한 루트",
+          "원인별 판정",
         ],
         requiredConcepts: ["da-typed-outcome-recovery-gate"],
         sectionId: "baseline",
@@ -127285,14 +127285,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "복원 임계값 미만 응답과 올바르지만 늦은 응답을 다른 결과로 기록해야 하는 이유를 설명하세요.",
+          "응답이 복원 임계값에 못 미친 경우와 올바른 응답이 늦게 도착한 경우를 나눠 적는 이유는 무엇일까?",
         answerChecklist: [
-          "UNAVAILABLE",
-          "TIMEOUT",
-          "threshold",
-          "deadline",
-          "late response",
-          "no stale reuse",
+          "자료 부족은 UNAVAILABLE",
+          "시간 초과는 TIMEOUT",
+          "복원 임계값",
+          "응답 기한",
+          "지연 응답 기록",
+          "이전 응답 재사용 금지",
         ],
         requiredConcepts: [
           "availability-authenticity-validity-separation",
@@ -127303,14 +127303,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Bad proof·wrong parity·wrong index·duplicate response의 기대 결과와 decoder 입력 여부를 구분하세요.",
+          "잘못된 증명과 여분 값, 틀린 조각 번호와 중복 응답은 각각 어떤 판정을 내리고 복원기에 넘길지 어떻게 정할까?",
         answerChecklist: [
-          "INVALID_PROOF",
-          "ENCODING_FAILURE",
-          "INDEX rejection",
-          "DUPLICATE rejection",
-          "bad piece excluded",
-          "coverage not increased",
+          "틀린 증명은 INVALID_PROOF",
+          "잘못된 여분 값은 ENCODING_FAILURE",
+          "틀린 번호는 INDEX로 거절",
+          "중복은 DUPLICATE로 거절",
+          "잘못된 조각을 복원기 입력에서 제외",
+          "유효 조각 수를 늘리지 않음",
         ],
         requiredConcepts: [
           "availability-authenticity-validity-separation",
@@ -127321,16 +127321,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "DA candidate rollback 뒤 재진입 전에 다시 확인할 상태를 설명하세요.",
+          "변경안을 되돌린 뒤 다시 요청을 받기 전까지 어떤 상태를 확인할까?",
         answerChecklist: [
-          "binary/config/setup/layout",
-          "normal fixture",
-          "withholding",
-          "bad proof",
-          "wrong parity",
-          "restart",
-          "resource baseline",
-          "traffic reopen last",
+          "실행 파일과 구성, 초기 설정과 자료 배치",
+          "정상 시험 자료",
+          "자료 누락",
+          "잘못된 증명",
+          "틀린 여분 값",
+          "재시작",
+          "기준 자원 상태",
+          "마지막에 요청 재개",
         ],
         requiredConcepts: ["da-typed-outcome-recovery-gate"],
         sectionId: "recovery",
@@ -127338,15 +127338,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Base와 candidate가 다른 protocol이면 같은 paired run으로 성능 우위를 결론 낼 수 없는 이유와 대안을 설명하세요.",
+          "기존 구현과 변경안이 다른 프로토콜을 쓴다면 두 실행의 성능을 곧바로 비교하기 어려운 이유는 무엇이며 어떤 비교가 가능할까?",
         answerChecklist: [
-          "different semantics",
-          "different layout",
-          "different threshold",
-          "different custody",
-          "not paired implementation change",
-          "separate workload contract",
-          "no universal winner",
+          "동작 규칙 차이",
+          "자료 배치 차이",
+          "복원 임계값 차이",
+          "보관 규칙 차이",
+          "같은 구현의 변경 전후로 묶기 어려움",
+          "작업 조건을 따로 정의",
+          "모든 조건에서 우월하다고 결론 내릴 수 없음",
         ],
         requiredConcepts: ["da-validation-run-manifest"],
         sectionId: "environment",
@@ -127354,16 +127354,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Custody 저장 직후와 표본 요청 중간 restart에서 중복·누락을 찾을 receipt를 설계하세요.",
+          "담당 자료를 저장한 직후와 표본 요청 도중에 재시작했다면 중복과 누락을 어떤 기록으로 찾을까?",
         answerChecklist: [
-          "run ID",
-          "custody assignment",
-          "persisted digest",
-          "inflight request",
-          "response identity",
-          "deduplication",
-          "decoded root",
-          "cleanup counters",
+          "실행 ID",
+          "보관 배정",
+          "저장한 요약값",
+          "처리 중인 요청",
+          "응답 식별 정보",
+          "중복 제거",
+          "복원 루트",
+          "자원 정리 계수기",
         ],
         requiredConcepts: ["da-typed-outcome-recovery-gate"],
         sectionId: "experiment",
@@ -127371,16 +127371,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Correctness·resource·recovery·cost 지표를 어떤 순서로 판정해야 하는지 설명하세요.",
+          "정합성과 자원 한도, 복구와 비용을 어떤 순서로 확인할까?",
         answerChecklist: [
-          "typed outcome first",
-          "decoded root",
-          "bounded inflight/buffer",
-          "restart",
-          "rollback",
-          "bandwidth",
-          "CPU/memory",
-          "p95 last",
+          "원인별 판정부터 확인",
+          "복원 루트",
+          "처리 중인 요청과 버퍼 한도",
+          "재시작",
+          "원래 설정으로 복구",
+          "대역폭",
+          "CPU와 메모리",
+          "마지막에 p95 확인",
         ],
         requiredConcepts: ["da-typed-outcome-recovery-gate"],
         sectionId: "metrics",
@@ -127388,16 +127388,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "현재 proposed 결정을 accepted 또는 rejected로 바꾸는 조건을 ADR 형식으로 정리하세요.",
+          "제안 단계를 채택이나 기각으로 바꿀 조건을 설계 결정 기록(ADR)에 어떻게 남길까?",
         answerChecklist: [
-          "fixture parity",
-          "bounded resource",
-          "rollback replay",
-          "traceable outcome",
-          "measured SLO",
-          "wrong AVAILABLE reject",
-          "custody leak reject",
-          "unsupported combination reject",
+          "시험별 결과 일치",
+          "자원 한도 충족",
+          "되돌린 뒤 재생",
+          "추적 가능한 판정",
+          "실측한 서비스 수준 목표",
+          "잘못된 AVAILABLE 판정은 기각",
+          "보관 상태가 남으면 기각",
+          "지원하지 않는 조합은 기각",
         ],
         requiredConcepts: [
           "da-validation-run-manifest",
@@ -127411,27 +127411,27 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Ethereum consensus-specs v1.6.1 · Fulu DAS core",
         href: "https://github.com/ethereum/consensus-specs/blob/v1.6.1/specs/fulu/das-core.md",
         problem:
-          "PeerDAS의 data column·custody·sampling·reconstruction 기준을 고정해야 합니다.",
+          "PeerDAS에서 데이터 열의 구성과 보관, 표본 검사와 복원 기준을 고정해야 한다.",
         contribution:
-          "Version-pinned Fulu DAS types와 helper·custody·reconstruction semantics를 제공합니다.",
+          "특정 버전의 Fulu DAS 자료형과 보조 함수, 보관과 복원 규칙을 제공한다.",
         assumptions:
-          "v1.6.1의 mainnet configuration과 대상 client가 이 규격을 구현한다고 가정합니다.",
-        evidenceScope: "공식 protocol semantics에 한정합니다.",
+          "v1.6.1의 메인넷 설정을 쓰며 대상 클라이언트가 이 규격을 구현한다고 가정한다.",
+        evidenceScope: "공식 명세에서 정한 프로토콜 동작에 한정한다.",
         notClaim:
-          "대상 client의 성능·복구 결과나 이후 fork 호환성을 보장하지 않습니다.",
+          "대상 클라이언트의 성능과 복구 결과, 이후 포크와의 호환성은 따로 확인해야 한다.",
         sectionId: "evidence",
       },
       {
         title: "Celestia App v10.5.0 · Data square layout",
         href: "https://github.com/celestiaorg/celestia-app/blob/v10.5.0/specs/src/data_square_layout.md",
         problem:
-          "Celestia의 2차원 data-square layout을 고정된 버전에서 비교해야 합니다.",
-        contribution: "v10.5.0의 공식 application layout을 제공합니다.",
+          "셀레스티아가 자료를 2차원 정사각형에 놓는 방법을 같은 버전에서 비교해야 한다.",
+        contribution: "셀레스티아 애플리케이션 v10.5.0이 사용하는 공식 자료 배치를 설명한다.",
         assumptions:
-          "Celestia app v10.5.0 source와 해당 chain configuration을 따릅니다.",
-        evidenceScope: "Data-square layout 비교에 한정합니다.",
+          "셀레스티아 애플리케이션 v10.5.0의 소스와 해당 체인 설정을 따른다.",
+        evidenceScope: "정사각형의 자료 배치를 비교하는 데 한정한다.",
         notClaim:
-          "PeerDAS와 동일한 workload·성능·복구 semantics라는 뜻은 아닙니다.",
+          "PeerDAS와 처리할 작업량이나 성능, 복구 규칙이 같다고 볼 수는 없다.",
         sectionId: "evidence",
       },
     ],
@@ -139591,105 +139591,105 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/robinhood-chain-blob-demand": {
     entryLevel: true,
     entryNote:
-      "같은 작은 사례를 10단계에서 추적합니다. 공식 문서는 2026-10-04 확인했고 가정 수치·개발 명세·실제 배포를 구분합니다.",
+      "가상의 네 블록을 10단계에 걸쳐 추적한다. 공식 문서의 첫 확인일은 2026-10-04다. 설명용 수치와 개발 명세, 실제 배포를 구별한다.",
     coreIdea:
-      "블록별 개수·기간 평균·공급 설정·게시자 기여·자료 전송 비용은 다른 계산이며 가정과 관측을 분리해야 합니다.",
+      "블록별 개수와 기간 평균, 공급 설정과 게시자의 몫, 전송 비용을 각각 계산한다. 가정한 수치와 실제로 측정한 값도 따로 적는다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "blob-demand-average-target-peak-split",
-        role: "한 번의 최고치와 기간 평균은 다른 질문에 답합니다.",
+        role: "한 블록의 최고치와 기간 평균을 구분한다.",
       },
       {
         id: "single-rollup-blob-demand-concentration",
-        role: "전체 사용량과 한 게시자의 기여를 같은 분모로 계산합니다.",
+        role: "같은 기간의 전체 사용량을 분모로 한 게시자의 비중을 구한다.",
       },
       {
         id: "eip7892-bpo-parameter-only-fork",
-        role: "기본 설정과 그 설정을 사용하는 네트워크 일정을 함께 읽습니다.",
+        role: "기본 설정이 적용되는 네트워크의 일정도 확인한다.",
       },
       {
         id: "sparse-blobpool-capacity-precondition",
-        role: "자료 수를 줄이는 일과 같은 자료의 전송량을 줄이는 일은 다릅니다.",
+        role: "게시한 자료 수를 줄일 때와 같은 자료를 적게 전송할 때를 비교한다.",
       },
     ],
     conceptExplanations: [
       {
         id: "blob-demand-average-target-peak-split",
         sectionId: "target-vs-average",
-        intuition: "한 번의 최고치와 기간 평균은 다른 질문에 답합니다.",
-        workedExample: "18·10·6·6의 평균10, 목표14, 최대21을 구분합니다.",
+        intuition: "한 블록의 최고치와 기간 평균을 구분한다.",
+        workedExample: "18·10·6·6개의 평균 10개를 목표 14개와 상한 21개에 대조한다.",
         boundary:
-          "실제 관측에는 기간·재현 쿼리가 필요하며, 평균이 target보다 작아도 EIP-7918 하한 분기 때문에 실제 비용 하락을 단정할 수 없습니다.",
+          "실측값에는 기간과 재현할 질의가 필요하다. 평균이 목표보다 작아도 EIP-7918의 하한 규칙 때문에 실제 비용이 떨어진다고 단정할 수 없다.",
       },
       {
         id: "single-rollup-blob-demand-concentration",
         sectionId: "robinhood-chain-concentration",
-        intuition: "전체 사용량과 한 게시자의 기여를 같은 분모로 계산합니다.",
-        workedExample: "A의14·2·2·2는 총20/40=50%, 첫블록14/18은약77.8%입니다.",
-        boundary: "공식 네트워크 소개는 실제 사용량 기여를 증명하지 않습니다.",
+        intuition: "같은 기간의 전체 사용량을 분모로 한 게시자의 비중을 구한다.",
+        workedExample: "A가 14·2·2·2개씩 올렸다면 총 20/40=50%를 차지한다. 첫 블록만 보면 14/18로 약 77.8%다.",
+        boundary: "공식 네트워크 소개만으로 실제 사용량에 얼마나 기여했는지 알 수는 없다.",
       },
       {
         id: "eip7892-bpo-parameter-only-fork",
         sectionId: "source",
         intuition:
-          "기본 설정과 그 설정을 사용하는 네트워크 일정을 함께 읽습니다.",
+          "기본 설정이 적용되는 네트워크의 일정도 확인한다.",
         workedExample:
-          "고정한 Geth mainnet BPO2는 target14·max21이며18은목표만넘습니다.",
+          "고정한 Geth 메인넷 BPO2 설정에서 목표는 14개, 상한은 21개다. 18개는 목표만 넘는다.",
         boundary:
-          "파일에 BPO3 기본값이 있어도 메인넷 활성화 연결은 별도입니다.",
+          "파일에 BPO3 기본값이 있어도 메인넷 일정에 연결됐는지는 별도로 확인한다.",
       },
       {
         id: "sparse-blobpool-capacity-precondition",
         sectionId: "bpo-sparse-blobpool",
         intuition:
-          "자료 수를 줄이는 일과 같은 자료의 전송량을 줄이는 일은 다릅니다.",
+          "게시한 자료 수를 줄일 때와 같은 자료를 적게 전송할 때를 비교한다.",
         workedExample:
-          "0.15+0.85/8=0.25625,18단위의 기대payload는4.6125입니다.",
+          "0.15+0.85/8=0.25625이므로 18단위 중 평균 4.6125단위를 받는다.",
         boundary:
-          "Review인 제안 모형이며 실측 전체 대역폭이나 BPO의 필수 전제로 단정하지 않습니다.",
+          "2026-12-29에 확인한 EIP-8070은 최종 검토(Last Call) 단계다. 제안 모형의 전송량을 실측한 전체 대역폭이나 BPO의 필수 조건으로 해석하면 안 된다.",
       },
     ],
     conceptStages: [
       {
         label: "Blob demand average · target · peak split",
-        relation: "18·10·6·6의 평균10, 목표14, 최대21을 구분합니다.",
+        relation: "18·10·6·6개의 평균 10개를 목표 14개와 상한 21개에 대조한다.",
         concepts: ["blob-demand-average-target-peak-split"],
       },
       {
         label: "Single-rollup blob demand concentration",
-        relation: "A의14·2·2·2는 총20/40=50%, 첫블록14/18은약77.8%입니다.",
+        relation: "A가 14·2·2·2개씩 올렸다면 총 20/40=50%를 차지한다. 첫 블록만 보면 14/18로 약 77.8%다.",
         concepts: ["single-rollup-blob-demand-concentration"],
       },
       {
         label: "EIP-7892 BPO parameter-only fork",
         relation:
-          "고정한 Geth mainnet BPO2는 target14·max21이며18은목표만넘습니다.",
+          "고정한 Geth 메인넷 BPO2 설정에서 목표는 14개, 상한은 21개다. 18개는 목표만 넘는다.",
         concepts: ["eip7892-bpo-parameter-only-fork"],
       },
       {
         label: "Sparse blobpool capacity precondition",
-        relation: "0.15+0.85/8=0.25625,18단위의 기대payload는4.6125입니다.",
+        relation: "0.15+0.85/8=0.25625이므로 18단위 중 평균 4.6125단위를 받는다.",
         concepts: ["sparse-blobpool-capacity-precondition"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "18·10·6·6의 합계와 평균은 얼마인가요?",
+        question: "18·10·6·6개의 합계와 평균은 각각 얼마일까?",
         answerChecklist: [
-          "18 + 10 + 6 + 6 = 총 40개의 blob입니다.",
-          "40개 ÷ 4블록 = 블록당 평균 10개이며 첫 블록의 18개와 다른 통계입니다.",
+          "18 + 10 + 6 + 6 = 총 40개의 블롭이다.",
+          "40개 ÷ 4블록 = 블록당 평균 10개다. 첫 블록의 18개는 한 블록의 기록이다.",
         ],
         sectionId: "case",
         requiredConcepts: ["blob-demand-average-target-peak-split"],
       },
       {
         level: "basic",
-        question: "목표 14·최대 21과 첫 블록 18을 비교하세요.",
+        question: "목표 14개, 최대 21개와 비교하면 첫 블록의 18개는 어디에 놓일까?",
         answerChecklist: [
-          "첫 블록 18개는 목표 14개보다 4개 많습니다.",
-          "최대 21개보다 3개 적으므로 목표를 넘은 사실만으로 블록이 허용량을 위반했다고 할 수 없습니다.",
+          "첫 블록 18개는 목표 14개보다 4개 많다.",
+          "최대 21개보다 3개 적으므로 목표를 넘겼어도 허용량 안에 있다.",
         ],
         sectionId: "case",
         requiredConcepts: [
@@ -139699,10 +139699,10 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "A의 14·2·2·2개는 전체 40개의 몇 퍼센트인가요?",
+        question: "A의 14·2·2·2개는 전체 40개의 몇 퍼센트일까?",
         answerChecklist: [
-          "A의 합계는 14 + 2 + 2 + 2 = 20개이므로 전체 40개의 50%입니다.",
-          "첫 블록만의 14/18 ≈ 77.8%와 기간 전체 50%는 서로 다른 분모를 사용합니다.",
+          "A가 올린 블롭은 14 + 2 + 2 + 2 = 20개로 전체 40개의 50%다.",
+          "첫 블록의 14/18 ≈ 77.8%와 기간 전체의 50%는 서로 다른 분모를 쓴다.",
         ],
         sectionId: "case",
         requiredConcepts: ["single-rollup-blob-demand-concentration"],
@@ -139710,10 +139710,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "실행 비용 하한 분기가 작동하지 않는 조건에서 초기 excess 0과 사용량 18·10·6·6의 다음 값을 구하고, 하한 조건이 성립할 때 첫 값과 비교하세요.",
+          "초과분 0에서 시작해 18·10·6·6개를 쓸 때 실행 비용 하한 규칙이 작동하지 않는다면 초과분은 어떻게 바뀌며 하한 규칙을 적용하면 첫 값은 얼마가 될까?",
         answerChecklist: [
-          "실행 비용에 연동된 EIP-7918 하한 분기가 작동하지 않는 조건에서 4 → 0 → 0 → 0입니다.",
-          "각 값은 blob 개수로 환산한 초과량이며 가격 배수가 아닙니다. 첫 18개에 하한 분기가 작동하면 같은 시작값에서도 18 × (21−14)/21 = 6이 됩니다.",
+          "실행 비용에 연동한 EIP-7918 하한 규칙이 작동하지 않으면 4 → 0 → 0 → 0이다.",
+          "각 값은 블롭 개수로 환산한 초과량이다. 가격 배수로 읽을 수는 없다. 첫 18개에서 하한 규칙을 적용하면 같은 시작값에서도 18 × (21−14)/21 = 6이 된다.",
         ],
         sectionId: "robinhood-chain-concentration",
         requiredConcepts: [
@@ -139723,10 +139723,10 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "EIP-8070 모형의 평균 payload 비율은 얼마인가요?",
+        question: "EIP-8070 모형에서 자료 본문을 받는 평균 비율은 얼마일까?",
         answerChecklist: [
-          "평균 수신 비율은 0.15 + 0.85/8 = 0.25625입니다.",
-          "전체 수신 18단위를 기준으로 18 × 0.25625 = 평균 4.6125단위이며 확률 모형의 값입니다.",
+          "평균 수신 비율은 0.15 + 0.85/8 = 0.25625다.",
+          "모두 받으면 18단위이므로 이 확률 모형에서는 18 × 0.25625 = 평균 4.6125단위다.",
         ],
         sectionId: "bpo-sparse-blobpool",
         requiredConcepts: ["sparse-blobpool-capacity-precondition"],
@@ -139734,10 +139734,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "다섯 달 동안 5에서 10으로 늘었다면 월 복리 성장률은 얼마인가요?",
+          "다섯 달 동안 5에서 10으로 늘었다면 월 복리 성장률은 얼마일까?",
         answerChecklist: [
-          "(10/5)^(1/5) − 1 ≈ 14.9%가 월 복리 환산 변화율입니다.",
-          "두 끝점을 가정한 계산이며 실제 관측이나 다음 기간의 예측을 뜻하지 않습니다.",
+          "월 복리로 환산한 변화율은 (10/5)^(1/5) − 1 ≈ 14.9%다.",
+          "가정한 두 끝점으로 계산했으므로 실제 변동이나 다음 기간의 수요를 알 수는 없다.",
         ],
         sectionId: "reading-checklist",
         requiredConcepts: ["blob-demand-average-target-peak-split"],
@@ -139745,10 +139745,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "특정 체인의 50% 기여를 실제로 재현하려면 무엇을 고정해야 하나요?",
+          "특정 체인이 전체의 50%를 올렸다는 결과를 재현하려면 무엇부터 정할까?",
         answerChecklist: [
-          "체인과 블록 범위·hash·시각·재조직 처리 기준을 먼저 고정합니다.",
-          "게시 주소와 inbox를 공식 배포 정보로 분류하고 미분류 항목도 전체 분모에 남겨 20/40을 재현합니다.",
+          "체인과 블록 범위, 해시와 시각, 체인 재구성을 처리할 기준을 고정한다.",
+          "공식 배포 정보로 게시 주소와 수신함을 분류한다. 미분류 자료도 전체 분모에 넣어 20/40을 재현한다.",
         ],
         sectionId: "robinhood-chain-concentration",
         requiredConcepts: ["single-rollup-blob-demand-concentration"],
@@ -139756,10 +139756,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "파일에 BPO3 기본값이 있으면 메인넷에서 활성화됐다고 할 수 있나요?",
+          "파일에 BPO3 기본값이 있으면 메인넷에서 활성화됐다고 볼 수 있을까?",
         answerChecklist: [
-          "기본값의 존재와 MainnetChainConfig에 활성화 시각·설정이 연결된 사실은 다릅니다.",
-          "고정한 commit에서는 BPO2의 일정과 target 14·max 21 연결을 확인하며 BPO3 기본값만으로 메인넷 활성화를 선언하지 않습니다.",
+          "기본값을 찾은 뒤 MainnetChainConfig에 적용 시각과 설정이 함께 연결됐는지도 살펴야 한다.",
+          "이 커밋에는 BPO2 일정과 목표 14, 상한 21의 연결이 있다. BPO3의 기본값만 보고 메인넷 적용 여부를 알 수는 없다.",
         ],
         sectionId: "source",
         requiredConcepts: ["eip7892-bpo-parameter-only-fork"],
@@ -139767,10 +139767,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "payload 약 74.4% 감소를 전체 네트워크의 실측 결과로 쓰면 무엇을 놓치나요?",
+          "자료 본문이 약 74.4% 줄어든다는 계산을 전체 네트워크 실측값으로 읽으면 무엇을 놓칠까?",
         answerChecklist: [
-          "약 74.4%는 확률 모형의 payload 절감이며 이웃 선택과 가용성 가정에 의존합니다.",
-          "메시지·재요청·증명·공격 방어 비용을 포함한 전체 대역폭은 별도 실측이 필요합니다.",
+          "약 74.4%는 이웃 노드 선택과 자료 가용성에 관한 가정 아래 확률 모형에서 구한 자료 본문의 감소율이다.",
+          "메시지와 재요청, 증명과 방어 비용을 포함한 전체 대역폭은 따로 재야 한다.",
         ],
         sectionId: "bpo-sparse-blobpool",
         requiredConcepts: ["sparse-blobpool-capacity-precondition"],
@@ -139778,10 +139778,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Robinhood 메인넷 공식 문서가 전체 blob 수요의 성장 원인을 증명하지 못하는 이유는 무엇인가요?",
+          "로빈후드 메인넷 공식 문서만으로 전체 블롭 수요가 늘어난 원인을 알기 어려운 이유는 무엇일까?",
         answerChecklist: [
-          "네트워크 존재와 Ethereum DA 사용 방식은 실제 게시량 및 증가 원인의 관측과 다른 증거입니다.",
-          "블록 범위와 재현 쿼리를 확보하지 못한 평균 6.4 및 특정 체인 기여 주장은 관측 사실로 유지할 수 없습니다.",
+          "네트워크가 이더리움에 자료를 올리는 방식은 문서로 확인할 수 있다. 실제 게시량과 증가 원인은 따로 조사해야 한다.",
+          "평균 6.4와 특정 체인 기여 주장은 블록 범위와 재현할 질의가 없어 관측 사실에서 제외했다.",
         ],
         sectionId: "robinhood-chain-concentration",
         requiredConcepts: [
@@ -170991,135 +170991,135 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/ethereum-future-roadmap": {
     entryLevel: true,
     entryNote:
-      "같은 작은 사례를 10단계에서 추적합니다. 공식 문서는 2026-10-04 확인했고 가정 수치·개발 명세·실제 배포를 구분합니다.",
+      "2026-10-04에 읽은 공식 문서로 10단계를 따라간다. 가정한 숫자, 개발 명세와 실제 배포를 구분하고 이후의 변경은 따로 적는다.",
     coreIdea:
-      "연구·EIP 문서 상태·업그레이드 포함 단계·네트워크 활성화는 서로 다른 증거로 판정합니다.",
+      "연구 결과와 EIP 문서의 상태, 업그레이드의 포함 단계와 네트워크의 실제 활성화는 각각 다른 자료로 확인한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "ethereum-roadmap-maturity-lanes",
-        role: "문서 상태와 특정 네트워크의 적용 상태를 따로 읽습니다.",
+        role: "문서가 어느 단계에 있는지와 특정 네트워크에 적용됐는지를 따로 확인한다.",
       },
       {
         id: "ethereum-post-quantum-surface-map",
-        role: "양자 대비는 하나의 서명 교체보다 넓은 이전입니다.",
+        role: "양자 대비에 필요한 전환은 서명 하나를 바꾸는 일보다 범위가 넓다.",
       },
       {
         id: "ethereum-proof-native-direction",
-        role: "연구 성능과 프로토콜 채택은 다른 결과입니다.",
+        role: "연구에서 낸 성능과 프로토콜이 채택한 기능을 구분한다.",
       },
       {
         id: "ethereum-formal-candidate-verifier-loop",
-        role: "후보 증명이 검사돼도 잘못 적은 목표는 남습니다.",
+        role: "검사기를 통과해도 처음부터 목표를 잘못 적었다면 그 오류가 남는다.",
       },
       {
         id: "ethereum-spec-simplification-horizon",
-        role: "명세를 줄이면 검사할 경우의 수를 관리하기 쉬워집니다.",
+        role: "명세를 줄이면 검사할 경우의 수를 관리하기 쉬워진다.",
       },
     ],
     conceptExplanations: [
       {
         id: "ethereum-roadmap-maturity-lanes",
         sectionId: "names",
-        intuition: "문서 상태와 특정 네트워크의 적용 상태를 따로 읽습니다.",
+        intuition: "문서가 어느 단계에 있는지와 특정 네트워크에 적용됐는지를 따로 확인한다.",
         workedExample:
-          "10월4일의Review/SFI와10월6일Sepolia예정은 메인넷완료가 아닙니다.",
-        boundary: "확인일 이후 문서·일정·배포가 바뀔 수 있습니다.",
+          "10월 4일에 확인한 Review와 SFI, 세폴리아의 10월 6일 일정만으로는 메인넷 적용을 확인할 수 없다.",
+        boundary: "확인일 이후에는 문서와 일정, 배포 상황이 바뀔 수 있다.",
       },
       {
         id: "ethereum-post-quantum-surface-map",
         sectionId: "pq-surfaces",
-        intuition: "양자 대비는 하나의 서명 교체보다 넓은 이전입니다.",
+        intuition: "양자 대비에 필요한 전환은 서명 하나를 바꾸는 일보다 범위가 넓다.",
         workedExample:
-          "합의·계정·커밋먼트·응용증명의 네 영역에 별도 적용 증거가 필요합니다.",
-        boundary: "구체 암호 선택과 이전은 PQ 정본으로 연결합니다.",
+          "합의와 계정, 데이터 커밋먼트와 응용 증명의 네 영역에서 각각 적용 기록을 찾아야 한다.",
+        boundary: "구체적으로 선택한 방식과 계정 전환 범위는 양자 대비 계정 글에서 확인한다.",
       },
       {
         id: "ethereum-proof-native-direction",
         sectionId: "proving-execution",
-        intuition: "연구 성능과 프로토콜 채택은 다른 결과입니다.",
+        intuition: "연구에서 낸 성능과 프로토콜이 채택한 기능을 구분한다.",
         workedExample:
-          "Hegotá8025의PFI를 현재 메인넷 실행증명 적용으로 읽지 않습니다.",
+          "당시 헤고타의 PFI 목록에 있던 8025만으로는 실행 증명이 메인넷에 적용됐다고 할 수 없다.",
         boundary:
-          "특정 zkVM의 성능이 프로토콜의 최종 선택을 보장하지 않습니다.",
+          "특정 zkVM의 성능만으로는 프로토콜의 최종 선택을 알 수 없다.",
       },
       {
         id: "ethereum-formal-candidate-verifier-loop",
         sectionId: "formal-simplification",
-        intuition: "후보 증명이 검사돼도 잘못 적은 목표는 남습니다.",
+        intuition: "검사기를 통과해도 처음부터 목표를 잘못 적었다면 그 오류가 남는다.",
         workedExample:
-          "10월6일 이후 모두 새규칙이라는 명제는 네트워크를 빠뜨리면 잘못됩니다.",
-        boundary: "검사기·가정과 명세의 실제 적합성을 별도로 확인합니다.",
+          "10월 6일 이후 모두 새 규칙을 쓴다는 문장은 어느 네트워크가 대상인지 빠뜨렸다.",
+        boundary: "검사기와 가정이 적절한지, 명세가 실제 목표에 맞는지를 따로 확인한다.",
       },
       {
         id: "ethereum-spec-simplification-horizon",
         sectionId: "formal-simplification",
-        intuition: "명세를 줄이면 검사할 경우의 수를 관리하기 쉬워집니다.",
+        intuition: "명세를 줄이면 검사할 경우의 수를 관리하기 쉬워진다.",
         workedExample:
-          "네트워크·버전·활성화조건을 분리해 같은 거래의 전후 결과를 대조합니다.",
+          "네트워크와 버전, 활성화 조건을 나눠 기록하고 같은 거래가 전환 전후에 어떻게 처리되는지 비교한다.",
         boundary:
-          "짧은 문서나 연구 로드맵이 전체 시스템 검증 완료의 증거는 아닙니다.",
+          "문서가 짧아지거나 연구 계획이 나와도 전체 시스템의 검증을 마쳤는지는 따로 살펴야 한다.",
       },
     ],
     conceptStages: [
       {
         label: "Ethereum roadmap maturity lanes",
         relation:
-          "10월4일의Review/SFI와10월6일Sepolia예정은 메인넷완료가 아닙니다.",
+          "10월 4일에 확인한 Review와 SFI, 세폴리아의 10월 6일 일정만으로는 메인넷 적용을 확인할 수 없다.",
         concepts: ["ethereum-roadmap-maturity-lanes"],
       },
       {
         label: "Ethereum post-quantum surface map",
         relation:
-          "합의·계정·커밋먼트·응용증명의 네 영역에 별도 적용 증거가 필요합니다.",
+          "합의와 계정, 데이터 커밋먼트와 응용 증명의 네 영역에서 각각 적용 기록을 찾아야 한다.",
         concepts: ["ethereum-post-quantum-surface-map"],
       },
       {
         label: "Ethereum proof-native direction",
         relation:
-          "Hegotá8025의PFI를 현재 메인넷 실행증명 적용으로 읽지 않습니다.",
+          "당시 헤고타의 PFI 목록에 있던 8025만으로는 실행 증명이 메인넷에 적용됐다고 할 수 없다.",
         concepts: ["ethereum-proof-native-direction"],
       },
       {
         label: "AI candidate · formal verifier loop",
         relation:
-          "10월6일 이후 모두 새규칙이라는 명제는 네트워크를 빠뜨리면 잘못됩니다.",
+          "10월 6일 이후 모두 새 규칙을 쓴다는 문장은 어느 네트워크가 대상인지 빠뜨렸다.",
         concepts: ["ethereum-formal-candidate-verifier-loop"],
       },
       {
         label: "Ethereum specification simplification horizon",
         relation:
-          "네트워크·버전·활성화조건을 분리해 같은 거래의 전후 결과를 대조합니다.",
+          "네트워크와 버전, 활성화 조건을 나눠 기록하고 같은 거래가 전환 전후에 어떻게 처리되는지 비교한다.",
         concepts: ["ethereum-spec-simplification-horizon"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "10월 4일에 읽은 10월 6일 Sepolia 일정은 무엇을 뜻하나요?",
+        question: "10월 4일에 읽은 세폴리아의 10월 6일 일정은 무엇을 뜻할까?",
         answerChecklist: [
-          "2026-10-04 확인 시 Sepolia의 2026-10-06 활성화를 준비하는 예정 일정입니다.",
-          "확인 시점의 적용 완료나 메인넷 활성화 날짜를 뜻하지 않습니다.",
+          "2026-10-04에 확인한 표에서 2026-10-06은 세폴리아의 활성화 예정일이다.",
+          "확인한 날 이미 적용됐다는 뜻도, 메인넷 활성화 날짜를 정했다는 뜻도 아니다.",
         ],
         sectionId: "case",
         requiredConcepts: ["ethereum-roadmap-maturity-lanes"],
       },
       {
         level: "basic",
-        question: "Review와 SFI는 왜 동시에 성립할 수 있나요?",
+        question: "Review와 SFI는 어떻게 동시에 성립할까?",
         answerChecklist: [
-          "Review는 EIP 문서의 표준화 진행 상태입니다.",
-          "SFI는 특정 업그레이드에 포함하려는 단계이므로 두 상태는 서로 다른 축입니다.",
+          "Review는 EIP 문서의 검토 단계를 가리킨다.",
+          "SFI는 특정 업그레이드에 포함할 예정이라는 표시다. 문서의 검토 단계와는 별도로 정한다.",
         ],
         sectionId: "names",
         requiredConcepts: ["ethereum-roadmap-maturity-lanes"],
       },
       {
         level: "basic",
-        question: "Hegotá에서 8025와 7805·8141의 포함 단계는 어떻게 다른가요?",
+        question: "원문의 기준일에 헤고타에서 8025와 7805, 8141은 각각 어느 단계였을까?",
         answerChecklist: [
-          "2026-10-04 확인 시 EIP-8025는 Hegotá PFI로 제안된 단계입니다.",
-          "EIP-7805와 EIP-8141은 SFI이며 이 구분 자체도 메인넷 활성화 완료를 뜻하지 않습니다.",
+          "2026-10-04 기록에서 EIP-8025는 헤고타에 포함하자고 제안한 PFI 단계였다.",
+          "당시 EIP-7805와 EIP-8141은 포함 예정인 SFI였다. 메인넷에 적용을 마친 단계는 아니었다.",
         ],
         sectionId: "comparison",
         requiredConcepts: [
@@ -171129,30 +171129,30 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "메인넷 활성화 칸이 비어 있으면 무엇을 말할 수 없나요?",
+        question: "메인넷 활성화 칸이 비어 있다면 무엇을 말할 수 없을까?",
         answerChecklist: [
-          "메인넷 활성화 날짜가 확정됐다고 말할 수 없습니다.",
-          "새 규칙이 이미 적용되어 메인넷 거래를 지원한다고 주장하려면 일정과 실제 적용 증거가 더 필요합니다.",
+          "메인넷 활성화 날짜가 확정됐다고 볼 수 없다.",
+          "메인넷에서 이미 새 규칙으로 거래를 지원한다고 하려면 일정과 실제 적용 기록이 더 필요하다.",
         ],
         sectionId: "source",
         requiredConcepts: ["ethereum-roadmap-maturity-lanes"],
       },
       {
         level: "basic",
-        question: "양자 대비 전환에서 나눠야 할 네 영역은 무엇인가요?",
+        question: "양자 대비 전환에서 어떤 네 영역을 따로 살펴야 할까?",
         answerChecklist: [
-          "합의 서명과 계정 서명의 전환을 각각 확인합니다.",
-          "데이터 커밋먼트와 응용 증명도 별도 영역이므로 한 서명의 교체만으로 전체 이전이 끝나지 않습니다.",
+          "합의 서명과 계정 서명의 전환을 각각 확인한다.",
+          "데이터 커밋먼트와 응용 증명도 별도 영역이다. 서명 하나를 바꾸는 것만으로는 전체 이전이 끝나지 않는다.",
         ],
         sectionId: "comparison",
         requiredConcepts: ["ethereum-post-quantum-surface-map"],
       },
       {
         level: "basic",
-        question: "AI의 증명 후보가 그럴듯하면 검증이 끝난 것인가요?",
+        question: "AI가 제시한 증명 후보가 그럴듯하면 검증이 끝났다고 할 수 있을까?",
         answerChecklist: [
-          "AI나 사람이 제시한 후보는 정한 검사기를 통과해야 합니다.",
-          "통과한 뒤에도 검사한 가정·명세가 실제 목표와 맞는지 검토해야 합니다.",
+          "AI나 사람이 제시한 후보는 정해진 검사기를 통과해야 한다.",
+          "통과한 뒤에도 가정과 명세가 실제 목표에 맞는지 검토해야 한다.",
         ],
         sectionId: "formal-simplification",
         requiredConcepts: ["ethereum-formal-candidate-verifier-loop"],
@@ -171160,20 +171160,20 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "공식 소개의 Draft와 EIP 원문의 Review가 다르면 어떻게 기록하나요?",
+          "공식 소개는 Draft이고 EIP 원문은 Review라면 어떻게 기록할까?",
         answerChecklist: [
-          "같은 확인일의 공식 소개와 EIP 원문을 직접 대조합니다.",
-          "원문의 Review를 인용하고 소개 문서에 Draft가 남은 시차를 밝혀 하나의 상태로 임의 합치지 않습니다.",
+          "같은 확인일의 공식 소개와 EIP 원문을 직접 대조한다.",
+          "원문에서 확인한 Review를 인용하고 소개 문서에 Draft가 남아 있던 시차를 밝힌다. 두 기록을 임의로 합치지 않는다.",
         ],
         sectionId: "picture",
         requiredConcepts: ["ethereum-roadmap-maturity-lanes"],
       },
       {
         level: "advanced",
-        question: "테스트넷 활성화 전후에 필요한 운영 검증 자료를 설계하세요.",
+        question: "테스트넷 활성화 직전과 직후에 운영자가 확보할 자료를 정해 보자.",
         answerChecklist: [
-          "네트워크와 실행·합의 클라이언트 쌍 두 벌(서로 다른 실행 클라이언트 구현)의 릴리스·fork 설정을 고정합니다.",
-          "활성화 직전·직후 블록과 거래, 서로 다른 두 실행 클라이언트 구현의 결과 일치, 동기화·재조직·장애 로그를 보존합니다.",
+          "네트워크와 배포 버전, 포크 설정을 고정한다. 실행과 합의 클라이언트의 조합을 두 벌 준비하고 실행 클라이언트는 서로 다른 구현을 쓴다.",
+          "직전과 직후의 블록과 거래, 두 실행 클라이언트의 결과가 일치하는지, 동기화와 재조직, 장애 로그를 기록한다.",
         ],
         sectionId: "mechanism",
         requiredConcepts: [
@@ -171184,10 +171184,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "10월 6일 이후에는 모두 새 규칙이라는 명제를 완벽히 증명해도 왜 틀릴 수 있나요?",
+          "10월 6일 이후에는 모두 새 규칙을 쓴다는 명제를 정확히 증명해도 무엇을 놓칠 수 있을까?",
         answerChecklist: [
-          "그 명제는 Sepolia와 메인넷, 버전과 활성화 조건을 구분하지 않았습니다.",
-          "명제 검사의 정확성과 명세가 실제 목표를 표현하는지는 별도 질문입니다.",
+          "그 명제는 세폴리아와 메인넷, 각 버전과 활성화 조건을 구별하지 않았다.",
+          "검사가 정확한지와 명세가 실제 목표를 표현했는지를 따로 살펴야 한다.",
         ],
         sectionId: "formal-simplification",
         requiredConcepts: [
@@ -171198,10 +171198,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "빠른 증명 연구 결과를 현재 프로토콜의 기능으로 과장하지 않는 방법은 무엇인가요?",
+          "증명 속도가 빠르다는 연구 결과를 현재 프로토콜의 기능과 어떻게 구분할까?",
         answerChecklist: [
-          "EIP 제안·구현·시험·네트워크 활성화에 각각 어떤 증거가 있는지 나눕니다.",
-          "연구 성능의 장비·입력·측정 조건을 확인하고 프로토콜의 선택 또는 적용 완료로 확대하지 않습니다.",
+          "EIP 제안과 구현, 시험, 네트워크 활성화에 해당하는 증거를 하나씩 찾는다.",
+          "장비와 입력, 측정 조건을 확인한다. 연구에서 얻은 성능을 프로토콜의 채택이나 적용 완료의 근거로 쓰지 않는다.",
         ],
         sectionId: "comparison",
         requiredConcepts: [
@@ -235757,79 +235757,79 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/robinhood-chain-settlement": {
     entryLevel: true,
     entryNote:
-      "같은 작은 사례를 10단계에서 추적합니다. 공식 문서는 2026-10-04 확인했고 가정 수치·개발 명세·실제 배포를 구분합니다.",
+      "같은 가상 사례를 10단계에서 추적한다. 공식 문서의 첫 확인일은 2026-10-04다. 가정한 수량과 개발 명세, 실제 배포 조건을 구별한다.",
     coreIdea:
-      "빠른 전송 영수증, Ethereum 자료 확정, 브리지 인출 집행, 토큰의 법적 권리를 별도로 연결합니다.",
+      "빠른 전송 영수증과 이더리움의 자료 확정, 브리지 인출 실행과 토큰의 법적 권리를 나눠 살핀다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "robinhood-staged-finality",
-        role: "빠른 실행 확인과 Ethereum 자료 확정은 다른 단계입니다.",
+        role: "빠른 실행 확인 뒤 이더리움에서 자료가 확정되는 단계를 살핀다.",
       },
       {
         id: "robinhood-canonical-withdrawal",
-        role: "인출 실행 가능 상태와 지급 완료 상태를 나눕니다.",
+        role: "인출을 실행할 수 있는 상태와 지급을 끝낸 상태를 구분한다.",
       },
       {
         id: "robinhood-stock-token-rights",
-        role: "온체인 토큰의 수량과 기초 증권에 대한 법적 권리는 다릅니다.",
+        role: "체인의 토큰 수량과 기초 증권에 대한 법적 권리를 나눠 읽는다.",
       },
     ],
     conceptExplanations: [
       {
         id: "robinhood-staged-finality",
         sectionId: "names",
-        intuition: "빠른 실행 확인과 Ethereum 자료 확정은 다른 단계입니다.",
+        intuition: "빠른 실행 확인 뒤 이더리움에서 자료가 확정되는 단계를 살핀다.",
         workedExample:
-          "A100→A90·B10의 영수증을 L1 batch게시·확정과 연결합니다.",
-        boundary: "통상 지연은 지급기한 보장이 아니며 상품 권리도 별도입니다.",
+          "A 100개가 A 90개와 B 10개로 바뀐 영수증을 L1 묶음 게시와 확정 기록에 연결한다.",
+        boundary: "통상 걸리는 시간으로 지급 기한을 보장할 수 없고 상품 권리도 따로 확인해야 한다.",
       },
       {
         id: "robinhood-canonical-withdrawal",
         sectionId: "source",
-        intuition: "인출 실행 가능 상태와 지급 완료 상태를 나눕니다.",
+        intuition: "인출을 실행할 수 있는 상태와 지급을 끝낸 상태를 구분한다.",
         workedExample:
-          "B가5를 인출하면 CONFIRMED 뒤 L1 execute 성공에서만 수령5로 옮깁니다.",
+          "B가 5개를 인출하면 CONFIRMED 뒤에 L1의 execute 거래가 성공해야 수령란에 5개를 적는다.",
         boundary:
-          "SDK 참조 코드와 라이브 배포 bytecode의 동일성을 주장하지 않습니다.",
+          "참조한 SDK만으로 실제 배포한 바이트코드가 같다고 판단할 수 없다.",
       },
       {
         id: "robinhood-stock-token-rights",
         sectionId: "comparison",
         intuition:
-          "온체인 토큰의 수량과 기초 증권에 대한 법적 권리는 다릅니다.",
+          "체인의 토큰 수량과 기초 증권에 대한 법적 권리를 나눠 읽는다.",
         workedExample:
-          "Stock Token raw balance10은 RHJ 채무증권이며 multiplier에 따른 비율을 읽습니다.",
+          "주식 토큰은 RHJ의 채무증권이다. 잔액이 10개면 표시 배율을 적용해 토큰당 주식 환산 비율을 읽는다.",
         boundary:
-          "가상 TOK의 canonical 인출 지원을 Stock Token에 확대하지 않습니다.",
+          "가상 TOK의 공식 브리지 인출 조건을 주식 토큰에도 그대로 적용할 수는 없다.",
       },
     ],
     conceptStages: [
       {
         label: "Robinhood Chain의 단계별 확정",
-        relation: "A100→A90·B10의 영수증을 L1 batch게시·확정과 연결합니다.",
+        relation: "A 100개가 A 90개와 B 10개로 바뀐 영수증을 L1 묶음 게시와 확정 기록에 연결한다.",
         concepts: ["robinhood-staged-finality"],
       },
       {
         label: "Robinhood Chain의 인출 대기와 집행",
         relation:
-          "B가5를 인출하면 CONFIRMED 뒤 L1 execute 성공에서만 수령5로 옮깁니다.",
+          "B가 5개를 인출하면 CONFIRMED 뒤에 L1의 execute 거래가 성공해야 수령란에 5개를 적는다.",
         concepts: ["robinhood-canonical-withdrawal"],
       },
       {
         label: "Stock Token의 법적 권리와 수량",
         relation:
-          "Stock Token raw balance10은 RHJ 채무증권이며 multiplier에 따른 비율을 읽습니다.",
+          "주식 토큰은 RHJ의 채무증권이다. 잔액이 10개면 표시 배율을 적용해 토큰당 주식 환산 비율을 읽는다.",
         concepts: ["robinhood-stock-token-rights"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "A가 100개 중 10개를 B에게 전송한 뒤 잔액은 얼마인가요?",
+        question: "A가 100개 중 10개를 B에게 보내면 각각 얼마가 남을까?",
         answerChecklist: [
-          "토큰 잔액은 A 90개, B 10개입니다.",
-          "TOK와 gas를 내는 ETH는 다른 자산이므로 ETH 수수료를 TOK 10개에서 자동 차감하지 않습니다.",
+          "토큰 잔액은 A 90개, B 10개다.",
+          "가스비를 내는 ETH는 TOK와 자산이 다르다. 이 예에서는 TOK 10개에서 ETH 수수료를 빼지 않는다.",
         ],
         sectionId: "case",
         requiredConcepts: ["robinhood-staged-finality"],
@@ -235837,30 +235837,30 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "B가 5개를 인출했다면 L1 지급 전에 그 수량을 어디에 기록하나요?",
+          "B가 5개를 인출하기 시작했다면 L1 지급 전에 이 수량을 어디에 적을까?",
         answerChecklist: [
-          "B의 L2 가용 잔액은 5개이고 나머지 5개는 인출 진행 중으로 기록합니다.",
-          "L1 실행이 완료되어 수령할 때까지 같은 5개를 이미 받은 L1 잔액으로 중복 계산하지 않습니다.",
+          "B의 L2 가용 잔액은 5개이고 나머지 5개는 인출 중으로 기록한다.",
+          "L1 실행이 끝나 수령하기 전까지 같은 5개를 이미 받은 L1 잔액으로 중복 계산하지 않는다.",
         ],
         sectionId: "picture",
         requiredConcepts: ["robinhood-canonical-withdrawal"],
       },
       {
         level: "basic",
-        question: "18자리 단위의 TOK10개를 어떤 정수로 전송하나요?",
+        question: "소수점 아래 18자리를 쓰는 TOK 10개는 어떤 정수로 표현할까?",
         answerChecklist: [
-          "소수 자릿수 18이라는 가정에서 10 × 10^18을 정수 수량으로 사용합니다.",
-          "실제 전송 대상 토큰의 decimals를 확인해야 하며 표시 수량과 raw 정수를 구분합니다.",
+          "소수점 아래 18자리라는 가정에서 10 × 10^18을 정수 수량으로 쓴다.",
+          "실제 토큰의 소수 자릿수(decimals)를 확인해 표시 수량과 계약에 기록한 정수를 구분한다.",
         ],
         sectionId: "case",
         requiredConcepts: ["robinhood-staged-finality"],
       },
       {
         level: "basic",
-        question: "약 13분의 확정과 약 7일의 인출 대기는 왜 다른가요?",
+        question: "약 13분의 블록 확정과 약 7일의 인출 대기는 어떻게 다를까?",
         answerChecklist: [
-          "약 13분은 L1에 게시한 Ethereum 블록의 확정에 관한 안내입니다.",
-          "약 7일은 canonical 인출 메시지의 challenge period이며 이후 L1 claim도 따로 남습니다.",
+          "약 13분은 L1에 묶음을 게시한 뒤 이더리움 블록이 확정되기까지의 안내 시간이다.",
+          "약 7일은 공식 인출 메시지에 이의를 제기할 수 있는 기간이다. 그 뒤에도 L1 지급 청구가 남는다.",
         ],
         sectionId: "need",
         requiredConcepts: [
@@ -235870,10 +235870,10 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "SDK의 CONFIRMED와 EXECUTED를 구분하세요.",
+        question: "SDK의 CONFIRMED와 EXECUTED는 어떻게 다를까?",
         answerChecklist: [
-          "CONFIRMED는 해당 경로에서 실행할 수 있는 메시지 상태를 뜻합니다.",
-          "EXECUTED는 이미 집행된 상태이므로 실행 가능성과 실제 L1 지급 완료를 구분합니다.",
+          "CONFIRMED는 이 경로에서 해당 메시지를 실행할 수 있는 상태다.",
+          "EXECUTED는 이미 실행한 상태다. 실제 L1 지급 결과는 영수증과 수령 잔액으로 확인한다.",
         ],
         sectionId: "source",
         requiredConcepts: ["robinhood-canonical-withdrawal"],
@@ -235881,10 +235881,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Stock Token10개가 기초 주식 10주의 직접 소유권과 다른 이유는 무엇인가요?",
+          "주식 토큰 10개가 기초 주식 10주의 직접 소유권과 다른 이유는 무엇일까?",
         answerChecklist: [
-          "Stock Token은 Robinhood Assets (Jersey) Limited가 발행한 채무증권의 경제적 노출입니다.",
-          "기초 주식 발행자에 대한 직접적인 법적·수익적 권리를 주는 구조와 구분해야 합니다.",
+          "주식 토큰은 Robinhood Assets (Jersey) Limited가 발행해 기초 증권의 가격에 따라 손익이 달라지는 채무증권이다.",
+          "기초 주식이나 그 발행자에 대한 직접적인 법적 권리나 수익적 권리를 주지 않는다.",
         ],
         sectionId: "comparison",
         requiredConcepts: ["robinhood-stock-token-rights"],
@@ -235892,20 +235892,20 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "입금 재실행의 7일과 인출 대기의 7일을 하나로 안내하면 무엇이 틀리나요?",
+          "입금 재실행의 7일과 인출 대기의 7일을 하나로 안내하면 어떤 점을 놓칠까?",
         answerChecklist: [
-          "입금 쪽 7일은 L2 실행 leg가 실패했을 때 retryable을 재실행할 수 있는 기간입니다.",
-          "인출 쪽은 주장에 대한 challenge와 L1 claim 경로로 진행하므로 같은 대기 안내로 합칠 수 없습니다.",
+          "입금의 7일은 L2에서 실패한 메시지(retryable ticket)를 다시 실행할 수 있는 기한이다.",
+          "인출에는 주장에 이의를 제기할 기간과 L1 지급 청구가 필요하다. 입금과 같은 대기로 설명할 수 없다.",
         ],
         sectionId: "mechanism",
         requiredConcepts: ["robinhood-canonical-withdrawal"],
       },
       {
         level: "advanced",
-        question: "SDK 코드만으로 실제 배포와 동일하다고 결론낼 수 있나요?",
+        question: "SDK 코드만으로 실제 배포와 같다고 결론 내릴 수 있을까?",
         answerChecklist: [
-          "고정한 SDK는 공개 메시지 처리 경로를 읽는 참조 코드입니다.",
-          "실제 체인의 배포 주소·설정·버전과 대조해야 라이브 동작에 같은 조건을 적용할 수 있습니다.",
+          "고정한 SDK에서 공개된 메시지 처리 절차를 읽을 수 있다.",
+          "실제 체인의 배포 주소와 설정, 버전을 대조해야 같은 조건을 적용할 수 있는지 알 수 있다.",
         ],
         sectionId: "source",
         requiredConcepts: ["robinhood-canonical-withdrawal"],
@@ -235913,10 +235913,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "raw balance10이 그대로인 Stock Token의 표시 수량이 바뀔 수 있는 이유는 무엇인가요?",
+          "주식 토큰 잔액이 10개로 같아도 표시 수량이 바뀔 수 있는 이유는 무엇일까?",
         answerChecklist: [
-          "문서의 uiMultiplier가 바뀌면 raw balance가 같아도 표시하는 기초 자산 환산량이 달라질 수 있습니다.",
-          "토큰 raw 수량, decimals와 화면의 경제적 환산 수량을 구분합니다.",
+          "표시 배율(uiMultiplier)이 달라지면 토큰 잔액이 그대로여도 기초 자산으로 환산한 수량이 달라질 수 있다.",
+          "계약에 적은 정수와 소수 자릿수, 화면에 표시하는 경제적 환산 수량을 구분한다.",
         ],
         sectionId: "comparison",
         requiredConcepts: ["robinhood-stock-token-rights"],
@@ -235924,10 +235924,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "빠른 bridge로 5개를 받을 때 추가로 확인할 조건은 무엇인가요?",
+          "다른 브리지에서 5개를 먼저 받는다면 어떤 조건을 더 확인할까?",
         answerChecklist: [
-          "유동성 제공자, 메시지 검증, 별도 bridge 계약 및 목적지 지급 조건을 확인합니다.",
-          "추가 수수료와 실패 책임이 있으며 빠른 선지급만으로 canonical 인출 조건이 사라지는 것은 아닙니다.",
+          "유동성 제공자와 메시지 검증 방식, 별도 브리지 계약과 목적지의 지급 조건을 확인한다.",
+          "추가 수수료와 실패 책임을 살펴야 한다. 먼저 지급받더라도 공식 인출 조건은 남을 수 있다.",
         ],
         sectionId: "limits",
         requiredConcepts: [
@@ -235940,22 +235940,22 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/glamsterdam-block-execution": {
     entryLevel: true,
     entryNote:
-      "같은 작은 사례를 10단계에서 추적합니다. 공식 문서는 2026-10-04 확인했고 가정 수치·개발 명세·실제 배포를 구분합니다.",
+      "거래 두 개가 든 블록을 10단계로 따라간다. 2026-10-04에 확인한 공식 문서와 그 뒤의 변경 이력을 나눠 읽고, 가정한 숫자와 개발 명세, 실제 배포를 구분한다.",
     coreIdea:
-      "ePBS의 입찰·공개 책임과 BAL의 거래별 상태 자료를 나누어 같은 블록의 지급 조건·가용성·실행 정확성을 검증합니다.",
+      "ePBS에서 입찰과 공개를 누가 맡는지, BAL에서 거래별 상태가 어떻게 바뀌는지 살핀다. 같은 블록의 지급 조건과 자료의 가용성, 실행 결과를 각각 검증한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "glamsterdam-bal-state-diff",
-        role: "거래 뒤 중간값을 알면 다음 작업의 준비와 검증을 나눌 수 있습니다.",
+        role: "거래 뒤의 중간값을 알면 다음 거래의 준비와 검증을 나눌 수 있다.",
       },
       {
         id: "glamsterdam-epbs-bid-payload",
-        role: "내용에 대한 서명한 약속과 실제 내용을 따로 전달합니다.",
+        role: "서명으로 약속한 내용과 실제 자료를 따로 전달한다.",
       },
       {
         id: "glamsterdam-payload-execution-validation",
-        role: "도착 확인과 실제 상태 전이 검증은 다른 검사입니다.",
+        role: "자료가 도착했는지와 실행 결과가 올바른지는 따로 확인한다.",
       },
     ],
     conceptExplanations: [
@@ -235963,46 +235963,46 @@ export const ARTICLE_LEARNING: Readonly<
         id: "glamsterdam-bal-state-diff",
         sectionId: "names",
         intuition:
-          "거래 뒤 중간값을 알면 다음 작업의 준비와 검증을 나눌 수 있습니다.",
+          "거래 뒤의 중간값을 알면 다음 거래의 준비와 검증을 나눌 수 있다.",
         workedExample:
-          "X100→90→95를 index1/value90,index2/value95로 연결합니다.",
+          "X가 100→90→95로 변하면 인덱스 1에 90, 인덱스 2에 95를 연결한다.",
         boundary:
-          "목록을 받는 것만으로 실제 실행의 정확성이 증명되지는 않습니다.",
+          "목록을 받아도 실제로 올바르게 실행했는지 확인해야 한다.",
       },
       {
         id: "glamsterdam-epbs-bid-payload",
         sectionId: "source",
-        intuition: "내용에 대한 서명한 약속과 실제 내용을 따로 전달합니다.",
+        intuition: "서명으로 약속한 내용과 실제 자료를 따로 전달한다.",
         workedExample:
-          "0.01ETH=10,000,000Gwei bid의 지급 여력과 payload 내용을 각각 확인합니다.",
+          "0.01 ETH, 즉 10,000,000 Gwei를 내기로 한 제작자의 지급 여력과 실제 실행 자료를 따로 확인한다.",
         boundary:
-          "진행 중 명세의 snapshot이며 메인넷 배포 사양으로 단정하지 않습니다.",
+          "개발 중인 명세의 한 시점이다. 메인넷에 배포된 사양이라고 단정할 수 없다.",
       },
       {
         id: "glamsterdam-payload-execution-validation",
         sectionId: "comparison",
-        intuition: "도착 확인과 실제 상태 전이 검증은 다른 검사입니다.",
+        intuition: "자료가 도착했는지와 실행 결과가 올바른지는 따로 확인한다.",
         workedExample:
-          "실행으로 만든 X90·95의 목록hash가 header와 다르면 InvalidBlock입니다.",
-        boundary: "실측 처리량과 가용성·보안 가정은 별도 검증이 필요합니다.",
+          "실행해 얻은 X의 값 90과 95로 만든 목록의 해시가 헤더에 적힌 값과 다르면 InvalidBlock으로 거절한다.",
+        boundary: "실제 처리량은 측정해야 하고 가용성과 보안에 관한 가정은 따로 확인해야 한다.",
       },
     ],
     conceptStages: [
       {
         label: "BAL의 거래별 상태 변화",
-        relation: "X100→90→95를 index1/value90,index2/value95로 연결합니다.",
+        relation: "X가 100→90→95로 변하면 인덱스 1에 90, 인덱스 2에 95를 연결한다.",
         concepts: ["glamsterdam-bal-state-diff"],
       },
       {
         label: "ePBS의 입찰과 실행 자료",
         relation:
-          "0.01ETH=10,000,000Gwei bid의 지급 여력과 payload 내용을 각각 확인합니다.",
+          "0.01 ETH, 즉 10,000,000 Gwei를 내기로 한 제작자의 지급 여력과 실제 실행 자료를 따로 확인한다.",
         concepts: ["glamsterdam-epbs-bid-payload"],
       },
       {
         label: "자료 도착과 실행 검증의 분리",
         relation:
-          "실행으로 만든 X90·95의 목록hash가 header와 다르면 InvalidBlock입니다.",
+          "실행해 얻은 X의 값 90과 95로 만든 목록의 해시가 헤더에 적힌 값과 다르면 InvalidBlock으로 거절한다.",
         concepts: ["glamsterdam-payload-execution-validation"],
       },
     ],
@@ -236010,50 +236010,50 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "X100에−10과+5를 순서대로 적용한 중간값과 최종값은 얼마인가요?",
+          "X의 값 100에 −10과 +5를 차례로 적용하면 중간값과 최종값은 얼마일까?",
         answerChecklist: [
-          "T1이 X의 100에서 10을 빼면 중간값은 90입니다.",
-          "T2는 그 90에 5를 더하므로 최종값은 95이며 처음 값 100을 다시 읽어서는 안 됩니다.",
+          "T1이 X의 100에서 10을 빼면 중간값은 90이다.",
+          "T2가 그 90에 5를 더해 95를 얻는다. 처음 값 100을 다시 읽으면 앞 거래가 빠진다.",
         ],
         sectionId: "case",
         requiredConcepts: ["glamsterdam-bal-state-diff"],
       },
       {
         level: "basic",
-        question: "두 거래 블록의 사전·거래·사후 처리 인덱스는 무엇인가요?",
+        question: "두 거래가 들어 있는 블록에서 사전 처리와 각 거래, 사후 처리의 인덱스는 얼마일까?",
         answerChecklist: [
-          "두 거래 사례에서 사전 처리는 0, T1과 T2는 각각 1과 2입니다.",
-          "거래 이후 시스템 처리는 n+1 = 3이며 거래 인덱스와 구분합니다.",
+          "사전 처리는 0이고 T1과 T2는 각각 1과 2다.",
+          "거래 뒤의 시스템 처리에는 거래와 구분해 n+1 = 3을 붙인다.",
         ],
         sectionId: "names",
         requiredConcepts: ["glamsterdam-bal-state-diff"],
       },
       {
         level: "basic",
-        question: "0.01 ETH는 몇 Gwei인가요?",
+        question: "예시의 입찰액 0.01 ETH를 Gwei로 바꾸면 얼마일까? 이 금액이 실제 입찰 통계인지도 확인해 보자.",
         answerChecklist: [
-          "1 ETH = 10^9 Gwei이므로 0.01 ETH = 10,000,000 Gwei입니다.",
-          "입찰 가격은 설명용 가정이며 실제 시장의 입찰 통계가 아닙니다.",
+          "1 ETH = 10^9 Gwei이므로 0.01 ETH = 10,000,000 Gwei다.",
+          "예시 금액은 가정한 값이다. 실제 입찰 통계를 나타내지 않는다.",
         ],
         sectionId: "mechanism",
         requiredConcepts: ["glamsterdam-epbs-bid-payload"],
       },
       {
         level: "basic",
-        question: "Bid와 Envelope가 각각 담는 것은 무엇인가요?",
+        question: "입찰(Bid)과 실행 자료를 담은 Envelope에는 무엇이 들어갈까?",
         answerChecklist: [
-          "Bid는 내용 hash, slot과 부모 연결, 지급 가치 등의 약속을 담습니다.",
-          "Envelope는 실제 execution payload를 전달하므로 약속과 자료 도착을 구분합니다.",
+          "입찰에는 약속한 내용의 해시와 시간 칸, 부모 블록 정보와 지급 금액이 들어간다.",
+          "Envelope에는 실제 실행 자료가 담긴다. 약속을 받았다고 실행 자료까지 왔다고 볼 수는 없다.",
         ],
         sectionId: "source",
         requiredConcepts: ["glamsterdam-epbs-bid-payload"],
       },
       {
         level: "basic",
-        question: "접근 목록의 hash가 실제 실행과 다르면 어떻게 하나요?",
+        question: "직접 계산한 접근 목록의 해시가 제출된 값과 다르면 어떻게 될까?",
         answerChecklist: [
-          "실행해 계산한 목록 hash와 제출된 header의 hash가 다르면 참조 구현은 InvalidBlock으로 거절합니다.",
-          "접근 목록에 95라고 적혀 있다는 사실만으로 T1·T2 실행을 검증한 것으로 취급하지 않습니다.",
+          "실행해 만든 목록의 해시가 헤더에 적힌 값과 다르면 참조 구현은 InvalidBlock으로 거절한다.",
+          "목록에 95라고 적혀 있어도 T1과 T2를 검증한 것은 아니다.",
         ],
         sectionId: "comparison",
         requiredConcepts: [
@@ -236063,10 +236063,10 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "PTC의 자료 도착 확인과 X=95의 실행 검증을 구분하세요.",
+        question: "PTC의 자료 도착 확인과 X=95의 실행 검증은 어떻게 다를까?",
         answerChecklist: [
-          "PTC는 약속한 payload의 적시 공개와 가용성에 관한 표를 만듭니다.",
-          "실행 결과 X=95의 유효성은 거래와 상태를 실제 검증하는 별도 조건입니다.",
+          "PTC는 약속한 자료가 제때 공개됐는지와 가용성에 관해 투표한다.",
+          "X=95가 맞는지 판단하려면 거래와 상태를 실제로 검증해야 한다.",
         ],
         sectionId: "mechanism",
         requiredConcepts: [
@@ -236077,10 +236077,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "T2가 처음 값 100에서 105를 만들면 어떤 의존성을 놓친 것인가요?",
+          "T2가 처음 값 100을 읽고 105를 제출했다면 어떤 조건을 빠뜨렸을까?",
         answerChecklist: [
-          "T2는 T1 이후의 90을 입력으로 사용해야 하므로 처음 값 100에서 105를 만들면 순서 의존성을 놓칩니다.",
-          "중간 상태와 실제 실행 결과를 검증해 같은 칸의 갱신을 연결해야 합니다.",
+          "T2의 입력은 T1을 적용한 90이다. 처음 값 100에서 105를 만들었다면 거래 순서를 반영하지 못했다.",
+          "같은 칸의 변경이 이어지는지 확인하려면 중간 상태와 실제 실행 결과를 대조해야 한다.",
         ],
         sectionId: "comparison",
         requiredConcepts: [
@@ -236091,10 +236091,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "T2가 별도 Y50에 5를 더하면 결과와 남은 병렬화 조건은 무엇인가요?",
+          "T2가 별도 칸 Y의 값 50에 5를 더하면 어떤 결과가 나오고 무엇을 더 확인해야 할까?",
         answerChecklist: [
-          "저장 칸만 본 단순 결과는 X=90, Y=55입니다.",
-          "공통 수수료 수령 계정 등 생략한 공유 상태도 있어 두 칸이 달라졌다는 이유만으로 전체 독립 실행을 보장하지 않습니다.",
+          "저장 칸만 보면 X=90, Y=55다.",
+          "저장 칸이 달라도 수수료를 받는 공통 계정 등 생략한 공유 상태가 있다. 두 거래 전체를 독립적으로 실행할 수 있는지 따로 확인해야 한다.",
         ],
         sectionId: "comparison",
         requiredConcepts: ["glamsterdam-bal-state-diff"],
@@ -236102,10 +236102,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 거래이므로 처리량도 두 배라는 주장은 왜 근거가 부족한가요?",
+          "거래가 두 개면 처리량도 두 배라는 주장에 어떤 근거가 부족할까?",
         answerChecklist: [
-          "저장소 I/O·전송·접근 목록 검증·공유 상태와 의존성 처리 비용이 남습니다.",
-          "같은 장비·클라이언트·블록 입력에서 시간을 나눠 측정해야 실제 처리량 개선을 말할 수 있습니다.",
+          "저장소 입출력과 자료 전송, 접근 목록 검증, 공유 상태와 작업 의존성 처리에도 비용이 든다.",
+          "같은 장비와 클라이언트, 같은 블록을 기준으로 단계별 소요 시간을 재야 실제 처리량 변화를 알 수 있다.",
         ],
         sectionId: "limits",
         requiredConcepts: [
@@ -236116,10 +236116,10 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "개발 명세의 구조를 메인넷 사양으로 그대로 쓰면 안 되는 이유는 무엇인가요?",
+          "개발 명세의 구조를 메인넷 사양으로 그대로 볼 수 없는 이유는 무엇일까?",
         answerChecklist: [
-          "고정한 commit은 진행 중인 개발 명세이며 EIP 본문과 세부 구조가 다를 수 있습니다.",
-          "네트워크별 활성화 상태와 실제 배포 버전·설정을 별도로 확인해야 현재 규칙으로 사용할 수 있습니다.",
+          "고정한 커밋은 개발 중인 명세라 EIP 본문과 세부 구조가 다를 수 있다.",
+          "각 네트워크에서 언제 활성화했는지, 실제 배포 버전과 설정은 무엇인지 확인한 뒤에 적용 규칙을 판단한다.",
         ],
         sectionId: "source",
         requiredConcepts: [

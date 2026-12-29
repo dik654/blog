@@ -21,28 +21,28 @@ const SCENES = [
     summary: "끝은 알지만 0이 없음",
     has0: false,
     bytes: "none",
-    note: "조각 1은 is_last=1이라 채널의 끝 번호를 알려 줍니다. 그러나 조각 0이 빠져 있어 번호가 처음부터 이어지지 않습니다. 완성된 입력으로 읽을 수 없습니다.",
+    note: "조각 1은 is_last=1이라 채널의 끝 번호를 알려 준다. 그러나 조각 0이 빠져 있어 번호가 처음부터 이어지지 않는다. 완성된 입력으로 읽을 수 없다.",
   },
   {
     label: "조각 0 도착",
     summary: "0·1 연속 + 마지막 표시 → 읽기",
     has0: true,
     bytes: "none",
-    note: "같은 channel_id의 조각 0을 얻으면 0부터 마지막 조각까지 연속됩니다. 번호 순으로 이어 붙여 압축을 풀면 T1, T2 순서가 나옵니다. 1이 먼저 도착했다는 사실이 실행 순서를 바꾸지 않습니다.",
+    note: "같은 channel_id의 조각 0을 얻으면 0부터 마지막 조각까지 연속된다. 번호 순으로 이어 붙여 압축을 풀면 T1, T2 순서가 나온다. 1이 먼저 도착했다는 사실이 실행 순서를 바꾸지 않는다.",
   },
   {
     label: "조각 하나의 크기",
     summary: `${FIXED} + 100 = ${FRAME}바이트`,
     has0: true,
     bytes: "frame",
-    note: "고정 부분은 channel_id 16, frame_number 2, frame_data_length 4, is_last 1을 더한 23바이트입니다. 데이터가 100바이트라면(가정) 조각 하나는 123바이트입니다.",
+    note: "고정 부분은 channel_id 16, frame_number 2, frame_data_length 4, is_last 1을 더한 23바이트다. 데이터가 100바이트라면(가정) 조각 하나는 123바이트다.",
   },
   {
     label: "게시 데이터 하나",
     summary: `1 + ${FRAME} + ${FRAME} = ${TOTAL}바이트`,
     has0: true,
     bytes: "batch",
-    note: "두 조각은 246바이트이고, 한 version 0 게시 데이터에 넣으면 맨 앞 버전 1바이트를 더해 247바이트입니다. 실제 거래 외피와 blob 포장 비용은 이 값에 들어 있지 않습니다.",
+    note: "두 조각은 246바이트이고, 한 버전 0의 게시 자료에 넣으면 맨 앞 버전 1바이트를 더해 247바이트다. 실제 거래 외피와 블롭 포장 비용은 이 값에서 뺐다.",
   },
 ] as const;
 
@@ -73,8 +73,8 @@ export default function FrameReadinessViz() {
   return (
     <SceneShell
       eyebrow="Frame 읽기 규칙"
-      title="조각 번호가 0부터 마지막까지 이어져야 입력을 읽습니다"
-      description="T1과 T2를 담은 압축 데이터를 조각 0과 1로 나눴다고 둡니다(가정). 위 칸은 받은 조각, 아래 띠는 바이트 수에 비례한 길이입니다."
+      title="조각 번호가 0부터 마지막까지 이어져야 입력을 읽는다"
+      description="T1과 T2를 담은 압축 데이터를 조각 0과 1로 나눴다고 가정한다. 위 칸은 받은 조각, 아래 띠의 길이는 바이트 수에 비례한다."
       ariaLabel="조각 0과 1의 도착에 따른 읽기 준비와 조각, 게시 데이터의 바이트 수"
       scenes={SCENES}
       render={(active) => {

@@ -4,13 +4,13 @@ import VizFrame from "@/components/viz/VizFrame";
 
 const TRACE_SCENES = ["원본", "복원 조각", "약속값", "분산", "표본", "복원", "판정"] as const;
 const TRACE_NOTES = [
-  "게시자는 원본 조각 D0·D1·D2·D3 네 개를 가지고 있습니다. 아직 일부를 잃었을 때 되살릴 여분이 없습니다.",
-  "같은 규칙으로 P4·P5·P6·P7 네 개를 더 계산합니다. 이제 위치를 아는 누락이라면 서로 다른 유효 조각 네 개로 원본을 다시 구할 수 있습니다.",
-  "게시자는 여덟 조각에 대한 짧은 약속값을 남깁니다. 각 조각의 증거는 받은 값이 이 약속에 속하는지 확인하지만, 나머지 조각의 존재까지 말하지는 않습니다.",
-  "조각을 여러 보관자에게 나눕니다. 한 보관자가 가진 조각만 반복해서 확인하면 독립된 가용성 증거가 되지 않으므로 위치와 응답 경로를 함께 기록합니다.",
-  "검증자는 미리 정한 서로 다른 위치를 요청하고, 응답 시간과 증거를 확인합니다. D1·P4·P6·P7 네 조각이 제때 왔다고 가정합니다.",
-  "유효한 네 조각을 같은 인코딩 규칙에 넣어 D0·D1·D2·D3을 복원합니다. 표본 성공만 세는 대신 실제 복원이 되는지 확인해야 합니다.",
-  "조각 증거, 인코딩 규칙, 정해진 시간 안의 응답과 복원이 모두 통과해야 ‘이 조건에서 자료를 얻을 수 있다’고 판정합니다. 실행 결과의 정당성은 별도 질문입니다.",
+  "게시자는 원본 조각 D0·D1·D2·D3 네 개를 가지고 있다. 아직 일부를 잃었을 때 되살릴 여분이 없다.",
+  "같은 규칙으로 P4·P5·P6·P7 네 개를 더 계산한다. 이제 위치를 아는 누락이라면 서로 다른 유효 조각 네 개로 원본을 다시 구할 수 있다.",
+  "게시자는 여덟 조각에 대한 짧은 약속값을 남긴다. 각 조각의 증거는 받은 값이 이 약속에 속하는지 확인하지만, 나머지 조각의 존재까지 말하지는 않는다.",
+  "조각을 여러 보관자에게 나눈다. 한 보관자가 가진 조각만 반복해서 확인하면 독립된 가용성 증거가 되지 않으므로 위치와 응답 경로를 함께 기록한다.",
+  "검증자는 미리 정한 서로 다른 위치를 요청하고, 응답 시간과 증거를 확인한다. D1·P4·P6·P7 네 조각이 제때 왔다고 가정한다.",
+  "유효한 네 조각을 같은 인코딩 규칙에 넣어 D0·D1·D2·D3을 복원한다. 표본 성공만 세는 대신 실제 복원이 되는지 확인해야 한다.",
+  "조각 증거, 인코딩 규칙, 정해진 시간 안의 응답과 복원이 모두 통과해야 ‘이 조건에서 자료를 얻을 수 있다’고 판정한다. 실행 결과가 맞는지는 따로 검사한다.",
 ] as const;
 
 const PIECES = ["D0", "D1", "D2", "D3", "P4", "P5", "P6", "P7"] as const;
@@ -63,9 +63,9 @@ export function DataAvailabilityTraceViz() {
   return (
     <VizFrame
       eyebrow="개념 경로 · 한 자료 묶음"
-      title="네 조각을 여덟 조각으로 늘리고, 서로 다른 네 조각으로 원본을 되살립니다"
-      description="같은 D0~D3 사례에서 복원용 조각, 약속값, 분산, 표본 응답과 실제 복원을 차례로 봅니다."
-      note="설명용 (8,4) 조각입니다. 실제 프로토콜의 셀 수·표본 수·보관 규칙은 해당 버전에 귀속합니다."
+      title="네 조각을 여덟 조각으로 늘리고, 서로 다른 네 조각으로 원본을 되살린다"
+      description="같은 D0~D3 사례에서 복원용 조각, 약속값, 분산, 표본 응답과 실제 복원을 차례로 본다."
+      note="(8,4)는 설명용 부호다. 실제 셀 수와 표본 수, 보관 규칙은 사용하는 버전의 명세에서 확인한다."
       canvasClassName="px-2 py-2 sm:p-5"
     >
       <div
@@ -95,9 +95,9 @@ export function DataAvailabilityTraceViz() {
             </div>
             <div className="mt-3"><PieceRail active={active} /></div>
             <div className="mt-3 grid grid-cols-3 gap-px bg-border p-px text-center text-[9px] leading-4 sm:text-[10px]">
-              <div className={`bg-background p-2 ${active >= 2 ? "text-primary" : "text-muted-foreground"}`}><strong className="block">조각 증거</strong>{active >= 2 ? "PASS" : "대기"}</div>
+              <div className={`bg-background p-2 ${active >= 2 ? "text-primary" : "text-muted-foreground"}`}><strong className="block">조각 증거</strong>{active >= 4 ? "통과" : "대기"}</div>
               <div className={`bg-background p-2 ${active >= 5 ? "text-primary" : "text-muted-foreground"}`}><strong className="block">복원</strong>{active >= 5 ? "4/4" : "대기"}</div>
-              <div className={`bg-background p-2 ${active >= 6 ? "text-emerald-700 dark:text-emerald-300" : "text-muted-foreground"}`}><strong className="block">판정</strong>{active >= 6 ? "AVAILABLE" : "대기"}</div>
+              <div className={`bg-background p-2 ${active >= 6 ? "text-emerald-700 dark:text-emerald-300" : "text-muted-foreground"}`}><strong className="block">판정</strong>{active >= 6 ? "복원 가능" : "대기"}</div>
             </div>
           </div>
 
@@ -134,7 +134,7 @@ export function ErasureGridViz() {
     <figure data-viz="da-erasure-grid" className="not-prose my-8 min-w-0 border-y border-border py-5">
       <figcaption>
         <p className="text-sm font-semibold text-foreground">(8,4) 설명용 조각 장부</p>
-        <p className="mt-1 text-xs leading-5 text-muted-foreground">원본 네 조각에 복원용 네 조각을 더합니다. 위치를 아는 누락이고 같은 규칙으로 만든 서로 다른 유효 조각 네 개가 필요합니다.</p>
+        <p className="mt-1 text-xs leading-5 text-muted-foreground">원본 네 조각에 복원용 네 조각을 더한다. 위치를 아는 누락이고 같은 규칙으로 만든 서로 다른 유효 조각 네 개가 필요하다.</p>
       </figcaption>
       <div className="mt-5 grid items-center gap-3 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
         <div className="grid grid-cols-4 gap-2">{PIECES.slice(0, 4).map((piece) => <div key={piece} className="flex aspect-square items-center justify-center border border-foreground/35 text-xs font-black">{piece}</div>)}</div>
@@ -168,27 +168,27 @@ export function DAArchitectureViz() {
   return (
     <figure data-viz="da-architecture-comparison" className="not-prose my-8 min-w-0 border-y border-border py-5">
       <figcaption>
-        <p className="text-sm font-semibold text-foreground">같은 자료 게시 문제를 세 구조가 다르게 풉니다</p>
-        <p className="mt-1 text-xs leading-5 text-muted-foreground">확장 방향과 검증자가 받는 단위를 먼저 보면 세 이름을 한 구조로 섞지 않을 수 있습니다.</p>
+        <p className="text-sm font-semibold text-foreground">같은 자료 게시 문제를 세 구조가 다르게 푼다</p>
+        <p className="mt-1 text-xs leading-5 text-muted-foreground">확장 방향과 검증자가 받는 단위를 먼저 보면 세 이름을 한 구조로 섞지 않을 수 있다.</p>
       </figcaption>
       <div className="mt-5 grid gap-px bg-border p-px lg:grid-cols-3">
         <section className="min-w-0 bg-background p-4">
           <span className="font-mono text-[9px] font-black text-primary">EIP-4844</span>
-          <h3 className="mt-1 break-keep text-sm font-bold">각 노드가 sidecar 전체를 받습니다</h3>
+          <h3 className="mt-1 break-keep text-sm font-bold">각 노드가 사이드카 전체를 받는다</h3>
           <div className="mt-4"><MiniCells rows={1} columns={8} sourceRows={1} sourceColumns={8} /></div>
-          <p className="mt-3 break-keep text-xs leading-5 text-muted-foreground">표본 추출 없이 전체 blob을 받는 운송·가격 경계입니다.</p>
+          <p className="mt-3 break-keep text-xs leading-5 text-muted-foreground">블롭 전체를 받는 방식과 비용을 정한다.</p>
         </section>
         <section className="min-w-0 bg-background p-4">
           <span className="font-mono text-[9px] font-black text-primary">PEERDAS</span>
-          <h3 className="mt-1 break-keep text-sm font-bold">행을 가로로 늘리고 열을 받습니다</h3>
+          <h3 className="mt-1 break-keep text-sm font-bold">행을 가로로 늘리고 열을 받는다</h3>
           <div className="mt-4"><MiniCells rows={4} columns={8} sourceRows={4} sourceColumns={4} activeColumn={5} /></div>
-          <p className="mt-3 break-keep text-xs leading-5 text-muted-foreground">각 blob 행은 1차원 확장하고, 모든 행의 같은 위치를 한 열로 묶습니다.</p>
+          <p className="mt-3 break-keep text-xs leading-5 text-muted-foreground">각 블롭 행을 1차원으로 늘리고, 모든 행의 같은 위치를 한 열로 묶는다.</p>
         </section>
         <section className="min-w-0 bg-background p-4">
           <span className="font-mono text-[9px] font-black text-primary">CELESTIA</span>
-          <h3 className="mt-1 break-keep text-sm font-bold">행과 열을 모두 늘린 정사각형입니다</h3>
+          <h3 className="mt-1 break-keep text-sm font-bold">행과 열을 모두 늘린 정사각형이다</h3>
           <div className="mx-auto mt-4 max-w-40"><MiniCells rows={8} columns={8} sourceRows={4} sourceColumns={4} /></div>
-          <p className="mt-3 break-keep text-xs leading-5 text-muted-foreground">4×4 원본을 가로·세로로 확장해 8×8 구조를 만듭니다.</p>
+          <p className="mt-3 break-keep text-xs leading-5 text-muted-foreground">4×4 원본을 가로·세로로 확장해 8×8 구조를 만든다.</p>
         </section>
       </div>
     </figure>

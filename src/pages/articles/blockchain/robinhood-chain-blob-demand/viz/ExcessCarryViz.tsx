@@ -15,11 +15,11 @@ const ROWS = [
 ] as const;
 
 const SCENES = [
-  { label: "첫 블록 18개", summary: "max(0, 0+18−14) = 4", note: "시작 초과분을 0으로 두고 실행 비용에 연동된 하한 분기가 작동하지 않는다고 가정합니다. 목표 14를 넘은 4가 다음 블록으로 넘어갑니다." },
-  { label: "둘째 블록 10개", summary: "max(0, 4+10−14) = 0", note: "넘어온 4와 이번 10을 더하면 정확히 14입니다. 앞 블록의 초과 4가 이번 블록의 부족 4로 상쇄됩니다." },
-  { label: "셋째 블록 6개", summary: "max(0, 0+6−14) = 0", note: "6은 목표보다 8 적어 계산값이 −8이지만 max(0, …)가 0으로 막습니다. 모자란 8은 다음 블록으로 넘어가지 않습니다." },
-  { label: "넷째 블록 6개", summary: "max(0, 0+6−14) = 0", note: "같은 계산으로 0입니다. 이 경로의 4는 초과량의 교육용 환산값이며, 실제 최소가격은 gas 단위 정수 함수와 활성 포크 설정값인 update fraction으로 계산하므로 곧바로 가격 4배라고 읽지 않습니다." },
-  { label: "하한 분기가 성립하면", summary: "18×(21−14)÷21 = 6", note: "EIP-7918은 실행 base fee(거래 실행에 매기는 기본 수수료)에 비해 blob 가격이 낮으면 다른 증가식을 적용합니다. 같은 첫 18개에 그 조건이 성립하면 초과분은 18의 7/21인 6입니다(첫 줄 아래 칸). 이후 경로는 사용량만으로 확정되지 않아 물음표로 둡니다. 부모 블록의 실행·blob base fee와 활성 규칙이 더 필요합니다." },
+  { label: "첫 블록 18개", summary: "max(0, 0+18−14) = 4", note: "시작 초과분을 0으로 두고 실행 비용에 연동된 하한 분기가 작동하지 않는다고 가정한다. 목표 14를 넘은 4가 다음 블록으로 넘어간다." },
+  { label: "둘째 블록 10개", summary: "max(0, 4+10−14) = 0", note: "넘어온 4와 이번 10을 더하면 정확히 14이다. 앞 블록의 초과 4가 이번 블록의 부족 4로 상쇄된다." },
+  { label: "셋째 블록 6개", summary: "max(0, 0+6−14) = 0", note: "6은 목표보다 8 적어 계산값이 −8이지만 max(0, …)가 0으로 막는다. 모자란 8은 다음 블록으로 넘어가지 않는다." },
+  { label: "넷째 블록 6개", summary: "max(0, 0+6−14) = 0", note: "같은 계산으로 0이다. 이 경로의 4는 초과량의 교육용 환산값이며, 실제 최소가격은 가스 단위 정수 함수와 활성 포크의 조정 계수으로 계산하므로 곧바로 가격 4배라고 읽지 않는다." },
+  { label: "하한 분기가 성립하면", summary: "18×(21−14)÷21 = 6", note: "EIP-7918은 실행 기본 수수료에 비해 블롭 가격이 낮으면 다른 증가식을 적용한다. 같은 첫 18개에 그 조건이 성립하면 초과분은 18의 7/21인 6이다(첫 줄 아래 칸). 이후 경로는 사용량만으로 확정되지 않아 물음표로 둔다. 부모 블록의 실행 및 블롭 기본 수수료와 활성 규칙이 더 필요하다." },
 ] as const;
 
 const pct = (value: number) => `${(value / AXIS) * 100}%`;
@@ -42,8 +42,8 @@ export default function ExcessCarryViz() {
   return (
     <SceneShell
       eyebrow="초과분 추적"
-      title="일반 경로에서는 목표를 넘은 양만 다음 블록으로 넘어갑니다"
-      description="넘어온 초과분과 이번 blob 개수를 이어 붙여 목표 14와 비교합니다. 18·10·6·6은 가정이고 단위는 blob 개수로 환산했습니다."
+      title="일반 경로에서는 목표를 넘은 양만 다음 블록으로 넘어간다"
+      description="넘어온 초과분과 이번 블롭 개수를 이어 붙여 목표 14와 비교한다. 18·10·6·6은 가정이고 단위는 블롭 개수로 환산했다."
       ariaLabel="네 블록에서 초과분이 4, 0, 0, 0으로 변하는 계산과 하한 분기가 성립할 때의 6"
       scenes={SCENES}
       render={(active) => {
@@ -94,7 +94,7 @@ export default function ExcessCarryViz() {
               })}
             </div>
             <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-              {[["#d97706", "넘어온 초과분", false], ["#64748b", "이번 블록 blob", false], ["#dc2626", "목표를 넘은 부분", false], ["#64748b", "목표까지 모자란 부분(넘어가지 않음)", true]].map(([color, label, dashed]) => (
+              {[["#d97706", "넘어온 초과분", false], ["#64748b", "이번 블록의 블롭", false], ["#dc2626", "목표를 넘은 부분", false], ["#64748b", "목표까지 모자란 부분(넘어가지 않음)", true]].map(([color, label, dashed]) => (
                 <li key={label as string} className="flex items-center gap-1.5">
                   <span className={`inline-block h-2.5 w-2.5 rounded-sm ${dashed ? "border border-dashed" : ""}`} style={dashed ? { borderColor: color as string } : { backgroundColor: color as string }} />
                   {label as string}

@@ -12814,7 +12814,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "Blob demand average · target · peak split",
     definition:
-      "블록당 blob 개별 피크, 여러 블록에 걸친 이동평균, 프로토콜 target을 서로 다른 시간 창으로 구분해 지속적 초과 수요와 일시적 피크를 혼동하지 않는 읽기 방법입니다.",
+      "한 블록의 블롭 수 최고치와 여러 블록의 이동평균을 프로토콜 목표에 대조한다. 이렇게 기간을 나눠 일시적인 증가와 지속적인 초과 수요를 구별한다.",
     canonicalHref:
       "/cs/blockchain/robinhood-chain-blob-demand#target-vs-average",
   },
@@ -12824,7 +12824,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "economics",
     label: "Single-rollup blob demand concentration",
     definition:
-      "여러 rollup이 공유하는 blob 시장에서 특정 rollup 하나의 posting 활동이 전체 집계 지표를 눈에 띄게 움직이는 상태로, 넓은 기반의 구조적 수요 증가와 구분해야 하는 집중 위험입니다.",
+      "여러 롤업이 블롭 공간을 공유할 때 한 롤업의 게시 활동만으로 전체 집계가 크게 바뀔 수 있다. 수요가 한곳에 쏠릴 위험과 여러 곳에서 수요가 늘어나는 상황을 구분한다.",
     canonicalHref:
       "/cs/blockchain/robinhood-chain-blob-demand#robinhood-chain-concentration",
   },
@@ -12834,7 +12834,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "EIP-7892 BPO parameter-only fork",
     definition:
-      "Blob target·max 같은 파라미터만 다른 EVM·consensus 변경과 분리해 별도 일정의 경량 포크로 조정하는 메커니즘으로, 수요 변화에 전체 하드포크보다 빠르게 대응하게 합니다.",
+      "블롭의 목표와 상한 같은 설정만 별도 일정의 작은 포크로 조정한다. EVM과 합의 규칙을 함께 바꾸는 대규모 포크보다 수요 변화에 빠르게 대응할 수 있다.",
     canonicalHref: "/cs/blockchain/robinhood-chain-blob-demand#source",
   },
   "sparse-blobpool-capacity-precondition": {
@@ -12843,7 +12843,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Sparse blobpool의 전송량·가용성 모형",
     definition:
-      "EIP-8070이 전체 자료 제공자와 표본 수신자로 blobpool 전송을 나누는 제안입니다. 확률·피어·가용성 가정 아래의 기대 전송량을 실제 대역폭 측정이나 BPO의 필수 전제로 확대하지 않습니다.",
+      "EIP-8070은 블록에 담기 전 블롭 자료를 전부 받는 노드와 일부만 받는 노드로 나누는 제안이다. 확률과 이웃 노드, 가용성을 가정한 전송량만으로 실측 대역폭이나 BPO의 필수 조건을 정할 수 없다.",
     canonicalHref:
       "/cs/blockchain/robinhood-chain-blob-demand#bpo-sparse-blobpool",
   },
@@ -14277,7 +14277,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Rollup execution · DA · settlement separation",
     definition:
-      "L2 state transition 계산, 검증 입력의 network availability, L1에서 output·message에 효력을 주는 proof·settlement를 서로 다른 owner·failure·finality로 추적하는 경계입니다.",
+      "L2 상태를 계산하는 일, 검증할 자료를 네트워크에서 구하는 일, L1에서 증명과 정산을 거쳐 결과와 메시지에 효력을 부여하는 일을 구분한다. 담당자와 실패 조건, 확정 시점이 각각 다르다.",
     canonicalHref: "/cs/blockchain/rollup-fundamentals#overview",
   },
   "rollup-deterministic-derivation-pipeline": {
@@ -14286,7 +14286,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Rollup deterministic derivation pipeline",
     definition:
-      "Version-pinned L1 blocks·receipts·batch frames·configuration을 순서대로 해석해 같은 L2 payload·safe head를 만들고 L1 reorg 때 origin까지 되감아 재생하는 절차입니다.",
+      "버전을 정한 L1 블록과 영수증, 거래 묶음의 조각과 설정을 순서대로 읽어 같은 L2 실행 자료와 safe 지점을 만든다. L1이 재조직되면 기준 블록까지 돌아가 다시 실행한다.",
     canonicalHref: "/cs/blockchain/rollup-fundamentals#derivation",
   },
   "optimistic-fault-proof-boundary": {
@@ -14295,7 +14295,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Optimistic fault-proof boundary",
     definition:
-      "Output claim을 challenge window 동안 잠정 수용하되 available input에서 trace를 재현하고 interactive bisection·one-step verification으로 잘못된 transition을 배제하는 정산 경계입니다.",
+      "이의 제기 기간에는 제출한 결과를 잠정적으로 받아들인다. 공개 입력으로 계산을 재현하고 양쪽이 불일치 구간을 절반씩 줄인 뒤 한 단계만 검증해 잘못된 계산을 가려낸다.",
     canonicalHref: "/cs/blockchain/rollup-fundamentals#optimistic",
   },
   "validity-proof-verification-boundary": {
@@ -14304,7 +14304,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Validity-proof verification boundary",
     definition:
-      "Pinned execution program과 public inputs에 대해 succinct proof가 새 state root의 올바른 transition을 보이지만 privacy·data availability·sequencer liveness는 별도로 검증하는 경계입니다.",
+      "프로그램과 공개 입력을 고정하면 짧은 증명으로 새 상태 루트가 올바른 계산에서 나왔는지 알 수 있다. 정보 보호와 데이터 가용성, 시퀀서의 처리 지속 여부는 따로 확인한다.",
     canonicalHref: "/cs/blockchain/rollup-fundamentals#validity",
   },
   "eip4844-full-download-da-boundary": {
@@ -14313,7 +14313,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "EIP-4844 full-download DA boundary",
     definition:
-      "Type-3 transaction과 blob sidecar를 versioned hash로 결속하되 EIP-4844 consensus node는 sidecar 전체를 내려받으며 부분 custody·sampling은 후속 protocol 책임으로 남기는 경계입니다.",
+      "버전 해시가 3번 형식 거래와 블롭 사이드카를 잇는다. EIP-4844에서 합의 노드는 사이드카 전체를 받으며 일부 열의 보관과 표본 검사는 후속 규격에서 다룬다.",
     canonicalHref: "/cs/blockchain/da-theory#eip4844",
   },
   "peerdas-one-dimensional-column-sampling": {
@@ -14322,7 +14322,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "PeerDAS 1D extension · column sampling",
     definition:
-      "각 EIP-4844 blob row를 한 방향으로 두 배 erasure-code하고 모든 row의 같은 cell index를 data column으로 묶어 node-ID custody와 peer sampling을 수행하는 방법입니다.",
+      "EIP-4844의 블롭 한 행을 한 방향으로 두 배 늘린다. 모든 행에서 같은 번호의 셀을 한 열로 묶고, 노드 ID로 정한 열을 보관하며 다른 노드에 표본을 요청한다.",
     canonicalHref: "/cs/blockchain/da-theory#peerdas",
   },
   "celestia-two-dimensional-das": {
@@ -14331,7 +14331,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Celestia two-dimensional DAS",
     definition:
-      "k×k source square의 행과 열을 각각 2k까지 확장하고 extended data square의 share를 sampling·reconstruct해 availability와 invalid encoding evidence를 다루는 구조입니다.",
+      "k×k 정사각형의 각 행과 열을 2k까지 늘린다. 좌표별 조각을 뽑고 복원해 자료를 구할 수 있는지, 인코딩에 잘못이 있는지 살핀다.",
     canonicalHref: "/cs/blockchain/da-theory#celestia",
   },
   "availability-authenticity-validity-separation": {
@@ -14340,7 +14340,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Availability · authenticity · validity separation",
     definition:
-      "조각이 commitment에 속하는지, codeword·state transition이 올바른지, reconstruction threshold만큼 network에서 제때 얻을 수 있는지를 서로 다른 proof·receipt로 판정하는 경계입니다.",
+      "받은 조각이 약속과 맞는지, 부호와 상태 변화가 규칙에 맞는지, 복원에 필요한 만큼 제때 받을 수 있는지를 각각 증명과 응답 기록으로 판정한다.",
     canonicalHref: "/cs/blockchain/da-theory#overview",
   },
   "da-validation-run-manifest": {
@@ -14349,7 +14349,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Data-availability validation run manifest",
     definition:
-      "Protocol·fork, encoding layout, commitment setup, custody·peer·deadline, fixture와 runtime을 base·candidate에 같은 값으로 고정하는 재현 가능한 실험 입력 묶음입니다.",
+      "기존 구현과 변경안에 같은 프로토콜과 포크, 인코딩 배치, 약속의 초기 설정, 보관 규칙과 노드, 응답 기한, 시험 자료와 실행 환경을 적용하기 위한 명세다.",
     canonicalHref: "/cs/blockchain/da-validation#environment",
   },
   "da-typed-outcome-recovery-gate": {
@@ -14358,7 +14358,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Data-availability typed outcome and recovery gate",
     definition:
-      "숨김·마감 초과·잘못된 proof·잘못된 인코딩·중복을 서로 다른 결과로 기록하고 restart·rollback 뒤 같은 fixture와 복원 root를 다시 통과해야 변경을 채택하는 검증 경계입니다.",
+      "누락과 마감 초과, 잘못된 증명과 인코딩, 중복은 별도로 기록한다. 재시작과 되돌리기 뒤 같은 시험을 통과하고 복원 루트도 같아야 변경안을 채택할 수 있다.",
     canonicalHref: "/cs/blockchain/da-validation#decision",
   },
   "nakamoto-common-prefix-confirmation-contract": {
@@ -21668,7 +21668,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Ethereum roadmap maturity lanes",
     definition:
-      "현재 배포·채택 검토·연구 방향·실험 결과를 분리해 proposal·strawmap·prototype을 protocol fact로 확대하지 않는 독해 경계입니다.",
+      "현재 배포, 채택 검토, 연구 방향, 실험 결과를 따로 읽는다. 제안이나 연구용 초안, 시제품을 운영 중인 프로토콜의 규칙과 섞지 않는다.",
     canonicalHref: "/cs/blockchain/ethereum-future-roadmap#names",
   },
   "ethereum-post-quantum-surface-map": {
@@ -21677,7 +21677,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Ethereum post-quantum surface map",
     definition:
-      "Consensus BLS·KZG data availability·account ECDSA·application proof dependencies를 별도 migration surface와 artifact로 추적하는 지도입니다.",
+      "합의의 BLS 서명, 데이터 가용성의 KZG, 계정의 ECDSA 서명과 응용 증명은 바뀌는 영역과 확인할 자료가 각각 다르다.",
     canonicalHref: "/cs/blockchain/ethereum-future-roadmap#pq-surfaces",
   },
   "ethereum-proof-native-direction": {
@@ -21686,7 +21686,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Ethereum proof-native direction",
     definition:
-      "Native rollup·binary-field proving·zkVM instruction semantics처럼 L1 verification과 execution/proof interface를 강화하는 연구 방향을 채택 상태와 분리한 개념입니다.",
+      "기반 계층(L1)에서의 검증과 실행 결과를 증명에 연결하는 방식에는 네이티브 롤업, 이진체 증명, zkVM 명령의 의미 등 여러 연구 주제가 있다. 실제 채택은 따로 확인한다.",
     canonicalHref: "/cs/blockchain/ethereum-future-roadmap#proving-execution",
   },
   "ethereum-formal-candidate-verifier-loop": {
@@ -21695,7 +21695,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "AI candidate · formal verifier loop",
     definition:
-      "AI가 invariant·proof·counterexample candidate를 만들고 deterministic trusted kernel이 acceptance를 결정하게 하는 authority separation 방법입니다.",
+      "AI가 불변 조건과 증명, 반례의 후보를 제안하면 신뢰할 수 있는 검사기가 정해진 규칙에 따라 수용 여부를 판단한다.",
     canonicalHref:
       "/cs/blockchain/ethereum-future-roadmap#formal-simplification",
   },
@@ -21705,7 +21705,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Ethereum specification simplification horizon",
     definition:
-      "State-transition·fork·dependency surface를 줄여 implementation cases와 machine-checked proof burden을 낮추려는 장기 방향과 release evidence 경계입니다.",
+      "상태 변화와 규칙 전환, 연관 조건을 줄여 구현할 경우의 수와 기계로 확인할 증명 부담을 낮추려는 장기 방향이다. 배포 여부를 확인하려면 별도 기록이 필요하다.",
     canonicalHref:
       "/cs/blockchain/ethereum-future-roadmap#formal-simplification",
   },
@@ -35721,7 +35721,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Robinhood Chain의 단계별 확정",
     definition:
-      "빠른 실행 확인과 Ethereum 자료 확정은 다른 단계입니다. 통상 지연은 지급기한 보장이 아니며 상품 권리도 별도입니다.",
+      "빠른 확인 뒤에 이더리움 블록이 확정된다. 통상 걸리는 시간으로 지급 기한을 보장할 수 없고 상품 권리도 따로 살펴야 한다.",
   },
   "robinhood-canonical-withdrawal": {
     id: "robinhood-canonical-withdrawal",
@@ -35730,7 +35730,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Robinhood Chain의 인출 대기와 집행",
     definition:
-      "인출 실행 가능 상태와 지급 완료 상태를 나눕니다. SDK 참조 코드와 라이브 배포 bytecode의 동일성을 주장하지 않습니다.",
+      "인출 실행 가능 여부와 지급 완료 여부를 나눈다. 참조한 SDK의 코드가 운영 환경의 바이트코드와 같다고 단정하지 않는다.",
   },
   "robinhood-stock-token-rights": {
     id: "robinhood-stock-token-rights",
@@ -35739,7 +35739,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Stock Token의 법적 권리와 수량",
     definition:
-      "온체인 토큰의 수량과 기초 증권에 대한 법적 권리는 다릅니다. 가상 TOK의 canonical 인출 지원을 Stock Token에 확대하지 않습니다.",
+      "체인의 토큰 수량과 기초 증권에 대한 법적 권리를 나눠 본다. 가상 TOK의 공식 브리지 인출 조건을 주식 토큰에 그대로 적용하면 안 된다.",
   },
   "glamsterdam-bal-state-diff": {
     id: "glamsterdam-bal-state-diff",
@@ -35748,7 +35748,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "BAL의 거래별 상태 변화",
     definition:
-      "거래 뒤 중간값을 알면 다음 작업의 준비와 검증을 나눌 수 있습니다. 목록을 받는 것만으로 실제 실행의 정확성이 증명되지는 않습니다.",
+      "거래 뒤의 중간값으로 다음 거래의 준비와 검증을 나눌 수 있다. 목록을 받더라도 실행이 맞는지는 따로 확인한다.",
   },
   "glamsterdam-epbs-bid-payload": {
     id: "glamsterdam-epbs-bid-payload",
@@ -35757,7 +35757,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "ePBS의 입찰과 실행 자료",
     definition:
-      "내용에 대한 서명한 약속과 실제 내용을 따로 전달합니다. 진행 중 명세의 snapshot이며 메인넷 배포 사양으로 단정하지 않습니다.",
+      "서명한 약속과 실제 자료를 따로 전달한다. 개발 중인 명세의 한 시점이므로 메인넷 배포 사양으로 단정할 수 없다.",
   },
   "glamsterdam-payload-execution-validation": {
     id: "glamsterdam-payload-execution-validation",
@@ -35766,7 +35766,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "자료 도착과 실행 검증의 분리",
     definition:
-      "도착 확인과 실제 상태 전이 검증은 다른 검사입니다. 실측 처리량과 가용성·보안 가정은 별도 검증이 필요합니다.",
+      "자료가 도착했다는 확인만으로는 상태가 올바르게 바뀌었는지 알 수 없다. 처리량과 가용성, 보안 가정도 따로 검증한다.",
   },
   "attention-conditional-rescaling": {
     id: "attention-conditional-rescaling",
@@ -67836,28 +67836,28 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "blob-demand-average-target-peak-split",
     relation: "prerequisite",
     reason:
-      "Blob fee의 target feedback을 알아야 개별 피크와 이동평균이 다음 가격에 주는 영향을 구분할 수 있습니다.",
+      "블롭 수수료가 목표량에 따라 달라지는 규칙을 알아야 개별 최고치와 이동평균이 다음 가격에 미치는 영향을 구분할 수 있다.",
   },
   {
     from: "blob-demand-average-target-peak-split",
     to: "single-rollup-blob-demand-concentration",
     relation: "evaluates",
     reason:
-      "시간 창별 수요 지표를 나눈 뒤 특정 rollup의 활동이 전체 집계를 얼마나 움직였는지 평가합니다.",
+      "수요 지표의 기간을 맞추고 한 롤업의 활동으로 전체 집계가 얼마나 바뀌었는지 살핀다.",
   },
   {
     from: "single-rollup-blob-demand-concentration",
     to: "eip7892-bpo-parameter-only-fork",
     relation: "constrains",
     reason:
-      "집중된 일시 수요와 분산된 지속 수요를 구분한 관측이 blob 파라미터 조정의 시급성과 범위를 제한합니다.",
+      "한곳에 쏠린 일시적 수요와 여러 곳의 지속적인 수요를 구별해야 블롭 설정을 얼마나 빨리 얼마나 크게 조정할지 판단할 수 있다.",
   },
   {
     from: "eip7892-bpo-parameter-only-fork",
     to: "sparse-blobpool-capacity-precondition",
     relation: "constrains",
     reason:
-      "Blob target 상향 일정은 노드가 대기 중 blob 데이터를 감당할 수 있는 저장·전파 용량을 전제로 합니다.",
+      "블롭 목표량을 높일 일정을 정하려면 노드가 대기 중인 블롭을 보관하고 전파할 용량을 갖췄는지 확인해야 한다.",
   },
   {
     from: "reth-blobstore-lifecycle",
@@ -69466,7 +69466,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "rollup-deterministic-derivation-pipeline",
     relation: "produces",
     reason:
-      "L1 data와 L2 execution owner를 분리해야 같은 canonical input에서 payload를 재현하는 derivation 계약을 정의할 수 있습니다.",
+      "L1의 자료와 L2 실행을 맡은 역할을 나누면 같은 기준 입력에서 실행 자료를 재현하는 복원 규칙을 정할 수 있다.",
   },
   {
     from: "distributed-failure-model",
@@ -69480,112 +69480,112 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "optimistic-fault-proof-boundary",
     relation: "prerequisite",
     reason:
-      "Fault proof challenger는 pinned L1 input과 합의된 pre-state에서 동일 execution trace를 재현해야 claim을 반박할 수 있습니다.",
+      "오류 증명으로 이의를 제기할 사람은 같은 L1 입력과 합의한 이전 상태에서 실행 기록을 재현해야 한다.",
   },
   {
     from: "rollup-deterministic-derivation-pipeline",
     to: "validity-proof-verification-boundary",
     relation: "prerequisite",
     reason:
-      "Validity proof의 public input과 witness도 version-pinned batch·state transition을 같은 규칙으로 해석해야 합니다.",
+      "유효성 증명의 공개 입력과 증인 값도 고정한 버전의 거래 묶음과 상태 전이 규칙에 맞아야 한다.",
   },
   {
     from: "data-availability-sampling-boundary",
     to: "optimistic-fault-proof-boundary",
     relation: "constrains",
     reason:
-      "Challenger가 trace 입력을 얻지 못하면 잘못된 claim의 불일치 위치를 구성할 수 없어 fault-proof liveness가 깨집니다.",
+      "실행 기록을 재현할 입력이 없으면 결과가 다른 지점을 찾을 수 없어 이의 제기 절차를 이어 가기 어렵다.",
   },
   {
     from: "fork-choice-finality-separation",
     to: "rollup-execution-da-settlement-separation",
     relation: "constrains",
     reason:
-      "L2 unsafe·safe·L1-finalized head와 output challenge 종료를 하나의 finality label로 합치지 않도록 제한합니다.",
+      "L2의 unsafe와 safe, 필요한 L1 자료가 확정된 지점과 결과에 이의를 제기할 기간이 끝난 때를 구별한다.",
   },
   {
     from: "availability-authenticity-validity-separation",
     to: "eip4844-full-download-da-boundary",
     relation: "constrains",
     reason:
-      "Versioned hash와 KZG proof의 authenticity를 sidecar 전체 download라는 availability 경로와 분리해 해석합니다.",
+      "버전 해시와 KZG 증명으로 조각의 진위를 확인한 뒤 사이드카 전체를 받을 수 있는지 따로 살핀다.",
   },
   {
     from: "eip4844-transaction-sidecar-boundary",
     to: "eip4844-full-download-da-boundary",
     relation: "prerequisite",
     reason:
-      "Execution transaction과 consensus sidecar의 ownership을 알아야 EIP-4844 node가 실제로 내려받는 artifact를 식별할 수 있습니다.",
+      "실행 계층은 거래를, 합의 계층은 사이드카를 다룬다. 이 구분으로 EIP-4844에서 노드가 실제로 받는 자료를 확인한다.",
   },
   {
     from: "eip4844-full-download-da-boundary",
     to: "peerdas-one-dimensional-column-sampling",
     relation: "extends",
     reason:
-      "PeerDAS는 기존 blob·commitment binding을 유지하면서 전체 sidecar 수신을 1D column custody와 sampling으로 확장합니다.",
+      "PeerDAS는 기존 블롭과 약속값의 연결을 유지하면서 1차원으로 늘린 자료의 열을 맡아 보관하고 표본을 뽑는다.",
   },
   {
     from: "reed-solomon-evaluation-code",
     to: "peerdas-one-dimensional-column-sampling",
     relation: "prerequisite",
     reason:
-      "각 blob row의 polynomial evaluation을 두 배로 늘리고 절반 columns에서 reconstruct하는 계산은 RS interpolation에 기대어 있습니다.",
+      "블롭 행마다 다항식의 평가값을 두 배로 늘리면 절반의 열로 각 행을 복원할 수 있다. 이때 리드·솔로몬 보간을 쓴다.",
   },
   {
     from: "two-dimensional-erasure-extension",
     to: "celestia-two-dimensional-das",
     relation: "extends",
     reason:
-      "일반적인 행·열 2D extension을 Celestia의 extended data square와 share sampling 구조로 구체화합니다.",
+      "행과 열을 모두 늘리는 2차원 확장을 셀레스티아의 정사각형과 좌표 표본에 적용한다.",
   },
   {
     from: "data-availability-sampling-boundary",
     to: "availability-authenticity-validity-separation",
     relation: "produces",
     reason:
-      "Sampling 확률의 전제를 명시하면 commitment proof·encoding 검증·network response를 서로 다른 evidence로 유지할 수 있습니다.",
+      "표본 확률의 전제를 명시하면 약속값에 관한 증명과 인코딩 검사, 네트워크 응답을 구분해 기록할 수 있다.",
   },
   {
     from: "peerdas-one-dimensional-column-sampling",
     to: "availability-authenticity-validity-separation",
     relation: "evaluates",
     reason:
-      "Column proof 성공과 custody·peer response·reconstruction outcome을 나눠 기록해 PeerDAS availability 결론의 범위를 검사합니다.",
+      "열에 딸린 증명과 실제 보관 여부, 다른 노드의 응답과 복원 결과를 나눠 적어 PeerDAS에서 확인한 가용성의 범위를 살핀다.",
   },
   {
     from: "celestia-two-dimensional-das",
     to: "availability-authenticity-validity-separation",
     relation: "evaluates",
     reason:
-      "2D share proof·row-column encoding·network sampling을 분리해 한 성공 신호가 전체 DA를 대신하지 않게 합니다.",
+      "2차원 구조의 조각 증명과 행·열 인코딩, 네트워크 표본 검사를 나눠 한 번의 성공으로 전체 가용성을 단정하지 않는다.",
   },
   {
     from: "availability-authenticity-validity-separation",
     to: "da-validation-run-manifest",
     relation: "constrains",
     reason:
-      "진위·인코딩·가용성 결과를 같은 성공 신호로 합치지 않도록 실험 입력과 기대 결과를 고정합니다.",
+      "조각의 진위와 인코딩, 가용성 판정을 구별할 수 있도록 실험 입력과 기대 결과를 정한다.",
   },
   {
     from: "peerdas-one-dimensional-column-sampling",
     to: "da-validation-run-manifest",
     relation: "constrains",
     reason:
-      "PeerDAS의 실제 column·custody·reconstruction 단위가 candidate manifest의 layout과 threshold를 정합니다.",
+      "PeerDAS의 열 구성과 보관 규칙, 복원 단위에 따라 새 설정 명세의 자료 배치와 복원 임계값이 달라진다.",
   },
   {
     from: "da-validation-run-manifest",
     to: "da-typed-outcome-recovery-gate",
     relation: "produces",
     reason:
-      "같은 fixture와 fault schedule을 재생해야 typed outcome·복원 root·rollback 결과를 base와 candidate 사이에서 비교할 수 있습니다.",
+      "같은 시험 자료와 장애 일정을 사용해야 기존 구현과 변경안의 원인별 판정과 복원 루트, 되돌리기 결과를 비교할 수 있다.",
   },
   {
     from: "data-availability-sampling-boundary",
     to: "da-typed-outcome-recovery-gate",
     relation: "evaluates",
     reason:
-      "표본 독립성·deadline·peer 경로 위반을 실패 결과와 rollback fixture로 재생합니다.",
+      "표본의 독립성과 마감 시각, 노드 경로 조건을 어긴 사례로 실패 판정을 확인하고 되돌린 뒤 다시 시험한다.",
   },
   {
     from: "pow-hash-target-lottery",
@@ -71689,7 +71689,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "scroll-openvm-chunk-transition",
     relation: "extends",
     reason:
-      "Generic rollup state-transition proof를 Scroll의 versioned block witness 재실행과 ChunkInfo public statement로 구체화합니다.",
+      "Scroll에서는 버전별 블록의 증인 값으로 다시 실행하고 ChunkInfo의 공개 검증 항목과 연결해 롤업의 상태 변화를 확인한다.",
   },
   {
     from: "scroll-openvm-chunk-transition",
@@ -77394,49 +77394,49 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "ethereum-roadmap-maturity-lanes",
     to: "ethereum-post-quantum-surface-map",
     relation: "constrains",
-    reason: "각 PQ proposal과 prototype을 실제 채택 상태와 구분해 읽습니다.",
+    reason: "양자 대비 제안과 시제품이 실제로 채택됐는지 따로 확인한다.",
   },
   {
     from: "ml-dsa-signature-artifact",
     to: "ethereum-post-quantum-surface-map",
     relation: "extends",
     reason:
-      "Account signature migration 하나를 consensus·DA·application proof까지 넓은 surface map에 배치합니다.",
+      "계정 서명을 바꾸는 작업은 합의와 데이터 가용성, 응용 증명까지 포함하는 여러 전환 작업 중 하나다.",
   },
   {
     from: "primitive-proof-layer-selection-gate",
     to: "ethereum-proof-native-direction",
     relation: "prerequisite",
     reason:
-      "Primitive와 proof layer 선택의 근거를 native verification 연구 방향에 연결합니다.",
+      "기반 계층의 검증 연구가 어떤 구성 요소와 증명 단계를 선택했는지 근거를 확인한다.",
   },
   {
     from: "ethereum-post-quantum-surface-map",
     to: "ethereum-proof-native-direction",
     relation: "constrains",
     reason:
-      "Native proof/execution 방향이 curve·pairing dependencies를 어떻게 바꾸는지 추적합니다.",
+      "실행과 증명을 연결하는 방식이 바뀔 때 기존 곡선과 페어링을 사용하는 부분도 바뀌었는지 확인한다.",
   },
   {
     from: "ethereum-roadmap-maturity-lanes",
     to: "ethereum-formal-candidate-verifier-loop",
     relation: "constrains",
     reason:
-      "AI-assisted prototype과 machine-checked deployed artifact의 maturity를 분리합니다.",
+      "AI로 만든 시제품과 기계 검증을 마쳐 배포한 결과물을 구분한다.",
   },
   {
     from: "ethereum-formal-candidate-verifier-loop",
     to: "ethereum-spec-simplification-horizon",
     relation: "evaluates",
     reason:
-      "작아진 spec surface가 formal candidate와 deterministic kernel 검사를 실제로 줄이는지 확인합니다.",
+      "명세를 줄인 뒤 증명 후보의 수와 검사기가 할 일이 실제로 줄었는지 확인한다.",
   },
   {
     from: "ethereum-proof-native-direction",
     to: "ethereum-spec-simplification-horizon",
     relation: "constrains",
     reason:
-      "새 native verification surface가 오히려 spec complexity와 fork burden을 늘리지 않는지 평가합니다.",
+      "새 검증 기능을 추가했을 때 명세의 복잡성과 포크 관리 부담이 오히려 커지는지 살핀다.",
   },
   {
     from: "kv-cache-decode-state",
@@ -92555,37 +92555,37 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   {
     to: "robinhood-canonical-withdrawal",
     relation: "constrains",
-    reason: "자료 확정과 인출 집행의 다른 조건을 구분합니다.",
+    reason: "게시한 자료가 확정되는 조건과 인출 메시지를 실행하는 조건을 따로 살핀다.",
     from: "robinhood-staged-finality",
   },
   {
     to: "robinhood-stock-token-rights",
     relation: "extends",
-    reason: "토큰을 가졌을 때 생기는 권리를 구분하는 방법을 RHJ 채무증권에 적용한다.",
+    reason: "토큰 수량과 기초 자산의 권리를 구별해 RHJ가 발행한 채무증권의 조건을 읽는다.",
     from: "rwa-legal-claim-asset-linkage",
   },
   {
     to: "robinhood-stock-token-rights",
     relation: "constrains",
-    reason: "브리지 지원과 상품의 법적 회수를 동일하게 취급하지 않습니다.",
+    reason: "브리지가 전송을 지원해도 발행자에게 어떤 조건으로 상환을 청구할 수 있는지는 따로 확인해야 한다.",
     from: "robinhood-canonical-withdrawal",
   },
   {
     to: "glamsterdam-epbs-bid-payload",
     relation: "constrains",
-    reason: "개발 명세와 실제 메인넷 적용을 구분합니다.",
+    reason: "개발 명세의 변경이 실제 메인넷에 적용됐는지 확인한다.",
     from: "ethereum-roadmap-maturity-lanes",
   },
   {
     to: "glamsterdam-payload-execution-validation",
     relation: "produces",
-    reason: "서명한 약속과 공개 자료가 실행 검증의 입력입니다.",
+    reason: "서명한 약속과 공개된 자료를 바탕으로 실행 결과를 검증한다.",
     from: "glamsterdam-epbs-bid-payload",
   },
   {
     to: "glamsterdam-payload-execution-validation",
     relation: "produces",
-    reason: "거래별 접근·결과 목록을 실제 실행과 대조합니다.",
+    reason: "거래별 접근 기록과 결과를 실제로 실행해 얻은 값과 대조한다.",
     from: "glamsterdam-bal-state-diff",
   },
   {

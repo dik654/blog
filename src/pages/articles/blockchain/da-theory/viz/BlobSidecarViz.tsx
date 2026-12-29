@@ -2,12 +2,12 @@ import SceneShell from "./SceneShell";
 
 /**
  * 본문 대응: #eip4844 첫 문단 — Type-3 거래에는 versioned hash 목록, blob·KZG commitment·proof는 합의 계층 sidecar로 전파,
- * 합의 노드는 sidecar 전체를 받음, EVM contract는 blob byte를 읽지 않고 versioned hash와 sidecar commitment의 연결을 확인.
+ * 합의 노드는 sidecar 전체를 받음, 계약은 BLOBHASH로 버전 해시를 읽고 연결은 프로토콜이 확인.
  */
 const SCENES = [
-  { label: "거래에 들어가는 것", summary: "blob 원문 대신 versioned hash 목록", note: "Type-3 거래(EIP-4844가 정한 blob 거래 형식)에는 blob 원문이 들어가지 않습니다. 각 blob을 가리키는 versioned hash 목록만 들어갑니다." },
-  { label: "sidecar로 따로 가는 것", summary: "blob · commitment · proof", note: "Blob 원문, KZG commitment(blob을 짧은 값 하나로 묶은 약속값), proof는 합의 계층의 sidecar(거래와 따로 전파되는 묶음)로 함께 갑니다. 합의 노드는 sidecar 전체를 받습니다." },
-  { label: "EVM이 확인하는 것", summary: "hash ↔ commitment 연결", note: "EVM contract는 blob byte를 직접 읽지 않습니다. 거래의 versioned hash와 sidecar의 commitment가 연결됐는지를 확인합니다." },
+  { label: "거래가 가리키는 값", summary: "blob 원문 대신 versioned hash 목록", note: "Type-3 거래(EIP-4844가 정한 blob 거래 형식)에는 blob 원문이 들어가지 않는다. 각 blob을 가리키는 versioned hash 목록만 들어간다." },
+  { label: "사이드카에 담는 자료", summary: "blob · commitment · proof", note: "Blob 원문, KZG commitment(blob을 짧은 값 하나로 묶은 약속값), proof는 합의 계층의 sidecar(거래와 따로 전파되는 묶음)로 함께 간다. 합의 노드는 sidecar 전체를 받는다." },
+  { label: "연결을 확인하는 쪽", summary: "hash ↔ commitment 연결", note: "프로토콜이 거래의 버전 해시와 사이드카의 약속값을 대조한다. 계약은 BLOBHASH로 버전 해시를 읽을 수 있다. 블롭 원문에는 직접 접근할 수 없다." },
 ] as const;
 
 function Item({ label, lit, muted = false, crossed = false }: { label: string; lit: boolean; muted?: boolean; crossed?: boolean }) {
@@ -32,9 +32,9 @@ export default function BlobSidecarViz() {
   return (
     <SceneShell
       eyebrow="EIP-4844 운반 경로"
-      title="거래에는 hash만, blob 원문은 sidecar로 따로 갑니다"
-      description="위 줄은 실행 계층의 거래, 아래 줄은 합의 계층의 sidecar입니다. 파란 칸이 현재 장면에서 보는 항목입니다."
-      ariaLabel="Type-3 거래와 sidecar가 나눠 운반하는 항목과 EVM이 확인하는 연결을 보여 주는 세 장면"
+      title="거래에는 버전 해시를, 사이드카에는 블롭을 담는다"
+      description="위는 실행 계층의 거래를, 아래는 합의 계층의 사이드카를 보여 준다. 파란 칸이 현재 장면에서 보는 항목이다."
+      ariaLabel="Type-3 거래와 sidecar가 나눠 운반하는 항목과 프로토콜이 확인하는 연결을 보여 주는 세 장면"
       scenes={SCENES}
       render={(active) => (
         <div className="min-w-0 space-y-3">
@@ -47,7 +47,7 @@ export default function BlobSidecarViz() {
           </section>
 
           <div>
-            <p className={`min-h-5 text-[11px] font-semibold ${active === 2 ? "text-[#2563eb]" : "text-transparent"}`}>↕ EVM: hash와 commitment가 연결됐는가</p>
+            <p className={`min-h-5 text-[11px] font-semibold ${active === 2 ? "text-[#2563eb]" : "text-transparent"}`}>↕ 프로토콜이 버전 해시와 약속값을 대조한다</p>
           </div>
 
           <section className="grid grid-cols-1 items-center gap-2 rounded-lg border border-border bg-background p-3">

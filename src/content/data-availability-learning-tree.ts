@@ -20,7 +20,7 @@ export const DATA_AVAILABILITY_NODES: readonly DataAvailabilityNode[] = [
     id: "da-theory",
     shortTitle: "가용성 메커니즘",
     question:
-      "전체 데이터를 받지 않은 참여자는 어떤 조각과 증거로 원본을 다시 얻을 수 있다고 판단합니까?",
+      "자료를 일부만 받은 사람이 어떤 조각과 증거로 원본을 되찾을 수 있을까?",
     track: "concept",
     href: "/cs/blockchain/da-theory#overview",
     parentLabel: "롤업 · 실행과 데이터 가용성 분리",
@@ -38,7 +38,7 @@ export const DATA_AVAILABILITY_NODES: readonly DataAvailabilityNode[] = [
     id: "da-validation",
     shortTitle: "변경 검증",
     question:
-      "데이터 가용성 구현이나 설정을 바꿀 때 잘못된 조각·숨김·재시작을 어떻게 검증하고 되돌립니까?",
+      "데이터 가용성 구현이나 설정을 바꿀 때 잘못된 조각과 누락, 재시작을 어떻게 시험하고 이전 설정으로 되돌릴까?",
     track: "practice",
     href: "/cs/blockchain/da-validation#overview",
     parentLabel: "데이터 가용성 · 조각 검증과 복원",

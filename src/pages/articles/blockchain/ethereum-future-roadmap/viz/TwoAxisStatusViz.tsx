@@ -6,10 +6,10 @@ import SceneShell from "./SceneShell";
  * 7732·7928의 칸은 4절 표의 "Review / Glamsterdam SFI"다. 다른 EIP는 이 글에 문서 상태가 없어 찍지 않는다.
  */
 const SCENES = [
-  { label: "축이 둘입니다", summary: "문서 진행 × 업그레이드 포함", note: "EIP는 Ethereum의 표준 제안 문서입니다. 가로는 그 문서의 표준화 진행 상태이고, 세로는 특정 업그레이드가 그 기능을 어떻게 다루는지입니다. 두 축을 한 줄의 성숙도 점수로 합치지 않습니다." },
-  { label: "Review이면서 SFI", summary: "7732 · 7928 → 모순 아님", note: "ePBS 7732와 BAL 7928은 문서로는 Review이고 Glamsterdam에서는 SFI입니다. 다른 축의 값이라 함께 적혀도 모순이 아닙니다." },
-  { label: "SFI에서도 빠질 수 있습니다", summary: "SFI ≠ 활성화 확정", note: "SFI는 포함하려는 강한 의도와 준비 조건을 뜻하지만 시험 중 문제가 생기면 제외될 수 있습니다. Included는 해당 업그레이드의 활성화를 가리키므로 SFI 칸과 구분합니다." },
-  { label: "Final도 행을 정하지 않습니다", summary: "Final ≠ 모든 네트워크 활성화", note: "Final은 가로축의 값일 뿐입니다. Final인 일반 문서라도 모든 네트워크에 새 기능이 활성화된 것은 아닙니다. 위아래 어느 칸인지는 문서 상태만으로 정해지지 않습니다." },
+  { label: "두 축의 의미", summary: "문서 진행 × 업그레이드 포함", note: "EIP는 이더리움의 표준 제안 문서다. 가로축은 문서 단계, 세로축은 해당 업그레이드의 포함 단계를 나타낸다. 두 단계를 한 점수로 합치지 않는다." },
+  { label: "Review이면서 SFI", summary: "7732 · 7928 → 모순 아님", note: "예시의 확인일에 ePBS 7732와 BAL 7928의 문서는 Review였고 글램스터담의 예정 목록(SFI)에 있었다. 서로 다른 질문에 대한 답이다." },
+  { label: "SFI에서도 빠질 수 있다", summary: "SFI ≠ 활성화 확정", note: "SFI는 포함하려는 강한 의도와 준비 조건을 뜻하지만 시험 중 문제가 생기면 제외될 수 있다. Included는 해당 업그레이드의 활성화를 가리키므로 SFI 칸과 구분한다." },
+  { label: "Final은 문서의 단계다", summary: "Final ≠ 모든 네트워크 활성화", note: "Final은 가로축의 값일 뿐이다. Final인 일반 문서라도 모든 네트워크에 새 기능이 활성화된 것은 아니다. 위아래 어느 칸인지는 문서 상태만으로 정해지지 않는다." },
 ] as const;
 
 const COLS = ["Draft", "Review", "Last Call", "Final"];
@@ -31,8 +31,8 @@ export default function TwoAxisStatusViz() {
   return (
     <SceneShell
       eyebrow="상태의 두 축"
-      title="문서의 상태와 업그레이드의 포함 단계는 칸을 따로 정합니다"
-      description="확인일은 2026-10-04입니다. 표시한 칸은 이 글의 표에 두 축이 함께 적힌 사례이고, 비어 있는 칸은 해당 사례가 없다는 뜻이 아닙니다."
+      title="문서의 단계와 업그레이드의 포함 단계를 대조한다"
+      description="2026-10-04의 표에서 두 단계가 함께 적힌 사례를 옮겼다. 다른 사례에서는 여기서 비워 둔 칸에도 값이 들어갈 수 있다."
       ariaLabel="EIP 문서 상태와 업그레이드 포함 단계의 이차원 격자"
       scenes={SCENES}
       render={(active) => (

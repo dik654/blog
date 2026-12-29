@@ -13,10 +13,10 @@ const RED = "#dc2626";
 const AMBER = "#d97706";
 
 const SCENES = [
-  { label: "전송 결과", summary: "Stock Token 10개 수령", note: "가상 TOK 대신 Stock Token 10개를 받았다고 합시다. 체인이 알려 주는 것은 토큰 잔액이 옮겨 왔다는 결과까지입니다. 이 결과만으로 기초 회사 주식 10주의 법적 소유권을 얻었다고 적지 않습니다." },
-  { label: "권리의 상대방", summary: "RHJ가 발행한 채무증권", note: "RHJ는 Robinhood Assets (Jersey) Limited입니다. 보유자가 확인할 것은 이 발행자의 채무증권(발행자가 갚을 의무를 지는 증권) 조건입니다. 상품별 권리와 국가별 제한은 투자설명서와 최종 조건을 따릅니다." },
-  { label: "기초 자산과의 관계", summary: "경제적 노출 · 직접 권리 없음", note: "토큰은 기초 주식·ETF에 대한 경제적 노출(손익이 그 가격을 따르는 관계)을 제공합니다. 그러나 기초 증권 발행자에 대한 직접 법적·수익적 권리는 주지 않는다고 공식 설명이 명시합니다." },
-  { label: "수량과 표시 비율", summary: "raw balance 10은 그대로", note: "raw balance는 계약에 기록된 수량이고 uiMultiplier는 주식당 비율을 바꾸는 값입니다. 배당·분할 처리로 비율이 1에서 2가 됐다고 가정하면 10은 그대로인데 표시는 20입니다. 그래서 10토큰을 언제나 10주로 고정하지 않습니다." },
+  { label: "전송 결과", summary: "Stock Token 10개 수령", note: "가상 TOK 대신 Stock Token 10개를 받았다고 하자. 체인이 알려 주는 것은 토큰 잔액이 옮겨 왔다는 결과까지이다. 이 결과만으로 기초 회사 주식 10주의 법적 소유권을 얻었다고 적지 않는다." },
+  { label: "권리의 상대방", summary: "RHJ가 발행한 채무증권", note: "RHJ는 Robinhood Assets (Jersey) Limited이다. 보유자가 확인할 것은 이 발행자의 채무증권(발행자가 갚을 의무를 지는 증권) 조건이다. 상품별 권리와 국가별 제한은 투자설명서와 최종 조건을 따른다." },
+  { label: "기초 자산과의 관계", summary: "경제적 노출 · 직접 권리 없음", note: "토큰은 기초 주식·ETF에 대한 경제적 노출(손익이 그 가격을 따르는 관계)을 제공한다. 그러나 기초 증권 발행자에 대한 직접 법적·수익적 권리는 주지 않는다고 공식 설명이 명시한다." },
+  { label: "수량과 표시 비율", summary: "raw balance 10은 그대로", note: "raw balance는 단위를 맞춰 읽은 토큰 수량이고 uiMultiplier는 토큰당 주식 환산 비율이다. 배당·분할 처리로 비율이 1에서 2가 됐다고 가정하면 10은 그대로인데 표시는 20이다. 그래서 10토큰을 언제나 10주로 고정하지 않는다." },
 ] as const;
 
 function Box({ x, y, w, h, label, sub, color, faded = false, dashed = false }: { x: number; y: number; w: number; h: number; label: string; sub?: string; color: string; faded?: boolean; dashed?: boolean }) {
@@ -33,8 +33,8 @@ export default function StockTokenRightsViz() {
   return (
     <SceneShell
       eyebrow="토큰과 권리"
-      title="토큰의 권리를 확인할 상대는 기초 회사가 아니라 RHJ입니다"
-      description="왼쪽이 Stock Token을 받은 사람입니다. 파란 실선은 권리를 확인할 상대방, 주황 점선은 경제적 노출, ✕를 친 빨간 선은 직접 권리가 없음을 뜻합니다. 수량 10은 앞 사례를 옮긴 가정입니다."
+      title="주식 토큰의 권리는 발행자인 RHJ의 조건에서 확인한다"
+      description="왼쪽이 Stock Token을 받은 사람이다. 파란 실선은 권리를 확인할 상대방, 주황 점선은 경제적 노출, ✕를 친 빨간 선은 직접 권리가 없음을 뜻한다. 수량 10은 앞 사례를 옮긴 가정이다."
       ariaLabel="Stock Token 보유자와 발행자, 기초 자산, 기초 증권 발행자의 관계"
       scenes={SCENES}
       render={(active) => {

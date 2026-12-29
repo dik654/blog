@@ -12,10 +12,10 @@ const BLUE = "#2563eb";
 const GREEN = "#16a34a";
 
 const SCENES = [
-  { label: "send root 미확정", summary: "UNCONFIRMED", hot: "unconfirmed", path: "M73 46V82", place: "pending", note: "send root는 L2의 인출 메시지들을 요약해 L1에 올리는 값입니다. 이 값이 아직 확정되지 않았으면 status()는 UNCONFIRMED를 돌려줍니다." },
-  { label: "CONFIRMED", summary: "실행 가능 · 5는 아직 인출 중", hot: "confirmed", path: "M140 28H200M240 46L210 82", place: "pending", note: "확정됐지만 아직 실행하지 않았으면 CONFIRMED입니다. 이름과 달리 지급 완료가 아닙니다. B의 5는 여전히 표의 인출 중 칸에 있습니다." },
-  { label: "execute()", summary: "proof를 붙여 L1 outbox로", hot: "execute", path: "M250 100H278", place: "pending", note: "execute()는 상태가 CONFIRMED인지 검사한 뒤 proof·메시지 위치·수신처·금액 등을 L1 outbox로 보냅니다. 이 L1 거래가 성공해야 지급이 끝납니다." },
-  { label: "EXECUTED", summary: "B L1 수령 5", hot: "executed", path: "M140 28H200M280 46L316 82", place: "paid", note: "L1 거래가 성공하면 메시지는 이미 실행한 상태가 되어 status()가 EXECUTED를 돌려줍니다. 이제 5를 B L1 칸으로 옮겨 적습니다." },
+  { label: "send root 미확정", summary: "UNCONFIRMED", hot: "unconfirmed", path: "M73 46V82", place: "pending", note: "send root는 L2의 인출 메시지들을 요약해 L1에 올리는 값이다. 이 값이 아직 확정되지 않았으면 status()는 UNCONFIRMED를 돌려준다." },
+  { label: "CONFIRMED", summary: "실행 가능 · 5는 아직 인출 중", hot: "confirmed", path: "M140 28H200M240 46L210 82", place: "pending", note: "확정됐지만 아직 실행하지 않았으면 CONFIRMED다. 아직 지급 전이다. B의 5는 여전히 표의 인출 중 칸에 있다." },
+  { label: "execute()", summary: "증명을 붙여 L1 발신함으로", hot: "execute", path: "M250 100H278", place: "pending", note: "execute()는 상태가 CONFIRMED인지 검사한 뒤 증명과 메시지 위치, 수신처와 금액 등을 L1 발신함으로 보낸다. 이 L1 거래가 성공해야 지급이 끝난다." },
+  { label: "EXECUTED", summary: "B L1 수령 5", hot: "executed", path: "M140 28H200M280 46L316 82", place: "paid", note: "L1 거래가 성공하면 메시지는 이미 실행한 상태가 되어 status()가 EXECUTED를 돌려준다. 이제 5를 B L1 칸으로 옮겨 적는다." },
 ] as const;
 
 function Box({ x, y, w, label, on, mono = false }: { x: number; y: number; w: number; label: string; on: boolean; mono?: boolean }) {
@@ -31,8 +31,8 @@ export default function SdkStatusViz() {
   return (
     <SceneShell
       eyebrow="status()의 갈림"
-      title="CONFIRMED와 EXECUTED 사이에 지급 거래가 있습니다"
-      description="공개 Arbitrum SDK의 status()가 값을 고르는 순서입니다. 아래 두 칸은 4절 표의 인출 중과 B L1입니다. 라이브 Robinhood 계약과 동일함을 검증한 그림은 아닙니다."
+      title="CONFIRMED와 EXECUTED 사이에 지급 거래가 있다"
+      description="공개 Arbitrum SDK의 status()가 값을 고르는 순서이다. 아래 두 칸은 4절 표의 인출 중과 B L1이다. 실제 로빈후드 계약과 같은지는 따로 대조해야 한다."
       ariaLabel="status 함수의 분기와 B의 5개가 놓인 위치"
       scenes={SCENES}
       render={(active) => {

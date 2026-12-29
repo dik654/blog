@@ -13,7 +13,7 @@ const SCENES = [
     level: 0,
     l1: "T1·T2 묶음이 아직 L1 입력으로 확인되지 않음",
     settle: false,
-    note: "Sequencer에게 직접 받은 결과는 아직 L1 입력으로 확인되지 않았을 수 있습니다. 이 상태가 unsafe이며, L1 데이터에서 같은 결과를 복원했다는 근거가 아직 없다는 표시입니다.",
+    note: "Sequencer에게 직접 받은 결과는 아직 L1 입력으로 확인되지 않았을 수 있다. 이 상태가 unsafe이며, L1 데이터에서 같은 결과를 복원했다는 근거가 아직 없다는 표시이다.",
   },
   {
     label: "safe",
@@ -21,7 +21,7 @@ const SCENES = [
     level: 1,
     l1: "Batcher가 게시한 묶음이 현재 L1 체인에 있음",
     settle: false,
-    note: "검증 노드가 현재 L1 체인의 데이터에서 같은 R95를 복원하면 safe로 표시합니다. 근거가 L1 데이터로 옮겨 왔지만 그 L1 데이터 자체는 아직 확정 전일 수 있습니다.",
+    note: "검증 노드가 현재 L1 체인의 데이터에서 같은 R95를 복원하면 safe로 표시한다. 근거가 L1 데이터로 옮겨 왔지만 그 L1 데이터 자체는 아직 확정 전일 수 있다.",
   },
   {
     label: "finalized",
@@ -29,7 +29,7 @@ const SCENES = [
     level: 2,
     l1: "R95를 다시 만드는 데 필요한 L1 데이터가 확정",
     settle: false,
-    note: "R95를 다시 만드는 데 필요한 L1 데이터가 확정되면 finalized로 표시할 수 있습니다. 관련 L1 블록 하나가 확정됐다는 뜻으로 줄이지 않습니다.",
+    note: "R95를 다시 만드는 데 필요한 L1 데이터가 확정되면 finalized로 표시할 수 있다. 관련 L1 블록 하나가 확정됐다는 뜻으로 줄이지 않는다.",
   },
   {
     label: "출금 정산은 별도",
@@ -37,7 +37,7 @@ const SCENES = [
     level: 2,
     l1: "R95를 다시 만드는 데 필요한 L1 데이터가 확정",
     settle: true,
-    note: "L2 데이터가 finalized여도 결과 주장에 대한 이의 제기와 출금 조건이 남을 수 있습니다. 실제 대기 시간과 조건은 해당 체인의 계약과 배포 버전에서 확인합니다.",
+    note: "L2 데이터가 finalized여도 결과 주장에 대한 이의 제기와 출금 조건이 남을 수 있다. 실제 대기 시간과 조건은 해당 체인의 계약과 배포 버전에서 확인한다.",
   },
 ] as const;
 
@@ -45,8 +45,8 @@ export default function SafetyLabelViz() {
   return (
     <SceneShell
       eyebrow="OP Stack 결과 표시"
-      title="같은 R95가 L1 데이터에 따라 unsafe·safe·finalized로 바뀝니다"
-      description="R95는 A=95, B=5를 포함한 상태 루트에 붙인 설명용 이름입니다. 위 줄은 L1에 있는 근거, 가운데는 L2 결과의 표시, 아래는 출금 정산입니다."
+      title="같은 R95가 L1 데이터에 따라 unsafe·safe·finalized로 바뀐다"
+      description="R95는 A=95, B=5를 포함한 상태 루트에 붙인 설명용 이름이다. 위 줄은 L1에 있는 근거, 가운데는 L2 결과의 표시, 아래는 출금 정산이다."
       ariaLabel="R95 결과의 unsafe, safe, finalized 표시와 별도의 출금 정산"
       scenes={SCENES}
       render={(active) => {

@@ -2,7 +2,7 @@ import SceneShell from "./SceneShell";
 
 /**
  * 본문 대응: #need 첫 문단 — 접근 위치를 모를 때와 먼저 받을 때의 일 순서.
- * 칸은 순서만 나타냅니다. 시간 길이가 아니므로 어느 쪽이 얼마나 빠른지는 그림에서 읽을 수 없습니다.
+ * 칸은 순서만 나타낸다. 시간 길이가 아니므로 어느 쪽이 얼마나 빠른지는 그림에서 읽을 수 없다.
  */
 const WITHOUT = [
   { text: "거래 실행 시작", wait: false },
@@ -19,9 +19,9 @@ const WITH = [
 ];
 
 const SCENES = [
-  { label: "위치를 모를 때", summary: "실행 중간에 기다림", lane: 0, note: "거래를 하나씩 실행하다가 필요한 저장 칸(계약이 값을 보관하는 자리)을 처음 발견하면 그때 디스크 읽기를 기다립니다." },
-  { label: "접근 목록이 먼저 오면", summary: "준비를 앞당길 수 있음", lane: 1, note: "접근할 위치와 거래별 결과를 담은 목록이 먼저 오면 데이터를 미리 읽고 여러 검증 작업을 준비할 수 있습니다." },
-  { label: "그래도 남는 검사", summary: "거짓 값은 확인해야 합니다", lane: 1, note: "목록을 보낸 사람이 거짓 90을 넣었는지 확인하는 일은 여전히 필요합니다. 시간이 얼마나 줄어드는지는 이 그림으로 말할 수 없습니다." },
+  { label: "위치를 모를 때", summary: "실행 중간에 기다림", lane: 0, note: "거래를 하나씩 실행하다가 필요한 저장 칸(계약이 값을 보관하는 자리)을 처음 발견하면 그때 디스크 읽기를 기다린다." },
+  { label: "접근 목록이 먼저 오면", summary: "준비를 앞당길 수 있음", lane: 1, note: "접근할 위치와 거래별 결과를 담은 목록이 먼저 오면 데이터를 미리 읽고 여러 검증 작업을 준비할 수 있다." },
+  { label: "그래도 남는 검사", summary: "거짓 값은 확인해야 한다", lane: 1, note: "목록에 적힌 90이 실제 값과 맞는지 확인하는 일은 여전히 필요하다. 시간이 얼마나 줄어드는지는 이 그림만으로는 알 수 없다." },
 ] as const;
 
 function Lane({ title, on, steps, showMust }: { title: string; on: boolean; steps: readonly { text: string; wait: boolean; must?: boolean }[]; showMust: boolean }) {
@@ -46,8 +46,8 @@ export default function ReadPrepOrderViz() {
   return (
     <SceneShell
       eyebrow="일의 순서"
-      title="접근 위치를 언제 아느냐가 디스크 읽기의 자리를 바꿉니다"
-      description="위에서 아래로 일이 진행됩니다. 칸은 순서만 나타내고 시간 길이가 아닙니다."
+      title="접근할 위치를 미리 알면 디스크도 일찍 읽을 수 있다"
+      description="위에서 아래로 일이 진행된다. 칸의 크기는 소요 시간과 무관하다."
       ariaLabel="접근 위치를 모를 때와 먼저 받을 때의 작업 순서 비교"
       scenes={SCENES}
       render={(active) => {

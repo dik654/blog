@@ -706,21 +706,21 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "blockchain/da-theory": {
     action: "split",
     status: "implemented",
-    reviewedAt: "2026-10-29",
+    reviewedAt: "2026-12-29",
     rationale:
-      "D0~D3을 복원용 조각까지 늘리고 commitment·분산·표본·복원으로 이어지는 메커니즘과 EIP-4844·PeerDAS·Celestia의 구조 비교는 하나의 개념 질문입니다. 버전·layout·setup·peer 조건을 고정하고 장애·restart·rollback·ADR을 판정하는 절차는 대상 환경의 운영 판단이므로 별도 실무 글로 분리했습니다.",
+      "원본 네 조각에서 여덟 조각을 만들고 그중 받은 조각으로 원본을 복원하는 과정에서 자료를 구할 수 있다는 말의 범위를 확인한다. 실제 구현을 바꾼 뒤 같은 결과가 나오는지 시험하는 일은 다음 글에서 다룬다.",
     sharedGate:
-      "개념 글은 설명용 (8,4) 코드에서 D1·P4·P6·P7 네 유효 조각으로 D0~D3을 복원하고, EIP-4844 전체 sidecar·PeerDAS 1차원 column·Celestia 2차원 square를 구분합니다. 실제 client 변경의 typed outcome·자원 정리·restart·rollback과 비용 판단은 포함하지 않습니다.",
+      "서로 다른 네 조각 D1과 P4, P6, P7로 D0부터 D3까지 복원하는 사례를 따른다. EIP-4844의 전체 자료와 피어다스의 열, 셀레스티아의 이차원 배치에서 표본과 복원 단위를 구분하고 구현 비교는 별도 글로 연결한다.",
     targetRoutes: ["blockchain/da-theory", "blockchain/da-validation"],
   },
   "blockchain/da-validation": {
     action: "keep",
     status: "implemented",
-    reviewedAt: "2026-10-29",
+    reviewedAt: "2026-12-29",
     rationale:
-      "같은 run manifest에서 정상·숨김·마감 초과·bad proof·wrong parity·wrong index·duplicate·restart를 재생하고 typed outcome·복원 root·자원 정리·rollback 재통과를 확인한 뒤 비용을 비교하는 하나의 운영 판단 경로입니다.",
+      "한 가지 구현을 바꾸고도 같은 입력에서 같은 판정이 나오는지 확인한다. 조각이 늦거나 빠진 경우와 내용이 맞지 않는 경우를 같은 시험 기록에서 비교해야 원인을 구별할 수 있다.",
     sharedGate:
-      "Base와 candidate에 동일한 D0~D3·encoded pieces·commitment·peer 응답·deadline·fault schedule을 재생합니다. Fixture parity, bounded inflight·buffer·custody state, restart와 rollback 재통과를 먼저 확인하고 그 뒤에만 bandwidth·CPU·memory·p95를 비교합니다. 대상 환경 결과가 없으면 proposed로 남깁니다.",
+      "두 구현에 같은 원본과 조각, 응답 순서와 마감 시각을 준다. 누락과 중복, 잘못된 위치, 재시작에 따른 판정과 복원 결과를 대조하고 사용한 자원과 이전 구현으로 돌아갈 조건을 확인한다.",
   },
   "blockchain/railgun": {
     action: "split",
@@ -2191,9 +2191,9 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "blockchain/robinhood-chain-blob-demand": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-04",
-    "rationale": "블록별 개수·기간 평균·공급 설정·게시자 기여·자료 전송 비용은 다른 계산이며 가정과 관측을 분리해야 합니다.",
-    "sharedGate": "동일 사례·수량·상태를 본문, 원문 적용, 코드 주석, 기초6·심화4문제에서 보존합니다."
+    "reviewedAt": "2026-12-29",
+    "rationale": "같은 기간에 관찰한 블록을 기준으로 자료가 얼마나 늘고 누가 게시했는지 살핀다. 관찰한 수치와 공급량을 바꾼 가정이 어느 계산에 쓰였는지 함께 보여 준다.",
+    "sharedGate": "블록별 개수와 관찰 기간을 맞추고 평균을 구한다. 공급 설정과 게시자별 기여, 전송 비용의 단위를 확인하고 실제 관측과 가정한 결과를 나눠 적는다."
   },
   "blockchain/rwa-composition": {
     "action": "keep",
@@ -2205,23 +2205,23 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "blockchain/ethereum-future-roadmap": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-04",
-    "rationale": "연구·EIP 문서 상태·업그레이드 포함 단계·네트워크 활성화는 서로 다른 증거로 판정합니다.",
-    "sharedGate": "동일 사례·수량·상태를 본문, 원문 적용, 코드 주석, 기초6·심화4문제에서 보존합니다."
+    "reviewedAt": "2026-12-29",
+    "rationale": "제안서가 공개되는 때부터 특정 네트워크에서 기능을 쓰는 때까지 같은 제안의 상태를 추적한다. 문서 검토와 포함 예정, 실제 적용의 차이를 한 흐름에서 확인한다.",
+    "sharedGate": "제안 번호와 자료를 읽은 날짜를 맞추고 문서 상태와 업그레이드별 포함 목록을 대조한다. 시험망과 메인넷의 활성화 표를 따로 읽고 빈칸은 일정 미정으로 표시한다."
   },
   "blockchain/robinhood-chain-settlement": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-04",
-    "rationale": "빠른 전송 영수증, Ethereum 자료 확정, 브리지 인출 집행, 토큰의 법적 권리를 별도로 연결합니다.",
-    "sharedGate": "동일 사례·수량·상태를 본문, 원문 적용, 코드 주석, 기초6·심화4문제에서 보존합니다."
+    "reviewedAt": "2026-12-29",
+    "rationale": "이용자가 받은 전송 영수증을 출발점으로 어느 기록까지 확정됐는지 추적한다. 자료 확정과 인출이 가능한 시점, 보유자의 권리를 같은 사례에서 구별한다.",
+    "sharedGate": "같은 전송의 영수증과 이더리움에 게시된 자료, 인출 기록을 대조한다. 토큰이 나타내는 권리는 계약 자료에서 따로 확인한다."
   },
   "blockchain/glamsterdam-block-execution": {
     "action": "keep",
     "status": "reviewed",
-    "reviewedAt": "2026-10-04",
-    "rationale": "ePBS의 입찰·공개 책임과 BAL의 거래별 상태 자료를 나누어 같은 블록의 지급 조건·가용성·실행 정확성을 검증합니다.",
-    "sharedGate": "동일 사례·수량·상태를 본문, 원문 적용, 코드 주석, 기초6·심화4문제에서 보존합니다."
+    "reviewedAt": "2026-12-29",
+    "rationale": "하나의 블록을 만드는 동안 제안자와 제작자가 주고받는 정보와 실행에 필요한 상태 자료가 언제 준비되는지 살핀다. 각 단계의 확인 결과를 같은 블록에서 연결한다.",
+    "sharedGate": "입찰과 내용 공개, 지급 조건을 확인한 뒤 같은 블록의 접근 목록을 거래별 실행 결과에 대조한다. 자료 도착 여부와 실행 결과, 제안 단계와 메인넷 적용을 따로 확인한다."
   },
   "ai/flash-attention-io-aware-kernel": {
     "action": "keep",
@@ -2543,9 +2543,9 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "blockchain/rollup-fundamentals": {
     "action": "keep",
     "status": "implemented",
-    "reviewedAt": "2026-10-04",
-    "rationale": "두 송금의 자료 공개·재실행·결과 주장 검사를 같은 상태 변화에서 추적합니다. 묶음 프레임과 결과 루트는 서로 다른 검증 단계이므로 함께 읽어 공개된 자료와 옳은 결과를 혼동하지 않게 합니다.",
-    "sharedGate": "A100/B0→90/10→95/5,잘못된A96을 비교하고 프레임0누락·1종료·23+100바이트 및 두 프레임247바이트를 실제 OP specs 조건과 대조합니다."
+    "reviewedAt": "2026-12-29",
+    "rationale": "두 송금이 한 묶음으로 올라가고 실행 결과가 확인되기까지 같은 잔액 변화를 따라간다. 공개된 자료만으로 알 수 있는 점과 재실행해야 확인할 점을 구분한다.",
+    "sharedGate": "두 송금의 순서와 시작 잔액을 고정하고 공개된 묶음에서 거래를 읽어 다시 실행한다. 계산한 결과와 게시된 주장을 맞춰 보고 자료 누락과 결과 불일치를 따로 판단한다."
   },
   "blockchain/stablecoin-overview": {
     "action": "keep",
@@ -6147,7 +6147,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/optimizers": "9003166fc363c4b2",
   "ai/rectifier-activations": "5556208926808e24",
   "ai/vllm-serving": "6f16a1263e321b35",
-  "blockchain/rollup-fundamentals": "d6d9c10bd3446a2a",
+  "blockchain/rollup-fundamentals": "af44293a5e6aaefc",
   "blockchain/stablecoin-overview": "263e5f371c0c00ac",
   "semiconductors/bands-and-doping": "9430ea78958ec507",
   "ai/agent-failure-modes-and-recovery": "1699de1a38d4bce7",
@@ -6302,8 +6302,8 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "blockchain/cometbft-abci": "c6636011f3386a57",
   "blockchain/cometbft": "f36d527239f1b268",
   "blockchain/cometbft-consensus": "60497c89ef214cd3",
-  "blockchain/da-theory": "dd45804466d93b39",
-  "blockchain/da-validation": "33ce13130f29cd88",
+  "blockchain/da-theory": "4c16ea3fbdc22a5d",
+  "blockchain/da-validation": "fced2f10cd276df1",
   "blockchain/railgun": "52abdced0cd4eac9",
   "blockchain/railgun-validation": "b83953347b193337",
   "blockchain/helios": "7ecb70c0296ab6aa",
@@ -6408,12 +6408,12 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
 "ai/reward-design-for-verifiable-rl":"920d3943d84a69d7",
 "ai/world-model-latent-planning":"354a6ea6475aad0c",
 "banking/repo-and-collateral-funding":"d36348da85f972d1",
-"blockchain/ethereum-future-roadmap":"4f620bfba15699ff",
-"blockchain/glamsterdam-block-execution":"d4a7145b9bb8afa4",
+"blockchain/ethereum-future-roadmap":"fa6b7565f78495f1",
+"blockchain/glamsterdam-block-execution":"723cb1dfe9f30dfb",
 "blockchain/hyperliquid":"21090e57370c648c",
 "blockchain/pq-account":"7518ae9d17a5333e",
-"blockchain/robinhood-chain-blob-demand":"bda64fad7eeab2e1",
-"blockchain/robinhood-chain-settlement":"3bbe51a23b377919",
+"blockchain/robinhood-chain-blob-demand":"22bbe9e78c109edd",
+"blockchain/robinhood-chain-settlement":"25670ef1d146ed38",
 "blockchain/rwa-composition":"88f34eb1e36b8dc1",
 "business/shop-daily-operations":"fb00fbd91ec3daa9",
   "blockchain/prysm": "faf51d0179a763b9",
