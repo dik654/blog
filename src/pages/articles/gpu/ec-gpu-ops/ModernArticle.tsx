@@ -1,3 +1,5 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { LAYOUT, SCALE, BENCH } from "./viz/sectionHeads.shorts";
 import ContentBoundary from "@/components/articles/content-boundary";
 import { CitationBlock } from "@/components/ui/citation-block";
 import ExplainedFormula from "@/components/ui/explained-formula";
@@ -11,125 +13,148 @@ const CUDA = "https://docs.nvidia.com/cuda/archive/12.8.1/cuda-c-programming-gui
 export default function ModernEcGpuOpsArticle() {
   return <article className="space-y-14">
     <section id="overview" className="space-y-6">
-      <header className="space-y-3"><p className="text-sm font-semibold text-primary">큰 정수와 곡선점을 GPU에 배치하기</p><h2 className="text-3xl font-bold tracking-tight">한 GPU work item은 한 MSM 조각의 field 연산을 처음부터 끝까지 맡는다</h2></header>
-      <p className="text-lg leading-8 text-foreground/90">고정한 ec-gpu 커널에서 warp lane 하나가 큰 정수 limb 하나만 맡는 것이 아닙니다. <strong>논리 work item 하나가 field와 point의 limb 전체를 들고</strong>, 자기 window·point group·bucket 구간을 처리합니다.</p>
-      <p>아래에서 <code>gid=6</code>, window 수 <code>W=4</code>, window 폭 <code>c=3</code>인 작업 하나를 따라갑니다. 이 작업은 window 2, group 1, global bucket 42..48을 맡습니다. scalar digit이 3이면 자기 세 번째 bucket에 point를 더하고, 뒤에서부터 누적해 <code>results[6]</code>을 씁니다.</p>
-      <p>그러면 두 질문이 남습니다. 큰 field 값의 carry는 work item 안에서 어떤 순서로 흐르는가? Jacobian 중간값이 달라도 최종 point가 같은지는 어떻게 확인하는가? 이후 절은 이 경로 안으로 한 단계씩 들어갑니다.</p>
-      <EcGpuOpsMappingViz />
+      <header className="space-y-3">
+        <p className="text-sm font-semibold text-primary">타원곡선 위의 점을 GPU에서 더하는 과정</p>
+        <h2 className="text-3xl font-bold tracking-tight">6번 작업이 맡은 점은 어디에 더할까</h2>
+        <EcGpuOpsMappingViz />
+      </header>
+      <p className="text-lg leading-8 text-foreground/90">점마다 정해진 수를 곱해 모두 더하는 계산을 다중 스칼라 곱셈(MSM)이라고 한다. 여기서 살펴볼 <code>ec-gpu</code>에서는 GPU 작업 하나가 큰 정수의 모든 자리와 점의 좌표를 함께 다룬다.</p>
+      <p>작업 번호 <code>gid</code>가 6이라고 하자. 스칼라를 세 비트씩 네 구간으로 나눈다. 각 구간을 윈도라고 부른다. 번호를 0부터 세면 이 작업은 윈도 2와 점 묶음 1을 맡는다.</p>
+      <p>이 작업이 값을 모을 통은 42번부터 48번까지다. 읽은 세 비트의 값이 3이면 세 번째 통인 44번에 점을 더한다. 끝에서부터 통의 값을 누적해 <code>results[6]</code>에 부분합을 쓴다.</p>
+      <p>한 작업 안에서 큰 정수를 곱할 때 올림은 어떤 순서로 전달될까? 계산 중에 점의 좌표가 다르게 보여도 같은 결과인지 어떻게 확인할까?</p>
       <ContentBoundary article="ec-gpu-ops" />
     </section>
 
     <section id="field-layout" className="space-y-6">
-      <header><p className="text-sm font-semibold text-primary">01 · Limb 소유권</p><h2 className="mt-2 text-2xl font-bold">먼저 누가 큰 정수 전체를 들고 있는지 정한다</h2></header>
-      <p>Field 값은 radix <code>2^w</code>의 여러 자리로 나눕니다. 고정 ec-gpu CUDA source에서는 한 logical work item이 이 자리 전체를 소유하고 32-bit limbs로 계산합니다.</p>
-      <p>Bellperson 사례의 BLS12-381 base field <code>Fp</code>는 CUDA source에서 12개, scalar field는 8개 u32 limbs로 표현됩니다. OpenCL 생성 경로는 같은 word를 64-bit limbs로 묶습니다. 여러 warp lanes가 limbs를 하나씩 나누는 방식은 가능한 대안이지만 이 ec-gpu mapping은 아닙니다.</p>
-      <ExplainedFormula question="큰 field element를 L개 limbs로 나눈다는 것은 각 lane이 어떤 값을 소유한다는 뜻일까?" idea={<>Radix 2^w 자리값을 사용하면 limb l은 <code>x_l·2^(w·l)</code>의 계수를 담습니다. 이 표기와 endian order를 host serialization, CPU reference와 kernel이 동일하게 써야 합니다.</>} formula={String.raw`x=\sum_{\ell=0}^{L-1}x_\ell 2^{w\ell},\qquad 0\le x_\ell<2^w`}
-      annotatedFormula={String.raw`x=\sum_{\ell=0}^{L-1}\underbrace{x_\ell}_{\text{limb ℓ의 digit}}\underbrace{2^{w\ell}}_{\text{자리값}},\qquad \underbrace{0\le x_\ell<2^w}_{\text{한 word에 들어감}}`}
+      <header>
+        <p className="text-sm font-semibold text-primary">01 · 큰 정수의 표현</p>
+        <h2 className="mt-2 text-2xl font-bold">한 작업이 정수의 모든 자리를 맡는다</h2>
+        <ShortExplainer spec={LAYOUT} />
+      </header>
+      <p>유한체의 원소를 나타내는 큰 정수를 <code>2^w</code>진법으로 나눈다. 이때 한 자리를 담는 단위를 림(limb)이라고 한다. 지정한 판의 CUDA 코드에서는 작업 하나가 32비트짜리 림을 모두 들고 계산한다.</p>
+      <p>벨퍼슨의 BLS12-381 예시에서 기초체 Fp의 원소 하나에는 32비트 림 열두 개, 스칼라체 원소 하나에는 여덟 개를 쓴다. OpenCL 코드를 생성할 때는 같은 데이터를 64비트 단위로 묶는다.</p>
+      <p>워프에 속한 여러 스레드가 한 자리씩 나눠 맡는 방식도 가능하다. 여기서 읽는 코드는 한 스레드에 모든 자리를 맡긴다.</p>
+      <ExplainedFormula question="배열의 각 자리는 원래 정수에서 얼마를 나타낼까?" idea={<>맨 앞에 가장 낮은 자리를 두면 ℓ번 자리의 숫자에 2의 wℓ제곱을 곱한 값이 그 자리의 몫이다. 호스트가 데이터를 저장할 때와 CPU, GPU가 읽을 때 같은 자리 순서를 써야 한다.</>} mobileFormula={"\\begin{aligned}x&=\\sum_{\\ell=0}^{L-1} x_\\ell2^{w\\ell}\\\\0&\\le x_\\ell<2^w\\end{aligned}"} formula={String.raw`x=\sum_{\ell=0}^{L-1}x_\ell 2^{w\ell},\qquad 0\le x_\ell<2^w`}
+      annotatedFormula={String.raw`x=\sum_{\ell=0}^{L-1}\underbrace{x_\ell}_{\text{ℓ번 자리의 수}}\underbrace{2^{w\ell}}_{\text{자리의 가중치}},\qquad \underbrace{0\le x_\ell<2^w}_{\text{한 단위에 담기는 범위}}`}
       operations={[
-  { expression: String.raw`\sum_{\ell=0}^{L-1}x_\ell 2^{w\ell}`, annotation: ["limb ℓ은 radix 2^w의 ℓ번째 자리 계수","little-endian 순서로 L개를 더하면 x","w=8, [1,2,0,0] → 1+2·256 = 513"] },
-  { expression: String.raw`0\le x_\ell<2^w`, annotation: ["각 limb는 w-bit word 하나에 담깁니다","CUDA는 w=32라 위 BLS12-381 Fp는 12 limbs","endian을 뒤집으면 다른 field 값"] },
+  { expression: String.raw`\sum_{\ell=0}^{L-1}x_\ell 2^{w\ell}`, annotation: ["0번 자리가 가장 낮다.","각 자리의 값에 가중치를 곱하고 전부 더한다.","w=8이면 [1,2,0,0]은 1+2×256=513이다."] },
+  { expression: String.raw`0\le x_\ell<2^w`, annotation: ["한 자리는 w비트 안에 들어간다.","예시의 CUDA에서는 w=32이고 Fp 원소의 자리는 열두 개다.","같은 바이트도 순서를 뒤집어 읽으면 값이 달라진다."] },
 ]} terms={[
-        {symbol:"x",name:"Field representative",description:"Decode 뒤 0≤x<p인 canonical residue 또는 명시한 Montgomery-domain value입니다."},
-        {symbol:"L",name:"Limb count",description:"Field 값을 저장하는 machine words 개수입니다."},
-        {symbol:"w",name:"Limb width",description:"한 limb의 bits이며 backend와 multiplication primitive가 지원해야 합니다."},
-        {symbol:"x_\\ell",name:"Limb value",description:"Little-endian radix에서 index ℓ가 소유한 digit입니다."},
-      ]} assumptions={["Limb order, w, modulus p와 internal Montgomery domain이 host·device에서 같습니다.","Unused top bits와 noncanonical x≥p 입력을 decode boundary에서 처리합니다."]} interpretation="w=8,L=4에서 limbs [1,2,0,0]은 1+2·256=513입니다. 배열 bytes를 반대 endian으로 읽으면 같은 memory가 전혀 다른 field value가 됩니다." />
-      <p>한 work item이 많은 limbs와 point 임시값을 가지면 register 사용량이 늘어납니다. Register가 부족하면 일부 값이 local memory로 밀려날 수 있습니다.</p>
-      <p>AoS와 SoA는 같은 값을 담아도 warp가 읽는 주소가 달라집니다. 그래서 실제 DRAM transaction과 alignment를 profiler로 확인합니다. Warp-cooperative 대안은 별도 kernel로 구현해 같은 입력에서 비교합니다.</p>
+        {symbol:"x",name: "유한체 원소의 표현", description: "복원 뒤 0 이상 p 미만인 표준 나머지인지, 미리 정한 몽고메리 표현인지 구분한다."},
+        {symbol:"L",name: "자리 수", description: "원소 하나를 저장하는 기계어 단위의 개수다."},
+        {symbol:"w",name: "한 자리의 비트 수", description: "실행 환경과 곱셈 명령이 처리할 수 있는 폭을 쓴다."},
+        {symbol:"x_\\ell",name: "자리의 숫자", description: "낮은 자리를 먼저 놓을 때 ℓ번 자리에 저장한 숫자다."},
+      ]} assumptions={["호스트와 GPU는 자리 순서와 비트 폭, 법 p와 내부의 몽고메리 표현에 합의한다.","복원할 때 쓰지 않는 상위 비트와 표준 범위를 벗어난 x≥p를 확인한다."]} interpretation="w=8, L=4에서 [1,2,0,0]은 513이다. 같은 메모리를 반대 순서로 읽으면 다른 원소가 된다." />
+      <p>한 작업이 여러 자리와 점의 임시값을 보관하면 레지스터를 많이 쓴다. 레지스터가 모자라면 일부 값이 로컬 메모리로 밀려날 수 있다.</p>
+      <p>구조체를 모은 배열(AoS)과 필드마다 배열을 둔 구조체(SoA)는 워프가 읽는 주소가 다르다. 프로파일러로 실제 DRAM 접근 횟수와 정렬 상태를 확인한다. 워프가 협력하는 방식과 비교하려면 별도 커널에 같은 입력을 준다.</p>
     </section>
 
     <section id="fp-montgomery" className="space-y-6">
-      <header><p className="text-sm font-semibold text-primary">02 · Carry 순서</p><h2 className="mt-2 text-2xl font-bold">부분곱은 함께 만들 수 있어도 carry는 다음 자리로 이어진다</h2></header>
-      <CarryChainViz />
-      <p>L×L limb 곱셈은 여러 부분곱을 만들지만, 같은 output column의 합은 앞 column carry를 받아야 확정됩니다. Accumulator가 넘치지 않는 범위를 확인하고 필요하면 중간 reduction을 넣습니다.</p>
-      <p>CUDA의 <code>add.cc</code>/<code>addc</code> 계열이나 high-half 곱셈이 target에서 어떻게 내려갔는지도 확인합니다. 소스 이름만 믿지 않고 disassembly와 경계 입력 벡터를 함께 봅니다.</p>
-      <ExplainedFormula question="한 output limb와 다음 carry는 이전 carry에 어떻게 의존할까?" idea={<>같은 radix column의 partial products와 이전 carry를 합한 t에서 낮은 w bits를 현재 limb로 남기고 나머지를 다음 column으로 넘깁니다. 따라서 carry chain을 무시한 lane-parallel add는 틀립니다.</>} formula={String.raw`\begin{aligned}t_k&=c_k+\sum_{i+j=k}a_i b_j\\z_k&=t_k\bmod 2^w\\c_{k+1}&=\left\lfloor t_k/2^w\right\rfloor\end{aligned}`}
-      annotatedFormula={String.raw`\begin{aligned}t_k&=\underbrace{c_k}_{\text{앞 column carry}}+\underbrace{\sum_{i+j=k}a_i b_j}_{\text{같은 column 부분곱}}\\z_k&=\underbrace{t_k\bmod 2^w}_{\text{남길 낮은 w bit}}\\c_{k+1}&=\underbrace{\left\lfloor t_k/2^w\right\rfloor}_{\text{다음 column으로}}\end{aligned}`}
+      <header>
+        <p className="text-sm font-semibold text-primary">02 · 자리 올림</p>
+        <h2 className="mt-2 text-2xl font-bold">첫 자리의 올림이 다음 자리의 값을 바꾼다</h2>
+        <CarryChainViz />
+      </header>
+      <p>각각 L자리인 정수 두 개를 곱하면 L×L개의 부분곱이 나온다. 부분곱은 동시에 계산할 수 있다. 한 자리의 합을 확정할 때는 앞자리의 올림도 받아야 한다. 누적하는 동안 값이 넘치지 않는지 확인하고 필요하면 중간에 값을 줄인다.</p>
+      <p>CUDA에서 올림을 주고받는 <code>add.cc</code>와 <code>addc</code>, 곱의 상위 절반을 구하는 연산이 대상 장치에서 어떤 명령으로 바뀌는지 살핀다. 생성된 명령어를 읽고 경계값을 넣어 결과도 확인한다.</p>
+      <ExplainedFormula question="이번 자리에 무엇을 남기고 다음 자리로 얼마를 넘길까?" idea={<>자리가 같은 부분곱에 앞에서 넘어온 올림을 더한다. 합계 t에서 낮은 w비트만 남기고 나머지 상위 비트를 다음 자리로 넘긴다. 여러 스레드가 올림을 무시하고 각자 더하면 결과가 틀릴 수 있다.</>} mobileFormula={"\\begin{aligned}t_k&=c_k+\\sum_{i+j=k}a_i b_j\\\\z_k&=t_k\\bmod 2^w\\\\c_{k+1}&=\\left\\lfloor t_k/2^w\\right\\rfloor\\end{aligned}"} formula={String.raw`\begin{aligned}t_k&=c_k+\sum_{i+j=k}a_i b_j\\z_k&=t_k\bmod 2^w\\c_{k+1}&=\left\lfloor t_k/2^w\right\rfloor\end{aligned}`}
+      annotatedFormula={String.raw`\begin{aligned}t_k&=\underbrace{c_k}_{\text{앞자리의 올림}}+\underbrace{\sum_{i+j=k}a_i b_j}_{\text{같은 자리의 부분곱}}\\z_k&=\underbrace{t_k\bmod 2^w}_{\text{남길 w비트}}\\c_{k+1}&=\underbrace{\left\lfloor t_k/2^w\right\rfloor}_{\text{다음 자리의 올림}}\end{aligned}`}
       operations={[
-  { expression: String.raw`c_k+\sum_{i+j=k}a_i b_j`, annotation: ["w=8, a=[250,1], b=[3,0]","column 0은 250×3=750"] },
-  { expression: String.raw`t_k\bmod 2^w`, annotation: ["750 mod 256=238이 낮은 limb","z₀=238"] },
-  { expression: String.raw`\left\lfloor t_k/2^w\right\rfloor`, annotation: ["carry는 floor(750/256)=2","column 1은 1×3+2=5","결과 [238,5]=1518"] },
+  { expression: String.raw`c_k+\sum_{i+j=k}a_i b_j`, annotation: ["w=8에서 a=[250,1], b=[3,0]이다.","0번 자리의 합은 250×3=750이다."] },
+  { expression: String.raw`t_k\bmod 2^w`, annotation: ["750을 256으로 나눈 나머지가 238이다.","0번 자리에 238을 쓴다."] },
+  { expression: String.raw`\left\lfloor t_k/2^w\right\rfloor`, annotation: ["750을 256으로 나눈 몫 2를 올린다.","1번 자리는 1×3+2=5다.","[238,5]는 1518이다."] },
 ]} terms={[
-        {symbol:"a_i,b_j",name:"Input limbs",description:"두 wide integer의 radix-2^w digits입니다."},
-        {symbol:"k",name:"Product column",description:"i+j가 같은 partial products가 모이는 위치입니다."},
-        {symbol:"c_k",name:"Incoming carry",description:"이전 column에서 넘어온 상위 값입니다."},
-        {symbol:"t_k",name:"Wide accumulator",description:"Column partial products와 incoming carry의 합입니다."},
-        {symbol:"z_k",name:"Output limb",description:"Accumulator의 낮은 w bits입니다."},
-        {symbol:"c_{k+1}",name:"Outgoing carry",description:"다음 column이 반드시 소비해야 하는 나머지 상위 값입니다."},
-      ]} assumptions={["Accumulator type 또는 multiword schedule이 t_k의 최대값을 overflow 없이 보존합니다.","Signedness와 high-half multiply, carry flag semantics를 target instruction에서 고정합니다."]} interpretation="506=[250,1]과 3=[3,0]을 곱하면 첫 column은 750에서 limb 238과 carry 2로 갈라집니다. 다음 column은 1×3+2=5이므로 결과 [238,5]는 238+5×256=1518입니다." />
+        {symbol:"a_i,b_j",name: "두 입력의 자리", description: "두 큰 정수에서 밑이 2의 w제곱인 각 자리의 수다."},
+        {symbol:"k",name: "곱의 자리 번호", description: "i와 j를 더한 값이 같은 부분곱을 모을 위치다."},
+        {symbol:"c_k",name: "받은 올림", description: "앞자리에서 넘어온 상위 비트의 값이다."},
+        {symbol:"t_k",name: "누적값", description: "이 자리에 모인 부분곱과 받은 올림의 합이다."},
+        {symbol:"z_k",name: "남길 값", description: "누적값 중 낮은 w비트다."},
+        {symbol:"c_{k+1}",name: "넘길 올림", description: "다음 자리에 더해야 하는 상위 비트의 값이다."},
+      ]} assumptions={["누적할 자료형이나 여러 자리로 나눠 계산하는 순서가 t의 최댓값을 보존한다.","대상 명령의 부호 처리와 곱의 상위 절반, 올림 표시의 뜻을 확인한다."]} interpretation="506을 [250,1], 3을 [3,0]으로 나타낸다. 750에서 238을 남기고 2를 넘기면 다음 자리는 5다. 238+5×256=1518이므로 506×3과 같다." />
       <p>
-            Montgomery constants와 final conditional subtraction은 이 글에서 새로 유도하지 않습니다. 다만 kernel은 input/output이
-            normal residue인지 R-domain인지 API boundary에 명시하고 0·1·p−1·p·2p−1과 cross-domain 입력을 reference와 대조해야
-            합니다.
+            몽고메리 상수와 마지막 조건부 뺄셈의 유도는 생략한다. 입출력 규약에 일반 나머지와 몽고메리 표현(R 영역) 중 무엇을 쓰는지 명시한다.
+            0, 1, p−1, p, 2p−1과 두 표현을 섞은 입력을 넣어 처리 결과를 기준 구현과 비교한다.
           </p>
-      <div id="paper-ec-gpu-field-kernel"><CitationBlock type="code" citeKey={1} source="ec-gpu field.cl · commit 16d38ef" href={`${ECGPU}/ec-gpu-gen/src/cl/field.cl`}><p><strong>문제:</strong> Fixed limbs의 wide product와 modular reduction을 CUDA/OpenCL source로 내려야 합니다.</p><p><strong>핵심 기여:</strong> Pinned implementation의 CUDA carry-chain path와 default CIOS-style field operations를 보여 줍니다.</p><p><strong>중요 가정:</strong> Generated constants, backend limb width와 README의 prime top-bit 전제를 고정합니다.</p><p><strong>근거 범위:</strong> 링크 revision의 field kernel functions입니다.</p><p><strong>일반화 금지:</strong> Instruction cycle 수·register 수·occupancy·speedup을 고정하지 않습니다.</p></CitationBlock></div>
+      <div id="paper-ec-gpu-field-kernel"><CitationBlock type="code" citeKey={1} source="ec-gpu field.cl · commit 16d38ef" href={`${ECGPU}/ec-gpu-gen/src/cl/field.cl`}><p><strong>ec-gpu의 field.cl</strong>은 자리 수가 정해진 큰 정수를 곱하고 나머지를 구하는 CUDA와 OpenCL 코드를 담고 있다. CUDA에서 올림을 잇는 경로와 기본 경로에서 곱셈과 나머지 처리를 번갈아 하는 방식(CIOS)을 확인한다.</p><p>16d38ef 판에서 생성한 상수, 실행 환경별 자리 폭, 안내 문서의 소수 최상위 비트 조건을 전제로 한다. 이 함수만 보고 명령의 사이클 수와 레지스터 수, 점유율, 속도 향상을 확정할 수 없다.</p></CitationBlock></div>
     </section>
 
     <section id="point-ops" className="space-y-6">
-      <header><p className="text-sm font-semibold text-primary">03 · Point batch</p><h2 className="mt-2 text-2xl font-bold">Jacobian은 역원을 뒤로 미루지만 예외를 없애지는 않는다</h2></header>
-      <p>Affine 덧셈은 기울기를 구할 때 field inverse가 필요합니다. Jacobian 좌표는 scale을 Z에 흡수해 곱셈과 제곱으로 덧셈을 진행하고 마지막에 normalize합니다.</p>
-      <p>그러나 무한원점, 같은 점, 서로 반대인 점은 따로 확인해야 합니다. Mixed-add의 입력 형식도 고정해야 합니다. 사용한 공식이 complete formula인지, 별도 branch가 필요한지 source를 기준으로 판정합니다.</p>
-      <ExplainedFormula question="Jacobian triple이 어떤 affine point를 나타내며 normalization은 무엇을 계산할까?" idea={<>Z의 powers를 coordinate scale로 흡수해 매 add마다 inverse를 하지 않고, batch가 끝날 때 Z inverse를 한 번 사용해 affine coordinates로 돌아갑니다.</>} formula={String.raw`\begin{aligned}x&=XZ^{-2}\\y&=YZ^{-3},\qquad Z\ne0\end{aligned}`}
-      annotatedFormula={String.raw`\begin{aligned}x&=X\underbrace{Z^{-2}}_{\text{x 축척 되돌림}}\\y&=Y\underbrace{Z^{-3}}_{\text{y 축척 되돌림}},\qquad \underbrace{Z\ne0}_{\text{유한 point}}\end{aligned}`}
+      <header>
+        <p className="text-sm font-semibold text-primary">03 · 점 덧셈</p>
+        <h2 className="mt-2 text-2xl font-bold">같은 점도 세 좌표의 값이 달라질 수 있다</h2>
+        <ShortExplainer spec={SCALE} />
+      </header>
+      <p>두 점을 아핀 좌표로 더할 때는 보통 기울기를 구하려고 유한체에서 역원을 계산한다. 야코비안 좌표는 축척을 Z에 담는다. 덧셈을 이어 가는 동안 곱셈과 제곱을 쓰고 마지막에 아핀 좌표로 되돌린다.</p>
+      <p>무한원점과 같은 점 둘, 서로 반대인 점 둘은 따로 확인한다. 서로 다른 표현을 섞어 더한다면 입력 형식도 정한다. 모든 경우에 같은 공식을 적용할 수 있는지, 별도 분기가 필요한지 코드를 읽어 확인한다.</p>
+      <ExplainedFormula question="세 좌표가 같은 점을 가리키는지 어떻게 알까?" idea={<>Z가 0이 아닌 점은 마지막에 Z의 역원을 구해 두 좌표에 함께 쓴다. 이렇게 아핀 좌표로 되돌리는 과정을 정규화라고 한다.</>} mobileFormula={"\\begin{aligned}x&=XZ^{-2}\\\\y&=YZ^{-3},\\qquad Z\\ne0\\end{aligned}"} formula={String.raw`\begin{aligned}x&=XZ^{-2}\\y&=YZ^{-3},\qquad Z\ne0\end{aligned}`}
+      annotatedFormula={String.raw`\begin{aligned}x&=X\underbrace{Z^{-2}}_{\text{가로축 축척 복원}}\\y&=Y\underbrace{Z^{-3}}_{\text{세로축 축척 복원}},\qquad \underbrace{Z\ne0}_{\text{유한한 점}}\end{aligned}`}
       operations={[
-  { expression: String.raw`XZ^{-2}`, annotation: ["add 동안 Z²로 흡수한 scale을","batch 끝에 inverse 한 번으로 풉니다","Z=2면 x = X/4"] },
-  { expression: String.raw`YZ^{-3}`, annotation: ["y는 Z³ scale이므로 같은 inverse로","Z=2면 y = Y/8"] },
-  { expression: String.raw`Z\ne0`, annotation: ["Z=0인 infinity는 이 식 밖의","별도 encoding 규칙으로 처리합니다"] },
+  { expression: String.raw`XZ^{-2}`, annotation: ["가로축의 축척은 Z의 제곱이다.","끝에서 역원을 구해 축척을 되돌린다.","Z=2이면 x=X/4다."] },
+  { expression: String.raw`YZ^{-3}`, annotation: ["세로축은 같은 역원을 세제곱해 곱한다.","Z=2이면 y=Y/8이다."] },
+  { expression: String.raw`Z\ne0`, annotation: ["Z=0은 무한원점을 나타낸다.","별도로 정한 표기 규칙을 따른다."] },
 ]} terms={[
-        {symbol:"X,Y,Z",name:"Jacobian coordinates",description:"GPU point kernel이 내부에서 보존하는 projective triple입니다."},
-        {symbol:"x,y",name:"Affine coordinates",description:"Canonical output 또는 CPU reference가 비교하는 curve coordinates입니다."},
-        {symbol:"Z^{-1}",name:"Field inverse",description:"Normalization에서 구하며 zero/infinity encoding은 별도 규칙을 따릅니다."},
-        {symbol:String.raw`\sim`,name:"같은 point 관계",description:"서로 다른 nonzero scale triples가 같은 affine point를 표현합니다."},
-      ]} assumptions={["Coordinates는 같은 base field와 curve parameter를 사용하고 Z≠0인 finite point 식입니다.","Point at infinity의 internal representation과 encode policy는 backend contract로 별도 정의합니다."]} interpretation="Z=2라면 x=X/4, y=Y/8입니다. Jacobian이 field operation 수를 항상 최소화하거나 모든 formula가 complete하다는 결론은 아닙니다." />
-      <p>한 thread가 point 하나를 처리하면 X/Y/Z 임시값 때문에 register 사용량이 커질 수 있습니다. 반대로 warp-cooperative 방식은 lane 통신과 분기 비용이 늘 수 있습니다.</p>
-      <p>같은 batch에서 register 수, spill, resident warp, branch efficiency와 point/s를 함께 봅니다. Normalize와 serialization 비용도 end-to-end 시간에서 빼지 않습니다.</p>
-      <div id="paper-ec-gpu-point-kernel"><CitationBlock type="code" citeKey={2} source="ec-gpu ec.cl · commit 16d38ef" href={`${ECGPU}/ec-gpu-gen/src/cl/ec.cl`}><p><strong>문제:</strong> 매 point add마다 inverse하지 않고 a=0 short-Weierstrass points를 처리해야 합니다.</p><p><strong>핵심 기여:</strong> Pinned Jacobian double, mixed/full add와 infinity·same-point branches를 concrete field operations로 내립니다.</p><p><strong>중요 가정:</strong> 지원 curve parameter, field domain과 internal point representation을 고정합니다.</p><p><strong>근거 범위:</strong> 링크 revision에 구현된 formulas와 branches입니다.</p><p><strong>일반화 금지:</strong> 모든 curve에서 complete formula이거나 untrusted point validation을 대신한다는 뜻은 아닙니다.</p></CitationBlock></div>
+        {symbol:"X,Y,Z",name: "야코비안 좌표", description: "GPU가 점을 계산할 때 보관하는 세 좌표다."},
+        {symbol:"x,y",name: "아핀 좌표", description: "출력의 표준 표현이나 CPU 기준값과 비교할 때 쓰는 두 좌표다."},
+        {symbol:"Z^{-1}",name: "유한체의 역원", description: "정규화할 때 구한다. Z가 0인 무한원점은 따로 처리한다."},
+        {symbol:String.raw`\sim`,name: "같은 점을 나타내는 관계", description: "축척이 달라도 같은 아핀 좌표로 돌아오는 경우를 나타낸다."},
+      ]} assumptions={["같은 기초체와 곡선 설정을 쓰고 Z≠0인 점에 적용한다.","무한원점의 내부 표현과 저장 방법은 구현별로 따로 정한다."]} interpretation="Z=2이면 x=X/4, y=Y/8이다. 야코비안 좌표가 언제나 유한체 연산을 가장 적게 쓴다고 할 수는 없다. 각 공식의 적용 범위도 확인해야 한다." />
+      <p>한 스레드가 한 점을 처리할 때는 X, Y, Z의 임시값이 레지스터를 많이 차지할 수 있다. 워프가 나누어 처리하면 스레드 사이의 통신 비용과 분기 비용이 늘 수 있다.</p>
+      <p>같은 묶음에서 레지스터 수와 로컬 메모리로 밀려난 양, 상주 워프 수, 분기 효율과 초당 처리한 점의 수를 비교한다. 전체 시간에는 정규화와 바이트열로 변환하는 시간도 넣는다.</p>
+      <div id="paper-ec-gpu-point-kernel"><CitationBlock type="code" citeKey={2} source="ec-gpu ec.cl · commit 16d38ef" href={`${ECGPU}/ec-gpu-gen/src/cl/ec.cl`}><p><strong>ec-gpu의 ec.cl</strong>은 계수 a가 0인 짧은 바이어슈트라스 곡선에서 점을 더할 때마다 역원을 구하는 일을 피한다. 야코비안 좌표로 두 배를 구하고 아핀 좌표나 야코비안 좌표의 점을 더한다. 무한원점과 같은 점을 처리하는 분기도 확인할 수 있다.</p><p>16d38ef 판이 지원하는 곡선과 기초체, 내부 표현에서만 이 공식과 분기를 확인했다. 다른 곡선에서 어떤 입력에도 통하는지, 외부에서 받은 점이 유효한지는 따로 확인한다.</p></CitationBlock></div>
     </section>
 
     <section id="msm-mapping" className="space-y-6">
-      <header><p className="text-sm font-semibold text-primary">04 · MSM 작업 배치</p><h2 className="mt-2 text-2xl font-bold">한 work item은 자기 window와 bucket 구간만 갱신한다</h2></header>
-      <p>고정 multiexp kernel은 global ID를 window와 point group으로 풉니다. 이 두 값으로 읽을 scalar bit 위치, point 범위, bucket slice가 정해집니다.</p>
-      <BucketSumViz />
-      <p>Scalar digit이 0이면 건너뜁니다. 0이 아니면 index를 1 줄여 대응 bucket에 mixed-add합니다. 마지막에는 bucket을 뒤에서부터 누적해 이 window와 group의 partial result를 만듭니다.</p>
-      <ExplainedFormula question="Global work-item ID가 어떤 MSM window와 group을 맡는지 어떻게 풀어낼까?" idea={<>Windows를 빠르게 변하는 축으로 두면 나머지가 window, 몫이 같은 point chunk를 처리할 group이 됩니다. Host와 kernel이 같은 num_windows를 써야 bucket slice가 겹치지 않습니다.</>} formula={String.raw`\begin{aligned}window&=gid\bmod W\\group&=\left\lfloor gid/W\right\rfloor\\B&=2^c-1\end{aligned}`}
-      annotatedFormula={String.raw`\begin{aligned}window&=\underbrace{gid\bmod W}_{\text{읽을 digit 위치}}\\group&=\underbrace{\left\lfloor gid/W\right\rfloor}_{\text{맡을 point 묶음}}\\B&=\underbrace{2^c-1}_{\text{0 제외 bucket 수}}\end{aligned}`}
+      <header>
+        <p className="text-sm font-semibold text-primary">04 · 부분합 배치</p>
+        <h2 className="mt-2 text-2xl font-bold">작업 번호 6은 왜 42번 통부터 쓸까</h2>
+        <BucketSumViz />
+      </header>
+      <p>지정한 판의 <code>multiexp</code> 커널은 작업 번호를 윈도 번호와 점 묶음 번호로 나눈다. 두 번호에 따라 읽을 스칼라의 비트 위치와 점의 범위, 각 작업이 따로 쓸 통의 범위가 정해진다.</p>
+      <p>스칼라에서 읽은 값이 0이면 건너뛴다. 0보다 크면 1을 빼서 작업 안의 통 번호를 구하고 그 통에 아핀 좌표의 점을 더한다. 끝에서부터 누적한 값을 다시 더해 윈도와 점 묶음의 부분합을 구한다.</p>
+      <ExplainedFormula question="작업 번호로 윈도와 점 묶음을 어떻게 찾을까?" idea={<>작업 번호가 하나씩 커질 때 윈도 번호부터 바뀐다. 윈도 개수로 나눈 나머지가 윈도 번호이고 몫이 점 묶음 번호다. 호스트와 커널이 같은 개수에 맞춰 통을 나눠야 한다.</>} mobileFormula={"\\begin{aligned}window&=gid\\bmod W\\\\group&=\\left\\lfloor gid/W\\right\\rfloor\\\\B&=2^c-1\\end{aligned}"} formula={String.raw`\begin{aligned}window&=gid\bmod W\\group&=\left\lfloor gid/W\right\rfloor\\B&=2^c-1\end{aligned}`}
+      annotatedFormula={String.raw`\begin{aligned}window&=\underbrace{gid\bmod W}_{\text{읽을 자리}}\\group&=\underbrace{\left\lfloor gid/W\right\rfloor}_{\text{점 묶음 번호}}\\B&=\underbrace{2^c-1}_{\text{0을 뺀 통 수}}\end{aligned}`}
       operations={[
-  { expression: String.raw`gid\bmod W`, annotation: ["window를 빠르게 변하는 축으로 두어","나머지가 scalar digit 위치가 됩니다","W=4, gid=6 → window 2"] },
-  { expression: String.raw`\left\lfloor gid/W\right\rfloor`, annotation: ["몫은 같은 point/scalar range와","겹치지 않는 bucket slice를 고릅니다","6/4 → group 1"] },
-  { expression: String.raw`2^c-1`, annotation: ["c-bit digit의 값 중 0은 건너뛰므로","bucket은 2^c-1개","c=3이면 7개"] },
+  { expression: String.raw`gid\bmod W`, annotation: ["작업 번호를 윈도 개수로 나눈다.","나머지가 읽을 자리다.","6을 4로 나눈 나머지는 2다."] },
+  { expression: String.raw`\left\lfloor gid/W\right\rfloor`, annotation: ["몫으로 점과 스칼라의 범위를 정한다.","각 작업에 겹치지 않는 통을 배정한다.","6을 4로 나눈 몫은 1이다."] },
+  { expression: String.raw`2^c-1`, annotation: ["c비트로 나타낼 수 있는 값 중 0을 뺀다.","통은 2의 c제곱보다 하나 적다.","c=3이면 일곱 개다."] },
 ]} terms={[
-        {symbol:"gid",name:"Global work-item ID",description:"Kernel launch가 부여한 logical task index입니다."},
-        {symbol:"W",name:"Number of windows",description:"Scalar bit length와 window width가 정한 window 수입니다."},
-        {symbol:"window",name:"Window index",description:"이 work item이 읽을 scalar digit 위치입니다."},
-        {symbol:"group",name:"Point group index",description:"입력 point/scalar range와 private bucket slice를 고릅니다."},
-        {symbol:"c",name:"Window bits",description:"한 digit의 bit width입니다."},
-        {symbol:"B",name:"Nonzero buckets",description:"0 digit을 제외한 window별 bucket 개수입니다."},
-      ]} assumptions={["Host allocation, launch dimensions와 kernel의 W·c·group size가 같습니다.","Bucket slices는 서로 겹치지 않고 point/scalar arrays는 합의한 canonical layout을 사용합니다."]} interpretation="W=4,gid=6이면 window=2, group=1입니다. c=3이면 nonzero buckets는 7개입니다. 이 mapping이 모든 size에서 최적이라는 뜻은 아닙니다." />
-      <div id="paper-ec-gpu-msm-kernel"><CitationBlock type="code" citeKey={3} source="ec-gpu multiexp.cl · commit 16d38ef" href={`${ECGPU}/ec-gpu-gen/src/cl/multiexp.cl`}><p><strong>문제:</strong> Pippenger windows, point groups와 bucket partials를 GPU work items에 배치해야 합니다.</p><p><strong>핵심 기여:</strong> Pinned kernel의 gid decomposition, bucket ownership, mixed additions와 summation-by-parts 흐름을 제공합니다.</p><p><strong>중요 가정:</strong> Host가 같은 sizes와 non-overlapping buffers를 할당하고 supported curve source를 생성합니다.</p><p><strong>근거 범위:</strong> 링크 revision의 multiexp kernel mapping입니다.</p><p><strong>일반화 금지:</strong> 모든 GPU·MSM size에서 최적인 Pippenger mapping이라는 뜻은 아닙니다.</p></CitationBlock></div>
+        {symbol:"gid",name: "작업 번호", description: "커널을 실행할 때 부여하는 논리적인 작업의 번호다."},
+        {symbol:"W",name: "윈도 개수", description: "스칼라의 전체 비트 수와 한 번에 읽는 비트 수로 정한다."},
+        {symbol:"window",name: "윈도 번호", description: "이 작업이 스칼라에서 읽을 자리다."},
+        {symbol:"group",name: "점 묶음 번호", description: "이 작업에 들어갈 점과 스칼라의 범위를 정한다."},
+        {symbol:"c",name: "윈도 폭", description: "한 자리에 배정한 비트 수다."},
+        {symbol:"B",name: "통의 개수", description: "한 작업에서 0을 제외한 값별로 하나씩 두는 통의 수다."},
+      ]} assumptions={["호스트가 잡은 공간과 실행 크기는 커널이 쓰는 W, c, 묶음 크기에 맞는다.","통의 범위는 겹치지 않는다. 점과 스칼라 배열은 정해 둔 표준 배치를 따른다."]} interpretation="W=4, gid=6이면 윈도 2와 점 묶음 1이다. c=3이면 통은 일곱 개이고 6×7=42에서 시작해 48에서 끝난다. 입력 크기에 따라 더 나은 배치는 달라질 수 있다." />
+      <div id="paper-ec-gpu-msm-kernel"><CitationBlock type="code" citeKey={3} source="ec-gpu multiexp.cl · commit 16d38ef" href={`${ECGPU}/ec-gpu-gen/src/cl/multiexp.cl`}><p><strong>ec-gpu의 multiexp.cl</strong>은 피펜저 방식의 윈도와 점 묶음, 통의 부분합을 GPU 작업에 배정한다. 작업 번호를 나누는 곳부터 통의 소유권과 서로 다른 좌표로 표현한 점의 덧셈, 뒤에서부터 부분합을 누적하는 순서까지 확인한다.</p><p>호스트는 같은 크기에 맞춰 겹치지 않는 공간을 배정하고 지원하는 곡선의 코드를 생성한다. 16d38ef 판의 배치가 모든 GPU와 모든 입력 크기에 가장 적합하다고 볼 근거는 없다.</p></CitationBlock></div>
     </section>
 
     <section id="release-gate" className="space-y-6">
-      <header><p className="text-sm font-semibold text-primary">05 · Release gate</p><h2 className="mt-2 text-2xl font-bold">정답을 통과한 kernel만 속도를 비교한다</h2></header>
-      <p>먼저 field 경계값을 확인합니다.</p>
-      <ul className="list-disc space-y-2 pl-6"><li>0, 1, p−1과 긴 carry</li><li>넓은 곱의 최댓값과 canonical 범위 밖 입력</li><li>normal residue와 Montgomery-domain 값을 뒤섞은 입력</li></ul>
-      <p>그다음 point 경계를 확인합니다.</p>
-      <ul className="list-disc space-y-2 pl-6"><li>무한원점, P+O, P+(−P), P+P</li><li>subgroup 경계와 잘못된 encoding</li><li>무작위 CPU reference vector</li></ul>
-      <p>중간 Jacobian triple은 byte-for-byte 같을 필요가 없습니다. 둘 다 normalize한 뒤 같은 affine point인지 비교합니다.</p>
-      <p>성능은 curve, batch, 입력 분포, compiler flag와 GPU clock을 고정합니다. Warm-up 뒤 CUDA event로 kernel-only median/p95를 재고, H2D·변환·normalize·D2H·sync를 포함한 end-to-end도 따로 잽니다.</p>
-      <p>실제 bandwidth, integer instruction, register/thread, occupancy, spill, branch·warp stall을 같은 영수증에 남깁니다. 그래야 빨라지거나 느려진 이유를 설명할 수 있습니다.</p>
-      <ExplainedFormula question="Point kernel의 useful throughput과 memory traffic을 어떤 경계로 기록할까?" idea={<>정확히 normalize된 output point 수를 같은 elapsed time으로 나누고, 요청 bytes와 profiler의 actual DRAM bytes를 분리해 저장합니다.</>} formula={String.raw`\begin{aligned}R_{point}&=\frac{N_{valid}}{t_{kernel}}\\B_{dram}&=\frac{B_{read}^{actual}+B_{write}^{actual}}{t_{kernel}}\end{aligned}`}
-      annotatedFormula={String.raw`\begin{aligned}R_{point}&=\frac{\underbrace{N_{valid}}_{\text{검증 통과 output}}}{\underbrace{t_{kernel}}_{\text{warm kernel 시간}}}\\B_{dram}&=\frac{\underbrace{B_{read}^{actual}+B_{write}^{actual}}_{\text{profiler 실측 bytes}}}{t_{kernel}}\end{aligned}`}
+      <header>
+        <p className="text-sm font-semibold text-primary">05 · 결과와 성능</p>
+        <h2 className="mt-2 text-2xl font-bold">정답을 확인한 뒤 어느 구간의 속도를 잴까</h2>
+        <ShortExplainer spec={BENCH} />
+      </header>
+      <p>먼저 유한체 연산의 경계값을 확인한다.</p>
+      <ul className="list-disc space-y-2 pl-6"><li>0, 1, p−1과 여러 자리에 걸쳐 올림이 이어지는 입력</li><li>전체 자리로 표현할 수 있는 곱의 최댓값과 표준 범위 밖의 입력</li><li>일반 나머지와 몽고메리 표현을 섞은 입력</li></ul>
+      <p>이어서 점을 처리하는 규칙을 확인한다.</p>
+      <ul className="list-disc space-y-2 pl-6"><li>무한원점 O와 P+O, P+(−P), P+P</li><li>부분군에 속하는지 확인할 경계 사례와 잘못된 표기</li><li>무작위로 만든 입력에 대한 CPU 기준값</li></ul>
+      <p>중간에 나온 야코비안 좌표는 바이트가 달라도 된다. 두 결과를 정규화한 뒤 아핀 좌표가 같은지 확인한다.</p>
+      <p>성능을 잴 때는 곡선과 묶음 크기, 입력 분포, 컴파일러 옵션과 GPU 클록을 고정한다. 준비 실행 후 CUDA 이벤트로 커널 시간의 중앙값과 95백분위수를 잰다.</p>
+      <p>호스트에서 GPU로 보내고 변환한 뒤 정규화하고 다시 받아 동기화하는 시간까지 포함한 전체 시간은 따로 잰다.</p>
+      <p>실제 대역폭과 정수 명령, 스레드당 레지스터 수와 점유율도 기록한다. 로컬 메모리로 밀려난 양, 분기와 워프의 대기 원인을 함께 남겨야 시간 차이를 설명할 수 있다.</p>
+      <ExplainedFormula question="점의 처리량과 메모리 대역폭을 어떤 시간으로 나눌까?" idea={<>정규화한 뒤 기준값과 일치하는 점의 개수와 DRAM에서 실제로 오간 바이트 수를 같은 커널 시간으로 나눈다. 요청한 바이트 수는 따로 기록한다.</>} mobileFormula={"\\begin{aligned}R_{point}&=\\frac{N_{valid}}{t_{kernel}}\\\\B_{dram}&=\\frac{B_{read}^{actual}+B_{write}^{actual}}{t_{kernel}}\\end{aligned}"} formula={String.raw`\begin{aligned}R_{point}&=\frac{N_{valid}}{t_{kernel}}\\B_{dram}&=\frac{B_{read}^{actual}+B_{write}^{actual}}{t_{kernel}}\end{aligned}`}
+      annotatedFormula={String.raw`\begin{aligned}R_{point}&=\frac{\underbrace{N_{valid}}_{\text{일치한 출력}}}{\underbrace{t_{kernel}}_{\text{준비 실행 뒤 시간}}}\\B_{dram}&=\frac{\underbrace{B_{read}^{actual}+B_{write}^{actual}}_{\text{실측 바이트 수}}}{t_{kernel}}\end{aligned}`}
       operations={[
-  { expression: String.raw`\frac{N_{valid}}{t_{kernel}}`, annotation: ["reference와 같은 affine point로 확인된","output만 세어 kernel 시간으로 나눕니다","100만 add / 2ms = 5억 add/s"] },
-  { expression: String.raw`\frac{B_{read}^{actual}+B_{write}^{actual}}{t_{kernel}}`, annotation: ["요청 bytes가 아니라 profiler가 본","실제 DRAM traffic을 같은 t로 나눕니다","conversion 8ms 더하면 전체 1억/s"] },
+  { expression: String.raw`\frac{N_{valid}}{t_{kernel}}`, annotation: ["기준값과 같은 아핀 좌표를 얻은 출력만 센다.","커널 시간으로 나눈다.","100만 번을 2ms에 처리하면 초당 5억 번이다."] },
+  { expression: String.raw`\frac{B_{read}^{actual}+B_{write}^{actual}}{t_{kernel}}`, annotation: ["프로파일러가 측정한 DRAM 읽기와 쓰기를 더한다.","같은 커널 시간으로 나눈다.","변환에 8ms가 더 들면 전체 처리량은 초당 1억 번이다."] },
 ]} terms={[
-        {symbol:"N_{valid}",name:"Validated outputs",description:"Reference와 같은 affine point로 확인된 output 개수입니다."},
-        {symbol:"t_{kernel}",name:"Device elapsed",description:"Warm-up 뒤 같은 stream event 경계의 seconds입니다."},
-        {symbol:"R_{point}",name:"Point throughput",description:"초당 correct point operations이며 operation 종류를 함께 표시합니다."},
-        {symbol:"B_{dram}",name:"Achieved DRAM bandwidth",description:"Profiler actual transactions 기준 read/write bytes per second입니다."},
-      ]} assumptions={["Add·double·normalize를 섞지 않고 operation mix 또는 pipeline 경계를 명시합니다.","Reference parity 실패 output은 useful count에 포함하지 않으며 clocks·software revision을 고정합니다."]} interpretation="100만 add가 2ms이고 모두 맞으면 5억 add/s이지만 conversion 8ms가 더 들면 end-to-end는 1억/s입니다. Peak bandwidth나 occupancy만으로 throughput 원인을 단정할 수 없습니다." />
-      <div id="paper-cuda-ec-ops"><CitationBlock type="code" citeKey={4} source="NVIDIA CUDA C++ Programming Guide 12.8.1" href={CUDA}><p><strong>문제:</strong> Warp execution, register/shared/global memory와 synchronization semantics가 필요합니다.</p><p><strong>핵심 기여:</strong> CUDA execution·memory model과 device capability 조회 방법을 정의합니다.</p><p><strong>중요 가정:</strong> Toolkit 12.8.1 archive, target compute capability와 compiler output을 함께 확인합니다.</p><p><strong>근거 범위:</strong> 공식 CUDA semantics에 한정합니다.</p><p><strong>일반화 금지:</strong> 높은 occupancy가 EC arithmetic에서 자동으로 빠르다는 보장은 아닙니다.</p></CitationBlock></div>
-      <aside className="rounded-lg border border-border bg-card p-5 text-sm leading-6 text-muted-foreground"><strong className="text-foreground">역검사:</strong> Reader는 513의 limb 표현과 506×3 carry를 계산하고, gid=6의 window·group·bucket slice를 구하며, Jacobian normalize·예외 fixture·kernel/end-to-end benchmark를 설계할 수 있어야 합니다.</aside>
+        {symbol:"N_{valid}",name: "검증한 출력 수", description: "기준 구현과 같은 아핀 좌표를 얻은 출력의 개수다."},
+        {symbol:"t_{kernel}",name: "커널 시간", description: "준비 실행 뒤 같은 스트림의 두 이벤트 사이에서 잰 초 단위 시간이다."},
+        {symbol:"R_{point}",name: "점의 처리량", description: "초당 정확히 처리한 점 연산의 횟수다. 어떤 연산인지 함께 쓴다."},
+        {symbol:"B_{dram}",name: "실제 DRAM 대역폭", description: "프로파일러가 기록한 읽기와 쓰기의 초당 바이트 수다."},
+      ]} assumptions={["덧셈, 두 배 계산, 정규화를 구분하고 섞어서 재면 각 연산의 구성이나 측정 구간을 명시한다.","기준값과 다른 출력은 처리량에서 뺀다. 클록과 소프트웨어 판본을 고정한다."]} interpretation="덧셈 100만 번을 2ms에 정확하게 처리하면 초당 5억 번이다. 변환에 8ms가 더 들면 전체는 초당 1억 번이다. 최고 대역폭이나 점유율만으로 원인을 단정할 수 없다." />
+      <div id="paper-cuda-ec-ops"><CitationBlock type="code" citeKey={4} source="NVIDIA CUDA C++ Programming Guide 12.8.1" href={CUDA}><p><strong>CUDA C++ 프로그래밍 안내서</strong>는 워프 실행과 레지스터, 공유 메모리와 전역 메모리, 동기화 규칙을 설명한다. 실행과 메모리 모형 및 장치의 기능을 확인하는 방법도 정의한다.</p><p>도구 모음 12.8.1의 보관 문서와 대상 장치의 연산 능력 등급, 컴파일 결과를 함께 본다. 워프 점유율이 높을수록 타원곡선 연산이 빨라진다고 보장하지 않는다.</p></CitationBlock></div>
+      <aside className="rounded-lg border border-border bg-card p-5 text-sm leading-6 text-muted-foreground"><strong className="text-foreground">어떻게 확인할까?</strong> 513을 자리별로 쓰고 506×3의 올림을 구한다. 작업 6의 윈도와 점 묶음, 통의 범위를 찾고 정규화한 값과 예외 입력을 확인한다. 마지막으로 커널과 전체 실행의 측정 구간을 나눈다.</aside>
     </section>
   </article>;
 }

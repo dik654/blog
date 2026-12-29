@@ -22,27 +22,27 @@ const pairsOf = (d: number) =>
   Array.from({ length: N }, (_, i) => i).filter((i) => i % (2 * d) < d).map((i) => [i, i + d] as const);
 
 const SCENES = [
-  { label: "stage 0 · 거리 1", summary: "(0↔1)(2↔3)(4↔5)(6↔7)", note: "짝 네 개가 모두 한 block 안에 있습니다. 같은 block의 thread들이 shared memory에서 값을 바꾸고 block barrier 한 번으로 완료를 맞출 수 있습니다." },
-  { label: "stage 1 · 거리 2", summary: "(0↔2)(1↔3)(4↔6)(5↔7)", note: "짝 거리가 2로 늘었지만 여전히 block 안입니다. stage 0의 output을 읽어야 하므로 그 사이에 block barrier가 있어야 하고, 이것으로 충분합니다." },
-  { label: "stage 2 · 거리 4", summary: "(0↔4)(1↔5)(2↔6)(3↔7)", note: "짝마다 한쪽이 block A, 다른 쪽이 block B에 있습니다. block barrier는 같은 block 안만 기다리므로 다른 block의 stage 1 완료를 보장하지 못합니다." },
-  { label: "그래서 경계가 갈린다", summary: "stage 0–1 한 kernel | 경계 | stage 2", note: "앞의 두 stage는 block barrier로 한 kernel 안에 묶고, block을 건너는 stage 2 앞에서는 kernel launch를 나누거나 cooperative 실행 조건을 검증합니다." },
+  { label: "0단계, 거리 1", summary: "(0↔1)(2↔3)(4↔5)(6↔7)", note: "네 쌍 모두 각자 같은 블록에 있는 원소끼리 짝을 이룬다. 한 블록의 스레드들이 공유 메모리에서 값을 주고받고 블록 배리어로 완료를 맞춘다." },
+  { label: "1단계, 거리 2", summary: "(0↔2)(1↔3)(4↔6)(5↔7)", note: "거리가 두 칸으로 늘어도 짝은 블록 안에 있다. 0단계의 출력을 읽기 전에 같은 블록의 스레드들이 배리어에서 기다리면 된다." },
+  { label: "2단계, 거리 4", summary: "(0↔4)(1↔5)(2↔6)(3↔7)", note: "각 짝의 한쪽은 블록 A에, 다른 쪽은 블록 B에 있다. 블록 배리어로는 다른 블록도 1단계를 마쳤는지 알 수 없다." },
+  { label: "두 블록의 완료를 확인한다", summary: "0단계와 1단계를 묶고 2단계를 나눈다", note: "앞의 두 단계는 블록 배리어로 한 커널 안에서 처리할 수 있다. 블록을 가로지르는 2단계 앞에서는 커널을 나누거나 협력 실행 조건을 확인한다." },
 ] as const;
 
 export default function NttBlockBoundaryViz() {
   return (
     <SceneShell
-      eyebrow="stage와 block"
-      title="짝이 block 밖으로 나가는 stage에서 barrier 종류가 바뀝니다"
-      description="N=8 radix-2 NTT를 block 두 개가 나눠 맡는다고 가정합니다(block당 원소 4개). 점 하나가 배열 원소 하나, 곡선 하나가 butterfly 짝 하나이며, 짝 순서는 위 개요 그림을 따릅니다."
-      ariaLabel="N=8 NTT의 stage 0, 1은 block 안에서 짝을 이루고 stage 2는 block을 건너는 모습"
+      eyebrow="단계와 블록"
+      title="짝이 블록 밖에 있으면 어디서 기다릴까"
+      description="원소 여덟 개를 두 개씩 묶는 NTT를 블록 둘에 네 개씩 나눠 맡긴다. 점은 배열 원소, 곡선은 버터플라이의 짝이다. 짝의 순서는 첫 그림과 같다."
+      ariaLabel="원소 여덟 개를 변환할 때 처음 두 단계는 같은 블록에서, 2단계는 서로 다른 블록에서 짝을 찾는 모습"
       scenes={SCENES}
       render={(active) => (
         <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto h-auto w-full max-w-[560px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>
           {[0, 1].map((b) => (
             <g key={b}>
               <rect x={x(b * BLOCK) - 14} y={24} width={DX * (BLOCK - 1) + 28} height={152} rx={8} fill="none" stroke="#94a3b8" strokeWidth={1} />
-              <text x={x(b * BLOCK) + (DX * (BLOCK - 1)) / 2} y={17} textAnchor="middle" fontSize={11} fill="#64748b">
-                block {b === 0 ? "A" : "B"} · 원소 {b * BLOCK}–{b * BLOCK + BLOCK - 1}
+              <text x={x(b * BLOCK) + (DX * (BLOCK - 1)) / 2} y={17} textAnchor="middle" fontSize={13} fill="#64748b">
+                블록 {b === 0 ? "A" : "B"} · 원소 {b * BLOCK}–{b * BLOCK + BLOCK - 1}
               </text>
             </g>
           ))}
@@ -56,7 +56,7 @@ export default function NttBlockBoundaryViz() {
             const y = ROW_Y[row];
             return (
               <g key={d} opacity={on ? 1 : 0.22}>
-                <text x={6} y={y + 4} fontSize={11} fontWeight={700} fill="#475569">stage {row}</text>
+                <text x={6} y={y + 4} fontSize={13} fontWeight={700} fill="#475569">{row}단계</text>
                 {pairsOf(d).map(([a, c]) => {
                   const cross = Math.floor(a / BLOCK) !== Math.floor(c / BLOCK);
                   const lift = 9 + d * 3;
@@ -74,18 +74,18 @@ export default function NttBlockBoundaryViz() {
                 {Array.from({ length: N }, (_, i) => (
                   <g key={i}>
                     <circle cx={x(i)} cy={y} r={4} fill="#475569" />
-                    {row === 2 && <text x={x(i)} y={y + 16} textAnchor="middle" fontSize={11} fill="#64748b">{i}</text>}
+                    {row === 2 && <text x={x(i)} y={y + 16} textAnchor="middle" fontSize={13} fill="#64748b">{i}</text>}
                   </g>
                 ))}
               </g>
             );
           })}
           {active === 3 && (
-            <text x={W / 2} y={H - 6} textAnchor="middle" fontSize={11} fontWeight={700} fill={CROSS_COLOR}>가로 빨간 점선 = kernel 경계</text>
+            <text x={W / 2} y={H - 6} textAnchor="middle" fontSize={13} fontWeight={700} fill={CROSS_COLOR}>가로 점선은 커널을 나누는 위치다.</text>
           )}
         </svg>
       )}
-      note="실선 = block 안의 짝(block barrier로 충분), 점선 = block을 건너는 짝(kernel 분할 또는 cooperative 조건 필요). block 크기 4는 그림을 위한 가정입니다."
+      note="실선은 같은 블록에 있는 짝이다. 블록 배리어로 충분하다. 점선은 다른 블록에 있는 짝이다. 커널을 나누거나 협력 실행 조건을 확인한다. 블록당 원소 네 개는 예시다."
     />
   );
 }

@@ -14,24 +14,24 @@ const TOTAL_BYTES = TOTAL_SLOTS * POINT_BYTES;
 
 const SCENES = [
   {
-    label: "window 4개",
+    label: "윈도 네 개",
     summary: "W = 4",
-    note: "앞 절에서 scalar를 4비트씩 자른 window 4개입니다. window마다 bucket 묶음을 따로 둡니다.",
+    note: "스칼라를 네 비트씩 나눠 만든 윈도 네 개다. 윈도마다 통을 따로 둔다.",
   },
   {
-    label: "partition 2개로 복제",
+    label: "윈도마다 두 벌",
     summary: "4 × 2 = 8묶음",
-    note: "partition은 같은 bucket을 여러 thread가 동시에 갱신하는 충돌을 피하려고 복제한 독립 bucket 묶음입니다. (가정) partition 수 G=2이면 window마다 두 줄이 생깁니다.",
+    note: "여러 스레드가 같은 통을 동시에 덮어쓰지 않도록 독립된 통을 둔다. 예시에서 윈도마다 두 벌씩 두면(G=2) 두 줄이 생긴다.",
   },
   {
-    label: "묶음마다 bucket 8칸",
+    label: "한 벌에 여덟 통",
     summary: "8 × 2³ = 64칸",
-    note: "부호 있는 digit은 부호를 point 뒤집기로 처리하므로 절댓값 bucket만 둡니다. c=4이면 2^(c−1) = 8칸입니다.",
+    note: "음수면 점을 반대점으로 바꾸므로 절댓값별로 통을 둔다. 폭이 4비트면 2의 세제곱인 여덟 통이다.",
   },
   {
-    label: "칸마다 device point 96B",
+    label: "점 하나에 96바이트",
     summary: `64 × 96B = ${TOTAL_BYTES.toLocaleString("en-US")}B`,
-    note: "(가정) 칸 하나에 device 내부 point 크기 s_P=96B를 넣으면 6,144B입니다. 외부 compressed point 크기를 넣으면 과소계산하며, sort·digit·scratch bytes와 allocation 경계 padding은 이 상한에 따로 더합니다.",
+    note: "GPU 안에서 한 점이 96바이트를 차지한다고 가정하면 총 6,144바이트다. 압축 크기를 넣으면 실제보다 작게 잡힌다. 정렬과 자릿수, 임시 작업 공간, 할당 경계의 여백도 따로 더한다.",
   },
 ] as const;
 
@@ -48,11 +48,11 @@ const CELLS_W = BUCKETS * CELL + (BUCKETS - 1) * CELL_GAP;
 export default function BucketWorkspaceViz() {
   return (
     <SceneShell
-      eyebrow="bucket 저장 공간"
-      title="window × partition × bucket × point bytes를 차례로 곱합니다"
-      description="큰 테두리가 window, 그 안의 줄이 partition, 작은 칸이 bucket point 하나입니다. window 4개, partition 2개, window 폭 c=4, point 96B는 본문 해석의 예시값입니다."
-      note="partition 수 G와 point 크기 s_P는 launch 설정·curve type·compiler layout에서 실측합니다."
-      ariaLabel="window 4개, partition 2개, bucket 8칸, point 96바이트를 곱해 6144바이트를 얻는 과정"
+      eyebrow="통의 저장 공간"
+      title="64개 통에 점을 하나씩 담으면 몇 바이트일까"
+      description="큰 테두리는 윈도, 가로 한 줄은 독립된 통 한 벌이다. 작은 칸에는 점 하나를 담는다. 윈도 네 개, 두 벌의 통, 폭 4비트, 점 하나에 96바이트를 예로 든다."
+      note="윈도마다 통이 몇 벌인지, 점 하나가 몇 바이트인지는 실행 설정과 곡선의 자료형, 컴파일러가 정한 배치에서 확인한다."
+      ariaLabel="윈도 네 개에 두 벌씩 둔 여덟 통에 96바이트짜리 점을 담아 6,144바이트를 얻는 과정"
       scenes={SCENES}
       render={(active) => {
         const parts = active >= 1;
@@ -65,14 +65,14 @@ export default function BucketWorkspaceViz() {
               return (
                 <g key={j}>
                   <rect x={x} y={30} width={BLOCK_W} height={66} rx={8} fill="none" stroke="#64748b" strokeWidth={1} />
-                  <text x={x + BLOCK_W / 2} y={22} textAnchor="middle" fontSize={12} fontWeight={700} fill="#334155">window {j}</text>
+                  <text x={x + BLOCK_W / 2} y={22} textAnchor="middle" fontSize={13} fontWeight={700} fill="#334155">윈도 {j}</text>
                   {parts &&
                     ROW_Y.map((y, g) => (
                       <g key={g}>
                         <rect x={x + 4} y={y} width={BLOCK_W - 8} height={ROW_H} rx={4} fill="none" stroke={g === 0 ? "#2563eb" : "#7c3aed"} strokeWidth={1} strokeDasharray={cells ? undefined : "3 2"} />
                         {!cells && (
-                          <text x={x + BLOCK_W / 2} y={y + 14} textAnchor="middle" fontSize={11} fill={g === 0 ? "#1d4ed8" : "#6d28d9"}>
-                            partition {g}
+                          <text x={x + BLOCK_W / 2} y={y + 14} textAnchor="middle" fontSize={13} fill={g === 0 ? "#1d4ed8" : "#6d28d9"}>
+                            묶음 {g}
                           </text>
                         )}
                         {cells &&
@@ -95,13 +95,13 @@ export default function BucketWorkspaceViz() {
                 </g>
               );
             })}
-            <text x={W / 2} y={118} textAnchor="middle" fontSize={12} fontWeight={700} fill="#334155">
+            <text x={W / 2} y={118} textAnchor="middle" fontSize={13} fontWeight={700} fill="#334155">
               {active === 0
                 ? "묶음 4개"
                 : active === 1
-                  ? "window 4 × partition 2 = 묶음 8개"
+                  ? "윈도 4개 × 2벌 = 8묶음"
                   : active === 2
-                    ? `묶음 8 × bucket 8 = 칸 ${TOTAL_SLOTS}개`
+                    ? `8묶음 × 8칸 = ${TOTAL_SLOTS}칸`
                     : `칸 ${TOTAL_SLOTS} × ${POINT_BYTES}B = ${TOTAL_BYTES.toLocaleString("en-US")}B`}
             </text>
           </svg>

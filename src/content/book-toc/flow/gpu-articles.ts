@@ -596,4 +596,50 @@ export const GPU_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>> = {
       { target: "verification" },
     ],
   },
+  "msm-ntt": {
+    scenes: [
+      { target: "overview" },
+      { target: "workload-contract" },
+      { target: "parallel-frontier" },
+      { target: "residency-budget" },
+      { target: "release-gate" },
+    ],
+  },
+  "filecoin-gpu-proofs": {
+    scenes: [
+      { target: "overview" },
+      { target: "phase-chain" },
+      { target: "parameter-binding" },
+      { target: "accelerator-split" },
+      { target: "release-gate" },
+    ],
+  },
+  "ec-gpu-ops": {
+    scenes: [
+      { target: "overview" },
+      { target: "field-layout" },
+      { target: "fp-montgomery" },
+      { target: "point-ops" },
+      { target: "msm-mapping" },
+      { target: "release-gate" },
+    ],
+  },
+  "msm-gpu-impl": {
+    scenes: [
+      { target: "overview" },
+      { target: "work-plan" },
+      { target: "bucket-ownership" },
+      { target: "reduction" },
+      { target: "release-gate" },
+    ],
+  },
+  "ntt-gpu-impl": {
+    scenes: [
+      { target: "overview" },
+      { target: "stage-tile" },
+      { target: "twiddle-contract" },
+      { target: "permutation-plan" },
+      { target: "release-gate" },
+    ],
+  },
 };

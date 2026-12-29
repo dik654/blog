@@ -28,27 +28,27 @@ type Scene = { label: string; summary: string; note: string; stage: number };
 
 const SCENES: readonly Scene[] = [
   {
-    label: "stage s=0 · h=1",
+    label: "단계 s=0 · h=1",
     summary: "(0,1) (2,3) (4,5) (6,7)",
-    note: "Stage 0에서 pair 간 거리는 h=1입니다. 네 thread가 이웃한 두 원소씩 맡고, 모든 pair가 원소 4개짜리 tile 하나 안에 있습니다. Tile은 한 thread block이 shared memory에 올려 두고 함께 처리하는 원소 묶음입니다.",
+    note: "0단계에서 짝의 거리는 1이다. 스레드 네 개가 이웃한 두 원소씩 맡는다. 한 블록의 스레드가 공유 메모리에 함께 올린 원소 네 개를 타일이라고 하자. 모든 짝이 타일 안에 있다.",
     stage: 0,
   },
   {
-    label: "stage s=1 · h=2",
+    label: "단계 s=1 · h=2",
     summary: "(0,2) (1,3) (4,6) (5,7)",
-    note: "다음 stage는 앞 stage의 output을 읽으므로, 같은 block 안 모든 thread가 stage 0을 끝낼 때까지 block barrier로 기다립니다. 이 stage의 pair도 여전히 tile 안에 있어 global memory를 거치지 않고 shared memory에서 이어서 계산할 수 있습니다. t=3은 (5,7)입니다.",
+    note: "블록 안의 모든 스레드가 0단계를 마칠 때까지 기다린다. 1단계도 두 원소가 같은 타일에 있어 전역 메모리를 거치지 않고 이어서 계산할 수 있다. 3번 스레드는 5번과 7번을 맡는다.",
     stage: 1,
   },
   {
-    label: "stage s=2 · h=4",
-    summary: "(0,4) (1,5) (2,6) (3,7) · tile을 넘음",
-    note: "h=4가 되면 모든 pair가 두 tile에 걸칩니다. 다른 block이 쓴 값을 읽어야 하는데, block barrier는 자기 block 안의 순서만 보장하고 grid 전체 순서를 만들지 못합니다. 그래서 여기에는 kernel boundary나 검증된 global synchronization이 필요합니다.",
+    label: "단계 s=2 · h=4",
+    summary: "(0,4) (1,5) (2,6) (3,7) · 타일 사이",
+    note: "거리가 4가 되면 모든 짝이 두 타일에 걸친다. 다른 블록이 기록한 값을 읽어야 하지만 블록 안에서 기다리면 자기 블록의 순서만 맞는다. 다음 커널로 나누거나 검증된 전역 동기화를 쓴다.",
     stage: 2,
   },
   {
-    label: "묶으면 줄어드는 global pass",
-    summary: "3 pass → 2 pass (가정 모델)",
-    note: "stage마다 global memory에서 N개를 읽고 쓰면 4절의 단순 모델대로 2×8×32×3 = 1,536B입니다. Stage 0·1을 shared memory tile 하나로 묶고 stage 2만 따로 돌리며, kernel마다 N개를 한 번 읽고 쓴다고 단순화하면 2×8×32×2 = 1,024B입니다(가정). 대가로 block barrier, shared capacity와 bank mapping이 새 제약으로 붙습니다.",
+    label: "앞의 두 단계를 합치면",
+    summary: "전역 메모리 왕복 3회 → 2회",
+    note: "단계마다 여덟 원소를 읽고 쓰면 2×8×32×3=1,536바이트다. 0단계와 1단계를 공유 메모리에서 합치고 2단계만 따로 실행한다고 하자. 커널마다 한 번씩 읽고 쓰면 1,024바이트로 준다. 블록 안의 대기 지점과 공유 메모리 용량, 뱅크 배치도 확인해야 한다.",
     stage: 3,
   },
 ];
@@ -71,10 +71,10 @@ function passBytes(passes: number) {
 export default function StageTileViz() {
   return (
     <SceneShell
-      eyebrow="Stage와 tile 경계"
-      title="h가 tile 크기에 이르는 stage에서 block barrier만으로는 순서를 못 지킵니다"
-      description="위에서 아래로 N=8 배열이 stage 0·1·2를 지납니다. Pair 거리 h가 tile 크기(원소 4개)와 같아지는 stage 2부터 pair의 두 원소가 서로 다른 tile에 놓입니다. X자 선 하나가 butterfly 하나, 세로 점선이 tile 경계입니다. Block 하나가 원소 4개를 맡는다는 tile 크기는 설명용 가정입니다."
-      ariaLabel="N=8 radix-2 세 stage의 butterfly pair와 원소 4개 tile 경계, global pass 수"
+      eyebrow="단계와 타일"
+      title="짝의 거리가 4면 다른 블록을 기다려야 한다"
+      description="위에서 아래로 여덟 칸의 배열이 세 단계를 지난다. X자 선 한 쌍이 나비 연산 하나이고 세로 점선은 타일 경계다. 한 블록이 네 칸을 맡는다고 가정했다. 2단계에서 짝의 거리가 4가 되면 두 원소가 서로 다른 타일에 놓인다."
+      ariaLabel="여덟 칸의 배열을 세 단계로 변환할 때 짝을 이루는 칸과 타일의 경계, 전역 메모리 접근 횟수"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
@@ -84,8 +84,8 @@ export default function StageTileViz() {
             <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto block h-auto w-full max-w-[440px]" role="img" aria-label="butterfly network">
               <rect x={x(0) - 22} y={16} width={DX * 3 + 44} height={H - 26} rx={8} fill="none" stroke={GREY} strokeWidth={1} />
               <rect x={x(4) - 22} y={16} width={DX * 3 + 44} height={H - 26} rx={8} fill="none" stroke={GREY} strokeWidth={1} />
-              <text x={x(0) - 16} y={33} fontSize={14} fill={GREY}>block A</text>
-              <text x={x(4) - 16} y={33} fontSize={14} fill={GREY}>block B</text>
+              <text x={x(0) - 16} y={33} fontSize={14} fill={GREY}>블록 A</text>
+              <text x={x(4) - 16} y={33} fontSize={14} fill={GREY}>블록 B</text>
               <line x1={(x(3) + x(4)) / 2} y1={10} x2={(x(3) + x(4)) / 2} y2={H - 4} stroke={GREY} strokeWidth={1} strokeDasharray="4 4" />
 
               {STAGES.map((pairs, s) => {
@@ -137,7 +137,7 @@ export default function StageTileViz() {
                     className={`rounded-lg border bg-background px-3 py-2 ${lit ? (crossing ? "border-[#dc2626]" : "border-[#2563eb]") : "border-border text-muted-foreground"}`}
                   >
                     <span className="font-mono font-bold">s={s}</span>{" "}
-                    {crossing ? "tile 밖 · kernel boundary 또는 global sync" : s === 0 ? "tile 안 · shared memory" : "tile 안 · 앞에 block barrier"}
+                    {crossing ? "타일 사이 · 커널 분리 또는 전역 동기화" : s === 0 ? "타일 안 · 공유 메모리 사용" : "타일 안 · 앞 단계 완료 대기"}
                   </div>
                 );
               })}
@@ -145,8 +145,8 @@ export default function StageTileViz() {
 
             <div className={`space-y-1.5 text-xs transition-opacity duration-300 motion-reduce:transition-none ${fused ? "opacity-100" : "opacity-30"}`}>
               {[
-                { label: "stage마다 global", passes: 3 },
-                { label: "s0·s1 묶음 (가정)", passes: 2 },
+                { label: "각 단계 별도 실행", passes: 3 },
+                { label: "0·1단계 합침", passes: 2 },
               ].map((row) => (
                 <div key={row.label} className="grid grid-cols-[7.5rem_minmax(0,1fr)_4.5rem] items-center gap-2">
                   <span>{row.label}</span>
@@ -158,7 +158,7 @@ export default function StageTileViz() {
                   <span className="text-right font-mono">{passBytes(row.passes).toLocaleString("en-US")}B</span>
                 </div>
               ))}
-              <p className="text-[11px] text-muted-foreground">막대 한 칸 = global memory에서 N개를 한 번 읽고 쓰는 pass(8×32B×2 = 512B).</p>
+              <p className="text-xs text-muted-foreground">한 칸은 여덟 원소를 전역 메모리에서 한 번씩 읽고 쓰는 양이다. 8×32×2=512바이트다.</p>
             </div>
           </div>
         );

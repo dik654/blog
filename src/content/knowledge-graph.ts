@@ -18265,7 +18265,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Proof MSM·NTT workload contract",
     definition:
-      "Curve·field·domain·MSM 항 수·representation·batch·seed·SRS·backend를 고정해 MSM과 NTT의 GPU mapping을 같은 proof workload에서 비교하는 입력 계약입니다.",
+      "같은 증명에서 MSM과 NTT를 GPU에 배치하는 방식을 비교하려면 곡선과 유한체, 영역, 항 수, 표현, 묶음 크기, 초기값, SRS와 장치별 구현을 고정한다.",
     canonicalHref: "/cs/gpu/msm-ntt#workload-contract",
   },
   "msm-ntt-parallel-frontier": {
@@ -18274,7 +18274,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "MSM bucket · NTT stage parallel frontier",
     definition:
-      "MSM의 bucket update·weighted reduction과 NTT의 stage별 disjoint butterfly·stage barrier를 구분해 동시에 실행할 work와 기다려야 할 dependency를 정하는 GPU 경계입니다.",
+      "MSM은 통의 갱신과 가중합, NTT는 겹치지 않는 버터플라이의 짝과 단계 사이의 완료 확인을 따진다. 어느 일을 함께 할 수 있고 무엇을 기다려야 할지 정한다.",
     canonicalHref: "/cs/gpu/msm-ntt#parallel-frontier",
   },
   "proof-acceleration-residency-budget": {
@@ -18283,7 +18283,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Proof acceleration residency budget",
     definition:
-      "Points·scalars·polynomials·twiddles·workspace의 동시 live bytes와 transfer/compute overlap을 계산해 MSM·NTT chunking과 device residency를 결정하는 방법입니다.",
+      "점과 스칼라, 다항식, 회전 인자와 작업 공간이 동시에 차지하는 바이트 수와 전송이 계산과 겹치는 시간을 따진다. 그에 따라 입력을 나누고 장치에 남길 값을 고른다.",
     canonicalHref: "/cs/gpu/msm-ntt#residency-budget",
   },
   "msm-ntt-routing-release-gate": {
@@ -18292,7 +18292,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "MSM·NTT GPU routing release gate",
     definition:
-      "CPU reference의 field·point parity와 edge/domain fixtures를 통과한 뒤 kernel/end-to-end timeline·traffic·stalls·fallback을 비교해 GPU routing을 채택하는 기준입니다.",
+      "CPU와 GPU의 유한체 원소와 점을 대조하고 경계값과 변환 영역을 시험한다. 이어서 커널과 전체 시간, 전송량, 대기와 대체 경로를 비교해 GPU에 맡길지 정한다.",
     canonicalHref: "/cs/gpu/msm-ntt#release-gate",
   },
   "ec-gpu-field-work-item-layout": {
@@ -18301,7 +18301,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "ec-gpu field work-item layout",
     definition:
-      "Pinned ec-gpu CUDA kernel에서 logical work item 하나가 32-bit fixed limbs의 field/point value 전체를 소유하고 compiler register·spill 결과로 물리 배치되는 구현 계약입니다.",
+      "이 판의 ec-gpu CUDA 커널에서는 한 작업이 원소와 점의 32비트 자리를 전부 맡는다. 레지스터 배정과 로컬 메모리 사용은 컴파일 결과로 확인한다.",
     canonicalHref: "/cs/gpu/ec-gpu-ops#field-layout",
   },
   "ec-gpu-cuda-montgomery-carry-schedule": {
@@ -18310,7 +18310,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "ec-gpu CUDA Montgomery carry schedule",
     definition:
-      "32-bit full products를 radix column에 모으고 carry chain과 generated cancellation constant로 word-by-word Montgomery reduction을 수행하는 pinned CUDA lowering입니다.",
+      "32비트 곱의 상하위 값을 자리별로 모아 올림을 잇고 생성한 상수를 사용해 한 자리씩 몽고메리 나머지를 구하는 CUDA 구현이다.",
     canonicalHref: "/cs/gpu/ec-gpu-ops#fp-montgomery",
   },
   "ec-gpu-jacobian-kernel-lowering": {
@@ -18319,7 +18319,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "ec-gpu Jacobian kernel lowering",
     definition:
-      "a=0 short-Weierstrass Jacobian double·mixed/full addition과 infinity·same-point branches를 concrete field operations와 temporaries로 내리는 ec-gpu point-kernel 구현입니다.",
+      "a가 0인 짧은 바이어슈트라스 곡선에서 야코비안 좌표의 두 배, 혼합 및 일반 덧셈, 무한원점과 같은 점의 분기를 유한체 연산과 임시값으로 처리하는 커널이다.",
     canonicalHref: "/cs/gpu/ec-gpu-ops#point-ops",
   },
   "ec-gpu-msm-window-group-kernel-map": {
@@ -18328,7 +18328,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "ec-gpu MSM window · group kernel map",
     definition:
-      "Global work-item ID를 scalar window와 point group으로 풀고 독립 bucket slice에 mixed additions와 summation-by-parts를 수행하는 pinned multiexp kernel mapping입니다.",
+      "작업 번호로 윈도와 점 묶음을 정한다. 각 작업의 통에 아핀 좌표의 점을 더하고 끝에서부터 누적합을 다시 더하는 커널이다.",
     canonicalHref: "/cs/gpu/ec-gpu-ops#msm-mapping",
   },
   "ec-gpu-field-parameter-contract": {
@@ -18589,7 +18589,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "GPU MSM signed-window work plan",
     definition:
-      "고정 scalar encoding과 window 폭에서 signed digits·top partial window·입력 index를 device 작업표로 만들고 bucket 수와 workspace를 implementation revision에 묶는 MSM 실행 계획입니다.",
+      "스칼라 표현과 윈도 폭을 고정하고 부호가 있는 자릿수와 짧은 최상위 윈도, 입력 번호로 GPU 작업을 정한다. 해당 판의 통 개수와 작업 공간을 기록한다.",
     canonicalHref: "/cs/gpu/msm-gpu-impl#work-plan",
   },
   "gpu-msm-bucket-ownership-strategy": {
@@ -18598,7 +18598,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "GPU MSM bucket ownership strategy",
     definition:
-      "같은 digit bucket을 갱신하는 point additions의 충돌을 sort·partition·private buckets 같은 명시적 owner와 merge 단계로 해결하는 GPU MSM 구현 경계입니다.",
+      "정렬하거나 구간과 통을 나누어 같은 통에 점을 더하는 작업의 충돌을 피한다. 담당 작업과 결과를 병합하는 단계를 분명히 정한다.",
     canonicalHref: "/cs/gpu/msm-gpu-impl#bucket-ownership",
   },
   "gpu-msm-bucket-reduction-schedule": {
@@ -18607,7 +18607,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "GPU MSM bucket reduction schedule",
     definition:
-      "Bucket suffix running sums로 digit 가중치를 복원하고 window results를 doubling·addition 순서로 결합하는 device reduction schedule입니다.",
+      "큰 번호부터 쌓은 누적합으로 가중치를 복원한다. 윈도별 결과를 높은 자리부터 두 배 계산과 점 덧셈으로 합친다.",
     canonicalHref: "/cs/gpu/msm-gpu-impl#reduction",
   },
   "gpu-msm-kernel-release-gate": {
@@ -18616,7 +18616,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "GPU MSM kernel release gate",
     definition:
-      "Scalar·point edge parity와 independent reference를 먼저 통과한 뒤 digit/sort/bucket/reduction·transfer·actual traffic·stalls와 end-to-end를 paired 비교하는 MSM 채택 기준입니다.",
+      "스칼라와 점의 경계 입력을 별도 기준 구현과 대조한다. 분해와 정렬, 통과 부분합 처리, 전송량과 대기, 전체 시간을 같은 조건에서 비교한다.",
     canonicalHref: "/cs/gpu/msm-gpu-impl#release-gate",
   },
   "gpu-ntt-stage-tile-schedule": {
@@ -18625,7 +18625,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "GPU NTT stage-tile schedule",
     definition:
-      "NTT butterfly pairs와 stages를 threads·blocks·shared/global passes에 배치하고 tile 내부 barrier와 grid-wide kernel boundary를 구분하는 실행 계획입니다.",
+      "나비 연산을 단계별로 스레드와 블록에 배정한다. 공유 메모리와 전역 메모리의 사용을 나누고 타일 안의 대기와 모든 블록을 기다리는 커널 경계를 구분한다.",
     canonicalHref: "/cs/gpu/ntt-gpu-impl#stage-tile",
   },
   "gpu-ntt-twiddle-artifact-contract": {
@@ -18634,7 +18634,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "GPU NTT twiddle artifact contract",
     definition:
-      "Field·domain root·direction·decimation·stage index와 internal representation을 twiddle table digest에 묶어 다른 NTT path의 table 재사용을 막는 계약입니다.",
+      "회전 인자 표의 요약값과 유한체, 영역의 단위근, 방향, 분할 방식, 단계 번호와 내부 표현을 묶어 다른 경로의 표를 잘못 쓰지 않게 한다.",
     canonicalHref: "/cs/gpu/ntt-gpu-impl#twiddle-contract",
   },
   "gpu-ntt-permutation-buffer-plan": {
@@ -18643,7 +18643,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "GPU NTT permutation · buffer plan",
     definition:
-      "CT/GS decimation의 natural·bit-reversed input/output order와 in-place/out-of-place buffers, permutation pass 위치와 traffic을 명시하는 계획입니다.",
+      "CT와 GS의 입출력이 원래 순서인지 비트를 뒤집은 순서인지 밝힌다. 같은 배열과 새 배열 중 어떤 것을 쓰고 어디서 재배치하는지, 전송량은 얼마인지 기록한다.",
     canonicalHref: "/cs/gpu/ntt-gpu-impl#permutation-plan",
   },
   "gpu-ntt-kernel-release-gate": {
@@ -18652,7 +18652,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "GPU NTT kernel release gate",
     definition:
-      "Naive DFT·round-trip·convolution·wrong-domain fixtures를 통과한 뒤 stage traffic·field butterfly rate·bank/stall·transfer와 end-to-end를 비교하는 NTT 채택 기준입니다.",
+      "DFT와 복원, 합성곱 및 잘못된 영역 검사를 통과한 뒤 단계별 전송량과 초당 나비 연산 수, 뱅크 충돌과 대기, 양방향 전송 및 전체 시간을 비교한다.",
     canonicalHref: "/cs/gpu/ntt-gpu-impl#release-gate",
   },
   "gpu-polynomial-form-domain-artifact": {
@@ -18985,7 +18985,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Filecoin proof phase artifact chain",
     definition:
-      "Seal pre-commit/commit phases의 sector, replica/tree cache, commitments, vanilla/circuit inputs와 proof outputs를 같은 sector job generation으로 잇는 pinned orchestration 경계입니다.",
+      "파일코인의 사전 커밋과 커밋 단계에서 섹터, 복제본과 트리 캐시, 커밋값, 기본 증명과 회로 입력, 최종 증명을 같은 작업 세대로 잇는다.",
     canonicalHref: "/cs/gpu/filecoin-gpu-proofs#phase-chain",
   },
   "filecoin-proof-parameter-artifact-binding": {
@@ -18994,7 +18994,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Filecoin proof parameter · cache binding",
     definition:
-      "Proof type·sector/API profile·parameter manifest·public/private input과 phase cache schema/size/digests를 immutable job generation에 결속하는 계약입니다.",
+      "증명 종류와 섹터 및 호출 규약의 설정, 파라미터 목록, 공개 입력과 비공개 입력, 단계별 캐시의 형식과 크기, 요약값을 한 세대에 묶어 고정한다.",
     canonicalHref: "/cs/gpu/filecoin-gpu-proofs#parameter-binding",
   },
   "bellperson-accelerator-work-split": {
@@ -19003,7 +19003,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Bellperson accelerator work split",
     definition:
-      "Pinned bellperson Groth16 prover에서 FFT·multiexponentiation GPU work와 CPU preparation·locking·fallback·verification 시간을 구분하는 integration 경계입니다.",
+      "해당 판의 벨퍼슨 그로스16 증명 코드에서 GPU가 맡는 FFT와 다중 지수 연산의 시간을 CPU 준비와 잠금, 대체 경로와 검증에 드는 시간과 구별한다.",
     canonicalHref: "/cs/gpu/filecoin-gpu-proofs#accelerator-split",
   },
   "filecoin-proof-deadline-release-gate": {
@@ -19012,7 +19012,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Filecoin proof deadline release gate",
     definition:
-      "Independent proof verification과 cache/failure parity 뒤 queue·I/O·GPU stages·p95·retry/operations reserve의 deadline slack과 rollback을 함께 검사하는 채택 기준입니다.",
+      "별도 검증을 통과하고 캐시 및 실패 처리 결과가 일치해야 한다. 대기와 입출력, GPU 단계의 95백분위수와 재시도 및 운영 여유를 반영해 마감과 복구 가능성을 확인한다.",
     canonicalHref: "/cs/gpu/filecoin-gpu-proofs#release-gate",
   },
   "rust-libp2p-yamux-upgrade-version-boundary": {
@@ -73227,35 +73227,35 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "ec-scalar-multiplication",
     to: "proof-msm-ntt-workload-contract",
     relation: "prerequisite",
-    reason: "MSM의 point-scalar input 의미와 subgroup을 고정합니다.",
+    reason: "MSM에 입력할 점과 스칼라의 의미와 부분군을 고정한다.",
   },
   {
     from: "finite-field-ntt",
     to: "proof-msm-ntt-workload-contract",
     relation: "prerequisite",
     reason:
-      "NTT field·root·domain과 forward/inverse convention을 workload에 고정합니다.",
+      "NTT에 쓰는 유한체와 단위근, 변환 영역, 정변환과 역변환의 규칙을 고정한다.",
   },
   {
     from: "proof-msm-ntt-workload-contract",
     to: "msm-ntt-parallel-frontier",
     relation: "produces",
     reason:
-      "고정 항 수·domain과 representation이 bucket·stage별 work와 dependency를 정합니다.",
+      "정해 둔 항 수와 변환 영역, 표현에 따라 통과 단계별 계산량 및 대기 조건이 달라진다.",
   },
   {
     from: "msm-ntt-parallel-frontier",
     to: "proof-acceleration-residency-budget",
     relation: "constrains",
     reason:
-      "Bucket partial과 stage buffers의 live 범위가 동시에 필요한 device bytes를 정합니다.",
+      "통에 모은 부분합과 단계별 버퍼를 보관하는 기간으로 동시에 필요한 바이트 수를 구한다.",
   },
   {
     from: "proof-acceleration-residency-budget",
     to: "msm-ntt-routing-release-gate",
     relation: "evaluates",
     reason:
-      "Residency·chunk·overlap 후보를 correctness와 measured end-to-end 결과로 검증합니다.",
+      "장치에 남기는 값과 조각 크기, 실행을 겹치는 방식마다 정답과 실제 전체 시간을 확인한다.",
   },
   {
     from: "cuda-measurement-release-gate",
@@ -73269,49 +73269,49 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "ec-gpu-field-work-item-layout",
     relation: "prerequisite",
     reason:
-      "Canonical residue와 fixed endian limbs가 work item의 logical value를 정합니다.",
+      "표준 범위의 나머지와 자리 순서를 정하면 각 작업이 읽을 값이 정해진다.",
   },
   {
     from: "cuda-warp-simt",
     to: "ec-gpu-field-work-item-layout",
     relation: "constrains",
     reason:
-      "논리적인 작업을 워프로 묶어 실행할 때 레지스터 사용과 스필, 분기 비용을 살핀다.",
+      "작업을 워프로 묶을 때는 레지스터 사용량과 레지스터에 담지 못한 값을 메모리에 옮기는 비용, 분기 차이를 살핀다.",
   },
   {
     from: "montgomery-domain-reduction",
     to: "ec-gpu-cuda-montgomery-carry-schedule",
     relation: "extends",
     reason:
-      "일반 Montgomery invariant를 32-bit partial products와 carry-chain instructions로 내립니다.",
+      "몽고메리 연산에서 지켜야 할 관계를 32비트 부분곱과 올림을 전달하는 명령으로 구현한다.",
   },
   {
     from: "ec-gpu-field-work-item-layout",
     to: "ec-gpu-cuda-montgomery-carry-schedule",
     relation: "prerequisite",
     reason:
-      "한 work item의 limb order와 width가 carry columns와 generated constants를 정합니다.",
+      "한 작업에서 쓰는 자리 순서와 비트 폭에 맞춰 올림 순서와 생성할 상수를 정한다.",
   },
   {
     from: "affine-jacobian-equivalence",
     to: "ec-gpu-jacobian-kernel-lowering",
     relation: "extends",
     reason:
-      "Jacobian point equivalence를 ec-gpu의 a=0 add/double formulas와 branches로 구체화합니다.",
+      "야코비안 좌표가 같은 점을 나타내는 조건을 ec-gpu가 a=0일 때 쓰는 덧셈 및 두 배 계산 공식과 분기로 살핀다.",
   },
   {
     from: "ec-gpu-cuda-montgomery-carry-schedule",
     to: "ec-gpu-jacobian-kernel-lowering",
     relation: "prerequisite",
     reason:
-      "Point kernel의 모든 coordinates와 temporaries가 정확한 field operations를 사용합니다.",
+      "점을 계산하는 데 쓰는 모든 좌표와 임시값에 정확한 유한체 연산을 적용한다.",
   },
   {
     from: "ec-gpu-jacobian-kernel-lowering",
     to: "ec-gpu-msm-window-group-kernel-map",
     relation: "prerequisite",
     reason:
-      "Bucket accumulation과 summation이 mixed/full point additions를 소비합니다.",
+      "통에 점을 모을 때와 누적합을 구할 때 서로 다른 표현과 같은 표현의 점을 더한다.",
   },
   {
     from: "cuda-global-coalescing",
@@ -73570,14 +73570,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "gpu-msm-window-digit-work-plan",
     relation: "prerequisite",
     reason:
-      "Scalar-point 합의 수학 의미와 subgroup을 고정한 뒤 signed-window device 작업으로 내립니다.",
+      "스칼라와 점을 곱해 더하는 의미와 부분군을 고정하고 부호가 있는 자릿수를 윈도별로 처리한다.",
   },
   {
     from: "gpu-msm-window-digit-work-plan",
     to: "gpu-msm-bucket-ownership-strategy",
     relation: "produces",
     reason:
-      "Digit과 input index 작업표가 같은 bucket을 갱신할 points와 충돌 범위를 정합니다.",
+      "자릿수와 입력 번호를 보면 어떤 점들이 같은 통에 들어가고 어느 작업끼리 충돌할 수 있는지 알 수 있다.",
   },
   {
     from: "cuda-global-coalescing",
@@ -73591,14 +73591,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "gpu-msm-bucket-reduction-schedule",
     relation: "prerequisite",
     reason:
-      "충돌 없이 완성된 bucket points만 suffix running-sum reduction에 넘길 수 있습니다.",
+      "같은 통을 동시에 덮어쓰지 않고 합을 완성한 뒤에 끝에서부터 누적합을 구한다.",
   },
   {
     from: "gpu-msm-bucket-reduction-schedule",
     to: "gpu-msm-kernel-release-gate",
     relation: "evaluates",
     reason:
-      "Window 결과와 최종 point parity를 확인한 구현만 성능 후보가 됩니다.",
+      "윈도별 결과와 최종 점이 기준값과 같은 구현만 성능을 비교한다.",
   },
   {
     from: "cuda-kernel-timing-protocol",
@@ -73612,21 +73612,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "gpu-ntt-stage-tile-schedule",
     relation: "extends",
     reason:
-      "Finite-field butterfly 수식을 threads·stages·shared/global tiles에 구체적으로 배치합니다.",
+      "유한체의 나비 연산을 단계별로 스레드에 배정하고 공유 메모리와 전역 메모리에 배치한다.",
   },
   {
     from: "gpu-ntt-stage-tile-schedule",
     to: "gpu-ntt-twiddle-artifact-contract",
     relation: "constrains",
     reason:
-      "Stage·decimation·offset mapping이 필요한 twiddle exponent와 table layout을 정합니다.",
+      "단계와 분할 방식, 묶음 안의 위치에 따라 회전 인자의 지수와 표의 배치를 정한다.",
   },
   {
     from: "gpu-ntt-twiddle-artifact-contract",
     to: "gpu-ntt-permutation-buffer-plan",
     relation: "prerequisite",
     reason:
-      "Direction과 CT/GS path가 고정돼야 input/output order와 permutation 위치를 정할 수 있습니다.",
+      "방향과 CT 또는 GS를 정한 뒤 입출력 순서와 재배치 위치를 정한다.",
   },
   {
     from: "cuda-shared-scratchpad",
@@ -73640,7 +73640,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "gpu-ntt-kernel-release-gate",
     relation: "evaluates",
     reason:
-      "Output order·round-trip·traffic을 보존한 buffer plan만 성능 비교에 들어갑니다.",
+      "출력 순서와 원본 복원, 전송량 조건을 만족하는 배열 배치만 성능을 비교한다.",
   },
   {
     from: "polynomial-coefficient-evaluation-form",
@@ -73710,7 +73710,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "gpu-kzg-commit-msm-binding",
     relation: "prerequisite",
     reason:
-      "Reference parity를 통과한 MSM backend만 commitment/proof jobs에 사용합니다.",
+      "다중 스칼라 곱셈이 기준값과 일치하는 구현만 커밋값과 증명을 만드는 데 쓴다.",
   },
   {
     from: "kzg-quotient-opening-equation",
@@ -74395,35 +74395,35 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "filecoin-proof-phase-artifact-chain",
     relation: "extends",
     reason:
-      "Generic proof dependency를 Filecoin seal phase/cache/public commitment outputs에 구체화합니다.",
+      "일반적인 증명 단계의 의존 관계를 파일코인 실링과 캐시, 공개 커밋값에 적용한다.",
   },
   {
     from: "filecoin-proof-phase-artifact-chain",
     to: "filecoin-proof-parameter-artifact-binding",
     relation: "constrains",
     reason:
-      "각 phase input/output가 같은 proof profile·sector generation·cache manifest에 속해야 합니다.",
+      "각 단계의 입력과 출력은 증명 설정과 섹터 작업의 세대, 캐시 목록이 모두 일치해야 한다.",
   },
   {
     from: "proof-msm-ntt-workload-contract",
     to: "bellperson-accelerator-work-split",
     relation: "extends",
     reason:
-      "Generic FFT/MSM proof workload를 pinned bellperson CPU/GPU orchestration 경계에 연결합니다.",
+      "증명에 쓰는 일반적인 FFT와 MSM을 지정한 판의 벨퍼슨이 CPU와 GPU에 작업을 나누는 방식과 연결한다.",
   },
   {
     from: "filecoin-proof-parameter-artifact-binding",
     to: "filecoin-proof-deadline-release-gate",
     relation: "evaluates",
     reason:
-      "Wrong/stale/truncated parameter와 cache generation을 deadline 측정 전에 fail closed합니다.",
+      "파라미터나 캐시가 다르거나 오래되거나 잘렸다면 마감 시간을 재기 전에 처리를 중단한다.",
   },
   {
     from: "bellperson-accelerator-work-split",
     to: "filecoin-proof-deadline-release-gate",
     relation: "evaluates",
     reason:
-      "GPU stage뿐 아니라 CPU/I/O/fallback/verify 시간을 p95와 retry slack에 포함합니다.",
+      "CPU와 입출력, 대체 경로, 검증에 걸리는 시간도 GPU 시간과 함께 95백분위수와 재시도 여유 계산에 넣는다.",
   },
   {
     from: "libp2p-connection-upgrade-pipeline",
@@ -75095,7 +75095,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "bellperson-feature-selected-prover-dispatch",
     relation: "extends",
     reason:
-      "Generic Bellperson accelerator split을 native GPU helper와 SupraSeal feature paths로 구체화합니다.",
+      "벨퍼슨이 가속기에 맡기는 일을 기본 GPU 보조 함수와 수프라실 기능을 켠 경로로 나누어 살핀다.",
   },
   {
     from: "bellperson-circuit-assignment-density-artifact",
@@ -75883,14 +75883,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "rust-fil-proofs-phase-output-envelope",
     relation: "extends",
     reason:
-      "Generic Filecoin phase chain을 pinned rust-fil-proofs API output envelope로 구체화합니다.",
+      "파일코인의 실링 단계를 지정한 판의 rust-fil-proofs 함수가 돌려주는 구조체와 연결한다.",
   },
   {
     from: "filecoin-proof-parameter-artifact-binding",
     to: "rust-fil-proofs-verifier-proof-byte-router",
     relation: "constrains",
     reason:
-      "Verifier는 proof bytes와 정확히 같은 parameter·VK·profile generation만 승인해야 합니다.",
+      "검증기는 증명 바이트와 파라미터, 검증 키, 증명 설정의 세대가 정확히 맞을 때만 승인한다.",
   },
   {
     from: "rust-fil-proofs-phase-output-envelope",
@@ -75911,7 +75911,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "rust-fil-proofs-stack-release-gate",
     relation: "extends",
     reason:
-      "Deadline과 rollback 정본을 multi-claim API·phase·verification stack 전체의 채택 기준으로 확장합니다.",
+      "여러 주장을 다루는 호출 규약과 단계별 실행, 검증 전체에 마감과 이전 판 복구 조건을 적용한다.",
   },
   {
     from: "porep-replica-specific-encoding",
@@ -75925,7 +75925,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "rust-fil-proofs-pc1-replica-label-artifact",
     relation: "extends",
     reason:
-      "Generic seal phase receipt를 PC1의 CommD·ReplicaID·label-store artifact로 구체화합니다.",
+      "실링 단계의 처리 기록에서 PC1의 CommD와 복제본 식별자, 레이블 저장소의 결과물을 찾는다.",
   },
   {
     from: "rust-fil-proofs-pc1-replica-label-artifact",
@@ -75953,7 +75953,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "rust-fil-proofs-commit-phase-proof-receipt",
     relation: "constrains",
     reason:
-      "Commit proof와 optional aggregation은 exact parameter·VK·ordered public-input profile에 결속되어야 합니다.",
+      "커밋 증명과 선택적으로 묶은 증명은 파라미터, 검증 키, 순서가 정해진 공개 입력 설정이 정확히 맞아야 한다.",
   },
   {
     from: "rust-fil-proofs-commit-phase-proof-receipt",
@@ -76009,7 +76009,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "filecoin-post-release-gate",
     relation: "extends",
     reason:
-      "Generic proof deadline gate를 Window·Winning 각각의 statement와 Lotus chain-state 조건으로 구체화합니다.",
+      "시간 제한이 있는 증명의 채택 조건을 윈도와 위닝 시공간 증명이 확인할 내용과 로터스의 체인 상태에 각각 적용한다.",
   },
   {
     from: "storage-proof-claim-decomposition",

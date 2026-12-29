@@ -27,24 +27,24 @@ const BUCKETS = [1, 2, 3] as const;
 
 const SCENES = [
   {
-    label: "scalar 하나는 8 bit",
+    label: "스칼라 하나를 8비트로 쓴다",
     summary: "s₀ = 179 = 10110011₂",
-    note: "b=8이면 scalar는 0과 1이 여덟 칸입니다. 179는 이 그림을 위해 고른 값(가정)이고, 실제 scalar는 훨씬 깁니다.",
+    note: "8비트면 0과 1을 쓰는 칸이 여덟 개다. 179는 그림에 맞춰 고른 예다. 실제로 쓰는 스칼라는 훨씬 길다.",
   },
   {
-    label: "w=2 bit씩 자르기",
-    summary: "J = ⌈8/2⌉ = 4 windows",
-    note: "두 칸씩 묶으면 window가 네 개 생기고, 각 window의 두 bit가 digit 하나(0~3)가 됩니다. 179는 왼쪽부터 2, 3, 0, 3입니다.",
+    label: "두 비트씩 나눈다",
+    summary: "J = ⌈8/2⌉ = 4개",
+    note: "두 칸씩 묶으면 윈도 네 개가 생긴다. 한 자리의 값은 0부터 3까지다. 179를 나누면 왼쪽부터 2, 3, 0, 3이다.",
   },
   {
     label: "자리값을 곱해 되돌리기",
     summary: `3·1 + 0·4 + 3·16 + 2·64 = ${RECON}`,
-    note: "window j의 자리값은 2^(jw)이므로 w=2에서 1, 4, 16, 64입니다. digit에 자리값을 곱해 더하면 원래 scalar가 그대로 돌아옵니다.",
+    note: "j번째 윈도의 가중치는 2의 jw제곱이다. 두 비트씩 자르면 오른쪽부터 1, 4, 16, 64다. 각 자릿값에 가중치를 곱해 더하면 179가 된다.",
   },
   {
-    label: "같은 digit은 같은 bucket",
-    summary: "window 0 · B3 = P0 + P3",
-    note: "한 window 안에서 digit이 같은 point끼리 한 bucket에 더합니다. digit 0은 더할 것이 없으므로 w=2에서 필요한 nonzero bucket은 1, 2, 3 세 개입니다. P1~P3의 digit은 가정입니다.",
+    label: "같은 자릿값끼리 모은다",
+    summary: "첫 자리 · B3 = P0 + P3",
+    note: "같은 자리에서 읽은 값이 같은 점은 한 통에 넣는다. 0은 더할 필요가 없으므로 통은 1번부터 3번까지 세 개면 된다. P1, P2, P3에 곱할 수의 자릿값은 예시다.",
   },
 ] as const;
 
@@ -75,7 +75,7 @@ function DigitRow({ withPlace }: { withPlace: boolean }) {
     <div className="grid grid-cols-4 gap-3 text-center">
       {WINDOWS.map((w) => (
         <div key={w.j} className="min-w-0">
-          <p className="text-[11px] text-muted-foreground">window {w.j}</p>
+          <p className="text-xs text-muted-foreground">윈도 {w.j}</p>
           <p className="font-mono text-base font-bold text-[#2563eb]">
             d = {w.digit}
           </p>
@@ -94,8 +94,8 @@ function BucketPanel() {
   return (
     <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
       <div className="space-y-1">
-        <p className="text-[11px] text-muted-foreground">
-          window 0에서 읽은 digit (P0 = 위 179)
+        <p className="text-xs text-muted-foreground">
+          첫 자리에서 읽은 값(P0에 곱할 수는 179)
         </p>
         <div className="grid grid-cols-2 gap-1">
           {POINTS.map((p) => (
@@ -118,7 +118,7 @@ function BucketPanel() {
         </div>
       </div>
       <div className="space-y-1">
-        <p className="text-[11px] text-muted-foreground">bucket (digit 1~3)</p>
+        <p className="text-xs text-muted-foreground">통 번호 1~3</p>
         {BUCKETS.map((b) => {
           const members = POINTS.filter((p) => p.digit === b).map(
             (p) => p.name,
@@ -135,8 +135,8 @@ function BucketPanel() {
             </div>
           );
         })}
-        <p className="pt-1 text-[11px] text-muted-foreground">
-          P2는 digit 0 → 어느 bucket에도 넣지 않음
+        <p className="pt-1 text-xs text-muted-foreground">
+          P2는 값이 0이라 넣지 않는다.
         </p>
       </div>
     </div>
@@ -146,10 +146,10 @@ function BucketPanel() {
 export default function MsmWindowDigitsViz() {
   return (
     <SceneShell
-      eyebrow="window 분해"
-      title="scalar 하나를 2-bit window 네 칸으로 자릅니다"
-      description="b=8, w=2인 본문 예시를 한 scalar로 따라갑니다. 칸 하나가 bit 하나이고, 파란 테두리 하나가 window 하나입니다."
-      ariaLabel="8비트 scalar 179를 2비트 window 네 개로 나누고 digit별 bucket에 모으는 과정"
+      eyebrow="윈도 분할"
+      title="스칼라 179를 두 비트씩 네 조각으로 나눈다"
+      description="8비트를 2비트씩 자르는 예다. 한 칸은 한 비트, 파란 테두리 하나는 윈도 하나다."
+      ariaLabel="8비트로 쓴 179를 두 비트씩 네 조각으로 나누고 같은 자릿값을 가진 점을 모으는 순서"
       scenes={SCENES}
       render={(active) => (
         <StableSceneStack

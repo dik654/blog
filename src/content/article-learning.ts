@@ -142256,80 +142256,80 @@ export const ARTICLE_LEARNING: Readonly<
   "gpu/msm-ntt": {
     entryLevel: true,
     entryNote:
-      "곡선·유한체·GPU를 안다고 가정하지 않습니다. 같은 proof 안의 두 큰 계산이 무엇을 입력받고 어디서 기다리는지부터 시작합니다.",
+      "곡선과 유한체, GPU에 익숙하지 않아도 같은 증명 요청 속의 두 계산이 무엇을 받고 어디서 기다리는지부터 살펴볼 수 있다.",
     coreIdea:
-      "MSM과 NTT는 모두 병렬화할 수 있지만 MSM은 bucket ownership·reduction, NTT는 stage barrier가 경계이므로 고정 proof workload의 correctness·residency·critical path에서 routing을 결정합니다.",
+      "MSM과 NTT는 모두 병렬로 실행할 수 있다. MSM은 통을 맡는 작업을 정하고 결과를 합칠 때, NTT는 다음 단계가 앞의 출력을 읽을 때 차례를 맞춘다. 같은 증명 입력에서 정답과 메모리 사용량, 전체 시간을 결정하는 작업 순서를 확인해 실행 장치를 고른다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "proof-msm-ntt-workload-contract",
-        role: "Curve·field·domain·representation·batch·source revision을 고정합니다.",
+        role: "곡선과 유한체, 변환 영역, 표현 방식, 묶음 크기와 코드 판본을 고정한다.",
       },
       {
         id: "msm-ntt-parallel-frontier",
-        role: "MSM bucket과 NTT stage의 서로 다른 dependency를 구분합니다.",
+        role: "MSM은 같은 통을 갱신할 때, NTT는 앞 단계의 값을 읽을 때 순서를 맞춘다.",
       },
       {
         id: "proof-acceleration-residency-budget",
-        role: "Live points·scalars·polynomials·workspace와 overlap을 계산합니다.",
+        role: "점과 스칼라, 다항식, 임시 공간이 동시에 차지하는 크기와 작업이 겹치는 시간을 구한다.",
       },
       {
         id: "msm-ntt-routing-release-gate",
-        role: "Reference parity 뒤 measured routing과 fallback을 채택합니다.",
+        role: "기준값과 비교한 뒤 실제 시간을 재서 실행할 장치와 실패했을 때 쓸 경로를 정한다.",
       },
     ],
     conceptExplanations: [
       {
         id: "proof-msm-ntt-workload-contract",
         sectionId: "workload-contract",
-        intuition: "배송 속도를 재기 전에 같은 화물과 경로를 고정합니다.",
+        intuition: "배송 시간을 비교하기 전에 같은 화물을 같은 길로 보내는지 확인한다.",
         workedExample:
-          "b=8,w=2인 4항 MSM과 N=8 field NTT의 curve·domain·layout·seed를 receipt로 묶습니다.",
+          "8비트를 2비트씩 나누는 네 항의 MSM과 길이 8의 유한체 NTT에서 곡선, 영역, 배열 배치와 초기값을 기록한다.",
         boundary:
-          "'한 proof'나 배열 길이만 같아서는 같은 computation이 아닙니다.",
+          "같은 증명 하나를 처리하거나 배열 길이가 같아도 계산 조건은 다를 수 있다.",
         counterexample:
-          "Forward NTT와 inverse NTT를 같은 길이라는 이유로 비교하면 의미가 다릅니다.",
+          "배열 길이가 같아도 NTT 정변환과 역변환은 서로 다른 계산이다.",
       },
       {
         id: "msm-ntt-parallel-frontier",
         sectionId: "parallel-frontier",
         intuition:
-          "MSM은 같은 바구니에 모이고 NTT는 한 줄 계산을 마친 뒤 다음 줄로 갑니다.",
+          "MSM은 같은 통에 모으고 NTT는 한 줄을 계산한 뒤 다음 줄로 간다.",
         workedExample:
-          "b=8,w=2 MSM은 4 windows, radix-2 NTT는 log2 N stages와 stage barriers를 가집니다.",
+          "8비트를 2비트씩 읽으면 윈도 네 개가 나온다. 두 개씩 짝짓는 길이 N의 NTT에는 log₂N단계가 있고 단계 사이에 완료를 확인한다.",
         boundary:
-          "Point pair 또는 butterfly 한 개의 독립성을 전체 algorithm의 완전 독립으로 확대하지 않습니다.",
+          "점의 한 항이나 버터플라이 하나를 따로 계산해도 모든 단계가 독립이라는 뜻은 아니다.",
         counterexample:
-          "NTT 다음 stage가 이전 output event 전에 같은 buffer를 읽으면 race가 납니다.",
+          "NTT에서 앞 단계의 출력이 준비되기 전에 같은 버퍼를 읽으면 실행 순서에 따라 값이 달라질 수 있다.",
       },
       {
         id: "proof-acceleration-residency-budget",
         sectionId: "residency-budget",
         intuition:
-          "창고 전체 물품이 아니라 같은 순간 선반에 올라온 물품의 합을 셉니다.",
+          "선반에 필요한 자리는 같은 순간에 올려 두는 물건의 크기를 더해 구한다.",
         workedExample:
-          "H2D 4ms와 kernel 7ms가 실제 overlap되고 barrier 1ms이면 chunk critical path는 약 8ms입니다.",
+          "전송 4ms가 계산 7ms에 완전히 겹치고 동기화 1ms가 더 들면 한 조각에 약 8ms가 걸린다.",
         boundary:
-          "Copy engine·stream dependency가 겹침을 허용할 때만 max 근사를 씁니다.",
+          "복사 장치와 스트림의 실행 순서가 전송과 계산의 겹침을 허용할 때만 긴 쪽을 쓰는 근사가 맞는다.",
         counterexample:
-          "같은 engine에서 직렬인 4ms와 7ms를 7ms라 부르면 4ms를 숨깁니다.",
+          "같은 장치에서 4ms와 7ms를 차례로 썼다면 합은 11ms다. 7ms로 세면 4ms가 빠진다.",
       },
       {
         id: "msm-ntt-routing-release-gate",
         sectionId: "release-gate",
-        intuition: "정답이 같은 후보만 이동·계산 계기판을 비교합니다.",
+        intuition: "같은 답을 내는 구현끼리 전송과 계산에 걸린 시간을 비교한다.",
         workedExample:
-          "Zero scalar·identity·repeated bucket·NTT impulse/round trip 뒤 kernel/end-to-end median·p95를 기록합니다.",
+          "스칼라 0과 항등원, 같은 통을 쓰는 경우, NTT의 한 곳만 1인 입력과 왕복 변환을 확인한다. 그다음 커널과 전체 시간의 중앙값과 95백분위수를 기록한다.",
         boundary:
-          "Occupancy나 kernel-only speedup 하나는 proof latency 우위가 아닙니다.",
+          "점유율이 높거나 커널이 빨라도 증명 전체가 빠르다고 결론 내릴 수 없다.",
         counterexample:
-          "Unsupported root에서 틀린 NTT가 빠르면 즉시 탈락합니다.",
+          "지원하지 않는 단위근을 잘못 처리한 NTT는 아무리 빨라도 제외한다.",
       },
     ],
     conceptStages: [
       {
-        label: "00 수학 정본",
-        relation: "MSM과 NTT의 계산 의미를 재사용합니다.",
+        label: "00 수학적 의미",
+        relation: "MSM과 NTT가 각각 어떤 결과를 돌려주는지 확인한다.",
         concepts: [
           "ec-scalar-multiplication",
           "finite-field-ntt",
@@ -142337,37 +142337,37 @@ export const ARTICLE_LEARNING: Readonly<
         ],
       },
       {
-        label: "01 workload",
-        relation: "같은 proof input을 고정합니다.",
+        label: "01 비교할 입력",
+        relation: "모든 구현에 같은 증명 입력을 사용한다.",
         concepts: ["proof-msm-ntt-workload-contract"],
       },
       {
-        label: "02 dependency",
-        relation: "Bucket·stage 병렬 경계를 찾습니다.",
+        label: "02 기다리는 지점",
+        relation: "통을 갱신할 때와 단계가 바뀔 때 무엇을 기다리는지 찾는다.",
         concepts: ["msm-ntt-parallel-frontier"],
       },
       {
-        label: "03 residency",
-        relation: "Live bytes와 transfer overlap을 계산합니다.",
+        label: "03 메모리와 전송",
+        relation: "동시에 쓰는 메모리와 전송이 겹치는 시간을 구한다.",
         concepts: ["proof-acceleration-residency-budget"],
       },
       {
-        label: "04 release",
-        relation: "Parity와 measured end-to-end로 routing을 채택합니다.",
+        label: "04 실행 장치 결정",
+        relation: "정답과 실제 전체 소요 시간을 확인해 실행 경로를 고른다.",
         concepts: ["msm-ntt-routing-release-gate"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "MSM과 NTT의 input·output·핵심 dependency를 각각 설명하세요.",
+        question: "MSM과 NTT는 각각 무엇을 받고 돌려줄까? 어디서 다른 작업을 기다릴까?",
         answerChecklist: [
-          "points/scalars",
-          "group point",
-          "field coefficients",
-          "evaluations",
-          "bucket/reduction",
-          "stage barrier",
+          "MSM은 곡선 위의 점과 스칼라를 입력받는다.",
+          "모든 항을 합한 점 하나를 얻는다.",
+          "정방향 NTT는 유한체의 다항식 계수를 입력받는다.",
+          "정해 둔 위치에서의 함숫값을 배열로 돌려준다.",
+          "MSM은 같은 통을 갱신하고 합칠 때 차례를 맞춘다.",
+          "NTT는 앞 단계의 결과가 준비돼야 다음 단계가 시작된다.",
         ],
         requiredConcepts: [
           "proof-msm-ntt-workload-contract",
@@ -142378,13 +142378,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "b=8,w=2인 scalar의 window 수와 window별 최대 nonzero bucket 수를 계산하세요.",
+          "스칼라 8비트를 2비트씩 읽으면 윈도 수와 자리마다 0을 제외한 통의 최대 개수는 얼마일까?",
         answerChecklist: [
-          "J=4",
-          "digits",
-          "2^w-1=3",
-          "bucket memory",
-          "no fixed optimum",
+          "8을 2로 나누면 윈도 수 J는 4다.",
+          "각 자리에서 0부터 3까지 읽는다.",
+          "0을 제외한 통은 2의 2제곱에서 1을 뺀 3개다.",
+          "한 번에 읽는 비트 수를 늘리면 통에 필요한 메모리가 늘어난다.",
+          "입력에 따라 알맞은 너비가 다르다.",
         ],
         requiredConcepts: ["msm-ntt-parallel-frontier"],
         sectionId: "workload-contract",
@@ -142392,13 +142392,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Butterfly u=3,v=2,twiddle=4를 modulus 17에서 계산하고 다음 stage가 기다려야 하는 이유를 쓰세요.",
+          "법이 17이고 u가 3, v가 2, 회전 인자가 4인 버터플라이의 두 출력은 얼마일까? 다음 단계가 기다리는 이유는 뭘까?",
         answerChecklist: [
-          "u'=11",
-          "v'=-5=12",
-          "field mod",
-          "outputs reused",
-          "stage completion",
+          "합은 3+4×2로 11이다.",
+          "차는 3−4×2로 −5다. 법이 17이면 12가 된다.",
+          "두 값은 법 17에 맞게 유한체에서 계산한다.",
+          "다음 단계에서 이번 출력을 다시 쓴다.",
+          "쓰기를 마치기 전에 읽지 않도록 완료를 확인한다.",
         ],
         requiredConcepts: ["ntt-butterfly", "msm-ntt-parallel-frontier"],
         sectionId: "parallel-frontier",
@@ -142406,13 +142406,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "MSM의 point 독립성이 bucket conflict와 final reduction을 제거하지 않는 이유를 설명하세요.",
+          "MSM이 점마다 일을 나눠도 같은 통에 쓰는 충돌과 마지막 합산이 남는 이유는 뭘까?",
         answerChecklist: [
-          "same digit",
-          "same bucket",
-          "ownership/merge",
-          "running sum",
-          "window combination",
+          "서로 다른 점에도 같은 자릿값이 있을 수 있다.",
+          "그 점들은 같은 통에 모인다.",
+          "통을 맡은 작업을 정하거나 따로 모은 뒤 합친다.",
+          "번호가 큰 통부터 누적합을 다시 합산한다.",
+          "윈도별 결과도 자리의 가중치에 맞춰 합친다.",
         ],
         requiredConcepts: ["msm-ntt-parallel-frontier"],
         sectionId: "parallel-frontier",
@@ -142420,13 +142420,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "H2D 4ms·kernel 7ms·barrier 1ms가 완전 overlap/직렬일 때 시간을 각각 계산하세요.",
+          "전송 4ms와 계산 7ms 뒤에 동기화 1ms가 든다. 전송과 계산을 완전히 겹칠 때와 차례로 할 때 각각 얼마나 걸릴까?",
         answerChecklist: [
-          "8ms overlap",
-          "12ms serial",
-          "copy engine",
-          "dependency",
-          "trace",
+          "완전히 겹치면 7+1=8ms다.",
+          "차례로 처리하면 4+7+1=12ms다.",
+          "복사 장치와 커널이 동시에 일할 수 있는지 확인한다.",
+          "작업이 서로의 완료를 기다리는 구간은 겹칠 수 없다.",
+          "실행 기록에서 실제로 겹친 시간을 확인한다.",
         ],
         requiredConcepts: ["proof-acceleration-residency-budget"],
         sectionId: "residency-budget",
@@ -142434,14 +142434,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "MSM·NTT release 전에 필요한 correctness fixture와 측정 항목을 구분하세요.",
+          "MSM과 NTT의 새 구현을 쓰기 전에 어떤 입력으로 결과를 확인하고 어떤 시간을 재야 할까?",
         answerChecklist: [
-          "CPU reference",
-          "zero/identity",
-          "unsupported domain",
-          "warmup/events",
-          "H2D/D2H",
-          "median/p95",
+          "CPU로 구한 결과를 기준으로 삼는다.",
+          "스칼라 0과 항등원, 같은 통에 들어가는 점을 확인한다.",
+          "NTT는 한 곳에만 1을 둔 입력과 왕복 변환, 지원하지 않는 영역을 확인한다.",
+          "먼저 준비 실행을 하고 같은 스트림의 이벤트로 시간을 잰다.",
+          "호스트와 GPU 사이의 양방향 전송 시간을 더한다.",
+          "중앙값과 95백분위수를 기록한다.",
         ],
         requiredConcepts: ["msm-ntt-routing-release-gate"],
         sectionId: "release-gate",
@@ -142449,15 +142449,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "같은 proof에서 MSM과 NTT를 CPU/GPU/hybrid로 route하는 paired benchmark를 설계하세요.",
+          "같은 증명에서 MSM과 NTT를 CPU와 GPU에 각각 맡기거나 나눠 맡길 때 어떤 조건을 맞춰서 비교해야 할까?",
         answerChecklist: [
-          "curve/field/domain",
-          "same seed/SRS",
-          "representation",
-          "CPU parity",
-          "kernel/end-to-end",
-          "traffic/stalls",
-          "fallback",
+          "곡선과 유한체, 변환 영역을 맞춘다.",
+          "같은 초기값과 SRS를 쓴다.",
+          "점과 유한체 원소의 표현을 맞춘다.",
+          "CPU 기준값과 결과를 대조한다.",
+          "각 경로에서 커널과 전체 실행 시간을 구분해 잰다.",
+          "전송량과 대기 시간을 기록한다.",
+          "지원되지 않을 때 CPU로 넘기는 경로도 확인한다.",
         ],
         requiredConcepts: [
           "proof-msm-ntt-workload-contract",
@@ -142468,14 +142468,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "MSM atomic buckets, private buckets+merge, segmented reduction 후보의 충돌·workspace·passes를 비교하세요.",
+          "MSM에서 통을 원자 연산으로 갱신하거나 개별 통을 합치거나 정렬 뒤 구간별로 모으면 충돌과 작업 공간, 읽고 쓰는 횟수가 어떻게 달라질까?",
         answerChecklist: [
-          "same bucket contention",
-          "private memory",
-          "merge",
-          "sort/extra passes",
-          "size-dependent choice",
-          "measure",
+          "여러 작업이 같은 통을 원자 연산으로 갱신하면 경합할 수 있다.",
+          "개별 통을 두면 메모리를 더 쓴다.",
+          "개별 통은 나중에 합쳐야 한다.",
+          "구간별로 합치려면 정렬과 추가 읽기 및 쓰기가 든다.",
+          "입력 크기별로 적합한 방식을 고른다.",
+          "같은 입력으로 결과와 시간을 직접 확인한다.",
         ],
         requiredConcepts: ["msm-ntt-parallel-frontier"],
         sectionId: "parallel-frontier",
@@ -142483,14 +142483,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "VRAM을 넘는 workload의 chunk plan을 immutable residency·extra traffic·final reduction까지 설계하세요.",
+          "GPU 메모리가 모자랄 때 무엇을 장치에 남기고 입력을 어떻게 나눌까? 추가 전송과 마지막 합산은 어떻게 셀까?",
         answerChecklist: [
-          "live bytes",
-          "resident bases/twiddles",
-          "double buffers",
-          "nonoverlap",
-          "merge/reduction",
-          "OOM fallback",
+          "같은 시점에 필요한 바이트 수를 구한다.",
+          "변하지 않는 밑점과 회전 인자를 가능한 한 장치에 남긴다.",
+          "현재 조각과 다음 조각을 함께 담을 두 버퍼도 센다.",
+          "전송을 겹치지 못하는 시간과 추가 전송량을 구한다.",
+          "마지막에 부분 결과를 모으고 합치는 비용까지 센다.",
+          "메모리가 부족하면 검증한 CPU 경로로 넘긴다.",
         ],
         requiredConcepts: ["proof-acceleration-residency-budget"],
         sectionId: "residency-budget",
@@ -142498,14 +142498,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Kernel-only 2배인데 proof end-to-end가 같은 반례를 만들고 다음 실험을 제안하세요.",
+          "커널은 두 배 빨라도 전체 증명 시간이 같을 수 있는 예는 뭘까? 무엇을 바꿔 다시 측정하면 좋을까?",
         answerChecklist: [
-          "transfer dominates",
-          "conversion/normalization",
-          "sync",
-          "residency",
-          "batch",
-          "timeline counters",
+          "밑점을 매번 보내는 비용이 크면 커널이 두 배 빨라도 전체 시간은 같을 수 있다.",
+          "표현 변환과 정규화 시간을 잰다.",
+          "동기화에 걸린 시간도 분리한다.",
+          "반복 입력을 장치에 남기는 경우를 시험한다.",
+          "입력을 여러 개로 묶어 보내는 경우와 비교한다.",
+          "실행 기록에서 전송량과 대기 지표를 대조한다.",
         ],
         requiredConcepts: ["msm-ntt-routing-release-gate"],
         sectionId: "release-gate",
@@ -142513,35 +142513,35 @@ export const ARTICLE_LEARNING: Readonly<
     ],
     papers: [
       {
-        title: "ICICLE v3.9.0 source tree",
-        href: "https://github.com/ingonyama-zk/icicle/tree/6b451e6ed5dcdd9b49aa5f9d5657e0c00cfab6a2",
-        problem: "여러 curve·field의 MSM·NTT device primitives",
-        contribution: "Pinned backend/API implementation",
-        assumptions: "v3.9.0 commit·device·config 고정",
-        evidenceScope: "해당 revision source/API",
-        notClaim: "보편 성능·production correctness 보장 아님",
+        title: "ICICLE v4.0.0 source tree · commit 6c77775",
+        href: "https://github.com/ingonyama-zk/icicle/tree/6c77775961b0e4dc2be359feec1ac11536c18043",
+        problem: "여러 곡선과 유한체에서 MSM과 NTT를 장치별로 실행하는 방법을 다룬다.",
+        contribution: "장치별 구현과 호출 규약을 지정한 판의 코드에서 확인한다.",
+        assumptions: "ICICLE 4.0.0의 커밋과 지원 장치, 설정을 고정한다.",
+        evidenceScope: "해당 판에서 제공하는 코드의 구조와 호출 규약에 한정한다.",
+        notClaim: "모든 조건에서의 속도와 실제 응용의 정확성을 보장하지 않는다.",
         sectionId: "paper-icicle-msm-ntt",
       },
       {
-        title: "sppark source tree",
+        title: "sppark source tree · commit 17278d7",
         href: "https://github.com/supranational/sppark/tree/17278d74295392f9813f009300b257a688422b7a",
-        problem: "ZK MSM·NTT·EC/FF CUDA primitives",
-        contribution: "Pinned template와 memory module 구조",
-        assumptions: "Commit·instantiation·platform 고정",
+        problem: "영지식 증명에서 MSM과 NTT, 곡선과 유한체 연산을 CUDA로 처리하는 방법을 다룬다.",
+        contribution: "지정한 판의 템플릿과 메모리 관리 모듈의 구성을 보여 준다.",
+        assumptions: "커밋과 실제 선택한 자료형 및 플랫폼을 고정한다.",
         evidenceScope:
-          "링크한 commit의 MSM·NTT·EC·FF·memory template 구조와 repository가 명시한 지원 상태에 한정합니다.",
-        notClaim: "PoC가 application FFI·성능을 보장하지 않음",
+          "링크한 판의 MSM과 NTT, 곡선과 유한체 연산, 메모리 템플릿 구조와 저장소에 명시한 지원 상태에 한정한다.",
+        notClaim: "개념 검증 결과가 실제 응용에서 언어 간 호출과 성능까지 보장하지 않는다.",
         sectionId: "paper-sppark-primitives",
       },
       {
-        title: "CUDA C++ Programming Guide 12.8.1",
-        href: "https://docs.nvidia.com/cuda/archive/12.8.1/cuda-c-programming-guide/index.html",
-        problem: "CUDA execution·memory·sync semantics",
-        contribution: "Versioned programming contract",
-        assumptions: "Toolkit·compute capability·driver 고정",
+        title: "NVIDIA CUDA Programming Guide 13.4.2",
+        href: "https://docs.nvidia.com/cuda/archive/13.4.2/cuda-programming-guide/index.html",
+        problem: "CUDA 커널의 실행과 메모리, 동기화의 정확한 의미를 확인한다.",
+        contribution: "특정 판의 프로그래밍 안내서가 정의한 실행 규칙을 제시한다.",
+        assumptions: "CUDA 툴킷과 장치의 연산 능력 버전, 드라이버를 고정한다.",
         evidenceScope:
-          "CUDA 12.8.1 archive가 정의한 grid·block·memory scope·stream ordering과 capability query semantics에 한정합니다.",
-        notClaim: "특정 MSM·NTT mapping 보장 아님",
+          "CUDA 13.4.2 보관 문서가 정한 격자, 블록, 메모리 적용 범위, 스트림의 순서와 장치 기능 조회 규칙에 한정한다.",
+        notClaim: "개별 MSM이나 NTT를 어떤 방식으로 배치할지까지 보장하지는 않는다.",
         sectionId: "paper-cuda-execution-model",
       },
     ],
@@ -142549,26 +142549,26 @@ export const ARTICLE_LEARNING: Readonly<
   "gpu/ec-gpu-ops": {
     entryLevel: true,
     entryNote:
-      "gid=6인 work item 하나가 window·group·bucket slice를 고르고 results[6]을 쓰는 경로부터 시작합니다.",
+      "6번 작업이 윈도와 점 묶음, 전용 통의 범위를 정하고 results[6]에 부분합을 쓰는 과정을 따라간다.",
     coreIdea:
-      "Pinned ec-gpu CUDA path는 logical work item 하나가 32-bit field limbs 전체를 소유하고 carry-chain Montgomery 연산을 Jacobian point와 MSM bucket kernel로 내리며, CPU parity 뒤 integer/memory counters로 평가합니다.",
+      "지정한 ec-gpu의 CUDA 코드에서 한 작업은 유한체 원소를 담은 32비트 자리를 모두 맡는다. 올림을 전달하는 몽고메리 연산으로 야코비안 좌표의 점을 더하고 MSM의 통에 값을 모은다. CPU 기준값과 대조한 뒤 정수 연산과 메모리 사용량을 잰다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "ec-gpu-field-work-item-layout",
-        role: "Pinned kernel의 one-work-item complete-limb ownership을 고정합니다.",
+        role: "지정한 커널에서 원소의 모든 자리를 어느 작업이 맡는지 확인한다.",
       },
       {
         id: "ec-gpu-cuda-montgomery-carry-schedule",
-        role: "32-bit partial products·carry·reduction lowering을 설명합니다.",
+        role: "32비트 부분곱을 구하고 올림을 전한 뒤 나머지를 구하는 과정을 설명한다.",
       },
       {
         id: "ec-gpu-jacobian-kernel-lowering",
-        role: "Jacobian add/double와 예외 branches를 field operations로 내립니다.",
+        role: "야코비안 좌표로 점을 더하고 두 배로 만드는 과정과 예외 분기를 유한체 연산으로 살핀다.",
       },
       {
         id: "ec-gpu-msm-window-group-kernel-map",
-        role: "gid를 window/group/bucket slice에 배치합니다.",
+        role: "작업 번호로 윈도와 점 묶음, 사용할 통의 범위를 정한다.",
       },
     ],
     conceptExplanations: [
@@ -142576,53 +142576,53 @@ export const ARTICLE_LEARNING: Readonly<
         id: "ec-gpu-field-work-item-layout",
         sectionId: "field-layout",
         intuition:
-          "한 일꾼이 큰 숫자의 모든 자리 조각을 들고 순서대로 계산합니다.",
+          "한 작업이 큰 정수의 모든 자리를 맡아 차례로 계산한다.",
         workedExample:
-          "Bellperson의 BLS12-381 Fp는 CUDA 12×32-bit, OpenCL 6×64-bit이고 Scalar는 CUDA 8×32-bit, OpenCL 4×64-bit입니다.",
+          "벨퍼슨의 BLS12-381 기초체 원소는 CUDA에서 32비트 열두 자리, OpenCL에서 64비트 여섯 자리를 쓴다. 스칼라는 각각 32비트 여덟 자리와 64비트 네 자리다.",
         boundary:
-          "Warp-lane cooperative bigint는 별도 대안이며 pinned ec-gpu mapping이 아닙니다.",
+          "이 판의 ec-gpu와 비교할 다른 방식으로 워프의 여러 스레드가 한 수를 나눠 처리할 수 있다.",
         counterexample:
-          "CUDA를 4×64-bit라고 설명하면 source의 layout과 register budget이 달라집니다.",
+          "CUDA의 스칼라를 64비트 네 자리로 가정하면 실제 코드의 배치와 필요한 레지스터 수를 잘못 짚게 된다.",
       },
       {
         id: "ec-gpu-cuda-montgomery-carry-schedule",
         sectionId: "fp-montgomery",
         intuition:
-          "한 자리에서 넘친 값은 다음 자리가 받은 뒤에야 결과가 완성됩니다.",
+          "다음 자리에서 앞자리의 올림을 받아야 결과가 정해진다.",
         workedExample:
-          "w=8에서 506=[250,1]과 3=[3,0]을 곱하면 첫 column 750은 limb 238·carry 2가 되고 다음 column은 1×3+2=5라서 결과 [238,5]=1518입니다.",
-        boundary: "Accumulator width·carry flag·R-domain을 고정해야 합니다.",
+          "한 자리가 8비트일 때 506을 [250,1], 3을 [3,0]으로 쓴다. 첫 자리의 합 750에서 238을 남기고 2를 올리면 다음 자리는 1×3+2=5다. [238,5]는 1518이다.",
+        boundary: "누적값의 비트 폭과 올림 표시, 몽고메리 표현을 먼저 정한다.",
         counterexample:
-          "다음 column이 carry 2를 무시하면 reference와 다른 residue가 됩니다.",
+          "다음 자리에서 올림 2를 누락하면 기준 구현과 나머지가 달라질 수 있다.",
       },
       {
         id: "ec-gpu-jacobian-kernel-lowering",
         sectionId: "point-ops",
         intuition:
-          "나눗셈을 매번 하지 않고 scale Z에 미뤘다가 마지막에 좌표로 돌아옵니다.",
+          "덧셈 중에는 축척을 Z에 담고 마지막에 역원을 구해 아핀 좌표로 되돌린다.",
         workedExample:
-          "Z=2이면 affine x=X/4,y=Y/8이며 infinity와 same-point는 별도 branch입니다.",
+          "Z=2이면 x=X/4, y=Y/8이다. 무한원점과 두 점이 같은 경우를 별도로 처리한다.",
         boundary:
-          "Pinned a=0 formulas는 모든 curve의 complete formulas가 아닙니다.",
+          "이 판에서 계수 a가 0일 때 쓰는 공식의 적용 범위를 모든 곡선으로 넓힐 수는 없다.",
         counterexample:
-          "P와 -P를 generic add path만 통과시키면 infinity 처리가 틀릴 수 있습니다.",
+          "P와 −P를 더할 때 일반 덧셈의 결과가 무한원점으로 처리되는지 확인한다.",
       },
       {
         id: "ec-gpu-msm-window-group-kernel-map",
         sectionId: "msm-mapping",
         intuition:
-          "작업 번호를 window 번호와 point 묶음 번호로 나눠 자기 bucket 선반을 고릅니다.",
+          "작업 번호에서 윈도와 점 묶음 번호를 알아내고 작업별로 통을 따로 배정한다.",
         workedExample:
-          "W=4,gid=6,c=3이면 window 2, group 1, bits 6..8, bucket 7개와 global slice 42..48을 맡습니다. digit 3은 local bucket[2]에 들어갑니다.",
-        boundary: "Host allocation과 kernel W/c/group size가 일치해야 합니다.",
+          "W=4, gid=6, c=3이면 윈도 2와 점 묶음 1을 맡아 6~8번 비트를 읽는다. 통 일곱 개는 전체 배열의 42~48번이다. 읽은 값 3은 이 작업의 2번 통에 해당한다.",
+        boundary: "호스트가 잡은 공간은 커널의 윈도 수와 폭, 묶음 크기에 맞아야 한다.",
         counterexample:
-          "Bucket slices가 겹치면 서로 다른 work items가 같은 point accumulator를 덮어씁니다.",
+          "통의 범위가 겹치면 서로 다른 작업이 같은 통의 점을 덮어쓴다.",
       },
     ],
     conceptStages: [
       {
         label: "00 정본",
-        relation: "Field limbs·Montgomery·Jacobian 의미를 재사용합니다.",
+        relation: "유한체 원소의 자리, 몽고메리 표현과 야코비안 좌표를 적용한다.",
         concepts: [
           "field-limb-canonical-representation",
           "montgomery-domain-reduction",
@@ -142630,24 +142630,24 @@ export const ARTICLE_LEARNING: Readonly<
         ],
       },
       {
-        label: "01 layout",
-        relation: "Logical field value를 work item에 둡니다.",
+        label: "01 정수의 표현",
+        relation: "유한체 원소 하나의 모든 자리를 한 작업에 둔다.",
         concepts: ["ec-gpu-field-work-item-layout"],
       },
       {
-        label: "02 arithmetic",
-        relation: "Carry schedule로 field multiplication을 내립니다.",
+        label: "02 올림",
+        relation: "유한체의 두 원소를 곱할 때 자리별로 올림을 전달한다.",
         concepts: ["ec-gpu-cuda-montgomery-carry-schedule"],
       },
       {
-        label: "03 point",
-        relation: "Field ops를 Jacobian kernels로 조립합니다.",
+        label: "03 점 덧셈",
+        relation: "유한체 연산을 조합해 야코비안 좌표로 점을 처리한다.",
         concepts: ["ec-gpu-jacobian-kernel-lowering"],
       },
       {
-        label: "04 MSM·release",
+        label: "04 부분합과 검증",
         relation:
-          "Point kernels를 window/group buckets에 배치하고 CUDA 측정 gate로 검증합니다.",
+          "점 연산을 윈도와 묶음별로 배정한 통에서 실행하고 CUDA에서 결과와 속도를 확인한다.",
         concepts: [
           "ec-gpu-msm-window-group-kernel-map",
           "cuda-measurement-release-gate",
@@ -142658,40 +142658,40 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "513을 w=8,L=4 little-endian limbs로 표현하고 endian을 뒤집을 때 문제를 설명하세요.",
+          "513을 낮은 자리부터 8비트씩 네 자리에 어떻게 담을까? 순서를 거꾸로 읽으면 어떻게 될까?",
         answerChecklist: [
-          "[1,2,0,0]",
-          "1+2*256",
-          "endian contract",
-          "different value",
+          "낮은 자리부터 [1,2,0,0]이다.",
+          "1+2×256=513이다.",
+          "저장할 때와 읽을 때 자리 순서를 맞춘다.",
+          "순서를 뒤집으면 다른 수가 된다.",
         ],
         requiredConcepts: ["ec-gpu-field-work-item-layout"],
         sectionId: "field-layout",
       },
       {
         level: "basic",
-        question: "BLS12-381 Fp와 Scalar의 CUDA/OpenCL limb 수를 구분하세요.",
+        question: "BLS12-381의 기초체와 스칼라체 원소는 CUDA와 OpenCL에서 각각 몇 자리를 쓸까?",
         answerChecklist: [
-          "Fp CUDA 12",
-          "Fp OpenCL 6",
-          "Scalar CUDA 8",
-          "Scalar OpenCL 4",
-          "same math different layout",
+          "Fp에 CUDA는 32비트 열두 자리를 쓴다.",
+          "OpenCL은 64비트 여섯 자리를 쓴다.",
+          "스칼라에 CUDA는 32비트 여덟 자리를 쓴다.",
+          "OpenCL은 64비트 네 자리를 쓴다.",
+          "같은 원소를 다른 폭으로 저장한다.",
         ],
         requiredConcepts: ["ec-gpu-field-work-item-layout"],
         sectionId: "field-layout",
       },
       {
         level: "basic",
-        question: "w=8에서 506=[250,1]과 3=[3,0]의 두 column을 계산하세요.",
+        question: "한 자리가 8비트일 때 [250,1]과 [3,0]을 곱하면 두 자리에 어떤 숫자가 남을까?",
         answerChecklist: [
-          "250*3=750",
-          "750 mod 256=238",
-          "carry 2",
-          "1*3+2=5",
-          "[238,5]=1518",
-          "next dependency",
-          "no overflow",
+          "250×3=750이다.",
+          "256으로 나눈 나머지 238을 남긴다.",
+          "몫 2를 올린다.",
+          "다음 자리는 1×3+2=5다.",
+          "[238,5]는 1518이다.",
+          "앞자리의 올림을 받아야 다음 자리가 정해진다.",
+          "누적값이 넘치지 않는지 확인한다.",
         ],
         requiredConcepts: ["ec-gpu-cuda-montgomery-carry-schedule"],
         sectionId: "fp-montgomery",
@@ -142699,12 +142699,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Normal residue와 Montgomery-domain value를 encode boundary에서 구분해야 하는 이유를 설명하세요.",
+          "입력과 출력을 저장할 때 일반 나머지와 몽고메리 표현을 구별해야 하는 이유는 무엇인가?",
         answerChecklist: [
-          "R factor",
-          "same limbs different meaning",
-          "convert/normalize",
-          "CPU parity",
+          "몽고메리 표현에는 R이 곱해져 있다.",
+          "같은 숫자를 담아도 의미가 달라질 수 있다.",
+          "같은 표현으로 변환하고 정규화한다.",
+          "CPU 결과와 대조한다.",
         ],
         requiredConcepts: [
           "montgomery-domain-reduction",
@@ -142715,35 +142715,44 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Jacobian (X,Y,Z)에서 Z=2일 때 affine 좌표와 infinity 예외를 설명하세요.",
+          "야코비안 좌표 (X,Y,Z)에서 Z=2일 때의 아핀 좌표는 무엇이며 무한원점은 어떻게 처리할까?",
         answerChecklist: [
-          "x=X/4",
-          "y=Y/8",
-          "field inverse",
-          "Z=0 policy",
-          "not complete universal",
+          "가로 좌표는 X/4다.",
+          "세로 좌표는 Y/8이다.",
+          "기초체에서 역원을 구한다.",
+          "Z=0인 무한원점은 따로 처리한다.",
+          "공식마다 적용할 수 있는 입력을 확인한다.",
         ],
         requiredConcepts: ["ec-gpu-jacobian-kernel-lowering"],
         sectionId: "point-ops",
       },
       {
         level: "basic",
-        question: "W=4,gid=6,c=3의 window·group·bit 위치·bucket slice를 계산하세요.",
-        answerChecklist: ["window=2", "group=1", "bits=6", "7 buckets", "offset=42", "indices 42..48", "digit 3 to bucket 2", "host agreement"],
+        question: "W=4, gid=6, c=3일 때 윈도 번호, 점 묶음 번호, 비트 위치와 통의 범위는 얼마인가?",
+        answerChecklist: [
+          "윈도 번호는 2다.",
+          "점 묶음 번호는 1이다.",
+          "6번 비트부터 읽는다.",
+          "통은 일곱 개다.",
+          "시작 위치는 42다.",
+          "42번부터 48번까지다.",
+          "값이 3이면 이 작업 안의 2번 통에 더한다.",
+          "호스트도 같은 배치를 써야 한다.",
+        ],
         requiredConcepts: ["ec-gpu-msm-window-group-kernel-map"],
         sectionId: "msm-mapping",
       },
       {
         level: "advanced",
         question:
-          "One-work-item과 warp-cooperative field multiplication을 register·shuffle·carry·batch 기준으로 비교하세요.",
+          "한 작업에서 곱할 때와 워프가 나눠 곱할 때 레지스터와 스레드 간 값 교환, 올림, 묶음 크기의 영향을 어떻게 비교할까?",
         answerChecklist: [
-          "complete limbs",
-          "register/spill",
-          "cross-lane shuffle",
-          "carry mask",
-          "same fixtures",
-          "measure",
+          "한 작업에 모든 자리를 둔다.",
+          "레지스터와 로컬 메모리로 밀려난 양을 확인한다.",
+          "워프가 협력할 때 스레드 사이에서 값을 주고받는다.",
+          "올림 전달에 참여할 스레드를 표시한다.",
+          "같은 입력과 묶음 크기로 시험한다.",
+          "성능은 실측해 비교한다.",
         ],
         requiredConcepts: [
           "ec-gpu-field-work-item-layout",
@@ -142754,14 +142763,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "0·p−1·carry maximum·domain mismatch field fixture와 expected outcome을 설계하세요.",
+          "0과 p−1, 올림이 최대인 경우와 두 표현을 섞은 경우에 어떤 입력과 예상 결과를 준비할까?",
         answerChecklist: [
-          "canonical inputs",
-          "wide carry",
-          "conditional reduction",
-          "R-domain",
-          "typed reject",
-          "CPU reference",
+          "표준 범위의 입력을 넣는다.",
+          "여러 자리에 걸친 올림을 검사한다.",
+          "조건에 따라 나머지를 구한 결과를 확인한다.",
+          "몽고메리 표현을 구분한다.",
+          "잘못된 입력은 원인을 구별해 거절한다.",
+          "CPU 기준값과 대조한다.",
         ],
         requiredConcepts: ["ec-gpu-cuda-montgomery-carry-schedule"],
         sectionId: "release-gate",
@@ -142769,14 +142778,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Infinity·P+O·P-P·P+P·invalid/subgroup point parity suite를 작성하세요.",
+          "무한원점과 P+O, P−P, P+P를 어떻게 대조할까? 잘못된 표기와 부분군 밖의 점은 어떻게 검사할까?",
         answerChecklist: [
-          "identity",
-          "inverse",
-          "doubling",
-          "normalize",
-          "invalid reject",
-          "CPU affine parity",
+          "P에 무한원점을 더하면 P가 된다.",
+          "P와 반대점을 더하면 무한원점이 된다.",
+          "같은 점을 더한 값은 두 배와 같다.",
+          "정규화한다.",
+          "잘못된 표기나 부분군 밖의 점을 거절한다.",
+          "CPU가 구한 아핀 좌표와 대조한다.",
         ],
         requiredConcepts: ["ec-gpu-jacobian-kernel-lowering"],
         sectionId: "release-gate",
@@ -142784,15 +142793,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "EC kernel 후보의 integer throughput·DRAM·register·occupancy·end-to-end release gate를 설계하세요.",
+          "점 연산 커널을 채택할 때 정수 연산 처리량과 DRAM, 레지스터, 점유율과 전체 시간을 어떻게 확인할까?",
         answerChecklist: [
-          "same curve/batch",
-          "warmup/events",
-          "valid point/s",
-          "actual bytes",
-          "register/spill",
-          "stalls",
-          "H2D/normalize/D2H",
+          "곡선과 묶음을 맞춘다.",
+          "준비 실행 뒤 이벤트로 잰다.",
+          "초당 일치한 점의 개수를 센다.",
+          "실제 전송한 바이트 수를 잰다.",
+          "레지스터와 로컬 메모리로 밀려난 양을 확인한다.",
+          "워프 대기 원인을 본다.",
+          "양방향 전송과 정규화 시간도 잰다.",
         ],
         requiredConcepts: [
           "ec-gpu-msm-window-group-kernel-map",
@@ -142805,45 +142814,45 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "ec-gpu field.cl",
         href: "https://github.com/filecoin-project/ec-gpu/blob/16d38ef6715fb1a4968986d3a5635f8bcac6c984/ec-gpu-gen/src/cl/field.cl",
-        problem: "Multi-limb field mul/reduce",
-        contribution: "Pinned carry-chain와 CIOS path",
-        assumptions: "Generated constants·limb width·top-bit 전제",
+        problem: "여러 자리로 표현한 유한체 원소를 곱하고 나머지를 구해야 한다.",
+        contribution: "올림을 전달하는 경로와 곱셈과 나머지 처리를 번갈아 하는 CIOS 경로를 보여 준다.",
+        assumptions: "생성한 상수와 자리의 비트 폭, 소수의 최상위 비트 조건을 고정한다.",
         evidenceScope:
-          "Commit 16d38ef의 field kernel에 구현된 limb multiplication·carry·reduction functions에 한정합니다.",
-        notClaim: "Cycle·register·speedup 고정 아님",
+          "16d38ef 판의 유한체 커널에서 자리별 곱셈과 올림, 나머지 연산을 하는 함수에 한정한다.",
+        notClaim: "사이클 수나 레지스터 수, 속도 향상의 크기를 보장하지 않는다.",
         sectionId: "paper-ec-gpu-field-kernel",
       },
       {
         title: "ec-gpu ec.cl",
         href: "https://github.com/filecoin-project/ec-gpu/blob/16d38ef6715fb1a4968986d3a5635f8bcac6c984/ec-gpu-gen/src/cl/ec.cl",
-        problem: "a=0 Jacobian point ops",
-        contribution: "Pinned double/mixed/full add와 branches",
-        assumptions: "Curve·field·representation 고정",
+        problem: "계수 a가 0인 곡선에서 야코비안 좌표의 점을 더하고 두 배로 만들어야 한다.",
+        contribution: "두 배를 구하거나 서로 다른 좌표계와 같은 좌표계의 점을 더하는 공식과 분기를 제시한다.",
+        assumptions: "사용할 곡선과 기초체, 점의 내부 표현을 고정한다.",
         evidenceScope:
-          "Commit 16d38ef의 a=0 Jacobian double·mixed/full addition functions와 명시적 branches에 한정합니다.",
-        notClaim: "모든 curve complete formula 아님",
+          "16d38ef 판에서 a가 0일 때 야코비안 좌표로 두 배와 덧셈을 구하는 함수 및 명시적 분기에 한정한다.",
+        notClaim: "모든 곡선에서 모든 입력에 쓸 수 있는 공식은 아니다.",
         sectionId: "paper-ec-gpu-point-kernel",
       },
       {
         title: "ec-gpu multiexp.cl",
         href: "https://github.com/filecoin-project/ec-gpu/blob/16d38ef6715fb1a4968986d3a5635f8bcac6c984/ec-gpu-gen/src/cl/multiexp.cl",
-        problem: "MSM window/group/bucket mapping",
-        contribution: "Pinned gid와 summation flow",
-        assumptions: "Host sizes·buffers 고정",
+        problem: "MSM의 윈도와 점 묶음, 통을 작업마다 겹치지 않게 배정해야 한다.",
+        contribution: "작업 번호를 나누고 통의 값을 누적하는 순서를 보여 준다.",
+        assumptions: "호스트가 정한 입력 크기와 통의 저장 공간을 고정한다.",
         evidenceScope:
-          "Commit 16d38ef의 global work-item decomposition, bucket slice와 summation-by-parts kernel 흐름에 한정합니다.",
-        notClaim: "보편 optimal Pippenger 아님",
+          "16d38ef 판에서 작업 번호로 통의 범위를 구하고 끝에서부터 누적합을 더하는 커널에 한정한다.",
+        notClaim: "모든 크기와 장치에서 가장 좋은 피펜저 배치라고 단정할 수 없다.",
         sectionId: "paper-ec-gpu-msm-kernel",
       },
       {
         title: "CUDA C++ Programming Guide 12.8.1",
         href: "https://docs.nvidia.com/cuda/archive/12.8.1/cuda-c-programming-guide/index.html",
-        problem: "Warp·register·memory semantics",
-        contribution: "Versioned CUDA contract",
-        assumptions: "Toolkit·compute capability 고정",
+        problem: "워프 실행과 레지스터, 메모리에서 지켜야 하는 규칙을 확인해야 한다.",
+        contribution: "해당 판의 CUDA 실행과 메모리 규칙을 정의한다.",
+        assumptions: "도구 모음의 판본과 GPU의 연산 능력 등급을 고정한다.",
         evidenceScope:
-          "CUDA 12.8.1 archive가 정의한 warp execution, register/global memory와 device capability semantics에 한정합니다.",
-        notClaim: "높은 occupancy의 자동 우위 아님",
+          "CUDA 12.8.1의 보관 문서가 정한 워프 실행과 레지스터, 전역 메모리, 장치의 기능에 한정한다.",
+        notClaim: "높은 점유율이 더 빠른 처리를 보장하지는 않는다.",
         sectionId: "paper-cuda-ec-ops",
       },
     ],
@@ -144628,26 +144637,26 @@ export const ARTICLE_LEARNING: Readonly<
   "gpu/msm-gpu-impl": {
     entryLevel: true,
     entryNote:
-      "8개 scalar-point pairs가 signed digits·buckets·running sum을 통과하는 한 경로부터 시작합니다.",
+      "스칼라와 점 여덟 쌍을 받아 부호를 처리하고 통에 모은 뒤 누적합을 구하는 과정을 살핀다.",
     coreIdea:
-      "GPU MSM 구현은 고정 scalar encoding을 signed-window 작업표로 만들고 bucket 충돌 owner와 reduction schedule을 명시한 뒤 reference parity를 통과한 전체 경로만 채택합니다.",
+      "스칼라의 표현을 정하고 부호가 있는 자릿수로 나눈다. 통마다 어떤 작업이 점을 더할지 정하고 부분합을 합친다. 기준 구현과 결과가 일치하는 GPU 구현만 전체 시간을 비교해 채택한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "gpu-msm-window-digit-work-plan",
-        role: "Scalar를 partial top window까지 정확히 device jobs로 나눕니다.",
+        role: "마지막 윈도가 짧을 때도 범위를 지켜 스칼라를 GPU 작업으로 나눈다.",
       },
       {
         id: "gpu-msm-bucket-ownership-strategy",
-        role: "같은 bucket의 point-addition 충돌 owner를 정합니다.",
+        role: "같은 통에 점을 더하는 작업이 겹치지 않도록 담당을 정한다.",
       },
       {
         id: "gpu-msm-bucket-reduction-schedule",
-        role: "Suffix running sum과 window 결합을 설명합니다.",
+        role: "큰 번호부터 구한 누적합을 더하고 윈도별 결과를 합친다.",
       },
       {
         id: "gpu-msm-kernel-release-gate",
-        role: "Parity·traffic·end-to-end로 후보를 채택합니다.",
+        role: "기준값과의 일치 여부와 전송량, 전체 시간을 확인한 뒤 채택한다.",
       },
     ],
     conceptExplanations: [
@@ -144655,100 +144664,105 @@ export const ARTICLE_LEARNING: Readonly<
         id: "gpu-msm-window-digit-work-plan",
         sectionId: "work-plan",
         intuition:
-          "긴 scalar를 여러 자리 숫자로 나눠 자리별 계산표를 만듭니다.",
+          "긴 스칼라를 여러 자리로 나눠 자리마다 할 일을 정한다.",
         workedExample:
-          "ℓ=13,c=4이면 W=4이고 마지막 window는 1 bit만 유효합니다.",
-        boundary: "Pippenger 수학이나 c의 보편 최적값을 소유하지 않습니다.",
+          "13비트를 네 비트씩 자르면 윈도는 네 개이고 마지막 윈도에는 한 비트만 남는다.",
+        boundary: "피펜저 방식의 수학적 유도와 모든 입력에 가장 좋은 윈도 폭은 다루지 않는다.",
         counterexample:
-          "마지막 window도 4 valid bits로 읽으면 top digit 범위가 잘못됩니다.",
+          "마지막 윈도에서 네 비트를 모두 읽으면 최상위 자리에 범위 밖 비트가 섞인다.",
       },
       {
         id: "gpu-msm-bucket-ownership-strategy",
         sectionId: "bucket-ownership",
         intuition:
-          "같은 통에 물건을 넣는 작업을 먼저 묶어 한 owner가 처리합니다.",
-        workedExample: "W4,G2,c4,sP96B이면 bucket storage는 6,144B입니다.",
+          "같은 통에 넣을 점을 먼저 모아 한 작업에 맡긴다.",
+        workedExample: "윈도 네 개마다 여덟 통을 두 벌씩 두고 통 하나에 96바이트를 쓰면 모두 6,144바이트다.",
         boundary:
-          "Pinned sppark sort path를 모든 MSM의 필수 구조로 일반화하지 않습니다.",
+          "해당 판의 sppark가 정렬을 쓴다고 해서 모든 구현에 같은 과정이 필요한 것은 아니다.",
         counterexample:
-          "여러 threads가 같은 curve point bucket을 scalar atomic처럼 갱신할 수 없습니다.",
+          "점을 더할 때는 여러 스레드가 같은 통을 숫자 하나의 원자적 덧셈처럼 동시에 갱신할 수 없다.",
       },
       {
         id: "gpu-msm-bucket-reduction-schedule",
         sectionId: "reduction",
         intuition:
-          "큰 bucket부터 누적해 B1+2B2+3B3 가중치를 반복 point addition으로 복원합니다.",
-        workedExample: "(B1+B2+B3)+(B2+B3)+B3입니다.",
-        boundary: "Curve formula·subgroup validation은 EC 정본을 재사용합니다.",
+          "번호가 큰 통부터 누적하고 그 합들을 더하면 점 덧셈으로 B1+2B2+3B3을 얻는다.",
+        workedExample: "세 통의 누적합을 더하면 (B1+B2+B3)+(B2+B3)+B3이다.",
+        boundary: "곡선의 공식과 부분군에 속하는지 확인하는 방법은 타원곡선 글에서 다룬다.",
         counterexample:
-          "Bucket points를 한 번씩만 더하면 digit magnitude가 사라집니다.",
+          "각 통의 점을 한 번씩 더하면 자릿수의 절댓값에 따른 가중치가 빠진다.",
       },
       {
         id: "gpu-msm-kernel-release-gate",
         sectionId: "release-gate",
-        intuition: "같은 점을 만든 후보끼리만 전체 배송 시간을 비교합니다.",
+        intuition: "최종 결과가 같은 점인 구현끼리 전체 시간을 비교한다.",
         workedExample:
-          "Kernel2+transfer/validation5=7ms, CPU10ms이면 약 1.43배입니다.",
+          "커널 2ms와 전송 및 검증 5ms를 더하면 7ms다. CPU에서 10ms가 걸리면 약 1.43배 빠르다.",
         boundary:
-          "Kernel-only speedup을 KZG/proof speedup으로 부르지 않습니다.",
+          "커널의 속도 향상을 KZG나 증명 전체의 속도 향상으로 해석할 수 없다.",
         counterexample:
-          "Identity·top-window fixture가 틀린 2배 빠른 kernel은 폐기합니다.",
+          "두 배 빠른 커널도 항등원이나 최상위 윈도의 확인 결과가 틀리면 쓰지 않는다.",
       },
     ],
     conceptStages: [
       {
-        label: "00 math",
-        relation: "EC scalar multiplication 정본을 재사용합니다.",
+        label: "00 계산 원리",
+        relation: "타원곡선의 점에 스칼라를 곱하는 원리를 적용한다.",
         concepts: ["ec-scalar-multiplication"],
       },
       {
-        label: "01 digits",
-        relation: "Scalar를 signed-window 작업표로 만듭니다.",
+        label: "01 자릿수",
+        relation: "부호가 있는 자릿수를 윈도별로 나눠 작업을 배정한다.",
         concepts: ["gpu-msm-window-digit-work-plan"],
       },
       {
-        label: "02 buckets",
-        relation: "충돌 없는 owner와 reduction을 잇습니다.",
+        label: "02 통의 배정",
+        relation: "같은 통에 동시에 쓰는 일을 피하고 완성한 부분합을 합친다.",
         concepts: [
           "gpu-msm-bucket-ownership-strategy",
           "gpu-msm-bucket-reduction-schedule",
         ],
       },
       {
-        label: "03 release",
-        relation: "Reference parity 뒤 성능을 비교합니다.",
+        label: "03 결과 검증",
+        relation: "기준 구현과 같은 결과가 나오는지 먼저 확인한 뒤 성능을 비교한다.",
         concepts: ["gpu-msm-kernel-release-gate"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "ℓ=13,c=4의 window 수와 마지막 유효 bit 수를 계산하세요.",
-        answerChecklist: ["W=4", "ceil", "last one bit", "top mask"],
-        requiredConcepts: ["gpu-msm-window-digit-work-plan"],
-        sectionId: "work-plan",
-      },
-      {
-        level: "basic",
-        question:
-          "Signed digit의 sign이 bucket point에 어떻게 반영되는지 설명하세요.",
+        question: "13비트를 네 비트씩 읽으면 윈도는 몇 개이고 마지막에 몇 비트가 남을까?",
         answerChecklist: [
-          "magnitude bucket",
-          "point negation",
-          "same window",
-          "encoding pinned",
+          "윈도는 네 개다.",
+          "13을 4로 나눈 값을 올린다.",
+          "마지막은 한 비트만 유효하다.",
+          "범위 밖 세 비트를 가린다.",
         ],
         requiredConcepts: ["gpu-msm-window-digit-work-plan"],
         sectionId: "work-plan",
       },
       {
         level: "basic",
-        question: "W4,G2,c4,sP96B의 bucket bytes를 계산하세요.",
+        question:
+          "자릿수의 부호가 음수일 때 통에 더하는 점은 어떻게 바뀌는가?",
         answerChecklist: [
-          "2^(c-1)=8",
-          "6144B",
-          "internal point bytes",
-          "extra scratch excluded",
+          "절댓값별로 통을 둔다.",
+          "음수이면 점을 반대점으로 바꾼다.",
+          "같은 윈도 안에서 모은다.",
+          "부호 처리와 표현 규칙을 고정한다.",
+        ],
+        requiredConcepts: ["gpu-msm-window-digit-work-plan"],
+        sectionId: "work-plan",
+      },
+      {
+        level: "basic",
+        question: "윈도 수 4, 독립 묶음 수 2, 폭 4비트, 점 하나의 크기 96바이트라면 통에 몇 바이트가 필요한가?",
+        answerChecklist: [
+          "한 벌에 2의 세제곱인 여덟 통이다.",
+          "4×2×8×96=6,144바이트다.",
+          "장치 내부의 점 크기를 쓴다.",
+          "추가 임시 작업 공간은 따로 센다.",
         ],
         requiredConcepts: ["gpu-msm-bucket-ownership-strategy"],
         sectionId: "bucket-ownership",
@@ -144756,24 +144770,24 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Point bucket update를 integer atomic add처럼 처리할 수 없는 이유를 설명하세요.",
+          "통에 점을 더하는 일을 정수 하나의 원자적 덧셈처럼 처리할 수 없는 이유는 무엇인가?",
         answerChecklist: [
-          "multi-limb point",
-          "group addition",
-          "collision",
-          "sort/partition owner",
+          "한 점의 좌표는 여러 자리에 걸친다.",
+          "점 덧셈에는 군의 연산 규칙이 있다.",
+          "같은 통을 동시에 덮어쓸 수 있다.",
+          "정렬이나 구간 분할로 통의 담당 작업을 정한다.",
         ],
         requiredConcepts: ["gpu-msm-bucket-ownership-strategy"],
         sectionId: "bucket-ownership",
       },
       {
         level: "basic",
-        question: "M=3의 running sum이 B1+2B2+3B3임을 전개하세요.",
+        question: "통이 세 개일 때 누적합을 어떻게 더하면 B1+2B2+3B3을 얻을까?",
         answerChecklist: [
-          "three suffixes",
-          "B1 once",
-          "B2 twice",
-          "B3 three times",
+          "세 개의 누적합을 다시 더한다.",
+          "B1은 한 번 들어간다.",
+          "B2는 두 번 들어간다.",
+          "B3는 세 번 들어간다.",
         ],
         requiredConcepts: ["gpu-msm-bucket-reduction-schedule"],
         sectionId: "reduction",
@@ -144781,23 +144795,28 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Kernel2ms·부대5ms·CPU10ms의 end-to-end speedup을 계산하세요.",
-        answerChecklist: ["GPU7ms", "10/7", "1.43x", "not 5x"],
+          "커널 2ms와 부대 작업 5ms가 걸린다면 CPU의 10ms에 비해 전체 속도는 몇 배일까?",
+        answerChecklist: [
+          "GPU의 전체 시간은 7ms다.",
+          "CPU의 10ms를 7ms로 나눈다.",
+          "약 1.43배다.",
+          "다섯 배는 전송과 검증을 뺀 값이다.",
+        ],
         requiredConcepts: ["gpu-msm-kernel-release-gate"],
         sectionId: "release-gate",
       },
       {
         level: "advanced",
         question:
-          "Sort-based와 private-bucket 전략의 skew·workspace·merge 비교 실험을 설계하세요.",
+          "정렬을 쓰는 방식과 작업별로 통을 두는 방식에서 입력 쏠림, 작업 공간과 병합 비용을 어떻게 비교할까?",
         answerChecklist: [
-          "same curve/n",
-          "digit distributions",
-          "workspace",
-          "collisions",
-          "traffic",
-          "parity",
-          "p95",
+          "곡선과 입력 개수를 맞춘다.",
+          "자릿수 값이 한쪽에 쏠리는 정도를 달리한다.",
+          "정렬과 전용 통의 작업 공간을 잰다.",
+          "같은 통을 갱신할 때의 충돌을 본다.",
+          "전송량과 병합 비용을 비교한다.",
+          "기준값과 일치해야 한다.",
+          "시간의 95백분위수를 비교한다.",
         ],
         requiredConcepts: ["gpu-msm-bucket-ownership-strategy"],
         sectionId: "bucket-ownership",
@@ -144805,14 +144824,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "0·1·max scalar, O,P,-P, invalid subgroup와 partial top-window fixture를 설계하세요.",
+          "스칼라 0과 1, 최댓값, 무한원점과 서로 반대인 점, 부분군 밖의 점, 마지막 윈도가 짧은 사례를 어떻게 시험할까?",
         answerChecklist: [
-          "canonical scalar",
-          "identity",
-          "inverse",
-          "subgroup reject",
-          "CPU reference",
-          "typed failure",
+          "표준 스칼라 0과 1, 최댓값을 쓴다.",
+          "항등원을 넣는다.",
+          "점과 반대점을 함께 넣는다.",
+          "부분군 밖의 점을 거절한다.",
+          "마지막 윈도가 짧은 예도 CPU와 대조한다.",
+          "오류 유형을 구분한다.",
         ],
         requiredConcepts: ["gpu-msm-kernel-release-gate"],
         sectionId: "release-gate",
@@ -144820,14 +144839,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Digit/sort/bucket/reduction의 requested·actual traffic과 stalls를 분리하세요.",
+          "자릿수 분해와 정렬, 통에 모으기, 합산의 각 단계에서 요청한 전송량과 실측 전송량, 대기 원인을 어떻게 구별할까?",
         answerChecklist: [
-          "events",
-          "sync",
-          "actual bytes",
-          "register/spill",
-          "occupancy diagnostic",
-          "stall reasons",
+          "단계의 시작과 끝에 이벤트를 둔다.",
+          "동기화 시점을 맞춘다.",
+          "요청량과 실제 바이트 수를 구분한다.",
+          "레지스터와 로컬 메모리 사용량을 본다.",
+          "점유율은 원인 분석에 쓴다.",
+          "대기 원인을 나눈다.",
         ],
         requiredConcepts: ["gpu-msm-kernel-release-gate"],
         sectionId: "release-gate",
@@ -144835,14 +144854,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "OOM·timeout·wrong result 때 CPU fallback과 artifact rollback receipt를 설계하세요.",
+          "메모리 부족과 시간 초과, 결과 불일치 때 CPU로 전환하고 이전 판으로 되돌리는 과정을 어떻게 기록할까?",
         answerChecklist: [
-          "reason code",
-          "same input",
-          "fallback parity",
-          "previous SHA",
-          "no bad cache",
-          "verified output",
+          "실패 원인을 코드로 남긴다.",
+          "같은 입력으로 다시 실행한다.",
+          "대체 경로도 CPU와 대조한다.",
+          "이전 커밋 식별자로 복구 대상을 정한다.",
+          "실패한 캐시는 쓰지 않는다.",
+          "검증을 통과한 결과만 내보낸다.",
         ],
         requiredConcepts: ["gpu-msm-kernel-release-gate"],
         sectionId: "release-gate",
@@ -144853,38 +144872,38 @@ export const ARTICLE_LEARNING: Readonly<
         title: "sppark sort.cuh · commit 17278d7",
         href: "https://github.com/supranational/sppark/blob/17278d74295392f9813f009300b257a688422b7a/msm/sort.cuh",
         problem:
-          "같은 signed digit을 가진 point indices를 bucket 작업으로 묶어야 합니다.",
-        contribution: "Pinned custom digit sort",
+          "부호를 반영한 자릿수에 따라 점 번호들을 모아 통별로 처리해야 한다.",
+        contribution: "해당 판에서 구현한 자릿수별 정렬 방식을 보여 준다.",
         assumptions:
-          "Commit 17278d7의 digit layout과 block constants를 고정합니다.",
+          "17278d7 판에서 쓰는 자릿수의 배치와 블록 관련 상수를 고정한다.",
         evidenceScope:
-          "해당 revision의 digit counting·upper/lower sort와 index output path에 한정합니다.",
+          "이 판이 자릿수별 개수를 세고 상하위 부분을 정렬해 입력 번호를 출력하는 과정에 한정한다.",
         notClaim:
-          "모든 GPU MSM이 sort를 쓰거나 이 전략이 모든 입력 분포에서 최적이라는 뜻은 아닙니다.",
+          "모든 GPU 구현에 정렬이 필요하거나 모든 입력 분포에서 이 방식이 가장 빠르다는 보장은 없다.",
         sectionId: "paper-sppark-sort",
       },
       {
         title: "sppark pippenger.cuh · commit 17278d7",
         href: "https://github.com/supranational/sppark/blob/17278d74295392f9813f009300b257a688422b7a/msm/pippenger.cuh",
-        problem: "GPU digit·bucket·integration",
-        contribution: "breakdown/accumulate/integrate kernels",
-        assumptions: "Curve·nbits·wbits·representation 고정",
-        evidenceScope: "Pinned MSM implementation",
-        notClaim: "보편 speedup/point-op count 아님",
+        problem: "GPU에서 자릿수별로 점을 모으고 통의 결과를 합쳐야 한다.",
+        contribution: "분해와 누적, 합산을 맡는 세 종류의 커널을 제공한다.",
+        assumptions: "곡선과 스칼라의 비트 수, 윈도 폭과 입력 표현을 고정한다.",
+        evidenceScope: "지정한 판의 다중 스칼라 곱셈 구현에 한정한다.",
+        notClaim: "점 연산의 고정 횟수나 일정한 속도 향상을 보장하지 않는다.",
         sectionId: "paper-sppark-msm",
       },
       {
-        title: "CUDA Best Practices 13.4",
-        href: "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html",
+        title: "CUDA C++ Best Practices Guide 13.2.1",
+        href: "https://docs.nvidia.com/cuda/archive/13.2.1/pdf/CUDA_C_Best_Practices_Guide.pdf",
         problem:
-          "비동기 GPU kernel과 transfer를 재현 가능한 경계에서 측정해야 합니다.",
-        contribution: "Event·bandwidth·correctness 방법",
+          "비동기 GPU 커널과 전송에 걸리는 시간을 재현할 수 있는 구간에서 측정해야 한다.",
+        contribution: "이벤트와 대역폭을 측정하고 계산 결과를 먼저 확인하는 방법을 제시한다.",
         assumptions:
-          "CUDA 12.8.1과 target device properties·compiler를 고정합니다.",
+          "CUDA 13.2.1과 대상 장치의 특성, 컴파일러를 고정한다.",
         evidenceScope:
-          "CUDA event timing, effective bandwidth와 correctness-first optimization 절차에 한정합니다.",
+          "CUDA 이벤트를 이용한 시간 측정과 유효 대역폭, 결과를 먼저 확인하는 최적화 절차에 한정한다.",
         notClaim:
-          "높은 occupancy나 특정 window 폭이 자동으로 더 빠르다는 뜻은 아닙니다.",
+          "점유율이 높거나 특정 윈도 폭을 쓴다고 더 빠르다는 보장은 없다.",
         sectionId: "paper-cuda-msm",
       },
     ],
@@ -144892,26 +144911,26 @@ export const ARTICLE_LEARNING: Readonly<
   "gpu/ntt-gpu-impl": {
     entryLevel: true,
     entryNote:
-      "N=8 배열의 butterfly pair·twiddle·order receipt부터 시작합니다.",
+      "여덟 칸의 배열에서 짝을 짓고 회전 인자를 곱하며 순서를 기록하는 과정을 따라간다.",
     coreIdea:
-      "GPU NTT는 field/domain/direction/order를 고정한 stage tiles와 twiddle/permutation artifacts를 만들고 DFT·round-trip·convolution parity 뒤 traffic과 end-to-end로 채택합니다.",
+      "GPU 수론적 변환에서 유한체와 영역, 방향, 순서를 고정한다. 단계별 타일과 회전 인자 표, 재배치 규칙을 정한 뒤 DFT와 복원, 합성곱 결과가 맞는지 확인하고 전송량과 전체 시간으로 채택을 결정한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "gpu-ntt-stage-tile-schedule",
-        role: "Butterfly pairs와 stage tile/barrier를 배치합니다.",
+        role: "나비 연산의 두 입력을 고르고 단계별 타일과 대기 지점을 정한다.",
       },
       {
         id: "gpu-ntt-twiddle-artifact-contract",
-        role: "Twiddle을 field·direction·stage와 결속합니다.",
+        role: "회전 인자를 유한체와 변환 방향, 단계에 맞춘다.",
       },
       {
         id: "gpu-ntt-permutation-buffer-plan",
-        role: "Natural/bit-reversed order와 buffers를 계획합니다.",
+        role: "원래 순서와 번호의 비트를 뒤집은 순서를 구분하고 쓸 배열을 정한다.",
       },
       {
         id: "gpu-ntt-kernel-release-gate",
-        role: "Reference parity와 measured traffic으로 채택합니다.",
+        role: "기준값과의 일치 여부와 실측한 전송량을 확인하고 채택한다.",
       },
     ],
     conceptExplanations: [
@@ -144919,130 +144938,145 @@ export const ARTICLE_LEARNING: Readonly<
         id: "gpu-ntt-stage-tile-schedule",
         sectionId: "stage-tile",
         intuition:
-          "Stage마다 겹치지 않는 두 칸씩 짝을 만들고 tile 안에서만 함께 기다립니다.",
-        workedExample: "N8,s1,t3이면 pair는 (5,7)입니다.",
+          "단계마다 겹치지 않는 두 칸을 묶는다. 블록 내부의 대기는 자기 타일 안에서만 쓴다.",
+        workedExample: "길이 8에서 1단계를 맡은 3번 스레드는 5번과 7번을 처리한다.",
         boundary:
-          "Radix-2 index 예를 pinned mixed-radix 세부와 동일시하지 않습니다.",
+          "기수 2의 예와 실제로 여러 기수를 섞은 구현의 배치를 구별한다.",
         counterexample:
-          "Block barrier로 다른 blocks의 다음 stage를 보장할 수 없습니다.",
+          "블록 내부에서만 기다리면 다른 블록의 앞 단계가 끝났는지 알 수 없다.",
       },
       {
         id: "gpu-ntt-twiddle-artifact-contract",
         sectionId: "twiddle-contract",
         intuition:
-          "같은 숫자표라도 정방향과 역방향 라벨이 다르면 다른 부품입니다.",
+          "표의 숫자가 같아 보여도 변환 방향이 다르면 구분해 보관한다.",
         workedExample:
-          "Field/domain이 같아도 inverse root table은 다른 artifact key입니다.",
-        boundary: "Root existence 수학은 NTT 정본을 재사용합니다.",
+          "유한체와 평가 영역이 같아도 역단위근의 표에는 별도 식별자를 붙인다.",
+        boundary: "단위근이 존재하는 조건은 수론적 변환의 원리에서 다룬다.",
         counterexample:
-          "CT table을 GS exponent mapping에 그대로 쓰면 결과가 틀립니다.",
+          "CT 방식의 표를 GS의 지수 배치에 그대로 적용하면 틀린 값이 나올 수 있다.",
       },
       {
         id: "gpu-ntt-permutation-buffer-plan",
         sectionId: "permutation-plan",
         intuition:
-          "순서를 없애는 것이 아니라 consumer가 기대하는 순서를 receipt에 적습니다.",
-        workedExample: "N8에서 3=011₂는 rev₃=110₂=6입니다.",
+          "결과를 받아 쓸 쪽에서 기대하는 순서를 호출 기록에 남긴다.",
+        workedExample: "길이 8에서 3번은 011₂이고 뒤집으면 110₂인 6번이다.",
         boundary:
-          "모든 implementation이 별도 bit-reverse pass를 쓰는 것은 아닙니다.",
+          "다른 단계에 합쳐 비트 순서를 바꾸는 과정을 따로 두지 않는 구현도 있다.",
         counterexample:
-          "Bit-reversed output을 natural order로 표시하면 round-trip consumer가 틀립니다.",
+          "번호의 비트를 뒤집은 배열에 원래 순서라고 표시하면 다음 구현이 잘못된 위치를 읽는다.",
       },
       {
         id: "gpu-ntt-kernel-release-gate",
         sectionId: "release-gate",
         intuition:
-          "되돌렸을 때 원본이고 convolution도 맞은 후보끼리 traffic을 비교합니다.",
-        workedExample: "N8,sF32B의 단순 3-stage traffic은 1536B입니다.",
-        boundary: "Requested bytes와 actual HBM transactions를 구분합니다.",
+          "역변환으로 원본을 얻고 합성곱 결과가 맞는 구현끼리 전송량을 비교한다.",
+        workedExample: "32바이트 원소 여덟 개를 세 단계마다 읽고 쓰면 1,536바이트를 요청한다.",
+        boundary: "요청한 바이트 수와 고대역폭 메모리의 실제 전송 횟수를 구별한다.",
         counterexample:
-          "Wrong root에서 우연히 zero vector가 맞는 kernel은 통과가 아닙니다.",
+          "단위근을 잘못 골라도 영벡터의 결과가 우연히 맞을 수 있으므로 다른 입력으로도 확인한다.",
       },
     ],
     conceptStages: [
       {
-        label: "00 math",
-        relation: "Finite-field NTT 정본을 재사용합니다.",
+        label: "00 변환 원리",
+        relation: "유한체 위의 수론적 변환 원리를 적용한다.",
         concepts: ["finite-field-ntt", "ntt-butterfly"],
       },
       {
-        label: "01 schedule",
-        relation: "Butterflies와 twiddles를 stages에 배치합니다.",
+        label: "01 작업 순서",
+        relation: "나비 연산과 회전 인자를 단계에 맞게 배치한다.",
         concepts: [
           "gpu-ntt-stage-tile-schedule",
           "gpu-ntt-twiddle-artifact-contract",
         ],
       },
       {
-        label: "02 order",
-        relation: "Buffer order·permutation을 명시합니다.",
+        label: "02 배열 순서",
+        relation: "배열의 순서와 바꾸는 시점을 명시한다.",
         concepts: ["gpu-ntt-permutation-buffer-plan"],
       },
       {
-        label: "03 release",
-        relation: "Reference identities 뒤 성능을 봅니다.",
+        label: "03 검증과 측정",
+        relation: "기준값과 수학적 관계가 맞는지 확인한 뒤 성능을 잰다.",
         concepts: ["gpu-ntt-kernel-release-gate"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "N8,s1,t3의 h,j,g와 pair를 계산하세요.",
-        answerChecklist: ["h2", "j1", "g1", "(5,7)"],
-        requiredConcepts: ["gpu-ntt-stage-tile-schedule"],
-        sectionId: "stage-tile",
-      },
-      {
-        level: "basic",
-        question:
-          "왜 grid 전체 stage 사이에는 block barrier만으로 부족한지 설명하세요.",
+        question: "길이 8에서 1단계의 3번 스레드에 해당하는 h, j, g와 두 입력의 번호는 얼마인가?",
         answerChecklist: [
-          "block scope",
-          "different blocks",
-          "kernel boundary",
-          "global ordering",
+          "1단계의 거리 h는 2다.",
+          "묶음 안의 위치 j는 1이다.",
+          "묶음 번호 g는 1이다.",
+          "짝은 5번과 7번이다.",
         ],
         requiredConcepts: ["gpu-ntt-stage-tile-schedule"],
         sectionId: "stage-tile",
       },
       {
         level: "basic",
-        question: "Twiddle artifact key에 들어갈 metadata를 쓰세요.",
+        question:
+          "모든 블록이 앞 단계를 마쳐야 할 때 블록 내부의 대기만으로 부족한 이유는 무엇인가?",
         answerChecklist: [
-          "field",
-          "N/root",
-          "direction",
-          "CT/GS",
-          "stage mapping",
-          "representation",
+          "블록 안에서만 완료를 확인한다.",
+          "다른 블록이 값을 기록할 수도 있다.",
+          "앞의 커널이 끝난 다음 커널을 실행한다.",
+          "전체 순서가 보장되는 동기화를 쓸 수도 있다.",
+        ],
+        requiredConcepts: ["gpu-ntt-stage-tile-schedule"],
+        sectionId: "stage-tile",
+      },
+      {
+        level: "basic",
+        question: "회전 인자 표를 식별하려면 어떤 정보를 함께 기록해야 하는가?",
+        answerChecklist: [
+          "유한체를 기록한다.",
+          "길이와 단위근을 기록한다.",
+          "방향을 표시한다.",
+          "CT와 GS를 구별한다.",
+          "단계와 위치별 지수 배치를 적는다.",
+          "내부 표현을 표시한다.",
         ],
         requiredConcepts: ["gpu-ntt-twiddle-artifact-contract"],
         sectionId: "twiddle-contract",
       },
       {
         level: "basic",
-        question: "N8의 index 3을 bit reverse하세요.",
-        answerChecklist: ["011", "110", "6", "k=3"],
+        question: "길이가 8일 때 3번 칸의 번호를 비트 순서대로 뒤집으면 몇 번인가?",
+        answerChecklist: [
+          "3번은 이진수 011이다.",
+          "뒤집으면 110이다.",
+          "6번에 해당한다.",
+          "비트 수 k는 3이다.",
+        ],
         requiredConcepts: ["gpu-ntt-permutation-buffer-plan"],
         sectionId: "permutation-plan",
       },
       {
         level: "basic",
-        question: "N8,sF32B out-of-place radix2 requested bytes를 계산하세요.",
-        answerChecklist: ["3 stages", "read+write", "1536B", "not actual HBM"],
+        question: "32바이트 원소 여덟 개를 기수 2로 변환하며 단계마다 별도 배열에 쓴다면 모두 몇 바이트를 요청하는가?",
+        answerChecklist: [
+          "세 단계가 있다.",
+          "각 단계에서 한 번 읽고 한 번 쓴다.",
+          "2×8×32×3=1,536바이트다.",
+          "고대역폭 메모리의 실측 전송량은 따로 잰다.",
+        ],
         requiredConcepts: ["gpu-ntt-kernel-release-gate"],
         sectionId: "release-gate",
       },
       {
         level: "basic",
         question:
-          "Forward/inverse NTT receipt에서 normalization과 order를 구분하세요.",
+          "정변환과 역변환의 호출 기록에서 정규화 방법과 입출력 순서를 어떻게 구분할까?",
         answerChecklist: [
-          "inverse root",
-          "N inverse",
-          "input order",
-          "output order",
-          "round trip",
+          "역변환은 역단위근을 쓴다.",
+          "마지막에 N의 역원을 곱한다.",
+          "입력 순서를 적는다.",
+          "출력 순서를 적는다.",
+          "역변환으로 원본을 얻는지 검사한다.",
         ],
         requiredConcepts: [
           "gpu-ntt-twiddle-artifact-contract",
@@ -145053,14 +145087,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "N1/2/8 naive DFT·round-trip·convolution·wrong-root suite를 설계하세요.",
+          "길이 1, 2, 8에서 직접 계산한 DFT와 복원, 합성곱을 어떻게 대조하며 잘못된 단위근은 어떻게 확인할까?",
         answerChecklist: [
-          "basis vectors",
-          "CPU DFT",
-          "inverse",
-          "convolution",
-          "invalid domain",
-          "typed reject",
+          "영벡터와 기저 벡터 등을 넣는다.",
+          "CPU로 직접 계산한 DFT와 대조한다.",
+          "역변환 결과를 본다.",
+          "합성곱 관계를 확인한다.",
+          "잘못된 영역과 단위근을 넣어 본다.",
+          "원인을 구분해 거절한다.",
         ],
         requiredConcepts: ["gpu-ntt-kernel-release-gate"],
         sectionId: "release-gate",
@@ -145068,15 +145102,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Shared stage fusion의 traffic·capacity·bank·barrier 실험을 설계하세요.",
+          "공유 메모리에서 여러 단계를 합칠 때 전송량과 용량, 뱅크 충돌과 대기 지점의 영향을 어떻게 잴까?",
         answerChecklist: [
-          "same N",
-          "requested/actual bytes",
-          "shared bytes",
-          "bank conflicts",
-          "occupancy",
-          "parity",
-          "time",
+          "같은 길이를 쓴다.",
+          "요청량과 실제 전송량을 나눠 잰다.",
+          "공유 메모리 용량을 확인한다.",
+          "뱅크 충돌을 잰다.",
+          "동기화 전후의 대기와 점유율을 본다.",
+          "기준값과 맞춘다.",
+          "실행 시간을 비교한다.",
         ],
         requiredConcepts: ["gpu-ntt-stage-tile-schedule"],
         sectionId: "stage-tile",
@@ -145084,14 +145118,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "CT/GS와 natural/bit-reversed order 조합의 compatibility table을 만드세요.",
+          "CT와 GS에서 원래 순서와 비트를 뒤집은 순서의 호환 여부를 어떻게 표로 만들까?",
         answerChecklist: [
-          "input order",
-          "output order",
-          "direction",
-          "permutation pass",
-          "twiddle",
-          "consumer contract",
+          "입력 순서를 적는다.",
+          "출력 순서를 적는다.",
+          "방향을 표시한다.",
+          "순서를 바꾸는 시점을 적는다.",
+          "회전 인자 표를 구별한다.",
+          "결과를 받을 구현이 기대하는 순서와 맞춘다.",
         ],
         requiredConcepts: [
           "gpu-ntt-twiddle-artifact-contract",
@@ -145102,14 +145136,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Parity·median/p95·traffic 퇴행 때 kernel artifact rollback을 설계하세요.",
+          "정답이나 실행 시간의 중앙값과 95백분위수, 전송량이 나빠질 때 어떻게 이전 커널로 되돌릴까?",
         answerChecklist: [
-          "SHA/key",
-          "reason",
-          "previous plan",
-          "cache isolation",
-          "fixtures",
-          "receipt",
+          "커밋 식별자와 설정을 남긴다.",
+          "실패 원인을 기록한다.",
+          "이전 실행 방식으로 복구한다.",
+          "캐시를 구별해 보관한다.",
+          "검증용 입력으로 다시 확인한다.",
+          "결과를 기록한다.",
         ],
         requiredConcepts: ["gpu-ntt-kernel-release-gate"],
         sectionId: "release-gate",
@@ -145119,39 +145153,39 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "sppark ntt.cuh · commit 17278d7",
         href: "https://github.com/supranational/sppark/blob/17278d74295392f9813f009300b257a688422b7a/ntt/ntt.cuh",
-        problem: "NTT ordering·direction dispatch",
-        contribution: "CT/GS·bitrev·coset placement",
-        assumptions: "Commit·field/domain 고정",
-        evidenceScope: "Pinned dispatch source",
-        notClaim: "모든 library order/속도 아님",
+        problem: "배열의 순서와 변환 방향에 맞춰 실행할 수론적 변환을 골라야 한다.",
+        contribution: "CT와 GS의 선택, 비트 순서 변경과 코셋 적용 시점을 제시한다.",
+        assumptions: "참조한 커밋 식별자와 유한체, 평가 영역을 고정한다.",
+        evidenceScope: "지정한 판에서 실행 경로를 고르는 코드에 한정한다.",
+        notClaim: "모든 라이브러리가 같은 순서와 속도를 보인다는 뜻은 아니다.",
         sectionId: "paper-sppark-ntt",
       },
       {
         title: "sppark kernels.cu · commit 17278d7",
         href: "https://github.com/supranational/sppark/blob/17278d74295392f9813f009300b257a688422b7a/ntt/kernels.cu",
         problem:
-          "NTT input/output order와 coset powers를 GPU memory에 실제 배치해야 합니다.",
-        contribution: "Pinned bit-reversal/power kernels",
+          "수론적 변환의 입출력 순서와 코셋에 필요한 거듭제곱을 GPU 메모리에 배치해야 한다.",
+        contribution: "비트 순서를 뒤집고 거듭제곱을 적용하는 커널을 제공한다.",
         assumptions:
-          "Commit 17278d7의 lg domain size, launch bounds와 field type을 고정합니다.",
+          "17278d7 판의 영역 크기의 로그값과 실행 제한, 유한체 자료형을 고정한다.",
         evidenceScope:
-          "해당 revision의 direct/shared bit-reversal과 LDE power kernels에 한정합니다.",
+          "이 판에서 직접 또는 공유 메모리로 순서를 뒤집는 커널과 저차 확장의 거듭제곱 커널에 한정한다.",
         notClaim:
-          "고정 bandwidth·bank conflict·모든 domain의 성능 우위를 제공하지 않습니다.",
+          "대역폭과 뱅크 충돌 횟수, 모든 영역에서의 성능 우위를 보장하지 않는다.",
         sectionId: "paper-sppark-permutation",
       },
       {
-        title: "CUDA Best Practices 12.8.1",
-        href: "https://docs.nvidia.com/cuda/archive/12.8.1/cuda-c-best-practices-guide/index.html",
+        title: "CUDA C++ Best Practices Guide 13.2.1",
+        href: "https://docs.nvidia.com/cuda/archive/13.2.1/pdf/CUDA_C_Best_Practices_Guide.pdf",
         problem:
-          "NTT stage timing과 requested/actual memory traffic을 올바르게 비교해야 합니다.",
-        contribution: "Event/effective bandwidth 방법",
+          "단계별 시간과 요청한 전송량, 실제 전송량을 같은 조건에서 비교해야 한다.",
+        contribution: "이벤트로 시간을 재고 유효 대역폭을 계산하는 방법을 제시한다.",
         assumptions:
-          "CUDA 12.8.1과 target device·compiler·clock configuration을 고정합니다.",
+          "CUDA 13.2.1과 대상 장치, 컴파일러와 클록 설정을 고정한다.",
         evidenceScope:
-          "CUDA event timing, effective bandwidth, coalescing과 validation 방법론에 한정합니다.",
+          "CUDA 이벤트와 유효 대역폭 측정, 메모리 접근을 묶는 방법과 결과 검증 절차에 한정한다.",
         notClaim:
-          "특정 radix·tile·occupancy가 모든 NTT domain에서 최적이라는 뜻은 아닙니다.",
+          "특정 기수나 타일, 점유율이 모든 평가 영역에서 가장 좋다고 볼 수 없다.",
         sectionId: "paper-cuda-ntt",
       },
     ],
@@ -149779,26 +149813,26 @@ export const ARTICLE_LEARNING: Readonly<
   },
   "gpu/filecoin-gpu-proofs": {
     entryLevel: true,
-    entryNote: "한 sector job의 PC1→PC2→C1→C2 artifacts부터 따라갑니다.",
+    entryNote: "섹터 하나가 PC1, PC2, C1, C2를 거치며 넘기는 결과물을 따라간다.",
     coreIdea:
-      "Filecoin proof GPU 가속은 phase/cache/parameter generation을 보존하고 bellperson의 실제 accelerator 범위만 대체한 뒤 독립 verifier와 deadline slack으로 release하는 작업입니다.",
+      "파일코인 증명에서는 같은 시도의 단계별 결과와 캐시, 파라미터를 함께 관리한다. 벨퍼슨에서 GPU로 처리할 수 있는 부분을 가속한 뒤 결과를 별도로 검증하고 마감까지 여유가 있는지 따져 채택한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "filecoin-proof-phase-artifact-chain",
-        role: "Seal phases의 producer/consumer artifacts를 같은 generation으로 연결합니다.",
+        role: "실링의 각 단계가 만들고 받는 결과물을 같은 세대끼리 잇는다.",
       },
       {
         id: "filecoin-proof-parameter-artifact-binding",
-        role: "Proof config·parameter·cache digests를 job에 봉인합니다.",
+        role: "증명 설정과 파라미터, 캐시의 요약값을 한 작업에 묶는다.",
       },
       {
         id: "bellperson-accelerator-work-split",
-        role: "Pinned prover의 CPU/GPU FFT·MSM orchestration 범위를 고정합니다.",
+        role: "지정한 판의 증명 코드가 CPU와 GPU에 FFT와 MSM을 나눠 맡기는 범위를 확인한다.",
       },
       {
         id: "filecoin-proof-deadline-release-gate",
-        role: "Verifier·p95·retry slack·rollback으로 채택합니다.",
+        role: "검증과 시간의 95백분위수, 재시도 여유와 복구 계획을 확인하고 채택한다.",
       },
     ],
     conceptExplanations: [
@@ -149806,81 +149840,81 @@ export const ARTICLE_LEARNING: Readonly<
         id: "filecoin-proof-phase-artifact-chain",
         sectionId: "phase-chain",
         intuition:
-          "각 phase가 만든 cache/commitment를 다음 phase의 주문 번호와 맞춥니다.",
+          "단계마다 캐시와 커밋값이 다음 단계와 같은 작업에서 나왔는지 확인한다.",
         workedExample:
-          "Sector 41의 PC1은 labels·StoreConfig·CommD를, PC2는 CommR·CommD를, C1은 vanilla proofs와 replica_id·seed·ticket을, C2는 검증된 proof bytes를 냅니다.",
-        boundary: "일반 proof DAG와 cryptography는 정본을 재사용합니다.",
+          "섹터 41의 PC1은 레이블과 저장 설정, CommD를 낸다. PC2는 CommR과 CommD를 낸다. C1은 기본 증명과 커밋값, 복제본 식별자, 시드와 티켓을 넘긴다. C2에서 검증한 증명 바이트를 얻는다.",
+        boundary: "일반적인 증명 단계의 의존 관계와 수학적 원리는 앞에서 다룬 설명을 따른다.",
         counterexample:
-          "다른 retry generation cache를 섞으면 stage 이름이 같아도 invalid입니다.",
+          "같은 단계라도 앞서 시도한 세대의 캐시와 섞이면 결과를 쓸 수 없다.",
       },
       {
         id: "filecoin-proof-parameter-artifact-binding",
         sectionId: "parameter-binding",
         intuition:
-          "Sector와 증명 parameters, cache 목록을 하나의 봉인된 manifest로 만듭니다.",
+          "섹터와 증명 파라미터, 캐시 목록을 한 번 정하면 바꿀 수 없도록 함께 기록한다.",
         workedExample:
-          "같은 bytes라도 ticket이나 parameter manifest가 바뀌면 generation이 달라집니다.",
-        boundary: "Filename/sector label을 integrity proof로 보지 않습니다.",
+          "데이터의 바이트가 같아도 티켓이나 파라미터 목록이 바뀌면 세대가 달라진다.",
+        boundary: "파일 이름과 섹터 크기만으로는 무결성을 확인할 수 없다.",
         counterexample:
-          "Old cache directory를 digest 검사 없이 hit로 처리하면 안 됩니다.",
+          "기존 캐시 디렉터리가 있어도 요약값을 확인하기 전에는 다시 쓰지 않는다.",
       },
       {
         id: "bellperson-accelerator-work-split",
         sectionId: "accelerator-split",
         intuition:
-          "FFT/MSM 일부만 GPU로 보내고 나머지 orchestration과 검증은 전체 시간에 남깁니다.",
-        workedExample: "40%를 4배 가속하면 전체 상한은 1.43x입니다.",
-        boundary: "Pinned bellperson snapshot의 integration만 설명합니다.",
+          "FFT와 MSM의 일부를 GPU에서 처리해도 나머지 작업을 조정하고 검증하는 시간은 남는다.",
+        workedExample: "전체 시간의 40%를 차지하는 구간이 네 배 빨라지면 전체 속도는 최대 약 1.43배다.",
+        boundary: "여기서 설명하는 가속기 연결 방식은 지정한 판의 벨퍼슨에 한정한다.",
         counterexample:
-          "MSM kernel 10x를 Filecoin proof 10x로 부르면 Amdahl 경계를 무시합니다.",
+          "MSM 커널의 속도가 열 배가 되어도 전체 실링 속도는 암달의 법칙에 따라 나머지 구간의 영향을 받는다.",
       },
       {
         id: "filecoin-proof-deadline-release-gate",
         sectionId: "release-gate",
-        intuition: "정답과 retry 여유를 함께 만족한 proof job만 배포합니다.",
-        workedExample: "100-(10+60+5+15+5)=5분 slack입니다.",
+        intuition: "증명이 검증을 통과하고 재시도할 시간도 남아야 새 구현을 채택한다.",
+        workedExample: "100분에서 10분, 60분, 5분, 15분, 5분을 차례로 빼면 5분이 남는다.",
         boundary:
-          "Network deadline 고정 숫자는 versioned 운영 config에서 가져옵니다.",
+          "실제 마감 시간은 판본을 기록해 둔 네트워크 운영 설정에서 확인한다.",
         counterexample:
-          "Average kernel이 빨라도 p95+queue+retry가 deadline을 넘으면 release하지 않습니다.",
+          "커널의 평균 시간이 줄어도 실행 시간의 95백분위수에 대기와 재시도 등을 더해 마감을 넘기면 채택하지 않는다.",
       },
     ],
     conceptStages: [
       {
-        label: "00 workflow",
-        relation: "일반 proof DAG·field/hash·MSM/NTT를 재사용합니다.",
+        label: "00 처리 순서",
+        relation: "증명 단계의 의존 관계와 유한체, 해시, MSM과 NTT의 원리를 적용한다.",
         concepts: ["gpu-proof-stage-dag", "proof-msm-ntt-workload-contract"],
       },
       {
-        label: "01 artifacts",
-        relation: "Filecoin phase와 parameter/cache identity를 묶습니다.",
+        label: "01 단계별 결과",
+        relation: "파일코인 실링의 각 단계에 사용할 파라미터와 캐시를 식별한다.",
         concepts: [
           "filecoin-proof-phase-artifact-chain",
           "filecoin-proof-parameter-artifact-binding",
         ],
       },
       {
-        label: "02 accelerate",
-        relation: "Bellperson의 실제 FFT/MSM work split을 적용합니다.",
+        label: "02 가속 구간",
+        relation: "벨퍼슨이 FFT와 MSM을 나눠 처리하는 방식으로 가속할 구간을 찾는다.",
         concepts: ["bellperson-accelerator-work-split"],
       },
       {
-        label: "03 release",
-        relation: "Verifier와 deadline slack을 검사합니다.",
+        label: "03 채택 조건",
+        relation: "별도 검증기로 확인하고 마감까지 얼마나 여유가 있는지 계산한다.",
         concepts: ["filecoin-proof-deadline-release-gate"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "Sector 41의 PC1→PC2→C1→C2 output fields를 순서대로 쓰세요.",
+        question: "섹터 41을 처리할 때 PC1, PC2, C1, C2는 각각 어떤 값을 넘기는가?",
         answerChecklist: [
-          "PC1 labels/config/comm_d",
-          "PC2 comm_r/comm_d",
-          "C1 vanilla_proofs/comm_r/comm_d/replica_id/seed/ticket",
-          "C2 proof Vec<u8>",
-          "post-seal verify_seal",
-          "independent release verification",
+          "PC1은 레이블과 저장 설정, CommD를 낸다.",
+          "PC2는 CommR과 CommD를 낸다.",
+          "C1은 기본 증명과 CommR, CommD, 복제본 식별자, 시드와 티켓을 넘긴다.",
+          "C2는 증명을 바이트 벡터 Vec<u8>로 저장한다.",
+          "seal_commit_phase2 안에서 verify_seal로 검증한다.",
+          "채택 전에 별도 검증기로 한 번 더 확인한다.",
         ],
         requiredConcepts: ["filecoin-proof-phase-artifact-chain"],
         sectionId: "phase-chain",
@@ -149888,62 +149922,68 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "ready(v) 조건의 done·generation·declared input을 설명하세요.",
+          "ready(v)에서 완료 여부와 세대, 지정한 입력은 각각 왜 확인하는가?",
         answerChecklist: [
-          "validated done",
-          "same generation",
-          "artifact manifest",
-          "all predecessors",
-          "fail closed",
+          "먼저 검증까지 끝나야 한다.",
+          "같은 세대여야 한다.",
+          "결과물이 입력 목록에 있어야 한다.",
+          "선행 단계가 모두 이 조건을 만족해야 한다.",
+          "하나라도 어긋나면 처리를 멈춘다.",
         ],
         requiredConcepts: ["filecoin-proof-phase-artifact-chain"],
         sectionId: "phase-chain",
       },
       {
         level: "basic",
-        question: "Job generation digest의 q,s,a,P,I,K,r을 설명하세요.",
+        question: "작업 세대를 구분할 때 쓰는 q, s, a, P, I, K, r은 각각 무엇을 뜻하는가?",
         answerChecklist: [
-          "proof type",
-          "sector profile",
-          "API",
-          "parameters",
-          "inputs",
-          "cache",
-          "revision",
+          "q는 증명 종류다.",
+          "s는 섹터 설정이다.",
+          "a는 호출 규약의 판본이다.",
+          "P는 파라미터 목록이다.",
+          "I는 공개 입력과 비공개 입력이다.",
+          "K는 단계별 캐시 목록이다.",
+          "r은 구현 판본이다.",
         ],
         requiredConcepts: ["filecoin-proof-parameter-artifact-binding"],
         sectionId: "parameter-binding",
       },
       {
         level: "basic",
-        question: "f=0.4,s=4의 Amdahl speedup 상한을 계산하세요.",
-        answerChecklist: ["0.6", "0.1", "1/0.7", "1.43", "illustrative"],
-        requiredConcepts: ["bellperson-accelerator-work-split"],
-        sectionId: "accelerator-split",
-      },
-      {
-        level: "basic",
-        question: "Kernel time과 C2/proof end-to-end가 다른 이유를 설명하세요.",
+        question: "기존 시간의 40%를 차지하는 구간이 네 배 빨라지면 암달의 법칙에 따른 전체 속도의 상한은 얼마인가?",
         answerChecklist: [
-          "cache I/O",
-          "synthesis",
-          "transfer",
-          "sync",
-          "fallback",
-          "verification",
+          "그대로인 몫은 0.6이다.",
+          "가속한 몫은 0.4÷4로 0.1이다.",
+          "전체 속도의 상한은 1÷0.7이다.",
+          "약 1.43배다.",
+          "예시로 정한 비율이다.",
         ],
         requiredConcepts: ["bellperson-accelerator-work-split"],
         sectionId: "accelerator-split",
       },
       {
         level: "basic",
-        question: "본문 deadline 예제의 slack을 계산하세요.",
+        question: "GPU 커널 시간과 C2 전체 시간, 증명을 받아 검증하기까지의 시간이 서로 다른 이유는 무엇인가?",
         answerChecklist: [
-          "100",
-          "95 total",
-          "5 minutes",
-          "positive",
-          "retry included",
+          "캐시 입출력 시간이 든다.",
+          "회로를 합성한다.",
+          "자료를 전송한다.",
+          "완료를 기다려 동기화한다.",
+          "실패하면 다른 경로로 재시도한다.",
+          "마지막에 검증한다.",
+        ],
+        requiredConcepts: ["bellperson-accelerator-work-split"],
+        sectionId: "accelerator-split",
+      },
+      {
+        level: "basic",
+        question: "마감이 100분인 예시에서 재시도와 운영 여유까지 빼면 몇 분이 남는가?",
+        answerChecklist: [
+          "마감은 100분이다.",
+          "전체 예산은 95분이다.",
+          "5분이 남는다.",
+          "여유가 양수다.",
+          "재시도 시간도 포함했다.",
         ],
         requiredConcepts: ["filecoin-proof-deadline-release-gate"],
         sectionId: "release-gate",
@@ -149951,14 +149991,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Stale/truncated/wrong-parameter cache failure matrix를 설계하세요.",
+          "오래된 캐시, 잘린 파일, 다른 파라미터를 쓴 경우를 표로 나누어 어떻게 검사하고 거절할까?",
         answerChecklist: [
-          "size",
-          "digest",
-          "schema",
-          "generation",
-          "typed reject",
-          "no next phase",
+          "파일 크기를 대조한다.",
+          "요약값을 확인한다.",
+          "파일 형식을 대조한다.",
+          "작업 세대를 비교한다.",
+          "원인을 구분해 거절한다.",
+          "다음 단계를 실행하지 않는다.",
         ],
         requiredConcepts: ["filecoin-proof-parameter-artifact-binding"],
         sectionId: "release-gate",
@@ -149966,14 +150006,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "GPU OOM·timeout·wrong MSM/FFT output fallback suite를 설계하세요.",
+          "GPU 메모리가 부족하거나 시간 제한을 넘기거나 MSM과 FFT의 출력이 다를 때 대체 경로를 어떻게 시험할까?",
         answerChecklist: [
-          "cancel generation",
-          "CPU/reference",
-          "same inputs",
-          "independent verify",
-          "reason",
-          "no stale cache",
+          "실패한 세대의 작업을 취소한다.",
+          "CPU나 기준 구현으로 재시도한다.",
+          "같은 입력을 쓴다.",
+          "결과를 따로 검증한다.",
+          "실패 이유를 기록한다.",
+          "이전 시도의 캐시는 쓰지 않는다.",
         ],
         requiredConcepts: [
           "bellperson-accelerator-work-split",
@@ -149984,15 +150024,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Cold/warm cache와 disk/GPU/queue p50/p95 benchmark를 설계하세요.",
+          "캐시가 비었을 때와 찼을 때 디스크와 GPU, 대기열의 50백분위수와 95백분위수를 어떻게 비교할까?",
         answerChecklist: [
-          "proof profile",
-          "artifact digests",
-          "cold/warm",
-          "stage events",
-          "wall",
-          "host/VRAM",
-          "failures",
+          "같은 증명 설정을 쓴다.",
+          "결과물의 요약값을 맞춘다.",
+          "비어 있는 캐시와 채운 캐시를 나눠 잰다.",
+          "단계별 시작과 끝을 기록한다.",
+          "전체 경과 시간을 잰다.",
+          "호스트 메모리와 그래픽 메모리 사용량을 잰다.",
+          "실패도 집계에 넣는다.",
         ],
         requiredConcepts: ["filecoin-proof-deadline-release-gate"],
         sectionId: "release-gate",
@@ -150000,14 +150040,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Bad release의 generation isolation·rollback receipt를 작성하세요.",
+          "새 구현에 문제가 생겨 해당 세대를 격리하고 이전 판으로 되돌릴 때 무엇을 기록할까?",
         answerChecklist: [
-          "rust-fil/bellperson SHA",
-          "parameter/cache digest",
-          "failed verifier/deadline",
-          "previous artifact",
-          "retry/fallback",
-          "proof receipt",
+          "rust-fil-proofs와 벨퍼슨의 커밋 식별자를 남긴다.",
+          "파라미터와 캐시의 요약값을 남긴다.",
+          "검증 실패나 마감 초과를 기록한다.",
+          "복구할 이전 결과물을 지정한다.",
+          "재시도와 대체 경로를 적는다.",
+          "증명 검증 기록을 남긴다.",
         ],
         requiredConcepts: ["filecoin-proof-deadline-release-gate"],
         sectionId: "release-gate",
@@ -150017,35 +150057,35 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "rust-fil-proofs seal API · d451d23",
         href: "https://github.com/filecoin-project/rust-fil-proofs/blob/d451d23ba6dcabd107e66b2f9c6531887b17fd3d/filecoin-proofs/src/api/seal.rs",
-        problem: "Sealing phases와 disk/cache artifacts를 연결해야 합니다.",
-        contribution: "Pinned phase APIs·checks·Groth16 integration",
-        assumptions: "해당 PoRep config/API feature를 고정합니다.",
-        evidenceScope: "Snapshot orchestration입니다.",
-        notClaim: "현재 network policy·고정 phase time/GPU 비율이 아닙니다.",
+        problem: "실링의 각 단계가 디스크와 캐시에 남기는 결과물을 다음 단계에 연결해야 한다.",
+        contribution: "실링 단계별 함수와 검증 과정, 그로스16을 연결하는 방식을 보여 준다.",
+        assumptions: "해당 복제 증명의 설정과 호출 규약에서 쓸 기능을 고정한다.",
+        evidenceScope: "지정한 판에서 실링 단계 사이의 작업을 조정하는 방식을 보여 준다.",
+        notClaim: "현재 네트워크 정책과 단계별 고정 시간, GPU가 맡는 비율은 이 코드로 알 수 없다.",
         sectionId: "paper-fil-seal-api",
       },
       {
         title: "rust-fil-proofs parameter manifest · d451d23",
         href: "https://github.com/filecoin-project/rust-fil-proofs/blob/d451d23ba6dcabd107e66b2f9c6531887b17fd3d/fil-proofs-param/parameters.json",
         problem:
-          "Parameter files의 identity와 integrity metadata가 필요합니다.",
-        contribution: "Pinned cache identifiers/digests/sizes",
-        assumptions: "같은 release/profile을 고정합니다.",
-        evidenceScope: "Parameter inventory입니다.",
+          "파라미터 파일을 식별하고 무결성을 확인할 정보가 필요하다.",
+        contribution: "파라미터 파일의 식별자와 요약값, 대상 섹터 크기를 제시한다.",
+        assumptions: "같은 배포판과 증명 설정에 해당하는 목록을 사용한다.",
+        evidenceScope: "해당 판본에서 사용하는 파라미터의 목록을 확인할 수 있다.",
         notClaim:
-          "Ceremony·network activation·local file correctness를 단독 보장하지 않습니다.",
+          "초기 설정 절차와 네트워크 적용 여부, 로컬 파일의 정확성은 별도로 확인해야 한다.",
         sectionId: "paper-fil-parameters",
       },
       {
         title: "bellperson Groth16 prover · 728306c",
         href: "https://github.com/filecoin-project/bellperson/blob/728306c8ee52f53dbd55ea02557affcdfb546ae7/src/groth16/prover/native.rs",
         problem:
-          "FFT/MSM work를 CPU/GPU resources와 오류 경계 안에서 조정해야 합니다.",
-        contribution: "Pinned accelerator orchestration",
-        assumptions: "Supported features/curve/device를 고정합니다.",
-        evidenceScope: "Bellperson integration snapshot입니다.",
+          "CPU와 GPU의 자원 및 오류 처리 조건에 맞게 FFT와 MSM 작업을 배분해야 한다.",
+        contribution: "가속기 자원을 배정하고 작업 순서를 조정하는 방식을 보여 준다.",
+        assumptions: "켜 둔 기능과 지원하는 곡선, 사용할 장치를 고정한다.",
+        evidenceScope: "해당 판의 벨퍼슨이 가속기와 작업을 조정하는 과정을 보여 준다.",
         notClaim:
-          "Filecoin 전체 fixed speedup·current mainnet dependency가 아닙니다.",
+          "파일코인의 전체 속도가 일정하게 빨라지거나 현재 주 네트워크가 이 판을 사용한다는 근거로 쓸 수 없다.",
         sectionId: "paper-bellperson-accelerator",
       },
     ],

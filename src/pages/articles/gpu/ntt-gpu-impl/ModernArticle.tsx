@@ -1,3 +1,5 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { TWIDDLE, BYTES } from "./viz/sectionHeads.shorts";
 import ContentBoundary from "@/components/articles/content-boundary";
 import { CitationBlock } from "@/components/ui/citation-block";
 import ExplainedFormula from "@/components/ui/explained-formula";
@@ -12,103 +14,121 @@ const CUDA = "https://docs.nvidia.com/cuda/archive/13.2.1/pdf/CUDA_C_Best_Practi
 export default function ModernNttGpuArticle() {
   return <article className="space-y-14">
     <section id="overview" className="space-y-6">
-      <header className="space-y-3"><p className="text-sm font-semibold text-primary">N=8 배열 하나를 끝까지 따라가기</p><h2 className="text-3xl font-bold tracking-tight">GPU NTT는 빠른 butterfly보다 배열 순서를 지키는 일이 먼저다</h2></header>
-      <p className="text-lg leading-8 text-foreground/90"><strong>Thread가 읽을 pair, 곱할 twiddle, 다음 stage가 기다릴 경계, 최종 배열 순서를 한 계약으로 묶어야 합니다.</strong> 하나라도 다르면 길이는 같아도 다른 transform입니다.</p>
-      <p>이 작업을 number theoretic transform(NTT)의 GPU launch plan이라고 부릅니다. Field, root of unity, forward/inverse 수식은 <a className="text-primary hover:underline" href="/cs/crypto/fft#dft">NTT 정본</a>에서 먼저 설명합니다. 여기서는 같은 transform을 pinned sppark의 Cooley–Tukey(CT)·Gentleman–Sande(GS) kernels, bit-reversal, coset power pass로 실행하는 구현 경계만 소유합니다.</p>
+      <header className="space-y-3">
+        <p className="text-sm font-semibold text-primary">여덟 칸 배열의 변환과 복원</p>
+        <h2 className="text-3xl font-bold tracking-tight">원소 수는 같은데 왜 답이 다를까</h2>
+        <ModernNttGpuViz />
+      </header>
+      <p className="text-lg leading-8 text-foreground/90">계수 여덟 개를 GPU에 보냈더니 값 여덟 개가 돌아왔다. 번호를 0부터 셀 때 3번과 6번 칸이 서로 바뀌어 있다면, 먼저 어느 순서로 받기로 했는지 살펴야 한다.</p>
+      <p>유한체에서 다항식의 계수를 여러 점에서의 값으로 바꾸는 계산을 수론적 변환(NTT)이라고 한다. <a className="text-primary hover:underline" href="/cs/crypto/fft#dft">NTT의 수학적 원리</a>에서 유한체와 단위근, 정변환과 역변환의 식을 다룬다.</p>
+      <p>여기서는 <code>sppark</code>의 특정 판이 쿨리·튜키(CT)와 젠틀맨·샌드(GS) 커널을 고르고 비트 순서를 뒤집는 과정을 본다. 평가할 점들을 일정한 배수로 옮기는 코셋 변환에서 거듭제곱을 언제 곱하는지도 확인한다.</p>
       <div className="space-y-3">
-        <p>고정 예제는 N=8 coefficient buffer를 evaluation form으로 바꾼 뒤 inverse로 복원하는 workload입니다. 호출 receipt에는 field와 N, root/domain id와 direction을 적습니다.</p>
-        <p>Coset, input/output order, normalization과 backend SHA도 같은 자리에 넣습니다. 하나라도 빠지면 길이가 같은 잘못된 배열이 성공처럼 보입니다.</p>
+        <p>길이 8의 계수 배열을 변환한 뒤 역변환으로 복원해 보자. 어느 두 원소를 읽고 어떤 값을 곱하는지, 다음 단계 전에 어느 작업까지 기다릴지 정해야 한다.</p>
+        <p>호출할 때 유한체와 배열 길이, 단위근과 평가 영역의 식별자, 변환 방향을 기록한다. 코셋과 입출력 순서, 정규화 규칙, 실행 코드의 커밋 식별자도 남긴다. 길이가 같은 배열도 이 조건에 따라 뜻이 달라진다.</p>
       </div>
-      <ModernNttGpuViz />
       <ContentBoundary article="ntt-gpu-impl" />
     </section>
 
     <section id="stage-tile" className="space-y-6">
-      <header><p className="text-sm font-semibold text-primary">01 · Stage tile</p><h2 className="mt-2 text-2xl font-bold">한 thread의 butterfly index를 먼저 증명하고 여러 stage를 tile로 묶는다</h2></header>
-      <ExplainedFormula question="Radix-2 stage s에서 thread t가 어느 두 원소를 읽을까?" idea={<>Stage의 half-span h를 기준으로 thread를 group과 group 안 j로 나누면 겹치지 않는 butterfly pair를 만듭니다.</>} formula={String.raw`h=2^s,\quad j=t\bmod h,\quad g=\left\lfloor\frac{t}{h}\right\rfloor,\quad (i_0,i_1)=(2hg+j,\,2hg+j+h)`}
-      annotatedFormula={String.raw`\underbrace{h=2^s}_{\text{pair 간 거리}},\quad \underbrace{j=t\bmod h}_{\text{group 안 위치}},\quad \underbrace{g=\left\lfloor\frac{t}{h}\right\rfloor}_{\text{몇 번째 group}},\quad (i_0,i_1)=\underbrace{(2hg+j,\,2hg+j+h)}_{\text{겹치지 않는 pair}}`}
+      <header>
+        <p className="text-sm font-semibold text-primary">01 · 짝과 동기화</p>
+        <h2 className="mt-2 text-2xl font-bold">3번 스레드는 왜 5번과 7번을 읽을까</h2>
+        <StageTileViz />
+      </header>
+      <ExplainedFormula question="한 단계에서 스레드마다 어느 두 원소를 맡길까?" idea={<>두 입력을 받아 두 출력을 만드는 계산을 나비 연산이라고 한다. 한 단계의 두 입력 사이 거리가 h이면 길이 2h의 묶음마다 h쌍을 겹치지 않게 만든다.</>} mobileFormula={"\\begin{aligned}h&=2^s,\\quad j=t\\bmod h\\\\g&=\\left\\lfloor t/h\\right\\rfloor\\\\i_0&=2hg+j\\\\i_1&=i_0+h\\end{aligned}"} formula={String.raw`h=2^s,\quad j=t\bmod h,\quad g=\left\lfloor\frac{t}{h}\right\rfloor,\quad (i_0,i_1)=(2hg+j,\,2hg+j+h)`}
+      annotatedFormula={String.raw`\begin{gathered}\underbrace{h=2^s}_{\text{두 입력 사이 거리}},\quad \underbrace{j=t\bmod h}_{\text{묶음 안의 위치}},\\[6pt]\underbrace{g=\left\lfloor\frac{t}{h}\right\rfloor}_{\text{묶음 번호}},\quad (i_0,i_1)=\underbrace{(2hg+j,\,2hg+j+h)}_{\text{두 입력의 번호}}\end{gathered}`}
       operations={[
-  { expression: String.raw`h=2^s`, annotation: ["stage s의 butterfly 두 입력 사이 거리","N=8, s=1이면 h=2"] },
-  { expression: String.raw`j=t\bmod h`, annotation: ["thread t를 길이 2h group 안 offset과","group 번호로 나눕니다","t=3 → j=1, g=1"] },
-  { expression: String.raw`(2hg+j,\,2hg+j+h)`, annotation: ["group 시작 2hg에 j를 더한 위치와","h만큼 떨어진 위치를 짝짓습니다","2·2·1+1 = 5 → (5, 7)"] },
+  { expression: String.raw`h=2^s`, annotation: ["s번 단계에서 짝의 거리는 2의 s제곱이다.","길이 8에서 s=1이면 거리는 2다."] },
+  { expression: String.raw`j=t\bmod h`, annotation: ["스레드의 논리 번호 t를 거리 h로 나눈다.","나머지는 묶음 안의 위치이고 몫은 묶음 번호다.","3을 2로 나누면 둘 다 1이다."] },
+  { expression: String.raw`(2hg+j,\,2hg+j+h)`, annotation: ["길이 2h인 묶음의 시작점에 j를 더한다.","그 위치에서 h만큼 떨어진 원소를 짝으로 고른다.","2×2×1+1=5이므로 짝은 (5, 7)이다."] },
 ]} terms={[
-        {symbol:"s",name:"Stage index",description:"0부터 log₂N−1까지 butterfly span을 정합니다."},
-        {symbol:"h",name:"Half-span",description:"Butterfly 두 입력 사이 거리입니다."},
-        {symbol:"t",name:"Logical butterfly index",description:"0부터 N/2−1까지 독립 pair 하나를 가리킵니다."},
-        {symbol:"j",name:"In-group offset",description:"현재 2h group 안 첫 입력 위치입니다."},
-        {symbol:"g",name:"Group index",description:"길이 2h인 butterfly group 번호입니다."},
-        {symbol:"i_0,i_1",name:"Input indices",description:"한 butterfly가 읽고 쓰는 두 array indices입니다."},
-      ]} assumptions={["N은 field가 지원하는 2의 거듭제곱 domain이며 t<N/2입니다.","이 index 식은 radix-2 설명용입니다. Pinned sppark의 mixed-radix launch details를 같은 식으로 단정하지 않습니다."]} interpretation="N=8,s=1이면 h=2입니다. t=3은 j=1,g=1이므로 indices (5,7)을 처리합니다." />
-      <StageTileViz />
+        {symbol:"s",name: "단계 번호", description: "0부터 log₂N−1까지의 번호로 짝의 거리를 정한다."},
+        {symbol:"h",name: "짝의 거리", description: "나비 연산에서 한 쌍을 이루는 두 입력 사이의 거리다."},
+        {symbol:"t",name: "나비 연산의 번호", description: "0부터 N/2−1까지 독립된 쌍 하나를 가리킨다."},
+        {symbol:"j",name: "묶음 안의 위치", description: "길이 2h인 구간 안에서 첫 입력이 놓일 위치다."},
+        {symbol:"g",name: "묶음 번호", description: "길이 2h인 구간을 0부터 세어 붙인 번호다."},
+        {symbol:"i_0,i_1",name: "두 입력 번호", description: "한 나비 연산에서 읽고 쓰는 두 칸의 번호다."},
+      ]} assumptions={["N은 해당 유한체가 지원하는 2의 거듭제곱이고 t는 N/2보다 작다.","둘씩 묶는 기수 2의 예시다. 여러 기수를 섞는 sppark의 실제 실행 배치는 별도로 확인한다."]} interpretation="N=8이고 s=1이면 h=2다. t=3에서는 j와 g가 모두 1이므로 5번과 7번을 읽는다." />
       <div className="space-y-3">
-        <p>Shared memory에 여러 stages를 묶으면 global traffic이 줄어듭니다. 대신 block 안 barrier, shared capacity와 bank mapping이 새 제약으로 붙습니다.</p>
-        <p>Tile 밖 stage에는 kernel boundary나 검증된 global synchronization이 필요합니다. Block barrier만으로는 grid 전체 순서를 만들지 못합니다.</p>
+        <p>블록 하나가 공유 메모리에 올려 함께 처리할 원소 묶음을 타일이라고 한다. 여러 단계를 타일 안에서 이어서 처리하면 전역 메모리 접근을 줄일 수 있다. 블록 안의 대기 지점과 공유 메모리 용량, 메모리 뱅크의 배치를 확인한다.</p>
+        <p>다른 블록의 타일에서 값을 읽으려면 앞선 커널이 끝난 뒤 다음 커널을 시작하거나 검증된 전역 동기화 방식을 쓴다. 블록 안에서 기다리는 것만으로는 모든 블록의 순서를 맞출 수 없다.</p>
       </div>
     </section>
 
     <section id="twiddle-contract" className="space-y-6">
-      <header><p className="text-sm font-semibold text-primary">02 · Twiddle contract</p><h2 className="mt-2 text-2xl font-bold">Twiddle table은 값 배열이 아니라 field·direction·stage index의 artifact다</h2></header>
-      <ExplainedFormula question="Butterfly의 twiddle이 두 output을 어떻게 만들까?" idea={<>두 번째 입력에 현재 stage의 root power를 곱한 뒤 합과 차를 동시에 계산합니다.</>} formula={String.raw`u=x_{i_0},\quad v=\omega^{q(s,j)}x_{i_1},\quad (y_{i_0},y_{i_1})=(u+v,\,u-v)`}
-      annotatedFormula={String.raw`\underbrace{u=x_{i_0}}_{\text{첫 입력 그대로}},\quad \underbrace{v=\omega^{q(s,j)}x_{i_1}}_{\text{둘째 입력×twiddle}},\quad (y_{i_0},y_{i_1})=\underbrace{(u+v,\,u-v)}_{\text{합과 차 동시 출력}}`}
+      <header>
+        <p className="text-sm font-semibold text-primary">02 · 회전 인자</p>
+        <h2 className="mt-2 text-2xl font-bold">두 번째 입력에 어떤 값을 곱할까</h2>
+        <ShortExplainer spec={TWIDDLE} />
+      </header>
+      <ExplainedFormula question="나비 연산은 두 원소를 어떻게 바꿀까?" idea={<>쿨리·튜키 방식의 한 예다. 둘째 입력에 단위근의 거듭제곱을 곱한다. 이렇게 얻은 값과 첫 입력으로 합과 차를 구한다. 여기에 곱하는 단위근의 거듭제곱이 회전 인자다.</>} mobileFormula={"\\begin{aligned}u&=x_{i_0}\\\\v&=\\omega^{q(s,j)}x_{i_1}\\\\y_{i_0}&=u+v\\\\y_{i_1}&=u-v\\end{aligned}"} formula={String.raw`u=x_{i_0},\quad v=\omega^{q(s,j)}x_{i_1},\quad (y_{i_0},y_{i_1})=(u+v,\,u-v)`}
+      annotatedFormula={String.raw`\begin{gathered}\underbrace{u=x_{i_0}}_{\text{첫 입력}},\quad \underbrace{v=\omega^{q(s,j)}x_{i_1}}_{\text{둘째 입력과 회전 인자의 곱}},\\[6pt](y_{i_0},y_{i_1})=\underbrace{(u+v,\,u-v)}_{\text{합과 차}}\end{gathered}`}
       operations={[
-  { expression: String.raw`\omega^{q(s,j)}x_{i_1}`, annotation: ["stage·offset·방향이 정한 root power를","둘째 입력에 곱합니다","direction tag가 반대면 round-trip 실패"] },
-  { expression: String.raw`(u+v,\,u-v)`, annotation: ["같은 field에서 합과 차를 두 output으로","한 butterfly가 두 위치를 함께 갱신"] },
+  { expression: String.raw`\omega^{q(s,j)}x_{i_1}`, annotation: ["단계와 자리, 변환 방향에 맞는 회전 인자를 고른다.","둘째 입력에 곱한다.","방향이 다르면 복원에 실패할 수 있다."] },
+  { expression: String.raw`(u+v,\,u-v)`, annotation: ["같은 유한체에서 합과 차를 구한다.","한 쌍의 두 칸에 기록한다."] },
 ]} terms={[
-        {symbol:"x",name:"Stage input",description:"현재 stage가 읽는 field-element buffer입니다."},
-        {symbol:"y",name:"Stage output",description:"Butterfly 결과 buffer이며 in-place일 수도 있습니다."},
-        {symbol:"i_0,i_1",name:"Butterfly indices",description:"Stage tile mapping이 정한 두 positions입니다."},
-        {symbol:"u,v",name:"Butterfly temporaries",description:"첫 input과 twiddle을 곱한 둘째 input입니다."},
-        {symbol:String.raw`\omega`,name:"Root of unity",description:"고정 field에서 N차 primitive root입니다."},
-        {symbol:"q(s,j)",name:"Twiddle exponent map",description:"Direction·decimation·stage·offset이 정하는 exponent입니다."},
-      ]} assumptions={["모든 연산은 같은 finite field에서 하며 inverse는 inverse root와 최종 N⁻¹ scaling 계약을 따릅니다.","Twiddle layout과 q mapping은 implementation revision에 고정하며 CT와 GS table을 무심코 공유하지 않습니다."]} interpretation="ω table이 맞아도 direction tag가 반대면 round-trip은 실패합니다. 단순 값 checksum보다 field/domain/direction을 포함한 artifact key가 필요합니다." />
-      <div id="paper-sppark-ntt"><CitationBlock type="code" citeKey={1} source="sppark ntt.cuh · commit 17278d7" href={SPPARK_NTT}><p><strong>문제:</strong> Direction·input order·coset에 맞춰 CT/GS NTT와 permutation을 조합해야 합니다.</p><p><strong>핵심 기여:</strong> Pinned source는 CT/GS launcher 선택, bit-reversal과 forward/inverse coset power placement를 구현합니다.</p><p><strong>중요 가정:</strong> Commit 17278d7의 NTTParameters, supported field/domain와 stream behavior를 고정합니다.</p><p><strong>근거 범위:</strong> 해당 implementation의 dispatch·ordering path입니다.</p><p><strong>일반화 금지:</strong> 모든 NTT library의 ordering이나 고정 kernel 수·속도를 뜻하지 않습니다.</p></CitationBlock></div>
+        {symbol:"x",name: "단계의 입력", description: "현재 단계에서 읽는 유한체 원소의 배열이다."},
+        {symbol:"y",name: "단계의 출력", description: "나비 연산의 결과 배열이다. 입력 배열에 다시 쓸 수도 있다."},
+        {symbol:"i_0,i_1",name: "두 위치", description: "타일 안에서 정한 입력 한 쌍의 번호다."},
+        {symbol:"u,v",name: "중간값", description: "첫 입력과 둘째 입력에 회전 인자를 곱한 값이다."},
+        {symbol:String.raw`\omega`,name: "단위근", description: "지정한 유한체에서 위수가 정확히 N인 원소다."},
+        {symbol:"q(s,j)",name: "회전 인자의 지수", description: "변환 방향과 분할 방식, 단계와 묶음 안의 위치에 따라 정한다."},
+      ]} assumptions={["모든 연산은 같은 유한체에서 한다. 역변환에는 역단위근을 쓰고 끝에서 N의 역원을 곱한다.","회전 인자를 담은 표와 지수 배치는 구현 판본에 맞춘다. CT와 GS에서 같은 표를 쓸 수 있는지 먼저 확인한다."]} interpretation="표 자체의 값은 맞아도 방향을 반대로 고르면 복원에 실패할 수 있다. 표의 검사값과 함께 유한체와 영역, 방향을 기록한다." />
+      <div id="paper-sppark-ntt"><CitationBlock type="code" citeKey={1} source="sppark ntt.cuh · commit 17278d7" href={SPPARK_NTT}><p><strong>sppark의 ntt.cuh</strong>는 변환 방향과 입출력 순서, 코셋 설정에 맞춰 CT와 GS를 고른다. 비트 순서를 뒤집는 시점과 코셋에 필요한 거듭제곱을 정변환과 역변환에서 곱하는 시점을 확인한다.</p><p>17278d7 판의 NTTParameters와 지원하는 유한체 및 영역, 스트림의 동작을 전제로 한다. 이 판이 고른 순서를 모든 라이브러리가 따르지는 않는다. 커널 개수와 속도도 달라질 수 있다.</p></CitationBlock></div>
     </section>
 
     <section id="permutation-plan" className="space-y-6">
-      <header><p className="text-sm font-semibold text-primary">03 · Permutation plan</p><h2 className="mt-2 text-2xl font-bold">Bit reversal을 없앤 것이 아니라 어느 경계에서 요구하는지 명시한다</h2></header>
-      <ExplainedFormula question="k-bit index의 bit-reversed 위치를 어떻게 계산할까?" idea={<>Index의 k개 binary digits 순서를 뒤집어 새 위치를 만듭니다.</>} formula={String.raw`i=\sum_{r=0}^{k-1}b_r2^r,\qquad rev_k(i)=\sum_{r=0}^{k-1}b_r2^{k-1-r}`}
-      annotatedFormula={String.raw`\underbrace{i=\sum_{r=0}^{k-1}b_r2^r}_{\text{i를 k bit로 분해}},\qquad \underbrace{rev_k(i)=\sum_{r=0}^{k-1}b_r2^{k-1-r}}_{\text{bit 순서를 뒤집은 위치}}`}
+      <header>
+        <p className="text-sm font-semibold text-primary">03 · 배열 순서</p>
+        <h2 className="mt-2 text-2xl font-bold">3번과 6번은 언제 자리를 바꿀까</h2>
+        <InPlaceSwapViz />
+      </header>
+      <ExplainedFormula question="칸 번호를 k비트로 쓰고 뒤집으면 어디로 갈까?" idea={<>맨 앞의 0도 자릿수에 포함한다. k개의 비트를 역순으로 읽어서 새 번호를 얻는다.</>} mobileFormula={"\\begin{aligned}i&=\\sum_{r=0}^{k-1}b_r2^r\\\\rev_k(i)&=\\sum_{r=0}^{k-1}b_r2^{k-1-r}\\end{aligned}"} formula={String.raw`i=\sum_{r=0}^{k-1}b_r2^r,\qquad rev_k(i)=\sum_{r=0}^{k-1}b_r2^{k-1-r}`}
+      annotatedFormula={String.raw`\underbrace{i=\sum_{r=0}^{k-1}b_r2^r}_{\text{원래 번호의 k비트}},\qquad \underbrace{rev_k(i)=\sum_{r=0}^{k-1}b_r2^{k-1-r}}_{\text{순서를 뒤집은 번호}}`}
       operations={[
-  { expression: String.raw`\sum_{r=0}^{k-1}b_r2^r`, annotation: ["index를 zero-pad한 k개 binary digit으로","N=8, k=3: i=3 = 011₂"] },
-  { expression: String.raw`\sum_{r=0}^{k-1}b_r2^{k-1-r}`, annotation: ["r번째 bit를 k-1-r 자리로 옮깁니다","011₂ → 110₂ = 6"] },
+  { expression: String.raw`\sum_{r=0}^{k-1}b_r2^r`, annotation: ["칸 번호의 앞쪽을 0으로 채워 k비트로 쓴다.","길이 8이면 3번은 011₂다."] },
+  { expression: String.raw`\sum_{r=0}^{k-1}b_r2^{k-1-r}`, annotation: ["r번 비트를 k−1−r번으로 옮긴다.","011₂를 뒤집으면 110₂이므로 6번이다."] },
 ]} terms={[
-        {symbol:"i",name:"Original index",description:"0부터 N−1까지의 array position입니다."},
-        {symbol:"k",name:"Index bits",description:"N=2^k를 표현하는 bit 수입니다."},
-        {symbol:"b_r",name:"Binary digit",description:"i의 r번째 낮은-order bit입니다."},
-        {symbol:"r",name:"Bit position",description:"0부터 k−1까지 순회하는 index입니다."},
-        {symbol:"rev_k(i)",name:"Bit-reversed index",description:"k bits의 순서를 뒤집어 얻은 position입니다."},
-      ]} assumptions={["N=2^k이고 index는 정확히 k bits로 zero-pad합니다.","CT/GS 및 in/out ordering 계약에 따라 별도 permutation pass가 필요 없을 수도 있지만 output tag는 남깁니다."]} interpretation="N=8,k=3에서 i=3=011₂이면 rev₃(i)=110₂=6입니다." />
-      <InPlaceSwapViz />
+        {symbol:"i",name: "원래 번호", description: "0부터 N−1까지의 배열 위치다."},
+        {symbol:"k",name: "번호의 비트 수", description: "N=2의 k제곱일 때 0부터 N−1까지의 번호를 표시하는 데 쓰는 비트 수다."},
+        {symbol:"b_r",name: "비트값", description: "i의 낮은 쪽에서 r번 비트의 값이다."},
+        {symbol:"r",name: "비트 위치", description: "0부터 k−1까지의 위치를 가리킨다."},
+        {symbol:"rev_k(i)",name: "뒤집은 번호", description: "k비트의 순서를 뒤집어 얻은 위치다."},
+      ]} assumptions={["N은 2의 k제곱이다. 앞을 0으로 채워 칸 번호를 정확히 k비트로 쓴다.","CT와 GS 및 입출력 순서의 조합에 따라 별도 재배치 과정을 생략할 수 있다. 이때도 결과의 순서를 표시한다."]} interpretation="길이 8의 배열에서 3번은 011₂다. 뒤집으면 110₂인 6번으로 간다." />
       <div className="space-y-3">
-        <p>In-place permutation은 pair를 한 번만 swap해야 합니다. Out-of-place permutation에는 별도 buffer와 read/write traffic이 듭니다.</p>
-        <p>Pinned kernels에는 작은 domain용 direct bit reversal과 shared memory를 쓰는 큰 domain path가 모두 있습니다. 그래서 “bit reverse는 항상 CPU 전처리”라고 일반화하지 않습니다.</p>
+        <p>같은 배열 안에서 바꿀 때는 한 쌍을 한 번만 맞바꾼다. 다른 배열에 쓴다면 별도의 저장 공간과 읽고 쓰는 비용이 든다.</p>
+        <p>이 판의 GPU 커널은 작은 영역에서 직접 순서를 뒤집고 큰 영역에서는 공유 메모리를 쓰는 경로도 갖추고 있다. CPU에서 미리 뒤집어 둘 필요가 있는지는 호출 규약에 달려 있다.</p>
       </div>
-      <div id="paper-sppark-permutation"><CitationBlock type="code" citeKey={2} source="sppark kernels.cu · commit 17278d7" href={SPPARK_KERNEL}><p><strong>문제:</strong> NTT input/output order와 coset powers를 GPU memory에 실제 배치해야 합니다.</p><p><strong>핵심 기여:</strong> Direct·shared-memory bit-reversal kernels와 LDE power kernels를 제공합니다.</p><p><strong>중요 가정:</strong> Commit 17278d7, lg_domain_size, launch bounds와 field type을 고정합니다.</p><p><strong>근거 범위:</strong> 해당 permutation·power kernel source입니다.</p><p><strong>일반화 금지:</strong> 고정 bandwidth·bank conflict·모든 domain 우위를 제공하지 않습니다.</p></CitationBlock></div>
+      <div id="paper-sppark-permutation"><CitationBlock type="code" citeKey={2} source="sppark kernels.cu · commit 17278d7" href={SPPARK_KERNEL}><p><strong>같은 판의 kernels.cu</strong>는 GPU에 원소를 배치하고 코셋의 거듭제곱을 적용한다. 직접 순서를 바꾸는 커널, 공유 메모리로 순서를 바꾸는 커널과 저차 확장(LDE)에 쓰는 거듭제곱 커널을 확인한다.</p><p>17278d7 판의 lg_domain_size와 실행 크기 제한, 유한체 자료형을 고정한다. 실제 대역폭과 뱅크 충돌 횟수, 영역별 성능은 따로 측정한다.</p></CitationBlock></div>
     </section>
 
     <section id="release-gate" className="space-y-6">
-      <header><p className="text-sm font-semibold text-primary">04 · Release gate</p><h2 className="mt-2 text-2xl font-bold">정답을 통과한 뒤 traffic과 시간을 잰다</h2></header>
+      <header>
+        <p className="text-sm font-semibold text-primary">04 · 검증과 측정</p>
+        <h2 className="mt-2 text-2xl font-bold">여덟 칸을 세 번 읽고 쓰면 몇 바이트가 필요할까</h2>
+        <ShortExplainer spec={BYTES} />
+      </header>
       <div className="space-y-3">
-        <p>검사 대상은 N=1·2·8과 zero, constant, basis vector입니다. Invalid domain, wrong root, wrong order와 coset mismatch도 함께 넣습니다.</p>
-        <p>작은 N은 O(N²) field DFT와 비교합니다. 큰 N은 pinned CPU NTT, round trip과 convolution identity에 맞춥니다.</p>
-        <p>Warm-up 뒤에는 stage별 events와 final sync, actual/requested bytes를 남깁니다. Field butterfly/s, occupancy, bank conflict, stall과 H2D/D2H도 함께 기록합니다.</p>
+        <p>길이가 1, 2, 8일 때 영벡터와 상수 벡터, 기저 벡터를 확인한다. 지원하지 않는 영역과 잘못된 단위근, 순서와 코셋이 맞지 않는 경우도 시험한다.</p>
+        <p>작은 배열은 유한체에서 직접 계산한 O(N²) 이산 푸리에 변환과 비교한다. 큰 배열은 판본을 고정한 CPU 구현과 대조한다. 역변환으로 원래 배열을 얻는지, 합성곱 관계도 성립하는지 확인한다.</p>
+        <p>준비 실행 후 단계별 이벤트와 마지막 동기화 시점, 요청한 바이트와 실제로 옮긴 바이트를 기록한다. 초당 나비 연산 수와 점유율, 뱅크 충돌과 대기 원인, 호스트와 GPU 사이의 양방향 전송 시간도 잰다.</p>
       </div>
-      <ExplainedFormula question="Out-of-place radix-2 NTT의 최소 requested traffic을 어떻게 추정할까?" idea={<>각 stage가 N field elements를 한 번 읽고 한 번 쓴다고 단순화해 stage 수만큼 합합니다.</>} formula={String.raw`B_{req}=2Ns_F\log_2N,\qquad BW_{req}=\frac{B_{req}}{t_{stages}}`}
-      annotatedFormula={String.raw`B_{req}=\underbrace{2Ns_F}_{\text{stage당 read+write}}\underbrace{\log_2N}_{\text{stage 수}},\qquad BW_{req}=\frac{B_{req}}{\underbrace{t_{stages}}_{\text{NTT kernel 시간}}}`}
+      <ExplainedFormula question="단계마다 별도 배열에 쓸 때 읽고 쓰는 양은 얼마일까?" idea={<>기수 2에서 단계마다 N개 원소를 한 번씩 읽고 다른 배열에 한 번씩 쓴다고 가정한다. 모든 단계의 요청량을 더한다.</>} mobileFormula={"\\begin{aligned}B_{req}&=2Ns_F\\log_2N\\\\BW_{req}&=\\frac{B_{req}}{t_{stages}}\\end{aligned}"} formula={String.raw`B_{req}=2Ns_F\log_2N,\qquad BW_{req}=\frac{B_{req}}{t_{stages}}`}
+      annotatedFormula={String.raw`B_{req}=\underbrace{2Ns_F}_{\text{단계별 읽기와 쓰기}}\underbrace{\log_2N}_{\text{단계 수}},\qquad BW_{req}=\frac{B_{req}}{\underbrace{t_{stages}}_{\text{커널 실행 시간}}}`}
       operations={[
-  { expression: String.raw`2Ns_F\log_2N`, annotation: ["stage마다 N개 원소를 한 번 읽고 쓰는","out-of-place 상한 모델","2×8×32B×3 = 1,536B"] },
-  { expression: String.raw`\frac{B_{req}}{t_{stages}}`, annotation: ["알고리즘 요청 bytes를 stage 시간으로 나눔","HBM achieved BW와는 따로 기록"] },
+  { expression: String.raw`2Ns_F\log_2N`, annotation: ["단계마다 N개를 읽고 N개를 쓴다.","전역 메모리에 매번 쓰는 경우의 단순 모형이다.","2×8×32×3=1,536바이트다."] },
+  { expression: String.raw`\frac{B_{req}}{t_{stages}}`, annotation: ["요청한 바이트 수를 단계를 실행한 시간으로 나눈다.","고대역폭 메모리의 실제 대역폭은 따로 기록한다."] },
 ]} terms={[
-        {symbol:"B_{req}",name:"Requested bytes",description:"Cache·transaction amplification 전 algorithmic read/write bytes입니다."},
-        {symbol:"N",name:"Domain size",description:"Transform field elements 수입니다."},
-        {symbol:"s_F",name:"Field element bytes",description:"Device internal representation의 aligned element 크기입니다."},
-        {symbol:String.raw`\log_2N`,name:"Radix-2 stage count",description:"N이 2의 거듭제곱일 때의 stages 수입니다."},
-        {symbol:"BW_{req}",name:"Requested bandwidth",description:"Algorithmic bytes를 measured stage time으로 나눈 값입니다."},
-        {symbol:"t_{stages}",name:"Stage-chain time",description:"Permutation/transfer 제외 여부를 명시한 NTT kernel events 시간입니다."},
-      ]} assumptions={["모든 stage가 out-of-place global pass라는 상한 모델이며 fused shared-memory stages는 이 traffic보다 작을 수 있습니다.","Profiler actual transactions와 cache hit를 별도 기록하며 requested BW를 HBM achieved BW로 부르지 않습니다."]} interpretation="N=8,sF=32B이면 단순 requested traffic은 2×8×32×3=1,536B입니다." />
-      <div id="paper-cuda-ntt"><CitationBlock type="paper" citeKey={3} source="CUDA C++ Best Practices Guide 13.2.1" href={CUDA}><p><strong>문제:</strong> Kernel timing과 requested/actual bandwidth를 올바른 동기화 경계에서 비교해야 합니다.</p><p><strong>핵심 기여:</strong> CUDA event, effective bandwidth, coalescing과 correctness-first 절차를 설명합니다.</p><p><strong>중요 가정:</strong> CUDA 13.2.1과 target GPU properties·compiler를 고정합니다.</p><p><strong>근거 범위:</strong> 측정과 memory behavior 방법론입니다.</p><p><strong>일반화 금지:</strong> 특정 tile·radix·occupancy가 항상 최적이라는 뜻은 아닙니다.</p></CitationBlock></div>
-      <p className="text-sm leading-6 text-muted-foreground">고정한 sppark commit 17278d7의 <code>ntt.cuh</code>와 <code>kernels.cu</code>는 2026-11-02 upstream HEAD 69440fd와 SHA-256이 각각 일치했습니다. 이는 source path가 유지됐다는 확인이며 새 GPU의 성능 보장은 아닙니다.</p>
-      <aside className="rounded-lg border border-border bg-muted/20 p-5 text-sm leading-6 text-muted-foreground"><strong className="text-foreground">Article-only 역검사 10/10:</strong> thread pair, butterfly, twiddle artifact, bit reversal, coset/order boundary, buffer traffic, reference fixtures, invalid domain, measurement와 rollback을 이 글만으로 다뤄야 합니다. Round-trip·convolution·p95 중 하나라도 기준을 넘으면 이전 kernel plan으로 되돌립니다.</aside>
+        {symbol:"B_{req}",name: "요청한 양", description: "캐시와 실제 전송 단위의 영향을 반영하기 전의 읽기와 쓰기 바이트 수다."},
+        {symbol:"N",name: "영역의 크기", description: "변환할 유한체 원소의 개수다."},
+        {symbol:"s_F",name: "원소의 크기", description: "GPU의 정렬 조건까지 반영한 원소 하나의 바이트 수다."},
+        {symbol:String.raw`\log_2N`,name: "단계 수", description: "N이 2의 거듭제곱일 때 기수 2로 변환하는 단계의 수다."},
+        {symbol:"BW_{req}",name: "요청 대역폭", description: "요청한 바이트 수를 실측한 단계 실행 시간으로 나눈 값이다."},
+        {symbol:"t_{stages}",name: "단계 실행 시간", description: "이벤트로 잰 NTT 커널 시간이다. 재배치와 전송의 포함 여부를 명시한다."},
+      ]} assumptions={["모든 단계가 따로 전역 메모리에 쓰는 경우를 상한으로 놓고 비교한다. 공유 메모리 안에서 단계를 합치면 요청량을 줄일 수 있다.","프로파일러로 실제 전송 횟수와 캐시 적중을 별도로 확인한다. 요청 대역폭과 고대역폭 메모리의 실측 대역폭을 구분한다."]} interpretation="원소 여덟 개가 각각 32바이트라면 세 단계의 요청량은 2×8×32×3=1,536바이트다." />
+      <div id="paper-cuda-ntt"><CitationBlock type="paper" citeKey={3} source="CUDA C++ Best Practices Guide 13.2.1" href={CUDA}><p><strong>CUDA C++ 성능 지침</strong>에서 동기화 지점을 맞춘 뒤 이벤트로 시간을 재는 방법을 확인한다. 유효 대역폭과 메모리 접근을 묶는 방식, 결과부터 대조하는 절차를 설명한다.</p><p>13.2.1과 대상 GPU의 특성, 컴파일러를 고정한다. 이 지침은 측정과 메모리 동작을 다룬다. 모든 환경에 가장 좋은 타일과 기수, 점유율을 정해 주지는 않는다.</p></CitationBlock></div>
+      <p className="text-sm leading-6 text-muted-foreground">2026년 11월 2일에 남긴 대조 기록에 따르면 <code>ntt.cuh</code>와 <code>kernels.cu</code>의 SHA-256은 17278d7 판과 당시 최신 69440fd 판에서 파일별로 일치했다. 파일이 같아도 새 GPU의 성능은 따로 측정해야 한다.</p>
+      <aside className="rounded-lg border border-border bg-muted/20 p-5 text-sm leading-6 text-muted-foreground"><strong className="text-foreground">언제 이전 실행 방식으로 되돌릴까?</strong> 입력 쌍과 나비 연산, 회전 인자 표를 확인한다. 비트 순서와 코셋, 배열 간 전송량, 기준 입력과 잘못된 영역을 점검한다. 원래 값의 복원이나 합성곱 결과가 틀리거나 시간의 95백분위수가 기준을 넘으면 이전 방식으로 돌린다.</aside>
     </section>
   </article>;
 }
