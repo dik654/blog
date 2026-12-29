@@ -1,3 +1,4 @@
+import { StableSceneStack } from "@/components/viz/StableSceneStack";
 import type { ReactNode } from "react";
 import {
   AnimatedSceneControls,
@@ -8,22 +9,22 @@ import VizFrame from "@/components/viz/VizFrame";
 
 const labels = [
   "제출",
-  "Stateless",
-  "State 조회",
-  "Account",
-  "Sidecar",
-  "Outcome",
-  "Pool",
+  "거래 형식",
+  "상태 조회",
+  "계정",
+  "사이드카",
+  "결과",
+  "대기열",
 ] as const;
 
 const notes = [
-  "외부에서 들어온 T₀는 type-3 transaction과 v0 sidecar 한 개를 함께 가집니다. 아직 유효하거나 Pool에 들어갔다고 말할 수 없습니다.",
-  "Reth는 fork, transaction 동적 크기, gas·fee 관계, chain id, intrinsic gas와 Blob 개수를 state 조회 없이 먼저 확인합니다.",
-  "Stateless 통과 뒤에만 최신 account state provider를 얻습니다. 이 조회가 실패하면 transaction 위반인 Invalid가 아니라 검증 의존성 실패인 Error입니다.",
-  "같은 state snapshot에서 sender bytecode, nonce와 balance를 확인합니다. T₀의 nonce 7과 state nonce 7, max cost와 balance의 관계가 여기서 판정됩니다.",
-  "새 제출인 Present sidecar는 활성 fork에 맞는 version인지 확인한 뒤 transaction reference 결속과 KZG proof를 검증합니다.",
-  "모든 검사를 통과한 새 Blob 제출은 ValidWithSidecar가 됩니다. 규칙 위반은 Invalid, provider 장애는 Error로 남습니다.",
-  "Valid는 insertion 시도 자격입니다. Pool 규칙과 capacity 적용 뒤 살아남은 transaction의 sidecar를 write lock 밖에서 BlobStore로 넘깁니다.",
+  "외부에서 받은 T₀는 유형 3 거래다. v0 사이드카 한 개가 딸려 있다. 아직 검증 전이고 대기열에도 들어가지 않았다.",
+  "계정을 읽기 전에 포크와 거래 크기, 가스와 수수료 조건, 체인 식별자, 거래에 필요한 최소 가스와 블롭 개수를 확인한다.",
+  "첫 검사를 통과하면 최신 계정 상태를 읽을 준비를 한다. 상태를 가져오지 못하면 Error다. 거래의 규칙 위반을 뜻하는 Invalid와 구별한다.",
+  "같은 시점의 계정에서 바이트코드와 논스, 잔액을 확인한다. 거래와 계정의 순번은 모두 7이다. T₀의 최대 비용을 잔액으로 감당할 수 있는지 본다.",
+  "새로 받은 사이드카는 Present다. 적용 중인 포크에 맞는 버전인지 보고 거래의 참조값과 KZG 증명을 검사한다.",
+  "새로 받은 블롭 거래가 모든 검사를 통과하면 ValidWithSidecar다. 규칙 위반은 Invalid, 조회 실패는 Error로 기록한다.",
+  "검증을 통과한 거래는 대기열의 등록과 용량 검사를 거친다. 잠금을 푼 뒤 새로 등록한 거래의 자료를 저장한다. 용량 때문에 빠진 거래의 자료는 이어서 지운다.",
 ] as const;
 
 function Stage({
@@ -97,71 +98,71 @@ export default function AdmissionTraceViz() {
     <MobileCard
       key="input"
       eyebrow="EXTERNAL SUBMISSION"
-      title="T₀ · 새 Blob transaction"
+      title="T₀ · 새 블롭 거래"
       rows={[
-        ["Transaction", "type 3 · nonce 7 · Blob reference 1개"],
-        ["Sidecar", "v0 · Blob·commitment·proof 각 1개"],
+        ["거래", "유형 3 · 순번 7 · 블롭 참조 1개"],
+        ["사이드카", "v0 · 블롭과 커밋먼트, 증명 각 1개"],
         ["현재 상태", "아직 미검증 · 미삽입"],
       ]}
     />,
     <MobileCard
       key="stateless"
       eyebrow="VALIDATE_STATELESS"
-      title="State 없이 끝낼 수 있는 검사"
+      title="계정 없이 할 수 있는 검사"
       rows={[
-        ["Fork·type", "EIP-4844와 Cancun 활성 여부"],
-        ["형식·비용", "동적 크기 · gas · fee · chain id · intrinsic gas"],
-        ["Blob count", "1개 이상 · fork별 상한 이하"],
+        ["포크와 유형", "칸쿤과 EIP-4844 적용 여부"],
+        ["형식과 비용", "크기·가스·수수료·체인과 최소 가스"],
+        ["블롭 개수", "1개 이상, 포크별 한도 이하"],
       ]}
     />,
     <MobileCard
       key="provider"
       eyebrow="STATE PROVIDER"
-      title="통과한 요청만 최신 state를 읽습니다"
+      title="검사에 통과한 거래의 계정을 읽는다"
       rows={[
-        ["성공", "Account snapshot을 stateful 검사에 전달"],
-        ["실패", "Transaction Invalid가 아니라 Error"],
+        ["성공", "같은 시점의 계정 정보로 검사"],
+        ["실패", "조회 실패는 Error"],
         ["이유", "입력 위반과 노드 의존성 장애를 분리"],
       ]}
     />,
     <MobileCard
       key="account"
       eyebrow="VALIDATE_STATEFUL"
-      title="T₀와 sender account를 비교합니다"
+      title="T₀와 보낸 계정을 대조한다"
       rows={[
-        ["Bytecode", "허용된 sender 형태인지 확인"],
-        ["Nonce", "T₀ 7 · state 7"],
-        ["Balance", "transaction.cost() 이하인지 확인"],
+        ["바이트코드", "허용하는 방식으로 보냈는지 확인"],
+        ["논스", "T₀ 7 · 계정 7"],
+        ["잔액", "최대 비용이 잔액 이하인지 확인"],
       ]}
     />,
     <MobileCard
       key="sidecar"
       eyebrow="VALIDATE_EIP4844"
-      title="Present sidecar의 결속과 proof를 검증합니다"
+      title="새 사이드카의 참조값과 증명을 확인한다"
       rows={[
-        ["Version", "활성 fork에 맞는 v0/v1"],
-        ["Binding", "Transaction reference ↔ commitment"],
-        ["KZG", "Blob·commitment·proof"],
+        ["버전", "포크에서 허용하는 v0 또는 v1"],
+        ["참조값", "거래 참조값과 커밋먼트 대조"],
+        ["KZG", "블롭과 커밋먼트, 증명"],
       ]}
     />,
     <MobileCard
       key="outcome"
       eyebrow="TYPED OUTCOME"
-      title="성공과 두 실패를 섞지 않습니다"
+      title="검사 결과를 세 가지로 나눈다"
       rows={[
-        ["Valid", "현재 head에서 insertion 시도 가능"],
-        ["Invalid", "Transaction 규칙 위반"],
-        ["Error", "Provider 등 검증 의존성 실패"],
+        ["Valid", "현재 기준으로 등록 시도 가능"],
+        ["Invalid", "거래 규칙 위반"],
+        ["Error", "검사에 필요한 자료 조회 실패"],
       ]}
     />,
     <MobileCard
       key="pool"
       eyebrow="POOL INSERTION"
-      title="Valid 뒤에도 실제 삽입 단계가 남습니다"
+      title="검증 뒤에 등록을 시도한다"
       rows={[
-        ["Pool", "중복·replacement·ordering 규칙 적용"],
-        ["Capacity", "batch 뒤 discard_worst로 상한 적용"],
-        ["Sidecar", "살아남은 후보를 BlobStore에 전달"],
+        ["대기열", "중복과 교체, 순서 확인"],
+        ["용량", "등록 뒤 discard_worst로 한도 적용"],
+        ["사이드카", "새 자료를 저장한 뒤 빠진 자료를 정리"],
       ]}
     />,
   ];
@@ -169,10 +170,10 @@ export default function AdmissionTraceViz() {
   return (
     <VizFrame
       className="scroll-mt-20"
-      eyebrow="개념 경로 · T₀ 한 건의 입장 검사"
-      title="Validator의 Valid와 실제 Pool 삽입을 분리해 따라갑니다"
-      description="새 Blob transaction T₀가 값싼 검사, state, sidecar 검증과 typed outcome을 지나 Pool에 들어가는 순서입니다."
-      note="T₀의 nonce와 금액은 흐름을 고정하기 위한 설명용 값입니다. 실제 limit·fork·state는 선택한 node 설정과 head에서 읽습니다."
+      eyebrow="블롭 거래 T₀의 접수"
+      title="검증이 끝난 거래를 대기열에 넣어 본다"
+      description="T₀가 거래 자체의 검사와 계정 조회, 사이드카 검증을 거쳐 대기열에 등록되기까지 일곱 단계를 따라간다."
+      note="거래 순번과 금액은 설명용이다. 실제 한도와 포크, 상태는 노드 설정과 기준 블록에서 확인한다."
       canvasClassName="flex flex-col justify-center px-2 py-0 sm:px-5 sm:py-0"
     >
       <div
@@ -181,12 +182,12 @@ export default function AdmissionTraceViz() {
         data-reth-blob-admission-scene={active}
         tabIndex={0}
         role="group"
-        aria-label="Reth가 Blob transaction 한 건을 검사하고 Pool에 넣는 과정"
+        aria-label="Reth가 블롭 거래 한 건을 검사하고 대기열에 넣는 과정"
         onKeyDown={scenes.onKeyDown}
         className="outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
       >
         <div className="sm:hidden">
-          <div className="grid grid-cols-7 gap-1" aria-label="Blob admission의 일곱 단계">
+          <div className="grid grid-cols-7 gap-1" aria-label="블롭 거래를 받는 일곱 단계">
             {labels.map((label, index) => (
               <div key={label} className="min-w-0 text-center">
                 <span className={`block h-1 ${index === active ? "bg-primary" : index < active ? "bg-primary/35" : "bg-border"}`} />
@@ -197,31 +198,31 @@ export default function AdmissionTraceViz() {
             ))}
           </div>
           <div className="mt-2 flex min-h-60 items-center">
-            <div className="w-full">{mobileScenes[active]}</div>
+            <div className="w-full"><StableSceneStack active={active} scenes={mobileScenes} /></div>
           </div>
         </div>
 
         <div className="hidden gap-3 border border-border bg-background p-3 sm:grid">
           <div className="grid grid-cols-[minmax(0,1fr)_2rem_minmax(0,1fr)] items-stretch gap-3">
-            <section className="grid gap-2" aria-label="Transaction과 account 검사">
+            <section className="grid gap-2" aria-label="거래와 계정 검사">
               <p className="text-[9px] font-black tracking-[0.12em] text-muted-foreground">TRANSACTION VALIDATOR</p>
-              <Stage number={0} title="T₀ · 제출" detail="type 3 · nonce 7 · v0 sidecar" state={status(0)} />
-              <Stage number={1} title="Stateless" detail="fork · size · gas · fee · chain · Blob count" state={status(1)} />
-              <Stage number={2} title="State provider" detail="latest account snapshot · 실패하면 Error" state={status(2)} />
-              <Stage number={3} title="Account" detail="bytecode · nonce · balance" state={status(3)} />
+              <Stage number={0} title="T₀ · 제출" detail="유형 3 · 순번 7 · v0 사이드카" state={status(0)} />
+              <Stage number={1} title="거래 형식" detail="포크·크기·가스·수수료·체인·블롭 개수" state={status(1)} />
+              <Stage number={2} title="상태 조회" detail="최신 계정 상태 조회에 실패하면 Error" state={status(2)} />
+              <Stage number={3} title="계정" detail="바이트코드·논스·잔액" state={status(3)} />
             </section>
 
             <div className="flex items-center justify-center" aria-hidden>
               <span className={`text-2xl transition-colors ${active >= 4 ? "text-primary" : "text-muted-foreground/30"}`}>→</span>
             </div>
 
-            <section className="grid gap-2" aria-label="Blob 검증과 Pool 삽입">
+            <section className="grid gap-2" aria-label="블롭 검증과 대기열 등록">
               <p className="text-[9px] font-black tracking-[0.12em] text-muted-foreground">BLOB · POOL BOUNDARY</p>
-              <Stage number={4} title="Sidecar" detail="version · reference binding · KZG proof" state={status(4)} />
-              <Stage number={5} title="Typed outcome" detail="ValidWithSidecar · Invalid · Error" state={status(5)} />
-              <Stage number={6} title="Pool insertion" detail="add · discard_worst · BlobStore 전달" state={status(6)} />
+              <Stage number={4} title="사이드카" detail="버전·참조값과 KZG 증명" state={status(4)} />
+              <Stage number={5} title="검증 결과" detail="ValidWithSidecar · Invalid · Error" state={status(5)} />
+              <Stage number={6} title="대기열 등록" detail="등록과 용량 검사 뒤 BlobStore에 전달" state={status(6)} />
               <div className="grid grid-cols-3 gap-px bg-border p-px text-center text-[9px] leading-4">
-                <div className={`bg-background px-1 py-2 ${active >= 5 ? "opacity-100" : "opacity-45"}`}><strong className="block text-emerald-700">VALID</strong><span>현재 head</span></div>
+                <div className={`bg-background px-1 py-2 ${active >= 5 ? "opacity-100" : "opacity-45"}`}><strong className="block text-emerald-700">VALID</strong><span>현재 기준</span></div>
                 <div className={`bg-background px-1 py-2 ${active >= 1 ? "opacity-100" : "opacity-45"}`}><strong className="block text-amber-700">INVALID</strong><span>규칙 위반</span></div>
                 <div className={`bg-background px-1 py-2 ${active >= 2 ? "opacity-100" : "opacity-45"}`}><strong className="block text-rose-700">ERROR</strong><span>조회 실패</span></div>
               </div>
@@ -229,16 +230,24 @@ export default function AdmissionTraceViz() {
           </div>
         </div>
 
-        <p data-scene-note className="mt-2 min-h-20 border-l-2 border-primary/50 pl-3 text-xs leading-5 text-muted-foreground sm:min-h-14 sm:pl-4 sm:text-sm sm:leading-6">
-          <strong className="mb-1 block font-mono text-[9px] text-primary">
-            {String(active + 1).padStart(2, "0")}/{String(labels.length).padStart(2, "0")} · {labels[active]}
-          </strong>
-          {notes[active]}
-        </p>
+        <StableSceneStack
+          active={active}
+          scenes={labels.map((_, step) => {
+            const content = <>
+              <strong className="mb-1 block font-mono text-[9px] text-primary">
+                {String(step + 1).padStart(2, "0")}/{String(labels.length).padStart(2, "0")} · {labels[step]}
+              </strong>
+              {notes[step]}
+            </>;
+            return step === active
+              ? <p key={step} data-scene-note className="mt-2 min-h-20 border-l-2 border-primary/50 pl-3 text-xs leading-5 text-muted-foreground sm:min-h-14 sm:pl-4 sm:text-sm sm:leading-6">{content}</p>
+              : <p key={step} className="mt-2 min-h-20 border-l-2 border-primary/50 pl-3 text-xs leading-5 text-muted-foreground sm:min-h-14 sm:pl-4 sm:text-sm sm:leading-6">{content}</p>;
+          })}
+        />
         <AnimatedSceneControls
           {...scenes}
           labels={labels}
-          controlLabels={["제출", "형식", "조회", "계정", "Blob", "결과", "Pool"]}
+          controlLabels={["제출", "형식", "조회", "계정", "블롭", "결과", "대기열"]}
           playLabel="Blob admission 경로 재생"
           className="mt-0 sm:!min-h-0 sm:!border-t-0 sm:!pt-2 [&>p]:hidden [&_[data-viz-desktop-controls]]:gap-1 [&_[data-viz-desktop-controls]>button]:min-w-0 [&_[data-viz-desktop-controls]>button]:px-1 [&_[data-viz-desktop-controls]>button]:py-1 [&_[data-viz-desktop-controls]>button:last-child]:w-20"
         />

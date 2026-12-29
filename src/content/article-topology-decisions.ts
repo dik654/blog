@@ -1068,20 +1068,20 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "blockchain/reth-blob-admission": {
     action: "keep",
     status: "reviewed",
-    reviewedAt: "2026-10-27",
+    reviewedAt: "2026-12-29",
     rationale:
-      "Untrusted transaction T₀를 stateless→state provider→account→sidecar 검증으로 판정하고 Valid·Invalid·Error 뒤 Pool insertion·capacity까지 넘기는 하나의 admission state machine입니다. Blob 생성·결속은 부모 글, 보관과 reorg는 이웃 글이 맡으므로 이 경로를 다시 나누면 한 요청의 검사 비용과 typed outcome이 끊깁니다.",
+      "블롭 거래 한 건이 검증을 통과한 뒤 대기열에서 빠질 수도 있는 이유를 추적한다. 현재 계정 상태 읽기, 부속 자료 검사와 저장이 접수 결과에 미치는 영향을 한 흐름에서 살핀다.",
     sharedGate:
-      "Reth v2.8.1과 ChainSpec·node settings·KZG backend를 고정하고 각 gate의 입력, Invalid/Error 구분, Pool insertion과 sidecar 저장 경계를 같은 transaction trace에서 확인합니다. Moving main의 함수명이나 대상 환경의 처리량을 일반화하지 않습니다.",
+      "거래의 조건이 맞지 않는 경우와 상태를 읽지 못한 경우를 나누고 대기열과 부속 자료 저장소에 무엇이 남는지 확인한다.",
   },
   "blockchain/reth-blob-storage": {
     action: "keep",
     status: "reviewed",
-    reviewedAt: "2026-10-27",
+    reviewedAt: "2026-12-29",
     rationale:
-      "T₀의 검증된 sidecar를 transaction hash H₀로 분리 보관하고 cache→file 조회, canonical block 추적, finality 삭제와 restart 초기화까지 잇는 하나의 local artifact lifecycle입니다. Admission과 reorg 판단은 이웃 글이 맡으므로 이 경로를 나누면 같은 S₀의 저장·조회·정리 상태가 끊깁니다.",
+      "거래 해시로 사이드카를 찾아 캐시와 파일에서 읽고, 블록이 확정된 뒤에 어느 자료를 지우는지 같은 사례로 설명한다. 체인이 재편됐을 때의 처리는 별도 글과 연결한다.",
     sharedGate:
-      "Reth v2.8.1 source와 backend·filesystem·Pool 설정을 고정하고 failed insert, cache/file 불일치, decode error, cleanup 실패와 restart directory 초기화를 구분합니다. Source에 없는 digest·generation·atomic receipt를 보장으로 추가하지 않고 local retention을 protocol availability나 영구 보존으로 확대하지 않습니다.",
+      "거래가 블록에 포함된 시점과 블록이 확정된 시점을 가리고, 확정 높이 바로 위 블록의 자료가 남는 이유를 설명한다.",
   },
   "blockchain/reth-blob-reorg-release": {
     action: "keep",
@@ -1114,11 +1114,11 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "blockchain/reth-eip1559": {
     action: "split",
     status: "implemented",
-    reviewedAt: "2026-10-27",
+    reviewedAt: "2026-12-29",
     rationale:
-      "Parent 30M/18M/20 gwei에서 next base fee 20.5 gwei와 Alice의 effective tip·burn을 계산하고 ChainSpec→Alloy→소비 경계를 추적하는 부분은 하나의 합의 메커니즘입니다. Fork·정수·세 실행 경로를 비교하고 rollback·비용·ADR을 판단하는 일은 대상 환경의 운영 변경이므로 별도 실무 글로 분리했습니다.",
+      "한 블록의 가스 사용량으로 다음 블록의 기본 수수료를 계산하고 앨리스가 낸 금액을 나눈다. 이 규칙을 구현한 세 경로를 서로 비교하는 실험은 검증 글에서 다룬다.",
     sharedGate:
-      "개념 글은 EIP-1559, Reth v2.8.1과 Alloy v2.5.0에 고정하고 숫자는 설명용 fixture로만 사용합니다. 대상 환경의 성능·복구 결과나 release 승인은 주장하지 않습니다.",
+      "가스 한도, 목표량, 실제 사용량으로 다음 기본 수수료를 구하고 소각분과 우선 수수료를 구분한다.",
     targetRoutes: [
       "blockchain/reth-eip1559",
       "blockchain/reth-eip1559-validation",
@@ -1127,11 +1127,11 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "blockchain/reth-eip1559-validation": {
     action: "keep",
     status: "implemented",
-    reviewedAt: "2026-10-27",
+    reviewedAt: "2026-12-29",
     rationale:
-      "한 run manifest에서 EIP·Reth·Alloy·ChainSpec·parent·transaction을 고정하고 fork·target·integer·transaction cap을 payload·consensus·TxPool 경로에 재생한 뒤 rollback과 ADR까지 연결하는 하나의 운영 판단입니다. 이를 나누면 같은 1 wei mismatch의 발견과 복구 증거가 끊깁니다.",
+      "같은 부모 블록과 규칙을 주고 블록 작성, 블록 검증, 거래 분류가 각각 어떤 기본 수수료를 쓰는지 비교한다. 구현을 되돌릴 조건까지 이 결과를 바탕으로 판단한다.",
     sharedGate:
-      "Header·eligibility·receipt·balance·rollback parity를 먼저 통과합니다. 통과한 run에서만 계산 비용과 payload wait를 비교하며 현재 대상 환경 결과는 proposed·미측정으로 남깁니다.",
+      "독립적으로 구한 기준값과 세 경로의 계산 결과를 정수 단위로 대조하고, 차이가 나면 어느 시점으로 되돌릴지 정한다.",
   },
   "blockchain/reth-eip4844": {
     action: "keep",
@@ -2647,9 +2647,9 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "blockchain/eip4844-blob-fee": {
     "action": "keep",
     "status": "implemented",
-    "reviewedAt": "2026-10-28",
-    "rationale": "부모 헤더의 사용량을 자식 excess로 바꾸고 그 상태를 정수 기본료와 헤더 검산에 연결하는 과정은 하나의 피드백 경로입니다. BPO2·EIP-7918을 본 사례로 고정하고 Cancun 값은 역사 비교로 내려, 활성 규칙이 바뀌는 지점도 같은 경로에서 읽습니다. 체인별 실제 수요 측정은 별도 글에 남깁니다.",
-    "sharedGate": "BPO2의 parent E=2,U=18,target=14,max=21, execution base fee 1 Gwei에서 EIP-7918 결과 8과 기존 분기 비교값 6을 대조합니다. 동일 정수 recurrence에서 excess 8→fee 1, 62→2, 98→3을 검산하고, child timestamp 설정 선택과 header mismatch 거절까지 같은 fixture로 연결합니다. 전체 node·메인넷 block replay나 수요 측정으로 확대하지 않습니다."
+    "reviewedAt": "2026-12-29",
+    "rationale": "부모 블록의 사용량과 누적 초과분에서 다음 블록의 블롭 기본료까지 계산한다. 사용량이 달라도 정수로 표시한 값이 같아지는 사례와 규칙의 적용 시점을 함께 비교한다.",
+    "sharedGate": "헤더의 두 값과 적용하는 규칙을 제시하고, 초과분이 달라져도 기본료가 같은 구간과 1 wei에서 2 wei로 변하는 지점을 찾는다."
   },
   "ai/harness-failure-ablation": {
     "action": "keep",
@@ -6154,7 +6154,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "ai/model-selection-bias": "83303f8a4d102940",
   "ai/paired-experiment-design": "1fbc13f5c9eae761",
   "blockchain/aa-fundamentals": "56f57bf30e44bb6c",
-  "blockchain/eip4844-blob-fee": "26140813782b24a4",
+  "blockchain/eip4844-blob-fee": "cf1cb2d1a8a8dc5d",
   "ai/agent-changelog-evidence": "37461a101ce8716d",
   "ai/architecture-decision-records": "951279c170910a87",
   "ai/engineering-lessons-ledger": "ae5bdabbe5ae2529",
@@ -6366,15 +6366,15 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "blockchain/bplus-index-validation": "5e25c9bc9967bb67",
   "blockchain/mdbx-internals": "5c13b5909e8ad74f",
   "blockchain/mdbx-validation": "2b34b78e4a46326e",
-  "blockchain/reth-blob-admission": "e436c31f4f17bcb1",
+  "blockchain/reth-blob-admission": "59a7bcc3cba6fa9b",
   "blockchain/reth-blob-reorg-release": "2317336a063bdb31",
-  "blockchain/reth-blob-storage": "cbbb1f17985cc5da",
+  "blockchain/reth-blob-storage": "142bd2624a3aaaa4",
   "blockchain/reth-block-execution": "77fa133df357fac8",
   "blockchain/reth-block-execution-validation": "4479b0d70ff981ab",
   "blockchain/reth-db": "a77aa741a77b88a8",
   "blockchain/reth-db-validation": "b296810f495a4e56",
-  "blockchain/reth-eip1559": "ab1757df33f2adc3",
-  "blockchain/reth-eip1559-validation": "3ea8179a859006f5",
+  "blockchain/reth-eip1559": "aa7c2797c1317196",
+  "blockchain/reth-eip1559-validation": "e21b16a6d37d03fc",
   "blockchain/reth-eip4844": "09ce87a1594b772b",
   "blockchain/reth-payload-builder": "48a9d0d95d3a6849",
   "blockchain/reth-payload-builder-validation": "569231baf54acba1",

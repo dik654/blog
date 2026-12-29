@@ -10533,7 +10533,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "EIP-1559 target base-fee transition",
     definition:
-      "Parent gas limit에서 target을 만들고 parent gas used의 편차로 next block base fee를 결정하는 deterministic header transition입니다.",
+      "부모 블록의 가스 한도로 목표를 구하고 목표와 사용량의 차이로 다음 헤더에 넣을 기본 수수료를 정한다.",
     canonicalHref: "/cs/blockchain/reth-eip1559#base-fee",
   },
   "eip1559-integer-rounding-bound": {
@@ -10542,7 +10542,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "EIP-1559 integer rounding·change bound",
     definition:
-      "정해진 integer division 순서, increase 최소 1 wei와 elasticity·denominator가 next base fee 변화폭을 제한하는 규칙입니다.",
+      "정수 나눗셈의 순서와 인상할 때의 최소 1 wei, 탄력 계수와 분모가 다음 기본 수수료의 변화 폭을 정한다.",
     canonicalHref: "/cs/blockchain/reth-eip1559#base-fee",
   },
   "eip1559-fee-cap-eligibility": {
@@ -10551,7 +10551,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "EIP-1559 fee-cap eligibility",
     definition:
-      "Max fee가 current base fee를 감당하는지 먼저 확인하고 priority cap과 남은 cap으로 effective tip을 제한하는 transaction validity 경계입니다.",
+      "가격 상한으로 기본 수수료를 낼 수 있는지 확인한다. 팁 상한과 남은 한도로 실제 팁을 제한한다.",
     canonicalHref: "/cs/blockchain/reth-eip1559#transaction-fee",
   },
   "eip1559-burn-tip-accounting": {
@@ -10560,7 +10560,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "EIP-1559 burn·tip accounting",
     definition:
-      "Actual gas used에 base fee와 effective tip을 각각 곱해 protocol burn과 beneficiary 수익을 분리하는 수수료 회계입니다.",
+      "기본 수수료와 실제 팁에 각각 실제 가스 사용량을 곱하면 소각액과 수수료 수령 주소의 몫이 나온다.",
     canonicalHref: "/cs/blockchain/reth-eip1559#transaction-fee",
   },
   "reth-eip1559-parameter-provenance": {
@@ -10569,7 +10569,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth EIP-1559 parameter provenance",
     definition:
-      "ChainSpec fork activation·elasticity·denominator와 implementation SHA를 함께 고정해 mainnet 예시와 custom chain behavior를 분리하는 provenance입니다.",
+      "ChainSpec의 포크 적용 조건과 탄력 계수, 분모, 구현 커밋의 SHA를 함께 기록해 메인넷 예시와 다른 체인의 동작을 구분한다.",
     canonicalHref: "/cs/blockchain/reth-eip1559#overview",
   },
   "reth-eip1559-release-gate": {
@@ -10578,7 +10578,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth EIP-1559 release gate",
     definition:
-      "Fork boundary·target±1·minimum increment·large integer fixture에서 header·receipt·burn parity를 먼저 확인하는 채택 계약입니다.",
+      "포크 전환, 목표에서 1씩 차이 나는 사용량, 최소 증가분과 큰 정수의 사례에서 헤더와 영수증, 소각액부터 비교한다.",
     canonicalHref: "/cs/blockchain/reth-eip1559-validation#experiment",
   },
   "reth-eip1559-run-receipt": {
@@ -10587,7 +10587,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth EIP-1559 run receipt",
     definition:
-      "Reth·Alloy·ChainSpec·parent·transaction과 payload·validator·TxPool의 exact 결과를 한 run ID로 묶어 첫 불일치를 찾는 실험 evidence입니다.",
+      "Reth와 Alloy, ChainSpec과 부모 블록, 거래와 세 경로의 계산 결과를 같은 실행 번호로 묶어 처음 달라진 곳을 찾는다.",
     canonicalHref: "/cs/blockchain/reth-eip1559-validation#baseline",
   },
   "reth-txpool-admission-classification": {
@@ -12787,7 +12787,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth staged blob admission",
     definition:
-      "Reth v2.8.1이 transaction 자체의 stateless 검사 뒤에만 state provider와 account를 읽고 Blob sidecar를 검증한 다음 Valid·Invalid·Error를 구분하며, 별도 Pool insertion과 capacity 단계로 넘기는 admission pipeline입니다.",
+      "Reth v2.8.1은 거래 자체를 검사한 뒤 계정과 사이드카를 확인한다. 세 결과 중 Valid인 거래에 대해 대기열 등록과 용량 검사를 별도로 진행한다.",
     canonicalHref: "/cs/blockchain/reth-blob-admission#overview",
   },
   "reth-blobstore-lifecycle": {
@@ -12796,7 +12796,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Reth BlobStore artifact lifecycle",
     definition:
-      "Reth v2.8.1이 Pool transaction과 검증된 sidecar를 분리해 transaction hash로 memory·disk backend에 보관하고, cache→file 조회와 canonical finality tracker를 거쳐 정리하는 local artifact 수명주기입니다.",
+      "Reth v2.8.1은 검증한 사이드카를 거래와 분리해 해시로 찾는다. 메모리나 디스크를 쓰며 디스크 방식은 캐시부터 본다. 기준 체인의 확정 높이를 추적해 자료를 정리한다.",
     canonicalHref: "/cs/blockchain/reth-blob-storage#overview",
   },
   "eip4844-excess-blob-gas-feedback": {
@@ -12805,7 +12805,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "EIP-4844 excess blob-gas feedback",
     definition:
-      "Parent excess·사용량과 child timestamp의 활성 설정으로 다음 excess를 만들고, EIP-7918 reserve-price 조건 또는 기존 target subtraction을 선택한 뒤 정수 fake-exponential로 child Blob 기본료를 정하는 피드백입니다.",
+      "부모의 초과분과 사용량, 자식 시각의 설정을 읽는다. EIP-7918의 가격 조건에 따라 초과분을 갱신하고 정수 계산으로 자식의 블롭 기본료를 정한다.",
     canonicalHref: "/cs/blockchain/eip4844-blob-fee#excess-update",
   },
   "blob-demand-average-target-peak-split": {
@@ -67656,48 +67656,48 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "eip1559-target-base-fee-transition",
     to: "eip1559-integer-rounding-bound",
     relation: "constrains",
-    reason: "Integer 순서와 fork parameters가 block 사이 변화량을 제한합니다.",
+    reason: "정수 계산 순서와 포크별 계수가 블록 사이의 가격 변화 폭을 제한한다.",
   },
   {
     from: "eip1559-target-base-fee-transition",
     to: "eip1559-fee-cap-eligibility",
     relation: "produces",
     reason:
-      "계산된 current base fee가 dynamic-fee transaction의 포함 가능성을 결정합니다.",
+      "현재 기본 수수료를 구하면 변동 수수료 거래가 이 블록의 가격 조건을 충족하는지 알 수 있다.",
   },
   {
     from: "eip1559-fee-cap-eligibility",
     to: "eip1559-burn-tip-accounting",
     relation: "produces",
     reason:
-      "Valid fee caps에서 effective tip을 구해야 actual gas의 burn과 beneficiary 몫을 나눌 수 있습니다.",
+      "두 상한이 유효할 때 실제 팁을 구해야 사용량에 맞춰 소각액과 수령액을 나눌 수 있다.",
   },
   {
     from: "reth-eip1559-parameter-provenance",
     to: "reth-eip1559-run-receipt",
     relation: "produces",
     reason:
-      "고정한 Reth·Alloy·ChainSpec·parent·transaction을 한 run ID의 재현 증거로 묶습니다.",
+      "Reth와 Alloy의 버전, ChainSpec과 부모 블록, 거래를 한 번의 실행에 같은 식별자로 묶어 기록한다.",
   },
   {
     from: "reth-eip1559-run-receipt",
     to: "reth-eip1559-release-gate",
     relation: "evaluates",
     reason:
-      "세 실행 경로의 exact 결과와 rollback 재생을 같은 receipt에서 비교해 채택 여부를 판단합니다.",
+      "같은 기록에서 세 경로의 정확한 결과와 이전 버전으로 복구한 뒤 재실행한 결과를 대조해 채택 여부를 정한다.",
   },
   {
     from: "eip1559-integer-rounding-bound",
     to: "reth-eip1559-release-gate",
     relation: "evaluates",
     reason:
-      "Target 경계와 최소 increment vector로 integer implementation parity를 검사합니다.",
+      "사용량이 목표와 맞닿는 사례와 최소 증가분이 필요한 사례로 정수 계산 결과가 일치하는지 확인한다.",
   },
   {
     from: "eip1559-burn-tip-accounting",
     to: "reth-eip1559-release-gate",
     relation: "evaluates",
-    reason: "Header·receipt·balance delta와 burn/tip 회계를 함께 비교합니다.",
+    reason: "헤더와 영수증, 잔액 변화가 소각액과 팁 계산에 맞는지 함께 확인한다.",
   },
   {
     from: "reth-provider-consistent-view",
@@ -67739,7 +67739,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reth-txpool-subpool-state-machine",
     relation: "constrains",
     reason:
-      "Base fee가 바뀌면 transaction이 Pending과 BaseFee 대기 상태 사이를 이동합니다.",
+      "기본 수수료가 변하면 거래가 Pending과 BaseFee 사이를 오갈 수 있다.",
   },
   {
     from: "reth-txpool-reorg-reinjection",
@@ -67809,27 +67809,27 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reth-blob-staged-admission",
     relation: "prerequisite",
     reason:
-      "Hash-count와 commitment binding을 통과한 sidecar만 stateful·KZG admission으로 넘깁니다.",
+      "사이드카의 개수와 거래가 가리키는 값을 대조하고 KZG 검증 함수의 결과를 확인한다.",
   },
   {
     from: "reth-txpool-admission-classification",
     to: "reth-blob-staged-admission",
     relation: "extends",
     reason:
-      "일반 transaction admission에 blob fork·size·KZG·dual-fee 검사를 추가합니다.",
+      "일반 거래를 받는 검사에 블롭의 포크와 크기, KZG 검증과 두 수수료 확인을 더한다.",
   },
   {
     from: "reth-blob-staged-admission",
     to: "reth-blobstore-lifecycle",
     relation: "produces",
-    reason: "검증된 sidecar와 receipt만 transaction hash 아래 저장합니다.",
+    reason: "거래 해시로 검증한 사이드카를 저장한다. 별도의 쓰기 완료 영수증은 저장하지 않는다.",
   },
   {
     from: "eip1559-target-base-fee-transition",
     to: "eip4844-excess-blob-gas-feedback",
     relation: "contrasts",
     reason:
-      "두 시장은 target feedback을 공유하지만 state·parameter·resource 단위는 분리됩니다.",
+      "두 시장 모두 목표와 사용량의 차이를 반영한다. 기록하는 상태와 계산에 쓰는 계수, 자원 단위는 서로 다르다.",
   },
   {
     from: "eip4844-excess-blob-gas-feedback",
@@ -67864,21 +67864,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reth-blob-reorg-retention-boundary",
     relation: "prerequisite",
     reason:
-      "Reorg 재결합은 transaction hash로 조회할 수 있는 local sidecar와 finality 전 보관을 사용합니다.",
+      "체인이 바뀌면 확정 전까지 남겨 둔 사이드카를 거래 해시로 찾아 빠진 거래와 다시 연결한다.",
   },
   {
     from: "reth-blob-staged-admission",
     to: "reth-blob-reinsert-order",
     relation: "prerequisite",
     reason:
-      "재구성한 transaction은 new canonical state를 반영한 뒤 정상 Pool admission을 다시 통과합니다.",
+      "체인이 바뀌어 다시 구성한 거래는 새 기준 상태를 반영한 뒤 일반 거래와 같은 절차로 대기열 등록을 시도한다.",
   },
   {
     from: "eip4844-excess-blob-gas-feedback",
     to: "reth-blob-reinsert-order",
     relation: "prerequisite",
     reason:
-      "Reorg update는 new tip에서 계산한 pending Blob fee를 Pool state에 먼저 반영합니다.",
+      "기준 체인이 바뀌면 새 끝 블록으로 계산한 예상 블롭 수수료를 대기열에 먼저 반영한다.",
   },
   {
     from: "reth-blob-reorg-retention-boundary",
@@ -67919,7 +67919,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reth-payload-resource-selection",
     relation: "constrains",
     reason:
-      "활성 blob fee와 block blob budget이 type-3 transaction eligibility를 제한합니다.",
+      "적용 중인 블롭 기본료와 블록에 남은 블롭 가스 한도로 유형 3 거래를 넣을 수 있는지 판단한다.",
   },
   {
     from: "reth-payload-job-lifecycle",

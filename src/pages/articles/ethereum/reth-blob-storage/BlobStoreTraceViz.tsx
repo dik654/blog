@@ -1,3 +1,4 @@
+import { StableSceneStack } from "@/components/viz/StableSceneStack";
 import type { ReactNode } from "react";
 import {
   AnimatedSceneControls,
@@ -7,23 +8,23 @@ import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
 import VizFrame from "@/components/viz/VizFrame";
 
 const labels = [
-  "Pool 결과",
-  "Key",
-  "Disk insert",
-  "Read",
-  "Canonical 추적",
-  "Finalized",
-  "Cleanup",
+  "대기열 등록",
+  "조회 키",
+  "디스크 쓰기",
+  "조회",
+  "블록 추적",
+  "최종 확정",
+  "정리",
 ] as const;
 
 const notes = [
-  "입장 검사를 통과한 T₀가 실제 Pool에 추가되면 sidecar S₀는 Pool entry와 분리되어 BlobStore 경계로 넘어갑니다.",
-  "BlobStore는 transaction hash H₀를 key로 사용합니다. 같은 sidecar의 versioned hash는 Engine API 조회를 위한 별도 LRU index에 연결됩니다.",
-  "Disk backend는 S₀를 RLP fields로 encode하고 versioned-hash index와 sidecar cache를 갱신한 뒤 blob_dir/H₀ 파일을 씁니다. 별도 digest·generation receipt는 없습니다.",
-  "get(H₀)은 cache를 먼저 보고, miss면 파일을 읽어 decode합니다. 파일 없음은 None, decode 실패는 DecodeError, get_exact의 누락은 MissingSidecar입니다.",
-  "Canonical block에 들어간 Blob transaction hash는 block number와 함께 추적됩니다. Finality 전에는 reorg 시 old-chain transaction을 다시 넣을 수 있도록 sidecar를 남깁니다.",
-  "Finalized 높이 이하의 hash가 나오면 Disk backend는 즉시 파일을 지우지 않고 deletion queue에 넣습니다. In-memory backend는 delete 시 바로 제거합니다.",
-  "Background cleanup이 queue의 파일을 지우고 NotFound도 성공으로 셉니다. Disk store open은 이전 디렉터리 전체를 지우므로 restart 복구용 영구 archive가 아닙니다.",
+  "검증을 마친 T₀가 대기열에 들어갔다. 거래에 딸린 사이드카 S₀는 따로 떼어 BlobStore로 넘긴다.",
+  "거래 해시 H₀로 S₀를 찾는다. Engine API에서 쓸 수 있게 버전이 붙은 해시를 H₀와 연결하는 별도의 LRU 색인도 둔다.",
+  "디스크 방식은 S₀를 RLP 형식으로 변환하고 색인과 캐시를 갱신한 뒤 blob_dir/H₀ 파일을 쓴다. 별도 요약값이나 세대 번호가 담긴 영수증을 남기지 않는다.",
+  "get(H₀)은 캐시에서 못 찾을 때 파일을 읽는다. 파일이 없으면 None, 해석할 수 없으면 DecodeError다. get_exact는 하나라도 빠지면 MissingSidecar를 돌려준다.",
+  "기준 체인의 블록 번호에 거래 해시를 연결한다. 블록이 확정되기 전에 체인이 바뀌면 빠진 거래를 다시 넣어야 할 수 있어 자료를 남겨 둔다.",
+  "확정한 블록 높이 이하의 해시가 나오면 디스크 방식은 삭제 대기 목록에 넣는다. 메모리 방식은 바로 지운다.",
+  "정리 작업은 목록에 든 파일을 지운다. 이미 없어도 성공으로 센다. 디스크 방식은 다시 열 때 예전 디렉터리를 지우므로 재시작 뒤의 복구를 보장하지 않는다.",
 ] as const;
 
 function Stage({
@@ -100,71 +101,71 @@ export default function BlobStoreTraceViz() {
     <MobileCard
       key="pool"
       eyebrow="POOL INSERTION RESULT"
-      title="T₀와 sidecar S₀가 갈라집니다"
+      title="거래 T₀와 사이드카 S₀를 나눈다"
       rows={[
-        ["Pool entry", "실행·ordering에 필요한 transaction"],
-        ["Sidecar", "Blob·commitment·proof를 가진 S₀"],
-        ["경계", "Pool lock 밖에서 BlobStore insert"],
+        ["Pool entry", "실행과 순서 결정에 쓸 거래"],
+        ["사이드카", "블롭과 커밋먼트, 증명을 담은 S₀"],
+        ["저장 시점", "대기열 잠금을 푼 뒤 저장"],
       ]}
     />,
     <MobileCard
       key="key"
       eyebrow="BLOBSTORE KEY"
-      title="Transaction hash H₀가 저장 key입니다"
+      title="거래 해시 H₀로 S₀를 찾는다"
       rows={[
-        ["Primary key", "H₀ = T₀ transaction hash"],
-        ["Value", "PooledBlobSidecar S₀"],
-        ["보조 index", "versioned hash → H₀ · LRU"],
+        ["기본 키", "H₀ = T₀의 거래 해시"],
+        ["자료", "PooledBlobSidecar S₀"],
+        ["보조 색인", "버전이 붙은 해시 → H₀ · LRU"],
       ]}
     />,
     <MobileCard
       key="insert"
       eyebrow="DISKFILEBLOBSTORE"
-      title="Cache를 갱신하고 파일을 씁니다"
+      title="캐시를 바꾼 뒤 파일을 쓴다"
       rows={[
-        ["Encode", "S₀ fields를 RLP bytes로 변환"],
-        ["Memory", "Version index와 sidecar LRU 갱신"],
-        ["File", "blob_dir/H₀에 bytes 기록"],
+        ["변환", "S₀를 RLP 바이트로 변환"],
+        ["메모리", "색인과 사이드카 캐시 갱신"],
+        ["파일", "blob_dir/H₀에 기록"],
       ]}
     />,
     <MobileCard
       key="read"
       eyebrow="GET H₀"
-      title="Cache miss만 disk decode로 내려갑니다"
+      title="캐시에 없을 때만 파일을 읽는다"
       rows={[
-        ["Cache hit", "Arc<Sidecar> 즉시 반환"],
-        ["File hit", "RLP decode 뒤 cache에 다시 삽입"],
+        ["캐시", "공유 참조인 Arc를 바로 반환"],
+        ["파일", "RLP를 해석한 뒤 캐시에 다시 등록"],
         ["실패", "None · DecodeError · I/O Error"],
       ]}
     />,
     <MobileCard
       key="canonical"
       eyebrow="CANON TRACKER"
-      title="Finality 전에는 재주입을 위해 남깁니다"
+      title="확정 전에 다시 쓸 자료를 남긴다"
       rows={[
-        ["Record", "block number → Blob tx hashes"],
-        ["Reorg", "Old-chain transaction 재주입 가능"],
-        ["조건", "아직 finalized되지 않은 block"],
+        ["기록", "블록 번호 → 블롭 거래 해시"],
+        ["체인 변경", "이전 갈래에서 빠진 거래를 다시 등록"],
+        ["조건", "아직 확정되지 않은 블록"],
       ]}
     />,
     <MobileCard
       key="finalized"
       eyebrow="FINALIZED UPDATE"
-      title="더 이상 필요한 hash를 deletion queue로 보냅니다"
+      title="확정된 거래의 해시로 삭제를 예약한다"
       rows={[
-        ["Tracker", "finalized 높이 이하 hash 반환"],
-        ["Disk", "txs_to_delete에 추가"],
-        ["Memory", "HashMap에서 즉시 제거"],
+        ["추적기", "확정 높이 이하의 해시 반환"],
+        ["디스크", "txs_to_delete에 추가"],
+        ["메모리", "HashMap에서 즉시 제거"],
       ]}
     />,
     <MobileCard
       key="cleanup"
       eyebrow="MAINTENANCE"
-      title="파일 삭제와 restart 경계를 구분합니다"
+      title="파일 정리와 프로세스 재시작을 구분한다"
       rows={[
-        ["Cleanup", "Queue 파일 삭제 · NotFound도 성공"],
-        ["Open", "기존 blob_dir 전체 삭제 후 재생성"],
-        ["보장 아님", "Restart 복구 · 영구 archive"],
+        ["정리", "파일 삭제 · NotFound도 성공"],
+        ["처음 열기", "이전 blob_dir을 지우고 다시 생성"],
+        ["보장 밖", "재시작 복구와 장기 보존"],
       ]}
     />,
   ];
@@ -172,10 +173,10 @@ export default function BlobStoreTraceViz() {
   return (
     <VizFrame
       className="scroll-mt-20"
-      eyebrow="개념 경로 · T₀ sidecar의 local 수명"
-      title="Pool에서 분리된 sidecar를 finality까지 보관합니다"
-      description="T₀의 sidecar S₀가 transaction hash H₀로 저장되고, cache·file 조회와 canonical 추적을 거쳐 정리되는 실제 Reth v2.8.1 경로입니다."
-      note="T₀·S₀·H₀는 이전 글과 이어지는 설명용 식별자입니다. 이 그림은 local execution-client pool artifact를 다루며 consensus availability나 장기 archive를 뜻하지 않습니다."
+      eyebrow="T₀의 사이드카를 보관하는 기간"
+      title="블록이 최종 확정될 때까지 사이드카를 남긴다"
+      description="Reth v2.8.1은 거래 해시 H₀로 사이드카 S₀를 저장한다. 캐시와 파일을 조회하고 기준 블록을 추적해 파일을 정리하는 순서를 살핀다."
+      note="앞 글의 거래 T₀와 S₀, H₀는 설명용이다. 이 노드의 보관만으로 합의 계층의 자료 제공이나 장기 보존까지 보장할 수는 없다."
       canvasClassName="flex flex-col justify-center px-2 py-0 sm:px-5 sm:py-0"
     >
       <div
@@ -184,7 +185,7 @@ export default function BlobStoreTraceViz() {
         data-reth-blob-storage-scene={active}
         tabIndex={0}
         role="group"
-        aria-label="Reth BlobStore가 sidecar를 저장하고 finality 뒤 정리하는 과정"
+        aria-label="Reth가 BlobStore에 사이드카를 저장하고 블록이 확정된 뒤 정리하는 과정"
         onKeyDown={scenes.onKeyDown}
         className="outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
       >
@@ -212,20 +213,20 @@ export default function BlobStoreTraceViz() {
             ))}
           </div>
           <div className="mt-2 flex h-72 items-center">
-            <div className="w-full">{mobileScenes[active]}</div>
+            <div className="w-full"><StableSceneStack active={active} scenes={mobileScenes} /></div>
           </div>
         </div>
 
         <div className="hidden gap-3 border border-border bg-background p-3 sm:grid">
           <div className="grid grid-cols-[minmax(0,1fr)_2rem_minmax(0,1fr)] items-stretch gap-3">
-            <section className="grid gap-2" aria-label="Pool과 BlobStore 저장 경로">
+            <section className="grid gap-2" aria-label="대기열과 BlobStore의 저장 순서">
               <p className="text-[9px] font-black tracking-[0.12em] text-muted-foreground">
                 INSERT PATH
               </p>
-              <Stage number={0} title="Pool result" detail="T₀ entry · S₀ sidecar 분리" state={status(0)} />
-              <Stage number={1} title="BlobStore key" detail="H₀ → PooledBlobSidecar S₀" state={status(1)} />
-              <Stage number={2} title="Disk insert" detail="RLP · version index · LRU · file" state={status(2)} />
-              <Stage number={3} title="Read" detail="cache → file decode → None/Error" state={status(3)} />
+              <Stage number={0} title="대기열 등록" detail="거래 T₀와 사이드카 S₀ 분리" state={status(0)} />
+              <Stage number={1} title="저장 키" detail="H₀ → PooledBlobSidecar S₀" state={status(1)} />
+              <Stage number={2} title="디스크 쓰기" detail="RLP · 색인 · 캐시 · 파일" state={status(2)} />
+              <Stage number={3} title="조회" detail="캐시 → 파일 확인 → 값 또는 오류" state={status(3)} />
             </section>
 
             <div className="flex items-center justify-center" aria-hidden>
@@ -238,13 +239,13 @@ export default function BlobStoreTraceViz() {
               </span>
             </div>
 
-            <section className="grid gap-2" aria-label="Canonical 추적과 삭제 경로">
+            <section className="grid gap-2" aria-label="기준 체인 추적과 삭제">
               <p className="text-[9px] font-black tracking-[0.12em] text-muted-foreground">
                 RETENTION PATH
               </p>
-              <Stage number={4} title="Canonical tracker" detail="block number → Blob tx hashes" state={status(4)} />
-              <Stage number={5} title="Finalized" detail="delete_all · disk는 queue" state={status(5)} />
-              <Stage number={6} title="Cleanup" detail="remove_file · NotFound도 성공" state={status(6)} />
+              <Stage number={4} title="기준 블록 추적" detail="블록 번호 → 블롭 거래 해시" state={status(4)} />
+              <Stage number={5} title="최종 확정" detail="delete_all로 디스크 삭제 예약" state={status(5)} />
+              <Stage number={6} title="정리" detail="remove_file은 NotFound도 성공으로 처리" state={status(6)} />
               <div className="grid grid-cols-2 gap-px bg-border p-px text-center text-[9px] leading-4">
                 <div className={`bg-background px-2 py-2 ${active >= 2 ? "opacity-100" : "opacity-45"}`}>
                   <strong className="block text-primary">DISK</strong>
@@ -259,20 +260,25 @@ export default function BlobStoreTraceViz() {
           </div>
         </div>
 
-        <p
-          data-scene-note
-          className="mt-2 h-28 border-l-2 border-primary/50 pl-3 text-xs leading-5 text-muted-foreground sm:h-auto sm:min-h-14 sm:pl-4 sm:text-sm sm:leading-6"
-        >
-          <strong className="mb-1 block font-mono text-[9px] text-primary">
-            {String(active + 1).padStart(2, "0")}/{String(labels.length).padStart(2, "0")} · {labels[active]}
-          </strong>
-          {notes[active]}
-        </p>
+        <StableSceneStack
+          active={active}
+          scenes={labels.map((_, step) => {
+            const content = <>
+              <strong className="mb-1 block font-mono text-[9px] text-primary">
+                {String(step + 1).padStart(2, "0")}/{String(labels.length).padStart(2, "0")} · {labels[step]}
+              </strong>
+              {notes[step]}
+            </>;
+            return step === active
+              ? <p key={step} data-scene-note className="mt-2 min-h-28 border-l-2 border-primary/50 pl-3 text-xs leading-5 text-muted-foreground sm:h-auto sm:min-h-14 sm:pl-4 sm:text-sm sm:leading-6">{content}</p>
+              : <p key={step} className="mt-2 min-h-28 border-l-2 border-primary/50 pl-3 text-xs leading-5 text-muted-foreground sm:h-auto sm:min-h-14 sm:pl-4 sm:text-sm sm:leading-6">{content}</p>;
+          })}
+        />
         <AnimatedSceneControls
           {...scenes}
           labels={labels}
-          controlLabels={["Pool", "Key", "Insert", "Read", "추적", "Final", "정리"]}
-          playLabel="BlobStore 수명주기 재생"
+          controlLabels={["Pool", "조회 키", "Insert", "조회", "추적", "Final", "정리"]}
+          playLabel="BlobStore의 저장과 정리 재생"
           className="mt-0 sm:!min-h-0 sm:!border-t-0 sm:!pt-2 [&>p]:hidden [&_[data-viz-desktop-controls]]:gap-1 [&_[data-viz-desktop-controls]>button]:min-w-0 [&_[data-viz-desktop-controls]>button]:px-1 [&_[data-viz-desktop-controls]>button]:py-1 [&_[data-viz-desktop-controls]>button:last-child]:w-20"
         />
       </div>

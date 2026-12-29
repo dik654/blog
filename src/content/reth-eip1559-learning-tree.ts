@@ -21,13 +21,13 @@ export interface RethEip1559Node {
 export const RETH_EIP1559_NODES: readonly RethEip1559Node[] = [
   {
     id: "reth-eip1559",
-    shortTitle: "가격과 정산",
-    mapLabel: "Parent 사용량에서 다음 base fee와 실제 지불액까지",
+    shortTitle: "다음 블록의 가격과 거래 수수료",
+    mapLabel: "기본 수수료와 팁",
     question:
-      "지난 블록의 사용량은 어떻게 다음 블록의 가격이 되고, 한 거래의 수수료는 어디로 나뉩니까?",
+      "지난 블록의 사용량은 Alice가 내는 수수료에 어떻게 반영될까?",
     track: "concept",
     href: "/cs/blockchain/reth-eip1559#overview",
-    parentLabel: "Reth 전체 구조 · 검증과 실행",
+    parentLabel: "Reth의 거래 수수료",
     parentHref: "/cs/blockchain/reth#overview",
     curriculumPrevious: {
       href: "/cs/blockchain/reth-txpool-validation#return-map",
@@ -40,13 +40,13 @@ export const RETH_EIP1559_NODES: readonly RethEip1559Node[] = [
   },
   {
     id: "reth-eip1559-validation",
-    shortTitle: "변경 검증",
-    mapLabel: "Fork·정수 경계·세 실행 경로를 같은 fixture로 대조",
+    shortTitle: "EIP-1559 변경 검증",
+    mapLabel: "기본 수수료와 정산 검증",
     question:
-      "Reth나 ChainSpec을 바꿀 때 1 wei의 차이와 서로 다른 실행 경로의 불일치를 어떻게 배포 전에 찾습니까?",
+      "바뀐 코드가 같은 가격과 잔액을 내고 이전 버전으로 돌아갈 수 있을까?",
     track: "practice",
     href: "/cs/blockchain/reth-eip1559-validation#overview",
-    parentLabel: "Reth EIP-1559 가격과 정산",
+    parentLabel: "Reth의 거래 수수료",
     parentHref: "/cs/blockchain/reth-eip1559#return-map",
     curriculumPrevious: {
       href: "/cs/blockchain/reth-eip1559#return-map",
@@ -54,20 +54,20 @@ export const RETH_EIP1559_NODES: readonly RethEip1559Node[] = [
     },
     curriculumNext: {
       href: "/cs/blockchain/reth-eip4844#overview",
-      label: "EIP-4844 Blob 수수료",
+      label: "EIP-4844 블롭 수수료",
     },
     anchors: [
       {
         href: "/cs/blockchain/reth-eip1559#base-fee",
-        label: "Parent header에서 next base fee 계산",
+        label: "목표보다 20% 많이 쓰면 기본 수수료가 2.5% 오른다",
       },
       {
         href: "/cs/blockchain/reth-eip1559#transaction-fee",
-        label: "Fee cap·effective tip·burn 정산",
+        label: "Alice가 낸 587,500 gwei는 어디로 갈까?",
       },
       {
         href: "/cs/blockchain/reth-eip1559#implementation",
-        label: "ChainSpec→Alloy→검증 경계",
+        label: "Reth가 계산 조건을 정하고 Alloy가 정수로 계산한다",
       },
     ],
   },

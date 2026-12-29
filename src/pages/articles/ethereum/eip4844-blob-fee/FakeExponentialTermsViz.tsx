@@ -27,14 +27,14 @@ const SUMS = TERMS.map((_, index) =>
 const TOTAL = SUMS[SUMS.length - 1];
 
 const SCENES = [
-  { label: "첫 항", summary: "a₀ = 11,684,671", shown: 1, compare: false, note: "최소 가격 f=1에 update fraction d=11,684,671을 곱해 시작합니다. 합을 마지막에 d로 나누므로 이 항 하나만으로 가격 1이 됩니다. 점선 2는 가격이 2가 되는 데 필요한 합 23,369,342입니다." },
-  { label: "둘째 항", summary: "a₁ = 1,048,576", shown: 2, compare: false, note: "앞 항 11,684,671에 n=1,048,576(excess 8개분)을 곱하고 d로 나누면 정확히 1,048,576입니다. 첫 항은 d와 같아서 둘째 항은 n과 같아집니다." },
-  { label: "셋째 항", summary: "94,098 ÷ 2 = 47,049", shown: 3, compare: false, note: "1,048,576×1,048,576÷11,684,671의 나머지를 버리면 94,098, 다시 2로 나눈 몫은 47,049입니다. 각 나눗셈에서 소수점 아래를 버립니다." },
-  { label: "넷째 항", summary: "4,222 ÷ 3 = 1,407", shown: 4, compare: false, note: "n/d가 1보다 작고 매번 i로도 나누므로 항이 빠르게 작아집니다. 막대에서는 거의 보이지 않을 만큼 작습니다." },
-  { label: "다섯째 항", summary: "126 ÷ 4 = 31", shown: 5, compare: false, note: "31까지 더한 합은 12,781,734입니다. 아직 점선 2까지는 1,000만 이상 모자랍니다." },
-  { label: "항이 0", summary: "2 ÷ 5 = 0 → 멈춤", shown: 6, compare: false, note: "31×1,048,576÷11,684,671의 몫은 2이고 이를 5로 나누면 0입니다. 항이 0이 되면 반복을 멈춥니다. 더할 항이 더는 없습니다." },
-  { label: "마지막 나눗셈", summary: "12,781,734 ÷ 11,684,671 = 1", shown: 6, compare: false, note: "합을 d로 나눈 몫은 1, 나머지 1,097,063은 버립니다. 그래서 excess가 8개분으로 늘어도 자식 기본료는 1 wei/blob gas입니다." },
-  { label: "61 대 62", summary: "61개분 → 1 · 62개분 → 2", shown: 6, compare: true, note: "같은 반복을 excess 61개분에 돌리면 합이 23,162,645로 점선 2에 못 미쳐 1이고, 62개분이면 23,423,935로 점선을 넘어 2입니다. 본문의 62개분 경계가 이 비교입니다." },
+  { label: "첫 항", summary: "a₀ = 11,684,671", shown: 1, compare: false, note: "최소 가격 f=1에 분모 d=11,684,671을 곱한다. 마지막에 다시 d로 나누므로 이 항만으로도 가격은 1이다. 가격 2를 나타내는 점선에 이르려면 합이 23,369,342여야 한다." },
+  { label: "둘째 항", summary: "a₁ = 1,048,576", shown: 2, compare: false, note: "첫 항 11,684,671에 초과분 8개분인 n=1,048,576을 곱한 뒤 d로 나누면 1,048,576이다. 첫 항이 d와 같아 둘째 항은 n과 같다." },
+  { label: "셋째 항", summary: "94,098 ÷ 2 = 47,049", shown: 3, compare: false, note: "1,048,576×1,048,576÷11,684,671의 몫은 94,098이다. 다시 2로 나누면 몫은 47,049다. 매번 나머지를 버린다." },
+  { label: "넷째 항", summary: "4,222 ÷ 3 = 1,407", shown: 4, compare: false, note: "n/d가 1보다 작다. 매번 항 번호 i로도 나누므로 항이 빠르게 줄어 막대에서 거의 보이지 않는다." },
+  { label: "다섯째 항", summary: "126 ÷ 4 = 31", shown: 5, compare: false, note: "31까지 더하면 12,781,734다. 가격 2의 점선까지는 아직 1,000만 이상 모자란다." },
+  { label: "항이 0", summary: "2 ÷ 5 = 0 → 멈춤", shown: 6, compare: false, note: "31×1,048,576÷11,684,671의 몫은 2다. 5로 나누면 몫이 0이므로 반복을 멈춘다." },
+  { label: "마지막 나눗셈", summary: "12,781,734 ÷ 11,684,671 = 1", shown: 6, compare: false, note: "합을 d로 나눈 몫은 1이다. 나머지 1,097,063은 버린다. 초과분이 8개분으로 늘어도 자식 기본료는 블롭 가스당 1 wei다." },
+  { label: "61 대 62", summary: "61개분 → 1 · 62개분 → 2", shown: 6, compare: true, note: "61개분이면 합이 23,162,645로 두 번째 기준선보다 낮아 가격은 1이다. 62개분이면 합이 23,423,935로 선을 넘어 2가 된다." },
 ] as const;
 
 const W = 420;
@@ -131,16 +131,16 @@ export default function FakeExponentialTermsViz() {
 
   return (
     <VizFrame
-      eyebrow="fake_exponential · excess 8개분"
-      title="정수 항을 더하다 0이 되면 멈추고, 합을 d로 나눈 몫이 기본료입니다"
-      description="n은 자식 excess 1,048,576 blob gas, d는 BPO2 update fraction 11,684,671입니다. a₀, a₁…는 차례로 더하는 정수 항이고, 아래 막대는 지금까지의 누적 합입니다. 합이 d를 넘으면 가격 1, 2d를 넘으면 가격 2입니다."
-      note={`항과 합은 본문 식을 그대로 정수로 다시 계산한 값입니다. 이 fixture에서 항의 합은 ${TOTAL.toLocaleString("en-US")}입니다. 경계 61·62는 현재 BPO2 fraction에서만 성립합니다.`}
+      eyebrow="fake_exponential · 초과분 8개분"
+      title="항이 0이 되면 멈추고 합을 d로 나눈 몫이 기본료다"
+      description="n은 자식의 초과분으로 블롭 가스 1,048,576이다. d는 BPO2의 갱신 분모 11,684,671이다. a₀, a₁부터 차례로 더한다. 막대가 d에 닿으면 가격이 1, 2d에 닿으면 2가 된다."
+      note={`본문 식대로 정수 계산을 반복했다. 항의 합은 ${TOTAL.toLocaleString("en-US")}이다. 61개분과 62개분 사이에서 값이 바뀌는 건 BPO2의 분모를 쓴 경우다.`}
     >
       <div
         id={scenes.playbackId}
         tabIndex={0}
         role="group"
-        aria-label="fake_exponential 정수 항 누적 장면 탐색기"
+        aria-label="fake_exponential의 정수 항을 차례로 더한 결과"
         onKeyDown={scenes.onKeyDown}
         className="flex min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >

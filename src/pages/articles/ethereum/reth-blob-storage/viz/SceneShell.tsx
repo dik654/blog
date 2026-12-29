@@ -51,7 +51,7 @@ export default function SceneShell({
             </div>
           ))}
         />
-        <div className="mt-4 min-w-0">{render(scenes.active)}</div>
+        <div className="mt-4 min-w-0"><StableSceneStack active={scenes.active} scenes={items.map((_, index) => render(index))} /></div>
         <StableSceneStack
           active={scenes.active}
           className="mt-4"

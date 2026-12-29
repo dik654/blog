@@ -34,23 +34,23 @@ const BASE: readonly Slot[] = [
 
 const SCENES: readonly Scene[] = [
   {
-    label: "Valid 도착",
+    label: "검증 통과",
     summary: "삽입 시도 자격만 얻음",
     count: "4 / 4",
     slots: [...BASE, { name: "T₀", state: "gone" }],
-    sidecar: ["Sidecar", "아직 BlobStore에 넘기지 않음"],
-    note: "T₀는 validator에서 ValidWithSidecar를 받았습니다. Reth는 transaction과 sidecar를 다시 나누고 transaction만 Pool에 넣으려 합니다. 이 그림의 Pool은 이미 상한까지 찼다고 가정합니다.",
+    sidecar: ["Sidecar", "저장 전"],
+    note: "T₀의 검증 결과는 ValidWithSidecar다. Reth는 거래와 사이드카를 다시 나누고 거래만 대기열에 넣으려 한다. 대기열은 이미 가득 찼다고 하자.",
   },
   {
     label: "Insert",
-    summary: "Pool 규칙 통과 · 5 / 4",
+    summary: "등록 성공 · 5 / 4",
     count: "5 / 4",
     slots: [...BASE, { name: "T₀", state: "new" }],
-    sidecar: ["Sidecar", "아직 BlobStore에 넘기지 않음"],
-    note: "pool.add_transaction은 sender nonce graph, duplicate, replacement 같은 Pool 자체 규칙을 다시 적용합니다. 여기서 거부될 수도 있습니다. 통과하면 T₀가 들어가 상한을 한 칸 넘습니다.",
+    sidecar: ["Sidecar", "저장 전"],
+    note: "대기열의 등록 함수는 보낸 사람의 거래 순번과 중복, 교체 규칙을 확인한다. 여기서 거절할 수도 있다. T₀가 통과하면 다섯 칸이 차서 한도를 한 칸 넘긴다.",
   },
   {
-    label: "Capacity A: 다른 후보 탈락",
+    label: "다른 후보가 빠질 때",
     summary: "discard_worst → C 제거",
     count: "5 → 4",
     slots: [
@@ -60,20 +60,20 @@ const SCENES: readonly Scene[] = [
       { name: "D", state: "kept" },
       { name: "C", state: "worst" },
     ],
-    sidecar: ["Sidecar", "T₀는 남음 · 다음 단계에서 전달"],
-    note: "Batch를 넣은 뒤 size limit을 넘었으므로 discard_worst가 Pool 기준으로 가장 나쁜 후보를 지웁니다. 이 경우에는 C가 골라졌다고 가정합니다. T₀는 Pool에 남습니다.",
+    sidecar: ["Sidecar", "T₀는 남고 사이드카는 다음 단계로 이동"],
+    note: "한 묶음을 넣은 뒤 한도를 넘었다. discard_worst는 노드의 기준에 따라 우선순위가 낮은 후보를 뺀다. C가 빠졌다고 하자. T₀는 대기열에 남는다.",
   },
   {
-    label: "Capacity B: T₀ 탈락",
+    label: "T₀가 빠질 때",
     summary: "discard_worst → T₀ 제거",
     count: "5 → 4",
     slots: [...BASE, { name: "T₀", state: "worst" }],
     sidecar: ["Sidecar", "T₀ = DiscardedOnInsert"],
-    note: "같은 단계에서 방금 넣은 T₀가 골라질 수도 있습니다. 이때 T₀의 결과는 DiscardedOnInsert입니다. Validator에서 Valid였다는 사실은 바뀌지 않지만 Pool에는 남지 않습니다.",
+    note: "방금 넣은 T₀가 빠질 수도 있다. 이때 등록 결과는 DiscardedOnInsert다. T₀는 검증을 통과했지만 대기열에는 남지 않는다.",
   },
   {
-    label: "Lock 해제 뒤 sidecar",
-    summary: "저장 → 탈락 후보 Blob 정리",
+    label: "잠금을 푼 뒤 보관",
+    summary: "새 자료 저장 → 빠진 자료 삭제",
     count: "4 / 4",
     slots: [
       { name: "A", state: "kept" },
@@ -82,8 +82,8 @@ const SCENES: readonly Scene[] = [
       { name: "D", state: "kept" },
       { name: "빈칸", state: "gone" },
     ],
-    sidecar: ["BlobStore", "새 삽입 sidecar 전달 → 탈락 후보 Blob 삭제"],
-    note: "Pool write lock(Pool을 바꾸는 동안 다른 작업이 Pool을 못 바꾸게 잡는 잠금)을 놓은 뒤, 새 삽입 metadata의 sidecar를 BlobStore와 listener에 넘깁니다. 이어서 capacity에서 탈락한 후보의 Blob을 지웁니다. 그림은 Capacity A 경우(C 탈락)를 이어 그렸고, 남은 T₀를 상한 안 칸에 옮겨 그렸습니다.",
+    sidecar: ["BlobStore", "새 사이드카 전달 → 빠진 후보의 블롭 삭제"],
+    note: "C가 빠진 경우를 이어 그렸다. T₀를 네 칸 안으로 옮긴다. 대기열을 고치는 동안 다른 곳에서 쓰지 못하게 한 잠금을 푼 뒤 새 사이드카를 구독자와 BlobStore에 넘긴다. 그다음 빠진 후보의 블롭을 지운다.",
   },
 ];
 
@@ -100,7 +100,7 @@ function SlotBox({ slot }: { slot: Slot }) {
           ? "border-dashed border-border/60 text-muted-foreground/40"
           : "border-border bg-background text-foreground";
   const tag =
-    slot.state === "new" ? "방금 삽입" : slot.state === "worst" ? "worst · 제거" : slot.state === "gone" ? "비어 있음" : "보유";
+    slot.state === "new" ? "방금 등록" : slot.state === "worst" ? "제거 대상" : slot.state === "gone" ? "빈칸" : "보유";
   return (
     <div className={`flex min-w-0 flex-col items-center justify-center rounded-lg border px-1 py-2 text-center ${tone}`}>
       <strong className={`font-mono text-sm ${slot.state === "worst" ? "line-through" : ""}`}>{slot.state === "gone" ? "·" : slot.name}</strong>
@@ -115,17 +115,17 @@ export default function PoolCapacityViz() {
 
   return (
     <VizFrame
-      eyebrow="Pool 삽입 · capacity"
-      title="Valid였던 T₀도 Pool 상한에서 밀려날 수 있습니다"
-      description="칸 하나가 Pool에 든 후보 하나입니다. 점선 세로줄이 size limit이며 그 오른쪽 칸에 후보가 남아 있으면 상한을 넘은 상태입니다. A~D는 이미 있던 다른 후보입니다."
-      note="상한 4칸, 후보 A~D, 어느 후보가 worst로 골라지는지는 모두 설명용 가정입니다. 실제 limit은 node 설정이며 worst를 고르는 기준은 이 글의 범위 밖입니다."
+      eyebrow="대기열 등록과 용량"
+      title="검증을 통과한 T₀도 대기열에서 빠질 수 있다"
+      description="한 칸이 후보 한 건이다. 점선 오른쪽에 후보가 남아 있으면 용량을 넘긴 상태다. A부터 D까지는 기존 후보들이다."
+      note="한도 네 칸과 후보 A~D, 어떤 후보를 뺄지는 설명하려고 정한 예다. 실제 한도는 노드가 정한다. 제거할 후보를 고르는 기준은 여기서 다루지 않는다."
     >
       <div
         id={scenes.playbackId}
         data-viz-canvas
         tabIndex={0}
         role="group"
-        aria-label="Valid transaction T0가 Pool에 삽입된 뒤 capacity 판정과 sidecar 저장을 거치는 과정"
+        aria-label="T₀가 대기열에 들어간 뒤 용량을 확인하고 사이드카를 보관하는 과정"
         onKeyDown={scenes.onKeyDown}
         className="flex min-h-full min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >

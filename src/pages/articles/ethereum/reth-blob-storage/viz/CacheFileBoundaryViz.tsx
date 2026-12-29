@@ -18,9 +18,9 @@ const SCENES: readonly {
   contains: Cell;
 }[] = [
   {
-    label: "Pool insertion 성공",
-    summary: "T₀ entry는 Pool에",
-    note: "T₀가 Pool에 추가된 뒤 sidecar S₀는 Pool lock 밖에서 BlobStore insert로 넘어갑니다. 두 저장소는 한 transaction처럼 함께 바뀌지 않습니다.",
+    label: "대기열 등록 성공",
+    summary: "T₀는 대기열에",
+    note: "대기열에 T₀를 넣고 잠금을 푼 뒤 S₀를 BlobStore에 따로 저장한다. 두 기록이 항상 함께 바뀌지는 않는다.",
     pool: { text: "T₀ 있음", tone: "ok" },
     cache: { text: "비어 있음", tone: "empty" },
     file: { text: "없음", tone: "empty" },
@@ -28,9 +28,9 @@ const SCENES: readonly {
     contains: { text: "—", tone: "empty" },
   },
   {
-    label: "Cache 먼저 갱신",
-    summary: "insert_one: index · LRU → 파일",
-    note: "Disk backend의 insert_one은 S₀를 RLP로 encode하고 versioned-hash index와 sidecar LRU cache를 먼저 갱신합니다. blob_dir/H₀ 파일 쓰기는 그다음입니다.",
+    label: "캐시 먼저 갱신",
+    summary: "insert_one에서 색인과 캐시 갱신 뒤 파일 쓰기",
+    note: "디스크 방식의 insert_one은 S₀를 RLP 형식으로 바꾼다. 버전이 붙은 해시 색인과 사이드카 캐시를 갱신한 뒤 blob_dir/H₀ 파일을 쓴다.",
     pool: { text: "T₀ 있음", tone: "ok" },
     cache: { text: "H₀ → S₀", tone: "ok" },
     file: { text: "쓰는 중", tone: "warn" },
@@ -39,8 +39,8 @@ const SCENES: readonly {
   },
   {
     label: "파일 쓰기 실패 (가정)",
-    summary: "warning + failed-insert metric",
-    note: "파일 쓰기가 실패하면 BlobStore insert가 오류를 돌려주고 Pool은 warning과 failed-insert metric을 남깁니다. 이미 성공한 Pool insertion을 되돌리지 않으므로 T₀는 Pool에 남습니다.",
+    summary: "경고와 저장 실패 횟수",
+    note: "파일을 쓰지 못하면 BlobStore는 오류를 돌려준다. 대기열 쪽에서는 경고를 남기고 저장 실패 횟수를 센다. 이미 등록한 T₀를 빼지는 않는다.",
     pool: { text: "T₀ 있음", tone: "ok" },
     cache: { text: "H₀ → S₀", tone: "ok" },
     file: { text: "없음", tone: "bad" },
@@ -48,19 +48,19 @@ const SCENES: readonly {
     contains: { text: "—", tone: "empty" },
   },
   {
-    label: "같은 process에서 조회",
-    summary: "get(H₀) → cache hit",
-    note: "get(H₀)은 cache를 먼저 보므로 write 실패 직후 같은 process에서는 S₀가 반환될 수 있습니다. 파일이 없다는 사실은 이 응답에서 드러나지 않습니다.",
+    label: "같은 프로세스에서 조회",
+    summary: "get(H₀) → 캐시에서 찾음",
+    note: "get(H₀)은 캐시부터 본다. 파일 쓰기에 실패한 직후에도 같은 프로세스라면 S₀가 돌아올 수 있다. 이 응답만으로는 파일이 없는지 알 수 없다.",
     pool: { text: "T₀ 있음", tone: "ok" },
     cache: { text: "H₀ → S₀", tone: "ok" },
     file: { text: "없음", tone: "bad" },
-    get: { text: "S₀ (cache hit)", tone: "ok" },
+    get: { text: "S₀ (캐시)", tone: "ok" },
     contains: { text: "true", tone: "ok" },
   },
   {
-    label: "Cache eviction 뒤 (가정)",
+    label: "캐시에서 밀려난 뒤",
     summary: "get(H₀) → None",
-    note: "LRU가 H₀를 밀어내면 다음 get은 파일로 내려가지만 파일이 없어 None이 될 수 있습니다. 그래서 이 순서를 atomic durability라고 부를 수 없습니다.",
+    note: "캐시에서 H₀가 밀려났다고 하자. 다음 get은 파일을 찾지만 파일이 없어 None을 받을 수 있다. 캐시에서 한 번 읽었다고 해서 자료가 디스크에 남는다는 보장은 없다.",
     pool: { text: "T₀ 있음", tone: "ok" },
     cache: { text: "H₀ 밀려남", tone: "empty" },
     file: { text: "없음", tone: "bad" },
@@ -68,9 +68,9 @@ const SCENES: readonly {
     contains: { text: "false", tone: "bad" },
   },
   {
-    label: "다른 경우: 파일 손상 (가정)",
+    label: "다른 경우 · 파일 손상",
     summary: "contains true · get DecodeError",
-    note: "파일은 있지만 RLP decode가 실패하면 get은 None이 아니라 DecodeError입니다. contains는 cache hit 또는 파일 존재만 보므로 이때도 true일 수 있습니다. 별도 digest·generation 검사는 없습니다.",
+    note: "파일이 있어도 RLP 형식을 해석할 수 없으면 get은 DecodeError를 돌려준다. contains는 캐시나 파일에 있는지만 보므로 true일 수 있다. 따로 요약값이나 기록 세대는 확인하지 않는다.",
     pool: { text: "T₀ 있음", tone: "ok" },
     cache: { text: "H₀ 없음", tone: "empty" },
     file: { text: "있음 · 손상", tone: "warn" },
@@ -78,9 +78,9 @@ const SCENES: readonly {
     contains: { text: "true", tone: "warn" },
   },
   {
-    label: "Process restart",
-    summary: "open이 blob 디렉터리 전체 삭제",
-    note: "DiskFileBlobStore::open은 이전 blob directory를 전부 지우고 새로 만듭니다. Restart 뒤 partial write를 복구하는 WAL·receipt store가 아니라 재생성 가능한 local cache입니다.",
+    label: "프로세스 재시작",
+    summary: "open에서 이전 블롭 디렉터리 삭제",
+    note: "DiskFileBlobStore::open은 이전 블롭 디렉터리를 모두 지우고 새로 만든다. 재시작할 때 로그나 영수증으로 중단된 쓰기를 복구하는 절차는 없다.",
     pool: { text: "—", tone: "empty" },
     cache: { text: "새로 시작", tone: "empty" },
     file: { text: "디렉터리 재생성 · 비어 있음", tone: "empty" },
@@ -109,18 +109,18 @@ export default function CacheFileBoundaryViz() {
   return (
     <SceneShell
       eyebrow="실패 경계"
-      title="Cache와 파일은 따로 바뀌고, 응답은 둘 중 먼저 본 쪽을 따릅니다"
-      description="위 줄은 상태가 머무는 세 곳, 아래 줄은 같은 순간의 조회 결과입니다. LRU cache는 최근에 쓴 sidecar를 메모리에 두고 오래된 것부터 밀어내는 칸입니다. 쓰기 실패·eviction·파일 손상은 경계를 보이려는 가정 상황입니다."
-      note="Reth v2.8.1 Disk backend 기준입니다. Write·read latency, cache hit rate와 실제 실패 빈도는 측정하지 않았습니다."
-      ariaLabel="Pool, sidecar cache, blob 파일의 상태와 get, contains 결과가 실패 상황마다 달라지는 과정"
+      title="캐시에는 있고 파일에는 없을 수 있다"
+      description="위쪽 세 칸은 자료를 둔 곳이고 아래쪽 두 칸은 그때의 조회 결과다. LRU 캐시는 오래 쓰지 않은 자료부터 내보낸다. 파일을 쓰지 못했거나 캐시에서 밀려났거나 파일이 손상된 경우를 가정한다."
+      note="Reth v2.8.1의 디스크 방식을 기준으로 삼았다. 읽기와 쓰기 시간, 캐시에서 찾는 비율, 실제 실패 빈도는 아직 측정하지 않았다."
+      ariaLabel="대기열과 사이드카 캐시, 블롭 파일의 상태에 따라 get과 contains의 응답이 달라지는 과정"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
         return (
           <div className="min-w-0 space-y-3">
             <div className="grid grid-cols-3 gap-2">
-              <Box title="POOL" cell={scene.pool} />
-              <Box title="SIDECAR LRU CACHE" cell={scene.cache} />
+              <Box title="대기열" cell={scene.pool} />
+              <Box title="사이드카 캐시" cell={scene.cache} />
               <Box title="BLOB_DIR/H₀" cell={scene.file} />
             </div>
             <div className="text-center text-xs text-muted-foreground" aria-hidden>

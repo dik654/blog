@@ -32,74 +32,74 @@ const SCALE = 18;
 
 /** 축 위의 다섯 지점. T 주변은 1 gas 차이라 실제 축척보다 벌려 그립니다. */
 const PROBES = [
-  { name: "0", pos: 8, branch: "하락 쪽 끝", arrow: "↓" },
-  { name: "T−1", pos: 34, branch: "감소 분기", arrow: "↘" },
+  { name: "0", pos: 8, branch: "하락", arrow: "↓" },
+  { name: "T−1", pos: 34, branch: "감소", arrow: "↘" },
   { name: "T", pos: 50, branch: "유지", arrow: "→" },
-  { name: "T+1", pos: 66, branch: "최소 증가", arrow: "↗" },
-  { name: "2T", pos: 92, branch: "상승 쪽 끝", arrow: "↑" },
+  { name: "T+1", pos: 66, branch: "증가", arrow: "↗" },
+  { name: "2T", pos: 92, branch: "상승", arrow: "↑" },
 ] as const;
 
 const SCENES: readonly (AxisScene | CapScene)[] = [
   {
     kind: "axis",
-    label: "Target 바로 아래",
-    summary: "used = T−1 → 감소 분기",
-    note: "Target T는 parent block이 목표로 삼는 gas 사용량입니다. 사용량이 T보다 1만 적어도 다음 base fee 계산은 감소 분기로 들어갑니다. 몇 wei가 줄어드는지는 정수 나눗셈 결과라 exact wei로 확인합니다.",
+    label: "목표 바로 아래",
+    summary: "사용량 T−1 → 감소 규칙",
+    note: "T는 부모 블록의 목표 가스 사용량이다. 목표보다 하나만 적게 써도 감소 규칙을 적용한다. 나눗셈 뒤 소수점 아래를 버리므로 실제로 몇 wei 줄었는지 따로 확인한다.",
     probes: [1],
   },
   {
     kind: "axis",
-    label: "Target과 같음",
-    summary: "used = T → 값 유지",
-    note: "사용량이 정확히 T이면 다음 base fee는 parent base fee와 같아야 합니다. 세 경로 중 하나라도 1 wei를 바꾸면 이 경계에서 바로 드러납니다.",
+    label: "목표와 같음",
+    summary: "사용량 T → 가격 유지",
+    note: "정확히 T를 쓰면 다음 기본 수수료는 부모 블록의 값과 같아야 한다. 세 경로 가운데 하나라도 1 wei를 바꾸면 차이를 찾을 수 있다.",
     probes: [2],
   },
   {
     kind: "axis",
-    label: "Target 바로 위",
-    summary: "used = T+1 → 최소 증가 분기",
-    note: "T보다 1 gas만 많아도 증가 분기로 넘어갑니다. 변화량이 아주 작아 1 wei 증가가 나올 수 있는 자리라서 rounding 차이를 잡기 좋습니다.",
+    label: "목표 바로 위",
+    summary: "사용량 T+1 → 증가 규칙",
+    note: "목표보다 가스를 하나만 더 써도 증가 규칙을 적용한다. 정수 나눗셈 결과가 0이면 최소 1 wei를 더한다. 결과가 더 크면 그만큼 올린다.",
     probes: [3],
   },
   {
     kind: "axis",
     label: "변화폭의 양 끝",
-    summary: "used = 0 · 2T",
-    note: "0 gas와 최대 2T gas는 하락과 상승 쪽 끝입니다. 여기에 작은 base fee 0·1·2와 큰 중간 곱을 섞어 rounding·overflow·saturation이 경로마다 같은지 대조합니다. 2T는 Mainnet elasticity 2를 쓴 경우입니다.",
+    summary: "사용량 0과 2T",
+    note: "사용량 0과 최대 사용량 2T를 비교한다. 2T는 메인넷의 탄력 계수 2를 적용한 값이다. 기본 수수료 0·1·2와 중간 곱이 큰 사례에서 정수 버림, 범위 초과와 0 아래로 내려가지 않게 빼는 처리를 살핀다.",
     probes: [0, 4],
   },
   {
     kind: "cap",
-    label: "Max fee < base fee",
-    summary: "8 < 10 → 이 block에 넣을 수 없음",
-    note: "Max fee는 거래가 gas당 낼 수 있는 상한입니다. 상한이 현재 header base fee보다 작으면 base fee조차 낼 수 없으므로 포함 대상이 아닙니다. 이 eligibility 판정이 경로마다 같아야 합니다.",
+    label: "상한이 부족할 때",
+    summary: "8 < 10 → 이 블록에 넣을 수 없음",
+    note: "가스당 가격 상한이 기본 수수료에 못 미치면 이 거래를 블록에 넣을 수 없다. 세 경로가 같은 판정을 내리는지 확인한다.",
     max: 8,
     priority: 2,
     settle: false,
   },
   {
     kind: "cap",
-    label: "Max fee = base fee",
-    summary: "남은 cap 0 → tip 0",
-    note: "상한이 base fee와 같으면 포함은 가능하지만 base fee를 내고 남는 cap이 0입니다. Priority cap이 2여도 effective tip은 0입니다.",
+    label: "상한과 기본료가 같을 때",
+    summary: "남은 한도 0 → 팁 0",
+    note: "두 값이 같으면 가격 조건을 만족한다. 기본 수수료를 내면 남은 한도가 0이므로 팁 상한이 2여도 실제 팁은 0이다.",
     max: 10,
     priority: 2,
     settle: false,
   },
   {
     kind: "cap",
-    label: "Priority cap이 더 작음",
+    label: "팁 상한이 작을 때",
     summary: "min(2, 15−10) = 2",
-    note: "Effective tip은 priority cap과 남은 cap(max fee − base fee) 중 작은 값입니다. 남은 cap이 5이고 priority cap이 2이면 tip은 2입니다.",
+    note: "가격 상한에서 기본 수수료를 빼면 5가 남는다. 팁 상한 2가 더 작으므로 실제 팁은 2다.",
     max: 15,
     priority: 2,
     settle: false,
   },
   {
     kind: "cap",
-    label: "남은 cap이 더 작음",
+    label: "남은 한도가 작을 때",
     summary: "min(7, 15−10) = 5",
-    note: "Priority cap을 7로 올려도 남은 cap이 5라서 tip은 5에서 멈춥니다. 같은 거래라도 header base fee가 바뀌면 남은 cap과 tip이 함께 바뀝니다. 정산에서는 base fee 몫이 burn되고 tip 몫이 beneficiary에게 가므로, sender charge·beneficiary delta·burned amount가 receipt와 맞는지 대조합니다.",
+    note: "팁 상한을 7로 높여도 남은 한도가 5라서 실제 팁은 5다. 기본 수수료가 달라지면 남은 한도와 팁도 달라질 수 있다. 기본 수수료는 소각하고 팁은 지정한 주소로 보낸다. 보낸 사람의 부담액과 수령액, 소각액을 영수증과 대조한다.",
     max: 15,
     priority: 7,
     settle: true,
@@ -111,7 +111,7 @@ const pct = (value: number) => `${(value / SCALE) * 100}%`;
 function Axis({ probes }: { probes: readonly number[] }) {
   return (
     <div className="min-w-0">
-      <p className="text-xs font-bold">parent gas used</p>
+      <p className="text-xs font-bold">부모 블록의 가스 사용량</p>
       <div className="relative mt-3 h-36">
         <div className="absolute left-[8%] right-[8%] top-12 h-px bg-border" />
         <div className="absolute left-[28%] top-9 h-6 w-[44%] border border-dashed border-border" />
@@ -120,7 +120,7 @@ function Axis({ probes }: { probes: readonly number[] }) {
           return (
             <div
               key={probe.name}
-              className="absolute top-0 flex w-16 -translate-x-1/2 flex-col items-center text-center"
+              className="absolute top-0 flex w-[16%] -translate-x-1/2 flex-col items-center text-center"
               style={{ left: `${probe.pos}%` }}
             >
               <span className={`font-mono text-[10px] font-bold ${on ? "text-primary" : "text-muted-foreground"}`}>{probe.name}</span>
@@ -137,7 +137,7 @@ function Axis({ probes }: { probes: readonly number[] }) {
         })}
       </div>
       <p className="mt-2 text-[11px] leading-5 text-muted-foreground">
-        점선 칸의 세 점은 1 gas씩 차이 나지만 보이도록 벌려 그렸습니다(축척 아님). 화살표는 다음 base fee의 방향만 뜻하고 크기는 그리지 않았습니다.
+        점선 안의 세 점은 사용량이 1 gas씩 다르다. 차이를 볼 수 있게 실제 비율보다 벌려 그렸다. 화살표는 다음 기본 수수료가 바뀌는 방향만 가리킨다.
       </p>
     </div>
   );
@@ -160,30 +160,30 @@ function CapView({ scene }: { scene: CapScene }) {
   const eligible = scene.max >= BASE;
   const remaining = Math.max(0, scene.max - BASE);
   const tip = eligible ? Math.min(scene.priority, remaining) : 0;
-  const tipSide = scene.priority < remaining ? "priority cap" : "남은 cap";
+  const tipSide = scene.priority < remaining ? "팁 상한" : "남은 한도";
   return (
     <div className="min-w-0">
-      <p className="text-xs font-bold">gas당 금액 (가정 단위)</p>
+      <p className="text-xs font-bold">가스당 금액(가정값)</p>
       <div className="relative mt-3 space-y-2.5">
-        <Row label="max fee 상한" from={0} to={scene.max} value={String(scene.max)} tone={eligible ? "plain" : "warn"} />
-        <Row label="header base fee" from={0} to={BASE} value={String(BASE)} tone="muted" />
-        <Row label="남은 cap" from={BASE} to={eligible ? scene.max : BASE} value={eligible ? String(remaining) : "−"} tone="plain" />
-        <Row label="priority cap" from={BASE} to={BASE + scene.priority} value={String(scene.priority)} tone="plain" />
-        <Row label="effective tip" from={BASE} to={BASE + tip} value={eligible ? String(tip) : "−"} tone="accent" />
+        <Row label="가격 상한" from={0} to={scene.max} value={String(scene.max)} tone={eligible ? "plain" : "warn"} />
+        <Row label="기본 수수료" from={0} to={BASE} value={String(BASE)} tone="muted" />
+        <Row label="남은 한도" from={BASE} to={eligible ? scene.max : BASE} value={eligible ? String(remaining) : "−"} tone="plain" />
+        <Row label="팁 상한" from={BASE} to={BASE + scene.priority} value={String(scene.priority)} tone="plain" />
+        <Row label="실제 팁" from={BASE} to={BASE + tip} value={eligible ? String(tip) : "−"} tone="accent" />
       </div>
       <p className="mt-3 text-[10px] leading-4 text-muted-foreground">
-        priority cap = 거래가 tip으로 줄 수 있는 상한 · 남은 cap = max fee − base fee · effective tip = min(priority cap, 남은 cap)
+        팁 상한은 가스당 팁으로 줄 수 있는 최댓값이다. 남은 한도는 가격 상한에서 기본 수수료를 뺀 값이다. 둘 중 작은 금액이 실제 팁이다.
       </p>
       <div className="mt-2 min-h-[3.5rem] border-t border-border pt-2 text-[11px] leading-5">
         {!eligible ? (
-          <p className="font-bold text-amber-700 dark:text-amber-400">max fee 8이 base fee 10에 못 미침 → eligibility 실패</p>
+          <p className="font-bold text-amber-700 dark:text-amber-400">가격 상한 8이 기본 수수료 10에 못 미쳐 가격 조건을 충족하지 못한다.</p>
         ) : scene.settle ? (
           <p>
-            <span className="font-bold">정산(gas당):</span> sender {BASE + tip} = burn {BASE} + beneficiary {tip}. 실제 금액은 여기에 actual gas를 곱합니다.
+            <span className="font-bold">가스당 정산</span> 부담액 {BASE + tip} = 소각액 {BASE} + 수령액 {tip}. 각 값에 실제 사용량을 곱하면 거래 전체의 금액이 나온다.
           </p>
         ) : (
           <p>
-            <span className="font-bold">tip을 정한 쪽:</span> {remaining === 0 ? "남은 cap이 0" : tipSide}
+            <span className="font-bold">팁을 정한 기준</span> {remaining === 0 ? "남은 한도가 0" : tipSide}
           </p>
         )}
       </div>
@@ -197,16 +197,16 @@ export default function BoundaryBranchViz() {
   return (
     <VizFrame
       eyebrow="경계값 · 분기"
-      title="경계값 하나가 어느 분기로 들어가는지 봅니다"
-      description="앞 네 장면은 parent gas used가 target T를 기준으로 어느 쪽에 있는지, 뒤 네 장면은 거래의 두 상한과 header base fee의 대소를 봅니다. Fee 숫자는 설명용 가정입니다."
-      note="Base fee 10, max fee 8·10·15, priority cap 2·7은 분기를 보이려는 가정 값이며 실제 wei나 측정값이 아닙니다."
+      title="사용량과 가격 상한에 따라 적용할 규칙이 바뀐다"
+      description="앞 네 장면에서는 부모 블록의 가스 사용량과 목표 T를 비교한다. 뒤 네 장면에서는 거래의 가격 상한과 팁 상한을 기본 수수료와 함께 살핀다."
+      note="기본 수수료 10, 가격 상한 8·10·15와 팁 상한 2·7은 계산을 설명하기 위한 가정값이다. 실제 wei 단위로 측정한 값과는 다르다."
     >
       <div
         id={scenes.playbackId}
         data-viz-canvas
         tabIndex={0}
         role="group"
-        aria-label="Gas 사용량 경계와 transaction cap 경계가 각각 어느 분기로 가는지 보여 주는 장면"
+        aria-label="가스 사용량이 목표를 지날 때와 거래 상한이 기본 수수료를 지날 때의 계산 규칙"
         onKeyDown={scenes.onKeyDown}
         className="flex min-h-full min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >

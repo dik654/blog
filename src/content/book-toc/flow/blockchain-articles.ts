@@ -1192,4 +1192,60 @@ export const BLOCKCHAIN_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>>
       { target: "completion-boundary" },
     ],
   },
+  "reth-eip1559": {
+    scenes: [
+      { target: "overview" },
+      { target: "base-fee" },
+      { target: "transaction-fee" },
+      { target: "implementation" },
+      { target: "evidence" },
+      { target: "review" },
+    ],
+  },
+  "reth-eip1559-validation": {
+    scenes: [
+      { target: "overview" },
+      { target: "environment" },
+      { target: "ownership" },
+      { target: "baseline" },
+      { target: "experiment" },
+      { target: "recovery" },
+      { target: "metrics" },
+      { target: "decision" },
+      { target: "evidence" },
+    ],
+  },
+  "reth-blob-admission": {
+    scenes: [
+      { target: "overview" },
+      { target: "cheap-checks" },
+      { target: "state-kzg" },
+      { target: "outcomes" },
+      { target: "pool-insertion" },
+      { target: "paper-reth-blob-validation" },
+      { target: "review" },
+    ],
+  },
+  "reth-blob-storage": {
+    scenes: [
+      { target: "overview" },
+      { target: "store-contract" },
+      { target: "write-read" },
+      { target: "retention" },
+      { target: "failure-boundaries" },
+      { target: "paper-reth-blobstore" },
+    ],
+  },
+  "eip4844-blob-fee": {
+    scenes: [
+      { target: "overview" },
+      { target: "state-ledger" },
+      { target: "excess-update" },
+      { target: "integer-fee" },
+      { target: "schedule" },
+      { target: "source" },
+      { target: "failure-boundaries" },
+      { target: "paper-eip4844-fee" },
+    ],
+  },
 };

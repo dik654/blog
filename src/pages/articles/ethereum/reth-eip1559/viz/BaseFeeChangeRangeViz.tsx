@@ -24,14 +24,14 @@ const linePct = (used: number) => ((used - LIMIT / 2) / (LIMIT / 2) / 8) * 100;
 
 const SCENES = [
   {
-    label: "Target과 같으면",
+    label: "목표와 같으면",
     summary: "15M 사용 · 20 → 20 gwei",
     used: 15_000_000,
     actual: 0,
     from: "20 gwei",
     to: "20 gwei",
     calc: "Uₚ = T → 추가 연산 없음",
-    note: "Gas limit 30M ÷ elasticity 2 = target 15M입니다. Parent가 정확히 15M을 쓰면 유지 분기라 20 gwei 그대로입니다.",
+    note: "가스 한도 30M을 탄력 계수 2로 나누면 목표는 15M이다. 지난 블록이 정확히 15M을 썼으므로 기본 수수료는 20 gwei 그대로다.",
   },
   {
     label: "본문 예시 18M",
@@ -41,7 +41,7 @@ const SCENES = [
     from: "20 gwei",
     to: "20.5 gwei",
     calc: "20 gwei × 3M ÷ 15M ÷ 8 = 0.5 gwei",
-    note: "Target보다 20% 많이 쓴 본문 예시입니다. 20% ÷ 8 = 2.5%만큼 올라 20.5 gwei가 되며, 직선 위의 한 점입니다.",
+    note: "목표보다 20% 더 썼다. 20%를 8로 나눈 2.5%만큼 올라 20.5 gwei가 된다. 이 값은 그래프의 직선 위에 있다.",
   },
   {
     label: "최대 2T = 30M",
@@ -51,7 +51,7 @@ const SCENES = [
     from: "20 gwei",
     to: "22.5 gwei",
     calc: "20 gwei × 15M ÷ 15M ÷ 8 = 2.5 gwei",
-    note: "최대 2T(= 30M)는 target보다 100% 많이 쓴 경우라 100% ÷ 8 = 12.5%가 비율상 최대 상승폭입니다.",
+    note: "최대 사용량 2T는 30M이다. 목표보다 100% 더 썼으므로 100%를 8로 나눈 12.5%가 비율로 본 최대 상승 폭이다.",
   },
   {
     label: "사용량 0",
@@ -61,27 +61,27 @@ const SCENES = [
     from: "20 gwei",
     to: "17.5 gwei",
     calc: "20 gwei × 15M ÷ 15M ÷ 8 = 2.5 gwei 감소",
-    note: "사용량 0은 target보다 100% 적게 쓴 경우라 12.5% 내려 17.5 gwei가 됩니다. 여기까지는 모두 한 직선 위에 있습니다.",
+    note: "사용량 0은 목표보다 100% 적다. 12.5% 내려 17.5 gwei가 된다. 앞선 세 점과 같은 직선 위에 있다.",
   },
   {
-    label: "작은 base fee · 증가",
+    label: "낮은 기본료 · 증가",
     summary: "7 wei(가정) → 8 wei · +14.3%",
     used: 18_000_000,
     actual: (1 / 7) * 100,
     from: "7 wei (가정)",
     to: "8 wei",
     calc: "7 × 3M ÷ 15M ÷ 8 = 0.175 → 버림 0 → 최소 1 wei",
-    note: "wei는 ETH의 최소 정수 단위입니다(1 gwei = 10⁹ wei). Parent base fee가 7 wei(가정)이면 증가분 0.175 wei가 버림으로 0이 되고, 증가 분기가 최소 1 wei를 더해 8 wei(약 +14.3%)가 됩니다.",
+    note: "wei는 ETH의 가장 작은 정수 단위다. 1 gwei는 10⁹ wei다. 기본 수수료가 7 wei라면 증가분 0.175 wei에서 소수점 아래를 버린 값은 0이다. 올릴 때는 최소 1 wei를 더하므로 8 wei가 된다. 약 14.3% 오른 셈이다.",
   },
   {
-    label: "작은 base fee · 감소",
+    label: "낮은 기본료 · 감소",
     summary: "7 wei(가정) → 7 wei · 0%",
     used: 12_000_000,
     actual: 0,
     from: "7 wei (가정)",
     to: "7 wei",
     calc: "7 × 3M ÷ 15M ÷ 8 = 0.175 → 버림 0 → 7 − 0",
-    note: "12M 사용이면 감소분 0.175 wei도 버림 뒤 0입니다. 감소 분기는 saturating subtraction(0 아래로 내려가지 않는 뺄셈)만 하고 최소 1 wei 규칙이 없어 7 wei 그대로입니다.",
+    note: "사용량이 12M일 때 감소분은 0.175 wei다. 소수점 아래를 버리면 0이다. 내릴 때는 0보다 작아지지 않게 빼기만 한다. 최소 1 wei를 빼는 규칙이 없으므로 결과는 7 wei다.",
   },
 ] as const;
 
@@ -153,17 +153,17 @@ export default function BaseFeeChangeRangeViz() {
   const active = scenes.active;
   return (
     <VizFrame
-      eyebrow="Base fee 변화 범위"
-      title="변화율은 사용량에 비례하지만 작은 base fee에서는 직선을 벗어납니다"
-      description="Mainnet 예시의 gas limit 30M, elasticity 2, denominator 8을 씁니다. 파란 직선은 정수 버림이 없을 때의 변화율, 점은 정수 규칙을 적용한 실제 변화율입니다."
-      note="7 wei는 1 wei 규칙을 보이려는 설명용 가정이며 네트워크 현재값이 아닙니다. Custom chain은 다른 계수를 쓸 수 있습니다."
+      eyebrow="기본 수수료의 변화 폭"
+      title="기본 수수료가 낮을 때는 정수 계산이 변화율을 바꾼다"
+      description="메인넷 예시의 가스 한도 30M과 탄력 계수 2, 분모 8을 쓴다. 파란 직선은 소수점 아래를 버리기 전의 비율이고 점은 정수 규칙을 적용한 결과다."
+      note="7 wei는 최소 1 wei 규칙을 설명하려고 정한 값이다. 현재 네트워크의 가격과 다를 수 있다. 다른 체인에는 다른 계수를 적용할 수 있다."
     >
       <div
         id={scenes.playbackId}
         data-viz-canvas
         tabIndex={0}
         role="group"
-        aria-label="Parent gas used에 따른 다음 base fee 변화율과 작은 base fee의 정수 규칙"
+        aria-label="부모 블록의 가스 사용량과 다음 기본 수수료의 변화율, 기본 수수료가 낮을 때의 정수 계산"
         onKeyDown={scenes.onKeyDown}
         className="flex min-h-full min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >
@@ -190,7 +190,7 @@ export default function BaseFeeChangeRangeViz() {
               </div>
               <span className="font-bold text-primary">→</span>
               <div className="min-w-0">
-                <span className="block text-[10px] text-muted-foreground">다음 base fee</span>
+                <span className="block text-[10px] text-muted-foreground">다음 기본료</span>
                 <strong className="block break-keep">{scene.to}</strong>
               </div>
               <p className="col-span-3 break-keep font-mono text-[11px] text-muted-foreground">{scene.calc}</p>
@@ -206,7 +206,7 @@ export default function BaseFeeChangeRangeViz() {
             </p>
           ))}
         />
-        <AnimatedSceneControls {...scenes} labels={LABELS} controlLabels={["Target", "18M", "30M", "0", "작은 증가", "작은 감소"]} playLabel="Base fee 변화 범위 재생" />
+        <AnimatedSceneControls {...scenes} labels={LABELS} controlLabels={["Target", "18M", "30M", "0", "작은 증가", "작은 감소"]} playLabel="기본 수수료의 변화 폭 재생" />
         <StaticSceneList labels={LABELS} notes={NOTES} />
       </div>
     </VizFrame>

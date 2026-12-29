@@ -64,7 +64,7 @@ export default function RethEip1559Locator({
         </div>
         <div className="border-l-2 border-primary/45 pl-3">
           <p className="text-[10px] font-bold text-muted-foreground">
-            직속 부모 지도
+            상위 지도
           </p>
           <Link
             to={node.parentHref}
@@ -112,7 +112,7 @@ export default function RethEip1559Locator({
       {node.track === "practice" && node.anchors?.length ? (
         <div className="mt-4 border-t border-border pt-4">
           <p className="text-[10px] font-bold text-muted-foreground">
-            이 실무 글이 출발하는 개념 앵커
+            관련 개념이 나오는 절
           </p>
           <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-xs">
             {node.anchors.map((anchor) => (
@@ -157,11 +157,11 @@ export function RethEip1559MapReturn({
       id="return-map"
       className="not-prose scroll-mt-20 border-y border-border py-5"
     >
-      <p className="text-[10px] font-bold text-primary">부모 지도에 반환</p>
+      <p className="text-[10px] font-bold text-primary">상위 지도로 돌아가기</p>
       <p className="mt-2 max-w-3xl break-keep text-sm leading-6">
         {node.track === "concept"
-          ? "EIP-1559는 지갑이 임의로 정하는 수수료가 아니라 parent header에서 다음 base fee를 계산하고, 거래 cap 안에서 tip과 burn을 분리하는 합의 규칙입니다. Reth에서는 ChainSpec과 Alloy 계산, header 검증, TxPool 분류가 같은 값의 서로 다른 소비자입니다."
-          : "운영 변경은 한 계산 함수의 단위 테스트로 끝나지 않습니다. 같은 parent·ChainSpec·거래를 payload 작성, header 검증, TxPool 유지 경로에서 재생하고 1 wei까지 같은지 확인한 뒤에만 배포 결정을 내립니다."}
+          ? "EIP-1559는 부모 블록의 헤더로 다음 기본 수수료를 정한다. 거래 상한 안에서 팁을 구하면 소각액과 수령액을 나눌 수 있다. Reth에서는 ChainSpec이 계수를 고르고 Alloy가 계산한다. 헤더를 검사할 때와 대기열에서 거래를 나눌 때 같은 조건이라면 같은 가격을 써야 한다."
+          : "운영 코드를 바꿨다면 같은 부모 블록과 ChainSpec, 거래로 후보 작성과 헤더 검증, 대기열 분류 과정을 재현한다. 결과가 1 wei까지 일치하는지 확인한 뒤 배포 여부를 정한다."}
       </p>
       <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs">
         <Link to="/cs/blockchain/reth#overview" className="font-bold hover:text-primary">

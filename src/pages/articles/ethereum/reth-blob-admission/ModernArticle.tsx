@@ -1,3 +1,5 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { FORM, STATE, RESULT, SOURCE, REVIEW } from "./viz/sectionHeads.shorts";
 import ContentBoundary from "@/components/articles/content-boundary";
 import TermBreakdown from "@/components/articles/term-breakdown";
 import { CodeSidebar, CodeViewButton, useCodeSidebar } from "@/components/code";
@@ -43,128 +45,108 @@ export default function ModernRethBlobAdmission() {
   return (
     <article className="space-y-14">
       <section id="overview" className="scroll-mt-20 space-y-5">
-        <RethEip4844Locator current="reth-blob-admission" />
-        <div>
-          <p className="text-xs font-bold text-primary">이 글이 답할 질문</p>
-          <h2 className="mt-2 break-keep text-3xl font-bold">
-            Reth는 비용이 다른 검사를 어떤 순서로 실행해 Blob transaction을 Pool에 받습니까?
-          </h2>
-        </div>
-        <p className="text-lg leading-8">
-          새로 받은 외부 Blob transaction 한 건을 T₀라고 하겠습니다. T₀는 type 3,
-          nonce 7, Blob reference 한 개와 v0 sidecar 한 개를 가집니다. Sender의 현재
-          nonce도 7이고 balance는 T₀의 최대 비용보다 큽니다. 이 값들은 한 요청을
-          끝까지 놓치지 않기 위한 설명용 사례이며, 실제 Reth는 선택한 head와 node
-          설정에서 값을 읽습니다.
-        </p>
+        <h2 className="break-keep text-3xl font-bold">검증을 통과한 블롭 거래가 대기열에서 빠지는 이유</h2>
         <AdmissionTraceViz />
-        <p>
-          핵심은 “싼 검사부터 KZG까지”라는 한 문장보다 더 정확합니다. Reth v2.8.1은
-          transaction 자체로 판단할 수 있는 stateless 검사를 먼저 끝냅니다. 통과한
-          경우에만 state provider와 sender account를 읽고, 그 뒤 새 sidecar의 version,
-          transaction 결속과 KZG proof를 확인합니다. 결과는 <code>Valid</code>,
-          <code>Invalid</code>, <code>Error</code>로 나뉘며, <code>Valid</code>도 실제
-          Pool insertion을 시도할 자격일 뿐 최종 삽입을 보장하지 않습니다.
+        <p className="text-lg leading-8">
+          네 칸이 모두 찬 거래 대기열에 새 거래 T₀가 도착했다. Reth가 검증을 마치고 <code>Valid</code>라고 판정했다. 그런데 대기열에 남은 네 건을 살펴보니 T₀가 없다. 검증과 등록은 어디서 갈라졌을까?
         </p>
+        <RethEip4844Locator current="reth-blob-admission" />
+        <p className="leading-7">T₀는 외부에서 받은 유형 3 거래다. 본문은 큰 데이터 덩어리인 블롭 하나를 가리킨다. 블롭과 검증에 필요한 자료는 본문과 별도의 묶음인 사이드카(sidecar)로 받는다. 이 예에서는 버전 v0의 사이드카 한 개를 허용하는 시점이라고 하자.</p>
+        <p className="leading-7">T₀의 순번인 논스와 보낸 계정의 논스는 모두 7이다. 계정 잔액은 T₀의 최대 비용보다 많다. 네 칸과 순번 7은 설명용 값이다. 실제로는 노드 설정과 기준 체인의 끝 블록에서 값을 읽는다.</p>
+        <p>Reth v2.8.1은 거래 자체를 먼저 검사한다. 그다음 계정을 읽어 규칙을 확인하고 새 사이드카의 버전과 거래가 가리키는 값, KZG 증명을 검사한다. 결과는 <code>Valid</code>, <code>Invalid</code>, <code>Error</code> 중 하나다. 검증에 성공하면 그때부터 대기열 등록을 시도할 수 있다.</p>
         <ContentBoundary article="reth-blob-admission" />
       </section>
 
       <section id="cheap-checks" className="scroll-mt-20 space-y-5">
-        <h2 className="break-keep text-2xl font-bold">Stateless</h2>
+        <h2 className="break-keep text-2xl font-bold">거래 자체에서 알 수 있는 조건부터 확인한다</h2>
+        <ShortExplainer spec={FORM} />
         <p>
-          <code>validate_stateless</code>는 이미 transaction 타입으로 decode된 T₀를
-          받습니다. 따라서 기존 글의 “bounded decode”는 이 함수의 실제 책임이
-          아니었습니다. 여기서 확인하는 크기도 131,072-byte Blob 원문 전체가 아니라
-          transaction의 input과 access list 같은 동적 영역입니다.
+          <code>validate_stateless</code>는 이미 거래 형식으로 해석한 T₀를 받는다. 이 함수는 원본 바이트를 거래로 해석하는 과정의 크기 제한을 맡지 않는다. 여기서 제한하는 크기는 입력과 접근 목록처럼 길이가 가변적인 거래 영역이다. 131,072바이트인 블롭 원문은 이 크기에 들어가지 않는다.
         </p>
         <TermBreakdown
-          title="T₀가 state 조회 전에 통과해야 하는 조건"
+          title="T₀가 계정 조회 전에 통과해야 하는 조건"
           items={[
             {
-              term: "Type · fork",
-              description: "Type 3을 지원하고 EIP-4844·Cancun 조건이 활성화되어야 합니다.",
-              boundary: "활성 fork는 고정 상수가 아니라 ChainSpec과 현재 head에 따라 달라집니다.",
+              term: "거래 유형과 포크",
+              description: "유형 3을 지원하고 칸쿤(Cancun)에서 도입한 EIP-4844가 적용돼야 한다.",
+              boundary: "현재 적용할 포크는 ChainSpec과 기준 체인의 끝 블록에 따라 정한다.",
             },
             {
-              term: "Size · gas",
-              description: "Transaction 동적 크기, block·개별 gas limit과 intrinsic gas를 검사합니다.",
-              boundary: "Sidecar의 Blob 원문 크기 검증과 같은 단계가 아닙니다.",
+              term: "크기와 가스",
+              description: "길이가 달라지는 거래 영역과 블록별·거래별 가스 한도, 거래에 필요한 최소 가스를 확인한다.",
+              boundary: "사이드카에 든 블롭 원문의 크기는 여기서 검사하지 않는다.",
             },
             {
-              term: "Fee · chain",
-              description: "Tip과 fee cap 관계, local fee cap, minimum priority fee, chain id를 확인합니다.",
-              boundary: "Blob fee와 execution fee를 같은 수치로 더해 비교하지 않습니다.",
+              term: "수수료와 체인",
+              description: "팁과 가격 상한의 관계, 노드가 정한 수수료 상한과 최소 팁, 체인 식별자를 확인한다.",
+              boundary: "블롭 수수료와 실행 수수료는 서로 다른 단위를 쓰므로 각각 확인한다.",
             },
             {
-              term: "Blob count",
-              description: "Blob reference가 1개 이상이고 활성 fork의 상한 이하여야 합니다.",
-              example: "T₀는 한 개이므로 이 gate를 통과합니다.",
+              term: "블롭 개수",
+              description: "블롭을 가리키는 값이 1개 이상이고 적용 중인 포크의 한도 이하여야 한다.",
+              example: "T₀는 하나이므로 이 조건을 통과한다.",
             },
           ]}
         />
         <p>
-          이 단계에서 크기 초과나 chain id 불일치가 발견되면 state provider와 KZG를
-          호출하지 않고 <code>Invalid(transaction, reason)</code>으로 끝납니다. 실패를
-          일찍 끝내는 것은 단순한 속도 최적화가 아니라, 잘못된 입력이 node의 DB 조회와
-          암호 연산을 반복해서 강제하지 못하게 하는 비용 경계입니다.
+          크기가 제한을 넘거나 체인 식별자가 맞지 않으면 <code>Invalid(transaction, reason)</code>을 돌려준다. 이때는 계정을 읽거나 KZG 검증을 요청하지 않는다. 거래만 보고 거절할 수 있으면 데이터베이스 조회와 검증 연산에 자원을 쓰지 않아도 된다.
         </p>
-        <CodeLink codeKey="stateless" label="Reth v2.8.1 · validate_stateless의 실제 분기" open={sidebar.open} />
+        <CodeLink codeKey="stateless" label="Reth v2.8.1 · validate_stateless의 검사 순서" open={sidebar.open} />
       </section>
 
       <section id="state-kzg" className="scroll-mt-20 space-y-5">
-        <h2 className="break-keep text-2xl font-bold">State와 Sidecar</h2>
+        <h2 className="break-keep text-2xl font-bold">같은 시점의 계정을 읽고 부속 자료를 검증한다</h2>
+        <ShortExplainer spec={STATE} />
         <p>
-          Stateless 검사를 통과하면 최신 state provider를 한 번 얻고 T₀ sender의 account를
-          읽습니다. Provider 생성이나 account 조회가 실패한 경우는 T₀가 규칙을 어겼다는
-          뜻이 아니므로 <code>Error</code>입니다. 조회에 성공한 뒤 sender bytecode, nonce,
-          balance를 검사하다 규칙 위반을 발견하면 <code>Invalid</code>입니다.
+          첫 검사를 통과하면 최신 상태를 제공하는 객체를 한 번 얻어 보낸 사람의 계정을 읽는다. 이 객체를 가져오거나 계정을 읽는 데 실패하면 <code>Error</code>다. 규칙에 맞는지 판단할 자료가 없는 경우다.
+          </p>
+          <p>계정을 읽은 뒤에는 보낸 사람의 바이트코드와 논스, 잔액을 검사한다. 이 단계에서 규칙을 어긴 사실을 확인하면 <code>Invalid</code>다.
         </p>
         <ExplainedFormula
-          question="T₀는 언제 validator의 Valid가 됩니까?"
-          idea="모든 검사는 같은 transaction과 같은 head의 state를 기준으로 참이어야 합니다. 이 식은 검사 순서를 요약하며, 실제 결과 타입은 실패 원인에 따라 Invalid와 Error를 구분합니다."
+          question="T₀는 어떤 조건을 통과해야 Valid가 될까?"
+          idea="기준 블록 H의 같은 상태에서 T₀를 검사한다. 각 항은 검사를 통과하면 참이고 규칙을 어기면 거짓이다. 상태를 읽지 못한 경우는 이 식의 바깥에서 Error로 구분한다."
           formula={String.raw`V(T_0,H)=I_{stateless}\land I_{account(H)}\land I_{sidecar}\land I_{extra}`}
-          annotatedFormula={String.raw`\begin{aligned}I_{cheap}&=\underbrace{I_{fork}\land I_{size}\land I_{gas,fee}\land I_{chain}\land I_{blob\ count}}_{\text{state 조회 전}}\\I_{state}&=\underbrace{I_{bytecode}\land I_{nonce}\land I_{balance}}_{\text{head H의 account}}\\V(T_0,H)&=\underbrace{I_{cheap}\land I_{state}\land I_{sidecar}\land I_{extra}}_{\text{모두 참일 때 Valid}}
+          mobileFormula={"\\begin{aligned}V(T_0,H)&=I_{stateless}\\\\&\\land I_{account(H)}\\\\&\\land I_{sidecar}\\\\&\\land I_{extra}\\end{aligned}"}
+          annotatedFormula={String.raw`\begin{aligned}I_{cheap}&=\underbrace{I_{fork}\land I_{size}\land I_{gas,fee}\land I_{chain}\land I_{blob\ count}}_{\text{상태 조회 전}}\\I_{state}&=\underbrace{I_{bytecode}\land I_{nonce}\land I_{balance}}_{\text{기준 블록 H의 계정}}\\V(T_0,H)&=\underbrace{I_{cheap}\land I_{state}\land I_{sidecar}\land I_{extra}}_{\text{모두 참일 때 Valid}}
 \end{aligned}`}
           operations={[
             {
               expression: String.raw`I_{fork}\land I_{size}\land I_{gas,fee}\land I_{chain}\land I_{blob\ count}`,
-              annotation: ["Transaction 자체와 설정으로 판단합니다.", "거짓이면 account를 읽지 않고 Invalid입니다."],
+              annotation: ["거래 자체와 설정으로 판단한다.", "규칙을 어기면 계정을 읽지 않고 Invalid로 판정한다."],
             },
             {
               expression: String.raw`I_{bytecode}\land I_{nonce}\land I_{balance}`,
-              annotation: ["같은 head H의 account와 비교합니다.", "Provider 조회 실패는 이 boolean이 아니라 Error입니다."],
+              annotation: ["기준 블록 H의 계정과 대조한다.", "계정을 읽지 못했다면 이 조건을 판정할 수 없어 Error다."],
             },
             {
               expression: String.raw`I_{sidecar}`,
-              annotation: ["새 제출은 version·binding·KZG를 확인합니다.", "T₀는 proof까지 맞아야 통과합니다."],
+              annotation: ["새로 받은 자료는 버전과 거래 참조값의 일치 여부를 확인하고 KZG 검증 함수를 호출한다.", "검증 함수가 증명을 확인해야 통과한다."],
             },
           ]}
           terms={[
-            { symbol: "T₀", name: "검사할 제출", description: "Type-3 transaction과 새 sidecar 한 개입니다." },
-            { symbol: "H", name: "Head snapshot", description: "Nonce와 balance를 읽는 동일한 chain state입니다." },
-            { symbol: "V", name: "Validator result", description: "현재 head에서 Valid이면 1입니다." },
+            { symbol: "T₀", name: "검사할 거래", description: "유형 3 거래와 새 사이드카 한 개다." },
+            { symbol: "H", name: "기준 블록", description: "같은 블록의 상태에서 계정 순번과 잔액을 읽는다." },
+            { symbol: "V", name: "검증 결과", description: "현재 기준 블록에서 Valid이면 1이다." },
+            { symbol: "I_{extra}", name: "추가 조건", description: "노드에 추가 검사가 설정돼 있으면 이 검사도 통과해야 한다." },
           ]}
           assumptions={[
-            "선택한 Reth release, ChainSpec, node 설정과 KZG backend를 고정합니다.",
-            "Provider read 성공과 transaction 규칙 만족을 같은 실패로 합치지 않습니다.",
-            "Validator Valid와 Pool insertion 성공을 구분합니다.",
+            "Reth 버전과 ChainSpec, 노드 설정과 KZG 검증에 쓸 라이브러리를 고정한다.",
+            "계정 조회가 성공했는지와 거래가 규칙에 맞는지를 따로 확인한다.",
+            "검증 통과와 대기열 등록 성공을 구분한다.",
           ]}
-          interpretation="T₀의 nonce가 7인데 head H의 sender nonce가 8이면 I_nonce=0이므로 Invalid입니다. 반대로 DB 조회 자체가 실패하면 식을 계산할 account가 없으므로 Error이며, T₀를 영구적으로 잘못된 입력이라고 단정하지 않습니다."
+          interpretation="T₀의 순번이 7인데 기준 블록 H의 계정 순번이 8이면 이미 지난 번호다. 순번 검사가 거짓이므로 Invalid다. 반면 계정을 못 읽었다면 Error다. 조회 실패만으로 T₀가 규칙에 어긋난다고 단정할 수 없다."
         />
-        <CodeLink codeKey="validation-path" label="Reth v2.8.1 · stateless에서 stateful로 내려가는 실제 호출 순서" open={sidebar.open} />
+        <CodeLink codeKey="validation-path" label="Reth v2.8.1 · 거래 자체의 검사부터 계정 조회까지" open={sidebar.open} />
 
         <h3 className="break-keep text-xl font-bold">Present · Missing · None</h3>
         <p>
-          Account 검사를 통과한 새 T₀는 <code>Present(sidecar)</code> 분기로 들어갑니다.
-          Reth는 활성 fork에 맞는 sidecar version인지 확인하고, transaction의 reference와
-          sidecar commitment가 맞는지와 KZG proof를 구현 타입에 맡겨 검증합니다. 성공한
-          sidecar는 <code>Some(sidecar)</code>로 다음 결과에 실립니다.
+          계정 검사를 통과한 새 거래 T₀에는 <code>Present(sidecar)</code>가 붙어 있다. 현재 포크와 설정에서 허용하는 버전인지 먼저 확인한다. 거래가 가리키는 값이 사이드카의 커밋먼트와 맞는지, KZG 증명이 유효한지는 구현의 검증 함수에 맡긴다. 성공하면 <code>Some(sidecar)</code>로 다음 단계에 넘긴다.
         </p>
         <div className="not-prose grid gap-px bg-border p-px text-sm leading-6 sm:grid-cols-3">
           {[
-            ["Present", "새 제출입니다. Version·binding·KZG를 검증하고 성공하면 sidecar를 전달합니다."],
-            ["Missing", "Reorg 재주입일 수 있습니다. 같은 tx hash의 검증된 sidecar가 BlobStore에 있어야 통과합니다."],
-            ["None", "Blob transaction인데 sidecar 상태가 아예 없는 내부 경계입니다. 지원할 수 없는 transaction으로 거부합니다."],
+            ["Present", "새로 받은 사이드카다. 버전과 거래에 대응하는 값, KZG 증명이 맞아야 함께 전달한다."],
+            ["Missing", "체인이 바뀌어 다시 넣는 거래일 수 있다. 같은 거래 해시로 이미 검증한 사이드카가 BlobStore에 있어야 한다."],
+            ["None", "블롭 거래에 사이드카 상태 자체가 빠진 경우다. 지원할 수 없는 거래로 거절한다."],
           ].map(([title, body]) => (
             <div key={title} className="bg-background p-4">
               <strong className="text-xs text-primary">{title}</strong>
@@ -173,15 +155,14 @@ export default function ModernRethBlobAdmission() {
           ))}
         </div>
         <p>
-          Parent 글에서 이미 개수·reference·KZG 결속을 설명했으므로 여기서는 그 수학을
-          반복하지 않습니다. 이 글이 소유하는 질문은 Reth가 그 검사를 전체 admission
-          순서의 어디에서 호출하고 어떤 결과 타입으로 바꾸는가입니다.
+          앞 글에서 살핀 블롭의 개수와 거래의 참조값, KZG 검증은 여기서 한 단계로 묶인다. 거래가 계정 검사까지 통과한 다음 이 함수를 호출한다. 그 결과에 따라 대기열로 넘기는 자료가 달라진다.
         </p>
-        <CodeLink codeKey="blob-validation" label="Reth v2.8.1 · validate_eip4844의 세 sidecar 상태" open={sidebar.open} />
+        <CodeLink codeKey="blob-validation" label="Reth v2.8.1 · validate_eip4844에서 다루는 사이드카의 세 상태" open={sidebar.open} />
       </section>
 
       <section id="outcomes" className="scroll-mt-20 space-y-5">
-        <h2 className="break-keep text-2xl font-bold">세 결과</h2>
+        <h2 className="break-keep text-2xl font-bold">규칙을 어긴 거래와 계정을 읽지 못한 경우를 가린다</h2>
+        <ShortExplainer spec={RESULT} />
         <div className="not-prose overflow-x-auto border-y border-border">
           <table className="w-full min-w-[44rem] border-collapse text-left text-xs leading-5">
             <thead>
@@ -194,9 +175,9 @@ export default function ModernRethBlobAdmission() {
             </thead>
             <tbody>
               {[
-                ["Valid", "현재 head에서 유효", "모든 gate 통과 · ValidWithSidecar", "Pool insertion 시도"],
-                ["Invalid", "Transaction 규칙 위반", "nonce 불일치 · bad proof", "invalid event와 typed error"],
-                ["Error", "검증 의존성 실패", "latest state provider 조회 실패", "discarded event와 운영 오류"],
+                ["Valid", "현재 기준에서 검증 성공", "새 자료를 포함한 ValidWithSidecar", "대기열 등록 시도"],
+                ["Invalid", "거래 규칙 위반", "이미 지난 순번, 증명 검증 실패", "invalid 알림과 종류별 오류"],
+                ["Error", "검사에 필요한 자료를 가져오지 못함", "최신 상태 조회 실패", "discarded 알림과 노드 오류"],
               ].map((row) => (
                 <tr key={row[0]} className="border-t border-border">
                   {row.map((cell, index) => index === 0 ? <th key={cell} className="px-3 py-3">{cell}</th> : <td key={cell} className="px-3 py-3">{cell}</td>)}
@@ -206,27 +187,22 @@ export default function ModernRethBlobAdmission() {
           </table>
         </div>
         <p>
-          세 결과를 bool 하나로 줄이면 입력 문제와 노드 장애가 같은 retry 대상이 됩니다.
-          Reth의 타입은 현재 head에서 유효한 후보, 영구적 제약을 위반한 입력, 검증 중 발생한
-          의존성 오류를 분리해 Pool과 관측 경계에 전달합니다.
+          성공과 실패 두 가지로만 기록하면 입력이 잘못된 거래와 노드 장애로 판단을 미룬 거래를 구분하기 어렵다. Reth는 현재 기준에서 유효한 거래와 규칙을 위반한 거래, 검사 도중 발생한 오류를 구분해 대기열과 알림을 받는 쪽에 넘긴다. 재시도 여부를 정할 때도 이 차이가 중요하다.
         </p>
         <CodeLink codeKey="outcomes" label="Reth v2.8.1 · TransactionValidationOutcome과 ValidWithSidecar" open={sidebar.open} />
       </section>
 
       <section id="pool-insertion" className="scroll-mt-20 space-y-5">
-        <h2 className="break-keep text-2xl font-bold">Pool 삽입</h2>
-        <p>
-          T₀가 <code>ValidWithSidecar</code>가 되면 Reth는 transaction과 sidecar를 다시
-          분리하고 <code>pool.add_transaction</code>을 호출합니다. 여기에는 sender nonce
-          graph, duplicate와 replacement 같은 Pool 자체 규칙이 있으므로 validator의
-          <code>Valid</code>가 곧 삽입 성공을 뜻하지 않습니다.
-        </p>
+        <h2 className="break-keep text-2xl font-bold">네 자리가 찬 대기열에 T₀가 들어오면 어느 거래가 빠질까?</h2>
         <PoolCapacityViz />
+        <p>
+          T₀가 <code>ValidWithSidecar</code>로 넘어오면 Reth는 거래와 사이드카를 다시 나눈다. 거래를 계정 정보와 함께 <code>pool.add_transaction</code>에 넘긴다. 대기열은 보낸 사람의 논스 순서와 거래 중복, 기존 거래의 교체 조건을 따로 확인한다.
+        </p>
         <ol className="not-prose grid gap-px bg-border p-px text-sm leading-6 md:grid-cols-3">
           {[
-            ["01 · Insert", "Valid transaction을 account metadata와 함께 내부 Pool graph에 넣습니다."],
-            ["02 · Capacity", "Batch 뒤 size limit을 넘으면 discard_worst가 후보를 제거하고 방금 넣은 T₀도 DiscardedOnInsert가 될 수 있습니다."],
-            ["03 · Sidecar", "Pool write lock을 놓은 뒤 새 삽입 metadata의 sidecar를 BlobStore와 listener에 전달하고, capacity에서 탈락한 후보의 Blob은 이어서 지웁니다. 방금 넣은 T₀가 DiscardedOnInsert가 되면 그 sidecar도 일단 저장된 뒤 곧바로 삭제됩니다."],
+            ["01 · 등록", "검증한 거래와 계정 정보를 받아 보낸 사람별 거래 순서를 관리하는 대기열에 넣는다."],
+            ["02 · 용량", "한 묶음을 등록한 뒤 한도를 넘으면 discard_worst가 일부 후보를 뺀다. 방금 넣은 T₀가 빠지면 등록 결과가 DiscardedOnInsert로 바뀐다."],
+            ["03 · 자료 보관", "대기열의 쓰기 잠금을 푼 뒤 새로 등록한 거래에 딸린 사이드카를 구독자에게 알리고 BlobStore에 저장한다. 이어서 용량 때문에 빠진 거래의 블롭을 지운다. T₀가 바로 빠진 경우에도 그 자료를 일단 저장한 뒤 지운다."],
           ].map(([title, body]) => (
             <li key={title} className="bg-background p-4">
               <strong className="block text-xs text-primary">{title}</strong>
@@ -235,26 +211,23 @@ export default function ModernRethBlobAdmission() {
           ))}
         </ol>
         <p>
-          따라서 기존 글의 “KZG 뒤 resource gate가 admission을 결정한다”는 표현은 실제
-          v2.8.1 경계를 지나치게 단순화했습니다. 암호 검증은 validator 안에 있고, Pool
-          insertion과 capacity eviction, sidecar 저장은 그 뒤의 별도 상태 전이입니다.
-          다음 글은 여기서 전달된 sidecar가 BlobStore에서 어떻게 보관되고 정리되는지
-          이어서 설명합니다.
+          KZG 검증은 거래 검사 안에서 끝난다. 대기열에 거래를 넣고 용량에 맞춰 후보를 줄이는 일과 사이드카를 보관하는 일은 그 뒤에 각각 진행한다. 다음 글에서는 BlobStore가 이 자료를 어떻게 보관하고 정리하는지 살핀다.
         </p>
-        <CodeLink codeKey="pool-insertion" label="Reth v2.8.1 · Valid outcome에서 Pool과 BlobStore로 이어지는 경계" open={sidebar.open} />
+        <CodeLink codeKey="pool-insertion" label="Reth v2.8.1 · 검증 결과를 대기열과 BlobStore로 넘기는 곳" open={sidebar.open} />
       </section>
 
       <section id="paper-reth-blob-validation" className="scroll-mt-20 space-y-5">
-        <h2 className="break-keep text-2xl font-bold">근거 범위</h2>
+        <h2 className="break-keep text-2xl font-bold">EIP-4844와 Reth 코드에서 확인할 내용이 다르다</h2>
+        <ShortExplainer spec={SOURCE} />
         <CitationBlock
           type="code"
           citeKey={1}
           source="Reth v2.8.1 · d763342fa185 · transaction-pool"
           href="https://github.com/paradigmxyz/reth/tree/v2.8.1/crates/transaction-pool"
         >
-          <p><b>확인한 범위:</b> stateless→state provider→account→Blob validation 순서, Valid·Invalid·Error 타입, Pool insertion과 sidecar 저장 경계입니다.</p>
-          <p><b>고정 조건:</b> Reth v2.8.1 release, 해당 release의 ChainSpec·feature와 KZG backend를 기준으로 읽습니다.</p>
-          <p><b>확대하지 않은 범위:</b> Moving main의 함수명과 순서, 모든 node의 local limit, 대상 환경의 처리량과 공격 비용을 보장하지 않습니다.</p>
+          <p>거래 자체를 검사하고 계정 상태와 블롭을 확인하는 순서, 세 가지 검증 결과, 대기열 등록과 사이드카 저장을 구분하는 지점을 확인했다.</p>
+          <p>Reth v2.8.1과 이 버전의 ChainSpec, 활성화한 기능, KZG 검증 라이브러리를 기준으로 삼았다.</p>
+          <p>main 브랜치의 함수명과 호출 순서, 모든 노드의 한도, 대상 환경의 처리량이나 공격 비용까지 보장할 수는 없다.</p>
         </CitationBlock>
         <CitationBlock
           type="paper"
@@ -262,21 +235,19 @@ export default function ModernRethBlobAdmission() {
           source="EIP-4844 · Shard Blob Transactions"
           href="https://eips.ethereum.org/EIPS/eip-4844"
         >
-          <p><b>확인한 범위:</b> Type-3 transaction, versioned hash와 Blob sidecar validation의 protocol 조건입니다.</p>
-          <p><b>확대하지 않은 범위:</b> Reth local Pool ordering·capacity·retention이나 block inclusion·finality를 정하지 않습니다.</p>
+          <p>EIP-4844에서 유형 3 거래와 버전이 붙은 해시, 블롭에 딸린 자료의 검증 조건을 확인했다.</p>
+          <p>노드의 대기 순서와 용량, 보관 기간은 이 명세가 정하지 않는다. 특정 거래가 블록에 들어가거나 최종 확정된다는 보장도 없다.</p>
         </CitationBlock>
       </section>
 
-      <section className="not-prose border-y border-border py-5" aria-labelledby="reth-blob-admission-review">
-        <p className="text-[10px] font-bold text-primary">그림 없이 다시 설명하기</p>
-        <h2 id="reth-blob-admission-review" className="mt-2 text-xl font-bold">
-          T₀가 제출된 뒤 sidecar가 저장 단계로 넘어갈 때까지 설명해 보세요
-        </h2>
+      <section id="review" className="not-prose border-y border-border py-5" aria-labelledby="reth-blob-admission-review">
+        <h2 id="reth-blob-admission-review" className="mt-2 text-xl font-bold">T₀의 접수부터 부속 자료를 저장할 때까지 다시 짚어 본다</h2>
+        <ShortExplainer spec={REVIEW} />
         <ol className="mt-4 grid gap-px bg-border p-px text-sm leading-6 md:grid-cols-3">
           {[
-            ["01 · 순서", "왜 stateless 뒤에 state provider와 KZG가 옵니까? (답: Stateless·State와 Sidecar)"],
-            ["02 · 결과", "Invalid와 Error는 무엇이 다릅니까? (답: 세 결과)"],
-            ["03 · 경계", "Validator Valid가 왜 최종 삽입 보장이 아닙니까? (답: Pool 삽입)"],
+            ["01 · 순서", "거래 자체를 검사한 뒤에야 계정을 읽고 KZG 검증을 하는 이유는 무엇일까?"],
+            ["02 · 판정", "계정을 못 읽은 경우와 순번이 이미 지난 거래는 각각 어떻게 판정할까?"],
+            ["03 · 등록", "검증을 통과한 T₀가 대기열에 남지 못하는 경우는 언제일까?"],
           ].map(([title, body]) => (
             <li key={title} className="bg-background p-4">
               <strong className="block text-xs text-primary">{title}</strong>

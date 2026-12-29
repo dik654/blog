@@ -9066,14 +9066,14 @@ export const EDITORIAL_BOUNDARIES = {
     ],
   },
   "reth-blob-admission": {
-    title: "Reth blob pool admission 글이 소유하는 범위",
+    title: "Reth의 블롭 거래 접수와 대기열 등록",
     owns: [
-      "Reth v2.8.1의 stateless→state provider→account→sidecar 검증 순서와 typed outcome",
-      "Validator Valid·Pool insertion·capacity eviction·sidecar 저장을 구분하는 경계",
+      "Reth v2.8.1이 거래 자체와 계정, 부속 자료를 검사하는 순서와 결과의 종류",
+      "검증 성공과 대기열 등록, 용량 초과로 인한 제거와 부속 자료 저장의 구분",
     ],
     reuses: [
       {
-        label: "Blob·sidecar·versioned hash 정의",
+        label: "블롭과 부속 자료, 버전이 붙은 해시의 뜻",
         href: "/cs/blockchain/reth-eip4844",
       },
       {
@@ -9081,98 +9081,98 @@ export const EDITORIAL_BOUNDARIES = {
         href: "/cs/crypto/polycommit#kzg10",
       },
       {
-        label: "EIP-1559 execution fee market",
+        label: "EIP-1559의 실행 수수료",
         href: "/cs/blockchain/reth-eip1559",
       },
       {
-        label: "Reth transaction pool ordering과 admission",
+        label: "Reth의 거래 접수와 대기 순서",
         href: "/cs/blockchain/reth-txpool",
       },
     ],
     evidence: [
       {
         kind: "primary-source",
-        rule: "Admission gate claim은 pinned Reth transaction-pool source snapshot에 귀속한다.",
+        rule: "거래를 받는 조건은 고정한 버전의 Reth 거래 대기열 코드에서 확인한다.",
       },
       {
         kind: "standard",
-        rule: "Pool admission을 block inclusion이나 finality 보장으로 확대하지 않는다.",
+        rule: "거래를 대기열에 등록해도 블록에 들어가거나 최종 확정된다는 보장은 없다.",
       },
       {
         kind: "project-measurement",
-        rule: "같은 fork parameter·tx/sidecar·KZG fixture에서 admission reason-code parity를 먼저 검사한다.",
+        rule: "포크별 계수와 거래, 부속 자료, KZG 검증용 입력을 같게 하고 접수 결과와 사유 코드부터 비교한다.",
       },
       {
         kind: "project-claim",
-        rule: "특정 함수 순서·Pool limit을 모든 Reth release나 node 설정의 고정값으로 일반화하지 않는다.",
+        rule: "함수 호출 순서와 대기열 한도는 Reth 버전이나 노드 설정에 따라 달라질 수 있다.",
       },
     ],
   },
   "reth-blob-storage": {
-    title: "Reth BlobStore 글이 소유하는 범위",
+    title: "Reth의 사이드카 저장과 정리",
     owns: [
-      "Reth v2.8.1의 transaction hash→PooledBlobSidecar 저장 계약과 cache→file 조회 순서",
-      "Canonical tracker가 finality까지 sidecar를 남기고 Disk deletion queue·cleanup으로 정리하는 경계",
-      "Pool insertion 성공과 BlobStore insert 실패, restart 때 directory 초기화가 갈리는 상태 경계",
+      "Reth v2.8.1에서 거래 해시로 PooledBlobSidecar를 넘기고 캐시와 파일을 차례로 조회하는 방식",
+      "확정한 블록까지 추적해 디스크 삭제를 예약하고 파일을 정리하는 순서",
+      "대기열에 등록한 뒤 저장에 실패할 때의 상태와 저장소를 다시 열 때의 디렉터리 초기화",
     ],
     reuses: [
       {
-        label: "Blob·sidecar·versioned hash 정의",
+        label: "블롭과 사이드카, 버전이 붙은 해시의 뜻",
         href: "/cs/blockchain/reth-eip4844",
       },
       {
-        label: "Reth blob pool admission gate",
+        label: "Reth에서 블롭 거래를 받는 조건",
         href: "/cs/blockchain/reth-blob-admission",
       },
     ],
     evidence: [
       {
         kind: "primary-source",
-        rule: "BlobStore artifact·lifecycle claim은 pinned Reth transaction-pool source snapshot에 귀속한다.",
+        rule: "저장하는 자료와 보관 기간은 버전을 고정한 Reth 거래 대기열 코드에서 확인한다.",
       },
       {
         kind: "standard",
-        rule: "Execution txpool sidecar retention을 consensus-layer data-availability 기간이나 장기 archive 보장으로 확대하지 않는다.",
+        rule: "실행 노드의 보관 기간을 합의 계층이 자료를 제공해야 하는 기간이나 장기 보존 약속으로 볼 수 없다.",
       },
       {
         kind: "project-measurement",
-        rule: "같은 release·backend·filesystem에서 cache/file hit, miss, decode error, failed insert·cleanup을 구분해 계측한다.",
+        rule: "같은 버전과 저장 방식, 파일 시스템에서 캐시와 파일의 조회 성공과 누락, 형식 해석 오류와 저장 및 정리 실패를 나누어 측정한다.",
       },
       {
         kind: "project-claim",
-        rule: "Local store hit를 protocol availability나 영구 보존 보장으로 확대하지 않는다.",
+        rule: "이 노드에서 한 번 조회에 성공했다고 해서 전체 네트워크의 자료 제공이나 장기 보존을 보장할 수는 없다.",
       },
     ],
   },
   "eip4844-blob-fee": {
-    title: "EIP-4844 blob fee feedback 글이 소유하는 범위",
+    title: "EIP-4844의 블롭 기본료 계산",
     owns: [
-      "Parent header와 child timestamp를 잇는 fork-aware excess blob gas 계산",
-      "EIP-7918 reserve-price 분기와 기존 target subtraction의 선택 경계",
-      "BPO2 정수 fake-exponential 기본료와 header 재검산",
+      "부모 헤더와 자식 시각의 규칙으로 누적 초과분을 계산하는 법",
+      "EIP-7918의 가격 조건을 적용할 때와 목표를 빼는 계산을 쓸 때의 차이",
+      "BPO2에서 정수로 기본료를 구하고 헤더를 대조하는 순서",
     ],
     reuses: [
       {
-        label: "Blob·sidecar·versioned hash 정의",
+        label: "블롭과 사이드카, 버전이 붙은 해시의 뜻",
         href: "/cs/blockchain/reth-eip4844",
       },
       {
-        label: "EIP-1559 execution fee market",
+        label: "EIP-1559의 실행 수수료",
         href: "/cs/blockchain/reth-eip1559",
       },
     ],
     evidence: [
       {
         kind: "primary-source",
-        rule: "Excess update·정수 fee claim은 활성 fork의 EIP-4844 execution spec에 귀속한다.",
+        rule: "초과분 갱신과 정수 가격은 해당 포크의 실행 명세를 기준으로 확인한다.",
       },
       {
         kind: "standard",
-        rule: "Blob gas와 execution gas를 같은 budget으로 합치지 않는다.",
+        rule: "블롭 가스와 실행 가스의 한도는 따로 둔다.",
       },
       {
         kind: "project-claim",
-        rule: "Blob fee 감소를 rollup 총비용의 고정 배수 감소로 일반화하지 않는다.",
+        rule: "블롭 수수료가 내려간 비율만큼 롤업의 총비용도 내려간다고 단정할 수 없다.",
       },
     ],
   },
