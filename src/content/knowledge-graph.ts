@@ -15757,7 +15757,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Arm CCA Realm · RMM boundary",
     definition:
-      "Normal-world host, Realm guest, Realm Management Monitor와 EL3 root firmware의 resource·policy·plaintext 책임을 RMI/RSI interface로 분리하는 경계입니다.",
+      "일반 영역의 호스트와 렐름 게스트, 렐름 관리 모니터(RMM)와 EL3의 루트 펌웨어가 자원과 정책을 관리하고 평문을 다룰 권한을 구분한다. 각 주체가 어떤 일을 맡는지 RMI와 RSI에서 확인한다.",
     canonicalHref: "/cs/tee/arm-cca#architecture",
   },
   "cca-granule-state-transition": {
@@ -15766,7 +15766,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Arm CCA granule state transition",
     definition:
-      "GPT world assignment와 GPC access check 아래 memory granule을 Normal에서 Realm으로 delegate하고 mapping·cache·device state를 정리해 다시 undelegate하는 lifecycle입니다.",
+      "GPT가 정한 영역과 GPC의 접근 검사를 바탕으로 메모리 단위인 그래뉼을 일반 영역에서 렐름으로 넘긴다. 다시 돌려줄 때는 주소 연결과 캐시, 장치 상태를 먼저 정리한다.",
     canonicalHref: "/cs/tee/arm-cca#memory-lifecycle",
   },
   "cca-realm-measurement-token": {
@@ -15775,7 +15775,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Arm CCA Realm measurement · token",
     definition:
-      "Realm initial/extensible measurement와 Realm attestation public key를 Realm token에, platform TCB를 platform token에 넣고 challenge로 둘을 결속하는 appraisal 계약입니다.",
+      "렐름 토큰에는 초기 측정값과 추가 측정값, 증명용 공개키가 들어간다. 플랫폼 토큰에는 플랫폼의 TCB 정보가 들어간다. 이번 요청에 붙인 확인값으로 두 토큰을 연결해 평가한다.",
     canonicalHref: "/cs/tee/arm-cca#measurement-attestation",
   },
   "cca-release-gate": {
@@ -15784,7 +15784,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Arm CCA release gate",
     definition:
-      "Undelegated granule·stale DMA mapping·challenge mismatch·RMM update drift를 주입해 granule ownership과 secret release parity를 확인하는 채택 절차입니다.",
+      "위임하지 않은 그래뉼과 남아 있는 DMA 연결, 확인값 불일치와 RMM 갱신 뒤의 버전 차이를 시험한다. 그래뉼의 소유권과 비밀 지급 결과가 기존 버전과 같은지 확인한다.",
     canonicalHref: "/cs/tee/arm-cca#release-gate",
   },
   "polynomial-commitment-interface": {
@@ -17523,7 +17523,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "OP-TEE TA session · command lifecycle",
     definition:
-      "Normal World client가 TA UUID로 session을 열고 command ID와 parameter를 전달한 뒤 handle과 mapping을 닫는 동안 identity와 호출 순서를 유지하는 OP-TEE 실행 경계입니다.",
+      "일반 영역의 클라이언트가 TA의 UUID로 세션을 열고 명령 ID와 인수를 보낸 뒤 핸들과 메모리 연결을 해제한다. OP-TEE는 이 과정에서 대상의 식별 정보와 호출 순서를 유지한다.",
     canonicalHref: "/cs/tee/op-tee#execution-boundary",
   },
   "optee-shared-memory-validation": {
@@ -17532,7 +17532,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "OP-TEE shared-memory validation",
     definition:
-      "Shared parameter의 type·direction·offset·length·alias를 command generation에 맞춰 검증하고 trusted state에 쓰기 전 bounded copy로 다루는 방법입니다.",
+      "공유 인수의 종류와 방향, 시작 위치와 길이, 메모리 겹침을 해당 명령의 세대에 맞춰 확인한다. 허용한 범위만 복사한 뒤 신뢰 영역의 상태에 반영한다.",
     canonicalHref: "/cs/tee/op-tee#identity-key",
   },
   "optee-key-storage-release-gate": {
@@ -17541,7 +17541,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "OP-TEE key · storage release gate",
     definition:
-      "TA UUID·command·shared memory·key purpose가 모두 맞을 때만 crypto와 secure-storage effect를 허용하고 power-loss·rollback 경계를 함께 검사하는 채택 기준입니다.",
+      "TA의 UUID와 명령, 공유 메모리와 키 용도가 모두 맞아야 암호 연산과 보안 저장을 허용한다. 전원이 끊기거나 이전 상태로 돌아갈 때의 동작도 함께 시험한다.",
     canonicalHref: "/cs/tee/op-tee#release-gate",
   },
   "oasis-consensus-runtime-separation": {
@@ -17550,7 +17550,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Oasis consensus · runtime separation",
     definition:
-      "Consensus의 transaction ordering·registry와 ParaTime compute·storage·runtime message execution을 서로 다른 owner와 receipt로 구분하는 Oasis 경계입니다.",
+      "Oasis에서는 합의 계층이 거래 순서와 등록부를 관리한다. ParaTime에서 계산하고 저장한 결과와 실행 환경이 보낸 메시지를 처리한 결과는 각각 책임 주체와 기록을 구분한다.",
     canonicalHref: "/cs/tee/oasis#overview",
   },
   "oasis-runtime-roothash-commitment": {
@@ -17559,7 +17559,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Oasis runtime roothash commitment",
     definition:
-      "Runtime round·input state root·output state root·emitted message digest를 compute commitment에 묶어 executor 결과와 consensus effect를 함께 비교하는 계약입니다.",
+      "실행자가 제출하는 요약값에는 실행 라운드와 입력·출력 상태 루트, 내보낸 메시지의 해시값이 들어간다. 이 값으로 실행자의 계산 결과와 합의 상태에 반영할 내용을 함께 대조한다.",
     canonicalHref: "/cs/tee/oasis#identity-key",
   },
   "oasis-key-manager-epoch-policy": {
@@ -17568,7 +17568,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Oasis key-manager epoch policy",
     definition:
-      "Attested runtime identity·epoch·policy revision을 대조해 confidential runtime의 state key를 허용된 enclave에만 제공하는 key-release 방법입니다.",
+      "증명으로 확인한 실행 환경 식별값과 에포크, 정책 버전을 대조한다. 허용된 인클레이브에만 기밀 실행 환경의 상태 키를 제공한다.",
     canonicalHref: "/cs/tee/oasis#identity-key",
   },
   "oasis-confidential-runtime-release-gate": {
@@ -17577,7 +17577,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Oasis confidential-runtime release gate",
     definition:
-      "Executor mismatch·storage receipt 누락·stale runtime identity·epoch 전환을 재생해 state root·message·key-release parity를 검사하는 채택 기준입니다.",
+      "실행 결과 불일치와 저장 확인서 누락, 오래된 실행 환경 식별값과 에포크 전환을 시험한다. 상태 루트와 메시지, 키 지급 결과가 기존 버전과 일치하는지 확인한다.",
     canonicalHref: "/cs/tee/oasis#release-gate",
   },
   "phala-worker-registration-attestation": {
@@ -17586,7 +17586,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Phala worker registration · attestation",
     definition:
-      "Worker identity key·endpoint·measurement·TCB evidence를 검증해 chain registry의 실행 주체와 pRuntime instance를 결속하는 경계입니다.",
+      "작업자의 신원 확인용 키와 접속 주소, 측정값과 TCB 증거를 검증해 체인 등록부에 적힌 작업자와 실제로 실행 중인 pRuntime이 일치하는지 확인한다.",
     canonicalHref: "/cs/tee/phala#overview",
   },
   "phala-gatekeeper-key-distribution": {
@@ -17595,7 +17595,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Phala gatekeeper key distribution",
     definition:
-      "Epoch secret에서 worker·contract·purpose를 domain-separated context로 사용해 허용된 worker에 scoped contract key를 전달하는 방법입니다.",
+      "에포크의 비밀값으로 키를 만들 때 작업자와 계약, 용도를 구분한다. 허용한 작업자에게만 해당 범위에서 쓸 계약 키를 전달한다.",
     canonicalHref: "/cs/tee/phala#identity-key",
   },
   "phala-phat-contract-offchain-effect": {
@@ -17604,7 +17604,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Phala Phat Contract off-chain effect boundary",
     definition:
-      "Confidential contract state transition과 HTTP·signature·chain submission 같은 외부 effect를 별도 attempt identity와 receipt로 추적하는 경계입니다.",
+      "기밀 계약의 상태 변화와 HTTP 호출, 서명, 체인에 거래 제출처럼 외부에 영향을 주는 처리는 각각 별도의 시도 ID와 기록으로 추적한다.",
     canonicalHref: "/cs/tee/phala#execution-boundary",
   },
   "phala-worker-release-gate": {
@@ -17613,7 +17613,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Phala worker release gate",
     definition:
-      "Replay nonce·stale worker·wrong contract target·timeout-after-send를 주입해 key와 state·external effect의 unauthorized commit이 없는지 검사하는 채택 기준입니다.",
+      "일회용 번호 재사용과 오래된 작업자 등록 정보, 다른 계약을 가리키는 요청과 전송 뒤 시간 초과를 시험한다. 허가 없이 키를 지급하거나 내부 상태나 외부 처리를 확정하지 않는지 확인한다.",
     canonicalHref: "/cs/tee/phala#release-gate",
   },
   "dstack-manifest-instance-identity": {
@@ -17658,7 +17658,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Keylime agent · verifier evidence flow",
     definition:
-      "Registrar에 등록한 agent identity를 기준으로 verifier challenge, TPM quote, runtime·boot log와 policy result를 한 attempt receipt로 잇는 Keylime 원격 검증 경계입니다.",
+      "등록자에게 남긴 에이전트 식별 정보를 기준으로 검증자의 확인값과 TPM 보고서, 실행 중 기록과 부팅 기록, 정책 판정을 검증 시도 한 건의 기록에 연결한다.",
     canonicalHref: "/cs/tee/keylime#overview",
   },
   "keylime-tpm-quote-freshness-binding": {
@@ -17667,7 +17667,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Keylime TPM quote · freshness binding",
     definition:
-      "Verifier nonce와 PCR selection을 AK-signed quote에 결속하고 검증된 agent identity를 실제 payload 수신 channel과 대조하는 Keylime freshness 계약입니다.",
+      "검증자가 보낸 일회용 값과 선택한 PCR 정보가 증명 키(AK)로 서명한 보고서에 들어 있는지 확인한다. 검증한 에이전트의 신원이 실제 자료를 받을 연결의 수신자와 일치해야 한다.",
     canonicalHref: "/cs/tee/keylime#quote-policy",
   },
   "keylime-ima-boot-policy-appraisal": {
@@ -17676,7 +17676,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Keylime IMA · measured-boot policy appraisal",
     definition:
-      "IMA runtime measurement와 measured-boot event log를 각각 PCR에 replay한 뒤 versioned file/key·boot reference policy와 비교하는 Keylime 평가 방법입니다.",
+      "IMA가 실행 중에 측정한 목록과 부팅 이벤트 기록을 각각 따라가며 PCR 값을 다시 계산한다. 파일과 키의 허용 기준, 부팅 기준 정책은 정해 둔 버전과 대조한다.",
     canonicalHref: "/cs/tee/keylime#ima-measured-boot",
   },
   "keylime-release-revocation-gate": {
@@ -17685,7 +17685,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Keylime release · revocation gate",
     definition:
-      "Replayed quote·IMA drift·unknown boot image·recipient substitution을 재생해 unauthorized payload/key release 0과 reason·policy provenance를 검사하는 채택 기준입니다.",
+      "이전 보고서와 달라진 IMA 목록, 알 수 없는 부팅 이미지, 다른 수신자를 시험한다. 허가 없이 자료나 키를 내준 건수는 0건이어야 한다. 판정 사유와 정책의 출처도 확인한다.",
     canonicalHref: "/cs/tee/keylime#release-gate",
   },
   "tee-sealing-identity-policy": {
@@ -71095,21 +71095,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "cca-granule-state-transition",
     relation: "constrains",
     reason:
-      "RMM·EL3 policy가 granule의 GPT world assignment와 lifecycle을 중재합니다.",
+      "RMM과 EL3의 정책에 따라 그래뉼의 상태를 바꾼다. 어느 영역에 배정했는지는 GPT에 기록한다.",
   },
   {
     from: "vendor-attestation-common-appraisal",
     to: "cca-realm-measurement-token",
     relation: "extends",
     reason:
-      "공통 appraisal을 Realm token·platform token·challenge·public-key binding에 적용합니다.",
+      "렐름 토큰과 플랫폼 토큰, 요청의 확인값과 공개키가 서로 맞는지 공통 평가 절차로 확인한다.",
   },
   {
     from: "cca-granule-state-transition",
     to: "cca-release-gate",
     relation: "evaluates",
     reason:
-      "Undelegated page·stale mapping·crash fixture로 Realm ownership과 release 결과를 검사합니다.",
+      "위임하지 않은 페이지와 남아 있는 주소 연결, 처리 중단을 시험해 렐름의 소유권과 비밀 지급 결과를 확인한다.",
   },
   {
     from: "polynomial-coefficient-evaluation-form",
@@ -72977,28 +72977,28 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "optee-shared-memory-validation",
     relation: "extends",
     reason:
-      "일반 private/shared memory 경계를 OP-TEE command parameter type·direction·bounds 검사로 구체화합니다.",
+      "전용 메모리와 공유 메모리를 구분하는 원칙에 따라 OP-TEE 명령 인수의 종류와 방향, 범위를 검사한다.",
   },
   {
     from: "optee-ta-session-command-lifecycle",
     to: "optee-shared-memory-validation",
     relation: "prerequisite",
     reason:
-      "Shared buffer를 어느 TA와 command generation의 input으로 읽을지 session identity가 먼저 고정합니다.",
+      "공유 버퍼의 내용을 어느 TA와 어느 세대의 명령에서 입력으로 읽을지는 세션을 열 때 먼저 정한다.",
   },
   {
     from: "optee-shared-memory-validation",
     to: "optee-key-storage-release-gate",
     relation: "evaluates",
     reason:
-      "Malformed or aliased parameter를 거부한 뒤에만 key와 secure-storage effect를 허용합니다.",
+      "형식이 잘못됐거나 메모리가 겹치는 인수는 거부한다. 검사를 통과해야 키를 쓰고 보안 저장소에 반영할 수 있다.",
   },
   {
     from: "attestation-key-release-gate",
     to: "optee-key-storage-release-gate",
     relation: "contrasts",
     reason:
-      "Remote attestation release와 local TA session·storage authorization은 서로 다른 evidence path입니다.",
+      "원격 증명 후 비밀을 내줄 때와 로컬 TA의 세션과 저장 권한을 확인할 때 필요한 증거가 다르다.",
   },
   {
     from: "smr-deterministic-transition",
@@ -73012,55 +73012,55 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "oasis-runtime-roothash-commitment",
     relation: "produces",
     reason:
-      "Runtime round와 state/message 결과를 consensus가 검증할 commitment로 만듭니다.",
+      "실행 라운드와 상태, 메시지를 합의 계층이 검증할 수 있는 요약값으로 만든다.",
   },
   {
     from: "attestation-freshness-channel-binding",
     to: "oasis-key-manager-epoch-policy",
     relation: "prerequisite",
     reason:
-      "Fresh runtime identity를 실제 key delivery channel과 epoch policy에 묶어야 합니다.",
+      "실행 환경의 식별값이 최신인지 확인하고 키를 받을 실제 통신 상대와 에포크 정책에 맞는지 대조해야 한다.",
   },
   {
     from: "oasis-runtime-roothash-commitment",
     to: "oasis-confidential-runtime-release-gate",
     relation: "evaluates",
     reason:
-      "Executor와 storage evidence의 불일치가 confidential runtime 채택을 막습니다.",
+      "실행자와 저장 노드가 낸 증거가 일치하지 않으면 기밀 실행 환경을 채택하지 않는다.",
   },
   {
     from: "oasis-key-manager-epoch-policy",
     to: "oasis-confidential-runtime-release-gate",
     relation: "evaluates",
-    reason: "Stale identity와 wrong epoch에 key가 지급되지 않는지 검증합니다.",
+    reason: "식별 정보가 오래됐거나 에포크가 다를 때 키 지급을 거부하는지 확인한다.",
   },
   {
     from: "rats-role-artifact-separation",
     to: "phala-worker-registration-attestation",
     relation: "extends",
     reason:
-      "일반 attester/verifier/relying-party 역할을 Phala worker와 chain registry에 배치합니다.",
+      "증거를 내는 쪽과 검증하는 쪽, 결과를 사용하는 쪽의 역할을 Phala의 작업자와 체인 등록부에서 확인한다.",
   },
   {
     from: "phala-worker-registration-attestation",
     to: "phala-gatekeeper-key-distribution",
     relation: "prerequisite",
     reason:
-      "등록·검증된 worker identity가 scoped key distribution의 recipient가 됩니다.",
+      "신원을 검증하고 등록한 작업자에게 정해진 범위의 키를 배포한다.",
   },
   {
     from: "phala-gatekeeper-key-distribution",
     to: "phala-phat-contract-offchain-effect",
     relation: "constrains",
     reason:
-      "Contract identity와 purpose에 묶인 key만 confidential state와 outbound effect에 사용합니다.",
+      "기밀 상태와 외부 요청에는 계약의 식별값과 용도에 맞는 키만 쓴다.",
   },
   {
     from: "phala-phat-contract-offchain-effect",
     to: "phala-worker-release-gate",
     relation: "evaluates",
     reason:
-      "Timeout-after-send와 replay에서 state와 외부 effect를 중복 commit하지 않는지 검사합니다.",
+      "요청을 보낸 뒤 응답이 늦거나 같은 요청이 다시 들어왔을 때 상태와 외부 처리를 중복 확정하지 않는지 확인한다.",
   },
   {
     from: "reference-value-appraisal",
@@ -73100,21 +73100,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "rats-role-artifact-separation",
     to: "keylime-agent-verifier-evidence-flow",
     relation: "extends",
-    reason: "일반 역할을 Keylime agent·verifier·tenant 구성으로 구체화합니다.",
+    reason: "원격 확인 절차에서 각 역할을 맡는 Keylime의 에이전트와 검증자, 서비스 이용자를 구분한다.",
   },
   {
     from: "attestation-freshness-channel-binding",
     to: "keylime-tpm-quote-freshness-binding",
     relation: "extends",
     reason:
-      "Nonce·recipient binding을 Keylime TPM quote와 payload channel에 적용합니다.",
+      "TPM 보고서의 일회용 값과 자료를 받을 통신 상대가 이번 요청에 맞는지 확인한다.",
   },
   {
     from: "keylime-agent-verifier-evidence-flow",
     to: "keylime-tpm-quote-freshness-binding",
     relation: "prerequisite",
     reason:
-      "등록된 agent·AK와 현재 verifier attempt가 fresh quote의 기준입니다.",
+      "등록한 에이전트와 증명 키(AK), 검증자의 이번 요청을 기준으로 보고서가 최신인지 확인한다.",
   },
   {
     from: "tpm-pcr-extend-event-log",
@@ -73133,14 +73133,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "keylime-tpm-quote-freshness-binding",
     to: "keylime-release-revocation-gate",
     relation: "prerequisite",
-    reason: "Fresh evidence와 recipient binding 뒤 release를 판단합니다.",
+    reason: "이번에 받은 증거와 실제 수신자를 확인한 뒤 지급 여부를 정한다.",
   },
   {
     from: "keylime-ima-boot-policy-appraisal",
     to: "keylime-release-revocation-gate",
     relation: "evaluates",
     reason:
-      "Policy mismatch가 key denial과 reason receipt로 나타나는지 검사합니다.",
+      "정책에 맞지 않으면 키 지급을 거부하고 그 사유를 남기는지 확인한다.",
   },
   {
     from: "tee-sealing-identity-policy",

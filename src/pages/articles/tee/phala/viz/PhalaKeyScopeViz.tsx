@@ -22,75 +22,75 @@ interface KeyScene {
 const SCENES: readonly KeyScene[] = [
   {
     label: "기준",
-    summary: "W1 ‖ payroll ‖ state → key A",
-    note: "등록된 worker W1이 payroll contract의 state용 key를 받습니다. W1, key A, epoch 번호 같은 이름은 장면을 구분하려 붙인 것입니다(가정). Context는 세 칸을 순서와 길이가 모호하지 않게 이어 붙인 값입니다.",
+    summary: "W1 ‖ payroll ‖ state → 키 A",
+    note: "등록한 작업자 W1이 급여 계약(payroll)의 상태 저장용 키를 받는다. W1과 키 A, 에포크 번호는 예시로 정한 이름과 값이다. 작업자와 계약, 용도 세 칸을 순서와 길이가 분명하게 이어 붙인 값이 c다.",
     epoch: "S_e1",
-    worker: "W1 · 등록됨",
+    worker: "W1 · 등록",
     gate: "pass",
     context: ["W1", "payroll", "state"],
     changed: -1,
-    key: "key A",
-    compare: "기준 key",
+    key: "키 A",
+    compare: "기준 키",
   },
   {
-    label: "같은 worker, 다른 contract",
-    summary: "W1 ‖ contract B ‖ state → key B",
-    note: "한 worker가 두 번째 contract를 실행해도 contract 칸이 달라 다른 key가 나옵니다. 같은 worker 안에서도 invocation target이 key로 갈라집니다. 두 번째 contract는 비교를 위한 가정입니다(가정).",
+    label: "다른 계약",
+    summary: "W1 ‖ contract B ‖ state → 키 B",
+    note: "작업자 W1이 다른 계약 B를 실행한다고 가정한다. 같은 작업자라도 호출할 계약이 달라지면 그 계약에 쓸 키도 달라진다.",
     epoch: "S_e1",
-    worker: "W1 · 등록됨",
+    worker: "W1 · 등록",
     gate: "pass",
     context: ["W1", "contract B", "state"],
     changed: 1,
-    key: "key B",
+    key: "키 B",
     compare: "기준과 다름",
   },
   {
-    label: "같은 contract, 다른 용도",
-    summary: "W1 ‖ payroll ‖ channel → key C",
-    note: "Purpose는 state·channel·signing처럼 key 쓰임새를 나누는 label입니다. 같은 payroll이라도 purpose 칸이 달라 state용과 channel용 key가 따로 나옵니다.",
+    label: "다른 용도",
+    summary: "W1 ‖ payroll ‖ channel → 키 C",
+    note: "용도(purpose)는 상태 저장(state)과 통신 채널(channel), 서명(signing)처럼 키를 어디에 쓸지 나타낸다. 급여 계약이 같아도 용도를 바꾸면 상태 저장용 키와 통신용 키가 따로 나온다.",
     epoch: "S_e1",
-    worker: "W1 · 등록됨",
+    worker: "W1 · 등록",
     gate: "pass",
     context: ["W1", "payroll", "channel"],
     changed: 2,
-    key: "key C",
+    key: "키 C",
     compare: "기준과 다름",
   },
   {
-    label: "epoch가 바뀜",
-    summary: "S_e2에서 파생 → key D",
-    note: "Epoch secret이 바뀌면 context 세 칸이 같아도 다른 key가 나옵니다. Old epoch를 가리키는 요청에는 같은 key를 주지 않고, epoch를 넘어가려면 explicit migration policy가 필요합니다.",
+    label: "다음 에포크",
+    summary: "새 비밀값 S_e2에서 키 D를 만든다",
+    note: "세 칸이 모두 같아도 에포크의 비밀값이 달라지면 다른 키를 얻는다. 지난 에포크를 가리키는 요청에는 같은 키를 주지 않는다. 키를 다음 에포크로 옮기는 절차는 정책에 명시해야 한다.",
     epoch: "S_e2",
-    worker: "W1 · 등록됨",
+    worker: "W1 · 등록",
     gate: "pass",
     context: ["W1", "payroll", "state"],
     changed: 3,
-    key: "key D",
-    compare: "old epoch 요청엔 같은 key 없음",
+    key: "키 D",
+    compare: "지난 에포크에는 지급 안 함",
   },
   {
-    label: "stale worker",
-    summary: "등록이 낡은 worker → 지급 0",
-    note: "03절 표의 'Unregistered or stale worker' 행입니다. 등록되지 않았거나 오래된 worker에는 key distribution과 contract assignment를 거부하므로 파생 자체가 일어나지 않습니다. KDF는 worker compromise나 잘못된 contract code까지 막아 주지는 않습니다.",
+    label: "등록 정보 만료",
+    summary: "작업자 등록 정보가 오래돼 키 지급이 0건이다",
+    note: "03절 표에서 작업자를 등록하지 않았거나 등록 정보가 오래된 경우다. 키 분배와 계약 배정을 거부하므로 키를 만들지 않는다. 키 파생 함수(KDF)만으로 작업자의 손상이나 계약 코드의 오류까지 막을 수는 없다.",
     epoch: "S_e2",
-    worker: "W1 · stale",
+    worker: "W1 · 만료",
     gate: "deny",
     context: ["—", "—", "—"],
     changed: -1,
     key: "지급 없음",
-    compare: "key 분배 거부",
+    compare: "키 분배 거부",
   },
 ];
 
-const SLOT_NAMES = ["worker", "contract", "purpose"] as const;
+const SLOT_NAMES = ["작업자", "계약", "용도"] as const;
 
 export default function PhalaKeyScopeViz() {
   return (
     <SceneShell
-      eyebrow="Key 범위"
-      title="Context 한 칸만 달라도 다른 key가 나옵니다"
-      description="Gatekeeper/key hierarchy가 관리하는 epoch secret(S_e)에서 KDF로 key를 파생하는 과정을 한 칸씩 바꿔 봅니다. KDF는 비밀값과 context 문자열로 새 key를 만드는 key 유도 함수이고, context는 worker·contract·purpose를 이어 붙인 값입니다."
-      ariaLabel="worker, contract, purpose, epoch 변화에 따라 같은 epoch secret에서 서로 다른 key가 나오고 stale worker에는 key를 주지 않는 다섯 장면"
+      eyebrow="키의 사용 범위"
+      title="작업자와 계약, 용도 중 한 칸만 달라져도 키가 달라진다"
+      description="키 파생 함수(KDF)는 비밀값과 키를 사용할 조건을 받아 새 키를 만든다. 게이트키퍼가 관리하는 키 계층에서 에포크의 비밀값(S_e)을 가져온다. 작업자와 계약, 용도를 합친 값 c를 한 칸씩 바꾸며 어떤 키가 나오는지 비교한다."
+      ariaLabel="작업자와 계약, 용도와 에포크에 따른 키의 차이와 등록 정보가 오래된 작업자의 요청을 거부하는 경우를 다섯 장면에서 비교한다"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
@@ -99,19 +99,19 @@ export default function PhalaKeyScopeViz() {
           <div className="mx-auto min-w-0 max-w-2xl">
             <div className="grid grid-cols-2 gap-2">
               <div className={`min-w-0 rounded-lg border px-3 py-2 text-xs leading-5 ${scene.changed === 3 ? "border-amber-600" : "border-border"}`}>
-                <span className="block font-semibold text-muted-foreground">epoch secret</span>
+                <span className="block font-semibold text-muted-foreground">에포크 비밀값</span>
                 <span className="mt-1 block font-mono font-bold">{scene.epoch}</span>
               </div>
               <div className={`min-w-0 rounded-lg border px-3 py-2 text-xs leading-5 ${passed ? "border-border" : "border-red-600"}`}>
-                <span className="block font-semibold text-muted-foreground">요청한 worker</span>
+                <span className="block font-semibold text-muted-foreground">요청한 작업자</span>
                 <span className={`mt-1 block font-mono font-bold ${passed ? "" : "text-red-700 dark:text-red-400"}`}>{scene.worker}</span>
               </div>
             </div>
             <div aria-hidden className="flex items-center justify-center gap-2 py-1 text-xs text-muted-foreground">
               <span>↓</span>
-              <span>{passed ? "registry 확인 → 파생" : "거부 → 파생 없음"}</span>
+              <span>{passed ? "등록부 확인 → 키 파생" : "거부 → 파생 없음"}</span>
             </div>
-            <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-2">
+            <div className="grid gap-2 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
               <div className={`min-w-0 rounded-lg border px-3 py-2 text-xs leading-5 ${passed ? "border-border" : "border-dashed border-border/60 opacity-50"}`}>
                 <span className="block font-semibold text-muted-foreground">KDF({scene.epoch}, c)</span>
                 <div className="mt-1 grid grid-cols-3 gap-1">

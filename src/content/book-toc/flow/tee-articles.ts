@@ -54,4 +54,45 @@ export const TEE_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>> = {
       { target: "release-gate" },
     ],
   },
+  "op-tee": {
+    scenes: [
+      { target: "overview" },
+      { target: "execution-boundary" },
+      { target: "identity-key" },
+      { target: "release-gate" },
+    ],
+  },
+  "arm-cca": {
+    scenes: [
+      { target: "overview" },
+      { target: "architecture" },
+      { target: "memory-lifecycle" },
+      { target: "measurement-attestation" },
+      { target: "release-gate" },
+    ],
+  },
+  "keylime": {
+    scenes: [
+      { target: "overview" },
+      { target: "quote-policy" },
+      { target: "ima-measured-boot" },
+      { target: "release-gate" },
+    ],
+  },
+  "oasis": {
+    scenes: [
+      { target: "overview" },
+      { target: "execution-boundary" },
+      { target: "identity-key" },
+      { target: "release-gate" },
+    ],
+  },
+  "phala": {
+    scenes: [
+      { target: "overview" },
+      { target: "execution-boundary" },
+      { target: "identity-key" },
+      { target: "release-gate" },
+    ],
+  },
 };

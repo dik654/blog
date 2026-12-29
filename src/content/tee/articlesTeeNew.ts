@@ -85,17 +85,14 @@ export const teeNewArticles: Article[] = [
   /* ── ARM CCA ── */
   {
     slug: "arm-cca",
-    title: "ARM CCA: Realm Management Architecture (심층 분석)",
+    title: "Arm CCA에서 렐름이 전용 메모리를 넘겨받는 절차",
     subcategory: "arm-cca",
     sections: [
-      { id: "overview", title: "CCA 아키텍처 & 4-World 모델" },
-      { id: "rme-gpt", title: "RME & Granule Protection Table" },
-      { id: "realm-lifecycle", title: "Realm 생성 & 생명주기" },
-      { id: "rmi-rsi", title: "RMI & RSI 인터페이스" },
-      { id: "tf-rmm", title: "TF-RMM 구현 분석" },
-      { id: "stage2-mmu", title: "Stage-2 MMU & IPA 변환" },
-      { id: "attestation", title: "CCA Attestation Token" },
-      { id: "smmu-dma", title: "SMMU & DMA 격리" },
+      { id: "overview", title: "Arm CCA에서는 호스트가 배정한 메모리를 렐름이 전용으로 쓴다" },
+      { id: "architecture", title: "자원을 관리하는 쪽과 보호된 영역에서 실행하는 쪽을 구분한다" },
+      { id: "memory-lifecycle", title: "입력을 받은 뒤 상태와 출력을 어떤 순서로 확정할까" },
+      { id: "measurement-attestation", title: "측정값과 업무 권한을 따로 확인한다" },
+      { id: "release-gate", title: "실패할 때 비밀을 내주지 않는지 확인한다" },
     ],
     component: () => import("@/pages/articles/tee/arm-cca"),
   },

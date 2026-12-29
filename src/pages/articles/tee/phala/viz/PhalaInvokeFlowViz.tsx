@@ -24,82 +24,82 @@ interface FlowScene {
 }
 
 const NODES: readonly { id: NodeId; tag: string; sub: string }[] = [
-  { id: "client", tag: "CLIENT", sub: "요청을 서명해 보냄" },
-  { id: "chain", tag: "CHAIN", sub: "registry · nonce 기록" },
-  { id: "gatekeeper", tag: "GATEKEEPER", sub: "key 분배" },
-  { id: "worker", tag: "WORKER", sub: "pRuntime(TEE) 안 Phat Contract" },
-  { id: "http", tag: "외부 HTTP", sub: "chain 밖 서비스" },
+  { id: "client", tag: "요청자", sub: "요청에 서명해 보냄" },
+  { id: "chain", tag: "체인", sub: "등록부와 일회용 번호 기록" },
+  { id: "gatekeeper", tag: "게이트키퍼", sub: "키 분배" },
+  { id: "worker", tag: "작업자", sub: "TEE에서 pRuntime으로 계약 실행" },
+  { id: "http", tag: "외부 HTTP", sub: "체인 밖 서비스" },
 ];
 
-const RECORDS = ["worker registry 등록", "scoped key material", "nonce · encrypted message", "contract state root", "HTTP effect receipt"] as const;
+const RECORDS = ["체인에 작업자 등록", "범위를 정한 키 자료", "일회용 번호와 암호문", "계약의 상태 루트", "HTTP 처리 기록"] as const;
 
 const SCENES: readonly FlowScene[] = [
   {
-    label: "REGISTER",
-    summary: "worker → chain: 누구인지 등록",
-    note: "Worker는 quote·measurement·TCB·identity key를 내고, 이것이 검증을 통과하면 chain registry에 등록됩니다. Quote는 TEE 하드웨어가 '이 code가 이 환경에서 돌고 있다'고 서명한 증거입니다. 등록은 worker가 누구인지만 알려 줄 뿐 key나 요청을 주지는 않습니다.",
+    label: "등록",
+    summary: "작업자가 체인에 신원을 등록한다",
+    note: "작업자가 TEE의 서명이 담긴 증명 보고서(quote)와 측정값, 신뢰 컴퓨팅 기반(TCB) 정보, 신원 확인용 키를 제출하면 체인은 이를 검증한 뒤 작업자를 등록한다. 보고서에 서명하는 주체는 TEE 하드웨어다. 어떤 코드가 어떤 환경에서 실행되는지 증명한다. 등록부에 작업자의 신원이 남아도 키나 요청을 받으려면 다음 단계를 거쳐야 한다.",
     from: "worker",
     to: "chain",
-    payload: ["quote", "measurement", "TCB", "identity key"],
-    check: "검증 통과 → registry에 worker 등록",
+    payload: ["증명 보고서", "측정값", "TCB", "신원 확인용 키"],
+    check: "검증을 통과한 작업자만 등록",
     fail: false,
     records: ["ok", "wait", "wait", "wait", "wait"],
   },
   {
-    label: "DISTRIBUTE",
-    summary: "gatekeeper → worker: 범위가 정해진 key",
-    note: "Gatekeeper는 허용된 worker·contract·epoch(key를 바꿔 가는 세대 번호)에 맞는 key material만 암호화해 건넵니다. 등록 기록과 key 지급은 서로 다른 칸에 남습니다. 어떤 범위로 key를 나누는지는 02절 식이 다룹니다.",
+    label: "분배",
+    summary: "게이트키퍼가 사용 범위를 정해 키를 준다",
+    note: "게이트키퍼는 허용한 작업자와 계약에 맞는 키 자료만 암호화해 준다. 키를 교체하는 주기인 에포크도 맞아야 한다. 등록 기록과 키 지급 기록은 따로 남긴다. 02절의 식에서 키를 어떻게 나누는지 살펴본다.",
     from: "gatekeeper",
     to: "worker",
-    payload: ["encrypted key material", "worker · contract · epoch 범위"],
-    check: "허용 worker·contract·epoch만 지급",
+    payload: ["암호화한 키 자료", "작업자와 계약, 에포크"],
+    check: "작업자와 계약, 에포크가 맞을 때만 지급",
     fail: false,
     records: ["ok", "ok", "wait", "wait", "wait"],
   },
   {
-    label: "INVOKE",
-    summary: "client → chain → worker: from/to/nonce/input",
-    note: "요청에는 보낸 사람(from), 대상 contract(to), nonce, 암호화된 input이 들어갑니다. Nonce는 같은 요청을 두 번 쓰지 못하게 붙이는 일회용 번호입니다. 요청은 worker로 바로 가지 않고 먼저 chain에 올라가 encrypted message와 nonce로 기록되고, worker는 chain에서 그 요청을 가져옵니다. Chain이 암호화된 message queue 역할을 하는 셈입니다. Worker는 client signature·target contract·nonce·ciphertext를 검증한 뒤 한 worker의 실행 한 번에 묶습니다.",
+    label: "호출",
+    summary: "요청자가 체인을 거쳐 작업자에게 보낸다",
+    note: "요청에는 보낸 사람(from)과 대상 계약(to), 일회용 번호(nonce)와 암호화한 입력이 들어간다. 일회용 번호로 같은 요청을 다시 쓰는 일을 막는다. 체인이 먼저 암호문과 번호를 기록하고 작업자가 체인에서 요청을 가져온다. 체인이 암호화된 메시지의 대기열 역할을 한다. 작업자는 클라이언트의 서명과 대상 계약, 번호와 암호문을 검증해 이 요청을 작업자 한 대의 실행 한 번에 연결한다.",
     from: "client",
     to: "worker",
-    payload: ["from", "to", "nonce", "ciphertext input", "signature"],
-    check: "signature · target · nonce 확인 → 실행 한 번에 결속",
+    payload: ["from", "to", "nonce", "암호화한 입력", "서명"],
+    check: "서명과 대상, 번호를 확인해 한 번만 실행",
     fail: false,
-    via: { id: "chain", label: "기록 · 전달" },
+    via: { id: "chain", label: "기록·전달" },
     records: ["ok", "ok", "ok", "wait", "wait"],
   },
   {
-    label: "COMMIT",
-    summary: "state root와 외부 effect를 따로 기록",
-    note: "Contract가 private state를 바꾸면 state root가 남고, HTTP를 호출했다면 그 시도는 별도 receipt로 남습니다. 외부 결과는 consensus state와 같은 증거가 아니므로 두 기록을 한 칸에 합치지 않고 idempotency key로 맞춰 봅니다. Idempotency key는 같은 시도를 다시 보내도 한 번으로 셀 수 있게 붙이는 시도 번호입니다.",
+    label: "확정",
+    summary: "계약의 상태 루트와 외부 처리 기록을 나눈다",
+    note: "계약이 비공개 상태를 바꾸면 상태 루트가 남는다. 외부에 HTTP 요청을 보냈다면 별도로 시도 기록을 남긴다. 합의로 확정한 상태만 보고 외부 처리 결과를 알 수는 없다. 두 기록을 대조할 때는 멱등성 키를 쓴다. 같은 작업을 다시 요청해도 한 번으로 셀 수 있게 붙이는 식별값이다.",
     from: "worker",
     to: "http",
-    payload: ["HTTP 요청", "idempotency key"],
-    check: "state root 기록 · effect 시도는 별도 receipt",
+    payload: ["HTTP 요청", "멱등성 키"],
+    check: "상태 루트와 외부 처리 시도는 따로 기록",
     fail: false,
     records: ["ok", "ok", "ok", "ok", "ok"],
   },
   {
-    label: "실패: 보낸 뒤 timeout",
-    summary: "외부 결과 미확인 → 다시 보내지 않음",
-    note: "03절 표의 'HTTP timeout after send' 행입니다. 요청은 나갔지만 응답이 오지 않아 외부에서 처리됐는지 알 수 없습니다. Timeout을 곧 실패로 단정해 같은 effect를 다시 보내지 않고, 저장해 둔 attempt ID·idempotency key로 receipt를 확인해 reconcile합니다.",
+    label: "전송 후 시간 초과",
+    summary: "처리 여부를 모르면 다시 보내지 않는다",
+    note: "03절 표에서 HTTP 요청을 보낸 뒤 제한 시간 안에 응답을 받지 못한 경우다. 외부 서비스가 요청을 처리했는지는 모른다. 곧바로 실패로 간주해 다시 보내면 같은 작업을 되풀이할 수 있다. 저장한 시도 ID와 멱등성 키를 써서 외부 처리 기록과 맞춰 본다.",
     from: "worker",
     to: "http",
-    payload: ["HTTP 요청(이미 보냄)", "응답 없음"],
-    check: "blind retry 금지 → receipt로 reconcile",
+    payload: ["이미 보낸 HTTP 요청", "응답 없음"],
+    check: "재전송을 보류하고 기록부터 대조",
     fail: true,
-    toLabel: "처리 여부 모름",
+    toLabel: "미확인",
     records: ["ok", "ok", "ok", "ok", "unknown"],
   },
   {
-    label: "실패: nonce 재사용",
-    summary: "같은 nonce → 실행 전에 거부",
-    note: "03절 표의 'Replayed client nonce' 행입니다. 이미 쓴 nonce가 다시 오면 invocation 전에 거부하므로 state와 외부 effect 모두 commit이 0건이어야 합니다. 아래 3줄은 다시 들어온 이 요청이 거부됐다는 표시이고 4~5줄은 그 결과 state·effect commit이 0건이라는 뜻입니다. Worker가 등록돼 있고 key를 가졌다는 사실은 이 거부를 바꾸지 않습니다.",
+    label: "일회용 번호 재사용",
+    summary: "같은 번호가 오면 실행 전에 거부한다",
+    note: "03절 표에서 클라이언트가 이미 쓴 일회용 번호를 다시 보낸 경우다. 3번째 줄의 거부 표시는 계약을 호출하기 전에 이 요청을 거부했다는 뜻이다. 그래서 4~5번째 줄에서 상태 확정과 외부 처리가 모두 0건이다. 작업자가 등록을 마치고 키를 받았어도 결과는 같다.",
     from: "client",
     to: "worker",
-    payload: ["from", "to", "nonce(이미 사용)", "ciphertext input"],
+    payload: ["from", "to", "이미 쓴 일회용 번호", "암호화한 입력"],
     via: { id: "chain", label: "거쳐 감" },
-    check: "nonce 재사용 → invocation 전 거부",
+    check: "같은 번호의 요청은 호출 전에 거부",
     fail: true,
     toLabel: "거부",
     records: ["ok", "ok", "reject", "fail", "fail"],
@@ -120,10 +120,10 @@ const tagOf = (id: NodeId) => NODES.find((node) => node.id === id)?.tag ?? id;
 export default function PhalaInvokeFlowViz() {
   return (
     <SceneShell
-      eyebrow="Payroll 요청 한 건"
-      title="등록·key·요청·effect가 서로 다른 칸에 남습니다"
-      description="위는 이번 단계에서 누가 누구에게 무엇을 보내는지, 아래는 단계마다 따로 쌓이는 기록 다섯 줄입니다. Worker는 TEE 안에서 pRuntime을 돌리는 compute node이고 Phat Contract는 그 안에서 실행됩니다."
-      ariaLabel="Phala legacy stack에서 worker 등록, gatekeeper key 분배, client 요청, state와 HTTP effect 기록, 그리고 timeout과 nonce 재사용 실패"
+      eyebrow="급여 요청 한 건"
+      title="작업자 등록부터 외부 처리까지 다섯 줄로 기록한다"
+      description="위에는 이번 단계에서 누가 누구에게 무엇을 보내는지, 아래에는 어떤 기록이 남는지 표시했다. 작업자는 신뢰 실행 환경(TEE) 안에서 pRuntime을 돌리는 계산 노드다. 급여 계약(Phat Contract)은 이 안에서 실행된다."
+      ariaLabel="2024년 Phala의 작업자 등록, 게이트키퍼의 키 분배, 클라이언트의 요청, 상태와 HTTP 처리 기록, 응답 시간 초과와 일회용 번호 재사용"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
@@ -143,7 +143,7 @@ export default function PhalaInvokeFlowViz() {
                       {node.tag}
                     </span>
                     <span className="hidden break-keep text-muted-foreground sm:block">{node.sub}</span>
-                    <span className="block h-5 font-semibold" style={{ color: tone }}>
+                    <span className="block min-h-5 font-semibold" style={{ color: tone }}>
                       {role}
                     </span>
                   </div>

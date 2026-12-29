@@ -16,68 +16,68 @@ type Granule = {
   realm: Access;
 };
 
-const NONE: Access = { text: "Realm 생성 전", tone: "none" };
+const NONE: Access = { text: "렐름 생성 전", tone: "none" };
 const HOST_OK: Access = { text: "접근 가능", tone: "ok" };
-const HOST_DENY: Access = { text: "GPC가 Realm 상태 확인 → 거부", tone: "deny" };
+const HOST_DENY: Access = { text: "GPC가 렐름 소유를 확인해 거부", tone: "deny" };
 
-const G1_START: Granule = { world: "Normal world", prep: "host mapping·cache·device access 남아 있음", host: HOST_OK, realm: NONE };
-const G1_DELEGATED: Granule = { world: "Realm", prep: "host mapping·cache·device access 정리됨", host: HOST_DENY, realm: NONE };
-const G2_IDLE: Granule = { world: "Normal world", prep: "delegate하지 않음 · shared buffer로 쓸 곳(가정)", host: HOST_OK, realm: NONE };
+const G1_START: Granule = { world: "Normal world", prep: "호스트 주소 연결과 캐시, 장치 접근이 남아 있음", host: HOST_OK, realm: NONE };
+const G1_DELEGATED: Granule = { world: "Realm", prep: "호스트 주소 연결과 캐시, 장치 접근 정리 완료", host: HOST_DENY, realm: NONE };
+const G2_IDLE: Granule = { world: "Normal world", prep: "위임하지 않고 공유 버퍼로 쓸 곳으로 가정", host: HOST_OK, realm: NONE };
 
 const SCENES = [
   {
     label: "시작",
-    summary: "G1·G2 모두 Normal world",
-    action: "Host/VMM이 두 granule을 자원으로 관리",
-    result: { text: "Realm 아직 없음", tone: "info" as Tone },
+    summary: "G1과 G2 모두 일반 영역",
+    action: "호스트가 두 그래뉼을 자원으로 관리",
+    result: { text: "렐름 생성 전", tone: "info" as Tone },
     g1: G1_START,
     g2: G2_IDLE,
-    note: "Granule은 GPT(Granule Protection Table)가 어느 world에 속하는지 배정하는 memory 단위입니다. Realm을 만들기 전 G1과 G2는 모두 Normal world에 있고, host가 관리하며 읽을 수 있습니다.",
+    note: "그래뉼은 메모리를 영역별로 배정하는 단위다. 그래뉼 보호 표(GPT)에 각 단위가 어느 영역에 속하는지 기록한다. 이 예에서 렐름을 만들기 전 G1과 G2는 모두 일반 영역에 있고 호스트가 관리하며 읽을 수 있다.",
   },
   {
-    label: "정리 없이 delegate",
-    summary: "delegate 거부 · G1은 Normal 유지",
-    action: "host mapping·DMA가 남은 채 G1 delegate 요청",
-    result: { text: "Delegate 거부", tone: "deny" as Tone },
-    g1: { ...G1_START, prep: "host mapping·DMA 남음 → precondition 실패" },
+    label: "정리하기 전에 위임 요청",
+    summary: "위임 거부 · G1은 일반 영역에 유지",
+    action: "호스트 주소 연결과 DMA가 남은 채 G1 위임 요청",
+    result: { text: "위임 거부", tone: "deny" as Tone },
+    g1: { ...G1_START, prep: "호스트 주소 연결과 DMA가 남아 조건 미충족" },
     g2: G2_IDLE,
-    note: "Host mapping이나 device DMA가 남아 있으면 delegate precondition과 SMMU/device policy 검사에서 실패하고 deny됩니다. G1의 world는 바뀌지 않습니다.",
+    note: "호스트의 주소 연결이나 장치의 직접 메모리 접근(DMA)이 남아 있으면 위임 조건과 시스템 메모리 관리 장치(SMMU)의 장치 정책을 통과하지 못한다. G1은 원래 영역에 남는다.",
   },
   {
-    label: "정리 후 delegate",
-    summary: "G1 → Realm granule",
-    action: "host mapping·cache·device access를 정리하고 G1 delegate",
-    result: { text: "G1 world = Realm", tone: "ok" as Tone },
+    label: "정리를 마친 뒤 위임",
+    summary: "G1을 렐름에 위임",
+    action: "호스트 주소 연결과 캐시, 장치 접근을 정리한 뒤 G1 위임",
+    result: { text: "G1은 렐름 소유", tone: "ok" as Tone },
     g1: G1_DELEGATED,
     g2: G2_IDLE,
-    note: "정리를 마친 뒤에야 G1이 Realm ownership으로 전환됩니다. 그 뒤 host가 G1에 접근하면 GPC(granule protection check)가 access마다 GPT의 현재 state를 확인해 막습니다. Host는 자원을 관리하지만 Realm memory를 읽는 주체가 아닙니다.",
+    note: "정리가 끝나자 G1의 소유권을 렐름으로 넘겼다. 그래뉼 보호 검사(GPC)는 접근할 때마다 GPT의 현재 상태를 확인한다. 호스트가 자원을 관리하더라도 이제는 G1을 읽지 못한다.",
   },
   {
-    label: "미위임 granule로 map",
-    summary: "G2 사용 → state transition 실패",
-    action: "RMI로 Realm을 구성하며 delegate 안 한 G2를 쓰려 함",
-    result: { text: "Create/map 전에 실패", tone: "deny" as Tone },
+    label: "위임하지 않은 메모리에 연결 요청",
+    summary: "G2 사용 요청 → 상태 전환 실패",
+    action: "RMI로 렐름을 만들 때 위임하지 않은 G2 사용 요청",
+    result: { text: "생성과 주소 연결 전에 실패", tone: "deny" as Tone },
     g1: G1_DELEGATED,
-    g2: { ...G2_IDLE, prep: "delegate 안 됨 → Realm용으로 못 씀" },
-    note: "Delegate하지 않은 granule을 Realm에 쓰려 하면 Realm create/map 전에 state transition이 실패합니다.",
+    g2: { ...G2_IDLE, prep: "위임 전이므로 렐름 전용으로 쓸 수 없음" },
+    note: "렐름으로 소유권을 넘기지 않은 그래뉼을 전용으로 쓰려 하면 렐름을 만들거나 주소를 연결하기 전에 상태 전환에 실패한다.",
   },
   {
-    label: "Realm 생성 (RMI)",
-    summary: "descriptor·translation·REC 구성",
-    action: "RMI로 Realm descriptor·translation·REC 구성",
-    result: { text: "measured content 고정", tone: "ok" as Tone },
-    g1: { ...G1_DELEGATED, realm: { text: "Realm translation으로 사용", tone: "ok" as Tone } },
+    label: "렐름 생성(RMI)",
+    summary: "관리 정보와 주소 변환, REC 구성",
+    action: "RMI로 렐름 관리 정보와 주소 변환, REC 구성",
+    result: { text: "측정 대상 확정", tone: "ok" as Tone },
+    g1: { ...G1_DELEGATED, realm: { text: "렐름 주소 변환에 사용", tone: "ok" as Tone } },
     g2: G2_IDLE,
-    note: "Host는 RMI로 Realm 생성을 요청하고, Realm descriptor·translation·REC(Realm Execution Context, Realm의 vCPU 실행 상태)가 구성되고 measured content가 고정됩니다. 이 lifecycle과 stage-2 translation은 RMM이 중재합니다. G1은 이제 Realm이 쓰는 memory입니다.",
+    note: "호스트가 RMI로 렐름 생성을 요청한다. 렐름의 관리 정보와 주소 변환, 가상 CPU 실행 상태인 렐름 실행 컨텍스트(REC)를 구성하고 측정 대상을 확정한다. RMM이 이 과정과 2단계 주소 변환을 중재한다. G1은 이제 렐름이 쓰는 메모리다.",
   },
   {
-    label: "실행 (REC entry · RSI)",
-    summary: "G1 private · G2 shared는 검증",
-    action: "REC로 Realm 실행 · RSI로 host service 요청",
-    result: { text: "G2 내용은 untrusted로 검증", tone: "info" as Tone },
-    g1: { ...G1_DELEGATED, realm: { text: "private으로 사용", tone: "ok" as Tone } },
-    g2: { ...G2_IDLE, prep: "shared buffer(가정)", realm: { text: "읽되 untrusted protocol로 검증", tone: "info" as Tone } },
-    note: "Realm 실행과 host service 요청을 구분합니다. Host도 쓸 수 있는 shared buffer G2의 내용은 Realm이 untrusted protocol로 검증한 뒤에만 사용하고, private G1은 여전히 host 접근이 막혀 있습니다.",
+    label: "실행 · REC 진입과 RSI 호출",
+    summary: "G1 전용 · 공유 영역 G2의 값은 검증",
+    action: "REC로 렐름 실행 · RSI로 호스트 서비스 요청",
+    result: { text: "G2의 값을 외부 입력으로 보고 검사", tone: "info" as Tone },
+    g1: { ...G1_DELEGATED, realm: { text: "전용으로 사용", tone: "ok" as Tone } },
+    g2: { ...G2_IDLE, prep: "공유 버퍼로 가정", realm: { text: "값을 읽고 통신 규약에 맞는지 검사", tone: "info" as Tone } },
+    note: "렐름 안에서 실행하는 일과 호스트 서비스를 요청하는 일을 구별한다. 공유 버퍼 G2는 호스트도 쓸 수 있다. 렐름은 G2의 내용이 통신 규약에 맞는지 확인한 뒤 사용한다. 전용 영역 G1에는 여전히 호스트가 접근할 수 없다.",
   },
 ] as const satisfies readonly {
   label: string;
@@ -101,7 +101,7 @@ function AccessRow({ who, access }: { who: string; access: Access }) {
   return (
     <div className="grid min-w-0 grid-cols-[3.25rem_minmax(0,1fr)] items-start gap-2 border-t border-border/60 py-2 text-xs leading-5">
       <span className="font-semibold text-muted-foreground">{who}</span>
-      <span className="min-w-0 break-keep font-semibold" style={{ color: tone.text }}>
+      <span className="min-w-0 [overflow-wrap:anywhere] font-semibold" style={{ color: tone.text }}>
         <span className="mr-1 font-mono">{tone.mark}</span>
         {access.text}
       </span>
@@ -115,11 +115,11 @@ function GranuleCard({ name, granule }: { name: string; granule: Granule }) {
     <div className="min-w-0 rounded-lg border bg-background p-3" style={{ borderColor: realm ? "#7c3aed" : "#94a3b8" }}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-2">
         <span className="font-mono text-sm font-bold">{name}</span>
-        <span className="text-xs font-bold" style={{ color: realm ? "#6d28d9" : "#475569" }}>GPT: {granule.world}</span>
+        <span className="text-xs font-bold" style={{ color: realm ? "#6d28d9" : "#475569" }}>GPT · {realm ? "렐름" : "일반 영역"}</span>
       </div>
-      <p className="mt-2 min-h-[2.5rem] break-keep text-xs leading-5 text-muted-foreground">{granule.prep}</p>
-      <AccessRow who="Host" access={granule.host} />
-      <AccessRow who="Realm" access={granule.realm} />
+      <p className="mt-2 min-h-[2.5rem] [overflow-wrap:anywhere] text-xs leading-5 text-muted-foreground">{granule.prep}</p>
+      <AccessRow who="호스트" access={granule.host} />
+      <AccessRow who="렐름" access={granule.realm} />
     </div>
   );
 }
@@ -127,10 +127,10 @@ function GranuleCard({ name, granule }: { name: string; granule: Granule }) {
 export default function GranuleDelegateViz() {
   return (
     <SceneShell
-      eyebrow="Granule delegate와 Realm 생성"
-      title="Granule은 정리와 delegate를 거쳐야 Realm memory가 됩니다"
-      description="두 칸은 같은 machine의 memory granule G1·G2(가정)입니다. 위 줄은 이번 장면에서 일어난 요청과 결과, 칸 안은 GPT가 배정한 world와 Host·Realm이 그 granule에 접근할 때의 결과입니다."
-      ariaLabel="granule G1과 G2가 delegate, Realm 생성, 실행 단계를 거치며 world와 접근 결과가 바뀌는 여섯 장면"
+      eyebrow="메모리 위임과 렐름 생성"
+      title="기존 접근 경로를 정리한 뒤 메모리를 렐름에 넘긴다"
+      description="같은 장치에 메모리 단위인 그래뉼 두 개가 있다고 가정한다. 위쪽은 이번 요청과 결과다. G1과 G2의 칸에는 GPT에 기록한 소유 영역과 호스트 및 렐름이 접근한 결과를 표시한다."
+      ariaLabel="G1과 G2를 위임하고 렐름을 만들어 실행할 때 소유 영역과 접근 결과를 비교한 여섯 장면"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
@@ -140,7 +140,7 @@ export default function GranuleDelegateViz() {
             <div className="grid min-w-0 gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,13rem)]">
               <div className="min-w-0 rounded-lg border border-border/70 bg-background px-3 py-2 text-sm">
                 <span className="mr-2 text-xs font-bold text-muted-foreground">요청</span>
-                <span className="break-keep">{scene.action}</span>
+                <span className="[overflow-wrap:anywhere]">{scene.action}</span>
               </div>
               <div className="min-w-0 rounded-lg border bg-background px-3 py-2 text-sm font-bold" style={{ borderColor: result.border, color: result.text }}>
                 <span className="mr-1 font-mono">{result.mark}</span>

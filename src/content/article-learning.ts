@@ -135470,26 +135470,26 @@ export const ARTICLE_LEARNING: Readonly<
   "tee/arm-cca": {
     entryLevel: true,
     entryNote:
-      "Realm·RME·RMM·GPT·RMI/RSI를 안다고 가정하지 않고 payroll Realm 한 대의 granule lifecycle에서 시작합니다.",
+      "급여 렐름 한 대가 메모리 단위인 그래뉼을 넘겨받는 과정에서 시작한다. 렐름 관리 확장(RME)과 관리 모니터(RMM), 보호 표(GPT), 관리와 서비스 인터페이스인 RMI와 RSI를 처음 접해도 읽을 수 있다.",
     coreIdea:
-      "Arm CCA는 Normal·Secure·Realm·Root world를 나누고 EL3/GPT와 RMM이 granule ownership·Realm lifecycle·measurement를 중재하며 Realm/platform token을 challenge와 public key로 결속합니다.",
+      "Arm CCA에서는 일반과 보안, 렐름과 루트 영역을 구별한다. EL3와 GPT, RMM이 그래뉼 소유권과 렐름의 생성, 실행과 측정을 관리한다. 확인값과 공개키로 렐름 토큰과 플랫폼 토큰을 연결한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "cca-realm-rmm-boundary",
-        role: "Host·Realm·RMM·EL3 책임을 소유합니다.",
+        role: "호스트와 렐름, RMM, EL3의 책임을 구분한다.",
       },
       {
         id: "cca-granule-state-transition",
-        role: "GPT granule delegate·undelegate lifecycle을 정합니다.",
+        role: "GPT에서 그래뉼의 위임과 해제 과정을 살핀다.",
       },
       {
         id: "cca-realm-measurement-token",
-        role: "Realm/platform token·challenge binding을 정합니다.",
+        role: "렐름 토큰과 플랫폼 토큰이 이번 요청에 연결됐는지 확인한다.",
       },
       {
         id: "cca-release-gate",
-        role: "Granule·DMA·token·RMM drift gate를 소유합니다.",
+        role: "그래뉼 상태와 장치 접근, 토큰과 RMM 버전을 배포 전에 확인한다.",
       },
     ],
     conceptExplanations: [
@@ -135497,46 +135497,46 @@ export const ARTICLE_LEARNING: Readonly<
         id: "cca-realm-rmm-boundary",
         sectionId: "architecture",
         intuition:
-          "Host 관리자와 비밀 guest 사이의 계약을 별도 monitor와 root firmware가 집행합니다.",
+          "호스트와 기밀 게스트 사이에서 별도 모니터와 루트 펌웨어가 규칙을 집행한다.",
         workedExample:
-          "Host는 RMI로 Realm을 만들고 Realm은 RSI로 attestation을 요청하며 RMM이 state를 중재합니다.",
+          "호스트는 RMI로 렐름 생성을 요청하고 렐름은 RSI로 증명을 요청한다. RMM이 상태 변화를 중재한다.",
         boundary:
-          "RMM·EL3·CPU·platform token issuer도 property별 TCB이며 host DoS는 남습니다.",
+          "보안 목표에 따라 RMM과 EL3, CPU와 플랫폼 토큰 발급자도 신뢰 컴퓨팅 기반(TCB)에 들어간다. 호스트로 인한 서비스 중단 위험은 남는다.",
       },
       {
         id: "cca-granule-state-transition",
         sectionId: "memory-lifecycle",
         intuition:
-          "Page마다 어느 world가 소유하는지 색을 바꾸기 전에 옛 지도와 device 접근을 지웁니다.",
+          "페이지의 소유 영역을 바꾸기 전에 기존 주소 연결과 장치 접근을 정리한다.",
         workedExample:
-          "Normal granule의 mapping·cache·DMA precondition을 정리한 뒤 delegate해 Realm translation에 넣습니다.",
+          "일반 영역 그래뉼의 주소 연결과 캐시, 장치의 직접 메모리 접근(DMA)을 정리한 뒤 위임하고 렐름 주소 변환에 사용한다.",
         boundary:
-          "GPT state만으로 stale SMMU mapping·firmware bug·availability가 자동 해결되지 않습니다.",
+          "GPT의 상태만으로는 SMMU에 남은 주소 연결과 펌웨어 오류, 가용성 문제를 모두 해결할 수 없다.",
       },
       {
         id: "cca-realm-measurement-token",
         sectionId: "measurement-attestation",
         intuition:
-          "Realm 신분증과 platform 신분증을 challenge와 Realm public key로 한 요청에 묶습니다.",
+          "요청마다 정한 확인값과 렐름 공개키로 두 토큰을 한 요청에 묶는다.",
         workedExample:
-          "Realm token의 RAK와 platform token challenge binding을 확인하고 measurement·TCB policy를 각각 평가합니다.",
+          "렐름 증명 키(RAK)와 플랫폼 토큰의 확인값이 이어지는지 살핀 뒤 측정값과 TCB에 대한 정책을 각각 적용한다.",
         boundary:
-          "Token signature는 application correctness·device path·secret authorization을 대신하지 않습니다.",
+          "토큰의 서명과 별개로 응용 프로그램의 정확성, 장치 경로, 비밀을 내줄 권한을 확인한다.",
       },
       {
         id: "cca-release-gate",
         sectionId: "release-gate",
         intuition:
-          "Undelegated page·stale DMA·replayed token에서 key가 나오지 않는지 확인합니다.",
+          "위임 전인 페이지와 남아 있는 DMA 연결, 예전 요청의 토큰이 있을 때 키 지급을 거부하는지 검사한다.",
         workedExample:
-          "Granule state mismatch·challenge mismatch·RMM drift를 넣고 release 0과 state receipt를 비교합니다.",
-        boundary: "성능·boot 성공만으로 Realm isolation을 채택하지 않습니다.",
+          "그래뉼 상태와 요청 확인값, RMM 버전이 어긋난 경우 키 지급은 0회인지, 상태 기록은 서로 맞는지 비교한다.",
+        boundary: "성능이 좋고 부팅에 성공해도 렐름의 격리 조건은 따로 확인한다.",
       },
     ],
     conceptStages: [
       {
         label: "00 공통",
-        relation: "TEE TCB·memory·attestation 정본을 재사용합니다.",
+        relation: "TEE의 신뢰 범위와 메모리, 증명 원리를 확인한다.",
         concepts: [
           "tcb-property-closure",
           "tee-private-shared-memory-boundary",
@@ -135544,23 +135544,23 @@ export const ARTICLE_LEARNING: Readonly<
         ],
       },
       {
-        label: "01 Worlds",
-        relation: "Host·Realm·RMM·EL3를 나눕니다.",
+        label: "01 영역",
+        relation: "호스트와 렐름, RMM과 EL3의 책임을 나눈다.",
         concepts: ["cca-realm-rmm-boundary"],
       },
       {
-        label: "02 Granule",
-        relation: "GPT state transition을 추적합니다.",
+        label: "02 그래뉼",
+        relation: "GPT 기록이 바뀌는 과정을 따라간다.",
         concepts: ["cca-granule-state-transition"],
       },
       {
-        label: "03 Token",
-        relation: "Realm/platform evidence를 묶습니다.",
+        label: "03 토큰",
+        relation: "렐름과 플랫폼이 제시한 증거를 연결한다.",
         concepts: ["cca-realm-measurement-token"],
       },
       {
-        label: "04 Verify",
-        relation: "Adversarial gate를 통과합니다.",
+        label: "04 검증",
+        relation: "실패 조건에서의 동작을 확인해 배포를 결정한다.",
         concepts: ["cca-release-gate"],
       },
     ],
@@ -135568,26 +135568,26 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Normal·Secure·Realm·Root world와 host·RMM·EL3의 역할을 구분하세요.",
+          "일반과 보안, 렐름과 루트 영역은 어떻게 다르고 호스트와 RMM, EL3는 각각 무엇을 맡을까?",
         answerChecklist: [
-          "Normal host",
-          "Secure legacy services",
-          "Realm confidential guest",
-          "Root/EL3",
-          "RMM mediation",
+          "일반 영역에 호스트가 있다.",
+          "보안 영역에서는 기존 보안 서비스를 실행한다.",
+          "렐름에서 기밀 게스트를 실행한다.",
+          "루트 영역의 EL3 펌웨어가 메모리 할당을 관리한다.",
+          "RMM이 렐름의 상태 변화를 중재한다.",
         ],
         requiredConcepts: ["cca-realm-rmm-boundary"],
         sectionId: "architecture",
       },
       {
         level: "basic",
-        question: "RMI와 RSI가 어느 쪽의 어떤 요청 interface인지 구분하세요.",
+        question: "RMI와 RSI에서 각각 누가 어떤 서비스를 요청할까?",
         answerChecklist: [
-          "host to RMM management",
-          "Realm to service",
-          "typed boundary",
-          "no direct trust",
-          "versioned ABI",
+          "호스트가 RMI로 RMM에 관리를 요청한다.",
+          "렐름이 RSI로 서비스를 요청한다.",
+          "각 호출에 정한 인수와 결과의 종류를 구별한다.",
+          "호출했다는 사실만으로 상대를 신뢰하지 않는다.",
+          "버전별 호출 규약을 따른다.",
         ],
         requiredConcepts: ["cca-realm-rmm-boundary"],
         sectionId: "architecture",
@@ -135595,13 +135595,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Normal granule을 Realm에 delegate하기 전 mapping·cache·device precondition을 설명하세요.",
+          "일반 영역의 그래뉼을 렐름에 넘기기 전에 주소 연결과 캐시, 장치 접근은 어떻게 정리할까?",
         answerChecklist: [
-          "remove old mapping",
-          "cache/TLB",
-          "DMA/SMMU",
-          "GPT transition",
-          "GPC check",
+          "이전 주소 연결을 해제한다.",
+          "캐시와 주소 변환 캐시(TLB)를 정리한다.",
+          "장치의 직접 메모리 접근(DMA)과 SMMU 상태를 확인한다.",
+          "GPT의 영역 배정을 바꾼다.",
+          "GPC가 현재 상태를 확인한다.",
         ],
         requiredConcepts: ["cca-granule-state-transition"],
         sectionId: "memory-lifecycle",
@@ -135609,13 +135609,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Delegate→Realm create/map→REC run→undelegate lifecycle의 commit 순서를 쓰세요.",
+          "그래뉼 위임, 렐름 생성과 주소 연결, REC 실행, 위임 해제까지 어떤 순서로 상태를 확정할까?",
         answerChecklist: [
-          "delegate",
-          "RMI create/map",
-          "run/RSI",
-          "destroy/unmap",
-          "undelegate after cleanup",
+          "메모리 단위를 렐름에 위임한다.",
+          "RMI로 렐름을 만들고 주소를 연결한다.",
+          "REC로 실행하고 RSI로 서비스를 요청한다.",
+          "주소 연결을 해제하고 렐름을 정리한다.",
+          "정리를 마친 뒤 위임을 해제한다.",
         ],
         requiredConcepts: [
           "cca-granule-state-transition",
@@ -135626,13 +135626,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "D_i measurement 모형에서 type·address·order의 역할과 실제 RMM encoding 경계를 설명하세요.",
+          "D_i 모형에 측정 종류와 주소, 순서를 넣는 이유는 뭘까? 실제 RMM의 바이트 표현은 어디서 확인할까?",
         answerChecklist: [
-          "ordered digest",
-          "type/address",
-          "page hash",
-          "layout identity",
-          "spec encoding",
+          "직전 해시값으로 순서를 반영한다.",
+          "측정 종류와 주소를 넣는다.",
+          "페이지 내용의 해시값을 넣는다.",
+          "메모리 배치가 식별값에 반영된다.",
+          "실제 바이트 표현은 RMM 규격을 따른다.",
         ],
         requiredConcepts: ["cca-realm-measurement-token"],
         sectionId: "measurement-attestation",
@@ -135640,14 +135640,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Realm token과 platform token의 signer·claim·challenge/public-key binding을 구분하세요.",
+          "렐름 토큰과 플랫폼 토큰의 서명자와 증명 내용은 어떻게 다르고 확인값과 공개키는 두 토큰을 어떻게 연결할까?",
         answerChecklist: [
-          "RAK Realm token",
-          "IAK/platform token",
-          "Realm measurement",
-          "platform TCB",
-          "challenge binds RAK",
-          "both appraised",
+          "렐름 증명 키(RAK)로 렐름 토큰의 서명을 확인한다.",
+          "플랫폼 토큰은 플랫폼의 증명 키(IAK)로 확인한다.",
+          "렐름 토큰에서 측정값을 본다.",
+          "플랫폼 토큰에서 TCB 정보를 본다.",
+          "확인값과 RAK가 연결됐는지 확인한다.",
+          "두 토큰을 모두 검증한다.",
         ],
         requiredConcepts: ["cca-realm-measurement-token"],
         sectionId: "measurement-attestation",
@@ -135655,13 +135655,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Undelegated granule을 Realm page로 매핑하려는 trace를 fail closed하세요.",
+          "위임하지 않은 그래뉼을 렐름 페이지에 연결하는 요청은 어디서 거부하고 어떻게 기록할까?",
         answerChecklist: [
-          "GPT current state",
-          "delegate precondition",
-          "RMI failure",
-          "no Realm commit",
-          "typed receipt",
+          "현재 GPT 상태를 확인한다.",
+          "위임 전제 조건을 검사한다.",
+          "조건을 어기면 RMI 요청이 실패한다.",
+          "렐름에 변경을 반영하지 않는다.",
+          "오류 종류와 결과를 기록한다.",
         ],
         requiredConcepts: ["cca-granule-state-transition", "cca-release-gate"],
         sectionId: "release-gate",
@@ -135669,13 +135669,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Old SMMU/DMA mapping이 남은 page transition을 release gate에서 탐지하세요.",
+          "그래뉼 상태를 바꿀 때 SMMU나 DMA의 예전 연결이 남아 있는지 배포 시험에서 어떻게 확인할까?",
         answerChecklist: [
-          "device ownership",
-          "SMMU invalidation",
-          "negative DMA fixture",
-          "deny",
-          "reconcile before reuse",
+          "장치 소유권을 확인한다.",
+          "SMMU의 옛 주소 연결이 무효가 됐는지 본다.",
+          "이전 DMA 경로가 남은 조건에서 시험한다.",
+          "그 경로가 남아 있으면 위임을 거부한다.",
+          "재사용 전에 현재 상태와 기록을 대조한다.",
         ],
         requiredConcepts: ["cca-granule-state-transition", "cca-release-gate"],
         sectionId: "release-gate",
@@ -135683,14 +135683,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 token의 서명은 맞지만 challenge 또는 RAK binding이 다른 경우를 판정하세요.",
+          "두 토큰의 서명은 맞아도 확인값이나 RAK 연결이 다르면 키 지급을 어떻게 판단할까?",
         answerChecklist: [
-          "signature necessary",
-          "challenge mismatch",
-          "key binding mismatch",
-          "deny",
-          "reason",
-          "no key",
+          "각 토큰의 서명을 확인한다.",
+          "이번 요청과 확인값이 맞지 않는지 살핀다.",
+          "공개키 연결이 어긋났는지도 확인한다.",
+          "어느 하나라도 맞지 않으면 거부한다.",
+          "실패 사유를 남긴다.",
+          "키 지급은 0회다.",
         ],
         requiredConcepts: ["cca-realm-measurement-token"],
         sectionId: "release-gate",
@@ -135698,14 +135698,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "RMM·EL3 firmware·host·Realm image·appraisal policy update canary와 rollback을 설계하세요.",
+          "RMM과 EL3 펌웨어, 호스트, 렐름 이미지와 검증 정책을 바꿀 때 시험 배포와 복구를 어떻게 준비할까?",
         answerChecklist: [
-          "full version manifest",
-          "same granule/token fixtures",
-          "state/DMA/challenge/drift",
-          "false accept zero",
-          "p99",
-          "prior artifacts",
+          "모든 구성 요소의 버전을 명세에 남긴다.",
+          "두 구성에 같은 그래뉼과 토큰 시험 자료를 쓴다.",
+          "상태와 DMA, 확인값과 RMM 버전 불일치를 시험한다.",
+          "잘못 허용한 사례가 0건이어야 한다.",
+          "처리 시간의 99백분위수(p99)를 비교한다.",
+          "실패하면 이전에 검증한 구성으로 돌아간다.",
         ],
         requiredConcepts: ["cca-release-gate"],
         sectionId: "release-gate",
@@ -135715,21 +135715,21 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "Arm Realm Management Extension overview",
         href: "https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/introducing-arms-dynamic-trustzone-technology",
-        problem: "Dynamic world ownership",
-        contribution: "RME·GPT·GPC granule architecture",
-        assumptions: "Armv9-A/RME 설명과 실제 platform 고정",
-        evidenceScope: "World·granule·GPT access model",
-        notClaim: "RMM ABI·device isolation 완전 규격 아님",
+        problem: "메모리 소유권을 보안 영역 사이에서 바꿀 수 있어야 한다.",
+        contribution: "RME와 GPT, GPC로 그래뉼을 보호하는 구조를 설명한다.",
+        assumptions: "Armv9-A와 RME 설명에 대응하는 실제 플랫폼을 정해 두고 비교한다.",
+        evidenceScope: "영역과 그래뉼, GPT의 접근 제어 원리를 다룬다.",
+        notClaim: "이 설명은 RMM의 전체 호출 규약이나 장치 격리의 완전한 규격을 대신하지 않는다.",
         sectionId: "paper-arm-cca-rme",
       },
       {
         title: "Arm RMM Architecture",
         href: "https://developer.arm.com/-/cdn-downloads/permalink/Architectures/Armv9/DEN0137_1.0-rel0-rc1_rmm-arch_external.pdf",
-        problem: "Realm lifecycle·measurement·attestation interoperability",
-        contribution: "RMM·RMI/RSI·Realm/platform token architecture",
-        assumptions: "DEN0137 1.0-rel0-rc1와 대응 revisions 고정",
-        evidenceScope: "RMM lifecycle·measurement·token structure",
-        notClaim: "Firmware build·side-channel·application safety 인증 아님",
+        problem: "렐름의 생성과 실행, 측정과 증명 절차를 다른 구현에서도 같은 의미로 해석해야 한다.",
+        contribution: "RMM과 RMI 및 RSI, 렐름 토큰과 플랫폼 토큰의 구조를 설명한다.",
+        assumptions: "DEN0137 1.0-rel0-rc1과 이 규격에 맞는 관련 문서 버전을 고정한다.",
+        evidenceScope: "RMM의 렐름 관리 절차와 측정, 토큰 구조를 다룬다.",
+        notClaim: "특정 펌웨어 빌드와 부채널 방어, 응용 프로그램의 안전성까지 인증하지는 않는다.",
         sectionId: "paper-arm-rmm-architecture",
       },
     ],
@@ -140065,87 +140065,87 @@ export const ARTICLE_LEARNING: Readonly<
   "tee/keylime": {
     entryLevel: true,
     entryNote:
-      "급여 처리 노드 한 대가 부팅되고 file 하나가 바뀌는 사례에서 시작하며 TPM·PCR·IMA를 모른다고 가정합니다.",
+      "급여 처리 컴퓨터 한 대가 부팅한 뒤 파일 하나가 바뀌는 예로 시작한다. 신뢰 플랫폼 모듈(TPM), 측정값을 쌓는 레지스터(PCR), 파일 무결성을 측정하는 IMA를 처음 봐도 읽을 수 있다.",
     coreIdea:
-      "Keylime은 fresh quote·log replay·versioned reference policy·recipient binding을 모두 같은 attempt로 검증한 뒤에만 payload/key release를 허용합니다.",
+      "Keylime으로 이번 요청의 보고서와 측정 로그를 검증하고 버전별 기준 정책과 대조한다. 같은 요청에서 실제 수신자까지 확인해야 데이터나 키를 내준다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "keylime-agent-verifier-evidence-flow",
-        role: "구성요소와 evidence owner를 나눕니다.",
+        role: "각 구성 요소의 역할과 누가 어떤 증거를 내는지 구분한다.",
       },
       {
         id: "keylime-tpm-quote-freshness-binding",
-        role: "Quote nonce와 수신 channel을 결속합니다.",
+        role: "보고서에 든 일회용 값과 수신 채널을 같은 요청에 연결한다.",
       },
       {
         id: "keylime-ima-boot-policy-appraisal",
-        role: "Runtime IMA와 measured boot policy를 구분합니다.",
+        role: "부팅 정책과 실행 중 적용하는 IMA 정책을 구분한다.",
       },
       {
         id: "keylime-release-revocation-gate",
-        role: "실패와 key release 결과를 검증합니다.",
+        role: "검사에 실패했을 때 키 지급을 멈추는지 확인한다.",
       },
     ],
     conceptExplanations: [
       {
         id: "keylime-agent-verifier-evidence-flow",
         sectionId: "overview",
-        intuition: "신분증 발급 기록과 오늘의 출입 검사는 다른 서류입니다.",
+        intuition: "신분증을 발급했다는 기록과 오늘 출입을 허가한 기록은 다르다.",
         workedExample:
-          "Registrar가 AK를 등록하고 verifier가 nonce challenge 뒤 quote·logs를 평가하며 tenant가 release합니다.",
-        boundary: "Registrar 등록은 현재 host 상태의 안전 판정이 아닙니다.",
+          "등록자가 증명 키(AK)를 등록한다. 검증자는 일회용 값을 보내고 보고서와 로그를 검사한다. 서비스 이용자가 지급을 결정한다.",
+        boundary: "등록자가 정보를 등록해도 호스트의 현재 상태가 안전한지는 따로 확인한다.",
       },
       {
         id: "keylime-tpm-quote-freshness-binding",
         sectionId: "quote-policy",
-        intuition: "오늘 낸 질문에 오늘 그 노드가 답했는지 확인합니다.",
+        intuition: "지금 보낸 요청에 해당 컴퓨터가 답했는지 확인한다.",
         workedExample:
-          "Old quote signature가 맞아도 nonce가 다르면 N=0이고 release하지 않습니다.",
+          "예전 보고서의 서명이 맞아도 일회용 값이 다르면 N=0이므로 지급하지 않는다.",
         boundary:
-          "Quote signature 성공은 policy match나 실제 recipient identity를 대신하지 않습니다.",
+          "보고서 서명이 맞아도 정책에 부합하는지, 실제 수신자가 맞는지는 따로 확인한다.",
       },
       {
         id: "keylime-ima-boot-policy-appraisal",
         sectionId: "ima-measured-boot",
-        intuition: "장부 합계가 맞는지와 물품 목록이 허용됐는지를 따로 봅니다.",
+        intuition: "장부의 합계가 맞는지와 목록의 각 물품을 허용했는지 따로 확인한다.",
         workedExample:
-          "PCR replay가 맞아도 payroll binary hash가 allowlist 밖이면 P=0입니다.",
+          "로그로 계산한 PCR 값이 맞아도 급여 프로그램의 해시값이 허용 목록에 없으면 P=0이다.",
         boundary:
-          "IMA helper·빈 boot policy는 완전한 조직 reference state가 아닙니다.",
+          "IMA 도구의 초안과 빈 부팅 정책만으로 조직이 승인한 기준 상태를 완전히 나타낼 수 없다.",
       },
       {
         id: "keylime-release-revocation-gate",
         sectionId: "release-gate",
-        intuition: "모든 검사 결과와 수신자가 맞아야 금고를 엽니다.",
+        intuition: "모든 검사를 통과하고 수신자까지 맞아야 비밀을 내준다.",
         workedExample:
-          "Q=N=L=1, P=0, C=1이면 R=0이고 reason receipt만 남깁니다.",
+          "Q=N=L=1, P=0, C=1이면 R=0이다. 지급하지 않고 사유만 남긴다.",
         boundary:
-          "Verifier pass를 외부 effect exactly-once나 application correctness로 확대하지 않습니다.",
+          "검증을 통과해도 외부 처리가 정확히 한 번 이뤄졌는지, 응용 프로그램이 올바르게 작동했는지는 따로 확인한다.",
       },
     ],
     conceptStages: [
       {
-        label: "00 roles",
-        relation: "Evidence owner를 나눕니다.",
+        label: "00 역할",
+        relation: "누가 어떤 증거를 낼지 정한다.",
         concepts: [
           "rats-role-artifact-separation",
           "keylime-agent-verifier-evidence-flow",
         ],
       },
       {
-        label: "01 fresh quote",
-        relation: "Nonce와 recipient를 묶습니다.",
+        label: "01 최신성",
+        relation: "일회용 값과 수신자를 같은 요청에 연결한다.",
         concepts: ["keylime-tpm-quote-freshness-binding"],
       },
       {
-        label: "02 policy",
-        relation: "Log와 reference state를 비교합니다.",
+        label: "02 정책",
+        relation: "로그와 기준 상태를 비교한다.",
         concepts: ["keylime-ima-boot-policy-appraisal"],
       },
       {
-        label: "03 release",
-        relation: "실패와 반출을 검사합니다.",
+        label: "03 지급",
+        relation: "실패 조건에서의 지급 결과를 살핀다.",
         concepts: ["keylime-release-revocation-gate"],
       },
     ],
@@ -140153,34 +140153,40 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Agent·registrar·verifier·tenant의 책임과 artifact를 배치하세요.",
+          "에이전트와 등록자, 검증자, 서비스 이용자는 각각 어떤 자료를 주고받고 무엇을 결정할까?",
         answerChecklist: [
-          "agent evidence",
-          "registrar AK",
-          "verifier appraisal",
-          "tenant authorization",
-          "not one trust box",
+          "에이전트는 측정 증거를 보낸다.",
+          "등록자는 증명 키(AK)를 등록한다.",
+          "검증자는 증거를 정책과 대조한다.",
+          "서비스 이용자가 지급을 승인한다.",
+          "등록과 검증, 승인을 구분한다.",
         ],
         requiredConcepts: ["keylime-agent-verifier-evidence-flow"],
         sectionId: "overview",
       },
       {
         level: "basic",
-        question: "Q=N=L=P=C=1일 때와 P=0일 때 release R을 계산하세요.",
-        answerChecklist: ["AND", "R=1", "R=0", "policy mismatch", "no key"],
+        question: "Q=N=L=P=C=1인 경우와 P만 0인 경우 지급 여부 R은 각각 얼마일까?",
+        answerChecklist: [
+          "다섯 조건은 논리곱으로 연결한다.",
+          "모두 1이면 R=1이다.",
+          "P가 0이면 R=0이다.",
+          "정책 불일치를 기록한다.",
+          "이 경우 키를 내주지 않는다.",
+        ],
         requiredConcepts: ["keylime-release-revocation-gate"],
         sectionId: "ima-measured-boot",
       },
       {
         level: "basic",
         question:
-          "AK signature와 nonce freshness가 서로 대신할 수 없는 이유를 설명하세요.",
+          "AK 서명 검증과 일회용 값의 최신성 확인을 모두 거쳐야 하는 이유는 뭘까?",
         answerChecklist: [
-          "authentic signer",
-          "current challenge",
-          "old valid quote",
-          "replay",
-          "both required",
+          "서명으로 보고서의 출처를 확인한다.",
+          "일회용 값으로 이번 요청인지 확인한다.",
+          "지난 보고서도 서명은 유효할 수 있다.",
+          "예전 응답과 현재 응답을 구별한다.",
+          "서명과 일회용 값을 모두 확인한다.",
         ],
         requiredConcepts: ["keylime-tpm-quote-freshness-binding"],
         sectionId: "quote-policy",
@@ -140188,13 +140194,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "IMA runtime policy와 measured-boot policy가 보는 시점·log·reference를 비교하세요.",
+          "IMA 실행 정책과 측정 부팅 정책은 확인하는 시점과 로그, 기준값이 어떻게 다를까?",
         answerChecklist: [
-          "PCR10",
-          "file/key",
-          "boot events",
-          "firmware/image",
-          "separate policies",
+          "실행 중 IMA는 PCR 10과 측정 목록을 쓴다.",
+          "파일과 키가 허용 목록에 있는지 확인한다.",
+          "부팅할 때는 부팅 이벤트 로그를 살핀다.",
+          "펌웨어와 이미지가 기준과 맞는지 본다.",
+          "두 시점의 정책을 구분한다.",
         ],
         requiredConcepts: ["keylime-ima-boot-policy-appraisal"],
         sectionId: "ima-measured-boot",
@@ -140202,13 +140208,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "PCR replay 성공인데 unknown image인 node의 결과를 판정하세요.",
+          "로그로 계산한 PCR 값이 맞아도 허용 목록에 없는 이미지가 있다면 지급 여부를 어떻게 정할까?",
         answerChecklist: [
-          "self-consistent",
-          "not allowed",
-          "P=0",
-          "release zero",
-          "reason receipt",
+          "기록 자체는 일관된다.",
+          "이미지가 허용 목록에 없다.",
+          "따라서 P=0이다.",
+          "지급 횟수는 0회다.",
+          "거부 사유를 기록한다.",
         ],
         requiredConcepts: ["keylime-ima-boot-policy-appraisal"],
         sectionId: "ima-measured-boot",
@@ -140216,13 +140222,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Verifier pass 뒤 recipient key가 바뀐 경우 필요한 검사를 쓰세요.",
+          "검증을 통과한 뒤 수신자 키가 바뀌었다면 지급 전에 무엇을 다시 확인할까?",
         answerChecklist: [
-          "channel binding",
-          "agent identity",
-          "recipient key",
-          "same attempt",
-          "reverify",
+          "통신 채널과 검증 대상을 연결한다.",
+          "검증한 에이전트의 식별값을 확인한다.",
+          "실제 수신자의 키와 대조한다.",
+          "같은 요청에서 확인한 정보여야 한다.",
+          "수신자가 바뀌면 다시 검증한다.",
         ],
         requiredConcepts: ["keylime-tpm-quote-freshness-binding"],
         sectionId: "release-gate",
@@ -140230,14 +140236,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Old quote·IMA drift·unknown boot image·recipient substitution failure matrix를 설계하세요.",
+          "예전 보고서와 IMA 측정값 변경, 미승인 부팅 이미지와 수신자 변경을 각각 시험할 때 어떤 판정과 기록이 필요할까?",
         answerChecklist: [
-          "same baseline",
-          "one fault each",
-          "typed reason",
-          "release zero",
-          "receipt",
-          "control pass",
+          "같은 기준 상태로 시작한다.",
+          "한 번에 한 조건만 바꾼다.",
+          "실패 사유를 구분한다.",
+          "허가 없는 지급은 0건이어야 한다.",
+          "시도마다 결과를 기록한다.",
+          "정상 대조군은 통과해야 한다.",
         ],
         requiredConcepts: ["keylime-release-revocation-gate"],
         sectionId: "release-gate",
@@ -140245,14 +140251,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Accept-all boot policy가 안전한 반례가 아닌 이유와 signed policy rollout을 설명하세요.",
+          "모두 허용하는 부팅 정책만으로 안전을 확인할 수 없는 이유는 뭘까? 서명한 정책은 어떤 순서로 배포할까?",
         answerChecklist: [
-          "no expected state",
-          "self consistency only",
-          "signed revision",
-          "canary",
-          "revocation",
-          "rollback",
+          "모두 허용하면 기대한 상태를 판단할 기준이 없다.",
+          "로그가 일관되는지만 확인할 수 있다.",
+          "서명한 정책 버전을 준비한다.",
+          "일부 환경에 먼저 적용한다.",
+          "기존 승인의 철회를 관리한다.",
+          "실패하면 이전에 검증한 정책을 복구한다.",
         ],
         requiredConcepts: ["keylime-ima-boot-policy-appraisal"],
         sectionId: "release-gate",
@@ -140260,14 +140266,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Verifier pass 후 payload delivery crash의 idempotent reconcile을 설계하세요.",
+          "검증 뒤 데이터를 전달하다 멈췄을 때 같은 작업을 두 번 처리하지 않으려면 어떤 기록을 확인할까?",
         answerChecklist: [
-          "attempt ID",
-          "agent/channel",
-          "evidence digest",
-          "delivery receipt",
-          "unknown state",
-          "no blind resend",
+          "시도별 ID를 기록한다.",
+          "에이전트와 수신 채널을 확인한다.",
+          "증거의 해시값을 대조한다.",
+          "전달 완료 기록을 찾는다.",
+          "결과를 알 수 없으면 미확정으로 둔다.",
+          "확인 없이 재전송하지 않는다.",
         ],
         requiredConcepts: ["keylime-release-revocation-gate"],
         sectionId: "release-gate",
@@ -140275,15 +140281,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Keylime 후보의 pull/push·policy·agent update paired release gate를 작성하세요.",
+          "Keylime의 증거 요청과 전송 방식, 정책과 에이전트 업데이트를 비교할 때 배포와 복구 조건을 어떻게 정할까?",
         answerChecklist: [
-          "versions",
-          "same corpus",
-          "freshness",
-          "policy parity",
-          "false accept zero",
-          "latency/recovery",
-          "rollback",
+          "비교할 버전을 고정한다.",
+          "같은 증거 표본을 쓴다.",
+          "최신성 검사를 확인한다.",
+          "정책 판정 결과를 대조한다.",
+          "잘못 허용한 사례는 0건이어야 한다.",
+          "처리 시간과 복구 시간을 비교한다.",
+          "실패하면 이전 버전으로 되돌린다.",
         ],
         requiredConcepts: ["keylime-release-revocation-gate"],
         sectionId: "release-gate",
@@ -140293,59 +140299,59 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "Keylime architecture",
         href: "https://keylime.dev/blog/2024/02/07/remote-attestation-blog-part1.html",
-        problem: "원격 증명에서 구성요소별 책임과 신뢰 경계를 분리해야 합니다.",
+        problem: "원격 증명에 참여하는 각 주체의 책임과 신뢰할 범위를 구분해야 한다.",
         contribution:
-          "Agent·verifier·registrar·tenant의 공식 역할과 기본 흐름을 설명합니다.",
+          "에이전트와 검증자, 등록자와 서비스 이용자의 역할과 처리 순서를 설명한다.",
         assumptions:
-          "배포한 Keylime release와 pull/push mode·network topology를 고정합니다.",
+          "배포한 Keylime 버전과 증거를 요청하거나 먼저 보내는 방식, 네트워크 구성을 고정한다.",
         evidenceScope:
-          "Keylime 공식 component architecture와 stated attestation flow입니다.",
+          "Keylime 공식 문서에서 구성 요소와 증명 절차를 확인한다.",
         notClaim:
-          "문서가 특정 배포의 안전이나 payload 전달 exactly-once를 인증하지 않습니다.",
+          "이 문서가 개별 배포의 안전성이나 정확히 한 번의 데이터 전달을 인증하지는 않는다.",
         sectionId: "paper-keylime-architecture",
       },
       {
         title: "Keylime verifier API",
         href: "https://keylime.readthedocs.io/en/latest/rest_apis/2_5/verifier.html",
         problem:
-          "Verifier가 요청하고 받는 evidence field를 같은 API revision에서 재현해야 합니다.",
+          "검증자가 요청하고 받는 증거 필드를 같은 API 버전에서 재현해야 한다.",
         contribution:
-          "Nonce·quote·PCR·runtime/boot policy와 measurement list API를 정의합니다.",
+          "일회용 값과 보고서, PCR, 실행 정책과 부팅 정책, 측정 목록을 주고받는 API를 정의한다.",
         assumptions:
-          "Verifier API revision과 client·agent compatibility를 함께 고정합니다.",
+          "검증자 API 버전과 클라이언트 및 에이전트 사이의 호환 조건을 고정한다.",
         evidenceScope:
-          "해당 verifier request·response field와 documented status surface입니다.",
+          "검증자의 요청과 응답 필드, 문서에 정의된 상태를 다룬다.",
         notClaim:
-          "API schema가 policy 적절성이나 host의 업무 안전을 보장하지 않습니다.",
+          "API 형식만으로 정책이 적절한지, 호스트의 업무 처리가 안전한지 확인할 수 없다.",
         sectionId: "paper-keylime-verifier-api",
       },
       {
         title: "Keylime runtime IMA",
         href: "https://keylime.readthedocs.io/en/latest/user_guide/runtime_ima.html",
-        problem: "부팅 뒤 실행 파일과 key 상태를 지속적으로 평가해야 합니다.",
+        problem: "부팅한 뒤에도 실행 파일과 키의 상태를 계속 평가해야 한다.",
         contribution:
-          "PCR 10 quote·IMA measurement list와 runtime policy 연결을 설명합니다.",
+          "PCR 10을 담은 서명된 보고서, IMA 측정 목록과 실행 정책의 관계를 설명한다.",
         assumptions:
-          "Kernel IMA mode·keyring·measurement source·policy revision을 고정합니다.",
+          "커널의 IMA 모드와 키 모음, 측정값의 출처와 정책 버전을 고정한다.",
         evidenceScope:
-          "Keylime runtime IMA 측정과 policy 작성 공식 지침입니다.",
+          "Keylime에서 IMA로 실행 중에 측정하고 정책을 작성하는 공식 지침이다.",
         notClaim:
-          "Policy helper가 만든 allowlist의 완전성이나 허용 file의 의미를 보장하지 않습니다.",
+          "정책 도구만으로는 허용 목록이 완전한지, 포함된 파일이 어떤 일을 하는지 확인할 수 없다.",
         sectionId: "paper-keylime-runtime-ima",
       },
       {
         title: "Keylime measured boot",
         href: "https://keylime.readthedocs.io/en/latest/user_guide/use_measured_boot.html",
         problem:
-          "Boot log의 자기 일관성과 조직이 허용한 상태를 구분해야 합니다.",
+          "부팅 기록이 일관되는지와 조직이 그 상태를 허용했는지를 따로 살펴야 한다.",
         contribution:
-          "Measured-boot event log와 reference policy의 생성·사용 경계를 설명합니다.",
+          "부팅 측정 로그와 기준 정책을 어떻게 만들고 어디에 쓰는지 설명한다.",
         assumptions:
-          "Firmware 측정 범위·event parser·signed policy revision을 고정합니다.",
+          "펌웨어 측정 범위와 이벤트 해석기, 서명한 정책 버전을 고정한다.",
         evidenceScope:
-          "Keylime measured-boot appraisal의 공식 configuration surface입니다.",
+          "Keylime에서 측정 부팅 결과를 평가하는 설정을 설명한다.",
         notClaim:
-          "빈 accept-all policy나 replay 성공이 안전한 boot 상태를 뜻하지 않습니다.",
+          "모든 요청을 허용하는 빈 정책이나 일관된 로그만으로 부팅 상태가 안전하다고 판단할 수는 없다.",
         sectionId: "paper-keylime-measured-boot",
       },
     ],
@@ -141184,75 +141190,75 @@ export const ARTICLE_LEARNING: Readonly<
   "tee/op-tee": {
     entryLevel: true,
     entryNote:
-      "Payroll client가 Normal World에서 TA session 하나를 열어 급여 token을 계산하는 예에서 시작하며 TrustZone·TA·shared memory를 모른다고 가정합니다.",
+      "일반 영역의 급여 프로그램이 신뢰 응용 프로그램(TA)과 세션을 열어 급여 토큰을 계산하는 예로 시작한다. 트러스트존과 TA, 공유 메모리를 처음 접해도 따라갈 수 있다.",
     coreIdea:
-      "OP-TEE는 Secure World 도달 여부와 업무 권한을 분리하고 TA session·command·shared-memory·key/storage 조건을 모두 통과한 effect만 commit합니다.",
+      "OP-TEE는 보안 영역에 도착한 요청의 업무 권한을 따로 확인한다. TA 세션과 명령, 공유 메모리, 키와 저장소 조건을 모두 통과해야 결과를 확정한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "optee-ta-session-command-lifecycle",
-        role: "Client context부터 TA command와 close까지 identity·순서를 잇습니다.",
+        role: "클라이언트가 컨텍스트를 열고 TA에 명령을 보낸 뒤 세션을 닫기까지의 순서와 식별 정보를 살핀다.",
       },
       {
         id: "optee-shared-memory-validation",
-        role: "Shared parameter를 untrusted input으로 검증하는 경계를 설명합니다.",
+        role: "공유 메모리로 받은 인수를 어디서 외부 입력으로 보고 검사하는지 설명한다.",
       },
       {
         id: "optee-key-storage-release-gate",
-        role: "Key·storage effect와 failure/release 판단을 묶습니다.",
+        role: "키와 저장소에 결과를 반영할 조건을 정하고 실패 시험으로 배포 여부를 판단한다.",
       },
     ],
     conceptExplanations: [
       {
         id: "optee-ta-session-command-lifecycle",
         sectionId: "execution-boundary",
-        intuition: "보안 구역 출입증과 창구 업무 번호를 함께 확인합니다.",
+        intuition: "보안 구역 출입증과 업무를 맡을 창구 번호를 각각 확인하는 셈이다.",
         workedExample:
-          "Payroll app이 TA UUID로 session을 연 뒤 허용된 command ID와 operation ID를 보냅니다.",
+          "급여 앱은 TA의 UUID로 세션을 열고 허용한 명령 ID와 이번 작업의 ID를 보낸다.",
         boundary:
-          "SMC 성공은 TA 업무 authorization이나 storage commit 영수증이 아닙니다.",
+          "SMC 호출에 성공해도 TA가 업무를 허가했는지, 저장 결과를 확정했는지는 별도 기록으로 확인해야 한다.",
         counterexample:
-          "Stale session handle을 재사용하면 다른 command generation의 state를 건드립니다.",
+          "오래된 세션 핸들을 쓰면 다른 세대의 명령에 속한 상태를 잘못 다룰 수 있다.",
       },
       {
         id: "optee-shared-memory-validation",
         sectionId: "identity-key",
         intuition:
-          "창구 밖에서 받은 봉투는 안전한 방 안에서도 길이와 용도를 다시 확인합니다.",
+          "창구 밖에서 받은 봉투는 보안 구역 안에서도 길이와 용도를 확인한다.",
         workedExample:
-          "Output-only buffer를 input으로 표시하면 M=0으로 command effect 전에 거부합니다.",
+          "출력 전용 버퍼가 입력으로 표시되면 M=0이다. 명령의 결과를 반영하기 전에 거부한다.",
         boundary:
-          "Shared memory 등록은 bytes의 schema·length·direction·alias 안전을 보장하지 않습니다.",
+          "공유 메모리를 등록한 뒤에도 입력의 형식과 길이, 방향, 참조 영역의 겹침을 검사한다.",
         counterexample:
-          "검증 뒤 같은 host buffer를 다시 읽으면 TOCTOU로 내용이 바뀔 수 있습니다.",
+          "검사한 뒤 같은 호스트 버퍼를 다시 읽으면 내용이 달라져 있을 수 있다. 검사 시점과 사용 시점이 어긋나는 문제(TOCTOU)다.",
       },
       {
         id: "optee-key-storage-release-gate",
         sectionId: "release-gate",
         intuition:
-          "올바른 사용자·업무·서류·금고 권한이 모두 맞아야 장부를 갱신합니다.",
+          "올바른 사용자와 업무, 서류, 금고 사용 권한까지 모두 확인한 뒤 장부를 갱신한다.",
         workedExample:
-          "S=1,C=1,M=0,K=1이면 A=0이고 secure object를 쓰지 않습니다.",
+          "S=1, C=1, M=0, K=1이면 A=0이므로 보안 저장소에 객체를 쓰지 않는다.",
         boundary:
-          "REE FS confidentiality/integrity와 rollback freshness는 backend별로 다릅니다.",
+          "REE 파일 시스템을 비롯한 저장 방식마다 기밀성과 무결성, 과거 상태로 돌아갔는지 확인하는 범위가 다르다.",
         counterexample:
-          "Write 성공 응답 전에 정전된 결과를 blind retry하면 operation이 두 번 적용될 수 있습니다.",
+          "쓰기 성공 응답 전에 전원이 꺼졌을 때 확인 없이 재시도하면 같은 작업을 두 번 반영할 수 있다.",
       },
     ],
     conceptStages: [
       {
-        label: "00 context",
-        relation: "TA UUID와 client identity로 session을 엽니다.",
+        label: "00 연결",
+        relation: "TA의 UUID와 클라이언트 식별값으로 세션을 연다.",
         concepts: ["optee-ta-session-command-lifecycle"],
       },
       {
-        label: "01 validate",
-        relation: "Command와 shared parameter를 bounded copy로 검증합니다.",
+        label: "01 검증",
+        relation: "정한 범위만 복사해 명령과 공유 인수를 검사한다.",
         concepts: ["optee-shared-memory-validation"],
       },
       {
-        label: "02 commit",
-        relation: "Key purpose와 storage outcome을 확인합니다.",
+        label: "02 확정",
+        relation: "키의 용도와 저장 결과를 확인한다.",
         concepts: ["optee-key-storage-release-gate"],
       },
     ],
@@ -141260,13 +141266,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Normal World client→driver/monitor→OP-TEE Core→user TA의 책임을 payroll 요청으로 추적하세요.",
+          "급여 요청이 일반 영역의 클라이언트에서 드라이버와 모니터, OP-TEE 코어를 거쳐 사용자 TA에 도착할 때 각각 누가 무엇을 맡을까?",
         answerChecklist: [
-          "untrusted client",
-          "world transition",
-          "core mediation",
-          "least-privilege TA",
-          "separate owners",
+          "클라이언트가 보낸 명령과 값을 검증한다.",
+          "드라이버와 모니터가 영역을 전환한다.",
+          "코어가 세션과 메모리 접근을 중재한다.",
+          "사용자 TA는 최소한의 권한으로 급여 토큰을 계산한다.",
+          "전달과 권한 판단을 맡은 주체를 구분한다.",
         ],
         requiredConcepts: ["optee-ta-session-command-lifecycle"],
         sectionId: "overview",
@@ -141274,13 +141280,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "InitializeContext·OpenSession·InvokeCommand·CloseSession의 순서와 각 identity를 설명하세요.",
+          "InitializeContext, OpenSession, InvokeCommand, CloseSession을 어떤 순서로 호출하고 각 단계에서 어떤 식별 정보를 확인할까?",
         answerChecklist: [
-          "context",
-          "TA UUID",
-          "session handle",
-          "command ID",
-          "close/finalize",
+          "컨텍스트를 초기화한다.",
+          "UUID로 TA를 지정한다.",
+          "열린 세션을 핸들로 식별한다.",
+          "명령 ID를 지정해 호출한다.",
+          "세션을 닫고 컨텍스트를 정리한다.",
         ],
         requiredConcepts: ["optee-ta-session-command-lifecycle"],
         sectionId: "execution-boundary",
@@ -141288,39 +141294,39 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Shared parameter에서 type·direction·offset·length·alias를 따로 검사하는 이유를 쓰세요.",
+          "공유 인수의 종류와 방향, 시작 위치, 길이, 참조 영역의 겹침을 각각 확인하는 이유는 뭘까?",
         answerChecklist: [
-          "untrusted bytes",
-          "bounds",
-          "input/output",
-          "copy",
-          "TOCTOU/alias",
+          "공유 메모리의 바이트열은 외부 입력이다.",
+          "시작 위치와 길이가 범위 안인지 확인한다.",
+          "입력과 출력 방향을 구분한다.",
+          "허용한 범위만 복사한다.",
+          "참조 영역의 겹침과 검사 뒤 내용이 달라질 가능성을 확인한다.",
         ],
         requiredConcepts: ["optee-shared-memory-validation"],
         sectionId: "identity-key",
       },
       {
         level: "basic",
-        question: "A=S∧C∧M∧K에서 S=C=K=1,M=0의 결과와 effect 수를 계산하세요.",
+        question: "A=S∧C∧M∧K에서 S=C=K=1이고 M=0이라면 A는 얼마이고 결과를 몇 번 반영할까?",
         answerChecklist: [
-          "A=0",
-          "memory invalid",
-          "no crypto",
-          "no storage commit",
-          "typed error",
+          "A=0이다.",
+          "메모리 검사에 실패했다.",
+          "암호 연산을 반영하지 않는다.",
+          "저장 결과를 확정한 횟수는 0회다.",
+          "실패 종류를 구별해 알린다.",
         ],
         requiredConcepts: ["optee-key-storage-release-gate"],
         sectionId: "identity-key",
       },
       {
         level: "basic",
-        question: "User TA와 pseudo TA의 privilege·TCB 차이를 설명하세요.",
+        question: "사용자 TA와 의사 TA는 권한과 신뢰 컴퓨팅 기반(TCB)의 범위에서 어떻게 다를까?",
         answerChecklist: [
-          "user TA lower privilege",
-          "pseudo TA core privilege",
-          "minimum capability",
-          "TCB change",
-          "release diff",
+          "사용자 TA는 더 낮은 권한으로 실행한다.",
+          "의사 TA는 코어 권한으로 동작한다.",
+          "필요한 권한만 부여한다.",
+          "코어에 넣을 때 늘어나는 신뢰 범위를 검토한다.",
+          "배포 전 권한 차이를 비교한다.",
         ],
         requiredConcepts: ["optee-key-storage-release-gate"],
         sectionId: "overview",
@@ -141328,13 +141334,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "REE FS와 RPMB secure storage에서 confidentiality·integrity·atomicity·freshness를 분리하세요.",
+          "REE FS와 RPMB에서는 기밀성, 무결성, 갱신의 원자성, 최신성을 어떻게 나눠 확인할까?",
         answerChecklist: [
-          "backend",
-          "encryption/integrity",
-          "atomic update",
-          "rollback property",
-          "version pin",
+          "저장 방식을 구분한다.",
+          "암호화와 무결성 확인 범위를 살핀다.",
+          "이전 객체와 새 객체가 섞이지 않는지 본다.",
+          "과거 상태로의 복귀를 막을 조건을 따로 확인한다.",
+          "구현과 문서 버전을 고정한다.",
         ],
         requiredConcepts: ["optee-key-storage-release-gate"],
         sectionId: "identity-key",
@@ -141342,14 +141348,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Validation 뒤 shared buffer가 바뀌는 TOCTOU 반례와 bounded copy fix를 설계하세요.",
+          "공유 버퍼의 값이 검사한 시점과 사용하는 시점에 달라질 수 있는 문제(TOCTOU)를 막으려면 복사 범위와 검증 순서를 어떻게 정할까?",
         answerChecklist: [
-          "first check",
-          "host mutation",
-          "second read",
-          "private copy",
-          "generation",
-          "negative fixture",
+          "처음 검사한 값의 범위를 확인한다.",
+          "호스트와 공유한 원본은 내용이 바뀔 수 있다.",
+          "원본을 다시 읽은 값이 처음과 같다고 가정하지 않는다.",
+          "한도를 둔 내부 복사본을 검사하고 같은 복사본을 쓴다.",
+          "작업 세대를 대조한다.",
+          "검사한 값과 사용하는 값이 어긋나는 경우를 시험한다.",
         ],
         requiredConcepts: ["optee-shared-memory-validation"],
         sectionId: "identity-key",
@@ -141357,14 +141363,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Secure-storage write 중 power loss의 old/new atomic oracle와 replay receipt를 설계하세요.",
+          "보안 저장소에 쓰다 전원이 꺼졌을 때 이전 객체와 새 객체의 상태를 어떻게 판정하고 중복 처리를 막을 기록은 무엇일까?",
         answerChecklist: [
-          "crash cuts",
-          "old or new",
-          "never torn",
-          "operation ID",
-          "reconcile",
-          "rollback boundary",
+          "쓰기 단계별로 중단을 가정한다.",
+          "기존 객체와 새 객체 중 하나만 보여야 한다.",
+          "둘이 섞여 있으면 실패다.",
+          "작업 ID를 기록한다.",
+          "재시작할 때 결과를 대조해 중복 반영을 막는다.",
+          "과거 상태로의 복귀 방지 범위도 확인한다.",
         ],
         requiredConcepts: ["optee-key-storage-release-gate"],
         sectionId: "release-gate",
@@ -141372,14 +141378,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Stale session·wrong command·malformed buffer·wrong key purpose의 fail-closed matrix를 작성하세요.",
+          "만료된 세션과 잘못된 명령, 형식에 맞지 않는 버퍼, 용도가 다른 키를 어디서 거부하고 무엇을 기록할까?",
         answerChecklist: [
-          "fault owner",
-          "reason code",
-          "effect zero",
-          "valid control",
-          "no silent fallback",
-          "audit receipt",
+          "각 오류를 어느 단계에서 발견할지 정한다.",
+          "사유 코드를 나눈다.",
+          "허가하지 않은 결과 반영은 0건이다.",
+          "정상 요청을 대조군으로 둔다.",
+          "확인할 수 없을 때 조용히 허용하지 않는다.",
+          "판정과 처리 기록을 남긴다.",
         ],
         requiredConcepts: [
           "optee-ta-session-command-lifecycle",
@@ -141391,14 +141397,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Pinned OP-TEE release 후보의 paired release gate와 rollback artifact를 작성하세요.",
+          "OP-TEE 후보 버전과 기존 버전을 같은 조건에서 비교하려면 배포 기준과 복구 자료를 어떻게 정할까?",
         answerChecklist: [
-          "same TA/input/platform",
-          "four faults",
-          "state parity",
-          "unauthorized effect zero",
-          "p50/p99",
-          "runtime/policy/storage rollback",
+          "같은 TA와 입력, 플랫폼에서 비교한다.",
+          "네 가지 실패 조건을 시험한다.",
+          "내부 상태와 처리 기록을 비교한다.",
+          "허가되지 않은 처리는 0건이다.",
+          "처리 시간의 중앙값(p50)과 99백분위수(p99)를 비교한다.",
+          "실패하면 실행 환경과 정책, 저장소를 이전 상태로 되돌린다.",
         ],
         requiredConcepts: ["optee-key-storage-release-gate"],
         sectionId: "release-gate",
@@ -141408,32 +141414,32 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "OP-TEE Core architecture",
         href: "https://optee.readthedocs.io/en/latest/architecture/core.html",
-        problem: "World transition·thread·shared-memory lifecycle",
-        contribution: "SMC/FF-A entry와 core runtime 구조",
-        assumptions: "OP-TEE release·platform·transport 고정",
-        evidenceScope: "Core와 shared-memory runtime",
-        notClaim: "TA 업무 authorization·모든 firmware 안전 아님",
+        problem: "영역 전환과 스레드, 공유 메모리의 처리 순서를 살핀다.",
+        contribution: "SMC와 FF-A를 통한 진입과 코어의 실행 구조를 설명한다.",
+        assumptions: "OP-TEE 버전과 플랫폼, 전송 방식을 고정한다.",
+        evidenceScope: "코어와 공유 메모리의 실행 과정을 다룬다.",
+        notClaim: "TA의 업무 권한과 모든 펌웨어의 안전성까지 보증하지는 않는다.",
         sectionId: "paper-optee-core",
       },
       {
         title: "OP-TEE GlobalPlatform API",
         href: "https://optee.readthedocs.io/en/4.0.0/architecture/globalplatform_api.html",
         problem:
-          "Client와 TA 사이에서 context·session·command의 호출 순서와 handle 수명을 일관되게 정의해야 합니다.",
-        contribution: "Context·session·command interface",
-        assumptions: "문서 지원 API revision 고정",
-        evidenceScope: "Client/TA API semantics",
-        notClaim: "Parameter 의미·application correctness 자동 보장 아님",
+          "클라이언트와 TA 사이의 컨텍스트와 세션, 명령을 호출하는 순서와 핸들의 수명을 일관되게 정해야 한다.",
+        contribution: "컨텍스트와 세션, 명령을 다루는 인터페이스를 설명한다.",
+        assumptions: "문서에 명시한 지원 API의 버전을 고정한다.",
+        evidenceScope: "클라이언트와 TA가 API를 쓰는 방식을 다룬다.",
+        notClaim: "인수의 의미와 응용 프로그램의 동작이 올바른지는 별도로 확인한다.",
         sectionId: "paper-optee-globalplatform",
       },
       {
         title: "OP-TEE Secure Storage",
         href: "https://optee.readthedocs.io/en/3.13.0/architecture/secure_storage.html",
-        problem: "Untrusted backend 위의 secret object",
-        contribution: "REE FS·RPMB storage model과 atomic update",
-        assumptions: "Backend·key derivation·rollback property 고정",
-        evidenceScope: "Secure-storage architecture",
-        notClaim: "REE FS freshness·업무 key policy 자동 보장 아님",
+        problem: "신뢰 범위 밖의 저장 장치에 비밀 객체를 보관한다.",
+        contribution: "REE FS와 RPMB의 저장 방식과 변경을 한꺼번에 반영하는 원칙을 설명한다.",
+        assumptions: "저장 방식과 키 파생 절차, 과거 상태로의 복귀 방지 범위를 고정한다.",
+        evidenceScope: "OP-TEE 3.13.0 문서에서 REE 파일 시스템과 RPMB에 객체를 저장하고 갱신하는 절차를 비교한다.",
+        notClaim: "REE FS만으로 최신성과 업무용 키 정책이 보장되지는 않는다.",
         sectionId: "paper-optee-storage",
       },
     ],
@@ -141441,26 +141447,26 @@ export const ARTICLE_LEARNING: Readonly<
   "tee/oasis": {
     entryLevel: true,
     entryNote:
-      "Payroll transaction이 consensus에서 순서를 얻고 Sapphire ParaTime에서 실행되는 예로 시작하며 committee·state root·key manager를 모른다고 가정합니다.",
+      "합의 계층에서 순서를 정한 급여 거래 한 건을 사파이어(Sapphire)에서 실행하는 예로 시작한다. 계산 위원회와 상태 루트, 키 관리자를 처음 봐도 따라갈 수 있다.",
     coreIdea:
-      "Oasis는 consensus ordering, runtime compute, storage receipt와 key-manager authorization을 분리하고 같은 round의 state·message commitment가 맞을 때만 confidential state를 채택합니다.",
+      "Oasis는 거래 순서 결정과 실행, 저장 확인, 키 지급 승인을 구분한다. 같은 라운드의 상태와 메시지가 모두 일치하는지 확인한 뒤에야 기밀 상태를 채택한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "oasis-consensus-runtime-separation",
-        role: "Consensus·ParaTime·storage·key manager의 owner를 분리합니다.",
+        role: "합의 계층과 ParaTime, 저장 노드와 키 관리자가 각각 맡는 일을 구별한다.",
       },
       {
         id: "oasis-runtime-roothash-commitment",
-        role: "Round의 input/output root와 message를 한 commitment로 읽습니다.",
+        role: "한 라운드의 입력과 출력 루트, 메시지를 하나의 결과 요약값으로 묶는다.",
       },
       {
         id: "oasis-key-manager-epoch-policy",
-        role: "Attested runtime identity와 epoch key policy를 연결합니다.",
+        role: "증명에서 확인한 실행 환경과 에포크별 키 정책을 연결한다.",
       },
       {
         id: "oasis-confidential-runtime-release-gate",
-        role: "Mismatch·receipt·stale identity failure를 release gate로 묶습니다.",
+        role: "결과 불일치와 저장 확인서 누락, 오래된 식별 정보가 있을 때의 처리를 배포 전에 시험한다.",
       },
     ],
     conceptExplanations: [
@@ -141468,70 +141474,70 @@ export const ARTICLE_LEARNING: Readonly<
         id: "oasis-consensus-runtime-separation",
         sectionId: "overview",
         intuition:
-          "주문 순서를 정하는 장부와 주문을 계산하는 작업장, 결과를 보관하는 창고를 나눕니다.",
+          "주문 순서를 적은 장부와 주문을 처리하는 작업장, 결과를 보관하는 창고를 구분한다.",
         workedExample:
-          "Consensus가 payroll input order를 정하고 ParaTime이 output root와 messages를 계산합니다.",
+          "합의 계층은 급여 거래의 순서를 정하고 ParaTime은 출력 루트와 메시지를 계산한다.",
         boundary:
-          "Ordering receipt는 confidential execution이나 storage availability receipt가 아닙니다.",
+          "거래 순서를 확정한 기록만으로는 기밀 실행을 마쳤는지, 저장한 자료를 다시 읽을 수 있는지 알 수 없다.",
         counterexample:
-          "Consensus commit만 보고 key를 내주면 wrong runtime이 plaintext를 받을 수 있습니다.",
+          "합의 기록만 보고 키를 지급하면 승인하지 않은 실행 환경에 평문이 드러날 수 있다.",
       },
       {
         id: "oasis-runtime-roothash-commitment",
         sectionId: "identity-key",
         intuition:
-          "새 장부 root뿐 아니라 어떤 장부와 어떤 외부 지시에서 나왔는지를 함께 봉인합니다.",
+          "새 상태와 함께 출발한 상태와 외부로 보낼 지시까지 하나로 묶어 기록한다.",
         workedExample:
-          "Rout은 같지만 emitted M이 다르면 C가 달라져 executor 결과를 같다고 보지 않습니다.",
+          "출력 루트 Rout이 같아도 메시지 M이 다르면 C가 달라져 두 결과를 같은 것으로 받아들이지 않는다.",
         boundary:
-          "본문 hash는 교육용 단순화이며 실제 encoding·signature·threshold는 protocol을 따릅니다.",
+          "본문의 해시 계산은 설명용 모형이다. 실제 바이트 표현과 서명, 승인 정족수는 프로토콜을 따른다.",
         counterexample:
-          "Output root만 비교하면 consensus message 차이를 놓칩니다.",
+          "출력 루트만 비교하면 합의 계층에 보낼 메시지의 차이를 놓친다.",
       },
       {
         id: "oasis-key-manager-epoch-policy",
         sectionId: "identity-key",
         intuition:
-          "금고 열쇠는 방 이름만 아니라 현재 근무조와 승인된 기계 신분을 확인한 뒤 줍니다.",
+          "금고 열쇠를 줄 때 방 이름과 현재 근무조, 승인된 기계인지까지 확인하는 셈이다.",
         workedExample:
-          "같은 runtime ID라도 old epoch 또는 stale enclave identity에는 state key를 주지 않습니다.",
+          "실행 환경 ID가 같아도 에포크가 지났거나 인클레이브의 식별값이 오래됐으면 상태를 여는 키를 주지 않는다.",
         boundary:
-          "Key release는 application-level user authorization을 대신하지 않습니다.",
+          "상태 키를 지급한 뒤에도 응용 프로그램의 사용자 권한은 따로 확인해야 한다.",
         counterexample:
-          "Quote signature만 확인하고 policy status를 생략하면 revoked runtime이 key를 받습니다.",
+          "보고서 서명만 확인하면 승인이 철회된 실행 환경을 놓칠 수 있어 정책 상태도 대조한다.",
       },
       {
         id: "oasis-confidential-runtime-release-gate",
         sectionId: "release-gate",
         intuition:
-          "정상 한 번보다 서로 다른 작업장 결과와 missing 창고 영수증을 재생합니다.",
+          "실행자들의 결과가 다르거나 저장 확인서가 빠졌을 때도 시험한다.",
         workedExample:
-          "Executor mismatch나 storage receipt missing이면 root commit과 key release를 보류합니다.",
+          "실행 결과가 맞지 않거나 저장 확인서가 없으면 루트 확정과 추가 키 지급을 보류한다.",
         boundary:
-          "Root equality는 HTTP 같은 external effect exactly-once를 보장하지 않습니다.",
+          "루트가 일치해도 HTTP 요청 같은 외부 처리가 정확히 한 번 이뤄졌다고 단정할 수 없다.",
         counterexample:
-          "Retry된 round의 stale key request를 current epoch으로 묵시 변환하면 scope가 섞입니다.",
+          "라운드를 다시 실행할 때 예전 키 요청을 현재 에포크로 자동 변경하면 두 세대의 사용 범위가 섞인다.",
       },
     ],
     conceptStages: [
       {
-        label: "00 order",
-        relation: "Consensus가 runtime batch와 registry input을 정합니다.",
+        label: "00 순서",
+        relation: "합의 계층이 실행할 거래 묶음과 등록 정보를 정한다.",
         concepts: ["oasis-consensus-runtime-separation"],
       },
       {
-        label: "01 execute",
-        relation: "ParaTime이 state와 message commitment를 계산합니다.",
+        label: "01 실행",
+        relation: "ParaTime이 상태와 메시지를 함께 요약한다.",
         concepts: ["oasis-runtime-roothash-commitment"],
       },
       {
-        label: "02 authorize",
-        relation: "Attested identity와 epoch policy로 key를 제공합니다.",
+        label: "02 승인",
+        relation: "증명으로 확인한 실행 환경과 에포크 정책을 기준으로 키를 준다.",
         concepts: ["oasis-key-manager-epoch-policy"],
       },
       {
-        label: "03 release",
-        relation: "Mismatch와 storage/key faults를 paired 검사합니다.",
+        label: "03 배포",
+        relation: "결과 불일치와 저장 또는 키 오류를 같은 조건에서 비교한다.",
         concepts: ["oasis-confidential-runtime-release-gate"],
       },
     ],
@@ -141539,13 +141545,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Consensus·ParaTime·storage·key manager가 payroll transaction에서 각각 소유하는 사실을 쓰세요.",
+          "급여 거래 한 건에서 합의 계층과 ParaTime, 저장 노드와 키 관리자는 각각 어떤 사실을 기록할까?",
         answerChecklist: [
-          "order/registry",
-          "compute transition",
-          "root data/receipt",
-          "key policy",
-          "separate receipts",
+          "합의 계층은 거래 순서와 등록 정보를 관리한다.",
+          "ParaTime은 상태를 바꾸는 계산을 한다.",
+          "저장 노드는 루트에 해당하는 데이터를 보관하고 확인서를 발급한다.",
+          "키 관리자는 키 지급 정책을 적용한다.",
+          "각 기록을 구별한다.",
         ],
         requiredConcepts: ["oasis-consensus-runtime-separation"],
         sectionId: "overview",
@@ -141553,13 +141559,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Order→Execute→Commit→Release 흐름에서 각 단계의 input/output을 추적하세요.",
+          "순서 결정과 실행, 결과 확정, 별도의 키 지급 판정은 각각 어떤 입력을 받고 어떤 결과를 남길까?",
         answerChecklist: [
-          "round/input root",
-          "runtime result",
-          "executor/storage receipt",
-          "attested identity",
-          "key outcome",
+          "라운드와 입력 루트를 정한다.",
+          "실행 환경이 출력과 메시지를 계산한다.",
+          "실행자의 제출값과 저장 확인서를 검증한다.",
+          "키 지급에는 증명한 실행 환경을 확인한다.",
+          "키 지급 결과는 별도 기록이다. 상태를 열 키는 실행할 때 필요하다.",
         ],
         requiredConcepts: ["oasis-consensus-runtime-separation"],
         sectionId: "execution-boundary",
@@ -141567,13 +141573,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "C=H(r∥Rin∥Rout∥H(M))에서 Rout만 같고 M이 다를 때 결론을 설명하세요.",
+          "C=H(r∥Rin∥Rout∥H(M))에서 Rout은 같고 M은 다르면 두 실행자의 결과를 어떻게 판정할까?",
         answerChecklist: [
-          "different M",
-          "different digest",
-          "different C",
-          "not same result",
-          "discrepancy",
+          "메시지 M이 다르다.",
+          "메시지의 해시값이 달라진다.",
+          "결과 요약값 C도 달라진다.",
+          "같은 결과로 승인하지 않는다.",
+          "불일치 처리 절차로 넘긴다.",
         ],
         requiredConcepts: ["oasis-runtime-roothash-commitment"],
         sectionId: "identity-key",
@@ -141581,13 +141587,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Storage receipt가 root hash와 별도로 필요한 이유를 설명하세요.",
+          "루트 해시가 일치해도 저장 확인서를 별도로 받아야 하는 이유는 뭘까?",
         answerChecklist: [
-          "commitment not bytes",
-          "retrievability",
-          "storage owner",
-          "missing receipt",
-          "commit hold",
+          "루트는 요약값이므로 원본 데이터를 대신할 수 없다.",
+          "데이터를 다시 읽을 수 있는지 확인한다.",
+          "저장 노드가 확인서를 낸다.",
+          "확인서 누락은 별도로 기록한다.",
+          "확인 전에는 결과 확정을 보류한다.",
         ],
         requiredConcepts: ["oasis-runtime-roothash-commitment"],
         sectionId: "execution-boundary",
@@ -141595,13 +141601,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Runtime identity·epoch·policy status가 key release에서 각각 하는 일을 구분하세요.",
+          "상태 키를 내줄 때 실행 환경 식별값과 에포크, 정책 상태는 각각 무엇을 확인하는 데 쓰일까?",
         answerChecklist: [
-          "which code",
-          "which generation",
-          "allow/revoke",
-          "channel binding",
-          "no app auth",
+          "식별값으로 실행할 코드를 확인한다.",
+          "에포크로 키 세대를 구별한다.",
+          "정책의 허용과 철회 상태를 확인한다.",
+          "실제 수신 채널과 확인한 대상을 연결한다.",
+          "응용 프로그램의 사용자 권한은 따로 확인한다.",
         ],
         requiredConcepts: ["oasis-key-manager-epoch-policy"],
         sectionId: "identity-key",
@@ -141609,13 +141615,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Executor mismatch와 storage receipt missing의 owner·oracle을 구분하세요.",
+          "실행 결과 불일치와 저장 확인서 누락은 누가 어떤 기준으로 판정할까?",
         answerChecklist: [
-          "compute discrepancy",
-          "availability evidence",
-          "no commit",
-          "backup/retry",
-          "reason receipt",
+          "계산 위원회는 실행 결과 불일치를 확인한다.",
+          "저장 노드의 확인서로 가용성을 따진다.",
+          "확인이 끝날 때까지 결과를 확정하지 않는다.",
+          "결과 불일치에는 예비 실행자를 부르고 저장 확인은 다시 요청한다.",
+          "사유와 처리 기록을 남긴다.",
         ],
         requiredConcepts: ["oasis-confidential-runtime-release-gate"],
         sectionId: "release-gate",
@@ -141623,14 +141629,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "같은 output root지만 다른 emitted messages인 반례를 만들고 commitment를 고치세요.",
+          "같은 출력 루트에서 메시지만 달라지는 예를 들어 보자. 두 결과를 구별하려면 어떤 값을 함께 묶어야 할까?",
         answerChecklist: [
-          "same state",
-          "different message",
-          "external consensus effect",
-          "bind H(M)",
-          "canonical encoding",
-          "negative fixture",
+          "같은 출력 루트로 시작한다.",
+          "각 실행자가 서로 다른 메시지를 낸 상황을 가정한다.",
+          "합의 계층에서 실행할 내용이 다를 수 있다.",
+          "요약값에 H(M)을 넣는다.",
+          "정한 표현 방식으로 값을 묶는다.",
+          "두 결과가 다르게 판정되는지 시험한다.",
         ],
         requiredConcepts: ["oasis-runtime-roothash-commitment"],
         sectionId: "identity-key",
@@ -141638,14 +141644,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Epoch 전환 중 stale key request와 retry를 안전하게 처리하는 state machine을 설계하세요.",
+          "에포크가 바뀔 때 예전 키 요청과 재시도를 처리하려면 상태와 전환 조건을 어떻게 정할까?",
         answerChecklist: [
-          "round/epoch identity",
-          "old denied",
-          "explicit migration",
-          "policy revision",
-          "receipt",
-          "no silent remap",
+          "라운드와 에포크를 확인한다.",
+          "예전 키 요청은 거부한다.",
+          "세대를 옮길 때는 명시적으로 처리한다.",
+          "적용한 정책 버전을 대조한다.",
+          "지급 여부를 기록한다.",
+          "지난 요청을 새 에포크로 조용히 바꾸지 않는다.",
         ],
         requiredConcepts: ["oasis-key-manager-epoch-policy"],
         sectionId: "release-gate",
@@ -141653,14 +141659,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Executor mismatch·storage missing·wrong enclave·epoch retry의 fail-closed matrix를 작성하세요.",
+          "실행 결과 불일치와 저장 확인서 누락, 잘못된 인클레이브와 에포크 전환 중 재시도에서 각각 무엇을 거부하고 기록할까?",
         answerChecklist: [
-          "fault layer",
-          "owner",
-          "reason",
-          "root/key effect zero",
-          "valid control",
-          "recovery path",
+          "어느 단계에서 실패했는지 구분한다.",
+          "각 단계의 처리 주체를 확인한다.",
+          "사유를 기록한다.",
+          "실패한 요청으로 루트를 확정하거나 키를 새로 지급한 건수가 0인지 확인한다.",
+          "정상 사례와 비교한다.",
+          "실패 유형별로 복구 경로를 정한다.",
         ],
         requiredConcepts: ["oasis-confidential-runtime-release-gate"],
         sectionId: "release-gate",
@@ -141668,14 +141674,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Pinned Oasis 후보를 base와 비교할 confidential-runtime release gate를 설계하세요.",
+          "버전을 고정한 Oasis 후보와 기존 기밀 실행 환경을 비교하려면 배포 조건을 어떻게 정할까?",
         answerChecklist: [
-          "same runtime/input/policy",
-          "state/message parity",
-          "key unauthorized zero",
-          "fault matrix",
-          "p50/p99",
-          "binary/policy/key rollback",
+          "같은 실행 환경과 입력, 정책으로 비교한다.",
+          "상태와 메시지가 모두 맞는지 확인한다.",
+          "허가 없는 키 지급은 0건이어야 한다.",
+          "실패 조건을 하나씩 시험한다.",
+          "처리 시간의 중앙값(p50)과 99백분위수(p99)를 비교한다.",
+          "실패하면 이전 실행 파일과 정책, 키 구성으로 되돌린다.",
         ],
         requiredConcepts: ["oasis-confidential-runtime-release-gate"],
         sectionId: "release-gate",
@@ -141685,32 +141691,32 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "Oasis Runtime Layer",
         href: "https://docs.oasis.io/core/runtime/",
-        problem: "Consensus와 runtime compute/storage 분리",
+        problem: "합의 계층의 역할과 실행 환경에서의 계산 및 저장을 구별한다.",
         contribution:
           "Replicated computation·discrepancy·storage receipt·messages",
-        assumptions: "Protocol/runtime revision과 committee parameter 고정",
-        evidenceScope: "Consensus–runtime boundary",
-        notClaim: "모든 ParaTime confidential·external exactly-once 아님",
+        assumptions: "프로토콜과 실행 환경 버전, 위원회 설정을 고정한다.",
+        evidenceScope: "합의 계층과 실행 환경이 맡는 일을 구분한다.",
+        notClaim: "모든 ParaTime이 기밀 실행을 지원하거나 외부 처리를 정확히 한 번 보장하지는 않는다.",
         sectionId: "paper-oasis-runtime",
       },
       {
         title: "Oasis Root Hash service",
         href: "https://docs.oasis.io/core/consensus/services/roothash/",
-        problem: "Executor commitment의 consensus 검증",
-        contribution: "ExecutorCommit과 runtime root/message state",
-        assumptions: "Current service API·network parameters 고정",
-        evidenceScope: "Roothash commitment processing",
-        notClaim: "Runtime logic·TEE·storage 전체 안전 아님",
+        problem: "합의 계층에서 실행자가 제출한 결과를 검증한다.",
+        contribution: "ExecutorCommit 거래와 실행 환경의 루트 및 메시지 상태를 다룬다.",
+        assumptions: "인용한 서비스 API와 네트워크 설정을 고정한다.",
+        evidenceScope: "루트 해시 서비스가 제출된 결과 요약값을 처리하는 과정을 다룬다.",
+        notClaim: "실행 로직과 TEE, 저장소의 안전성 전체를 보증하지는 않는다.",
         sectionId: "paper-oasis-roothash",
       },
       {
         title: "Oasis Key Manager",
         href: "https://docs.oasis.io/core/consensus/services/keymanager/",
-        problem: "Confidential runtime key recipient 정책",
-        contribution: "Runtime policy·status·identity access control",
-        assumptions: "Key-manager·policy·epoch revision 고정",
-        evidenceScope: "Key-manager coordination과 policy",
-        notClaim: "Single-enclave compromise·application auth 해결 아님",
+        problem: "기밀 실행용 키를 어디에 지급할지 정책으로 정한다.",
+        contribution: "실행 환경의 정책과 상태, 식별값에 따른 접근 제어를 설명한다.",
+        assumptions: "키 관리자와 정책 버전, 에포크를 고정한다.",
+        evidenceScope: "키 관리자 사이의 협력과 정책을 다룬다.",
+        notClaim: "한 인클레이브의 손상 위험과 응용 프로그램 권한 문제는 별도로 관리한다.",
         sectionId: "paper-oasis-keymanager",
       },
     ],
@@ -141718,26 +141724,26 @@ export const ARTICLE_LEARNING: Readonly<
   "tee/phala": {
     entryLevel: true,
     entryNote:
-      "Payroll Phat Contract 요청이 chain registry에서 worker를 찾아 pRuntime에서 실행되는 예로 시작하며 gatekeeper·key hierarchy를 모른다고 가정합니다.",
+      "급여용 Phat Contract 요청을 받으면 체인 등록부에서 작업자를 찾고 pRuntime에서 실행한다. 게이트키퍼와 키 계층은 처음 접한다고 가정한다.",
     coreIdea:
-      "Phala는 chain에 등록된 attested worker, gatekeeper의 scoped key, contract invocation과 off-chain effect receipt를 연결하되 각 증거를 같은 것으로 취급하지 않습니다.",
+      "2024년 Phala에서 증명을 거쳐 체인에 등록한 작업자가 게이트키퍼에게 범위가 정해진 키를 받고 계약을 실행한다. 이때 남는 기록과 체인 밖의 처리 확인서는 서로 다른 사실을 증명한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "phala-worker-registration-attestation",
-        role: "Worker identity·measurement·registry를 결속합니다.",
+        role: "작업자의 신원과 측정값을 체인 등록부의 정보와 연결한다.",
       },
       {
         id: "phala-gatekeeper-key-distribution",
-        role: "Epoch·worker·contract·purpose별 key scope를 설명합니다.",
+        role: "에포크와 작업자, 계약, 용도에 따라 키를 쓰는 범위가 어떻게 달라지는지 설명한다.",
       },
       {
         id: "phala-phat-contract-offchain-effect",
-        role: "Contract state와 HTTP 등 외부 effect를 분리합니다.",
+        role: "계약의 상태 변경과 HTTP 호출처럼 외부에 영향을 주는 처리를 구분한다.",
       },
       {
         id: "phala-worker-release-gate",
-        role: "Replay·stale worker·wrong target·timeout을 release gate로 묶습니다.",
+        role: "배포 전에 요청 번호 재사용, 오래된 작업자 등록 정보, 대상 오류와 응답 시간 초과를 시험한다.",
       },
     ],
     conceptExplanations: [
@@ -141745,70 +141751,70 @@ export const ARTICLE_LEARNING: Readonly<
         id: "phala-worker-registration-attestation",
         sectionId: "overview",
         intuition:
-          "일하는 기계의 명찰과 검사 성적표를 장부의 worker 항목에 함께 적습니다.",
+          "작업용 기계의 명찰과 검사 성적표를 장부의 같은 칸에 붙인다.",
         workedExample:
-          "Payroll worker의 identity key·endpoint·quote measurement를 확인해 registry에 등록합니다.",
+          "급여를 계산할 작업자의 신원 확인용 키와 접속 주소, 증명 보고서의 측정값을 확인해 등록부에 올린다.",
         boundary:
-          "등록은 특정 contract invocation 성공이나 계속 건강한 TCB를 보장하지 않습니다.",
+          "등록만으로 특정 계약의 호출이 성공하거나 신뢰 컴퓨팅 기반(TCB)이 계속 요건을 충족한다고 볼 수는 없다.",
         counterexample:
-          "Old quote를 새 endpoint에 붙이면 recipient substitution이 생깁니다.",
+          "이전 증명 보고서와 새 접속 주소가 같은 작업자를 가리키는지 확인하지 않으면 요청이 다른 곳으로 갈 수 있다.",
       },
       {
         id: "phala-gatekeeper-key-distribution",
         sectionId: "identity-key",
         intuition:
-          "같은 작업자라도 고객·업무·날짜가 다르면 다른 열쇠를 받습니다.",
+          "같은 작업자라도 고객과 업무, 날짜에 따라 다른 열쇠를 받는다.",
         workedExample:
-          "KDF context의 worker나 contract가 달라지면 payroll state key가 같지 않습니다.",
+          "키 파생 함수(KDF)에 넣는 작업자나 계약이 바뀌면 급여 상태를 저장하는 키도 달라진다.",
         boundary:
-          "실제 key hierarchy·algorithm·rotation은 pinned Phala release를 따릅니다.",
+          "실제 키 계층과 알고리즘, 교체 절차는 지정한 Phala 버전을 따른다.",
         counterexample:
-          "Contract ID를 빼면 한 worker의 다른 contract가 key를 공유합니다.",
+          "계약 식별값이 없으면 같은 작업자가 실행하는 다른 계약과 키가 겹칠 수 있다.",
       },
       {
         id: "phala-phat-contract-offchain-effect",
         sectionId: "execution-boundary",
         intuition:
-          "장부 계산 완료와 외부 업체에 보낸 HTTP 요청을 서로 다른 영수증으로 남깁니다.",
+          "장부 계산을 마친 기록과 외부 업체에 HTTP 요청을 보낸 기록은 별도로 남긴다.",
         workedExample:
-          "HTTP timeout 뒤 state root는 commit됐지만 remote 결과는 unknown으로 남겨 reconcile합니다.",
+          "상태 루트를 확정했어도 HTTP 응답이 제한 시간 안에 오지 않으면 외부 결과를 미확인으로 두고 기록을 대조한다.",
         boundary:
-          "TEE execution과 chain registry는 remote server의 exactly-once를 보장하지 않습니다.",
+          "TEE에서 실행하고 체인에 작업자를 등록해도 외부 서버가 반드시 한 번만 처리한다고 보장할 수는 없다.",
         counterexample:
-          "Timeout을 실패로 보고 blind retry하면 급여 요청이 중복 전송됩니다.",
+          "응답이 늦을 때 실패로 단정해 다시 보내면 급여 요청을 중복 전송할 수 있다.",
       },
       {
         id: "phala-worker-release-gate",
         sectionId: "release-gate",
         intuition:
-          "정상 worker 한 번보다 replay와 target 바꿔치기를 시험합니다.",
+          "정상 작업자에게 요청할 때와 같은 요청이 다시 오거나 대상이 다른 경우를 함께 시험한다.",
         workedExample:
-          "Reused nonce·stale worker·wrong contract이면 key/state/effect commit 0입니다.",
+          "이미 쓴 일회용 번호, 오래된 작업자 등록 정보, 잘못된 계약이 들어오면 키 지급과 상태 확정, 외부 처리가 모두 0건이어야 한다.",
         boundary:
-          "Release gate는 governance나 모든 SGX side channel을 인증하지 않습니다.",
+          "배포 시험으로 운영 의사 결정의 타당성이나 SGX의 모든 부채널에 대한 안전성까지 인증할 수는 없다.",
         counterexample:
-          "Unknown worker를 default allow하면 registry가 authorization point가 아니게 됩니다.",
+          "모르는 작업자를 기본으로 허용하면 등록부에서 권한을 확인하는 절차가 무의미해진다.",
       },
     ],
     conceptStages: [
       {
-        label: "00 register",
-        relation: "Attested worker identity를 chain registry에 결속합니다.",
+        label: "00 등록",
+        relation: "증명으로 확인한 작업자의 신원을 체인 등록부와 연결한다.",
         concepts: ["phala-worker-registration-attestation"],
       },
       {
-        label: "01 distribute",
-        relation: "Gatekeeper가 scoped key를 제공합니다.",
+        label: "01 키 분배",
+        relation: "게이트키퍼가 범위를 정해 키를 지급한다.",
         concepts: ["phala-gatekeeper-key-distribution"],
       },
       {
-        label: "02 execute",
-        relation: "Contract state와 external effect receipt를 분리합니다.",
+        label: "02 계약 실행",
+        relation: "계약 상태와 외부 처리 기록을 나눈다.",
         concepts: ["phala-phat-contract-offchain-effect"],
       },
       {
-        label: "03 release",
-        relation: "Replay·stale identity·timeout을 paired 검사합니다.",
+        label: "03 배포 시험",
+        relation: "정상 요청과 비교하며 요청 재사용과 오래된 신원 정보, 시간 초과를 시험한다.",
         concepts: ["phala-worker-release-gate"],
       },
     ],
@@ -141816,13 +141822,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Chain·worker·gatekeeper·Phat Contract의 payroll 요청 책임을 구분하세요.",
+          "급여 요청 한 건에서 체인과 작업자, 게이트키퍼, Phat Contract는 각각 무슨 일을 맡을까?",
         answerChecklist: [
-          "registry/messages",
-          "TEE execution",
-          "key authority",
-          "contract state/effect",
-          "separate owners",
+          "체인은 등록부와 메시지를 관리한다.",
+          "작업자가 TEE에서 실행한다.",
+          "게이트키퍼가 키 지급을 맡는다.",
+          "계약은 상태 변경과 외부 처리를 구분한다.",
+          "각 역할의 책임자가 다르다.",
         ],
         requiredConcepts: ["phala-worker-registration-attestation"],
         sectionId: "overview",
@@ -141830,13 +141836,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Worker 등록에서 quote·measurement·TCB·identity key·endpoint가 하는 일을 설명하세요.",
+          "작업자를 등록할 때 증명 보고서와 측정값, TCB, 신원 확인용 키와 접속 주소로 각각 무엇을 확인할까?",
         answerChecklist: [
-          "fresh evidence",
-          "expected code",
-          "minimum TCB",
-          "recipient key",
-          "routing endpoint",
+          "증명 보고서가 최신인지 확인한다.",
+          "측정값을 예상한 코드와 대조한다.",
+          "TCB가 최소 요건을 갖췄는지 확인한다.",
+          "신원 확인용 키로 수신자를 식별한다.",
+          "접속 주소로 요청을 보낼 곳을 찾는다.",
         ],
         requiredConcepts: ["phala-worker-registration-attestation"],
         sectionId: "execution-boundary",
@@ -141844,13 +141850,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "K=KDF(Se,worker∥contract∥purpose)에서 contract만 달라질 때 결론을 쓰세요.",
+          "K=KDF(Se,worker∥contract∥purpose)에서 계약만 바꾸면 어떤 결과가 나와야 할까?",
         answerChecklist: [
-          "different context",
-          "different K",
-          "domain separation",
-          "no cross-contract key",
-          "canonical bytes",
+          "계약이 바뀌면 조건 c가 달라진다.",
+          "파생한 키 K도 달라진다.",
+          "계약별로 키를 쓸 범위를 나눈다.",
+          "다른 계약과 키를 공유하지 않는다.",
+          "입력은 정해진 방식으로 바이트열로 바꾼다.",
         ],
         requiredConcepts: ["phala-gatekeeper-key-distribution"],
         sectionId: "identity-key",
@@ -141858,13 +141864,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "from·to·nonce·ciphertext가 invocation에서 각각 막는 혼동을 설명하세요.",
+          "계약을 호출할 때 발신자(from)와 수신자(to), 일회용 번호(nonce)와 암호문은 어떤 혼동을 막을까?",
         answerChecklist: [
-          "sender",
-          "target",
-          "replay",
-          "confidential input",
-          "signature/auth",
+          "from으로 발신자를 구분한다.",
+          "to로 대상 계약을 구분한다.",
+          "일회용 번호로 요청 재사용을 막는다.",
+          "암호문으로 입력 내용을 감춘다.",
+          "서명으로 발신자를 확인한다.",
         ],
         requiredConcepts: [
           "phala-worker-registration-attestation",
@@ -141875,13 +141881,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Contract state commit과 HTTP effect receipt를 분리하는 이유를 설명하세요.",
+          "계약 상태를 확정한 기록과 HTTP 요청을 외부에서 처리한 기록을 왜 따로 남겨야 할까?",
         answerChecklist: [
-          "different owner",
-          "timeout unknown",
-          "attempt ID",
-          "reconcile",
-          "no blind retry",
+          "계약 상태와 외부 처리를 맡는 주체가 다르다.",
+          "응답이 늦으면 외부 결과는 미확인으로 둔다.",
+          "시도 ID를 기록한다.",
+          "외부 처리 기록과 대조한다.",
+          "확인 없이 다시 보내지 않는다.",
         ],
         requiredConcepts: ["phala-phat-contract-offchain-effect"],
         sectionId: "execution-boundary",
@@ -141889,13 +141895,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Replayed nonce·stale worker·wrong target의 기대 effect 수를 쓰세요.",
+          "이미 쓴 일회용 번호, 오래된 작업자 정보, 잘못된 대상을 각각 받았을 때 허용할 처리 건수는 얼마일까?",
         answerChecklist: [
-          "reject before effect",
-          "key zero",
-          "state zero",
-          "external zero",
-          "reason code",
+          "실행 전에 거부한다.",
+          "키를 내준 건수는 0건이다.",
+          "상태 확정은 0건이다.",
+          "외부 처리는 0건이다.",
+          "거부한 이유를 코드로 남긴다.",
         ],
         requiredConcepts: ["phala-worker-release-gate"],
         sectionId: "release-gate",
@@ -141903,14 +141909,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Old quote를 새 endpoint에 붙이는 recipient-substitution 반례와 channel binding을 설계하세요.",
+          "지난 증명 보고서와 새 접속 주소가 같은 수신자의 것인지 통신 연결과 등록부를 이용해 어떻게 검사할까?",
         answerChecklist: [
-          "old evidence",
-          "new endpoint",
-          "identity key",
-          "fresh challenge",
-          "registry binding",
-          "negative fixture",
+          "지난 증명 자료를 준비한다.",
+          "접속 주소가 달라진 시험 조건을 둔다.",
+          "신원 확인용 키가 맞는지 검사한다.",
+          "검증자가 새로 보낸 값에 대한 응답을 확인한다.",
+          "등록부의 작업자 정보와 대조한다.",
+          "수신자가 다른 시험 요청을 거부하는지 확인한다.",
         ],
         requiredConcepts: ["phala-worker-registration-attestation"],
         sectionId: "release-gate",
@@ -141918,14 +141924,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Worker·contract·purpose·epoch 중 한 field씩 바꾼 key-separation test를 설계하세요.",
+          "작업자와 계약, 용도, 에포크를 한 번에 하나씩 바꾸는 시험에서 키를 제대로 구분했는지 어떻게 확인할까?",
         answerChecklist: [
-          "canonical context",
-          "one-field mutation",
-          "different key/deny",
-          "collision check",
-          "rotation",
-          "valid control",
+          "조건을 정해진 형식으로 표현한다.",
+          "한 번에 한 항목만 바꾼다.",
+          "다른 키가 나오거나 지급을 거부해야 한다.",
+          "입력 조건을 서로 구별할 수 있는지 확인한다.",
+          "키를 교체한 뒤의 결과도 확인한다.",
+          "정상 입력을 대조군으로 둔다.",
         ],
         requiredConcepts: ["phala-gatekeeper-key-distribution"],
         sectionId: "identity-key",
@@ -141933,14 +141939,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "HTTP timeout-after-send에서 crash/restart 뒤 중복을 막는 receipt state machine을 작성하세요.",
+          "HTTP 요청을 전송한 뒤 응답이 늦어지고 작업자까지 재시작했다. 어떤 순서로 기록을 확인해야 중복 처리를 막을까?",
         answerChecklist: [
-          "intent",
-          "attempt ID",
-          "unknown",
-          "remote reconcile",
-          "commit once",
-          "bounded retry/compensation",
+          "처리할 내용을 먼저 기록한다.",
+          "시도 ID를 붙인다.",
+          "응답이 없으면 미확인으로 둔다.",
+          "외부 서비스의 기록과 대조한다.",
+          "한 번만 확정한다.",
+          "재시도 횟수를 제한하거나 보상 처리를 한다.",
         ],
         requiredConcepts: ["phala-phat-contract-offchain-effect"],
         sectionId: "release-gate",
@@ -141948,14 +141954,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Pinned Phala 후보의 worker·key·effect release gate와 rollback을 설계하세요.",
+          "특정 버전의 Phala를 후보로 정했다. 작업자와 키, 외부 처리를 어떻게 시험하고 문제가 생기면 어디까지 되돌려야 할까?",
         answerChecklist: [
-          "same chain/runtime/input",
-          "fault matrix",
-          "state/key/effect parity",
-          "unauthorized zero",
-          "latency/recovery",
-          "runtime/policy/key rollback",
+          "체인과 실행 환경, 입력을 같게 맞춘다.",
+          "실패 조건별로 표를 만든다.",
+          "상태와 키, 외부 처리 결과가 같은지 비교한다.",
+          "허가 없는 처리는 0건이어야 한다.",
+          "처리 지연과 복구 시간을 잰다.",
+          "실행 환경과 정책, 키를 이전 버전으로 되돌릴 수 있어야 한다.",
         ],
         requiredConcepts: ["phala-worker-release-gate"],
         sectionId: "release-gate",
@@ -141965,22 +141971,22 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "Phala Blockchain Entities",
         href: "https://docs.phala.network/tech-specs/blockchain/blockchain-entities",
-        problem: "Client·worker·gatekeeper·message identity 구분",
-        contribution: "Entity roles와 from/to/nonce payload",
-        assumptions: "Technical-spec·runtime·chain revision 고정",
-        evidenceScope: "Entity·message·worker registry",
-        notClaim: "Worker code·verifier·rotation correctness 자동 인증 아님",
+        problem: "클라이언트와 작업자, 게이트키퍼를 구별하고 메시지에서 누가 누구에게 보냈는지 확인해야 한다.",
+        contribution: "각 주체의 역할과 메시지에 담기는 발신자와 수신자, 일회용 번호를 설명한다.",
+        assumptions: "기술 명세와 실행 환경, 체인의 버전을 고정한다.",
+        evidenceScope: "주체와 메시지, 작업자 등록부를 다룬다.",
+        notClaim: "작업자 코드와 검증기, 키 교체가 올바르게 동작하는지까지 자동으로 인증하지는 않는다.",
         sectionId: "paper-phala-entities",
       },
       {
         title: "Phala Secret Key Hierarchy",
         href: "https://docs.phala.network/tech-specs/blockchain/secret-key-hierarchy",
-        problem: "Worker·contract identity/channel/state key 분리",
-        contribution: "Worker/gatekeeper key와 communication hierarchy",
-        assumptions: "Algorithm·epoch·rotation·pRuntime release 고정",
+        problem: "작업자와 계약의 신원 확인용 키, 통신용 키와 상태 저장용 키를 구분해야 한다.",
+        contribution: "작업자와 게이트키퍼의 키 계층과 통신 방식을 설명한다.",
+        assumptions: "알고리즘과 에포크, 키 교체 절차와 pRuntime 버전을 고정한다.",
         evidenceScope:
-          "Phala worker와 gatekeeper 사이의 identity·communication·contract key hierarchy와 scope입니다.",
-        notClaim: "TEE compromise·governance·application auth 해결 아님",
+          "Phala 작업자와 게이트키퍼 사이에서 신원 확인과 통신, 계약에 쓰는 키의 계층과 사용 범위를 다룬다.",
+        notClaim: "TEE 손상과 운영 의사 결정, 응용 프로그램의 권한 확인 문제까지 해결하지는 않는다.",
         sectionId: "paper-phala-key-hierarchy",
       },
     ],

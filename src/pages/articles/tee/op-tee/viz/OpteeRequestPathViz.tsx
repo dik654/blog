@@ -22,98 +22,98 @@ interface PathScene {
 }
 
 const NORMAL: readonly { id: NodeId; tag: string }[] = [
-  { id: "client", tag: "Client app" },
-  { id: "driver", tag: "Linux driver" },
+  { id: "client", tag: "클라이언트 앱" },
+  { id: "driver", tag: "리눅스 드라이버" },
 ];
 const SECURE: readonly { id: NodeId; tag: string }[] = [
-  { id: "core", tag: "OP-TEE Core" },
-  { id: "ta", tag: "User TA" },
-  { id: "storage", tag: "Secure storage" },
+  { id: "core", tag: "OP-TEE 코어" },
+  { id: "ta", tag: "사용자 TA" },
+  { id: "storage", tag: "보안 저장소" },
 ];
 
 const BIT_NAMES = [
-  ["S", "session"],
-  ["C", "command"],
-  ["M", "memory"],
-  ["K", "key"],
+  ["S", "세션"],
+  ["C", "명령"],
+  ["M", "메모리"],
+  ["K", "키"],
 ] as const;
 
 const SCENES: readonly PathScene[] = [
   {
     label: "OpenSession",
-    summary: "TA UUID 확인 → session 생성",
-    note: "Client가 TA UUID로 session을 엽니다. 요청은 driver와 SMC를 거쳐 Secure World에 들어오지만 이 통로는 전달만 할 뿐 TA 권한을 정하지 않습니다. TA UUID·login method·parameter type을 검증해 session identity를 만들면 S = 1입니다.",
+    summary: "TA의 UUID 확인 → 세션 생성",
+    note: "클라이언트는 TA의 UUID를 지정해 세션을 연다. 드라이버와 SMC는 요청을 보안 영역으로 전달한다. 업무를 허용할지는 따로 판단한다. TA의 UUID와 로그인 방식, 인수의 종류를 검증해 세션의 식별 정보를 만들면 S = 1이다.",
     lit: ["client", "driver", "smc", "core"],
     fail: [],
-    carries: "TA UUID · login method · parameter type",
+    carries: "TA UUID · 로그인 방식 · 인수 종류",
     bits: ["1", "-", "-", "-"],
-    effect: "아직 effect 없음",
+    effect: "결과 반영 전",
     effectTone: "wait",
   },
   {
     label: "InvokeCommand",
-    summary: "command ID + shared buffer 검증",
-    note: "같은 session으로 command ID와 shared buffer를 보냅니다. Shared buffer는 client가 Secure World와 함께 쓰도록 넘긴 메모리라 untrusted input이므로, OP-TEE Core가 TA를 부르기 전에 이 buffer를 복사하며 size·direction·offset·alias를 검증하고(copy/bounds 단계) 그 복사본만 TA에 넘깁니다. 허용된 command면 C, buffer 검증을 통과하면 M이 1입니다.",
+    summary: "명령 ID와 공유 버퍼 확인",
+    note: "같은 세션으로 명령 ID와 공유 버퍼를 보낸다. 클라이언트도 쓸 수 있는 메모리라 내용을 그대로 믿지 않는다. 이 예에서는 OP-TEE 코어가 TA를 부르기 전 버퍼를 복사하면서 크기와 방향, 시작 위치와 참조 영역의 겹침을 확인하고 복사본만 넘긴다. 허용한 명령이면 C가 1이고 버퍼 검사를 통과하면 M이 1이다.",
     lit: ["client", "driver", "smc", "core", "ta"],
     fail: [],
-    carries: "command ID · shared buffer(size · direction · offset · alias)",
+    carries: "명령 ID · 공유 버퍼(크기, 방향, 시작 위치, 참조 영역의 겹침)",
     bits: ["1", "1", "1", "-"],
-    effect: "아직 effect 없음",
+    effect: "결과 반영 전",
     effectTone: "wait",
   },
   {
-    label: "COMMIT",
+    label: "상태 확정",
     summary: "네 조건 모두 1 → 한 번 갱신",
-    note: "Crypto나 secure storage effect를 내기 전에 key handle·object usage·transaction outcome을 확인합니다. Key 조건 K까지 1이면 A = S ∧ C ∧ M ∧ K = 1이 되어 persistent state를 한 번 갱신합니다.",
+    note: "암호 연산이나 보안 저장소의 변경을 반영하기 전에 키 핸들과 객체의 용도, 트랜잭션 결과를 확인한다. 키 조건 K까지 1이면 A = S ∧ C ∧ M ∧ K = 1이다. 저장할 상태를 한 번 갱신한다.",
     lit: ["core", "ta", "storage"],
     fail: [],
-    carries: "key handle · object usage · transaction outcome",
+    carries: "키 핸들 · 객체 용도 · 트랜잭션 결과",
     bits: ["1", "1", "1", "1"],
-    effect: "A = 1 → persistent state 갱신",
+    effect: "A = 1 → 상태 갱신",
     effectTone: "ok",
   },
   {
-    label: "실패: buffer 방향 변조",
-    summary: "Secure World 진입 성공, A = 0",
-    note: "올바른 TA session이어도 output 전용 buffer를 input인 것처럼 속이면 TA를 부르기 전 OP-TEE Core의 copy/bounds 단계에서 M = 0이 되어 typed error로 끝나고 effect를 만들지 않습니다(03절 표). 요청이 SMC를 지나 Secure World에 들어왔어도 A = 1은 아닙니다. – 칸은 이 예가 정하지 않은 조건입니다.",
+    label: "버퍼 방향 오류",
+    summary: "보안 영역 진입 성공 · A = 0",
+    note: "세션은 올바르지만 출력 전용 버퍼가 입력으로 표시된 경우다. 이 예에서는 코어가 TA를 부르기 전 복사와 범위를 검사하면서 M = 0으로 판정한다. 03절의 표처럼 오류 종류를 알리고 결과는 반영하지 않는다. SMC로 보안 영역에 들어왔어도 A는 0이다. ‘–’는 이번 예에서 정하지 않은 값이다.",
     lit: ["client", "driver", "smc", "core"],
     fail: ["core"],
-    carries: "output 전용 buffer를 input으로 표시",
+    carries: "출력 전용 버퍼가 입력으로 표시됨",
     bits: ["1", "-", "0", "-"],
-    effect: "A = 0 → typed error, effect 없음",
+    effect: "A = 0 → 오류 종류만 알리고 중단",
     effectTone: "fail",
   },
   {
-    label: "실패: key purpose 불일치",
+    label: "키 용도 불일치",
     summary: "앞 세 조건 통과, K = 0",
-    note: "Session·command·memory가 모두 맞아도 key handle의 purpose가 요청과 다르면 K = 0이고, 네 조건이 AND로 묶여 있으므로 A도 0입니다. 앞 세 칸이 1인 것은 이 예를 위한 가정입니다(가정).",
+    note: "세션과 명령, 메모리 검사를 통과했다고 하자. 핸들이 가리키는 키의 용도가 다르면 K = 0이다. 네 조건이 모두 1이어야 하므로 A도 0이다.",
     lit: ["core", "ta"],
     fail: [],
-    carries: "다른 purpose의 key handle",
+    carries: "다른 용도의 키 핸들",
     bits: ["1", "1", "1", "0"],
-    effect: "A = 0 → crypto/storage effect 없음",
+    effect: "A = 0 → 암호 연산과 저장 결과 미반영",
     effectTone: "fail",
   },
   {
-    label: "실패: 쓰는 중 전원 차단",
-    summary: "old 또는 new, 반쪽은 없음",
-    note: "03절 표의 'Storage write 중 power loss' 행입니다. 네 조건을 통과해 쓰던 중 전원이 꺼져도 기대 결과(oracle)는 old 또는 new object 중 하나만 보이는 atomic outcome이며, 둘이 섞인 상태가 보이면 실패입니다.",
+    label: "저장 중 전원 차단",
+    summary: "이전 객체와 새 객체 중 하나만 유지",
+    note: "03절 표의 저장 중 전원 차단 사례다. 네 조건을 통과했어도 저장 도중 전원이 꺼질 수 있다. 다시 시작하면 이전 객체나 새 객체 가운데 하나만 온전히 보여야 한다. 두 객체의 내용이 섞여 보이면 실패다.",
     lit: ["ta", "storage"],
     fail: ["storage"],
-    carries: "persistent object 쓰기 도중 전원 차단",
+    carries: "객체 저장 도중 전원 차단",
     bits: ["1", "1", "1", "1"],
-    effect: "재시작 뒤 old 또는 new 하나만",
+    effect: "재시작 뒤 이전 객체 또는 새 객체만 보임",
     effectTone: "info",
   },
   {
-    label: "CLOSE",
+    label: "세션 종료",
     summary: "CloseSession → Finalize",
-    note: "Session을 닫으며 handle·shared mapping·TA state를 해제합니다. Timeout 뒤 같은 command가 다시 오면 operation ID로 이미 처리했는지 맞춰 봅니다(reconcile).",
+    note: "세션을 닫고 핸들과 공유 메모리 연결, TA 상태를 정리한다. 제한 시간이 지난 뒤 같은 명령이 오면 작업 ID를 대조해 이미 처리했는지 확인한다.",
     lit: ["client", "driver", "smc", "core", "ta"],
     fail: [],
-    carries: "handle · shared mapping · TA state 해제",
+    carries: "핸들과 공유 메모리 연결, TA 상태 정리",
     bits: ["-", "-", "-", "-"],
-    effect: "session 종료, 중복 command는 operation ID로 확인",
+    effect: "세션 종료 · 중복 명령은 작업 ID로 확인",
     effectTone: "info",
   },
 ];
@@ -138,10 +138,10 @@ function Node({ tag, lit, fail }: { tag: string; lit: boolean; fail: boolean }) 
 export default function OpteeRequestPathViz() {
   return (
     <SceneShell
-      eyebrow="Payroll 요청 한 건"
-      title="Secure World에 들어온 것과 실행을 허락받은 것은 다릅니다"
-      description="TA(Trusted Application)는 Secure World에서 도는 앱이고, SMC(Secure Monitor Call)는 Normal World가 Secure World로 넘어가는 호출입니다. 아래 S·C·M·K는 02절 식의 네 조건(session·command·memory·key)이며, 넷 다 1일 때만 effect 판정 A가 1입니다."
-      ariaLabel="OP-TEE에서 client 요청이 driver와 SMC를 지나 Core, TA, secure storage에 이르는 경로와 네 조건 판정"
+      eyebrow="급여 토큰 요청 한 건"
+      title="보안 영역에 들어온 요청도 업무 권한을 확인한다"
+      description="신뢰 응용 프로그램(TA)은 보안 영역에서 실행되는 앱이다. 일반 영역에서 보안 영역으로 넘어갈 때 SMC(Secure Monitor Call)를 사용한다. 02절 식의 S와 C, M, K는 차례대로 세션과 명령, 메모리, 키 조건이다. 네 값이 모두 1일 때만 결과를 반영한다(A = 1)."
+      ariaLabel="OP-TEE의 클라이언트 요청이 드라이버와 SMC, 코어, TA, 보안 저장소를 지나는 경로와 네 조건 판정"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
@@ -152,7 +152,7 @@ export default function OpteeRequestPathViz() {
           <div className="mx-auto min-w-0 max-w-3xl">
             <div className="grid gap-2 sm:grid-cols-[minmax(0,2fr)_4.5rem_minmax(0,3fr)]">
               <div className="min-w-0 rounded-lg border border-dashed border-border p-2">
-                <p className="mb-1.5 text-[11px] font-bold tracking-wide text-muted-foreground">NORMAL WORLD</p>
+                <p className="mb-1.5 text-[11px] font-bold tracking-wide text-muted-foreground">일반 영역</p>
                 <div className="grid grid-cols-2 gap-1.5">
                   {NORMAL.map((node) => (
                     <Node key={node.id} tag={node.tag} lit={isLit(node.id)} fail={isFail(node.id)} />
@@ -165,11 +165,11 @@ export default function OpteeRequestPathViz() {
                 <span>
                   <span className="font-bold sm:block">SMC</span>
                   <span className="sm:hidden"> · </span>
-                  <span className="sm:block">world 전환</span>
+                  <span className="sm:block">영역 전환</span>
                 </span>
               </div>
               <div className="min-w-0 rounded-lg border border-dashed border-border p-2">
-                <p className="mb-1.5 text-[11px] font-bold tracking-wide text-muted-foreground">SECURE WORLD</p>
+                <p className="mb-1.5 text-[11px] font-bold tracking-wide text-muted-foreground">보안 영역</p>
                 <div className="grid grid-cols-3 gap-1.5">
                   {SECURE.map((node) => (
                     <Node key={node.id} tag={node.tag} lit={isLit(node.id)} fail={isFail(node.id)} />
@@ -179,7 +179,7 @@ export default function OpteeRequestPathViz() {
             </div>
             <p className="mt-3 rounded-lg border border-border px-3 py-2 text-xs leading-5">
               <span className="font-semibold text-muted-foreground">이번에 오가는 것 · </span>
-              <span className="font-mono">{scene.carries}</span>
+              <span className="[overflow-wrap:anywhere]">{scene.carries}</span>
             </p>
             <div className="mt-3 grid grid-cols-4 gap-1.5 sm:grid-cols-[repeat(4,minmax(0,1fr))_minmax(0,2fr)]">
               {BIT_NAMES.map(([symbol, name], index) => {
