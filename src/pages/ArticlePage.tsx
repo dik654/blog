@@ -61,9 +61,10 @@ function ArticleHashAnchor() {
       const bar = header?.getBoundingClientRect().height ?? 0;
       const y = target.getBoundingClientRect().top;
       const top = Math.round(window.scrollY + y - Math.max(margin, bar + 16));
-      // 문서 크기가 그대로여도 브라우저가 뒤늦게 위치를 옮겨 제목이 상단 메뉴에 가릴 수 있다.
-      // 이미 보이는 제목이나 다른 곳으로 이동한 화면은 그대로 둔다.
-      if (top === previousTop && (y < 0 || y > bar)) return;
+      // 정적 본문에서 앱으로 바뀔 때 브라우저가 뒤늦게 스크롤을 보정하면
+      // 같은 문서 좌표의 제목이 상단 메뉴 뒤나 화면 위쪽 바깥까지 밀릴 수 있다.
+      // 제목이 메뉴 아래에 있거나 사용자가 직접 이동한 경우에는 개입하지 않는다.
+      if (top === previousTop && y > bar) return;
       previousTop = top;
       window.scrollTo({ top, behavior: "instant" });
     };

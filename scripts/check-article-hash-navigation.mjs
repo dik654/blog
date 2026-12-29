@@ -60,6 +60,14 @@ try {
       await checkPosition(page, "negative-mining");
       await page.evaluate(() => { window.location.hash = "evaluation-split"; });
       await checkPosition(page, "evaluation-split");
+      // 정적 본문이 앱으로 바뀐 직후 브라우저가 문서 좌표를 유지한 채
+      // 스크롤만 뒤늦게 보정했던 상황을 재현한다.
+      const shifted = await page.evaluate((targetId) => {
+        window.scrollBy({ top: 446, behavior: "instant" });
+        return document.querySelector(`#root #${CSS.escape(targetId)}`).getBoundingClientRect().top;
+      }, "evaluation-split");
+      assert.ok(shifted < 0, "the heading must first move above the viewport");
+      await checkPosition(page, "evaluation-split");
       // A malformed fragment must not crash rendering.
       await page.evaluate(() => { window.location.hash = "%E0%A4%A"; });
       await page.waitForTimeout(300);
