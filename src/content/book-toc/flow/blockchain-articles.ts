@@ -242,4 +242,43 @@ export const BLOCKCHAIN_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>>
       { target: "self-check" },
     ],
   },
+  "prysm-attestation": {
+    scenes: [
+      { target: "overview" },
+      { target: "attestation-creation" },
+      { target: "aggregation" },
+      { target: "pool-inclusion" },
+    ],
+  },
+  "prysm-sync-committee": {
+    scenes: [
+      { target: "overview" },
+      { target: "participation" },
+      { target: "contribution" },
+      { target: "light-client-verification" },
+    ],
+  },
+  "prysm-validator-client": {
+    scenes: [
+      { target: "overview" },
+      { target: "duty-assignment" },
+      { target: "key-management" },
+      { target: "slashing-protection" },
+    ],
+  },
+  "prysm-block-proposal": {
+    scenes: [
+      { target: "overview" },
+      { target: "case" },
+      { target: "duty" },
+      { target: "request" },
+      { target: "parent" },
+      { target: "assembly" },
+      { target: "root" },
+      { target: "sign-publish" },
+      { target: "failure" },
+      { target: "evidence" },
+      { target: "self-check" },
+    ],
+  },
 };

@@ -22,42 +22,42 @@ const SCENES: readonly Scene[] = [
     summary: "safety 480/2 = 240 (가정) · 2/3 = 342",
     recentMax: 480,
     bits: [],
-    note: "Optimistic 문턱은 최근 두 period 최대 참여의 절반이라 최대 480(가정)이면 240입니다. Finalized 정상 경로는 3n ≥ 1024, 곧 342입니다.",
+    note: "Optimistic 문턱은 최근 두 period 최대 참여의 절반이라 최대 480(가정)이면 240이다. Finalized 정상 경로는 3n ≥ 1024, 곧 342다.",
   },
   {
     label: "200 bits",
     summary: "200 (가정) ≤ 240 · 3 × 200 = 600 < 1024",
     recentMax: 480,
     bits: [200],
-    note: "200은 두 문턱 모두에 못 미칩니다. 유효한 update라면 우선 best candidate로 보관되지만 이 참여로 optimistic header를 전진시키지는 못합니다.",
+    note: "200은 두 문턱 모두에 못 미친다. 유효한 update라면 우선 best candidate로 보관되지만 이 참여로 optimistic header를 전진시키지는 못한다.",
   },
   {
     label: "300 bits",
     summary: "300 (가정) > 240 · 3 × 300 = 900 < 1024",
     recentMax: 480,
     bits: [300],
-    note: "300은 240을 넘어 optimistic header를 전진시킬 수 있지만, 900 < 1024라 finalized의 2/3 참여 문턱에는 못 미칩니다.",
+    note: "300은 240을 넘어 optimistic header를 전진시킬 수 있지만, 900 < 1024라 finalized의 2/3 참여 문턱에는 못 미친다.",
   },
   {
     label: "341·342",
     summary: "341 × 3 = 1023 < 1024 · 342 × 3 = 1026",
     recentMax: 480,
     bits: [341, 342],
-    note: "341이면 1023으로 1024에 못 미치고 342부터 만족합니다. 사양은 비율 대신 이 정수 곱셈으로 비교합니다.",
+    note: "341이면 1023으로 1024에 못 미치고 342부터 만족한다. 사양은 비율 대신 이 정수 곱셈으로 비교한다.",
   },
   {
     label: "400 bits",
     summary: "400 (가정) · 두 참여 문턱 통과 · finality 조건은 별도",
     recentMax: 480,
     bits: [400],
-    note: "400은 두 참여 문턱을 넘습니다. 그래도 finalized header를 바꾸려면 유효한 finality branch와 더 새로운 finalized header(또는 필요한 next committee finality)가 함께 필요합니다.",
+    note: "400은 두 참여 문턱을 넘는다. 그래도 finalized header를 바꾸려면 유효한 finality branch와 더 새로운 finalized header(또는 필요한 next committee finality)가 함께 필요하다.",
   },
   {
     label: "최대 360",
     summary: "safety 360/2 = 180 (가정) · 342는 그대로",
     recentMax: 360,
     bits: [200],
-    note: "최근 최대가 360(가정)이면 문턱이 180으로 내려가 200도 넘습니다. 움직이는 것은 optimistic 문턱뿐이고 342는 committee 크기 512로 고정입니다.",
+    note: "최근 최대가 360(가정)이면 문턱이 180으로 내려가 200도 넘는다. 움직이는 것은 optimistic 문턱뿐이고 342는 committee 크기 512로 고정이다.",
   },
 ];
 
@@ -65,9 +65,9 @@ export default function ParticipationThresholdViz() {
   return (
     <SceneShell
       eyebrow="Optimistic과 finalized의 문턱"
-      title="같은 참여 수가 한 문턱은 넘고 다른 문턱은 못 넘을 수 있습니다"
-      description="가로축은 켜진 position 수(0–512)입니다. 점선은 움직이는 safety threshold, 실선은 고정된 2/3 문턱입니다."
-      note="최근 최대 참여 480·360과 update 참여 200·300·341·400은 설명용 가정입니다. 512와 342는 mainnet preset에서 계산한 값입니다."
+      title="같은 참여 수가 한 문턱은 넘고 다른 문턱은 못 넘을 수 있다"
+      description="가로축은 켜진 position 수(0–512)다. 점선은 움직이는 safety threshold, 실선은 고정된 2/3 문턱이다."
+      note="최근 최대 참여 480·360과 update 참여 200·300·341·400은 설명용 가정이다. 512와 342는 mainnet preset에서 계산한 값이다."
       ariaLabel="0부터 512까지의 참여 수 축 위에서 dynamic safety threshold와 2/3 문턱 비교"
       scenes={SCENES}
       render={(active) => {

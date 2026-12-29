@@ -26,14 +26,14 @@ const SCENES: readonly {
     summary: "slot 352 · committee 2 · position 17",
     root: "d1",
     marks: [],
-    note: "Dependent root D1에서 validator 17이 slot 352, committee 2, position 17 duty를 받았습니다. Dependent root는 duty 배정이 기대고 있는 chain의 root이므로, 이 값이 바뀌면 배정도 다시 봐야 합니다.",
+    note: "Dependent root D1에서 validator 17이 slot 352, committee 2, position 17 duty를 받았다. Dependent root는 duty 배정이 기대고 있는 chain의 root라서, 이 값이 바뀌면 배정도 다시 봐야 한다.",
   },
   {
     label: "서명 전에 D2로",
     summary: "D1 duty 폐기 → D2에서 다시 구함",
     root: "d2",
     marks: [],
-    note: "서명 전에 dependent root가 D2로 바뀌면 D1의 duty와 bit position을 버리고 D2에서 assignment와 head·source·target을 다시 구합니다. 같은 epoch라는 이유로 D1 기준 cache를 재사용하지 않습니다.",
+    note: "서명 전에 dependent root가 D2로 바뀌면 D1의 duty와 bit position을 버리고 D2에서 assignment와 head·source·target을 다시 구한다. 같은 epoch라는 이유로 D1 기준 cache를 다시 쓰지 않는다.",
   },
   {
     label: "block이 제때 도착",
@@ -43,7 +43,7 @@ const SCENES: readonly {
       { x: 110, text: "block 도착", color: "#2563eb", up: true },
       { x: 150, text: "그때의 head 관찰", color: "#16a34a" },
     ],
-    note: "Expected block이 protocol due time 전에 도착하면 그때의 head를 관찰해 표를 만듭니다. 이 head가 표의 head root가 됩니다.",
+    note: "Expected block이 protocol due time 전에 도착하면 그때의 head를 관찰해 표를 만든다. 이 head가 표의 head root가 된다.",
   },
   {
     label: "block이 늦음",
@@ -53,7 +53,7 @@ const SCENES: readonly {
       { x: X_DUE, text: "현재 view로 서명 1회", color: "#16a34a" },
       { x: 280, text: "늦은 block", color: "#64748b", up: true },
     ],
-    note: "Due time까지 block이 오지 않으면 기다리지 않고 due time의 현재 view로 slashing check와 signing intent 저장을 거쳐 한 번 서명합니다.",
+    note: "Due time까지 block이 오지 않으면 기다리지 않고 due time의 현재 view로 slashing check와 signing intent 저장을 거쳐 한 번 서명한다.",
   },
   {
     label: "더 좋은 head가 뒤늦게",
@@ -64,7 +64,7 @@ const SCENES: readonly {
       { x: 290, text: "더 좋은 head 수신", color: "#2563eb", up: true },
       { x: 318, text: "재서명 ×", color: "#dc2626", cross: true },
     ],
-    note: "서명한 뒤 더 좋은 head를 받았더라도 같은 target epoch의 conflicting attestation을 다시 서명하지 않습니다. 다시 서명하면 slashing protection의 double vote에 해당합니다.",
+    note: "서명한 뒤 더 좋은 head를 받았더라도 같은 target epoch의 conflicting attestation에 다시 서명하지 않는다. 다시 서명하면 slashing protection의 double vote에 해당한다.",
   },
 ];
 
@@ -72,9 +72,9 @@ export default function DutyTimingViz() {
   return (
     <SceneShell
       eyebrow="Validator 17 · slot 352"
-      title="서명 전에는 duty를 다시 구할 수 있지만, 서명한 뒤에는 같은 target으로 다시 서명하지 않습니다"
-      description="위 띠는 duty가 기대는 dependent root, 아래 선은 slot 352 안의 시간 순서입니다. Due time과 사건의 위치는 순서만 보이며 실제 초 단위 간격이 아닙니다(가정)."
-      note="Due time의 실제 값은 slot duration과 intervals-per-slot 설정에 따릅니다."
+      title="서명 전에는 duty를 다시 구할 수 있지만, 서명한 뒤에는 같은 target으로 다시 서명하지 않는다"
+      description="위 띠는 duty가 기대는 dependent root, 아래 선은 slot 352 안의 시간 순서다. Due time과 사건의 위치는 순서만 보이며 실제 초 단위 간격이 아니다(가정)."
+      note="Due time의 실제 값은 slot duration과 intervals-per-slot 설정에 따른다."
       ariaLabel="Dependent root 변경과 due time 전후 block 도착에 따른 attestation 서명 시점"
       scenes={SCENES}
       render={(active) => {

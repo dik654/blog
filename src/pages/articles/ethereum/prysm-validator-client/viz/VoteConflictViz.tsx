@@ -26,7 +26,7 @@ const SCENES: readonly { label: string; summary: string; past: Vote; next: Vote;
     next: { source: 2, target: 3, root: "RA" },
     verdict: "reject",
     result: "오류 반환 · submit까지 가지 않음",
-    note: "기록은 target 3·root RB, 새 vote는 target 3·root RA입니다. Source·target이 같아도 root가 다르므로 오류를 돌리고 submit까지 가지 않습니다.",
+    note: "기록은 target 3·root RB, 새 vote는 target 3·root RA다. Source와 target이 같아도 root가 다르므로 오류를 돌려주고 submit까지 가지 않는다.",
   },
   {
     label: "같은 RA",
@@ -35,7 +35,7 @@ const SCENES: readonly { label: string; summary: string; past: Vote; next: Vote;
     next: { source: 2, target: 3, root: "RA" },
     verdict: "notDouble",
     result: "같은 non-empty root → double vote 아님",
-    note: "Signing root까지 같은 RA라면 같은 vote의 반복입니다. 같은 non-empty RA의 반복은 double vote로 보지 않습니다.",
+    note: "Signing root까지 똑같이 RA라면 같은 vote를 반복한 것이다. 같은 non-empty RA의 반복은 double vote로 보지 않는다.",
   },
   {
     label: "기록이 감쌈",
@@ -44,7 +44,7 @@ const SCENES: readonly { label: string; summary: string; past: Vote; next: Vote;
     next: { source: 3, target: 4, root: "" },
     verdict: "reject",
     result: "surround → 거절",
-    note: "기록 2→5 안에 새 3→4의 양 끝이 모두 들어갑니다. 같은 key가 서명했다면 기록이 새 vote를 surround합니다.",
+    note: "새 vote 3→4의 양 끝이 기록 2→5 안에 모두 들어간다. 같은 key가 서명했다면 기록이 새 vote를 surround한다.",
   },
   {
     label: "새 vote가 감쌈",
@@ -53,7 +53,7 @@ const SCENES: readonly { label: string; summary: string; past: Vote; next: Vote;
     next: { source: 2, target: 5, root: "" },
     verdict: "reject",
     result: "반대 방향 surround → 거절",
-    note: "같은 두 구간을 뒤집어(가정) 새 vote가 바깥이 되어도 판정식이 양방향이라 surround입니다.",
+    note: "같은 두 구간을 뒤집어(가정) 새 vote가 바깥이 되어도, 판정식이 양방향이므로 surround다.",
   },
   {
     label: "교차",
@@ -62,7 +62,7 @@ const SCENES: readonly { label: string; summary: string; past: Vote; next: Vote;
     next: { source: 3, target: 6, root: "" },
     verdict: "notSurround",
     result: "surround 아님 · target 5 ≠ 6",
-    note: "2→5와 3→6은 교차하지만 어느 쪽도 감싸지 않고, target도 5와 6으로 다릅니다. 낮은 source·target 경계 검사는 그리지 않았습니다.",
+    note: "2→5와 3→6은 엇갈릴 뿐 어느 쪽도 감싸지 않고, target도 5와 6으로 다르다. 낮은 source·target 경계 검사는 그리지 않았다.",
   },
 ];
 
@@ -85,9 +85,9 @@ export default function VoteConflictViz() {
   return (
     <SceneShell
       eyebrow="Local slashing DB · V37"
-      title="DB는 새 vote 구간을 기록된 구간과 겹쳐 보고, 충돌하면 제출 전에 멈춥니다"
-      description="가로축은 epoch, 한 vote는 source(빈 원)에서 target(찬 원)까지의 구간입니다. 위 줄은 DB 기록, 아래 줄은 방금 서명한 vote입니다."
-      note="2→3은 이 글의 V37 fixture(source 2·target 3), 2→5·3→4·3→6은 본문 surround 식의 예입니다. 기록 3→4·새 2→5는 방향을 뒤집은 가정입니다."
+      title="DB는 새 vote 구간을 기록과 겹쳐 보고, 충돌하면 제출 전에 멈춘다"
+      description="가로축은 epoch이고, vote 하나는 source(빈 원)에서 target(찬 원)까지의 구간이다. 위 줄이 DB 기록, 아래 줄이 방금 서명한 vote다."
+      note="2→3은 이 글의 V37 예제(source 2·target 3)이고, 2→5·3→4·3→6은 본문 surround 식의 예다. 기록 3→4·새 2→5는 방향을 뒤집은 가정이다."
       ariaLabel="Epoch 축 위의 source-target 구간으로 double vote와 surround vote 판정 비교"
       scenes={SCENES}
       render={(active) => {

@@ -20,27 +20,27 @@ const SCENES = [
   {
     label: "Lock",
     summary: "같은 role·key 동시 실행을 묶음",
-    note: "Prysm v7.3.1은 같은 proposer role과 public key의 동시 실행을 lock으로 묶습니다. 아직 서명은 없습니다. 이 lock은 서명·check·제출이 끝나고 ProposeBlock이 반환될 때 풀립니다(defer Unlock).",
+    note: "Prysm v7.3.1은 proposer role과 public key가 같은 실행이 겹치지 않게 lock으로 묶는데, 이때는 아직 서명이 없다. Lock은 서명·check·제출이 끝나 ProposeBlock이 반환될 때 풀린다(defer Unlock).",
   },
   {
     label: "Sign",
     summary: "signature가 먼저 생김",
-    note: "Validator client가 beacon node가 돌려준 block을 proposer domain으로 서명합니다. Local slashing check보다 이 서명이 먼저 만들어집니다.",
+    note: "Beacon node가 돌려준 block을 validator client가 proposer domain으로 서명한다. Local slashing check보다 이 서명이 먼저 만들어진다.",
   },
   {
     label: "Check 통과",
     summary: "signed block 제출",
-    note: "Local slashing-protection database의 SlashableProposalCheck를 통과한 block만 beacon node API로 제출됩니다.",
+    note: "Local slashing-protection database의 SlashableProposalCheck를 통과한 block만 beacon node API로 제출된다.",
   },
   {
     label: "Check 실패",
     summary: "서명은 남고 제출만 중단",
-    note: "Conflicting proposal이면 제출이 중단됩니다. 이 check는 이미 생긴 signature를 지우는 장치가 아니라 제출을 막는 마지막 local gate입니다. Gossip과 local receive는 일어나지 않습니다.",
+    note: "충돌하는 제안(conflicting proposal)이면 제출이 멈춘다. 이 check는 이미 생긴 signature를 지우지 못하며, 제출을 local에서 마지막으로 막는 관문이다. Gossip과 local receive는 일어나지 않는다.",
   },
   {
     label: "같은 key, 두 곳",
     summary: "lock은 자기 프로세스 안에서만",
-    note: "같은 key를 여러 validator client나 외부 signer에서 동시에 운용하면, 한 프로세스의 lock은 다른 곳의 서명 호출을 묶지 못합니다. 이 lock만으로는 전역 중복 서명을 막을 수 없습니다.",
+    note: "같은 key를 여러 validator client나 외부 signer에서 동시에 돌리면, 한 프로세스의 lock은 다른 곳의 서명 호출을 묶지 못한다. 이 lock만으로는 전역 중복 서명을 막을 수 없다.",
   },
 ] as const;
 
@@ -95,9 +95,9 @@ export default function SignBeforeCheckViz() {
   return (
     <SceneShell
       eyebrow="서명과 제출의 순서"
-      title="Slashing check는 서명 뒤, 제출 앞에 있습니다"
-      description="칸 하나가 호출 단계 하나(Lock: 같은 role·key 동시 실행 묶기, Sign: proposer domain 서명, Slashing check: SlashableProposalCheck, Submit: beacon node API 제출)이고 왼쪽에서 오른쪽이 Prysm v7.3.1의 호출 순서입니다. 파란 칸은 지금 일어나는 단계, 빨간 칸은 멈춘 단계, 점선 칸은 일어나지 않은 단계입니다."
-      ariaLabel="Lock, 서명, local slashing check, 제출의 순서와 lock이 미치는 범위를 다섯 장면으로 보여 줍니다"
+      title="Slashing check는 서명 뒤, 제출 앞에 있다"
+      description="칸 하나가 호출 단계 하나(Lock: 같은 role·key 동시 실행 묶기, Sign: proposer domain 서명, Slashing check: SlashableProposalCheck, Submit: beacon node API 제출)이며, 왼쪽에서 오른쪽이 Prysm v7.3.1의 호출 순서다. 파란 칸은 지금 일어나는 단계, 빨간 칸은 멈춘 단계, 점선 칸은 일어나지 않은 단계다."
+      ariaLabel="Lock, 서명, local slashing check, 제출의 순서와 lock이 미치는 범위를 보여 주는 다섯 장면"
       scenes={SCENES}
       render={(active) => {
         const rows = ROWS[active];
@@ -107,7 +107,7 @@ export default function SignBeforeCheckViz() {
             {rows.map((row) => <RowView key={row.owner} row={row} />)}
             {split && (
               <p className="rounded-lg border border-dashed border-[#dc2626] px-3 py-2 text-xs leading-5 text-foreground">
-                A의 lock은 A 프로세스 안의 호출만 묶습니다. B의 서명 호출은 A의 lock을 기다리지 않습니다.
+                A의 lock은 A 프로세스 안의 호출만 묶는다. B의 서명 호출은 A의 lock을 기다리지 않는다.
               </p>
             )}
           </div>

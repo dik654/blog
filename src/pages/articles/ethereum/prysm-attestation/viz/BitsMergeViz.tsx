@@ -32,7 +32,7 @@ const SCENES: readonly {
     result: { name: "A", bits: [1, 4, 7] },
     resultName: "남길 후보",
     overlap: [],
-    note: "C가 켠 1과 4는 A에도 모두 켜져 있습니다. A가 C를 subsume하므로 C는 별도 block 후보로 남길 필요가 없습니다.",
+    note: "C가 켠 1과 4는 A에도 모두 켜져 있다. A가 C를 subsume하므로 C는 별도 block 후보로 남길 필요가 없다.",
   },
   {
     label: "겹치는 bit",
@@ -42,7 +42,7 @@ const SCENES: readonly {
     result: null,
     resultName: "합친다면",
     overlap: [4],
-    note: "B는 A에 없는 participant 8을 담지만 4가 겹칩니다. 두 aggregate signature를 그대로 더하면 4의 서명이 두 번 계산됩니다. Disjoint한 원본 vote로 재구성할 수 없다면 merge하지 않습니다.",
+    note: "B는 A에 없는 participant 8을 담지만 4가 겹친다. 두 aggregate signature를 그대로 더하면 4의 서명이 두 번 계산된다. Disjoint한 원본 vote로 재구성할 수 없다면 merge하지 않는다.",
   },
   {
     label: "겹치지 않음",
@@ -52,7 +52,7 @@ const SCENES: readonly {
     result: { name: "A∪D", bits: [1, 4, 7, 8] },
     resultName: "병합 결과",
     overlap: [],
-    note: "같은 AttestationData이고 켜진 bit가 하나도 겹치지 않으면(Disjoint) tryMerge가 bitlist를 OR로 합치고 BLS signature도 합칩니다. 참여자 8이 새로 덮였습니다. D는 이 경우를 보이려는 가정입니다.",
+    note: "같은 AttestationData이고 켜진 bit가 하나도 겹치지 않으면(Disjoint) tryMerge가 bitlist를 OR로 합치고 BLS signature도 합친다. 참여자 8이 새로 덮였다. D는 이 경우를 보이려는 가정이다.",
   },
 ];
 
@@ -85,9 +85,9 @@ export default function BitsMergeViz() {
   return (
     <SceneShell
       eyebrow="Participation bits · 같은 AttestationData"
-      title="두 aggregate를 합칠 수 있는지는 켜진 bit가 겹치는지로 갈립니다"
-      description="칸 하나가 committee 안의 참여자 위치 하나입니다. 칠한 칸은 그 aggregate에 서명이 들어 있는 참여자입니다."
-      note="A·B·C의 bit는 본문 예시이고, D는 겹치지 않는 경우를 보이려는 가정입니다."
+      title="두 aggregate를 합칠 수 있는지는 켜진 bit가 겹치는지로 갈린다"
+      description="칸 하나가 committee 안의 참여자 위치 하나다. 칠한 칸은 그 aggregate에 서명이 들어 있는 참여자다."
+      note="A·B·C의 bit는 본문 예시이고, D는 겹치지 않는 경우를 보이려는 가정이다."
       ariaLabel="Participation bit 포함, 겹침, 서로소 병합 비교"
       scenes={SCENES}
       render={(active) => {

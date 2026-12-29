@@ -20,42 +20,42 @@ const SCENES: readonly { label: string; summary: string; shown: readonly Key[]; 
     summary: "공격자가 keys와 서명을 함께 줌",
     shown: ["fake", "sig"],
     focus: ["fake", "sig"],
-    note: "공격자가 public keys와 그 keys의 aggregate signature를 함께 주면 검증은 통과합니다. 그래도 그 위원회가 신뢰한 chain state에 있었는지는 알 수 없습니다.",
+    note: "공격자가 public keys와 그 keys의 aggregate signature를 함께 주면 검증은 통과한다. 그래도 그 위원회가 신뢰한 chain state에 있었는지는 알 수 없다.",
   },
   {
     label: "출발점",
     summary: "HTR(bootstrap header) = trusted root",
     shown: ["root", "boot"],
     focus: ["root", "boot"],
-    note: "사용자가 신뢰한 block root를 줍니다. Bootstrap header의 hash-tree-root(HTR, SSZ 구조를 32-byte root로 줄인 값)가 그 root와 같아야 합니다.",
+    note: "사용자가 신뢰한 block root를 준다. Bootstrap header의 hash-tree-root(HTR, SSZ 구조를 32-byte root로 줄인 값)가 그 root와 같아야 한다.",
   },
   {
     label: "위원회 출처",
     summary: "state root ← Merkle branch ← current committee",
     shown: ["root", "boot", "lstate", "committee"],
     focus: ["lstate", "committee"],
-    note: "Current committee의 hash가 header의 state root에 들어 있다는 Merkle branch를 검증한 뒤에야 그 public-key ordering을 store의 current committee로 둡니다.",
+    note: "Current committee의 hash가 header의 state root에 들어 있다는 Merkle branch를 검증한 뒤에야 그 public-key ordering을 store의 current committee로 둔다.",
   },
   {
     label: "순서·period",
     summary: "참여 ≥ 1 · 시각과 slot 순서 · period",
     shown: ["root", "boot", "lstate", "committee", "checks"],
     focus: ["checks"],
-    note: "참여가 1명 이상인지, 현재 시각과 signature·attested·finalized slot의 순서, signature period가 committee 범위를 건너뛰지 않는지부터 봅니다.",
+    note: "참여가 1명 이상인지, 현재 시각과 signature·attested·finalized slot의 순서, signature period가 committee 범위를 건너뛰지 않는지부터 본다.",
   },
   {
     label: "branch 연결",
     summary: "finalized header · next committee → attested state root",
     shown: ["root", "boot", "lstate", "committee", "checks", "attested", "rstate", "final", "next"],
     focus: ["attested", "rstate", "final", "next"],
-    note: "Update에 실린 finalized header나 next committee는 각각 attested header(위원회가 서명한 header)의 state root에 연결되는 Merkle branch가 필요합니다.",
+    note: "Update에 실린 finalized header나 next committee는 각각 attested header(위원회가 서명한 header)의 state root에 연결되는 Merkle branch가 필요하다.",
   },
   {
     label: "서명 검증",
     summary: "store의 current·next committee에서 set-bit keys",
     shown: ["root", "boot", "lstate", "committee", "checks", "attested", "rstate", "final", "next", "sig"],
     focus: ["committee", "attested", "sig"],
-    note: "Set bits의 public keys만 store의 current 또는 next committee ordering에서 뽑고, signature slot의 previous slot fork version으로 domain을 만들어 attested header의 서명을 검증합니다.",
+    note: "Set bits의 public keys만 store의 current 또는 next committee ordering에서 뽑고, signature slot의 previous slot fork version으로 domain을 만들어 attested header의 서명을 검증한다.",
   },
 ];
 
@@ -95,9 +95,9 @@ export default function LightClientTrustViz() {
   return (
     <SceneShell
       eyebrow="Light client의 신뢰 경로"
-      title="서명보다 먼저, 위원회가 신뢰한 root에서 왔는지를 고정합니다"
-      description="왼쪽은 bootstrap으로 위원회 출처를 고정하는 경로, 오른쪽은 update 검사입니다. 파란 테두리가 지금 검사하는 대상입니다."
-      note="검사 순서는 본문이 설명한 사양 순서를 따릅니다. 상자는 개념 단위이며 실제 SSZ 필드 배치를 그린 것은 아닙니다."
+      title="서명보다 먼저, 위원회가 신뢰한 root에서 왔는지를 고정한다"
+      description="왼쪽은 bootstrap으로 위원회 출처를 고정하는 경로, 오른쪽은 update 검사다. 파란 테두리가 지금 검사하는 대상이다."
+      note="검사 순서는 본문이 설명한 사양 순서를 따른다. 상자는 개념 단위이며 실제 SSZ 필드 배치를 그린 것은 아니다."
       ariaLabel="Trusted root에서 current committee를 증명하고 update의 branch와 서명을 검사하는 순서"
       scenes={SCENES}
       render={(active) => {

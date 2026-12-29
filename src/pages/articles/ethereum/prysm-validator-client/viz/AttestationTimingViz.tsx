@@ -24,7 +24,7 @@ const SCENES: readonly Scene[] = [
     go: null,
     block: false,
     early: false,
-    note: "Runner는 다음 slot 시작을 deadline으로 둔 context를 만듭니다. Context가 끝나면 오래된 network call도 취소될 수 있어 slot 100 작업이 끝없이 남지 않습니다.",
+    note: "Runner는 다음 slot의 시작을 마감으로 둔 context를 만든다. Context가 끝나면 오래된 network call도 취소될 수 있어서 slot 100의 작업이 끝없이 남지 않는다.",
   },
   {
     label: "즉시 고정",
@@ -32,7 +32,7 @@ const SCENES: readonly Scene[] = [
     go: 0,
     block: false,
     early: true,
-    note: "시작하자마자 head를 고르면 이번 slot block이 도착하기 전 이전 head에 투표할 수 있습니다. 반대로 무한정 기다리면 전파 시기를 놓칩니다.",
+    note: "시작하자마자 head를 고르면 이번 slot의 block이 오기 전이라 이전 head에 투표할 수 있다. 반대로 끝없이 기다리면 전파할 때를 놓친다.",
   },
   {
     label: "block 먼저",
@@ -40,7 +40,7 @@ const SCENES: readonly Scene[] = [
     go: BLOCK_MS,
     block: true,
     early: false,
-    note: "유효한 현재-slot block을 먼저 보면 3999ms를 채우지 않고 그때 진행합니다. 1,500ms는 설명용 가정입니다.",
+    note: "이번 slot의 유효한 block이 먼저 보이면 3999ms를 채우지 않고 그때 진행한다. 1,500ms는 설명용 가정이다.",
   },
   {
     label: "due time",
@@ -48,7 +48,7 @@ const SCENES: readonly Scene[] = [
     go: DUE_MS,
     block: false,
     early: false,
-    note: "Block을 보지 못해도 pre-Gloas mainnet due time 3999ms가 되면 진행합니다. 두 사건 중 먼저 온 쪽이 대기를 끝냅니다.",
+    note: "Block을 보지 못해도 pre-Gloas mainnet의 due time 3999ms가 되면 진행한다. 두 사건 가운데 먼저 온 쪽이 대기를 끝낸다.",
   },
 ];
 
@@ -56,9 +56,9 @@ export default function AttestationTimingViz() {
   return (
     <SceneShell
       eyebrow="Slot 100 · attester 대기"
-      title="유효한 block과 3999ms 중 먼저 온 사건이 투표 시점을 정합니다"
-      description="가로축은 slot 100 시작부터의 시간입니다. 주황 점선이 due time, 회색 선이 다음 slot 시작(deadline), 파란 표시가 진행 시점입니다."
-      note="12초 slot과 3333 BPS는 pre-Gloas mainnet 설정입니다. 유효 block 관찰 1,500ms는 가정입니다."
+      title="유효한 block과 3999ms 가운데 먼저 온 쪽이 투표 시점을 정한다"
+      description="가로축은 slot 100이 시작된 뒤의 시간이다. 주황 점선이 due time, 회색 선이 다음 slot의 시작(deadline), 파란 표시가 진행 시점이다."
+      note="12초 slot과 3333 BPS는 pre-Gloas mainnet 설정이다. 유효 block을 1,500ms에 본다는 것은 가정이다."
       ariaLabel="Slot 100 시간축 위에서 유효 block 관찰과 3999ms due time 중 먼저 온 사건으로 진행하는 경우 비교"
       scenes={SCENES}
       render={(active) => {

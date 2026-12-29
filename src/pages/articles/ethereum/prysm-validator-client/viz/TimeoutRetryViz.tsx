@@ -20,28 +20,28 @@ const SCENES: readonly { label: string; summary: string; steps: readonly Step[];
     summary: "Prysm → remote signer: Sign(RA)",
     steps: ["ask"],
     sigs: [],
-    note: "V37의 slot 100 attester duty에 대해 Prysm이 RA의 서명을 remote signer에 요청합니다.",
+    note: "V37의 slot 100 attester duty를 두고 Prysm이 remote signer에 RA의 서명을 요청한다.",
   },
   {
     label: "응답만 유실",
     summary: "signer에는 σA · Prysm에는 timeout",
     steps: ["ask", "lost"],
     sigs: ["σA"],
-    note: "Signer는 σA를 만들었지만 응답이 사라져 Prysm은 timeout만 봅니다. 응답을 못 받았다는 것은 서명하지 않았다는 증거가 아닙니다.",
+    note: "Signer는 σA를 만들었지만 응답이 사라져 Prysm에는 timeout만 보인다. 응답을 못 받았다고 서명하지 않았다는 증거가 되지는 않는다.",
   },
   {
     label: "RB 재시도",
     summary: "같은 duty에 σA와 σB가 남을 수 있음",
     steps: ["ask", "lost", "retryRB"],
     sigs: ["σA", "σB"],
-    note: "같은 duty에 다른 head로 만든 RB를 보내면 signer 쪽에 σA와 σB 두 signature가 존재할 수 있습니다.",
+    note: "같은 duty에 다른 head로 만든 RB를 보내면 signer 쪽에 σA와 σB, 두 signature가 생길 수 있다.",
   },
   {
     label: "RA 재조회",
     summary: "stable digest 또는 idempotent → 서명 1개",
     steps: ["ask", "lost", "retryRA"],
     sigs: ["σA"],
-    note: "Stable request digest로 같은 root의 기존 결과를 조회하거나 signer가 같은 root 재요청을 idempotent하게 처리하면 기존 σA만 돌아옵니다.",
+    note: "Stable request digest로 같은 root의 기존 결과를 조회하거나, signer가 같은 root의 재요청을 idempotent하게 처리하면 기존 σA만 돌아온다.",
   },
 ];
 
@@ -72,9 +72,9 @@ export default function TimeoutRetryViz() {
   return (
     <SceneShell
       eyebrow="Remote signer timeout"
-      title="응답을 잃은 뒤 root를 바꿔 재시도하면 같은 duty에 서명이 둘 생길 수 있습니다"
-      description="왼쪽 세로선은 Prysm, 가운데는 remote signer이며 시간은 아래로 흐릅니다. 오른쪽 칸은 signer에 남은 signature입니다."
-      note="V37·slot 100·RA·RB는 본문의 설명용 예입니다. 3·4장면은 같은 timeout 뒤의 두 갈래입니다."
+      title="응답을 잃고 root를 바꿔 다시 보내면 서명이 둘이 될 수 있다"
+      description="왼쪽 세로선이 Prysm, 가운데가 remote signer이고 시간은 아래로 흐른다. 오른쪽 칸은 signer에 남은 signature다."
+      note="V37·slot 100·RA·RB는 본문의 설명용 예다. 3·4장면은 같은 timeout 뒤에서 갈라지는 두 경우다."
       ariaLabel="Remote signer 응답 유실 뒤 다른 root로 재시도할 때와 같은 root로 조회할 때의 signature 수 비교"
       scenes={SCENES}
       render={(active) => {

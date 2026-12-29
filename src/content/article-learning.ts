@@ -87355,38 +87355,38 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/prysm-validator-client": {
     entryLevel: true,
     entryNote:
-      "V37의 slot-100 attester duty 하나가 관찰 대기→data·domain→key 서명→local DB gate→제출로 이어지는 순서에서 시작합니다. Keymanager·domain·slashing protection을 미리 안다고 가정하지 않습니다.",
+      "V37의 slot-100 attester duty 하나가 관찰 대기→data·domain→key 서명→local DB gate→제출로 이어지는 순서에서 시작한다. Keymanager·domain·slashing protection을 미리 안다고 가정하지 않는다.",
     coreIdea:
-      "Prysm validator client는 epoch duty를 slot deadline과 signing request로 바꾸고 keymanager가 만든 signature를 local slashing history에 기록할 수 있을 때만 제출합니다. v7.3.1의 local gate는 post-sign·pre-submit이며, 여러 process와 remote signer까지 안전하게 만들려면 한 key의 signing authority를 별도 single-writer로 묶어야 합니다.",
+      "Prysm validator client는 epoch duty를 slot 마감과 signing request로 바꾸고, keymanager가 만든 signature를 local slashing history에 기록할 수 있을 때만 제출한다. v7.3.1의 local gate는 서명 뒤·제출 전(post-sign·pre-submit)에 있으며, 여러 process와 remote signer까지 안전하게 만들려면 한 key의 서명 권한을 따로 single writer 하나로 묶어야 한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "validator-duty-deadline-loop",
-        role: "Duty cache를 protocol slot phase와 local cutoff로 실행합니다.",
+        role: "Duty cache를 protocol의 slot 단계와 local 마감 시각에 맞춰 실행한다.",
       },
       {
         id: "validator-signing-request-context",
-        role: "Signature를 key·duty·fork·root 하나에 묶습니다.",
+        role: "Signature 하나를 key·duty·fork·root 하나에 묶는다.",
       },
       {
         id: "validator-keymanager-trust-boundary",
-        role: "Local·derived·remote signer의 custody와 failure radius를 구분합니다.",
+        role: "Local·derived·remote signer가 key를 보관하는 방식과 장애가 번지는 범위를 구분한다.",
       },
       {
         id: "validator-slashing-protection-predicates",
-        role: "Proposal conflict·double·surround vote를 판정합니다.",
+        role: "Proposal 충돌, double vote, surround vote를 가린다.",
       },
       {
         id: "validator-signing-intent-atomicity",
-        role: "Pinned Prysm의 post-sign local gate와 다중 process에 필요한 single-writer hardening을 구분합니다.",
+        role: "고정 판본 Prysm의 서명 뒤 local gate와, 여러 process에 필요한 single writer 보강을 구분한다.",
       },
       {
         id: "validator-key-migration-fencing",
-        role: "Key와 EIP-3076 history를 active overlap 없이 옮깁니다.",
+        role: "Key와 EIP-3076 history를 둘이 함께 켜지는 구간 없이 옮긴다.",
       },
       {
         id: "validator-client-release-gate",
-        role: "Signing safety parity 뒤 missed-duty·latency를 비교합니다.",
+        role: "서명 안전성이 같은지 확인한 뒤 놓친 duty와 latency를 비교한다.",
       },
     ],
     conceptExplanations: [
@@ -87394,92 +87394,92 @@ export const ARTICLE_LEARNING: Readonly<
         id: "validator-duty-deadline-loop",
         sectionId: "duty-assignment",
         intuition:
-          "시간표에서 내 역할과 마감 시각을 찾아 늦은 작업은 취소합니다.",
+          "시간표에서 내 역할과 마감 시각을 찾고 늦은 작업은 취소한다.",
         workedExample:
-          "Pre-Gloas mainnet fixture에서 12,000ms×3333/10,000은 Prysm의 정수 ms 계산으로 3999ms입니다. Slot-100 valid block을 더 일찍 보면 timer 전에 진행합니다.",
+          "Pre-Gloas mainnet 예제에서 12,000ms×3333/10,000은 Prysm의 정수 ms 계산으로 3999ms다. Slot-100의 유효 block을 더 일찍 보면 timer 전에 진행한다.",
         boundary:
-          "12초·3333 BPS는 pre-Gloas mainnet 설정입니다. Gloas·다른 network에서는 active config를 읽고, next-slot deadline을 넘긴 작업을 conflicting retry로 만회하지 않습니다.",
+          "12초·3333 BPS는 pre-Gloas mainnet 설정이다. Gloas나 다른 network에서는 active config를 읽으며, 다음 slot 마감을 넘긴 작업을 충돌하는 재시도로 만회하지 않는다.",
       },
       {
         id: "validator-signing-request-context",
         sectionId: "overview",
         intuition:
-          "도장 요청에 누가·언제·어느 chain에서·어떤 문서를 찍는지 모두 적습니다.",
+          "도장 요청에 누가, 언제, 어느 chain에서, 어떤 문서를 찍는지 모두 적는다.",
         workedExample:
-          "V37, attester slot 100, source 2·target 3, attester domain, signing root RA와 원래 attestation data를 SignRequest에 묶습니다.",
+          "V37, attester slot 100, source 2·target 3, attester domain, signing root RA와 원래 attestation data를 SignRequest에 묶는다.",
         boundary:
-          "Local keymanager는 cached key를 찾은 뒤 req.SigningRoot에 서명하므로 duty·slashing predicate를 독립적으로 재검사하지 않습니다.",
+          "Local keymanager는 cache에서 key를 찾은 뒤 req.SigningRoot에 서명하므로 duty와 slashing 판정식을 따로 다시 검사하지 않는다.",
       },
       {
         id: "validator-keymanager-trust-boundary",
         sectionId: "key-management",
         intuition:
-          "도장을 책상에 둘지 금고 서비스에 둘지에 따라 위험 위치가 바뀝니다.",
+          "도장을 책상에 두느냐 금고 서비스에 맡기느냐에 따라 위험한 자리가 달라진다.",
         workedExample:
-          "Local은 file·password·memory가 경계이고 Web3Signer는 structured request·인증·tail latency·timeout·signer-side history가 경계입니다.",
+          "Local은 file·password·memory가 경계이고, Web3Signer는 구조를 갖춘 요청·인증·tail latency·timeout·signer 쪽 history가 경계다.",
         boundary:
-          "Prysm adapter가 remote Sign을 호출한다는 사실만으로 Web3Signer의 slashing protection 설정까지 증명되지는 않습니다.",
+          "Prysm adapter가 remote Sign을 부른다는 사실만으로 Web3Signer의 slashing protection 설정까지 증명되지는 않는다.",
       },
       {
         id: "validator-slashing-protection-predicates",
         sectionId: "slashing-protection",
         intuition:
-          "같은 차례에 다른 서류 두 장 또는 이전 투표 구간을 감싸는 새 투표를 거절합니다.",
+          "같은 차례에 서로 다른 서류 두 장을 찍거나 이전 투표 구간을 감싸는 새 투표를 하면 거절한다.",
         workedExample:
-          "기존 2→5와 새 3→4는 2<3<4<5라 surround이고, target 3에 저장된 RB와 새 RA는 double vote입니다.",
+          "기존 2→5와 새 3→4는 2<3<4<5이므로 surround이고, target 3에 저장된 RB와 새 RA는 double vote다.",
         boundary:
-          "단순 interval overlap은 surround가 아니며 proposer와 attester 조건을 섞지 않습니다.",
+          "구간이 겹치기만 한다고 surround는 아니며, proposer 조건과 attester 조건을 섞지 않는다.",
       },
       {
         id: "validator-signing-intent-atomicity",
         sectionId: "slashing-protection",
         intuition:
-          "한 process의 자물쇠와 여러 signer를 아우르는 단일 서명 권한은 같은 보장이 아닙니다.",
+          "Process 하나의 자물쇠와 여러 signer를 아우르는 단일 서명 권한은 같은 보장이 아니다.",
         workedExample:
-          "Prysm v7.3.1은 role·pubkey multilock 안에서 RA를 먼저 서명하고 local DB를 통과한 뒤 제출합니다. 두 process를 쓸 때는 signer-side 공용 history나 외부 fencing이 더 필요합니다.",
+          "Prysm v7.3.1은 role·pubkey multilock 안에서 RA를 먼저 서명하고 local DB를 통과한 뒤 제출한다. Process를 둘 쓸 때는 signer 쪽 공용 history나 외부 fencing이 더 필요하다.",
         boundary:
-          "Pinned source의 local check·save를 pre-sign distributed transaction이라고 부르지 않으며, RA timeout 뒤 RB 재시도도 자동으로 안전하다고 가정하지 않습니다.",
+          "고정 판본 원문의 local check·save를 서명 전 분산 transaction이라고 부르지 않으며, RA timeout 뒤의 RB 재시도도 저절로 안전하다고 가정하지 않는다.",
       },
       {
         id: "validator-key-migration-fencing",
         sectionId: "slashing-protection",
-        intuition: "이전 창구를 닫고 도장 기록을 옮긴 뒤 새 창구를 엽니다.",
+        intuition: "이전 창구를 닫고 도장 기록을 옮긴 뒤 새 창구를 연다.",
         workedExample:
-          "Source stop/fence→EIP-3076 export→destination import/check→single-writer enable 순서를 지킵니다.",
+          "Source 중지·fence→EIP-3076 export→destination import·확인→single writer 켜기 순서를 지킨다.",
         boundary:
-          "JSON import 성공만으로 source가 멈췄거나 history가 완전하다는 증거가 되지 않습니다.",
+          "JSON import에 성공했다는 것만으로 source가 멈췄거나 history가 빠짐없다는 증거가 되지는 않는다.",
       },
       {
         id: "validator-client-release-gate",
         sectionId: "slashing-protection",
         intuition:
-          "더 많은 duty를 처리하는 후보가 같은 위험 요청을 모두 막는지 먼저 검사합니다.",
+          "더 많은 duty를 처리하는 후보라도 같은 위험 요청을 모두 막는지부터 검사한다.",
         workedExample:
-          "Concurrent conflict·timeout-after-success·DB crash·migration에서 allow/deny, intent와 signature count를 비교합니다.",
+          "동시 충돌 요청, 성공 뒤 timeout, DB crash, migration에서 allow/deny, intent, 서명 수를 비교한다.",
         boundary:
-          "Missed-duty 감소와 평균 signer latency만으로 slashing safety·recovery를 입증하지 않습니다.",
+          "놓친 duty가 줄고 평균 signer latency가 낮다는 것만으로는 slashing 안전성과 복구를 입증하지 못한다.",
       },
     ],
     conceptStages: [
       {
         label: "01 schedule",
-        relation: "Epoch duty를 slot deadline과 cancellation으로 바꿉니다.",
+        relation: "Epoch duty를 slot 마감과 취소 처리로 바꾼다.",
         concepts: ["validator-duty-deadline-loop"],
       },
       {
         label: "02 context",
-        relation: "Key·duty·fork·root와 stable ID를 묶습니다.",
+        relation: "Key·duty·fork·root를 고정 ID와 함께 묶는다.",
         concepts: ["validator-signing-request-context"],
       },
       {
         label: "03 authorize",
-        relation: "Key backend별 custody·request 경계를 적용합니다.",
+        relation: "Key backend마다 보관 방식과 요청 경계를 적용한다.",
         concepts: ["validator-keymanager-trust-boundary"],
       },
       {
         label: "04 protect",
         relation:
-          "서명 뒤 local predicate·history 저장을 통과한 결과만 제출하고, 다중 writer 경계를 따로 표시합니다.",
+          "서명한 뒤 local 판정식과 history 저장을 통과한 결과만 제출하고, writer가 여럿일 때의 경계는 따로 표시한다.",
         concepts: [
           "validator-slashing-protection-predicates",
           "validator-signing-intent-atomicity",
@@ -87487,12 +87487,12 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "05 migrate",
-        relation: "History와 single-writer authority를 함께 이동합니다.",
+        relation: "History와 single writer 권한을 함께 옮긴다.",
         concepts: ["validator-key-migration-fencing"],
       },
       {
         label: "06 release",
-        relation: "Timeout·crash·concurrency parity 뒤 성능을 비교합니다.",
+        relation: "Timeout·crash·동시성에서 판정이 같은지 확인한 뒤 성능을 비교한다.",
         concepts: ["validator-client-release-gate"],
       },
     ],
@@ -87500,7 +87500,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Proposer·attester·aggregator duty가 매 slot 모든 validator에게 주어지지 않는 이유와 duty receipt를 설명하세요.",
+          "Proposer·attester·aggregator duty가 매 slot 모든 validator에게 주어지지 않는 이유는 무엇이며, duty receipt에는 무엇이 남는가?",
         answerChecklist: [
           "epoch assignment",
           "validator index/pubkey",
@@ -87517,7 +87517,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Pre-Gloas mainnet의 12초 slot과 3333 BPS로 Prysm의 attestation due duration을 계산하고, valid block이 먼저 오는 경우를 설명하세요.",
+          "Pre-Gloas mainnet의 12초 slot과 3333 BPS라면 Prysm의 attestation due duration은 얼마이며, 유효 block이 먼저 오면 어떻게 되는가?",
         answerChecklist: [
           "12,000 milliseconds",
           "basis points denominator 10,000",
@@ -87534,7 +87534,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Slot-100 attestation SignRequest에 들어가는 key·slot·data·domain·root field와 local keymanager가 다시 검사하지 않는 것을 적으세요.",
+          "Slot-100 attestation의 SignRequest에는 key·slot·data·domain·root 가운데 어떤 값이 들어가며, local keymanager가 다시 검사하지 않는 것은 무엇인가?",
         answerChecklist: [
           "public key V37",
           "slot 100",
@@ -87551,7 +87551,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Local keystore와 remote signer의 secret custody·availability·authorization·timeout 경계를 비교하세요.",
+          "Local keystore와 remote signer는 secret 보관, 가용성, 권한 확인, timeout의 경계가 어떻게 다른가?",
         answerChecklist: [
           "local file/memory/password",
           "remote secret isolation",
@@ -87568,7 +87568,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Proposal double sign, attestation double vote와 surround vote를 각각 작은 epoch 예로 판정하세요.",
+          "Proposal 이중 서명, attestation double vote, surround vote를 각각 작은 epoch 예로 어떻게 판정하는가?",
         answerChecklist: [
           "same slot different block",
           "same target different data/root",
@@ -87584,7 +87584,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "EIP-3076 migration에서 source stop부터 destination signing enable까지 안전한 순서를 쓰세요.",
+          "EIP-3076 migration에서 source를 멈춘 때부터 destination의 서명을 켤 때까지 안전한 순서는 무엇인가?",
         answerChecklist: [
           "stop/fence source",
           "freeze export",
@@ -87602,7 +87602,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Prysm v7.3.1의 sign→local DB gate→submit 순서와 두 process가 같은 key를 쓸 때 남는 race를 구분해 방어를 설계하세요.",
+          "Prysm v7.3.1의 서명→local DB gate→제출 순서에서 두 process가 같은 key를 쓰면 어떤 경쟁 상태가 남으며, 어떻게 막아야 하는가?",
         answerChecklist: [
           "role and pubkey multilock is process local",
           "signature exists before local DB call",
@@ -87622,7 +87622,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Remote signer가 R1에 서명했지만 response가 사라진 뒤 R2 retry가 proposer slashing을 만드는 반례와 reconciliation을 설계하세요.",
+          "Remote signer가 R1에 서명했는데 응답이 사라진 뒤 R2로 재시도해 proposer slashing이 되는 반례는 무엇이며, 상태를 어떻게 맞춰야 하는가?",
         answerChecklist: [
           "stable duty ID",
           "R1 durable intent",
@@ -87643,7 +87643,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Head reorg가 attestation 준비 중 일어날 때 stale root와 slashable retry를 함께 막는 duty policy를 설계하세요.",
+          "Attestation을 준비하는 중에 head reorg가 일어난다면, 낡은 root와 slashing 대상 재시도를 함께 막는 duty 정책은 어떻게 짜야 할까?",
         answerChecklist: [
           "observation timing",
           "dependent/head root",
@@ -87665,7 +87665,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Conflict·double/surround·concurrency·timeout-after-success·DB crash·migration을 포함한 validator-client paired release matrix를 설계하세요.",
+          "충돌, double·surround, 동시성, 성공 뒤 timeout, DB crash, migration을 담은 validator client 짝 비교 release matrix는 어떻게 설계할까?",
         answerChecklist: [
           "same spec/SHA/duties",
           "allow/deny parity",
@@ -87690,28 +87690,28 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Ethereum Consensus Specifications — Honest Validator",
         href: "https://github.com/ethereum/consensus-specs/blob/aa16bb4c156184e9548a997d53efaf2a228a6304/specs/phase0/validator.md",
         problem:
-          "Validator가 chain head를 관찰해 proposer·attester·aggregator duty를 protocol time에 수행",
+          "Validator가 chain head를 관찰해 proposer·attester·aggregator duty를 protocol이 정한 시각에 수행",
         contribution:
           "Duty timing·input selection·publication의 normative behavior",
         assumptions:
           "고정한 spec commit·fork·network config와 synchronized clock",
         evidenceScope: "Ethereum validator protocol behavior",
         notClaim:
-          "Prysm key storage·retry·DB implementation이나 특정 missed-duty rate를 정하지 않음",
+          "Prysm의 key 저장·재시도·DB 구현이나 특정 missed-duty 비율은 정하지 않음",
         sectionId: "paper-ethereum-validator-spec",
       },
       {
         title: "EIP-3076 — Slashing Protection Interchange Format",
         href: "https://eips.ethereum.org/EIPS/eip-3076",
         problem:
-          "Validator client 사이에서 signing history를 이식하며 slashable 재서명을 방지",
+          "Validator client 사이에서 서명 history를 옮겨 slashing 대상이 되는 재서명을 방지",
         contribution:
-          "Signed block·attestation history의 interoperable JSON schema",
+          "서명한 block·attestation history를 서로 주고받는 JSON schema",
         assumptions:
           "Key identity·genesis validators root와 complete source export, single-writer cutover",
         evidenceScope: "Slashing-protection data interchange",
         notClaim:
-          "Source shutdown·atomic runtime signing·remote signer safety를 자동 보장하지 않음",
+          "Source 종료, 실행 중 서명의 원자성, remote signer의 안전성을 자동으로 보장하지는 않음",
         sectionId: "paper-eip3076",
       },
       {
@@ -87722,11 +87722,11 @@ export const ARTICLE_LEARNING: Readonly<
         contribution:
           "Prysm validator client implementation source와 release history",
         assumptions:
-          "Prysm v7.3.1 commit 96d418cd, complete BoltDB path와 표시한 local·Web3Signer backends",
+          "Prysm v7.3.1 commit 96d418cd, complete BoltDB 경로와 표시한 local·Web3Signer backend",
         evidenceScope:
-          "선택한 implementation snapshot의 duty·signing·failure behavior",
+          "고른 구현 snapshot의 duty·서명·장애 동작",
         notClaim:
-          "Moving branch·한 backend benchmark를 모든 deployment로 일반화하지 않음",
+          "계속 바뀌는 branch나 backend 하나의 benchmark를 모든 배포에 일반화하지 않음",
         sectionId: "paper-prysm-validator-source",
       },
     ],
@@ -97666,34 +97666,34 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/prysm-block-proposal": {
     entryLevel: true,
     entryNote:
-      "직전 Fulu block 352를 처리한 state에서 slot 353 proposer가 unsigned candidate를 요청하고 한 번 서명한다는 데서 시작합니다. Fork choice·Engine API·BLS·SSZ를 미리 안다고 가정하지 않습니다.",
+      "직전 Fulu block 352를 처리한 state에서 slot 353 proposer가 unsigned candidate(서명 전 후보)를 요청하고 한 번 서명하는 데서 시작한다. Fork choice·Engine API·BLS·SSZ를 미리 안다고 가정하지 않는다.",
     coreIdea:
-      "Prysm block proposal은 Fulu proposer lookahead로 duty를 확인한 validator client가 RANDAO reveal을 보내고, beacon node가 parent·consensus pools·execution payload로 candidate를 조립해 state root를 채운 뒤, validator client가 proposer signature와 local slashing gate를 거쳐 signed block과 sidecar를 전파하는 owner handoff입니다.",
+      "Prysm의 블록 제안은 일을 주고받으며 이어진다. Fulu proposer lookahead로 duty를 확인한 validator client가 RANDAO reveal을 보내면, beacon node가 parent·consensus pools·execution payload로 candidate를 조립해 state root를 채운다. 그 뒤 validator client가 proposer signature를 만들고 local slashing check를 거치면 signed block과 sidecar가 전파된다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "beacon-proposer-duty-identity",
-        role: "Fulu lookahead의 slot index와 proposer key가 제안 권한을 식별함을 설명합니다.",
+        role: "Fulu lookahead의 slot index와 proposer key가 제안 권한을 식별한다는 것을 설명한다.",
       },
       {
         id: "beacon-proposer-effective-balance-sampling",
-        role: "Lookahead를 만들 때 사용하는 Electra식 16-bit weighted sampling을 구분합니다.",
+        role: "Lookahead를 만들 때 쓰는 Electra식 16-bit weighted sampling을 구분한다.",
       },
       {
         id: "prysm-proposal-owner-handoff",
-        role: "Validator client와 beacon node가 duty·key와 parent·payload·state transition을 나누어 소유함을 추적합니다.",
+        role: "Validator client와 beacon node가 duty·key와 parent·payload·state transition을 어떻게 나눠 맡는지 따라간다.",
       },
       {
         id: "beacon-proposal-body-assembly",
-        role: "Fulu schema에 consensus pools와 local·builder execution data를 조립합니다.",
+        role: "Fulu schema에 consensus pools와 local·builder execution data를 조립한다.",
       },
       {
         id: "beacon-proposal-sign-publish-commit",
-        role: "State root가 채워진 block을 서명하고 slashing gate 뒤 전파하는 경계를 구분합니다.",
+        role: "State root가 채워진 block을 서명하고 slashing check 뒤 전파하는 순서를 구분한다.",
       },
       {
         id: "prysm-proposal-failure-boundary",
-        role: "Syncing·optimistic·payload·operation·slashing·broadcast 오류가 어느 결과를 남기지 않는지 설명합니다.",
+        role: "Syncing·optimistic·payload·operation·slashing·broadcast 오류가 어느 결과를 남기지 않는지 설명한다.",
       },
     ],
     conceptExplanations: [
@@ -97701,73 +97701,73 @@ export const ARTICLE_LEARNING: Readonly<
         id: "beacon-proposer-duty-identity",
         sectionId: "duty",
         intuition:
-          "Fulu proposal hot path는 proposer를 다시 추첨하지 않고 state lookahead에서 현재 slot의 index를 읽습니다.",
+          "Fulu 제안 요청 경로(hot path)는 proposer를 다시 추첨하지 않고 state lookahead에서 현재 slot의 index를 읽는다.",
         workedExample:
-          "Slot 353은 353 mod 32=1이므로 설명용 lookahead[1]=17에서 validator 17을 얻습니다.",
+          "Slot 353은 353 mod 32=1이므로 설명용 lookahead[1]=17에서 validator 17을 얻는다.",
         boundary:
-          "Lookahead 값은 특정 parent state와 fork에 속하며 slot 번호만으로 전역 고정된 값이 아닙니다.",
+          "Lookahead 값은 특정 parent state와 fork에 속하며 slot 번호만으로 전역에 고정되는 값이 아니다.",
         counterexample:
-          "Phase 0의 8-bit proposer 식을 Fulu request 시점에 직접 적용하면 실제 lookup 경로와 다른 결과를 설명하게 됩니다.",
+          "Phase 0의 8-bit proposer 식을 Fulu request 시점에 그대로 대면 실제 lookup 경로와 다른 결과를 설명하게 된다.",
       },
       {
         id: "beacon-proposer-effective-balance-sampling",
         sectionId: "duty",
         intuition:
-          "Lookahead를 만들 때는 같은 shuffled candidate 순서에서 effective balance가 큰 validator가 16-bit acceptance test를 더 자주 통과합니다.",
+          "Lookahead를 만들 때는 같은 shuffled candidate 순서에서 effective balance가 큰 validator일수록 16-bit acceptance test를 더 자주 통과한다.",
         workedExample:
-          "Electra 이후 비교는 b×65535≥Bmax×random16이며 최대 effective balance 후보는 모든 0..65535 값에서 통과합니다.",
+          "Electra 이후의 비교식은 b×65535≥Bmax×random16이며, effective balance가 최대인 후보는 0..65535의 모든 값에서 통과한다.",
         boundary:
-          "이 식은 lookahead precomputation의 내부 선택이며 slot 353 request hot path는 배열 조회입니다.",
+          "이 식은 lookahead를 미리 계산할 때의 내부 선택이고, slot 353 request 경로가 하는 일은 배열 조회다.",
         proofIdea:
-          "같은 state·seed·integer comparison이면 모든 정상 client가 같은 첫 통과 후보를 lookahead에 기록합니다.",
+          "State·seed·integer comparison이 같으면 모든 정상 client가 같은 첫 통과 후보를 lookahead에 기록한다.",
       },
       {
         id: "prysm-proposal-owner-handoff",
         sectionId: "request",
         intuition:
-          "Validator client가 key를 beacon node에 넘기지 않고 RANDAO와 block signature만 만들며, beacon node가 parent·pool·payload·state transition을 계산합니다.",
+          "Validator client는 key를 beacon node에 넘기지 않고 RANDAO와 block signature만 만들며, parent·pool·payload·state transition은 beacon node가 계산한다.",
         workedExample:
-          "Validator 17은 RANDAO reveal을 /eth/v3/validator/blocks/353에 보내고 unsigned Fulu candidate를 돌려받아 proposer domain으로 서명합니다.",
+          "Validator 17은 RANDAO reveal을 /eth/v3/validator/blocks/353에 보내고, 돌려받은 unsigned Fulu candidate를 proposer domain으로 서명한다.",
         boundary:
-          "Block production API 응답은 unsigned candidate이며 head·채택·finality가 아닙니다.",
+          "Block production API의 응답은 unsigned candidate일 뿐 head·채택·finality가 아니다.",
       },
       {
         id: "beacon-proposal-body-assembly",
         sectionId: "assembly",
         intuition:
-          "Fulu body는 consensus operation pool 결과와 local 또는 builder execution data를 fork schema에 맞춰 합친 값입니다.",
+          "Fulu body는 consensus operation pool의 결과와 local 또는 builder의 execution data를 fork schema에 맞춰 합친 값이다.",
         workedExample:
-          "Parent P352 위에서 attestations·slashings·deposits·exits·sync aggregate를 채우는 동안 local L353과 builder bid를 비교해 execution data 하나를 고릅니다.",
+          "Parent P352 위에서 attestations·slashings·deposits·exits·sync aggregate를 채우는 동안 local L353과 builder bid를 비교해 execution data 하나를 고른다.",
         boundary:
-          "Builder bid가 언제나 local payload의 대체재는 아니며 Gloas v4 경로와도 내부 구조가 다릅니다.",
+          "Builder bid가 언제나 local payload를 대신하는 것은 아니며, Gloas v4 경로와는 내부 구조도 다르다.",
       },
       {
         id: "beacon-proposal-sign-publish-commit",
         sectionId: "sign-publish",
         intuition:
-          "State root가 채워진 block root가 proposer signature의 대상이 되고 local slashing gate를 통과한 signed block만 beacon node에 제출됩니다.",
+          "State root까지 채워진 block의 root가 proposer signature의 대상이 되고, local slashing check를 통과한 signed block만 beacon node에 제출된다.",
         workedExample:
-          "Validator 17이 candidate 353에 서명하고 SlashableProposalCheck를 통과하면 block과 Fulu sidecar가 local receive와 gossip 경로로 전달됩니다.",
+          "Validator 17이 candidate 353에 서명하고 SlashableProposalCheck를 통과하면 block과 Fulu sidecar가 local receive와 gossip 경로로 전달된다.",
         boundary:
-          "Prysm v7.3.1 코드에서는 signature 생성이 local slashing check보다 먼저이며 성공 응답도 head·finality를 보장하지 않습니다.",
+          "Prysm v7.3.1 코드에서는 signature를 local slashing check보다 먼저 만들며, 성공 응답도 head·finality를 보장하지 않는다.",
         counterexample:
-          "같은 key를 여러 독립 client에서 운용하면 한 process의 multilock만으로 전역 double proposal을 막을 수 없습니다.",
+          "같은 key를 독립된 client 여럿에서 돌리면 한 process의 multilock만으로는 전역 double proposal을 막을 수 없다.",
       },
       {
         id: "prysm-proposal-failure-boundary",
         sectionId: "failure",
         intuition:
-          "각 오류는 unsigned candidate, signed submission, gossip 중 어느 단계까지 진행했는지에 따라 남지 않는 결과가 다릅니다.",
+          "오류마다 unsigned candidate, signed submission, gossip 가운데 어디까지 갔는지가 다르고, 그에 따라 남지 않는 결과도 다르다.",
         workedExample:
-          "Syncing node는 candidate를 만들지 않고, local payload 실패는 state root 이전에 멈추며, local slashing check 실패는 signature가 생겼어도 제출을 막습니다.",
+          "Syncing node는 candidate를 만들지 않고 local payload 실패는 state root를 채우기 전에 멈추며, local slashing check 실패는 signature가 생겼어도 제출을 막는다.",
         boundary:
-          "다중 node failover와 retry policy는 별도 실무 글의 결정입니다.",
+          "다중 node failover와 retry policy는 별도 실무 글에서 정할 일이다.",
       },
     ],
     conceptStages: [
       {
         label: "01 duty",
-        relation: "Fulu lookahead에서 slot 353 proposer를 읽습니다.",
+        relation: "Fulu lookahead에서 slot 353 proposer를 읽는다.",
         concepts: [
           "beacon-proposer-duty-identity",
           "beacon-proposer-effective-balance-sampling",
@@ -97776,13 +97776,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "02 request",
         relation:
-          "Validator client가 RANDAO를 서명해 unsigned candidate를 요청합니다.",
+          "Validator client가 RANDAO를 서명해 unsigned candidate를 요청한다.",
         concepts: ["prysm-proposal-owner-handoff"],
       },
       {
         label: "03 assemble",
         relation:
-          "Parent·consensus pools·execution data를 Fulu body와 state root로 묶습니다.",
+          "Parent·consensus pools·execution data를 Fulu body와 state root로 묶는다.",
         concepts: [
           "beacon-proposal-body-assembly",
           "beacon-block-state-root-postcondition",
@@ -97791,12 +97791,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "04 commit",
         relation:
-          "Proposer signature와 local slashing gate 뒤 block·sidecar를 전파합니다.",
+          "Proposer signature와 local slashing check 뒤에 block·sidecar를 전파한다.",
         concepts: ["beacon-proposal-sign-publish-commit"],
       },
       {
         label: "05 failure",
-        relation: "오류 지점별로 남지 않는 결과를 구분합니다.",
+        relation: "오류가 난 지점마다 남지 않는 결과를 구분한다.",
         concepts: ["prysm-proposal-failure-boundary"],
       },
     ],
@@ -97804,7 +97804,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Slot 353의 Fulu proposer index를 설명용 lookahead에서 계산하세요.",
+          "설명용 lookahead에서 Fulu slot 353의 proposer index를 구하면 얼마일까?",
         answerChecklist: [
           "353 mod 32",
           "1",
@@ -97820,7 +97820,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Fulu lookahead precomputation과 proposal hot path의 proposer 결정을 구분하세요.",
+          "Fulu lookahead를 미리 계산하는 일과 제안 요청 경로에서 proposer를 정하는 일은 어떻게 다를까?",
         answerChecklist: [
           "16-bit random",
           "65535",
@@ -97836,7 +97836,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Validator client와 beacon node의 block proposal 상태 소유권을 나누세요.",
+          "Block proposal에서 validator client와 beacon node는 각각 어떤 상태를 맡을까?",
         answerChecklist: [
           "duty",
           "validator key",
@@ -97853,7 +97853,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Fulu candidate body의 consensus와 execution 입력을 구분하세요.",
+          "Fulu candidate body에 들어가는 consensus 입력과 execution 입력은 각각 무엇일까?",
         answerChecklist: [
           "attestations",
           "slashings",
@@ -97870,7 +97870,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Block proposal과 block processing의 state-root 관계를 설명하세요.",
+          "Block proposal과 block processing은 state root를 두고 어떤 관계일까?",
         answerChecklist: [
           "proposal computes",
           "parent state",
@@ -97886,7 +97886,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Prysm v7.3.1에서 block signature와 local slashing check의 실제 순서를 쓰세요.",
+          "Prysm v7.3.1에서 block signature와 local slashing check는 실제로 어떤 순서일까?",
         answerChecklist: [
           "signBlock",
           "build signed block",
@@ -97902,7 +97902,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Syncing node, local payload failure, slashing check failure가 각각 어디서 proposal을 멈추는지 비교하세요.",
+          "Syncing node, local payload 실패, slashing check 실패는 각각 proposal을 어디서 멈출까?",
         answerChecklist: [
           "before candidate",
           "before state root",
@@ -97917,7 +97917,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Builder bid가 실패해도 Fulu proposal이 계속되는 조건과 실패하는 조건을 구분하세요.",
+          "Builder bid가 실패했을 때 Fulu proposal이 이어지는 조건과 실패하는 조건은 무엇일까?",
         answerChecklist: [
           "local payload available",
           "builder optional",
@@ -97936,7 +97936,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Candidate를 요청하는 사이 fork-choice parent가 P352에서 Q352로 바뀌었을 때 서명 전 상태 흐름을 추적하세요.",
+          "Candidate를 요청하는 사이 fork-choice parent가 P352에서 Q352로 바뀌면 서명 전 상태는 어떻게 흘러갈까?",
         answerChecklist: [
           "UpdateHead",
           "GetProposerHead",
@@ -97956,7 +97956,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Candidate transition에서 attestation signature 오류가 난 뒤 Prysm이 만드는 두 번째 candidate를 첫 candidate와 비교하세요.",
+          "Candidate transition에서 attestation signature 오류가 난 뒤 Prysm이 만드는 두 번째 candidate는 첫 candidate와 무엇이 다를까?",
         answerChecklist: [
           "transition error",
           "clear attestations",
@@ -97980,29 +97980,29 @@ export const ARTICLE_LEARNING: Readonly<
           "Ethereum consensus-specs v1.7.0-beta.4 @ aa16bb4c — proposer duties",
         href: "https://github.com/ethereum/consensus-specs/tree/aa16bb4c156184e9548a997d53efaf2a228a6304/specs",
         problem:
-          "Fulu state와 validator가 proposer lookahead·block body·state transition·signature를 같은 protocol로 해석",
+          "Fulu state와 validator가 proposer lookahead·block body·state transition·signature를 같은 protocol로 해석한다",
         contribution:
-          "Fulu lookahead, Electra proposer sampling과 validator proposal 절차 정의",
-        assumptions: "Spec commit aa16bb4c, Fulu state와 network preset 고정",
+          "Fulu lookahead, Electra proposer sampling과 validator proposal 절차를 정의한다",
+        assumptions: "Spec commit aa16bb4c, Fulu state와 network preset을 고정",
         evidenceScope:
           "Protocol proposer duty와 block construction correctness",
         notClaim:
-          "Prysm API package·builder policy·storage·latency를 규정하지 않음",
+          "Prysm API package·builder policy·storage·latency는 규정하지 않는다",
         sectionId: "evidence",
       },
       {
         title: "OffchainLabs Prysm v7.3.1 @ 96d418cd — block proposal",
         href: "https://github.com/OffchainLabs/prysm/tree/96d418cd964b083e37519a9df274030a1beac7db",
         problem:
-          "Protocol duty가 validator client·beacon node·EL·P2P 경계에서 구현되는 위치 확인",
+          "Protocol duty가 validator client·beacon node·EL·P2P 경계 어디에서 구현되는지 확인",
         contribution:
-          "Lookahead 조회, RANDAO·block 서명, parent·payload·pool 조립, root 계산과 publish 구현 제공",
+          "Lookahead 조회, RANDAO·block 서명, parent·payload·pool 조립, root 계산과 publish 구현을 제공한다",
         assumptions:
           "Prysm v7.3.1 commit 96d418cd, Fulu block과 paired EL 고정",
         evidenceScope:
           "선택한 source snapshot의 proposal call·error·assembly behavior",
         notClaim:
-          "Moving main, Gloas v4나 다른 client 내부 순서로 일반화하지 않음",
+          "계속 바뀌는 main, Gloas v4나 다른 client의 내부 순서로 일반화하지 않는다",
         sectionId: "evidence",
       },
     ],
@@ -98695,42 +98695,42 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/prysm-attestation": {
     entryLevel: true,
     entryNote:
-      "검증자 한 명의 ‘내가 본 head’라는 표가 어떻게 committee aggregate와 합의 입력이 되는지부터 시작합니다. Fork choice·Casper·BLS를 미리 안다고 가정하지 않습니다.",
+      "검증자 한 명의 ‘내가 본 head’라는 표가 어떻게 committee aggregate(위원회의 집계 표)와 합의 입력이 되는지부터 시작한다. Fork choice·Casper·BLS를 미리 안다고 가정하지 않는다.",
     coreIdea:
-      "Attestation은 state-dependent duty에서 관찰한 head와 source/target checkpoint를 domain-separated 서명으로 고정하고 committee subnet에서 동일 data끼리 집계해 fork choice와 finality에 전달하는 투표 lifecycle입니다.",
+      "Attestation은 state에 따라 정해지는 duty에서 관찰한 head와 source/target checkpoint를 domain-separated 서명(용도를 구분한 서명)으로 고정하고, committee subnet에서 data가 같은 것끼리 집계해 fork choice와 finality에 전달하는 투표의 lifecycle이다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "beacon-attestation-data-triple",
-        role: "Head와 source/target이 서로 다른 합의 질문에 답함을 구분합니다.",
+        role: "Head와 source/target이 서로 다른 합의 질문에 답한다는 점을 구분한다.",
       },
       {
         id: "attestation-dependent-root-duty",
-        role: "Slot·committee duty를 계산한 state root까지 identity에 포함합니다.",
+        role: "Slot·committee duty를 계산한 state root까지 identity(식별 정보)에 포함한다.",
       },
       {
         id: "attestation-signing-deadline",
-        role: "Block 관찰·slashing check·서명·publish의 시간 경계를 연결합니다.",
+        role: "Block 관찰·slashing check·서명·publish의 시간 경계를 잇는다.",
       },
       {
         id: "attestation-subnet-routing",
-        role: "Slot·committee를 fork-specific gossip subnet에 매핑합니다.",
+        role: "Slot·committee를 fork마다 정한 gossip subnet에 대응시킨다.",
       },
       {
         id: "attestation-aggregator-selection",
-        role: "Selection proof modulo로 기대 aggregator 수를 계산합니다.",
+        role: "Selection proof의 modulo로 기대 aggregator 수를 계산한다.",
       },
       {
         id: "attestation-bitlist-union",
-        role: "같은 data의 participant bits와 BLS signatures만 집계합니다.",
+        role: "같은 data의 participant bits와 BLS signatures만 집계한다.",
       },
       {
         id: "attestation-pool-subsumption",
-        role: "포함 관계로 중복 aggregate를 줄이되 conflicting data를 보존합니다.",
+        role: "포함 관계를 써서 중복 aggregate를 줄이되 conflicting data는 보존한다.",
       },
       {
         id: "prysm-attestation-release-gate",
-        role: "Reorg·duplicate·invalid signature·restart parity 뒤 성능을 비교합니다.",
+        role: "Reorg·duplicate·invalid signature·restart의 결과가 같은지 확인한 뒤에 성능을 비교한다.",
       },
     ],
     conceptExplanations: [
@@ -98738,91 +98738,91 @@ export const ARTICLE_LEARNING: Readonly<
         id: "beacon-attestation-data-triple",
         sectionId: "overview",
         intuition:
-          "한 표는 ‘현재 head’와 ‘finality에서 어느 checkpoint link를 지지하는가’를 함께 말합니다.",
+          "한 표는 ‘현재 head’와 ‘finality에서 어느 checkpoint link를 지지하는가’를 함께 말한다.",
         workedExample:
-          "Slot 35 표가 head H, source epoch 0 root S, target epoch 1 root T를 담으면 H는 LMD 최신 표, S→T는 FFG link로 쓰입니다.",
+          "Slot 35 표가 head H, source epoch 0 root S, target epoch 1 root T를 담으면 H는 LMD 최신 표로, S→T는 FFG link로 쓰인다.",
         boundary:
-          "Head가 최다 표를 받았다는 사실만으로 target이 즉시 finalized되지는 않습니다.",
+          "Head가 가장 많은 표를 받았다는 사실만으로 target이 곧바로 finalized되지는 않는다.",
       },
       {
         id: "attestation-dependent-root-duty",
         sectionId: "attestation-creation",
         intuition:
-          "Committee 배정은 state에 의존하므로 slot·index만 저장하면 reorg 뒤 다른 배정을 같은 duty로 오인할 수 있습니다.",
+          "Committee 배정은 state에 달려 있어서, slot·index만 저장하면 reorg 뒤의 다른 배정을 같은 duty로 잘못 알 수 있다.",
         workedExample:
-          "Root A에서 validator 9가 committee 2 position 17이었지만 root B에서 position이 바뀌면 A bitlist를 폐기합니다.",
+          "Root A에서 validator 9가 committee 2 position 17이었는데 root B에서 position이 바뀌면 A의 bitlist를 버린다.",
         boundary:
-          "Epoch number가 같아도 dependent root가 다르면 동일 assignment라 가정하지 않습니다.",
+          "Epoch number가 같아도 dependent root가 다르면 같은 assignment라고 가정하지 않는다.",
       },
       {
         id: "attestation-signing-deadline",
         sectionId: "attestation-creation",
         intuition:
-          "Block을 기다려 더 정확한 head를 보되 slot 안의 protocol due time과 slashing safety를 넘길 수 없습니다.",
+          "Block을 기다리면 더 정확한 head를 볼 수 있지만, slot 안의 protocol due time과 slashing safety를 넘길 수는 없다.",
         workedExample:
-          "Expected block이 due time 전에 도착하면 즉시 head를 읽고 서명하며, 늦으면 현재 view로 한 번 서명하고 뒤늦은 block 때문에 재서명하지 않습니다.",
+          "Expected block이 due time 전에 도착하면 바로 head를 읽고 서명하며, 늦으면 현재 view로 한 번 서명하고 뒤늦은 block 때문에 다시 서명하지 않는다.",
         boundary:
-          "빠른 publish를 위해 durable slashing check를 생략하지 않습니다.",
+          "빨리 publish하려고 durable slashing check(저장이 보장되는 충돌 검사)를 생략하지 않는다.",
         counterexample:
-          "늦은 reorg마다 같은 target epoch에 새 root를 서명하면 double vote가 됩니다.",
+          "늦은 reorg 때마다 같은 target epoch에 새 root를 서명하면 double vote가 된다.",
       },
       {
         id: "attestation-subnet-routing",
         sectionId: "aggregation",
         intuition:
-          "Committee 투표를 모든 peer에게 뿌리지 않고 계산 가능한 subnet으로 나눕니다.",
+          "Committee 투표를 모든 peer에게 뿌리지 않고, 계산으로 알 수 있는 subnet으로 나눈다.",
         workedExample:
           "S=32, c=4, slot=35, committee=2, N=64이면 subnet=(4×3+2) mod 64=14입니다.",
         boundary:
-          "Subnet은 유효성이나 vote weight를 바꾸지 않으며 fork별 mapping을 고정합니다.",
+          "Subnet은 유효성이나 vote weight를 바꾸지 않으며, mapping은 fork별로 고정한다.",
       },
       {
         id: "attestation-aggregator-selection",
         sectionId: "aggregation",
         intuition:
-          "개인키로 만든 slot proof의 hash를 추첨표로 사용해 committee 크기에 비례한 평균 aggregator 수를 얻습니다.",
+          "개인키로 만든 slot proof의 hash를 추첨표로 써서, committee 크기가 달라도 평균 aggregator 수를 맞춘다.",
         workedExample:
-          "Committee 128명, 목표 16명이면 modulo 8이므로 각 validator는 약 1/8 확률로 선택됩니다.",
+          "Committee 128명에 목표가 16명이면 modulo는 8이므로 각 validator는 약 1/8 확률로 선택된다.",
         boundary:
-          "정확히 16명이 보장되는 것이 아니며 proof domain·slot을 검증해야 합니다.",
+          "정확히 16명이 보장되는 것은 아니며, proof의 domain·slot을 검증해야 한다.",
       },
       {
         id: "attestation-bitlist-union",
         sectionId: "aggregation",
         intuition:
-          "같은 문장에 동의한 서명만 합치고 누가 참여했는지는 committee position bits로 남깁니다.",
+          "같은 내용에 동의한 서명만 합치고, 누가 참여했는지는 committee position bits로 남긴다.",
         workedExample:
-          "Data D에 bit {1}과 {4,7}인 votes를 합치면 {1,4,7}과 세 signature aggregate가 됩니다.",
+          "Data D에 bit {1}과 {4,7}인 votes를 합치면 {1,4,7}과 세 signature의 aggregate가 된다.",
         boundary:
-          "Head/source/target 중 하나라도 다른 data를 OR하거나 signature aggregate하지 않습니다.",
+          "Head/source/target 중 하나라도 다른 data는 OR하지도, signature aggregate하지도 않는다.",
         counterexample:
-          "서로 다른 root의 bit를 OR하면 어떤 public key가 어느 message에 서명했는지 검증할 수 없습니다.",
+          "서로 다른 root의 bit를 OR하면 어떤 public key가 어느 message에 서명했는지 검증할 수 없다.",
       },
       {
         id: "attestation-pool-subsumption",
         sectionId: "pool-inclusion",
         intuition:
-          "같은 data에서 더 큰 aggregate가 작은 aggregate의 참여자를 모두 포함하면 작은 후보는 block 공간에 새 정보를 주지 않습니다.",
+          "같은 data에서 더 큰 aggregate가 작은 aggregate의 참여자를 모두 포함하면, 작은 후보는 block 공간에 새 정보를 주지 않는다.",
         workedExample:
-          "A bits {1,4,7}가 B {1,4}를 포함하면 B를 제거하지만 C가 다른 target root이면 별도 conflict 후보로 둡니다.",
+          "A bits {1,4,7}이 B {1,4}를 포함하면 B를 제거하지만, C의 target root가 다르면 별도의 conflict 후보로 둔다.",
         boundary:
-          "Bit 수만 비교해 다른 AttestationData를 중복으로 처리하지 않습니다.",
+          "Bit 수만 비교해 서로 다른 AttestationData를 중복으로 처리하지 않는다.",
       },
       {
         id: "prysm-attestation-release-gate",
         sectionId: "pool-inclusion",
         intuition:
-          "최적화한 pool·aggregation 경로가 같은 vote를 같은 이유로 accept/reject하는지 검사합니다.",
+          "최적화한 pool·aggregation 경로가 같은 vote를 같은 이유로 accept/reject하는지 검사한다.",
         workedExample:
-          "Stale duty, wrong subnet, bad selection proof, overlapping bits, conflicting data와 crash/restart를 paired 실행합니다.",
+          "Stale duty, wrong subnet, bad selection proof, overlapping bits, conflicting data와 crash/restart를 같은 입력으로 짝지어 실행한다.",
         boundary:
-          "Aggregate count 감소나 throughput만으로 합의 parity를 입증하지 않습니다.",
+          "Aggregate 수가 줄었거나 throughput이 올랐다는 것만으로는 합의 결과가 같다고 입증되지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "01 observe",
-        relation: "Duty root와 head/source/target 관찰을 고정합니다.",
+        relation: "Duty root와 head/source/target 관찰을 고정한다.",
         concepts: [
           "attestation-dependent-root-duty",
           "beacon-attestation-data-triple",
@@ -98830,7 +98830,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 sign",
-        relation: "Deadline 안에서 slashing-safe signature를 만듭니다.",
+        relation: "Deadline 안에 slashing에 걸리지 않는 서명을 만든다.",
         concepts: [
           "attestation-signing-deadline",
           "validator-slashing-protection-predicates",
@@ -98838,13 +98838,13 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 route",
-        relation: "Committee vote를 올바른 subnet으로 보냅니다.",
+        relation: "Committee vote를 올바른 subnet으로 보낸다.",
         concepts: ["attestation-subnet-routing"],
       },
       {
         label: "04 aggregate",
         relation:
-          "Selection proof와 같은-data bit/signature aggregation을 검증합니다.",
+          "Selection proof와, data가 같은 표의 bit/signature aggregation을 검증한다.",
         concepts: [
           "attestation-aggregator-selection",
           "attestation-bitlist-union",
@@ -98852,7 +98852,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "05 include",
-        relation: "Pool subsumption과 release parity를 확인합니다.",
+        relation: "Pool의 subsumption(포함 관계 정리)과 release 결과가 같은지 확인한다.",
         concepts: [
           "attestation-pool-subsumption",
           "prysm-attestation-release-gate",
@@ -98863,7 +98863,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Attestation의 head·source·target이 각각 답하는 합의 질문을 구분하세요.",
+          "Attestation의 head·source·target은 각각 어떤 합의 질문에 답하는가? 구분해 보자.",
         answerChecklist: [
           "head root",
           "LMD latest vote",
@@ -98880,7 +98880,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Root A에서 받은 committee duty가 reorg 후 root B로 바뀌었을 때 처리 순서를 쓰세요.",
+          "Root A에서 받은 committee duty가 reorg 뒤 root B로 바뀌었다면 어떤 순서로 처리해야 할까?",
         answerChecklist: [
           "dependent root",
           "detect reorg",
@@ -98897,7 +98897,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Expected block이 늦게 도착하는 slot에서 attestation timing과 재서명 금지를 설명하세요.",
+          "Expected block이 늦게 도착하는 slot에서는 attestation을 언제 서명하며, 왜 다시 서명하면 안 될까?",
         answerChecklist: [
           "wait condition",
           "due time",
@@ -98914,7 +98914,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "S=32, c=4, slot=35, committee=2, N=64의 subnet을 계산하세요.",
+          "S=32, c=4, slot=35, committee=2, N=64일 때 subnet은 몇 번인가?",
         answerChecklist: [
           "35 mod 32=3",
           "4×3=12",
@@ -98930,7 +98930,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Committee 128명과 target aggregator 16명에서 selection modulo와 기대 인원을 계산하세요.",
+          "Committee 128명에 target aggregator가 16명이면 selection modulo와 기대 인원은 얼마일까?",
         answerChecklist: [
           "128/16",
           "modulo 8",
@@ -98947,7 +98947,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Bits {1}, {4,7}의 같은-data votes와 다른 target vote를 어떻게 집계할지 설명하세요.",
+          "Data가 같은 bits {1}, {4,7}의 votes와 target이 다른 vote는 어떻게 집계해야 할까?",
         answerChecklist: [
           "data equality",
           "union {1,4,7}",
@@ -98964,7 +98964,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Epoch-boundary reorg와 network delay가 동시에 발생할 때 slash-safe attestation state machine을 설계하세요.",
+          "Epoch 경계의 reorg와 network delay가 동시에 생길 때, slashing에 걸리지 않는 attestation state machine은 어떻게 설계할까?",
         answerChecklist: [
           "old/new dependent root",
           "duty invalidation",
@@ -98986,7 +98986,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Overlapping aggregates A={1,4,7}, B={4,8}, C={1,4}의 merge·subsumption 정책을 설계하세요.",
+          "겹치는 aggregate A={1,4,7}, B={4,8}, C={1,4}의 merge·subsumption 정책은 어떻게 설계할까?",
         answerChecklist: [
           "same data first",
           "overlap signature danger",
@@ -99007,7 +99007,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Fork schema가 index에서 committee_bits로 바뀌는 경계의 subnet·pool migration을 설계하세요.",
+          "Fork schema가 index에서 committee_bits로 바뀌는 경계에서 subnet·pool 이전은 어떻게 설계할까?",
         answerChecklist: [
           "activation epoch",
           "fork schema",
@@ -99028,7 +99028,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Duty·timing·subnet·selection proof·aggregation·pool·reorg·restart release matrix를 설계하세요.",
+          "Duty·timing·subnet·selection proof·aggregation·pool·reorg·restart를 모두 덮는 release 검사표는 어떻게 설계할까?",
         answerChecklist: [
           "pinned spec/Prysm/fork",
           "same fixtures",
@@ -99078,42 +99078,42 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/prysm-sync-committee": {
     entryLevel: true,
     entryNote:
-      "전체 state를 실행하지 않는 light client가 trusted checkpoint에서 새 header를 따라가는 문제부터 시작합니다. Committee·BLS aggregate·Merkle proof를 미리 안다고 가정하지 않습니다.",
+      "전체 state를 실행하지 않는 light client가 trusted checkpoint에서 새 header를 따라가는 문제부터 시작한다. Committee·BLS aggregate·Merkle proof를 미리 안다고 가정하지 않는다.",
     coreIdea:
-      "Sync committee는 기간별로 고정된 validator position들이 매 slot head root에 별도 domain으로 서명하고 subnet contribution과 SyncAggregate로 압축되어 light client가 trusted state commitment에서 새 header를 제한적으로 검증하게 하는 경로입니다.",
+      "Sync committee는 기간별로 고정된 validator position들이 매 slot head root에 별도 domain으로 서명하고, 그 서명이 subnet contribution과 SyncAggregate로 압축되어 light client가 trusted state commitment에서 새 header를 제한적으로 검증하게 하는 경로다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "sync-committee-period-membership",
-        role: "Current/next committee가 state에 commitment되는 기간 역할을 설명합니다.",
+        role: "Current/next committee가 state에 commitment되는 기간 역할을 설명한다.",
       },
       {
         id: "sync-committee-selection-with-replacement",
-        role: "Effective-balance weighted sampling이 중복 position을 허용함을 구분합니다.",
+        role: "Effective-balance weighted sampling이 중복 position을 허용함을 구분한다.",
       },
       {
         id: "sync-committee-message-domain",
-        role: "Block root 서명을 attestation과 분리하는 signing identity를 계산합니다.",
+        role: "Block root 서명을 attestation과 분리하는 signing identity를 계산한다.",
       },
       {
         id: "sync-subcommittee-contribution",
-        role: "Subnet별 같은-root messages를 contribution으로 집계합니다.",
+        role: "Subnet마다 같은 root의 messages를 contribution으로 집계한다.",
       },
       {
         id: "sync-aggregate-participant-binding",
-        role: "Local bits를 전체 position과 public keys에 정확히 연결합니다.",
+        role: "Local bits를 전체 position과 public keys에 정확히 연결한다.",
       },
       {
         id: "light-client-sync-update-trust-boundary",
-        role: "Trusted root·Merkle branch·participation·signature와 full-node 검증을 구분합니다.",
+        role: "Trusted root·Merkle branch·participation·signature 검증과 full-node 검증을 구분한다.",
       },
       {
         id: "sync-committee-reward-separation",
-        role: "Participant delta와 proposer inclusion reward를 분리합니다.",
+        role: "Participant delta와 proposer inclusion reward를 분리한다.",
       },
       {
         id: "prysm-sync-committee-release-gate",
-        role: "Duplicate positions·wrong root/bit·period transition·restart parity를 검사합니다.",
+        role: "Duplicate positions·wrong root/bit·period transition·restart parity를 검사한다.",
       },
     ],
     conceptExplanations: [
@@ -99121,91 +99121,91 @@ export const ARTICLE_LEARNING: Readonly<
         id: "sync-committee-period-membership",
         sectionId: "overview",
         intuition:
-          "Light client가 매 slot 전체 validator set을 알 필요가 없도록 state가 일정 기간의 대표 public-key positions를 약속합니다.",
+          "Light client가 매 slot 전체 validator set을 알지 않아도 되도록 state가 일정 기간의 대표 public-key positions를 약속해 둔다.",
         workedExample:
-          "Mainnet preset의 512 positions가 256 epochs 동안 current committee로 쓰이고 state는 next committee도 함께 보관합니다.",
+          "Mainnet preset의 512 positions는 256 epochs 동안 current committee로 쓰이고, state는 next committee도 함께 보관한다.",
         boundary:
-          "512·256은 preset 값이며 이 위원회 서명만으로 full-state validity나 finality를 자동 보장하지 않습니다.",
+          "512·256은 preset 값이며 이 위원회 서명만으로 full-state validity나 finality가 자동으로 보장되지는 않는다.",
       },
       {
         id: "sync-committee-selection-with-replacement",
         sectionId: "participation",
         intuition:
-          "Proposer sampling과 비슷한 balance-weighted acceptance를 position 수만큼 반복하며 뽑힌 validator를 후보에서 제거하지 않습니다.",
+          "Proposer sampling과 비슷한 balance-weighted acceptance를 position 수만큼 반복하는데, 뽑힌 validator를 후보에서 빼지 않는다.",
         workedExample:
-          "Validator 7이 position 3과 201에 두 번 뽑히면 같은 signature를 해당 두 participant positions에 연결할 수 있습니다.",
+          "Validator 7이 position 3과 201에 두 번 뽑히면 같은 signature를 그 두 participant positions에 연결할 수 있다.",
         boundary:
-          "Unique validator 수와 committee position 수를 같다고 두지 않습니다.",
+          "Unique validator 수와 committee position 수를 같다고 두지 않는다.",
         counterexample:
-          "Bit count를 unique validator count로 읽으면 duplicate position의 weight와 public-key list가 어긋납니다.",
+          "Bit count를 unique validator count로 읽으면 duplicate position의 weight와 public-key list가 어긋난다.",
       },
       {
         id: "sync-committee-message-domain",
         sectionId: "participation",
         intuition:
-          "같은 block root라도 sync 역할용 domain을 더해 다른 BLS 역할의 signature로 재사용하지 못하게 합니다.",
+          "같은 block root라도 sync 역할용 domain을 더해서, 다른 BLS 역할의 signature로 다시 쓰지 못하게 한다.",
         workedExample:
-          "HTR(blockRoot, D_sync)에 서명하므로 D_attester로 만든 signature는 sync verification을 통과하지 않습니다.",
+          "HTR(blockRoot, D_sync)에 서명하므로 D_attester로 만든 signature는 sync verification을 통과하지 않는다.",
         boundary:
-          "서명은 member가 그 root를 보았다는 표이며 block transition 전체의 유효성 증명은 아닙니다.",
+          "서명은 member가 그 root를 보았다는 표이지 block transition 전체가 유효하다는 증명은 아니다.",
       },
       {
         id: "sync-subcommittee-contribution",
         sectionId: "contribution",
         intuition:
-          "512-position 전체 message를 한 곳에서 모으지 않고 preset subnet별로 같은 slot·root의 bits와 signatures를 먼저 줄입니다.",
+          "512-position 전체의 message를 한 곳에서 모으지 않고, preset subnet마다 같은 slot·root의 bits와 signatures를 먼저 줄인다.",
         workedExample:
-          "4 subnet이면 각 128-position 구간의 aggregator가 contribution을 만들고 proposer가 최대 네 구간을 결합합니다.",
+          "4 subnet이면 128-position 구간마다 aggregator가 contribution을 만들고 proposer가 최대 네 구간을 결합한다.",
         boundary:
-          "다른 block root나 subcommittee index의 signature를 같은 contribution에 섞지 않습니다.",
+          "다른 block root나 subcommittee index의 signature를 같은 contribution에 섞지 않는다.",
       },
       {
         id: "sync-aggregate-participant-binding",
         sectionId: "contribution",
         intuition:
-          "Signature 하나만으로는 서명자 집합을 모르므로 전체 committee bitvector의 set position과 public-key 순서를 함께 검증합니다.",
+          "Signature 하나만으로는 서명자 집합을 알 수 없으니 전체 committee bitvector의 set position과 public-key 순서를 함께 검증한다.",
         workedExample:
-          "Subnet 2 local bit 5는 전체 position 2×128+5=261에 놓고 그 position pubkey를 aggregate verification에 사용합니다.",
+          "Subnet 2의 local bit 5는 전체 position 2×128+5=261에 놓고, 그 position의 pubkey를 aggregate verification에 쓴다.",
         boundary:
-          "Validator index와 duplicate 가능한 committee position을 혼동하지 않습니다.",
+          "Validator index와 중복될 수 있는 committee position을 혼동하지 않는다.",
       },
       {
         id: "light-client-sync-update-trust-boundary",
         sectionId: "light-client-verification",
         intuition:
-          "Light client는 신뢰한 root에서 committee와 새 header까지 이어지는 짧은 cryptographic chain만 검증합니다.",
+          "Light client는 신뢰한 root에서 committee와 새 header까지 이어지는 짧은 cryptographic chain만 검증한다.",
         workedExample:
-          "Bootstrap committee branch, update participation bits와 BLS signature, finalized/next-committee branch를 확인해 optimistic 또는 finalized header를 갱신합니다.",
+          "Bootstrap committee branch, update의 participation bits와 BLS signature, finalized/next-committee branch를 확인해 optimistic 또는 finalized header를 갱신한다.",
         boundary:
-          "단순 과반·aggregate signature 하나를 full node의 execution/state-transition 검증과 동급으로 보지 않습니다.",
+          "단순 과반이나 aggregate signature 하나를 full node의 execution/state-transition 검증과 같은 급으로 보지 않는다.",
         counterexample:
-          "신뢰 anchor 없이 공격자가 준 committee와 그 committee의 self-signature만 확인하면 순환 신뢰가 됩니다.",
+          "신뢰 anchor 없이 공격자가 준 committee와 그 committee의 self-signature만 확인하면 순환 신뢰가 된다.",
       },
       {
         id: "sync-committee-reward-separation",
         sectionId: "contribution",
         intuition:
-          "서명한 member와 이를 block에 포함한 proposer가 서로 다른 일을 하므로 reward 항목도 분리됩니다.",
+          "서명한 member와 그 서명을 block에 넣은 proposer는 서로 다른 일을 했으므로 reward 항목도 나뉜다.",
         workedExample:
-          "Set bit member는 participant delta를, 다음 block proposer는 포함된 참여에 따른 proposer 부분을 fork별 integer formula로 받습니다.",
-        boundary: "고정 ETH 금액이나 일반 validator APR로 일반화하지 않습니다.",
+          "Set bit의 member는 participant delta를 받고, 다음 block proposer는 포함한 참여에 따른 proposer 몫을 fork별 integer formula로 받는다.",
+        boundary: "고정 ETH 금액이나 일반 validator APR로 일반화하지 않는다.",
       },
       {
         id: "prysm-sync-committee-release-gate",
         sectionId: "light-client-verification",
         intuition:
-          "빠른 contribution과 light-client path가 participant identity와 update 결과를 바꾸지 않는지 먼저 검사합니다.",
+          "Contribution과 light-client path를 빠르게 만들어도 participant identity와 update 결과가 바뀌지 않는지 먼저 검사한다.",
         workedExample:
-          "Duplicate position, wrong subnet offset/root/domain, insufficient participation, period rotation, reorg와 crash를 paired 실행합니다.",
+          "Duplicate position, wrong subnet offset/root/domain, insufficient participation, period rotation, reorg와 crash를 짝지어 실행한다.",
         boundary:
-          "BLS verification throughput만으로 update trust parity를 입증하지 않습니다.",
+          "BLS verification throughput만으로는 update의 trust parity를 입증하지 못한다.",
       },
     ],
     conceptStages: [
       {
         label: "01 membership",
         relation:
-          "Current/next period positions와 trusted commitment를 고정합니다.",
+          "Current/next period positions와 trusted commitment를 고정한다.",
         concepts: [
           "sync-committee-period-membership",
           "sync-committee-selection-with-replacement",
@@ -99213,18 +99213,18 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 message",
-        relation: "매 slot head root에 sync domain으로 서명합니다.",
+        relation: "매 slot head root에 sync domain으로 서명한다.",
         concepts: ["sync-committee-message-domain"],
       },
       {
         label: "03 contribution",
-        relation: "Subnet-local participant bits와 signatures를 집계합니다.",
+        relation: "Subnet-local participant bits와 signatures를 집계한다.",
         concepts: ["sync-subcommittee-contribution"],
       },
       {
         label: "04 update",
         relation:
-          "전체 position binding과 Merkle branch로 light-client update를 검증합니다.",
+          "전체 position binding과 Merkle branch로 light-client update를 검증한다.",
         concepts: [
           "sync-aggregate-participant-binding",
           "light-client-sync-update-trust-boundary",
@@ -99232,7 +99232,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "05 account/release",
-        relation: "Reward owner와 release parity를 분리합니다.",
+        relation: "Reward를 받는 주체와 release parity를 분리한다.",
         concepts: [
           "sync-committee-reward-separation",
           "prysm-sync-committee-release-gate",
@@ -99243,15 +99243,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Mainnet preset의 512 positions와 256 epochs가 각각 무엇을 뜻하며 무엇을 보장하지 않는지 설명하세요.",
+          "Mainnet preset의 512 positions와 256 epochs가 각각 무엇을 뜻하고 무엇은 보장하지 않는지 설명해 보자.",
         answerChecklist: [
-          "committee positions",
-          "period duration",
+          "위원회 position",
+          "period 길이",
           "current/next state",
-          "preset",
-          "not unique validators",
-          "not full state",
-          "not automatic finality",
+          "preset 값",
+          "고유 validator 수가 아님",
+          "full state가 아님",
+          "자동 finality가 아님",
           "trusted commitment",
         ],
         requiredConcepts: ["sync-committee-period-membership"],
@@ -99260,16 +99260,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "한 validator가 sync committee에 두 번 뽑힌 사례에서 position과 identity를 구분하세요.",
+          "한 validator가 sync committee에 두 번 뽑힌 사례에서 position과 identity를 구분해 보자.",
         answerChecklist: [
-          "sampling with replacement",
-          "same validator index",
-          "two positions",
-          "two bits",
-          "pubkey repeated",
-          "unique count differs",
-          "subnets possibly multiple",
-          "deduplicated publish topics",
+          "replacement를 허용한 sampling",
+          "같은 validator index",
+          "position 두 개",
+          "bit 두 개",
+          "pubkey 반복",
+          "unique 수는 다름",
+          "subnet이 여럿일 수 있음",
+          "publish topic 중복 제거",
         ],
         requiredConcepts: ["sync-committee-selection-with-replacement"],
         sectionId: "participation",
@@ -99277,16 +99277,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "같은 block root의 attester signature가 sync signature로 검증되지 않는 이유를 signing-root 식으로 설명하세요.",
+          "같은 block root의 attester signature가 sync signature로 검증되지 않는 이유를 signing-root 식으로 설명해 보자.",
         answerChecklist: [
           "object root",
           "sync domain",
           "attester domain",
-          "fork/genesis context",
-          "different signing root",
+          "fork/genesis 문맥",
+          "다른 signing root",
           "BLS signature",
-          "replay separation",
-          "not block validity",
+          "역할 간 재사용 분리",
+          "block 유효성 증명이 아님",
         ],
         requiredConcepts: ["sync-committee-message-domain"],
         sectionId: "participation",
@@ -99294,15 +99294,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "512 positions, 4 subnet일 때 subcommittee size와 subnet 2 local bit 5의 global position을 계산하세요.",
+          "512 positions에 4 subnet일 때 subcommittee size와, subnet 2 local bit 5의 global position을 계산해 보자.",
         answerChecklist: [
           "512/4",
           "128",
           "offset 256",
           "+5",
           "global 261",
-          "position not validator index",
-          "root equality",
+          "position은 validator index가 아님",
+          "root가 같아야 함",
           "bitvector",
         ],
         requiredConcepts: [
@@ -99314,17 +99314,17 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Sync contribution aggregator modulo 식의 각 기호와 selection proof 검증을 설명하세요.",
+          "Sync contribution aggregator modulo 식의 각 기호와 selection proof 검증을 설명해 보자.",
         answerChecklist: [
-          "committee size",
-          "subnet count",
-          "target aggregators",
+          "committee 크기",
+          "subnet 수",
+          "목표 aggregator 수",
           "max 1",
           "slot",
           "subcommittee index",
           "domain",
-          "hash modulo zero",
-          "expected not exact",
+          "hash modulo가 0",
+          "기대값이며 정확한 수가 아님",
         ],
         requiredConcepts: ["sync-subcommittee-contribution"],
         sectionId: "contribution",
@@ -99332,7 +99332,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "LightClientBootstrap에서 update 채택까지 확인할 evidence를 순서대로 나열하세요.",
+          "LightClientBootstrap에서 update를 채택하기까지 확인할 evidence를 순서대로 적어 보자.",
         answerChecklist: [
           "trusted block root",
           "committee branch",
@@ -99341,8 +99341,8 @@ export const ARTICLE_LEARNING: Readonly<
           "aggregate signature",
           "finality branch",
           "next committee branch",
-          "update selection",
-          "optimistic/finalized distinction",
+          "update 선택",
+          "optimistic과 finalized 구분",
         ],
         requiredConcepts: ["light-client-sync-update-trust-boundary"],
         sectionId: "light-client-verification",
@@ -99350,17 +99350,17 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Duplicate positions가 두 subnet에 걸친 validator message·contribution 처리를 설계하세요.",
+          "Duplicate positions가 두 subnet에 걸친 validator의 message·contribution 처리를 설계해 보자.",
         answerChecklist: [
-          "one validator identity",
-          "multiple positions",
-          "distinct subnet topics",
-          "message copies",
+          "validator identity 하나",
+          "여러 position",
+          "서로 다른 subnet topic",
+          "message 사본",
           "local bits",
-          "global offsets",
-          "repeated pubkey",
-          "aggregate verification",
-          "no unique-count shortcut",
+          "global offset",
+          "반복되는 pubkey",
+          "aggregate 검증",
+          "unique 수로 줄이지 않음",
         ],
         requiredConcepts: [
           "sync-committee-selection-with-replacement",
@@ -99372,17 +99372,17 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Period 경계 reorg에서 current/next committee와 light-client update를 안전하게 되돌리는 절차를 설계하세요.",
+          "Period 경계에서 reorg가 났을 때 current/next committee와 light-client update를 안전하게 되돌리는 절차를 설계해 보자.",
         answerChecklist: [
           "trusted checkpoint",
-          "period boundary",
-          "old/new state root",
+          "period 경계",
+          "이전·새 state root",
           "committee branch",
-          "invalidate stale update",
-          "reverify signature",
-          "finalized invariant",
-          "optimistic rollback",
-          "restart persistence",
+          "낡은 update 무효화",
+          "signature 재검증",
+          "finalized 불변 조건",
+          "optimistic 되돌리기",
+          "restart 뒤 보존",
         ],
         requiredConcepts: [
           "sync-committee-period-membership",
@@ -99393,17 +99393,17 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Valid BLS aggregate지만 participant bits와 pubkey ordering이 틀린 공격을 진단하세요.",
+          "BLS aggregate는 유효하지만 participant bits와 pubkey ordering이 틀린 공격을 진단해 보자.",
         answerChecklist: [
-          "same root",
-          "bit positions",
-          "committee order",
-          "duplicate pubkeys",
+          "같은 root",
+          "bit position",
+          "committee 순서",
+          "중복 pubkey",
           "subnet offset",
-          "selected pubkeys",
-          "aggregate verify failure or wrong claim",
+          "고른 pubkeys",
+          "aggregate 검증 실패 또는 잘못된 주장",
           "branch commitment",
-          "reject update",
+          "update 거절",
         ],
         requiredConcepts: ["sync-aggregate-participant-binding"],
         sectionId: "contribution",
@@ -99411,18 +99411,18 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Membership·duplicate·domain·subnet·bit offset·light-client branch·reorg·restart release matrix를 설계하세요.",
+          "Membership·duplicate·domain·subnet·bit offset·light-client branch·reorg·restart를 아우르는 release matrix를 설계해 보자.",
         answerChecklist: [
-          "pinned spec/Prysm/preset",
-          "same fixture",
-          "period rotation",
+          "spec/Prysm/preset 고정",
+          "같은 fixture",
+          "period 교체",
           "duplicate positions",
-          "wrong domain/root",
-          "wrong subnet/offset",
+          "잘못된 domain/root",
+          "잘못된 subnet/offset",
           "participation",
           "Merkle branches",
           "restart",
-          "parity before performance",
+          "성능보다 parity 먼저",
         ],
         requiredConcepts: ["prysm-sync-committee-release-gate"],
         sectionId: "light-client-verification",

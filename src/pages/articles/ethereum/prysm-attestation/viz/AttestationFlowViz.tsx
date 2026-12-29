@@ -17,65 +17,65 @@ const LABELS = [
 
 const SCENES = [
   {
-    question: "Validator 17은 언제, 어느 위원회에서 투표합니까?",
-    answer: "Slot 352·committee 2·position 17이라는 duty를 받습니다.",
+    question: "Validator 17은 언제, 어느 위원회에서 투표할까?",
+    answer: "Slot 352·committee 2·position 17이라는 duty를 받는다.",
     object: "dependent root · validator index · slot · committee",
     receipt: "duty@B352",
-    next: "무엇을 보고 투표해야 합니까?",
+    next: "무엇을 보고 투표해야 할까?",
   },
   {
-    question: "Attestation 한 장에는 왜 root가 세 개나 들어갑니까?",
+    question: "Attestation 한 장에는 왜 root가 세 개나 들어갈까?",
     answer:
-      "현재 head B352, 이미 justified된 source J, 이번 epoch의 target T를 한 투표에 담습니다.",
+      "현재 head B352, 이미 justified된 source J, 이번 epoch의 target T를 한 투표에 담는다.",
     object: "head=B352 · source=J10 · target=T11",
     receipt: "AttestationData",
-    next: "서명만 맞으면 안전합니까?",
+    next: "서명만 맞으면 안전할까?",
   },
   {
-    question: "같은 key가 충돌하는 두 표에 서명하면 어떻게 합니까?",
+    question: "같은 key가 충돌하는 두 표에 서명하려 하면 어떻게 할까?",
     answer:
-      "Signing root를 만들고 slashing DB가 double·surround vote를 거절한 뒤 한 번만 서명합니다.",
+      "Signing root를 만들고 slashing DB가 double·surround vote를 거절한 뒤 한 번만 서명한다.",
     object: "domain · signing root · history",
     receipt: "96-byte BLS signature",
-    next: "모든 노드에 직접 보내야 합니까?",
+    next: "모든 노드에 직접 보내야 할까?",
   },
   {
-    question: "한 표를 64개 gossip topic 중 어디로 보냅니까?",
+    question: "한 표를 64개 gossip topic 중 어디로 보낼까?",
     answer:
-      "Epoch 안에서 지난 committee 수와 현재 index를 더해 subnet 수로 나눈 나머지를 씁니다.",
+      "Epoch 안에서 지난 committee 수와 현재 index를 더해 subnet 수로 나눈 나머지를 쓴다.",
     object: "(4×(352 mod 32)+2) mod 64 = 2",
     receipt: "attestation subnet 2",
-    next: "수많은 단일 표를 그대로 블록에 넣습니까?",
+    next: "수많은 단일 표를 그대로 블록에 넣을까?",
   },
   {
-    question: "같은 내용을 지지한 표를 어떻게 한 개로 줄입니까?",
+    question: "같은 내용을 지지한 표를 어떻게 한 개로 줄일까?",
     answer:
-      "같은 AttestationData이고 참여 bit가 겹치지 않는 표만 bitlist와 BLS signature로 집계합니다.",
+      "같은 AttestationData이고 참여 bit가 겹치지 않는 표만 bitlist와 BLS signature로 집계한다.",
     object: "data identity · disjoint bits · signatures",
     receipt: "aggregate + participant bits",
-    next: "집계됐으면 chain에 반영됐습니까?",
+    next: "집계됐으면 chain에 반영된 걸까?",
   },
   {
-    question: "Pool에 든 aggregate는 언제 protocol 입력이 됩니까?",
+    question: "Pool에 든 aggregate는 언제 protocol 입력이 될까?",
     answer:
-      "Proposer가 활성 fork의 inclusion 조건과 한도 안에서 골라 block body에 넣어야 합니다.",
+      "Proposer가 활성 fork의 inclusion 조건과 한도 안에서 골라 block body에 넣어야 한다.",
     object: "pool candidate · fork limit · timeliness",
     receipt: "included attestation",
-    next: "한 표가 head와 finality에 똑같이 쓰입니까?",
+    next: "한 표가 head와 finality에 똑같이 쓰일까?",
   },
   {
-    question: "포함된 한 표는 합의에서 어떤 두 일을 합니까?",
+    question: "포함된 한 표는 합의에서 어떤 두 일을 할까?",
     answer:
-      "Head root는 fork-choice weight에, source·target은 justification·finality와 reward 계산에 들어갑니다.",
+      "Head root는 fork-choice weight에, source·target은 justification·finality와 reward 계산에 들어간다.",
     object: "head vote ≠ source→target checkpoint vote",
     receipt: "fork-choice·finality participation",
-    next: "어느 단계의 실패를 다시 시도할 수 있습니까?",
+    next: "어느 단계의 실패를 다시 시도할 수 있을까?",
   },
 ] as const;
 
 const NOTES = SCENES.map(
   (scene, index) =>
-    `${LABELS[index]}. ${scene.question} ${scene.answer} 결과는 ${scene.receipt}입니다.`,
+    `${LABELS[index]}. ${scene.question} ${scene.answer} 결과: ${scene.receipt}.`,
 );
 
 export default function AttestationFlowViz() {
@@ -85,9 +85,9 @@ export default function AttestationFlowViz() {
   return (
     <VizFrame
       eyebrow="Validator 17의 표 한 장 · slot 352"
-      title="Attestation은 ‘head에 한 표’가 아니라, 세 root를 서명해 집계·포함시키는 합의 입력입니다"
-      description="Duty를 받은 순간부터 fork choice와 finality에 반영될 때까지 같은 표를 따라갑니다."
-      note="Validator·slot·committee와 root 이름은 설명용입니다. Subnet 예시는 S=32, committees-per-slot=4, N=64를 가정합니다."
+      title="Attestation은 ‘head에 한 표’가 아니라, 세 root를 서명해 집계·포함시키는 합의 입력이다"
+      description="Duty를 받은 순간부터 fork choice와 finality에 반영될 때까지 같은 표를 따라간다."
+      note="Validator·slot·committee와 root 이름은 설명용이다. Subnet 예시는 S=32, committees-per-slot=4, N=64를 가정한다."
       documentFlow
       canvasClassName="p-3 sm:p-6"
     >

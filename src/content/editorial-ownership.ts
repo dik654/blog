@@ -9865,7 +9865,7 @@ export const EDITORIAL_BOUNDARIES = {
     ],
   },
   "prysm-attestation": {
-    title: "Prysm attestation lifecycle 글이 소유하는 범위",
+    title: "Prysm attestation lifecycle 글에서 다루는 범위",
     owns: [
       "Attestation head·source·target triple과 dependent-root duty",
       "Block observation·slashing check·sign/publish deadline",
@@ -9910,10 +9910,10 @@ export const EDITORIAL_BOUNDARIES = {
   "prysm-sync-committee": {
     title: "Prysm sync committee 글이 소유하는 범위",
     owns: [
-      "Period membership과 effective-balance sampling with replacement",
-      "Sync message의 role-separated signing domain",
-      "Subcommittee contribution과 global participant-position binding",
-      "Trusted checkpoint에서 light-client update까지의 신뢰 경계",
+      "기간 membership과 effective-balance 가중 sampling(replacement 허용)",
+      "역할별로 나눈 sync message signing domain",
+      "Subcommittee contribution과 전체 participant position 연결",
+      "Trusted checkpoint에서 light-client update까지 믿을 수 있는 범위",
       "Participant/proposer reward 분리와 sync release gate",
     ],
     reuses: [

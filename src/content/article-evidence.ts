@@ -6779,14 +6779,14 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 규격",
       label: "Ethereum consensus-specs v1.7.0-beta.4 — Honest Validator",
       href: "https://github.com/ethereum/consensus-specs/blob/aa16bb4c156184e9548a997d53efaf2a228a6304/specs/phase0/validator.md",
-      note: "Duty timing, attestation construction과 proposer·attester slashing을 피하기 위한 기록·broadcast 경계",
+      note: "Duty 시각, attestation 구성, proposer·attester slashing을 피하려는 기록·broadcast 경계",
     },
     {
       kind: "공식 코드",
       label:
         "OffchainLabs Prysm v7.3.1 — validator client, keymanager and slashing DB",
       href: "https://github.com/OffchainLabs/prysm/tree/96d418cd964b083e37519a9df274030a1beac7db/validator",
-      note: "Slot runner, SignRequest, local·Web3Signer backend와 post-sign/pre-submit slashing-protection 호출 순서의 고정 구현",
+      note: "Slot runner, SignRequest, local·Web3Signer backend, 서명 뒤·제출 전 slashing protection 호출 순서를 담은 고정 구현",
     },
   ),
   "blockchain/cometbft-abci": [
