@@ -17,22 +17,22 @@ export default function HeliosBootstrapArticle() {
 
   return (
     <>
-      <HeliosLocator current="helios-bootstrap" />
       <Overview onCodeRef={sidebar.open} />
-      <CheckpointSources title="체크포인트 소스와 provenance" />
-      <WeakSubjectivity title="Weak subjectivity와 freshness" />
-      <FetchCheckpoint title="Bootstrap 요청·decode 경계" onCodeRef={sidebar.open} />
-      <BootstrapResponse title="Bootstrap 응답의 세 증거" />
+      <HeliosLocator current="helios-bootstrap" />
+      <CheckpointSources title="어디서 받은 체크포인트를 쓸까?" />
+      <WeakSubjectivity title="12일과 14일, 위원회 교체 주기는 무엇이 다를까?" />
+      <FetchCheckpoint title="접속점이 달라져도 요청할 기준은 C다" onCodeRef={sidebar.open} />
+      <BootstrapResponse title="초기 응답의 세 항목은 무엇을 알려 줄까?" />
       <CommitteeBranch
-        title="Committee Merkle branch 검증"
+        title="헤더와 위원회를 각각 어느 루트에 대조할까?"
         onCodeRef={sidebar.open}
       />
       <StoreInit
-        title="LightClientStore 원자적 초기화"
+        title="검증을 마친 뒤 첫 저장 상태를 한 번에 바꾼다"
         onCodeRef={sidebar.open}
       />
-      <FirstUpdate title="첫 update와 확정성 분리" />
-      <ErrorCases title="실패 경계와 근거" />
+      <FirstUpdate title="첫 갱신에서 무엇이 달라질까?" />
+      <ErrorCases title="초기화를 멈춘 이유와 유지할 상태" />
       <HeliosMapReturn current="helios-bootstrap" />
       <CodeSidebar
         codeRefKey={sidebar.codeRefKey}

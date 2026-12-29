@@ -5,45 +5,22 @@ import ExecutionRpcTraceViz from "./viz/ExecutionRpcTraceViz";
 export default function Overview() {
   return (
     <section id="overview" className="mb-16 scroll-mt-20">
-      <h2 className="mb-5 text-2xl font-bold">
-        전체 state가 없는데 eth_call을 어떻게 로컬에서 실행할까요?
-      </h2>
-      <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <p className="text-lg leading-8">
-          이 글에서는 이미 검증된 execution block <code>H</code>에서 contract
-          <code>A</code>의 slot <code>5</code>를 읽는 <code>eth_call</code> 한
-          건을 추적합니다. Helios는 원격 노드가 계산한 output을 그대로 믿지
-          않습니다. 필요한 account·code·storage를 <code>H</code>의 proof로
-          채우고, 같은 call을 로컬 revm에서 실행합니다.
-        </p>
+      <h2 className="mb-5 text-2xl font-bold">블록 H에서 저장 슬롯 5를 읽는 eth_call</h2>
+      <ExecutionRpcTraceViz />
+      <div className="prose [overflow-wrap:anywhere] prose-neutral max-w-none dark:prose-invert">
+        <p className="text-lg leading-8">앞에서 검증한 실행 블록 <code>H</code>에서 계약 <code>A</code>의 저장 슬롯 <code>5</code>를 읽는 <code>eth_call</code>을 따라가 보자. 헬리오스는 필요한 계정과 코드, 저장값을 <code>H</code>의 증명으로 확인한다. 이 값들로 로컬 이더리움 가상 머신인 revm에서 호출을 실행해 결과를 얻는다.</p>
       </div>
 
-      <ExecutionRpcTraceViz />
       <ContentBoundary article="helios-execution" />
 
       <div
         id="request-contract"
-        className="prose prose-neutral max-w-none scroll-mt-24 dark:prose-invert"
+        className="prose [overflow-wrap:anywhere] prose-neutral max-w-none scroll-mt-24 dark:prose-invert"
       >
-        <h3>결과 하나를 만들려면 transaction보다 더 많은 입력이 필요합니다</h3>
-        <p>
-          Call request <code>T</code>만 같다고 결과가 같아지지는 않습니다. Helios
-          0.11.1은 먼저 요청의 block tag를 실제 header hash <code>H</code>로
-          고정합니다.
-        </p>
-        <p>
-          이어서 header의 number·timestamp·beneficiary·base fee·randomness,
-          chain의 fork schedule, state override를 하나의 실행 입력으로 묶습니다.
-          Timestamp가 바뀌어 active fork가 달라지거나 state root가 달라지면 같은
-          <code>T</code>도 다른 결과를 낼 수 있습니다.
-        </p>
-        <p>
-          따라서 이 글에서 output <code>0x…07</code>은 “현재 contract의 영원한
-          값”이 아닙니다. 정확한 뜻은 “블록 <code>H</code>의 환경과 proof-backed
-          state, fork <code>f</code>, call <code>T</code>, override <code>O</code>를
-          사용한 로컬 simulation 결과”입니다. Mempool 수락·transaction 포함과
-          finality는 이 결과에 들어 있지 않습니다.
-        </p>
+        <h3>같은 결과를 얻으려면 어떤 입력을 고정할까?</h3>
+        <p>호출 요청 <code>T</code>가 같아도 결과가 달라질 수 있다. 헬리오스 0.11.1은 먼저 요청에 적힌 블록 태그를 실제 헤더 해시 <code>H</code>로 고정한다.</p>
+        <p>헤더의 블록 번호와 시각, 보상 수령인, 기본 수수료와 난숫값도 입력에 넣는다. 체인의 포크 일정과 호출자가 모의실행에 지정한 대체 상태도 필요하다. 시각이 달라져 다른 포크가 적용되거나 상태 루트가 바뀌면 같은 <code>T</code>도 결과가 달라질 수 있다.</p>
+        <p>이 예에서 결과 <code>0x…07</code>은 블록 <code>H</code>의 환경과 증명한 상태, 포크 <code>f</code>, 호출 <code>T</code>, 대체 상태 <code>O</code>로 로컬에서 모의실행한 결과다. 이후 거래 대기열에서 받아들일지, 블록에 포함되거나 확정될지는 이 결과만으로 알 수 없다.</p>
       </div>
 
       <div id="paper-execution-api-rpc" className="scroll-mt-24">
@@ -52,11 +29,7 @@ export default function Overview() {
           href="https://github.com/ethereum/execution-apis/tree/742d45db810b31265c8d3c075af324953330d1ed"
           citeKey={1}
         >
-          <p>
-            <strong>확인한 범위:</strong> JSON-RPC의 method·parameter·result·error
-            형태입니다. 이 schema가 provider의 계산 정직성, proof 검증이나
-            transaction 포함을 보장하는 것은 아닙니다.
-          </p>
+          <p><strong>이더리움 실행 API 명세</strong>에서 JSON-RPC의 메서드와 매개변수, 결과와 오류의 형식을 확인했다. 명세만으로 제공자가 올바르게 계산했는지, 증명을 확인했는지, 거래가 포함됐는지를 알 수는 없다.</p>
         </CitationBlock>
       </div>
 
@@ -66,12 +39,7 @@ export default function Overview() {
           href="https://github.com/ethereum/execution-specs/tree/56e8617b619c0ab22284b140b49cc5501e5e6227"
           citeKey={2}
         >
-          <p>
-            <strong>확인한 범위:</strong> 고정한 fork·block environment·pre-state와
-            transaction에서 결정되는 EVM transition입니다. Helios의 proof
-            fetch·cache·replay 구현은 이 규격이 아니라 아래의 고정 소스에서
-            확인합니다.
-          </p>
+          <p><strong>이더리움 실행 명세</strong>는 포크와 블록 환경, 실행 전 상태와 거래를 고정했을 때 EVM의 상태가 바뀌는 규칙을 정한다. 헬리오스의 증명 요청과 캐시, 재실행 방법은 아래 코드에서 확인한다.</p>
         </CitationBlock>
       </div>
 
@@ -82,12 +50,7 @@ export default function Overview() {
           citeKey={3}
           type="code"
         >
-          <p>
-            <strong>확인한 범위:</strong> block-hash pinning, ProofDB의
-            StateMissing access, 비동기 proof 보충, 같은 입력 replay와
-            <code>gas_used</code> 반환입니다. 이 release의 동작을 moving main이나
-            다른 provider 구성의 성능으로 확대하지 않습니다.
-          </p>
+          <p><strong>고정한 헬리오스 구현</strong>에서 블록 해시를 정하는 과정과 ProofDB의 StateMissing 기록을 확인했다. 비동기로 증명을 채운 뒤 같은 입력으로 다시 실행하며 가스 추정에는 <code>gas_used</code>를 돌려준다. 이 릴리스의 동작을 개발 중인 main이나 다른 제공자 구성의 성능까지 일반화할 수는 없다.</p>
         </CitationBlock>
       </div>
     </section>

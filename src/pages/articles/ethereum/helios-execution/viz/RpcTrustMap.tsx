@@ -1,38 +1,38 @@
 const ROWS = [
   {
-    method: "Balance · nonce",
-    input: "account proof",
-    anchor: "state root R",
-    local: "field 반환",
-    boundary: "block H의 account",
+    method: "잔액과 논스",
+    input: "계정 증명",
+    anchor: "상태 루트 R",
+    local: "계정 항목 반환",
+    boundary: "블록 H의 계정",
   },
   {
-    method: "Storage · code",
-    input: "slot proof · bytecode",
-    anchor: "storage root · code hash",
-    local: "value · hash 확인",
-    boundary: "block H의 slot·code",
+    method: "저장값과 코드",
+    input: "슬롯 증명과 바이트코드",
+    anchor: "저장소 루트와 코드 해시",
+    local: "값과 해시 대조",
+    boundary: "블록 H의 슬롯과 코드",
   },
   {
-    method: "eth_call · estimateGas",
-    input: "proof-backed state",
-    anchor: "H · env · fork · T",
+    method: "eth_call과 estimateGas",
+    input: "검증된 상태",
+    anchor: "H와 환경, 포크, T와 대체 상태",
     local: "revm 실행",
-    boundary: "simulation 결과",
+    boundary: "모의실행 결과",
   },
   {
-    method: "Receipt · logs",
-    input: "receipt bytes",
-    anchor: "receipts root",
-    local: "root · log membership 확인",
-    boundary: "검증된 block의 receipt",
+    method: "영수증과 로그",
+    input: "영수증 바이트",
+    anchor: "영수증 루트",
+    local: "루트와 로그 포함 여부 확인",
+    boundary: "검증된 블록의 영수증",
   },
   {
     method: "sendRawTransaction",
-    input: "signed transaction bytes",
+    input: "서명한 거래 바이트",
     anchor: "제출 시점에는 없음",
-    local: "hash 계산 · 전달",
-    boundary: "broadcast 응답만",
+    local: "요청 전달과 해시 응답",
+    boundary: "전파 요청에 대한 응답만",
   },
 ] as const;
 
@@ -43,30 +43,30 @@ export default function RpcTrustMap() {
       className="not-prose my-8 min-w-0 overflow-hidden border-y border-border bg-background py-4 sm:py-5"
     >
       <figcaption className="px-1 sm:px-2">
-        <p className="font-mono text-[10px] font-black tracking-[0.14em] text-primary">
-          METHOD MAP · 같은 RPC라도 근거가 다릅니다
+        <p className="font-mono text-xs font-black tracking-[0.14em] text-primary">
+          요청마다 어떤 값을 근거로 삼을까?
         </p>
-        <p className="mt-2 max-w-3xl break-keep text-xs leading-5 text-muted-foreground">
-          원격 응답을 모두 같은 방식으로 신뢰하지 않습니다. 각 method가 어느 commitment에 묶이고 로컬에서 무엇을 확인하는지 비교합니다.
+        <p className="mt-2 max-w-3xl break-keep [overflow-wrap:anywhere] text-xs leading-5 text-muted-foreground">
+          서버에서 받는 자료와 기준이 되는 값, 로컬에서 확인하는 일과 결론을 비교한다.
         </p>
       </figcaption>
 
       <div className="mt-4 hidden overflow-hidden border border-border lg:block">
-        <div className="grid grid-cols-[1.05fr_1.05fr_1.1fr_1.15fr_1.2fr] bg-muted/25 font-mono text-[9px] font-black text-muted-foreground">
-          {['METHOD', 'REMOTE MATERIAL', 'ANCHOR', 'LOCAL WORK', 'PROVEN BOUNDARY'].map((label) => (
+        <div className="grid grid-cols-[1.05fr_1.05fr_1.1fr_1.15fr_1.2fr] bg-muted/25 font-mono text-xs font-black text-muted-foreground">
+          {['요청', '받은 자료', '기준', '로컬 확인', '확인한 범위'].map((label) => (
             <div key={label} className="border-r border-border px-3 py-2 last:border-r-0">{label}</div>
           ))}
         </div>
         {ROWS.map((row, index) => (
           <div
             key={row.method}
-            className={`grid grid-cols-[1.05fr_1.05fr_1.1fr_1.15fr_1.2fr] border-t border-border text-[10px] leading-4 ${index === ROWS.length - 1 ? "bg-amber-500/[0.035]" : "bg-background"}`}
+            className={`grid grid-cols-[1.05fr_1.05fr_1.1fr_1.15fr_1.2fr] border-t border-border text-xs leading-4 ${index === ROWS.length - 1 ? "bg-amber-500/[0.035]" : "bg-background"}`}
           >
-            <strong className="break-keep border-r border-border px-3 py-3">{row.method}</strong>
-            <span className="break-keep border-r border-border px-3 py-3 text-muted-foreground">{row.input}</span>
-            <span className="break-keep border-r border-border px-3 py-3">{row.anchor}</span>
-            <span className="break-keep border-r border-border px-3 py-3 text-muted-foreground">{row.local}</span>
-            <span className="break-keep px-3 py-3 font-semibold">{row.boundary}</span>
+            <strong className="break-keep [overflow-wrap:anywhere] border-r border-border px-3 py-3">{row.method}</strong>
+            <span className="break-keep [overflow-wrap:anywhere] border-r border-border px-3 py-3 text-muted-foreground">{row.input}</span>
+            <span className="break-keep [overflow-wrap:anywhere] border-r border-border px-3 py-3">{row.anchor}</span>
+            <span className="break-keep [overflow-wrap:anywhere] border-r border-border px-3 py-3 text-muted-foreground">{row.local}</span>
+            <span className="break-keep [overflow-wrap:anywhere] px-3 py-3 font-semibold">{row.boundary}</span>
           </div>
         ))}
       </div>
@@ -74,8 +74,8 @@ export default function RpcTrustMap() {
       <div className="mt-4 grid gap-3 lg:hidden">
         {ROWS.map((row, index) => (
           <div key={row.method} className={`border-l-2 px-3 py-3 ${index === ROWS.length - 1 ? "border-amber-500 bg-amber-500/[0.035]" : "border-primary bg-background"}`}>
-            <strong className="block break-keep text-xs leading-5">{row.method}</strong>
-            <div className="mt-2 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 text-[9px] leading-4">
+            <strong className="block break-keep [overflow-wrap:anywhere] text-xs leading-5">{row.method}</strong>
+            <div className="mt-2 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 text-xs leading-4">
               <span className="font-mono font-black text-muted-foreground">ANCHOR</span>
               <span>{row.anchor}</span>
               <span className="font-mono font-black text-muted-foreground">LOCAL</span>

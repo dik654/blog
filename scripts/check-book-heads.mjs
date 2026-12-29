@@ -70,6 +70,11 @@ function inspect({ key, index, sceneId, links, layer }) {
 
 export async function checkBookHeads(browser, base) {
   const { books, pages, flows } = await readCatalog();
+  // 장 수가 가장 많은 권의 마지막 장을 열어 본다. 아래의 그림 실측이
+  // 화면 위치를 바꾸기 전에 목차 링크 자체가 제목을 어디로 옮겼는지 확인한다.
+  const longest = books.flatMap(book => book.volumes.map(volume => ({ book, volume })))
+    .sort((a, b) => b.volume.chapterCount - a.volume.chapterCount)[0];
+  const last = longest.volume.parts.flatMap(part => part.chapters).at(-1);
   const prefix = new URL(base).pathname.replace(/\/$/, "");
   const failures = [];
   for (const [width, height] of [[390, 800], [1440, 900], [320, 700]]) {
@@ -98,6 +103,22 @@ export async function checkBookHeads(browser, base) {
       checked++;
     };
     try {
+      const chapterUrl = longest.book.category + "?vol=" + longest.volume.id + "&ch=" + last.id;
+      await visit(articleHref(chapterUrl), "chapter:" + last.id);
+      const arrival = await page.evaluate(async (id) => {
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        const chapter = document.getElementById("book-chapter-" + id);
+        const y = Math.round(chapter.getBoundingClientRect().top);
+        const header = Math.round(document.querySelector("#root header")?.getBoundingClientRect().bottom ?? 0);
+        const margin = Number.parseFloat(getComputedStyle(chapter).scrollMarginTop) || 0;
+        const remaining = document.documentElement.scrollHeight - innerHeight - scrollY;
+        const open = chapter.querySelector(":scope > button")?.getAttribute("aria-expanded") === "true";
+        return { y, header, margin, remaining, open };
+      }, last.id);
+      const { y, header, margin, remaining, open } = arrival;
+      if (!open || y < header - 1 || y > Math.max(margin, header) + 16 && (remaining > 1 || y >= height - 44)) {
+        failures.push(width + " " + chapterUrl + " 장 링크 도착 위치 " + JSON.stringify(arrival));
+      }
       for (const { path, owner, index } of pages) {
         await visit(path, "book:" + owner);
         await check(owner, "book", owner, null, index);

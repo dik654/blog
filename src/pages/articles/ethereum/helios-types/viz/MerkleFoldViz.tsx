@@ -30,46 +30,46 @@ const DIM = "#94a3b8";
 
 const SCENES = [
   {
-    label: "출발점: leaf의 SSZ root",
+    label: "출발점인 객체의 SSZ 루트",
     summary: "r₀ = HTR(leaf) · sibling 6개",
     folded: 0,
     swap: false,
-    note: "맨 아래 r₀는 leaf 객체(여기서는 next committee)의 SSZ hash-tree-root, 즉 객체 전체를 32-byte 하나로 줄인 값입니다. 회색 칸 s₀…s₅는 branch가 건네준 sibling hash 6개로 Electra next committee branch 길이와 같습니다. 층마다 내 값이 왼쪽인지 오른쪽인지는 leaf의 tree 안 위치 번호(Helios 코드의 index 23 = 이진수 010111)를 아래 bit부터 읽어 정합니다.",
+    note: "맨 아래 r₀는 다음 위원회 객체를 32바이트로 나타낸 SSZ 루트다. 회색 칸 s₀부터 s₅까지는 경로에서 받은 옆 노드의 해시 6개다. 위치 23을 이진수 010111로 적고 오른쪽부터 읽으면 층마다 값을 붙일 방향이 정해진다.",
   },
   {
     label: "bit₀ = 1: sibling이 왼쪽",
     summary: "r₁ = H(s₀‖r₀)",
     folded: 1,
     swap: false,
-    note: "bit가 1이면 sibling s₀를 왼쪽, 지금 값 r₀를 오른쪽에 이어 붙여 SHA-256을 한 번 계산합니다. 결과 r₁이 한 층 위의 값이 됩니다.",
+    note: "비트가 1이면 왼쪽에 옆 값 s₀를 놓고 오른쪽에 현재 값 r₀를 놓는다. 이어 붙여 SHA-256을 한 번 계산하면 한 층 위의 값 r₁이 나온다.",
   },
   {
     label: "bit₃ = 0: 내 값이 왼쪽",
     summary: "r₄ = H(r₃‖s₃)",
     folded: 4,
     swap: false,
-    note: "bit₁·bit₂도 1이라 s₁·s₂를 왼쪽에 두고 접은 뒤, bit₃은 0이라 이번에는 지금 값 r₃이 왼쪽, s₃이 오른쪽에 옵니다. 같은 hash 목록도 순서를 바꾸면 다른 root가 되므로 bit를 건너뛸 수 없습니다.",
+    note: "bit₁과 bit₂도 1이라 s₁과 s₂를 왼쪽에 놓는다. bit₃은 0이므로 이번에는 r₃이 왼쪽이고 s₃이 오른쪽이다. 같은 목록이라도 순서가 달라지면 루트가 달라진다.",
   },
   {
     label: "남은 2층도 같은 규칙",
     summary: "r₄ → r₆",
     folded: 6,
     swap: false,
-    note: "bit₄ = 1, bit₅ = 0에 따라 좌우를 정하며 두 번 더 접습니다. sibling 6개를 모두 쓰면 r₆ 하나가 남습니다. Electra finality branch라면 같은 일을 7번 합니다.",
+    note: "bit₄ = 1, bit₅ = 0을 따라 두 번 더 계산하면 값 6개를 모두 쓰고 r₆만 남는다. 일렉트라에서 확정 기록을 증명할 때는 7번 계산한다.",
   },
   {
     label: "trusted root와 비교",
     summary: "r₆ = R → 포함 증명 성립",
     folded: 6,
     swap: false,
-    note: "R은 attested header가 이미 결속한 state_root입니다. 마지막 값이 R과 같아야 leaf가 그 tree에 들어 있다는 포함 증명이 성립합니다.",
+    note: "R은 위원회가 서명한 비콘 헤더의 state_root다. 마지막 값이 R과 같아야 이 객체가 트리에 들어 있음을 확인할 수 있다.",
   },
   {
     label: "순서 하나를 틀리면",
     summary: "r′₆ ≠ R → 거절",
     folded: 6,
     swap: true,
-    note: "bit₀ = 1인데 s₀를 오른쪽에 붙이면 r′₁부터 값이 달라지고 그 차이가 꼭대기까지 올라갑니다. branch 길이가 6으로 맞아도 마지막 root가 R과 다르면 거절합니다.",
+    note: "bit₀ = 1일 때 s₀를 오른쪽에 놓으면 r′₁부터 값이 달라진다. 경로 길이가 6이어도 마지막 루트가 R과 다르면 증명에 실패한다.",
   },
 ] as const;
 
@@ -106,10 +106,10 @@ export default function MerkleFoldViz() {
   return (
     <HeliosSceneShell
       eyebrow="Merkle branch fold"
-      title="sibling을 bit 방향대로 한 층씩 접어 root를 다시 만듭니다"
-      description="칸 하나가 32-byte hash 하나입니다. 파란 칸은 지금 접고 있는 값, 회색 칸은 branch가 준 sibling, 점선 칸은 아직 계산하지 않은 값입니다. 아래에서 위로 읽습니다."
-      note={`Electra next committee branch 6층을 그렸습니다. 왼쪽 bit는 Helios proof.rs가 이 branch에 쓰는 index ${INDEX}(이진수 010111)를 아래 bit부터 읽은 값입니다. hash 값은 기호로만 적었습니다.`}
-      ariaLabel="leaf root에서 sibling 여섯 개를 bit 방향대로 접어 trusted root와 비교하는 장면"
+      title="위치 비트에 따라 옆 값을 붙여 루트를 다시 구한다"
+      description="한 칸은 32바이트 해시 하나다. 아래에서 위로 읽는다. 파란 칸은 현재 값, 회색 칸은 옆 값이다. 점선 칸은 아직 계산하지 않았다."
+      note={`일렉트라의 다음 위원회 경로는 6층이다. 왼쪽 비트는 proof.rs의 위치 ${INDEX}(이진수 010111)를 낮은 자리부터 읽은 값이다. 해시는 기호로 표시했다.`}
+      ariaLabel="객체의 루트에 옆 값 여섯 개를 차례로 붙여 계산하고 기준 루트와 비교하는 장면"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
@@ -181,7 +181,7 @@ export default function MerkleFoldViz() {
             ) : null}
 
             <text x={TOP_X} y={BASE_Y + 30} textAnchor="middle" fontSize={10} fill={SIB}>
-              leaf = next committee 객체 → r₀ = HTR(leaf)
+              leaf = 다음 위원회 객체 → r₀ = HTR(leaf)
             </text>
           </svg>
         );

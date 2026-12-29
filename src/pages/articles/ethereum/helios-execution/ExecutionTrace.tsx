@@ -1,3 +1,5 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { SECTION_2 } from "./viz/sectionHeads.shorts";
 import { CodeViewButton } from "@/components/code";
 import type { CodeRef } from "@/components/code/types";
 import ExplainedFormula from "@/components/ui/explained-formula";
@@ -10,139 +12,98 @@ interface Props {
 export default function ExecutionTrace({ onCodeRef }: Props) {
   return (
     <section id="execution-trace" className="mb-16 scroll-mt-20">
-      <h2 className="mb-5 text-2xl font-bold">ProofDB miss부터 로컬 결과까지</h2>
-
+      <h2 className="mb-5 text-2xl font-bold">ProofDB에 없는 값을 채우는 순서</h2>
+      <ShortExplainer spec={SECTION_2} />
       <div
         id="proof-db"
-        className="prose prose-neutral max-w-none scroll-mt-24 dark:prose-invert"
+        className="prose [overflow-wrap:anywhere] prose-neutral max-w-none scroll-mt-24 dark:prose-invert"
       >
-        <h3>ProofDB는 동기 EVM과 비동기 proof 요청 사이를 잇습니다</h3>
-        <p>
-          Revm의 <code>Database</code> trait은 account·storage·block hash를 동기
-          함수로 요구합니다. 반면 원격 provider에서 proof를 받아 검증하는 일은
-          비동기입니다. Helios는 EVM 안에서 network 요청을 기다리지 않습니다.
-          필요한 값이 없으면 <code>StateMissing</code>과
-          <code>Basic(address)</code>, <code>Storage(address, slot)</code> 또는
-          <code>BlockHash(number)</code>를 기록하고 그 실행 시도를 끝냅니다.
-        </p>
-        <p>
-          EVM이 drop되어 mutable borrow가 끝난 뒤 <code>update_state()</code>가
-          같은 block hash <code>H</code>에서 account나 slot을 가져옵니다. 이때
-          사용하는 <code>get_account</code> 경로는 앞 글에서 본 account·storage·code
-          proof를 검증합니다. 검증된 값만 ProofDB의 account map에 추가되고, 그
-          다음에야 revm을 새로 만들어 같은 입력을 다시 실행합니다.
-        </p>
+        <h3>동기 실행을 멈추고 필요한 자료를 비동기로 받는다</h3>
+        <p>revm의 <code>Database</code> 인터페이스는 계정과 저장값, 블록 해시를 동기 함수로 읽는다. 원격 증명을 받아 확인하는 일은 비동기다. 필요한 값이 없으면 네트워크를 기다리는 대신 <code>StateMissing</code>을 알리고 그 시도를 끝낸다. 빠진 항목은 <code>Basic(address)</code>, <code className="whitespace-normal [overflow-wrap:anywhere]">Storage(address, slot)</code>, <code>BlockHash(number)</code> 중 하나로 기록한다.</p>
+        <p>EVM을 내려놓아 데이터베이스에 대한 가변 참조가 끝나면 <code>update_state()</code>가 같은 블록 해시 <code>H</code>에서 계정이나 슬롯을 가져온다. 앞에서 살핀 <code>get_account</code>가 계정과 저장값, 코드를 검증한다. ProofDB에 확인한 값만 넣고 revm을 새로 만들어 같은 입력으로 다시 실행한다. 예를 들어 첫 시도에 계정 A가, 둘째 시도에 슬롯 5가 빠졌다면 두 번 보충한 뒤 셋째 시도에서 결과가 나온다.</p>
       </div>
 
       <div className="not-prose mt-5 flex flex-wrap gap-3">
         <CodeViewButton
-          label="ProofDB의 miss와 access 기록 보기"
+          label="ProofDB에 빠진 항목을 기록하는 코드 보기"
           onClick={() => onCodeRef("hl-proofdb-state", codeRefs["hl-proofdb-state"])}
         />
         <CodeViewButton
-          label="비동기 보충과 replay loop 보기"
+          label="비동기 요청과 재실행 코드 보기"
           onClick={() => onCodeRef("hl-evm-transact", codeRefs["hl-evm-transact"])}
         />
       </div>
 
       <div
         id="prefetch"
-        className="prose prose-neutral mt-10 max-w-none scroll-mt-24 dark:prose-invert"
+        className="prose [overflow-wrap:anywhere] prose-neutral mt-10 max-w-none scroll-mt-24 dark:prose-invert"
       >
-        <h3>Prefetch는 실행을 줄이는 hint이지 신뢰 근거가 아닙니다</h3>
-        <p>
-          Helios 0.11.1의 RPC provider는 먼저 원격
-          <code>eth_createAccessList</code>로 예상 address와 storage key를 얻습니다.
-          여기에 sender·receiver·block producer를 더하고, 각 항목을
-          <code>get_account(..., H)</code>로 가져와 ProofDB를 미리 채웁니다. Access
-          list가 정확하면 replay 횟수가 줄어듭니다.
-        </p>
-        <p>
-          하지만 access list 자체는 원격 provider의 예상입니다. 빠진 key가 있으면
-          실행 중 miss가 추가로 발견되고, 불필요한 key가 있으면 proof 요청만
-          늘어납니다. 최종 state의 신뢰는 access list가 아니라 각
-          <code>get_account</code> proof가 만듭니다. 그래서 잘못된 hint는 성능을
-          해칠 수 있어도 잘못된 state를 통과시키는 권한을 갖지 않습니다.
-        </p>
+        <h3>접근 목록으로 필요한 값을 미리 가져온다</h3>
+        <p>헬리오스 0.11.1의 RPC 제공자는 먼저 <code className="whitespace-normal [overflow-wrap:anywhere]">eth_createAccessList</code>로 실행에 필요할 주소와 저장 키를 예상한다. 보낸 이와 받는 이, 블록 생산자까지 목록에 더한다. 각 항목을 <code className="whitespace-normal [overflow-wrap:anywhere]">get_account(..., H)</code>로 가져와 ProofDB를 미리 채우면 재실행 횟수를 줄일 수 있다.</p>
+        <p>접근 목록은 원격 제공자의 예상이다. 빠진 키는 실행 중에 드러나고 불필요한 키는 증명 요청만 늘린다. 각 값은 <code>get_account</code>로 증명을 대조해야 한다. 예상이 틀리면 일이 늘어날 수 있지만 그 예상만으로 상태를 채택하지는 않는다.</p>
       </div>
 
       <div className="not-prose mt-5">
         <CodeViewButton
-          label="Access-list prefetch 구현 보기"
+          label="접근 목록으로 미리 가져오는 코드 보기"
           onClick={() => onCodeRef("hl-execution-hint", codeRefs["hl-execution-hint"])}
         />
       </div>
 
       <div id="eth-call" className="mt-10 scroll-mt-24">
         <ExplainedFormula
-          question="Proof-backed eth_call의 결과를 하나로 결정하는 입력은 무엇일까요?"
-          idea={
-            <>
-              EVM은 transaction만 보는 함수가 아닙니다. Verified root에 묶인
-              state view, block environment와 active fork를 모두 고정해야 같은
-              output·gas·access set을 재현할 수 있습니다.
-            </>
-          }
-          formula={"(o,g,A)={\\rm EVM}_{f}(T,E_H,D_R,O)"}
-          annotatedFormula={String.raw`\underbrace{(o,g,A)}_{\text{output·gas·접근 key}}=\underbrace{{\rm EVM}_{f}}_{\text{fork f의 opcode·gas 규칙}}(\underbrace{T}_{\text{call}},\underbrace{E_H}_{\text{block H 환경}},\underbrace{D_R}_{\text{root R의 state}},\underbrace{O}_{\text{명시한 override}})`}
+          question="검증한 상태로 eth_call을 실행할 때 어떤 입력이 결과를 정할까?"
+          idea="같은 출력과 가스 사용량, 접근한 키 목록을 얻으려면 호출과 함께 검증한 상태, 블록 환경과 적용할 포크도 고정해야 한다."
+          formula={String.raw`(o,g,A)={\rm EVM}_{f}(T,E_H,D_R,O)`}
+            mobileFormula={String.raw`\begin{aligned}&(o,g,A)\\&={\rm EVM}_{f}(T,E_H,D_R,O)\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}&\underbrace{(o,g,A)}_{\text{출력과 가스, 접근 키}}\\&=\underbrace{{\rm EVM}_{f}}_{\text{포크 f의 연산과 가스 규칙}}\\&(\underbrace{T}_{\text{호출}},\underbrace{E_H}_{\text{블록 H 환경}},\\&\quad\underbrace{D_R}_{\text{루트 R의 상태}},\underbrace{O}_{\text{대체 상태}})\end{aligned}`}
           operations={[
             {
               expression: String.raw`{\rm EVM}_{f}`,
               annotation: [
-                "Header timestamp와 chain schedule로 fork f를 고릅니다.",
-                "Opcode·gas 규칙이 바뀌면 같은 call도 다른 결과가 납니다.",
+                "헤더의 시각과 체인 일정으로 포크 f를 고른다",
+                "연산과 가스 규칙이 달라지면 같은 호출의 결과도 달라진다",
               ],
             },
             {
               expression: String.raw`(T,E_H,D_R,O)`,
               annotation: [
-                "Call, block 환경, proof-backed state와 override를 고정합니다.",
-                "Replay 사이에 한 항목이라도 바뀌면 같은 계산이 아닙니다.",
+                "호출과 블록 환경, 검증한 상태와 대체 상태를 고정한다",
+                "재실행 사이에 하나라도 바뀌면 다른 계산이 된다",
               ],
             },
             {
               expression: String.raw`(o,g,A)`,
               annotation: [
-                "Output·사용 gas·실제 접근 key가 실행에서 나옵니다.",
-                "빠진 key는 proof로 채운 뒤 같은 입력으로 다시 계산합니다.",
+                "출력과 사용한 가스, 접근한 키가 실행 결과다",
+                "빠진 키를 증명으로 채워 같은 입력으로 다시 계산한다",
               ],
             },
           ]}
           terms={[
-            { symbol: "T", name: "Call", description: "from·to·value·data·gas·fee field를 가진 simulation 입력입니다." },
-            { symbol: "E_H", name: "Block environment", description: "H의 number·timestamp·beneficiary·base fee·randomness입니다." },
-            { symbol: "D_R", name: "Proof-backed state", description: "H의 state root R에 연결된 account·code·storage view입니다." },
-            { symbol: "O", name: "State override", description: "Caller가 명시적으로 덮은 simulation state이며 chain proof가 아닙니다." },
-            { symbol: "f", name: "Active fork", description: "Header timestamp와 fork schedule로 선택한 opcode·gas 규칙입니다." },
-            { symbol: "o,g,A", name: "Result", description: "Return 또는 revert bytes, 사용 gas와 실제 접근한 key 집합입니다." },
+            { symbol: "T", name: "호출 요청", description: "from과 to, value와 data, gas와 fee를 담은 모의실행 입력이다." },
+            { symbol: "E_H", name: "블록 환경", description: "H의 블록 번호와 시각, 보상 수령인, 기본 수수료와 난숫값이다." },
+            { symbol: "D_R", name: "증명한 상태", description: "H의 상태 루트 R에서 확인한 계정과 코드, 저장값이다." },
+            { symbol: "O", name: "대체 상태", description: "호출자가 모의실행을 위해 명시한 값이다. 체인 증명과 구분한다." },
+            { symbol: "f", name: "적용할 포크", description: "헤더 시각과 포크 일정으로 고른 연산과 가스 규칙이다." },
+            { symbol: "o,g,A", name: "결과", description: "반환하거나 되돌린 바이트와 사용한 가스, 실제로 접근한 키의 집합이다. 여기서 A는 이 집합을 뜻한다." },
           ]}
           assumptions={[
-            "Block hash H, call T, fork schedule과 state override가 실행과 모든 replay 동안 바뀌지 않습니다.",
-            "ProofDB의 chain state는 H의 valid proof로 채우고 override는 별도의 caller input으로 표시합니다.",
-            "Local simulation은 mempool admission·ordering·future inclusion과 구분합니다.",
-          ]}
-          interpretation="Output은 H와 실행 입력이 함께 있을 때만 재현할 수 있습니다. Latest를 replay 중 다시 해석하거나 override를 숨기면 같은 결과라고 비교할 수 없습니다."
+          "블록 해시 H와 호출 T, 포크 일정과 대체 상태는 처음부터 마지막 시도까지 고정한다.",
+          "체인 상태는 H에 대한 유효한 증명으로 채운다. 대체 상태는 호출자가 따로 넣은 값으로 표시한다.",
+          "로컬 모의실행과 거래 대기열의 수락, 순서와 추후 블록 포함은 별개다.",
+        ]}
+          interpretation="블록 H와 실행 입력을 함께 알아야 같은 출력을 재현할 수 있다. 재실행 중 latest를 다시 해석했거나 대체 상태를 밝히지 않았다면 같은 조건의 결과로 비교할 수 없다."
         />
       </div>
 
       <div
         id="failure-boundary"
-        className="prose prose-neutral mt-10 max-w-none scroll-mt-24 dark:prose-invert"
+        className="prose [overflow-wrap:anywhere] prose-neutral mt-10 max-w-none scroll-mt-24 dark:prose-invert"
       >
-        <h3>Miss는 보충할 상태이고, invalid proof는 종료할 오류입니다</h3>
-        <p>
-          <code>StateMissing</code>은 “이 key가 체인에 없다”는 뜻이 아닙니다. 현재
-          ProofDB에 아직 witness가 없다는 제어 신호입니다. Helios는 access를
-          보충하고 재실행합니다. 반면 provider 오류, account·storage·code proof
-          불일치, block 부재는 같은 입력을 반복한다고 해결되지 않으므로 오류로
-          끝납니다.
-        </p>
-        <p>
-          실행이 끝나면 revm의 <code>Success</code>는 output bytes를 반환합니다.
-          <code>Revert</code>는 revert data가 있는 오류가 되고, <code>Halt</code>도
-          성공 output으로 바뀌지 않습니다. 이 구분 덕분에 “proof를 모두
-          받았다”와 “contract call이 성공했다”도 서로 다른 상태로 남습니다.
-        </p>
+        <h3>자료가 부족한 경우와 검증 실패를 구분한다</h3>
+        <p><code>StateMissing</code>은 ProofDB에 해당 자료가 아직 없다는 신호다. 체인에도 그 키가 없다는 뜻은 아니다. 이때는 자료를 보충하고 다시 실행한다. 반면 보충할 때 제공자가 오류를 돌려주거나 계정과 저장값, 코드의 증명이 맞지 않거나 블록이 없으면 오류로 끝난다.</p>
+        <p>실행이 끝나면 revm의 <code>Success</code>에서만 출력 바이트를 돌려준다. <code>Revert</code>는 되돌린 이유를 담은 데이터가 있는 오류가 된다. <code>Halt</code>도 성공으로 바뀌지 않는다. 증명을 모두 받았어도 계약 호출 자체는 실패할 수 있다.</p>
       </div>
     </section>
   );

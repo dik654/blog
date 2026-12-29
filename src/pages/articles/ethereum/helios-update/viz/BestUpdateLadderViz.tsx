@@ -24,12 +24,12 @@ interface Scene {
 const RUNG_NAMES = [
   "2/3 이상 여부",
   "둘 다 미달 → 참여 수",
-  "Relevant next committee",
-  "Finality 유무",
-  "같은 period finality",
+  "해당 기간의 다음 위원회",
+  "확정 기록 유무",
+  "같은 기간에 확정",
   "참여 수",
-  "Attested slot · 오래된 쪽",
-  "Signature slot · 이른 쪽",
+  "서명 대상 슬롯이 오래된 쪽",
+  "서명 슬롯이 이른 쪽",
 ] as const;
 
 const DASH = "—";
@@ -43,40 +43,40 @@ const SAME = ["같음", "같음"] as const;
 const SCENES: readonly Scene[] = [
   {
     label: "비교 순서",
-    summary: "위 칸부터, 처음 갈리는 칸에서 결정",
-    note: "검증을 통과한 update 두 개를 위 칸부터 비교합니다. 어떤 칸에서 값이 갈리면 그 칸이 승자를 정하고 아래 칸은 보지 않습니다. 둘째 칸은 두 후보가 모두 2/3에 못 미칠 때만 씁니다.",
+    summary: "처음 값이 다른 칸에서 결정한다",
+    note: "검증을 통과한 자료 두 건을 위에서부터 비교한다. 값이 처음 달라지는 칸에서 후보가 정해진다. 둘째 칸은 두 후보 모두 2/3에 못 미칠 때만 쓴다.",
     rungs: rungs([]),
     decide: -1,
     winner: "",
   },
   {
-    label: "2/3에서 갈림",
-    summary: "342 vs 341 → A, slot은 B가 더 높음",
-    note: "A는 342/512로 3×342=1,026≥1,024라 2/3 이상이고, B는 341/512로 1,023<1,024라 미달입니다. B의 attested slot 8,200(가정)이 A의 8,192보다 높아도 첫 칸에서 A가 이깁니다. Best update가 가장 높은 slot과 같지 않은 이유입니다.",
+    label: "2/3에서 갈린다",
+    summary: "342와 341 중 A, 슬롯은 B가 더 높다",
+    note: "A는 342/512로 3×342=1,026≥1,024라 2/3 이상이다. B는 341/512로 1,023<1,024라 미달이다. B의 서명 대상 슬롯 8,200이 A의 8,192보다 크다고 가정해도 첫 칸에서 A를 고른다.",
     rungs: rungs([["342 이상", "341 미달"]]),
     decide: 0,
     winner: "A",
   },
   {
-    label: "둘 다 미달",
-    summary: "300 vs 320 → B",
-    note: "두 후보가 모두 2/3 아래(가정: 300과 320)이면 참여가 많은 쪽을 고릅니다. 둘째 칸에서 B가 이기므로 아래 기준은 비교하지 않습니다.",
+    label: "둘 다 미달한다",
+    summary: "300과 320 중 B",
+    note: "둘 다 2/3 아래인 300칸과 320칸으로 가정하면 참여 수가 많은 쪽이 앞선다. 둘째 칸에서 B로 정해진다.",
     rungs: rungs([["300 미달", "320 미달"], ["300", "320"]]),
     decide: 1,
     winner: "B",
   },
   {
-    label: "Attested slot",
-    summary: "8,192 vs 8,200 → A (더 오래된 쪽)",
-    note: "두 후보가 2/3 이상이고 next committee·finality·참여 수까지 같다고 가정합니다. 그러면 더 오래된 attested slot을 선호해 8,192인 A가 남습니다. 같은 품질의 후보가 계속 바뀌는 일을 줄이려는 tie-break입니다.",
+    label: "서명 대상 슬롯",
+    summary: "8,192와 8,200 중 더 오래된 A",
+    note: "두 후보가 2/3 이상이고 다음 위원회와 확정 기록, 참여 수도 같다고 가정하자. 더 오래된 서명 대상 슬롯 8,192를 가진 A가 남는다. 같은 품질의 후보가 자주 바뀌지 않게 하는 규칙이다.",
     rungs: rungs([["342 이상", "342 이상"], [DASH, DASH], SAME, SAME, SAME, ["342", "342"], ["8,192", "8,200"]]),
     decide: 6,
     winner: "A",
   },
   {
-    label: "Signature slot",
-    summary: "8,193 vs 8,194 → A (더 이른 쪽)",
-    note: "Attested slot까지 8,192로 같다면(가정) 더 이른 signature slot을 선호합니다. 8,193인 A가 남습니다. 이 순서는 보존할 light-client 후보를 고를 뿐 full node의 canonical chain fork choice가 아닙니다.",
+    label: "서명 슬롯",
+    summary: "8,193과 8,194 중 더 이른 A",
+    note: "서명 대상 슬롯까지 8,192로 같다면 서명 슬롯이 더 이른 8,193의 A를 고른다. 이 규칙은 경량 클라이언트가 보관할 후보를 정한다. 전체 노드가 정식 체인을 고르는 문제는 별개다.",
     rungs: rungs([["342 이상", "342 이상"], [DASH, DASH], SAME, SAME, SAME, ["342", "342"], ["8,192", "8,192"], ["8,193", "8,194"]]),
     decide: 7,
     winner: "A",
@@ -108,10 +108,10 @@ function Ladder({ scene }: { scene: Scene }) {
               } ${muted ? "opacity-45" : ""}`}
             >
               <span className="text-center font-mono text-[11px] text-muted-foreground">{i + 1}</span>
-              <span className="min-w-0 break-keep text-xs leading-4">
+              <span className="min-w-0 break-keep [overflow-wrap:anywhere] text-xs leading-4">
                 {rung.name}
-                {after && <span className="ml-1 text-[10px] text-muted-foreground">(안 봄)</span>}
-                {skippedSecond && <span className="ml-1 text-[10px] text-muted-foreground">(건너뜀)</span>}
+                {after && <span className="ml-1 text-xs text-muted-foreground">(안 봄)</span>}
+                {skippedSecond && <span className="ml-1 text-xs text-muted-foreground">(건너뜀)</span>}
               </span>
               {(["a", "b"] as const).map((side) => {
                 const win = decided && scene.winner === (side === "a" ? "A" : "B");
@@ -137,10 +137,10 @@ function Ladder({ scene }: { scene: Scene }) {
 export default function BestUpdateLadderViz() {
   return (
     <UpdateSceneShell
-      eyebrow="Best update 순서"
-      title="두 후보는 위 칸부터 비교하고, 처음 갈리는 칸이 승자를 정합니다"
-      description="Committee position 512개 예시입니다. 342·341은 본문의 2/3 경계 수치이고, 나머지 참여 수와 slot은 비교 순서를 보이려는 가정입니다. 테두리 친 값이 선택된 후보, 흐린 칸은 비교하지 않은 기준입니다."
-      ariaLabel="검증된 light-client update 두 개를 2/3 여부부터 signature slot까지 차례로 비교하는 순서"
+      eyebrow="후보를 남기는 순서"
+      title="위에서부터 비교해 처음 값이 다른 칸에서 후보가 정해진다"
+      description="512칸에서 참여 수가 342와 341이면 2/3 기준으로 결과가 갈린다. 나머지 참여 수와 슬롯은 비교를 위해 가정했다. 테두리는 남길 후보, 흐린 칸은 건너뛴 기준이다."
+      ariaLabel="검증한 자료 두 건을 2/3 참여부터 서명 슬롯까지 차례로 비교하는 순서"
       scenes={SCENES}
       render={(active) => <Ladder scene={SCENES[active]} />}
     />

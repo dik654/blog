@@ -6,7 +6,7 @@ import VizFrame from "@/components/viz/VizFrame";
 /**
  * 본문 대응: #request-path — "Provider가 돌려준 숫자와 proof를 서로 다른 latest 시점에서 가져오지 않게 하는 경계".
  * 위 두 칸 = 호출 시점마다 latest가 가리키는 block. 아래 두 줄 = 두 번의 호출과 각 호출이 가리키는 block.
- * 두 호출 사이에 새 block H′가 생긴다는 설정은 설명용 가정입니다.
+ * 두 호출 사이에 새 block H′가 생긴다는 설정은 설명용 가정이다.
  */
 type Tone = "idle" | "ok" | "bad";
 
@@ -34,45 +34,45 @@ const SCENES: readonly Scene[] = [
     summary: "첫 호출 H → 둘째 호출 H′",
     call1: WAIT,
     call2: WAIT,
-    verdict: "같은 latest라도 호출 시점마다 다른 block일 수 있습니다",
+    verdict: "같은 latest라도 호출 시점마다 다른 block일 수 있다",
     verdictTone: "idle",
-    note: "latest는 고정된 block 이름이 아니라 호출하는 순간의 가장 최근 block을 뜻합니다. 여기서는 두 호출 사이에 새 block H′가 생겼다고 가정합니다.",
+    note: "latest는 호출하는 순간의 최신 블록을 가리킨다. 두 호출 사이에 새 블록 H′가 생겼다고 하자.",
   },
   {
     label: "latest로 따로 물으면",
-    summary: "숫자는 H, proof는 H′",
+    summary: "숫자는 H, 증명은 H′",
     call1: { request: "잔액 숫자 · latest", target: "H", tone: "bad" },
-    call2: { request: "account proof · latest", target: "H′", tone: "bad" },
-    verdict: "숫자와 proof가 서로 다른 latest 시점에서 옵니다",
+    call2: { request: "계정 증명 · latest", target: "H′", tone: "bad" },
+    verdict: "숫자와 proof가 서로 다른 latest 시점에서 온다",
     verdictTone: "bad",
-    note: "두 호출이 각각 latest를 다시 해석하면 Provider가 돌려준 숫자와 proof가 서로 다른 block을 가리킬 수 있습니다. 본문이 막으려는 경계가 이것입니다.",
+    note: "두 번 모두 latest로 요청하면 처음 받은 잔액은 H의 값이고 나중에 온 증명은 H′의 것일 수 있다.",
   },
   {
-    label: "block부터 고정",
-    summary: "age 확인 → header H",
-    call1: { request: "age 확인 후 block 조회 · latest", target: "H · hash 기록", tone: "ok" },
+    label: "블록부터 고정",
+    summary: "경과 시간 확인 → 헤더 해시 H",
+    call1: { request: "경과 시간 확인 후 블록 조회 · latest", target: "H · 해시 기록", tone: "ok" },
     call2: WAIT,
-    verdict: "이후 호출은 latest 대신 H의 header hash를 씁니다",
+    verdict: "이후 호출은 latest 대신 H의 header hash를 쓴다",
     verdictTone: "idle",
-    note: "Helios Node는 latest block이 지나치게 오래되지 않았는지 먼저 확인합니다. 이어 Execution provider가 block을 얻어 그 header hash를 기억합니다.",
+    note: "헬리오스는 먼저 최신 블록이 너무 오래되지 않았는지 살핀다. 이어 실행 자료를 가져오는 쪽에서 블록을 읽고 헤더 해시 H를 기억한다.",
   },
   {
-    label: "같은 hash로 proof",
+    label: "같은 해시로 증명 요청",
     summary: "latest = H′여도 요청은 H",
-    call1: { request: "age 확인 후 block 조회 · latest", target: "H · hash 기록", tone: "ok" },
-    call2: { request: "eth_getProof · block ID = H", target: "H", tone: "ok" },
-    verdict: "두 호출이 같은 block H를 가리킵니다",
+    call1: { request: "경과 시간 확인 후 블록 조회 · latest", target: "H · 해시 기록", tone: "ok" },
+    call2: { request: "eth_getProof · 블록 ID = H", target: "H", tone: "ok" },
+    verdict: "두 호출이 같은 block H를 가리킨다",
     verdictTone: "ok",
-    note: "둘째 호출 시점의 latest가 H′로 바뀌었어도 eth_getProof는 hash H를 block ID로 받으므로 H의 proof를 돌려받습니다.",
+    note: "둘째 호출 때 latest가 H′로 바뀌어도 eth_getProof에 블록 ID로 해시 H를 지정하면 H의 증명이 돌아온다.",
   },
   {
-    label: "같은 header의 root에 대조",
+    label: "같은 헤더의 루트에 대조",
     summary: "P ↔ R(H) 통과 → 7 ETH",
-    call1: { request: "age 확인 후 block 조회 · latest", target: "H · root R", tone: "ok" },
-    call2: { request: "eth_getProof · block ID = H", target: "P (H)", tone: "ok" },
-    verdict: "호출 없이 로컬에서 P를 R에 대조해 통과하면 balance 7 ETH를 반환합니다",
+    call1: { request: "경과 시간 확인 후 블록 조회 · latest", target: "H · 루트 R", tone: "ok" },
+    call2: { request: "eth_getProof · 블록 ID = H", target: "P (H)", tone: "ok" },
+    verdict: "호출 없이 로컬에서 P를 R에 대조해 통과하면 balance 7 ETH를 반환한다",
     verdictTone: "ok",
-    note: "Account proof는 그 header의 state root R에, storage proof는 그 account의 storage root에 대조하고, 모두 통과한 account에서 balance를 반환합니다. 7 ETH는 본문의 설명 사례 값입니다.",
+    note: "계정 증명은 헤더의 상태 루트 R에 대조하고 저장소 증명은 계정의 저장소 루트와 대조한다. 검사를 모두 통과한 계정에서 잔액을 읽어 돌려준다. 7 ETH는 가정한 값이다.",
   },
 ];
 
@@ -86,8 +86,8 @@ function CallRow({ index, call }: { index: number; call: Call }) {
   return (
     <div className="grid grid-cols-[3.25rem_minmax(0,1fr)_5.5rem] sm:grid-cols-[3.25rem_minmax(0,1fr)_7.5rem] items-stretch gap-2 text-xs leading-5">
       <span className="self-center font-mono text-[11px] font-bold text-muted-foreground">호출 {index}</span>
-      <span className={`min-w-0 break-keep rounded-md border px-2 py-1.5 ${TONE_CLASS[call.tone]}`}>{call.request}</span>
-      <span className={`flex items-center justify-center break-keep rounded-md border px-2 py-1.5 text-center font-mono font-bold ${TONE_CLASS[call.tone]}`}>
+      <span className={`min-w-0 [overflow-wrap:anywhere] rounded-md border px-2 py-1.5 ${TONE_CLASS[call.tone]}`}>{call.request}</span>
+      <span className={`flex items-center justify-center [overflow-wrap:anywhere] rounded-md border px-2 py-1.5 text-center font-mono font-bold ${TONE_CLASS[call.tone]}`}>
         {call.target}
       </span>
     </div>
@@ -101,9 +101,9 @@ export default function LatestPinViz() {
   return (
     <VizFrame
       eyebrow="Request path · latest 고정"
-      title="latest를 두 번 해석하지 않도록 block hash를 먼저 정합니다"
-      description="위 두 칸은 호출하는 순간 latest가 가리키는 block, 아래 두 줄은 실제 호출과 그 호출이 가리키는 block입니다. 두 호출 사이에 새 block H′가 생긴다는 설정은 설명용 가정입니다."
-      note="H는 Helios가 검증한 block, R은 그 block의 execution state root, P는 account proof입니다. 코드 순서는 본문 발췌의 1~6단계를 따릅니다."
+      title="최신 블록을 두 번 고르지 않도록 해시를 고정한다"
+      description="위 두 칸은 호출 시점에 latest가 가리키는 블록이다. 아래 두 줄은 실제 호출과 요청한 블록을 표시한다. 두 호출 사이에 새 블록 H′가 생겼다고 가정했다."
+      note="H는 헬리오스가 검증한 블록의 해시, R은 그 블록의 실행 상태 루트, P는 계정 증명이다. 본문 코드의 1~6단계를 따른다."
     >
       <div
         id={scenes.playbackId}
@@ -142,7 +142,7 @@ export default function LatestPinViz() {
             <div key={scene.label} className="space-y-2">
               <CallRow index={1} call={scene.call1} />
               <CallRow index={2} call={scene.call2} />
-              <p className={`break-keep rounded-md border px-3 py-2 text-xs font-semibold leading-5 ${TONE_CLASS[scene.verdictTone]}`}>
+              <p className={`[overflow-wrap:anywhere] rounded-md border px-3 py-2 text-xs font-semibold leading-5 ${TONE_CLASS[scene.verdictTone]}`}>
                 {scene.verdict}
               </p>
             </div>

@@ -3,7 +3,7 @@ import Overview from "./helios/Overview";
 export default function HeliosArticle() {
   return (
     <>
-      <Overview title="아키텍처 개요" />
+      <Overview title="헬리오스의 잔액 조회" />
     </>
   );
 }

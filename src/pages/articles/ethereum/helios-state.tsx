@@ -12,17 +12,17 @@ export default function HeliosStateArticle() {
 
   return (
     <>
-      <HeliosLocator current="helios-state" />
       <Overview onCodeRef={sidebar.open} />
+      <HeliosLocator current="helios-state" />
       <ProofTrace
-        title="RPC 응답이 검증된 Account가 되는 순서"
+        title="RPC 응답에서 어떤 값을 어떤 순서로 확인할까?"
         onCodeRef={sidebar.open}
       />
       <MptTraversal
-        title="MPT proof가 root·key·value를 묶는 방법"
+        title="머클 패트리샤 트라이에서 경로를 따라가는 법"
         onCodeRef={sidebar.open}
       />
-      <ProofDB title="검증 결과의 유효 범위와 실패 경계" onCodeRef={sidebar.open} />
+      <ProofDB title="검증한 결과를 어디까지 다시 쓸 수 있을까?" onCodeRef={sidebar.open} />
       <HeliosMapReturn current="helios-state" />
       <CodeSidebar
         codeRefKey={sidebar.codeRefKey}

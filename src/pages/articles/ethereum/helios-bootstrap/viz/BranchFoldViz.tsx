@@ -15,28 +15,28 @@ const C = { r: "#2563eb", b: "#64748b", ok: "#059669", bad: "#dc2626", text: "#3
 const SCENES = [
   {
     label: "재료 세 가지",
-    summary: "HTR(K) · sibling 5개 · R_state",
-    note: "아래쪽 r₀는 받은 committee K를 SSZ로 hash한 값(hash-tree-root)입니다. 오른쪽 b₀…b₄는 응답이 함께 보낸 Merkle branch의 sibling hash이고, 위쪽 R_state는 이미 C와 대조한 header H가 약속한 state root입니다.",
+    summary: "HTR(K) · 이웃 값 5개 · R_state",
+    note: "아래쪽 r₀는 받은 위원회 K의 SSZ 트리 루트다. 오른쪽 b₀…b₄는 응답에 든 머클 경로의 이웃 해시이고 위쪽 R_state는 체크포인트 C에 대조한 헤더 H의 상태 루트다.",
   },
   {
     label: "첫 번째 접기",
     summary: "g₀=0 → H(r₀, b₀) = r₁",
-    note: "Generalized index에서 읽은 방향 bit g₀가 r₀를 sibling의 왼쪽에 둘지 오른쪽에 둘지 정합니다. 여기서는 0이면 r₀가 왼쪽이라고 표기했습니다(가정). 두 값을 붙여 hash한 결과가 한 층 위의 r₁입니다.",
+    note: "일반화 인덱스에서 읽은 방향 비트 g₀가 r₀의 좌우 위치를 정한다. 여기서는 0일 때 r₀를 왼쪽에 놓는다고 하자. 한 층 위에서 얻은 값이 r₁이다.",
   },
   {
     label: "다섯 층을 차례로 접기",
     summary: "r₁ → r₂ → … → r₅",
-    note: "같은 규칙을 깊이 5까지 반복합니다. 매 층의 결과가 다음 층의 입력이 되고, bit에 따라 sibling이 왼쪽에 오기도 오른쪽에 오기도 합니다. bit 0·1·1·0·1은 그림을 위한 가정입니다.",
+    note: "같은 규칙을 깊이 5까지 반복한다. 매 층의 결과가 다음 층의 입력이다. 비트 0·1·1·0·1은 그림의 좌우 순서를 보여 주기 위한 가정이다.",
   },
   {
-    label: "Root 대조",
+    label: "루트 대조",
     summary: "r₅ = R_state → K 포함",
-    note: "마지막 r₅가 header의 state root와 같을 때만 K가 그 header의 state에 들어 있다고 판정합니다. 같다는 사실은 inclusion을 보장할 뿐, 이 위원회가 이후 모든 update에 충분히 참여한다는 뜻은 아닙니다.",
+    note: "마지막 r₅가 헤더의 상태 루트와 같아야 K가 해당 상태에 포함된다고 판정한다. 이후 모든 갱신에 이 위원회가 충분히 참여할지는 따로 확인한다.",
   },
   {
-    label: "Sibling 하나를 반대로 두면",
+    label: "좌우가 맞지 않는 경우",
     summary: "r₅′ ≠ R_state → 거부",
-    note: "세 번째 층에서 sibling의 위치만 바꿔도 그 층의 hash가 r₃′로 달라지고, 그 위 r₄′·r₅′도 연달아 달라집니다. 최종 root가 R_state와 다르므로 K를 다음 서명 검증 key로 쓰지 않습니다.",
+    note: "세 번째 층의 좌우 순서가 틀린 예에서는 r₃′와 그 위의 r₄′, r₅′가 달라진다. 마지막 루트가 R_state와 일치하지 않아 K를 다음 서명 검증에 쓰지 않는다.",
   },
 ] as const;
 
@@ -53,8 +53,8 @@ export default function BranchFoldViz() {
   return (
     <SceneShell
       eyebrow="Merkle branch 접기"
-      title="Committee leaf를 sibling과 다섯 번 접어 header의 state root와 맞춥니다"
-      description="한 줄이 tree의 한 층입니다. 아래에서 위로 올라가며, 각 줄의 결과가 바로 위 줄의 입력이 됩니다. 실제 hash 값이 아니라 위치만 보입니다."
+      title="위원회에서 다섯 층을 올라가 헤더의 상태 루트와 비교한다"
+      description="한 줄이 트리의 한 층이다. 아래에서 위로 올라가며, 각 줄의 결과가 바로 위 줄의 입력이 된다. 실제 해시 값은 생략하고 위치를 보여 준다."
       ariaLabel="committee root와 branch sibling 다섯 개를 방향 bit에 따라 접어 state root와 비교하는 과정"
       scenes={SCENES}
       render={(active) => {
@@ -64,7 +64,7 @@ export default function BranchFoldViz() {
         const finalOk = active === 3;
         return (
           <svg viewBox="0 0 360 236" className="mx-auto h-auto w-full max-w-[600px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>
-            <text x={250} y={22} textAnchor="middle" fontSize={10} fill="#64748b">header H가 약속한 값</text>
+            <text x={250} y={22} textAnchor="middle" fontSize={10} fill="#64748b">헤더 H의 값</text>
             <Box x={210} y={28} w={80} label="R_state" color={C.root} />
             {active >= 3 && (
               <text x={300} y={44} fontSize={11} fontWeight={700} fill={finalOk ? C.ok : C.bad}>{finalOk ? "= 일치" : "≠ 거부"}</text>

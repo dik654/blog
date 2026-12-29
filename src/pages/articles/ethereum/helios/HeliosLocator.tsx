@@ -14,8 +14,8 @@ const TRACK_LABEL: Record<HeliosTrack, string> = {
 
 const REGION_LABEL = {
   whole: "전체",
-  consensus: "Consensus",
-  execution: "Execution",
+  consensus: "합의",
+  execution: "실행",
   evidence: "증거 형식",
   operations: "운영",
 } as const;
@@ -33,7 +33,7 @@ export default function HeliosLocator({ current }: { current: HeliosNodeId }) {
       <nav className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] leading-5 text-muted-foreground">
         <Link to="/cs/blockchain" className="hover:text-primary">블록체인</Link>
         <span aria-hidden>›</span>
-        <Link to="/cs/blockchain#eth-helios" className="hover:text-primary">Ethereum Light client</Link>
+        <Link to={getHeliosNode("helios").parentHref} className="hover:text-primary">Helios 첫 장 목차</Link>
         <span aria-hidden>›</span>
         <strong className="text-foreground" aria-current="page">{node.shortTitle}</strong>
       </nav>
@@ -41,13 +41,13 @@ export default function HeliosLocator({ current }: { current: HeliosNodeId }) {
       <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_17rem] lg:items-start">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="border border-primary/40 px-2 py-1 text-[10px] font-bold text-primary">{TRACK_LABEL[node.track]}</span>
+            <span className="border border-primary/40 px-2 py-1 text-xs font-bold text-primary">{TRACK_LABEL[node.track]}</span>
             <span className="text-[11px] text-muted-foreground">현재 영역 · {REGION_LABEL[node.region]}</span>
           </div>
           <p className="mt-3 max-w-3xl break-keep text-base font-bold leading-7">{node.question}</p>
         </div>
         <div className="border-l-2 border-primary/45 pl-3">
-          <p className="text-[10px] font-bold text-muted-foreground">직속 부모 지도</p>
+          <p className="text-xs font-bold text-muted-foreground">이 글과 이어지는 개념</p>
           <Link to={node.parentHref} className="mt-1 block break-keep text-sm font-bold leading-6 hover:text-primary">{node.parentLabel} ↗</Link>
         </div>
       </div>
@@ -62,9 +62,9 @@ export default function HeliosLocator({ current }: { current: HeliosNodeId }) {
               aria-current={active ? "step" : undefined}
               className={`min-w-0 bg-background px-3 py-3 ${active ? "text-foreground" : "text-muted-foreground hover:text-primary"}`}
             >
-              <span className="font-mono text-[9px] font-black text-primary">{String(index + 1).padStart(2, "0")}</span>
+              <span className="font-mono text-xs font-black text-primary">{String(index + 1).padStart(2, "0")}</span>
               <strong className="mt-1 block break-keep text-xs leading-5">{candidate.shortTitle}</strong>
-              <span className="mt-0.5 block text-[9px] font-medium">{TRACK_LABEL[candidate.track]}</span>
+              <span className="mt-0.5 block text-xs font-medium">{TRACK_LABEL[candidate.track]}</span>
             </Link>
           );
         })}
@@ -72,10 +72,10 @@ export default function HeliosLocator({ current }: { current: HeliosNodeId }) {
 
       {node.anchors && (
         <div className="mt-5">
-          <p className="text-[10px] font-bold text-muted-foreground">이 실무 글이 사용하는 개념 앵커</p>
+          <p className="text-xs font-bold text-muted-foreground">운영 전에 확인할 개념</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {node.anchors.map((anchor) => (
-              <Link key={anchor.href} to={anchor.href} className="border border-border px-2 py-1 text-[10px] leading-4 hover:border-primary hover:text-primary">{anchor.label}</Link>
+              <Link key={anchor.href} to={anchor.href} className="border border-border px-2 py-1 text-xs leading-4 hover:border-primary hover:text-primary">{anchor.label}</Link>
             ))}
           </div>
         </div>
@@ -87,30 +87,30 @@ export default function HeliosLocator({ current }: { current: HeliosNodeId }) {
 export function HeliosMapReturn({ current }: { current: HeliosNodeId }) {
   const node = getHeliosNode(current);
   const fact = current === "helios"
-    ? "Helios는 먼저 checkpoint에서 검증한 consensus block을 유지합니다. 잔액 요청이 오면 그 block hash에 맞춘 account proof를 받아 execution state root와 대조합니다. 따라서 endpoint의 응답과 검증된 block identity가 섞이면 전체 결과를 거절해야 합니다."
+    ? "헬리오스(Helios)는 체크포인트에서 출발해 합의 규칙을 통과한 블록을 유지한다. 잔액을 물으면 그 블록의 해시로 계정 증명을 받아 실행 상태 루트에 대조한다. 응답이 가리키는 블록과 검증한 블록이 다르면 결과 전체를 거절한다."
     : current === "helios-bootstrap"
-      ? "Checkpoint C 자체는 protocol 밖에서 고른 신뢰 입력입니다. Helios는 HTR(H)=C와 Fold(HTR(K),B)=H.state_root를 모두 확인한 뒤에만 H와 K로 LightClientStore S1을 만듭니다. 따라서 HTTP 성공이나 decode 성공은 Store를 바꾸는 근거가 아닙니다."
+      ? "체크포인트 C는 프로토콜 밖에서 신뢰할 수 있다고 판단한 값이다. 헬리오스는 HTR(H)=C와 Fold(HTR(K),B)=H.state_root를 모두 확인해야 H와 K로 첫 저장 상태(LightClientStore S1)를 만든다. HTTP 응답을 받거나 형식을 읽는 데 성공한 것만으로는 저장 상태가 바뀌지 않는다."
       : current === "helios-consensus"
-        ? "Helios는 Store의 current·next committee로 update의 시간·period·Merkle branch·BLS signature를 먼저 검증합니다. 그 뒤 2/3 참여와 더 새로운 finality를 따로 확인해 optimistic·finalized header와 committee를 바꿉니다. 따라서 유효한 signature 하나가 곧 finalized Store를 뜻하지는 않습니다."
+        ? "저장한 현재 위원회와 다음 위원회 정보를 바탕으로 시각과 기간, 머클 경로와 BLS 서명을 검사한다. 잠정 헤더와 확정 헤더, 위원회를 바꾸는 조건은 다르다. 서명이 맞아도 참여 비율이 2/3에 이르는지, 새로 확정할 기록이 있는지 더 살펴야 한다."
       : current === "helios-update"
-        ? "검증된 update는 먼저 best 후보와 참여 최댓값을 남기고, safety threshold와 2/3 gate를 따로 적용해 optimistic·finalized header를 전진시킵니다. Finalized period가 바뀔 때만 증명된 next committee를 current로 넘깁니다. 따라서 Store 변경은 하나의 Boolean이나 전체 덮어쓰기가 아니라 조건별 field transition입니다."
+        ? "갱신 자료가 검사를 통과하면 우선 가장 나은 후보와 최대 참여 수를 기록한다. 잠정 헤더에는 안전 임계값을, 확정 헤더에는 2/3 참여 조건 등을 적용한다. 확정된 기간이 넘어갈 때만 확인해 둔 다음 위원회를 현재 위원회로 옮긴다. 저장 항목마다 바뀌는 조건이 다르다."
       : current === "helios-state"
-        ? "Helios는 선택한 block H의 header hash로 eth_getProof를 고정하고, header의 state root R에서 account를 먼저 검증합니다. 그 account가 묶은 storage root에서 slot proof를 다시 확인한 뒤에만 값을 반환·저장합니다. 따라서 RPC 응답 성공이나 오래된 valid proof만으로 현재 조회에 답할 수 없습니다."
+        ? "선택한 블록 H의 헤더 해시로 eth_getProof의 기준을 고정한다. 상태 루트 R에서 계정을 검증한 뒤 그 계정의 저장소 루트에서 슬롯 증명을 확인해야 값을 돌려주거나 저장할 수 있다. RPC가 응답했어도 이전 블록에만 맞는 증명으로 현재 조회에 답할 수는 없다."
       : current === "helios-execution"
-        ? "Helios는 block tag를 header hash H로 고정하고, ProofDB가 기록한 account·slot miss를 같은 H의 proof로 보충한 뒤 같은 call·환경·fork를 revm에서 다시 실행합니다. Call과 gas는 H의 simulation이고, receipt·log는 receipts root에, raw transaction 제출은 나중 inclusion 확인에 각각 다른 근거를 둡니다."
+        ? "조회할 블록을 헤더 해시 H로 고정한다. ProofDB에 없는 계정과 슬롯은 H의 증명으로 채운다. 같은 호출과 환경, 포크를 유지해 revm에서 다시 실행한다. 호출과 가스는 H에서 모의 실행하고 영수증과 로그는 영수증 루트에 대조한다. 서명한 거래는 제출한 뒤 블록에 포함됐는지 따로 확인한다."
         : current === "helios-config"
-          ? "Helios 0.12.0은 base→TOML→CLI 순서로 설정을 합치고 explicit→FileDB→network default 순서로 checkpoint를 고릅니다. JSON-RPC socket은 consensus sync와 겹쳐 열릴 수 있으므로, socket listening과 내부 Synced 상태, Service readiness는 서로 다른 상태입니다. 외부 fallback의 최신 epoch·최다 root 선택도 protocol trust가 아니며, 운영 플랫폼이 별도의 readiness와 rollback 정책을 소유해야 합니다."
-        : "이 글에서 확인한 결과는 Helios 전체 지도의 해당 영역으로 돌아갑니다. 직속 부모에서 같은 block·root·request identity가 유지되는지 확인해야 다음 경로로 넘어갈 수 있습니다.";
+          ? "헬리오스 0.12.0은 기본값, TOML, CLI 순으로 설정을 합치고 직접 지정한 값, FileDB, 네트워크 기본값 순으로 체크포인트를 고른다. 합의를 동기화하는 중에 JSON-RPC 소켓이 열릴 수 있어 연결 대기, 내부 Synced 상태, 서비스 준비를 구분한다. 대체 출처가 고른 최신 에포크와 최다 루트만으로 신뢰가 생기지 않는다. 운영자가 서비스 준비와 복구 기준을 따로 정한다."
+        : "위 개념으로 돌아가 같은 블록과 루트, 요청 식별자를 유지했는지 확인한 뒤 다음 글로 넘어간다.";
 
   return (
-    <section id="return-map" className="scroll-mt-20 border-y border-border py-6">
-      <p className="text-xs font-bold text-primary">부모 지도에 돌려줄 사실</p>
+    <aside id="return-map" aria-label="헬리오스 학습 경로로 돌아가기" className="scroll-mt-20 border-y border-border py-6">
+      <p className="text-xs font-bold text-primary">다음 글로 가기 전에</p>
       <p className="mt-2 break-keep text-base font-bold leading-7">{fact}</p>
       <div className="mt-4 flex flex-wrap gap-3 text-xs">
-        <Link to={node.parentHref} className="font-bold text-primary hover:underline">직속 부모로 돌아가기 ↗</Link>
+        <Link to={node.parentHref} className="font-bold text-primary hover:underline">{node.parentLabel} ↗</Link>
         {node.curriculumPrevious && <Link to={node.curriculumPrevious.href} className="text-muted-foreground hover:text-primary">← {node.curriculumPrevious.label}</Link>}
         {node.curriculumNext && <Link to={node.curriculumNext.href} className="text-muted-foreground hover:text-primary">{node.curriculumNext.label} →</Link>}
       </div>
-    </section>
+    </aside>
   );
 }

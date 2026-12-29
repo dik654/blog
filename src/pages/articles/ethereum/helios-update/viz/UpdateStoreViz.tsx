@@ -9,20 +9,20 @@ const LABELS = [
   "전체 전이",
   "검증 결과",
   "후보 저장",
-  "Optimistic",
-  "Finality",
-  "Committee",
-  "Store T1",
+  "잠정 헤더",
+  "확정 헤더",
+  "위원회",
+  "적용 후 T1",
 ] as const;
 
 const NOTES = [
-  "Consensus 글에서 검증을 마친 u-8193만 입력으로 받습니다. 이 글의 관심사는 서명이 아니라 Store T0의 어느 필드가 어떤 조건으로 바뀌는지입니다.",
-  "입력 receipt는 attested·finalized slot 8,192, signature slot 8,193, 참여 342/512, next committee K2입니다. 이 장면에서는 검증 결과를 소비할 뿐 다시 계산하지 않습니다.",
-  "best_valid_update가 비어 있으므로 u-8193을 저장합니다. 참여 최댓값은 max(400,342)=400으로 유지됩니다. Full apply가 안 되더라도 이 후보는 force-update 판단에 남을 수 있습니다.",
-  "Safety threshold는 max(previous 380,current 400)/2=200입니다. 342>200이고 attested 8,192>optimistic 8,191이므로 optimistic header만 먼저 전진할 수 있습니다.",
-  "342×3=1,026≥512×2=1,024이고 finalized 8,192>8,191입니다. 따라서 full apply 조건이 참입니다. 이 2/3 판정은 optimistic 조건과 별개입니다.",
-  "Finalized period가 0에서 1로 넘어갑니다. 기존 next K1을 current로, update가 증명한 K2를 next로 옮깁니다. previous max는 400이 되고 current max는 0으로 초기화됩니다.",
-  "Finalized·optimistic header는 8,192, current·next committee는 K1·K2가 됩니다. 8,192는 epoch 경계라 checkpoint root를 반환하고 best_valid_update를 비웁니다. 이 결과는 메모리 Store 변경입니다.",
+  "앞에서 검증을 마친 u-8193을 받았다. T0에 있던 값 가운데 어떤 항목이 어느 조건에서 바뀌는지 따라간다.",
+  "서명 대상과 확정 헤더의 슬롯은 8,192, 서명 슬롯은 8,193이다. 참여 수는 342/512이고 다음 위원회는 K2다. 이미 검증한 값이다.",
+  "best_valid_update가 비어 있어 u-8193을 남긴다. 참여 최댓값은 max(400,342)=400이다. 확정 기록을 갱신하지 못해도 장기 정체를 판단할 때 후보가 남아 있을 수 있다.",
+  "안전 기준은 max(380,400)/2=200이다. 342>200이고 서명 대상 슬롯 8,192가 잠정 슬롯 8,191보다 크므로 잠정 헤더가 먼저 바뀐다.",
+  "342×3=1,026≥512×2=1,024이고 새 확정 슬롯 8,192>8,191도 맞는다. 적용 조건을 충족한다. 2/3 기준은 잠정 헤더에 쓰는 조건과 다르다.",
+  "확정 슬롯이 속한 기간이 0에서 1로 넘어간다. K1이 현재 자리에, 검증한 K2가 다음 자리에 들어간다. 이전 참여 최댓값은 400으로, 현재 값은 0으로 바뀐다.",
+  "확정 헤더와 잠정 헤더는 8,192, 현재 위원회와 다음 위원회는 K1과 K2다. 8,192는 에포크의 시작이라 체크포인트 루트를 돌려준다. best_valid_update는 다시 빈다. 메모리에서 일어난 변화다.",
 ] as const;
 
 type StageState = "idle" | "active" | "done";
@@ -56,13 +56,13 @@ function Cell({
             : "border-border bg-background"
       }`}
     >
-      <p className="font-mono text-[9px] font-black tracking-wide text-muted-foreground">
+      <p className="font-mono text-xs font-black tracking-wide text-muted-foreground">
         {label}
       </p>
-      <strong className="mt-1.5 block break-keep text-sm leading-5">
+      <strong className="mt-1.5 block break-keep [overflow-wrap:anywhere] text-sm leading-5">
         {title}
       </strong>
-      <div className="mt-2 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1 font-mono text-[9px] leading-4">
+      <div className="mt-2 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1 font-mono text-xs leading-4">
         <span className="min-w-0 break-words text-muted-foreground">{before}</span>
         <span aria-hidden className={status === "idle" ? "text-muted-foreground/50" : "text-primary"}>
           →
@@ -88,8 +88,8 @@ function Decision({
 }) {
   return (
     <div className={`border px-3 py-3 ${active ? "border-primary bg-primary/[0.045]" : "border-border bg-background"}`}>
-      <p className="text-[10px] font-bold text-muted-foreground">{label}</p>
-      <p className="mt-1 break-words font-mono text-[10px] leading-4">{expression}</p>
+      <p className="text-xs font-bold text-muted-foreground">{label}</p>
+      <p className="mt-1 break-words font-mono text-xs leading-4">{expression}</p>
       <p className={`mt-2 text-xs font-black ${active ? "text-primary" : "text-muted-foreground"}`}>
         {active ? result : "판정 대기"}
       </p>
@@ -116,17 +116,17 @@ function CompactLine({
           : "border-border bg-background"
       }`}
     >
-      <strong className="break-keep text-[9px] leading-4 text-muted-foreground">
+      <strong className="break-keep [overflow-wrap:anywhere] text-xs leading-4 text-muted-foreground">
         {label}
       </strong>
-      <span className="min-w-0 break-words text-right font-mono text-[9px] leading-4">
+      <span className="min-w-0 break-words text-right font-mono text-xs leading-4">
         {before}
       </span>
       <span aria-hidden className={emphasized ? "text-primary" : "text-muted-foreground"}>
         →
       </span>
       <span
-        className={`min-w-0 break-words font-mono text-[9px] font-bold leading-4 ${
+        className={`min-w-0 break-words font-mono text-xs font-bold leading-4 ${
           emphasized ? "text-primary" : "text-foreground"
         }`}
       >
@@ -142,19 +142,19 @@ function CompactScene({ active }: { active: number }) {
       <div className="grid gap-2">
         <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-stretch gap-2">
           <div className="border-l-2 border-foreground/40 px-3 py-3">
-            <p className="font-mono text-[9px] font-black text-muted-foreground">STORE T0</p>
-            <p className="mt-1 text-xs font-bold">slot 8,191</p>
-            <p className="mt-1 font-mono text-[9px] text-muted-foreground">K0/K1 · 380/400</p>
+            <p className="font-mono text-xs font-black text-muted-foreground">STORE T0</p>
+            <p className="mt-1 text-xs font-bold">슬롯 8,191</p>
+            <p className="mt-1 font-mono text-xs text-muted-foreground">K0/K1 · 380/400</p>
           </div>
           <span aria-hidden className="self-center text-primary">→</span>
           <div className="border-l-2 border-primary bg-primary/[0.055] px-3 py-3">
-            <p className="font-mono text-[9px] font-black text-muted-foreground">STORE T1</p>
-            <p className="mt-1 text-xs font-bold">slot 8,192</p>
-            <p className="mt-1 font-mono text-[9px] text-primary">K1/K2 · checkpoint</p>
+            <p className="font-mono text-xs font-black text-muted-foreground">STORE T1</p>
+            <p className="mt-1 text-xs font-bold">슬롯 8,192</p>
+            <p className="mt-1 font-mono text-xs text-primary">K1/K2 · checkpoint</p>
           </div>
         </div>
-        <p className="border-t border-border px-2 pt-2 text-[10px] leading-4 text-muted-foreground">
-          후보 보존 → 빠른 값 → 확정 값 → 위원회 교대 순서로 같은 Store가 바뀝니다.
+        <p className="border-t border-border px-2 pt-2 text-xs leading-4 text-muted-foreground">
+          후보를 남긴 뒤 잠정 헤더와 확정 헤더를 확인하고 위원회를 교체한다.
         </p>
       </div>
     );
@@ -164,12 +164,12 @@ function CompactScene({ active }: { active: number }) {
     return (
       <div className="grid gap-2">
         <div className="border-l-2 border-foreground/40 px-3 py-3">
-          <p className="font-mono text-[9px] font-black text-muted-foreground">STORE T0</p>
-          <p className="mt-1 break-keep text-xs font-bold">finalized 8,191 · K0/K1 · max 380/400</p>
+          <p className="font-mono text-xs font-black text-muted-foreground">STORE T0</p>
+          <p className="mt-1 break-keep [overflow-wrap:anywhere] text-xs font-bold">finalized 8,191 · K0/K1 · max 380/400</p>
         </div>
         <div className="border-l-2 border-primary bg-primary/[0.055] px-3 py-3">
-          <p className="font-mono text-[9px] font-black text-muted-foreground">VERIFIED UPDATE</p>
-          <p className="mt-1 break-keep text-xs font-bold">u-8193 · attested 8,192 · 342/512 · K2</p>
+          <p className="font-mono text-xs font-black text-muted-foreground">VERIFIED UPDATE</p>
+          <p className="mt-1 break-keep [overflow-wrap:anywhere] text-xs font-bold">u-8193 · attested 8,192 · 342/512 · K2</p>
         </div>
       </div>
     );
@@ -180,8 +180,8 @@ function CompactScene({ active }: { active: number }) {
       <div className="grid gap-1.5">
         <CompactLine label="후보" before="None" after="u-8193" emphasized />
         <CompactLine label="현재 최대" before="400" after="max(400,342)=400" emphasized />
-        <p className="px-2 pt-1 text-[10px] leading-4 text-muted-foreground">
-          지금 적용하지 못해도 다음 force-update 판단에 쓸 후보를 남깁니다.
+        <p className="px-2 pt-1 text-xs leading-4 text-muted-foreground">
+          지금 확정하지 못해도 장기 정체 여부를 판단할 때 볼 후보를 남긴다.
         </p>
       </div>
     );
@@ -191,10 +191,10 @@ function CompactScene({ active }: { active: number }) {
     return (
       <div className="grid gap-2">
         <div className="border border-primary bg-primary/[0.045] px-3 py-3">
-          <p className="text-[10px] font-bold text-muted-foreground">Optimistic 조건</p>
-          <p className="mt-1 font-mono text-[10px] font-bold">342 &gt; max(380,400)/2 = 200</p>
+          <p className="text-xs font-bold text-muted-foreground">잠정 헤더 조건</p>
+          <p className="mt-1 font-mono text-xs font-bold">342 &gt; max(380,400)/2 = 200</p>
         </div>
-        <CompactLine label="빠른 값" before="slot 8,191" after="slot 8,192" emphasized />
+        <CompactLine label="잠정값" before="슬롯 8,191" after="슬롯 8,192" emphasized />
       </div>
     );
   }
@@ -203,10 +203,10 @@ function CompactScene({ active }: { active: number }) {
     return (
       <div className="grid gap-2">
         <div className="border border-primary bg-primary/[0.045] px-3 py-3">
-          <p className="text-[10px] font-bold text-muted-foreground">Full apply 조건</p>
-          <p className="mt-1 font-mono text-[10px] font-bold">342×3 = 1,026 ≥ 512×2 = 1,024</p>
+          <p className="text-xs font-bold text-muted-foreground">확정 기록 적용 조건</p>
+          <p className="mt-1 font-mono text-xs font-bold">342×3 = 1,026 ≥ 512×2 = 1,024</p>
         </div>
-        <CompactLine label="확정 값" before="slot 8,191" after="slot 8,192" emphasized />
+        <CompactLine label="확정값" before="슬롯 8,191" after="슬롯 8,192" emphasized />
       </div>
     );
   }
@@ -214,12 +214,12 @@ function CompactScene({ active }: { active: number }) {
   if (active === 5) {
     return (
       <div className="grid gap-1.5">
-        <p className="border-l-2 border-primary bg-primary/[0.055] px-3 py-2 font-mono text-[10px] font-bold">
+        <p className="border-l-2 border-primary bg-primary/[0.055] px-3 py-2 font-mono text-xs font-bold">
           period(finalized)=1 = period(store)+1
         </p>
         <CompactLine label="현재 위원회" before="K0" after="K1" emphasized />
         <CompactLine label="다음 위원회" before="K1" after="K2" emphasized />
-        <CompactLine label="참여 최대" before="current 400" after="previous 400 · current 0" />
+        <CompactLine label="참여 최대" before="현재 400" after="이전 400 · 현재 0" />
       </div>
     );
   }
@@ -228,8 +228,8 @@ function CompactScene({ active }: { active: number }) {
     <div className="grid gap-1.5">
       <CompactLine label="헤더" before="8,191" after="8,192" emphasized />
       <CompactLine label="위원회" before="K0/K1" after="K1/K2" emphasized />
-      <CompactLine label="후보" before="u-8193" after="None · applied" />
-      <CompactLine label="출력" before="없음" after="checkpoint root" emphasized />
+      <CompactLine label="후보" before="u-8193" after="없음 · 적용 완료" />
+      <CompactLine label="출력" before="없음" after="체크포인트 루트" emphasized />
     </div>
   );
 }
@@ -241,9 +241,9 @@ export default function UpdateStoreViz() {
   return (
     <VizFrame
       eyebrow="Store transition · T0 → T1"
-      title="검증된 u-8193이 Store의 필드를 서로 다른 조건으로 바꿉니다"
-      description="부모 글의 검증 완료 지점에서 시작합니다. 후보 보존, optimistic 전진, full apply, committee handoff와 checkpoint 반환을 같은 메모리 Store에서 추적합니다."
-      note="Slot·committee ID와 참여 최댓값은 상태 전이를 설명하기 위한 고정 사례입니다. 대상 네트워크에서 측정한 값이 아닙니다."
+      title="u-8193을 적용할 때 값마다 바뀌는 조건이 다르다"
+      description="앞에서 확인한 갱신 자료를 받아 후보를 남긴다. 잠정 헤더와 확정 헤더의 갱신, 위원회 교체, 체크포인트 반환을 같은 메모리에서 따라간다."
+      note="슬롯과 위원회 ID, 이전과 현재의 참여 최댓값은 가정이다. 실제 네트워크에서 측정하지 않았다."
       canvasClassName="px-2 py-2 sm:p-5"
       documentFlow
     >
@@ -261,7 +261,7 @@ export default function UpdateStoreViz() {
           <strong className="text-xs">
             {String(active + 1).padStart(2, "0")} · {LABELS[active]}
           </strong>
-          <span className="font-mono text-[10px] text-muted-foreground">
+          <span className="font-mono text-xs text-muted-foreground">
             u-8193 · {active + 1}/7
           </span>
         </div>
@@ -270,12 +270,12 @@ export default function UpdateStoreViz() {
           <div className="grid gap-3">
             <div className="grid gap-px bg-border p-px sm:grid-cols-2">
               <div className={active === 1 ? "bg-primary/[0.055] px-3 py-3" : "bg-background px-3 py-3"}>
-                <p className="font-mono text-[9px] font-black text-muted-foreground">STORE T0</p>
-                <p className="mt-1 break-keep text-xs font-bold">8191 · K0/K1 · max 380/400</p>
+                <p className="font-mono text-xs font-black text-muted-foreground">STORE T0</p>
+                <p className="mt-1 break-keep [overflow-wrap:anywhere] text-xs font-bold">8191 · K0/K1 · max 380/400</p>
               </div>
               <div className={active === 1 ? "bg-primary/[0.055] px-3 py-3" : "bg-background px-3 py-3"}>
-                <p className="font-mono text-[9px] font-black text-muted-foreground">VERIFIED UPDATE</p>
-                <p className="mt-1 break-keep text-xs font-bold">u-8193 · 342 bits · K2</p>
+                <p className="font-mono text-xs font-black text-muted-foreground">VERIFIED UPDATE</p>
+                <p className="mt-1 break-keep [overflow-wrap:anywhere] text-xs font-bold">u-8193 · 342 bits · K2</p>
               </div>
             </div>
             <div className="grid gap-px bg-border p-px sm:grid-cols-2">
@@ -283,18 +283,18 @@ export default function UpdateStoreViz() {
                 label="CANDIDATE"
                 title="best_valid_update"
                 before="None"
-                after={active >= 6 ? "None · applied" : "u-8193"}
+                after={active >= 6 ? "없음 · 적용 완료" : "u-8193"}
                 status={state(active, 2)}
               />
               <Cell
                 label="PARTICIPATION"
                 title="current max"
                 before="400"
-                after={active >= 5 ? "0 · previous=400" : "max(400,342)=400"}
+                after={active >= 5 ? "0 · 이전=400" : "max(400,342)=400"}
                 status={state(active, 2)}
               />
-              <Cell label="FAST HEAD" title="optimistic header" before="slot 8,191" after="slot 8,192" status={state(active, 3)} />
-              <Cell label="STRONG HEAD" title="finalized header" before="slot 8,191" after="slot 8,192" status={state(active, 4)} />
+              <Cell label="FAST HEAD" title="optimistic header" before="슬롯 8,191" after="슬롯 8,192" status={state(active, 3)} />
+              <Cell label="STRONG HEAD" title="finalized header" before="슬롯 8,191" after="슬롯 8,192" status={state(active, 4)} />
               <Cell label="SIGNER SET" title="current committee" before="K0" after="K1" status={state(active, 5)} />
               <Cell label="NEXT SET" title="next committee" before="K1" after="K2" status={state(active, 5)} />
             </div>
@@ -303,19 +303,19 @@ export default function UpdateStoreViz() {
           <div className="grid gap-2">
             <Decision
               active={active >= 3}
-              label="Optimistic 조건"
+              label="잠정 헤더 조건"
               expression="342 > max(380,400)/2 = 200"
-              result="ATTESTED 8,192 적용"
+              result="서명 대상 8,192 적용"
             />
             <Decision
               active={active >= 4}
-              label="Full apply 조건"
-              expression="342×3 = 1,026 ≥ 1,024 · finalized가 더 새로움"
-              result="FINALITY 적용"
+              label="확정 기록 적용 조건"
+              expression="342×3 = 1,026 ≥ 1,024 · 확정 슬롯이 더 최근"
+              result="확정 기록 적용"
             />
             <Decision
               active={active >= 5}
-              label="Committee 조건"
+              label="위원회 교체 조건"
               expression="period(finalized)=1 = period(store)+1"
               result="K1 → current · K2 → next"
             />
@@ -329,18 +329,18 @@ export default function UpdateStoreViz() {
         <div className="mt-3 border-y border-border px-2 py-3 sm:px-4">
           <div className="flex items-center justify-between gap-3">
             <strong className="text-xs">현재 결과</strong>
-            <span className="font-mono text-[9px] font-bold text-primary">
+            <span className="font-mono text-xs font-bold text-primary">
               {active < 6 ? "T0 TRANSITIONING" : "T1 + CHECKPOINT"}
             </span>
           </div>
-          <p className="mt-1 break-keep text-[10px] leading-4 text-muted-foreground sm:text-xs sm:leading-5">
+          <p className="mt-1 break-keep [overflow-wrap:anywhere] text-xs leading-4 text-muted-foreground sm:text-xs sm:leading-5">
             {NOTES[active]}
           </p>
         </div>
 
         <AnimatedSceneControls
           labels={LABELS}
-          controlLabels={["지도", "입력", "후보", "빠른값", "확정값", "교대", "결과"]}
+          controlLabels={["지도", "입력", "후보", "잠정값", "확정값", "교대", "결과"]}
           active={active}
           playing={scenes.playing}
           reducedMotion={scenes.reducedMotion}

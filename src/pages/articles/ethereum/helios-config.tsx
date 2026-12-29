@@ -14,15 +14,15 @@ export default function HeliosConfig() {
 
   return (
     <>
-      <HeliosLocator current="helios-config" />
       <Overview onCodeRef={sidebar.open} />
-      <NetworkConfig title="입력과 소유권" onCodeRef={sidebar.open} />
+      <HeliosLocator current="helios-config" />
+      <NetworkConfig title="네트워크와 두 접속점을 따로 확인한다" onCodeRef={sidebar.open} />
       <ClientInit
-        title="Socket과 readiness"
+        title="소켓이 열리는 때와 요청을 받을 때는 다르다"
         onCodeRef={sidebar.open}
       />
       <Persistence
-        title="Checkpoint와 복구"
+        title="체크포인트의 출처와 나이, 복구 결과를 살핀다"
         onCodeRef={sidebar.open}
       />
       <Decision />

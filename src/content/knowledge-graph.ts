@@ -10749,7 +10749,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Helios optimistic·finalized dual-header store",
     definition:
-      "Sync-committee update에서 빠르게 전진하지만 reorg 가능한 optimistic header와 supermajority·finality branch를 갖춰 더 강하게 확정된 finalized header를 별도 slot/root pointer로 유지하는 light-client 상태 계약입니다.",
+      "경량 클라이언트는 잠정 헤더와 확정 헤더의 슬롯과 루트를 따로 둔다. 잠정 헤더는 빠르게 바뀌며 체인이 재구성되면 달라질 수 있다. 확정 헤더는 통상 2/3 참여와 확정 경로 검사를 거친다.",
     canonicalHref: "/cs/blockchain/helios-update#overview",
   },
   "helios-best-update-ordering": {
@@ -10758,7 +10758,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Helios best light-client update ordering",
     definition:
-      "여러 valid update를 supermajority, 참여 수, relevant next committee, finality와 period 관계, attested/signature slot 순서의 specification tie-break로 비교해 liveness에 가장 유용한 후보를 보존하는 방법입니다.",
+      "검증된 자료마다 2/3 여부와 참여 수, 해당 기간의 다음 위원회와 확정 기록, 슬롯을 명세 순서대로 비교해 정체가 길어졌을 때 쓸 후보를 보관한다.",
     canonicalHref: "/cs/blockchain/helios-update#best-update",
   },
   "helios-sync-committee-handoff": {
@@ -10767,7 +10767,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Helios finalized sync-committee handoff",
     definition:
-      "Finalized update가 next committee Merkle branch를 제공하고 finalized period가 넘어갈 때만 stored next를 current로 승격하고 새 next를 채워 wall-clock만으로 signer set을 교체하지 않는 전환입니다.",
+      "확정 슬롯이 다음 기간으로 넘어가면 저장된 다음 위원회를 현재 자리로 옮긴다. 자료가 다음 명단의 머클 증명을 제공하면 그 명단도 채운다. 시간만으로 서명 명단을 바꾸지 않는다.",
     canonicalHref: "/cs/blockchain/helios-update#committee-handoff",
   },
   "helios-force-update-liveness": {
@@ -10776,7 +10776,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Helios force-update liveness exception",
     definition:
-      "Finalized header가 한 sync-committee period보다 오래 멈추고 best valid update가 남았을 때 quorum gate를 우회할 수 있으므로, normal 2/3 finality와 다른 신뢰 전제로 다루는 liveness 예외입니다.",
+      "확정 헤더가 위원회 한 기간보다 오래 멈추고 후보가 남았을 때 예외로 남는 기록에는 정족수가 보장되지 않는다. 통상의 2/3 확정과 신뢰 전제가 다르다.",
     canonicalHref: "/cs/blockchain/helios-update#force-update",
   },
   "helios-proof-anchor-chain": {
@@ -10785,7 +10785,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Helios checkpoint→block→state-root proof anchor chain",
     definition:
-      "Trusted checkpoint에서 검증한 consensus update가 execution block hash H를 고정하고, H의 header state root R이 account proof를, proven account의 storage root가 slot proof를 차례로 고정하는 snapshot identity chain입니다.",
+      "신뢰할 체크포인트에서 합의 자료를 검증해 실행 블록 해시 H를 정한다. H의 헤더에 있는 상태 루트 R로 계정을 확인하고 그 계정의 저장소 루트로 슬롯을 확인한다.",
     canonicalHref: "/cs/blockchain/helios-state#overview",
   },
   "ethereum-mpt-absence-proof": {
@@ -10794,7 +10794,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Ethereum MPT absence proof",
     definition:
-      "Trusted root와 secure nibble path를 따라가다 branch의 empty child 또는 extension/leaf의 다른 suffix를 만난 마지막 matching node로 account·slot key가 존재하지 않음을 증명하고 truncated proof와 구분하는 구조적 검증입니다.",
+      "신뢰하는 루트에서 니블 경로를 따라간다. 분기에 자식이 없거나 확장과 잎의 나머지 경로가 다르면 마지막으로 확인한 노드가 계정이나 슬롯의 부재를 보여 준다. 중간에서 끊긴 증명과 구분한다.",
     canonicalHref: "/cs/blockchain/helios-state#mpt-traversal",
   },
   "helios-proof-cache-keying": {
@@ -10803,7 +10803,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Helios root-aware proof cache keying",
     definition:
-      "Block-specific account proof는 address·block hash로, storage proof는 storage root·slot으로, bytecode는 code hash로 keying해 optimistic reorg에서 stale account state를 막으면서 동일 content만 재사용하는 cache validity 계약입니다.",
+      "계정 증명은 주소와 블록 해시, 저장소 증명은 저장소 루트와 슬롯, 바이트코드는 코드 해시로 찾는다. 체인이 재구성돼도 오래된 계정을 쓰지 않고 같은 내용만 다시 쓴다.",
     canonicalHref: "/cs/blockchain/helios-state#proof-caching",
   },
   "helios-state-proof-release-gate": {
@@ -10812,7 +10812,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Helios state-proof release gate",
     definition:
-      "존재·부재, branch/extension/leaf, inline/hash, malformed RLP, wrong state/storage/code root, reorg·cache eviction fixture에서 value·typed error·cache identity parity 뒤 proof 성능을 비교하는 채택 계약입니다.",
+      "포함과 부재, 분기와 확장과 잎, 직접 포함과 해시 참조, 잘못된 RLP와 상태·저장소 루트나 코드 해시의 불일치, 체인 재구성과 캐시 퇴출 사례를 확인한다. 값과 오류 유형, 캐시 키가 일치하는지 확인한 뒤 증명 성능을 비교한다.",
     canonicalHref: "/cs/blockchain/helios-state#error-cases",
   },
   "helios-proofdb-miss-replay": {
@@ -10821,7 +10821,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Helios ProofDB miss→proof→replay adapter",
     definition:
-      "Pinned block H에서 synchronous revm state read가 missing access identity를 남기면 EVM borrow를 끝내고 async proof를 가져와 검증·cache한 뒤 같은 transaction·environment로 replay하는 실행 adapter입니다.",
+      "블록 H에 고정한 revm이 빠진 항목을 남기면 먼저 데이터베이스에 대한 가변 참조를 끝낸다. 비동기로 증명을 받아 검증하고 캐시에 넣은 뒤 같은 거래와 환경으로 다시 실행한다.",
     canonicalHref: "/cs/blockchain/helios-execution#proof-db",
   },
   "helios-proof-backed-local-execution": {
@@ -10830,7 +10830,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Helios proof-backed local EVM execution",
     definition:
-      "Verified block H의 state root에 증명된 account·code·storage view, H의 block environment, active fork와 call request를 고정해 revm output·gas·access set을 로컬에서 재현하는 simulation입니다.",
+      "검증한 블록 H의 상태 루트에 맞춰 계정과 코드, 저장값을 확인한다. 블록 환경과 포크, 호출을 고정해 revm의 출력과 가스 사용량, 접근한 키를 로컬에서 재현한다.",
     canonicalHref: "/cs/blockchain/helios-execution#eth-call",
   },
   "ethereum-receipt-root-log-membership": {
@@ -10839,7 +10839,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Ethereum receipt-root log membership verification",
     definition:
-      "Block의 ordered receipts를 canonical encoding해 header receipts root와 비교하고 반환된 log bytes가 해당 transaction receipt 안에 실제 존재하며 filter와 일치하는지 확인해 Bloom의 false positive를 제거하는 검증입니다.",
+      "영수증을 표준 형식과 순서로 묶어 헤더의 영수증 루트와 대조한다. 받은 로그 바이트가 해당 거래 영수증에 실제로 있는지와 필터 조건을 확인해 블룸 필터의 오탐을 가려낸다.",
     canonicalHref: "/cs/blockchain/helios-execution#get-logs",
   },
   "helios-broadcast-inclusion-boundary": {
@@ -10848,7 +10848,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Helios transaction broadcast·inclusion boundary",
     definition:
-      "eth_sendRawTransaction의 provider acknowledgement와 transaction hash를 network propagation·mempool acceptance·canonical inclusion과 분리하고, 이후 verified block receipts root에 연결된 receipt로 inclusion을 따로 확인하는 effect 경계입니다.",
+      "eth_sendRawTransaction의 응답과 거래 해시는 전파나 대기열 수락, 정식 블록 포함을 뜻하지 않는다. 이후 검증한 블록의 영수증 루트와 이어지는 영수증으로 포함을 확인한다.",
     canonicalHref: "/cs/blockchain/helios-execution#send-tx",
   },
   "helios-method-specific-trust-boundary": {
@@ -10857,7 +10857,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Helios method-specific trust boundary",
     definition:
-      "Balance·storage·code는 state root, local call은 pinned state·environment·fork, receipt·log는 receipts root, raw transaction 제출은 provider acknowledgement에 각각 다른 근거와 결론을 두는 RPC 경계입니다.",
+      "잔액과 저장값, 코드는 상태 루트에서 출발한다. 로컬 호출은 정해 둔 상태와 환경, 포크를 쓴다. 영수증과 로그의 기준은 영수증 루트다. 서명한 거래를 제출하면 제공자가 응답했다는 사실만 확인된다.",
     canonicalHref: "/cs/blockchain/helios-execution#rpc-methods",
   },
   "ethereum-mpt-secure-key-nibbles": {
@@ -12970,7 +12970,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Helios Beacon API JSON decode boundary",
     definition:
-      "Helios 0.11.1의 HTTP response bytes를 serde JSON으로 fork-aware Rust object에 읽되, transport decode 성공을 SSZ commitment·Merkle proof·BLS validation과 분리하는 경계입니다.",
+      "헬리오스 0.11.1은 HTTP 응답을 Serde로 읽어 포크에 맞는 러스트 객체를 만든다. JSON을 읽은 뒤 SSZ 루트와 머클 증명, BLS 서명을 따로 확인한다.",
     canonicalHref: "/cs/blockchain/helios-types#json-decode",
   },
   "helios-type-layer-boundary": {
@@ -12979,7 +12979,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Helios CL·EL typed commitment boundary",
     definition:
-      "BeaconState root와 fork별 execution payload state root를 구분하고 verified LightClientHeader의 branch를 통해 consensus commitment에서 execution proof view로 넘어가는 타입 경계입니다.",
+      "비콘 상태와 실행 상태는 루트가 다르다. 검증된 LightClientHeader의 실행 경로를 따라가면 계정 증명에 쓸 실행 상태 루트를 읽을 수 있다.",
     canonicalHref: "/cs/blockchain/helios-types#fork-shape",
   },
   "helios-forked-light-client-header": {
@@ -12988,7 +12988,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Helios forked LightClientHeader schema",
     definition:
-      "HTTP JSON의 field와 FixedVector 길이로 Base·Electra Update variant를 고르고, 활성 consensus fork에 맞는 Header와 Merkle branch shape를 고정하는 계약입니다.",
+      "HTTP JSON의 항목과 FixedVector 길이로 Base와 Electra 중 하나를 고른다. 적용 중인 합의 규칙에 따라 헤더와 머클 경로 구조가 정해진다.",
     canonicalHref: "/cs/blockchain/helios-types#fork-shape",
   },
   "helios-sync-aggregate-binding": {
@@ -12997,7 +12997,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Helios SyncAggregate participant binding",
     definition:
-      "Sync committee bit vector로 participant positions를 선택하고 active period public keys의 aggregate BLS signature를 fork·network domain의 signing root에 검증하는 방법입니다.",
+      "동기화 위원회 비트열에서 참여자 자리를 찾는다. 해당 기간의 공개 키들을 모아 포크와 네트워크에 맞는 서명 대상 루트에 대한 BLS 집계 서명을 확인한다.",
     canonicalHref: "/cs/blockchain/helios-types#validation-boundary",
   },
   "helios-update-store-transition": {
@@ -13006,7 +13006,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Helios update · Store transition",
     definition:
-      "Validated update의 participation·finality branch·next-committee branch와 slot ordering에 따라 optimistic/finalized header와 current/next committee를 부분 mutation 없이 전진시키는 transition입니다.",
+      "검증한 자료의 참여 수와 확정 경로, 위원회 경로와 슬롯 순서에 맞춰 두 헤더와 두 위원회를 갱신한다. 잠정 헤더가 먼저 바뀔 수 있고 위원회 명단은 교체 조건이 맞을 때 함께 옮긴다.",
     canonicalHref: "/cs/blockchain/helios-update#store-transition",
   },
   "helios-fork-domain-context": {
@@ -13015,7 +13015,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Helios fork · domain signing context",
     definition:
-      "Domain type, signature epoch의 fork version과 genesis validators root를 object root에 결합해 duty·fork·network 사이 BLS signature replay를 막는 문맥입니다.",
+      "역할을 나타내는 도메인 유형과 서명 직전 슬롯의 포크 버전, 최초 검증인 집합의 루트를 객체 루트와 결합한다. 역할과 포크, 네트워크가 다르면 서명을 재사용할 수 없게 한다.",
     canonicalHref: "/cs/blockchain/helios-types#proof-context",
   },
   "helios-ssz-proof-receipt": {
@@ -13024,7 +13024,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Helios SSZ proof receipt",
     definition:
-      "Fork schema의 tree_hash_root, generalized index, exact branch length, sibling 순서와 trusted root equality를 한 light-client proof 결과로 묶는 경계입니다.",
+      "경량 클라이언트가 포크별 tree_hash_root와 일반화 인덱스, 정확한 경로 길이, 옆 값의 순서와 기준 루트 일치 여부를 함께 확인한다.",
     canonicalHref: "/cs/blockchain/helios-types#proof-context",
   },
   "helios-config-precedence-provenance": {
@@ -13033,7 +13033,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Helios config precedence · provenance",
     definition:
-      "Pinned release의 network default·TOML·CLI merge 결과를 확인하고, 구현이 자동으로 남기지 않는 final source·가려진 후보·redacted config digest를 운영 launch receipt에 보존하는 방법입니다.",
+      "해당 릴리스에서 네트워크 기본값과 TOML, CLI를 합친 결과를 확인한다. 구현이 자동으로 기록하지 않는 출처와 덮인 후보, 비밀값을 가린 설정의 요약 해시를 실행 기록에 넣는다.",
     canonicalHref: "/cs/blockchain/helios-config#overview",
   },
   "helios-network-identity-bundle": {
@@ -13042,7 +13042,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Helios network identity bundle",
     definition:
-      "Chain ID·genesis time/root·consensus fork epoch/version·execution fork timestamp·default checkpoint를 하나의 versioned network profile로 묶는 identity입니다.",
+      "체인 ID와 최초 시각 및 루트, 합의 포크의 에포크와 버전, 실행 포크 시각과 기본 체크포인트를 버전이 정해진 네트워크 설정 한 벌로 묶는다.",
     canonicalHref: "/cs/blockchain/helios-config#network-config",
   },
   "helios-endpoint-role-probe": {
@@ -13051,7 +13051,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Helios CL·EL endpoint role probe",
     definition:
-      "현재 Helios builder 밖의 배포 preflight에서 consensus endpoint와 execution endpoint를 chain identity·head·required capability·latency/availability별로 검사하고 한쪽의 성공을 다른 역할의 신뢰로 확대하지 않는 방법입니다.",
+      "헬리오스 빌더와 별개로 배포 전에 합의와 실행 접속점을 점검한다. 체인과 최신 블록, 필요한 기능, 응답 시간과 가용성을 역할별로 확인한다. 한쪽만 성공해도 다른 쪽의 신뢰성은 별개다.",
     canonicalHref: "/cs/blockchain/helios-config#network-config",
   },
   "helios-checkpoint-source-age-policy": {
@@ -13060,7 +13060,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Helios checkpoint source · age policy",
     definition:
-      "Explicit·local·network default·remote fallback checkpoint의 authority와 network identity를 기록하고 finalized age limit과 bootstrap 검증을 모두 통과시켜 trust anchor를 고르는 정책입니다.",
+      "직접 지정한 값과 로컬 파일, 네트워크 기본값과 원격 대체 출처에서 온 체크포인트가 승인된 출처와 네트워크에 속하는지 기록한다. 확정 기록의 나이 제한과 초기 증명 검사를 모두 통과해야 기준으로 쓴다.",
     canonicalHref: "/cs/blockchain/helios-config#persistence",
   },
   "helios-checkpoint-cache-record": {
@@ -13069,7 +13069,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Helios checkpoint cache record",
     definition:
-      "Pinned FileDB의 32-byte checkpoint file, load outcome·source·digest·filesystem result를 추적하고 trust anchor와 crash-safe durability를 별도 계약으로 두는 cache record입니다.",
+      "지정한 버전의 FileDB에서 32바이트 파일의 출처와 요약 해시, 읽기와 파일 시스템 처리 결과를 추적한다. 신뢰할 기준과 중단 시 파일 보존은 별도 조건이다.",
     canonicalHref: "/cs/blockchain/helios-config#persistence",
   },
   "helios-fallback-trust-boundary": {
@@ -13078,7 +13078,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Helios checkpoint fallback trust boundary",
     definition:
-      "Checkpoint fallback URL이나 external list를 availability source로만 사용하고 다수 응답·freshness를 trusted chain 선택과 동일시하지 않으며 wrong/conflicting source를 fail closed하는 경계입니다.",
+      "대체 URL과 외부 목록은 가용성을 돕는다. 같은 응답이 많거나 최근 값이어도 체인을 신뢰할 근거가 되지 않는다. 출처가 틀리거나 서로 다르면 채택을 중단한다.",
     canonicalHref: "/cs/blockchain/helios-config#persistence",
   },
   "helios-socket-sync-readiness": {
@@ -13087,7 +13087,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Helios socket · sync · readiness boundary",
     definition:
-      "Helios 0.12.0에서 process construction, JSON-RPC listening, consensus Synced와 initial block 확보, 배포 플랫폼의 Service traffic admission을 서로 다른 상태와 writer로 두는 경계입니다.",
+      "헬리오스 0.12.0에서 프로세스 구성과 JSON-RPC 연결 수락, 합의 동기화와 초기 블록 확보, 배포 플랫폼의 요청 허용을 서로 다른 상태로 기록하고 담당자를 구분한다.",
     canonicalHref: "/cs/blockchain/helios-config#client-init",
   },
   "helios-config-release-gate": {
@@ -13096,7 +13096,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Helios config · checkpoint release gate",
     definition:
-      "Precedence conflict·wrong chain·expired/malformed checkpoint·partial write·endpoint mismatch·fallback conflict를 재생해 config·Store·restart parity 뒤 startup latency를 비교하는 채택 절차입니다.",
+      "설정 우선순위 충돌과 다른 체인, 오래되거나 형식이 틀린 체크포인트, 일부만 쓴 파일, 접속점 불일치와 대체 출처 충돌을 재현한다. 설정과 저장 상태, 재시작 결과가 맞아야 시작 시간을 비교한다.",
     canonicalHref: "/cs/blockchain/helios-config#decision",
   },
   "helios-consensus-execution-join": {
@@ -13105,7 +13105,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Helios consensus · execution verification join",
     definition:
-      "Trusted checkpoint에서 검증한 beacon header의 execution state root와 같은 block의 account/storage proof를 결합해 untrusted RPC value를 local verified result로 승격하는 방법입니다.",
+      "신뢰한 체크포인트에서 검증한 비콘 헤더가 가리키는 실행 상태 루트에 같은 블록의 계정과 저장소 증명을 대조한다. 이때 외부 RPC가 건넨 값을 직접 검증한 결과로 쓸 수 있다.",
     canonicalHref: "/cs/blockchain/helios#overview",
   },
   "helios-proof-bound-rpc-response": {
@@ -13114,7 +13114,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Helios proof-bound RPC response",
     definition:
-      "RPC result를 block hash·slot·state root와 cryptographic proof outcome에 묶어 provider의 값만으로는 local success가 되지 않게 하는 응답 계약입니다.",
+      "RPC 조회 결과에 블록 해시와 슬롯, 상태 루트와 증명 검사 결과를 연결한다. 제공자가 알려 준 값만으로는 검증 성공을 기록할 수 없다.",
     canonicalHref: "/cs/blockchain/helios#overview",
   },
   "helios-capability-availability-boundary": {
@@ -13123,7 +13123,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Helios capability · availability boundary",
     definition:
-      "Proof를 검증할 수 있는 method 집합과 endpoint가 제때 응답하는 availability를 integrity와 분리해 unsupported·unavailable·invalid를 다른 결과로 다루는 경계입니다.",
+      "기능별 증명 검사 지원 여부와 접속점이 제때 응답하는지, 값의 무결성을 구분한다. 미지원과 무응답, 무효는 각기 다른 결과다.",
     canonicalHref: "/cs/blockchain/helios#overview",
   },
   "helios-verification-receipt": {
@@ -13132,7 +13132,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Helios end-to-end verification receipt",
     definition:
-      "Network·checkpoint·beacon/execution block identity·proof result·endpoint·Helios SHA를 한 query 결과에 기록해 재현과 reorg 판정을 가능하게 하는 provenance입니다.",
+      "조회마다 네트워크와 체크포인트, 비콘과 실행 블록 식별자, 증명 결과와 접속점, 헬리오스 커밋 SHA를 남긴다. 이 기록으로 결과를 재현하고 체인 재구성 여부를 살핀다.",
     canonicalHref: "/cs/blockchain/helios#overview",
   },
   "helios-end-to-end-release-gate": {
@@ -13141,7 +13141,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Helios end-to-end release gate",
     definition:
-      "Wrong checkpoint·consensus update·execution proof·reorg·provider failure를 같은 fixture로 재생해 value·root·typed outcome parity를 통과한 뒤 latency와 resource를 비교하는 채택 절차입니다.",
+      "잘못된 체크포인트와 합의 갱신 자료, 실행 증명, 체인 재구성과 제공자 장애를 같은 입력으로 시험한다. 값과 루트, 원인별 판정이 일치해야 지연과 자원 사용량을 비교한다.",
     canonicalHref: "/cs/blockchain/helios#overview",
   },
   "helios-bootstrap-request-identity": {
@@ -13150,7 +13150,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Helios bootstrap request identity",
     definition:
-      "Network identity와 approved checkpoint root를 retry·endpoint failover 동안 바꾸지 않고 response fork context까지 같은 bootstrap attempt에 묶는 식별자입니다.",
+      "한 번의 초기화에서 네트워크와 승인한 체크포인트 루트를 고정한다. 재시도하거나 접속점을 바꿔도 그 기준과 응답의 포크 정보를 함께 추적한다.",
     canonicalHref: "/cs/blockchain/helios-bootstrap#fetch-checkpoint",
   },
   "helios-bootstrap-trust-transfer": {
@@ -13159,7 +13159,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Helios bootstrap trust transfer",
     definition:
-      "Response header root를 approved checkpoint와 대조하고 current committee Merkle branch를 header state root에 검증해 외부 root의 신뢰를 초기 key set으로 전달하는 방법입니다.",
+      "응답의 헤더 루트를 승인한 체크포인트에 대조하고 현재 위원회의 머클 경로를 헤더의 상태 루트에 대조한다. 두 검사를 모두 통과해야 첫 키 목록을 신뢰할 수 있다.",
     canonicalHref: "/cs/blockchain/helios-bootstrap#committee-branch",
   },
   "helios-bootstrap-store-atomicity": {
@@ -13168,7 +13168,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Helios bootstrap Store atomicity",
     definition:
-      "verify_bootstrap이 통과한 뒤 finalized/optimistic header·current committee·counters를 새 LightClientStore struct로 함께 대입하고 검증 전 partial mutation을 막는 in-memory 전이 경계입니다.",
+      "verify_bootstrap이 통과한 뒤 확정 헤더와 잠정 헤더, 현재 위원회와 계수기를 새 LightClientStore 구조체에 한 번에 넣는다. 검증 전에는 메모리의 일부 항목만 바꾸지 않는다.",
     canonicalHref: "/cs/blockchain/helios-bootstrap#store-init",
   },
   "helios-bootstrap-first-update-handoff": {
@@ -13177,7 +13177,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Helios bootstrap · first-update handoff",
     definition:
-      "초기 current committee로 첫 update를 검증하고 next committee·optimistic/finalized header를 각 조건에 따라 적용해 steady-state sync loop로 넘기는 전환입니다.",
+      "첫 위원회로 갱신 자료를 검증하고 항목별 조건에 따라 다음 위원회와 잠정 헤더, 확정 헤더를 바꾼 뒤 정기 동기화로 넘어간다.",
     canonicalHref: "/cs/blockchain/helios-bootstrap#first-update",
   },
   "helios-bootstrap-failure-taxonomy": {
@@ -13186,7 +13186,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Helios bootstrap failure taxonomy",
     definition:
-      "Timeout·decode·unknown fork·stale checkpoint·header root mismatch·invalid committee branch가 transport·schema·freshness·cryptographic gate 중 어디에서 멈췄는지 구분하는 오류 경계입니다.",
+      "시간 초과, 해석 오류, 알 수 없는 포크, 오래된 체크포인트, 헤더 루트 불일치와 잘못된 위원회 경로를 통신과 형식, 경과 시간, 증명 검사에 따라 분류한다.",
     canonicalHref: "/cs/blockchain/helios-bootstrap#error-cases",
   },
   "helios-consensus-validation-order": {
@@ -13195,7 +13195,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Helios light-client validation order",
     definition:
-      "Typed update의 참여·header·slot·period·relevance·Merkle branch를 먼저 확인하고 participant binding·domain·BLS 뒤 Store 적용을 판정하는 cheap-first 검증 순서입니다.",
+      "자료형을 확인한 뒤 참여와 헤더, 슬롯과 기간, 갱신할 내용과 머클 경로를 먼저 검사한다. 참여자와 도메인을 확인해 BLS 서명을 검증한 뒤 적용할지 정하면 불필요한 계산을 줄일 수 있다.",
     canonicalHref: "/cs/blockchain/helios-consensus#verify-trace",
   },
   "helios-sync-supermajority-decision": {
@@ -13204,7 +13204,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Helios sync supermajority decision",
     definition:
-      "Set participation positions p가 committee size N에 대해 3p≥2N인지 정수로 판정하되 signature validity·optimistic progress·finality transition을 서로 다른 조건으로 유지하는 경계입니다.",
+      "전체 N칸에 대해 참여한 p칸이 3p≥2N을 만족하는지 정수로 비교한다. 서명 유효성과 잠정 헤더 갱신, 확정 상태 전환에는 각각 별도 조건이 있다.",
     canonicalHref: "/cs/blockchain/helios-consensus#verify-trace",
   },
   "helios-committee-handoff-recovery": {
@@ -13213,7 +13213,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Helios committee handoff · recovery",
     definition:
-      "Period 경계 전 검증한 next committee만 current로 승격하고 next가 없거나 state가 섞였으면 연결 가능한 update range 또는 새 approved checkpoint에서 복구하는 방법입니다.",
+      "기간이 바뀌기 전에 검증한 다음 위원회만 현재 자리로 옮긴다. 명단이 없거나 상태가 섞였다면 기존 확정 상태와 이어지는 자료를 받거나 새로 승인한 체크포인트에서 복구한다.",
     canonicalHref: "/cs/blockchain/helios-consensus#committee-lifecycle",
   },
   "helios-sync-loop-state-flow": {
@@ -13222,7 +13222,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Helios sync-loop state flow",
     definition:
-      "초기 sync에서 bootstrap·update 목록·finality update를 검증 뒤 memory Store에 적용하고, advance에서 finality와 빈 next committee를 보충하는 상태 흐름입니다.",
+      "처음에 sync가 초기 자료와 갱신 목록, 확정 기록을 검증해 메모리에 반영한다. 이후에는 advance가 확정 기록을 갱신하고 다음 위원회 자리가 비었을 때 보충한다.",
     canonicalHref: "/cs/blockchain/helios-consensus#sync-loop",
   },
   "crypto-primitive-assurance-boundary": {
@@ -66190,133 +66190,133 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "helios-best-update-ordering",
     relation: "prerequisite",
     reason:
-      "후보 ordering 전에 각 update가 context·branch·signature 검증을 통과해야 합니다.",
+      "후보끼리 순위를 비교하기 전에 각각 조건과 경로, 서명 검사를 통과해야 한다.",
   },
   {
     from: "helios-best-update-ordering",
     to: "helios-update-store-transition",
     relation: "produces",
     reason:
-      "보존한 best 후보와 참여 누적값이 Store transition의 입력이 됩니다.",
+      "남겨 둔 후보와 누적한 참여 최댓값이 저장 상태를 바꾸는 판단에 쓰인다.",
   },
   {
     from: "helios-update-store-transition",
     to: "helios-dual-header-store",
     relation: "produces",
     reason:
-      "Safety threshold와 2/3 finality gate가 optimistic·finalized pointer를 서로 다른 조건으로 전진시킵니다.",
+      "잠정 헤더는 안전 기준을, 확정 헤더는 통상 2/3 참여 기준을 적용해 서로 다른 조건에서 바뀐다.",
   },
   {
     from: "helios-committee-handoff-recovery",
     to: "helios-sync-committee-handoff",
     relation: "prerequisite",
     reason:
-      "검증 단계에서 period와 trusted next committee 연결을 확인한 뒤 Store field를 실제로 옮깁니다.",
+      "저장된 항목을 옮기기 전에 기간과 신뢰할 다음 위원회가 이어지는지 확인한다.",
   },
   {
     from: "helios-dual-header-store",
     to: "helios-force-update-liveness",
     relation: "constrains",
     reason:
-      "Force update는 normal optimistic·finalized gate보다 약한 예외임을 명시합니다.",
+      "장기 정체 예외의 보장이 통상적인 잠정 헤더와 확정 헤더의 채택 조건보다 약하다는 점을 밝힌다.",
   },
   {
     from: "helios-force-update-liveness",
     to: "helios-config-release-gate",
     relation: "evaluates",
     reason:
-      "검열 가능성·endpoint 장애·restart·rollback을 포함한 채택 판단은 설정·운영 실무 글에서 수행합니다.",
+      "유효한 자료의 검열 가능성과 서버 장애, 재시작과 되돌리기를 포함한 실제 채택 판단은 설정과 운영 글에서 다룬다.",
   },
   {
     from: "helios-dual-header-store",
     to: "helios-proof-anchor-chain",
     relation: "produces",
     reason:
-      "Optimistic 또는 finalized header가 조회할 execution block hash와 그 state root의 consensus anchor를 제공합니다.",
+      "잠정 헤더나 확정 헤더를 기준으로 조회할 실행 블록의 해시와 상태 루트를 정한다.",
   },
   {
     from: "ethereum-mpt-account-storage-commitment",
     to: "helios-proof-anchor-chain",
     relation: "prerequisite",
     reason:
-      "Account proof에서 얻은 storage root가 다음 storage proof를 고정하는 nested commitment를 알아야 합니다.",
+      "계정 증명에서 확인한 저장소 루트가 다음 저장소 증명의 기준이라는 점을 이해해야 한다.",
   },
   {
     from: "ethereum-mpt-compressed-node-encoding",
     to: "ethereum-mpt-absence-proof",
     relation: "prerequisite",
     reason:
-      "Branch empty child와 extension/leaf suffix mismatch를 canonical node 의미로 판정해야 부재를 증명할 수 있습니다.",
+      "분기의 빈 자식과 확장 또는 잎에서 경로가 갈라지는 경우를 노드 규칙에 맞춰 판정해야 부재를 확인할 수 있다.",
   },
   {
     from: "helios-proof-anchor-chain",
     to: "helios-proof-cache-keying",
     relation: "constrains",
     reason:
-      "Account·storage·code data마다 유효한 block hash·root·content hash 축이 cache key를 제한합니다.",
+      "계정은 블록 해시, 저장소는 루트, 코드는 내용 해시로 유효한 범위가 정해져 캐시 키에도 반영한다.",
   },
   {
     from: "ethereum-mpt-absence-proof",
     to: "helios-state-proof-release-gate",
     relation: "evaluates",
     reason:
-      "정상적인 non-existence와 truncated/malformed proof의 typed result parity를 검사합니다.",
+      "정상 부재와 끊기거나 잘못된 증명을 구분해 결과의 유형까지 일치하는지 확인한다.",
   },
   {
     from: "helios-proof-cache-keying",
     to: "helios-state-proof-release-gate",
     relation: "evaluates",
     reason:
-      "Optimistic reorg와 eviction 뒤 stale account proof를 다른 root에 재사용하지 않는지 검사합니다.",
+      "잠정 체인이 재구성되거나 캐시 항목이 밀려난 뒤 오래된 계정 증명을 다른 루트에서 다시 쓰지 않는지 확인한다.",
   },
   {
     from: "helios-proof-anchor-chain",
     to: "helios-proofdb-miss-replay",
     relation: "prerequisite",
     reason:
-      "모든 async state fetch가 같은 pinned block H와 root에 귀속돼야 EVM replay가 consistent view를 읽습니다.",
+      "비동기 상태 조회가 모두 같은 블록 H와 루트에 속해야 EVM이 실행을 재현할 때 일관된 상태를 읽는다.",
   },
   {
     from: "helios-proofdb-miss-replay",
     to: "helios-proof-backed-local-execution",
     relation: "produces",
     reason:
-      "Missing account·slot을 proof로 채우고 같은 input을 replay해 local EVM output을 만듭니다.",
+      "빠진 계정과 슬롯의 증명을 받아 보충하고 같은 입력으로 다시 실행해 로컬 EVM 출력을 얻는다.",
   },
   {
     from: "reth-fork-aware-evm-environment",
     to: "helios-proof-backed-local-execution",
     relation: "prerequisite",
     reason:
-      "Historical block timestamp와 chain schedule에서 active opcode·gas·block environment를 선택하는 원리는 같습니다.",
+      "과거 블록의 시각과 체인 일정으로 당시의 연산과 가스 규칙, 블록 환경을 고르는 원리는 같다.",
   },
   {
     from: "ethereum-receipt-root-log-membership",
     to: "helios-broadcast-inclusion-boundary",
     relation: "produces",
     reason:
-      "Broadcast acknowledgement와 달리 verified receipt membership이 canonical block inclusion의 후속 evidence를 제공합니다.",
+      "전파 요청에 대한 응답을 받은 뒤 검증된 영수증을 찾아야 정식 블록에 포함됐는지 따로 확인할 수 있다.",
   },
   {
     from: "helios-proof-backed-local-execution",
     to: "helios-method-specific-trust-boundary",
     relation: "prerequisite",
     reason:
-      "Proof-backed call이 확인하는 범위를 알아야 local simulation을 transaction inclusion으로 확대하지 않습니다.",
+      "증명한 상태로 실행한 호출에서 무엇을 확인했는지 알아야 모의실행 결과와 거래의 블록 포함을 구분할 수 있다.",
   },
   {
     from: "ethereum-receipt-root-log-membership",
     to: "helios-method-specific-trust-boundary",
     relation: "prerequisite",
     reason:
-      "Receipt root와 log bytes가 만드는 membership 근거를 state root나 Bloom과 구분합니다.",
+      "영수증 루트와 로그 바이트가 제공하는 포함 근거를 상태 루트와 블룸 필터의 역할과 구분한다.",
   },
   {
     from: "helios-broadcast-inclusion-boundary",
     to: "helios-method-specific-trust-boundary",
     relation: "prerequisite",
     reason:
-      "Provider acknowledgement·verified inclusion·consensus finality를 서로 다른 상태로 남깁니다.",
+      "제공자의 응답과 검증한 포함 기록, 합의 확정을 서로 다른 상태로 남긴다.",
   },
   {
     from: "ethereum-mpt-secure-key-nibbles",
@@ -68203,283 +68203,283 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "helios-type-layer-boundary",
     relation: "prerequisite",
     reason:
-      "검증된 light-client header는 consensus commitment에서 execution state view로 넘어가는 상위 신뢰 범위를 제공한다.",
+      "검증한 경량 클라이언트 헤더가 합의 기록과 실행 상태를 연결하는 기준이 된다.",
   },
   {
     from: "helios-json-transport-decode",
     to: "helios-forked-light-client-header",
     relation: "produces",
     reason:
-      "HTTP JSON field와 배열 길이가 Base·Electra Rust variant 선택의 입력이 됩니다.",
+      "HTTP JSON의 항목과 배열 길이로 러스트의 Base와 Electra 중 하나를 고른다.",
   },
   {
     from: "ssz-schema-type-contract",
     to: "helios-forked-light-client-header",
     relation: "prerequisite",
     reason:
-      "그때 적용되는 fork의 container schema가 Header 변형의 bytes와 root를 정한다.",
+      "적용 중인 포크의 자료 구조에 따라 헤더의 바이트와 루트가 정해진다.",
   },
   {
     from: "helios-forked-light-client-header",
     to: "helios-type-layer-boundary",
     relation: "produces",
     reason:
-      "Fork-specific execution header와 branch가 beacon commitment에 execution state root를 연결합니다.",
+      "포크별 실행 헤더와 경로가 실행 상태 루트를 비콘 기록에 연결한다.",
   },
   {
     from: "sync-committee-period-membership",
     to: "helios-sync-aggregate-binding",
     relation: "prerequisite",
     reason:
-      "Signature slot의 current committee positions가 participant bit vector를 읽는 법을 고정한다.",
+      "서명 슬롯을 맡은 위원회에서 각 자리가 누구인지 알아야 참여 비트를 읽을 수 있다.",
   },
   {
     from: "bls-signing-root-domain-separation",
     to: "helios-fork-domain-context",
     relation: "prerequisite",
     reason:
-      "Object root를 duty·fork·network 문맥에 묶는 일반 signing-root 규칙을 재사용합니다.",
+      "역할과 포크, 네트워크를 객체 루트에 반영해 서명 대상 루트를 정하는 규칙을 쓴다.",
   },
   {
     from: "helios-fork-domain-context",
     to: "helios-sync-aggregate-binding",
     relation: "prerequisite",
     reason:
-      "Participant public keys의 aggregate signature는 active domain의 signing root에 검증합니다.",
+      "참여자 공개 키를 모아 해당 도메인의 서명 대상 루트에 대한 집계 서명을 확인한다.",
   },
   {
     from: "helios-sync-aggregate-binding",
     to: "helios-update-store-transition",
     relation: "prerequisite",
     reason:
-      "유효한 participant-bound signature와 participation이 header 채택 조건의 입력입니다.",
+      "참여자에 맞춰 확인한 서명과 참여 수가 헤더 채택 조건에 들어간다.",
   },
   {
     from: "ssz-generalized-index",
     to: "helios-ssz-proof-receipt",
     relation: "prerequisite",
     reason:
-      "Generalized index가 committee·finality·execution branch에서 sibling의 방향과 깊이를 정한다.",
+      "일반화 인덱스가 위원회와 확정 기록, 실행 경로의 깊이와 옆 값의 방향을 정한다.",
   },
   {
     from: "helios-forked-light-client-header",
     to: "helios-ssz-proof-receipt",
     relation: "prerequisite",
-    reason: "선택한 fork variant가 leaf type과 branch 길이를 고정합니다.",
+    reason: "선택한 포크에 따라 맨 아래 객체의 자료형과 경로 길이가 정해진다.",
   },
   {
     from: "helios-ssz-proof-receipt",
     to: "helios-update-store-transition",
     relation: "prerequisite",
     reason:
-      "Trusted root에 committee/finality data가 포함됐다는 branch 결과가 Store mutation을 허용합니다.",
+      "위원회와 확정 기록이 기준 루트에 포함됐다는 증명은 저장 상태를 바꾸는 데 필요한 조건이다.",
   },
   {
     from: "reth-config-precedence-provenance",
     to: "helios-config-precedence-provenance",
     relation: "extends",
     reason:
-      "일반 precedence provenance를 Helios의 network/TOML/CLI/builder source에 적용합니다.",
+      "설정의 우선순위와 출처 기록을 헬리오스의 네트워크 설정과 TOML, CLI, 빌더에 적용한다.",
   },
   {
     from: "helios-config-precedence-provenance",
     to: "helios-network-identity-bundle",
     relation: "produces",
     reason:
-      "정규화한 config가 chain·genesis·fork schedule을 하나의 network identity로 고정합니다.",
+      "설정을 정리해 체인과 최초 상태, 포크 일정을 한 네트워크에 맞춰 고정한다.",
   },
   {
     from: "helios-network-identity-bundle",
     to: "helios-endpoint-role-probe",
     relation: "prerequisite",
     reason:
-      "CL/EL endpoint가 같은 chain과 active fork를 제공하는지 비교할 기준입니다.",
+      "합의와 실행 접속점이 같은 체인과 적용 중인 포크를 가리키는지 대조할 기준이다.",
   },
   {
     from: "weak-subjectivity-checkpoint-anchor",
     to: "helios-checkpoint-source-age-policy",
     relation: "prerequisite",
     reason:
-      "오래 offline인 light client가 recent trusted checkpoint를 고르는 consensus trust model을 재사용한다.",
+      "오랫동안 연결을 끊은 경량 클라이언트가 신뢰할 최근 체크포인트를 고르는 합의 기준을 쓴다.",
   },
   {
     from: "helios-network-identity-bundle",
     to: "helios-checkpoint-source-age-policy",
     relation: "constrains",
     reason:
-      "Checkpoint root·slot·age를 target network의 genesis와 fork schedule에 귀속합니다.",
+      "체크포인트의 루트와 슬롯, 나이를 대상 네트워크의 최초 상태와 포크 일정에 맞춰 판단한다.",
   },
   {
     from: "helios-checkpoint-source-age-policy",
     to: "helios-checkpoint-cache-record",
     relation: "produces",
     reason:
-      "검증·채택한 checkpoint만 source와 digest receipt를 붙여 local cache에 저장합니다.",
+      "검증해 채택한 체크포인트만 출처와 요약 해시를 기록해 로컬 캐시에 넣는다.",
   },
   {
     from: "helios-fallback-trust-boundary",
     to: "helios-checkpoint-source-age-policy",
     relation: "constrains",
     reason:
-      "Remote fallback은 availability source이며 source authority·age·bootstrap 검증을 우회하지 못합니다.",
+      "원격 대체 출처로 응답을 받더라도 출처의 권한과 나이, 초기 증명은 모두 확인해야 한다.",
   },
   {
     from: "helios-endpoint-role-probe",
     to: "helios-config-release-gate",
     relation: "evaluates",
     reason:
-      "Wrong chain·unsupported method·stale head·partial endpoint 실패를 재생합니다.",
+      "체인 불일치와 지원하지 않는 메서드, 오래된 최신 블록과 접속점 일부의 장애를 재현한다.",
   },
   {
     from: "helios-checkpoint-cache-record",
     to: "helios-config-release-gate",
     relation: "evaluates",
     reason:
-      "31/32/33-byte file·truncate crash·permission error와 restart outcome을 비교합니다.",
+      "31바이트와 32바이트, 33바이트 파일과 파일을 비우는 중의 중단, 권한 오류를 재현해 재시작 결과를 비교한다.",
   },
   {
     from: "helios-fallback-trust-boundary",
     to: "helios-config-release-gate",
     relation: "evaluates",
     reason:
-      "Expired·conflicting·unavailable fallback에서 fail-closed source policy를 검사합니다.",
+      "오래된 값이나 서로 다른 값이 오거나 대체 출처가 응답하지 않을 때 채택을 중단하는지 확인한다.",
   },
   {
     from: "helios-socket-sync-readiness",
     to: "helios-config-release-gate",
     relation: "evaluates",
     reason:
-      "RPC port가 먼저 열려도 candidate가 조기 Service 편입되지 않는지 확인합니다.",
+      "RPC 포트가 먼저 열려도 후보에 요청이 너무 일찍 전달되지 않는지 확인한다.",
   },
   {
     from: "helios-network-identity-bundle",
     to: "helios-consensus-execution-join",
     relation: "prerequisite",
     reason:
-      "Consensus와 execution proof를 같은 chain/fork identity에서 검증해야 합니다.",
+      "같은 체인과 같은 포크를 기준으로 합의와 실행 증명을 검증해야 한다.",
   },
   {
     from: "helios-type-layer-boundary",
     to: "helios-consensus-execution-join",
     relation: "prerequisite",
     reason:
-      "Fork별 beacon/execution commitment 타입이 두 검증 경로를 연결합니다.",
+      "포크마다 정한 비콘과 실행 자료의 약속값 형식이 두 검사를 잇는다.",
   },
   {
     from: "helios-consensus-execution-join",
     to: "helios-proof-bound-rpc-response",
     relation: "produces",
-    reason: "두 root 경로를 통과한 값만 proof-bound local response가 됩니다.",
+    reason: "두 루트에 대한 검사를 모두 통과한 값만 로컬에서 증명으로 확인한 응답으로 쓴다.",
   },
   {
     from: "helios-endpoint-role-probe",
     to: "helios-capability-availability-boundary",
     relation: "prerequisite",
-    reason: "CL/EL endpoint capability와 availability를 역할별로 확인합니다.",
+    reason: "합의 계층과 실행 계층의 접속점이 어떤 기능을 지원하고 응답을 줄 수 있는지 각각 확인한다.",
   },
   {
     from: "helios-proof-bound-rpc-response",
     to: "helios-verification-receipt",
     relation: "produces",
-    reason: "검증된 값의 block/root/source identity를 receipt로 보존합니다.",
+    reason: "검증한 값의 블록과 루트, 출처를 같은 조회 기록에 남긴다.",
   },
   {
     from: "helios-capability-availability-boundary",
     to: "helios-end-to-end-release-gate",
     relation: "evaluates",
     reason:
-      "Unsupported·unavailable·invalid 결과가 candidate에서도 유지되는지 검사합니다.",
+      "변경안도 미지원과 응답 없음, 무효를 각각 구분하는지 검사한다.",
   },
   {
     from: "helios-verification-receipt",
     to: "helios-end-to-end-release-gate",
     relation: "evaluates",
-    reason: "Root·source·version receipt parity가 성능 비교의 선행 gate입니다.",
+    reason: "성능을 비교하기 전에 루트와 출처, 버전 기록부터 대조한다.",
   },
   {
     from: "helios-checkpoint-source-age-policy",
     to: "helios-bootstrap-request-identity",
     relation: "prerequisite",
     reason:
-      "Approved network/checkpoint가 bootstrap attempt의 고정 request key가 됩니다.",
+      "승인한 네트워크와 체크포인트를 초기화 시도의 고정 요청 기준으로 삼는다.",
   },
   {
     from: "helios-fallback-trust-boundary",
     to: "helios-bootstrap-request-identity",
     relation: "constrains",
-    reason: "Endpoint failover가 trust root 변경으로 확대되지 않게 합니다.",
+    reason: "접속점을 바꿔도 신뢰한 루트를 함께 바꾸지 않는다.",
   },
   {
     from: "helios-bootstrap-request-identity",
     to: "helios-bootstrap-trust-transfer",
     relation: "prerequisite",
-    reason: "응답 header는 요청한 바로 그 checkpoint root와 대조됩니다.",
+    reason: "응답 헤더의 요약값은 요청할 때 사용한 체크포인트 루트와 대조한다.",
   },
   {
     from: "helios-ssz-proof-receipt",
     to: "helios-bootstrap-trust-transfer",
     relation: "prerequisite",
     reason:
-      "Fork schema와 generalized-index branch가 committee를 state root에 결속합니다.",
+      "포크별 형식과 일반화 인덱스가 정한 경로로 위원회가 해당 상태에 속하는지 확인한다.",
   },
   {
     from: "helios-bootstrap-trust-transfer",
     to: "helios-bootstrap-store-atomicity",
     relation: "produces",
-    reason: "검증된 header와 key set만 첫 Store generation에 들어갑니다.",
+    reason: "검증을 마친 헤더와 키 목록만 첫 저장 상태에 넣는다.",
   },
   {
     from: "helios-bootstrap-failure-taxonomy",
     to: "helios-bootstrap-store-atomicity",
     relation: "constrains",
     reason:
-      "Transport·schema·freshness·proof gate 중 하나라도 실패하면 apply_bootstrap을 호출하지 않고 기존 Store를 유지합니다.",
+      "통신과 형식, 경과 시간 정책과 증명 검사 중 하나라도 실패로 판정하면 apply_bootstrap을 호출하지 않고 기존 상태를 유지한다.",
   },
   {
     from: "helios-bootstrap-store-atomicity",
     to: "helios-bootstrap-first-update-handoff",
     relation: "prerequisite",
-    reason: "완전한 initial Store가 첫 update validation의 기준입니다.",
+    reason: "완성한 첫 저장 상태를 기준으로 첫 갱신 자료를 검증한다.",
   },
   {
     from: "helios-ssz-proof-receipt",
     to: "helios-consensus-validation-order",
     relation: "prerequisite",
-    reason: "Fork schema·branch·typed reject가 update 검증 단계의 입력입니다.",
+    reason: "갱신 자료를 검증할 때 포크별 구조와 경로를 확인하고 오류의 종류를 구분한다.",
   },
   {
     from: "helios-sync-aggregate-binding",
     to: "helios-sync-supermajority-decision",
     relation: "prerequisite",
     reason:
-      "Trusted positions와 bits를 결속한 뒤 참여 수를 의미 있게 셀 수 있습니다.",
+      "신뢰할 위원회 명단의 자리와 비트를 짝지어야 참여 수를 셀 수 있다.",
   },
   {
     from: "helios-fork-domain-context",
     to: "helios-consensus-validation-order",
     relation: "prerequisite",
-    reason: "BLS 전에 signature slot의 fork/network domain을 계산합니다.",
+    reason: "BLS 서명을 검사하기 전에 서명 직전 슬롯의 포크와 네트워크에 맞는 도메인을 계산한다.",
   },
   {
     from: "helios-consensus-validation-order",
     to: "helios-update-store-transition",
     relation: "produces",
     reason:
-      "모든 context·branch·signature 검사를 통과한 update만 transition 후보가 됩니다.",
+      "조건과 경로, 서명 검사를 모두 통과한 자료만 상태 전환 후보가 된다.",
   },
   {
     from: "helios-update-store-transition",
     to: "helios-committee-handoff-recovery",
     relation: "prerequisite",
     reason:
-      "검증된 next committee와 Store period가 atomic handoff를 결정합니다.",
+      "검증한 다음 위원회와 저장된 기간에 따라 두 명단을 함께 옮길지 정한다.",
   },
   {
     from: "helios-committee-handoff-recovery",
     to: "helios-sync-loop-state-flow",
     relation: "produces",
     reason:
-      "Period 경계에서 검증한 current·next committee 상태를 다음 advance loop가 사용합니다.",
+      "기간이 바뀔 때 검증한 현재 위원회와 다음 위원회를 다음 advance 호출에서 쓴다.",
   },
   {
     from: "algebraic-field-contract",
@@ -77150,7 +77150,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "kohaku-provider-capability-surface",
     relation: "constrains",
     reason:
-      "Common method가 있어도 backend가 unsupported·unavailable할 수 있으므로 API presence와 usable capability를 분리합니다.",
+      "공통 조회 기능이 있어도 서버가 지원하지 않거나 응답하지 못할 수 있다. API 목록과 실제로 쓸 수 있는 기능을 구별한다.",
   },
   {
     from: "kohaku-provider-capability-surface",
@@ -77164,14 +77164,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "kohaku-provider-method-trust-provenance",
     relation: "prerequisite",
     reason:
-      "Helios verified response의 block/root/source identity가 provider method의 verified provenance 기준을 제공합니다.",
+      "헬리오스의 검증 기록에서 블록과 루트, 출처를 읽으면 제공자의 조회 결과를 검증할 때도 같은 기준을 쓸 수 있다.",
   },
   {
     from: "helios-fallback-trust-boundary",
     to: "kohaku-provider-method-trust-provenance",
     relation: "constrains",
     reason:
-      "Execution RPC bypass와 fallback을 light-client verified 결과로 표시하지 않도록 trust path를 제한합니다.",
+      "실행 RPC에서 직접 받거나 대체 출처에서 받은 응답과 경량 클라이언트가 검증한 응답을 표시할 때 구분한다.",
   },
   {
     from: "kohaku-provider-capability-surface",

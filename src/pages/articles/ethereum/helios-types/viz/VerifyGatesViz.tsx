@@ -1,21 +1,21 @@
 import HeliosSceneShell from "./HeliosSceneShell";
 
 /**
- * 본문 대응: #validation-boundary — 검증 함수가 확인하는 순서와 실패 시 즉시 종료, 성공 시 후보만 반환.
- * 관문 순서는 본문 문장 그대로다. 실패 위치(finality branch)와 participation bit 8칸은 설명용 가정이다.
+ * 본문 대응: #validation-boundary — 검증 함수가 확인하는 순서와 실패 시 즉시 종료, 성공 시 Ok(()) 반환.
+ * 관문 순서는 본문 문장 그대로다. 실패 위치(확정 기록의 경로)와 participation bit 8칸은 설명용 가정이다.
  */
 const GATES = [
-  "참여 0이 아닌지",
-  "execution proof",
+  "참여자가 0명보다 많은가?",
+  "실행 증명",
   "시간 순서",
-  "committee period",
-  "finality branch",
-  "next committee branch",
-  "participant key · BLS signature",
+  "위원회 기간",
+  "확정 기록의 경로",
+  "다음 위원회 경로",
+  "참여자 공개 키와 BLS 서명",
 ] as const;
 const GATE_COUNT = GATES.length;
 
-/** 예시 participation bit 8칸(가정). 1인 칸의 public key만 모읍니다. */
+/** 예시 participation bit 8칸(가정). 1인 칸의 public key만 모은다. */
 const PARTICIPATION: readonly number[] = [1, 1, 0, 1, 1, 0, 1, 1];
 
 type GateState = "wait" | "pass" | "fail" | "check" | "skip";
@@ -27,23 +27,23 @@ const SCENES = [
     passed: 0,
     fail: -1,
     checking: -1,
-    note: "검증 함수는 GenericUpdate 하나를 받아 위에서 아래 순서로 확인합니다. 아직 아무것도 확인하지 않은 상태이고 LightClientStore도 그대로입니다.",
+    note: "검증 함수는 GenericUpdate 하나를 받아 위에서 아래로 확인한다. 아직 검사를 시작하지 않았다. LightClientStore는 그대로다.",
   },
   {
     label: "중간에서 하나가 틀리면",
-    summary: "finality branch 실패 → 오류",
+    summary: "확정 기록의 경로 실패 → 오류",
     passed: 4,
     fail: 4,
     checking: -1,
-    note: "예를 들어 finality branch를 접은 root가 맞지 않으면(가정) 그 자리에서 오류로 끝납니다. 뒤의 next committee branch와 서명은 확인하지 않고, 후보도 만들지 않습니다.",
+    note: "확정 기록의 루트가 맞지 않는다고 가정하자. 즉시 오류를 돌려준다. 다음 위원회 경로와 서명은 확인하지 않으며 검증된 후보도 남지 않는다.",
   },
   {
-    label: "마지막 관문: 서명",
-    summary: "bit가 1인 key만 모아 확인",
+    label: "마지막 서명 검사",
+    summary: "참여 비트가 1인 키만 모아 확인",
     passed: 6,
     fail: -1,
     checking: 6,
-    note: "Signature slot으로 period와 fork version을 고르고, participation bit가 1인 자리의 public key만 모읍니다. genesis root·fork version이 들어간 domain과 그 key 집합으로 aggregate signature를 확인합니다. U1422라면 period는 1,422입니다. fork version은 코드가 signature slot − 1이 속한 fork에서 고르며, 그 slot이 Electra 구간이면 0x05000000입니다.",
+    note: "U1422의 서명 슬롯은 위원회 기간 1,422에 속한다. 참여 비트가 1인 위원들의 공개 키만 모은다. 서명 슬롯에서 1을 뺀 슬롯이 일렉트라 구간이면 포크 버전은 0x05000000이다. 이 버전과 최초 검증인 집합의 루트를 반영한 도메인에서 집계 서명을 확인한다.",
   },
   {
     label: "모두 통과",
@@ -51,7 +51,7 @@ const SCENES = [
     passed: 7,
     fail: -1,
     checking: -1,
-    note: "일곱 가지를 모두 통과하면 검증 함수는 Ok(())만 돌려주고, 넘겨받은 GenericUpdate가 검증된 후보로 다음 단계에 갑니다. Store는 immutable reference로만 받으므로 LightClientStore를 고치지 않습니다. optimistic·finalized header와 committee를 바꾸는 조건은 Store update 글의 책임입니다.",
+    note: "일곱 묶음의 검사를 통과하면 함수는 Ok(())를 돌려준다. 입력으로 받은 GenericUpdate가 검증된 후보다. LightClientStore는 읽기 전용이므로 잠정 헤더와 확정 헤더, 위원회를 바꿀지는 다음 단계에서 정한다.",
   },
 ] as const;
 
@@ -67,10 +67,10 @@ export default function VerifyGatesViz() {
   return (
     <HeliosSceneShell
       eyebrow="verify 순서"
-      title="하나라도 틀리면 바로 끝나고, 모두 맞아도 Store는 그대로입니다"
-      description="줄 하나가 검증 함수가 확인하는 항목 하나이며 위에서 아래 순서로 진행합니다. 나머지 칸은 서명에 쓰는 key 선택, 검증 결과, LightClientStore 상태입니다."
-      note="항목 순서는 본문을 따릅니다. 실패 위치와 participation bit 8칸은 설명용 가정이며 실제 sync committee 크기나 U1422의 참여 비트가 아닙니다."
-      ariaLabel="검증 함수의 일곱 확인 항목, 실패 시 종료와 성공 시 후보 반환"
+      title="모두 맞아도 검증 함수는 저장 상태를 바꾸지 않는다"
+      description="위에서 한 줄씩 검사한다. 다른 칸에서는 서명에 쓸 공개 키와 검사 결과, 저장 상태를 확인할 수 있다."
+      note="실패할 항목과 참여 비트 8칸은 예로 들었다. 실제 위원회 크기나 U1422의 실제 참여 기록을 나타내지 않는다."
+      ariaLabel="일곱 묶음의 검사에서 실패하면 중단하고 모두 통과하면 검증된 후보가 남는다"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
@@ -103,7 +103,7 @@ export default function VerifyGatesViz() {
             </ol>
             <div className="grid min-w-0 content-start gap-3">
               <div className={`rounded-lg border px-3 py-2 text-xs ${sigActive ? "border-[#2563eb]" : "border-dashed border-border"}`}>
-                <p className="font-bold text-muted-foreground">participation bit → public key (가정 8칸)</p>
+                <p className="font-bold text-muted-foreground">참여 비트 → 공개 키 (8칸 가정)</p>
                 <div className="mt-2 grid grid-cols-8 gap-1">
                   {PARTICIPATION.map((bit, index) => (
                     <span
@@ -117,7 +117,7 @@ export default function VerifyGatesViz() {
                   ))}
                 </div>
                 <p className={`mt-2 break-keep ${sigActive ? "text-foreground" : "text-muted-foreground"}`}>
-                  key {selected}개 + domain(genesis root · fork version) → aggregate signature 확인
+                  공개 키 {selected}개와 서명 도메인(최초 루트와 포크 버전) → 집계 서명 확인
                 </p>
               </div>
               <div className="grid grid-cols-2 gap-3">

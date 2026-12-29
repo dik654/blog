@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { getCategoryBySlug, type Category } from "@/content";
 import {
   bookVolumeHref,
@@ -395,24 +395,26 @@ function VolumeToc({
     writeStorage(openChaptersKey(book.category, volume.id), JSON.stringify([...next]));
   };
 
-  // "이 장을 읽기 전에"의 장 번호를 누르면 그 장을 펴고 그 자리로 옮깁니다.
-  // 주소의 ch가 바뀐 순간에만 펴므로, 편 뒤에 사용자가 다시 접을 수 있습니다.
+  // 같은 장 링크도 다시 누르면 새로 펼친다. 사용자가 직접 접을 때는 그대로 둔다.
+  const { key } = useLocation();
+  const destination = focusChapter ? `${key}:${focusChapter}` : null;
   const [appliedFocus, setAppliedFocus] = useState<string | null>(null);
-  if (focusChapter !== appliedFocus) {
-    setAppliedFocus(focusChapter);
+  if (destination !== appliedFocus) {
+    setAppliedFocus(destination);
     if (focusChapter && allIds.includes(focusChapter) && !open.has(focusChapter)) {
       setOpen(new Set(open).add(focusChapter));
     }
   }
   useEffect(() => {
-    if (!focusChapter) return;
+    if (!focusChapter || !allIds.includes(focusChapter)) return;
     const frame = window.requestAnimationFrame(() => {
+      // 긴 목차에서도 문서의 부드러운 스크롤이 끝나기를 기다리지 않도록 한다.
       document
         .getElementById(`book-chapter-${focusChapter}`)
-        ?.scrollIntoView({ block: "start" });
+        ?.scrollIntoView({ block: "start", behavior: "instant" });
     });
     return () => window.cancelAnimationFrame(frame);
-  }, [focusChapter]);
+  }, [allIds, focusChapter, key]);
 
   const allOpen = allIds.every((id) => open.has(id));
 

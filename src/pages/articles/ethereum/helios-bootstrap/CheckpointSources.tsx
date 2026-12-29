@@ -1,28 +1,17 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { SECTION_2 } from "./viz/sectionHeads.shorts";
 export default function CheckpointSources({ title }: { title: string }) {
   return (
     <section id="checkpoint-sources" className="mb-16 scroll-mt-20">
       <h2 className="mb-5 text-2xl font-bold">{title}</h2>
-      <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <p>
-          Checkpoint는 consensus RPC가 자기 응답과 함께 증명해 줄 수 없습니다. 같은 RPC가 “이 root를 믿으라”고 말한 뒤 그 root에
-          맞춘 응답까지 제공하면 신뢰가 자기 자신을 증명하는 순환이 됩니다.
-        </p>
-        <p>
-          Helios commit <code>43a8c9f3</code>은 명시한 checkpoint를 먼저 쓸 수 있습니다. 그 값이 없으면 로컬 DB의 checkpoint를 쓰고,
-          두 값이 모두 없으면 network 기본값을 고릅니다. 외부 fallback은 초기 sync가 실패했을 때 별도 경로로 시도합니다.
-        </p>
-        <h3>고정 사례: 두 독립 경로가 같은 checkpoint를 가리킬 때</h3>
-        <p>
-          Mainnet이라는 network와 block root C를 신뢰 입력으로 골랐다고 합시다. Bootstrap attempt <code>b-17</code>은
-          <code>network=mainnet</code>과 <code>checkpoint=C</code>를 request identity로 유지합니다. 이후 consensus endpoint가 다른 root C′의
-          header를 주면 최신값처럼 보여도 C와 다르다는 이유로 거부합니다.
-        </p>
-        <h3>Fallback은 availability 기능이지 자동 신뢰 승격이 아닙니다</h3>
-        <p>
-          Helios의 external fallback은 checkpoint를 구하는 가용성 경로입니다. 그러나 그 출처의 정직성까지 bootstrap proof가 증명하지는 않습니다.
-          이 글에서 protocol로 확인할 수 있는 범위는 “이미 고른 C와 응답 H가 같은가”부터입니다. C를 어떤 조직·채널에서 승인할지는
-          <a href="/cs/blockchain/helios-config#persistence">설정·운영 글</a>의 책임입니다.
-        </p>
+      <ShortExplainer spec={SECTION_2} />
+      <div className="prose [overflow-wrap:anywhere] prose-neutral max-w-none dark:prose-invert">
+        <p>체크포인트는 블록을 확인할 때 처음 믿기로 정한 루트다. 합의 RPC가 그 값까지 보증해 줄 수 있을까? 같은 서버가 신뢰할 기준과 그 기준에 맞춘 응답을 함께 주면 출처를 독립적으로 검증할 수 없다.</p>
+        <p>헬리오스 커밋 <code>43a8c9f3</code>에서는 사용자가 직접 지정한 체크포인트를 우선한다. 없으면 로컬 데이터베이스를 보고 둘 다 없으면 네트워크 기본값을 쓴다. 외부 대체 경로(fallback)는 초기 동기화가 실패했을 때 따로 시도한다.</p>
+        <h3>두 경로에서 같은 체크포인트를 확인한 경우</h3>
+        <p>서로 독립적인 두 경로에서 메인넷과 블록 루트 C를 확인하고 신뢰하기로 했다고 하자. 초기화 시도 <code>b-17</code>의 기준은 <code>network=mainnet</code>과 <code>checkpoint=C</code>다. 응답이 더 최신처럼 보여도 헤더의 루트가 C′라면 C와 달라서 거절한다.</p>
+        <h3>대체 경로를 사용해도 출처는 따로 확인한다</h3>
+        <p>외부 경로는 체크포인트를 구하는 데 도움이 된다. 그렇다고 초기화 증명이 그 출처의 신뢰성까지 보증할까? 프로토콜에서는 이미 고른 C가 응답 H의 요약값과 일치하는지부터 확인한다. 어떤 조직과 경로를 통해 C를 승인할지는 <a href="/cs/blockchain/helios-config#persistence">설정과 운영 글</a>에서 다룬다.</p>
       </div>
     </section>
   );

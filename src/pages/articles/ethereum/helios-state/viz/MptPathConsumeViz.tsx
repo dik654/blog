@@ -30,57 +30,57 @@ const KEY5 = ["a", "3", "c", "1", "9", "…"] as const;
 
 const SCENES: readonly Scene[] = [
   {
-    label: "Branch",
-    summary: "nibble a → child a",
-    note: "Nibble은 4-bit 숫자 하나(0~f)입니다. Slot key 5를 Keccak-256하면 64개의 nibble path가 됩니다. Branch는 다음 nibble 하나를 읽어 0~f 16칸 중 그 칸의 child로 내려갑니다. 여기서는 a를 소비합니다.",
+    label: "분기 노드",
+    summary: "니블 a → 자식 a",
+    note: "니블은 4비트 숫자 한 자리(0에서 f)다. 슬롯 키 5에 Keccak-256을 적용하면 니블 64개의 경로가 나온다. 분기 노드는 다음 자리 하나를 읽어 0에서 f까지 16칸 중 한 칸을 고른다. 여기서는 첫 자리를 a라고 가정했다.",
     path: KEY5, consumed: 1, divergeAt: -1, rootSlot: "a",
     root: "active", ext: "idle", leaf: "idle", refs: "idle",
-    verdict: "진행 중 · 1/64 소비", verdictColor: "#2563eb",
+    verdict: "진행 중 · 1/64 읽음", verdictColor: "#2563eb",
   },
   {
-    label: "Extension",
-    summary: "공통 prefix 3c를 한 번에",
-    note: "Extension은 아래 key들이 함께 쓰는 공통 prefix를 한 node에 담습니다. 요청 path의 다음 두 nibble 3·c가 그 prefix와 같으므로 한 번에 소비하고 child로 내려갑니다.",
+    label: "확장 노드",
+    summary: "공통 앞부분 3c를 한 번에",
+    note: "확장 노드는 아래에 있는 여러 키가 공유하는 앞부분을 담는다. 경로의 다음 두 자리 3과 c가 이 앞부분과 같아 한 번에 읽고 아래로 내려간다.",
     path: KEY5, consumed: 3, divergeAt: -1, rootSlot: "a",
     root: "checked", ext: "active", leaf: "idle", refs: "idle",
-    verdict: "진행 중 · 3/64 소비", verdictColor: "#2563eb",
+    verdict: "진행 중 · 3/64 읽음", verdictColor: "#2563eb",
   },
   {
-    label: "Leaf",
-    summary: "suffix 61개 + 값 RLP(7)",
-    note: "Leaf는 남은 suffix와 값을 함께 가집니다. 남은 61개 nibble이 leaf suffix와 같고, leaf 값이 expected RLP(7)과 byte 단위로 같아야 포함 proof가 성립합니다. 1+2+61=64개를 모두 소비했습니다.",
+    label: "잎 노드",
+    summary: "남은 61자리와 값 RLP(7)",
+    note: "잎 노드는 남은 뒷부분과 값을 함께 담는다. 남은 니블 61개가 잎의 뒷부분과 같고 값도 RLP(7)과 바이트 단위로 일치해야 한다. 이로써 1+2+61=64자리를 모두 읽었다.",
     path: KEY5, consumed: 6, divergeAt: -1, rootSlot: "a",
     root: "checked", ext: "checked", leaf: "active", refs: "idle",
-    verdict: "포함 · slot 5 = 7", verdictColor: "#16a34a",
+    verdict: "포함 · 슬롯 5 = 7", verdictColor: "#16a34a",
   },
   {
-    label: "Child 참조",
-    summary: "이 경로는 hash 참조, 짧은 child는 inline",
-    note: "긴 child node는 parent에 Keccak hash로 적히고, 짧은 child node는 parent 안에 통째로 inline됩니다. 이 예시의 두 child는 짧지 않습니다. Extension은 child hash를, leaf는 61개 suffix와 값을 담으므로 둘 다 hash 참조로 그렸습니다. 그래도 verifier는 모든 edge를 32-byte hash로 가정하지 않고 두 방식을 모두 확인합니다.",
+    label: "자식 참조",
+    summary: "이 경로는 해시로, 짧은 자식은 통째로",
+    note: "긴 자식은 부모가 Keccak 해시로 가리킨다. 짧은 자식은 통째로 부모 안에 들어간다. 이 예의 확장 노드는 자식 해시를 담고 잎은 61자리와 값을 담으므로 둘 다 해시로 가리켰다. 모든 연결이 32바이트 해시라고 가정하지 않고 두 방식을 확인한다.",
     path: KEY5, consumed: 6, divergeAt: -1, rootSlot: "a",
     root: "checked", ext: "checked", leaf: "checked", refs: "on",
-    verdict: "edge마다 hash·inline 둘 다 확인", verdictColor: "#2563eb",
+    verdict: "해시와 직접 포함 모두 확인", verdictColor: "#2563eb",
   },
   {
-    label: "부재 ① 빈 child",
-    summary: "nibble 4 → 빈 칸",
-    note: "다른 key(가정)의 path가 4로 시작합니다. Root branch의 4번 칸이 비어 있으므로 S 아래 이 key가 없음을 증명할 수 있습니다. 이때도 S에서 그 branch node까지 hash가 맞아야 합니다.",
+    label: "부재 ① 빈 자식",
+    summary: "니블 4 → 빈 칸",
+    note: "다른 키의 경로가 4로 시작한다고 가정하자. 루트의 분기 노드에서 4번 칸이 비어 있어 이 키가 S 아래에 없음을 확인할 수 있다. 이때도 S에서 분기 노드까지 해시가 맞아야 한다.",
     path: ["4", "…"], consumed: 1, divergeAt: 0, rootSlot: "4",
     root: "absent", ext: "idle", leaf: "idle", refs: "idle",
     verdict: "정상 부재", verdictColor: "#16a34a",
   },
   {
-    label: "부재 ② suffix 갈림",
-    summary: "1·7 ≠ leaf의 1·9",
-    note: "다른 key(가정)의 path a·3·c·1·7…는 extension까지 같지만, leaf suffix 1·9…와 두 번째 nibble에서 갈라집니다. 끝까지 온전한 hash chain이 있으면 이 갈림이 key의 부재를 증명합니다.",
+    label: "부재 ② 경로 갈림",
+    summary: "1·7 ≠ 잎의 1·9",
+    note: "다른 키의 경로를 a·3·c·1·7…로 가정했다. 확장 노드까지는 같지만 잎의 1·9…와 둘째 자리에서 갈라진다. 앞선 해시 연결이 온전하면 이 차이가 키가 없다는 증거가 된다.",
     path: ["a", "3", "c", "1", "7", "…"], consumed: 4, divergeAt: 4, rootSlot: "a",
     root: "checked", ext: "checked", leaf: "absent", refs: "idle",
     verdict: "정상 부재", verdictColor: "#16a34a",
   },
   {
-    label: "Invalid",
-    summary: "node 누락 ≠ 부재",
-    note: "Proof 배열이 extension 다음에서 끊겨 leaf node가 없습니다. 마지막으로 확인한 node가 부재를 설명하지 못하므로 정상 부재가 아니라 invalid proof입니다. RPC timeout이나 빈 배열도 같은 이유로 부재로 바꾸지 않습니다.",
+    label: "검증 실패",
+    summary: "노드 누락과 부재는 다르다",
+    note: "증명 배열이 확장 노드 다음에서 끊겨 잎이 빠졌다. 확인한 마지막 노드에서는 키가 없다고 결론 내릴 수 없다. 이는 검증 실패다. 이 예에서 응답 시간 초과나 빈 배열만으로도 부재를 확인할 수 없다.",
     path: KEY5, consumed: 3, divergeAt: -1, rootSlot: "a",
     root: "checked", ext: "checked", leaf: "missing", refs: "idle",
     verdict: "검증 실패", verdictColor: "#dc2626",
@@ -144,7 +144,7 @@ function Diagram({ scene }: { scene: Scene }) {
 
       {/* Root branch */}
       <text x={20} y={64} fontSize={12} fill="#475569">root S · Branch (16칸)</text>
-      <text x={340} y={64} textAnchor="end" fontSize={11} fill="#64748b">점선 칸 = 빈 child</text>
+      <text x={340} y={64} textAnchor="end" fontSize={11} fill="#64748b">점선 칸 = 빈 자식</text>
       <rect x={SLOT_X0 - 4} y={70} width={16 * SLOT_W + 8} height={32} rx={6} fill={fill(scene.root)} stroke={stroke(scene.root)} strokeWidth={1} />
       {NIBBLES.map((n) => {
         const selected = n === scene.rootSlot && scene.root !== "idle";
@@ -167,28 +167,28 @@ function Diagram({ scene }: { scene: Scene }) {
       {scene.refs === "on" && (
         <g>
           <rect x={192} y={110} width={112} height={19} rx={3} fill="#ffffff" stroke="#2563eb" strokeWidth={1} />
-          <text x={248} y={124} textAnchor="middle" fontSize={11} fill="#2563eb">hash 32B 참조</text>
+          <text x={248} y={124} textAnchor="middle" fontSize={11} fill="#2563eb">해시 32B 참조</text>
         </g>
       )}
 
       {/* Extension */}
       <rect x={90} y={134} width={180} height={34} rx={6} fill={fill(scene.ext)} stroke={stroke(scene.ext)} strokeWidth={1} />
       <text x={180} y={149} textAnchor="middle" fontSize={12} fontWeight={700} fill="#0f172a">Extension</text>
-      <text x={180} y={163} textAnchor="middle" fontSize={11} fontFamily="monospace" fill="#475569">공통 prefix 3c</text>
+      <text x={180} y={163} textAnchor="middle" fontSize={11} fontFamily="monospace" fill="#475569">공통 앞부분 3c</text>
 
       {/* extension → leaf edge */}
       <line x1={180} y1={168} x2={180} y2={196} stroke={leafReached ? (scene.leaf === "missing" ? "#dc2626" : "#64748b") : "#cbd5e1"} strokeWidth={1} strokeDasharray={scene.leaf === "missing" ? "3 3" : undefined} />
       {scene.refs === "on" && (
         <g>
           <rect x={192} y={172} width={130} height={19} rx={3} fill="#ffffff" stroke="#2563eb" strokeWidth={1} />
-          <text x={257} y={186} textAnchor="middle" fontSize={11} fill="#2563eb">hash 32B 참조</text>
+          <text x={257} y={186} textAnchor="middle" fontSize={11} fill="#2563eb">해시 32B 참조</text>
         </g>
       )}
 
       {scene.refs === "on" && (
         <text x={16} y={148} fontSize={10} fill="#2563eb">
-          <tspan x={16} dy={0}>짧은 child면</tspan>
-          <tspan x={16} dy={13}>통째로 inline</tspan>
+          <tspan x={16} dy={0}>짧은 자식은</tspan>
+          <tspan x={16} dy={13}>통째로 포함</tspan>
         </text>
       )}
 
@@ -199,11 +199,11 @@ function Diagram({ scene }: { scene: Scene }) {
         strokeDasharray={scene.leaf === "missing" ? "4 3" : undefined}
       />
       {scene.leaf === "missing" ? (
-        <text x={180} y={220} textAnchor="middle" fontSize={12} fontWeight={700} fill="#dc2626">Leaf node 없음 (배열 끊김)</text>
+        <text x={180} y={220} textAnchor="middle" fontSize={12} fontWeight={700} fill="#dc2626">잎 없음 (배열 끊김)</text>
       ) : (
         <>
           <text x={180} y={212} textAnchor="middle" fontSize={12} fontWeight={700} fill="#0f172a">Leaf</text>
-          <text x={180} y={228} textAnchor="middle" fontSize={11} fontFamily="monospace" fill="#475569">suffix 1 9 … (61개) · 값 RLP(7)</text>
+          <text x={180} y={228} textAnchor="middle" fontSize={11} fontFamily="monospace" fill="#475569">남은 1 9 … (61개) · 값 RLP(7)</text>
         </>
       )}
 
@@ -220,10 +220,10 @@ function Diagram({ scene }: { scene: Scene }) {
 export default function MptPathConsumeViz() {
   return (
     <StateSceneShell
-      eyebrow="MPT path 소비"
-      title="세 종류의 node가 64개 nibble을 나눠 소비합니다"
-      description="Storage root S 아래 slot 5의 값 7을 찾는 경로입니다. Nibble 값과 trie 모양(Branch → Extension → Leaf)은 설명용 가정입니다."
-      ariaLabel="Branch, extension, leaf가 nibble path를 소비하는 방식과 정상 부재, invalid proof의 차이"
+      eyebrow="트라이의 경로"
+      title="세 종류의 노드가 니블 64개를 나눠 읽는다"
+      description="저장소 루트 S 아래 슬롯 5의 값 7을 찾는다. 각 니블의 값과 트라이 모양(분기 → 확장 → 잎)은 설명용 가정이다."
+      ariaLabel="분기와 확장, 잎 노드가 경로를 읽는 방식과 부재와 검증 실패의 차이"
       scenes={SCENES}
       render={(active) => <Diagram scene={SCENES[active]} />}
     />

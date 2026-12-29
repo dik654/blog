@@ -2,15 +2,15 @@ import { AnimatedSceneControls, StaticSceneList } from "@/components/viz/Animate
 import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
 import VizFrame from "@/components/viz/VizFrame";
 
-const LABELS = ["전체 지도", "Checkpoint", "응답", "Header 대조", "Committee 대조", "Store 공개"] as const;
+const LABELS = ["전체 지도", "체크포인트", "응답", "헤더 대조", "위원회 대조", "결과 공개"] as const;
 
 const NOTES = [
-  "Bootstrap attempt b-17은 승인된 checkpoint C로 시작합니다. RPC가 보낸 header H·committee K·branch B를 두 번 검증한 뒤에만 첫 LightClientStore S1을 공개합니다.",
-  "Client가 network와 checkpoint C를 고정합니다. Endpoint가 바뀌어도 b-17의 C는 그대로이며, C′를 쓰려면 새로운 신뢰 결정을 시작해야 합니다.",
-  "Consensus RPC는 C를 key로 LightClientBootstrap을 반환합니다. H·K·B를 읽었다는 사실은 아직 이 셋을 신뢰해도 된다는 뜻이 아닙니다.",
-  "Helios는 beacon header H의 hash-tree-root를 다시 계산해 C와 비교합니다. 다르면 committee branch를 보기 전에 응답을 거부합니다.",
-  "HTR(K)와 branch B를 fork별 generalized index 순서로 접습니다. 마지막 값이 H의 state root R과 같을 때만 K가 H의 state에 포함됐다고 판정합니다.",
-  "두 검사가 모두 통과하면 finalized H·optimistic H·current committee K를 한 LightClientStore S1에 넣습니다. 실패하면 기존 store를 그대로 둡니다.",
+  "초기화 시도 b-17은 신뢰하기로 한 체크포인트 C에서 시작한다. RPC가 보낸 헤더 H, 위원회 K와 경로 B를 두 가지 기준으로 확인해야 첫 저장 상태(LightClientStore) S1을 공개한다.",
+  "네트워크와 체크포인트 C를 고정한다. 접속점을 바꿔도 b-17에서 C는 유지한다. C′를 사용하려면 신뢰할 출발점을 새로 정해야 한다.",
+  "합의 RPC가 C를 기준으로 초기화 응답을 돌려준다. H와 K, B를 읽었다고 해서 검증까지 끝난 것은 아니다.",
+  "헤더 H의 트리 루트를 C와 대조한다. 구현은 위원회 검사 결과를 미리 계산해 두지만 오류를 돌려줄 때는 헤더 불일치부터 확인한다.",
+  "HTR(K)와 경로 B를 포크별 일반화 인덱스 순서로 확인한다. 마지막 값이 헤더 H의 상태 루트 R과 맞아야 K가 그 상태에 속한다고 판정한다.",
+  "두 검사를 모두 통과하면 확정 헤더와 잠정 헤더에 같은 H를 쓰고 현재 위원회 K를 S1에 넣는다. 실패하면 이전 상태를 유지한다.",
 ] as const;
 
 type StageState = "idle" | "active" | "done";
@@ -36,10 +36,10 @@ function Stage({
 }) {
   return (
     <div className={`min-w-0 border-l-2 px-3 py-3 ${status === "active" ? "border-primary bg-primary/[0.055]" : status === "done" ? "border-foreground/35 bg-background" : "border-border bg-background"}`}>
-      <p className="font-mono text-[9px] font-black tracking-wide text-muted-foreground">{label}</p>
-      <strong className="mt-1.5 block break-keep text-sm leading-5">{title}</strong>
-      <p className="mt-1.5 break-keep text-[10px] leading-4 text-muted-foreground">{body}</p>
-      <p className={`mt-2 break-keep font-mono text-[9px] font-bold ${status === "idle" ? "text-muted-foreground" : "text-primary"}`}>{value}</p>
+      <p className="font-mono text-xs font-black tracking-wide text-muted-foreground">{label}</p>
+      <strong className="mt-1.5 block [overflow-wrap:anywhere] text-sm leading-5">{title}</strong>
+      <p className="mt-1.5 [overflow-wrap:anywhere] text-xs leading-4 text-muted-foreground">{body}</p>
+      <p className={`mt-2 [overflow-wrap:anywhere] font-mono text-xs font-bold ${status === "idle" ? "text-muted-foreground" : "text-primary"}`}>{value}</p>
     </div>
   );
 }
@@ -59,10 +59,10 @@ export default function BootstrapTraceViz() {
 
   return (
     <VizFrame
-      eyebrow="Checkpoint 부트스트랩 · attempt b-17"
-      title="C를 요청 key로 고정하고, H와 K를 검증한 뒤 Store S1을 만듭니다"
-      description="같은 attempt ID를 따라가며 RPC 응답을 읽는 단계와 신뢰 상태를 바꾸는 단계를 구분합니다."
-      note="C·H·K·B·R·S1은 아래 한 사례를 끝까지 추적하기 위한 식별자입니다. 실제 root와 public key 값은 아닙니다."
+      eyebrow="초기화 시도 b-17"
+      title="C를 고정하고 H와 K를 검증한 뒤 저장 상태 S1을 만든다"
+      description="한 번의 시도에서 응답을 읽을 때와 신뢰하는 상태를 바꿀 때를 구분한다."
+      note="C, H, K, B, R, S1은 한 사례를 추적하기 위한 이름이다. 실제 루트와 공개 키 값은 생략했다."
       canvasClassName="px-2 py-2 sm:p-5"
       documentFlow
     >
@@ -72,38 +72,38 @@ export default function BootstrapTraceViz() {
         data-bootstrap-scene={active}
         tabIndex={0}
         role="group"
-        aria-label="Checkpoint C에서 검증된 LightClientStore S1까지 이어지는 여섯 장면"
+        aria-label="체크포인트 C에서 검증된 LightClientStore S1까지 이어지는 여섯 장면"
         onKeyDown={scenes.onKeyDown}
         className="outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
       >
         <div className="flex min-h-8 items-center justify-between border-b border-border px-1">
           <strong className="text-xs">{String(active + 1).padStart(2, "0")} · {LABELS[active]}</strong>
-          <span className="font-mono text-[10px] text-muted-foreground">b-17 · {active + 1}/6</span>
+          <span className="font-mono text-xs text-muted-foreground">b-17 · {active + 1}/6</span>
         </div>
 
         <div className="mt-3 hidden grid-cols-[minmax(0,1fr)_2rem_minmax(0,1.1fr)_2rem_minmax(0,1.15fr)_2rem_minmax(0,1fr)] items-stretch gap-px bg-border p-px md:grid">
-          <Stage label="TRUST INPUT" title="Checkpoint C" body="Network와 신뢰 시작 root" value="mainnet · C" status={state(active, 1)} />
+          <Stage label="신뢰 기준" title="체크포인트 C" body="네트워크와 시작 루트" value="mainnet · C" status={state(active, 1)} />
           <Connector label="C로 요청" active={active >= 1} />
-          <Stage label="UNTRUSTED RESPONSE" title="Bootstrap H·K·B" body="헤더·위원회·Merkle 경로" value="GET bootstrap(C)" status={state(active, 2)} />
+          <Stage label="검증 전 응답" title="초기 응답 H·K·B" body="헤더와 위원회, 머클 경로" value="GET bootstrap(C)" status={state(active, 2)} />
           <Connector label="두 검증" active={active >= 3} />
-          <Stage label="DECISION OWNER" title="Header + branch 검증" body="HTR(H)=C, Fold(K,B)=R" value={active >= 4 ? "두 gate 통과" : "검사 대기"} status={state(active, 3, 4)} />
-          <Connector label="원자 적용" active={active >= 5} />
-          <Stage label="LOCAL STATE" title="Store S1" body="Finalized H · current K" value={active >= 5 ? "S1 공개" : "기존 store 유지"} status={state(active, 5)} />
+          <Stage label="판정" title="헤더와 경로 대조" body="HTR(H)=C, Fold(HTR(K),B)=R" value={active >= 4 ? "두 검사 통과" : "검사 대기"} status={state(active, 3, 4)} />
+          <Connector label="교체" active={active >= 5} />
+          <Stage label="저장 상태" title="Store S1" body="확정 헤더 H와 현재 위원회 K" value={active >= 5 ? "S1 공개" : "기존 상태 유지"} status={state(active, 5)} />
         </div>
 
         <ol className="mt-3 space-y-1 md:hidden">
           {[
-            ["Checkpoint C", "network와 승인된 root를 b-17에 고정"],
-            ["Bootstrap H·K·B", "C를 key로 받아온 아직 신뢰하지 않은 응답"],
-            ["Header gate", "HTR(H)가 C와 같은지 확인"],
-            ["Committee gate", "HTR(K)와 B를 접어 H.state_root R과 대조"],
-            ["Store S1", "두 gate가 통과한 H와 K만 함께 공개"],
+            ["체크포인트 C", "네트워크와 신뢰한 루트를 b-17에 고정"],
+            ["초기 응답 H·K·B", "C를 기준으로 받았고 아직 검증하지 않은 응답"],
+            ["헤더 검사", "HTR(H)가 C와 같은지 확인"],
+            ["위원회 검사", "HTR(K)와 B로 얻은 값을 헤더의 상태 루트 R에 대조"],
+            ["Store S1", "두 검사를 통과한 H와 K만 함께 공개"],
           ].map(([title, body], index) => {
             const scene = index === 0 ? 1 : index === 1 ? 2 : index === 2 ? 3 : index === 3 ? 4 : 5;
             return (
               <li key={title} className={`grid grid-cols-[1.75rem_minmax(0,1fr)] gap-2 border-l-2 px-2 py-2 ${active === scene ? "border-primary bg-primary/[0.055]" : active > scene ? "border-foreground/30" : "border-border"}`}>
-                <span className="font-mono text-[9px] font-black text-muted-foreground">{String(index + 1).padStart(2, "0")}</span>
-                <span className="min-w-0"><strong className="block break-keep text-xs">{title}</strong><span className="mt-1 block break-keep text-[9px] leading-4 text-muted-foreground">{body}</span></span>
+                <span className="font-mono text-xs font-black text-muted-foreground">{String(index + 1).padStart(2, "0")}</span>
+                <span className="min-w-0"><strong className="block [overflow-wrap:anywhere] text-xs">{title}</strong><span className="mt-1 block [overflow-wrap:anywhere] text-xs leading-4 text-muted-foreground">{body}</span></span>
               </li>
             );
           })}
@@ -112,14 +112,14 @@ export default function BootstrapTraceViz() {
         <div className="mt-3 border-y border-border px-2 py-3 sm:px-4">
           <div className="flex items-center justify-between gap-3">
             <strong className="text-xs">현재 판정</strong>
-            <span className="font-mono text-[9px] font-bold text-primary">{active < 5 ? "검증 전·중" : "STORE READY"}</span>
+            <span className="font-mono text-xs font-bold text-primary">{active < 5 ? "검증 전·중" : "STORE READY"}</span>
           </div>
-          <p className="mt-1 break-keep text-[10px] leading-4 text-muted-foreground sm:text-xs sm:leading-5">{NOTES[active]}</p>
+          <p className="mt-1 [overflow-wrap:anywhere] text-xs leading-4 text-muted-foreground sm:text-xs sm:leading-5">{NOTES[active]}</p>
         </div>
 
         <AnimatedSceneControls
           labels={LABELS}
-          controlLabels={["지도", "C", "응답", "Header", "Committee", "Store"]}
+          controlLabels={["지도", "C", "응답", "헤더", "위원회", "저장"]}
           active={active}
           playing={scenes.playing}
           reducedMotion={scenes.reducedMotion}

@@ -1,3 +1,5 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { SECTION_2 } from "./viz/sectionHeads.shorts";
 import { Link } from "react-router-dom";
 import ExplainedFormula from "@/components/ui/explained-formula";
 import type { CodeRef } from "@/components/code/types";
@@ -10,83 +12,74 @@ export default function VerifyTrace({ title, onCodeRef }: Props & { title: strin
   return (
     <section id="verify-trace" className="mb-16 scroll-mt-20">
       <h2 className="mb-5 text-2xl font-bold">{title}</h2>
-      <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <p>
-          <code>T0</code>의 finalized slot은 8,191이고 current committee는 <code>K0</code>, next committee는 <code>K1</code>입니다. Update
-          <code>u-8193</code>은 attested·finalized slot 8,192와 signature slot 8,193을 제시합니다.
-        </p>
-        <p>
-          Helios는 시간 순서와 period를 먼저 확인해 signature를 검증할 <code>K1</code>을 고릅니다. 그런 다음 finality·next-committee branch를 확인하고,
-          참여 bit에 해당하는 public key로 aggregate signature를 검증합니다. 이 순서가 끝나야 <code>u-8193</code>은 Store 적용 후보가 됩니다.
-        </p>
+      <ShortExplainer spec={SECTION_2} />
+      <div className="prose [overflow-wrap:anywhere] prose-neutral max-w-none dark:prose-invert">
+        <p><code>T0</code>의 확정 슬롯은 8,191이고 현재 위원회는 <code>K0</code>, 다음 위원회는 <code>K1</code>이다. 갱신 자료 <code>u-8193</code>에서 위원회가 지지한 헤더와 확정 헤더의 슬롯은 모두 8,192다. 서명 슬롯은 8,193이다.</p>
+        <p>헬리오스는 참여자가 있는지와 헤더가 유효한지 살펴본다. 현재 슬롯을 8,200으로 놓으면 8,200 ≥ 8,193 &gt; 8,192 ≥ 8,192로 시간 순서가 맞는다. 서명 기간이 저장된 위원회와 이어지는지, 자료에 갱신할 내용이 있는지도 확인한다. 확정 기록과 다음 위원회의 경로를 검증한 뒤 <code>K1</code>에서 참여 비트에 맞는 공개 키를 골라 집계 서명을 확인한다. 그래야 <code>u-8193</code>이 적용 후보가 된다.</p>
       </div>
 
       <ExplainedFormula
-        question="512-position committee에서 2/3 supermajority가 되는 최소 참여 position 수는 몇 개일까요?"
-        idea="부동소수점 비율 대신 양쪽을 정수로 곱해 client마다 같은 경계를 만듭니다. Equality도 포함하는 사양 판정을 그대로 읽습니다."
+        question="512칸 중 몇 칸이 참여해야 2/3 이상일까?"
+        idea="양쪽에 정수를 곱해 반올림 차이를 없앤다. 명세에 따라 두 값이 같을 때도 통과한다."
         formula={String.raw`3p\ge 2N\qquad\Longrightarrow\qquad p_{min}=\left\lceil\frac{2N}{3}\right\rceil=342\;(N=512)`}
-        annotatedFormula={String.raw`\underbrace{3p\ge 2N}_{\text{정수 2/3 판정}}\qquad\Longrightarrow\qquad p_{min}=\underbrace{\left\lceil\frac{2N}{3}\right\rceil}_{\text{최소 참여 position}}=342\;(N=512)`}
+            mobileFormula={String.raw`\begin{aligned}3p&\ge2N\\p_{min}&=\left\lceil\frac{2N}{3}\right\rceil\\&=342\;(N=512)\end{aligned}`}
+        annotatedFormula={String.raw`\begin{aligned}\underbrace{3p\ge2N}_{\text{정수로 2/3 판정}}&\\p_{min}&=\underbrace{\left\lceil\frac{2N}{3}\right\rceil}_{\text{최소 참여 칸 수}}\\&=342\;(N=512)\end{aligned}`}
         operations={[
-          { expression: String.raw`3p\ge 2N`, annotation: ["참여 bit 수 p의 3배가 2N 이상인지","부동소수점 없이 정수로만 비교","341이면 1,023<1,024라 탈락"] },
-          { expression: String.raw`\left\lceil\frac{2N}{3}\right\rceil`, annotation: ["N=512면 1024/3≈341.3을 올림해 342","342면 1,026≥1,024로 통과","bit만 세고 BLS·branch 검사는 못 뺌"] },
+          { expression: String.raw`3p\ge 2N`, annotation: ["참여 칸 수 p의 3배가 2N 이상인지 본다", "정수만 비교한다", "341칸이면 1,023<1,024로 탈락한다"] },
+          { expression: String.raw`\left\lceil\frac{2N}{3}\right\rceil`, annotation: ["N=512이면 1024/3≈341.3을 올려 342가 된다", "342칸이면 1,026≥1,024로 통과한다", "비트를 센 뒤에도 BLS와 경로를 검사한다"] },
         ]}
         terms={[
-          { symbol: "N", name: "Committee position 수", description: "Network preset의 sync committee size; 예시는 512 positions" },
-          { symbol: "p", name: "참여 position 수", description: "sync_committee_bits에서 1인 bit의 개수" },
-          { symbol: "3p\\ge2N", name: "정수 supermajority 판정", description: "2/3 이상인지 rounding 없이 비교하는 Boolean 조건" },
-          { symbol: "p_{min}", name: "최소 supermajority 참여", description: "N=512일 때 ceil(1024/3)=342 positions" },
+          { symbol: "N", name: "위원회 칸 수", description: "네트워크 기본값이 정한다. 이 예는 512칸이다." },
+          { symbol: "p", name: "참여 칸 수", description: "sync_committee_bits에서 1인 비트의 개수다." },
+          { symbol: "3p\\ge2N", name: "2/3 참여 판정", description: "반올림 없이 2/3 이상인지 정수로 비교한 결과다." },
+          { symbol: "p_{min}", name: "최소 참여 칸 수", description: "N=512일 때 ceil(1024/3)=342칸이다." },
         ]}
         assumptions={[
-          "Bitvector 길이와 committee public-key list가 같은 preset에 속하며 bit index를 중복 제거하지 않습니다.",
-          "각 selected public key는 trusted current/next committee commitment에서 옵니다.",
-          "선택한 public key에 대한 signature 검증도 별도로 통과합니다.",
-          "Supermajority는 light-client update quality/finality transition의 조건이며 모든 valid update의 유일한 최소 참여 조건으로 일반화하지 않습니다.",
+          "비트열과 위원회 공개 키 목록은 같은 네트워크 설정을 따른다. 중복된 자리도 그대로 센다.",
+          "각 키는 신뢰하는 현재 위원회나 다음 위원회의 검증된 명단에서 고른다.",
+          "선택한 공개 키로 서명을 따로 확인해야 한다.",
+          "2/3 기준은 갱신 후보의 우선순위와 확정 상태 전환을 판단할 때 쓴다. 유효한 모든 갱신 자료에 요구하는 최소 참여 수는 아니다.",
         ]}
-        interpretation="341이면 3×341=1,023이 1,024보다 작아 2/3에 못 미치고, 342이면 1,026≥1,024로 통과합니다. 그러나 342 bits만 세고 BLS·branch·slot 검사를 생략할 수는 없습니다."
+        interpretation="341칸이면 3×341=1,023으로 1,024에 못 미친다. 342칸이면 1,026≥1,024로 통과한다. 참여 비트가 342개여도 BLS 서명과 증명 경로, 슬롯을 확인해야 한다."
       />
 
       <ExplainedFormula
-        question="선택된 position들이 바로 이 network·fork의 attested header에 서명했다는 것을 어떻게 확인할까요?"
-        idea="Set bit의 public keys를 group에서 집계하고, header object root에 sync-committee domain을 붙인 signing root와 aggregate signature의 pairing 관계를 비교합니다."
+        question="참여한 칸의 서명이 이 네트워크와 포크의 헤더에 대한 것인지 어떻게 확인할까?"
+        idea="참여 비트가 1인 자리의 공개 키를 모은다. 헤더 루트와 동기화 위원회 도메인으로 만든 서명 대상 루트에 대해 집계 서명의 페어링 등식을 확인한다."
         formula={String.raw`PK_A=\sum_{i:b_i=1}PK_i,\quad m=HTR(H,D_{sync}),\quad e(PK_A,H_2(m))\stackrel{?}{=}e(G_1,\Sigma)`}
-        annotatedFormula={String.raw`PK_A=\underbrace{\sum_{i:b_i=1}PK_i}_{\text{set bit 공개키 합}},\quad m=\underbrace{HTR(H,D_{sync})}_{\text{header + sync domain}},\quad \underbrace{e(PK_A,H_2(m))\stackrel{?}{=}e(G_1,\Sigma)}_{\text{aggregate pairing 비교}}`}
+            mobileFormula={String.raw`\begin{gathered}PK_A=\sum_{i:b_i=1}PK_i\\m=HTR(H,D_{sync})\\e(PK_A,H_2(m))\\\stackrel{?}{=}e(G_1,\Sigma)\end{gathered}`}
+        annotatedFormula={String.raw`\begin{aligned}PK_A&=\underbrace{\sum_{i:b_i=1}PK_i}_{\text{선택한 공개 키의 합}}\\m&=\underbrace{HTR(H,D_{sync})}_{\text{헤더와 서명 도메인}}\\e(PK_A,H_2(m))&\\&\underbrace{\stackrel{?}{=}e(G_1,\Sigma)}_{\text{집계 서명 대조}}\end{aligned}`}
         operations={[
-          { expression: String.raw`\sum_{i:b_i=1}PK_i`, annotation: ["sync_committee_bits가 1인 position의","trusted committee 공개키를 G1에서 합산","bit 17을 끄면 PK_A가 달라짐"] },
-          { expression: String.raw`HTR(H,D_{sync})`, annotation: ["attested header root에 domain type·","fork version·genesis root를 붙인 root","다른 network genesis면 m이 달라짐"] },
-          { expression: String.raw`e(PK_A,H_2(m))\stackrel{?}{=}e(G_1,\Sigma)`, annotation: ["aggregate Σ가 PK_A의 비밀키들로 m에","서명한 것인지 pairing 등식으로 확인","통과해도 finality·execution은 별개"] },
+          { expression: String.raw`\sum_{i:b_i=1}PK_i`, annotation: ["sync_committee_bits가 1인 칸을 고른다", "신뢰하는 위원회 공개 키를 G1에서 더한다", "17번 비트를 끄면 PK_A가 달라진다"] },
+          { expression: String.raw`HTR(H,D_{sync})`, annotation: ["서명한 헤더의 루트에 도메인을 반영한다", "유형과 포크 버전, 최초 루트를 함께 쓴다", "네트워크의 최초 루트가 다르면 m도 달라진다"] },
+          { expression: String.raw`e(PK_A,H_2(m))\stackrel{?}{=}e(G_1,\Sigma)`, annotation: ["집계 서명 Σ가 PK_A에 대응하는 키로 m에 서명한 결과인지 본다", "페어링 등식으로 확인한다", "확정 기록과 실행 상태는 따로 살핀다"] },
         ]}
         terms={[
-          { symbol: "b_i", name: "참여 bit", description: "Position i가 aggregate signature에 참여했는지 나타내는 Boolean" },
-          { symbol: "PK_i", name: "Position public key", description: "Trusted sync committee의 i번째 BLS public key" },
-          { symbol: "PK_A", name: "집계 public key", description: "Set bit에 해당하는 G1 public-key points의 합" },
-          { symbol: "H", name: "Attested header", description: "Update가 consensus 지지 대상으로 제시한 light-client header" },
-          { symbol: "D_{sync}", name: "Sync domain", description: "Domain type·fork version·genesis validators root로 만든 역할/chain context" },
-          { symbol: "m", name: "Signing root", description: "Header object root와 domain을 SSZ SigningData로 결합한 32-byte root" },
-          { symbol: "H_2", name: "Hash to G2", description: "Signing root를 BLS signature group point로 매핑하는 ciphersuite 함수" },
-          { symbol: "e", name: "Pairing", description: "G1×G2의 scalar 관계를 target group에서 비교하는 bilinear map" },
-          { symbol: String.raw`\Sigma`, name: "Aggregate signature", description: "참여 positions의 G2 signatures를 합한 point" },
+          { symbol: "b_i", name: "참여 비트", description: "i번째 칸이 집계 서명에 참여했는지 나타낸다." },
+          { symbol: "PK_i", name: "칸별 공개 키", description: "신뢰하는 동기화 위원회의 i번째 BLS 공개 키다." },
+          { symbol: "PK_A", name: "집계 공개 키", description: "비트가 1인 자리의 G1 공개 키 점을 더한 값이다." },
+          { symbol: "H", name: "서명한 헤더", description: "위원회가 지지한 대상으로 갱신 자료에 들어 있는 헤더다." },
+          { symbol: "D_{sync}", name: "동기화 위원회 도메인", description: "도메인 유형과 포크 버전, 최초 검증인 집합의 루트가 역할과 체인을 구분한다." },
+          { symbol: "m", name: "서명 대상 루트", description: "SSZ SigningData에 헤더 객체 루트와 도메인을 넣어 구한 32바이트 값이다." },
+          { symbol: "H_2", name: "G2로 보내는 함수", description: "사용하는 BLS 규격에 따라 서명 대상 루트를 서명 그룹의 점으로 옮긴다." },
+          { symbol: "e", name: "페어링", description: "G1과 G2의 스칼라 관계를 대상 그룹에서 대조하는 쌍선형 사상이다." },
+          { symbol: String.raw`\Sigma`, name: "집계 서명", description: "참여한 칸의 G2 서명을 더한 점이다." },
         ]}
         assumptions={[
-          "Public keys와 signature는 canonical encoding·curve·subgroup·non-identity validation을 통과했습니다.",
-          "모든 참여 position은 byte-identical signing root에 서명했고 Ethereum key-registration/committee 전제를 사용합니다.",
-          "Fork version은 signature slot에 적용되는 spec 규칙으로 계산하며 local wall-clock fork를 임의로 대입하지 않습니다.",
+          "공개 키와 서명은 표준 인코딩, 곡선, 부분군 검사를 통과했고 항등원이 아니다.",
+          "참여한 모든 칸에서 바이트까지 같은 루트에 서명했다. 이더리움의 키 등록과 위원회 구성 규칙을 따른다.",
+          "포크 버전은 서명 슬롯에 적용하는 명세 규칙을 따른다. 로컬 시계로 고르지 않는다.",
         ]}
-        interpretation="Bit 17을 끄면 aggregate public key가 달라집니다. 다른 network의 genesis root를 넣으면 signing root가 달라져 pairing equality가 깨집니다. 이 등식은 signature tuple의 유효성만 확인하며 header의 finality나 execution validity 전체를 뜻하지 않습니다."
+        interpretation="17번 비트를 끄면 집계 공개 키가 달라진다. 다른 네트워크의 최초 루트를 넣으면 서명 대상 루트가 달라져 등식이 성립하지 않는다. 등식은 서명과 그 입력이 맞는지만 알려 준다. 확정 기록과 실행 상태는 따로 확인해야 한다."
       />
 
-      <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>검증 순서가 실패 비용을 결정합니다</h3>
-        <p>
-          Slot·period·branch를 먼저 검사하면 분명히 잘못된 입력을 BLS 검증 전에 거부할 수 있습니다. 이 순서는 malformed input이 비싼
-          pairing 단계까지 가는 비용을 줄입니다.
-        </p>
-        <p>
-          BLS 곡선·point·domain 정의는 <Link to="/cs/blockchain/prysm-bls#sign-verify">BLS 검증 글</Link>에서 이어집니다. 여기서는 그 정의가
-          <code>u-8193</code>의 committee와 header에 어떻게 연결되는지만 확인합니다.
-        </p>
+      <div className="prose [overflow-wrap:anywhere] prose-neutral max-w-none dark:prose-invert">
+        <h3>어느 검사를 먼저 하느냐에 따라 계산량이 달라진다</h3>
+        <p>슬롯과 기간, 증명 경로부터 살피면 이 단계에서 잘못된 자료를 걸러 낼 수 있다. 비용이 큰 BLS 페어링 계산은 앞선 검사를 통과한 자료에만 쓴다.</p>
+        <p>BLS에서 곡선과 점, 도메인이 뜻하는 바는 <Link to="/cs/blockchain/prysm-bls#sign-verify">BLS 검증 글</Link>에서 살펴볼 수 있다. 여기서는 <code>u-8193</code>을 맡은 위원회와 서명 대상 헤더를 구분하면 된다.</p>
       </div>
       <div className="not-prose mt-5">
-        <CodeViewButton label="실제 verify_generic_update 순서 보기" onClick={() => onCodeRef("hl-verify-update", codeRefs["hl-verify-update"])} />
+        <CodeViewButton label="verify_generic_update 코드 보기" onClick={() => onCodeRef("hl-verify-update", codeRefs["hl-verify-update"])} />
       </div>
     </section>
   );

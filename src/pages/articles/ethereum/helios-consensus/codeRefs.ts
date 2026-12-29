@@ -9,11 +9,11 @@ export const codeRefs: Record<string, CodeRef> = {
     code: consensusCoreRs,
     lang: "rust",
     highlight: [118, 237],
-    desc: "verify_generic_update — 시간·period·relevance·Merkle branch를 검사하고 마지막에 committee와 BLS signature를 확인합니다.",
+    desc: "verify_generic_update가 시간과 기간, 갱신할 내용과 머클 경로를 검사한다. 마지막에 위원회와 BLS 서명을 확인한다.",
     annotations: [
-      { lines: [125, 157], color: "sky", note: "참여가 0인지, header와 시간 순서가 맞는지, signature period가 Store에 연결되는지 확인합니다." },
-      { lines: [172, 210], color: "amber", note: "Finality header와 next committee가 attested state에 포함됐는지 각각 검증합니다." },
-      { lines: [212, 234], color: "emerald", note: "Signature period로 current·next committee를 고른 뒤 set-bit 공개키와 domain-bound signature를 확인합니다." },
+      { lines: [125, 157], color: "sky", note: "참여자가 0명인지, 헤더와 시간 순서가 맞는지, 서명 기간이 저장된 상태와 이어지는지 살핀다." },
+      { lines: [172, 210], color: "amber", note: "확정 헤더와 다음 위원회가 서명 대상 헤더의 상태에 포함됐는지 따로 확인한다." },
+      { lines: [212, 234], color: "emerald", note: "서명 기간에 해당하는 현재 또는 다음 위원회에서 참여한 칸의 공개 키를 고른다. 해당 도메인에서 서명을 확인한다." },
     ],
   },
   "hl-apply-update": {
@@ -21,11 +21,11 @@ export const codeRefs: Record<string, CodeRef> = {
     code: consensusCoreRs,
     lang: "rust",
     highlight: [7, 114],
-    desc: "apply_generic_update — 검증된 update를 best 후보·optimistic header·finalized header·committee 상태에 반영합니다.",
+    desc: "apply_generic_update가 검증한 자료를 최선의 후보, 잠정 헤더와 확정 헤더, 위원회에 조건별로 반영한다.",
     annotations: [
-      { lines: [11, 28], color: "sky", note: "참여 최댓값과 optimistic header는 full finality 적용과 별도로 바뀔 수 있습니다." },
-      { lines: [45, 63], color: "amber", note: "2/3 참여와 더 새로운 finality 또는 finalized next committee가 모두 있어야 full update를 적용합니다." },
-      { lines: [78, 100], color: "emerald", note: "Period가 넘어가면 next를 current로 옮기고, 더 새로운 finalized header를 Store에 기록합니다." },
+      { lines: [11, 28], color: "sky", note: "참여 최댓값과 잠정 헤더는 확정 상태와 따로 바뀔 수 있다." },
+      { lines: [45, 63], color: "amber", note: "2/3 이상이 참여해야 한다. 여기에 더 최근의 확정 기록이나 확정된 다음 위원회라는 조건이 필요하다." },
+      { lines: [78, 100], color: "emerald", note: "기간이 넘어가면 다음 위원회를 현재 자리로 옮긴다. 더 최근에 확정된 헤더도 기록한다." },
     ],
   },
   "hl-sync-loop": {
@@ -33,11 +33,11 @@ export const codeRefs: Record<string, CodeRef> = {
     code: consensusRs,
     lang: "rust",
     highlight: [4, 56],
-    desc: "sync·advance — bootstrap 뒤 update를 검증·적용하고, 이후 finality와 비어 있는 next committee를 보충합니다.",
+    desc: "sync가 초기 상태를 구성하고 갱신 목록을 검증해 적용한다. 그 뒤 advance가 확정 기록과 비어 있는 다음 위원회를 보충한다.",
     annotations: [
-      { lines: [4, 18], color: "sky", note: "초기 sync는 Store를 초기화한 뒤 bootstrap, update 목록, finality update 순서로 진행합니다." },
-      { lines: [20, 29], color: "emerald", note: "동기화가 끝나면 checkpoint 값을 channel 소비자에게 알립니다." },
-      { lines: [34, 53], color: "amber", note: "advance는 finality를 먼저 반영하고 next committee가 없을 때만 update 하나를 더 요청합니다." },
+      { lines: [4, 18], color: "sky", note: "처음에는 저장 상태를 초기화하고 체크포인트, 갱신 목록, 확정 기록 순으로 진행한다." },
+      { lines: [20, 29], color: "emerald", note: "동기화 중에 새 체크포인트를 얻지 못했다면 입력한 체크포인트를 채널로 알린다." },
+      { lines: [34, 53], color: "amber", note: "advance는 확정 기록을 먼저 반영하고 다음 위원회가 없을 때만 갱신 자료 한 건을 더 요청한다." },
     ],
   },
 };

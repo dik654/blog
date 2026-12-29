@@ -863,4 +863,78 @@ export const BLOCKCHAIN_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>>
       { target: "failure-boundaries" },
     ],
   },
+  "helios": {
+    scenes: [
+      { target: "overview" },
+      { target: "trust-preparation" },
+      { target: "request-path" },
+      { target: "evidence-boundary" },
+      { target: "boundary" },
+      { target: "self-check" },
+    ],
+  },
+  "helios-bootstrap": {
+    scenes: [
+      { target: "overview" },
+      { target: "checkpoint-sources" },
+      { target: "weak-subjectivity" },
+      { target: "fetch-checkpoint" },
+      { target: "bootstrap-response" },
+      { target: "committee-branch" },
+      { target: "store-init" },
+      { target: "first-update" },
+      { target: "error-cases" },
+    ],
+  },
+  "helios-types": {
+    scenes: [
+      { target: "overview" },
+      { target: "json-decode" },
+      { target: "fork-shape" },
+      { target: "proof-context" },
+      { target: "validation-boundary" },
+      { target: "self-check" },
+    ],
+  },
+  "helios-consensus": {
+    scenes: [
+      { target: "overview" },
+      { target: "verify-trace" },
+      { target: "committee-lifecycle" },
+      { target: "sync-loop" },
+      { target: "self-check" },
+    ],
+  },
+  "helios-update": {
+    scenes: [
+      { target: "overview" },
+      { target: "store-transition" },
+      { target: "candidate-order" },
+    ],
+  },
+  "helios-state": {
+    scenes: [
+      { target: "overview" },
+      { target: "proof-trace" },
+      { target: "mpt-traversal" },
+      { target: "proof-db" },
+    ],
+  },
+  "helios-execution": {
+    scenes: [
+      { target: "overview" },
+      { target: "execution-trace" },
+      { target: "rpc-methods" },
+    ],
+  },
+  "helios-config": {
+    scenes: [
+      { target: "overview" },
+      { target: "network-config" },
+      { target: "client-init" },
+      { target: "persistence" },
+      { target: "decision" },
+      { target: "self-check" },
+    ],
+  },
 };

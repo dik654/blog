@@ -13,18 +13,18 @@ export default function HeliosConsensusArticle() {
 
   return (
     <>
-      <HeliosLocator current="helios-consensus" />
       <Overview onCodeRef={sidebar.open} />
+      <HeliosLocator current="helios-consensus" />
       <VerifyTrace
-        title="Update 검증 순서"
+        title="512칸 중 342칸이 참여해도 남은 검사가 있다"
         onCodeRef={sidebar.open}
       />
       <CommitteeLifecycle
-        title="Committee period와 핸드오프"
+        title="슬롯 8,193의 서명은 어느 위원회가 맡을까?"
         onCodeRef={sidebar.open}
       />
       <SyncLoop
-        title="Sync loop와 Store 경계"
+        title="초기 동기화와 그 뒤의 갱신은 순서가 다르다"
         onCodeRef={sidebar.open}
       />
       <SelfCheck />

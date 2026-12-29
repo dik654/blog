@@ -10,8 +10,8 @@ export default function HeliosExecution() {
 
   return (
     <>
-      <HeliosLocator current="helios-execution" />
       <Overview />
+      <HeliosLocator current="helios-execution" />
       <ExecutionTrace onCodeRef={sidebar.open} />
       <RpcMethods onCodeRef={sidebar.open} />
       <HeliosMapReturn current="helios-execution" />

@@ -744,56 +744,56 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "blockchain/helios": {
     action: "split",
     status: "implemented",
-    reviewedAt: "2026-10-29",
+    reviewedAt: "2026-12-29",
     rationale:
-      "q-7 한 요청이 신뢰 경로와 RPC 경로를 지나가는 전체 지도는 이 글에 남기고, Checkpoint에서 Store를 만드는 과정과 이후 consensus·update·state·execution·types·config의 내부 메커니즘은 각각 독립된 질문을 닫는 하위 글로 분리했습니다.",
+      "한 주소의 잔액을 불러오는 한 번의 요청에서 합의로 확인한 블록과 외부에서 받은 잔액 자료가 어떻게 만나는지 보여 준다. 기준점과 자료 형식, 갱신과 조회, 실행과 설정은 일곱 글에서 차례로 살펴본다.",
     sharedGate:
-      "전체 글은 Checkpoint C, 검증된 Header H, 요청 R, Proof P가 어느 경계에서 이어지는지만 추적합니다. 각 하위 글의 구현 세부를 대신 설명하지 않으며, 대상 환경의 배포·성능·복구 결정도 포함하지 않습니다.",
+      "같은 요청과 블록을 두고 신뢰한 기준점에서 확인한 정보와 응답에 들어 있는 자료를 구별한다. 어떤 기록으로 잔액을 확인하는지 설명하고 자세한 구현은 목차 순서대로 연결한다.",
     targetRoutes: [
       "blockchain/helios-bootstrap",
+      "blockchain/helios-types",
       "blockchain/helios-consensus",
       "blockchain/helios-update",
       "blockchain/helios-state",
       "blockchain/helios-execution",
-      "blockchain/helios-types",
       "blockchain/helios-config",
     ],
   },
   "blockchain/helios-bootstrap": {
     action: "keep",
     status: "implemented",
-    reviewedAt: "2026-10-29",
+    reviewedAt: "2026-12-29",
     rationale:
-      "Checkpoint C를 받아 Header H와 current committee K의 Merkle 경로를 검증하고 첫 메모리 Store S1을 공개하는 하나의 부트스트랩 질문입니다. 첫 update는 다음 글로 이어지는 경계만 표시하며 운영 승인 절차를 섞지 않습니다.",
+      "신뢰하는 기준점을 한 번 입력해 첫 상태를 준비하는 과정이다. 받아 온 블록 헤더와 위원회 자료를 어느 순서로 확인한 뒤 처음으로 저장할 수 있는지 따라간다.",
     sharedGate:
-      "a16z/helios 43a8c9f3의 bootstrap·verify_bootstrap·apply_bootstrap 경로를 근거로 Header tree hash와 committee proof를 검증합니다. 확인한 범위는 메모리의 LightClientStore 교체까지이며 디스크 영속성·재시작 원자성·배포 rollback은 주장하지 않습니다.",
+      "같은 기준점과 헤더를 유지하고 위원회 자료의 출처와 확인 결과를 기록한다. 조건을 통과하기 전에 첫 상태가 사용되는 일이 없는지 살핀다.",
   },
   "blockchain/helios-execution": {
     action: "keep",
     status: "implemented",
-    reviewedAt: "2026-10-29",
+    reviewedAt: "2026-12-29",
     rationale:
-      "검증된 block H의 state에서 slot 5를 읽는 eth_call 한 건으로 block pinning, ProofDB miss·proof 보충, 같은 입력 replay와 output 반환을 닫습니다. Balance·storage·code·receipt·log·broadcast는 이 흐름에서 갈라지는 method별 근거만 비교하고 운영 도입 판단은 섞지 않습니다.",
+      "한 번의 조회 실행에서 로컬에 없는 저장 위치의 값을 보충하고 다시 실행하는 과정을 추적한다. 실행 전후로 같은 블록에서 읽었는지 확인해야 결과를 비교할 수 있다.",
     sharedGate:
-      "a16z/helios 0.11.1 commit 204c998a의 EthereumEvm·ProofDB·Node·RpcExecutionProvider를 고정합니다. Access list는 prefetch hint이고 state 신뢰는 block-pinned proof가 만듭니다. Call 결과를 inclusion으로, receipt inclusion을 finality로, broadcast hash를 propagation 보장으로 확대하지 않습니다.",
+      "한 블록과 실행 입력을 고정하고 저장 위치 5를 읽는 요청에서 어떤 자료가 비었고 어떤 근거로 보충했는지 확인한다. 다시 실행한 결과가 같은 요청에 해당하는지 대조한다.",
   },
   "blockchain/helios-types": {
     action: "keep",
     status: "implemented",
-    reviewedAt: "2026-10-29",
+    reviewedAt: "2026-12-29",
     rationale:
-      "Beacon API JSON 한 건 U1422를 transport decode, Base·Electra type 선택, SSZ/Merkle proof, period·domain·BLS 검증, GenericUpdate 후보 반환까지 추적하는 하나의 개념 질문입니다. Store field 변경과 환경별 성능·운영 판단은 다른 글이 소유하므로 이 글에 섞지 않습니다.",
+      "갱신 자료 한 건을 읽을 때 먼저 그 시점에 맞는 형식을 골라야 한다. 자료의 각 부분을 어느 자리에 놓고 다음 단계에서 어떤 값으로 읽는지 이어서 살핀다.",
     sharedGate:
-      "a16z/helios 0.11.1 commit 204c998a와 Ethereum consensus-specs v1.6.1 mainnet preset을 고정합니다. HTTP JSON decode 성공을 SSZ proof나 BLS 성공으로 확대하지 않고, verify 결과와 LightClientStore mutation을 분리합니다.",
+      "같은 갱신 자료의 수신 형식과 적용 중인 규격을 확인하고 각 필드의 위치를 대조한다. 형식을 읽는 일과 실제로 상태를 바꿔도 되는지 판단하는 일을 구분한다.",
   },
   "blockchain/helios-config": {
     action: "keep",
     status: "implemented",
-    reviewedAt: "2026-10-29",
+    reviewedAt: "2026-12-29",
     rationale:
-      "run-17 하나에서 Config 병합, checkpoint 선택, JSON-RPC와 sync의 겹친 시작, Service readiness, FileDB·fallback 실패, rollback과 proposed ADR까지 추적하는 하나의 운영 판단 경로입니다. Proof·Store 메커니즘은 직속 개념 글 anchor로 보내고 이 글에서는 다시 설명하지 않습니다.",
+      "한 번 실행하는 동안 함께 쓰는 네트워크와 설정을 추적한다. 명령행과 파일에서 읽은 값, 동기화를 시작할 때와 조회 요청을 받을 수 있는 때를 연결한다.",
     sharedGate:
-      "a16z/helios 0.12.0 commit 2af9b418을 구현 기준선으로 고정합니다. 현재 구현 [O], 배포 정책 [A], 대상 환경 측정 [M]을 분리하고 socket listening을 readiness로, external fallback plurality를 protocol trust로 확대하지 않습니다.",
+      "같은 실행 기록에서 설정 우선순위와 기준점 출처를 확인한다. 조회를 열어도 되는 시점과 동기화 진행, 재시작 뒤 복구에 쓰는 값을 대조한다.",
   },
   "blockchain/kohaku-provider": {
     action: "split",
@@ -6306,11 +6306,11 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "blockchain/da-validation": "fced2f10cd276df1",
   "blockchain/railgun": "52abdced0cd4eac9",
   "blockchain/railgun-validation": "b83953347b193337",
-  "blockchain/helios": "7ecb70c0296ab6aa",
-  "blockchain/helios-bootstrap": "b52ce8e1c859c318",
-  "blockchain/helios-execution": "9eb8fa2554719b9f",
-  "blockchain/helios-types": "e5420dfb903a3453",
-  "blockchain/helios-config": "2b2439f7561a685e",
+  "blockchain/helios": "f2d218bd078db789",
+  "blockchain/helios-bootstrap": "e35d12d2fdc49502",
+  "blockchain/helios-execution": "e7a08a3b04ec798c",
+  "blockchain/helios-types": "ac327ec893149bbb",
+  "blockchain/helios-config": "a3a0f1b145420093",
   "blockchain/kohaku-provider": "c618f95fbc9f807c",
   "blockchain/kohaku-provider-validation": "804e54d011802203",
   "blockchain/webcat-frontend-integrity": "335b1e7effeb03c3",

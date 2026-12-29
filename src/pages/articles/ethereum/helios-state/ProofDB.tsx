@@ -13,70 +13,43 @@ export default function ProofDB({ title, onCodeRef }: Props) {
   return (
     <section id="proof-db" className="mb-16 scroll-mt-20">
       <h2 className="mb-5 text-2xl font-bold">{title}</h2>
-
       <CacheIdentityViz />
-
       <div
         id="proof-caching"
-        className="prose prose-neutral max-w-none scroll-mt-24 dark:prose-invert"
+        className="prose [overflow-wrap:anywhere] prose-neutral max-w-none scroll-mt-24 dark:prose-invert"
       >
-        <h3>Cache key는 값이 유효한 범위를 그대로 담습니다</h3>
-        <p>
-          현재 고정한 Helios source의 account cache key는
-          <code>(address, block_hash)</code>입니다. Account는 block마다 바뀔 수
-          있기 때문입니다. Storage proof는 먼저 <code>storage_hash</code>로
-          나누고 그 안에서 <code>slot</code>을 찾습니다. Code는
-          <code>code_hash</code> 하나로 찾습니다. 뒤의 두 값은 hash가 곧 내용을
-          식별하므로 block이 달라도 같은 root·hash이면 재사용할 수 있습니다.
-        </p>
-        <p>
-          Cache insert는 proof 검증 뒤에 호출되어야 합니다. Optimistic head가
-          H1에서 H2로 바뀌면 H1 account를 H2 조회에 사용할 수 없습니다. 다만 H2
-          account proof가 같은 storage root <code>S</code>나 code hash
-          <code>C</code>를 다시 확인했다면, 이미 저장한 content-addressed 항목을
-          조합할 수 있습니다. Address만 key로 쓰는 “latest account cache”는 이
-          경계를 보존하지 못합니다.
-        </p>
+        <h3>캐시 키가 달라지는 이유</h3>
+        <p>헬리오스의 계정 캐시 키는 <code className="whitespace-normal [overflow-wrap:anywhere]">(address, block_hash)</code>다. 같은 주소라도 블록마다 계정이 달라질 수 있다. 저장소 증명은 <code>storage_hash</code>별로 나눈 뒤 그 안에서 <code>slot</code>을 찾는다. 코드는 <code>code_hash</code>만 알면 찾을 수 있다. 저장소와 코드는 블록이 달라도 내용이 같은지 루트와 해시로 각각 확인하면 다시 쓸 수 있다.</p>
+        <p>검증을 마친 뒤에만 캐시에 넣는다. 잠정 헤더가 H1에서 H2로 바뀌면 H1의 계정으로 H2의 조회에 답할 수 없다. 다만 H2의 계정 증명으로 같은 저장소 루트 <code>S</code>나 코드 해시 <code>C</code>를 다시 확인했다면 해당 항목은 다시 쓴다. 주소만 키로 쓰는 최신 계정 캐시에는 블록을 구분할 정보가 없다.</p>
       </div>
 
       <div className="not-prose mt-5">
         <CodeViewButton
-          label="실제 account·storage·code cache key 보기"
+          label="계정과 저장소, 코드의 캐시 키 보기"
           onClick={() => onCodeRef("hl-state-cache", codeRefs["hl-state-cache"])}
         />
       </div>
 
       <div
         id="error-cases"
-        className="prose prose-neutral mt-10 max-w-none scroll-mt-24 dark:prose-invert"
+        className="prose [overflow-wrap:anywhere] prose-neutral mt-10 max-w-none scroll-mt-24 dark:prose-invert"
       >
-        <h3>반환·정상 부재·검증 실패를 서로 바꾸지 않습니다</h3>
-        <p>
-          Empty value와 온전한 exclusion proof가 함께 오면 account·slot 부재를
-          정상 결과로 다룰 수 있습니다. 하지만 wrong state root, 잘린 node
-          배열, 잘못된 storage root, code hash mismatch는 검증 실패입니다. 이
-          경우 원격 값은 typed Account로 반환되지 않고 cache에도 들어가지
-          않아야 합니다.
-        </p>
-        <p>
-          Proof가 성공해도 주장 범위는 <code>H</code>의 상태에 한정됩니다. H가
-          현재 head인지, finalized인지, reorg로 교체됐는지는 consensus 쪽에서
-          판단합니다. State proof가 provider의 가용성이나 최신성을 보증하는
-          것도 아닙니다.
-        </p>
+        <h3>값이 없는 경우와 증명에 실패한 경우를 구분한다</h3>
+        <p>빈 값과 온전한 부재 증명이 함께 오면 계정이나 슬롯이 없다고 판단할 수 있다. 상태 루트가 맞지 않거나 노드 배열이 잘렸거나 저장소 루트나 코드 해시가 다르면 검증은 실패다. 서버가 보낸 값을 Account로 반환하거나 캐시에 넣어서는 안 된다.</p>
+        <p>검증에 성공해도 확인한 것은 <code>H</code>에 속한 상태뿐이다. H가 최신 블록인지, 확정됐는지, 체인 재구성으로 바뀌었는지는 합의 과정에서 판단한다. 증명으로는 제공자가 계속 응답할지나 최신 자료를 주는지도 알 수 없다.</p>
       </div>
 
       <div
         id="self-check"
-        className="prose prose-neutral mt-10 max-w-none scroll-mt-24 dark:prose-invert"
+        className="prose [overflow-wrap:anywhere] prose-neutral mt-10 max-w-none scroll-mt-24 dark:prose-invert"
       >
-        <h3>이 글에서 확인할 수 있어야 하는 것</h3>
+        <h3>블록 H의 값만 확인했다는 뜻</h3>
         <ol>
-          <li>Block H와 state root R이 서로 다른 identity인 이유를 설명할 수 있습니다.</li>
-          <li>Account proof가 확인한 storage root만 다음 proof의 root로 쓰는 이유를 설명할 수 있습니다.</li>
-          <li>Empty account·slot proof와 잘린 proof를 구분할 수 있습니다.</li>
-          <li>Account·storage·code cache key가 서로 다른 이유를 설명할 수 있습니다.</li>
-          <li>Proof 성공을 현재 head나 finality 보장으로 확대하지 않습니다.</li>
+          <li>블록 해시 H와 상태 루트 R은 각각 무엇을 가리킬까?</li>
+          <li>계정 증명에서 확인한 저장소 루트만 다음 검증에 쓰는 이유는 무엇일까?</li>
+          <li>빈 계정이나 슬롯의 증명과 중간에서 끊긴 증명은 어떻게 구분할까?</li>
+          <li>계정과 저장소, 코드의 캐시 키가 각각 다른 이유는 무엇일까?</li>
+          <li>검증한 블록이 최신 블록인지, 확정 블록인지는 어디에서 판단할까?</li>
         </ol>
       </div>
 
@@ -85,14 +58,7 @@ export default function ProofDB({ title, onCodeRef }: Props) {
           source="EIP-1186 — eth_getProof"
           href="https://eips.ethereum.org/EIPS/eip-1186"
           citeKey={1}
-        >
-          문제: 원격 account·storage 값을 state root에 대조할 proof RPC가
-          필요합니다. 기여: Account field, accountProof와 slot별 storageProof
-          envelope을 정의합니다. 전제: 호출자가 신뢰하는 block·state root를
-          별도로 확보합니다. 근거 범위: Proof 응답 형식과 부재 증명의 목적입니다.
-          주장하지 않는 것: Provider 호환성, 현재 head와 finality를 보장하지
-          않습니다.
-        </CitationBlock>
+        >원격 계정과 저장값을 상태 루트에 대조할 수 있도록 EIP-1186은 계정 항목과 accountProof, 슬롯별 storageProof의 형식을 제시한다. 호출자가 신뢰할 블록과 상태 루트를 별도로 확보해야 한다. 증명 응답 형식과 부재를 확인하는 취지는 살펴볼 수 있지만 제공자 호환성과 최신 블록, 확정 여부는 보장하지 않는다.</CitationBlock>
       </div>
 
       <div id="paper-yellowpaper-state-trie" className="scroll-mt-24">
@@ -100,13 +66,7 @@ export default function ProofDB({ title, onCodeRef }: Props) {
           source="Ethereum Yellow Paper — pinned state-trie snapshot"
           href="https://github.com/ethereum/yellowpaper/blob/efc5f9a1f356cba376c978eedb63cb0363c2aa85/Paper.tex"
           citeKey={2}
-        >
-          문제: World state를 하나의 root로 commitment해야 합니다. 기여: Secure
-          trie와 nonce·balance·storage root·code hash로 이루어진 account 구조를
-          설명합니다. 전제: Canonical Keccak·RLP·trie encoding입니다. 근거 범위:
-          State·account·storage commitment의 연결입니다. 주장하지 않는 것:
-          Helios의 RPC 호출·cache 구현을 규정하지 않습니다.
-        </CitationBlock>
+        >이더리움 옐로페이퍼는 전체 상태를 루트 하나로 나타내는 트라이와 논스, 잔액, 저장소 루트, 코드 해시로 이루어진 계정 구조를 설명한다. 명세의 Keccak과 RLP, 트라이 인코딩 규칙에 따라 상태와 계정, 저장소가 어떻게 이어지는지 살펴본다. 헬리오스의 RPC 호출이나 캐시 구현을 정하지는 않는다.</CitationBlock>
       </div>
 
       <div id="paper-helios-proof-source" className="scroll-mt-24">
@@ -115,14 +75,7 @@ export default function ProofDB({ title, onCodeRef }: Props) {
           href="https://github.com/a16z/helios/tree/43a8c9f3cdda41a6f383c4db41d9a83f102638b1/core/src/execution"
           citeKey={3}
           type="code"
-        >
-          문제: Untrusted EIP-1186 응답을 검증된 typed Account로 바꾸고 안전하게
-          재사용해야 합니다. 기여: Block-hash-pinned getProof, account·storage·code
-          검증과 검증 후 cache identity를 보여 줍니다. 전제: Commit 43a8c9f3,
-          해당 Alloy dependency와 network spec을 고정합니다. 근거 범위: 선택한
-          snapshot의 구현입니다. 주장하지 않는 것: 대상 환경 성능, provider
-          availability와 최신 head를 보장하지 않습니다.
-        </CitationBlock>
+        >커밋 43a8c9f3의 헬리오스가 외부 EIP-1186 응답을 검증해 Account로 돌려주는 과정이다. 같은 Alloy 의존성과 네트워크 명세에서 블록 해시를 지정한 getProof, 계정과 저장소와 코드 검증, 검증 후 캐시 키를 확인한다. 이 구현만으로 개별 환경의 성능이나 제공자의 가용성, 최신 상태까지 보장할 수는 없다.</CitationBlock>
       </div>
     </section>
   );

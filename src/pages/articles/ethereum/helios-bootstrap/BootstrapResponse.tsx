@@ -1,22 +1,14 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { SECTION_5 } from "./viz/sectionHeads.shorts";
 export default function BootstrapResponse({ title }: { title: string }) {
   return (
     <section id="bootstrap-response" className="mb-16 scroll-mt-20">
       <h2 className="mb-5 text-2xl font-bold">{title}</h2>
-      <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <p>
-          응답의 세 부분은 각각 다른 질문에 답합니다. <code>header</code>는 checkpoint root와 state root를 제공하고,
-          <code>current_sync_committee</code>는 이후 update의 public-key 집합이며, <code>current_sync_committee_branch</code>는 그 위원회가
-          header의 state에 실제로 포함됐다는 경로입니다. 하나라도 빠지면 다음 서명을 검증할 신뢰 사슬이 이어지지 않습니다.
-        </p>
-        <p>
-          Checkpoint cache에 root 32 bytes만 넣는 구현은 있을 수 있습니다. 그러나 bootstrap response와 runtime
-          store는 다른 정보도 유지해야 합니다.
-        </p>
-        <p>
-          Header와 committee public keys, aggregate public key, branch, 진행 상태가 그 정보입니다. 실제 byte 수는 fork
-          schema와 고정한 구현 snapshot에서 측정해야 합니다. Checkpoint 파일 크기를 client의 전체 memory footprint로 볼 수는
-          없습니다.
-        </p>
+      <ShortExplainer spec={SECTION_5} />
+      <div className="prose [overflow-wrap:anywhere] prose-neutral max-w-none dark:prose-invert">
+        <p>응답의 <code>header</code>로 체크포인트 루트를 계산하고 상태 루트를 읽는다. <code className="whitespace-normal [overflow-wrap:anywhere]">current_sync_committee</code>는 다음 갱신을 검증할 공개 키 집합이다. <code className="whitespace-normal [overflow-wrap:anywhere]">current_sync_committee_branch</code>는 그 위원회가 헤더의 상태에 속하는지 확인할 경로다. 한 항목이라도 없으면 다음 서명을 검증할 기준을 만들 수 없다.</p>
+        <p>체크포인트 캐시에는 루트 32바이트만 저장하는 구현도 있다. 그렇다면 실행 중인 클라이언트도 이만큼만 저장하면 될까?</p>
+        <p>초기 응답과 저장소는 역할에 따라 헤더, 위원회 공개 키들과 집계 공개 키, 경로와 진행 상태를 더 다룬다. 실제 바이트 수는 포크 형식과 구현 버전을 고정하고 측정해야 한다. 체크포인트 파일 크기만으로 전체 메모리 사용량을 계산할 수 없다.</p>
       </div>
     </section>
   );

@@ -11,14 +11,14 @@ export default function HeliosUpdateArticle() {
 
   return (
     <>
-      <HeliosLocator current="helios-update" />
       <Overview onCodeRef={sidebar.open} />
+      <HeliosLocator current="helios-update" />
       <UpdateTrace
-        title="Store field가 바뀌는 순서"
+        title="잠정 헤더와 확정 헤더는 서로 다른 조건에서 바뀐다"
         onCodeRef={sidebar.open}
       />
       <ForkChoice
-        title="후보 선택과 정체 시 예외"
+        title="후보를 비교하는 순서와 확정 기록이 오래 멈춘 경우"
         onCodeRef={sidebar.open}
       />
       <HeliosMapReturn current="helios-update" />

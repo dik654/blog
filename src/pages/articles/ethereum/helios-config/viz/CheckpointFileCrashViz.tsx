@@ -1,38 +1,38 @@
 import HeliosSceneShell from "./HeliosSceneShell";
 
 /**
- * 본문 대응: #persistence "Checkpoint 선택 순서" — explicit → FileDB(정확히 32 bytes) → network default,
+ * 본문 대응: #persistence "Checkpoint 선택 순서" — explicit → FileDB(정확히 32 bytes) → 네트워크 기본값,
  * 그리고 truncate 후 바로 쓰는 save가 12 bytes에서 끊겼을 때 다음 시작이 고르는 값.
  * 32칸 = checkpoint 파일의 byte 하나씩.
  */
 const SCENES = [
   {
     label: "시작할 때 고르는 순서",
-    summary: "explicit → file → default",
+    summary: "직접 지정 → 파일 → 기본값",
     bytes: 32,
     path: 1,
-    note: "config.checkpoint가 없으면(가정) FileDB를 읽습니다. 파일이 정확히 32 bytes이면 그 값을 쓰고, 아니면 network default checkpoint를 반환합니다. config.checkpoint가 있으면 파일까지 내려가지 않습니다.",
+    note: "여기서는 config.checkpoint를 지정하지 않았다고 가정한다. FileDB가 정확히 32바이트를 읽으면 그 값을 쓰고 아니면 네트워크 기본값을 고른다. 직접 지정했다면 파일까지 읽을 필요가 없다.",
   },
   {
-    label: "save ① truncate",
-    summary: "32 → 0 bytes",
+    label: "저장 ① 파일을 비운다",
+    summary: "32 → 0바이트",
     bytes: 0,
     path: -1,
-    note: "새 checkpoint를 저장할 때 FileDB는 같은 파일을 truncate(길이를 0으로 자름)로 엽니다. 이 순간 이전 32 bytes는 이미 사라졌고 새 값은 아직 없습니다.",
+    note: "새 체크포인트를 저장하려고 같은 파일을 열면서 길이를 0으로 줄인다. 이 순간 이전 32바이트는 이미 사라졌지만 새 값은 아직 없다.",
   },
   {
-    label: "save ② 쓰는 도중 crash",
-    summary: "12 / 32 bytes만 남음",
+    label: "저장 ② 쓰다가 중단된다",
+    summary: "32바이트 중 12바이트만 남는다",
     bytes: 12,
     path: -1,
-    note: "곧바로 32 bytes를 쓰는데, 이 도중 crash가 나면 12 bytes만 남을 수 있습니다. Temp file, file fsync, atomic rename, directory fsync가 없으므로 이전 값으로 되돌릴 사본도 없습니다.",
+    note: "32바이트를 쓰는 도중에 중단되면 12바이트만 남을 수 있다. 임시 파일이나 파일 동기화, 원자적 이름 변경, 디렉터리 동기화를 쓰지 않으므로 이 절차가 이전 값의 사본을 보장하지 않는다.",
   },
   {
     label: "다음 시작",
-    summary: "12 ≠ 32 → network default",
+    summary: "12 ≠ 32 → 네트워크 기본값",
     bytes: 12,
     path: 2,
-    note: "다음 시작에서 config.checkpoint가 없으면(가정) FileDB를 읽고, 길이가 32가 아니므로 오류 없이 network default checkpoint를 돌려줍니다. 조용히 default로 돌아갈 수 있다는 뜻이며, 이 동작을 crash-safe persistence로 부르면 안 됩니다.",
+    note: "다음에도 config.checkpoint를 지정하지 않았다고 보자. FileDB에서 읽은 길이가 32가 아니므로 별도 오류 없이 네트워크 기본값을 돌려준다. 이전 값을 복구했다는 뜻은 아니다.",
   },
 ] as const;
 
@@ -40,8 +40,8 @@ const SCENE_LIST: readonly (typeof SCENES)[number][] = SCENES;
 
 const LADDER = [
   { q: "config.checkpoint 있음?", yes: "그 값 사용" },
-  { q: "FileDB가 정확히 32 bytes?", yes: "파일 값 사용" },
-  { q: "그 밖의 경우", yes: "network default" },
+  { q: "FileDB에서 정확히 32바이트를 읽었나?", yes: "파일 값 사용" },
+  { q: "그 밖의 경우", yes: "네트워크 기본값" },
 ] as const;
 
 function ByteBar({ filled }: { filled: number }) {
@@ -65,10 +65,10 @@ export default function CheckpointFileCrashViz() {
   return (
     <HeliosSceneShell
       eyebrow="FileDB · 32-byte checkpoint"
-      title="저장이 12 bytes에서 끊기면 다음 시작은 조용히 default를 고를 수 있습니다"
-      description="위 칸 하나가 checkpoint 파일의 1 byte입니다. 아래 사다리는 시작할 때 checkpoint를 고르는 순서이며, 강조된 줄이 그 장면에서 선택되는 값입니다."
-      note="12 bytes는 본문이 든 crash 예시입니다. 각 장면은 config.checkpoint를 지정하지 않은 실행을 가정합니다."
-      ariaLabel="checkpoint 선택 순서와 저장 중 crash 뒤의 선택을 보여 주는 네 장면"
+      title="12바이트만 쓰고 중단되면 다음 시작에서 기본값을 고를 수 있다"
+      description="위 한 칸은 체크포인트 파일의 1바이트다. 아래에는 체크포인트를 선택하는 순서를 적었다. 강조한 줄이 선택한 값이다."
+      note="12바이트는 중단 사례에 가정한 값이다. 각 장면에서 config.checkpoint를 지정하지 않았다."
+      ariaLabel="체크포인트를 선택하는 순서와 쓰다가 중단된 뒤의 선택을 보여 주는 네 장면"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENE_LIST[active] ?? SCENE_LIST[0];
@@ -92,17 +92,17 @@ export default function CheckpointFileCrashViz() {
                           : "border-border/60 text-muted-foreground"
                     }`}
                   >
-                    <span className="break-keep">
+                    <span className="break-keep [overflow-wrap:anywhere]">
                       {String(i + 1)}. {step.q}
                       {passed ? (i === 0 ? " → 없음(가정)" : active === 3 ? " → 12 bytes, 아님" : " → 아님") : ""}
                     </span>
-                    <span className={`break-keep font-mono text-[11px] sm:text-xs ${chosen ? "font-bold" : ""}`}>{chosen ? `선택: ${step.yes}` : step.yes}</span>
+                    <span className={`break-keep [overflow-wrap:anywhere] font-mono text-[11px] sm:text-xs ${chosen ? "font-bold" : ""}`}>{chosen ? `선택: ${step.yes}` : step.yes}</span>
                   </li>
                 );
               })}
             </ol>
             <p className="min-h-[1.25rem] font-mono text-[11px] text-muted-foreground sm:text-xs">
-              {scene.path < 0 ? "save 진행 중 · 아직 선택 단계가 아닙니다" : "시작 시 checkpoint 선택"}
+              {scene.path < 0 ? "저장 중 · 선택 전" : "시작할 때 체크포인트 선택"}
             </p>
           </div>
         );

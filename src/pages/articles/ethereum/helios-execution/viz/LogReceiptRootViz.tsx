@@ -16,34 +16,34 @@ const rx = (index: number) => 24 + index * 80;
 
 const SCENES = [
   {
-    label: "Bloom은 거르기만 합니다",
-    summary: "없음은 확실 · 있음은 아마도",
-    note: "Logs Bloom은 header에 들어 있는 작은 비트 요약입니다. 찾는 address나 topic이 이 block에 없을 가능성을 빠르게 거를 수 있지만, false positive가 가능해서 '있을 수도 있음'이라는 답은 log가 실제로 있다는 증명이 되지 않습니다.",
+    label: "블룸 필터로 먼저 거른다",
+    summary: "없음은 확실하고 있음은 후보에 그친다",
+    note: "헤더의 로그 블룸 필터는 작은 비트 요약이다. 찾는 주소나 주제에 필요한 비트가 하나라도 비어 있으면 제외할 수 있다. 비트가 다 있어도 실제 로그가 없는 경우가 있으니 후보로만 남긴다.",
   },
   {
-    label: "원격이 log를 돌려줍니다",
-    summary: "log L → block H",
-    note: "원격 provider가 log L을 돌려주면, Helios는 그 log가 가리키는 block을 확인 대상으로 삼습니다. 이 시점의 log L은 아직 원격의 주장입니다.",
+    label: "서버가 로그를 보낸다",
+    summary: "로그 L → 블록 H",
+    note: "원격 제공자가 로그 L을 돌려주면 헬리오스는 L이 가리키는 블록을 살핀다. 지금은 아직 L이 실제로 들어 있는지 알 수 없다.",
   },
   {
-    label: "그 block의 receipt 전체를 받습니다",
-    summary: "receipt 0 … 3 전부",
-    note: "Helios 0.11.1의 일반 RPC provider 경로는 log 하나만이 아니라 그 block의 receipt 전체를 가져옵니다. 반환된 log가 여러 block을 가리키면 block마다 같은 일을 합니다.",
+    label: "블록의 영수증 전체를 받는다",
+    summary: "영수증 0부터 3까지",
+    note: "헬리오스 0.11.1의 일반 RPC 제공자는 그 블록의 영수증 전체를 가져온다. 받은 로그들이 여러 블록을 가리키면 블록마다 같은 일을 한다.",
   },
   {
-    label: "Receipts root를 다시 계산해 비교합니다",
-    summary: "다시 계산한 root = header의 root?",
-    note: "받은 receipt를 순서대로 묶어 receipts root를 다시 계산하고, 검증된 header의 receipts root와 비교합니다.",
+    label: "영수증 루트를 비교한다",
+    summary: "계산한 값이 헤더의 루트와 같을까?",
+    note: "받은 영수증을 차례로 묶어 영수증 루트를 다시 계산한다. 검증한 헤더의 영수증 루트와 대조한다.",
   },
   {
-    label: "Receipt 안에서 log bytes를 찾습니다",
-    summary: "log L bytes ∈ receipt 2",
-    note: "마지막으로 해당 transaction receipt 안에 원격이 준 것과 같은 RLP log bytes가 실제로 있는지 확인합니다.",
+    label: "거래 영수증에서 로그를 찾는다",
+    summary: "영수증 2에 로그 L의 바이트가 있다",
+    note: "해당 거래의 영수증 안에 원격에서 받은 로그와 같은 RLP 바이트가 실제로 있는지 살펴본다. 조회 조건도 맞아야 한다.",
   },
   {
-    label: "두 경로, 같은 anchor",
-    summary: "receipts root ≠ state root",
-    note: "별도 Verifiable API provider는 receipt마다 MPT proof를 받을 수도 있습니다. 두 경로 모두 최종 anchor는 검증된 header의 receipts root입니다. State root는 account·storage를, receipts root는 execution 결과와 log를 묶으므로 서로 대신할 수 없습니다.",
+    label: "방법이 달라도 기준은 같다",
+    summary: "영수증 루트 ≠ 상태 루트",
+    note: "별도 Verifiable API 제공자는 영수증마다 MPT 증명을 받을 수도 있다. 두 경우 모두 검증한 헤더의 영수증 루트를 기준으로 삼는다. 상태 루트는 계정과 저장값을, 영수증 루트는 실행 결과와 로그를 확인할 때 쓴다.",
   },
 ] as const;
 
@@ -76,10 +76,10 @@ function Cell({ x, y, w, h, label, on, dashed = false }: { x: number; y: number;
 export default function LogReceiptRootViz() {
   return (
     <SceneShell
-      eyebrow="eth_getLogs · 한 block"
-      title="Log 하나를 믿기 전에 receipt 묶음 전체를 header에 맞춰 봅니다"
-      description="위 칸은 이미 검증된 block header H의 세 필드이고, 가운데 칸은 그 block의 receipt입니다. Receipt 4개와 log L이 transaction 2에 있다는 배치는 설명을 위한 가정입니다."
-      ariaLabel="logs Bloom, receipt 전체, receipts root 재계산과 log bytes 확인을 차례로 보여 주는 여섯 장면"
+      eyebrow="eth_getLogs · 한 블록"
+      title="로그 하나를 확인하려고 블록의 영수증 전체를 대조한다"
+      description="위쪽은 검증한 블록 헤더 H의 세 항목이다. 가운데는 그 블록의 영수증이다. 영수증이 4개이고 거래 2에 로그 L이 있다고 가정했다."
+      ariaLabel="블룸 필터로 후보를 고르고 영수증 전체로 루트를 계산해 로그 바이트를 확인하는 여섯 장면"
       scenes={SCENES}
       render={(active) => {
         const receiptsOn = active === 2 || active === 3;
@@ -87,7 +87,7 @@ export default function LogReceiptRootViz() {
           <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto h-auto w-full max-w-[440px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>
             <rect x={16} y={6} width={328} height={62} rx={6} fill="none" stroke={MUTED} strokeWidth={1} />
             <text x={26} y={22} fontSize={12} fontWeight={700} fill={TEXT}>
-              검증된 header H
+              검증한 헤더 H
             </text>
             <Cell x={24} y={30} w={96} h={30} label="logs Bloom" on={active === 0} />
             <Cell x={128} y={30} w={104} h={30} label="receipts root" on={active >= 3} />
@@ -95,7 +95,7 @@ export default function LogReceiptRootViz() {
 
             {active === 3 && (
               <g>
-                <Cell x={128} y={76} w={104} h={22} label="다시 계산한 root" on />
+                <Cell x={128} y={76} w={104} h={22} label="계산한 루트" on />
                 <text x={240} y={92} fontSize={12} fontWeight={700} fill={ON}>
                   같은가?
                 </text>
@@ -108,7 +108,7 @@ export default function LogReceiptRootViz() {
             {active === 5 && (
               <g>
                 <text x={180} y={90} textAnchor="middle" fontSize={12} fill="#1e3a8a">
-                  receipt·log를 묶음
+                  영수증과 로그
                 </text>
                 <text x={288} y={90} textAnchor="middle" fontSize={12} fill={MUTED}>
                   account·storage
@@ -153,7 +153,7 @@ export default function LogReceiptRootViz() {
               <g>
                 <rect x={24} y={164} width={150} height={26} rx={4} fill="#ffffff" stroke={ON} strokeWidth={1} />
                 <text x={99} y={181} textAnchor="middle" fontSize={12} fill={TEXT}>
-                  찾는 address·topic
+                  찾는 주소와 주제
                 </text>
                 <line x1={100} x2={100} y1={164} y2={60} stroke={ON} strokeWidth={1} strokeDasharray="3 3" />
                 <text x={184} y={175} fontSize={12} fontWeight={700} fill="#16a34a">
@@ -168,14 +168,14 @@ export default function LogReceiptRootViz() {
               <g>
                 <rect x={24} y={164} width={312} height={26} rx={4} fill={active === 4 ? "#fde68a" : "#ffffff"} stroke={active === 4 ? "#d97706" : OFF} strokeWidth={1} />
                 <text x={180} y={181} textAnchor="middle" fontSize={12} fontWeight={600} fill={TEXT}>
-                  {active === 4 ? "원격이 준 log L bytes와 같은가?" : "원격이 준 log L → block H를 가리킴"}
+                  {active === 4 ? "받은 로그 L의 바이트와 같은가?" : "받은 로그 L이 블록 H를 가리킨다"}
                 </text>
                 {active === 4 && <line x1={rx(LOG_TX) + 36} x2={rx(LOG_TX) + 36} y1={146} y2={164} stroke="#d97706" strokeWidth={1.25} />}
               </g>
             )}
             {active === 5 && (
               <text x={180} y={182} textAnchor="middle" fontSize={12} fill={TEXT}>
-                일반 경로: receipt 전체 · Verifiable API: proof도 가능
+                일반 요청은 영수증 전체, Verifiable API는 증명도 가능
               </text>
             )}
           </svg>
