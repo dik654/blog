@@ -172,7 +172,7 @@ return <div className="space-y-16">
           annotatedFormula={String.raw`\underbrace{I}_{\text{접합 전류}}=\underbrace{I_s}_{\text{포화 전류}}\left(e^{\overbrace{V/V_T}^{\text{전압÷열전압}}}-1\right)`}
           operations={[
             { expression: String.raw`0.5/0.02585\approx19.34`, annotation: "0.5 V를 열전압으로 나눈 값이 지수의 입력이다." },
-            { expression: String.raw`I(0.5\,\mathrm V)\approx0.251\,\mathrm{mA}`, annotation: "괄호 안에서 지수 값에서 1을 빼고, 가정한 1 pA를 곱한다." },
+            { expression: String.raw`I(0.5\,\mathrm V)\approx0.251\,\mathrm{mA}`, annotation: "괄호 안의 지수 값에서 1을 빼고, 가정한 1 pA를 곱한다." },
             { expression: String.raw`0.6/0.02585\approx23.21`, annotation: "0.1 V를 올리면 지수 입력이 약 3.87 커진다." },
             { expression: String.raw`I(0.6\,\mathrm V)\approx12.03\,\mathrm{mA}`, annotation: "같은 가정에서 전류는 약 47.9배가 된다." },
           ]}

@@ -8,7 +8,7 @@ const CASES=[
 ] as const;
 export default function SerialBusViz(){
  const [selected,setSelected]=useState(0),s=CASES[selected];
- return <VizFrame eyebrow="네 바이트 페이로드 · 서로 다른 가상 거래" title="선로 시간만 세면 거래에서 빠진 부분이 보인다" description="버튼마다 클록·프레임 수와 제외한 시간을 함께 확인한다." note="세 버스는 거래 형식이 서로 달라서 막대를 제품 성능 순위로 읽을 수 없다. 실제 시간은 장치 규격·대기·배선에 따라 달라진다.">
+ return <VizFrame eyebrow="네 바이트 페이로드 · 서로 다른 가상 트랜잭션" title="선로 시간만 세면 트랜잭션에서 빠진 부분이 보인다" description="버튼마다 클록·프레임 수와 제외한 시간을 함께 확인한다." note="세 버스는 트랜잭션 형식이 서로 달라서 막대를 제품 성능 순위로 읽을 수 없다. 실제 시간은 장치 규격·대기·배선에 따라 달라진다.">
   <div className="flex flex-wrap gap-2" role="group" aria-label="직렬 버스 조건 선택">{CASES.map((x,i)=><button type="button" key={x.label} aria-pressed={selected===i} onClick={()=>setSelected(i)} className={"rounded-md border px-3 py-2 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary "+(selected===i?"border-primary bg-primary/10 text-primary":"border-border bg-background text-foreground hover:bg-muted")}>{x.label}</button>)}</div>
   <div className="mt-5 rounded-lg border border-border bg-background p-4 text-sm" aria-live="polite"><p>{s.format}</p><p className="mt-2">{s.bits} · 순수 선로 시간 <strong>{s.time}</strong></p><div className="mt-4 h-5 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-sky-500" style={{width:String(s.scale/630*100)+"%"}}/></div><p className="mt-3 text-xs text-muted-foreground">{s.note}</p></div>
  </VizFrame>;

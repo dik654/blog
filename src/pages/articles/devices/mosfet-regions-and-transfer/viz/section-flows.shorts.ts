@@ -37,7 +37,7 @@ export const MOS_OVERVIEW_SHORT: ShortExplainerSpec = {
         highlight: ["vds"],
       },
       takeaway: "**양끝 전압**을 올리면 전류도 따라 는다",
-      narration: "한쪽 끝을 고정하고 다른 끝의 양끝 전압을 올리면, 전류는 처음에는 늘어난다.",
+      narration: "한쪽 끝을 고정하고 다른 끝을 올려 양끝 전압을 키우면, 전류는 처음에는 늘어난다.",
       mentions: ["양끝 전압", "전류"],
     },
     {

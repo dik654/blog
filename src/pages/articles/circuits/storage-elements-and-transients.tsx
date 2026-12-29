@@ -82,11 +82,11 @@ return <div className="space-y-16">
           ]}
           terms={[
             { symbol: "v_C", name: "축전기 전압", description: "스위치를 닫은 뒤 두 판 사이에 쌓이는 전압" },
-            { symbol: "R,C", name: "저항과 용량", description: "이 사례에서는 각각 1 kΩ과 1 µF다." },
+            { symbol: "R,C", name: "저항과 정전용량", description: "이 사례에서는 각각 1 kΩ과 1 µF다." },
             { symbol: "V_s", name: "전원 전압", description: "스위치를 닫으면 걸리는 5 V(가정)" },
             { symbol: "t", name: "닫은 뒤 시간", description: "스위치를 닫은 순간이 0이다." },
           ]}
-          assumptions={["처음 축전기 전압은 0 V이고 전원은 이상적인 5 V 계단이다.", "저항·용량은 일정하며 배선 지연과 축전기 누설은 무시한다."]}
+          assumptions={["처음 축전기 전압은 0 V이고 전원은 이상적인 5 V 계단이다.", "저항·정전용량은 일정하며 배선 지연과 축전기 누설은 무시한다."]}
           interpretation="1 ms는 충전이 끝나는 시각이 아니다. 이때 전압은 약 3.16 V이고 남은 차이는 1.84 V다."
         />
         <CitationBlock source="MIT OpenCourseWare 6.002, Lecture 12, ‘Capacitors and First-Order Systems’ (Fall 2000 자료), 4–5·10–11쪽" citeKey={1} href="https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/84f4b553fc6a1ddd7007465041c4e213_6002_l12.pdf">

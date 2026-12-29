@@ -10,7 +10,7 @@ const SEGMENTS = [
   { label: "처리 함수 진입", us: 8, from: 0 },
   { label: "사건 접수", us: 20, from: 0 },
   { label: "작업 깨우기", us: 40, from: 1 },
-  { label: "센서 거래", us: 300, from: 2 },
+  { label: "센서 전송", us: 300, from: 2 },
   { label: "받은 값 계산", us: 80, from: 2 },
 ] as const;
 
@@ -22,7 +22,7 @@ const pct = (us: number) => `${(us / DEADLINE) * 100}%`;
 const SCENES = [
   { label: "접수까지", summary: "5+40+8+20 = 73 µs", note: "처음 신호에서 네 구간을 지나면 73 µs다. 사건을 접수했을 뿐 센서 값은 아직 읽기 전이다." },
   { label: "작업 깨우기", summary: "73+40 = 113 µs", note: "읽을 작업을 깨우는 데 40 µs가 더 들고, 실제 센서 읽기는 그 뒤에야 시작된다." },
-  { label: "거래와 계산", summary: "113+300+80 = 493 µs", note: "가장 긴 막대는 센서와의 거래다. 받은 값의 계산까지 마치면 493 µs가 된다." },
+  { label: "트랜잭션과 계산", summary: "113+300+80 = 493 µs", note: "가장 긴 막대는 센서와의 트랜잭션이다. 받은 값의 계산까지 마치면 493 µs가 된다." },
   { label: "마감과 비교", summary: "1000−493 = 507 µs 남음", note: "1 ms=1000 µs의 마감까지 507 µs가 남는다. 일곱 구간이 겹치지 않는 상한이라는 가정에서 나온 값이다." },
 ] as const;
 

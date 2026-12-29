@@ -30,12 +30,12 @@ return <div className="space-y-16">
 <section id="case" data-teach-level="0" className="scroll-mt-20">
 <h2 className="mb-6 text-2xl font-bold">3. 일곱 구간의 합, 493 µs</h2>
 <LatencyWaterfallViz />
-<div className="prose prose-neutral my-6 max-w-none dark:prose-invert"><p className="leading-7">시간은 전부 설명용 <strong>가정</strong>이다. 입력 변화를 검출하는 데 5 µs, 다른 일 때문에 기다리는 데 40 µs, 처리 함수로 진입하는 데 8 µs, 사건을 접수하는 데 20 µs가 들어서 여기까지가 처음 신호에서 73 µs 뒤다.</p><p className="leading-7">읽을 작업을 깨우는 데 40 µs를 더 쓰고, 센서와의 거래에 300 µs, 받은 값의 계산에 80 µs를 쓰면 493 µs에 끝난다. 1 ms=1000 µs의 마감까지는 507 µs가 남는데, 이 계산은 일곱 구간을 겹치지 않는 시간 구간의 상한으로 가정한 것이다.</p></div>
+<div className="prose prose-neutral my-6 max-w-none dark:prose-invert"><p className="leading-7">시간은 전부 설명용 <strong>가정</strong>이다. 입력 변화를 검출하는 데 5 µs, 다른 일 때문에 기다리는 데 40 µs, 처리 함수로 진입하는 데 8 µs, 사건을 접수하는 데 20 µs가 들어서 여기까지가 처음 신호에서 73 µs 뒤다.</p><p className="leading-7">읽을 작업을 깨우는 데 40 µs를 더 쓰고, 센서와의 트랜잭션에 300 µs, 받은 값의 계산에 80 µs를 쓰면 493 µs에 끝난다. 1 ms=1000 µs의 마감까지는 507 µs가 남는데, 이 계산은 일곱 구간을 겹치지 않는 시간 구간의 상한으로 가정한 것이다.</p></div>
 </section>
 
 <section id="picture" data-teach-level="1" className="scroll-mt-20">
 <h2 className="mb-6 text-2xl font-bold">4. 사건 기록과 대기 기록은 왜 따로일까</h2>
-<NumericPath title="같은 입력을 두 기록으로 넘기기" steps={[{"label": "핀 쪽", "value": "변화가 있었다는 비트", "detail": "입력이 다시 낮아져도 사건은 남을 수 있다."}, {"label": "처리 순서를 고르는 쪽", "value": "처리할 요청이 있음", "detail": "허용·우선순위를 보고 실행 차례를 고른다."}, {"label": "짧은 접수 함수", "value": "원인 확인과 작업 전달", "detail": "원래 사건 상태를 소거하고 읽을 일을 남긴다."}, {"label": "일반 작업", "value": "실제 읽기와 계산", "detail": "긴 거래를 마친 뒤에야 결과를 쓸 수 있다."}]} /><TwoRecordsViz /><div className="prose prose-neutral my-6 max-w-none dark:prose-invert"><p className="leading-7">
+<NumericPath title="같은 입력을 두 기록으로 넘기기" steps={[{"label": "핀 쪽", "value": "변화가 있었다는 비트", "detail": "입력이 다시 낮아져도 사건은 남을 수 있다."}, {"label": "처리 순서를 고르는 쪽", "value": "처리할 요청이 있음", "detail": "허용·우선순위를 보고 실행 차례를 고른다."}, {"label": "짧은 접수 함수", "value": "원인 확인과 작업 전달", "detail": "원래 사건 상태를 소거하고 읽을 일을 남긴다."}, {"label": "일반 작업", "value": "실제 읽기와 계산", "detail": "긴 트랜잭션을 마친 뒤에야 결과를 쓸 수 있다."}]} /><TwoRecordsViz /><div className="prose prose-neutral my-6 max-w-none dark:prose-invert"><p className="leading-7">
             두 기록은 다른 위치에 있어서, 처리 함수에 들어왔다는 사실만으로 핀 쪽의 기록이 지워지지는 않는다. 핀 쪽의 원인이 계속 남으면 처리할 요청이 다시 생길 수 있다.
           </p></div>
 </section>
@@ -43,13 +43,13 @@ return <div className="space-y-16">
 <section id="why" data-teach-level="2" className="scroll-mt-20">
 <h2 className="mb-6 text-2xl font-bold">5. 짧은 접수, 긴 읽기</h2>
 <ShortIsrViz />
-<div className="prose prose-neutral my-6 max-w-none dark:prose-invert"><p className="leading-7">처리 함수 안에서 300 µs의 센서 거래까지 기다리면 낮은 우선순위의 다른 사건이 더 오래 기다릴 수 있으므로, 여기서는 20 µs 안에 접수하고 일반 작업으로 넘긴다. 넘겼다고 끝난 것은 아니어서 뒤의 40·300·80 µs도 마감 계산에 넣는다.</p><p className="leading-7">사건 비트를 지우는 주체도 하나로 정해야 한다. 라이브러리가 이미 지운 비트를 사용자 코드가 또 지우면 그 사이에 들어온 새 사건까지 지울 수 있다. 어디까지 직접 처리할지는 실제 함수의 호출 순서를 확인해야 정할 수 있다.</p></div>
+<div className="prose prose-neutral my-6 max-w-none dark:prose-invert"><p className="leading-7">처리 함수 안에서 300 µs의 센서 트랜잭션까지 기다리면 낮은 우선순위의 다른 사건이 더 오래 기다릴 수 있으므로, 여기서는 20 µs 안에 접수하고 일반 작업으로 넘긴다. 넘겼다고 끝난 것은 아니어서 뒤의 40·300·80 µs도 마감 계산에 넣는다.</p><p className="leading-7">사건 비트를 지우는 주체도 하나로 정해야 한다. 라이브러리가 이미 지운 비트를 사용자 코드가 또 지우면 그 사이에 들어온 새 사건까지 지울 수 있다. 어디까지 직접 처리할지는 실제 함수의 호출 순서를 확인해야 정할 수 있다.</p></div>
 </section>
 
 <section id="names" data-teach-level="3" className="scroll-mt-20">
 <h2 className="mb-6 text-2xl font-bold">6. 기록·대기·접수의 실제 이름</h2>
 <ShortExplainer spec={INT_NAMES} />
-<div className="prose prose-neutral my-6 max-w-none dark:prose-invert"><p className="leading-7">입력 전압이 낮음에서 높음으로 바뀌는 순간을 <strong>상승 에지</strong>라고 하며, RP2040은 이 사건을 GPIO 이벤트 비트에 남긴다. 프로세서가 처리할 요청을 고르는 블록은 <strong>NVIC</strong>이고, 요청이 아직 처리 차례를 기다리는 상태가 <strong>pending</strong>이다.</p></div><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr><th className="p-3">앞 그림의 역할</th><th className="p-3">실제 이름</th></tr></thead><tbody><tr><td className="p-3">핀 쪽 사건 비트</td><td className="p-3">GPIO INTR의 에지 상태</td></tr><tr><td className="p-3">코어로 보낼 요청</td><td className="p-3">IO_IRQ_BANK0 → NVIC</td></tr><tr><td className="p-3">짧은 접수 경로</td><td className="p-3">인터럽트 처리 함수 ISR</td></tr><tr><td className="p-3">센서의 실제 값 읽기</td><td className="p-3">이 예에서는 I²C 거래</td></tr></tbody></table></div><div className="prose prose-neutral my-6 max-w-none dark:prose-invert"><p className="leading-7">프로그램이 핀을 계속 읽어 변화를 찾는 방식은 폴링이고, 이번 경로는 하드웨어가 사건을 기록해 인터럽트 요청을 보내는 방식이다. 둘 다 바깥 신호를 확인하지만 누가 언제 입력을 확인하고 기록하는지가 다르다.</p></div>
+<div className="prose prose-neutral my-6 max-w-none dark:prose-invert"><p className="leading-7">입력 전압이 낮음에서 높음으로 바뀌는 순간을 <strong>상승 에지</strong>라고 하며, RP2040은 이 사건을 GPIO 이벤트 비트에 남긴다. 프로세서가 처리할 요청을 고르는 블록은 <strong>NVIC</strong>이고, 요청이 아직 처리 차례를 기다리는 상태가 <strong>pending</strong>이다.</p></div><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr><th className="p-3">앞 그림의 역할</th><th className="p-3">실제 이름</th></tr></thead><tbody><tr><td className="p-3">핀 쪽 사건 비트</td><td className="p-3">GPIO INTR의 에지 상태</td></tr><tr><td className="p-3">코어로 보낼 요청</td><td className="p-3">IO_IRQ_BANK0 → NVIC</td></tr><tr><td className="p-3">짧은 접수 경로</td><td className="p-3">인터럽트 처리 함수 ISR</td></tr><tr><td className="p-3">센서의 실제 값 읽기</td><td className="p-3">이 예에서는 I²C 트랜잭션</td></tr></tbody></table></div><div className="prose prose-neutral my-6 max-w-none dark:prose-invert"><p className="leading-7">프로그램이 핀을 계속 읽어 변화를 찾는 방식은 폴링이고, 이번 경로는 하드웨어가 사건을 기록해 인터럽트 요청을 보내는 방식이다. 둘 다 바깥 신호를 확인하지만 누가 언제 입력을 확인하고 기록하는지가 다르다.</p></div>
 </section>
 
 <section id="route" data-teach-level="4" className="scroll-mt-20">
@@ -68,7 +68,7 @@ return <div className="space-y-16">
 <ShortExplainer spec={INT_HANDLER} />
 <div className="prose prose-neutral my-6 max-w-none dark:prose-invert">
    <p className="leading-7">입력 이벤트를 받은 처리 함수, 곧 ISR 경로에서는 GPIO2 원인을 확인하고 에지 상태를 소거한 뒤 ‘읽을 일이 생겼다’는 표시나 짧은 큐 항목을 남긴다. 기본 Pico SDK 콜백을 쓰면 SDK가 콜백을 부르기 전에 에지 상태를 지우므로, 원시 처리기를 직접 등록한 경우에만 자신이 그 소거를 맡는다.</p>
-   <p className="leading-7">센서와의 I²C 거래는 이후 일반 작업 문맥에서 수행한다. 예제의 가정은 ISR 자체가 20 µs, 센서 거래가 300 µs다. 300 µs를 ISR 안에 넣으면 그동안 낮은 우선순위의 다른 일을 오래 막을 수 있다.</p>
+   <p className="leading-7">센서와의 I²C 트랜잭션은 이후 일반 작업 문맥에서 수행한다. 예제의 가정은 ISR 자체가 20 µs, 센서 트랜잭션이 300 µs다. 300 µs를 ISR 안에 넣으면 그동안 낮은 우선순위의 다른 일을 오래 막을 수 있다.</p>
    <p className="leading-7">더 높은 우선순위의 처리 함수가 돌거나 인터럽트가 잠시 가려져 있으면 NVIC 요청은 pending 상태에서 기다릴 수 있다. 우선순위를 높인다고 모든 지연이 0이 되지는 않으며, ISR 하나가 너무 길면 오히려 다른 사건의 최악 대기 시간이 늘어난다.</p>
    <p className="leading-7"><em>ISR은 사건을 빠르게 접수하고, 시간이 드는 일은 일정이 잡힌 작업으로 넘긴다.</em></p>
   </div><CitationBlock source="Arm, Cortex-M0+ Devices Generic User Guide, NVIC priority·pending 설명, DUI 0662A, §4.2.5–§4.2.7 (인쇄 4-5–4-7쪽)" citeKey={2} href="https://documentation-service.arm.com/static/5f04aadfdbdee951c1cdc957">Arm 공식 문서는 pending, enable, priority와 주변 장치 요청이 계속 유지될 때 재진입하는 조건을 설명한다. 본문의 마이크로초 값은 Arm의 보증 수치가 아니다.</CitationBlock>
@@ -97,7 +97,7 @@ return <div className="space-y-16">
    <p className="leading-7">
 가정한 지연 상한을 순서대로 더해 보자. 입력 검출·동기화 5 µs, 높은 우선순위나 마스킹 때문에 기다리는 시간 40 µs, NVIC 진입 8 µs, ISR의 확인·소거·큐 등록 20 µs까지가 73 µs다. 여기에 작업 깨우기 40 µs를 더한 113 µs에 실제 센서 읽기가 시작된다.
           </p>
-   <p className="leading-7">이후 I²C 거래 300 µs와 계산 80 µs를 더하면 총 493 µs이므로 가상 마감 1000 µs에서 507 µs가 남는다. 일곱 값은 서로 겹치지 않는 구간이라고 가정했고, 실제 설계에서는 계측과 실행 조건 분석으로 각 상한의 근거를 세우면서 중복 계산이 없는지 확인해야 한다.</p>
+   <p className="leading-7">이후 I²C 트랜잭션 300 µs와 계산 80 µs를 더하면 총 493 µs이므로 가상 마감 1000 µs에서 507 µs가 남는다. 일곱 값은 서로 겹치지 않는 구간이라고 가정했고, 실제 설계에서는 계측과 실행 조건 분석으로 각 상한의 근거를 세우면서 중복 계산이 없는지 확인해야 한다.</p>
    <p className="leading-7"><em>반응 시간은 ISR 진입 시각에서 끊지 않고 센서 값을 사용할 수 있는 시각까지 센다.</em></p>
   </div><ExplainedFormula question="센서 값 처리를 끝내고 1 ms 마감까지 남는 시간은?" idea="사건 뒤 차례로 지나는 구간을 더한 뒤 마감에서 뺀다." formula={String.raw`S=D-\sum_i t_i`} annotatedFormula={String.raw`\underbrace{S}_{\text{남는 시간}}=D-T`} operations={[{expression:String.raw`T_{\mathrm{irq}}=5+40+8+20=73\,\mu s`,annotation:"ISR 접수까지의 네 구간이다."},{expression:String.raw`T=73+40+300+80=493\,\mu s`,annotation:"작업 깨우기, 읽기, 계산을 더한다."},{expression:String.raw`S=1000-493=507\,\mu s`,annotation:"마감에서 전체 경로를 뺀다."}]} terms={[{symbol:"D",name:"사건 이후 마감",description:"이 예제에서는 1000 µs다."},{symbol:"T",name:"전체 처리 경로",description:"가정한 일곱 구간의 합 493 µs다."},{symbol:"S",name:"여유 시간",description:"양수면 이 가상 예산 안에 든다."}]} assumptions={["각 구간은 서로 겹치지 않고 최악값이라고 가정했다.","실제 지연·센서 동작·I²C 속도는 측정해야 한다."]} interpretation="가상 지연 합은 493 µs이고 여유는 507 µs다. 실측으로 보장한 값은 아니다." />
 </section>
@@ -118,7 +118,7 @@ return <div className="space-y-16">
 <MergedEdgesViz />
 <div className="prose prose-neutral my-6 max-w-none dark:prose-invert"><p className="leading-7">
 첫 에지 비트가 1인 동안 같은 에지가 여러 번 더 들어와도 상태는 여전히 1일 수 있고, ISR에서 횟수를 하나 올린다고 그 전에 합쳐진 사건까지 복원되지는 않는다. 모든 사건이 중요하다면 센서가 보관하는 순번·FIFO나 별도 하드웨어 계수·캡처를 고려해야 한다. 단순한 “읽을 일 있음” 표시는 새 값 하나가 필요하다는 뜻으로만 쓰는 경우가 있다.</p><p className="leading-7">ISR과 일반 작업이 같은 표시나 큐를 만지면 전달 자체에도 동시 접근 규칙이 필요하다. 큐가 가득 찼을 때 버릴지 재시도할지, 센서 데이터가 덮이는지, 누가 상태를 지우는지는 인터럽트 허용 비트를 켠다고 저절로 정해지지 않는다.</p><p className="leading-7">Arm 안내서 §4.2.6은 주변 장치가 요청을 계속 유지하면 처리 뒤 다시 pending이 될 수 있다고 설명하고, §4.2.7은 인터럽트를 비활성화해도 pending 상태 자체는 생길 수 있음을 구별한다. 따라서 원래 사건 소거, NVIC의 대기 상태, 실행 허용은 같은 동작이 아니다.</p><p className="leading-7">
-493 µs는 본문에서 가정한 상한들을 더한 값이다. 계측에서 본 가장 긴 시간은 시험한 조건에서의 최댓값일 뿐이라 시험하지 않은 부하까지 자동으로 보증하지는 않는다. 측정 지점과 최대 마스킹 시간, 높은 우선순위 작업, 실제 거래 실패·재시도 조건을 함께 확인해야 한다.</p></div><div className="prose prose-neutral my-6 max-w-none dark:prose-invert"><p className="leading-7"><strong>읽고 나서 예측해 보자.</strong> ISR이 끝나는 시점은? (답: 11절) 대기만 600 µs면 몇 µs 늦을까? (답: 12절) GPIO 이벤트 플래그는 왜 지워야 할까? (답: 7·10절)</p></div>
+493 µs는 본문에서 가정한 상한들을 더한 값이다. 계측에서 본 가장 긴 시간은 시험한 조건에서의 최댓값일 뿐이라 시험하지 않은 부하까지 자동으로 보증하지는 않는다. 측정 지점과 최대 마스킹 시간, 높은 우선순위 작업, 실제 트랜잭션 실패·재시도 조건을 함께 확인해야 한다.</p></div><div className="prose prose-neutral my-6 max-w-none dark:prose-invert"><p className="leading-7"><strong>읽고 나서 예측해 보자.</strong> ISR이 끝나는 시점은? (답: 11절) 대기만 600 µs면 몇 µs 늦을까? (답: 12절) GPIO 이벤트 플래그는 왜 지워야 할까? (답: 7·10절)</p></div>
 </section>
 </div>;
 }

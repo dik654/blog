@@ -45,7 +45,7 @@ export default function FilterOrderViz() {
     <SceneShell
       eyebrow="필터의 자리"
       title="겹치기 전에 줄여야 하고, 겹치면 나눌 수 없다"
-      description="칸 안 숫자는 그 단계의 빈도(Hz)이고 색은 출처다(파랑 입력 30 Hz, 주황 입력 70 Hz). 점선은 줄어든 성분이며 양은 그리지 않았다."
+      description="칸 안 숫자는 그 단계의 주파수(Hz)이고 색은 출처다(파랑 입력 30 Hz, 주황 입력 70 Hz). 점선은 줄어든 성분이며 양은 그리지 않았다."
       note="연속 입력이 코사인이고 정확히 100 Hz로 샘플된다는 본문의 가정에 따른 사례다."
       ariaLabel="아날로그 필터를 ADC 앞에 둔 경로와 디지털 필터를 ADC 뒤에 둔 경로의 비교"
       scenes={SCENES}

@@ -39,7 +39,7 @@ export default function ResistancePowerViz() {
           <ol className="mt-3 list-decimal space-y-2 pl-5">
             <li>두 갈래를 병렬 등가로 줄인다.</li>
             <li>첫 1 kΩ을 더해 전원 전류를 구한다.</li>
-            <li>첫 부품의 낙차를 빼 갈림길 전압을 구한다.</li>
+            <li>첫 부품의 전압 강하를 빼 갈림길 전압을 구한다.</li>
             <li>갈림길 전압으로 각 전류와 열을 다시 계산한다.</li>
           </ol>
           <p className="mt-3 text-muted-foreground">오른쪽을 1 kΩ으로 바꾸면 왼쪽 전류는 3→2.4 mA, 첫 부품의 열은 36→51.84 mW가 된다.</p>

@@ -10,7 +10,7 @@ const SCENES: readonly { label: string; summary: string; note: string; primary: 
   { label: "처음", summary: "주=v1 · 보조=v2", primary: "v1", secondary: "v2", scratch: "", records: 0, move: null, note: "교체할 한 조각을 본다. 두 조각 모두 아직 제자리에 있다." },
   { label: "1. 새 조각 보관", summary: "보조 → scratch", primary: "v1", secondary: "v2", scratch: "v2", records: 1, move: "toScratch", note: "v2 조각을 scratch에 복사하면 이제 보조 자리를 지워도 새 조각은 남는다. 복사한 뒤에는 진행을 기록한다." },
   { label: "2. 옛 조각 보존", summary: "주 → 보조", primary: "v1", secondary: "v1", scratch: "v2", records: 2, move: "toSecondary", note: "v1 조각을 보조 슬롯으로 복사해, 주 자리를 지우기 전에 돌아갈 조각을 남긴다. 진행도 다시 기록한다." },
-  { label: "3. 새 조각 배치", summary: "scratch → 주", primary: "v2", secondary: "v1", scratch: "v2", records: 3, move: "toPrimary", note: "scratch의 v2 조각을 주 슬롯에 쓴다. 진행을 기록한 다음 다음 조각으로 넘어간다." },
+  { label: "3. 새 조각 배치", summary: "scratch → 주", primary: "v2", secondary: "v1", scratch: "v2", records: 3, move: "toPrimary", note: "scratch의 v2 조각을 주 슬롯에 쓴다. 진행을 기록한 뒤 다음 조각으로 넘어간다." },
   { label: "3번 쓰는 중 전원 차단", summary: "기록을 읽어 3번을 이어감", primary: "불완전", secondary: "v1", scratch: "v2", records: 2, move: "toPrimary", note: "RAM 변수는 사라져도 진행 기록은 남으니 조각 번호와 단계를 복원할 수 있다. 트레일러가 겹치는 마지막 구간과 기록 손상에는 별도 분기가 있고, 실제 전원 차단 시험은 따로 해야 한다." },
 ];
 

@@ -34,7 +34,7 @@ const SCENES: readonly {
     note: "첫 1 kΩ과 두 갈래 묶음은 차례로 놓였으니 더해서 5/3 kΩ. 전원에서는 12 V ÷ 5/3 kΩ = 7.2 mA가 흐른다.",
   },
   {
-    label: "3. 첫 부품의 낙차를 빼기",
+    label: "3. 첫 부품의 강하를 빼기",
     summary: "12 − 7.2 = 4.8 V",
     highlight: "common",
     merge: "none",
@@ -57,7 +57,7 @@ export default function CircuitReduceViz() {
       eyebrow="줄였다가 다시 펼치기"
       title="7.2·2.4·4.8 mA가 나오는 네 걸음"
       description="오른쪽만 1 kΩ으로 바꾼 가정 회로다. 초록 점선은 입구에서 하나로 본 범위를 가리킨다."
-      ariaLabel="두 갈래 합성, 첫 저항 더하기, 낙차 빼기, 다시 펼치기의 네 단계"
+      ariaLabel="두 갈래 합성, 첫 저항 더하기, 전압 강하 빼기, 다시 펼치기의 네 단계"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];

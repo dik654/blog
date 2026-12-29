@@ -108,7 +108,7 @@ export const SCHED_WHY_SHORT: ShortExplainerSpec = {
       subtitle: "제어와 자원",
       diagram: { nodes: [N("sum", "CPU 일", "23 ms", 0, 0, "muted"), N("idle", "남는 시간", "27 ms", 0, 1, "muted"), N("win", "센서의 창", "4 ms", 0, 2, "warn"), N("ctl", "앞선 제어", "먼저 실행", 1, 2), N("res", "로그의 자원", "센서가 대기", 1, 3)], edges: [go("ctl", "win")] },
       takeaway: "**앞선 제어**와 **로그의 자원**이 창을 갉아먹는다",
-      narration: "앞선 제어가 있고 필요한 것이 로그의 자원이면 센서는 센서의 창 안에서 둘을 기다린다.",
+      narration: "앞선 제어가 있고 센서에 필요한 것이 로그의 자원이면, 센서의 창 안에서 둘 다 기다려야 한다.",
       mentions: ["앞선 제어", "로그의 자원", "센서의 창"],
     },
     {

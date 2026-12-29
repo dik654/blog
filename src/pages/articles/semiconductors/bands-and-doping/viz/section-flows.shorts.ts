@@ -65,7 +65,7 @@ export const BD_WHY: ShortExplainerSpec = {
       subtitle: "순수 조각과 다르다",
       diagram: { nodes: [SI("조각 B"), N("move", "이동 장부", "전자 증가", C[0], R[1]), N("charge", "전하 장부", "양전하 남음", C[1], R[1], "store")], edges: [{ from: "si", to: "move" }, { from: "si", to: "charge" }], highlight: ["charge"] },
       takeaway: "**전하 장부**까지 맞춰야 농도를 안 틀린다",
-      narration: "조각 B 실리콘 조각에서는 이동 장부의 전자가 늘어도 전하 장부에 그만큼의 양전하가 남는다. 순수 조각처럼 빈자리와 짝이라고 세면 농도를 잘못 예측한다.",
+      narration: "실리콘 조각 B에서는 이동 장부의 전자가 늘어도 전하 장부에 그만큼의 양전하가 남는다. 순수 조각처럼 빈자리와 짝이라고 세면 농도를 잘못 예측한다.",
       mentions: ["실리콘 조각", "이동 장부", "전하 장부"],
     },
     {
@@ -127,7 +127,7 @@ export const BD_LIMITS: ShortExplainerSpec = {
       title: "전하 수와 이동도가 함께 전류를 정한다",
       subtitle: "σ = q(nμn + pμp)",
       diagram: { nodes: [SI("조각 B"), N("count", "전하 수", "n·p", C[0], R[1]), N("mob", "이동도", "산란에 달림", C[1], R[1], "warn")], edges: [{ from: "si", to: "count" }, { from: "si", to: "mob" }] },
-      takeaway: "**전하 수**가 같아도 **이동도**가 다르면 다르다",
+      takeaway: "**전하 수**가 같아도 **이동도**가 다르면 전도도가 다르다",
       narration: "실리콘 조각의 전도도는 전하 수와 이동도를 함께 곱해 정한다. 불순물이 늘면 산란도 늘어 이동도가 달라질 수 있다.",
       mentions: ["실리콘 조각", "전하 수", "이동도"],
     },

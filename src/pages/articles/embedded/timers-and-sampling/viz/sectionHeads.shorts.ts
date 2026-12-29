@@ -192,29 +192,29 @@ export const ADC_HEAD: ShortExplainerSpec = {
   ],
 };
 
-// #rate — 간격에서 빈도와 절반 경계
+// #rate — 간격에서 주파수와 절반 경계
 const step = box("stp", "저장 간격", "10 ms", 2, 0);
-const rate = box("rat", "샘플 빈도", "100 Hz", 2, 1, "accent");
+const rate = box("rat", "샘플링 주파수", "100 Hz", 2, 1, "accent");
 const half = box("hlf", "절반 경계", "50 Hz", 2, 2, "warn");
 const slow = box("slw", "30 Hz 성분", "50 Hz 아래", 2, 3, "store");
 
 export const RATE_HEAD: ShortExplainerSpec = {
   id: "el-ts-rate",
-  tag: "빈도와 경계",
+  tag: "주파수와 경계",
   question: "10 ms면 몇 Hz까지일까?",
   scenes: [
     {
-      label: "빈도",
+      label: "주파수",
       title: "간격을 뒤집으면 초당 횟수다",
       subtitle: "1 ÷ 0.01 s",
       diagram: { nodes: [step, rate], edges: [{ from: "stp", to: "rat" }] },
-      takeaway: "10 ms 간격은 **샘플 빈도** 100 Hz다",
-      narration: "저장 간격 10 ms를 뒤집으면 샘플 빈도는 100 Hz다.",
-      mentions: ["저장 간격", "샘플 빈도"],
+      takeaway: "10 ms 간격은 **샘플링 주파수** 100 Hz다",
+      narration: "저장 간격 10 ms를 뒤집으면 샘플링 주파수는 100 Hz다.",
+      mentions: ["저장 간격", "샘플링 주파수"],
     },
     {
       label: "경계",
-      title: "빈도의 절반이 경계다",
+      title: "주파수의 절반이 경계다",
       subtitle: "100 ÷ 2 = 50 Hz",
       diagram: { nodes: [step, rate, half], edges: [{ from: "stp", to: "rat" }, { from: "rat", to: "hlf" }], highlight: ["hlf"] },
       takeaway: "**절반 경계**는 50 Hz다",
@@ -295,11 +295,11 @@ export const MODEL_HEAD: ShortExplainerSpec = {
   scenes: [
     {
       label: "조건",
-      title: "샘플 빈도가 두 배를 넘어야 한다",
+      title: "샘플링 주파수가 두 배를 넘어야 한다",
       subtitle: "MIT Sampling 1–2쪽",
       diagram: { nodes: [rule] },
       takeaway: "**복원 조건**은 입력 범위의 제한이다",
-      narration: "복원 조건은 샘플 빈도가 입력의 가장 높은 주파수의 두 배를 넘어야 한다는 것이다.",
+      narration: "복원 조건은 샘플링 주파수가 입력의 가장 높은 주파수의 두 배를 넘어야 한다는 것이다.",
       mentions: ["복원 조건"],
     },
     {
@@ -332,7 +332,7 @@ const period = box("prd", "목표 주기", "10 ms", 2, 0);
 const actual = box("act", "실제 시각", "지터", 0, 1, "warn");
 const band = box("bnd", "입력 대역", "높은 성분 제한", 1, 1, "accent");
 const missed = box("mis", "놓친 목표", "값은 안 돌아옴", 0, 2, "warn");
-const again = box("rsl", "샘플 빈도", "다시 정하기", 1, 2);
+const again = box("rsl", "샘플링 주파수", "다시 정하기", 1, 2);
 
 export const LIMITS_HEAD: ShortExplainerSpec = {
   id: "el-ts-limits",
@@ -364,15 +364,15 @@ export const LIMITS_HEAD: ShortExplainerSpec = {
     {
       label: "대역",
       title: "입력 대역을 제한할 수 있는가",
-      subtitle: "못 하면 빈도를 바꾼다",
+      subtitle: "못 하면 주파수를 바꾼다",
       diagram: {
         nodes: [period, actual, missed, band, again],
         edges: [{ from: "prd", to: "act" }, { from: "act", to: "mis" }, { from: "prd", to: "bnd" }, { from: "bnd", to: "rsl" }],
         highlight: ["bnd", "rsl"],
       },
-      takeaway: "**입력 대역**을 못 막으면 **샘플 빈도**를 바꾼다",
-      narration: "입력 대역의 높은 성분을 제한할 수 없다면 샘플 빈도도 다시 정해야 한다.",
-      mentions: ["입력 대역", "샘플 빈도"],
+      takeaway: "**입력 대역**을 못 막으면 **샘플링 주파수**를 바꾼다",
+      narration: "입력 대역의 높은 성분을 제한할 수 없다면 샘플링 주파수도 다시 정해야 한다.",
+      mentions: ["입력 대역", "샘플링 주파수"],
     },
   ],
 };

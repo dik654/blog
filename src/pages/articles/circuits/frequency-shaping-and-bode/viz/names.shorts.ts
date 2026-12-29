@@ -23,7 +23,7 @@ export const BODE_NAMES_SPEC: ShortExplainerSpec = {
       subtitle: "첫 번째 이름",
       diagram: draw([["keep", "느린 쪽 남김", "빠른 쪽 줄임", 0, 0], ["lp", "저역 통과", "필터", 1, 0, "accent"], ["ten", "가로 간격", "이름 없음", 0, 1, "muted"]], [["keep", "lp"]], ["lp"]),
       takeaway: "남기는 방향에 붙인 이름이 **저역 통과**다.",
-      narration: "느린 쪽 남김이 곧 저역 통과 필터다.",
+      narration: "느린 쪽 남김을 저역 통과 필터라고 부른다.",
       mentions: ["느린 쪽 남김", "저역 통과"],
     },
     {

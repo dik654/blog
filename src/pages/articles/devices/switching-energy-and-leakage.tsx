@@ -53,7 +53,7 @@ return <div className="space-y-16">
 <ShortExplainer spec={PATHS_SHORT} />
 <div className="prose prose-neutral my-6 max-w-none dark:prose-invert">
           <p className="leading-7">두 스위치를 위아래로 잇고 그 사이에 출력을 둔다. 위쪽은 3.3 V 공급선에, 아래쪽은 0 V에 닿는데, 입력이 낮으면 위쪽 길이 열려 출력 쪽 용량이 충전되고 입력이 높으면 위쪽이 닫히는 대신 아래쪽 길이 열려 쌓였던 전하가 빠져나간다.</p>
-          <p className="leading-7">안정된 상태에서 두 길이 함께 열리지 않는 이 구조를 <strong>상보형 CMOS 인버터</strong>라고 부른다. 위쪽 소자는 pMOS, 아래쪽 소자는 nMOS이고 출력은 입력을 뒤집은 값이다.</p>
+          <p className="leading-7">안정된 상태에서 두 길이 함께 열리지 않는 이 구조를 <strong>CMOS(상보형 MOS) 인버터</strong>라고 부른다. 위쪽 소자는 pMOS, 아래쪽 소자는 nMOS이고 출력은 입력을 뒤집은 값이다.</p>
           <p className="leading-7">여기서 부하 용량 10 pF는 다음 게이트의 입력, 출력 배선, 이 회로의 접합을 합친 <strong>가상값</strong>이다. 앞 글의 100 µm² 절연층 용량 0.345 pF를 그대로 옮긴 숫자가 아니며 둘은 서로 다른 회로 사례다.</p><p className="leading-7">출력을 3.3 V로 올리는 전하는 C×V=33 pC이고, 그때 용량에 남는 에너지는 ½CV²=54.45 pJ다.</p>
           <p className="leading-7"><em>출력이 높아졌을 때 남은 54.45 pJ만 보면 공급원이 실제로 낸 에너지의 절반을 놓친다.</em></p>
         </div>

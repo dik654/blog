@@ -105,7 +105,7 @@ export const YIELD_WHY_FLOW: ShortExplainerSpec = {
       subtitle: "빠지는 정보",
       diagram: { nodes: [N("die", "바깥 면적", "다이 치수", 0, 0, "warn"), N("lost", "빠지는 것", "크기·배선 간격", 1, 1)], edges: [{ from: "die", to: "lost" }] },
       takeaway: "**바깥 면적**만으로는 고장 자리를 알 수 없다",
-      narration: "바깥 면적을 그대로 곱할 면적으로 넣으면 결함의 크기와 배선 간격이 빠지는 것이 된다.",
+      narration: "바깥 면적을 그대로 곱할 면적으로 넣으면 결함의 크기와 배선 간격이 빠지는 것이 문제다.",
       mentions: ["바깥 면적", "배선 간격", "빠지는 것"],
     },
     {
@@ -153,7 +153,7 @@ export const YIELD_NAMES_FLOW: ShortExplainerSpec = {
       subtitle: "확정 개수가 아님",
       diagram: { nodes: [N("spot", "고장 위치", "정한 결함", 0, 0, "muted"), N("ac", "임계 면적", "A_c", 1, 1), N("lam", "평균 결함 수", "λ=0.1", 1, 2, "accent")], edges: [{ from: "ac", to: "lam", label: "×밀도" }], highlight: ["lam"] },
       takeaway: "**λ=0.1**은 다이마다의 확정 개수가 아니다",
-      narration: "임계 면적에 ×밀도를 하면 평균 결함 수 λ가 된다. λ=0.1은 평균일 뿐이다.",
+      narration: "임계 면적에 ×밀도, 곧 결함 밀도를 곱하면 평균 결함 수 λ가 된다. λ=0.1은 평균일 뿐이다.",
       mentions: ["임계 면적", "×밀도", "평균 결함 수", "λ=0.1"],
     },
     {
@@ -335,7 +335,7 @@ export const YIELD_LIMITS_FLOW: ShortExplainerSpec = {
         highlight: ["map", "test"],
       },
       takeaway: "**결함 지도**와 **두 시험**을 함께 본다",
-      narration: "공정에서는 결함 지도, 웨이퍼 시험, 조립 뒤 시험이라는 두 시험을 함께 보고 손실 위치를 찾는다.",
+      narration: "공정에서는 결함 지도와 함께 웨이퍼 시험·조립 뒤 시험이라는 두 시험을 보고 손실 위치를 찾는다.",
       mentions: ["결함 지도", "두 시험"],
     },
   ],

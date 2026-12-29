@@ -20,7 +20,7 @@ export const FW_OVERVIEW: ShortExplainerSpec = {
     { label: "넣기", title: "센서를 읽던 장치에 v2를 넣는다", subtitle: "v1은 이미 동작한다",
       diagram: { nodes: [OV1, OV2, OVB], edges: [E("v2", "v1", true)] },
       takeaway: "**새 v2**를 넣는 동안 **지금 v1**이 있다",
-      narration: "센서를 읽는 장치에 장치에서 지금 v1이 돌고 있고, 여기에 새 v2를 넣으려 한다.", mentions: ["지금 v1", "새 v2"] },
+      narration: "센서를 읽는 장치에서 지금 v1이 돌고 있고, 여기에 새 v2를 넣으려 한다.", mentions: ["지금 v1", "새 v2"] },
     { label: "두 고장", title: "받다가 끊기거나 시작 뒤 못 읽는다", subtitle: "실패 자리가 둘이다",
       diagram: { nodes: [OV1, OV2, OVB, N("cut", "전원 끊김", "받는 도중", 1, 1, "warn"), N("fail", "센서 실패", "시작한 뒤", 1, 2, "warn")], edges: [E("v2", "cut"), E("cut", "fail", true)], highlight: ["cut", "fail"] },
       takeaway: "**전원 끊김**과 **센서 실패**는 다른 고장이다",
@@ -52,7 +52,7 @@ export const FW_CASE: ShortExplainerSpec = {
     { label: "성공", title: "모두 통과하면 v2를 확정한다", subtitle: "뒤의 재시작에도 v2",
       diagram: { nodes: [CV1, CV2, CT, N("pass", "검사 통과", "센서·설정", 1, 2), N("keep", "확정 기록", "v2 유지", 0, 2, "accent")], edges: [E("v2", "trial"), E("trial", "pass"), E("pass", "keep")], highlight: ["pass", "keep"] },
       takeaway: "**확정 기록**이 두 결과를 가른다",
-      narration: "센서 읽기와 설정·주기 작업이 검사 통과면 확정 기록을 남긴다. 두 경우를 가르는 것은 파일 이름이 아니라 이 기록이다.", mentions: ["검사 통과", "확정 기록"] },
+      narration: "센서 읽기와 설정·주기 작업의 검사 통과가 확인되면 확정 기록을 남긴다. 두 경우를 가르는 것은 파일 이름이 아니라 이 기록이다.", mentions: ["검사 통과", "확정 기록"] },
   ],
 };
 

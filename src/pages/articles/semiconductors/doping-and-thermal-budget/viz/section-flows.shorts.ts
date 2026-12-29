@@ -38,7 +38,7 @@ export const OVERVIEW_FLOW: ShortExplainerSpec = {
       subtitle: "접합 깊이와는 다르다",
       diagram: { nodes: OV, edges: OV_E, pulses: [{ from: "heat", to: "end", kind: "payload" }], highlight: ["end"] },
       takeaway: "**마지막 위치**는 열처리 끝까지 따라가야 안다",
-      narration: "처음 창의 위치를 정확히 정했더라도 어느 깊이에 얼마가 남는지인 마지막 위치는 열처리 끝까지 따라가야 안다.",
+      narration: "처음 창의 위치를 정확히 정했더라도 마지막 위치, 곧 어느 깊이에 얼마가 남는지는 열처리 끝까지 따라가야 안다.",
       mentions: ["마지막 위치"],
     }),
   ],

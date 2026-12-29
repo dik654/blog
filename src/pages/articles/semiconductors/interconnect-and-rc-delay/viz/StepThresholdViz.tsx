@@ -29,7 +29,7 @@ export default function StepThresholdViz() {
       eyebrow="시간 척도와 도달 시각"
       title="RC = 10 ps는 50%에 도달하는 시각이 아니다"
       description="배선을 뺀 500 Ω·20 fF 회로에서 출력 전압이 순간적으로 바뀐다고 둔 이상적인 경우다. 받는 쪽 전압은 1 − e^(−t/RC) 모양으로 올라가므로 50%에는 RC×ln2에 닿는다."
-      note="ln2는 저장점이 하나인 이 회로의 이상적인 경우에서 나온 계수다. 배선을 더해 저장점이 여럿인 회로의 첫 모멘트(74 ps)에 ln2 하나를 곱해 놓고 정확한 50% 시각이라고 할 수는 없다."
+      note="ln2는 저장 노드가 하나인 이 회로의 이상적인 경우에서 나온 계수다. 배선을 더해 저장 노드가 여럿인 회로의 첫 모멘트(74 ps)에 ln2 하나를 곱해 놓고 정확한 50% 시각이라고 할 수는 없다."
     >
       <div className="w-full min-w-0 overflow-x-auto">
         <svg viewBox="0 0 400 208" className="mx-auto h-auto w-full min-w-[20rem] max-w-[560px]" role="img" aria-label="받는 쪽 전압이 6.93 피코초에 50퍼센트, 그 뒤 10 피코초에 RC 시간 척도를 지나는 곡선">

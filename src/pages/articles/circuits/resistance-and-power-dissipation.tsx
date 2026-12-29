@@ -138,7 +138,7 @@ return <div className="space-y-16">
 <RatingThresholdViz />
 <div className="prose prose-neutral my-6 max-w-none dark:prose-invert">
           <p className="leading-7">Vishay 공식 데이터시트 2쪽의 D11/CRCW0603 e3 열은 <code>P70: 0.10 W / 0.125 W</code>로 표준 동작과 확장 동작을 나눠 적는다. mW로 바꾸면 100과 125다. 어느 값을 적용할지는 열 제목과 동작 조건까지 읽어야 정할 수 있다.</p>
-          <p className="leading-7">계산으로 51.84 mW를 얻었으면 실제 부품표의 허용 전력과 맞대 본다. 예로 든 Vishay의 D11/CRCW0603 e3 두꺼운 막 저항은 1 kΩ을 만들 수 있는 저항 범위를 포함한다.</p>
+          <p className="leading-7">계산으로 51.84 mW를 얻었으면 실제 부품표의 허용 전력과 맞대 본다. 예로 든 Vishay의 D11/CRCW0603 e3 후막 저항은 저항값 범위에 1 kΩ이 들어 있다.</p>
           <p className="leading-7">2026년 4월 개정 데이터시트 2쪽은 이 크기에 대해 70 °C 기준 전력을 <strong>표준 동작</strong> 0.10 W, 확장 동작 0.125 W로 따로 표시한다.</p>
           <p className="leading-7">본문 회로의 첫 부품이 내는 51.84 mW는 표준 0.10 W보다 낮다. 하지만 그 사실만으로 어떤 기판·주변 온도에서도 안전하다고 결론낼 수는 없다.</p>
           <p className="leading-7">같은 가상 1 kΩ을 갈림길 없이 12 V에 직접 연결하면 12²/1000=0.144 W, 곧 144 mW다. 표준 0.10 W는 물론 확장 0.125 W도 넘는다. 제품의 전압 한계와 저항 허용차도 따로 확인해야 한다.</p>

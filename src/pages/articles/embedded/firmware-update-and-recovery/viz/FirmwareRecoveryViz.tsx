@@ -2,7 +2,7 @@ import { useState } from "react";
 import VizFrame from "@/components/viz/VizFrame";
 const STEPS=[
  {label:"v1 정상",primary:"v1 · 실행",secondary:"비어 있음",next:"v1 유지",detail:"현재 앱을 그대로 실행한다."},
- {label:"v2 받는 중",primary:"v1 · 실행",secondary:"v2 · 불완전",next:"차단되면 v1",detail:"완성·검증 전에는 시험 상태를 기록하지 않는다."},
+ {label:"v2 받는 중",primary:"v1 · 실행",secondary:"v2 · 불완전",next:"끊기면 v1",detail:"완성·검증 전에는 시험 상태를 기록하지 않는다."},
  {label:"검증 완료",primary:"v1 · 실행",secondary:"v2 · 유효",next:"TEST 교체",detail:"해시·서명을 확인한 후보만 시험 대상으로 표시한다."},
  {label:"v2 시험",primary:"v2 · 시험",secondary:"v1 · 보존",next:"미확정이면 v1",detail:"제품 자가 검사를 통과해야 v2를 확정한다."},
  {label:"v2 확정",primary:"v2 · 확정",secondary:"v1 · 보존",next:"v2 유지",detail:"이미지 OK를 기록한 뒤에는 다음 부팅도 v2다."},

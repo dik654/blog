@@ -115,7 +115,7 @@ return <div className="space-y-16">
           ]}
           terms={[
             { symbol: "H", name: "복소 진폭 비", description: "축전기 출력의 진폭과 위상을 입력에 대한 비로 담는다." },
-            { symbol: "R,C", name: "저항·용량", description: "가정한 1 kΩ과 1 µF다." },
+            { symbol: "R,C", name: "저항·정전용량", description: "가정한 1 kΩ과 1 µF다." },
           ]}
           assumptions={["출력은 축전기 양단에서 읽고, 5 V는 RMS가 아닌 최대 진폭이다.", "정현파 정상 상태이며 선형·집중 소자 회로를 둔다."]}
           interpretation="초당 약 159번 반복하면 출력 최대 진폭은 약 3.54 V, 위상은 −45°다."

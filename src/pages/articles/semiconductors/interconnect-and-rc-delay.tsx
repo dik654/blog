@@ -103,7 +103,7 @@ return <div className="space-y-16">
 <section id="limits" data-teach-level="7" className="scroll-mt-20">
 <h2 className="mb-6 text-2xl font-bold">12. 정확한 도착 시각은 파형과 배치에서 다시 구한다</h2>
 <StepThresholdViz />
-<div className="prose prose-neutral my-6 max-w-none dark:prose-invert"><p className="leading-7">배선을 뺀 가장 단순한 500 Ω·20 fF 회로에서조차 RC=10 ps는 50% 도달 시각과 다르다. 전압이 순간적으로 바뀌는 이상적인 경우에 50% 도달 시각은 RC×ln2≈6.93 ps다. 배선을 더해 저장점이 여럿이 된 회로에서는 첫 모멘트에 이 계수 하나를 곱한다고 정확한 답이 나오지 않는다.</p></div><div className="prose prose-neutral my-6 max-w-none dark:prose-invert">
+<div className="prose prose-neutral my-6 max-w-none dark:prose-invert"><p className="leading-7">배선을 뺀 가장 단순한 500 Ω·20 fF 회로에서조차 RC=10 ps는 50% 도달 시각과 다르다. 전압이 순간적으로 바뀌는 이상적인 경우에 50% 도달 시각은 RC×ln2≈6.93 ps다. 배선을 더해 저장 노드가 여럿이 된 회로에서는 첫 모멘트에 이 계수 하나를 곱한다고 정확한 답이 나오지 않는다.</p></div><div className="prose prose-neutral my-6 max-w-none dark:prose-invert">
       <p className="leading-7">Elmore 식은 수동 RC망의 응답을 빠르게 비교하는 척도다. 실제 50% 도착 시각에는 구동 트랜지스터의 비선형 출력, 입력 스위칭 문턱, 인접 선 결합, 긴 선의 유도성, 버퍼 삽입과 층별 기하가 끼어든다. 그래서 배치를 마친 뒤 추출한 R·C망으로 파형과 타이밍을 다시 분석해야 한다.</p>
       <p className="leading-7">도핑·노광 글에서 본 것이 소자 자체를 만드는 조건이었다면, 여기서 더한 것은 소자 사이를 잇는 데 드는 시간이다. 남은 질문은 결함이 있을 때 몇 개의 다이가 실제로 동작하고, 패키징과 시험을 거친 뒤 몇 개가 남느냐다.</p>
       <p className="leading-7"><strong>읽고 나서 예측해 보자.</strong> 기준 74 ps에서 출력 저항이 담당하는 시간은 얼마일까? (답: 8·9절) 길이를 두 배로 했을 때 네 배가 되는 항은 무엇일까? (답: 10절) 배선 용량만 절반으로 하면 출력 저항 항은 얼마가 될까? (답: 11절)</p>
