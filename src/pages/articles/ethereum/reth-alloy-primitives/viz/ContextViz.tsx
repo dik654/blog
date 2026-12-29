@@ -15,12 +15,12 @@ const SCENES = [
 ] as const;
 
 const NOTES = [
-  "Alloy 1.6.1 문서의 실제 예시를 사용합니다. 보내는 주소는 20바이트 Address이고 nonce는 u64 값 1입니다.",
-  "주소는 20바이트 문자열이라 길이 표시 0x94를 앞에 붙입니다. nonce 1은 한 바이트 0x01만으로 표현합니다.",
-  "두 필드의 payload는 22바이트입니다. 짧은 RLP 목록 머리 0xd6을 붙이면 전체 23바이트가 됩니다.",
-  "alloy-rlp 0.3.16의 decode_exact는 두 값을 복원한 뒤 남은 바이트가 0인지 확인합니다. 뒤에 0x00이 붙으면 실패합니다.",
-  "정확히 그 23바이트를 Keccak-256에 넣어 32바이트 B256 digest를 계산합니다. SHA3-256과 같은 이름으로 뭉뚱그리지 않습니다.",
-  "digest의 마지막 20바이트를 새 Address로 사용합니다. 중간 바이트가 하나만 달라도 해시와 결과 주소가 모두 달라집니다.",
+  "앨로이 1.6.1 문서의 예시다. 보내는 주소는 20바이트의 Address이고 순번은 u64 값 1이다.",
+  "주소 앞에 길이가 20바이트라는 표시인 0x94를 붙인다. 순번 1은 0x01 한 바이트로 적는다.",
+  "두 필드는 합쳐서 22바이트다. 짧은 RLP 목록을 나타내는 0xd6을 앞에 붙이면 전체 길이는 23바이트다.",
+  "alloy-rlp 0.3.16의 decode_exact는 두 값을 읽고 남은 바이트가 0인지 확인한다. 뒤에 0x00이 붙으면 실패한다.",
+  "이 23바이트를 Keccak-256에 넣고 32바이트의 B256을 받는다. SHA3-256과는 구분해 쓴다.",
+  "결과의 마지막 20바이트가 새 주소다. 중간에 한 바이트라도 다르면 해시 결과와 주소도 달라질 수 있다.",
 ] as const;
 
 const STEPS = [
@@ -39,10 +39,10 @@ const CREATED = "e33c6e89e69d085897f98e92b06ebd541d1daa99";
 
 const SNAPSHOTS = [
   { kind: "Address + u64", bytes: "아직 만들지 않음", check: "폭 확인", result: "입력 의미 고정" },
-  { kind: "RLP 필드 2개", bytes: `94${SENDER} · 01`, check: "20B + 1B", result: "각 필드가 한 표현을 가짐" },
-  { kind: "RLP 목록", bytes: RLP, check: "23바이트", result: "hash 입력 확정" },
+  { kind: "RLP 필드 2개", bytes: `94${SENDER} · 01`, check: "20B + 1B", result: "각 필드를 표준 형식으로 씀" },
+  { kind: "RLP 목록", bytes: RLP, check: "23바이트", result: "해시 함수에 넣을 값" },
   { kind: "Address + u64", bytes: RLP, check: "남은 바이트 0", result: "원래 값과 일치" },
-  { kind: "B256", bytes: DIGEST, check: "Keccak-256", result: "32바이트 digest" },
+  { kind: "B256", bytes: DIGEST, check: "Keccak-256", result: "32바이트 결과" },
   { kind: "Address", bytes: CREATED, check: "digest[12..32]", result: "계약 주소 확정" },
 ] as const;
 
@@ -54,9 +54,9 @@ export default function ContextViz() {
   return (
     <VizFrame
       eyebrow="한 값의 이동 · 타입 → 바이트 → 해시"
-      title="보내는 주소와 nonce 1이 새 계약 주소가 되는 과정을 끝까지 추적합니다"
-      description="Alloy 1.6.1의 CREATE 예시를 같은 식별자로 따라갑니다. 재생은 직접 시작하며 마지막 장면에서 멈춥니다."
-      note="입력과 결과는 Alloy 1.6.1 address.rs의 공식 예시입니다. RLP 바이트와 Keccak digest는 같은 입력으로 다시 계산해 확인했습니다."
+      title="보내는 주소와 순번 1이 어떻게 새 계약 주소가 될까?"
+      description="앨로이 1.6.1의 CREATE 예시를 순서대로 보여 준다. 재생을 누르면 시작하고 마지막 장면에서 멈춘다."
+      note="입력과 결과는 앨로이 1.6.1의 address.rs에 나오는 공식 예시다. 같은 값으로 RLP 목록을 만들고 Keccak-256 결과까지 확인했다."
       canvasClassName="px-2 py-2 sm:p-5"
     >
       <div
@@ -65,7 +65,7 @@ export default function ContextViz() {
         data-reth-alloy-scene={active}
         tabIndex={0}
         role="group"
-        aria-label="주소와 nonce를 RLP로 직렬화하고 해시해 새 계약 주소를 만드는 과정"
+        aria-label="보내는 주소와 순번을 RLP로 적고 해시 함수에 넣어 새 계약 주소를 얻는 과정"
         onKeyDown={scenes.onKeyDown}
         className="outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
       >
@@ -74,7 +74,7 @@ export default function ContextViz() {
           aria-label="고정 입력"
         >
           <div className="min-w-0 bg-background px-3 py-2.5">
-            <p className="text-[9px] font-bold text-muted-foreground">보내는 Address · 20바이트</p>
+            <p className="text-[9px] font-bold text-muted-foreground">보내는 주소 · 20바이트</p>
             <p className="mt-1 break-all font-mono text-[10px] font-bold leading-4 sm:text-xs">0x{SENDER}</p>
           </div>
           <div className="min-w-0 bg-background px-2 py-2.5 text-center">

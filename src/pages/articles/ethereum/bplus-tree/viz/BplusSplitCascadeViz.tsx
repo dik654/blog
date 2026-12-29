@@ -113,24 +113,24 @@ const STATES: readonly TreeState[] = [
 
 const SCENES = [
   {
-    label: "leaf가 넘칩니다",
-    summary: "leaf 용량 4 → 다섯 항목",
-    note: "용량 4인 leaf [10,20,30,40]에 25가 들어가 다섯 항목이 됩니다(본문의 예). 빨간 칸이 용량을 넘은 자리입니다. 이 그림에서는 internal page가 child를 최대 3개까지 가리킨다고 가정합니다.",
+    label: "잎에 한 칸이 모자란다",
+    summary: "잎 용량 4 → 다섯 항목",
+    note: "네 칸짜리 잎 [10,20,30,40]에 25가 들어와 다섯 항목이 된다. 빨간 칸은 용량을 넘은 자리다. 이 그림에서는 내부 페이지가 자식을 최대 3개 가리킨다고 가정한다.",
   },
   {
-    label: "leaf 분할 → parent가 넘침",
-    summary: "parent의 child 3개 → 4개",
-    note: "Leaf를 [10,20]과 [25,30,40]으로 나누고 parent에 새 right leaf의 경계 25와 downlink를 올립니다. Parent가 이미 child 3개로 가득 차 있었다면(가정) 이제 parent가 넘칩니다.",
+    label: "잎 분할 → 부모 용량 초과",
+    summary: "부모의 자식 3개 → 4개",
+    note: "잎을 [10,20]과 [25,30,40]으로 나눈다. 부모에는 오른쪽 잎의 첫 키 25와 그 잎의 위치를 추가한다. 이미 자식 3개를 둔 부모라면 한 칸이 모자란다.",
   },
   {
-    label: "parent 분할 → root가 넘침",
-    summary: "root의 child 3개 → 4개",
-    note: "Parent도 둘로 나뉘고 새 parent의 경계가 root로 올라갑니다. 여기까지는 어느 leaf의 깊이도 바뀌지 않았습니다. Root에서 leaf까지는 여전히 page 3장입니다.",
+    label: "부모 분할 → 뿌리 용량 초과",
+    summary: "뿌리의 자식 3개 → 4개",
+    note: "부모도 둘로 나누고 새 부모가 생긴 곳의 경계와 위치를 뿌리에 추가한다. 여기까지는 잎의 깊이가 바뀌지 않는다. 뿌리에서 잎까지 여전히 3장을 거친다.",
   },
   {
-    label: "root 분할 → 새 root",
-    summary: "모든 leaf 경로 3장 → 4장",
-    note: "Root가 나뉘면 그 위에 새 root가 하나 생깁니다. 새 page가 맨 위에 붙으므로 모든 leaf의 경로가 함께 한 단계 길어지고, leaf는 계속 같은 깊이에 있습니다.",
+    label: "뿌리 분할 → 새 뿌리",
+    summary: "모든 잎까지의 경로 3장 → 4장",
+    note: "뿌리가 나뉘면 그 위에 새 뿌리가 생긴다. 모든 잎까지의 길이 함께 한 단계 늘어나므로 잎의 깊이는 서로 같다.",
   },
 ] as const;
 
@@ -197,16 +197,16 @@ export default function BplusSplitCascadeViz() {
   return (
     <BplusSceneShell
       eyebrow="분할의 전파"
-      title="분할은 위로 올라가고, root가 나뉠 때만 높이가 늘어납니다"
-      description="작은 칸 하나가 page 안의 자리 하나입니다. 채운 칸은 회색, 이번 장면에서 바뀐 page는 파란색, 용량을 넘은 자리는 빨간색입니다. 교과서적 모형이며 internal 용량 3은 설명용 가정입니다."
-      ariaLabel="leaf 분할이 parent와 root로 전파되고 root 분할 때 모든 leaf 경로가 한 단계 길어지는 과정"
+      title="뿌리가 나뉠 때 모든 잎의 깊이가 한 단계 늘어난다"
+      description="작은 칸 하나가 한 페이지의 자리 하나다. 채운 칸은 회색, 방금 바뀐 페이지는 파란색, 용량을 넘은 자리는 빨간색이다. 교과서 모형에서 내부 페이지의 용량을 3으로 가정했다."
+      ariaLabel="잎을 나눈 뒤 부모와 뿌리를 차례로 나누고 새 뿌리가 생겨 높이가 한 단계 늘어나는 과정"
       scenes={SCENES}
       render={(active) => {
         const state = STATES[active];
         return (
           <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto h-auto w-full max-w-[560px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>
             <text x={8} y={LEVEL_Y[0] + 13} fontSize={12} fontWeight={700} fill={state.pages === 4 ? BLUE : INK}>
-              root → leaf: page {state.pages}장
+              뿌리에서 잎까지 {state.pages}장
             </text>
             {state.nodes.map((node) => (
               <Node key={`${node.level}-${node.childXs.join("-")}`} node={node} />
@@ -215,7 +215,7 @@ export default function BplusSplitCascadeViz() {
               <Leaf key={leaf.slot} leaf={leaf} />
             ))}
             <line x1={8} x2={W - 8} y1={LEVEL_Y[3] + BOX_H + 8} y2={LEVEL_Y[3] + BOX_H + 8} stroke={GRAY} strokeWidth={1} strokeDasharray="3 3" />
-            <text x={8} y={LEVEL_Y[3] + BOX_H + 24} fontSize={12} fill={INK}>모든 leaf가 같은 깊이</text>
+            <text x={8} y={LEVEL_Y[3] + BOX_H + 24} fontSize={12} fill={INK}>잎은 모두 같은 깊이</text>
           </svg>
         );
       }}

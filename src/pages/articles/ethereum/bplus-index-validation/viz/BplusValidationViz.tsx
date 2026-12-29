@@ -1,3 +1,4 @@
+import { StableSceneStack } from "@/components/viz/StableSceneStack";
 import {
   AnimatedSceneControls,
   StaticSceneList,
@@ -15,21 +16,21 @@ const SCENES = [
 ] as const;
 
 const NOTES = [
-  "Source SHA, page format, comparator, duplicate 정책, 점유율, sync 방식, filesystem, 장비와 operation trace를 한 manifest에 고정합니다.",
-  "Candidate index와 독립 ordered-map oracle에 insert·delete·point·range 연산을 같은 순서로 넣습니다. 두 상태의 writer는 서로 분리합니다.",
-  "Empty, capacity−1, capacity, capacity+1, root growth, 구현이 지원하는 redistribution·merge·root shrink를 의도적으로 통과시킵니다.",
-  "Page write, parent downlink, root·meta·free-list 공개 전후에서 격리된 실험 프로세스만 종료합니다. 운영 데이터에는 장애를 주입하지 않습니다.",
-  "재시작 뒤 모든 key와 range 결과, page graph 불변식을 oracle과 대조합니다. PostgreSQL을 시험한다면 amcheck는 추가 증거이지 완전한 무결성 증명은 아닙니다.",
-  "정확성과 복구를 통과한 run에서만 page read/write, 높이, 공간, p50·p99를 비교합니다. 결과가 없으면 ADR은 proposed이며 우위는 미측정입니다.",
+  "한 실행 기록표에 소스 커밋과 페이지 형식, 비교 규칙과 중복 키 처리, 점유율, 동기화 방식, 파일 시스템과 장비, 작업 순서를 정해 둔다.",
+  "색인과 독립된 정렬 맵에 삽입과 삭제, 단건 및 범위 조회를 같은 순서로 준다. 색인과 대조표는 서로 다른 프로그램이 만든다.",
+  "빈 경우와 용량의 앞뒤, 뿌리가 한 층 높아지는 경우를 본다. 삭제 뒤에 재분배와 병합, 뿌리 줄이기를 지원하면 그 경우도 확인한다.",
+  "페이지를 쓰고 부모와 연결할 때, 뿌리와 메타데이터, 빈 페이지 목록을 반영할 때 전후를 나눠 살핀다. 별도 환경의 시험 프로그램만 종료한다. 운영 자료는 쓰지 않는다.",
+  "다시 연 뒤 단건과 범위 조회 결과를 대조하고 페이지 구조도 확인한다. PostgreSQL의 amcheck를 추가해도 모든 손상을 찾아낸다고 보장할 수는 없다.",
+  "정확성과 복구가 확인된 경우에만 페이지 읽기와 쓰기, 높이와 공간, p50과 p99를 비교한다. 결과가 없으면 설계 결정 기록(ADR)은 제안 단계이며 우열은 미측정이다.",
 ] as const;
 
 const OUTPUTS = [
-  ["manifest", "bplus-run-v1", "판정", "비교 조건 고정"],
-  ["trace", "ops-017 · seed 23", "판정", "candidate ↔ oracle"],
-  ["boundary", "capacity+1 · root split", "판정", "불변식 검사"],
-  ["kill point", "parent publish 직전", "판정", "재시작 대기"],
-  ["reopen", "point·range·graph", "판정", "결과 미측정"],
-  ["receipt", "correctness → cost", "판정", "proposed"],
+  ["실행 기록표", "bplus-run-v1", "판정", "비교 조건 고정"],
+  ["작업 기록", "ops-017 · seed 23", "판정", "색인 ↔ 대조표"],
+  ["입력 경계", "용량+1 · 뿌리 분할", "판정", "불변식 검사"],
+  ["종료 지점", "부모 연결 직전", "판정", "재시작 대기"],
+  ["다시 열기", "단건·범위·연결", "판정", "결과 미측정"],
+  ["시험 결과", "정확성 → 비용", "판정", "제안 단계"],
 ] as const;
 
 export default function BplusValidationViz() {
@@ -39,10 +40,10 @@ export default function BplusValidationViz() {
 
   return (
     <VizFrame
-      eyebrow="실무 경로 · page graph 검증"
-      title="같은 연산을 재생하고, 끊어 보고, 다시 열어 대조합니다"
-      description="성능 숫자보다 먼저 page graph와 조회 결과가 복구되는지를 증명하는 순서입니다."
-      note="Operation 수·자료 크기·장비·통과 기준과 결과는 아직 대상 환경에서 측정하지 않았습니다. 그림의 식별자는 실험 구조를 설명하기 위한 가정입니다."
+      eyebrow="페이지를 연결하는 구조와 조회 결과"
+      title="같은 작업을 실행하고 도중에 종료한 뒤 다시 열어 본다"
+      description="파일에서 연결을 복원할 수 있는지, 원래 키와 범위를 읽을 수 있는지 확인한 뒤에 성능을 잰다."
+      note="그림의 식별자는 설명용 예시다. 대상 환경에서 작업 수와 자료량, 장비와 통과 기준을 아직 정하지 않았다. 측정 결과도 없다."
       canvasClassName="px-2 py-2 sm:p-5"
     >
       <div
@@ -51,11 +52,11 @@ export default function BplusValidationViz() {
         data-bplus-validation-scene={active}
         tabIndex={0}
         role="group"
-        aria-label="B+ tree 구현 조건을 고정하고 연산과 장애 복구를 검증해 결정으로 남기는 과정"
+        aria-label="B+ 트리의 조건을 고정하고 작업과 복구를 시험해 결정의 근거를 남기는 과정"
         onKeyDown={scenes.onKeyDown}
         className="outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
       >
-        <div className="grid grid-cols-3 gap-px bg-border p-px lg:grid-cols-6" aria-label="B+ tree 검증의 여섯 단계">
+        <div className="grid grid-cols-3 gap-px bg-border p-px lg:grid-cols-6" aria-label="B+ 트리 검증의 여섯 단계">
           {SCENES.map((label, index) => (
             <div key={label} className={`min-w-0 bg-background px-2 py-2.5 ${index === active ? "text-foreground" : "text-muted-foreground"}`}>
               <span className={`mb-2 block h-1 w-7 ${index === active ? "bg-primary" : index < active ? "bg-primary/35" : "bg-border"}`} />
@@ -66,13 +67,13 @@ export default function BplusValidationViz() {
         </div>
 
         <div className="mt-3 grid gap-2 sm:hidden">
-          <section className="min-w-0 border border-border bg-background p-3" aria-label="실험의 상태 소유자">
-            <p className="text-[10px] font-bold text-muted-foreground">서로 다른 상태 소유자</p>
-            <div className="mt-2 grid grid-cols-2 gap-px bg-border p-px text-[10px] leading-4">
-              <div className="min-w-0 bg-background p-2"><strong className="block text-xs">Harness</strong><span className="text-muted-foreground">manifest·trace·receipt</span></div>
-              <div className="min-w-0 bg-background p-2"><strong className="block text-xs">Candidate</strong><span className="text-muted-foreground">page graph·index files</span></div>
-              <div className="min-w-0 bg-background p-2"><strong className="block text-xs">Oracle</strong><span className="text-muted-foreground">기대 key·range 결과</span></div>
-              <div className="min-w-0 bg-background p-2"><strong className="block text-xs">Collector</strong><span className="text-muted-foreground">읽기 전용 raw metrics</span></div>
+          <section className="min-w-0 border border-border bg-background p-3" aria-label="시험에서 기록을 담당하는 곳">
+            <p className="text-[10px] font-bold text-muted-foreground">기록 항목과 담당</p>
+            <div className="mt-2 grid min-h-20 grid-cols-2 gap-px bg-border p-px text-[10px] leading-4">
+              <div className="min-w-0 bg-background p-2"><strong className="block text-xs">시험 프로그램</strong><span className="text-muted-foreground">조건과 작업, 결과</span></div>
+              <div className="min-w-0 bg-background p-2"><strong className="block text-xs">시험 대상</strong><span className="text-muted-foreground">페이지 연결과 파일</span></div>
+              <div className="min-w-0 bg-background p-2"><strong className="block text-xs">대조표</strong><span className="text-muted-foreground">단건과 범위의 기대 결과</span></div>
+              <div className="min-w-0 bg-background p-2"><strong className="block text-xs">수집기</strong><span className="text-muted-foreground">읽기 전용 원자료</span></div>
             </div>
           </section>
 
@@ -88,24 +89,22 @@ export default function BplusValidationViz() {
                 <p className="mt-1 break-keep text-xs font-black leading-4">{output[3]}</p>
               </div>
             </div>
-            {active >= 2 ? (
-              <div className="mt-2 grid grid-cols-3 gap-px bg-border p-px text-center">
-                <div className="bg-background px-1 py-1.5"><span className="block text-[9px] text-muted-foreground">point</span><strong className="block text-[10px]">대조</strong></div>
-                <div className="bg-background px-1 py-1.5"><span className="block text-[9px] text-muted-foreground">range</span><strong className="block text-[10px]">대조</strong></div>
-                <div className="bg-background px-1 py-1.5"><span className="block text-[9px] text-muted-foreground">graph</span><strong className="block text-[10px] text-primary">검사</strong></div>
-              </div>
-            ) : null}
+            <div className="mt-2 grid grid-cols-3 gap-px bg-border p-px text-center" style={{ visibility: active >= 2 ? "visible" : "hidden" }} aria-hidden={active < 2}>
+              <div className="bg-background px-1 py-1.5"><span className="block text-[9px] text-muted-foreground">단건</span><strong className="block text-[10px]">대조</strong></div>
+              <div className="bg-background px-1 py-1.5"><span className="block text-[9px] text-muted-foreground">범위</span><strong className="block text-[10px]">대조</strong></div>
+              <div className="bg-background px-1 py-1.5"><span className="block text-[9px] text-muted-foreground">연결</span><strong className="block text-[10px] text-primary">검사</strong></div>
+            </div>
           </section>
         </div>
 
         <div className="mt-3 hidden gap-px bg-border p-px sm:grid sm:grid-cols-2">
-          <section className="min-w-0 bg-background p-4" aria-label="실험의 상태 소유자">
-            <p className="text-[10px] font-bold text-muted-foreground">서로 다른 상태 소유자</p>
+          <section className="min-w-0 bg-background p-4" aria-label="시험에서 기록을 담당하는 곳">
+            <p className="text-[10px] font-bold text-muted-foreground">기록 항목과 담당</p>
             <div className="mt-3 grid gap-px bg-border p-px text-xs leading-5">
-              <div className="bg-background px-3 py-2.5"><strong>Harness</strong><span className="ml-2 text-muted-foreground">manifest·trace·receipt</span></div>
-              <div className="bg-background px-3 py-2.5"><strong>Candidate</strong><span className="ml-2 text-muted-foreground">page graph·index files</span></div>
-              <div className="bg-background px-3 py-2.5"><strong>Oracle</strong><span className="ml-2 text-muted-foreground">기대 key·range 결과</span></div>
-              <div className="bg-background px-3 py-2.5"><strong>Collector</strong><span className="ml-2 text-muted-foreground">읽기 전용 raw metrics</span></div>
+              <div className="bg-background px-3 py-2.5"><strong>시험 프로그램</strong><span className="ml-2 text-muted-foreground">조건과 작업, 결과</span></div>
+              <div className="bg-background px-3 py-2.5"><strong>시험 대상</strong><span className="ml-2 text-muted-foreground">페이지 연결과 파일</span></div>
+              <div className="bg-background px-3 py-2.5"><strong>대조표</strong><span className="ml-2 text-muted-foreground">단건과 범위의 기대 결과</span></div>
+              <div className="bg-background px-3 py-2.5"><strong>수집기</strong><span className="ml-2 text-muted-foreground">읽기 전용 원자료</span></div>
             </div>
           </section>
 
@@ -119,25 +118,28 @@ export default function BplusValidationViz() {
               <span className="text-[9px] font-bold text-muted-foreground">{output[2]}</span>
               <p className="mt-1 break-keep text-sm font-black">{output[3]}</p>
             </div>
-            {active >= 2 ? (
-              <div className="mt-3 grid grid-cols-3 gap-px bg-border p-px text-center">
-                <div className="bg-background px-2 py-2"><span className="block text-[9px] text-muted-foreground">point</span><strong className="mt-1 block text-xs">대조</strong></div>
-                <div className="bg-background px-2 py-2"><span className="block text-[9px] text-muted-foreground">range</span><strong className="mt-1 block text-xs">대조</strong></div>
-                <div className="bg-background px-2 py-2"><span className="block text-[9px] text-muted-foreground">graph</span><strong className="mt-1 block text-xs text-primary">검사</strong></div>
-              </div>
-            ) : null}
+            <div className="mt-3 grid grid-cols-3 gap-px bg-border p-px text-center" style={{ visibility: active >= 2 ? "visible" : "hidden" }} aria-hidden={active < 2}>
+              <div className="bg-background px-2 py-2"><span className="block text-[9px] text-muted-foreground">단건</span><strong className="mt-1 block text-xs">대조</strong></div>
+              <div className="bg-background px-2 py-2"><span className="block text-[9px] text-muted-foreground">범위</span><strong className="mt-1 block text-xs">대조</strong></div>
+              <div className="bg-background px-2 py-2"><span className="block text-[9px] text-muted-foreground">연결</span><strong className="mt-1 block text-xs text-primary">검사</strong></div>
+            </div>
           </section>
         </div>
 
-        <p data-scene-note className="mt-3 min-h-24 border-l-2 border-primary/50 pl-3 text-xs leading-5 text-muted-foreground sm:min-h-16 sm:pl-4 sm:text-sm sm:leading-6">
-          {NOTES[active]}
-        </p>
+        <StableSceneStack
+          active={active}
+          scenes={NOTES.map((note, index) => (
+            index === active
+              ? <p key={index} data-scene-note className="mt-3 min-h-24 border-l-2 border-primary/50 pl-3 text-xs leading-5 text-muted-foreground sm:min-h-16 sm:pl-4 sm:text-sm sm:leading-6">{note}</p>
+              : <p key={index} className="mt-3 min-h-24 border-l-2 border-primary/50 pl-3 text-xs leading-5 text-muted-foreground sm:min-h-16 sm:pl-4 sm:text-sm sm:leading-6">{note}</p>
+          ))}
+        />
 
         <AnimatedSceneControls
           {...scenes}
           labels={SCENES}
           controlLabels={["고정", "재생", "경계", "종료", "대조", "결정"]}
-          playLabel="B+ tree 검증 과정 재생"
+          playLabel="B+ 트리 검증 과정 재생"
           className="mt-0 sm:mt-4 [&_[data-viz-desktop-controls]>button]:min-w-0 [&_[data-viz-desktop-controls]>button:last-child]:w-24"
         />
       </div>

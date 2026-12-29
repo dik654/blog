@@ -15,34 +15,31 @@ export default function Hardfork({
   return (
     <section id="hardfork" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        바뀌는 시점은 해당 좌표로 판정합니다
+        시각 1,000에서 어떤 규칙을 적용할까
       </h2>
       <HardforkDetailViz onOpenCode={open} />
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p>
-          규칙 변경에는 “어느 이름의 업그레이드인가”와 “언제부터 적용하는가”가 함께 필요합니다. Reth v2.8.1은 이름과 조건을
-          순서가 있는 목록에 보관하고, 빠른 이름 조회용 맵도 함께 둡니다. 예전 글의 “BTreeMap이 순서를 만든다”는 설명은 현재
-          구현과 다릅니다. 표준 빌드에서는 순서를 <code>Vec</code>이 보존하고 조회는 <code>FxHashMap</code>이 맡습니다.
+          규칙을 바꿀 때는 어떤 규칙을 언제부터 적용할지 정한다. Reth v2.8.1은 이름과 적용 조건을 목록에 순서대로 보관한다. 표준 빌드에서 순서를 유지하는 자료구조는 <code>Vec</code>이다. 이름으로 조건을 빨리 찾을 때는 <code>FxHashMap</code>을 쓴다. 이 판에서 <code>BTreeMap</code>의 정렬 순서로 일정을 정하면 안 된다.
           <CodeViewButton onClick={() => open("chain-hardforks")} />
         </p>
         <p>
-          조건은 <strong>활성화 조건(ForkCondition)</strong>이라는 구분된 형식으로 표현합니다. 블록 번호 조건은 후보 블록 번호를,
-          시각 조건은 후보 헤더 시각을 봅니다. 누적 난이도 조건은 현재 블록의 난이도를 뺀 직전 누적 난이도를 문턱값과 비교하며,
-          비활성 조건은 언제나 거짓입니다.
+          <code>ForkCondition</code>은 적용 조건을 네 가지로 구분한다. 번호로 정한 규칙이라면 후보 블록 번호를 보고 시각을 정했다면 머리글에 적힌 시각을 본다. 누적 난이도 조건(TTD)은 현재 블록의 난이도를 뺀 직전 누적값을 기준과 비교한다. 비활성 조건은 언제나 거짓이다.
           <CodeViewButton onClick={() => open("fork-condition")} />
         </p>
       </div>
 
       <ExplainedFormula
-        question="현재 후보 블록에서 조건 f가 활성인가?"
-        idea="조건이 지정한 좌표만 비교합니다. 블록 번호를 시각으로 환산하거나 평균 블록 시간을 이용해 다른 좌표를 추정하지 않습니다."
+        question="이 블록에 규칙 f를 적용할까?"
+        idea="조건에서 지정한 값끼리 비교한다. 시각 조건을 판단하려고 블록 번호와 평균 블록 시간으로 시각을 추정하지 않는다."
         formula={String.raw`\begin{aligned}
           a_B(n)&=[n\ge N_f]\\
           a_T(t)&=[t\ge T_f]\\
           a_D(D,d)&=[\max(D-d,0)\ge D_f]\\
           a_N&=0
         \end{aligned}`}
+        mobileFormula={"\\begin{gathered}a_B(n)=[n\\ge N_f]\\\\a_T(t)=[t\\ge T_f]\\\\a_D(D,d)=\\\\{}[\\max(D-d,0)\\ge D_f]\\\\a_N=0\\end{gathered}"}
         annotatedFormula={String.raw`\begin{aligned}
           a_B(n)&=\underbrace{[n\ge N_f]}_{\text{후보 블록 번호}}\\
           a_T(t)&=\underbrace{[t\ge T_f]}_{\text{후보 헤더 시각}}\\
@@ -50,50 +47,45 @@ export default function Hardfork({
           a_N&=\underbrace{0}_{\text{항상 비활성}}
         \end{aligned}`}
         operations={[
-          { expression: String.raw`[n\ge N_f]`, annotation: ["블록 번호 조건은 후보 번호만 비교합니다.", "Block(100)이면 n=99는 거짓이고 n=100은 참입니다."] },
-          { expression: String.raw`[t\ge T_f]`, annotation: ["시각 조건은 후보 헤더의 Unix 시각을 비교합니다.", "Timestamp(1,000)이면 t=999는 거짓이고 t=1,000은 참입니다."] },
-          { expression: String.raw`[\max(D-d,0)\ge D_f]`, annotation: ["현재 누적 난이도 D에서 현재 블록 난이도 d를 빼 직전 값을 얻습니다.", "포화 뺄셈으로 0보다 작아지지 않게 한 뒤 문턱값과 비교합니다."] },
-          { expression: String.raw`0`, annotation: ["Never 조건은 어떤 후보 문맥에서도 활성화되지 않습니다."] },
+          { expression: String.raw`[n\ge N_f]`, annotation: ["블록 번호 조건은 후보 번호만 비교한다.", "Block(100)이면 n=99는 거짓이고 n=100은 참이다."] },
+          { expression: String.raw`[t\ge T_f]`, annotation: ["시각 조건은 후보 헤더의 유닉스 시각을 비교한다.", "Timestamp(1,000)이면 t=999는 거짓이고 t=1,000은 참이다."] },
+          { expression: String.raw`[\max(D-d,0)\ge D_f]`, annotation: ["현재 누적 난이도 D에서 현재 블록 난이도 d를 빼 직전 값을 얻는다.", "포화 뺄셈으로 0보다 작아지지 않게 한 뒤 기준과 비교한다."] },
+          { expression: String.raw`0`, annotation: ["Never 조건은 어떤 후보 문맥에서도 활성화되지 않는다."] },
         ]}
         terms={[
-          { symbol: "n", name: "후보 블록 번호", description: "지금 검사하는 블록의 번호입니다." },
-          { symbol: "t", name: "후보 헤더 시각", description: "지금 검사하는 헤더의 Unix 시각입니다." },
-          { symbol: "N_f", name: "활성화 블록", description: "블록 번호 조건이 처음 참이 되는 번호입니다." },
-          { symbol: "T_f", name: "활성화 시각", description: "시각 조건이 처음 참이 되는 값입니다." },
-          { symbol: "D,d,D_f", name: "난이도 값", description: "현재 누적 난이도, 현재 블록 난이도, 전환 문턱값입니다." },
-          { symbol: "a_B,a_T,a_D,a_N", name: "조건별 결과", description: "각 조건을 선택했을 때 얻는 참·거짓입니다." },
+          { symbol: "n", name: "후보 블록 번호", description: "지금 검사하는 블록의 번호다." },
+          { symbol: "t", name: "후보 헤더 시각", description: "지금 검사하는 헤더의 유닉스 시각이다." },
+          { symbol: "N_f", name: "활성화 블록", description: "블록 번호 조건이 처음 참이 되는 번호다." },
+          { symbol: "T_f", name: "활성화 시각", description: "시각 조건이 처음 참이 되는 값이다." },
+          { symbol: "D,d,D_f", name: "난이도 값", description: "현재 누적 난이도, 현재 블록 난이도, 전환 기준값이다." },
+          { symbol: "a_B,a_T,a_D,a_N", name: "조건별 결과", description: "각 조건을 선택했을 때 얻는 참과 거짓을 나타낸다." },
         ]}
         assumptions={[
-          "모든 판단 경로가 같은 ChainSpec과 같은 후보 블록 문맥을 사용합니다.",
-          "TTD 판정식은 Reth v2.8.1이 고정한 alloy-hardforks 0.4.11의 active_at_ttd 구현을 따릅니다.",
+          "판단할 때 같은 체인 명세와 블록 후보의 조건을 쓴다.",
+          "TTD 식은 Reth v2.8.1이 사용하는 alloy-hardforks 0.4.11의 active_at_ttd를 따른다.",
         ]}
-        interpretation="설명용 시각 조건 1,000에서는 999가 이전 규칙을, 1,000이 새 규칙을 고릅니다. 이 판정은 어느 규칙을 쓸지만 정하며, 그 규칙으로 계산한 블록이 유효한지는 이후 검증이 따로 확인합니다."
+        interpretation="변경 시각이 1,000이면 후보 시각 999에서는 이전 규칙을 쓰고 1,000부터 새 규칙을 쓴다. 어떤 규칙을 쓸지 정한 뒤 그 규칙으로 블록이 유효한지 검증한다."
       />
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>경계의 바로 앞과 정확한 시점을 따로 검사합니다</h3>
+        <h3>변경 직전과 바뀌는 순간, 그다음을 비교한다</h3>
         <p>
-          같은 설명용 입력에서 시각 999, 1,000, 1,001을 넣으면 결과는 이전·새·새 규칙이어야 합니다. 검증기와 EVM, 페이로드
-          빌더가 이 세 입력에서 같은 결과를 내는지 비교하면 “조건은 맞지만 한 소비자가 다른 문맥을 읽는” 오류를 찾을 수 있습니다.
+          이 예에 시각 999와 1,000, 1,001을 넣으면 차례로 이전 규칙, 새 규칙, 새 규칙이 나온다. 검증기와 EVM, 페이로드 빌더의 판단을 대조하면 어느 쪽에서 다른 조건을 읽었는지 찾는 데 도움이 된다.
         </p>
         <p>
-          같은 시각에 여러 하드포크가 예약될 수도 있습니다. Reth의 목록은 활성화 순서를 보존하며, Fork ID 계산에서는 같은 블록 번호나
-          시각에 적용된 값을 한 번만 더합니다. 구현 순서를 이름 정렬이나 맵 순서로 추측하지 말고 고정한 태그의 목록과 테스트를 확인해야
-          합니다.
+          여러 하드포크가 같은 시각에 시작할 수도 있다. 이때도 Reth의 목록은 적용 순서를 유지한다. 다만 변경 일정을 요약한 포크 식별자(Fork ID)를 계산할 때 같은 번호나 같은 시각은 한 번만 넣는다. 적용 순서는 이름이나 맵의 정렬 순서로 짐작하지 않고 해당 태그의 목록과 시험 코드에서 확인한다.
           <CodeViewButton onClick={() => open("fork-id")} />
         </p>
 
-        <h3>Fork ID는 빠른 호환성 검사입니다</h3>
+        <h3>포크 식별자로 이웃의 변경 일정을 확인한다</h3>
       </div>
       <ForkIdChecksumViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p>
-          Fork ID는 제네시스 해시에서 시작해 이미 지난 블록 번호와 시각을 CRC32에 차례로 넣고, 다음 변경 시점을 함께 보냅니다.
-          상대 피어의 일정이 명백히 다르면 블록 본문을 받기 전에 연결을 끊을 수 있습니다.
+          제네시스 해시에서 출발해 이미 적용한 변경의 블록 번호와 시각을 차례로 CRC32에 넣는다. 이 체크섬에 다음 변경 지점을 더해 포크 식별자로 보낸다. 서로 일정을 비교해 호환되지 않는다고 판단하면 블록 본문을 받기 전에 연결을 끊을 수 있다.
         </p>
         <p>
-          이 값이 같아도 피어가 정직하거나 받은 블록이 유효하다는 뜻은 아닙니다. Fork ID는 규칙 일정의 호환성을 빠르게 거르는 장치이고,
-          실제 블록은 다시 전체 검증을 거칩니다.
+          식별자가 일치해도 이웃이 정직한지, 보내온 블록이 유효한지는 알 수 없다. 받은 블록은 전체 검증을 거친다.
         </p>
       </div>
 
@@ -104,8 +96,7 @@ export default function Hardfork({
         <p className="text-xs font-bold text-primary">[O] Final 표준 · 2026-10-27 확인</p>
         <p className="mt-2 text-sm font-semibold">EIP-6122 — 시각 기반 Fork ID</p>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          EIP-6122는 블록 번호 기반 변경을 먼저, 시각 기반 변경을 나중에 처리하고 같은 경계값은 한 번만 체크섬에 넣도록 정합니다.
-          이 표준은 피어의 설정 호환성을 판정하지만 피어의 정직성이나 개별 블록의 유효성을 증명하지는 않습니다.
+          EIP-6122는 블록 번호를 먼저 반영하고 시각을 나중에 반영한다. 같은 번호나 시각은 체크섬에 한 번만 넣는다. 이 규칙은 이웃과 설정이 맞는지 확인하는 데 쓴다. 이웃의 정직성과 개별 블록의 유효성은 보장하지 않는다.
         </p>
         <a
           className="mt-3 inline-block text-sm font-medium text-primary hover:underline"

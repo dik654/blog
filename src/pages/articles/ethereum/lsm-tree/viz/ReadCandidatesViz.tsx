@@ -14,8 +14,8 @@ type Place = {
 };
 
 const PLACES: readonly Place[] = [
-  { name: "memtable", sst: false, entry: { seq: 60, text: "A@60 tombstone" } },
-  { name: "immutable memtable", sst: false, entry: { seq: 52, text: "A@52 = 9" } },
+  { name: "현재 메모리 표", sst: false, entry: { seq: 60, text: "A@60 삭제" } },
+  { name: "동결된 메모리 표", sst: false, entry: { seq: 52, text: "A@52 = 9" } },
   { name: "SST-1", sst: true, entry: { seq: 41, text: "A@41 = 7" } },
   { name: "SST-2", sst: true, entry: null },
 ];
@@ -30,34 +30,34 @@ const SCENES = [
     bloom: false,
     result: "아직 고르지 않음",
     tone: "neutral",
-    note: "키 A의 내부 항목이 현재 memtable, immutable memtable, SSTable에 나뉘어 있다고 가정합니다. SST-2에는 A가 없고 다른 키만 있습니다. 조회는 이 위치들의 후보를 합쳐서 비교해야 합니다.",
+    note: "키 A의 기록이 현재 메모리 표와 더는 바뀌지 않는 표, 정렬 파일에 나뉘어 있다고 하자. SST-2에는 다른 키만 있다. 각 위치의 후보를 모아서 비교해야 한다.",
   },
   {
-    label: "Bloom filter로 파일 거르기",
-    summary: "negative면 data block 생략",
+    label: "블룸 필터로 파일 거르기",
+    summary: "없으면 데이터 블록 생략",
     states: ["check", "check", "check", "skip"] as readonly RowState[],
     bloom: true,
     result: "후보 A@60 · A@52 · A@41",
     tone: "neutral",
-    note: "Bloom filter는 SSTable마다 붙은 작은 요약입니다. SST-2의 negative는 그 파일에 A가 없다는 뜻이라 data block 읽기를 건너뜁니다. SST-1의 positive는 ‘있을 수도 있음’이므로 index와 data를 계속 확인해 A@41을 찾습니다.",
+    note: "정렬 파일마다 블룸 필터가 달려 있다. SST-2의 필터는 A가 없다고 알려 주므로 데이터 블록을 건너뛴다. SST-1은 있을 수 있다고 나오므로 색인과 실제 데이터를 읽어 A@41을 찾는다.",
   },
   {
-    label: "snapshot 61의 선택",
+    label: "61번 시점에서 선택하기",
     summary: "61 이하 최댓값 = A@60",
     states: ["pick", "hidden", "hidden", "skip"] as readonly RowState[],
     bloom: true,
-    result: "A@60 tombstone → 없음",
+    result: "A@60 삭제 표시 → 없음",
     tone: "good",
-    note: "세 후보가 모두 61 이하이므로 가장 큰 sequence인 A@60이 선택됩니다. 이 항목이 tombstone이라 결과는 ‘없음’이고, 그 아래의 A@52와 A@41은 가려집니다. Bloom filter는 이 선택에 관여하지 않습니다.",
+    note: "세 후보의 순번이 모두 61 이하다. 가장 최근인 A@60은 삭제를 나타내므로 A@52와 A@41은 보이지 않는다. 필터가 어느 값을 보여 줄지 결정하지는 않는다.",
   },
   {
-    label: "tombstone을 지나치면",
+    label: "삭제 표시를 지나치면",
     summary: "삭제한 값이 되살아남",
     states: ["passed", "wrong", "hidden", "skip"] as readonly RowState[],
     bloom: true,
     result: "잘못된 결과 A = 9",
     tone: "bad",
-    note: "Tombstone을 확인하고도 그 아래의 오래된 항목을 반환하면 삭제한 값이 되살아납니다. 이 배치에서는 tombstone 바로 아래의 A@52=9가 먼저 나오고, 본문 예의 A=7도 같은 방식으로 되살아날 수 있습니다. Tombstone은 빈 값이 아니라 그 시점부터 이전 값을 보이지 않게 하는 항목입니다.",
+    note: "삭제 표시 다음의 옛값을 돌려주면 지운 값이 되살아난다. 여기서는 바로 아래의 A@52=9가 먼저 나온다. A=7만 남아 있어도 마찬가지다. 삭제 표시는 그 시점부터 이전 값을 가린다.",
   },
 ] as const;
 
@@ -91,9 +91,9 @@ export default function ReadCandidatesViz() {
   return (
     <LsmSceneShell
       eyebrow="읽기 경로 · 후보 모으기"
-      title="조회는 여러 위치의 후보를 모은 뒤 snapshot 기준으로 하나를 고릅니다"
-      description="한 줄이 항목이 머무는 위치 하나입니다. 어느 항목이 어느 위치에 있는지는 설명용 가정이며, sequence 41·52·60은 본문의 예를 그대로 씁니다."
-      ariaLabel="memtable, immutable memtable, 두 SSTable에 흩어진 키 A의 항목을 Bloom filter로 거르고 snapshot 61에서 tombstone을 고르는 과정"
+      title="흩어진 기록에서 조회 시점에 맞는 하나를 고른다"
+      description="한 줄은 항목이 있는 곳을 가리킨다. 항목의 위치는 설명용으로 정했다. 순번 41·52·60은 본문에서도 같다."
+      ariaLabel="메모리 표 두 개와 정렬 파일 두 개에서 키 A를 찾을 때 블룸 필터로 파일을 거르고 61번 시점에서 삭제 표시를 고르는 과정"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
@@ -102,16 +102,16 @@ export default function ReadCandidatesViz() {
             <div className="space-y-2">
               {PLACES.map((place, index) => {
                 const state = scene.states[index];
-                const bloomText = !place.sst || !scene.bloom ? "—" : place.entry ? "positive" : "negative";
+                const bloomText = !place.sst || !scene.bloom ? "—" : place.entry ? "후보" : "없음";
                 return (
                   <div key={place.name} className={`grid grid-cols-[minmax(0,1fr)_4.5rem] items-center gap-2 rounded-lg border px-3 py-2 sm:grid-cols-[9.5rem_5.5rem_minmax(0,1fr)_4.5rem] ${ROW[state]}`}>
                     <strong className="min-w-0 break-keep text-xs">{place.name}</strong>
-                    <span className="hidden font-mono text-[10px] text-muted-foreground sm:block">Bloom {bloomText}</span>
+                    <span className="hidden font-mono text-[10px] text-muted-foreground sm:block">필터 {bloomText}</span>
                     <span
                       className={`col-start-1 row-start-2 min-w-0 font-mono text-xs sm:col-start-auto sm:row-start-auto ${state === "wrong" ? "font-bold text-rose-700 dark:text-rose-300" : ""} ${state === "pick" ? "font-bold text-primary" : ""}`}
                     >
                       <span className={state === "hidden" ? "line-through" : ""}>{place.entry ? place.entry.text : "A 없음 (다른 키만)"}</span>
-                      <span className="ml-2 font-mono text-[10px] font-normal text-muted-foreground sm:hidden">{place.sst && scene.bloom ? `Bloom ${bloomText}` : ""}</span>
+                      <span className="ml-2 font-mono text-[10px] font-normal text-muted-foreground sm:hidden">{place.sst && scene.bloom ? `필터 ${bloomText}` : ""}</span>
                     </span>
                     <span className={`row-span-2 text-right text-[10px] font-bold sm:row-span-1 ${state === "wrong" ? "text-rose-700 dark:text-rose-300" : state === "pick" ? "text-primary" : "text-muted-foreground"}`}>
                       {TAG[state]}

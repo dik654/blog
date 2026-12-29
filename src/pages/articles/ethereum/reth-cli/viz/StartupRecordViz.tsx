@@ -42,7 +42,7 @@ const SCENES: readonly SceneDef[] = [
     short: "기록",
     label: "단계마다 기록",
     summary: "기록 2 / 5",
-    note: "설정 검사와 저장소 열기가 끝날 때마다 상태 이름과 그 단계의 고정된 시도 식별자를 기록합니다. 아직 부품 초기화가 진행 중입니다.",
+    note: "설정을 확인하고 저장소를 열었다. 단계가 끝날 때마다 상태 이름과 고정된 시도 식별자를 적는다. 아직 부품을 초기화하는 중이다.",
     status: ["done", "done", "running", "wait", "wait"],
     last: "storage_open",
     open: "저장소 핸들 (가정)",
@@ -52,7 +52,7 @@ const SCENES: readonly SceneDef[] = [
     short: "종료",
     label: "중간 종료",
     summary: "마지막 기록 = storage_open",
-    note: "부품 초기화 도중 프로세스가 끝났다고 가정합니다. 기록에 남은 마지막 상태는 storage_open이고, 그때 연 자원은 아직 정리되지 않았습니다.",
+    note: "부품을 초기화하다가 프로세스가 끝났다고 가정한다. 마지막 상태는 storage_open이다. 이때 연 자원이 아직 남아 있다.",
     status: ["done", "done", "crashed", "wait", "wait"],
     last: "storage_open",
     open: "저장소 핸들 (가정) · 정리 안 됨",
@@ -62,7 +62,7 @@ const SCENES: readonly SceneDef[] = [
     short: "정리",
     label: "재시작: 읽고 정리",
     summary: "기록 읽기 → 자원 정리",
-    note: "다시 시작하면 먼저 마지막으로 저장된 상태를 읽고, 이미 열린 자원을 정리합니다. 이 순서를 건너뛰면 남은 자원 위에 같은 작업을 한 번 더 쌓게 됩니다.",
+    note: "다시 시작하면 마지막으로 저장한 상태를 읽고 열어 둔 자원을 정리한다. 이 순서를 건너뛰면 같은 작업이 두 번 반영될 수 있다.",
     status: ["done", "done", "crashed", "wait", "wait"],
     last: "storage_open",
     open: "정리 완료",
@@ -72,7 +72,7 @@ const SCENES: readonly SceneDef[] = [
     short: "재시도",
     label: "중복 없이 재시도",
     summary: "s2-a7 · s3-a7 다시",
-    note: "정리한 저장소 핸들을 다시 열어야 하므로 이 그림은 storage_open부터 같은 식별자로 다시 합니다. 각 단계에 고정된 시도 식별자가 있으니 이미 한 부작용인지 구분할 수 있습니다. 어느 단계부터 다시 하는지는 이 그림의 가정이며 구현이 정합니다.",
+    note: "이 예에서는 저장소 핸들을 다시 열어야 한다. storage_open부터 같은 시도 식별자로 다시 시작해 이미 반영한 작업을 구분한다. 실제로 어느 단계부터 이어 갈지는 구현마다 다르다.",
     status: ["done", "retry", "retry", "wait", "wait"],
     last: "storage_open",
     open: "저장소 다시 여는 중 (가정)",
@@ -82,7 +82,7 @@ const SCENES: readonly SceneDef[] = [
     short: "ready",
     label: "ready까지 확인",
     summary: "기록 5 / 5",
-    note: "다섯 상태가 모두 기록된 뒤에야 준비 완료입니다. 핸들을 받았다는 사실만으로 ready를 선언하지 않습니다.",
+    note: "다섯 상태를 모두 확인하면 준비가 끝난다. 핸들을 받았어도 서비스가 실제로 준비됐는지 확인해야 한다.",
     status: ["done", "done", "done", "done", "done"],
     last: "ready",
     open: "실행 중인 서비스",
@@ -94,8 +94,8 @@ export default function StartupRecordViz() {
   return (
     <SceneShell
       eyebrow="시작 기록 · 중간 종료와 재시도"
-      title="단계별 시작 기록이 있어야 끊긴 자리에서 중복 없이 다시 시도할 수 있습니다"
-      description="왼쪽은 본문이 요구하는 다섯 상태와 단계마다 고정한 시도 식별자, 오른쪽은 기록에 남은 마지막 상태와 열린 자원입니다. 끊기는 위치와 식별자 문자열은 설명용 가정입니다."
+      title="시작 기록에서 어느 단계부터 다시 할지 찾는다"
+      description="왼쪽에 다섯 상태와 단계별로 고정한 시도 식별자가 있다. 오른쪽은 마지막으로 저장한 상태와 열어 둔 자원이다. 식별자의 값과 중단 시점은 예를 들어 정했다."
       ariaLabel="시작 기록 다섯 상태가 중간 종료 뒤 정리와 재시도를 거쳐 ready에 이르는 과정"
       scenes={SCENES}
       render={(index) => {

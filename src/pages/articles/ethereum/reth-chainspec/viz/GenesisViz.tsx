@@ -9,9 +9,9 @@ export default function GenesisViz({
   return (
     <VizFrame
       eyebrow="초기값 하나의 전파"
-      title="Alice의 잔액 100을 101로 바꾸면 첫 블록의 해시까지 달라집니다"
-      description="두 설정은 체인 번호 777과 나머지 입력이 모두 같다고 가정합니다. 다른 값은 Alice의 초기 잔액 하나뿐입니다."
-      note="R₁₀₀·G₁₀₀은 실제 해시값이 아니라 서로 다른 결과가 만들어짐을 나타내는 기호입니다."
+      title="앨리스의 잔액을 100에서 101로 바꾸면 첫 블록도 달라진다"
+      description="두 설정의 체인 번호는 777이다. 앨리스의 초기 잔액 외에 다른 값은 그대로 둔다."
+      note="R₁₀₀과 G₁₀₀은 실제 계산값에 붙인 설명용 기호다."
     >
       <div className="grid gap-3">
         {[
@@ -35,8 +35,8 @@ export default function GenesisViz({
         ))}
       </div>
       <div className="mt-4 border-y border-border py-3 text-center">
-        <p className="break-keep text-sm font-black">R₁₀₀ ≠ R₁₀₁이므로 G₁₀₀ ≠ G₁₀₁입니다.</p>
-        <p className="mt-1 text-xs leading-5 text-muted-foreground">체인 번호가 같아도 첫 상태가 다르면 같은 장부에서 출발하지 않습니다.</p>
+        <p className="break-keep text-sm font-black">이 예에서는 R₁₀₀ ≠ R₁₀₁이고 G₁₀₀ ≠ G₁₀₁이다.</p>
+        <p className="mt-1 text-xs leading-5 text-muted-foreground">같은 체인 번호로도 서로 다른 장부에서 출발할 수 있다.</p>
       </div>
       {onOpenCode && (
         <div className="mt-6 flex justify-end border-t border-border pt-4">

@@ -14,40 +14,31 @@ export default function NodeBuilder({
   return (
     <section id="node-builder" className="mb-16 scroll-mt-20">
       <h2 className="mb-6 text-2xl font-bold">
-        NodeBuilder는 조립 순서를 컴파일 단계의 제약으로 바꿉니다
+        조립 순서가 틀리면 컴파일할 때 드러난다
       </h2>
+      <BuilderDetailViz onOpenCode={open} />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p>
-          일반적인 빌더가 <code>has_components: bool</code> 같은 실행 중 플래그로
-          상태를 표현하면 잘못된 순서를 실행 직전에야 발견할 수 있습니다. Reth
-          v2.8.1의 빌더 API는 <code>NodeBuilder</code>,{" "}
-          <code>NodeBuilderWithTypes</code>,
-          <code>NodeBuilderWithComponents</code>처럼 반환 형식을 바꿉니다.
+          부품이 있는지 <code>has_components: bool</code> 같은 값으로만 표시하면 잘못된 순서를 실행 직전에야 발견할 수 있다. Reth v2.8.1의 빌더는 조립할 때마다 돌려주는 자료형을 바꾼다. <code>NodeBuilder</code>에서 노드 형식을 고르면 <code>NodeBuilderWithTypes</code>가 된다. 부품까지 정하면 <code>NodeBuilderWithComponents</code>가 된다.
         </p>
         <p>
-          각 형식은 다음 단계에 필요한 메서드와 트레이트 조건만 노출합니다. 정확한
-          제네릭 매개변수와 메서드 이름은 릴리스마다 달라질 수 있으므로 이
-          글의 축약 코드보다 v2.8.1 태그의 소스가 우선합니다.{" "}
+          각 단계의 자료형에 따라 호출할 수 있는 메서드가 달라진다. 필요한 기능을 정의한 트레이트의 조건도 만족해야 한다. 제네릭 매개변수와 메서드의 이름은 판본마다 다를 수 있다. 정확한 표기는 v2.8.1 태그의 소스에서 확인한다. 이 글의 코드는 흐름을 보이려고 줄였다.{" "}
           <CodeViewButton onClick={() => open("builder-states")} />
         </p>
-        <h3>작은 반례로 형식 상태(typestate)의 효과를 봅니다</h3>
+        <h3>조립 상태를 자료형으로 표현하는 이유</h3>
         <p>
-          노드 형식을 정하지 않은 빌더에 Ethereum 전용 부품을 붙이려 하면 어떤 블록·거래·ChainSpec 형식을 사용할지 알 수 없습니다.
-          핵심 부품을 붙이지 않은 상태에서 실행하려 하면 거래 풀·네트워크·실행기를 만들 공장도 없습니다.
+          노드 형식을 정하기 전에 이더리움용 부품을 붙이려고 하면 블록과 거래, 체인 명세에 어떤 형식을 쓸지 알 수 없다. 핵심 부품 없이 시작하려고 해도 거래 풀과 네트워크, 실행기를 만들 방법이 없다.
         </p>
         <p>
-          이 상태들이 서로 다른 Rust 형식이면 해당 메서드가 보이지 않거나 트레이트 조건이 성립하지 않아 컴파일이 실패합니다.
-          반면 모든 값이 <code>Option</code>인
-          하나의 구조체라면 같은 오류를 실행 중 분기와 테스트 범위에 맡기게 됩니다.
+          이처럼 현재 상태를 자료형으로 구분하는 방식을 형식 상태(typestate)라고 한다. 잘못된 순서를 쓰면 메서드가 없거나 트레이트 조건을 만족하지 못해 컴파일에 실패한다. 한 구조체에 모든 값을 <code>Option</code>으로 두면 실행 중 조건문이나 시험으로 같은 오류를 찾아야 한다.
         </p>
       </div>
 
-      <BuilderDetailViz onOpenCode={open} />
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>컴파일 단계의 제약이 실행 준비 상태를 대신하지는 않습니다</h3>
+        <h3>실행할 때 확인할 다섯 단계</h3>
         <p>
-          형식이 맞아도 데이터베이스 열기, 저장 형식 변경, 소켓 연결, 피어 네트워크 시작과 RPC 훅은 실행 중에 실패할 수 있습니다.
+          자료형이 맞아도 데이터베이스를 열거나 저장 형식을 바꾸다 멈출 수 있다. 소켓 연결과 이웃 노드 통신, RPC를 시작할 때 부르는 추가 함수인 훅도 실행 도중 실패할 수 있다.
         </p>
       </div>
 
@@ -55,21 +46,21 @@ export default function NodeBuilder({
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p>
-          따라서 시작 기록은 최소한{" "}
-          <code>
+          <strong>[A]</strong> 각 단계가 끝날 때 시도 식별자를 고정해 상태와 함께 남긴다. 최소한{" "}
+          <code className="break-all">
             config_validated→storage_open→components_initialized→add_ons_started→ready
           </code>
-          상태와 각 단계의 고정된 시도 식별자를 기록해야 합니다.
+          다섯 상태를 구분한다.
         </p>
         <p>
-          중간에 종료되면 마지막으로 저장된 상태를 읽고 이미 열린 자원을 정리한
-          뒤 중복 부작용 없이 다시 시도합니다. 단순히 “핸들을 받았다”는 이유로 준비 완료를 선언하지 않습니다.
+          중간에 멈추면 마지막으로 저장한 상태를 읽고 열어 둔 자원을 정리한다. 같은 작업이 두 번 반영되지 않도록 확인하고 다시 시작한다. 실행 핸들을 받는 것과 준비 완료 여부도 구분한다.
         </p>
-        <h3>훅은 실행 시점과 실패 정책까지 포함한 계약입니다</h3>
+        <h3>훅은 언제 부르고 실패하면 어떻게 할까</h3>
         <p>
-          핵심 부품 초기화 직후, 노드 시작 뒤, RPC 시작 뒤에 호출되는 훅은 같은 확장이 아닙니다. 조회 계층이 준비되기 전에 실행되는 훅과
-          공개 RPC가 열린 뒤 실패하는 훅은 영향 범위가 다르기 때문입니다. 각 훅은 입력 문맥, 외부 부작용, 제한 시간, 실패가 시작을
-          중단하는지 성능 저하 상태로 남기는지, 재시작할 때 중복 실행을 어떻게 막는지를 명시해야 합니다.{" "}
+          핵심 부품을 초기화한 직후나 노드를 시작한 뒤, RPC를 연 뒤에 훅을 부를 수 있다. 조회 계층이 준비되기 전에 실패할 때와 공개 RPC를 연 뒤 실패할 때는 영향이 다르다.
+          </p>
+          <p>
+          훅마다 받는 값과 외부에 남기는 변경, 제한 시간을 정한다. 실패했을 때 시작을 중단할지, 기능을 줄여 실행할지도 정한다. 재시작할 때 같은 작업이 두 번 실행되지 않도록 하는 방법도 필요하다.{" "}
           <CodeViewButton onClick={() => open("builder-node")} />
         </p>
       </div>
@@ -83,8 +74,7 @@ export default function NodeBuilder({
           Reth NodeBuilder documentation
         </p>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          공식 문서는 <code>NodeConfig</code>에서 형식이 확정된 노드와 <code>NodeHandle</code>까지 어떤 상태와 훅을 거치는지
-          설명합니다. 다만 트레이트 이름을 모든 후속 릴리스에서 고정하거나 실행 서비스가 실제로 정상임을 증명하지는 않습니다.
+          공식 문서는 <code>NodeConfig</code>에서 노드 형식을 정하고 <code>NodeHandle</code>을 얻기까지 거치는 조립 단계와 훅을 설명한다. 다음 판본의 트레이트 이름은 바뀔 수 있다. 실행 중인 서비스가 정상인지는 따로 확인한다.
         </p>
         <a
           className="mt-3 inline-block text-sm font-medium text-primary hover:underline"

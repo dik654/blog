@@ -1,7 +1,7 @@
 import SceneShell from "./RethSceneShell";
 
 /**
- * 본문 대응: "조회 계층(Provider)은 … 일관된 조회 시점을 제공합니다".
+ * 본문 대응: "잔액을 읽는 도중에 체인이 바뀐다면".
  * RPC 하나가 블록 머리글을 먼저 읽고 상태를 나중에 읽는 사이에 분기 재편이 끼어드는 경우.
  * 고정하지 않으면 이전 머리글 + 새 상태가 섞이고, 고정하면 끝까지 이전 시점을 읽거나 처음부터 새 시점으로 다시 읽는다.
  */
@@ -32,16 +32,16 @@ const SCENES = [
     pinned: false,
     reads: [{ x: T1, label: "머리글", from: "old" }, { x: T3, label: "상태", from: "none" }] as Read[],
     answer: { text: "아직 상태를 읽지 않음", color: MUTED },
-    note: "RPC 요청 하나가 블록 머리글을 먼저 읽고 상태는 조금 뒤에 읽는다고 하겠습니다(가정). 첫 읽기 때 정본의 끝(head)은 이전 head입니다.",
+    note: "한 RPC 요청에서 머리글을 먼저 읽고 상태를 뒤에 읽는다고 가정한다. 머리글은 분기가 바뀌기 전 체인의 끝(head)에서 읽었다.",
   },
   {
     label: "읽는 도중 분기 재편",
-    summary: "head: 이전 → 새",
+    summary: "head 변경 · 이전 → 새",
     reorg: true,
     pinned: false,
     reads: [{ x: T1, label: "머리글", from: "old" }, { x: T3, label: "상태", from: "none" }] as Read[],
     answer: { text: "두 번째 읽기를 앞두고 head가 바뀜", color: MUTED },
-    note: "분기 재편(reorg)은 합의 쪽 분기 선택이 바뀌어 head가 다른 분기로 옮겨 가는 일입니다. 두 읽기 사이에 끼어들면 두 번째 읽기가 어느 쪽을 볼지가 문제가 됩니다.",
+    note: "합의 쪽의 선택에 따라 체인의 끝이 다른 분기로 옮겨 갔다. 두 번째 읽기를 앞두고 어떤 분기의 상태를 읽을지 정해야 한다.",
   },
   {
     label: "시점을 고정하지 않으면",
@@ -50,7 +50,7 @@ const SCENES = [
     pinned: false,
     reads: [{ x: T1, label: "머리글", from: "old" }, { x: T3, label: "상태", from: "new" }] as Read[],
     answer: { text: "섞인 답 · 서로 다른 분기의 자료", color: BAD },
-    note: "두 번째 읽기가 그때의 최신 head를 따라가면 머리글은 이전 분기, 상태는 새 분기에서 옵니다. 어느 블록에도 속하지 않는 답이 됩니다.",
+    note: "그때의 최신 블록을 따라가면 머리글은 이전 분기에서, 상태는 새 분기에서 온다. 두 값이 함께 들어 있는 블록은 없다.",
   },
   {
     label: "고정한 시점을 끝까지",
@@ -59,7 +59,7 @@ const SCENES = [
     pinned: true,
     reads: [{ x: T1, label: "머리글", from: "old" }, { x: T3, label: "상태", from: "old" }] as Read[],
     answer: { text: "일관된 답 · 한 블록 해시와 상태 루트", color: OK },
-    note: "조회 시점(view)은 블록 해시 하나와 그 상태 루트에 속한 자료만 읽도록 시작할 때 묶어 둔 기준입니다. head가 바뀌어도 이 요청은 묶어 둔 이전 시점을 끝까지 읽습니다.",
+    note: "처음 고른 블록의 해시와 상태 루트에 맞는 자료만 읽도록 조회 시점(view)을 고정한다. 체인의 끝이 달라져도 이전 시점에서 상태를 읽는다.",
   },
   {
     label: "처음부터 다시",
@@ -68,7 +68,7 @@ const SCENES = [
     pinned: true,
     reads: [{ x: 254, label: "머리글", from: "new" }, { x: 320, label: "상태", from: "new" }] as Read[],
     answer: { text: "일관된 답 · 새 head의 한 시점", color: OK },
-    note: "다른 선택은 읽던 것을 버리고 새 head에서 시점을 다시 묶어 처음부터 읽는 것입니다. 어느 쪽이든 한 답 안의 자료는 같은 조회 시점에서 나옵니다.",
+    note: "처음 읽은 값을 버리고 새 분기에서 조회 시점을 다시 정한다. 머리글과 상태를 모두 이 시점에서 다시 읽으면 한 블록에 맞는 답을 얻는다.",
   },
 ] as const;
 
@@ -80,8 +80,8 @@ export default function RethViewPinViz() {
   return (
     <SceneShell
       eyebrow="조회 시점 · 분기 재편 중의 읽기"
-      title="읽는 도중 head가 바뀌어도 한 답은 한 조회 시점에서만 나와야 합니다"
-      description="조회 시점은 한 블록 해시와 그 상태 루트에 속한 자료만 읽도록 묶은 기준입니다. 위 띠는 시간에 따라 바뀌는 정본의 끝(head), 가운데 점은 RPC 요청 하나의 두 번 읽기입니다. 점 아래 글자와 색은 그 읽기가 어느 head 쪽 자료를 가져왔는지를 뜻합니다. 읽기 순서와 시각은 설명용 가정입니다."
+      title="읽는 사이에 분기가 바뀌어도 한 시점에서 답한다"
+      description="위 띠는 시간에 따라 바뀌는 체인의 끝(head)을 나타낸다. 가운데 점은 RPC 요청 하나에서 자료를 두 번 읽는 시점이다. 점 아래의 글자와 색으로 어느 분기에서 읽었는지 구분한다. 읽는 순서와 시간은 설명을 위한 가정이다."
       ariaLabel="RPC 요청이 머리글과 상태를 나눠 읽는 사이 분기 재편이 일어날 때 조회 시점을 고정하는지에 따른 결과"
       scenes={SCENES}
       render={(active) => {
@@ -111,7 +111,7 @@ export default function RethViewPinViz() {
               <rect x={T1 - 44} y={LANE_READ - 14} width={T3 - T1 + 88} height={44} rx={6} fill="none" stroke={OLD} strokeWidth={1.25} strokeDasharray="4 3" />
             )}
             {scene.pinned && active === 3 && (
-              <text x={(X0 + X1) / 2} y={168} textAnchor="middle" fontSize={10} fontWeight={700} fill={OLD}>점선 상자 = 시작 때 묶은 조회 시점 (이전 head)</text>
+              <text x={(X0 + X1) / 2} y={168} textAnchor="middle" fontSize={10} fontWeight={700} fill={OLD}>점선은 처음 고른 블록을 가리킨다</text>
             )}
             {active === 4 && (
               <>
@@ -119,7 +119,7 @@ export default function RethViewPinViz() {
                 <line x1={T1 - 8} x2={T1 + 8} y1={LANE_READ + 8} y2={LANE_READ - 8} stroke={MUTED} strokeWidth={1.25} />
                 <text x={T1} y={LANE_READ + 24} textAnchor="middle" fontSize={11} fill={MUTED}>버림</text>
                 <rect x={222} y={LANE_READ - 14} width={130} height={44} rx={6} fill="none" stroke={NEW} strokeWidth={1.25} strokeDasharray="4 3" />
-                <text x={(X0 + X1) / 2} y={168} textAnchor="middle" fontSize={10} fontWeight={700} fill={NEW}>점선 상자 = 다시 묶은 조회 시점 (새 head)</text>
+                <text x={(X0 + X1) / 2} y={168} textAnchor="middle" fontSize={10} fontWeight={700} fill={NEW}>점선은 새로 고른 블록을 가리킨다</text>
               </>
             )}
 

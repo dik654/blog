@@ -31,7 +31,7 @@ const SCENES: readonly SceneDef[] = [
     short: "전",
     label: "업그레이드 전",
     summary: "이전 바이너리 + 형식 A",
-    note: "되돌리기에 필요한 네 가지(이전 바이너리, 설정 요약값, 호환되는 저장소 복사본, 저장 형식 변경 기록)를 업그레이드 전에 보관해 둡니다. 형식 A·B라는 이름은 설명용 가정입니다.",
+    note: "새 판을 쓰기 전에 이전 실행 파일과 설정 요약값, 호환되는 저장소 복사본과 형식 변경 기록을 보관한다. A와 B는 설명을 위해 정한 이름이다.",
     binary: { value: "이전 바이너리", mark: "ok" },
     storage: { value: "저장소 · 형식 A", mark: "ok" },
     chain: { value: "—", mark: "na" },
@@ -41,7 +41,7 @@ const SCENES: readonly SceneDef[] = [
     short: "업그레이드",
     label: "새 바이너리가 저장소를 바꿈",
     summary: "새 바이너리 + 형식 B",
-    note: "새 바이너리가 저장소를 형식 B로 바꿨고, 이 변경은 되돌릴 수 없다고 가정합니다. 저장 형식 변경 기록에 A → B가 남습니다.",
+    note: "새 실행 파일이 저장소를 형식 B로 바꿨다. 되돌릴 수 없는 변경이라고 가정한다. 변경 기록에 A → B가 남는다.",
     binary: { value: "새 바이너리", mark: "ok" },
     storage: { value: "저장소 · 형식 B (되돌릴 수 없음, 가정)", mark: "ok" },
     chain: { value: "—", mark: "na" },
@@ -51,7 +51,7 @@ const SCENES: readonly SceneDef[] = [
     short: "파일만",
     label: "실행 파일만 되돌림",
     summary: "이전 바이너리 + 형식 B",
-    note: "실행 파일만 예전 것으로 바꾸면 이전 바이너리가 만들던 형식 A와 지금 저장소의 형식 B가 짝을 이루지 않습니다. 본문은 이 방식이 복구가 아니라고 말합니다.",
+    note: "이전 실행 파일은 형식 A를 쓴다. 저장소가 그대로 형식 B라면 실행 파일만 되돌려도 이전 상태를 복구할 수 없다.",
     binary: { value: "이전 바이너리", mark: "ok" },
     storage: { value: "저장소 · 형식 B", mark: "bad" },
     chain: { value: "—", mark: "na" },
@@ -61,7 +61,7 @@ const SCENES: readonly SceneDef[] = [
     short: "짝 맞춤",
     label: "짝을 맞춘 되돌리기",
     summary: "이전 바이너리 + 형식 A 복사본",
-    note: "이전 바이너리와 함께 보관해 둔 호환 저장소 복사본과 설정 요약값을 되살려야 실행 파일과 저장 형식이 다시 짝을 이룹니다. 변경 기록은 어느 복사본이 맞는지 판단하는 근거입니다.",
+    note: "이전 실행 파일과 호환되는 저장소 복사본과 설정 요약값을 함께 복원한다. 어떤 복사본을 쓸지 형식 변경 기록에서 확인한다.",
     binary: { value: "이전 바이너리", mark: "ok" },
     storage: { value: "형식 A 복사본으로 교체", mark: "ok" },
     chain: { value: "—", mark: "na" },
@@ -71,7 +71,7 @@ const SCENES: readonly SceneDef[] = [
     short: "v2.8.1",
     label: "v2.8.1 → v2.8.0 (Hoodi)",
     summary: "버전은 내려가도 일정은 어긋남",
-    note: "v2.8.1 릴리스 노트는 데이터베이스 변경이 없어 v2.8.0으로 내릴 수 있다고 명시합니다. 그러나 Hoodi에서는 v2.8.0 자체가 v2.8.1이 제거한 잘못된 Amsterdam 활성화 일정을 포함합니다. 저장소 짝이 맞는 것과 체인 규칙까지 안전한 것은 따로 판단합니다.",
+    note: "v2.8.1의 공식 기록에 따르면 데이터베이스는 바뀌지 않아 v2.8.0으로 내릴 수 있다. 후디에서는 v2.8.0에 취소된 암스테르담 일정이 남아 있다. 저장소가 호환돼도 체인 규칙을 따로 살펴야 한다.",
     binary: { value: "v2.8.0으로 내림", mark: "ok" },
     storage: { value: "데이터베이스 변경 없음", mark: "ok" },
     chain: { value: "Hoodi Amsterdam 일정이 v2.8.0에 남아 있음", mark: "bad" },
@@ -85,8 +85,8 @@ export default function RollbackPairViz() {
   return (
     <SceneShell
       eyebrow="되돌리기 · 실행 파일과 저장소의 짝"
-      title="실행 파일만 예전 것으로 바꾸면 저장소와 짝이 어긋날 수 있습니다"
-      description="실행 파일과 저장소 형식이 짝을 이뤄야 되돌리기가 복구이고, 체인 일정이 안전한지는 따로 판단합니다. 장면 1~4의 형식 A·B와 바이너리 이름은 가정이고, 마지막 장면은 본문이 인용한 v2.8.1 릴리스 사례입니다."
+      title="실행 파일을 바꾸면 읽을 수 있는 저장 형식도 확인한다"
+      description="실행 파일과 저장 형식을 함께 맞춘 뒤 체인 일정도 확인한다. 1~4번 장면의 형식 A와 B, 실행 파일의 이름은 가정이다. 마지막 장면은 v2.8.1의 실제 사례다."
       ariaLabel="실행 파일, 저장소 형식, 체인 일정의 짝으로 되돌리기가 복구인지 판정하는 장면"
       scenes={SCENES}
       render={(index) => {

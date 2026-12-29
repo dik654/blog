@@ -16,20 +16,20 @@ const SCENES = [
 ] as const;
 
 const NOTES = [
-  "명령행·설정 파일·기본값은 같은 항목을 서로 다르게 지정할 수 있습니다. 이 장면의 포트 값은 우선순위를 설명하기 위한 예시입니다.",
-  "CLI는 최종값만 남기지 않고 어느 입력이 선택됐는지도 함께 기록해야 합니다. 정확한 우선순위와 기본값은 실행할 릴리스의 도움말과 설정 스키마에서 확인합니다.",
-  "체인 식별자·데이터 경로·JWT 파일·포트가 서로 맞는지 확인합니다. 문자열 해석에 성공해도 파일 권한이나 포트 점유까지 통과한 것은 아닙니다.",
-  "Reth v2.8.1의 NodeCommand 경로는 NodeConfig와 데이터베이스 핸들을 NodeBuilder에 넘깁니다. 기존 데이터의 체인·스키마가 맞지 않으면 일부 공개 서비스를 열기 전에 중단해야 합니다.",
-  "NodeBuilder는 노드 형식, 핵심 부품, 부가 기능을 차례로 채웁니다. 필요한 형식이나 부품이 없으면 해당 조립 상태에서는 실행 메서드를 사용할 수 없습니다.",
-  "형식 검사를 통과한 뒤에야 저장소 열기, P2P·Engine API·RPC 소켓 연결, 작업 실행 같은 런타임 실패가 나타납니다. 컴파일 성공은 서비스 준비 완료가 아닙니다.",
-  "NodeHandle을 받거나 프로세스가 살아 있다는 사실만으로 동기화와 요청 처리가 정상이라고 단정하지 않습니다. 준비 판정은 각 서비스의 실제 상태를 별도로 확인합니다.",
+  "같은 포트라도 기본값과 설정 파일, 명령줄에 적은 값이 다를 수 있다. 이 예는 세 값의 우선순위를 가정한다.",
+  "어떤 입력을 우선했는지 최종값과 함께 기록한다. 실제 우선순위와 기본값은 실행할 판본의 도움말과 설정 형식에서 확인한다.",
+  "체인 식별자와 데이터 경로, JWT 파일과 포트를 확인한다. 입력을 읽었어도 파일 접근 권한과 포트 사용 가능 여부는 따로 살핀다.",
+  "Reth v2.8.1에서 NodeCommand는 NodeConfig와 데이터베이스 핸들을 NodeBuilder에 넘긴다. 기존 데이터의 체인이나 형식이 맞지 않으면 공개 서비스를 열기 전에 중단한다.",
+  "NodeBuilder는 노드 형식과 핵심 부품, 부가 기능을 차례로 정한다. 필요한 형식이나 부품이 빠지면 이 단계에서 노드를 시작하는 메서드를 쓸 수 없다.",
+  "컴파일에 성공해도 저장소를 열거나 P2P, Engine API, RPC 소켓을 연결할 때 실패할 수 있다. 실제 작업이 시작되는지도 살핀다.",
+  "프로세스가 살아 있고 NodeHandle을 받았어도 동기화와 요청 처리가 정상인지 따로 확인한다.",
 ] as const;
 
 const STEPS = [
   ["입력", "명령행 · 파일 · 기본값"],
   ["설정", "NodeConfig · 값의 출처"],
   ["검사", "체인 · 경로 · JWT · 포트"],
-  ["저장소", "DB 핸들 · 데이터 정체성"],
+  ["저장소", "DB 핸들과 체인 확인"],
   ["조립", "형식 · 핵심 부품 · 부가 기능"],
   ["시작", "P2P · Engine · RPC · 작업"],
   ["판정", "NodeHandle · 서비스 상태"],
@@ -37,12 +37,12 @@ const STEPS = [
 
 const RECEIPTS = [
   ["후보", "기본값 8545 · 파일 9545 · CLI 10545"],
-  ["선택", "http.port=10545 · source=CLI"],
+  ["선택", "http.port=10545 · source=cli"],
   ["검사", "chain=mainnet · JWT 있음 · 포트 사용 가능"],
-  ["연결", "data-dir identity · DB handle"],
-  ["조립", "types → components → add-ons"],
-  ["실행", "P2P · Engine API · RPC task 시작"],
-  ["상태", "process up ≠ service ready ≠ sync complete"],
+  ["연결", "데이터 경로와 DB 핸들"],
+  ["조립", "노드 형식 → 부품 → 부가 기능"],
+  ["실행", "P2P와 두 API 작업 시작"],
+  ["상태", "프로세스 시작 ≠ 서비스 준비 ≠ 동기화 완료"],
 ] as const;
 
 export default function ContextViz() {
@@ -52,9 +52,9 @@ export default function ContextViz() {
   return (
     <VizFrame
       eyebrow="한 번의 실행 · 입력 → 조립 → 준비"
-      title="reth node 명령은 설정을 정리한 뒤 노드 부품과 실행 서비스를 차례로 준비합니다"
-      description="설명용 포트 설정 하나가 NodeConfig를 거쳐 실행 중인 서비스가 되기까지를 따라갑니다. 재생은 직접 시작해야 하며 마지막 장면에서 멈춥니다."
-      note="8545·9545·10545는 설정 우선순위를 설명하기 위한 예시입니다. 실제 기본값과 병합 규칙은 사용할 Reth 릴리스에서 다시 확인합니다."
+      title="reth node에서 설정을 고른 뒤 부품과 서비스를 준비한다"
+      description="포트 설정이 NodeConfig를 거쳐 실행 중인 서비스에 쓰일 때까지 따라간다. 재생을 누르면 시작하고 마지막 장면에서 멈춘다."
+      note="8545와 9545, 10545는 우선순위를 알아보는 예다. 실제 기본값과 입력을 합치는 방식은 사용할 Reth 판본에서 확인한다."
       canvasClassName="px-2 py-2 sm:p-5"
     >
       <div
@@ -68,7 +68,7 @@ export default function ContextViz() {
         className="outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
       >
         <div className="grid gap-3 px-1 py-2 lg:grid-cols-[11.5rem_minmax(0,1fr)]">
-          <aside className="grid min-w-0 grid-cols-3 gap-px bg-border p-px lg:block lg:border lg:bg-background lg:p-3" aria-label="Reth 노드 실행의 상태 소유자">
+          <aside className="grid min-w-0 grid-cols-3 gap-px bg-border p-px lg:block lg:border lg:bg-background lg:p-3" aria-label="Reth를 시작할 때 단계별로 맡는 일">
             <div className="min-w-0 bg-background px-2 py-2.5 lg:p-0">
               <p className="text-[9px] font-black text-primary lg:text-[10px]">CLI</p>
               <p className="mt-1 break-keep text-[10px] font-bold leading-4 lg:text-xs lg:leading-5">입력 해석 · NodeConfig</p>

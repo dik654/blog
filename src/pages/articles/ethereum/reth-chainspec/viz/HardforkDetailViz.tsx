@@ -9,9 +9,9 @@ export default function HardforkDetailViz({
   return (
     <VizFrame
       eyebrow="경계 판정 · 같은 조건의 앞과 뒤"
-      title="시각 조건은 블록 번호가 아니라 후보 헤더의 시각과 비교합니다"
-      description="변경 시각 1,000이라는 설명용 조건에 후보 시각 999와 1,000을 각각 넣어 봅니다."
-      note="1,000은 작동 원리를 보기 위한 가정입니다. 실제 체인 일정은 고정한 ChainSpec과 공식 네트워크 규격에서 확인합니다."
+      title="후보 블록의 머리글에 적힌 시각을 기준과 비교한다"
+      description="규칙을 바꾸는 시각이 1,000이라면 999와 1,000을 넣었을 때 결과가 다르다."
+      note="1,000은 설명을 위해 정한 시각이다. 실제 일정은 사용할 체인의 명세와 공식 네트워크 규격에서 확인한다."
     >
       <div className="grid gap-3 md:grid-cols-2">
         {[
@@ -34,7 +34,7 @@ export default function HardforkDetailViz({
       <div className="mt-4 grid grid-cols-2 gap-px bg-border p-px sm:grid-cols-4" aria-label="ForkCondition이 구분하는 네 조건">
         {[
           ["블록 번호", "n ≥ N"],
-          ["누적 난이도", "D−d ≥ Df"],
+          ["누적 난이도", "max(D−d,0) ≥ Df"],
           ["헤더 시각", "t ≥ T"],
           ["비활성", "항상 거짓"],
         ].map(([label, value]) => (

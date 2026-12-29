@@ -2,7 +2,7 @@ import BplusSceneShell from "./BplusSceneShell";
 
 /**
  * 본문 대응: #page-layout — ExplainedFormula의 설명용 가정(fanout 160, leaf 평균 200)을 그대로 씁니다.
- * 1,000,000 ÷ 200 = 5,000 leaves, 5,000 ÷ 160 = 31.25 → 32 parents, 32 ≤ 160 → root 1.
+ * 1,000,000 ÷ 200 = 5,000장, 5,000 ÷ 160 = 31.25 → 32장, 32 ≤ 160 → root 1.
  * 경로 = 1 + ⌈log160 5,000⌉ = 1 + 2 = 3 pages. internal 1층은 leaf 160장, 2층은 25,600장까지.
  */
 const W = 360;
@@ -41,29 +41,29 @@ const LINE = "#94a3b8";
 
 const SCENES = [
   {
-    label: "entry를 leaf에 담기",
-    summary: "1,000,000 ÷ 200 = 5,000 leaves",
-    note: "Leaf 하나에 entry가 평균 200개 들어간다고 잡으면(본문의 설명용 가정) 100만 entry는 leaf 5,000장이 됩니다. 맨 아래 줄의 눈금 하나가 entry 하나입니다.",
+    label: "항목을 잎에 담기",
+    summary: "1,000,000 ÷ 200 = 5,000장",
+    note: "잎마다 평균 200개가 들어간다고 하자. 100만 항목을 담으려면 잎 5,000장이 필요하다. 맨 아래 줄의 눈금 하나가 한 항목이다.",
   },
   {
-    label: "leaf를 parent로 접기",
-    summary: "5,000 ÷ 160 = 31.25 → 32 parents",
-    note: "Parent 한 장이 leaf를 최대 160장 가리킨다고 잡으면(보수적 fanout) 5,000장을 덮는 데 parent 32장이 필요합니다. 가운데 줄은 그중 진하게 칠한 parent 한 장이 가리키는 leaf이며, 평균 약 156장입니다.",
+    label: "잎을 부모에 연결하기",
+    summary: "5,000 ÷ 160 = 31.25 → 32장",
+    note: "부모 한 장이 잎을 최대 160장까지 가리킨다고 하자. 5,000장을 연결하려면 부모 32장이 필요하다. 가운데 줄은 진하게 칠한 부모 한 장이 가리키는 잎으로 평균 약 156장이다.",
   },
   {
-    label: "parent를 root로 접기",
-    summary: "32 ≤ 160 → root 1장",
-    note: "32장은 page 한 장의 fanout 160 안에 들어가므로 root 한 장이 모든 parent를 가리킵니다. 100만 entry가 5,000 → 32 → 1로 접혔습니다.",
+    label: "부모를 뿌리에 연결하기",
+    summary: "32 ≤ 160 → 뿌리 1장",
+    note: "부모 32장은 모두 한 장의 분기 수 160 안에 들어간다. 뿌리 한 장에서 모든 부모를 가리킬 수 있다. 100만 항목에 필요한 페이지 수는 아래부터 5,000장, 32장, 1장이다.",
   },
   {
-    label: "한 key를 찾는 경로",
-    summary: "root → parent → leaf = 3 pages",
-    note: "Point lookup은 층마다 page를 한 장만 읽습니다. Root·parent·leaf가 모두 cache에 없는(cold) page라면 3장이고, 식으로는 1 + ⌈log₁₆₀ 5,000⌉ = 1 + 2 = 3입니다.",
+    label: "키 하나를 찾는 경로",
+    summary: "뿌리 → 부모 → 잎 = 3장",
+    note: "키 하나를 찾을 때는 층마다 한 장씩 읽는다. 뿌리와 부모, 잎이 모두 캐시에 없으면 3장을 읽는다. 식으로 쓰면 1 + ⌈log₁₆₀ 5,000⌉ = 1 + 2 = 3이다.",
   },
   {
     label: "층 하나 = 160배",
-    summary: "160 → 25,600 leaves",
-    note: "Fanout을 160으로 잡으면 internal 층이 하나일 때 leaf를 최대 160장, 둘일 때 160 × 160 = 25,600장까지 가리킵니다. 5,000장은 두 층이면 충분합니다. 그래서 높이는 entry 수가 아니라 그 수의 로그를 따라 늘어납니다.",
+    summary: "160 → 25,600장",
+    note: "분기 수가 160이면 내부가 한 층일 때 잎은 최대 160장, 두 층이면 160 × 160 = 25,600장이다. 5,000장은 두 층으로 충분하다. 높이는 항목 수의 로그를 따라 늘어난다.",
   },
 ] as const;
 
@@ -97,7 +97,7 @@ function FoldTree({ active }: { active: number }) {
       {showRoot ? (
         <>
           <rect x={ROOT_X} y={ROOT_Y} width={ROOT_W} height={ROW_H + 4} rx={2} fill={path ? BLUE : INK} />
-          <text x={ROOT_X + ROOT_W / 2} y={ROOT_Y + 13} fontSize={12} fontWeight={700} fill="#ffffff" textAnchor="middle">root 1장</text>
+          <text x={ROOT_X + ROOT_W / 2} y={ROOT_Y + 13} fontSize={12} fontWeight={700} fill="#ffffff" textAnchor="middle">뿌리 1장</text>
           {path ? <text x={X0 + SPAN} y={ROOT_Y + 13} fontSize={12} fontWeight={700} fill={BLUE} textAnchor="end">① 읽음</text> : null}
           <Connector x1={ROOT_X} x2={ROOT_X + ROOT_W} yTop={ROOT_Y + ROW_H + 4} yBottom={PARENT_Y} />
         </>
@@ -105,7 +105,7 @@ function FoldTree({ active }: { active: number }) {
 
       {showParents ? (
         <>
-          <RowLabel y={PARENT_Y} text="parent 32장" read={path ? "② 읽음" : undefined} />
+          <RowLabel y={PARENT_Y} text="부모 32장" read={path ? "② 읽음" : undefined} />
           {Array.from({ length: PARENTS }, (_, index) => (
             <rect
               key={index}
@@ -118,7 +118,7 @@ function FoldTree({ active }: { active: number }) {
             />
           ))}
           <Connector x1={pickParentX} x2={pickParentX + PARENT_PITCH - 1.5} yTop={PARENT_Y + ROW_H} yBottom={LEAF_Y} />
-          <RowLabel y={LEAF_Y} text="그 parent가 가리키는 leaf · 평균 약 156장" read={path ? "③ 읽음" : undefined} />
+          <RowLabel y={LEAF_Y} text="부모 한 장당 잎 약 156장" read={path ? "③ 읽음" : undefined} />
           {Array.from({ length: LEAVES_UNDER_ONE }, (_, index) => (
             <rect
               key={index}
@@ -133,7 +133,7 @@ function FoldTree({ active }: { active: number }) {
         </>
       ) : null}
 
-      <RowLabel y={ENTRY_Y} text={showParents ? "그 leaf 안의 entry · 평균 200개" : "leaf 1장 안의 entry · 평균 200개"} read={path ? "key 확인" : undefined} />
+      <RowLabel y={ENTRY_Y} text={showParents ? "잎 한 장당 평균 200개" : "잎 한 장당 평균 200개"} read={path ? "키 확인" : undefined} />
       {Array.from({ length: ENTRIES_IN_ONE }, (_, index) => (
         <rect
           key={index}
@@ -145,7 +145,7 @@ function FoldTree({ active }: { active: number }) {
         />
       ))}
       <text x={X0} y={ENTRY_Y + ROW_H + 16} fontSize={12} fill={MUTED}>
-        {active === 0 ? "이런 leaf가 모두 5,000장" : active === 1 ? "parent 32장 × 최대 160 = 5,120 ≥ 5,000" : "전체: 1,000,000 → 5,000 → 32 → 1"}
+        {active === 0 ? "잎 전체 5,000장" : active === 1 ? "부모 32장 × 최대 160 = 5,120 ≥ 5,000" : "1,000,000 → 5,000 → 32 → 1"}
       </text>
     </>
   );
@@ -155,21 +155,21 @@ function CapacityBars() {
   const needX = capX(NEED_LEAVES);
   return (
     <>
-      <text x={X0} y={20} fontSize={12} fill={MUTED}>fanout 160일 때 가리킬 수 있는 leaf 수</text>
-      <text x={X0} y={50} fontSize={12} fill={INK} fontWeight={700}>internal 1층: 최대 160장</text>
+      <text x={X0} y={20} fontSize={12} fill={MUTED}>분기 수 160으로 가리킬 수 있는 잎</text>
+      <text x={X0} y={50} fontSize={12} fill={INK} fontWeight={700}>내부 1층이면 최대 160장</text>
       <text x={X0 + SPAN} y={50} fontSize={12} fill="#b91c1c" textAnchor="end">부족</text>
       <rect x={X0} y={56} width={SPAN} height={ROW_H} rx={1} fill="none" stroke={LIGHT} strokeWidth={1} />
       <rect x={X0} y={56} width={Math.max(capX(ONE_LEVEL) - X0, 2)} height={ROW_H} fill={BLUE} />
 
-      <text x={X0} y={102} fontSize={12} fill={INK} fontWeight={700}>internal 2층: 160 × 160 = 25,600장</text>
+      <text x={X0} y={102} fontSize={12} fill={INK} fontWeight={700}>내부 2층이면 160 × 160 = 25,600장</text>
       <text x={X0 + SPAN} y={102} fontSize={12} fill={BLUE} textAnchor="end">충분</text>
       <rect x={X0} y={108} width={SPAN} height={ROW_H} fill={BLUE} />
 
       <line x1={needX} x2={needX} y1={52} y2={74} stroke="#b91c1c" strokeWidth={1.25} strokeDasharray="3 3" />
       <line x1={needX} x2={needX} y1={104} y2={128} stroke="#b91c1c" strokeWidth={1.25} strokeDasharray="3 3" />
-      <text x={needX - 6} y={146} fontSize={12} fill="#b91c1c">↑ 필요한 leaf 5,000장</text>
+      <text x={needX - 6} y={146} fontSize={12} fill="#b91c1c">↑ 필요한 잎 5,000장</text>
       <text x={X0} y={174} fontSize={12} fill={MUTED}>막대 전체 폭 = 25,600장</text>
-      <text x={X0} y={196} fontSize={12} fill={INK} fontWeight={700}>internal 2층 + leaf 1층 = page 3장</text>
+      <text x={X0} y={196} fontSize={12} fill={INK} fontWeight={700}>내부 2층 + 잎 1층 = 세 장</text>
     </>
   );
 }
@@ -178,9 +178,9 @@ export default function BplusHeightFoldViz() {
   return (
     <BplusSceneShell
       eyebrow="높이 접기"
-      title="100만 entry가 page 3장짜리 경로로 접힙니다"
-      description="줄 하나가 tree의 한 층입니다. 아래 두 줄은 위 줄에서 진하게 칠한 page 한 장을 확대한 것입니다. 숫자는 본문 식의 설명용 가정(fanout 160, leaf 평균 200)이며 실제 fanout은 key 길이와 fill factor에 따라 낮아질 수 있습니다."
-      ariaLabel="100만 entry가 leaf 5,000장, parent 32장, root 1장으로 접혀 조회 경로가 page 3장이 되는 과정"
+      title="100만 항목에서 하나를 찾으려면 몇 장을 읽을까?"
+      description="한 줄이 한 층이다. 아래 두 줄은 바로 위에서 진하게 칠한 한 장을 확대해 보여 준다. 분기 수 160과 잎당 평균 200개는 설명용 가정이다. 키 길이와 페이지를 채우는 비율에 따라 분기 수가 더 작아질 수 있다."
+      ariaLabel="100만 항목을 잎 5,000장과 부모 32장, 뿌리 1장에 담아 세 장을 읽고 찾는 과정"
       scenes={SCENES}
       render={(active) => (
         <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto h-auto w-full max-w-[460px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>

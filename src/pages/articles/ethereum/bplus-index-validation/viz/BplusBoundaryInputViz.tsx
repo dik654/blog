@@ -34,19 +34,19 @@ interface BoundaryState {
 }
 
 const STATES: readonly BoundaryState[] = [
-  { keys: [], leaves: [[]], caption: "key 0개 · 비어 있음", point: "모든 조회 → 없음", range: "빈 결과", graph: "root-only page 1장", tone: "plain" },
-  { keys: [10, 20, 30], leaves: [[10, 20, 30]], caption: "3개 · 자리 1개 남음", point: "3개 있음 · 그 밖은 없음", range: "oracle과 같은 순서", graph: "root-only page 1장", tone: "plain" },
-  { keys: [10, 20, 30, 40], leaves: [[10, 20, 30, 40]], caption: "4개 · 가득 참, 분할 없음", point: "4개 있음 · 그 밖은 없음", range: "oracle과 같은 순서", graph: "root-only page 1장", tone: "full" },
-  { keys: [10, 20, 25, 30, 40], leaves: [[10, 20, 25, 30, 40]], caption: "5개 · 용량 초과", point: "—", range: "—", graph: "한 page에 담을 수 없음", tone: "over" },
-  { keys: [10, 20, 25, 30, 40], leaves: [[10, 20], [25, 30, 40]], caption: "", point: "5개 있음 · 그 밖은 없음", range: "두 leaf에 걸쳐 같은 순서", graph: "root에서 두 leaf 도달 · 같은 깊이", tone: "split" },
+  { keys: [], leaves: [[]], caption: "키 0개 · 비어 있음", point: "모든 조회 → 없음", range: "빈 결과", graph: "뿌리만 1장", tone: "plain" },
+  { keys: [10, 20, 30], leaves: [[10, 20, 30]], caption: "3개 · 자리 1개 남음", point: "3개 있음 · 그 밖은 없음", range: "대조표와 같은 순서", graph: "뿌리만 1장", tone: "plain" },
+  { keys: [10, 20, 30, 40], leaves: [[10, 20, 30, 40]], caption: "4개 · 가득 참, 분할 없음", point: "4개 있음 · 그 밖은 없음", range: "대조표와 같은 순서", graph: "뿌리만 1장", tone: "full" },
+  { keys: [10, 20, 25, 30, 40], leaves: [[10, 20, 25, 30, 40]], caption: "5개 · 용량 초과", point: "—", range: "—", graph: "한 쪽에 담을 수 없음", tone: "over" },
+  { keys: [10, 20, 25, 30, 40], leaves: [[10, 20], [25, 30, 40]], caption: "", point: "5개 있음 · 그 밖은 없음", range: "두 잎에 걸쳐 같은 순서", graph: "뿌리에서 두 잎 도달 · 같은 깊이", tone: "split" },
 ];
 
 const SCENES = [
-  { label: "empty", summary: "key 0개", note: "아무 key도 없는 상태에서 시작합니다. 이때 oracle도 비어 있으므로 모든 point 조회는 없음, 모든 range는 빈 결과로 일치해야 합니다." },
-  { label: "capacity − 1", summary: "key 3개 · 자리 1개 남음", note: "Capacity는 page 하나가 담는 최대 key 수이며, 여기서는 4로 가정합니다. 3개는 root 하나뿐인 leaf에 자리가 하나 남은 상태입니다." },
-  { label: "capacity", summary: "key 4개 · 분할 없음", note: "정확히 4개로 가득 찼지만 아직 넘치지 않았으므로 page graph는 그대로입니다. 구조가 바뀌기 직전의 마지막 상태입니다." },
-  { label: "capacity + 1", summary: "25 삽입 → 다섯 항목", note: "25를 더하면 정렬된 다섯 항목이 되어 한 page에 들어가지 않습니다. Capacity + 1은 page graph가 처음 바뀌는 입력입니다." },
-  { label: "분할과 root growth", summary: "leaf 2장 + 새 root · 경로 1장 → 2장", note: "Leaf를 [10,20]과 [25,30,40]으로 나누고 그 위에 경계 25를 가진 새 root를 만듭니다. Tree가 한 층 높아지는 이 변화가 root growth입니다. 이제 key·range 대조에 더해 root에서 두 leaf가 모두 도달되는지, separator·leaf 순서와 깊이가 맞는지 확인합니다." },
+  { label: "빈 상태", summary: "키 0개", note: "아무 키도 없는 상태에서 시작한다. 대조표도 비어 있으므로 모든 단건 조회에서 키를 찾을 수 없고 어떤 범위를 읽어도 결과가 비어 있다." },
+  { label: "용량 − 1", summary: "키 3개 · 자리 1개 남음", note: "한 쪽에 최대 4개를 담는다고 하자. 3개를 넣으면 뿌리와 잎을 겸하는 페이지에 한 칸이 남는다." },
+  { label: "용량", summary: "키 4개 · 분할 없음", note: "정확히 4개가 들어가 한 쪽을 가득 채웠다. 넘치지 않았으므로 연결은 바뀌지 않는다." },
+  { label: "용량 + 1", summary: "25 삽입 → 다섯 항목", note: "25를 추가하면 정렬한 키가 다섯 개다. 용량보다 하나 많으므로 한 쪽에 들어가지 않는다. 이때 연결이 바뀐다." },
+  { label: "분할과 새 뿌리", summary: "잎 2장과 새 뿌리 · 경로 1장 → 2장", note: "[10,20]과 [25,30,40]으로 잎을 나누고 경계 25를 가진 새 뿌리를 만든다. 트리가 한 층 높아진다. 두 잎에 모두 갈 수 있는지와 경곗값, 잎의 순서와 깊이가 맞는지 확인한다." },
 ] as const;
 
 function Leaf({ x, values, tone }: { x: number; values: readonly number[]; tone: BoundaryState["tone"] }) {
@@ -83,30 +83,30 @@ export default function BplusBoundaryInputViz() {
   return (
     <BplusSceneShell
       eyebrow="경계 입력"
-      title="key 수가 capacity를 하나 넘는 순간 page graph가 바뀝니다"
-      description="칸 넷이 page 하나의 capacity입니다. Capacity 4와 key 값은 설명용 가정이며, 아래 세 줄은 각 단계에서 oracle과 대조할 내용입니다."
-      ariaLabel="빈 상태, capacity보다 하나 적을 때, 같을 때, 하나 많을 때 page graph와 대조 항목이 어떻게 바뀌는지"
+      title="키가 용량을 하나 넘기면 어떻게 될까?"
+      description="페이지 한 장에 네 칸을 두었다. 용량 4와 키의 값은 설명용 가정이다. 아래 세 줄에서 단계별로 대조할 내용을 보여 준다."
+      ariaLabel="키가 없을 때부터 용량보다 하나 적을 때와 같을 때, 하나 많을 때의 페이지 구조와 확인 항목"
       scenes={SCENES}
       render={(active) => {
         const state = STATES[active];
         const split = state.leaves.length === 2;
         const rootCenter = ROOT.x + ROOT.w / 2;
         const rows: readonly (readonly [string, string])[] = [
-          ["point·missing", state.point],
-          ["range", state.range],
-          ["page graph", state.graph],
+          ["단건과 누락", state.point],
+          ["범위", state.range],
+          ["연결", state.graph],
         ];
         return (
           <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto h-auto w-full max-w-[460px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>
-            <text x={8} y={14} fontSize={12} fill={MUTED}>oracle</text>
+            <text x={8} y={14} fontSize={12} fill={MUTED}>대조표</text>
             <text x={52} y={14} fontSize={12} fontWeight={700} fill={INK} fontFamily="monospace">[{state.keys.join(", ")}]</text>
-            <text x={W - 8} y={14} fontSize={12} fill={split ? BLUE : MUTED} textAnchor="end">root → leaf: page {split ? 2 : 1}장</text>
+            <text x={W - 8} y={14} fontSize={12} fill={split ? BLUE : MUTED} textAnchor="end">뿌리부터 잎까지 {split ? 2 : 1}장</text>
 
             {split ? (
               <>
                 <rect x={ROOT.x} y={ROOT.y} width={ROOT.w} height={ROOT.h} rx={3} fill="none" stroke={BLUE} strokeWidth={1.25} />
                 <text x={rootCenter} y={ROOT.y + 18} fontSize={13} fontWeight={700} fill={BLUE} textAnchor="middle" fontFamily="monospace">25</text>
-                <text x={ROOT.x + ROOT.w + 6} y={ROOT.y + 17} fontSize={12} fill={BLUE}>새 root</text>
+                <text x={ROOT.x + ROOT.w + 6} y={ROOT.y + 17} fontSize={12} fill={BLUE}>새 뿌리</text>
                 {SPLIT_XS.map((x) => (
                   <line key={x} x1={rootCenter} y1={ROOT.y + ROOT.h} x2={x + LEAF_W / 2} y2={LEAF_Y} stroke={GRAY} strokeWidth={1} />
                 ))}
@@ -116,7 +116,7 @@ export default function BplusBoundaryInputViz() {
               </>
             ) : (
               <>
-                <text x={SINGLE_X} y={LEAF_Y - 8} fontSize={12} fill={MUTED}>root-only leaf</text>
+                <text x={SINGLE_X} y={LEAF_Y - 8} fontSize={12} fill={MUTED}>뿌리 겸 잎</text>
                 <Leaf x={SINGLE_X} values={state.leaves[0]} tone={state.tone} />
                 <text x={W / 2} y={LEAF_Y + LEAF_H + 16} fontSize={12} fontWeight={700} fill={state.tone === "over" ? RED : INK} textAnchor="middle">{state.caption}</text>
               </>

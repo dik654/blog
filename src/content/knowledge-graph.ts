@@ -10677,7 +10677,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Reth execution·consensus-client boundary",
     definition:
-      "Reth가 execution payload 검증·EVM transition·state commitment·Engine/JSON-RPC를 소유하고 consensus client가 fork choice·finality·validator duty를 소유한다는 Engine API 경계입니다.",
+      "Reth는 페이로드를 검증하고 EVM으로 상태를 바꿔 결과를 나타내는 루트를 계산한다. Engine API와 JSON-RPC 요청도 처리한다. 합의 클라이언트는 분기 선택, 최종 확정과 검증자가 할 일을 맡는다.",
     canonicalHref: "/cs/blockchain/reth#overview",
   },
   "reth-block-lifecycle-trace": {
@@ -10686,7 +10686,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth block lifecycle trace",
     definition:
-      "Block hash를 input source·parent·protocol validation·chain spec·execution output·roots·canonical status·storage checkpoint·provider view에 연결해 단계별 failure를 추적하는 방법입니다.",
+      "블록 해시에 출처와 부모, 규칙 검증 결과, 체인 명세, 실행 결과와 각 루트, 정본 여부, 저장 지점과 조회 시점을 연결한다. 단계별로 어디에서 처리가 멈췄는지 찾을 수 있다.",
     canonicalHref: "/cs/blockchain/reth#overview",
   },
   "reth-historical-live-path-separation": {
@@ -10695,7 +10695,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Reth historical-sync·live-engine path separation",
     definition:
-      "긴 과거 range를 stage checkpoint·unwind로 처리하는 historical path와 head 근처 payload·forkchoice update를 처리하는 live path가 동일 EVM·storage invariant에 합류하도록 cursor와 retry를 분리하는 계약입니다.",
+      "과거 구간은 단계별로 저장한 지점까지 되돌릴 수 있다. 실시간 경로는 체인 끝의 페이로드와 분기 선택 결과를 받는다. 진행 위치와 재시도는 따로 관리하고 같은 블록에는 같은 실행과 저장 규칙을 적용한다.",
     canonicalHref: "/cs/blockchain/reth#overview",
   },
   "reth-provider-consistent-view": {
@@ -10704,7 +10704,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth provider consistent view",
     definition:
-      "Mutable state·immutable history·index를 같은 canonical block hash·state root·storage generation에 고정해 RPC·ExEx consumer가 reorg·migration 중 mixed snapshot을 읽지 않게 하는 조회 계약입니다.",
+      "최신 상태와 과거 기록, 색인을 정본 블록의 해시와 상태 루트, 저장 세대에 맞춰 고정한다. RPC와 실행 확장이 분기 재편이나 자료 이전 중에 서로 다른 시점의 값을 섞지 않도록 한다.",
     canonicalHref: "/cs/blockchain/reth#overview",
   },
   "reth-storage-tier-ownership": {
@@ -10713,7 +10713,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth storage-tier ownership",
     definition:
-      "최신 mutable state, immutable historical segment, trie·receipt·header index와 pruning profile을 data lifetime·writer·reader·migration·rollback 책임으로 나누는 저장 구조입니다.",
+      "최신 상태와 닫힌 과거 기록, 트라이와 영수증, 머리글 색인을 나눠 관리한다. 보관 기간과 자료 정리 설정, 읽기와 쓰기, 이전과 복구를 맡을 주체를 정한다.",
     canonicalHref: "/cs/blockchain/reth#overview",
   },
   "reth-version-snapshot-receipt": {
@@ -10722,7 +10722,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth version snapshot receipt",
     definition:
-      "Reth semver·git SHA, chain spec digest, execution/Engine fork version, storage format·schema, pruning profile와 OS·hardware를 함께 고정해 moving docs와 deployment를 섞지 않는 provenance입니다.",
+      "Reth의 버전과 커밋, 체인 명세의 요약값, 실행과 Engine의 규칙 버전, 저장 형식과 스키마, 정리 설정과 운영체제, 장비를 함께 남긴다. 이 기록으로 현재 문서와 배포한 판본을 구분한다.",
     canonicalHref: "/cs/blockchain/reth-cli#components",
   },
   "reth-reorg-unwind-reconciliation": {
@@ -10731,7 +10731,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Reth reorg·unwind reconciliation",
     definition:
-      "Canonical head 변경이나 invalid suffix 발견 시 common ancestor·unwind point를 고정하고 derived state·indexes·provider views를 되돌린 뒤 새 branch를 재실행해 crash 중간 상태를 조정하는 방법입니다.",
+      "정본이 바뀌거나 뒤쪽의 잘못된 블록이 드러나면 공통 조상과 되돌릴 곳을 정한다. 그 뒤의 실행 결과와 색인, 조회 시점을 되돌리고 새 분기를 실행한다. 도중에 멈춘 경우에도 자료를 다시 맞춘다.",
     canonicalHref: "/cs/blockchain/reth#overview",
   },
   "reth-node-release-gate": {
@@ -10740,7 +10740,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth node release gate",
     definition:
-      "같은 chain snapshot·peer fixture·Engine sequence·chain spec에서 invalid input·reorg·checkpoint crash·migration·restart·concurrent query를 주입하고 canonical hash·state root·receipt·provider parity를 hard gate로 비교하는 채택 계약입니다.",
+      "체인 사본과 시험용 이웃 노드, Engine 요청 순서와 체인 명세를 맞춘다. 잘못된 입력과 분기 재편, 체크포인트를 남기던 중의 중단, 이전과 재시작, 동시 조회를 시험한다. 정본 해시와 상태 루트, 영수증과 조회 결과가 맞아야 새 판을 채택한다.",
     canonicalHref: "/cs/blockchain/reth-cli#components",
   },
   "helios-dual-header-store": {
@@ -12238,7 +12238,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth config precedence · provenance",
     definition:
-      "CLI·config file·default에서 같은 setting 후보를 모아 pinned release의 precedence로 하나의 typed value를 고르고 최종값과 source·가려진 후보·config digest를 함께 기록하는 시작 경계입니다.",
+      "같은 설정의 후보를 명령줄과 설정 파일, 기본값에서 모은다. 해당 판본의 우선순위에 따라 자료형에 맞는 값을 고른다. 선택한 값과 출처, 가려진 후보와 설정의 요약값도 기록한다.",
     canonicalHref: "/cs/blockchain/reth-cli#overview",
   },
   "reth-node-builder-typestate": {
@@ -12247,7 +12247,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth NodeBuilder typestate",
     definition:
-      "Node types·components·add-ons가 채워질 때마다 다른 builder type을 반환해 현재 state에서 허용된 method와 trait bound만 노출하고 잘못된 assembly 순서를 compile time에 거르는 패턴입니다.",
+      "노드 형식을 고르고 핵심 부품과 부가 기능을 붙일 때마다 빌더가 다른 자료형을 돌려준다. 현재 단계에 맞는 메서드와 트레이트 조건으로 잘못된 조립 순서를 컴파일할 때 거른다.",
     canonicalHref: "/cs/blockchain/reth-cli#node-builder",
   },
   "reth-component-dependency-dag": {
@@ -12256,7 +12256,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth component dependency DAG",
     definition:
-      "Executor·transaction pool·network·payload builder의 associated output type이 다음 builder의 input constraint가 되는 의존 그래프로, trait component를 임의 조합 가능한 독립 plug-in으로 오해하지 않게 합니다.",
+      "실행기와 거래 풀, 네트워크와 페이로드 빌더에서 앞 부품의 연관 형식은 다음 부품의 입력 조건이 된다. 트레이트를 구현한 부품끼리도 서로 맞는지 확인한다.",
     canonicalHref: "/cs/blockchain/reth-cli#components",
   },
   "reth-component-addon-hook-boundary": {
@@ -12265,7 +12265,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth core component · add-on hook boundary",
     definition:
-      "Execution·pool·network·payload 같은 core component와 RPC·ExEx·lifecycle hook 같은 add-on을 입력 context·호출 시점·side effect·failure radius로 구분하는 확장 계약입니다.",
+      "실행기와 거래 풀, 네트워크와 페이로드 빌더는 핵심 부품이다. RPC와 실행 확장, 단계별 훅은 부가 기능이다. 각각 받는 입력과 부르는 시점, 외부에 남기는 변경과 실패한 경우의 영향을 구분한다.",
     canonicalHref: "/cs/blockchain/reth-cli#components",
   },
   "reth-launch-supervision-receipt": {
@@ -12274,7 +12274,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth launch · supervision receipt",
     definition:
-      "Config validation, storage open, component initialization, add-on start와 readiness를 stable attempt ID·owner·status·error로 따로 기록해 crash cleanup·idempotent restart와 service health를 판단하는 lifecycle 증거입니다.",
+      "설정 검사와 저장소 열기, 부품 초기화, 부가 기능 시작과 준비 확인 단계마다 고정된 시도 식별자와 담당 주체, 상태와 오류를 적는다. 중단 뒤 자원 정리와 중복 없는 재시작, 서비스 상태를 이 기록으로 확인한다.",
     canonicalHref: "/cs/blockchain/reth-cli#node-builder",
   },
   "reth-cli-release-gate": {
@@ -12283,7 +12283,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth CLI · node assembly release gate",
     definition:
-      "같은 chain spec·storage snapshot·normalized config에서 conflict·missing secret·schema mismatch·component/hook failure·crash·shutdown을 주입하고 config와 chain-state parity를 먼저 검사하는 채택 계약입니다.",
+      "체인 명세와 저장소 사본, 정리한 설정을 맞춘 뒤 충돌과 비밀값 누락, 형식 불일치와 부품 또는 훅의 실패를 시험한다. 갑작스러운 중단과 정상 종료도 비교한다. 설정과 체인 상태가 일치하는지부터 확인한다.",
     canonicalHref: "/cs/blockchain/reth-cli#components",
   },
   "reth-chain-identity-bundle": {
@@ -12292,7 +12292,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Reth chain identity bundle",
     definition:
-      "Chain ID 하나가 아니라 sealed genesis hash, ordered fork schedule, protocol parameter digest와 implementation version을 함께 묶어 같은 execution ruleset인지 판정하는 identity입니다.",
+      "체인 번호와 첫 블록 해시, 순서대로 정한 규칙 변경 일정과 매개변수의 요약값, 구현 판본을 함께 확인해 같은 실행 규칙인지 판단한다.",
     canonicalHref: "/cs/blockchain/reth-chainspec#overview",
   },
   "reth-fork-condition-context": {
@@ -12301,7 +12301,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth ForkCondition · block context evaluation",
     definition:
-      "Fork의 Block·Timestamp·TTD·Never variant를 candidate block number·timestamp·difficulty history의 대응 좌표에만 평가해 boundary에서 사용할 validation·EVM rule을 고르는 predicate입니다.",
+      "Block은 후보 번호로, Timestamp는 시각으로, TTD는 누적 난이도의 기록으로 적용 여부를 판단한다. Never는 항상 꺼져 있다. 이 결과로 검증과 EVM에 쓸 규칙을 정한다.",
     canonicalHref: "/cs/blockchain/reth-chainspec#hardfork",
   },
   "reth-fork-id-compatibility-filter": {
@@ -12310,7 +12310,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Reth fork-ID compatibility filter",
     definition:
-      "Genesis hash와 활성 fork history·다음 activation을 압축한 ForkId를 local head context에서 검증해 명백히 다른 peer schedule을 거르되 peer honesty나 block validity 증명으로 확대하지 않는 handshake gate입니다.",
+      "포크 식별자는 제네시스 해시와 지난 변경, 다음 변경 지점을 요약한다. 현재 블록을 기준으로 이웃과 일정이 맞는지 살핀다. 이웃의 정직성이나 개별 블록의 유효성은 보장하지 않는다.",
     canonicalHref: "/cs/blockchain/reth-chainspec#hardfork",
   },
   "reth-genesis-state-root-derivation": {
@@ -12319,7 +12319,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth genesis state-root derivation",
     definition:
-      "Genesis alloc의 address·balance·nonce·code·storage를 canonical account와 trie key/value로 바꿔 초기 state commitment를 재계산하는 block-0 경로입니다.",
+      "제네시스의 초기 계정 목록에서 주소, 잔액, 거래 순번, 코드와 저장 공간을 읽는다. 계정을 표준 형식에 맞춰 트라이의 키와 값으로 바꾸고 0번 블록의 상태 루트를 다시 계산한다.",
     canonicalHref: "/cs/blockchain/reth-chainspec#genesis",
   },
   "reth-genesis-sealed-hash": {
@@ -12328,7 +12328,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth sealed genesis hash",
     definition:
-      "Derived state root와 genesis-active fork의 조건부 field를 넣은 canonical block-0 header를 hashing해 database·peer network가 공유해야 할 genesis identity로 고정한 값입니다.",
+      "초기 상태 루트와 시작 규칙에 따른 필드를 0번 블록의 머리글에 넣는다. 여기서 얻은 해시가 데이터베이스와 이웃 노드에서 공통으로 써야 할 첫 블록의 식별값이다.",
     canonicalHref: "/cs/blockchain/reth-chainspec#genesis",
   },
   "reth-chainspec-consumer-parity": {
@@ -12337,7 +12337,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Reth ChainSpec consumer parity",
     definition:
-      "Validator·executor·payload builder·network fork filter가 같은 ChainSpec digest와 block context에서 동일 fork activation과 parameter 결정을 내리는지 boundary fixture로 확인하는 invariant입니다.",
+      "같은 체인 명세의 요약값과 블록 조건을 두고 검증기, 실행기, 페이로드 빌더와 네트워크의 일정 검사가 같은 규칙과 매개변수를 쓰는지 변경 시점 앞뒤에서 확인한다.",
     canonicalHref: "/cs/blockchain/reth-chainspec#overview",
   },
   "reth-chainspec-identity-boundary-check": {
@@ -12346,7 +12346,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Reth ChainSpec 정체성·경계 검사",
     definition:
-      "같은 체인 번호에서 초기 계정 값과 후보 블록 문맥을 바꾸며 상태 루트·첫 블록 해시·규칙 선택·소비자 판단이 예상한 지점에서 달라지는지 확인하는 개념 검사입니다.",
+      "같은 체인 번호로 초기 계정과 블록 조건을 바꿔 상태 루트와 첫 블록 해시, 규칙 선택과 경로별 판단이 예상한 곳에서 달라지는지 확인한다.",
     canonicalHref: "/cs/blockchain/reth-chainspec#genesis",
   },
   "prysm-peer-candidate-active-lifecycle": {
@@ -12517,7 +12517,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Alloy fixed-width semantic types",
     definition:
-      "Address·B256·U256처럼 byte 폭뿐 아니라 값의 의미와 허용 연산을 Rust type으로 분리하고 external bytes를 exact-length constructor에서 검증하는 경계입니다.",
+      "러스트에서 Address와 B256, U256은 값의 크기뿐 아니라 의미와 연산도 구분한다. 외부 바이트열을 정해진 길이의 값으로 바꿀 때 길이가 정확히 맞는지 확인한다.",
     canonicalHref: "/cs/blockchain/reth-alloy-primitives#primitives",
   },
   "ethereum-rlp-canonical-boundary": {
@@ -12526,7 +12526,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Ethereum RLP canonical boundary",
     definition:
-      "Byte string과 list의 kind·payload length를 prefix로 표현하고 integer leading zero·불필요한 긴 form을 거절해 같은 logical value에 한 byte encoding만 허용하는 규칙입니다.",
+      "바이트열과 목록은 종류와 길이를 맨 앞에 적는다. 정수 앞에 붙은 불필요한 0과 길게 적은 표현을 거절해 같은 값에는 한 가지 표현만 허용한다.",
     canonicalHref: "/cs/blockchain/reth-alloy-primitives#rlp",
   },
   "alloy-u256-limb-value": {
@@ -12535,7 +12535,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Alloy U256 limb · value mapping",
     definition:
-      "네 64-bit little-endian limb를 2⁶⁴ radix 자리로 해석해 0..2²⁵⁶−1의 수학적 값으로 연결하고 overflow 정책을 호출 문맥마다 명시하는 산술 계약입니다.",
+      "64비트 조각 네 개를 낮은 자리부터 놓고 2⁶⁴진법으로 읽으면 0부터 2²⁵⁶−1까지 나타낼 수 있다. 범위를 넘으면 어떻게 할지는 호출하는 쪽에서 정한다.",
     canonicalHref: "/cs/blockchain/reth-alloy-primitives#u256-arithmetic",
   },
   "alloy-exact-bounded-rlp-decode": {
@@ -12544,7 +12544,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Alloy exact bounded RLP decode",
     definition:
-      "Input·declared payload·allocation을 제한하고 kind·canonical form·상위 schema를 확인한 뒤 object가 input을 정확히 소비했는지 검사하는 decode 절차입니다.",
+      "입력과 선언된 길이, 메모리 할당량에 상한을 둔다. 종류와 표준 표현, 상위 객체의 구조를 검사하고 객체 하나를 읽었을 때 남은 입력이 있는지 확인한다.",
     canonicalHref: "/cs/blockchain/reth-alloy-primitives#rlp-decoding",
   },
   "alloy-hash-domain-address-derivation": {
@@ -12553,7 +12553,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Alloy hash-domain address derivation",
     definition:
-      "CREATE·CREATE2·log bloom처럼 protocol별 prefix·field order·canonical bytes를 먼저 조립한 뒤 Keccak-256과 지정된 절단·bit 선택을 적용하는 domain-aware derivation입니다.",
+      "CREATE와 CREATE2, 로그의 블룸 필터는 각각 정해진 값과 순서로 입력을 만든다. Keccak-256을 계산한 뒤 해당 규칙에 따라 일부 바이트나 비트를 골라 쓴다.",
     canonicalHref: "/cs/blockchain/reth-alloy-primitives#keccak256-address",
   },
   "reth-typed-table-codec-schema": {
@@ -15977,7 +15977,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "B+ tree page fanout · height bound",
     definition:
-      "고정 page에서 header·slot·key·child pointer 크기로 내부 node fanout을 계산하고 최소 occupancy가 지켜질 때 N개 leaf entry의 root-to-leaf I/O 높이를 logarithmic upper bound로 연결하는 비용 모델입니다.",
+      "페이지의 고정 크기에서 관리 공간과 위치 표를 고려하고 키와 자식 포인터 크기로 분기 수를 구한다. 최소 점유 조건이 유지되면 N개 항목 중 하나를 찾을 때 읽는 페이지 수의 상한이 N의 로그에 비례한다.",
     canonicalHref: "/cs/blockchain/bplus-tree#page-layout",
   },
   "bplus-separator-leaf-chain-search": {
@@ -15986,7 +15986,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "B+ tree separator · leaf-chain search",
     definition:
-      "Internal separator key는 child page를 고르고 실제 record 또는 record pointer는 leaf에만 두며, point lookup은 한 root-to-leaf path를, range scan은 첫 leaf 탐색 뒤 sibling chain을 순회하는 조회 계약입니다.",
+      "내부 경곗값으로 자식 페이지를 고른다. 실제 기록이나 그 위치는 잎에 둔다. 단건 조회는 뿌리에서 잎까지 한 번 내려간다. 범위 조회는 첫 잎을 찾은 뒤 이웃을 순서대로 따라간다.",
     canonicalHref: "/cs/blockchain/bplus-tree#search-range",
   },
   "bplus-split-merge-occupancy-invariant": {
@@ -15995,7 +15995,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "B+ tree split · redistribute · merge invariant",
     definition:
-      "Insert overflow에서 sorted entries를 split하고 separator를 parent에 전파하며 delete underflow에서 sibling redistribution 또는 merge를 수행해 root 예외를 제외한 page occupancy와 모든 leaf의 동일 depth를 보존하는 불변식입니다.",
+      "삽입할 자리가 없으면 페이지를 나누고 부모에 경계를 추가한다. 삭제 뒤에는 이웃과 항목을 재분배하거나 합친다. 뿌리의 예외를 제외하고 정해진 점유 조건을 지키며 모든 잎의 깊이를 같게 유지한다.",
     canonicalHref: "/cs/blockchain/bplus-tree#updates",
   },
   "bplus-page-index-release-gate": {
@@ -16004,7 +16004,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "B+ tree page-index release gate",
     definition:
-      "Pinned page format·comparator·fill factor에서 boundary split·root growth/shrink·duplicate·delete·range walk·crash fixture를 reference ordered map과 비교한 뒤 page reads/writes·height·space·latency·rollback을 평가하는 절차입니다.",
+      "페이지 형식과 비교 규칙, 채움 비율을 고정한다. 용량 경계의 분할, 뿌리 변화와 중복 키, 삭제와 범위 조회, 중간 종료 뒤의 답을 독립 정렬 맵과 대조한다. 이후 페이지 읽기와 쓰기 횟수, 높이와 공간, 지연과 원상 복구 가능성을 평가한다.",
     canonicalHref: "/cs/blockchain/bplus-index-validation#experiment",
   },
   "lsm-wal-memtable-sstable-write-path": {
@@ -16013,7 +16013,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "LSM WAL · memtable · SSTable write path",
     definition:
-      "Put/delete를 sequence number와 함께 WAL에 append하고 mutable memtable에 반영한 뒤 immutable memtable을 sorted immutable SSTable로 flush하여 random page update를 sequential write path로 바꾸는 저장 계약입니다.",
+      "쓰기나 삭제 요청을 순번과 함께 WAL에 덧붙이고 메모리 표에 넣는다. 그 표가 더 바뀌지 않을 때 정렬된 파일로 옮긴다. 흩어진 페이지를 찾아다니며 고칠 일을 줄이고 파일에 순서대로 쓸 수 있다.",
     canonicalHref: "/cs/blockchain/lsm-tree#write-path",
   },
   "lsm-newest-wins-tombstone-read": {
@@ -16022,7 +16022,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "LSM newest-wins · tombstone read",
     definition:
-      "Snapshot sequence 이하에서 memtable과 최신 level/run부터 key를 찾고 같은 user key의 가장 큰 visible sequence를 선택하되 tombstone이면 오래된 SSTable value를 되살리지 않고 absence로 끝내는 조회 규칙입니다.",
+      "메모리 표와 최근 정렬 묶음에서 키를 찾는다. 스냅숏 순번 이하 중 가장 큰 순번을 고르고 삭제 표시라면 값이 없다고 답한다. 옛 파일에서 찾은 값은 돌려주지 않는다.",
     canonicalHref: "/cs/blockchain/lsm-tree#read-path",
   },
   "lsm-compaction-amplification-tradeoff": {
@@ -16031,7 +16031,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "LSM compaction amplification trade-off",
     definition:
-      "Overlapping sorted runs을 merge해 오래된 version·tombstone을 제거하는 compaction이 read amplification과 space amplification을 줄이는 대신 동일 user byte를 여러 번 읽고 다시 쓰는 write amplification을 만드는 비용 경계입니다.",
+      "겹치는 정렬 묶음을 합치고 필요 없는 옛값과 삭제 표시를 없애면 읽기와 공간 비용을 줄일 수 있다. 이때 같은 사용자 바이트를 여러 번 읽고 다시 쓰므로 쓰기 증폭이 생긴다.",
     canonicalHref: "/cs/blockchain/lsm-tree#compaction",
   },
   "lsm-backpressure-stall-boundary": {
@@ -16040,7 +16040,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "LSM compaction debt · write-stall boundary",
     definition:
-      "Flush·compaction background service rate가 foreground ingest rate를 따라가지 못해 L0 file·pending compaction bytes가 임계치를 넘으면 delay 또는 stop으로 부채를 제한하는 backpressure 경계입니다.",
+      "정렬 파일을 만들고 합치는 속도가 입력을 따라가지 못해 L0 파일 수나 병합 대기량이 한도를 넘으면 새 쓰기를 늦추거나 멈춘다.",
     canonicalHref: "/cs/blockchain/lsm-tree#compaction",
   },
   "lsm-profile-release-gate": {
@@ -16049,7 +16049,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "LSM 설정 검증과 적용 판단",
     definition:
-      "고정된 engine·options·자료·장비에서 overwrite·delete·range·burst와 crash/reopen을 재생해 value·tombstone·snapshot parity를 먼저 확인하고, 통과한 run에서만 증폭·stall·tail latency·recovery·rollback을 비교하는 절차입니다.",
+      "엔진과 설정, 자료와 장비를 고정한다. 덮어쓰기와 삭제, 범위 조회와 집중 요청, 중간 종료와 다시 열기를 시험한다. 값과 삭제 내역, 시점별 답을 대조한 뒤 통과한 경우에만 증폭과 쓰기 지연, 느린 요청과 복구에 든 시간, 이전 설정으로 돌아가는 과정을 비교한다.",
     canonicalHref: "/cs/blockchain/lsm-engine-validation#decision",
   },
   "mdbx-mmap-paged-btree-boundary": {
@@ -16058,7 +16058,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "MDBX mmap · paged B+ tree boundary",
     definition:
-      "Database file page를 virtual address space에 map하고 B+ tree page number·branch/leaf layout으로 key/value를 찾되 page fault·OS cache·mapping lifetime을 logical lookup과 분리하는 libmdbx 저장 경계입니다.",
+      "libmdbx는 파일을 가상 주소에 연결하고 B+ 트리의 페이지 번호와 가지, 잎의 구조를 따라 키와 값을 찾는다. 페이지 폴트와 운영체제 캐시, 연결을 유지하는 시간은 논리적인 경로와 구분한다.",
     canonicalHref: "/cs/blockchain/mdbx-internals#page-map",
   },
   "mdbx-copy-on-write-meta-commit": {
@@ -16067,7 +16067,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "MDBX Copy-on-Write · meta commit",
     definition:
-      "Writer가 reader-visible old pages를 덮지 않고 새/회수 가능한 pages에 변경 path를 기록한 뒤 transaction ID와 root·geometry를 담은 meta state를 publish하여 새 generation을 원자적으로 보이게 하는 commit 경계입니다.",
+      "쓰는 쪽은 예전 페이지를 남기고 새 페이지나 회수한 페이지에 경로를 만든다. 트랜잭션 번호와 뿌리, 파일의 크기와 범위를 담은 메타데이터를 공개해 새 세대를 한꺼번에 보이게 한다.",
     canonicalHref: "/cs/blockchain/mdbx-internals#transaction",
   },
   "mdbx-mvcc-single-writer-reader-snapshot": {
@@ -16076,7 +16076,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "MDBX MVCC single-writer · reader snapshot",
     definition:
-      "한 시점에 한 writer를 직렬화하면서 여러 read transaction은 시작 때 고정한 transaction generation의 pages를 lock-free에 가깝게 읽고, 오래된 reader가 page reclamation을 지연시키는 snapshot 수명 계약입니다.",
+      "쓰기는 하나씩 진행한다. 여러 읽기 작업은 각자 시작할 때 고른 세대의 페이지를 잠금을 거의 쓰지 않고 읽을 수 있다. 가장 먼저 시작한 읽기가 오래 걸리면 페이지 회수가 늦어진다.",
     canonicalHref: "/cs/blockchain/mdbx-internals#transaction",
   },
   "mdbx-dupsort-ordered-multivalue": {
@@ -16085,7 +16085,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "MDBX DUPSORT ordered multivalue",
     definition:
-      "한 key 아래 여러 values를 duplicate comparator 순서로 보존하고 cursor의 first/next-duplicate와 key-next 이동을 구분하는 table flag·codec·ordering 계약입니다.",
+      "표의 설정과 바이트 표현, 비교 규칙을 함께 정한다. 한 키의 여러 값을 순서대로 두고 커서로 첫 값과 다음 값을 찾는 동작, 다음 키로 가는 동작을 구분한다.",
     canonicalHref: "/cs/blockchain/mdbx-internals#dupsort",
   },
   "mdbx-durability-release-gate": {
@@ -16094,7 +16094,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "MDBX transaction · durability release gate",
     definition:
-      "Pinned libmdbx source·flags·filesystem에서 commit 단계별 kill, map-full, long reader, writer contention과 DUPSORT ordering을 재생해 committed generation·rows·cursor·reopen parity와 sync/latency/RSS/map growth/rollback을 평가하는 절차입니다.",
+      "libmdbx의 소스와 설정, 파일 시스템을 고정한다. 중단 단계와 공간 부족, 긴 읽기와 쓰기 경합, DUPSORT 순서에 따라 다시 연 세대와 모든 행, 커서가 맞는지 대조한다. 동기화와 응답 시간, RSS와 연결 범위, 복구 가능성을 평가한다.",
     canonicalHref: "/cs/blockchain/mdbx-validation#experiment",
   },
   "ethereum-mpt-canonical-update-root": {
@@ -52637,42 +52637,42 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "alloy-fixed-width-semantic-types",
     relation: "prerequisite",
     reason:
-      "Address·B256의 exact width와 U256 conversion을 설명하려면 8-bit byte와 byte sequence부터 구분해야 한다.",
+      "한 바이트가 8비트라는 점과 여러 바이트를 놓는 순서를 알아야 Address와 B256의 크기, U256의 변환 방법을 설명할 수 있다.",
   },
   {
     from: "alloy-fixed-width-semantic-types",
     to: "ethereum-rlp-canonical-boundary",
     relation: "prerequisite",
     reason:
-      "상위 schema의 typed field가 RLP에 넘길 byte string·list의 의미와 순서를 정합니다.",
+      "상위 객체의 필드와 자료형이 RLP로 적을 바이트열과 목록의 의미와 순서를 정한다.",
   },
   {
     from: "alloy-fixed-width-semantic-types",
     to: "alloy-u256-limb-value",
     relation: "extends",
     reason:
-      "U256의 fixed width를 네 limb의 radix value와 overflow policy로 구체화합니다.",
+      "U256의 크기가 정해지면 조각 네 개의 자릿값을 계산할 수 있다. 범위를 넘을 때의 동작도 정해 둔다.",
   },
   {
     from: "ethereum-rlp-canonical-boundary",
     to: "alloy-exact-bounded-rlp-decode",
     relation: "prerequisite",
     reason:
-      "Decoder는 prefix뿐 아니라 minimal integer·short/long form의 canonical rule을 확인해야 합니다.",
+      "첫 바이트를 읽은 뒤 정수를 가장 짧게 적었는지, 길이에 맞춰 짧은 형식과 긴 형식을 골랐는지 확인한다.",
   },
   {
     from: "alloy-fixed-width-semantic-types",
     to: "alloy-hash-domain-address-derivation",
     relation: "prerequisite",
     reason:
-      "Address·salt·digest의 exact width가 CREATE2와 bloom hash input을 고정합니다.",
+      "주소와 솔트, 해시 결과의 길이를 알아야 CREATE2와 블룸 필터에 들어갈 바이트열을 정할 수 있다.",
   },
   {
     from: "ethereum-rlp-canonical-boundary",
     to: "alloy-hash-domain-address-derivation",
     relation: "prerequisite",
     reason:
-      "CREATE address는 sender·nonce의 canonical RLP bytes를 hash input으로 사용합니다.",
+      "CREATE 주소를 만들 때는 보내는 주소와 순번을 표준 RLP로 적어 해시 함수에 넣는다.",
   },
   {
     from: "alloy-exact-bounded-rlp-decode",
@@ -52777,7 +52777,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reth-bundle-revert-journal",
     relation: "prerequisite",
     reason:
-      "Branch별 original/revert evidence로 invalid suffix의 overlay와 durable state를 되돌립니다.",
+      "분기마다 남긴 원래 값과 되돌릴 기록을 바탕으로 잘못된 구간의 임시 변경과 디스크에 저장한 변경을 되돌린다.",
   },
   {
     from: "reth-storage-route-lifetime",
@@ -66113,77 +66113,77 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reth-execution-client-boundary",
     relation: "extends",
     reason:
-      "Reth는 이더리움 프로토콜이 순서를 정한 실행 데이터를 받아 EVM의 상태 변화를 계산하는 실행 계층 구현이다.",
+      "Reth는 이더리움 페이로드의 거래를 정해진 순서대로 EVM에서 실행해 상태를 갱신하는 실행 클라이언트다.",
   },
   {
     from: "reth-execution-client-boundary",
     to: "reth-block-lifecycle-trace",
     relation: "produces",
     reason:
-      "Consensus-client handoff부터 execution·canonicalization·storage·query까지 block evidence를 연결합니다.",
+      "합의 클라이언트에서 받은 자료부터 실행, 정본 채택, 저장과 조회까지 같은 블록의 처리 기록을 잇는다.",
   },
   {
     from: "reth-historical-live-path-separation",
     to: "reth-block-lifecycle-trace",
     relation: "constrains",
     reason:
-      "Historical stage cursor와 live Engine cursor가 같은 block을 처리할 때 동일 execution output을 내야 합니다.",
+      "과거 동기화와 실시간 처리에서 같은 상태와 규칙으로 같은 블록을 실행하면 결과가 일치해야 한다.",
   },
   {
     from: "reth-block-lifecycle-trace",
     to: "reth-provider-consistent-view",
     relation: "produces",
     reason:
-      "검증·실행·canonicalization 결과를 pinned block/state identity로 provider consumer에게 넘깁니다.",
+      "블록과 상태의 식별값을 고정한 뒤 조회 계층을 쓰는 쪽에 검증과 실행 결과, 정본 여부를 전달한다.",
   },
   {
     from: "reth-storage-tier-ownership",
     to: "reth-provider-consistent-view",
     relation: "prerequisite",
     reason:
-      "Provider가 mutable state·immutable history·index의 reader와 lifetime을 알아야 mixed view를 막을 수 있습니다.",
+      "조회 계층은 최신 상태와 과거 기록, 색인을 누가 읽고 언제까지 보관하는지 알아야 서로 다른 시점의 값이 섞이는 일을 막을 수 있다.",
   },
   {
     from: "reth-version-snapshot-receipt",
     to: "reth-block-lifecycle-trace",
     relation: "constrains",
     reason:
-      "Block trace의 fork rule·Engine behavior·storage schema를 실제 binary와 chain spec version에 귀속합니다.",
+      "해당 블록의 분기 규칙과 Engine API 동작, 저장 형식을 실제 실행 파일과 체인 명세의 판본에 연결한다.",
   },
   {
     from: "reth-reorg-unwind-reconciliation",
     to: "reth-historical-live-path-separation",
     relation: "extends",
     reason:
-      "두 ingestion path 모두 common ancestor 뒤 derived suffix를 되돌리고 새 canonical branch를 재실행해야 합니다.",
+      "두 입력 경로 모두 공통 조상 뒤의 변경을 되돌리고 새 정본 분기를 다시 실행해야 한다.",
   },
   {
     from: "reth-provider-consistent-view",
     to: "reth-reorg-unwind-reconciliation",
     relation: "constrains",
     reason:
-      "Reorg·migration 중 consumer가 old/new storage generation을 섞지 않도록 pinned view를 무효화하거나 retry합니다.",
+      "분기 재편이나 자료 이전 중에는 이전과 이후의 저장 세대가 섞이지 않도록 조회 시점을 무효로 처리하거나 다시 읽는다.",
   },
   {
     from: "reth-block-lifecycle-trace",
     to: "reth-node-release-gate",
     relation: "evaluates",
     reason:
-      "Base와 candidate의 canonical hash·state root·receipt·checkpoint를 같은 block fixture로 비교합니다.",
+      "같은 블록 예시로 기존판과 후보판의 정본 해시, 상태 루트, 영수증과 체크포인트를 대조한다.",
   },
   {
     from: "reth-reorg-unwind-reconciliation",
     to: "reth-node-release-gate",
     relation: "evaluates",
     reason:
-      "Reorg·checkpoint crash·restart 뒤 canonical recovery와 stale derived state 제거를 검사합니다.",
+      "분기 재편 뒤나 체크포인트를 남기다 멈춘 뒤 노드를 다시 시작한다. 정본을 복구하고 이전 분기의 결과를 정리했는지 확인한다.",
   },
   {
     from: "reth-version-snapshot-receipt",
     to: "reth-node-release-gate",
     relation: "constrains",
     reason:
-      "Candidate와 rollback artifact의 binary·chain·storage compatibility를 release receipt에 고정합니다.",
+      "후보판과 복구용 자료의 실행 파일, 대상 체인과 저장 형식이 서로 맞는지 기록한다.",
   },
   {
     from: "helios-consensus-validation-order",
@@ -66386,7 +66386,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reth-stage-dependency-order",
     relation: "extends",
     reason:
-      "Historical path를 headers부터 Merkle까지 검증 output dependency가 있는 stage 순서로 구체화합니다.",
+      "과거 블록을 채울 때 머리글 확인부터 머클 트리 계산까지 앞 단계의 결과를 확인하며 차례로 진행한다.",
   },
   {
     from: "reth-stage-dependency-order",
@@ -66407,7 +66407,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reth-stage-unwind-contract",
     relation: "extends",
     reason:
-      "Common ancestor 뒤 derived suffix를 stage reverse-dependency 순서와 unwind phase로 구체화합니다.",
+      "공통 조상의 다음 블록부터 남은 변경을 되돌릴 때는 앞 단계의 결과를 쓰는 나중 단계부터 거꾸로 처리한다.",
   },
   {
     from: "reth-db-transaction-commit-boundary",
@@ -66435,14 +66435,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "ethereum-block-prestate-context",
     relation: "produces",
     reason:
-      "Execution client가 block bytes와 parent state·active execution rules를 authoritative transition input으로 고정합니다.",
+      "실행 클라이언트는 블록의 바이트와 부모 상태, 그때 적용할 실행 규칙을 상태 갱신의 기준으로 고정한다.",
   },
   {
     from: "reth-fork-condition-context",
     to: "reth-fork-aware-evm-environment",
     relation: "prerequisite",
     reason:
-      "Number·timestamp activation이 opcode·gas·header/transaction field 해석에 쓸 EVM spec을 정합니다.",
+      "번호나 시각에 따른 적용 여부가 정해지면 그 규칙에 맞춰 EVM 명령, 가스, 머리글과 거래 필드를 해석한다.",
   },
   {
     from: "ethereum-block-prestate-context",
@@ -66834,118 +66834,118 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reth-config-precedence-provenance",
     relation: "prerequisite",
     reason:
-      "설정 최종값과 source를 실제 binary·feature·chain/storage version에 귀속해야 같은 시작 조건을 재현할 수 있습니다.",
+      "같은 조건에서 다시 시작하려면 고른 설정값과 출처를 실제 실행 파일과 빌드 기능, 체인과 저장소의 판본에 연결해 둔다.",
   },
   {
     from: "reth-config-precedence-provenance",
     to: "reth-node-builder-typestate",
     relation: "produces",
-    reason: "검증·정규화된 NodeConfig가 type-state assembly의 입력이 됩니다.",
+    reason: "입력을 확인하고 정리한 NodeConfig를 받아 자료형에 맞게 노드를 조립한다.",
   },
   {
     from: "reth-node-builder-typestate",
     to: "reth-component-dependency-dag",
     relation: "constrains",
     reason:
-      "Builder state와 trait bound가 component output/input의 호환 순서를 compile time에 제한합니다.",
+      "빌더의 상태와 트레이트 조건에 따라 부품의 출력과 입력이 맞는 순서로 연결했는지 컴파일할 때 검사한다.",
   },
   {
     from: "reth-component-dependency-dag",
     to: "reth-component-addon-hook-boundary",
     relation: "extends",
     reason:
-      "Core dependency 조립 이후 RPC·ExEx·hook이 어느 lifecycle state를 소비하는지 구분합니다.",
+      "핵심 부품을 연결한 뒤 RPC와 실행 확장, 훅에서 쓰는 값이 언제 준비되는지 구분한다.",
   },
   {
     from: "reth-component-addon-hook-boundary",
     to: "reth-launch-supervision-receipt",
     relation: "produces",
     reason:
-      "Core와 add-on의 서로 다른 start·failure 상태를 단계별 launch evidence로 보존합니다.",
+      "핵심 부품과 부가 기능은 시작하는 시점과 실패한 상태를 단계별로 따로 기록한다.",
   },
   {
     from: "reth-launch-supervision-receipt",
     to: "reth-cli-release-gate",
     relation: "evaluates",
     reason:
-      "Startup conflict·crash·shutdown에서 resource cleanup과 readiness parity를 검사합니다.",
+      "시작할 때 설정이 충돌하거나 도중에 멈추거나 정상 종료한 경우에도 자원 정리와 준비 상태가 같은지 확인한다.",
   },
   {
     from: "reth-version-snapshot-receipt",
     to: "reth-cli-release-gate",
     relation: "constrains",
     reason:
-      "Base·candidate·rollback의 binary·config·storage compatibility를 같은 manifest에 고정합니다.",
+      "기존판과 후보판, 되돌릴 판의 실행 파일과 설정, 저장소의 호환 여부를 한 목록에 기록한다.",
   },
   {
     from: "reth-version-snapshot-receipt",
     to: "reth-chain-identity-bundle",
     relation: "extends",
     reason:
-      "Execution-node provenance에 genesis·fork schedule·protocol parameter digest를 더해 chain ruleset identity를 만듭니다.",
+      "실행 노드의 기록에 최초 블록과 분기 일정, 프로토콜 매개변수의 요약값을 더하면 어떤 체인 규칙을 썼는지 식별할 수 있다.",
   },
   {
     from: "reth-chain-identity-bundle",
     to: "reth-fork-condition-context",
     relation: "produces",
     reason:
-      "Ordered fork schedule과 current block context가 active ruleset 판정의 입력이 됩니다.",
+      "순서를 정한 변경 일정과 현재 블록의 조건으로 어느 규칙을 적용할지 정한다.",
   },
   {
     from: "reth-fork-condition-context",
     to: "reth-fork-id-compatibility-filter",
     relation: "produces",
     reason:
-      "Active fork history와 next activation이 peer handshake용 compressed ForkId를 만듭니다.",
+      "이미 적용한 변경과 다음 변경 지점을 요약해 이웃과 연결할 때 쓰는 포크 식별자를 만든다.",
   },
   {
     from: "reth-genesis-state-root-derivation",
     to: "reth-genesis-sealed-hash",
     relation: "produces",
     reason:
-      "Alloc에서 계산한 state root가 block-0 header field가 되어 sealed genesis hash를 바꿉니다.",
+      "초기 계정 목록에서 구한 상태 루트를 0번 블록의 머리글에 넣는다. 루트가 달라진 영향은 첫 블록 해시에서도 확인할 수 있다.",
   },
   {
     from: "reth-genesis-sealed-hash",
     to: "reth-chain-identity-bundle",
     relation: "produces",
     reason:
-      "Sealed block-0 hash가 chain ID만으로 구분할 수 없는 genesis state identity를 제공합니다.",
+      "체인 번호가 같아도 0번 블록의 해시를 대조하면 첫 상태가 다른 경우를 가려낼 수 있다.",
   },
   {
     from: "reth-fork-condition-context",
     to: "reth-chainspec-consumer-parity",
     relation: "evaluates",
     reason:
-      "Validator·executor·payload·network가 boundary context에서 같은 activation 결과를 내는지 비교합니다.",
+      "검증과 실행, 블록 제작과 네트워크에서 규칙이 바뀌는 시점을 똑같이 판단하는지 대조한다.",
   },
   {
     from: "reth-chain-identity-bundle",
     to: "reth-chainspec-consumer-parity",
     relation: "constrains",
     reason:
-      "모든 consumer가 같은 immutable ChainSpec digest를 사용해야 decision parity를 의미 있게 비교할 수 있습니다.",
+      "같은 체인 명세의 요약값을 고정해 써야 경로에 따른 판단 차이를 비교할 수 있다.",
   },
   {
     from: "reth-chainspec-consumer-parity",
     to: "reth-chainspec-identity-boundary-check",
     relation: "evaluates",
     reason:
-      "규칙 경계에서 검증·실행·블록 제작·네트워크의 판단이 같은지 확인합니다.",
+      "규칙이 바뀔 때 검증과 실행, 블록 제작과 네트워크의 판단이 같은지 확인한다.",
   },
   {
     from: "reth-genesis-sealed-hash",
     to: "reth-chainspec-identity-boundary-check",
     relation: "evaluates",
     reason:
-      "초기 계정이 바뀌면 상태 루트와 첫 블록 해시가 함께 달라지는지 확인합니다.",
+      "초기 계정이 바뀌면 상태 루트와 첫 블록의 해시가 함께 달라지는지 확인한다.",
   },
   {
     from: "reth-execution-client-boundary",
     to: "reth-peer-candidate-active-separation",
     relation: "extends",
     reason:
-      "Execution client의 network input owner를 discovery candidate부터 ETH-compatible active peer까지 세분화합니다.",
+      "실행 노드가 이웃 후보를 찾고 이더리움 통신 규격에 맞는 상대와 연결하기까지 누가 어느 입력을 처리하는지 나눈다.",
   },
   {
     from: "reth-discovery-record-freshness",
@@ -66973,7 +66973,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reth-eth-status-compatibility-gate",
     relation: "prerequisite",
     reason:
-      "Status의 fork context를 local ChainSpec과 비교해 다른 schedule의 peer를 data path 전에 거릅니다.",
+      "연결 초기에 받은 Status의 변경 정보를 현재 체인 명세와 비교해 일정이 맞지 않는 이웃을 자료 수신 전에 거른다.",
   },
   {
     from: "reth-eth-status-compatibility-gate",
@@ -67008,7 +67008,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reth-network-version-receipt",
     relation: "extends",
     reason:
-      "Node 전체 provenance에 enabled discovery와 negotiated wire capability·network config를 추가합니다.",
+      "노드의 실행 기록에 이웃을 찾는 설정과 통신할 때 합의한 기능, 네트워크 설정을 추가한다.",
   },
   {
     from: "reth-network-version-receipt",
@@ -67609,7 +67609,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "evm-precompile-fork-registry",
     relation: "prerequisite",
     reason:
-      "Execution client가 active ChainSpec으로 EVM native address set을 선택합니다.",
+      "실행 클라이언트는 적용 중인 체인 명세를 보고 EVM의 내장 연산을 호출할 주소를 고른다.",
   },
   {
     from: "evm-precompile-fork-registry",
@@ -67650,7 +67650,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "eip1559-target-base-fee-transition",
     relation: "prerequisite",
     reason:
-      "Execution header validation이 parent fields로 next base fee를 재계산합니다.",
+      "실행 머리글을 확인할 때 부모 블록의 값으로 다음 블록의 기본 수수료를 다시 계산한다.",
   },
   {
     from: "eip1559-target-base-fee-transition",
@@ -67704,7 +67704,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reth-txpool-admission-classification",
     relation: "prerequisite",
     reason:
-      "Nonce·balance·fork·base fee를 같은 canonical snapshot에서 읽어야 classification이 일관됩니다.",
+      "거래를 일관되게 분류하려면 거래 순번과 잔액, 적용할 규칙과 기본 수수료를 같은 정본 시점에서 읽어야 한다.",
   },
   {
     from: "reth-txpool-admission-classification",
@@ -67899,7 +67899,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reth-payload-build-identity",
     relation: "constrains",
     reason:
-      "Builder가 validator·executor와 같은 fork activation과 parameter를 사용하게 합니다.",
+      "빌더도 검증기와 실행기가 고른 규칙과 매개변수를 함께 써야 한다.",
   },
   {
     from: "reth-payload-build-identity",
@@ -67960,7 +67960,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reth-sync-anchor-target-boundary",
     relation: "extends",
     reason:
-      "Reth overview의 historical/live 분리를 구체적인 anchor·target·cursor 계약으로 확장합니다.",
+      "과거 구간과 실시간 처리를 나누고 경로마다 기준 블록과 목표, 현재 진행 위치를 정한다.",
   },
   {
     from: "reth-sync-anchor-target-boundary",
@@ -68279,7 +68279,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "helios-config-precedence-provenance",
     relation: "extends",
     reason:
-      "설정의 우선순위와 출처 기록을 헬리오스의 네트워크 설정과 TOML, CLI, 빌더에 적용한다.",
+      "입력 우선순위와 출처를 남기는 방식을 헬리오스의 네트워크 설정과 TOML 파일, 명령줄과 빌더에 적용한다.",
   },
   {
     from: "helios-config-precedence-provenance",
@@ -71395,105 +71395,105 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "bplus-page-fanout-height-bound",
     relation: "prerequisite",
     reason:
-      "Page byte budget과 slot/key/pointer byte를 같은 단위로 세어 fanout을 계산한다.",
+      "페이지 전체와 항목 위치 표, 키와 포인터의 크기를 바이트로 맞춰 분기 수를 구한다.",
   },
   {
     from: "bplus-page-fanout-height-bound",
     to: "bplus-separator-leaf-chain-search",
     relation: "constrains",
     reason:
-      "Fanout과 height가 point lookup page I/O를 제한하고 leaf chain이 range scan의 나머지 비용을 정합니다.",
+      "분기 수와 높이가 단건 조회의 페이지 읽기 횟수를 제한한다. 범위 조회의 나머지 비용은 이웃을 따라 방문하는 잎 수에 달려 있다.",
   },
   {
     from: "bplus-separator-leaf-chain-search",
     to: "bplus-split-merge-occupancy-invariant",
     relation: "prerequisite",
     reason:
-      "Separator와 leaf ordering을 유지하도록 split·redistribution·merge 위치를 선택합니다.",
+      "페이지를 나누거나 항목을 재분배하고 합칠 때 경곗값과 잎의 순서가 맞도록 위치를 고른다.",
   },
   {
     from: "bplus-split-merge-occupancy-invariant",
     to: "bplus-page-index-release-gate",
     relation: "evaluates",
     reason:
-      "Boundary insert/delete와 root grow/shrink에서 sortedness·occupancy·equal leaf depth를 검사합니다.",
+      "경계에서 키를 넣거나 지울 때와 뿌리가 생기거나 사라질 때 정렬 순서와 점유 조건, 모든 잎의 깊이를 확인한다.",
   },
   {
     from: "bplus-page-fanout-height-bound",
     to: "bplus-page-index-release-gate",
     relation: "evaluates",
     reason:
-      "예상 fanout·height와 실제 page reads/writes·space를 같은 pinned layout에서 비교합니다.",
+      "같은 페이지 형식에서 예상한 분기 수와 높이를 실제 페이지 읽기와 쓰기 횟수, 사용한 공간과 비교한다.",
   },
   {
     from: "lsm-wal-memtable-sstable-write-path",
     to: "lsm-newest-wins-tombstone-read",
     relation: "produces",
     reason:
-      "WAL/memtable/flush가 동일 key의 여러 sequence와 tombstone이 놓인 searchable runs를 만듭니다.",
+      "WAL과 메모리 표를 거쳐 파일로 옮긴 정렬 묶음에서 같은 키의 여러 순번과 삭제 표시를 찾을 수 있다.",
   },
   {
     from: "lsm-newest-wins-tombstone-read",
     to: "lsm-compaction-amplification-tradeoff",
     relation: "constrains",
     reason:
-      "Compaction은 snapshot-visible newest version과 tombstone safety를 보존하면서 runs를 줄여야 합니다.",
+      "묶음을 합칠 때 스냅숏에서 보이는 가장 최근 기록을 남긴다. 지운 값이 되살아나지 않도록 삭제 표시도 필요한 동안 보존한다.",
   },
   {
     from: "lsm-compaction-amplification-tradeoff",
     to: "lsm-backpressure-stall-boundary",
     relation: "produces",
     reason:
-      "Compaction service rate가 ingest를 못 따라가면 pending bytes·L0 files가 증가해 foreground stall을 유발합니다.",
+      "병합이 입력을 따라가지 못하면 대기량과 L0 파일이 늘어 새 쓰기가 지연될 수 있다.",
   },
   {
     from: "lsm-wal-memtable-sstable-write-path",
     to: "lsm-backpressure-stall-boundary",
     relation: "constrains",
     reason:
-      "Foreground write/flush arrival rate와 background service rate의 차이가 compaction debt를 정합니다.",
+      "쓰기와 파일 생성으로 일이 늘어나는 속도에서 처리 속도를 뺀 만큼 병합이 밀린다.",
   },
   {
     from: "lsm-backpressure-stall-boundary",
     to: "lsm-profile-release-gate",
     relation: "evaluates",
     reason:
-      "Burst ingest에서 delay/stop threshold, stall time과 recovery를 측정합니다.",
+      "입력이 몰릴 때 쓰기를 늦추거나 멈추는 기준과 지연 시간, 정상으로 돌아오는 과정을 측정한다.",
   },
   {
     from: "lsm-compaction-amplification-tradeoff",
     to: "lsm-profile-release-gate",
     relation: "evaluates",
     reason:
-      "동일 workload에서 WAL/flush/compaction bytes와 read/write/space amplification을 함께 기록합니다.",
+      "같은 작업을 주고 복구 기록과 정렬 파일, 병합에 쓴 바이트를 기록한다. 읽기와 쓰기, 공간이 얼마나 늘었는지도 함께 잰다.",
   },
   {
     from: "storage-endurance-capacity-reserve",
     to: "lsm-profile-release-gate",
     relation: "constrains",
     reason:
-      "컴퓨터에서 쓰는 양의 증가와 자료를 정리할 임시 공간을 장치의 쓰기 내구성과 여유 용량 계산에 반영한다.",
+      "더 쓰는 양과 정리에 필요한 임시 공간을 고려해 장치의 쓰기 내구성과 여유 용량을 계산한다.",
   },
   {
     from: "bplus-page-fanout-height-bound",
     to: "mdbx-mmap-paged-btree-boundary",
     relation: "extends",
     reason:
-      "Generic page fanout·height를 libmdbx의 memory-mapped branch/leaf page source 경계에 적용합니다.",
+      "분기 수와 높이의 계산을 libmdbx가 메모리에 대응시킨 가지 페이지와 잎 페이지의 소스에 적용한다.",
   },
   {
     from: "mdbx-mmap-paged-btree-boundary",
     to: "mdbx-copy-on-write-meta-commit",
     relation: "prerequisite",
     reason:
-      "Writer가 수정 path의 mapped old page를 보존하고 새 generation pages와 root를 준비합니다.",
+      "쓰기 작업은 가상 주소에 연결된 기존 경로를 남겨 두고 새 세대의 페이지와 뿌리를 준비한다.",
   },
   {
     from: "mdbx-copy-on-write-meta-commit",
     to: "mdbx-mvcc-single-writer-reader-snapshot",
     relation: "produces",
     reason:
-      "Old/new page generations을 분리해 기존 readers는 old snapshot, 새 readers는 published meta를 보게 합니다.",
+      "두 세대의 페이지를 구분한다. 먼저 시작한 읽기는 예전 값을 계속 보고 나중에 시작한 읽기는 새로 공개한 뿌리에서 출발한다.",
   },
   {
     from: "reth-typed-table-codec-schema",
@@ -71507,21 +71507,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "mdbx-durability-release-gate",
     relation: "evaluates",
     reason:
-      "Commit/meta publish/sync 각 지점의 kill 뒤 마지막 durable generation만 reopen되는지 확인합니다.",
+      "기록 확정과 메타데이터 공개, 동기화의 각 단계에서 시험 프로그램을 종료한 뒤 다시 연다. 마지막으로 보존을 보장한 세대가 남는지 확인한다.",
   },
   {
     from: "mdbx-mvcc-single-writer-reader-snapshot",
     to: "mdbx-durability-release-gate",
     relation: "evaluates",
     reason:
-      "Long reader·writer contention·restart에서 snapshot value와 page reclamation 경계를 검사합니다.",
+      "오래 걸리는 읽기와 쓰기 경합, 재시작 상황에서 읽는 값과 페이지를 회수할 시점을 확인한다.",
   },
   {
     from: "mdbx-dupsort-ordered-multivalue",
     to: "mdbx-durability-release-gate",
     relation: "evaluates",
     reason:
-      "Duplicate insertion/deletion과 cursor movement가 pinned comparator 순서를 보존하는지 검사합니다.",
+      "중복 값을 추가하거나 지운 뒤에도 커서 이동 순서가 정한 비교 규칙과 맞는지 확인한다.",
   },
   {
     from: "hash-canonical-bit-byte-input",
@@ -71535,7 +71535,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "ethereum-mpt-canonical-update-root",
     relation: "prerequisite",
     reason:
-      "분기, 연장, 잎은 논리적으로 같은 노드에 하나의 정규 RLP 표현만 허용한다.",
+      "가지 노드와 확장 노드, 잎 노드의 내용이 정해지면 각 노드를 표현하는 표준 RLP 바이트열도 하나로 정해진다.",
   },
   {
     from: "ethereum-mpt-secure-key-nibbles",

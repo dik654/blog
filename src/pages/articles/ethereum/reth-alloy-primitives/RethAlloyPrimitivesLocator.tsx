@@ -1,3 +1,5 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { REVIEW } from "./viz/sectionHeads.shorts";
 import { Link } from "react-router-dom";
 import { SERIES_READING_PATHS } from "@/content/series-reading-paths";
 
@@ -15,7 +17,7 @@ const CURRENT_INDEX = NEIGHBORS.findIndex(
   (item) => item.slug === "reth-alloy-primitives",
 );
 
-export default function RethAlloyPrimitivesLocator() {
+export function RethAlloyPrimitivesLocator() {
   return (
     <aside
       className="not-prose mb-8 border-y border-border py-4 sm:py-5"
@@ -43,15 +45,15 @@ export default function RethAlloyPrimitivesLocator() {
             <span className="text-[11px] text-muted-foreground">현재 영역 · {GROUP?.label ?? "노드 조립과 규칙"}</span>
           </div>
           <p className="mt-3 max-w-3xl break-keep text-base font-bold leading-7">
-            주소와 숫자가 어떻게 한 바이트열이 되고, 다시 같은 값으로 돌아올까요?
+            주소와 숫자를 어떤 순서로 적고 다시 원래 값으로 읽을까?
           </p>
           <p className="mt-1 max-w-3xl text-xs leading-6 text-muted-foreground">
-            한 계약 주소를 만드는 실제 입력을 따라가며 타입, RLP, 정확한 복원, Keccak-256의 책임을 나눕니다.
+            한 계약 주소를 만드는 입력을 따라가며 자료형과 RLP, 복원 과정과 Keccak-256에서 각각 무엇을 확인할지 살펴본다.
           </p>
         </div>
 
         <div className="border-l-2 border-primary/45 pl-3">
-          <p className="text-[10px] font-bold text-muted-foreground">직속 부모 지도</p>
+          <p className="text-[10px] font-bold text-muted-foreground">전체 지도</p>
           <Link
             to="/cs/blockchain/reth#overview"
             className="mt-1 block break-keep text-sm font-bold leading-6 hover:text-primary"
@@ -97,37 +99,38 @@ export default function RethAlloyPrimitivesLocator() {
   );
 }
 
-export function RethAlloyPrimitivesMapReturn() {
+export default function RethAlloyPrimitivesMapReturn() {
   return (
-    <aside className="not-prose my-8 space-y-8" aria-label="복습하고 Reth 전체 지도에 되돌려 놓기">
-      <section className="border-y border-border py-5" aria-labelledby="reth-alloy-review-title">
-        <p className="text-[10px] font-bold text-primary">그림 없이 다시 설명하기</p>
+    <div className="not-prose my-8 space-y-8">
+      <section id="return-map" className="scroll-mt-20 border-y border-border py-5" aria-labelledby="reth-alloy-review-title">
+        <p className="text-[10px] font-bold text-primary">복습</p>
         <h2 id="reth-alloy-review-title" className="mt-2 text-xl font-bold">
-          세 질문의 답을 바이트 단위로 말해 보세요
+          입력에서 주소까지 바이트 수를 다시 세어 보기
         </h2>
+        <ShortExplainer spec={REVIEW} />
         <ol className="mt-4 grid gap-px bg-border p-px text-sm leading-6 md:grid-cols-3">
           <li className="min-w-0 bg-background p-4">
             <strong className="block text-xs text-primary">01 · 목록 만들기</strong>
-            <span className="mt-2 block">nonce 1은 왜 <code>01</code>이고, 전체 목록은 왜 <code>d6</code>으로 시작할까요?</span>
+            <span className="mt-2 block">순번 1은 왜 <code>01</code>이고, 전체 목록은 왜 <code>d6</code>으로 시작할까?</span>
             <a href="#rlp" className="mt-3 inline-block text-xs font-semibold hover:text-primary">RLP 절에서 확인 ↗</a>
           </li>
           <li className="min-w-0 bg-background p-4">
             <strong className="block text-xs text-primary">02 · 정확히 복원하기</strong>
-            <span className="mt-2 block">올바른 객체 뒤에 <code>00</code>이 붙으면 왜 복원에 실패해야 할까요?</span>
+            <span className="mt-2 block">한 건만 받아야 할 때 올바른 객체 뒤에 <code>00</code>이 붙으면 왜 복원에 실패해야 할까?</span>
             <a href="#rlp-decoding" className="mt-3 inline-block text-xs font-semibold hover:text-primary">정확한 복원 절에서 확인 ↗</a>
           </li>
           <li className="min-w-0 bg-background p-4">
             <strong className="block text-xs text-primary">03 · 결과 해석하기</strong>
-            <span className="mt-2 block">CREATE 주소와 Bloom은 같은 Keccak-256 결과를 어떻게 다르게 사용할까요?</span>
+            <span className="mt-2 block">CREATE 주소와 블룸 필터는 Keccak-256의 결과를 각각 어떻게 쓸까?</span>
             <a href="#bytes-bloom" className="mt-3 inline-block text-xs font-semibold hover:text-primary">주소·Bloom 절에서 확인 ↗</a>
           </li>
         </ol>
       </section>
 
-      <section className="border-y border-border py-5" aria-label="확인한 사실을 Reth 전체 지도에 되돌려 놓기">
-        <p className="text-[10px] font-bold text-primary">부모 지도에 되돌려 놓기</p>
+      <aside className="border-y border-border py-5" aria-label="Reth 전체 지도와 다음 글">
+        <p className="text-[10px] font-bold text-primary">전체 흐름에서 확인할 점</p>
         <p className="mt-2 max-w-3xl break-keep text-base font-bold leading-7">
-          Reth의 실행·저장·네트워크 경로가 같은 값을 공유하려면 폭과 의미를 타입으로 고정하고, 문맥이 정한 한 가지 바이트 표현을 사용해야 합니다. 각 경계는 자기 책임만 확인하므로 타입 검사, RLP, 정확한 복원, 해시 입력을 차례로 통과해야 같은 주소와 상태를 계산할 수 있습니다.
+          Reth가 값을 실행하고 저장하고 주고받을 때는 같은 자료형과 표준 바이트 표현을 써야 한다. 자료형을 확인한 뒤 RLP 목록을 만들고 원래 값으로 돌아오는지 살핀다. 해시 함수에 넣을 바이트까지 같아야 같은 주소와 상태를 얻는다.
         </p>
         <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
         <Link
@@ -140,10 +143,10 @@ export function RethAlloyPrimitivesMapReturn() {
           to="/cs/blockchain/lsm-tree"
           className="inline-flex min-h-11 items-center border-b border-border text-xs font-semibold hover:border-primary hover:text-primary"
         >
-          다음 글: LSM 저장 구조 ↗
+          다음 글에서 볼 LSM 저장 구조 ↗
         </Link>
         </div>
-      </section>
-    </aside>
+      </aside>
+    </div>
   );
 }

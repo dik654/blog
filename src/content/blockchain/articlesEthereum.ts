@@ -195,9 +195,17 @@ export const ethereumArticles: Article[] = [
   /* ── Reth (EL) ── */
   {
     slug: "reth",
-    title: "Reth 아키텍처 개요",
+    title: "Reth가 받은 블록을 검증하고 잔액을 읽기까지",
     subcategory: "eth-reth",
-    sections: [{ id: "overview", title: "아키텍처 개요" }],
+    sections: [
+      { id: "overview", title: "블록 0x6a…의 잔액은 언제 읽을 수 있을까" },
+      { id: "responsibility", title: "실행 결과와 체인 선택은 누가 결정할까" },
+      { id: "two-paths", title: "같은 블록이 서로 다른 경로로 들어온다면" },
+      { id: "trace", title: "블록을 받은 뒤 단계별로 남길 기록" },
+      { id: "view", title: "잔액을 읽는 도중에 체인이 바뀐다면" },
+      { id: "reorg", title: "두 분기가 갈라진 곳까지 돌아가는 이유" },
+      { id: "routes", title: "한 블록을 따라 노드 구성 살펴보기" },
+    ],
     component: () => import("@/pages/articles/ethereum/reth"),
   },
 ];

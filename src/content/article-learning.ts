@@ -84941,127 +84941,127 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/reth": {
     entryLevel: true,
     entryNote:
-      "새 payload 하나가 Engine API 또는 P2P에서 들어온 뒤 검증·EVM 실행·정본 반영·저장·JSON-RPC 조회를 지나는 흐름을 따라갑니다. Rust crate 이름을 미리 안다고 가정하지 않습니다.",
+      "페이로드가 Engine API로 들어오거나 이웃 노드에서 블록이 도착한다. 블록을 검증하고 이더리움 가상 머신(EVM)에서 실행한 뒤 정본에 반영하고 저장한다. 이어서 JSON-RPC로 그 결과를 조회한다. 러스트의 코드 묶음인 크레이트 이름은 미리 알 필요가 없다.",
     coreIdea:
-      "Reth는 합의 클라이언트가 선택한 execution payload를 같은 검증·EVM·저장 규칙으로 처리하고, 단계별 상태와 block/state identity를 유지해 일관된 조회 view를 제공합니다.",
+      "Reth는 합의 클라이언트가 고른 페이로드에 같은 검증과 실행, 저장 규칙을 적용한다. 단계마다 진행 상황과 블록, 상태의 식별값을 함께 남긴다. 조회할 때는 이 값들을 기준으로 한 시점의 자료를 읽는다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "reth-execution-client-boundary",
-        role: "Execution client와 consensus client의 책임을 나눕니다.",
+        role: "실행 클라이언트와 합의 클라이언트가 맡은 일을 구분한다.",
       },
       {
         id: "reth-block-lifecycle-trace",
-        role: "Block input부터 provider view까지 evidence를 연결합니다.",
+        role: "블록을 받아서 조회 계층에 결과를 내놓기까지 단계마다 남는 기록을 연결한다.",
       },
       {
         id: "reth-historical-live-path-separation",
-        role: "과거 stage sync와 head 근처 Engine path를 구분합니다.",
+        role: "단계별로 과거를 채우는 경로와 체인의 끝에서 새 블록을 받는 경로를 구분한다.",
       },
       {
         id: "reth-provider-consistent-view",
-        role: "RPC·ExEx가 같은 block/state snapshot을 읽게 합니다.",
+        role: "RPC와 실행 확장(ExEx)이 같은 블록의 상태를 읽도록 기준을 고정한다.",
       },
       {
         id: "reth-storage-tier-ownership",
-        role: "Mutable state·immutable history·index의 owner와 lifetime을 정합니다.",
+        role: "최신 상태와 보관을 끝낸 과거 기록, 색인을 누가 얼마나 오래 관리하는지 구분한다.",
       },
       {
         id: "reth-reorg-unwind-reconciliation",
-        role: "Canonical head 변경과 crash 뒤 derived state를 조정합니다.",
+        role: "정본이 바뀌거나 노드가 갑자기 멈춘 뒤에 원래 기록에서 만든 자료를 다시 맞춘다.",
       },
     ],
     conceptExplanations: [
       {
         id: "reth-execution-client-boundary",
-        sectionId: "overview",
+        sectionId: "responsibility",
         intuition:
-          "Consensus client가 어느 책을 정본으로 둘지 고르고 execution client가 그 책의 거래를 계산합니다.",
+          "합의 클라이언트가 어느 분기를 따를지 정한다. 실행 클라이언트는 블록에 담긴 거래를 실행한다.",
         workedExample:
-          "Beacon client가 head·safe·finalized와 payload를 Engine API로 보내면 Reth가 payload validity·EVM result·state root를 반환합니다.",
+          "비컨 클라이언트가 Engine API로 페이로드와 head, safe, finalized를 보낸다. Reth는 EVM 실행 결과와 상태 루트를 확인해 유효성을 알린다.",
         boundary:
-          "Reth가 validator duty나 consensus finality를 혼자 결정하지 않습니다.",
+          "검증자가 할 일과 최종 확정은 합의 계층이 정한다. Reth 혼자 결정할 수 없다.",
       },
       {
         id: "reth-block-lifecycle-trace",
-        sectionId: "overview",
+        sectionId: "trace",
         intuition:
-          "하나의 block 번호표에 접수부터 저장·조회까지의 영수증을 이어 붙입니다.",
+          "블록 하나를 기준으로 받은 순간부터 저장과 조회까지 단계별 처리 기록을 모은다.",
         workedExample:
-          "Block hash에 source, parent, validation, chain spec, receipts, state root, canonical status, storage checkpoint와 query view를 연결합니다.",
+          "블록 해시에 출처, 부모, 검증 결과, 체인 명세, 영수증, 상태 루트, 정본 여부와 저장한 위치, 조회 시점을 연결한다.",
         boundary:
-          "Network receive·execution success·canonical adoption·durable write를 하나의 success로 합치지 않습니다.",
+          "블록 수신, 거래 실행, 정본 채택과 디스크에 기록하는 작업이 각각 성공했는지 구분한다.",
       },
       {
         id: "reth-historical-live-path-separation",
-        sectionId: "overview",
+        sectionId: "two-paths",
         intuition:
-          "오래된 서고를 구간별 정리하는 작업과 방금 들어온 책을 바로 처리하는 창구는 cursor가 다릅니다.",
+          "오래된 블록을 구간마다 채우는 작업과 방금 받은 블록을 처리하는 작업은 진행 위치를 따로 기록한다.",
         workedExample:
-          "Historical range는 stage checkpoint·unwind로, head payload는 forkchoice update와 reorg로 처리하지만 같은 block의 EVM output은 같아야 합니다.",
+          "과거 구간은 단계별 체크포인트를 남기고 필요하면 되돌린다. 최신 블록은 분기 선택에 따라 재편한다. 같은 조건에서 같은 블록을 실행하면 EVM의 결과도 같아야 한다.",
         boundary:
-          "두 path의 retry·latency·rollback state를 하나로 공유하면 중복·gap을 만들 수 있습니다.",
+          "두 경로는 지연 시간과 재시도, 되돌릴 위치가 다르다. 한데 관리하면 같은 블록을 두 번 처리하거나 건너뛸 수 있다.",
       },
       {
         id: "reth-provider-consistent-view",
-        sectionId: "overview",
-        intuition: "질문 하나를 답하는 동안 장부 판본을 바꾸지 않습니다.",
+        sectionId: "view",
+        intuition: "한 요청에 답하는 동안에는 처음 고른 장부의 시점을 유지한다.",
         workedExample:
-          "RPC query가 canonical block hash·state root·storage generation을 고정하고 mutable DB와 history segment를 그 view에서 읽습니다.",
+          "RPC 요청에서 정본 블록의 해시와 상태 루트, 저장소의 세대를 고정한다. 갱신 중인 데이터베이스와 과거 기록을 이 기준에 맞춰 읽는다.",
         boundary:
-          "Abstraction이 storage 차이를 숨겨도 reorg·migration 중 mixed snapshot을 허용한다는 뜻은 아닙니다.",
+          "조회 계층이 저장소의 차이를 감춰 주더라도 분기 재편이나 자료 이전 중에 서로 다른 시점의 값을 섞으면 안 된다.",
       },
       {
         id: "reth-storage-tier-ownership",
-        sectionId: "overview",
+        sectionId: "view",
         intuition:
-          "자주 바뀌는 최신 장부와 닫힌 과거 기록을 같은 보관 규칙으로 다루지 않습니다.",
+          "자주 바뀌는 최신 상태와 기록을 마친 과거 자료는 보관 방식이 다르다.",
         workedExample:
-          "Latest state는 mutable writer가, historical segment는 append/seal lifecycle이, index는 재생성·migration owner가 맡습니다.",
+          "최신 상태는 새 값을 쓰는 쪽에서 고친다. 과거 구간은 자료를 덧붙이다가 기록을 마치면 닫는다. 색인은 다시 만들거나 옮기는 작업을 맡을 쪽도 정해 둔다.",
         boundary:
-          "Storage V2나 pruning profile을 모든 기존 node의 동일 layout으로 가정하지 않습니다.",
+          "기존 노드마다 저장 방식과 오래된 자료를 정리하는 설정이 다를 수 있다. 모두 Storage V2를 쓴다고 가정할 수 없다.",
       },
       {
         id: "reth-reorg-unwind-reconciliation",
-        sectionId: "overview",
+        sectionId: "reorg",
         intuition:
-          "잘못 이어진 장부 꼬리를 공통 조상까지 되돌린 뒤 새 꼬리를 다시 계산합니다.",
+          "두 분기가 공유하는 마지막 블록까지 돌아가 이전 분기가 남긴 변경을 되돌린다. 그 뒤 새 분기를 실행한다.",
         workedExample:
-          "Old head의 derived state·index를 unwind하고 new branch를 재실행한 뒤 pinned provider view를 새 generation으로 갱신합니다.",
+          "이전 분기의 실행 결과와 색인을 되돌리고 새 분기를 다시 실행한다. 조회 계층에서 새로 읽을 때는 새 저장 세대를 기준으로 삼는다.",
         boundary:
-          "Canonical pointer만 바꾸고 receipts·trie·indexes를 남기면 stale query가 생깁니다.",
+          "정본을 가리키는 값만 바꾸고 이전 영수증, 트라이와 색인을 그대로 두면 옛 자료를 읽을 수 있다.",
       },
     ],
     conceptStages: [
       {
-        label: "00 boundary",
+        label: "00 합의와 실행",
         relation:
-          "Execution·consensus client의 owner와 Engine API handoff를 나눕니다.",
+          "두 클라이언트가 맡은 일과 Engine API로 주고받는 값을 구분한다.",
         concepts: ["reth-execution-client-boundary"],
       },
       {
-        label: "01 ingest",
-        relation: "Historical·live input의 cursor와 retry를 분리합니다.",
+        label: "01 두 입력 경로",
+        relation: "과거와 실시간 경로에서 처리한 위치와 재시도할 곳을 따로 기록한다.",
         concepts: ["reth-historical-live-path-separation"],
       },
       {
-        label: "02 execute",
+        label: "02 거래 실행",
         relation:
-          "Validation·EVM·canonicalization·root evidence를 block trace로 잇습니다.",
+          "검증 결과와 EVM 실행 기록, 정본 여부와 상태 루트를 같은 블록에 연결한다.",
         concepts: ["reth-block-lifecycle-trace"],
       },
       {
-        label: "03 storage",
-        relation: "Storage tier owner와 pinned provider view를 연결합니다.",
+        label: "03 저장과 조회",
+        relation: "저장소마다 관리하는 자료를 확인하고 한 시점을 고정해 읽는다.",
         concepts: [
           "reth-storage-tier-ownership",
           "reth-provider-consistent-view",
         ],
       },
       {
-        label: "04 recover",
+        label: "04 복구",
         relation:
-          "Reorg·crash 뒤 common ancestor와 derived suffix를 조정합니다.",
+          "분기가 바뀌거나 노드가 갑자기 멈추면 공통 조상 뒤의 변경을 찾아 다시 맞춘다.",
         concepts: ["reth-reorg-unwind-reconciliation"],
       },
     ],
@@ -85069,182 +85069,182 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Reth execution client와 beacon consensus client가 block lifecycle에서 각각 소유하는 일을 Engine API를 기준으로 분류하세요.",
+          "Engine API를 기준으로 블록을 처리할 때 Reth와 합의 쪽 비컨 클라이언트는 각각 어떤 일을 맡을까?",
         answerChecklist: [
-          "EL payload validation",
-          "EVM execution",
-          "state/receipt roots",
-          "Engine/JSON-RPC",
-          "CL fork choice/finality",
-          "validator duty",
-          "head-safe-finalized handoff",
+          "실행 쪽의 Reth가 페이로드를 검증한다.",
+          "EVM에서 거래를 실행한다.",
+          "상태 루트와 영수증 루트를 계산한다.",
+          "Engine API와 JSON-RPC 요청을 처리한다.",
+          "합의 클라이언트가 분기를 선택하고 최종 확정을 관리한다.",
+          "검증자의 임무는 합의 쪽에서 다룬다.",
+          "합의 쪽이 체인의 끝과 안전 지점, 확정 지점을 실행 쪽에 전달한다.",
         ],
         requiredConcepts: ["reth-execution-client-boundary"],
-        sectionId: "overview",
+        sectionId: "responsibility",
       },
       {
         level: "basic",
         question:
-          "Block hash 하나에 input부터 RPC query까지 연결할 최소 receipt 필드를 순서대로 적으세요.",
+          "한 블록을 받아 RPC로 조회할 때까지 블록 해시에 어떤 처리 기록을 순서대로 연결해야 할까?",
         answerChecklist: [
-          "source/request",
-          "parent/number",
-          "validation result",
-          "chain spec/fork",
-          "execution receipts/logs",
-          "state root",
-          "canonical status",
-          "storage checkpoint",
-          "provider view",
+          "입력이 온 곳과 요청을 기록한다.",
+          "부모 블록과 현재 블록 번호를 확인한다.",
+          "검증 결과를 남긴다.",
+          "체인 명세와 적용한 분기 규칙을 적는다.",
+          "실행 영수증과 로그를 연결한다.",
+          "상태 루트를 적는다.",
+          "정본 채택 여부를 남긴다.",
+          "저장 완료 지점을 기록한다.",
+          "조회 계층이 읽은 시점을 적는다.",
         ],
         requiredConcepts: ["reth-block-lifecycle-trace"],
-        sectionId: "overview",
+        sectionId: "trace",
       },
       {
         level: "basic",
         question:
-          "Historical stage sync와 live Engine path의 trigger·cursor·rollback·공유 oracle을 비교하세요.",
+          "과거를 채우는 경로와 최신 블록을 받는 경로는 어떤 계기로 시작할까? 진행 위치와 되돌리는 방식, 같은 결과를 확인하는 기준은 어떻게 다를까?",
         answerChecklist: [
-          "range/checkpoint",
-          "head/forkchoice",
-          "stage unwind",
-          "live reorg",
-          "same chain spec",
-          "same EVM output",
-          "state-root parity",
+          "과거는 처리할 구간과 단계별 체크포인트를 기준으로 삼는다.",
+          "실시간 경로에서는 체인의 끝과 분기 선택 결과를 따른다.",
+          "과거 경로는 단계를 거슬러 되돌린다.",
+          "실시간 경로는 분기가 바뀌면 공통 조상 뒤부터 다시 실행한다.",
+          "같은 체인 명세와 규칙을 적용한다.",
+          "같은 블록과 부모 상태면 EVM의 실행 결과가 일치해야 한다.",
+          "상태 루트도 같아야 한다.",
         ],
         requiredConcepts: ["reth-historical-live-path-separation"],
-        sectionId: "overview",
+        sectionId: "two-paths",
       },
       {
         level: "basic",
         question:
-          "Network receive·validation·execution·canonicalization·DB write·RPC read 성공을 서로 다른 상태로 유지해야 하는 이유를 설명하세요.",
+          "블록 수신, 검증, 실행, 정본 채택, 데이터베이스 기록과 RPC 조회의 성공 여부를 구분하는 이유는 무엇일까?",
         answerChecklist: [
-          "receive not valid",
-          "execute not canonical",
-          "canonical pointer not durable all data",
-          "write not same consumer view",
-          "typed owner/status",
-          "restart decision",
+          "수신 뒤에는 규칙 검사가 남아 있다.",
+          "실행이 끝나도 정본에 포함되지 않을 수 있다.",
+          "정본을 가리키는 값이 바뀌어도 모든 자료가 디스크에 기록됐다고 볼 수 없다.",
+          "저장 직후에도 조회자가 읽는 시점은 다를 수 있다.",
+          "각 단계를 맡은 쪽과 처리 상태를 구분해 기록한다.",
+          "이 기록으로 다시 시작할 위치를 정한다.",
         ],
         requiredConcepts: ["reth-block-lifecycle-trace"],
-        sectionId: "overview",
+        sectionId: "trace",
       },
       {
         level: "basic",
         question:
-          "Mutable latest state·immutable history·index를 읽는 RPC가 reorg 중 mixed result를 내지 않도록 provider view를 설계하세요.",
+          "분기가 바뀔 때 RPC가 최신 상태와 닫힌 과거 기록, 색인을 한 시점에서 읽으려면 조회 계층에서 무엇을 정해야 할까?",
         answerChecklist: [
-          "pin block hash",
-          "pin state root",
-          "storage generation",
-          "tier owner",
-          "atomic/read transaction",
-          "retry on invalidation",
-          "no silent mixing",
+          "블록 해시를 고정한다.",
+          "상태 루트도 함께 고정한다.",
+          "저장소의 세대를 맞춘다.",
+          "최신 상태와 과거 기록, 색인을 누가 관리하는지 구분한다.",
+          "읽기 트랜잭션 등으로 한 시점을 유지한다.",
+          "그 시점을 더 이상 읽을 수 없으면 처음부터 다시 읽는다.",
+          "서로 다른 시점의 결과를 섞어 반환하지 않는다.",
         ],
         requiredConcepts: [
           "reth-provider-consistent-view",
           "reth-storage-tier-ownership",
         ],
-        sectionId: "overview",
+        sectionId: "view",
       },
       {
         level: "basic",
         question:
-          "Fork choice가 다른 branch를 새 head로 정했을 때 Reth가 포인터만 바꾸면 안 되는 이유를 설명하세요.",
+          "합의 쪽에서 다른 분기를 따르기로 했다. Reth에서 정본을 가리키는 값만 바꾸면 어떤 일이 일어날까?",
         answerChecklist: [
-          "common ancestor",
-          "unwind old suffix",
-          "state/receipt/trie/index",
-          "execute new suffix",
-          "canonical marker",
-          "provider view",
+          "공통 조상을 찾는다.",
+          "그 뒤 이전 분기의 변경을 되돌린다.",
+          "상태와 영수증, 트라이와 색인을 함께 맞춘다.",
+          "새 분기의 블록을 순서대로 실행한다.",
+          "정본을 가리키는 값을 바꾼다.",
+          "조회 계층도 새 시점을 읽도록 맞춘다.",
         ],
         requiredConcepts: [
           "reth-reorg-unwind-reconciliation",
           "reth-provider-consistent-view",
         ],
-        sectionId: "overview",
+        sectionId: "reorg",
       },
       {
         level: "advanced",
         question:
-          "Old head A-B-C가 A-B-D-E로 reorg되고 C 처리 뒤 crash한 상황의 unwind·replay·query reconciliation을 설계하세요.",
+          "A-B-C에서 A-B-D-E로 분기가 바뀌었다. C를 처리한 뒤 노드가 멈췄다면 어디까지 되돌리고 무엇을 다시 실행할까? 조회 시점은 어떻게 맞출까?",
         answerChecklist: [
-          "common ancestor B",
-          "persist intent/checkpoint",
-          "unwind C derived state/index",
-          "execute D/E",
-          "canonical marker",
-          "new storage generation",
-          "invalidate/retry stale view",
-          "idempotent restart",
+          "공통 조상은 B다.",
+          "하려던 작업과 진행 지점을 디스크에 남긴다.",
+          "C가 남긴 상태 변화와 색인을 되돌린다.",
+          "D와 E를 차례로 실행한다.",
+          "정본 표시를 E에 맞춘다.",
+          "새 저장 세대를 반영한다.",
+          "더 이상 읽을 수 없는 옛 조회 시점은 무효로 하고 다시 읽는다.",
+          "다시 시작해도 같은 변경이 두 번 적용되지 않아야 한다.",
         ],
         requiredConcepts: [
           "reth-reorg-unwind-reconciliation",
           "reth-provider-consistent-view",
         ],
-        sectionId: "overview",
+        sectionId: "reorg",
       },
       {
         level: "advanced",
         question:
-          "같은 block을 historical path와 live path가 처리해 state root가 다를 때 원인을 input·규칙·실행·부모 상태 축으로 분리하세요.",
+          "과거와 실시간 경로에서 같은 블록을 처리한 뒤 상태 루트가 다르다. 입력과 적용 규칙, 실행 설정과 부모 상태를 어떻게 대조할까?",
         answerChecklist: [
-          "same bytes/parent",
-          "chain spec/fork",
-          "EVM config",
-          "execution receipts/logs",
-          "parent state",
-          "state root",
-          "do not choose faster output",
+          "두 경로의 블록 바이트와 부모가 같은지 본다.",
+          "체인 명세와 적용한 분기 규칙을 대조한다.",
+          "EVM 설정을 확인한다.",
+          "실행 영수증과 로그를 비교한다.",
+          "시작할 때 읽은 부모 상태를 확인한다.",
+          "같은 조건에서 계산한 상태 루트를 비교한다.",
+          "처리 속도로 어느 결과가 맞는지 정하지 않는다.",
         ],
         requiredConcepts: [
           "reth-historical-live-path-separation",
           "reth-block-lifecycle-trace",
         ],
-        sectionId: "overview",
+        sectionId: "two-paths",
       },
       {
         level: "advanced",
         question:
-          "Reorg 중 시작한 RPC가 이전 header와 새 state를 섞지 않도록 조회 계약을 설계하세요.",
+          "분기가 바뀌던 중 RPC 요청이 들어왔다. 이전 분기의 머리글에 새 분기의 상태가 섞이지 않도록 처음에 무엇을 고정하고 언제 다시 읽어야 할까?",
         answerChecklist: [
-          "pin block hash",
-          "pin state root",
-          "storage generation",
-          "read transaction",
-          "detect invalidation",
-          "retryable error",
-          "no mixed response",
+          "블록 해시를 고정한다.",
+          "같은 블록의 상태 루트를 고정한다.",
+          "저장소의 세대가 같은지 확인한다.",
+          "읽기 트랜잭션에서 한 시점을 유지한다.",
+          "도중에 해당 시점이 무효가 됐는지 확인한다.",
+          "다시 요청할 수 있도록 오류를 알린다.",
+          "이전 머리글에 새 상태를 붙인 응답은 내보내지 않는다.",
         ],
         requiredConcepts: [
           "reth-provider-consistent-view",
           "reth-storage-tier-ownership",
           "reth-reorg-unwind-reconciliation",
         ],
-        sectionId: "overview",
+        sectionId: "view",
       },
       {
         level: "advanced",
         question:
-          "Payload 수신 뒤 부모 상태를 찾지 못한 경우와 규칙 위반인 경우를 같은 실패로 처리하면 안 되는 이유를 설명하세요.",
+          "페이로드를 받은 뒤에 부모 상태가 보이지 않는 경우와 규칙을 어긴 경우를 서로 다르게 처리해야 하는 이유는 무엇일까?",
         answerChecklist: [
-          "missing parent",
-          "temporarily unavailable",
-          "invalid rule",
-          "no execution",
-          "typed status",
-          "retry boundary",
-          "same block identity",
+          "부모 상태를 찾을 수 없는지 먼저 확인한다.",
+          "부모 자료가 아직 준비되지 않았을 수 있다.",
+          "명시적인 규칙 위반과 구분한다.",
+          "필요한 자료가 없거나 규칙을 어긴 채로 실행을 진행하지 않는다.",
+          "두 결과를 서로 다른 상태로 보고한다.",
+          "일시적으로 자료가 없을 때는 준비된 뒤 다시 시도한다.",
+          "재시도에서도 같은 블록 해시를 기준으로 삼는다.",
         ],
         requiredConcepts: [
           "reth-block-lifecycle-trace",
           "reth-historical-live-path-separation",
         ],
-        sectionId: "overview",
+        sectionId: "trace",
       },
     ],
     papers: [
@@ -85252,29 +85252,29 @@ export const ARTICLE_LEARNING: Readonly<
         title: "paradigmxyz/reth source repository",
         href: "https://github.com/paradigmxyz/reth",
         problem:
-          "Ethereum execution node를 modular component와 library crates로 구현",
+          "이더리움 실행 노드를 여러 구성 요소와 라이브러리용 크레이트로 나눠 구현한다.",
         contribution:
-          "Network·sync·execution·storage·RPC source와 release history 제공",
+          "네트워크와 동기화, 실행, 저장, RPC를 구현한 소스와 릴리스 기록을 제공한다.",
         assumptions:
-          "분석한 Reth semver 또는 git SHA, feature·config·chain spec 고정",
+          "분석할 Reth의 버전이나 커밋 식별값을 정하고 기능과 설정, 체인 명세를 고정한다.",
         evidenceScope:
-          "선택한 source snapshot의 component·trait·storage·runtime 동작",
+          "고른 판본의 구성 요소와 트레이트, 저장 방식과 실행 중 동작을 확인할 수 있다.",
         notClaim:
-          "Moving main·README benchmark가 모든 production network·hardware에서 동일하다고 주장하지 않음",
+          "수시로 바뀌는 main 브랜치와 README의 성능이 모든 실제 네트워크와 장비에서 같다고 볼 수 없다.",
         sectionId: "paper-reth-repository",
       },
       {
         title: "Reth official documentation",
         href: "https://reth.rs/",
         problem:
-          "Operator와 node builder가 current configuration·storage·component·API contract를 찾는 문제",
+          "운영자와 노드를 조립하는 개발자가 설정, 저장소, 구성 요소와 API의 사용 조건을 찾아야 한다.",
         contribution:
-          "Versioned runbook·SDK guide·crate API와 node component 설명",
-        assumptions: "표시된 docs version과 target chain·node profile",
+          "판본별 운영 안내서와 개발 도구 사용법, 크레이트 API와 노드 구성 설명을 제공한다.",
+        assumptions: "문서가 표시하는 판본, 실행하려는 체인과 노드의 설정을 기준으로 삼는다.",
         evidenceScope:
-          "Current public Reth operator·SDK·storage·RPC documentation",
+          "Reth가 공개한 운영 안내서와 개발 도구, 저장소와 RPC 문서의 범위에 한정한다.",
         notClaim:
-          "Ethereum protocol specification 전체나 특정 deployment의 성능·안전을 대신하지 않음",
+          "이더리움 프로토콜 규격 전부를 담거나 특정 환경의 성능과 안전성을 보장하지 않는다.",
         sectionId: "paper-reth-docs",
       },
     ],
@@ -87734,141 +87734,141 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/reth-cli": {
     entryLevel: false,
     entryNote:
-      "이 글은 Reth 전체 구조에서 블록 수명주기를 먼저 본 뒤 이어지는 실무 글입니다. 같은 reth node 명령을 다시 실행해도 같은 노드가 준비됐다고 판정할 수 있는 근거를 설정 입력부터 준비 상태까지 추적합니다.",
+      "Reth가 한 블록을 받아 실행한 뒤 저장하고 조회하는 과정을 살펴봤다. 이번에는 같은 reth node 명령으로 같은 노드를 다시 시작했는지 판단할 근거를 설정 입력부터 서비스 준비까지 추적한다.",
     coreIdea:
-      "Reth CLI는 여러 설정 입력을 출처가 남는 NodeConfig로 정리하고, NodeBuilder는 형식 상태와 부품 의존 관계로 잘못된 조립 순서를 제한합니다. 실제 준비 완료 여부는 저장소 연결, 서비스 시작, 실패 뒤 정리를 별도 기록으로 확인해야 합니다.",
+      "명령줄 인터페이스(CLI)에서 여러 입력을 읽어 NodeConfig에 담고 출처를 남긴다. NodeBuilder는 자료형과 부품 사이의 관계로 조립 순서를 제한한다. 실제 준비 여부는 저장소 연결과 서비스 시작, 문제가 생긴 뒤의 정리 기록으로 확인한다.",
     assumedKnowledge: [
       {
         id: "reth-block-lifecycle-trace",
-        role: "상위 Reth 지도에서 입력·검증·실행·저장·조회가 서로 다른 상태임을 먼저 이해합니다.",
+        role: "Reth의 전체 구조에서 블록을 받고 검증하고 실행한 뒤 저장하고 조회하기까지의 단계를 구분한다.",
       },
     ],
     introducedHere: [
       {
         id: "reth-config-precedence-provenance",
-        role: "여러 설정 입력의 우선순위와 최종값이 선택된 근거를 보존합니다.",
+        role: "같은 설정에 값이 여럿이면 우선순위와 선택 근거를 함께 남긴다.",
       },
       {
         id: "reth-node-builder-typestate",
-        role: "조립 순서를 Rust 형식과 사용할 수 있는 메서드로 제한합니다.",
+        role: "러스트의 자료형과 단계별로 쓸 수 있는 메서드로 조립 순서를 제한한다.",
       },
       {
         id: "reth-component-dependency-dag",
-        role: "앞 부품의 출력 형식과 다음 부품의 입력 조건을 연결합니다.",
+        role: "앞 부품이 내놓는 자료형과 다음 부품이 받는 조건을 맞춘다.",
       },
       {
         id: "reth-component-addon-hook-boundary",
-        role: "핵심 부품과 부가 기능 훅의 실행 시점과 장애 범위를 분리합니다.",
+        role: "핵심 부품과 부가 기능의 훅을 언제 부르고 어디까지 영향을 주는지 구분한다.",
       },
       {
         id: "reth-launch-supervision-receipt",
-        role: "시작·준비 판정·비정상 종료 뒤 정리 상태를 소유자별로 추적합니다.",
+        role: "시작과 준비 판정, 갑작스러운 종료 뒤의 정리를 각각 누가 맡는지 기록한다.",
       },
       {
         id: "reth-version-snapshot-receipt",
-        role: "바이너리·체인·Engine·저장소 버전을 한 실행 기록에 고정합니다.",
+        role: "실행 파일과 체인 규칙, Engine API와 저장소의 판본을 한 기록에 남긴다.",
       },
       {
         id: "reth-node-release-gate",
-        role: "전체 노드의 계산 결과 일치와 되돌리기 가능 여부를 검증합니다.",
+        role: "노드 전체가 같은 결과를 내고 이전 판으로 돌아갈 수도 있는지 확인한다.",
       },
       {
         id: "reth-cli-release-gate",
-        role: "정확성을 먼저 확인하는 노드 조립 변경 절차를 설계합니다.",
+        role: "노드 조립 방법을 바꿀 때 정확성을 먼저 확인하는 절차를 세운다.",
       },
     ],
     conceptExplanations: [
       {
         id: "reth-config-precedence-provenance",
-        sectionId: "overview",
+        sectionId: "port",
         intuition:
-          "같은 설정을 여러 메모에 적었을 때 어느 메모가 이겼는지 값과 함께 남깁니다.",
+          "같은 설정을 여러 곳에 적었다면 어느 곳에서 값을 가져왔는지도 함께 남긴다.",
         workedExample:
-          "Default 8545, file 9545, CLI 10545이고 CLI>file>default라면 10545와 source=cli를 기록합니다.",
+          "기본값은 8545, 파일은 9545, 명령줄은 10545다. 명령줄, 파일, 기본값 순으로 우선하면 10545와 source=cli를 기록한다.",
         boundary:
-          "정확한 precedence·flag·default는 실행한 release의 help와 schema에 귀속하며 parse 성공이 filesystem·port·storage compatibility를 보장하지 않습니다.",
+          "우선순위와 지원 옵션, 기본값은 해당 판본의 도움말과 설정 형식에서 확인한다. 입력을 읽었어도 파일 접근 권한과 포트, 저장 형식의 호환 여부는 따로 살핀다.",
       },
       {
         id: "reth-node-builder-typestate",
         sectionId: "node-builder",
         intuition:
-          "조립 중인 기계의 상태마다 다음에 꽂을 수 있는 부품만 보이게 합니다.",
+          "조립하는 단계마다 다음에 어떤 부품을 연결할 수 있는지 자료형으로 표현한다.",
         workedExample:
-          "Types나 components가 없는 builder에는 launch method가 없거나 trait bound가 성립하지 않아 compilation이 실패합니다.",
+          "노드 형식이나 부품을 정하지 않은 빌더에는 시작 메서드가 없거나 트레이트 조건이 맞지 않아 컴파일에 실패한다.",
         boundary:
-          "Compile-time 조합 정합성은 database open·socket bind·service health 같은 runtime readiness를 보장하지 않습니다.",
+          "컴파일에 성공해도 데이터베이스 열기와 소켓 연결에 실패할 수 있다. 서비스가 정상인지도 실행할 때 확인해야 한다.",
       },
       {
         id: "reth-component-dependency-dag",
         sectionId: "components",
         intuition:
-          "부품 카드 네 장이 아니라 앞 부품의 output 규격이 뒤 부품의 socket 규격을 정하는 그래프입니다.",
+          "네 부품 중 한 곳에서 바꾼 출력 형식은 그 값을 받는 부품의 입력에도 영향을 준다.",
         workedExample:
-          "Pool transaction type을 바꾸면 network broadcast와 payload builder가 같은 type을 소비하는지 다시 확인합니다.",
+          "거래 풀의 거래 형식을 바꾸면 네트워크가 그 거래를 전파하고 페이로드 빌더가 후보로 고를 수 있는지 확인한다.",
         boundary:
-          "Trait component라는 이유로 임의 구현을 서로 독립적으로 교체할 수 있다는 뜻은 아닙니다.",
+          "트레이트가 있어도 부품마다 구현을 마음대로 섞을 수는 없다. 함께 쓰는 형식이 맞아야 한다.",
       },
       {
         id: "reth-component-addon-hook-boundary",
         sectionId: "components",
         intuition:
-          "Engine의 필수 부품과 계기판·확장 장치를 failure radius와 start 시점으로 나눕니다.",
+          "엔진과 계기판의 역할이 다르듯 핵심 부품과 확장 기능은 시작하는 시점도, 멈췄을 때 미치는 영향도 다르다.",
         workedExample:
-          "Executor·pool·network·payload는 core이고 RPC·ExEx와 lifecycle hook은 만들어진 component를 소비하는 add-on입니다.",
+          "실행기, 거래 풀, 네트워크와 페이로드 빌더가 핵심 부품이다. RPC, 실행 확장(ExEx)과 단계별 훅은 이 부품을 쓰는 부가 기능이다.",
         boundary:
-          "Add-on 실패를 core execution corruption으로 합치거나, public RPC 뒤 side effect를 무조건 안전하게 replay하지 않습니다.",
+          "부가 기능이 실패해도 핵심 계산은 정상일 수 있다. 공개 RPC를 연 뒤에는 같은 작업을 다시 하면 외부에 두 번 반영될 수 있다.",
       },
       {
         id: "reth-launch-supervision-receipt",
         sectionId: "node-builder",
         intuition:
-          "전원 버튼을 눌렀다는 사실 대신 저장소·부품·확장이 실제로 준비된 순서를 영수증으로 남깁니다.",
+          "저장소와 핵심 부품, 확장이 실제로 준비되는 순서대로 기록을 남긴다.",
         workedExample:
-          "config_validated→storage_open→components_initialized→add_ons_started→ready를 stable attempt ID와 기록합니다.",
+          "config_validated→storage_open→components_initialized→add_ons_started→ready의 각 단계에 고정된 시도 식별자를 기록한다.",
         boundary:
-          "NodeHandle 반환이나 process 생존 하나만으로 readiness·durability·chain sync를 선언하지 않습니다.",
+          "NodeHandle을 받았거나 프로세스가 살아 있어도 서비스 준비와 디스크 기록, 체인 동기화가 끝났다고 단정할 수 없다.",
       },
       {
         id: "reth-version-snapshot-receipt",
-        sectionId: "components",
+        sectionId: "record",
         intuition:
-          "새 binary를 비교할 때 코드·chain 규칙·disk format이 같은 조합인지 먼저 적습니다.",
+          "실행 파일을 바꾸기 전에 코드와 체인 규칙, 디스크 형식을 어떤 조합으로 썼는지 기록한다.",
         workedExample:
-          "Reth semver/SHA, chain spec digest, Engine fork, storage schema, pruning profile과 OS·hardware를 한 실행 기록에 남깁니다.",
+          "Reth 버전과 깃 커밋, 체인 명세의 요약값, Engine 규칙과 저장 형식, 자료 정리 설정, 운영체제와 장비를 한 실행 기록에 남긴다.",
         boundary:
-          "최신 문서와 moving main을 이전 production binary의 실제 동작으로 읽지 않습니다.",
+          "현재 문서나 계속 바뀌는 main 브랜치의 내용은 이전에 배포한 실행 파일과 다를 수 있다.",
       },
       {
         id: "reth-node-release-gate",
         sectionId: "components",
         intuition:
-          "조립 성공 뒤에도 같은 블록을 같은 상태로 계산하고 실패 뒤 이전 버전으로 돌아갈 수 있는지 검사합니다.",
+          "노드를 조립한 뒤 같은 블록에서 같은 상태를 얻는지, 실패하면 이전 판으로 돌아갈 수 있는지도 살핀다.",
         workedExample:
-          "같은 snapshot·Engine sequence에서 invalid input·reorg·checkpoint crash·migration·restart를 주입하고 hash·root·receipt·query parity를 확인합니다.",
+          "같은 저장소 사본과 Engine 요청 순서로 잘못된 입력, 분기 재편과 체크포인트 기록 도중의 중단, 자료 이전과 재시작을 시험한다. 해시와 루트, 영수증과 조회 결과를 대조한다.",
         boundary:
-          "Sync throughput이나 RPC p95 하나로 protocol correctness·recovery·storage compatibility를 입증하지 않습니다.",
+          "동기화 처리량과 RPC 지연 시간의 95백분위값만으로 규칙 준수나 복구 가능성, 저장소의 호환 여부를 알 수 없다.",
       },
       {
         id: "reth-cli-release-gate",
         sectionId: "components",
         intuition:
-          "빠른 새 조립법이 같은 node를 만들고 실패 뒤 정리되는지 먼저 시험합니다.",
+          "새 조립법이 같은 노드를 만들고 실패한 뒤 자원을 정리하는지부터 확인한다.",
         workedExample:
-          "Missing JWT·port conflict·schema mismatch·hook timeout·crash·shutdown을 base/candidate에 주입하고 config·state parity를 검사합니다.",
+          "기존판과 후보판에 JWT 누락, 포트 충돌, 형식 불일치와 훅의 시간 초과를 같은 조건으로 재현한다. 중단과 정상 종료 뒤 설정과 상태도 비교한다.",
         boundary:
-          "Startup latency가 낮다는 이유로 잘못된 chain identity·leaked resource·비호환 storage를 허용하지 않습니다.",
+          "시작이 빨라도 체인이 잘못됐거나 자원이 남거나 저장소가 호환되지 않으면 새 판을 쓰지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "01 설정 입력",
-        relation: "설정값과 우선순위, 최종값의 출처를 고정합니다.",
+        relation: "우선순위에 따라 설정을 고르고 그 출처를 적는다.",
         concepts: ["reth-config-precedence-provenance"],
       },
       {
         label: "02 부품 조립",
         relation:
-          "형식 상태와 부품 의존 관계를 따라 실행 가능한 구성을 만듭니다.",
+          "조립 단계의 자료형과 부품 사이의 조건을 맞춰 실행할 수 있는 노드를 만든다.",
         concepts: [
           "reth-node-builder-typestate",
           "reth-component-dependency-dag",
@@ -87876,18 +87876,18 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 부가 기능",
-        relation: "핵심 부품과 부가 기능의 호출 시점과 장애 범위를 나눕니다.",
+        relation: "핵심 부품과 부가 기능의 호출 시점과 장애 범위를 구분한다.",
         concepts: ["reth-component-addon-hook-boundary"],
       },
       {
         label: "04 실행 상태",
-        relation: "시작 상태와 준비 판정, 실패 뒤 정리 근거를 남깁니다.",
+        relation: "시작과 준비 상태, 실패 뒤 정리를 확인할 기록을 남긴다.",
         concepts: ["reth-launch-supervision-receipt"],
       },
       {
         label: "05 변경 검증",
         relation:
-          "버전 근거, 전체 노드의 결과 일치와 되돌리기 호환성을 검사합니다.",
+          "어떤 판본인지, 노드 전체의 결과가 같은지, 이전 판으로 돌아갈 수 있는지 확인한다.",
         concepts: [
           "reth-version-snapshot-receipt",
           "reth-node-release-gate",
@@ -87899,48 +87899,48 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Default 8545, config file 9545, CLI 10545인 HTTP port를 CLI>file>default precedence로 정규화하고 receipt를 쓰세요.",
+          "HTTP 포트의 기본값은 8545이고 파일에 9545, 명령줄에 10545를 적었다. 명령줄, 파일, 기본값 순으로 우선하면 어떤 값과 근거를 기록할까?",
         answerChecklist: [
-          "final 10545",
-          "source cli",
-          "shadowed file 9545",
-          "default 8545",
-          "config digest",
-          "release-specific precedence",
+          "최종 포트는 10545다.",
+          "출처는 명령줄이므로 source=cli다.",
+          "설정 파일의 9545는 선택하지 않았다.",
+          "기본값 8545도 남긴다.",
+          "설정 요약값을 보관한다.",
+          "이 우선순위가 실제 릴리스에도 적용되는지 확인한다.",
         ],
         requiredConcepts: ["reth-config-precedence-provenance"],
-        sectionId: "overview",
+        sectionId: "port",
       },
       {
         level: "basic",
         question:
-          "Reth CLI가 소유하는 일과 launch 이후 core service가 소유하는 일을 구분하세요.",
+          "Reth의 명령줄 인터페이스와 노드 시작 뒤 핵심 서비스는 각각 어떤 일을 맡을까?",
         answerChecklist: [
-          "parse sources",
-          "normalize typed config",
-          "validate conflict",
-          "builder handoff",
-          "storage open runtime",
-          "component start runtime",
-          "readiness separate",
+          "명령줄과 파일, 기본값을 읽는다.",
+          "자료형에 맞춰 설정 하나로 정리한다.",
+          "값이 충돌하는지 살핀다.",
+          "설정을 빌더에 넘긴다.",
+          "저장소는 프로그램이 실행될 때 연다.",
+          "각 부품도 실행할 때 시작한다.",
+          "서비스가 준비됐는지는 따로 확인한다.",
         ],
         requiredConcepts: [
           "reth-config-precedence-provenance",
           "reth-launch-supervision-receipt",
         ],
-        sectionId: "overview",
+        sectionId: "setup",
       },
       {
         level: "basic",
         question:
-          "Types와 components가 빠진 builder를 launch하려는 예가 왜 compile time에 실패하는지 typestate로 설명하세요.",
+          "노드 형식과 부품을 정하지 않은 빌더로 시작하려고 하면 왜 컴파일에 실패할까? 조립 단계의 자료형이 어떤 역할을 할까?",
         answerChecklist: [
-          "different builder types",
-          "method availability",
-          "trait bounds",
-          "types before components",
-          "components before launch",
-          "runtime flag contrast",
+          "단계마다 빌더의 자료형이 달라진다.",
+          "자료형에 따라 사용할 수 있는 메서드가 달라진다.",
+          "트레이트의 조건도 만족해야 한다.",
+          "노드 형식을 먼저 고른다.",
+          "핵심 부품을 정한 뒤에 시작할 수 있다.",
+          "실행 도중에 값 하나를 검사하는 방식보다 먼저 오류를 찾는다.",
         ],
         requiredConcepts: ["reth-node-builder-typestate"],
         sectionId: "node-builder",
@@ -87948,14 +87948,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Transaction pool implementation을 바꿀 때 network와 payload builder까지 확인해야 하는 이유를 설명하세요.",
+          "거래 풀의 구현을 바꿀 때 네트워크와 페이로드 빌더도 확인해야 하는 이유는 무엇일까?",
         answerChecklist: [
-          "pool transaction output",
-          "network broadcast input",
-          "payload selection input",
-          "associated type",
-          "trait compatibility",
-          "dependency DAG",
+          "거래 풀이 내놓는 자료형을 확인한다.",
+          "네트워크에서 전파할 수 있는 거래 형식을 확인한다.",
+          "페이로드 빌더가 고를 수 있는 거래 형식도 본다.",
+          "각 부품이 정한 연관 형식을 맞춘다.",
+          "트레이트의 조건을 대조한다.",
+          "한 부품의 출력과 다음 부품의 입력이 어떻게 이어지는지 확인한다.",
         ],
         requiredConcepts: ["reth-component-dependency-dag"],
         sectionId: "components",
@@ -87963,14 +87963,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Core component와 add-on/hook을 예시·호출 시점·failure radius로 분류하세요.",
+          "핵심 부품과 부가 기능, 훅에는 어떤 예가 있을까? 언제 부르고 어디까지 영향을 줄까?",
         answerChecklist: [
-          "executor/pool/network/payload core",
-          "RPC/ExEx/hooks add-on",
-          "component initialized",
-          "RPC started",
-          "side effects",
-          "separate failure policy",
+          "실행기와 거래 풀, 네트워크와 페이로드 빌더가 핵심 부품이다.",
+          "RPC와 실행 확장, 훅은 부가 기능이다.",
+          "부품 초기화 직후에 부르는 훅이 있다.",
+          "RPC를 연 뒤 부르는 훅도 있다.",
+          "외부에 남긴 변경을 확인한다.",
+          "각각 실패했을 때 어디까지 중단할지 따로 정한다.",
         ],
         requiredConcepts: ["reth-component-addon-hook-boundary"],
         sectionId: "components",
@@ -87978,15 +87978,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Process가 살아 있고 NodeHandle을 반환했는데도 ready가 아닐 수 있는 사례와 최소 launch receipt를 쓰세요.",
+          "프로세스가 살아 있고 NodeHandle도 받았지만 준비가 끝나지 않은 예는 무엇일까? 시작 과정에서 어떤 기록이 필요할까?",
         answerChecklist: [
-          "config validated",
-          "storage open",
-          "components initialized",
-          "add-ons started",
-          "ready state",
-          "attempt ID",
-          "runtime failure",
+          "설정을 확인한 시점을 적는다.",
+          "저장소를 열었다는 기록을 남긴다.",
+          "핵심 부품을 초기화했는지 본다.",
+          "부가 기능이 시작됐는지 기록한다.",
+          "서비스가 준비된 때를 따로 남긴다.",
+          "단계별로 시도 식별자를 고정한다.",
+          "핸들을 받았어도 RPC가 열리지 않거나 동기화가 끝나지 않았을 수 있다.",
         ],
         requiredConcepts: ["reth-launch-supervision-receipt"],
         sectionId: "node-builder",
@@ -87994,16 +87994,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Custom L2에서 EVM과 pool을 교체할 때 compile-time·runtime compatibility 검증을 설계하세요.",
+          "직접 만든 2계층 체인에서 EVM과 거래 풀을 교체한다. 컴파일할 때와 실행할 때 어떤 호환 조건을 확인해야 할까?",
         answerChecklist: [
-          "pinned semver/SHA",
-          "chain-specific block/tx/receipt",
-          "associated types",
-          "network compatibility",
-          "payload compatibility",
-          "compile fixture",
-          "runtime parity",
-          "no old crate assumption",
+          "버전과 깃 커밋을 고정한다.",
+          "해당 체인의 블록과 거래, 영수증 형식을 확인한다.",
+          "부품의 연관 형식을 맞춘다.",
+          "네트워크가 거래를 전파할 수 있어야 한다.",
+          "페이로드 빌더가 후보로 쓸 수 있어야 한다.",
+          "조합이 맞지 않으면 컴파일에 실패하는지 시험한다.",
+          "실행 결과를 기준판과 대조한다.",
+          "예전 크레이트의 동작을 그대로 가정하지 않는다.",
         ],
         requiredConcepts: [
           "reth-node-builder-typestate",
@@ -88015,36 +88015,36 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Chain path·JWT·RPC/P2P port·existing database가 충돌하는 config를 fail-closed로 처리하고 민감정보 없는 receipt를 설계하세요.",
+          "체인 파일 경로와 JWT, RPC와 P2P 포트, 기존 데이터베이스에 문제가 있다. 노드의 일부만 열리는 일을 막고 민감한 값 없이 원인을 남기려면 어떻게 해야 할까?",
         answerChecklist: [
-          "precedence/source",
-          "path readable",
-          "JWT exists/redacted",
-          "port uniqueness/bind",
-          "chain/database identity",
-          "no partial public service",
-          "reason-coded error",
-          "config digest",
+          "우선순위와 고른 값의 출처를 남긴다.",
+          "체인 경로에서 파일을 읽을 수 있는지 확인한다.",
+          "JWT가 있는지만 확인하고 비밀값은 가린다.",
+          "포트가 겹치지 않고 소켓을 열 수 있는지 본다.",
+          "체인과 데이터베이스의 식별값을 맞춘다.",
+          "문제가 있으면 일부 공개 서비스만 남지 않게 닫는다.",
+          "실패 이유를 오류 코드로 남긴다.",
+          "설정 요약값을 기록한다.",
         ],
         requiredConcepts: [
           "reth-config-precedence-provenance",
           "reth-launch-supervision-receipt",
         ],
-        sectionId: "overview",
+        sectionId: "port",
       },
       {
         level: "advanced",
         question:
-          "storage_open 뒤 hook side effect 중 crash한 startup을 idempotent하게 재조정하세요.",
+          "storage_open 뒤 훅이 외부 작업을 하는 동안 프로세스가 멈췄다. 같은 작업이 두 번 반영되지 않도록 어디부터 확인할까?",
         answerChecklist: [
-          "stable attempt ID",
-          "durable last state",
-          "resource inventory",
-          "hook idempotency/outbox",
-          "cleanup partial services",
-          "reconcile before retry",
-          "readiness not inferred",
-          "reason receipt",
+          "재시도에서도 같은 시도 식별자를 쓴다.",
+          "마지막으로 저장한 상태를 읽는다.",
+          "이미 열어 둔 자원을 찾는다.",
+          "훅의 작업을 중복 없이 처리하거나 보낼 작업을 따로 기록한다.",
+          "일부만 시작한 서비스를 정리한다.",
+          "기록과 실제 상태를 맞춘 뒤 다시 시도한다.",
+          "핸들만 보고 준비 완료로 판단하지 않는다.",
+          "정리한 내용과 실패 이유를 기록한다.",
         ],
         requiredConcepts: [
           "reth-component-addon-hook-boundary",
@@ -88055,17 +88055,17 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Missing JWT·occupied port·schema mismatch·component failure·hook timeout·crash·reorg를 포함한 paired Reth node release matrix를 설계하세요.",
+          "JWT 누락과 포트 점유, 저장 형식 불일치, 부품 초기화 실패와 훅의 시간 초과, 중단과 분기 재편을 두 판본에서 어떻게 비교할까?",
         answerChecklist: [
-          "same normalized config",
-          "same chain spec/storage",
-          "same binary manifest fields",
-          "failure injection",
-          "lifecycle parity",
-          "canonical/state-root parity",
-          "resource cleanup",
-          "performance after hard gates",
-          "rollback binary/config/storage",
+          "같은 형식으로 정리한 설정을 쓴다.",
+          "체인 명세와 저장소 사본을 맞춘다.",
+          "두 실행 파일의 판본과 기능을 같은 항목으로 기록한다.",
+          "격리한 환경에서 주어진 장애와 분기 재편을 양쪽에 똑같이 재현한다.",
+          "단계별 상태를 대조한다.",
+          "정본 해시와 상태 루트가 맞는지 본다.",
+          "실패한 뒤 자원이 남는지도 확인한다.",
+          "필수 조건을 통과한 뒤 성능을 잰다.",
+          "이전 실행 파일과 설정, 맞는 저장소 사본을 함께 복원한다.",
         ],
         requiredConcepts: [
           "reth-cli-release-gate",
@@ -88080,36 +88080,36 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "Reth Book — reth node",
         href: "https://reth.rs/cli/reth/node/",
-        problem: "운영자가 준 입력이 어떤 노드 설정으로 해석되는지 확인",
-        contribution: "현재 명령 옵션과 체인·설정 입력 경계를 제공",
-        assumptions: "실행한 Reth v2.8.1·SHA와 실제 --help·설정 형식을 고정",
-        evidenceScope: "선택한 릴리스에 문서화된 CLI 옵션",
+        problem: "운영자가 준 값이 어떤 노드 설정으로 해석되는지 확인한다.",
+        contribution: "현재 명령에 쓸 수 있는 옵션과 체인 및 설정 입력을 안내한다.",
+        assumptions: "실행한 Reth v2.8.1의 커밋과 실제 --help 출력, 설정 형식을 고정한다.",
+        evidenceScope: "선택한 릴리스에 명시된 명령줄 옵션의 범위에서 확인한다.",
         notClaim:
-          "입력 해석 성공이나 기본값이 실행 준비 상태 또는 모든 2.x의 영구 동작이라고 주장하지 않음",
+          "설정을 해석했다는 사실이 준비 완료를 뜻하지 않는다. 모든 2.x 판본이 같은 기본값을 쓴다고 볼 수도 없다.",
         sectionId: "paper-reth-node-cli",
       },
       {
         title: "Reth NodeBuilder documentation",
         href: "https://reth.rs/docs/reth/builder/struct.NodeBuilder.html",
-        problem: "Typed node assembly와 hook lifecycle 확인",
-        contribution: "Types·components·add-ons·launch flow와 public API 설명",
-        assumptions: "표시된 crate version·feature·source snapshot",
-        evidenceScope: "해당 version builder state와 trait boundary",
+        problem: "자료형에 따라 노드의 조립 순서를 어떻게 제한하고 언제 훅을 부르는지 살펴본다.",
+        contribution: "노드 형식과 부품, 부가 기능을 정하고 실행하는 순서와 공개 API를 설명한다.",
+        assumptions: "크레이트가 표시한 판본과 빌드 기능, 소스의 시점을 고정한다.",
+        evidenceScope: "해당 판본의 빌더가 구분하는 상태와 트레이트의 조건까지 설명한다.",
         notClaim:
-          "Compile success가 runtime health·chain correctness를 보장한다고 주장하지 않음",
+          "컴파일을 마쳐도 서비스가 정상인지와 체인 규칙이 맞는지는 따로 확인해야 한다.",
         sectionId: "paper-reth-node-builder",
       },
       {
         title: "Reth v2.8.1 release",
         href: "https://github.com/paradigmxyz/reth/releases/tag/v2.8.1",
-        problem: "업그레이드와 되돌리기 가능 여부를 체인별 규칙과 분리해 확인",
+        problem: "새 판으로 바꿨다가 돌아갈 수 있는지와 체인 규칙을 지키는지를 구분해 확인한다.",
         contribution:
-          "Hoodi의 Amsterdam 일정 제거, 데이터베이스 변경 없음, 버전 하향 가능성과 그 한계를 기록",
-        assumptions: "v2.8.1 릴리스 산출물, 대상 체인과 실제 설정을 고정",
+          "후디의 암스테르담 일정 삭제와 데이터베이스 변경이 없었다는 사실, 이전 판으로 돌아갈 때의 한계를 기록했다.",
+        assumptions: "Reth v2.8.1 릴리스 파일과 대상 체인, 실제 설정을 고정한다.",
         evidenceScope:
-          "Reth v2.8.1 릴리스에 명시된 Hoodi 조치와 저장소 호환 범위",
+          "v2.8.1 릴리스 노트에 적힌 후디의 조치와 저장소 호환 범위에 한정한다.",
         notClaim:
-          "모든 체인·2.x·사용자 정의 빌드가 같은 되돌리기 안전성이나 성능을 갖는다고 주장하지 않음",
+          "모든 체인과 2.x 판본, 직접 빌드한 노드에서 성능이나 복구 조건이 같다고 볼 수 없다.",
         sectionId: "paper-reth-v281-release",
       },
     ],
@@ -88117,30 +88117,30 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/reth-alloy-primitives": {
     entryLevel: true,
     entryNote:
-      "공식 예시의 sender 0xb20a…e1d0와 nonce 1에서 새 계약 주소를 만드는 한 경로로 시작합니다. 비트·바이트·RLP·U256을 미리 안다고 가정하지 않습니다.",
+      "보내는 주소가 0xb20a…e1d0이고 순번이 1인 공식 예시로 계약 주소를 만든다. 비트와 바이트, RLP와 U256을 처음 접하는 경우에도 이 값을 따라갈 수 있다.",
     coreIdea:
-      "Alloy는 값의 폭과 의미를 타입으로 고정하고, RLP는 그 값을 한 가지 바이트열로 만들며, 정확한 복원과 Keccak-256은 각각 남은 입력과 결과 해석의 경계를 지킵니다.",
+      "앨로이는 자료형으로 값의 크기와 의미를 정한다. RLP로 이 값을 바이트열로 적고 정확히 읽었는지 확인한다. 마지막에 Keccak-256으로 계산한 결과에서 새 주소를 읽는다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "alloy-fixed-width-semantic-types",
-        role: "Address·B256·U256의 폭·의미·허용 연산을 구분합니다.",
+        role: "Address와 B256, U256에 몇 바이트가 필요하고 각각 어떤 연산을 할 수 있는지 구분한다.",
       },
       {
         id: "ethereum-rlp-canonical-boundary",
-        role: "바이트 문자열과 목록의 길이 표시, 정수의 최소 표현을 고정합니다.",
+        role: "바이트열이나 목록의 길이를 표시하는 방식과 정수를 가장 짧게 적는 법을 확인한다.",
       },
       {
         id: "alloy-u256-limb-value",
-        role: "64비트 조각 네 개와 256비트 숫자·범위 초과 동작을 연결합니다.",
+        role: "64비트 조각 네 개로 256비트 숫자를 만들고 범위를 넘으면 어떻게 되는지 확인한다.",
       },
       {
         id: "alloy-exact-bounded-rlp-decode",
-        role: "선언한 길이와 실제 입력, 객체 뒤의 남은 바이트를 검사합니다.",
+        role: "선언한 길이와 실제 입력을 비교하고 한 객체를 읽은 뒤 남은 바이트를 센다.",
       },
       {
         id: "alloy-hash-domain-address-derivation",
-        role: "CREATE·CREATE2·Bloom이 Keccak-256을 서로 다르게 사용하는 경계를 구분합니다.",
+        role: "CREATE와 CREATE2, 블룸 필터가 Keccak-256의 입력과 결과를 어떻게 다루는지 비교한다.",
       },
     ],
     conceptExplanations: [
@@ -88148,79 +88148,79 @@ export const ARTICLE_LEARNING: Readonly<
         id: "alloy-fixed-width-semantic-types",
         sectionId: "primitives",
         intuition:
-          "바이트 수가 같아도 주소·해시·숫자는 서로 다른 연산을 해야 하므로 타입 이름으로 의미를 고정합니다.",
+          "주소와 해시, 숫자는 바이트 수가 같아도 할 수 있는 연산이 다르다. 자료형 이름으로 그 의미를 구분한다.",
         workedExample:
-          "Address는 20바이트, B256은 32바이트, U256은 0부터 2²⁵⁶−1까지의 숫자이며 19바이트 주소는 변환 단계에서 거절됩니다.",
+          "Address는 20바이트이고 B256은 32바이트다. U256은 0부터 2²⁵⁶−1까지의 숫자다. 주소가 19바이트면 Address로 바꿀 때 거절한다.",
         boundary:
-          "같은 폭이나 같은 메모리 모양이 같은 의미와 외부 바이트 표현을 보장하지 않습니다.",
+          "같은 크기의 값을 메모리에 똑같이 담아도 의미나 전송할 바이트는 다를 수 있다.",
       },
       {
         id: "ethereum-rlp-canonical-boundary",
         sectionId: "rlp",
         intuition:
-          "값의 종류와 길이를 앞에 붙이되 같은 값에는 가장 짧은 표현 하나만 허용합니다.",
+          "값의 종류와 길이를 앞에 표시하고 같은 값에는 가장 짧은 표준 표현 하나만 쓴다.",
         workedExample:
-          "공식 sender는 94와 20바이트 주소로, nonce 1은 01로 인코딩되어 전체 목록 d6 94 … 01을 만듭니다. 1024는 82 04 00이며 83 00 04 00은 정수 복원에서 거절됩니다.",
+          "공식 예시에서 보내는 주소 앞에 94를 붙이고 순번 1을 01로 적는다. 완성한 목록은 d6 94 … 01이다. 1024는 82 04 00이고 83 00 04 00은 정수로 읽을 때 거절한다.",
         boundary:
-          "RLP는 필드가 sender인지 nonce인지, 어느 순서로 놓일지 스스로 알지 못합니다.",
+          "각 필드가 주소인지 순번인지, 어느 순서로 적어야 하는지는 상위 객체에서 정한다.",
       },
       {
         id: "alloy-u256-limb-value",
         sectionId: "u256-arithmetic",
         intuition:
-          "64비트 숫자 네 개를 2⁶⁴진법의 낮은 자리부터 이어 256비트 값을 만듭니다.",
+          "64비트 숫자 네 개를 2⁶⁴진법의 낮은 자리부터 놓아 256비트 값을 만든다.",
         workedExample:
-          "[5,1,0,0]은 5+2⁶⁴이고 최댓값에 1을 더하면 checked_add는 실패하지만 순환 덧셈은 0이 됩니다.",
+          "[5,1,0,0]은 5+2⁶⁴이다. 최댓값에 1을 더하면 checked_add는 실패하고 wrapping_add는 0을 돌려준다.",
         boundary:
-          "낮은 조각부터 놓는 내부 배열을 RLP의 큰 자리 바이트 순서로 그대로 내보내지 않습니다.",
+          "메모리 배열에는 낮은 자리의 조각부터 담는다. RLP에는 큰 자리의 바이트부터 적는다.",
       },
       {
         id: "alloy-exact-bounded-rlp-decode",
         sectionId: "rlp-decoding",
         intuition:
-          "봉투가 선언한 크기가 실제 입력 안에 있는지 확인하고 객체 하나가 입력 전체를 정확히 소비했는지 검사합니다.",
+          "앞에서 선언한 크기만큼 입력이 있는지 확인한다. 객체 하나를 읽고 나서 입력이 남았는지도 확인한다.",
         workedExample:
-          "82 aa는 2바이트 payload를 선언했지만 1바이트만 남아 InputTooShort이고, 올바른 객체 뒤의 00은 decode_exact에서 UnexpectedLength가 됩니다.",
+          "82 aa는 두 바이트가 온다고 적었지만 한 바이트만 있어 InputTooShort 오류가 난다. 올바른 객체 뒤에 00이 붙으면 decode_exact가 UnexpectedLength 오류를 돌려준다.",
         boundary:
-          "객체 하나의 prefix 복원 성공을 전체 입력과 상위 객체의 유효성으로 확대하지 않습니다.",
+          "앞에서 한 객체를 읽었어도 입력 전체를 썼는지, 상위 객체도 유효한지는 따로 검사한다.",
       },
       {
         id: "alloy-hash-domain-address-derivation",
         sectionId: "keccak256-address",
         intuition:
-          "같은 Keccak-256도 목적마다 입력 조립법과 결과를 읽는 규칙이 다릅니다.",
+          "Keccak-256을 어디에 쓰느냐에 따라 입력을 만드는 법과 결과를 읽는 규칙이 다르다.",
         workedExample:
-          "CREATE는 d694b20a608c624ca5003905aa834de7156c68b2e1d001을 해시해 e33c6e89e69d085897f98e92b06ebd541d1daa99를 얻고, Bloom은 digest에서 세 개의 11비트 위치를 고릅니다.",
+          "CREATE에서 d694b20a608c624ca5003905aa834de7156c68b2e1d001을 계산해 얻는 주소는 e33c6e89e69d085897f98e92b06ebd541d1daa99다. 블룸 필터에서는 계산값에서 11비트씩 읽어 세 위치를 고른다.",
         boundary:
-          "해시 함수는 필드 순서가 틀렸거나 다른 문맥의 입력을 사용한 오류를 고쳐 주지 않습니다.",
+          "필드를 잘못 배치하거나 다른 용도의 입력을 넣어도 해시 함수는 주어진 바이트 그대로 계산한다.",
       },
     ],
     conceptStages: [
       {
         label: "01 · 입력 의미",
-        relation: "값의 폭·의미·허용 연산과 내부 숫자 표현을 고정합니다.",
+        relation: "자료형에 맞게 크기와 의미, 허용할 연산을 정하고 숫자를 담을 방식을 고른다.",
         concepts: ["alloy-fixed-width-semantic-types", "alloy-u256-limb-value"],
       },
       {
         label: "02 · 필드 인코딩",
-        relation: "주소와 정수를 각각 가장 짧은 바이트 표현으로 바꿉니다.",
+        relation: "주소와 정수를 각각 표준에서 허용하는 가장 짧은 바이트열로 적는다.",
         concepts: ["ethereum-rlp-canonical-boundary"],
       },
       {
         label: "03 · 목록 완성",
-        relation: "두 필드의 전체 길이를 계산해 하나의 RLP 목록으로 묶습니다.",
+        relation: "두 필드의 길이를 합산해 RLP 목록 하나로 묶는다.",
         concepts: ["ethereum-rlp-canonical-boundary"],
       },
       {
         label: "04 · 정확한 복원",
         relation:
-          "선언한 길이와 남은 입력을 확인하며 원래 타입으로 돌아갑니다.",
+          "선언한 길이와 남은 입력을 확인하며 원래 자료형의 값을 읽는다.",
         concepts: ["alloy-exact-bounded-rlp-decode"],
       },
       {
         label: "05 · 해시와 결과",
         relation:
-          "문맥이 정한 입력을 해시하고 주소 또는 Bloom 위치로 해석합니다.",
+          "정해진 입력을 해시 함수에 넣고 새 주소나 블룸 필터의 위치를 읽는다.",
         concepts: ["alloy-hash-domain-address-derivation"],
       },
     ],
@@ -88228,14 +88228,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Address·B256·U256의 바이트 폭과 의미, 19바이트 주소 입력의 결과를 비교하세요.",
+          "Address와 B256, U256은 각각 몇 바이트이고 어떤 값인가? 주소가 19바이트면 어떻게 될까?",
         answerChecklist: [
-          "Address 20바이트",
-          "B256 32바이트",
-          "U256 256비트 정수",
-          "정확한 길이 검사",
-          "19바이트 주소 거절",
-          "같은 폭도 의미가 다름",
+          "Address는 20바이트다.",
+          "B256은 32바이트다.",
+          "U256은 256비트 정수다.",
+          "입력의 길이가 정확히 맞아야 한다.",
+          "19바이트 주소는 거절한다.",
+          "크기가 같아도 뜻은 다를 수 있다.",
         ],
         requiredConcepts: ["alloy-fixed-width-semantic-types"],
         sectionId: "primitives",
@@ -88243,14 +88243,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "공식 sender와 nonce 1이 왜 d6 94 … 01인 23바이트 목록이 되는지 각 prefix를 설명하세요.",
+          "공식 예시의 보내는 주소와 순번 1을 적으면 왜 d6 94 … 01인 23바이트 목록이 될까? 각 길이 표시는 무엇을 뜻할까?",
         answerChecklist: [
-          "주소 20바이트",
-          "94 주소 prefix",
-          "nonce 1은 01",
-          "payload 22바이트",
-          "d6 목록 prefix",
-          "전체 23바이트",
+          "주소는 20바이트다.",
+          "길이 표시 94를 앞에 붙인다.",
+          "순번 1은 01이다.",
+          "두 필드는 22바이트다.",
+          "목록 앞에 d6을 붙인다.",
+          "목록 전체는 23바이트다.",
         ],
         requiredConcepts: ["ethereum-rlp-canonical-boundary"],
         sectionId: "rlp",
@@ -88258,14 +88258,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "[5,1,0,0]의 U256 값을 계산하고 최댓값+1의 checked·wrapping 결과를 비교하세요.",
+          "[5,1,0,0]이 나타내는 U256 값은 얼마일까? 최댓값에 1을 더할 때 checked_add와 wrapping_add의 결과는 어떻게 다를까?",
         answerChecklist: [
-          "5+2^64",
-          "낮은 조각부터",
-          "u64 네 개",
-          "checked 실패",
-          "wrapping 0",
-          "호출부가 동작 선택",
+          "값은 5+2⁶⁴이다.",
+          "낮은 자리부터 놓는다.",
+          "u64 조각 네 개를 쓴다.",
+          "checked_add는 실패한다.",
+          "wrapping_add는 0을 돌려준다.",
+          "호출하는 쪽에서 동작을 고른다.",
         ],
         requiredConcepts: ["alloy-u256-limb-value"],
         sectionId: "u256-arithmetic",
@@ -88273,14 +88273,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "82 aa와 올바른 RLP 뒤에 붙은 00을 decode_exact가 각각 어떻게 처리하는지 설명하세요.",
+          "decode_exact는 82 aa와 올바른 RLP 뒤에 00이 붙은 입력을 각각 어떻게 처리할까?",
         answerChecklist: [
-          "짧은 문자열 header",
-          "선언 길이 2",
-          "실제 payload 1",
-          "InputTooShort",
-          "전체 소비 검사",
-          "남은 00 거절",
+          "82는 짧은 문자열의 길이 표시다.",
+          "내용이 2바이트라고 선언했다.",
+          "남은 내용은 1바이트다.",
+          "InputTooShort 오류가 난다.",
+          "전체를 읽었는지도 확인한다.",
+          "끝에 00이 남으면 거절한다.",
         ],
         requiredConcepts: ["alloy-exact-bounded-rlp-decode"],
         sectionId: "rlp-decoding",
@@ -88288,14 +88288,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "23바이트 RLP에서 CREATE 주소 e33c…aa99가 나오는 과정을 설명하세요.",
+          "23바이트의 RLP 목록에서 CREATE 주소 e33c…aa99를 어떻게 얻을까?",
         answerChecklist: [
-          "Keccak-256 입력 23바이트",
-          "32바이트 digest",
-          "c71d…daa99",
-          "마지막 20바이트",
-          "e33c…aa99",
-          "Address 변환",
+          "Keccak-256에 23바이트를 넣는다.",
+          "결과는 32바이트다.",
+          "계산값은 c71d…daa99다.",
+          "끝 20바이트를 쓴다.",
+          "새 주소는 e33c…aa99다.",
+          "Address로 바꾼다.",
         ],
         requiredConcepts: ["alloy-hash-domain-address-derivation"],
         sectionId: "keccak256-address",
@@ -88303,14 +88303,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Bloom의 비트 세 곳이 모두 1인 경우와 하나라도 0인 경우가 뜻하는 바를 비교하세요.",
+          "블룸 필터의 세 비트가 모두 1이면 무엇을 알 수 있을까? 하나라도 0이면 어떨까?",
         answerChecklist: [
-          "Keccak-256",
-          "11비트 위치 세 개",
-          "0이면 없음",
-          "모두 1이면 후보",
-          "오탐 가능",
-          "실제 log 확인",
+          "Keccak-256을 쓴다.",
+          "11비트로 나타내는 위치 세 곳을 읽는다.",
+          "하나라도 0이면 해당 항목은 없다.",
+          "모두 1이면 후보로 남긴다.",
+          "없는 항목도 후보로 남을 수 있다.",
+          "실제 로그에서 다시 확인한다.",
         ],
         requiredConcepts: ["alloy-hash-domain-address-derivation"],
         sectionId: "bytes-bloom",
@@ -88318,16 +88318,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Address와 U256을 RLP로 바꿨다가 다시 복원하는 성질 검사를 설계하세요.",
+          "Address와 U256을 RLP로 적었다가 읽었을 때 원래 값과 같은지 여러 입력으로 어떻게 시험할까?",
         answerChecklist: [
-          "타입별 입력 생성",
-          "경계값",
-          "encode/decode 값 동일",
-          "재인코딩 바이트 동일",
-          "잘못된 길이",
-          "앞쪽 0",
-          "남은 바이트",
-          "필드 순서",
+          "자료형별로 입력을 만든다.",
+          "경곗값을 포함한다.",
+          "적었다가 읽으면 원래 값과 같아야 한다.",
+          "다시 적으면 바이트까지 같아야 한다.",
+          "길이가 잘못된 경우를 확인한다.",
+          "앞에 불필요한 0이 있는지 확인한다.",
+          "끝에 남은 바이트를 확인한다.",
+          "필드 순서도 확인한다.",
         ],
         requiredConcepts: [
           "alloy-fixed-width-semantic-types",
@@ -88339,16 +88339,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "길이의 길이 초과·잘린 payload·비최소 표현·뒤따르는 객체를 디코더가 어디서 거절해야 하는지 추적하세요.",
+          "길이를 표시할 바이트가 너무 많거나 내용이 잘렸다면 어디서 거절할까? 불필요하게 긴 표현과 뒤에 붙은 다른 객체는 어떻게 걸러 낼까?",
         answerChecklist: [
-          "header 범위",
-          "길이 overflow",
-          "payload 경계",
-          "최소 표현",
-          "전체 입력 소비",
-          "구체적 오류",
-          "부분 결과 미사용",
-          "상위 schema 별도",
+          "길이 표시가 담길 범위를 확인한다.",
+          "길이가 표현 범위를 넘으면 거절한다.",
+          "선언한 내용이 입력 안에 있어야 한다.",
+          "가장 짧은 표준 표현만 허용한다.",
+          "입력을 모두 읽었는지 확인한다.",
+          "원인별로 오류를 구분한다.",
+          "일부만 읽은 결과는 쓰지 않는다.",
+          "상위 객체의 구조를 별도로 확인한다.",
         ],
         requiredConcepts: [
           "alloy-exact-bounded-rlp-decode",
@@ -88359,16 +88359,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "CREATE·CREATE2·Bloom이 같은 Keccak-256을 쓰면서도 서로 섞이지 않는 이유를 입력과 결과 규칙으로 비교하세요.",
+          "CREATE와 CREATE2, 블룸 필터가 모두 Keccak-256을 쓰는데도 결과를 구분할 수 있는 이유는 무엇일까? 입력과 결과를 각각 비교하면 어떨까?",
         answerChecklist: [
-          "CREATE RLP",
-          "CREATE2 ff prefix",
-          "sender",
-          "salt",
-          "init-code hash",
-          "CREATE 마지막 20바이트",
-          "Bloom 세 위치",
-          "문맥별 규칙",
+          "CREATE는 RLP 목록을 쓴다.",
+          "CREATE2는 ff로 시작한다.",
+          "보내는 주소를 잇는다.",
+          "솔트를 잇는다.",
+          "초기화 코드를 해시한 결과를 잇는다.",
+          "CREATE는 계산값의 마지막 20바이트를 쓴다.",
+          "블룸 필터는 위치 세 곳을 고른다.",
+          "용도마다 정한 규칙을 따른다.",
         ],
         requiredConcepts: [
           "alloy-hash-domain-address-derivation",
@@ -88379,17 +88379,17 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "공식 sender와 nonce 1만 보고 RLP·digest·CREATE 주소를 독립 계산한 뒤 각 바이트가 생긴 이유를 설명하세요.",
+          "공식 예시의 보내는 주소와 순번 1만으로 RLP 목록, 해시 결과, CREATE 주소를 다시 계산하면 어떤 바이트가 왜 생길까?",
         answerChecklist: [
-          "sender 20바이트",
-          "nonce 01",
-          "94",
-          "d6",
-          "23바이트 입력",
-          "c71d…daa99",
-          "digest[12..32]",
-          "e33c…aa99",
-          "공식 예시와 대조",
+          "보내는 주소는 20바이트다.",
+          "순번은 01이다.",
+          "주소 앞에 94를 붙인다.",
+          "목록 앞에는 d6을 붙인다.",
+          "입력은 23바이트다.",
+          "계산값은 c71d…daa99다.",
+          "계산값의 [12..32]를 읽는다.",
+          "새 주소는 e33c…aa99다.",
+          "공식 예시와 비교한다.",
         ],
         requiredConcepts: [
           "alloy-fixed-width-semantic-types",
@@ -88403,35 +88403,35 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "alloy-primitives 1.6.1과 ruint 1.18.0 소스",
         href: "https://docs.rs/alloy-primitives/1.6.1/alloy_primitives/",
-        problem: "Ethereum 값을 폭과 의미가 다른 Rust 타입으로 표현",
+        problem: "이더리움 값의 크기와 의미를 러스트 자료형으로 어떻게 구분할까?",
         contribution:
-          "Address·FixedBytes·U256·Keccak-256·Bloom과 실제 내부 숫자 표현",
-        assumptions: "alloy-primitives 1.6.1과 ruint 1.18.0으로 고정",
-        evidenceScope: "해당 릴리스의 공개 타입·메서드와 표시한 구현 발췌",
+          "Address와 FixedBytes, U256, Keccak-256, 블룸 필터의 구현과 정수를 담는 방법을 보여 준다.",
+        assumptions: "alloy-primitives 1.6.1과 ruint 1.18.0의 구현을 기준으로 한다.",
+        evidenceScope: "두 판본에서 공개한 자료형과 메서드, 인용한 구현에 해당한다.",
         notClaim:
-          "상위 객체의 필드 순서나 전체 프로토콜 유효성을 보장하지 않음",
+          "상위 객체의 필드 순서나 프로토콜 전체의 유효성은 별도로 확인해야 한다.",
         sectionId: "paper-alloy-primitives-source",
       },
       {
         title: "Ethereum Recursive Length Prefix",
         href: "https://ethereum.org/developers/docs/data-structures-and-encoding/rlp/",
         problem:
-          "Arbitrary byte string/list의 canonical length-prefix encoding",
-        contribution: "Short/long string/list와 minimal positive integer 규칙",
-        assumptions: "상위 object schema와 field order 별도 고정",
-        evidenceScope: "RLP byte syntax와 canonical form",
-        notClaim: "Transaction 의미·hash domain·state validity를 정하지 않음",
+          "임의의 바이트열과 목록을 한 가지 표준에 따라 길이와 함께 어떻게 적을까?",
+        contribution: "짧고 긴 바이트열과 목록을 구분하고 양의 정수를 가장 짧게 적는 규칙을 제시한다.",
+        assumptions: "상위 객체의 구조와 필드 순서는 따로 정해 둬야 한다.",
+        evidenceScope: "RLP의 바이트 구문과 표준 표현을 확인할 수 있다.",
+        notClaim: "거래의 의미와 해시 함수의 용도, 상태의 유효성은 이 규격 밖에서 정한다.",
         sectionId: "paper-ethereum-rlp-spec",
       },
       {
         title: "Reth v2.8.1의 Alloy 의존성",
-        href: "https://github.com/paradigmxyz/reth/blob/v2.8.1/Cargo.toml#L240-L247",
-        problem: "Reth 설명에 사용할 실제 Alloy 버전 고정",
-        contribution: "alloy-primitives 1.6.1과 alloy-rlp 0.3.16의 의존성 경계",
-        assumptions: "Reth v2.8.1 Cargo.toml과 각 crate 소스 커밋으로 고정",
-        evidenceScope: "Reth v2.8.1이 지정한 버전과 그 버전의 구현",
+        href: "https://github.com/paradigmxyz/reth/blob/v2.8.1/Cargo.toml#L434-L440",
+        problem: "Reth의 구현을 설명할 때 앨로이의 어느 판본을 기준으로 삼아야 할까?",
+        contribution: "alloy-primitives 1.6.1과 alloy-rlp 0.3.16을 지정한 곳을 보여 준다.",
+        assumptions: "Reth v2.8.1의 Cargo.toml과 각각의 소스 커밋을 기준으로 한다.",
+        evidenceScope: "Reth v2.8.1이 지정한 판본과 해당 구현에 한정한다.",
         notClaim:
-          "이후 main이나 다른 Reth 릴리스가 같은 구현이라고 일반화하지 않음",
+          "이후의 main이나 다른 배포판의 구현은 별도로 확인해야 한다.",
         sectionId: "paper-reth-alloy-source",
       },
     ],
@@ -89646,38 +89646,38 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/reth-chainspec": {
     entryLevel: true,
     entryNote:
-      "체인 번호만 알고 있다고 가정합니다. Alice의 초기 잔액 100을 101로 바꾸면 첫 상태와 첫 블록이 어떻게 달라지는지부터 시작합니다.",
+      "체인 번호만 아는 상태에서 출발한다. 앨리스의 초기 잔액 100을 101로 바꾸면 첫 상태와 첫 블록이 어떻게 달라지는지 살핀다.",
     coreIdea:
-      "Reth의 ChainSpec은 체인 번호만 저장하는 설정이 아닙니다. 첫 상태, 규칙 변경 일정, 실행 매개변수를 묶어 검증기·EVM·블록 제작·피어 호환성 검사가 같은 경계 판단을 하게 합니다.",
+      "Reth의 체인 명세(ChainSpec)에는 체인 번호와 첫 상태, 규칙 변경 일정과 실행 매개변수가 들어 있다. 검증기와 EVM, 블록 제작과 이웃 노드의 호환성 검사가 이 명세를 기준으로 적용 시점을 판단한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "reth-chain-identity-bundle",
-        role: "체인 번호·첫 상태·규칙 일정을 함께 보아 체인의 정체성을 판정합니다.",
+        role: "체인 번호와 첫 상태, 규칙 변경 일정으로 같은 체인인지 확인한다.",
       },
       {
         id: "reth-fork-condition-context",
-        role: "각 규칙 변경을 블록 번호·시각·누적 난이도 중 맞는 좌표에서 판정합니다.",
+        role: "규칙이 지정한 블록 번호나 시각, 누적 난이도를 기준으로 적용 여부를 판단한다.",
       },
       {
         id: "reth-fork-id-compatibility-filter",
-        role: "피어의 규칙 일정이 명백히 다른지 연결 초기에 거릅니다.",
+        role: "이웃 노드에 연결할 때 서로 규칙 변경 일정이 맞는지 확인한다.",
       },
       {
         id: "reth-genesis-state-root-derivation",
-        role: "초기 계정 묶음에서 첫 상태를 대표하는 루트를 계산합니다.",
+        role: "초기 계정 전체에서 첫 상태를 대표하는 루트를 구한다.",
       },
       {
         id: "reth-genesis-sealed-hash",
-        role: "첫 상태와 시작 규칙을 첫 블록 해시에 묶습니다.",
+        role: "첫 상태와 시작 시점의 규칙이 반영된 머리글로 첫 블록의 해시를 구한다.",
       },
       {
         id: "reth-chainspec-consumer-parity",
-        role: "검증기·EVM·블록 제작·네트워크가 같은 규칙을 고르는지 확인합니다.",
+        role: "검증기와 EVM, 블록 제작과 네트워크에서 같은 규칙을 고르는지 본다.",
       },
       {
         id: "reth-chainspec-identity-boundary-check",
-        role: "입력 변화와 규칙 경계에서 계산 결과가 예상대로 달라지는지 확인합니다.",
+        role: "입력 하나를 바꾸거나 규칙을 적용하는 시점이 됐을 때 계산 결과가 예상대로 바뀌는지 확인한다.",
       },
     ],
     conceptExplanations: [
@@ -89685,81 +89685,81 @@ export const ARTICLE_LEARNING: Readonly<
         id: "reth-chain-identity-bundle",
         sectionId: "overview",
         intuition:
-          "이름표가 같아도 첫 장부와 개정 일정이 다르면 같은 판본이 아닙니다.",
+          "번호가 같아도 최초의 장부와 규칙을 바꿀 일정이 다르면 같은 체인을 따를 수 없다.",
         workedExample:
-          "체인 번호 777이 같아도 Alice의 초기 잔액이나 변경 시각이 다르면 첫 블록 또는 경계 뒤 계산이 달라집니다.",
+          "번호가 777로 같아도 앨리스의 초기 잔액이 다르면 첫 블록이 달라진다. 변경 시각이 다르면 그 뒤의 계산이 달라질 수 있다.",
         boundary:
-          "체인 번호 하나로 데이터베이스·피어·규칙 묶음의 호환성을 확정하지 않습니다.",
+          "체인 번호만으로 데이터베이스와 이웃 노드, 체인 규칙이 호환되는지 확정할 수 없다.",
       },
       {
         id: "reth-fork-condition-context",
         sectionId: "hardfork",
-        intuition: "규칙마다 지정된 자를 꺼내 그 눈금만 비교합니다.",
+        intuition: "블록 번호를 정한 조건은 번호끼리, 시각을 정한 조건은 시각끼리 비교한다.",
         workedExample:
-          "Timestamp(1000)은 후보 시각 999에서 거짓이고 1000에서 참입니다. TTD는 현재 난이도를 뺀 직전 누적 난이도를 비교합니다.",
+          "Timestamp(1000)은 999에서 거짓이고 1000부터 참이다. 누적 난이도 조건(TTD)은 현재 블록의 난이도를 뺀 직전 누적값을 비교한다.",
         boundary:
-          "평균 블록 시간으로 시각을 추정하거나 시각 조건을 블록 번호로 대신 판정하지 않습니다.",
+          "평균 블록 시간으로 시각을 추정하거나 블록 번호로 시각 조건을 판정하지 않는다.",
       },
       {
         id: "reth-fork-id-compatibility-filter",
         sectionId: "hardfork",
         intuition:
-          "긴 개정 이력을 짧은 표식으로 비교해 명백히 다른 판본을 먼저 거릅니다.",
+          "긴 변경 일정을 짧은 식별자에 담아 서로 호환되지 않는 설정을 먼저 가려낸다.",
         workedExample:
-          "제네시스 해시와 이미 지난 변경점, 다음 변경점이 다른 피어를 먼저 거르고 받은 블록은 다시 검증합니다.",
+          "제네시스 해시와 지난 변경 기록, 다음 변경 지점으로 호환 여부를 확인한다. 이웃이 보낸 블록은 별도로 검증한다.",
         boundary:
-          "Fork ID 일치는 피어의 정직성이나 개별 블록의 유효성을 증명하지 않습니다.",
+          "포크 식별자(Fork ID)가 같아도 이웃이 정직한지, 블록이 유효한지는 알 수 없다.",
       },
       {
         id: "reth-genesis-state-root-derivation",
         sectionId: "genesis",
-        intuition: "초기 계정 목록 전체를 한 개의 검증 가능한 값으로 접습니다.",
+        intuition: "초기 계정 전체를 나중에 다시 계산해 확인할 수 있는 하나의 루트로 나타낸다.",
         workedExample:
-          "Alice의 잔액 100을 101로 바꾸면 계정 인코딩과 상태 트리의 루트가 달라집니다.",
+          "앨리스의 잔액을 100에서 101로 바꾸면 상태 트리에 넣을 계정 값과 루트가 달라진다.",
         boundary:
-          "JSON을 읽는 데 성공했거나 키 순서가 같다는 사실만으로 같은 상태 루트를 보장하지 않습니다.",
+          "JSON을 읽을 수 있어도 같은 상태 루트를 얻는다는 보장은 없다. 키의 순서가 같을 때도 계정의 실제 값을 확인한다.",
       },
       {
         id: "reth-genesis-sealed-hash",
         sectionId: "genesis",
         intuition:
-          "첫 상태와 시작할 때 활성인 규칙 필드를 첫 블록 헤더에 넣고 해시합니다.",
+          "첫 상태의 루트와 시작 규칙에서 요구하는 필드를 첫 블록의 머리글에 넣고 해시를 구한다.",
         workedExample:
-          "상태 루트나 시작 시점의 조건부 헤더 필드가 바뀌면 첫 블록 해시도 달라집니다.",
+          "이 예에서 상태 루트나 시작할 때의 조건부 필드가 달라지면 첫 블록 해시도 달라진다.",
         boundary:
-          "예상 해시를 확인하지 않은 사용자 정의 제네시스를 내장 체인과 같다고 가정하지 않습니다.",
+          "직접 구성한 제네시스가 내장 체인과 맞는지는 예상한 해시와 대조해야 한다.",
       },
       {
         id: "reth-chainspec-consumer-parity",
-        sectionId: "overview",
+        sectionId: "rules",
         intuition:
-          "검증기·EVM·블록 제작·네트워크가 같은 규칙표와 후보 문맥을 읽게 합니다.",
+          "검증기와 EVM, 블록 제작과 네트워크에서 같은 규칙과 블록 후보의 조건을 참조한다.",
         workedExample:
-          "시각 999·1000·1001에서 네 소비자의 활성화 결과와 요구 헤더 필드를 나란히 비교합니다.",
+          "시각 999, 1000, 1001에서 네 곳이 고른 규칙을 비교하고 머리글에 필요한 필드도 확인한다.",
         boundary:
-          "같은 타입 이름을 쓴다는 사실만으로 실행 중인 값과 후보 문맥까지 같다고 단정하지 않습니다.",
+          "자료형 이름이 같아도 실행 중인 값과 후보 블록의 조건이 다를 수 있다.",
       },
       {
         id: "reth-chainspec-identity-boundary-check",
         sectionId: "genesis",
         intuition:
-          "입력 하나를 바꾸거나 규칙 경계를 넘겼을 때 계산이 정확히 어느 지점부터 달라지는지 확인합니다.",
+          "한 입력이 바뀌거나 새 규칙이 적용될 때 어느 단계에서 처음 계산이 달라지는지 살펴본다.",
         workedExample:
-          "잔액 100과 101의 상태 루트·첫 블록 해시를 비교하고, 시각 999·1000·1001의 규칙 선택을 다시 계산합니다.",
+          "잔액 100과 101일 때 상태 루트와 첫 블록 해시를 대조한다. 시각 999, 1000, 1001에서 적용할 규칙도 다시 확인한다.",
         boundary:
-          "처리 속도나 동기화 속도를 체인 정체성·경계 판정의 정확성 근거로 쓰지 않습니다.",
+          "처리 속도나 동기화 속도로 같은 체인인지, 규칙을 올바른 시점에 바꿨는지 알 수 없다.",
       },
     ],
     conceptStages: [
       {
         label: "01 입력",
         relation:
-          "체인 번호·초기 계정·변경 일정과 매개변수를 한 묶음으로 고정합니다.",
+          "체인 번호와 초기 계정, 변경 일정과 매개변수를 함께 고정한다.",
         concepts: ["reth-chain-identity-bundle"],
       },
       {
         label: "02 첫 상태",
-        relation: "초기 계정에서 상태 루트와 첫 블록 해시를 계산합니다.",
+        relation: "초기 계정에서 상태 루트를 구한 뒤 첫 블록의 해시를 계산한다.",
         concepts: [
           "reth-genesis-state-root-derivation",
           "reth-genesis-sealed-hash",
@@ -89767,17 +89767,17 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 입력 변화",
-        relation: "잔액 100을 101로 바꿔 두 해시가 달라지는 지점을 확인합니다.",
+        relation: "잔액을 100에서 101로 바꾸고 상태 루트와 블록 해시가 달라지는지 확인한다.",
         concepts: ["reth-chainspec-identity-boundary-check"],
       },
       {
         label: "04 경계 직전",
-        relation: "시각 999에서 이전 규칙을 고르는지 확인합니다.",
+        relation: "시각 999에서 이전 규칙을 쓰는지 확인한다.",
         concepts: ["reth-fork-condition-context"],
       },
       {
         label: "05 경계 도달",
-        relation: "시각 1000부터 새 규칙을 고르고 Fork ID 일정에도 반영합니다.",
+        relation: "시각 1000부터 새 규칙을 쓰고 포크 식별자에 변경 일정을 반영한다.",
         concepts: [
           "reth-fork-condition-context",
           "reth-fork-id-compatibility-filter",
@@ -89785,7 +89785,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "06 판단 공유",
-        relation: "검증기·EVM·블록 제작·네트워크의 선택 결과를 맞춥니다.",
+        relation: "검증과 실행, 블록 제작과 네트워크에서 고른 규칙을 대조한다.",
         concepts: ["reth-chainspec-consumer-parity"],
       },
     ],
@@ -89793,14 +89793,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "체인 번호 777만 같고 초기 계정 또는 규칙 변경 일정이 다른 두 노드가 왜 같은 체인이 아닌지 설명하세요.",
+          "두 노드가 체인 번호 777을 쓴다. 초기 계정이나 규칙 변경 일정이 다르면 왜 같은 체인이라고 할 수 없을까?",
         answerChecklist: [
-          "체인 번호는 한 필드",
-          "초기 계정",
-          "상태 루트",
-          "첫 블록 해시",
-          "규칙 변경 일정",
-          "계산 결과 차이",
+          "체인 번호는 명세의 한 항목이다.",
+          "초기 계정이 다를 수 있다.",
+          "이 예에서는 계정의 잔액이 달라지면 상태 루트가 달라진다.",
+          "그 값을 넣은 첫 블록의 해시도 달라진다.",
+          "첫 상태가 같아도 변경 일정이 다를 수 있다.",
+          "그때부터 규칙을 다르게 적용하면 실행 결과가 갈릴 수 있다.",
         ],
         requiredConcepts: [
           "reth-chain-identity-bundle",
@@ -89811,13 +89811,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Alice의 초기 잔액 100이 첫 블록 해시가 되기까지의 계산 순서를 설명하세요.",
+          "앨리스의 초기 잔액 100은 어떤 순서로 첫 블록의 해시에 반영될까?",
         answerChecklist: [
-          "계정 인코딩",
-          "상태 트리",
-          "상태 루트",
-          "첫 헤더",
-          "첫 블록 해시",
+          "앨리스의 잔액 100을 계정 형식에 맞춘다.",
+          "초기 계정을 상태 트리에 넣는다.",
+          "전체 상태의 루트를 구한다.",
+          "첫 블록 머리글에 루트와 시작 규칙에 맞는 필드를 넣는다.",
+          "머리글 전체에서 첫 블록 해시를 구한다.",
         ],
         requiredConcepts: [
           "reth-genesis-state-root-derivation",
@@ -89828,13 +89828,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Timestamp(1000)을 후보 시각 999·1000·1001에서 각각 판정하세요.",
+          "후보 블록의 시각이 999, 1000, 1001일 때 Timestamp(1000)은 각각 참일까, 거짓일까?",
         answerChecklist: [
-          "999 거짓",
-          "1000 참",
-          "1001 참",
-          "후보 헤더 시각",
-          "경계 포함",
+          "999에서는 거짓이다.",
+          "1000에서는 참이다.",
+          "1001에서도 참이다.",
+          "비교 대상은 후보 블록 머리글의 시각이다.",
+          "변경 시각도 새 규칙에 포함한다.",
         ],
         requiredConcepts: ["reth-fork-condition-context"],
         sectionId: "hardfork",
@@ -89842,13 +89842,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "TTD 조건이 현재 누적 난이도에서 현재 블록 난이도를 빼는 이유를 설명하세요.",
+          "TTD 조건을 판단할 때 현재 누적 난이도에서 지금 블록의 난이도를 빼는 이유는 무엇일까?",
         answerChecklist: [
-          "현재 누적 난이도",
-          "현재 블록 난이도",
-          "직전 누적 난이도",
-          "포화 뺄셈",
-          "문턱값 비교",
+          "현재 누적 난이도 D에는 지금 블록도 포함된다.",
+          "현재 블록의 난이도 d를 뺀다.",
+          "그 결과가 직전 누적 난이도다.",
+          "뺀 값이 음수면 0을 쓰는 포화 뺄셈을 한다.",
+          "이 값을 전환 기준과 비교한다.",
         ],
         requiredConcepts: ["reth-fork-condition-context"],
         sectionId: "hardfork",
@@ -89856,32 +89856,32 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "시각 999·1000·1001에서 네 소비자가 공유해야 할 입력과 결과를 적으세요.",
+          "시각 999와 1000, 1001에서 검증기와 EVM, 블록 제작과 네트워크는 어떤 입력을 공유하고 어떤 판단을 내려야 할까?",
         answerChecklist: [
-          "같은 ChainSpec",
-          "같은 후보 문맥",
-          "활성화 결과",
-          "검증 규칙",
-          "EVM 규칙",
-          "요구 헤더 필드",
-          "Fork ID",
+          "한 판의 체인 명세를 쓴다.",
+          "같은 블록 후보를 넣는다.",
+          "세 시각의 적용 결과는 이전, 새 규칙, 새 규칙 순이다.",
+          "검증기가 적용할 규칙을 맞춘다.",
+          "EVM에서 쓸 규칙도 맞춘다.",
+          "블록 제작에 필요한 머리글 필드를 비교한다.",
+          "네트워크에서 포크 식별자에 반영한 일정도 대조한다.",
         ],
         requiredConcepts: [
           "reth-chainspec-consumer-parity",
           "reth-fork-condition-context",
         ],
-        sectionId: "overview",
+        sectionId: "rules",
       },
       {
         level: "basic",
-        question: "Fork ID가 무엇을 거르고 무엇을 증명하지 않는지 설명하세요.",
+        question: "포크 식별자는 어떤 설정을 거를 수 있을까? 값이 같아도 여전히 확인해야 할 것은 무엇일까?",
         answerChecklist: [
-          "제네시스 해시",
-          "지난 변경점",
-          "다음 변경점",
-          "설정 호환성",
-          "피어의 정직성 아님",
-          "블록 유효성 아님",
+          "제네시스 해시가 출발점이다.",
+          "이미 지난 변경을 순서대로 반영한다.",
+          "다음 변경 지점도 보낸다.",
+          "설정이 호환되는지 먼저 살핀다.",
+          "상대의 정직성은 알 수 없다.",
+          "개별 블록은 전체 검증을 거쳐야 한다.",
         ],
         requiredConcepts: ["reth-fork-id-compatibility-filter"],
         sectionId: "hardfork",
@@ -89889,14 +89889,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "같은 시각에 두 규칙 변경이 예약됐을 때 순서와 Fork ID가 결정적인지 확인하는 테스트를 설계하세요.",
+          "같은 시각에 두 규칙이 바뀔 때마다 처리 순서와 포크 식별자가 같은지 어떻게 시험할까?",
         answerChecklist: [
-          "순서가 있는 목록",
-          "같은 시각",
-          "값은 한 번 반영",
-          "999·1000·1001",
-          "고정 Reth 버전",
-          "소비자 결과 일치",
+          "변경 목록이 적용 순서를 유지하는지 본다.",
+          "두 변경을 같은 시각에 둔다.",
+          "포크 식별자를 구할 때 그 시각을 한 번만 반영한다.",
+          "시각 999, 1000, 1001에서 확인한다.",
+          "Reth 판본을 고정한다.",
+          "같은 입력이면 각 경로가 같은 규칙을 골라야 한다.",
         ],
         requiredConcepts: [
           "reth-fork-condition-context",
@@ -89908,15 +89908,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "체인 번호는 같지만 계산한 첫 블록 해시와 기존 데이터베이스의 해시가 다른 시작 과정을 추적하세요.",
+          "체인 번호는 같지만 새로 구한 첫 블록 해시와 데이터베이스에 저장된 값이 다르다. 시작 과정에서 무엇을 확인하고 언제 멈춰야 할까?",
         answerChecklist: [
-          "원본 제네시스",
-          "초기 계정",
-          "상태 루트",
-          "조건부 헤더 필드",
-          "첫 블록 해시",
-          "데이터베이스 식별자",
-          "불일치 시 중단",
+          "제네시스 원본을 확인한다.",
+          "초기 계정 목록을 대조한다.",
+          "상태 루트를 다시 구한다.",
+          "시작 규칙에 따라 달라지는 머리글 필드를 확인한다.",
+          "첫 블록 해시를 계산한다.",
+          "기존 데이터베이스가 기록한 식별값과 대조한다.",
+          "맞지 않으면 시작을 멈춘다.",
         ],
         requiredConcepts: [
           "reth-chain-identity-bundle",
@@ -89928,33 +89928,33 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "현재 main 브랜치의 설명을 v2.8.1 동작으로 오해하지 않게 하는 근거 기록을 작성하세요.",
+          "현재 main 브랜치와 v2.8.1의 동작을 구분하려면 어떤 정보를 남겨야 할까?",
         answerChecklist: [
-          "Reth v2.8.1",
-          "릴리스 커밋",
-          "alloy-hardforks 0.4.11",
-          "정확한 소스 경로",
-          "확인 날짜",
-          "제네시스 해시",
-          "규칙 일정",
+          "Reth v2.8.1을 명시한다.",
+          "릴리스의 깃 커밋을 남긴다.",
+          "alloy-hardforks 0.4.11을 명시한다.",
+          "정확한 소스 경로를 적는다.",
+          "확인한 날짜를 남긴다.",
+          "제네시스 해시를 기록한다.",
+          "규칙을 바꾸는 일정을 남긴다.",
         ],
         requiredConcepts: [
           "reth-chain-identity-bundle",
           "reth-fork-condition-context",
         ],
-        sectionId: "overview",
+        sectionId: "rules",
       },
       {
         level: "advanced",
         question:
-          "잔액 100→101 변화와 시각 999·1000·1001 경계를 한 입력 묶음으로 검증하세요.",
+          "같은 시험 자료에서 잔액 100을 101로 바꾸고 시각 999, 1000, 1001을 넣었다. 어떤 결과를 대조해야 할까?",
         answerChecklist: [
-          "같은 체인 번호 777",
-          "두 상태 루트",
-          "두 첫 블록 해시",
-          "세 경계 판정",
-          "네 소비자 결과",
-          "예상과 다른 결과의 위치",
+          "체인 번호 777을 유지한다.",
+          "두 잔액의 상태 루트를 대조한다.",
+          "두 머리글에서 얻은 첫 블록 해시를 대조한다.",
+          "변경 직전과 그때, 직후의 규칙을 확인한다.",
+          "네 곳에서 같은 선택을 해야 한다.",
+          "예상과 다른 값이 처음 나온 단계를 기록한다.",
         ],
         requiredConcepts: [
           "reth-chainspec-identity-boundary-check",
@@ -89968,49 +89968,49 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Reth v2.8.1 ChainSpec source",
         href: "https://github.com/paradigmxyz/reth/blob/v2.8.1/crates/chainspec/src/spec.rs",
         problem:
-          "체인 정체성·첫 상태·규칙 일정·매개변수가 실제로 어디에 묶이는지 확인",
-        contribution: "ChainSpec 필드와 Fork ID·첫 헤더 생성의 고정 구현",
-        assumptions: "Reth v2.8.1 태그와 해당 빌드 기능",
-        evidenceScope: "Reth v2.8.1 공개 소스에 나타난 구조체 필드와 계산 경로",
+          "체인을 구분하는 값과 초기 상태, 규칙 일정과 매개변수가 어디에 모이는지 살펴본다.",
+        contribution: "체인 명세의 필드와 포크 식별자 및 첫 머리글을 계산하는 구현을 확인한다.",
+        assumptions: "Reth v2.8.1 태그와 사용한 빌드 기능을 고정한다.",
+        evidenceScope: "Reth v2.8.1 공개 소스의 구조체 필드와 계산 과정을 확인할 수 있다.",
         notClaim:
-          "실행 중 모든 소비자가 같은 인스턴스를 사용한다는 사실이나 다른 릴리스의 구조를 보장하지 않음",
+          "실행할 때 모든 경로에서 같은 객체를 쓰는지와 다른 릴리스의 구조는 따로 확인해야 한다.",
         sectionId: "paper-reth-chainspec-docs",
       },
       {
         title: "alloy-hardforks 0.4.11 ForkCondition",
         href: "https://github.com/alloy-rs/hardforks/blob/52877c0ac3ee81a7bcfe28a58d56faedfa4899eb/crates/hardforks/src/forkcondition.rs",
-        problem: "블록·누적 난이도·시각 조건의 실제 경계 판정식 확인",
-        contribution: "Reth v2.8.1이 고정한 의존성의 enum과 active_at_* 구현",
-        assumptions: "alloy-hardforks 0.4.11·commit 52877c0",
+        problem: "블록 번호와 누적 난이도, 시각이 기준에 도달했는지 판단하는 식을 확인한다.",
+        contribution: "Reth v2.8.1에서 쓰는 열거형과 active_at_* 함수의 구현을 제공한다.",
+        assumptions: "alloy-hardforks 0.4.11의 커밋 52877c0을 기준으로 구현을 읽는다.",
         evidenceScope:
-          "고정한 alloy-hardforks 0.4.11 소스의 조건 형식과 판정 함수",
+          "alloy-hardforks 0.4.11의 조건 형식과 판정 함수에 한정한다.",
         notClaim:
-          "모든 Reth 릴리스와 다른 클라이언트가 같은 내부 형식을 쓴다고 주장하지 않음",
+          "다른 Reth 판본과 다른 클라이언트의 내부 자료형은 달라질 수 있다.",
         sectionId: "hardfork",
       },
       {
         title: "EIP-6122 — Fork identifier update",
         href: "https://eips.ethereum.org/EIPS/eip-6122",
-        problem: "시각 기반 변경을 포함한 피어 규칙 일정 호환성 판정",
-        contribution: "블록 경계 뒤 시각 경계를 반영하는 fork hash·next 규칙",
-        assumptions: "표준이 정의한 제네시스 해시·변경 일정·현재 헤드",
+        problem: "시각 기준 변경까지 포함해 이웃 노드의 규칙 일정이 호환되는지 판단한다.",
+        contribution: "블록 번호 다음에 시각을 반영해 체크섬과 다음 변경값을 정하는 규칙을 설명한다.",
+        assumptions: "표준에 나온 제네시스 해시와 변경 일정, 현재 블록의 조건을 사용한다.",
         evidenceScope:
-          "EIP-6122가 정의하는 Fork ID 계산과 피어 설정 호환성 검사 범위",
-        notClaim: "피어의 정직성·블록 유효성·네트워크 가용성을 증명하지 않음",
+          "EIP-6122의 포크 식별자 계산과 설정 호환성 검사에 한정한다.",
+        notClaim: "이웃의 정직성과 개별 블록의 유효성, 네트워크의 가용성을 입증하지 않는다.",
         sectionId: "paper-eip-6122-forkid",
       },
       {
         title: "Reth v2.8.1 genesis construction",
         href: "https://github.com/paradigmxyz/reth/blob/v2.8.1/crates/chainspec/src/spec.rs#L45-L108",
         problem:
-          "초기 계정과 시작 시점의 규칙이 첫 헤더 필드로 이어지는 경로 확인",
+          "초기 계정과 시작 시점에 적용할 규칙에 따라 첫 머리글의 필드가 어떻게 정해지는지 확인한다.",
         contribution:
-          "상태 루트와 London부터 Amsterdam까지의 조건부 헤더 필드 구성",
-        assumptions: "Reth v2.8.1의 Genesis·ChainHardforks 입력",
+          "상태 루트를 넣고 London부터 Amsterdam까지 활성화 여부에 따라 필드를 채운다.",
+        assumptions: "Reth v2.8.1의 Genesis와 ChainHardforks를 입력으로 쓴다.",
         evidenceScope:
-          "Reth v2.8.1의 초기 계정과 규칙 조건에서 첫 헤더를 만드는 함수",
+          "Reth v2.8.1에서 초기 계정과 규칙 조건을 읽어 첫 머리글을 만드는 함수에 한정한다.",
         notClaim:
-          "사용자 정의 체인의 경제적 안전성이나 다른 클라이언트와의 상호운용성을 자동으로 증명하지 않음",
+          "직접 구성한 체인의 경제적 안전성과 다른 클라이언트와의 호환 여부는 따로 확인해야 한다.",
         sectionId: "paper-reth-chainspec-source",
       },
     ],
@@ -100957,22 +100957,22 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/bplus-tree": {
     entryLevel: true,
     entryNote:
-      "정렬된 숫자 key가 4 KiB page에 놓이는 작은 예에서 시작해 fanout·검색·split/merge·page I/O를 설명하므로 tree나 database 선행 지식을 가정하지 않습니다.",
+      "4KiB 페이지에 숫자 키를 순서대로 담는다. 트리나 데이터베이스를 처음 접해도 이 예로 분기 수와 조회, 페이지 분할과 병합, 페이지를 읽고 쓰는 비용을 따라갈 수 있다.",
     coreIdea:
-      "B+ tree는 큰 fanout의 internal separator pages와 linked leaf pages로 ordered index를 구성해 point lookup은 짧은 root-to-leaf path로, range scan은 첫 leaf 이후 순차 page walk로 처리하지만 성능과 안전성은 page layout·comparator·occupancy·crash protocol에 함께 달려 있습니다.",
+      "B+ 트리는 경곗값을 적은 내부 페이지와 서로 이어진 잎으로 정렬된 색인을 만든다. 키 하나는 뿌리에서 잎까지 내려가며 찾고 범위는 첫 잎부터 이웃으로 옮겨 가며 읽는다. 성능과 안전성은 페이지 형식과 비교 규칙, 채우는 비율과 장애 복구 방식에 달려 있다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "bplus-page-fanout-height-bound",
-        role: "Page byte budget에서 fanout과 root-to-leaf page 수를 계산합니다.",
+        role: "한 페이지의 바이트 수로 분기 수와 뿌리에서 잎까지 거치는 페이지 수를 계산한다.",
       },
       {
         id: "bplus-separator-leaf-chain-search",
-        role: "Internal separator·leaf record·sibling chain의 조회 역할을 구분합니다.",
+        role: "내부 경곗값과 잎의 항목, 이웃 연결이 조회에서 하는 일을 구분한다.",
       },
       {
         id: "bplus-split-merge-occupancy-invariant",
-        role: "Insert/delete가 sortedness·occupancy·equal leaf depth를 보존하는 이유를 설명합니다.",
+        role: "삽입과 삭제 뒤에도 키 순서와 점유 조건, 모든 잎의 깊이가 같다는 조건을 지키는 이유를 설명한다.",
       },
     ],
     conceptExplanations: [
@@ -100980,63 +100980,63 @@ export const ARTICLE_LEARNING: Readonly<
         id: "bplus-page-fanout-height-bound",
         sectionId: "page-layout",
         intuition:
-          "한 page에 child를 많이 담을수록 tree height와 random page read가 급격히 줄어듭니다.",
+          "한 장에서 많은 자식을 가리킬수록 필요한 층과 흩어진 페이지를 찾아 읽는 횟수를 줄일 수 있다.",
         workedExample:
-          "4,096-byte page, 96-byte header, routing entry 24 bytes이면 floor(4,000/24)=166 entries입니다. Leaf capacity 200, fanout 160으로 100만 rows는 5,000 leaves→32 parents→1 root라 point path는 3 pages입니다.",
+          "4,096바이트에서 관리용 96바이트를 빼고 한 갈래에 24바이트를 쓰면 최대 166개다. 잎마다 200개, 분기 수 160으로 잡으면 100만 항목에 잎 5,000장과 부모 32장, 뿌리 1장이 필요하다. 한 키를 찾을 때는 3장을 거친다.",
         boundary:
-          "Variable-length keys, slot directory, prefix compression, fill factor와 root caching을 고정하지 않으면 fanout 숫자는 달라집니다.",
+          "키의 길이와 항목 위치 표, 접두부 압축과 채움 비율에 따라 실제 분기 수가 달라진다. 뿌리를 캐시에 두는지도 실제 읽기 비용을 비교할 때 맞춘다.",
         proofIdea:
-          "최소 fanout m이면 depth h에서 적어도 m^h leaves를 가리키므로 h는 log_m N에 비례합니다.",
+          "뿌리도 최소 m개로 갈라진다고 가정하면 깊이 h에 잎이 적어도 m의 h제곱만큼 있다. 뿌리는 자식이 더 적을 수 있어 별도로 센다. 높이의 상한은 항목 수 N의 로그에 비례한다.",
         counterexample:
-          "Key bytes만 세고 page header·child pointer·fragmentation을 빼면 존재하지 않는 fanout을 계산합니다.",
+          "키 크기만 세고 페이지 머리 정보와 자식 위치, 쓰지 못하는 조각을 빼먹으면 실제보다 많은 갈래가 들어간다고 계산한다.",
       },
       {
         id: "bplus-separator-leaf-chain-search",
         sectionId: "search-range",
         intuition:
-          "Internal page는 길을 고르고 leaf가 실제 ordered entries를 보관합니다.",
+          "내부 페이지에서 내려갈 길을 고른다. 실제 항목은 잎에 순서대로 놓인다.",
         workedExample:
-          "Separators [20,40]에서 key 35는 가운데 child로 내려가고, range [35,62]는 첫 leaf에서 35를 찾은 뒤 right sibling leaves를 62까지 걷습니다.",
+          "경곗값 [20,40]에서 35는 가운데 자식으로 간다. [35,62] 범위를 읽을 때는 첫 잎에서 35를 찾고 오른쪽 이웃으로 옮겨 가며 62까지 읽는다.",
         boundary:
-          "Comparator·duplicate policy·inclusive/exclusive endpoint가 index schema에 고정돼야 합니다.",
+          "색인의 비교 규칙과 중복 처리, 범위 양 끝의 포함 여부를 미리 정해 둔다.",
         counterexample:
-          "Range마다 root로 되돌아가면 leaf chain의 sequential scan 이점을 잃습니다.",
+          "항목을 찾을 때마다 뿌리에서 다시 내려오면 잎을 따라 순서대로 읽는 이점을 잃는다.",
       },
       {
         id: "bplus-split-merge-occupancy-invariant",
         sectionId: "updates",
         intuition:
-          "한 page의 overflow나 underflow를 sibling·parent 변화로 고쳐 모든 leaf의 깊이를 같게 유지합니다.",
+          "한 페이지에 너무 많거나 적게 남은 항목을 이웃과 조정한다. 부모의 경계와 연결도 고쳐 모든 잎의 깊이를 같게 유지한다.",
         workedExample:
-          "Leaf capacity 4의 [10,20,30,40]에 25를 넣어 [10,20]·[25,30,40]으로 나누고 parent에 25를 separator로 올립니다.",
+          "용량 4인 잎 [10,20,30,40]에 25를 넣어 [10,20]과 [25,30,40]으로 나눈다. 부모에는 오른쪽 첫 키인 25를 경계로 적는다.",
         boundary:
-          "Minimum occupancy와 separator convention은 구현 profile에 속하며 root는 예외입니다. PostgreSQL nbtree처럼 실제 제품은 generic redistribution·merge와 다른 page 삭제 정책을 쓸 수 있습니다.",
+          "최소 점유 조건과 경곗값을 정하는 방법은 구현마다 다르다. 뿌리에는 예외가 있다. PostgreSQL의 nbtree 구현은 교과서의 재분배와 병합 모형과 다른 삭제 규칙을 쓴다.",
         proofIdea:
-          "Split은 sorted sequence를 둘로 partition하고 parent edge 하나를 늘리므로 leaf depth를 바꾸지 않으며 root split일 때만 모든 path가 함께 한 단계 늘어납니다.",
+          "정렬된 값을 둘로 나누고 부모의 연결을 하나 늘리면 잎의 깊이는 그대로다. 뿌리가 나뉠 때만 모든 경로가 함께 한 단계 늘어난다.",
         counterexample:
-          "Leaf를 나눴지만 parent separator를 publish하지 않으면 새 page의 keys에 도달할 수 없습니다.",
+          "부모를 따라 내려가는 모형에서는 잎을 나눈 뒤 부모에 경계와 연결을 추가하지 않으면 새 잎의 키에 도달하지 못한다.",
       },
     ],
     conceptStages: [
       {
-        label: "00 bytes",
-        relation: "Bit·byte와 page capacity를 연결합니다.",
+        label: "00 바이트",
+        relation: "비트와 바이트에서 출발해 한 쪽에 담을 수 있는 양을 구한다.",
         concepts: ["bit-byte"],
       },
       {
-        label: "01 page",
-        relation: "Fanout·height를 계산합니다.",
+        label: "01 페이지",
+        relation: "분기 수와 높이를 계산한다.",
         concepts: ["bplus-page-fanout-height-bound"],
       },
       {
-        label: "02 lookup",
-        relation: "Separator와 leaf chain을 따라갑니다.",
+        label: "02 조회",
+        relation: "경곗값과 잎의 이웃 연결을 따라간다.",
         concepts: ["bplus-separator-leaf-chain-search"],
       },
       {
-        label: "03 update",
+        label: "03 갱신",
         relation:
-          "Split·redistribution·merge invariant와 제품별 차이를 구분합니다.",
+          "분할과 재분배, 병합에서 지켜야 할 조건을 보고 제품별 차이를 확인한다.",
         concepts: ["bplus-split-merge-occupancy-invariant"],
       },
     ],
@@ -101044,12 +101044,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "4,096-byte page에서 header 96 bytes와 routing entry 24 bytes를 쓸 때 최대 entry 수를 계산하세요.",
+          "4,096바이트 페이지에서 관리용으로 96바이트, 한 갈래에 24바이트를 쓰면 최대 몇 갈래를 둘 수 있을까?",
         answerChecklist: [
-          "4096-96=4000",
-          "floor 4000/24",
-          "166",
-          "layout estimate",
+          "4,096에서 96을 빼면 4,000이다.",
+          "4,000을 24로 나누고 소수점 아래를 버린다.",
+          "최대 166개다.",
+          "페이지 형식에 따른 추정치다.",
         ],
         requiredConcepts: ["bplus-page-fanout-height-bound"],
         sectionId: "page-layout",
@@ -101057,24 +101057,24 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Leaf capacity 200·fanout 160으로 100만 rows를 색인할 때 leaf·parent·root pages와 point path page 수를 계산하세요.",
+          "잎마다 200개씩 담고 분기 수를 160으로 잡았다. 100만 항목에 잎과 부모, 뿌리는 각각 몇 장이 필요할까? 그중 한 키를 찾을 때는 몇 장을 거칠까?",
         answerChecklist: [
-          "5000 leaves",
-          "ceil 5000/160=32",
-          "one root",
-          "3 page reads",
+          "잎 5,000장이 필요하다.",
+          "5,000을 160으로 나누고 올리면 부모 32장이다.",
+          "뿌리는 한 장이다.",
+          "한 키를 찾을 때 3장을 읽는다.",
         ],
         requiredConcepts: ["bplus-page-fanout-height-bound"],
         sectionId: "page-layout",
       },
       {
         level: "basic",
-        question: "Internal separator와 leaf entry의 역할을 구분하세요.",
+        question: "내부의 경곗값과 잎에 들어 있는 항목은 각각 어떤 일을 할까?",
         answerChecklist: [
-          "child routing",
-          "record/pointer at leaf",
-          "sorted",
-          "all leaves same depth",
+          "경곗값으로 자식을 고른다.",
+          "잎에 실제 기록이나 그 위치가 있다.",
+          "항목은 정렬되어 있다.",
+          "모든 잎의 깊이는 같다.",
         ],
         requiredConcepts: ["bplus-separator-leaf-chain-search"],
         sectionId: "search-range",
@@ -101082,12 +101082,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Separators [20,40]에서 key 35의 point lookup 경로를 설명하세요.",
+          "경곗값이 [20,40]일 때 35를 찾으려면 어떤 길을 따라갈까?",
         answerChecklist: [
-          "compare 20/40",
-          "middle child",
-          "leaf search",
-          "not record in separator alone",
+          "35를 20과 40에 비교한다.",
+          "가운데 자식을 고른다.",
+          "잎에서 35를 찾는다.",
+          "경곗값만으로 실제 기록이 있다고 볼 수 없다.",
         ],
         requiredConcepts: ["bplus-separator-leaf-chain-search"],
         sectionId: "search-range",
@@ -101095,12 +101095,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Range [35,62]가 첫 leaf 이후 root를 다시 찾지 않는 이유를 쓰세요.",
+          "[35,62] 범위를 읽을 때 첫 잎을 찾은 뒤에는 왜 뿌리로 돌아가지 않아도 될까?",
         answerChecklist: [
-          "first lower bound",
-          "right sibling",
-          "ordered leaves",
-          "stop after 62",
+          "35 이상인 첫 위치를 찾는다.",
+          "오른쪽 이웃으로 이동한다.",
+          "잎이 순서대로 연결돼 있다.",
+          "62까지 읽고 더 큰 키에서 멈춘다.",
         ],
         requiredConcepts: ["bplus-separator-leaf-chain-search"],
         sectionId: "search-range",
@@ -101108,12 +101108,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Capacity 4 leaf에 25를 넣는 split 예와 parent update를 쓰세요.",
+          "네 칸짜리 잎에 25를 넣는 예에서 잎을 어떻게 나누고 부모에는 무엇을 적을까?",
         answerChecklist: [
-          "five sorted entries",
-          "two leaves",
-          "separator 25",
-          "parent child link",
+          "정렬하면 다섯 항목이다.",
+          "잎 둘로 나눈다.",
+          "경곗값은 25다.",
+          "부모에 새 잎을 가리키는 연결을 더한다.",
         ],
         requiredConcepts: ["bplus-split-merge-occupancy-invariant"],
         sectionId: "updates",
@@ -101121,13 +101121,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "최소 fanout m에서 height가 O(log_m N)인 증명 아이디어와 root 예외를 설명하세요.",
+          "최소 분기 수가 m이면 높이의 상한이 O(logₘ N)이 되는 이유는 무엇일까? 뿌리의 예외는 어떻게 처리할까?",
         answerChecklist: [
-          "m children",
-          "m powers",
-          "leaf capacity",
-          "log bound",
-          "root lower occupancy",
+          "내부 페이지마다 적어도 m개로 갈라진다.",
+          "층이 늘 때마다 m의 거듭제곱으로 늘어난다.",
+          "잎의 최소 점유량을 고려한다.",
+          "항목 수의 로그로 높이의 상한을 구한다.",
+          "뿌리는 자식이 더 적을 수 있다.",
         ],
         requiredConcepts: ["bplus-page-fanout-height-bound"],
         sectionId: "page-layout",
@@ -101135,13 +101135,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Range [35,62]의 비용을 tree height와 leaf page 수로 나누고, 매 key마다 root로 돌아가는 반례를 설명하세요.",
+          "[35,62]를 읽는 비용은 트리 높이와 방문하는 잎 수에 따라 어떻게 달라질까? 키마다 뿌리로 돌아가면 어떨까?",
         answerChecklist: [
-          "one root-to-leaf path",
-          "right sibling walk",
-          "result leaf pages",
-          "no repeated root lookup",
-          "ordered leaves",
+          "첫 잎까지 한 번 내려간다.",
+          "오른쪽 이웃으로 이동한다.",
+          "그 뒤에 방문한 잎 수를 더한다.",
+          "키마다 뿌리를 다시 찾으면 경로 비용이 반복된다.",
+          "잎이 정렬 순서로 이어져 있다.",
         ],
         requiredConcepts: ["bplus-separator-leaf-chain-search"],
         sectionId: "search-range",
@@ -101149,13 +101149,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Delete underflow의 redistribution·merge·root shrink가 보존해야 할 invariants를 쓰세요.",
+          "삭제 뒤 최소 개수를 채우려고 항목을 재분배하거나 페이지를 합치고 뿌리를 없앨 때 어떤 조건을 지켜야 할까?",
         answerChecklist: [
-          "minimum occupancy",
-          "sortedness",
-          "separator repair",
-          "same leaf depth",
-          "root exception",
+          "최소 점유 조건을 지킨다.",
+          "키 순서를 유지한다.",
+          "부모의 경곗값을 고친다.",
+          "잎의 깊이를 같게 한다.",
+          "뿌리에는 예외를 둔다.",
         ],
         requiredConcepts: ["bplus-split-merge-occupancy-invariant"],
         sectionId: "updates",
@@ -101163,13 +101163,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Leaf split 뒤 parent downlink가 공개되지 않은 반례에서 왜 새 key가 도달 불가능한지 설명하세요.",
+          "잎을 나눈 뒤 부모에서 새 잎을 가리키는 연결을 빠뜨렸다. 부모 연결만 따라갈 때 왜 새 키를 찾지 못할까?",
         answerChecklist: [
-          "new page exists",
-          "root descent",
-          "missing parent edge",
-          "unreachable key",
-          "graph invariant",
+          "새 페이지는 존재한다.",
+          "뿌리에서 자식으로 내려간다.",
+          "부모 연결이 빠졌다.",
+          "새 키에 도달하지 못한다.",
+          "모든 잎에 도달할 수 있어야 한다.",
         ],
         requiredConcepts: ["bplus-split-merge-occupancy-invariant"],
         sectionId: "failure",
@@ -101181,47 +101181,47 @@ export const ARTICLE_LEARNING: Readonly<
           "Bayer & McCreight · Organization and Maintenance of Large Ordered Indices",
         href: "https://doi.org/10.1007/BF00288683",
         problem:
-          "Large ordered index를 fixed-size pages와 balanced search tree로 유지",
+          "큰 정렬 색인을 고정 크기 페이지와 균형 탐색 트리로 어떻게 관리할까?",
         contribution:
-          "Page-oriented multiway balanced tree의 search·insert·delete와 occupancy 분석을 제시",
-        assumptions: "Paper의 page model·ordered keys·update algorithms",
+          "페이지마다 여러 갈래를 갖는 균형 트리의 탐색과 삽입, 삭제와 점유 조건을 분석한다.",
+        assumptions: "논문의 페이지 모형과 정렬된 키, 갱신 알고리즘을 전제로 한다.",
         evidenceScope:
-          "B-tree 계열 fanout·height·page maintenance의 primary foundation",
-        notClaim: "모든 현대 B+ leaf-link·MVCC·WAL 구현 세부를 규정하지 않음",
+          "B 트리 계열의 분기 수와 높이, 페이지 관리 방식을 확인할 원 자료다.",
+        notClaim: "현대의 잎 연결과 여러 버전의 동시성 제어, 복구 기록의 구현은 별도로 확인해야 한다.",
         sectionId: "paper-bayer-mccreight",
       },
       {
         title: "Comer · The Ubiquitous B-Tree",
         href: "https://doi.org/10.1145/356770.356776",
-        problem: "B-tree 계열의 변형과 사용 맥락을 정리",
+        problem: "B 트리 계열의 여러 변형을 구분하고 언제 쓰는지 정리한다.",
         contribution:
-          "B+ tree를 포함한 page-oriented search-tree 변형의 구조를 비교",
-        assumptions: "1979년 당시의 알고리즘·저장장치 맥락",
-        evidenceScope: "B+ tree 구조를 구분하는 고전적 개관",
-        notClaim: "현재 제품의 page format·동시성·내구성을 고정하지 않음",
+          "B+ 트리를 비롯해 페이지를 쓰는 여러 탐색 트리의 구조를 비교한다.",
+        assumptions: "1979년 당시의 알고리즘과 저장 장치를 기준으로 한다.",
+        evidenceScope: "B+ 트리의 구조를 구분할 수 있는 고전적인 개관 논문이다.",
+        notClaim: "현재 제품의 페이지 형식과 동시성 제어, 내구성은 구현마다 확인해야 한다.",
         sectionId: "paper-comer-btree",
       },
       {
         title: "PostgreSQL 18 · B-Tree Indexes",
         href: "https://www.postgresql.org/docs/18/btree.html",
-        problem: "Production B-tree의 multi-level page와 split 동작을 설명",
+        problem: "실제 데이터베이스에서 여러 층을 이루는 페이지를 어떻게 나눌까?",
         contribution:
-          "Leaf tuple·internal downlink·page 연결·root growth의 공식 설명 제공",
+          "잎의 항목과 내부의 자식 연결, 같은 층의 연결과 뿌리의 성장을 설명한다.",
         assumptions:
-          "PostgreSQL 18 공식 문서가 설명하는 B-tree page 구조와 index access method 범위",
-        evidenceScope: "PostgreSQL B-tree의 공개 구조와 동작",
-        notClaim: "모든 B+ tree 구현의 유일한 형식이 아님",
+          "PostgreSQL 18 문서에서 다룬 B 트리 구조와 색인 접근 방식을 전제로 한다.",
+        evidenceScope: "PostgreSQL이 공개한 B 트리의 구조와 동작을 확인할 수 있다.",
+        notClaim: "다른 B+ 트리 구현에서는 페이지 형식이 다를 수 있다.",
         sectionId: "paper-postgres-btree",
       },
       {
         title: "PostgreSQL 18.6 nbtree README @ 724edf9",
         href: "https://github.com/postgres/postgres/blob/724edf9bde9d356724ad384a2e196edc3c9f80f7/src/backend/access/nbtree/README",
-        problem: "동시 page split과 page deletion의 실제 구현 경계를 고정",
+        problem: "조회 도중 페이지가 갈라지거나 사라질 때 실제 구현에서 어떻게 처리할까?",
         contribution:
-          "Stable minor release의 high key·right link·삭제 정책을 설명",
-        assumptions: "PostgreSQL 18.6 commit 724edf9 범위",
-        evidenceScope: "선택 release의 nbtree 구현 설명",
-        notClaim: "다른 engine의 layout·성능·내구성을 대신하지 않음",
+          "이 판본에서 상한 키와 오른쪽 연결, 페이지 삭제 정책을 설명한다.",
+        assumptions: "PostgreSQL 18.6의 소스 커밋 724edf9를 기준으로 한다.",
+        evidenceScope: "선택한 배포판의 nbtree 구현을 설명한 자료다.",
+        notClaim: "다른 엔진의 저장 형식과 성능, 내구성은 별도로 확인한다.",
         sectionId: "paper-postgres-nbtree",
       },
     ],
@@ -101229,27 +101229,27 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/bplus-index-validation": {
     entryLevel: false,
     entryNote:
-      "B+ tree 개념 글의 page 예산, point·range 탐색과 split·삭제 불변식을 정확한 anchor에서 가져와 구현 변경의 검증과 복구 판단으로 이어갑니다.",
+      "앞 글에서 본 한 페이지의 용량과 단건 및 범위 조회, 분할과 삭제의 조건을 바탕으로 구현을 바꾼 뒤 무엇을 확인해야 하는지 살펴본다.",
     coreIdea:
-      "B+ tree 구현 변경은 정상 조회 한 번이나 처리량 숫자로 승인하지 않습니다. Page 형식과 comparator를 고정한 같은 operation trace를 candidate와 독립 oracle에 재생하고, 경계 변화와 중간 종료 뒤 재시작 결과를 대조한 다음에만 page 비용과 tail latency를 비교합니다.",
+      "페이지 형식과 비교 규칙을 정한 뒤 같은 작업을 시험할 색인과 독립 대조표에 적용한다. 용량을 넘기거나 중간에 종료한 뒤 다시 열어 본다. 구조와 조회 결과가 맞을 때만 읽고 쓴 페이지 수와 느린 요청의 시간을 비교한다.",
     assumedKnowledge: [
       {
         id: "bplus-page-fanout-height-bound",
-        role: "Page 형식과 fanout·높이 계산의 기준을 고정합니다.",
+        role: "페이지 형식을 정하고 분기 수와 높이를 계산할 때 쓰는 조건을 맞춘다.",
       },
       {
         id: "bplus-separator-leaf-chain-search",
-        role: "Point·range 결과와 comparator 경계를 대조합니다.",
+        role: "비교 규칙의 경계에서 단건과 범위 조회 결과를 대조한다.",
       },
       {
         id: "bplus-split-merge-occupancy-invariant",
-        role: "Split·삭제 뒤 page graph의 정렬·연결·깊이를 검사합니다.",
+        role: "분할과 삭제가 끝난 뒤 정렬 순서와 페이지 연결, 잎의 깊이를 확인한다.",
       },
     ],
     introducedHere: [
       {
         id: "bplus-page-index-release-gate",
-        role: "경계 입력과 crash/reopen을 먼저 통과한 뒤 page 비용·latency·rollback을 비교하는 적용 판단을 소유합니다.",
+        role: "경곗값과 중간 종료 뒤 다시 열기를 시험한다. 통과하면 페이지 비용과 지연, 이전 상태로 돌아갈 방법을 비교해 채택 여부를 정한다.",
       },
     ],
     conceptExplanations: [
@@ -101257,24 +101257,24 @@ export const ARTICLE_LEARNING: Readonly<
         id: "bplus-page-index-release-gate",
         sectionId: "experiment",
         intuition:
-          "빠른 정상 조회보다 경계 변화와 재시작 뒤 같은 page graph와 조회 결과를 복원하는지가 먼저입니다.",
+          "성능을 재기 전에 경계가 달라지거나 중간에 종료되더라도 페이지 연결과 원래 조회 결과가 복원되는지 확인한다.",
         workedExample:
-          "Empty/root-only, capacity−1·capacity·capacity+1, root growth와 구현이 지원하는 delete path를 같은 trace로 candidate와 ordered-map oracle에 적용한 뒤 parent publish 전후를 끊어 reopen합니다.",
+          "빈 경우와 뿌리만 있는 경우, 용량보다 하나 적거나 같거나 하나 많은 경우를 나눠 본다. 뿌리를 나누고 지원하는 방식으로 삭제한다. 같은 순서로 정렬 맵을 갱신하고 부모 연결 전후에 시험 대상을 종료해 다시 연다.",
         boundary:
-          "Source SHA, page format, comparator·collation, duplicate policy, sync·filesystem·hardware와 operation trace를 한 manifest에 고정합니다.",
+          "소스 커밋과 페이지 형식, 비교와 문자열 정렬 규칙, 중복 처리 방식, 동기화와 파일 시스템, 장비와 작업 기록을 한 실행 기록표에 남긴다.",
         counterexample:
-          "새 leaf를 썼지만 parent downlink 공개 전에 성공 처리하고 복구도 못 하면 page는 존재해도 key에 도달할 수 없습니다.",
+          "부모 연결을 반영하기 전에 성공을 알리고 그 연결을 복구하지 못했다. 다른 길이 없다면 새 잎을 저장했어도 그 안의 키를 찾을 수 없다.",
       },
     ],
     conceptStages: [
       {
         label: "01 고정",
-        relation: "구현·page 형식·순서 규칙·장비와 trace를 고정합니다.",
+        relation: "구현과 페이지 형식, 순서 규칙, 장비와 작업 기록을 정한다.",
         concepts: ["bplus-page-index-release-gate"],
       },
       {
         label: "02 재생",
-        relation: "Candidate와 독립 oracle에 같은 연산을 넣습니다.",
+        relation: "시험할 색인과 독립 대조표에 같은 작업을 넣는다.",
         concepts: [
           "bplus-separator-leaf-chain-search",
           "bplus-page-index-release-gate",
@@ -101283,7 +101283,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "03 경계",
         relation:
-          "Split·root growth와 제품이 지원하는 delete 경계를 통과합니다.",
+          "페이지와 뿌리를 나눠 보고 제품이 지원하는 삭제 방식을 확인한다.",
         concepts: [
           "bplus-split-merge-occupancy-invariant",
           "bplus-page-index-release-gate",
@@ -101291,27 +101291,27 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "04 복구",
-        relation: "중간 종료 뒤 graph와 결과를 대조합니다.",
+        relation: "시험 도중 종료한 뒤 다시 열어 연결과 답을 대조한다.",
         concepts: ["bplus-page-index-release-gate"],
       },
       {
         label: "05 결정",
-        relation: "정확성 통과 뒤 비용·되돌리기와 ADR을 남깁니다.",
+        relation: "정확성을 확인한 뒤 비용과 되돌릴 방법을 설계 결정 기록에 남긴다.",
         concepts: ["bplus-page-index-release-gate"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "한 B+ tree 비교 run manifest에 반드시 고정할 항목을 쓰세요.",
+        question: "B+ 트리를 비교하려면 한 번의 실행 기록표에 무엇을 고정해야 할까?",
         answerChecklist: [
-          "source SHA",
-          "page format",
-          "comparator/collation",
-          "duplicate policy",
-          "sync/filesystem",
-          "hardware",
-          "trace/seed",
+          "소스 커밋을 고정한다.",
+          "페이지 형식을 맞춘다.",
+          "키 비교와 문자열 정렬 규칙을 맞춘다.",
+          "중복 키 처리 방법을 정한다.",
+          "동기화 정책과 파일 시스템을 확인한다.",
+          "장비를 맞춘다.",
+          "작업 기록과 시드를 정한다.",
         ],
         requiredConcepts: ["bplus-page-index-release-gate"],
         sectionId: "environment",
@@ -101319,13 +101319,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Candidate, oracle, harness, collector가 각각 소유하는 상태를 구분하세요.",
+          "시험 대상과 독립 대조표, 시험 프로그램과 수집기는 각각 무엇을 기록할까?",
         answerChecklist: [
-          "candidate page graph",
-          "oracle expected order",
-          "harness trace/receipt",
-          "collector read-only metrics",
-          "single writer",
+          "시험 대상이 페이지를 연결한다.",
+          "독립 대조표가 기대 순서를 정한다.",
+          "시험 프로그램이 작업과 결과를 기록한다.",
+          "수집기는 읽기만 한다.",
+          "상태 하나를 쓰는 곳은 하나로 정한다.",
         ],
         requiredConcepts: ["bplus-page-index-release-gate"],
         sectionId: "environment",
@@ -101333,21 +101333,21 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Capacity−1·capacity·capacity+1 입력이 각각 확인하는 경계를 설명하세요.",
-        answerChecklist: ["no split", "full page", "overflow", "split path"],
+          "용량보다 하나 적을 때와 같을 때, 하나 많을 때는 각각 무엇을 확인할까?",
+        answerChecklist: ["하나 적을 때는 나누지 않는다.", "용량과 같으면 가득 찬다.", "하나 많으면 넘친다.", "분할이 일어날 때의 연결을 확인한다."],
         requiredConcepts: ["bplus-page-index-release-gate"],
         sectionId: "experiment",
       },
       {
         level: "basic",
         question:
-          "Point 결과와 range 결과를 oracle에 따로 대조해야 하는 이유를 쓰세요.",
+          "독립 대조표에서 단건과 범위 조회의 답을 따로 비교하는 이유는 무엇일까?",
         answerChecklist: [
-          "exact key",
-          "leaf sibling",
-          "endpoint",
-          "duplicate order",
-          "different failure",
+          "정확히 같은 키를 찾는지 본다.",
+          "잎 사이를 이동할 수 있는지 본다.",
+          "양 끝을 포함하는지 확인한다.",
+          "중복 키의 순서를 확인한다.",
+          "단건 조회와 범위 조회에서 드러나는 문제가 다르다.",
         ],
         requiredConcepts: [
           "bplus-separator-leaf-chain-search",
@@ -101358,13 +101358,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Parent downlink 공개 전후 kill point의 기대 복구 결과를 구분하세요.",
+          "부모 연결이 반영되기 전과 후에 시험 프로그램을 각각 종료했다. 다시 열면 어떤 결과가 나와야 할까?",
         answerChecklist: [
-          "old graph complete",
-          "new graph complete only after commit",
-          "no unreachable page",
-          "reopen",
-          "transaction contract",
+          "변경 전의 완전한 구조를 복원할 수 있어야 한다.",
+          "새 구조는 변경이 확정된 뒤 온전히 보여야 한다.",
+          "필요한 페이지에 도달할 수 있어야 한다.",
+          "다시 열어 확인한다.",
+          "확정 시점은 트랜잭션 규칙을 따른다.",
         ],
         requiredConcepts: [
           "bplus-split-merge-occupancy-invariant",
@@ -101374,13 +101374,13 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "오류 발견 뒤 이전 index 세대로 우회하는 다섯 단계를 쓰세요.",
+        question: "문제를 발견한 뒤 이전 색인으로 돌아가려면 어떤 다섯 단계를 거칠까?",
         answerChecklist: [
-          "detect",
-          "stop candidate writes",
-          "preserve artifact",
-          "route to prior index/source",
-          "rebuild and verify",
+          "오류를 발견한다.",
+          "후보의 쓰기를 멈춘다.",
+          "파일과 작업 기록을 보존한다.",
+          "이전 색인이나 원본 표를 사용한다.",
+          "다시 만들고 검증한다.",
         ],
         requiredConcepts: ["bplus-page-index-release-gate"],
         sectionId: "recovery",
@@ -101388,13 +101388,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Build와 lookup의 comparator가 달라지는 반례와 검출 trace를 설계하세요.",
+          "색인을 만들 때와 찾을 때 비교 규칙이 다르면 어떤 값으로 차이를 확인할 수 있을까?",
         answerChecklist: [
-          "ordering mismatch",
-          "unreachable key",
-          "range order",
-          "pinned comparator",
-          "differential oracle",
+          "숫자 순서와 글자 순서를 달리 해 본다.",
+          "있는 키를 찾지 못할 수 있다.",
+          "범위 조회의 순서도 확인한다.",
+          "비교 규칙을 고정한다.",
+          "독립 대조표와 차이를 확인한다.",
         ],
         requiredConcepts: [
           "bplus-separator-leaf-chain-search",
@@ -101405,13 +101405,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "PostgreSQL amcheck 결과를 완전한 무결성 증명으로 쓰면 안 되는 이유를 설명하세요.",
+          "PostgreSQL의 amcheck에서 이상이 없다고 나오면 왜 무결성을 완전히 입증했다고 볼 수 없을까?",
         answerChecklist: [
-          "detects certain invariants",
-          "presence not absence",
-          "tool scope",
-          "oracle/crash fixture",
-          "lock/overhead",
+          "정해진 구조 조건을 확인한다.",
+          "이상이 없다고 손상이 전혀 없다고 볼 수는 없다.",
+          "검사하는 범위를 따져 본다.",
+          "독립 대조와 중간 종료 시험을 추가한다.",
+          "잠금과 검사 비용도 고려한다.",
         ],
         requiredConcepts: ["bplus-page-index-release-gate"],
         sectionId: "experiment",
@@ -101419,28 +101419,28 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Correctness 통과 뒤 비교할 page·latency 지표와 고정 조건을 설계하세요.",
+          "정확성을 확인한 뒤 페이지 비용과 응답 시간을 비교하려면 어떤 조건을 고정하고 무엇을 재야 할까?",
         answerChecklist: [
-          "height/live pages",
-          "point/range reads",
-          "split/page-deletion writes",
-          "WAL/sync bytes",
-          "p50/p99",
-          "cache/hardware fixed",
+          "높이와 사용 중인 페이지 수를 잰다.",
+          "단건과 범위 조회에 읽은 양을 구분한다.",
+          "분할과 페이지 삭제에 든 쓰기를 센다.",
+          "WAL과 동기화에 든 바이트를 잰다.",
+          "p50과 p99를 비교한다.",
+          "캐시 상태와 장비를 고정한다.",
         ],
         requiredConcepts: ["bplus-page-index-release-gate"],
         sectionId: "metrics",
       },
       {
         level: "advanced",
-        question: "B+ tree 구현의 ADR과 결론을 다시 검토할 조건을 작성하세요.",
+        question: "색인의 구현 방식을 결정할 때 무엇을 기록할까? 어떤 조건이 바뀌면 재검토해야 할까?",
         answerChecklist: [
-          "proposed until measured",
-          "correctness/recovery gate",
-          "safe rollback",
-          "SLO/capacity",
-          "format/comparator/release change",
-          "new failure evidence",
+          "측정하기 전에는 제안 단계다.",
+          "정확성과 복구 시험을 통과해야 한다.",
+          "안전하게 되돌릴 수 있어야 한다.",
+          "서비스 목표와 용량 조건을 만족해야 한다.",
+          "형식이나 비교 규칙, 배포판이 바뀌면 재검토한다.",
+          "새 장애 증거도 재검토 이유다.",
         ],
         requiredConcepts: ["bplus-page-index-release-gate"],
         sectionId: "decision",
@@ -101450,36 +101450,36 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "PostgreSQL 18.6 nbtree README @ 724edf9",
         href: "https://github.com/postgres/postgres/blob/724edf9bde9d356724ad384a2e196edc3c9f80f7/src/backend/access/nbtree/README",
-        problem: "실제 nbtree의 동시 split과 page deletion 경계를 고정",
+        problem: "nbtree에서 동시에 일어나는 분할과 페이지 삭제를 실제로 어떻게 처리할까?",
         contribution:
-          "High key·right link·page deletion의 exact stable-source 설명 제공",
-        assumptions: "PostgreSQL 18.6 commit 724edf9 범위",
-        evidenceScope: "제품별 test profile을 만들기 위한 구현 근거",
+          "특정 배포판의 상한 키와 오른쪽 연결, 삭제 정책을 설명한다.",
+        assumptions: "PostgreSQL 18.6의 커밋 724edf9를 기준으로 한다.",
+        evidenceScope: "해당 제품에 맞는 시험 조건을 정할 때 쓸 구현 근거다.",
         notClaim:
-          "Generic B+ tree의 유일한 recovery protocol이나 대상 환경 측정 결과가 아님",
+          "일반적인 B+ 트리의 유일한 복구 방식으로 볼 수 없으며 실제 대상 장비의 결과는 측정해야 한다.",
         sectionId: "evidence",
       },
       {
         title: "PostgreSQL 18 · amcheck",
         href: "https://www.postgresql.org/docs/18/amcheck.html",
-        problem: "B-tree 구조·parent/child·heap/index 관계의 손상을 검사",
+        problem: "B 트리의 구조와 부모 연결, 원본 표와 색인 사이의 손상을 어디까지 확인할 수 있을까?",
         contribution:
-          "bt_index_check·bt_index_parent_check·heapallindexed의 기능과 한계 제공",
-        assumptions: "PostgreSQL 18 문서와 대상 index lock/부하 조건",
+          "bt_index_check와 bt_index_parent_check, heapallindexed의 기능과 한계를 설명한다.",
+        assumptions: "PostgreSQL 18 문서를 바탕으로 검사 대상의 잠금 조건과 부하를 고려한다.",
         evidenceScope:
-          "제품 검사기가 확인하는 B-tree 불변식과 parent·heap 관계, 그리고 검증이 닿지 않는 범위를 나누는 근거",
-        notClaim: "손상 부재의 완전한 증명이나 일반 복구법이 아님",
+          "검사기로 확인할 수 있는 트리 구조와 부모 및 원본 표와의 관계를 확인 범위 밖의 조건과 구분한다.",
+        notClaim: "모든 손상의 부재를 입증하거나 일괄해서 복구하는 방법은 제공하지 않는다.",
         sectionId: "evidence",
       },
       {
         title: "PostgreSQL 18.6 Release",
         href: "https://www.postgresql.org/docs/18/release-18-6.html",
-        problem: "고정 source가 대응하는 안정 minor release를 확인",
-        contribution: "Release 시점과 변경 기록의 공식 진입점 제공",
+        problem: "시험 기준으로 고정한 소스가 어느 공식 배포판에 해당할까?",
+        contribution: "공식 변경 기록과 해당 판본의 공개 시점을 제공한다.",
         assumptions:
-          "PostgreSQL 18.6 안정 minor release의 공식 변경 기록과 공개 시점 범위",
-        evidenceScope: "Source pin과 공식 release의 연결",
-        notClaim: "대상 환경 설치·성능·복구 측정이 아님",
+          "PostgreSQL 18.6의 공식 변경 기록과 공개 시점에 한정한다.",
+        evidenceScope: "고정한 소스 커밋과 배포판의 관계를 확인할 수 있다.",
+        notClaim: "대상 장비에 설치한 뒤의 성능과 복구 여부는 별도로 측정해야 한다.",
         sectionId: "evidence",
       },
     ],
@@ -101487,26 +101487,26 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/lsm-tree": {
     entryLevel: true,
     entryNote:
-      "같은 키 A에 7을 쓰고, 9로 바꾸고, 삭제하는 한 sequence trace에서 WAL·memtable·SSTable·compaction을 따라가므로 저장 엔진 지식을 가정하지 않습니다.",
+      "키 A에 7을 쓰고 9로 바꿨다가 지운다. 저장 엔진을 처음 접해도 이 한 가지 예로 복구 기록과 메모리 표, 정렬 파일과 병합 과정을 따라갈 수 있다.",
     coreIdea:
-      "LSM 트리는 제자리 수정을 WAL과 메모리 기록, 정렬된 immutable 파일 생성으로 바꿉니다. 읽기는 sequence와 tombstone으로 한 시점의 최신 값을 고르고, compaction은 그 결과를 보존하면서 오래된 조각을 합칩니다. 뒤로 미룬 일이 입력보다 느리면 부채가 쌓여 쓰기 지연이나 중단으로 돌아옵니다.",
+      "LSM 트리는 새 기록을 WAL과 메모리 표에 넣은 뒤 정렬 파일로 옮긴다. 순번과 삭제 표시로 조회 시점의 답을 고른다. 그 답을 보존하며 파일을 합친다. 병합이 입력을 따라가지 못하면 쓰기가 늦어지거나 멈춘다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "lsm-wal-memtable-sstable-write-path",
-        role: "복구 기록에서 정렬 파일까지 한 쓰기의 저장 경로를 설명합니다.",
+        role: "한 번의 쓰기가 복구 기록을 거쳐 정렬 파일에 들어가는 과정을 설명한다.",
       },
       {
         id: "lsm-newest-wins-tombstone-read",
-        role: "Snapshot sequence와 삭제 표시로 보이는 값을 고릅니다.",
+        role: "스냅숏의 순번과 삭제 표시를 보고 그때의 값을 고른다.",
       },
       {
         id: "lsm-compaction-amplification-tradeoff",
-        role: "읽기 결과를 보존하는 병합과 물리 쓰기 증가를 연결합니다.",
+        role: "읽는 결과를 유지하며 병합할 때 왜 실제 쓰기가 늘어나는지 설명한다.",
       },
       {
         id: "lsm-backpressure-stall-boundary",
-        role: "입력과 백그라운드 처리 속도의 차이가 쓰기 제한으로 돌아오는 경계를 계산합니다.",
+        role: "입력과 처리 속도로 쓰기 제한에 닿기까지 남은 시간을 계산한다.",
       },
     ],
     conceptExplanations: [
@@ -101514,67 +101514,67 @@ export const ARTICLE_LEARNING: Readonly<
         id: "lsm-wal-memtable-sstable-write-path",
         sectionId: "write-path",
         intuition:
-          "한 쓰기를 제자리 page 수정 대신 복구용 append와 메모리 정렬, 나중의 immutable 파일 생성으로 나눕니다.",
+          "변경할 때마다 복구 기록을 덧붙이고 메모리 표에 정렬해 넣는다. 모아 둔 항목은 나중에 새 파일에 쓴다.",
         workedExample:
-          "sequence 41의 Put(A,7)은 WAL과 sync 정책을 통과하고 memtable에 들어간 뒤, memtable이 동결되면 정렬된 SSTable 항목이 됩니다.",
+          "Put(A,7)에 41번을 붙여 WAL에 쓰고 정해 둔 방식으로 동기화한 뒤 메모리 표에 넣는다. 이 표가 새 쓰기를 받지 않게 되면 정렬 파일로 옮긴다.",
         boundary:
-          "성공 응답이 WAL buffer, 운영체제 cache, stable media 중 어디까지 도달했는지는 sync option으로 고정해야 합니다.",
+          "성공을 알릴 때 기록이 WAL 내부 버퍼와 운영체제 버퍼, 영구 저장 장치 중 어디까지 가는지 동기화와 버퍼 설정으로 확인한다.",
         counterexample:
-          "WAL을 끄고 memtable만 갱신한 직후 프로세스가 죽으면 A=7을 다시 만들 기록이 없습니다.",
+          "WAL을 끈 상태에서 메모리 표만 바꾼 직후 프로그램이 종료되면 A=7을 복구할 기록이 없다.",
       },
       {
         id: "lsm-newest-wins-tombstone-read",
         sectionId: "read-path",
         intuition:
-          "같은 사용자 키의 여러 항목 중 snapshot에 보이는 가장 큰 sequence 하나만 현재 답입니다.",
+          "같은 키의 기록 중 스냅숏에서 볼 수 있는 가장 큰 순번을 고른다.",
         workedExample:
-          "A@41=7, A@52=9, A@60=tombstone이면 snapshot 55는 9를, snapshot 61은 없음으로 읽습니다.",
+          "A@41=7, A@52=9이고 A@60이 삭제 표시라면 55번 시점에는 9가 보인다. 61번 시점에는 값이 없다.",
         boundary:
-          "Comparator, sequence visibility, range tombstone과 snapshot retention은 엔진의 고정된 읽기 계약에 속합니다.",
+          "엔진에 따라 키 비교 방식과 읽을 수 있는 순번, 범위 삭제 표시를 해석하는 법, 스냅숏 보존 규칙이 정해진다.",
         counterexample:
-          "Tombstone을 먼저 없애고 더 오래된 SSTable의 A=7을 읽으면 삭제한 값이 되살아납니다.",
+          "삭제 표시를 먼저 없애고 오래된 정렬 파일에서 A=7을 읽으면 지운 값이 다시 보인다.",
       },
       {
         id: "lsm-compaction-amplification-tradeoff",
         sectionId: "compaction",
         intuition:
-          "겹친 정렬 파일을 줄이는 대신 이미 저장한 바이트를 다시 읽고 씁니다.",
+          "겹치는 정렬 파일을 줄이는 과정에서 이미 저장한 바이트를 다시 읽고 쓴다.",
         workedExample:
-          "사용자 쓰기 20MB에 WAL 20MB, flush 20MB, compaction 결과 60MB를 썼다면 글에서 선언한 범위의 쓰기 증폭은 100/20=5입니다.",
+          "사용자 쓰기 20MB에 복구 기록 20MB, 정렬 파일로 옮긴 양 20MB, 병합 결과 60MB를 썼다. 이 범위의 쓰기 증폭은 100/20=5다.",
         boundary:
-          "WAL·flush·compaction·metadata 중 무엇을 세는지, 압축 전후 어느 계층인지 먼저 선언해야 합니다.",
+          "복구 기록과 정렬 파일, 병합과 메타데이터 중 어디까지 셀지 정한다. 압축 전과 후 중 어느 쪽을 쟀는지도 밝힌다.",
         proofIdea:
-          "Key와 sequence 순서를 유지하는 다중 병합에서 snapshot에 필요한 최신 항목과 tombstone을 보존하면 각 snapshot의 읽기 결과가 유지됩니다.",
+          "키와 순번 순으로 여러 묶음을 합친다. 각 스냅숏에서 볼 수 있는 가장 최근 항목과 필요한 삭제 표시를 남기면 조회 결과도 유지된다.",
         counterexample:
-          "활성 snapshot이 요구하는 version을 병합 중 제거하면 같은 snapshot의 결과가 달라집니다.",
+          "스냅숏에서 읽어야 할 값을 병합 중에 지우면 같은 스냅숏을 다시 읽어도 답이 달라진다.",
       },
       {
         id: "lsm-backpressure-stall-boundary",
         sectionId: "stall",
         intuition:
-          "백그라운드가 줄이는 속도보다 foreground가 일을 만드는 속도가 크면 그 차이만큼 부채가 누적됩니다.",
+          "쓰기 때문에 생기는 작업량이 처리량보다 많으면 그 차이만큼 일이 밀린다.",
         workedExample:
-          "입력 80MB/s, compaction 60MB/s이면 부채가 초당 20MB 증가하고, 남은 한도가 1,000MB라면 평균 모형에서 약 50초 뒤 제한에 닿습니다.",
+          "입력이 80MB/s이고 병합이 60MB/s이면 초당 20MB가 밀린다. 남은 한도가 1,000MB라면 평균 속도가 유지될 때 약 50초 뒤 제한에 닿는다.",
         boundary:
-          "Burst 길이, L0 파일 수, pending bytes, thread와 I/O 예산을 실제 이산 경계와 함께 봐야 합니다.",
+          "쓰기가 몰린 시간과 L0 파일 수, 대기 중인 바이트 수를 살핀다. 스레드와 입출력에 쓸 수 있는 자원, 실제로 제한을 거는 조건도 확인한다.",
         counterexample:
-          "장기 평균 입력이 처리 속도보다 낮아도 짧은 burst가 L0 stop trigger를 먼저 넘을 수 있습니다.",
+          "장기 평균 입력이 처리 속도보다 낮아도 잠깐 쓰기가 몰린 사이에 L0 파일 수가 쓰기 중단 기준을 넘을 수 있다.",
       },
     ],
     conceptStages: [
       {
         label: "01 쓰기",
-        relation: "WAL과 memtable에서 정렬 파일까지 한 변경을 옮깁니다.",
+        relation: "WAL과 메모리 표에 기록한 변경을 정렬 파일로 옮긴다.",
         concepts: ["lsm-wal-memtable-sstable-write-path"],
       },
       {
         label: "02 읽기",
-        relation: "Sequence와 tombstone으로 시점별 값을 고릅니다.",
+        relation: "순번과 삭제 표시로 시점별 값을 고른다.",
         concepts: ["lsm-newest-wins-tombstone-read"],
       },
       {
         label: "03 합치기",
-        relation: "읽기 결과를 보존하면서 파일과 오래된 version을 줄입니다.",
+        relation: "읽는 결과가 그대로 유지되도록 파일을 합치고 옛값을 줄인다.",
         concepts: [
           "lsm-newest-wins-tombstone-read",
           "lsm-compaction-amplification-tradeoff",
@@ -101582,7 +101582,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "04 압력",
-        relation: "입력과 처리 속도의 차이를 쓰기 제한까지 연결합니다.",
+        relation: "입력과 처리 속도를 비교해 쓰기를 제한할 때를 찾는다.",
         concepts: ["lsm-backpressure-stall-boundary"],
       },
     ],
@@ -101590,13 +101590,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Put(A,7)의 WAL→memtable→SSTable 경로와 각 단계의 역할을 쓰세요.",
+          "Put(A,7)이 WAL과 메모리 표를 거쳐 정렬 파일에 들어갈 때 각 단계에서 하는 일은 무엇일까?",
         answerChecklist: [
-          "WAL append",
-          "응답의 sync 정책",
-          "mutable memtable",
-          "동결",
-          "정렬된 immutable 파일",
+          "WAL에 덧붙인다.",
+          "동기화 설정에 따라 응답 시점을 정한다.",
+          "새 쓰기를 받는 메모리 표에 넣는다.",
+          "이 표를 동결한다.",
+          "더는 바뀌지 않는 정렬 파일로 옮긴다.",
         ],
         requiredConcepts: ["lsm-wal-memtable-sstable-write-path"],
         sectionId: "write-path",
@@ -101604,12 +101604,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "WAL 없이 memtable만 갱신한 직후 프로세스가 종료되는 반례를 설명하세요.",
+          "WAL을 끄고 메모리 표만 바꾼 직후 프로그램이 종료되면 어떤 값이 사라질까?",
         answerChecklist: [
-          "성공 응답",
-          "휘발성 메모리",
-          "재생 기록 없음",
-          "A=7 손실",
+          "쓰기 성공을 알렸다.",
+          "휘발성 메모리에만 남아 있다.",
+          "복구할 기록이 없다.",
+          "A=7을 잃는다.",
         ],
         requiredConcepts: ["lsm-wal-memtable-sstable-write-path"],
         sectionId: "write-path",
@@ -101617,12 +101617,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "A@41=7, A@52=9, tombstone@60에서 snapshot 55와 61의 결과를 구하세요.",
+          "A@41=7과 A@52=9가 있고 60번은 삭제 표시다. 스냅숏 55와 61에는 각각 어떤 답이 보일까?",
         answerChecklist: [
-          "55는 9",
-          "61은 없음",
-          "가장 큰 visible sequence",
-          "tombstone이 오래된 값을 가림",
+          "55번에는 9가 보인다.",
+          "61번에는 값이 없다.",
+          "해당 시점 이하에서 가장 큰 순번을 고른다.",
+          "삭제 표시가 옛값을 가린다.",
         ],
         requiredConcepts: ["lsm-newest-wins-tombstone-read"],
         sectionId: "read-path",
@@ -101630,13 +101630,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Bloom filter의 negative와 positive가 각각 무엇을 뜻하는지 쓰세요.",
+          "블룸 필터가 없다고 알릴 때와 있을 수 있다고 알릴 때는 각각 무엇을 알 수 있을까?",
         answerChecklist: [
-          "negative면 해당 파일 건너뜀",
-          "유효한 구성에서 false negative 없음",
-          "positive는 후보",
-          "false positive 가능",
-          "data 확인 필요",
+          "없다고 나오면 해당 파일을 건너뛴다.",
+          "제대로 만든 필터는 넣은 키를 없다고 하지 않는다.",
+          "있을 수 있다고 나오면 후보로 남긴다.",
+          "없는 키도 후보가 될 수 있다.",
+          "실제 데이터를 확인한다.",
         ],
         requiredConcepts: ["lsm-newest-wins-tombstone-read"],
         sectionId: "read-path",
@@ -101644,12 +101644,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "사용자 20MB, WAL 20MB, flush 20MB, compaction 결과 60MB일 때 이 글의 쓰기 증폭을 계산하세요.",
+          "사용자 쓰기 20MB, 복구 기록 20MB, 정렬 파일로 옮긴 양 20MB, 병합 결과 60MB라면 이 범위의 쓰기 증폭은 얼마일까?",
         answerChecklist: [
-          "물리 쓰기 100MB",
-          "사용자 20MB로 나눔",
-          "WA=5",
-          "바이트 범위 선언",
+          "물리 쓰기는 100MB다.",
+          "사용자 쓰기 20MB로 나눈다.",
+          "쓰기 증폭 WA는 5다.",
+          "어디까지 센 바이트인지 밝힌다.",
         ],
         requiredConcepts: ["lsm-compaction-amplification-tradeoff"],
         sectionId: "compaction",
@@ -101657,12 +101657,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "입력 80MB/s, compaction 60MB/s, 남은 한도 1,000MB이면 평균 한도 도달 시간을 계산하세요.",
+          "입력이 80MB/s이고 병합이 60MB/s일 때 한도까지 1,000MB가 남았다. 평균 속도가 유지된다면 몇 초가 걸릴까?",
         answerChecklist: [
-          "차이 20MB/s",
-          "1000/20",
-          "약 50초",
-          "일정 속도 가정",
+          "차이는 20MB/s다.",
+          "1,000을 20으로 나눈다.",
+          "약 50초가 걸린다.",
+          "속도가 일정하다고 가정한다.",
         ],
         requiredConcepts: ["lsm-backpressure-stall-boundary"],
         sectionId: "stall",
@@ -101670,14 +101670,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Non-sync write의 프로세스 종료와 장비 전원 손실을 구분하고 성공 응답 경계를 설명하세요.",
+          "동기화를 기다리지 않고 쓰기에 성공했다고 응답했다. 프로그램만 종료될 때와 장비의 전원이 꺼질 때 어떤 차이가 날까?",
         answerChecklist: [
-          "WAL 기록",
-          "운영체제 buffer",
-          "process crash replay",
-          "machine crash loss 가능",
-          "sync option",
-          "stable media 경계",
+          "WAL을 남긴다.",
+          "운영체제 버퍼까지 넘긴 경우다.",
+          "프로그램만 종료되면 남은 기록으로 복구할 수 있다.",
+          "전원이 꺼지면 잃을 수 있다.",
+          "동기화 설정을 확인한다.",
+          "영구 저장 장치까지 기록했는지 확인한다.",
         ],
         requiredConcepts: ["lsm-wal-memtable-sstable-write-path"],
         sectionId: "write-path",
@@ -101685,14 +101685,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Compaction이 snapshot 결과를 보존하는 논리와 tombstone 조기 제거 반례를 설명하세요.",
+          "병합할 때 스냅숏의 결과를 어떻게 보존할까? 삭제 표시를 너무 일찍 없애면 어떤 결과가 나올까?",
         answerChecklist: [
-          "정렬 병합",
-          "sequence 순서",
-          "snapshot horizon",
-          "최신 visible 항목",
-          "오래된 snapshot",
-          "값의 부활",
+          "정렬 상태를 유지하며 합친다.",
+          "순번에 맞춰 비교한다.",
+          "스냅숏마다 읽을 수 있는 순번을 찾는다.",
+          "그중 가장 최근인 항목을 남긴다.",
+          "오래된 스냅숏의 읽기도 보존한다.",
+          "삭제 표시를 먼저 지우면 옛값이 보일 수 있다.",
         ],
         requiredConcepts: [
           "lsm-newest-wins-tombstone-read",
@@ -101703,13 +101703,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Leveled와 tiered 계열 병합의 read·write·space 비용이 왜 달라지는지 비교하세요.",
+          "층별 병합과 크기별 병합에서 읽기와 쓰기, 공간 비용이 달라지는 이유는 무엇일까?",
         answerChecklist: [
-          "run 수",
-          "겹친 범위 재작성",
-          "leveled의 읽기·공간 비용",
-          "tiered의 쓰기 비용",
-          "workload에 따라 달라짐",
+          "정렬 묶음 수를 비교한다.",
+          "겹치는 범위를 얼마나 다시 쓰는지 확인한다.",
+          "층별 병합은 읽기와 공간 비용을 줄일 수 있다.",
+          "크기별 병합은 쓰기 비용을 줄일 수 있다.",
+          "유리한 방식은 작업의 특성에 따라 달라진다.",
         ],
         requiredConcepts: ["lsm-compaction-amplification-tradeoff"],
         sectionId: "compaction",
@@ -101717,14 +101717,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "평균 입력률만으로 stall을 예측할 수 없는 burst 반례와 필요한 관측값을 설계하세요.",
+          "평균 입력률만으로 쓰기 지연을 예상하기 어려운 경우는 언제일까? 쓰기가 몰리는 동안 어떤 값을 기록해야 할까?",
         answerChecklist: [
-          "burst",
-          "immutable memtable",
-          "L0 파일",
-          "pending bytes",
-          "처리 속도",
-          "stall 시간축",
+          "짧은 시간에 쓰기를 몰아서 넣는다.",
+          "동결한 메모리 표 수를 센다.",
+          "L0 파일 수를 센다.",
+          "병합을 기다리는 바이트 수를 잰다.",
+          "처리 속도를 잰다.",
+          "언제부터 언제까지 쓰기가 지연됐는지 기록한다.",
         ],
         requiredConcepts: ["lsm-backpressure-stall-boundary"],
         sectionId: "stall",
@@ -101734,27 +101734,27 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "O’Neil et al. · The Log-Structured Merge-Tree",
         href: "https://doi.org/10.1007/s002360050048",
-        problem: "높은 삽입률의 기록을 낮은 디스크 탐색 비용으로 색인합니다.",
+        problem: "삽입이 잦은 기록을 디스크 탐색 비용을 줄여 가며 색인하는 방법을 다룬다.",
         contribution:
-          "메모리·디스크 구성요소와 rolling merge를 결합한 LSM 구조와 비용을 제시합니다.",
-        assumptions: "논문의 저장 계층, 병합 일정과 workload 모형을 따릅니다.",
-        evidenceScope: "LSM 구조와 분할 상환된 병합 비용의 원 자료입니다.",
+          "메모리와 디스크에 나눠 담은 자료를 조금씩 병합하는 LSM 구조와 비용을 제시한다.",
+        assumptions: "논문의 저장 계층과 병합 일정, 작업량 모형을 전제로 한다.",
+        evidenceScope: "LSM 구조와 여러 쓰기에 나누어 계산한 병합 비용을 확인할 수 있는 원 자료다.",
         notClaim:
-          "현대 RocksDB의 WAL sync·Bloom·snapshot·stall 설정 전체를 규정하지 않습니다.",
+          "현재 록스디비의 WAL 동기화와 블룸 필터, 스냅숏, 쓰기 제한 설정은 따로 확인해야 한다.",
         sectionId: "paper-lsm-1996",
       },
       {
         title: "facebook/rocksdb pinned source 2dc6bc5",
         href: "https://github.com/facebook/rocksdb/tree/2dc6bc51b498c7fcae16e78a54de9058181c8b75",
         problem:
-          "WAL·memtable·internal key·compaction·stall의 실제 구현 경계를 고정합니다.",
-        contribution: "선택 commit의 공식 소스와 option·분기를 제공합니다.",
+          "WAL과 메모리 표, 내부 키, 병합과 쓰기 제한이 실제 코드에서 어떻게 이어질까?",
+        contribution: "특정 소스 판본에서 사용하는 설정과 동작이 갈리는 조건을 보여 준다.",
         assumptions:
-          "Commit 2dc6bc5와 build·options·filesystem profile을 고정합니다.",
+          "커밋 2dc6bc5와 빌드 조건, 옵션, 파일 시스템 환경을 고정한다.",
         evidenceScope:
-          "선택 commit에서 본문이 설명한 쓰기·읽기·병합 동작입니다.",
+          "이 판본에서 본문이 다룬 쓰기와 읽기, 병합 경로를 확인했다.",
         notClaim:
-          "모든 option 조합의 성능·내구성이나 일반 LSM 정리를 대신하지 않습니다.",
+          "모든 설정의 성능과 내구성, 일반적인 LSM의 성질은 별도로 검토해야 한다.",
         sectionId: "paper-rocksdb-source",
       },
     ],
@@ -101762,31 +101762,31 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/lsm-engine-validation": {
     entryLevel: false,
     entryNote:
-      "LSM 개념 글의 WAL 응답 경계, sequence·tombstone 읽기, compaction·stall을 정확한 anchor에서 가져와 운영 설정 비교로 이어갑니다.",
+      "앞 글에서 본 복구 기록과 성공 응답, 순번과 삭제 표시를 읽는 법, 병합과 쓰기 지연을 바탕으로 두 설정을 비교한다.",
     coreIdea:
-      "LSM 설정은 처리량 한 숫자로 고르지 않습니다. 같은 소스·설정·자료·장비에서 정확성과 crash 복구를 먼저 독립 oracle과 대조하고, 그 뒤 증폭·stall·tail latency를 비교해 되돌릴 수 있는 결정 기록으로 남깁니다.",
+      "소스와 자료, 장비를 맞추고 설정 한 가지를 바꾼다. 독립 대조표로 값과 복구 결과를 먼저 확인한 뒤 추가로 읽고 쓴 양과 쓰기 지연, 오래 걸린 요청의 시간을 비교한다. 무엇을 택했고 어떻게 되돌릴지 함께 기록한다.",
     assumedKnowledge: [
       {
         id: "lsm-wal-memtable-sstable-write-path",
-        role: "성공 응답과 복구 기록의 경계를 고정합니다.",
+        role: "성공을 알리는 시점과 그때까지 남은 복구 기록을 확인한다.",
       },
       {
         id: "lsm-newest-wins-tombstone-read",
-        role: "재시작 뒤 값·삭제·snapshot 결과를 대조합니다.",
+        role: "재시작 뒤 값과 삭제 내역을 비교하고 시점별 결과도 재현한다.",
       },
       {
         id: "lsm-compaction-amplification-tradeoff",
-        role: "WAL·flush·compaction 바이트 범위를 나눕니다.",
+        role: "복구 기록과 정렬 파일 생성, 병합에 쓴 바이트를 나눠 센다.",
       },
       {
         id: "lsm-backpressure-stall-boundary",
-        role: "처리 예정량과 쓰기 제한을 같은 시간축에서 봅니다.",
+        role: "밀린 양과 쓰기 제한을 같은 시각에 맞춰 살펴본다.",
       },
     ],
     introducedHere: [
       {
         id: "lsm-profile-release-gate",
-        role: "고정된 baseline과 candidate를 정확성·복구·비용 순서로 비교하고 채택·되돌리기 조건을 기록합니다.",
+        role: "기준과 후보를 정하고 정확성과 복구, 비용 순으로 비교한 뒤 채택하고 되돌릴 조건을 기록한다.",
       },
     ],
     conceptExplanations: [
@@ -101794,24 +101794,24 @@ export const ARTICLE_LEARNING: Readonly<
         id: "lsm-profile-release-gate",
         sectionId: "decision",
         intuition:
-          "높은 처리량보다 같은 답을 복구하고 안전하게 되돌릴 수 있는지가 먼저입니다.",
+          "처리량을 비교하기 전에 같은 답을 복구하고 이전 설정으로 안전하게 돌아갈 수 있는지 확인한다.",
         workedExample:
-          "같은 operation trace를 두 profile에 재생하고 WAL sync·flush·MANIFEST·compaction 설치 경계에서 종료한 뒤 key·tombstone·snapshot을 oracle과 대조합니다. 모두 같을 때만 물리 바이트·stall·p99를 비교합니다.",
+          "같은 작업을 두 설정에 넣는다. WAL 동기화와 정렬 파일 생성, MANIFEST 등록과 병합 결과 적용 시점에서 시험을 중단해 본다. 키와 삭제 내역, 재현한 시점별 답이 대조표와 모두 같을 때만 물리 바이트와 쓰기 지연, p99를 비교한다.",
         boundary:
-          "Engine commit, 전체 options, 자료 digest와 seed, 장치·filesystem·cache 상태가 다르면 같은 A/B 실험이 아닙니다.",
+          "비교할 항목을 제외하고는 엔진의 소스 커밋과 설정 전체, 자료 요약값과 시드, 장치와 파일 시스템, 캐시 상태를 맞춰야 한다.",
         counterexample:
-          "Crash 뒤 snapshot 결과가 달라졌는데 평균 puts/s가 높다는 이유로 candidate를 채택하면 정확성을 성능으로 덮습니다.",
+          "중간에 종료해 본 뒤 시점별 답이 달라지면 초당 평균 쓰기 건수가 늘어도 후보를 기각한다.",
       },
     ],
     conceptStages: [
       {
         label: "01 조건",
-        relation: "소스·설정·자료·장비와 상태 writer를 고정합니다.",
+        relation: "소스와 설정, 자료와 장비를 고정하고 누가 어떤 상태를 기록할지도 정한다.",
         concepts: ["lsm-profile-release-gate"],
       },
       {
         label: "02 복구",
-        relation: "정확성과 crash 뒤 값을 독립 oracle로 대조합니다.",
+        relation: "평소의 값과 중간에 종료했다가 다시 연 뒤의 값을 독립 대조표와 맞춰 본다.",
         concepts: [
           "lsm-wal-memtable-sstable-write-path",
           "lsm-newest-wins-tombstone-read",
@@ -101820,7 +101820,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 비용",
-        relation: "정확성을 통과한 run에서만 증폭·압력·고객 지연을 비교합니다.",
+        relation: "정확성이 확인된 시험에서만 읽기와 쓰기, 공간이 늘어난 정도와 밀린 일, 사용자 지연을 비교한다.",
         concepts: [
           "lsm-compaction-amplification-tradeoff",
           "lsm-backpressure-stall-boundary",
@@ -101829,7 +101829,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "04 결정",
-        relation: "채택·기각·되돌리기와 결론이 뒤집히는 조건을 남깁니다.",
+        relation: "채택과 기각, 이전 설정 복구와 결정 재검토 조건을 기록한다.",
         concepts: ["lsm-profile-release-gate"],
       },
     ],
@@ -101837,16 +101837,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "두 profile을 비교하기 전에 run manifest에 고정할 항목을 쓰세요.",
+          "두 설정을 비교하기 전에 실행 기록표에 무엇을 고정해야 할까?",
         answerChecklist: [
-          "engine commit",
-          "build flags",
-          "전체 options dump",
-          "filesystem과 mount",
-          "장치와 firmware",
-          "자료 digest",
-          "operation trace와 seed",
-          "cache 상태",
+          "엔진의 소스 커밋을 고정한다.",
+          "빌드 옵션을 남긴다.",
+          "설정 전체를 출력한다.",
+          "파일 시스템과 마운트 옵션을 맞춘다.",
+          "장치와 펌웨어를 맞춘다.",
+          "자료 요약값을 남긴다.",
+          "작업 기록과 시드를 고정한다.",
+          "캐시 상태를 맞춘다.",
         ],
         requiredConcepts: ["lsm-profile-release-gate"],
         sectionId: "environment",
@@ -101854,14 +101854,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "실험 입력, DB 내부 상태, 기대 결과, 지표, 채택 상태의 authoritative writer를 각각 정하세요.",
+          "시험 입력과 데이터베이스 내부 상태, 기대 결과와 지표, 채택 여부는 각각 누가 기록할까?",
         answerChecklist: [
-          "harness",
-          "RocksDB",
-          "독립 oracle",
-          "collector",
-          "서비스 소유 팀",
-          "writer 중복 없음",
+          "시험 프로그램이 입력을 기록한다.",
+          "록스디비가 내부 상태를 관리한다.",
+          "독립 비교 프로그램이 기대 결과를 만든다.",
+          "수집기가 지표를 기록한다.",
+          "서비스 담당 팀이 채택 여부를 기록한다.",
+          "같은 상태를 여러 곳에서 고치지 않는다.",
         ],
         requiredConcepts: ["lsm-profile-release-gate"],
         sectionId: "environment",
@@ -101869,27 +101869,27 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Baseline과 candidate가 한 번에 한 책임만 바꿔야 하는 이유를 설명하세요.",
+          "기준과 후보 사이에 차이가 한 가지뿐이어야 하는 이유는 무엇일까?",
         answerChecklist: [
-          "같은 입력",
-          "한 변수",
-          "원인 분리",
-          "재현 가능",
-          "rollback 대상",
+          "입력을 맞춘다.",
+          "변수 하나만 바꾼다.",
+          "변화의 원인을 구분할 수 있다.",
+          "재현하기 쉽다.",
+          "되돌릴 대상이 분명하다.",
         ],
         requiredConcepts: ["lsm-profile-release-gate"],
         sectionId: "baseline",
       },
       {
         level: "basic",
-        question: "정확성·장애 복구·비용 측정의 올바른 순서를 쓰세요.",
+        question: "정확성과 장애 뒤 복구, 비용을 어떤 순서로 시험해야 할까?",
         answerChecklist: [
-          "trace 재생",
-          "중간 종료",
-          "reopen",
-          "oracle parity",
-          "correctness gate",
-          "그 뒤 metrics",
+          "작업을 재생한다.",
+          "시험 중간에 종료한다.",
+          "다시 연다.",
+          "독립 대조표와 맞춰 본다.",
+          "정확성이 확인돼야 한다.",
+          "그 뒤 비용을 잰다.",
         ],
         requiredConcepts: ["lsm-profile-release-gate"],
         sectionId: "experiment",
@@ -101897,14 +101897,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "누적 counter를 같은 run에서 비교할 때 어떤 값을 사용해야 하나요?",
+          "한 번의 시험 구간에서 누적 계수기를 비교할 때는 어떤 값을 쓸까?",
         answerChecklist: [
-          "run 시작값",
-          "run 끝값",
-          "차이",
-          "counter reset 확인",
-          "같은 시간 구간",
-          "LOG 원인 대조",
+          "시작 값을 적는다.",
+          "끝 값을 적는다.",
+          "두 값의 차이를 구한다.",
+          "중간에 초기화됐는지 확인한다.",
+          "같은 시간 구간에 맞춘다.",
+          "LOG의 지연 원인과 대조한다.",
         ],
         requiredConcepts: ["lsm-profile-release-gate"],
         sectionId: "metrics",
@@ -101912,15 +101912,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Options rollback만으로 충분하지 않을 수 있는 호환성 항목을 쓰세요.",
+          "설정만 되돌려도 기존 프로그램에서 자료를 읽을 수 있는지 알려면 무엇을 확인해야 할까?",
         answerChecklist: [
-          "SST format",
-          "compression",
-          "comparator",
-          "merge operator",
-          "column-family schema",
-          "이전 binary의 read 호환성",
-          "snapshot 또는 rebuild",
+          "정렬 파일 형식을 본다.",
+          "압축 방식을 확인한다.",
+          "키 비교기를 확인한다.",
+          "병합 연산자를 확인한다.",
+          "열 그룹의 구조를 확인한다.",
+          "이전 프로그램이 읽을 수 있어야 한다.",
+          "백업으로 복구하거나 사본에서 다시 만드는 방법을 준비한다.",
         ],
         requiredConcepts: ["lsm-profile-release-gate"],
         sectionId: "recovery",
@@ -101928,16 +101928,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "WAL sync 전후, memtable freeze, flush file 생성, MANIFEST 설치, compaction install을 포함한 crash matrix를 설계하세요.",
+          "WAL 동기화 전후와 메모리 표 동결, 정렬 파일 생성, MANIFEST 등록과 병합 결과 적용 단계마다 어떻게 중간 종료 시험을 구성할까?",
         answerChecklist: [
-          "고정 trace",
-          "각 kill point",
-          "acknowledged set",
-          "reopen",
-          "모든 key",
-          "tombstone",
-          "snapshot parity",
-          "idempotent rerun",
+          "작업 순서를 고정한다.",
+          "종료 지점별로 시험을 나눈다.",
+          "성공을 알린 쓰기 목록을 남긴다.",
+          "다시 연다.",
+          "모든 키를 비교한다.",
+          "삭제 표시도 대조한다.",
+          "같은 시점의 답을 재현해 맞춰 본다.",
+          "같은 시험을 반복해도 결과가 같아야 한다.",
         ],
         requiredConcepts: [
           "lsm-wal-memtable-sstable-write-path",
@@ -101949,16 +101949,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Leveled baseline과 다른 compaction candidate를 같은 조건에서 비교하는 측정 계획을 작성하세요.",
+          "기본 층별 병합과 다른 병합 방식을 같은 조건에서 비교하려면 무엇을 측정할까?",
         answerChecklist: [
-          "같은 자료와 trace",
-          "같은 장치와 cache",
-          "정확성 먼저",
-          "WA·RA·SA 범위",
-          "L0·pending bytes",
-          "stall",
-          "p50·p99",
-          "recovery",
+          "자료와 작업 기록을 맞춘다.",
+          "장치와 캐시 상태를 맞춘다.",
+          "정확성을 먼저 확인한다.",
+          "쓰기와 읽기, 공간 증폭의 계산 범위를 정한다.",
+          "L0 파일 수와 대기량을 본다.",
+          "쓰기 지연을 잰다.",
+          "p50과 p99를 비교한다.",
+          "복구 시간을 잰다.",
         ],
         requiredConcepts: [
           "lsm-compaction-amplification-tradeoff",
@@ -101970,15 +101970,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "애플리케이션 rate limiter, RocksDB write controller, cgroup I/O 제한이 함께 있을 때 상태 소유권과 진단 순서를 정하세요.",
+          "응용 프로그램과 록스디비가 쓰기를 제어하고 cgroup도 입출력을 제한한다. 각 상태를 누가 관리하고 어떤 순서로 확인해야 할까?",
         answerChecklist: [
-          "각 입력 상태",
-          "authoritative limiter",
-          "적용 순서",
-          "같은 timestamp",
-          "중복 변경 금지",
-          "첫 제한 지점",
-          "우회 조건",
+          "각 제어기가 받는 상태를 확인한다.",
+          "실제 제한을 거는 곳을 찾는다.",
+          "적용 순서를 확인한다.",
+          "기록을 같은 시각에 맞춘다.",
+          "여러 곳에서 같은 값을 바꾸지 않는다.",
+          "첫 제한 지점을 찾는다.",
+          "기준 설정으로 돌아갈 조건을 정한다.",
         ],
         requiredConcepts: [
           "lsm-backpressure-stall-boundary",
@@ -101989,16 +101989,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "측정 전 proposed ADR을 작성하고 결론이 뒤집히는 조건을 명시하세요.",
+          "측정 전 단계에서 결정 기록 초안에 무엇을 넣을까? 어떤 변화가 생기면 결정을 다시 검토할까?",
         answerChecklist: [
-          "요구사항",
-          "baseline",
-          "candidate",
-          "미측정 표시",
-          "정확성 탈락 조건",
-          "rollback",
-          "workload·장치·release 변화",
-          "재시험",
+          "요구 사항을 적는다.",
+          "기준을 고정한다.",
+          "후보에서 달라지는 점을 적는다.",
+          "측정 전임을 밝힌다.",
+          "답이 다르면 기각한다.",
+          "되돌릴 방법을 확인한다.",
+          "입력 분포와 장비, 판본의 변화를 확인한다.",
+          "조건이 바뀌면 다시 시험한다.",
         ],
         requiredConcepts: ["lsm-profile-release-gate"],
         sectionId: "decision",
@@ -102009,37 +102009,37 @@ export const ARTICLE_LEARNING: Readonly<
         title: "RocksDB 공식 Wiki · Write Stalls",
         href: "https://github.com/facebook/rocksdb/wiki/Write-Stalls",
         problem:
-          "Memtable·L0·pending compaction bytes가 쓰기를 늦추거나 멈추는 조건을 확인합니다.",
-        contribution: "세 write-stall 원인과 관측 지점을 제공합니다.",
-        assumptions: "실제 적용 release와 options dump를 별도로 고정합니다.",
+          "메모리 표 수와 L0 파일 수, 병합 대기량이 언제 쓰기를 늦추거나 멈추게 할까?",
+        contribution: "쓰기 제한의 세 원인과 각각을 확인할 위치를 알려 준다.",
+        assumptions: "실제로 쓰는 판본을 정하고 설정 전체를 출력한 기록을 보관한다.",
         evidenceScope:
-          "선택한 RocksDB 설정에서 write stall을 분류하고 원인을 추적할 공식 진단 경로의 존재입니다.",
+          "정해진 록스디비 설정에서 쓰기 제한의 원인을 분류하고 확인하는 방법을 다룬다.",
         notClaim:
-          "대상 서비스의 적정 임계값이나 성능 우위를 증명하지 않습니다.",
+          "실제 서비스에 맞는 기준값과 성능 차이는 따로 측정해야 한다.",
         sectionId: "evidence",
       },
       {
         title: "RocksDB 공식 Wiki · Basic Operations",
         href: "https://github.com/facebook/rocksdb/wiki/Basic-Operations",
         problem:
-          "WriteOptions의 WAL·sync 설정이 어떤 장애 경계를 만드는지 확인합니다.",
+          "WriteOptions에서 WAL과 동기화를 설정하면 어떤 장애까지 복구할 수 있을까?",
         contribution:
-          "Process crash와 machine crash에서의 복구 범위를 구분합니다.",
-        assumptions: "운영체제·filesystem·장치의 flush 계약은 별도 시험합니다.",
-        evidenceScope: "공식 API가 설명하는 내구성 경계입니다.",
-        notClaim: "특정 장치의 power-loss 안전성을 자동 보장하지 않습니다.",
+          "프로그램만 종료됐을 때와 장비가 멈췄을 때의 복구 범위를 구분한다.",
+        assumptions: "운영체제와 파일 시스템, 장치에서 동기화한 기록이 실제로 남는지 따로 시험한다.",
+        evidenceScope: "공식 API에서 설명하는 설정별 내구성 조건을 확인할 수 있다.",
+        notClaim: "특정 장치에서 전원이 나갔을 때 실제로 복구할 수 있는지는 따로 확인한다.",
         sectionId: "evidence",
       },
       {
         title: "facebook/rocksdb pinned source 2dc6bc5",
         href: "https://github.com/facebook/rocksdb/tree/2dc6bc51b498c7fcae16e78a54de9058181c8b75",
         problem:
-          "Option 기본값, WAL·memtable 순서, snapshot-aware compaction과 stall 분기를 고정합니다.",
+          "기본 설정, WAL과 메모리 표에 기록하는 순서, 스냅숏을 보존하는 병합과 쓰기 제한 조건을 확인한다.",
         contribution:
-          "실험 baseline이 참조할 exact source snapshot을 제공합니다.",
-        assumptions: "Commit 2dc6bc5와 build·filesystem profile을 고정합니다.",
-        evidenceScope: "선택 commit의 구현과 기본값입니다.",
-        notClaim: "대상 환경의 성능·복구 결과를 대신하지 않습니다.",
+          "시험의 기준으로 쓸 소스 판본과 해당 구현을 제공한다.",
+        assumptions: "커밋 2dc6bc5와 빌드 환경, 파일 시스템 설정을 고정한다.",
+        evidenceScope: "이 판본에서 사용하는 코드와 기본값에 해당한다.",
+        notClaim: "대상 환경에서의 성능과 복구 결과는 별도로 측정해야 한다.",
         sectionId: "evidence",
       },
     ],
@@ -102047,26 +102047,26 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/mdbx-internals": {
     entryLevel: true,
     entryNote:
-      "Reader R1이 page 42를 보는 동안 writer가 같은 key를 바꾸는 한 transaction trace로 mmap·Copy-on-Write·MVCC를 설명하므로 OS·DB 선행 지식을 가정하지 않습니다.",
+      "R1이 42번 페이지를 읽는 동안 같은 키의 값이 바뀐다. 이 예에서 운영체제와 데이터베이스의 역할을 하나씩 설명하므로 두 분야를 미리 공부할 필요는 없다.",
     coreIdea:
-      "MDBX는 memory-mapped paged B+ tree와 Copy-on-Write generations으로 여러 reader snapshot과 한 writer를 조정하고 meta가 새 root를 publish합니다. Mmap·page residency·transaction visibility·stable-media durability는 서로 다른 경계입니다.",
+      "MDBX는 파일을 가상 주소에 연결하고 B+ 트리를 페이지 단위로 저장한다. 한 번에 한 작업이 바뀐 경로를 복사해 새 뿌리를 공개한다. 여러 읽기 작업은 각자 고른 시점의 값을 본다. 주소 연결과 메모리 점유, 새 기록이 보이는 시점, 정전 뒤에도 기록이 남는 조건은 각각 다르다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "mdbx-mmap-paged-btree-boundary",
-        role: "Mapped file page와 logical B+ tree lookup·page fault 경계를 설명합니다.",
+        role: "가상 주소에 연결한 파일에서 B+ 트리를 따라가다가 언제 페이지 폴트가 나는지 설명한다.",
       },
       {
         id: "mdbx-copy-on-write-meta-commit",
-        role: "변경 path와 meta/root generation publish를 소유합니다.",
+        role: "바뀐 경로를 복사한 뒤 새 뿌리를 가리키는 메타데이터를 공개한다.",
       },
       {
         id: "mdbx-mvcc-single-writer-reader-snapshot",
-        role: "One writer·many readers와 reclamation horizon을 설명합니다.",
+        role: "한 번에 하나씩 쓰면서 여러 작업이 읽는 방식과 예전 페이지의 회수 기준을 설명한다.",
       },
       {
         id: "mdbx-dupsort-ordered-multivalue",
-        role: "한 key의 ordered duplicate values와 cursor semantics를 고정합니다.",
+        role: "키 하나에 속한 여러 값의 순서와 커서의 이동 규칙을 정한다.",
       },
     ],
     conceptExplanations: [
@@ -102074,75 +102074,75 @@ export const ARTICLE_LEARNING: Readonly<
         id: "mdbx-mmap-paged-btree-boundary",
         sectionId: "page-map",
         intuition:
-          "File bytes를 process address space에서 page처럼 보지만 필요한 page가 RAM에 있다는 뜻은 아닙니다.",
+          "파일의 내용을 프로그램의 주소 공간에 페이지 단위로 연결한다. 필요한 페이지가 모두 RAM에 올라와 있을 필요는 없다.",
         workedExample:
-          "Root page 1→branch page 8→leaf page 42의 key lookup은 세 mapped pages를 따라가며 cold 상태에서는 page fault가 I/O를 만들 수 있습니다.",
+          "뿌리 1에서 가지 8을 거쳐 잎 42로 가는 동안 세 페이지를 찾는다. 메모리에 없는 페이지에 접근하면 페이지 폴트가 나서 저장 장치를 읽을 수 있다.",
         boundary:
-          "Page size, map geometry, OS cache state와 read transaction lifetime을 구분합니다.",
+          "페이지 크기와 연결한 주소 범위, 운영체제 캐시의 상태와 읽기 작업의 지속 시간을 따로 살핀다.",
         counterexample:
-          "File이 100GB mapped됐다는 사실을 RSS 100GB 또는 0 I/O라고 해석하면 틀립니다.",
+          "100GB 파일을 연결했다는 이유로 실제 메모리 점유량이 100GB이거나 입출력이 0이라고 판단하면 틀린다.",
       },
       {
         id: "mdbx-copy-on-write-meta-commit",
         sectionId: "transaction",
         intuition:
-          "Writer는 R1이 보는 old path를 덮지 않고 새 leaf·ancestors를 만든 뒤 새 root를 공개합니다.",
+          "쓰는 쪽은 R1이 읽는 경로를 남기고 새 잎과 그 위의 페이지를 만든 뒤 새 뿌리를 공개한다.",
         workedExample:
-          "R1이 txid100의 pages 1→8→42를 볼 때 writer101은 52→18→2를 만들고 meta에 root2와 txid101을 publish합니다. R1은 계속 old root를 봅니다.",
+          "R1은 100번에서 1→8→42를 읽는다. 101번은 52→18→2 순서로 만들고 메타데이터에 뿌리 2와 번호 101을 공개한다. R1은 여전히 뿌리 1에서 출발한다.",
         boundary:
-          "Meta visibility와 stable-media durability는 다른 경계입니다.",
+          "메타데이터를 읽을 수 있게 된 시점과 정전 뒤에도 기록이 남는 시점을 구분한다.",
         proofIdea:
-          "새 root 공개 전에는 old graph가 완전하고 공개 뒤에는 new graph가 완전하므로 reader가 half-updated path를 보지 않습니다.",
+          "새 뿌리를 공개하기 전에는 기존 경로가, 공개한 뒤에는 새 경로가 온전하다. 읽는 쪽은 덜 바뀐 경로를 따라가지 않는다.",
         counterexample:
-          "Old leaf42를 in-place 수정하면 txid100 reader의 snapshot이 중간에 변합니다.",
+          "잎 42를 제자리에서 고치면 100번을 읽던 쪽이 보는 값까지 도중에 바뀐다.",
       },
       {
         id: "mdbx-mvcc-single-writer-reader-snapshot",
         sectionId: "reclaim",
         intuition:
-          "Reader는 generation을 고정하고 writer는 직렬화됩니다. 가장 오래된 reader가 old page 재사용 시점을 제한합니다.",
+          "읽는 쪽은 각자 한 시점을 고정하고 쓰는 쪽은 차례대로 작업한다. 가장 오래된 읽기 작업이 언제 끝나는지에 따라 예전 페이지를 회수할 수 있는 시점이 달라진다.",
         workedExample:
-          "Active reader txids가 100과 103이고 writer가 105를 commit해도 txid100이 볼 수 있는 retired pages는 R1이 끝나기 전 재사용하지 않습니다.",
+          "100번과 103번을 읽고 있다. 105번까지 기록을 확정해도 100번의 R1이 끝날 때까지 R1이 볼 수 있는 페이지는 다시 쓰지 않는다.",
         boundary:
-          "Stale reader detection·process liveness·reader slots의 세부는 pinned release에 따릅니다.",
+          "읽기 작업의 등록이 아직 유효한지와 프로세스가 살아 있는지 확인하는 방법, 등록 칸을 다루는 절차는 고정한 판본을 따른다.",
         counterexample:
-          "Long reader를 무시하고 page를 재사용하면 같은 address가 다른 record를 가리켜 snapshot이 손상됩니다.",
+          "오래 읽는 작업을 무시하고 페이지를 다시 쓰면 같은 주소가 다른 항목을 가리켜 스냅숏이 깨진다.",
       },
       {
         id: "mdbx-dupsort-ordered-multivalue",
         sectionId: "dupsort",
         intuition:
-          "DUPSORT는 values를 bag으로 두지 않고 key 내부의 두 번째 ordered domain으로 둡니다.",
+          "DUPSORT에서는 키에 순서가 있고 같은 키의 여러 값에도 순서가 있다.",
         workedExample:
-          "key A 아래 values [2,5,9]에서 next-duplicate는 2→5→9이고 next-key는 B로 이동합니다.",
+          "키 A의 값이 [2,5,9]일 때 같은 키 안에서 다음 값으로 가면 2→5→9 순서다. 다음 키로 가면 B가 나온다.",
         boundary:
-          "Key/value codec와 duplicate comparator, fixed-size flags를 schema에 pin합니다.",
+          "키와 값을 바이트로 바꾸는 방식, 중복 값의 비교 규칙과 고정 길이 설정을 저장 형식에 명시한다.",
         counterexample:
-          "Numeric little-endian bytes를 lexicographic comparator로 읽으면 256과 2의 기대 순서가 달라질 수 있습니다.",
+          "리틀 엔디언으로 쓴 바이트를 사전순으로 비교하면 256이 2보다 앞설 수 있다.",
       },
     ],
     conceptStages: [
       {
-        label: "00 page index",
-        relation: "Generic B+ page fanout을 재사용합니다.",
+        label: "00 페이지 색인",
+        relation: "B+ 트리에서 페이지 하나가 가리키는 자식 수를 다시 살펴본다.",
         concepts: [
           "bplus-page-fanout-height-bound",
           "mdbx-mmap-paged-btree-boundary",
         ],
       },
       {
-        label: "01 CoW",
-        relation: "새 page graph와 meta root를 publish합니다.",
+        label: "01 쓰기 시 복사",
+        relation: "새 경로와 뿌리를 가리키는 메타데이터를 공개한다.",
         concepts: ["mdbx-copy-on-write-meta-commit"],
       },
       {
-        label: "02 MVCC",
-        relation: "Reader generations과 one writer, page 회수를 분리합니다.",
+        label: "02 시점별 읽기",
+        relation: "읽는 시점과 한 번에 하나씩 진행하는 쓰기, 페이지 회수의 관계를 살핀다.",
         concepts: ["mdbx-mvcc-single-writer-reader-snapshot"],
       },
       {
-        label: "03 schema",
-        relation: "Typed table·DUPSORT ordering을 연결합니다.",
+        label: "03 저장 형식",
+        relation: "표의 자료형과 DUPSORT의 정렬 규칙을 연결한다.",
         concepts: [
           "reth-typed-table-codec-schema",
           "mdbx-dupsort-ordered-multivalue",
@@ -102153,26 +102153,26 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Root1→branch8→leaf42 lookup에서 mmap과 page fault의 역할을 구분하세요.",
+          "뿌리 1에서 가지 8을 거쳐 잎 42를 찾을 때 mmap과 페이지 폴트가 각각 하는 일은 무엇일까?",
         answerChecklist: [
-          "virtual mapping",
-          "three logical pages",
-          "not all resident",
-          "cold page fault",
-          "OS cache",
+          "mmap은 파일 위치를 가상 주소에 연결한다.",
+          "세 페이지를 따라간다.",
+          "세 장이 모두 메모리에 있을 필요는 없다.",
+          "없으면 페이지 폴트가 날 수 있다.",
+          "운영체제 캐시 상태에 따라 장치를 읽는다.",
         ],
         requiredConcepts: ["mdbx-mmap-paged-btree-boundary"],
         sectionId: "page-map",
       },
       {
         level: "basic",
-        question: "100GB mmap이 곧 RSS 100GB가 아닌 이유를 쓰세요.",
+        question: "100GB 파일을 mmap으로 연결해도 실제 메모리 점유량이 바로 100GB가 되지 않는 이유는 무엇일까?",
         answerChecklist: [
-          "address range",
-          "resident subset",
-          "demand paging",
-          "RSS",
-          "page faults",
+          "가상 주소 범위는 100GB다.",
+          "그중 일부만 메모리에 있을 수 있다.",
+          "필요할 때 페이지를 불러온다.",
+          "RSS는 실제 메모리 점유량을 나타낸다.",
+          "접근 중에 페이지 폴트가 날 수 있다.",
         ],
         requiredConcepts: ["mdbx-mmap-paged-btree-boundary"],
         sectionId: "page-map",
@@ -102180,13 +102180,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Reader txid100과 writer101의 old/new page path를 예로 CoW를 설명하세요.",
+          "R1은 100번을 읽고 101번은 새로 쓴다. 쓰기 시 복사를 거치면 두 경로가 어떻게 달라질까?",
         answerChecklist: [
-          "old 1/8/42",
-          "new 52/18/2",
-          "no in-place overwrite",
-          "meta root2",
-          "reader stays old",
+          "100번은 1→8→42를 읽는다.",
+          "101번은 52→18→2 순서로 만든다.",
+          "기존 경로를 덮지 않는다.",
+          "메타데이터에 뿌리 2를 공개한다.",
+          "R1은 계속 뿌리 1을 읽는다.",
         ],
         requiredConcepts: ["mdbx-copy-on-write-meta-commit"],
         sectionId: "transaction",
@@ -102194,13 +102194,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "한 writer와 여러 readers가 동시에 진행 가능한 이유를 쓰세요.",
+          "쓰기 하나와 읽기 여러 건이 함께 진행될 수 있는 이유는 무엇일까?",
         answerChecklist: [
-          "writer serialized",
-          "reader generation",
-          "immutable old pages",
-          "published meta",
-          "no mixed path",
+          "쓰기 작업은 한 번에 하나씩 진행한다.",
+          "읽기 작업은 각자 세대를 고른다.",
+          "기존 페이지를 보존한다.",
+          "새 메타데이터로 시작점을 바꾼다.",
+          "어느 쪽도 덜 바뀐 경로를 보지 않는다.",
         ],
         requiredConcepts: ["mdbx-mvcc-single-writer-reader-snapshot"],
         sectionId: "transaction",
@@ -102208,13 +102208,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Active reader txids 100·103일 때 old page reclamation horizon을 설명하세요.",
+          "100번과 103번을 읽고 있을 때 예전 페이지는 어느 시점을 기준으로 회수할까?",
         answerChecklist: [
-          "oldest=100",
-          "pages needed by 100 retained",
-          "reader end",
-          "then reuse",
-          "long reader cost",
+          "가장 오래된 시점은 100번이다.",
+          "100번이 읽을 수 있는 페이지는 남긴다.",
+          "R1이 끝나면 기준은 103으로 바뀐다.",
+          "다른 회수 조건까지 맞으면 다시 쓴다.",
+          "오래 읽으면 새 공간이 더 필요할 수 있다.",
         ],
         requiredConcepts: ["mdbx-mvcc-single-writer-reader-snapshot"],
         sectionId: "reclaim",
@@ -102222,12 +102222,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "DUPSORT key A values [2,5,9]에서 duplicate cursor와 next-key cursor를 구분하세요.",
+          "키 A의 값이 [2,5,9]일 때 같은 키에서 다음 값으로 가는 동작과 다음 키로 가는 동작은 어떻게 다를까?",
         answerChecklist: [
-          "2 to5 to9",
-          "same A",
-          "next key B",
-          "comparator pinned",
+          "값은 2→5→9로 바뀐다.",
+          "키는 A로 유지된다.",
+          "다음 키로 가면 B가 나온다.",
+          "중복 값의 비교 규칙을 고정한다.",
         ],
         requiredConcepts: ["mdbx-dupsort-ordered-multivalue"],
         sectionId: "dupsort",
@@ -102235,27 +102235,27 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "CoW와 meta publish가 half-updated reader path를 막는 설명과 in-place 반례를 쓰세요.",
+          "쓰기 시 복사와 새 뿌리의 공개가 어떻게 덜 바뀐 경로를 숨길까? 잎을 제자리에서 덮으면 어떻게 될까?",
         answerChecklist: [
-          "old graph complete",
-          "new graph complete",
-          "publish new root",
-          "reader pins generation",
-          "in-place corrupts snapshot",
+          "기존 경로를 온전히 남긴다.",
+          "새 경로도 온전히 만든다.",
+          "마지막에 새 뿌리를 공개한다.",
+          "읽는 쪽은 각자 고른 시점을 유지한다.",
+          "제자리에서 덮으면 기존 스냅숏이 깨진다.",
         ],
         requiredConcepts: ["mdbx-copy-on-write-meta-commit"],
         sectionId: "transaction",
       },
       {
         level: "advanced",
-        question: "Long reader가 file/map growth를 유발하는 경로를 설명하세요.",
+        question: "읽기가 오래 이어지면 왜 파일과 연결할 주소 범위가 커질 수 있을까?",
         answerChecklist: [
-          "oldest reader",
-          "retired pages pinned",
-          "free pages unavailable",
-          "new pages",
-          "map growth",
-          "reader end",
+          "가장 오래된 읽기 시점이 그대로다.",
+          "예전 페이지를 남겨야 한다.",
+          "바로 다시 쓸 페이지가 줄어든다.",
+          "새 페이지가 더 필요해진다.",
+          "파일과 연결할 범위가 커질 수 있다.",
+          "읽기가 끝나면 회수 기준이 바뀔 수 있다.",
         ],
         requiredConcepts: ["mdbx-mvcc-single-writer-reader-snapshot"],
         sectionId: "reclaim",
@@ -102263,14 +102263,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Mapped address·transaction visibility·stable-media durability를 한 사례에서 구분하세요.",
+          "한 기록이 가상 주소로 연결되고 다른 읽기 작업에 보인 뒤 정전에도 남기까지 각각 어떤 조건이 필요할까?",
         answerChecklist: [
-          "virtual mapping",
-          "resident page separate",
-          "meta selects root",
-          "reader generation",
-          "sync/filesystem separate",
-          "no durability inference",
+          "mmap이 파일과 가상 주소를 연결한다.",
+          "그중 메모리에 올라온 부분은 따로 확인한다.",
+          "메타데이터가 뿌리를 정한다.",
+          "읽는 쪽은 고른 세대를 따른다.",
+          "동기화 방식과 파일 시스템의 동작을 확인한다.",
+          "보인다는 사실만으로 정전 뒤의 보존을 알 수 없다.",
         ],
         requiredConcepts: [
           "mdbx-mmap-paged-btree-boundary",
@@ -102281,14 +102281,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "DUPSORT에서 codec과 comparator가 달라질 때 point lookup과 iteration이 함께 깨지는 반례를 설계하세요.",
+          "DUPSORT에서 저장할 때와 찾을 때의 비교 규칙이 다르면 한 건을 찾는 결과와 순서대로 읽는 결과가 어떻게 달라질까?",
         answerChecklist: [
-          "same bytes",
-          "little endian numbers",
-          "lexicographic order",
-          "numeric expectation",
-          "cursor order",
-          "schema contract",
+          "같은 바이트를 서로 다르게 해석한다.",
+          "리틀 엔디언으로 256과 2를 저장한다.",
+          "사전순으로는 00이 02보다 앞선다.",
+          "숫자로는 2가 256보다 작다.",
+          "커서가 256을 먼저 읽고 다른 순서로 찾으면 한 건도 놓칠 수 있다.",
+          "저장할 때와 찾을 때 변환과 비교 규칙을 맞춘다.",
         ],
         requiredConcepts: ["mdbx-dupsort-ordered-multivalue"],
         sectionId: "failure",
@@ -102300,39 +102300,39 @@ export const ARTICLE_LEARNING: Readonly<
           "Howard Chu · MDB: A Memory-Mapped Database and Backend for OpenLDAP",
         href: "https://www.openldap.org/pub/hyc/mdb-paper.pdf",
         problem:
-          "Read-heavy embedded database에서 locking·copy overhead를 줄인 transactional B+ tree를 설계",
+          "읽기가 잦은 내장형 데이터베이스에서 잠금과 복사 비용을 줄이면서 트랜잭션을 지원하는 B+ 트리를 설계한다.",
         contribution:
-          "Memory mapping·Copy-on-Write·MVCC·single-writer design foundation 제시",
-        assumptions: "LMDB paper의 OS/page/transaction model",
+          "메모리 연결과 쓰기 시 복사, 여러 시점의 읽기와 한 번에 하나씩 쓰는 구조를 설명한다.",
+        assumptions: "LMDB 논문이 가정한 운영체제와 페이지, 트랜잭션 모형을 따른다.",
         evidenceScope:
-          "MDBX가 계승한 paged mmap·CoW architecture의 primary background",
+          "MDBX가 이어받은 페이지 단위의 파일 연결과 쓰기 시 복사의 설계 배경을 확인한다.",
         notClaim:
-          "현재 libmdbx API·meta format·durability flags와 동일하다고 주장하지 않음",
+          "지금의 libmdbx API와 메타데이터 형식, 내구성 설정은 달라질 수 있다.",
         sectionId: "paper-lmdb-2011",
       },
       {
         title: "Mithril-mine/libmdbx v0.14.3 source f7a3a93",
         href: "https://github.com/Mithril-mine/libmdbx/tree/f7a3a9323cacacfa9dc6137ae7a7252a67744ff0",
         problem:
-          "MDBX transaction·page·meta·reader table·DUPSORT implementation seam을 고정",
+          "MDBX의 트랜잭션과 페이지, 메타데이터, 읽기 작업 목록과 DUPSORT 구현을 확인한다.",
         contribution:
-          "2026-08-09 release의 exact source·tests·documentation snapshot 제공",
-        assumptions: "Commit f7a3a93와 build options를 고정",
-        evidenceScope: "선택 release의 implementation/API behavior",
+          "2026년 8월 9일 공개한 판본의 소스와 시험 코드, 문서를 함께 제공한다.",
+        assumptions: "소스 커밋 f7a3a93과 빌드 설정을 고정한다.",
+        evidenceScope: "선택한 판본의 구현과 API가 실제로 어떻게 동작하는지 살핀다.",
         notClaim:
-          "모든 platform power-loss guarantee나 workload 성능 우위를 보장하지 않음",
+          "모든 환경에서 정전 뒤에 같은 결과가 남는지나 특정 작업의 성능이 앞서는지는 따로 확인해야 한다.",
         sectionId: "paper-libmdbx-source",
       },
       {
         title: "libmdbx v0.14.3 mdbx.h",
         href: "https://github.com/Mithril-mine/libmdbx/blob/f7a3a9323cacacfa9dc6137ae7a7252a67744ff0/mdbx.h",
-        problem: "Transaction·reader·map·DUPSORT 공개 API의 정확한 계약을 확인",
+        problem: "트랜잭션과 읽기 작업, 파일 연결과 DUPSORT의 공개 API가 약속하는 범위를 확인한다.",
         contribution:
-          "Read/write transaction, reader lag, map-full, sync mode와 cursor operation을 고정",
-        assumptions: "v0.14.3 public header",
+          "읽기와 쓰기, 읽는 시점의 지연, 공간 부족과 동기화 설정, 커서 이동 규칙을 명시한다.",
+        assumptions: "libmdbx v0.14.3에서 공개한 헤더의 선언을 기준으로 한다.",
         evidenceScope:
-          "선택 release에서 공개 API와 각 flag·error·cursor operation이 약속하는 기능 범위",
-        notClaim: "대상 장비의 crash 결과를 측정하지 않음",
+          "고정한 판본의 공개 API와 각 설정, 오류와 커서 동작에 한정한다.",
+        notClaim: "대상 장비에서 실제로 중단했다가 복구한 결과는 측정하지 않았다.",
         sectionId: "paper-libmdbx-header",
       },
     ],
@@ -102340,31 +102340,31 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/mdbx-validation": {
     entryLevel: false,
     entryNote:
-      "MDBX 개념 글의 mapped page, CoW/meta, reader reclamation과 DUPSORT anchor에서 시작해 운영 변경 검증만 다룹니다.",
+      "MDBX의 파일 연결과 쓰기 시 복사, 메타데이터 공개와 페이지 회수, DUPSORT의 순서를 배운 뒤에 읽는다. 여기서는 운영 조건을 바꾸기 전에 확인할 사항을 다룬다.",
     coreIdea:
-      "MDBX release와 sync 설정은 source·build·filesystem·storage·trace를 고정하고 commit 경계별 중단 뒤 선택된 generation과 모든 rows를 oracle에 대조한 다음, long reader·map-full·DUPSORT 경계와 latency를 통과해야 채택할 수 있습니다.",
+      "MDBX의 판본과 동기화 설정을 바꿀 때는 소스와 빌드, 파일 시스템과 장치, 작업 순서를 고정한다. 기록을 확정하는 단계마다 중단한 뒤 다시 연 세대와 전체 행을 대조한다. 긴 읽기와 공간 부족, DUPSORT의 순서와 응답 시간까지 확인한 뒤에야 변경안을 채택할 수 있다.",
     assumedKnowledge: [
       {
         id: "mdbx-mmap-paged-btree-boundary",
-        role: "Mapped page·resident·page fault를 같은 지표로 섞지 않습니다.",
+        role: "파일에 연결한 페이지와 실제로 메모리에 있는 페이지, 페이지 폴트를 따로 센다.",
       },
       {
         id: "mdbx-copy-on-write-meta-commit",
-        role: "Data page·meta 공개와 stable-media 경계의 kill point를 나눕니다.",
+        role: "페이지를 만들고 메타데이터를 공개하고 기록을 장치에 남기는 단계마다 중단 지점을 나눈다.",
       },
       {
         id: "mdbx-mvcc-single-writer-reader-snapshot",
-        role: "Long reader와 retired page·map growth 경로를 검사합니다.",
+        role: "읽기가 길어질 때 예전 페이지를 회수하지 못해 연결 범위가 커지는지 살핀다.",
       },
       {
         id: "mdbx-dupsort-ordered-multivalue",
-        role: "Codec·comparator·duplicate cursor의 기대 결과를 oracle에 고정합니다.",
+        role: "바이트 표현과 비교 규칙, 중복 값을 읽는 커서의 기대 결과를 대조표에 적는다.",
       },
     ],
     introducedHere: [
       {
         id: "mdbx-durability-release-gate",
-        role: "Pinned release와 sync·filesystem·storage 조건에서 commit·중단·재실행·복구·rollback을 판정합니다.",
+        role: "판본과 동기화 방식, 파일 시스템과 장치를 고정한 뒤 기록 확정과 중단, 재실행과 복구, 이전 상태로 되돌리는 과정을 확인한다.",
       },
     ],
     conceptExplanations: [
@@ -102372,37 +102372,37 @@ export const ARTICLE_LEARNING: Readonly<
         id: "mdbx-durability-release-gate",
         sectionId: "experiment",
         intuition:
-          "Commit 성공 횟수보다 다시 연 generation과 전체 논리 rows가 같은 시점을 가리키는지를 먼저 검사합니다.",
+          "기록에 성공한 횟수를 세기 전에 다시 열린 세대와 모든 행이 같은 시점의 것인지 확인한다.",
         workedExample:
-          "Data-page 생성, meta 공개와 sync 전후에서 candidate process를 종료하고 reopen이 고른 txid·root·rows를 commit receipt와 독립 ordered multimap에 대조합니다.",
+          "데이터 페이지 생성과 메타데이터 공개, 동기화 전후에 시험 프로그램을 종료한다. 다시 연 뒤 트랜잭션 번호와 뿌리, 전체 행을 확정 내역과 독립적으로 정렬한 다중 맵에 대조한다.",
         boundary:
-          "Process kill과 power-loss model을 구분하고 release·build·sync·filesystem·device·trace를 고정합니다.",
+          "프로그램 중단과 전원 장애를 따로 시험한다. 판본과 빌드, 동기화 설정과 파일 시스템, 장치와 작업 순서를 고정한다.",
         counterexample:
-          "SIGKILL 뒤 파일이 열렸다는 사실만으로 정전 내구성과 DUPSORT 순서, long-reader 공간 안전성을 증명할 수 없습니다.",
+          "SIGKILL 뒤에 파일이 열려도 정전 뒤의 내구성이나 DUPSORT 순서, 읽기가 길 때의 공간 한도는 따로 살펴야 한다.",
       },
     ],
     conceptStages: [
       {
-        label: "00 pin",
-        relation: "Release·build·sync·filesystem·storage·trace를 고정합니다.",
+        label: "00 조건 고정",
+        relation: "판본과 빌드, 동기화 설정과 파일 시스템, 장치와 작업 순서를 고정한다.",
         concepts: ["mdbx-durability-release-gate"],
       },
       {
-        label: "01 baseline",
-        relation: "정상 commit·abort·reopen receipt를 만듭니다.",
+        label: "01 기준 설정",
+        relation: "기록 확정과 취소, 다시 열기가 정상일 때의 결과를 남긴다.",
         concepts: [
           "mdbx-copy-on-write-meta-commit",
           "mdbx-durability-release-gate",
         ],
       },
       {
-        label: "02 fault",
-        relation: "Process와 power-loss 경계를 나눠 중단합니다.",
+        label: "02 중단 시험",
+        relation: "프로그램을 멈출 때와 전원 장애를 별개로 시험한다.",
         concepts: ["mdbx-durability-release-gate"],
       },
       {
-        label: "03 boundaries",
-        relation: "Long reader·map-full·DUPSORT를 검사합니다.",
+        label: "03 한도와 순서",
+        relation: "오랜 읽기와 공간 부족, DUPSORT를 시험한다.",
         concepts: [
           "mdbx-mvcc-single-writer-reader-snapshot",
           "mdbx-dupsort-ordered-multivalue",
@@ -102410,93 +102410,93 @@ export const ARTICLE_LEARNING: Readonly<
         ],
       },
       {
-        label: "04 decision",
-        relation: "증거·rollback·반증 조건을 ADR에 남깁니다.",
+        label: "04 채택 여부",
+        relation: "설계 결정 기록에 근거와 복구 방법, 결정을 바꿀 조건을 남긴다.",
         concepts: ["mdbx-durability-release-gate"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "MDBX 비교 run manifest에 고정할 값을 쓰세요.",
+        question: "MDBX를 비교할 때 실행 기록표에 무엇을 적어야 할까?",
         answerChecklist: [
-          "release/SHA",
-          "build options",
-          "sync mode",
-          "page/map geometry",
-          "filesystem/mount",
-          "storage/cache",
-          "trace/seed",
-          "oracle digest",
+          "판본과 소스 커밋을 적는다.",
+          "빌드 옵션을 고정한다.",
+          "동기화 설정을 기록한다.",
+          "페이지 크기와 연결 범위를 적는다.",
+          "파일 시스템과 마운트 옵션을 기록한다.",
+          "저장 장치와 캐시 조건을 맞춘다.",
+          "작업 순서와 난수 시드를 남긴다.",
+          "기대 결과의 요약값을 기록한다.",
         ],
         requiredConcepts: ["mdbx-durability-release-gate"],
         sectionId: "environment",
       },
       {
         level: "basic",
-        question: "DB state와 기대 rows의 authoritative writer를 구분하세요.",
+        question: "데이터베이스에 쓰는 쪽과 기대하는 행을 기록하는 쪽은 각각 누구일까?",
         answerChecklist: [
-          "libmdbx writes DB",
-          "oracle runner writes expected rows",
-          "fault harness does not edit DB",
-          "collector read-only",
-          "ADR owner",
+          "libmdbx가 데이터베이스를 쓴다.",
+          "대조표 작성기가 기대하는 행을 기록한다.",
+          "중단 도구는 파일을 고치지 않는다.",
+          "수집기는 읽기만 한다.",
+          "서비스 담당 팀이 설계 결정을 기록한다.",
         ],
         requiredConcepts: ["mdbx-durability-release-gate"],
         sectionId: "ownership",
       },
       {
         level: "basic",
-        question: "왜 durable baseline에서 한 축만 바꿔야 하나요?",
+        question: "기본 동기화 설정에서 조건을 하나만 바꾸는 이유는 무엇일까?",
         answerChecklist: [
-          "same trace",
-          "one variable",
-          "cause attribution",
-          "reproducible",
-          "rollback target",
+          "같은 순서로 작업한다.",
+          "조건을 하나만 바꾼다.",
+          "결과가 달라진 원인을 구분한다.",
+          "같은 조건에서 재현한다.",
+          "되돌아갈 기준을 남긴다.",
         ],
         requiredConcepts: ["mdbx-durability-release-gate"],
         sectionId: "baseline",
       },
       {
         level: "basic",
-        question: "Process kill과 power-loss 시험의 차이를 설명하세요.",
+        question: "프로그램을 종료한 결과만으로 정전을 견딜 수 있다고 말하기 어려운 이유는 무엇일까?",
         answerChecklist: [
-          "process only",
-          "kernel/filesystem alive",
-          "device cache",
-          "flush ordering",
-          "VM/test node",
-          "do not generalize",
+          "종료 대상은 시험 프로그램뿐이다.",
+          "커널과 파일 시스템은 계속 동작할 수 있다.",
+          "장치 캐시에 기록이 남을 수 있다.",
+          "장치가 기록을 내보내는 순서를 확인한다.",
+          "가상 장비나 전용 환경에서 정전을 따로 시험한다.",
+          "프로그램 중단 결과를 정전으로 일반화하지 않는다.",
         ],
         requiredConcepts: ["mdbx-durability-release-gate"],
         sectionId: "experiment",
       },
       {
         level: "basic",
-        question: "Reopen 뒤 반드시 대조할 상태를 쓰세요.",
+        question: "다시 연 뒤 어떤 상태를 확인해야 할까?",
         answerChecklist: [
-          "selected txid",
-          "root",
-          "all rows",
-          "DUPSORT order",
-          "commit receipt",
-          "no mixed generation",
+          "고른 트랜잭션 번호를 확인한다.",
+          "어느 뿌리인지 본다.",
+          "모든 행을 비교한다.",
+          "DUPSORT에서 중복 값의 순서를 본다.",
+          "확정 내역과 대조한다.",
+          "세대가 섞이면 기각한다.",
         ],
         requiredConcepts: ["mdbx-durability-release-gate"],
         sectionId: "experiment",
       },
       {
         level: "basic",
-        question: "Rollback에서 binary 외에 확인할 대상을 쓰세요.",
+        question: "이전 판본으로 되돌릴 때 실행 파일과 함께 무엇을 확인해야 할까?",
         answerChecklist: [
-          "database format",
-          "build/locking compatibility",
-          "datafile",
-          "lockfile",
-          "previous generation",
-          "backup",
-          "full row diff",
+          "데이터베이스 형식을 확인한다.",
+          "빌드와 잠금 방식의 호환성을 본다.",
+          "데이터 파일을 안전하게 열 수 있어야 한다.",
+          "잠금 파일도 확인한다.",
+          "이전 세대 사본을 준비한다.",
+          "검증한 백업에서 복구할 수도 있다.",
+          "모든 행을 다시 비교한다.",
         ],
         requiredConcepts: ["mdbx-durability-release-gate"],
         sectionId: "recovery",
@@ -102504,15 +102504,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Data page·meta·sync 전후 kill matrix와 기대 generation을 설계하세요.",
+          "페이지 기록과 메타데이터 공개, 동기화 전후로 중단 시점을 나누면 각 단계에서 어느 세대가 남아야 할까?",
         answerChecklist: [
-          "fixed trace",
-          "each kill point",
-          "acknowledged set",
-          "reopen",
-          "old or new coherent generation",
-          "oracle rows",
-          "repeat",
+          "같은 입력을 순서대로 쓴다.",
+          "세 단계의 전후를 나눠 멈춘다.",
+          "성공으로 응답한 쓰기와 설정별 보장 범위를 확인한다.",
+          "다시 열어 세대를 확인한다.",
+          "이전 세대나 새 세대 중 보장에 맞는 한 세대가 온전히 남아야 한다.",
+          "대조표와 모든 행을 비교한다.",
+          "같은 중단 일정으로 반복한다.",
         ],
         requiredConcepts: [
           "mdbx-copy-on-write-meta-commit",
@@ -102523,16 +102523,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Long reader와 map-full이 service latency로 전파되는 실험을 설계하세요.",
+          "읽기가 길어지고 공간이 모자랄 때 사용자 응답 시간이 어떻게 달라지는지 알려면 무엇을 재야 할까?",
         answerChecklist: [
-          "oldest reader",
-          "retired pages",
-          "map growth",
-          "geometry limit",
-          "write error",
-          "RSS/page faults",
-          "p99",
-          "recovery",
+          "가장 오래된 읽기를 유지한다.",
+          "회수하지 못한 페이지가 늘어나는지 본다.",
+          "주소 범위의 증가량을 잰다.",
+          "설정한 상한에 도달하는지 본다.",
+          "쓰기 오류를 확인한다.",
+          "RSS와 페이지 폴트를 기록한다.",
+          "사용자 응답 시간의 p99와 비교한다.",
+          "읽기 종료 뒤 회복되는지도 확인한다.",
         ],
         requiredConcepts: [
           "mdbx-mvcc-single-writer-reader-snapshot",
@@ -102542,16 +102542,16 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "advanced",
-        question: "DUPSORT codec·comparator 변경의 rollback gate를 설계하세요.",
+        question: "DUPSORT의 바이트 표현이나 비교 규칙을 바꿨다면 이전 판본으로 되돌리기 전에 무엇을 시험해야 할까?",
         answerChecklist: [
-          "same bytes",
-          "old/new comparator",
-          "cursor order",
-          "point lookup",
-          "duplicate delete",
-          "format compatibility",
-          "rebuild",
-          "receipt",
+          "같은 바이트를 준비한다.",
+          "이전 규칙과 새 규칙으로 비교한다.",
+          "커서 순서를 대조한다.",
+          "한 건을 찾는 시험도 한다.",
+          "중복 값을 지운 뒤 다시 본다.",
+          "저장 형식의 호환성을 확인한다.",
+          "호환되지 않으면 보존한 자료로 다시 만든다.",
+          "복구 내역을 남긴다.",
         ],
         requiredConcepts: [
           "mdbx-dupsort-ordered-multivalue",
@@ -102562,16 +102562,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "미측정 상태의 proposed ADR과 결론이 바뀌는 조건을 작성하세요.",
+          "측정 전의 설계 결정 기록에는 어떤 제안과 재검토 조건을 담아야 할까?",
         answerChecklist: [
-          "requirements",
-          "baseline",
-          "candidate",
-          "unmeasured",
-          "correctness reject",
-          "rollback",
-          "release/device/workload change",
-          "retest",
+          "손실 한도와 복구 목표 시간을 정한다.",
+          "기본 동기화 방식을 기준으로 둔다.",
+          "조건 하나만 바꾼 안을 제안한다.",
+          "아직 측정하지 않았다고 적는다.",
+          "정확성에 문제가 있으면 기각한다.",
+          "이전 판본과 자료로 복구할 방법을 남긴다.",
+          "판본이나 장치, 작업 내용이 바뀌면 재검토한다.",
+          "같은 시험을 반복한다.",
         ],
         requiredConcepts: ["mdbx-durability-release-gate"],
         sectionId: "decision",
@@ -102581,35 +102581,35 @@ export const ARTICLE_LEARNING: Readonly<
       {
         title: "Mithril-mine/libmdbx v0.14.3 source f7a3a93",
         href: "https://github.com/Mithril-mine/libmdbx/tree/f7a3a9323cacacfa9dc6137ae7a7252a67744ff0",
-        problem: "실험 대상 implementation과 release를 exact snapshot으로 고정",
-        contribution: "Source·tests·change log의 재현 가능한 기준선 제공",
-        assumptions: "v0.14.3 commit f7a3a93",
-        evidenceScope: "선택 release의 구현과 공개 시험",
-        notClaim: "대상 환경의 측정 결과를 대신하지 않음",
+        problem: "실험 대상의 판본과 구현을 한 시점으로 고정한다.",
+        contribution: "소스와 시험 코드, 변경 이력을 같은 조건에서 다시 확인할 수 있다.",
+        assumptions: "libmdbx v0.14.3의 소스 커밋 f7a3a93을 기준으로 한다.",
+        evidenceScope: "선택한 판본의 구현과 공개한 시험 범위에 한정한다.",
+        notClaim: "대상 장비에서 직접 측정한 복구와 성능 결과는 따로 필요하다.",
         sectionId: "evidence",
       },
       {
         title: "libmdbx v0.14.3 mdbx.h",
         href: "https://github.com/Mithril-mine/libmdbx/blob/f7a3a9323cacacfa9dc6137ae7a7252a67744ff0/mdbx.h",
-        problem: "Sync mode·transaction·reader·map·DUPSORT 계약을 고정",
-        contribution: "공개 API·flag와 오류 경계 제공",
-        assumptions: "v0.14.3 header와 같은 build",
+        problem: "동기화 방식과 트랜잭션, 읽기 작업과 주소 연결, DUPSORT의 보장 범위를 정한다.",
+        contribution: "공개 API의 설정에 따른 기능과 어떤 경우에 오류가 나는지 설명한다.",
+        assumptions: "v0.14.3의 공개 헤더에 맞춰 빌드한 조건을 가정한다.",
         evidenceScope:
-          "선택 release에서 sync mode·transaction·reader·map·DUPSORT API가 약속하는 기능과 오류 경계",
-        notClaim: "Filesystem·device의 실제 durability를 측정하지 않음",
+          "이 판본의 동기화 방식과 트랜잭션, 읽기와 주소 연결, DUPSORT API가 보장하는 기능과 오류에 한정한다.",
+        notClaim: "파일 시스템과 장치에서 실제로 기록이 남는지는 측정하지 않았다.",
         sectionId: "evidence",
       },
       {
         title: "libmdbx v0.14.3 README",
         href: "https://github.com/Mithril-mine/libmdbx/blob/f7a3a9323cacacfa9dc6137ae7a7252a67744ff0/README.md",
         problem:
-          "Single writer·readers·shadow paging·long-reader·container 조건을 확인",
+          "한 번에 하나씩 쓰는 구조와 동시 읽기, 페이지 복사와 긴 읽기, 컨테이너의 제약을 확인한다.",
         contribution:
-          "운영 시 구분해야 할 transaction 동시성·page 재사용·process와 container 제약을 공개",
-        assumptions: "선택 release documentation",
+          "트랜잭션을 함께 처리하는 조건과 페이지 재사용, 프로세스와 컨테이너의 제약을 설명한다.",
+        assumptions: "선택한 판본에서 공개한 설명 문서를 기준으로 한다.",
         evidenceScope:
-          "v0.14.3이 공식적으로 설명하는 architecture 특성, 알려진 제약과 process/container 운영 조건",
-        notClaim: "현재 서비스의 적합성이나 성능 우위를 증명하지 않음",
+          "v0.14.3이 설명하는 구조와 알려진 제약, 프로세스와 컨테이너의 운영 조건에 한정한다.",
+        notClaim: "현재 서비스에서 적합하다거나 성능이 우수하다는 근거로 쓸 수 없다.",
         sectionId: "evidence",
       },
     ],

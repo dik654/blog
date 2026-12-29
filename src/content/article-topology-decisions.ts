@@ -84,12 +84,26 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     "status": "reviewed",
     "reviewedAt": "2026-11-07"
   },
+  "blockchain/reth": {
+    "action": "keep",
+    "status": "reviewed",
+    "reviewedAt": "2026-12-29",
+    "rationale": "한 블록을 받은 실행 노드가 거래를 검증하고 상태를 저장한 뒤 해당 블록의 잔액을 돌려주는 과정을 따라간다. 요청을 받는 두 경로와 기준 블록 변경도 같은 잔액을 해석하는 데 필요하다.",
+    "sharedGate": "블록 식별자와 실행 전후 상태, 읽기 기준이 처음부터 끝까지 일치해야 한다. 노드가 검증한 결과와 합의 쪽에서 정한 기준을 구분한다."
+  },
+  "blockchain/reth-chainspec": {
+    "action": "keep",
+    "status": "reviewed",
+    "reviewedAt": "2026-12-29",
+    "rationale": "체인 번호가 같아도 초기 장부와 적용할 규칙이 다를 수 있다는 하나의 질문을 초기 계정과 규칙 변경 시각으로 확인한다.",
+    "sharedGate": "번호 777을 고정한 두 사례에서 앨리스의 잔액 100과 101을 비교한다. 같은 규칙을 시각 1,000 직전과 그 시각, 직후에 각각 적용한다."
+  },
   "blockchain/reth-cli": {
     "action": "keep",
-    "rationale": "본문은 그대로 두고 읽기를 돕는 Viz만 더해 파일 줄 수가 검토 기준을 넘었습니다. 글의 질문과 학습 단위는 바뀌지 않았습니다. 질문: Reth CLI & 노드 빌더",
-    "sharedGate": "본문의 사례 숫자와 새 Viz의 숫자가 같은 계산으로 일치하는지 대조합니다.",
+    "rationale": "명령줄과 파일, 기본값 중 실제로 적용한 설정을 찾아 노드를 만들고 요청을 받을 때까지 한 번의 시작 기록으로 확인한다.",
+    "sharedGate": "예시에서 최종 포트 10545와 명령줄이라는 출처를 대조하고 실행 설정을 읽은 시점과 요청을 받을 수 있게 된 시점을 구분한다.",
     "status": "reviewed",
-    "reviewedAt": "2026-11-07"
+    "reviewedAt": "2026-12-29"
   },
   "blockchain/prysm-validator-client": {
     "action": "keep",
@@ -987,63 +1001,69 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     sharedGate:
       "Ethereum consensus-specs v1.7.0-beta.4 commit aa16bb4c와 Prysm v7.3.1 commit 96d418cd를 고정합니다. Slot 96·100·128·140과 4-slot batch는 설명용 fixture이며 처리량·동기화 시간은 미측정입니다. Queue stateSent를 chain commit으로, internal state·block pairing을 checkpoint provider 신뢰로, initial sync와 live gossip을 동시에 쓰는 경로로 확대하지 않습니다.",
   },
-  "blockchain/reth-alloy-primitives": KEEP("Semantic type→canonical encode/decode→hash/address derivation이 한 Alloy codec 경계입니다."),
+  "blockchain/reth-alloy-primitives": {
+    "action": "keep",
+    "rationale": "계약 주소 하나를 예로 들어 고정 길이 자료를 구분하고 바이트 목록을 읽은 뒤 결과를 확인한다. 열 번째 절에서는 같은 자료로 길이와 복원 결과를 다시 확인한다. 마지막에 붙은 지도와 다음 글 안내는 별도 절로 세지 않는다.",
+    "sharedGate": "주소 20바이트와 순번 1에서 나온 목록의 길이가 23바이트인지 확인한다. 입력과 출력의 길이, 자료형의 변환과 오류 처리를 예제와 대조한다.",
+    "status": "reviewed",
+    "reviewedAt": "2026-12-29"
+  },
   "blockchain/lsm-tree": {
     action: "split",
     status: "implemented",
-    reviewedAt: "2026-10-27",
+    reviewedAt: "2026-12-29",
     rationale:
-      "A@41·52·60 한 키의 쓰기, 시점별 읽기, snapshot을 보존하는 compaction과 debt·stall까지는 한 메커니즘 사슬입니다. 특정 엔진 설정을 비교하는 실험·복구·ADR은 환경별 운영 판단이므로 별도 실무 글로 분리했습니다.",
+      "한 키를 두 번 쓰고 지운 뒤 과거의 읽기 결과가 남는 이유를 정렬 파일과 병합 작업까지 따라간다. 엔진과 장치별 복구 시험은 별도 글에 둔다.",
     sharedGate:
-      "개념 글은 snapshot 55에서 A=9, snapshot 61에서 없음이 되는 규칙과 20+20+60/20=5, (80-60)MB/s와 1,000/20=50초를 검산합니다. 운영 설정·SLO·rollback 판단은 포함하지 않습니다.",
+      "순번 41과 52에 기록하고 60에 지운 키는 55에서 값 9가 보이고 61에서는 보이지 않는다. 쓰기 증폭 5배와 초당 20MB씩 쌓일 때 1,000MB에 이르는 50초도 확인한다.",
     targetRoutes: ["blockchain/lsm-tree", "blockchain/lsm-engine-validation"],
   },
   "blockchain/lsm-engine-validation": {
     action: "keep",
     status: "implemented",
-    reviewedAt: "2026-10-27",
+    reviewedAt: "2026-12-29",
     rationale:
-      "고정 manifest에서 같은 operation trace를 재생하고 crash 뒤 oracle을 대조한 다음 비용을 측정해 ADR로 남기는 하나의 운영 판단 경로입니다. 상태 소유권·실험·복구·결정은 같은 run receipt를 공유하므로 다시 나누면 증거 연결이 끊깁니다.",
+      "같은 엔진 설정과 작업 기록으로 정상 동작과 중단 뒤의 결과를 비교해 채택을 판단한다. 복구 결과와 비용을 따로 떼면 어느 실행에서 잰 값인지 알 수 없다.",
     sharedGate:
-      "Engine commit·options·자료 digest·seed·장치·filesystem을 고정하고 WAL·flush·MANIFEST·compaction install 경계의 key·tombstone·snapshot parity를 먼저 통과합니다. 통과한 run에서만 증폭·stall·p99·recovery를 비교하며 실제 결과가 없으면 proposed·미측정으로 남깁니다.",
+      "소스와 선택 사항, 장치와 파일 시스템을 고정한다. 복구 기록과 정렬 파일, 병합 결과가 반영되는 시점마다 키와 삭제 표시, 과거 시점의 값이 맞아야 비용을 비교한다.",
   },
   "blockchain/bplus-tree": {
     action: "split",
     status: "implemented",
-    reviewedAt: "2026-10-27",
+    reviewedAt: "2026-12-29",
     rationale:
-      "4KiB page의 fanout과 높이, 35의 point·range 조회, 25 삽입의 split과 parent downlink, generic delete 불변식까지는 한 page-index 메커니즘입니다. Source·format·comparator를 고정한 경계 입력·중간 종료·reopen·측정·ADR은 환경별 운영 판단이므로 별도 실무 글로 분리했습니다.",
+      "한 색인에서 찾는 키와 범위가 어떻게 잎에 도달하는지 살피고, 삽입과 삭제로 경계가 바뀐 뒤에도 같은 규칙이 지켜지는지 확인한다. 특정 제품의 복구 시험은 분리했다.",
     sharedGate:
-      "개념 글은 (4096−96)/24=166, 100만/200=5,000 leaves와 fanout160에서 32 parents·1 root·3-page path를 검산하고, [20,40]의 key35 조회와 [35,62] sibling walk, capacity4에 25를 넣는 split을 끝까지 추적합니다. 운영 승인과 성능 수치는 포함하지 않습니다.",
+      "4KiB 페이지에서 최대 166개가 들어가는 예와 5,000개 잎을 32개 부모와 뿌리 하나로 잇는 예를 구분한다. 키 35와 범위 35부터 62까지의 경로, 25를 삽입한 결과도 대조한다.",
     targetRoutes: ["blockchain/bplus-tree", "blockchain/bplus-index-validation"],
   },
   "blockchain/bplus-index-validation": {
     action: "keep",
     status: "implemented",
-    reviewedAt: "2026-10-27",
+    reviewedAt: "2026-12-29",
     rationale:
-      "고정 manifest에서 같은 operation trace를 candidate와 ordered-map oracle에 재생하고 경계 변화·중간 종료·reopen을 대조한 뒤 비용을 측정해 ADR로 남기는 하나의 운영 판단 경로입니다. 상태 소유권·복구·결정은 같은 run receipt를 공유하므로 다시 나누면 증거가 끊깁니다.",
+      "같은 연산을 비교용 정렬 자료와 색인에 적용하고, 중단 뒤 다시 열어 같은 결과가 나오는지 확인한 뒤 비용을 비교하는 한 번의 시험이다.",
     sharedGate:
-      "Source SHA·page format·comparator·duplicate policy·sync·filesystem·장비·trace를 고정하고 capacity 경계와 root growth, 대상 구현의 delete path, parent/root/meta 공개 전후를 대조합니다. 모든 key·range·graph 불변식을 통과한 run에서만 page read/write·height·space·p99를 비교하며 결과가 없으면 proposed·미측정으로 남깁니다.",
+      "소스와 페이지 형식, 비교와 중복 처리, 저장 조건을 고정한다. 용량 경계와 뿌리 성장, 삭제와 중단을 시험해 키와 범위, 페이지 연결이 모두 맞을 때만 읽기와 쓰기 비용을 비교한다.",
   },
   "blockchain/mdbx-internals": {
     action: "split",
     status: "implemented",
-    reviewedAt: "2026-10-27",
+    reviewedAt: "2026-12-29",
     rationale:
-      "Mapped file·page fault, txid100 reader와 txid101 writer의 Copy-on-Write path, meta publish, reader generation·page reclamation과 DUPSORT ordering까지는 한 transaction 메커니즘입니다. Release·sync·filesystem·storage를 고정한 중단·재실행·복구·측정·ADR은 환경별 운영 판단이므로 별도 실무 글로 분리했습니다.",
+      "동시에 읽고 쓰는 두 거래가 참조하는 페이지를 따라가며 새 뿌리가 보이는 시점과 옛 페이지를 다시 쓸 조건을 확인한다. 장치별 중단 시험과 측정은 별도 글에 둔다.",
     sharedGate:
-      "개념 글은 root1→branch8→leaf42와 새 path root2→branch18→leaf52, active reader txids 100·103의 reclamation horizon, key A values [2,5,9]를 끝까지 추적합니다. Crash 결과·성능 수치·운영 승인은 포함하지 않습니다.",
+      "옛 경로 1·8·42와 새 경로 2·18·52, 읽는 거래 100과 103의 기준 시점을 대조한다. 같은 키에 든 값 2, 5, 9의 정렬도 확인한다.",
     targetRoutes: ["blockchain/mdbx-internals", "blockchain/mdbx-validation"],
   },
   "blockchain/mdbx-validation": {
     action: "keep",
     status: "implemented",
-    reviewedAt: "2026-10-27",
+    reviewedAt: "2026-12-29",
     rationale:
-      "한 run manifest에서 정상 commit receipt, data page·meta·sync 경계 중단, reopen generation·rows 대조, long reader·map-full·DUPSORT 경계와 비용을 연결해 ADR로 남기는 하나의 운영 판단 경로입니다. 상태 소유권·복구·결정은 같은 artifact를 공유하므로 다시 나누면 증거가 끊깁니다.",
+      "한 실행의 저장 완료 기록을 바탕으로 중단과 재개 전후에 거래, 뿌리와 행이 어떻게 남는지 비교하고 같은 환경에서 측정한 비용으로 채택을 검토한다.",
     sharedGate:
-      "libmdbx v0.14.3 f7a3a93, build·sync·geometry·filesystem·device·trace를 고정하고 process kill과 power-loss model을 구분합니다. Txid·root·rows·DUPSORT parity를 통과한 run에서만 latency·RSS·map growth를 비교하며 결과가 없으면 proposed·미측정으로 남깁니다.",
+      "빌드와 동기화, 파일 시스템과 장치를 고정하고 프로세스 종료와 전원 손실을 구분한다. 거래 번호와 뿌리, 행과 중복값의 순서가 일치한 실행만 비교하고 실제 측정하지 않은 값은 비워 둔다.",
   },
   "blockchain/reth-blob-admission": {
     action: "keep",
@@ -5908,7 +5928,9 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "gpu/dc-rack-floor-practice": "1ddf1db4feedac53",
   "gpu/dc-power-intake-path": "65633a8a314ac765",
   "blockchain/reth-trie": "e3918377a7678a7f",
-  "blockchain/reth-cli": "cf98bdce6fe8a0c9",
+  "blockchain/reth": "93dd213cb41f6304",
+  "blockchain/reth-chainspec": "ce4199ea5177acf7",
+  "blockchain/reth-cli": "3ae12cb358d36bdb",
   "blockchain/prysm-validator-client": "09d82ed7e96fc7e3",
   "blockchain/prysm-sync-committee": "8eab401ee245dcf2",
   "blockchain/prysm-p2p-libp2p": "5ec9f1338c7527c2",
@@ -6337,13 +6359,13 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "blockchain/prysm-forkchoice": "5aaae0f0d74d10e3",
   "blockchain/prysm-finality": "a19e3765ad017734",
   "blockchain/prysm-sync": "c712d04748866ace",
-  "blockchain/reth-alloy-primitives": "37075c19ce8ec31f",
-  "blockchain/lsm-tree": "24b63402e5e55492",
-  "blockchain/lsm-engine-validation": "903c6c1ec5cc4a1d",
-  "blockchain/bplus-tree": "5cb53e528ba43f36",
-  "blockchain/bplus-index-validation": "d4a99cdec5532edf",
-  "blockchain/mdbx-internals": "1cdb3574f68ed14c",
-  "blockchain/mdbx-validation": "e1da7d714babffc2",
+  "blockchain/reth-alloy-primitives": "7400c3bde9ecb145",
+  "blockchain/lsm-tree": "3449b0f79223c7df",
+  "blockchain/lsm-engine-validation": "f09eeba5c633e2b6",
+  "blockchain/bplus-tree": "28e420687fa01c6e",
+  "blockchain/bplus-index-validation": "5e25c9bc9967bb67",
+  "blockchain/mdbx-internals": "5c13b5909e8ad74f",
+  "blockchain/mdbx-validation": "2b34b78e4a46326e",
   "blockchain/reth-blob-admission": "e436c31f4f17bcb1",
   "blockchain/reth-blob-reorg-release": "2317336a063bdb31",
   "blockchain/reth-blob-storage": "cbbb1f17985cc5da",

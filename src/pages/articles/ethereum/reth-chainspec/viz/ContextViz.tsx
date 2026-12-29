@@ -15,12 +15,12 @@ const SCENES = [
 ] as const;
 
 const NOTES = [
-  "설명용 체인 두 개는 번호 777, Alice의 초기 잔액 100, 규칙 변경 시각 1,000을 함께 사용합니다. 세 값은 작동 원리를 보기 위한 가정입니다.",
-  "초기 계정 전체에서 상태 루트 R₁₀₀을 만들고, 그 값을 첫 블록 헤더에 넣어 제네시스 해시 G₁₀₀을 얻습니다. 실제 해시는 암호학적으로 계산하므로 여기서는 기호로 표시합니다.",
-  "두 번째 설정에서 Alice의 잔액만 101로 바꾸면 상태 루트와 첫 블록 해시가 모두 달라집니다. 체인 번호 777이 같아도 같은 출발 상태가 아닙니다.",
-  "첫 번째 설정으로 돌아와 후보 블록의 시각이 999라고 하겠습니다. 변경 시각 1,000에 아직 닿지 않았으므로 이전 실행 규칙을 고릅니다.",
-  "후보 블록의 시각이 1,000이 되면 조건을 만족합니다. 같은 거래 바이트라도 이제 새 헤더 필드와 새 실행 규칙을 적용해야 합니다.",
-  "검증기·EVM·페이로드 빌더·피어 호환성 검사는 같은 규칙 묶음과 같은 블록 문맥을 사용해야 합니다. 하나라도 다른 결정을 내리면 노드 안에서 결과가 갈라집니다.",
+  "번호가 777인 두 설정에서 모두 앨리스의 초기 잔액을 100으로 두고 규칙 변경 시각을 1,000으로 정했다. 모두 설명용 예다.",
+  "초기 계정 전체에서 상태 루트 R₁₀₀을 구한다. 이 값을 첫 블록의 머리글에 넣어 제네시스 해시 G₁₀₀을 얻는다. 여기서는 실제 계산값을 기호로 적었다.",
+  "둘째 설정에서 앨리스의 잔액만 101로 바꾼다. 상태 루트와 첫 블록 해시가 모두 달라졌다. 체인 번호 777은 그대로다.",
+  "첫 설정으로 돌아간다. 후보 블록의 시각이 999라면 규칙을 바꾸는 시각 1,000에 아직 이르지 않았으므로 이전 규칙을 적용한다.",
+  "후보 블록의 시각이 1,000이면 조건을 만족한다. 같은 거래를 담아도 새 머리글 필드와 실행 규칙을 적용한다.",
+  "검증기와 EVM, 페이로드 빌더에서 같은 체인 명세와 블록 조건으로 판단한다. 이웃과의 호환성을 확인할 때도 같은 일정을 쓴다. 한 곳이라도 다르면 노드 안에서 판단이 갈린다.",
 ] as const;
 
 const STEPS = [
@@ -34,7 +34,7 @@ const STEPS = [
 
 const SNAPSHOTS = [
   { balance: "100", root: "계산 전", genesis: "계산 전", time: "—", rule: "선택 전", result: "입력 세 값 고정" },
-  { balance: "100", root: "R₁₀₀", genesis: "G₁₀₀", time: "—", rule: "선택 전", result: "첫 상태의 정체성 생성" },
+  { balance: "100", root: "R₁₀₀", genesis: "G₁₀₀", time: "—", rule: "선택 전", result: "첫 상태와 블록 확인" },
   { balance: "101", root: "R₁₀₁ ≠ R₁₀₀", genesis: "G₁₀₁ ≠ G₁₀₀", time: "—", rule: "선택 전", result: "같은 번호 · 다른 체인" },
   { balance: "100", root: "R₁₀₀", genesis: "G₁₀₀", time: "999", rule: "이전 규칙", result: "999 ≥ 1,000은 거짓" },
   { balance: "100", root: "R₁₀₀", genesis: "G₁₀₀", time: "1,000", rule: "새 규칙", result: "1,000 ≥ 1,000은 참" },
@@ -51,9 +51,9 @@ export default function ContextViz() {
   return (
     <VizFrame
       eyebrow="한 설정의 생애 · 초기 상태 → 규칙 선택"
-      title="체인 번호·첫 상태·규칙 변경 시점을 함께 고정해야 같은 블록을 계산합니다"
-      description="번호 777인 설명용 체인에서 Alice의 초기 잔액과 후보 블록 시각을 바꾸며 무엇이 달라지는지 추적합니다. 재생은 직접 시작하며 마지막 장면에서 멈춥니다."
-      note="777·잔액 100/101·시각 1,000은 설명용 가정입니다. R₁₀₀·G₁₀₀은 실제 해시값이 아니라 변화 관계를 나타내는 기호입니다."
+      title="같은 체인 번호에 다른 잔액을 넣어 본다"
+      description="설명용 체인 777에서 앨리스의 잔액과 블록에 적힌 시각을 바꿔 본다. 재생을 누르면 시작해 마지막 장면에서 멈춘다."
+      note="체인 번호 777과 잔액 100, 101 및 변경 시각 1,000은 가정이다. R₁₀₀과 G₁₀₀은 실제 해시에 붙인 설명용 기호다."
       canvasClassName="px-2 py-2 sm:p-5"
     >
       <div
@@ -72,7 +72,7 @@ export default function ContextViz() {
             <p className="mt-1 font-mono text-sm font-black">777</p>
           </div>
           <div className="min-w-0 bg-background px-2 py-2.5 sm:px-3">
-            <p className="text-[9px] font-bold text-muted-foreground">Alice 잔액</p>
+            <p className="text-[9px] font-bold text-muted-foreground">앨리스 잔액</p>
             <p className={`mt-1 font-mono text-sm font-black ${active === 2 ? "text-primary" : ""}`}>{snapshot.balance}</p>
           </div>
           <div className="min-w-0 bg-background px-2 py-2.5 sm:px-3">

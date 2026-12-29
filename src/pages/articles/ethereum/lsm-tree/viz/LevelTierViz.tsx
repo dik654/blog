@@ -27,24 +27,24 @@ const RUNS: readonly Span[] = [[0, 25], [0, 25], [0, 25]];
 
 const SCENES = [
   {
-    label: "Leveled · 겹치지 않는 파일",
-    summary: "키 k: level마다 파일 1개",
-    note: "Leveled compaction은 한 level 안에서 파일의 키 범위가 겹치지 않도록 강하게 제한합니다. 키 k를 찾는 point read는 level마다 k를 덮는 파일 하나만 확인하고, 같은 키의 중복 사본도 줄어듭니다. 그림은 L1·L2 두 level만 그렸습니다.",
+    label: "층별 병합과 키 범위",
+    summary: "키 k를 찾을 때 층마다 파일 1개",
+    note: "층별 병합에서는 L0 아래 같은 층 안의 키 범위가 겹치지 않게 한다. 그림의 L1과 L2에서 키 k를 찾으려면 각 층에서 한 파일만 열면 된다. 같은 키를 중복해 담는 공간도 줄어든다.",
   },
   {
-    label: "Leveled · 아래로 내릴 때",
+    label: "층별 병합으로 아래층에 옮길 때",
     summary: "겹치는 L2 파일 3개를 다시 씀",
-    note: "대신 L1의 i–p 파일을 L2로 합치려면 그 범위와 겹치는 L2 파일 f–j, k–o, p–t를 함께 읽어 새로 써야 합니다. 다음 level이 클수록 겹치는 바이트가 많아지고, 파일을 내릴 때마다 이 재작성이 반복될 수 있습니다.",
+    note: "L1의 i–p 파일을 L2로 옮길 때는 범위가 겹치는 f–j, k–o, p–t 세 파일을 함께 읽어 새로 쓴다. 다음 층이 클수록 겹치는 양이 늘고 아래층으로 옮길 때마다 같은 바이트를 다시 쓸 수 있다.",
   },
   {
-    label: "Tiered · run을 쌓아 둠",
-    summary: "키 k: run 3개 확인",
-    note: "Tiered 계열은 비슷한 크기의 run을 바로 합치지 않고 쌓아 둡니다. Run마다 키 범위가 겹치므로 키 k를 찾는 point read는 세 run을 모두 확인해야 할 수 있습니다.",
+    label: "크기별 병합과 정렬 묶음",
+    summary: "키 k를 찾을 때 묶음 3개",
+    note: "크기별 병합에서는 비슷한 크기의 정렬 묶음들을 모아 둔다. 키 범위가 겹치므로 키 k를 찾으려면 세 묶음을 모두 읽어야 할 수도 있다.",
   },
   {
-    label: "Tiered · 늦게 한 번에 병합",
-    summary: "입력 run과 결과가 함께 존재",
-    note: "Run이 쌓인 뒤 한 번에 합치므로 같은 바이트를 다시 쓰는 횟수를 줄여 쓰기 증폭을 줄일 수 있습니다. 대신 결과를 manifest에 설치하기 전까지 입력 run을 지울 수 없어 임시 공간이 늘어날 수 있습니다. 어느 방식이 나은지는 입력 분포와 read/write 비율 없이 정해지지 않습니다.",
+    label: "크기별 병합으로 모아서 합칠 때",
+    summary: "기존 묶음과 결과를 함께 보관",
+    note: "모아 두었다가 합치면 같은 바이트를 다시 쓰는 일이 줄어들 수 있다. 새 파일을 목록에 등록하기까지는 기존 묶음을 남겨야 해서 임시 공간이 더 들 수 있다. 입력 분포와 읽기, 쓰기의 비율을 함께 보고 방식을 고른다.",
   },
 ] as const;
 
@@ -88,10 +88,10 @@ function ReadLine({ top, bottom }: { top: number; bottom: number }) {
 export default function LevelTierViz() {
   return (
     <LsmSceneShell
-      eyebrow="Compaction 방식 · 겹침과 재작성"
-      title="Leveled는 겹침을 줄이며 다시 쓰고, tiered는 늦게 합치며 run을 남깁니다"
-      description="가로축은 키 범위이고 막대 하나가 파일(run)입니다. 파일 수, 경계, 찾는 키 k는 설명용 가정입니다."
-      ariaLabel="leveled compaction의 겹치지 않는 파일과 재작성, tiered compaction의 겹치는 run과 늦은 병합을 비교하는 그림"
+      eyebrow="파일을 합칠 때 드는 비용"
+      title="키 범위를 겹치지 않게 정리할까, 여러 묶음을 모아서 합칠까?"
+      description="가로축은 키 범위이고 막대는 파일 하나를 나타낸다. 파일 수와 범위, 찾는 키 k는 설명을 위해 정했다."
+      ariaLabel="같은 층의 파일끼리 겹치지 않게 정리하는 방식과 겹치는 정렬 묶음을 모아 두었다가 합치는 방식 비교"
       scenes={SCENES}
       render={(active) => {
         const leveled = active <= 1;
@@ -138,7 +138,7 @@ export default function LevelTierViz() {
                 ))}
                 {active === 2 ? <ReadLine top={12} bottom={118} /> : null}
                 {active === 2 ? (
-                  <text x={kx(26)} y={140} textAnchor="end" fontSize={11} fill="#2563eb">세 run 모두 k 범위를 덮음</text>
+                  <text x={kx(26)} y={140} textAnchor="end" fontSize={11} fill="#2563eb">세 묶음 모두 k 범위를 덮음</text>
                 ) : (
                   <g>
                     <text x={4} y={146} fontSize={11} fontWeight={700} fill="#64748b">결과</text>

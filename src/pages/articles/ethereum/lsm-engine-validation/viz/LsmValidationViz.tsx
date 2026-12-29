@@ -1,3 +1,4 @@
+import { StableSceneStack } from "@/components/viz/StableSceneStack";
 import {
   AnimatedSceneControls,
   StaticSceneList,
@@ -15,21 +16,21 @@ const SCENES = [
 ] as const;
 
 const NOTES = [
-  "엔진 commit, 전체 options dump, 파일시스템, 장치, 자료 digest와 seed를 한 run manifest에 고정합니다. 이 값이 다르면 같은 실험으로 비교하지 않습니다.",
-  "overwrite·delete·point/range read·burst가 섞인 같은 operation trace를 baseline과 candidate에 순서까지 동일하게 넣습니다.",
-  "WAL sync 전후, memtable freeze, SSTable 생성, compaction 결과 설치 같은 경계에서 실험용 프로세스만 종료합니다. 운영 장비에는 장애를 주입하지 않습니다.",
-  "재시작 뒤 모든 key와 snapshot 결과를 독립 oracle과 대조합니다. 값·삭제·시점 결과가 하나라도 다르면 성능 비교로 넘어가지 않습니다.",
-  "정확성 통과 run에서만 WAL·flush·compaction bytes, L0 파일, pending bytes, stall 시간, p50·p99와 복구 시간을 같은 구간으로 측정합니다.",
-  "측정값과 실패 기록, 선택 이유, 되돌릴 profile을 ADR에 함께 남깁니다. 아직 실행하지 않았다면 결론은 proposed이며 우위는 미측정입니다.",
+  "실행 기록표에 엔진의 소스 커밋과 설정 전체, 파일 시스템과 장치, 자료 요약값과 시드를 적는다. 바꿀 항목을 제외한 나머지 조건을 맞춘다.",
+  "덮어쓰기와 삭제, 단건과 범위 조회, 요청이 몰리는 구간을 섞은 작업 기록을 준비한다. 입력 순서까지 기준과 후보에서 같아야 한다.",
+  "WAL의 동기화 전후와 메모리 표 동결, 정렬 파일 생성, 병합 결과 적용 시점에 시험용 프로그램만 종료한다. 운영 장비에서는 하지 않는다.",
+  "다시 연 뒤 모든 키와 삭제 내역을 독립 대조표와 비교한다. 작업 순서를 재현해 시점별 결과도 확인한다. 하나라도 다르면 성능 비교를 멈춘다.",
+  "정확성을 확인한 뒤에만 같은 기간의 WAL과 파일 생성, 병합에 든 바이트를 잰다. L0 파일 수, 병합 대기량, 쓰기 지연, p50과 p99, 복구 시간도 잰다.",
+  "측정값과 실패 기록, 선택 이유와 되돌릴 설정을 설계 결정 기록(ADR)에 적는다. 실행 전에는 제안 단계다. 어느 설정이 더 나은지는 아직 측정하지 않았다.",
 ] as const;
 
 const STAGE_OUTPUT = [
   ["입력", "manifest-v1", "상태", "비교 가능"],
-  ["입력", "ops-v3 · seed 17", "상태", "두 profile 실행"],
-  ["입력", "killpoint k-04", "상태", "재시작 대기"],
-  ["입력", "oracle-v2", "상태", "값·snapshot 대조"],
-  ["입력", "같은 관측 구간", "상태", "지표 receipt"],
-  ["입력", "검증 receipt", "상태", "proposed 또는 accepted"],
+  ["입력", "ops-v3 · seed 17", "상태", "두 설정으로 실행"],
+  ["입력", "종료 지점 k-04", "상태", "재시작 대기"],
+  ["입력", "oracle-v2", "상태", "값과 시점별 답 대조"],
+  ["입력", "같은 관측 구간", "상태", "측정값 기록"],
+  ["입력", "검증 기록", "상태", "제안 또는 채택"],
 ] as const;
 
 export default function LsmValidationViz() {
@@ -39,10 +40,10 @@ export default function LsmValidationViz() {
 
   return (
     <VizFrame
-      eyebrow="실무 경로 · 같은 입력, 다른 profile"
-      title="설정 변경은 crash 뒤 같은 답을 복원한 다음에만 비용을 비교합니다"
-      description="실험 manifest에서 ADR까지 증거가 어떻게 이어지는지 여섯 장면으로 봅니다."
-      note="run ID, 자료량, candidate 설정과 결과값은 아직 대상 환경에서 측정하지 않았습니다. 이 그림은 실험의 순서와 판정 경계를 설명합니다."
+      eyebrow="같은 입력으로 두 설정 비교"
+      title="다시 열어 복구 결과가 같은지 확인한 뒤 비용을 비교한다"
+      description="실험 기록표에서 설정을 결정할 때까지 여섯 장면을 따라간다."
+      note="실행 번호와 입력 예시는 설명을 위해 정했다. 대상 장비에서 자료량과 후보 설정, 성능과 복구 결과를 측정하지 않았다."
       canvasClassName="px-2 py-2 sm:p-5"
     >
       <div
@@ -69,10 +70,10 @@ export default function LsmValidationViz() {
           <section className="min-w-0 bg-background p-4" aria-label="고정된 비교 대상">
             <p className="text-[10px] font-bold text-muted-foreground">고정된 비교 대상</p>
             <div className="mt-3 grid gap-px bg-border p-px text-xs">
-              <div className="bg-background px-3 py-2.5"><strong>Baseline</strong><span className="ml-2 text-muted-foreground">profile-a</span></div>
-              <div className="bg-background px-3 py-2.5"><strong>Candidate</strong><span className="ml-2 text-muted-foreground">profile-b</span></div>
+              <div className="bg-background px-3 py-2.5"><strong>기준</strong><span className="ml-2 text-muted-foreground">profile-a</span></div>
+              <div className="bg-background px-3 py-2.5"><strong>후보</strong><span className="ml-2 text-muted-foreground">profile-b</span></div>
               <div className="bg-background px-3 py-2.5"><strong>RocksDB</strong><span className="ml-2 font-mono text-muted-foreground">2dc6bc5</span></div>
-              <div className="bg-background px-3 py-2.5"><strong>자료</strong><span className="ml-2 text-muted-foreground">같은 trace·seed·장비</span></div>
+              <div className="bg-background px-3 py-2.5"><strong>자료</strong><span className="ml-2 text-muted-foreground">같은 순서와 시드, 장비</span></div>
             </div>
           </section>
 
@@ -89,16 +90,21 @@ export default function LsmValidationViz() {
             {active >= 3 ? (
               <div className="mt-3 grid grid-cols-3 gap-px bg-border p-px text-center">
                 <div className="bg-background px-2 py-2"><span className="block text-[9px] text-muted-foreground">값</span><strong className="mt-1 block text-xs">대조</strong></div>
-                <div className="bg-background px-2 py-2"><span className="block text-[9px] text-muted-foreground">snapshot</span><strong className="mt-1 block text-xs">대조</strong></div>
+                <div className="bg-background px-2 py-2"><span className="block text-[9px] text-muted-foreground">시점별 답</span><strong className="mt-1 block text-xs">대조</strong></div>
                 <div className="bg-background px-2 py-2"><span className="block text-[9px] text-muted-foreground">결과</span><strong className="mt-1 block text-xs text-primary">미측정</strong></div>
               </div>
             ) : null}
           </section>
         </div>
 
-        <p data-scene-note className="mt-3 min-h-24 border-l-2 border-primary/50 pl-3 text-xs leading-5 text-muted-foreground sm:min-h-20 sm:pl-4 sm:text-sm sm:leading-6">
-          {NOTES[active]}
-        </p>
+        <StableSceneStack
+          active={active}
+          scenes={NOTES.map((note, index) => (
+            index === active
+              ? <p key={index} data-scene-note className="mt-3 min-h-24 border-l-2 border-primary/50 pl-3 text-xs leading-5 text-muted-foreground sm:min-h-20 sm:pl-4 sm:text-sm sm:leading-6">{note}</p>
+              : <p key={index} className="mt-3 min-h-24 border-l-2 border-primary/50 pl-3 text-xs leading-5 text-muted-foreground sm:min-h-20 sm:pl-4 sm:text-sm sm:leading-6">{note}</p>
+          ))}
+        />
 
         <AnimatedSceneControls
           {...scenes}

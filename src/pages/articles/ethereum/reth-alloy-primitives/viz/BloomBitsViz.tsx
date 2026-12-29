@@ -37,11 +37,11 @@ type Scene = {
 };
 
 const SCENES: readonly Scene[] = [
-  { label: "빈 bitmap", summary: "2,048비트 · 전부 0", set: [], added: [], query: null, item: "아직 없음", verdict: "켜진 비트 0개", verdictColor: ON, note: "Ethereum log bloom은 2,048비트 한 장입니다. 작은 칸 하나가 비트 하나이고, 처음에는 모두 0입니다." },
-  { label: "항목 A를 넣기", summary: "비트 3개를 1로", set: [], added: A, query: null, item: "A (address 또는 topic)", verdict: "켜진 비트 3개", verdictColor: ACCENT, note: "넣을 항목의 Keccak-256 digest에서 11비트 위치 세 개를 고릅니다. 11비트는 0부터 2,047까지라 bitmap 어디든 가리킬 수 있습니다. 그 세 칸을 1로 켭니다." },
-  { label: "항목 B도 넣기", summary: "비트 6개가 1", set: A, added: B, query: null, item: "B", verdict: "켜진 비트 6개", verdictColor: ACCENT, note: "다른 항목도 같은 방식으로 세 칸을 켭니다. 어느 칸을 누가 켰는지는 bitmap에 남지 않고 1이라는 사실만 남습니다." },
-  { label: "C 조회 · 하나가 0", summary: "없음 확정", set: [...A, ...B], added: [], query: C, item: "C (넣은 적 없음)", verdict: "905번이 0 → 넣은 적 없음", verdictColor: BAD, note: "조회할 항목의 세 위치를 확인합니다. 210번과 1,700번은 A·B 때문에 1이지만 905번이 0입니다. 넣었다면 이 칸도 켜졌어야 하므로 C는 확실히 없습니다." },
-  { label: "D 조회 · 셋 다 1", summary: "후보일 뿐", set: [...A, ...B], added: [], query: D, item: "D (넣은 적 없음)", verdict: "셋 다 1 → 후보 · log 원문 확인", verdictColor: WARN, note: "D의 세 위치는 A와 B가 켠 칸과 우연히 겹쳐 모두 1입니다. D는 넣은 적이 없는데도 통과합니다. 그래서 positive는 후보일 뿐이고 실제 receipt·log를 다시 읽어야 합니다." },
+  { label: "빈 필터", summary: "2,048비트 · 전부 0", set: [], added: [], query: null, item: "아직 없음", verdict: "켜진 비트 0개", verdictColor: ON, note: "이더리움 로그의 블룸 필터는 2,048비트다. 작은 칸 하나가 한 비트다. 처음에는 모두 0이다." },
+  { label: "항목 A를 넣기", summary: "비트 3개를 1로", set: [], added: A, query: null, item: "A (주소나 주제)", verdict: "켜진 비트 3개", verdictColor: ACCENT, note: "항목을 Keccak-256으로 계산한 값에서 11비트씩 읽어 세 위치를 고른다. 11비트는 0부터 2,047까지라 필터의 전 범위를 가리킬 수 있다. 선택한 세 칸을 1로 바꾼다." },
+  { label: "항목 B도 넣기", summary: "비트 6개가 1", set: A, added: B, query: null, item: "B", verdict: "켜진 비트 6개", verdictColor: ACCENT, note: "다른 항목도 같은 방법으로 세 칸을 켠다. 어느 항목이 켰는지는 남지 않는다. 그 비트가 1이라는 사실만 남는다." },
+  { label: "C 조회 · 하나가 0", summary: "없음 확정", set: [...A, ...B], added: [], query: C, item: "C (넣은 적 없음)", verdict: "905번이 0 → 넣은 적 없음", verdictColor: BAD, note: "C의 세 위치 중 210번과 1,700번은 A와 B 때문에 1이다. 905번은 0이다. C를 넣었다면 이 칸도 켜졌어야 하므로 C는 없다." },
+  { label: "D 조회 · 셋 다 1", summary: "후보일 뿐", set: [...A, ...B], added: [], query: D, item: "D (넣은 적 없음)", verdict: "셋 다 1 → 후보 · 로그 확인", verdictColor: WARN, note: "D를 넣지 않아도 A와 B가 켠 칸과 세 위치가 모두 겹쳐 통과했다. 이처럼 세 곳이 모두 1이면 후보로 남기고 영수증이나 로그에서 다시 찾는다." },
 ];
 
 function pos(bit: number) {
@@ -51,10 +51,10 @@ function pos(bit: number) {
 export default function BloomBitsViz() {
   return (
     <SceneShell
-      eyebrow="Log bloom · 세 비트로 거르기"
-      title="Bloom 조회에서 0 하나는 부재를 확정하지만, 1 세 개는 존재를 확정하지 못합니다"
-      description="작은 칸 64 × 32 = 2,048개가 bitmap의 비트입니다. 파란 칸은 이번에 켠 비트, 회색 칸은 이미 켜진 비트이고, 조회한 위치의 테두리는 그 비트가 1이면 주황, 0이면 빨강입니다. 항목 A·B·C·D와 위치 번호는 설명용 가정이며 실제 위치는 각 항목의 Keccak-256 digest가 정합니다."
-      ariaLabel="2048비트 log bloom에 두 항목을 넣고 두 항목을 조회해 부재 확정과 거짓 양성을 비교"
+      eyebrow="로그 블룸 필터로 후보 거르기"
+      title="세 비트 중 하나가 0이면 없다고 할 수 있다. 모두 1이면 어떨까?"
+      description="64 × 32 = 2,048칸이다. 각 칸은 한 비트다. 새로 켠 칸은 파랗고 앞서 켠 칸은 회색이다. 조회한 비트가 1이면 테두리가 주황색이고 0이면 빨간색이다. 항목 A·B·C·D와 번호는 설명용 가정이다. 실제 위치는 각 항목의 Keccak-256 결과에 따라 정한다."
+      ariaLabel="2048비트 필터에 두 항목을 넣은 뒤 다른 두 항목을 찾아보면 하나는 걸러지고 하나는 후보로 남는다"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];

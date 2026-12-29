@@ -6,7 +6,7 @@ import U256Arithmetic from "./reth-alloy-primitives/U256Arithmetic";
 import Keccak256Address from "./reth-alloy-primitives/Keccak256Address";
 import BytesAndBloom from "./reth-alloy-primitives/BytesAndBloom";
 import RlpDecoding from "./reth-alloy-primitives/RlpDecoding";
-import { RethAlloyPrimitivesMapReturn } from "./reth-alloy-primitives/RethAlloyPrimitivesLocator";
+import RethAlloyPrimitivesMapReturn from "./reth-alloy-primitives/RethAlloyPrimitivesLocator";
 import { CodeSidebar, useCodeSidebar } from "@/components/code";
 import { codeRefs } from "./reth-alloy-primitives/codeRefs";
 import {

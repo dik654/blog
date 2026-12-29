@@ -1,3 +1,4 @@
+import { StableSceneStack } from "@/components/viz/StableSceneStack";
 import {
   AnimatedSceneControls,
   StaticSceneList,
@@ -15,12 +16,12 @@ const SCENES = [
 ] as const;
 
 const NOTES = [
-  "Put(A, 7)은 sequence 41을 받습니다. WAL은 아직 정렬 파일에 내려가지 않은 값을 복구할 기록이고, memtable은 새 쓰기와 읽기에 쓰는 메모리 색인입니다.",
-  "Put(A, 9)@52와 Delete(A)@60은 기존 위치를 덮어쓰지 않습니다. 같은 사용자 키 A에 sequence와 값 종류가 다른 내부 항목 세 개가 생깁니다.",
-  "가득 찬 memtable은 동결되고 정렬된 L0 SSTable로 내려갑니다. 파일은 immutable이므로 다음 수정도 새 항목으로 들어갑니다.",
-  "snapshot 55는 55 이하에서 가장 큰 sequence인 A@52=9를 봅니다. snapshot 61은 A@60 tombstone을 만나므로 없음으로 끝나야 합니다.",
-  "활성 snapshot 55를 보존하는 compaction이라면 A@60과 A@52를 남길 수 있습니다. A@41과 더 오래된 A@12는 어느 활성 시점에도 필요하지 않을 때만 제거합니다.",
-  "설명용 평균에서 ingest 80MB/s, compaction 60MB/s이면 debt가 초당 20MB 늘어납니다. 남은 한도가 1,000MB라면 약 50초 뒤 쓰기를 늦추거나 멈춰 더 큰 read·space 비용을 막아야 합니다.",
+  "Put(A, 7)에 41번을 붙였다. 정렬 파일에 옮기기 전에 복구할 수 있도록 WAL에 적는다. 바로 읽고 쓸 수 있게 메모리 표에도 넣는다.",
+  "Put(A, 9)@52와 Delete(A)@60을 새로 추가한다. 같은 키 A에 순번과 값의 종류가 다른 항목 세 개가 남는다.",
+  "메모리 표가 차면 새 항목을 받지 않는다. 그때까지 모은 항목을 정렬해 L0의 파일에 옮긴다. 이 파일은 그대로 두고 다음 변경은 새 기록으로 남긴다.",
+  "스냅숏 55는 55 이하 중 가장 최근인 A@52=9를 읽는다. 스냅숏 61은 A@60의 삭제 표시를 보고 값이 없다고 답한다.",
+  "스냅숏 55를 보존하려고 파일을 합칠 때 A@60과 A@52를 남긴다. A@41과 더 오래된 A@12는 열려 있는 다른 스냅숏에서도 필요하지 않을 때만 지운다.",
+  "입력이 80MB/s이고 처리량이 60MB/s이면 초당 20MB씩 밀린다. 남은 한도가 1,000MB라면 약 50초 뒤에 쓰기를 늦추거나 멈춰 읽기와 공간 비용이 더 커지는 일을 막는다.",
 ] as const;
 
 const ENTRIES = [
@@ -32,14 +33,14 @@ const ENTRIES = [
 
 const SNAPSHOTS = [
   {
-    label: "snapshot 55",
-    rule: "sequence ≤ 55 중 최댓값",
+    label: "스냅숏 55",
+    rule: "순번 55 이하 중 최댓값",
     result: "A = 9",
     selected: 52,
   },
   {
-    label: "snapshot 61",
-    rule: "sequence ≤ 61 중 최댓값",
+    label: "스냅숏 61",
+    rule: "순번 61 이하 중 최댓값",
     result: "없음",
     selected: 60,
   },
@@ -51,10 +52,10 @@ export default function LsmLifecycleViz() {
 
   return (
     <VizFrame
-      eyebrow="한 키의 수명 · write → read → compact"
-      title="A=7을 A=9로 바꾼 뒤 삭제해도 두 snapshot은 서로 다른 답을 봅니다"
-      description="같은 키 A의 내부 항목을 여섯 장면에서 그대로 추적합니다. 재생은 직접 시작하며 마지막 장면에서 멈춥니다."
-      note="sequence 41·52·60과 A@12, 80·60MB/s, 1,000MB는 메커니즘을 계산하기 위한 설명용 가정입니다. RocksDB의 실제 임계값과 성능 측정값이 아닙니다."
+      eyebrow="키 하나를 쓰고 읽고 합치기"
+      title="A의 값을 7에서 9로 바꾸고 지웠다. 두 시점의 답은 어떻게 다를까?"
+      description="여섯 장면에서 키 A를 따라간다. 재생을 누르면 시작해 마지막 장면에서 멈춘다."
+      note="순번 41·52·60과 A@12, 80·60MB/s, 1,000MB는 설명을 위한 가정이다. 실제 록스디비에서 한도나 성능을 측정해 얻은 값과 구분한다."
       canvasClassName="px-2 py-2 sm:p-5"
     >
       <div
@@ -63,7 +64,7 @@ export default function LsmLifecycleViz() {
         data-lsm-scene={active}
         tabIndex={0}
         role="group"
-        aria-label="같은 키의 쓰기, 시점 읽기, compaction과 write stall 과정을 보여 주는 그림"
+        aria-label="키 A를 변경하고 시점별로 읽은 뒤 파일을 합치는 과정과 쓰기가 지연되는 경우"
         onKeyDown={scenes.onKeyDown}
         className="outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
       >
@@ -81,7 +82,7 @@ export default function LsmLifecycleViz() {
           <section className="min-w-0 bg-background p-3 sm:p-4" aria-label="키 A의 내부 항목">
             <div className="flex items-center justify-between gap-3">
               <p className="text-[10px] font-bold text-muted-foreground">같은 사용자 키 A</p>
-              <p className="font-mono text-[9px] text-muted-foreground">sequence 큰 값부터</p>
+              <p className="font-mono text-[9px] text-muted-foreground">큰 순번부터</p>
             </div>
             <div className="mt-3 grid gap-px bg-border p-px">
               {ENTRIES.map((entry) => {
@@ -94,10 +95,10 @@ export default function LsmLifecycleViz() {
                   >
                     <strong className="font-mono text-xs">A@{entry.sequence}</strong>
                     <span className={`break-keep text-xs ${entry.value === "삭제" ? "font-bold text-rose-600 dark:text-rose-300" : "text-muted-foreground"}`}>
-                      {entry.value === "삭제" ? "tombstone" : `value ${entry.value}`}
+                      {entry.value === "삭제" ? "삭제 표시" : `값 ${entry.value}`}
                     </span>
                     <span className="text-right text-[9px] font-bold text-muted-foreground">
-                      {compactedAway ? "제거 가능" : active >= 2 ? "SST" : "mem"}
+                      {compactedAway ? "제거 가능" : active >= 2 ? "파일" : "표"}
                     </span>
                   </div>
                 );
@@ -111,13 +112,13 @@ export default function LsmLifecycleViz() {
                 <div className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-3 bg-background px-3 py-3">
                   <strong className="text-xs">WAL</strong>
                   <span className="break-keep text-xs leading-5 text-muted-foreground">
-                    {active === 0 ? "A@41 기록" : active === 1 ? "A@41·52·60 기록" : "flush된 구간은 회수 조건 확인"}
+                    {active === 0 ? "A@41 기록" : active === 1 ? "A@41·52·60 기록" : "파일로 옮긴 뒤 회수 조건 확인"}
                   </span>
                 </div>
                 <div className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-3 bg-background px-3 py-3">
                   <strong className="text-xs">Memtable</strong>
                   <span className="break-keep text-xs leading-5 text-muted-foreground">
-                    {active < 2 ? "쓰기와 최신 읽기에 참여" : "동결 뒤 새 memtable로 교체"}
+                    {active < 2 ? "쓰기와 최신 읽기에 참여" : "동결한 뒤 새 표로 교체"}
                   </span>
                 </div>
                 <div className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-3 bg-background px-3 py-3">
@@ -152,7 +153,7 @@ export default function LsmLifecycleViz() {
                   <span className="text-center text-muted-foreground" aria-hidden>→</span>
                   <div className="border-y border-primary py-3 text-center text-xs font-black text-primary">60 · 52</div>
                 </div>
-                <p className="break-keep text-xs leading-5 text-muted-foreground">snapshot 55와 현재 읽기에 필요한 두 경계를 남깁니다. 오래된 snapshot이 더 있다면 제거 가능한 항목이 달라집니다.</p>
+                <p className="break-keep text-xs leading-5 text-muted-foreground">스냅숏 55와 현재의 읽기에 필요한 두 항목을 남긴다. 더 오래된 스냅숏이 열려 있다면 지울 수 있는 항목이 달라진다.</p>
               </div>
             ) : null}
 
@@ -172,14 +173,19 @@ export default function LsmLifecycleViz() {
           </section>
         </div>
 
-        <p data-scene-note className="mt-3 min-h-24 border-l-2 border-primary/50 pl-3 text-xs leading-5 text-muted-foreground sm:min-h-20 sm:pl-4 sm:text-sm sm:leading-6">
-          {NOTES[active]}
-        </p>
+        <StableSceneStack
+          active={active}
+          scenes={NOTES.map((note, index) => (
+            index === active
+              ? <p key={index} data-scene-note className="mt-3 min-h-24 border-l-2 border-primary/50 pl-3 text-xs leading-5 text-muted-foreground sm:min-h-20 sm:pl-4 sm:text-sm sm:leading-6">{note}</p>
+              : <p key={index} className="mt-3 min-h-24 border-l-2 border-primary/50 pl-3 text-xs leading-5 text-muted-foreground sm:min-h-20 sm:pl-4 sm:text-sm sm:leading-6">{note}</p>
+          ))}
+        />
 
         <AnimatedSceneControls
           {...scenes}
           labels={SCENES}
-          controlLabels={["기록", "변경", "flush", "읽기", "병합", "압력"]}
+          controlLabels={["기록", "변경", "저장", "읽기", "병합", "압력"]}
           playLabel="LSM 내부 과정 재생"
           className="mt-0 sm:mt-4"
         />

@@ -9,8 +9,8 @@ export default function ChainSpecViz({
   return (
     <VizFrame
       eyebrow="한 규칙 묶음 · 네 판단 경로"
-      title="저장된 체인 규칙과 현재 블록 문맥을 함께 읽어 같은 결정을 만듭니다"
-      description="Reth v2.8.1의 ChainSpec은 체인·제네시스·하드포크 조건·수수료와 블롭 매개변수를 묶습니다. 아래 네 경로는 같은 입력에서 같은 활성 규칙을 골라야 합니다."
+      title="저장한 체인 규칙과 후보 블록의 조건을 함께 본다"
+      description="Reth v2.8.1의 ChainSpec에 체인과 제네시스, 하드포크 조건, 수수료와 블롭의 매개변수가 있다. 네 곳에서 같은 조건이면 같은 규칙을 적용해야 한다."
     >
       <div className="grid min-w-0 gap-3 lg:grid-cols-[minmax(0,1.1fr)_8rem_minmax(0,1.25fr)] lg:items-center">
         <section className="border border-border p-4" aria-label="ChainSpec에 들어 있는 값">

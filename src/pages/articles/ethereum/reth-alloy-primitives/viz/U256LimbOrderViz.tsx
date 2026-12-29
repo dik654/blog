@@ -27,10 +27,10 @@ const CELL_LEFT = (W - (BYTES.length * CELL_W + (BYTES.length - 1) * CELL_GAP)) 
 const cx = (i: number) => CELL_LEFT + i * (CELL_W + CELL_GAP);
 
 const SCENES = [
-  { label: "낮은 자리부터 놓인 조각", summary: "[5,1,0,0] → 5 + 2⁶⁴", note: "U256 안의 64비트 조각(limb)은 배열 0번이 가장 낮은 자리입니다. [5,1,0,0]은 5×2⁰ + 1×2⁶⁴이므로 x = 5 + 2⁶⁴입니다." },
-  { label: "RLP는 큰 자리부터", summary: "89 · 01 · 00×7 · 05", note: "같은 값을 RLP로 내보내면 큰 자리 바이트가 앞에 옵니다. ℓ0은 뒤 8바이트가 되고, ℓ1의 8바이트 중 값이 있는 마지막 바이트 01이 맨 앞에 섭니다. 0인 ℓ2·ℓ3과 ℓ1의 앞 7바이트는 모두 앞쪽의 불필요한 0이라 지워지고, 9바이트이므로 머리는 0x80 + 9 = 0x89입니다." },
-  { label: "carry가 위 조각으로", summary: "MAX + 1 → 네 조각 모두 0", note: "MAX는 네 조각이 모두 2⁶⁴−1입니다. 1을 더하면 ℓ0이 0이 되며 carry 1이 ℓ1로 가고, 같은 일이 ℓ3까지 이어집니다. 마지막 carry는 2²⁵⁶ 자리라 네 조각 안에 둘 곳이 없습니다." },
-  { label: "넘친 carry를 어떻게 다루나", summary: "실패 · 0 · MAX", note: "같은 MAX + 1이어도 호출한 함수에 따라 결과가 갈립니다. 잔액 합산처럼 범위를 넘으면 실패해야 하는 곳과 EVM 연산처럼 2²⁵⁶에서 순환해야 하는 곳이 다르므로, 타입이 아니라 호출부의 선택을 확인해야 합니다." },
+  { label: "낮은 자리부터 놓인 조각", summary: "[5,1,0,0] → 5 + 2⁶⁴", note: "U256 안의 64비트 조각을 배열에 넣으면 0번이 가장 낮은 자리다. [5,1,0,0]은 5×2⁰ + 1×2⁶⁴이므로 x = 5 + 2⁶⁴이다." },
+  { label: "RLP는 큰 자리부터", summary: "89 · 01 · 00×7 · 05", note: "RLP는 큰 자리부터 적는다. ℓ0은 뒤 8바이트가 되고 ℓ1의 끝 바이트 01이 맨 앞에 선다. ℓ2와 ℓ3은 0이고 ℓ1의 앞 7바이트도 0이므로 뺀다. 9바이트가 남아 길이 표시는 0x80 + 9 = 0x89가 된다." },
+  { label: "다음 자리로 올리기", summary: "MAX + 1 → 네 조각 모두 0", note: "최댓값 MAX에서는 네 조각이 모두 2⁶⁴−1이다. 1을 더하면 ℓ0이 0이 되고 1을 ℓ1로 올린다. ℓ3까지 이 과정이 이어진다. 마지막 올림은 2²⁵⁶ 자리라 네 조각에 담을 수 없다." },
+  { label: "범위를 넘으면 어떻게 할까?", summary: "실패 · 0 · MAX", note: "MAX + 1을 계산해도 어느 함수를 썼는지에 따라 결과가 달라진다. 잔액을 합칠 때는 범위를 넘으면 멈춰야 하는 경우가 있다. EVM의 덧셈은 2²⁵⁶에서 0으로 돌아간다. 호출하는 곳에서 어떤 동작을 택했는지 확인한다." },
 ] as const;
 
 function LimbRow({ y, values, color, labels }: { y: number; values: readonly string[]; color: string; labels: boolean }) {
@@ -52,10 +52,10 @@ function LimbRow({ y, values, color, labels }: { y: number; values: readonly str
 export default function U256LimbOrderViz() {
   return (
     <SceneShell
-      eyebrow="U256 · 메모리 순서와 wire 순서"
-      title="같은 U256도 내부 조각은 낮은 자리부터, RLP 바이트는 큰 자리부터 놓입니다"
-      description="네모 하나가 64비트 조각(limb) 하나, 작은 칸 하나가 RLP 바이트 하나입니다. [5,1,0,0]과 MAX + 1은 위 공식 상자의 예를 그대로 씁니다."
-      ariaLabel="U256 limb 순서와 RLP big-endian 바이트 순서 비교, 그리고 MAX 더하기 1의 carry와 세 가지 넘침 처리"
+      eyebrow="U256을 저장하는 순서와 보내는 순서"
+      title="U256 안에는 낮은 자리부터 넣고 RLP에는 큰 자리부터 적는다"
+      description="큰 칸 하나가 64비트 조각(limb) 하나이고 작은 칸 하나가 RLP 바이트 하나다. 아래 식에서도 [5,1,0,0]과 MAX + 1을 살펴본다."
+      ariaLabel="U256의 조각과 RLP 바이트가 놓이는 순서, 최댓값에 1을 더할 때 생기는 올림과 이를 처리하는 세 가지 방법"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
@@ -115,7 +115,7 @@ export default function U256LimbOrderViz() {
                     <text x={bx(i) + BOX_W + BOX_GAP / 2} y={170} textAnchor="middle" fontSize={10} fontWeight={700} fill={WARN}>carry 1</text>
                   </g>
                 ))}
-                <text x={W - LEFT} y={196} textAnchor="end" fontSize={10} fontWeight={700} fill={BAD}>ℓ3의 carry 1 → 2²⁵⁶ 자리 · 둘 곳 없음</text>
+                <text x={W - LEFT} y={196} textAnchor="end" fontSize={10} fontWeight={700} fill={BAD}>ℓ3의 올림 1 → 2²⁵⁶ 자리 · 담을 곳 없음</text>
               </>
             )}
 

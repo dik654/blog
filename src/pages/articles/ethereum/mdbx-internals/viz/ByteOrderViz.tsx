@@ -14,19 +14,19 @@ const ROWS = [
 
 const SCENES = [
   {
-    label: "숫자를 bytes로 씀",
+    label: "숫자를 바이트로 저장",
     summary: "256 → 00 01 · 2 → 02 00",
-    note: "Little-endian은 낮은 자리 byte를 먼저 씁니다. 256은 1×256 + 0이라 낮은 자리 00, 높은 자리 01이 되고, 2는 낮은 자리 02, 높은 자리 00이 됩니다. Byte 하나는 16진수 두 자리로 적었습니다.",
+    note: "리틀 엔디언은 낮은 자리부터 쓴다. 256은 1×256 + 0이므로 낮은 자리가 00이고 높은 자리가 01이다. 2는 낮은 자리가 02이고 높은 자리가 00이다. 1바이트씩 16진수 두 자리로 썼다.",
   },
   {
-    label: "첫 byte부터 비교",
+    label: "첫 바이트부터 비교",
     summary: "00 < 02 → 여기서 결정",
-    note: "Lexicographic byte comparator는 사전처럼 앞 byte부터 비교하고, 처음 달라지는 자리에서 순서를 정합니다. 첫 byte가 00과 02로 이미 달라서 둘째 byte는 보지 않습니다.",
+    note: "사전순으로 비교하면 앞에서부터 처음 다른 자리에서 순서가 갈린다. 첫 바이트인 00과 02가 다르므로 두 번째 바이트는 보지 않는다.",
   },
   {
     label: "두 순서가 갈림",
-    summary: "bytes: 256, 2 · 숫자: 2, 256",
-    note: "이 두 값에서는 저장 순서가 256, 2가 되어 사람이 기대한 2, 256과 뒤집힙니다. 같은 bytes라도 codec과 comparator 계약이 달라지면 point lookup과 iteration 결과가 달라질 수 있습니다.",
+    summary: "바이트 순으로 256, 2 · 숫자 순으로 2, 256",
+    note: "저장한 순서는 256, 2다. 숫자의 크기순으로 읽을 때 기대한 2, 256과 반대다. 바이트를 해석하고 비교하는 규칙이 다르면 한 건을 찾는 결과와 순서대로 읽는 결과도 달라질 수 있다.",
   },
 ] as const;
 
@@ -40,10 +40,10 @@ const CELL_H = 36;
 export default function ByteOrderViz() {
   return (
     <MdbxSceneShell
-      eyebrow="Codec과 comparator"
-      title="Little-endian bytes를 사전순으로 비교하면 256이 2보다 앞섭니다"
-      description="본문의 두 값 256과 2를 2 byte little-endian으로 저장하고 lexicographic byte comparator로 정렬하는 과정입니다. 칸 하나가 1 byte입니다."
-      ariaLabel="256과 2를 little-endian bytes로 바꾸고 첫 byte부터 비교해 숫자 순서와 저장 순서가 갈리는 과정"
+      eyebrow="바이트로 쓰고 읽는 규칙"
+      title="낮은 자리부터 써서 사전순으로 읽으면 256이 먼저 온다"
+      description="두 수 256과 2를 리틀 엔디언 방식으로 각각 2바이트에 저장한다. 바이트를 사전순으로 비교한다. 한 칸은 1바이트다."
+      ariaLabel="256과 2를 낮은 자리부터 바이트로 저장한 뒤 첫 바이트에서 숫자의 크기순과 다른 결과가 나오는 과정"
       scenes={SCENES}
       render={(active) => (
         <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto h-auto w-full max-w-[400px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>
@@ -89,13 +89,13 @@ export default function ByteOrderViz() {
             <>
               <text x={CELL_X[0] + CELL_W / 2} y={ROW_Y[0] + CELL_H + 15} textAnchor="middle" fontSize={12} fontWeight={700} fill="#2563eb">00 &lt; 02</text>
               <text x={CELL_X[1] + CELL_W / 2} y={ROW_Y[1] + CELL_H + 18} textAnchor="middle" fontSize={11} fill="#94a3b8">보지 않음</text>
-              <text x={156} y={ROW_Y[0] + CELL_H / 2 + 5} fontSize={11} fill="#475569">첫 byte가 다르면</text>
+              <text x={156} y={ROW_Y[0] + CELL_H / 2 + 5} fontSize={11} fill="#475569">첫 바이트가 다르면</text>
               <text x={156} y={ROW_Y[1] + CELL_H / 2 + 5} fontSize={11} fill="#475569">그 자리에서 순서 결정</text>
             </>
           )}
           {active === 2 && (
             <>
-              <text x={156} y={ROW_Y[0] + 12} fontSize={11} fill="#2563eb" fontWeight={700}>저장된 bytes 순서</text>
+              <text x={156} y={ROW_Y[0] + 12} fontSize={11} fill="#2563eb" fontWeight={700}>바이트 순서</text>
               <text x={156} y={ROW_Y[0] + 30} fontSize={14} fontWeight={700} fill="#2563eb">256 → 2</text>
               <text x={156} y={ROW_Y[1] + 12} fontSize={11} fill="#475569" fontWeight={700}>사람이 기대한 숫자 순서</text>
               <text x={156} y={ROW_Y[1] + 30} fontSize={14} fontWeight={700} fill="#475569">2 → 256</text>

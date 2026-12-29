@@ -36,10 +36,10 @@ export default function RethCliLocator() {
             <span className="text-[11px] text-muted-foreground">현재 영역 · {GROUP?.label ?? "노드 조립과 규칙"}</span>
           </div>
           <p className="mt-3 max-w-3xl break-keep text-base font-bold leading-7">
-            같은 <code>reth node</code> 명령을 다시 실행했을 때 같은 노드가 준비됐다고 무엇으로 확인할까요?
+            같은 <code>reth node</code> 명령을 다시 실행했을 때 같은 노드가 준비됐는지 어떻게 알 수 있을까?
           </p>
           <p className="mt-1 max-w-3xl text-xs leading-6 text-muted-foreground">
-            설정값을 읽는 단계와 실행 서비스를 띄우는 단계를 나누고, 각 단계의 소유자와 실패 상태를 남깁니다.
+            설정을 읽은 뒤 서비스를 시작하기까지 누가 어느 단계를 맡는지와 어디에서 멈췄는지 기록한다.
           </p>
         </div>
 
@@ -73,17 +73,17 @@ export default function RethCliLocator() {
 
 export function RethCliMapReturn() {
   return (
-    <aside className="not-prose my-8 border-y border-border py-5" aria-label="확인한 사실을 Reth 전체 지도에 되돌려 놓기">
-      <p className="text-[10px] font-bold text-primary">부모 지도에 되돌려 놓기</p>
+    <aside className="not-prose my-8 border-y border-border py-5" aria-label="Reth 전체 구조로 돌아가기">
+      <p className="text-[10px] font-bold text-primary">전체 구조에서 본 시작 절차</p>
       <p className="mt-2 max-w-3xl break-keep text-base font-bold leading-7">
-        CLI는 설정을 NodeConfig로 정리하고, NodeBuilder는 호환되는 부품 조합을 만들며, 실제 준비 상태는 저장소·소켓·서비스를 시작한 런타임이 따로 증명합니다.
+        명령줄의 설정을 NodeConfig로 정리하고 NodeBuilder가 호환되는 부품을 잇는다. 실제로 저장소와 소켓을 연 뒤에는 서비스가 정상인지 따로 확인한다.
       </p>
       <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
         <Link to="/cs/blockchain/reth#overview" className="inline-flex min-h-11 items-center border-b border-border text-xs font-semibold hover:border-primary hover:text-primary">
           Reth 전체 구조로 돌아가기 ↗
         </Link>
         <Link to="/cs/blockchain/reth-chainspec" className="inline-flex min-h-11 items-center border-b border-border text-xs font-semibold hover:border-primary hover:text-primary">
-          전체 순서의 다음 글: ChainSpec ↗
+          다음 글에서 볼 체인 명세(ChainSpec) ↗
         </Link>
       </div>
     </aside>

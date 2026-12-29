@@ -10,29 +10,29 @@ export default function ComponentsViz({
   return (
     <VizFrame
       eyebrow="부품 의존 관계"
-      title="앞 부품이 만든 형식이 다음 부품이 받을 수 있는 입력을 정합니다"
-      description="거래 풀을 바꾸면 네트워크와 페이로드 빌더가 요구하는 거래 형식도 다시 맞는지 확인해야 합니다."
+      title="한 부품이 내놓는 값은 다음 부품이 받을 수 있어야 한다"
+      description="거래 풀을 바꾸면 네트워크와 페이로드 빌더가 같은 거래 형식을 쓸 수 있는지도 확인한다."
     >
       <RethFlow>
         <RethStep
           index="01"
           title="실행기"
-          body="ChainSpec과 EVM 규칙으로 블록의 상태 변화를 계산합니다."
+          body="체인 명세와 EVM의 규칙에 따라 블록을 실행하고 상태 변화를 구한다."
         />
         <RethStep
           index="02"
           title="거래 풀"
-          body="검증된 거래 형식과 후보를 고르는 순서를 제공합니다."
+          body="검증한 거래를 저장하고 후보를 고를 순서를 정한다."
         />
         <RethStep
           index="03"
           title="네트워크·페이로드"
-          body="거래 풀과 조회 계층의 출력을 받아 전파와 블록 후보 생성을 구성합니다."
+          body="거래 풀과 조회 계층의 자료로 거래를 전파하고 블록 후보를 만든다."
         />
         <RethStep
           index="04"
           title="부가 기능"
-          body="RPC·Engine 검증기·ExEx 훅을 핵심 부품의 수명주기 경계에 붙입니다."
+          body="핵심 부품이 준비되면 RPC와 Engine 검증기, 실행 확장 훅을 정해진 시점에 붙인다."
           accent
         />
       </RethFlow>

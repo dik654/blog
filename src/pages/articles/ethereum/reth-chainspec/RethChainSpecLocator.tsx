@@ -38,10 +38,10 @@ export default function RethChainSpecLocator() {
             <span className="text-[11px] text-muted-foreground">현재 영역 · {GROUP?.label ?? "노드 조립과 규칙"}</span>
           </div>
           <p className="mt-3 max-w-3xl break-keep text-base font-bold leading-7">
-            체인 번호가 같은 두 노드가 왜 같은 블록을 서로 다르게 판단할 수 있을까요?
+            번호가 같은 체인을 따르는 두 노드에서 언제 같은 블록을 다르게 판단할까?
           </p>
           <p className="mt-1 max-w-3xl text-xs leading-6 text-muted-foreground">
-            첫 상태와 규칙이 바뀌는 시점을 함께 고정하고, 한 후보 블록이 모든 실행 경로에서 같은 규칙을 고르는지 확인합니다.
+            첫 상태와 규칙을 바꿀 시점을 고정한 뒤 같은 후보 블록에 어느 규칙을 쓰는지 경로별로 비교한다.
           </p>
         </div>
 
@@ -76,17 +76,17 @@ export default function RethChainSpecLocator() {
 
 export function RethChainSpecMapReturn() {
   return (
-    <aside className="not-prose my-8 border-y border-border py-5" aria-label="확인한 사실을 Reth 전체 지도에 되돌려 놓기">
+    <aside className="not-prose my-8 border-y border-border py-5" aria-label="Reth 전체 구조로 돌아가기">
       <p className="text-[10px] font-bold text-primary">부모 지도에 되돌려 놓기</p>
       <p className="mt-2 max-w-3xl break-keep text-base font-bold leading-7">
-        Reth의 검증기·EVM·페이로드 빌더·네트워크는 체인 번호만 보지 않습니다. 같은 제네시스와 같은 하드포크 조건에서 고른 규칙을 한 블록의 실행 경로에 공급해야 합니다.
+        Reth의 검증기와 EVM, 페이로드 빌더와 네트워크에서 체인 번호와 제네시스, 규칙을 바꾸는 조건이 모두 맞아야 한다.
       </p>
       <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
         <Link to="/cs/blockchain/reth#overview" className="inline-flex min-h-11 items-center border-b border-border text-xs font-semibold hover:border-primary hover:text-primary">
           Reth 전체 구조로 돌아가기 ↗
         </Link>
         <Link to="/cs/blockchain/reth-alloy-primitives" className="inline-flex min-h-11 items-center border-b border-border text-xs font-semibold hover:border-primary hover:text-primary">
-          다음 글: 값과 직렬화 ↗
+          다음 글에서 볼 값과 직렬화 ↗
         </Link>
       </div>
     </aside>

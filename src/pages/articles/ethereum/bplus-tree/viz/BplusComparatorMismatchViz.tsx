@@ -28,41 +28,41 @@ const LINE = "#94a3b8";
 
 const SCENES = [
   {
-    label: "build: 숫자로 비교",
-    summary: "100 > 40 → 오른쪽 child",
-    head: "build comparator · 숫자로 비교",
-    verdict: "100 > 40 → 오른쪽 leaf에 저장",
+    label: "만들 때는 숫자로 비교",
+    summary: "100 > 40 → 오른쪽 자식",
+    head: "색인을 만들 때는 숫자 순서",
+    verdict: "100 > 40 → 오른쪽 잎에 저장",
     child: 2,
     found: true,
-    note: "Index를 만들 때 key를 숫자로 비교하면 100은 40보다 크므로 오른쪽 child의 leaf에 들어갑니다. Key 100과 leaf의 값들은 설명용 가정입니다.",
+    note: "숫자로 비교하면 100은 40보다 크므로 오른쪽 잎에 들어간다. 여기서 100과 잎의 값들은 설명을 위해 정했다.",
   },
   {
-    label: "lookup: 글자 순서로 비교",
-    summary: "\"100\" < \"20\" → 왼쪽 child",
-    head: "lookup comparator · 글자 순서로 비교",
+    label: "찾을 때는 글자 순서로 비교",
+    summary: "‘100’ < ‘20’ → 왼쪽 자식",
+    head: "조회할 때는 글자 순서",
     verdict: "첫 글자 '1' < '2' → \"100\" < \"20\" → 왼쪽",
     child: 0,
     found: false,
-    note: "조회가 같은 bytes를 글자 순서(앞 글자부터 하나씩 비교)로 해석하면 첫 글자 '1'이 '2'보다 앞서므로 \"100\"을 \"20\"보다 작다고 판정합니다. 왼쪽 child로 내려가 100이 없다고 답합니다.",
+    note: "같은 바이트를 글자로 비교하면 첫 글자 1이 2보다 앞선다. 그래서 ‘100’이 ‘20’보다 작다고 보고 왼쪽 자식으로 내려간다. 100을 찾지 못한다.",
   },
   {
-    label: "같은 comparator",
+    label: "같은 비교 규칙",
     summary: "100 > 40 → 오른쪽에서 찾음",
-    head: "lookup comparator · build와 같은 숫자 비교",
-    verdict: "100 > 40 → 오른쪽 leaf에서 100 확인",
+    head: "찾을 때도 숫자 순서",
+    verdict: "100 > 40 → 오른쪽 잎에서 100 확인",
     child: 2,
     found: true,
-    note: "Build와 lookup이 같은 comparator를 쓰면 두 경로가 같은 child를 고르고 100을 찾습니다. Key가 사라진 것처럼 보인 원인은 page가 아니라 순서 해석의 불일치였습니다.",
+    note: "만들 때와 찾을 때 똑같은 규칙을 쓰면 같은 자식으로 내려가 100을 찾는다. 키가 사라진 듯 보였던 이유는 비교 규칙이 달랐기 때문이다.",
   },
 ] as const;
 
 export default function BplusComparatorMismatchViz() {
   return (
     <BplusSceneShell
-      eyebrow="Comparator 불일치"
-      title="같은 key도 다른 순서로 비교하면 다른 child로 내려갑니다"
-      description="Comparator는 두 key 중 무엇이 앞인지 정하는 비교 규칙입니다. Root의 separator [20, 40]은 본문의 예입니다. Key 100과 leaf 값은 설명용 가정이며, 굵은 선이 그 장면의 경로입니다."
-      ariaLabel="build는 숫자 비교로 100을 오른쪽 leaf에 넣고 lookup은 글자 순서 비교로 왼쪽 leaf를 찾아 실패하는 과정"
+      eyebrow="비교 규칙이 다를 때"
+      title="같은 키도 비교 순서가 다르면 다른 길로 내려간다"
+      description="비교 규칙은 두 키 중 무엇이 앞인지 정한다. 뿌리의 경곗값 [20, 40]은 본문에서 쓴 예다. 키 100과 잎의 값은 설명용 가정이다. 굵은 선은 각 장면에서 선택한 길이다."
+      ariaLabel="숫자로 비교해 100을 오른쪽 잎에 넣은 다음 글자 순서로 비교해 왼쪽에서 찾다가 실패하는 과정"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
@@ -72,7 +72,7 @@ export default function BplusComparatorMismatchViz() {
           <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto h-auto w-full max-w-[560px]" role="img" aria-label={`${scene.label}: ${scene.summary}`}>
             <text x={W / 2} y={18} fontSize={13} fontWeight={700} fill={INK} textAnchor="middle">{scene.head}</text>
             <rect x={ROOT.x} y={ROOT.y} width={ROOT.w} height={ROOT.h} rx={3} fill="none" stroke={INK} strokeWidth={1.25} />
-            <text x={ROOT.x + 8} y={ROOT.y + 12} fontSize={10} fill={MUTED}>ROOT · separator</text>
+            <text x={ROOT.x + 8} y={ROOT.y + 12} fontSize={10} fill={MUTED}>뿌리 · 경곗값</text>
             <text x={rootBottomX} y={ROOT.y + 26} fontSize={13.5} fontWeight={700} fill={INK} textAnchor="middle" fontFamily="monospace">20 │ 40</text>
 
             {LEAF_XS.map((x, index) => {
