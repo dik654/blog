@@ -5,14 +5,14 @@ import VizFrame from "@/components/viz/VizFrame";
 const SCENES = ["전체", "입력", "Vote", "Delta", "Boost", "Weight", "Head", "Tick"] as const;
 
 const NOTES = [
-  "두 block이 모두 state transition과 실행 검증을 통과해도 현재 따라갈 head는 하나여야 합니다. Prysm은 block tree, validator별 latest vote, checkpoint와 현재 slot의 임시 proposer boost를 같은 fork-choice store에서 계산합니다.",
-  "설명용 Fulu slot 353에서 justified root J320 아래 A353과 B353이 모두 유효합니다. Latest vote만 세면 A subtree는 96, B subtree는 80 weight unit입니다. Total active balance 3,200과 32 slots는 proposer boost 계산을 보여 주기 위한 정규화 값입니다.",
-  "ProcessAttestation은 validator마다 current vote를 바로 덮지 않고 first vote 또는 더 새로운 target epoch의 nextRoot·nextSlot을 기록합니다. 서명 검증과 target-state 검증은 이 함수에 오기 전에 끝난 입력입니다.",
-  "Head가 시작되면 updateBalances가 current와 next를 비교합니다. 이전 root의 직접 balance를 빼고 새 root에 justified balance를 더한 뒤 next를 current로 회전합니다. 자식 weight는 다음 단계에서 다시 합산합니다.",
-  "B353이 현재 slot의 첫 timely block이고 dependent root가 기존 head와 같다고 가정합니다. Active balance 3,200÷32=100, PROPOSER_SCORE_BOOST 40%이므로 B353의 직접 balance에 임시 40을 더합니다.",
-  "Prysm은 leaf에서 root 방향으로 node.weight = node.balance + childrenWeight를 다시 계산합니다. A subtree는 96, B subtree는 80+40=120이 됩니다. Boost는 validator vote가 아니라 별도 임시 score입니다.",
-  "Viable branch만 비교해 각 node의 bestDescendant를 갱신합니다. B의 120이 A의 96보다 크므로 justified root J320의 bestDescendant는 B353이고 store.head가 이 root를 반환합니다.",
-  "Slot 354가 시작되면 NewSlot이 proposerBoostRoot를 비웁니다. 다음 Head는 이전 40을 제거해 A=96, B=80을 복원하므로 head가 A353으로 바뀝니다. 이는 retained tree 안의 head reorg이며 finality나 prune이 아닙니다.",
+  "두 block이 모두 state transition과 실행 검증을 통과해도 지금 따라갈 head는 하나여야 한다. Prysm은 block tree와 validator별 latest vote, checkpoint, 현재 slot의 임시 proposer boost를 같은 fork-choice store에서 계산한다.",
+  "설명용 Fulu slot 353에서 justified root J320 아래의 A353과 B353은 모두 유효하다. Latest vote만 세면 A subtree가 96, B subtree가 80 weight unit이다. Total active balance 3,200과 32 slots는 proposer boost 계산을 보여 주려고 정한 정규화 값이다.",
+  "ProcessAttestation은 validator의 current vote를 바로 덮지 않는다. 첫 vote이거나 target epoch가 더 새로울 때 nextRoot·nextSlot을 적어 둘 뿐이며, 서명 검증과 target-state 검증은 이 함수에 오기 전에 끝나 있다.",
+  "Head가 시작되면 updateBalances가 current와 next를 비교한다. 이전 root의 직접 balance에서 빼고 새 root에 justified balance를 더한 뒤 next를 current로 회전하며, 자식 weight는 이어서 다시 합산한다.",
+  "B353이 현재 slot의 첫 timely block이고 dependent root가 기존 head와 같다고 가정하자. Active balance 3,200÷32=100에 PROPOSER_SCORE_BOOST 40%를 적용해 B353의 직접 balance에 임시로 40을 더한다.",
+  "Prysm은 leaf에서 root 쪽으로 node.weight = node.balance + childrenWeight를 다시 계산해 A subtree 96, B subtree 80+40=120을 얻는다. Boost는 validator vote와 별개인 임시 score다.",
+  "Viable branch끼리만 비교해 각 node의 bestDescendant를 갱신한다. B의 120이 A의 96보다 크므로 justified root J320의 bestDescendant는 B353이 되고 store.head가 이 root를 돌려준다.",
+  "Slot 354가 시작되면 NewSlot이 proposerBoostRoot를 비운다. 다음 Head가 앞의 40을 빼서 A=96, B=80으로 돌려놓으니 head는 A353으로 바뀐다. 남아 있는 tree 안의 head reorg이며 finality나 prune은 아니다.",
 ] as const;
 
 const RECEIPTS = [
@@ -81,9 +81,9 @@ export default function PrysmForkchoiceFlowViz() {
   return (
     <VizFrame
       eyebrow="개념 경로 · Fulu fork choice"
-      title="Vote를 balance로 옮기고, 잠시 boost한 뒤, 현재 head 하나를 읽습니다"
-      description="Prysm v7.3.1의 current·next vote, proposer boost, subtree weight와 best-descendant가 실제로 바뀌는 순서를 추적합니다."
-      note="Root 이름과 weight는 설명용입니다. 함수 순서와 40% proposer-score 상수는 고정한 source에서 확인했으며 처리 지연은 측정하지 않았습니다."
+      title="Vote를 balance로 옮기고, 잠시 boost한 뒤, 현재 head 하나를 읽는다"
+      description="Prysm v7.3.1의 current·next vote, proposer boost, subtree weight, best-descendant가 실제로 바뀌는 순서를 따라간다."
+      note="Root 이름과 weight는 설명용이다. 함수 순서와 40% proposer-score 상수는 고정한 source에서 확인했고, 처리 지연은 측정하지 않았다."
       canvasClassName="px-2 py-2 sm:p-5"
       documentFlow
     >

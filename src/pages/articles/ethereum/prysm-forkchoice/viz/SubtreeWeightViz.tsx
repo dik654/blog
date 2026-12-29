@@ -31,7 +31,7 @@ const SCENES: readonly WeightScene[] = [
   {
     label: "직접 balance",
     summary: "A353 96 · B353 80 + 40",
-    note: "Slot 353에서 latest vote 반영과 boost가 끝난 직접 balance입니다. B353의 b에는 latest vote 80과 proposer score 40이 함께 들어 있습니다. 중간 node A352·B352, 그리고 J320과 중간 node의 직접 balance 0은 설명용입니다(가정).",
+    note: "Slot 353에서 latest vote 반영과 boost까지 끝난 직접 balance다. B353의 b에는 latest vote 80과 proposer score 40이 함께 들어 있다. 중간 node A352·B352, 그리고 J320과 중간 node의 직접 balance 0은 설명용이다(가정).",
     cells: {
       J320: { b: "0", w: Q, best: Q },
       A352: { b: "0", w: Q, best: Q },
@@ -45,7 +45,7 @@ const SCENES: readonly WeightScene[] = [
   {
     label: "leaf부터 합산",
     summary: "W(leaf) = b(leaf)",
-    note: "자식이 없는 leaf는 자기 직접 balance가 곧 subtree weight입니다. A353은 96, B353은 120입니다.",
+    note: "자식이 없는 leaf는 자기 직접 balance가 곧 subtree weight여서 A353은 96, B353은 120이다.",
     cells: {
       J320: { b: "0", w: Q, best: Q },
       A352: { b: "0", w: Q, best: Q },
@@ -59,7 +59,7 @@ const SCENES: readonly WeightScene[] = [
   {
     label: "위로 전파",
     summary: "W(J320) = 96 + 120 = 216",
-    note: "각 node는 자기 직접 balance에 자식 weight를 더합니다. A352는 0+96=96, B352는 0+120=120, J320은 0+96+120=216입니다. B353에 들어간 boost 40이 B352와 J320의 weight에도 올라옵니다.",
+    note: "각 node는 자기 직접 balance에 자식 weight를 더해 A352는 0+96=96, B352는 0+120=120, J320은 0+96+120=216이 된다. B353에 들어간 boost 40은 B352와 J320의 weight에도 올라온다.",
     cells: {
       J320: { b: "0", w: "216", best: Q },
       A352: { b: "0", w: "96", best: Q },
@@ -73,7 +73,7 @@ const SCENES: readonly WeightScene[] = [
   {
     label: "bestDescendant 채움",
     summary: "J320: 120 > 96 → B353",
-    note: "bestDescendant는 그 node 아래에서 따라갈 viable leaf를 미리 적어 둔 cache입니다. 같은 recursive update가 leaf부터 채웁니다. 자식이 없는 leaf는 nil로 두고, 부모는 고른 child의 best가 nil이면 그 child 자체를 적습니다. J320은 viable child의 weight 96과 120을 비교해 B 쪽 leaf B353을 적습니다.",
+    note: "bestDescendant는 그 node 아래에서 따라갈 viable leaf를 미리 적어 둔 cache로, recursive update가 leaf부터 채운다. 자식 없는 leaf는 nil로 두고, 부모는 고른 child의 best가 nil이면 그 child 자체를 적는다. J320은 viable child의 weight 96과 120을 비교해 B 쪽 leaf인 B353을 적는다.",
     cells: {
       J320: { b: "0", w: "216", best: "B353" },
       A352: { b: "0", w: "96", best: "A353" },
@@ -87,7 +87,7 @@ const SCENES: readonly WeightScene[] = [
   {
     label: "store.head",
     summary: "head = J320.best = B353",
-    note: "Spec은 justified root에서 weight를 비교하며 아래로 내려가는 방식으로 표현합니다. Prysm v7.3.1의 store.head는 그 loop를 다시 돌지 않고 justified root J320에 적힌 bestDescendant B353을 읽습니다.",
+    note: "Spec은 justified root에서 weight를 비교하며 내려가는 방식으로 적지만, Prysm v7.3.1의 store.head는 그 loop를 다시 돌지 않고 justified root J320에 적힌 bestDescendant B353을 읽는다.",
     cells: {
       J320: { b: "0", w: "216", best: "B353" },
       A352: { b: "0", w: "96", best: "A353" },
@@ -101,7 +101,7 @@ const SCENES: readonly WeightScene[] = [
   {
     label: "slot 354",
     summary: "boost 제거 → 96 > 80 → A353",
-    note: "NewSlot이 proposerBoostRoot를 비우고 다음 Head가 이전 40을 뺍니다. B353은 80, B352는 80, J320은 96+80=176이 되고 J320의 bestDescendant가 A353으로 바뀝니다. Retained tree 안의 head 변경이며 finality나 prune이 아닙니다.",
+    note: "NewSlot이 proposerBoostRoot를 비우고 다음 Head가 앞의 40을 뺀다. B353과 B352는 80, J320은 96+80=176이 되면서 J320의 bestDescendant가 A353으로 바뀐다. 남아 있는 tree 안의 head 변경일 뿐 finality나 prune은 아니다.",
     cells: {
       J320: { b: "0", w: "176", best: "A353" },
       A352: { b: "0", w: "96", best: "A353" },
@@ -139,9 +139,9 @@ export default function SubtreeWeightViz() {
   return (
     <SceneShell
       eyebrow="Subtree weight · bestDescendant"
-      title="Leaf의 balance가 위로 합쳐지고, J320에 적힌 best leaf가 head가 됩니다"
-      description="상자 하나가 block node입니다. b는 직접 balance(latest vote와 임시 boost), W는 자식까지 합한 subtree weight, best는 그 node 아래에서 따라갈 leaf를 적어 둔 cache이고 leaf 자신은 nil입니다. 파란 테두리가 현재 head로 가는 경로입니다."
-      note="Root 이름과 weight unit은 본문의 설명용 값입니다. 중간 node, 그리고 J320과 중간 node의 직접 balance 0은 그림을 위한 가정입니다."
+      title="Leaf의 balance가 위로 합쳐지고, J320에 적힌 best leaf가 head가 된다"
+      description="상자 하나가 block node다. b는 직접 balance(latest vote와 임시 boost), W는 자식까지 합한 subtree weight, best는 그 node 아래에서 따라갈 leaf를 적어 둔 cache이며 leaf 자신은 nil이다. 파란 테두리가 현재 head로 가는 경로다."
+      note="Root 이름과 weight unit은 본문의 설명용 값이다. 중간 node, 그리고 J320과 중간 node의 직접 balance 0은 그림을 위한 가정이다."
       ariaLabel="J320 아래 A와 B 가지에서 subtree weight와 bestDescendant가 채워지는 여섯 장면"
       scenes={SCENES}
       render={(active) => {

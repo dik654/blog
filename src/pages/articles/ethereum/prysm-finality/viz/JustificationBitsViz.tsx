@@ -30,7 +30,7 @@ const SCENES: readonly BitScene[] = [
   {
     label: "갱신 전",
     summary: "0001 · bit 0 = epoch 10",
-    note: "네 칸은 최근 justification 기록이고 오른쪽 끝이 bit 0입니다. 갱신 전에는 bit 0이 epoch 10을 가리키며 1이므로 epoch 10 checkpoint가 justified 상태입니다. 칸 아래 epoch 번호는 bit 위치로 계산한 값입니다.",
+    note: "네 칸은 최근 justification 기록이고 오른쪽 끝이 bit 0이다. 갱신 전에는 bit 0이 epoch 10을 가리키며 1이므로 epoch 10 checkpoint가 justified 상태다. 칸 아래 epoch 번호는 bit 위치로 계산한 값이다.",
     bits: "0001",
     base: 10,
     arrows: false,
@@ -42,7 +42,7 @@ const SCENES: readonly BitScene[] = [
   {
     label: "한 칸 이동",
     summary: "0001 → 0010",
-    note: "Epoch 11 transition은 먼저 기록 전체를 왼쪽으로 한 칸 옮깁니다. Epoch 10의 1은 bit 1로 가고 왼쪽 끝 값은 밀려납니다. 새 bit 0은 epoch 11 자리이며 판정 전이라 0입니다.",
+    note: "Epoch 11 transition은 먼저 기록 전체를 왼쪽으로 한 칸 옮긴다. Epoch 10의 1은 bit 1로 가고 왼쪽 끝 값은 밀려난다. 새 bit 0은 epoch 11 자리이며 판정 전이라 0이다.",
     bits: "0010",
     base: 11,
     arrows: true,
@@ -54,7 +54,7 @@ const SCENES: readonly BitScene[] = [
   {
     label: "bit 0 판정",
     summary: "3×64 = 192 ≥ 2×96 = 192",
-    note: "Epoch 11 target을 맞힌 unique unslashed effective balance 64를 정수 비교에 넣습니다. 192 ≥ 192이므로 bit 0을 켜 0011이 됩니다. BeaconState의 checkpoint는 아직 그대로입니다.",
+    note: "Epoch 11 target을 맞힌 unique unslashed effective balance 64를 정수 비교에 넣는다. 192 ≥ 192이므로 bit 0을 켜 0011이 된다. BeaconState의 checkpoint는 아직 그대로다.",
     bits: "0011",
     base: 11,
     arrows: false,
@@ -66,7 +66,7 @@ const SCENES: readonly BitScene[] = [
   {
     label: "pattern 확인",
     summary: "0011 & 0011 = 0011 · 10 + 1 = 11",
-    note: "이 사례의 조건은 bit 0과 bit 1이 모두 1이고, 갱신 전 current justified epoch 10에 1을 더하면 current epoch 11이 되는 것입니다. 둘 다 맞으므로 finalized 후보는 새 epoch 11이 아니라 보존해 둔 epoch 10입니다. Spec의 나머지 세 pattern은 그리지 않았습니다.",
+    note: "이 사례의 조건은 bit 0과 bit 1이 모두 1이고, 갱신 전 current justified epoch 10에 1을 더하면 current epoch 11이 되는 것이다. 둘 다 맞으므로 finalized 후보는 새 epoch 11이 아니라 보존해 둔 epoch 10이다. Spec의 나머지 세 pattern은 그리지 않았다.",
     bits: "0011",
     base: 11,
     arrows: false,
@@ -82,7 +82,7 @@ const SCENES: readonly BitScene[] = [
   {
     label: "state 기록",
     summary: "J = 11 · F = 10",
-    note: "계산이 끝난 뒤 previous justified, current justified, bits, finalized 순서로 기록합니다. Previous justified에는 갱신 전 current인 epoch 10, current justified에는 epoch 11, finalized에는 epoch 10이 들어갑니다.",
+    note: "계산이 끝난 뒤 previous justified, current justified, bits, finalized 순서로 기록한다. Previous justified에는 갱신 전 current인 epoch 10, current justified에는 epoch 11, finalized에는 epoch 10이 들어간다.",
     bits: "0011",
     base: 11,
     arrows: false,
@@ -98,7 +98,7 @@ const SCENES: readonly BitScene[] = [
   {
     label: "63 / 96이면",
     summary: "3×63 = 189 < 192 · 0010",
-    note: "같은 이동 뒤 3×63 = 189는 192보다 작아 bit 0이 꺼진 채 남습니다. 0010 & 0011은 0011이 아니므로 이 사례의 pattern을 통과하지 못하고 새 finality가 생기지 않습니다. 기존 checkpoint는 유지됩니다.",
+    note: "같은 이동 뒤 3×63 = 189는 192보다 작아 bit 0이 꺼진 채 남는다. 0010 & 0011은 0011이 아니므로 이 사례의 pattern을 통과하지 못하고 새 finality가 생기지 않는다. 기존 checkpoint는 유지된다.",
     bits: "0010",
     base: 11,
     arrows: false,
@@ -206,8 +206,8 @@ export default function JustificationBitsViz() {
   return (
     <SceneShell
       eyebrow="Justification bits"
-      title="0001이 한 칸 밀려 0011이 되고, 그때 epoch 10이 finalized됩니다"
-      description="칸 하나가 한 epoch의 justification 기록이며 오른쪽 끝이 bit 0입니다. 파란 칸은 1, 점선 칸은 이번 transition이 새로 판정하는 자리입니다. 아래 세 칸은 BeaconState의 checkpoint이고, 숫자는 본문의 설명용 입력입니다."
+      title="0001이 한 칸 밀려 0011이 되고, 그때 epoch 10이 finalized된다"
+      description="칸 하나가 한 epoch의 justification 기록이며 오른쪽 끝이 bit 0이다. 파란 칸은 1, 점선 칸은 이번 transition이 새로 판정하는 자리다. 아래 세 칸은 BeaconState의 checkpoint이고, 숫자는 본문의 설명용 입력이다."
       ariaLabel="네 bit 기록을 옮기고 bit 0을 판정한 뒤 finalization pattern을 확인하는 여섯 장면"
       scenes={SCENES}
       render={(active) => {

@@ -9671,19 +9671,19 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "standard",
-        rule: "Duty timing·domain·slashing condition·interchange format은 고정한 consensus-spec fork·network config와 EIP revision에 귀속한다.",
+        rule: "Duty 시각, domain, slashing 조건, 교환 형식은 고정한 consensus-spec의 fork·network config와 EIP 판본 안에서만 말한다.",
       },
       {
         kind: "primary-source",
-        rule: "Slot runner·keymanager backend·post-sign/pre-submit DB gate는 Prysm v7.3.1 commit 96d418cd의 표시한 source에만 귀속한다.",
+        rule: "Slot runner, keymanager backend, 서명 뒤·제출 전 DB gate는 Prysm v7.3.1 commit 96d418cd의 표시한 원문에만 해당한다.",
       },
       {
         kind: "project-measurement",
-        rule: "동시 request·timeout-after-success·crash·migration에서 allow/deny·intent·signature-count parity를 통과한 뒤 missed-duty와 latency를 비교한다.",
+        rule: "동시 요청, 성공 뒤 timeout, crash, migration에서 allow/deny·intent·서명 수가 같은지 통과한 다음에 missed-duty와 latency를 비교한다.",
       },
       {
         kind: "project-claim",
-        rule: "Process-local multilock과 local DB check·save를 다중 process·remote signer까지 포괄하는 pre-sign distributed transaction으로 확대하지 않는다.",
+        rule: "Process 안의 multilock과 local DB check·save를 여러 process·remote signer까지 아우르는 서명 전 분산 transaction으로 넓혀 말하지 않는다.",
       },
     ],
   },
@@ -9891,19 +9891,19 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "standard",
-        rule: "Attestation schema·timing·subnet·selection proof는 consensus-spec v1.6.1의 활성 fork/preset에 귀속한다.",
+        rule: "Attestation의 schema·timing·subnet·selection proof 규칙은 consensus-spec v1.6.1의 활성 fork/preset의 것이다.",
       },
       {
         kind: "primary-source",
-        rule: "Prysm validator·gossip·pool behavior는 표시한 SHA source에만 귀속한다.",
+        rule: "Prysm의 validator·gossip·pool 동작에 관한 주장은 표시한 SHA의 source에만 해당한다.",
       },
       {
         kind: "project-measurement",
-        rule: "같은 duty/data/signature fixture에서 accept·aggregate·pool·restart parity 뒤 처리량을 비교한다.",
+        rule: "같은 duty/data/signature 시험 입력에서 accept·aggregate·pool·restart 결과가 같은지 확인한 뒤에 처리량을 비교한다.",
       },
       {
         kind: "project-claim",
-        rule: "Pool receipt와 release fixture는 hardening 제안이며 subnet이나 aggregate를 finality로 일반화하지 않는다.",
+        rule: "Pool receipt(처리 기록)와 release fixture는 보강 제안이며, subnet이나 aggregate를 finality로 넓혀 말하지 않는다.",
       },
     ],
   },

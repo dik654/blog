@@ -281,4 +281,31 @@ export const BLOCKCHAIN_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>>
       { target: "self-check" },
     ],
   },
+  "prysm-forkchoice": {
+    scenes: [
+      { target: "overview" },
+      { target: "case" },
+      { target: "state" },
+      { target: "vote" },
+      { target: "boost" },
+      { target: "weight" },
+      { target: "head" },
+      { target: "failure" },
+      { target: "evidence" },
+      { target: "self-check" },
+    ],
+  },
+  "prysm-finality": {
+    scenes: [
+      { target: "overview" },
+      { target: "case" },
+      { target: "checkpoint-management" },
+      { target: "bits" },
+      { target: "finalization-pruning" },
+      { target: "weak-subjectivity" },
+      { target: "failure" },
+      { target: "evidence" },
+      { target: "self-check" },
+    ],
+  },
 };

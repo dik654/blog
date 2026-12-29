@@ -86684,30 +86684,30 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/prysm-forkchoice": {
     entryLevel: true,
     entryNote:
-      "J320 아래 A353과 B353이 모두 유효한데 B353이 잠시 head가 됐다가 다음 slot A353으로 바뀌는 한 사례에서 시작합니다. LMD·GHOST·proposer boost를 미리 안다고 가정하지 않습니다.",
+      "J320 아래 A353과 B353이 모두 유효한데 B353이 잠시 head가 됐다가 다음 slot에 A353으로 바뀌는 한 사례에서 시작한다. LMD·GHOST·proposer boost를 미리 안다고 가정하지 않는다.",
     coreIdea:
-      "Prysm v7.3.1은 validator별 current·next vote의 justified balance를 node에 옮기고, timely current-slot block의 임시 proposer score를 더한 뒤 subtree weight와 viable best descendant를 계산해 justified root의 현재 head를 반환합니다.",
+      "Prysm v7.3.1은 validator별 current·next vote의 justified balance를 node에 옮기고, timely current-slot block에는 임시 proposer score를 더한 다음, subtree weight와 viable best descendant를 계산해 justified root의 현재 head를 돌려준다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "prysm-forkchoice-store-events",
-        role: "Checkpoint·block node·vote·boost·head의 authoritative state를 구분합니다.",
+        role: "Checkpoint·block node·vote·boost·head의 authoritative state를 구분한다.",
       },
       {
         id: "lmd-latest-message-weight",
-        role: "Validator별 current·next vote와 justified balance를 직접 node balance에 반영합니다.",
+        role: "Validator별 current·next vote와 justified balance를 직접 node balance에 반영한다.",
       },
       {
         id: "prysm-proposer-boost-lifetime",
-        role: "Timely current-slot block의 임시 score와 다음 slot reset을 설명합니다.",
+        role: "Timely current-slot block에 붙는 임시 score와 다음 slot의 reset을 설명한다.",
       },
       {
         id: "prysm-forkchoice-delta-cache",
-        role: "Direct balance에서 subtree weight와 best-descendant cache를 만듭니다.",
+        role: "Direct balance에서 subtree weight와 best-descendant cache를 만든다.",
       },
       {
         id: "ghost-eligible-head-walk",
-        role: "Justified root의 viable best descendant를 현재 head로 읽습니다.",
+        role: "Justified root의 viable best descendant를 현재 head로 읽는다.",
       },
     ],
     conceptExplanations: [
@@ -86715,76 +86715,76 @@ export const ARTICLE_LEARNING: Readonly<
         id: "prysm-forkchoice-store-events",
         sectionId: "state",
         intuition:
-          "Block tree, validator별 vote와 시간에 따른 boost가 서로 다른 필드에 있어도 한 Head snapshot에서 합쳐집니다.",
+          "Block tree, validator별 vote, 시간에 따른 boost는 서로 다른 field에 있어도 한 Head snapshot에서 합쳐진다.",
         workedExample:
-          "J320 아래 A353·B353, current·next vote, proposerBoostRoot와 bestDescendant의 owner를 나눕니다.",
+          "J320 아래 A353·B353, current·next vote, proposerBoostRoot, bestDescendant를 누가 갖는지 나눈다.",
         boundary:
-          "Block validation 성공이나 Engine VALID가 곧 head·finality는 아닙니다.",
+          "Block validation이 성공하거나 Engine이 VALID를 돌려줬다고 곧 head나 finality가 되는 것은 아니다.",
       },
       {
         id: "lmd-latest-message-weight",
         sectionId: "vote",
         intuition:
-          "이미 반영한 current에서 이전 balance를 빼고 더 새로운 next root에 새 balance를 더합니다.",
+          "이미 반영한 current에서는 이전 balance를 빼고, 더 새로운 next root에는 새 balance를 더한다.",
         workedExample:
-          "A353의 old balance를 빼고 B353에 new justified balance를 더한 뒤 current←next로 회전합니다.",
+          "A353에서 old balance를 빼고 B353에 new justified balance를 더한 뒤 current←next로 회전한다.",
         boundary:
-          "Slashed validator와 검증 전 attestation을 세지 않으며 과거 모든 vote를 누적하지 않습니다.",
+          "Slashed validator와 검증 전 attestation은 세지 않고, 과거의 vote를 전부 누적하지도 않는다.",
       },
       {
         id: "prysm-proposer-boost-lifetime",
         sectionId: "boost",
         intuition:
-          "제시간 block이 vote 전파 전에 밀리지 않도록 한 slot 동안만 committee-relative score를 더합니다.",
+          "제시간에 온 block이 vote가 퍼지기 전에 밀리지 않도록 한 slot 동안만 committee-relative score를 더한다.",
         workedExample:
-          "3,200÷32=100, 100×40%=40이므로 B=80이 현재 slot에 120이 됩니다.",
-        boundary: "영구 stake나 늦게 도착한 block의 무조건적 우대가 아닙니다.",
+          "3,200÷32=100, 100×40%=40이므로 B=80은 현재 slot에 120이 된다.",
+        boundary: "영구 stake도 아니고 늦게 도착한 block을 무조건 우대하는 장치도 아니다.",
       },
       {
         id: "prysm-forkchoice-delta-cache",
         sectionId: "weight",
         intuition:
-          "직접 balance와 자식 weight를 합하고 viable heaviest leaf를 bestDescendant로 올립니다.",
+          "직접 balance와 자식 weight를 합하고 viable heaviest leaf를 bestDescendant로 올린다.",
         workedExample:
-          "A subtree는 96, B subtree는 80+40=120이며 J320의 bestDescendant가 B353이 됩니다.",
+          "A subtree는 96, B subtree는 80+40=120이며 J320의 bestDescendant는 B353이 된다.",
         boundary:
-          "Cache 자체가 protocol 근거는 아니며 Head 앞의 weight·viability 갱신과 함께 읽어야 합니다.",
+          "Cache 자체가 protocol 근거는 아니므로 Head 앞에서 하는 weight·viability 갱신과 함께 읽어야 한다.",
       },
       {
         id: "ghost-eligible-head-walk",
         sectionId: "head",
         intuition:
-          "Spec의 greedy walk 결과를 Prysm은 justified root의 viable bestDescendant cache로 반환합니다.",
+          "Spec의 greedy walk가 낼 결과를 Prysm은 justified root의 viable bestDescendant cache로 돌려준다.",
         workedExample:
-          "Slot 353에는 B353, NewSlot이 boost를 지운 뒤에는 A353이 head입니다.",
+          "Slot 353의 head는 B353이고, NewSlot이 boost를 지운 뒤의 head는 A353이다.",
         boundary:
-          "현재 head 변화는 finalized checkpoint 이동이나 prune과 다릅니다.",
+          "현재 head가 바뀌는 것은 finalized checkpoint의 이동이나 prune과 다르다.",
       },
     ],
     conceptStages: [
       {
         label: "01 state",
-        relation: "Block·vote·checkpoint·boost·head의 owner를 나눕니다.",
+        relation: "Block·vote·checkpoint·boost·head를 누가 갖는지 나눈다.",
         concepts: ["prysm-forkchoice-store-events"],
       },
       {
         label: "02 vote",
-        relation: "Current·next vote의 old/new balance를 이동합니다.",
+        relation: "Current·next vote의 old/new balance를 옮긴다.",
         concepts: ["lmd-latest-message-weight"],
       },
       {
         label: "03 boost",
-        relation: "Timely block의 한-slot score를 적용합니다.",
+        relation: "Timely block에 한 slot짜리 score를 적용한다.",
         concepts: ["prysm-proposer-boost-lifetime"],
       },
       {
         label: "04 weight",
-        relation: "Subtree weight와 viable best descendant를 갱신합니다.",
+        relation: "Subtree weight와 viable best descendant를 갱신한다.",
         concepts: ["prysm-forkchoice-delta-cache"],
       },
       {
         label: "05 head",
-        relation: "Justified root에서 현재 head를 반환합니다.",
+        relation: "Justified root에서 현재 head를 돌려준다.",
         concepts: ["ghost-eligible-head-walk"],
       },
     ],
@@ -86792,7 +86792,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "ForkChoice·Store·Node·Vote가 각각 소유하는 상태를 분류하세요.",
+          "ForkChoice·Store·Node·Vote가 각각 갖는 상태를 분류해 보자.",
         answerChecklist: [
           "votes",
           "balances",
@@ -86809,7 +86809,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "A353의 current vote를 B353의 next vote로 옮길 때 old/new balance와 current←next 순서를 설명하세요.",
+          "A353의 current vote를 B353의 next vote로 옮길 때 old/new balance와 current←next의 순서를 설명해 보자.",
         answerChecklist: [
           "old root subtract",
           "new root add",
@@ -86824,7 +86824,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "3,200 active units, 32 slots, 40% proposer score에서 B353의 boost와 최종 score를 계산하세요.",
+          "3,200 active units, 32 slots, 40% proposer score로 B353의 boost와 최종 score를 계산해 보자.",
         answerChecklist: [
           "3,200/32=100",
           "100×40/100=40",
@@ -86839,7 +86839,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Direct balance와 subtree weight가 다른 이유를 A=96, B=80+40 사례로 설명하세요.",
+          "Direct balance와 subtree weight가 왜 다른지 A=96, B=80+40 사례로 설명해 보자.",
         answerChecklist: [
           "node direct balance",
           "children weight",
@@ -86854,7 +86854,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Slot 353의 B353 head가 slot 354에 A353으로 바뀌는 순서를 설명하세요.",
+          "Slot 353의 head B353이 slot 354에 A353으로 바뀌는 순서를 설명해 보자.",
         answerChecklist: [
           "NewSlot reset",
           "previous boost remove",
@@ -86873,7 +86873,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Head reorg, finalized checkpoint 이동과 prune이 서로 다른 상태인 이유를 설명하세요.",
+          "Head reorg, finalized checkpoint 이동, prune이 서로 다른 상태인 이유를 설명해 보자.",
         answerChecklist: [
           "current head",
           "retained branches",
@@ -86891,7 +86891,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "같은 weight의 viable child 둘이 있을 때 Prysm과 spec이 같은 head를 내는 조건을 설명하세요.",
+          "같은 weight의 viable child가 둘일 때 Prysm과 spec이 같은 head를 내는 조건을 설명해 보자.",
         answerChecklist: [
           "same validated events",
           "same justified state",
@@ -86909,7 +86909,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "같은 next vote로 Head를 두 번 호출해도 balance가 두 번 더해지지 않는 이유를 current·next 회전으로 설명하세요.",
+          "같은 next vote로 Head를 두 번 불러도 balance가 두 번 더해지지 않는 이유를 current·next 회전으로 설명해 보자.",
         answerChecklist: [
           "first delta",
           "current←next",
@@ -86924,7 +86924,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Justified checkpoint가 바뀌면 같은 raw vote가 다른 head 후보 집합을 만들 수 있는 이유를 설명하세요.",
+          "Justified checkpoint가 바뀌면 같은 raw vote에서 head 후보 집합이 달라질 수 있는 이유를 설명해 보자.",
         answerChecklist: [
           "justified root",
           "balance snapshot",
@@ -86943,7 +86943,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Unknown justified root와 viable tip 없음이 각각 어떤 단계에서 head 반환을 막는지 구분하세요.",
+          "Unknown justified root와 viable tip 없음이 각각 어느 단계에서 head 반환을 막는지 구분해 보자.",
         answerChecklist: [
           "root lookup",
           "emptyNodeByRoot",
@@ -86964,7 +86964,7 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Ethereum consensus-specs v1.7.0-beta.4 — Fork Choice",
         href: "https://github.com/ethereum/consensus-specs/tree/aa16bb4c156184e9548a997d53efaf2a228a6304",
         problem:
-          "여러 valid beacon branch에서 validator latest message와 checkpoint로 현재 head를 결정",
+          "여러 valid beacon branch 가운데 validator의 latest message와 checkpoint로 현재 head를 정한다",
         contribution:
           "Proposer score 40%, weight, viable tree, get_head와 event handler의 protocol 규칙",
         assumptions:
@@ -86972,7 +86972,7 @@ export const ARTICLE_LEARNING: Readonly<
         evidenceScope:
           "Ethereum fork-choice protocol state와 head-selection semantics",
         notClaim:
-          "Prysm current·next 배열이나 best-descendant cache 구현을 규정하지 않음",
+          "Prysm의 current·next 배열이나 best-descendant cache 구현은 규정하지 않는다",
         sectionId: "paper-ethereum-forkchoice-spec",
       },
       {
@@ -86986,7 +86986,7 @@ export const ARTICLE_LEARNING: Readonly<
         evidenceScope:
           "선택한 implementation snapshot의 자료구조·호출·failure path",
         notClaim:
-          "Moving branch나 Gloas payload-content 선택을 현재 Fulu 흐름으로 일반화하지 않음",
+          "Moving branch나 Gloas payload-content 선택을 지금의 Fulu 흐름으로 일반화하지 않는다",
         sectionId: "paper-prysm-forkchoice-source",
       },
     ],
@@ -86994,22 +86994,22 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/prysm-finality": {
     entryLevel: true,
     entryNote:
-      "현재 head와 되돌리기 어려운 checkpoint가 왜 다른지에서 시작합니다. Epoch·checkpoint·2/3 quorum·weak subjectivity를 미리 안다고 가정하지 않습니다.",
+      "현재 head와 되돌리기 어려운 checkpoint가 왜 다른지에서 시작한다. Epoch·checkpoint·2/3 quorum·weak subjectivity를 미리 안다고 가정하지 않는다.",
     coreIdea:
-      "Prysm은 검증된 epoch target participation의 unique unslashed effective balance를 정수 2/3 threshold로 판정하고, four-bit history와 갱신 전 justified checkpoint의 epoch 간격으로 finalized checkpoint를 고릅니다. 그 결과를 fork-choice prune과 weak-subjectivity local verification에 전달하되 archive·provider trust와 구분합니다.",
+      "Prysm은 검증된 epoch target participation의 unique unslashed effective balance를 정수 2/3 threshold로 판정하고, four-bit history와 갱신 전 justified checkpoint의 epoch 간격으로 finalized checkpoint를 고른다. 그 결과를 fork-choice prune과 weak-subjectivity local verification에 전달하되 archive·provider trust와 구분한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "casper-ffg-checkpoint-link",
-        role: "Epoch/root checkpoint 사이의 validator finality vote를 정의합니다.",
+        role: "Epoch/root checkpoint 사이의 validator finality vote를 정의한다.",
       },
       {
         id: "casper-supermajority-justification",
-        role: "Effective balance의 정수 2/3 threshold로 target을 justify합니다.",
+        role: "Effective balance의 정수 2/3 threshold로 target을 justify한다.",
       },
       {
         id: "casper-finalization-pattern",
-        role: "Justification bit history에서 finalized checkpoint를 고릅니다.",
+        role: "Justification bit history에서 finalized checkpoint를 고른다.",
       },
       {
         id: "casper-accountable-safety-overlap",
@@ -87017,11 +87017,11 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         id: "prysm-finalized-prune-boundary",
-        role: "Finality와 fork-choice/storage retention 경계를 연결합니다.",
+        role: "Finality와 fork-choice/storage retention 경계를 연결한다.",
       },
       {
         id: "weak-subjectivity-checkpoint-anchor",
-        role: "오래 offline인 node의 recent trust anchor를 정의합니다.",
+        role: "오래 offline인 node의 recent trust anchor를 정의한다.",
       },
     ],
     conceptExplanations: [
@@ -87029,31 +87029,31 @@ export const ARTICLE_LEARNING: Readonly<
         id: "casper-ffg-checkpoint-link",
         sectionId: "checkpoint-management",
         intuition:
-          "Validator attestation은 현재 head root와 별도로 source·target checkpoint를 담고, target root가 state의 해당 epoch boundary root와 맞는지 검증됩니다.",
+          "Validator attestation은 현재 head root와 별도로 source·target checkpoint를 담고, target root가 state의 해당 epoch boundary root와 맞는지 검증된다.",
         workedExample:
-          "이미 justified된 epoch 10 source에서 epoch 11 target으로 향하는 유효한 vote를 validator index별 participation으로 합칩니다.",
+          "이미 justified된 epoch 10 source에서 epoch 11 target으로 향하는 유효한 vote를 validator index별 participation으로 합친다.",
         boundary:
-          "Head vote와 checkpoint target vote는 같은 attestation에 있어도 서로 다른 계산입니다.",
+          "Head vote와 checkpoint target vote는 같은 attestation에 있어도 서로 다른 계산이다.",
       },
       {
         id: "casper-supermajority-justification",
         sectionId: "checkpoint-management",
         intuition:
-          "해당 epoch boundary target을 맞힌 unique unslashed effective balance가 전체 active balance의 2/3에 도달하면 그 epoch의 bit를 켭니다.",
+          "해당 epoch boundary target을 맞힌 unique unslashed effective balance가 전체 active balance의 2/3에 도달하면 그 epoch의 bit를 켠다.",
         workedExample:
-          "96 중 64면 3×64=2×96이라 경계를 통과하고 63이면 189<192라 실패합니다.",
+          "96 중 64면 3×64=2×96이라 경계를 통과하고 63이면 189<192라 실패한다.",
         boundary:
-          "Raw attestation 개수나 같은 validator의 중복을 세지 않으며 target justification은 즉시 target finalization이 아닙니다.",
+          "Raw attestation 개수나 같은 validator의 중복을 세지 않으며 target justification은 즉시 target finalization이 아니다.",
       },
       {
         id: "casper-finalization-pattern",
         sectionId: "finalization-pruning",
         intuition:
-          "최근 네 epoch의 justification history와 update 전 previous/current justified checkpoint의 epoch 간격을 함께 검사합니다.",
+          "최근 네 epoch의 justification history와 update 전 previous/current justified checkpoint의 epoch 간격을 함께 검사한다.",
         workedExample:
-          "Old bits 0001을 옮기고 current target bit를 켜 0011을 만든 뒤, old current epoch 10+1=current epoch 11이므로 epoch 10을 finalize합니다.",
+          "Old bits 0001을 옮기고 current target bit를 켜 0011을 만든 뒤, old current epoch 10+1=current epoch 11이므로 epoch 10을 finalize한다.",
         boundary:
-          "Threshold가 두 번 나왔다는 횟수만으로 root를 정하지 않고 bit 위치·old checkpoint·epoch gap을 봅니다.",
+          "Threshold가 두 번 나왔다는 횟수만으로 root를 정하지 않고 bit 위치·old checkpoint·epoch gap을 본다.",
       },
       {
         id: "casper-accountable-safety-overlap",
@@ -87072,39 +87072,39 @@ export const ARTICLE_LEARNING: Readonly<
         id: "prysm-finalized-prune-boundary",
         sectionId: "finalization-pruning",
         intuition:
-          "더 높은 finalized checkpoint가 fork-choice store에 들어오면 그 root와 충돌하는 후보를 제거하고 finalized node를 새 tree root로 만듭니다.",
+          "더 높은 finalized checkpoint가 fork-choice store에 들어오면 그 root와 충돌하는 후보를 제거하고 finalized node를 새 tree root로 만든다.",
         workedExample:
-          "Prysm updateCheckpoints가 finalized epoch 전진을 확인한 뒤 store.prune을 호출하고 unknown root면 오류를 반환합니다.",
+          "Prysm updateCheckpoints가 finalized epoch 전진을 확인한 뒤 store.prune을 호출하고 unknown root면 오류를 반환한다.",
         boundary:
-          "Fork-choice 후보와 derived index 정리는 block archive·historical state·slashing evidence retention과 다른 책임입니다.",
+          "Fork-choice 후보와 derived index 정리는 block archive·historical state·slashing evidence retention과 다른 책임이다.",
       },
       {
         id: "weak-subjectivity-checkpoint-anchor",
         sectionId: "weak-subjectivity",
         intuition:
-          "오래 offline이던 node는 recent checkpoint를 외부 trust anchor로 받고 local finalized chain에서 같은 epoch·root를 확인합니다.",
+          "오래 offline이던 node는 recent checkpoint를 외부 trust anchor로 받고 local finalized chain에서 같은 epoch·root를 확인한다.",
         workedExample:
-          "Prysm verifier는 local finality가 anchor epoch를 지난 뒤 block 존재, finalized canonical 여부와 epoch slot 범위를 검사합니다.",
+          "Prysm verifier는 local finality가 anchor epoch를 지난 뒤 block 존재, finalized canonical 여부와 epoch slot 범위를 검사한다.",
         boundary:
-          "Local verifier는 checkpoint provider의 신뢰를 만들지 않으며 예시 기간을 protocol 고정 상수로 쓰지 않습니다.",
+          "Local verifier는 checkpoint provider의 신뢰를 만들지 않으며 예시 기간을 protocol 고정 상수로 쓰지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "01 vote",
         relation:
-          "Source·target checkpoint와 unique 참여 balance를 식별합니다.",
+          "Source·target checkpoint와 unique 참여 balance를 식별한다.",
         concepts: ["casper-ffg-checkpoint-link"],
       },
       {
         label: "02 threshold",
-        relation: "정수 2/3 판정으로 target bit를 만듭니다.",
+        relation: "정수 2/3 판정으로 target bit를 만든다.",
         concepts: ["casper-supermajority-justification"],
       },
       {
         label: "03 bits",
         relation:
-          "Four-bit history와 old checkpoint epoch로 finality를 계산합니다.",
+          "Four-bit history와 old checkpoint epoch로 finality를 계산한다.",
         concepts: ["casper-finalization-pattern"],
       },
       {
@@ -87115,13 +87115,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         label: "05 prune",
         relation:
-          "Finalized boundary와 fork-choice candidate 정리를 연결합니다.",
+          "Finalized boundary와 fork-choice candidate 정리를 연결한다.",
         concepts: ["prysm-finalized-prune-boundary"],
       },
       {
         label: "06 trust",
         relation:
-          "Offline node의 recent trusted anchor를 local finality에서 검증합니다.",
+          "Offline node의 recent trusted anchor를 local finality에서 검증한다.",
         concepts: ["weak-subjectivity-checkpoint-anchor"],
       },
     ],
@@ -87129,7 +87129,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Head·justified checkpoint·finalized checkpoint를 evidence strength와 변경 가능성으로 구분하세요.",
+          "Head·justified checkpoint·finalized checkpoint를 evidence strength와 변경 가능성으로 구분해 보자.",
         answerChecklist: [
           "head latest fork choice",
           "justified supermajority link",
@@ -87148,7 +87148,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Checkpoint와 FFG source→target link의 최소 field를 적고 같은 epoch의 다른 root를 구분하세요.",
+          "Checkpoint와 FFG source→target link의 최소 field를 적고 같은 epoch의 다른 root를 구분해 보자.",
         answerChecklist: [
           "epoch",
           "root",
@@ -87165,7 +87165,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Active balance 96 ETH에서 63·64·68 ETH vote가 2/3 threshold를 통과하는지 정수식으로 계산하세요.",
+          "Active balance 96 ETH에서 63·64·68 ETH vote가 2/3 threshold를 통과하는지 정수식으로 계산해 보자.",
         answerChecklist: [
           "3W≥2T",
           "2T=192",
@@ -87181,7 +87181,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Target justification과 finalization이 같은 순간이 아닌 이유를 checkpoint update·bit history로 설명하세요.",
+          "Target justification과 finalization이 같은 순간이 아닌 이유를 checkpoint update·bit history로 설명해 보자.",
         answerChecklist: [
           "previous/current checkpoint",
           "justification bits",
@@ -87216,7 +87216,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Fork-choice prune가 지우는 상태와 별도 보존 계층이 소유하는 상태를 구분하세요.",
+          "Fork-choice prune가 지우는 상태와 별도 보존 계층이 소유하는 상태를 구분해 보자.",
         answerChecklist: [
           "finalized root",
           "conflicting tree nodes",
@@ -87233,7 +87233,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Aggregated attestations에 validator가 중복될 때 2/3를 잘못 넘는 반례와 올바른 집계를 설계하세요.",
+          "Aggregated attestations에 validator가 중복될 때 2/3를 잘못 넘는 반례와 올바른 집계를 설계해 보자.",
         answerChecklist: [
           "raw object overcount",
           "validator index set",
@@ -87253,7 +87253,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "오래 offline인 node의 weak-subjectivity checkpoint를 source·age·root·network 기준으로 검증하세요.",
+          "오래 offline인 node의 weak-subjectivity checkpoint를 source·age·root·network 기준으로 검증해 보자.",
         answerChecklist: [
           "trusted source outside local history",
           "recent within period",
@@ -87271,7 +87271,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "0011·0110·0111·1110 pattern이 각각 old current 또는 old previous checkpoint를 선택하는 조건을 추적하세요.",
+          "0011·0110·0111·1110 pattern이 각각 old current 또는 old previous checkpoint를 선택하는 조건을 추적해 보자.",
         answerChecklist: [
           "bit positions",
           "old current",
