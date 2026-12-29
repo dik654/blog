@@ -639,10 +639,10 @@ export default function ModernStoracha() {
             </CitationBlock>
           </div>
           <aside className="rounded-lg border border-border bg-muted/20 p-5 text-sm leading-6 text-muted-foreground">
-            <strong className="text-foreground">Article-only 10/10:</strong>{" "}
+            <strong className="text-foreground">이 글을 읽은 뒤 확인할 것:</strong>{" "}
             Space/UCAN attenuation, blob effect chain, DAG index/range 검증,
-            retrieval 영수증, Filecoin 비동기 단계, 성숙도와 rollback을 이 글
-            하나로 설명할 수 있다.
+            retrieval 영수증, Filecoin 비동기 단계, 성숙도와 rollback을
+            설명할 수 있어야 한다.
           </aside>
         </section>
       </article>

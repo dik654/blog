@@ -16474,7 +16474,7 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "primary-source",
-        rule: "Sync와 replay 구현은 Lotus v1.36.0 commit 154c0c3, fork-choice semantics는 Filecoin spec에 귀속한다.",
+        rule: "Sync와 replay 구현은 Lotus v1.38.3 commit 29d72bd, fork-choice semantics는 Filecoin spec에 귀속한다.",
       },
       {
         kind: "project-measurement",
@@ -16502,7 +16502,7 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "primary-source",
-        rule: "Current flow는 Filecoin docs와 Boost commit 240aa6e에 귀속하고 legacy Lotus markets와 구분한다.",
+        rule: "Current flow는 Filecoin docs와 Boost v2.5.3 commit 28c91c3에 귀속하고 legacy Lotus markets와 구분한다.",
       },
       {
         kind: "project-measurement",
@@ -16528,7 +16528,7 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "primary-source",
-        rule: "Legacy paths는 Lotus v1.36.0 commit 154c0c3, current task design은 Curio official docs에 따로 귀속한다.",
+        rule: "Legacy paths는 Lotus v1.38.3 commit 29d72bd, current task design은 Curio official docs에 따로 귀속한다.",
       },
       {
         kind: "project-measurement",
@@ -16794,7 +16794,7 @@ export const EDITORIAL_BOUNDARIES = {
       },
       {
         kind: "primary-source",
-        rule: "Load·lookup·snapshot·flush facts는 Lotus v1.36.2 commit c6f4d02와 pinned HAMT dependency에만 귀속한다.",
+        rule: "Load·lookup·snapshot·flush facts는 Lotus v1.38.3 commit 29d72bd와 pinned HAMT dependency에만 귀속한다.",
       },
       {
         kind: "project-measurement",
@@ -17031,7 +17031,7 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "primary-source",
-        rule: "Lotus 구현 사실은 v1.36.0 commit 154c0c3에, effective premium의 뜻은 FIP-0054 revision c856d99에 근거를 둔다.",
+        rule: "Lotus 구현 사실은 v1.38.3 commit 29d72bd에, effective premium의 뜻은 FIP-0054 revision 04872b3에 근거를 둔다.",
       },
       {
         kind: "project-measurement",

@@ -83,7 +83,7 @@ const SCENES = [
   {
     title: "독립 실행끼리 영수증 목록과 마지막 state root를 함께 비교한다",
     detail:
-      "같은 초기 state와 같은 순서의 message, 같은 network version·bundle이라면 R₁·R₂와 Sfinal이 모두 같아야 한다.",
+      "같은 초기 state와 같은 순서의 message, 같은 Machine context(epoch·base fee·circulating supply·network version·actor bundle 등)와 Externs(randomness 등)라면 R₁·R₂와 Sfinal이 모두 같아야 한다.",
     request: "m₁, m₂ 순서까지 동일",
     workingState: "같은 전이 확인",
     receipt: "R₁·R₂ 일치",

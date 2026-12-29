@@ -53,6 +53,6 @@ export default function ModernLotusChainArticle() {
             Benchmark는 gap, peer, network emulator, cold/warm blockstore, hardware, source/config를 똑같이 맞추고 돌린다. 시간은 header network, message network, validation, state execution, persistence로 나눠 잰다.
           </p><p>
             Bytes·CPU·memory·p50·p99도 함께 남긴다. Canary가 root/head parity, bad-candidate 거절, reorg/restart, resource SLO 가운데 하나라도 통과하지 못하면 이전 binary와 그에 호환되는 database 사본으로 rollback한다.
-          </p><aside className="rounded-lg border border-border bg-muted/20 p-5 text-sm leading-6 text-muted-foreground"><strong className="text-foreground">Article-only 10/10:</strong> 곧바로 채택하지 않는 이유, header와 message의 차이, acceptance 네 조건, state replay 입력, 2 revert+3 apply 계산, height 반례, 순서 시험, reorg·peer 복구, 단계별 benchmark, rollback까지 이 글만 읽고 답할 수 있다.</aside></section>
+          </p><aside className="rounded-lg border border-border bg-muted/20 p-5 text-sm leading-6 text-muted-foreground"><strong className="text-foreground">이 글을 읽은 뒤 확인할 것:</strong> 곧바로 채택하지 않는 이유, header와 message의 차이, acceptance 네 조건, state replay 입력, 2 revert+3 apply 계산, height 반례, 순서 시험, reorg·peer 복구, 단계별 benchmark, rollback까지 답할 수 있어야 한다.</aside></section>
   </article>;
 }
