@@ -56,7 +56,7 @@ export default function BelowRoofBranchViz() {
     <SceneShell
       eyebrow="상한 아래의 갈래"
       title="어느 지표가 높은지에 따라 다음 실험이 달라진다"
-      description="파란 칸은 현재 살피는 경로다. 이 칸의 설명만 펼쳐진다. 좁은 화면에는 해당 경로만 보인다. 각 칸에서는 원인으로 의심되는 조건을 확인한다."
+      description="파란 칸은 현재 살피는 경로다. 이 칸의 설명만 펼쳐진다. 각 칸에서는 원인으로 의심되는 조건을 확인한다."
       note="9절과 10절의 관찰 결과를 모았다. 4 μs와 커널 1,000개는 예로 든 수치다."
       ariaLabel="측정값이 상한보다 낮을 때 DRAM 전송, 연산, 의존 관계와 호출 비용을 구분하는 과정"
       scenes={SCENES}

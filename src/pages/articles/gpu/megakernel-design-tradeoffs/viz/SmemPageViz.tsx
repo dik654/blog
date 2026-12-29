@@ -6,7 +6,7 @@ import SceneShell from "./SceneShell";
  * task 이름·page 수·시간 칸은 그림용 가정: A 8, B 4, C 6, 미리 올림 2, D 7. 6열에서 빈 칸 6 < E 8.
  */
 const SCENES = [
-  { label: "213kB를 13칸으로", summary: "16 KiB × 13 = 208 KiB ≈ 213 kB", note: "헤이지 리서치는 H100의 공유 메모리 약 213kB를 16KiB짜리 13쪽으로 나눴다. MPK는 32KB씩 나눴다. 세로 한 칸은 한 페이지고 가로축은 시간이다." },
+  { label: "213kB를 13칸으로", summary: "16 KiB × 13 = 208 KiB ≈ 213 kB", note: "헤이지 리서치는 H100의 공유 메모리 약 213kB를 16KiB짜리 13페이지로 나눴다. MPK는 32KB씩 나눴다. 세로 한 칸은 한 페이지고 가로축은 시간이다." },
   { label: "필요한 만큼 빌린다", summary: "A 8칸과 B 4칸, 빈칸 1개", note: "작업을 하는 동안 필요한 페이지만 빌린다. 위쪽에 표시한 레지스터와 달리 페이지 수는 작업마다 바꿀 수 있다." },
   { label: "돌려받아 다시 쓴다", summary: "A의 8칸에 C 6칸과 미리 읽을 2칸", note: "A가 돌려준 페이지를 C가 다시 빌린다. 남은 칸에는 다음 작업의 가중치를 미리 올려 둔다." },
   { label: "미리 읽은 2칸", summary: "2칸에 5칸을 더해 D가 7칸을 쓴다", note: "D는 가중치를 미리 읽은 2칸에 B가 돌려준 4칸과 빈칸 하나를 보탠다." },
@@ -30,7 +30,7 @@ export default function SmemPageViz() {
       eyebrow="공유 메모리"
       title="돌아온 페이지에 다음 작업의 가중치를 읽는다"
       description="A부터 E까지 작업 다섯 개와 페이지 수, 시간은 가정한 값이다. 실제 배치는 커널마다 다르다."
-      ariaLabel="작업별로 공유 메모리 13쪽을 빌렸다가 돌려주는 순서"
+      ariaLabel="작업별로 공유 메모리 13페이지를 빌렸다가 돌려주는 순서"
       scenes={SCENES}
       render={(active) => (
         <div className="min-w-0">

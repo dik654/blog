@@ -119,7 +119,7 @@ export default function TritonKernelProgrammingAndCompilerViz() {
           <div className="mt-4 min-h-[8.5rem] border border-border p-3">
             {pid === null ? (
               <div className="flex h-full min-h-[7rem] flex-col justify-center font-mono text-[11px] text-muted-foreground">
-                <p>96 × 1,024 = 98,304다. 98,432개를 다루려면 128개가 더 남는다.</p>
+                <p>96 × 1,024 = 98,304라서 98,432개 중 128개가 남는다.</p>
                 <p className="mt-1">97번째 인스턴스가 남은 128개를 맡고 896자리는 마스크로 거른다.</p>
               </div>
             ) : (

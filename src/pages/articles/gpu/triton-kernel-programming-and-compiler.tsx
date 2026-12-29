@@ -145,7 +145,7 @@ G &= \lceil N/B\rceil
             { code: "for k in range(cdiv(K, BK)):  a = tl.load(a_ptrs, mask=offs_k[None,:] < K − k·BK, other=0.0)", note: "K축 끝에서 범위를 벗어난 자리는 0으로 채운다. num_stages에 맞춰 다음 반복의 읽기를 앞당길 수 있다." },
             { code: "  b = tl.load(b_ptrs, mask=offs_k[:,None] < K − k·BK, other=0.0);  acc = tl.dot(a, b, acc)", note: "컴파일할 때 모양을 알면 행렬 곱셈 누산의 크기를 정할 수 있다. 지원하는 조건에서는 tl.dot을 텐서 코어 명령으로 바꾼다." },
             { code: "  a_ptrs += BK·stride_ak;  b_ptrs += BK·stride_bk", note: "주소 묶음을 K 방향으로 한 타일씩 옮긴다." },
-            { code: "c = acc.to(float16);  c_mask = (offs_cm[:,None] < M) & (offs_cn[None,:] < N);  tl.store(c_ptrs, c, mask=c_mask)", note: "마지막에 편향을 더하거나 활성화 함수를 적용하면 별도 커널을 띄우지 않고 출력과 합칠 수 있다." },
+            { code: "c = acc.to(float16);  c_mask = (offs_am[:,None] < M) & (offs_bn[None,:] < N);  tl.store(c_ptrs, c, mask=c_mask)", note: "마지막에 편향을 더하거나 활성화 함수를 적용하면 별도 커널을 띄우지 않고 출력과 합칠 수 있다." },
           ]}
           output="출력 타일 하나를 C의 (pid_m, pid_n) 자리에 쓴다. 모든 인스턴스가 끝나면 C가 완성된다."
         />
@@ -251,7 +251,7 @@ G &= \lceil N/B\rceil
             make_llir에서 allocate-shared-memory로 공유 메모리 위치를 정하고 to-llvmir로 LLVM IR을 만든다. make_ptx가 LLVM의 NVPTX 백엔드에서 PTX를 얻으면 make_cubin이 ptxas로 장치 명령인 SASS를 담은 cubin 파일을 만든다.
           </p>
           <p>
-            패스 이름은 2026년 11월 2일 기준으로 원문이 지정한 main의 변경 이력 <code>19a5c66d023edacb12c0a64a4fb39c8e549bcd4b</code>를 따랐다. main은 계속 바뀐다. 실제 설치한 버전에서도 같은지 확인해야 한다.
+            패스 이름은 2026년 11월 2일에 확인한 main의 변경 이력 <code>19a5c66d023edacb12c0a64a4fb39c8e549bcd4b</code>를 따랐다. main은 계속 바뀐다. 실제 설치한 버전에서도 같은지 확인해야 한다.
           </p>
         </ProgressiveDetail>
       </section>
@@ -305,7 +305,7 @@ G &= \lceil N/B\rceil
             값의 블록을 단위로 삼고 타일 분할과 메모리 접근 묶기, 공유 메모리 배치를 컴파일러에 맡기는 설계는 틸릿과 쿵, 콕스의 2019년 MAPL 논문에 나온다. 당시에는 C 계열의 Triton-C를 쓰고 LLVM 위에 직접 중간 표현을 만들었다. 파이썬 기반 전용 언어와 MLIR을 쓰는 컴파일 과정은 그 뒤에 도입됐다.
           </p>
           <p>
-            원문은 2026년 11월 2일 기준 공식 문서와 main의 변경 이력 <code>19a5c66d023edacb12c0a64a4fb39c8e549bcd4b</code>에서 API 이름과 캐시 키, 패스를 확인했다. <code>python/triton/runtime/jit.py</code>와 <code>third_party/nvidia/backend/compiler.py</code>가 해당 파일이다. 특수화 규칙과 패스 목록은 실제 쓰는 버전과 대조한다.
+            API 이름과 캐시 키, 패스는 2026년 11월 2일 기준 공식 문서와 main의 변경 이력 <code>19a5c66d023edacb12c0a64a4fb39c8e549bcd4b</code>에서 확인했다. <code>python/triton/runtime/jit.py</code>와 <code>third_party/nvidia/backend/compiler.py</code>가 해당 파일이다. 특수화 규칙과 패스 목록은 실제 쓰는 버전과 대조한다.
           </p>
         </div>
         <div id="paper-triton-mapl" className="not-prose my-8 scroll-mt-24">

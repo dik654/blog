@@ -175,7 +175,7 @@ export function ProfilerDecisionViz(){return <StepViz steps={TRIAGE_STEPS}>{step
 const RELEASE_STEPS=[
   { tabLabel: "결과", label: "답이 기준값과 허용 오차 안에서 일치하는지 확인한다", body: "답이 다르면 성능이 좋아도 채택할 수 없다. 입력 크기가 0과 1, 홀수일 때와 처리 단위의 배수가 아닐 때도 확인한다." },
   { tabLabel: "실측", label: "분석 도구를 끄고 100 ms가 70 ms로 줄었는지 잰다", body: "Nsight Compute가 실행을 반복하거나 클록과 캐시를 조절하고 작업을 하나씩 실행한 영향이 최종 시간에 섞이지 않게 한다." },
-  { tabLabel: "분포", label: "중앙값과 p95, 원래 분포를 함께 본다", body: "예를 들어 중앙값은 100 ms에서 70 ms로, p95는 120 ms에서 84 ms로 낮아져야 두 지표가 모두 개선된다." },
+  { tabLabel: "분포", label: "중앙값과 p95, 원래 분포를 함께 본다", body: "예를 들어 중앙값은 100 ms에서 70 ms로, p95는 120 ms에서 84 ms로 낮아졌다면 두 지표가 모두 개선된 것이다." },
   { tabLabel: "범위", label: "대표 입력과 동시 실행 조건을 시험하고 되돌릴 기준을 둔다", body: "한 GPU와 입력에서 얻은 이득을 다른 조건으로 확대하지 않는다. GPU 구조가 달라지면 병목부터 다시 확인한다." },
 ] as const;
 

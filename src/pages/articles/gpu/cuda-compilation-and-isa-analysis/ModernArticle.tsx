@@ -264,7 +264,7 @@ export default function Article(){const sidebar=useCodeSidebar();return <div cla
 <p className="leading-8">2% 빨라졌다고 나왔다면 같은 GPU와 입력, 같은 실행 범위에서 반복해 변동을 살핀다. SASS가 같아도 CPU 쪽 경로와 실행 설정, 메모리 배치와 캐시 상태는 다를 수 있다. SASS가 바뀌어도 시간 차이의 원인은 프로파일러와 조건을 맞춘 측정으로 확인한다.</p>
   </div>
   <CodeViewButton label="calculate 함수의 REG 항목" onClick={()=>sidebar.open("usage",codeRefs["usage"])}/>
-  <CodePanel title="분석 명령 예시로 이 환경에서 실행하지 않았다" code={"nvcc -lineinfo -arch=sm_100 -Xptxas -v kernel.cu -o app\ncuobjdump -lelf -lptx app\ncuobjdump -sass -res-usage app\ncuobjdump -xelf all app\n# 다음 명령에는 추출한 cubin 파일의 이름을 넣는다.\nnvdisasm -plr -g extracted.cubin > extracted.sass\nnvdisasm -cfg extracted.cubin > flow.dot"}/>
+  <CodePanel title="분석 명령 예시(직접 실행한 기록은 아니다)" code={"nvcc -lineinfo -arch=sm_100 -Xptxas -v kernel.cu -o app\ncuobjdump -lelf -lptx app\ncuobjdump -sass -res-usage app\ncuobjdump -xelf all app\n# 다음 명령에는 추출한 cubin 파일의 이름을 넣는다.\nnvdisasm -plr -g extracted.cubin > extracted.sass\nnvdisasm -cfg extracted.cubin > flow.dot"}/>
   </section>
 <section id="evidence" data-teach-level="6" className="scroll-mt-20">
   <h2 className="mb-6 text-2xl font-bold">18. 덧셈 함수와 명령 출력의 출처를 대조한다</h2>

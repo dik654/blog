@@ -43,10 +43,10 @@ const SCENES: readonly { label: string; summary: string; note: string; lanes: re
     ticks: [0, 2, 14],
   },
   {
-    label: "기본 줄에 기댄 계측",
+    label: "기본 스트림 계측",
     summary: "기존 방식은 작업 뒤에 종료 기록",
     note: "simpleMultiCopy는 기본 스트림에 시작과 종료를 기록한다. 기존 기본 스트림은 일반 스트림과 자동으로 순서를 맞춰 마지막 작업 뒤에 종료 기록이 놓인다.",
-    lanes: [{ name: "worker A", segs: A_PARTS }, { name: "worker B", segs: B_PARTS }, { name: "기본 줄", segs: [{ from: 0, to: 14, label: "앞선 작업에 암묵 연결", tone: "wait" }] }],
+    lanes: [{ name: "worker A", segs: A_PARTS }, { name: "worker B", segs: B_PARTS }, { name: "기본 스트림", segs: [{ from: 0, to: 14, label: "앞선 작업에 암묵 연결", tone: "wait" }] }],
     marks: [{ at: 0, label: "start" }, { at: 14, label: "stop" }],
     ticks: [0, 14],
   },

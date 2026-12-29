@@ -375,7 +375,7 @@ I_{cta} &= \underbrace{\lceil I/g \rceil}_{\text{블록당 최대 반복 수}},\
             citeKey={1}
             href="https://arxiv.org/abs/2301.03598"
           >
-            전체 곱셈과 누산의 반복을 SM 수에 맞춘 그리드에 나눠 빈자리를 줄인다. 타일 경계에서 나뉜 부분합은 전역 메모리의 작업 공간과 완료 표시로 합친다. SM 4개에 타일 9개를 배정해 75%가 찬 예와 A100 실험 수치는 이 논문에서 가져왔다.
+            전체 곱셈과 누산의 반복을 SM 수에 맞춘 그리드에 나눠 빈자리를 줄인다. 타일 경계에서 나뉜 부분합은 전역 메모리의 작업 공간과 완료 표시로 합친다. 논문은 SM 4개에 타일 9개를 배정하면 75%만 차는 예로 빈자리를 보인다. 이 글의 A100 실험 수치도 이 논문에서 가져왔다.
           </CitationBlock>
         </div>
         <div id="paper-cutlass-gemm-api" className="not-prose my-8 scroll-mt-24">

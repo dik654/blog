@@ -74,7 +74,7 @@ function MinCell() {
         );
       })}
       <text x={180} y={Y + H + 28} textAnchor="middle" fontSize={15} fontWeight={700} fill="#dc2626">{`전체 Δt ≈ ${fmt(min)}μs`}</text>
-      <text x={180} y={Y + H + 48} textAnchor="middle" fontSize={14} fill="#64748b">{`1ms ÷ (1ms / 144) = ${Math.round(1000 / min)}단계`}</text>
+      <text x={180} y={Y + H + 48} textAnchor="middle" fontSize={14} fill="#64748b">{`1ms ÷ 전체 Δt = ${Math.round(1000 / min)}단계`}</text>
     </>
   );
 }

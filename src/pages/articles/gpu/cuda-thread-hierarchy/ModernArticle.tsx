@@ -183,7 +183,7 @@ export default function Article(){const sidebar=useCodeSidebar();return <div cla
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p className="leading-8">열 칸 예에서는 남은 두 스레드가 배열에 접근하지 않는지, 9번에 99가 쓰였는지 확인한다. 이 결과만으로 스레드 4개짜리 블록이 장치를 효율적으로 채운다고 판단할 수는 없다.</p>
         <p className="leading-8">실제 커널은 입력 길이가 0과 1일 때, 블록 크기 바로 전후일 때, 직사각형이나 각 축이 블록 크기의 배수가 아닐 때도 확인한다. 주소를 계산하는 정수형의 범위와 행 간격, 스레드 사이의 의존 관계도 살핀다. 예비 실행 뒤 같은 조건에서 반복해서 재고 작업이 끝난 시점까지의 시간을 쓴다.</p>
-        <p className="leading-8">원래 검산에서는 CUDA 장치의 실행 시간을 재지 않았다. 고정된 원문에 예시 값을 넣어 원소 번호와 범위 검사에 쓴 정수 계산을 확인했다. 값을 함께 쓰는 과정은 <Link to="/cs/gpu/cuda-shared-memory">공유 메모리</Link>에서, 요청 순서와 완료 시점은 <Link to="/cs/gpu/cuda-sync-streams">동기화와 스트림</Link>에서 살펴본다.</p>
+        <p className="leading-8">CUDA 장치의 실행 시간은 재지 않았다. 고정한 원본 코드에 예시 값을 넣어 원소 번호와 범위 검사에 쓰는 정수 계산만 확인했다. 값을 함께 쓰는 과정은 <Link to="/cs/gpu/cuda-shared-memory">공유 메모리</Link>에서, 요청 순서와 완료 시점은 <Link to="/cs/gpu/cuda-sync-streams">동기화와 스트림</Link>에서 살펴본다.</p>
       </div>
 
     </section>
