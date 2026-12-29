@@ -18,72 +18,72 @@ const LABELS = [
 
 const SCENES = [
   {
-    title: "실행 시작점과 규칙을 고정해 FVM Machine을 만듭니다",
+    title: "실행 시작점과 규칙을 고정해 FVM Machine을 만든다",
     detail:
-      "초기 state root S₀, epoch, network version, base fee, actor manifest와 blockstore가 한 실행 묶음의 문맥을 이룹니다.",
+      "초기 state root S₀, epoch, network version, base fee, actor manifest와 blockstore가 한 실행 묶음의 문맥을 이룬다.",
     request: "입력 대기",
     workingState: "Σ₀ ← S₀에서 읽기",
     receipt: "아직 없음",
     finalRoot: "아직 계산하지 않음",
   },
   {
-    title: "첫 message m₁을 actor code보다 먼저 검사합니다",
+    title: "첫 message m₁을 actor code보다 먼저 검사한다",
     detail:
-      "Sender, sequence, 잔액과 gas limit을 검사합니다. Explicit message라면 sequence를 올리고 최대 gas 비용을 먼저 확보합니다.",
+      "Sender, sequence, 잔액과 gas limit을 검사한다. Explicit message라면 sequence를 올리고 최대 gas 비용을 먼저 확보한다.",
     request: "m₁ · Alice → A",
     workingState: "sequence +1 · gas 확보",
     receipt: "통과 또는 조기 실패",
     finalRoot: "아직 계산하지 않음",
   },
   {
-    title: "Actor A가 실행되고 같은 Call Manager 안에서 B를 부릅니다",
+    title: "Actor A가 실행되고 같은 Call Manager 안에서 B를 부른다",
     detail:
-      "A와 B가 쓴 state·events·access 기록은 actor-call transaction에 임시로 쌓입니다. 아직 최종 state root는 만들지 않습니다.",
+      "A와 B가 쓴 state·events·access 기록은 actor-call transaction에 임시로 쌓인다. 아직 최종 state root는 만들지 않는다.",
     request: "A → B nested send",
     workingState: "A·B 변경 임시 저장",
     receipt: "호출 진행 중",
     finalRoot: "아직 계산하지 않음",
   },
   {
-    title: "A가 실패 exit code를 반환하면 actor-call 변경만 되돌립니다",
+    title: "A가 실패 exit code를 반환하면 actor-call 변경만 되돌린다",
     detail:
-      "Call Manager는 임시 state와 events를 되돌립니다. 사전 검사에서 반영한 sender sequence와 gas 정산까지 모두 사라지는 것은 아닙니다.",
+      "Call Manager는 임시 state와 events를 되돌린다. 사전 검사에서 반영한 sender sequence와 gas 정산까지 모두 사라지는 것은 아니다.",
     request: "A abort",
     workingState: "actor 변경 취소 · 외부 효과 유지",
     receipt: "실패 결과 준비",
     finalRoot: "아직 계산하지 않음",
   },
   {
-    title: "Executor가 m₁의 영수증 R₁과 gas 정산 결과를 만듭니다",
+    title: "Executor가 m₁의 영수증 R₁과 gas 정산 결과를 만든다",
     detail:
-      "R₁에는 exit code, return data, gas used와 events root가 들어갑니다. State root는 R₁의 필드가 아닙니다.",
+      "R₁에는 exit code, return data, gas used와 events root가 들어간다. State root는 R₁의 필드가 아니다.",
     request: "m₁ 처리 완료",
     workingState: "Σ₁ · 다음 message의 시작점",
     receipt: "R₁ 확정",
     finalRoot: "아직 계산하지 않음",
   },
   {
-    title: "같은 Machine에 다음 message m₂를 이어서 적용합니다",
+    title: "같은 Machine에 다음 message m₂를 이어서 적용한다",
     detail:
-      "m₂는 m₁ 이후의 working state Σ₁을 봅니다. 각 message는 자기 영수증을 만들지만 state root는 매번 flush하지 않습니다.",
+      "m₂는 m₁ 이후의 working state Σ₁을 본다. 각 message는 자기 영수증을 만들지만 state root는 매번 flush하지 않는다.",
     request: "m₂ · Bob → C",
     workingState: "Σ₁ → Σ₂",
     receipt: "R₁ · R₂",
     finalRoot: "아직 계산하지 않음",
   },
   {
-    title: "호출자가 모든 message를 적용한 뒤 Machine을 한 번 flush합니다",
+    title: "호출자가 모든 message를 적용한 뒤 Machine을 한 번 flush한다",
     detail:
-      "flush()가 working state Σ₂를 blockstore에 기록하고 최종 state root Sfinal을 돌려줍니다. FVM 자체는 chain head를 전진시키지 않습니다.",
+      "flush()가 working state Σ₂를 blockstore에 기록하고 최종 state root Sfinal을 돌려준다. FVM 자체는 chain head를 전진시키지 않는다.",
     request: "message 적용 종료",
     workingState: "Flush(Σ₂)",
     receipt: "R₁ · R₂ 유지",
     finalRoot: "Sfinal 계산",
   },
   {
-    title: "독립 실행끼리 영수증 목록과 마지막 state root를 함께 비교합니다",
+    title: "독립 실행끼리 영수증 목록과 마지막 state root를 함께 비교한다",
     detail:
-      "같은 초기 state와 같은 순서의 message, 같은 network version·bundle이라면 R₁·R₂와 Sfinal이 모두 같아야 합니다.",
+      "같은 초기 state와 같은 순서의 message, 같은 network version·bundle이라면 R₁·R₂와 Sfinal이 모두 같아야 한다.",
     request: "m₁, m₂ 순서까지 동일",
     workingState: "같은 전이 확인",
     receipt: "R₁·R₂ 일치",
@@ -93,7 +93,7 @@ const SCENES = [
 
 const NOTES = SCENES.map(
   (scene, index) =>
-    `${LABELS[index]}. ${scene.title} ${scene.detail} Working state는 ${scene.workingState}, 영수증은 ${scene.receipt}, 최종 root는 ${scene.finalRoot}입니다.`,
+    `${LABELS[index]}. ${scene.title} ${scene.detail} Working state는 ${scene.workingState}, 영수증은 ${scene.receipt}, 최종 root 항목은 “${scene.finalRoot}”이다.`,
 );
 
 export function FvmExecutionViz() {
@@ -103,9 +103,9 @@ export function FvmExecutionViz() {
   return (
     <VizFrame
       eyebrow="FVM Machine 1개 · message 2건 · 첫 message는 actor 호출 실패"
-      title="각 message는 영수증을 만들고, 마지막 flush가 하나의 state root를 만듭니다"
-      description="초기 state에서 Machine을 만든 뒤 m₁과 m₂를 차례로 적용합니다. Actor-call 되돌리기, message-level gas 효과, 영수증과 최종 state root의 경계를 나눠 봅니다."
-      note="Alice·Bob·actor A/B/C와 두 message는 설명용 사례입니다. 실제 실행 결과는 message, 초기 state, epoch, network version, actor bundle과 machine context에 따라 달라집니다."
+      title="각 message는 영수증을 만들고, 마지막 flush가 하나의 state root를 만든다"
+      description="초기 state에서 Machine을 만든 뒤 m₁과 m₂를 차례로 적용한다. Actor-call 되돌리기, message-level gas 효과, 영수증과 최종 state root의 경계를 나눠 본다."
+      note="Alice·Bob·actor A/B/C와 두 message는 설명용 사례다. 실제 실행 결과는 message, 초기 state, epoch, network version, actor bundle과 machine context에 따라 달라진다."
       documentFlow
       canvasClassName="p-3 sm:p-6"
     >
@@ -159,7 +159,7 @@ export function FvmExecutionViz() {
                 </p>
                 <p className="mt-4 break-keep text-[9px] leading-5 text-muted-foreground">
                   Message 영수증과 Machine의 최종 state root는 서로 다른 시점에
-                  만들어집니다.
+                  만들어진다.
                 </p>
               </div>
             </div>

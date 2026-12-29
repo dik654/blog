@@ -28,22 +28,22 @@ const SCENES = [
   {
     label: "이미 commit한 높이",
     summary: "h = 120 → 거절",
-    note: "120은 이미 commit한 높이라 첫 조건 h_old < h에서 막힙니다. 세 조건을 모두 만족해야 하므로 여기서 거절입니다.",
+    note: "120은 이미 commit한 높이라 첫 조건 h_old < h에서 막힌다. 세 조건을 모두 만족해야 하니 여기서 거절이다.",
   },
   {
     label: "cache가 본 범위 안, hash 일치",
     summary: "h = 121 → 승인",
-    note: "121은 120과 125 사이이고 hash도 cache와 같아 통과합니다. 설정된 부모 체인 조회 결과와 같다는 뜻일 뿐 부모 체인의 최종성 증명은 아닙니다.",
+    note: "121은 120과 125 사이이고 hash도 cache와 같아 통과한다. 설정된 부모 체인 조회 결과와 같다는 뜻일 뿐 부모 체인의 최종성 증명은 아니다.",
   },
   {
     label: "같은 높이, 다른 hash",
     summary: "h = 121 → 거절",
-    note: "높이는 앞 장면과 같이 통과하지만 hash가 cache의 121 hash와 달라 validator가 거절합니다.",
+    note: "높이는 앞 장면처럼 통과하지만 hash가 cache의 121 hash와 달라 validator가 거절한다.",
   },
   {
     label: "cache가 아직 못 본 높이",
     summary: "h = 126 → 거절",
-    note: "126은 cache가 확인한 최신 높이 125를 넘어 h ≤ h_cache에서 막힙니다. 비교할 cache hash도 아직 없습니다.",
+    note: "126은 cache가 확인한 최신 높이 125를 넘으니 h ≤ h_cache에서 막힌다. 비교할 cache hash도 아직 없다.",
   },
 ] as const;
 
@@ -58,9 +58,9 @@ export default function ParentFinalityCheckViz() {
   return (
     <SceneShell
       eyebrow="Top-down · parent finality proposal 검사"
-      title="제안된 parent 높이는 commit한 높이와 cache가 본 높이 사이에 있고 hash까지 같아야 합니다"
-      description="가로줄은 parent chain의 block 높이입니다. 제안 F=(h, H)는 높이 h와 hash H입니다. 마지막 commit 높이 h_old=120과 cache가 본 최신 높이 h_cache=125는 본문 예시 값이고, CacheHash(h)는 cache가 높이 h에서 본 hash입니다. hash 문자열은 그림용 가정입니다."
-      note="이 검사는 고정한 Fendermint finality provider의 proposal 검사를 따른 것입니다. TopDownFinalityFacet 자체는 이전보다 높은 높이만 저장합니다."
+      title="제안된 parent 높이는 commit한 높이와 cache가 본 높이 사이에 있고 hash까지 같아야 한다"
+      description="가로줄은 parent chain의 block 높이다. 제안 F=(h, H)는 높이 h와 hash H로 이루어진다. 마지막 commit 높이 h_old=120과 cache가 본 최신 높이 h_cache=125는 본문 예시 값이고, CacheHash(h)는 cache가 높이 h에서 본 hash다. hash 문자열은 그림용 가정이다."
+      note="이 검사는 고정한 Fendermint finality provider의 proposal 검사를 따른 것이다. TopDownFinalityFacet 자체는 이전보다 높은 높이만 저장한다."
       ariaLabel="parent finality proposal의 높이와 hash 조건을 네 경우로 확인하는 장면"
       scenes={SCENES}
       render={(active) => {

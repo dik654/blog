@@ -18,9 +18,9 @@ const LABELS = [
 const SCENES = [
   {
     title:
-      "Alice가 자식 서브넷 C에서 부모 체인 P의 Bob에게 토큰 반환을 요청합니다",
+      "Alice가 자식 서브넷 C에서 부모 체인 P의 Bob에게 토큰을 돌려보내 달라고 요청한다",
     detail:
-      "이 요청은 자식 체인과 부모 체인의 상태를 한 번에 바꾸지 않습니다. 먼저 출발지·목적지 경로와 메시지 nonce를 고정합니다.",
+      "이 요청 하나로 자식 체인과 부모 체인의 상태가 한꺼번에 바뀌지는 않는다. 먼저 출발지·목적지 경로와 메시지 nonce를 고정한다.",
     owner: "child gateway",
     receipt: "아직 없음",
     next: "child block 실행",
@@ -28,39 +28,39 @@ const SCENES = [
   },
   {
     title:
-      "자식 체인 합의가 반환 요청을 실행하고 bottom-up 메시지를 큐에 넣습니다",
+      "자식 체인의 합의가 요청을 실행하고 bottom-up 메시지를 큐에 넣는다",
     detail:
-      "로컬 성공은 출발 서브넷에서 처리가 끝났다는 뜻입니다. 부모 체인에 있는 Bob의 잔액까지 바뀌었다는 뜻은 아닙니다.",
+      "로컬에서 성공했다는 것은 출발 서브넷의 처리가 끝났다는 뜻이다. 부모 체인에 있는 Bob의 잔액까지 바뀌었다는 뜻은 아니다.",
     owner: "자식 체인 합의",
     receipt: "L · 로컬 영수증",
-    next: "체크포인트에 메시지 결속",
+    next: "체크포인트에 메시지 묶기",
     status: "출발지 완료",
   },
   {
     title:
-      "자식 체인의 높이와 상태 약속, 메시지 묶음을 체크포인트 하나로 묶습니다",
+      "자식 체인의 높이와 상태 약속, 메시지 묶음이 체크포인트 하나에 담긴다",
     detail:
-      "서브넷 ID와 설정 개정 번호도 함께 묶어 다른 자식 체인이나 과거 검증자 집합의 서명을 재사용하지 못하게 합니다.",
+      "서브넷 ID와 설정 개정 번호도 함께 묶기 때문에 다른 자식 체인이나 과거 검증자 집합의 서명은 다시 쓸 수 없다.",
     owner: "체크포인트 생성기",
     receipt: "체크포인트 후보",
-    next: "현재 power table 서명",
-    status: "quorum 전",
+    next: "현재 투표력 표로 서명",
+    status: "정족수 전",
   },
   {
     title:
-      "현재 구성원의 검증자 투표력이 기준을 넘으면 체크포인트가 확정됩니다",
+      "지금 구성원의 검증자 투표력이 기준을 넘으면 체크포인트가 확정된다",
     detail:
-      "서명자 수가 아니라 투표력을 더합니다. 중복 서명자와 다른 구성 개정 번호의 서명은 제외합니다.",
+      "서명자 수를 세지 않고 투표력을 더한다. 중복 서명자와 구성 개정 번호가 다른 서명은 뺀다.",
     owner: "자식 체인 검증자",
     receipt: "Q · 정족수 영수증",
-    next: "parent로 운반",
-    status: "child checkpoint 확정",
+    next: "부모 체인으로 운반",
+    status: "자식 체크포인트 확정",
   },
   {
     title:
-      "릴레이어가 이미 확정된 체크포인트를 부모 체인의 트랜잭션으로 운반합니다",
+      "릴레이어는 확정된 체크포인트를 부모 체인의 트랜잭션에 실어 나른다",
     detail:
-      "릴레이어는 정족수를 새로 만들지 않습니다. 가스 부족이나 릴레이어 정지는 Q를 지우지 않지만 부모 체인 도착을 늦춥니다.",
+      "릴레이어가 정족수를 새로 만드는 것은 아니다. 가스가 모자라거나 릴레이어가 멈춰도 Q는 지워지지 않지만 부모 체인에는 늦게 도착한다.",
     owner: "릴레이어",
     receipt: "R · 제출 트랜잭션",
     next: "부모 체인 포함 확인",
@@ -68,19 +68,19 @@ const SCENES = [
   },
   {
     title:
-      "부모 게이트웨이가 체크포인트를 포함하고 같은 높이의 중복 기록을 막습니다",
+      "부모 게이트웨이가 체크포인트를 담고, 같은 높이를 두 번 기록하지 않는다",
     detail:
-      "트랜잭션을 전파했다고 끝난 것이 아닙니다. 부모 체인에서 필요한 확정 수준까지 정식 체인에 남았는지 확인해야 합니다.",
+      "트랜잭션을 퍼뜨렸다고 끝난 것은 아니다. 필요한 확정 수준까지 부모의 정식 체인에 남았는지 확인해야 한다.",
     owner: "부모 게이트웨이",
     receipt: "P · 부모 체인 영수증",
     next: "메시지 묶음 실행",
-    status: "parent에 기록",
+    status: "부모에 기록",
   },
   {
     title:
-      "부모 체인이 같은 메시지를 한 번 실행해 Bob의 잔액 변화를 기록해야 완료됩니다",
+      "부모 체인이 그 메시지를 한 번 실행해 Bob의 잔액 변화를 남겨야 완료다",
     detail:
-      "L·Q·R·P가 있어도 목적지 실행 D가 실패할 수 있습니다. 누락된 단계부터 다시 시도하되 이미 처리한 nonce는 중복 실행하지 않습니다.",
+      "L·Q·R·P가 다 있어도 목적지 실행 D는 실패할 수 있다. 빠진 단계부터 다시 시도하되, 이미 처리한 nonce는 또 실행하지 않는다.",
     owner: "목적지 실행기",
     receipt: "D · 목적지 영수증",
     next: "사용자에게 완료 표시",
@@ -90,7 +90,7 @@ const SCENES = [
 
 const NOTES = SCENES.map(
   (scene, index) =>
-    `${LABELS[index]}. ${scene.title} ${scene.detail} 이 단계의 소유자는 ${scene.owner}이고 상태는 ${scene.status}입니다.`,
+    `${LABELS[index]}. ${scene.title}. ${scene.detail} 담당: ${scene.owner}. 상태: ${scene.status}.`,
 );
 
 function FlowNode({
@@ -146,9 +146,9 @@ export function IpcFinalityViz() {
   return (
     <VizFrame
       eyebrow="자식 체인 C → 부모 체인 P · Alice의 반환 요청 → Bob"
-      title="자식 체인에서 성공한 요청이 부모 체인의 Bob에게 반영되기까지 다섯 영수증이 필요합니다"
-      description="로컬 실행, 체크포인트, 투표력 정족수, 릴레이어 제출, 부모 체인 포함과 목적지 실행을 bottom-up 메시지 하나로 추적합니다."
-      note="Top-down은 반대 방향으로 단순 재생하는 과정이 아닙니다. 자식 체인의 검증자들이 부모 체인의 최종성에 합의한 뒤 부모 큐와 투표력 변경을 자식 체인에 적용합니다."
+      title="자식 체인에서 성공한 요청이 Bob에게 닿기까지 필요한 영수증 다섯"
+      description="bottom-up 메시지 하나를 따라 로컬 실행, 체크포인트, 투표력 정족수, 릴레이어 제출, 부모 체인 포함, 목적지 실행을 차례로 본다."
+      note="top-down은 이 순서를 거꾸로 돌린 것이 아니다. 자식 체인의 검증자들이 부모 체인의 최종성에 먼저 합의하고, 그 뒤에 부모 큐와 투표력 변경을 자식 체인에 적용한다."
       documentFlow
       canvasClassName="p-3 sm:p-6"
     >
@@ -270,7 +270,7 @@ export function IpcFinalityViz() {
               </div>
               <p className="mt-2 text-center text-[9px] font-bold leading-4 text-muted-foreground">
                 위의 top-down 경로는 bottom-up 애니메이션을 거꾸로 돌린 것이
-                아닙니다.
+                아니다.
               </p>
             </div>
 
@@ -294,8 +294,8 @@ export function IpcFinalityViz() {
                   {scene.status}
                 </p>
                 <p className="mt-4 break-keep text-[9px] leading-5 text-muted-foreground">
-                  출발지 성공, 체크포인트 정족수와 목적지 반영은 서로 다른 완료
-                  상태입니다.
+                  출발지 성공, 체크포인트 정족수, 목적지 반영은 저마다 다른 완료
+                  상태다.
                 </p>
               </div>
             </div>

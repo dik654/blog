@@ -20704,7 +20704,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Lotus ChainSync header · message receipt",
     definition:
-      "Candidate head에서 common ancestor까지 수집한 header range와 BLS/secp message bodies, recomputed message roots·peer/source·stage completion을 하나의 sync generation으로 묶은 구현 receipt입니다.",
+      "Candidate head에서 common ancestor까지 모은 header range와 BLS/secp message bodies, recomputed message roots·peer/source·stage completion을 하나의 sync generation으로 묶은 구현 receipt다.",
     canonicalHref: "/cs/blockchain/lotus-chain#sync-stages",
   },
   "lotus-tipset-state-replay-receipt": {
@@ -20713,7 +20713,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Lotus tipset state-replay receipt",
     definition:
-      "Parent state root, ordered canonical messages, epoch·network/actor context와 implicit operations를 실행해 얻은 post-state·message-receipt roots를 expected commitments와 대조한 deterministic replay artifact입니다.",
+      "Parent state root, ordered canonical messages, epoch·network/actor context와 implicit operations를 실행해 얻은 post-state·message-receipt roots를 expected commitments와 대조한 deterministic replay artifact다.",
     canonicalHref: "/cs/blockchain/lotus-chain#state-replay",
   },
   "lotus-head-change-reorg-application": {
@@ -20722,7 +20722,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Lotus head-change reorg application",
     definition:
-      "Fully validated weighted branch를 common ancestor 기준으로 old tipsets revert, new tipsets apply 순서로 ChainStore head와 subscribers에 반영하되 finalized prefix와 generation을 보존하는 구현 경계입니다.",
+      "Fully validated weighted branch를 common ancestor 기준으로 old tipsets revert, new tipsets apply 순서로 ChainStore head와 subscribers에 반영하면서 finalized prefix와 generation을 지키는 구현 경계다.",
     canonicalHref: "/cs/blockchain/lotus-chain#head-reorg",
   },
   "lotus-chainsync-release-gate": {
@@ -20731,7 +20731,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Lotus ChainSync release gate",
     definition:
-      "Missing/malformed peer data·invalid block/proof·message/state root mismatch·reorg·restart에서 partial head publication 없이 root/head parity를 복구하고 stage latency·bytes·resources를 비교하는 채택 절차입니다.",
+      "Missing/malformed peer data·invalid block/proof·message/state root mismatch·reorg·restart를 겪어도 partial head publication 없이 root/head parity를 복구하는지 보고, stage latency·bytes·resources를 비교하는 채택 절차다.",
     canonicalHref: "/cs/blockchain/lotus-chain#release-gate",
   },
   "filecoin-deal-negotiation-chain-artifact": {
@@ -20740,7 +20740,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Filecoin deal negotiation · chain artifact",
     definition:
-      "Signed proposal와 policy result, PieceCID/size·transfer digest, publish/allocation message CID·on-chain identifier를 하나의 idempotent deal generation으로 묶는 off-chain/on-chain handoff입니다.",
+      "Signed proposal와 policy result, PieceCID/size·transfer digest, publish/allocation message CID·on-chain identifier를 하나의 idempotent deal generation으로 묶는 off-chain/on-chain handoff다.",
     canonicalHref: "/cs/blockchain/lotus-market#deal-artifact",
   },
   "filecoin-deal-sector-activation-boundary": {
@@ -20749,7 +20749,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Filecoin deal · sector activation boundary",
     definition:
-      "Published storage intent와 piece가 sector CommD에 포함되고 precommit/provecommit을 거쳐 actor state에서 active storage로 인정되는 시점을 서로 다른 completion receipts로 구분하는 경계입니다.",
+      "Published storage intent와 piece가 sector CommD에 포함되고 precommit/provecommit을 거쳐 actor state에서 active storage로 인정되는 시점을 서로 다른 completion receipts로 구분하는 경계다.",
     canonicalHref: "/cs/blockchain/lotus-market#activation",
   },
   "filecoin-retrieval-delivery-contract": {
@@ -20758,7 +20758,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Filecoin retrieval delivery contract",
     definition:
-      "Content/provider discovery, availability·range·price negotiation, HTTP/libp2p transfer, received CID/digest verification과 payment policy를 storage proof와 독립된 service receipt로 묶는 계약입니다.",
+      "Content/provider discovery, availability·range·price negotiation, HTTP/libp2p transfer, received CID/digest verification과 payment policy를 storage proof와 독립된 service receipt로 묶는 계약이다.",
     canonicalHref: "/cs/blockchain/lotus-market#retrieval",
   },
   "lotus-market-migration-release-gate": {
@@ -20767,7 +20767,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Lotus market migration release gate",
     definition:
-      "Legacy Lotus markets snapshot과 current Boost/retrieval profile 사이 proposal·piece·chain·sector·delivery artifacts를 replay하고 duplicate publish·reorg·retry·rollback을 검사하는 migration 절차입니다.",
+      "Legacy Lotus markets snapshot과 current Boost/retrieval profile 사이 proposal·piece·chain·sector·delivery artifacts를 replay하고 duplicate publish·reorg·retry·rollback을 검사하는 migration 절차다.",
     canonicalHref: "/cs/blockchain/lotus-market#release-gate",
   },
   "lotus-miner-sector-task-generation": {
@@ -20776,7 +20776,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Lotus miner sector-task generation",
     definition:
-      "Software/schema revision, miner·sector, task kind, upstream artifact digest, proof profile와 fenced worker lease를 canonical job identity로 묶어 stale·duplicate sector work를 거절하는 scheduler artifact입니다.",
+      "Software/schema revision, miner·sector, task kind, upstream artifact digest, proof profile와 fenced worker lease를 canonical job identity로 묶어 stale·duplicate sector work를 거절하는 scheduler artifact다.",
     canonicalHref: "/cs/blockchain/lotus-miner#sealing-jobs",
   },
   "lotus-miner-sealing-chain-milestone-bridge": {
@@ -20785,7 +20785,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Lotus miner sealing · chain milestone bridge",
     definition:
-      "PC1/PC2/commit artifacts와 CommD/CommR을 precommit inclusion·challenge seed·provecommit verification·active proving-set state로 연결하면서 compute completion과 chain activation을 구분하는 경계입니다.",
+      "PC1/PC2/commit artifacts와 CommD/CommR을 precommit inclusion·challenge seed·provecommit verification·active proving-set state로 연결하면서 compute completion과 chain activation을 구분하는 경계다.",
     canonicalHref: "/cs/blockchain/lotus-miner#sealing-jobs",
   },
   "lotus-miner-winning-windowpost-duty-router": {
@@ -20794,7 +20794,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Lotus miner Winning · WindowPoSt duty router",
     definition:
-      "WinningPoSt의 epoch/base/election inputs와 WindowPoSt의 deadline/partition/fault snapshot을 목적·randomness·sector set·submission destination별로 분기해 서로 재사용하지 못하게 하는 dispatch 경계입니다.",
+      "WinningPoSt의 epoch/base/election inputs와 WindowPoSt의 deadline/partition/fault snapshot을 목적·randomness·sector set·submission destination별로 분기해 서로 재사용하지 못하게 하는 dispatch 경계다.",
     canonicalHref: "/cs/blockchain/lotus-miner#proof-duties",
   },
   "lotus-provider-scheduler-release-gate": {
@@ -20803,7 +20803,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Lotus provider scheduler release gate",
     definition:
-      "Artifact parity·fenced retry·independent proof verification·chain inclusion과 queue/read/prove/submit/confidence/operations reserve의 deadline slack을 재생해 provider scheduler revision을 채택하거나 rollback하는 절차입니다.",
+      "Artifact parity·fenced retry·independent proof verification·chain inclusion과 queue/read/prove/submit/confidence/operations reserve의 deadline slack을 재생해 provider scheduler revision을 채택하거나 rollback하는 절차다.",
     canonicalHref: "/cs/blockchain/lotus-miner#release-gate",
   },
   "curve-stableswap-amplification-invariant": {
@@ -21145,7 +21145,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Filecoin actor record · Head indirection",
     definition:
-      "Top-level versioned StateTree가 ID address를 Code CID·Head CID·nonce·balance의 actor record에 연결하고, Head CID가 actor type별 IPLD state graph를 가리키게 하는 2단계 state 조회 경계입니다.",
+      "Top-level versioned StateTree가 ID address를 Code CID·Head CID·nonce·balance의 actor record에 연결하고, Head CID가 actor type별 IPLD state graph를 가리키게 하는 2단계 state 조회 경계다.",
     canonicalHref: "/cs/blockchain/lotus-state#actor-record",
   },
   "filecoin-hamt-amt-parameter-path": {
@@ -21154,7 +21154,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Filecoin HAMT · AMT parameterized path",
     definition:
-      "HAMT는 canonical key hash, AMT는 integer index를 versioned bit-width 조각으로 나눠 sparse CID-linked trie path를 고르며 hash·width·bucket·codec이 root identity의 일부가 되는 lookup 방법입니다.",
+      "HAMT는 canonical key hash, AMT는 integer index를 versioned bit-width 조각으로 나눠 sparse CID-linked trie path를 고르며 hash·width·bucket·codec이 root identity의 일부가 되는 lookup 방법이다.",
     canonicalHref: "/cs/blockchain/lotus-state#hamt-amt",
   },
   "lotus-state-snapshot-flush-root": {
@@ -21163,7 +21163,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Lotus StateTree snapshot · flush root",
     definition:
-      "Base HAMT 위 actor mutation layers를 top-first로 읽고 nested layer를 merge 또는 revert한 뒤 surviving updates만 canonical map에 적용해 version·actors·info를 묶은 새 root CID를 만드는 절차입니다.",
+      "Base HAMT 위의 actor mutation layers를 top-first로 읽고 nested layer를 merge 또는 revert한 뒤, surviving updates만 canonical map에 적용해 version·actors·info를 묶은 새 root CID를 만드는 절차다.",
     canonicalHref: "/cs/blockchain/lotus-state#snapshot-flush",
   },
   "lotus-state-fail-closed-boundary": {
@@ -21172,7 +21172,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Lotus StateTree의 추측하지 않는 실패 경계",
     definition:
-      "지원하지 않는 StateTree version, Code와 맞지 않는 actor schema, 누락된 child block, 정리되지 않은 snapshot stack에서는 상태를 임의로 보완하지 않고 오류로 멈추며, Flush가 만든 local root와 chain이 채택한 root를 구분하는 경계입니다.",
+      "지원하지 않는 StateTree version, Code와 맞지 않는 actor schema, 누락된 child block, 정리되지 않은 snapshot stack에서는 상태를 임의로 보완하지 않고 오류로 멈추며, Flush가 만든 local root와 chain이 채택한 root를 구분하는 경계다.",
     canonicalHref: "/cs/blockchain/lotus-state#release-gate",
   },
   "giwa-network-profile-artifact": {
@@ -21217,7 +21217,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "FVM Machine execution context",
     definition:
-      "Initial state root·epoch·base fee·circulating supply·network version·blockstore와 actor manifest가 message sequence를 적용할 FVM Machine의 재현 문맥을 이룹니다.",
+      "Initial state root·epoch·base fee·circulating supply·network version·blockstore와 actor manifest가 message sequence를 적용할 FVM Machine의 재현 문맥을 이룬다.",
     canonicalHref: "/cs/blockchain/filecoin-fvm#machine-context",
   },
   "fvm-actor-call-transaction-receipt": {
@@ -21226,7 +21226,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "FVM actor-call transaction · message receipt",
     definition:
-      "Nested actor call의 state·events·access records를 함께 commit/revert하면서 그 바깥의 sender sequence·gas 효과를 구분하고 exit·return·gas·events root를 message receipt로 남기는 경계입니다.",
+      "Nested actor call의 state·events·access records를 함께 commit/revert하면서 그 바깥의 sender sequence·gas 효과를 구분하고 exit·return·gas·events root를 message receipt로 남기는 경계다.",
     canonicalHref: "/cs/blockchain/filecoin-fvm#actor-transaction",
   },
   "fvm-network-version-actor-manifest-binding": {
@@ -21235,7 +21235,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "FVM network-version · actor-manifest binding",
     definition:
-      "Network version의 execution semantics와 manifest root가 가리키는 required built-in actor code CIDs를 하나의 runtime generation으로 결속하는 계약입니다.",
+      "Network version의 execution semantics와 manifest root가 가리키는 required built-in actor code CIDs를 하나의 runtime generation으로 결속하는 계약이다.",
     canonicalHref: "/cs/blockchain/filecoin-fvm#actor-bundle",
   },
   "fvm-message-sequence-flush-boundary": {
@@ -21244,7 +21244,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "FVM message sequence · final flush boundary",
     definition:
-      "각 execute_message가 working state와 message receipt를 만들고, 호출자가 순서가 있는 모든 message를 적용한 뒤 별도 flush로 하나의 final state-root CID를 얻는 경계입니다.",
+      "각 execute_message가 working state와 message receipt를 만들고, 호출자가 순서가 있는 모든 message를 적용한 뒤 별도 flush로 하나의 final state-root CID를 얻는 경계다.",
     canonicalHref: "/cs/blockchain/filecoin-fvm#machine-flush",
   },
   "ipc-subnet-genesis-power-artifact": {
@@ -21253,7 +21253,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "IPC subnet genesis · power artifact",
     definition:
-      "Parent route·subnet/chain identity, genesis root, permission mode, ordered validator powers와 gateway contracts를 동일 boot generation으로 묶는 IPC artifact입니다.",
+      "부모 경로, 서브넷·체인 식별 정보, genesis root, 허가 방식, 순서가 있는 검증자 투표력, gateway 계약을 같은 부팅 세대로 묶는 IPC의 설정 묶음이다.",
     canonicalHref: "/cs/blockchain/filecoin-ipc#subnet-artifact",
   },
   "ipc-parent-finality-topdown-receipt": {
@@ -21262,7 +21262,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "IPC parent-finality · top-down receipt",
     definition:
-      "Child consensus가 마지막 commit보다 높고 local parent cache의 같은-height hash와 일치하는 proposal에 합의한 뒤 해당 queue 범위의 messages·validator changes를 child state에 적용한 결과를 잇는 receipt입니다.",
+      "마지막 commit보다 높고 로컬 부모 cache의 같은 높이 해시와 일치하는 제안에 자식 체인이 합의한 뒤, 그 대기열 범위의 메시지와 검증자 변경을 자식 상태에 적용한 결과까지 잇는 영수증이다.",
     canonicalHref: "/cs/blockchain/filecoin-ipc#topdown",
   },
   "ipc-bottomup-checkpoint-quorum-receipt": {
@@ -21271,7 +21271,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "IPC bottom-up checkpoint quorum receipt",
     definition:
-      "Child state/message commitment, exact membership power quorum과 relayer의 parent gateway inclusion을 서로 다른 단계로 연결하는 bottom-up receipt입니다.",
+      "자식 체인의 상태·메시지 약속, 정확한 구성원 기준의 투표력 정족수, 릴레이어가 부모 gateway에 담은 일을 서로 다른 단계로 잇는 bottom-up 영수증이다.",
     canonicalHref: "/cs/blockchain/filecoin-ipc#bottomup",
   },
   "ipc-crossnet-completion-boundary": {
@@ -21280,7 +21280,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "IPC cross-network completion boundary",
     definition:
-      "Local inclusion·checkpoint quorum·relay·parent inclusion·destination execution이 같은 message에서도 서로 다른 완료 상태이며 앞 단계의 성공만으로 뒤 단계를 자동 추론할 수 없다는 경계입니다.",
+      "같은 메시지라도 자식 체인 포함, 체크포인트 정족수, 릴레이, 부모 체인 포함, 목적지 실행은 서로 다른 완료 상태이며, 앞 단계가 성공했다는 것만으로 뒤 단계를 자동으로 추론할 수 없다는 경계다.",
     canonicalHref: "/cs/blockchain/filecoin-ipc#completion-boundary",
   },
   "storacha-space-capability-receipt": {
@@ -21289,7 +21289,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Storacha Space capability receipt",
     definition:
-      "Space DID resource와 UCAN issuer·audience·ability·caveats·proof chain을 invocation에 묶고 child 권한이 parent를 넘지 않는지 검사한 authorization receipt입니다.",
+      "Space DID resource와 UCAN의 issuer·audience·ability·caveat·proof chain을 invocation에 묶고, child 권한이 parent를 넘지 않는지 검사한 권한 확인 receipt다.",
     canonicalHref: "/cs/blockchain/filecoin-storacha#space-authorization",
   },
   "storacha-blob-effect-chain-receipt": {
@@ -21298,7 +21298,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Storacha blob effect-chain receipt",
     definition:
-      "space/blob/add authorization과 allocate·put·accept effects를 동일 Space·task·blob digest·size로 연결해 upload-stage completion을 판정하는 receipt입니다.",
+      "space/blob/add 권한 확인과 allocate·put·accept effect를 같은 Space·task·blob digest·size로 이어 upload 단계가 끝났는지 판정하는 receipt다.",
     canonicalHref: "/cs/blockchain/filecoin-storacha#blob-upload",
   },
   "storacha-sharded-dag-index-artifact": {
@@ -21307,7 +21307,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Storacha sharded-DAG index artifact",
     definition:
-      "Root CID와 shard blob digests, block CID별 shard·offset·length를 versioned index로 묶어 range retrieval 뒤 content verification을 가능하게 하는 artifact입니다.",
+      "Root CID와 shard blob digest, block CID마다의 shard·offset·length를 version 있는 index로 묶어, range를 읽어 온 뒤 내용을 검증할 수 있게 하는 artifact다.",
     canonicalHref: "/cs/blockchain/filecoin-storacha#index-retrieval",
   },
   "storacha-filecoin-deal-release-gate": {
@@ -21316,7 +21316,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Storacha Filecoin deal release gate",
     definition:
-      "Capability·blob·index·retrieval receipts와 선택한 offer·aggregate·deal tracking policy를 분리 검증해 service generation을 채택하는 절차입니다.",
+      "Capability·blob·index·retrieval receipt와 선택한 offer·aggregate·deal tracking policy를 따로따로 검증해 service 세대를 채택하는 절차다.",
     canonicalHref: "/cs/blockchain/filecoin-storacha#release-gate",
   },
   "ipfs-filecoin-identity-map-artifact": {
@@ -21325,7 +21325,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "IPFS–Filecoin identity-map artifact",
     definition:
-      "UnixFS root/block CIDs, CAR/shard digest, Piece commitment, encoding profile와 deal/proof references를 서로 다른 의미로 보존해 연결하는 mapping manifest입니다.",
+      "UnixFS root/block CIDs, CAR/shard digest, Piece commitment, encoding profile와 deal/proof references를 서로 다른 의미로 보존해 연결하는 mapping manifest다.",
     canonicalHref: "/cs/blockchain/ipfs-filecoin-storage#identity-map",
   },
   "ipfs-filecoin-retrieval-policy-router": {
@@ -21334,7 +21334,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "IPFS–Filecoin retrieval policy router",
     definition:
-      "Local cache·IPFS provider/gateway·Filecoin retrieval candidates를 timeout/retry 정책으로 시도하고 받은 bytes를 requested CID로 검증한 뒤에만 route receipt를 승인하는 방법입니다.",
+      "Local cache·IPFS provider/gateway·Filecoin retrieval candidates를 timeout/retry 정책으로 시도하고, 받은 bytes를 requested CID로 검증한 뒤에만 route receipt를 승인하는 방법이다.",
     canonicalHref: "/cs/blockchain/ipfs-filecoin-storage#retrieve-path",
   },
   "ipfs-filecoin-retention-receipt": {
@@ -21343,7 +21343,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "IPFS–Filecoin retention receipt",
     definition:
-      "Local pin/GC, replica targets, Filecoin deal lifecycle와 latest PoRep·PoSt evidence를 같은 content mapping에 연결하되 retrieval SLA와 구분하는 receipt입니다.",
+      "Local pin/GC, replica targets, Filecoin deal lifecycle와 latest PoRep·PoSt evidence를 같은 content mapping에 연결하되 retrieval SLA와 구분하는 receipt다.",
     canonicalHref: "/cs/blockchain/ipfs-filecoin-storage#retention",
   },
   "ipfs-filecoin-evidence-boundary": {
@@ -21352,7 +21352,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "IPFS–Filecoin evidence boundary",
     definition:
-      "Deal·storage proof와 현재 verified retrieval이 서로 다른 사실을 관측하므로 어느 방향으로도 자동 추론할 수 없다는 경계입니다.",
+      "Deal·storage proof와 현재 verified retrieval은 서로 다른 사실을 관측하므로 어느 방향으로도 자동 추론할 수 없다는 경계다.",
     canonicalHref: "/cs/blockchain/ipfs-filecoin-storage#evidence-boundary",
   },
   "filecoin-cloud-dataset-service-artifact": {
@@ -21361,7 +21361,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Filecoin Cloud dataset-service artifact",
     definition:
-      "Client·provider·ordered pieces, PDP dataset/listener, payment rails와 chain·contract·SDK revisions를 한 generation digest로 묶어 off-chain storage와 on-chain registration을 연결하는 artifact입니다.",
+      "Client·provider·ordered pieces, PDP dataset/listener, payment rails와 chain·contract·SDK revisions를 한 generation digest로 묶어 off-chain storage와 on-chain registration을 연결하는 artifact다.",
     canonicalHref: "/cs/blockchain/filecoin-onchain-cloud#dataset-service",
   },
   "filecoin-cloud-proof-gated-settlement-window": {
@@ -21370,7 +21370,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Filecoin Cloud proof-gated settlement window",
     definition:
-      "PDP proven period는 rate에 반영하고 deadline이 지난 fault는 0으로 cursor를 전진시키되 아직 open인 period 앞에서 멈추는 storage-payment validation 경계입니다.",
+      "PDP proven period는 rate에 반영하고 deadline이 지난 fault는 0으로 cursor를 전진시키되 아직 open인 period 앞에서 멈추는 storage-payment validation 경계다.",
     canonicalHref: "/cs/blockchain/filecoin-onchain-cloud#proof-settlement",
   },
   "filecoin-cloud-payment-rail-lockup-envelope": {
@@ -21379,7 +21379,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Filecoin Cloud payment-rail lockup envelope",
     definition:
-      "Payer·payee·token·operator/validator, rate segments, variable/fixed lockup, settledUpTo와 termination state를 같은 rail generation에 묶는 payment accounting envelope입니다.",
+      "Payer·payee·token·operator/validator, rate segments, variable/fixed lockup, settledUpTo와 termination state를 같은 rail generation에 묶는 payment accounting envelope다.",
     canonicalHref: "/cs/blockchain/filecoin-onchain-cloud#payment-rail",
   },
   "filecoin-cloud-service-release-gate": {
@@ -21388,7 +21388,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Filecoin Cloud service release gate",
     definition:
-      "Upload bytes·dataset chain state·PDP period verdict·payment rail reconciliation·CID-verified retrieval과 idempotent recovery를 모두 통과한 service generation만 채택하는 절차입니다.",
+      "Upload bytes·dataset chain state·PDP period verdict·payment rail reconciliation·CID-verified retrieval과 idempotent recovery를 모두 통과한 service generation만 채택하는 절차다.",
     canonicalHref: "/cs/blockchain/filecoin-onchain-cloud#release-gate",
   },
   "lotus-mpool-head-relative-admission": {
@@ -21397,7 +21397,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Lotus mpool head-relative admission",
     definition:
-      "Signed message를 exact heaviest tipset의 actor nonce·balance, network-version rules와 runtime replacement/queue policy에 대조하고 그 context를 receipt로 고정하는 local admission 절차입니다.",
+      "서명된 메시지를 특정 heaviest tipset의 actor nonce·잔액, network version 규칙, 실행 중인 replacement/queue 정책과 대조하고 그 문맥을 기록(receipt)으로 남기는 노드의 접수 절차다.",
     canonicalHref: "/cs/blockchain/lotus-mpool#admission",
   },
   "lotus-mpool-sender-nonce-chain-selection": {
@@ -21406,7 +21406,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Lotus mpool sender nonce-chain selection",
     definition:
-      "Base tipset actor nonce부터 sender별 contiguous pending prefix를 구성하고 fee priority와 block gas/message budgets 안에서 executable packages를 고르는 방법입니다.",
+      "기준 tipset의 actor nonce부터 sender별로 끊기지 않은 대기 메시지를 잇고, 수수료 우선순위와 블록 gas·메시지 예산 안에서 실행 가능한 묶음을 고르는 방법이다.",
     canonicalHref: "/cs/blockchain/lotus-mpool#nonce-packages",
   },
   "lotus-mpool-gas-estimate-context-receipt": {
@@ -21415,7 +21415,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Lotus gas-estimate context receipt",
     definition:
-      "GasLimit simulation, premium·fee-cap estimates와 effective premium을 base tipset·actor state·base fee·network/config revision에 결속해 stale estimate를 판별하는 receipt입니다.",
+      "GasLimit 시험 실행, premium·fee cap 추정, effective premium을 기준 tipset·actor state·base fee·network/config 판본에 묶어 낡은 추정값을 가려내는 기록(receipt)이다.",
     canonicalHref: "/cs/blockchain/lotus-mpool#gas-estimate",
   },
   "lotus-mpool-headchange-reconciliation": {
@@ -21424,7 +21424,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Lotus mpool head-change reconciliation",
     definition:
-      "Apply된 메시지는 빼고 revert되거나 journal에서 복구한 메시지는 새 head의 actor state·base fee·policy로 다시 검사해 pending set을 만드는 절차입니다.",
+      "적용된 메시지는 빼고, 취소로 되돌아오거나 journal에서 복구한 메시지는 새 head의 actor state·base fee·policy로 다시 검사해 대기 목록을 만드는 절차다.",
     canonicalHref: "/cs/blockchain/lotus-mpool#release-gate",
   },
   "minievm-ethereum-cosmos-tx-envelope": {
@@ -76205,154 +76205,154 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "lotus-chainsync-header-message-receipt",
     relation: "prerequisite",
     reason:
-      "같은 parent context를 공유하는 tipset 정의가 수집할 header·message group의 검증 단위를 정합니다.",
+      "같은 parent context를 공유한다는 tipset 정의에 따라 수집할 header·message group의 검증 단위가 정해진다.",
   },
   {
     from: "lotus-chainsync-header-message-receipt",
     to: "lotus-tipset-state-replay-receipt",
     relation: "produces",
     reason:
-      "검증된 full tipset과 ordered messages가 parent state에서 replay할 canonical inputs가 됩니다.",
+      "검증을 마친 full tipset과 ordered messages가 parent state에서 replay할 canonical inputs가 된다.",
   },
   {
     from: "filecoin-ec-block-validation-candidate",
     to: "lotus-tipset-state-replay-receipt",
     relation: "constrains",
     reason:
-      "Consensus checks와 expected commitments를 통과한 candidate만 state replay 결과와 함께 head 경쟁에 들어갑니다.",
+      "Consensus checks와 expected commitments를 통과한 candidate만 state replay 결과를 갖추고 head 경쟁에 들어간다.",
   },
   {
     from: "lotus-tipset-state-replay-receipt",
     to: "lotus-head-change-reorg-application",
     relation: "prerequisite",
     reason:
-      "새 branch의 post-state·receipt roots를 순서대로 재현해야 partial state 없이 head를 적용할 수 있습니다.",
+      "새 branch의 post-state·receipt roots를 순서대로 재현해야 partial state 없이 head를 적용할 수 있다.",
   },
   {
     from: "filecoin-ec-weighted-head-selection",
     to: "lotus-head-change-reorg-application",
     relation: "extends",
     reason:
-      "Protocol fork-choice 결과를 ChainStore의 common-ancestor revert/apply와 subscriber notification으로 구체화합니다.",
+      "Protocol fork-choice 결과를 ChainStore의 common-ancestor revert/apply와 subscriber notification으로 구체화한다.",
   },
   {
     from: "lotus-chainsync-header-message-receipt",
     to: "lotus-chainsync-release-gate",
     relation: "evaluates",
     reason:
-      "Missing body·wrong message root·peer retry fixtures가 sync fetch stage의 release 여부를 결정합니다.",
+      "Missing body·wrong message root·peer retry fixtures로 sync fetch stage의 release 여부를 정한다.",
   },
   {
     from: "lotus-head-change-reorg-application",
     to: "lotus-chainsync-release-gate",
     relation: "evaluates",
     reason:
-      "Reorg·restart에서 old/new head와 state roots가 원자적으로 복구되는지 release gate가 검사합니다.",
+      "Reorg·restart에서 old/new head와 state roots가 원자적으로 복구되는지는 release gate가 검사한다.",
   },
   {
     from: "filecoin-deal-negotiation-chain-artifact",
     to: "filecoin-deal-sector-activation-boundary",
     relation: "produces",
     reason:
-      "승인된 proposal·PieceCID와 on-chain identifier가 sector inclusion·activation을 추적할 입력을 제공합니다.",
+      "승인된 proposal·PieceCID와 on-chain identifier가 sector inclusion·activation을 추적할 입력을 제공한다.",
   },
   {
     from: "rust-fil-proofs-pc2-tree-commitment-artifact",
     to: "filecoin-deal-sector-activation-boundary",
     relation: "prerequisite",
     reason:
-      "Piece data가 들어간 CommD와 replica commitment가 sector activation proof chain의 cryptographic 입력입니다.",
+      "Piece data가 들어간 CommD와 replica commitment가 sector activation proof chain의 cryptographic 입력이다.",
   },
   {
     from: "storage-proof-service-boundary",
     to: "filecoin-retrieval-delivery-contract",
     relation: "constrains",
     reason:
-      "Valid storage proof를 endpoint availability·delivery latency·payment success로 확대하지 않도록 retrieval을 분리합니다.",
+      "Valid storage proof를 endpoint availability·delivery latency·payment success로 확대하지 않도록 retrieval을 분리한다.",
   },
   {
     from: "filecoin-deal-sector-activation-boundary",
     to: "filecoin-retrieval-delivery-contract",
     relation: "constrains",
     reason:
-      "Active storage는 retrieval candidate를 제공하지만 discovery·transport·byte delivery 완료를 자동 보장하지 않습니다.",
+      "Active storage는 retrieval candidate를 제공하지만 discovery·transport·byte delivery 완료를 자동 보장하지 않는다.",
   },
   {
     from: "filecoin-deal-negotiation-chain-artifact",
     to: "lotus-market-migration-release-gate",
     relation: "evaluates",
     reason:
-      "Legacy/current systems의 proposal·publish identifiers와 duplicate external effects를 migration replay로 대조합니다.",
+      "Legacy/current systems의 proposal·publish identifiers와 duplicate external effects를 migration replay로 대조한다.",
   },
   {
     from: "filecoin-retrieval-delivery-contract",
     to: "lotus-market-migration-release-gate",
     relation: "evaluates",
     reason:
-      "같은 CID에 대한 verified bytes·latency·failure recovery가 retrieval routing revision의 채택을 결정합니다.",
+      "같은 CID에 대한 verified bytes·latency·failure recovery가 retrieval routing revision의 채택을 결정한다.",
   },
   {
     from: "hash-canonical-bit-byte-input",
     to: "lotus-miner-sector-task-generation",
     relation: "prerequisite",
     reason:
-      "Typed revision·sector·task·upstream·profile bytes를 canonical하게 hash해야 stale job identity를 구분합니다.",
+      "Typed revision·sector·task·upstream·profile bytes를 canonical하게 hash해야 stale job identity를 구분한다.",
   },
   {
     from: "rust-fil-proofs-phase-output-envelope",
     to: "lotus-miner-sector-task-generation",
     relation: "extends",
     reason:
-      "Proof phase artifact identity를 provider scheduler의 worker lease·retry generation까지 확장합니다.",
+      "Proof phase artifact identity를 provider scheduler의 worker lease·retry generation까지 확장한다.",
   },
   {
     from: "lotus-miner-sector-task-generation",
     to: "lotus-miner-sealing-chain-milestone-bridge",
     relation: "produces",
     reason:
-      "Fenced sector tasks의 PC1/PC2/commit outputs가 precommit·provecommit chain milestones의 입력이 됩니다.",
+      "Fenced sector tasks의 PC1/PC2/commit outputs가 precommit·provecommit chain milestones의 입력이 된다.",
   },
   {
     from: "rust-fil-proofs-commit-phase-proof-receipt",
     to: "lotus-miner-sealing-chain-milestone-bridge",
     relation: "prerequisite",
     reason:
-      "Verified CommD·CommR proof receipt를 chain actor state와 연결해야 compute와 activation을 구분할 수 있습니다.",
+      "Verified CommD·CommR proof receipt를 chain actor state와 연결해야 compute와 activation을 구분할 수 있다.",
   },
   {
     from: "filecoin-winningpost-election-job-receipt",
     to: "lotus-miner-winning-windowpost-duty-router",
     relation: "prerequisite",
     reason:
-      "Winning epoch/base/randomness·sector receipt가 election duty dispatch의 exact profile을 제공합니다.",
+      "Winning epoch/base/randomness·sector receipt가 election duty dispatch의 exact profile을 제공한다.",
   },
   {
     from: "filecoin-windowpost-deadline-job-receipt",
     to: "lotus-miner-winning-windowpost-duty-router",
     relation: "prerequisite",
     reason:
-      "Window deadline/partition/fault snapshot이 maintenance duty dispatch의 별도 profile을 제공합니다.",
+      "Window deadline/partition/fault snapshot이 maintenance duty dispatch의 별도 profile을 제공한다.",
   },
   {
     from: "lotus-miner-winning-windowpost-duty-router",
     to: "lotus-provider-scheduler-release-gate",
     relation: "evaluates",
     reason:
-      "Wrong type·randomness·snapshot과 inclusion fixtures가 proof-duty scheduler revision의 채택을 결정합니다.",
+      "Wrong type·randomness·snapshot과 inclusion fixtures가 proof-duty scheduler revision의 채택을 결정한다.",
   },
   {
     from: "lotus-miner-sector-task-generation",
     to: "lotus-provider-scheduler-release-gate",
     relation: "evaluates",
     reason:
-      "Worker loss·lease race·stale artifact retry에서 generation fencing과 idempotency를 검사합니다.",
+      "Worker loss·lease race·stale artifact retry에서 generation fencing과 idempotency를 검사한다.",
   },
   {
     from: "filecoin-post-release-gate",
     to: "lotus-provider-scheduler-release-gate",
     relation: "extends",
     reason:
-      "Proof-specific deadline·reorg 검증을 sealing jobs와 shared provider scheduler 전체의 release 기준으로 확장합니다.",
+      "Proof-specific deadline·reorg 검증을 sealing jobs와 shared provider scheduler 전체의 release 기준으로 확장한다.",
   },
   {
     from: "constant-product-amm-invariant",
@@ -76702,49 +76702,49 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "filecoin-hamt-amt-parameter-path",
     relation: "produces",
     reason:
-      "Top-level actor record와 Head 아래 collections를 실제로 찾을 때 versioned HAMT·AMT path를 사용합니다.",
+      "Top-level actor record와 Head 아래 collections를 실제로 찾을 때 versioned HAMT·AMT path를 쓴다.",
   },
   {
     from: "hash-canonical-bit-byte-input",
     to: "filecoin-hamt-amt-parameter-path",
     relation: "prerequisite",
     reason:
-      "HAMT key bytes와 hash·bit slicing이 canonical해야 peers가 같은 branch와 root를 계산합니다.",
+      "HAMT key bytes와 hash·bit slicing이 canonical해야 peers가 같은 branch와 root를 계산한다.",
   },
   {
     from: "filecoin-hamt-amt-parameter-path",
     to: "lotus-state-snapshot-flush-root",
     relation: "prerequisite",
     reason:
-      "Surviving actor mutations를 정확한 parameterized map path에 반영해야 새 root를 재현합니다.",
+      "Surviving actor mutations를 정확한 parameterized map path에 반영해야 새 root를 재현한다.",
   },
   {
     from: "lotus-state-snapshot-flush-root",
     to: "fvm-message-sequence-flush-boundary",
     relation: "prerequisite",
     reason:
-      "StateTree의 snapshot·revert·flush를 알아야 message별 working state와 마지막 final root를 구분할 수 있습니다.",
+      "StateTree의 snapshot·revert·flush를 알아야 message별 working state와 마지막 final root를 구분할 수 있다.",
   },
   {
     from: "filecoin-actor-record-head-indirection",
     to: "lotus-state-fail-closed-boundary",
     relation: "constrains",
     reason:
-      "Actor의 Code와 Head가 요구하는 schema를 모르면 bytes를 임의의 최신 구조로 읽지 않습니다.",
+      "Actor의 Code와 Head가 요구하는 schema를 모르면 bytes를 임의의 최신 구조로 읽지 않는다.",
   },
   {
     from: "filecoin-hamt-amt-parameter-path",
     to: "lotus-state-fail-closed-boundary",
     relation: "constrains",
     reason:
-      "Hash·bit width·codec이 맞지 않거나 child node가 없으면 다른 path나 빈 collection을 추측하지 않습니다.",
+      "Hash·bit width·codec이 맞지 않거나 child node가 없으면 다른 path나 빈 collection을 추측하지 않는다.",
   },
   {
     from: "lotus-state-snapshot-flush-root",
     to: "lotus-state-fail-closed-boundary",
     relation: "constrains",
     reason:
-      "Snapshot layer가 하나로 정리되지 않으면 Flush를 거부하고, 생성한 local root를 canonical chain root와 구분합니다.",
+      "Snapshot layer가 하나로 정리되지 않으면 Flush를 거부하고, 생성한 local root를 canonical chain root와 구분한다.",
   },
   {
     from: "rollup-execution-da-settlement-separation",
@@ -76821,7 +76821,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "fvm-actor-call-transaction-receipt",
     relation: "produces",
     reason:
-      "고정된 Machine context에서 message를 적용하면 actor-call transaction과 message receipt가 만들어집니다.",
+      "고정된 Machine context에서 message를 적용하면 actor-call transaction과 message receipt가 만들어진다.",
   },
   {
     from: "content-addressed-artifact-reference",
@@ -76835,14 +76835,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "fvm-machine-execution-context",
     relation: "constrains",
     reason:
-      "Actor code와 network semantics가 Machine에서 실행할 program과 결과의 재현 범위를 제한합니다.",
+      "Actor code와 network semantics가 Machine에서 실행할 program과 결과의 재현 범위를 제한한다.",
   },
   {
     from: "fvm-actor-call-transaction-receipt",
     to: "fvm-message-sequence-flush-boundary",
     relation: "produces",
     reason:
-      "각 message의 working state와 receipt가 다음 message의 입력이 되고 마지막 flush의 state를 만듭니다.",
+      "각 message의 working state와 receipt가 다음 message의 입력이 되고 마지막 flush의 state를 만든다.",
   },
   {
     from: "bft-honest-quorum-intersection",
@@ -76856,28 +76856,28 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "ipc-parent-finality-topdown-receipt",
     relation: "prerequisite",
     reason:
-      "Child identity와 validator generation이 parent finality를 합의·적용하는 context를 제공합니다.",
+      "자식 체인의 식별 정보와 검증자 세대가 부모 최종성을 합의하고 적용하는 배경이 된다.",
   },
   {
     from: "ipc-subnet-genesis-power-artifact",
     to: "ipc-bottomup-checkpoint-quorum-receipt",
     relation: "prerequisite",
     reason:
-      "Exact child route와 membership powers가 bottom-up checkpoint signer validation의 기준입니다.",
+      "정확한 자식 경로와 구성원 투표력이 bottom-up 체크포인트 서명자를 검증하는 기준이다.",
   },
   {
     from: "ipc-parent-finality-topdown-receipt",
     to: "ipc-crossnet-completion-boundary",
     relation: "constrains",
     reason:
-      "Parent finality 관찰과 child application을 분리해야 top-down의 완료 범위를 과장하지 않습니다.",
+      "부모 최종성을 본 것과 자식 체인에 적용한 것을 나눠야 top-down이 끝난 범위를 부풀리지 않는다.",
   },
   {
     from: "ipc-bottomup-checkpoint-quorum-receipt",
     to: "ipc-crossnet-completion-boundary",
     relation: "constrains",
     reason:
-      "Child quorum·relay·parent inclusion receipt가 있어도 destination effect는 별도 상태입니다.",
+      "자식 정족수·릴레이·부모 포함 영수증이 있어도 목적지의 효과는 별도 상태다.",
   },
   {
     from: "smr-client-effect-boundary",
@@ -76898,28 +76898,28 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "storacha-blob-effect-chain-receipt",
     relation: "prerequisite",
     reason:
-      "Valid Space capability가 blob allocation·put·accept effects를 시작할 권한을 제공합니다.",
+      "유효한 Space capability가 blob allocation·put·accept effect를 시작할 권한을 준다.",
   },
   {
     from: "storacha-blob-effect-chain-receipt",
     to: "storacha-sharded-dag-index-artifact",
     relation: "produces",
     reason:
-      "Accepted shard blobs가 root와 block locations를 연결하는 index의 referenced artifacts가 됩니다.",
+      "Accept된 shard blob은 root와 block 위치를 잇는 index가 참조하는 artifact가 된다.",
   },
   {
     from: "storacha-sharded-dag-index-artifact",
     to: "storacha-filecoin-deal-release-gate",
     relation: "evaluates",
     reason:
-      "Index·range·CID retrieval parity가 Filecoin policy를 포함한 service release 조건입니다.",
+      "Index·range·CID 검색 결과가 일치하는 것은 Filecoin policy까지 포함한 service release의 조건이다.",
   },
   {
     from: "storage-proof-service-boundary",
     to: "storacha-filecoin-deal-release-gate",
     relation: "constrains",
     reason:
-      "Offer·deal·proof receipt를 permanent storage나 retrieval SLA로 확대하지 않게 합니다.",
+      "Offer·deal·proof receipt를 영구 저장이나 검색 SLA로 넓혀 읽지 않게 한다.",
   },
   {
     from: "merkle-dag-root-commitment",
@@ -76947,126 +76947,126 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "ipfs-filecoin-retention-receipt",
     relation: "prerequisite",
     reason:
-      "Exact root·CAR·piece mapping이 pin·deal·storage proof receipts를 같은 content에 연결합니다.",
+      "Exact root·CAR·piece mapping이 pin·deal·storage proof receipts를 같은 content에 연결한다.",
   },
   {
     from: "storage-proof-service-boundary",
     to: "ipfs-filecoin-retention-receipt",
     relation: "constrains",
     reason:
-      "Deal·PoRep·PoSt evidence를 current retrieval latency나 permanent availability로 해석하지 않습니다.",
+      "Deal·PoRep·PoSt evidence를 current retrieval latency나 permanent availability로 해석하지 않는다.",
   },
   {
     from: "ipfs-filecoin-retrieval-policy-router",
     to: "ipfs-filecoin-evidence-boundary",
     relation: "constrains",
     reason:
-      "Verified retrieval receipt는 현재 byte 수신을 증명하지만 장기 보관 증거를 대신하지 않습니다.",
+      "Verified retrieval receipt는 현재 byte 수신을 증명하지만 장기 보관 증거를 대신하지 않는다.",
   },
   {
     from: "ipfs-filecoin-retention-receipt",
     to: "ipfs-filecoin-evidence-boundary",
     relation: "constrains",
     reason:
-      "Pin·deal·proof evidence는 보관 상태를 설명하지만 현재 retrieval 성공을 보장하지 않습니다.",
+      "Pin·deal·proof evidence는 보관 상태를 설명하지만 현재 retrieval 성공을 보장하지 않는다.",
   },
   {
     from: "pdp-dataset-logical-array-artifact",
     to: "filecoin-cloud-dataset-service-artifact",
     relation: "extends",
     reason:
-      "PDP logical-array identity에 client·provider·pieces·service contract와 payment rails를 연결합니다.",
+      "PDP logical-array identity에 client·provider·pieces·service contract와 payment rails를 연결한다.",
   },
   {
     from: "filecoin-cloud-dataset-service-artifact",
     to: "filecoin-cloud-proof-gated-settlement-window",
     relation: "prerequisite",
     reason:
-      "Exact dataset·piece·provider generation이 proof-period verdict와 rate segments를 해석하는 기준입니다.",
+      "Exact dataset·piece·provider generation이 proof-period verdict와 rate segments를 해석하는 기준이다.",
   },
   {
     from: "pdp-proving-period-fault-state",
     to: "filecoin-cloud-proof-gated-settlement-window",
     relation: "prerequisite",
     reason:
-      "Canonical proven·faulted·open period state가 proof-gated payment validation의 직접 입력입니다.",
+      "Canonical proven·faulted·open period state가 proof-gated payment validation의 직접 입력이다.",
   },
   {
     from: "filecoin-cloud-proof-gated-settlement-window",
     to: "filecoin-cloud-payment-rail-lockup-envelope",
     relation: "constrains",
     reason:
-      "검증이 끝난 epochs와 rate segments만 rail settlement cursor와 지급액에 반영되도록 제한합니다.",
+      "검증이 끝난 epochs와 rate segments만 rail settlement cursor와 지급액에 반영되도록 제한한다.",
   },
   {
     from: "filecoin-cloud-payment-rail-lockup-envelope",
     to: "filecoin-cloud-service-release-gate",
     relation: "evaluates",
     reason:
-      "Rail funds·lockup·rate·settledUpTo parity가 storage service generation 채택의 필수 조건입니다.",
+      "Rail funds·lockup·rate·settledUpTo parity가 storage service generation 채택의 필수 조건이다.",
   },
   {
     from: "pdp-contract-provider-release-gate",
     to: "filecoin-cloud-service-release-gate",
     relation: "prerequisite",
     reason:
-      "PDP contract/provider parity를 먼저 통과해야 upload·payment·retrieval을 포함한 service를 승인할 수 있습니다.",
+      "PDP contract/provider parity를 먼저 통과해야 upload·payment·retrieval을 포함한 service를 승인할 수 있다.",
   },
   {
     from: "storage-proof-service-boundary",
     to: "filecoin-cloud-service-release-gate",
     relation: "constrains",
     reason:
-      "Proof와 contract receipts를 retrieval SLA나 미래 영구 보존으로 확대하지 않도록 제한합니다.",
+      "Proof와 contract receipts를 retrieval SLA나 미래의 영구 보존으로 확대하지 않도록 제한한다.",
   },
   {
     from: "fvm-machine-execution-context",
     to: "lotus-mpool-head-relative-admission",
     relation: "prerequisite",
     reason:
-      "FVM message fields와 head-relative Machine context가 mpool validity checks의 입력을 제공합니다.",
+      "FVM 메시지 항목과 head 기준의 Machine 문맥이 mpool 유효성 검사의 입력이 된다.",
   },
   {
     from: "cometbft-mempool-local-admission",
     to: "lotus-mpool-head-relative-admission",
     relation: "extends",
     reason:
-      "내 node의 접수와 chain 포함을 나누는 일반 원리를 Lotus의 actor 상태·message 정책에 맞게 구체화한다.",
+      "로터스가 액터의 상태와 메시지 처리 규칙에 따라 메시지를 접수한 뒤, 그 메시지가 실제로 블록에 포함됐는지 따로 확인한다.",
   },
   {
     from: "lotus-mpool-head-relative-admission",
     to: "lotus-mpool-sender-nonce-chain-selection",
     relation: "prerequisite",
     reason:
-      "Current head에서 유효한 pending messages만 actor nonce부터 contiguous sender package를 구성합니다.",
+      "현재 head에서 유효한 대기 메시지만 actor nonce부터 끊기지 않은 sender 묶음을 이룬다.",
   },
   {
     from: "lotus-mpool-gas-estimate-context-receipt",
     to: "lotus-mpool-sender-nonce-chain-selection",
     relation: "constrains",
     reason:
-      "Base-fee-aware effective premium과 reserved gas가 package ordering과 block-budget 선택을 제한합니다.",
+      "base fee를 반영한 effective premium과 예약한 gas가 묶음의 순서와 블록 예산 안의 선택을 제한한다.",
   },
   {
     from: "lotus-mpool-sender-nonce-chain-selection",
     to: "lotus-mpool-headchange-reconciliation",
     relation: "prerequisite",
     reason:
-      "복원한 메시지도 새 actor nonce에서 끊기지 않은 sender chain을 다시 만들어야 합니다.",
+      "복원한 메시지도 새 actor nonce에서 끊기지 않는 sender chain을 다시 이뤄야 한다.",
   },
   {
     from: "lotus-mpool-gas-estimate-context-receipt",
     to: "lotus-mpool-headchange-reconciliation",
     relation: "constrains",
     reason:
-      "Head가 바뀌면 base fee와 gas 문맥도 달라지므로 이전 계산을 그대로 재사용하지 않습니다.",
+      "head가 바뀌면 base fee와 gas 문맥도 달라지므로 이전 계산을 그대로 다시 쓰지 않는다.",
   },
   {
     from: "cometbft-mempool-cache-pool-separation",
     to: "lotus-mpool-headchange-reconciliation",
     relation: "extends",
     reason:
-      "반영되면 지우고 되돌려지면 복구하는 일과 재시작 처리를 Lotus의 pending·persistence 생애주기로 구체화한다.",
+      "로터스는 블록에 반영된 메시지를 대기 목록에서 지운다. 블록이 취소되면 어떤 메시지를 되살리고, 재시작할 때는 어떤 기록을 다시 읽는지 살펴본다.",
   },
   {
     from: "cosmos-baseapp-mode-branch",

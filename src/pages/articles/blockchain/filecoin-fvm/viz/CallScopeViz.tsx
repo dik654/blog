@@ -8,22 +8,22 @@ const SCENES = [
   {
     label: "사전 검사",
     summary: "바깥: sequence +1 · 최대 gas 선차감",
-    note: "Executor가 explicit message m₁을 검사하면서 sender sequence를 올리고 최대 gas 비용을 먼저 뺍니다. 이 두 효과는 아직 열리지 않은 actor-call transaction의 바깥에 있습니다.",
+    note: "Executor가 explicit message m₁을 검사하면서 sender sequence를 올리고 최대 gas 비용을 먼저 뺀다. 이 두 효과는 아직 열리지 않은 actor-call transaction의 바깥에 있다.",
   },
   {
     label: "A가 B를 부름",
     summary: "안쪽: A·B 변경을 임시로 쌓음",
-    note: "Call Manager가 state tree, actor events, state-access tracker 세 곳의 transaction을 함께 시작하고 A를 부릅니다. A와 B가 남긴 변경은 이 안쪽 칸에 임시로 쌓입니다.",
+    note: "Call Manager가 state tree, actor events, state-access tracker 세 곳의 transaction을 함께 시작하고 A를 부른다. A와 B가 남긴 변경은 이 안쪽 칸에 임시로 쌓인다.",
   },
   {
     label: "A가 성공하지 못함",
     summary: "안쪽만 되돌림 · 바깥은 남음",
-    note: "Non-success exit code나 execution error가 나오면 안쪽 세 칸을 함께 되돌립니다. 바깥 칸의 sequence 증가와 gas 정산은 그대로 남으므로 ‘actor 실패 = 아무 영향 없음’이 아닙니다.",
+    note: "Non-success exit code나 execution error가 나오면 안쪽 세 칸을 함께 되돌린다. 바깥 칸의 sequence 증가와 gas 정산은 그대로 남으므로 ‘actor 실패 = 아무 영향 없음’이 아니다.",
   },
   {
     label: "영수증과 gas 정산",
     summary: "R₁: 실패 exit code · state root 없음",
-    note: "Executor가 R₁(exit code·return data·gas used·events root)과 gas 정산 결과를 만듭니다. 최종 state root는 R₁의 필드가 아니며 모든 message 뒤 flush에서 계산합니다.",
+    note: "Executor가 R₁(exit code·return data·gas used·events root)과 gas 정산 결과를 만든다. 최종 state root는 R₁의 필드가 아니며 모든 message 뒤 flush에서 계산한다.",
   },
 ] as const;
 
@@ -45,9 +45,9 @@ export default function CallScopeViz() {
   return (
     <SceneShell
       eyebrow="되돌리는 범위는 안쪽 칸까지"
-      title="Actor-call transaction은 message 적용 안쪽의 한 칸입니다"
-      description="바깥 테두리가 message m₁ 한 건의 적용, 안쪽 테두리가 Call Manager의 actor-call transaction입니다. A가 B를 부른 뒤 성공하지 못하는 글의 사례를 따라갑니다."
-      note="Actor A·B와 m₁은 설명용 사례입니다. 그림은 되돌리는 범위만 보이며 gas 금액이나 실제 state 내용은 표시하지 않습니다."
+      title="Actor-call transaction은 message 적용 안쪽의 한 칸이다"
+      description="바깥 테두리가 message m₁ 한 건의 적용, 안쪽 테두리가 Call Manager의 actor-call transaction이다. A가 B를 부른 뒤 성공하지 못하는 글의 사례를 따라간다."
+      note="Actor A·B와 m₁은 설명용 사례다. 그림은 되돌리는 범위만 보이며 gas 금액이나 실제 state 내용은 표시하지 않는다."
       ariaLabel="Message 적용 범위와 actor-call transaction 범위의 중첩"
       scenes={SCENES}
       render={(active) => {

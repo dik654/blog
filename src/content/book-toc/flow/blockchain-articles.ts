@@ -1174,4 +1174,22 @@ export const BLOCKCHAIN_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>>
       { target: "release-gate" },
     ],
   },
+  "filecoin-fvm": {
+    scenes: [
+      { target: "overview" },
+      { target: "machine-context" },
+      { target: "actor-transaction" },
+      { target: "actor-bundle" },
+      { target: "machine-flush" },
+    ],
+  },
+  "filecoin-ipc": {
+    scenes: [
+      { target: "overview" },
+      { target: "subnet-artifact" },
+      { target: "topdown" },
+      { target: "bottomup" },
+      { target: "completion-boundary" },
+    ],
+  },
 };

@@ -167456,26 +167456,26 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/filecoin-fvm": {
     entryLevel: true,
     entryNote:
-      "Wasm·actor·state root를 안다고 가정하지 않고 Machine 하나에 message 두 건을 적용한 뒤 마지막에 flush하는 흐름부터 시작합니다.",
+      "Wasm·actor·state root를 안다고 가정하지 않고 Machine 하나에 message 두 건을 적용한 뒤 마지막에 flush하는 흐름부터 시작한다.",
     coreIdea:
-      "FVM은 초기 state와 chain context를 고정한 Machine에서 message를 순서대로 적용해 각각의 receipt를 만들고, 호출자가 적용을 마친 뒤 한 번 flush해 final state root를 계산합니다.",
+      "FVM은 초기 state와 chain context를 고정한 Machine에서 message를 순서대로 적용해 각각의 receipt를 만들고, 호출자가 적용을 마친 뒤 한 번 flush해 final state root를 계산한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "fvm-machine-execution-context",
-        role: "초기 state·epoch·fees·network version·blockstore·actor manifest가 Machine 실행 문맥을 이룹니다.",
+        role: "초기 state·epoch·fees·network version·blockstore·actor manifest가 Machine 실행 문맥을 이룬다.",
       },
       {
         id: "fvm-actor-call-transaction-receipt",
-        role: "Actor-call revert와 message-level sequence·gas 효과, receipt를 구분합니다.",
+        role: "Actor-call revert와 message-level sequence·gas 효과, receipt를 구분한다.",
       },
       {
         id: "fvm-network-version-actor-manifest-binding",
-        role: "Manifest 판본과 root가 built-in actor 이름을 code CID에 연결합니다.",
+        role: "Manifest 판본과 root가 built-in actor 이름을 code CID에 연결한다.",
       },
       {
         id: "fvm-message-sequence-flush-boundary",
-        role: "각 message의 receipt 생성과 전체 message 뒤 final root flush를 분리합니다.",
+        role: "각 message의 receipt 생성과 전체 message 뒤 final root flush를 분리한다.",
       },
     ],
     conceptExplanations: [
@@ -167483,61 +167483,61 @@ export const ARTICLE_LEARNING: Readonly<
         id: "fvm-machine-execution-context",
         sectionId: "machine-context",
         intuition:
-          "같은 요청도 어느 장부와 어느 규칙에서 처리했는지를 함께 적어야 같은 실행입니다.",
+          "같은 요청도 어느 장부와 어느 규칙에서 처리했는지를 함께 적어야 같은 실행이다.",
         workedExample:
-          "초기 state root S₀, epoch, base fee, circulating supply, network version, blockstore와 actor manifest를 고정한 뒤 m₁을 적용합니다.",
+          "초기 state root S₀, epoch, base fee, circulating supply, network version, blockstore와 actor manifest를 고정한 뒤 m₁을 적용한다.",
         boundary:
-          "학습용 context tuple을 chain에 저장되는 공식 단일 digest로 오해하지 않습니다.",
+          "학습용 context tuple을 chain에 저장되는 공식 단일 digest로 오해하지 않는다.",
       },
       {
         id: "fvm-actor-call-transaction-receipt",
         sectionId: "actor-transaction",
         intuition:
-          "Actor가 실패하면 actor-call 안의 임시 변경은 되돌리지만 message 바깥 효과까지 모두 사라지지는 않습니다.",
+          "Actor가 실패하면 actor-call 안의 임시 변경은 되돌리지만 message 바깥 효과까지 모두 사라지지는 않는다.",
         workedExample:
-          "Preflight가 Alice의 sequence와 gas를 먼저 반영하고, A가 B를 부른 뒤 abort하면 A·B의 staged state·events만 되돌린 뒤 실패 receipt를 만듭니다.",
-        boundary: "Receipt에 final state root가 들어 있다고 설명하지 않습니다.",
+          "Preflight가 Alice의 sequence와 gas를 먼저 반영하고, A가 B를 부른 뒤 abort하면 A·B의 staged state·events만 되돌린 뒤 실패 receipt를 만든다.",
+        boundary: "Receipt에 final state root가 들어 있다고 설명하지 않는다.",
       },
       {
         id: "fvm-network-version-actor-manifest-binding",
         sectionId: "actor-bundle",
         intuition:
-          "실행 규칙의 판본과 actor 이름표가 실제 program CID를 함께 정합니다.",
+          "실행 규칙의 판본과 actor 이름표가 실제 program CID를 함께 정한다.",
         workedExample:
-          "Manifest version 1과 root를 읽어 system·account·init 같은 required names를 code CIDs에 연결합니다.",
+          "Manifest version 1과 root를 읽어 system·account·init 같은 required names를 code CIDs에 연결한다.",
         boundary:
-          "Built-in Wasm actor와 FEVM을 통한 custom EVM contract, 배포할 수 없는 native user-defined Wasm actor를 구분합니다.",
+          "Built-in Wasm actor와 FEVM을 통한 custom EVM contract, 배포할 수 없는 native user-defined Wasm actor를 구분한다.",
       },
       {
         id: "fvm-message-sequence-flush-boundary",
         sectionId: "machine-flush",
         intuition:
-          "각 요청은 자기 영수증을 남기고, 모든 요청을 끝낸 뒤에야 장부의 최종 표지를 한 번 계산합니다.",
+          "각 요청은 자기 영수증을 남기고, 모든 요청을 끝낸 뒤에야 장부의 최종 표지를 한 번 계산한다.",
         workedExample:
-          "m₁에서 R₁, m₂에서 R₂를 얻고 working state Σ₂를 flush해 Sfinal을 얻습니다.",
+          "m₁에서 R₁, m₂에서 R₂를 얻고 working state Σ₂를 flush해 Sfinal을 얻는다.",
         boundary:
-          "Flush가 만든 state root를 chain finality나 fork choice 결과로 확대하지 않습니다.",
+          "Flush가 만든 state root를 chain finality나 fork choice 결과로 확대하지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "00 Machine",
-        relation: "초기 state와 chain·program context를 고정합니다.",
+        relation: "초기 state와 chain·program context를 고정한다.",
         concepts: ["fvm-machine-execution-context"],
       },
       {
         label: "01 Message",
-        relation: "Preflight·actor transaction·gas 정산 뒤 receipt를 만듭니다.",
+        relation: "Preflight·actor transaction·gas 정산 뒤 receipt를 만든다.",
         concepts: ["fvm-actor-call-transaction-receipt"],
       },
       {
         label: "02 Program",
-        relation: "Network rules와 actor manifest가 실행할 code를 정합니다.",
+        relation: "Network rules와 actor manifest가 실행할 code를 정한다.",
         concepts: ["fvm-network-version-actor-manifest-binding"],
       },
       {
         label: "03 Final root",
-        relation: "Message별 receipts와 마지막 flush의 root를 분리합니다.",
+        relation: "Message별 receipts와 마지막 flush의 root를 분리한다.",
         concepts: ["fvm-message-sequence-flush-boundary"],
       },
     ],
@@ -167545,7 +167545,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "FVM Machine을 재현할 때 message 외에 고정할 context를 설명하세요.",
+          "FVM Machine을 재현할 때 message 외에 고정할 context를 설명해 보자.",
         answerChecklist: [
           "initial state root",
           "epoch/base fee/supply",
@@ -167559,7 +167559,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Explicit message와 implicit message가 sender·sequence·gas에서 어떻게 다른지 설명하세요.",
+          "Explicit message와 implicit message가 sender·sequence·gas에서 어떻게 다른지 설명해 보자.",
         answerChecklist: [
           "explicit sender",
           "signature/on-chain",
@@ -167573,7 +167573,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Preflight가 actor 호출보다 먼저 sender state에 반영하는 두 가지를 설명하세요.",
+          "Preflight가 actor 호출보다 먼저 sender state에 반영하는 두 가지를 설명해 보자.",
         answerChecklist: [
           "sender validation",
           "sequence increment",
@@ -167586,7 +167586,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Actor A가 B를 부른 뒤 non-success exit code를 반환할 때 무엇이 revert되고 무엇이 남을 수 있는지 설명하세요.",
+          "Actor A가 B를 부른 뒤 non-success exit code를 반환할 때 무엇이 revert되고 무엇이 남을 수 있는지 설명해 보자.",
         answerChecklist: [
           "actor state",
           "events/access records",
@@ -167599,7 +167599,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Message receipt의 네 필드와 포함되지 않는 final state root를 구분하세요.",
+          "Message receipt의 네 필드와 포함되지 않는 final state root를 구분해 보자.",
         answerChecklist: [
           "exit code",
           "return data",
@@ -167613,7 +167613,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Network version과 actor manifest가 실제 code CID 선택을 어떻게 제한하는지 설명하세요.",
+          "Network version과 actor manifest가 실제 code CID 선택을 어떻게 제한하는지 설명해 보자.",
         answerChecklist: [
           "manifest version",
           "manifest root",
@@ -167626,7 +167626,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Built-in Wasm actor, native user-defined Wasm actor와 FEVM contract의 현재 경계를 설명하세요.",
+          "Built-in Wasm actor, native user-defined Wasm actor와 FEVM contract의 현재 경계를 설명해 보자.",
         answerChecklist: [
           "built-in bundle",
           "native deployment unavailable",
@@ -167639,7 +167639,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "m₁과 m₂를 적용할 때 R₁·R₂와 Sfinal이 각각 언제 생기는지 순서대로 설명하세요.",
+          "m₁과 m₂를 적용할 때 R₁·R₂와 Sfinal이 각각 언제 생기는지 순서대로 설명해 보자.",
         answerChecklist: [
           "Apply m1",
           "R1 and Σ1",
@@ -167653,7 +167653,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Prevalidation failure, actor non-success와 flush failure의 산출물이 어떻게 다른지 구분하세요.",
+          "Prevalidation failure, actor non-success와 flush failure의 산출물이 어떻게 다른지 구분해 보자.",
         answerChecklist: [
           "early ApplyRet",
           "no actor call",
@@ -167670,7 +167670,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "독립 FVM 실행 두 개가 같은 결과인지 확인할 때 비교할 입력과 출력을 설명하세요.",
+          "독립 FVM 실행 두 개가 같은 결과인지 확인할 때 비교할 입력과 출력을 설명해 보자.",
         answerChecklist: [
           "same Machine context",
           "same ordered messages",
@@ -167690,71 +167690,71 @@ export const ARTICLE_LEARNING: Readonly<
         title: "FIP-0030 · Final revision 56863b1",
         href: "https://github.com/filecoin-project/FIPs/blob/56863b13e62685f8e8e6b2b2f5048ba142263031/FIPS/fip-0030.md",
         problem:
-          "Filecoin state tree에 message를 적용할 결정론적 Wasm 실행 계층이 필요합니다.",
+          "Filecoin state tree에 message를 적용할 결정론적 Wasm 실행 계층이 필요하다.",
         contribution:
-          "Machine·Call Manager·syscall·actor 책임과 per-message apply·final flush 경계를 정의합니다.",
+          "Machine·Call Manager·syscall·actor 책임과 per-message apply·final flush 경계를 정의한다.",
         assumptions:
-          "2024-09-18 Final revision과 실제 활성 network version을 함께 확인합니다.",
-        evidenceScope: "FVM protocol 설계와 책임 경계에 한정합니다.",
+          "2024-09-18 Final revision과 실제 활성 network version을 함께 확인한다.",
+        evidenceScope: "FVM protocol 설계와 책임 경계에 한정한다.",
         notClaim:
-          "Native user-defined Wasm actor의 mainnet 배포나 current gas schedule·application security를 보장하지 않습니다.",
+          "Native user-defined Wasm actor의 mainnet 배포나 current gas schedule·application security를 보장하지 않는다.",
         sectionId: "paper-fvm-fip30",
       },
       {
         title: "ref-fvm default executor · fvm@v4.8.4 · 8fbafbf",
         href: "https://github.com/filecoin-project/ref-fvm/blob/8fbafbf257333168b4782569415d1ad451c174fa/fvm/src/executor/default.rs",
         problem:
-          "Message를 사전 검사하고 actor result를 ApplyRet과 gas 정산으로 바꿔야 합니다.",
+          "Message를 사전 검사하고 actor result를 ApplyRet과 gas 정산으로 바꿔야 한다.",
         contribution:
-          "Preflight, actor-call transaction, receipt와 finish_message 흐름을 제공합니다.",
+          "Preflight, actor-call transaction, receipt와 finish_message 흐름을 제공한다.",
         assumptions:
-          "fvm@v4.8.4 tag의 Machine·types·price list와 network configuration을 사용합니다.",
+          "fvm@v4.8.4 tag의 Machine·types·price list와 network configuration을 사용한다.",
         evidenceScope:
-          "고정 reference executor의 message-level control flow에 한정합니다.",
+          "고정 reference executor의 message-level control flow에 한정한다.",
         notClaim:
-          "모든 client의 내부 구조·actor correctness·fixed performance를 뜻하지 않습니다.",
+          "모든 client의 내부 구조·actor correctness·fixed performance를 뜻하지 않는다.",
         sectionId: "paper-fvm-executor",
       },
       {
         title: "ref-fvm call manager · fvm@v4.8.4 · 8fbafbf",
         href: "https://github.com/filecoin-project/ref-fvm/blob/8fbafbf257333168b4782569415d1ad451c174fa/fvm/src/call_manager/default.rs",
         problem:
-          "Nested calls의 state·events·access를 같은 transaction scope로 처리해야 합니다.",
+          "Nested calls의 state·events·access를 같은 transaction scope로 처리해야 한다.",
         contribution:
-          "begin/end transaction과 revert behavior의 pinned implementation을 제공합니다.",
+          "begin/end transaction과 revert behavior의 pinned implementation을 제공한다.",
         assumptions:
-          "fvm@v4.8.4 call manager, gas tracker와 state tree 구현을 함께 봅니다.",
-        evidenceScope: "Actor-call transaction scope에 한정합니다.",
+          "fvm@v4.8.4 call manager, gas tracker와 state tree 구현을 함께 본다.",
+        evidenceScope: "Actor-call transaction scope에 한정한다.",
         notClaim:
-          "Sender sequence·fee·block inclusion까지 모두 revert된다는 뜻은 아닙니다.",
+          "Sender sequence·fee·block inclusion까지 모두 revert된다는 뜻은 아니다.",
         sectionId: "paper-fvm-transaction",
       },
       {
         title: "ref-fvm actor manifest · fvm@v4.8.4 · 8fbafbf",
         href: "https://github.com/filecoin-project/ref-fvm/blob/8fbafbf257333168b4782569415d1ad451c174fa/fvm/src/machine/manifest.rs",
         problem:
-          "Manifest version과 required actor names를 exact code CIDs에 연결해야 합니다.",
+          "Manifest version과 required actor names를 exact code CIDs에 연결해야 한다.",
         contribution:
-          "Manifest root loading, version check와 required actor lookup을 구현합니다.",
+          "Manifest root loading, version check와 required actor lookup을 구현한다.",
         assumptions:
-          "fvm@v4.8.4 manifest schema, root와 network config를 함께 사용합니다.",
-        evidenceScope: "Manifest load·lookup 구현에 한정합니다.",
+          "fvm@v4.8.4 manifest schema, root와 network config를 함께 사용한다.",
+        evidenceScope: "Manifest load·lookup 구현에 한정한다.",
         notClaim:
-          "Actor audit·upgrade safety 또는 arbitrary user code 보안을 자동 증명하지 않습니다.",
+          "Actor audit·upgrade safety 또는 arbitrary user code 보안을 자동 증명하지 않는다.",
         sectionId: "paper-fvm-manifest",
       },
       {
         title: "ref-fvm Executor trait · fvm@v4.8.4 · 8fbafbf",
         href: "https://github.com/filecoin-project/ref-fvm/blob/8fbafbf257333168b4782569415d1ad451c174fa/fvm/src/executor/mod.rs",
         problem:
-          "Message별 ApplyRet과 전체 state-tree flush의 API 경계를 분리해야 합니다.",
+          "Message별 ApplyRet과 전체 state-tree flush의 API 경계를 분리해야 한다.",
         contribution:
-          "execute_message와 flush를 별도 methods로 정의하고 flush가 새 root CID를 반환합니다.",
+          "execute_message와 flush를 별도 methods로 정의하고 flush가 새 root CID를 반환한다.",
         assumptions:
-          "fvm@v4.8.4 Executor interface와 caller가 정한 message 순서를 함께 봅니다.",
-        evidenceScope: "Reference FVM의 message/flush API 경계에 한정합니다.",
+          "fvm@v4.8.4 Executor interface와 caller가 정한 message 순서를 함께 본다.",
+        evidenceScope: "Reference FVM의 message/flush API 경계에 한정한다.",
         notClaim:
-          "Flush 성공이 chain finality·fork choice·block inclusion을 보장하지 않습니다.",
+          "Flush 성공이 chain finality·fork choice·block inclusion을 보장하지 않는다.",
         sectionId: "paper-fvm-flush",
       },
     ],
@@ -167762,26 +167762,26 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/filecoin-ipc": {
     entryLevel: true,
     entryNote:
-      "Subnet·quorum·finality를 안다고 가정하지 않고 parent와 child 사이 한 message의 두 방향 경로부터 시작합니다.",
+      "서브넷, 정족수(quorum), 최종성(finality)을 몰라도 읽을 수 있게, 부모 체인과 자식 체인 사이에서 메시지 하나가 두 방향으로 가는 길부터 시작한다.",
     coreIdea:
-      "IPC는 subnet boot identity와 validator power를 고정하고 top-down parent finality와 bottom-up checkpoint quorum을 서로 다른 receipts로 운반해 destination effect까지 검증합니다.",
+      "IPC는 서브넷을 띄울 때의 식별 정보와 검증자 투표력을 고정한다. 그리고 위에서 내려오는 부모 최종성과 아래에서 올라가는 체크포인트 정족수를 서로 다른 영수증으로 전달해 목적지에 효과가 생겼는지까지 검증한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "ipc-subnet-genesis-power-artifact",
-        role: "Subnet route·genesis·validator membership을 동일 generation으로 묶습니다.",
+        role: "서브넷의 경로, genesis, 검증자 구성을 같은 세대(generation)로 묶는다.",
       },
       {
         id: "ipc-parent-finality-topdown-receipt",
-        role: "Parent proposal의 height·cache hash 검사와 child top-down application을 연결합니다.",
+        role: "부모 제안의 높이와 cache 해시를 검사한 일을 자식 체인의 top-down 적용으로 잇는다.",
       },
       {
         id: "ipc-bottomup-checkpoint-quorum-receipt",
-        role: "Child commitment·power quorum·parent inclusion을 분리합니다.",
+        role: "자식 체인의 상태 약속, 투표력 정족수, 부모 체인 포함을 따로 구분한다.",
       },
       {
         id: "ipc-crossnet-completion-boundary",
-        role: "Local·quorum·relay·parent·destination 완료 상태를 구분합니다.",
+        role: "자식 실행, 정족수, 릴레이, 부모 체인, 목적지의 완료 상태를 구분한다.",
       },
     ],
     conceptExplanations: [
@@ -167789,62 +167789,62 @@ export const ARTICLE_LEARNING: Readonly<
         id: "ipc-subnet-genesis-power-artifact",
         sectionId: "subnet-artifact",
         intuition:
-          "어느 parent 아래 누가 얼마의 표로 합의하는 chain인지 적힌 출생증명서입니다.",
+          "어느 부모 아래에서 누가 몇 표로 합의하는 체인인지 적어 둔 출생증명서인 셈이다.",
         workedExample:
-          "Parent route, chain ID, genesis root, validator 80·10·10 power와 gateway commit을 묶습니다.",
+          "부모 경로, chain ID, genesis root, 검증자 투표력 80·10·10, gateway commit을 한데 묶는다.",
         boundary:
-          "RPC endpoint만 같거나 validator 수가 같다고 같은 subnet generation은 아닙니다.",
+          "RPC 주소만 같거나 검증자 수가 같다고 해서 같은 서브넷 세대는 아니다.",
       },
       {
         id: "ipc-parent-finality-topdown-receipt",
         sectionId: "topdown",
         intuition:
-          "Parent의 새 확정 책갈피를 child consensus가 받아들여 queue를 적용한 영수증입니다.",
+          "부모에서 새로 확정한 책갈피를 자식 체인의 합의가 받아들여 대기열을 적용했다는 영수증이다.",
         workedExample:
-          "마지막 commit 120, cache 최신 125에서 제안된 121 hash를 cache의 같은-height hash와 비교합니다.",
+          "마지막 commit이 120이고 cache의 최신 높이가 125일 때, 제안된 121의 해시를 cache에 있는 같은 높이의 해시와 비교한다.",
         boundary:
-          "Facet의 height guard와 provider의 cache-hash 일치가 parent chain finality 전체를 독립적으로 증명하는 것은 아닙니다.",
+          "facet의 높이 검사와 provider의 cache 해시 일치 확인이 부모 체인의 최종성 전체를 독립적으로 증명하는 것은 아니다.",
       },
       {
         id: "ipc-bottomup-checkpoint-quorum-receipt",
         sectionId: "bottomup",
         intuition:
-          "Child 상태 묶음에 충분한 voting power가 서명하고 relayer가 parent에 배달한 영수증입니다.",
+          "자식 체인의 상태 묶음에 충분한 투표력이 서명하고 릴레이어가 부모 체인에 배달했다는 영수증이다.",
         workedExample:
-          "Checkpoint commitment·signer powers와 parent gateway transaction inclusion을 별도 fields로 기록합니다.",
+          "체크포인트의 상태 약속과 서명자 투표력, 부모 gateway 트랜잭션이 담긴 사실을 각각 다른 항목으로 기록한다.",
         boundary:
-          "Relayer 한 명의 제출이 child quorum을 만들거나 destination execution을 보장하지 않습니다.",
+          "릴레이어 한 명이 제출했다고 자식 체인의 정족수가 생기거나 목적지 실행이 보장되지는 않는다.",
       },
       {
         id: "ipc-crossnet-completion-boundary",
         sectionId: "completion-boundary",
         intuition:
-          "Source에서 끝난 일과 destination에서 끝난 일을 서로 다른 칸에 표시하는 상태표입니다.",
+          "출발지에서 끝난 일과 목적지에서 끝난 일을 서로 다른 칸에 표시하는 상태표다.",
         workedExample:
-          "Q=1·P=0인 relayer 정지와 P=1·D=0인 message 실행 실패를 나란히 비교합니다.",
+          "릴레이어가 멈춘 Q=1·P=0과 메시지 실행이 실패한 P=1·D=0을 나란히 비교한다.",
         boundary:
-          "Checkpoint event나 parent inclusion 하나만으로 destination effect를 자동 추론하지 않습니다.",
+          "체크포인트 이벤트나 부모 체인 포함 하나만 보고 목적지에 효과가 생겼다고 자동으로 추론하지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "00 · Subnet 기준",
-        relation: "Subnet identity와 voting power를 고정합니다.",
+        relation: "서브넷의 식별 정보와 투표력을 고정한다.",
         concepts: ["ipc-subnet-genesis-power-artifact"],
       },
       {
         label: "01 · Top-down",
-        relation: "Parent finality를 child state에 적용합니다.",
+        relation: "부모 최종성을 자식 체인의 상태에 적용한다.",
         concepts: ["ipc-parent-finality-topdown-receipt"],
       },
       {
         label: "02 · Bottom-up",
-        relation: "Child checkpoint를 quorum과 parent inclusion에 연결합니다.",
+        relation: "자식 체크포인트를 정족수와 부모 체인 포함으로 잇는다.",
         concepts: ["ipc-bottomup-checkpoint-quorum-receipt"],
       },
       {
         label: "03 · 완료 경계",
-        relation: "각 receipt가 어디까지 완료됐는지 구분합니다.",
+        relation: "영수증마다 어디까지 끝났는지 구분한다.",
         concepts: ["ipc-crossnet-completion-boundary"],
       },
     ],
@@ -167852,13 +167852,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "IPC subnet boot artifact에 포함할 identity와 power fields를 설명하세요.",
+          "IPC 서브넷을 띄울 때 묶어 둘 식별 정보와 투표력 항목은 무엇인가?",
         answerChecklist: [
-          "parent route",
-          "chain/genesis",
-          "permission mode",
-          "validators/power",
-          "contracts",
+          "부모 경로",
+          "chain ID와 genesis",
+          "허가 방식",
+          "검증자와 투표력",
+          "계약",
         ],
         requiredConcepts: ["ipc-subnet-genesis-power-artifact"],
         sectionId: "subnet-artifact",
@@ -167866,12 +167866,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Validator 수와 voting power quorum을 왜 구분해야 하는지 설명하세요.",
+          "검증자 수와 투표력 정족수를 왜 구분해야 할까?",
         answerChecklist: [
-          "weighted power",
-          "distinct signers",
-          "membership revision",
-          "threshold profile",
+          "투표력 가중 합",
+          "서로 다른 서명자",
+          "구성 개정 번호",
+          "기준값 설정",
         ],
         requiredConcepts: ["ipc-subnet-genesis-power-artifact"],
         sectionId: "subnet-artifact",
@@ -167879,12 +167879,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Parent finality proposal과 child top-down application receipt를 구분하세요.",
+          "부모 최종성 제안을 본 것과 자식 체인이 top-down으로 적용한 영수증은 어떻게 다를까?",
         answerChecklist: [
-          "observation",
-          "child consensus",
-          "height/cache hash",
-          "queue application",
+          "제안을 본 것",
+          "자식 체인의 합의",
+          "높이와 cache 해시",
+          "대기열 적용",
         ],
         requiredConcepts: ["ipc-parent-finality-topdown-receipt"],
         sectionId: "topdown",
@@ -167892,12 +167892,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Bottom-up checkpoint와 relayer transaction이 각각 무엇을 증명하는지 설명하세요.",
+          "bottom-up 체크포인트와 릴레이어 트랜잭션은 각각 무엇을 증명할까?",
         answerChecklist: [
-          "child commitment",
-          "quorum",
-          "transport",
-          "parent inclusion",
+          "자식 체인의 상태 약속",
+          "정족수",
+          "운반",
+          "부모 체인 포함",
         ],
         requiredConcepts: ["ipc-bottomup-checkpoint-quorum-receipt"],
         sectionId: "bottomup",
@@ -167905,20 +167905,20 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Cross-network latency를 다섯 단계로 나눠 측정하는 이유를 설명하세요.",
-        answerChecklist: ["local", "quorum", "relay", "parent", "destination"],
+          "체인 사이 지연 시간을 왜 다섯 단계로 나눠 재야 할까?",
+        answerChecklist: ["자식 체인 실행", "정족수", "릴레이", "부모 체인", "목적지"],
         requiredConcepts: ["ipc-crossnet-completion-boundary"],
         sectionId: "bottomup",
       },
       {
         level: "basic",
         question:
-          "Local finality와 destination application success를 구분해 완료 조건을 쓰세요.",
+          "자식 체인의 최종성과 목적지 애플리케이션의 성공을 구분해 완료 조건을 써 보자.",
         answerChecklist: [
-          "local receipt",
-          "checkpoint quorum",
-          "parent finality",
-          "destination receipt",
+          "자식 체인 영수증",
+          "체크포인트 정족수",
+          "부모 최종성",
+          "목적지 영수증",
         ],
         requiredConcepts: ["ipc-crossnet-completion-boundary"],
         sectionId: "completion-boundary",
@@ -167926,12 +167926,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Stale membership과 duplicate signer를 포함한 checkpoint negative test를 설계하세요.",
+          "오래된 구성원 정보와 중복 서명자가 섞인 체크포인트를 거절하는지 확인하는 시험(negative test)을 설계해 보자.",
         answerChecklist: [
-          "revision",
-          "distinct signer",
-          "power recompute",
-          "reject",
+          "개정 번호",
+          "서로 다른 서명자",
+          "투표력 다시 계산",
+          "거절",
         ],
         requiredConcepts: [
           "ipc-subnet-genesis-power-artifact",
@@ -167942,12 +167942,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "마지막 commit보다 높지만 cache가 본 hash와 다른 parent finality proposal을 처리하세요.",
+          "마지막 commit보다 높지만 cache가 본 해시와 다른 부모 최종성 제안은 어떻게 처리할까?",
         answerChecklist: [
-          "last committed height",
-          "latest cached height",
-          "same-height cached hash",
-          "reject",
+          "마지막 commit 높이",
+          "cache의 최신 높이",
+          "같은 높이의 cache 해시",
+          "거절",
         ],
         requiredConcepts: ["ipc-parent-finality-topdown-receipt"],
         sectionId: "topdown",
@@ -167955,12 +167955,12 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "두 relayer의 동일 checkpoint 중복 제출을 idempotently 처리하세요.",
+          "릴레이어 두 명이 같은 체크포인트를 중복 제출해도 결과가 한 번만 생기게(idempotent) 처리하려면 어떻게 해야 할까?",
         answerChecklist: [
-          "checkpoint identity",
-          "first inclusion",
-          "duplicate guard",
-          "no double effect",
+          "체크포인트 식별 정보",
+          "처음 담긴 것",
+          "중복 검사",
+          "효과가 두 번 생기지 않음",
         ],
         requiredConcepts: ["ipc-bottomup-checkpoint-quorum-receipt"],
         sectionId: "bottomup",
@@ -167968,13 +167968,13 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Q=1·P=0과 P=1·D=0 상태가 각각 무엇을 증명하고 무엇을 남기는지 비교하세요.",
+          "Q=1·P=0 상태와 P=1·D=0 상태는 각각 무엇을 증명하고 무엇을 남길까?",
         answerChecklist: [
-          "checkpoint quorum",
-          "relay or parent gap",
-          "parent checkpoint record",
-          "destination effect gap",
-          "no implication",
+          "체크포인트 정족수",
+          "릴레이나 부모 체인에서 빠진 것",
+          "부모 체인의 체크포인트 기록",
+          "목적지 효과가 빠진 것",
+          "뒤 단계를 증명하지 않음",
         ],
         requiredConcepts: ["ipc-crossnet-completion-boundary"],
         sectionId: "completion-boundary",
@@ -167985,90 +167985,90 @@ export const ARTICLE_LEARNING: Readonly<
         title: "IPC parent–child interactions · bcd7c0d",
         href: "https://github.com/consensus-shipyard/ipc/blob/bcd7c0d10a93a95b6d28954d482169da4b12479d/docs-gitbook/concepts/subnets/parent-child-interactions.md",
         problem:
-          "Parent와 child 사이 state checkpoints와 messages를 양방향으로 전달해야 합니다.",
+          "부모 체인과 자식 체인 사이에서 상태 체크포인트와 메시지를 양방향으로 전달해야 한다.",
         contribution:
-          "Checkpointing, parent finality와 top-down/bottom-up roles를 설명합니다.",
+          "체크포인트, 부모 최종성, top-down과 bottom-up이 맡는 역할을 설명한다.",
         assumptions:
-          "Pinned docs와 matching contracts·Fendermint deployment를 함께 고정합니다.",
+          "고정한 판본의 문서와, 그에 맞는 계약 및 Fendermint 배포를 함께 고정한다.",
         evidenceScope:
-          "해당 repository snapshot의 parent–child architecture에 한정합니다.",
+          "해당 저장소 판본의 부모·자식 구조에만 해당한다.",
         notClaim:
-          "모든 subnet safety·parent failure 내성 또는 고정 latency를 보장하지 않습니다.",
+          "모든 서브넷의 안전성, 부모 장애를 견디는 능력, 고정된 지연 시간을 보장하지는 않는다.",
         sectionId: "paper-ipc-parent-child",
       },
       {
         title: "IPC validator membership · bcd7c0d",
         href: "https://github.com/consensus-shipyard/ipc/blob/bcd7c0d10a93a95b6d28954d482169da4b12479d/specs/subnet-validator-membership.md",
         problem:
-          "Parent-origin power changes를 child validator quorum이 확인해야 합니다.",
+          "부모에서 시작한 투표력 변경을 자식 체인의 검증자 정족수가 확인해야 한다.",
         contribution:
-          "Staged genesis와 top-down/bottom-up membership round trip을 설명합니다.",
+          "단계별 genesis 구성과 top-down·bottom-up 구성원 변경의 왕복 과정을 설명한다.",
         assumptions:
-          "Exact permission mode, active set와 deployed actor revision을 사용합니다.",
+          "허가 방식, 활성 집합, 배포한 actor 판본을 정확히 그대로 쓴다.",
         evidenceScope:
-          "Pinned validator membership design snapshot에 한정합니다.",
+          "고정한 검증자 구성 설계 판본에만 해당한다.",
         notClaim:
-          "Permissionless security·liveness 또는 고정 validator count를 보장하지 않습니다.",
+          "누구나 참여할 때의 안전성, 진행 보장(liveness), 고정된 검증자 수를 보장하지는 않는다.",
         sectionId: "paper-ipc-membership",
       },
       {
         title: "Fendermint FinalityWithNull · bcd7c0d",
         href: "https://github.com/consensus-shipyard/ipc/blob/bcd7c0d10a93a95b6d28954d482169da4b12479d/fendermint/vm/topdown/src/finality/null.rs",
         problem:
-          "Child validator가 제안받은 parent height·hash를 자신의 관찰 범위와 비교해야 합니다.",
+          "자식 체인의 검증자는 제안받은 부모 높이와 해시를 자기가 관찰한 범위와 비교해야 한다.",
         contribution:
-          "Last committed height, latest cached height와 같은-height block hash를 검사합니다.",
+          "마지막 commit 높이, cache의 최신 높이, 같은 높이의 블록 해시를 검사한다.",
         assumptions:
-          "Configured parent query source, cache와 proposal-delay 조건을 함께 사용합니다.",
+          "설정한 부모 조회처, cache, 제안 지연 조건을 함께 사용한다.",
         evidenceScope:
-          "Pinned Fendermint proposal-check implementation에 한정합니다.",
+          "고정한 Fendermint 제안 검사 구현에만 해당한다.",
         notClaim:
-          "Cache 일치가 parent chain 전체의 경제적 finality를 독립적으로 증명하지 않습니다.",
+          "cache와 일치한다고 해서 부모 체인 전체의 경제적 최종성이 독립적으로 증명되지는 않는다.",
         sectionId: "paper-ipc-finality-provider",
       },
       {
         title: "IPC TopDownFinalityFacet · bcd7c0d",
         href: "https://github.com/consensus-shipyard/ipc/blob/bcd7c0d10a93a95b6d28954d482169da4b12479d/contracts/contracts/gateway/router/TopDownFinalityFacet.sol",
         problem:
-          "Parent finality와 validator changes를 gateway state에 적용해야 합니다.",
+          "부모 최종성과 검증자 변경을 gateway 상태에 적용해야 한다.",
         contribution:
-          "Finality commit과 queued power-change application boundary를 구현합니다.",
+          "최종성 commit과 대기 중인 투표력 변경을 적용하는 경계를 구현한다.",
         assumptions:
-          "Matching facets, storage layout와 authorized system actor를 사용합니다.",
+          "서로 맞는 facet, 저장 배치, 권한을 가진 system actor를 사용한다.",
         evidenceScope:
-          "Pinned Solidity gateway transition snapshot에 한정합니다.",
+          "고정한 Solidity gateway 상태 변경 판본에만 해당한다.",
         notClaim:
-          "Parent truth·child consensus·destination effect를 혼자 증명하지 않습니다.",
+          "부모 체인의 사실 여부, 자식 체인의 합의, 목적지의 효과를 혼자 증명하지는 않는다.",
         sectionId: "paper-ipc-topdown",
       },
       {
         title: "IPC CheckpointingFacet · bcd7c0d",
         href: "https://github.com/consensus-shipyard/ipc/blob/bcd7c0d10a93a95b6d28954d482169da4b12479d/contracts/contracts/gateway/router/CheckpointingFacet.sol",
         problem:
-          "Verified child checkpoint를 parent state와 batches에 반영해야 합니다.",
+          "검증한 자식 체크포인트를 부모의 상태와 묶음에 반영해야 한다.",
         contribution:
-          "Checkpoint commit guards와 state/message/activity events를 구현합니다.",
+          "체크포인트 commit을 막아 주는 검사와 상태·메시지·활동 이벤트를 구현한다.",
         assumptions:
-          "Quorum validation caller path와 matching gateway storage layout을 사용합니다.",
+          "정족수를 검증하는 호출 경로와, 그에 맞는 gateway 저장 배치를 사용한다.",
         evidenceScope:
-          "Pinned parent gateway checkpoint commit snapshot에 한정합니다.",
+          "고정한 부모 gateway 체크포인트 commit 판본에만 해당한다.",
         notClaim:
-          "Child quorum correctness·relayer liveness·destination execution을 모두 보장하지 않습니다.",
+          "자식 체인 정족수의 정확성, 릴레이어 동작, 목적지 실행을 모두 보장하지는 않는다.",
         sectionId: "paper-ipc-checkpoint",
       },
       {
         title: "IPC parent finality stuck 진단 · bcd7c0d",
         href: "https://github.com/consensus-shipyard/ipc/blob/bcd7c0d10a93a95b6d28954d482169da4b12479d/scripts/fix-parent-finality-stuck.md",
         problem:
-          "Child가 parent RPC의 조회 가능 범위보다 오래 뒤처지면 finality sync가 전진하지 못할 수 있습니다.",
+          "자식 체인이 부모 RPC가 조회할 수 있는 범위보다 오래 뒤처지면 최종성 동기화가 앞으로 나아가지 못할 수 있다.",
         contribution:
-          "RPC lookback 한계가 parent finality와 cross-network flow를 멈추는 구체적인 failure mode를 기록합니다.",
+          "RPC가 거슬러 조회할 수 있는 한계 때문에 부모 최종성과 체인 사이 흐름이 멈추는 구체적인 실패 유형을 기록한다.",
         assumptions:
-          "Pinned script의 Calibration RPC 사례와 해당 subnet 상태에 한정해 읽습니다.",
+          "고정한 스크립트의 Calibration RPC 사례와 해당 서브넷 상태에만 맞춰 읽는다.",
         evidenceScope:
-          "Repository에 포함된 운영 진단 문서의 한 실패 사례에 한정합니다.",
+          "저장소에 든 운영 진단 문서의 실패 사례 하나에만 해당한다.",
         notClaim:
-          "모든 provider·subnet의 장애 원인이나 안전한 공통 복구 절차를 뜻하지 않습니다.",
+          "모든 provider와 서브넷의 장애 원인이나 안전한 공통 복구 절차를 뜻하지는 않는다.",
         sectionId: "paper-ipc-parent-finality-stuck",
       },
     ],
