@@ -1,9 +1,9 @@
 import SceneShell from "./SceneShell";
 
 /**
- * 본문 대응: #tv-partition — 128×32 halves A tile 을 value (1,8)·thread (32,4) 로 옮기는 자리.
+ * 본문 대응: #tv-partition — 128×32개 A tile 을 value (1,8)·thread (32,4) 로 옮기는 자리.
  * 한 번의 copy = 32 thread × 4 thread × 8 halves = 32×32. M 128 ÷ 32 = 4번.
- * partition_S 결과 (value 8, M 4, K 1) = 32 halves = 16B copy 4번.
+ * partition_S 결과 (value 8, M 4, K 1) = 32개 = 16B copy 4번.
  * 그림 속 thread 하나의 위치(행 0·첫 16B 칸)는 설명용 가정이다. 본문은 thread layout 의 stride 를 적지 않는다.
  */
 const ROWS = 128;
@@ -15,24 +15,24 @@ const Y0 = 24;
 const ROUND_COLORS = ["#2563eb", "#0f766e", "#7c3aed", "#d97706"] as const;
 
 const SCENES = [
-  { label: "Value layout (1,8)", summary: "8 halves = 16B", stage: 0, note: "K 방향으로 연속한 8 halves가 16B vector copy 한 번입니다. 가로 한 칸이 이 16B이고, K 32는 이런 칸 4개입니다." },
-  { label: "Thread layout (32,4)", summary: "32×32 = 1,024 halves", stage: 1, note: "128 thread를 M 방향 32, K 방향 4로 놓으면 한 번의 copy가 행 0–31의 네 칸 전부, 곧 32×32를 덮습니다." },
-  { label: "M 방향 4번", summary: "128 ÷ 32 = 4", stage: 2, note: "같은 배치를 M 방향으로 32행씩 내려가며 4번 쓰면 128×32 tile이 끝납니다." },
-  { label: "partition_S: thread 하나", summary: "(8, 4, 1) = 32 halves", stage: 3, note: "Thread 하나의 몫은 네 번의 copy에서 같은 자리에 있는 16B 칸 4개입니다. 모양은 (value 8, M 방향 4, K 방향 1)이고 32 halves = 64B, 16B copy 4번입니다. 그림의 위치(행 0·첫 칸)는 가정입니다." },
+  { label: "값 배치 (1,8)", summary: "FP16 값 8개 = 16B", stage: 0, note: "K 방향으로 이어진 FP16 값 8개를 한 번에 복사하면 16바이트다. 가로 한 칸에 이 여덟 개가 들어간다. K 방향의 32개는 네 칸이다." },
+  { label: "스레드 배치 (32,4)", summary: "32×32 = 1,024개", stage: 1, note: "스레드 128개를 M 방향 32개와 K 방향 4개로 놓으면 한 차례에 0~31번 행에서 네 칸씩 옮긴다. 모두 32×32개다." },
+  { label: "M 방향 4번", summary: "128 ÷ 32 = 4", stage: 2, note: "같은 배치를 M 방향으로 32행씩 내려가며 네 번 쓰면 128×32 타일을 다 옮긴다." },
+  { label: "한 스레드의 몫", summary: "(8, 4, 1) = 32개", stage: 3, note: "한 스레드는 네 차례에 걸쳐 16바이트씩 네 칸을 옮긴다. 한 번에 여덟 값, M 방향 네 번, K 방향 한 번으로 FP16 값 32개, 곧 64바이트다. 여기서는 첫 칸을 골라 표시했다." },
 ] as const;
 
 export default function ThreadShareViz() {
   return (
     <SceneShell
-      eyebrow="TV partition"
-      title="Thread 하나가 128×32 tile에서 맡는 네 칸"
-      description="세로는 A tile의 M 128행, 가로는 K 32 halves를 16B씩 나눈 네 칸입니다. Global에서 shared memory로 옮기는 copy를 봅니다."
-      ariaLabel="128 by 32 A tile에서 thread 128개가 네 번의 copy로 덮고 thread 하나가 네 칸을 맡는 과정"
+      eyebrow="스레드별 분할"
+      title="128×32 타일에서 한 스레드가 맡는 네 칸"
+      description="세로는 A의 128행이다. 가로는 K 방향의 FP16 값 32개를 16바이트씩 나눈 네 칸이다. 전역 메모리에서 공유 메모리로 옮기는 과정을 나타냈다."
+      ariaLabel="스레드 128개가 네 차례에 걸쳐 128×32 타일을 옮길 때 한 스레드가 네 칸을 맡는 과정"
       scenes={SCENES}
       render={(active) => {
         const stage = SCENES[active].stage;
         return (
-          <svg viewBox={`0 0 340 ${Y0 + ROWS * RH + 30}`} className="mx-auto block w-full max-w-[26rem]" role="img" aria-label="A tile thread 분배">
+          <svg viewBox={`0 0 340 ${Y0 + ROWS * RH + 30}`} className="mx-auto block w-full max-w-[26rem]" role="img" aria-label="A를 옮기는 스레드">
             {Array.from({ length: CHUNKS }, (_, c) => (
               <text key={`k${c}`} x={X0 + c * CW + CW / 2} y={Y0 - 8} textAnchor="middle" fontSize={9} className="fill-muted-foreground">
                 K {c * 8}–{c * 8 + 7}
@@ -74,15 +74,15 @@ export default function ThreadShareViz() {
               const text =
                 stage === 0
                   ? round === 0
-                    ? "← 빨간 띠 = 16B 한 번"
+                    ? "← 빨간 띠는 16바이트"
                     : ""
                   : stage === 1
                     ? round === 0
-                      ? "copy 1: 행 0–31"
+                      ? "첫 복사 0~31행"
                       : ""
                     : stage === 2
-                      ? `copy ${round + 1}: 행 ${round * 32}–${round * 32 + 31}`
-                      : `16B #${round + 1} (행 ${round * 32})`;
+                      ? `${round + 1}회차 ${round * 32}~${round * 32 + 31}행`
+                      : `${round + 1}회 16B (${round * 32}행)`;
               return (
                 <text key={`l${round}`} x={X0 + CHUNKS * CW + 10} y={y} fontSize={10} className="fill-foreground">
                   {text}
@@ -91,7 +91,7 @@ export default function ThreadShareViz() {
             })}
             <rect x={X0} y={Y0} width={CHUNKS * CW} height={ROWS * RH} fill="none" stroke="#64748b" strokeWidth={1} />
             <text x={X0} y={Y0 + ROWS * RH + 20} fontSize={9} className="fill-muted-foreground">
-              tile 128×32 halves = 8KiB
+              tile 128×32개 = 8KiB
             </text>
           </svg>
         );

@@ -1,3 +1,5 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { CHOICE } from "./viz/sectionHeads.shorts";
 import ContentBoundary from "@/components/articles/content-boundary";
 import TermBreakdown from "@/components/articles/term-breakdown";
 import { CitationBlock } from "@/components/ui/citation-block";
@@ -13,9 +15,9 @@ import GraphVsFusionViz from "./viz/GraphVsFusionViz";
 import LiveRangeViz from "./viz/LiveRangeViz";
 
 const PRACTICES =
-  "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html";
+  "https://docs.nvidia.com/cuda/archive/13.4.2/cuda-c-best-practices-guide/index.html";
 const FLASH_ATTENTION = "https://arxiv.org/abs/2205.14135";
-const CUTLASS = "https://docs.nvidia.com/cutlass/latest/overview.html";
+const CUTLASS = "https://docs.nvidia.com/cutlass/4.8.1/overview.html";
 const TRITON =
   "https://triton-lang.org/main/programming-guide/chapter-1/introduction.html";
 
@@ -25,56 +27,52 @@ export default function ModernCudaKernelFusionArticle() {
       <section id="overview" className="space-y-6">
         <header className="space-y-3">
           <p className="text-sm font-semibold text-primary">
-            Fusion boundary first
+            중간 배열 두 개
           </p>
           <h2 className="break-keep text-3xl font-bold tracking-tight [text-wrap:balance]">
-            Kernel fusion은 중간값을 HBM에 내리지 않고 다음 계산에 바로 넘기는 일이다
+            커널 세 개를 하나로 합치면 중간값은 어디에 남을까
           </h2>
+          <FusionTrafficViz />
         </header>
         <p data-teach-level="S" className="text-lg leading-8 text-foreground/90">
-          한 문장으로 말하면, kernel fusion은 여러 계산을 무조건 크게 합치는 기술이 아니라
-          <strong> 중간 배열의 GPU 메모리(HBM) 왕복을 없애도 새 자원 비용보다 이익이 큰 가장 작은 경계</strong>를 찾는 기술입니다.
+          크기가 <span className="whitespace-nowrap">32MiB인 FP16</span> 배열에 차례로 세 가지 계산을 한다. 각 값의 크기를 조정하고(scale), GELU를 적용한 뒤 정해진 범위로 제한한다(clamp). 셋을 따로 실행하면 계산이 끝날 때마다 GPU의 고대역폭 메모리(HBM)에 결과를 쓰고 다음 계산이 다시 읽는다.
         </p>
         <p data-teach-level="B">
-          32 MiB FP16 배열에 <span className="whitespace-nowrap">scale → GELU → clamp</span>를 차례로 적용한다고 해보겠습니다.
-          세 kernel을 따로 실행하면 각 단계가 32 MiB를 읽고 32 MiB를 써 요청량은 192 MiB입니다.
-          한 kernel에서 같은 thread가 중간값을 register로 넘기면 첫 입력과 마지막 출력만 남아 64 MiB가 됩니다.
+          커널 하나가 32MiB를 읽고 같은 양을 쓴다. 세 번이면 요청한 양은 <strong>3 × (32 + 32) = 192MiB</strong>다. 세 계산을 한 커널에 넣고 같은 스레드가 중간값을 레지스터로 넘기면 처음 읽는 32MiB와 마지막에 쓰는 32MiB만 남는다. 이렇게 연산을 묶는 방법이 <strong>커널 융합</strong>이다.
         </p>
         <p data-teach-level="0">
-          그러면 128 MiB를 줄였으니 항상 빨라질까요? 그렇지 않습니다. 합친 kernel이 더 많은 register와 shared memory를 붙잡으면
-          동시에 머무는 block이 줄고, spill이나 긴 dependency가 생길 수 있습니다. 이 꼬리 질문이 fusion 경계를 정하는 출발점입니다.
+          요청량은 64MiB로 줄었다. 그렇다면 128MiB를 아낀 만큼 빨라질까? 한꺼번에 더 많은 값을 들고 있으면 레지스터와 공유 메모리가 더 필요하다. 함께 실행할 수 있는 블록이 줄거나 레지스터 밖으로 값이 밀려날 수도 있다. 중간값을 넘겨서 얻는 이득이 추가 비용보다 큰 가장 작은 범위를 찾는다.
         </p>
-        <FusionTrafficViz />
         <TermBreakdown
-          title="먼저 세 가지 범위를 구분합니다"
-          description="이름이 비슷해도 줄이는 비용과 새로 소유하는 계약이 다릅니다."
+          title="계산을 어디까지 묶고 얼마나 오래 실행할까"
+          description="연산 몇 개를 연결할 때와 여러 단계를 통째로 묶을 때, 한 번 띄운 커널에 일을 계속 줄 때의 차이를 살핀다."
           items={[
             {
-              term: "Small kernel fusion",
+              term: "작은 커널 융합",
               description:
-                "Data shape·thread mapping이 비슷한 인접 연산 몇 개를 한 kernel로 연결합니다.",
+                "입력 모양과 스레드 배치가 비슷한 이웃 연산을 한 커널에 넣는다.",
               example:
-                "Bias → GELU → multiply의 중간 HBM write/read와 launch를 줄입니다.",
+                "편향을 더하고 GELU를 적용해 다른 값과 곱하면 중간 결과를 쓰고 읽는 양과 커널 호출 횟수를 줄일 수 있다.",
               boundary:
-                "Numerical parity, registers, actual traffic와 end-to-end를 다시 측정합니다.",
+                "기준값과의 차이, 레지스터 수, 실제 전송량과 전체 실행 시간을 다시 잰다.",
             },
             {
-              term: "Megakernel",
+              term: "메가커널",
               description:
-                "서로 다른 compute·control stages를 하나의 큰 scheduling envelope가 소유합니다.",
+                "성격이 다른 계산과 제어 단계의 실행 순서를 한 커널 안에서 정한다.",
               example:
-                "GEMM·softmax·Top-K·sampling을 같은 persistent schedule 안에서 이어 처리하는 후보입니다.",
+                "행렬곱과 소프트맥스, 상위 K개 선택과 표본 추출을 한 커널에서 이어서 처리하는 구성을 생각할 수 있다.",
               boundary:
-                "Source code가 길다는 뜻이 아니라 stage별 lifetime·resource·launch 선택권을 한 kernel이 소유하는 경계입니다.",
+                "코드 길이만으로 구분할 수 없다. 각 단계에 필요한 값의 수명과 자원, 실행 구성을 한 커널 안에서 관리한다.",
             },
             {
-              term: "Persistent kernel",
+              term: "지속 실행 커널",
               description:
-                "Kernel을 오래 살려 두고 내부 worker가 queue에서 다음 task를 소비하는 수명 모델입니다.",
+                "커널을 오래 실행하면서 내부 작업자가 대기열에서 다음 일을 꺼낸다.",
               example:
-                "수백 개의 작은 host launches를 resident workers의 dequeue·execute 반복으로 바꿉니다.",
+                "호스트가 작은 커널을 수백 번 띄우던 일을 GPU에 남아 있는 작업자들이 차례로 꺼내 실행한다.",
               boundary:
-                "Megakernel과 함께 쓸 수 있지만 동의어가 아니며 queue·termination 계약은 별도 수업입니다.",
+                "메가커널에도 이 방식을 쓸 수 있다. 대기열에서 일을 꺼내는 규칙과 종료 조건은 별도로 정한다.",
             },
           ]}
         />
@@ -82,256 +80,229 @@ export default function ModernCudaKernelFusionArticle() {
       </section>
 
       <section id="small-fusion" data-teach-level="1" className="space-y-6">
-        <header>
           <p className="text-sm font-semibold text-primary">
-            01 · Small fusion
+            01 · 작은 융합
           </p>
           <h2 className="mt-2 break-keep text-2xl font-bold [text-wrap:balance]">
-            같은 element를 짧게 변환하는 경계부터 시작한다
+            같은 원소를 이어서 계산할 때 무엇을 아낄까
           </h2>
-        </header>
+          <FusionShapeViz />
         <p>
-          Bias, activation, residual multiply처럼 같은 element를 읽고 짧게 변환하는 연산은 block mapping과 data layout이 비슷합니다.
-          Separate kernels라면 각 단계가 output tensor를 HBM에 쓰고 다음 단계가 다시 읽지만 fused epilogue는 중간값을 register에 둔 채 이어
-          계산할 수 있습니다.
+          편향을 더하고 활성화 함수를 적용한 뒤 잔차와 곱하는 계산은 같은 원소를 다룬다. 블록마다 맡을 범위와 데이터 배치도 비슷하다. 커널을 나누면 단계마다 출력 텐서를 썼다가 다시 읽지만 마무리 단계인 에필로그에 묶으면 중간값을 레지스터에 둔 채 계산을 이어 갈 수 있다.
         </p>
         <p>
-          이 이점은 “launch가 하나 줄었다”만으로 증명되지 않습니다. Compiler가 만든 register count와 spill, actual DRAM traffic,
-          numerical rounding order와 최종 elapsed를 확인합니다. 100 ms inference에서 5 μs를 줄인다면 0.005%이므로 유지보수·debug 비용을
-          정당화하지 못하기도 합니다.
+          호출 횟수가 줄면 컴파일된 코드의 레지스터 수와 스필, 실제 DRAM 전송량을 확인한다. 스필은 레지스터에 다 담지 못한 값을 다른 메모리에 내보내는 일이다. 반올림 순서가 달라져도 정답이 허용 오차 안에 드는지 살핀다.
+          </p><p>전체 추론이 100ms 걸릴 때 5µs를 아끼면 줄어든 비율은 0.005%다. 이 정도 차이라면 코드를 고치고 오류를 찾는 비용이 더 클 수도 있다.
         </p>
         <ExplainedFormula
-          question="작은 fusion이 전체 workload에서 차지하는 개선 비율은 어떻게 읽을까요?"
+          question="전체 실행 시간은 몇 퍼센트 줄었을까?"
           idea={
             <>
-              줄인 시간을 같은 end-to-end baseline으로 나눈 뒤 100을 곱합니다.
-              단위 변환을 먼저 맞춰야 μs 절감을 ms 전체 시간과 비교할 수
-              있습니다.
+              줄인 시간과 원래 걸리던 시간을 같은 단위로 맞춘다. 두 값을 나눠 100을 곱하면 전체에서 줄어든 비율이 나온다.
             </>
           }
+          mobileFormula={String.raw`G_{e2e}=100\frac{\Delta t}{T_{base}}`}
           formula={String.raw`G_{e2e}=100\,\Delta t/T_{base}`}
-          annotatedFormula={String.raw`G_{e2e}=\underbrace{100}_{\text{percent 변환}}\times\frac{\underbrace{\Delta t}_{\text{줄인 시간}}}{\underbrace{T_{base}}_{\text{전체 baseline}}}`}
+          annotatedFormula={String.raw`G_{e2e}=\underbrace{100}_{\text{백분율 변환}}\times\frac{\underbrace{\Delta t}_{\text{줄인 시간}}}{\underbrace{T_{base}}_{\text{기준 시간}}}`}
           operations={[
             {
               expression: String.raw`\Delta t/T_{base}`,
-              annotation: ["절감 시간을", "같은 단위의 전체 시간으로 정규화"],
+              annotation: ["절약한 시간을", "원래 걸리던 전체 시간으로 나눈다."],
             },
             {
               expression: String.raw`100(\Delta t/T_{base})`,
-              annotation: ["정규화된 비율을", "percent로 바꿉니다"],
+              annotation: ["두 시간의 비율에", "100을 곱해 백분율로 바꾼다."],
             },
           ]}
           terms={[
             {
               symbol: String.raw`\Delta t`,
-              name: "Saved elapsed time",
-              description: "Fusion candidate가 줄인 end-to-end 시간입니다.",
+              name: "절약한 시간",
+              description: "커널을 합친 뒤 전체 실행 시간에서 줄어든 양이다.",
             },
             {
               symbol: "T_{base}",
-              name: "Baseline elapsed time",
-              description: "같은 workload의 전체 baseline 시간입니다.",
+              name: "기준 시간",
+              description: "같은 일을 원래 방식으로 처음부터 끝까지 처리한 시간이다.",
             },
             {
               symbol: "G_{e2e}",
-              name: "End-to-end gain percent",
-              description: "전체 baseline 중 줄어든 시간의 백분율입니다.",
+              name: "절감률",
+              description: "원래 걸리던 전체 시간에서 몇 퍼센트를 줄였는지 나타낸다.",
             },
           ]}
           assumptions={[
-            "Baseline과 candidate의 workload·correctness·measurement boundary가 같습니다.",
-            "Δt와 T_base를 같은 시간 단위로 변환합니다.",
+            "두 방식에 같은 일을 맡긴다. 정답 기준과 시간을 재는 구간도 맞춘다.",
+            "Δt와 T_base의 시간 단위를 같게 맞춘다.",
           ]}
-          interpretation="Δt=5 μs=0.005 ms, T_base=100 ms이면 G_e2e=0.005%입니다. 반대로 3–5 μs kernels가 수천 번 반복되면 합산 비중이 커질 수 있습니다."
+          interpretation="5µs는 0.005ms다. 100ms에서 이만큼 줄었다면 절감률은 0.005%다. 3~5µs짜리 커널도 수천 번 반복하면 전체에서 차지하는 비중이 커질 수 있다."
         />
         <div id="fusion-shapes" className="space-y-4">
           <h3 className="break-keep text-lg font-bold [text-wrap:balance]">
-            Vertical·horizontal·epilogue는 같은 traffic 절감 공식을 쓰지 않는다
+            같은 값을 넘기는지 독립적인 일을 묶는지 살핀다
           </h3>
           <p>
-            세 모양은 이름만 다른 같은 최적화가 아니라 각각 다른 것을 줄입니다. Vertical fusion은 producer→consumer 사슬의 중간 tensor 왕복을 줄입니다.
-            Epilogue fusion은 GEMM 출력의 read+write를 줄입니다. Horizontal fusion이 줄이는 것은 traffic이 아니라 launch 수와 SM
-            채우기입니다.
+            앞 연산이 만든 값을 다음 연산이 받으면 중간 배열의 왕복을 줄일 수 있다. 행렬곱의 에필로그에 계산을 붙여도 출력의 왕복을 줄인다. 서로 독립인 일을 나란히 묶을 때는 호출 횟수와 연산 장치에 남는 자리가 얼마나 줄어드는지를 본다.
           </p>
           <TermBreakdown
-            title="세 fusion 모양이 줄이는 비용"
-            description="같은 “fusion”이라는 말 아래 있지만 절감식과 절감 대상이 다릅니다."
+            title="세 가지 융합에서 줄어드는 비용"
+            description="연산 사이의 의존 관계를 확인하면 어떤 비용을 줄일지 알 수 있다."
             items={[
               {
-                term: "Vertical fusion",
+                term: "수직 융합",
                 description:
-                  "Producer→consumer 사슬에서 중간 tensor를 HBM에 쓰지 않고 register·shared memory로 바로 넘깁니다. k개 연산을 이으면 중간 왕복 2(k−1)B를 없앱니다.",
+                  "앞에서 만든 값을 레지스터나 공유 메모리로 넘긴다. 크기가 B바이트로 같은 배열을 k개 연산에 이어 쓰면 중간 왕복 2(k−1)B바이트를 줄일 수 있다.",
                 example:
-                  "32 MiB tensor에 elementwise 연산 3개를 이으면 unfused는 192 MiB(각 단계 read+write), vertical fusion은 64 MiB(첫 read + 마지막 write)로 줄어듭니다.",
+                  "32MiB 배열을 세 번 처리할 때 따로 실행하면 192MiB를 요청한다. 한 커널로 묶으면 처음 읽고 마지막에 쓰는 64MiB가 남는다.",
                 boundary:
-                  "사슬이 아니라 이웃 원소를 참조하는 reduction이 끼면 shared memory나 grid sync 없이는 이어 붙일 수 없습니다.",
+                  "이웃한 원소의 값을 모으는 축약 연산이 끼면 공유 메모리와 동기화가 필요할 수 있다. 블록 사이에서 합친다면 그리드 동기화나 별도 커널도 검토한다.",
               },
               {
-                term: "Horizontal fusion",
+                term: "수평 융합",
                 description:
-                  "서로 독립인 연산을 같은 grid에 나란히 넣어 launch 수를 줄이고 작은 kernel이 SM을 못 채우던 문제를 고칩니다.",
+                  "독립적인 연산을 한 그리드에 나란히 배치한다. 호출 횟수를 줄이고 작은 커널로는 다 쓰지 못한 SM을 활용한다.",
                 example:
-                  "작은 batch의 GEMM 여러 개를 grouped GEMM 하나로 묶으면 각 GEMM은 그대로지만 launch가 N개에서 1개로 줍니다.",
+                  "작은 배치의 행렬곱 N개를 그룹 행렬곱 하나로 묶으면 각자 할 계산은 같아도 호출은 N번에서 한 번으로 줄어든다.",
                 boundary:
-                  "각 연산이 읽고 쓰는 bytes는 그대로이므로 traffic 절감은 거의 없고, 이득은 launch overhead와 occupancy에서 옵니다.",
+                  "각 연산이 읽고 쓰는 양은 거의 그대로다. 호출 비용과 점유율이 달라지는지 확인한다.",
               },
               {
-                term: "Epilogue fusion",
+                term: "에필로그 융합",
                 description:
-                  "GEMM mainloop가 끝나 accumulator가 register에 있는 상태에서 bias·activation을 바로 적용하고 한 번만 store합니다.",
+                  "행렬곱의 주 반복문이 끝나고 누산값이 레지스터에 있을 때 편향과 활성화 함수를 적용한 뒤 한 번만 쓴다.",
                 example:
-                  "4096×4096 FP16 GEMM 출력을 bias·GELU kernel로 따로 돌리면 read 32 MiB + write 32 MiB = 64 MiB 왕복이 생기고 3.35 TB/s에서 약 20 μs입니다. Epilogue fusion은 이 64 MiB를 0으로 만듭니다.",
+                  "4,096 × 4,096 FP16 행렬에 편향을 더하고 GELU를 적용하는 커널을 따로 띄우면 32MiB씩 읽고 쓴다. 3.35TB/s라면 64MiB를 옮기는 데만 약 20µs다. 에필로그에 붙이면 추가 왕복 64MiB가 사라진다.",
                 boundary:
-                  "Epilogue가 이웃 원소나 다른 row를 참조하면(예: row softmax) accumulator만으로 끝나지 않습니다.",
+                  "행마다 소프트맥스를 구할 때처럼 이웃 원소나 다른 행이 필요하면 각자 가진 누산값만으로는 계산을 끝낼 수 없다.",
               },
             ]}
           />
-          <FusionShapeViz />
         </div>
       </section>
 
       <section id="megakernel" data-teach-level="2" className="space-y-6">
-        <header>
-          <p className="text-sm font-semibold text-primary">02 · Megakernel</p>
+          <p className="text-sm font-semibold text-primary">02 · 메가커널</p>
           <h2 className="mt-2 break-keep text-2xl font-bold [text-wrap:balance]">
-            HBM·launch 절감과 resource·scheduling 손실을 한 장부에 둔다
+            레지스터가 더 필요하면 몇 블록까지 함께 일할 수 있을까
           </h2>
-        </header>
-        <LiveRangeViz />
+          <LiveRangeViz />
         <p>
-          서로 성격이 다른 stages를 계속 합치면 A output의 live range와 B·C temporaries가 겹칩니다. Thread당 register와 block shared
-          memory가 늘어 resident warps가 줄어듭니다. 더 심하면 spill이 생깁니다. Instruction footprint, dependency, divergence와
-          synchronization도 커지는 경우가 있습니다.
+          여러 단계를 합치면 A의 출력이 아직 필요한 동안 B와 C의 임시 값도 보관해야 한다. 스레드마다 레지스터를 더 쓰거나 블록마다 공유 메모리를 더 쓰면 함께 머무는 워프가 줄고 스필이 생길 수 있다. 명령이 차지하는 공간과 의존 관계, 분기와 동기화 비용도 커질 수 있다.
         </p>
         <p>
-          GEMM, softmax, Top-K와 sampling은 각각 원하는 block size·warp 역할·shared layout이 다르기도 합니다. 하나로 합치면 stage별 최적
-          launch configuration과 scheduler flexibility를 포기하는 일이 생깁니다. 그래서 spill이 0이어도 occupancy와 eligible
-          warps가 먼저 줄어 느려질 수 있습니다.
+          행렬곱과 소프트맥스, 상위 K개 선택과 표본 추출에는 알맞은 블록 크기와 워프의 역할, 공유 메모리 배치가 서로 다를 수 있다. 하나로 묶으면 단계마다 따로 고르던 실행 조건을 포기해야 한다. 스필이 없어도 점유율이 낮아지고 바로 명령을 낼 수 있는 워프가 줄어 느려질 수 있다.
         </p>
         <p>
-          같은 고정 사례에서 단순 register 상한도 함께 보겠습니다. SM당 register 65,536개, block당 256 threads라고 가정하면
-          32 registers/thread는 <span className="whitespace-nowrap">⌊65,536÷(32×256)⌋=8 blocks</span>,
-          72 registers/thread는 <span className="whitespace-nowrap">⌊65,536÷(72×256)⌋=3 blocks</span>입니다.
-          실제 residency는 allocation granularity·warp·shared-memory·architecture limit도 함께 받으므로 이 숫자는 원인을 찾는 교육용 ceiling입니다.
+          SM 하나에 레지스터가 65,536개 있고 블록에 스레드가 256개라고 하자. 스레드당 32개를 쓰면 한 블록에 8,192개가 든다. SM에 <span className="whitespace-nowrap">65,536 ÷ 8,192 = 8</span>이므로 블록 8개를 올릴 수 있다.
+          </p><p>스레드당 72개라면 블록 하나에 18,432개가 필요하다. 이때는 <span className="whitespace-nowrap">65,536 ÷ 18,432</span>의 몫인 3개가 상한이다. 여기까지는 레지스터만 셌다. 실제로는 자원을 배정하는 단위와 워프 수, 공유 메모리와 GPU 세대의 제한도 받는다.
         </p>
         <FusionResourceViz />
         <ExplainedFormula
-          question="Fusion 후보의 절감과 새 자원 비용을 어떤 방향으로 비교할까요?"
+          question="합친 뒤 줄어든 시간과 새로 드는 시간은 어떻게 비교할까?"
           idea={
             <>
-              없앤 launch와 HBM intermediate 시간을 이익으로 묶고,
-              occupancy·spill·divergence·scheduling 손실을 비용으로 빼서 net
-              time 방향을 봅니다.
+              줄어든 호출 시간과 HBM을 오가던 시간을 더한다. 점유율이 낮아지고 스필과 분기, 일정 조정에 새로 드는 시간을 뺀다.
             </>
           }
+          mobileFormula={String.raw`\begin{aligned}G_L&=(N_L-1)t_L\\C_R&=T_{occ}+T_{spill}\\&\quad+T_{div}+T_{sched}\\\Delta T&=G_L+T_{HBM,saved}\\&\quad-C_R\end{aligned}`}
           formula={String.raw`\begin{aligned}G_L&=(N_L-1)t_L\\C_R&=T_{occ}+T_{spill}+T_{div}+T_{sched}\\\Delta T&=G_L+T_{HBM,saved}-C_R\end{aligned}`}
-          annotatedFormula={String.raw`\begin{aligned}G_L&=\underbrace{(N_L-1)}_{\text{없앤 launches}}\underbrace{t_L}_{\text{launch당 시간}}\\[3pt]C_R&=\underbrace{T_{occ}+T_{spill}}_{\text{residency·memory 비용}}+\underbrace{T_{div}+T_{sched}}_{\text{control·배치 비용}}\\[3pt]\Delta T&=\underbrace{G_L+T_{HBM,saved}}_{\text{줄인 시간}}-\underbrace{C_R}_{\text{새로 낸 비용}}\end{aligned}`}
+          annotatedFormula={String.raw`\begin{aligned}G_L&=\underbrace{(N_L-1)}_{\text{줄인 호출 수}}\underbrace{t_L}_{\text{한 번의 시간}}\\[3pt]C_R&=\underbrace{T_{occ}+T_{spill}}_{\text{점유율과 스필}}+\underbrace{T_{div}+T_{sched}}_{\text{분기와 배정}}\\[3pt]\Delta T&=\underbrace{G_L+T_{HBM,saved}}_{\text{줄인 시간}}-\underbrace{C_R}_{\text{새로 낸 비용}}\end{aligned}`}
           operations={[
             {
               expression: String.raw`(N_L-1)t_L`,
               annotation: [
-                "없앤 launch 수에",
-                "launch당 비용을 곱해 절감 추정",
+                "줄어든 호출 횟수에",
+                "한 번 호출하는 비용을 곱한다.",
               ],
             },
             {
               expression: String.raw`T_{occ}+T_{spill}+T_{div}+T_{sched}`,
               annotation: [
-                "fusion이 새로 만든",
-                "resource와 control 비용을 합산",
+                "커널을 합친 뒤 더 드는",
+                "자원 사용 시간과 실행 제어 시간을 더한다.",
               ],
             },
             {
               expression: String.raw`G_L+T_{HBM,saved}-C_R`,
               annotation: [
-                "launch·HBM 이익에서",
-                "새 자원 비용을 빼 net 방향 확인",
+                "호출과 HBM 전송에서 아낀 시간에서",
+                "새로 든 비용을 뺀다.",
               ],
             },
           ]}
           terms={[
             {
               symbol: "N_L",
-              name: "Baseline launches",
-              description: "Fusion 전 연속 launch 수입니다.",
+              name: "기존 호출 수",
+              description: "커널을 합치기 전의 연속 호출 횟수다.",
             },
             {
               symbol: "t_L",
-              name: "Launch cost",
+              name: "호출 비용",
               description:
-                "고정 workload에서 관찰한 launch·dependency 비용입니다.",
+                "같은 작업에서 관찰한 커널 호출과 의존 관계 처리 비용이다.",
             },
             {
               symbol: "T_{HBM,saved}",
-              name: "Saved HBM time",
-              description: "없어진 intermediate traffic의 시간 기여입니다.",
+              name: "줄인 전송 시간",
+              description: "중간값을 옮기지 않아 줄어든 시간이다.",
             },
             {
               symbol: "T_{occ}",
-              name: "Residency loss",
+              name: "점유율 감소",
               description:
-                "Register·shared 증가로 latency hiding이 줄어든 비용입니다.",
+                "레지스터와 공유 메모리 사용량이 늘어 대기 시간을 다른 일로 메우지 못한 비용이다.",
             },
             {
               symbol: "T_{spill}",
-              name: "Spill cost",
-              description: "Local load/store와 cache·DRAM traffic 비용입니다.",
+              name: "스필 비용",
+              description: "로컬 메모리에 읽고 쓰는 일과 그에 따른 캐시와 DRAM 전송에 드는 시간이다.",
             },
             {
               symbol: "T_{div}",
-              name: "Divergence cost",
-              description: "서로 다른 control path의 serialization 비용입니다.",
+              name: "분기 비용",
+              description: "같은 워프가 서로 다른 경로를 차례로 실행하는 비용이다.",
             },
             {
               symbol: "T_{sched}",
-              name: "Scheduling loss",
-              description: "Stage별 launch·resource 선택권을 잃은 비용입니다.",
+              name: "배정 비용",
+              description: "단계별로 실행 방식과 자원을 따로 정할 수 없어 생기는 비용이다.",
             },
           ]}
           assumptions={[
-            "이 식은 예측 모델이 아니라 같은 workload에서 측정할 항목을 빠뜨리지 않는 ledger입니다.",
-            "Correctness·numerical tolerance와 output boundary가 같습니다.",
+            "이 식은 같은 작업에서 무엇을 측정할지 정리한다. 항목별 비용은 서로 겹칠 수 있어서 식만으로 실행 시간을 예측하기 어렵다.",
+            "정답과 허용 오차, 어느 출력까지 포함할지를 똑같이 정한다.",
           ]}
-          interpretation="ΔT가 양수일 가능성이 보여도 실제 채택은 profiler가 없는 end-to-end 반복으로 확인합니다. 큰 compute kernel이 지배하면 launch 절감보다 resource 손실이 더 클 수 있습니다."
+          interpretation="ΔT가 양수로 보여도 프로파일러를 끄고 처음부터 끝까지 여러 번 재서 확인한다. 큰 계산이 전체 시간을 좌우하면 자원을 더 쓴 손해가 호출을 줄여 얻은 이득보다 클 수 있다."
         />
         <p>
-          Register·residency·spill 자체는
+          레지스터 수와 동시에 올릴 수 있는 블록 수, 스필의 관계는
           <a
             className="ml-1 text-primary hover:underline"
             href="/cs/gpu/cuda-register-pressure"
           >
-            register pressure 수업
+            레지스터 부담
           </a>
-          에서 먼저 설명합니다. 이 글에서는 그 자원을 fusion boundary의 입력으로
-          조합합니다.
+          에서 다룬다. 여기서는 그 값에 따라 연산을 어디까지 묶을지 정한다.
         </p>
       </section>
 
       <section id="flash-attention" data-teach-level="3" className="space-y-6">
-        <header>
           <p className="text-sm font-semibold text-primary">
-            03 · Tile-budgeted fusion
+            03 · 타일의 크기
           </p>
           <h2 className="mt-2 break-keep text-2xl font-bold [text-wrap:balance]">
-            FlashAttention은 model 전체 Megakernel이 아니다
+            플래시어텐션은 큰 행렬을 통째로 저장하지 않고 계산한다
           </h2>
-        </header>
-        <FlashTileViz />
+          <FlashTileViz />
         <p>
-          Naive attention은 QKᵀ, softmax, PV 사이의 큰 attention matrix를 HBM에 materialize하기도 합니다. FlashAttention은
-          Q·K·V tiles를 on-chip memory에 stage하고 online softmax와 V 곱을 tile budget 안에서 연결해 full matrix HBM 왕복을
-          피합니다.
+          어텐션을 단순하게 구현하면 QKᵀ를 구하고 소프트맥스를 적용한 뒤 확률 행렬 P에 V를 곱하는 사이에 큰 행렬을 HBM에 쓴다. 플래시어텐션은 Q와 K, V를 작은 타일로 나눠 칩 안의 메모리에 둔다. 타일을 읽을 때마다 소프트맥스에 필요한 값을 갱신하고 V를 곱해 더한다.
         </p>
         <p>
-          Exact attention semantics를 유지하면서 fusion 범위를 자원에 맞춰
-          설계한 사례입니다.
+          이렇게 온라인 소프트맥스를 쓰면 원래 어텐션이 계산하는 값을 유지하면서 전체 행렬을 HBM에 썼다가 읽는 일을 피할 수 있다.
         </p>
         <p>
-          이를 “attention 전체를 아무 제약 없이 한 거대한 kernel에 넣었다”고
-          읽으면 핵심을 놓칩니다. Tile size, register·shared memory, warp 역할과
-          occupancy를 함께 조절해 가능한 boundary를 찾았기 때문입니다. LLM에서도
-          GEMM+epilogue, norm+elementwise, quant/dequant처럼 ROI가 높은 작은
-          경계가 일반적입니다.
+          어디까지 묶을지는 칩 안에 담을 수 있는 타일의 크기와 레지스터, 공유 메모리, 워프의 역할과 점유율에 달렸다. 대규모 언어 모델에서도 행렬곱과 에필로그, 정규화와 원소별 계산, 양자화와 역양자화 등 먼저 묶어 볼 만한 범위는 작다.
         </p>
         <div id="paper-flashattention-io-fusion">
           <CitationBlock
@@ -341,79 +312,69 @@ export default function ModernCudaKernelFusionArticle() {
             href={FLASH_ATTENTION}
           >
             <p>
-              <strong>문제:</strong> Full attention matrix materialization이
-              많은 HBM↔on-chip IO를 만듭니다.
+              어텐션 행렬 전체를 저장하면 HBM과 칩 내부 사이에 많은 값이 오간다.
             </p>
             <p>
-              <strong>핵심 아이디어:</strong> Tiling과 online softmax로 exact
-              attention의 HBM access를 줄입니다.
+              논문은 타일과 온라인 소프트맥스로 어텐션의 계산을 유지하면서 HBM 접근을 줄인다.
             </p>
             <p>
-              <strong>중요 가정:</strong> 논문의 memory hierarchy
-              model·attention semantics·GPU와 shape 범위를 고정합니다.
+              논문의 메모리 계층 모형과 어텐션 정의, 실험한 GPU와 입력 크기를 전제로 한다.
             </p>
             <p>
-              <strong>근거 범위:</strong> Attention 내부 tile fusion과 IO
-              complexity의 알고리즘·실험 근거입니다.
+              알고리즘과 실험에서 확인할 수 있는 범위는 어텐션 안에서 타일을 배정하는 방식과 입출력 복잡도다.
             </p>
             <p>
-              <strong>일반화 금지:</strong> Model 전체를 한 Megakernel로 만들면
-              보편적으로 빨라진다는 주장이 아닙니다.
+              모델 전체를 메가커널 하나로 묶어도 같은 효과가 날지는 따로 확인해야 한다.
             </p>
           </CitationBlock>
         </div>
       </section>
 
       <section id="kernel-stack" data-teach-level="4" className="space-y-6">
-        <header>
           <p className="text-sm font-semibold text-primary">
-            04 · Authoring layer
+            04 · 구현 도구
           </p>
           <h2 className="mt-2 break-keep text-2xl font-bold [text-wrap:balance]">
-            CUTLASS·CuTe·Triton은 같은 이름의 커널 언어가 아니다
+            어느 부분을 직접 정하고 어디까지 컴파일러에 맡길까
           </h2>
-        </header>
+          <ShortExplainer spec={CHOICE} />
         <p>
-          Fusion boundary를 정한 뒤에는 그 boundary를 어느 abstraction에서
-          표현할지 고릅니다. CUDA C++는 thread·shared memory·synchronization을
-          직접 소유합니다.
+          어디까지 묶을지 정했다면 이제 그 계산을 어떻게 표현할지 고른다. CUDA C++에서는 스레드가 맡을 일과 공유 메모리 사용법, 동기화 시점을 직접 정한다.
         </p>
         <p>
-          CUTLASS는 GEMM mainloop와 epilogue를 reusable components로 조립합니다. 현재 CUTLASS 4.8.1 문서는 CUDA C++뿐 아니라
-          CuTe DSL을 포함한 Python-native DSL 계층도 함께 설명합니다. 그 아래의 핵심 개념인 CuTe layout·tensor·hardware atom은
-          shape·stride와 thread–value mapping을 기술합니다. Triton은 한 program instance가 value block을 다루게 쓰고 compiler가
-          block-level data-flow를 바탕으로 scheduling과 lowering의 상당 부분을 맡습니다.
+          CUTLASS는 행렬곱의 주 반복문과 에필로그를 재사용할 수 있는 부품으로 조립한다. 4.8.1판 문서는 CUDA C++와 파이썬에서 쓰는 CuTe DSL을 함께 설명한다. CuTe의 레이아웃과 텐서, 하드웨어 명령의 단위인 아톰으로 축의 크기와 간격, 스레드마다 담당할 값을 나타낸다.
+          </p><p>트라이턴에서는 프로그램 하나가 값의 묶음을 맡도록 작성한다. 컴파일러가 묶음 사이에서 데이터가 흐르는 방식을 보고 실행 순서를 정하며 장치가 실행할 명령으로 바꾸는 일도 상당 부분 맡는다.
         </p>
         <TermBreakdown
-          title="이름 대신 누가 어떤 결정을 소유하는지 봅니다"
-          description="같은 algorithm도 target GPU·shape·dtype에 따라 서로 다른 lane이 유리할 수 있습니다."
+          title="도구별로 직접 정할 부분"
+          description="같은 알고리즘도 GPU와 입력 크기, 자료형이 달라지면 유리한 구현 방식이 달라질 수 있다."
           items={[
             {
-              term: "CUTLASS collective",
+              term: "CUTLASS 컬렉티브",
               description:
-                "Collective mainloop와 epilogue를 tile·copy·MMA policy로 조합합니다.",
+                "타일 크기와 복사 방법, 행렬 곱셈과 누산(MMA) 규칙에 맞춰 주 반복문과 에필로그를 조합한다.",
               example:
-                "Hopper GEMM mainloop에 TMA pipeline과 fused activation epilogue를 선택합니다.",
+                "호퍼의 행렬곱 주 반복문에서 TMA로 입력을 미리 받고 에필로그에서 활성화 함수를 적용한다.",
               boundary:
-                "Linear-algebra composition이 중심이며 arbitrary control flow 전체를 자동 해결하지 않습니다.",
+                "주로 선형대수 연산을 조합한다. 임의의 제어 흐름을 자동으로 처리하지는 않는다.",
             },
             {
-              term: "CuTe layout · atom",
+              term: "CuTe 레이아웃과 아톰",
               description:
-                "Logical coordinate를 memory offset과 participating threads/values에 연결합니다.",
+                "논리 좌표를 메모리 위치와 그 값을 맡을 스레드에 연결한다.",
               example:
-                "TiledCopy와 TiledMMA로 global→shared→register/MMA 경로를 구성합니다.",
+                "TiledCopy와 TiledMMA로 전역 메모리의 값을 공유 메모리로 옮기고 레지스터에 담거나 MMA로 계산할 순서를 정한다.",
               boundary:
-                "높은 control 대신 layout·lifetime·barrier correctness 책임도 커집니다.",
+                "위치와 실행을 직접 정할수록 값의 수명과 배리어 신호가 올바른지 더 세심히 확인해야 한다.",
             },
             {
-              term: "Triton blocked program",
+              term: "트라이턴 프로그램",
               description:
-                "Program ID가 맡은 N차원 block과 masked load/store·reduction을 표현합니다.",
+                "프로그램 번호마다 맡을 다차원 블록과 마스크를 적용할 읽기와 쓰기, 값을 모으는 연산을 표현한다.",
               example:
-                "BLOCK_SIZE와 num_warps variants를 autotune하는 fused normalization kernel입니다.",
+                "정규화 커널에 다른 연산을 묶고 BLOCK_SIZE와 num_warps를 바꿔 가며 시간을 재서 구성을 고른다.",
               boundary:
-                "Python 문법이 곧 portability나 최적 code generation을 보장하지는 않습니다.",
+                "파이썬 문법을 써도 다른 장치에서 실행되는지, 생성된 코드가 효율적인지는 직접 살핀다.",
             },
           ]}
         />
@@ -426,12 +387,10 @@ export default function ModernCudaKernelFusionArticle() {
               href={CUTLASS}
             >
               <p>
-                <strong>근거 범위:</strong> CUTLASS의 hierarchical GEMM
-                components와 CuTe layout·tensor·hardware atom 역할입니다.
+                CUTLASS가 행렬곱을 계층별로 구성하는 방식과 CuTe의 레이아웃, 텐서, 하드웨어 아톰의 역할을 설명한다.
               </p>
               <p>
-                <strong>일반화 금지:</strong> 특정 collective나 tile이 모든
-                GPU·shape에서 최고 성능이라는 뜻은 아닙니다.
+                어느 컬렉티브와 타일이 가장 빠른지는 GPU와 입력 크기에 따라 달라진다.
               </p>
             </CitationBlock>
           </div>
@@ -443,13 +402,10 @@ export default function ModernCudaKernelFusionArticle() {
               href={TRITON}
             >
               <p>
-                <strong>근거 범위:</strong> Scalar CUDA thread와 대비되는 blocked
-                program model 및 compiler-owned scheduling입니다.
+                CUDA에서 스레드별로 값을 다루는 방식과 트라이턴에서 프로그램별로 묶음을 다루는 방식을 비교한다. 컴파일러가 실행 순서를 정하는 과정도 설명한다.
               </p>
               <p>
-                <strong>일반화 금지:</strong> DSL 사용만으로 handwritten
-                CUDA/CUTLASS보다 빠르거나 모든 backend에 portable하다는 주장이
-                아닙니다.
+                DSL을 쓴 코드가 직접 작성한 CUDA나 CUTLASS보다 빠른지, 다른 실행 환경에도 옮길 수 있는지는 각각 확인해야 한다.
               </p>
             </CitationBlock>
           </div>
@@ -457,66 +413,56 @@ export default function ModernCudaKernelFusionArticle() {
       </section>
 
       <section id="release-gate" data-teach-level="5" className="space-y-6">
-        <header>
           <p className="text-sm font-semibold text-primary">
-            05 · Fusion release gate
+            05 · 적용 전 확인
           </p>
           <h2 className="mt-2 break-keep text-2xl font-bold [text-wrap:balance]">
-            Unfused·small fusion·Megakernel을 같은 receipt에서 비교한다
+            정답이 맞는 세 구현을 같은 조건에서 비교한다
           </h2>
-        </header>
+          <FusionReleaseViz />
         <p>
-          Reference parity와 tolerance를 통과한 뒤, 아래 항목을 같은
-          GPU·compiler·shape receipt에 나눠 기록합니다.
+          커널을 따로 실행한 경우와 일부만 합친 경우, 메가커널을 만든 경우를 비교한다. 먼저 같은 기준값에서 허용 오차를 지킨 후보만 남긴다. GPU와 컴파일러, 입력 크기를 고정하고 다음 값을 기록한다.
         </p>
         <ul className="space-y-3 pl-5 text-sm leading-7">
           <li>
-            <strong>시간:</strong> warm-up 뒤 end-to-end median·p95와 kernel
-            elapsed
+            예열 뒤 <strong>전체 실행 시간</strong>의 중앙값과 95백분위(p95), 개별 커널의 실행 시간을 잰다.
           </li>
           <li>
-            <strong>저장 자원:</strong> registers/thread, spill bytes와 block
-            shared memory
+            <strong>저장 공간</strong>은 스레드당 레지스터 수와 스필 바이트 수, 블록당 공유 메모리 크기로 비교한다.
           </li>
           <li>
-            <strong>실행 여유:</strong> resident·eligible warps와 divergence
+            SM에 올라간 워프 중 <strong>바로 명령을 낼 수 있는 워프</strong>가 몇 개인지, 분기는 얼마나 갈리는지 확인한다.
           </li>
           <li>
-            <strong>데이터 이동:</strong> requested·actual traffic과 cache·DRAM
-            변화
+            <strong>데이터 이동</strong>은 요청량과 실제 전송량을 구분하고 캐시와 DRAM에서 각각 어떤 변화가 있었는지 본다.
           </li>
         </ul>
         <p>
-          Shape·batch·sequence slices 중 일부가 회귀하면 rollback하거나 더 작은
-          fusion boundary로 되돌립니다.
+          입력 크기나 배치 크기, 시퀀스 길이에 따라 오히려 느려진 구간이 있으면 기존 구현으로 되돌리거나 더 적은 연산만 묶는다.
         </p>
-        <FusionReleaseViz />
         <p>
-          Kernel을 오래 살려 launch 자체를 다른 공급 모델로 바꾸는 설계는
+          커널을 계속 띄워 둔 채 일을 주는 방식은
           <a
             className="ml-1 text-primary hover:underline"
             href="/cs/gpu/cuda-persistent-kernels"
           >
-            persistent kernel 수업
+            지속 실행 커널
           </a>
-          에서 이어집니다.
+          에서 더 살펴본다.
         </p>
         <GraphVsFusionViz />
         <p>
-          CUDA graph는 fusion과 경쟁하지 않고 다른 병목을 줄입니다. Fusion이 줄이는 것은 kernel 사이의 HBM traffic과 GPU 실행 시간입니다. CUDA
-          graph 쪽은 짧은 kernel을 여러 개 낼 때 매번 드는 CPU launch 제출 비용을 줄입니다.
+          커널 융합은 중간값이 HBM을 오가는 양을 줄여 GPU 실행 시간을 아낄 수 있다. CUDA 그래프는 짧은 커널을 여럿 띄울 때 CPU가 매번 실행을 요청하는 비용을 줄인다.
         </p>
         <p>
-          둘은 같은 workload에 함께 적용할 수 있으며, graph는 fusion으로
-          kernel 수를 줄인 뒤에도 남은 launch 제출 비용을 마저 줄이는 층입니다.
-          Graph 자체의 capture·instantiate·replay 구조는{" "}
+          두 방법을 함께 쓸 수도 있다. 먼저 커널을 합치고 남은 작업을 그래프로 만들어 반복 실행하면 CPU가 제출하는 비용도 줄어든다. 그래프를 기록하고 실행할 형태로 준비한 뒤 재생하는 과정은{" "}
           <a
             className="text-primary hover:underline"
             href="/cs/ai/cuda-graph-capture"
           >
-            CUDA graph 수업
+            CUDA 그래프
           </a>
-          이 소유합니다.
+          에서 다룬다.
         </p>
         <div id="paper-cuda-graphs-vs-fusion">
           <CitationBlock
@@ -526,25 +472,19 @@ export default function ModernCudaKernelFusionArticle() {
             href="https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/cuda-graphs.html"
           >
             <p>
-              <strong>문제:</strong> 짧은 kernel이 많을 때 launch 제출 비용이
-              end-to-end의 큰 비중이 됩니다.
+              짧은 커널을 많이 실행하면 CPU가 실행 요청을 제출하는 시간이 전체에서 큰 비중을 차지할 수 있다.
             </p>
             <p>
-              <strong>핵심 아이디어:</strong> Graph 정의와 실행을 분리해
-              setup을 instantiate 때 한 번 내고 replay마다 적은 비용으로
-              띄우는 work submission model입니다.
+              CUDA는 그래프를 정의하는 일과 실행하는 일을 나눈다. 그래프를 실행할 형태로 만들 때 한 번 준비해 두면 매번 적은 비용으로 다시 실행할 수 있다.
             </p>
             <p>
-              <strong>중요 가정:</strong> 같은 workflow가 반복 실행되고
-              capture 구간의 topology·주소가 고정됩니다.
+              이 예에서는 같은 작업을 반복하고 그래프에 기록한 부분의 연결 구조와 주소를 고정한다.
             </p>
             <p>
-              <strong>근거 범위:</strong> CPU launch 비용 절감과 반복
-              workflow의 graph semantics입니다.
+              문서는 CPU에 드는 호출 비용을 줄이는 방법과 같은 작업을 그래프로 반복하는 원리를 설명한다.
             </p>
             <p>
-              <strong>일반화 금지:</strong> Graph가 kernel 사이 HBM traffic이나
-              GPU 쪽 실행 시간을 줄인다는 뜻은 아닙니다.
+              그래프를 재생해도 커널 사이의 HBM 전송이나 GPU 실행 시간이 저절로 줄어들지는 않는다.
             </p>
           </CitationBlock>
         </div>
@@ -556,24 +496,19 @@ export default function ModernCudaKernelFusionArticle() {
             href={PRACTICES}
           >
             <p>
-              <strong>문제:</strong> Optimization candidate를 correctness와
-              achieved timing·bandwidth로 반복 검증해야 합니다.
+              최적화 후보를 고르려면 정답이 맞는지 확인한 뒤 실행 시간과 유효 대역폭을 반복해서 재야 한다.
             </p>
             <p>
-              <strong>핵심 아이디어:</strong> APOD·effective bandwidth·reference
-              comparison 지침을 제공합니다.
+              안내서는 평가, 병렬화, 최적화, 배포를 반복하는 APOD 절차와 유효 대역폭 계산, 기준값 비교를 다룬다.
             </p>
             <p>
-              <strong>중요 가정:</strong> CUDA 13.4 문서와 동일
-              workload·target·precision을 고정합니다.
+              CUDA 13.4의 지표 정의를 따른다. 작업과 대상 장치, 정밀도는 고정한다.
             </p>
             <p>
-              <strong>근거 범위:</strong> CUDA optimization의 공식 measurement
-              process입니다.
+              이 문서에서는 CUDA 코드를 최적화할 때 무엇을 어떻게 잴지 확인할 수 있다.
             </p>
             <p>
-              <strong>일반화 금지:</strong> Fusion이나 특정 block
-              configuration의 speedup을 보장하지 않습니다.
+              특정 융합 방식이나 블록 구성으로 얼마나 빨라질지는 직접 측정해야 한다.
             </p>
           </CitationBlock>
         </div>

@@ -17216,9 +17216,9 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "레지스터 설정을 바꾸기 전후에 같은 조건에서 결과와 실제 자원 사용량, 계층별 전송량과 시간 분포를 비교한다. 점유율이 오르거나 로컬 스필이 줄어도 더 빨라지지 않을 수 있다.",
     canonicalHref: "/cs/gpu/cuda-register-pressure#release-gate",
   },
-  "gpu-kernel-fusion-io-boundary": { id: "gpu-kernel-fusion-io-boundary", kind: "method", domain: "computer-science", label: "GPU small-kernel fusion IO boundary", aliases: ["Operator Fusion", "Kernel Fusion", "Vertical Fusion", "Horizontal Fusion", "Epilogue Fusion", "Layer Fusion", "Intermediate Tensor Elimination", "Data Locality", "Producer–Consumer Locality", "Producer-Consumer Locality"], definition: "인접 연산을 한 kernel에 묶어 intermediate HBM write/read와 launch를 줄이되 requested bytes, 실제 traffic, register·shared-memory와 numerical parity를 같은 workload에서 다시 측정하는 경계입니다.", canonicalHref: "/cs/gpu/cuda-kernel-fusion#small-fusion" },
-  "gpu-megakernel-resource-tradeoff": { id: "gpu-megakernel-resource-tradeoff", kind: "concept", domain: "computer-science", label: "GPU Megakernel resource trade-off", aliases: ["Megakernel resource tradeoff"], definition: "서로 다른 compute·control stage를 하나의 scheduling envelope에 넣어 운반과 launch를 줄이는 대신 live register, shared memory, occupancy, spill, divergence와 stage별 configuration 자유를 맞바꾸는 설계입니다.", canonicalHref: "/cs/gpu/cuda-kernel-fusion#megakernel" },
-  "gpu-fusion-roi-boundary": { id: "gpu-fusion-roi-boundary", kind: "method", domain: "computer-science", label: "GPU fusion end-to-end ROI boundary", aliases: ["Fusion Profitability", "CUDA Graph vs Kernel Fusion"], definition: "Fusion이 줄인 requested·actual traffic과 launch 시간을 resource 손실, correctness와 같은 end-to-end median·p95에 연결해 가장 작은 이기는 경계를 정하는 release gate입니다.", canonicalHref: "/cs/gpu/cuda-kernel-fusion#release-gate" },
+  "gpu-kernel-fusion-io-boundary": { id: "gpu-kernel-fusion-io-boundary", kind: "method", domain: "computer-science", label: "GPU small-kernel fusion IO boundary", aliases: ["Operator Fusion", "Kernel Fusion", "Vertical Fusion", "Horizontal Fusion", "Epilogue Fusion", "Layer Fusion", "Intermediate Tensor Elimination", "Data Locality", "Producer–Consumer Locality", "Producer-Consumer Locality"], definition: "이웃한 연산을 한 커널에 묶어 중간값이 HBM을 오가는 횟수와 실행 요청을 줄인다. 같은 작업에서 요청량과 실제 전송량, 레지스터와 공유 메모리 사용량, 계산 결과를 다시 확인한다.", canonicalHref: "/cs/gpu/cuda-kernel-fusion#small-fusion" },
+  "gpu-megakernel-resource-tradeoff": { id: "gpu-megakernel-resource-tradeoff", kind: "concept", domain: "computer-science", label: "GPU Megakernel resource trade-off", aliases: ["Megakernel resource tradeoff"], definition: "계산과 제어 방식이 다른 여러 단계를 한 커널로 묶어 데이터 이동과 실행 요청을 줄인다. 동시에 필요한 레지스터와 공유 메모리, 점유율과 스필, 분기 차이, 단계별 설정이 어려워지는 점도 따진다.", canonicalHref: "/cs/gpu/cuda-kernel-fusion#megakernel" },
+  "gpu-fusion-roi-boundary": { id: "gpu-fusion-roi-boundary", kind: "method", domain: "computer-science", label: "GPU fusion end-to-end ROI boundary", aliases: ["Fusion Profitability", "CUDA Graph vs Kernel Fusion"], definition: "요청량과 실제 전송량, 실행 요청 시간이 얼마나 줄었는지 자원 비용과 함께 비교한다. 같은 정답을 내면서 전체 실행 시간의 중앙값과 95백분위수가 개선되는 가장 작은 단위로 묶는다.", canonicalHref: "/cs/gpu/cuda-kernel-fusion#release-gate" },
   "gpu-persistent-kernel-work-queue": {
     id: "gpu-persistent-kernel-work-queue",
     kind: "method",
@@ -22061,11 +22061,11 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
       "entity·relation·community graph의 traversal과 summary를 vector나 lexical candidate generation에 결합하되, graph construction error·provenance·hop budget은 별도의 retrieval evidence로 남기는 경계다.",
     canonicalHref: "/cs/ai/retrieval-ranking-funnel#retrieval",
   },
-  "gpu-kernel-authoring-abstraction-stack": { id: "gpu-kernel-authoring-abstraction-stack", kind: "concept", domain: "computer-science", label: "GPU kernel-authoring abstraction stack", aliases: ["CUDA–CUTLASS–CuTe–Triton stack"], definition: "CUDA의 thread-level control, CUTLASS의 reusable linear-algebra components, CuTe의 layout·atom 개념, Triton의 blocked program과 compiler lowering을 서로 다른 책임 층으로 구분하는 지도입니다.", canonicalHref: "/cs/gpu/cuda-kernel-fusion#kernel-stack" },
-  "cutlass-collective-gemm-composition": { id: "cutlass-collective-gemm-composition", kind: "method", domain: "computer-science", label: "CUTLASS collective GEMM composition", aliases: ["CUTLASS", "CollectiveMma"], definition: "Data type·layout·tile·copy·MMA policy에 맞춘 mainloop와 epilogue components를 조합해 GEMM과 인접 fusion을 구성하는 CUTLASS programming model입니다.", canonicalHref: "/cs/gpu/cuda-kernel-fusion#kernel-stack" },
-  "cute-layout-atom-algebra": { id: "cute-layout-atom-algebra", kind: "concept", domain: "computer-science", label: "CuTe layout · atom algebra", aliases: ["CuTe", "TiledMMA", "TiledCopy"], definition: "Shape·stride의 coordinate mapping과 copy/MMA hardware atom을 thread·value layout으로 tile·compose해 data movement와 계산 배치를 표현하는 개념 체계입니다.", canonicalHref: "/cs/gpu/cuda-kernel-fusion#kernel-stack" },
-  "triton-block-programming-model": { id: "triton-block-programming-model", kind: "method", domain: "computer-science", label: "Triton blocked-program model", aliases: ["Triton", "Blocked programming model"], definition: "각 program instance가 scalar thread 하나가 아니라 N차원 value block을 다루고 compiler가 block data-flow를 바탕으로 scheduling과 lowering의 상당 부분을 맡는 GPU kernel DSL model입니다.", canonicalHref: "/cs/gpu/cuda-kernel-fusion#kernel-stack" },
-  "gpu-kernel-abstraction-release-gate": { id: "gpu-kernel-abstraction-release-gate", kind: "method", domain: "computer-science", label: "GPU kernel-abstraction release gate", aliases: ["CUDA vs Triton trade-off", "Performance portability gate"], definition: "Reference parity 뒤 target GPU·dtype·shape별 compile artifact, resources·traffic, kernel과 end-to-end latency, unsupported fallback을 비교해 library·DSL·custom CUDA 구현을 선택하는 gate입니다.", canonicalHref: "/cs/gpu/cuda-kernel-fusion#release-gate" },
+  "gpu-kernel-authoring-abstraction-stack": { id: "gpu-kernel-authoring-abstraction-stack", kind: "concept", domain: "computer-science", label: "GPU kernel-authoring abstraction stack", aliases: ["CUDA–CUTLASS–CuTe–Triton stack"], definition: "CUDA의 스레드 제어, CUTLASS의 선형대수 부품, CuTe의 배치와 기본 연산, Triton의 값 블록과 컴파일러가 맡는 일을 구분한다.", canonicalHref: "/cs/gpu/cuda-kernel-fusion#kernel-stack" },
+  "cutlass-collective-gemm-composition": { id: "cutlass-collective-gemm-composition", kind: "method", domain: "computer-science", label: "CUTLASS collective GEMM composition", aliases: ["CUTLASS", "CollectiveMma"], definition: "CUTLASS에서 자료형과 배치, 타일, 복사 및 행렬 곱셈 누산 방식에 맞춰 주 반복문과 마무리 연산을 조합한다. 이를 통해 행렬 곱셈과 이웃한 연산을 함께 실행한다.", canonicalHref: "/cs/gpu/cuda-kernel-fusion#kernel-stack" },
+  "cute-layout-atom-algebra": { id: "cute-layout-atom-algebra", kind: "concept", domain: "computer-science", label: "CuTe layout · atom algebra", aliases: ["CuTe", "TiledMMA", "TiledCopy"], definition: "모양과 보폭으로 좌표를 위치에 대응시킨다. 복사와 행렬 곱셈 누산의 기본 연산을 스레드와 값의 배치에 따라 타일로 묶어 데이터 이동과 계산을 표현한다.", canonicalHref: "/cs/gpu/cuda-kernel-fusion#kernel-stack" },
+  "triton-block-programming-model": { id: "triton-block-programming-model", kind: "method", domain: "computer-science", label: "Triton blocked-program model", aliases: ["Triton", "Blocked programming model"], definition: "GPU 커널을 작성하는 전용 언어다. 프로그램 인스턴스 하나가 다차원 값 블록을 맡고 컴파일러가 블록의 데이터 흐름을 보고 실행 순서와 장치 명령을 정한다.", canonicalHref: "/cs/gpu/cuda-kernel-fusion#kernel-stack" },
+  "gpu-kernel-abstraction-release-gate": { id: "gpu-kernel-abstraction-release-gate", kind: "method", domain: "computer-science", label: "GPU kernel-abstraction release gate", aliases: ["CUDA vs Triton trade-off", "Performance portability gate"], definition: "기준 결과와 대조한 뒤 GPU와 자료형, 입력 모양별로 생성된 코드와 사용 자원, 전송량, 커널과 전체 실행 시간, 미지원 조건의 대체 경로를 비교해 라이브러리와 전용 언어, 직접 짠 CUDA 중에서 고른다.", canonicalHref: "/cs/gpu/cuda-kernel-fusion#release-gate" },
   "cfd-conservation-law-system": { id: "cfd-conservation-law-system", kind: "concept", domain: "physics", label: "CFD conservation-law system", aliases: ["Computational Fluid Dynamics", "Navier–Stokes conservation system"], definition: "Control volume에 저장된 질량·운동량·에너지의 변화가 경계 flux와 volume source로 모두 설명되어야 한다는 연속체 보존식 체계입니다.", canonicalHref: "/cs/gpu/cfd-finite-volume-gpu#conservation" },
   "finite-volume-cell-balance": { id: "finite-volume-cell-balance", kind: "method", domain: "physics", label: "Finite-volume cell balance", aliases: ["Finite Volume Method", "FVM"], definition: "보존식을 각 cell에 적분하고 shared face numerical flux를 두 이웃 residual에 반대 부호로 기록해 내부 교환이 상쇄되도록 하는 이산화 방법입니다.", canonicalHref: "/cs/gpu/cfd-finite-volume-gpu#finite-volume" },
   "cfl-stability-budget": { id: "cfl-stability-budget", kind: "metric", domain: "physics", label: "CFL stability budget", aliases: ["Courant number", "CFL condition"], definition: "한 explicit step에서 local 파동이 cell 길이의 몇 배를 이동하는지 계산해 scheme·mesh별 허용 time step을 관리하는 무차원 예산입니다.", canonicalHref: "/cs/gpu/cfd-finite-volume-gpu#time-step" },
@@ -23101,7 +23101,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "CUTLASS GEMM tile hierarchy · threadblock/warp/MMA tile",
     aliases: ["CUTLASS GEMM Hierarchy", "GEMM Tiling", "Threadblock Tile", "Warp Tile", "MMA Tile", "CTA tile", "Instruction tile"],
     definition:
-      "GEMM 출력 C 를 한 threadblock 이 맡는 threadblock tile, 그 안에서 한 warp 가 맡는 warp tile, tensor core 명령 한 번이 계산하는 MMA tile 로 세 번 잘라 각 층이 global→shared→register 로 한 칸씩 데이터를 내리고 아래 층이 그것을 여러 번 재사용하게 하는 CUTLASS 의 계층 구조입니다.",
+      "CUTLASS는 행렬곱 결과 C를 블록과 워프, 텐서 코어의 MMA 명령 한 번이 맡을 조각으로 차례로 나눈다. 전역 메모리에서 가져온 값을 블록의 공유 메모리와 스레드의 레지스터에 차례로 담고 각 단계에서 여러 번 쓴다.",
     canonicalHref: "/cs/gpu/cutlass-gemm-hierarchy-and-cute-layouts#tile-hierarchy",
   },
   "tensor-core-mma-instruction": {
@@ -23111,7 +23111,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Tensor core MMA instruction · register fragment",
     aliases: ["Tensor Core MMA", "Register Fragment", "mma.sync", "mma.m16n8k16", "Fragment"],
     definition:
-      "Warp 전체가 함께 발행해 고정된 M×N×K 모양(예: m16n8k16)의 행렬 곱을 tensor core 에서 한 번에 계산하는 명령으로, A·B·C 원소를 어느 lane 이 몇 개씩 register 에 드는지(fragment)를 명령이 고정하는 warp 단위 연산입니다.",
+      "워프 전체가 함께 실행하는 행렬곱 명령이다. m16n8k16처럼 텐서 코어가 한 번에 처리할 M과 N, K의 크기가 정해져 있다. A와 B, C의 원소를 어떤 레인이 몇 개씩 레지스터에 담을지도 명령이 정한다.",
     canonicalHref: "/cs/gpu/cutlass-gemm-hierarchy-and-cute-layouts#tile-hierarchy",
   },
   "gemm-mainloop-and-epilogue": {
@@ -23121,7 +23121,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "GEMM mainloop · epilogue · epilogue visitor",
     aliases: ["GEMM Mainloop", "GEMM Epilogue", "Epilogue Visitor", "Epilogue Visitor Tree", "EVT", "k-iteration"],
     definition:
-      "K 를 bK 폭으로 잘라 k-iteration 마다 A·B 조각을 shared memory 와 register 로 올리고 MMA 로 accumulator 에 누적하는 mainloop 과, 반복이 끝난 뒤 fragment 모양의 accumulator 에 alpha·beta·bias·activation 을 visitor node 의 tree 로 적용해 coalesced store 로 C 에 쓰는 epilogue 로 GEMM kernel 을 나누는 구조입니다.",
+      "주 반복문에서는 K를 bK씩 나눠 A와 B를 공유 메모리와 레지스터로 옮긴 뒤 MMA로 부분합을 쌓는다. 에필로그에서는 방문자 트리로 각 조각에 α와 β, 편향과 활성화 함수를 적용하고 이웃한 주소로 쓰기를 모아 결과를 저장한다.",
     canonicalHref: "/cs/gpu/cutlass-gemm-hierarchy-and-cute-layouts#mainloop-epilogue",
   },
   "cute-layout-function": {
@@ -23131,7 +23131,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "CuTe layout · shape:stride coordinate mapping",
     aliases: ["CuTe Tensor", "Stride", "Coordinate Mapping", "Layout function", "Shape", "make_tensor"],
     definition:
-      "Shape 와 stride 의 쌍으로 정의되어 좌표를 받아 각 축의 좌표와 stride 의 내적으로 memory offset 을 돌려주는 함수이며, 축을 여러 mode 로 겹쳐 적을 수 있고 정수 하나가 들어오면 shape 순서로 풀어 좌표로 바꾸는 CuTe 의 기본 단위입니다. Tensor 는 이 layout 에 데이터 pointer 를 붙인 것입니다.",
+      "CuTe의 레이아웃은 좌표를 각 축의 간격과 곱해 더한 뒤 저장 위치를 돌려준다. 축을 여러 겹으로 묶을 수도 있다. 정수 하나를 받으면 크기에 맞춰 각 축의 좌표로 푼다. 여기에 데이터의 시작 주소를 붙이면 텐서가 된다.",
     canonicalHref: "/cs/gpu/cutlass-gemm-hierarchy-and-cute-layouts#cute-layout",
   },
   "cute-layout-composition-tiling": {
@@ -23141,7 +23141,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "CuTe layout composition · logical divide (tiling)",
     aliases: ["Layout Composition", "Layout Tiling", "logical_divide", "zipped_divide", "local_tile", "Composition"],
     definition:
-      "안쪽 layout 이 낸 offset 을 바깥 layout 의 좌표로 다시 넣어 (A∘B)(c)=A(B(c)) 를 만드는 합성과, layout 을 tiler 로 나눠 각 축을 tile 안 좌표와 tile 번호의 두 mode 로 가르는 logical divide 로 memory 를 옮기지 않고 tile 을 잘라 내는 CuTe 의 layout algebra 입니다.",
+      "CuTe는 안쪽 레이아웃이 내놓은 위치를 바깥 레이아웃에 넣어 (A∘B)(c) = A(B(c))로 합성한다. 논리적 나눗셈으로 각 축을 타일 안의 좌표와 타일 번호로 나누면 데이터를 옮기지 않고 타일을 자를 수 있다.",
     canonicalHref: "/cs/gpu/cutlass-gemm-hierarchy-and-cute-layouts#cute-layout",
   },
   "cute-thread-value-partitioning": {
@@ -23151,7 +23151,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "CuTe thread layout · value layout · partitioning",
     aliases: ["Thread Layout", "Value Layout", "Partitioning", "TV layout", "partition_S", "partition_C", "local_partition"],
     definition:
-      "Thread 하나가 명령 한 번에 드는 원소 모양(value layout)과 그 단위를 어느 thread 가 tile 의 어느 자리에서 맡는지(thread layout)를 곱해 (thread, value)→tile 좌표 의 TV layout 을 만들고, 그 layout 으로 tensor 를 잘라 thread 하나의 몫만 남기는 CuTe 의 분배 절차입니다.",
+      "명령 한 번에 맡을 원소를 나타내는 값 레이아웃과 각 스레드가 맡을 자리를 나타내는 스레드 레이아웃을 곱한다. 이렇게 만든 TV 레이아웃에서 스레드와 값 번호로 타일 좌표를 구하면 텐서에서 각자 맡은 부분만 남길 수 있다.",
     canonicalHref: "/cs/gpu/cutlass-gemm-hierarchy-and-cute-layouts#tv-partition",
   },
   "cute-copy-and-mma-atoms": {
@@ -23161,7 +23161,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "CuTe copy atom · MMA atom",
     aliases: ["Copy Atom", "MMA Atom", "Copy_Atom", "MMA_Atom", "Copy_Traits", "MMA_Traits"],
     definition:
-      "Hardware 명령 하나(cp.async·ldmatrix·mma.sync·wgmma)가 옮기거나 계산하는 원소를 source·destination 또는 A·B·C 각각의 TV layout 으로 적고 명령 호출과 묶어 둔 CuTe 의 최소 단위로, thread layout 으로 펼치면 TiledCopy·TiledMMA 가 되어 mainloop 의 copy·gemm 호출에 들어갑니다.",
+      "아톰은 cp.async와 ldmatrix, mma.sync와 wgmma 같은 명령 한 번에 필요한 배치와 명령 호출을 묶는다. 복사는 출발지와 도착지, 행렬곱은 A와 B, C의 TV 레이아웃을 쓴다. 이를 스레드 배치에 맞춰 펼친 TiledCopy와 TiledMMA를 주 반복문에서 사용한다.",
     canonicalHref: "/cs/gpu/cutlass-gemm-hierarchy-and-cute-layouts#tv-partition",
   },
   "shared-memory-swizzle-layout": {
@@ -23171,7 +23171,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Swizzled shared-memory layout · Swizzle<B,M,S>",
     aliases: ["Swizzled Layout", "Swizzle", "XOR swizzle", "Smem swizzle"],
     definition:
-      "원소의 논리 좌표는 두고 물리 offset 의 chunk 번호 bit 를 행 번호 bit 와 XOR 해, 같은 순간에 읽히는 행들이 서로 다른 bank 에 떨어지게 하는 자기 역함수 layout 으로, CuTe 는 Swizzle<B,M,S> 를 shape·stride layout 바깥에 합성해 하나의 layout 으로 다룹니다.",
+      "스위즐은 논리 좌표를 유지하면서 실제로 저장할 묶음 번호의 비트와 행 번호의 비트를 XOR로 섞는다. 동시에 읽는 행을 서로 다른 뱅크에 놓고 같은 연산을 한 번 더 하면 원래 위치로 돌아간다. CuTe에서는 Swizzle<B,M,S>를 크기와 간격으로 만든 레이아웃 바깥에 합성한다.",
     canonicalHref: "/cs/gpu/cutlass-gemm-hierarchy-and-cute-layouts#swizzle",
   },
   "gpu-cache-levels-l1-l2": {
@@ -23293,7 +23293,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "CUTLASS CollectiveMma · CollectiveEpilogue contract",
     aliases: ["Collective Mainloop", "Collective Epilogue", "CollectiveEpilogue", "DispatchPolicy", "CollectiveBuilder", "Warp specialization"],
     definition:
-      "이미 배정된 output tile 하나에서 tile·cluster·stage·copy·MMA policy를 고정해 A·B를 옮기고 K 전체를 계산하는 CollectiveMma와, accumulator에 visitor 연산을 적용해 D를 쓰는 CollectiveEpilogue의 계약입니다. 어느 tile을 맡을지는 scheduler가 따로 정합니다.",
+      "스케줄러가 배정한 타일에서 CollectiveMma는 타일과 클러스터 모양, 단계 수, 복사와 MMA 규칙에 따라 A와 B를 옮기고 K 전체를 계산한다. CollectiveEpilogue는 누산값에 방문자의 연산을 적용하고 D를 쓴다.",
     canonicalHref: "/cs/gpu/cutlass-collectives-and-tile-schedulers#collectives",
   },
   "gemm-pipeline-stage-count": {
@@ -23303,7 +23303,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "GEMM pipeline depth · stage count",
     aliases: ["Pipeline Depth", "Stage Count", "StageCount", "StageCountAuto", "StageCountAutoCarveout", "Multistage pipeline"],
     definition:
-      "Shared memory 에 동시에 들어 있는 A·B tile 의 벌 수로, producer 가 S−1 벌을 앞서 발행해 global 읽기 지연을 계산 뒤로 숨기며, 자동 계산은 (용량 − carveout) 을 A·B tile bytes 에 barrier 몫을 더한 한 벌 크기로 나눈 몫으로 정합니다.",
+      "단계 수 S는 공유 메모리에 A와 B의 타일을 몇 벌까지 동시에 둘 수 있는지를 나타낸다. S−1벌까지 앞서 요청하면 전역 메모리 읽기를 계산과 겹칠 수 있다. 자동 계산에서는 예약분을 뺀 용량을 정렬한 입력 한 벌과 배리어의 크기를 합친 값으로 나눈다.",
     canonicalHref: "/cs/gpu/cutlass-collectives-and-tile-schedulers#pipeline-stages",
   },
   "cutlass-tile-scheduler": {
@@ -23313,7 +23313,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "CUTLASS tile scheduler · raster order · tile swizzle",
     aliases: ["Tile Scheduler", "TileScheduler", "Raster order", "Threadblock swizzle", "Threadblock rasterization"],
     definition:
-      "Output tile 격자를 어느 threadblock 이 어떤 순서로 맡을지 정하는 kernel 부품으로, linear tile 번호를 cluster rank·raster 방향(AlongM/AlongN)·swizzle 묶음 크기에 따라 (m, n, l) 좌표로 풀어 같은 시간에 L2 에 있는 A·B 조각의 재사용을 높입니다.",
+      "타일 스케줄러는 어느 블록이 어떤 순서로 출력 타일을 맡을지 정한다. 클러스터 안의 순번과 M 또는 N 방향의 방문 순서, 묶음 크기를 반영해 타일 번호를 (m,n,l) 좌표로 푼다. 순서를 고르면 L2에 남은 입력을 다시 쓸 기회를 늘릴 수 있다.",
     canonicalHref: "/cs/gpu/cutlass-collectives-and-tile-schedulers#tile-scheduler",
   },
   "persistent-tile-scheduler-loop": {
@@ -23323,7 +23323,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Persistent tile scheduler loop",
     aliases: ["Persistent Tile Scheduler", "PersistentTileSchedulerSm90", "StaticPersistentTileScheduler", "advance_to_next_work"],
     definition:
-      "고정된 수의 worker threadblock이 tile 하나의 mainloop·epilogue를 끝낸 뒤 linear index에 grid 크기를 더해 다음 tile을 맡는 정적 persistent loop입니다. Blackwell에서는 아직 실행되지 않은 block index를 가져오는 Cluster Launch Control 동적 scheduler도 별도 선택지입니다.",
+      "정적 배정에서는 정해진 수의 블록이 타일의 주 반복문과 에필로그를 마친 뒤 번호에 그리드 크기를 더해 다음 타일을 찾는다. 블랙웰에서는 클러스터 실행 제어로 아직 시작하지 않은 블록 번호를 동적으로 가져올 수도 있다.",
     canonicalHref: "/cs/gpu/cutlass-collectives-and-tile-schedulers#tile-scheduler",
   },
   "gemm-wave-quantization": {
@@ -23333,7 +23333,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Wave quantization",
     aliases: ["Tail effect", "Quantization efficiency", "Partial wave"],
     definition:
-      "Output tile을 worker grid 크기만큼씩 wave로 배정할 때 tile 수가 grid의 배수가 아니면 마지막 wave의 빈 slot만큼 worker가 노는 낭비입니다. 효율은 T/(⌈T/g⌉·g)이며 20 tile·worker 8이면 20/24=83.3%입니다.",
+      "타일을 블록 수만큼씩 배정할 때 타일 수가 블록 수의 배수로 나눠떨어지지 않으면 마지막 차례에 쉬는 블록이 생긴다. 채운 자리의 비율은 T/(⌈T/g⌉ × g)다. 타일 20개에 블록이 8개면 20 ÷ 24로 약 83.3%다.",
     canonicalHref: "/cs/gpu/cutlass-collectives-and-tile-schedulers#tile-scheduler",
   },
   "stream-k-decomposition": {
@@ -23343,7 +23343,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Stream-K work decomposition",
     aliases: ["Stream-K", "StreamK", "Work-centric decomposition", "Stream-K fixup", "Data-parallel + Stream-K hybrid"],
     definition:
-      "모든 output tile의 K-iteration을 한 줄로 펴 worker grid에 균등하게 나누고, worker 경계에 걸린 tile의 partial accumulator를 workspace와 barrier로 합쳐 마지막 unit만 epilogue를 실행하게 하는 분해입니다. Scheduling 빈 slot 대신 fixup 비용이 생깁니다.",
+      "Stream-K는 모든 출력 타일의 K 반복을 한 줄로 펼쳐 블록에 고르게 나눈다. 이 예에서는 블록 사이의 경계에 걸린 타일의 부분합을 작업 공간과 배리어로 주고받고 마지막 구간만 에필로그를 실행한다. 빈자리는 줄어도 합치는 비용은 든다.",
     canonicalHref: "/cs/gpu/cutlass-collectives-and-tile-schedulers#stream-k",
   },
   "cutlass-cluster-launch-multicast": {
@@ -23353,7 +23353,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Cluster launch · ClusterShape · TMA multicast",
     aliases: ["Cluster Launch", "ClusterShape", "TMA multicast", "__cluster_dims__", "cudaLaunchAttributeClusterDimension"],
     definition:
-      "Threadblock 여러 개를 같은 GPC에 함께 올리고, 이웃 CTA가 공유하는 완전한 A 또는 B tile 한 번의 TMA 전송으로 여러 CTA의 shared memory를 채우는 방법입니다. 각 CTA가 tile의 절반만 읽는 방식이 아닙니다.",
+      "여러 블록을 같은 GPC에 함께 올리고 공통으로 쓰는 A나 B 타일을 TMA로 한 번에 보낸다. 이웃한 블록의 공유 메모리에 각각 온전한 타일 하나씩 들어간다.",
     canonicalHref: "/cs/gpu/cutlass-collectives-and-tile-schedulers#cluster-multicast",
   },
   "cutlass-profiler-autotuning": {
@@ -23363,7 +23363,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "CUTLASS autotuning via cutlass_profiler",
     aliases: ["CUTLASS Autotuning", "cutlass_profiler", "CUTLASS_LIBRARY_KERNELS", "Kernel selection"],
     definition:
-      "빌드에 포함된 tile·stage·cluster·scheduler·raster 후보의 정확도를 먼저 검증하고 cutlass_profiler와 반복 harness로 shape별 성능을 측정해 dispatch 표를 만드는 절차입니다. 설명용 16개 조합이 모든 빌드의 고정 후보 수라는 뜻은 아닙니다.",
+      "빌드에 포함된 타일, 단계 수, 클러스터, 스케줄러와 방문 방향의 조합에서 정확도를 검증한다. cutlass_profiler와 별도 측정 도구로 크기별 실행 시간을 여러 번 재고 선택표를 만든다. 후보가 16개인 것은 이 예에서 정한 조건이다.",
     canonicalHref: "/cs/gpu/cutlass-collectives-and-tile-schedulers#autotuning",
   },
   "attention-kernel-stage-anatomy": {
@@ -24641,7 +24641,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Warp specialization · producer/consumer warp roles",
     aliases: ["Producer Warp", "Consumer Warp", "Specialized Warp Pipeline", "Warp-specialized kernel", "Producer warpgroup", "Consumer warpgroup", "Ping-pong schedule", "WarpGroupRole"],
     definition:
-      "한 threadblock 의 warp 를 global→shared memory 이동만 내는 producer 와 shared memory 로 계산만 하는 consumer 로 나눠, 한쪽의 wait 가 다른 쪽을 멈추지 않게 하고 setmaxnreg 로 producer 의 register 를 consumer 에게 넘기는 kernel 구조입니다.",
+      "한 블록 안에서 전역 메모리의 값을 공유 메모리로 옮기는 생산자와 그 값으로 계산하는 소비자를 나눈다. 한쪽이 기다려도 다른 쪽이 계속 일할 수 있다. setmaxnreg로 생산자가 내놓은 레지스터를 소비자가 쓸 수 있게 한다.",
     canonicalHref: "/cs/gpu/warp-specialization-and-async-pipelines#warp-specialization",
   },
   "cp-async-and-async-proxy": {
@@ -24651,7 +24651,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Asynchronous copy · cp.async · async proxy",
     aliases: ["Async Copy", "cp.async", "Asynchronous Memory Transfer", "Asynchronous Execution", "Asynchronous copy", "cp.async.commit_group", "cp.async.wait_group", "async proxy", "fence.proxy.async", "memcpy_async"],
     definition:
-      "명령을 낸 thread 가 도착을 기다리지 않고 다음 명령으로 넘어가며 global 에서 shared memory 로 register 를 거치지 않고 데이터를 옮기는 이동으로, cp.async 는 thread 당 4·8·16 B 를 옮기고 완료를 commit_group·wait_group 으로 세며, bulk 계열은 별도의 async proxy 로 memory 에 접근해 일반 접근과 사이에 fence.proxy.async 가 필요합니다.",
+      "비동기 복사는 전역 메모리에서 공유 메모리로 값을 직접 옮긴다. 스레드는 도착을 기다리지 않고 다음 명령을 낼 수 있다. cp.async는 스레드마다 4바이트, 8바이트 또는 16바이트씩 요청하고 commit_group과 wait_group으로 완료를 확인한다. 대량 복사에서 일반 스레드가 쓴 값을 읽을 때는 fence.proxy.async로 순서를 정한다.",
     canonicalHref: "/cs/gpu/warp-specialization-and-async-pipelines#async-copy",
   },
   "tma-bulk-async-copy": {
@@ -24661,7 +24661,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "TMA bulk tensor copy · tensor map descriptor",
     aliases: ["Tensor Memory Accelerator (TMA)", "TMA", "TMA Descriptor", "Tensor map", "cp.async.bulk.tensor", "cuTensorMapEncodeTiled", "Multidimensional Tensor Copy", "Bulk asynchronous copy", "CUtensorMap"],
     definition:
-      "Host 가 cuTensorMapEncodeTiled 로 만든 128 B tensor map(원소 형식·1~5 차원 크기와 stride·box 크기·swizzle·경계 채움)을 받아 device 의 thread 하나가 cp.async.bulk.tensor 한 명령으로 box 하나를 global 과 shared memory 사이에 통째로 옮기고, 완료를 mbarrier 의 transaction byte 로 알리는 Hopper 의 hardware 주소 생성 copy 입니다.",
+      "호스트가 cuTensorMapEncodeTiled로 원소 형식과 1~5개 축의 크기와 간격, 전송 구역과 스위즐, 경계 밖 처리 방식을 128바이트 맵에 담는다. 호퍼의 스레드 하나가 cp.async.bulk.tensor로 한 구역을 요청하면 TMA가 주소를 계산해 옮긴다. 공유 메모리로 가져올 때 mbarrier로 도착량을 알린다.",
     canonicalHref: "/cs/gpu/warp-specialization-and-async-pipelines#async-copy",
   },
   "warpgroup-wgmma": {
@@ -24671,7 +24671,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Warpgroup · wgmma.mma_async",
     aliases: ["Warpgroup", "Warpgroup MMA (WGMMA)", "WGMMA", "wgmma.mma_async", "Warp group", "setmaxnreg", "wgmma.wait_group"],
     definition:
-      "Warp 번호가 4 의 배수에서 시작하는 연속한 warp 4개(128 thread)의 묶음과, 그 128 thread 가 함께 발행해 A·B 를 shared memory 의 matrix descriptor 로 직접 읽고 64×N(N 8~256)×16 을 tensor core 에서 계산해 accumulator 만 register 에 두는 Hopper 의 비동기 MMA 명령입니다.",
+      "4의 배수인 번호에서 시작해 연속한 워프 네 개로 그룹을 만든다. 스레드 128개가 함께 wgmma를 실행한다. 이 호퍼 예에서는 기술자로 공유 메모리의 A와 B를 읽고 텐서 코어가 64 × N × 16을 계산한 뒤 레지스터에 누산한다. N은 8~256이다.",
     canonicalHref: "/cs/gpu/warp-specialization-and-async-pipelines#warpgroup-wgmma",
   },
   "multi-stage-smem-pipeline": {
@@ -24681,7 +24681,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Multi-stage shared-memory pipeline · double/triple buffering",
     aliases: ["Multi-Stage Pipeline", "Double Buffering", "Triple Buffering", "Pipeline Stage (GPU kernel)", "Stage ring buffer", "Circular smem buffer", "smem stage"],
     definition:
-      "Shared memory 를 같은 크기의 stage S 개로 나눠 ring 처럼 돌려 쓰며 producer 가 S−1 개 tile 을 앞서 채우고 consumer 가 뒤따르는 구조로, S=2 가 double buffering, S=3 이 triple buffering 이고 load 지연 L 과 계산 시간 C 에 대해 S ≥ ⌈L/C⌉+1 이면 지연이 숨습니다.",
+      "공유 메모리를 같은 크기의 S칸으로 나눠 돌려 쓴다. 생산자가 최대 S−1벌 앞서 요청하고 소비자가 따라 읽는다. 두 칸이면 이중, 세 칸이면 삼중 버퍼다. 계산 시간 C마다 새 입력이 이어서 오면 ⌈L/C⌉+1칸으로 도착 시간 L을 가릴 수 있다.",
     canonicalHref: "/cs/gpu/warp-specialization-and-async-pipelines#stage-pipeline",
   },
   "mbarrier-async-pipeline-handshake": {
@@ -24691,7 +24691,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "mbarrier full/empty handshake · transaction bytes · phase",
     aliases: ["mbarrier", "Asynchronous transaction barrier", "full barrier", "empty barrier", "expect_tx", "complete_tx", "phase bit", "PipelineTmaAsync", "producer_acquire", "consumer_release"],
     definition:
-      "Stage 마다 shared memory 의 mbarrier 두 개를 두어 full barrier 는 producer 의 도착과 expect_tx 로 적은 byte 가 TMA 의 complete_tx 로 모두 차감될 때 phase 를 뒤집어 consumer 를 풀고, empty barrier 는 consumer 의 도착으로 producer 를 푸는 손잡이이며 ring 이 한 바퀴 돌 때마다 기다릴 phase 가 0 과 1 을 오갑니다.",
+      "각 칸의 full과 empty는 공유 메모리에 놓인 mbarrier다. 생산자가 도착하고 expect_tx에 적은 양을 TMA가 complete_tx로 모두 빼면 소비자가 읽는다. 소비자들이 empty에 알리면 생산자가 다시 쓸 수 있다. 한 바퀴마다 차례 0과 1을 번갈아 확인한다.",
     canonicalHref: "/cs/gpu/warp-specialization-and-async-pipelines#mbarrier-handshake",
   },
   "software-pipelining-latency-amortization": {
@@ -24701,7 +24701,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "Software pipelining · latency amortization",
     aliases: ["Software Pipelining", "Latency Amortization", "Loop software pipelining", "Prologue/steady-state/epilogue"],
     definition:
-      "반복 i 의 load 와 반복 i−1 의 계산을 같은 시점에 놓아 서로 다른 반복의 일이 동시에 진행되게 하는 loop 변환으로, pipeline 이 차면 load 지연 L 이 첫 tile 에서 한 번만 드러나고 나머지 tile 은 max(L, C) 씩 가므로 T 개 tile 의 시간이 T(L+C) 에서 L + T·max(L, C) 로 줄어드는 효과를 latency amortization 이라 부릅니다.",
+      "i번째 입력을 가져오는 동안 i−1번째 입력으로 계산한다. T벌을 순서대로 처리하면 T(L+C)가 걸린다. 첫 도착 이후 C마다 새 입력을 받으면 L+TC가 걸린다. 전송 간격까지 L로 제한될 때 보수적으로 잡은 시간은 L+T × max(L,C)다.",
     canonicalHref: "/cs/gpu/warp-specialization-and-async-pipelines#software-pipelining",
   },
   "inference-optimization-layer-map": {
@@ -52321,11 +52321,11 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   },
   { from: "gpu-memory-traffic-hierarchy", to: "gpu-kernel-fusion-io-boundary", relation: "prerequisite", reason: "중간값을 레지스터와 공유 메모리, L2, HBM 중 어디서 넘기느냐에 따라 줄일 수 있는 전송량이 달라진다." },
   { from: "cuda-host-device-kernel-lifecycle", to: "gpu-kernel-fusion-io-boundary", relation: "prerequisite", reason: "여러 번 실행을 요청할 때 요청 사이의 의존 관계를 판단할 기준이 된다." },
-  { from: "gpu-kernel-fusion-io-boundary", to: "gpu-megakernel-resource-tradeoff", relation: "extends", reason: "동형 elementwise 경계를 이질적 multi-stage scheduling envelope로 확장합니다." },
+  { from: "gpu-kernel-fusion-io-boundary", to: "gpu-megakernel-resource-tradeoff", relation: "extends", reason: "같은 방식으로 원소를 다루는 연산에서 출발해 성격이 다른 여러 단계까지 한 커널로 묶는다." },
   { from: "gpu-register-live-range-pressure", to: "gpu-megakernel-resource-tradeoff", relation: "constrains", reason: "단계를 합치면 값의 생존 구간이 겹쳐 동시 배치 수가 줄고 스필이 늘어날 수 있다." },
   { from: "gpu-latency-hiding-occupancy", to: "gpu-megakernel-resource-tradeoff", relation: "constrains", reason: "레지스터와 공유 메모리를 더 쓰면 대기를 숨길 기회가 줄 수 있다." },
-  { from: "gpu-kernel-fusion-io-boundary", to: "gpu-fusion-roi-boundary", relation: "evaluates", reason: "요청량 절감이 실제 traffic과 end-to-end 개선으로 이어졌는지 평가합니다." },
-  { from: "gpu-megakernel-resource-tradeoff", to: "gpu-fusion-roi-boundary", relation: "evaluates", reason: "Resource와 scheduling 손실을 traffic·launch 이익과 paired 비교합니다." },
+  { from: "gpu-kernel-fusion-io-boundary", to: "gpu-fusion-roi-boundary", relation: "evaluates", reason: "요청량이 줄어든 만큼 실제 전송량과 전체 실행 시간도 줄었는지 확인한다." },
+  { from: "gpu-megakernel-resource-tradeoff", to: "gpu-fusion-roi-boundary", relation: "evaluates", reason: "같은 작업에서 자원과 작업 배치의 손해를 전송량과 실행 요청에서 얻은 이득과 비교한다." },
   {
     from: "gpu-register-resource-release-gate",
     to: "gpu-fusion-roi-boundary",
@@ -52345,7 +52345,7 @@ const BASE_KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "gpu-persistent-kernel-work-queue",
     relation: "contrasts",
     reason:
-      "Megakernel의 stage fusion 범위와 persistent kernel의 lifetime·work-supply 범위를 구분합니다.",
+      "거대 커널은 어느 단계까지 합칠지를 정한다. 상주 커널은 얼마나 오래 일하고 다음 작업을 어떻게 받을지를 정한다.",
   },
   {
     from: "gpu-persistent-kernel-work-queue",
@@ -78152,11 +78152,11 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     reason:
       "일반 candidate trace에 entity extraction·graph build·hop traversal·community summary라는 실패 지점을 더해 넓힌다.",
   },
-  { from: "gpu-kernel-fusion-io-boundary", to: "gpu-kernel-authoring-abstraction-stack", relation: "prerequisite", reason: "줄일 boundary를 먼저 고정한 뒤 표현 도구를 고릅니다." },
-  { from: "cute-layout-atom-algebra", to: "cutlass-collective-gemm-composition", relation: "prerequisite", reason: "Layout·copy/MMA atoms가 CUTLASS components의 tile-level 구성 개념을 제공합니다." },
-  { from: "cutlass-collective-gemm-composition", to: "gpu-kernel-authoring-abstraction-stack", relation: "extends", reason: "Reusable linear-algebra components라는 authoring lane을 구체화합니다." },
-  { from: "triton-block-programming-model", to: "gpu-kernel-authoring-abstraction-stack", relation: "contrasts", reason: "Compiler-owned blocked data-flow와 layout을 더 직접 소유하는 lane을 대비합니다." },
-  { from: "gpu-kernel-authoring-abstraction-stack", to: "gpu-kernel-abstraction-release-gate", relation: "evaluates", reason: "동일 algorithm 후보를 target matrix에서 correctness와 generated artifact로 비교합니다." },
+  { from: "gpu-kernel-fusion-io-boundary", to: "gpu-kernel-authoring-abstraction-stack", relation: "prerequisite", reason: "어느 연산 사이의 비용을 줄일지 정한 뒤 표현할 도구를 고른다." },
+  { from: "cute-layout-atom-algebra", to: "cutlass-collective-gemm-composition", relation: "prerequisite", reason: "배치와 복사 및 행렬 곱셈 누산의 기본 연산으로 CUTLASS의 부품을 타일 단위로 구성한다." },
+  { from: "cutlass-collective-gemm-composition", to: "gpu-kernel-authoring-abstraction-stack", relation: "extends", reason: "재사용할 수 있는 선형대수 부품으로 구현하는 방법을 구체적으로 살펴본다." },
+  { from: "triton-block-programming-model", to: "gpu-kernel-authoring-abstraction-stack", relation: "contrasts", reason: "컴파일러가 블록의 데이터 흐름을 맡는 방식과 개발자가 배치를 더 직접 정하는 방식을 비교한다." },
+  { from: "gpu-kernel-authoring-abstraction-stack", to: "gpu-kernel-abstraction-release-gate", relation: "evaluates", reason: "같은 알고리즘을 여러 방식으로 구현한 뒤 대상 환경마다 정답과 생성된 코드를 비교한다." },
   {
     from: "gpu-register-resource-release-gate",
     to: "gpu-kernel-abstraction-release-gate",
@@ -79286,7 +79286,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     reason:
       "실제 기계어인 SASS가 바뀌었는지 살펴야 측정 차이가 코드 변경 때문인지 변동 때문인지 판단할 수 있다.",
   },
-  { from: "triton-block-programming-model", to: "triton-program-instance-grid", relation: "prerequisite", reason: "Program 이 thread 가 아니라 value block 을 다룬다는 모델이 있어야 instance·pid·BLOCK_SIZE 의 역할이 정해집니다." },
+  { from: "triton-block-programming-model", to: "triton-program-instance-grid", relation: "prerequisite", reason: "프로그램 하나가 값의 블록을 다룬다는 점에서 인스턴스와 프로그램 번호, 블록 크기의 역할을 이해할 수 있다." },
   { from: "cuda-global-index", to: "triton-program-instance-grid", relation: "contrasts", reason: "CUDA는 blockIdx와 threadIdx로 원소 하나의 번호를 만든다. Triton은 pid와 arange로 블록 전체의 위치를 구한다." },
   { from: "triton-program-instance-grid", to: "triton-masked-block-memory-access", relation: "prerequisite", reason: "Block 모양의 offsets 가 있어야 같은 모양의 mask 를 만들어 load·store 에 넘길 수 있습니다." },
   { from: "cuda-gemm-edge-predication", to: "triton-masked-block-memory-access", relation: "contrasts", reason: "CUDA 행렬곱에서 스레드마다 검사하던 범위를 트라이튼에서는 블록 연산의 마스크로 지정할 수 있다." },
@@ -79303,23 +79303,23 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "triton-launch-meta-parameters", to: "triton-compiler-pipeline", relation: "constrains", reason: "num_warps 는 layout 의 warp 배분을, num_stages 는 pipeline pass 의 단계 수를 정합니다." },
   { from: "hopper-tma-producer-consumer-pipeline", to: "cuda-vs-triton-tradeoff", relation: "constrains", reason: "TMA 전송을 직접 요청하고 워프별 역할을 지정할 수 있는지는 CUDA와 트라이톤에서 제어할 수 있는 범위를 비교하는 기준이다." },
   { from: "triton-compiler-pipeline", to: "cuda-vs-triton-tradeoff", relation: "constrains", reason: "Compiler pass 가 인식하는 패턴 범위가 Triton 쪽 제어 범위와 성능 재현 조건의 상한입니다." },
-  { from: "cuda-vs-triton-tradeoff", to: "gpu-kernel-abstraction-release-gate", relation: "prerequisite", reason: "세 축의 비교 결과가 있어야 library·DSL·custom CUDA 후보를 target matrix 에서 채택하는 gate 를 돌릴 수 있습니다." },
+  { from: "cuda-vs-triton-tradeoff", to: "gpu-kernel-abstraction-release-gate", relation: "prerequisite", reason: "세 가지 기준으로 비교한 뒤 대상 환경에서 라이브러리와 전용 언어, 직접 짠 CUDA 중 어떤 구현을 채택할지 정한다." },
   { from: "triton-jit-specialization", to: "cuda-vs-triton-tradeoff", relation: "constrains", reason: "Variant 수가 첫 호출 컴파일 시간과 cache 크기로 나타나므로 컴파일 시점 축의 비용을 정합니다." },
   { from: "cuda-gemm-tile-reuse-budget", to: "cutlass-gemm-tile-hierarchy", relation: "prerequisite", reason: "공유 메모리에 올린 값을 몇 번 쓰는지 계산하면 메모리 계층마다 값을 다시 쓸 거리가 달라 세 단계로 나누는 이유가 보인다." },
   { from: "cuda-warp-simt", to: "tensor-core-mma-instruction", relation: "prerequisite", reason: "워프 전체가 함께 발행하는 MMA 명령을 이해하려면 워프와 레인을 먼저 구별해야 한다." },
-  { from: "tensor-core-mma-instruction", to: "cutlass-gemm-tile-hierarchy", relation: "constrains", reason: "명령의 M×N×K 모양이 가장 안쪽 tile 을 정하고 warp tile 이 그 배수가 되어야 합니다." },
-  { from: "cutlass-gemm-tile-hierarchy", to: "gemm-mainloop-and-epilogue", relation: "prerequisite", reason: "Mainloop 한 k-iteration 은 세 tile 층을 한 칸씩 내려가는 순서이며 epilogue 는 fragment 모양의 accumulator 를 되돌립니다." },
+  { from: "tensor-core-mma-instruction", to: "cutlass-gemm-tile-hierarchy", relation: "constrains", reason: "한 명령이 처리하는 M과 N, K가 가장 작은 타일의 크기를 정한다. 워프가 맡은 범위는 각 크기의 배수여야 한다." },
+  { from: "cutlass-gemm-tile-hierarchy", to: "gemm-mainloop-and-epilogue", relation: "prerequisite", reason: "주 반복문은 K를 한 번 진행할 때 세 단계의 타일을 따라 값을 옮긴다. 에필로그는 레인에 흩어진 부분합을 모아 결과로 쓴다." },
   { from: "gpu-latency-hiding-occupancy", to: "gemm-mainloop-and-epilogue", relation: "constrains", reason: "전역 메모리 읽기 지연을 숨기려면 계산을 반복하는 동안 공유 메모리에 여러 단계의 공간을 두고 복사를 미리 요청한다." },
-  { from: "cute-layout-atom-algebra", to: "cute-layout-function", relation: "extends", reason: "선택 층의 지도에서 CuTe 가 layout algebra 를 쓴다고만 말한 것을 shape·stride 함수의 정의로 확장합니다." },
-  { from: "cute-layout-function", to: "cute-layout-composition-tiling", relation: "prerequisite", reason: "합성과 divide 는 layout 이 정수 함수라는 성질 위에서 정의됩니다." },
-  { from: "cute-layout-composition-tiling", to: "cute-thread-value-partitioning", relation: "prerequisite", reason: "TV layout 은 thread layout 과 value layout 의 곱이며 partitioning 은 그 layout 으로 tensor 를 나누는 합성입니다." },
-  { from: "cute-thread-value-partitioning", to: "cute-copy-and-mma-atoms", relation: "produces", reason: "Atom 은 명령 하나의 TV layout 을 고정해 둔 것이고 thread layout 으로 펼치면 TiledCopy·TiledMMA 가 됩니다." },
-  { from: "tensor-core-mma-instruction", to: "cute-copy-and-mma-atoms", relation: "prerequisite", reason: "MMA atom 의 A·B·C layout 은 명령이 고정한 fragment 규칙을 shape·stride 로 옮겨 적은 것입니다." },
-  { from: "cute-copy-and-mma-atoms", to: "gemm-mainloop-and-epilogue", relation: "produces", reason: "Mainloop 의 copy·gemm 호출이 받는 인자가 TiledCopy·TiledMMA 입니다." },
+  { from: "cute-layout-atom-algebra", to: "cute-layout-function", relation: "extends", reason: "CuTe가 레이아웃 연산을 쓴다는 앞의 설명을 크기와 간격으로 위치를 계산하는 함수로 구체화한다." },
+  { from: "cute-layout-function", to: "cute-layout-composition-tiling", relation: "prerequisite", reason: "레이아웃이 정수를 받는 함수라서 합성하고 나눌 수 있다." },
+  { from: "cute-layout-composition-tiling", to: "cute-thread-value-partitioning", relation: "prerequisite", reason: "TV 레이아웃은 스레드와 값의 레이아웃을 곱해 만든다. 이를 텐서의 레이아웃과 합성해 각자의 몫을 나눈다." },
+  { from: "cute-thread-value-partitioning", to: "cute-copy-and-mma-atoms", relation: "produces", reason: "아톰은 명령 하나의 TV 레이아웃을 정한다. 이를 스레드 배치에 맞춰 펼치면 TiledCopy와 TiledMMA가 된다." },
+  { from: "tensor-core-mma-instruction", to: "cute-copy-and-mma-atoms", relation: "prerequisite", reason: "MMA 아톰의 A와 B, C 레이아웃은 명령이 정한 조각의 배치를 크기와 간격으로 나타낸다." },
+  { from: "cute-copy-and-mma-atoms", to: "gemm-mainloop-and-epilogue", relation: "produces", reason: "주 반복문은 복사와 행렬곱을 호출할 때 TiledCopy와 TiledMMA를 인자로 넘긴다." },
   { from: "cuda-shared-bank-conflict", to: "shared-memory-swizzle-layout", relation: "prerequisite", reason: "ldmatrix가 여덟 행을 읽을 때 생기는 뱅크 충돌을 줄이기 위해 주소 배치를 재배열한다." },
-  { from: "cute-layout-composition-tiling", to: "shared-memory-swizzle-layout", relation: "prerequisite", reason: "Swizzle 은 offset→offset bijection 을 shape·stride layout 바깥에 합성한 것입니다." },
+  { from: "cute-layout-composition-tiling", to: "shared-memory-swizzle-layout", relation: "prerequisite", reason: "스위즐은 저장 위치끼리 일대일로 바꾸는 함수를 크기와 간격으로 만든 레이아웃의 바깥에 합성한다." },
   { from: "shared-memory-swizzle-layout", to: "hopper-tma-producer-consumer-pipeline", relation: "constrains", reason: "TMA로 옮긴 타일을 ldmatrix와 wgmma가 읽을 때는 디스크립터의 주소 재배열 방식과 실제 데이터 배치가 맞아야 한다." },
-  { from: "gemm-mainloop-and-epilogue", to: "cutlass-collective-gemm-composition", relation: "prerequisite", reason: "Collective mainloop·epilogue 는 이 두 구간을 tile·copy·MMA policy 로 조립한 상위 단위입니다." },
+  { from: "gemm-mainloop-and-epilogue", to: "cutlass-collective-gemm-composition", relation: "prerequisite", reason: "주 반복문과 에필로그를 구성하는 컬렉티브는 각 구간에 타일과 복사, MMA 규칙을 조합한다." },
   {
     from: "gpu-memory-traffic-hierarchy",
     to: "gpu-cache-levels-l1-l2",
@@ -79460,25 +79460,25 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     reason:
       "속도를 제한하는 요인별로 필요한 근거를 구분해 병목의 원인 후보를 고른다.",
   },
-  { from: "gemm-mainloop-and-epilogue", to: "cutlass-collective-mainloop-epilogue", relation: "prerequisite", reason: "Collective 는 한 k-iteration 의 copy→mma 순서를 K 전체의 stage pipeline 으로 고정한 class 입니다." },
-  { from: "cutlass-collective-gemm-composition", to: "cutlass-collective-mainloop-epilogue", relation: "extends", reason: "선택 층의 지도에서 collective 를 조합한다고만 말한 것을 template 인자와 producer·consumer 계약으로 확장합니다." },
+  { from: "gemm-mainloop-and-epilogue", to: "cutlass-collective-mainloop-epilogue", relation: "prerequisite", reason: "컬렉티브는 K를 한 번 진행할 때 따르는 복사와 MMA 순서를 K 전체에 걸쳐 단계별로 겹쳐 실행하도록 정한 클래스다." },
+  { from: "cutlass-collective-gemm-composition", to: "cutlass-collective-mainloop-epilogue", relation: "extends", reason: "컬렉티브를 조합한다는 설명에서 더 나아가 템플릿 인자와 복사 쪽과 계산 쪽이 주고받을 신호를 살핀다." },
   { from: "hopper-tma-producer-consumer-pipeline", to: "cutlass-collective-mainloop-epilogue", relation: "prerequisite", reason: "워프별 역할을 나눈 주 반복문에서는 이 경로를 바탕으로 전송과 계산 담당을 정하고 배리어 회차를 맞춘다." },
-  { from: "shared-memory-swizzle-layout", to: "cutlass-collective-mainloop-epilogue", relation: "constrains", reason: "SmemLayoutAtom 의 swizzle 모드가 TMA descriptor 와 일치해야 collective 가 컴파일·동작합니다." },
+  { from: "shared-memory-swizzle-layout", to: "cutlass-collective-mainloop-epilogue", relation: "constrains", reason: "공유 메모리 배치를 정하는 SmemLayoutAtom의 스위즐 설정이 TMA 기술자와 일치해야 컬렉티브가 올바르게 작동한다." },
   { from: "gpu-latency-hiding-occupancy", to: "gemm-pipeline-stage-count", relation: "prerequisite", reason: "다음 단계의 읽기를 미리 요청하면 전역 메모리에서 값을 기다리는 동안 계산할 수 있다." },
   { from: "cuda-shared-scratchpad", to: "gemm-pipeline-stage-count", relation: "constrains", reason: "블록에서 쓸 수 있는 공유 메모리 용량과 캐시와의 배분 설정에 따라 한 번에 둘 수 있는 단계 수가 제한된다." },
-  { from: "gemm-pipeline-stage-count", to: "cutlass-collective-mainloop-epilogue", relation: "constrains", reason: "Stage 수는 DispatchPolicy 의 인자이며 바뀌면 다른 kernel 이 됩니다." },
-  { from: "cutlass-collective-mainloop-epilogue", to: "cutlass-tile-scheduler", relation: "prerequisite", reason: "Scheduler 는 collective 가 처리할 tile 을 어느 threadblock 이 언제 맡을지 정하는 바깥 부품입니다." },
-  { from: "cutlass-tile-scheduler", to: "persistent-tile-scheduler-loop", relation: "extends", reason: "고정된 worker grid를 띄우고 index에 grid 크기를 더하는 loop로 scheduler를 확장합니다." },
-  { from: "gpu-persistent-kernel-work-queue", to: "persistent-tile-scheduler-loop", relation: "prerequisite", reason: "Long-lived worker 가 일을 돌려 받는 일반 계약 위에 tile 격자라는 정적 queue 를 놓은 것입니다." },
-  { from: "persistent-tile-scheduler-loop", to: "gemm-wave-quantization", relation: "produces", reason: "Tile 을 grid 크기 단위의 wave 로 배정하므로 tile 수가 배수가 아니면 마지막 wave 가 빕니다." },
-  { from: "gemm-wave-quantization", to: "stream-k-decomposition", relation: "prerequisite", reason: "Stream-K 가 없애려는 낭비의 정의와 효율식이 wave quantization 입니다." },
-  { from: "split-k-shape-parallelism", to: "stream-k-decomposition", relation: "contrasts", reason: "Split-K 는 모든 tile 의 K 를 같은 수로 잘라 threadblock 을 늘리고, Stream-K 는 grid 를 고정하고 경계 tile 만 자른다." },
-  { from: "persistent-tile-scheduler-loop", to: "stream-k-decomposition", relation: "prerequisite", reason: "Stream-K 는 persistent grid 위에서 각 threadblock 의 iteration 구간을 정하는 scheduler 입니다." },
+  { from: "gemm-pipeline-stage-count", to: "cutlass-collective-mainloop-epilogue", relation: "constrains", reason: "단계 수는 DispatchPolicy가 받는 인자다. 이 수를 바꾸면 다른 커널을 만든다." },
+  { from: "cutlass-collective-mainloop-epilogue", to: "cutlass-tile-scheduler", relation: "prerequisite", reason: "스케줄러가 각 블록에 타일을 배정하면 컬렉티브가 그 타일을 처리한다." },
+  { from: "cutlass-tile-scheduler", to: "persistent-tile-scheduler-loop", relation: "extends", reason: "일정한 수의 블록을 실행하고 현재 번호에 그리드 크기를 더해 다음 타일을 배정한다." },
+  { from: "gpu-persistent-kernel-work-queue", to: "persistent-tile-scheduler-loop", relation: "prerequisite", reason: "오래 머물며 다음 일을 맡는 블록에 타일 격자를 정적인 작업 대기열로 준다." },
+  { from: "persistent-tile-scheduler-loop", to: "gemm-wave-quantization", relation: "produces", reason: "한 차례에 그리드 크기만큼 타일을 배정한다. 타일 수가 그 배수가 아니면 마지막 차례에 빈자리가 남는다." },
+  { from: "gemm-wave-quantization", to: "stream-k-decomposition", relation: "prerequisite", reason: "웨이브 양자화는 Stream-K가 줄이려는 빈자리가 왜 생기고 그 비율을 어떻게 구하는지 설명한다." },
+  { from: "split-k-shape-parallelism", to: "stream-k-decomposition", relation: "contrasts", reason: "Split-K는 모든 타일의 K를 같은 수로 나눠 블록을 늘린다. Stream-K는 그리드 크기를 유지하면서 구간 경계에 걸린 타일만 나눈다." },
+  { from: "persistent-tile-scheduler-loop", to: "stream-k-decomposition", relation: "prerequisite", reason: "Stream-K는 계속 일할 블록 수를 정해 두고 각 블록에 어느 반복 구간을 맡길지 정한다." },
   { from: "hopper-thread-block-cluster-dsm", to: "cutlass-cluster-launch-multicast", relation: "prerequisite", reason: "클러스터와 DSM이 어떻게 동작하는지 알아야 CUTLASS의 ClusterShape와 여러 블록으로 동시에 보내는 전송을 설명할 수 있다." },
-  { from: "cutlass-cluster-launch-multicast", to: "cutlass-collective-mainloop-epilogue", relation: "constrains", reason: "ClusterShape 는 DispatchPolicy 의 인자이며 multicast 가 A·B 의 copy 방식을 바꿉니다." },
-  { from: "cutlass-cluster-launch-multicast", to: "persistent-tile-scheduler-loop", relation: "constrains", reason: "Cluster 를 쓰면 grid 와 tile 번호를 cluster 단위로 세야 합니다." },
-  { from: "cutlass-collective-mainloop-epilogue", to: "cutlass-profiler-autotuning", relation: "produces", reason: "Collective 의 template 인자 공간이 profiler 가 실측하는 후보 공간입니다." },
-  { from: "triton-autotune-search-space", to: "cutlass-profiler-autotuning", relation: "contrasts", reason: "Triton 은 runtime 에 key 마다 config 를 벤치마크하고 CUTLASS 는 빌드·프로파일 단계로 탐색을 밀어 runtime 에 고정 kernel 만 남깁니다." },
+  { from: "cutlass-cluster-launch-multicast", to: "cutlass-collective-mainloop-epilogue", relation: "constrains", reason: "ClusterShape는 DispatchPolicy의 인자다. 멀티캐스트를 쓰면 A나 B를 가져오는 방법이 달라진다." },
+  { from: "cutlass-cluster-launch-multicast", to: "persistent-tile-scheduler-loop", relation: "constrains", reason: "클러스터를 쓰면 그리드 크기와 타일 번호에 클러스터 단위를 반영한다." },
+  { from: "cutlass-collective-mainloop-epilogue", to: "cutlass-profiler-autotuning", relation: "produces", reason: "프로파일러가 비교할 커널은 컬렉티브의 템플릿 인자를 조합해 만든다." },
+  { from: "triton-autotune-search-space", to: "cutlass-profiler-autotuning", relation: "contrasts", reason: "트라이턴은 실행 중에 키별로 후보를 잰다. 이 예의 CUTLASS는 빌드와 프로파일 단계에서 비교를 끝내고 선택한 커널을 실행한다." },
   {
     from: "flash-attention",
     to: "attention-kernel-stage-anatomy",
@@ -79498,7 +79498,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "fused-attention-kernel",
     relation: "extends",
     reason:
-      "인접 연산을 한 kernel 에 묶어 중간 HBM 왕복을 없애는 일반 fusion 경계를 attention 의 matmul–softmax–matmul 에 적용한다.",
+      "이웃한 연산을 묶어 중간값의 HBM 왕복을 줄이는 방법을 어텐션의 행렬 곱셈과 소프트맥스, 다음 행렬 곱셈에 적용한다.",
   },
   {
     from: "online-softmax",
@@ -80919,7 +80919,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "sm-utilization-vs-issue-active", to: "latency-launch-bound-kernel", relation: "evaluates", reason: "SM이 활성화된 시간 비율이 낮으면 워프 대기로 단정하기 전에 그리드 크기와 마지막 블록의 실행 시간, 커널 호출 간격부터 확인한다." },
   { from: "warp-stall-reason-taxonomy", to: "cuda-bottleneck-hypothesis-loop", relation: "evaluates", reason: "가장 흔한 대기 이유를 보고 병목의 원인 후보와 시험할 변경 한 가지를 고른다." },
   { from: "gpu-roofline-peak-achieved", to: "sm-utilization-vs-issue-active", relation: "prerequisite", reason: "최대 처리량 대비 실제 처리량의 비율로 SM의 처리량을 나타내고 이를 세 수준으로 나눠 본다." },
-  { from: "gemm-wave-quantization", to: "batch-1-megakernel-optimization", relation: "prerequisite", reason: "Kernel 마지막 wave 의 빈 SM 시간을 세는 식이 batch-1 에서 tail 이 계산과 같은 크기가 되는 이유의 근거입니다." },
+  { from: "gemm-wave-quantization", to: "batch-1-megakernel-optimization", relation: "prerequisite", reason: "커널의 마지막 차례에 SM이 쉬는 시간을 세면 배치 크기가 1일 때 끝부분의 지연이 계산 시간만큼 길어질 수 있는 이유를 설명할 수 있다." },
   { from: "cuda-graph-capture-replay", to: "batch-1-megakernel-optimization", relation: "constrains", reason: "Graph 로 launch 를 1.3 µs 까지 줄여도 0 이 되지 않고 tail 은 남아 batch-1 의 경계 비용이 그대로 남는다." },
   { from: "batch-1-megakernel-optimization", to: "megakernel-global-scheduling", relation: "produces", reason: "경계 비용이 지배하는 설정에서 forward 전체를 kernel 하나에 넣으면 scheduling 단위가 task 로 바뀝니다." },
   { from: "gpu-persistent-kernel-work-queue", to: "megakernel-global-scheduling", relation: "prerequisite", reason: "Worker 가 queue 에서 task 를 꺼내는 persistent 실행 모델 위에 여러 operator 의 task 를 올린 것이 megakernel 입니다." },
@@ -80934,24 +80934,24 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "sm-subpartition-warp-scheduler", to: "instruction-cache-pressure-control-flow", relation: "prerequisite", reason: "스케줄러가 있는 하위 구역마다 L0 명령 캐시가 하나씩 있는 구조에서 캐시 용량과 코드 크기를 비교한다." },
   { from: "cuda-graph-capture-replay", to: "cuda-graph-vs-megakernel", relation: "prerequisite", reason: "Graph 가 무엇을 지우고 무엇을 남기는지 알아야 megakernel 과 비교할 수 있다." },
   { from: "megakernel-global-scheduling", to: "cuda-graph-vs-megakernel", relation: "prerequisite", reason: "Megakernel 이 경계를 지우는 대가로 떠안는 비용이 비교의 다른 한쪽입니다." },
-  { from: "cross-operator-resource-sharing", to: "gpu-megakernel-resource-tradeoff", relation: "produces", reason: "Fusion 글의 trade-off 장부에 들어가는 occupancy·spill 비용 항이 어디서 생기는지의 mechanism 입니다." },
-  { from: "intra-kernel-vs-inter-kernel-synchronization", to: "gpu-megakernel-resource-tradeoff", relation: "produces", reason: "Trade-off 장부의 synchronization 비용 항이 counter 대기와 barrier 에서 생깁니다." },
-  { from: "cuda-graph-vs-megakernel", to: "gpu-fusion-roi-boundary", relation: "evaluates", reason: "Kernel 당 일의 크기로 graph 와 megakernel 중 무엇을 고를지가 fusion 범위 채택 판단의 입력입니다." },
+  { from: "cross-operator-resource-sharing", to: "gpu-megakernel-resource-tradeoff", relation: "produces", reason: "커널을 합칠 때 점유율이 떨어지고 스필 비용이 생기는 까닭을 살펴본다." },
+  { from: "intra-kernel-vs-inter-kernel-synchronization", to: "gpu-megakernel-resource-tradeoff", relation: "produces", reason: "동기화 비용은 계수기가 조건을 만족하거나 동기화 지점을 통과하기까지 기다리는 데서 생긴다." },
+  { from: "cuda-graph-vs-megakernel", to: "gpu-fusion-roi-boundary", relation: "evaluates", reason: "한 커널이 맡는 일의 양을 보고 그래프와 거대 커널 중에서 고른다. 이 판단에 따라 연산을 묶는 범위도 달라진다." },
   { from: "hopper-tma-producer-consumer-pipeline", to: "warp-specialization-producer-consumer", relation: "extends", reason: "호퍼에서 전송과 계산을 나눈 예를 바탕으로 워프 그룹의 역할을 정하고 레지스터를 반납하는 명령까지 살핀다." },
   { from: "cuda-warp-simt", to: "warp-specialization-producer-consumer", relation: "prerequisite", reason: "워프 번호에 따라 역할을 나눌 때는 워프가 한 명령을 함께 실행하는 단위라는 점부터 살핀다." },
-  { from: "warpgroup-wgmma", to: "warp-specialization-producer-consumer", relation: "constrains", reason: "setmaxnreg 는 warpgroup 단위로만 실행되므로 producer·consumer 의 register 재분배가 warpgroup 경계를 따릅니다." },
+  { from: "warpgroup-wgmma", to: "warp-specialization-producer-consumer", relation: "constrains", reason: "setmaxnreg를 같은 워프 그룹의 모든 워프가 실행하므로 레지스터를 조정하는 경계도 그룹 단위로 잡는다." },
   { from: "cuda-shared-scratchpad", to: "cp-async-and-async-proxy", relation: "prerequisite", reason: "비동기 복사로 값을 옮길 목적지가 같은 블록의 스레드들이 함께 쓰는 공유 메모리다." },
-  { from: "cp-async-and-async-proxy", to: "tma-bulk-async-copy", relation: "extends", reason: "TMA 는 thread 당 16 B 의 cp.async 가 하던 주소 계산을 tensor map 과 hardware 로 옮겨 명령 하나로 box 를 옮깁니다." },
-  { from: "shared-memory-swizzle-layout", to: "tma-bulk-async-copy", relation: "constrains", reason: "Tensor map 의 swizzle 모드가 shared memory 를 읽는 wgmma descriptor 의 swizzle 과 같아야 합니다." },
-  { from: "tensor-core-mma-instruction", to: "warpgroup-wgmma", relation: "extends", reason: "Warp 하나의 mma.sync 를 warp 4개가 shared memory 에서 직접 읽는 64×N 명령으로 키운 것이 wgmma 입니다." },
-  { from: "tma-bulk-async-copy", to: "multi-stage-smem-pipeline", relation: "prerequisite", reason: "Ring 의 각 stage 를 채우는 단위가 TMA 또는 cp.async 의 asynchronous copy 입니다." },
+  { from: "cp-async-and-async-proxy", to: "tma-bulk-async-copy", relation: "extends", reason: "스레드가 cp.async로 16바이트씩 옮길 때 직접 계산하던 주소를 TMA가 텐서 맵에서 구하면 한 명령으로 한 구역을 옮길 수 있다." },
+  { from: "shared-memory-swizzle-layout", to: "tma-bulk-async-copy", relation: "constrains", reason: "텐서 맵에 적힌 스위즐 설정을 공유 메모리를 읽을 wgmma 기술자의 설정과 맞춘다." },
+  { from: "tensor-core-mma-instruction", to: "warpgroup-wgmma", relation: "extends", reason: "mma.sync에 워프 하나가 참여한다면 wgmma에는 네 개가 참여해 공유 메모리에서 직접 읽고 64 × N 크기의 결과를 계산한다." },
+  { from: "tma-bulk-async-copy", to: "multi-stage-smem-pipeline", relation: "prerequisite", reason: "원형 버퍼의 칸마다 TMA나 cp.async로 입력을 비동기로 복사한다." },
   { from: "gpu-latency-hiding-occupancy", to: "multi-stage-smem-pipeline", relation: "prerequisite", reason: "점유율을 높이는 방법과 여러 단계에 걸쳐 전역 메모리 읽기를 계산과 겹치는 방법을 구별한다." },
-  { from: "multi-stage-smem-pipeline", to: "gemm-pipeline-stage-count", relation: "prerequisite", reason: "Ring 의 구조와 ⌈L/C⌉+1 이 있어야 shared memory 예산에서 stage 수를 거꾸로 구하는 산수가 의미를 가집니다." },
+  { from: "multi-stage-smem-pipeline", to: "gemm-pipeline-stage-count", relation: "prerequisite", reason: "원형 버퍼의 구조와 ⌈L/C⌉+1을 함께 살펴야 공유 메모리에 둘 수 있는 단계 수와 필요한 단계 수를 비교할 수 있다." },
   { from: "cuda-synchronization-scope", to: "mbarrier-async-pipeline-handshake", relation: "prerequisite", reason: "mbarrier에서 기다릴 워프를 판단할 때 어떤 스레드가 동기화에 참여하는지 확인한다." },
-  { from: "mbarrier-async-pipeline-handshake", to: "multi-stage-smem-pipeline", relation: "produces", reason: "Stage 마다 full·empty barrier 한 쌍이 붙어야 producer 와 consumer 가 같은 ring 을 안전하게 돌 수 있습니다." },
-  { from: "multi-stage-smem-pipeline", to: "software-pipelining-latency-amortization", relation: "extends", reason: "Stage ring 은 반복 i 의 load 와 반복 i−1 의 계산을 겹치는 software pipelining 을 shared memory 로 구현한 것입니다." },
+  { from: "mbarrier-async-pipeline-handshake", to: "multi-stage-smem-pipeline", relation: "produces", reason: "각 칸의 full과 empty를 짝지어 두면 읽기 전이나 읽는 중에 다음 입력을 덮어쓰는 일을 막을 수 있다." },
+  { from: "multi-stage-smem-pipeline", to: "software-pipelining-latency-amortization", relation: "extends", reason: "공유 메모리를 돌려 쓰면 반복 i의 복사와 반복 i−1의 계산을 겹치는 소프트웨어 파이프라인을 만들 수 있다." },
   { from: "tlp-ilp-mlp-latency-hiding", to: "software-pipelining-latency-amortization", relation: "prerequisite", reason: "소프트웨어 파이프라이닝은 워프 하나가 여러 메모리 요청을 겹쳐 보낼 수 있도록 반복문을 구성하는 방법이다." },
-  { from: "warp-specialization-producer-consumer", to: "cutlass-collective-mainloop-epilogue", relation: "prerequisite", reason: "CollectiveMma 의 sm90 mainloop 이 producer·consumer warpgroup 과 stage pipeline 위에서 정의됩니다." },
+  { from: "warp-specialization-producer-consumer", to: "cutlass-collective-mainloop-epilogue", relation: "prerequisite", reason: "SM90의 CollectiveMma는 복사와 계산을 맡은 워프 그룹이 버퍼를 단계별로 돌려 쓰도록 주 반복문을 구성한다." },
   {
     from: "decode-memory-bound-regime",
     to: "inference-optimization-layer-map",
@@ -80978,7 +80978,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "gpu-fusion-roi-boundary",
     relation: "extends",
     reason:
-      "Fusion 절감을 baseline 비중으로 정규화하는 판단은 같은 식을 fusion에 적용한 것이다.",
+      "커널을 합쳐 아낀 시간이 전체 기준 시간에서 차지하는 비중을 같은 식으로 계산한다.",
   },
   {
     from: "amdahl-law-speedup-bound",
@@ -81055,13 +81055,13 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "nsight-throughput-percent-of-peak", to: "cuda-bottleneck-hypothesis-loop", relation: "evaluates", reason: "하드웨어 지표에서 어느 부분의 처리량이 상한에 닿았는지 찾아 첫 병목 후보로 삼는다." },
   { from: "cuda-shared-bank-conflict", to: "nsight-throughput-percent-of-peak", relation: "produces", reason: "뱅크 충돌로 웨이브프런트가 늘면 유효 바이트가 그대로여도 공유 메모리 처리량이 상한에 닿을 수 있다." },
   { from: "gpu-persistent-kernel-work-queue", to: "persistent-work-assignment-static-dynamic", relation: "produces", reason: "Resident workers가 queue에서 다음 task를 받는 모델이 있어야 static과 dynamic 배분을 비교할 수 있습니다." },
-  { from: "persistent-tile-scheduler-loop", to: "persistent-work-assignment-static-dynamic", relation: "prerequisite", reason: "blockIdx.x에서 시작해 gridDim.x만큼 증가하는 CUTLASS loop가 static strided assignment의 실제 예입니다." },
+  { from: "persistent-tile-scheduler-loop", to: "persistent-work-assignment-static-dynamic", relation: "prerequisite", reason: "blockIdx.x에서 시작해 gridDim.x만큼 증가하는 CUTLASS의 반복문은 고정 간격으로 일을 배정하는 예다." },
   {
     from: "gemm-wave-quantization",
     to: "persistent-work-assignment-static-dynamic",
     relation: "constrains",
     reason:
-      "Tile 수가 block 수의 배수가 아닐 때의 마지막 wave 낭비가 static assignment 의 불균형 하한입니다.",
+      "타일 수가 블록 수의 배수가 아니면 고정 배정에서는 적어도 마지막 차례의 빈자리에 해당하는 불균형이 남는다.",
   },
   { from: "persistent-work-assignment-static-dynamic", to: "gpu-work-stealing-load-balancing", relation: "produces", reason: "Global ticket contention과 task-time 편차를 동시에 줄이려 할 때 per-worker queue와 stealing이 후보가 됩니다." },
   { from: "cuda-synchronization-scope", to: "gpu-work-stealing-load-balancing", relation: "prerequisite", reason: "여러 작업자가 대기열의 앞뒤 위치와 데이터를 공유하므로 원자적 연산의 범위를 정하고 release와 acquire로 완료를 알려야 한다." },
@@ -81072,38 +81072,38 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "gpu-kernel-fusion-io-boundary",
     relation: "prerequisite",
     reason:
-      "Epilogue fusion은 mainloop가 끝난 accumulator가 register에 있는 epilogue 단계에서 bias·activation을 적용하는 일입니다.",
+      "에필로그에서 계산을 합치면 주 반복문이 끝난 뒤 누산값이 레지스터에 있을 때 편향을 더하고 활성화 함수를 적용한다.",
   },
   {
     from: "cuda-graph-capture-replay",
     to: "gpu-fusion-roi-boundary",
     relation: "contrasts",
     reason:
-      "Graph replay는 CPU launch 제출 비용을 줄이고 fusion은 HBM 왕복과 launch 수를 줄이므로 서로 다른 병목을 건드리며 합성해서 쓴다.",
+      "그래프 재생은 CPU 요청 비용을 줄이고 커널 융합은 HBM 왕복과 실행 요청 횟수를 줄인다. 한 작업에 두 방법을 함께 쓸 수 있다.",
   },
   {
     from: "gpu-kernel-fusion-io-boundary",
     to: "cuda-graph-capture-replay",
     relation: "optimizes",
     reason:
-      "Fusion으로 kernel 수를 줄인 뒤 capture하면 graph node 수와 남는 kernel 사이 빈틈이 함께 줄어든다.",
+      "커널을 합친 뒤 그래프를 기록하면 그래프의 노드와 남은 커널 사이의 빈틈이 함께 줄어든다.",
   },
   { from: "gpu-memory-transaction-sector", to: "gpu-data-movement-optimization-overview", relation: "prerequisite", reason: "어느 계층의 전송 횟수와 대역폭을 쓰느냐에 따라 그 경계에서 세는 바이트의 기준이 달라진다." },
   { from: "compute-memory-bound-kernel", to: "gpu-data-movement-optimization-overview", relation: "prerequisite", reason: "루프라인에서 어느 계층이 처리량을 제한하는지 확인하고 개선 순서를 정한다." },
   { from: "cuda-global-coalescing", to: "shared-memory-staging-transfer", relation: "prerequisite", reason: "연속된 주소에 접근하는 방식을 알아야 타일을 거쳐 전역 메모리의 요청 순서를 바꾸는 이유를 이해할 수 있다." },
-  { from: "cp-async-and-async-proxy", to: "shared-memory-staging-transfer", relation: "extends", reason: "cp.async·TMA 가 register 를 거치지 않고 staging 을 실행하는 실제 명령입니다." },
+  { from: "cp-async-and-async-proxy", to: "shared-memory-staging-transfer", relation: "extends", reason: "cp.async와 TMA는 전역 메모리의 입력을 레지스터에 따로 담지 않고 공유 메모리의 칸을 채운다." },
   { from: "gpu-data-movement-optimization-overview", to: "shared-memory-staging-transfer", relation: "prerequisite", reason: "세 층 개요 다음으로 첫 구간인 global-to-shared 를 다룹니다." },
   { from: "cuda-shared-bank-conflict", to: "shared-to-register-fragment-load", relation: "constrains", reason: "ldmatrix가 읽는 여러 행이 한 뱅크에 몰리면 명령 수를 줄여 얻은 이득이 사라질 수 있다." },
-  { from: "shared-memory-swizzle-layout", to: "shared-to-register-fragment-load", relation: "extends", reason: "wgmma 가 shared memory 를 직접 읽으려면 descriptor 가 swizzle 규칙과 맞아야 합니다." },
+  { from: "shared-memory-swizzle-layout", to: "shared-to-register-fragment-load", relation: "extends", reason: "wgmma가 공유 메모리를 직접 읽으려면 기술자가 가리키는 위치와 스위즐 규칙이 맞아야 한다." },
   { from: "shared-memory-staging-transfer", to: "shared-to-register-fragment-load", relation: "prerequisite", reason: "staging 으로 내려온 tile 을 다음 층인 fragment load 가 이어받습니다." },
   { from: "shared-to-register-fragment-load", to: "register-to-register-dataflow", relation: "prerequisite", reason: "Register 에 올라온 fragment 가 다음 연산으로 바로 넘어가는 경로의 출발점입니다." },
-  { from: "gpu-kernel-fusion-io-boundary", to: "global-memory-round-trip-elimination", relation: "prerequisite", reason: "어디까지 연산을 붙일지의 IO 경계가 round trip 제거 범위를 정합니다." },
-  { from: "gpu-fusion-roi-boundary", to: "global-memory-round-trip-elimination", relation: "constrains", reason: "제거한 traffic 이 실제 end-to-end 이득으로 이어지는지 ROI 경계가 판정합니다." },
+  { from: "gpu-kernel-fusion-io-boundary", to: "global-memory-round-trip-elimination", relation: "prerequisite", reason: "연산을 어디까지 붙이느냐에 따라 중간값을 썼다 읽는 구간을 얼마나 없앨 수 있는지가 달라진다." },
+  { from: "gpu-fusion-roi-boundary", to: "global-memory-round-trip-elimination", relation: "constrains", reason: "전송량을 줄인 효과가 전체 실행 시간에 얼마나 나타나는지 보고 투자할 가치가 있는지 따진다." },
   { from: "register-to-register-dataflow", to: "global-memory-round-trip-elimination", relation: "extends", reason: "Register 상의 epilogue 가 곧 round trip 을 없애는 실행 방식입니다." },
-  { from: "multi-stage-smem-pipeline", to: "gpu-prefetching-distance", relation: "extends", reason: "Stage ring 의 prefetch 거리 S−1 이 software prefetching 의 구현입니다." },
+  { from: "multi-stage-smem-pipeline", to: "gpu-prefetching-distance", relation: "extends", reason: "칸을 S개 두면 소프트웨어로 최대 S−1벌을 앞서 요청할 수 있다." },
   { from: "tlp-ilp-mlp-latency-hiding", to: "gpu-prefetching-distance", relation: "contrasts", reason: "CPU의 자동 간격 예측 방식을 GPU에 그대로 가정하지 않는다. 워프를 병렬로 실행해 대기를 가리고 필요한 경우 명시적으로 미리 읽기 힌트를 준다." },
   { from: "gpu-prefetching-distance", to: "memory-pipeline-overlap-model", relation: "prerequisite", reason: "미리 낸 요청이 도착해 있어야 load 와 계산이 실제로 겹칩니다." },
-  { from: "software-pipelining-latency-amortization", to: "memory-pipeline-overlap-model", relation: "extends", reason: "일반 software pipelining 의 latency amortization 을 global-shared-register 이동에 특화한 형태입니다." },
+  { from: "software-pipelining-latency-amortization", to: "memory-pipeline-overlap-model", relation: "extends", reason: "여러 반복에 걸쳐 처음 기다린 시간을 나누는 원리를 전역 메모리와 공유 메모리, 레지스터의 이동에 적용한다." },
   { from: "roofline-arithmetic-intensity", to: "memory-pipeline-overlap-model", relation: "extends", reason: "Serial 시간의 합을 overlap 시 max 로 바꾸는 식이 roofline 의 bound 판정과 같은 구조이다." },
   { from: "cuda-stream-ordering", to: "memory-pipeline-overlap-model", relation: "extends", reason: "커널 안에서 타일 처리를 겹치는 원리를 스트림을 써서 복사 엔진과 커널의 작업을 겹칠 때도 적용한다." },
   { from: "global-memory-round-trip-elimination", to: "memory-pipeline-overlap-model", relation: "produces", reason: "줄인 traffic 이 overlap 식의 합·max 값을 함께 낮춥니다." },

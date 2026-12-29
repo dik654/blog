@@ -21,56 +21,56 @@ interface Plan {
 const PLANS: readonly Plan[] = [
   {
     wg1: [
-      { text: "mainloop", kind: "tc" },
-      { text: "epilogue", kind: "other" },
-      { text: "mainloop", kind: "tc" },
-      { text: "epilogue", kind: "other" },
+      { text: "주 반복문", kind: "tc" },
+      { text: "마무리", kind: "other" },
+      { text: "주 반복문", kind: "tc" },
+      { text: "마무리", kind: "other" },
     ],
     wg2: [
       { text: "대기", kind: "wait" },
-      { text: "mainloop", kind: "tc" },
-      { text: "epilogue", kind: "other" },
-      { text: "mainloop", kind: "tc" },
+      { text: "주 반복문", kind: "tc" },
+      { text: "마무리", kind: "other" },
+      { text: "주 반복문", kind: "tc" },
     ],
-    otherName: "epilogue store",
+    otherName: "결과 쓰기",
   },
   {
     wg1: [
-      { text: "GEMM", kind: "tc" },
-      { text: "softmax exp", kind: "other" },
-      { text: "GEMM", kind: "tc" },
-      { text: "softmax exp", kind: "other" },
+      { text: "행렬곱", kind: "tc" },
+      { text: "지수 함수", kind: "other" },
+      { text: "행렬곱", kind: "tc" },
+      { text: "지수 함수", kind: "other" },
     ],
     wg2: [
-      { text: "softmax exp", kind: "other" },
-      { text: "GEMM", kind: "tc" },
-      { text: "softmax exp", kind: "other" },
-      { text: "GEMM", kind: "tc" },
+      { text: "지수 함수", kind: "other" },
+      { text: "행렬곱", kind: "tc" },
+      { text: "지수 함수", kind: "other" },
+      { text: "행렬곱", kind: "tc" },
     ],
-    otherName: "multi-function",
+    otherName: "다기능 장치",
   },
 ];
 
 const SCENES = [
-  { label: "CUTLASS ping-pong GEMM", summary: "mainloop ↔ epilogue 엇갈림", note: "Consumer warpgroup 두 개가 서로 다른 output tile 을 맡고, ordered barrier 로 한쪽이 mainloop 의 wgmma 를 내는 동안 다른 쪽이 epilogue 를 하게 차례를 강제합니다. 두 일이 겹치는 것은 Tensor core 와 epilogue 의 memory store 가 다른 자원이기 때문입니다." },
-  { label: "FlashAttention-3", summary: "GEMM ↔ softmax exp 엇갈림", note: "Named barrier 로 warpgroup 1 의 GEMM 이 먼저 잡히게 하면 그 사이 warpgroup 2 는 softmax 의 exp 를 계산합니다. Tensor core 와 multi-function unit 이 다른 pipe 라 둘이 겹칩니다." },
+  { label: "CUTLASS의 핑퐁 방식", summary: "주 반복문과 에필로그", note: "두 그룹은 서로 다른 출력 타일을 맡는다. 순서를 정하는 배리어를 써서 한쪽의 주 반복문이 wgmma를 실행하는 동안 다른 쪽은 에필로그를 실행한다. 텐서 코어에서 계산하는 동안 메모리에 결과를 쓸 수 있다." },
+  { label: "플래시어텐션 3", summary: "행렬곱과 지수 함수", note: "번호가 붙은 배리어로 첫 그룹의 행렬곱을 먼저 시작한다. 그동안 두 번째 그룹은 소프트맥스에 필요한 지수 함수를 계산한다. 텐서 코어와 다기능 연산 장치가 동시에 일할 수 있다." },
 ] as const;
 
 const C = { tc: "#d97706", other: "#0284c7", wait: "#94a3b8", base: "#64748b" } as const;
 const X0 = 84;
 const SLOT = 66;
 const ROWS = [
-  { key: "wg1", label: "warpgroup 1", y: 28 },
-  { key: "wg2", label: "warpgroup 2", y: 58 },
+  { key: "wg1", label: "1번 그룹", y: 28 },
+  { key: "wg2", label: "2번 그룹", y: 58 },
 ] as const;
 
 export default function PingPongViz() {
   return (
     <SceneShell
-      eyebrow="Ping-pong"
-      title="두 consumer 가 차례를 엇갈리면 서로 다른 자원의 일이 같은 시간에 겹칩니다"
-      description="가로는 시간 순서, 칸 하나가 한 구간입니다. 칸 길이를 모두 같게 둔 것은 설명용 가정이며 실제 길이는 kernel 마다 다릅니다. 아래 두 줄은 위 칸을 자원별로 다시 모은 것입니다."
-      ariaLabel="두 consumer warpgroup 이 tensor core 일과 다른 자원 일을 엇갈려 하는 시간표"
+      eyebrow="두 그룹의 핑퐁 방식"
+      title="두 그룹이 차례를 바꾸며 서로 다른 장치를 함께 쓴다"
+      description="시간은 오른쪽으로 흐른다. 설명을 위해 한 칸의 길이를 같게 잡았다. 실제로 걸리는 시간은 커널마다 다르다. 아래 두 줄에서는 위의 일을 장치별로 다시 모았다."
+      ariaLabel="두 소비자 워프 그룹이 번갈아 텐서 코어와 다른 연산 장치를 사용하는 시간표"
       scenes={SCENES}
       render={(active) => {
         const plan = PLANS[active];
@@ -79,10 +79,10 @@ export default function PingPongViz() {
         const otherOwner = (slot: number) => (plan.wg1[slot].kind === "other" ? 1 : plan.wg2[slot].kind === "other" ? 2 : 0);
         return (
           <svg viewBox="0 0 360 170" className="mx-auto h-auto w-full max-w-[480px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>
-            <text x={X0} y={14} fontSize={10.5} fill="currentColor" opacity={0.7}>시간 →</text>
+            <text x={X0} y={14} fontSize={12} fill="currentColor" opacity={0.7}>시간 →</text>
             {ROWS.map((row, laneIndex) => (
               <g key={row.key}>
-                <text x={X0 - 6} y={row.y + 15} textAnchor="end" fontSize={10.5} fontWeight={700} fill="currentColor">{row.label}</text>
+                <text x={X0 - 6} y={row.y + 15} textAnchor="end" fontSize={12} fontWeight={700} fill="currentColor">{row.label}</text>
                 {lanes[laneIndex].map((cell, slot) => (
                   <g key={slot}>
                     <rect
@@ -96,7 +96,7 @@ export default function PingPongViz() {
                       strokeWidth={1}
                       strokeDasharray={cell.kind === "wait" ? "3 3" : undefined}
                     />
-                    <text x={X0 + slot * SLOT + SLOT / 2} y={row.y + 15} textAnchor="middle" fontSize={9.5} fill="currentColor">{cell.text}</text>
+                    <text x={X0 + slot * SLOT + SLOT / 2} y={row.y + 15} textAnchor="middle" fontSize={12} fill="currentColor">{cell.text}</text>
                   </g>
                 ))}
               </g>
@@ -104,11 +104,11 @@ export default function PingPongViz() {
 
             <line x1={8} y1={96} x2={352} y2={96} stroke={C.base} strokeWidth={1} opacity={0.4} />
             {[
-              { label: "Tensor core", y: 108, owner: tcOwner, color: C.tc },
+              { label: "텐서 코어", y: 108, owner: tcOwner, color: C.tc },
               { label: plan.otherName, y: 138, owner: otherOwner, color: C.other },
             ].map((res) => (
               <g key={res.label}>
-                <text x={X0 - 6} y={res.y + 13} textAnchor="end" fontSize={10} fill="currentColor">{res.label}</text>
+                <text x={X0 - 6} y={res.y + 13} textAnchor="end" fontSize={12} fill="currentColor">{res.label}</text>
                 {[0, 1, 2, 3].map((slot) => {
                   const owner = res.owner(slot);
                   return (
@@ -125,7 +125,7 @@ export default function PingPongViz() {
                         strokeWidth={1}
                         strokeDasharray={owner ? undefined : "3 3"}
                       />
-                      <text x={X0 + slot * SLOT + SLOT / 2} y={res.y + 13} textAnchor="middle" fontSize={10} fill={owner ? "#ffffff" : "currentColor"} opacity={owner ? 1 : 0.6}>
+                      <text x={X0 + slot * SLOT + SLOT / 2} y={res.y + 13} textAnchor="middle" fontSize={12} fill={owner ? "#ffffff" : "currentColor"} opacity={owner ? 1 : 0.6}>
                         {owner ? `WG${owner}` : "빔"}
                       </text>
                     </g>

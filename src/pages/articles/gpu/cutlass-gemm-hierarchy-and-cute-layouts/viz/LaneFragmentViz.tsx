@@ -1,7 +1,7 @@
 import SceneShell from "./SceneShell";
 
 /**
- * 본문 대응: #tile-hierarchy — m16n8k16 의 C fragment 16×8 을 32 lane 이 4개씩 나눠 드는 자리.
+ * 본문 대응: #tile-hierarchy — m16n8k16 의 C의 결과 조각 16×8 을 32 lane 이 4개씩 나눠 드는 자리.
  * lane = 4·(행 mod 8) + 열 쌍. lane 5 → 몫 1(행 1), 나머지 1(열 2·3), 그리고 행 9 의 열 2·3.
  */
 const ROWS = 16;
@@ -15,19 +15,19 @@ const LANE = 5;
 const laneOf = (r: number, c: number) => 4 * (r % 8) + Math.floor(c / 2);
 
 const SCENES = [
-  { label: "몫 → 행", summary: "5 ÷ 4 = 1 … 1", focus: "row", note: "칸 안 숫자는 그 원소를 드는 lane 번호입니다. Lane 번호를 4로 나눈 몫이 행을 정하므로 lane 4·5·6·7은 모두 행 1을 나눠 듭니다." },
-  { label: "나머지 → 열 쌍", summary: "나머지 1 → 열 2·3", focus: "pair", note: "나머지는 열 두 칸짜리 쌍을 고릅니다. 나머지 0이 열 0·1, 1이 열 2·3, 2가 열 4·5, 3이 열 6·7입니다. Lane 5는 행 1의 열 2·3을 듭니다." },
-  { label: "8행 아래 한 번 더", summary: "(1,2) (1,3) (9,2) (9,3)", focus: "lane", note: "본문의 lane 5처럼 같은 열 쌍을 8행 아래인 행 9에서 한 번 더 듭니다. 그래서 lane 하나의 값 4개가 서로 붙어 있지 않고 두 행에 흩어집니다." },
-  { label: "32 lane × 4 = 128", summary: "16 × 8 = 128칸", focus: "all", note: "같은 규칙을 32 lane 모두에 적용하면 128칸이 빠짐없이 한 번씩 덮입니다. 이 배치는 명령이 고정하며, CuTe는 이것을 thread-value layout으로 적습니다." },
+  { label: "몫 → 행", summary: "5 ÷ 4 = 1 … 1", focus: "row", note: "칸마다 그 원소를 든 레인 번호를 적었다. 4로 나눈 몫이 첫 행을 정하므로 4~7번 레인은 모두 1번 행을 맡는다." },
+  { label: "나머지 → 열 쌍", summary: "나머지 1 → 열 2·3", focus: "pair", note: "나머지가 0이면 0, 1번 열을 맡는다. 1이면 2, 3번 열이고 2와 3이면 차례로 4, 5번과 6, 7번 열이다. 5번 레인은 1번 행의 2, 3번 열을 맡는다." },
+  { label: "8행 아래 한 번 더", summary: "(1,2) (1,3) (9,2) (9,3)", focus: "lane", note: "같은 열의 두 칸을 여덟 행 아래에서도 맡는다. 5번 레인의 값 네 개는 1번 행과 9번 행에 흩어져 있다." },
+  { label: "레인 32개 × 4 = 128", summary: "16 × 8 = 128칸", focus: "all", note: "같은 규칙을 32개 레인에 적용하면 128칸을 빠짐없이 한 번씩 맡는다. 명령이 정한 배치를 CuTe에서 스레드와 값의 레이아웃으로 나타낸다." },
 ] as const;
 
 export default function LaneFragmentViz() {
   return (
     <SceneShell
-      eyebrow="C fragment"
-      title="Lane 하나가 16×8 결과에서 쥐는 네 칸"
-      description="mma.sync.m16n8k16의 출력 C는 16행 × 8열 fp32입니다. 칸마다 그 원소를 register에 든 lane 번호를 적었습니다."
-      ariaLabel="16행 8열 C fragment에서 lane 5가 행 1과 행 9의 열 2와 3을 드는 배치"
+      eyebrow="C의 결과 조각"
+      title="16×8칸에서 한 레인이 맡은 네 칸"
+      description="mma.sync.m16n8k16의 결과 C는 16행과 8열에 FP32 값을 담는다. 각 칸에는 해당 값을 레지스터에 담는 레인 번호를 적었다."
+      ariaLabel="C의 1번과 9번 행, 2번과 3번 열을 맡은 5번 레인의 배치"
       scenes={SCENES}
       render={(active) => {
         const focus = SCENES[active].focus;
@@ -40,7 +40,7 @@ export default function LaneFragmentViz() {
         };
         const strong = (r: number, c: number) => focus !== "row" && focus !== "all" && laneOf(r, c) === LANE;
         return (
-          <svg viewBox={`0 0 ${X0 + COLS * CELL_W + 12} ${Y0 + ROWS * CELL_H + 30}`} className="mx-auto block w-full max-w-[26rem]" role="img" aria-label="C fragment lane 배치">
+          <svg viewBox={`0 0 ${X0 + COLS * CELL_W + 12} ${Y0 + ROWS * CELL_H + 30}`} className="mx-auto block w-full max-w-[26rem]" role="img" aria-label="C의 레인 배치">
             {Array.from({ length: COLS }, (_, c) => (
               <text key={`c${c}`} x={X0 + c * CELL_W + CELL_W / 2} y={Y0 - 8} textAnchor="middle" fontSize={10} className="fill-muted-foreground">
                 열{c}
@@ -79,7 +79,7 @@ export default function LaneFragmentViz() {
             )}
             <line x1={X0} x2={X0 + COLS * CELL_W} y1={Y0 + 8 * CELL_H} y2={Y0 + 8 * CELL_H} stroke="#64748b" strokeWidth={1} strokeDasharray="3 3" />
             <text x={X0 + (COLS * CELL_W) / 2} y={Y0 + ROWS * CELL_H + 20} textAnchor="middle" fontSize={10} className="fill-muted-foreground">
-              점선 아래 행 8–15는 위 행 0–7과 같은 lane 배치를 반복합니다
+              점선 아래 8~15번 행은 위의 0~7번 행과 배치가 같다.
             </text>
           </svg>
         );

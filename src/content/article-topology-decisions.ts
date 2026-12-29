@@ -277,10 +277,10 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   },
   "gpu/warp-specialization-and-async-pipelines": {
     "action": "keep",
-    "rationale": "본문은 그대로 두고 읽기를 돕는 Viz만 더해 파일 줄 수가 검토 기준을 넘었습니다. 글의 질문과 학습 단위는 바뀌지 않았습니다. 질문: Warp specialization 과 asynchronous pipeline: TMA, wgmma, stage ring",
-    "sharedGate": "본문의 사례 숫자와 새 Viz의 숫자가 같은 계산으로 일치하는지 대조합니다.",
+    "rationale": "한 벌에 32KiB인 입력을 받아 계산하는 과정을 그린다. 각 버퍼가 언제 차고 비는지 표시하고 다음 입력의 전송을 앞선 입력의 계산과 얼마나 겹칠 수 있는지 따진다.",
+    "sharedGate": "같은 연산과 블록 배치에서 읽어도 되는 시점과 덮어써도 되는 시점을 구별한다. 예상한 버퍼 수를 컴파일 결과와 맞춰 보고 실제 실행 시간을 잰다.",
     "status": "reviewed",
-    "reviewedAt": "2026-11-07"
+    "reviewedAt": "2026-12-29"
   },
   "ai/vla-embodiment-gap": {
     "action": "keep",
@@ -4459,9 +4459,9 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "gpu/cuda-kernel-fusion": {
     action: "keep" as const,
     status: "reviewed" as const,
-    reviewedAt: "2026-11-02",
-    rationale: "Requested traffic을 줄이는 경계, resource 대가, authoring layer와 release gate는 같은 candidate가 실제로 이기는지 답하는 종속 단계입니다.",
-    sharedGate: "32 MiB unary 3-stage의 192→64 MiB와 128 MiB 절감, 32→72 reg/thread의 register-only 8→3 block ceiling을 검산하고 parity·actual traffic·resources·median/p95를 차례로 통과합니다.",
+    reviewedAt: "2026-12-29",
+    rationale: "행렬 계산과 편향 덧셈, 활성화 함수를 나누어 실행할 때 중간값을 몇 번 쓰고 읽는지 센다. 같은 계산을 합쳤을 때 줄어드는 요청량과 늘어날 수 있는 레지스터 사용량을 함께 본다.",
+    sharedGate: "같은 입력에서 오차를 먼저 확인하고 예상 요청량과 실제 전송량, 자원 사용량, 실행 시간의 95백분위수를 나란히 비교한다.",
   },
   "gpu/cuda-matrix-multiply": {
     action: "keep" as const,
@@ -4542,10 +4542,13 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
     "GPU 전력에서 rack feed, UPS 여유, 공기·액체 냉각과 열 제거로 이어지는 하나의 에너지 보존 장부입니다.",
     "명판·실측 전력과 facility 허용치를 구분하고 N+1 failure, 순간 peak, 유량·온도차와 rack별 p95를 함께 확인합니다.",
   ),
-  "gpu/cutlass-collectives-and-tile-schedulers": KEEP_2026_11_03(
-    "같은 GEMM tile이 collective mainloop, epilogue, persistent scheduler와 Stream-K 배분을 거쳐 완료되는 kernel 실행 경로입니다.",
-    "동일 shape·dtype·architecture에서 parity, tile ownership, workspace, median·p95와 occupancy를 비교하고 CUTLASS 예제 결과를 모든 shape에 일반화하지 않습니다.",
-  ),
+  "gpu/cutlass-collectives-and-tile-schedulers": {
+    "action": "keep",
+    "rationale": "출력 타일 20개를 블록 8개에 나누는 예로 입력을 반복해서 불러오는 과정과 결과를 쓰는 과정을 따라간다. 끝에 남는 일을 나누면 어떤 중간 결과를 더해야 하는지 짚는다.",
+    "sharedGate": "같은 행렬과 자료형, 장치에서 타일마다 계산을 맡은 블록과 합산 위치를 확인한다. 결과 오차와 임시 공간, 실행 시간의 중앙값과 95백분위수, 점유율을 함께 비교한다.",
+    "status": "reviewed",
+    "reviewedAt": "2026-12-29"
+  },
   "gpu/kubernetes-vs-slurm-gpu-scheduling": KEEP_2026_11_03(
     "같은 GPU job을 서비스 지향 Kubernetes와 batch 지향 Slurm에 넣어 queue·placement·gang·recovery 영수증을 비교하는 단일 선택 문제입니다.",
     "동일 artifact·GPU topology·priority·failure fixture로 wait time, start success, completion, recovery와 운영 비용을 비교하고 제품 이름만으로 우열을 정하지 않습니다.",
@@ -5923,7 +5926,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "blockchain/cometbft-types": "165c90c7858627e2",
   "ai/serving-benchmark-methodology": "47ba8862fc098af8",
   "ai/inference-runtime-anatomy": "e95f49aba4c973d0",
-  "gpu/warp-specialization-and-async-pipelines": "dfd03ebb48bc4166",
+  "gpu/warp-specialization-and-async-pipelines": "50028fe2bb929ded",
   "ai/vla-embodiment-gap": "b62ba54a07dc57df",
   "ai/in-context-lora": "74a8dba89451bdc5",
   "risk/capital-requirements-and-systemic-risk": "976b559f399582ae",
@@ -6422,10 +6425,10 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "gpu/ai-infrastructure-b300-128-blueprint": "a8c9cf1f5bf28aad",
   "gpu/ai-infrastructure-commissioning-acceptance": "650ecf3e3e5c8345",
   "gpu/b300-rack-power-cooling": "7e5fb7cadc85cebd",
-  "gpu/cutlass-collectives-and-tile-schedulers": "b88049840257f69c",
+  "gpu/cutlass-collectives-and-tile-schedulers": "33b31d98066f4abc",
   "gpu/kubernetes-vs-slurm-gpu-scheduling": "9bdc7dd299f69afc",
   "gpu/cfd-finite-volume-gpu": "f276483d53f7b462",
-  "gpu/cuda-kernel-fusion": "6771c890ad4a3ef1",
+  "gpu/cuda-kernel-fusion": "6dc4e3a92d786537",
   "gpu/cuda-matrix-multiply": "920ad1de7362140d",
 "crypto/constraint-systems":"b3ce138e3d7cbb75",
 "crypto/fri":"d9be983c448939d6",

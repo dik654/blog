@@ -501,4 +501,48 @@ export const GPU_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>> = {
       { target: "release-gate" },
     ],
   },
+  "cutlass-gemm-hierarchy-and-cute-layouts": {
+    scenes: [
+      { target: "overview" },
+      { target: "tile-hierarchy" },
+      { target: "mainloop-epilogue" },
+      { target: "cute-layout" },
+      { target: "tv-partition" },
+      { target: "swizzle" },
+      { target: "evidence" },
+    ],
+  },
+  "cutlass-collectives-and-tile-schedulers": {
+    scenes: [
+      { target: "overview" },
+      { target: "collectives" },
+      { target: "pipeline-stages" },
+      { target: "tile-scheduler" },
+      { target: "stream-k" },
+      { target: "cluster-multicast" },
+      { target: "autotuning" },
+      { target: "evidence" },
+    ],
+  },
+  "warp-specialization-and-async-pipelines": {
+    scenes: [
+      { target: "warp-specialization" },
+      { target: "async-copy" },
+      { target: "warpgroup-wgmma" },
+      { target: "stage-pipeline" },
+      { target: "mbarrier-handshake" },
+      { target: "software-pipelining" },
+      { target: "evidence" },
+    ],
+  },
+  "cuda-kernel-fusion": {
+    scenes: [
+      { target: "overview" },
+      { target: "small-fusion" },
+      { target: "megakernel" },
+      { target: "flash-attention" },
+      { target: "kernel-stack" },
+      { target: "release-gate" },
+    ],
+  },
 };

@@ -19,19 +19,19 @@ const offsetsUpTo = (modes: number): number[] =>
   [16, 8, 128].slice(0, modes).reduce<number[]>((acc, stride) => [...acc, ...acc.map((o) => o + stride)], [BASE]);
 
 const SCENES = [
-  { label: "Thread mode", summary: "1·32 + 1·1 = 33 → (1,2)", modes: 0, note: "Lane 5를 나머지 4와 몫 8로 풀면 (1,1)입니다. Stride (32,1)과 내적한 layout 출력은 33이고, 이를 논리 16×16 좌표로 풀면 33 mod 16 = 1행, 33 ÷ 16 = 2열입니다." },
-  { label: "Value stride 16", summary: "+16 → 열 +1", modes: 1, note: "논리 좌표 encoding에서 16을 더하면 같은 행의 다음 열입니다. 그래서 첫 value mode는 (1,2) 옆의 (1,3)을 더합니다." },
-  { label: "Value stride 8", summary: "+8 → 행 +8", modes: 2, note: "논리 번호에 8을 더하면 같은 열에서 8행 아래입니다. (9,2)와 (9,3)이 더해져 C fragment와 같은 '8행 아래 한 번 더' 모양이 됩니다." },
-  { label: "Value stride 128", summary: "+128 → 열 +8 · 8칸", modes: 3, note: "논리 번호에 128을 더하면 8열 오른쪽입니다. 네 칸이 열 10·11에 한 번 더 놓여 lane 5의 A 값은 8개가 됩니다. 32 lane × 8 = 256 = 16×16입니다." },
+  { label: "스레드 축", summary: "1·32 + 1·1 = 33 → (1,2)", modes: 0, note: "5번 레인을 4로 나누면 나머지와 몫이 모두 1이다. 간격 (32,1)을 곱해 더하면 33이다. 열 우선으로 16행이므로 33을 16으로 나눈 나머지가 행 1, 몫이 열 2다." },
+  { label: "간격 16", summary: "+16 → 열 +1", modes: 1, note: "열 우선 번호에 16을 더하면 같은 행의 다음 열이다. (1,2) 옆의 (1,3)을 고른다." },
+  { label: "간격 8", summary: "+8 → 행 +8", modes: 2, note: "번호에 8을 더하면 같은 열에서 여덟 행 아래다. (9,2)와 (9,3)을 더하면 C에서 맡았던 네 칸과 위치가 같다." },
+  { label: "간격 128", summary: "+128 → 열 +8 · 8칸", modes: 3, note: "번호에 128을 더하면 여덟 열 오른쪽이다. 10, 11번 열에도 네 칸이 더 있어 한 레인이 여덟 값을 든다. 32 × 8 = 256칸으로 16×16을 채운다." },
 ] as const;
 
 export default function ALayoutViz() {
   return (
     <SceneShell
-      eyebrow="A TV layout"
-      title="Stride 네 개가 lane 5의 A 값 8칸을 고릅니다"
-      description="m16n8k16 A fragment의 TV layout은 (thread, value)를 논리 16×16 tile 좌표로 보냅니다. 빨간 칸이 lane 5가 드는 값이며 칸 안 숫자는 좌표를 열 우선으로 편 layout 출력값입니다. A tensor의 memory address가 아닙니다."
-      ariaLabel="A 16 by 16 행렬에서 lane 5의 thread mode와 value mode stride가 고르는 8칸"
+      eyebrow="A의 원소 배치"
+      title="5번 레인이 A에서 맡는 여덟 칸을 찾는다"
+      description="m16n8k16의 A 배치는 스레드와 값 번호를 16×16칸의 좌표로 바꾼다. 빨간 칸이 5번 레인의 몫이다. 안에 적힌 숫자는 열 우선으로 센 논리 번호다. 실제 메모리 주소는 별도로 구한다."
+      ariaLabel="16×16 행렬 A에서 5번 레인이 맡은 여덟 칸의 위치"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
@@ -39,7 +39,7 @@ export default function ALayoutViz() {
         const previous = scene.modes === 0 ? [] : offsetsUpTo(scene.modes - 1);
         const cells = new Map(current.map((o) => [toCell(o).join(","), o]));
         return (
-          <svg viewBox={`0 0 ${X0 + N * CELL + 10} ${Y0 + N * CELL + 10}`} className="mx-auto block w-full max-w-[24rem]" role="img" aria-label="A 16×16 lane 5 배치">
+          <svg viewBox={`0 0 ${X0 + N * CELL + 10} ${Y0 + N * CELL + 10}`} className="mx-auto block w-full max-w-[24rem]" role="img" aria-label="A의 5번 레인 배치">
             {Array.from({ length: N }, (_, i) => (
               <g key={`axis${i}`}>
                 <text x={X0 + i * CELL + CELL / 2} y={Y0 - 8} textAnchor="middle" fontSize={8} className="fill-muted-foreground">

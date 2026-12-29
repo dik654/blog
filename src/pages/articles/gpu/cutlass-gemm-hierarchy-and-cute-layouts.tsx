@@ -1,3 +1,5 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { LIMITS } from "./cutlass-gemm-hierarchy-and-cute-layouts/viz/sectionHeads.shorts";
 import { Link } from "react-router-dom";
 import ContentBoundary from "@/components/articles/content-boundary";
 import ProgressiveDetail from "@/components/articles/progressive-detail";
@@ -30,35 +32,29 @@ export default function CutlassGemmHierarchyAndCuteLayoutsArticle() {
     <article className="space-y-16">
       <section id="overview" data-teach-level="S" data-calculation-explained className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          CUTLASS는 큰 행렬곱을 memory 계층에 맞춰 계속 작은 tile로 좁힙니다
+          512행 640열의 결과를 스레드 블록 20개에 나눠 준다
         </h2>
+        <CutlassGemmHierarchyAndCuteLayoutsViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p className="text-lg leading-8">
-            한 문장으로 먼저 답하면, <strong>global memory에서 다시 쓸 조각은 threadblock tile</strong>로,
-            <strong> register에서 다시 쓸 조각은 warp tile</strong>로, <strong>tensor core 한 번의 일은
-            MMA tile</strong>로 나눕니다. CuTe layout은 각 단계에서 “누가 어느 원소를 드는가”를
-            좌표에서 index로 가는 함수 하나로 적습니다.
+            큰 행렬 두 개를 곱할 때는 한 번 가져온 수를 가까이 두고 여러 번 쓰는 편이 유리하다. NVIDIA의 행렬 연산 라이브러리 CUTLASS는 같은 입력을 함께 쓸 범위에 맞춰 계산을 작은 조각인 타일로 나눈다.
           </p>
           <p>
-            그러면 다음 질문이 이어집니다. 한 tile에서 A·B를 몇 byte 옮길까요? Thread마다 copy를
-            몇 번 해야 할까요? 같은 논리 좌표가 row-major와 column-major에서 왜 다른 주소가 될까요?
-            Shared memory 행들이 같은 bank에 겹치면 layout만 바꿔 어떻게 흩을까요?
+            블록 안에서는 공유 메모리에 올린 입력을 여러 워프가 나눠 쓴다. 한 워프에서는 레지스터에 둔 입력을 여러 명령이 다시 쓴다. 마지막에는 텐서 코어 명령 한 번이 처리할 크기까지 나눈다. 이때 누가 어느 원소를 들고 있는지 좌표로 나타내는 도구가 CuTe의 레이아웃이다.
           </p>
           <p>
-            앞 글과 같은 GEMM <code>M=512, N=640, K=256</code>을 씁니다. 이 글의 threadblock tile은
-            <code>128×128×32</code>, warp tile은 <code>64×64×32</code>, 명령은 Ampere의
-            <code>mma.sync.m16n8k16</code>입니다. Output tile은 20개이고 K 반복은 8회입니다.
+            이 글에서는 행렬곱(GEMM)의 결과가 M = 512행, N = 640열이고 한 칸마다 K = 256쌍을 곱해 더한다고 하자. 블록이 128×128칸씩 맡으면 세로로 4개, 가로로 5개다. 4 × 5 = 20개 블록이 필요하다.
+            </p><p>블록은 K 방향으로 32개씩 여덟 번 진행한다. 블록의 타일은 128×128×32, 워프의 타일은 64×64×32다. 암페어에서 FP16 입력을 곱해 FP32로 더하는 <code>mma.sync.m16n8k16</code>을 따라가며 복사할 양과 한 스레드의 몫을 구한다.
           </p>
         </div>
-        <CutlassGemmHierarchyAndCuteLayoutsViz />
         <div data-teach-level="B">
           <TermBreakdown
-            title="이름을 붙이기 전에 구별할 세 동작"
-            description="Tile은 크기 이름이 아니라 재사용할 memory 층과 함께 읽습니다."
+            title="계산할 조각과 저장할 위치"
+            description="같은 값이 어디서 어디로 옮겨지고 몇 번 쓰이는지 살펴보면 타일을 나눈 이유가 보인다."
             items={[
-              { term: "Threadblock tile", description: "Global에서 A·B를 한 번 읽어 shared memory에서 여러 warp가 다시 쓰는 범위입니다.", example: "128×128×32에서 A 8KiB+B 8KiB를 한 K 반복에 올립니다.", boundary: "크면 재사용은 늘지만 shared-memory와 가장자리 낭비가 커집니다." },
-              { term: "Warp·MMA tile", description: "Shared memory 조각을 register로 올려 여러 tensor-core 명령이 다시 쓰는 범위와 명령 한 번의 범위입니다.", example: "64×64×32 warp tile은 m16n8k16 명령 64회입니다.", boundary: "명령 모양과 lane fragment는 architecture·dtype이 고정합니다." },
-              { term: "CuTe layout", description: "논리 coordinate를 memory index 또는 tile coordinate로 보내는 Shape:Stride 함수입니다.", example: "(4,8):(8,1)에서 (2,3)은 index 19입니다.", boundary: "주소를 표현할 뿐 그 layout이 빠른지는 별도 측정 대상입니다." },
+              { term: "블록 타일", description: "전역 메모리에서 A와 B를 한 번 읽어 공유 메모리에서 여러 워프가 돌려 쓰는 범위다.", example: "128×128×32를 계산하는 한 단계에서 A와 B를 각각 8KiB씩 가져온다.", boundary: "크게 나누면 재사용은 늘지만 공유 메모리가 더 필요하고 가장자리에서 남는 칸도 많아질 수 있다." },
+              { term: "워프 타일과 MMA 타일", description: "한 워프가 레지스터에 담아 돌려 쓰는 범위와 행렬을 곱해 더하는 명령(MMA) 한 번이 맡는 범위다.", example: "64×64×32를 계산하려면 m16n8k16 명령을 64번 낸다.", boundary: "명령이 맡는 크기와 스레드별 원소 배치는 장치와 자료형에 따라 정해진다." },
+              { term: "CuTe 레이아웃", description: "각 축의 크기와 간격을 짝지어 논리 좌표를 저장 위치나 타일 안의 위치로 바꾼다.", example: "(4,8):(8,1)에 좌표 (2,3)을 넣으면 19다.", boundary: "위치를 계산하는 규칙이다. 그 배치로 더 빨라지는지는 따로 측정해야 한다." },
             ]}
           />
         </div>
@@ -67,407 +63,309 @@ export default function CutlassGemmHierarchyAndCuteLayoutsArticle() {
 
       <section id="tile-hierarchy" data-teach-level="0" data-calculation-explained className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          GEMM 은 threadblock, warp, MMA tile 로 세 번 잘립니다
+          한 블록의 일을 워프 네 개와 행렬 명령으로 나눈다
         </h2>
+        <MmaCountViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            CUTLASS 가 만드는 GEMM kernel 은 출력 행렬 C 를 세 단계로 자릅니다. 한 threadblock이
-            맡는 구간은 threadblock tile입니다. 그 안에서 한 warp가 맡는 구간은 warp tile입니다. Tensor core
-            명령 한 번이 계산하는 구간은 MMA tile입니다. 각 층은 자기 층의 memory 에서 아래 층의
-            memory 로 데이터를 옮기는 책임을 집니다.
+            CUTLASS의 행렬곱 커널에서 한 스레드 블록이 맡는 결과 C의 조각을 블록 타일이라고 한다. 이 안에서 함께 명령을 실행하는 스레드 32개, 곧 워프 하나가 맡는 부분이 워프 타일이다. 텐서 코어 명령 한 번이 계산하는 부분은 MMA 타일이다.
           </p>
           <p>
-            이렇게 자르는 이유는 memory 계층마다 재사용 거리가 다르기 때문입니다.
-            Threadblock tile 은 global memory 에서 shared memory 로 한 번 올린 A·B 조각을 여러
-            warp 가 다시 읽게 하고, warp tile 은 shared memory 에서 register 로 올린 조각을
-            여러 MMA 명령이 다시 쓰게 합니다. 이 재사용 예산의 산수는{" "}
-            <Link to="/cs/gpu/cuda-matrix-multiply#tiled">CUDA GEMM shared-tile 재사용</Link> 에 있습니다.
+            전역 메모리에서 가져온 A와 B의 타일을 공유 메모리에 올리면 여러 워프가 같은 수를 다시 읽을 수 있다. 워프가 공유 메모리에서 레지스터로 옮긴 수는 여러 MMA 명령에서 돌려 쓴다. <Link to="/cs/gpu/cuda-matrix-multiply#tiled">CUDA 행렬곱의 타일 재사용</Link>에서 입력을 읽는 양과 연산 수를 비교했다.
           </p>
           <p>
-            같은 숫자를 넣어 봅니다. Threadblock tile은 M 128행 × N 128열 × K 깊이 32입니다. Warp 4개를 M 방향 2개와 N 방향 2개로
-            나누면 warp 하나는 M 128÷2=64행, N 128÷2=64열, K 깊이 32를 맡습니다. Ampere의 fp16 명령{" "}
-            <code>mma.sync.m16n8k16</code>은 한 번에 M 16행 × N 8열을 만들며 K를 16만큼 진행합니다. 따라서 warp 하나는
-            M 방향 64÷16=4번, N 방향 64÷8=8번, K 방향 32÷16=2번, 모두 4×8×2=64번 명령을 내야 한 K 구간을 끝냅니다.
+            한 블록의 128행과 128열을 워프 네 개가 가로세로 둘씩 나눠 맡는다. 워프 하나의 몫은 64행과 64열이고 K 방향의 깊이는 그대로 32다.
+            </p><p>암페어의 FP16 명령 <code>mma.sync.m16n8k16</code>은 16행과 8열을 만들고 K 방향으로 16만큼 나아간다. 행은 64 ÷ 16 = 4번, 열은 64 ÷ 8 = 8번, 깊이는 32 ÷ 16 = 2번이다. 한 워프에서 모두 4 × 8 × 2 = 64번 명령을 내면 이 구간이 끝난다.
           </p>
           <p>
-            Warp tile의 출력은 64행 × 64열 = 4,096개 fp32 accumulator입니다. 이를 warp의 32 thread가 나누면
-            thread마다 4,096÷32=128개를 register에 둡니다. 여기에 A·B fragment 와 주소 계산이 더해지므로 64×64 는
-            register 예산이 허락하는 warp tile 의 윗선에 가깝습니다. 이보다 키우면{" "}
-            <Link to="/cs/gpu/cuda-register-pressure#spill-path">spill</Link> 이 나고, 줄이면
-            shared memory 읽기가 MMA 당 늘어납니다.
+            한 워프가 만드는 결과는 64 × 64 = 4,096칸이다. 각 칸에서 곱한 값을 FP32로 더해 둔다. 이 누산값을 32개 스레드가 나눠 보관하면 한 스레드당 4,096 ÷ 32 = 128개다.
+            </p><p>입력 A와 B의 값과 주소에도 레지스터가 필요하다. 이 예의 64×64 타일만 해도 여유가 작다. 더 키우면 일부 값을 메모리에 옮기는 <Link to="/cs/gpu/cuda-register-pressure#spill-path">스필</Link>이 생길 수 있고 더 줄이면 MMA 한 번당 공유 메모리에서 읽는 양이 늘 수 있다.
           </p>
           <p>
-            MMA tile 은 명령 한 번의 모양이자 thread 가 register 에 쥐는 조각의 모양입니다.{" "}
-            <code>m16n8k16</code> 에서 A 는 16×16 halves 256개를 32 thread 가 8개씩, B 는 16×8
-            을 4개씩, C 는 16×8 fp32 를 4개씩 나눠 듭니다. 이 조각을 fragment 라 부르고, 어느
-            lane 이 어느 원소를 드는지는 명령이 고정합니다.
+            한 명령에서 스레드가 나눠 갖는 원소 묶음을 프래그먼트(fragment)라고 한다. m16n8k16에서 A는 16×16이므로 FP16 값 256개를 스레드 32개가 8개씩 나눈다. B는 16×8이라 4개씩 나눈다. 16×8 결과 C의 FP32 값도 4개씩 나눈다.
           </p>
         </div>
         <LaneFragmentViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            Lane 번호를 4로 나눈 몫이 행, 나머지가 열 쌍을 정합니다. C fragment 에서 lane 5 는 몫 1, 나머지 1 이므로 행 1 의 열 2·3 과 행 9 의 열
-            2·3 을 듭니다. 이 규칙이 아래 CuTe 절의 thread-value layout 으로 그대로 적히며 이 글의 Viz 는 tile 이 좁혀져 lane 하나의 fragment
-            가 드러날 때까지를 보여 줍니다.
+            워프 안의 스레드 번호를 레인(lane) 번호라고 한다. C의 배치를 보면 레인 번호를 4로 나눈 몫이 첫 행을 정하고 나머지가 열 두 개를 정한다. 5번은 몫과 나머지가 모두 1이다. 따라서 1번 행과 여기에 8을 더한 9번 행에서 각각 2, 3번 열을 맡는다. 뒤에서 CuTe로 이 규칙을 나타낸다.
           </p>
         </div>
-        <MmaCountViz />
         <TermBreakdown
-          title="세 tile 층이 각각 소유하는 memory 이동"
-          description="층마다 위 memory 에서 아래 memory 로 조각을 옮기고, 그 조각을 아래 층이 여러 번 재사용합니다."
+          title="세 단계에서 옮기는 값과 필요한 저장 공간"
+          description="전역 메모리에서 공유 메모리로, 다시 레지스터로 옮긴 값은 더 작은 단위의 계산에 쓰인다."
           items={[
-            { term: "Threadblock tile", description: "한 threadblock 이 맡는 C 의 M×N 조각과 K 방향 진행 폭(bK). A·B 조각을 global 에서 shared memory 로 올립니다.", example: "128×128×32: A 128×32 와 B 32×128 halves, 합쳐 16 KB 를 한 k-iteration 마다 올립니다.", boundary: "Shared memory 용량과 pipeline stage 수가 bK 와 tile 크기를 제한합니다." },
-            { term: "Warp tile", description: "Threadblock tile 을 warp 수로 나눈 조각. Shared memory 에서 register fragment 로 올립니다.", example: "64×64×32: 4 warp 가 2×2 로 나눠 각 warp 가 accumulator 4096개를 register 에 둡니다.", boundary: "Thread 당 register 255개 상한이 warp tile 의 윗선을 정합니다." },
-            { term: "MMA tile", description: "Tensor core 명령 한 번의 M×N×K 모양. Register fragment 를 입력으로 받습니다.", example: "m16n8k16: warp tile 64×64×32 를 덮는 데 4×8×2 = 64 번 필요합니다.", boundary: "명령 모양은 architecture 와 dtype 마다 다르며 Hopper 의 wgmma 는 warp 4개가 한 명령을 냅니다." },
+            { term: "블록 타일", description: "블록이 맡은 C의 행과 열, 한 번에 진행할 K 방향의 폭 bK를 정한다. A와 B를 전역 메모리에서 공유 메모리로 가져온다.", example: "128×32와 32×128의 FP16 입력 두 개는 합해 16KiB다.", boundary: "공유 메모리 용량과 동시에 둘 단계 수가 bK와 타일 크기를 제한한다." },
+            { term: "워프 타일", description: "한 블록의 타일을 워프들이 나누고 공유 메모리의 값을 레지스터에 올린다.", example: "워프 네 개를 2×2로 놓으면 한 워프가 64×64×32를 맡아 누산값 4,096개를 둔다.", boundary: "이 장치에서 스레드당 레지스터는 최대 255개다. 입력과 주소도 자리를 쓴다." },
+            { term: "MMA 타일", description: "레지스터의 입력을 받아 텐서 코어 명령 한 번이 계산하는 행과 열, 깊이다.", example: "64×64×32를 덮는 데 m16n8k16 명령이 4 × 8 × 2 = 64번 든다.", boundary: "장치와 자료형에 따라 한 명령이 맡는 영역이 다르다. 호퍼의 wgmma에는 워프 네 개가 함께 참여한다." },
           ]}
         />
       </section>
 
       <section id="mainloop-epilogue" data-teach-level="1" className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Mainloop 은 K 를 bK 씩 돌고 epilogue 가 accumulator 를 C 로 씁니다
+          입력을 여덟 번 나눠 더한 뒤 결과를 써 넣는다
         </h2>
+        <MainloopTraceViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            GEMM kernel 의 몸통은 두 구간입니다. Mainloop 은 K 를 bK 폭으로 잘라 k-iteration 마다 A·B 조각을 올리고 MMA 로 accumulator 에
-            더하는 반복입니다. Epilogue 는 반복이 끝난 뒤 register 의 accumulator 에 alpha·beta 와 bias·activation 을 적용해 C 로
-            내보내는 한 번의 구간입니다. 이 사례의 K 256을 bK 32로 돌면 mainloop은 8번 돕니다.
+            본 반복문(mainloop)은 K를 bK씩 나눠 A와 B를 가져오고 곱한 값을 누산값에 더한다. K가 256이고 bK가 32라면 여덟 번 돈다. 반복이 끝나면 마무리 단계(epilogue)에서 결과를 쓴다.
+            </p><p>기존 결과를 더하는 식을 D = αAB + βC로 나타낼 수 있다. 이때 C는 기존 값이고 D는 최종 결과다. 앞에서는 AB의 결과 칸을 간단히 C라고 불렀다. 마무리 단계에서 필요에 따라 편향을 더하고 활성화 함수도 적용한다.
           </p>
           <p>
-            한 k-iteration은 memory 층을 한 칸씩 내려갑니다. 먼저 threadblock의 128 thread가
-            copy atom으로 global의 A·B 조각 16KiB를 shared memory로 옮깁니다. A와 B는 각각
-            8KiB이므로 thread당 A 64B와 B 64B입니다. 16B vector copy로는 A 4회와 B 4회입니다.
+            한 번 반복할 때 블록의 스레드 128개가 전역 메모리에서 공유 메모리로 A와 B를 옮긴다. 각각 8KiB씩 모두 16KiB다. 균등하게 나누면 한 스레드가 A와 B에서 각각 64바이트씩 복사한다. 한 번에 16바이트를 옮기면 A에 네 번, B에 네 번이다.
           </p>
           <p>
-            그 다음 각 warp 가 <code>ldmatrix</code> 로 shared memory 의 조각을 register
-            fragment 로 올리고, MMA atom 을 64번 불러 accumulator 에 누적합니다.
+            그다음 각 워프가 ldmatrix 명령으로 공유 메모리의 조각을 레지스터에 올린다. 한 워프가 MMA 명령을 64번 내면서 곱한 값을 더해 간다.
           </p>
           <p>
-            이 순서를 그대로 두면 global 읽기가 끝날 때까지 MMA 가 놉니다. 그래서 CUTLASS 는
-            shared memory 를 여러 stage 로 잡고 다음 k-iteration 의 copy 를 미리 발행합니다.
-            Stage 수가 shared memory 를 얼마나 먹고 어디까지 겹칠 수 있는지는{" "}
-            <Link to="/cs/gpu/cutlass-collectives-and-tile-schedulers#pipeline-stages">다음 글의 pipeline stage</Link> 가 다룹니다.
+            전역 메모리에서 읽는 일이 끝나야 계산을 시작한다면 기다리는 시간이 길어진다. 그래서 공유 메모리를 여러 단계로 나누고 다음 반복에 쓸 조각의 복사를 미리 요청한다. <Link to="/cs/gpu/cutlass-collectives-and-tile-schedulers#pipeline-stages">다음 글의 파이프라인 단계</Link>에서 복사와 계산을 얼마나 겹칠 수 있고 필요한 공간은 얼마인지 살핀다.
           </p>
           <p>
-            Epilogue 가 별도 구간인 이유는 accumulator 가 fragment 모양으로 흩어져 있기
-            때문입니다. Lane 5 가 행 1 의 열 2·3 을 들고 있으니 그대로 global 에 쓰면 warp
-            하나의 store 가 여러 행에 흩어집니다. CUTLASS 2.x 의 epilogue 는 fragment 를 shared
-            memory 에 한 번 내려놓고 행 단위로 다시 읽어 coalesced store 를 만듭니다.
+            5번 레인처럼 한 레인이 서로 다른 행의 누산값을 쥐고 있으면 전역 메모리에 쓸 주소도 여러 행에 걸쳐 흩어진다. CUTLASS 2.x의 대표적인 마무리 단계는 값을 공유 메모리에 잠시 놓았다가 행을 따라 다시 읽는다. 이웃한 주소로 한꺼번에 쓰기 위해서다.
           </p>
           <p>
-            Epilogue visitor 는 이 구간에 붙는 연산을 tree 로 조립하는 방식입니다. Bias 를
-            읽는 node, ReLU 를 계산하는 node, 결과를 저장하는 node 가 fragment 하나를 차례로
-            방문하므로 새 fusion 마다 epilogue 를 다시 쓰지 않습니다. ASPLOS 2024 의 EVT 논문이
-            이 tree 를 compiler 가 자동 생성하는 데까지 확장했습니다.
+            편향을 읽고 ReLU를 계산하고 결과를 저장하는 단계를 트리로 조립할 수도 있다. 각 연산을 맡은 노드가 같은 결과 조각을 차례로 처리한다. 이렇게 만든 에필로그 방문자 트리(EVT)를 쓰면 연산 조합마다 마무리 코드를 새로 쓸 필요가 줄어든다. ASPLOS 2024의 EVT 논문은 컴파일러가 이 트리를 만드는 방법도 다룬다.
           </p>
         </div>
-        <MainloopTraceViz />
         <AlgorithmBlock
-          title="CUTLASS GEMM mainloop의 한 k-iteration을 따라가는 개념 의사코드"
-          input={["gA, gB: 이 threadblock 이 맡은 A 128×K, B K×128 조각의 global tensor", "sA, sB: shared memory 의 128×32, 32×128 tile (stage 수만큼)", "tiled_copy_g2s: cp.async 16 B copy atom 을 128 thread 에 배치한 TiledCopy", "tiled_copy_s2r: ldmatrix copy atom 을 warp 의 32 lane 에 배치한 TiledCopy", "tiled_mma: mma.m16n8k16 atom 을 2×2 warp 로 배치한 TiledMMA", "acc: thread 당 fp32 128개 register fragment, 0 으로 초기화"]}
+          title="본 반복문에서 K 방향으로 32개를 처리하는 한 단계"
+          input={["gA와 gB는 한 블록의 전역 메모리 입력으로 각각 128×K와 K×128이다.", "sA와 sB는 단계마다 128×32와 32×128씩 둔 공유 메모리 타일이다.", "tiled_copy_g2s는 16바이트 cp.async를 128개 스레드에 배치한다.", "tiled_copy_s2r은 ldmatrix를 한 워프의 32개 레인에 배치한다.", "tiled_mma는 m16n8k16을 2×2 워프에 배치한다.", "acc는 스레드마다 0으로 시작하는 FP32 누산값 128개다."]}
           steps={[
-            { code: "copy(tiled_copy_g2s, tAgA(_,_,k_tile), tAsA(_,_,stage))", note: "Thread마다 16B씩 4번, threadblock 전체로 A 8KiB를 shared memory로 발행합니다. cp.async라 명령은 바로 돌아옵니다." },
-            { code: "copy(tiled_copy_g2s, tBgB(_,_,k_tile), tBsB(_,_,stage));  cp_async_fence()", note: "B 8 KB 도 같은 방식입니다. fence 가 이 stage 의 copy 묶음 경계를 표시합니다." },
-            { code: "wait_for_oldest_ready_stage();  __syncthreads()", note: "가장 오래된 준비 완료 stage만 기다리고 나머지는 계속 날아오게 둡니다. 실제 wait-group 숫자는 CUTLASS schedule과 stage 수가 정합니다." },
-            { code: "for k_block in 0..1:  copy(tiled_copy_s2r, tCsA(_,_,k_block), tCrA(_,_,k_block))", note: "bK 32 는 명령 K 16 의 두 배이므로 두 번 돕니다. ldmatrix 가 8×8 조각을 fragment 규칙대로 32 lane 에 나눠 줍니다." },
-            { code: "  copy(tiled_copy_s2r, tCsB(_,_,k_block), tCrB(_,_,k_block))", note: "B fragment 도 같은 규칙으로 올립니다. Swizzle 된 shared layout 이 여기서 bank conflict 를 막습니다." },
-            { code: "  gemm(tiled_mma, tCrA(_,_,k_block), tCrB(_,_,k_block), acc)", note: "Warp 당 M 4 × N 8 = 32 번의 m16n8k16 를 발행합니다. acc 의 (V,M,N) 모양은 MMA atom 의 C layout 이 정합니다." },
-            { code: "__syncthreads();  stage = (stage+1) % STAGES;  다음 k_tile 의 copy 발행", note: "방금 다 읽은 stage 를 비워야 그 자리에 다음 조각을 받을 수 있습니다." },
+            { code: "copy(tiled_copy_g2s, tAgA(_,_,k_tile), tAsA(_,_,stage))", note: "각 스레드가 16바이트씩 네 번, 블록 전체에서 A의 8KiB를 공유 메모리로 옮긴다. cp.async는 복사 완료를 기다리지 않고 다음 명령으로 넘어간다." },
+            { code: "copy(tiled_copy_g2s, tBgB(_,_,k_tile), tBsB(_,_,stage));  cp_async_fence()", note: "B의 8KiB도 같은 방식으로 옮긴다. fence가 이 단계에 속한 복사 묶음의 끝을 표시한다." },
+            { code: "wait_for_oldest_ready_stage();  __syncthreads()", note: "먼저 요청한 단계의 복사가 끝나기를 기다리고 블록이 함께 확인한다. 겹쳐 둘 복사 묶음의 수는 실행 순서와 단계 수에 달려 있다." },
+            { code: "for k_block in 0..1:  copy(tiled_copy_s2r, tCsA(_,_,k_block), tCrA(_,_,k_block))", note: "폭 32를 16씩 나눠 두 번 돈다. ldmatrix는 8×8 조각을 32개 레인에 나눠 준다." },
+            { code: "  copy(tiled_copy_s2r, tCsB(_,_,k_block), tCrB(_,_,k_block))", note: "B도 레지스터로 올린다. 함께 읽는 값이 다른 뱅크에 놓이도록 공유 메모리의 배치를 바꿀 수 있다." },
+            { code: "  gemm(tiled_mma, tCrA(_,_,k_block), tCrB(_,_,k_block), acc)", note: "한 워프가 깊이 16마다 M 방향 4번과 N 방향 8번을 곱해 m16n8k16 명령을 32번 낸다. acc의 (V,M,N) 배치는 명령의 결과 배치에 따른다." },
+            { code: "__syncthreads();  stage = (stage+1) % STAGES;  다음 k_tile 복사 요청", note: "지금 쓰는 조각을 모두 읽은 뒤에야 그 자리에 다음 조각을 받을 수 있다." },
           ]}
-          repeatUntil="k_tile이 K/bK = 8에 닿을 때까지 반복하고, 끝나면 epilogue가 acc에 alpha·beta·visitor 연산을 적용해 D로 씁니다."
-          output="이 threadblock 의 C 128×128 조각. Register 의 accumulator 가 epilogue 를 거쳐 global memory 에 저장됩니다."
+          repeatUntil="K를 32씩 나눠 여덟 번 반복한다. 마무리 단계에서 acc에 배율과 기존 C의 기여분을 반영하고 필요한 추가 연산도 적용한다."
+          output="이 블록이 맡은 128×128 결과를 전역 메모리의 D에 쓴다."
         />
       </section>
 
       <section id="cute-layout" data-teach-level="2" data-calculation-explained className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          CuTe layout 은 좌표를 stride 와 내적해 offset 으로 바꾸는 함수입니다
+          CuTe는 좌표와 간격을 곱해 저장 위치를 구한다
         </h2>
+        <LayoutMappingViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            위 계층의 모든 조각은 결국 memory 의 어느 위치를 누가 읽느냐의 문제입니다. CuTe 는 이 문제를 layout 하나로 적습니다. Layout 은 shape 와
-            stride 의 쌍입니다. 좌표를 받아 각 축의 좌표에 그 축의 stride 를 곱해 더한 offset 을 돌려주는 함수입니다. Tensor 는 이 layout 에 데이터
-            pointer 를 붙인 것입니다.
+            한 원소가 어디에 있는지 알려면 배열의 모양(shape)과 각 축의 간격(stride)이 필요하다. CuTe는 이 둘을 짝지은 레이아웃을 함수로 쓴다. 각 축의 좌표와 간격을 곱해서 더하면 시작점에서 몇 원소 떨어진 곳인지 나온다. 이 차이를 오프셋이라고 한다. 데이터의 시작 위치를 가리키는 포인터에 이 규칙을 붙이면 텐서로 다룰 수 있다.
           </p>
           <p>
-            큰 A tile에서 주소 규칙만 확대해 보는 4×8 창을 씁니다. <code>(4,8):(1,4)</code> 는 이 창을 열 우선으로 놓은 layout 입니다. 좌표
-            (2,3) 은 2·1 + 3·4 = 14 로 갑니다. 같은 모양을 행 우선으로 놓은{" "}
-            <code>(4,8):(8,1)</code> 에서는 (2,3) 이 2·8 + 3·1 = 19 입니다. 열 우선과 행 우선의
-            차이는 어느 축의 stride 가 1 이냐뿐이며, 같은 coordinate mapping 규칙이 둘 다를
-            덮습니다.
+            A의 배치를 살필 작은 예로 4×8칸을 빈틈없이 놓는다. 열을 따라 저장하면 행 번호가 바뀔 때 한 칸씩 움직이고 열 번호가 바뀔 때 네 칸씩 움직인다. 이를 <code>(4,8):(1,4)</code>로 쓴다. 좌표 (2,3)의 오프셋은 2 × 1 + 3 × 4 = 14다.
+            </p><p>같은 모양을 행을 따라 저장하면 <code>(4,8):(8,1)</code>이다. (2,3)은 2 × 8 + 3 × 1 = 19로 옮겨 간다. 두 배치 모두 좌표와 간격을 곱해 더하는 규칙을 쓴다. 간격이 1인 축에서 이웃한 값이 메모리에서도 이웃한다.
           </p>
           <p>
-            Shape 는 겹쳐 쓸 수 있습니다. <code>(2,(2,2)):(4,(2,1))</code> 처럼 한 축을 다시
-            두 축으로 나누면 좌표 (1,(0,1)) 은 4 + 0 + 1 = 5 로 가고, 이 layout 은 2×2×2 구조를
-            2×4 로도 8 짜리 1차원으로도 읽을 수 있습니다. 한 축을 여러 mode 로 나누는 이 성질이
-            tile 과 thread 를 좌표 안에 적는 바탕입니다.
+            한 축을 더 잘게 나눌 수도 있다. <code>(2,(2,2)):(4,(2,1))</code>에서 좌표 (1,(0,1))은 4 + 0 + 1 = 5다. 두 안쪽 축을 묶으면 2×4로, 전부 한 줄로 세면 여덟 칸으로 볼 수 있다. 이처럼 중첩한 축 안에 타일 번호나 스레드 번호를 넣는다.
           </p>
           <p>
-            좌표 대신 정수 하나를 넣으면 CuTe 는 그 정수를 shape 순서대로 풀어 좌표로 바꾼 뒤
-            offset 을 계산합니다. <code>(4,8):(8,1)</code> 에 14 를 넣으면 좌표 (2,3) 이 되어 19 가
-            나옵니다. 정수 → 좌표 → offset 의 두 단계가 있어서 layout 은 정수 함수로도
-            다룰 수 있고, 다음 절의 합성이 그 위에서 정의됩니다.
+            좌표 대신 정수 하나를 넣으면 CuTe는 먼저 축의 크기를 따라 첫 축부터 좌표를 푼다. 모양이 (4,8)이면 14를 4로 나눈 나머지 2와 몫 3이 좌표가 된다. 이 좌표를 행 우선 배치에 넣으면 오프셋은 19다. 정수를 좌표로 푼 뒤 오프셋을 계산할 수 있어 두 레이아웃을 이어 쓸 수 있다.
           </p>
         </div>
-        <LayoutMappingViz />
         <ExplainedFormula
-          question="CuTe layout 은 좌표를 어떤 규칙으로 memory offset 으로 바꾸나요?"
-          idea="Shape 가 좌표의 범위를, stride 가 각 축을 한 칸 움직일 때 offset 이 얼마나 뛰는지를 정합니다. Offset 은 좌표와 stride 의 내적이며, 합성은 안쪽 layout 의 offset 을 바깥 layout 의 좌표로 다시 넣는 것입니다."
+          question="좌표를 저장 위치로 바꾸는 규칙을 어떻게 이어 쓸까?"
+          idea="모양은 좌표의 범위를 정하고 간격은 한 칸 움직일 때 오프셋이 얼마나 바뀌는지 정한다. 좌표와 간격의 내적으로 오프셋을 구한다. 안쪽 함수가 내놓은 정수를 바깥 함수의 입력으로 쓰면 두 함수를 합성할 수 있다."
           formula={String.raw`\begin{aligned}
 L &= S{:}D = (s_0,\dots,s_{n-1}){:}(d_0,\dots,d_{n-1}) \\
 L(c_0,\dots,c_{n-1}) &= \sum_{i=0}^{n-1} c_i\, d_i,\qquad 0\le c_i < s_i \\
 (A\circ B)(c) &= A\big(B(c)\big)
 \end{aligned}`}
+          mobileFormula={String.raw`\begin{aligned}L&=S{:}D\\[2pt]L(c)&=\sum_{i=0}^{n-1} c_i d_i\\[2pt]&\quad 0\le c_i<s_i\\[2pt](A\circ B)(c)&=A(B(c))\end{aligned}`}
           annotatedFormula={String.raw`\begin{aligned}
-L &= \underbrace{S}_{\text{shape: 각 축의 크기}}{:}\underbrace{D}_{\text{stride: 축당 offset 보폭}} \\
-L(c) &= \underbrace{\sum_{i} c_i\, d_i}_{\text{좌표와 stride 의 내적}},\qquad \underbrace{0\le c_i < s_i}_{\text{좌표는 shape 안}} \\
-(A\circ B)(c) &= \underbrace{A\big(B(c)\big)}_{\text{B 의 offset 을 A 의 좌표로}}
+L &= \underbrace{S}_{\text{각 축의 크기}}{:}\underbrace{D}_{\text{축별 간격}} \\
+L(c) &= \underbrace{\sum_{i} c_i\, d_i}_{\text{좌표와 간격의 내적}},\qquad \underbrace{0\le c_i < s_i}_{\text{좌표 범위}} \\
+(A\circ B)(c) &= \underbrace{A\big(B(c)\big)}_{\text{B의 결과를 A에 입력}}
 \end{aligned}`}
           operations={[
-            { expression: String.raw`\sum_{i} c_i\, d_i`, annotation: ["축마다 좌표에 stride 를 곱해 더해", "(2,3) 을 (4,8):(1,4) 에 넣으면 2·1+3·4 = 14"] },
-            { expression: String.raw`0\le c_i < s_i`, annotation: ["Shape 가 좌표의 정의역을 정해", "정수 하나가 들어오면 shape 순서로 풀어 좌표로 만듭니다"] },
-            { expression: String.raw`A\big(B(c)\big)`, annotation: ["B 가 낸 정수를 A 의 좌표로 다시 풀어 offset 을 내", "결과도 shape·stride 를 가진 layout 입니다"] },
+            { expression: String.raw`\sum_{i} c_i\, d_i`, annotation: ["축별로 좌표와 간격을 곱해 더한다.", "(2,3)에 간격 (1,4)를 쓰면 2×1 + 3×4 = 14다."] },
+            { expression: String.raw`0\le c_i < s_i`, annotation: ["각 축의 크기가 좌표 범위를 정한다.", "정수 하나를 받으면 축의 크기에 따라 좌표를 푼다."] },
+            { expression: String.raw`A\big(B(c)\big)`, annotation: ["B의 결과를 A에 넣어 위치를 구한다.", "합성한 결과도 모양과 간격을 가진다."] },
           ]}
           terms={[
-            { symbol: "S", name: "Shape", description: "각 축의 크기입니다. 축은 다시 괄호로 묶어 여러 mode 로 나눌 수 있습니다." },
-            { symbol: "D", name: "Stride", description: "각 축에서 좌표가 1 늘 때 offset 이 몇 원소 뛰는지입니다. Stride 1 인 축이 memory 에서 연속입니다." },
-            { symbol: String.raw`c_i`, name: "Coordinate", description: "축 i 의 좌표입니다. 정수 하나로 주면 열 우선 순서로 풀립니다." },
-            { symbol: String.raw`A\circ B`, name: "Composition", description: "B 가 고른 위치를 다시 A 로 읽는 합성 layout 입니다." },
+            { symbol: "S", name: "모양", description: "각 축의 크기다. 한 축을 괄호로 묶어 여러 갈래로 나눌 수 있다." },
+            { symbol: "D", name: "간격", description: "좌표가 1 늘 때 오프셋이 몇 원소만큼 달라지는지 나타낸다. 간격이 1인 축에서는 원소가 이어진다." },
+            { symbol: String.raw`c_i`, name: "좌표", description: "i번 축의 위치다. 정수 하나로 주면 첫 축이 먼저 바뀌는 열 우선 순서로 푼다." },
+            { symbol: String.raw`A\circ B`, name: "합성", description: "B가 내놓은 위치를 A로 다시 읽는 레이아웃이다." },
           ]}
-          assumptions={["Stride 는 정수이며 0 이 될 수 있습니다(broadcast). 이 경우 서로 다른 좌표가 같은 offset 을 가리킵니다.", "합성은 B 의 치역이 A 의 정의역 안에 들어오는 shape 로 나눠떨어질 때 정의되며, CuTe 는 이 조건을 compile time 에 검사합니다."]}
-          interpretation="Layout 은 index 계산을 값이 아니라 함수로 들고 다니는 장치입니다. 함수이므로 합성과 tiling 을 적용해 tile 안의 thread 안의 값 위치까지 한 식에 적을 수 있지만, layout 자체는 어떤 memory 가 빠른지 말하지 않습니다."
+          assumptions={["간격은 정수다. 0인 축은 여러 좌표가 같은 오프셋을 가리켜 한 값을 여러 곳에 쓸 수 있다.", "여기서는 B의 출력이 A의 입력 범위에 들어가고 축을 필요한 크기로 나눌 수 있다고 둔다. CuTe는 정적으로 알려진 제약을 컴파일할 때 검사한다."]}
+          interpretation="레이아웃을 함수로 표현하면 타일을 나누고 각 스레드가 맡은 값의 위치까지 한 식에 담을 수 있다. 주소를 계산할 수 있어도 접근 속도는 따로 확인해야 한다."
         />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            합성은 tile 을 자르는 도구입니다. <code>20:2</code> 라는 1차원 layout 에{" "}
-            <code>(5,4):(4,1)</code> 을 합성하면 <code>(5,4):(8,2)</code> 가 됩니다. 20개의 원소를
-            5×4 행 우선으로 다시 읽되 원래 stride 2 를 그대로 물려받은 결과입니다. 합성의
-            결과도 layout 이므로 다시 합성할 수 있습니다.
+            간격이 2인 스무 칸을 <code>20:2</code>로 쓴다. 이 함수에 <code>(5,4):(4,1)</code>을 먼저 적용한 결과를 넣으면 <code>(5,4):(8,2)</code>가 된다. 원래의 간격 2가 행과 열의 간격에 각각 곱해진다. 합성한 함수에도 다른 레이아웃을 연결할 수 있다.
           </p>
           <p>
-            Tiling 은 합성의 특수한 경우입니다. Layout 을 tiler 로 나누면(logical divide) 각
-            축이 tile 안의 좌표와 tile 번호의 두 mode 로 갈라집니다.
+            타일로 나누는 것도 합성을 쓰는 한 예다. <code>logical_divide</code>는 축마다 타일 안의 위치와 타일 번호를 구분한다. 이어 <code>zipped_divide</code>는 안쪽 위치끼리, 타일 번호끼리 묶어 두 축으로 정리한다.
           </p>
         </div>
         <DivideTileViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            예를 들어 열 우선 <code>(128,128):(1,128)</code> 을 <code>(16,8)</code> tile 로 나누면{" "}
-            <code>((16,8),(8,16)):((1,128),(16,1024))</code> 가 됩니다. 앞 mode 가 16×8 tile 안의
-            좌표, 뒤 mode 가 8×16 개의 tile 번호이며 stride 만 보면 원래 memory 를 한 번도
-            옮기지 않았습니다.
+            열 우선 <code>(128,128):(1,128)</code>을 16×8칸씩 나눠 묶으면 <code>((16,8),(8,16)):((1,128),(16,1024))</code>다. 앞은 타일 안의 16×8칸, 뒤는 타일 8×16개의 번호다. 이때 메모리의 값을 옮기지 않고 같은 위치를 부르는 방법만 바꾼다.
           </p>
           <p>
-            Layout 이 이 형태를 가지면 tensor 의 slicing 이 곧 분배가 됩니다. 뒤 mode 에 tile
-            번호 (2,3) 을 고정하면 앞 mode 만 남은 16×8 조각이 나오고, 그 조각의 pointer 는
-            2·16 + 3·1024 만큼 옮겨져 있습니다. <code>local_tile</code> 이 threadblock 에 tile 을
-            나눠 주는 연산이 정확히 이것입니다.
+            타일 번호를 (2,3)으로 고정하면 16×8칸만 남는다. 시작점은 2 × 16 + 3 × 1,024 = 3,104원소만큼 옮겨진다. 이렇게 한 축의 번호를 정해 일부만 고르는 일을 슬라이싱이라고 한다. <code>local_tile</code>로 한 블록의 몫을 고를 때도 이 원리를 쓴다.
           </p>
         </div>
 </section>
 
       <section id="tv-partition" data-teach-level="3" data-calculation-explained className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Thread·value layout 이 atom 을 펼쳐 thread 몫을 정합니다
+          스레드 번호와 값 번호로 한 스레드의 몫을 찾는다
         </h2>
-        <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <p>
-            Tile 을 잘랐으면 그 안의 원소를 thread 에 나눠야 합니다. CuTe 는 이 분배를 thread layout 과 value layout 두 개로 적습니다. Value
-            layout 은 thread 하나가 한 번에 드는 원소의 모양입니다. Thread layout 은 그 단위를 어느 thread 가 tile 의 어느 위치에서 맡는지입니다. 둘을
-            곱하면 (thread, value) 쌍에서 tile 좌표로 가는 TV layout 이 됩니다.
-          </p>
-          <p>
-            Global 에서 shared memory 로 128×32 halves tile 을 옮기는 예를 봅니다. Vector copy
-            한 번이 16 B, 곧 K 방향으로 연속한 8 halves 이므로 value layout 은{" "}
-            <code>(1,8)</code> 입니다. Thread 128개를 M 방향 32, K 방향 4 로 놓는 thread layout{" "}
-            <code>(32,4)</code> 와 곱하면 한 번의 copy 가 32×32 조각을 덮고, 128×32 tile 은 M 방향으로
-            4번이면 끝납니다.
-          </p>
-        </div>
         <ThreadShareViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            Partitioning 은 이 TV layout 으로 tensor 를 잘라 thread 하나의 몫만 남기는
-            연산입니다. <code>partition_S</code> 에 thread 번호를 주면 그 thread 가 옮길
-            원소를 (value 8, M 방향 4, K 방향 1) 모양의 tensor 로 돌려줍니다. 이 tensor 의
-            layout 은 원래 global tensor 의 stride 를 그대로 물려받았으므로, copy 는 그 32개
-            원소를 16 B 씩 4번 읽으면 됩니다.
+            타일을 나눈 뒤에는 그 안의 값을 스레드에 나눠 준다. 값 배치(value layout)는 한 스레드가 한 번에 맡는 원소의 모양이다. 스레드 배치(thread layout)는 이 묶음을 누가 어디서 맡는지 정한다. 둘을 결합한 TV 레이아웃에 스레드 번호와 값 번호를 넣으면 타일 안의 위치가 나온다.
           </p>
           <p>
-            같은 절차가 MMA 에도 적용됩니다. MMA atom 의 C layout 은 (32 thread, 4 value) 를
-            16×8 좌표로 보내는 TV layout 이고, 이것을 warp 2×2 로 펼친 TiledMMA 가{" "}
-            <code>partition_C</code> 로 accumulator tensor 를 thread 몫으로 자릅니다.
+            A의 128×32 타일을 전역 메모리에서 공유 메모리로 옮겨 보자. 한 번에 16바이트를 복사하면 K 방향으로 이어진 FP16 값 8개를 읽는다. 값 배치는 (1,8)이다.
+            </p><p>스레드 128개를 M 방향 32개, K 방향 4개로 놓으면 스레드 배치는 (32,4)다. 한 차례에 32행과 4 × 8 = 32열을 덮는다. M 방향으로 네 번 반복하면 128×32 전체를 복사한다.
+          </p>
+        </div>
+        <div className="prose prose-neutral max-w-none dark:prose-invert">
+          <p>
+            TV 레이아웃에 따라 한 스레드의 몫을 떼어 내는 일을 분할이라고 한다. 해당 스레드가 <code>partition_S</code>로 원본에서 고른 부분은 한 번에 값 8개, M 방향 4번, K 방향 1번으로 모양이 (8,4,1)이다. 원래 전역 메모리의 간격을 따라 32개 원소를 16바이트씩 네 번 읽는다.
           </p>
           <p>
-            결과가 (4, 4, 8) 모양인 이유는 value 4개에 M 방향 tile 4개, N 방향 tile 8개가 곱해졌기 때문이며 그 128개가 앞 절의 accumulator
-            register 128개입니다.
+            MMA에서도 같은 원리를 적용한다. 한 명령의 C 배치는 스레드 32개에 값 4개씩을 나눠 16×8칸에 대응시킨다. 이 단위를 워프 2×2개에 걸쳐 펼친 TiledMMA가 <code>partition_C</code>로 누산값 중 한 스레드의 몫을 고른다.
           </p>
           <p>
-            Copy atom 과 MMA atom 은 이 TV layout 을 hardware 명령에 묶어 둔 단위입니다. Copy atom 은 명령 하나가 옮기는 원소를
-            source·destination 양쪽의 TV layout 으로 적고 MMA atom 은 명령 하나의 A·B·C 각각을 TV layout 으로 적습니다.
+            한 명령에서 값 4개, M 방향 4번, N 방향 8번이라 모양이 (4,4,8)이다. 4 × 4 × 8 = 128개다. 앞서 구한 스레드당 FP32 누산값 수와 같다.
           </p>
           <p>
-            Atom 을 thread layout 으로 펼친 것이 TiledCopy·TiledMMA 이고, 이 둘이 mainloop 의{" "}
-            <code>copy</code> 와 <code>gemm</code> 호출에 들어갑니다.
+            명령 한 번의 호출과 그 명령의 TV 레이아웃을 함께 묶은 단위를 아톰(atom)이라고 한다. 복사 아톰은 읽을 곳과 쓸 곳의 배치를 담고, MMA 아톰은 A와 B, C 각각의 배치를 담는다.
+          </p>
+          <p>
+            아톰을 스레드 배치에 맞춰 펼치면 TiledCopy와 TiledMMA가 된다. 본 반복문에서 각각 <code>copy</code>와 <code>gemm</code> 호출에 쓰인다.
           </p>
         </div>
         <ALayoutViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            <code>m16n8k16</code> atom 의 A layout 은 CuTe 소스에{" "}
-            <code>((4,8),(2,2,2)):((32,1),(16,8,128))</code> 로 적혀 있습니다. Thread mode (4,8) 은
-            lane 을 나머지 4 와 몫 8 로 풀고, 열 우선 16×16 에서 stride 32 는 열 2칸, stride 1 은
-            행 1칸입니다.
+            CuTe 소스의 m16n8k16 아톰에서 A의 레이아웃은 <code>((4,8),(2,2,2)):((32,1),(16,8,128))</code>이다. 스레드 축 (4,8)은 레인 번호를 4로 나눈 나머지와 몫으로 푼다. 열 우선인 16×16칸에서 간격 32는 두 열, 간격 1은 한 행이다.
           </p>
           <p>
-            Value mode 의 stride 16·8·128 은 열 1칸, 행 8칸, 열 8칸이며 이것이 첫 절에서 말로 적은 lane 규칙과 같은 내용입니다.
+            값 축에서 간격 16, 8, 128은 각각 한 열, 여덟 행, 여덟 열이다. 따라서 5번 레인은 A의 1, 9번 행과 2, 3, 10, 11번 열이 만나는 여덟 칸을 맡는다. 앞에서 본 C는 그중 2, 3번 열 위치 네 칸만 맡는다.
           </p>
         </div>
         <TvPartitionViz />
         <TermBreakdown
-          title="Partitioning 에 쓰이는 네 layout 의 역할"
-          description="네 layout 은 모두 같은 shape·stride 함수이지만 정의역이 다릅니다."
+          title="원소를 나눌 때 필요한 네 가지 구분"
+          description="한 번에 몇 개를 맡는지, 누가 맡는지, 어느 위치인지 구분한 뒤 명령과 연결한다."
           items={[
-            { term: "Value layout", description: "Thread 하나가 명령 한 번에 드는 원소의 모양입니다.", example: "16 B vector copy 는 halves (1,8), m16n8k16 의 A fragment 는 (2,2,2) 로 8개.", boundary: "명령이 정하는 값이라 사용자가 마음대로 바꾸지 못합니다." },
-            { term: "Thread layout", description: "Value 단위를 어느 thread 가 tile 의 어느 자리에서 맡는지입니다.", example: "(32,4): M 방향 32 thread, K 방향 4 thread 로 128 thread 를 놓습니다.", boundary: "Thread 수가 tile 원소 수를 나누지 못하면 predication 이 필요합니다." },
-            { term: "TV layout", description: "(thread, value) 쌍을 tile 좌표로 보내는 합성 layout 입니다.", example: "(32,4) 와 (1,8) 을 raked product 하면 32×32 tile 을 덮는 TV layout 이 됩니다.", boundary: "TV layout 의 역함수를 취해야 tile 좌표에서 thread 를 찾을 수 있습니다." },
-            { term: "Atom", description: "명령 하나의 TV layout 과 명령 호출을 묶은 단위입니다.", example: "Copy atom: cp.async 16 B, ldmatrix. MMA atom: mma.m16n8k16, Hopper wgmma.", boundary: "Atom 은 명령 하나의 모양만 알고 tile 전체는 TiledCopy·TiledMMA 가 압니다." },
+            { term: "값 배치", description: "한 스레드가 명령 한 번에 맡는 원소의 모양이다.", example: "16바이트 복사에서는 FP16 값이 (1,8)이고 m16n8k16의 A는 (2,2,2)라 여덟 개다.", boundary: "명령이 정한 원소의 수와 배치를 따라야 한다." },
+            { term: "스레드 배치", description: "값 묶음을 맡을 스레드와 타일 안의 자리를 정한다.", example: "(32,4)는 M 방향 32개와 K 방향 4개로 스레드 128개를 놓는다.", boundary: "원소를 고르게 나눌 수 없다면 각 스레드가 읽고 쓸 범위를 검사한다." },
+            { term: "TV 레이아웃", description: "스레드 번호와 값 번호의 쌍을 타일 좌표로 바꾼다.", example: "(32,4)와 (1,8)을 서로 엇갈려 결합하는 raked product로 32×32칸을 덮는다.", boundary: "타일 좌표에서 담당 스레드를 찾으려면 이 대응을 거꾸로 읽어야 한다." },
+            { term: "아톰", description: "명령 하나를 그 명령의 TV 레이아웃과 묶은 단위다.", example: "복사에는 16바이트 cp.async와 ldmatrix, 행렬곱에는 mma.m16n8k16과 호퍼의 wgmma 등이 있다.", boundary: "명령 한 번의 범위는 아톰에, 타일 전체 배치는 TiledCopy와 TiledMMA에 담는다." },
           ]}
         />
       </section>
 
       <section id="swizzle" data-teach-level="4" data-calculation-explained className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          Swizzle 은 행 번호로 chunk 번호를 XOR 해 bank conflict 를 없앱니다
+          같은 열을 함께 읽는 여덟 행을 서로 다른 뱅크에 놓는다
         </h2>
+        <SwizzleBanksViz />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            Shared memory 의 tile 을 있는 그대로 놓으면 fragment 를 올리는 순간 bank conflict 가
-            납니다. Swizzled layout 은 원소의 논리 좌표는 두고 물리 offset 의 일부 bit 를 다른
-            bit 와 XOR 해, 같은 순간에 읽히는 행들이 서로 다른 bank 에 떨어지게 하는 layout
-            입니다. CuTe 는 이것을 layout 뒤에 합성하는 <code>Swizzle&lt;B,M,S&gt;</code> 함수로 적습니다.
+            공유 메모리에서 여러 행의 같은 열을 함께 읽을 때 같은 뱅크로 요청이 몰릴 수 있다. 이때 논리 좌표는 그대로 두고 실제 저장 위치를 바꾸는 방법이 스위즐(swizzle)이다. 오프셋의 일부 비트를 다른 비트와 배타적 논리합(XOR)으로 조합한다. CuTe는 레이아웃 뒤에 <code>Swizzle&lt;B,M,S&gt;</code> 함수를 합성한다.
           </p>
           <p>
-            문제를 숫자로 봅니다. K-major fp16 tile 의 한 행이 64 halves, 곧 128 B 라고 합시다.
-            Shared memory 는 4 B bank 32개가 128 B 마다 돌아오므로 모든 행의 시작이 bank 0 입니다.
-            Bank 의 정의는 <Link to="/cs/gpu/cuda-shared-memory#bank-conflict">shared memory bank conflict</Link> 에 있습니다.
+            K 방향으로 이어진 한 행에 FP16 값 64개가 있어 128바이트를 차지한다고 하자. 공유 메모리의 뱅크가 32개이고 한 뱅크의 폭이 4바이트면 128바이트마다 뱅크 번호가 반복된다. 첫 행이 0번 뱅크에서 시작하면 모든 행도 거기서 시작한다. <Link to="/cs/gpu/cuda-shared-memory#bank-conflict">공유 메모리 뱅크 충돌</Link>에서 이 배치를 확인할 수 있다.
           </p>
           <p>
-            <code>ldmatrix</code> 는 8개 행에서 16 B 씩 읽는데, 8행이 모두 같은 4개 bank 를
-            건드리니 8-way conflict 가 나고 명령 하나가 8번에 걸쳐 실행됩니다.
+            ldmatrix가 여덟 행에서 같은 위치의 16바이트씩을 읽는 경우를 보자. 여덟 행이 같은 뱅크 네 개에 몰린다. 이 접근을 한꺼번에 처리하려 하면 8중 충돌이 생겨 여덟 차례로 나눠야 한다. 이 숫자는 접근을 나누는 횟수다. 명령 전체의 클록 수는 별도로 확인한다.
           </p>
           <p>
-            <code>Swizzle&lt;3,3,3&gt;</code> 은 offset 의 bit 3·4·5 (16 B chunk 번호, 0..7)를 bit
-            6·7·8 (행 번호의 아래 3 bit)과 XOR 합니다. 행 r 의 chunk c 는 물리적으로 chunk{" "}
-            c ⊕ (r mod 8) 에 놓입니다. 8개 행이 같은 논리 chunk c 를 읽으면 물리 chunk 는{" "}
-            c⊕0 부터 c⊕7 까지 여덟 개가 모두 다르므로 bank 가 겹치지 않습니다.
+            <code>Swizzle&lt;3,3,3&gt;</code>을 적용한다. FP16 원소 단위 오프셋의 3~5번 비트는 16바이트 묶음의 번호 0~7이다. 6~8번 비트는 행 번호의 아래 세 비트다. 두 번호를 XOR하면 행 r의 묶음 c는 물리적으로 <code>c ⊕ (r mod 8)</code>에 놓인다.
+            </p><p>같은 묶음 c를 여덟 행에서 읽으면 c ⊕ 0부터 c ⊕ 7까지 서로 다른 번호가 나온다. 각 묶음이 네 뱅크씩 쓰므로 이 예에서는 32개 뱅크에 겹치지 않게 퍼진다.
           </p>
           <p>
-            이 함수는 자기 자신이 역함수입니다. 쓸 때와 읽을 때 같은 XOR 을 적용하면 같은
-            물리 위치에 닿으므로, global 에서 shared memory 로 올리는 copy 와 shared memory 에서
-            register 로 올리는 <code>ldmatrix</code> 가 같은 swizzled layout 을 공유하면 됩니다.
-            읽는 쪽이 8행 × 16 B 를 요구한다는 사실이 M = 3(16 B 단위)과 B = 3(8행)을 정합니다.
+            같은 행 번호로 이 변환을 두 번 적용하면 원래 묶음 번호로 돌아온다. 값을 쓸 때와 읽을 때 같은 규칙으로 위치를 정하면 된다. 전역 메모리에서 복사하는 쪽과 ldmatrix로 꺼내는 쪽이 같은 배치를 쓴다.
+            </p><p>FP16 값 여덟 개가 16바이트라 묶음 안의 위치를 나타내는 아래 세 비트를 남긴다. 그래서 M = 3이다. 여덟 행을 흩어 놓으려면 세 비트를 바꿔야 하므로 B = 3이다.
           </p>
           <p>
-            행이 32 halves(64 B)인 tile 은 두 행이 128 B 를 나눠 쓰므로 conflict 가 4-way 로
-            줄고 XOR 할 bit 도 2개면 됩니다. CuTe 의 <code>Swizzle&lt;2,3,3&gt;</code> 이 그 경우이며,
-            첫 절의 128×128×32 tile 은 이 쪽입니다.
+            한 행이 FP16 값 32개면 64바이트다. 두 행이 128바이트를 나눠 쓰므로 같은 위치를 읽을 때 네 행씩 겹친다. 이때는 두 비트만 바꾸는 <code>Swizzle&lt;2,3,3&gt;</code>을 쓸 수 있다. 처음의 128×128×32 타일에서 K 방향으로 이어진 A의 한 행이 이 경우다.
           </p>
           <p>
-            하지만 swizzle 은 conflict 를 없앨 뿐 bank 대역폭 자체를 늘리지는 않습니다. TMA 가
-            올리는 Hopper tile 은 descriptor 에 같은 swizzle 모드를 적어야 합니다.
+            이 배치로 특정 접근의 충돌을 줄일 수 있어도 뱅크 자체의 대역폭은 그대로다. 호퍼에서 TMA로 복사할 때는 텐서 맵에 지정한 스위즐 방식과 값을 읽는 쪽의 배치가 맞아야 한다.
           </p>
         </div>
-        <SwizzleBanksViz />
         <ProgressiveDetail
-          title="Swizzle 이 layout 함수와 합성된다는 것은 정확히 무슨 뜻인가요?"
-          preview="Swizzle 은 정수 offset 을 정수 offset 으로 보내는 bijection 이고, CuTe 는 이것을 shape·stride layout 의 바깥에 합성해 하나의 layout 으로 다룹니다. 좌표 계산은 그대로이고 마지막 정수만 바뀝니다."
+          title="레이아웃에 스위즐을 합성하면 어느 값이 바뀔까?"
+          preview="좌표로 오프셋을 구하는 단계는 그대로 둔다. 마지막에 정수 오프셋을 다른 정수 오프셋으로 일대일 대응시켜 실제 저장 위치를 바꾼다."
         >
           <p>
-            CuTe 소스의 <code>Swizzle&lt;B,M,S&gt;::apply</code> 는{" "}
-            <code>offset ^ ((offset &amp; yyy_mask) &gt;&gt; S)</code> 한 줄입니다. M 은 건드리지
-            않는 하위 bit 수, B 는 XOR 에 참여하는 bit 수, S 는 두 bit 묶음 사이의 거리입니다.
-            Halves 기준 offset 에서 M = 3 은 8 halves = 16 B 를 한 chunk 로 묶는다는 뜻입니다.
+            CuTe의 <code>Swizzle&lt;B,M,S&gt;::apply</code>에서 M은 그대로 둘 하위 비트 수, B는 XOR할 비트 수, S는 두 비트 묶음 사이의 거리다. S가 양수인 이 예의 계산은 <code>offset ^ ((offset &amp; yyy_mask) &gt;&gt; S)</code>로 풀어 쓸 수 있다. 실제 소스는 마스크를 yyy_msk로, 이동을 shiftr로 적는다. M이 3이면 FP16 원소 여덟 개가 한 묶음이다.
           </p>
           <p>
             <code>composition(Swizzle&lt;3,3,3&gt;{"{}"}, Layout&lt;Shape&lt;_8,_64&gt;, Stride&lt;_64,_1&gt;&gt;{"{}"})</code>
-            이 CUTLASS 의 fp16 K-major shared memory layout atom 입니다.
+            처럼 쓰면 FP16 값이 K 방향으로 이어지는 공유 메모리 배치를 나타낼 수 있다.
           </p>
           <p>
-            8×64 atom 을 <code>tile_to_shape</code> 로 128×64 tile 전체에 반복하면 각 8행 묶음
-            안에서 같은 XOR 규칙이 적용됩니다. 이 atom 이 다음 글의 CollectiveMma 에{" "}
-            <code>SmemLayoutAtomA</code> 로 들어갑니다.
+            <code>tile_to_shape</code>로 이 8×64 단위를 128×64 타일에 반복하면 여덟 행마다 같은 규칙을 쓴다. 다음 글의 CollectiveMma에서 A의 공유 메모리 배치를 정하는 SmemLayoutAtomA가 이런 단위다.
           </p>
         </ProgressiveDetail>
 </section>
 
       <section id="evidence" data-teach-level="5" data-calculation-explained className="scroll-mt-20">
         <h2 className="mb-6 text-2xl font-bold">
-          계층과 layout 규칙은 CUTLASS 문서와 CuTe 소스에서 읽었습니다
+          명령 규격과 예제에 둔 수치를 구분한다
         </h2>
+        <ShortExplainer spec={LIMITS} />
         <div className="prose prose-neutral max-w-none dark:prose-invert">
           <p>
-            Threadblock·warp·instruction 의 세 층과 shared memory·register 의 double buffering 은 CUTLASS 의
-            efficient GEMM 문서가 설명하는 구조입니다. 이 글에서 고정한 행렬 크기와 tile 크기는 그 구조에
-            Ampere fp16 명령 모양을 넣어 계산한 교육용 예이며, 특정 GPU에서 이 구성이 가장 빠르다는 뜻은 아닙니다.
+            CUTLASS의 Efficient GEMM 문서는 블록과 워프, 명령의 세 단계로 일을 나누는 법과 공유 메모리, 레지스터에 버퍼를 둘씩 두는 구조를 설명한다. 행렬 크기와 타일 크기는 이 구조에 암페어의 FP16 명령을 대입하기 위해 고른 값이다. 최적 크기는 장치에서 직접 확인해야 한다.
           </p>
           <p>
-            문서 기준은 CUTLASS 4.8.1(2026년 10월)입니다. Efficient GEMM 문서는 전통적인
-            Ampere <code>mma.sync</code> 경로를 설명하는 데 사용했고, Hopper·Blackwell의
-            warp-group MMA까지 같은 lane 규칙이라고 일반화하지 않습니다.
+            기준은 2026년 10월에 공개된 CUTLASS 4.8.1이다. 여기서 다룬 암페어의 mma.sync에 쓰는 레인 배치를 호퍼의 wgmma나 블랙웰의 tcgen05에 그대로 적용할 수 없다.
           </p>
           <p>
-            Layout 함수의 정의와 합성·divide 의 예는 CuTe 의 layout 과 layout algebra 문서에서,
-            MMA atom 의 A·B·C layout 은 <code>mma_traits_sm80.hpp</code> 에서 가져왔습니다.{" "}
-            <code>m16n8k16</code> 의 lane 규칙은 PTX ISA 의 fragment 절이 원 출처이며 CuTe layout 은
-            그것을 shape·stride 로 옮겨 적은 것입니다.
+            레이아웃과 합성, 분할은 CuTe의 Layouts와 Layout Algebra를 따른다. m16n8k16에서 레인이 맡는 값의 규칙은 PTX 명령어 규격에 있다. CuTe의 mma_traits_sm80.hpp는 그 규칙을 A와 B, C의 모양과 간격으로 표현한다.
           </p>
           <p>
-            Epilogue visitor tree 의 fusion 결과는 EVT 논문의 저자 자기보고입니다. 이 글은
-            visitor 가 fragment 를 방문하는 구조만 가져오고 논문의 속도 수치는 옮기지 않습니다.
+            EVT 논문에서는 각 연산이 결과 조각을 방문하는 구조를 가져왔다. 속도는 저자들이 특정 모델과 GPU에서 측정한 결과라 여기서 든 예에 옮기지 않았다.
           </p>
         </div>
         <div id="paper-cutlass-efficient-gemm" className="not-prose my-8 scroll-mt-24">
           <CitationBlock
             source="NVIDIA CUTLASS 4.8.1 · Efficient GEMM in CUDA"
             citeKey={1}
-            href="https://docs.nvidia.com/cutlass/latest/media/docs/cpp/efficient_gemm.html"
+            href="https://docs.nvidia.com/cutlass/4.8.1/media/docs/cpp/efficient_gemm.html"
           >
-            Threadblock·warp·instruction 세 층의 tile 구조, shared memory tile 과 register
-            fragment 의 double buffering, epilogue 가 shared memory 를 거쳐 coalesced store 를
-            만드는 이유를 설명합니다. 구체 tile 수치는 문서가 아니라 이 글의 계산입니다.
+            블록과 워프, 명령으로 계산을 나누고 공유 메모리와 레지스터에서 버퍼를 둘씩 쓰는 방법을 설명한다. 결과를 쓰기 전에 공유 메모리로 위치를 바꿔 이웃 주소의 쓰기를 모으는 이유도 다룬다. 타일의 구체적인 수치는 이 글에서 계산했다.
           </CitationBlock>
         </div>
         <div id="paper-cute-layout-docs" className="not-prose my-8 scroll-mt-24">
           <CitationBlock
             source="NVIDIA CUTLASS 4.8.1 · CuTe Layouts · Layout Algebra"
             citeKey={2}
-            href="https://docs.nvidia.com/cutlass/latest/media/docs/cpp/cute/02_layout_algebra.html"
+            href="https://docs.nvidia.com/cutlass/4.8.1/media/docs/cpp/cute/02_layout_algebra.html"
           >
-            Layout 을 shape·stride 쌍의 함수로 정의하고 coalesce·composition·complement·
-            logical divide·product 를 예와 함께 적습니다. <code>20:2 ∘ (5,4):(4,1) = (5,4):(8,2)</code>,{" "}
-            <code>local_tile</code>·<code>local_partition</code> 이 tiling 의 slicing 이라는 설명이 이 문서에 있습니다.
+            축의 크기와 간격으로 함수를 정의한 뒤 축 합치기와 합성, 보완(complement), 논리 분할과 곱을 설명한다. 20:2 ∘ (5,4):(4,1) = (5,4):(8,2) 예와 local_tile, local_partition이 나눈 타일의 일부를 고르는 과정을 확인한다.
           </CitationBlock>
         </div>
         <div id="source-cute-mma-traits" className="not-prose my-8 scroll-mt-24">
           <CitationBlock
             source="NVIDIA/cutlass · include/cute/atom/mma_traits_sm80.hpp · include/cute/swizzle.hpp"
             citeKey={3}
-            href="https://github.com/NVIDIA/cutlass/blob/main/include/cute/atom/mma_traits_sm80.hpp"
+            href="https://github.com/NVIDIA/cutlass/blob/v4.8.1/include/cute/atom/mma_traits_sm80.hpp"
             type="code"
           >
-            <code>SM80_16x8x16_F32F16F16F32_TN</code> 의 ALayout·BLayout·CLayout 과{" "}
-            <code>Swizzle&lt;B,M,S&gt;::apply</code> 의 XOR 식을 이 소스에서 읽었습니다.
+            SM80_16x8x16_F32F16F16F32_TN이 쓰는 ALayout, BLayout, CLayout을 대조했다. 같은 버전의 swizzle.hpp에서 Swizzle&lt;B,M,S&gt;::apply가 오프셋의 두 비트 묶음을 조합하는 방식을 확인했다.
           </CitationBlock>
         </div>
         <div id="source-ptx-mma-fragment" className="not-prose my-8 scroll-mt-24">
           <CitationBlock
             source="NVIDIA · PTX ISA 9.4 · mma.m16n8k16 floating-point fragments"
             citeKey={4}
-            href="https://docs.nvidia.com/cuda/parallel-thread-execution/"
+            href="https://docs.nvidia.com/cuda/archive/13.4.2/parallel-thread-execution/index.html"
           >
-            <code>groupID=laneid&gt;&gt;2</code>, <code>threadID=laneid%4</code>와 C fragment의
-            row·column 식을 확인했습니다. Lane 5의 네 좌표는 이 식에 직접 대입한 값입니다.
+            groupID = laneid &gt;&gt; 2와 threadID_in_group = laneid % 4를 구해 C의 행과 열을 정한다. 5번 레인이 맡은 네 좌표는 이 식에 번호를 대입한 결과다.
           </CitationBlock>
         </div>
         <div id="paper-evt" className="not-prose my-8 scroll-mt-24">
@@ -476,14 +374,11 @@ L(c) &= \underbrace{\sum_{i} c_i\, d_i}_{\text{좌표와 stride 의 내적}},\qq
             citeKey={5}
             href="https://dl.acm.org/doi/10.1145/3620666.3651369"
           >
-            GEMM epilogue 에 elementwise·reduction·broadcast 연산을 tree 로 조립하는 epilogue
-            visitor 를 compiler 가 자동 생성하도록 확장했습니다. 성능 수치는 논문의 model·GPU
-            조건에서의 저자 자기보고입니다.
+            행렬곱의 결과에 원소별 연산과 축을 따라 값을 모으는 연산, 한 값을 여러 곳에 쓰는 연산을 연결한다. 컴파일러가 방문자 트리를 만드는 과정을 다룬다. 논문의 성능 수치는 저자들의 모델과 GPU에 한정해 읽는다.
           </CitationBlock>
         </div>
         <p className="prose prose-neutral max-w-none dark:prose-invert">
-          다음 글: <Link to="/cs/gpu/cutlass-collectives-and-tile-schedulers">CUTLASS collective, tile scheduler, Stream-K, cluster</Link>,
-          그리고 이 층을 언제 고를지는 <Link to="/cs/gpu/cuda-kernel-fusion#kernel-stack">CUTLASS·CuTe·Triton 선택 층</Link>.
+          이어서 <Link to="/cs/gpu/cutlass-collectives-and-tile-schedulers">CUTLASS에서 블록에 타일을 배분하는 방법과 Stream-K, 클러스터</Link>를 살핀다. 구현 방식은 <Link to="/cs/gpu/cuda-kernel-fusion#kernel-stack">CUTLASS와 CuTe, 트라이튼을 고르는 기준</Link>에서 비교할 수 있다.
         </p>
 </section>
     </article>

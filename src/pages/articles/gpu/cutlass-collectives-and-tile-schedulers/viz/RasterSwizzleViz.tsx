@@ -24,28 +24,28 @@ const swizzled: Order = (m, n) => Math.floor(m / 2) * 2 * SWIZZLE_COLS + n * 2 +
 
 const SCENES = [
   {
-    label: "tile 하나가 쓰는 조각",
-    summary: "tile (1,2) ← A1 + B2",
+    label: "출력 한 칸의 입력",
+    summary: "타일 (1,2) ← A1 × B2",
     order: null,
-    note: "Output tile (m, n)은 A의 m번째 행 조각과 B의 n번째 열 조각을 곱해 만듭니다. 그래서 같은 행의 tile끼리는 A 조각을, 같은 열의 tile끼리는 B 조각을 공유합니다.",
+    note: "(m, n) 타일은 A의 m번째 행 조각과 B의 n번째 열 조각을 곱해 만든다. 같은 행의 타일은 A 조각을, 같은 열의 타일은 B 조각을 공유한다.",
   },
   {
-    label: "Raster AlongN",
-    summary: "첫 wave: A 2 + B 5 = 7조각",
+    label: "N 방향(AlongN)",
+    summary: "첫 차례에 A 2개와 B 5개로 총 7개",
     order: alongN,
-    note: "번호가 N 방향으로 먼저 늘어 0~4가 모두 A0을 씁니다. Worker 8개가 동시에 받는 tile 0~7은 A0·A1과 B0~B4, 서로 다른 조각 7개를 씁니다.",
+    note: "N 방향으로 먼저 번호를 매기면 0~4번에 모두 A0이 필요하다. 블록 8개가 함께 맡은 0~7번은 A0과 A1, B0부터 B4까지 서로 다른 조각 7개를 쓴다.",
   },
   {
-    label: "Raster AlongM",
-    summary: "첫 wave: A 4 + B 2 = 6조각",
+    label: "M 방향(AlongM)",
+    summary: "첫 차례에 A 4개와 B 2개로 총 6개",
     order: alongM,
-    note: "번호가 M 방향으로 먼저 늘면 0~3이 모두 B0을 씁니다. 첫 wave tile 0~7은 A0~A3과 B0·B1을 씁니다. 두 방향 중 어느 쪽이 빠른지는 이 글이 측정값으로 말하지 않습니다.",
+    note: "M 방향으로 먼저 번호를 매기면 0~3번이 B0을 쓴다. 0~7번은 A0부터 A3까지, B0과 B1을 쓴다. 어느 방향이 더 빠른지는 실측해야 알 수 있다.",
   },
   {
-    label: "Swizzle k=2 (가정)",
-    summary: "첫 wave: A 2 + B 4 = 6조각",
+    label: "두 행씩 묶는 예",
+    summary: "첫 차례에 A 2개와 B 4개로 총 6개",
     order: swizzled,
-    note: "AlongN에 log_swizzle_size=1을 주면 CUTLASS의 get_work_idx_m_and_n이 번호를 2개씩 묶어 두 행을 함께 훑습니다. 열 수 5를 2의 배수 6으로 올리므로 10·11은 격자 밖 열로 풀리고 셋째 행은 12부터 시작합니다. 첫 wave가 2×4 덩어리에 모여 AlongN의 7조각이 6조각으로 줄어, 같은 시간에 L2에 있는 A·B 조각을 더 많이 다시 씁니다. AlongM도 첫 wave가 6조각이라 이 작은 격자에서는 조각 수만으로 둘의 우열이 갈리지 않습니다.",
+    note: "AlongN에서 log_swizzle_size를 1로 가정한다. get_work_idx_m_and_n은 번호를 둘씩 묶어 두 행을 함께 돈다. 열을 5개에서 6개로 늘려 세므로 10번과 11번은 격자 밖에 있고 셋째 행은 12번부터다. 첫 여덟 칸은 2 × 4로 모인다. 서로 다른 입력 조각이 7개에서 6개로 줄어 L2에서 다시 쓸 기회가 늘어난다. AlongM도 6개라 조각 수만으로는 두 방식의 속도를 가릴 수 없다.",
   },
 ] as const;
 
@@ -54,10 +54,10 @@ const WAVE_COLOR = "#2563eb";
 export default function RasterSwizzleViz() {
   return (
     <SceneShell
-      eyebrow="Raster order와 swizzle"
-      title="같은 20개 tile도 번호를 푸는 순서에 따라 첫 wave가 쓰는 조각이 달라집니다"
-      description="왼쪽 A0~A3은 A의 행 조각, 위쪽 B0~B4는 B의 열 조각입니다. 칸 안 숫자는 linear tile 번호이고, 파란 칸이 worker 8개가 동시에 받는 첫 wave(번호 0~7)입니다. 여기의 swizzle은 shared memory swizzle과 다른, tile 번호를 묶는 순서입니다."
-      ariaLabel="4 곱하기 5 output tile 격자에서 raster AlongN, AlongM, swizzle 순서별 첫 wave가 쓰는 A와 B 조각 수"
+      eyebrow="타일을 방문하는 순서와 스위즐"
+      title="타일 20개에 번호를 붙이는 순서가 바뀌면 첫 차례에 쓰는 입력도 달라진다"
+      description="왼쪽 A0~A3은 A의 행 조각이고 위쪽 B0~B4는 B의 열 조각이다. 번호를 매기면 블록 8개가 먼저 맡는 0~7번이 파랗게 보인다. 이 스위즐은 공유 메모리의 주소를 그대로 두고 타일 번호를 묶는 순서를 바꾼다."
+      ariaLabel="4행 5열의 출력 타일에서 N 방향과 M 방향, 두 행씩 묶을 때 처음 여덟 칸에 쓰는 입력 조각 수"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
@@ -105,8 +105,8 @@ export default function RasterSwizzleViz() {
             </div>
             <p className="mt-3 text-center text-xs leading-5 text-muted-foreground">
               {order === null
-                ? "칸 안은 (m, n) 좌표 · 파란 칸 하나가 A1과 B2를 씀"
-                : `첫 wave가 쓰는 A ${usedA.filter(Boolean).length}개 + B ${usedB.filter(Boolean).length}개`}
+                ? "(m,n) 좌표에서 파란 한 칸은 A1과 B2를 곱한다"
+                : `첫 차례에 A ${usedA.filter(Boolean).length}개 + B ${usedB.filter(Boolean).length}개`}
             </p>
           </div>
         );
