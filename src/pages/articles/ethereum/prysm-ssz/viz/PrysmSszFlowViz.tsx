@@ -5,14 +5,14 @@ import VizFrame from "@/components/viz/VizFrame";
 const SCENES = ["전체", "Schema", "바이트", "검사", "Chunk", "Root", "Proof", "경계"] as const;
 
 const NOTES = [
-  "하나의 typed value에서 두 출력이 갈라집니다. Serialization은 전송·저장할 32 bytes를 만들고, hash-tree-root는 같은 값의 32-byte commitment를 만듭니다. Proof는 그 root 안의 validators field를 가리킵니다.",
-  "DemoRecord는 slot:uint64, validators:List[uint64,4], epoch:uint32 순서입니다. Schema가 field 순서, 고정·가변 구분과 list limit을 정하므로 payload에 type 이름을 반복해 넣지 않습니다.",
-  "Fixed part는 slot 8 bytes, validators offset 4 bytes, epoch 4 bytes로 총 16 bytes입니다. Offset 16 뒤 variable part에 10과 20을 각각 uint64 little-endian으로 붙여 전체 32 bytes가 됩니다.",
-  "Decoder는 offset 16이 fixed part 길이와 정확히 같고 payload 끝을 넘지 않는지 먼저 봅니다. 남은 16 bytes가 uint64 폭 8의 배수이고 list limit 4를 넘지 않아야 값을 할당합니다.",
-  "slot과 epoch는 각각 32-byte chunk 하나가 됩니다. Validators 10과 20은 16 bytes라 한 data chunk에 함께 pack되고, 실제 길이 2는 별도 length chunk가 됩니다.",
-  "Validators root는 H(data chunk || length chunk)입니다. Container field root 셋을 폭 4의 tree에 놓고 빈 네 번째 leaf를 zero로 채우면 최종 root는 9dfd…32cc가 됩니다.",
-  "Container의 두 번째 field validators는 gindex 5=101₂입니다. Leaf에서 root까지 sibling 두 개, 즉 slot root와 오른쪽 subtree root 64 bytes로 포함을 검증합니다.",
-  "Canonical bytes, root와 proof가 맞아도 signature, state transition, fork-choice나 finalized chain은 아직 검증되지 않았습니다. SSZ는 값의 표현과 commitment 경계만 소유합니다.",
+  "type이 정해진 값 하나에서 결과가 둘로 갈라진다. Serialization은 전송하거나 저장할 32 bytes를 만들고, hash-tree-root는 같은 값을 32-byte commitment(요약값)로 만든다. Proof는 그 root 안의 validators field를 가리킨다.",
+  "DemoRecord는 slot:uint64, validators:List[uint64,4], epoch:uint32 순서다. field의 순서, 고정과 가변의 구분, list의 limit을 schema가 정하므로 payload에 type 이름을 되풀이해 넣지 않는다.",
+  "고정 부분은 slot 8 bytes, validators offset 4 bytes, epoch 4 bytes를 더해 16 bytes다. Offset 16 뒤의 가변 부분에 10과 20을 각각 uint64 little-endian으로 붙이면 전체가 32 bytes가 된다.",
+  "Decoder는 offset 16이 고정 부분의 길이와 정확히 같고 payload 끝을 넘지 않는지부터 본다. 남은 16 bytes가 uint64 폭 8의 배수이고 list limit 4를 넘지 않아야 값을 담을 메모리를 잡는다.",
+  "slot과 epoch는 각각 32-byte chunk 하나가 된다. Validators의 10과 20은 합쳐 16 bytes라 data chunk 하나에 함께 담기고, 실제 길이 2는 따로 length chunk가 된다.",
+  "Validators root는 H(data chunk || length chunk)다. Container의 field root 셋을 폭 4인 tree에 놓고 비는 네 번째 leaf를 zero로 채우면 최종 root는 9dfd…32cc다.",
+  "Container의 두 번째 field인 validators는 gindex 5=101₂다. Leaf에서 root까지 올라가며 sibling 두 개, 곧 slot root와 오른쪽 subtree root 64 bytes로 포함 여부를 확인한다.",
+  "표준 바이트와 root, proof가 모두 맞아도 signature, state transition, fork-choice, finalized chain은 아직 검증되지 않았다. SSZ가 맡는 것은 값의 표현과 commitment까지다.",
 ] as const;
 
 const FIELDS = [
@@ -56,9 +56,9 @@ export default function PrysmSszFlowViz() {
   return (
     <VizFrame
       eyebrow="개념 경로 · 한 typed value"
-      title="같은 Schema가 전송 바이트와 검증 가능한 Root를 만듭니다"
-      description="DemoRecord {slot:1, validators:[10,20], epoch:3} 하나를 encoding, bounded decode, chunk, root와 field proof까지 계속 따라갑니다."
-      note="DemoRecord는 SSZ 구조를 계산하기 위한 설명용 type입니다. Hash 값은 SHA-256으로 직접 계산했으며 protocol object나 대상 환경 측정값이 아닙니다."
+      title="Schema 하나에서 나오는 전송 바이트와 Root"
+      description="DemoRecord {slot:1, validators:[10,20], epoch:3} 하나를 encoding, 길이를 제한한 decode, chunk, root, field proof까지 이어서 따라간다."
+      note="DemoRecord는 SSZ 구조를 계산해 보려는 설명용 type이다. Hash 값은 SHA-256으로 직접 계산했고, protocol object도 대상 환경에서 잰 값도 아니다."
       canvasClassName="px-2 py-2 sm:p-5"
       documentFlow
     >
@@ -68,7 +68,7 @@ export default function PrysmSszFlowViz() {
         data-prysm-ssz-scene={active}
         tabIndex={0}
         role="group"
-        aria-label="하나의 SSZ typed value가 바이트, root와 proof로 변하는 여덟 장면"
+        aria-label="SSZ 값 하나가 바이트, root, proof로 바뀌는 여덟 장면"
         onKeyDown={scenes.onKeyDown}
         className="scroll-mt-20 outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
       >
@@ -119,7 +119,7 @@ export default function PrysmSszFlowViz() {
             <strong className="mt-1 block break-keep text-xs leading-5 sm:text-sm">{SCENES[active]}</strong>
           </div>
           <div className="min-w-0 bg-background p-3">
-            <span className="text-[9px] font-bold text-muted-foreground sm:text-[10px]">계산 영수증</span>
+            <span className="text-[9px] font-bold text-muted-foreground sm:text-[10px]">계산 결과</span>
             <strong className="mt-1 block break-keep text-[10px] leading-4 text-primary sm:text-sm sm:leading-5">{RECEIPTS[active]}</strong>
           </div>
         </div>

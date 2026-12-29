@@ -7618,13 +7618,13 @@ export const ARTICLE_EVIDENCE: Readonly<
       kind: "공식 릴리스",
       label: "Prysm v7.3.1",
       href: "https://github.com/OffchainLabs/prysm/releases/tag/v7.3.1",
-      note: "2026-11-01 기준 최신 stable release와 변경 범위이며 모든 network의 즉시 업그레이드 필요성을 뜻하지 않음",
+      note: "2026-11-01 기준 최신 stable release와 그 변경 범위다. 모든 network가 곧바로 업그레이드해야 한다는 뜻은 아니다",
     },
     {
       kind: "공식 코드",
       label: "Prysm v7.3.1 · commit 96d418cd",
       href: "https://github.com/OffchainLabs/prysm/tree/96d418cd964b083e37519a9df274030a1beac7db",
-      note: "BeaconNode·ReceiveBlock·validator attestation 구현을 고정한 source snapshot",
+      note: "BeaconNode·ReceiveBlock·validator attestation 구현의 판을 고정한 source snapshot",
     },
     source(
       "공식 문서",

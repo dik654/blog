@@ -30,10 +30,10 @@ const INNER: readonly { x: number; children: readonly number[] }[] = [
 const ROOT_X = 177;
 
 const SCENES = [
-  { label: "Packing", summary: "⌊5/4⌋ = 1", note: "uint64 balance는 8 bytes라 32-byte chunk 하나에 네 개씩 들어갑니다. Index 4~7이 chunk 1이므로 validator 5는 chunk 1에 있습니다." },
-  { label: "Chunk 1 교체", summary: "chunk 1만 새로", note: "B용 trie view를 먼저 분기한 뒤 index 5가 31 ETH가 된 chunk 1만 다시 만들고 chunk 0은 재사용합니다. 4·6·7이 함께 바뀌어도 chunk는 하나입니다." },
-  { label: "Balances root", summary: "새 field root", note: "분기한 B용 trie에서 새 chunk 1과 그 조상으로 새 Balances root를 만듭니다. 형제 chunk 0 쪽은 다시 hash하지 않습니다." },
-  { label: "State root", summary: "A=R₀ · B=R₁", note: "새 Balances root로 balances leaf를 바꾸고 top-level 조상만 다시 계산해 B의 root R₁을 얻습니다. A의 root는 R₀로 남습니다." },
+  { label: "Packing", summary: "⌊5/4⌋ = 1", note: "uint64 balance는 8 bytes라 32-byte chunk 하나에 네 개씩 들어간다. Index 4~7이 chunk 1이니 validator 5도 chunk 1에 있다." },
+  { label: "Chunk 1 교체", summary: "chunk 1만 새로", note: "B용 trie view를 먼저 갈라낸 뒤 index 5가 31 ETH가 된 chunk 1만 다시 만들고 chunk 0은 그대로 쓴다. 4·6·7이 함께 바뀌어도 chunk는 하나다." },
+  { label: "Balances root", summary: "새 field root", note: "갈라낸 B용 trie에서 새 chunk 1과 그 조상으로 새 Balances root를 만든다. 형제인 chunk 0 쪽은 다시 hash하지 않는다." },
+  { label: "State root", summary: "A=R₀ · B=R₁", note: "새 Balances root로 balances leaf를 바꾸고 맨 위 조상만 다시 계산하면 B의 root R₁이 나온다. A의 root는 R₀로 남는다." },
 ] as const;
 
 function Node({ x, y, label, sub, hot, w = 64 }: { x: number; y: number; label: string; sub?: string; hot: boolean; w?: number }) {
@@ -54,9 +54,9 @@ export default function BalanceMerklePathViz() {
   return (
     <SceneShell
       eyebrow="B의 Merkle path"
-      title="바뀐 balance 하나에서 State Root까지 한 줄만 다시 계산합니다"
-      description="chunk는 아래 balance 네 칸을 이어 붙인 32 bytes이고, 선은 아래 값이 위 node 계산의 입력이 된다는 뜻입니다. 파란 선과 칸은 B에서 다시 계산하는 path, 회색 점선은 A와 공유해 재사용하는 부분입니다. Field 넷과 balance 여덟 칸으로 줄여 그렸습니다(가정)."
-      note="32 ETH→31 ETH는 글의 설명용 입력이고, 실제 BeaconState의 field 수와 tree 깊이는 이 그림과 다릅니다. SSZ List인 Balances의 field root는 chunk tree root에 list 길이를 한 번 더 섞어(mix_in_length) 얻지만, 그림에서는 이 단계를 생략했습니다. 다른 balance 칸의 값은 정하지 않았습니다."
+      title="바뀐 balance 하나에서 State Root까지 한 줄만 다시 계산한다"
+      description="chunk는 아래 balance 네 칸을 이어 붙인 32 bytes이고, 선은 아래 값이 위 node 계산의 입력이라는 뜻이다. 파란 선과 칸은 B에서 다시 계산하는 path, 회색 점선은 A와 함께 써서 다시 계산하지 않는 부분이다. Field 넷과 balance 여덟 칸으로 줄여 그렸다(가정)."
+      note="32 ETH→31 ETH는 설명용 입력이고, 실제 BeaconState의 field 수와 tree 깊이는 이 그림과 다르다. SSZ List인 Balances의 field root는 chunk tree root에 list 길이를 한 번 더 섞어(mix_in_length) 얻지만 그림에서는 이 단계를 뺐다. 다른 balance 칸의 값은 정하지 않았다."
       ariaLabel="validator 5의 balance 변경이 chunk 1, Balances field root, BeaconState root로 올라가는 네 장면"
       scenes={SCENES}
       render={(active) => {

@@ -1639,23 +1639,23 @@ export const ARTICLE_CONCEPT_FLOWS: Record<string, ConceptFlow> = {
     [
       {
         label: "P2P / Beacon API",
-        detail: "block·attestation·sync message가 노드 경계로 들어옵니다.",
+        detail: "block·attestation·sync message가 노드로 들어온다.",
       },
       {
         label: "Validation",
-        detail: "SSZ·BLS·state transition 전제와 gossip 규칙을 검사합니다.",
+        detail: "SSZ·BLS·state transition의 전제와 gossip 규칙을 검사한다.",
       },
       {
         label: "State / Fork choice",
         detail:
-          "beacon state를 전이하고 head·justified·finalized를 갱신합니다.",
+          "beacon state를 전이하고 head·justified·finalized를 갱신한다.",
       },
       {
         label: "Validator / Engine API",
-        detail: "제안·증명 임무와 execution payload 경계를 연결합니다.",
+        detail: "제안·증명 임무와 execution payload 경계를 잇는다.",
       },
     ],
-    "Prysm은 서비스 목록보다 입력→검증→상태 전이→합의 출력의 소유권으로 읽어야 합니다.",
+    "Prysm은 서비스 목록보다 입력→검증→상태 전이→합의 출력을 누가 맡는지로 읽어야 한다.",
   ),
   "blockchain/cometbft": flow(
     "CometBFT가 애플리케이션 블록을 확정하는 경로",

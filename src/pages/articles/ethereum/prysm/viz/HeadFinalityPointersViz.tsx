@@ -26,19 +26,19 @@ const SCENES = [
     label: "post-state 계산",
     summary: "B352 → S352 · head는 아직 X",
     head: "x" as NodeId,
-    note: "B351의 상태 위에 B352를 적용해 S352가 나왔습니다. 그러나 그 사실은 ‘이 후보를 계산할 수 있다’는 답일 뿐입니다. 아래쪽 다른 branch의 끝 X가 더 많은 attestation weight를 받고 있다면(가정) head는 그쪽 끝에 남습니다.",
+    note: "B351의 상태 위에 B352를 적용해 S352가 나왔다. 그러나 이것은 ‘이 후보를 계산할 수 있다’는 답일 뿐이어서, 아래쪽 다른 branch의 끝 X가 더 많은 attestation weight를 받고 있다면(가정) head는 그쪽 끝에 남는다.",
   },
   {
     label: "head 이동",
     summary: "vote가 바뀌면 head가 B352로",
     head: "b352" as NodeId,
-    note: "Fork choice는 attestation weight와 ancestry를 보고 따라갈 끝을 고릅니다. B352 쪽 표가 더 많아지면(가정) head가 B352로 옮겨 갑니다. X도 유효한 후보라면 head가 아니어도 tree에 남을 수 있습니다.",
+    note: "Fork choice는 attestation weight와 ancestry를 보고 따라갈 끝을 고른다. B352 쪽 표가 더 많아지면(가정) head가 B352로 옮겨 간다. X도 유효한 후보라면 head가 아니어도 tree에 남을 수 있다.",
   },
   {
     label: "finalized는 뒤에",
     summary: "head는 B352 · finalized는 이전 checkpoint",
     head: "b352" as NodeId,
-    note: "Finality는 epoch 단위로 더 강한 증거가 쌓인 checkpoint를 가리키므로 head보다 느리게 전진합니다. Justified checkpoint도 head보다 느리게 움직입니다. 그래서 ‘latest state’만으로는 head·justified·finalized 중 무엇을 읽었는지 알 수 없습니다.",
+    note: "Finality는 epoch 단위로 더 강한 증거가 쌓인 checkpoint를 가리키므로 head보다 느리게 전진한다. Justified checkpoint도 head보다 느리게 움직인다. 그래서 ‘latest state’만으로는 head·justified·finalized 가운데 무엇을 읽었는지 알 수 없다.",
   },
 ] as const;
 
@@ -64,8 +64,8 @@ export default function HeadFinalityPointersViz() {
   return (
     <SceneShell
       eyebrow="세 포인터 · B352"
-      title="상태를 계산한 block, 따라가는 head, finalized checkpoint는 서로 다른 자리를 가리킵니다"
-      description="상자 하나가 block, 선이 parent 관계입니다. 위 줄이 B352의 branch, 아래 X는 B350에서 갈라진 다른 branch의 끝입니다. X와 표의 많고 적음, checkpoint 위치는 설명을 위한 가정입니다."
+      title="상태를 계산한 block, 따라가는 head, finalized checkpoint는 서로 다른 자리를 가리킨다"
+      description="상자 하나가 block, 선이 parent 관계다. 위 줄이 B352의 branch이고 아래 X는 B350에서 갈라진 다른 branch의 끝이다. X와 표의 많고 적음, checkpoint 위치는 설명하려고 둔 가정이다."
       ariaLabel="B352의 post-state 계산, head 이동, finalized checkpoint 위치를 block tree에서 비교"
       scenes={SCENES}
       render={(active) => {

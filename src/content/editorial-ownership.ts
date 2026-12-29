@@ -9384,7 +9384,7 @@ export const EDITORIAL_BOUNDARIES = {
     ],
   },
   prysm: {
-    title: "Prysm consensus-client overview가 소유하는 범위",
+    title: "Prysm 합의 클라이언트 개요에서 다루는 범위",
     owns: [
       "Beacon node·validator client·execution client의 consensus·signing·Engine API owner 경계",
       "SSZ wire object→검증→beacon state→fork-choice head·finality→duty/signature lifecycle trace",
@@ -10030,7 +10030,7 @@ export const EDITORIAL_BOUNDARIES = {
     ],
   },
   "prysm-beacon-state": {
-    title: "Prysm BeaconState value·cache·fork 글이 소유하는 범위",
+    title: "Prysm BeaconState의 값·cache·fork 글이 소유하는 범위",
     owns: [
       "Fork별 BeaconState protocol snapshot과 state-root identity",
       "Read interface·controlled setter·Copy-on-Write의 backing owner와 alias isolation",

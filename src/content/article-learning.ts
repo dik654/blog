@@ -85282,42 +85282,42 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/prysm": {
     entryLevel: true,
     entryNote:
-      "Beacon block 하나가 network에서 들어와 state·head·finality와 validator duty evidence가 되기까지를 따라갑니다. Ethereum client 내부 구조를 미리 안다고 가정하지 않습니다.",
+      "Beacon block 하나가 network에서 들어와 state·head·finality와 validator duty의 근거가 되기까지를 따라간다. Ethereum client의 내부 구조를 미리 안다고 가정하지 않는다.",
     coreIdea:
-      "Prysm은 consensus wire object를 단계별로 검증해 beacon state와 fork-choice/finality evidence로 바꾸고, validator signing과 execution-client handoff를 별도 권한·receipt로 유지합니다.",
+      "Prysm은 consensus wire object(주고받는 합의 자료)를 단계마다 검증해 beacon state와 fork-choice·finality의 근거로 바꾸며, validator의 서명과 execution client로 넘기는 일은 권한과 receipt(처리 기록)를 따로 둔다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "prysm-consensus-client-boundary",
-        role: "Beacon node·validator client·execution client의 책임을 나눕니다.",
+        role: "Beacon node·validator client·execution client의 책임을 나눈다.",
       },
       {
         id: "prysm-consensus-object-lifecycle",
-        role: "Object root 하나로 wire input부터 duty receipt까지 연결합니다.",
+        role: "Object root 하나로 wire input부터 duty receipt까지 잇는다.",
       },
       {
         id: "prysm-wire-validation-layers",
-        role: "Decode·topic·fork·signature·state validation failure를 분리합니다.",
+        role: "Decode·topic·fork·signature·state validation에서 생기는 실패를 나눠 본다.",
       },
       {
         id: "prysm-state-head-finality-separation",
-        role: "Post-state·head·justified/finalized를 서로 다른 evidence로 봅니다.",
+        role: "Post-state·head·justified/finalized를 서로 다른 근거로 본다.",
       },
       {
         id: "prysm-validator-duty-signing-boundary",
-        role: "Duty context와 signing/slashing authority를 고정합니다.",
+        role: "Duty의 맥락과 서명·slashing 권한을 고정한다.",
       },
       {
         id: "prysm-engine-execution-handoff",
-        role: "Consensus와 execution payload validity의 Engine 경계를 정합니다.",
+        role: "Consensus 판정과 execution payload 판정이 만나는 Engine 경계를 정한다.",
       },
       {
         id: "prysm-spec-code-version-receipt",
-        role: "Code·spec·fork·network·database version을 고정합니다.",
+        role: "Code·spec·fork·network·database의 판본을 고정한다.",
       },
       {
         id: "prysm-release-gate",
-        role: "Consensus parity 뒤 성능을 비교하는 채택 gate를 만듭니다.",
+        role: "Consensus 결과가 같은지 본 뒤에 성능을 비교하는 채택 기준을 만든다.",
       },
     ],
     conceptExplanations: [
@@ -85325,111 +85325,111 @@ export const ARTICLE_LEARNING: Readonly<
         id: "prysm-consensus-client-boundary",
         sectionId: "overview",
         intuition:
-          "Beacon node는 합의 장부를 정리하고 validator client는 배정된 서명만 수행하며 execution client는 거래를 실행합니다.",
+          "Beacon node는 합의 장부를 정리하고, validator client는 배정된 서명만 하며, execution client는 거래를 실행한다.",
         workedExample:
-          "Beacon node가 block·attestation을 검증해 head와 duty를 계산하고 validator client가 signing root를 확인하며 execution payload는 Engine API로 execution client에 넘깁니다.",
+          "Beacon node가 block·attestation을 검증해 head와 duty를 계산하면 validator client는 signing root를 확인하고, execution payload는 Engine API를 거쳐 execution client로 넘어간다.",
         boundary:
-          "Prysm beacon node가 EVM transaction을 직접 실행하거나 validator signer가 fork choice를 결정한다고 보지 않습니다.",
+          "Prysm beacon node가 EVM transaction을 직접 실행한다거나 validator signer가 fork choice를 정한다고 보지 않는다.",
       },
       {
         id: "prysm-consensus-object-lifecycle",
         sectionId: "overview",
         intuition:
-          "하나의 object 번호표에 접수·검증·state·head·서명 영수증을 차례로 붙입니다.",
+          "Object 하나에 번호표를 달고 접수·검증·state·head·서명 영수증을 차례로 붙인다.",
         workedExample:
-          "Block root에 source peer, topic, fork digest, SSZ type, slot, signature result, pre/post-state root, head/finality status를 연결합니다.",
+          "Block root에 source peer, topic, fork digest, SSZ type, slot, signature result, pre/post-state root, head/finality status를 연결한다.",
         boundary:
-          "Gossip accept·transition success·canonical head·finality·signature를 하나의 success로 합치지 않습니다.",
+          "Gossip accept·transition success·canonical head·finality·signature를 success 하나로 합치지 않는다.",
       },
       {
         id: "prysm-wire-validation-layers",
         sectionId: "overview",
         intuition:
-          "봉투를 열 수 있는지, 올바른 창구인지, 서명이 맞는지, 현재 장부에서 허용되는지를 차례로 확인합니다.",
+          "봉투를 열 수 있는지, 창구가 맞는지, 서명이 맞는지, 지금 장부에서 허용되는지를 차례로 확인한다.",
         workedExample:
-          "Bounded SSZ decode 뒤 topic/fork digest를 확인하고 signature·stateless rule, parent state가 필요한 stateful rule을 검사합니다.",
+          "크기 제한을 둔 SSZ decode 뒤에 topic·fork digest를 확인하고, signature와 stateless rule을 본 다음 parent state가 필요한 stateful rule을 검사한다.",
         boundary:
-          "Decode 성공은 signature나 state validity를 보장하지 않고 stateful validation 전에 untrusted object가 state를 바꾸면 안 됩니다.",
+          "Decode에 성공했다고 signature나 state가 유효한 것은 아니며, stateful validation 전의 믿을 수 없는 object가 state를 바꿔서는 안 된다.",
       },
       {
         id: "prysm-state-head-finality-separation",
         sectionId: "overview",
         intuition:
-          "계산 가능한 후보 장부, 지금 선택한 장부 끝, 되돌리기 어려운 확정 지점을 서로 다른 포인터로 둡니다.",
+          "계산할 수 있는 후보 장부, 지금 고른 장부의 끝, 되돌리기 어려운 확정 지점은 서로 다른 포인터로 둔다.",
         workedExample:
-          "Parent state에 transition한 post-state가 valid해도 fork choice가 다른 branch를 head로 고를 수 있고 finalized checkpoint는 head보다 느리게 움직입니다.",
+          "Parent state에 transition을 적용한 post-state가 유효해도 fork choice는 다른 branch를 head로 고를 수 있고, finalized checkpoint는 head보다 느리게 움직인다.",
         boundary:
-          "State root 하나만 보고 canonical·safe·finalized를 추론하지 않습니다.",
+          "State root 하나만 보고 canonical·safe·finalized를 추론하지 않는다.",
       },
       {
         id: "prysm-validator-duty-signing-boundary",
         sectionId: "overview",
         intuition:
-          "서명기는 받은 요청마다 어느 validator가 어느 slot·fork에 무엇을 서명하는지 다시 확인합니다.",
+          "서명기는 요청을 받을 때마다 어느 validator가 어느 slot·fork에서 무엇에 서명하는지 다시 확인한다.",
         workedExample:
-          "Validator index·slot/epoch·domain·signing root와 slashing history를 stable duty ID에 연결하고 remote signer receipt를 저장합니다.",
+          "Validator index·slot/epoch·domain·signing root와 slashing history를 바뀌지 않는 duty ID에 연결하고 remote signer의 receipt를 저장한다.",
         boundary:
-          "Signer timeout을 blind retry하거나 동일 key가 conflicting proposal·attestation에 서명하도록 허용하지 않습니다.",
+          "Signer가 timeout됐을 때 무작정 다시 요청하거나, 같은 key가 충돌하는 proposal·attestation에 서명하도록 두지 않는다.",
       },
       {
         id: "prysm-engine-execution-handoff",
         sectionId: "overview",
         intuition:
-          "Consensus block을 받아들일 수 있는지와 그 안의 execution payload가 EVM 규칙에 맞는지를 서로 다른 담당자가 확인합니다.",
+          "Consensus block을 받아들일 수 있는지와 그 안의 execution payload가 EVM 규칙에 맞는지는 서로 다른 담당자가 확인한다.",
         workedExample:
-          "Beacon node가 block root와 payload를 넘기고 execution client의 VALID·INVALID·SYNCING·latest valid hash를 consensus trace에 연결합니다.",
+          "Beacon node가 block root와 payload를 넘기면, execution client가 돌려준 VALID·INVALID·SYNCING·latest valid hash를 consensus trace에 연결한다.",
         boundary:
-          "SYNCING을 VALID로 보거나 consensus signature 성공을 execution validity로 확대하지 않습니다.",
+          "SYNCING을 VALID로 보지 않고, consensus signature가 맞다는 것을 execution까지 유효하다는 뜻으로 넓히지 않는다.",
       },
       {
         id: "prysm-spec-code-version-receipt",
         sectionId: "overview",
         intuition:
-          "같은 이름의 규칙이라도 어느 release·fork·network에서 관찰했는지 run manifest에 적습니다.",
+          "규칙 이름이 같아도 어느 release·fork·network에서 관찰했는지 run manifest(실행 기록표)에 적는다.",
         workedExample:
-          "Prysm release/SHA, spec commit/fork, network/genesis root, flags, slashing DB schema와 execution-client version을 함께 저장합니다.",
+          "Prysm release/SHA, spec commit/fork, network/genesis root, flags, slashing DB schema와 execution-client version을 함께 저장한다.",
         boundary:
-          "Moving master·develop이나 unstable future fork 설명을 현재 production 전체의 고정 사실로 쓰지 않습니다.",
+          "계속 바뀌는 master·develop이나 아직 확정되지 않은 미래 fork의 설명을 지금 운영 환경 전체의 고정 사실로 쓰지 않는다.",
       },
       {
         id: "prysm-release-gate",
         sectionId: "overview",
         intuition:
-          "더 빠른 후보가 같은 consensus 결론을 내는지 먼저 확인한 뒤 처리량을 비교합니다.",
+          "더 빠른 후보라도 consensus 결론이 같은지 먼저 확인하고 나서 처리량을 비교한다.",
         workedExample:
-          "같은 fixture에서 malformed SSZ·bad signature·invalid state·equivocation·reorg·Engine SYNCING·restart·signer timeout을 주입하고 state/head/finality/duty parity를 검사합니다.",
+          "같은 fixture에 malformed SSZ·bad signature·invalid state·equivocation·reorg·Engine SYNCING·restart·signer timeout을 넣고 state/head/finality/duty가 같은지 검사한다.",
         boundary:
-          "Missed duty·slot p95 하나만으로 consensus safety·recovery·slashing protection을 입증하지 않습니다.",
+          "놓친 duty나 slot p95 하나만으로는 consensus safety·recovery·slashing protection을 입증하지 못한다.",
       },
     ],
     conceptStages: [
       {
         label: "00 owners",
         relation:
-          "Beacon·validator·execution client의 state와 authority를 구분합니다.",
+          "Beacon·validator·execution client의 state와 권한을 구분한다.",
         concepts: ["prysm-consensus-client-boundary"],
       },
       {
         label: "01 receive",
         relation:
-          "Wire object를 decode·topic·fork·signature·state validation으로 나눕니다.",
+          "Wire object 검증을 decode·topic·fork·signature·state validation으로 나눈다.",
         concepts: ["prysm-wire-validation-layers"],
       },
       {
         label: "02 transition",
-        relation: "Object identity와 pre/post-state evidence를 연결합니다.",
+        relation: "Object의 식별값과 pre/post-state 근거를 연결한다.",
         concepts: ["prysm-consensus-object-lifecycle"],
       },
       {
         label: "03 choose",
         relation:
-          "Valid state·fork-choice head·finality checkpoint를 분리합니다.",
+          "유효한 state, fork-choice head, finality checkpoint를 나눠 본다.",
         concepts: ["prysm-state-head-finality-separation"],
       },
       {
         label: "04 act",
         relation:
-          "Validator signing과 execution handoff를 별도 권한·receipt로 제한합니다.",
+          "Validator 서명과 execution handoff(실행 쪽으로 넘기기)는 권한과 receipt를 따로 두어 제한한다.",
         concepts: [
           "prysm-validator-duty-signing-boundary",
           "prysm-engine-execution-handoff",
@@ -85437,7 +85437,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "05 release",
-        relation: "Spec·code provenance와 adversarial parity gate를 묶습니다.",
+        relation: "Spec·code의 출처와 장애 입력에도 결과가 같은지 보는 검사를 묶는다.",
         concepts: ["prysm-spec-code-version-receipt", "prysm-release-gate"],
       },
     ],
@@ -85445,15 +85445,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Beacon block 하나를 처리할 때 beacon node·validator client·execution client가 소유하는 state·validation·side effect를 분류하세요.",
+          "Beacon block 하나를 처리할 때 beacon node·validator client·execution client가 각각 맡는 state·validation·side effect(바깥에 남는 효과)를 나눠 보자.",
         answerChecklist: [
-          "beacon state",
-          "fork-choice/finality",
-          "validator duty",
-          "slashing protection",
-          "signature",
-          "execution payload/EVM",
-          "Engine API handoff",
+          "beacon state(합의 상태)",
+          "fork choice와 finality",
+          "validator 임무(duty)",
+          "충돌 서명 방지(slashing protection)",
+          "서명",
+          "execution payload와 EVM",
+          "Engine API로 넘기기",
         ],
         requiredConcepts: ["prysm-consensus-client-boundary"],
         sectionId: "overview",
@@ -85461,17 +85461,17 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Block 또는 attestation object root 하나에 wire input부터 head/finality·duty까지 연결할 최소 trace 필드를 적으세요.",
+          "Block 또는 attestation object root 하나로 wire input부터 head/finality·duty까지 잇는 데 필요한 최소 trace 필드를 적어 보자.",
         answerChecklist: [
-          "source/topic",
+          "보낸 곳과 topic",
           "fork digest",
-          "SSZ type/version",
-          "slot/proposer or committee",
+          "SSZ type과 version",
+          "slot, proposer 또는 committee",
           "domain/signing root",
-          "validation status",
-          "pre/post-state root",
+          "검증 상태",
+          "적용 전·후 state root",
           "head/justified/finalized",
-          "duty/slashing receipt",
+          "duty·slashing 처리 기록",
         ],
         requiredConcepts: ["prysm-consensus-object-lifecycle"],
         sectionId: "overview",
@@ -85479,16 +85479,16 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Malformed bytes·wrong topic/fork·bad signature·valid signature but invalid parent state를 어느 validation layer에서 거절할지 분류하세요.",
+          "Malformed bytes, 틀린 topic/fork, 틀린 서명, 서명은 맞지만 parent state에서 유효하지 않은 경우를 각각 어느 검증 층에서 거절할지 나눠 보자.",
         answerChecklist: [
-          "bounded decode",
+          "크기 제한을 둔 decode",
           "topic",
           "fork digest",
           "signature/domain",
-          "stateless rule",
-          "stateful parent/pre-state rule",
-          "typed reject reason",
-          "no state mutation before pass",
+          "상태 없이 보는 규칙",
+          "parent·pre-state가 필요한 규칙",
+          "종류를 나눈 거절 사유",
+          "통과 전에는 state를 바꾸지 않음",
         ],
         requiredConcepts: ["prysm-wire-validation-layers"],
         sectionId: "overview",
@@ -85496,15 +85496,15 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Post-state·fork-choice head·justified·finalized checkpoint가 다른 값을 가질 수 있는 작은 reorg 상황을 설명하세요.",
+          "Post-state·fork-choice head·justified·finalized checkpoint가 서로 다른 값이 되는 작은 reorg 상황을 설명해 보자.",
         answerChecklist: [
-          "valid candidate state",
-          "competing branches",
-          "current head",
+          "유효한 후보 상태",
+          "경쟁하는 branch",
+          "지금의 head",
           "justified checkpoint",
           "finalized checkpoint",
-          "different evidence strength",
-          "explicit API identity",
+          "서로 다른 근거의 강도",
+          "API에서 어느 것을 읽었는지 명시",
         ],
         requiredConcepts: ["prysm-state-head-finality-separation"],
         sectionId: "overview",
@@ -85512,17 +85512,17 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Remote signer에 proposal 또는 attestation 서명을 요청할 때 검증하고 receipt에 남길 필드를 적으세요.",
+          "Remote signer에 proposal이나 attestation 서명을 요청할 때 무엇을 검증하고 receipt에 어떤 필드를 남길지 적어 보자.",
         answerChecklist: [
           "validator/key",
           "slot/epoch",
           "duty type",
           "fork/domain",
           "signing root",
-          "authorization",
-          "slashing history",
+          "권한 확인",
+          "과거 서명 기록",
           "stable duty ID",
-          "signed-root receipt",
+          "서명한 root의 처리 기록",
         ],
         requiredConcepts: ["prysm-validator-duty-signing-boundary"],
         sectionId: "overview",
@@ -85530,7 +85530,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Prysm 결과를 재현할 version receipt를 쓰고 master·develop·unstable fork 문서를 현재 사실로 섞으면 안 되는 이유를 설명하세요.",
+          "Prysm 결과를 다시 만들 수 있는 version receipt를 쓰고, master·develop·unstable fork 문서를 지금의 사실로 섞으면 안 되는 까닭을 설명해 보자.",
         answerChecklist: [
           "Prysm release",
           "git SHA",
@@ -85539,7 +85539,7 @@ export const ARTICLE_LEARNING: Readonly<
           "feature flags",
           "DB schemas",
           "execution-client version",
-          "stable/unstable boundary",
+          "stable과 unstable의 경계",
         ],
         requiredConcepts: ["prysm-spec-code-version-receipt"],
         sectionId: "overview",
@@ -85547,17 +85547,17 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "같은 execution payload에 VALID·INVALID·SYNCING이 차례로 관찰되는 상황에서 optimistic processing·head update·final acceptance trace를 설계하세요.",
+          "같은 execution payload에서 VALID·INVALID·SYNCING이 차례로 관찰되는 상황을 두고 optimistic processing·head update·final acceptance의 흐름을 설계해 보자.",
         answerChecklist: [
           "consensus block/root",
-          "payload identity",
-          "Engine request/version",
+          "payload 식별값",
+          "Engine 요청과 version",
           "status",
           "latest valid hash",
-          "optimistic marker",
-          "no SYNCING as final valid",
-          "reconcile on later status",
-          "head/state impact",
+          "optimistic 표시",
+          "SYNCING을 최종 유효로 보지 않음",
+          "나중에 온 status로 다시 맞춤",
+          "head와 state에 미치는 영향",
         ],
         requiredConcepts: [
           "prysm-engine-execution-handoff",
@@ -85568,17 +85568,17 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "동일 validator duty의 signer timeout·restart·retry가 equivocation을 만들지 않도록 idempotent protocol을 설계하세요.",
+          "같은 validator duty에서 signer timeout·restart·retry가 일어나도 equivocation(충돌하는 두 서명)이 생기지 않는 idempotent(여러 번 해도 결과가 같은) 절차를 설계해 보자.",
         answerChecklist: [
           "stable duty ID",
           "domain/signing root",
-          "persist intent",
+          "서명 의도를 먼저 저장",
           "slashing-protection check",
-          "signer request authorization",
-          "remote receipt lookup",
-          "same-root replay only",
-          "conflict fail closed",
-          "no blind retry",
+          "signer 요청의 권한 확인",
+          "remote 처리 기록 조회",
+          "같은 root만 다시 보냄",
+          "충돌하면 거절",
+          "무작정 다시 요청하지 않음",
         ],
         requiredConcepts: ["prysm-validator-duty-signing-boundary"],
         sectionId: "overview",
@@ -85586,17 +85586,17 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Old head A-B-C가 A-B-D-E로 바뀌는 reorg에서 state cache·head·finality·execution status·validator duty를 조정하세요.",
+          "Old head A-B-C가 A-B-D-E로 바뀌는 reorg에서 state cache·head·finality·execution status·validator duty를 어떻게 맞출지 정해 보자.",
         answerChecklist: [
-          "common ancestor B",
-          "branch state roots",
-          "old/new head",
-          "invalidate stale cache",
-          "finalized checkpoint invariant",
+          "공통 조상 B",
+          "branch별 state root",
+          "이전 head와 새 head",
+          "낡은 cache 무효화",
+          "finalized checkpoint는 유지",
           "Engine forkchoice/status",
-          "cancel/recompute duty",
-          "restart receipt",
-          "no mixed view",
+          "duty 취소와 재계산",
+          "재시작 기록",
+          "서로 다른 시점을 섞지 않음",
         ],
         requiredConcepts: [
           "prysm-state-head-finality-separation",
@@ -85608,18 +85608,18 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Malformed SSZ·wrong fork·bad signature·invalid transition·equivocation·reorg·Engine statuses·restart·signer timeout을 포함한 Prysm paired release matrix를 설계하세요.",
+          "Malformed SSZ·wrong fork·bad signature·invalid transition·equivocation·reorg·Engine status·restart·signer timeout을 담은 Prysm의 기존 판·새 판 짝 비교표를 설계해 보자.",
         answerChecklist: [
-          "same genesis/spec fork",
-          "same object/peer schedule",
-          "same Engine fixture",
-          "accept/reject parity",
-          "pre/post-state parity",
-          "head/finality parity",
-          "duty/signing/slashing parity",
-          "restart recovery",
-          "performance after hard gates",
-          "rollback binary/config/DB snapshot",
+          "같은 genesis와 spec fork",
+          "같은 object·peer 순서",
+          "같은 Engine fixture",
+          "수락·거절이 같음",
+          "적용 전·후 state가 같음",
+          "head·finality가 같음",
+          "duty·서명·slashing 판단이 같음",
+          "재시작 뒤 복구",
+          "필수 검사 뒤에 성능 비교",
+          "되돌릴 binary·config·DB snapshot",
         ],
         requiredConcepts: [
           "prysm-release-gate",
@@ -85633,14 +85633,14 @@ export const ARTICLE_LEARNING: Readonly<
         title: "OffchainLabs/prysm v7.3.1 source",
         href: "https://github.com/OffchainLabs/prysm/tree/96d418cd964b083e37519a9df274030a1beac7db",
         problem:
-          "Beacon node·validator client·network·state·API 책임을 실제 implementation에서 확인",
+          "Beacon node·validator client·network·state·API의 책임을 실제 구현에서 확인",
         contribution:
-          "BeaconNode·ReceiveBlock·validator attestation 경계를 확인할 수 있는 고정된 공식 source 제공",
+          "BeaconNode·ReceiveBlock·validator attestation의 경계를 확인할 수 있는, 판을 고정한 공식 source 제공",
         assumptions:
-          "분석한 release·git SHA, build flags, network와 database version 고정",
+          "분석한 release·git SHA, build flags, network와 database version을 고정",
         evidenceScope: "선택한 source snapshot의 package·object·runtime 동작",
         notClaim:
-          "Moving master/develop이나 repository benchmark를 모든 production deployment의 고정 behavior·performance로 일반화하지 않음",
+          "계속 바뀌는 master/develop이나 repository의 benchmark를 모든 운영 환경의 고정된 동작·성능으로 일반화하지 않음",
         sectionId: "paper-prysm-repository",
       },
       {
@@ -85649,11 +85649,11 @@ export const ARTICLE_LEARNING: Readonly<
         problem:
           "Fork별 beacon state transition·fork choice·validator·P2P·execution handoff 규칙 정의",
         contribution:
-          "Ethereum consensus protocol의 executable specification과 test-vector basis 제공",
+          "Ethereum consensus protocol의 실행 가능한 명세와 test vector의 바탕 제공",
         assumptions:
           "표시한 spec commit·fork·preset/network와 stable/unstable status 고정",
         evidenceScope:
-          "Protocol state·validation·fork-choice·validator·Engine responsibility",
+          "Protocol의 state·validation·fork choice·validator·Engine 책임",
         notClaim:
           "Prysm package layout·database schema·operator setting·특정 client 성능을 정하지 않음",
         sectionId: "paper-ethereum-consensus-specs",
@@ -99462,42 +99462,42 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/prysm-ssz": {
     entryLevel: true,
     entryNote:
-      "정수와 byte가 무엇인지에서 시작해 SSZ container 하나를 직접 배치하고 root·field proof까지 계산합니다. Serialization이나 Merkle tree를 미리 안다고 가정하지 않습니다.",
+      "정수와 byte가 무엇인지에서 시작해 SSZ container 하나를 직접 배치하고 root·field proof까지 계산한다. Serialization이나 Merkle tree를 미리 안다고 가정하지 않는다.",
     coreIdea:
-      "SSZ는 fork별 type schema 하나로 canonical wire bytes와 Merkle commitment를 결정하고, generalized index로 전체 값을 보내지 않고 field 포함을 검증하게 합니다.",
+      "SSZ는 fork별 type schema 하나로 canonical wire bytes(표준 전송 바이트)와 Merkle commitment(요약값)를 정하고, generalized index를 써서 전체 값을 보내지 않고도 field가 포함됐는지 확인하게 한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "ssz-schema-type-contract",
-        role: "같은 schema가 byte layout과 root 위치를 함께 정하게 합니다.",
+        role: "같은 schema가 byte layout과 root 위치를 함께 정하게 한다.",
       },
       {
         id: "ssz-static-dynamic-offset-layout",
-        role: "Fixed part와 variable part의 실제 byte 위치를 계산합니다.",
+        role: "고정 부분과 가변 부분의 실제 byte 위치를 계산한다.",
       },
       {
         id: "ssz-canonical-bounded-decoding",
-        role: "Malformed offset과 limit 초과를 allocation 전에 거릅니다.",
+        role: "형식이 틀린 offset과 limit 초과를 메모리를 잡기 전에 거른다.",
       },
       {
         id: "ssz-chunk-packing",
-        role: "Basic value를 32-byte Merkle leaf로 바꿉니다.",
+        role: "Basic value를 32-byte Merkle leaf로 바꾼다.",
       },
       {
         id: "ssz-merkleization",
-        role: "Chunk와 zero hash를 root 하나로 commitment합니다.",
+        role: "Chunk와 zero hash를 root 하나로 묶어 요약한다.",
       },
       {
         id: "ssz-length-mixing",
-        role: "List의 capacity와 actual length를 구분합니다.",
+        role: "List의 capacity(최대 길이)와 실제 길이를 구분한다.",
       },
       {
         id: "ssz-generalized-index",
-        role: "Binary tree path를 하나의 정수 주소로 표현합니다.",
+        role: "Binary tree의 길을 정수 주소 하나로 나타낸다.",
       },
       {
         id: "ssz-merkle-multiproof",
-        role: "여러 field proof의 겹친 sibling을 제거합니다.",
+        role: "여러 field의 proof에서 겹치는 sibling을 뺀다.",
       },
     ],
     conceptExplanations: [
@@ -99505,97 +99505,97 @@ export const ARTICLE_LEARNING: Readonly<
         id: "ssz-schema-type-contract",
         sectionId: "schema",
         intuition:
-          "내용만 보내는 대신 송신자와 수신자가 같은 서식을 미리 공유합니다.",
+          "내용만 보내고, 서식은 송신자와 수신자가 미리 똑같이 나눠 갖는다.",
         workedExample:
-          "DemoRecord의 validators:[10,20]은 limit 4와 actual length 2를 구분해 bytes와 tree shape를 정합니다.",
+          "DemoRecord의 validators:[10,20]은 limit 4와 실제 길이 2를 구분해 bytes와 tree 모양을 정한다.",
         boundary:
-          "같은 bytes를 다른 fork/schema로 읽으면 다른 value가 될 수 있으며 decode 성공은 protocol validity가 아닙니다.",
+          "같은 bytes를 다른 fork/schema로 읽으면 다른 값이 될 수 있고, decode에 성공했다고 protocol에서 유효한 것은 아니다.",
       },
       {
         id: "ssz-static-dynamic-offset-layout",
         sectionId: "encode-decode",
         intuition:
-          "가변 field 자리에는 내용 대신 뒤쪽 내용이 시작되는 byte 주소를 적습니다.",
+          "가변 field 자리에는 내용 대신 뒤쪽 내용이 시작되는 byte 주소를 적는다.",
         workedExample:
-          "{uint64,List,uint32}의 fixed part는 8+4+4=16 bytes라 list offset은 16입니다.",
+          "{uint64,List,uint32}의 고정 부분은 8+4+4=16 bytes라서 list offset은 16이다.",
         boundary:
-          "Offset은 length가 아니며 다음 offset 또는 payload end와 schema element width로 범위를 계산합니다.",
+          "Offset은 길이가 아니며, 범위는 다음 offset이나 payload 끝과 schema의 원소 폭으로 계산한다.",
       },
       {
         id: "ssz-canonical-bounded-decoding",
         sectionId: "encode-decode",
         intuition:
-          "상자를 열기 전에 주소가 상자 안에 있고 순서가 맞는지 검사합니다.",
+          "상자를 열기 전에 주소가 상자 안을 가리키고 순서가 맞는지 검사한다.",
         workedExample:
-          "32-byte payload가 offset 40을 선언하면 allocation 없이 reject하고 List[uint64,4]가 40 bytes여도 limit 초과로 reject합니다.",
+          "32-byte payload가 offset 40을 선언하면 메모리를 잡지 않고 거부하며, List[uint64,4]가 40 bytes여도 limit 초과로 거부한다.",
         boundary:
-          "Outer slice가 valid해도 nested offset·bitlist termination·boolean canonicality는 재귀 검사가 필요합니다.",
+          "바깥 구간이 올바르더라도 안쪽 offset, bitlist의 끝 표시, boolean의 표준 표기는 재귀로 검사해야 한다.",
         counterexample:
-          "Untrusted length로 먼저 allocation하면 작은 compressed input이 memory exhaustion을 일으킬 수 있습니다.",
+          "믿을 수 없는 길이 값으로 메모리부터 잡으면 작은 압축 입력 하나가 메모리를 바닥낼 수 있다.",
       },
       {
         id: "ssz-chunk-packing",
         sectionId: "merkleize",
         intuition:
-          "작은 basic values를 32-byte 칸에 순서대로 채우고 큰 composite는 자신의 root 한 칸으로 요약합니다.",
+          "작은 basic value들은 32-byte 칸에 순서대로 채우고, 큰 composite는 자기 root 한 칸으로 요약한다.",
         workedExample:
-          "uint64 다섯 개 40 bytes는 32-byte chunk 두 개지만 composite 다섯 개는 child root 다섯 개가 leaf가 됩니다.",
+          "uint64 다섯 개는 40 bytes라 32-byte chunk 두 개가 되지만, composite 다섯 개는 child root 다섯 개가 leaf가 된다.",
         boundary:
-          "Element 수와 chunk 수는 같지 않으며 little-endian width와 type kind를 먼저 확인합니다.",
+          "원소 수와 chunk 수는 같지 않으므로 little-endian 폭과 type 종류를 먼저 확인한다.",
       },
       {
         id: "ssz-merkleization",
         sectionId: "merkleize",
         intuition:
-          "인접한 두 칸을 왼쪽·오른쪽 순서대로 hash해 root 하나가 될 때까지 올립니다.",
+          "이웃한 두 칸을 왼쪽·오른쪽 순서대로 hash해 root 하나가 남을 때까지 올라간다.",
         workedExample:
-          "Limit 4 tree에서 leaf 하나가 바뀌면 leaf와 두 ancestor, 최대 세 값만 다시 계산할 수 있습니다.",
+          "Limit 4인 tree에서 leaf 하나가 바뀌면 leaf와 조상 둘, 많아야 세 값만 다시 계산하면 된다.",
         boundary:
-          "SHA-256 collision resistance·type limit·zero-padding을 전제로 하며 root에서 원래 값을 복원할 수 없습니다.",
+          "SHA-256의 collision resistance(충돌 저항성), type limit, zero-padding을 전제로 하며 root에서 원래 값을 복원할 수는 없다.",
       },
       {
         id: "ssz-length-mixing",
         sectionId: "merkleize",
         intuition:
-          "같은 padded data라도 실제로 몇 개를 썼는지를 root에 붙입니다.",
+          "Zero로 채운 data가 같아도 실제로 몇 개를 썼는지는 root에 함께 넣는다.",
         workedExample:
-          "List[uint64,4]의 []와 [0]은 zero data가 비슷해도 length 0과 1을 mix해 다른 root를 갖습니다.",
+          "List[uint64,4]의 []와 [0]은 zero data가 비슷해도 길이 0과 1을 섞기 때문에 root가 서로 다르다.",
         boundary:
-          "Vector는 type 자체에 길이가 고정되므로 list처럼 actual length를 mix하지 않습니다.",
+          "Vector는 길이가 type에 고정돼 있어 list처럼 실제 길이를 섞지 않는다.",
         counterexample:
-          "Length를 생략하면 서로 다른 list values가 같은 padded data subtree로 보일 수 있습니다.",
+          "길이를 빼면 서로 다른 list 값이 같은 padded data subtree로 보일 수 있다.",
       },
       {
         id: "ssz-generalized-index",
         sectionId: "multiproof",
         intuition:
-          "Root에서 왼쪽은 0, 오른쪽은 1을 붙여 tree 길찾기를 정수 하나에 저장합니다.",
+          "Root에서 왼쪽이면 0, 오른쪽이면 1을 붙여 tree의 길을 정수 하나에 담는다.",
         workedExample:
-          "gindex 13=1101₂에서 선두 1을 빼면 오른쪽→왼쪽→오른쪽 path입니다.",
+          "gindex 13=1101₂에서 맨 앞 1을 빼면 길은 오른쪽→왼쪽→오른쪽이다.",
         boundary:
-          "Gindex는 schema가 정한 tree에서만 의미가 있으며 fork schema가 바뀌면 같은 숫자가 다른 field를 가리킬 수 있습니다.",
+          "Gindex는 schema가 정한 tree 안에서만 뜻이 있고, fork schema가 바뀌면 같은 번호가 다른 field를 가리킬 수 있다.",
       },
       {
         id: "ssz-merkle-multiproof",
         sectionId: "multiproof",
-        intuition: "여러 길찾기가 공유하는 형제 hash를 한 번만 챙깁니다.",
+        intuition: "여러 길이 함께 쓰는 옆 칸 hash는 한 번만 챙긴다.",
         workedExample:
-          "Depth 20 single proof sibling payload는 20×32=640 bytes이며 가까운 두 target은 root 근처 path를 공유합니다.",
+          "Depth 20인 single proof의 sibling 크기는 20×32=640 bytes이고, 가까운 두 target은 root 근처의 길을 함께 쓴다.",
         boundary:
-          "Proof는 주어진 root의 포함만 보장하고 그 root의 canonical/finalized chain status를 보장하지 않습니다.",
+          "Proof는 주어진 root에 포함된다는 것만 보장하며, 그 root가 canonical/finalized chain의 것인지는 보장하지 않는다.",
       },
     ],
     conceptStages: [
       {
         label: "00 schema",
         relation:
-          "Type·field order·limit으로 두 출력의 공통 계약을 고정합니다.",
+          "Type·field 순서·limit으로 두 출력이 함께 따를 약속을 고정한다.",
         concepts: ["ssz-schema-type-contract"],
       },
       {
         label: "01 bytes",
         relation:
-          "Static/dynamic layout을 만들고 malformed input을 bounded decode합니다.",
+          "고정·가변 layout을 만들고 형식이 틀린 입력은 길이를 제한한 decode로 거른다.",
         concepts: [
           "ssz-static-dynamic-offset-layout",
           "ssz-canonical-bounded-decoding",
@@ -99603,17 +99603,17 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 chunks",
-        relation: "Typed values를 32-byte leaf로 pack합니다.",
+        relation: "Type이 정해진 값들을 32-byte leaf로 묶는다.",
         concepts: ["ssz-chunk-packing"],
       },
       {
         label: "03 root",
-        relation: "Tree root와 actual list length commitment를 계산합니다.",
+        relation: "Tree root를 계산하고 list의 실제 길이까지 담은 commitment를 만든다.",
         concepts: ["ssz-merkleization", "ssz-length-mixing"],
       },
       {
         label: "04 proof",
-        relation: "Field path를 주소화하고 여러 target proof를 합칩니다.",
+        relation: "Field의 길을 번호로 바꾸고 여러 target의 proof를 합친다.",
         concepts: ["ssz-generalized-index", "ssz-merkle-multiproof"],
       },
     ],
@@ -99621,7 +99621,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "SSZ schema가 serialization과 hash-tree-root에 각각 무엇을 결정하며 decode 성공이 보장하지 않는 것을 설명하세요.",
+          "SSZ schema가 serialization과 hash-tree-root에서 각각 무엇을 정하는지, decode 성공이 보장하지 않는 것은 무엇인지 설명해 보자.",
         answerChecklist: [
           "field order",
           "static/dynamic type",
@@ -99637,7 +99637,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "{a:uint64,b:List[uint64,4],c:uint32}에서 a=1,b=[10,20],c=3의 fixed/variable layout과 전체 byte 수를 계산하세요.",
+          "{a:uint64,b:List[uint64,4],c:uint32}에서 a=1,b=[10,20],c=3일 때 고정·가변 layout과 전체 byte 수를 계산해 보자.",
         answerChecklist: [
           "a 8 bytes",
           "b offset 4 bytes",
@@ -99653,7 +99653,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "32-byte payload가 first offset 12·40·16을 각각 선언할 때 fixed part가 16이라면 판정과 추가 검사를 쓰세요.",
+          "고정 부분이 16일 때 32-byte payload가 첫 offset을 각각 12·40·16으로 선언하면 어떻게 판정하고 무엇을 더 검사해야 할까?",
         answerChecklist: [
           "12 before fixed reject",
           "40 out of bounds reject",
@@ -99673,7 +99673,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Vector[uint64,5]가 몇 32-byte chunk를 만들고 composite 5개와 leaf 수가 다른 이유를 설명하세요.",
+          "Vector[uint64,5]는 32-byte chunk를 몇 개 만들며, composite 5개일 때와 leaf 수가 다른 까닭은 무엇일까?",
         answerChecklist: [
           "5×8=40 bytes",
           "two chunks",
@@ -99688,7 +99688,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Limit 4 tree의 leaf 하나가 바뀔 때 재계산 경로와 zero hash·left/right ordering 전제를 설명하세요.",
+          "Limit 4인 tree에서 leaf 하나가 바뀔 때 다시 계산하는 길과, zero hash·왼쪽/오른쪽 순서라는 전제를 설명해 보자.",
         answerChecklist: [
           "depth 2",
           "changed leaf",
@@ -99705,7 +99705,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "List []와 [0]을 mix-in-length가 구분하는 과정과 Vector에는 같은 처리가 필요 없는 이유를 설명하세요.",
+          "mix-in-length가 List []와 [0]을 어떻게 구분하는지, Vector에는 왜 같은 처리가 필요 없는지 설명해 보자.",
         answerChecklist: [
           "padded data ambiguity",
           "actual length chunk",
@@ -99720,7 +99720,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "gindex 13의 path와 sibling index sequence를 계산하고 depth 3 single proof를 root까지 검증하세요.",
+          "gindex 13의 길과 sibling 번호 순서를 계산하고, depth 3인 single proof를 root까지 검증해 보자.",
         answerChecklist: [
           "13=1101 binary",
           "drop leading one",
@@ -99737,7 +99737,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "가까운 target 두 개와 먼 target 두 개의 multiproof helper set을 비교하고 canonical parser 조건을 설계하세요.",
+          "가까운 target 두 개와 먼 target 두 개의 multiproof helper 집합을 비교하고, 표준 parser가 지켜야 할 조건을 설계해 보자.",
         answerChecklist: [
           "union ancestor paths",
           "shared siblings removed",
@@ -99754,7 +99754,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Light client가 임의 공격자 root에 valid proof를 받았지만 chain field를 신뢰하면 안 되는 이유와 추가 evidence를 설명하세요.",
+          "Light client가 공격자가 임의로 준 root에 맞는 proof를 받았더라도 chain의 field로 믿으면 안 되는 까닭과, 더 필요한 근거를 설명해 보자.",
         answerChecklist: [
           "proof only inclusion in supplied root",
           "trusted header/root",
@@ -99771,7 +99771,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Malformed offsets·limit boundary·bitlist·round trip·root·multiproof를 포함한 SSZ base/candidate release gate를 설계하세요.",
+          "형식이 틀린 offset, limit 경계, bitlist, round trip, root, multiproof를 포함한 SSZ의 base/candidate release gate(기존 판과 새 판의 배포 통과 조건)를 설계해 보자.",
         answerChecklist: [
           "same spec commit/fork",
           "official vectors",
@@ -99797,13 +99797,13 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Ethereum Consensus Specifications v1.6.1 — Simple Serialize",
         href: "https://github.com/ethereum/consensus-specs/blob/5fa6edcca8ab4cf548653e6680b17b9d3e04d225/ssz/simple-serialize.md",
         problem:
-          "Consensus object에 canonical serialization과 Merkle commitment 규칙을 함께 부여",
+          "Consensus object에 표준 직렬화와 Merkle commitment 규칙을 함께 부여",
         contribution:
           "SSZ type·offset·chunk·merkleization·length-mixing algorithm과 bounds 정의",
         assumptions: "v1.6.1 commit 5fa6edcc, fork schema와 hash function 고정",
         evidenceScope: "SSZ byte encoding·root calculation·type bounds",
         notClaim:
-          "Prysm cache layout·signature validity·canonical chain status나 특정 처리량을 보장하지 않음",
+          "Prysm의 cache 배치, signature의 유효성, canonical chain 여부나 특정 처리량은 보장하지 않음",
         sectionId: "evidence",
       },
       {
@@ -99818,7 +99818,7 @@ export const ARTICLE_LEARNING: Readonly<
         evidenceScope:
           "주어진 root에 대한 field/subtree inclusion verification",
         notClaim:
-          "Root 자체의 consensus 신뢰·finality나 모든 target 배치의 고정 압축률을 보장하지 않음",
+          "Root 자체가 consensus에서 믿을 만한지와 finality, 모든 target 배치에서의 고정 압축률은 보장하지 않음",
         sectionId: "evidence",
       },
       {
@@ -100247,38 +100247,38 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/prysm-beacon-state": {
     entryLevel: true,
     entryNote:
-      "Parent state A를 B로 복사하고 validator index 5의 balance 하나를 바꾸는 같은 사례로 값 격리와 state root 갱신을 따라갑니다.",
+      "부모 상태 A를 B로 복사하고 validator index 5의 balance 하나를 바꾸는 같은 사례로 값 분리와 state root 갱신을 따라간다.",
     coreIdea:
-      "Prysm은 state ID별 multi-value field와 dirty FieldTrie로 후보 state를 분리합니다. B의 balance 하나를 바꾸면 A의 값과 root는 유지되고 B의 dirty chunk·field·state path만 새 root에 반영돼야 합니다.",
+      "Prysm은 state ID별 multi-value field와 dirty FieldTrie로 후보 state를 가른다. B의 balance 하나를 바꾸면 A의 값과 root는 남고, B의 dirty chunk·field·state path만 새 root에 반영돼야 한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "beacon-state-protocol-snapshot",
-        role: "다음 transition에 필요한 consensus 값을 하나의 state로 묶습니다.",
+        role: "다음 transition에 필요한 consensus 값을 하나의 state로 묶는다.",
       },
       {
         id: "beacon-state-fork-schema",
-        role: "State field·root·upgrade를 활성 fork에 귀속합니다.",
+        role: "State field·root·upgrade는 활성 fork에 속한다.",
       },
       {
         id: "prysm-state-interface-contract",
-        role: "State view를 ID로 구분하고 controlled setter가 값과 root invalidation을 함께 소유합니다.",
+        role: "State view를 ID로 구분하고, 정해진 setter가 값과 root 무효화를 함께 맡는다.",
       },
       {
         id: "prysm-state-copy-on-write",
-        role: "큰 collection을 multi-value view로 공유하고 특정 state ID의 변경값만 분리합니다.",
+        role: "큰 목록은 multi-value view로 함께 쓰고 특정 state ID의 바뀐 값만 따로 둔다.",
       },
       {
         id: "prysm-state-aliasing-isolation",
-        role: "한 branch의 nested mutation이 다른 view를 바꾸지 않게 합니다.",
+        role: "한 갈래에서 안쪽 값을 바꿔도 다른 view는 바뀌지 않게 한다.",
       },
       {
         id: "prysm-state-dirty-field-tracking",
-        role: "변경된 field와 packed chunk 좌표를 기록합니다.",
+        role: "바뀐 field와 packed chunk 좌표를 적는다.",
       },
       {
         id: "prysm-field-trie-incremental-root",
-        role: "Dirty path ancestor만 hash해 full root를 재현합니다.",
+        role: "Dirty path의 조상만 hash해 full root를 다시 얻는다.",
       },
     ],
     conceptExplanations: [
@@ -100286,78 +100286,78 @@ export const ARTICLE_LEARNING: Readonly<
         id: "beacon-state-protocol-snapshot",
         sectionId: "overview",
         intuition:
-          "다음 transition이 읽을 validator·balance·history·checkpoint를 한 protocol value에 모읍니다.",
+          "다음 transition이 읽을 validator·balance·history·checkpoint를 하나의 프로토콜 값에 모은다.",
         workedExample:
-          "Copy 직후 state A와 B는 같은 protocol value와 root R₀를 나타냅니다.",
+          "Copy 직후 state A와 B는 같은 프로토콜 값과 root R₀를 나타낸다.",
         boundary:
-          "같은 value를 나타내는 두 in-memory view가 같은 mutable object여야 한다는 뜻은 아닙니다.",
+          "같은 값을 나타내는 메모리 속 view 둘이 꼭 같은 mutable object여야 하는 것은 아니다.",
       },
       {
         id: "beacon-state-fork-schema",
         sectionId: "state-fork",
         intuition:
-          "같은 BeaconState 이름도 fork마다 field와 root 해석 규칙이 달라집니다.",
+          "BeaconState라는 이름은 같아도 fork마다 field와 root를 읽는 규칙이 다르다.",
         workedExample:
-          "Phase0→Altair에서 공통 field를 보존하고 participation을 번역하며 sync committee를 계산합니다.",
+          "Phase0→Altair에서는 공통 field를 남기고 participation을 번역하며 sync committee를 계산한다.",
         boundary:
-          "알 수 없는 미래 fork를 현재 아는 최신 schema로 조용히 decode하지 않습니다.",
+          "모르는 미래 fork를 지금 아는 최신 schema로 조용히 decode하지 않는다.",
       },
       {
         id: "prysm-state-interface-contract",
         sectionId: "balance-update",
         intuition:
-          "값을 바꾸는 문이 dirty receipt까지 함께 기록해야 value와 commitment가 같은 state를 설명합니다.",
+          "값을 바꾸는 문이 dirty 기록까지 함께 남겨야 value와 commitment가 같은 state를 설명한다.",
         workedExample:
-          "UpdateBalancesAtIndex(5, 31 ETH)는 B의 값, Balances field와 element index 5를 함께 갱신합니다.",
+          "UpdateBalancesAtIndex(5, 31 ETH)는 B의 값, Balances field, element index 5를 함께 갱신한다.",
         boundary:
-          "Setter를 우회한 backing mutation은 stale root를 만들 수 있습니다.",
+          "Setter를 건너뛰고 내부 값을 바꾸면 낡은 root가 생길 수 있다.",
       },
       {
         id: "prysm-state-copy-on-write",
         sectionId: "state-copy",
         intuition:
-          "큰 field를 통째로 복제하지 않고 state ID가 각 index에서 읽을 값을 구분합니다.",
+          "큰 field를 통째로 복제하지 않고, state ID로 index마다 읽을 값을 구분한다.",
         workedExample:
-          "A와 B는 index 5의 원본 32 ETH를 공유하다가 B만 31 ETH인 individual value를 갖습니다.",
+          "A와 B는 index 5의 원본 32 ETH를 함께 읽다가 B만 31 ETH인 자기 값을 갖는다.",
         boundary:
-          "이 구조를 balances 전체를 첫 write에서 복사하는 일반적인 field COW로 설명하지 않습니다.",
+          "이 구조를 첫 write에서 balances 전체를 복사하는 흔한 field COW로 설명하지 않는다.",
       },
       {
         id: "prysm-state-aliasing-isolation",
         sectionId: "state-copy",
         intuition:
-          "B를 바꿔도 A의 값과 root가 변하지 않게 value owner와 trie view를 함께 분리합니다.",
-        workedExample: "B[5]=31 ETH 뒤 A[5]=32 ETH와 A root R₀가 유지됩니다.",
+          "B를 바꿔도 A의 값과 root가 그대로이도록 값의 주인과 trie view를 함께 가른다.",
+        workedExample: "B[5]=31 ETH로 바꾼 뒤에도 A[5]=32 ETH와 A의 root R₀는 남는다.",
         boundary:
-          "State ID의 값 격리만으로 dirty cache correctness가 자동 보장되지는 않습니다.",
+          "State ID로 값을 갈라도 dirty cache가 맞다는 보장이 저절로 생기지는 않는다.",
         counterexample:
-          "Backing value를 직접 바꾸고 dirty index를 누락하면 새 값과 예전 root가 함께 반환될 수 있습니다.",
+          "내부 값을 직접 바꾸고 dirty index를 빠뜨리면 새 값과 예전 root가 함께 나올 수 있다.",
       },
       {
         id: "prysm-state-dirty-field-tracking",
         sectionId: "dirty-path",
         intuition:
-          "어느 top-level field와 어느 element가 바뀌었는지 두 좌표를 남깁니다.",
+          "맨 위의 어느 field와 그 안의 어느 element가 바뀌었는지 두 좌표를 남긴다.",
         workedExample:
-          "Balances element 5는 uint64 네 개가 한 chunk에 pack되므로 FieldTrie에서 chunk 1로 바뀝니다.",
+          "Balances element 5는 uint64 네 개가 한 chunk에 담기므로 FieldTrie에서 chunk 1이 된다.",
         boundary:
-          "Element index와 chunk index의 변환 책임을 섞거나 list length 변화를 빼먹으면 다른 root를 계산합니다.",
+          "Element index와 chunk index를 바꾸는 책임을 섞거나 list length 변화를 빠뜨리면 다른 root가 나온다.",
       },
       {
         id: "prysm-field-trie-incremental-root",
         sectionId: "state-root",
         intuition:
-          "새 balance chunk의 field path와 Balances leaf의 state path만 올립니다.",
+          "새 balance chunk의 field path와 Balances leaf의 state path만 올린다.",
         workedExample:
-          "B의 chunk 1→Balances root→state root R₁이 바뀌고 A의 root R₀는 유지됩니다.",
+          "B의 chunk 1→Balances root→state root R₁이 바뀌고 A의 root R₀는 남는다.",
         boundary:
-          "Cached path는 같은 fork·schema·generation이어야 하며 full SSZ root와의 parity가 correctness 기준입니다.",
+          "Cache에 둔 path는 fork·schema·generation이 같아야 하고, 정확성 기준은 full SSZ root와 같은지다.",
       },
     ],
     conceptStages: [
       {
         label: "00 protocol state",
-        relation: "다음 transition의 snapshot과 fork schema를 고정합니다.",
+        relation: "다음 transition이 읽을 snapshot과 fork schema를 고정한다.",
         concepts: [
           "beacon-state-protocol-snapshot",
           "beacon-state-fork-schema",
@@ -100365,7 +100365,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "01 copy",
-        relation: "State ID와 multi-value view로 후보 B를 만듭니다.",
+        relation: "State ID와 multi-value view로 후보 B를 만든다.",
         concepts: [
           "prysm-state-copy-on-write",
           "prysm-state-aliasing-isolation",
@@ -100373,13 +100373,13 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 mutation",
-        relation: "Controlled setter가 B의 값과 dirty receipt를 함께 바꿉니다.",
+        relation: "정해진 setter가 B의 값과 dirty 기록을 함께 바꾼다.",
         concepts: ["prysm-state-interface-contract"],
       },
       {
         label: "03 dirty path",
         relation:
-          "Element 5를 chunk 1로 바꾸고 field·state root path를 올립니다.",
+          "Element 5를 chunk 1로 바꾸고 field·state root path를 올린다.",
         concepts: [
           "prysm-state-dirty-field-tracking",
           "prysm-field-trie-incremental-root",
@@ -100390,7 +100390,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Copy 직후 state A와 B가 같은 balances container를 읽어도 독립 state인 이유를 설명하세요.",
+          "Copy 직후 state A와 B가 같은 balances container를 읽는데도 서로 독립한 state인 이유는 무엇일까?",
         answerChecklist: [
           "different state IDs",
           "same initial protocol value",
@@ -100408,7 +100408,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "UpdateBalancesAtIndex(5, 31 ETH)가 값과 commitment에 남겨야 하는 세 변화를 쓰세요.",
+          "UpdateBalancesAtIndex(5, 31 ETH)가 값과 commitment에 남겨야 하는 세 가지 변화는 무엇일까?",
         answerChecklist: [
           "B-only value",
           "Balances dirty field",
@@ -100426,7 +100426,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Balance element index 5가 SSZ chunk index 1이 되는 계산을 설명하세요.",
+          "Balance element index 5는 어떤 계산으로 SSZ chunk index 1이 될까?",
         answerChecklist: [
           "uint64 8 bytes",
           "chunk 32 bytes",
@@ -100442,7 +100442,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Dirty balance에서 새 BeaconState root까지 두 Merkle path를 순서대로 설명하세요.",
+          "Dirty balance에서 새 BeaconState root까지 Merkle path 두 개를 차례대로 설명해 보자.",
         answerChecklist: [
           "packed chunk",
           "Balances FieldTrie",
@@ -100458,7 +100458,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Protocol state 값, 메모리의 state view, state root가 각각 무엇을 식별하는지 구분하세요.",
+          "프로토콜의 state 값, 메모리의 state view, state root는 각각 무엇을 가리킬까?",
         answerChecklist: [
           "consensus fields",
           "fork-specific schema",
@@ -100477,7 +100477,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "BeaconState를 해석하기 전에 활성 fork를 알아야 하는 이유를 Phase0와 Altair의 차이로 설명하세요.",
+          "BeaconState를 읽기 전에 활성 fork를 알아야 하는 이유를 Phase0와 Altair의 차이로 설명해 보자.",
         answerChecklist: [
           "fork schedule",
           "field set",
@@ -100493,7 +100493,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "B의 backing value만 직접 바꾸고 dirty index를 남기지 않은 반례에서 어떤 값과 root가 갈라지는지 설명하세요.",
+          "B의 내부 값만 직접 바꾸고 dirty index를 남기지 않으면 어떤 값과 root가 어긋날까?",
         answerChecklist: [
           "setter bypass",
           "B value changed",
@@ -100513,7 +100513,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Phase0→Altair upgrade를 공통 field 보존·변환·새 계산으로 나눠 설명하세요.",
+          "Phase0→Altair upgrade를 공통 field 보존·변환·새 계산으로 나눠 설명해 보자.",
         answerChecklist: [
           "fork version and epoch",
           "common fields copied",
@@ -100529,7 +100529,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Incremental root가 full SSZ root와 같음을 검증하는 최소 oracle과 비교 지점을 설계하세요.",
+          "증분 root가 full SSZ root와 같은지 확인하는 가장 작은 판정 기준과 비교 지점을 설계해 보자.",
         answerChecklist: [
           "same pre-state",
           "same typed mutation",
@@ -100548,7 +100548,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Balance index 5의 값 교체와 새 balance append가 dirty path에 남겨야 하는 차이를 설명하세요.",
+          "Balance index 5의 값을 바꿀 때와 새 balance를 덧붙일 때 dirty path에 남길 것은 어떻게 다를까?",
         answerChecklist: [
           "existing packed chunk",
           "new element index",

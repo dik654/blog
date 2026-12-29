@@ -82,7 +82,7 @@ export const SERIES_READING_PATHS = {
       {
         label: "Wire format과 신뢰",
         purpose:
-          "받은 byte를 consensus object로 만들고 서명·topic 규칙을 검증합니다.",
+          "받은 byte를 consensus object로 만들고 서명·topic 규칙을 검증한다.",
         slugs: [
           "prysm-ssz",
           "prysm-bls",

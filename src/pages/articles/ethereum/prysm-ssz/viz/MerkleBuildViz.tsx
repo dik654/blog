@@ -22,7 +22,7 @@ const SCENES: readonly BuildScene[] = [
   {
     label: "32-byte chunk로 맞추기",
     summary: "10 · 20 → data chunk 하나",
-    note: "Chunk는 Merkle tree의 leaf 한 칸인 32 bytes입니다. uint64 10과 20은 8 bytes씩이라 한 chunk에 이어 넣고 남은 16 bytes는 zero로 채웁니다. slot 1과 epoch 3도 각각 32 bytes로 채운 chunk가 됩니다.",
+    note: "Chunk는 Merkle tree의 leaf 한 칸이 되는 32 bytes다. uint64 10과 20은 8 bytes씩이라 chunk 하나에 이어 넣고 남은 16 bytes는 zero로 채운다. slot 1과 epoch 3도 각각 32 bytes로 채운 chunk가 된다.",
     tones: { "4": "active", "6": "active", cv: "active" },
     segment3: "zero",
     stripActive: true,
@@ -30,7 +30,7 @@ const SCENES: readonly BuildScene[] = [
   {
     label: "길이 2를 섞기",
     summary: "H(data chunk ‖ length 2) = 9647…c266",
-    note: "Data chunk 옆에 실제 원소 수 2를 담은 length chunk를 붙여 hash합니다. 이것이 mix-in-length이고, 결과가 validators field의 root입니다.",
+    note: "Data chunk 옆에 실제 원소 수 2를 담은 length chunk를 붙여 hash한다. 이것이 길이 섞기(mix-in-length)이고, 그 결과가 validators field의 root다.",
     tones: { cv: "active", len: "active", "5": "target" },
     segment3: "zero",
     stripActive: false,
@@ -38,7 +38,7 @@ const SCENES: readonly BuildScene[] = [
   {
     label: "(가정) 길이 3이었다면",
     summary: "같은 chunk · 다른 root 415b…3ba5",
-    note: "비교를 위한 가정으로 [10, 20, 0]을 넣으면 세 번째 원소 0이 zero padding과 같은 bytes라 data chunk가 똑같습니다. List limit은 4인데 실제 길이는 2와 3으로 다르므로, 길이 chunk가 없으면 두 값을 구분할 수 없습니다.",
+    note: "비교하려고 [10, 20, 0]을 넣었다고 가정하면, 세 번째 원소 0은 zero padding과 같은 bytes라서 data chunk가 똑같다. List limit은 4이고 실제 길이는 2와 3으로 서로 다른데, 길이 chunk가 없으면 두 값을 구분할 수 없다.",
     tones: { cv: "active", len: "sibling", "5": "sibling" },
     values: { len: "03…00", "5": LIST_ROOT_LENGTH_3, "2": "달라짐", "1": "달라짐" },
     segment3: "0 (세 번째)",
@@ -47,7 +47,7 @@ const SCENES: readonly BuildScene[] = [
   {
     label: "폭 4로 채우기",
     summary: "field 3개 + zero leaf 1개",
-    note: "Container field는 slot, validators, epoch 세 개입니다. 이진 tree는 2의 거듭제곱 폭이 필요하므로 폭 4로 올리고 네 번째 leaf를 zero로 둡니다. 왼쪽부터 field 순서를 지킵니다.",
+    note: "Container의 field는 slot, validators, epoch 세 개다. 이진 tree의 폭은 2의 거듭제곱이어야 하므로 4로 올리고 네 번째 leaf는 zero로 둔다. field는 왼쪽부터 순서대로 놓는다.",
     tones: { "4": "active", "5": "active", "6": "active", "7": "sibling" },
     segment3: "zero",
     stripActive: false,
@@ -55,7 +55,7 @@ const SCENES: readonly BuildScene[] = [
   {
     label: "두 층을 hash",
     summary: "root = 9dfd…32cc",
-    note: "이웃한 두 칸을 이어 hash해 한 층씩 올라갑니다. H(slot‖validators)와 H(epoch‖zero)를 다시 hash한 값이 container root입니다. 중간 두 값은 본문 숫자로 직접 다시 계산한 것입니다.",
+    note: "이웃한 두 칸을 이어 hash하며 한 층씩 올라간다. H(slot‖validators)와 H(epoch‖zero)를 다시 hash한 값이 container root다. 중간의 두 값은 본문 숫자로 직접 다시 계산했다.",
     tones: { "2": "active", "3": "active", "1": "target", "4": "base", "5": "base", "6": "base", "7": "base" },
     segment3: "zero",
     stripActive: false,
@@ -66,8 +66,8 @@ export default function MerkleBuildViz() {
   return (
     <SceneShell
       eyebrow="Merkleization"
-      title="Wire bytes가 아니라 field별 32-byte 칸을 쌓아 Root를 만듭니다"
-      description="위 띠는 validators data chunk 32 bytes이고 칸 하나가 8 bytes입니다. 아래 상자 번호는 tree 위치이며 H는 SHA-256입니다."
+      title="Field별 32-byte 칸을 쌓아 만드는 Root"
+      description="Wire bytes를 통째로 hash하지 않는다. 위 띠는 validators data chunk 32 bytes이고 칸 하나가 8 bytes다. 아래 상자의 번호는 tree 위치이며 H는 SHA-256이다."
       ariaLabel="DemoRecord의 chunk packing, mix-in-length, 폭 4 tree와 root 계산"
       scenes={SCENES}
       render={(active) => {
