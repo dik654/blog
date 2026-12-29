@@ -23,7 +23,7 @@ const SCENES: readonly { label: string; summary: string; cells: readonly Cell[];
       { text: "h41 · AppHash A41", tone: "new" },
       { text: "h41 · A41", tone: "new" },
     ],
-    note: "+2/3 precommit과 B41 bytes가 있으면 BlockExecutor가 FinalizeBlock response, application Commit, CometBFT State를 이 순서로 저장합니다. 끝나면 네 기록이 같은 높이를 가리킵니다. AppHash는 application이 계산한 state 요약 hash입니다.",
+    note: "+2/3 precommit과 B41 바이트가 있으면 BlockExecutor가 FinalizeBlock 응답, 앱 Commit, CometBFT State를 이 순서로 저장한다. 끝나면 네 기록이 같은 높이를 가리킨다. AppHash는 앱이 계산한 상태 요약 해시다.",
   },
   {
     label: "②와 ③ 사이에서 멈춤",
@@ -35,7 +35,7 @@ const SCENES: readonly { label: string; summary: string; cells: readonly Cell[];
       { text: "h41 · AppHash A41", tone: "new" },
       { text: "h40 그대로", tone: "gap" },
     ],
-    note: "Application Commit은 끝났지만 CometBFT State를 저장하기 전에 node가 멈췄습니다. Application이 CometBFT State보다 한 단계 앞선 상태로 디스크에 남습니다.",
+    note: "앱 Commit은 끝났지만 CometBFT State를 저장하기 전에 노드가 멈췄다. 디스크에는 앱이 CometBFT State보다 한 단계 앞선 채로 남는다.",
   },
   {
     label: "재시작 때 대조",
@@ -47,7 +47,7 @@ const SCENES: readonly { label: string; summary: string; cells: readonly Cell[];
       { text: "h41 · AppHash A41", tone: "new" },
       { text: "h40", tone: "gap" },
     ],
-    note: "다시 켜지면 restart handshake가 BlockStore, 저장된 FinalizeBlock response, application height·AppHash, CometBFT State를 서로 비교해 어느 단계가 빠졌는지 찾습니다.",
+    note: "다시 켜지면 restart handshake가 BlockStore, 저장한 FinalizeBlock 응답, 앱의 높이·AppHash, CometBFT State를 서로 견주어 어느 단계가 빠졌는지 찾는다.",
   },
   {
     label: "빠진 단계를 채움",
@@ -59,7 +59,7 @@ const SCENES: readonly { label: string; summary: string; cells: readonly Cell[];
       { text: "h41 · AppHash A41", tone: "new" },
       { text: "h41 · A41", tone: "fixed" },
     ],
-    note: "저장된 FinalizeBlock response를 돌려주는 mock app에 B41을 재생해 State만 저장하면 네 기록이 다시 h41에 맞습니다. 실제 application의 FinalizeBlock은 다시 부르지 않습니다. 외부 효과 중복 위험은 application이 BlockStore보다 뒤처진 재생에서 생깁니다.",
+    note: "저장한 FinalizeBlock 응답을 돌려주는 가짜 앱(mock app)에 B41을 다시 실행해 State만 저장하면 네 기록이 다시 h41에 맞는다. 실제 앱의 FinalizeBlock은 다시 부르지 않는다. 바깥 작업이 중복될 위험은 앱이 BlockStore보다 뒤처져 다시 실행할 때 생긴다.",
   },
 ];
 
@@ -77,16 +77,16 @@ export default function CrashReplayViz() {
   return (
     <VizFrame
       eyebrow="높이 41 저장 도중 멈춤"
-      title="Application이 State보다 한 height 앞서면 재시작 때 기록을 대조해 맞춥니다"
-      description="한 줄이 node가 디스크에 남기는 기록 하나입니다. ①②③은 BlockExecutor가 저장하는 순서이고, 파란 칸은 h41, 점선 주황 칸은 아직 h40, 초록 칸은 재시작 뒤 채운 기록입니다."
-      note="높이와 hash 이름은 앞의 Alice→Bob 사례를 이어 쓴 설명용입니다. 재생의 세부 절차는 이 그림에 넣지 않았습니다."
+      title="앱이 State보다 한 높이 앞서면 다시 켤 때 기록을 견주어 맞춘다"
+      description="한 줄이 노드가 디스크에 남기는 기록 하나다. ①②③은 BlockExecutor가 저장하는 순서이고, 파란 칸은 h41, 점선 주황 칸은 아직 h40, 초록 칸은 다시 켠 뒤 채운 기록이다."
+      note="높이와 해시 이름은 앞의 Alice→Bob 사례를 이어 쓴 설명용이다. 다시 실행하는 세부 절차는 이 그림에 넣지 않았다."
     >
       <div
         id={scenes.playbackId}
         data-viz-canvas
         tabIndex={0}
         role="group"
-        aria-label="Application Commit 뒤 CometBFT State 저장 전에 멈춘 node가 재시작 때 기록을 대조해 맞추는 네 장면"
+        aria-label="앱 Commit 뒤 CometBFT State 저장 전에 멈춘 노드가 다시 켤 때 기록을 견주어 맞추는 네 장면"
         onKeyDown={scenes.onKeyDown}
         className="flex min-h-full min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >

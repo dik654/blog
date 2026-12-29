@@ -1658,29 +1658,29 @@ export const ARTICLE_CONCEPT_FLOWS: Record<string, ConceptFlow> = {
     "Prysm은 서비스 목록보다 입력→검증→상태 전이→합의 출력을 누가 맡는지로 읽어야 한다.",
   ),
   "blockchain/cometbft": flow(
-    "CometBFT가 애플리케이션 블록을 확정하는 경로",
+    "CometBFT가 앱의 블록을 확정하는 경로",
     "합의 엔진과 애플리케이션은 어디에서 분리되고 다시 만날까?",
     [
       {
         label: "P2P / Mempool",
-        detail: "peer message와 transaction 후보를 수신·검증·전파합니다.",
+        detail: "이웃 노드의 메시지와 거래 후보를 받아 검사하고 퍼뜨린다.",
       },
       {
         label: "Consensus",
-        detail: "proposal·prevote·precommit으로 하나의 block을 결정합니다.",
+        detail: "proposal·prevote·precommit으로 블록 하나를 결정한다.",
       },
       {
         label: "ABCI++",
         detail:
-          "PrepareProposal·ProcessProposal·FinalizeBlock으로 앱을 호출합니다.",
+          "PrepareProposal·ProcessProposal·FinalizeBlock으로 앱을 부른다.",
       },
       {
         label: "Commit / State",
         detail:
-          "app hash와 validator update를 고정하고 다음 height로 이동합니다.",
+          "app hash와 검증자 변경을 고정하고 다음 높이로 넘어간다.",
       },
     ],
-    "CometBFT의 핵심 경계는 consensus와 application을 잇는 ABCI++ 계약입니다.",
+    "CometBFT의 핵심 경계는 합의와 앱을 잇는 ABCI++ 약속이다.",
   ),
   "blockchain/helios": flow(
     "Helios light client의 검증 경로",

@@ -17,14 +17,14 @@ const SCENES = [
 const SHORT = ["검증자", "Block", "Hash", "서명문", "A 40", "B 35", "Commit", "Evidence"] as const;
 
 const NOTES = [
-  "높이 41의 역사적 ValidatorSet은 A 40, B 35, C 25입니다. 이 snapshot의 공개키와 power가 이후 서명 검증과 문턱 계산의 기준입니다.",
-  "제안자가 transaction과 evidence를 담은 B41을 만듭니다. Header는 현재 DataHash와 직전 높이의 LastCommitHash·AppHash를 함께 묶습니다.",
-  "Header.Hash()가 정해진 필드 순서대로 Merkle commitment HB41을 만듭니다. Vote는 block 전체 bytes 대신 이 BlockID를 가리킵니다.",
-  "서명 입력은 demo-1·height 41·round 0·PRECOMMIT·HB41을 canonical form으로 고정합니다. Validator 주소와 index는 이 canonical vote에 들어가지 않습니다.",
-  "A의 공개키로 signature를 검증한 뒤, 같은 BlockID 묶음에 power 40을 한 번만 더합니다. 아직 2/3을 넘지 못했습니다.",
-  "B의 유효한 precommit을 더하면 HB41에 모인 power는 75가 됩니다. C가 absent여도 75는 전체 100의 2/3보다 큽니다.",
-  "VerifyCommit은 좌표·BlockID·historical set을 확인하고 absent를 건너뛰며 commit flag의 power만 셉니다. 75/100이므로 B41의 Commit certificate가 성립합니다.",
-  "A가 같은 height·round·type에서 다른 BlockID에도 서명했다면 Commit을 되돌리는 표가 아니라 DuplicateVoteEvidence 후보입니다. 과거 membership·두 서명·age를 별도 검증한 뒤 application에 전달합니다.",
+  "높이 41의 역사적 ValidatorSet은 A 40, B 35, C 25다. 이 snapshot의 공개키와 power가 뒤이은 서명 검증과 문턱 계산의 기준이 된다.",
+  "제안자가 transaction과 evidence를 담아 B41을 만든다. Header는 현재 DataHash와 직전 높이의 LastCommitHash·AppHash를 함께 묶는다.",
+  "Header.Hash()가 정해진 필드 순서대로 Merkle commitment HB41을 만들면, Vote는 block 전체 bytes 대신 이 BlockID를 가리킨다.",
+  "서명 입력은 demo-1·height 41·round 0·PRECOMMIT·HB41을 canonical form으로 고정하며, validator 주소와 index는 이 canonical vote에 들어가지 않는다.",
+  "A의 공개키로 signature를 검증한 뒤 같은 BlockID 묶음에 power 40을 한 번만 더한다. 아직 2/3를 넘지 못했다.",
+  "B의 유효한 precommit을 더하면 HB41에 모인 power는 75가 된다. C가 absent여도 75는 전체 100의 2/3보다 크다.",
+  "VerifyCommit은 좌표·BlockID·historical set을 확인하고, absent는 건너뛰며 commit flag의 power만 센다. 75/100이므로 B41의 Commit certificate가 성립한다.",
+  "A가 같은 height·round·type에서 다른 BlockID에도 서명했다면 그 표는 Commit을 되돌리지 않고 DuplicateVoteEvidence 후보가 된다. 과거 membership·두 서명·age를 따로 검증한 뒤 application에 전달한다.",
 ] as const;
 
 const STATES = [
@@ -65,8 +65,8 @@ export default function CometBFTTypesEvidenceViz() {
     <VizFrame
       eyebrow="CometBFT v0.40.0 · block 하나의 검증 증거"
       title="B41이 제안에서 75/100 Commit이 되고 상충 서명이 Evidence로 갈라지는 과정"
-      description="같은 객체 이름을 외우기보다, 다음 verifier가 어떤 bytes·좌표·historical power를 받아 무엇을 확인하는지 장면별로 따라갑니다."
-      note="B41·HB41·validator 이름과 power는 설명용 고정 예시입니다. 필드와 검증 순서는 commit 0880b4d3의 공식 소스로 확인했습니다."
+      description="객체 이름을 외우는 대신, 다음 verifier가 어떤 bytes·좌표·historical power를 받아 무엇을 확인하는지 장면마다 따라간다."
+      note="B41·HB41·validator 이름과 power는 설명용 고정 예시다. 필드와 검증 순서는 commit 0880b4d3의 공식 소스로 확인했다."
       canvasClassName="p-1.5 sm:p-5"
       documentFlow
     >

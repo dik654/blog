@@ -83516,34 +83516,34 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/cometbft-types": {
     entryLevel: true,
     entryNote:
-      "Block·signature·validator를 모른다고 가정하고, 합의 증거가 어떤 bytes와 좌표를 보존해야 다른 node가 다시 검증할 수 있는지부터 시작합니다.",
+      "Block·signature·validator를 모른다고 가정하고, 다른 node가 다시 검증하려면 합의 증거가 어떤 bytes와 좌표를 보존해야 하는지부터 시작한다.",
     coreIdea:
-      "CometBFT protocol type은 header commitment, chain-bound canonical vote, historical voting-power certificate와 verified evidence를 연결해 합의 결정을 재검증 가능한 wire evidence로 보존합니다.",
+      "CometBFT protocol type은 header commitment, chain-bound canonical vote, historical voting-power certificate와 verified evidence를 연결해 합의 결정을 다시 검증할 수 있는 wire evidence로 보존한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "cometbft-wire-state-evidence-boundary",
-        role: "Peer·disk가 검증하는 protocol object와 node-local scheduling state를 구분합니다.",
+        role: "Peer·disk가 검증하는 protocol object와 node-local scheduling state를 구분한다.",
       },
       {
         id: "cometbft-header-commitment-lag",
-        role: "Header commitment와 previous application result의 높이 관계를 해석합니다.",
+        role: "Header commitment와 previous application result의 높이 관계를 해석한다.",
       },
       {
         id: "cometbft-canonical-sign-bytes",
-        role: "Vote signature가 chain·height·round·phase·BlockID에 묶이는 입력을 구성합니다.",
+        role: "Vote signature가 chain·height·round·phase·BlockID에 묶이는 입력을 구성한다.",
       },
       {
         id: "cometbft-voting-power-commit-certificate",
-        role: "Historical validator power로 Commit threshold를 검증합니다.",
+        role: "Historical validator power로 Commit threshold를 검증한다.",
       },
       {
         id: "cometbft-validator-proposer-priority",
-        role: "Voting power를 사용하는 proposer scheduler와 quorum을 분리합니다.",
+        role: "Voting power를 쓰는 proposer scheduler와 quorum을 분리한다.",
       },
       {
         id: "cometbft-evidence-accountability-pipeline",
-        role: "Signed conflict 탐지에서 application penalty 입력까지의 단계를 잇습니다.",
+        role: "Signed conflict 탐지에서 application penalty 입력까지의 단계를 잇는다.",
       },
     ],
     conceptExplanations: [
@@ -83551,81 +83551,81 @@ export const ARTICLE_LEARNING: Readonly<
         id: "cometbft-wire-state-evidence-boundary",
         sectionId: "overview",
         intuition:
-          "회의록에 남아 제삼자가 확인할 서명 문서와, 사회자가 다음 발언자를 고르려고 가진 메모는 역할이 다릅니다.",
+          "회의록에 남아 제삼자가 확인할 서명 문서와, 사회자가 다음 발언자를 고르려고 적어 둔 메모는 역할이 다르다.",
         workedExample:
-          "Vote·Commit은 peer와 disk가 검증하지만 RoundState와 proposer priority는 node가 다음 동작을 고르는 runtime state입니다.",
+          "Vote·Commit은 peer와 disk가 검증하지만 RoundState와 proposer priority는 node가 다음 동작을 고르는 runtime state다.",
         boundary:
-          "Protobuf로 encoding됐다는 사실만으로 signature·semantic validity가 생기지 않습니다.",
+          "Protobuf로 encoding했다는 사실만으로 signature·semantic validity가 생기지는 않는다.",
         counterexample:
-          "Local proposer priority를 block certificate처럼 외부 검증 근거로 쓰면 다른 node runtime과 일치하지 않을 수 있습니다.",
+          "Local proposer priority를 block certificate처럼 외부 검증 근거로 쓰면 다른 node의 runtime과 맞지 않을 수 있다.",
       },
       {
         id: "cometbft-header-commitment-lag",
         sectionId: "block-header",
         intuition:
-          "봉인한 상자는 현재 내용물과 직전 작업 영수증을 묶지만, 아직 실행하지 않은 현재 작업 결과는 담을 수 없습니다.",
+          "봉인한 상자는 현재 내용물과 직전 작업 영수증을 묶지만, 아직 실행하지 않은 현재 작업의 결과는 담을 수 없다.",
         workedExample:
-          "Header h는 current DataHash와 이전 block의 AppHash·LastResultsHash를 잇고 block h의 FinalizeBlock AppHash는 다음 header로 갑니다.",
+          "Header h는 current DataHash와 이전 block의 AppHash·LastResultsHash를 잇고, block h의 FinalizeBlock AppHash는 다음 header로 간다.",
         boundary:
-          "Header commitment는 transaction의 business validity나 application proof 자체가 아닙니다.",
+          "Header commitment 자체는 transaction의 business validity나 application proof가 아니다.",
         counterexample:
-          "Header h의 AppHash를 block h 실행 뒤 state로 읽으면 off-by-one 장애 진단이 됩니다.",
+          "Header h의 AppHash를 block h 실행 뒤 state로 읽으면 장애 진단이 한 높이 어긋난다(off-by-one).",
       },
       {
         id: "cometbft-canonical-sign-bytes",
         sectionId: "vote-commit",
         intuition:
-          "같은 서명이 어느 chain의 몇 번째 회의에서 어떤 안건에 한 표인지 봉투 바깥에 함께 적습니다.",
+          "같은 서명이 어느 chain의 몇 번째 회의에서 어떤 안건에 던진 한 표인지 봉투 바깥에 함께 적는다.",
         workedExample:
-          "demo-1·height 41·round 0·Precommit·BlockID HB41을 canonical encoding한 bytes에 A와 B가 각각 서명합니다.",
+          "A와 B는 demo-1·height 41·round 0·Precommit·BlockID HB41을 canonical encoding한 bytes에 각각 서명한다.",
         boundary:
-          "Network Vote object와 canonical signing representation은 같다고 가정하지 않습니다.",
+          "Network Vote object와 canonical signing representation이 같다고 가정하지 않는다.",
         counterexample:
-          "ChainID나 phase를 빼면 다른 chain·message context에 signature를 재사용할 여지가 생깁니다.",
+          "ChainID나 phase를 빼면 다른 chain·message context에 signature를 재사용할 여지가 생긴다.",
       },
       {
         id: "cometbft-voting-power-commit-certificate",
         sectionId: "vote-commit",
         intuition:
-          "사람 수가 아니라 의결권 weight를 합하고 같은 안건의 표만 셉니다.",
+          "사람 수 대신 의결권 weight를 더하고 같은 안건의 표만 센다.",
         workedExample:
-          "A 40과 B 35가 같은 HB41에 precommit하면 75/100으로 2/3를 넘고 C 25가 absent여도 Commit이 성립합니다.",
+          "A 40과 B 35가 같은 HB41에 precommit하면 75/100으로 2/3를 넘으므로 C 25가 absent여도 Commit이 성립한다.",
         boundary:
-          "Nil·absent·다른 round vote와 duplicate validator vote는 HB41의 power에 더하지 않습니다.",
+          "Nil·absent·다른 round vote와 duplicate validator vote는 HB41의 power에 더하지 않는다.",
         proofIdea:
-          "Signature와 coordinates를 먼저 검증한 후 historical set의 validator별 한 slot만 합해 quorum certificate를 구성합니다.",
+          "Signature와 coordinates를 먼저 검증한 뒤 historical set에서 validator마다 한 slot만 더해 quorum certificate를 구성한다.",
         counterexample:
-          "현재 validator set으로 과거 Commit을 검증하면 당시 정상 signer를 잘못 제외할 수 있습니다.",
+          "현재 validator set으로 과거 Commit을 검증하면 당시 정상 signer를 잘못 제외할 수 있다.",
       },
       {
         id: "cometbft-validator-proposer-priority",
         sectionId: "validator-set",
         intuition:
-          "Weight가 큰 참가자는 credit을 더 빨리 쌓지만 선택되면 전체 credit만큼 비용을 내 다음 참가자에게 기회를 줍니다.",
+          "Weight가 큰 참가자는 credit을 더 빨리 쌓지만, 선택되면 전체 credit만큼 비용을 내어 다음 참가자에게 기회를 준다.",
         workedExample:
-          "Priority에 각 power를 더하고 최대 validator를 고른 뒤 선택자의 priority에서 total power W를 뺍니다.",
+          "Priority에 각 power를 더해 최대 validator를 고른 뒤 선택자의 priority에서 total power W를 뺀다.",
         boundary:
-          "Normalization·rescaling·tie break와 update delay는 선택한 release source에서 확인합니다.",
+          "Normalization·rescaling·tie break와 update delay는 선택한 release source에서 확인한다.",
         counterexample:
-          "Priority가 높다는 사실은 그 validator의 proposal이 valid하거나 commit됐다는 증거가 아닙니다.",
+          "Priority가 높다고 그 validator의 proposal이 valid하거나 commit됐다는 증거가 되지는 않는다.",
       },
       {
         id: "cometbft-evidence-accountability-pipeline",
         sectionId: "validator-set",
         intuition:
-          "위반 장면을 발견하는 것과 신원·시점·규칙을 검증해 공식 기록에 올리고 처분하는 것은 별 단계입니다.",
+          "위반 장면을 발견하는 일과, 신원·시점·규칙을 검증해 공식 기록에 올리고 처분하는 일은 별개의 단계다.",
         workedExample:
-          "같은 validator·H/R/type인데 BlockID가 다른 signed vote 두 개를 historical set과 age로 검증해 block에 포함하고 FinalizeBlock으로 전달합니다.",
+          "Validator와 H/R/type은 같은데 BlockID가 다른 signed vote 두 개를 historical set과 age로 검증해 block에 담고 FinalizeBlock으로 전달한다.",
         boundary:
-          "CometBFT evidence system은 application의 economic penalty 크기나 모든 공격 방지를 소유하지 않습니다.",
+          "CometBFT evidence system은 application의 economic penalty 크기나 모든 공격 방지를 맡지 않는다.",
         counterexample:
-          "서로 다른 round의 두 vote를 좌표 확인 없이 duplicate vote로 처벌하면 정상 lock change도 오탐할 수 있습니다.",
+          "서로 다른 round의 두 vote를 좌표 확인 없이 duplicate vote로 처벌하면 정상 lock change도 잘못 잡을 수 있다.",
       },
     ],
     conceptStages: [
       {
         label: "00 위치",
-        relation: "Architecture owner에서 wire evidence의 역할을 분리합니다.",
+        relation: "Architecture owner에서 wire evidence의 역할을 분리한다.",
         concepts: [
           "cometbft-consensus-application-boundary",
           "cometbft-wire-state-evidence-boundary",
@@ -83633,28 +83633,28 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "01 header",
-        relation: "Current payload와 previous result를 commitment로 묶습니다.",
+        relation: "Current payload와 previous result를 commitment로 묶는다.",
         concepts: ["cometbft-header-commitment-lag"],
       },
       {
         label: "02 vote",
-        relation: "Vote context를 canonical signature input으로 고정합니다.",
+        relation: "Vote context를 canonical signature input으로 고정한다.",
         concepts: ["cometbft-canonical-sign-bytes"],
       },
       {
         label: "03 commit",
-        relation: "Historical validator power로 certificate를 검증합니다.",
+        relation: "Historical validator power로 certificate를 검증한다.",
         concepts: ["cometbft-voting-power-commit-certificate"],
       },
       {
         label: "04 membership",
-        relation: "Quorum weight와 proposer scheduling state를 구분합니다.",
+        relation: "Quorum weight와 proposer scheduling state를 구분한다.",
         concepts: ["cometbft-validator-proposer-priority"],
       },
       {
         label: "05 accountability",
         relation:
-          "Conflicting signature를 verified evidence와 application input으로 연결합니다.",
+          "Conflicting signature를 verified evidence와 application input으로 연결한다.",
         concepts: ["cometbft-evidence-accountability-pipeline"],
       },
     ],
@@ -83662,7 +83662,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Block·Vote·Commit·RoundState·proposer priority를 wire evidence와 local runtime state로 분류하고 이유를 설명하세요.",
+          "Block·Vote·Commit·RoundState·proposer priority를 wire evidence와 local runtime state로 분류하고 이유를 설명해 보자.",
         answerChecklist: [
           "Block/Vote/Commit wire evidence",
           "RoundState local",
@@ -83676,7 +83676,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Header의 DataHash·LastCommitHash·AppHash가 각각 어느 payload와 높이를 가리키는지 설명하세요.",
+          "Header의 DataHash·LastCommitHash·AppHash가 각각 어느 payload와 높이를 가리키는지 설명해 보자.",
         answerChecklist: [
           "current data",
           "previous commit",
@@ -83690,7 +83690,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Vote를 서명할 때 chain ID·height·round·phase·BlockID가 canonical bytes에 필요한 이유를 설명하세요.",
+          "Vote를 서명할 때 chain ID·height·round·phase·BlockID가 canonical bytes에 왜 필요한지 설명해 보자.",
         answerChecklist: [
           "domain binding",
           "chain",
@@ -83705,7 +83705,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "A 40·B 35가 HB41에 precommit하고 C 25가 absent일 때 Commit 여부와 각 상태 의미를 답하세요.",
+          "A 40·B 35가 HB41에 precommit하고 C 25가 absent일 때 Commit 여부와 각 상태의 의미를 답해 보자.",
         answerChecklist: [
           "75 > 2/3",
           "commit threshold",
@@ -83719,7 +83719,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Power 3:1 validator pair의 proposer priority update를 두 단계 추적하고 quorum weight와 다른 점을 말하세요.",
+          "Power 3:1인 validator pair의 proposer priority update를 두 단계 추적하고 quorum weight와 다른 점을 말해 보자.",
         answerChecklist: [
           "add own power",
           "select maximum",
@@ -83733,7 +83733,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "DuplicateVoteEvidence가 detection에서 application policy까지 가는 단계를 순서대로 쓰세요.",
+          "DuplicateVoteEvidence가 detection에서 application policy까지 가는 단계를 순서대로 써 보자.",
         answerChecklist: [
           "conflicting signed votes",
           "same coordinates",
@@ -83749,7 +83749,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Field order·encoding version·DataHash가 하나씩 달라질 때 header commitment와 vote 검증이 어떻게 실패해야 하는지 adversarial fixture를 설계하세요.",
+          "Field order·encoding version·DataHash가 하나씩 달라질 때 header commitment와 vote 검증이 어떻게 실패해야 하는지 adversarial fixture를 설계해 보자.",
         answerChecklist: [
           "pinned v0.40.0 schema",
           "canonical encoding",
@@ -83768,7 +83768,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Validator set이 height H 이후 바뀌는 상황에서 H의 Commit을 latest set으로 검증하는 버그와 올바른 snapshot receipt를 설명하세요.",
+          "Validator set이 height H 이후 바뀌는 상황에서 H의 Commit을 latest set으로 검증하는 버그와 올바른 snapshot receipt를 설명해 보자.",
         answerChecklist: [
           "historical height",
           "validator-set hash",
@@ -83787,7 +83787,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Wrong ChainID·wrong round·duplicate validator index·nil/absent confusion·bad extension signature를 포함한 Commit verifier 순서를 설계하세요.",
+          "Wrong ChainID·wrong round·duplicate validator index·nil/absent confusion·bad extension signature를 포함한 Commit verifier 순서를 설계해 보자.",
         answerChecklist: [
           "shape/coordinates",
           "canonical sign bytes",
@@ -83807,7 +83807,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Duplicate vote, different-round lock change, stale evidence, already committed evidence를 구분하는 failure matrix와 release gate를 만드세요.",
+          "Duplicate vote, different-round lock change, stale evidence, already committed evidence를 구분하는 failure matrix와 release gate를 만들어 보자.",
         answerChecklist: [
           "same validator/H/R/type",
           "different BlockID",
@@ -83838,7 +83838,7 @@ export const ARTICLE_LEARNING: Readonly<
           "v0.40.0 content commit 0880b4d3의 schema·encoding·validator snapshot",
         evidenceScope: "고정 commit의 data structures와 validation",
         notClaim:
-          "Application business validity나 모든 future release field를 고정하지 않음",
+          "Application business validity나 모든 future release field는 고정하지 않음",
         sectionId: "paper-cometbft-data-structures-v040",
       },
       {
@@ -83851,7 +83851,7 @@ export const ARTICLE_LEARNING: Readonly<
         assumptions:
           "Historical validator data·signature·age parameter가 사용 가능",
         evidenceScope: "Consensus evidence detection과 delivery",
-        notClaim: "Application penalty 정책이나 모든 공격 예방을 대신하지 않음",
+        notClaim: "Application penalty 정책이나 모든 공격 예방은 대신하지 않음",
         sectionId: "paper-cometbft-evidence-v040",
       },
     ],
@@ -84560,42 +84560,42 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/cometbft": {
     entryLevel: true,
     entryNote:
-      "alice→bob 10이라는 transaction bytes 한 건이 node에 도착한 뒤 app hash로 남기까지를 따라갑니다. CometBFT·ABCI·mempool을 미리 안다고 가정하지 않습니다.",
+      "alice→bob 10이라는 거래 바이트 한 건이 노드에 도착해 app hash로 남기까지를 따라간다. CometBFT·ABCI·mempool을 미리 안다고 가정하지 않는다.",
     coreIdea:
-      "CometBFT는 P2P·mempool·Byzantine consensus로 command order를 정하고 ABCI++ application은 그 order를 deterministic state transition으로 실행하므로, admission·commit·app persistence와 external effect를 별도 receipt로 추적해야 합니다.",
+      "CometBFT는 P2P·mempool·Byzantine consensus로 명령 순서를 정하고 ABCI++ 앱은 그 순서대로 상태를 결정적으로 바꾼다. 그래서 후보 등록(admission)·커밋·앱 저장·바깥 작업은 서로 다른 확인 기록으로 따라가야 한다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "cometbft-consensus-application-boundary",
-        role: "Consensus order와 application transition의 owner를 분리합니다.",
+        role: "합의에서 정하는 순서와 앱의 상태 변화를 맡는 곳을 나눈다.",
       },
       {
         id: "cometbft-transaction-lifecycle-trace",
-        role: "Transaction 한 건의 단계별 evidence를 연결합니다.",
+        role: "거래 한 건의 단계별 증거를 잇는다.",
       },
       {
         id: "cometbft-admission-commit-separation",
-        role: "Receive·CheckTx와 inclusion·commit·execution을 구분합니다.",
+        role: "Receive·CheckTx와 블록 포함·커밋·실행을 구분한다.",
       },
       {
         id: "cometbft-proposal-finalization-separation",
-        role: "Proposal hook과 authoritative transition을 구분합니다.",
+        role: "제안 단계의 훅(hook)과 기준이 되는 상태 변화를 구분한다.",
       },
       {
         id: "cometbft-apphash-state-identity",
-        role: "Height별 application state commitment를 설명합니다.",
+        role: "높이마다 앱 상태를 요약해 확정한 값(commitment)을 설명한다.",
       },
       {
         id: "cometbft-version-snapshot-receipt",
-        role: "Source·docs·binary의 version drift를 막습니다.",
+        role: "코드·문서·실행 파일의 판이 어긋나지 않게 한다.",
       },
       {
         id: "cometbft-external-effect-reconciliation",
-        role: "Consensus 밖 side effect의 retry·restart를 조정합니다.",
+        role: "합의 바깥에서 일어나는 작업의 재시도와 재시작을 맞춘다.",
       },
       {
         id: "cometbft-architecture-release-gate",
-        role: "Fault injection과 parity로 candidate를 채택합니다.",
+        role: "일부러 고장을 넣어 보는 시험(fault injection)과 결과 일치 비교로 후보를 채택한다.",
       },
     ],
     conceptExplanations: [
@@ -84603,94 +84603,94 @@ export const ARTICLE_LEARNING: Readonly<
         id: "cometbft-consensus-application-boundary",
         sectionId: "overview",
         intuition:
-          "회의 진행자는 발언 순서를 정하고 장부 담당자는 그 순서대로 잔액을 계산합니다.",
+          "회의 진행자는 발언 순서를 정하고 장부 담당자는 그 순서대로 잔액을 계산한다.",
         workedExample:
-          "Validators가 block order를 commit하면 ABCI application이 그 block을 같은 prior state에 실행해 app hash를 만듭니다.",
+          "검증자들이 블록 순서를 커밋하면 ABCI 앱이 그 블록을 같은 이전 상태에 실행해 app hash를 만든다.",
         boundary:
-          "CometBFT가 application business logic이나 임의 external API를 대신 실행하는 것은 아닙니다.",
+          "CometBFT가 앱의 업무 규칙이나 임의의 바깥 API를 대신 실행하는 것은 아니다.",
       },
       {
         id: "cometbft-transaction-lifecycle-trace",
         sectionId: "overview",
         intuition:
-          "하나의 택배 번호로 접수·분류·출발·도착 영수증을 이어 봅니다.",
+          "하나의 택배 번호로 접수·분류·출발·도착 영수증을 이어 본다.",
         workedExample:
-          "tx ID에 CheckTx result, proposal height/round, block hash, commit evidence, FinalizeBlock result와 app hash를 연결합니다.",
+          "tx ID에 CheckTx 결과, 제안의 height/round, block hash, 커밋 증거, FinalizeBlock 결과, app hash를 연결한다.",
         boundary:
-          "마지막 success log 하나만으로 앞 단계와 durable persistence를 추측하지 않습니다.",
+          "마지막 성공 로그 하나만 보고 앞 단계나 디스크 저장까지 됐다고 추측하지 않는다.",
       },
       {
         id: "cometbft-admission-commit-separation",
         sectionId: "overview",
-        intuition: "입장권 검사는 공연이 끝났다는 영수증이 아닙니다.",
+        intuition: "입장권 검사는 공연이 끝났다는 영수증이 아니다.",
         workedExample:
-          "CheckTx PASS 뒤 node가 crash하면 transaction이 어느 block에도 포함되지 않을 수 있습니다.",
+          "CheckTx를 통과한 뒤 노드가 멈추면 그 거래는 어느 블록에도 들어가지 않을 수 있다.",
         boundary:
-          "RPC async·sync·commit 응답과 application effect를 같은 completion level로 취급하지 않습니다.",
+          "RPC의 async·sync·commit 응답과 앱에 반영된 효과를 같은 완료 수준으로 보지 않는다.",
       },
       {
         id: "cometbft-proposal-finalization-separation",
         sectionId: "overview",
-        intuition: "초안 편집과 승인된 원본 반영은 다른 단계입니다.",
+        intuition: "초안을 고치는 일과 승인된 원본에 반영하는 일은 다른 단계다.",
         workedExample:
-          "PrepareProposal이 후보를 구성하고 ProcessProposal이 검사하지만 FinalizeBlock은 합의된 block의 transition을 계산합니다.",
+          "PrepareProposal이 후보를 꾸리고 ProcessProposal이 검사하지만, 합의된 블록의 상태 변화를 계산하는 것은 FinalizeBlock이다.",
         boundary:
-          "Proposal hook의 결과를 committed application state로 간주하지 않습니다.",
+          "제안 단계 훅의 결과를 커밋된 앱 상태로 보지 않는다.",
       },
       {
         id: "cometbft-apphash-state-identity",
         sectionId: "overview",
         intuition:
-          "같은 높이의 장부 내용이 같은지 짧은 fingerprint로 비교합니다.",
+          "같은 높이의 장부 내용이 같은지 짧은 지문으로 비교한다.",
         workedExample:
-          "Height 42의 block을 적용한 모든 correct application이 같은 app hash를 다음 state identity로 반환합니다.",
+          "높이 42의 블록을 적용한 정상 앱은 모두 같은 app hash를 다음 상태의 식별값으로 돌려준다.",
         boundary:
-          "App hash 일치만으로 external database·notification·remote payment까지 같다고 말하지 않습니다.",
+          "app hash가 같다는 것만으로 바깥 데이터베이스·알림·원격 결제까지 같다고 말하지 않는다.",
       },
       {
         id: "cometbft-version-snapshot-receipt",
         sectionId: "overview",
-        intuition: "매뉴얼과 기계가 같은 revision인지 영수증에 적습니다.",
+        intuition: "설명서와 기계가 같은 판인지 영수증에 적는다.",
         workedExample:
-          "CometBFT semver·git SHA, ABCI version, app binary/config, chain ID·height와 DB schema를 한 run manifest에 둡니다.",
+          "CometBFT semver·git SHA, ABCI version, 앱 실행 파일과 설정, chain ID·height, DB schema를 실행 기록(run manifest) 하나에 둔다.",
         boundary:
-          "Repository main이나 latest docs를 production binary의 고정 동작으로 가정하지 않습니다.",
+          "저장소의 main이나 최신 문서가 운영 중인 실행 파일의 고정된 동작이라고 가정하지 않는다.",
       },
       {
         id: "cometbft-external-effect-reconciliation",
         sectionId: "overview",
-        intuition: "장부 반영과 은행 API 호출 사이 crash를 다시 맞춰 봅니다.",
+        intuition: "장부 반영과 은행 API 호출 사이에서 멈췄을 때를 다시 맞춰 본다.",
         workedExample:
-          "Committed tx ID를 outbox와 payment idempotency key에 저장하고 restart 뒤 receipt를 조회해 누락·중복을 조정합니다.",
+          "커밋된 tx ID를 보낼 일 목록(outbox)과 결제의 멱등 키(idempotency key, 같은 요청을 다시 보내도 한 번만 처리하게 하는 값)에 저장하고, 재시작 뒤 확인 기록을 조회해 빠짐과 중복을 맞춘다.",
         boundary:
-          "Consensus commit은 replicated state 밖 side effect의 exactly-once를 자동 보장하지 않습니다.",
+          "합의 커밋이 복제 상태 바깥 작업의 정확히 한 번 실행을 저절로 보장하지는 않는다.",
       },
       {
         id: "cometbft-architecture-release-gate",
         sectionId: "overview",
         intuition:
-          "같은 장애 시험지를 기존·후보 binary에 주고 모순 0과 복구 증거를 비교합니다.",
+          "같은 장애 시험지를 기존 실행 파일과 후보 실행 파일에 주고, 모순 0건과 복구 증거를 비교한다.",
         workedExample:
-          "Invalid proposal·equivocation·delay·app rejection·commit crash·restart를 같은 seed로 재생하고 block/app-hash parity를 확인합니다.",
+          "잘못된 제안·이중 투표(equivocation)·지연·앱 거절·커밋 중 멈춤·재시작을 같은 seed로 다시 실행하고 블록과 app hash가 일치하는지 확인한다.",
         boundary:
-          "정상 TPS 한 숫자만으로 BFT safety·restart correctness·application determinism을 입증하지 않습니다.",
+          "평소 TPS 숫자 하나만으로는 BFT 안전성, 재시작 정확성, 앱의 결정성을 입증하지 못한다.",
       },
     ],
     conceptStages: [
       {
         label: "00 foundation",
         relation:
-          "SMR·BFT가 order와 deterministic transition을 만드는 전제를 가져옵니다.",
+          "SMR(상태 기계 복제)·BFT가 순서와 결정적 상태 변화를 만드는 전제를 가져온다.",
         concepts: ["smr-deterministic-transition", "bft-quorum-certificate"],
       },
       {
         label: "01 owners",
-        relation: "Consensus engine과 application의 책임을 나눕니다.",
+        relation: "합의 엔진과 앱의 책임을 나눈다.",
         concepts: ["cometbft-consensus-application-boundary"],
       },
       {
         label: "02 lifecycle",
-        relation: "Admission에서 app result까지 단계별 receipt를 잇습니다.",
+        relation: "후보 등록부터 앱 결과까지 단계별 확인 기록을 잇는다.",
         concepts: [
           "cometbft-admission-commit-separation",
           "cometbft-transaction-lifecycle-trace",
@@ -84698,7 +84698,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "03 execution",
-        relation: "Proposal hook과 final transition·app hash를 분리합니다.",
+        relation: "제안 단계 훅과 최종 상태 변화·app hash를 분리한다.",
         concepts: [
           "cometbft-proposal-finalization-separation",
           "cometbft-apphash-state-identity",
@@ -84706,12 +84706,12 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "04 provenance",
-        relation: "실제 binary·protocol·application·DB version을 고정합니다.",
+        relation: "실제 실행 파일·프로토콜·앱·DB의 판을 고정한다.",
         concepts: ["cometbft-version-snapshot-receipt"],
       },
       {
         label: "05 operations",
-        relation: "External effect와 adversarial release gate를 연결합니다.",
+        relation: "바깥 작업과 적대적 조건의 배포 전 관문(release gate)을 연결한다.",
         concepts: [
           "cometbft-external-effect-reconciliation",
           "cometbft-architecture-release-gate",
@@ -84722,7 +84722,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "P2P/RPC·mempool·consensus·ABCI application·storage가 transaction lifecycle에서 각각 소유하는 일을 분류하세요.",
+          "P2P/RPC·mempool·consensus·ABCI 앱·저장소가 거래의 처리 과정에서 각각 맡는 일을 분류하라.",
         answerChecklist: [
           "receive/gossip",
           "candidate admission",
@@ -84737,7 +84737,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "alice→bob 10 transaction의 receive부터 app hash까지 필요한 receipt를 순서대로 적으세요.",
+          "alice→bob 10 거래를 받는 순간부터 app hash까지 필요한 확인 기록을 순서대로 적어라.",
         answerChecklist: [
           "transaction ID",
           "CheckTx result",
@@ -84754,7 +84754,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "RPC receive·CheckTx PASS·proposal inclusion·consensus commit·FinalizeBlock·Commit을 후보와 확정 상태로 분류하세요.",
+          "RPC 수신·CheckTx 통과·제안 포함·합의 커밋·FinalizeBlock·Commit을 후보 상태와 확정 상태로 나눠라.",
         answerChecklist: [
           "receive not validation",
           "CheckTx admission",
@@ -84773,7 +84773,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "PrepareProposal·ProcessProposal·FinalizeBlock이 같은 호출이 아닌 이유와 client가 확인할 최종 receipt를 설명하세요.",
+          "PrepareProposal·ProcessProposal·FinalizeBlock이 같은 호출이 아닌 이유와, 클라이언트가 확인할 마지막 기록을 설명하라.",
         answerChecklist: [
           "prepare candidate",
           "process validation",
@@ -84788,7 +84788,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "Height 42에서 block hash와 app hash가 각각 무엇을 고정하며 app hash가 보장하지 않는 것을 설명하세요.",
+          "높이 42에서 block hash와 app hash가 각각 무엇을 고정하는지, app hash가 보장하지 않는 것은 무엇인지 설명하라.",
         answerChecklist: [
           "ordered block identity",
           "post-state commitment",
@@ -84802,7 +84802,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "basic",
         question:
-          "CometBFT 동작을 재현하기 위한 version receipt를 작성하고 moving main을 바로 production 근거로 쓰면 안 되는 이유를 설명하세요.",
+          "CometBFT 동작을 다시 만들어 보기 위한 판 기록을 작성하고, 계속 바뀌는 main을 바로 운영 근거로 쓰면 안 되는 이유를 설명하라.",
         answerChecklist: [
           "semver",
           "git SHA",
@@ -84818,7 +84818,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "FinalizeBlock 뒤 application Commit 전 crash와 external payment 호출 중 crash를 구분해 recovery protocol을 설계하세요.",
+          "FinalizeBlock 뒤 앱 Commit 전에 멈춘 경우와 바깥 결제를 호출하다 멈춘 경우를 구분해 복구 절차를 설계하라.",
         answerChecklist: [
           "consensus/block evidence",
           "app-state persistence check",
@@ -84838,7 +84838,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Application이 local clock·random map iteration·remote API를 transition 안에서 읽을 때 app hash가 갈라지는 반례와 수정책을 설명하세요.",
+          "앱이 상태를 바꾸는 중에 로컬 시계·무작위 map 순회·원격 API를 읽으면 app hash가 갈라지는 반례와 고치는 방법을 설명하라.",
         answerChecklist: [
           "same ordered input",
           "nondeterministic source",
@@ -84857,7 +84857,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Invalid proposal·equivocation·delayed vote·app rejection·commit crash·restart·state-sync의 paired release matrix를 설계하세요.",
+          "잘못된 제안·이중 투표·늦은 투표·앱 거절·커밋 중 멈춤·재시작·state-sync를 짝지어 비교하는 배포 시험표를 설계하라.",
         answerChecklist: [
           "same genesis/validators",
           "same app/transactions",
@@ -84878,7 +84878,7 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Transaction이 CheckTx PASS지만 block에 없고, block은 commit됐지만 app receipt가 없을 때 각각 어느 심층 글과 evidence부터 확인할지 triage plan을 만드세요.",
+          "거래가 CheckTx를 통과했지만 블록에 없을 때, 블록은 커밋됐지만 앱 확인 기록이 없을 때 각각 어느 심층 글과 증거부터 볼지 점검 순서를 짜라.",
         answerChecklist: [
           "mempool admission",
           "consensus proposal/round",
@@ -84901,39 +84901,39 @@ export const ARTICLE_LEARNING: Readonly<
         title: "cometbft/cometbft source repository",
         href: "https://github.com/cometbft/cometbft/tree/0880b4d378f347ab16e54ec677ff50d803f37d62",
         problem:
-          "Consensus·mempool·state·P2P 책임을 실제 release source에서 확인",
-        contribution: "공식 implementation과 release·upgrade history 제공",
-        assumptions: "분석한 semver 또는 git SHA와 build/config를 함께 고정",
-        evidenceScope: "선택한 source snapshot의 package·type·handler 동작",
+          "Consensus·mempool·state·P2P의 책임을 실제 배포판 코드에서 확인",
+        contribution: "공식 구현과 배포·업그레이드 이력 제공",
+        assumptions: "분석한 semver 또는 git SHA를 빌드·설정과 함께 고정",
+        evidenceScope: "고른 코드 시점의 package·type·handler 동작",
         notClaim:
-          "Moving main의 코드가 모든 production network와 같거나 README 성능이 보편적이라고 주장하지 않음",
+          "계속 바뀌는 main의 코드가 모든 운영망과 같다거나 README의 성능이 어디서나 통한다고 주장하지 않음",
         sectionId: "paper-cometbft-repository",
       },
       {
         title: "CometBFT ABCI++ Specification",
         href: "https://github.com/cometbft/cometbft/blob/0880b4d378f347ab16e54ec677ff50d803f37d62/spec/abci/abci%2B%2B_methods.md",
         problem:
-          "SMR engine과 application 사이 request·response·state lifecycle 정의",
+          "SMR 엔진과 앱 사이의 요청·응답·상태 생명 주기 정의",
         contribution:
-          "ABCI++ method와 application requirement·expected behavior를 규격화",
-        assumptions: "표시한 CometBFT·ABCI release와 deterministic application",
+          "ABCI++ 메서드와 앱이 지킬 조건·기대 동작을 규격으로 정함",
+        assumptions: "표시한 CometBFT·ABCI 배포판과 결정적으로 동작하는 앱",
         evidenceScope:
-          "Consensus/application interface와 method ordering·responsibility",
+          "합의 엔진과 앱의 접점, 메서드 호출 순서와 책임",
         notClaim:
-          "Application business validity·disk transaction·external effect exactly-once를 대신 보장하지 않음",
+          "앱의 업무 타당성·디스크 트랜잭션·바깥 작업의 정확히 한 번 실행을 대신 보장하지 않음",
         sectionId: "paper-cometbft-abci-spec",
       },
       {
         title: "CometBFT Byzantine Consensus Algorithm",
         href: "https://github.com/cometbft/cometbft/blob/0880b4d378f347ab16e54ec677ff50d803f37d62/spec/consensus/consensus.md",
-        problem: "Byzantine validator와 network delay에서 block order 합의",
+        problem: "규칙을 어기는 검증자와 통신 지연이 있는 상황의 블록 순서 합의",
         contribution:
-          "Proposal·prevote·precommit·round change의 protocol 동작 설명",
-        assumptions: "규격이 정한 validator power·fault·timing·signature model",
+          "proposal·prevote·precommit·라운드 바꾸기의 프로토콜 동작 설명",
+        assumptions: "규격이 정한 검증자 투표력·고장·시간·서명 모형",
         evidenceScope:
-          "CometBFT consensus state machine과 safety/liveness boundary",
+          "CometBFT 합의 상태 기계와 안전성·진행성의 경계",
         notClaim:
-          "Application execution·storage durability·모든 deployment의 latency/TPS를 고정하지 않음",
+          "앱 실행·저장의 내구성·모든 배포의 지연 시간이나 TPS를 고정하지 않음",
         sectionId: "paper-cometbft-consensus-spec",
       },
     ],
@@ -138792,101 +138792,101 @@ export const ARTICLE_LEARNING: Readonly<
   "blockchain/cosmos-sdk": {
     entryLevel: true,
     entryNote:
-      "Transaction bytes가 바로 balance 변경은 아니라는 Alice→Bob 예제에서 시작합니다.",
+      "Transaction bytes가 곧 잔액(balance) 변경은 아니라는 Alice→Bob 예제에서 시작한다.",
     coreIdea:
-      "Cosmos SDK v0.55 BaseApp은 execution mode별 cache branch에서 ante authorization→message routing→keeper state transition을 수행하고 block Commit에서만 durable version으로 만듭니다.",
+      "Cosmos SDK v0.55 BaseApp은 execution mode별 cache branch에서 ante authorization→message routing→keeper state transition을 차례로 수행하고, block Commit에 이르러서야 durable version(영구 저장 version)으로 만든다.",
     assumedKnowledge: [],
     introducedHere: [
       {
         id: "cosmos-baseapp-mode-branch",
-        role: "CheckTx·Simulate·FinalizeBlock·Query의 authority/branch를 나눕니다.",
+        role: "CheckTx·Simulate·FinalizeBlock·Query의 authority(권한)와 branch(상태 사본)를 나눈다.",
       },
       {
         id: "cosmos-ante-message-separation",
-        role: "Envelope authorization과 domain message execution을 분리합니다.",
+        role: "겉봉투의 권한 확인(envelope authorization)과 domain message 실행을 분리한다.",
       },
       {
         id: "cosmos-keeper-capability-boundary",
-        role: "Keeper interface/store ownership으로 module capability를 제한합니다.",
+        role: "Keeper interface와 store 소유권으로 module이 할 수 있는 일(capability)을 제한한다.",
       },
       {
         id: "cosmos-cachemulti-commit-boundary",
-        role: "Child Write, block branch merge와 durable Commit을 구분합니다.",
+        role: "Child Write, block branch merge, durable Commit을 구분한다.",
       },
     ],
     conceptExplanations: [
       {
         id: "cosmos-baseapp-mode-branch",
         sectionId: "baseapp",
-        intuition: "입장 검사 장부와 block 초안, 마감 장부는 서로 다릅니다.",
+        intuition: "입장 검사 장부, block 초안, 마감 장부는 서로 다르다.",
         workedExample:
-          "CheckTx ante state는 node-local branch에 누적됐다가 Commit 뒤 최신 root에서 다시 만들어지고, bank MsgSend는 FinalizeBlock에서 실행됩니다.",
-        boundary: "CheckTx OK, ExecTxResult OK와 durable Commit을 구분합니다.",
+          "CheckTx ante state는 node-local branch에 쌓였다가 Commit 뒤 최신 root에서 다시 만들어지며, bank MsgSend는 FinalizeBlock에서 실행된다.",
+        boundary: "CheckTx OK, ExecTxResult OK, durable Commit은 서로 다르다.",
         counterexample:
-          "CheckTx state를 committed query에 노출하면 node마다 다른 admission 이력이 정본에 섞입니다.",
+          "CheckTx state를 committed query에 드러내면 node마다 다른 접수(admission) 이력이 확정 값에 섞인다.",
       },
       {
         id: "cosmos-ante-message-separation",
         sectionId: "runtx-pipeline",
-        intuition: "봉투 보낸 사람 검사와 봉투 안 요청 처리를 나눕니다.",
+        intuition: "봉투를 보낸 사람을 검사하는 일과 봉투 안 요청을 처리하는 일을 나눈다.",
         workedExample:
-          "Ante에서 fee/sequence/signature를, bank MsgServer에서 recipient/policy/balance를 검증합니다.",
-        boundary: "Signature success는 MsgSend success가 아닙니다.",
+          "Ante에서는 fee·sequence·signature를, bank MsgServer에서는 recipient·policy·balance를 검증한다.",
+        boundary: "Signature가 성공했다고 MsgSend가 성공한 것은 아니다.",
         counterexample:
-          "Blocked Bob으로의 transfer를 ante에서만 허용하면 module policy를 우회합니다.",
+          "Blocked된 Bob으로 가는 송금(transfer)을 ante에서만 허용하면 module policy를 우회한다.",
       },
       {
         id: "cosmos-keeper-capability-boundary",
         sectionId: "module-architecture",
-        intuition: "부서마다 필요한 장부 서랍 열쇠만 줍니다.",
+        intuition: "부서마다 필요한 장부 서랍의 열쇠만 준다.",
         workedExample:
-          "Bank keeper는 account interface와 자신의 store service로 balance를 갱신합니다.",
+          "Bank keeper는 account interface와 자신의 store service로 balance를 갱신한다.",
         boundary:
-          "Wiring이 너무 넓은 interface를 주면 capability가 누출됩니다.",
+          "Wiring에서 너무 넓은 interface를 주면 capability가 새어 나간다.",
         counterexample:
-          "Module이 raw store key를 공유하면 invariant check를 우회합니다.",
+          "Module이 raw store key를 함께 쓰면 invariant check를 우회한다.",
       },
       {
         id: "cosmos-cachemulti-commit-boundary",
         sectionId: "state-management",
         intuition:
-          "임시 수정본을 부모 초안에 합치는 일과 최종 저장은 다릅니다.",
+          "임시 수정본을 부모 초안에 합치는 일과 최종 저장은 다르다.",
         workedExample:
-          "Successful MsgSend child Write는 block branch에 merge되고 root Commit이 version/root hash를 durable하게 만듭니다.",
-        boundary: "Cache Write는 disk commit·external rollback이 아닙니다.",
+          "성공한 MsgSend의 child Write는 block branch에 merge되고, root Commit이 version과 root hash를 영구 저장(durable)한다.",
+        boundary: "Cache Write는 disk commit도, 바깥에서 일어난 일의 rollback(external rollback)도 아니다.",
         counterexample:
-          "Failed child를 merge하면 partial balance write가 남습니다.",
+          "실패한 child를 merge하면 balance 쓰기 일부(partial write)가 남는다.",
       },
     ],
     conceptStages: [
       {
         label: "00 mode",
-        relation: "Execution authority와 branch를 고릅니다.",
+        relation: "실행 권한(execution authority)과 branch를 고른다.",
         concepts: ["cosmos-baseapp-mode-branch"],
       },
       {
         label: "01 tx",
-        relation: "Ante 후 message를 실행합니다.",
+        relation: "Ante 다음에 message를 실행한다.",
         concepts: ["cosmos-ante-message-separation"],
       },
       {
         label: "02 owner",
-        relation: "Keeper capability로 state access를 제한합니다.",
+        relation: "Keeper capability로 state에 접근하는 범위를 제한한다.",
         concepts: ["cosmos-keeper-capability-boundary"],
       },
       {
         label: "03 commit",
-        relation: "Child/parent/durable 경계를 나눕니다.",
+        relation: "Child, parent, durable의 경계를 나눈다.",
         concepts: ["cosmos-cachemulti-commit-boundary"],
       },
     ],
     exercises: [
       {
         level: "basic",
-        question: "CometBFT order결정과 SDK balance transition을 구분하세요.",
+        question: "CometBFT의 순서 결정과 SDK의 balance 변경은 어떻게 다른가?",
         answerChecklist: [
-          "ordered bytes",
-          "decode",
+          "순서가 정해진 bytes",
+          "bytes 해석(decode)",
           "ante",
           "MsgSend",
           "commit",
@@ -138896,74 +138896,74 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         level: "basic",
-        question: "CheckTx·Simulate·FinalizeBlock·Query branch를 비교하세요.",
+        question: "CheckTx·Simulate·FinalizeBlock·Query의 branch는 서로 어떻게 다른가?",
         answerChecklist: [
-          "admission",
-          "estimate",
-          "ordered execution",
-          "read",
-          "durability",
+          "접수",
+          "미리 계산",
+          "순서대로 실행",
+          "읽기",
+          "영구 저장",
         ],
         requiredConcepts: ["cosmos-baseapp-mode-branch"],
         sectionId: "baseapp",
       },
       {
         level: "basic",
-        question: "Ante chain과 MsgSend handler의 검사를 나누세요.",
+        question: "Ante chain과 MsgSend handler는 각각 무엇을 검사하는가?",
         answerChecklist: [
           "fee",
           "sequence",
-          "signature",
-          "recipient",
-          "balance",
-          "policy",
+          "서명(signature)",
+          "받는 사람",
+          "잔액",
+          "송금 정책",
         ],
         requiredConcepts: ["cosmos-ante-message-separation"],
         sectionId: "runtx-pipeline",
       },
       {
         level: "basic",
-        question: "Transaction gas 누적식을 수치 예로 계산하세요.",
-        answerChecklist: ["ante", "messages", "post", "limit", "not wall time"],
+        question: "Transaction gas를 누적하는 식을 수치 예로 계산해 보자.",
+        answerChecklist: ["ante", "messages", "post", "limit", "실제 걸린 시간이 아님"],
         requiredConcepts: ["cosmos-ante-message-separation"],
         sectionId: "runtx-pipeline",
       },
       {
         level: "basic",
-        question: "Module·MsgServer·keeper·store service 역할을 쓰세요.",
+        question: "Module·MsgServer·keeper·store service는 각각 어떤 역할을 하는가?",
         answerChecklist: [
-          "route",
-          "business API",
-          "capability",
-          "keyspace",
-          "wiring",
+          "처리기 연결(route)",
+          "업무 규칙 API",
+          "할 수 있는 일(capability)",
+          "key 영역",
+          "앱 조립(wiring)",
         ],
         requiredConcepts: ["cosmos-keeper-capability-boundary"],
         sectionId: "module-architecture",
       },
       {
         level: "basic",
-        question: "Child Write·block merge·root Commit을 구분하세요.",
+        question: "Child Write·block merge·root Commit은 어떻게 다른가?",
         answerChecklist: [
-          "isolated cache",
-          "success merge",
-          "failure discard",
-          "parent branch",
-          "durable version",
+          "분리된 cache",
+          "성공하면 합침",
+          "실패하면 버림",
+          "상위 branch",
+          "영구 저장 version",
         ],
         requiredConcepts: ["cosmos-cachemulti-commit-boundary"],
         sectionId: "state-management",
       },
       {
         level: "advanced",
-        question: "Local clock으로 Finalize result가 갈라지는 반례를 고치세요.",
+        question: "Local clock 때문에 Finalize 결과가 갈라지는 반례를 어떻게 고치면 될까?",
         answerChecklist: [
-          "same block",
-          "different clock",
-          "state divergence",
-          "block context",
-          "deterministic fixture",
-          "negative test",
+          "같은 block",
+          "서로 다른 시계",
+          "state가 갈라짐",
+          "block에 담긴 값(context)",
+          "결과가 늘 같은 test 입력",
+          "실패해야 하는 test",
         ],
         requiredConcepts: ["cosmos-baseapp-mode-branch"],
         sectionId: "baseapp",
@@ -138971,14 +138971,14 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Ante success·message failure의 fee/sequence/state rollback test를 설계하세요.",
+          "Ante는 성공하고 message가 실패할 때 fee·sequence·state의 rollback을 확인하는 test를 설계해 보자.",
         answerChecklist: [
-          "child caches",
-          "ante write",
-          "message error",
-          "documented merge",
-          "gas/fee receipt",
-          "control",
+          "child cache들",
+          "ante가 쓴 값",
+          "message 오류",
+          "문서에 적힌 합치기",
+          "gas·fee 결과",
+          "비교 기준 test",
         ],
         requiredConcepts: [
           "cosmos-ante-message-separation",
@@ -138989,29 +138989,29 @@ export const ARTICLE_LEARNING: Readonly<
       {
         level: "advanced",
         question:
-          "Keeper capability leak 반례와 최소 interface fix를 제시하세요.",
+          "Keeper capability가 새는 반례와 interface를 가장 좁게 고치는 방법을 제시해 보자.",
         answerChecklist: [
-          "raw store",
-          "invariant bypass",
+          "raw store 직접 접근",
+          "invariant 검사 누락",
           "module account",
-          "narrow interface",
-          "wiring audit",
-          "unauthorized test",
+          "좁은 interface",
+          "wiring 점검",
+          "권한 없는 호출을 거절하는 test",
         ],
         requiredConcepts: ["cosmos-keeper-capability-boundary"],
         sectionId: "module-architecture",
       },
       {
         level: "advanced",
-        question: "v0.55 sequential/optimistic parity release gate를 만드세요.",
+        question: "v0.55에서 순차 실행과 optimistic 실행의 결과가 같은지 확인하는 release gate를 만들어 보자.",
         answerChecklist: [
           "release/config",
-          "same tx block",
-          "read/write conflicts",
-          "retries",
-          "result/events",
+          "같은 transaction block",
+          "읽기·쓰기 충돌",
+          "재시도",
+          "결과와 event",
           "root hash",
-          "crash commit",
+          "장애 중 commit",
           "rollback",
         ],
         requiredConcepts: [
@@ -139026,45 +139026,45 @@ export const ARTICLE_LEARNING: Readonly<
         title: "Cosmos SDK v0.55 BaseApp",
         href: "https://github.com/cosmos/cosmos-sdk/tree/64fd208a11fb54f7ffdca1a1290c2cfbbc254e49/baseapp",
         problem:
-          "ABCI·query·simulation을 authority가 다른 execution mode로 연결합니다.",
+          "ABCI·query·simulation을 권한(authority)이 다른 execution mode에 잇는다.",
         contribution:
-          "Context·transaction·block execution orchestration을 구현합니다.",
+          "Context·transaction·block 실행을 이어 주는 흐름(orchestration)을 구현한다.",
         assumptions:
-          "Cosmos SDK v0.55.0 application wiring과 compatible CometBFT ABCI를 사용합니다.",
+          "Cosmos SDK v0.55.0 application wiring과 호환되는 CometBFT ABCI를 사용한다.",
         evidenceScope:
-          "BaseApp runtime의 mode·branch·response semantics에 한정됩니다.",
+          "BaseApp runtime의 mode·branch·response 동작에 한정된다.",
         notClaim:
-          "CheckTx OK·handler return을 block inclusion이나 durable commit으로 보장하지 않습니다.",
+          "CheckTx OK나 handler return은 block 포함이나 durable commit을 보장하지 않는다.",
         sectionId: "paper-cosmos-baseapp-v055",
       },
       {
         title: "Cosmos SDK v0.55 Ante and Bank",
         href: "https://github.com/cosmos/cosmos-sdk/blob/64fd208a11fb54f7ffdca1a1290c2cfbbc254e49/x/bank/keeper/msg_server.go",
         problem:
-          "Transaction envelope authorization과 bank 송금 규칙을 분리합니다.",
+          "Transaction 겉봉투의 권한 확인과 bank 송금 규칙을 분리한다.",
         contribution:
-          "Ordered ante decorators와 MsgSend/keeper execution path를 제공합니다.",
+          "순서가 정해진 ante decorator들과 MsgSend/keeper 실행 경로를 제공한다.",
         assumptions:
-          "Application이 v0.55.0 default ante chain과 bank MsgServer를 해당 순서로 wiring합니다.",
+          "Application이 v0.55.0 default ante chain과 bank MsgServer를 해당 순서로 wiring한다.",
         evidenceScope:
-          "Cosmos SDK v0.55.0 auth·bank transaction path에 한정됩니다.",
+          "Cosmos SDK v0.55.0의 auth·bank transaction 경로에 한정된다.",
         notClaim:
-          "Signature success가 recipient policy·balance·transfer success을 보장하지 않습니다.",
+          "Signature가 성공해도 recipient policy·balance·transfer의 성공은 보장되지 않는다.",
         sectionId: "paper-cosmos-ante-bank-v055",
       },
       {
         title: "Cosmos SDK v0.55 BaseApp branch tests",
         href: "https://github.com/cosmos/cosmos-sdk/blob/64fd208a11fb54f7ffdca1a1290c2cfbbc254e49/baseapp/baseapp_test.go",
         problem:
-          "Ante 실패·message 실패·전체 성공에서 parent state에 남는 값을 구분합니다.",
+          "Ante 실패·message 실패·전체 성공에서 parent state에 남는 값을 구분한다.",
         contribution:
-          "Nested cache merge와 CheckTx state reset 동작을 공식 테스트로 고정합니다.",
+          "겹친 cache의 merge와 CheckTx state reset 동작을 공식 테스트로 고정한다.",
         assumptions:
-          "Pinned test fixture와 v0.55.0 BaseApp wiring을 사용합니다.",
+          "고정한(pinned) test fixture와 v0.55.0 BaseApp wiring을 사용한다.",
         evidenceScope:
-          "TestBaseAppAnteHandler와 TestABCI_CheckTx의 state behavior에 한정됩니다.",
+          "TestBaseAppAnteHandler와 TestABCI_CheckTx의 state 동작에 한정된다.",
         notClaim:
-          "Cache Write를 durable database commit이나 external side-effect rollback으로 보장하지 않습니다.",
+          "Cache Write는 durable database commit도, 바깥에서 일어난 일(external side effect)의 rollback도 보장하지 않는다.",
         sectionId: "paper-cosmos-cachemulti-v055",
       },
     ],

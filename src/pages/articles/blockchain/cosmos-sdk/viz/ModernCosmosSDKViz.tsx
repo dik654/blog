@@ -17,24 +17,24 @@ const SCENES = [
 const SHORT = ["시작", "Bytes", "Check", "Ante", "Send", "Merge", "Hash", "Commit"] as const;
 
 const NOTES = [
-  "높이 40의 정본은 Alice 100, Bob 20, sequence 7입니다. Query는 이 durable root만 읽고 임시 branch는 아직 없습니다.",
-  "Alice가 Bob에게 10을 보내고 fee 1을 내는 bytes에 서명합니다. CometBFT는 순서만 정하고 SDK가 MsgSend 규칙을 해석합니다.",
-  "CheckTx는 ante를 실행하고 message handler는 실행하지 않아 fee 1·sequence 8을 node-local check state에 남깁니다. MsgSend와 committed query는 바뀌지 않습니다.",
-  "같은 bytes를 FinalizeBlock에서 다시 실행합니다. Ante가 성공하면 fee 1·sequence 8을 finalize parent에 먼저 합칩니다.",
-  "MsgServiceRouter가 MsgSend를 bank MsgServer로 연결합니다. Bank는 정책·잔액을 검사한 뒤 message child에서 Alice −10, Bob +10을 계산합니다.",
-  "MsgSend와 post-handler가 성공하면 child를 finalize parent에 합칩니다. ExecTxResult OK는 얻었지만 아직 durable version은 아닙니다.",
-  "FinalizeBlock이 block branch를 root multistore에 합쳐 다음 AppHash를 계산합니다. Disk에 다음 version을 저장하는 Commit은 남아 있습니다.",
-  "Commit이 version 41을 저장하고 CheckTx state를 최신 root에서 다시 만듭니다. Alice 89, Bob 30, sequence 8이 query의 새 정본입니다.",
+  "높이 40에서 확정된 값은 Alice 100, Bob 20, sequence 7이다. 조회(query)는 영구 저장된 이 root만 읽고, 임시 사본(branch)은 아직 없다.",
+  "Alice가 Bob에게 10을 보내고 fee 1을 내는 바이트(bytes)에 서명한다. CometBFT는 순서만 정할 뿐이고, MsgSend 규칙을 해석하는 쪽은 SDK다.",
+  "CheckTx는 ante만 실행하고 message 처리기는 실행하지 않는다. 그래서 fee 1·sequence 8이 이 노드 전용 check state에 남고, MsgSend와 committed query는 바뀌지 않는다.",
+  "같은 바이트를 FinalizeBlock에서 다시 실행한다. ante가 성공하면 fee 1·sequence 8부터 finalize parent에 합친다.",
+  "MsgServiceRouter가 MsgSend를 bank MsgServer에 연결한다. bank는 정책과 잔액을 검사한 뒤 message child에서 Alice −10, Bob +10을 계산한다.",
+  "MsgSend와 post-handler가 성공하면 child를 finalize parent에 합친다. ExecTxResult OK를 얻었어도 아직 영구 저장된 version은 아니다.",
+  "FinalizeBlock이 블록 사본을 root multistore에 합쳐 다음 AppHash를 계산한다. 다음 version을 디스크에 저장하는 Commit은 아직 남았다.",
+  "Commit이 version 41을 저장하고 CheckTx state를 최신 root에서 다시 만든다. 이제 조회가 읽는 새 값은 Alice 89, Bob 30, sequence 8이다.",
 ] as const;
 
 const STATES = [
-  { durable: "v40 · A 100 · B 20 · seq 7", check: "committed v40 기준", finalize: "없음", child: "없음", receipt: "query 정본" },
+  { durable: "v40 · A 100 · B 20 · seq 7", check: "committed v40 기준", finalize: "없음", child: "없음", receipt: "조회 기준 값" },
   { durable: "v40 · A 100 · B 20 · seq 7", check: "변화 없음", finalize: "없음", child: "tx bytes · send 10 · fee 1", receipt: "서명된 요청" },
   { durable: "v40 · 변화 없음", check: "fee 1 · seq 8", finalize: "없음", child: "MsgSend 실행 안 함", receipt: "CheckTx OK · node-local" },
-  { durable: "v40 · 변화 없음", check: "기존 local state", finalize: "A 99 · fee 1 · seq 8", child: "ante branch merge", receipt: "아직 tx 실행 중" },
+  { durable: "v40 · 변화 없음", check: "기존 local state", finalize: "A 99 · fee 1 · seq 8", child: "ante branch merge", receipt: "아직 거래 실행 중" },
   { durable: "v40 · 변화 없음", check: "기존 local state", finalize: "ante state 유지", child: "A 89 · B 30 계산", receipt: "MsgSend 검사 통과" },
   { durable: "v40 · 변화 없음", check: "기존 local state", finalize: "A 89 · B 30 · seq 8", child: "parent에 merge", receipt: "ExecTxResult OK" },
-  { durable: "v40 · disk 정본", check: "기존 local state", finalize: "root write · 다음 AppHash", child: "정리 완료", receipt: "hash 계산 · 미Commit" },
+  { durable: "v40 · 디스크 기준", check: "기존 local state", finalize: "root write · 다음 AppHash", child: "정리 완료", receipt: "hash 계산 · 미Commit" },
   { durable: "v41 · A 89 · B 30 · seq 8", check: "v41에서 재생성", finalize: "clear", child: "없음", receipt: "durable version 41" },
 ] as const;
 
@@ -78,9 +78,9 @@ export function CosmosTxViz() {
   return (
     <VizFrame
       eyebrow="Cosmos SDK v0.55.0 · transaction 한 건"
-      title="Alice의 요청이 세 종류의 임시 state를 지나 version 41이 되기까지"
-      description="CheckTx, FinalizeBlock, message child와 durable root를 한 장면씩 비교합니다. 같은 코드가 실행돼도 어느 branch에 쓰는지가 결과의 권위를 바꿉니다."
-      note="수치는 실행 경계를 설명하기 위한 고정 예시입니다. Branch 동작은 commit 64fd208a의 공식 소스와 두 baseapp 테스트로 확인했습니다."
+      title="Alice의 요청이 세 종류의 임시 상태를 지나 version 41이 되기까지"
+      description="CheckTx, FinalizeBlock, message child, 영구 저장 root를 한 장면씩 견준다. 같은 코드를 실행해도 어느 사본에 쓰느냐에 따라 결과를 믿을 수 있는 범위가 달라진다."
+      note="수치는 실행 단계의 경계를 설명하려고 고정한 예시다. 사본(branch) 동작은 commit 64fd208a의 공식 소스와 baseapp 테스트 두 개로 확인했다."
       canvasClassName="p-1.5 sm:p-5"
       documentFlow
     >
@@ -136,7 +136,7 @@ export function CosmosTxViz() {
             </div>
 
             <div className="mt-px grid grid-cols-[7rem_minmax(0,1fr)] gap-px bg-border p-px sm:grid-cols-[10rem_minmax(0,1fr)]">
-              <div className="bg-background p-3 text-[8px] font-bold text-muted-foreground sm:text-[9px]">현재 영수증</div>
+              <div className="bg-background p-3 text-[8px] font-bold text-muted-foreground sm:text-[9px]">지금 얻은 결과</div>
               <div className="min-w-0 bg-background p-3 font-mono text-[10px] font-bold leading-5 text-primary sm:text-xs">{state.receipt}</div>
             </div>
 
@@ -155,17 +155,17 @@ export function CosmosTxViz() {
 
 export function ExecutionModeViz() {
   const rows = [
-    ["CheckTx", "mempool admission", "node-local check state", "Commit 뒤 최신 root에서 재생성"],
-    ["Simulate", "gas·result 미리 보기", "discarded nested branch", "예측값만 반환"],
-    ["FinalizeBlock", "ordered transaction 실행", "block branch", "working AppHash 계산"],
-    ["Commit", "root version 저장", "durable root", "다음 query의 정본"],
+    ["CheckTx", "mempool 접수", "이 노드 전용 check state", "Commit 뒤 최신 root에서 다시 만든다"],
+    ["Simulate", "gas·결과 미리 보기", "버리는 중첩 사본", "예측값만 돌려준다"],
+    ["FinalizeBlock", "순서가 정해진 거래 실행", "블록 사본", "working AppHash를 계산한다"],
+    ["Commit", "root version 저장", "영구 저장 root", "다음 조회가 읽는 값"],
   ];
 
   return (
     <figure data-viz="cosmos-sdk-modes" className="not-prose my-8 overflow-hidden border-y border-border py-4 sm:py-6">
       <figcaption className="mb-5">
-        <p className="text-xs font-bold text-primary">실행 mode가 정하는 state의 수명</p>
-        <p className="mt-1 break-keep text-sm leading-6 text-muted-foreground">CheckTx를 단순한 폐기 branch로 부르면 연속 admission에서 읽는 node-local state를 놓치게 됩니다.</p>
+        <p className="text-xs font-bold text-primary">실행 방식이 정하는 상태의 수명</p>
+        <p className="mt-1 break-keep text-sm leading-6 text-muted-foreground">CheckTx를 그냥 버리는 사본이라고 부르면, 잇따른 접수가 읽는 노드 전용 상태를 놓치게 된다.</p>
       </figcaption>
       <div data-viz-canvas className="grid gap-px bg-border p-px md:grid-cols-2">
         {rows.map(([mode, purpose, destination, receipt]) => (

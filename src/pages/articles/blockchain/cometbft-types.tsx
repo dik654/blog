@@ -18,7 +18,7 @@ export default function CometBFTTypesArticle() {
       <ValidatorSet onCodeRef={sidebar.open} />
       <CosmosCoreMapReturn
         currentSlug="cometbft-types"
-        closure="CometBFT의 결정 증거는 Header hash 하나로 끝나지 않습니다. 같은 chain·height·round·type·BlockID에 묶인 서명과 그 높이의 historical ValidatorSet을 함께 검증해야 Commit을 재현할 수 있으며, 상충 서명은 별도 Evidence 경로로 분리됩니다."
+        closure="CometBFT의 결정 증거는 Header hash 하나로 끝나지 않는다. 같은 chain·height·round·type·BlockID에 묶인 서명을 그 높이의 historical ValidatorSet과 함께 검증해야 Commit을 재현할 수 있고, 상충 서명은 따로 Evidence 경로를 탄다."
       />
       <CodeSidebar
         codeRefKey={sidebar.codeRefKey}

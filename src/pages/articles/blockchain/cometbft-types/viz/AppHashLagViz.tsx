@@ -1,19 +1,19 @@
 import SceneShell from "./SceneShell";
 
 /**
- * 본문 대응: #block-header "왜 AppHash는 한 높이 늦게 보일까요?"
- * Header h는 proposal 전에 만들어지므로 block h 실행 결과를 담지 못합니다.
- * Header 41의 AppHash는 B40 실행 결과(R40), B41 실행 결과(R41)는 Header 42에 실립니다.
+ * 본문 대응: #block-header "AppHash는 왜 한 높이 늦게 보일까?"
+ * Header h는 proposal 전에 만들어지므로 block h 실행 결과를 담지 못한다.
+ * Header 41의 AppHash는 B40 실행 결과(R40), B41 실행 결과(R41)는 Header 42에 실린다.
  */
 const HEIGHTS: readonly number[] = [40, 41, 42];
 const COL_X: readonly number[] = [8, 138, 268];
 const COL_W = 104;
 
 const SCENES = [
-  { label: "Header 41을 먼저 만듭니다", summary: "Header 41 · AppHash = R40", note: "B41을 제안하려면 Header 41이 먼저 있어야 합니다. 이때 B41은 아직 실행되지 않았으므로 AppHash 칸에는 이미 끝난 B40의 실행 결과 R40만 넣을 수 있습니다." },
-  { label: "B41을 실행합니다", summary: "FinalizeBlock(B41) → R41", note: "B41이 FinalizeBlock으로 실행되어야 B41 뒤의 application state, 곧 R41이 생깁니다. Header 41은 이미 만들어졌으므로 R41을 거기에 되돌려 넣지 않습니다." },
-  { label: "R41은 Header 42에 실립니다", summary: "Header 42 · AppHash = R41", note: "B41의 실행 결과는 다음 높이의 header에 연결됩니다. 그래서 각 header의 AppHash 칸은 언제나 한 칸 왼쪽 block의 receipt입니다." },
-  { label: "Header 41의 AppHash 읽기", summary: "B40 실행 뒤 state · B41 아님", note: "장애 조사에서 Header 41의 AppHash를 ‘B41 실행 뒤 state’로 읽으면 한 높이를 어긋나게 판단합니다. B41 실행 결과를 보려면 Header 42의 AppHash를 봐야 합니다." },
+  { label: "Header 41을 먼저 만든다", summary: "Header 41 · AppHash = R40", note: "B41을 제안하려면 Header 41이 먼저 있어야 한다. 이때 B41은 아직 실행 전이라 AppHash 칸에는 이미 끝난 B40의 실행 결과 R40만 넣을 수 있다." },
+  { label: "B41을 실행한다", summary: "FinalizeBlock(B41) → R41", note: "B41이 FinalizeBlock으로 실행되어야 B41 뒤의 application state, 곧 R41이 생긴다. Header 41은 이미 만들어졌으니 R41을 거기에 되돌려 넣지 않는다." },
+  { label: "R41은 Header 42에 실린다", summary: "Header 42 · AppHash = R41", note: "B41의 실행 결과는 다음 높이의 header에 연결되므로, 각 header의 AppHash 칸은 언제나 한 칸 왼쪽 block의 receipt다." },
+  { label: "Header 41의 AppHash 읽기", summary: "B40 실행 뒤 state · B41 아님", note: "장애를 조사할 때 Header 41의 AppHash를 ‘B41 실행 뒤 state’로 읽으면 한 높이를 어긋나게 판단한다. B41 실행 결과를 보려면 Header 42의 AppHash를 봐야 한다." },
 ] as const;
 const ARIA: readonly string[] = SCENES.map((scene) => `${scene.label}: ${scene.summary}`);
 
@@ -76,8 +76,8 @@ export default function AppHashLagViz() {
   return (
     <SceneShell
       eyebrow="AppHash 한 높이 지연"
-      title="Header 41의 AppHash 칸에는 B40의 실행 결과가 들어갑니다"
-      description="열 하나가 한 높이입니다. 위 상자는 proposal 전에 만드는 Header이고 그 안의 DataHash는 그 block tx의 commitment입니다. 아래 두 상자는 그 block의 실행과 결과입니다. R40은 B40을 실행한 뒤의 application state를 뜻합니다. 그림의 AppHash 칸은 본문의 AppHash·LastResultsHash를 함께 줄여 적은 것입니다."
+      title="Header 41의 AppHash 칸에는 B40의 실행 결과가 들어간다"
+      description="열 하나가 한 높이다. 위 상자는 proposal 전에 만드는 Header이고 그 안의 DataHash는 그 block tx의 commitment이며, 아래 두 상자는 그 block의 실행과 결과다. R40은 B40을 실행한 뒤의 application state를 뜻한다. 그림의 AppHash 칸은 본문의 AppHash·LastResultsHash를 함께 줄여 적었다."
       ariaLabel="Header 41의 AppHash가 B40 실행 결과를 담고 B41 실행 결과는 Header 42에 실리는 과정"
       scenes={SCENES}
       render={(active) => {

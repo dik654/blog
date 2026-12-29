@@ -1,17 +1,17 @@
 import SceneShell from "./SceneShell";
 
 /**
- * 본문 대응: #validator-set "숫자를 작게 잡아 보겠습니다"
+ * 본문 대응: #validator-set "숫자를 작게 잡아 보자"
  * power 3·1, priority 0·0 → 적립 3·1 → 첫 validator 선택 후 W=4 차감 −1·1 → 다시 적립 2·2(동률).
  */
 const POWERS: readonly number[] = [3, 1];
 const TOTAL = POWERS.reduce<number>((sum, value) => sum + value, 0);
 
 const SCENES = [
-  { label: "시작", summary: "priority 0 · 0", values: [0, 0], prev: [0, 0], chosen: -1, note: "두 validator의 power는 3과 1이고 priority는 둘 다 0에서 시작합니다. 막대는 0에서 오른쪽이면 양수, 왼쪽이면 음수입니다." },
-  { label: "1 round · power만큼 적립", summary: "0+3=3 · 0+1=1", values: [3, 1], prev: [0, 0], chosen: -1, note: "모든 validator가 자기 power만큼 priority를 쌓습니다. power 3인 쪽이 더 많이 쌓여 3과 1이 됩니다." },
-  { label: "1 round · 선택하고 전체 power 차감", summary: `3−${TOTAL}=−1 · 1`, values: [-1, 1], prev: [3, 1], chosen: 0, note: `priority가 가장 높은 power 3 쪽이 proposer가 되고, 전체 power ${TOTAL}만큼 빼서 −1로 내려갑니다. 선택되지 않은 쪽은 1을 그대로 유지해 이제 순서가 뒤집힙니다.` },
-  { label: "2 round · 다시 적립", summary: "−1+3=2 · 1+1=2 · 동률", values: [2, 2], prev: [-1, 1], chosen: -1, note: "다시 power만큼 더하면 2와 2로 같아집니다. 누가 제안할지는 고정한 implementation의 deterministic tie-break가 정하며, 이 그림은 그 결과를 정하지 않습니다." },
+  { label: "시작", summary: "priority 0 · 0", values: [0, 0], prev: [0, 0], chosen: -1, note: "두 validator의 power는 3과 1이고 priority는 둘 다 0에서 시작한다. 막대가 0에서 오른쪽이면 양수, 왼쪽이면 음수다." },
+  { label: "1 round · power만큼 적립", summary: "0+3=3 · 0+1=1", values: [3, 1], prev: [0, 0], chosen: -1, note: "모든 validator가 자기 power만큼 priority를 쌓는다. power 3인 쪽이 더 많이 쌓여 3과 1이 된다." },
+  { label: "1 round · 선택하고 전체 power 차감", summary: `3−${TOTAL}=−1 · 1`, values: [-1, 1], prev: [3, 1], chosen: 0, note: `priority가 가장 높은 power 3 쪽이 proposer가 되고, 전체 power ${TOTAL}만큼 빠져 −1로 내려간다. 뽑히지 않은 쪽은 1을 그대로 지녀 이제 순서가 뒤집힌다.` },
+  { label: "2 round · 다시 적립", summary: "−1+3=2 · 1+1=2 · 동률", values: [2, 2], prev: [-1, 1], chosen: -1, note: "다시 power만큼 더하면 2와 2로 같아진다. 누가 제안할지는 고정한 implementation의 deterministic tie-break가 정하며, 이 그림은 그 결과를 정하지 않는다." },
 ] as const;
 const ARIA: readonly string[] = SCENES.map((scene) => `${scene.label}: ${scene.summary}`);
 
@@ -36,8 +36,8 @@ export default function ProposerPriorityLineViz() {
   return (
     <SceneShell
       eyebrow="Proposer priority 갱신"
-      title="가장 power가 큰 validator도 선택된 다음에는 뒤로 밀립니다"
-      description="본문의 power 3·1 예시를 priority 수직선 위에 놓았습니다. 점선 막대는 직전 값입니다. 그림은 핵심 step만 보이며, 실제 v0.40.0 구현은 그 전에 priority 범위를 rescale하고 평균을 중심으로 옮깁니다."
+      title="power가 가장 큰 validator도 뽑힌 다음에는 뒤로 밀린다"
+      description="본문의 power 3·1 예시를 priority 수직선 위에 놓았고, 점선 막대는 직전 값이다. 그림은 핵심 step만 보이며 실제 v0.40.0 구현은 그 전에 priority 범위를 rescale하고 평균을 중심으로 옮긴다."
       ariaLabel="power 3과 1인 두 validator의 proposer priority가 적립과 차감으로 바뀌는 과정"
       scenes={SCENES}
       render={(active) => {

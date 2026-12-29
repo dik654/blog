@@ -17,35 +17,35 @@ const SCENES = [
 const SHORT = ["시작", "수신", "검사", "제안", "Prevote", "Precommit", "실행", "저장"] as const;
 
 const NOTES = [
-  "높이 40의 block·CometBFT State·application state가 서로 맞습니다. Alice→Bob 10이라는 transaction bytes는 아직 어느 node에도 없습니다.",
-  "한 node의 RPC가 bytes를 받습니다. tx hash는 추적 ID가 되지만, 수신 성공만으로 다른 validator가 받았거나 block에 포함됐다는 뜻은 아닙니다.",
-  "Mempool이 크기·중복을 검사하고 application에 CheckTx를 보냅니다. OK이면 이 node의 후보 목록에 들어가지만 committed state는 그대로입니다.",
-  "Round 0 proposer가 후보들을 모아 application의 PrepareProposal을 거친 block B41을 제안합니다. Proposal은 초안이며 아직 결정 증거가 없습니다.",
-  "Validator들이 B41을 검사하고 같은 round에 prevote합니다. 3분의 2를 넘는 voting power의 prevote는 lock 근거가 되지만 commit 영수증은 아닙니다.",
-  "같은 B41에 3분의 2를 넘는 precommit이 모이면 block order가 결정됩니다. 이 node에 block bytes가 없다면 먼저 받아야 하며, application 실행은 아직 남았습니다.",
-  "BlockExecutor가 결정된 B41을 검증하고 application에 FinalizeBlock을 보냅니다. Application이 transaction 결과와 다음 AppHash A41을 계산합니다.",
-  "Application Commit이 높이 41을 durable하게 저장하고 CometBFT가 State를 A41로 갱신합니다. 이제 committed query가 tx result를 답할 수 있습니다.",
+  "높이 40의 블록·CometBFT State·앱 상태가 서로 맞는다. Alice→Bob 10이라는 거래 바이트는 아직 어느 노드에도 없다.",
+  "한 노드의 RPC가 바이트를 받는다. 거래 해시(tx hash)는 추적 번호가 되지만, 받았다고 해서 다른 검증자도 받았거나 블록에 들어갔다는 뜻은 아니다.",
+  "Mempool이 크기와 중복을 검사하고 앱에 CheckTx를 보낸다. OK면 이 노드의 후보 목록에 들어가지만 커밋된 상태는 그대로다.",
+  "0번 라운드의 제안자가 후보를 모으고, 앱의 PrepareProposal을 거친 블록 B41을 제안한다. 제안은 초안일 뿐이고 결정됐다는 증거는 아직 없다.",
+  "검증자들이 B41을 검사하고 같은 라운드에 prevote한다. 투표력의 3분의 2를 넘는 prevote는 잠금(lock, 이 블록을 붙드는 상태)의 근거가 되지만 커밋 확인 기록은 아니다.",
+  "같은 B41에 3분의 2를 넘는 precommit이 모이면 블록 순서가 결정된다. 이 노드에 블록 바이트가 없으면 먼저 받아야 하며, 앱 실행은 아직 남았다.",
+  "BlockExecutor가 결정된 B41을 검증하고 앱에 FinalizeBlock을 보낸다. 앱이 거래 결과와 다음 AppHash A41을 계산한다.",
+  "앱의 Commit이 높이 41을 디스크에 남기고 CometBFT가 State를 A41로 고친다. 이제 커밋된 상태를 읽는 조회(query)가 거래 결과를 답할 수 있다.",
 ] as const;
 
 const STATES = [
-  { tx: "없음", consensus: "h40 · commit C40", app: "AppHash A40", durable: "block·state·app h40" },
-  { tx: "bytes 수신 · hash T", consensus: "변화 없음", app: "호출 없음", durable: "h40 그대로" },
-  { tx: "local mempool 후보", consensus: "포함 미정", app: "CheckTx OK", durable: "h40 그대로" },
-  { tx: "B41에 포함된 초안", consensus: "h41 / r0 proposal", app: "PrepareProposal", durable: "h40 그대로" },
-  { tx: "B41 후보", consensus: "+2/3 prevote · lock 근거", app: "ProcessProposal 통과", durable: "h40 그대로" },
-  { tx: "B41 order 결정", consensus: "+2/3 precommit · C41", app: "실행 대기", durable: "block bytes 저장 가능" },
-  { tx: "ExecTxResult 계산", consensus: "C41 유지", app: "FinalizeBlock · A41", durable: "app Commit 전" },
-  { tx: "committed h41", consensus: "block B41 · commit C41", app: "AppHash A41", durable: "block·state·app h41" },
+  { tx: "없음", consensus: "h40 · commit C40", app: "AppHash A40", durable: "블록·State·앱 h40" },
+  { tx: "바이트 수신 · 해시 T", consensus: "변화 없음", app: "호출 없음", durable: "h40 그대로" },
+  { tx: "이 노드의 후보", consensus: "포함 미정", app: "CheckTx OK", durable: "h40 그대로" },
+  { tx: "B41에 담긴 초안", consensus: "h41 / r0 제안", app: "PrepareProposal", durable: "h40 그대로" },
+  { tx: "B41 후보", consensus: "+2/3 prevote · 잠금 근거", app: "ProcessProposal 통과", durable: "h40 그대로" },
+  { tx: "B41 순서 결정", consensus: "+2/3 precommit · C41", app: "실행 대기", durable: "블록 바이트 저장 가능" },
+  { tx: "ExecTxResult 계산", consensus: "C41 유지", app: "FinalizeBlock · A41", durable: "앱 Commit 전" },
+  { tx: "h41에 커밋", consensus: "블록 B41 · commit C41", app: "AppHash A41", durable: "블록·State·앱 h41" },
 ] as const;
 
 const OWNER_INDEX = [0, 0, 1, 2, 2, 2, 3, 4] as const;
 
 const OWNERS = [
-  ["RPC", "bytes 수신"],
-  ["Mempool", "node-local 후보"],
+  ["RPC", "바이트 수신"],
+  ["Mempool", "노드별 후보"],
   ["Consensus", "순서 결정"],
-  ["Application", "상태 전이"],
-  ["Stores", "durable receipt"],
+  ["Application", "상태 바꾸기"],
+  ["Stores", "저장 기록"],
 ] as const;
 
 function activeAt(scene: number, from: number, to = from) {
@@ -69,9 +69,9 @@ export default function CometBFTArchFlowViz() {
   return (
     <VizFrame
       eyebrow="CometBFT v0.40.0 · transaction 한 건"
-      title="수신 영수증이 block·application의 durable receipt로 바뀌는 여덟 장면"
-      description="Alice→Bob 10이라는 같은 bytes를 따라갑니다. 각 장면에서 authoritative owner와 남은 증거가 달라집니다."
-      note="호출 순서는 v0.40.0 commit 0880b4d3에서 확인했습니다. 높이·hash 이름은 설명용입니다."
+      title="받았다는 기록이 저장된 블록과 앱 상태로 바뀌는 여덟 장면"
+      description="Alice→Bob 10이라는 같은 바이트를 따라간다. 장면마다 상태를 맡는 곳과 남는 증거가 달라진다."
+      note="호출 순서는 v0.40.0 commit 0880b4d3에서 확인했다. 높이와 해시 이름은 설명용이다."
       canvasClassName="p-1.5 sm:p-5"
       documentFlow
     >
@@ -81,7 +81,7 @@ export default function CometBFTArchFlowViz() {
         data-cometbft-scene={scenes.active}
         tabIndex={0}
         role="group"
-        aria-label="CometBFT transaction lifecycle을 여덟 장면으로 추적"
+        aria-label="CometBFT에서 거래 한 건을 여덟 장면으로 따라가기"
         onKeyDown={scenes.onKeyDown}
         className="outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
       >
@@ -125,10 +125,10 @@ export default function CometBFTArchFlowViz() {
 
             <div className="mt-4 grid grid-cols-2 gap-px bg-border p-px">
               {[
-                ["TRANSACTION", state.tx, activeAt(scenes.active, 1, 7)],
-                ["CONSENSUS EVIDENCE", state.consensus, activeAt(scenes.active, 3, 7)],
-                ["APPLICATION RECEIPT", state.app, scenes.active === 2 || activeAt(scenes.active, 6, 7)],
-                ["DURABLE STATE", state.durable, scenes.active === 0 || activeAt(scenes.active, 5, 7)],
+                ["거래", state.tx, activeAt(scenes.active, 1, 7)],
+                ["합의 증거", state.consensus, activeAt(scenes.active, 3, 7)],
+                ["앱의 확인 기록", state.app, scenes.active === 2 || activeAt(scenes.active, 6, 7)],
+                ["저장된 상태", state.durable, scenes.active === 0 || activeAt(scenes.active, 5, 7)],
               ].map(([label, value, active]) => (
                 <div key={String(label)} className={`min-w-0 bg-background p-2 sm:p-4 ${active ? "ring-2 ring-inset ring-primary" : ""}`}>
                   <span className="block break-keep text-[8px] font-bold text-muted-foreground sm:text-[9px]">{String(label)}</span>
@@ -143,7 +143,7 @@ export default function CometBFTArchFlowViz() {
           </div>
         </div>
 
-        <AnimatedSceneControls {...scenes} labels={SCENES} controlLabels={SCENES} playLabel="CometBFT transaction 경로 재생" compact />
+        <AnimatedSceneControls {...scenes} labels={SCENES} controlLabels={SCENES} playLabel="CometBFT 거래 경로 재생" compact />
       </div>
       <StaticSceneList labels={SCENES} notes={NOTES} />
     </VizFrame>

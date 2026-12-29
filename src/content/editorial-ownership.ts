@@ -7664,13 +7664,13 @@ export const EDITORIAL_BOUNDARIES = {
     ],
   },
   cometbft: {
-    title: "CometBFT architecture overview가 소유하는 범위",
+    title: "CometBFT 구조 개요 글이 소유하는 범위",
     owns: [
-      "CometBFT consensus engine과 deterministic ABCI++ application의 top-down owner 경계",
-      "Receive·CheckTx·proposal·commit·FinalizeBlock·app hash transaction lifecycle trace",
-      "Admission·proposal hook·authoritative finalization·persistence status의 분리",
-      "CometBFT·ABCI·application·chain·database version snapshot receipt",
-      "External effect reconciliation과 adversarial architecture release gate",
+      "CometBFT 합의 엔진과 결정적으로 동작하는 ABCI++ 앱이 맡는 일의 큰 경계",
+      "Receive·CheckTx·proposal·commit·FinalizeBlock·app hash로 이어지는 거래 한 건의 추적",
+      "후보 등록·제안 단계 훅·기준이 되는 확정·저장 상태의 구분",
+      "CometBFT·ABCI·앱·체인·데이터베이스의 판을 남기는 기록",
+      "바깥 작업 대조와 적대적 조건의 배포 전 관문",
     ],
     reuses: [
       {
@@ -7693,19 +7693,19 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "primary-source",
-        rule: "Package·method·field·lifecycle claim은 표시한 CometBFT release 또는 git SHA와 official ABCI/consensus specification에 귀속한다.",
+        rule: "package·method·field·생명 주기에 관한 주장은 표시한 CometBFT 배포판 또는 git SHA와 공식 ABCI·consensus 명세를 근거로 한다.",
       },
       {
         kind: "standard",
-        rule: "Moving main과 latest docs를 production binary의 고정 동작으로 읽지 않고 semver·ABCI version·application version을 함께 기록한다.",
+        rule: "계속 바뀌는 main과 최신 문서를 운영 실행 파일의 고정된 동작으로 읽지 않고 semver·ABCI 판·앱 판을 함께 기록한다.",
       },
       {
         kind: "project-measurement",
-        rule: "Candidate 채택은 같은 genesis·validator set·application·transaction·network schedule의 paired fault matrix로 검증한다.",
+        rule: "후보 채택은 같은 genesis·validator set·application·transaction·network schedule로 짝지어 비교하는 고장 시험표로 검증한다.",
       },
       {
         kind: "project-claim",
-        rule: "CheckTx·P2P receive·consensus commit을 application disk commit이나 external effect exactly-once로 확대하지 않는다.",
+        rule: "CheckTx·P2P 수신·합의 커밋을 앱의 디스크 커밋이나 바깥 작업의 정확히 한 번 실행으로 넓혀 말하지 않는다.",
       },
     ],
   },
@@ -14376,11 +14376,11 @@ export const EDITORIAL_BOUNDARIES = {
       },
       {
         kind: "project-measurement",
-        rule: "Signer·fee·fork·revert·receipt/state·supply·ack/timeout parity를 같은 config에서 재생한다.",
+        rule: "서명자·수수료·fork·revert·영수증과 상태·공급량·ack/timeout의 결과가 일치하는지 같은 설정에서 다시 돌려 확인한다.",
       },
       {
         kind: "project-claim",
-        rule: "Ante/EVM return/send receipt를 call success·commit·remote finality로 확대하지 않는다.",
+        rule: "ante 통과, EVM 반환, send 영수증을 호출 성공, commit, 상대 체인 확정으로 넓혀 말하지 않는다.",
       },
     ],
   },

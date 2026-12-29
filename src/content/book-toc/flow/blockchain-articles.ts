@@ -761,4 +761,30 @@ export const BLOCKCHAIN_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>>
       { target: "comparison" },
     ],
   },
+  "cosmos-sdk": {
+    scenes: [
+      { target: "overview" },
+      { target: "baseapp" },
+      { target: "runtx-pipeline" },
+      { target: "module-architecture" },
+      { target: "state-management" },
+    ],
+  },
+  "cometbft-types": {
+    scenes: [
+      { target: "overview" },
+      { target: "block-header" },
+      { target: "vote-commit" },
+      { target: "validator-set" },
+    ],
+  },
+  "cometbft": {
+    scenes: [
+      { target: "overview" },
+      { target: "owners" },
+      { target: "lifecycle" },
+      { target: "failure" },
+      { target: "source" },
+    ],
+  },
 };

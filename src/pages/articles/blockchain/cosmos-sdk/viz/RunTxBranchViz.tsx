@@ -12,7 +12,7 @@ const SCENES = [
   {
     label: "parent에서 출발",
     summary: "A 100 · B 20 · seq 7",
-    note: "FinalizeBlock의 parent branch가 이 transaction 직전 상태를 들고 있습니다. 아직 어떤 child cache도 만들지 않았습니다.",
+    note: "FinalizeBlock의 parent branch가 이 거래 직전 상태를 들고 있다. child cache는 아직 하나도 만들지 않았다.",
     parent: "Alice 100 · Bob 20 · seq 7",
     ante: { state: "—", tag: "아직 없음", tone: "idle" },
     msg: { state: "—", tag: "아직 없음", tone: "idle" },
@@ -21,7 +21,7 @@ const SCENES = [
   {
     label: "ante child에서 계산",
     summary: "child: A 99 · seq 8",
-    note: "RunTx는 먼저 ante 전용 cache를 만듭니다. fee 1 차감과 sequence 증가는 이 child 안에서만 계산되고 parent는 아직 그대로입니다.",
+    note: "RunTx는 먼저 ante 전용 cache를 만든다. fee 1 차감과 sequence 증가는 이 child 안에서만 계산되며 parent는 아직 그대로다.",
     parent: "Alice 100 · Bob 20 · seq 7",
     ante: { state: "Alice 99 · seq 8", tag: "계산 중", tone: "work" },
     msg: { state: "—", tag: "아직 없음", tone: "idle" },
@@ -30,7 +30,7 @@ const SCENES = [
   {
     label: "ante를 parent에 합침",
     summary: "parent: A 99 · seq 8",
-    note: "Ante가 성공하면 fee 차감과 sequence 증가를 parent에 합칩니다. 이 시점부터 뒤의 message가 실패해도 이 변경은 parent에 남습니다.",
+    note: "ante가 성공하면 fee 차감과 sequence 증가를 parent에 합친다. 이때부터는 뒤의 message가 실패해도 이 변경이 parent에 남는다.",
     parent: "Alice 99 · Bob 20 · seq 8",
     ante: { state: "Alice 99 · seq 8", tag: "parent에 합침", tone: "merged" },
     msg: { state: "—", tag: "아직 없음", tone: "idle" },
@@ -39,7 +39,7 @@ const SCENES = [
   {
     label: "message child에서 송금",
     summary: "child: A 89 · B 30",
-    note: "합친 parent 위에 message 전용 cache를 새로 만들고 MsgSend가 Alice −10, Bob +10을 계산합니다. parent는 아직 A 99 · B 20입니다.",
+    note: "합친 parent 위에 message 전용 cache를 새로 만들고, MsgSend가 Alice −10, Bob +10을 계산한다. parent는 아직 A 99 · B 20이다.",
     parent: "Alice 99 · Bob 20 · seq 8",
     ante: { state: "Alice 99 · seq 8", tag: "parent에 합침", tone: "merged" },
     msg: { state: "Alice 89 · Bob 30", tag: "계산 중", tone: "work" },
@@ -48,7 +48,7 @@ const SCENES = [
   {
     label: "결과 A · 전체 성공",
     summary: "ante + message",
-    note: "MsgSend와 뒤따르는 후처리(post-handler)가 성공하면 message child도 parent에 합칩니다. 두 branch가 순서대로 합쳐져 parent는 A 89 · B 30 · seq 8입니다.",
+    note: "MsgSend와 뒤따르는 후처리(post-handler)가 성공하면 message child도 parent에 합친다. 두 branch가 차례로 합쳐진 parent는 A 89 · B 30 · seq 8이다.",
     parent: "Alice 89 · Bob 30 · seq 8",
     ante: { state: "Alice 99 · seq 8", tag: "parent에 합침", tone: "merged" },
     msg: { state: "Alice 89 · Bob 30", tag: "parent에 합침", tone: "merged" },
@@ -57,7 +57,7 @@ const SCENES = [
   {
     label: "결과 B · post에서 gas 초과",
     summary: "30 + 50 + 5 = 85 > 80",
-    note: "설명용 gas 가정값으로 ante 30 + message 50 = 80까지는 limit 안이고, post-handler 5를 더한 85에서 limit 80을 넘습니다. post-handler도 message child 안에서 돌므로 message child를 버리고, ante 단계에서 이미 parent에 합친 fee 1 · seq 8만 parent에 남습니다.",
+    note: "설명용 gas 가정값으로는 ante 30 + message 50 = 80까지가 limit 안이고, post-handler 5를 더한 85에서 limit 80을 넘는다. post-handler도 message child 안에서 돌기 때문에 message child를 버리며, ante 단계에서 이미 parent에 합친 fee 1 · seq 8만 parent에 남는다.",
     parent: "Alice 99 · Bob 20 · seq 8",
     ante: { state: "Alice 99 · seq 8", tag: "parent에 합침", tone: "merged" },
     msg: { state: "Alice 89 · Bob 30", tag: "버림", tone: "dropped" },
@@ -66,7 +66,7 @@ const SCENES = [
   {
     label: "결과 C · ante 실패",
     summary: "fee · sequence 0",
-    note: "Ante가 실패하면 첫 child를 parent에 합치기 전에 반환합니다. message child는 만들어지지도 않고 parent는 출발점 A 100 · B 20 · seq 7 그대로입니다.",
+    note: "ante가 실패하면 첫 child를 parent에 합치기 전에 반환한다. message child는 만들어지지도 않으며 parent는 출발점인 A 100 · B 20 · seq 7 그대로다.",
     parent: "Alice 100 · Bob 20 · seq 7",
     ante: { state: "ante child의 변경", tag: "버림", tone: "dropped" },
     msg: { state: "—", tag: "만들지 않음", tone: "idle" },
@@ -109,7 +109,7 @@ function GasMeter({ parts }: { parts: readonly number[] | null }) {
   if (!parts) {
     return (
       <p className="flex min-h-[3.75rem] items-center break-keep text-xs leading-5 text-muted-foreground">
-        Gas meter: 이 장면은 limit 안에서 끝난다고 가정합니다.
+        Gas meter: 이 장면은 limit 안에서 끝난다고 가정한다.
       </p>
     );
   }
@@ -147,8 +147,8 @@ export default function RunTxBranchViz() {
   return (
     <BranchSceneShell
       eyebrow="RunTx의 두 child cache"
-      title="Ante를 먼저 parent에 합치기 때문에 message가 실패해도 fee와 sequence는 남습니다"
-      description="바깥 상자는 FinalizeBlock의 parent branch, 안쪽 두 칸은 RunTx가 차례로 만드는 ante child와 message child입니다. 수치는 본문 첫 그림의 고정 예시(Alice 100 · Bob 20 · fee 1 · 송금 10)입니다."
+      title="Ante를 먼저 parent에 합치므로 message가 실패해도 fee와 sequence는 남는다"
+      description="바깥 상자는 FinalizeBlock의 parent branch이고, 안쪽 두 칸은 RunTx가 차례로 만드는 ante child와 message child다. 수치는 본문 첫 그림의 고정 예시(Alice 100 · Bob 20 · fee 1 · 송금 10)다."
       ariaLabel="RunTx가 ante child와 message child를 차례로 만들고 세 결과에서 parent에 남는 상태를 비교하는 일곱 장면"
       scenes={SCENES}
       render={(active) => {

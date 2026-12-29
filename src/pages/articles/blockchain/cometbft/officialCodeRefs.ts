@@ -5,7 +5,7 @@ export const officialCometBFTCodeRefs: Record<string, CodeRef> = {
     path: "cometbft/mempool/clist_mempool.go · CheckTx",
     lang: "go",
     highlight: [1, 31],
-    desc: "CometBFT v0.40.0 commit 0880b4d3 원문에서 핵심 분기만 줄여 옮긴 발췌입니다. Node-local admission이 capacity·size·precheck·duplicate cache를 거친 뒤 application CheckTx를 비동기로 호출합니다.",
+    desc: "CometBFT v0.40.0 commit 0880b4d3 원문에서 핵심 분기만 줄여 옮긴 발췌다. 이 노드의 후보 등록은 저장 여유·크기·사전 검사·중복 캐시를 거친 뒤 앱의 CheckTx를 비동기로 부른다.",
     code: `func (mem *CListMempool) CheckTx(tx types.Tx, cb Callback, info TxInfo) error {
     // Commit·Update와 동시에 후보 목록을 바꾸지 않도록 read lock을 잡습니다.
     mem.updateMtx.RLock()
@@ -40,16 +40,16 @@ export const officialCometBFTCodeRefs: Record<string, CodeRef> = {
     return err
 }`,
     annotations: [
-      { lines: [1, 12], color: "sky", note: "CometBFT의 local capacity gate입니다. 아직 application business rule은 실행하지 않았습니다." },
-      { lines: [14, 23], color: "amber", note: "Precheck와 duplicate cache는 inclusion·commit 보장이 아니라 node-local admission 조건입니다." },
-      { lines: [25, 31], color: "emerald", note: "Application CheckTx 응답이 돌아온 뒤에야 local mempool 후보가 됩니다." },
+      { lines: [1, 12], color: "sky", note: "CometBFT가 이 노드의 저장 여유를 확인하는 곳이다. 앱의 업무 규칙은 아직 실행하지 않았다." },
+      { lines: [14, 23], color: "amber", note: "사전 검사와 중복 캐시는 블록 포함이나 커밋을 보장하지 않는다. 이 노드의 후보 등록 조건일 뿐이다." },
+      { lines: [25, 31], color: "emerald", note: "앱의 CheckTx 응답이 돌아와야 이 노드의 mempool 후보가 된다." },
     ],
   },
   "cometbft-entercommit-v040": {
     path: "cometbft/consensus/state.go · enterCommit / tryFinalizeCommit",
     lang: "go",
     highlight: [1, 31],
-    desc: "같은 commit의 원문에서 핵심 분기만 줄여 옮긴 발췌입니다. +2/3 precommit evidence와 실제 block bytes를 모두 가진 뒤에만 finalizeCommit으로 넘어갑니다.",
+    desc: "같은 commit의 원문에서 핵심 분기만 줄여 옮긴 발췌다. +2/3 precommit 증거와 실제 블록 바이트를 모두 가져야 finalizeCommit으로 넘어간다.",
     code: `func (cs *State) enterCommit(height int64, commitRound int32) {
     // 같은 round의 precommit에서 voting power +2/3 block ID를 찾습니다.
     blockID, ok := cs.Votes.Precommits(commitRound).TwoThirdsMajority()
@@ -85,16 +85,16 @@ func (cs *State) tryFinalizeCommit(height int64) {
     cs.finalizeCommit(height)
 }`,
     annotations: [
-      { lines: [1, 6], color: "sky", note: "Commit 판정은 validator 수가 아니라 같은 round의 voting power +2/3입니다." },
-      { lines: [8, 19], color: "amber", note: "Decision evidence가 있어도 block bytes가 없으면 application을 실행할 수 없습니다." },
-      { lines: [21, 31], color: "emerald", note: "Certificate와 block hash가 맞을 때만 BlockExecutor 경로로 이동합니다." },
+      { lines: [1, 6], color: "sky", note: "커밋 판정은 검증자 수가 아니라 같은 라운드의 투표력 +2/3으로 한다." },
+      { lines: [8, 19], color: "amber", note: "결정 증거가 있어도 블록 바이트가 없으면 앱을 실행할 수 없다." },
+      { lines: [21, 31], color: "emerald", note: "투표 증거와 블록 해시가 맞을 때만 BlockExecutor 경로로 간다." },
     ],
   },
   "cometbft-applycommit-v040": {
     path: "cometbft/state/execution.go · applyBlock / Commit",
     lang: "go",
     highlight: [1, 37],
-    desc: "같은 commit의 원문에서 핵심 분기만 줄여 옮긴 발췌입니다. 결정된 block을 FinalizeBlock에 전달하고 response를 저장한 뒤 application Commit과 CometBFT State 저장을 나눕니다.",
+    desc: "같은 commit의 원문에서 핵심 분기만 줄여 옮긴 발췌다. 결정된 블록을 FinalizeBlock에 넘기고 응답을 저장한 다음, 앱 Commit과 CometBFT State 저장을 나눈다.",
     code: `func (blockExec *BlockExecutor) applyBlock(state State, id BlockID, block *Block) (State, error) {
     // 합의된 block의 모든 transaction을 application에 한 번에 넘깁니다.
     response, err := blockExec.proxyApp.FinalizeBlock(context.TODO(), &abci.RequestFinalizeBlock{
@@ -136,9 +136,9 @@ func (blockExec *BlockExecutor) Commit(state State, block *Block, response *Resp
     return err
 }`,
     annotations: [
-      { lines: [1, 12], color: "sky", note: "FinalizeBlock 결과와 그 결과를 다시 찾을 receipt를 application Commit 전에 만듭니다." },
-      { lines: [14, 28], color: "emerald", note: "Application durable commit과 CometBFT State 저장은 서로 다른 경계입니다." },
-      { lines: [31, 37], color: "amber", note: "Mempool 세대 전환은 application Commit과 맞물리므로 CheckTx와 분리해 추적해야 합니다." },
+      { lines: [1, 12], color: "sky", note: "FinalizeBlock 결과와 그 결과를 다시 찾을 기록을 앱 Commit 전에 만든다." },
+      { lines: [14, 28], color: "emerald", note: "앱이 디스크에 커밋하는 지점과 CometBFT State를 저장하는 지점은 서로 다르다." },
+      { lines: [31, 37], color: "amber", note: "mempool의 상태 세대 바꾸기는 앱 Commit과 맞물리므로 CheckTx와 따로 따라가야 한다." },
     ],
   },
 };
