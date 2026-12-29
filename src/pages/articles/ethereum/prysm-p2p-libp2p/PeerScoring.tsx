@@ -136,7 +136,7 @@ export default function PeerScoring({
           <li>
             Discv5에서 보인 노드 수와 실제 Connected peer 수는 왜 다를까?
           </li>
-          <li>Noise에 성공했는데도 Status에서 연결이 끊길 수 있는 까닭은?</li>
+          <li>보안 handshake에 성공했는데도 Status에서 연결이 끊길 수 있는 까닭은?</li>
           <li>
             aggregate score가 괜찮아도 곧바로 bad peer가 되는 사건에는 무엇이
             있을까?

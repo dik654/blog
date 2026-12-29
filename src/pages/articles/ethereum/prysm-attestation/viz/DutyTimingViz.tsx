@@ -53,7 +53,7 @@ const SCENES: readonly {
       { x: X_DUE, text: "현재 view로 서명 1회", color: "#16a34a" },
       { x: 280, text: "늦은 block", color: "#64748b", up: true },
     ],
-    note: "Due time까지 block이 오지 않으면 기다리지 않고 due time의 현재 view로 slashing check와 signing intent 저장을 거쳐 한 번 서명한다.",
+    note: "Due time까지 block이 오지 않으면 기다리지 않고 due time의 현재 view로 한 번 서명하고, slashing check를 통과하면 이력을 저장한 뒤 제출한다.",
   },
   {
     label: "더 좋은 head가 뒤늦게",

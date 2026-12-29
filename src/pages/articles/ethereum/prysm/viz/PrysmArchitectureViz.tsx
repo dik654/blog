@@ -73,7 +73,7 @@ const SCENES = [
   {
     question: "선택된 head를 알면 validator는 바로 서명해도 될까?",
     answer:
-      "Duty·domain·signing root와 slashing history를 확인한 뒤, 허용된 key만 서명한다.",
+      "Duty·domain·signing root를 정해 허용된 key로 서명하고, slashing history 검사를 통과한 것만 제출한다.",
     owner: "validator client · signer",
     input: "validator 17 · slot 352 duty",
     output: "서명 receipt 또는 거절",

@@ -110,7 +110,7 @@ export default function Overview({
           왜 서명·전파·집계·포함을 나눌까?
         </h3>
         <p>
-          서명 단계에서는 validator 17이 충돌하는 표를 만들지 않도록 지키고,
+          서명 단계에서는 validator 17이 충돌하는 표를 내보내지 않도록 지키고,
           subnet 전파로는 모든 노드가 모든 단일 표를 받는 비용을 줄인다. 집계를
           거치면 같은 내용을 지지한 서명들이 고정 크기 signature 하나와
           participation bits(누가 참여했는지 적은 bit)로 묶이며, block에
@@ -130,7 +130,7 @@ export default function Overview({
             }
           />
           <span className="text-xs text-muted-foreground">
-            Prysm v7.3.1의 실제 duty→signing root→slashing check→제출 경로
+            Prysm v7.3.1의 실제 duty→signing root→서명→slashing check→제출 경로
           </span>
         </div>
       </section>

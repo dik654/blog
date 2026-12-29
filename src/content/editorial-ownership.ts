@@ -9756,7 +9756,7 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "standard",
-        rule: "Handler order·operation limit·state transition은 consensus-spec v1.6.1의 활성 stable fork와 reference vector에 귀속한다.",
+        rule: "Handler order·operation limit·state transition은 consensus-spec v1.7.0-beta.4 commit aa16bb4c의 활성 fork(Fulu)와 reference vector에 귀속한다.",
       },
       {
         kind: "primary-source",
@@ -9848,7 +9848,7 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "standard",
-        rule: "Proposer selection·block schema·domain은 consensus-spec v1.6.1의 활성 fork와 preset에 귀속한다.",
+        rule: "Proposer selection·block schema·domain은 consensus-spec v1.7.0-beta.4 commit aa16bb4c의 활성 fork와 preset에 귀속한다.",
       },
       {
         kind: "primary-source",
@@ -9868,7 +9868,7 @@ export const EDITORIAL_BOUNDARIES = {
     title: "Prysm attestation lifecycle 글에서 다루는 범위",
     owns: [
       "Attestation head·source·target triple과 dependent-root duty",
-      "Block observation·slashing check·sign/publish deadline",
+      "Block observation·sign·slashing check·publish deadline",
       "Fork-specific committee-to-subnet routing과 aggregator selection",
       "같은-data bitlist/BLS aggregation과 pool subsumption",
       "Reorg·conflict·restart를 포함한 attestation release gate",
@@ -9891,7 +9891,7 @@ export const EDITORIAL_BOUNDARIES = {
     evidence: [
       {
         kind: "standard",
-        rule: "Attestation의 schema·timing·subnet·selection proof 규칙은 consensus-spec v1.6.1의 활성 fork/preset의 것이다.",
+        rule: "Attestation의 schema·timing·subnet·selection proof 규칙은 consensus-spec v1.7.0-beta.4 commit aa16bb4c의 활성 fork/preset의 것이다.",
       },
       {
         kind: "primary-source",

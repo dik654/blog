@@ -109,7 +109,7 @@ export default function ModernArticle() {
           <div className="min-w-0 bg-background p-4 ring-2 ring-inset ring-primary"><span className="text-[9px] font-bold text-primary">RESPONSE</span><strong className="mt-2 block text-sm">VALID + P₁</strong><p className="mt-2 text-xs leading-5 text-muted-foreground">E₀를 받아들이고 build 시작</p></div>
         </div>
         <p>
-          Execution APIs v1.0.0-beta.7에 따르면 fork-choice state를 먼저 적용하고, head가 VALID일 때에만 attributes를 처리한다. Attributes가 잘못되어 build가 시작되지 않더라도, 앞에서 성공한 pointer update를 없던 일로 되돌린다고 규정하지는 않는다.
+          Execution APIs v1.0.0-beta.7에 따르면 fork-choice state를 먼저 적용하고, head가 VALID일 때에만 attributes를 처리한다. Attributes가 잘못되어 build가 시작되지 않더라도, 앞에서 성공한 pointer update는 되돌려서는 안 된다(MUST NOT).
         </p>
         <div className="not-prose flex flex-wrap items-center gap-2">
           <CodeViewButton label="Proposal build 경로" onClick={() => sidebar.open("proposal-build", codeRefs["proposal-build"])} />

@@ -85700,7 +85700,7 @@ export const ARTICLE_LEARNING: Readonly<
         intuition:
           "명함을 받았다고 회의 권한까지 주지 않고 주소·신분·대화 규칙을 차례로 확인한다.",
         workedExample:
-          "N42의 ENR 후보는 TCP/QUIC dial, Noise PeerId 확인, Status의 fork·finalized checkpoint 검사를 통과한 뒤에 Connected 상태가 된다.",
+          "N42의 ENR 후보는 TCP/QUIC dial, 보안 handshake의 PeerId 확인, Status의 fork·finalized checkpoint 검사를 통과한 뒤에 Connected 상태가 된다.",
         boundary:
           "Discovery 성공, socket 연결, encrypted channel 가운데 어느 것도 consensus protocol readiness를 보장하지 않는다.",
       },
@@ -85792,7 +85792,7 @@ export const ARTICLE_LEARNING: Readonly<
           "candidate",
           "filterPeer",
           "host.Connect",
-          "Noise PeerId",
+          "Noise/TLS PeerId",
           "Status fork/finalized checkpoint",
           "Connected",
           "per-message validation remains",
@@ -96584,7 +96584,7 @@ export const ARTICLE_LEARNING: Readonly<
         workedExample:
           "A-B-D-E에서 head=E, safe=D, finalized=B는 일관되지만, safe=C가 다른 A-B-C branch라면 거절한다.",
         boundary:
-          "PayloadAttributes가 실패했다고 이미 성공한 pointer update를 되돌린다는 뜻은 아니다.",
+          "PayloadAttributes 검증이 실패해도 이미 성공한 pointer update는 되돌리지 않아야 한다.",
       },
       {
         id: "engine-payload-build-id-lifecycle",
@@ -98710,7 +98710,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         id: "attestation-signing-deadline",
-        role: "Block 관찰·slashing check·서명·publish의 시간 경계를 잇는다.",
+        role: "Block 관찰·서명·slashing check·publish의 시간 경계를 잇는다.",
       },
       {
         id: "attestation-subnet-routing",
@@ -98830,7 +98830,7 @@ export const ARTICLE_LEARNING: Readonly<
       },
       {
         label: "02 sign",
-        relation: "Deadline 안에 slashing에 걸리지 않는 서명을 만든다.",
+        relation: "Deadline 안에 서명을 만들고 slashing 검사를 통과시킨다.",
         concepts: [
           "attestation-signing-deadline",
           "validator-slashing-protection-predicates",

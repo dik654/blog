@@ -34,7 +34,7 @@ const SCENES = [
   {
     question: "같은 key가 충돌하는 두 표에 서명하려 하면 어떻게 할까?",
     answer:
-      "Signing root를 만들고 slashing DB가 double·surround vote를 거절한 뒤 한 번만 서명한다.",
+      "Signing root를 만들어 서명하고, slashing DB가 double·surround vote로 판정한 표는 제출하지 않는다.",
     object: "domain · signing root · history",
     receipt: "96-byte BLS signature",
     next: "모든 노드에 직접 보내야 할까?",

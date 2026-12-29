@@ -65,13 +65,13 @@ export const syncCodeRefs: Record<string, CodeRef> = {
     path: "beacon-chain/sync/initial-sync/round_robin.go · processFetchedData() · processBlock() · v7.3.1 excerpts",
     lang: "go",
     code: receiverOwnerRaw,
-    highlight: [1, 27],
+    highlight: [1, 32],
     desc: "Queue consumer가 blockchain receiver를 호출하며 parent 부재면 chain processing 전에 멈춘다.",
     annotations: [
-      { lines: [1, 10], color: "sky", note: "Finalized phase batch는 Chain.ReceiveBlockBatch를 실제 receiver로 넘긴다." },
-      { lines: [13, 22], color: "violet", note: "개별 block 경로는 block root와 진행 상태를 준비한다." },
-      { lines: [23, 24], color: "rose", note: "Parent가 local chain에 없으면 receiver를 호출하지 않는다." },
-      { lines: [26, 26], color: "emerald", note: "검증·transition·저장은 전달받은 blockchain receiver의 책임이다." },
+      { lines: [1, 11], color: "sky", note: "Finalized phase batch는 Chain.ReceiveBlockBatch를 실제 receiver로 넘긴다." },
+      { lines: [14, 27], color: "violet", note: "개별 block 경로는 이미 처리한 block을 걸러 내고 진행 상태를 기록한다." },
+      { lines: [28, 30], color: "rose", note: "Parent가 local chain에 없으면 receiver를 호출하지 않는다." },
+      { lines: [31, 31], color: "emerald", note: "검증·transition·저장은 전달받은 blockchain receiver의 책임이다." },
     ],
   },
   "initial-sync-handoff": {
@@ -83,7 +83,7 @@ export const syncCodeRefs: Record<string, CodeRef> = {
     annotations: [
       { lines: [3, 8], color: "sky", note: "이미 current slot에 도달했으면 바로 완료 상태로 전환한다." },
       { lines: [10, 19], color: "amber", note: "최소 peer와 checkpoint-origin sidecar가 준비돼야 range sync를 시작한다." },
-      { lines: [20, 27], color: "violet", note: "두 단계 roundRobinSync가 끝난 뒤에만 markSynced를 호출한다." },
+      { lines: [20, 27], color: "violet", note: "range sync 경로에서는 두 단계 roundRobinSync가 끝난 뒤 markSynced를 호출한다. 최소 peer 수가 0이거나 genesis 전이거나 epoch 0이면 발췌 앞에서 바로 호출한다." },
       { lines: [30, 32], color: "emerald", note: "Atomic bool을 true로 만들고 InitialSyncComplete channel을 닫는다." },
     ],
   },

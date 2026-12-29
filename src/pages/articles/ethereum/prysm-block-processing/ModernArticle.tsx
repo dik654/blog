@@ -149,7 +149,7 @@ return postState, isValidPayload`}</code></pre>
           </table>
         </div>
         <p>
-          가령 같은 블록에 validator 7의 slashing과 voluntary exit가 함께 있으면, slashing handler가 먼저 validator 상태와 exit 정보를 바꾸고 뒤의 exit handler는 그렇게 바뀐 state를 읽는다.
+          가령 같은 블록에 validator 7의 slashing과 voluntary exit가 함께 있으면, slashing handler가 먼저 validator 상태와 exit 정보를 바꾸고 뒤의 exit handler는 그렇게 바뀐 state를 읽는다. Slashing이 이미 <code>exit_epoch</code>를 정해 두었으므로 exit 검사는 실패하고, 이 블록은 거절된다.
         </p>
         <p>
           서명 계산은 묶어서 빠르게 할 수 있어도 state에 변경을 반영하는 순서는 바꿀 수 없다. Execution requests 안에서도 deposit, withdrawal, consolidation 순서가 유지된다.

@@ -3,7 +3,7 @@ import SceneShell from "./SceneShell";
 /**
  * 본문 대응: #forkchoice-updated — forkchoiceUpdated 한 호출 안의 처리 순서.
  * ① fork-choice state(세 pointer)를 먼저 적용 → ② head가 VALID일 때만 attributes 처리.
- * Attributes가 잘못돼 build가 없어도 ①의 pointer update를 되돌린다고 명세가 규정하지 않음.
+ * Attributes가 잘못돼 build가 없어도 ①의 pointer update는 되돌리면 안 된다(명세 MUST NOT).
  */
 type Tone = "idle" | "on" | "off" | "warn";
 
@@ -50,11 +50,11 @@ const SCENES = [
     pointer: "on",
     gate: "on",
     build: "warn",
-    pointerText: "되돌린다는 규정 없음",
+    pointerText: "되돌리면 안 됨",
     gateText: "VALID",
     buildText: "build 시작 안 됨",
     reply: "P₁ 없음",
-    note: "Attributes가 잘못돼 build가 시작되지 않아도, 명세는 ①에서 성공한 pointer update를 없던 일로 되돌린다고 규정하지 않는다. P₁이 없다는 것과 pointer가 어떻게 됐는지는 따로 봐야 한다.",
+    note: "Attributes가 잘못돼 build가 시작되지 않아도, 명세는 ①에서 성공한 pointer update를 되돌려서는 안 된다고 정한다. P₁이 없다는 것과 pointer가 어떻게 됐는지는 따로 봐야 한다.",
   },
   {
     label: "head가 VALID가 아니면",

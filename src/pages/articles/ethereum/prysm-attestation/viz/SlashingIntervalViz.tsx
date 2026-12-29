@@ -37,7 +37,7 @@ const SCENES: readonly {
     pastLabel: "기록 J10→T11",
     nextLabel: "",
     focus: [],
-    note: "Validator 17이 J10→T11 표에 서명하면 slashing protection DB에 그 source·target이 남는다. 다음 서명 요청은 이 기록과 먼저 비교된다.",
+    note: "Validator 17이 J10→T11 표에 서명하면 slashing protection DB에 그 source·target이 남는다. 다음 표는 제출 전에 이 기록과 비교된다.",
   },
   {
     label: "Double vote",
@@ -74,14 +74,14 @@ const SCENES: readonly {
   },
   {
     label: "통과",
-    summary: "11 → 12 · 겹침 조건 없음 → 서명",
+    summary: "11 → 12 · 겹침 조건 없음 → 제출",
     past: { source: 10, target: 11 },
     next: { source: 11, target: 12 },
     verdict: "pass",
     pastLabel: "기록 10→11",
     nextLabel: "새 요청 11→12 (가정)",
     focus: [],
-    note: "Target 12는 기록의 target 11과 다르고, 어느 구간도 다른 구간을 바깥에서 감싸지 않는다. 모든 검사를 통과하면 안전하다고 보고 서명하며, 이 표도 기록에 저장되어 다음 요청의 비교 대상이 된다.",
+    note: "Target 12는 기록의 target 11과 다르고, 어느 구간도 다른 구간을 바깥에서 감싸지 않는다. 모든 검사를 통과하면 안전하다고 보고 제출하며, 이 표도 기록에 저장되어 다음 요청의 비교 대상이 된다.",
   },
 ];
 
@@ -105,7 +105,7 @@ export default function SlashingIntervalViz() {
     <SceneShell
       eyebrow="Slashing protection · validator 17"
       title="한 표는 source에서 target까지의 구간이고, DB는 새 구간을 과거 구간과 겹쳐 본다"
-      description="가로축은 epoch이며 빈 원이 source, 찬 원이 target이다. 위 줄은 DB에 남은 과거 표, 아래 줄은 지금 서명하려는 표다."
+      description="가로축은 epoch이며 빈 원이 source, 찬 원이 target이다. 위 줄은 DB에 남은 과거 표, 아래 줄은 지금 내보내려는 표다."
       note="기록 10→11은 이 글의 J10→T11 fixture다. 9→12, 8→13, 11→12는 판정 경계를 보이려는 가정이다."
       ariaLabel="Epoch 축 위의 source-target 구간으로 double vote와 surround vote 판정 비교"
       scenes={SCENES}
@@ -135,7 +135,7 @@ export default function SlashingIntervalViz() {
               </g>
             ))}
             <text x={W - 12} y={H - 6} textAnchor="end" fontSize={10.5} fontWeight={700} fill={scene.verdict === "none" ? "#64748b" : nextColor}>
-              {scene.verdict === "none" ? "epoch" : scene.verdict === "reject" ? "서명 전에 거절" : "서명 후 기록에 저장"}
+              {scene.verdict === "none" ? "epoch" : scene.verdict === "reject" ? "제출 전에 거절" : "서명 후 기록에 저장"}
             </text>
           </svg>
         );

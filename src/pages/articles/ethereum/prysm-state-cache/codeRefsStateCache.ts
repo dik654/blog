@@ -36,12 +36,12 @@ export const stateCacheCodeRefs: Record<string, CodeRef> = {
     path: "beacon-chain/state/stategen/getter.go — recoverStateSummary() · latestAncestor()",
     lang: "go",
     code: getterRaw,
-    highlight: [48, 92],
+    highlight: [48, 95],
     desc: "Summary에 실제로 있는 field 두 개와 parent root를 따르는 ancestor 탐색을 나눠 보여 준다.",
     annotations: [
       { lines: [57, 61], color: "sky", note: "Summary는 target block의 Slot·Root만 저장한다." },
-      { lines: [74, 86], color: "emerald", note: "Anchor는 parent root를 따라가며 cache와 DB에서 따로 찾는다." },
-      { lines: [87, 90], color: "amber", note: "State가 없으면 parent block을 읽고 계속 거슬러 간다." },
+      { lines: [74, 89], color: "emerald", note: "Anchor는 parent root를 따라가며 cache와 DB에서 따로 찾는다." },
+      { lines: [90, 93], color: "amber", note: "State가 없으면 parent block을 읽고 계속 거슬러 간다." },
     ],
   },
   "hot-copy-boundary": {

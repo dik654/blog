@@ -148,7 +148,7 @@ export const ARTICLE_FLOW_SPEC: ShortExplainerSpec = {
         ],
         [["blk", "prog"], ["blk", "exec"], ["prog", "sign"], ["sign", "log"]],
       ),
-      takeaway: "**서명 기록**이 충돌하는 서명을 막는다",
+      takeaway: "**서명 기록**이 충돌하는 제출을 막는다",
       narration: "서명 담당 validator 17은 배정된 임무를 찾는다. 서명 기록과 충돌하는 attestation은 거절한다.",
       mentions: ["서명 담당", "validator 17", "서명 기록"],
     },

@@ -29,7 +29,7 @@ const OWNERS = [
   },
   {
     name: "Validator client",
-    owns: "배정된 duty(임무)를 확인하고 slashing protection(충돌 서명 방지)을 거쳐 proposal·attestation에 서명한다.",
+    owns: "배정된 duty(임무)를 확인해 proposal·attestation에 서명하고, slashing protection(충돌 서명 방지)을 통과한 것만 제출한다.",
     doesNotOwn: "어느 branch를 head로 고를지 결정하는 일",
   },
   {
@@ -236,8 +236,7 @@ export default function Overview() {
           보내면 비밀키는 둘 다 정상으로 서명할 수 있다. 암호가 아니라
           duty(임무)와 과거 서명 기록이 문제인 것이다. 그래서 validator client는
           committee duty를 찾고 domain(서명의 용도 구분값)·signing root(서명할
-          해시값)를 계산한 뒤, local slashing-protection DB가 충돌을 거절하게
-          한다.
+          해시값)를 계산해 서명한 뒤, local slashing-protection DB가 충돌하는 것의 제출을 거절하게 한다.
         </p>
         <p>
           Remote signer(따로 둔 서명기)를 써도 이 경계는 사라지지 않는다.
@@ -255,7 +254,7 @@ export default function Overview() {
             }
           />
           <span className="text-xs text-muted-foreground">
-            v7.3.1의 실제 duty→signing root→slashing check→제출 경로
+            v7.3.1의 실제 duty→signing root→서명→slashing check→제출 경로
           </span>
         </div>
       </section>

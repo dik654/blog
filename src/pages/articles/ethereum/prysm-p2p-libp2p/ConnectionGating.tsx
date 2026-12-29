@@ -34,8 +34,9 @@ export default function ConnectionGating({
           후보 N42에 dial할 때 Prysm은 먼저 자기 자신이거나 이미 bad인 PeerId가
           아닌지 확인하고, <code>maxDialTimeout</code> 안에서{" "}
           <code>host.Connect</code>를 부른다. libp2p host는 설정에 따라 TCP나 QUIC
-          transport를 쓰고, Noise로 상대 PeerId를 인증한 뒤 stream multiplexer를
-          준비한다. 여기까지 성공해도 합의 protocol 쪽에서 보는 Prysm의 상태는
+          transport를 쓰는데, TCP에서는 Noise로 상대 PeerId를 인증한 뒤 stream
+          multiplexer를 준비하고 QUIC에서는 TLS 1.3으로 인증하며 stream 다중화는
+          QUIC 자체가 맡는다. 여기까지 성공해도 합의 protocol 쪽에서 보는 Prysm의 상태는
           아직<strong> Connecting</strong>이다. libp2p 연결만으로는 Connected 피어가
           되지 못하고 Status까지 통과해야 한다.
         </p>
@@ -61,7 +62,7 @@ export default function ConnectionGating({
 
         <h3>암호화까지 했는데 Status가 왜 필요할까</h3>
         <p>
-          Noise가 확인해 주는 것은 PeerId의 주인과 암호화 통로까지라서, 그 PeerId가
+          보안 handshake(TCP는 Noise, QUIC은 TLS 1.3)가 확인해 주는 것은 PeerId의 주인과 암호화 통로까지라서, 그 PeerId가
           어느 Ethereum network와 fork를 따르는지는 알 수 없다. Status에 wrong
           fork나 local finalized chain과 모순되는 root가 담겨 오면 protocol상 대화할
           수 없는 상대이므로, 피어 점수 평균이 좋아지기를 기다리지 않고 terminal

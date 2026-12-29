@@ -227,7 +227,7 @@ return candidate`}</code></pre>
             ["Sign", "block root + proposer domain", "validator 17 signature"],
             ["Protect", "key · slot · signing root", "slashable이면 제출 중단"],
             ["Submit", "signed block · sidecars", "beacon node API"],
-            ["Broadcast", "local receive ∥ gossip", "제출한 block root"],
+            ["Broadcast", "gossip → local receive", "제출한 block root"],
           ].map(([stage, input, output]) => (
             <div key={stage} className="min-w-0 bg-background p-4">
               <span className="font-mono text-[9px] font-black text-primary">{stage}</span>

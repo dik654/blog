@@ -100,13 +100,13 @@ export const codeRefs: Record<string, CodeRef> = {
     path: "beacon-chain/rpc/prysm/v1alpha1/validator/proposer.go — ProposeBeaconBlock()",
     lang: "go",
     code: publishRaw,
-    highlight: [4, 39],
+    highlight: [4, 51],
     desc: "Prysm v7.3.1 · signed block identity 계산, local receive·gossip과 Fulu sidecar 전파",
     annotations: [
       { lines: [4, 15], color: "sky", note: "Signed block을 해석하고 제출 응답에 쓸 block root를 계산한다." },
       { lines: [17, 25], color: "emerald", note: "Fulu full block의 blob·data-column sidecar를 제출 request에서 복원한다." },
-      { lines: [27, 35], color: "violet", note: "Block은 local receive와 gossip 경로로, sidecar는 별도 broadcast/receive 경로로 보낸다." },
-      { lines: [37, 39], color: "amber", note: "반환하는 root는 제출했다는 식별값이며 head나 finality 결과가 아니다." },
+      { lines: [28, 44], color: "violet", note: "Block은 local receive와 gossip 경로로, sidecar는 별도 broadcast/receive 경로로 보낸다." },
+      { lines: [46, 51], color: "amber", note: "반환하는 root는 제출했다는 식별값이며 head나 finality 결과가 아니다." },
     ],
   },
 };

@@ -76,6 +76,9 @@ func (s *State) latestAncestor(
 		if s.hotStateCache.has(parentRoot) {
 			return s.hotStateCache.get(parentRoot), nil
 		}
+		if finalizedState := s.finalizedStateIfRoot(parentRoot); finalizedState != nil {
+			return finalizedState, nil
+		}
 		if info, ok, err := s.epochBoundaryStateCache.getByBlockRoot(parentRoot); err != nil {
 			return nil, err
 		} else if ok {

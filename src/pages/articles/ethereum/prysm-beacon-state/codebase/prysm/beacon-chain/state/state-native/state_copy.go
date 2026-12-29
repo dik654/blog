@@ -32,6 +32,11 @@ func (b *BeaconState) Copy() state.BeaconState {
 	b.balancesMultiValue.Copy(b, dst)
 	b.validatorsMultiValue.Copy(b, dst)
 
+	switch b.version { // 다른 fork 분기는 생략
+	case version.Fulu:
+		dst.sharedFieldReferences = make(map[types.FieldIndex]*stateutil.Reference, fuluSharedFieldRefCount)
+	}
+
 	for field, ref := range b.sharedFieldReferences {
 		ref.AddRef()
 		dst.sharedFieldReferences[field] = ref

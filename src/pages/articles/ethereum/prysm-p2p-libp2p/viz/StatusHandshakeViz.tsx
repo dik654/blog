@@ -83,7 +83,7 @@ export default function StatusHandshakeViz() {
             <line x1={US} x2={US} y1={24} y2={H - 30} stroke="#94a3b8" strokeWidth={1} />
             <line x1={PEER} x2={PEER} y1={24} y2={H - 30} stroke="#94a3b8" strokeWidth={1} />
             <rect x={US - 30} y={32} width={PEER - US + 60} height={30} rx={6} fill="#f1f5f9" stroke="#cbd5e1" strokeWidth={1} />
-            <text x={W / 2} y={46} textAnchor="middle" fontSize={10} fill="#334155">TCP/QUIC · Noise로 PeerId 확인 · muxer</text>
+            <text x={W / 2} y={46} textAnchor="middle" fontSize={10} fill="#334155">TCP(Noise)·QUIC(TLS) · PeerId 확인 · 다중화</text>
             <text x={W / 2} y={58} textAnchor="middle" fontSize={10} fontWeight={700} fill="#334155">{outbound ? "상태: Connecting" : "Status 전 단계"}</text>
 
             {outbound ? (

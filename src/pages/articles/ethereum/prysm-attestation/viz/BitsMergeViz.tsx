@@ -1,7 +1,7 @@
 import SceneShell from "./SceneShell";
 
 /**
- * 본문 대응: #pool-inclusion "포함 관계와 겹치는 bit를 구분한다" + tryMerge(Disjoint → Or).
+ * 본문 대응: #pool-inclusion "포함 관계와 겹치는 bit를 구분한다" + Aggregate(Overlaps 검사 → Or).
  * 같은 AttestationData에서 A={1,4,7}, C={1,4}, B={4,8}은 글의 예시. D={8}은 겹치지 않는 경우를 보이려는 가정.
  */
 const POSITIONS = [1, 2, 3, 4, 5, 6, 7, 8] as const;
@@ -52,7 +52,7 @@ const SCENES: readonly {
     result: { name: "A∪D", bits: [1, 4, 7, 8] },
     resultName: "병합 결과",
     overlap: [],
-    note: "같은 AttestationData이고 켜진 bit가 하나도 겹치지 않으면(Disjoint) tryMerge가 bitlist를 OR로 합치고 BLS signature도 합친다. 참여자 8이 새로 덮였다. D는 이 경우를 보이려는 가정이다.",
+    note: "같은 AttestationData이고 켜진 bit가 하나도 겹치지 않으면(Disjoint) 집계 함수가 bitlist를 OR로 합치고 BLS signature도 합친다. 참여자 8이 새로 덮였다. D는 이 경우를 보이려는 가정이다.",
   },
 ];
 

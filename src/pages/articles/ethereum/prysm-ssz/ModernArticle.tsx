@@ -162,7 +162,7 @@ export default function ModernArticle() {
         />
         <div className="not-prose flex flex-wrap items-center gap-2">
           <CodeViewButton onClick={() => sidebar.open("ssz-list-root", codeRefs["ssz-list-root"])} />
-          <span className="text-xs text-muted-foreground">Prysm v7.3.1의 list root와 mix-in-length 구현</span>
+          <span className="text-xs text-muted-foreground">Prysm v7.3.1의 composite 원소 list root와 mix-in-length 구현(예제의 uint64 list는 원소를 chunk에 묶어 넣는다)</span>
         </div>
       </section>
 

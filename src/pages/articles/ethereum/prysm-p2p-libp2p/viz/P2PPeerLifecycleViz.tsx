@@ -43,8 +43,8 @@ const SCENES = [
   {
     question: "소켓이 열리면 상대 신원도 확인된 것일까?",
     answer:
-      "libp2p는 TCP나 QUIC 위에 Noise 보안 채널을 만들어 PeerId를 확인한 뒤, 여러 protocol stream을 함께 쓸 수 있는 연결로 올린다.",
-    object: "transport → Noise identity → stream multiplexer",
+      "libp2p는 TCP에서는 Noise, QUIC에서는 TLS 1.3으로 보안 채널을 만들어 PeerId를 확인하고, 여러 protocol stream을 함께 쓸 수 있는 연결을 만든다.",
+    object: "transport → Noise·TLS identity → stream 다중화",
     receipt: "인증된 libp2p connection",
     next: "PeerId가 맞으면 같은 Ethereum chain일까?",
   },

@@ -37,41 +37,26 @@ export default function AttestationCreation({ onCodeRef }: Props) {
               SubmitAttestation 흐름 (attest.go)
             </p>
             <div className="space-y-1 text-sm text-foreground/80">
-              <p>
-                1. <code>duties.AttesterDuty(pubKey, slot)</code> — committee 정보 조회 (beacon-chain RPC)
+              <p className="break-words">
+                1. <code>v.duty(pubKey)</code> — 미리 받아 둔 duty에서 committee 정보를 읽는다
               </p>
-              <p>
-                2. <code>GetAttestationData(slot, committeeIndex)</code> — head
-                + source/target checkpoint 결정
+              <p className="break-words">
+                2. <code>GetAttestationData(slot, committeeIndex)</code> — head + source/target checkpoint 결정
               </p>
-              <p>
-                3.{" "}
-                <code>
-                  slashingDB.CheckAttestationSafety(pubKey, signingRoot, data)
-                </code>{" "}
-                — slashing 위험이 있으면 거부
+              <p className="break-words">
+                3. <code>signAtt()</code> — signing root를 만들고 <code>km.Sign()</code>으로 BLS 서명을 만든다
               </p>
-              <p>
-                4. <code>keyManager.Sign(pubKey, signingRoot)</code> — BLS 서명
-                생성
+              <p className="break-words">
+                4. <code>db.SlashableAttestationCheck(ctx, indexedAtt, pubKey, signingRoot, …)</code> — slashing 위험이 있으면 제출하지 않고, 통과하면 이력을 저장한다
               </p>
-              <p>
-                5. <code>bitfield.NewBitlist(committeeLength)</code> — 자기 committee 안 위치의 bit만 true
+              <p className="break-words">
+                5. Electra부터 <code>SingleAttestation&#123;CommitteeId, AttesterIndex, Data, Signature&#125;</code>를 만든다
               </p>
-              <p>
-                6.{" "}
-                <code>
-                  Attestation&#123;AggregationBits, Data, Signature&#125;
-                </code>{" "}
-                구성
+              <p className="break-words">
+                6. Electra 전에는 <code>bitfield.NewBitlist(committeeLength)</code>에서 자기 위치의 bit만 켠 <code>Attestation</code>을 만든다
               </p>
-              <p>
-                7. <code>slashingDB.SaveAttestation(pubKey, data)</code> —
-                재서명 방지 기록
-              </p>
-              <p>
-                8. <code>ProposeAttestation(ctx, attestation)</code> —
-                beacon-chain에 제출
+              <p className="break-words">
+                7. <code>ProposeAttestationElectra()</code>(Electra 전에는 <code>ProposeAttestation()</code>) — beacon node에 제출한다
               </p>
             </div>
           </div>
@@ -93,10 +78,15 @@ export default function AttestationCreation({ onCodeRef }: Props) {
           </div>
         </div>
         <p className="leading-7">
-          Validator는 배정된 duty slot에{" "}
-          <strong>committee 안의 자기 bit만 set</strong>해 attestation을 만든다.
-          먼저 slashing protection DB에서 서명해도 안전한지 확인하고, BLS 서명을
-          만든 다음 beacon node에 제출한다. 언제 실행할지는 slot duration과
+          Validator는 배정된 duty slot에 attestation을 만든다. Electra부터는 자기
+          validator index와 committee 번호를 적은 <code>SingleAttestation</code>을
+          보내고, 그 전에는{" "}
+          <strong>committee 안의 자기 bit만 set</strong>한다.
+        </p>
+        <p className="leading-7">
+          BLS 서명을 먼저
+          만들고, slashing protection DB 검사를 통과한 것만 beacon node에
+          제출한다. 언제 실행할지는 slot duration과
           intervals-per-slot 설정을 기준으로 계산한다.
         </p>
 
@@ -114,8 +104,8 @@ export default function AttestationCreation({ onCodeRef }: Props) {
         <p className="leading-7">
           기다리던 block이 protocol due time(정해진 마감 시각) 전에 도착하면
           그때의 head를 관찰한다. 그렇지 않으면 due time 시점에 보이는 view를
-          가지고 slashing check와 signing intent(서명하려는 내용) 저장을 거쳐
-          한 번 서명한다. 뒤늦게 더 좋은 head를 받았더라도 같은 target epoch의
+          가지고 한 번 서명한 뒤, slashing check를 통과하면 이력을 저장하고
+          제출한다. 뒤늦게 더 좋은 head를 받았더라도 같은 target epoch의
           conflicting attestation에 다시 서명하지는 않는다.
         </p>
 
@@ -142,15 +132,15 @@ export default function AttestationCreation({ onCodeRef }: Props) {
           </div>
           <div className="rounded-lg border border-border/60 bg-muted/30 p-4">
             <p className="text-xs font-bold text-foreground/70 mb-2">
-              CheckAttestationSafety 흐름
+              SlashableAttestationCheck 흐름
             </p>
             <p className="text-sm text-foreground/80 mb-2">
-              <code>SlashingProtectionDB</code> — <code>db: *bolt.DB</code>{" "}
+              <code>kv.Store</code> — <code>db: *bolt.DB</code>{" "}
               (validator 전용 독립 DB)
             </p>
             <div className="space-y-1 text-sm text-foreground/80">
               <p>
-                1. <code>getAttestationHistory(pubKey)</code> — 과거 attestation 조회
+                1. <code>LowestSignedSourceEpoch</code>·<code>SigningRootAtTargetEpoch</code>·<code>LowestSignedTargetEpoch</code> — 과거 기록 조회
               </p>
               <p>
                 2. <span className="font-semibold">Double-vote 체크</span> —
@@ -163,7 +153,7 @@ export default function AttestationCreation({ onCodeRef }: Props) {
                 현재가 과거 표를 감쌈 &rarr; <code>ErrSurroundingVote</code>
               </p>
               <p>
-                4. 모두 통과 &rarr; <code>nil</code> (안전)
+                4. 모두 통과 &rarr; <code>SaveAttestationForPubKey</code>로 저장한 뒤 <code>nil</code>
               </p>
             </div>
           </div>
@@ -197,7 +187,7 @@ export default function AttestationCreation({ onCodeRef }: Props) {
         </div>
         <p className="leading-7">
           <strong>Slashing protection DB</strong>는 double vote와 surround
-          vote를 서명 전에 막는 validator의 핵심 안전장치다. EIP-3076 형식으로
+          vote가 제출되기 전에 막는 validator의 핵심 안전장치다. EIP-3076 형식으로
           내보내고 가져올 수 있어서, client를 바꿔도 그동안의 서명 이력이
           이어진다.
         </p>
@@ -205,7 +195,7 @@ export default function AttestationCreation({ onCodeRef }: Props) {
         <p className="text-sm border-l-2 border-amber-500/50 pl-3 mt-4">
           <strong>💡 3중 투표 구조</strong> — Source(이전 justified),
           Target(현재 epoch), Head(선택한 head block)를 함께 담는다. 서명
-          도메인은 <code>DOMAIN_BEACON_ATTESTER</code>를 사용하며, DB를 먼저
+          도메인은 <code>DOMAIN_BEACON_ATTESTER</code>를 사용하며, 제출 전에 DB를
           조회해 이중 투표와 서라운드 투표를 막는다.
         </p>
       </div>

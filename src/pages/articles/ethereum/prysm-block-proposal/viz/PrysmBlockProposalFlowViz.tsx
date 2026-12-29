@@ -23,7 +23,7 @@ const RECEIPTS = [
   "consensus pools ∥ local/builder payload → Fulu body",
   "HTR(transition(state@353, candidate)) → candidate.state_root",
   "proposer signature + slashing-protection 기록 → 정해진 signed bytes",
-  "signed block + sidecars → local receive ∥ gossip → block root 응답",
+  "signed block + sidecars → gossip → local receive → block root 응답",
 ] as const;
 
 type Stage = {

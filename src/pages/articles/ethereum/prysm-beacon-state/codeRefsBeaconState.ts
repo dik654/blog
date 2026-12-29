@@ -10,13 +10,13 @@ export const beaconStateCodeRefs: Record<string, CodeRef> = {
     path: "beacon-chain/state/state-native/state_trie.go — Copy()",
     lang: "go",
     code: stateCopyRaw,
-    highlight: [15, 42],
+    highlight: [15, 47],
     desc: "Prysm v7.3.1은 큰 field와 FieldTrie를 함께 쓸 수 있는 view로 복사하고 새 state ID를 붙인다.",
     annotations: [
       { lines: [15, 21], color: "sky", note: "큰 목록은 복사하는 시점에 같은 multi-value container를 가리킨다." },
       { lines: [23, 26], color: "amber", note: "새 view는 자기 dirty field·index와 trie map을 따로 가진다." },
       { lines: [29, 33], color: "emerald", note: "함께 쓰는 값을 읽을 쪽으로 새 state ID를 등록한다." },
-      { lines: [40, 42], color: "violet", note: "FieldTrie도 CopyTrie로 view를 따로 만든다." },
+      { lines: [45, 47], color: "violet", note: "FieldTrie도 CopyTrie로 view를 따로 만든다." },
     ],
   },
   "balance-update": {

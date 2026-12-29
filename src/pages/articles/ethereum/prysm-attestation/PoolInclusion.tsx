@@ -22,7 +22,7 @@ export default function PoolInclusion({ onCodeRef }: Props) {
             }
           />
           <span className="text-xs text-muted-foreground self-center">
-            Pool + SaveAggregated
+            Pool + SaveAggregatedAttestation
           </span>
         </div>
 
@@ -37,44 +37,44 @@ export default function PoolInclusion({ onCodeRef }: Props) {
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-sm text-foreground/80">
               <span>
-                <code>aggregatedAttestations: map[[32]byte]*Attestation</code> —
+                <code>aggregatedAtt: map[attestation.Id][]ethpb.Att</code> —
                 집계 완료
               </span>
               <span>
-                <code>unaggregatedAttestations: map[[32]byte]*Attestation</code>{" "}
+                <code>unAggregatedAtt: map[attestation.Id]ethpb.Att</code>{" "}
                 — 단일 validator
               </span>
               <span>
-                <code>blockAttestations: []*Attestation</code> — 블록 포함 대기
+                <code>blockAtt: map[attestation.Id][]ethpb.Att</code> — 블록 포함 대기
               </span>
               <span>
-                각각 <code>sync.RWMutex</code>로 동시 접근을 보호
+                위 세 map은 각각 <code>sync.RWMutex</code>로 동시 접근을 보호
               </span>
             </div>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs text-center">
             <div className="rounded border border-border/40 p-2">
-              <p className="text-foreground/70 font-semibold">SaveAggregated</p>
+              <p className="text-foreground/70 font-semibold">SaveAggregatedAttestation</p>
               <p className="text-foreground/50">집계된 것 저장</p>
             </div>
             <div className="rounded border border-border/40 p-2">
               <p className="text-foreground/70 font-semibold">
-                SaveUnaggregated
+                SaveUnaggregatedAttestation
               </p>
               <p className="text-foreground/50">단일 저장</p>
             </div>
             <div className="rounded border border-border/40 p-2">
-              <p className="text-foreground/70 font-semibold">AggregateAll</p>
+              <p className="text-foreground/70 font-semibold">AggregateUnaggregatedAttestations</p>
               <p className="text-foreground/50">주기적 집계</p>
             </div>
             <div className="rounded border border-border/40 p-2">
-              <p className="text-foreground/70 font-semibold">ForInclusion</p>
+              <p className="text-foreground/70 font-semibold">packAttestations</p>
               <p className="text-foreground/50">블록 포함용 선택</p>
             </div>
           </div>
           <div className="rounded-lg border border-border/60 bg-muted/30 p-4">
             <p className="text-xs font-bold text-foreground/70 mb-2">
-              tryMerge — 동일 data의 disjoint 집계 병합
+              Aggregate — 동일 data의 disjoint 집계 병합
             </p>
             <div className="space-y-1 text-sm text-foreground/80">
               <p>
@@ -82,7 +82,7 @@ export default function PoolInclusion({ onCodeRef }: Props) {
                 <code>AttestationData</code>이면 병합 불가
               </p>
               <p>
-                2. <code>AggregationBits.Disjoint()</code> — bit 겹침 시 병합
+                2. <code>AggregationBits.Overlaps()</code> — bit 겹침 시 병합
                 불가 (정당한 집계가 아님)
               </p>
               <p>
@@ -106,11 +106,11 @@ export default function PoolInclusion({ onCodeRef }: Props) {
         <div className="not-prose space-y-3 my-4">
           <div className="rounded-lg border border-border/60 bg-muted/30 p-4">
             <p className="text-xs font-bold text-foreground/70 mb-2">
-              AttestationsForInclusion 흐름
+              packAttestations 흐름
             </p>
             <div className="space-y-1 text-sm text-foreground/80">
               <p>
-                1. <code>GetAllAttestations()</code> — pool에서 후보 수집
+                1. <code>AggregatedAttestations()·UnaggregatedAttestations()</code> — pool에서 후보 수집
               </p>
               <p>
                 2. 현재 fork의 inclusion window와 상태 기준으로 유효 후보 필터링
