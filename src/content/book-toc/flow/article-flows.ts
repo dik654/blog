@@ -1,3 +1,4 @@
+import { QUANTUM_ARTICLE_FLOW } from "./quantum-articles.ts";
 import { TEE_ARTICLE_FLOW } from "./tee-articles.ts";
 import { INFRASTRUCTURE_ARTICLE_FLOW } from "./infrastructure-articles.ts";
 import { BLOCKCHAIN_ARTICLE_FLOW } from "./blockchain-articles.ts";
@@ -97,4 +98,5 @@ export const ARTICLE_FLOWS: Readonly<Record<string, Readonly<Record<string, Arti
   blockchain: BLOCKCHAIN_ARTICLE_FLOW,
   infrastructure: INFRASTRUCTURE_ARTICLE_FLOW,
   tee: TEE_ARTICLE_FLOW,
+  quantum: QUANTUM_ARTICLE_FLOW,
 };

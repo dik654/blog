@@ -46742,7 +46742,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "큐비트 하나의 상태: 진폭 쌍",
     aliases: ["Single-qubit state as amplitude pair", "Qubit amplitudes (α, β)"],
     definition:
-      "큐비트 하나의 상태를 0이 나올 진폭 α와 1이 나올 진폭 β의 쌍으로 적고, 두 진폭 크기의 제곱을 더하면 1이라는 조건 하나만 두는 표현이다. 진폭은 음수나 복소수일 수 있고 측정 확률은 크기의 제곱이다.",
+      "큐비트 하나의 순수 상태를 두 진폭 α와 β로 적는다. 각각 0과 1이 나올 진폭이다. 진폭은 음수나 복소수일 수 있다. 각 진폭의 크기를 제곱하면 측정 확률이 되고 두 확률의 합은 1이다.",
     canonicalHref: "/cs/quantum/qubit-amplitude-phase-measurement#case",
   },
   "relative-phase-visible-after-gate": {
@@ -46752,7 +46752,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "상대 위상은 다음 게이트 뒤에 보인다",
     aliases: ["Relative phase", "상대 위상"],
     definition:
-      "두 진폭 사이의 각도 차이이며, 바로 재면 확률에 나타나지 않지만 H 게이트처럼 두 진폭을 더하고 빼는 연산 뒤의 확률을 정한다. 둘째 진폭의 각도가 φ인 반반 상태는 H 뒤에 0이 나올 확률이 cos²(φ÷2)다.",
+      "두 진폭의 각도 차이를 상대 위상이라고 한다. 바로 재면 드러나지 않아도 H 게이트로 두 진폭을 더하고 뺀 뒤에는 확률에 영향을 준다. 크기가 같은 두 진폭의 상대 위상이 φ라면 H 뒤에 0이 나올 확률은 cos²(φ÷2)다.",
     canonicalHref: "/cs/quantum/qubit-amplitude-phase-measurement#phase",
   },
   "global-phase-invisible": {
@@ -46762,7 +46762,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "전역 위상은 관측되지 않는다",
     aliases: ["Global phase"],
     definition:
-      "두 진폭에 같은 각도를 한꺼번에 곱하는 변화이며, 연산이 선형이어서 어떤 연산과 측정을 이어도 확률을 바꾸지 못해 같은 상태로 취급한다. 의미가 있는 것은 상대 위상뿐이라 상태의 자유도는 확률 비율과 상대 위상 둘이다.",
+      "두 진폭을 같은 각도만큼 함께 돌리면 전역 위상만 달라진다. 선형 연산을 이어 붙여도 이 변화는 측정 확률에 영향을 주지 않는다. 큐비트의 순수 상태를 구별하는 두 값은 확률 비율과 상대 위상이다.",
     canonicalHref: "/cs/quantum/qubit-amplitude-phase-measurement#global",
   },
   "bloch-sphere": {
@@ -46772,7 +46772,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "블로흐 구",
     aliases: ["Bloch sphere"],
     definition:
-      "큐비트 하나의 모든 상태를 구 표면의 점으로 그리는 방법으로 북극이 0, 남극이 1이고 위도가 확률 비율을, 경도가 상대 위상을 나타낸다. 구 위 각도는 상태 벡터 사이 각도의 두 배이며 게이트는 구의 회전이다. 큐비트 하나짜리 그림이라 얽힌 큐비트 여럿에는 쓸 수 없다.",
+      "큐비트 하나의 순수 상태를 구 표면의 점으로 그린다. 북극이 0, 남극이 1이다. 위도는 확률 비율을, 경도는 상대 위상을 나타낸다. 구 위의 각도는 상태 벡터 사이 각도의 두 배다. 게이트는 점을 회전시킨다. 이 그림 하나로 여러 큐비트의 얽힌 상태를 나타낼 수는 없다.",
     canonicalHref: "/cs/quantum/qubit-amplitude-phase-measurement#bloch",
   },
   "measurement-basis-change": {
@@ -46782,7 +46782,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "측정 기저 바꿔 재기",
     aliases: ["Measurement basis change", "기저를 바꿔 재기"],
     definition:
-      "측정 장치는 0과 1을 가르는 한 방향만 읽으므로 다른 방향을 읽으려면 먼저 회전 게이트로 상태를 돌린 뒤 재는 방법이다. 고른 축 위 높이 z에 대해 북극 쪽 결과의 확률은 (1+z)÷2이며, 같은 상태를 N번 재어 비율을 어림한다.",
+      "0과 1을 가르는 한 방향만 읽는 장치로 다른 방향을 재려면 회전 게이트로 상태를 먼저 돌린다. 고른 축에 비춘 높이가 z이면 북극 쪽 결과의 확률은 (1+z)÷2다. 같은 상태를 매번 새로 준비해 N번 재고 비율로 확률을 어림한다.",
     canonicalHref: "/cs/quantum/qubit-amplitude-phase-measurement#basis",
   },
   "measurement-state-update": {
@@ -46792,7 +46792,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "측정 뒤에 남는 상태",
     aliases: ["Measurement collapse", "State update after measurement"],
     definition:
-      "측정은 진폭 제곱의 확률로 결과를 하나 내고 큐비트를 그 결과에 해당하는 상태로 바꾸는 연산이다. 고른 축의 정보만 남고 다른 축에 있던 정보는 지워지며, 이는 의식이 아니라 큐비트가 측정 장치나 환경과 얽혀 고전 신호를 내는 물리 과정이다.",
+      "큐비트를 재면 진폭 크기의 제곱에 따라 결과 하나가 나오고 그 결과에 맞는 상태가 남는다. 이때 다른 축에 담겼던 정보는 사라진다. 측정은 큐비트가 장치나 환경과 얽혀 고전 신호를 내는 물리 과정으로, 사람의 의식과 무관하다.",
     canonicalHref: "/cs/quantum/qubit-amplitude-phase-measurement#collapse",
   },
   "multi-qubit-amplitude-table": {
@@ -46802,7 +46802,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "큐비트 여러 개의 진폭 표와 2ⁿ",
     aliases: ["Multi-qubit amplitude table", "Tensor product amplitudes"],
     definition:
-      "큐비트 n개의 상태를 가능한 결과 2ⁿ개 결과마다 진폭 하나를 적은 표로 나타내며, 서로 독립인 큐비트면 각 큐비트 진폭의 곱으로 표가 채워집니다. 2ⁿ은 저장 용량이 아니라 고전 컴퓨터가 상태를 적어 두는 크기이고 측정으로 나오는 것은 n비트입니다.",
+      "큐비트 n개에서 가능한 결과 2ⁿ개에 진폭을 하나씩 적는다. 큐비트들이 서로 독립이면 각 진폭을 곱해 표를 채울 수 있다. 2ⁿ은 고전 컴퓨터에 표 전체를 적어 둘 때 필요한 칸 수다. 한 번 재서 읽는 정보는 n비트다.",
     canonicalHref: "/cs/quantum/entanglement-no-cloning-teleportation#table",
   },
   "product-vs-entangled-test": {
@@ -46812,7 +46812,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "곱 상태와 얽힘 판별(ad − bc)",
     aliases: ["Product state vs entangled state", "Entanglement test by 2x2 determinant"],
     definition:
-      "두 큐비트의 네 칸 진폭 표 a, b, c, d에서 ad − bc가 0이면 두 큐비트 상태의 곱으로 쪼갤 수 있고 0이 아니면 쪼갤 수 없는 얽힘이라고 가르는 방법입니다. 이 간단한 검사는 순수 상태의 두 큐비트에서만 쓰이며 큐비트가 셋 이상이면 더 일반적인 방법이 필요합니다.",
+      "두 큐비트의 순수 상태를 진폭 네 개 a, b, c, d로 적는다. ad − bc가 0이면 두 상태의 곱이고 0과 다르면 얽혀 있다. 큐비트가 셋 이상이면 더 일반적인 검사가 필요하다.",
     canonicalHref: "/cs/quantum/entanglement-no-cloning-teleportation#product",
   },
   "bell-state-construction": {
@@ -46822,7 +46822,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "벨 상태 만들기",
     aliases: ["Bell state", "Bell pair preparation"],
     definition:
-      "둘 다 0인 상태에서 첫 큐비트에 H 게이트를 걸고 CNOT 게이트(첫 큐비트가 1일 때만 둘째를 뒤집음)를 걸어 (00 + 11)÷√2를 만드는 방법입니다. 시작 상태를 네 개로 바꾸면 서로 구별되는 얽힌 상태 네 개가 나오고 이를 벨 상태라 부릅니다.",
+      "00에서 첫 큐비트에 H를 건 뒤 첫째가 1인 칸에서만 둘째를 뒤집는 CNOT을 걸면 (00 + 11)÷√2가 된다. 시작 상태 네 가지에서 얻은 서로 구별되는 네 얽힌 상태를 벨 상태라고 한다.",
     canonicalHref: "/cs/quantum/entanglement-no-cloning-teleportation#bell",
   },
   "entanglement-vs-hidden-value-correlation": {
@@ -46832,7 +46832,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "얽힘의 상관과 값을 적어 둔 봉투 모형",
     aliases: ["Entanglement correlation", "Hidden value envelope model"],
     definition:
-      "벨 상태의 한쪽을 재면 다른 쪽이 정해지는 상관은 값을 미리 적어 둔 봉투 한 쌍도 흉내 낼 수 있어 얽힘의 증거가 못 됩니다. 두 큐비트에 H를 걸고 재면 벨 상태는 여전히 항상 같지만 봉투 모형은 50%만 같아 방향을 바꿔 재는 것이 둘을 가릅니다.",
+      "미리 같은 값을 적은 봉투도 하나를 열면 다른 쪽 값을 알 수 있다. 이 관찰만으로 얽힘을 판정할 수 없다. (00 + 11)÷√2에서 양쪽에 H를 걸고 재면 두 값이 항상 같다. 방향을 바꾸면 독립적으로 값을 뽑는 봉투 모형에서는 50%만 같다.",
     canonicalHref: "/cs/quantum/entanglement-no-cloning-teleportation#measure",
   },
   "entanglement-no-signaling": {
@@ -46842,7 +46842,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "얽힘으로 신호를 보낼 수 없는 이유",
     aliases: ["No-signaling with entanglement"],
     definition:
-      "벨 쌍의 한쪽을 가진 사람이 어느 방향으로 재든 재지 않든 다른 쪽을 가진 사람이 자기 큐비트만 보고 얻는 통계는 항상 0과 1 반반입니다. 상관은 두 기록을 고전 통신으로 맞대어 볼 때만 보여, 얽힘을 쓰는 모든 프로토콜에는 고전 채널이 붙습니다.",
+      "벨 쌍의 한쪽을 어느 방향으로 재든 재지 않든 다른 쪽만 재면 0과 1이 반반이다. 두 값의 상관을 확인하려면 고전 통신으로 기록을 주고받아 비교해야 한다.",
     canonicalHref: "/cs/quantum/entanglement-no-cloning-teleportation#nosignal",
   },
   "no-cloning-theorem": {
@@ -46852,7 +46852,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "복제 불가 정리",
     aliases: ["No-cloning theorem"],
     definition:
-      "모르는 임의의 큐비트 상태를 같은 상태의 독립된 복사본으로 만드는 양자 연산은 없다는 정리입니다. 중첩을 넣으면 선형성 때문에 복사본이 아니라 얽힌 상태가 나오며 그 결과 도청·증폭·다수결·백업 같은 고전의 방법이 모두 막힙니다.",
+      "임의의 큐비트 상태를 모두 정확히 두 벌로 만드는 양자 연산은 없다. 0과 1을 복사하는 연산에 두 값의 중첩을 넣으면 선형성 때문에 두 큐비트가 얽힌다. 모르는 상태를 그대로 복사하는 데 기대는 도청과 증폭, 다수결과 백업에는 이 방식을 쓸 수 없다.",
     canonicalHref: "/cs/quantum/entanglement-no-cloning-teleportation#clone",
   },
   "quantum-teleportation": {
@@ -46862,7 +46862,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     label: "양자 텔레포테이션",
     aliases: ["Quantum teleportation"],
     definition:
-      "미리 나눠 가진 벨 쌍 하나와 고전 비트 2개로 큐비트 하나의 상태를 다른 곳으로 옮기는 방법입니다. 보내는 쪽이 CNOT과 H 뒤에 두 큐비트를 함께 재어 얻은 2비트를 보내고 받는 쪽이 비트대로 X와 Z를 걸며, 원본은 측정으로 사라지므로 복제가 아니고 비트가 도착해야 완성됩니다.",
+      "미리 나눠 가진 벨 쌍 하나와 고전 비트 2개로 큐비트 하나의 상태를 옮긴다. 보내는 쪽이 CNOT과 H를 걸고 두 큐비트를 함께 재면 원래 상태는 사라진다. 받는 쪽은 측정 결과 2비트를 받아 X와 Z 중 필요한 보정을 해야 상태를 되찾을 수 있다.",
     canonicalHref: "/cs/quantum/entanglement-no-cloning-teleportation#teleport",
   },
   "quantum-gate-length-preserving-matrix": {
@@ -98719,23 +98719,23 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "frame-global-alternating-attention", to: "feedforward-geometry-context-cost", relation: "constrains", reason: "전체 어텐션이 사진 수를 문맥 길이로 만들어 시간과 메모리를 제한한다." },
   { from: "relative-vs-metric-monocular-depth", to: "per-pixel-feedforward-gaussians", relation: "prerequisite", reason: "픽셀당 가우시안의 깊이를 정하려면 상대 깊이를 3D로 올릴 척도 문제를 알아야 한다." },
   { from: "gaussian-splat-primitive-59-values", to: "per-pixel-feedforward-gaussians", relation: "prerequisite", reason: "예측하는 가우시안 하나의 값과 크기가 가우시안 스플래팅 글의 조각이다." },
-  { from: "complex-number", to: "qubit-state-amplitude-pair", relation: "prerequisite", reason: "진폭이 복소수일 수 있다는 점과 크기·각도로 읽는 방법은 복소평면의 화살표에서 나온다." },
-  { from: "quantum-amplitude-measurement", to: "qubit-state-amplitude-pair", relation: "extends", reason: "실수 진폭 네 칸의 확률 계산을 큐비트 하나의 복소 진폭 쌍으로 넓힌다." },
-  { from: "qubit-state-amplitude-pair", to: "relative-phase-visible-after-gate", relation: "prerequisite", reason: "진폭이 각도를 가질 수 있다는 정의가 있어야 두 진폭 사이의 각도가 다음 연산 뒤의 확률을 바꾼다는 설명이 성립한다." },
-  { from: "relative-phase-visible-after-gate", to: "global-phase-invisible", relation: "contrasts", reason: "각도 가운데 두 진폭 사이의 차이는 보이고 둘에 함께 곱한 각도는 보이지 않는다는 대비다." },
-  { from: "global-phase-invisible", to: "bloch-sphere", relation: "enables", reason: "전역 위상을 빼야 자유도가 확률 비율과 상대 위상 둘만 남아 구 위의 두 각도로 그릴 수 있다." },
-  { from: "euclidean-norm", to: "qubit-state-amplitude-pair", relation: "prerequisite", reason: "진폭 크기의 제곱을 더해 1이 된다는 조건은 벡터의 길이를 1로 맞추는 것과 같다." },
-  { from: "bloch-sphere", to: "measurement-basis-change", relation: "enables", reason: "구 위에서 측정 축을 고르고 높이로 확률을 읽는 그림이 기저를 바꿔 재는 방법의 직관이 된다." },
-  { from: "measurement-basis-change", to: "measurement-state-update", relation: "extends", reason: "어느 축으로 재느냐가 꺼내는 정보를 정하고, 재고 나면 그 축 밖의 정보가 지워진다는 결과로 이어진다." },
-  { from: "qubit-state-amplitude-pair", to: "multi-qubit-amplitude-table", relation: "extends", reason: "진폭 쌍으로 적던 큐비트 하나의 상태를 큐비트가 늘 때마다 칸이 두 배가 되는 표로 넓힌다." },
-  { from: "multi-qubit-amplitude-table", to: "product-vs-entangled-test", relation: "prerequisite", reason: "표의 칸이 행과 열의 곱으로 채워지는지를 가르려면 네 칸 표의 정의가 먼저 필요합니다." },
-  { from: "product-vs-entangled-test", to: "bell-state-construction", relation: "enables", reason: "ad − bc로 얽힘을 가려낼 수 있어야 H와 CNOT이 만든 상태가 얽혔음을 확인할 수 있습니다." },
-  { from: "bell-state-construction", to: "entanglement-vs-hidden-value-correlation", relation: "prerequisite", reason: "한쪽을 재면 다른 쪽이 정해지는 상관을 따지려면 먼저 벨 상태가 있어야 합니다." },
-  { from: "measurement-state-update", to: "entanglement-vs-hidden-value-correlation", relation: "prerequisite", reason: "한쪽을 재면 표에서 해당 칸만 남는다는 측정 규칙이 벨 상태의 상관을 계산하는 바탕이다." },
-  { from: "entanglement-vs-hidden-value-correlation", to: "entanglement-no-signaling", relation: "constrains", reason: "상관이 있어도 한쪽의 통계는 늘 반반이라는 사실이 즉시 신호 전달의 가능성을 막습니다." },
-  { from: "bell-state-construction", to: "no-cloning-theorem", relation: "contrasts", reason: "복사기가 중첩을 만나면 복사본 대신 벨 상태를 만들었다는 점에서 얽힘이 복제 실패의 모습으로 나타납니다." },
-  { from: "no-cloning-theorem", to: "quantum-teleportation", relation: "constrains", reason: "복제가 안 되므로 상태는 복사가 아니라 원본을 지우며 옮겨야 하고 그 방법이 텔레포테이션입니다." },
-  { from: "entanglement-no-signaling", to: "quantum-teleportation", relation: "constrains", reason: "보정 전의 받는 쪽 큐비트가 반반이라는 사실이 텔레포테이션이 빛보다 빠르지 않음을 보장합니다." },
+  { from: "complex-number", to: "qubit-state-amplitude-pair", relation: "prerequisite", reason: "진폭이 복소수라면 복소평면의 화살표로 나타내 크기와 각도를 읽을 수 있다." },
+  { from: "quantum-amplitude-measurement", to: "qubit-state-amplitude-pair", relation: "extends", reason: "실수 진폭 네 칸에서 쓰던 확률 계산을 큐비트 하나의 복소 진폭 두 개에 적용한다." },
+  { from: "qubit-state-amplitude-pair", to: "relative-phase-visible-after-gate", relation: "prerequisite", reason: "진폭을 크기와 각도로 나타내면 두 각도의 차이가 다음 연산 뒤의 확률을 어떻게 바꾸는지 설명할 수 있다." },
+  { from: "relative-phase-visible-after-gate", to: "global-phase-invisible", relation: "contrasts", reason: "두 진폭 사이의 각도가 달라지면 측정 확률이 바뀔 수 있다. 두 진폭을 같은 각도만큼 함께 돌리면 확률이 그대로다." },
+  { from: "global-phase-invisible", to: "bloch-sphere", relation: "enables", reason: "전역 위상을 제외하면 확률 비율과 상대 위상이 남는다. 이 두 자유도를 구 위의 두 각도로 나타낼 수 있다." },
+  { from: "euclidean-norm", to: "qubit-state-amplitude-pair", relation: "prerequisite", reason: "두 진폭 크기의 제곱을 더해 1이 된다는 조건은 벡터의 길이를 1로 맞추는 것과 같다." },
+  { from: "bloch-sphere", to: "measurement-basis-change", relation: "enables", reason: "구에서 측정 축을 고르고 높이로 확률을 읽으면 기저를 바꿔 잴 때 무엇이 달라지는지 볼 수 있다." },
+  { from: "measurement-basis-change", to: "measurement-state-update", relation: "extends", reason: "어느 축으로 재느냐에 따라 읽는 정보가 달라진다. 재고 나면 다른 축에 담긴 정보는 사라진다." },
+  { from: "qubit-state-amplitude-pair", to: "multi-qubit-amplitude-table", relation: "extends", reason: "큐비트 하나의 두 진폭을 표로 옮기고 큐비트를 하나씩 더할 때마다 칸 수를 두 배로 늘린다." },
+  { from: "multi-qubit-amplitude-table", to: "product-vs-entangled-test", relation: "prerequisite", reason: "두 큐비트의 네 칸에 무엇을 적는지 알아야 행과 열의 진폭을 곱해 표를 채울 수 있는지 확인할 수 있다." },
+  { from: "product-vs-entangled-test", to: "bell-state-construction", relation: "enables", reason: "H와 CNOT을 거친 두 큐비트가 얽혔는지 ad − bc로 확인한다." },
+  { from: "bell-state-construction", to: "entanglement-vs-hidden-value-correlation", relation: "prerequisite", reason: "벨 쌍을 준비한 뒤 한쪽을 쟀을 때 다른 쪽에 어떤 값이 남는지 살핀다." },
+  { from: "measurement-state-update", to: "entanglement-vs-hidden-value-correlation", relation: "prerequisite", reason: "측정한 결과에 맞는 칸만 남기면 벨 쌍에서 두 값이 어떻게 연결되는지 계산할 수 있다." },
+  { from: "entanglement-vs-hidden-value-correlation", to: "entanglement-no-signaling", relation: "constrains", reason: "벨 쌍의 두 값에 상관이 있어도 한쪽만 보면 반반이므로 즉시 신호를 보낼 수 없다." },
+  { from: "bell-state-construction", to: "no-cloning-theorem", relation: "contrasts", reason: "0과 1을 복사하던 장치에 두 값이 같은 진폭으로 겹친 상태를 넣으면 두 큐비트가 얽힌 벨 상태가 나온다." },
+  { from: "no-cloning-theorem", to: "quantum-teleportation", relation: "constrains", reason: "텔레포테이션은 임의의 상태를 복사할 수 없으므로 한쪽에서 원본을 지우고 다른 쪽에서 같은 상태를 얻는 방법이다." },
+  { from: "entanglement-no-signaling", to: "quantum-teleportation", relation: "constrains", reason: "텔레포테이션에서 고전 비트가 오기 전에는 받는 쪽만 재면 반반이다. 빛보다 빨리 소식을 전할 수 없는 이유다." },
   { from: "linear-map-matrix", to: "quantum-gate-length-preserving-matrix", relation: "enables", reason: "게이트가 진폭 목록에 곱하는 행렬이라는 이해가 길이를 지키는 조건으로 이어진다." },
   { from: "quantum-amplitude-measurement", to: "quantum-gate-length-preserving-matrix", relation: "prerequisite", reason: "확률이 진폭 절댓값의 제곱이라는 모델이 게이트가 확률의 합을 지켜야 하는 이유입니다." },
   { from: "quantum-gate-length-preserving-matrix", to: "quantum-controlled-gates-connectivity", relation: "extends", reason: "한 큐비트 행렬을 두 큐비트의 네 칸으로 넓힌 것이 CNOT입니다." },
@@ -98828,8 +98828,8 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "qkd-trusted-node-key-exposure", to: "qkd-satellite-link-and-quantum-repeater", relation: "contrasts", reason: "위성은 대개 신뢰 노드이고 양자 중계기만 노드가 키를 알지 못하는 구조를 겨냥합니다." },
   { from: "qkd-detector-blinding-attack", to: "qkd-protocol-vs-implementation-security", relation: "produces", reason: "장치가 모형 밖에서 동작하는 사례가 프로토콜 증명과 제품 보안을 따로 따져야 하는 근거가 됩니다." },
   { from: "qkd-protocol-vs-implementation-security", to: "qkd-agency-positions-vs-pqc", relation: "constrains", reason: "구현 검증의 미성숙이 기관 입장의 이유 가운데 하나입니다." },
-  { from: "qubit-state-amplitude-pair", to: "quantum-gate-length-preserving-matrix", relation: "prerequisite", reason: "Q1의 진폭 쌍 표기가 있어야 게이트를 길이 보존 행렬로 읽을 수 있다." },
-  { from: "multi-qubit-amplitude-table", to: "quantum-controlled-gates-connectivity", relation: "prerequisite", reason: "두 큐비트 진폭 표를 알아야 제어 게이트가 어느 칸을 바꾸는지 읽습니다." },
+  { from: "qubit-state-amplitude-pair", to: "quantum-gate-length-preserving-matrix", relation: "prerequisite", reason: "Q1에서 상태를 두 진폭으로 적었으므로 게이트를 벡터의 길이를 보존하는 행렬로 읽을 수 있다." },
+  { from: "multi-qubit-amplitude-table", to: "quantum-controlled-gates-connectivity", relation: "prerequisite", reason: "두 큐비트의 진폭 표를 보면 제어 게이트가 어느 칸을 바꾸는지 알 수 있다." },
   { from: "quantum-gate-length-preserving-matrix", to: "quantum-interference-path-sum", relation: "prerequisite", reason: "게이트 행렬이 진폭을 더하고 빼는 연산임을 알아야 경로 합 간섭을 읽습니다." },
   { from: "quantum-interference-path-sum", to: "qft-period-to-peaks", relation: "prerequisite", reason: "경로 합 간섭이 QFT가 주기를 측정 봉우리로 모으는 원리입니다." },
   { from: "qft-period-to-peaks", to: "continued-fraction-period-recovery", relation: "prerequisite", reason: "QFT의 봉우리 위치에서 연분수로 주기를 복원합니다." },
@@ -98837,8 +98837,8 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
   { from: "gate-error-threshold-margin", to: "qec-threshold-suppression-lambda", relation: "prerequisite", reason: "물리 오류율과 문턱의 여유가 논리 오류 억제 계수 Λ를 정합니다." },
   { from: "logical-qubit-overhead-not-constant", to: "rsa-2025-estimate-physical-qubit-sum", relation: "prerequisite", reason: "논리 큐비트 하나의 물리 비용이 구역마다 다르다는 이해가 합산 계산의 전제입니다." },
   { from: "qec-decoder-backlog-reaction-time", to: "resource-estimate-assumption-mismatch", relation: "prerequisite", reason: "디코더 반응 시간 가정이 추정서마다 달라 같은 열로 비교하기 어렵습니다." },
-  { from: "no-cloning-theorem", to: "qkd-fiber-loss-repeaterless-rate-bound", relation: "prerequisite", reason: "신호를 복제해 증폭할 수 없으므로 광섬유 손실이 키 속도 상한을 만듭니다." },
-  { from: "quantum-teleportation", to: "qkd-satellite-link-and-quantum-repeater", relation: "prerequisite", reason: "텔레포테이션이 양자 중계기가 얽힘을 이어 붙이는 방법입니다." },
+  { from: "no-cloning-theorem", to: "qkd-fiber-loss-repeaterless-rate-bound", relation: "prerequisite", reason: "신호를 복사해 증폭할 수 없으므로 광섬유에서 빛이 얼마나 손실되는지에 따라 키를 나누는 속도에 한계가 생긴다." },
+  { from: "quantum-teleportation", to: "qkd-satellite-link-and-quantum-repeater", relation: "prerequisite", reason: "양자 중계기는 텔레포테이션으로 얽힘을 이어 붙인다." },
   { from: "pqc-standards-status-map", to: "hybrid-kex-concatenated-secrets", relation: "prerequisite", reason: "어느 KEM이 최종 표준인지 알아야 결합할 대상을 고릅니다." },
   { from: "pqc-key-signature-size-tradeoff", to: "pq-chain-byte-budget", relation: "prerequisite", reason: "서명·키 크기의 절충이 인증서 사슬 바이트 합계의 입력입니다." },
   { from: "pqc-standards-status-map", to: "pqc-deadline-years-2030-2031-2035", relation: "prerequisite", reason: "표준 상태를 알아야 전환 기한의 대상 알고리즘을 정합니다." },

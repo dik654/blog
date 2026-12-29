@@ -5119,20 +5119,20 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "quantum/qubit-amplitude-phase-measurement": {
     action: "keep",
     status: "reviewed",
-    reviewedAt: "2026-12-24",
+    reviewedAt: "2026-12-29",
     rationale:
-      "바로 재면 같은 두 상태가 H 뒤에 갈리는 한 장면에서 위상, 구, 측정까지 같은 숫자로 이어지므로 나누면 장면을 다시 세워야 한다. 얽힘과 복제는 둘째 글이 소유한다.",
+      "같은 두 상태를 바로 재는 실험과 기저를 바꿔 재는 실험을 한 글에서 비교한다. 상대 위상, 블로흐 구와 측정 뒤의 변화를 같은 예로 설명한다. 두 큐비트의 얽힘은 별도 글에서 다룬다.",
     sharedGate:
-      "본문·장면·연습문제가 (0.71, ±0.71), (0.6, 0.8)의 H 뒤 0.98 대 0.02, cos²(φ÷2) 표, 60도의 0.75를 같은 값으로 쓰는지로 판정한다.",
+      "본문, 그림과 연습 문제에서 1÷√2와 반올림한 0.71을 구분한다. 진폭이 (0.6, ±0.8)일 때 H를 거친 뒤 0을 얻는 확률은 0.98과 0.02다. 같은 크기의 진폭에서 위상 차가 60도인 예에서는 0.75다.",
   },
   "quantum/entanglement-no-cloning-teleportation": {
     action: "keep",
     status: "reviewed",
-    reviewedAt: "2026-12-24",
+    reviewedAt: "2026-12-29",
     rationale:
-      "중계기를 못 놓는 한 장면에서 얽힘 판별, 상관, 신호 불가, 복제 불가, 텔레포테이션이 같은 벨 상태 표로 이어져 나누면 사례를 다시 세워야 한다. 게이트의 행렬과 오류 정정은 뒤의 글이 소유한다.",
+      "큐비트 두 개의 진폭표를 따라가며 얽힘과 측정 결과의 관계를 확인한다. 같은 벨 상태를 계속 쓰므로 복제할 수 없는 이유와 텔레포테이션 뒤의 보정까지 한 글에 둔다.",
     sharedGate:
-      "본문·장면·연습문제가 ad − bc의 0, ½, −½, 벨 상태 넷, 봉투 모형 50%, 일치 확률 0.5, 텔레포테이션 (0.6, 0.8)과 결과 11의 보정을 같은 값으로 쓰는지로 판정한다.",
+      "그림과 연습 문제가 같은 진폭표를 쓰는지 본다. ad − bc의 예가 0, ½, −½로 구별되는지 확인하고, 두 사람이 비교하기 전의 측정 결과와 비교한 뒤의 상관을 구분한다. 텔레포테이션에서는 입력 (0.6, 0.8)과 두 비트를 받은 뒤의 결과를 대조한다.",
   },
   "quantum/quantum-gates-and-reversible-circuits": {
     action: "keep",
@@ -6642,13 +6642,13 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "gpu/gpu-node-failure-triage-and-ettr": "06c40ec0c487b9af",
   "gpu/multi-cluster-gpu-queues": "e29bdf613dc9caa1",
   "isms-aml/sender-bound-tokens-dpop-mtls": "25f66b77afa3ef27",
-  "quantum/entanglement-no-cloning-teleportation": "9bad532a0156b752",
+  "quantum/entanglement-no-cloning-teleportation": "780d74fdf8b7c3a3",
   "quantum/fault-tolerant-gates-magic-states-decoders": "ac4296aec215f3b8",
   "quantum/interference-and-first-quantum-algorithms": "17e5002637d4382b",
   "quantum/quantum-error-correction-surface-code": "6270d91893bf61b1",
   "quantum/quantum-fourier-transform-and-phase-estimation": "c6a605fcc1143617",
   "quantum/quantum-gates-and-reversible-circuits": "db2abc12088b7360",
-  "quantum/qubit-amplitude-phase-measurement": "ef2e290942aa85c8",
+  "quantum/qubit-amplitude-phase-measurement": "3de90e6b70933279",
   "quantum/qubit-hardware-metrics-and-platforms": "400ec96efd1ff054",
   "quantum/reading-quantum-resource-estimates": "820a618654a66654",
   "quantum/shor-algorithm-circuit-and-cost": "608add16fee2f718",

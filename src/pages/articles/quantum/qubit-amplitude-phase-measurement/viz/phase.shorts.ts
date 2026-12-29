@@ -57,7 +57,7 @@ export const QUBIT_PHASE_SHORT: ShortExplainerSpec = {
         highlight: ["ra"],
       },
       takeaway: "A는 H 뒤에 **항상 0**이 나온다",
-      narration: "상태 A는 합이 1.41이고 차가 0이다. H 게이트를 지나면 0의 진폭만 1로 남으니 측정 A는 항상 0이다.",
+      narration: "상태 A의 두 진폭을 더하면 √2, 즉 약 1.41이고 차는 0이다. H 게이트를 거치면 0의 진폭만 1로 남아 측정 A에서는 항상 0이 나온다.",
       mentions: ["상태 A", "H 게이트", "측정 A"],
     },
     {
@@ -71,7 +71,7 @@ export const QUBIT_PHASE_SHORT: ShortExplainerSpec = {
         highlight: ["rb"],
       },
       takeaway: "B는 H 뒤에 **항상 1**이 나온다",
-      narration: "상태 B는 합이 0이고 차가 1.41이다. H 게이트를 지나면 1의 진폭만 남으니 측정 B는 항상 1이다.",
+      narration: "상태 B는 합이 0이고 차는 √2, 즉 약 1.41이다. H 게이트를 거치면 1의 진폭만 남아 측정 B에서는 항상 1이 나온다.",
       mentions: ["상태 B", "H 게이트", "측정 B"],
     },
     {
@@ -79,13 +79,13 @@ export const QUBIT_PHASE_SHORT: ShortExplainerSpec = {
       title: "확률이 같아도 상태는 다르다",
       subtitle: "다른 점은 두 진폭 사이의 각도",
       diagram: {
-        nodes: [A("진폭 +0.71, +0.71", "muted"), B("진폭 +0.71, −0.71", "muted"), HA, HB, RA("측정 A", "항상 0", "muted"), RB("측정 B", "항상 1", "muted"), { id: "end", label: "같은 확률, 다른 상태", role: "다른 점은 위상", x: C[0], y: R[3], w: 284, tone: "warn" }],
+        nodes: [A("진폭 +0.71, +0.71", "muted"), B("진폭 +0.71, −0.71", "muted"), HA, HB, RA("측정 A", "항상 0", "muted"), RB("측정 B", "항상 1", "muted"), { id: "end", label: "같은 확률, 다른 상태", role: "다른 점은 상대 위상", x: C[0], y: R[3], w: 284, tone: "warn" }],
         edges: [{ from: "a", to: "ha" }, { from: "b", to: "hb" }, { from: "ha", to: "ra" }, { from: "hb", to: "rb" }],
         highlight: ["end"],
       },
-      takeaway: "확률이 같아도 **위상**이 다르면 다른 상태다",
-      narration: "같은 확률, 다른 상태다. 바로 재면 반반으로 같아도 H 게이트 뒤에는 0과 1로 갈리고, 이 차이를 만든 것이 두 진폭 사이의 각도, 곧 위상이다.",
-      mentions: ["위상", "같은 확률, 다른 상태"],
+      takeaway: "바로 잴 때 확률이 같아도 **상대 위상**으로 두 상태를 구별할 수 있다",
+      narration: "같은 확률, 다른 상태다. 둘 다 바로 재면 반반이다. 두 진폭 사이의 각도인 상대 위상이 달라 H 게이트를 거치면 0과 1로 갈린다.",
+      mentions: ["상대 위상", "같은 확률, 다른 상태"],
     },
   ],
 };

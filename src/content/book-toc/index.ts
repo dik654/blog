@@ -1,5 +1,6 @@
 import { TEE_BOOK } from "./tee";
 import { CRYPTO_BOOK } from "./crypto";
+import { QUANTUM_BOOK } from "./quantum";
 import { ISMS_AML_BOOK } from "./isms-aml";
 import { SAAS_BOOK } from "./saas";
 import { AI_BOOK } from "./ai";
@@ -34,6 +35,7 @@ export const CATEGORY_BOOKS: Readonly<Partial<Record<string, CategoryBook>>> = {
   "isms-aml": ISMS_AML_BOOK,
   tee: TEE_BOOK,
   crypto: CRYPTO_BOOK,
+  quantum: QUANTUM_BOOK,
 };
 
 export function getCategoryBook(category: string): CategoryBook | undefined {

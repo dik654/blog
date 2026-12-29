@@ -15,7 +15,7 @@ const M = (tone: ShortNode["tone"] = "base"): ShortNode => ({ id: "m", label: "�
 export const BLOCH_SPHERE_SHORT: ShortExplainerSpec = {
   id: "bloch-sphere-tour",
   tag: "큐비트 하나 · 블로흐 구",
-  question: "구 위의 점으로 큐비트 하나를 어떻게 읽나?",
+  question: "구에서 측정 확률을 읽으려면?",
   scenes: [
     {
       label: "두 극",
@@ -23,7 +23,7 @@ export const BLOCH_SPHERE_SHORT: ShortExplainerSpec = {
       subtitle: "재면 확정되는 두 점",
       diagram: { nodes: [N("accent"), S("accent"), { id: "lat", label: "위도", role: "0과 1의 확률 비율", x: C[0], y: R[1], w: 284, tone: "muted" }], edges: [], highlight: ["n", "s"] },
       takeaway: "**북극**은 항상 0, **남극**은 항상 1이다",
-      narration: "북극은 0이 확정되는 상태이고 남극은 1이 확정되는 상태다. 그 사이의 위도, 곧 북극에서 내려온 각이 0과 1의 확률 비율을 정한다.",
+      narration: "북남 축으로 재면 북극에서는 항상 0, 남극에서는 항상 1이 나온다. 점의 위도에 따라 두 결과의 확률이 달라진다. 식에 쓰는 각도는 북극에서 그 점까지 내려온 각이다.",
       mentions: ["북극", "남극", "위도"],
     },
     {
@@ -82,7 +82,7 @@ export const BLOCH_SPHERE_SHORT: ShortExplainerSpec = {
         highlight: ["meas", "prob"],
       },
       takeaway: "**측정**은 고른 축 위의 높이로 확률을 정한다",
-      narration: "측정은 축 하나를 골라 화살표 끝이 그 축에서 얼마나 높은지 읽는다. 높이가 1이면 확률 1이고 0이면 반반이라, 적도의 점은 어느 극으로 재도 반반이다.",
+      narration: "측정 결과의 확률은 화살표 끝을 고른 축에 비췄을 때의 높이로 정한다. 높이가 1이면 확률은 1이고 0이면 반반이다. 적도 위의 점은 북남 축으로 재면 반반이다.",
       mentions: ["측정", "확률"],
     },
   ],

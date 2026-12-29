@@ -1,64 +1,70 @@
+import ShortExplainer from "@/components/viz/ShortExplainer";
+import { MATCH, NOSIGNAL } from "./viz/sectionHeads.shorts";
 import { Link } from "react-router-dom";
 
 const PROSE =
-  "prose prose-neutral prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
+  "prose prose-neutral [overflow-wrap:anywhere] prose-code:before:content-none prose-code:after:content-none max-w-none dark:prose-invert";
 
 /** 본문 대응: 3(measure) → 4(nosignal). 숫자는 ../entanglement-no-cloning-teleportation.tsx 머리 주석의 공유 숫자. */
 export default function Measure() {
   return (
     <>
       <section id="measure" data-teach-level="3" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">6. 벨 상태의 한쪽만 재면 다른 쪽이 정해지고, 다른 방향으로 재도 상관이 남습니다</h2>
+        <h2 className="mb-6 text-2xl font-bold">6. 두 큐비트에 모두 H를 걸어도 이 벨 쌍의 두 값은 같다</h2>
+        <ShortExplainer spec={MATCH} />
+
         <div className={PROSE}>
           <p className="leading-7">
-            벨 상태 (00 + 11)÷√2에서 첫 큐비트만 재면 0과 1이 반반으로 나옵니다. 0이 나왔다면 표에서 칸 00만 남고 진폭이 1로 다시 맞춰지므로 둘째 큐비트는 반드시 0이고, 1이 나왔다면 둘째는 반드시 1입니다.
+            벨 상태 (00 + 11)÷√2에서 첫 큐비트를 재면 0과 1이 반반으로 나온다. 0을 읽었다면 00만 남고 그 진폭이 1이 된다. 따라서 둘째를 같은 방향으로 재면 반드시 0이 나온다. 첫째가 1이면 11만 남으므로 둘째도 반드시 1이다.
           </p>
           <p className="leading-7">
-            여기까지만 보면 두 큐비트가 처음부터 같은 값을 정해 두고 있었다는 설명으로 충분해 보입니다. 같은 면이 나오게 맞춰 봉투 두 개에 넣은 동전 한 쌍도 한쪽을 열면 다른 쪽이 정해집니다. 그래서 상관이 있다는 것만으로는 얽힘이라 할 수 없습니다.
+            이 결과만 보면 두 값이 처음부터 같았다고 생각할 수 있다. 동전 두 개를 같은 면이 위로 오게 놓고 봉투에 하나씩 넣어도 한 봉투를 열면 다른 동전의 면을 알 수 있다. 두 값에 상관이 있다는 관찰만으로는 얽힘을 판정할 수 없다.
           </p>
           <p className="leading-7">
-            차이는 다른 방향으로 쟀을 때 드러납니다. 두 큐비트에 각각 H 게이트를 걸고 재면 어떨까요. 계산하면 (00 + 11)÷√2는 H를 둘 다 걸어도 같은 (00 + 11)÷√2로 돌아오므로, 이 방향으로 재도 두 결과는 항상 같습니다.
+            새 벨 쌍을 준비하고 두 큐비트에 각각 H를 걸어 측정 방향을 바꿔 보자. (00 + 11)÷√2에 H를 두 쪽 모두 걸면 다시 (00 + 11)÷√2가 된다. 이 방향에서도 두 결과는 항상 같다.
           </p>
           <p className="leading-7">
-            봉투 쪽은 사정이 다릅니다. 봉투에 적힌 것이 &ldquo;둘 다 0 또는 둘 다 1&rdquo;이라는 값 하나뿐이라면, 다른 방향으로 재는 순간 각 결과가 독립적으로 무작위가 되어 두 결과가 같을 확률은 50%입니다.
+            비교할 봉투 모형의 규칙을 정하자. 봉투에는 &ldquo;둘 다 0 또는 둘 다 1&rdquo;이라는 정보만 있다. 다른 방향으로 잴 때는 각자 독립적으로 0이나 1을 반반의 확률로 고른다고 가정한다. 이때 두 값이 같을 확률은 50%다.
           </p>
         </div>
-        <div className="my-6 overflow-x-auto">
-          <table className="w-full min-w-[30rem] border-collapse text-base">
+        <div className="my-6 min-w-0 [overflow-wrap:anywhere]">
+          <table className="w-full table-fixed border-collapse text-sm leading-6 sm:table-auto sm:text-base">
             <thead>
               <tr className="border-b text-left">
-                <th className="py-2 pr-3">재는 방향(둘 다)</th>
-                <th className="py-2 pr-3">벨 상태에서 결과가 같을 확률</th>
-                <th className="py-2">값 하나를 적어 둔 봉투 모형</th>
+                <th className="py-2 pr-1.5 sm:pr-3">양쪽의 측정 방향</th>
+                <th className="py-2 pr-1.5 sm:pr-3">이 벨 쌍의 일치 확률</th>
+                <th className="py-2">봉투 모형의 일치 확률</th>
               </tr>
             </thead>
             <tbody className="align-top">
-              <tr className="border-b"><td className="py-2 pr-3">0과 1 방향</td><td className="py-2 pr-3">100%</td><td className="py-2">100%</td></tr>
-              <tr className="border-b"><td className="py-2 pr-3">H를 건 뒤 재기</td><td className="py-2 pr-3">100%</td><td className="py-2">50%</td></tr>
+              <tr className="border-b"><td className="py-2 pr-1.5 sm:pr-3">0과 1 방향</td><td className="py-2 pr-1.5 sm:pr-3">100%</td><td className="py-2">100%</td></tr>
+              <tr className="border-b"><td className="py-2 pr-1.5 sm:pr-3">H를 건 뒤 재기</td><td className="py-2 pr-1.5 sm:pr-3">100%</td><td className="py-2">50%</td></tr>
             </tbody>
           </table>
         </div>
         <div className={PROSE}>
           <p className="leading-7">
-            이 표가 단순한 봉투 모형을 걸러냅니다. 다만 값을 더 많이 숨겨 두는 모든 모형까지 한 번에 배제하려면 방향을 여러 개 섞어 상관을 한 수로 요약하는 검사가 필요하고, 그것이 CHSH 검사입니다. 이 글은 그 검사를 계산하지 않고, 얽힘 기반 키 분배 글에서 쓸 때 다룹니다.
+            두 번째 줄을 보면 이 단순한 봉투 모형은 실험 결과를 설명하지 못한다. 더 많은 값을 미리 정해 두는 국소 모형까지 검토하려면 여러 방향을 섞어 측정하고 상관을 한 수로 요약하는 CHSH 검사가 필요하다. 그 계산은 얽힘을 이용한 키 분배를 다룰 때 살펴본다.
           </p>
         </div>
       </section>
 
       <section id="nosignal" data-teach-level="4" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-bold">7. 얽힘으로는 신호를 보낼 수 없습니다</h2>
+        <h2 className="mb-6 text-2xl font-bold">7. 밥의 기록만으로는 앨리스가 어떻게 쟀는지 알 수 없다</h2>
+        <ShortExplainer spec={NOSIGNAL} />
+
         <div className={PROSE}>
           <p className="leading-7">
-            한쪽을 재면 다른 쪽이 정해진다면 멀리 떨어진 두 사람이 이것으로 즉시 소식을 주고받을 수 있지 않을까요. 벨 쌍의 한쪽을 가진 앨리스가 무엇을 하든 다른 쪽을 가진 밥이 자기 큐비트만 보고 얻는 통계를 따져 봅니다.
+            앨리스와 밥이 벨 쌍 하나를 나눠 큐비트를 하나씩 갖는다. 앨리스가 측정 방향을 바꾸면 멀리 있는 밥에게 바로 소식을 보낼 수 있을까? 밥은 매번 0과 1 방향으로 자기 큐비트만 잰다고 가정하자.
           </p>
           <p className="leading-7">
-            앨리스가 0과 1 방향으로 재면 0과 1이 반반으로 나오고, 그때마다 밥의 큐비트는 같은 값으로 정해지니 밥이 0을 볼 확률은 ½입니다. H를 걸고 재면 밥의 큐비트는 두 상태 중 하나가 반반으로 되어 밥이 0과 1 방향으로 재도 역시 ½입니다. 아예 재지 않아도 칸 00의 진폭 제곱이 ½이므로 ½입니다.
+            앨리스가 같은 방향으로 재면 두 값이 일치하므로 밥이 0을 볼 확률은 ½이다. 앨리스가 H를 걸고 재면 밥의 큐비트는 두 상태 중 하나가 된다. 두 상태가 나올 확률은 반반이고, 어느 쪽도 밥이 0을 볼 확률은 ½이다. 앨리스가 재지 않아도 00의 진폭을 제곱하면 역시 ½이다.
           </p>
           <p className="leading-7">
-            세 경우 모두 밥이 보는 것은 같은 50대 50이어서 앨리스의 선택이 전혀 드러나지 않습니다. 같은 벨 쌍을 1,000번 만들어 밥이 재면 0이 500번 안팎(오차 16번 정도) 나오고, 앨리스가 무엇을 했든 다르지 않습니다.
+            세 경우 모두 밥에게는 0과 1이 50대 50으로 나온다. 같은 벨 쌍을 새로 준비해 1,000번 독립적으로 재면 밥이 0을 볼 횟수의 기댓값은 500번이다. 표준편차는 √(1,000×½×½)로 약 16번이다. 횟수가 이 정도 오르내려도 앨리스가 무엇을 했는지는 알 수 없다.
           </p>
           <p className="leading-7">
-            상관은 두 사람의 기록을 나란히 놓을 때만 보입니다. 앨리스가 자기 결과 1,000개를 고전 통신으로 밥에게 보내 맞대어 봐야 줄이 맞는 것이 확인되므로, 빛보다 빠른 전달이 아니고 얽힘을 쓰는 모든 프로토콜에 고전 채널이 반드시 붙습니다. <Link to="/cs/crypto/quantum-key-distribution">양자 키 분배</Link>도 같습니다.
+            상관을 보려면 두 사람의 기록을 맞춰 봐야 한다. 같은 방향으로 잰 앨리스의 결과 1,000개를 고전 통신으로 받아 순서대로 비교해야 밥도 두 값이 매번 같았음을 안다. 얽힘을 이렇게 활용하려면 고전 통신이 필요하므로 빛보다 빨리 소식을 전할 수 없다. <Link to="/cs/crypto/quantum-key-distribution">양자 키 분배</Link>도 마찬가지다.
           </p>
         </div>
       </section>

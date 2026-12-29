@@ -23716,11 +23716,11 @@ export const ARTICLE_EVIDENCE: Readonly<
     { kind: "보충 읽기", label: "SHARP 초록", href: "https://arxiv.org/abs/2512.10685", note: "2026-12-24 초록 확인. 한 장, 1초 미만, 미터 축척, LPIPS 25~34%·DISTS 21~43% 감소(저자 보고)" },
   ],
   "quantum/qubit-amplitude-phase-measurement": [
-    { kind: "보충 읽기", label: "Wikipedia · Bloch sphere", href: "https://en.wikipedia.org/wiki/Bloch_sphere", note: "2026-12-24 확인(요약 도구로 읽음). 상태를 θ와 φ로 쓰는 식, 전역 위상을 제거하면 상대 위상만 의미가 있다는 서술, 표면은 순수 상태이고 안쪽은 혼합 상태. 1차 자료가 아니라 보충 읽기" },
+    { kind: "보충 읽기", label: "Wikipedia · Bloch sphere", href: "https://en.wikipedia.org/wiki/Bloch_sphere", note: "2026-12-24에 요약 도구로 읽은 보충 자료다. 상태를 θ와 φ로 적는 식과 전역 위상을 빼면 상대 위상만 남는다는 설명을 확인했다. 구 표면은 순수 상태, 안쪽은 혼합 상태를 나타낸다. 1차 자료와는 구분한다." },
   ],
   "quantum/entanglement-no-cloning-teleportation": [
-    { kind: "공식 문서", label: "IBM Quantum Learning · Quantum teleportation", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/entanglement-in-action/quantum-teleportation", note: "2026-12-24 확인(요약 도구로 읽음). CNOT 뒤 H, 두 큐비트 측정, 고전 2비트, 반쪽의 결과가 1이면 X와 옮긴 큐비트의 결과가 1이면 Z, 네 결과 각 1/4" },
-    { kind: "보충 읽기", label: "Wikipedia · No-cloning theorem", href: "https://en.wikipedia.org/wiki/No-cloning_theorem", note: "2026-12-24 확인(요약 도구로 읽음). 내적 보존으로 겹침이 0 또는 1이어야 한다는 증명, 1982년 발표, 근사 복제 충실도 5/6. 1차 논문은 열지 못함" },
+    { kind: "공식 문서", label: "IBM Quantum Learning · Quantum teleportation", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/entanglement-in-action/quantum-teleportation", note: "2026-12-24에 요약 도구로 확인했다. CNOT과 H를 차례로 걸고 두 큐비트를 함께 재서 고전 2비트를 보낸다. 벨 쌍 반쪽이 1이면 X를, 옮길 큐비트가 1이면 Z를 건다. 네 결과의 확률은 각각 1/4이다." },
+    { kind: "보충 읽기", label: "Wikipedia · No-cloning theorem", href: "https://en.wikipedia.org/wiki/No-cloning_theorem", note: "2026-12-24에 요약 도구로 읽었다. 내적을 보존하면 겹침의 크기가 0 또는 1이어야 한다는 증명과 1982년 발표 사실, 근사 복제의 충실도 5/6을 확인했다. 1차 논문은 열지 못했다." },
   ],
   "quantum/quantum-gates-and-reversible-circuits": [
     { kind: "핵심 논문", label: "Ross·Selinger · Optimal ancilla-free Clifford+T approximation of z-rotations", href: "https://arxiv.org/abs/1403.2975", note: "2026-12-24 초록 확인. 보조 큐비트 없는 z회전의 오차 ε 근사에 T 약 3·log₂(1/ε)개. 원문 본문은 열지 않음" },

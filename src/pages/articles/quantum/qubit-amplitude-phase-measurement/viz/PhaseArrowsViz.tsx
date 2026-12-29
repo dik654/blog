@@ -11,7 +11,7 @@ const BAR_BASE = 170;
 
 const chip = (selected: boolean) =>
   cn(
-    "min-h-9 min-w-9 rounded-md border px-3 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary",
+    "min-h-11 min-w-11 rounded-md border px-1.5 sm:px-3 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary",
     selected ? "border-primary bg-primary/10 text-primary" : "border-border/70 text-muted-foreground hover:text-foreground",
   );
 
@@ -41,11 +41,11 @@ export default function PhaseArrowsViz() {
     <VizFrame
       eyebrow="화살표 더하기"
       title="각도가 벌어질수록 두 화살표의 합이 짧아진다"
-      description="H 뒤에 0이 나올 진폭은 길이 ½인 화살표 둘을 이어 붙인 합이다. 둘째 화살표를 φ만큼 돌려 보자."
+      description="H 뒤에 0이 나올 진폭은 길이 ½인 화살표 둘을 이어 붙인 합이다. 둘째 화살표를 φ만큼 돌리면 점선은 두 화살표의 합을, 오른쪽 막대는 0이 나올 확률을 보여 준다."
       note="둘째 진폭의 각도 φ만 바꾼 (1÷√2, e^(iφ)÷√2)의 계산이다. 합의 길이를 제곱하면 0이 나올 확률이고, 1이 나올 확률은 나머지다."
     >
       <div role="group" aria-label="둘째 진폭의 각도에 따른 H 뒤의 확률" className="min-w-0">
-        <div className="mb-3 flex flex-wrap items-center gap-2">
+        <div className="mb-3 flex flex-wrap items-center gap-1.5 sm:gap-2">
           {PRESETS.map((value) => (
             <button key={value} type="button" aria-pressed={phi === value} onClick={() => setPhi(value)} className={chip(phi === value)}>
               {value}도
@@ -53,7 +53,7 @@ export default function PhaseArrowsViz() {
           ))}
         </div>
         <label className="mb-3 flex items-center gap-3 text-sm text-muted-foreground">
-          <span className="w-16 shrink-0">φ = {phi}도</span>
+          <span className="w-24 shrink-0 tabular-nums">φ = {phi}도</span>
           <input
             type="range"
             min={0}
@@ -65,28 +65,30 @@ export default function PhaseArrowsViz() {
             className="min-w-0 flex-1 accent-primary"
           />
         </label>
-        <svg viewBox="0 0 320 200" className="mx-auto block w-full max-w-xl" role="img" aria-label={`φ=${phi}도일 때 화살표 둘의 합의 길이 ${length.toFixed(2)}`}>
+        <p className="mx-auto max-w-xl text-sm leading-6">파랑 ½ + 초록 ½ = 빨강 합</p>
+        <svg viewBox="0 0 320 184" className="mx-auto block w-full max-w-xl" role="img" aria-label={`φ=${phi}도일 때 화살표 둘의 합의 길이 ${length.toFixed(2)}`}>
           <line x1={10} x2={230} y1={ORIGIN.y} y2={ORIGIN.y} className="stroke-border" strokeWidth={1} />
           <line x1={ORIGIN.x} x2={tip1.x} y1={ORIGIN.y} y2={tip1.y} stroke="#2563eb" strokeWidth={1.25} />
           <polygon points={head(ORIGIN.x, ORIGIN.y, tip1.x, tip1.y)} fill="#2563eb" />
           {phi > 0 && (
             <path d={`M${tip1.x + 24} ${tip1.y} A24 24 0 0 0 ${arcEnd.x} ${arcEnd.y}`} fill="none" className="stroke-muted-foreground" strokeWidth={1} />
           )}
-          {phi > 0 && phi < 180 && (
-            <text x={tip1.x + 30} y={tip1.y - 6} fontSize={11} className="fill-muted-foreground">φ</text>
-          )}
           <line x1={tip1.x} y1={tip1.y - lift} x2={tip2.x} y2={tip2.y - lift} stroke="#059669" strokeWidth={1.25} />
           <polygon points={head(tip1.x, tip1.y - lift, tip2.x, tip2.y - lift)} fill="#059669" />
           <line x1={ORIGIN.x} y1={ORIGIN.y} x2={tip2.x} y2={tip2.y} stroke="#e11d48" strokeWidth={1.25} strokeDasharray="4 3" />
-          <text x={10} y={14} fontSize={12} className="fill-foreground font-semibold">파랑 ½ + 초록 ½ = 빨강 합</text>
-          <text x={10} y={196} fontSize={11} className="fill-foreground font-mono">합의 길이 cos(φ÷2) = {length.toFixed(2)}</text>
           <line x1={BAR_X - 20} x2={BAR_X + 40} y1={BAR_BASE} y2={BAR_BASE} className="stroke-border" strokeWidth={1} />
           <rect x={BAR_X - 10} y={BAR_BASE - probability * 120} width={40} height={probability * 120} fill="#e11d48" fillOpacity={0.8} />
-          <text x={BAR_X + 10} y={BAR_BASE - probability * 120 - 5} textAnchor="middle" fontSize={11} className="fill-foreground font-mono">
-            {Math.round(probability * 100)}%
-          </text>
-          <text x={BAR_X + 10} y={BAR_BASE + 14} textAnchor="middle" fontSize={11} className="fill-muted-foreground">0일 확률</text>
         </svg>
+        <dl className="mx-auto grid max-w-xl grid-cols-[minmax(0,1fr)_auto] items-end gap-3 text-sm leading-6 tabular-nums" aria-live="polite">
+          <div>
+            <dt>합의 길이 cos(φ÷2)</dt>
+            <dd className="font-bold">{length.toFixed(2)}</dd>
+          </div>
+          <div className="text-right">
+            <dt>0일 확률</dt>
+            <dd className="font-bold">{Math.round(probability * 100)}%</dd>
+          </div>
+        </dl>
       </div>
     </VizFrame>
   );
