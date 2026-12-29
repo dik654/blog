@@ -150,7 +150,7 @@ export const NAMES_SPEC: ShortExplainerSpec = {
         highlight: ["integ"],
       },
       takeaway: "**시장 통합**은 수익과 권력을 고르게 나누지 않는다",
-      narration: "식민 통치 아래 교통과 법, 무역이 지역 시장을 이은 과정이 시장 통합이다. 수익과 권력은 불균등 배분을 겪었다.",
+      narration: "식민 통치 아래 교통과 법, 무역이 지역 시장을 이은 과정이 시장 통합이다. 수익과 권력은 ‘불균등 배분’으로 갈렸다.",
       mentions: ["시장 통합", "식민 통치", "불균등 배분", "지역 시장"],
     },
     {
@@ -276,7 +276,7 @@ export const MECHANISM_SPEC: ShortExplainerSpec = {
         highlight: ["rule", "risk"],
       },
       takeaway: "**1991 뒤**에는 가격 신호와 위험이 함께 달라진다",
-      narration: "1991 뒤 환율과 수입 규칙이 바뀌면서 가격 신호와 외화 위험이 함께 변화를 겪는다.",
+      narration: "1991 뒤 환율과 수입 규칙이 바뀌면서 가격 신호와 외화 위험에 함께 변화가 온다.",
       mentions: ["1991 뒤", "함께 변화"],
     },
   ],

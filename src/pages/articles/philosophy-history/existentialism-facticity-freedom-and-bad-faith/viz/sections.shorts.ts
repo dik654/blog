@@ -128,7 +128,7 @@ export const PH_EXI_NEED: ShortExplainerSpec = {
     { label: "단정", title: "아무 응답도 못 한다고 하면", subtitle: "다른 쪽 실패",
       diagram: D([Q, TWO, FIX, BLAME, NONE]),
       takeaway: "**불가능 단정**은 남은 선택을 지운다",
-      narration: "어려운 조건을 이유로 불가능 단정을 하면 실제로 남은 선택과 연대의 가능성이 지워진다.",
+      narration: "어려운 조건을 이유로 불가능하다고 단정하면 실제로 남은 선택과 연대의 가능성이 지워진다.",
       mentions: ["불가능 단정"] },
   ],
 };
@@ -211,7 +211,7 @@ export const PH_EXI_LIMITS: ShortExplainerSpec = {
     { label: "저자", title: "저자 사이의 차이를 남긴다", subtitle: "존재론까지",
       diagram: D([L, WORD, WORK, AUTH]),
       takeaway: "**저자 차이**를 지우지 않는다",
-      narration: "저자 차이는 종교·정치·존재론에 걸쳐 있고 이를 남겨야 한다.",
+      narration: "저자 차이는 종교·정치·존재론에 걸쳐 있고 그 차이를 남겨 두어야 한다.",
       mentions: ["저자 차이"] },
     { label: "책임", title: "성공과 실패의 구호가 아니다", subtitle: "현실의 물음",
       diagram: D([L, WORD, WORK, AUTH, BAN, HIST]),

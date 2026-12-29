@@ -84,7 +84,7 @@ export const NEED_SPEC: ShortExplainerSpec = {
   scenes: [
     { label: "법정", title: "고향의 법정은 멀리 있다", subtitle: "바로 손쓰지 못한다", diagram: { nodes: [FAR, COURT], edges: [{ from: "court", to: "far", dashed: true }], highlight: ["court"] }, takeaway: "**고향의 법정**은 먼 계약에 늦다", narration: "먼 항구의 계약이 깨져도 고향의 법정이 바로 집행할 수 없다.", mentions: ["먼 항구의 계약", "고향의 법정"] },
     { label: "보증", title: "공동체의 평판이 받친다", subtitle: "상대를 찾고 분쟁을 푼다", diagram: { nodes: [FAR, COURT, REP], edges: [{ from: "court", to: "far", dashed: true }, { from: "rep", to: "far" }], pulses: [{ from: "rep", to: "far", kind: "request" }], highlight: ["rep"] }, takeaway: "**평판과 보증**이 거래를 잇는다", narration: "친족·동향 상인·종교 공동체의 평판과 보증이 거래 상대를 찾고 분쟁을 푼다.", mentions: ["평판과 보증"] },
-    { label: "그늘", title: "돕는 망이 밀어내기도 한다", subtitle: "통치자의 손도 있다", diagram: { nodes: [FAR, COURT, REP, HARM], edges: [{ from: "court", to: "far", dashed: true }, { from: "rep", to: "far" }, { from: "rep", to: "harm", dir: "none", dashed: true }], highlight: ["harm"] }, takeaway: "**배제와 몰수**도 같은 연결에서 나왔다", narration: "공동체는 바깥 사람을 밀어낼 수 있었고, 통치자는 갈등 때 재산을 몰수하기도 했다. 이 두 일을 배제와 몰수로 묶는다.", mentions: ["배제와 몰수"] },
+    { label: "그늘", title: "돕는 망이 밀어내기도 한다", subtitle: "통치자의 손도 있다", diagram: { nodes: [FAR, COURT, REP, HARM], edges: [{ from: "court", to: "far", dashed: true }, { from: "rep", to: "far" }, { from: "rep", to: "harm", dir: "none", dashed: true }], highlight: ["harm"] }, takeaway: "**배제와 몰수**도 같은 연결에서 나왔다", narration: "공동체는 바깥 사람을 밀어낼 수 있었고, 통치자는 갈등 때 재산을 몰수하기도 했다. 배제와 몰수라는 두 일이다.", mentions: ["배제와 몰수"] },
   ],
 };
 
@@ -115,8 +115,8 @@ export const COMPARE_SPEC: ShortExplainerSpec = {
   tag: "여행기 읽기",
   question: "다 직접 본 것일까?",
   scenes: [
-    { label: "내용", title: "한 필사본에 여러 말이 섞였다", subtitle: "실용 정보도 함께", diagram: { nodes: [MS, MIX], edges: [{ from: "ms", to: "mix" }], highlight: ["mix"] }, takeaway: "**필사본**의 문장은 모두 관찰이 아니다", narration: "마르코 폴로 여행기 필사본에는 섞인 내용, 곧 여행 보고와 전해 들은 말, 전설이 있다.", mentions: ["필사본", "섞인 내용"] },
-    { label: "손", title: "여러 손을 거쳐 남았다", subtitle: "저자만의 글이 아니다", diagram: { nodes: [MS, MIX, HANDS], edges: [{ from: "ms", to: "mix" }, { from: "hands", to: "mix" }], highlight: ["hands"] }, takeaway: "**겹친 손**이 내용에 층을 만든다", narration: "저자·구술 기록자·필사자·후대 소장 과정의 겹친 손이 있다.", mentions: ["겹친 손"] },
+    { label: "내용", title: "한 필사본에 여러 말이 섞였다", subtitle: "실용 정보도 함께", diagram: { nodes: [MS, MIX], edges: [{ from: "ms", to: "mix" }], highlight: ["mix"] }, takeaway: "**필사본**의 문장은 모두 관찰이 아니다", narration: "마르코 폴로 여행기 필사본에는 여행 보고와 전해 들은 말, 전설 같은 ‘섞인 내용’이 있다.", mentions: ["필사본", "섞인 내용"] },
+    { label: "손", title: "여러 손을 거쳐 남았다", subtitle: "저자만의 글이 아니다", diagram: { nodes: [MS, MIX, HANDS], edges: [{ from: "ms", to: "mix" }, { from: "hands", to: "mix" }], highlight: ["hands"] }, takeaway: "**겹친 손**이 내용에 층을 만든다", narration: "저자·구술 기록자·필사자·후대 소장 과정의 손이 겹쳐 있다.", mentions: ["겹친 손"] },
     { label: "대조", title: "다른 자료에 대 본다", subtitle: "정확도가 고르지 않다", diagram: { nodes: [MS, MIX, HANDS, CHECK], edges: [{ from: "ms", to: "mix" }, { from: "hands", to: "mix" }, { from: "check", to: "ms" }], pulses: [{ from: "check", to: "ms", kind: "request" }], highlight: ["check"] }, takeaway: "**대조 자료** 없이 전부 믿지 않는다", narration: "13세기 유라시아의 모든 지역이 같은 정확도는 아니므로 대조 자료가 필요하다.", mentions: ["대조 자료"] },
   ],
 };

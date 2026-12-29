@@ -168,7 +168,7 @@ export const PH_NYAYA_MECHANISM: ShortExplainerSpec = {
     { label: "권리", title: "권리 종류와 시작 시점을 적는다", subtitle: "‘것’을 풀어 쓰기",
       diagram: D([CLAIM("B 경작권 5년"), P1, P2], [E("claim", "narrow"), E("narrow", "right")]),
       takeaway: "**권리 적기**에서 경작권 5년을 기록한다",
-      narration: "권리 적기에서는 경작권 5년이라는 종류와 그 시작 시점을 함께 남긴다.",
+      narration: "권리를 적을 때는 경작권 5년이라는 종류와 그 시작 시점을 함께 남긴다.",
       mentions: ["권리 적기", "경작권 5년"] },
     { label: "검사", title: "틀린 관계를 알아도 원인은 남는다", subtitle: "증거를 따로 확인",
       diagram: D([CLAIM("B 경작권 5년"), P1, P2, P3], [E("claim", "narrow"), E("narrow", "right"), E("right", "check")]),
@@ -254,7 +254,7 @@ export const PH_NYAYA_LIMITS: ShortExplainerSpec = {
     { label: "전제", title: "대응되지 않는 것도 적는다", subtitle: "번역의 기록",
       diagram: D([CLAIM("B는 아난드 것"), L1, L2, L3], [E("claim", "rival"), E("rival", "symbol"), E("symbol", "lost")]),
       takeaway: "**빠지는 전제**를 번역 옆에 남긴다",
-      narration: "원문의 인식론·해탈·논쟁 제도는 빠지는 전제가 될 수 있어 함께 기록한다.",
+      narration: "원문의 인식론·해탈·논쟁 제도는 빠뜨리기 쉬운 전제라서 함께 기록한다.",
       mentions: ["빠지는 전제"] },
   ],
 };

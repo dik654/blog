@@ -82,7 +82,7 @@ export const PICTURE_SPEC: ShortExplainerSpec = {
   scenes: [
     { label: "결정론", title: "결정론은 세계에 관한 주장이다", subtitle: "형이상학", diagram: { nodes: [Q, DET, FIX], edges: [link("det", "fix")], highlight: ["det", "fix"] }, takeaway: "**결정론**은 뒤의 일까지 정해진다는 주장이다", narration: "결정론은 한 시점의 세계 상태와 자연 법칙이 주어지면 뒤의 일이 정해진다고 말한다.", mentions: ["결정론", "뒤의 일"] },
     { label: "강제", title: "강제는 사람 사이의 조건이다", subtitle: "비용과 이유를 꺾는다", diagram: { nodes: [Q, DET, FIX, FORCE, BENT], edges: [link("det", "fix"), link("force", "bent")], highlight: ["force", "bent"] }, takeaway: "**강제**는 위협이나 힘으로 **이유 체계**를 꺾는다", narration: "강제는 다른 사람이 위협이나 힘으로 선택 비용과 이유 체계를 꺾는 관계적 조건이다.", mentions: ["강제", "이유 체계"] },
-    { label: "입장", title: "결정론 아래 통제를 두고 갈린다", subtitle: "어느 쪽도 여기서 정하지 않는다", diagram: { nodes: [Q, DET, FIX, FORCE, BENT, COMPAT, INCOMPAT], edges: [link("det", "fix"), link("force", "bent"), tie("compat", "incompat")], highlight: ["compat", "incompat"] }, takeaway: "**능력은 남음**과 **거짓이어야**가 맞선다", narration: "결정론이 참이어도 능력은 남음이라는 입장과, 진짜 대안에는 결정론이 거짓이어야 한다는 입장이 있다.", mentions: ["능력은 남음", "거짓이어야"] },
+    { label: "입장", title: "결정론 아래 통제를 두고 갈린다", subtitle: "어느 쪽도 여기서 정하지 않는다", diagram: { nodes: [Q, DET, FIX, FORCE, BENT, COMPAT, INCOMPAT], edges: [link("det", "fix"), link("force", "bent"), tie("compat", "incompat")], highlight: ["compat", "incompat"] }, takeaway: "**능력은 남음**과 **거짓이어야**가 맞선다", narration: "결정론이 참이어도 능력은 남는다는 입장과, 진짜 대안에는 결정론이 거짓이어야 한다는 입장이 있다.", mentions: ["능력은 남음", "거짓이어야"] },
   ],
 };
 
@@ -100,8 +100,8 @@ export const NEED_SPEC: ShortExplainerSpec = {
   question: "통제가 왜 필요할까?",
   scenes: [
     { label: "구실", title: "책임을 묻는 일이 하는 것", subtitle: "피해·규칙·관계", diagram: { nodes: [WHY, HARM, RULE], edges: [link("why", "harm"), link("harm", "rule")], highlight: ["harm", "rule"] }, takeaway: "**책임 묻기**는 규칙과 관계를 지키는 구실을 한다", narration: "책임 묻기에는 피해 확인이라는 구실이 있고, 규칙을 지키게 하며 관계를 고치는 구실도 있다.", mentions: ["책임 묻기", "피해 확인"] },
-    { label: "과잉", title: "통제 밖까지 똑같이 비난하면", subtitle: "잃는 것 둘", diagram: { nodes: [WHY, HARM, RULE, ALLB, GROW], edges: [link("why", "harm"), link("harm", "rule"), link("why", "allb"), link("allb", "grow")], highlight: ["allb", "grow"] }, takeaway: "**모두 비난**은 공정성을 잃고 능력도 **못 키움**", narration: "어찌할 수 없던 결과까지 모두 비난하면 공정성을 잃고, 이유에 반응하는 능력은 못 키움으로 남는다.", mentions: ["모두 비난", "못 키움"] },
-    { label: "면책", title: "원인만 보고 책임을 없애면", subtitle: "반대쪽의 손실", diagram: { nodes: [WHY, HARM, RULE, ALLB, GROW, NONE, LOST], edges: [link("why", "harm"), link("harm", "rule"), link("why", "allb"), link("allb", "grow"), link("none", "lost")], highlight: ["none", "lost"] }, takeaway: "**모두 면책**하면 **흐려지는 차이**가 생긴다", narration: "원인이 있었다고 모두 면책하면 숙고·약속·교육·예방이 만드는 흐려지는 차이를 설명하기 어렵다.", mentions: ["모두 면책", "흐려지는 차이"] },
+    { label: "과잉", title: "통제 밖까지 똑같이 비난하면", subtitle: "잃는 것 둘", diagram: { nodes: [WHY, HARM, RULE, ALLB, GROW], edges: [link("why", "harm"), link("harm", "rule"), link("why", "allb"), link("allb", "grow")], highlight: ["allb", "grow"] }, takeaway: "**모두 비난**은 공정성을 잃고 능력도 **못 키움**", narration: "어찌할 수 없던 결과까지 모두 비난하면 공정성을 잃고, 이유에 반응하는 능력은 키우지 못한다.", mentions: ["모두 비난", "못 키움"] },
+    { label: "면책", title: "원인만 보고 책임을 없애면", subtitle: "반대쪽의 손실", diagram: { nodes: [WHY, HARM, RULE, ALLB, GROW, NONE, LOST], edges: [link("why", "harm"), link("harm", "rule"), link("why", "allb"), link("allb", "grow"), link("none", "lost")], highlight: ["none", "lost"] }, takeaway: "**모두 면책**하면 **흐려지는 차이**가 생긴다", narration: "원인이 있었다고 모두 면책하면 숙고·약속·교육·예방이 만드는 차이가 흐려져 설명하기 어렵다.", mentions: ["모두 면책", "흐려지는 차이"] },
   ],
 };
 
@@ -136,7 +136,7 @@ export const SOURCE_SPEC: ShortExplainerSpec = {
   tag: "원전",
   question: "자유를 증명했을까?",
   scenes: [
-    { label: "구분", title: "달린 것과 다 안 달린 것", subtitle: "고대의 실천 철학", diagram: { nodes: [BOOK, MINE, OTHER], edges: E_EDGES, highlight: ["mine", "other"] }, takeaway: "**우리에게 달림**과 **다 안 달림**을 가른다", narration: "에픽테토스는 판단·욕구·혐오를 우리에게 달림으로, 몸·평판·지위를 다 안 달림으로 둔다.", mentions: ["에픽테토스", "우리에게 달림", "다 안 달림"] },
+    { label: "구분", title: "달린 것과 다 안 달린 것", subtitle: "고대의 실천 철학", diagram: { nodes: [BOOK, MINE, OTHER], edges: E_EDGES, highlight: ["mine", "other"] }, takeaway: "**우리에게 달림**과 **다 안 달림**을 가른다", narration: "에픽테토스는 판단·욕구·혐오를 우리에게 달린 것으로, 몸·평판·지위를 우리에게 다 달려 있지는 않은 것으로 둔다.", mentions: ["에픽테토스", "우리에게 달림", "다 안 달림"] },
     { label: "지침", title: "결과보다 판단과 대응에 힘쓴다", subtitle: "쓰임새", diagram: { nodes: [BOOK, MINE, OTHER, AIM], edges: [...E_EDGES, link("book", "aim")], highlight: ["aim"] }, takeaway: "이 구분은 **실천 지침**이다", narration: "결과를 통째로 쥐려 하지 말라는 실천 지침이다.", mentions: ["실천 지침"] },
     { label: "한계", title: "결정론 문제까지 풀지는 않는다", subtitle: "이 글의 적용 범위", diagram: { nodes: [BOOK, MINE, OTHER, AIM, PROOF, WARE], edges: [...E_EDGES, link("book", "aim"), tie("other", "proof"), link("aim", "ware")], highlight: ["proof", "ware"] }, takeaway: "**창고에 적용**할 때도 자유의 증명으로 쓰지 않는다", narration: "지침만으로 형이상학 문제는 풀리지 않는다. 창고에 적용할 때는 직원이 조절할 수 있던 범위를 묻는 출발점으로만 쓴다.", mentions: ["형이상학 문제", "창고에 적용"] },
   ],
@@ -154,7 +154,7 @@ export const LIMITS_SPEC: ShortExplainerSpec = {
   tag: "오해 둘",
   question: "우연이면 자유로울까?",
   scenes: [
-    { label: "무작위", title: "우연히 정해져도 내가 이끈 것은 아니다", subtitle: "첫째 오해", diagram: { nodes: [FREEQ, RAND, LEAD], edges: [link("rand", "lead")], highlight: ["rand", "lead"] }, takeaway: "**무작위 사건**이 통제를 늘리는지는 따로 따진다", narration: "무작위 사건으로 정해진 선택이라고 해서 내가 이끔?에 곧바로 그렇다고 답할 수는 없다.", mentions: ["무작위 사건", "내가 이끔?"] },
+    { label: "무작위", title: "우연히 정해져도 내가 이끈 것은 아니다", subtitle: "첫째 오해", diagram: { nodes: [FREEQ, RAND, LEAD], edges: [link("rand", "lead")], highlight: ["rand", "lead"] }, takeaway: "**무작위 사건**이 통제를 늘리는지는 따로 따진다", narration: "무작위 사건으로 정해진 선택이라고 해서 ‘내가 이끔?’이라는 물음에 곧바로 그렇다고 답할 수는 없다.", mentions: ["무작위 사건", "내가 이끔?"] },
     { label: "느낌", title: "느끼는 동안에도 압력은 작동한다", subtitle: "둘째 오해", diagram: { nodes: [FREEQ, RAND, LEAD, FEEL, HIDE], edges: [link("rand", "lead"), link("feel", "hide")], highlight: ["feel", "hide"] }, takeaway: "**자유의 느낌**은 자료지만 완전한 증명은 아니다", narration: "자유의 느낌이 있어도 중독·조종·무지·사회적 압력 같은 숨은 압력이 작동할 수 있다.", mentions: ["자유의 느낌", "숨은 압력"] },
     { label: "함께", title: "여러 자료를 함께 놓는다", subtitle: "책임 판단", diagram: { nodes: [FREEQ, RAND, LEAD, FEEL, HIDE, ALLX], edges: [link("rand", "lead"), link("feel", "hide"), link("hide", "allx")], highlight: ["allx"] }, takeaway: "**함께 보기**에는 느낌, 반응, 대안, 강제, 기록이 든다", narration: "함께 보기는 느낌, 이유 반응, 대안, 강제와 실제 통제 기록을 같이 놓는 일이다.", mentions: ["함께 보기"] },
   ],

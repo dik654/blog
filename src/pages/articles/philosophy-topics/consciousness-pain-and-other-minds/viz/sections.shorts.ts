@@ -106,7 +106,7 @@ export const SOURCE_SHORT: ShortExplainerSpec = {
   scenes: flow([
     { claim: "의식은 하나?", add: ["phen", "현상적 의식", "경험의 질감"], label: "질감", title: "경험의 질적인 면", subtitle: "첫째 뜻", takeaway: "**현상적 의식**은 질적인 면을 가리킨다.", narration: "의식 연구는 여러 뜻을 구분한다. 경험의 질적인 면은 현상적 의식이다.", mentions: ["현상적 의식"] },
     { claim: "쓸 수 있나?", add: ["access", "접근 의식", "추론·행동에 씀"], label: "접근", title: "정보를 쓸 수 있는 상태", subtitle: "블록, 1995년", takeaway: "**접근 의식**은 쓸 수 있음을 가리킨다.", narration: "정보를 추론과 행동에 쓸 수 있는 상태는 네드 블록이 1995년 논문에서 접근 의식이라 불렀다.", mentions: ["접근 의식"] },
-    { claim: "분류면 끝?", add: ["gap", "남는 설명", "왜 그 느낌인가"], label: "한계", title: "분류가 설명의 끝은 아니다", subtitle: "신경 연구와 철학", takeaway: "**남는 설명**은 신경 활동 찾기와 다르다.", narration: "보고와 함께 나타나는 신경 활동을 찾아도, 왜 그 활동에 바로 그 느낌이 따르는지는 남는 설명이다.", mentions: ["남는 설명"] },
+    { claim: "분류면 끝?", add: ["gap", "남는 설명", "왜 그 느낌인가"], label: "한계", title: "분류가 설명의 끝은 아니다", subtitle: "신경 연구와 철학", takeaway: "**남는 설명**은 신경 활동 찾기와 다르다.", narration: "보고와 함께 나타나는 신경 활동을 찾아도, 왜 그 활동에 바로 그 느낌이 따르는지는 설명되지 않은 채 남는다.", mentions: ["남는 설명"] },
   ]),
 };
 

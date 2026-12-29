@@ -62,8 +62,8 @@ export const NEED_SPEC: ShortExplainerSpec = {
   tag: "낯선 약속",
   question: "기록만 있으면 될까?",
   scenes: [
-    { label: "증거", title: "모르는 사이를 기록이 잇는다", subtitle: "분쟁의 범위를 줄인다", diagram: { nodes: [OWE, NOTE], edges: [{ from: "owe", to: "note" }], pulses: [{ from: "owe", to: "note", kind: "request" }], highlight: ["note"] }, takeaway: "**남기는 것**이 분쟁의 범위를 줄인다", narration: "도시에서는 서로 모름이 흔해 날짜·수량·담보·증인이 남기는 것이 된다.", mentions: ["서로 모름", "남기는 것"] },
-    { label: "불리", title: "읽지 못하면 도리어 묶인다", subtitle: "기록의 반대쪽", diagram: { nodes: [OWE, NOTE, BOUND], edges: [{ from: "owe", to: "note" }, { from: "note", to: "bound", dashed: true }], highlight: ["bound"] }, takeaway: "**불리한 묶임**도 기록에서 생길 수 있다", narration: "글을 이해하지 못한 당사자에게 기록은 불리한 묶임이 될 수 있다.", mentions: ["불리한 묶임"] },
+    { label: "증거", title: "모르는 사이를 기록이 잇는다", subtitle: "분쟁의 범위를 줄인다", diagram: { nodes: [OWE, NOTE], edges: [{ from: "owe", to: "note" }], pulses: [{ from: "owe", to: "note", kind: "request" }], highlight: ["note"] }, takeaway: "**남기는 것**이 분쟁의 범위를 줄인다", narration: "도시에서는 ‘서로 모름’이 흔해 날짜·수량·담보·증인을 남긴다.", mentions: ["서로 모름", "남기는 것"] },
+    { label: "불리", title: "읽지 못하면 도리어 묶인다", subtitle: "기록의 반대쪽", diagram: { nodes: [OWE, NOTE, BOUND], edges: [{ from: "owe", to: "note" }, { from: "note", to: "bound", dashed: true }], highlight: ["bound"] }, takeaway: "**불리한 묶임**도 기록에서 생길 수 있다", narration: "글을 이해하지 못한 당사자에게 기록은 불리하게 옭아매는 것이 될 수 있다.", mentions: ["불리한 묶임"] },
     { label: "판단문", title: "새긴 글만으로는 다 모른다", subtitle: "재판 문서와 함께 읽는다", diagram: { nodes: [OWE, NOTE, BOUND, N("stone", "새긴 판단문", "지위와 손해", C[0], R[2], "store"), N("real", "재판 문서", "지역 관습도", C[0], R[3])], edges: [{ from: "owe", to: "note" }, { from: "note", to: "bound", dashed: true }, { from: "stone", to: "real", dir: "both" }], highlight: ["stone", "real"] }, takeaway: "**새긴 판단문**과 **재판 문서**를 견준다", narration: "새긴 판단문이 모든 사건에 적용됐다고 볼 수는 없어 재판 문서와 지역 관습을 함께 읽는다.", mentions: ["새긴 판단문", "재판 문서"] },
   ],
 };
@@ -94,7 +94,7 @@ export const SOURCE_SPEC: ShortExplainerSpec = {
   scenes: [
     { label: "품목", title: "전령에게 줄 몫이 적혔다", subtitle: "메트로폴리탄박물관 소장", diagram: { nodes: [MET, RATION], edges: [{ from: "met", to: "ration" }], highlight: ["ration"] }, takeaway: "**배급 품목**은 맥주·빵·기름·양파다", narration: "신수메르 점토판에는 전령에게 줄 배급 품목이 적혔다.", mentions: ["신수메르 점토판", "배급 품목"] },
     { label: "날짜", title: "날짜가 함께 남았다", subtitle: "사람과 물자의 이동", diagram: { nodes: [MET, RATION, DATE], edges: [{ from: "met", to: "ration" }, { from: "ration", to: "date" }], highlight: ["date"] }, takeaway: "**연·월·일**로 이동을 날짜별로 확인한다", narration: "연·월·일이 함께 적혀 도시 조직이 사람과 물자의 이동을 확인한 방식이 보인다.", mentions: ["연·월·일"] },
-    { label: "범위", title: "한 행정의 특정 거래다", subtitle: "다른 판을 모아야 한다", diagram: { nodes: [MET, RATION, DATE, N("limit", "대표 못 함", "전체 식단·대우", C[0], R[2], "warn")], edges: [{ from: "met", to: "ration" }, { from: "ration", to: "date" }, { from: "met", to: "limit", dashed: true }], highlight: ["limit"] }, takeaway: "판 하나는 도시 전체를 **대표 못 함**", narration: "도시 전체의 식단이나 모든 노동자의 대우는 대표 못 함이다. 출토 맥락과 다른 판이 필요하다.", mentions: ["대표 못 함"] },
+    { label: "범위", title: "한 행정의 특정 거래다", subtitle: "다른 판을 모아야 한다", diagram: { nodes: [MET, RATION, DATE, N("limit", "대표 못 함", "전체 식단·대우", C[0], R[2], "warn")], edges: [{ from: "met", to: "ration" }, { from: "ration", to: "date" }, { from: "met", to: "limit", dashed: true }], highlight: ["limit"] }, takeaway: "판 하나는 도시 전체를 **대표 못 함**", narration: "도시 전체의 식단이나 모든 노동자의 대우는 대표하지 못한다. 출토 맥락과 다른 판이 필요하다.", mentions: ["대표 못 함"] },
   ],
 };
 

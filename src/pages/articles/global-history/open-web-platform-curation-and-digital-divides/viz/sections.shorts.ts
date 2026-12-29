@@ -112,7 +112,7 @@ export const LIMITS_SPEC: ShortExplainerSpec = {
   ["vary", "다른 조건", "나라마다 다름"], ["act", "이용자", "거부·우회"],
 ], [[0, 2], [2, 3]], [
   { count: 2, fresh: 2, label: "추계", title: "오프라인인 사람이 남아 있다", subtitle: "ITU의 2025년 추계", takeaway: "**온라인** 옆에 **22억 명**의 오프라인이 있다", narration: "ITU는 2025년에 약 60억 명이 온라인, 22억 명이 오프라인이라고 추계했다.", mentions: ["온라인", "22억 명", "오프라인"] },
-  { count: 3, fresh: 1, label: "온라인 속", title: "온라인이라도 조건은 다르다", subtitle: "국가별 차이", takeaway: "**다른 조건**은 접속한 사람 사이에도 있다", narration: "접속 뒤에도 다른 조건이 있다. 차단·언어·결제·기기·플랫폼 점유율이 나라마다 다름을 봐야 한다.", mentions: ["다른 조건", "나라마다 다름"] },
+  { count: 3, fresh: 1, label: "온라인 속", title: "온라인이라도 조건은 다르다", subtitle: "국가별 차이", takeaway: "**다른 조건**은 접속한 사람 사이에도 있다", narration: "접속 뒤에도 다른 조건이 있다. 차단·언어·결제·기기·플랫폼 점유율이 ‘나라마다 다름’을 봐야 한다.", mentions: ["다른 조건", "나라마다 다름"] },
   { count: 4, fresh: 1, label: "이용자", title: "이용자는 받기만 하지 않는다", subtitle: "통제의 한계", takeaway: "**이용자**의 거부·우회는 완전한 통제와 다른 장면이다", narration: "이용자는 정보를 공유하고 거부·우회도 한다. 정보 권력은 크지만 완전한 통제는 아니다.", mentions: ["이용자", "거부·우회"] },
   ]),
 };

@@ -111,7 +111,7 @@ export const GITA_PICTURE: ShortExplainerSpec = {
       subtitle: "수단과 현재의 행위",
       diagram: { nodes: [CLAIM("무엇을 끊나"), N("means", "수단 안 가림", "끊는다", C[1], R[0], "warn"), N("late", "먼 보상", "현재를 망침", C[1], R[1], "warn")], ...link("claim", "means"), highlight: ["means", "late"] },
       takeaway: "**수단 안 가림**과 **먼 보상** 탓의 흔들림을 끊는 태도다",
-      narration: "무집착은 결과를 위해 수단 안 가림으로 가거나, 아직 오지 않은 먼 보상 때문에 지금의 올바른 행위를 망치는 연결을 끊는 태도에 가깝다.",
+      narration: "무집착은 결과를 위해 수단을 가리지 않는 쪽으로 가거나, 아직 오지 않은 먼 보상 때문에 지금의 올바른 행위를 망치는 연결을 끊는 태도에 가깝다.",
       mentions: ["수단 안 가림", "먼 보상"],
     },
   ],

@@ -136,7 +136,7 @@ export const COUNTED_SPEC: ShortExplainerSpec = {
         [["record", "unit"], ["unit", "count"], ["count", "zero"]],
       ),
       takeaway: "**끝 네 자리**의 0은 딱 그만큼이라는 뜻이 아니다",
-      narration: "170만의 끝 네 자리는 그 자리에 정보 없음을 뜻한다.",
+      narration: "170만의 끝 네 자리는 ‘정보 없음’이라는 뜻이다.",
       mentions: ["끝 네 자리", "정보 없음"],
     },
   ],
@@ -153,7 +153,7 @@ export const HANDOFF_SPEC: ShortExplainerSpec = {
       subtitle: "측정한 숫자",
       diagram: draw([record("170만"), box("measure", "잰 수", "얼마나 있나", 1, 1, "store")], [["record", "measure"]]),
       takeaway: "**잰 수**에는 맞고 틀림을 물을 수 있다",
-      narration: "170만은 얼마나 있는지를 재려고 적은 잰 수다.",
+      narration: "170만은 얼마나 있는지를 재어서 적은 수다.",
       mentions: ["170만", "잰 수"],
     },
     {

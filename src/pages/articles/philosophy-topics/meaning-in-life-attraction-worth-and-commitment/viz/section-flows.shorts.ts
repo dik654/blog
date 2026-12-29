@@ -117,7 +117,7 @@ export const MN_NAMES_SHORT: ShortExplainerSpec = {
   scenes: [
     { label: "두 조건", title: "마음 쪽과 좋음 쪽", subtitle: "끌림과 가치", diagram: names(2), takeaway: "**객관적 가치**는 지금의 선호와 별개로 본다", narration: "주관적 끌림은 활동을 자기 것으로 여기고 관심과 만족을 느끼는 조건이다. 객관적 가치는 지식·우정처럼 추구할 이유가 있다고 평가되는 좋음이다.", mentions: ["주관적 끌림", "객관적 가치"] },
     { label: "결합", title: "둘이 함께 있어야 한다는 입장", subtitle: "결합 관점", diagram: names(3), takeaway: "**결합 관점**은 끌림과 가치를 함께 요구한다", narration: "결합 관점은 마음이 끌리는 참여와 가치 있는 대상이 함께 있어야 의미가 생긴다고 본다.", mentions: ["결합 관점"] },
-    { label: "논쟁", title: "이름이 판단을 대신하지 않는다", subtitle: "남는 물음", diagram: names(4), takeaway: "이름을 붙여도 **남는 논쟁**은 그대로다", narration: "무엇이 객관적으로 가치 있는지, 얼마만큼의 끌림이 필요한지는 남는 논쟁이다.", mentions: ["남는 논쟁"] },
+    { label: "논쟁", title: "이름이 판단을 대신하지 않는다", subtitle: "남는 물음", diagram: names(4), takeaway: "이름을 붙여도 **남는 논쟁**은 그대로다", narration: "무엇이 객관적으로 가치 있는지, 얼마만큼의 끌림이 필요한지는 여전히 논쟁거리다.", mentions: ["남는 논쟁"] },
   ],
 };
 

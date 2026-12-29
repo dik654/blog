@@ -52,7 +52,7 @@ export const LE_PICTURE_SHORT: ShortExplainerSpec = {
   tag: "갈린 학단",
   question: "모두 같은 생각?",
   scenes: grow("검증되면 뜻 있음", [
-    { box: ["함께 한 일", "과학 언어 정리"], from: 0, label: "공통", title: "언어를 또렷하게", subtitle: "슐리크·카르납·노이라트", takeaway: "**함께 한 일**은 **과학 언어 정리**였다", narration: "검증되면 뜻 있음이라는 구호 뒤에서 이들이 함께 한 일은 새 논리학으로 과학 언어 정리를 하는 것이었다.", mentions: ["검증되면 뜻 있음", "함께 한 일", "과학 언어 정리"] },
+    { box: ["함께 한 일", "과학 언어 정리"], from: 0, label: "공통", title: "언어를 또렷하게", subtitle: "슐리크·카르납·노이라트", takeaway: "**함께 한 일**은 **과학 언어 정리**였다", narration: "‘검증되면 뜻 있음’이라는 구호 뒤에서 이들이 함께 한 일은 새 논리학으로 과학의 언어를 정리하는 것이었다.", mentions: ["검증되면 뜻 있음", "함께 한 일", "과학 언어 정리"] },
     { box: ["관찰 기록", "개인·공적 문장"], from: 0, label: "갈림", title: "무엇을 기록으로 삼나", subtitle: "첫째 이견", takeaway: "**관찰 기록**을 두고 **개인·공적 문장**으로 갈렸다", narration: "관찰 기록을 개인의 경험으로 둘지 공적으로 검사할 문장으로 둘지, 곧 개인·공적 문장 사이에서 갈렸다.", mentions: ["관찰 기록", "개인·공적 문장"] },
     { box: ["과학 통일", "물리 언어 여부"], from: 0, label: "통일", title: "물리학의 말로?", subtitle: "둘째 이견", takeaway: "**과학 통일**에서도 **물리 언어 여부**가 갈렸다", narration: "과학 통일을 물리학의 언어로 할지, 곧 물리 언어 여부를 두고도 의견이 달랐다.", mentions: ["과학 통일", "물리 언어 여부"] },
     { box: ["망명 이후", "영미 과학철학"], from: 2, label: "이동", title: "흩어지며 퍼진다", subtitle: "전쟁과 그 뒤", takeaway: "**망명 이후** **영미 과학철학**에 큰 영향을 남겼다", narration: "나치즘과 전쟁으로 흩어진 망명 이후, 이 흐름은 영미 과학철학에 큰 영향을 남겼다.", mentions: ["망명 이후", "영미 과학철학"] },
@@ -65,7 +65,7 @@ export const LE_NEED_SHORT: ShortExplainerSpec = {
   question: "다 못 보면 빈말?",
   scenes: grow("금속은 열에 팽창", [
     { box: ["모든 금속", "과거·미래까지"], from: 0, label: "문장", title: "모든 금속을 말한다", subtitle: "보편 문장", takeaway: "**모든 금속**은 **과거·미래까지** 가리킨다", narration: "금속은 열에 팽창한다는 문장은 모든 금속, 곧 과거·미래까지를 말한다.", mentions: ["금속은 열에 팽창", "모든 금속", "과거·미래까지"] },
-    { box: ["완전 검증", "법칙이 밀려남", "warn"], from: 1, label: "문제", title: "한 번에 다 볼 수 없다", subtitle: "완전 검증의 벽", takeaway: "**완전 검증**만 요구하면 **법칙이 밀려남**", narration: "뜻의 조건을 완전 검증에만 묶으면 과학 법칙이 밀려남을 피할 수 없다. 법칙이 밀려남이 문제다.", mentions: ["완전 검증", "법칙이 밀려남"] },
+    { box: ["완전 검증", "법칙이 밀려남", "warn"], from: 1, label: "문제", title: "한 번에 다 볼 수 없다", subtitle: "완전 검증의 벽", takeaway: "**완전 검증**만 요구하면 **법칙이 밀려남**", narration: "뜻의 조건을 완전 검증에만 묶으면 과학 법칙이 밀려나는 문제를 피할 수 없다.", mentions: ["완전 검증", "법칙이 밀려남"] },
     { box: ["확인", "지지의 정도"], from: 0, label: "전환", title: "얼마나 지지하는가", subtitle: "카르납 등", takeaway: "**확인**은 **지지의 정도**를 따진다", narration: "그래서 카르납 등은 관찰이 이론을 어느 정도 지지하는지, 곧 확인과 지지의 정도를 따졌다.", mentions: ["확인", "지지의 정도"] },
     { box: ["보조 가정", "반증도 복잡"], from: 3, label: "한계", title: "한 번의 반증도", subtitle: "보조 가정", takeaway: "**보조 가정** 때문에 **반증도 복잡**하다", narration: "반증 한 번에 이론을 버리는 규칙도 보조 가정이 끼어 있어 반증도 복잡하다.", mentions: ["보조 가정", "반증도 복잡"] },
   ]),
@@ -87,9 +87,9 @@ export const LE_MECHANISM_SHORT: ShortExplainerSpec = {
   tag: "재시험",
   question: "어디가 어긋났나?",
   scenes: grow("경보가 울린다", [
-    { box: ["입력 정하기", "표시·독립 온도"], from: 0, label: "입력", title: "무엇을 입력으로", subtitle: "먼저 정할 것", takeaway: "**입력 정하기**부터 **표시·독립 온도** 중에서", narration: "경보가 울린다는 예측을 세우려면 입력 정하기가 먼저다. 표시·독립 온도 중 어느 20.0 초과를 쓸지 정한다.", mentions: ["경보가 울린다", "입력 정하기", "표시·독립 온도"] },
+    { box: ["입력 정하기", "표시·독립 온도"], from: 0, label: "입력", title: "무엇을 입력으로", subtitle: "먼저 정할 것", takeaway: "**입력 정하기**부터 **표시·독립 온도** 중에서", narration: "경보가 울린다는 예측을 세우려면 먼저 입력을 정해야 한다. 표시·독립 온도 중 어느 20.0 초과를 쓸지 정한다.", mentions: ["경보가 울린다", "입력 정하기", "표시·독립 온도"] },
     { box: ["상태 기록", "전원·보정"], from: 1, label: "예측", title: "조건을 적고 예측", subtitle: "전원과 보정", takeaway: "**상태 기록**에 **전원·보정**을 남긴다", narration: "상태 기록으로 전원·보정을 적은 뒤 경보가 울려야 한다는 예측을 만든다.", mentions: ["상태 기록", "전원·보정"] },
-    { box: ["실패 2회", "공통 조건 찾기"], from: 2, label: "찾기", title: "실패에 겹치는 조건", subtitle: "열 번 뒤", takeaway: "**실패 2회**에서 **공통 조건 찾기**", narration: "열 번의 결과를 모은 뒤 실패 2회에서 공통 조건 찾기를 한다.", mentions: ["실패 2회", "공통 조건 찾기"] },
+    { box: ["실패 2회", "공통 조건 찾기"], from: 2, label: "찾기", title: "실패에 겹치는 조건", subtitle: "열 번 뒤", takeaway: "**실패 2회**에서 **공통 조건 찾기**", narration: "열 번의 결과를 모은 뒤 실패 2회에서 공통 조건을 찾는다.", mentions: ["실패 2회", "공통 조건 찾기"] },
     { box: ["보정 재시험", "이유·새 예측"], from: 3, label: "재시험", title: "미리 적고 다시", subtitle: "임의 수정 막기", takeaway: "**보정 재시험** 전에 **이유·새 예측**", narration: "보정 재시험을 하기 전에 고치는 이유·새 예측을 적어야 보조 가정을 마음대로 바꾸지 못한다.", mentions: ["보정 재시험", "이유·새 예측"] },
   ]),
 };
@@ -112,7 +112,7 @@ export const LE_COMPARISON_SHORT: ShortExplainerSpec = {
   scenes: grow("형식이 답이다", [
     { box: ["카르납", "구문과 틀 선택"], from: 0, label: "형식", title: "논리적 구문", subtitle: "카르납", takeaway: "**카르납**은 **구문과 틀 선택**을 다뤘다", narration: "형식이 답이다라는 생각 곁에서 카르납은 과학 언어의 구문과 틀 선택을 다뤘다.", mentions: ["형식이 답이다", "카르납", "구문과 틀 선택"] },
     { box: ["Austin 등", "실제 쓰임"], from: 0, label: "일상", title: "실제 쓰임을 본다", subtitle: "Austin·Ryle", takeaway: "**Austin 등**은 **실제 쓰임**을 살폈다", narration: "Austin 등은 실제 쓰임을 벗어난 철학 문장이 문제를 만든다고 보았다.", mentions: ["Austin 등", "실제 쓰임"] },
-    { box: ["후대", "두 도구 결합"], from: 2, label: "결합", title: "함께 쓰기도 한다", subtitle: "후대", takeaway: "**후대**에는 **두 도구 결합**도 있다", narration: "후대는 형식 의미론과 화용론 같은 식으로 두 도구 결합을 하기도 했다. 하나만 고르면 전통 안의 차이를 놓친다.", mentions: ["후대", "두 도구 결합"] },
+    { box: ["후대", "두 도구 결합"], from: 2, label: "결합", title: "함께 쓰기도 한다", subtitle: "후대", takeaway: "**후대**에는 **두 도구 결합**도 있다", narration: "후대는 형식 의미론과 화용론 같은 식으로 두 도구를 결합하기도 했다. 하나만 고르면 전통 안의 차이를 놓친다.", mentions: ["후대", "두 도구 결합"] },
   ]),
 };
 

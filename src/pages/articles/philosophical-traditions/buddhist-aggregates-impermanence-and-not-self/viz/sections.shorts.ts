@@ -35,7 +35,7 @@ export const PICTURE_SPEC: ShortExplainerSpec = {
   question: "변하면 없는 걸까?",
   scenes: [
     { label: "변화", title: "변해도 일어난다", subtitle: "변화의 검사", diagram: chain(PICTURE, 1), takeaway: "**경험은 있다**, 다만 그대로 머물지 않는다", narration: "열감·충동의 강도가 달라져도 경험은 있다. 같은 모습으로 머무는 실체라고 하기 어려울 뿐이다.", mentions: ["경험은 있다", "열감·충동"] },
-    { label: "통제", title: "명령이 듣지 않는다", subtitle: "통제의 검사", diagram: chain(PICTURE, 2), takeaway: "**명령해 보기**로 통제의 한계가 드러난다", narration: "아프지 마라, 떠오르지 마라고 명령해 보기를 해도 늘 그대로 만들 수는 없다.", mentions: ["명령해 보기"] },
+    { label: "통제", title: "명령이 듣지 않는다", subtitle: "통제의 검사", diagram: chain(PICTURE, 2), takeaway: "**명령해 보기**로 통제의 한계가 드러난다", narration: "아프지 마라, 떠오르지 마라고 명령해 봐도 늘 그대로 만들 수는 없다.", mentions: ["명령해 보기"] },
     { label: "범위", title: "붙잡던 범위를 다시 본다", subtitle: "조건에 기대는 경험", diagram: chain(PICTURE, 3), takeaway: "**내 것의 범위**를 다시 살필 수 있다", narration: "완전한 주인이라는 기대를 실제 조건 의존성과 대조하면 내 것의 범위를 다시 보게 된다.", mentions: ["내 것의 범위"] },
   ],
 };
@@ -75,7 +75,7 @@ export const COMPARE_SPEC: ShortExplainerSpec = {
   scenes: [
     { label: "결과", title: "행위에는 결과가 있다", subtitle: "다른 두 주장", diagram: chain(COMPARE, 1), takeaway: "**행위의 결과**는 여전히 설명 대상이다", narration: "다섯 집합이 고정된 자아가 아니라는 말은 행위의 결과에 뜻이 없다는 말과 다르다.", mentions: ["행위의 결과", "다섯 집합"] },
     { label: "주인 없이", title: "이어지되 주인은 없다", subtitle: "초기 불교의 설명", diagram: chain(COMPARE, 2), takeaway: "**영원한 주인** 없이 이어짐을 말한다", narration: "원인에 따른 경험의 연속을 설명하면서 영원한 주인은 세우지 않으려 했다.", mentions: ["영원한 주인"] },
-    { label: "갈림", title: "연구자의 읽기도 갈린다", subtitle: "어느 쪽도 확정 아님", diagram: chain(COMPARE, 3), takeaway: "**해석 갈림**을 남겨 둔다", narration: "모든 자아를 범주적으로 부정한다는 읽기와 동일시의 집착을 겨냥한다는 읽기 사이에 해석 갈림이 있다.", mentions: ["해석 갈림"] },
+    { label: "갈림", title: "연구자의 읽기도 갈린다", subtitle: "어느 쪽도 확정 아님", diagram: chain(COMPARE, 3), takeaway: "**해석 갈림**을 남겨 둔다", narration: "모든 자아를 범주적으로 부정한다는 읽기와 동일시의 집착을 겨냥한다는 읽기 사이에 해석이 갈린다.", mentions: ["해석 갈림"] },
   ],
 };
 

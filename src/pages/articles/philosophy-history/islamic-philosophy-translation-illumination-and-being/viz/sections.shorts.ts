@@ -65,7 +65,7 @@ export const NEED_SPEC: ShortExplainerSpec = {
   scenes: [
     { label: "비판", title: "무엇을 겨냥했나", subtitle: "『철학자들의 모순』", diagram: chain(NEED, 1), takeaway: "**알가잘리**는 **세 주장**을 특히 비판했다", narration: "주장 한 줄은 알가잘리 뒤에 철학이 끝났다는 것이다. 알가잘리가 특히 강하게 비판한 것은 세 주장이었다.", mentions: ["주장 한 줄", "알가잘리", "세 주장"] },
     { label: "도구", title: "비판자도 논증을 쓴다", subtitle: "논리와 논증", diagram: chain(NEED, 2), takeaway: "**논리는 사용**했으니 논증을 버린 것은 아니다", narration: "비판자인 알가잘리도 논리는 사용했고 철학적 논증도 폭넓게 썼다.", mentions: ["논리는 사용", "철학적 논증"] },
-    { label: "지속", title: "반론 뒤에도", subtitle: "여러 지역", diagram: chain(NEED, 3), takeaway: "**이어진 전통**이 끝났다는 말과 어긋난다", narration: "이븐 루시드의 반론 뒤에도 주석, 조명철학, 신비 형이상학은 이어진 전통이었다.", mentions: ["이어진 전통", "주석", "조명", "신비"] },
+    { label: "지속", title: "반론 뒤에도", subtitle: "여러 지역", diagram: chain(NEED, 3), takeaway: "**이어진 전통**이 끝났다는 말과 어긋난다", narration: "이븐 루시드의 반론 뒤에도 주석, 조명철학, 신비 형이상학의 전통은 이어졌다.", mentions: ["이어진 전통", "주석", "조명", "신비"] },
   ],
 };
 
@@ -117,7 +117,7 @@ export const COMPARISON_SPEC: ShortExplainerSpec = {
   scenes: [
     { label: "빛", title: "체계를 다시 짠다", subtitle: "SEP 신비철학 개관", diagram: chain(COMPARISON, 1), takeaway: "**수흐라와르디**는 빛의 언어로 다시 짰다", narration: "주장 한 줄은 직관을 강조하면 논증이 끝난다는 것이다. 수흐라와르디는 이븐 시나 철학을 조명과 빛의 언어로 재구성했다.", mentions: ["주장 한 줄", "수흐라와르디", "빛의 언어"] },
     { label: "종합", title: "셋을 함께 둔다", subtitle: "16~17세기", diagram: chain(COMPARISON, 2), takeaway: "**이스파한·사드라**는 셋을 종합했다", narration: "이스파한·사드라의 흐름은 철학·직관·수행을 종합했다.", mentions: ["이스파한·사드라", "수행"] },
-    { label: "읽기", title: "저자마다 확인한다", subtitle: "훈련과 텍스트", diagram: chain(COMPARISON, 3), takeaway: "**따로 읽기**로 증거의 기준을 확인한다", narration: "저자마다 무엇을 증거로 봤나를 따로 읽기가 필요하다.", mentions: ["따로 읽기", "증거"] },
+    { label: "읽기", title: "저자마다 확인한다", subtitle: "훈련과 텍스트", diagram: chain(COMPARISON, 3), takeaway: "**따로 읽기**로 증거의 기준을 확인한다", narration: "저자마다 무엇을 증거로 봤는지 따로 읽어야 한다.", mentions: ["따로 읽기", "증거"] },
   ],
 };
 
@@ -130,6 +130,6 @@ export const LIMITS_SPEC: ShortExplainerSpec = {
   scenes: [
     { label: "사람", title: "누가 참여했나", subtitle: "아랍어 지식권", diagram: chain(LIMITS, 1), takeaway: "**여러 참여자**가 한 지식권에 있었다", narration: "주장 한 줄은 한 종교와 한 언어의 전통이라는 것이다. 무슬림뿐 아니라 기독교·유대교의 여러 참여자가 있었다.", mentions: ["주장 한 줄", "여러 참여자", "무슬림"] },
     { label: "언어", title: "무엇으로 썼나", subtitle: "경계도 시대마다", diagram: chain(LIMITS, 2), takeaway: "**여러 언어**가 쓰였다", narration: "아랍어, 페르시아어, 라틴어 같은 여러 언어가 쓰였다.", mentions: ["여러 언어", "라틴"] },
-    { label: "빈칸", title: "이 글 밖의 것", subtitle: "8~17세기의 입구", diagram: chain(LIMITS, 3), takeaway: "**남은 범위**는 별도 글의 몫이다", narration: "오스만·무굴을 비롯해 아프리카와 동남아시아의 철학은 남은 범위다.", mentions: ["남은 범위", "오스만·무굴"] },
+    { label: "빈칸", title: "이 글 밖의 것", subtitle: "8~17세기의 입구", diagram: chain(LIMITS, 3), takeaway: "**남은 범위**는 별도 글의 몫이다", narration: "오스만·무굴을 비롯해 아프리카와 동남아시아의 철학은 여기서 다루지 못한다.", mentions: ["남은 범위", "오스만·무굴"] },
   ],
 };

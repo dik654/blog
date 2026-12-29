@@ -19,7 +19,7 @@ export const OVERVIEW_SPEC: ShortExplainerSpec = {
   tag: "긴 과정",
   question: "어느 날 시작됐을까?",
   scenes: [
-    { label: "따로", title: "돌봄과 머묾은 시점이 다르다", subtitle: "여러 지역, 오랜 기간", diagram: { nodes: [CARE, STAY, AREA], edges: O_EDGES, highlight: ["care", "stay"] }, takeaway: "**돌봄과 선택**과 **오래 머묾**은 따로 시작했다", narration: "여러 지역에서 돌봄과 선택이 이어졌다. 오래 머묾이 같은 날 함께 시작되지는 않았다.", mentions: ["돌봄과 선택", "오래 머묾", "여러 지역"] },
+    { label: "따로", title: "돌봄과 머묾은 시점이 다르다", subtitle: "여러 지역, 오랜 기간", diagram: { nodes: [CARE, STAY, AREA], edges: O_EDGES, highlight: ["care", "stay"] }, takeaway: "**돌봄과 선택**과 **오래 머묾**은 따로 시작했다", narration: "여러 지역에서 돌봄과 선택이 이어졌다. 오래 머무는 생활이 같은 날 함께 시작되지는 않았다.", mentions: ["돌봄과 선택", "오래 머묾", "여러 지역"] },
     { label: "섞음", title: "농사와 다른 생계를 함께 했다", subtitle: "한 방향이 아니다", diagram: { nodes: [CARE, STAY, AREA, MIX], edges: [...O_EDGES, link("area", "mix")], highlight: ["mix"] }, takeaway: "농사에 **섞은 생계**를 둔 공동체가 많았다", narration: "농사를 지으면서도 사냥·채집·이동 목축을 섞은 생계가 흔했다.", mentions: ["섞은 생계"] },
     { label: "사례", title: "곡물 100으로 변화를 따라간다", subtitle: "손익을 함께 센다", diagram: { nodes: [CARE, STAY, AREA, MIX, HUNDRED], edges: [...O_EDGES, link("area", "mix"), link("mix", "hundred")], highlight: ["hundred"] }, takeaway: "**수확 100**의 장부로 손익을 함께 본다", narration: "수확 100을 종자·소비·비축으로 나누며 노동, 질병, 격차, 흉년 위험을 함께 본다.", mentions: ["수확 100"] },
   ],
@@ -58,7 +58,7 @@ export const PICTURE_SPEC: ShortExplainerSpec = {
   question: "정착은 무엇을 남겼나?",
   scenes: [
     { label: "이익", title: "가까이에서 돌보고 쌓는다", subtitle: "투자가 늘어난다", diagram: { nodes: [VILLAGE, GOOD, INVEST], edges: P_EDGES, highlight: ["good", "invest"] }, takeaway: "**머무는 마을**에서는 돌봄과 축적이 쉬워진다", narration: "머무는 마을에서는 어린이와 노인을 돌보고 지식을 쌓기 쉽다. 집·화덕·저장고에 쌓는 투자도 늘어난다.", mentions: ["머무는 마을", "쌓는 투자"] },
-    { label: "의존", title: "밭이 나빠져도 떠나기 어렵다", subtitle: "투자가 발목을 잡는다", diagram: { nodes: [VILLAGE, GOOD, INVEST, HARD], edges: [...P_EDGES, link("invest", "hard")], highlight: ["hard"] }, takeaway: "**어려워지는 일**은 마을을 떠나는 것이다", narration: "물길과 밭이 나빠져도 쉽게 떠나지 못하는 것이 어려워지는 일이다.", mentions: ["어려워지는 일"] },
+    { label: "의존", title: "밭이 나빠져도 떠나기 어렵다", subtitle: "투자가 발목을 잡는다", diagram: { nodes: [VILLAGE, GOOD, INVEST, HARD], edges: [...P_EDGES, link("invest", "hard")], highlight: ["hard"] }, takeaway: "**어려워지는 일**은 마을을 떠나는 것이다", narration: "물길과 밭이 나빠져도 쉽게 떠나지 못해 어려움이 커진다.", mentions: ["어려워지는 일"] },
     { label: "차이", title: "권리가 이어지면 차이가 커질 수 있다", subtitle: "반드시 그런 것은 아니다", diagram: { nodes: [VILLAGE, GOOD, INVEST, HARD, RIGHT, GAP], edges: [...P_EDGES, link("invest", "hard"), link("invest", "right"), tie("right", "gap")], highlight: ["gap"] }, takeaway: "**가구 차이**가 곧 왕과 계급은 아니다", narration: "이어지는 권리는 가구 차이를 키울 수 있다. 모든 마을이 곧 계급을 만든 것은 아니다.", mentions: ["이어지는 권리", "가구 차이"] },
   ],
 };
@@ -76,9 +76,9 @@ export const NEED_SPEC: ShortExplainerSpec = {
   tag: "이익과 위험",
   question: "많으면 넉넉할까?",
   scenes: [
-    { label: "노동", title: "더 먹이지만 일이 몰린다", subtitle: "계절의 노동", diagram: { nodes: [YIELD, PEAK, FEED], edges: N_EDGES, highlight: ["peak"] }, takeaway: "**생산 증가**와 함께 **일이 몰림**도 온다", narration: "생산 증가는 더 많은 사람을 먹이지만 파종·제초·수확철에 일이 몰림도 낳는다.", mentions: ["생산 증가", "일이 몰림", "더 많은 사람"] },
+    { label: "노동", title: "더 먹이지만 일이 몰린다", subtitle: "계절의 노동", diagram: { nodes: [YIELD, PEAK, FEED], edges: N_EDGES, highlight: ["peak"] }, takeaway: "**생산 증가**와 함께 **일이 몰림**도 온다", narration: "생산 증가는 더 많은 사람을 먹이지만 파종·제초·수확철에 일이 몰리는 부담도 낳는다.", mentions: ["생산 증가", "일이 몰림", "더 많은 사람"] },
     { label: "위험", title: "몇 작물에 기대면 함께 잃는다", subtitle: "질병 경로도 열린다", diagram: { nodes: [YIELD, PEAK, FEED, RISK], edges: [...N_EDGES, tie("peak", "risk")], highlight: ["risk"] }, takeaway: "날씨와 병충해가 **큰 손실**을 낼 수 있다", narration: "몇 작물에 기대면 큰 손실이 한꺼번에 올 수 있다. 가축과 가까워지면 새 질병 경로도 열린다.", mentions: ["큰 손실"] },
-    { label: "몫", title: "기반도 생기니 돌아간 곳을 본다", subtitle: "양쪽을 함께", diagram: { nodes: [YIELD, PEAK, FEED, RISK, BASE, WHO], edges: [...N_EDGES, tie("peak", "risk"), link("feed", "base"), tie("base", "who")], highlight: ["base", "who"] }, takeaway: "이익과 위험이 **누구에게?** 갔는지 본다", narration: "저장과 정착은 생기는 기반이 된다. 이익과 위험이 누구에게? 돌아갔는지 함께 봐야 한다.", mentions: ["생기는 기반", "누구에게?"] },
+    { label: "몫", title: "기반도 생기니 돌아간 곳을 본다", subtitle: "양쪽을 함께", diagram: { nodes: [YIELD, PEAK, FEED, RISK, BASE, WHO], edges: [...N_EDGES, tie("peak", "risk"), link("feed", "base"), tie("base", "who")], highlight: ["base", "who"] }, takeaway: "이익과 위험이 **누구에게?** 갔는지 본다", narration: "저장과 정착은 생기는 기반이 된다. 이익과 위험이 누구에게 돌아갔는지 함께 봐야 한다.", mentions: ["생기는 기반", "누구에게?"] },
   ],
 };
 
@@ -97,7 +97,7 @@ export const NAMES_SPEC: ShortExplainerSpec = {
   scenes: [
     { label: "과정", title: "생물의 변화와 장소의 비용", subtitle: "과정과 상태", diagram: { nodes: [DOM, SEDENT, CROPS], edges: M_EDGES, highlight: ["dom", "dep"] }, takeaway: "**작물·가축화**는 과정, **정착 의존**은 상태다", narration: "작물·가축화는 식물과 동물의 특성이 달라지는 긴 과정이고, 정착 의존은 이동 비용이 커지는 상태다.", mentions: ["작물·가축화", "정착 의존", "식물과 동물"] },
     { label: "손익", title: "이익과 비용이 함께 생긴다", subtitle: "한 장부에", diagram: { nodes: [DOM, SEDENT, CROPS, BALANCE], edges: [...M_EDGES, link("dep", "bal")], highlight: ["bal"] }, takeaway: "**전환의 손익**은 이익과 비용의 관계다", narration: "전환의 손익은 생산·인구·저장의 이익과 노동·질병·격차의 비용을 함께 본다.", mentions: ["전환의 손익"] },
-    { label: "혁명", title: "큰 결과가 갑작스러움은 아니다", subtitle: "이름의 한계", diagram: { nodes: [DOM, SEDENT, CROPS, BALANCE, REVOL, WARNING], edges: [...M_EDGES, link("dep", "bal"), tie("rev", "warn")], highlight: ["rev", "warn"] }, takeaway: "**신석기 혁명**은 같은 순서라는 뜻이 아니다", narration: "신석기 혁명이라는 이름은 결과의 크기를 보여 준다. 갑작스럽고 같은 순서였다는 것은 이 이름에서 뜻이 아닌 것이다.", mentions: ["신석기 혁명", "뜻이 아닌 것"] },
+    { label: "혁명", title: "큰 결과가 갑작스러움은 아니다", subtitle: "이름의 한계", diagram: { nodes: [DOM, SEDENT, CROPS, BALANCE, REVOL, WARNING], edges: [...M_EDGES, link("dep", "bal"), tie("rev", "warn")], highlight: ["rev", "warn"] }, takeaway: "**신석기 혁명**은 같은 순서라는 뜻이 아니다", narration: "신석기 혁명이라는 이름은 결과의 크기를 보여 준다. 다만 갑작스럽게 같은 순서로 일어났다는 것은 이 이름에서 ‘뜻이 아닌 것’이다.", mentions: ["신석기 혁명", "뜻이 아닌 것"] },
   ],
 };
 
@@ -116,7 +116,7 @@ export const MECH_SPEC: ShortExplainerSpec = {
   question: "씨앗을 먹을까?",
   scenes: [
     { label: "확인", title: "창고에 남은 양부터 확인한다", subtitle: "흉작이 온 해", diagram: { nodes: [BAD, STOCK, SUM], edges: K_EDGES, highlight: ["stock", "sum"] }, takeaway: "**흉작 50**에 **비축 20**을 더해 본다", narration: "(가정) 흉작 50이 오면 관리자는 남은 비축 20을 확인한다. 합친 쓸 곡물 70이 출발점이다.", mentions: ["흉작 50", "비축 20", "쓸 곡물 70"] },
-    { label: "선택", title: "오늘의 부족과 내년의 생산", subtitle: "종자의 두 길", diagram: { nodes: [BAD, STOCK, SUM, EAT_SEED, SAVE_SEED], edges: K_SPLIT, highlight: ["eatseed", "save"] }, takeaway: "**종자를 먹음**은 내년 생산을 깎는다", narration: "종자를 먹음은 당장의 부족을 줄인다. 종자 15 지킴은 내년을 남기고 지금 몫을 55로 만든다.", mentions: ["종자를 먹음", "종자 15 지킴"] },
+    { label: "선택", title: "오늘의 부족과 내년의 생산", subtitle: "종자의 두 길", diagram: { nodes: [BAD, STOCK, SUM, EAT_SEED, SAVE_SEED], edges: K_SPLIT, highlight: ["eatseed", "save"] }, takeaway: "**종자를 먹음**은 내년 생산을 깎는다", narration: "종자를 먹으면 당장의 부족은 줄어든다. ‘종자 15 지킴’을 택하면 내년을 남기고 지금 몫을 55로 만든다.", mentions: ["종자를 먹음", "종자 15 지킴"] },
     { label: "권한", title: "나누는 순서가 정치가 된다", subtitle: "누가 정하나", diagram: { nodes: [BAD, STOCK, SUM, EAT_SEED, SAVE_SEED, RULE], edges: [...K_SPLIT, link("save", "rule")], pulses: [{ from: "save", to: "rule", kind: "request" }], highlight: ["rule"] }, takeaway: "**배급 규칙**에서 보이지 않던 권한이 드러난다", narration: "배급 규칙은 공동회의가 정할 수도, 특정 가구·사원·지도자가 쥘 수도 있다.", mentions: ["배급 규칙"] },
   ],
 };
@@ -154,7 +154,7 @@ export const LIMITS_SPEC: ShortExplainerSpec = {
   question: "진보일까 재앙일까?",
   scenes: [
     { label: "몸", title: "몸의 흔적은 원인을 나눠 읽는다", subtitle: "불평등도 따진다", diagram: { nodes: [MARKS, CAUSES, UNEQUAL], edges: B_EDGES, highlight: ["causes", "unequal"] }, takeaway: "**키·치아·질병**을 농경 하나로 설명하지 않는다", narration: "키·치아·질병의 흔적은 원인 나누기가 필요하다. 식단·노동·밀집·불평등을 따로 본다.", mentions: ["키·치아·질병", "원인 나누기", "불평등"] },
-    { label: "증가", title: "늘었다고 나아진 것은 아니다", subtitle: "반대쪽의 함정", diagram: { nodes: [MARKS, CAUSES, UNEQUAL, GROW, BETTER], edges: [...B_EDGES, tie("grow", "better")], highlight: ["grow", "better"] }, takeaway: "**인구·도시**의 증가가 곧 **생활 개선?**은 아니다", narration: "인구·도시가 늘었다고 생활 개선?이라는 물음에 곧바로 그렇다고 답할 수 없다.", mentions: ["인구·도시", "생활 개선?"] },
+    { label: "증가", title: "늘었다고 나아진 것은 아니다", subtitle: "반대쪽의 함정", diagram: { nodes: [MARKS, CAUSES, UNEQUAL, GROW, BETTER], edges: [...B_EDGES, tie("grow", "better")], highlight: ["grow", "better"] }, takeaway: "**인구·도시**의 증가가 곧 **생활 개선?**은 아니다", narration: "인구·도시가 늘었다고 생활이 나아졌냐는 물음에 곧바로 그렇다고 답할 수 없다.", mentions: ["인구·도시", "생활 개선?"] },
     { label: "도구", title: "돌도구의 시대도 기술이 깊었다", subtitle: "지역마다 다르게", diagram: { nodes: [MARKS, CAUSES, UNEQUAL, GROW, BETTER, TOOL], edges: [...B_EDGES, tie("grow", "better")], highlight: ["tool"] }, takeaway: "**돌도구**를 썼다고 기술이 단순하지 않다", narration: "돌도구를 쓴 사람들의 토양·물·종자·가축 지식도 기술의 일부다.", mentions: ["돌도구"] },
   ],
 };

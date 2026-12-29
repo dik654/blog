@@ -17,8 +17,8 @@ export const OVERVIEW_SPEC: ShortExplainerSpec = {
   tag: "수문",
   question: "세게 열면 좋을까?",
   scenes: [
-    { label: "저수지", title: "물 100단위를 아래 논으로", subtitle: "(가정) 수문 하나", diagram: D([water, all], [E("water", "all")], { highlight: ["all"] }), takeaway: "**끝까지 열기**는 흙을 무너뜨린다", narration: "물 100단위를 보낼 때 끝까지 열기를 택하면 흙이 무너지고 앞 논에 물이 몰려, 작물에 닿는 물은 60뿐이다.", mentions: ["물 100단위", "끝까지 열기"] },
-    { label: "나눠 열기", title: "조금씩 열어 흐름을 본다", subtitle: "보면서 고친다", diagram: D([water, all, slow, reach], [E("water", "all"), E("water", "slow"), E("slow", "reach")], { highlight: ["slow", "reach"] }), takeaway: "**조금씩 열기**로 85가 여러 논에 닿는다(가정)", narration: "조금씩 열기로 흐름을 확인하면 85가 여러 논에 닿는다고 가정한다.", mentions: ["조금씩 열기", "여러 논"] },
+    { label: "저수지", title: "물 100단위를 아래 논으로", subtitle: "(가정) 수문 하나", diagram: D([water, all], [E("water", "all")], { highlight: ["all"] }), takeaway: "**끝까지 열기**는 흙을 무너뜨린다", narration: "물 100단위를 보낼 때 수문을 끝까지 열면 흙이 무너지고 앞 논에 물이 몰려, 작물에 닿는 물은 60뿐이다.", mentions: ["물 100단위", "끝까지 열기"] },
+    { label: "나눠 열기", title: "조금씩 열어 흐름을 본다", subtitle: "보면서 고친다", diagram: D([water, all, slow, reach], [E("water", "all"), E("water", "slow"), E("slow", "reach")], { highlight: ["slow", "reach"] }), takeaway: "**조금씩 열기**로 85가 여러 논에 닿는다(가정)", narration: "조금씩 열어 흐름을 확인하면 85가 여러 논에 닿는다고 가정한다.", mentions: ["조금씩 열기", "여러 논"] },
     { label: "무위", title: "하지 말라는 명령이 아니다", subtitle: "이름·욕망·붙잡음", diagram: D([water, all, slow, reach, N("wuwei", "무위(無為)", "무행동이 아님", C[0], R[2], "accent")], [E("water", "all"), E("water", "slow"), E("slow", "reach")], { highlight: ["wuwei"] }), takeaway: "**무위(無為)**를 아무것도 안 하기로 줄이지 않는다", narration: "무위(無為)는 이런 차이를 생각하게 하지만 아무것도 하지 말라는 명령은 아니다.", mentions: ["무위(無為)"] },
   ],
 };
@@ -35,7 +35,7 @@ export const LINKS_SPEC: ShortExplainerSpec = {
   scenes: [
     { label: "이름", title: "나누면 욕망도 함께 생긴다", subtitle: "아름다움·성공·소유", diagram: D([name, want], [E("name", "want")], { pulses: [{ from: "name", to: "want", kind: "request" }], highlight: ["want"] }), takeaway: "**이름**은 반대편과 경쟁 욕망도 만든다", narration: "이름은 비교를 가능하게 하지만 욕망·경쟁도 함께 만든다.", mentions: ["이름", "욕망·경쟁"] },
     { label: "밀기", title: "세밀하게 정하고 밀어붙인다", subtitle: "현지의 반응을 놓친다", diagram: D([name, want, act, lose], [E("name", "want"), E("want", "act"), E("act", "lose", { dashed: true })], { highlight: ["act", "lose"] }), takeaway: "**통치자 개입**이 셀수록 되먹임을 놓칠 수 있다", narration: "통치자 개입이 원하는 상태를 밀어붙일수록 놓치는 것이 생길 수 있다.", mentions: ["통치자 개입", "놓치는 것"] },
-    { label: "여지", title: "스스로 변할 여지를 남긴다", subtitle: "자연스러움은 야생만이 아니다", diagram: D([name, want, act, lose, N("room", "스스로 변함", "조건에 맞게", C[1], R[1], "store")], [E("name", "want"), E("want", "act"), E("act", "lose", { dashed: true }), E("lose", "room", { dir: "none" })], { highlight: ["room"] }), takeaway: "무위는 **스스로 변함**의 여지를 말한다고 읽힌다", narration: "무위는 과한 강요를 경계하는 말로 읽을 수 있고, 스스로 변함은 조건에 맞게 변할 여지를 뜻한다.", mentions: ["스스로 변함"] },
+    { label: "여지", title: "스스로 변할 여지를 남긴다", subtitle: "자연스러움은 야생만이 아니다", diagram: D([name, want, act, lose, N("room", "스스로 변함", "조건에 맞게", C[1], R[1], "store")], [E("name", "want"), E("want", "act"), E("act", "lose", { dashed: true }), E("lose", "room", { dir: "none" })], { highlight: ["room"] }), takeaway: "무위는 **스스로 변함**의 여지를 말한다고 읽힌다", narration: "무위는 과한 강요를 경계하는 말로 읽을 수 있고, ‘스스로 변한다’는 말은 조건에 맞게 변할 여지를 뜻한다.", mentions: ["스스로 변함"] },
   ],
 };
 
@@ -66,7 +66,7 @@ export const NEED_SPEC: ShortExplainerSpec = {
   question: "이름이 경쟁을 부를까?",
   scenes: [
     { label: "지표", title: "성공이라 부르면 쫓게 된다", subtitle: "계획에는 이름이 필요", diagram: D([mark, index], [E("mark", "index")], { highlight: ["index"] }), takeaway: "**지표**가 생기면 모두 그쪽으로 몰린다", narration: "이름이 없으면 계획이 어렵지만 성공이란 상태를 고정하면 지표를 쫓는다.", mentions: ["성공이란 상태", "지표"] },
-    { label: "반대편", title: "높이면 반대편과 다툼이 생긴다", subtitle: "아름다움과 지위", diagram: D([mark, index, ugly, seat], [E("mark", "index"), E("index", "ugly"), E("ugly", "seat")], { highlight: ["ugly", "seat"] }), takeaway: "**아름다움**은 추함을, **높은 지위**는 다툼을 부른다", narration: "아름다움을 세우면 추함이 생기고, 높은 지위를 귀하게 만들면 차지하려 다툼이 커진다.", mentions: ["아름다움", "높은 지위"] },
+    { label: "반대편", title: "높이면 반대편과 다툼이 생긴다", subtitle: "아름다움과 지위", diagram: D([mark, index, ugly, seat], [E("mark", "index"), E("index", "ugly"), E("ugly", "seat")], { highlight: ["ugly", "seat"] }), takeaway: "**아름다움**은 추함을, **높은 지위**는 다툼을 부른다", narration: "아름다움을 세우면 추함이 생기고, 높은 지위를 귀하게 만들면 차지하려는 다툼이 커진다.", mentions: ["아름다움", "높은 지위"] },
     { label: "수문", title: "목표 이름과 도달량은 다르다", subtitle: "붙들리지 않는 태도", diagram: D([mark, index, ugly, seat, N("open", "최대 개방", "도달 60", C[1], R[1], "warn")], [E("mark", "index"), E("index", "ugly"), E("ugly", "seat"), E("seat", "open", { dir: "none", dashed: true })], { highlight: ["open"] }), takeaway: "**최대 개방**을 실제 도달량과 혼동하지 않는다", narration: "이름을 버리라는 처방보다 구분에 붙들리지 않는 태도를 시험한다. 최대 개방이 곧 도달량은 아니다.", mentions: ["최대 개방"] },
   ],
 };

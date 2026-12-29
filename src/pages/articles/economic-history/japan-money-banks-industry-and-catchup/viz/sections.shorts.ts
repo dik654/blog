@@ -87,7 +87,7 @@ export const JP_NEED: ShortExplainerSpec = {
   scenes: [
     { label: "지원", title: "먼저 배정한 산업이 자랐다", subtitle: "여기까지는 관찰", diagram: chain("산업정책", [N1, N2]), takeaway: "**우선 배정**과 **산업 성장**만으로는 원인을 모른다", narration: "정부는 석탄·철강에 우선 배정을 했고 산업 성장이 있었다. 지원이 없었을 때보다 나았는지는 이것만으로 알 수 없다.", mentions: ["우선 배정", "석탄·철강", "산업 성장"] },
     { label: "다른 것", title: "다른 것들도 함께 움직였다", subtitle: "경쟁·노동·기술", diagram: chain("산업정책", [N1, N2, N3]), takeaway: "**다른 요인**이 섞여 있다", narration: "민간 경쟁, 교육받은 노동, 해외 기술, 저축·수요 같은 다른 요인도 함께 움직였다.", mentions: ["다른 요인", "저축·수요"] },
-    { label: "순효과", title: "실패와 조정 비용도 넣는다", subtitle: "비교의 조건", diagram: chain("산업정책", [N1, N2, N3, N4]), takeaway: "**순효과**는 **비용까지** 넣어 비교한다", narration: "실패한 지원과 쇠퇴 산업의 조정 비용까지 넣어야 순효과를 견줄 수 있다. 비용까지 빼놓지 않는다.", mentions: ["순효과", "비용까지"] },
+    { label: "순효과", title: "실패와 조정 비용도 넣는다", subtitle: "비교의 조건", diagram: chain("산업정책", [N1, N2, N3, N4]), takeaway: "**순효과**는 **비용까지** 넣어 비교한다", narration: "실패한 지원과 쇠퇴 산업의 조정 비용까지 넣어야 순효과를 견줄 수 있다.", mentions: ["순효과", "비용까지"] },
   ],
 };
 
@@ -102,7 +102,7 @@ export const JP_NAMES: ShortExplainerSpec = {
   question: "무엇을 바꿨을까?",
   scenes: [
     { label: "결제", title: "돈의 단위를 하나로 모은다", subtitle: "통화 통일", diagram: chain("세 가지 도구", [M0, M1]), takeaway: "**통화 통일**은 **공통 결제** 장부를 만든다", narration: "공장 100을 둘러싼 일 가운데 통화 통일은 지역별 화폐와 단위를 공통 결제 장부로 바꾸는 일이다.", mentions: ["공장 100", "통화 통일", "공통 결제"] },
-    { label: "배분", title: "모자란 것을 먼저 보낸다", subtitle: "우선 생산", diagram: chain("세 가지 도구", [M0, M1, M2]), takeaway: "**우선 생산**은 **병목 먼저** 푼다", narration: "우선 생산 정책은 부족한 석탄·철강·자금을 고른 산업에 먼저 배정했다. 병목 먼저 푸는 방식이다.", mentions: ["우선 생산", "병목 먼저"] },
+    { label: "배분", title: "모자란 것을 먼저 보낸다", subtitle: "우선 생산", diagram: chain("세 가지 도구", [M0, M1, M2]), takeaway: "**우선 생산**은 **병목 먼저** 푼다", narration: "우선 생산 정책은 부족한 석탄·철강·자금을 고른 산업에 먼저 배정했다. 병목을 먼저 푸는 방식이다.", mentions: ["우선 생산", "병목 먼저"] },
     { label: "이동", title: "노동과 자본이 산업을 옮긴다", subtitle: "추격형 구조전환", diagram: chain("세 가지 도구", [M0, M1, M2, M3]), takeaway: "**구조전환**은 **기술 학습**과 함께 간다", narration: "추격형 구조전환은 노동과 자본이 산업 사이를 옮기며 선도국의 기술 학습을 하는 과정이다.", mentions: ["구조전환", "기술 학습"] },
   ],
 };

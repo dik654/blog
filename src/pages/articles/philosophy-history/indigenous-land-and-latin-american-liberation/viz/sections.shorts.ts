@@ -35,7 +35,7 @@ export const OVERVIEW_SPEC: ShortExplainerSpec = {
   scenes: steps("그 땅은 비었다", [["국가 계획서", "미이용 100ha", "store"], ["계절 지도", "60·20·20"], ["두 논쟁", "서로 다름"]], [
     { label: "계획서", title: "계획서는 빈 땅이라 적었다", subtitle: "(가정) 100헥타르",
       takeaway: "**국가 계획서**에는 미이용 100ha",
-      narration: "(가정) 개발을 하려는 국가 계획서는 이 땅 100헥타르를 미이용지로 표시한다.", mentions: ["국가 계획서", "100ha"] },
+      narration: "(가정) 개발하려는 국가 계획서는 이 땅 100헥타르를 미이용지로 표시한다.", mentions: ["국가 계획서", "100ha"] },
     { label: "계절", title: "다른 지도에는 이용이 있다", subtitle: "(가정) 공동체의 기록",
       takeaway: "**계절 지도**에는 60·20·20",
       narration: "계절 지도에는 순환 경작·채집지 60, 물길과 의례 장소 20, 회복 구역 20이 적혀 있다.", mentions: ["계절 지도"] },
@@ -86,7 +86,7 @@ export const NEED_SPEC: ShortExplainerSpec = {
   scenes: steps("자연과 산다", [["서로 다름", "지역·세대 등"], ["정의하는 이", "누구 자료?"], ["지식 채취", "권리는 빠짐", "warn"]], [
     { label: "차이", title: "한 덩어리가 아니다", subtitle: "공동체 안팎",
       takeaway: "**서로 다름**을 먼저 본다",
-      narration: "공동체끼리도 서로 다름이 있고, 안에도 성별·세대·계급의 갈등이 있다.", mentions: ["서로 다름"] },
+      narration: "공동체끼리도 서로 다르고, 안에도 성별·세대·계급의 갈등이 있다.", mentions: ["서로 다름"] },
     { label: "정의", title: "공통점은 누가 말했나", subtitle: "출처를 밝힌다",
       takeaway: "**정의하는 이**와 자료를 밝힌다",
       narration: "땅과의 관계를 공통점이라 할 때도 정의하는 이와 사용한 공동체 자료를 밝혀야 한다.", mentions: ["정의하는 이"] },
@@ -174,7 +174,7 @@ export const LIMITS_SPEC: ShortExplainerSpec = {
       narration: "라틴아메리카는 식민의 역사에서 나온 이름이고, 공동체의 자기 이름과 영토는 국경보다 오래됐다.", mentions: ["자기 이름"] },
     { label: "대리", title: "함께 연구해도 따진다", subtitle: "동의·번역·자료",
       takeaway: "**대신 말하기**는 할 수 없다",
-      narration: "해방 철학이 원주민 사상을 대신해 말하기는 할 수 없고, 공동 연구도 동의·번역·자료 통제를 따져야 한다.", mentions: ["대신 말하기"] },
+      narration: "해방 철학이 원주민 사상을 대신해 말할 수는 없고, 공동 연구도 동의·번역·자료 통제를 따져야 한다.", mentions: ["대신 말하기"] },
     { label: "근거", title: "숫자가 주장을 대신 못 한다", subtitle: "100헥타르 장부",
       takeaway: "**각자 근거**로 확인한다",
       narration: "법적 권리, 생태 관계, 구전 역사, 구성원의 선택은 각자 근거로 확인한다.", mentions: ["각자 근거"] },

@@ -132,7 +132,7 @@ export const COMPARISON_SHORT: ShortExplainerSpec = {
     [
       { label: "인종", title: "인종 주장은 누구와 비교했나", subtitle: "단일 축 법", takeaway: "**흑인 여성**을 **흑인 남성**에 견주었다.", narration: "흑인 여성의 인종 차별 주장은 흑인 남성이 받은 대우에 견주어 판단됐다.", mentions: ["흑인 여성", "흑인 남성"] },
       { label: "성별", title: "성차별 주장은 누구와?", subtitle: "또 하나의 축", takeaway: "성별 주장의 기준은 **백인 여성**이었다.", narration: "성차별 주장은 백인 여성이 받은 대우에 견주어 판단됐다.", mentions: ["백인 여성"] },
-      { label: "누락", title: "어디에도 맞지 않으면", subtitle: "교차성이 겨눈 문제", takeaway: "**사라진 차별**을 찾는 도구가 교차성이다.", narration: "두 비교 어디에도 맞지 않으면 사라진 차별이 생기고 교차성은 이를 비판하며 발전했다.", mentions: ["사라진 차별"] },
+      { label: "누락", title: "어디에도 맞지 않으면", subtitle: "교차성이 겨눈 문제", takeaway: "**사라진 차별**을 찾는 도구가 교차성이다.", narration: "두 비교 어디에도 맞지 않는 차별은 지워지고, 교차성은 이를 비판하며 발전했다.", mentions: ["사라진 차별"] },
     ],
   ),
 };

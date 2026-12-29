@@ -40,7 +40,7 @@ export const PH_HERM_OVERVIEW: ShortExplainerSpec = {
     { label: "바꾸기", title: "앞말이 달라지면 뜻도 달라진다", subtitle: "‘자료만 바꿀까요?’",
       diagram: D([CLAIM("회의 그대로"), O1, O2, O3, O4], "(가정)"),
       takeaway: "**내용 변경**과 함께 읽힐 수도 있다",
-      narration: "앞말이 자료만?이었다면, 곧 ‘자료만 바꿀까요?’였다면 시간은 유지하고 내용 변경을 하자는 말일 수 있다.",
+      narration: "앞말이 자료만?이었다면, 곧 ‘자료만 바꿀까요?’였다면 시간은 유지하고 내용을 바꾸자는 말일 수 있다.",
       mentions: ["자료만?", "내용 변경"] },
   ],
 };

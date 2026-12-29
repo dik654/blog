@@ -37,7 +37,7 @@ export const OVERVIEW_SPEC: ShortExplainerSpec = {
   tag: "1492년 뒤",
   question: "상품만 건너갔을까?",
   scenes: [
-    { label: "이동", title: "기존의 망이 더 직접 이어졌다", subtitle: "대서양·태평양·인도양", diagram: over(2, "move"), takeaway: "**건너간 것**에는 병원체도 있었다", narration: "15세기 말 뒤 대양의 망이 더 직접 이어지며 사람·작물·동물·병원체·귀금속이 건너간 것이 크게 늘었다.", mentions: ["건너간 것", "대양의 망"] },
+    { label: "이동", title: "기존의 망이 더 직접 이어졌다", subtitle: "대서양·태평양·인도양", diagram: over(2, "move"), takeaway: "**건너간 것**에는 병원체도 있었다", narration: "15세기 말 뒤 대양의 망이 더 직접 이어지며 사람·작물·동물·병원체·귀금속이 건너가는 일이 크게 늘었다.", mentions: ["건너간 것", "대양의 망"] },
     { label: "만남", title: "여러 일이 한 체계에서 만났다", subtitle: "정복·붕괴·이주·은", diagram: over(3, "clash"), takeaway: "**한 체계** 안에서 정복과 수요가 만났다", narration: "유럽 제국의 정복, 원주민 사회의 붕괴, 아프리카인의 강제 이주, 아시아의 은 수요가 한 체계에서 만났다.", mentions: ["한 체계"] },
     { label: "이름", title: "한 낱말이 지우는 것", subtitle: "이미 있던 사회와 강제", diagram: over(4, "name"), takeaway: "**신항로 개척**만으로는 강제가 지워진다", narration: "신항로 개척이라고만 부르면 이미 있던 아메리카·아프리카·아시아의 사회와 강제가 지워진다.", mentions: ["신항로 개척"] },
     { label: "사례", title: "은 한 덩이를 붙들고 간다", subtitle: "설명용 가정", diagram: over(5, "ex"), takeaway: "**은 100단위**로 노동과 결제를 따라간다", narration: "(가정) 포토시의 은 100단위를 붙들고 생태 변화와 노동, 세금, 세계 결제를 따라간다.", mentions: ["은 100단위", "포토시"] },
@@ -200,7 +200,7 @@ export const LIMITS_SPEC: ShortExplainerSpec = {
   question: "은이 세계를 하나로 했나?",
   scenes: [
     { label: "이전", title: "연결은 전에도 있었다", subtitle: "인도양·사하라·태평양", diagram: limits(2, "old"), takeaway: "**이전 교역망**이 이미 있었다", narration: "1492년 전에도 인도양·사하라·유라시아·태평양과 아메리카 안에 이전 교역망이 있었다. 여기에 대서양 정복이 더해졌다.", mentions: ["이전 교역망", "대서양 정복"] },
-    { label: "새것", title: "새로운 것은 강제와 규모", subtitle: "발명이 아니라 재편", diagram: limits(3, "bind"), takeaway: "기존 망을 **강제로 묶음**이 새로웠다", narration: "대서양 정복과 식민 국가가 기존 망을 강제로 묶음으로써 이동의 규모와 방향을 바꿨다.", mentions: ["강제로 묶음", "식민 국가"] },
+    { label: "새것", title: "새로운 것은 강제와 규모", subtitle: "발명이 아니라 재편", diagram: limits(3, "bind"), takeaway: "기존 망을 **강제로 묶음**이 새로웠다", narration: "대서양 정복과 식민 국가가 기존 망을 강제로 묶어 이동의 규모와 방향을 바꿨다.", mentions: ["강제로 묶음", "식민 국가"] },
     { label: "결제", title: "은만 돈은 아니었다", subtitle: "지역마다 다른 거래", diagram: limits(5, "money", "who"), takeaway: "**다른 결제**와 함께 은을 봐야 한다", narration: "지역별 화폐·신용·현물 같은 다른 결제가 있었다. 은에 접근한 사람이 누구인지도 따져야 한다.", mentions: ["다른 결제", "접근한 사람"] },
   ],
 };

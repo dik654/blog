@@ -29,7 +29,7 @@ export const TC_SOURCE: ShortExplainerSpec = {
       subtitle: "1966년 기증품",
       diagram: draw([["카네시 추정", "발굴 기록 없음"]]),
       takeaway: "출토지는 **카네시 추정**에 머문다",
-      narration: "발굴 기록 없음 상태로 1966년에 기증된 유물이라 출토지는 카네시 추정이다.",
+      narration: "‘발굴 기록 없음’인 채 1966년에 기증된 유물이라 출토지는 카네시 추정이다.",
       mentions: ["카네시 추정", "발굴 기록 없음"],
     },
     {

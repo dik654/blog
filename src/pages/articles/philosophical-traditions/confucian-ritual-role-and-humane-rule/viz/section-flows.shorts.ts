@@ -34,7 +34,7 @@ export const CF_OVERVIEW_SHORT: ShortExplainerSpec = {
   tag: "곡물 회의",
   question: "예는 절하는 법일까?",
   scenes: [
-    { label: "곡물", title: "남은 곡물 앞의 물음", subtitle: "(가정) 홍수 뒤 마을", diagram: overview(3), takeaway: "**남은 곡물**은 **먼저 묻기**와 **몫 나누기**를 부른다", narration: "홍수 뒤 남은 곡물을 두고 먼저 묻기의 상대를 정하고, 씨앗과 당장 먹을 것을 가르는 몫 나누기를 해야 한다.", mentions: ["남은 곡물", "먼저 묻기", "몫 나누기"] },
+    { label: "곡물", title: "남은 곡물 앞의 물음", subtitle: "(가정) 홍수 뒤 마을", diagram: overview(3), takeaway: "**남은 곡물**은 **먼저 묻기**와 **몫 나누기**를 부른다", narration: "홍수 뒤 남은 곡물을 두고 누구에게 먼저 물을지 정하고, 씨앗과 당장 먹을 것을 갈라 몫을 나눠야 한다.", mentions: ["남은 곡물", "먼저 묻기", "몫 나누기"] },
     { label: "예", title: "결정한 사람의 몫과 예", subtitle: "다음 행동을 바꾸는 것", diagram: overview(5), takeaway: "**결정한 사람**의 몫과 **예(禮)**가 다음 행동에 닿는다", narration: "결정한 사람이 얼마를 가져가는지도 공동체의 다음 행동을 바꾼다. 예(禮)는 욕망을 바로 밀어붙이지 않고 다른 사람과 역할을 의식하게 하는 반복된 형식이다.", mentions: ["결정한 사람", "예(禮)"] },
     { label: "길", title: "인과 덕치로", subtitle: "이 글이 따라갈 길", diagram: overview(6), takeaway: "**예(禮)**가 **인과 덕치**에 이어지는 길을 본다", narration: "이 형식이 인과 덕치에 어떻게 이어지는지 따라간다.", mentions: ["인과 덕치"] },
   ],
@@ -84,7 +84,7 @@ export const CF_NEED_SHORT: ShortExplainerSpec = {
   scenes: [
     { label: "벌", title: "법과 형벌이 하는 일과 빈틈", subtitle: "최소선", diagram: need(3), takeaway: "**법과 형벌**은 **빠른 정지**에 힘이 있다", narration: "법과 형벌은 최소선을 정하고 빠른 정지를 시킬 수 있다. 그러나 안 잡힐 때 왜 약속을 지키는지까지 자동으로 가르치지는 않는다.", mentions: ["법과 형벌", "빠른 정지", "안 잡힐 때"] },
     { label: "훈련", title: "벌이 닿지 않는 곳", subtitle: "예의 반복", diagram: need(4), takeaway: "**안 잡힐 때**의 판단은 **예의 반복**이 겨냥한다", narration: "예의 반복은 욕망을 늦추고 다른 사람의 자리를 먼저 보게 하는 훈련이다.", mentions: ["예의 반복"] },
-    { label: "주의", title: "형식도 어긋날 수 있다", subtitle: "예가 인을 드러내는가", diagram: need(6), takeaway: "**굳은 형식**을 막으려면 **인의 확인**이 필요하다", narration: "굳은 형식은 권력자의 편의를 위해 부당함을 가릴 수 있다. 그래서 인의 확인, 곧 예가 인을 실제로 드러내는지 계속 판단해야 한다.", mentions: ["굳은 형식", "인의 확인"] },
+    { label: "주의", title: "형식도 어긋날 수 있다", subtitle: "예가 인을 드러내는가", diagram: need(6), takeaway: "**굳은 형식**을 막으려면 **인의 확인**이 필요하다", narration: "굳은 형식은 권력자의 편의를 위해 부당함을 가릴 수 있다. 그래서 예가 인을 실제로 드러내는지 계속 판단해야 한다.", mentions: ["굳은 형식", "인의 확인"] },
   ],
 };
 
@@ -114,8 +114,8 @@ export const CF_SOURCE_SHORT: ShortExplainerSpec = {
   tag: "『논어』 위정",
   question: "형벌을 없애라는 말?",
   scenes: [
-    { label: "형벌", title: "두 가지 이끄는 방법", subtitle: "위정편의 대비", diagram: source(3), takeaway: "**벌을 피함**에 그치고 부끄러움은 없을 수 있다", narration: "위정편은 정령·형벌로 이끌면 사람들이 벌을 피함에 그치고 부끄러움을 갖지 않을 수 있다고 말하며, 덕과 예를 맞세운다.", mentions: ["정령·형벌", "벌을 피함", "덕과 예"] },
-    { label: "덕과 예", title: "덕과 예로 이끌면", subtitle: "위정편의 다른 쪽", diagram: source(4), takeaway: "**덕과 예**는 **부끄러움 앎**으로 이어진다고 대비한다", narration: "덕과 예로 이끌면 부끄러움 앎이 생기고 스스로 바로잡는다고 대비한다.", mentions: ["덕과 예", "부끄러움 앎"] },
+    { label: "형벌", title: "두 가지 이끄는 방법", subtitle: "위정편의 대비", diagram: source(3), takeaway: "**벌을 피함**에 그치고 부끄러움은 없을 수 있다", narration: "위정편은 정령·형벌로 이끌면 사람들이 벌을 피하는 데 그치고 부끄러움을 갖지 않을 수 있다고 말하며, 덕과 예를 맞세운다.", mentions: ["정령·형벌", "벌을 피함", "덕과 예"] },
+    { label: "덕과 예", title: "덕과 예로 이끌면", subtitle: "위정편의 다른 쪽", diagram: source(4), takeaway: "**덕과 예**는 **부끄러움 앎**으로 이어진다고 대비한다", narration: "덕과 예로 이끌면 부끄러움을 알게 되고 스스로 바로잡는다고 대비한다.", mentions: ["덕과 예", "부끄러움 앎"] },
     { label: "범위", title: "북극성 비유와 읽는 범위", subtitle: "이 글의 사용법", diagram: source(6), takeaway: "이 글은 **규범적 비교**로만 가져다 쓴다", narration: "같은 편의 북극성 비유는 덕으로 다스리는 사람이 제자리에 있고 다른 별들이 그를 향한다고 말한다. 이 글은 이를 행정 지침이 아닌 규범적 비교로 읽는다.", mentions: ["북극성 비유", "규범적 비교"] },
   ],
 };

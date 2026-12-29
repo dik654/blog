@@ -134,7 +134,7 @@ export const NEED_SPEC: ShortExplainerSpec = {
       subtitle: "은행의 약한 고리",
       diagram: draw([["limit", "유한책임", "투자액까지", 0, 0], ["risk", "위험 선호", "감시 문제", 1, 0], ["deposit", "예금", "언제든 인출", 0, 1, "accent"], ["cash", "현금 부족", "인출이 겹침", 1, 1, "warn"]], [["limit", "risk"], ["deposit", "cash"]], ["deposit", "cash"]),
       takeaway: "**예금** 인출이 겹치면 **현금 부족**이 올 수 있다",
-      narration: "은행은 언제든 찾는 예금을 늦게 갚는 대출에 이었으니 인출이 겹치면 현금이 부족할 수 있다.",
+      narration: "은행은 언제든 찾을 수 있는 예금을 늦게 돌려받는 대출에 이었으니 인출이 겹치면 현금이 부족할 수 있다.",
       mentions: ["예금", "현금 부족"],
     },
     {

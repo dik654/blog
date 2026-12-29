@@ -68,7 +68,7 @@ export const MM_CASE_SHORT: ShortExplainerSpec = {
   tag: "세 번의 개입",
   question: "7일이면 안전할까?",
   scenes: grow("원인은 무엇?", [
-    { box: ["전구 교체", "다시 꺼짐", "warn"], from: 0, label: "첫날", title: "전구를 바꿔도 꺼진다", subtitle: "(가정) 1차 개입", takeaway: "**전구 교체**는 **다시 꺼짐**으로 끝났다", narration: "(가정) 원인은 무엇이냐는 물음에 첫날 전구 교체를 해 보지만 다시 꺼짐.", mentions: ["원인은 무엇", "전구 교체", "다시 꺼짐"] },
+    { box: ["전구 교체", "다시 꺼짐", "warn"], from: 0, label: "첫날", title: "전구를 바꿔도 꺼진다", subtitle: "(가정) 1차 개입", takeaway: "**전구 교체**는 **다시 꺼짐**으로 끝났다", narration: "(가정) 원인은 무엇이냐는 물음에 첫날 전구를 갈아 보지만 다시 꺼진다.", mentions: ["원인은 무엇", "전구 교체", "다시 꺼짐"] },
     { box: ["배선 수리", "7일 점등"], from: 1, label: "둘째 날", title: "배선을 고치니 켜졌다", subtitle: "(가정) 2차 개입", takeaway: "**배선 수리** 뒤 **7일 점등**", narration: "둘째 날 배선 수리를 하자 7일 점등이 이어져 원인 가설이 좁혀진다.", mentions: ["배선 수리", "7일 점등"] },
     { box: ["센서 시간", "보행 중 안정"], from: 2, label: "셋째 날", title: "켜지는 시간을 바꾼다", subtitle: "(가정) 3차 개입", takeaway: "**센서 시간**을 바꾸자 **보행 중 안정**", narration: "셋째 날 센서 시간을 바꾸니 보행 중 안정적으로 켜졌다. 그래도 안전한 거리 전체가 증명된 것은 아니다.", mentions: ["센서 시간", "보행 중 안정"] },
   ]),

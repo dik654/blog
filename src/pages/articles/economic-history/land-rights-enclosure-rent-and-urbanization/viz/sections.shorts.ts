@@ -1579,7 +1579,7 @@ export const COURSE_SPEC: ShortExplainerSpec = {
         ]
       },
       "takeaway": "**연결의 변화**가 위치의 수익을 바꾼다",
-      "narration": "토지는 그대로지만 사람·기업·교통의 연결의 변화가 위치의 수익을 바꾼다.",
+      "narration": "토지는 그대로지만 사람·기업·교통의 연결이 달라지면 위치의 수익이 바뀐다.",
       "mentions": [
         "토지",
         "연결의 변화"

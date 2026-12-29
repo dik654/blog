@@ -29,7 +29,7 @@ export const TC_NEED: ShortExplainerSpec = {
       subtitle: "기다리는 시간",
       diagram: draw([["긴 왕복", "여러 달"]]),
       takeaway: "**긴 왕복** 동안에도 돈은 나간다",
-      narration: "왕복에 여러 달이 걸리는 긴 왕복 동안 투자자는 다른 지출을 해야 하고, 현지 상인도 팔기 전에 운송비와 세금을 낸다.",
+      narration: "왕복에 여러 달이 걸리는 동안 투자자는 다른 지출을 해야 하고, 현지 상인도 팔기 전에 운송비와 세금을 낸다.",
       mentions: ["긴 왕복", "여러 달"],
     },
     {
@@ -38,7 +38,7 @@ export const TC_NEED: ShortExplainerSpec = {
       subtitle: "시간을 메우기",
       diagram: draw([["긴 왕복", "여러 달"], ["신용", "미래 대금 연결"]]),
       takeaway: "**신용**이 지금의 이동과 생산을 잇는다",
-      narration: "신용은 미래 대금 연결로 지금의 이동과 생산이 멈추지 않게 한다.",
+      narration: "신용은 ‘미래 대금 연결’로 지금의 이동과 생산이 멈추지 않게 한다.",
       mentions: ["신용", "미래 대금 연결"],
     },
     {

@@ -398,7 +398,7 @@ export const NAMES_SPEC: ShortExplainerSpec = {
         ]
       },
       "takeaway": "**잉여**의 크기는 필요량을 어떻게 보느냐에 달렸다",
-      "narration": "잉여는 현재 소비와 다음 생산에 필요분 뺀 몫이다. 무엇을 필요량으로 볼지에 따라 크기가 달라진다.",
+      "narration": "잉여는 현재 소비와 다음 생산에 ‘필요분 뺀 몫’이다. 무엇을 필요량으로 볼지에 따라 크기가 달라진다.",
       "mentions": [
         "잉여",
         "필요분 뺀 몫"
@@ -448,7 +448,7 @@ export const NAMES_SPEC: ShortExplainerSpec = {
         ]
       },
       "takeaway": "**공납**은 자발적 적립과 같은 말이 아니다",
-      "narration": "가구나 지역이 지배 조직에 정기적으로 냄이 공납이다. 자발적 공동 적립과는 뭉개지 않는다.",
+      "narration": "가구나 지역이 지배 조직에 ‘정기적으로 냄’이 공납의 뜻이다. 자발적 공동 적립과는 뭉뚱그리지 않는다.",
       "mentions": [
         "공납",
         "정기적으로 냄"
@@ -521,7 +521,7 @@ export const NAMES_SPEC: ShortExplainerSpec = {
         ]
       },
       "takeaway": "**회계**의 숫자는 **실사**로 확인해야 한다",
-      "narration": "회계는 들고 남 기록 절차다. 장부가 실제 물건과 맞는지는 실사로 실물 확인을 해야 안다.",
+      "narration": "회계는 들고 나는 것을 기록하는 절차다. 장부가 실제 물건과 맞는지는 실사로 실물 확인을 해야 안다.",
       "mentions": [
         "회계",
         "실사",
@@ -735,7 +735,7 @@ export const SOURCE_SPEC: ShortExplainerSpec = {
         ]
       },
       "takeaway": "**인도·배분** 기록일 **가능성 높음**",
-      "narration": "미술관은 보리와 에머밀의 인도·배분을 기록했을 가능성 높음으로 설명한다.",
+      "narration": "미술관은 보리와 에머밀의 인도·배분을 기록했을 가능성이 높다고 설명한다.",
       "mentions": [
         "인도·배분",
         "가능성 높음"
@@ -824,7 +824,7 @@ export const SOURCE_SPEC: ShortExplainerSpec = {
         ]
       },
       "takeaway": "**동사 없음** 탓에 거래를 확정하기 어렵다",
-      "narration": "초기 문서는 동사 없음 때문에 해석 불확실이다. 100가구의 납부나 왕의 세금은 이 유물이 증거 아님이다.",
+      "narration": "초기 문서에는 동사가 없어 해석이 불확실하다. 100가구의 납부나 왕의 세금에 대해서라면 이 유물은 ‘증거 아님’이다.",
       "mentions": [
         "동사 없음",
         "왕의 세금",
@@ -874,7 +874,7 @@ export const LIMITS_SPEC: ShortExplainerSpec = {
         ]
       },
       "takeaway": "**잉여**는 여지를 주고 **곡물**은 걷기 쉬울 수 있다",
-      "narration": "잉여는 전문 노동 부양의 여지를 주고, 곡물은 걷고 쌓기 쉬움 때문에 좋은 대상이 될 수 있다.",
+      "narration": "잉여는 전문 노동 부양의 여지를 주고, 곡물은 걷고 쌓기 쉬워서 좋은 대상이 될 수 있다.",
       "mentions": [
         "잉여",
         "곡물",

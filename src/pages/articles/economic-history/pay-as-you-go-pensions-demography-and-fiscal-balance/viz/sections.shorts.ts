@@ -120,7 +120,7 @@ export const NEED_SPEC: ShortExplainerSpec = {
       subtitle: "단기 수지",
       diagram: { nodes: [N("bal", "재정 장부", "한 해 수지", 0, 0, "accent"), N("fix", "수지 맞추기", "올리거나 줄임", 0, 1, "accent")], edges: [{ from: "bal", to: "fix" }], pulses: [{ from: "bal", to: "fix", kind: "payload" }], highlight: ["bal", "fix"] },
       takeaway: "**수지 맞추기**는 단기에는 될 수 있다",
-      narration: "보험료를 올리거나 급여를 줄이면 수지 맞추기는 단기에 될 수 있다.",
+      narration: "보험료를 올리거나 급여를 줄이면 단기에는 수지를 맞출 수 있다.",
       mentions: ["수지 맞추기"],
     },
     {
@@ -129,7 +129,7 @@ export const NEED_SPEC: ShortExplainerSpec = {
       subtitle: "저임금·돌봄 공백",
       diagram: { nodes: [N("bal", "재정 장부", "한 해 수지", 0, 0), N("fix", "수지 맞추기", "올리거나 줄임", 0, 1), N("short", "짧은 가입", "빈곤 위험", 1, 1, "accent")], edges: [{ from: "bal", to: "fix" }, { from: "fix", to: "short" }], pulses: [{ from: "fix", to: "short", kind: "payload" }], highlight: ["short"] },
       takeaway: "**짧은 가입**은 노후 빈곤 위험을 키운다",
-      narration: "저임금이나 돌봄 공백 탓에 짧은 가입에 그친 사람은 빈곤 위험이 커진다.",
+      narration: "저임금이나 돌봄 공백 탓에 가입 기간이 짧은 데 그친 사람은 빈곤 위험이 커진다.",
       mentions: ["짧은 가입"],
     },
     {
@@ -208,7 +208,7 @@ export const MECHANISM_SPEC: ShortExplainerSpec = {
       subtitle: "장기 전망",
       diagram: { nodes: [N("emp", "고용주", "임금 신고", 0, 0), N("pay", "월급", "보험료 12", 0, 1), N("off", "연금기관", "지급과 기록", 1, 1), N("re", "전망 재계산", "수단을 고름", 1, 2, "accent")], edges: [{ from: "emp", to: "pay" }, { from: "pay", to: "off" }, { from: "off", to: "re" }], pulses: [{ from: "off", to: "re", kind: "payload" }], highlight: ["re"] },
       takeaway: "**전망 재계산** 뒤에 어느 수단을 쓸지 정한다",
-      narration: "임금·고용·출생이 예상과 어긋나면 전망 재계산을 하고 보험료율, 급여식, 연령 가운데 조정할 것을 정한다.",
+      narration: "임금·고용·출생이 예상과 어긋나면 전망을 다시 계산하고 보험료율, 급여식, 연령 가운데 조정할 것을 정한다.",
       mentions: ["전망 재계산"],
     },
   ],

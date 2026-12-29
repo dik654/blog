@@ -75,9 +75,9 @@ export const MED_NEED_SHORT: ShortExplainerSpec = {
   tag: "이성과 계시",
   question: "두 진영이면 끝일까?",
   scenes: grow("신에 대한 말", [
-    { box: ["증명됨", "이성의 몫"], from: 0, label: "증명", title: "이성이 증명하는 주장", subtitle: "갈라 보기 1", takeaway: "**증명됨**이라고 말할 몫이 있다", narration: "신에 대한 말 가운데 이성의 몫으로 증명됨이라고 할 수 있는 주장이 있다.", mentions: ["증명됨", "이성의 몫", "신에 대한 말"] },
-    { box: ["가능", "증명은 안 됨"], from: 0, label: "가능", title: "가능하지만 증명되지 않는 주장", subtitle: "갈라 보기 2", takeaway: "**가능**하다고 곧 증명된 것은 아니다", narration: "어떤 주장은 가능하기는 해도 증명은 안 됨으로 남는다.", mentions: ["가능", "증명은 안 됨"] },
-    { box: ["언어의 한계", "말이 막힘"], from: 0, label: "한계", title: "말이 막히는 자리도 있다", subtitle: "갈라 보기 3", takeaway: "**언어의 한계**를 드러내는 말도 있다", narration: "어떤 말은 신을 두고 인간 언어의 한계, 곧 말이 막힘을 드러낸다.", mentions: ["언어의 한계", "말이 막힘"] },
+    { box: ["증명됨", "이성의 몫"], from: 0, label: "증명", title: "이성이 증명하는 주장", subtitle: "갈라 보기 1", takeaway: "**증명됨**이라고 말할 몫이 있다", narration: "신에 대한 말 가운데 ‘이성의 몫’으로 증명되었다고 할 수 있는 주장이 있다.", mentions: ["증명됨", "이성의 몫", "신에 대한 말"] },
+    { box: ["가능", "증명은 안 됨"], from: 0, label: "가능", title: "가능하지만 증명되지 않는 주장", subtitle: "갈라 보기 2", takeaway: "**가능**하다고 곧 증명된 것은 아니다", narration: "어떤 주장은 가능하기는 해도 ‘증명은 안 됨’ 쪽에 남는다.", mentions: ["가능", "증명은 안 됨"] },
+    { box: ["언어의 한계", "말이 막힘"], from: 0, label: "한계", title: "말이 막히는 자리도 있다", subtitle: "갈라 보기 3", takeaway: "**언어의 한계**를 드러내는 말도 있다", narration: "어떤 말은 신을 두고 인간 언어의 한계, 곧 ‘말이 막힘’을 드러낸다.", mentions: ["언어의 한계", "말이 막힘"] },
   ]),
 };
 
@@ -110,7 +110,7 @@ export const MED_SOURCE_SHORT: ShortExplainerSpec = {
   scenes: grow("‘암흑기’라는 말", [
     { box: ["네 큰 갈래", "개관의 분류"], from: 0, label: "갈래", title: "네 언어 갈래를 함께 본다", subtitle: "Stanford 철학백과", takeaway: "**네 큰 갈래**를 함께 읽는다", narration: "‘암흑기’라는 말을 개관의 분류인 네 큰 갈래에 대조한다.", mentions: ["네 큰 갈래", "개관의 분류"] },
     { box: ["되돌아간 번역", "라틴어에서도"], from: 1, label: "되돌이", title: "라틴어에서도 되돌아간다", subtitle: "양방향 번역", takeaway: "**되돌아간 번역**도 있다", narration: "라틴어에서도 그리스어와 히브리어로 되돌아간 번역 사례를 보여 준다.", mentions: ["되돌아간 번역", "라틴어에서도"] },
-    { box: ["시대 이름", "지역마다 다름", "warn"], from: 2, label: "한계", title: "‘중세’는 지역마다 다르다", subtitle: "이름의 한계", takeaway: "**시대 이름** 하나를 모두에 쓰지 않는다", narration: "‘중세’라는 시대 이름은 라틴 유럽의 후대 구분에서 나왔으니 지역마다 다름을 따로 본다.", mentions: ["시대 이름", "지역마다 다름"] },
+    { box: ["시대 이름", "지역마다 다름", "warn"], from: 2, label: "한계", title: "‘중세’는 지역마다 다르다", subtitle: "이름의 한계", takeaway: "**시대 이름** 하나를 모두에 쓰지 않는다", narration: "‘중세’라는 시대 이름은 라틴 유럽의 후대 구분에서 나왔으니 ‘지역마다 다름’을 따로 본다.", mentions: ["시대 이름", "지역마다 다름"] },
   ]),
 };
 
@@ -120,8 +120,8 @@ export const MED_COMPARE_SHORT: ShortExplainerSpec = {
   question: "답이 한 줄일까?",
   scenes: grow("율법과 철학", [
     { box: ["안내서", "새 논증"], from: 0, label: "저작", title: "긴장을 다루며 새로 논증한다", subtitle: "『안내서』", takeaway: "**안내서**는 **새 논증**을 편다", narration: "율법과 철학의 긴장을 『당혹한 이들을 위한 안내서』가 다루며 새 논증을 편다.", mentions: ["안내서", "새 논증", "율법과 철학"] },
-    { box: ["근거 부족", "일부 주장", "warn"], from: 1, label: "한계", title: "철학도 모자란 데가 있다", subtitle: "지식의 한계", takeaway: "**일부 주장**의 **근거 부족**을 짚었다", narration: "천문학과 형이상학의 일부 주장에는 근거 부족이 있다고 지적했다.", mentions: ["근거 부족", "일부 주장"] },
-    { box: ["해석 갈림", "문자·비의"], from: 2, label: "독자", title: "번역 뒤 독자가 다시 갈린다", subtitle: "히브리어·라틴어", takeaway: "**해석 갈림**으로 답이 한 줄이 아니다", narration: "번역 뒤 독자들은 문자·비의 해석과 철학의 허용 범위를 두고 해석 갈림을 보였다.", mentions: ["해석 갈림", "문자·비의"] },
+    { box: ["근거 부족", "일부 주장", "warn"], from: 1, label: "한계", title: "철학도 모자란 데가 있다", subtitle: "지식의 한계", takeaway: "**일부 주장**의 **근거 부족**을 짚었다", narration: "천문학과 형이상학의 일부 주장에는 근거가 부족하다고 지적했다.", mentions: ["근거 부족", "일부 주장"] },
+    { box: ["해석 갈림", "문자·비의"], from: 2, label: "독자", title: "번역 뒤 독자가 다시 갈린다", subtitle: "히브리어·라틴어", takeaway: "**해석 갈림**으로 답이 한 줄이 아니다", narration: "번역 뒤 독자들은 문자·비의 해석과 철학의 허용 범위를 두고 해석이 갈렸다.", mentions: ["해석 갈림", "문자·비의"] },
   ]),
 };
 
@@ -131,7 +131,7 @@ export const MED_LIMITS_SHORT: ShortExplainerSpec = {
   question: "누가 남았을까?",
   scenes: grow("남은 문헌", [
     { box: ["남성 엘리트", "대학·종교"], from: 0, label: "남음", title: "많이 남은 목소리가 있다", subtitle: "보존의 차이", takeaway: "**남성 엘리트** 문헌이 많이 남았다", narration: "남은 문헌은 대학·종교 기관의 남성 엘리트 것이 많다.", mentions: ["남성 엘리트", "대학·종교", "남은 문헌"] },
-    { box: ["덜 남은 지식", "구전·여성", "muted"], from: 1, label: "빠짐", title: "같은 비율로 남지 않았다", subtitle: "빠진 목소리", takeaway: "**덜 남은 지식**도 함께 떠올린다", narration: "구전·여성의 저술과 소수 공동체의 생활 철학은 덜 남은 지식이다.", mentions: ["덜 남은 지식", "구전·여성"] },
+    { box: ["덜 남은 지식", "구전·여성", "muted"], from: 1, label: "빠짐", title: "같은 비율로 남지 않았다", subtitle: "빠진 목소리", takeaway: "**덜 남은 지식**도 함께 떠올린다", narration: "구전·여성의 저술과 소수 공동체의 생활 철학은 덜 남아 있는 지식이다.", mentions: ["덜 남은 지식", "구전·여성"] },
     { box: ["권력과 충돌", "박해·추방", "warn"], from: 2, label: "조건", title: "번역이 화해를 뜻하지 않는다", subtitle: "이동의 조건", takeaway: "**권력과 충돌**은 그대로 있었다", narration: "박해·추방·개종 강요와 문헌 소실도 이동의 조건이었고, 번역이 권력과 충돌을 지우지 않는다.", mentions: ["권력과 충돌", "박해·추방"] },
   ]),
 };
