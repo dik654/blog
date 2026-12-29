@@ -2,16 +2,16 @@ type Mode = "trie" | "pipeline" | "execution";
 
 const FLOWS = {
   trie: {
-    eyebrow: "STATE ROOT · DIRTY FRONTIER",
-    input: ["parent root", "0xa balance +1"],
-    action: ["hash · nibble · overlay", "reuse clean siblings"],
+    eyebrow: "잔액 1 증가와 상태 루트",
+    input: ["부모 상태 r100", "계정 0xa의 잔액 10 → 11"],
+    action: ["해시의 16진수 경로", "바뀐 값을 반영하고 이웃 경로는 재사용"],
     outputs: [
-      ["account path", "changed"],
-      ["storage paths", "unchanged"],
-      ["new root", "header oracle"],
+      ["계정의 잎", "잔액이 달라진다."],
+      ["저장 칸의 경로", "이전과 같다."],
+      ["새 루트 r101", "헤더의 값과 비교한다."],
     ],
     receipt:
-      "parent root · hashed key · dirty prefixes · computed root · header root",
+      "부모 루트와 해시한 키, 바뀐 경로, 계산한 루트와 헤더의 루트를 기록한다.",
   },
   pipeline: {
     eyebrow: "STAGED SYNC · CHECKPOINT",

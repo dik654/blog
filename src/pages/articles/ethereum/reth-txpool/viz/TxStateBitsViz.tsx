@@ -17,9 +17,9 @@ interface Row {
 }
 
 const BIT_NAMES: readonly { label: string; code: string }[] = [
-  { label: "nonce 빈칸 없음", code: "NO_NONCE_GAPS" },
-  { label: "balance 충분", code: "ENOUGH_BALANCE" },
-  { label: "max fee ≥ base fee", code: "ENOUGH_FEE_CAP_BLOCK" },
+  { label: "순번 연속", code: "NO_NONCE_GAPS" },
+  { label: "잔액 충분", code: "ENOUGH_BALANCE" },
+  { label: "한도 ≥ 기본료", code: "ENOUGH_FEE_CAP_BLOCK" },
 ];
 
 const STATES: readonly (readonly Row[])[] = [
@@ -37,14 +37,14 @@ const STATES: readonly (readonly Row[])[] = [
 
 const SCENES = [
   {
-    label: "다음 base fee 42 gwei",
+    label: "기본 수수료 42 gwei",
     summary: "T7 BaseFee · T8 Queued · T4 Pending",
-    note: "T7은 max fee 40 gwei가 42보다 낮아 fee 비트 하나만 꺼져 BaseFee에 있습니다. T8은 앞선 T7이 아직 Pending이 아니므로 Queued이고, 모든 조건을 채운 Bob T4는 Pending입니다. T7의 balance 충분은 가정이고, T8의 balance·fee는 본문에 없어 ?로 두었습니다.",
+    note: "T7은 잔액이 충분하지만 한도 40이 기본 수수료 42보다 낮아 BaseFee에 있다. T8은 앞 거래 T7이 아직 Pending에 없어서 Queued에 있다. Bob의 T4는 모든 조건을 갖춰 Pending이다. T8의 잔액과 수수료 조건은 정하지 않아 물음표로 뒀다.",
   },
   {
-    label: "base fee가 40 이하로 (가정)",
+    label: "기본 수수료가 40 이하로 하락",
     summary: "다시 계산하는 칸만 바뀜",
-    note: "base fee가 40 gwei 이하로 내려가면 T7의 fee 비트만 다시 계산해 켜지고 T7은 Pending으로 갑니다. 앞선 거래가 바뀐 T8은 자기 balance·fee 조건에 따라 다시 분류됩니다. Bob T4는 다시 볼 이유가 없습니다.",
+    note: "기본 수수료가 40 gwei 이하로 내려가면 T7의 수수료 조건도 충족돼 Pending으로 간다. T8은 자기 잔액과 수수료 조건에 따라 다시 분류된다. 이 예에서 Bob의 T4는 그대로다.",
   },
 ] as const;
 
@@ -89,7 +89,7 @@ function TxStateFigure({ active }: { active: number }) {
           <span className={`col-span-3 break-keep font-bold sm:col-span-1 ${row.changed ? "text-blue-700 dark:text-blue-400" : ""}`}>→ {row.pool}</span>
         </div>
       ))}
-      <p className="pt-1 text-[11px] text-muted-foreground">✓ 조건 충족 · ✗ 미충족 · ? 본문에 값 없음 · 파란 테두리 = 이번 head 변화로 다시 계산한 거래</p>
+      <p className="pt-1 text-[11px] text-muted-foreground">✓ 충족 · ✗ 미충족 · ? 정하지 않은 값 · 파란 테두리는 다시 분류한 거래다</p>
     </div>
   );
 }
@@ -97,10 +97,10 @@ function TxStateFigure({ active }: { active: number }) {
 export default function TxStateBitsViz() {
   return (
     <SceneShell
-      eyebrow="TxState 비트"
-      title="기다리는 이유를 비트로 남기면 base fee가 바뀔 때 그 칸만 다시 봅니다"
-      description="TxState는 조건마다 충족 여부를 한 칸(bit)으로 둡니다. 세 비트 이름은 본문의 예이며, 행 하나가 거래 하나입니다."
-      ariaLabel="T7, T8, T4의 TxState 조건 비트와 서브풀이 base fee 변화에 따라 바뀌는 과정"
+      eyebrow="TxState의 상태 비트"
+      title="조건마다 비트를 하나씩 두면 기다리는 이유가 보인다"
+      description="한 행이 거래 한 건이다. 여러 조건 중 본문에 나온 세 가지를 골라 충족 여부를 표시했다."
+      ariaLabel="기본 수수료가 내려가면 T7과 T8, T4의 대기 위치가 어떻게 바뀌는지 보여 준다."
       scenes={SCENES}
       render={(active) => <TxStateFigure active={active} />}
     />

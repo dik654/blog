@@ -28,26 +28,26 @@ const STAGES = [
 ] as const;
 
 const SCENES = [
-  { label: "블록 하나가 지나는 길", summary: "부모 → 실행 → 사후 검증 → canonical", note: "상태 소유권 표의 순서입니다. 고정한 부모 상태를 읽어 실행기가 임시 state와 receipt를 만들고, 사후 검증이 그 결과를 판정한 뒤, 검증을 통과한 chain update 경로만 canonical state(노드가 정본으로 삼는 상태)를 씁니다." },
-  { label: "① 실행 전에 중지", summary: "임시 결과 없음", note: "실행을 시작하기 전에 process를 멈춥니다. 이 블록의 임시 결과는 아직 만들어지지 않았고 canonical state에도 반영되지 않았습니다." },
-  { label: "② 실행 후에 중지", summary: "임시 결과 있음 · 판정 전", note: "실행은 끝나 BundleState와 receipt가 생겼지만 사후 검증을 받기 전에 멈춥니다. 이 결과는 아직 판정받지 않은 임시 결과입니다." },
-  { label: "③ publish 전에 중지", summary: "판정 통과 · canonical 반영 전", note: "사후 검증은 통과했지만 canonical state를 갱신하기 직전에 멈춥니다. 세 지점 모두에서 이 블록은 아직 canonical에 쓰이지 않은 상태입니다." },
-  { label: "재시작 뒤 대조", summary: "restart · unwind · 재실행을 base와 비교", note: "각 지점에서 재시작한 뒤 restart, ancestor unwind, re-execution 결과를 base와 대조합니다. parent view·canonical head·전체 fixture가 다시 일치해야 하고, partial state(부분 상태)가 한 번이라도 노출되면 기각 조건입니다." },
+  { label: "블록 처리 순서", summary: "부모 → 실행 → 검사 → 반영", note: "실행기가 고정한 부모 상태를 읽어 임시 상태와 영수증을 만든다. 실행 뒤 검사를 마치면 체인 갱신 코드가 검증을 통과한 결과를 기준 체인에 반영한다." },
+  { label: "① 실행 전 중단", summary: "임시 결과 없음", note: "실행을 시작하기 전에 프로그램을 멈춘다. 이 블록의 임시 결과는 아직 없고 기준 체인에도 반영되지 않았다." },
+  { label: "② 실행 뒤 중단", summary: "임시 결과 있음 · 판정 전", note: "실행을 마쳐 변경 묶음과 영수증이 생겼다. 검사하기 전에 멈췄으므로 아직 임시 결과다." },
+  { label: "③ 공개 직전 중단", summary: "검사 통과 · 반영 전", note: "검사를 통과하고 기준 상태를 갱신하기 직전에 멈춘다. 세 경우 모두 이 블록은 기준 체인에 반영되기 전이다." },
+  { label: "재시작 뒤 대조", summary: "재시작과 복구, 재실행 비교", note: "각 지점에서 다시 시작한 뒤 공통 조상으로 되돌리고 재실행한 결과를 대조한다. 부모 상태와 기준 체인의 끝, 모든 입력의 결과가 같아야 한다. 일부 상태만 노출되면 한 번이라도 기각한다." },
 ] as const;
 
 const ROWS = [
-  { label: "임시 결과", values: ["—", "아직 없음", "BundleState·receipt (판정 전)", "판정 통과", "재실행 결과를 base와 비교"] },
-  { label: "canonical", values: ["—", "이 블록 미반영", "이 블록 미반영", "이 블록 미반영", "parent view·head·fixture 일치?"] },
+  { label: "임시 결과", values: ["—", "아직 없음", "변경 묶음과 영수증", "검사 통과", "재실행 결과 대조"] },
+  { label: "canonical", values: ["—", "이 블록 미반영", "이 블록 미반영", "이 블록 미반영", "부모와 체인 끝, 모든 결과가 같은가?"] },
 ] as const;
 
 export default function CrashBoundaryViz() {
   return (
     <SceneShell
-      eyebrow="07 · Crash·reorg 실험"
-      title="process를 세 경계에서 멈춰 보고, 임시 결과가 정본으로 새지 않는지 봅니다"
-      description="네 칸은 블록 하나가 거치는 상태 경로이고, 빨간 점선 ①②③은 process를 멈추는 지점입니다."
-      note="중지 지점의 순서만 나타냅니다. 대상 환경의 crash·restart 결과는 아직 측정하지 않았습니다."
-      ariaLabel="실행 전, 실행 후, publish 전 세 지점에서 process를 멈추고 재시작 결과를 대조하는 실험"
+      eyebrow="07 · 중단과 체인 재구성"
+      title="세 지점에서 멈춰 임시 결과가 기준 상태에 반영되지 않는지 본다"
+      description="네 칸은 블록 하나가 거치는 과정이다. 빨간 점선 ①②③은 프로그램을 중단할 곳이다."
+      note="중단할 지점의 순서만 표시했다. 대상 환경에서 중단 뒤 재시작한 결과는 아직 없다."
+      ariaLabel="실행 전과 후, 결과 공개 직전에 각각 멈추고 재시작한 결과를 대조한다."
       scenes={SCENES}
       render={(active) => {
         const stop = active >= 1 && active <= 3 ? active - 1 : -1;
@@ -83,7 +83,7 @@ export default function CrashBoundaryViz() {
               })}
               <text x={stopX(0)} y={H - 8} textAnchor="middle" fontSize={10} fill={TEXT}>실행 전</text>
               <text x={stopX(1)} y={H - 8} textAnchor="middle" fontSize={10} fill={TEXT}>실행 후</text>
-              <text x={stopX(2)} y={H - 8} textAnchor="middle" fontSize={10} fill={TEXT}>publish 전</text>
+              <text x={stopX(2)} y={H - 8} textAnchor="middle" fontSize={10} fill={TEXT}>공개 전</text>
             </svg>
 
             <div className="mt-3 grid grid-cols-[5rem_minmax(0,1fr)] gap-1 text-xs">

@@ -20,11 +20,11 @@ export const rethTxpoolCodeRefs: Record<string, CodeRef> = {
     code: validationRs,
     lang: "rust",
     highlight: [4, 39],
-    desc: "Reth v2.8.1 eth.rs L401–435와 L661–730에서 stateless 검사, provider 획득, stateful 검사와 Valid·Invalid·Error 반환 경계를 연결한 발췌입니다. 중간의 개별 stateless 검사와 긴 주석은 생략했습니다.",
+    desc: "Reth v2.8.1의 eth.rs L401–435와 L661–730에서 거래 자체 검사와 상태 조회, 계정 검사와 반환을 잇는 부분이다. 중간의 개별 검사와 긴 주석은 생략했다.",
     annotations: [
-      { lines: [15, 39], color: "sky", note: "Stateless 통과 뒤 latest state provider를 열고 stateful 검사로 넘깁니다." },
-      { lines: [51, 77], color: "amber", note: "Provider 오류와 nonce·balance·blob 오류를 서로 다른 결과로 돌려줍니다." },
-      { lines: [89, 109], color: "emerald", note: "Valid 결과에는 검증에 사용한 balance·state nonce와 propagation 정책이 남습니다." },
+      { lines: [15, 39], color: "sky", note: "거래 자체를 검사한 뒤 최신 상태를 열어 계정을 확인한다." },
+      { lines: [51, 77], color: "amber", note: "조회 오류와 거래 순번, 잔액, 블롭 규칙 위반을 구분한다." },
+      { lines: [89, 109], color: "emerald", note: "Valid에는 확인한 잔액과 순번, 거래를 전파할지도 남긴다." },
     ],
   },
   "validation-outcome": {
@@ -32,10 +32,10 @@ export const rethTxpoolCodeRefs: Record<string, CodeRef> = {
     code: addRs,
     lang: "rust",
     highlight: [4, 58],
-    desc: "Reth v2.8.1 pool/mod.rs L571–637의 결과 분기 발췌입니다. Valid만 내부 TxPool 삽입으로 가며 Invalid와 provider Error는 서로 다른 event와 PoolError로 끝납니다. Blob debug assertion과 일부 설명 주석은 줄였습니다.",
+    desc: "Reth v2.8.1의 pool/mod.rs L571–637에서 Valid만 내부 대기열 삽입 절차로 넘긴다. Invalid와 Error는 서로 다른 이벤트와 오류를 남긴다. 블롭 디버깅 검사와 일부 주석은 줄였다.",
     annotations: [
-      { lines: [12, 47], color: "emerald", note: "Valid 결과가 sender/nonce ID와 origin을 얻은 뒤 내부 pool로 들어갑니다." },
-      { lines: [48, 58], color: "rose", note: "Invalid와 state provider Error는 삽입되지 않습니다." },
+      { lines: [12, 47], color: "emerald", note: "검사를 통과하면 발신자와 순번을 묶은 식별자, 거래가 들어온 경로를 기록한다." },
+      { lines: [48, 58], color: "rose", note: "규칙 위반과 조회 오류는 모두 삽입하지 않는다." },
     ],
   },
   "subpool-state": {
@@ -43,10 +43,10 @@ export const rethTxpoolCodeRefs: Record<string, CodeRef> = {
     code: stateRs,
     lang: "rust",
     highlight: [4, 41],
-    desc: "Reth v2.8.1 state.rs L3–48과 L143–205의 상태 비트·SubPool 변환 발췌입니다. 네 상태의 긴 doc comment와 queued reason helper는 줄였지만 bit 조건과 변환 실행문은 보존했습니다.",
+    desc: "Reth v2.8.1의 state.rs L3–48과 L143–205에서 상태 비트를 대기 위치로 바꾸는 코드다. 설명과 대기 사유를 읽는 보조 함수는 줄였다.",
     annotations: [
-      { lines: [15, 32], color: "sky", note: "Nonce·balance·gas·base fee·blob fee 조건을 독립 비트로 보존합니다." },
-      { lines: [72, 94], color: "emerald", note: "Pending, Blob, Queued, BaseFee 순서로 실제 subpool을 결정합니다." },
+      { lines: [15, 32], color: "sky", note: "순번과 잔액, 가스, 기본 수수료와 블롭 수수료 조건을 비트로 남긴다." },
+      { lines: [72, 94], color: "emerald", note: "실행할 수 있는 거래와 대기하는 거래를 네 곳으로 나눈다." },
     ],
   },
   "ordering-policy": {
@@ -54,10 +54,10 @@ export const rethTxpoolCodeRefs: Record<string, CodeRef> = {
     code: orderingRs,
     lang: "rust",
     highlight: [6, 39],
-    desc: "Reth v2.8.1 ordering.rs L39–85의 실행문을 보존한 축약 발췌입니다. Ordering은 거래 하나의 priority만 계산하며 sender nonce dependency 자체를 해결하지 않습니다.",
+    desc: "Reth v2.8.1의 ordering.rs L39–85에서 거래 하나의 우선순위를 계산한다. 같은 사람이 보낸 거래의 순번은 별도 코드에서 지킨다.",
     annotations: [
-      { lines: [6, 17], color: "sky", note: "Priority는 total order를 제공하는 교체 가능한 정책입니다." },
-      { lines: [25, 39], color: "emerald", note: "기본 구현은 현재 base fee에서의 effective tip을 사용합니다." },
+      { lines: [6, 17], color: "sky", note: "두 거래를 비교할 기준은 바꿀 수 있다." },
+      { lines: [25, 39], color: "emerald", note: "기본 설정에서는 현재 기본 수수료를 뺀 뒤 실제로 낼 수 있는 팁을 본다." },
     ],
   },
   "sender-head-order": {
@@ -65,11 +65,11 @@ export const rethTxpoolCodeRefs: Record<string, CodeRef> = {
     code: bestRs,
     lang: "rust",
     highlight: [4, 58],
-    desc: "Reth v2.8.1 best.rs L87–120과 L206–248의 sender-head iterator 발췌입니다. Struct 설명을 줄였지만 independent set에서 하나를 꺼내 N+1을 해제하는 실행문은 보존했습니다.",
+    desc: "Reth v2.8.1의 best.rs L87–120과 L206–248에서 보낸 사람별 첫 거래를 고른다. 구조체 설명을 줄이고 앞선 거래가 나가면 다음 순번 N+1을 더하는 코드를 남겼다.",
     annotations: [
-      { lines: [9, 20], color: "sky", note: "Pending 전체와 지금 실행 가능한 sender head를 따로 보관합니다." },
-      { lines: [28, 45], color: "emerald", note: "가장 높은 priority의 head를 꺼낸 뒤 같은 sender의 다음 nonce만 해제합니다." },
-      { lines: [46, 58], color: "amber", note: "현재 거래가 invalid면 descendant도 builder에 내보내지 않습니다." },
+      { lines: [9, 20], color: "sky", note: "Pending 전체와 지금 비교할 첫 거래의 집합을 따로 관리한다." },
+      { lines: [28, 45], color: "emerald", note: "우선순위가 가장 높은 거래를 꺼낸 뒤 같은 발신자의 다음 순번을 후보로 올린다." },
+      { lines: [46, 58], color: "amber", note: "현재 거래가 유효하지 않으면 그 뒤에 딸린 거래도 보내지 않는다." },
     ],
   },
   "reorg-reinjection": {
@@ -77,11 +77,11 @@ export const rethTxpoolCodeRefs: Record<string, CodeRef> = {
     code: maintainRs,
     lang: "rust",
     highlight: [4, 41],
-    desc: "Reth v2.8.1 maintain.rs L382–435의 reorg 처리 실행문을 중심으로 줄인 발췌입니다. 새 branch의 mined set을 먼저 반영하고 old-only 거래를 add_external_transactions 경로로 다시 검증합니다.",
+    desc: "Reth v2.8.1의 maintain.rs L382–435에서 새 갈래에 포함된 거래를 먼저 반영한다. 이전 갈래에만 있던 거래는 add_external_transactions로 다시 검사한다.",
     annotations: [
-      { lines: [4, 25], color: "amber", note: "Old branch에만 있던 거래와 blob sidecar를 복구 후보로 만듭니다." },
-      { lines: [27, 37], color: "sky", note: "새 canonical state와 mined set을 pool에 먼저 적용합니다." },
-      { lines: [39, 41], color: "emerald", note: "Old-only 거래는 external admission 경로를 다시 통과합니다." },
+      { lines: [4, 25], color: "amber", note: "이전 갈래에만 있던 거래와 블롭 첨부 자료를 복원할 준비를 한다." },
+      { lines: [27, 37], color: "sky", note: "새 기준 체인의 상태와 포함된 거래를 먼저 반영한다." },
+      { lines: [39, 41], color: "emerald", note: "이전 갈래에서 빠진 거래도 외부에서 받은 거래처럼 다시 검사한다." },
     ],
   },
 };

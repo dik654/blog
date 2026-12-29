@@ -17,17 +17,17 @@ interface Row {
 }
 
 const CURRENT: readonly Row[] = [
-  { title: "RW provider 열기", body: "아직 공개되지 않은 transaction", hidden: true },
-  { title: "stage.execute", body: "100..163 output 작성", hidden: true },
-  { title: "save_stage_checkpoint", body: "checkpoint 163 기록", hidden: true },
-  { title: "provider.commit", body: "output·checkpoint 함께 공개", hidden: false },
-  { title: "post_execute_commit", body: "commit 뒤 호출되는 hook", hidden: false },
+  { title: "쓰기 준비", body: "트랜잭션을 연다", hidden: true },
+  { title: "stage.execute", body: "100…163 결과를 쓴다", hidden: true },
+  { title: "save_stage_checkpoint", body: "163까지 처리했다고 적는다", hidden: true },
+  { title: "provider.commit", body: "결과와 진행 지점을 함께 공개한다", hidden: false },
+  { title: "post_execute_commit", body: "확정 뒤 후속 함수를 호출한다", hidden: false },
 ];
 
 const OLD: readonly Row[] = [
-  { title: "stage.execute", body: "100..163 output 작성", hidden: true },
-  { title: "output commit", body: "output 100..163 먼저 공개", hidden: false },
-  { title: "checkpoint marker 쓰기", body: "checkpoint 163 나중에 기록", hidden: false },
+  { title: "stage.execute", body: "100…163 결과를 쓴다", hidden: true },
+  { title: "output commit", body: "100…163 결과만 공개한다", hidden: false },
+  { title: "진도 기록", body: "163을 나중에 적는다", hidden: false },
   { title: "", body: "", hidden: false },
   { title: "", body: "", hidden: false },
 ];
@@ -48,63 +48,63 @@ interface Scene {
 
 const SCENES: readonly Scene[] = [
   {
-    label: "Output 작성 뒤 종료",
+    label: "결과를 쓴 뒤 종료",
     summary: "재시작 → 100부터",
-    note: "Output 100..163은 RW provider transaction 안에만 있습니다. Commit 전에 process가 끝나면 그 쓰기는 공개되지 않고, 영속된 checkpoint는 여전히 99라서 재시작한 stage는 100부터 다시 계산합니다.",
+    note: "100번부터 163번까지 처리한 결과는 트랜잭션 안에만 있다. 저장을 확정하기 전에 프로그램이 종료되면 쓰던 결과는 공개되지 않는다. 진행 지점은 여전히 99번이므로 100번부터 다시 계산한다.",
     rows: CURRENT,
     crashAfter: 1,
     failRow: null,
     checkpoint: 99,
     outputVisible: false,
-    verdict: "output과 checkpoint가 같은 지점(99)",
+    verdict: "결과와 진행 지점이 모두 99번",
     gap: false,
   },
   {
-    label: "Checkpoint 저장 뒤 종료",
+    label: "진도를 적은 뒤 종료",
     summary: "재시작 → 여전히 100부터",
-    note: "save_stage_checkpoint로 163을 기록했어도 같은 transaction이 commit되기 전입니다. Output과 checkpoint는 함께 공개되지 않으므로 재시작 상태는 앞 장면과 같습니다.",
+    note: "save_stage_checkpoint로 163까지 적었어도 아직 저장을 확정하지 않았다. 결과와 진도 모두 공개되지 않아 앞 장면처럼 다시 시작한다.",
     rows: CURRENT,
     crashAfter: 2,
     failRow: null,
     checkpoint: 99,
     outputVisible: false,
-    verdict: "output과 checkpoint가 같은 지점(99)",
+    verdict: "결과와 진행 지점이 모두 99번",
     gap: false,
   },
   {
-    label: "Commit 직후 종료",
+    label: "확정 직후 종료",
     summary: "재시작 → 164부터",
-    note: "provider.commit이 끝나면 output 100..163과 checkpoint 163이 한 번에 영속화됩니다. 재시작한 stage는 checkpoint 163 다음인 164부터 이어 갑니다.",
+    note: "provider.commit이 끝나면 100번부터 163번까지의 결과와 진행 지점 163이 함께 저장된다. 다시 켜면 164번부터 이어 간다.",
     rows: CURRENT,
     crashAfter: 3,
     failRow: null,
     checkpoint: 163,
     outputVisible: true,
-    verdict: "output과 checkpoint가 같은 지점(163)",
+    verdict: "결과와 진행 지점이 모두 163번",
     gap: false,
   },
   {
-    label: "Hook 실패",
-    summary: "commit된 163은 그대로",
-    note: "post_execute_commit은 commit 뒤에 호출됩니다. 이 hook을 durable checkpoint의 owner로 보지 않고, hook 성공 여부가 이미 commit된 transaction을 되돌린다고 해석하지도 않습니다.",
+    label: "후속 함수 실패",
+    summary: "저장한 163은 그대로",
+    note: "post_execute_commit은 저장을 마친 뒤에 호출한다. 이 함수가 진행 지점을 저장하는 일까지 맡지 않는다. 함수가 실패해도 앞선 트랜잭션은 취소되지 않는다.",
     rows: CURRENT,
     crashAfter: null,
     failRow: 4,
     checkpoint: 163,
     outputVisible: true,
-    verdict: "commit된 output·checkpoint 163 유지",
+    verdict: "결과와 진행 지점 모두 163번 유지",
     gap: false,
   },
   {
-    label: "기존 글의 두 단계 설명",
-    summary: "공개 틈: output만 앞섬",
-    note: "Output을 먼저 commit하고 marker를 나중에 쓰는 모델이라면 둘 사이에 끝난 노드는 output 100..163을 보면서 checkpoint는 99로 읽습니다. 현재 runner는 둘을 한 transaction으로 묶으므로 정상 contract에서 이 틈을 전제로 설명하면 안 됩니다.",
+    label: "둘을 따로 저장한다면?",
+    summary: "결과만 앞서 보인다",
+    note: "결과를 먼저 확정하고 나중에 진도를 적는다고 가정하자. 그사이 프로그램이 끝나면 163번까지 처리한 결과와 진행 지점 99가 함께 보인다. 실제 실행기는 두 기록을 한 트랜잭션으로 묶는다.",
     rows: OLD,
     crashAfter: 1,
     failRow: null,
     checkpoint: 99,
     outputVisible: true,
-    verdict: "output은 163까지, checkpoint는 99",
+    verdict: "결과는 163번까지, 진도는 99번",
     gap: true,
   },
 ];
@@ -122,7 +122,7 @@ function RangeBar({ checkpoint, outputVisible, gap }: { checkpoint: number; outp
   const x = (block: number) => L + ((block - 99) / (163 - 99)) * (R - L);
   const cpX = x(checkpoint);
   return (
-    <svg viewBox="0 0 240 92" className="h-auto w-full max-w-[320px]" role="img" aria-label={`재시작 뒤 checkpoint ${checkpoint}, output 100..163 ${outputVisible ? "보임" : "보이지 않음"}`}>
+    <svg viewBox="0 0 240 92" className="h-auto w-full max-w-[320px]" role="img" aria-label={`다시 켠 뒤 진행 지점 ${checkpoint}, 100…163 결과 ${outputVisible ? "보임" : "보이지 않음"}`}>
       <text x={L} y={14} fontSize={10} fill="#64748b">output 100..163</text>
       <rect x={x(99.5)} y={20} width={x(163) - x(99.5)} height={16} rx={2} fill={outputVisible ? (gap ? "#d97706" : "#2563eb") : "none"} fillOpacity={outputVisible ? 0.85 : 0} stroke={outputVisible ? "none" : "#94a3b8"} strokeWidth={1} strokeDasharray="4 3" />
       {!outputVisible && <text x={(x(99.5) + x(163)) / 2} y={32} textAnchor="middle" fontSize={10} fill="#64748b">보이지 않음</text>}
@@ -141,16 +141,16 @@ export default function CommitCrashViz() {
   return (
     <PipelineSceneShell
       eyebrow="종료 지점별 재시작 상태"
-      title="Commit 전에 끝나면 99로, 뒤에 끝나면 163으로 돌아옵니다"
-      description="왼쪽은 runner가 한 batch를 저장하는 순서와 process가 끝난 지점(✕)이고, 오른쪽은 재시작한 노드가 DB에서 읽는 상태입니다. Checkpoint 99·batch 100..163은 글의 설명용 가정입니다."
-      note="Commit은 한 transaction의 쓰기를 한꺼번에 영속화하고 공개하는 단계입니다. 마지막 장면은 현재 runner가 아니라 글이 바로잡은 기존 설명을 그려 본 것입니다."
-      ariaLabel="종료 지점에 따라 재시작한 stage가 읽는 checkpoint와 output 범위"
+      title="저장을 확정하기 전에 끝나면 99번, 그 뒤에 끝나면 163번까지 남는다"
+      description="왼쪽은 저장하는 순서와 프로그램이 끝난 지점(✕)이다. 오른쪽은 다시 켠 노드가 읽은 값이다. 99번과 처리 범위 100번부터 163번까지는 설명을 위한 예다."
+      note="트랜잭션을 확정하면 그 안에 쓴 값이 한꺼번에 저장되고 공개된다. 마지막 장면은 두 기록을 따로 저장하는 경우를 가정했다."
+      ariaLabel="종료 시점에 따라 다시 켠 노드가 읽는 진행 지점과 처리 범위를 비교한다."
       scenes={SCENES}
       render={(index) => {
         const scene = SCENES[index];
         return (
           <div className="grid min-w-0 gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] sm:gap-6">
-            <ol className="min-w-0 space-y-2" aria-label={scene.gap ? "기존 두 단계 설명의 순서" : "현재 runner의 저장 순서"}>
+            <ol className="min-w-0 space-y-2" aria-label={scene.gap ? "따로 저장한다고 가정한 순서" : "실제 저장 순서"}>
               {scene.rows.map((row, rowIndex) => {
                 const state = rowState(scene, rowIndex);
                 const empty = row.title === "";
@@ -169,7 +169,7 @@ export default function CommitCrashViz() {
                       </span>
                       <span className="text-right text-[10px] font-bold leading-4">
                         <span className={`block whitespace-nowrap ${state === "fail" ? "text-red-700 dark:text-red-400" : state === "skip" ? "text-muted-foreground/50" : row.hidden ? "text-muted-foreground" : "text-primary"}`}>
-                          {state === "fail" ? "✕ hook 실패" : state === "skip" ? "실행 안 됨" : row.hidden ? "미공개" : "공개"}
+                          {state === "fail" ? "✕ 후속 함수 실패" : state === "skip" ? "실행 안 됨" : row.hidden ? "미공개" : "공개"}
                         </span>
                         <span className={`block whitespace-nowrap text-red-700 dark:text-red-400 ${scene.crashAfter === rowIndex ? "" : "invisible"}`} aria-hidden={scene.crashAfter !== rowIndex || undefined}>✕ 이 뒤 종료</span>
                       </span>
@@ -180,7 +180,7 @@ export default function CommitCrashViz() {
               })}
             </ol>
             <div className="min-w-0 border-t border-border pt-3 sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
-              <p className="text-xs font-bold text-muted-foreground">재시작한 노드가 읽는 DB</p>
+              <p className="text-xs font-bold text-muted-foreground">다시 켠 노드가 읽은 값</p>
               <div className="mt-3"><RangeBar checkpoint={scene.checkpoint} outputVisible={scene.outputVisible} gap={scene.gap} /></div>
               <dl className="mt-3 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1.5 text-xs leading-5">
                 <dt className="text-muted-foreground">다음 시작</dt>

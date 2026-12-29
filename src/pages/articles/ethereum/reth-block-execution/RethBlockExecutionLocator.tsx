@@ -81,7 +81,7 @@ export default function RethBlockExecutionLocator({
 
       {node.track === "practice" && node.anchors?.length ? (
         <div className="mt-4 border-t border-border pt-4">
-          <p className="text-[10px] font-bold text-muted-foreground">이 실무 글이 출발하는 개념 앵커</p>
+          <p className="text-[10px] font-bold text-muted-foreground">먼저 읽을 개념</p>
           <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-xs">
             {node.anchors.map((anchor) => (
               <Link key={anchor.href} to={anchor.href} className="hover:text-primary">{anchor.label} ↗</Link>
@@ -112,11 +112,11 @@ export function RethBlockExecutionMapReturn({
   const node = getRethBlockExecutionNode(current);
   return (
     <aside id="return-map" className="not-prose scroll-mt-20 border-y border-border py-5">
-      <p className="text-[10px] font-bold text-primary">부모 지도에 반환</p>
+      <p className="text-[10px] font-bold text-primary">블록 실행과 검증에서 확인한 내용</p>
       <p className="mt-2 max-w-3xl break-keep text-sm leading-6">
         {node.track === "concept"
-          ? "Reth는 부모 상태와 블록 본문을 활성 fork의 EVM 환경에 넣고, 사전 변경·본문 순서의 거래·사후 변경을 하나의 상태 위에서 실행합니다. 실행 결과는 영수증·요청·gas와 BundleState이며, 별도 검증 계층이 header의 약속과 비교한 뒤에만 블록을 받아들입니다."
-          : "실행 경로를 바꿀 때는 처리량보다 먼저 같은 입력의 상태·영수증·요청·gas·검증 결과와 rollback을 대조합니다. 실행과 검증의 authoritative writer를 분리하고 전체 fixture를 다시 통과한 뒤에만 재진입합니다."}
+          ? "Reth는 부모 상태에 이 블록의 규칙을 적용한다. 사전 변경과 본문 순서의 거래, 사후 변경을 차례로 처리하고 영수증과 요청, 가스 사용량과 변경 묶음을 돌려준다. 블록을 받아들이려면 별도 검증 코드가 이 결과를 헤더와 대조해야 한다."
+          : "실행 코드를 바꾸면 같은 입력의 상태와 영수증, 요청, 가스 사용량과 검증 결과부터 대조한다. 실행과 검증에서 기록을 쓰는 쪽을 나누고 이전 판본으로도 돌아가 본다. 모든 시험을 다시 통과해야 서비스를 재개하고 처리량을 비교할 수 있다."}
       </p>
       <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs">
         <Link to="/cs/blockchain/evm-advanced#return-map" className="font-bold hover:text-primary">EVM 심화 지도로 돌아가기 ↗</Link>

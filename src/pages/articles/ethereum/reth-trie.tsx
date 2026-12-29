@@ -12,8 +12,9 @@ export default function RethTrieArticle() {
 
   return (
     <>
-      <EthereumStatePathLocator current="reth-update" />
-      <Overview onCodeRef={sidebar.open} />
+      <Overview onCodeRef={sidebar.open}>
+        <EthereumStatePathLocator current="reth-update" />
+      </Overview>
       <PrefixSet onCodeRef={sidebar.open} />
       <StateRoot onCodeRef={sidebar.open} />
       <Parallel />

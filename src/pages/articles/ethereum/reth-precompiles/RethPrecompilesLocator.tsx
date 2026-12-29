@@ -108,18 +108,18 @@ export function RethPrecompilesMapReturn({
 }) {
   const node = getRethPrecompilesNode(current);
   return (
-    <section id="return-map" className="scroll-mt-20 border-y border-border py-6">
-      <p className="text-xs font-bold text-primary">부모 지도에 돌려줄 사실</p>
+    <aside id="return-map" aria-label="내장 함수와 블록 실행의 관계" className="scroll-mt-20 border-y border-border py-6">
+      <p className="text-xs font-bold text-primary">블록 실행과 내장 함수</p>
       <p className="mt-2 break-keep text-base font-bold leading-7">
         {current === "reth-precompiles"
-          ? "Block Execution의 CALL은 활성 fork의 registry, protocol gas, 입력 계약과 output 변환을 모두 통과해야 같은 상태 전이를 만듭니다."
-          : "Precompile 변경은 registry·gas·공식 vector·backend output과 rollback 재실행이 기준선과 같아야 채택할 수 있습니다."}
+          ? "블록의 규칙에 맞춰 내장 함수 목록에서 호출할 주소를 찾는다. 같은 입력과 가스 한도에서 반환 상태와 출력 바이트, 남은 가스가 일치해야 한다."
+          : "내장 함수 구현을 바꿀 때는 주소 목록과 가스, 공식 시험값과 반환 결과를 대조한다. 원래 판본으로 돌아가 같은 입력을 다시 실행한 결과까지 맞아야 채택할 수 있다."}
       </p>
       <div className="mt-4 flex flex-wrap gap-3 text-xs">
-        <Link to={node.parentHref} className="font-bold text-primary hover:underline">직속 부모로 돌아가기 ↗</Link>
+        <Link to={node.parentHref} className="font-bold text-primary hover:underline">앞에서 다룬 개념으로 ↗</Link>
         {node.curriculumPrevious && <Link to={node.curriculumPrevious.href} className="text-muted-foreground hover:text-primary">← {node.curriculumPrevious.label}</Link>}
         {node.curriculumNext && <Link to={node.curriculumNext.href} className="text-muted-foreground hover:text-primary">{node.curriculumNext.label} →</Link>}
       </div>
-    </section>
+    </aside>
   );
 }

@@ -12,66 +12,64 @@ export default function PrefixSet({
 }) {
   return (
     <section id="prefix-set" className="mb-16 scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">
-        PrefixSet은 바뀐 key를 root까지 다시 계산할 경로로 압축한다
-      </h2>
+      <h2 className="mb-6 text-2xl font-bold">계정과 저장 칸에서 다시 계산할 경로를 표시한다</h2>
+      <StorageNestViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <p>
-          실행 bundle에는 account A가 바뀌었다는 사실이 있지만 trie 계산기는 A의 hashed key에서 어느 subtree가 dirty인지 알아야 합니다. Reth는
-          변경된 account와 storage key를 정렬된 prefix 집합으로 바꾸고 walker가 해당 prefix와 겹치는 subtree만 database·overlay에서 다시
-          펼치게 합니다.
+          계정 A의 잔액을 바꿨다고 하자. 실행 결과에는 A가 바뀌었다고 적힌다. 트라이에서 다시 볼 곳을 찾으려면 해시한 주소가 어느 경로에 있는지 알아야 한다.
+          </p>
+          <p>
+            Reth는 바뀐 계정과 저장 칸의 키를 정렬해 경로의 앞부분이 겹치는지 확인한다. 이때 쓰는 집합이 <code>PrefixSet</code>이다. 순회 코드는 바뀐 경로와 겹치는 곳에서 디스크와 실행 결과의 값을 다시 살핀다.
         </p>
       </div>
       <ExplainedFormula
-        question="B-byte hash key는 trie에서 몇 개의 nibble 선택으로 바뀔까요?"
+        question="B바이트의 해시를 경로로 쓰면 16진수로 몇 자리일까?"
         idea={
           <>
-            Nibble 하나는 4 bit이고 byte 하나는 8 bit이므로 byte마다 두 번의
-            branch 선택이 생깁니다.
+            한 바이트는 8비트이고 한 니블은 4비트다. 따라서 한 바이트에서 두 자리를 읽는다.
           </>
         }
         formula={"N_{\\rm nibble}=2B"}
-        annotatedFormula={String.raw`N_{\rm nibble}=\underbrace{2B}_{\text{byte마다 branch 선택 2번}}`}
+        annotatedFormula={String.raw`N_{\rm nibble}=\underbrace{2B}_{\text{한 바이트에 두 자리}}`}
         operations={[
-          { expression: String.raw`2B`, annotation: ["byte는 8 bit, nibble은 4 bit이므로","byte마다 radix-16 branch 선택이 2번","Keccak-256 key B=32 → 64 nibbles"] },
+          { expression: String.raw`2B`, annotation: ["한 바이트는 8비트이고 니블은 4비트다.", "한 바이트는 16진수 두 자리가 된다.", "Keccak-256의 32바이트는 64자리다."] },
         ]}
         terms={[
           {
             symbol: "B",
-            name: "Key bytes",
-            description: "Hash key의 byte 길이입니다.",
+            name: "니블로 나눌 길이",
+            description: "해시한 키의 길이를 바이트로 센다.",
           },
           {
             symbol: "N_{\\rm nibble}",
-            name: "Path digits",
-            description: "0…15 값을 갖는 trie path digit 수입니다.",
+            name: "경로의 자릿수",
+            description: "0부터 15까지의 값을 갖는 16진수 자리의 개수다.",
           },
         ]}
         assumptions={[
-          "Hexary trie처럼 branch radix가 16입니다.",
-          "Hex-prefix encoding의 terminator·odd/even flag byte는 logical path digit 수와 구분합니다.",
-          "Path가 64개여도 extension node가 여러 digit을 한 node로 압축할 수 있습니다.",
+          "한 자리로 최대 16갈래를 구분하는 트라이를 가정한다.",
+          "경로를 저장할 때 끝 여부와 홀짝을 표시하는 비트는 원래 경로의 자릿수에서 뺀다.",
+          "확장 노드 하나에 여러 자리를 담을 수 있어 64자리가 노드 64개를 뜻하지는 않는다.",
         ]}
-        interpretation="Keccak-256 key는 B=32이므로 64 nibbles입니다. 이것이 database node를 항상 64개 읽는다는 뜻은 아니며 shared prefix·extension·cache가 실제 작업량을 바꿉니다."
+        interpretation="Keccak-256의 결과는 32바이트이므로 B에 32를 넣으면 64자리가 된다. 공통 경로를 줄여 담는 방식과 캐시 상태에 따라 실제로 읽는 노드 수는 달라진다."
       />
-      <StorageNestViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>Account와 storage의 dirty 범위를 따로 둡니다</h3>
+        <h3>계정과 저장 칸의 변경은 어디서 이어질까?</h3>
         <p>
-          Balance·nonce·code가 바뀌면 해당 account path를 다시 계산할 대상으로 표시합니다. Contract storage slot이 바뀌면 먼저 그 account의 storage trie root를 다시 계산합니다. 새 storage root가 account leaf에 들어가므로 변경 표시는 account path까지 이어집니다.
+          잔액과 논스, 코드가 달라지면 계정의 경로에 표시한다. 계약의 저장 칸이 달라지면 그 계정의 저장 트라이부터 다시 계산한다. 새 저장 루트가 계정의 잎에 들어가므로 표시할 경로는 계정 트라이까지 이어진다.
         </p>
         <p>
-          Account 삭제와 storage 전체 삭제는 key 하나를 바꾸는 작업과 다릅니다. 기존 하위 경로가 사라지므로 별도 marker와 전체 하위 트리 처리 경계를 사용합니다.
+          계정을 삭제하거나 저장 공간 전체를 비우면 하위 경로가 사라진다. 키 하나가 바뀐 경우와 구분해 별도로 표시하고 해당 하위 트리 전체를 처리한다.
         </p>
       </div>
       <KeySpreadViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>Prefix가 적다는 사실만으로 빠르다고 단정하지 않습니다</h3>
+        <h3>키 두 개를 바꿔도 다시 읽는 양이 다르다</h3>
         <p>
-          가까운 key 여러 개는 ancestor를 많이 공유하지만 흩어진 key는 root
-          근처에서만 합쳐집니다. DB cache hit, node inline/hash 경계, storage
-          wipe와 branch collapse가 I/O와 hash 수를 바꾸므로 changed key count와
-          visited node·read bytes·hash count를 함께 측정합니다.
+          경로가 가까운 두 키는 많은 노드를 공유한다. 멀리 떨어지면 뿌리 근처에서만 만난다. 실제 비용은 캐시에서 찾은 비율과 자식을 직접 넣을지 해시로 참조할지, 저장 공간을 비우거나 가지를 줄일 때의 처리에도 달려 있다.
+          </p>
+          <p>
+            바뀐 키 수와 함께 방문한 노드 수, 읽은 바이트와 해시한 횟수도 잰다. 코드 보기의 정렬 집합은 설명을 위한 예다. v2.2.0의 실제 PrefixSet은 정렬한 키를 벡터로 보관한다.
         </p>
       </div>
       <div className="not-prose my-4">

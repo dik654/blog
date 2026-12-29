@@ -8038,43 +8038,43 @@ export const EDITORIAL_BOUNDARIES = {
     ],
   },
   "reth-trie": {
-    title: "Reth Merkle Patricia trie·state-root 글이 소유하는 범위",
+    title: "Reth의 머클 패트리샤 트라이와 상태 루트",
     owns: [
-      "Secure key의 nibble path와 branch·extension·leaf의 canonical encoding",
-      "Account trie 안에 contract storage root를 넣는 nested commitment",
-      "Dirty prefix·overlay·clean sibling reuse와 deterministic parallel merge",
-      "State-root parity를 먼저 확인하는 trie optimization release gate",
+      "해시한 키의 16진수 경로와 가지, 공통 경로, 잎을 저장하는 규칙",
+      "계정의 잎에 계약별 저장 루트를 넣는 방식",
+      "변경된 경로를 찾아 바뀐 값을 반영하고 이웃 경로를 재사용한 뒤 정해진 순서로 합치는 방법",
+      "순차 계산과 결과를 대조한 뒤 속도를 비교하는 기준",
     ],
     reuses: [
       {
-        label: "BundleState 변경·revert journal",
+        label: "실행으로 바뀐 상태와 되돌릴 기록",
         href: "/cs/blockchain/reth-block-execution#bundle",
       },
       {
-        label: "Provider pinned state view",
+        label: "같은 블록에서 상태를 읽는 순서",
         href: "/cs/blockchain/reth-provider",
       },
       {
-        label: "DB transaction commit boundary",
+        label: "디스크의 기록을 확정하는 시점",
         href: "/cs/blockchain/reth-db",
       },
     ],
     evidence: [
       {
         kind: "standard",
-        rule: "Node encoding·secure key·state-root semantics는 pinned Yellow Paper와 활성 Ethereum execution specification에 귀속한다.",
+        rule: "노드의 저장 방식과 키, 상태 루트의 뜻은 인용한 옐로 페이퍼와 적용 중인 이더리움 실행 명세에서 확인한다.",
       },
       {
         kind: "primary-source",
-        rule: "Prefix set·cursor·parallel root implementation claim은 Reth v2.2.0 source snapshot에 제한한다.",
+        rule: "변경 경로와 커서, 병렬 계산 방법은 Reth v2.2.0의 코드를 기준으로 삼는다.",
       },
       {
         kind: "project-measurement",
-        rule: "Candidate는 create/delete·storage wipe·shared prefix·inline/hash·reorg fixture에서 sequential oracle과 root·node-set parity를 먼저 통과한다.",
+        rule: "생성과 삭제, 저장 공간 비우기, 공통 경로, 자식을 직접 넣거나 해시로 참조하는 경우, 체인 변경을 시험한다. 먼저 순차 계산과 루트 및 노드 집합을 비교한다.",
       },
       {
         kind: "project-claim",
-        rule: "Dirty prefix 수나 worker 수를 실제 DB read·latency·speedup의 보편적 대리값으로 확대하지 않는다.",
+        rule: "변경된 경로나 작업 수만으로 실제 읽은 양과 지연 시간, 속도 향상을 판단할 수 없다.",
       },
     ],
   },

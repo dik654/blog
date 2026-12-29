@@ -4,44 +4,44 @@ import { useAnimatedScenes } from "@/components/viz/useAnimatedScenes";
 import VizFrame from "@/components/viz/VizFrame";
 
 /**
- * 본문 대응: #experiment 02 · Gas — exact cost−1, exact cost, exact cost+1에서 status와 사용 gas를 대조.
+ * 본문 대응: #experiment 02 · Gas — exact 비용−1, exact cost, exact 비용+1에서 status와 사용 gas를 대조.
  * 예시 vector(가정)는 출발점 글 Gas Gate의 CALL-02: abc 3바이트, ceil(3/32)=1, 60+12×1 = 72 gas.
- * 71 → PrecompileOOG·남은 0·빈 output, 72 → Return·사용 72·남은 0·32 bytes, 73 → Return·사용 72·남은 1·32 bytes.
+ * 71 → PrecompileOOG·남은 0·빈 output, 72 → Return·사용 72·남은 0·32바이트, 73 → Return·사용 72·남은 1·32바이트.
  */
 
 const COST = 72;
 
 const PROBES = [
-  { limit: 71, tag: "cost−1", status: "Precompile​OOG", used: "71 (전부)", left: "0", output: "빈 bytes", halt: true },
-  { limit: 72, tag: "cost", status: "Return", used: "72", left: "0", output: "32 bytes", halt: false },
-  { limit: 73, tag: "cost+1", status: "Return", used: "72", left: "1", output: "32 bytes", halt: false },
+  { limit: 71, tag: "비용−1", status: "Precompile​OOG", used: "71 (전부)", left: "0", output: "빈 값", halt: true },
+  { limit: 72, tag: "비용", status: "Return", used: "72", left: "0", output: "32바이트", halt: false },
+  { limit: 73, tag: "비용+1", status: "Return", used: "72", left: "1", output: "32바이트", halt: false },
 ] as const;
 
 const SCENES: readonly { label: string; summary: string; note: string }[] = [
   {
     label: "정확한 비용",
     summary: "ceil(3÷32)=1 → 60+12×1 = 72",
-    note: "exact cost는 그 입력을 처리하는 데 필요한 gas입니다. 출발점 글의 CALL-02 입력(abc 3바이트)을 예로 들면(가정: 예시 vector) 1 word이므로 60 + 12×1 = 72 gas입니다. 이 72를 기준으로 바로 아래·정확히·바로 위 세 gas limit을 만듭니다.",
+    note: "앞 글의 CALL-02를 예로 든다. abc는 3바이트라 32바이트를 한 단위로 보면 한 단위다. 가스는 60 + 12×1 = 72가 필요하다. 이 비용을 기준으로 1 적게, 정확히, 1 많게 가스를 전달한다.",
   },
   {
-    label: "cost−1 = 71",
+    label: "비용−1 = 71",
     summary: "71 < 72 → PrecompileOOG",
-    note: "비용보다 1 적으면 crypto provider를 부르기 전에 PrecompileOOG(gas 부족으로 frame을 멈추는 halt)로 끝납니다. 남은 gas는 0, output은 빈 bytes입니다.",
+    note: "1이 모자라면 라이브러리를 부르기 전에 가스 부족으로 중단한다. 이 상태를 PrecompileOOG로 표시한다. 사용한 가스는 71이고 남은 가스는 0이다. 출력이 비어 있다.",
   },
   {
-    label: "cost = 72",
-    summary: "72 ≥ 72 → Return · 남은 0",
-    note: "정확히 비용만큼 주면 실행됩니다. 72를 모두 써서 남은 gas는 71일 때와 같은 0이지만, status는 Return이고 output은 32 bytes입니다.",
+    label: "비용 = 72",
+    summary: "72 ≥ 72 → 정상 반환 · 잔량 0",
+    note: "필요한 만큼 주면 실행한다. 72를 모두 쓰므로 71일 때처럼 가스가 0 남는다. 하지만 반환 상태는 Return이고 32바이트가 돌아온다.",
   },
   {
-    label: "cost+1 = 73",
+    label: "비용+1 = 73",
     summary: "사용 72 그대로 · 남은 1",
-    note: "1을 더 주어도 사용 gas는 72 그대로이고 남은 gas만 1로 늘어납니다. status와 output은 72일 때와 같습니다.",
+    note: "1을 더 줘도 사용하는 가스는 72다. 남은 가스만 1로 늘어난다. 반환 상태와 출력은 72를 줬을 때와 같다.",
   },
   {
-    label: "Base와 대조",
+    label: "기준과 대조",
     summary: "세 칸 모두 같아야 통과",
-    note: "Base와 candidate를 같은 세 limit에서 따로 실행해 칸마다 status와 사용 gas를 대조합니다. 경계에서 하나라도 다르면 Gas drift로 즉시 기각합니다.",
+    note: "두 프로그램에 같은 세 한도를 적용한다. 각 칸의 상태와 가스 사용량이 하나라도 다르면 기각한다.",
   },
 ];
 
@@ -74,7 +74,7 @@ function BarChart({ active }: { active: number }) {
             {reached && <rect x={X0} y={y} width={usedEnd - X0} height={BAR_H} rx={3} fill={probe.halt ? "#dc2626" : "#2563eb"} opacity={0.75} />}
             {reached && (
               <text x={end + 6} y={y + 13} fontSize={10} fontWeight={700} fill={probe.halt ? "#dc2626" : "#16a34a"}>
-                {probe.halt ? "halt" : probe.left === "0" ? "Return" : "Return · 남은 1"}
+                {probe.halt ? "halt" : probe.left === "0" ? "Return" : "반환 · 잔량 1"}
               </text>
             )}
           </g>
@@ -97,10 +97,10 @@ function Receipts({ active }: { active: number }) {
       {PROBES.map((probe, index) => {
         const reached = active >= index + 1;
         const rows = [
-          ["status", probe.status],
-          ["사용 gas", probe.used],
-          ["남은 gas", probe.left],
-          ["output", probe.output],
+          ["상태", probe.status],
+          ["사용한 가스", probe.used],
+          ["남은 가스", probe.left],
+          ["출력", probe.output],
         ] as const;
         return (
           <div key={probe.limit} className={`min-w-0 rounded-lg border p-2 text-[10px] leading-4 sm:p-3 sm:text-xs sm:leading-5 ${active === index + 1 ? "border-primary" : "border-border"}`}>
@@ -110,11 +110,11 @@ function Receipts({ active }: { active: number }) {
               {rows.map(([name, value]) => (
                 <div key={name} className="min-w-0">
                   <dt className="text-muted-foreground">{name}</dt>
-                  <dd className={`break-words font-mono font-bold ${reached ? (probe.halt && name === "status" ? "text-red-600 dark:text-red-400" : "") : "text-muted-foreground/50"}`}>{reached ? value : "—"}</dd>
+                  <dd className={`break-words font-mono font-bold ${reached ? (probe.halt && name === "상태" ? "text-red-600 dark:text-red-400" : "") : "text-muted-foreground/50"}`}>{reached ? value : "—"}</dd>
                 </div>
               ))}
               <div className="min-w-0 border-t border-border pt-1">
-                <dt className="text-muted-foreground">base = candidate</dt>
+                <dt className="text-muted-foreground">기준과 일치</dt>
                 <dd className={`font-bold ${active === 4 ? "text-primary" : "text-muted-foreground/50"}`}>{active === 4 ? "같아야 통과" : "—"}</dd>
               </div>
             </dl>
@@ -133,16 +133,16 @@ export default function GasBoundaryProbeViz() {
     <VizFrame
       documentFlow
       className="!h-auto !max-h-none"
-      eyebrow="실험 02 · Gas 경계"
-      title="비용 바로 아래·정확히·바로 위에서 결과가 갈립니다"
-      description="막대 오른쪽 끝이 전달한 gas limit, 채운 부분의 끝이 사용한 gas입니다. 가로축은 69–74 구간만 잘라 확대했습니다."
-      note="예시 vector는 출발점 글의 CALL-02이며(가정), 실제 corpus의 vector마다 exact cost는 다릅니다."
+      eyebrow="실험 02 · 가스 한도"
+      title="가스 71이면 멈추고 72부터 계산한다"
+      description="막대의 오른쪽 끝은 전달한 한도다. 색을 채운 끝은 쓴 양이다. 가로축은 69부터 74까지만 확대했다."
+      note="CALL-02를 예로 든 그림이다. 함수와 입력에 따라 필요한 가스는 달라진다."
     >
       <div
         id={scenes.playbackId}
         tabIndex={0}
         role="group"
-        aria-label="exact cost 72를 기준으로 gas limit 71, 72, 73에서 status와 사용 gas를 비교"
+        aria-label="필요한 가스 72를 기준으로 한도 71, 72, 73에서 반환 상태와 가스 사용량을 비교한다."
         onKeyDown={scenes.onKeyDown}
         className="flex min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >

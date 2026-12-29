@@ -48,9 +48,9 @@ export const ETHEREUM_STATE_LEARNING_NODES: readonly EthereumStateLearningNode[]
     mapLabel: "변경 계정 → 새 상태 루트",
     track: "practice",
     parentHref: "/cs/blockchain/merkle-patricia-trie#return-map",
-    parentLabel: "MPT · 상태 증명",
-    question: "Reth는 바뀐 계정 경로만 다시 계산해 다음 블록의 stateRoot를 어떻게 만들까요?",
-    closure: "Reth는 변경된 접두 경로를 따라 필요한 노드만 다시 인코딩하고, 변하지 않은 하위 트리의 해시는 재사용해 새 상태 루트를 계산합니다.",
+    parentLabel: "트라이와 상태 증명",
+    question: "Reth는 어떤 경로를 다시 계산해 다음 블록의 상태 루트를 구할까?",
+    closure: "Reth는 바뀐 경로를 따라 필요한 노드의 값을 다시 구한다. 변하지 않은 하위 트리의 해시는 그대로 써서 새 상태 루트를 계산한다.",
   },
   {
     id: "reth-source",
@@ -59,9 +59,9 @@ export const ETHEREUM_STATE_LEARNING_NODES: readonly EthereumStateLearningNode[]
     mapLabel: "개념 → 고정 버전 코드",
     track: "reference",
     parentHref: "/cs/blockchain/reth-trie#overview",
-    parentLabel: "Reth trie · 고정 사례",
-    question: "설명한 경로 갱신과 상태 루트 계산은 고정한 Reth 버전의 어느 코드에 있나요?",
-    closure: "개념의 branch·extension·leaf와 RLP 참조는 클라이언트의 cursor·prefix set·node encoder 자료 구조로 구현됩니다. 구현을 읽을 때는 반드시 release를 고정합니다.",
+    parentLabel: "Reth가 계정 잔액을 바꾼 예",
+    question: "Reth v2.2.0에서 경로를 갱신하고 상태 루트를 계산하는 코드는 어디에 있을까?",
+    closure: "같은 판본의 커서와 변경된 경로의 집합, 노드 변환 코드를 읽는다. 가지와 공통 경로, 잎을 어떻게 표현하고 참조하는지 확인한다.",
   },
 ] as const;
 

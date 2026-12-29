@@ -26,13 +26,13 @@ interface BranchScene {
 const SCENES: readonly BranchScene[] = [
   {
     label: "미등록 주소",
-    summary: "① 주소 없음 → Ok(None)",
-    call: "registry에 없는 주소",
+    summary: "① 등록 안 됨 → Ok(None)",
+    call: "목록에 없는 주소",
     d1: "없음",
     d2: "—",
     edges: ["callD1", "d1A"],
     leaves: ["A"],
-    note: "첫 갈림길은 gas가 아니라 주소입니다. 현재 fork registry에 없는 주소면 provider는 Ok(None)(precompile 결과가 없다는 값)을 돌려주고 interpreter가 일반 account·contract CALL로 처리합니다. gas 판정까지 가지 않으므로 PrecompileOOG가 나올 자리가 없습니다.",
+    note: "적용할 포크의 목록에 주소가 없으면 제공자는 Ok(None)을 돌려준다. 내장 함수가 없다는 뜻이다. 인터프리터는 일반 계정이나 계약에 대한 호출로 이어 간다. 비용을 확인하기 전이라 내장 함수의 가스 부족과는 무관하다.",
   },
   {
     label: "SHA-256 · gas 71",
@@ -42,37 +42,37 @@ const SCENES: readonly BranchScene[] = [
     d2: "71 < 72",
     edges: ["callD1", "d1D2", "d2B"],
     leaves: ["B"],
-    note: "0x02는 등록돼 있어 두 번째 갈림길로 갑니다. abc 3바이트의 비용은 72 gas인데 전달 gas가 71이므로 crypto provider를 부르기 전에 PrecompileOOG로 끝납니다. 현재 frame은 halt(그 자리에서 실행 중단)되고 남은 gas는 0, output은 빈 bytes입니다.",
+    note: "목록에서 0x02를 찾았다. abc의 3바이트를 처리하려면 가스 72가 필요한데 71만 받았다. 해시 라이브러리를 호출하기 전에 PrecompileOOG로 끝난다. 호출이 중단되고 남은 가스는 0이며 출력은 비어 있다.",
   },
   {
-    label: "ecRecover · 잘못된 v",
-    summary: "③ 실행 → Return · 빈 output",
+    label: "ecRecover의 잘못된 v",
+    summary: "③ 정상 반환 · 빈 출력",
     call: "ecRecover · gas 3,000",
     d1: "있음",
     d2: "통과",
     edges: ["callD1", "d1D2", "d2Exec", "execEmpty"],
     leaves: ["Empty"],
-    note: "gas 3,000은 판정을 통과해 함수 실행까지 갑니다. 입력의 v 값이 잘못돼도 halt가 아니라 Return으로 끝납니다. 남은 gas가 0이므로 전달한 3,000을 모두 사용한 성공 결과이고, output은 빈 bytes입니다.",
+    note: "가스 3,000이면 실행할 수 있다. 이 예는 v가 잘못돼 빈 결과를 돌려준다. 가스를 모두 썼지만 호출은 Return으로 정상 종료됐다. 서명을 확인했다는 뜻은 아니다.",
   },
   {
-    label: "Provider fatal error",
+    label: "제공자 오류",
     summary: "③ 실행 중 오류 → Err",
-    call: "등록된 precompile",
+    call: "등록한 내장 함수",
     d1: "있음",
     d2: "통과",
     edges: ["callD1", "d1D2", "d2Exec", "execErr"],
     leaves: ["Err"],
-    note: "등록된 precompile을 실행하던 provider가 fatal error를 내면 결과는 Err입니다. 함수 실행 중 반환됨(revm 소스): run()은 precompile.execute(...)가 돌려준 오류를 map_err로 그대로 넘깁니다. Return이나 halt 같은 완전한 성공 결과가 없고, 처리는 호출자 오류 경계로 넘어갑니다. 본문은 이 오류가 어떤 입력·gas에서 나는지 정하지 않았으므로 숫자를 붙이지 않았습니다.",
+    note: "제공자가 내장 함수를 실행하다 치명적 오류를 돌려주면 run()이 map_err로 그 오류를 전달한다. 완전한 실행 결과가 없어 호출한 쪽이 처리한다. 특정 입력이나 가스에 대응시킨 예가 아니므로 숫자를 붙이지 않았다.",
   },
   {
-    label: "output 칸만 보면",
-    summary: "빈 output 둘 · status는 다름",
+    label: "출력만 비교",
+    summary: "빈 출력 둘 · 다른 상태",
     call: "두 사례 비교",
     d1: "있음",
     d2: "갈림",
     edges: ["callD1", "d1D2", "d2B", "d2Exec", "execEmpty"],
     leaves: ["B", "Empty"],
-    note: "gas 71과 잘못된 v는 둘 다 빈 output이지만 하나는 halt(PrecompileOOG), 하나는 gas를 사용한 성공(Return)입니다. 미등록 주소는 precompile을 실행하지도 않았습니다. 그래서 빈 output 하나로 실패 종류를 합칠 수 없습니다.",
+    note: "가스 71인 SHA-256과 v가 잘못된 ecRecover는 둘 다 출력이 비어 있다. 앞쪽은 가스가 부족해 중단됐고 뒤쪽은 가스를 쓴 뒤 정상 반환했다. 미등록 주소에서는 내장 함수 자체를 실행하지 않는다.",
   },
 ];
 
@@ -99,11 +99,11 @@ const EDGE_PATHS: Record<EdgeKey, string> = {
 };
 
 const LEAVES: Record<LeafKey, { x: number; y: number; w: number; h: number; cond: string; result: string; detail: string; color: string; empty: boolean }> = {
-  A: { x: LEAF_X, y: 56, w: LEAF_W, h: 48, cond: "precompile 미실행", result: "Ok(None)", detail: "일반 CALL 경로", color: MUTED, empty: false },
-  B: { x: LEAF_X, y: 120, w: LEAF_W, h: 48, cond: "halt · gas 0", result: "PrecompileOOG", detail: "빈 output", color: "#dc2626", empty: true },
-  Err: { x: 10, y: 254, w: 106, h: 62, cond: "provider 오류", result: "Err", detail: "성공 결과 없음", color: "#d97706", empty: false },
-  Empty: { x: 127, y: 254, w: 106, h: 62, cond: "ecRecover 잘못된 v", result: "Return", detail: "빈 output · gas 0", color: "#16a34a", empty: true },
-  Ok: { x: 244, y: 254, w: 106, h: 62, cond: "정상 입력", result: "Return", detail: "output 있음", color: "#16a34a", empty: false },
+  A: { x: LEAF_X, y: 56, w: LEAF_W, h: 48, cond: "내장 함수 없음", result: "Ok(None)", detail: "일반 호출로", color: MUTED, empty: false },
+  B: { x: LEAF_X, y: 120, w: LEAF_W, h: 48, cond: "중단 · 가스 0", result: "PrecompileOOG", detail: "빈 출력", color: "#dc2626", empty: true },
+  Err: { x: 10, y: 254, w: 106, h: 62, cond: "제공자 오류", result: "Err", detail: "성공 결과 없음", color: "#d97706", empty: false },
+  Empty: { x: 127, y: 254, w: 106, h: 62, cond: "잘못된 v", result: "Return", detail: "빈 출력 · 가스 0", color: "#16a34a", empty: true },
+  Ok: { x: 244, y: 254, w: 106, h: 62, cond: "정상 입력", result: "Return", detail: "출력 있음", color: "#16a34a", empty: false },
 };
 
 function SpineBox({ y, label, value, on }: { y: number; label: string; value: string; on: boolean }) {
@@ -147,8 +147,8 @@ function Tree({ active }: { active: number }) {
       <text x={268} y={180} fontSize={9.5} fill={edgeOn("d2Exec") ? ACTIVE : MUTED}>충분</text>
 
       <SpineBox y={8} label="CALL" value={scene.call} on />
-      <SpineBox y={64} label="① registry에 주소?" value={scene.d1} on />
-      <SpineBox y={128} label="② gas ≥ 비용?" value={scene.d2} on={d2Reached} />
+      <SpineBox y={64} label="① 목록에 있는 주소인가?" value={scene.d1} on />
+      <SpineBox y={128} label="② 가스 ≥ 비용?" value={scene.d2} on={d2Reached} />
       <SpineBox y={192} label="③ 함수 실행" value={execReached ? "진입" : "—"} on={execReached} />
 
       {(Object.keys(LEAVES) as LeafKey[]).map((key) => <Leaf key={key} id={key} on={leaves.includes(key)} />)}
@@ -165,15 +165,15 @@ export default function PrecompileOutcomeBranchViz() {
       documentFlow
       className="!h-auto !max-h-none"
       eyebrow="실패 경계 · 판정 순서"
-      title="빈 output도 어느 갈림길에서 나왔는지에 따라 뜻이 다릅니다"
-      description="위에서 아래로 ① 주소 조회 → ② gas 판정 → ③ 함수 실행 순서로 갈립니다. 표의 네 입력을 한 갈래씩 따라갑니다."
-      note="오른쪽 아래 '정상 입력'은 비교용 자리이며, CALL-02가 이 길로 32 bytes와 gas 28을 냅니다."
+      title="빈 출력을 보려면 반환 상태도 확인해야 한다"
+      description="주소를 조회하고 가스를 검사한 뒤 함수를 실행한다. 네 사례가 어디서 갈라지는지 위에서 아래로 따라간다."
+      note="오른쪽 아래의 정상 입력은 비교용이다. CALL-02에서는 이 길을 거쳐 32바이트와 가스 28이 돌아온다."
     >
       <div
         id={scenes.playbackId}
         tabIndex={0}
         role="group"
-        aria-label="Precompile CALL이 주소 조회, gas 판정, 함수 실행에서 갈라지는 네 가지 결과"
+        aria-label="주소 조회와 가스 검사, 함수 실행 단계에서 갈라지는 네 경우"
         onKeyDown={scenes.onKeyDown}
         className="flex min-w-0 flex-col outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary"
       >

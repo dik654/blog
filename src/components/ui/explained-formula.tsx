@@ -13,7 +13,7 @@ interface ExplainedFormulaProps {
   question: string;
   idea: ReactNode;
   formula: string;
-  /** A shorter, line-broken equivalent used below the sm breakpoint. */
+  /** A line-broken equivalent for a formula area narrower than 640px. */
   mobileFormula?: string;
   /** A domain-specific KaTeX formula with underbrace/overbrace annotations. */
   annotatedFormula?: string;
@@ -195,14 +195,14 @@ export default function ExplainedFormula({
         data-formula-annotation-mode={
           annotatedFormula && operations?.length ? "explicit" : "inferred"
         }
-        className="mx-0 min-w-0 max-w-full overflow-x-auto rounded-lg border border-border/70 bg-background px-0 py-5 sm:px-6"
+        className="@container/formula mx-0 min-w-0 max-w-full overflow-x-auto rounded-lg border border-border/70 bg-background px-0 py-5 sm:px-6"
       >
         {mobileFormula ? (
           <>
-            <div className="sm:hidden">
+            <div className="@min-[640px]/formula:hidden">
               <Math display>{mobileFormula}</Math>
             </div>
-            <div className="hidden sm:block">
+            <div className="hidden @min-[640px]/formula:block">
               <Math display>{annotatedFormula ?? formula}</Math>
             </div>
           </>

@@ -23,14 +23,14 @@ export const RETH_TXPOOL_NODES = [
   {
     id: "reth-txpool",
     href: "/cs/blockchain/reth-txpool#overview",
-    shortTitle: "TxPool",
+    shortTitle: "거래 대기열",
     track: "concept",
-    mapLabel: "검증·의존성·재분류",
-    question: "아직 블록에 들어가지 않은 거래는 어떤 조건에서 보관되고 실행 후보가 될까요?",
+    mapLabel: "검사와 대기 이유, 재분류",
+    question: "거래는 왜 기다리고 언제 실행 후보가 될까?",
     parentHref: "/cs/blockchain/reth#overview",
-    parentLabel: "Reth 노드의 거래 수신·블록 생성 경로",
+    parentLabel: "Reth가 거래를 받아 블록을 만드는 순서",
     closure:
-      "Reth TxPool은 서명된 거래를 곧바로 블록 후보로 만들지 않습니다. Stateless·stateful 검증을 통과한 거래를 sender nonce, 잔액과 다음 블록의 base/blob fee 조건으로 네 서브풀에 분류합니다. Builder에는 sender별 현재 head만 우선순위에 따라 내보내고, canonical head나 reorg가 바뀌면 현재 state에서 다시 계산합니다.",
+      "Reth는 받은 거래와 계정 상태를 검사한 뒤 순번과 잔액, 기본 수수료와 블롭 수수료에 따라 거래를 분류한다. 보낸 사람마다 첫 거래부터 비교한다. 기준 블록이 달라지면 현재 상태로 다시 분류한다.",
     paired: {
       href: "/cs/blockchain/reth-txpool-validation#overview",
       label: "TxPool 정책·복구 검증",

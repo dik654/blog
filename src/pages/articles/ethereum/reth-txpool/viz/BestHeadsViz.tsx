@@ -22,24 +22,24 @@ const FRAMES: readonly Frame[] = [
 
 const SCENES = [
   {
-    label: "sender별 head만 후보",
-    summary: "후보 = Alice T7 · Bob T4",
-    note: "후보 집합에는 sender마다 지금 실행 가능한 첫 거래만 들어갑니다. T8은 같은 sender의 nonce 8이라 T7 뒤에 잠겨 있습니다.",
+    label: "사람마다 첫 거래만 비교",
+    summary: "후보는 Alice의 T7과 Bob의 T4",
+    note: "보낸 사람마다 지금 실행할 수 있는 첫 거래만 후보에 둔다. T8은 Alice의 순번 8이라 T7 다음 차례다.",
   },
   {
-    label: "priority가 높은 head를 내보냄",
-    summary: "T7 tip > T4 tip (가정)",
-    note: "기본 CoinbaseTipOrdering은 현재 base fee를 기준으로 계산한 effective tip(블록 생산자에게 돌아가는 가스당 몫)으로 비교합니다. 여기서는 T7이 더 높다고 가정해 T7을 먼저 내보냅니다.",
+    label: "실제 팁이 큰 쪽부터 선택",
+    summary: "T7의 팁 > T4의 팁",
+    note: "CoinbaseTipOrdering은 기본 수수료를 빼고 블록 생산자에게 돌아가는 가스당 팁을 비교한다. 여기서는 기본 수수료가 40 gwei보다 낮고 T7의 팁이 더 크다고 가정한다. T7부터 내보낸다.",
   },
   {
-    label: "T8을 해제",
-    summary: "후보 = Alice T8 · Bob T4",
-    note: "nonce 7을 내보낸 뒤에야 같은 sender의 nonce 8인 T8이 후보에 들어오고, 다시 Bob T4와 priority로 비교합니다. ordering 값이 높아도 nonce 순서를 건너뛰지는 않습니다.",
+    label: "T8을 후보에 추가",
+    summary: "후보는 Alice의 T8과 Bob의 T4",
+    note: "7번을 내보낸 뒤에야 같은 사람이 보낸 8번인 T8이 후보가 된다. 이때 Bob의 T4와 비교한다. 팁이 높아도 순번을 건너뛸 수 없다.",
   },
   {
-    label: "분기: builder가 T7을 거절하면",
-    summary: "T8도 건너뜀 · T4는 계속",
-    note: "2번 장면 뒤 builder가 block gas·실행 결과·자기 정책을 적용하다 Alice의 head T7을 invalid로 표시했다면, 그 descendant인 T8도 건너뜁니다. iterator 순서는 후보 제공일 뿐 block 포함을 보장하지 않습니다.",
+    label: "T7을 거절하면?",
+    summary: "T8도 건너뛰고 T4는 계속",
+    note: "두 번째 장면 뒤 블록을 구성하는 쪽에서 가스 한도나 실행 결과, 자체 정책을 확인하고 T7을 유효하지 않다고 표시했다고 하자. T8도 건너뛴다. 대기열의 추천만으로 블록에 들어가는 것은 아니다.",
   },
 ] as const;
 
@@ -68,7 +68,7 @@ function BestHeadsFigure({ active }: { active: number }) {
   return (
     <div className="grid min-w-0 gap-4 text-xs leading-5 sm:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
       <div className="space-y-2">
-        <p className="font-semibold text-muted-foreground">sender별 거래 줄</p>
+        <p className="font-semibold text-muted-foreground">보낸 사람별 순서</p>
         <div className="grid grid-cols-[3.5rem_minmax(0,1fr)_1rem_minmax(0,1fr)] items-center gap-2">
           <span className="font-semibold">Alice</span>
           <Chip name="T7" nonce="nonce 7" state={frame.t7} />
@@ -83,7 +83,7 @@ function BestHeadsFigure({ active }: { active: number }) {
         </div>
       </div>
       <div className="space-y-2">
-        <p className="font-semibold text-muted-foreground">builder가 받은 순서</p>
+        <p className="font-semibold text-muted-foreground">후보를 받은 순서</p>
         <ol className="grid min-h-[4.5rem] grid-cols-3 gap-2 sm:grid-cols-1">
           {[0, 1, 2].map((slot) => {
             const item: string | undefined = frame.out[slot];
@@ -104,9 +104,9 @@ export default function BestHeadsViz() {
   return (
     <SceneShell
       eyebrow="BestTransactions iterator"
-      title="priority는 sender별 맨 앞 거래끼리만 비교합니다"
-      description="T7이 Pending으로 올라온 뒤라고 가정합니다(base fee 하락). T7과 T4의 tip 크기 순서도 설명용 가정입니다."
-      ariaLabel="sender별 head만 후보로 두고 priority로 하나씩 내보내며 다음 nonce를 해제하는 과정과 head가 invalid일 때 descendants를 건너뛰는 분기"
+      title="사람마다 맨 앞 거래 하나씩만 비교한다"
+      description="기본 수수료가 내려가 T7도 실행할 수 있다고 하자. T7과 T4의 팁 순서는 설명을 위한 예다."
+      ariaLabel="각 발신자의 앞 거래부터 비교하고 다음 순번을 후보로 올린다. 앞 거래가 거절되면 뒤에 딸린 거래도 건너뛴다."
       scenes={SCENES}
       render={(active) => <BestHeadsFigure active={active} />}
     />

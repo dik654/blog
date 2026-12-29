@@ -17,16 +17,16 @@ const SCENES: readonly {
 }[] = [
   {
     label: "실행 전",
-    summary: "bundle · cache 비어 있음",
-    note: "부모 상태는 backing database에 있습니다. 세 사용자 기준으로 보면 아직 bundle과 cache에는 아무 account도 없습니다.",
+    summary: "비어 있는 변경 묶음과 캐시",
+    note: "부모 상태는 데이터베이스에 있다. 세 사람의 계정은 아직 변경 묶음과 캐시에 없다.",
     read: "—",
     cache: [],
     bundle: [],
   },
   {
-    label: "T₀가 Alice·Bob을 읽음",
-    summary: "bundle·cache miss → DB 읽기",
-    note: "첫 송금은 Alice와 Bob의 account가 필요합니다. bundle이나 cache에서 찾지 못하므로 revm state가 backing database에서 읽어 cache에 올립니다.",
+    label: "첫 거래에서 두 계정을 읽는다",
+    summary: "캐시에 없어 데이터베이스 조회",
+    note: "첫 송금에는 Alice와 Bob의 계정이 필요하다. 변경 묶음과 캐시에 없으므로 revm이 데이터베이스에서 읽어 캐시에 올린다.",
     read: "Alice, Bob ← DB",
     cache: [
       { name: "Alice", value: "10" },
@@ -35,9 +35,9 @@ const SCENES: readonly {
     bundle: [],
   },
   {
-    label: "T₀ 실행 뒤",
+    label: "첫 송금을 마친 뒤",
     summary: "Alice 6.999979 · Bob 3",
-    note: "Alice가 3 ETH와 수수료 0.000021 ETH를 내고 Bob이 3 ETH를 받습니다. 바뀐 값은 실행 중 상태에 반영됩니다.",
+    note: "Alice가 3 ETH와 수수료 0.000021 ETH를 내고 Bob은 3 ETH를 받는다. 실행 중인 상태에 두 계정의 바뀐 잔액이 반영된다.",
     read: "—",
     cache: [
       { name: "Alice", value: "6.999979" },
@@ -46,9 +46,9 @@ const SCENES: readonly {
     bundle: [],
   },
   {
-    label: "T₁: Bob은 cache, Carol은 DB",
+    label: "Bob은 캐시, Carol은 저장소",
     summary: "Bob 0.999979 · Carol 2",
-    note: "둘째 송금이 읽는 Bob은 이미 cache에 있어 첫 거래 결과 3 ETH를 그대로 읽습니다. Carol은 처음 읽는 account라 database에서 가져옵니다. Bob이 2 ETH와 수수료를 내면 0.999979 ETH가 남습니다.",
+    note: "둘째 송금은 캐시에서 Bob의 새 잔액 3 ETH를 읽는다. Carol의 계정은 처음 읽으므로 데이터베이스에서 가져온다. Bob이 2 ETH와 수수료를 내면 0.999979 ETH가 남는다.",
     read: "Bob ← cache · Carol ← DB",
     cache: [
       { name: "Alice", value: "6.999979" },
@@ -58,9 +58,9 @@ const SCENES: readonly {
     bundle: [],
   },
   {
-    label: "Transition 합치기",
+    label: "변경분을 합친다",
     summary: "BundleRetention::Reverts",
-    note: "사후 변경 뒤 transition을 BundleRetention::Reverts로 합치면 바뀐 account마다 original(블록 전)과 present(블록 후) 값이 남고, 되돌릴 기록이 reverts에 들어갑니다. 그 밖의 account는 bundle에 복사되지 않으므로, 나중에 bundle과 cache에 없으면 database에서 읽습니다.",
+    note: "사후 변경을 마치고 BundleRetention::Reverts로 변경분을 합친다. 계정별로 변경 전후의 값과 되돌릴 기록이 남는다. 다른 계정까지 모두 복사하지 않으므로 나중에 변경 묶음과 캐시에서 찾지 못한 계정은 데이터베이스에서 읽는다.",
     read: "—",
     cache: [
       { name: "Alice", value: "6.999979" },
@@ -97,11 +97,11 @@ function Line({ left, right, dim = false }: { left: string; right: string; dim?:
 export default function BundleLookupViz() {
   return (
     <SceneShell
-      eyebrow="BundleState의 범위"
-      title="Bundle은 부모 상태의 복사본이 아니라 바뀐 account만 모읍니다"
-      description="세 칸은 차례로 부모 상태를 가진 backing database, cache, BundleState입니다. Cache는 revm state가 이번 실행에서 이미 읽은 account를 들고 있는 메모리 칸입니다. 금액은 본문의 설명용 fixture(ETH)입니다."
-      note="세 사용자 잔액만 추적합니다. Nonce·storage·code와 fork별 system account 변화는 본문 fixture처럼 생략했습니다."
-      ariaLabel="두 송금을 실행하는 동안 database, cache, BundleState에 account가 어떻게 들어가는지"
+      eyebrow="변경 묶음의 범위"
+      title="변경 묶음에 바뀐 계정의 값을 담는다"
+      description="세 칸은 부모 상태가 있는 데이터베이스와 캐시, 변경 묶음이다. 캐시는 이번 실행에서 읽은 계정을 기억해 두는 메모리다. 예시 금액의 단위는 ETH다."
+      note="세 사람의 잔액만 표시했다. 논스와 저장 공간, 코드와 포크별 시스템 계정의 변경은 생략했다."
+      ariaLabel="두 차례 송금하며 데이터베이스에서 계정을 읽어 캐시에 올리고 변경분을 모은다."
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
@@ -116,9 +116,9 @@ export default function BundleLookupViz() {
                 <Line left="Alice" right="10" />
                 <Line left="Bob" right="0" />
                 <Line left="Carol" right="0" />
-                <Line left="그 밖의 account" right="…" dim />
+                <Line left="그 밖의 계정" right="…" dim />
               </Panel>
-              <Panel title="CACHE" sub="이번 실행에서 읽은 account">
+              <Panel title="CACHE" sub="이미 읽은 계정">
                 {[0, 1, 2].map((slot) => {
                   const row = scene.cache[slot];
                   return row ? <Line key={slot} left={row.name} right={row.value} /> : <Line key={slot} left="·" right="비어 있음" dim />;

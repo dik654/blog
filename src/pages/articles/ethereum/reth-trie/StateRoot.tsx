@@ -11,77 +11,71 @@ export default function StateRoot({
 }) {
   return (
     <section id="state-root" className="mb-16 scroll-mt-20">
-      <h2 className="mb-6 text-2xl font-bold">
-        Overlay는 parent trie를 바꾸지 않고 candidate root를 계산한다
-      </h2>
+      <h2 className="mb-6 text-2xl font-bold">부모 상태에 변경분을 반영한 뒤 헤더와 비교한다</h2>
+      <OverlayReadViz />
       <ExplainedFormula
-        question="Ethereum account state 하나는 state root에 어떻게 들어갈까요?"
+        question="이더리움 계정 하나는 상태 루트에 어떻게 반영될까?"
         idea={
           <>
-            Address를 hash한 path에 account 네 필드를 RLP로 넣고, account가 가진
-            storage trie root도 그 value 안에 중첩합니다. 전체 trie의 root
-            commitment가 block header의 state root입니다.
+            주소의 해시가 계정에 이르는 경로를 정한다. 그 끝에 RLP로 묶은 네 필드를 둔다. 그중 하나가 저장 트라이의 뿌리다. 모든 계정을 담은 트라이의 뿌리가 헤더의 상태 루트다.
           </>
         }
         formula={
           "r_{\\rm state}={\\rm TrieRoot}\\!\\left\\{ {\\rm keccak}(a)\\mapsto {\\rm RLP}(n,b,r_{\\rm storage},h_{\\rm code}) \\right\\}"
         }
-        annotatedFormula={String.raw`\underbrace{r_{\rm state}}_{\text{header의 state root}}={\rm TrieRoot}\!\left\{ \underbrace{{\rm keccak}(a)}_{\text{주소를 hash한 path}}\mapsto \underbrace{{\rm RLP}(n,b,r_{\rm storage},h_{\rm code})}_{\text{account leaf value}} \right\}`}
+        annotatedFormula={String.raw`\underbrace{r_{\rm state}}_{\text{헤더의 상태 루트}}={\rm TrieRoot}\!\left\{ \underbrace{{\rm keccak}(a)}_{\text{주소의 해시}}\mapsto \underbrace{{\rm RLP}(n,b,r_{\rm storage},h_{\rm code})}_{\text{계정의 잎에 넣는 값}} \right\}`}
+        mobileFormula={"\\begin{aligned} k_a&=\\mathrm{keccak}(a)\\\\v_a&=\\mathrm{RLP}(n,b,\\\\&\\qquad r_{\\rm storage},h_{\\rm code})\\\\r_{\\rm state}&=\\mathrm{TrieRoot}\\{k_a\\mapsto v_a\\}\\end{aligned}"}
         operations={[
-          { expression: String.raw`{\rm keccak}(a)`, annotation: ["address a를 Keccak-256으로 hash해", "trie 안에서 이 account가 놓일 path로 씁니다"] },
-          { expression: String.raw`{\rm RLP}(n,b,r_{\rm storage},h_{\rm code})`, annotation: ["account의 nonce·balance·code hash와", "storage root를 RLP로 묶은 leaf value", "storage trie root가 이 안에 중첩됩니다"] },
-          { expression: String.raw`r_{\rm state}`, annotation: ["모든 account path를 접은 trie의 root", "A의 balance만 바뀌어도 값이 달라지고", "header root와 다르면 block을 거절합니다"] },
+          { expression: String.raw`{\rm keccak}(a)`, annotation: ["주소 a에 Keccak-256을 적용한다.", "결과를 계정으로 가는 경로로 쓴다."] },
+          { expression: String.raw`{\rm RLP}(n,b,r_{\rm storage},h_{\rm code})`, annotation: ["논스와 잔액, 저장 루트와 코드 해시를 쓴다.", "네 값을 RLP로 묶어 잎에 넣는다.", "저장 트라이의 뿌리도 이 안에 들어간다."] },
+          { expression: String.raw`r_{\rm state}`, annotation: ["모든 계정을 담은 트라이의 루트다.", "잔액이 바뀌면 새로 계산한다.", "헤더의 값과 다르면 블록을 거절한다."] },
         ]}
         terms={[
           {
             symbol: "a",
-            name: "Address",
-            description: "20-byte account address입니다.",
+            name: "주소",
+            description: "계정의 20바이트 주소다.",
           },
           {
             symbol: "n,b",
-            name: "Nonce · balance",
-            description: "Account의 transaction nonce와 wei balance입니다.",
+            name: "논스와 잔액",
+            description: "계정의 논스와 웨이(wei) 단위의 잔액이다.",
           },
           {
             symbol: "r_{\\rm storage}",
-            name: "Storage root",
-            description: "해당 contract storage trie의 32-byte root입니다.",
+            name: "저장 루트",
+            description: "해당 계정의 저장 트라이를 요약한 32바이트 값이다.",
           },
           {
             symbol: "h_{\\rm code}",
-            name: "Code hash",
-            description: "Contract bytecode의 Keccak-256 hash입니다.",
+            name: "코드 해시",
+            description: "계약의 바이트코드에 Keccak-256을 적용한 값이다.",
           },
           {
             symbol: "r_{\\rm state}",
-            name: "State root",
+            name: "상태 루트",
             description:
-              "모든 account를 commitment한 32-byte header field입니다.",
+              "모든 계정의 상태를 요약한 32바이트 헤더 필드다.",
           },
         ]}
         assumptions={[
-          "활성 fork의 canonical account encoding과 trie node encoding을 사용합니다.",
-          "Parent state snapshot과 execution changes가 같은 block identity에 귀속됩니다.",
-          "Keccak collision resistance를 전제로 하지만 root 일치는 canonical-chain status를 보장하지 않습니다.",
+          "해당 블록에 적용하는 계정과 노드의 인코딩 규칙을 따른다. 작은 화면의 k와 v는 각 계정의 키와 값이다.",
+          "부모 상태의 스냅숏과 그 위에서 얻은 변경분은 같은 블록을 실행하기 위한 자료여야 한다.",
+          "Keccak의 충돌 저항성을 전제한다. 루트가 일치한다는 사실만으로 이 블록이 기준 체인에 속한다고 볼 수는 없다.",
         ]}
-        interpretation="A의 balance만 바뀌어도 account RLP와 A path의 ancestor root가 달라집니다. 다른 subtree hash는 재사용할 수 있지만 계산된 root가 header와 다르면 최적화 여부와 무관하게 block을 거절해야 합니다."
+        interpretation="A의 잔액이 달라지면 계정의 RLP도 바뀐다. 바뀐 경로를 다시 계산하고 다른 하위 트리의 해시를 재사용한다. 어떤 방법으로 계산했든 헤더의 루트와 다르면 블록을 거절한다."
       />
-      <OverlayReadViz />
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <h3>Base snapshot과 hashed overlay를 결합합니다</h3>
+        <h3>부모 상태와 이번에 바뀐 값을 함께 읽는다</h3>
         <p>
-          Reader는 parent root에 고정된 database trie를 base로 읽고 execution bundle의 account/storage 변경을 overlay로 우선
-          적용합니다. Dirty prefix 밖의 child는 기존 hash를 재사용하지만 overlay가 delete한 value를 base가 되살리거나 서로 다른 storage
-          generation을 섞으면 안 됩니다.
+          부모 루트를 기준으로 고정한 트라이 위에 새 블록을 실행하면서 얻은 계정과 저장 칸의 변경분을 얹는다. 이 변경분을 오버레이라고 한다. 같은 키에 대해 오버레이를 먼저 본다.
+          </p>
+          <p>
+            삭제했다는 기록이 있으면 이전 값이 남아 있어도 되살리지 않는다. 같은 시점의 바뀌지 않은 하위 트리는 기존 해시를 그대로 쓸 수 있다. 서로 다른 시점의 저장 자료를 섞으면 안 된다.
         </p>
-        <h3>Root 비교가 storage write보다 먼저입니다</h3>
+        <h3>계산한 루트를 확인하고 나서 결과를 공개한다</h3>
         <p>
-          Candidate root와 header root가 일치해야 changeset·trie
-          update·checkpoint를 publish할 수 있습니다. Mismatch 때는
-          address/storage key, old/new value, visited prefix, node encoding과
-          fork를 receipt에 남기며 잘못 계산한 root를 canonical marker에 연결하지
-          않습니다.
+          헤더의 루트와 일치해야 변경 내역과 트라이 갱신 결과, 단계별 처리 지점을 공개할 수 있다. 다르면 주소와 저장 칸의 키, 변경 전후의 값, 방문한 경로, 노드 표현과 적용한 규칙을 기록한다. 잘못 계산한 루트를 기준 체인에 연결하지 않는다.
         </p>
       </div>
       <div className="not-prose my-4">

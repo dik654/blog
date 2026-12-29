@@ -40,14 +40,14 @@ const KEY = "#2563eb";
 
 const SCENES = [
   {
-    label: "가까운 두 key",
-    summary: `바뀐 key 2개 → 다시 볼 node ${DIRTY_SETS[0].size}개`,
-    note: "3fa…와 3fb…는 3f까지 같은 길을 씁니다. 두 key의 ancestor가 겹치므로 root, 3, 3f는 한 번만 다시 계산하면 됩니다.",
+    label: "가까운 두 키",
+    summary: `키 2개 변경 → 노드 ${DIRTY_SETS[0].size}개 확인`,
+    note: "3fa…와 3fb…는 3f까지 같은 길을 지난다. 두 키가 함께 지나는 뿌리와 3, 3f는 한 번만 다시 계산하면 된다.",
   },
   {
-    label: "흩어진 두 key",
-    summary: `바뀐 key 2개 → 다시 볼 node ${DIRTY_SETS[1].size}개`,
-    note: "3fa…와 81c…는 root에서만 만납니다. 바뀐 key 수는 같은 2개인데 다시 볼 node가 늘어납니다. 실제 비용은 여기에 DB cache hit, inline/hash 경계, storage wipe와 branch collapse까지 겹치므로 changed key count와 visited node·read bytes·hash count를 함께 측정합니다.",
+    label: "멀리 떨어진 두 키",
+    summary: `키 2개 변경 → 노드 ${DIRTY_SETS[1].size}개 확인`,
+    note: "3fa…와 81c…는 뿌리에서만 만난다. 바뀐 키가 똑같이 2개여도 살펴볼 노드가 늘어난다. 캐시에 있던 비율과 자식의 표현 방식, 저장 공간 삭제와 가지를 줄이는 비용도 있다. 바뀐 키 수와 방문한 노드 수, 읽은 바이트와 해시 횟수를 함께 잰다.",
   },
 ] as const;
 
@@ -74,7 +74,7 @@ function KeySpreadFigure({ active }: { active: number }) {
           </g>
         );
       })}
-      <text x={180} y={238} textAnchor="middle" fontSize={10.5} fill={TEXT}>파랑 = 바뀐 key · 주황 = 그 key 때문에 다시 볼 ancestor</text>
+      <text x={180} y={238} textAnchor="middle" fontSize={10.5} fill={TEXT}>파랑은 바뀐 키, 주황은 다시 볼 상위 노드다</text>
     </svg>
   );
 }
@@ -83,9 +83,9 @@ export default function KeySpreadViz() {
   return (
     <SceneShell
       eyebrow="shared prefix"
-      title="같은 key 2개라도 어디에 있느냐에 따라 다시 볼 node 수가 다릅니다"
-      description="3단계만 그린 모형 trie입니다(가정). 실제 trie는 단계마다 최대 16갈래이고 extension이 여러 단계를 한 node로 줄일 수 있습니다."
-      ariaLabel="가까운 두 key와 흩어진 두 key가 다시 계산해야 하는 ancestor node 수 비교"
+      title="키 2개가 어디에 있느냐에 따라 다시 볼 노드 수가 달라진다"
+      description="경로를 3단계만 그린 모형이다. 실제 트라이는 단계마다 최대 16갈래로 나뉘고 확장 노드 하나에 여러 단계를 담을 수 있다."
+      ariaLabel="두 키가 가까울 때와 멀리 떨어졌을 때 다시 계산할 상위 노드의 수를 비교한다."
       scenes={SCENES}
       render={(active) => <KeySpreadFigure active={active} />}
     />

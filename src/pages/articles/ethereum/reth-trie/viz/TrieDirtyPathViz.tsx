@@ -18,9 +18,9 @@ interface TrieNode {
 
 const NODES: readonly TrieNode[] = [
   { id: "root", x: 180, y: 22, title: "root branch", role: "dirty", from: 2 },
-  { id: "s1", x: 58, y: 86, title: "1번 칸 subtree", role: "reuse", from: 2 },
-  { id: "ext", x: 180, y: 86, title: "3번 칸 · ext f a", role: "dirty", from: 2 },
-  { id: "s8", x: 302, y: 86, title: "8번 칸 subtree", role: "reuse", from: 2 },
+  { id: "s1", x: 58, y: 86, title: "1번 칸 하위 트리", role: "reuse", from: 2 },
+  { id: "ext", x: 180, y: 86, title: "3번 칸 · 확장 f a", role: "dirty", from: 2 },
+  { id: "s8", x: 302, y: 86, title: "8번 칸 하위 트리", role: "reuse", from: 2 },
   { id: "br", x: 180, y: 150, title: "branch", role: "dirty", from: 2 },
   { id: "leafA", x: 118, y: 214, title: "leaf A", role: "dirty", from: 1 },
   { id: "leafB", x: 242, y: 214, title: "leaf B", role: "reuse", from: 2 },
@@ -46,23 +46,23 @@ const BOX_H = 34;
 const SCENES = [
   {
     label: "parent root r100",
-    summary: "모든 node의 hash를 이미 앎",
-    note: "block 100까지의 state가 이 trie이고, root를 접은 값이 r100입니다. 아직 아무것도 바뀌지 않았으므로 모든 node에 기존 hash가 있습니다.",
+    summary: "모든 노드의 기존 해시",
+    note: "블록 100까지 실행한 상태를 담은 트라이다. 뿌리는 r100이다. 아직 아무 값도 바뀌지 않았으므로 그림의 각 노드에는 기존 해시가 있다.",
   },
   {
-    label: "leaf A 다시 encode",
+    label: "잎 A를 다시 쓴다",
     summary: "balance 10 → 11",
-    note: "A의 balance가 10에서 11로 바뀌면 account RLP가 달라지므로 leaf A를 다시 encode하고 hash합니다.",
+    note: "A의 잔액이 10에서 11로 바뀐다. 계정의 RLP가 달라지므로 잎 A를 다시 인코딩하고 해시한다.",
   },
   {
-    label: "ancestor를 위로",
+    label: "뿌리까지 올라간다",
     summary: `다시 계산 ${DIRTY}개 · 재사용 ${REUSED}개`,
-    note: "leaf A가 바뀌면 그 값을 품은 branch, extension, root가 차례로 달라집니다. A와 prefix를 공유하지 않는 1번·8번 칸 subtree와 옆 leaf B는 기존 hash를 그대로 씁니다. 짧은 node가 parent 안에 inline되면 hash 수는 node 수와 같지 않을 수 있습니다.",
+    note: "잎 A가 바뀌면 그 값을 담는 가지와 확장 노드, 뿌리가 차례로 달라진다. 1번과 8번 칸의 하위 트리와 옆의 잎 B는 기존 해시를 쓴다. 짧은 노드를 부모 안에 넣으면 해시 횟수는 노드 수와 다를 수 있다.",
   },
   {
-    label: "header와 비교",
+    label: "헤더와 맞춰 본다",
     summary: "같을 때만 받아들임",
-    note: "새로 접은 root r101이 block 101 header의 state root와 정확히 같을 때만 실행 결과를 받아들입니다. 다르면 sibling hash를 얼마나 재사용했든 block을 거절합니다.",
+    note: "새 루트 r101이 블록 101 헤더의 상태 루트와 같아야 이 검사를 통과한다. 다르면 이웃의 해시를 얼마나 많이 재사용했든 블록을 거절한다.",
   },
 ] as const;
 
@@ -76,10 +76,10 @@ function colorOf(node: TrieNode, active: number) {
 }
 
 function statusOf(node: TrieNode, active: number) {
-  if (node.id === "root") return active >= 3 ? "r101" : active >= 2 ? "다시 hash" : "r100";
-  if (active < node.from) return "기존 hash";
-  if (node.id === "leafA") return "balance 11 · 다시 hash";
-  return node.role === "dirty" ? "다시 hash" : "기존 hash 재사용";
+  if (node.id === "root") return active >= 3 ? "r101" : active >= 2 ? "다시 계산" : "r100";
+  if (active < node.from) return "기존 해시";
+  if (node.id === "leafA") return "잔액 11 · 다시 계산";
+  return node.role === "dirty" ? "다시 계산" : "기존 해시 재사용";
 }
 
 function DirtyPathFigure({ active }: { active: number }) {
@@ -106,10 +106,10 @@ function DirtyPathFigure({ active }: { active: number }) {
       </svg>
       <div className="mt-3 grid grid-cols-1 gap-2 text-xs leading-5 sm:grid-cols-2">
         <div className={`rounded-lg border px-3 py-2 ${active === 3 ? "border-primary text-foreground" : "border-border text-muted-foreground"}`}>
-          <strong>r101 = block 101 header root</strong> → 결과를 받아들임
+          <strong>r101 = block 101 header root</strong> → 상태 루트 검사 통과
         </div>
         <div className={`rounded-lg border px-3 py-2 ${active === 3 ? "border-red-500/70 text-foreground" : "border-border text-muted-foreground"}`}>
-          <strong>r101 ≠ header root</strong> → block 전체가 invalid
+          <strong>r101 ≠ header root</strong> → 블록 거절
         </div>
       </div>
     </div>
@@ -119,10 +119,10 @@ function DirtyPathFigure({ active }: { active: number }) {
 export default function TrieDirtyPathViz() {
   return (
     <SceneShell
-      eyebrow="dirty path · sibling 재사용"
-      title="A의 balance 하나가 바뀌면 root까지의 길만 다시 계산합니다"
-      description="주황 실선은 다시 encode·hash하는 node, 초록 점선은 기존 hash를 그대로 쓰는 subtree입니다. 1번·8번 칸과 leaf B가 있는 트리 모양은 설명용 가정입니다."
-      ariaLabel="account A의 balance 변경이 leaf에서 root까지 다시 hash되고 sibling subtree hash는 재사용되는 과정"
+      eyebrow="변경 경로와 이웃 하위 트리"
+      title="A의 잔액만 바뀌면 뿌리로 이어지는 경로를 다시 계산한다"
+      description="주황 실선은 다시 인코딩하고 해시할 노드를, 초록 점선은 기존 해시를 쓸 하위 트리를 나타낸다. 1번과 8번 칸, 잎 B의 위치는 설명을 위한 예다."
+      ariaLabel="A의 새 잔액을 잎에 넣고 뿌리까지 다시 계산한다. 이웃 하위 트리의 해시는 그대로 쓴다."
       scenes={SCENES}
       render={(active) => <DirtyPathFigure active={active} />}
     />

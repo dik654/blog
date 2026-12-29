@@ -10479,7 +10479,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "EVM precompile fork registry",
     definition:
-      "Block spec id에 따라 address를 EIP-defined native operation에 연결하고 비활성 fork에서는 일반 account처럼 취급하는 versioned dispatch 계약입니다.",
+      "블록의 규칙 식별자에 맞춰 주소와 EIP에서 정한 내장 연산을 연결한다. 아직 적용하지 않는 주소는 일반 계정처럼 처리한다.",
     canonicalHref: "/cs/blockchain/reth-precompiles#registry",
   },
   "evm-precompile-gas-gate": {
@@ -10488,7 +10488,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Precompile gas-before-execution gate",
     definition:
-      "Input으로 protocol gas를 먼저 계산해 call gas가 부족하면 native backend를 실행하지 않고 out-of-gas로 끝내는 합의 경계입니다.",
+      "먼저 입력으로 가스 비용을 구한다. 호출에 넘긴 가스가 모자라면 연산 라이브러리를 실행하지 않고 가스 부족으로 끝낸다.",
     canonicalHref: "/cs/blockchain/reth-precompiles#gas-gate",
   },
   "evm-precompile-abi-contract": {
@@ -10497,7 +10497,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Precompile ABI·failure contract",
     definition:
-      "각 EIP가 정한 input length·encoding·validation order·output bytes·error semantics를 client backend와 무관하게 동일하게 적용하는 계약입니다.",
+      "클라이언트가 어떤 라이브러리를 쓰든 각 EIP가 정한 입력 길이와 표현, 검사 순서, 출력 바이트와 오류의 의미를 지켜야 한다.",
     canonicalHref: "/cs/blockchain/reth-precompiles#failure-boundaries",
   },
   "reth-precompile-backend-parity": {
@@ -10506,7 +10506,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth precompile backend parity",
     definition:
-      "서로 다른 native crypto backend가 official vectors와 malformed input에서 같은 gas·bytes·failure를 내는지 differential하게 확인하는 방법입니다.",
+      "각 연산 라이브러리에 공식 시험 자료와 형식이 맞지 않는 입력을 준다. 사용한 가스와 출력 바이트, 오류 처리 결과가 규칙에 맞게 일치하는지 대조한다.",
     canonicalHref: "/cs/blockchain/reth-precompiles-validation#experiment",
   },
   "reth-precompile-version-receipt": {
@@ -10515,7 +10515,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth precompile version receipt",
     definition:
-      "Reth SHA·revm version·crypto dependency·ChainSpec digest·fork/spec id를 함께 기록해 moving registry와 재현 실행을 분리하는 provenance입니다.",
+      "Reth의 커밋 해시와 revm 판본, 연산 라이브러리와 ChainSpec의 요약값, 포크와 규칙 식별자를 기록한다. 목록이 바뀌어도 어느 시점의 동작을 재현했는지 알 수 있다.",
     canonicalHref: "/cs/blockchain/reth-precompiles-validation#environment",
   },
   "reth-precompile-release-gate": {
@@ -10524,7 +10524,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth precompile release gate",
     definition:
-      "Fork 전후·gas 경계·malformed input·backend failure vector의 result parity와 panic isolation을 통과한 뒤 성능을 비교하는 채택 계약입니다.",
+      "포크 적용 전후와 가스 한도, 잘못된 입력과 라이브러리 오류에서 결과를 대조한다. 패닉도 격리할 수 있어야 성능을 비교한다.",
     canonicalHref: "/cs/blockchain/reth-precompiles-validation#decision",
   },
   "eip1559-target-base-fee-transition": {
@@ -10596,7 +10596,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth txpool admission classification",
     definition:
-      "영구 invalid input과 head 변화로 실행 가능해질 nonce·fee dependency를 reason-coded result로 구분하는 pool 입구 계약입니다.",
+      "거절할 입력과 현재는 순번이나 수수료가 맞지 않아도 조건이 바뀌면 처리할 거래를 구별하고 이유를 남긴다.",
     canonicalHref: "/cs/blockchain/reth-txpool#validation",
   },
   "reth-txpool-sender-nonce-chain": {
@@ -10605,7 +10605,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth txpool sender nonce chain",
     definition:
-      "Sender의 canonical nonce부터 연속한 transaction만 eligible head가 되고 후속 nonce는 predecessor에 의존하도록 유지하는 그래프입니다.",
+      "각 발신자의 현재 순번부터 거래를 차례로 연결한다. 다음 순번의 거래는 바로 앞 거래를 기다린다.",
     canonicalHref: "/cs/blockchain/reth-txpool#classification",
   },
   "reth-txpool-replacement-policy": {
@@ -10614,7 +10614,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth txpool replacement policy",
     definition:
-      "같은 sender·nonce 후보가 transaction type별 required fee dimensions에서 configured bump를 충족해야 기존 항목을 교체하는 local anti-spam 정책입니다.",
+      "같은 사람이 같은 순번의 거래를 바꾸려면 거래 종류에 따라 필요한 수수료 항목마다 노드가 정한 인상률을 만족해야 한다.",
     canonicalHref: "/cs/blockchain/reth-txpool#classification",
   },
   "reth-txpool-subpool-state-machine": {
@@ -10623,7 +10623,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth txpool subpool state machine",
     definition:
-      "Nonce continuity·balance·base fee 같은 실행 가능 이유를 Pending·BaseFee·Queued·Blob logical state로 보존하고 head 변화 때 재분류하는 상태 머신입니다.",
+      "순번과 잔액, 기본 수수료 등 실행에 필요한 조건을 상태 비트로 두고 네 곳에 분류한다. 기준 블록이 바뀌면 다시 평가한다.",
     canonicalHref: "/cs/blockchain/reth-txpool#classification",
   },
   "reth-txpool-sender-head-ordering": {
@@ -10632,7 +10632,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth txpool sender-head ordering",
     definition:
-      "각 sender의 현재 eligible head만 priority queue에 놓고 predecessor가 소비된 뒤 다음 nonce를 노출해 fee priority와 nonce dependency를 함께 지키는 방법입니다.",
+      "보낸 사람마다 실행 가능한 첫 거래만 비교한다. 앞 거래가 나간 뒤에 다음 순번을 올려 팁의 우선순위와 발신자별 순번을 함께 지킨다.",
     canonicalHref: "/cs/blockchain/reth-txpool#ordering",
   },
   "reth-txpool-reorg-reinjection": {
@@ -10641,7 +10641,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Reth txpool reorg reinjection",
     definition:
-      "Old canonical block에서 빠진 transaction을 새 canonical nonce·balance·base fee·fork rules로 재검증해 제거·재주입·descendant 재분류하는 절차입니다.",
+      "이전 갈래에서 빠진 거래를 새 순번과 잔액, 기본 수수료와 포크 규칙으로 다시 검사한다. 거래를 제거하거나 다시 넣고 뒤 거래도 다시 분류한다.",
     canonicalHref: "/cs/blockchain/reth-txpool#canonical-update",
   },
   "reth-txpool-resource-eviction": {
@@ -10650,7 +10650,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth txpool resource-bounded eviction",
     definition:
-      "Transaction type별 byte·count·sender budget와 dependency damage를 함께 고려해 pool memory를 제한하는 local policy입니다.",
+      "거래 종류별로 개수와 바이트 수, 발신자별 한도를 두고 앞 거래를 지울 때 뒤 거래가 받는 영향도 고려해 메모리 사용량을 제한한다.",
     canonicalHref: "/cs/blockchain/reth-txpool#classification",
   },
   "reth-txpool-run-receipt": {
@@ -10866,7 +10866,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Ethereum MPT secure-key nibble path",
     definition:
-      "Account address나 storage slot을 Keccak-256한 32-byte key를 64개의 4-bit nibble로 나눠 hexary trie path로 사용하고 원래 key 분포와 path collision을 분리하는 규칙입니다.",
+      "주소와 저장 칸의 키를 Keccak-256으로 해시해 32바이트를 얻는다. 이를 4비트씩 64자리로 나눈 뒤 16갈래 트라이에서 경로를 고른다. 원래 키의 분포와 경로가 겹치는 정도는 따로 본다.",
     canonicalHref: "/cs/blockchain/reth-trie#overview",
   },
   "ethereum-mpt-compressed-node-encoding": {
@@ -10875,7 +10875,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Ethereum MPT branch·extension·leaf encoding",
     definition:
-      "16-way branch와 shared prefix를 묶는 extension, 남은 suffix/value의 leaf를 hex-prefix·RLP로 encode하고 child 길이에 따라 inline 또는 hash reference로 commitment하는 node 규칙입니다.",
+      "가지는 16갈래를 구분하고 확장 노드는 공통 경로를 줄여 담는다. 잎에는 남은 경로와 값이 들어간다. 경로의 종류와 길이의 홀짝을 표시하고 RLP로 묶은 자식은 길이에 따라 직접 넣거나 해시로 참조한다.",
     canonicalHref: "/cs/blockchain/reth-trie#overview",
   },
   "ethereum-mpt-account-storage-commitment": {
@@ -10884,7 +10884,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Ethereum account·storage nested trie commitment",
     definition:
-      "Storage slots를 contract별 storage root로 먼저 commitment하고 nonce·balance·storage root·code hash의 account value를 state trie에 다시 넣어 block-header state root를 만드는 중첩 구조입니다.",
+      "계약별 저장 루트를 먼저 구한다. 논스와 잔액, 저장 루트와 코드 해시를 계정의 값으로 넣고 전체 계정의 트라이에서 헤더에 들어갈 상태 루트를 구한다.",
     canonicalHref: "/cs/blockchain/reth-trie#state-root",
   },
   "reth-trie-dirty-prefix-frontier": {
@@ -10893,7 +10893,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth trie dirty-prefix frontier",
     definition:
-      "Execution이 바꾼 hashed account·storage key와 delete/wipe marker를 prefix 집합으로 만들고 겹치는 trie subtree만 다시 읽고 hash하도록 재계산 경계를 제한하는 방법입니다.",
+      "실행 중 바뀐 계정과 저장 칸의 해시한 키, 계정 삭제와 저장 공간 비우기 표시를 모은다. 해당 경로와 겹치는 하위 트리만 다시 읽고 해시한다.",
     canonicalHref: "/cs/blockchain/reth-trie#prefix-set",
   },
   "reth-trie-overlay-state-root": {
@@ -10902,7 +10902,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth trie overlay state-root calculation",
     definition:
-      "Parent-root에 고정된 base trie와 BundleState의 update·tombstone을 같은 storage generation에서 결합하고 clean sibling hash를 재사용해 candidate state root를 계산하는 절차입니다.",
+      "부모 루트에 고정한 기존 트라이 위에 BundleState의 갱신과 삭제를 반영한다. 같은 저장 시점에서 바뀌지 않은 이웃 해시를 재사용해 새 상태 루트를 구한다.",
     canonicalHref: "/cs/blockchain/reth-trie#state-root",
   },
   "reth-trie-parallel-storage-merge": {
@@ -10911,7 +10911,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth parallel storage-root deterministic merge",
     definition:
-      "서로 다른 contract storage roots를 독립 worker에서 계산한 뒤 account key 순서와 단일 owner를 확인해 account trie input으로 deterministic하게 합치는 병렬화 경계입니다.",
+      "계약마다 한 작업이 저장 루트를 계산한다. 담당이 겹치지 않았는지 확인하고 계정 키 순서로 결과를 모아 계정 트라이에 넣는다.",
     canonicalHref: "/cs/blockchain/reth-trie#parallel",
   },
   "reth-trie-release-gate": {
@@ -10920,7 +10920,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth trie root-parity release gate",
     definition:
-      "Create/delete·storage wipe·shared prefix·inline/hash 경계·reorg·restart를 sequential full-trie oracle과 비교해 account/storage root·node set·changeset parity 뒤 trie 최적화를 채택하는 절차입니다.",
+      "계정 생성과 삭제, 저장 공간 비우기, 공통 경로, 참조 길이의 경계, 체인 재구성과 재시작을 시험한다. 순서대로 전체를 계산한 결과와 두 루트, 노드 집합, 변경 내역이 같아야 최적화를 채택한다.",
     canonicalHref: "/cs/blockchain/reth-trie#parallel",
   },
   "reth-stage-dependency-order": {
@@ -10929,7 +10929,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Reth stage dependency order",
     definition:
-      "Headers·Bodies·Senders·Execution·Merkle가 앞 stage의 검증된 durable range까지만 진행하도록 output dependency와 block identity를 순서화하는 historical-sync 계약입니다.",
+      "과거 블록을 채울 때는 같은 블록인지 확인하고 머리글, 본문, 보낸 사람, 실행, 머클 계산 순서로 처리한다. 뒤 단계는 앞 단계가 검사하고 저장한 범위의 결과를 쓴다.",
     canonicalHref: "/cs/blockchain/reth-pipeline#order",
   },
   "reth-stage-checkpoint-cursor": {
@@ -10938,7 +10938,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Reth durable stage-checkpoint cursor",
     definition:
-      "Stage ID별로 필요한 output이 검증·commit된 마지막 block과 phase를 기록해 restart 시 첫 미완료 block을 찾는 progress identity입니다.",
+      "각 단계의 식별자별로 결과를 확인하고 저장한 마지막 블록과 처리 단계를 기록한다. 재시작하면 이 기록에서 처음으로 마치지 못한 블록을 찾는다.",
     canonicalHref: "/cs/blockchain/reth-pipeline#commit",
   },
   "reth-stage-bounded-progress": {
@@ -10947,7 +10947,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth bounded stage progress",
     definition:
-      "Checkpoint 다음 block부터 target과 운영 batch limit 중 작은 끝점까지 처리하고 실제 commit한 마지막 block만 새 checkpoint로 공개하는 실행 규칙입니다.",
+      "마지막으로 저장한 다음 블록부터 목표와 처리 한도가 허용하는 범위까지 처리한다. 실제로 확정한 마지막 블록만 새 체크포인트로 공개한다.",
     canonicalHref: "/cs/blockchain/reth-pipeline#batch",
   },
   "reth-stage-unwind-contract": {
@@ -10956,7 +10956,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Reth reverse-dependency stage unwind",
     definition:
-      "Reorg·invalid suffix에서 common ancestor를 고정하고 Merkle·Execution 같은 derived stage부터 reverse dependency 순서로 checkpoint와 output을 되돌리는 복구 규칙입니다.",
+      "기준 체인이 바뀌거나 뒷부분이 잘못됐을 때는 공통 조상을 고정한다. 머클 계산이나 거래 실행처럼 앞선 결과를 쓴 단계부터 역순으로 진도와 결과를 되돌린다.",
     canonicalHref: "/cs/blockchain/reth-pipeline#unwind",
   },
   "reth-pipeline-restart-receipt": {
@@ -10965,7 +10965,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Reth pipeline restart receipt",
     definition:
-      "Stage ID·input/dependency checkpoint·target·attempted/committed range·transaction과 forward/unwind phase를 남겨 commit 전후 crash를 조정하는 evidence입니다.",
+      "단계 식별자와 입력, 앞 단계의 지점과 목표, 시도한 범위와 저장한 범위, 트랜잭션과 진행 방향을 기록한다. 중단 시점이 저장 확정 전인지 후인지에 따라 복구 방법을 정한다.",
     canonicalHref: "/cs/blockchain/reth-pipeline-validation#baseline",
   },
   "reth-pipeline-release-gate": {
@@ -10974,7 +10974,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth staged-sync recovery release gate",
     definition:
-      "Missing/invalid input·root mismatch·checkpoint corruption·stage crash·reorg/unwind·restart에서 header/body/sender/receipt/state-root와 checkpoint parity 뒤 throughput을 비교하는 채택 절차입니다.",
+      "누락되거나 잘못된 입력, 루트 불일치, 진행 기록 손상, 처리 중단과 체인 재구성, 복구와 재시작을 시험한다. 머리글과 본문, 보낸 사람과 영수증, 상태 루트와 진행 지점을 대조한 뒤 처리량을 비교한다.",
     canonicalHref: "/cs/blockchain/reth-pipeline-validation#experiment",
   },
   "ethereum-block-prestate-context": {
@@ -10983,7 +10983,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Ethereum block pre-state context",
     definition:
-      "Block hash·parent hash, parent state root와 chain-spec/fork identity를 함께 고정해 같은 ordered block transition이 시작하는 authoritative world state를 정하는 입력 계약입니다.",
+      "블록 해시와 부모 해시, 부모 상태 루트, 체인 설정과 포크를 함께 고정한다. 본문에 적힌 순서대로 거래를 실행할 때의 시작 상태가 정해진다.",
     canonicalHref: "/cs/blockchain/reth-block-execution#overview",
   },
   "reth-fork-aware-evm-environment": {
@@ -10992,7 +10992,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth fork-aware EVM environment",
     definition:
-      "ChainSpec activation context에서 block·transaction type을 해석해 number·timestamp·coinbase·base fee·randomness·blob과 sender/gas/value를 revm input으로 만드는 adapter 경계입니다.",
+      "ChainSpec에서 고른 규칙으로 블록과 거래의 종류를 해석한다. 블록 번호와 시각, 수수료 수령자와 기본 요금, 난수와 블롭 정보, 거래의 발신자와 가스, 금액을 revm 입력으로 만든다.",
     canonicalHref: "/cs/blockchain/reth-block-execution#evm-config",
   },
   "reth-ordered-block-transition": {
@@ -11001,7 +11001,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth ordered block transition",
     definition:
-      "Pre-block system change, body 순서의 transactions와 post-block fork operation을 하나의 mutable overlay에 적용해 각 step output을 다음 step input으로 넘기는 deterministic execution입니다.",
+      "사전 시스템 변경과 본문 순서의 거래, 사후 처리를 하나의 임시 상태에 반영한다. 앞 단계의 결과가 다음 단계의 입력이 된다.",
     canonicalHref: "/cs/blockchain/reth-block-execution#execution",
   },
   "ethereum-block-output-postconditions": {
@@ -11010,7 +11010,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Ethereum block-output root postconditions",
     definition:
-      "Ordered execution이 만든 receipt status·cumulative gas·logs, receipts root와 post-state root를 block header의 gas used·commitments와 비교해 block-level validity를 판정하는 조건입니다.",
+      "영수증의 성공 여부와 순서, 누적 가스와 로그에서 얻은 값, 영수증 루트와 실행 뒤 상태 루트를 헤더의 가스 사용량과 각 필드에 대조한다.",
     canonicalHref: "/cs/blockchain/reth-block-execution#validation-boundary",
   },
   "reth-block-execution-release-gate": {
@@ -11019,7 +11019,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reth block-execution release gate",
     definition:
-      "Invalid transaction·revert/halt·create/delete/wipe·fork boundary·batch crash·root mismatch·reorg fixture에서 receipt·gas·log·bundle journal·post-root parity 뒤 executor 변경을 채택하는 절차입니다.",
+      "잘못된 거래와 호출 실패, 실행 중단, 생성과 삭제, 저장 공간 비우기, 포크 변경과 묶음 처리 중단, 루트 불일치와 체인 재구성을 시험한다. 영수증과 가스, 로그, 변경 기록과 실행 뒤 루트를 대조한 뒤 실행기 변경을 채택한다.",
     canonicalHref: "/cs/blockchain/reth-block-execution-validation#experiment",
   },
   "prysm-consensus-client-boundary": {
@@ -12661,7 +12661,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "distributed-systems",
     label: "Reth BundleState revert journal",
     definition:
-      "실행 후 account·storage·bytecode 값과 original/revert evidence를 block·branch별로 함께 보존해 commit·reorg·crash reconciliation에 쓰는 overlay journal입니다.",
+      "계정과 저장 공간, 바이트코드의 변경 전후 값과 복구 기록을 블록과 갈래별로 남긴다. 저장을 확정하거나 체인 재구성과 중단 뒤 결과를 대조할 때 쓴다.",
     canonicalHref: "/cs/blockchain/reth-block-execution#bundle",
   },
   "reth-historical-state-reconstruction": {
@@ -66239,7 +66239,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "helios-proof-anchor-chain",
     relation: "prerequisite",
     reason:
-      "계정 증명에서 확인한 저장소 루트가 다음 저장소 증명의 기준이라는 점을 이해해야 한다.",
+      "계정 증명으로 확인한 저장 루트가 저장 칸 증명의 기준이 된다.",
   },
   {
     from: "ethereum-mpt-compressed-node-encoding",
@@ -66288,7 +66288,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "helios-proof-backed-local-execution",
     relation: "prerequisite",
     reason:
-      "과거 블록의 시각과 체인 일정으로 당시의 연산과 가스 규칙, 블록 환경을 고르는 원리는 같다.",
+      "과거 블록의 시각과 체인 규칙이 바뀌는 일정에서 명령어와 가스 비용, 실행 환경을 고르는 원리는 같다.",
   },
   {
     from: "ethereum-receipt-root-log-membership",
@@ -66323,21 +66323,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "ethereum-mpt-compressed-node-encoding",
     relation: "prerequisite",
     reason:
-      "32-byte secure key를 64개 nibble path로 바꿔야 branch·extension·leaf가 어느 suffix를 encode하는지 정해집니다.",
+      "32바이트 키를 니블 64개로 나눠야 각 가지와 확장 노드, 잎에 들어갈 경로를 정할 수 있다.",
   },
   {
     from: "ethereum-mpt-compressed-node-encoding",
     to: "ethereum-mpt-account-storage-commitment",
     relation: "produces",
     reason:
-      "Storage와 account node를 canonical하게 encode·reference해 nested storage root와 최종 state root를 만듭니다.",
+      "저장 트라이와 계정 트라이의 노드를 정해진 방식으로 담고 참조해 저장 루트와 최종 상태 루트를 구한다.",
   },
   {
     from: "reth-bundle-revert-journal",
     to: "reth-trie-dirty-prefix-frontier",
     relation: "produces",
     reason:
-      "Bundle의 changed account/storage와 delete·wipe evidence가 다시 계산할 hashed prefix 집합을 만듭니다.",
+      "실행 결과에는 바뀐 계정과 저장 칸, 계정 삭제와 저장 공간 비우기 기록이 있다. 이 기록으로 다시 계산할 경로를 정한다.",
   },
   {
     from: "reth-provider-snapshot-order",
@@ -66351,35 +66351,35 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reth-trie-overlay-state-root",
     relation: "constrains",
     reason:
-      "Dirty prefix와 겹치는 subtree만 다시 읽고 clean sibling commitment를 재사용합니다.",
+      "바뀐 경로와 겹치는 하위 트리만 다시 읽는다. 바뀌지 않은 이웃의 해시는 그대로 쓴다.",
   },
   {
     from: "ethereum-mpt-account-storage-commitment",
     to: "reth-trie-overlay-state-root",
     relation: "prerequisite",
     reason:
-      "Contract storage root를 account value에 넣은 뒤 account trie를 계산하는 protocol nesting을 보존해야 합니다.",
+      "계약의 저장 루트를 계정의 값에 넣고 나서 계정 트라이의 뿌리를 계산해야 한다.",
   },
   {
     from: "reth-trie-overlay-state-root",
     to: "reth-trie-parallel-storage-merge",
     relation: "optimizes",
     reason:
-      "독립 contract storage-root 계산을 worker로 나누되 account-root merge의 key order와 generation은 유지합니다.",
+      "계약별 저장 루트를 나눠 계산해도 같은 시점의 자료를 읽고 계정 키 순서대로 합쳐야 한다.",
   },
   {
     from: "reth-trie-overlay-state-root",
     to: "reth-trie-release-gate",
     relation: "evaluates",
     reason:
-      "Overlay candidate를 sequential full-trie oracle의 account/storage root·node set과 비교합니다.",
+      "변경분을 반영한 결과를 순서대로 전체 트라이를 계산한 결과와 비교한다. 두 루트와 노드 집합을 함께 본다.",
   },
   {
     from: "reth-trie-parallel-storage-merge",
     to: "reth-trie-release-gate",
     relation: "evaluates",
     reason:
-      "Worker order·duplicate ownership·stale generation 반례에서도 deterministic root parity를 검사합니다.",
+      "작업 순서를 바꾸거나 같은 계약을 두 작업이 맡은 경우, 예전 자료를 읽은 경우에도 같은 루트가 나오는지 또는 잘못된 결과를 거절하는지 확인한다.",
   },
   {
     from: "reth-historical-live-path-separation",
@@ -66393,14 +66393,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reth-stage-checkpoint-cursor",
     relation: "produces",
     reason:
-      "각 stage가 dependency의 안전 높이 안에서 durable하게 끝낸 마지막 block을 독립 cursor로 남깁니다.",
+      "각 단계는 필요한 자료가 준비된 범위 안에서 실제로 저장을 마친 마지막 블록을 따로 기록한다.",
   },
   {
     from: "reth-stage-checkpoint-cursor",
     to: "reth-stage-bounded-progress",
     relation: "prerequisite",
     reason:
-      "Checkpoint 다음 block부터 target과 batch limit까지 처리하고 실제 commit한 끝점으로만 cursor를 이동합니다.",
+      "진행 지점 다음부터 목표와 처리 한도에 맞춰 작업한다. 저장을 확정한 끝 번호까지만 진행 지점을 옮긴다.",
   },
   {
     from: "reth-reorg-unwind-reconciliation",
@@ -66421,14 +66421,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reth-pipeline-restart-receipt",
     relation: "produces",
     reason:
-      "Input/dependency/output checkpoint와 forward/unwind phase가 restart evidence의 핵심 identity가 됩니다.",
+      "재시작할 때는 입력과 앞 단계의 진행 지점, 출력의 진행 지점에 더해 처리 중이었는지 되돌리는 중이었는지 확인한다.",
   },
   {
     from: "reth-pipeline-restart-receipt",
     to: "reth-pipeline-release-gate",
     relation: "evaluates",
     reason:
-      "Stage commit 전후 crash·checkpoint corruption·unwind restart에서 중복과 gap 없이 복구하는지 검사합니다.",
+      "저장 확정 전후의 중단과 진행 기록 손상, 복구 도중 다시 시작하는 경우에 중복과 누락이 없는지 확인한다.",
   },
   {
     from: "reth-execution-client-boundary",
@@ -66449,49 +66449,49 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reth-ordered-block-transition",
     relation: "prerequisite",
     reason:
-      "같은 parent state와 block identity에서 transaction 순서를 시작해야 deterministic post-state를 비교할 수 있습니다.",
+      "같은 블록의 거래를 같은 부모 상태에서 시작해 정해진 순서대로 실행해야 처리 뒤의 상태를 대조할 수 있다.",
   },
   {
     from: "reth-fork-aware-evm-environment",
     to: "reth-ordered-block-transition",
     relation: "constrains",
     reason:
-      "Active fork의 block·transaction environment와 system operations가 각 transition step을 제한합니다.",
+      "각 상태 전이에서 할 수 있는 일은 해당 규칙의 블록과 거래 환경, 시스템 작업으로 정해진다.",
   },
   {
     from: "reth-ordered-block-transition",
     to: "reth-bundle-revert-journal",
     relation: "produces",
     reason:
-      "순서대로 실행한 account/storage original·present와 block별 revert evidence를 provider journal에 남깁니다.",
+      "순서대로 처리한 계정과 저장 공간의 변경 전후 값, 블록별 복구 자료를 제공자의 변경 기록에 남긴다.",
   },
   {
     from: "reth-ordered-block-transition",
     to: "ethereum-block-output-postconditions",
     relation: "produces",
     reason:
-      "Transaction receipts·cumulative gas·logs와 post-state가 header commitments의 비교 대상을 만듭니다.",
+      "거래 영수증과 누적 가스, 로그와 실행 뒤 상태에서 헤더와 비교할 값을 얻는다.",
   },
   {
     from: "reth-trie-overlay-state-root",
     to: "ethereum-block-output-postconditions",
     relation: "prerequisite",
     reason:
-      "Execution bundle에서 계산한 post-state root가 header state root와 같아야 block transition을 승인할 수 있습니다.",
+      "블록의 상태 전이를 승인하려면 실행 결과에서 계산한 상태 루트가 헤더의 상태 루트와 같아야 한다.",
   },
   {
     from: "ethereum-block-output-postconditions",
     to: "reth-block-execution-release-gate",
     relation: "evaluates",
     reason:
-      "Receipt·gas·logs·receipts root·post-state root parity를 성능보다 먼저 검사합니다.",
+      "처리 속도를 재기 전에 영수증과 가스, 로그와 영수증 루트, 실행 뒤 상태 루트를 대조한다.",
   },
   {
     from: "reth-bundle-revert-journal",
     to: "reth-block-execution-release-gate",
     relation: "evaluates",
     reason:
-      "Batch crash·reorg에서 original/present·revert evidence로 parent state를 복구하는지 확인합니다.",
+      "묶음 처리 중 중단되거나 기준 체인이 바뀌면 변경 전후 값과 복구 기록으로 부모 상태를 되찾는지 확인한다.",
   },
   {
     from: "consensus-safety-liveness",
@@ -67616,34 +67616,34 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "evm-precompile-gas-gate",
     relation: "prerequisite",
     reason:
-      "현재 fork에서 활성인 operation을 정해야 그 EIP의 gas 함수를 계산할 수 있습니다.",
+      "현재 포크에서 어떤 연산을 쓸지 정해야 그 연산의 가스 계산식을 고를 수 있다.",
   },
   {
     from: "evm-precompile-gas-gate",
     to: "evm-precompile-abi-contract",
     relation: "constrains",
     reason:
-      "충분한 gas를 확인한 뒤에만 입력 validation과 native execution으로 넘어갑니다.",
+      "필요한 가스가 있는지 확인한 뒤 입력을 검사하고 내장 함수를 실행한다.",
   },
   {
     from: "evm-precompile-abi-contract",
     to: "reth-precompile-backend-parity",
     relation: "evaluates",
     reason:
-      "EIP-defined bytes와 failure가 backend differential oracle이 됩니다.",
+      "구현을 바꿀 때 EIP에 적힌 출력 바이트와 실패 조건을 기준으로 결과를 대조한다.",
   },
   {
     from: "reth-precompile-version-receipt",
     to: "reth-precompile-release-gate",
     relation: "constrains",
     reason:
-      "Registry·crypto backend·fork를 재현 가능한 source snapshot에 고정합니다.",
+      "주소 목록과 연산 라이브러리, 포크를 재현할 수 있도록 소스 판본을 고정한다.",
   },
   {
     from: "reth-precompile-backend-parity",
     to: "reth-precompile-release-gate",
     relation: "evaluates",
-    reason: "Gas·output·failure parity를 통과한 backend만 성능 후보가 됩니다.",
+    reason: "사용한 가스와 출력, 실패 처리가 일치하는 구현끼리만 성능을 비교한다.",
   },
   {
     from: "reth-execution-client-boundary",
@@ -67711,28 +67711,28 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reth-txpool-sender-nonce-chain",
     relation: "produces",
     reason:
-      "Accepted transaction을 sender와 nonce로 연결해 dependency chain을 만듭니다.",
+      "받아들인 거래를 발신자와 순번별로 연결해 앞 거래와 뒤 거래를 구별한다.",
   },
   {
     from: "reth-txpool-replacement-policy",
     to: "reth-txpool-sender-nonce-chain",
     relation: "constrains",
     reason:
-      "같은 sender·nonce slot에는 bump policy를 통과한 후보만 교체되어 descendants가 다시 분류됩니다.",
+      "같은 사람이 같은 순번의 거래를 바꿀 때는 수수료 인상 기준을 만족해야 한다. 교체가 끝나면 뒤 거래도 다시 분류한다.",
   },
   {
     from: "reth-txpool-sender-nonce-chain",
     to: "reth-txpool-subpool-state-machine",
     relation: "produces",
     reason:
-      "Canonical nonce부터의 연속성과 fee eligibility가 logical state를 결정합니다.",
+      "현재 순번부터 빈자리가 없는지, 수수료를 감당할 수 있는지에 따라 대기 상태가 정해진다.",
   },
   {
     from: "reth-txpool-subpool-state-machine",
     to: "reth-txpool-sender-head-ordering",
     relation: "produces",
     reason:
-      "Pending sender chain마다 현재 실행 가능한 head 하나를 ordering에 노출합니다.",
+      "발신자별로 Pending에 있는 거래 가운데 현재 비교할 수 있는 첫 거래 하나만 내놓는다.",
   },
   {
     from: "eip1559-fee-cap-eligibility",
@@ -67746,49 +67746,49 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "reth-txpool-subpool-state-machine",
     relation: "produces",
     reason:
-      "새 canonical state에서 old block transaction과 descendants를 다시 분류합니다.",
+      "이전 블록에서 빠진 거래와 뒤따르는 거래를 새 기준 상태로 다시 분류한다.",
   },
   {
     from: "reth-txpool-resource-eviction",
     to: "reth-txpool-subpool-state-machine",
     relation: "constrains",
     reason:
-      "Bounded memory policy가 제거한 predecessor에 맞춰 dependent transactions를 재분류합니다.",
+      "메모리 한도 때문에 앞 거래가 빠지면 그 거래를 기다리는 뒤 거래도 다시 분류한다.",
   },
   {
     from: "reth-txpool-admission-classification",
     to: "reth-txpool-release-gate",
     relation: "evaluates",
     reason:
-      "Malformed·insufficient·future dependency outcomes가 base와 candidate에서 같은지 검사합니다.",
+      "형식 오류와 조건 미충족, 순번 대기의 판정이 두 프로그램에서 같은지 본다.",
   },
   {
     from: "reth-txpool-sender-head-ordering",
     to: "reth-txpool-release-gate",
     relation: "evaluates",
     reason:
-      "같은 eligible set에서 nonce-safe builder-visible sequence를 비교합니다.",
+      "같은 거래 집합에서 블록을 구성할 후보의 순서가 같은지와 발신자별 순번을 지키는지 확인한다.",
   },
   {
     from: "reth-txpool-reorg-reinjection",
     to: "reth-txpool-release-gate",
     relation: "evaluates",
     reason:
-      "Mined removal·reorg·restart 뒤 accepted set과 descendants를 비교합니다.",
+      "블록에 포함돼 빠진 거래와 기준 체인이 바뀌거나 재시작한 뒤 남은 거래, 뒤따르는 거래를 비교한다.",
   },
   {
     from: "reth-txpool-resource-eviction",
     to: "reth-txpool-release-gate",
     relation: "evaluates",
     reason:
-      "Flood와 pressure에서 memory bound·eviction reason·dependency integrity를 확인합니다.",
+      "거래가 몰리거나 자원이 모자라면 메모리 한도와 제거 이유, 앞뒤 거래의 관계가 유지되는지 확인한다.",
   },
   {
     from: "reth-txpool-admission-classification",
     to: "reth-txpool-run-receipt",
     relation: "produces",
     reason:
-      "거래별 validation outcome과 pinned provider state를 실행 증거의 첫 판정으로 기록합니다.",
+      "각 거래의 검사 결과와 그때 읽은 상태의 시점을 최초 판정 근거로 남긴다.",
   },
   {
     from: "reth-txpool-run-receipt",
@@ -67912,7 +67912,7 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     from: "reth-txpool-sender-head-ordering",
     to: "reth-payload-resource-selection",
     relation: "prerequisite",
-    reason: "Nonce-safe eligible sender head가 candidate 탐색의 입력이 됩니다.",
+    reason: "보낸 사람별로 실행 가능한 첫 거래를 블록 후보를 구성하는 입력으로 쓴다.",
   },
   {
     from: "eip4844-excess-blob-gas-feedback",
@@ -77108,14 +77108,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "minievm-token-precompile-keeper-boundary",
     relation: "prerequisite",
     reason:
-      "형식이 정해진 ABI 입력·출력·revert 약속이 EVM 주소 호출을 Cosmos keeper 작업으로 잇는 첫 경계다.",
+      "EVM 주소 호출을 Cosmos의 상태 담당 모듈인 키퍼에 연결하려면 먼저 호출 규격에 따른 입력과 출력, 되돌리기 규칙을 정한다.",
   },
   {
     from: "evm-precompile-gas-gate",
     to: "minievm-token-precompile-keeper-boundary",
     relation: "constrains",
     reason:
-      "Keeper가 효과를 내기 전에, 누가 실행해도 같은 gas 사전 검사와 실패 규칙을 먼저 지켜야 한다.",
+      "키퍼가 상태를 바꾸기 전에 같은 입력에서 가스가 충분한지와 실패 시의 처리가 같은지 확인해야 한다.",
   },
   {
     from: "cosmos-keeper-capability-boundary",

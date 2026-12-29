@@ -21,57 +21,57 @@ export interface RethPrecompilesNode {
 export const RETH_PRECOMPILES_NODES: readonly RethPrecompilesNode[] = [
   {
     id: "reth-precompiles",
-    shortTitle: "Precompile 호출",
-    mapLabel: "Fork registry에서 gas·입력·출력까지",
+    shortTitle: "내장 함수 호출",
+    mapLabel: "주소와 가스, 입력과 출력",
     question:
-      "Reth는 특정 주소의 CALL을 어떻게 네이티브 연산으로 바꾸고 같은 결과를 보장합니까?",
+      "0x02에 가스 100과 abc를 넘기면 어떻게 될까?",
     track: "concept",
     href: "/cs/blockchain/reth-precompiles#overview",
-    parentLabel: "Reth Block Execution · 순차 실행",
+    parentLabel: "Reth의 블록 실행 순서",
     parentHref: "/cs/blockchain/reth-block-execution#execution",
     curriculumPrevious: {
       href: "/cs/blockchain/reth-block-execution-validation#return-map",
-      label: "Block Execution 변경 검증",
+      label: "블록 실행 변경 검증",
     },
     curriculumNext: {
       href: "/cs/blockchain/reth-precompiles-validation#overview",
-      label: "Precompile 변경 검증",
+      label: "내장 함수 변경 검증",
     },
   },
   {
     id: "reth-precompiles-validation",
     shortTitle: "변경 검증",
-    mapLabel: "Registry·gas·vector·backend parity 대조",
+    mapLabel: "내장 함수와 반환값 대조",
     question:
-      "Reth·revm 또는 암호 backend를 바꿀 때 precompile 회귀와 복구 실패를 어떻게 찾습니까?",
+      "판본과 연산 라이브러리를 바꿔도 결과와 사용한 가스가 같을까?",
     track: "practice",
     href: "/cs/blockchain/reth-precompiles-validation#overview",
-    parentLabel: "Reth Precompile · 호출 계약",
+    parentLabel: "Reth의 내장 함수 호출",
     parentHref: "/cs/blockchain/reth-precompiles#return-map",
     curriculumPrevious: {
       href: "/cs/blockchain/reth-precompiles#return-map",
-      label: "Reth Precompile 호출",
+      label: "Reth 내장 함수 호출",
     },
     curriculumNext: {
       href: "/cs/blockchain/reth-txpool#overview",
-      label: "Reth TxPool",
+      label: "Reth의 거래 대기열",
     },
     anchors: [
       {
         href: "/cs/blockchain/reth-precompiles#registry",
-        label: "Fork별 registry와 주소 lookup",
+        label: "프라하의 내장 함수 목록에서 0x02를 찾는다",
       },
       {
         href: "/cs/blockchain/reth-precompiles#gas-gate",
-        label: "입력 길이 기반 gas gate",
+        label: "입력 3바이트의 비용은 가스 72다",
       },
       {
         href: "/cs/blockchain/reth-precompiles#execution",
-        label: "네이티브 연산과 output 변환",
+        label: "32바이트 결과와 남은 가스 28을 돌려준다",
       },
       {
         href: "/cs/blockchain/reth-precompiles#failure-boundaries",
-        label: "미등록·OOG·잘못된 입력 실패 구분",
+        label: "출력이 비어 있어도 같은 결과는 아니다",
       },
     ],
   },

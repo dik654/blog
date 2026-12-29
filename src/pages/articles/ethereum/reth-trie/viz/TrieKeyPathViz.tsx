@@ -16,29 +16,29 @@ const LEAF_REST = 64 - 1 - 2 - 1;
 
 const SCENES = [
   {
-    label: "주소를 hash",
-    summary: "20 byte 주소 → 32 byte key",
-    note: "State trie는 주소 원문이 아니라 keccak256(주소)를 key로 씁니다. 그림의 앞 3 byte 3f a0 c2는 설명용 가정이고, 나머지 29 byte도 같은 식으로 이어집니다.",
+    label: "주소를 해시한다",
+    summary: "주소 20바이트 → 키 32바이트",
+    note: "상태 트라이의 키는 keccak256(주소)다. 그림에서 첫 3바이트는 3f a0 c2라고 가정했다. 뒤에 29바이트가 더 있다.",
   },
   {
-    label: "byte → nibble 둘",
-    summary: "32 byte × 2 = 64자리",
-    note: "nibble은 4 bit, 즉 0부터 f(15)까지인 16진수 한 자리입니다. byte 3f는 상위 4 bit 3과 하위 4 bit f로 나뉘고, 이렇게 만든 64자리가 root에서 leaf까지 고를 길이 됩니다.",
+    label: "한 바이트를 둘로 나눈다",
+    summary: "32바이트 × 2 = 64자리",
+    note: "니블은 4비트로 나타내는 16진수 한 자리다. 값은 0부터 f(15)까지다. 3f를 위쪽 4비트인 3과 아래쪽 4비트인 f로 나눈다. 이렇게 나눈 64자리로 뿌리에서 잎까지 내려갈 경로를 고른다.",
   },
   {
-    label: "branch 16갈래",
+    label: "가지를 고른다",
     summary: "첫 자리 3 → 3번 칸",
-    note: "branch node는 다음 nibble 값에 따라 최대 16방향으로 나눕니다. A의 첫 자리 3을 읽고 root branch의 3번 칸으로 내려갑니다.",
+    note: "가지 노드는 다음 자릿값으로 최대 16갈래를 구분한다. A의 첫 자리가 3이므로 뿌리의 3번 칸으로 내려간다.",
   },
   {
-    label: "extension 압축",
+    label: "공통 경로를 줄인다",
     summary: "f a 두 자리를 한 번에",
-    note: "이 아래 key들이 f a를 공통으로 가진다고 가정하면 extension 하나가 두 자리를 압축해 담습니다. 그래서 길이 64자리여도 node가 64개 늘어서는 것은 아닙니다.",
+    note: "아래쪽 키들이 f a를 공유한다고 하자. 확장 노드 하나에 두 자리를 함께 담을 수 있다. 경로가 64자리여도 노드 수는 그보다 적을 수 있다.",
   },
   {
-    label: "leaf와 value",
-    summary: `남은 ${LEAF_REST}자리 + account RLP`,
-    note: "다음 branch가 0을 고르면 leaf가 남은 60자리(c 2 …)와 value를 끝에 둡니다. value는 nonce·balance·storage root·code hash를 RLP(Ethereum의 직렬화 형식)로 묶은 값입니다. parent→child 선은 짧은 child면 inline, 긴 child면 hash 참조일 수 있습니다.",
+    label: "잎에 값을 넣는다",
+    summary: `남은 ${LEAF_REST}자리와 계정의 RLP`,
+    note: "다음 가지에서 0을 고른다. 잎에는 남은 60자리(c 2 …)와 계정의 값이 들어간다. 논스와 잔액, 저장 루트와 코드 해시를 이더리움의 직렬화 형식인 RLP로 묶은 값이다. 짧은 자식 노드는 부모에 직접 넣고 긴 노드는 해시로 참조할 수 있다.",
   },
 ] as const;
 
@@ -89,7 +89,7 @@ function TrieKeyPathFigure({ active }: { active: number }) {
           <text x={COL + index * 44 + 19} y={31} textAnchor="middle" fontSize={12} fontFamily="monospace" fontWeight={700} fill={active === 0 ? "#2563eb" : TEXT}>{byte}</text>
         </g>
       ))}
-      <text x={COL + 3 * 44 + 4} y={31} fontSize={11} fill={TEXT}>… 29 byte 더</text>
+      <text x={COL + 3 * 44 + 4} y={31} fontSize={11} fill={TEXT}>… 뒤에 29바이트</text>
 
       <text x={8} y={73} fontSize={11} fill={TEXT}>nibble</text>
       {NIBBLES.map((nibble, index) => {
@@ -115,7 +115,7 @@ function TrieKeyPathFigure({ active }: { active: number }) {
 
       <text x={8} y={168} fontSize={11} fill={nodeOn(1) ? NODE_COLOR[1] : TEXT} fontWeight={nodeOn(1) ? 700 : 400}>extension</text>
       <rect x={COL} y={152} width={132} height={24} rx={4} fill={nodeOn(1) ? NODE_COLOR[1] : "none"} fillOpacity={nodeOn(1) ? 0.14 : 0} stroke={lineColor(1)} strokeWidth={1} />
-      <text x={COL + 66} y={168} textAnchor="middle" fontSize={11} fill={nodeOn(1) ? NODE_COLOR[1] : TEXT} fontWeight={700}>공유 prefix · f a</text>
+      <text x={COL + 66} y={168} textAnchor="middle" fontSize={11} fill={nodeOn(1) ? NODE_COLOR[1] : TEXT} fontWeight={700}>공통 경로 · f a</text>
       <path d={`M${COL + 66} 176 L${COL + 66} ${BRANCH_Y[1]}`} stroke={lineColor(2)} strokeWidth={1} />
 
       <text x={8} y={BRANCH_Y[1] + 14} fontSize={11} fill={nodeOn(2) ? NODE_COLOR[2] : TEXT} fontWeight={nodeOn(2) ? 700 : 400}>branch</text>
@@ -125,7 +125,7 @@ function TrieKeyPathFigure({ active }: { active: number }) {
       <text x={8} y={254} fontSize={11} fill={nodeOn(3) ? NODE_COLOR[3] : TEXT} fontWeight={nodeOn(3) ? 700 : 400}>leaf</text>
       <rect x={COL} y={236} width={16 * CELL} height={28} rx={4} fill={nodeOn(3) ? NODE_COLOR[3] : "none"} fillOpacity={nodeOn(3) ? 0.14 : 0} stroke={lineColor(3)} strokeWidth={1} />
       <text x={COL + 8 * CELL} y={254} textAnchor="middle" fontSize={11} fill={nodeOn(3) ? NODE_COLOR[3] : TEXT} fontWeight={700}>
-        {`c 2 … 남은 ${LEAF_REST}자리 + account RLP`}
+        {`c 2 … 남은 ${LEAF_REST}자리와 계정의 RLP`}
       </text>
     </svg>
   );
@@ -135,9 +135,9 @@ export default function TrieKeyPathViz() {
   return (
     <SceneShell
       eyebrow="key → nibble path"
-      title="주소 하나가 64자리 16진수 길이 됩니다"
-      description="위 두 줄은 key, 아래는 그 key가 지나가는 node입니다. 같은 색은 그 node가 소비하는 자리입니다. hash 값과 trie 모양은 설명용 가정입니다."
-      ariaLabel="주소의 keccak256 hash가 64개 nibble로 나뉘고 branch, extension, branch, leaf 순으로 소비되는 과정"
+      title="주소를 해시한 값이 16진수 64자리가 된다"
+      description="위 두 줄은 키를, 아래는 그 키로 찾아가는 노드를 나타낸다. 같은 색으로 노드와 그 노드에서 읽는 자리를 짝지었다. 해시와 트라이 모양은 설명을 위한 예다."
+      ariaLabel="주소의 해시를 니블 64개로 나눈 뒤 가지, 확장, 가지, 잎 순서로 내려간다."
       scenes={SCENES}
       render={(active) => <TrieKeyPathFigure active={active} />}
     />

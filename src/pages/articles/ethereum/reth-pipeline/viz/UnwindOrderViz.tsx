@@ -13,37 +13,37 @@ const TARGET = 140;
 
 const SCENES = [
   {
-    label: "먼저 prune 경계와 대조",
+    label: "삭제한 범위를 먼저 본다",
     summary: "target 140 ↔ prune checkpoint",
-    note: "Stage를 하나도 되돌리기 전에 pipeline은 unwind target 140을 prune checkpoint와 대조합니다. 140 이후를 되돌리는 데 필요한 자료를 prune 설정이 이미 지웠다면 무조건 140까지 내려갈 수 있는 것은 아닙니다.",
+    note: "복구에 앞서 목표 140번과 오래된 자료를 지운 지점을 비교한다. 140번 이후를 되돌릴 자료를 이미 지웠다면 140번까지 돌아가지 못할 수 있다.",
     doneCount: 0,
     current: -1,
   },
   {
-    label: "Merkle부터 되감기",
+    label: "Merkle부터 되돌린다",
     summary: "Merkle 250 → 140",
-    note: "실행 순서의 반대로 순회하므로 그림의 다섯 stage 중에서는 가장 뒤에서 앞 stage의 자료를 소비하는 Merkle이 첫 번째입니다. 이 시점에 다른 stage는 아직 250이지만, 어느 뒤 stage도 바로 앞 stage보다 멀리 가 있지 않습니다.",
+    note: "그림에 보이는 다섯 단계 중 앞 단계의 자료를 맨 마지막에 쓰는 Merkle부터 되돌린다. 나머지는 아직 250번까지 남아 있다. 뒤 단계가 앞 단계를 앞지르지 않는다.",
     doneCount: 1,
     current: 0,
   },
   {
-    label: "Execution: 140이 될 때까지 반복",
-    summary: "unwind → 저장 → commit ↺",
-    note: "Execution의 checkpoint가 140보다 위에 있는 동안 unwind를 호출하고, 결과 checkpoint를 저장하고, provider transaction을 commit합니다. 한 번에 140까지 못 가면 같은 과정을 다시 돕니다. 몇 번 도는지는 글이 정하지 않았습니다.",
+    label: "140번까지 실행 결과를 되돌린다",
+    summary: "되돌리기 → 진도 기록 → 확정 ↺",
+    note: "Execution의 진행 지점이 140보다 크면 unwind를 호출하고 돌아온 지점을 저장한 뒤 트랜잭션을 확정한다. 한 번에 140번에 이르지 못하면 반복한다. 반복 횟수는 예에서 정하지 않았다.",
     doneCount: 2,
     current: 1,
   },
   {
     label: "Senders, Bodies",
     summary: "소비자에서 입력 쪽으로",
-    note: "같은 규칙으로 Senders와 Bodies가 140까지 내려옵니다. 어느 순간에 멈춰 봐도 위쪽(뒤 stage)의 막대는 아래쪽(앞 stage)보다 길지 않습니다.",
+    note: "같은 규칙으로 Senders와 Bodies도 140번으로 돌아간다. 어느 시점에 멈춰도 위 막대가 바로 아래 막대보다 길지 않다.",
     doneCount: 4,
     current: 3,
   },
   {
-    label: "Headers까지 140",
-    summary: "다섯 stage 모두 140",
-    note: "마지막으로 Headers까지 140이 되면 140 이후의 output과 checkpoint는 남지 않습니다. 그다음 새 branch를 다시 forward로 실행합니다.",
+    label: "머리글도 140번으로",
+    summary: "다섯 단계 모두 140번",
+    note: "마지막으로 Headers까지 140번에 이르면 뒤에 있던 결과와 진행 기록이 사라진다. 그다음 새 갈래를 실행한다.",
     doneCount: 5,
     current: 4,
   },
@@ -61,11 +61,11 @@ const H = FIRST_Y + STAGES.length * ROW_H + 12;
 export default function UnwindOrderViz() {
   return (
     <PipelineSceneShell
-      eyebrow="역순 unwind · 공통 조상 140"
-      title="뒤 stage부터 하나씩 140까지 내리고, 그 전에 prune 경계를 봅니다"
-      description="막대 하나가 stage 하나가 checkpoint까지 저장한 output입니다. 위에서 아래로 되감는 순서이며, 점선 칸은 이번 unwind로 지운 141..250입니다. 조회·보존 stage는 생략하고 다섯 stage만 보입니다(실제로는 Finish부터 역순). 250에서 시작한다는 출발점은 설명용 가정입니다."
-      note="Prune은 설정에 따라 오래된 자료를 지우는 단계이고, prune checkpoint는 어디까지 지웠는지 기록한 지점입니다. 실제 경계 위치는 설정마다 달라서 그림에 숫자로 두지 않았습니다."
-      ariaLabel="Merkle, Execution, Senders, Bodies, Headers 순서로 checkpoint 250에서 140까지 되감는 과정"
+      eyebrow="공통 조상 140번까지 복구"
+      title="지운 범위를 확인한 뒤 마지막 단계부터 140번까지 되돌린다"
+      description="막대 하나는 한 단계가 저장한 범위다. 위에서 아래로 되돌린다. 점선은 이번에 지운 141번부터 250번까지다. 출발점 250번은 설명을 위한 예다. 그림에서는 조회와 보관을 생략했다. 실제로는 Finish부터 시작한다."
+      note="오래된 자료를 지우는 단계를 Prune이라고 한다. 어디까지 지웠는지 기록하는 지점은 설정에 따라 달라져 그림에서는 숫자를 정하지 않았다."
+      ariaLabel="Merkle, Execution, Senders, Bodies, Headers 순서로 250번에서 140번까지 되돌린다."
       scenes={SCENES}
       render={(index) => {
         const scene = SCENES[index];
@@ -105,14 +105,14 @@ export default function UnwindOrderViz() {
               {index === 0 ? (
                 <>
                   <div className="border border-border bg-background p-2"><strong className="block break-keep">대조</strong><span className="mt-0.5 block break-keep text-muted-foreground">unwind target 140 ↔ prune checkpoint</span></div>
-                  <div className="border border-border bg-background p-2"><strong className="block break-keep text-primary">되감기 자료 남음</strong><span className="mt-0.5 block break-keep text-muted-foreground">역순 unwind로 진행</span></div>
-                  <div className="border border-dashed border-amber-600/70 bg-background p-2"><strong className="block break-keep text-amber-700 dark:text-amber-400">이미 prune됨</strong><span className="mt-0.5 block break-keep text-muted-foreground">무조건 140까지 내려가지 않음</span></div>
+                  <div className="border border-border bg-background p-2"><strong className="block break-keep text-primary">자료가 남아 있음</strong><span className="mt-0.5 block break-keep text-muted-foreground">뒤 단계부터 복구</span></div>
+                  <div className="border border-dashed border-amber-600/70 bg-background p-2"><strong className="block break-keep text-amber-700 dark:text-amber-400">이미 지운 자료</strong><span className="mt-0.5 block break-keep text-muted-foreground">140번까지 돌아갈 수 있는지 확인</span></div>
                 </>
               ) : (
                 <>
-                  <div className="border border-border bg-background p-2"><strong className="block break-keep">1 · stage.unwind</strong><span className="mt-0.5 block break-keep text-muted-foreground">140 이후 output 되돌리기</span></div>
-                  <div className="border border-border bg-background p-2"><strong className="block break-keep">2 · checkpoint 저장</strong><span className="mt-0.5 block break-keep text-muted-foreground">unwind 결과 checkpoint</span></div>
-                  <div className={`border bg-background p-2 ${index === 2 ? "border-primary" : "border-border"}`}><strong className="block break-keep">3 · commit</strong><span className="mt-0.5 block break-keep text-muted-foreground">{index === 2 ? "아직 140 위면 1로 ↺" : "140이 되면 다음 stage"}</span></div>
+                  <div className="border border-border bg-background p-2"><strong className="block break-keep">1 · stage.unwind</strong><span className="mt-0.5 block break-keep text-muted-foreground">140번 이후의 결과 되돌리기</span></div>
+                  <div className="border border-border bg-background p-2"><strong className="block break-keep">2 · 진도 기록</strong><span className="mt-0.5 block break-keep text-muted-foreground">되돌린 지점</span></div>
+                  <div className={`border bg-background p-2 ${index === 2 ? "border-primary" : "border-border"}`}><strong className="block break-keep">3 · commit</strong><span className="mt-0.5 block break-keep text-muted-foreground">{index === 2 ? "140보다 크면 1로 ↺" : "140이면 다음 단계"}</span></div>
                 </>
               )}
             </div>

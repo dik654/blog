@@ -29,41 +29,41 @@ interface Scene {
 
 const SCENES: readonly Scene[] = [
   {
-    label: "Commit 전 종료",
-    summary: "checkpoint 99 · output 없음",
-    note: "Output과 checkpoint가 transaction 안에 있을 때 끝났다면 둘 다 공개되지 않아야 합니다. 둘 다 99에 있으므로 재시작은 100부터이고 통과입니다.",
+    label: "저장 확정 전 종료",
+    summary: "진행 지점 99 · 새 결과 없음",
+    note: "트랜잭션에만 쓰고 확정하기 전에 멈추면 두 기록 모두 공개되지 않아야 한다. 결과와 진행 지점이 모두 99번이므로 100번부터 이어 간다면 통과다.",
     lanes: [{ stage: "Stage", outputEnd: null, checkpoint: 99 }],
     pass: true,
     verdict: "같은 범위 · 통과",
   },
   {
-    label: "Commit 직후 종료",
-    summary: "checkpoint 163 · output 100..163",
-    note: "Checkpoint 163과 output 100..163이 함께 남았습니다. 막대 끝과 삼각형이 같은 자리이므로 재시작은 164부터이고 통과입니다.",
+    label: "저장 확정 직후 종료",
+    summary: "진도 163 · 결과 100…163",
+    note: "진행 지점 163과 100번부터 163번까지의 결과가 함께 남았다. 막대 끝과 삼각형의 자리가 같다. 164번부터 이어 가면 통과다.",
     lanes: [{ stage: "Stage", outputEnd: 163, checkpoint: 163 }],
     pass: true,
     verdict: "같은 범위 · 통과",
   },
   {
-    label: "Output만 남음",
-    summary: "output 163 ≠ checkpoint 99",
-    note: "Output은 163까지 보이는데 checkpoint는 99입니다. 재시작 뒤 output과 checkpoint가 서로 다른 range를 가리키므로 실패입니다. 결정 절이 말하는 mixed range의 한 모양입니다.",
+    label: "결과만 남음",
+    summary: "결과 163 ≠ 진도 99",
+    note: "결과는 163번까지 보이는데 진행 지점은 99번이다. 두 범위가 어긋나므로 변경을 기각한다.",
     lanes: [{ stage: "Stage", outputEnd: 163, checkpoint: 99 }],
     pass: false,
-    verdict: "서로 다른 range · 기각",
+    verdict: "범위 불일치 · 기각",
   },
   {
-    label: "Checkpoint가 앞섬",
-    summary: "checkpoint 163 > output 130",
-    note: "Checkpoint는 163인데 output은 130까지만 있다고 해 봅시다(가정). 재시작한 stage는 164부터 이어 가므로 131..163은 비어 있는 채로 남습니다. 기각 조건의 첫 항목입니다.",
+    label: "진도가 앞섬",
+    summary: "진도 163 > 결과 130",
+    note: "163번까지 저장했다고 적었지만 결과가 130번까지만 남았다고 하자. 다음에 164번부터 시작하면 131번부터 163번까지가 비게 되므로 변경을 기각한다.",
     lanes: [{ stage: "Stage", outputEnd: 130, checkpoint: 163, missing: [131, 163] }],
     pass: false,
-    verdict: "checkpoint가 output보다 앞섬 · 기각",
+    verdict: "결과보다 진도가 앞섬 · 기각",
   },
   {
-    label: "Invalid input에서 멈춤",
+    label: "잘못된 입력에서 정지",
     summary: "Bodies 163 · Senders ≤ 163",
-    note: "다음 batch 164..227 안의 block 200 body가 없다고 해 봅시다(가정). Bodies는 오류를 반환하고 163에 머물러야 하며, 뒤 stage인 Senders의 target도 163을 넘지 않아야 합니다. 점선 구간에 Senders output이 생기면 invalid suffix가 downstream에 남은 것이므로 기각입니다.",
+    note: "164번부터 227번 사이에 200번 본문이 빠졌다고 하자. 이 묶음에서 오류가 나면 본문을 모으는 단계는 163번에 머물러야 한다. 별도 최대 번호를 두지 않은 예라서 보낸 사람을 찾는 목표도 163번까지다. 점선 구간에 결과가 보이면 기각한다.",
     lanes: [
       { stage: "Bodies", outputEnd: 163, checkpoint: 163 },
       { stage: "Senders", outputEnd: 163, checkpoint: 163, forbidden: [164, 250] },
@@ -73,12 +73,12 @@ const SCENES: readonly Scene[] = [
     marker: 200,
   },
   {
-    label: "Reorg unwind 뒤",
-    summary: "250 → 140 · stale 0",
-    note: "250에서 140으로 역순 unwind한 뒤에는 checkpoint 140과 output 끝이 같아야 합니다. 141..250에 이전 branch의 output이나 checkpoint가 하나라도 남으면 실패입니다.",
+    label: "체인을 되돌린 뒤",
+    summary: "250 → 140 · 잔여 0건",
+    note: "250번에서 140번까지 뒤 단계부터 되돌렸다. 결과도 140번까지 남아야 한다. 141번부터 250번 사이에 이전 갈래의 결과나 진행 기록이 하나라도 남으면 실패다.",
     lanes: [{ stage: "Stage", outputEnd: 140, checkpoint: 140, forbidden: [141, 250] }],
     pass: true,
-    verdict: "141..250 stale 0 · 통과 조건",
+    verdict: "141…250번 잔여 0건 · 통과 조건",
   },
 ];
 
@@ -94,11 +94,11 @@ const TICKS = [99, 140, 163, 250] as const;
 export default function RangeParityViz() {
   return (
     <PipelineSceneShell
-      eyebrow="재시작·unwind 뒤 판정"
-      title="막대 끝과 checkpoint 삼각형이 어긋나면 그 run은 기각합니다"
-      description="파란 막대는 재시작이나 unwind 뒤 실제로 남은 output, 삼각형은 그 stage의 checkpoint입니다. 빨간 점선 칸은 아무것도 남아 있으면 안 되는 구간이고, 주황 빗금 칸은 checkpoint가 지나갔는데 output이 비어 있는 구간입니다. 99·140·163·250은 본문 실험 목록의 block 번호입니다."
-      note="Checkpoint는 stage가 그 block까지 output과 진행 상태를 영속화했다는 기록입니다. 130과 block 200의 누락 body, 다음 batch 164..227은 실패 모양을 보이려는 가정입니다."
-      ariaLabel="재시작과 unwind 뒤 checkpoint와 output 범위가 같은지에 따른 통과와 기각"
+      eyebrow="재시작과 복구 뒤 판정"
+      title="막대 끝과 삼각형이 어긋나면 변경을 기각한다"
+      description="파란 막대는 재시작이나 복구 뒤 남은 결과다. 삼각형은 진행 지점이다. 빨간 점선 구간에는 결과가 남으면 안 된다. 주황 빗금 구간은 진행한 것으로 적혀 있지만 결과가 없다. 99와 140, 163, 250은 본문의 블록 번호다."
+      note="체크포인트는 단계별로 결과와 진행 지점을 함께 저장한 마지막 위치다. 130번과 200번 본문 누락, 164번부터 227번까지의 묶음은 문제가 생기는 경우를 설명하기 위한 예다."
+      ariaLabel="재시작과 복구 뒤 진행 지점과 실제 결과의 범위를 비교해 통과할지 기각할지 정한다."
       scenes={SCENES}
       render={(index) => {
         const scene = SCENES[index];
@@ -131,7 +131,7 @@ export default function RangeParityViz() {
                     {lane.outputEnd !== null ? (
                       <rect x={x(99.5)} y={y} width={x(lane.outputEnd) - x(99.5)} height={18} rx={2} fill="#2563eb" fillOpacity={0.85} />
                     ) : (
-                      <text x={x(99) + 6} y={y + 13} fontSize={10} fill="#64748b">output 없음</text>
+                      <text x={x(99) + 6} y={y + 13} fontSize={10} fill="#64748b">결과 없음</text>
                     )}
                     <path d={`M ${cpX} ${y + 22} l -6 9 h 12 z`} fill={mismatch ? "#dc2626" : "#0f766e"} />
                     <text x={cpX > W / 2 ? cpX - 9 : cpX + 9} y={y + 32} textAnchor={cpX > W / 2 ? "end" : "start"} fontSize={10} fontWeight={700} fill={mismatch ? "#b91c1c" : "#0f766e"}>
@@ -143,7 +143,7 @@ export default function RangeParityViz() {
               {scene.marker !== undefined && (
                 <g>
                   <line x1={x(scene.marker)} x2={x(scene.marker)} y1={8} y2={AXIS_Y} stroke="#d97706" strokeWidth={1} />
-                  <text x={x(scene.marker) - 4} y={10} textAnchor="end" fontSize={10} fontWeight={700} fill="#b45309">✕ block {scene.marker} body 없음</text>
+                  <text x={x(scene.marker) - 4} y={10} textAnchor="end" fontSize={10} fontWeight={700} fill="#b45309">✕ {scene.marker}번 본문 없음</text>
                 </g>
               )}
               <line x1={LEFT} x2={RIGHT} y1={AXIS_Y} y2={AXIS_Y} stroke="#94a3b8" strokeWidth={1} />

@@ -79,10 +79,10 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   },
   "blockchain/reth-trie": {
     "action": "keep",
-    "rationale": "본문은 그대로 두고 읽기를 돕는 Viz만 더해 파일 줄 수가 검토 기준을 넘었습니다. 글의 질문과 학습 단위는 바뀌지 않았습니다. 질문: Reth Trie & 상태 루트 계산",
-    "sharedGate": "본문의 사례 숫자와 새 Viz의 숫자가 같은 계산으로 일치하는지 대조합니다.",
+    "rationale": "한 계정의 잔액이 바뀌면 어느 경로를 다시 계산하는지 표시한 뒤, 변경분을 반영한 상태 루트가 헤더와 일치하는지 확인한다. 여러 저장소를 따로 계산해 합치는 절도 같은 결과를 확인하므로 함께 읽는다.",
+    "sharedGate": "계정과 저장 칸에서 바뀐 경로, 저장소 루트, 전체 상태 루트를 구분하고 순서대로 합친 결과를 설명할 수 있어야 한다.",
     "status": "reviewed",
-    "reviewedAt": "2026-11-07"
+    "reviewedAt": "2026-12-29"
   },
   "blockchain/reth": {
     "action": "keep",
@@ -1186,40 +1186,40 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "blockchain/reth-pipeline": {
     action: "split",
     status: "implemented",
-    reviewedAt: "2026-10-27",
+    reviewedAt: "2026-12-29",
     rationale:
-      "Checkpoint 99에서 target 250까지 stage dependency, bounded batch, output·checkpoint commit과 reverse unwind를 추적하는 부분은 하나의 Pipeline 메커니즘입니다. Commit 경계 종료·invalid input·reorg fault와 rollback·SLO·ADR은 대상 환경의 운영 판단이므로 별도 실무 글로 분리했습니다.",
+      "99번 다음부터 250번까지 처리하고 140번으로 돌아가는 예로 단계별 진행 지점과 저장 순서를 설명한다. 실행을 중단했다가 다시 시작하는 실험은 검증 글에서 다룬다.",
     sharedGate:
-      "개념 글은 Reth v2.8.1의 default stage set과 Pipeline runner에 고정하고 99·250·64는 설명용 가정으로만 사용합니다. 운영 fault 결과나 처리량 우위는 주장하지 않습니다.",
+      "처리한 블록 범위와 저장을 마친 범위를 구분하고 되돌릴 때 어느 단계부터 바꿀지 고른다.",
     targetRoutes: ["blockchain/reth-pipeline", "blockchain/reth-pipeline-validation"],
   },
   "blockchain/reth-pipeline-validation": {
     action: "keep",
     status: "implemented",
-    reviewedAt: "2026-10-27",
+    reviewedAt: "2026-12-29",
     rationale:
-      "한 run manifest에서 stage별 golden receipt를 만들고 commit 전후 종료, invalid input, 250→140 unwind를 재생한 뒤 격리·rollback·비용·ADR까지 연결하는 하나의 운영 판단입니다. 같은 run evidence를 다시 나누면 fault와 결정의 연결이 끊깁니다.",
+      "같은 블록을 처리하는 두 프로그램을 저장 전후에 멈추고, 재시작 뒤에 결과가 처음 달라지는 단계와 블록을 찾는 실험을 한 글에 둔다.",
     sharedGate:
-      "Reth v2.8.1/SHA·stage set·threshold·prune·fixture·storage snapshot·runtime을 고정하고 output·checkpoint·root·restart·rollback parity를 먼저 통과합니다. 통과한 run에서만 blocks/s·CPU·I/O·RTO를 비교하며 결과가 없으면 proposed·미측정으로 남깁니다.",
+      "마지막으로 저장한 결과와 진행 지점이 일치하는지 확인하고 동기화를 계속할 수 있는 근거를 남긴다.",
   },
   "blockchain/reth-block-execution": {
     action: "split",
     status: "implemented",
-    reviewedAt: "2026-10-28",
+    reviewedAt: "2026-12-29",
     rationale:
-      "부모 상태와 활성 fork를 고정하고 pre·본문 순서의 transactions·post를 실행해 BlockExecutionResult와 BundleState를 만든 뒤 별도 commitment 검증으로 넘기는 부분은 하나의 메커니즘입니다. Release 비교·장애 주입·rollback·SLO·ADR은 대상 환경의 운영 판단이므로 별도 실무 글로 분리했습니다.",
+      "같은 계정이 보낸 두 송금을 본문 순서대로 처리하면 첫 송금 뒤 잔액이 다음 송금의 조건이 된다. 영수증과 계정 변경, 헤더 대조까지 이어서 보고 구현 간 비교는 별도 글에 둔다.",
     sharedGate:
-      "개념 글은 Reth v2.8.1 commit d763342f, Alloy EVM 0.39.0과 revm-database 43.0.1에 고정합니다. 두 송금과 수수료는 설명용 fixture이며 대상 환경의 성능이나 복구 결과를 주장하지 않습니다.",
+      "두 번째 송금에 쓸 수 있는 잔액을 계산하고 거래의 실패와 블록이 거절되는 경우를 구분한다.",
     targetRoutes: ["blockchain/reth-block-execution", "blockchain/reth-block-execution-validation"],
   },
   "blockchain/reth-block-execution-validation": {
     action: "keep",
     status: "implemented",
-    reviewedAt: "2026-10-28",
+    reviewedAt: "2026-12-29",
     rationale:
-      "한 run manifest에서 정상·REVERT·invalid·state edge·fork·commitment mismatch·crash·reorg를 재생하고 candidate 격리·rollback·재진입·ADR까지 연결하는 하나의 운영 판단입니다. 같은 evidence bundle을 나누면 첫 divergence와 복구 증거가 끊깁니다.",
+      "두 실행기에 같은 부모 상태와 거래 다섯 건을 주고 영수증이 처음 달라진 지점을 찾는다. 중단 뒤 복구와 실행기 교체 판단도 이 기록을 근거로 삼는다.",
     sharedGate:
-      "Result·BundleState·post-validation·state root와 restart·rollback parity를 먼저 통과합니다. 통과한 run에서만 latency·CPU·memory·DB read를 비교하며 현재 대상 환경 결과는 proposed·미측정으로 남깁니다.",
+      "거래별 결과와 블록 단위의 판정, 다시 시작한 결과를 각각 비교해 구현을 바꿀 수 있는지 설명한다.",
   },
   "blockchain/reth-net": {
     action: "split",
@@ -1243,21 +1243,21 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "blockchain/reth-precompiles": {
     action: "split",
     status: "implemented",
-    reviewedAt: "2026-10-29",
+    reviewedAt: "2026-12-29",
     rationale:
-      "주소 0x02의 CALL이 활성 fork registry, SHA-256 gas gate와 output 변환을 지나는 과정은 하나의 메커니즘입니다. Release·dependency·backend를 비교하고 장애·rollback·ADR을 판단하는 일은 대상 환경의 운영 결정이므로 별도 실무 글로 분리했습니다.",
+      "주소 0x02로 보낸 한 번의 호출에서 적용할 함수와 비용을 찾고 결과를 받기까지 따라간다. 다른 구현을 채택할 조건은 별도 검증 글로 나눴다.",
     sharedGate:
-      "개념 글은 Reth v2.8.1 commit d763342f와 revm-precompile·handler 43.0.3에 고정합니다. abc 3 bytes·frame gas 100·비용 72·남은 gas 28은 설명용 fixture이며 대상 환경의 성능이나 복구 결과를 주장하지 않습니다.",
+      "입력 3바이트에 가스 100을 넘겼을 때 72를 쓰고 28이 남는 이유를 출력 길이와 함께 설명한다.",
     targetRoutes: ["blockchain/reth-precompiles", "blockchain/reth-precompiles-validation"],
   },
   "blockchain/reth-precompiles-validation": {
     action: "keep",
     status: "implemented",
-    reviewedAt: "2026-10-29",
+    reviewedAt: "2026-12-29",
     rationale:
-      "한 run manifest에서 fork registry, gas 경계, 정상·malformed vector, backend fault·restart를 재생하고 candidate 격리·rollback·재진입·ADR까지 연결하는 하나의 운영 판단입니다.",
+      "같은 호출에서 가스 한도를 71, 72, 73으로 바꿔 두 프로그램이 돌려주는 상태와 출력을 비교한다. 차이가 있을 때 확인할 자료와 복구 판단도 같은 시험에 속한다.",
     sharedGate:
-      "Registry·status·gas·output·fault·restart·rollback parity를 먼저 통과합니다. 통과한 run에서만 latency·calls/s·CPU·memory를 비교하며 현재 대상 환경 결과는 proposed·미측정으로 남깁니다.",
+      "호출 주소와 입력을 고정한 채 한도별로 사용량, 반환 상태, 출력 바이트와 남은 가스를 대조한다.",
   },
   "blockchain/reth-rpc": {
     action: "keep",
@@ -1298,11 +1298,11 @@ export const ARTICLE_TOPOLOGY_DECISIONS: Readonly<Record<string, ArticleTopology
   "blockchain/reth-txpool": {
     action: "split",
     status: "implemented",
-    reviewedAt: "2026-10-27",
+    reviewedAt: "2026-12-29",
     rationale:
-      "Alice T7·T8와 Bob T4가 validator outcome, 네 subpool, sender-head ordering, canonical commit과 reorg 재주입을 지나는 과정은 한 TxPool 메커니즘입니다. 공격 입력·restart·resource pressure를 재생하고 rollback·비용·ADR을 판단하는 일은 대상 환경의 운영 결정이므로 별도 실무 글로 분리했습니다.",
+      "앨리스의 두 거래로 접수, 대기, 후보 선택과 기준 체인 변경을 설명한다. 다른 구현으로 교체할 때 수행할 실험은 검증 글에 남긴다.",
     sharedGate:
-      "개념 글은 Reth v2.8.1 source에 고정하고 Valid·Invalid·Error, Pending·BaseFee·Queued·Blob, sender별 nonce dependency와 old-only transaction 재검증을 설명합니다. 대상 환경의 처리량·메모리·복구 결과나 release 승인은 주장하지 않습니다.",
+      "거래가 기다리는 이유와 먼저 포함될 수 있는 거래를 가리고 기준 체인이 바뀔 때 다시 검사할 항목을 고른다.",
     targetRoutes: ["blockchain/reth-txpool", "blockchain/reth-txpool-validation"],
   },
   "blockchain/reth-txpool-validation": {
@@ -5927,7 +5927,7 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "gpu/dc-power-usage-billing": "3fdc7423484073c6",
   "gpu/dc-rack-floor-practice": "1ddf1db4feedac53",
   "gpu/dc-power-intake-path": "65633a8a314ac765",
-  "blockchain/reth-trie": "e3918377a7678a7f",
+  "blockchain/reth-trie": "bf50e2347727b742",
   "blockchain/reth": "93dd213cb41f6304",
   "blockchain/reth-chainspec": "ce4199ea5177acf7",
   "blockchain/reth-cli": "3ae12cb358d36bdb",
@@ -6369,8 +6369,8 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "blockchain/reth-blob-admission": "59a7bcc3cba6fa9b",
   "blockchain/reth-blob-reorg-release": "2317336a063bdb31",
   "blockchain/reth-blob-storage": "142bd2624a3aaaa4",
-  "blockchain/reth-block-execution": "77fa133df357fac8",
-  "blockchain/reth-block-execution-validation": "4479b0d70ff981ab",
+  "blockchain/reth-block-execution": "db70731fb7b70e8c",
+  "blockchain/reth-block-execution-validation": "dc59484991c4adac",
   "blockchain/reth-db": "a77aa741a77b88a8",
   "blockchain/reth-db-validation": "b296810f495a4e56",
   "blockchain/reth-eip1559": "aa7c2797c1317196",
@@ -6380,17 +6380,17 @@ export const ARTICLE_TOPOLOGY_FINGERPRINTS: Readonly<Record<string, string>> = {
   "blockchain/reth-payload-builder-validation": "569231baf54acba1",
   "blockchain/reth-provider": "b47bc69a45756eec",
   "blockchain/reth-provider-validation": "e6a178e6b1e5b1ed",
-  "blockchain/reth-pipeline": "bec9d13cef13c545",
-  "blockchain/reth-pipeline-validation": "72e7498d6f1f9341",
+  "blockchain/reth-pipeline": "4b55aec3c0dd3c0a",
+  "blockchain/reth-pipeline-validation": "a4a21c0d79f84f9b",
   "blockchain/reth-net": "7be3288fcdac8168",
   "blockchain/reth-net-validation": "a5e654f2aa108433",
-  "blockchain/reth-precompiles": "149cdbaa2ea76778",
-  "blockchain/reth-precompiles-validation": "e5b1dd6eeb984c92",
+  "blockchain/reth-precompiles": "b0f28136afa3c65f",
+  "blockchain/reth-precompiles-validation": "14c03c644d7075e3",
   "blockchain/reth-exex": "798cc84c6fc1091f",
   "blockchain/reth-mev": "00911f7a3c5c6d4b",
   "blockchain/reth-rpc": "4d28589b778ec919",
   "blockchain/reth-sync": "a42cf728dadba3f9",
-  "blockchain/reth-txpool": "644c21a3a84a191e",
+  "blockchain/reth-txpool": "80af7d4af9313592",
   "blockchain/reth-txpool-validation": "24da39c5ebf75b4c",
   "crypto/mpc": "7c625399710605d7",
   "gpu/cuda-basics": "cad50326c3a86f05",
