@@ -401,7 +401,7 @@ function SceneRefChip({ refCode, copyLine, children }: {
   const timer = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(timer.current), []);
   return (
-    <span className="relative inline-flex">
+    <span className="relative inline-flex min-w-0">
       <button
         type="button"
         data-scene-ref={refCode}
@@ -415,7 +415,7 @@ function SceneRefChip({ refCode, copyLine, children }: {
           timer.current = window.setTimeout(() => setState("idle"), 1600);
         }}
         data-se-text="small"
-        className="h-11 min-w-11 rounded-md border px-2 text-[14px] font-semibold leading-none tabular-nums"
+        className="min-h-11 min-w-11 whitespace-normal rounded-md border px-2 text-[14px] font-semibold leading-[1.2] tabular-nums [overflow-wrap:anywhere]"
         style={{
           borderColor: "#1e293b",
           color: COLOR.muted,
@@ -566,11 +566,12 @@ export default function ShortExplainer({
           {spec.tag}
         </span>
       )}
-      <div className="ml-auto flex shrink-0 items-center gap-1.5">
+      {/* 긴 참조 코드는 버튼 안에서 줄을 바꾸고 쪽수의 폭은 유지한다. */}
+      <div className="ml-auto flex min-w-0 max-w-full items-center gap-1.5">
         <SceneRefChip refCode={refCode} copyLine={`[쇼츠 ${refCode}] ${spec.scenes[active].title}`}>
           {refCode.slice(0, refCode.lastIndexOf("-") + 1)}{ordinal}
         </SceneRefChip>
-        <span data-scene-count data-se-text="small" className="whitespace-nowrap text-[14px] tabular-nums" style={{ color: COLOR.faint }}>
+        <span data-scene-count data-se-text="small" className="shrink-0 whitespace-nowrap text-[14px] tabular-nums" style={{ color: COLOR.faint }}>
           {ordinal}/{spec.scenes.length}
         </span>
       </div>

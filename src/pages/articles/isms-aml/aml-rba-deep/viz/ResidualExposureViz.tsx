@@ -21,19 +21,19 @@ const TOTAL = DATA.reduce<number>((sum, row) => sum + row.residual, 0);
 
 const SCENES = [
   {
-    label: "통제 전 노출 p × L",
+    label: "처음 값 구하기",
     summary: "0.10×100 = 10 · 0.05×200 = 10",
-    note: "가능성 p와 영향 L을 곱하면 통제 전 노출입니다. 두 시나리오는 p와 L이 다르지만 곱은 둘 다 10으로 같습니다.",
+    note: "발생 가능성 p와 영향 L을 곱한다. 두 상황에서 가능성과 영향은 각각 달라도 곱은 10으로 같다.",
   },
   {
-    label: "통제 뒤 남는 비율 (1 − m)",
+    label: "남은 비율 구하기",
     summary: "10×0.40 = 4 · 10×0.75 = 7.5",
-    note: "검증된 통제 효과 m을 빼고 남는 비율을 곱합니다. m이 0.60인 시나리오 1은 4만 남고, m이 0.25인 시나리오 2는 7.5가 남습니다.",
+    note: "처음 값에 남은 비율을 곱한다. 첫째는 40퍼센트가 남아 4가 되고 둘째는 75퍼센트가 남아 7.5가 된다.",
   },
   {
-    label: "잔여를 더한 내부 비교 지표",
+    label: "남은 두 값 더하기",
     summary: "4 + 7.5 = 11.5",
-    note: "통제 전에는 같았던 두 시나리오 중 두 번째가 더 큰 잔여 기여를 보이므로 추가 통제를 검토합니다. 이 값은 내부 비교 지표이며 confidence와 법적 의무를 함께 봐야 하고, 법적 의무 면제 근거가 아닙니다.",
+    note: "두 번째 상황에 더 큰 값이 남았다. 자료의 신뢰도를 확인한 뒤 이 상황에서 어떤 조치를 보완할지 살핀다. 합계는 내부 비교용이다.",
   },
 ] as const;
 
@@ -48,10 +48,10 @@ const fmt = (value: number) => String(Math.round(value * 100) / 100);
 export default function ResidualExposureViz() {
   return (
     <SceneShell
-      eyebrow="잔여 노출 계산"
-      title="통제 전에는 같은 10이어도 통제 효과에 따라 남는 크기가 달라집니다"
-      description="p는 정한 기간의 추정 발생 가능성, L은 영향을 같은 내부 단위로 환산한 값, m은 검증된 통제가 줄이는 0~1 추정 비율입니다. 숫자는 글의 두 시나리오 예시이며 화폐값이나 고객의 범죄 확률이 아닙니다."
-      ariaLabel="두 시나리오의 통제 전 노출 10과 10, 통제 뒤 잔여 4와 7.5, 합계 11.5"
+      eyebrow="남은 위험 계산"
+      title="둘 다 10에서 출발했는데 왜 남은 값이 다를까?"
+      description="p는 기간 내 발생 가능성, L은 같은 단위로 바꾼 영향, m은 대책으로 줄인 비율이다. m은 0과 1 사이의 값이다. 점선은 조치 전 값을 표시한다. 수치는 계산을 위한 가정이다."
+      ariaLabel="두 상황에서 처음 값은 10으로 같고 남은 값은 4와 7.5로 다른 계산"
       scenes={SCENES}
       render={(active) => {
         const barY = (index: number) => 26 + index * 50;
@@ -101,7 +101,7 @@ export default function ResidualExposureViz() {
               </g>
             ) : (
               <text x={LEFT} y={141} fontSize={10} fill="#94a3b8">
-                {active === 0 ? "다음 장면: 통제 효과 m 적용" : "점선 = 통제 전 10 · 칠한 부분 = 남는 노출"}
+                {active === 0 ? "다음은 조치 효과를 반영한 값" : "점선은 처음 값, 색은 남은 값"}
               </text>
             )}
           </svg>

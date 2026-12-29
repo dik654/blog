@@ -21,10 +21,10 @@ const MAX_BACKLOG = BACKLOG[BACKLOG.length - 1];
 const fmt = (value: number) => value.toLocaleString("ko-KR");
 
 const SCENES = [
-  { label: "하루 alert가 먹는 시간", summary: `${ALERTS} × ${MINUTES}분 = ${fmt(DEMAND)}분`, note: "새로 배포하려는 detector(candidate)가 하루 alert 600건을 열고 한 건을 품질을 지키며 검토하는 데 평균 12분이 든다고 두면, 하루에 필요한 검토시간은 7,200분입니다." },
-  { label: "analyst가 쓸 수 있는 시간", summary: `Q = ${fmt(DEMAND)} / ${fmt(SUPPLY)} ≈ ${(DEMAND / SUPPLY).toFixed(2)}`, note: "회의·교육·휴식을 뺀 가용시간은 6명 × 360분 = 2,160분입니다. 필요한 시간을 이 가용시간으로 나눈 값이 Q이고, 7,200 ÷ 2,160 ≈ 3.33입니다. 필요한 시간이 쓸 수 있는 시간의 3배를 넘습니다." },
-  { label: "오늘 처리하지 못한 alert", summary: `${DONE_PER_DAY}건 처리 · ${LEFT_PER_DAY}건 남음`, note: "2,160분으로는 12분짜리 검토를 180건만 끝낼 수 있습니다. 600건 중 420건은 다음 날로 넘어갑니다." },
-  { label: "매일 같은 양이라면", summary: `5일 뒤 ${fmt(MAX_BACKLOG)}건 대기`, note: "유입과 처리량이 매일 같다고 가정하면 남는 420건이 날마다 더해져 검토 대기열(queue)이 계속 길어집니다. Q가 1을 넘는다는 말이 이 모양입니다. Q는 운영 부하이지 법적 의심 기준이나 STR 제출 조건이 아닙니다." },
+  { label: "필요한 검토 시간", summary: `${ALERTS} × ${MINUTES}분 = ${fmt(DEMAND)}분`, note: "600건을 한 건에 12분씩 검토하려면 모두 7200분이 필요하다." },
+  { label: "쓸 수 있는 시간", summary: `Q = ${fmt(DEMAND)} / ${fmt(SUPPLY)} ≈ ${(DEMAND / SUPPLY).toFixed(2)}`, note: "여섯 명이 360분씩 검토하면 총 2160분이다. 필요한 시간을 이 값으로 나누면 약 3.33배다." },
+  { label: "다음 날로 넘어가는 건", summary: `${DONE_PER_DAY}건 처리 · ${LEFT_PER_DAY}건 남음`, note: "2160분을 12분으로 나누면 하루 180건을 검토할 수 있다. 600건에서 180건을 빼면 420건이 남는다." },
+  { label: "닷새 동안의 변화", summary: `5일 뒤 ${fmt(MAX_BACKLOG)}건 대기`, note: "같은 양이 계속 들어오고 같은 인원이 검토하면 하루에 420건씩 대기가 늘어난다. 이 값은 업무량을 나타낸다. 각 거래를 보고할지는 해당 거래의 근거를 살펴 판단한다." },
 ] as const;
 
 function Bar({ label, value, max, color, strong = false, caption }: { label: string; value: number; max: number; color: string; strong?: boolean; caption: string }) {
@@ -44,10 +44,10 @@ function Bar({ label, value, max, color, strong = false, caption }: { label: str
 export default function QueueLoadViz() {
   return (
     <FdsSceneShell
-      eyebrow="Analyst 처리용량"
-      title="하루 alert가 analyst 시간보다 많으면 남은 건이 날마다 쌓입니다"
-      description="막대는 분 단위 검토시간 또는 대기 건수입니다. 하루 600건, 건당 12분, analyst 6명 × 360분은 아래 Q 식의 예시 숫자이고, 매일 같은 양이 들어온다는 것은 그림을 위한 가정입니다."
-      ariaLabel="하루 검토 수요와 analyst 가용시간, 그리고 쌓이는 대기 alert"
+      eyebrow="담당자의 검토 시간"
+      title="경보 600건 중 오늘 몇 건을 마칠 수 있을까?"
+      description="먼저 하루에 필요한 검토 시간과 실제로 쓸 수 있는 시간을 비교한다. 이어서 다음 날로 넘어간 건이 닷새 동안 얼마나 쌓이는지 확인한다."
+      ariaLabel="담당자 여섯 명이 하루 180건을 검토하고 남은 420건이 날마다 더해지는 예"
       scenes={SCENES}
       render={(active) => {
         if (active < 3) {
@@ -56,7 +56,7 @@ export default function QueueLoadViz() {
               <Bar label="필요한 시간" value={DEMAND} max={DEMAND} color="#d97706" caption={`${ALERTS}건 × ${MINUTES}분 = ${fmt(DEMAND)}분`} />
               <Bar label="가용 시간" value={active >= 1 ? SUPPLY : 0} max={DEMAND} color="#2563eb" caption={active >= 1 ? `${ANALYSTS}명 × ${ANALYST_MINUTES}분 = ${fmt(SUPPLY)}분` : "—"} />
               <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-center gap-2 text-xs sm:grid-cols-[7rem_minmax(0,1fr)] sm:text-sm">
-                <span className="text-muted-foreground">alert {ALERTS}건</span>
+                <span className="text-muted-foreground">경보 {ALERTS}건</span>
                 <div className="min-w-0">
                   <div className="flex h-4 overflow-hidden rounded-sm bg-muted/40">
                     <div className="h-full" style={{ width: active === 2 ? `${(DONE_PER_DAY / ALERTS) * 100}%` : "0%", backgroundColor: "#2563eb" }} />

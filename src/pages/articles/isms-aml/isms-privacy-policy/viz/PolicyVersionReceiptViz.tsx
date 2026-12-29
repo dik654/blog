@@ -9,32 +9,32 @@ type Purpose = "analytics" | "ads";
 
 const SCENES = [
   {
-    label: "v1 · 동의 받음",
-    summary: "receipt: analytics · v1",
+    label: "1판 · 이용 분석",
+    summary: "분석 동의 기록",
     version: 0,
     ads: "none",
-    note: "이용자가 v1 화면에서 analytics 목적에 동의합니다. Consent receipt에는 그 선택과 함께 purpose version v1, 시각, UI version이 남습니다.",
+    note: "이 이용자는 첫 화면에서 이용 분석을 허용했다. 어떤 목적에 동의했는지 당시의 화면과 시각을 함께 기록한다.",
   },
   {
-    label: "v2 · 오탈자 수정",
-    summary: "data flow 변화 없음",
+    label: "2판 · 오자 수정",
+    summary: "이용 목적은 같다",
     version: 1,
     ads: "none",
-    note: "문장의 오탈자만 고친 v2는 영향받는 data flow가 없습니다. diff와 effective date는 공개하지만, 새로운 광고 목적과 같은 무게의 변경으로 다루지 않습니다.",
+    note: "두 번째 판에서는 오자만 고쳤다. 달라진 문구와 시행일을 알린다. 이용 목적과 실제 처리 방식은 그대로다.",
   },
   {
-    label: "v3 · 광고 목적 추가",
-    summary: "v1 receipt로 소급 ✕",
+    label: "3판 · 광고 추가",
+    summary: "광고 선택은 비어 있다",
     version: 2,
     ads: "blocked",
-    note: "맞춤형 광고라는 새 목적이 생겼습니다. v1 receipt는 이 목적을 본 적이 없으므로 새 목적에 소급하지 않습니다. 이 목적에 동의가 필요하다고 판단된 경우(가정) backend는 새 선택이 생기기 전까지 광고 처리를 허용하지 않습니다.",
+    note: "세 번째 판에 처음으로 광고가 등장한다. 이전 분석 동의의 범위에 광고는 들어 있지 않다. 이 쇼핑몰은 새로 허용한 경우에만 광고 처리를 시작한다.",
   },
   {
-    label: "v3 · 새 선택",
-    summary: "receipt: ads · v3",
+    label: "3판 · 허용한 경우",
+    summary: "광고 동의 기록",
     version: 2,
     ads: "granted",
-    note: "새 통지와 선택을 거쳐 v3 receipt가 생긴 뒤에만 광고 목적의 선택이 기록됩니다. 이용자가 나중에 철회하면 backend가 그 version의 선택을 따라 멈추는지 검사합니다.",
+    note: "여기서는 광고를 새로 허용한 경우를 보자. 선택 기록에 세 번째 판의 광고 항목이 생긴다. 이후 철회하면 이 목적의 처리가 멈춰야 한다.",
   },
 ] as const satisfies readonly {
   label: string;
@@ -45,20 +45,20 @@ const SCENES = [
 }[];
 
 const VERSIONS = [
-  { tag: "v1", title: "처리방침 v1", purposes: ["analytics"] },
-  { tag: "v2", title: "v2 · 오탈자 수정", purposes: ["analytics"] },
-  { tag: "v3", title: "v3 · 광고 목적 추가", purposes: ["analytics", "ads"] },
+  { tag: "1판", title: "분석 선택", purposes: ["analytics"] },
+  { tag: "2판", title: "오자 수정", purposes: ["analytics"] },
+  { tag: "3판", title: "광고 추가", purposes: ["analytics", "ads"] },
 ] as const satisfies readonly { tag: string; title: string; purposes: readonly Purpose[] }[];
 
-const PURPOSE_LABEL: Record<Purpose, string> = { analytics: "analytics", ads: "맞춤형 광고" };
+const PURPOSE_LABEL: Record<Purpose, string> = { analytics: "이용 분석", ads: "맞춤형 광고" };
 
 export default function PolicyVersionReceiptViz() {
   return (
     <SceneShell
-      eyebrow="방침 version과 동의 receipt"
-      title="예전 동의는 그때 본 목적까지만 덮습니다"
-      description="위 줄은 처리방침 version, 아래 줄은 한 이용자의 동의 기록(receipt)입니다. version 번호와 목적 구성은 설명을 위한 가정입니다."
-      ariaLabel="처리방침 v1, v2 오탈자 수정, v3 광고 목적 추가와 이용자의 v1 receipt가 새 광고 목적을 덮지 않는 흐름"
+      eyebrow="방침과 동의 기록"
+      title="분석을 허용한 사람이 광고까지 허용했을까?"
+      description="윗줄에서 처리방침이 어떻게 바뀌었는지 보고 아랫줄에서 한 사람의 선택을 따라간다. 이번에는 세 번째 판에서 광고도 허용한 경우를 가정한다."
+      ariaLabel="분석을 허용한 첫 번째 판, 오자를 고친 두 번째 판, 광고가 추가돼 별도로 선택하는 세 번째 판"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
@@ -91,12 +91,12 @@ export default function PolicyVersionReceiptViz() {
                 );
               })}
             </div>
-            <p className="text-center text-xs font-semibold text-muted-foreground">↓ 이 이용자의 receipt ↓</p>
+            <p className="text-center text-xs font-semibold text-muted-foreground">↓ 한 이용자의 선택 ↓</p>
             <div className="grid min-w-0 grid-cols-2 gap-2">
               <div className="min-w-0 rounded-lg border border-border bg-background p-2.5 sm:p-3">
-                <p className="text-[11px] font-bold text-muted-foreground">analytics</p>
-                <p className="mt-1 break-keep text-sm font-semibold">○ v1에서 동의</p>
-                <p className="mt-1 break-keep text-xs leading-5 text-muted-foreground">v1에서 받은 선택을 그대로 적용</p>
+                <p className="text-[11px] font-bold text-muted-foreground">이용 분석</p>
+                <p className="mt-1 break-keep text-sm font-semibold">○ 1판에서 허용</p>
+                <p className="mt-1 break-keep text-xs leading-5 text-muted-foreground">분석에만 적용</p>
               </div>
               <div
                 className={`min-w-0 rounded-lg border p-2.5 sm:p-3 ${
@@ -113,10 +113,10 @@ export default function PolicyVersionReceiptViz() {
                     scene.ads === "blocked" ? "text-red-700 dark:text-red-300" : scene.ads === "none" ? "text-muted-foreground" : ""
                   }`}
                 >
-                  {scene.ads === "none" ? "– 아직 없는 목적" : scene.ads === "blocked" ? "✕ v1 동의로 소급 안 함" : "○ v3에서 새로 동의(가정)"}
+                  {scene.ads === "none" ? "– 아직 없는 목적" : scene.ads === "blocked" ? "✕ 이전 동의로 처리 불가" : "○ 3판에서 허용"}
                 </p>
                 <p className="mt-1 break-keep text-xs leading-5 text-muted-foreground">
-                  {scene.ads === "none" ? "방침에 이 목적이 없음" : scene.ads === "blocked" ? "새 선택 전까지 광고 처리 허용 안 함(가정)" : "v3 receipt가 따로 남음"}
+                  {scene.ads === "none" ? "방침에 이 목적이 없음" : scene.ads === "blocked" ? "허용하기 전까지 중단" : "3판의 기록을 따로 남김"}
                 </p>
               </div>
             </div>

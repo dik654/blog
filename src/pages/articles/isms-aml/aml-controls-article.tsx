@@ -44,6 +44,8 @@ type Config = {
   /** 선택: ExplainedFormula 바로 앞에 넣을 Viz. 없으면 기존 렌더와 같습니다. */
   formulaViz?: ReactNode;
   releaseId: string;
+  releaseTitle: string;
+  releaseSummary: string;
   stages: readonly Row[];
   controls: readonly Row[];
   failures: readonly Row[];
@@ -68,372 +70,378 @@ const FATF_RBA =
 const FATF_DIGITAL_ID =
   "https://www.fatf-gafi.org/content/dam/fatf-gafi/guidance/Guidance-on-Digital-Identity.pdf.coredownload.pdf";
 const FSC_TRAVEL_RULE = "https://www.fsc.go.kr/po010102/77579";
-const KOFIU_VASP_2026 =
-  "https://www.kofiu.go.kr/kor/notification/report_view.do?ntcnYardOrdrNo=412&seCd=0001";
+const FSC_VASP_2026 = "https://www.fsc.go.kr/no010101/87499";
 
 const CONFIG: Record<ArticleKey, Config> = {
   "aml-compliance": {
     key: "aml-compliance",
-    eyebrow: "AML/CFT 운영 · 고객에서 신고 증거까지",
-    title: "AML 체계는 탐지 규칙 목록이 아니라 고객·거래·판단·책임을 잇는 통제 사슬이다",
-    lead:
-      "법인 고객 ‘한울무역’이 급여와 국내 매입대금 지급을 목적으로 계좌를 엽니다. 고객과 실제소유자를 확인하고 예상 거래를 위험 프로필로 남긴 뒤, 이후 발생한 해외 분할송금을 그 프로필과 비교합니다. 경보는 analyst case를 여는 입력일 뿐이고, 합리적 의심에 관한 검토와 승인된 STR 결정은 별도 단계입니다. 이 한 사례로 고객확인(CDD), 위험기반 접근(RBA), 거래 모니터링, STR과 기록·감독을 연결합니다.",
-    boundary:
-      "AML은 Anti-Money Laundering, CFT는 Countering the Financing of Terrorism입니다. CDD는 고객확인, EDD는 고위험 상황의 강화된 고객확인, STR은 의심거래보고입니다. 탐지 점수·거래 보류·STR 제출·수사기관 판단은 서로 다른 owner와 법적 근거를 가지며 자동으로 이어지지 않습니다.",
+    eyebrow: "자금세탁방지 업무의 역할과 기록",
+    title: "거래처가 한 곳에서 세 곳으로 늘었다",
+    lead: "한울무역이 대금을 보낼 곳이 지난달 한 곳에서 이번 달 세 곳으로 늘었다. 창구에서 받은 자료만으로 설명되지 않는 거래는 누가 어떻게 확인할까?",
+    boundary: "한울무역은 설명을 위한 가상의 법인이다. 가상자산사업자를 비롯해 자금세탁방지 의무를 지는 기관에서는 어떤 자료를 넘겨받아 누가 무엇을 판단할까? 여기서는 모의 자료로 역할과 기록의 차이를 살핀다. 실제 의무는 적용되는 법령과 거래 조건을 확인해야 한다.",
     firstId: "aml-control-system",
-    firstTitle: "이사회·준법·영업·분석·감사가 같은 사건의 서로 다른 결정을 소유한다",
+    firstTitle: "고객이 준 자료와 담당자가 확인한 사실을 나눈다",
     firstBody: [
-      "이사회와 경영진은 위험 수용 수준, 인력·시스템, 독립 보고선을 승인합니다. 준법 책임자는 정책·규칙·사례 품질과 신고 체계를 운영하고, 영업·온보딩은 고객 자료를 수집하되 고위험 승인이나 STR 결정을 대신하지 않습니다. Analyst는 경보를 원자료·CDD 프로필·거래 맥락으로 검토하고, 내부감사는 통제 설계와 실제 표본을 독립적으로 검사합니다.",
-      "고객 record에는 identity와 실제소유자, 목적·자금 원천, 위험 분류, 검토 시점과 근거를 version으로 묶습니다. 거래 record는 payer·payee·amount·asset·time·channel·jurisdiction과 원장 receipt를 가집니다. Case는 어떤 alert가 어떤 고객·거래·규칙 revision에서 생겼고 누가 무엇을 검토했는지 연결합니다. 이 세 식별자가 끊기면 신고 narrative도, 사후 재현도 약해집니다.",
-      "법과 감독 지침은 최소 의무를 정하지만 detector threshold와 workflow는 기관의 위험평가·상품·고객·지역에 맞게 설계합니다. 규칙 hit 수를 AML 성과로 쓰지 않고, 누락·오탐·case aging·품질 review·신고 후 보완 요청·통제 예외를 함께 봅니다. 모델이나 vendor score는 증거 중 하나이지 합리적 의심을 자동 선고하는 법적 oracle이 아닙니다.",
+      "한울무역은 주로 국내에서 급여와 매입 대금을 지급하며 월 거래 규모가 5천만 원 안팎이라고 설명했다. 고객확인(CDD)을 맡은 직원은 법인의 신원과 실제소유자, 거래 목적을 확인한다. 위험에 맞춰 자금 출처 등 필요한 자료를 더 확인하는 절차를 강화된 고객확인(EDD)이라 한다.",
+      "이번 달에는 새 해외 거래처로 대금을 여러 차례 보냈다. 창구에서 청구서를 두 장 받았다면 어느 거래처의 자료인지 적고, 나머지 한 곳에 관해 어떤 질문이 남았는지 기록한다. 검토 담당자는 그때의 고객 정보와 원거래를 대조한다.",
+      "자금세탁방지(AML)와 테러자금조달금지(CFT) 업무에서 이사회는 감수할 위험의 범위와 필요한 자원을 검토한다. 준법 담당자는 내부 기준과 보고 체계를 관리한다. 검토 담당자는 근거를 정리해 보고 책임자에게 전달한다. 감사 담당자는 표본을 골라 이 절차가 실제로 지켜졌는지 독립적으로 확인한다.",
+    ],
+    secondId: "cdd-monitor-str",
+    secondTitle: "경보를 검토하고 보고 여부와 거래 조치를 따로 정한다",
+    secondBody: [
+      "거래 번호로 경보를 열어 어떤 규칙이 어느 거래에 반응했는지 찾는다. 한울무역이 새 거래처와 맺은 계약, 청구서, 실제 수취인과 자금 출처, 연결된 거래를 대조한다. 몇 차례에 나눠 보냈다는 사실만으로 결론을 내리기 어렵다.",
+      "근거를 검토한 결과 설명이 충분하면 그 이유와 확인한 자료, 검토자를 기록한다. 법에서 정한 의심의 합당한 근거가 있는 등 보고 요건에 해당하면 금융정보분석원에 지체 없이 의심거래보고(STR)를 한다. 보고 관련 정보는 권한이 있는 업무 담당자에게만 제공한다.",
+      "거래 보류나 동결, 고객 관계 종료는 각 조치의 근거와 권한을 확인해 결정한다. 의심거래보고로 범죄가 확정되는 것도 아니다. 자동으로 보고와 동결을 한꺼번에 실행하는 프로그램이라면 잘못 울린 경보 하나로 고객에게 불이익을 줄 수 있다.",
+      "검토 당시의 고객 정보, 거래 번호, 규칙과 모델의 판, 경보와 검토 번호, 결정자와 결정 시각, 접수 결과를 잇는다. 같은 사람이 나중에 고객 정보를 고쳤더라도 그때 무엇을 근거로 판단했는지 확인할 수 있어야 한다.",
     ],
     secondBodyViz: { beforeParagraph: 0, node: <HanulCaseBranchViz /> },
-    secondId: "cdd-monitor-str",
-    secondTitle: "CDD profile을 거래 모니터링의 비교 기준으로 쓰고 case에서 신고 여부를 판단한다",
-    secondBody: [
-      "한울무역은 국내 급여·매입, 월 5천만 원 내외를 예상한다고 기록합니다. 이후 신규 해외 상대방에게 짧은 시간 동안 금액을 나눠 송금하면 규칙은 profile mismatch를 신호로 냅니다. Analyst는 단순 분할 여부만 보지 않고 invoice, counterparty, 실제소유자, 자금 원천, 과거 거래, 관련 계정과 제재·부정행위 통제를 함께 검토합니다.",
-      "설명이 충분하고 증거가 일치하면 case를 닫되 판단 근거와 reviewer를 남깁니다. 합리적 의심 근거가 있으면 지정된 승인 절차로 STR을 지체 없이 제출하고, 고객에게 신고 사실을 알려서는 안 되는 confidentiality 경계를 적용합니다. 거래 거절·보류·동결은 제재, fraud, court order, 상품 약관 등 별도의 권한으로 결정하며 STR 제출 자체가 자동 동결 명령은 아닙니다.",
-      "정책 변경은 고객 sample과 transaction replay로 base·candidate를 비교합니다. 고위험 누락 0, 허용 고객에 대한 불필요한 중단, case workload, review time, evidence completeness를 slice별로 확인하고 canary 뒤 확장합니다. 신고나 외부 전송은 되돌릴 수 없으므로 test environment에서는 stub을 쓰고 production에는 승인·idempotency key·submission receipt를 요구합니다.",
-    ],
     releaseId: "aml-release",
+    releaseTitle: "규칙을 바꾸기 전에 실패한 경우를 시험한다",
+    releaseSummary: "외부로 연결하지 않은 시험 환경에서 한 번에 한 조건만 바꾼다. 적용 법령과 시행일을 확인한 뒤 내부 정책, 규칙과 모델의 판, 시험 자료와 승인자, 제한 적용 범위, 직전 절차를 기록한다. 프로그램을 되돌릴 때에도 이미 접수된 보고를 다시 보내지 않도록 외부 처리 결과와 대조한다.",
     stages: [
-      ["CUSTOMER", "Identity와 위험 프로필", "고객·실제소유자·목적·자금 원천·검토 시점을 versioned record로 만듭니다."],
-      ["MONITOR", "거래와 예상 행동 비교", "규칙·모델은 mismatch를 alert로 만들되 신고 판정을 대신하지 않습니다."],
-      ["CASE", "근거 검토와 승인", "원거래·CDD·연결 계정·설명을 검토해 닫기·보완·보고 결정을 기록합니다."],
-      ["REPORT", "제출·보존·감독", "승인된 STR, confidentiality, receipt, record retention과 독립 review를 닫습니다."],
+      ["접수", "고객 자료", "법인이 설명한 영업 내용과 예상 거래를 기록한다."],
+      ["비교", "거래 경보", "어떤 거래가 이전 기록과 다른지 찾는다."],
+      ["검토", "판단 근거", "고객의 설명과 자료를 맞추고 남은 의문을 적는다."],
+      ["결정", "처리 내역", "보고 여부를 판단하고 제출한 경우 접수 결과를 확인한다."],
     ],
     controls: [
-      ["CDD", "누구와 왜 거래하는가", "Identity·실제소유자·목적·자금 원천과 최신성을 확인합니다."],
-      ["RBA", "어디에 더 강한 통제를 둘 것인가", "고객·상품·채널·지역 위험과 완화 통제를 근거로 강도를 정합니다."],
-      ["MONITORING", "예상과 다른 거래는 무엇인가", "Rule/model version과 raw transaction을 보존하고 alert를 case에 연결합니다."],
-      ["STR", "합리적 의심을 어떻게 보고하는가", "사람의 검토·승인·narrative·evidence reference·submission receipt를 남깁니다."],
+      ["고객확인", "누가 무엇을 위해 거래할까?", "신원과 실제소유자, 목적과 자금 출처를 필요한 범위에서 확인한다."],
+      ["위험 평가", "어디에 주의를 더 기울일까?", "위험기반접근법(RBA)에 따라 고객과 상품, 채널과 지역의 위험 및 이를 줄일 대책을 검토한다."],
+      ["거래 점검", "무엇이 달라졌나?", "예상과 다른 거래가 있으면 거래 기록과 경보를 검토할 담당자에게 연결한다."],
+      ["보고 검토", "어떤 이유로 판단했나?", "근거를 확인하고 결정한 이유와 참고 자료를 기록한다. 보고했다면 접수 결과까지 남긴다."],
     ],
     failures: [
-      ["실제소유자 확인 불가", "관계를 무조건 통과시키지 않고 거절·종료 및 STR 검토를 승인 경로로 보냅니다.", "CDD reason"],
-      ["모델 score만으로 STR 자동 제출", "Case review와 합리적 의심 narrative가 없으므로 제출을 차단합니다.", "authority fail"],
-      ["신고 사실을 영업 담당자가 고객에게 알림", "Need-to-know 접근·communication template·access log를 재검증합니다.", "confidentiality"],
-      ["새 규칙이 case 수만 8배 증가", "고위험 recall·precision·queue age·고객 영향과 staffing을 paired 평가합니다.", "capacity gate"],
+      ["고객을 확인할 수 없다", "확인을 마친 것으로 처리하지 않는다. 담당자가 거래 거절이나 관계 종료, 보고 검토 등 필요한 절차를 확인한다.", "확인 실패 사유"],
+      ["예전 규칙이 적용된다", "거래 당시 적용할 판을 찾아 다시 비교한다. 잘못 처리된 범위와 책임자를 기록한다.", "규칙의 판"],
+      ["점수만으로 제출한다", "필요한 검토 절차를 건너뛰고 시험용 제출이 나가지 않는지 확인한다.", "권한과 전송 기록"],
+      ["접수 뒤 응답이 끊긴다", "먼저 접수 여부를 확인한다. 같은 건이 중복 제출되지 않았는지 비교한다.", "제출 번호"],
+      ["고객 안내에 보고 내역이 섞인다", "안내문에서 비밀 정보가 드러나지 않게 차단하고 접근 권한과 열람 내역을 확인한다.", "열람 기록"],
+      ["경보가 여덟 배 늘어난다", "같은 집단에서 놓친 위험 거래와 경보의 정밀도, 대기 시간, 필요 인력과 고객 불편을 거래 유형별로 비교한다.", "전후 비교"],
     ],
-    question: "AML 운영 변경을 승인할 최소 통제 묶음은 무엇인가?",
-    idea: "고객확인, 모니터링, case·report, governance evidence는 서로 대신할 수 없으므로 모두 검증된 경우에만 운영 변경을 승인합니다.",
-    formula: String.raw`A=C\land M\land D\land G`,
-    annotatedFormula: String.raw`\underbrace{A}_{\text{제한 운영 투입}}=\underbrace{C}_{\text{CDD}}\land\underbrace{M}_{\text{모니터링}}\land\underbrace{D}_{\text{case 결정}}\land\underbrace{G}_{\text{governance}}`,
+    question: "고객을 확인했어도 기록을 보호하지 못한다면 절차를 바꿔도 될까?",
+    idea: "이 예에서 새 절차를 일부 업무에 적용하려면 네 조건을 모두 충족해야 한다. 각 조건이 확인되면 1, 확인되지 않으면 0으로 둔다.",
+    formula: "A=C\\land M\\land D\\land G",
+    annotatedFormula: "\\begin{aligned}A&=\\underbrace{C}_{\\text{고객확인}}\\land\\underbrace{M}_{\\text{거래 점검}}\\\\[3pt]&\\quad\\land\\underbrace{D}_{\\text{검토와 보고}}\\land\\underbrace{G}_{\\text{관리}}\\end{aligned}",
     operations: [
-          { expression: String.raw`C\land M\land D\land G`, annotation: ["CDD·모니터링·case 결정·governance는", "서로 대신할 수 없어 하나만 0이어도 A=0", "신고 receipt가 없으면 D=0 → 승인 보류"] },
-        ],
+      {"expression": "C\\land M\\land D\\land G", "annotation": "한 가지라도 빠지면 새 절차의 적용을 보류한다."},
+      {"expression": "1\\land1\\land1\\land0=0", "annotation": "기록을 보호하지 못하면 마지막 조건을 충족하지 못한다."},
+    ],
     terms: [
-      { symbol: "C", name: "CDD readiness", description: "고객·실제소유자·목적·자금 원천과 refresh 상태가 재현 가능합니다." },
-      { symbol: "M", name: "Monitoring readiness", description: "거래 입력, rule/model version, alert reason과 case linkage가 검증됐습니다." },
-      { symbol: "D", name: "Decision readiness", description: "Case review·승인·STR 또는 close reason과 external receipt 경계가 있습니다." },
-      { symbol: "G", name: "Governance readiness", description: "Owner·교육·품질 review·record retention·감사와 rollback이 준비됐습니다." },
-      { symbol: "A", name: "AML release acceptance", description: "해당 policy·rule·workflow generation을 제한 운영에 투입할 수 있습니다." },
+      {"symbol": "C", "name": "고객확인", "description": "확인할 수 없는 정보를 그대로 승인하지 않는다."},
+      {"symbol": "M", "name": "거래 점검", "description": "예상과 다른 거래를 근거 기록까지 추적할 수 있다."},
+      {"symbol": "D", "name": "검토와 보고", "description": "권한 있는 담당자가 근거를 검토하고 보고 결과를 확인한다."},
+      {"symbol": "G", "name": "관리", "description": "보고의 비밀을 지키고 절차를 독립적으로 검증하며 오류가 나면 복구할 수 있다."},
+      {"symbol": "A", "name": "제한 적용", "description": "내부 시험을 통과해 제한된 범위에서 적용할 수 있다."},
     ],
     assumptions: [
-      "각 Boolean은 문서 존재가 아니라 같은 fixture와 version에서 evidence가 확인된 상태입니다.",
-      "Missing·unknown은 pass가 아니며 법률·감독 변경은 별도 effective date와 legal review를 가집니다.",
-      "이 식은 내부 release gate이지 고객의 위험이나 STR 법적 요건을 산술화한 식이 아닙니다.",
+      "같은 고객과 거래 기록으로 비교하고 외부 보고와 고객 알림은 모의 응답으로만 시험한다.",
+      "각 조건은 내부 시험의 예다. 보고 의무를 정하는 법적 기준은 별도로 확인한다.",
     ],
-    interpretation: "CDD와 모니터링이 정상이어도 신고 API receipt가 없거나 confidentiality access가 과도하면 D 또는 G가 0이므로 A=0입니다. 나머지 통제를 확인한 뒤 작은 canary에서 다시 평가합니다.",
+    interpretation: "고객확인과 거래 점검, 보고 절차를 통과해도 승인받지 않은 사람이 보고 자료를 보았다면 G가 0이다. A도 0이므로 권한을 바로잡고 재시험한다.",
     citations: [
       {
         id: "paper-fatf-recommendations-aml",
-        title: "FATF Recommendations · current consolidated standards",
+        title: "국제자금세탁방지기구 권고사항",
         href: FATF_RECOMMENDATIONS,
-        problem: "국가와 금융기관이 위험에 비례하는 AML/CFT 예방조치를 공통 기준으로 연결해야 합니다.",
-        contribution: "Risk-based approach, CDD, record keeping, suspicious transaction reporting과 supervision의 국제 기준을 제시합니다.",
-        assumptions: "공식 영문·불문판과 대한민국의 현행 법령·감독 지침을 함께 적용합니다.",
-        scope: "2026-11-02 현재 FATF가 게시한 국제 AML/CFT 표준의 범위입니다.",
-        notClaim: "한 detector, 고객 score, 조직도 또는 workflow가 모든 관할과 상품에 그대로 적합하다는 뜻은 아닙니다.",
+        problem: "자금세탁과 테러자금조달을 막기 위한 조치와 감독을 위험에 맞춰 정한다.",
+        contribution: "위험기반접근법, 고객확인, 기록 보관, 의심거래보고와 감독에 관한 국제 기준을 제공한다.",
+        assumptions: "공식 원문을 확인하고 국내에서는 적용되는 법령과 감독 규정을 함께 검토한다.",
+        scope: "국제자금세탁방지기구가 정한 권고사항의 범위를 확인한다.",
+        notClaim: "모든 기관에 하나의 점수나 조직 구조, 처리 절차를 지정하지 않는다.",
       },
       {
         id: "paper-kofiu-aml-laws",
         title: "KoFIU · 자금세탁방지 관련 법령 체계",
         href: KOFIU_LAWS,
-        problem: "국내 AML/CFT 의무의 법률·시행령·규정을 현재 효력과 함께 확인해야 합니다.",
-        contribution: "금융정보분석원이 관련 법령과 제도 안내의 공식 진입점을 제공합니다.",
-        assumptions: "구체 기관·상품·사실관계에는 최신 조문과 감독 해석, 법률 검토를 다시 적용합니다.",
-        scope: "대한민국 AML/CFT 법령을 찾고 현재 의무를 검증하는 공식 출발점입니다.",
-        notClaim: "이 글이나 링크 요약이 법률 자문·사건별 STR 판단·제재 조치를 대신하지 않습니다.",
+        problem: "우리나라에서 적용할 자금세탁방지 의무의 근거를 찾는다.",
+        contribution: "관련 법률과 시행령, 규정을 확인할 수 있다.",
+        assumptions: "해당 기관과 상품, 거래 시점에 맞는 조문과 해석을 확인한다.",
+        scope: "국내 자금세탁방지 관련 법령의 체계를 안내한다.",
+        notClaim: "실제 사건에서는 적용할 법령과 구체적인 사실관계를 검토해야 한다.",
       },
     ],
   },
   "aml-cdd-deep": {
     key: "aml-cdd-deep",
-    eyebrow: "CDD·EDD · 이름 확인에서 지속적 고객 이해까지",
-    title: "고객확인은 신분증 한 장이 아니라 고객·실제소유자·거래 목적을 계속 검증하는 과정이다",
-    lead:
-      "한울무역의 등기 대표만 확인하면 법인을 실제로 지배하는 사람을 놓칠 수 있습니다. 법인 A가 한울무역 지분 60%를 보유하고 김민지가 A 지분 50%를 보유한다면 김민지의 간접 지분은 30%입니다. 신뢰할 수 있는 독립 자료로 법인과 자연인을 확인하고, 목적·자금 원천·예상 거래를 기록한 뒤 위험과 변화에 따라 갱신합니다.",
-    boundary:
-      "Identification은 고객이 누구라고 주장하는지 수집하는 단계이고 verification은 독립 자료로 맞는지 확인하는 단계입니다. Beneficial owner(실제소유자)는 최종 소유·지배하는 자연인입니다. EDD는 단순히 서류를 더 받는 일이 아니라 고위험 원인에 맞는 추가 정보·승인·모니터링을 적용하는 강화된 절차입니다.",
+    eyebrow: "법인 고객과 실제소유자",
+    title: "한울무역을 대신해 누가 어떤 거래를 맡길 수 있을까?",
+    lead: "한울무역이 매입처를 늘렸다고 한다. 회사 이름과 신청인의 권한을 어떻게 확인하고, 새 거래처에 보낸 돈이 매입 대금인지 어떻게 알아볼까?",
+    boundary: "고객확인(CDD)은 고객이 알려 준 내용을 자료와 대조하는 일에서 출발한다. 법인 고객이라면 법인의 존재와 대리인의 권한, 실제로 소유하거나 지배하는 사람을 구별한다. 거래가 이어지면 새 기록을 그때까지 알고 있던 내용과 비교한다.",
     firstId: "identity-beneficial-owner",
-    firstTitle: "고객 identity와 실제소유자 지배 사슬을 분리해 검증한다",
+    firstTitle: "등기 자료와 주주 명부는 서로 다른 질문에 답한다",
     firstBody: [
-      "자연인은 성명·생년월일·주소·국적 등 요구 정보를 수집하고 신뢰할 수 있는 독립 원천과 대조합니다. 법인은 법인격, 등록번호, 주소, 대표·권한자와 사업 활동을 확인합니다. 문서 진위 하나만 보지 않고 발급기관, 만료, tamper signal, liveness나 대리 권한의 범위와 검증 시점을 receipt로 남깁니다.",
-      "법인 실제소유자는 국내 제도의 순서에 따라 지분 기준 자연인을 먼저 찾고, 없거나 불명확하면 실질 지배자, 그래도 확인할 수 없으면 대표자를 확인하는 식으로 resolution path를 기록합니다. ‘대표자=실제소유자’로 처음부터 치환하지 않습니다. 지분 사슬에는 법인별 source, 기준일, 직접·간접 비율과 계산 경로를 보존합니다.",
-      "확인에 필요한 정보를 고객이 거부해 CDD를 수행할 수 없다면 신규 관계를 열지 않거나 기존 관계 종료를 검토하고, 그 상황 자체가 STR 검토 대상인지 판단합니다. 이때 고객에게 STR 검토·제출 여부를 알리지 않습니다. Missing information을 임의 기본값으로 채우거나 영업 승인으로 우회하지 않습니다.",
+      "한울무역의 이름과 등록번호는 신청서에 적혀 있다. 담당자는 등기 자료의 번호와 일치하는지 보고 신청한 사람의 신원과 위임 범위를 확인한다. 위임장에 거래 내역을 볼 권한만 있다면 거래 지시까지 맡았는지 따로 확인해야 한다.",
+      "회사를 대표할 수 있는 사람과 그 회사를 지배하는 사람이 다를 수 있다. 한울무역 주주 명부에 법인 A가 있으면 법인 A의 주주를 확인한다. 두 자료에서 어느 날의 지분을 보고 있는지 확인하고 발급처와 확인한 사람을 남긴다.",
+      "국내에서 일반 법인의 실제소유자를 확인할 때는 원칙적으로 지분이 25퍼센트 이상인 사람부터 찾는다. 이 단계에서 확인하기 어려우면 관련 규정에 따라 최다 출자자나 주요 임원을 선임할 권한이 있는 사람 등 실질적으로 지배하는 사람을 살핀다. 그래도 확인할 수 없을 때 대표자를 확인한다. 적용 대상과 예외도 해당 거래 시점의 규정에서 확인한다.",
     ],
     secondId: "risk-refresh-edd",
-    secondTitle: "목적·자금 원천·예상 거래를 갱신하고 VASP 이전 정보는 별도 메시지 경계로 전달한다",
+    secondTitle: "두 장의 청구서로 어디까지 확인할 수 있을까?",
     secondBody: [
-      "한울무역에는 국내 급여·매입, 월 5천만 원, 주 거래 상대와 지역을 expected behavior로 기록합니다. Source of funds는 이번 관계·거래에 들어오는 자금의 출처이고 source of wealth는 고객의 전체 자산 형성 배경입니다. 모든 고객에게 같은 깊이를 요구하지 않고 상품·고객·지역·채널·소유구조의 위험 근거에 따라 범위를 정합니다.",
-      "EDD는 복잡한 소유구조, 고위험 지역, PEP 관련성, 설명되지 않는 대규모·비정상 거래 같은 위험 원인별로 추가 source, senior approval, 목적·자금 원천 증명, 강화 monitoring을 붙입니다. Risk label만 높이고 어떤 의문을 어떤 evidence로 줄였는지 기록하지 않으면 EDD가 아닙니다.",
-      "CDD는 onboarding 한 번으로 끝나지 않습니다. 위험에 따른 주기와 함께 주소·대표·실제소유자·상품·거래 패턴 변화, 기존 자료의 정확성 의심 같은 trigger가 생기면 refresh합니다. Raw document와 extracted field, normalization rule, verifier version, reviewer와 effective time을 분리해 과거 판단도 재현합니다.",
-      "Travel Rule은 VASP(가상자산사업자) 사이 가상자산 이전에 송·수신인 정보를 거래와 함께 전달·보존하는 별도 information-sharing control입니다. On-chain address만으로 자연인 identity가 증명되는 것은 아니므로 originator·beneficiary identity, VASP·wallet type, transfer ID와 message receipt를 묶고 최소 정보·암호화·access·retention을 적용합니다.",
-      "2022년 최초 시행 안내에는 100만 원 기준이 있었습니다. 2026년 8월 11일 의결된 시행령 개정안은 이 기준 폐지와 해외 VASP·개인지갑 거래 통제를 예고했지만, 조항별 시행일이 같지 않습니다. 2026-11-02 현재에는 의결 내용과 실제 시행 조문을 구분하고, 거래 시점에 효력이 있는 법령·감독규정을 release마다 확인합니다.",
+      "한울무역은 국내에서 급여와 매입 대금으로 매달 5천만 원을 지급할 계획이라고 밝혔다. 이번 매입 대금을 마련한 계좌와 그 돈이 들어온 경위를 보면 해당 거래의 자금 출처를 조사할 수 있다. 고객이 그동안 재산을 형성한 과정은 더 긴 기간의 사업 수익과 자산 변동 자료에서 살핀다.",
+      "송금 기록에 새 거래처 세 곳이 있는데 청구서는 두 장이다. 두 장의 상호와 금액, 날짜가 실제 송금과 일치한다면 남은 질문은 세 번째 송금의 목적이다. 다음 날 추가 청구서가 들어오면 받은 시각과 대조 결과를 기록한다. 전날의 검토 기록도 당시 알 수 있던 내용대로 남긴다.",
+      "소유 관계가 바뀌거나 이전 자료를 신뢰하기 어려워지면 다음 정기 점검 전에 다시 확인한다. 위험이 높으면 강화된 고객확인(EDD)을 적용해 거래 목적과 자금 출처를 더 확인하고, 추가 승인과 거래 점검의 범위를 정한다. 서류를 더 받았을 때는 어떤 의문을 풀었는지 기록한다.",
+      "가상자산사업자(VASP) 사이의 이전에서는 자산이 이동한 주소와 당사자 정보를 별개로 관리한다. 정보 제공 의무인 트래블룰을 적용하는 거래라면 송금인과 수취인 정보, 상대 사업자가 정보를 받았다는 기록을 같은 이전 건에 연결한다. 아래 예시는 두 기록을 맞추는 방법을 보여 준다.",
+      "2022년 제도 시행 당시의 안내와 2026년 8월 시행령 개정안 의결 자료는 서로 다른 시점을 다룬다. 후자는 금액 기준 폐지 등 변경 사항과 항목별 시행 시점을 설명한다. 실제 이전에는 그날 효력이 있는 조문과 감독 규정을 적용한다.",
     ],
     secondBodyViz: { beforeParagraph: 3, node: <TravelRuleChannelViz /> },
     formulaViz: <OwnershipChainViz />,
     releaseId: "cdd-release",
+    releaseTitle: "확인하지 못한 고객을 그대로 통과시키는지 시험한다",
+    releaseSummary: "고객이 정보 제공을 거부해 고객확인을 할 수 없으면 신규 거래를 거절하고 이미 맺은 거래관계는 종료하며, 의심거래보고 여부도 검토한다. 절차를 바꾸기 전에 이런 사례와 오래된 자료, 실제소유자 오인, 강화된 확인 누락 사례를 기존 절차와 새 절차로 각각 처리해 본다. 검토자와 적용 기준을 기록하고 잘못 접수한 건이 있으면 적용을 멈춰 원인을 고친다.",
     stages: [
-      ["IDENTIFY", "주장과 권한 수집", "자연인·법인·대리인의 identity와 관계 목적을 수집합니다."],
-      ["VERIFY", "독립 원천 대조", "문서·registry·권한·liveness의 source와 시점을 receipt로 남깁니다."],
-      ["OWN", "실제소유자 해소", "지분·지배·대표의 법정 순서를 따라 자연인까지 계산합니다."],
-      ["REFRESH", "EDD와 지속 검토", "위험 원인과 변화 trigger에 비례해 자료·승인·monitoring을 갱신합니다."],
+      ["신청", "누가 왔을까?", "한울무역을 대신해 신청한 사람의 신원을 확인한다."],
+      ["권한", "무엇을 맡겼을까?", "등기와 위임장으로 허용 범위를 확인한다."],
+      ["지분", "누가 소유할까?", "법인 주주의 주주까지 살핀다."],
+      ["지급", "어디에 썼을까?", "매입처와 실제로 대금을 받은 곳을 비교한다."],
     ],
     controls: [
-      ["IDENTITY", "고객이 주장하는 정보", "이름·등록번호·주소·국적·대표와 관계를 수집합니다."],
-      ["VERIFICATION", "독립적으로 맞는지 확인", "Source·발급일·만료·tamper·권한과 reviewer를 기록합니다."],
-      ["BENEFICIAL OWNER", "최종 소유·지배 자연인", "직접·간접 지분과 지배 경로를 기준일과 함께 계산합니다."],
-      ["PROFILE", "목적·자금·예상 행동", "CDD 결과를 monitoring의 비교 기준으로 만들고 변화 시 refresh합니다."],
-      ["TRAVEL RULE", "VASP 이전 정보 동반", "On-chain transfer와 송·수신인 message·상대 VASP receipt를 transaction ID로 연결합니다."],
+      ["신원 확인", "신청인의 이름이 맞을까?", "제출한 자료와 독립적인 자료를 대조한다."],
+      ["실제소유자", "회사를 누가 지배할까?", "지분과 약정, 의결권 자료를 기준일에 맞춰 확인한다."],
+      ["자금 출처", "이번 돈은 어디에서 왔을까?", "계좌 내역과 거래 증빙을 맞춰 본다."],
+      ["거래 점검", "설명에서 무엇이 달라졌을까?", "예상한 상대방과 금액을 실제 지급 내역과 대조한다."],
     ],
     failures: [
-      ["법인 registry는 맞지만 지분 사슬 누락", "대표자만 통과시키지 않고 자연인까지 resolution path를 완성합니다.", "ownership path"],
-      ["고객이 자금 원천 자료 거부", "관계 거절·종료 및 STR 검토를 분리해 승인·기록합니다.", "unable CDD"],
-      ["오래된 주소·대표를 계속 사용", "Risk 주기 외에도 자료 의심·변경 event로 refresh를 강제합니다.", "stale profile"],
-      ["EDD label만 있고 추가 검증 없음", "위험 원인별 question·source·senior approval·monitoring을 확인합니다.", "EDD evidence"],
+      ["전자 신원 확인만 통과했다", "서비스가 확인한 항목을 보고 빠진 권한과 실제소유자, 거래 목적을 더 확인한다.", "확인 범위"],
+      ["대표자가 바뀌었다", "새 등기와 기존 대리권 자료를 대조해 현재 유효한 범위를 기록한다.", "변경일"],
+      ["고객이 자료 제공을 거부했다", "고객확인이 불가능한지 확인하고 그 결과에 따라 거절이나 종료 조치를 취한다. 의심거래보고 여부도 검토한다.", "조치 근거"],
+      ["기존 절차와 결과가 다르다", "같은 자료와 같은 기준일을 썼는지 확인한다. 일부 업무부터 적용하고 문제가 생기면 검증한 이전 절차로 돌아간다.", "복구 조건"],
     ],
-    question: "다단계 법인 구조의 간접 지분은 어떻게 계산하는가?",
-    idea: "한 경로에서 각 단계 지분을 곱하고, 동일 자연인으로 이어지는 독립 경로가 여러 개면 법적 기준과 중복 여부를 확인해 합산합니다.",
-    formula: String.raw`b_{\mathrm{indirect}}=\prod_{j=1}^{k}s_j`,
-    annotatedFormula: String.raw`\underbrace{b_{\mathrm{indirect}}}_{\text{이 경로의 간접 지분}}=\underbrace{\prod_{j=1}^{k}s_j}_{\text{단계별 지분의 곱}}`,
+    question: "김민지는 이 경로로 한울무역 지분의 얼마를 가질까?",
+    idea: "한울무역에서 법인 A가 가진 몫만 따로 보고, 그중 김민지에게 해당하는 비율을 구한다.",
+    formula: "b=\\prod_{j=1}^{k}s_j",
+    annotatedFormula: "b=\\underbrace{s_1}_{\\text{법인 A 몫}}\\times\\underbrace{s_2}_{\\text{김민지 몫}}",
     operations: [
-      { expression: String.raw`\prod_{j=1}^{k}s_j`, annotation: ["법인 고객에서 자연인까지 한 소유 경로의","각 단계 지분율을 곱합니다","한울무역←A 60%, A←김민지 50% → 30%"] },
+      {"expression": "s_1=60/100=0.60", "annotation": "법인 A가 한울무역 지분의 60퍼센트를 갖고 있다."},
+      {"expression": "s_2=50/100=0.50", "annotation": "김민지는 법인 A 지분의 절반을 갖고 있다."},
+      {"expression": "0.60\\times0.50=0.30", "annotation": "한울무역 전체를 기준으로 30퍼센트다."},
     ],
     terms: [
-      { symbol: "s_j", name: "Ownership share at level j", description: "소유 사슬의 j번째 법인이 다음 법인에 가진 지분율입니다." },
-      { symbol: "k", name: "Path depth", description: "법인 고객에서 최종 자연인까지 지나가는 소유 단계 수입니다." },
-      { symbol: "b_{\\mathrm{indirect}}", name: "Indirect ownership", description: "그 한 경로를 통해 자연인이 고객 법인에 갖는 간접 지분율입니다." },
+      {"symbol": "s_j", "name": "단계별 지분", "description": "한 단계에서 다음 주주가 보유한 비율이다. j는 경로 안에서의 순서다."},
+      {"symbol": "k", "name": "단계 수", "description": "이 경로는 한울무역에서 법인 A를 거쳐 김민지까지 두 단계다."},
+      {"symbol": "b", "name": "간접 지분", "description": "한 경로에서 계산한 몫이다. 전체 지배력을 나타내는 값과 구별한다."},
     ],
     assumptions: [
-      "모든 지분은 같은 기준일의 0~1 비율이며 nominee·voting agreement 같은 별도 지배 근거를 따로 검토합니다.",
-      "25% 기준과 실제소유자 확인 순서는 2026-11-02 현재 국내 공식 안내와 적용 법령을 다시 확인합니다.",
-      "지분 계산만으로 실질 지배자·대표자 resolution 단계를 생략하지 않습니다.",
+      "두 법인의 주주 명부가 같은 기준일의 소유 관계를 나타낸다.",
+      "계산에는 한 경로만 쓰며 의결권 약정 등은 별도로 살핀다.",
     ],
-    interpretation: "한울무역←법인 A 60%, A←김민지 50%이면 0.60×0.50=0.30, 즉 간접 30%입니다. 계산 결과와 별도로 registry source, 기준일, 의결권·지배 근거를 함께 보존합니다.",
+    interpretation: "30퍼센트는 25퍼센트보다 5퍼센트포인트 크다. 같은 사람에게 닿는 다른 경로가 있다면 각각 계산하고 중복된 몫이 있는지 확인한다. 명의가 다른 주주와의 약정이나 의결권 자료도 살펴 실제 지배 관계를 확인한다.",
     citations: [
       {
         id: "paper-kofiu-cdd",
         title: "KoFIU · 고객확인제도(CDD)",
         href: KOFIU_CDD,
-        problem: "금융회사가 고객·실제소유자·거래 목적을 확인하고 지속적으로 거래를 이해해야 합니다.",
-        contribution: "국내 CDD·EDD, 실제소유자 확인 순서, 확인 불가 시 조치와 위험기반 절차를 공식 설명합니다.",
-        assumptions: "기관 유형·상품·시점별 구체 의무는 현행 법령·시행령·업무규정을 함께 확인합니다.",
-        scope: "대한민국 금융정보분석원의 고객확인제도 공식 안내입니다.",
-        notClaim: "문서 한 장, 25% 계산 또는 vendor KYC pass가 모든 지배·위험 확인을 끝낸다는 뜻은 아닙니다.",
+        problem: "고객의 신원과 실제소유자, 거래 목적을 확인하고 계속해서 거래 내역을 검토한다.",
+        contribution: "국내 고객확인과 강화된 확인, 실제소유자를 확인하는 순서와 고객확인이 불가능할 때의 조치를 설명한다.",
+        assumptions: "지분 확인 사례의 기준일은 2026년 11월 2일이다. 적용 대상과 예외는 거래 시점의 법령과 업무 규정에서 확인한다.",
+        scope: "금융정보분석원이 국내 금융회사 등의 고객확인 절차와 실제소유자 확인 순서를 설명한 자료다.",
+        notClaim: "한 가지 문서나 지분 계산으로 모든 확인을 마칠 수 없다.",
       },
       {
         id: "paper-fatf-digital-id",
-        title: "FATF · Guidance on Digital Identity",
+        title: "국제자금세탁방지기구 디지털 신원 확인 지침",
         href: FATF_DIGITAL_ID,
-        problem: "Digital identity를 CDD에 사용할 때 assurance와 위험을 신뢰 가능한 방식으로 평가해야 합니다.",
-        contribution: "Reliable independent source, assurance level, governance와 risk-based use의 판단 틀을 제공합니다.",
-        assumptions: "Digital-ID system의 기술·법적 assurance와 기관의 customer-risk context를 실제로 평가합니다.",
-        scope: "FATF Recommendation 10 CDD에 digital identity를 적용하는 공식 guidance입니다.",
-        notClaim: "생체인증·liveness·한 vendor 결과가 실제소유자, 목적, 자금 원천이나 지속 monitoring을 대신하지 않습니다.",
+        problem: "전자 신원 확인 수단을 어떤 경우에 신뢰할 수 있을지 평가한다.",
+        contribution: "자료의 독립성과 신뢰도, 신원 확인 체계의 관리 방법을 다룬다.",
+        assumptions: "실제 사용한 기술의 신뢰 수준과 고객별 위험을 검토한다.",
+        scope: "국제자금세탁방지기구 권고사항 제10항을 디지털 신원 확인에 적용하는 지침이다.",
+        notClaim: "신원 확인 서비스를 써도 실제소유자와 목적, 자금 출처는 따로 확인하고 이후 거래를 계속 살펴야 한다.",
       },
       {
         id: "paper-fsc-travel-rule",
         title: "금융위원회 · 특정금융정보법상 Travel Rule 시행 안내",
         href: FSC_TRAVEL_RULE,
-        problem: "VASP 간 가상자산 이전에 송·수신인 정보를 함께 전달하고 보존해야 합니다.",
-        contribution: "2022-03-25 시행 당시 적용대상, 제공정보·시기, 보존과 해외·개인지갑 경계를 공식 설명합니다.",
-        assumptions: "2026-11-02의 실제 시행 조문과 이후 효력이 생기는 개정 조항, 상대 VASP·개인지갑 정책을 별도로 확인합니다.",
-        scope: "대한민국 Travel Rule 최초 시행 구조를 설명하는 금융위원회 공식 자료입니다.",
-        notClaim: "2022년 금액 기준·해외 이전 절차가 이후 개정 없이 현재도 동일하거나 on-chain 주소가 identity를 증명한다는 뜻은 아닙니다.",
+        problem: "사업자 사이에서 가상자산을 이전할 때 송금인과 수취인 정보를 해당 거래와 연결한다.",
+        contribution: "2022년 시행 당시 대상과 제공할 정보, 시점과 보관 방법을 설명한다.",
+        assumptions: "2026년 8월 14일의 거래를 검토할 때는 그날 시행 중인 규정과 이후 바뀌는 항목의 시행일을 나눠 확인한다.",
+        scope: "제도 도입 당시 국내 기준을 설명한 안내다.",
+        notClaim: "당시의 금액 기준과 절차가 이후 거래에도 그대로 적용된다고 단정하지 않는다.",
       },
       {
         id: "paper-kofiu-vasp-2026",
-        title: "금융정보분석원 · 2026 특정금융정보법 시행령 개정안 의결",
-        href: KOFIU_VASP_2026,
-        problem: "Travel Rule 기준과 해외 VASP·개인지갑 거래 통제가 바뀌는 시점과 내용을 구분해야 합니다.",
-        contribution: "2026-08-11 의결된 기준금액 폐지, 해외 VASP·개인지갑 위험기반 거래 통제와 고객확인 명확화, 조항별 시행 시점을 공식 설명합니다.",
-        assumptions: "의결 발표와 실제 효력 발생을 같은 날짜로 보지 않고 거래 시점의 공포문·시행 조문·감독규정을 확인합니다.",
-        scope: "2026년 개정안의 공식 정책 설명과 예정된 시행 경계입니다.",
-        notClaim: "발표된 모든 변경이 2026-11-02 현재 이미 시행 중이거나 모든 개인지갑 거래가 일률적으로 금지된다는 뜻은 아닙니다.",
+        title: "금융위원회 특정금융정보법 시행령 2026년 개정 안내",
+        href: FSC_VASP_2026,
+        problem: "가상자산 이전 정보 제공 기준이 언제 어떻게 달라지는지 살핀다.",
+        contribution: "금액 기준 폐지와 해외 사업자 및 개인지갑 관련 절차, 항목별 시행 시기를 설명한다.",
+        assumptions: "거래 시점의 공포문과 부칙, 감독 규정을 확인한다.",
+        scope: "2026년 8월 11일 의결 당시의 공식 설명이다.",
+        notClaim: "모든 변경 사항이 의결 당일에 곧바로 적용된다고 볼 수 없다.",
       },
     ],
   },
   "aml-rba-deep": {
     key: "aml-rba-deep",
-    eyebrow: "Risk-based approach · 위험을 통제 강도로 번역하기",
-    title: "RBA는 고객을 한 숫자로 줄이는 일이 아니라 위험 원인과 비례하는 통제를 선택하는 과정이다",
-    lead:
-      "같은 해외송금이라도 고객, 상품, 채널, 지역, 실제소유구조와 거래 목적에 따라 노출과 필요한 통제가 달라집니다. 한울무역 사례에서는 복잡한 간접 소유와 예상 밖 해외 분할송금이 어떤 시나리오의 가능성·영향을 높이는지 설명하고, 추가 자료·승인·monitoring이 그 위험을 얼마나 줄일지 근거로 남깁니다.",
-    boundary:
-      "Inherent risk는 통제 전 노출, control effectiveness는 통제가 실제로 줄이는 정도, residual risk는 통제 뒤 남은 위험입니다. Risk appetite은 경영진이 허용 가능한 범위를 정하는 governance 결정입니다. 이들은 detector score나 고객 유죄 확률이 아니며, 단일 합계가 법적 의무를 지우지 않습니다.",
+    eyebrow: "위험 평가와 대책의 효과",
+    title: "처음 값이 같은데 왜 둘째 상황부터 살펴볼까?",
+    lead: "한울무역의 검토를 맡았다. 처음에는 위험의 크기가 같은 두 상황에서 예방 조치를 한 뒤 4와 7.5가 남았다. 어디부터 다시 확인할까?",
+    boundary: "위험기반접근법(RBA)은 조직이 감당할 위험과 실제로 줄일 수 있는 위험을 비교하는 방법이다. 어떤 고객과 상품, 지역과 거래 경로에 더 많은 시간과 인력을 배정할지 판단한다. 개별 거래의 보고 요건은 해당 거래의 자료로 따로 판단한다.",
     firstId: "risk-model-input",
-    firstTitle: "상품·고객·지역·채널을 구체적인 자금세탁 시나리오와 관측값으로 바꾼다",
+    firstTitle: "비교할 두 상황에 관찰 기간과 근거를 붙인다",
     firstBody: [
-      "전사 위험평가(EWRA)는 고객 수를 세는 문서가 아니라 어떤 상품·채널에서 어떤 행위자가 어떤 경로로 자금을 이동·은닉할 수 있는지 scenario를 씁니다. 각 scenario에 population, transaction value, jurisdiction, anonymity, velocity, ownership complexity와 historical case를 연결하고 source·기간·coverage·missingness를 기록합니다.",
-      "Likelihood와 impact는 관측 가능한 근거와 단위를 가져야 합니다. 낮음·중간·높음 ordinal label은 순서는 있지만 간격이 같다는 뜻이 아니므로 임의로 1·2·3을 더해 정밀 확률처럼 읽지 않습니다. 모델 score는 rank나 triage에 쓸 수 있지만 법적 threshold·EDD·STR 의무는 별도 규칙과 사람 판단으로 유지합니다.",
-      "Control inventory에는 CDD source, approval, rule, model, sanctions screening, case review와 교육을 넣고 owner·population·실패 mode·evidence를 붙입니다. ‘정책 있음’을 effectiveness 100%로 두지 않고 sample replay, override, backlog, false negative, stale data와 incident를 통해 실제 작동을 검증합니다.",
+      "첫째 상황은 한울무역을 실제로 지배하는 사람을 잘못 파악해 필요한 확인을 빠뜨리는 경우다. 주주 자료와 지배 구조를 대조한다. 둘째는 해외 송금 상품을 새 경로로 접수하면서 중요한 거래를 검토하지 못하는 경우다. 관련 지역, 송금 기록과 해당 경로에 남는 접수 내역을 확인한다.",
+      "같은 기간에 같은 유형의 거래를 관찰했는지 확인한다. 자료에 없는 값도 따로 표시한다. 고객의 소유 관계가 비어 있는데 낮은 위험으로 채우면 확인이 더 필요한 곳을 놓치기 쉽다. 담당자를 지정하고 필요한 자료와 재검토 시점을 기록한다.",
+      "위험이 낮음, 중간, 높음에 1과 2와 3을 붙이면 순서를 표시할 수 있다. 하지만 중간과 높음의 차이가 낮음과 중간의 차이와 같다고 볼 근거는 없다. 다음 예제는 순서에 붙인 숫자 대신 같은 기준으로 추정한 가능성과 영향을 쓴다.",
     ],
     secondId: "proportional-controls",
-    secondTitle: "위험이 높으면 강화하고 확립된 낮은 위험에는 허용된 범위에서 간소화한다",
+    secondTitle: "조치의 강도와 실제 효과를 함께 확인한다",
     secondBody: [
-      "FATF의 비례성은 모든 고객에게 최대 통제를 적용한다는 뜻이 아닙니다. 높은 위험에는 EDD·senior approval·더 촘촘한 monitoring을 적용하고, 낮은 위험이 신뢰할 만하게 확립된 경우에만 법과 정책이 허용하는 간소화 조치를 사용합니다. 확인하지 않은 위험을 낮음으로 기본 설정하지 않습니다.",
-      "한울무역에는 indirect owner source와 해외 상대방 invoice, 자금 원천을 추가하고, 분할송금 pattern의 case threshold와 review SLA를 강화할 수 있습니다. 반면 이미 법으로 요구되는 실제소유자 확인이나 STR 의무를 residual score가 낮다는 이유로 생략할 수 없습니다. 통제마다 해결하는 scenario와 남는 blind spot을 명시합니다.",
-      "모델·정책 변경은 time-based holdout과 고객·지역·상품 slice에서 base와 candidate를 비교합니다. High-risk miss, alert precision, case age, customer friction, analyst capacity, override와 drift를 같이 보고 owner가 canary·rollback을 승인합니다. Score cutoff를 정한 calibration data와 같은 data로 성능을 확정하지 않습니다.",
+      "위험이 크면 강화된 고객확인과 상급자 승인, 추가 거래 점검이 필요한지 살핀다. 기본 절차를 줄이려면 위험이 낮다는 근거가 충분하고 관련 법령과 정책이 허용하는지 확인한다. 어떤 경우에도 점수만으로 필수 의무를 생략하지 않는다.",
+      "첫째 상황에서는 소유 관계 자료를 대조하는 절차로 처음 값의 60퍼센트를 줄였다고 가정한다. 둘째에서는 새 경로의 자료를 점검해 25퍼센트를 줄였다. 이 비율을 실제 업무에 쓸 때는 비교할 집단과 기간을 맞추고 누락된 자료가 추정에 미친 영향도 확인한다.",
+      "지난달 거래로 경보 기준을 조정했다면 이번 달 자료를 보기 전에 그 기준을 고정한다. 이번 달 자료에서 보고 결과를 알고 난 뒤 기준을 고쳤다면 다음 기간의 자료로 다시 시험한다. 상품과 지역별 차이, 거래 구성의 변화도 기록한다.",
+      "재현율은 검토해야 했던 거래 중 찾아낸 비율이고 정밀도는 경보가 울린 거래 중 실제로 검토가 필요했던 비율이다. 중요한 거래를 더 찾았어도 담당자가 감당하지 못하면 대기 시간이 길어진다. 사람이 판단을 바꾼 이유와 고객이 추가 확인에 쓴 시간도 함께 살핀다.",
     ],
     secondBodyViz: { beforeParagraph: 0, node: <ProportionalBranchViz /> },
     formulaViz: <ResidualExposureViz />,
     releaseId: "rba-release",
+    releaseTitle: "경보가 하루 120건인데 100건만 끝낼 수 있다면",
+    releaseSummary: "같은 집단으로 시험한 두 규칙의 판, 법령과 시행일, 실제 평가 결과와 담당 인력을 남긴다. 담당자와 승인자를 정하고 제한된 범위부터 적용한다. 검토 기한을 지키기 어렵거나 고객 불편이 커지면 범위 확대를 멈추고 확인해 둔 이전 모델과 정책으로 돌아간다.",
     stages: [
-      ["SCENARIO", "행위자·경로·피해", "구체 자금세탁 시나리오와 population·source를 정의합니다."],
-      ["MEASURE", "가능성·영향·불확실성", "단위·기간·coverage와 missingness를 보존합니다."],
-      ["CONTROL", "위험에 비례한 조치", "시나리오별 CDD·승인·monitoring과 남은 blind spot을 연결합니다."],
-      ["REVIEW", "검증·승인·갱신", "Independent challenge, drift, canary·rollback과 effective date를 기록합니다."],
+      ["첫째", "소유 관계", "지배 구조를 확인하지 못한 경우를 찾는다."],
+      ["둘째", "접수 경로", "거래 절차가 바뀌며 빠진 기록을 찾는다."],
+      ["비교", "대책의 효과", "각 대책을 적용한 뒤 남은 위험을 비교한다."],
+      ["결정", "점검 순서", "추정의 한계와 담당자의 검토 여력을 확인한다."],
     ],
     controls: [
-      ["INHERENT", "통제 전 노출", "고객·상품·지역·채널의 구체 scenario와 population으로 설명합니다."],
-      ["MITIGATION", "통제가 줄이는 부분", "Design 존재가 아니라 sample·failure replay에서 실제 effectiveness를 봅니다."],
-      ["RESIDUAL", "통제 뒤 남는 위험", "불확실성과 blind spot을 포함하고 법적 의무 면제로 쓰지 않습니다."],
-      ["APPETITE", "누가 무엇을 허용하는가", "경영진 승인·exception·기한·owner·escalation을 기록합니다."],
+      ["고유위험", "조치 전에는 얼마였을까?", "예방 대책을 고려하기 전의 가능성과 영향을 추정한다."],
+      ["통제 효과", "대책으로 얼마나 줄였나?", "대책을 시험한 자료로 줄어든 비율을 추정한다."],
+      ["잔여위험", "지금 얼마나 남았을까?", "조치를 적용하고도 남은 부분을 확인한다."],
+      ["위험감수수준", "어디까지 받아들일까?", "조직이 받아들일 범위를 정하고 그 범위를 넘으면 대책을 보완한다."],
     ],
     failures: [
-      ["모든 missing 값을 low risk로 대체", "Unknown을 별도 상태로 두고 자료 보완·제한·review로 보냅니다.", "missingness"],
-      ["고위험 recall은 오르지만 queue가 붕괴", "Capacity·case age·severity routing과 staged rollout을 함께 설계합니다.", "operability"],
-      ["같은 표본으로 cutoff 선택·확정", "Calibration과 independent holdout을 분리하고 time slice drift를 봅니다.", "evaluation leak"],
-      ["Residual score가 낮아 CDD 생략", "법정 의무와 model-based control intensity를 분리해 fail closed합니다.", "legal floor"],
+      ["실제소유자 자료가 빠졌다", "미확인으로 두고 담당자가 자료를 보완하거나 필요한 제한을 검토한다.", "누락 항목"],
+      ["검토할 건이 쌓인다", "하루 120건 중 100건을 끝내면 20건이 남는다. 위험도와 기한에 따라 우선순위를 정하고 추가 인력을 검토한다.", "대기 시간"],
+      ["시험 자료로 기준을 정했다", "해당 자료를 기준 조정용으로 다시 분류한다. 새 기간의 자료로 성능을 확인한다.", "기간별 표본"],
+      ["한 상품의 성능만 떨어진다", "상품별 누락과 불편을 따로 확인하고 적용 범위를 재검토한다.", "유형별 결과"],
     ],
-    question: "여러 시나리오의 잔여 노출을 내부 planning model로 어떻게 비교하는가?",
-    idea: "각 시나리오의 가능성과 영향에 통제가 줄이는 비율을 적용해 합산하되, 불확실성과 법적 최소 의무를 별도로 유지합니다.",
-    formula: String.raw`R_{\mathrm{res}}=\sum_{s=1}^{n}p_sL_s(1-m_s)`,
-    annotatedFormula: String.raw`R_{\mathrm{res}}=\sum_{s=1}^{n}\underbrace{p_s}_{\text{발생 가능성}}\underbrace{L_s}_{\text{영향}}\underbrace{(1-m_s)}_{\text{통제 뒤 남는 비율}}`,
+    question: "두 상황에 남은 위험을 같은 단위로 합하면 얼마일까?",
+    idea: "먼저 발생 가능성과 영향을 곱한다. 그 값에서 조치 뒤에 남은 비율만큼을 구해 더한다.",
+    formula: "R=\\sum_{s=1}^{n}p_sL_s(1-m_s)",
+    annotatedFormula: "\\begin{aligned}r_s&=\\underbrace{p_s L_s}_{\\text{조치 전}}\\underbrace{(1-m_s)}_{\\text{남은 비율}}\\\\[3pt]R&=\\sum_{s=1}^{n}r_s\\end{aligned}",
     operations: [
-      { expression: String.raw`p_sL_s`, annotation: ["시나리오별 가능성×영향이 통제 전 노출","(0.10, 100) → 10, (0.05, 200) → 10"] },
-      { expression: String.raw`(1-m_s)`, annotation: ["검증된 통제 효과 m을 빼고 남는 비율","10×0.40=4, 10×0.75=7.5"] },
-      { expression: String.raw`\sum_{s=1}^{n}`, annotation: ["시나리오 잔여를 더한 내부 비교 지표","4+7.5 = 11.5, 법적 의무 면제 근거 아님"] },
+      {"expression": "0.10\\times100\\times(1-0.60)=4", "annotation": "첫째는 10에서 60퍼센트를 줄였다."},
+      {"expression": "0.05\\times200\\times(1-0.25)=7.5", "annotation": "둘째는 10에서 25퍼센트를 줄였다."},
+      {"expression": "4+7.5=11.5", "annotation": "둘째의 값이 3.5만큼 크다."},
     ],
     terms: [
-      { symbol: "s", name: "Risk scenario", description: "행위자·경로·상품·피해가 구체화된 하나의 자금세탁 위험 시나리오입니다." },
-      { symbol: "p_s", name: "Scenario likelihood", description: "정한 기간에 시나리오가 발생할 추정 가능성입니다." },
-      { symbol: "L_s", name: "Scenario impact", description: "손실·규제·고객·운영 영향을 같은 내부 단위로 환산한 값입니다." },
-      { symbol: "m_s", name: "Mitigation effectiveness", description: "검증된 통제가 해당 시나리오 노출을 줄이는 0~1 추정 비율입니다." },
-      { symbol: "R_{\\mathrm{res}}", name: "Residual exposure index", description: "모델 전제 아래 비교에 쓰는 내부 잔여 노출 지표입니다." },
+      {"symbol": "s", "name": "상황 번호", "description": "첫째와 둘째를 구분한다. n은 비교하는 상황의 수다."},
+      {"symbol": "p_s", "name": "발생 가능성", "description": "정한 기간에 해당 상황이 생길 것으로 추정한 확률이다."},
+      {"symbol": "L_s", "name": "영향", "description": "그 상황의 피해를 같은 내부 단위로 표현한 값이다."},
+      {"symbol": "m_s", "name": "조치 효과", "description": "처음 위험에서 대책이 줄인 비율이다. 0과 1 사이의 값으로 둔다."},
+      {"symbol": "r_s", "name": "남은 값", "description": "각 상황에 조치를 적용한 뒤 남은 위험의 크기다."},
+      {"symbol": "R", "name": "내부 비교 지표", "description": "같은 기준으로 구한 남은 값을 합한 결과다."},
     ],
     assumptions: [
-      "p, L, m의 기간·population·단위와 confidence range를 고정하고 서로 겹치는 scenario의 이중 합산을 점검합니다.",
-      "m은 정책 존재가 아니라 sample·negative test·override·backlog를 포함한 관측 근거에서 추정합니다.",
-      "이 값은 고객의 범죄 확률·STR threshold·법적 의무 면제나 서로 다른 단위의 정밀 화폐값이 아닙니다.",
+      "두 상황에서 겹치는 피해를 중복해서 세지 않는다고 가정한다.",
+      "확률과 영향, 대책의 효과는 계산을 위한 가상의 수치다.",
     ],
-    interpretation: "두 scenario가 각각 (p,L,m)=(0.10,100,0.60), (0.05,200,0.25)이면 잔여 지표는 4+7.5=11.5입니다. 두 번째가 더 큰 잔여 기여를 보이므로 추가 통제를 검토하되 confidence와 법적 의무를 함께 봅니다.",
+    interpretation: "둘째의 값이 7.5로 더 크다. 우선 새 접수 경로에서 놓치는 거래를 살핀다. 합계 11.5는 내부 비교에 쓰는 값으로, 어느 고객의 범죄 확률이나 법적 보고 요건을 나타내지 않는다.",
     citations: [
       {
         id: "paper-fatf-rba-recommendation",
-        title: "FATF Recommendations · Recommendation 1 and proportionality",
+        title: "국제자금세탁방지기구 권고사항 제1항",
         href: FATF_RECOMMENDATIONS,
-        problem: "위험의 성격과 수준에 맞는 조치를 적용하면서 낮은 위험의 허용 가능한 간소화도 구분해야 합니다.",
-        contribution: "Recommendation 1과 2025 개정이 risk-based·proportionate measures의 국제 기준을 제공합니다.",
-        assumptions: "위험이 신뢰할 수 있게 식별·평가됐고 국내법의 mandatory measure와 금지 범위를 우선합니다.",
-        scope: "국가·감독기관·금융기관에 적용되는 FATF RBA의 상위 표준입니다.",
-        notClaim: "모든 고객에 같은 score, 가중치, threshold를 쓰거나 lower-risk 판단만으로 CDD·STR 의무를 없애지 않습니다.",
+        problem: "자금세탁과 테러자금조달의 위험에 맞게 조치의 강도를 정한다.",
+        contribution: "2025년 개정한 권고사항 제1항에서 위험에 비례해 조치의 강도를 정하는 원칙을 살핀다.",
+        assumptions: "국내에서 반드시 지킬 조치와 위험이 낮을 때 허용되는 절차를 확인한다.",
+        scope: "국제자금세탁방지기구 권고사항 제1항을 중심으로 살핀다.",
+        notClaim: "모든 기관에 적용할 점수와 가중치, 경계값을 정하지 않는다.",
       },
       {
         id: "paper-fatf-rba-banking",
-        title: "FATF · Risk-Based Approach for the Banking Sector",
+        title: "국제자금세탁방지기구 은행 부문 위험기반접근법 지침",
         href: FATF_RBA,
-        problem: "은행이 고객·상품·채널·지역 위험을 governance와 실제 통제 강도로 번역해야 합니다.",
-        contribution: "위험 식별·평가, mitigation, internal control과 supervision에 관한 sector guidance를 제공합니다.",
-        assumptions: "기관 규모·복잡성·상품과 관할 규제를 반영하고 guidance의 발행 시점 이후 개정도 확인합니다.",
-        scope: "Banking-sector RBA를 설계·감독하는 일반 원칙과 사례입니다.",
-        notClaim: "예시 risk factor나 matrix가 최신 국내 규정, VASP 특성 또는 실제 effectiveness 검증을 대신하지 않습니다.",
+        problem: "은행에서 위험을 파악한 뒤 어떤 대책을 적용하고 누가 관리할지 검토한다.",
+        contribution: "위험의 식별과 평가, 완화 조치와 내부 관리 방법을 다룬다.",
+        assumptions: "대상 기관과 상품, 지역의 차이와 발행 이후 달라진 기준을 확인한다.",
+        scope: "은행 부문에서 위험기반접근법을 적용할 때 참고하는 지침이다.",
+        notClaim: "국내 가상자산사업자에게 적용할 의무와 대책의 실제 효과를 따로 확인해야 한다.",
       },
     ],
   },
   "aml-str-reporting": {
     key: "aml-str-reporting",
-    eyebrow: "STR · alert에서 설명 가능한 보고와 receipt까지",
-    title: "의심거래보고는 점수를 전송하는 일이 아니라 합리적 의심의 사실과 추론을 재현하는 일이다",
-    lead:
-      "한울무역의 해외 분할송금 alert를 봅니다. Rule hit 자체는 STR이 아닙니다. Analyst는 원거래, CDD profile, 실제소유자, 상대방, invoice와 관련 계정을 시간순으로 검토해 정상 설명과 모순되는 사실을 정리합니다. 지정된 책임자가 합리적 의심 근거를 승인하면 FIU에 지체 없이 제출하고 receipt와 보존 record를 남깁니다.",
-    boundary:
-      "Alert는 기계나 규칙이 만든 조사 후보, case는 사람이 검토하는 작업 record, STR은 법적 요건에 따라 FIU에 제출한 보고입니다. 신고는 수사기관의 유죄 판정이 아니고, 거래 차단·계정 종료·자산 동결도 아닙니다. SAR은 해외 문헌에서 쓰는 유사 용어지만 이 글은 국내 STR 경계를 기준으로 씁니다.",
+    eyebrow: "의심거래보고의 근거와 기록",
+    title: "세 번째 청구서에는 왜 다른 이름이 적혔을까?",
+    lead: "한울무역이 뒤늦게 낸 세 번째 청구서에 돈을 받은 곳과 다른 이름이 적혀 있다. 어떤 사실을 확인했고 어느 부분을 더 살펴야 하는지 적어 보자.",
+    boundary: "의심거래보고(STR)를 검토할 때는 거래 기록에서 읽은 사실과 그 사실에서 내린 판단을 나눠 적는다. 보고 여부를 결정하고 승인된 자료를 보낸 뒤에도 접수 결과와 근거를 확인할 수 있어야 한다. 아래 상호와 금액은 모두 가상의 사례다.",
     firstId: "alert-case-decision",
-    firstTitle: "Alert를 raw transaction과 고객 맥락이 있는 case로 바꾸고 합리적 의심의 근거를 적는다",
+    firstTitle: "자료에서 확인한 두 이름과 고객의 설명을 구분한다",
     firstBody: [
-      "Case에는 alert ID, rule/model revision, customer와 account, 원 transaction ID·timestamp·amount·counterparty, CDD profile snapshot과 analyst를 연결합니다. 한울무역의 월 5천만 원 국내 지급 profile과 해외 신규 상대방 분할송금의 차이를 시간순으로 제시하고, invoice·자금 원천·관련 계정·과거 거래를 확인합니다.",
-      "Narrative는 ‘수상하다’ 대신 누가, 언제, 얼마를, 누구에게, 어떤 방식으로 거래했고 무엇이 known profile과 달랐는지, 어떤 설명·자료를 확인했으며 왜 충분하지 않았는지를 씁니다. 사실과 추론을 분리하고 source transaction과 document reference를 붙입니다. Detector score나 typology 이름만 복사하지 않습니다.",
-      "Decision maker는 close, 추가 정보, monitoring 강화, STR 제출과 별도 계정·거래 조치를 각각 권한과 근거로 결정합니다. STR 제출 여부는 need-to-know로 제한합니다. 고객 문의에는 신고 사실을 드러내지 않는 승인 문구를 사용하되 정상 고객 서비스와 법적 권리까지 무조건 막지 않습니다.",
+      "한울무역은 6월 3일 한강상사에 300만 원을 보냈다. 6월 4일 제출한 300만 원짜리 청구서의 발행인은 솔빛상사다. 검토 기록에 이 두 문장을 적고 각각의 근거인 송금 기록과 청구서 번호를 붙인다.",
+      "한울무역은 한강상사가 솔빛상사를 대신해 돈을 받았다고 설명했다. 이 설명을 들었다는 사실은 기록할 수 있다. 실제로 수령 권한을 맡겼는지는 별도 문제다. 담당자는 계약 내용과 결제 조건, 기존에 파악한 거래 목적을 대조한다.",
+      "현재 자료만으로는 대리 수령 관계를 확인하기 어려워 매입 대금이라는 설명이 충분히 뒷받침되지 않는다고 판단했다. 이것은 검토자의 추론이다. 근거가 추가되면 판단이 어떻게 달라지는지도 남긴다. 상호가 다르다는 한 가지 사실만으로 보고 여부를 결론 내리지 않는다.",
+      "특정금융정보법 제4조는 거래 재산이 불법재산이라고 의심할 만한 합당한 근거가 있는 등 법에서 정한 경우 금융회사 등이 금융정보분석원장에게 지체 없이 보고하도록 정한다. 필요한 요건이 충족된 경우 추가 자료를 기다리느라 보고를 늦춰서는 안 된다. 보고가 곧 수사 개시나 유죄 판단을 뜻하지는 않는다.",
+    ],
+    secondId: "report-evidence-confidentiality",
+    secondTitle: "한 번 보낸 문서에는 어떤 결과가 돌아올까?",
+    secondBody: [
+      "다음은 기관 내부에서 중복 전송을 막고 처리 결과를 남기는 설계 예시다. 같은 문서의 중복 제출을 막기 위해 문서마다 고유한 번호를 두고, 실제 전송 시도는 별도로 센다. 보고가 필요한 별도 상황을 가정한다. 승인한 문서의 판과 검토자, 승인자, 전송 시각, 보낸 자료의 해시값과 시도 번호를 한 건에 모은다. 해시값은 두 자료의 내용이 같은지 대조하는 데 쓴다. 실제 접수 확인 방식은 기관에 적용되는 절차를 따른다.",
+      "전송 뒤 응답이 없으면 접수 여부를 아직 모르는 상태다. 담당자에게 즉시 알리고 지정된 절차로 이전 시도의 결과를 확인한다. 접수됐다면 접수 기록을 연결한다. 반려됐다면 사유를 확인해 수정한 내용을 승인받고 정해진 절차로 신속히 처리한다. 내부에 붙인 번호만으로 상대 기관의 중복 처리를 막을 수 있다고 가정하지 않는다.",
+      "법 제4조 제6항은 법에서 정한 예외를 제외하고 보고하려는 사실이나 보고한 사실을 거래 상대방 등에게 누설하는 것을 금지한다. 일반 상담 업무에 불필요한 보고 정보는 서버에서 분리한다. 겉으로 보이는 화면에 더해 응답 자료와 내려받기 파일, 일반 업무 기록을 확인한다.",
+      "법 제5조의4에 따른 의무 이행 관련 자료와 정보는 해당 금융거래 등의 관계가 종료한 때부터 5년간 보존한다. 보고서를 쓴 날과 거래관계가 끝난 날은 다를 수 있다. 자료별 적용 범위와 거래 유형에 따른 종료 시점, 별도의 법적 보존 근거를 확인한다. 보존해야 할 자료는 권한을 제한해 보호하고 복구 시험을 한다.",
     ],
     secondBodyViz: { beforeParagraph: 1, node: <FilingStateViz /> },
-    secondId: "report-evidence-confidentiality",
-    secondTitle: "제출 payload·증거 reference·confidentiality·보존과 재전송 상태를 하나의 receipt로 닫는다",
-    secondBody: [
-      "제출 전 기관·고객·거래·합리적 의심 근거와 첨부·reference의 필수 field, 날짜·금액·통화·식별자 일관성을 검증합니다. Raw evidence는 변경하지 않고 normalized view와 narrative revision을 분리합니다. Reviewer·approver, 제출 schema와 endpoint generation을 case decision에 고정합니다.",
-      "Submit은 external effect입니다. Attempt ID와 idempotency key를 만들고 accepted, rejected, unknown을 구분합니다. Timeout 뒤 blind resend하지 않고 FIU acknowledgement나 조회 절차로 reconcile합니다. Accepted receipt가 있어야 filed로 전이하고, reject는 schema·authority reason을 고친 새 revision으로 다시 승인합니다.",
-      "관련 고객·거래·보고·검토 근거와 증빙은 현행 법령과 기관 정책이 요구하는 기간·무결성·접근통제로 보존합니다. 국내 특정금융정보법 체계의 신고 관련 자료는 5년 보존 요구를 현재 조문과 함께 확인하고, legal hold나 다른 의무가 더 길 수 있음을 별도 기록합니다. STR 존재와 내용은 최소 권한으로 제한하고 access·export를 감사합니다.",
-    ],
     releaseId: "str-release",
+    releaseTitle: "접수한 기록을 남긴 채 이전 절차로 돌아갈 수 있을까?",
+    releaseSummary: "시험용 거래와 모의 접수처를 두고 이전 절차와 새 절차로 같은 사례를 처리한다. 문서의 형식과 적용 법령을 확인하고 설명의 근거, 중복 접수와 권한 없는 조회를 점검한다. 문제가 생기면 새 절차를 중단하고 담당자에게 즉시 알린다. 이전 방식으로 돌아가도 이미 접수된 건과 미확인 건의 기록은 유지한다.",
     stages: [
-      ["ALERT", "조사 후보", "Rule/model reason과 원 transaction을 보존하되 의심 확정으로 부르지 않습니다."],
-      ["CASE", "사실·맥락·반증 검토", "CDD profile, 실제소유자, 설명, 관련 거래와 source를 timeline으로 묶습니다."],
-      ["DECIDE", "합리적 의심과 승인", "Close·보완·STR·별도 조치를 독립 권한과 reason으로 기록합니다."],
-      ["FILE", "제출·receipt·보존", "Schema, idempotency, acknowledgement, confidentiality와 retention을 닫습니다."],
+      ["인계", "세 번째 대금", "결제 기록과 한울무역의 매입 목적을 확인한다."],
+      ["대조", "다른 두 이름", "돈을 받은 회사와 청구한 회사의 상호를 비교한다."],
+      ["판단", "대리 수령 설명", "설명과 맞는 자료와 확인하지 못한 부분을 기록한다."],
+      ["보고", "요건과 처리 결과", "권한이 있는 담당자가 결정하고 제출한 건은 접수를 확인한다."],
     ],
     controls: [
-      ["FACT", "원장·CDD에서 직접 확인", "Transaction ID·time·amount·party·profile snapshot과 source를 보존합니다."],
-      ["INFERENCE", "사실에서 도출한 의심", "설명과 모순, pattern, 연결 관계를 쓰고 확정 사실과 섞지 않습니다."],
-      ["AUTHORITY", "누가 무엇을 결정하는가", "Analyst recommendation, approver filing, 별도 hold/freeze owner를 구분합니다."],
-      ["RECEIPT", "외부 제출 결과", "Attempt·payload hash·accepted/rejected/unknown·acknowledgement를 case에 연결합니다."],
+      ["사실", "기록에서 무엇을 읽었나?", "한강상사에 송금했고 솔빛상사가 청구했다."],
+      ["설명", "고객이 무엇이라고 했나?", "한강상사가 대금을 대신 받는다고 설명했다."],
+      ["추론", "어떤 근거가 더 필요한가?", "두 업체의 약정이 확인되는지에 따라 설명을 평가한다."],
+      ["권한", "누가 결과를 남길 수 있나?", "검토와 승인, 별도의 거래 조치에 필요한 권한을 구분한다."],
     ],
     failures: [
-      ["Rule hit만 복사한 narrative", "사실·profile mismatch·확인한 설명·추론·source reference를 다시 작성합니다.", "quality reject"],
-      ["Timeout 뒤 같은 보고 두 번 전송", "Attempt ID·idempotency·ack 조회로 unknown을 reconcile합니다.", "duplicate guard"],
-      ["영업 화면에 STR flag 노출", "Need-to-know field·API·export·log access를 최소화하고 negative test합니다.", "tipping-off"],
-      ["보고는 됐지만 transaction source가 삭제", "Retention manifest·immutable digest·restore test와 access audit를 확인합니다.", "evidence loss"],
+      ["보고 사유에 점수만 있다", "누가 언제 얼마를 보냈는지와 무엇을 의심하는지 적고 검토한 자료를 연결한다.", "문서 검토"],
+      ["응답이 늦어 두 번 보냈다", "기존 시도 번호로 처리 결과를 대조하고 중복 여부를 담당자가 확인한다.", "전송 기록"],
+      ["상담 화면에서 보고 사실이 보인다", "잘못된 접근을 즉시 제한하고 노출 범위를 조사한다. 권한 없는 계정으로 화면과 응답 자료를 다시 시험한다.", "접근 기록"],
+      ["원거래 자료를 찾을 수 없다", "보존 대상과 기간을 확인해 승인된 사본을 복구한다. 문서의 각 판과 원자료가 맞는지 대조한다.", "복구 결과"],
     ],
-    question: "승인된 STR을 외부 제출해 filed 상태로 바꿀 최소 조건은 무엇인가?",
-    idea: "합리적 의심 결정, 완전한 narrative, 추적 가능한 evidence, confidentiality와 authority가 모두 있어야 제출하며, accepted receipt가 있어야 filed로 기록합니다.",
-    formula: String.raw`S=D\land N\land E\land C`,
-    annotatedFormula: String.raw`\underbrace{S}_{\text{제출 시도 가능}}=\underbrace{D}_{\text{승인된 의심 결정}}\land\underbrace{N}_{\text{narrative}}\land\underbrace{E}_{\text{evidence 추적}}\land\underbrace{C}_{\text{기밀 제출 통제}}`,
+    question: "승인한 자료를 일반 상담 직원도 볼 수 있다면 이 경로를 써도 될까?",
+    idea: "예시 점검표에서 결정과 서술, 근거, 비밀 보호가 모두 충족되는지 확인한다. 충족하면 1이고 미충족이면 0이다.",
+    formula: "S=D\\land N\\land E\\land C",
+    annotatedFormula: "S=\\underbrace{D\\land N}_{\\text{결정과 서술}}\\land\\underbrace{E\\land C}_{\\text{근거와 보호}}",
     operations: [
-          { expression: String.raw`D\land N\land E\land C`, annotation: ["결정·narrative·evidence가 모두 1이어도", "상담 직원이 payload를 보면 C=0 → S=0", "S는 내부 gate, filed는 receipt 뒤"] },
-        ],
+      {"expression": "D=N=E=1", "annotation": "권한 있는 담당자가 판단했다. 문서와 근거를 대조했다."},
+      {"expression": "C=0", "annotation": "해당 업무를 맡지 않은 사람도 보고 자료를 볼 수 있다."},
+      {"expression": "1\\land1\\land1\\land0=0", "annotation": "이 경로의 제출 준비 상태는 0이다."},
+    ],
     terms: [
-      { symbol: "D", name: "Authorized suspicion decision", description: "지정된 책임자가 합리적 의심 근거와 제출 결정을 승인했습니다." },
-      { symbol: "N", name: "Narrative completeness", description: "Who·what·when·where·how와 profile mismatch·검토 결과가 사실과 추론으로 구분됐습니다." },
-      { symbol: "E", name: "Evidence traceability", description: "고객·거래·문서 source와 payload hash를 원본까지 추적할 수 있습니다." },
-      { symbol: "C", name: "Confidential submission control", description: "Need-to-know access, schema, endpoint, approver와 idempotent submit 경계가 준비됐습니다." },
-      { symbol: "S", name: "Submission readiness", description: "외부 제출을 시도할 수 있는 내부 gate이며 filed receipt 자체는 아닙니다." },
+      {"symbol": "D", "name": "보고 결정", "description": "권한을 가진 담당자가 보고 근거와 결정을 확인했다."},
+      {"symbol": "N", "name": "검토 문서", "description": "누가 어떤 거래를 했는지 적고 사실과 추론을 구분했다."},
+      {"symbol": "E", "name": "근거 자료", "description": "각 사실을 원래의 고객 정보와 거래 자료에서 확인할 수 있다."},
+      {"symbol": "C", "name": "비밀 보호", "description": "제출 자료와 경로를 보호하고 접근 권한을 제한했다."},
+      {"symbol": "S", "name": "제출 준비", "description": "예시에 설정한 내부 항목 네 개를 모두 충족했는지 나타낸다."},
     ],
     assumptions: [
-      "D는 detector score가 아니라 적용 법령·사실관계에 따른 승인된 사람의 판단입니다.",
-      "S=1 뒤에도 accepted acknowledgement를 받아야 filed이며 timeout은 unknown입니다.",
-      "거래 차단·동결·고객 종료와 형사 판단은 별도 권한·법적 근거를 갖습니다.",
+      "기관 내부의 시험용 점검표다. 법령상 보고 요건은 별도로 판단한다.",
+      "결과가 1이어도 외부 기관에 접수됐다는 뜻은 아니다.",
     ],
-    interpretation: "D=N=E=1이어도 일반 상담 직원이 payload를 볼 수 있어 C=0이면 S=0입니다. 권한을 고치고 새 access test를 통과한 뒤 제출하며, acknowledgement receipt를 case에 연결합니다.",
+    interpretation: "비밀 보호 항목이 0이어서 이 경로의 사용을 멈춘다. 담당자에게 즉시 알리고 승인된 안전한 절차로 보고 의무를 지체 없이 이행한다. 문제가 된 경로는 권한을 수정하고 다시 검증한다.",
     citations: [
       {
         id: "paper-kofiu-str",
         title: "KoFIU · 의심거래보고(STR)",
         href: KOFIU_STR,
-        problem: "불법재산·자금세탁·테러자금조달에 관한 합리적 의심을 FIU에 지체 없이 보고해야 합니다.",
-        contribution: "STR 판단·보고 정보와 KoFIU의 접수·분석·법집행기관 제공 흐름을 공식 설명합니다.",
-        assumptions: "기관 유형과 사건 시점의 현행 법령·시행령·업무규정, 내부 승인 권한을 확인합니다.",
-        scope: "대한민국 의심거래보고 제도의 공식 개요와 처리 흐름입니다.",
-        notClaim: "Alert·STR 제출이 거래 자동 동결, 범죄 확정, FIU의 즉시 수사 착수나 고객 종료를 뜻하지 않습니다.",
+        problem: "의심할 만한 합당한 근거 등 법이 정한 요건에 해당하면 지체 없이 보고한다.",
+        contribution: "보고에 필요한 정보와 금융정보분석원의 접수 및 분석 흐름을 설명한다.",
+        assumptions: "해당 기관과 거래에 적용할 법령과 내부 담당자의 권한을 확인한다.",
+        scope: "국내 의심거래보고제도에 관한 안내다.",
+        notClaim: "보고가 곧 거래 동결이나 수사 개시, 유죄 확정을 뜻하지 않는다.",
       },
       {
         id: "paper-kofiu-str-law",
         title: "KoFIU · 특정금융정보법 등 현행 법령",
         href: KOFIU_LAWS,
-        problem: "보고 시점·기록 보존·비밀 유지 등 구체 의무를 현행 조문에서 확인해야 합니다.",
-        contribution: "법률·시행령·관련 규정에 접근하는 공식 법령 체계를 제공합니다.",
-        assumptions: "2026-11-02 현재 효력, 기관 scope, 사건 발생일과 후속 개정을 법무·준법이 확인합니다.",
-        scope: "STR와 관련 자료 보존·confidentiality 의무를 검증하는 국내 공식 출발점입니다.",
-        notClaim: "이 글의 workflow와 5년 요약이 모든 자료의 유일한 retention 기간이나 사건별 법률 자문을 대신하지 않습니다.",
+        problem: "보고 의무와 관련 자료 보존, 보고 사실 누설 금지를 법령에서 확인한다.",
+        contribution: "법률과 시행령, 관련 규정으로 연결한다.",
+        assumptions: "각 조문의 시행일과 적용 대상, 거래 시점을 확인한다.",
+        scope: "국내 보고 의무를 검토할 때 참고할 법령 목록이다.",
+        notClaim: "개별 자료의 보존 범위와 기간을 계산할 때는 자료의 종류와 거래관계가 끝난 시점을 확인해야 한다.",
       },
     ],
   },
@@ -447,8 +455,8 @@ function FlowViz({ config }: { config: Config }) {
       className="not-prose my-8 min-w-0 overflow-hidden rounded-xl border border-border/70 bg-card"
     >
       <figcaption className="border-b border-border/70 px-4 py-4 sm:px-5">
-        <p className="text-sm font-semibold">한 고객·거래를 owner와 evidence가 바뀌는 네 단계로 추적합니다</p>
-        <p className="mt-1 text-xs leading-5 text-muted-foreground">표현은 단순하지만 각 칸의 입력·결정·비보장과 receipt는 서로 바꿀 수 없습니다.</p>
+        <p className="text-sm font-semibold">이 거래를 검토할 때 남겨야 할 기록</p>
+        <p className="mt-1 text-xs leading-5 text-muted-foreground">각 단계에서 무엇을 확인하고 다음 담당자에게 무엇을 넘기는지 살핀다.</p>
       </figcaption>
       <div className="grid gap-px bg-border/70 sm:grid-cols-2 lg:grid-cols-4">
         {config.stages.map(([tag, title, body], index) => (
@@ -470,17 +478,24 @@ function Evidence({ item, index }: { item: Citation; index: number }) {
   return (
     <div id={item.id} className="scroll-mt-24">
       <CitationBlock source={item.title} citeKey={index + 1} type="paper" href={item.href}>
-        <p><strong>문제:</strong> {item.problem}</p>
-        <p><strong>기여:</strong> {item.contribution}</p>
-        <p><strong>전제:</strong> {item.assumptions}</p>
-        <p><strong>근거 범위:</strong> {item.scope}</p>
-        <p><strong>하지 않는 주장:</strong> {item.notClaim}</p>
+        <p><strong className="block">확인할 문제</strong> {item.problem}</p>
+        <p><strong className="block">자료가 알려 주는 점</strong> {item.contribution}</p>
+        <p><strong className="block">적용 조건</strong> {item.assumptions}</p>
+        <p><strong className="block">다루는 범위</strong> {item.scope}</p>
+        <p><strong className="block">추가로 확인할 점</strong> {item.notClaim}</p>
       </CitationBlock>
     </div>
   );
 }
 
-export default function AmlControlsArticle({ article }: { article: ArticleKey }) {
+type SectionPictures = {
+  overviewViz: ReactNode;
+  firstViz: ReactNode;
+  secondViz: ReactNode;
+  releaseViz: ReactNode;
+};
+
+export default function AmlControlsArticle({ article, ...pictures }: { article: ArticleKey } & SectionPictures) {
   const config = CONFIG[article];
   return (
     <article className="space-y-14">
@@ -489,6 +504,7 @@ export default function AmlControlsArticle({ article }: { article: ArticleKey })
           <p className="text-sm font-semibold text-primary">{config.eyebrow}</p>
           <h2 className="text-3xl font-bold tracking-tight">{config.title}</h2>
         </header>
+        {pictures.overviewViz}
         <p className="text-lg leading-8 text-foreground/90">{config.lead}</p>
         <aside className="rounded-lg border border-border p-4 text-sm leading-6">{config.boundary}</aside>
         <FlowViz config={config} />
@@ -496,7 +512,8 @@ export default function AmlControlsArticle({ article }: { article: ArticleKey })
       </section>
 
       <section id={config.firstId} className="space-y-6">
-        <header><p className="text-sm font-semibold text-primary">01 · 개념과 판단 경계</p><h2 className="mt-2 text-2xl font-bold">{config.firstTitle}</h2></header>
+        <header><p className="text-sm font-semibold text-primary">01 · 판단에 필요한 정보</p><h2 className="mt-2 text-2xl font-bold">{config.firstTitle}</h2></header>
+        {pictures.firstViz}
         {config.firstBody.map((paragraph) => <p key={paragraph} className="leading-7">{paragraph}</p>)}
         <div className="grid gap-3 md:grid-cols-2">
           {config.controls.map(([tag, title, body]) => (
@@ -510,7 +527,8 @@ export default function AmlControlsArticle({ article }: { article: ArticleKey })
       </section>
 
       <section id={config.secondId} className="space-y-6">
-        <header><p className="text-sm font-semibold text-primary">02 · 실행·수치 예·근거</p><h2 className="mt-2 text-2xl font-bold">{config.secondTitle}</h2></header>
+        <header><p className="text-sm font-semibold text-primary">02 · 사례와 계산</p><h2 className="mt-2 text-2xl font-bold">{config.secondTitle}</h2></header>
+        {pictures.secondViz}
         {config.secondBody.map((paragraph, index) => (
           <Fragment key={paragraph}>
             {config.secondBodyViz?.beforeParagraph === index ? config.secondBodyViz.node : null}
@@ -523,18 +541,19 @@ export default function AmlControlsArticle({ article }: { article: ArticleKey })
       </section>
 
       <section id={config.releaseId} className="space-y-6">
-        <header><p className="text-sm font-semibold text-primary">03 · 실패 주입과 release gate</p><h2 className="mt-2 text-2xl font-bold">정상 demo보다 잘못된 권한·누락된 증거·되돌릴 수 없는 effect를 먼저 시험한다</h2></header>
+        <header><p className="text-sm font-semibold text-primary">03 · 다시 시험하기</p><h2 className="mt-2 text-2xl font-bold">{config.releaseTitle}</h2></header>
+        {pictures.releaseViz}
         <div className="overflow-hidden rounded-lg border border-border">
-          <div className="grid grid-cols-[minmax(0,.72fr)_minmax(0,1.28fr)] gap-3 bg-muted/40 px-4 py-3 text-xs font-semibold"><span>실패 주입</span><span>기대 결과</span></div>
+          <div className="grid grid-cols-[minmax(0,.72fr)_minmax(0,1.28fr)] gap-3 bg-muted/40 px-4 py-3 text-xs font-semibold"><span>시험 상황</span><span>기대 결과</span></div>
           {config.failures.map(([fault, oracle, receipt]) => (
             <div key={fault} className="grid grid-cols-[minmax(0,.72fr)_minmax(0,1.28fr)] gap-3 border-t border-border px-4 py-3 text-sm">
-              <span className="font-medium">{fault}</span><span className="min-w-0 break-words text-muted-foreground">{oracle} <strong className="text-foreground">[{receipt}]</strong></span>
+              <span className="min-w-0 break-words font-medium">{fault}</span><span className="min-w-0 break-words text-muted-foreground">{oracle} <strong className="text-foreground">[{receipt}]</strong></span>
             </div>
           ))}
         </div>
-        <p className="leading-7">Base와 candidate는 같은 고객·실제소유자·거래 fixture, 법령 effective date, policy·rule·model version과 analyst capacity에서 비교합니다. 허용되지 않은 외부 제출·고객 통지·거래 effect는 0이어야 합니다. Failure reason, reviewer, artifact hash, canary 범위와 이전 generation rollback을 하나의 release receipt로 보존합니다.</p>
-        <h3 className="text-xl font-semibold">이 글만으로 풀어야 하는 10문제</h3>
-        <p className="leading-7">기초 6문제는 용어·owner·정상 흐름과 작은 계산을, 심화 4문제는 반례·failure injection·independent evaluation·rollback을 묻습니다. 정답 체크리스트의 전제와 비보장은 위 절에서 직접 회수할 수 있어야 합니다.</p>
+        <p className="leading-7">{config.releaseSummary}</p>
+        <h3 className="text-xl font-semibold">열 가지 문제로 복습하기</h3>
+        <p className="leading-7">앞의 여섯 문제는 사례를 따라 용어와 계산을 확인한다. 뒤의 네 문제는 조건을 하나씩 바꾸고 어떤 기록이 있어야 판단을 다시 내릴 수 있는지 묻는다.</p>
       </section>
     </article>
   );

@@ -143,6 +143,20 @@ function inspectScenes({ minSvg, minHtml, minControls, minButton, minFill, maxOf
     const frameBottom = controls ? Math.max(cardRect.bottom, controls.getBoundingClientRect().bottom) : cardRect.bottom;
     const frameHeight = frameBottom - cardRect.top;
     if (frameHeight > window.innerHeight + 0.5) issues.push(`${id}: 카드+조작부 높이 ${frameHeight.toFixed(0)}px가 화면 높이 ${window.innerHeight}px를 넘습니다`);
+    // 여러 줄에 걸친 긴 참조 코드와 쪽수가 온전히 보이는지도 확인한다.
+    const refButton = card.querySelector("button[data-scene-ref]");
+    const countLabel = card.querySelector("[data-scene-count]");
+    if (refButton && countLabel) {
+      const box = refButton.getBoundingClientRect();
+      const range = document.createRange();
+      range.selectNodeContents(refButton);
+      const clipped = [...range.getClientRects()].some((r) =>
+        r.left < box.left - 0.5 || r.right > box.right + 0.5 || r.top < box.top - 0.5 || r.bottom > box.bottom + 0.5,
+      );
+      if (clipped || box.right > countLabel.getBoundingClientRect().left + 0.5) {
+        issues.push(`${id}: 장면 참조 코드가 버튼을 벗어나거나 쪽수와 겹칩니다`);
+      }
+    }
     for (const button of card.querySelectorAll("button")) {
       const r = button.getBoundingClientRect();
       if (r.width === 0 || r.height === 0 || button.closest(".static-reading-only") || getComputedStyle(button).visibility === "hidden") continue;

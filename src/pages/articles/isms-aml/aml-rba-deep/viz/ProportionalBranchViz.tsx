@@ -11,35 +11,35 @@ type BranchId = "high" | "low" | "unknown" | "floor";
 
 const SCENES = [
   {
-    label: "비례성은 세 갈래입니다",
-    summary: "최대 통제 ≠ 비례",
+    label: "세 가지 경우",
+    summary: "위험에 맞게 확인한다",
     on: ["high", "low", "unknown", "floor"],
-    note: "FATF의 비례성은 모든 고객에게 최대 통제를 적용한다는 뜻이 아닙니다. 위험이 높은지, 낮음이 확립됐는지, 아직 확인하지 않았는지에 따라 통제 강도가 달라집니다.",
+    note: "위험이 높을 때와 낮다는 근거가 충분할 때, 아직 판단할 수 없을 때의 확인 방법을 비교한다. 위험이 보통이면 기본 절차를 따른다.",
   },
   {
     label: "높은 위험",
     summary: "통제 강화",
     on: ["high", "floor"],
-    note: "높은 위험에는 EDD(고위험 상황의 강화된 고객확인), 고위 승인(senior approval), 더 촘촘한 monitoring을 적용합니다.",
+    note: "고객확인을 강화하고 상급자 승인과 추가 거래 점검이 필요한지 살핀다.",
   },
   {
-    label: "확립된 낮은 위험",
+    label: "낮다는 근거가 충분한 경우",
     summary: "허용 범위만 간소화",
     on: ["low", "floor"],
-    note: "낮은 위험이 신뢰할 만하게 확립된 경우에만 법과 정책이 허용하는 간소화 조치를 씁니다. 이때도 아래 칸의 법정 의무는 그대로 남습니다.",
+    note: "위험이 낮다고 판단할 자료가 충분하면 법령과 정책이 허용하는 범위에서만 절차를 줄일 수 있다.",
   },
   {
     label: "확인하지 않은 위험",
-    summary: "unknown ≠ 낮음",
+    summary: "미확인으로 표시한다",
     on: ["unknown", "floor"],
-    note: "확인하지 않은 위험을 낮음으로 기본 설정하지 않습니다. Unknown은 별도 상태로 두고 자료 보완·제한·review로 보냅니다.",
+    note: "아직 확인하지 못한 정보를 낮은 위험으로 채우지 않는다. 필요한 자료를 요청하고 다시 검토할 담당자를 정한다.",
   },
 ] as const satisfies readonly { label: string; summary: string; on: readonly BranchId[]; note: string }[];
 
 const BRANCHES: Record<Exclude<BranchId, "floor">, { tag: string; title: string; body: string }> = {
-  high: { tag: "위험 높음", title: "통제 강화", body: "EDD · senior approval · 더 촘촘한 monitoring" },
-  low: { tag: "낮음이 신뢰할 만하게 확립됨", title: "간소화 허용", body: "법과 정책이 허용하는 범위의 간소화 조치만" },
-  unknown: { tag: "아직 확인하지 않음", title: "낮음으로 두지 않음", body: "별도 상태 → 자료 보완 · 제한 · review" },
+  high: { tag: "위험 높음", title: "통제 강화", body: "강화된 고객확인, 추가 승인과 거래 점검" },
+  low: { tag: "낮다는 근거 충분", title: "간소화 검토", body: "법과 정책이 허용하는 범위의 간소화 조치만" },
+  unknown: { tag: "아직 확인하지 않음", title: "낮음으로 두지 않음", body: "자료 보완과 필요한 제한 검토" },
 };
 
 function Branch({ id, active }: { id: Exclude<BranchId, "floor">; active: boolean }) {
@@ -60,10 +60,10 @@ function Branch({ id, active }: { id: Exclude<BranchId, "floor">; active: boolea
 export default function ProportionalBranchViz() {
   return (
     <SceneShell
-      eyebrow="비례하는 통제"
-      title="위험 평가 결과에 따라 통제가 세 갈래로 나뉘고, 법정 의무는 모든 갈래 아래에 남습니다"
-      description="가운데 갈래(간소화)는 낮은 위험이 근거로 확립됐을 때만 열립니다. 아래 실선 칸은 어느 갈래에서도 빠지지 않는 법적 최소 의무입니다. residual score는 통제 뒤 남은 위험을 나타내는 내부 점수입니다."
-      ariaLabel="높은 위험, 확립된 낮은 위험, 확인하지 않은 위험의 세 갈래 통제와 모든 갈래 아래의 법정 의무"
+      eyebrow="위험에 비례한 조치"
+      title="위험이 낮은 경우와 아직 모르는 경우를 구별한다"
+      description="서로 다른 세 상황을 비교한다. 법에서 요구하는 조치는 공통으로 지켜야 한다."
+      ariaLabel="위험이 높거나 낮은 경우와 아직 평가하지 못한 경우의 확인 절차"
       scenes={SCENES}
       render={(active) => {
         const on = new Set<BranchId>(SCENES[active].on);
@@ -83,10 +83,10 @@ export default function ProportionalBranchViz() {
               }`}
             >
               <p className={`text-[11px] font-bold ${on.has("floor") ? "text-amber-700 dark:text-amber-400" : "text-muted-foreground"}`}>
-                모든 갈래 아래 · 법정 의무
+                공통으로 지킬 의무
               </p>
               <p className="mt-1 break-keep text-sm leading-5">
-                법으로 요구되는 실제소유자 확인과 STR 의무는 residual score가 낮다는 이유로 생략할 수 없습니다.
+                남은 위험이 작아도 법에 따른 실제소유자 확인과 의심거래보고 의무는 지켜야 한다.
               </p>
             </div>
           </div>

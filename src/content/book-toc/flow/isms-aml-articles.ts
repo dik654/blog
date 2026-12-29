@@ -91,4 +91,60 @@ export const ISMS_AML_ARTICLE_FLOW: Readonly<Record<string, ArticleFlowEntry>> =
       { target: "recovery-release" },
     ],
   },
+  "isms-privacy-policy": {
+    scenes: [
+      { target: "overview" },
+      { target: "notice-consent-boundary" },
+      { target: "sharing-cookie-controls" },
+      { target: "policy-release" },
+    ],
+  },
+  "isms-privacy-lifecycle": {
+    scenes: [
+      { target: "overview" },
+      { target: "purpose-retention-ledger" },
+      { target: "deletion-derived-data" },
+      { target: "lifecycle-release" },
+    ],
+  },
+  "aml-compliance": {
+    scenes: [
+      { target: "overview" },
+      { target: "aml-control-system" },
+      { target: "cdd-monitor-str" },
+      { target: "aml-release" },
+    ],
+  },
+  "aml-rba-deep": {
+    scenes: [
+      { target: "overview" },
+      { target: "risk-model-input" },
+      { target: "proportional-controls" },
+      { target: "rba-release" },
+    ],
+  },
+  "aml-cdd-deep": {
+    scenes: [
+      { target: "overview" },
+      { target: "identity-beneficial-owner" },
+      { target: "risk-refresh-edd" },
+      { target: "cdd-release" },
+    ],
+  },
+  "aml-fds-deep": {
+    scenes: [
+      { target: "overview" },
+      { target: "signal-case-pipeline" },
+      { target: "rules-model-chain" },
+      { target: "fds-release" },
+    ],
+  },
+  "aml-str-reporting": {
+    scenes: [
+      { target: "overview" },
+      { target: "alert-case-decision" },
+      { target: "report-evidence-confidentiality" },
+      { target: "str-release" },
+    ],
+  },
 };

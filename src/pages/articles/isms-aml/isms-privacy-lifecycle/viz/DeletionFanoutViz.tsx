@@ -7,68 +7,68 @@ import SceneShell from "./SceneShell";
  */
 type Receipt = "deleted" | "not found" | "held" | "failed" | "backup";
 
-const ARTIFACTS = ["원본 DB", "검색 index", "analytics table", "feature store", "backup", "support export"] as const;
+const ARTIFACTS = ["원본", "검색 색인", "분석용 표", "특성 저장소", "백업", "상담용 파일"] as const;
 const RECEIPTS: readonly Receipt[] = ["deleted", "deleted", "failed", "not found", "backup", "held"];
 
 const SCENES = [
   {
-    label: "삭제 사건",
-    summary: "subject request 또는 deadline event",
-    note: "정보주체의 삭제 요청이나 보유기한 도래가 deletion job을 깨웁니다. 이 단계에서는 아직 어느 system에 사본이 있는지 모릅니다.",
+    label: "대상 확인",
+    summary: "삭제 요청이나 기한 도래",
+    note: "요청을 접수하거나 보유 기한이 되면 파기해야 하는 자료를 가린다. 아직 사본이 어디에 있는지는 확인하지 않은 단계다.",
   },
   {
-    label: "manifest 펼치기",
-    summary: "원본에서 생긴 사본 6곳",
-    note: "Artifact manifest는 lineage(원본에서 어떤 사본이 생겼는지 이은 기록)를 따라 모은 사본 목록입니다. 이 글의 예에서 이력서는 원본 DB뿐 아니라 검색 index, analytics table, feature store, backup, support export에 복제돼 있습니다.",
+    label: "저장 위치 목록",
+    summary: "원본을 포함해 여섯 곳",
+    note: "원본을 따라가며 생긴 자료를 모아 목록을 만든다. 이 예에서는 검색 색인과 분석용 표, 특성 저장소, 백업, 상담용 파일까지 확인한다.",
   },
   {
-    label: "idempotent command",
-    summary: "6곳에 같은 삭제 명령",
-    note: "각 system에 idempotent command를 보냅니다. Idempotent는 같은 명령이 두 번 도착해도 한 번 실행한 것과 결과가 같다는 뜻입니다.",
+    label: "처리 요청",
+    summary: "여섯 곳의 자료에 같은 번호를 붙인다",
+    note: "같은 요청을 여러 번 보내도 결과는 같아야 한다. 이미 지운 자료라면 그 사실을 확인한다. 별도 보존이 필요한 항목은 일반 삭제 대상과 구분한다.",
   },
   {
-    label: "typed receipt",
-    summary: "deleted · not found · held · failed",
-    note: "결과를 성공/실패 한 칸이 아니라 종류가 있는 receipt로 모읍니다. 어느 칸에 어떤 값이 오는지는 설명용 가정입니다. Backup은 즉시 덮어쓸 수 없을 수 있어 아래 backup 문단의 절차로 다룹니다.",
+    label: "결과 대조",
+    summary: "처리 결과를 위치별로 확인한다",
+    note: "분석용 표를 지우는 데 실패했고 백업은 따로 처리해야 한다. 대상을 찾지 못한 곳도 조회 조건을 확인해야 한다. 각각 어떤 조치가 남았는지 기록한다.",
   },
   {
-    label: "Primary 404만 본다면",
-    summary: "원본 1곳 확인 ≠ 6곳 완료",
-    note: "원본 DB가 404를 돌려줬다는 사실은 한 칸의 결과일 뿐입니다. failed·held·backup 칸이 남아 있으면 lifecycle은 완료되지 않습니다.",
+    label: "원본만 조회한 경우",
+    summary: "한 곳을 조회해도 나머지 다섯 곳은 모른다",
+    note: "원본을 조회했을 때 404 응답이 왔다. 검색 조건이나 조회 권한 때문일 수도 있어 응답만으로는 파기를 확인할 수 없다. 삭제에 실패한 곳과 따로 보존하는 파일, 백업도 확인한다.",
   },
 ] as const;
 
 const LABEL: Record<Receipt, string> = {
-  deleted: "deleted",
-  "not found": "not found",
-  held: "held",
-  failed: "failed",
-  backup: "별도 backup 절차",
+  deleted: "삭제 완료",
+  "not found": "대상 없음",
+  held: "별도 보존",
+  failed: "실패",
+  backup: "별도 절차",
 };
 const TONE: Record<Receipt, string> = {
   deleted: "text-emerald-700 dark:text-emerald-400",
-  "not found": "text-emerald-700 dark:text-emerald-400",
+  "not found": "text-amber-700 dark:text-amber-400",
   held: "text-amber-700 dark:text-amber-400",
   failed: "text-red-700 dark:text-red-400",
   backup: "text-amber-700 dark:text-amber-400",
 };
-const MARK: Record<Receipt, string> = { deleted: "●", "not found": "●", held: "◐", failed: "✕", backup: "◐" };
+const MARK: Record<Receipt, string> = { deleted: "●", "not found": "◐", held: "◐", failed: "✕", backup: "◐" };
 
 export default function DeletionFanoutViz() {
   return (
     <SceneShell
-      eyebrow="삭제 fan-out"
-      title="삭제 요청 하나가 사본마다 다른 결과로 돌아옵니다"
-      description="한 사람의 이력서가 여섯 곳에 복제됐다는 글 첫머리의 가정을 씁니다. ●는 이 사본이 닫힘, ◐는 보류·별도 절차, ✕는 실패입니다."
-      ariaLabel="삭제 요청이 artifact manifest를 따라 여섯 사본으로 퍼지고 receipt로 돌아오는 과정"
+      eyebrow="파기 결과 대조"
+      title="한 사람의 자료가 남은 여섯 곳을 살핀다"
+      description="이력서를 저장한 곳과 가공한 곳을 함께 본다. 검은 원은 완료, 반원은 확인이 필요한 곳, 가위표는 실패한 곳이다."
+      ariaLabel="삭제 요청을 받은 뒤 여섯 곳의 처리 결과를 모아 확인하는 과정"
       scenes={SCENES}
       render={(active) => (
         <div className="min-w-0">
           <div className={`mx-auto max-w-sm rounded-lg border px-3 py-2 text-center text-xs sm:text-sm ${active === 0 ? "border-primary bg-primary/[0.06]" : "border-border bg-background"}`}>
-            <p className="font-semibold">deletion job</p>
-            <p className="text-muted-foreground">요청 또는 deadline event</p>
+            <p className="font-semibold">파기 대상 확인</p>
+            <p className="text-muted-foreground">요청 접수 또는 기한 도래</p>
           </div>
-          <p className="my-1.5 text-center text-xs text-muted-foreground" aria-hidden>{active >= 3 ? "↑ receipt" : active >= 1 ? "↓ manifest" : "·"}</p>
+          <p className="my-1.5 text-center text-xs text-muted-foreground" aria-hidden>{active >= 3 ? "↑ 처리 결과" : active >= 1 ? "↓ 저장 위치" : "·"}</p>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             {ARTIFACTS.map((name, index) => {
               const shown = active >= 1;
@@ -85,9 +85,9 @@ export default function DeletionFanoutViz() {
                     {active < 2 ? (
                       <span className="text-muted-foreground">{shown ? "사본 있음" : "아직 모름"}</span>
                     ) : active === 2 ? (
-                      <span className="text-primary">→ delete(id)</span>
+                      <span className="text-primary">→ 처리 요청</span>
                     ) : focusPrimary && index === 0 ? (
-                      <span className={TONE.deleted}>● 404 확인</span>
+                      <span className={TONE["not found"]}>◐ 404 응답</span>
                     ) : (
                       <span className={TONE[receipt]}>{MARK[receipt]} {LABEL[receipt]}</span>
                     )}

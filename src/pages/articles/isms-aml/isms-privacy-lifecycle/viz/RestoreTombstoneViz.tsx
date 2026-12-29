@@ -10,28 +10,28 @@ type Lane = { text: string; tone: "present" | "gone" | "mark" | "bad" | "idle" }
 const SCENES = [
   {
     label: "삭제 직후",
-    summary: "service에서는 사라짐 · backup에는 남음",
+    summary: "운영 자료에서는 삭제했지만 백업에 남았다",
     lanes: [
       { text: "R 없음", tone: "gone" },
       { text: "R 남음 · 즉시 덮어쓰지 못할 수 있음", tone: "present" },
       { text: "R 삭제 표지", tone: "mark" },
       { text: "비어 있음", tone: "idle" },
     ],
-    note: "Primary에서 R을 지웠지만 backup은 보존·복구 목적과 immutability(쓴 뒤 바꿀 수 없게 막는 성질) 때문에 R만 골라 즉시 덮어쓰지 못할 수 있습니다. 그래서 지운 대상의 ID를 tombstone(삭제 표지)으로 남깁니다.",
+    note: "어제 운영 자료에서 주소를 지웠다. 그보다 앞서 만든 백업에는 주소가 남아 있다. 어떤 근거로 언제까지 보유하고 어떻게 파기할지 먼저 확인한다.",
   },
   {
     label: "만료 전까지 격리",
-    summary: "backup expiry · access isolation",
+    summary: "만료 시점과 접근 제한",
     lanes: [
       { text: "R 없음", tone: "gone" },
-      { text: "R 남음 · 접근 격리 · expiry 대기", tone: "present" },
+      { text: "R 남음 · 접근 제한 · 만료 대기", tone: "present" },
       { text: "R 삭제 표지", tone: "mark" },
       { text: "비어 있음", tone: "idle" },
     ],
-    note: "남아 있는 동안에는 backup의 만료 시점과 접근 격리를 계약으로 정해 둡니다. 이 상태는 R이 파기됐다는 뜻이 아닙니다.",
+    note: "과거의 사본에 접근할 수 있는 사람을 제한하고 만료 시점과 파기 방법을 확인한다. 복원할 때 지워야 할 대상을 구분할 수 있게 필요한 기록도 관리한다.",
   },
   {
-    label: "restore",
+    label: "격리한 곳에 복원",
     summary: "복원 환경에 R이 다시 나타남",
     lanes: [
       { text: "R 없음 · 복원본 미연결", tone: "gone" },
@@ -39,33 +39,33 @@ const SCENES = [
       { text: "R 삭제 표지", tone: "mark" },
       { text: "R 다시 나타남", tone: "bad" },
     ],
-    note: "Backup을 restore environment에 되살리면 지웠던 R도 함께 돌아옵니다. 여기서 service 순서가 갈립니다.",
+    note: "삭제 전의 사본을 복원하자 주소가 다시 나타났다. 이 단계에서는 이용자가 조회할 수 없어야 한다.",
   },
   {
     label: "올바른 순서",
-    summary: "tombstone 재적용 → evidence → service",
+    summary: "삭제 기록 반영 뒤 서비스 재개",
     lanes: [
-      { text: "R 없이 service", tone: "gone" },
+      { text: "R 없이 재개", tone: "gone" },
       { text: "R 남음", tone: "present" },
       { text: "적용 완료 기록", tone: "mark" },
       { text: "R 재삭제", tone: "gone" },
     ],
-    note: "Service 전에 tombstone을 다시 적용해 R을 지우는 pre-serve deletion을 하고, 그 evidence를 남긴 뒤에만 service로 연결합니다.",
+    note: "복원한 자료에 삭제 기록을 반영하고 원본과 검색 결과를 확인한다. 처리 결과를 기록한 뒤 서비스를 다시 연다.",
   },
   {
     label: "잘못된 순서",
-    summary: "service 먼저 → 삭제 대상 재등장",
+    summary: "서비스부터 열면 지운 값이 다시 보인다",
     lanes: [
       { text: "R 다시 보임", tone: "bad" },
       { text: "R 남음", tone: "present" },
       { text: "적용 전", tone: "mark" },
       { text: "R 그대로 연결", tone: "bad" },
     ],
-    note: "Tombstone을 적용하기 전에 service를 열면 지운 R이 다시 보입니다. 글의 실패 주입 표는 이 경우 restore test를 실패시킵니다.",
+    note: "삭제 기록을 적용하기 전에 서비스를 열었다. 어제 지운 주소가 이용자 화면에 다시 나타나므로 순서를 고쳐야 한다.",
   },
 ] as const satisfies readonly { label: string; summary: string; lanes: readonly Lane[]; note: string }[];
 
-const LANES = ["Service (primary)", "Backup", "Tombstone 목록", "Restore 환경"] as const;
+const LANES = ["운영 자료", "백업", "삭제 표시", "복원 환경"] as const;
 
 const TONE: Record<Lane["tone"], string> = {
   present: "text-amber-700 dark:text-amber-400",
@@ -79,10 +79,10 @@ const MARK: Record<Lane["tone"], string> = { present: "◐", gone: "●", mark: 
 export default function RestoreTombstoneViz() {
   return (
     <SceneShell
-      eyebrow="backup과 restore"
-      title="복원한 데이터는 삭제 표지를 다시 적용한 뒤에만 서비스에 나갑니다"
-      description="R은 이미 삭제를 요청받은 한 사람의 레코드입니다(설명용). ●는 R이 보이지 않음, ◐는 R이 남아 있음, ▤는 삭제 표지, ✕는 지운 R이 다시 노출됨입니다."
-      ariaLabel="backup에 남은 삭제 대상이 restore 뒤 tombstone 재적용 여부에 따라 사라지거나 재등장하는 과정"
+      eyebrow="백업과 복원"
+      title="지운 주소를 다시 노출하지 않으려면 언제 확인해야 할까?"
+      description="R은 이미 지운 주소 한 건이다. 운영 자료에서 지운 뒤 백업에 남은 값이 복원 과정에서 어떻게 달라지는지 본다."
+      ariaLabel="백업에서 주소를 복원한 뒤 이용자에게 공개하기 전에 삭제 기록을 적용하는 과정"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];

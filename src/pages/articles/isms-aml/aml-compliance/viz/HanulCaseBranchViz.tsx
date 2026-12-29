@@ -12,48 +12,48 @@ const SCENES = [
     label: "비교 기준 기록",
     summary: "국내 급여·매입 · 월 5천만 원 내외",
     on: ["profile"],
-    note: "계좌를 열 때 한울무역이 밝힌 목적과 예상 거래를 CDD profile로 남깁니다. 이후 거래는 이 기록과 비교됩니다.",
+    note: "계좌를 열 때 한울무역의 거래 목적과 예상 거래를 기록했다. 이후 거래를 볼 때 당시의 고객확인 자료와 대조한다.",
   },
   {
-    label: "어긋난 거래와 alert",
-    summary: "profile mismatch → alert",
+    label: "예상과 다른 거래",
+    summary: "새 해외 거래처에 송금",
     on: ["profile", "transfer", "alert"],
-    note: "신규 해외 상대방에게 짧은 시간 동안 금액을 나눠 송금하면, 기록한 예상과 다르다는 신호(profile mismatch)를 규칙이 alert로 냅니다. Alert는 검토를 여는 입력이지 STR이 아닙니다.",
+    note: "새 해외 거래처에 대금을 여러 차례 보냈다. 이 예에서는 이전에 확인한 거래와 달라 경보가 울렸다. 달라진 이유를 확인할 차례다.",
   },
   {
-    label: "case 검토",
-    summary: "분할 여부만 보지 않음",
+    label: "담당자 검토",
+    summary: "같은 거래의 자료를 대조한다",
     on: ["alert", "case"],
-    note: "Analyst는 invoice, 상대방, 실제소유자, 자금 원천, 과거 거래, 관련 계정과 제재·부정행위 통제를 함께 검토합니다.",
+    note: "청구서와 거래 상대, 실제소유자, 자금 출처, 과거 거래와 관련 계정을 살핀다. 고객의 설명에 맞는 자료와 맞지 않는 부분을 함께 정리한다.",
   },
   {
     label: "설명이 충분하면",
-    summary: "case 닫기 + 근거·reviewer 기록",
+    summary: "이유와 검토자를 기록한다",
     on: ["case", "close"],
-    note: "설명이 충분하고 증거가 일치하면 case를 닫습니다. 닫더라도 판단 근거와 reviewer를 남깁니다.",
+    note: "고객의 설명이 충분하고 자료와 일치해 검토를 마친 경우다. 나중에 판단을 재검토할 수 있도록 당시의 근거와 담당자를 기록한다.",
   },
   {
-    label: "합리적 의심이 있으면",
-    summary: "승인 절차 → STR 지체 없이 제출",
+    label: "보고 요건에 해당하면",
+    summary: "지체 없이 의심거래보고",
     on: ["case", "str"],
-    note: "합리적 의심 근거가 있으면 지정된 승인 절차로 STR을 지체 없이 제출합니다. 고객에게 신고 사실을 알려서는 안 됩니다.",
+    note: "의심할 합당한 근거가 있는 등 법령상 보고 요건에 해당하면 정해진 절차에 따라 지체 없이 보고한다. 보고 사실을 고객에게 알리지 않는다.",
   },
   {
-    label: "보류·동결은 별도 권한",
-    summary: "STR 제출 ≠ 자동 동결",
+    label: "보류와 동결",
+    summary: "각 조치의 근거를 확인한다",
     on: ["str", "hold"],
-    note: "거래 거절·보류·동결은 제재, fraud, court order, 상품 약관 같은 별도 권한으로 결정합니다. STR을 제출했다고 자동으로 동결되지 않습니다.",
+    note: "거래 거절이나 보류, 동결은 해당 사안에 적용할 법적 근거와 권한이 있는지 따로 확인한다. 보고 절차와 구별해 기록한다.",
   },
 ] as const satisfies readonly { label: string; summary: string; on: readonly NodeId[]; note: string }[];
 
 const NODES: Record<NodeId, { tag: string; title: string; body: string }> = {
-  profile: { tag: "1 · CDD PROFILE", title: "예상 거래 기록", body: "국내 급여·매입, 월 5천만 원 내외" },
-  transfer: { tag: "2 · 거래", title: "해외 분할송금", body: "신규 해외 상대방, 짧은 시간에 나눠 송금" },
-  alert: { tag: "3 · ALERT", title: "profile mismatch 신호", body: "검토를 여는 입력 · STR 아님" },
-  case: { tag: "4 · CASE", title: "analyst 검토", body: "invoice·상대방·실제소유자·자금 원천·과거 거래·관련 계정" },
-  close: { tag: "닫기", title: "설명 충분·증거 일치", body: "판단 근거와 reviewer를 남김" },
-  str: { tag: "STR", title: "합리적 의심 근거", body: "지정 승인 → 지체 없이 제출 · 고객에게 알리지 않음" },
-  hold: { tag: "별도 권한 · STR 제출로 자동 개시되지 않음", title: "거래 거절·보류·동결", body: "제재·fraud·court order·상품 약관 근거" },
+  profile: { tag: "1 · 고객확인", title: "예상 거래 기록", body: "국내 급여·매입, 월 5천만 원 내외" },
+  transfer: { tag: "2 · 거래", title: "여러 차례 해외 송금", body: "새 해외 거래처에 대금 지급" },
+  alert: { tag: "3 · 경보", title: "예상과 다른 거래", body: "비교한 거래 내역 확인" },
+  case: { tag: "4 · 검토", title: "담당자의 검토", body: "청구서와 상대방, 실제소유자, 자금 출처와 관련 거래" },
+  close: { tag: "닫기", title: "설명 충분·증거 일치", body: "판단 근거와 검토자를 기록" },
+  str: { tag: "STR", title: "의심할 합당한 근거", body: "지체 없이 보고하고 비밀 유지" },
+  hold: { tag: "별도 판단 · 권한 확인", title: "거래 거절·보류·동결", body: "해당 조치에 필요한 근거 확인" },
 };
 
 function Node({ id, active }: { id: NodeId; active: boolean }) {
@@ -83,10 +83,10 @@ function Arrow() {
 export default function HanulCaseBranchViz() {
   return (
     <SceneShell
-      eyebrow="한울무역 case"
-      title="Alert는 case를 열 뿐이고, 닫기·STR·동결은 각각 다른 결정입니다"
-      description="CDD profile(계좌 개설 때 기록한 고객의 목적과 예상 거래)을 기준으로 어긋난 거래를 찾고, 사람이 검토한 뒤 두 갈래로 나눕니다. 점선 아래 칸은 STR에서 자동으로 이어지지 않는 별도 권한입니다."
-      ariaLabel="한울무역의 CDD profile, 해외 분할송금 alert, case 검토, 닫기와 STR 분기, 별도 권한의 거래 보류 흐름"
+      eyebrow="한울무역의 송금"
+      title="경보가 울리면 어떤 검토를 거칠까?"
+      description="예상한 거래와 달랐던 한 건을 따라간다. 고객 설명과 증거를 대조해 보고 여부를 판단하는 두 경우를 비교한다. 거래 보류나 동결은 맨 아래에서 따로 확인한다."
+      ariaLabel="한울무역의 거래와 경보를 대조하고 검토 종료, 의심거래보고, 별도 권한이 필요한 거래 조치를 구분하는 그림"
       scenes={SCENES}
       render={(active) => {
         const on = new Set<NodeId>(SCENES[active].on);
@@ -101,7 +101,7 @@ export default function HanulCaseBranchViz() {
               <Arrow />
               <Node id="case" active={on.has("case")} />
             </div>
-            <p className="text-center text-xs font-semibold text-muted-foreground">↓ case 결정은 두 갈래 ↓</p>
+            <p className="text-center text-xs font-semibold text-muted-foreground">↓ 검토 결과에 따른 두 경우 ↓</p>
             <div className="grid min-w-0 grid-cols-2 gap-2">
               <Node id="close" active={on.has("close")} />
               <Node id="str" active={on.has("str")} />

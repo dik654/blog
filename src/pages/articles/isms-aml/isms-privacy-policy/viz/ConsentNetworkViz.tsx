@@ -11,8 +11,8 @@ type Column = "essential" | "analytics" | "ads";
 
 const COLUMNS: readonly { id: Column; title: string; sub: string }[] = [
   { id: "essential", title: "로그인 유지", sub: "필수 저장" },
-  { id: "analytics", title: "analytics SDK", sub: "선택 목적" },
-  { id: "ads", title: "맞춤형 광고 cookie·SDK", sub: "선택 목적" },
+  { id: "analytics", title: "이용 분석", sub: "선택 목적" },
+  { id: "ads", title: "맞춤형 광고", sub: "선택 목적" },
 ];
 
 const SCENES = [
@@ -25,40 +25,40 @@ const SCENES = [
       ads: { mark: "–", text: "전송 없어야 함", tone: "off" },
     },
     backend: null,
-    note: "이용자가 아직 고르지 않았다면 로그인 유지 같은 필수 저장만 있어야 합니다. Browser trace(브라우저가 실제로 보낸 네트워크 요청 기록)에 analytics나 광고 목적지가 이미 찍혀 있으면 선택보다 전송이 먼저 일어난 것입니다.",
+    note: "이 시험에서는 로그인 상태를 유지할 때만 저장을 허용한다. 선택하기 전에 분석 업체나 광고 회사로 요청이 나갔는지 확인한다.",
   },
   {
-    label: "accept",
-    summary: "두 선택 목적 모두 수락(가정)",
+    label: "허용",
+    summary: "두 목적을 모두 허용한 경우",
     browser: {
       essential: { mark: "○", text: "저장", tone: "ok" },
       analytics: { mark: "○", text: "전송 허용", tone: "ok" },
       ads: { mark: "○", text: "전송 허용", tone: "ok" },
     },
     backend: null,
-    note: "두 목적을 모두 수락했다고 가정한 경우입니다. 이때부터 전송이 허용되고, consent receipt에 purpose version·선택·시각·UI version이 남습니다.",
+    note: "분석과 광고를 모두 허용한 경우다. 어느 화면에서 언제 각 목적을 선택했는지 남긴다. 두 목적은 따로 선택할 수 있다.",
   },
   {
-    label: "reject",
-    summary: "광고 전송이 찍히면 실패",
+    label: "거절",
+    summary: "광고를 보내면 실패",
     browser: {
       essential: { mark: "○", text: "저장", tone: "ok" },
       analytics: { mark: "–", text: "전송 없어야 함", tone: "off" },
       ads: { mark: "✕", text: "보이면 실패", tone: "fail" },
     },
     backend: null,
-    note: "거절했는데 광고 SDK가 호출되면 처리방침 문구가 정확해도 선택이 실제로 지켜졌는지를 뜻하는 선택 enforcement C가 0이고, 뒤의 release 식(P=I∧N∧C∧E)에서 공개 승인 P도 0이 됩니다. 배포를 되돌리고 새 network trace를 만듭니다.",
+    note: "두 목적을 거절했다. 광고 회사에 식별자를 한 번이라도 보내면 선택을 반영했다는 조건 C는 0이다. 새 기능의 배포를 보류하고 고친 뒤 다시 시험한다.",
   },
   {
-    label: "withdraw",
-    summary: "UI와 backend 둘 다 멈춰야",
+    label: "철회",
+    summary: "서버 처리까지 확인",
     browser: {
       essential: { mark: "○", text: "저장", tone: "ok" },
       analytics: { mark: "–", text: "이후 전송 중단", tone: "off" },
       ads: { mark: "–", text: "이후 전송 중단", tone: "off" },
     },
-    backend: { mark: "✕", text: "계속 처리하면 parity 실패", tone: "fail" },
-    note: "철회 화면만 바뀌고 서버 쪽(backend)이 그 목적의 처리를 계속하면 공시와 실제 처리가 어긋납니다(parity 실패). 브라우저 trace와 backend의 중단 receipt를 같은 purpose ID로 함께 확인합니다.",
+    backend: { mark: "✕", text: "계속 처리하면 실패", tone: "fail" },
+    note: "화면에서 광고 요청이 사라져도 서버의 예약이 남을 수 있다. 같은 목적에 관한 철회 기록을 찾아 브라우저와 서버에서 모두 멈췄는지 확인한다.",
   },
 ] as const satisfies readonly {
   label: string;
@@ -89,9 +89,9 @@ export default function ConsentNetworkViz() {
   return (
     <SceneShell
       eyebrow="선택과 실제 전송"
-      title="화면의 선택이 브라우저 전송과 서버 처리에서 똑같이 지켜지는지 봅니다"
-      description="열 하나가 저장·전송 목적지 하나입니다. ○는 허용, –는 전송이 없어야 하는 칸(찍히면 그 자체로 실패), ✕는 그 장면에서 실패 사례로 짚는 칸입니다. 채용 서비스 예의 세 목적지만 그렸습니다."
-      ariaLabel="선택 전, accept, reject, withdraw에서 로그인 유지, analytics SDK, 맞춤형 광고 cookie의 전송 허용 여부와 backend 처리"
+      title="거절 뒤에 광고 식별자가 나갔을까?"
+      description="각 열은 정보를 쓰는 목적이다. 동그라미는 허용, 가로줄은 전송 중단을 뜻한다. 가위표가 있는 칸에서 처리가 계속되면 시험에 실패한다. 허용과 거절은 각각 별개의 시험이다."
+      ariaLabel="선택하기 전과 수락, 거절, 철회했을 때 로그인 유지와 이용 분석, 광고를 위해 브라우저와 서버가 처리한 내역"
       scenes={SCENES}
       render={(active) => {
         const scene = SCENES[active];
@@ -109,7 +109,7 @@ export default function ConsentNetworkViz() {
               {COLUMNS.map((column) => (
                 <CellBox key={column.id} cell={scene.browser[column.id]} />
               ))}
-              <span className="flex items-center text-[11px] font-semibold text-muted-foreground sm:text-xs">backend</span>
+              <span className="flex items-center text-[11px] font-semibold text-muted-foreground sm:text-xs">서버</span>
               <div className="col-span-3 min-w-0">
                 {scene.backend ? (
                   <CellBox cell={scene.backend} />

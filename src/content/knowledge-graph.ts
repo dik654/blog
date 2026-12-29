@@ -17910,7 +17910,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "AML control responsibility chain",
     definition:
-      "이사회·준법·영업·analyst·감사가 고객확인, 위험평가, case 검토, 보고와 독립 검증의 서로 다른 결정을 소유하는 책임 사슬입니다.",
+      "이사회와 준법 담당자, 창구 직원, 검토 담당자와 감사 담당자가 맡는 일이 다르다. 고객을 확인하고 위험을 평가한 뒤 거래를 검토하며 보고 판단과 독립 점검을 나누어 맡는다.",
     canonicalHref: "/cs/isms-aml/aml-compliance#aml-control-system",
   },
   "aml-customer-transaction-case-linkage": {
@@ -17919,7 +17919,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Customer · transaction · case linkage",
     definition:
-      "고객 profile revision, 원거래와 rule/model generation, analyst case·decision·external receipt를 stable identifier와 시각으로 연결하는 AML 증거 경계입니다.",
+      "고객 정보가 바뀐 시점과 원거래 번호, 규칙과 모델의 판, 담당자의 검토 내역, 결정과 접수 결과를 연결해 남긴다.",
     canonicalHref: "/cs/isms-aml/aml-compliance#aml-control-system",
   },
   "aml-legal-duty-control-separation": {
@@ -17928,7 +17928,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Legal duty · control decision separation",
     definition:
-      "CDD·STR 법적 의무, detector signal, 거래 보류·동결, 고객 종료와 형사 판단을 각기 다른 근거·권한·결과로 구분하는 원칙입니다.",
+      "고객확인과 보고 의무, 거래 경보, 거래 보류나 동결, 고객 관계 종료와 형사 판단은 근거와 권한, 결과가 각각 다르다.",
     canonicalHref: "/cs/isms-aml/aml-compliance#cdd-monitor-str",
   },
   "aml-program-release-gate": {
@@ -17937,7 +17937,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "AML program release gate",
     definition:
-      "같은 고객·거래 fixture에서 CDD, monitoring, case/report, governance evidence와 forbidden external effect·rollback을 함께 검증하는 AML 변경 채택 기준입니다.",
+      "같은 시험 거래로 고객확인과 거래 점검, 사건 검토와 보고 절차를 확인한다. 허가하지 않은 외부 전송을 막고 직전 절차로 복구할 수 있어야 한다.",
     canonicalHref: "/cs/isms-aml/aml-compliance#aml-release",
   },
   "cdd-identity-verification-record": {
@@ -17946,7 +17946,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "CDD identity verification record",
     definition:
-      "고객·법인·대리인의 주장 정보와 이를 대조한 신뢰 가능한 독립 source, verifier, 유효시각과 결과를 분리해 보존하는 고객확인 record입니다.",
+      "고객과 대리인이 제공한 정보를 독립적인 자료와 대조한다. 그 자료를 언제 누가 확인했고 결과가 어땠는지 기록한다.",
     canonicalHref: "/cs/isms-aml/aml-cdd-deep#identity-beneficial-owner",
   },
   "cdd-beneficial-owner-resolution": {
@@ -17955,7 +17955,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Beneficial-owner resolution",
     definition:
-      "직접·간접 지분과 실질 지배 근거를 기준일별 source로 따라 최종 자연인을 해소하고 법정 확인 순서와 실패 이유를 기록하는 방법입니다.",
+      "직접 지분과 간접 지분, 실제 지배를 뒷받침하는 자료를 기준일에 맞춰 살핀다. 어떤 순서로 실제소유자를 확인했는지 기록한다.",
     canonicalHref: "/cs/isms-aml/aml-cdd-deep#identity-beneficial-owner",
   },
   "cdd-purpose-source-risk-profile": {
@@ -17964,7 +17964,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "CDD purpose · source · risk profile",
     definition:
-      "거래 목적, 자금 원천·자산 형성 배경, 예상 금액·상대·지역과 위험 근거를 monitoring 비교 기준으로 만든 versioned 고객 profile입니다.",
+      "고객의 거래 목적과 자금 출처, 예상 금액과 거래 상대방, 지역을 정리한다. 이후의 거래와 비교할 수 있게 자료별로 적용 시점을 남긴다.",
     canonicalHref: "/cs/isms-aml/aml-cdd-deep#risk-refresh-edd",
   },
   "cdd-refresh-edd-decision": {
@@ -17973,7 +17973,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "CDD refresh · EDD decision",
     definition:
-      "고객 위험·변경·자료 의심 trigger에 따라 자료 갱신, 고위험 원인별 추가 검증·승인·monitoring, 확인 불가 조치를 선택하는 판단입니다.",
+      "고객의 위험과 변경 사항을 확인하고 자료를 갱신한다. 추가 확인과 승인이 필요하거나 정보를 확인할 수 없을 때의 조치를 정한다.",
     canonicalHref: "/cs/isms-aml/aml-cdd-deep#cdd-release",
   },
   "vasp-travel-rule-information-boundary": {
@@ -17982,7 +17982,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "VASP Travel Rule information boundary",
     definition:
-      "가상자산 on-chain 이전과 별도로 originator·beneficiary identity, 상대 VASP·wallet type, message·receipt·retention을 transaction ID에 결속하는 정보제공 경계입니다.",
+      "가상자산의 이전 내역과 송금인 및 수취인 정보, 상대 사업자가 자료를 받았다는 기록을 같은 이전 건으로 연결한다.",
     canonicalHref: "/cs/isms-aml/aml-cdd-deep#risk-refresh-edd",
   },
   "aml-risk-scenario-factor-model": {
@@ -17991,7 +17991,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "AML risk scenario · factor model",
     definition:
-      "행위자·경로·상품·피해가 있는 위험 scenario에 고객·상품·지역·채널 관측값, 기간·population·불확실성을 연결하는 전사 위험평가 모델입니다.",
+      "어떤 상품과 경로에서 누구에게 어떤 피해가 생길 수 있는지 설명한다. 고객과 상품, 지역과 거래 경로에서 관찰한 사실에 대상 집단과 기간, 불확실한 점을 덧붙인다.",
     canonicalHref: "/cs/isms-aml/aml-rba-deep#risk-model-input",
   },
   "aml-proportionate-control-selection": {
@@ -18000,7 +18000,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Proportionate AML control selection",
     definition:
-      "평가된 높은 위험에는 강화 조치를, 확립된 낮은 위험에는 법이 허용하는 간소화 조치를 적용하되 법정 최소 의무와 blind spot을 유지하는 선택입니다.",
+      "위험이 큰 곳은 더 자세히 확인한다. 낮다는 근거가 충분하면 허용된 범위에서 간소화하고 반드시 지켜야 할 의무는 유지한다.",
     canonicalHref: "/cs/isms-aml/aml-rba-deep#proportional-controls",
   },
   "aml-risk-model-calibration-boundary": {
@@ -18009,7 +18009,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "AML risk-model calibration boundary",
     definition:
-      "Risk score·cutoff를 정하는 표본과 성능을 확정하는 independent holdout을 분리하고 slice·drift·analyst capacity·고객 영향을 함께 보는 평가 경계입니다.",
+      "점수와 경계값을 정한 자료는 독립 평가에서 제외한다. 거래 유형과 구성의 변화, 담당자 업무량과 고객 불편도 살핀다.",
     canonicalHref: "/cs/isms-aml/aml-rba-deep#proportional-controls",
   },
   "aml-rba-release-gate": {
@@ -18018,7 +18018,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "AML RBA release gate",
     definition:
-      "Base·candidate 위험모델을 같은 기간·population·법적 floor에서 paired 평가해 high-risk miss, queue age, friction, override·rollback을 검증하는 채택 기준입니다.",
+      "같은 기간과 집단에서 기존 방식과 새 방식을 대조한다. 위험한 거래를 놓친 비율과 대기 시간, 불편과 예외 처리, 복구 가능성을 살펴 판단한다.",
     canonicalHref: "/cs/isms-aml/aml-rba-deep#rba-release",
   },
   "str-alert-case-decision-boundary": {
@@ -18027,7 +18027,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Alert · case · STR decision boundary",
     definition:
-      "규칙·모델의 조사 후보, analyst의 맥락 검토 record, 권한자의 합리적 의심과 STR 제출 결정을 서로 다른 상태로 구분하는 경계입니다.",
+      "경보가 울린 이유와 담당자의 검토 기록, 권한이 있는 사람의 보고 판단을 구분한다.",
     canonicalHref: "/cs/isms-aml/aml-str-reporting#alert-case-decision",
   },
   "str-reasonable-ground-narrative": {
@@ -18036,7 +18036,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Reasonable-ground STR narrative",
     definition:
-      "누가 언제 얼마를 어떻게 거래했는지, known profile과 무엇이 달랐고 어떤 설명을 검토했는지 사실·추론·source reference로 재현하는 보고 서술 방법입니다.",
+      "거래 당사자와 일시, 금액과 지급 방법, 고객 설명과 다른 점을 적는다. 확인한 사실과 추론을 구분하고 각각 어떤 자료를 살폈는지 남긴다.",
     canonicalHref: "/cs/isms-aml/aml-str-reporting#alert-case-decision",
   },
   "str-report-evidence-confidentiality": {
@@ -18045,7 +18045,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "STR evidence · confidentiality boundary",
     definition:
-      "보고 payload·원거래·CDD·narrative revision·승인·접근 기록을 무결하게 보존하면서 신고 존재와 내용을 need-to-know로 제한하는 증거 경계입니다.",
+      "원거래 자료와 고객 정보, 보고한 문서의 각 판, 승인과 접근 기록을 보호한다. 업무에 필요한 사람으로 열람 범위를 제한한다.",
     canonicalHref:
       "/cs/isms-aml/aml-str-reporting#report-evidence-confidentiality",
   },
@@ -18055,7 +18055,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "STR filing reconciliation gate",
     definition:
-      "승인된 payload를 idempotent attempt로 제출하고 accepted·rejected·unknown을 acknowledgement와 reconcile해 filed 상태·보존·rollback 불가 effect를 닫는 기준입니다.",
+      "보낸 자료와 시도 번호를 대조해 접수와 반려, 결과 미확인을 구분한다. 외부에 접수한 기록은 내부 절차를 되돌려도 보존한다.",
     canonicalHref: "/cs/isms-aml/aml-str-reporting#str-release",
   },
   "fds-transaction-feature-lineage": {
@@ -18064,7 +18064,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "FDS transaction · feature lineage",
     definition:
-      "고객 profile과 원거래에서 event-time cutoff·source·transform·window·generation을 보존해 탐지 당시 feature를 재현하는 계보입니다.",
+      "고객 자료와 원거래에서 어떤 값을 언제 집계했는지 기록한다. 자료의 출처와 수집 시각, 집계 기간과 계산 방식을 남겨 같은 시점의 결과를 재현한다.",
     canonicalHref: "/cs/isms-aml/aml-fds-deep#signal-case-pipeline",
   },
   "fds-alert-case-boundary": {
@@ -18073,7 +18073,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "FDS alert · case boundary",
     definition:
-      "Rule·model의 조사 후보 alert와 analyst의 맥락 검토·close·escalate·STR 결정을 서로 다른 상태와 authority로 구분하는 경계입니다.",
+      "경보를 조사할 때 담당자가 실제 자료를 대조한다. 검토를 마칠지, 추가로 확인할지, 의심거래보고를 검토할지 정하고 근거를 남긴다.",
     canonicalHref: "/cs/isms-aml/aml-fds-deep#signal-case-pipeline",
   },
   "fds-rule-model-ensemble": {
@@ -18082,7 +18082,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "FDS rule · model ensemble",
     definition:
-      "명시 rule reason, model contribution, blockchain tag source·confidence·version을 독립 신호로 보존하고 공통 case에서 결합하는 탐지 방법입니다.",
+      "규칙에 해당한 이유와 모형에 영향을 준 항목을 구분한다. 주소 분류 자료는 출처와 기준일, 신뢰도를 따로 기록한다.",
     canonicalHref: "/cs/isms-aml/aml-fds-deep#signal-case-pipeline",
   },
   "fds-threshold-calibration-capacity": {
@@ -18091,7 +18091,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "statistics",
     label: "FDS threshold · calibration · capacity",
     definition:
-      "Calibration·holdout을 분리하고 precision·recall·slice miss와 alert 검토시간·analyst 가용시간·queue age를 함께 평가하는 운영 경계입니다.",
+      "기준을 고를 때와 평가할 때 다른 자료를 쓴다. 정밀도와 재현율, 유형별로 놓친 거래와 검토 시간, 대기 시간을 함께 평가한다.",
     canonicalHref: "/cs/isms-aml/aml-fds-deep#rules-model-chain",
   },
   "fds-release-gate": {
@@ -18100,7 +18100,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "machine-learning",
     label: "FDS release gate",
     definition:
-      "Point-in-time replay·blinded holdout·shadow canary에서 high-risk miss·queue와 unauthorized STR·거래 effect 0, prior-generation rollback을 검사하는 채택 기준입니다.",
+      "과거의 판단을 재현하고 별도 자료로 새 기준을 시험한다. 중요한 거래를 놓친 경우와 대기 시간, 무단 보고나 거래 제한 여부를 살피고 이전 방식으로 돌아갈 수 있는지 확인한다.",
     canonicalHref: "/cs/isms-aml/aml-fds-deep#fds-release",
   },
   "isms-audit-scope-population": {
@@ -18146,7 +18146,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Personal-data purpose · artifact lineage",
     definition:
-      "개인정보 항목·정보주체·목적·법적 근거에서 cache·index·analytics·feature·export·backup 파생물까지 stable artifact identity로 연결하는 처리 계보입니다.",
+      "누구의 어떤 정보를 무슨 근거로 받아 어디에 복사하거나 가공했는지 기록한다. 임시 저장소부터 검색 색인과 분석 자료, 파일과 백업까지 원본과 이어지는 번호를 붙인다.",
     canonicalHref:
       "/cs/isms-aml/isms-privacy-lifecycle#purpose-retention-ledger",
   },
@@ -18156,7 +18156,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Privacy retention · legal-basis ledger",
     definition:
-      "보유 시계의 시작 event·허용 기간·policy generation과 legal-hold authority·최소범위·해제 조건을 분리해 deletion deadline을 재현하는 기록입니다.",
+      "기간을 셀 때의 기준일과 허용 기간, 적용한 규정의 판을 기록한다. 별도로 보존할 항목은 근거와 최소 범위, 종료 조건을 따로 표시한다.",
     canonicalHref:
       "/cs/isms-aml/isms-privacy-lifecycle#purpose-retention-ledger",
   },
@@ -18166,7 +18166,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Privacy deletion · derivative closure",
     definition:
-      "Primary·cache·search·analytics·export·backup의 artifact manifest에 idempotent 삭제와 typed receipt를 적용하고 restore 뒤 tombstone 재삭제까지 검증하는 방법입니다.",
+      "저장 위치별로 같은 삭제 요청을 다시 보내도 결과가 달라지지 않게 처리한다. 결과를 종류별로 구분하고 복원할 때 삭제 표시가 반영됐는지도 확인한다.",
     canonicalHref: "/cs/isms-aml/isms-privacy-lifecycle#deletion-derived-data",
   },
   "privacy-lifecycle-release-gate": {
@@ -18175,7 +18175,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Privacy lifecycle release gate",
     definition:
-      "목적·보유·hold·파생물 삭제·backup resurrection과 고위험 처리 PIA의 mitigation·residual risk·rollback을 검사하는 개인정보 처리 채택 기준입니다.",
+      "개인정보를 새로 처리할 때 보관과 파기 절차를 검토한다. 사본을 복구해 삭제한 값이 다시 나타나는지 시험하고 위험을 줄일 조치와 남은 위험, 되돌릴 방법을 확인한다.",
     canonicalHref: "/cs/isms-aml/isms-privacy-lifecycle#lifecycle-release",
   },
   "privacy-notice-control-parity": {
@@ -18184,7 +18184,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Privacy notice · control parity",
     definition:
-      "처리방침의 목적·항목·근거·기간·recipient 문장을 실제 schema·SDK·data flow·runtime control generation과 stable ID로 연결하는 공개 경계입니다.",
+      "처리방침의 각 문장을 해당 정보의 목적과 항목, 근거, 보유 기간, 받는 곳과 연결한다. 어떤 프로그램이 어느 판의 설명을 따르는지도 기록한다.",
     canonicalHref: "/cs/isms-aml/isms-privacy-policy#notice-consent-boundary",
   },
   "privacy-consent-choice-receipt": {
@@ -18193,7 +18193,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Privacy consent · choice receipt",
     definition:
-      "정보주체·session, 구체 purpose·notice/UI version, accept·reject·withdraw 선택과 backend 결과를 시각과 함께 보존하는 consent artifact입니다.",
+      "이용자의 선택 기록에는 해당 이용자나 접속을 구분할 값, 목적, 안내와 화면의 판, 선택 내용, 시각 및 서버의 처리 결과가 담긴다.",
     canonicalHref: "/cs/isms-aml/isms-privacy-policy#notice-consent-boundary",
   },
   "privacy-thirdparty-processor-boundary": {
@@ -18202,7 +18202,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Third party · processor boundary",
     definition:
-      "상대방이 자기 목적을 정하는 제3자 제공과 처리자의 지시 범위에서 처리하는 위탁을 actual purpose·instruction·retention·subprocessor로 구분하는 경계입니다.",
+      "상대방이 스스로 정한 목적에 이용하는 경우와 맡긴 업무 범위에서 지시에 따라 처리하는 경우를 구분한다. 실제 지시와 보유 기간, 재위탁 내역도 살핀다.",
     canonicalHref: "/cs/isms-aml/isms-privacy-policy#sharing-cookie-controls",
   },
   "privacy-cookie-tracker-inventory": {
@@ -18211,7 +18211,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Cookie · tracker inventory",
     definition:
-      "Cookie·local storage·advertising ID·SDK의 identifier·domain/source·purpose·duration·first/third party·network destination을 실제 trace와 연결하는 inventory입니다.",
+      "기기에 남는 식별자는 출처와 목적, 유지 기간, 누가 쓰는 값인지와 어디로 전송되는지를 실제 통신 기록과 대조해 정리한다.",
     canonicalHref: "/cs/isms-aml/isms-privacy-policy#sharing-cookie-controls",
   },
   "privacy-policy-release-gate": {
@@ -18220,7 +18220,7 @@ export const KNOWLEDGE_CONCEPTS: Readonly<Record<string, KnowledgeConcept>> = {
     domain: "computer-science",
     label: "Privacy-policy runtime parity gate",
     definition:
-      "Crawler·accept/reject/withdraw browser trace·backend effect·processor route에서 처리방침 generation과 unknown flow 0, prior generation rollback을 검사하는 채택 기준입니다.",
+      "처리방침을 볼 수 있는지 확인하고 수락과 거절, 철회가 브라우저와 서버에 반영됐는지 시험한다. 낯선 전송이 없는지, 필요하면 직전 상태로 돌아갈 수 있는지도 살핀다.",
     canonicalHref: "/cs/isms-aml/isms-privacy-policy#policy-release",
   },
   "data-protection-primitive-selection": {
@@ -74011,90 +74011,90 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "aml-customer-transaction-case-linkage",
     relation: "constrains",
     reason:
-      "CDD·monitoring·case·STR의 각 owner가 자기 입력·결정·receipt를 같은 customer trace에 남깁니다.",
+      "각 담당자가 어떤 고객 자료와 거래 내역을 보고 무엇을 판단했는지 같은 거래 번호에 기록한다.",
   },
   {
     from: "aml-customer-transaction-case-linkage",
     to: "aml-legal-duty-control-separation",
     relation: "produces",
     reason:
-      "같은 사건에서 alert·case·report·거래 조치의 별도 상태를 추적할 수 있게 합니다.",
+      "경보를 검토한 결과와 의심거래보고, 거래에 대한 조치가 각각 어디까지 진행됐는지 추적한다.",
   },
   {
     from: "aml-legal-duty-control-separation",
     to: "aml-program-release-gate",
     relation: "constrains",
     reason:
-      "법적 의무와 detector·거래 effect를 분리해야 잘못된 자동 제출·동결을 negative test할 수 있습니다.",
+      "보고 요건과 경보, 거래 조치를 구분하면 경보만으로 보고가 나가거나 거래가 제한되는 오류를 찾아낼 수 있다.",
   },
   {
     from: "cdd-identity-verification-record",
     to: "cdd-beneficial-owner-resolution",
     relation: "prerequisite",
     reason:
-      "법인·대표·주주 source가 검증돼야 소유·지배 사슬을 자연인까지 해소할 수 있습니다.",
+      "법인과 주주, 대표자 자료를 대조한 뒤 소유 관계를 따라가 실제로 지배하는 사람을 찾는다.",
   },
   {
     from: "cdd-beneficial-owner-resolution",
     to: "cdd-purpose-source-risk-profile",
     relation: "produces",
-    reason: "확정한 고객·실제소유자에 목적·자금 원천·예상 거래를 결속합니다.",
+    reason: "고객과 실제소유자를 확인한 뒤 거래 목적과 자금 출처, 예상 거래를 기록한다.",
   },
   {
     from: "cdd-purpose-source-risk-profile",
     to: "cdd-refresh-edd-decision",
     relation: "constrains",
     reason:
-      "현재 profile과 위험 원인이 갱신 trigger·추가 자료·승인·monitoring 범위를 정합니다.",
+      "기존 정보에서 달라진 내용과 위험에 따라 추가로 확인할 자료와 승인 범위를 정한다.",
   },
   {
     from: "cdd-purpose-source-risk-profile",
     to: "aml-customer-transaction-case-linkage",
     relation: "produces",
     reason:
-      "Versioned expected behavior가 새 transaction과 alert를 비교할 기준이 됩니다.",
+      "거래 당시 고객이 설명한 목적과 예상 거래를 기준으로 새 경보를 검토한다.",
   },
   {
     from: "cdd-purpose-source-risk-profile",
     to: "fds-transaction-feature-lineage",
     relation: "prerequisite",
     reason:
-      "Expected behavior의 version과 거래 cutoff가 있어야 profile mismatch feature를 재현할 수 있습니다.",
+      "해당 거래 시점에 알 수 있었던 고객 정보와 예상 거래 내역을 보관해야 어떤 차이가 있었는지 다시 확인할 수 있다.",
   },
   {
     from: "fds-transaction-feature-lineage",
     to: "fds-rule-model-ensemble",
     relation: "prerequisite",
     reason:
-      "Point-in-time feature와 source provenance가 rule·model의 공통 입력을 만듭니다.",
+      "같은 시점의 자료와 출처를 확인하고 규칙과 모형에 같은 근거를 제공한다.",
   },
   {
     from: "fds-rule-model-ensemble",
     to: "fds-alert-case-boundary",
     relation: "produces",
     reason:
-      "Versioned signal과 reason이 analyst가 검토할 alert·case candidate를 만듭니다.",
+      "어떤 규칙과 모형을 썼는지, 왜 경보가 울렸는지 담당자가 검토할 수 있게 남긴다.",
   },
   {
     from: "fds-alert-case-boundary",
     to: "str-alert-case-decision-boundary",
     relation: "constrains",
     reason:
-      "FDS case escalation은 STR 합리적 의심 판단의 입력일 뿐 자동 제출은 아닙니다.",
+      "담당자의 추가 검토 요청을 받으면 의심할 만한 합당한 근거가 있는지 확인해 보고 여부를 판단한다.",
   },
   {
     from: "fds-rule-model-ensemble",
     to: "fds-threshold-calibration-capacity",
     relation: "evaluates",
     reason:
-      "Rule/model generation별 miss·precision·alert load를 독립 holdout과 queue에서 평가합니다.",
+      "이전 기준과 새 기준을 별도 자료에 적용해 놓친 거래와 정밀도, 검토 업무량을 비교한다.",
   },
   {
     from: "fds-threshold-calibration-capacity",
     to: "fds-release-gate",
     relation: "evaluates",
     reason:
-      "탐지 품질과 analyst 처리용량을 함께 만족한 candidate만 shadow canary 후보가 됩니다.",
+      "탐지 성능과 담당자의 처리 여력을 확인한 뒤 새 방식을 실제 거래에 영향을 주지 않는 범위에서 나란히 시험한다.",
   },
   {
     from: "isms-scope-dependency-boundary",
@@ -74136,14 +74136,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "privacy-retention-legal-basis-ledger",
     relation: "constrains",
     reason:
-      "Artifact별 목적·법적 근거가 retention start event·period·hold 범위를 정합니다.",
+      "각 사본을 이용하는 목적과 근거에 따라 보유 기간의 시작과 끝, 별도 보존 범위를 정한다.",
   },
   {
     from: "privacy-retention-legal-basis-ledger",
     to: "privacy-deletion-derivative-closure",
     relation: "produces",
     reason:
-      "Deadline 또는 hold 해제가 artifact manifest의 deletion workflow를 시작합니다.",
+      "보관할 필요가 끝나거나 별도 보존 의무가 끝났을 때 파기할 항목을 다시 확인한다.",
   },
   {
     from: "backup-copy-failure-domain",
@@ -74157,63 +74157,63 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "privacy-lifecycle-release-gate",
     relation: "evaluates",
     reason:
-      "Primary·파생물·restore resurrection test가 새 개인정보 처리의 deletion readiness를 평가합니다.",
+      "원본과 가공 자료의 파기 결과를 확인하고 옛 사본을 복원해 같은 정보가 다시 나타나는지 시험한다.",
   },
   {
     from: "privacy-cookie-tracker-inventory",
     to: "privacy-notice-control-parity",
     relation: "prerequisite",
     reason:
-      "실제 identifier·purpose·destination을 알아야 처리방침 문장을 runtime flow에 연결할 수 있습니다.",
+      "어떤 식별자를 왜 어디로 보냈는지 알아야 방침의 문장과 실제 처리를 비교할 수 있다.",
   },
   {
     from: "privacy-thirdparty-processor-boundary",
     to: "privacy-notice-control-parity",
     relation: "constrains",
     reason:
-      "상대방의 실제 목적·instruction 역할이 제공·위탁 공시와 통제 범위를 정합니다.",
+      "상대방이 따르는 지시와 이용 목적에 따라 제공과 위탁에 관한 안내와 관리 방식을 검토한다.",
   },
   {
     from: "privacy-notice-control-parity",
     to: "privacy-consent-choice-receipt",
     relation: "constrains",
     reason:
-      "Specific purpose와 notice/UI version이 선택·거절·철회 receipt의 의미를 고정합니다.",
+      "이용자가 본 안내의 판과 당시의 구체적인 목적이 있어야 그 선택의 범위를 알 수 있다.",
   },
   {
     from: "privacy-consent-choice-receipt",
     to: "privacy-policy-release-gate",
     relation: "evaluates",
     reason:
-      "Accept·reject·withdraw와 backend 결과가 같은 generation에서 실제 집행되는지 평가합니다.",
+      "화면에서 수락하거나 거절하고 철회했을 때 같은 판을 적용한 서버에서 어떤 결과가 났는지 확인한다.",
   },
   {
     from: "privacy-notice-control-parity",
     to: "privacy-policy-release-gate",
     relation: "evaluates",
     reason:
-      "공개 문구와 browser·API·processor trace가 같은 data flow를 설명할 때만 release할 수 있습니다.",
+      "이 사례에서는 공개 문구와 브라우저, 서버, 위탁 업체의 처리 기록이 일치해야 새 기능을 배포한다.",
   },
   {
     from: "cdd-refresh-edd-decision",
     to: "aml-program-release-gate",
     relation: "evaluates",
     reason:
-      "확인 불가·stale profile·EDD 누락 fixture가 onboarding과 monitoring 변경을 fail closed하는지 검사합니다.",
+      "확인에 실패하거나 자료가 낡았을 때, 강화된 절차를 빠뜨렸을 때 거래 접수가 멈추는지 시험한다.",
   },
   {
     from: "cdd-identity-verification-record",
     to: "vasp-travel-rule-information-boundary",
     relation: "prerequisite",
     reason:
-      "검증된 originator·beneficiary identity와 VASP authority가 있어야 transfer message를 on-chain transaction에 안전하게 연결할 수 있습니다.",
+      "송금인과 수취인, 상대 사업자를 확인한 뒤 가상자산 이전 자료와 사업자 사이에 주고받은 정보를 연결한다.",
   },
   {
     from: "vasp-travel-rule-information-boundary",
     to: "aml-customer-transaction-case-linkage",
     relation: "produces",
     reason:
-      "Travel Rule message·counterparty VASP receipt와 on-chain transfer ID가 monitoring·case의 추가 evidence를 만듭니다.",
+      "이전 번호와 상대 사업자가 자료를 받았다는 기록으로 검토할 거래와 당사자를 확인한다.",
   },
   {
     from: "isms-risk-scenario-register",
@@ -74227,21 +74227,21 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "aml-proportionate-control-selection",
     relation: "produces",
     reason:
-      "Scenario별 노출과 근거가 강화·표준·허용된 간소화 조치의 강도를 정합니다.",
+      "확인한 위험과 근거에 따라 기본 절차를 유지하거나 확인을 강화하고, 허용되는 경우 간소화한다.",
   },
   {
     from: "aml-proportionate-control-selection",
     to: "aml-risk-model-calibration-boundary",
     relation: "evaluates",
     reason:
-      "선택한 control과 score가 high-risk miss·friction·capacity를 independent data에서 줄이는지 검사합니다.",
+      "독립된 자료로 놓친 거래와 고객 불편이 줄었는지, 담당자가 경보를 제때 검토할 수 있는지 확인한다.",
   },
   {
     from: "aml-risk-model-calibration-boundary",
     to: "aml-rba-release-gate",
     relation: "prerequisite",
     reason:
-      "Calibration과 holdout, slice·drift를 분리한 평가가 있어야 candidate cutoff를 승인할 수 있습니다.",
+      "기준을 정한 표본과 별도의 평가 자료를 구분하고 유형별 차이와 시간에 따른 변화를 살핀 뒤 새 기준을 검토한다.",
   },
   {
     from: "isms-residual-risk-treatment",
@@ -74255,35 +74255,35 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "str-alert-case-decision-boundary",
     relation: "prerequisite",
     reason:
-      "원거래가 알려진 목적·자금·예상 행동과 어떻게 다른지 알아야 alert를 case에서 판단할 수 있습니다.",
+      "고객이 밝힌 거래 목적과 자금 출처, 예상 거래를 실제 내역과 비교해 경보를 검토한다.",
   },
   {
     from: "str-alert-case-decision-boundary",
     to: "str-reasonable-ground-narrative",
     relation: "produces",
     reason:
-      "Raw alert가 아니라 검토한 사실·설명·반증과 승인된 판단이 report narrative를 만듭니다.",
+      "검토한 사실과 설명, 다른 해석을 살핀 결과와 최종 판단을 보고 문서에 적는다.",
   },
   {
     from: "str-reasonable-ground-narrative",
     to: "str-report-evidence-confidentiality",
     relation: "produces",
     reason:
-      "Narrative의 각 사실·추론을 원거래·CDD source와 revision에 연결해 제한 접근으로 보존합니다.",
+      "각 문장의 근거를 원거래 자료와 당시 고객 정보에 연결한다. 문서가 바뀐 이력도 열람을 제한해 보관한다.",
   },
   {
     from: "str-report-evidence-confidentiality",
     to: "str-filing-reconciliation-gate",
     relation: "prerequisite",
     reason:
-      "완전한 payload·authority·confidentiality와 evidence hash가 있어야 외부 제출 attempt를 허용합니다.",
+      "보낼 자료와 담당자의 권한, 접근 제한과 원자료를 확인하고 전송 시도를 기록한다.",
   },
   {
     from: "str-filing-reconciliation-gate",
     to: "aml-program-release-gate",
     relation: "evaluates",
     reason:
-      "Accepted·rejected·unknown과 duplicate·tipping-off fixture가 AML workflow의 외부 effect 경계를 검증합니다.",
+      "접수와 반려, 응답 지연과 중복 제출, 보고 사실 노출을 시험해 보고 절차를 점검한다.",
   },
   {
     from: "arithmetic-relation-instance-witness",
@@ -75480,14 +75480,14 @@ export const KNOWLEDGE_EDGES: readonly KnowledgeEdge[] = [
     to: "market-surveillance-case-decision",
     relation: "extends",
     reason:
-      "일반 alert/case 분리를 시장감시의 close·escalate·당국 통보 authority로 확장합니다.",
+      "시장을 감시할 때도 경보와 검토 결과를 구분한다. 검토를 마치거나 상급자에게 넘기거나 당국에 통보할 권한을 확인한다.",
   },
   {
     from: "fds-threshold-calibration-capacity",
     to: "market-surveillance-release-gate",
     relation: "prerequisite",
     reason:
-      "Holdout 탐지 품질과 analyst queue를 함께 보아야 detector를 운영할 수 있습니다.",
+      "새 방식의 탐지 성능과 담당자가 검토를 마치기까지 걸린 시간을 함께 확인한다.",
   },
   {
     from: "market-surveillance-case-decision",

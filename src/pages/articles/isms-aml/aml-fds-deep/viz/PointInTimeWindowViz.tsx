@@ -26,10 +26,10 @@ const TXS: readonly { event: number; ingest: number; kind: Kind }[] = [
 const IN_COUNT = TXS.filter((tx) => tx.kind === "in").length;
 
 const SCENES = [
-  { label: "24시간 window", summary: `송금 횟수 = ${IN_COUNT}`, note: "판단 시각 T에서 거꾸로 24시간을 잡고, 그 안에서 일어나 T 전에 도착한 송금만 셉니다. 그림의 5건과 시각은 설명을 위한 가정입니다." },
-  { label: "T 뒤에 일어난 거래", summary: "window 밖 → 세지 않음", note: "T 뒤에 일어난 송금은 T 시점에 존재하지 않던 미래 거래입니다. 이것이 과거 window에 들어가면 판단 시각에 있던 자료만 붙이는 point-in-time join이 실패한 것으로 보고, 그 feature를 만든 계산 버전(feature generation)을 되돌립니다." },
-  { label: "늦게 도착한 record", summary: "T의 score는 5건 기준", note: "이 송금은 window 안에서 일어났지만 FDS에는 T 뒤에 도착했습니다. T에 계산한 score는 그때 도착해 있던 5건으로 만든 것이므로, 늦게 온 record를 그 과거 score에 몰래 넣지 않습니다." },
-  { label: "같은 판단을 다시 재생", summary: "ID를 함께 보존", note: "Customer·transaction·rule/model generation·alert·case ID를 함께 남겨야 나중에 같은 입력과 같은 규칙으로 T의 판단을 재생할 수 있습니다." },
+  { label: "지난 24시간", summary: `송금 횟수 = ${IN_COUNT}`, note: "판단 시각인 정오를 T로 표시했다. 지난 24시간 안에 일어났고 정오까지 기록도 받은 송금 다섯 건을 센다." },
+  { label: "정오가 지난 뒤", summary: "정오의 계산에서 제외", note: "정오가 지난 뒤 보낸 돈은 그보다 앞선 기간의 송금 횟수에 넣지 않는다. 이 기록이 집계에 섞였다면 적용을 멈추고 계산할 기간부터 확인한다." },
+  { label: "정오 뒤에 도착한 기록", summary: "정오에 확인한 송금 다섯 건", note: "이 돈은 정오 전에 보냈지만 기록은 나중에 도착했다. 정오의 계산을 다시 할 때도 먼저 받은 다섯 건만 들어가야 한다." },
+  { label: "정오의 결과 재현", summary: "근거와 번호 대조", note: "같은 고객 정보와 송금 기록, 집계 방법과 규칙을 불러온다. 경보 번호와 검토 번호를 따라가 당시 담당자가 어떤 자료를 봤는지 확인한다." },
 ] as const;
 
 const IDS = ["customer", "transaction", "rule/model generation", "alert", "case"] as const;
@@ -43,10 +43,10 @@ function color(kind: Kind, active: number) {
 export default function PointInTimeWindowViz() {
   return (
     <FdsSceneShell
-      eyebrow="Point-in-time feature"
-      title="24시간 송금 횟수는 판단 시각에 이미 있던 거래로만 셉니다"
-      description="선 하나가 한울무역의 송금 한 건입니다. 위 점은 event time(송금이 실제로 일어난 시각), 아래 점은 ingestion time(그 record가 FDS에 도착한 시각)입니다. 건수와 시각은 가정입니다."
-      ariaLabel="event time과 ingestion time으로 본 24시간 송금 window"
+      eyebrow="기준 시각의 송금 횟수"
+      title="정오에 담당자가 볼 수 있었던 송금은 몇 건일까?"
+      description="선 하나가 송금 한 건이다. 위의 점은 송금한 시각이고 아래의 점은 기록이 도착한 시각이다. 세로 기준선은 정오다."
+      ariaLabel="송금한 시각과 기록이 도착한 시각을 비교해 정오에 집계할 다섯 건을 고르는 그림"
       scenes={SCENES}
       render={(active) => (
         <div className="min-w-0">

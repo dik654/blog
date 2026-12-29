@@ -7,29 +7,29 @@ import SceneShell from "./SceneShell";
  */
 const SCENES = [
   {
-    label: "시계 시작",
+    label: "채용 종료",
     summary: "8월 14일 + 30일 = 9월 13일",
-    note: "보유기한은 기간만이 아니라 시계를 시작하는 사건과 함께 정합니다. 채용 절차가 8월 14일 끝나고 적용 정책이 30일이면 deadline은 9월 13일입니다. 30일은 글의 예시이며 법정 공통 보유기간이 아닙니다.",
+    note: "이 예에서는 8월 14일에 채용을 마친 뒤 다음 날부터 30일을 센다. 마지막 날은 9월 13일이다. 모든 개인정보에 공통으로 적용되는 기간은 아니다.",
   },
   {
-    label: "hold가 없을 때",
+    label: "별도 보존 의무가 없는 경우",
     summary: "9월 13일 → 삭제·검증",
-    note: "유효한 hold가 없으면 그 시각에 artifact manifest 전체를 삭제하고 검증합니다.",
+    note: "보관할 필요가 끝나면 파기할 자료의 목록을 펴고 처리 결과를 확인한다. 이 예에서는 9월 13일에 해당 근거가 끝난다고 가정한다.",
   },
   {
-    label: "hold가 걸릴 때",
-    summary: "deadline은 그대로 · 실행만 제한",
-    note: "Legal hold는 분쟁·조사 같은 근거로 특정 자료의 파기를 멈추게 하는 보존 지시입니다. 이 글에서 hold는 deadline을 뒤로 미는 연장이 아니라 권한·사유·최소 항목·해제 조건·접근 제한을 가진 별도 기록이며, 원래 목적 처리와 섞지 않습니다.",
+    label: "일부 항목을 보존하는 경우",
+    summary: "원래 기한과 별도 근거를 구분",
+    note: "다른 법령상 보존 의무가 있다면 필요한 항목만 골라 따로 보관한다. 담당자와 권한, 보존 기간과 끝나는 조건을 기록한다.",
   },
   {
-    label: "hold 해제",
-    summary: "즉시 기존 deletion workflow로",
-    note: "보존 근거가 끝나면 새 보유 기간을 다시 세지 않고 곧바로 기존 deletion workflow에 다시 넣습니다.",
+    label: "보존 의무 종료",
+    summary: "다른 근거가 남지 않으면 파기",
+    note: "별도 보존 의무가 끝났다. 다른 근거가 없으면 지체 없이 파기한다. 예시에 쓴 30일을 새로 세지 않는다.",
   },
   {
-    label: "해제 조건이 없는 hold",
-    summary: "무기한 flag → fail closed 검토",
-    note: "Authority·최소 범위·해제 조건이 없는 hold는 끝이 없는 flag가 됩니다. 이 글의 release gate는 이런 hold를 통과시키지 않고 fail closed 검토로 보냅니다.",
+    label: "끝을 정하지 않은 경우",
+    summary: "계속 보관할 근거를 다시 검토",
+    note: "보존이라는 표시만으로는 누가 언제까지 어떤 근거로 남겼는지 알 수 없다. 책임자가 근거와 최소 범위, 끝나는 조건을 다시 확인한다.",
   },
 ] as const;
 
@@ -44,10 +44,10 @@ const X_RELEASE = 272;
 export default function HoldDeadlineTimelineViz() {
   return (
     <SceneShell
-      eyebrow="보유 시계와 legal hold"
-      title="Hold는 deadline을 미루지 않고, 그 시각의 실행만 막습니다"
-      description="8월 14일에서 9월 13일까지는 30일을 실제 길이로 그렸습니다. 물결 뒤의 hold 구간은 시작·해제 시점이 정해지지 않아 길이에 의미가 없습니다(가정)."
-      ariaLabel="보유기한 계산과 legal hold의 시작, 해제, 무기한 hold의 차단"
+      eyebrow="보유 기한과 별도 보존"
+      title="원래 정한 기한이 지나면 무엇을 지울까?"
+      description="8월 14일에서 9월 13일까지 30일을 센다. 물결 뒤는 별도로 보존해야 하는 항목의 예시다. 이 구간의 길이는 실제 일수와 무관하다."
+      ariaLabel="보유 기한을 세고 별도 보존 근거가 있는 항목을 가려낸 뒤 근거가 끝나면 파기하는 흐름"
       scenes={SCENES}
       render={(active) => {
         const hold = active >= 2;
@@ -57,13 +57,13 @@ export default function HoldDeadlineTimelineViz() {
         return (
           <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto h-auto w-full max-w-[480px]" role="img" aria-label={`${SCENES[active].label}: ${SCENES[active].summary}`}>
             <line x1={X_EVENT} x2={X_DEADLINE} y1={Y} y2={Y} stroke="#94a3b8" strokeWidth={1.25} />
-            <text x={(X_EVENT + X_DEADLINE) / 2} y={Y - 8} textAnchor="middle" fontSize={12} fill="#475569">정책 보유 기간 30일</text>
+            <text x={(X_EVENT + X_DEADLINE) / 2} y={Y - 8} textAnchor="middle" fontSize={12} fill="#475569">예시 30일</text>
             <circle cx={X_EVENT} cy={Y} r={4} fill="#475569" />
             <text x={X_EVENT} y={Y + 18} textAnchor="middle" fontSize={12} fontWeight={700} fill="#334155">8월 14일</text>
             <text x={X_EVENT} y={Y + 32} textAnchor="middle" fontSize={11} fill="#64748b">채용 종료</text>
             <line x1={X_DEADLINE} x2={X_DEADLINE} y1={Y - 22} y2={Y + 8} stroke="#2563eb" strokeWidth={1.25} />
             <text x={X_DEADLINE} y={Y + 18} textAnchor="middle" fontSize={12} fontWeight={700} fill="#2563eb">9월 13일</text>
-            <text x={X_DEADLINE} y={Y + 32} textAnchor="middle" fontSize={11} fill="#64748b">deadline</text>
+            <text x={X_DEADLINE} y={Y + 32} textAnchor="middle" fontSize={11} fill="#64748b">보유 기한</text>
 
             {active === 1 && (
               <g>
@@ -79,26 +79,26 @@ export default function HoldDeadlineTimelineViz() {
                 <path d={`M${X_BREAK + 20} ${Y} L${endless ? W - 12 : X_RELEASE} ${Y}`} stroke="#d97706" strokeWidth={1.25} strokeDasharray={endless ? "4 3" : undefined} />
                 <rect x={X_DEADLINE - 6} y={Y - 56} width={174} height={22} rx={4} fill="none" stroke="#d97706" strokeWidth={1} />
                 <text x={X_DEADLINE + 81} y={Y - 40} textAnchor="middle" fontSize={12} fontWeight={700} fill="#b45309">
-                  {endless ? "hold · 해제 조건 없음" : "hold · 최소 항목만 · 별도 권한"}
+                  {endless ? "종료 조건 없음" : "일부 항목만 별도 보존"}
                 </text>
-                <text x={X_DEADLINE - 2} y={Y + 52} fontSize={11} fill="#b45309">✕ deadline 실행 제한</text>
+                <text x={X_DEADLINE - 2} y={Y + 52} fontSize={11} fill="#b45309">일부 항목 보존</text>
               </g>
             )}
 
             {released && (
               <g>
                 <line x1={X_RELEASE} x2={X_RELEASE} y1={Y - 22} y2={Y + 8} stroke="#16a34a" strokeWidth={1.25} />
-                <text x={X_RELEASE} y={Y + 18} textAnchor="middle" fontSize={12} fontWeight={700} fill="#16a34a">hold 해제</text>
-                <text x={X_RELEASE} y={Y + 32} textAnchor="middle" fontSize={11} fill="#16a34a">즉시 삭제 workflow</text>
+                <text x={X_RELEASE} y={Y + 18} textAnchor="middle" fontSize={12} fontWeight={700} fill="#16a34a">의무 종료</text>
+                <text x={X_RELEASE} y={Y + 32} textAnchor="middle" fontSize={11} fill="#16a34a">파기 절차 진행</text>
               </g>
             )}
 
             {endless && (
-              <text x={W - 8} y={Y + 18} textAnchor="end" fontSize={12} fontWeight={700} fill="#dc2626">끝 없음 → 검토로 차단</text>
+              <text x={W - 8} y={Y + 18} textAnchor="end" fontSize={12} fontWeight={700} fill="#dc2626">근거 재검토</text>
             )}
 
             <text x={12} y={H - 8} fontSize={11} fill="#64748b">
-              {deleted ? "● 삭제 실행" : hold ? "○ hold 범위는 실행 보류" : "○ 아직 보유 중"}
+              {deleted ? "● 삭제 실행" : hold ? "○ 해당 항목은 따로 보존" : "○ 아직 보유 중"}
             </text>
           </svg>
         );
